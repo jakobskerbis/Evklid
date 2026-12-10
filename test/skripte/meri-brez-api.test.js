@@ -8,7 +8,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const skripta = "scripts/meritve/meri-brez-api.mjs";
-const env = { ...process.env, ANTHROPIC_API_KEY: "sk-ne-sme-biti-uporabljen", GITHUB_ACTIONS: "" };
+const env = { ...process.env, ANTHROPIC_API_KEY: "sk-ne-sme-biti-uporabljen", ANTHROPIC_AUTH_TOKEN: "ne-sme-biti-uporabljen", GITHUB_ACTIONS: "" };
 const zagon = (...a) => spawnSync(process.execPath, [skripta, ...a], { env, encoding: "utf8", timeout: 120000 });
 
 test("meri-brez-api: 0 $, ponovljivo, primerjava s smerjo, brez lažnih opomb", () => {

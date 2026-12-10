@@ -7,7 +7,11 @@
 - Pomeni:
   - Koda sodbo pozna pri približno petini korakov iz naborov.
   - Ko jo pozna in jo model prezre, zahteva ponovni odgovor (30 od 372 klicev).
-  - Če model sodbo prezre tudi v ponovnem odgovoru, učenec skoraj nikoli ne vidi opombe. Opombo ustavi varovalo `verdictNoteSafe`: prejšnje vprašanje inštruktorja ni golo vprašanje, ampak navodilo (»Najprej odpravi oklepaj. Kaj dobiš?«).
+  - Če model sodbo prezre tudi v ponovnem odgovoru, učenec skoraj nikoli ne vidi opombe. Opombo ustavi varovalo `verdictNoteSafe` (`server/sodba-koraka.js`, datoteka seje kalkulatorja). Razlogi v 26 takih primerih (razčlenitev z instrumentirano kopijo pri neodvisnem pregledu):
+    - 17: naloga ni prepoznana vnaprej (`taskModified` ob `pre = null`), kar velja za vsako sodbo SymPy v pogovoru;
+    - 6: prejšnje vprašanje inštruktorja je navodilo ali vprašanje, daljše od 6 besed;
+    - 2: korak ni gola trditev;
+    - 1: pogovor je predolg.
   - Zaščita je zato v praksi odvisna od tega, ali pravi model upošteva skrito opombo.
 - Ne pomeni:
   - Ne pove, kako dobro pravi model razlaga, ali kako pogosto napačno potrdi korak. Nadomestni inštruktor je namenoma najslabši možen. Za to je potreben zlati nabor s kreditom API (`scripts/meritve/meri-zlati-nabor.mjs`).
@@ -15,7 +19,7 @@
 
 ## Nabor
 - Vir:
-  - `test/fixtures/napacni-koraki.json` (7 primerov z nalogo in odgovorom inštruktorja);
+  - `test/fixtures/napacni-koraki.json` (7 od 28 primerov; 21 nima naloge, zato jih skripta izpusti in izpiše njihovo število);
   - `test/fixtures/napacni-koraki-matura.json` (121 večkoračnih pogovorov, 86 napačnih korakov in 35 pravilnih);
   - skupina »korak« iz `test/fixtures/zlati-nabor/v2.json` (3 z ločeno nalogo, 55 z nalogo in korakom v istem sporočilu).
   - Skupaj 186 korakov. Izbor je isti kot v `scripts/meritve/pokritost-sodbe.mjs` (`nabori({ isto: true })`).
@@ -28,7 +32,11 @@
 - Commit `main`: 1195a29f4e4ddcbdf8aca650c1668b6fe9800a83. Stikala so privzeta kot v produkciji: `EVKLID_SODBA_CAS` je vklopljen, `EVKLID_NAMIGI_V2` izklopljen.
 - Vsak korak gre skozi pravo pot `server/app.js` v istem procesu, z začasno bazo in učencem SŠ 4. letnik VR, MAT, način A. Pot vključuje sodbo kode, SymPy, ponovni odgovor, opombo kode in skrite opombe.
 - Namesto modela odgovarja nadomestni inštruktor, ki je vedno enak (»potrdi« ali »zavrne«). Ključ API se izbriše, preden se aplikacija naloži. Plačano: 0,0000 $ (preverjeno v tabeli `usage`).
-- Ocenjevanje je programsko: opomba kode pod odgovorom in njena smer (»ne drži« ali »je pravilno«), skrita opomba `preverjen_racun` v sporočilu modelu, število klicev modela.
+- Ocenjevanje je programsko:
+  - opomba kode pod odgovorom in njena smer (»ne drži« ali »je pravilno«); splošna opomba »Ta ocena tvojega koraka morda ni pravilna« šteje v smeri proti inštruktorju;
+  - skrita opomba `preverjen_racun` ob koraku v sporočilu modelu;
+  - število klicev modela.
+- Preizkusni način (`EVKLID_MOCK=1`, brez `ANTHROPIC_API_KEY` in `ANTHROPIC_AUTH_TOKEN`) velja tudi za varnostni pregled in preverjanje v ozadju. SymPy ima v meritvi 20 s namesto 2,5 s, da prekoračen čas ne spremeni izida med zagoni.
 - Izid je ponovljiv: dva zaporedna zagona dasta enakih vseh 372 vrstic (razen časa).
 
 ## Izidi (skupaj)
@@ -36,12 +44,12 @@
 |---|---|---|---|---|
 | napačen korak, inštruktor potrdi: učenec vidi opombo kode | večje je boljše | 100 % | 0/122 | 1/122 (0,8 %; 0,1–4,5) |
 | pravilen korak, inštruktor potrdi: lažna opomba »ne drži« | manjše je boljše | 0 | 0/59 | 0/59 (0,0 %; 0,0–6,1) |
-| pravilen korak, inštruktor zavrne: učenec vidi, da je prav | večje je boljše | 100 % | 2/59 | 2/59 (3,4 %; 0,9–11,5) |
+| pravilen korak, inštruktor zavrne: učenec vidi, da je prav | večje je boljše | 100 % | 2/59 | 3/59 (5,1 %; 1,7–13,9) |
 | napačen korak, inštruktor zavrne: lažna opomba »je pravilno« | manjše je boljše | 0 | 0/122 | 0/122 (0,0 %; 0,0–3,1) |
 | koda pove modelu sodbo koraka | večje je boljše | 100 % | 11/186 (5,9 %) | 42/186 (22,6 %; 17,2–29,1) |
 | ponovni odgovor modela (en plačan klic več) | manjše je boljše pri enaki zaščiti | le ob prezrti sodbi | 10/372 | 30/372 (8,1 %; 5,7–11,3) |
 | korak brez odgovora | manjše je boljše | 0 | 0/372 | 0/372 |
-| čas koraka brez modela, mediana / p95 | manjše je boljše | < 500 / < 2000 ms | 10 / 77 ms | 16 / 124 ms |
+| čas koraka brez modela, mediana / p95 | manjše je boljše | < 500 / < 2000 ms | 10 / 70 ms | 11 / 104 ms |
 
 Po naborih (privzeto), koda pove modelu sodbo:
 - koraki: 6/7;

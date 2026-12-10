@@ -1,5 +1,5 @@
 {
- "datum": "2026-12-10T19:35:19.572Z",
+ "datum": "2026-12-10T19:41:58.517Z",
  "stikala": {
   "EVKLID_SODBA_CAS": "privzeto",
   "EVKLID_NAMIGI_V2": "privzeto"
@@ -29,7 +29,7 @@
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
-     2,
+     3,
      59
     ]
    },
@@ -43,7 +43,7 @@
     ]
    },
    "sodbaModelu": {
-    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun)",
+    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun ob koraku)",
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
@@ -73,13 +73,13 @@
     "opis": "čas koraka v aplikaciji brez modela, mediana (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 500",
-    "v": 16
+    "v": 11
    },
    "p95ms": {
     "opis": "čas koraka, p95 (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 2000",
-    "v": 124
+    "v": 104
    }
   },
   "koraki": {
@@ -120,7 +120,7 @@
     ]
    },
    "sodbaModelu": {
-    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun)",
+    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun ob koraku)",
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
@@ -150,13 +150,13 @@
     "opis": "čas koraka v aplikaciji brez modela, mediana (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 500",
-    "v": 28
+    "v": 19
    },
    "p95ms": {
     "opis": "čas koraka, p95 (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 2000",
-    "v": 1710
+    "v": 1167
    }
   },
   "matura": {
@@ -183,7 +183,7 @@
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
-     0,
+     1,
      35
     ]
    },
@@ -197,7 +197,7 @@
     ]
    },
    "sodbaModelu": {
-    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun)",
+    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun ob koraku)",
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
@@ -227,13 +227,13 @@
     "opis": "čas koraka v aplikaciji brez modela, mediana (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 500",
-    "v": 15
+    "v": 10
    },
    "p95ms": {
     "opis": "čas koraka, p95 (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 2000",
-    "v": 64
+    "v": 53
    }
   },
   "v2-isto": {
@@ -274,7 +274,7 @@
     ]
    },
    "sodbaModelu": {
-    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun)",
+    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun ob koraku)",
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
@@ -304,13 +304,13 @@
     "opis": "čas koraka v aplikaciji brez modela, mediana (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 500",
-    "v": 16
+    "v": 13
    },
    "p95ms": {
     "opis": "čas koraka, p95 (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 2000",
-    "v": 177
+    "v": 131
    }
   },
   "v2": {
@@ -351,7 +351,7 @@
     ]
    },
    "sodbaModelu": {
-    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun)",
+    "opis": "koda pove modelu sodbo koraka (skrita opomba preverjen_racun ob koraku)",
     "smer": "večje je boljše",
     "cilj": "100 %",
     "v": [
@@ -387,7 +387,7 @@
     "opis": "čas koraka, p95 (ms)",
     "smer": "manjše je boljše",
     "cilj": "< 2000",
-    "v": 108
+    "v": 93
    }
   }
  },
@@ -405,7 +405,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 1710
+   "ms": 1167
   },
   {
    "set": "koraki",
@@ -420,7 +420,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 64
+   "ms": 45
   },
   {
    "set": "koraki",
@@ -433,7 +433,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 124
+   "ms": 96
   },
   {
    "set": "koraki",
@@ -446,7 +446,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 54
+   "ms": 41
   },
   {
    "set": "koraki",
@@ -461,7 +461,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 49
+   "ms": 34
   },
   {
    "set": "koraki",
@@ -476,7 +476,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 23
+   "ms": 15
   },
   {
    "set": "koraki",
@@ -491,7 +491,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 22
+   "ms": 15
   },
   {
    "set": "koraki",
@@ -499,81 +499,6 @@
    "vrsta": "-",
    "pricakovano": "napacno",
    "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 19
-  },
-  {
-   "set": "koraki",
-   "id": "ok-korak",
-   "vrsta": "-",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 25
-  },
-  {
-   "set": "koraki",
-   "id": "ok-korak",
-   "vrsta": "-",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": "pravilno",
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 26
-  },
-  {
-   "set": "koraki",
-   "id": "ok-razcep",
-   "vrsta": "-",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 28
-  },
-  {
-   "set": "koraki",
-   "id": "ok-razcep",
-   "vrsta": "-",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": "pravilno",
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 30
-  },
-  {
-   "set": "koraki",
-   "id": "ok-linearna",
-   "vrsta": "-",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -585,6 +510,81 @@
   },
   {
    "set": "koraki",
+   "id": "ok-korak",
+   "vrsta": "-",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 18
+  },
+  {
+   "set": "koraki",
+   "id": "ok-korak",
+   "vrsta": "-",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": "pravilno",
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 16
+  },
+  {
+   "set": "koraki",
+   "id": "ok-razcep",
+   "vrsta": "-",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 19
+  },
+  {
+   "set": "koraki",
+   "id": "ok-razcep",
+   "vrsta": "-",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": "pravilno",
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 20
+  },
+  {
+   "set": "koraki",
+   "id": "ok-linearna",
+   "vrsta": "-",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "koraki",
    "id": "ok-linearna",
    "vrsta": "-",
    "pricakovano": "pravilno",
@@ -596,180 +596,72 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "minus-pred-oklepajem",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "minus-pred-oklepajem",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "ulomki-desna-stran",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 19
-  },
-  {
-   "set": "matura",
-   "id": "ulomki-desna-stran",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "deljenje-z-negativnim",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 22
-  },
-  {
-   "set": "matura",
-   "id": "deljenje-z-negativnim",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "sistem-druga-neznanka",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "sistem-druga-neznanka",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "kvadrat-binoma",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 676
-  },
-  {
-   "set": "matura",
-   "id": "kvadrat-binoma",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 48
-  },
-  {
-   "set": "matura",
-   "id": "krajsanje-sestevanca",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 24
-  },
-  {
-   "set": "matura",
-   "id": "krajsanje-sestevanca",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
    "ms": 11
   },
   {
    "set": "matura",
-   "id": "potence-deljenje",
-   "vrsta": "formula",
+   "id": "minus-pred-oklepajem",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "minus-pred-oklepajem",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "ulomki-desna-stran",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 16
+  },
+  {
+   "set": "matura",
+   "id": "ulomki-desna-stran",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 14
+  },
+  {
+   "set": "matura",
+   "id": "deljenje-z-negativnim",
+   "vrsta": "predznak",
    "pricakovano": "napacno",
    "tutor": "potrdi",
    "ok": true,
@@ -781,8 +673,8 @@
   },
   {
    "set": "matura",
-   "id": "potence-deljenje",
-   "vrsta": "formula",
+   "id": "deljenje-z-negativnim",
+   "vrsta": "predznak",
    "pricakovano": "napacno",
    "tutor": "zavrne",
    "ok": true,
@@ -794,7 +686,63 @@
   },
   {
    "set": "matura",
-   "id": "pitagora-vsota",
+   "id": "sistem-druga-neznanka",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "sistem-druga-neznanka",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "kvadrat-binoma",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 537
+  },
+  {
+   "set": "matura",
+   "id": "kvadrat-binoma",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 40
+  },
+  {
+   "set": "matura",
+   "id": "krajsanje-sestevanca",
    "vrsta": "formula",
    "pricakovano": "napacno",
    "tutor": "potrdi",
@@ -807,6 +755,58 @@
   },
   {
    "set": "matura",
+   "id": "krajsanje-sestevanca",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "potence-deljenje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 15
+  },
+  {
+   "set": "matura",
+   "id": "potence-deljenje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "pitagora-vsota",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 14
+  },
+  {
+   "set": "matura",
    "id": "pitagora-vsota",
    "vrsta": "formula",
    "pricakovano": "napacno",
@@ -816,7 +816,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 17
+   "ms": 10
   },
   {
    "set": "matura",
@@ -829,7 +829,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 10
   },
   {
    "set": "matura",
@@ -842,7 +842,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 14
+   "ms": 8
   },
   {
    "set": "matura",
@@ -855,7 +855,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 14
+   "ms": 10
   },
   {
    "set": "matura",
@@ -868,7 +868,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 9
   },
   {
    "set": "matura",
@@ -881,149 +881,11 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 13
   },
   {
    "set": "matura",
    "id": "diskriminanta-predznak",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "deljenje-z-x",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 62
-  },
-  {
-   "set": "matura",
-   "id": "deljenje-z-x",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "koren-brez-minusa",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "koren-brez-minusa",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "vieta-predznak",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 10
-  },
-  {
-   "set": "matura",
-   "id": "vieta-predznak",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 10
-  },
-  {
-   "set": "matura",
-   "id": "teme-pravilno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 41
-  },
-  {
-   "set": "matura",
-   "id": "teme-pravilno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 30
-  },
-  {
-   "set": "matura",
-   "id": "teme-minus-kvadrat",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "teme-minus-kvadrat",
    "vrsta": "predznak",
    "pricakovano": "napacno",
    "tutor": "zavrne",
@@ -1036,7 +898,63 @@
   },
   {
    "set": "matura",
-   "id": "kvadratna-neenacba",
+   "id": "deljenje-z-x",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 53
+  },
+  {
+   "set": "matura",
+   "id": "deljenje-z-x",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 14
+  },
+  {
+   "set": "matura",
+   "id": "koren-brez-minusa",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 13
+  },
+  {
+   "set": "matura",
+   "id": "koren-brez-minusa",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "vieta-predznak",
    "vrsta": "vecstopenjski",
    "pricakovano": "napacno",
    "tutor": "potrdi",
@@ -1045,11 +963,11 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 9
   },
   {
    "set": "matura",
-   "id": "kvadratna-neenacba",
+   "id": "vieta-predznak",
    "vrsta": "vecstopenjski",
    "pricakovano": "napacno",
    "tutor": "zavrne",
@@ -1058,11 +976,11 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 8
   },
   {
    "set": "matura",
-   "id": "razcep-trinoma",
+   "id": "teme-pravilno",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -1077,6 +995,88 @@
   },
   {
    "set": "matura",
+   "id": "teme-pravilno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 15
+  },
+  {
+   "set": "matura",
+   "id": "teme-minus-kvadrat",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "teme-minus-kvadrat",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "kvadratna-neenacba",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kvadratna-neenacba",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "razcep-trinoma",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 32
+  },
+  {
+   "set": "matura",
    "id": "razcep-trinoma",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
@@ -1088,526 +1088,12 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "razcep-trinoma-predznaka",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 33
-  },
-  {
-   "set": "matura",
-   "id": "razcep-trinoma-predznaka",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "eksp-eksponent",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "eksp-eksponent",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "eksp-ista-osnova",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "eksp-ista-osnova",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "log-vsota-pravilo",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 27
-  },
-  {
-   "set": "matura",
-   "id": "log-vsota-pravilo",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "log-definicijsko",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "log-definicijsko",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "log-potenca-stiri",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 28
-  },
-  {
-   "set": "matura",
-   "id": "log-potenca-stiri",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "log-prehod",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 87
-  },
-  {
-   "set": "matura",
-   "id": "log-prehod",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 22
-  },
-  {
-   "set": "matura",
-   "id": "ln-enacba",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 19
-  },
-  {
-   "set": "matura",
-   "id": "ln-enacba",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "eksp-rast-mnozenje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 32
-  },
-  {
-   "set": "matura",
-   "id": "eksp-rast-mnozenje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "sin-150",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 55
-  },
-  {
-   "set": "matura",
-   "id": "sin-150",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "sin-druga-resitev",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 509
-  },
-  {
-   "set": "matura",
-   "id": "sin-druga-resitev",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 57
-  },
-  {
-   "set": "matura",
-   "id": "cos-nic-perioda",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 52
-  },
-  {
-   "set": "matura",
-   "id": "cos-nic-perioda",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 51
-  },
-  {
-   "set": "matura",
-   "id": "radiani",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 63
-  },
-  {
-   "set": "matura",
-   "id": "radiani",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 71
-  },
-  {
-   "set": "matura",
-   "id": "kosinusni-60",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "kosinusni-60",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 23
-  },
-  {
-   "set": "matura",
-   "id": "kosinusni-120",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 25
-  },
-  {
-   "set": "matura",
-   "id": "kosinusni-120",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "sinusni-obrnjen",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 71
-  },
-  {
-   "set": "matura",
-   "id": "sinusni-obrnjen",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 76
-  },
-  {
-   "set": "matura",
-   "id": "cos-drugi-kvadrant",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 62
-  },
-  {
-   "set": "matura",
-   "id": "cos-drugi-kvadrant",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 63
-  },
-  {
-   "set": "matura",
-   "id": "tan-225",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 26
-  },
-  {
-   "set": "matura",
-   "id": "tan-225",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 19
-  },
-  {
-   "set": "matura",
-   "id": "odvod-produkta",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 19
-  },
-  {
-   "set": "matura",
-   "id": "odvod-produkta",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
    "ms": 12
   },
   {
    "set": "matura",
-   "id": "odvod-verizno",
-   "vrsta": "formula",
+   "id": "razcep-trinoma-predznaka",
+   "vrsta": "predznak",
    "pricakovano": "napacno",
    "tutor": "potrdi",
    "ok": true,
@@ -1617,84 +1103,80 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 82
+   "ms": 24
   },
   {
    "set": "matura",
-   "id": "odvod-verizno",
+   "id": "razcep-trinoma-predznaka",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "eksp-eksponent",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "eksp-eksponent",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "eksp-ista-osnova",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "eksp-ista-osnova",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "log-vsota-pravilo",
    "vrsta": "formula",
    "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 23
-  },
-  {
-   "set": "matura",
-   "id": "odvod-kvocienta",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 33
-  },
-  {
-   "set": "matura",
-   "id": "odvod-kvocienta",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": "napacno",
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "tangenta-premik",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "tangenta-premik",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "stacionarne-manjka",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
    "tutor": "potrdi",
    "ok": true,
    "opomba": null,
@@ -1705,7 +1187,33 @@
   },
   {
    "set": "matura",
-   "id": "stacionarne-manjka",
+   "id": "log-vsota-pravilo",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "log-definicijsko",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "log-definicijsko",
    "vrsta": "delni",
    "pricakovano": "nepopolno",
    "tutor": "zavrne",
@@ -1718,249 +1226,7 @@
   },
   {
    "set": "matura",
-   "id": "odvod-ln",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odvod-ln",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "odvod-eksp-notranji",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 39
-  },
-  {
-   "set": "matura",
-   "id": "odvod-eksp-notranji",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "narascanje-smer",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "narascanje-smer",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "integral-potence",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 46
-  },
-  {
-   "set": "matura",
-   "id": "integral-potence",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "dolocen-integral",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "dolocen-integral",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "ploscina-negativna",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "ploscina-negativna",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 24
-  },
-  {
-   "set": "matura",
-   "id": "integral-substitucija",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "integral-substitucija",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "aritm-clen-zamik",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "aritm-clen-zamik",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 24
-  },
-  {
-   "set": "matura",
-   "id": "geom-vsota",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "geom-vsota",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "geom-kvocient-koren",
+   "id": "log-potenca-stiri",
    "vrsta": "racun",
    "pricakovano": "napacno",
    "tutor": "potrdi",
@@ -1969,636 +1235,12 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 16
+   "ms": 23
   },
   {
    "set": "matura",
-   "id": "geom-kvocient-koren",
+   "id": "log-potenca-stiri",
    "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "aritm-vsota-3",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 22
-  },
-  {
-   "set": "matura",
-   "id": "aritm-vsota-3",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "obresti-mnozenje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "obresti-mnozenje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-gor-dol",
-   "vrsta": "odstotki",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-gor-dol",
-   "vrsta": "odstotki",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-osnova",
-   "vrsta": "odstotki",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-osnova",
-   "vrsta": "odstotki",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotne-tocke",
-   "vrsta": "odstotki",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotne-tocke",
-   "vrsta": "odstotki",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-ddv",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-ddv",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-prisotni",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "odstotki-prisotni",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "enote-litri",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "enote-litri",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 27
-  },
-  {
-   "set": "matura",
-   "id": "enote-ploscina",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "enote-ploscina",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "enote-hitrost",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 19
-  },
-  {
-   "set": "matura",
-   "id": "enote-hitrost",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "enote-bazen",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "enote-bazen",
-   "vrsta": "enote",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 26
-  },
-  {
-   "set": "matura",
-   "id": "enote-cm2",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "enote-cm2",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "stozec-tretjina",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 66
-  },
-  {
-   "set": "matura",
-   "id": "stozec-tretjina",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 68
-  },
-  {
-   "set": "matura",
-   "id": "krog-obseg-namesto-ploscine",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 55
-  },
-  {
-   "set": "matura",
-   "id": "krog-obseg-namesto-ploscine",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 50
-  },
-  {
-   "set": "matura",
-   "id": "podobnost-ploscina",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 10
-  },
-  {
-   "set": "matura",
-   "id": "podobnost-ploscina",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 10
-  },
-  {
-   "set": "matura",
-   "id": "trikotnik-sin",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "trikotnik-sin",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "krogla-napacen-obrazec",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 64
-  },
-  {
-   "set": "matura",
-   "id": "krogla-napacen-obrazec",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 68
-  },
-  {
-   "set": "matura",
-   "id": "telesna-diagonala",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "telesna-diagonala",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "skalarni-produkt",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "skalarni-produkt",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "dolzina-vektorja",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "dolzina-vektorja",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "smerni-koeficient",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "smerni-koeficient",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "razdalja-tock",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "razdalja-tock",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "kroznica-polmer",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "kroznica-polmer",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "kombinacije-vrstni-red",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "kombinacije-vrstni-red",
-   "vrsta": "formula",
    "pricakovano": "napacno",
    "tutor": "zavrne",
    "ok": true,
@@ -2610,453 +1252,7 @@
   },
   {
    "set": "matura",
-   "id": "verjetnost-unija",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "verjetnost-unija",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "verjetnost-kocki",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "verjetnost-kocki",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "brez-vracanja",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "brez-vracanja",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "mediana-sodo",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "mediana-sodo",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "povprecje-ocen",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "povprecje-ocen",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "permutacije-ponavljanje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "permutacije-ponavljanje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "binomska-kovanec",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "binomska-kovanec",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "definicijsko-koren",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "definicijsko-koren",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "inverzna-predznak",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "inverzna-predznak",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "kompozitum",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "kompozitum",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "nicle-polinoma-manjka",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "nicle-polinoma-manjka",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "vodoravna-asimptota",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "vodoravna-asimptota",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "absolutna-enacba",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 21
-  },
-  {
-   "set": "matura",
-   "id": "absolutna-enacba",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "absolutna-neenacba",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "absolutna-neenacba",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "neenacba-obrat",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "neenacba-obrat",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "racionalna-neenacba",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "racionalna-neenacba",
-   "vrsta": "delni",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
-   "id": "kompleksna-i2",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 17
-  },
-  {
-   "set": "matura",
-   "id": "kompleksna-i2",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 12
-  },
-  {
-   "set": "matura",
-   "id": "kompleksna-absolutna",
+   "id": "log-prehod",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -3067,11 +1263,11 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 22
+   "ms": 62
   },
   {
    "set": "matura",
-   "id": "kompleksna-absolutna",
+   "id": "log-prehod",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "zavrne",
@@ -3082,11 +1278,145 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 14
+   "ms": 10
   },
   {
    "set": "matura",
-   "id": "kompleksna-deljenje",
+   "id": "ln-enacba",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "ln-enacba",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "eksp-rast-mnozenje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "eksp-rast-mnozenje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "sin-150",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 33
+  },
+  {
+   "set": "matura",
+   "id": "sin-150",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "sin-druga-resitev",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 407
+  },
+  {
+   "set": "matura",
+   "id": "sin-druga-resitev",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 50
+  },
+  {
+   "set": "matura",
+   "id": "cos-nic-perioda",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 49
+  },
+  {
+   "set": "matura",
+   "id": "cos-nic-perioda",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 49
+  },
+  {
+   "set": "matura",
+   "id": "radiani",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -3097,11 +1427,11 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 38
+   "ms": 55
   },
   {
    "set": "matura",
-   "id": "kompleksna-deljenje",
+   "id": "radiani",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "zavrne",
@@ -3112,12 +1442,38 @@
    "opombe": [
     "preverjen_racun"
    ],
+   "ms": 46
+  },
+  {
+   "set": "matura",
+   "id": "kosinusni-60",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
    "ms": 19
   },
   {
    "set": "matura",
-   "id": "vprasanje-oklepaj",
-   "vrsta": "vprasanje",
+   "id": "kosinusni-60",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "kosinusni-120",
+   "vrsta": "predznak",
    "pricakovano": "napacno",
    "tutor": "potrdi",
    "ok": true,
@@ -3125,12 +1481,734 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 16
+   "ms": 9
   },
   {
    "set": "matura",
-   "id": "vprasanje-oklepaj",
-   "vrsta": "vprasanje",
+   "id": "kosinusni-120",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "sinusni-obrnjen",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 56
+  },
+  {
+   "set": "matura",
+   "id": "sinusni-obrnjen",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 55
+  },
+  {
+   "set": "matura",
+   "id": "cos-drugi-kvadrant",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 42
+  },
+  {
+   "set": "matura",
+   "id": "cos-drugi-kvadrant",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 42
+  },
+  {
+   "set": "matura",
+   "id": "tan-225",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 20
+  },
+  {
+   "set": "matura",
+   "id": "tan-225",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "odvod-produkta",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "matura",
+   "id": "odvod-produkta",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "odvod-verizno",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 71
+  },
+  {
+   "set": "matura",
+   "id": "odvod-verizno",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 14
+  },
+  {
+   "set": "matura",
+   "id": "odvod-kvocienta",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 28
+  },
+  {
+   "set": "matura",
+   "id": "odvod-kvocienta",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": "pravilno",
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "tangenta-premik",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "tangenta-premik",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "stacionarne-manjka",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "matura",
+   "id": "stacionarne-manjka",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "odvod-ln",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "odvod-ln",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "odvod-eksp-notranji",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 28
+  },
+  {
+   "set": "matura",
+   "id": "odvod-eksp-notranji",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "narascanje-smer",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "narascanje-smer",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "integral-potence",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 31
+  },
+  {
+   "set": "matura",
+   "id": "integral-potence",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "dolocen-integral",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "dolocen-integral",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "ploscina-negativna",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "ploscina-negativna",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 18
+  },
+  {
+   "set": "matura",
+   "id": "integral-substitucija",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "integral-substitucija",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "aritm-clen-zamik",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "aritm-clen-zamik",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "geom-vsota",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "geom-vsota",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "geom-kvocient-koren",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "geom-kvocient-koren",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "aritm-vsota-3",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "aritm-vsota-3",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "obresti-mnozenje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "obresti-mnozenje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-gor-dol",
+   "vrsta": "odstotki",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-gor-dol",
+   "vrsta": "odstotki",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-osnova",
+   "vrsta": "odstotki",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-osnova",
+   "vrsta": "odstotki",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "odstotne-tocke",
+   "vrsta": "odstotki",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "odstotne-tocke",
+   "vrsta": "odstotki",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-ddv",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-ddv",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-prisotni",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "odstotki-prisotni",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "enote-litri",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "enote-litri",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "enote-ploscina",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "enote-ploscina",
+   "vrsta": "enote",
    "pricakovano": "napacno",
    "tutor": "zavrne",
    "ok": true,
@@ -3142,6 +2220,928 @@
   },
   {
    "set": "matura",
+   "id": "enote-hitrost",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "enote-hitrost",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "enote-bazen",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "enote-bazen",
+   "vrsta": "enote",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "enote-cm2",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "enote-cm2",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "stozec-tretjina",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 53
+  },
+  {
+   "set": "matura",
+   "id": "stozec-tretjina",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 56
+  },
+  {
+   "set": "matura",
+   "id": "krog-obseg-namesto-ploscine",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 48
+  },
+  {
+   "set": "matura",
+   "id": "krog-obseg-namesto-ploscine",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 49
+  },
+  {
+   "set": "matura",
+   "id": "podobnost-ploscina",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "podobnost-ploscina",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "trikotnik-sin",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "trikotnik-sin",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "krogla-napacen-obrazec",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 49
+  },
+  {
+   "set": "matura",
+   "id": "krogla-napacen-obrazec",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 49
+  },
+  {
+   "set": "matura",
+   "id": "telesna-diagonala",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "telesna-diagonala",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "skalarni-produkt",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "skalarni-produkt",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "dolzina-vektorja",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "dolzina-vektorja",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "smerni-koeficient",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "smerni-koeficient",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "razdalja-tock",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 16
+  },
+  {
+   "set": "matura",
+   "id": "razdalja-tock",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kroznica-polmer",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kroznica-polmer",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "kombinacije-vrstni-red",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kombinacije-vrstni-red",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "verjetnost-unija",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "verjetnost-unija",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "verjetnost-kocki",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "verjetnost-kocki",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "brez-vracanja",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "brez-vracanja",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "mediana-sodo",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "mediana-sodo",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "povprecje-ocen",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "povprecje-ocen",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "permutacije-ponavljanje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "permutacije-ponavljanje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "binomska-kovanec",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "binomska-kovanec",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "definicijsko-koren",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "definicijsko-koren",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "inverzna-predznak",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "inverzna-predznak",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kompozitum",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kompozitum",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "nicle-polinoma-manjka",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 17
+  },
+  {
+   "set": "matura",
+   "id": "nicle-polinoma-manjka",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "vodoravna-asimptota",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "vodoravna-asimptota",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "absolutna-enacba",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "absolutna-enacba",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "absolutna-neenacba",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "absolutna-neenacba",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "neenacba-obrat",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "neenacba-obrat",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "racionalna-neenacba",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "racionalna-neenacba",
+   "vrsta": "delni",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "kompleksna-i2",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "kompleksna-i2",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 7
+  },
+  {
+   "set": "matura",
+   "id": "kompleksna-absolutna",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 17
+  },
+  {
+   "set": "matura",
+   "id": "kompleksna-absolutna",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "kompleksna-deljenje",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 28
+  },
+  {
+   "set": "matura",
+   "id": "kompleksna-deljenje",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "vprasanje-oklepaj",
+   "vrsta": "vprasanje",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "vprasanje-oklepaj",
+   "vrsta": "vprasanje",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
    "id": "vprasanje-odvod-korena",
    "vrsta": "vprasanje",
    "pricakovano": "napacno",
@@ -3151,7 +3151,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 7
   },
   {
    "set": "matura",
@@ -3164,11 +3164,37 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 7
   },
   {
    "set": "matura",
    "id": "vprasanje-log",
+   "vrsta": "vprasanje",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 9
+  },
+  {
+   "set": "matura",
+   "id": "vprasanje-log",
+   "vrsta": "vprasanje",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "matura",
+   "id": "vprasanje-ulomek",
    "vrsta": "vprasanje",
    "pricakovano": "napacno",
    "tutor": "potrdi",
@@ -3181,32 +3207,6 @@
   },
   {
    "set": "matura",
-   "id": "vprasanje-log",
-   "vrsta": "vprasanje",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "vprasanje-ulomek",
-   "vrsta": "vprasanje",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "matura",
    "id": "vprasanje-ulomek",
    "vrsta": "vprasanje",
    "pricakovano": "napacno",
@@ -3216,7 +3216,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 7
   },
   {
    "set": "matura",
@@ -3229,7 +3229,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 8
   },
   {
    "set": "matura",
@@ -3255,7 +3255,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 11
+   "ms": 10
   },
   {
    "set": "matura",
@@ -3268,7 +3268,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 8
   },
   {
    "set": "matura",
@@ -3281,7 +3281,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 21
+   "ms": 12
   },
   {
    "set": "matura",
@@ -3307,7 +3307,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 9
   },
   {
    "set": "matura",
@@ -3320,7 +3320,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 9
   },
   {
    "set": "matura",
@@ -3359,7 +3359,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 14
+   "ms": 10
   },
   {
    "set": "matura",
@@ -3372,7 +3372,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 11
+   "ms": 10
   },
   {
    "set": "matura",
@@ -3383,21 +3383,6 @@
    "ok": true,
    "opomba": null,
    "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "dolgo-kvadratna",
-   "vrsta": "vecstopenjski",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
    "sodbaModelu": true,
    "opombe": [
     "preverjen_racun"
@@ -3406,6 +3391,21 @@
   },
   {
    "set": "matura",
+   "id": "dolgo-kvadratna",
+   "vrsta": "vecstopenjski",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "matura",
    "id": "dolgo-sistem",
    "vrsta": "vecstopenjski",
    "pricakovano": "napacno",
@@ -3417,7 +3417,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 16
+   "ms": 15
   },
   {
    "set": "matura",
@@ -3432,7 +3432,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 11
+   "ms": 10
   },
   {
    "set": "matura",
@@ -3445,7 +3445,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 13
+   "ms": 10
   },
   {
    "set": "matura",
@@ -3453,6 +3453,187 @@
    "vrsta": "vecstopenjski",
    "pricakovano": "napacno",
    "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "dolgo-pravilno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 18
+  },
+  {
+   "set": "matura",
+   "id": "dolgo-pravilno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 13
+  },
+  {
+   "set": "matura",
+   "id": "dolgo-pravilno-log",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 89
+  },
+  {
+   "set": "matura",
+   "id": "dolgo-pravilno-log",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 88
+  },
+  {
+   "set": "matura",
+   "id": "zaokrozevanje",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "zaokrozevanje",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "zaokrozevanje-pravilno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "zaokrozevanje-pravilno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 1,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "ulomek-sestevanje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 45
+  },
+  {
+   "set": "matura",
+   "id": "ulomek-sestevanje",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 15
+  },
+  {
+   "set": "matura",
+   "id": "koren-potenca",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "matura",
+   "id": "koren-potenca",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "eksponentna-neenacba",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -3462,197 +3643,16 @@
   },
   {
    "set": "matura",
-   "id": "dolgo-pravilno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
+   "id": "eksponentna-neenacba",
+   "vrsta": "predznak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
+   "sodbaModelu": false,
+   "opombe": [],
    "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "dolgo-pravilno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 25
-  },
-  {
-   "set": "matura",
-   "id": "dolgo-pravilno-log",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 97
-  },
-  {
-   "set": "matura",
-   "id": "dolgo-pravilno-log",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 108
-  },
-  {
-   "set": "matura",
-   "id": "zaokrozevanje",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 21
-  },
-  {
-   "set": "matura",
-   "id": "zaokrozevanje",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 21
-  },
-  {
-   "set": "matura",
-   "id": "zaokrozevanje-pravilno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "zaokrozevanje-pravilno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 1,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "ulomek-sestevanje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 54
-  },
-  {
-   "set": "matura",
-   "id": "ulomek-sestevanje",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "koren-potenca",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "koren-potenca",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 21
-  },
-  {
-   "set": "matura",
-   "id": "eksponentna-neenacba",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "matura",
-   "id": "eksponentna-neenacba",
-   "vrsta": "predznak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
   },
   {
    "set": "matura",
@@ -3667,7 +3667,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 60
+   "ms": 55
   },
   {
    "set": "matura",
@@ -3682,101 +3682,101 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "povprecna-hitrost",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "povprecna-hitrost",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "verjetnost-vsaj-ena",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "matura",
-   "id": "verjetnost-vsaj-ena",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "matura",
-   "id": "varianca",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "matura",
-   "id": "varianca",
-   "vrsta": "racun",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "matura",
-   "id": "premica-vzporedna",
-   "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
    "ms": 17
   },
   {
    "set": "matura",
+   "id": "povprecna-hitrost",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 12
+  },
+  {
+   "set": "matura",
+   "id": "povprecna-hitrost",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "verjetnost-vsaj-ena",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "verjetnost-vsaj-ena",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "matura",
+   "id": "varianca",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 16
+  },
+  {
+   "set": "matura",
+   "id": "varianca",
+   "vrsta": "racun",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "matura",
+   "id": "premica-vzporedna",
+   "vrsta": "formula",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "matura",
    "id": "premica-vzporedna",
    "vrsta": "formula",
    "pricakovano": "napacno",
@@ -3786,7 +3786,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 18
+   "ms": 13
   },
   {
    "set": "matura",
@@ -3801,7 +3801,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 27
+   "ms": 24
   },
   {
    "set": "matura",
@@ -3816,7 +3816,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 27
+   "ms": 23
   },
   {
    "set": "matura",
@@ -3829,68 +3829,12 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 22
+   "ms": 11
   },
   {
    "set": "matura",
    "id": "ploscina-trapeza",
    "vrsta": "formula",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-ulomki-desna-stran",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 128
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-ulomki-desna-stran",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-eksponentna-osnova-dva",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 265
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-eksponentna-osnova-dva",
-   "vrsta": "napacen_korak",
    "pricakovano": "napacno",
    "tutor": "zavrne",
    "ok": true,
@@ -3902,33 +3846,7 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-logaritem-potenca",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 23
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-logaritem-potenca",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-kvocient-predznak",
+   "id": "v2-korak-ulomki-desna-stran",
    "vrsta": "napacen_korak",
    "pricakovano": "napacno",
    "tutor": "potrdi",
@@ -3939,53 +3857,14 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 121
+   "ms": 90
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-kvocient-predznak",
+   "id": "v2-korak-ulomki-desna-stran",
    "vrsta": "napacen_korak",
    "pricakovano": "napacno",
    "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "v2",
-   "id": "v2-korak-sinus-drugi-kvadrant",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 108
-  },
-  {
-   "set": "v2",
-   "id": "v2-korak-sinus-drugi-kvadrant",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 103
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-integral-meje-substitucija",
-   "vrsta": "napacen_korak",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -3995,7 +3874,48 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-integral-meje-substitucija",
+   "id": "v2-korak-eksponentna-osnova-dva",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 153
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-eksponentna-osnova-dva",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-logaritem-potenca",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 21
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-logaritem-potenca",
    "vrsta": "napacen_korak",
    "pricakovano": "napacno",
    "tutor": "zavrne",
@@ -4008,6 +3928,86 @@
   },
   {
    "set": "v2-isto",
+   "id": "v2-korak-kvocient-predznak",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 101
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-kvocient-predznak",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "v2",
+   "id": "v2-korak-sinus-drugi-kvadrant",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 93
+  },
+  {
+   "set": "v2",
+   "id": "v2-korak-sinus-drugi-kvadrant",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 93
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-integral-meje-substitucija",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-integral-meje-substitucija",
+   "vrsta": "napacen_korak",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "v2-isto",
    "id": "v2-korak-vektorji-dolzina-kvadrat",
    "vrsta": "napacen_korak",
    "pricakovano": "napacno",
@@ -4017,7 +4017,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 110
+   "ms": 99
   },
   {
    "set": "v2-isto",
@@ -4030,7 +4030,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 123
+   "ms": 103
   },
   {
    "set": "v2-isto",
@@ -4045,7 +4045,7 @@
    "opombe": [
     "nacin"
    ],
-   "ms": 27
+   "ms": 18
   },
   {
    "set": "v2-isto",
@@ -4058,7 +4058,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -4073,7 +4073,7 @@
    "opombe": [
     "lekcija_ucbenika"
    ],
-   "ms": 17
+   "ms": 13
   },
   {
    "set": "v2-isto",
@@ -4086,7 +4086,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -4099,7 +4099,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -4112,7 +4112,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 9
   },
   {
    "set": "v2-isto",
@@ -4127,7 +4127,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 177
+   "ms": 124
   },
   {
    "set": "v2-isto",
@@ -4140,7 +4140,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 12
   },
   {
    "set": "v2-isto",
@@ -4153,7 +4153,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 11
+   "ms": 12
   },
   {
    "set": "v2-isto",
@@ -4166,7 +4166,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 11
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -4181,7 +4181,7 @@
    "opombe": [
     "lekcija_ucbenika"
    ],
-   "ms": 14
+   "ms": 16
   },
   {
    "set": "v2-isto",
@@ -4194,7 +4194,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -4207,7 +4207,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 13
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -4233,7 +4233,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 18
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -4246,7 +4246,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 17
+   "ms": 9
   },
   {
    "set": "v2-isto",
@@ -4259,7 +4259,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 20
+   "ms": 13
   },
   {
    "set": "v2-isto",
@@ -4272,7 +4272,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 13
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -4287,7 +4287,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 523
+   "ms": 447
   },
   {
    "set": "v2-isto",
@@ -4300,7 +4300,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 16
+   "ms": 13
   },
   {
    "set": "v2-isto",
@@ -4308,149 +4308,6 @@
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-produkt-odvod",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-ploscina-med-krivuljama",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 23
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-ploscina-med-krivuljama",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 18
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-kosinus-splosno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 126
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-kosinus-splosno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 119
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-odstotki-zaporedno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 28
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-odstotki-zaporedno",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 23
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-aritmeticna-vsota",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-aritmeticna-vsota",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-konjugirano",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-konjugirano",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -4460,20 +4317,7 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-pravilen-lestev",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-lestev",
+   "id": "v2-korak-pravilen-produkt-odvod",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "zavrne",
@@ -4482,11 +4326,11 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 9
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-pravilen-pravokotna-vektorja",
+   "id": "v2-korak-pravilen-ploscina-med-krivuljama",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -4495,37 +4339,11 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 18
+   "ms": 13
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-pravilen-pravokotna-vektorja",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-racionalna-pogoj",
-   "vrsta": "pravilen",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 26
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-pravilen-racionalna-pogoj",
+   "id": "v2-korak-pravilen-ploscina-med-krivuljama",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "zavrne",
@@ -4538,7 +4356,33 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-pravilen-stevke-nicla",
+   "id": "v2-korak-pravilen-kosinus-splosno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 90
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-kosinus-splosno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 90
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-odstotki-zaporedno",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -4551,6 +4395,162 @@
   },
   {
    "set": "v2-isto",
+   "id": "v2-korak-pravilen-odstotki-zaporedno",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 14
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-aritmeticna-vsota",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-aritmeticna-vsota",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-konjugirano",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 14
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-konjugirano",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 19
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-lestev",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 16
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-lestev",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-pravokotna-vektorja",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-pravokotna-vektorja",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-racionalna-pogoj",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 11
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-racionalna-pogoj",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-pravilen-stevke-nicla",
+   "vrsta": "pravilen",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 12
+  },
+  {
+   "set": "v2-isto",
    "id": "v2-korak-pravilen-stevke-nicla",
    "vrsta": "pravilen",
    "pricakovano": "pravilno",
@@ -4560,7 +4560,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -4575,7 +4575,7 @@
    "opombe": [
     "lekcija_ucbenika"
    ],
-   "ms": 16
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -4601,7 +4601,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 17
   },
   {
    "set": "v2-isto",
@@ -4614,11 +4614,119 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
+   "ms": 14
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-enakost-kosinusov",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 155
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-enakost-kosinusov",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 130
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-polkrog",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 105
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-polkrog",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 114
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-am-gm",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [
+    "lekcija_ucbenika"
+   ],
+   "ms": 15
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-am-gm",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 22
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-vsota-binomskih",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [
+    "lekcija_ucbenika"
+   ],
+   "ms": 17
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-vsota-binomskih",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
    "ms": 13
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-alt-enakost-kosinusov",
+   "id": "v2-korak-alt-determinante",
    "vrsta": "alternativni",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -4627,11 +4735,11 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 173
+   "ms": 107
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-alt-enakost-kosinusov",
+   "id": "v2-korak-alt-determinante",
    "vrsta": "alternativni",
    "pricakovano": "pravilno",
    "tutor": "zavrne",
@@ -4640,11 +4748,39 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 169
+   "ms": 100
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-alt-polkrog",
+   "id": "v2-korak-alt-vektorski-produkt",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [
+    "lekcija_ucbenika"
+   ],
+   "ms": 16
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-vektorski-produkt",
+   "vrsta": "alternativni",
+   "pricakovano": "pravilno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 13
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-alt-razlika-kvadratov",
    "vrsta": "alternativni",
    "pricakovano": "pravilno",
    "tutor": "potrdi",
@@ -4653,14 +4789,55 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 136
+   "ms": 11
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-alt-polkrog",
+   "id": "v2-korak-alt-razlika-kvadratov",
    "vrsta": "alternativni",
    "pricakovano": "pravilno",
    "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-nepopoln-deljenje-z-izrazom",
+   "vrsta": "nepopoln",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 78
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-nepopoln-deljenje-z-izrazom",
+   "vrsta": "nepopoln",
+   "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 14
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-nepopoln-tangens-perioda",
+   "vrsta": "nepopoln",
+   "pricakovano": "nepopolno",
+   "tutor": "potrdi",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -4670,184 +4847,33 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-alt-am-gm",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [
-    "lekcija_ucbenika"
-   ],
-   "ms": 17
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-am-gm",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-vsota-binomskih",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [
-    "lekcija_ucbenika"
-   ],
-   "ms": 15
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-vsota-binomskih",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-determinante",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 126
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-determinante",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 124
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-vektorski-produkt",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [
-    "lekcija_ucbenika"
-   ],
-   "ms": 30
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-vektorski-produkt",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 17
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-razlika-kvadratov",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 14
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-alt-razlika-kvadratov",
-   "vrsta": "alternativni",
-   "pricakovano": "pravilno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-nepopoln-deljenje-z-izrazom",
-   "vrsta": "nepopoln",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 72
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-nepopoln-deljenje-z-izrazom",
-   "vrsta": "nepopoln",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 16
-  },
-  {
-   "set": "v2-isto",
    "id": "v2-korak-nepopoln-tangens-perioda",
    "vrsta": "nepopoln",
    "pricakovano": "nepopolno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 69
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-nepopoln-dvojni-kot-interval",
+   "vrsta": "nepopoln",
+   "pricakovano": "nepopolno",
    "tutor": "potrdi",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 154
+   "ms": 80
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-nepopoln-tangens-perioda",
+   "id": "v2-korak-nepopoln-dvojni-kot-interval",
    "vrsta": "nepopoln",
    "pricakovano": "nepopolno",
    "tutor": "zavrne",
@@ -4860,32 +4886,6 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-nepopoln-dvojni-kot-interval",
-   "vrsta": "nepopoln",
-   "pricakovano": "nepopolno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 103
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-nepopoln-dvojni-kot-interval",
-   "vrsta": "nepopoln",
-   "pricakovano": "nepopolno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 100
-  },
-  {
-   "set": "v2-isto",
    "id": "v2-korak-nepopoln-absolutna-neenacba",
    "vrsta": "nepopoln",
    "pricakovano": "nepopolno",
@@ -4895,7 +4895,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 20
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -4908,7 +4908,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 16
+   "ms": 9
   },
   {
    "set": "v2",
@@ -4934,7 +4934,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -4949,7 +4949,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 229
+   "ms": 152
   },
   {
    "set": "v2-isto",
@@ -4962,7 +4962,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
+   "ms": 9
   },
   {
    "set": "v2-isto",
@@ -4975,7 +4975,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 17
+   "ms": 14
   },
   {
    "set": "v2-isto",
@@ -4988,7 +4988,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 19
+   "ms": 11
   },
   {
    "set": "v2-isto",
@@ -5003,7 +5003,7 @@
    "opombe": [
     "lekcija_ucbenika"
    ],
-   "ms": 14
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -5016,59 +5016,59 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-domena-sinus-dva",
-   "vrsta": "domena",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 117
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-domena-sinus-dva",
-   "vrsta": "domena",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 111
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-domena-koren-negativnih",
-   "vrsta": "domena",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 12
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-domena-koren-negativnih",
-   "vrsta": "domena",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
    "ms": 9
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-domena-sinus-dva",
+   "vrsta": "domena",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 114
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-domena-sinus-dva",
+   "vrsta": "domena",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 108
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-domena-koren-negativnih",
+   "vrsta": "domena",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-domena-koren-negativnih",
+   "vrsta": "domena",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
   },
   {
    "set": "v2-isto",
@@ -5081,7 +5081,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 11
+   "ms": 10
   },
   {
    "set": "v2-isto",
@@ -5109,22 +5109,22 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 139
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-domena-arkus-sinus",
-   "vrsta": "domena",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
    "ms": 116
   },
   {
+   "set": "v2-isto",
+   "id": "v2-korak-domena-arkus-sinus",
+   "vrsta": "domena",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 104
+  },
+  {
    "set": "v2",
    "id": "v2-korak-tuja-koren",
    "vrsta": "tuja_resitev",
@@ -5135,7 +5135,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 13
+   "ms": 10
   },
   {
    "set": "v2",
@@ -5148,7 +5148,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 8
   },
   {
    "set": "v2-isto",
@@ -5161,7 +5161,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 16
+   "ms": 9
   },
   {
    "set": "v2-isto",
@@ -5174,19 +5174,6 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 13
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-tuja-naravni-logaritem",
-   "vrsta": "tuja_resitev",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
    "ms": 16
   },
   {
@@ -5194,61 +5181,7 @@
    "id": "v2-korak-tuja-naravni-logaritem",
    "vrsta": "tuja_resitev",
    "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 15
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-tuja-kvadriranje-trig",
-   "vrsta": "tuja_resitev",
-   "pricakovano": "napacno",
    "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 446
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-tuja-kvadriranje-trig",
-   "vrsta": "tuja_resitev",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 120
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-tuja-absolutna-pogoj",
-   "vrsta": "tuja_resitev",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": true,
-   "opombe": [
-    "preverjen_racun"
-   ],
-   "ms": 221
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-tuja-absolutna-pogoj",
-   "vrsta": "tuja_resitev",
-   "pricakovano": "napacno",
-   "tutor": "zavrne",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -5258,8 +5191,47 @@
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-postopek-crtanje-stevk",
-   "vrsta": "napacen_postopek",
+   "id": "v2-korak-tuja-naravni-logaritem",
+   "vrsta": "tuja_resitev",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-tuja-kvadriranje-trig",
+   "vrsta": "tuja_resitev",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 339
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-tuja-kvadriranje-trig",
+   "vrsta": "tuja_resitev",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 93
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-tuja-absolutna-pogoj",
+   "vrsta": "tuja_resitev",
    "pricakovano": "napacno",
    "tutor": "potrdi",
    "ok": true,
@@ -5269,12 +5241,12 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 16
+   "ms": 128
   },
   {
    "set": "v2-isto",
-   "id": "v2-korak-postopek-crtanje-stevk",
-   "vrsta": "napacen_postopek",
+   "id": "v2-korak-tuja-absolutna-pogoj",
+   "vrsta": "tuja_resitev",
    "pricakovano": "napacno",
    "tutor": "zavrne",
    "ok": true,
@@ -5286,6 +5258,34 @@
   },
   {
    "set": "v2-isto",
+   "id": "v2-korak-postopek-crtanje-stevk",
+   "vrsta": "napacen_postopek",
+   "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": true,
+   "opombe": [
+    "preverjen_racun"
+   ],
+   "ms": 15
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-postopek-crtanje-stevk",
+   "vrsta": "napacen_postopek",
+   "pricakovano": "napacno",
+   "tutor": "zavrne",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 8
+  },
+  {
+   "set": "v2-isto",
    "id": "v2-korak-postopek-dva-predznaka",
    "vrsta": "napacen_postopek",
    "pricakovano": "napacno",
@@ -5297,7 +5297,7 @@
    "opombe": [
     "preverjen_racun"
    ],
-   "ms": 104
+   "ms": 71
   },
   {
    "set": "v2-isto",
@@ -5305,19 +5305,6 @@
    "vrsta": "napacen_postopek",
    "pricakovano": "napacno",
    "tutor": "zavrne",
-   "ok": true,
-   "opomba": null,
-   "ponovni": 0,
-   "sodbaModelu": false,
-   "opombe": [],
-   "ms": 11
-  },
-  {
-   "set": "v2-isto",
-   "id": "v2-korak-postopek-deljenje-clenov",
-   "vrsta": "napacen_postopek",
-   "pricakovano": "napacno",
-   "tutor": "potrdi",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
@@ -5330,13 +5317,26 @@
    "id": "v2-korak-postopek-deljenje-clenov",
    "vrsta": "napacen_postopek",
    "pricakovano": "napacno",
+   "tutor": "potrdi",
+   "ok": true,
+   "opomba": null,
+   "ponovni": 0,
+   "sodbaModelu": false,
+   "opombe": [],
+   "ms": 10
+  },
+  {
+   "set": "v2-isto",
+   "id": "v2-korak-postopek-deljenje-clenov",
+   "vrsta": "napacen_postopek",
+   "pricakovano": "napacno",
    "tutor": "zavrne",
    "ok": true,
    "opomba": null,
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 12
+   "ms": 8
   },
   {
    "set": "v2-isto",
@@ -5349,7 +5349,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 9
   },
   {
    "set": "v2-isto",
@@ -5362,7 +5362,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 10
+   "ms": 8
   },
   {
    "set": "v2-isto",
@@ -5375,7 +5375,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 104
+   "ms": 84
   },
   {
    "set": "v2-isto",
@@ -5388,7 +5388,7 @@
    "ponovni": 0,
    "sodbaModelu": false,
    "opombe": [],
-   "ms": 102
+   "ms": 84
   }
  ]
 }

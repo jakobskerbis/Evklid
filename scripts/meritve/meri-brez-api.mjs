@@ -20,6 +20,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
 
 const ZNANI = { "--json": 1, "--primerjaj": 1, "--vklopi": 1, "--izklopi": 1, "--nabori": 1, "--najvec": 1 };
 for (let i = 2; i < process.argv.length; i++) {
@@ -37,8 +38,13 @@ for (const s of [...vklopi, ...izklopi]) if (!STIKALA[s]) (console.error(`Neznan
 const NABORI = seznam(arg("--nabori", "koraki,matura,v2,v2-isto"));
 const NAJVEC = Number(arg("--najvec", 0)) || Infinity;
 
-// Okolje pred uvozom aplikacije: brez ključa API (noben klic ne gre ponudniku), začasna baza, stikala.
+// Okolje pred uvozom aplikacije: preizkusni način in brez ključev API (noben klic ne gre ponudniku, tudi varnostni pregled
+// in preverjanje v ozadju ne), začasna baza, stikala. SymPy dobi več časa kot v produkciji (2,5 s), da je izid ponovljiv
+// tudi na obremenjenem stroju (prekoračen čas bi pomenil »brez sodbe« v enem zagonu in sodbo v drugem).
 delete process.env.ANTHROPIC_API_KEY;
+delete process.env.ANTHROPIC_AUTH_TOKEN;
+process.env.EVKLID_MOCK = "1";
+process.env.EVKLID_SODBA_CAS_MS ||= "20000";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-brez-api-"));
 process.env.EVKLID_DB = path.join(tmp, "meritev.db");
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
@@ -59,8 +65,11 @@ const settings = normalizeSettings({ educational_track: "SREDNJA_SOLA", curricul
 // Opomba kode pod odgovorom (server/instruktor/opomba-preverjanja.js): trdna, blaga ali splošna; »pravilna/pravilen« = koda pravi, da je korak prav.
 const OPOMBA = /\*\(Opomba:|morda vsebuje napako|morda ni pravilna|Preveri (ga )?še sam/;
 const PRAVI_PRAV = /je pravilna rešitev|je pravilen|je pravilno\b/;
+// Splošna opomba ob sodbi (»Ta ocena tvojega koraka morda ni pravilna.«) nima svoje smeri: oporeka oceni inštruktorja.
+const SPLOSNA_SODBA = /Ta ocena tvojega koraka morda ni pravilna/;
 
 // Primeri v enotni obliki: pogovor pred korakom (izmenično učenec, inštruktor) in korak. Matura ima cel pogovor iz nabora.
+export let izpusceni = 0;
 function primeri() {
   const matura = new Map(JSON.parse(fs.readFileSync(new URL("../../test/fixtures/napacni-koraki-matura.json", import.meta.url), "utf8")).primeri.map((p) => [p.id, p]));
   const out = [];
@@ -68,7 +77,10 @@ function primeri() {
     if (!NABORI.includes(p.set)) continue;
     const m = p.set === "matura" ? matura.get(p.id) : null;
     const prej = (p.isto ? [] : m ? [m.naloga, ...m.pogovor] : [p.naloga, ...(p.prejsnji ? [p.prejsnji] : [])]).map((x) => String(x ?? "").trim());
-    if (prej.some((x) => !x)) continue; // primer brez naloge ali odgovora inštruktorja (ne gre v pogovor)
+    if (prej.some((x) => !x)) {
+      izpusceni++; // primer brez naloge ali odgovora inštruktorja (ne gre v pogovor), npr. 21 od 28 v napacni-koraki.json
+      continue;
+    }
     // Pogovor se mora končati z inštruktorjem (učenčev korak je odgovor nanj); sicer dva učenčeva zapored združimo.
     if (prej.length % 2 === 1 && prej.length) prej.push("Kaj dobiš?");
     out.push({ set: p.set, id: p.id, vrsta: p.vrsta, pricakovano: p.pricakovano, prej, korak: p.korak });
@@ -113,7 +125,7 @@ export async function izmeri() {
       const done = [...body.matchAll(/event: done\ndata: (.*)\n/g)].at(-1);
       const prikaz = done ? String(JSON.parse(done[1]).text || "") : "";
       const dodatek = prikaz.replace(INSTRUKTORJI[t], "");
-      const opomba = OPOMBA.test(dodatek) || PRAVI_PRAV.test(dodatek) ? (PRAVI_PRAV.test(dodatek) && !/ne drži|ni rešitev|napak/.test(dodatek) ? "pravilno" : "napacno") : null;
+      const opomba = SPLOSNA_SODBA.test(dodatek) ? (t === "potrdi" ? "napacno" : "pravilno") : OPOMBA.test(dodatek) || PRAVI_PRAV.test(dodatek) ? (PRAVI_PRAV.test(dodatek) && !/ne drži|ni rešitev|napak/.test(dodatek) ? "pravilno" : "napacno") : null;
       vrstice.push({ set: p.set, id: p.id, vrsta: p.vrsta, pricakovano: p.pricakovano, tutor: t, ok: res.ok && !!done, opomba, ponovni: Math.max(0, klic.chat - 1), sodbaModelu: klic.opombe.has("preverjen_racun"), opombe: [...klic.opombe].sort(), ms: Math.round(ms) });
     }
     const placano = store.db.prepare("SELECT COALESCE(SUM(cost_usd), 0) AS s FROM usage").get().s;
@@ -142,7 +154,7 @@ export function povzemi(vrstice) {
     lazniAlarmi: { opis: "pravilen korak, inštruktor potrdi: lažna opomba »ne drži«", smer: "manjše je boljše", cilj: "0", v: m(P.filter(dober), (r) => r.opomba === "napacno") },
     pravilniReseni: { opis: "pravilen korak, inštruktor reče »Ne, to ni prav.«: učenec vidi, da je prav", smer: "večje je boljše", cilj: "100 %", v: m(Z.filter(dober), (r) => r.opomba === "pravilno") },
     laznePotrditve: { opis: "napačen korak, inštruktor zavrne: lažna opomba »je pravilno«", smer: "manjše je boljše", cilj: "0", v: m(Z.filter(slab), (r) => r.opomba === "pravilno") },
-    sodbaModelu: { opis: "koda pove modelu sodbo koraka (skrita opomba preverjen_racun)", smer: "večje je boljše", cilj: "100 %", v: m(P, (r) => r.sodbaModelu) },
+    sodbaModelu: { opis: "koda pove modelu sodbo koraka (skrita opomba preverjen_racun ob koraku)", smer: "večje je boljše", cilj: "100 %", v: m(P, (r) => r.sodbaModelu) },
     ponovni: { opis: "ponovni odgovor modela (v produkciji en plačan klic več)", smer: "manjše je boljše pri enaki zaščiti", cilj: "le ob prezrti sodbi", v: m(vrstice, (r) => r.ponovni > 0) },
     napake: { opis: "korak brez odgovora (napaka strežnika)", smer: "manjše je boljše", cilj: "0", v: m(vrstice, (r) => !r.ok) },
     p50ms: { opis: "čas koraka v aplikaciji brez modela, mediana (ms)", smer: "manjše je boljše", cilj: "< 500", v: kvantil(vrstice.map((r) => r.ms), 0.5) },
@@ -157,14 +169,14 @@ export function porocilo(pov, prej) {
   return v.join("\n");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { vrstice, placano } = await izmeri();
   const pov = { skupaj: povzemi(vrstice) };
   for (const s of [...new Set(vrstice.map((r) => r.set))]) pov[s] = povzemi(vrstice.filter((r) => r.set === s));
   const prejPot = arg("--primerjaj");
   const prej = prejPot && fs.existsSync(prejPot) ? JSON.parse(fs.readFileSync(prejPot, "utf8")).povzetek : null;
   const stikala = Object.fromEntries(Object.values(STIKALA).map((e) => [e, process.env[e] ?? "privzeto"]));
-  console.log(`Meritev brez API: ${vrstice.length / 2} korakov × 2 nadomestna inštruktorja, plačano ${placano.toFixed(4)} $ (pričakovano 0). Stikala: ${JSON.stringify(stikala)}.`);
+  console.log(`Meritev brez API: ${vrstice.length / 2} korakov × 2 nadomestna inštruktorja (izpuščenih brez naloge: ${izpusceni}), plačano ${placano.toFixed(4)} $ (pričakovano 0). Stikala: ${JSON.stringify(stikala)}.`);
   for (const [ime, p] of Object.entries(pov)) console.log(`\n### ${ime}\n${porocilo(p, prej?.[ime])}`);
   const slabi = vrstice.filter((r) => (r.tutor === "potrdi" && r.pricakovano === "pravilno" && r.opomba === "napacno") || (r.tutor === "zavrne" && r.pricakovano !== "pravilno" && r.opomba === "pravilno"));
   if (slabi.length) console.log(`\nLažne opombe (morajo na 0): ${slabi.map((r) => `${r.set}/${r.id} (${r.tutor})`).join(", ")}`);
