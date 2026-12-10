@@ -103,9 +103,19 @@ const CLEN_V = String.raw`(?:\d+(?:[.,]\d+)?)?(?:√\d+|π)?(?:/\d+)?`;
 function poenostavljeno(s) {
   const t = s.replace(/\s+/g, "");
   if (!new RegExp(`^-?${CLEN_V}(?:[+-]${CLEN_V})?$`).test(t) || /[+-]$|^-?$|[+-][+-]/.test(t)) return false;
-  // vsota dveh racionalnih števil (»1/3 + 1/2«) ni poenostavljena
   const cleni = t.replace(/^-/, "").split(/[+-]/);
-  if (cleni.length === 2 && cleni.every((c) => !/[√π]/.test(c))) return false;
+  // vsota dveh racionalnih (»1/3 + 1/2«) ali dveh členov z istim korenom ali π (»√2 + √2«) ni poenostavljena
+  const del = (c) => (/√\d+|π/.exec(c) || [""])[0];
+  if (cleni.length === 2 && del(cleni[0]) === del(cleni[1])) return false;
+  for (const c of cleni) {
+    const m = /^(\d+(?:[.,]\d+)?)?(√(\d+)|π)?(?:\/(\d+))?$/.exec(c);
+    if (!m) return false;
+    const [, k, , pod, im] = m;
+    if (k && (/^0\d/.test(k) || (/^0+(?:[.,]0+)?$/.test(k) && (cleni.length === 2 || m[2] || im)))) return false; // »+ 0«, »0√2«, »007«
+    if (im === "1" || pod === "1" || pod === "0" || (k === "1" && m[2])) return false; // »/1«, »√1«, »1√2«
+    if (im && k && /[.,]/.test(k)) return false; // »0,5/2«
+    if (im && k && gcd(BigInt(k), BigInt(im)) !== 1n) return false; // »2√3/4«, »4π/2«
+  }
   for (const m of t.matchAll(/√(\d+)/g)) if (kvProsto(BigInt(m[1]))[0] !== 1n) return false;
   for (const m of t.matchAll(/(?<![\d.,√])(\d+)\/(\d+)/g)) if (gcd(BigInt(m[1]), BigInt(m[2])) !== 1n) return false;
   return true;
@@ -135,6 +145,8 @@ function zetoni(s) {
   // »+-«, »-+«, »--« brez presledka sta lahko ±: brez sodbe
   if (/\+-|-\+|--/.test(s)) throw Error("dva predznaka");
   if (/[*/]\s*-\s*\d+(?:\.\d+)?\s*\^/.test(s)) throw Error("dvoumen predznak potence");
+  // »25^1/2«, »2^3/2«, »2^n/2«, »x^1/2«: potenca ali deljenje? (»x^3/3« ostane: nihče ne misli x^(3/3))
+  if (/(?<![\w.])\d+(?:\.\d+)?\s*\^\s*-?\s*[\w.]+\s*\/|\^\s*-?\s*1\s*\//.test(s)) throw Error("dvoumna potenca z ulomkom");
   // »√16·2«: (√16)·2 ali √(16·2)? brez sodbe (»√2/2« ostane)
   if (/√\s*\d+(?:\.\d+)?\s*\*\s*\d/.test(s)) throw Error("dvoumen koren");
   const re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z]+)|([-+*/^()!√π;,]))/y;

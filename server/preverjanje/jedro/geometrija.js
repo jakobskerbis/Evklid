@@ -112,7 +112,7 @@ function izracunaj(naloga) {
     }
     case "razpolovisce": {
       const [A, B] = dveTocki();
-      return { k, tocka: A.map((a, i) => pol(plus(a, B[i]))) };
+      return { k, tocka: A.map((a, i) => pol(plus(a, B[i]))), dane: [...T.keys()] };
     }
     case "ploscina": {
       if (T.size !== 3) throw Error("točke");
@@ -136,7 +136,7 @@ function izracunaj(naloga) {
     case "vektorAB": {
       const m = /([A-Z])([A-Z])\b/.exec(naloga.match(/vektor\w*\s+(?:\\vec\s*)?([A-Z]{2})|koordinat\w* vektorja\s+([A-Z]{2})/i)?.slice(1).find(Boolean) || "");
       if (!m || !T.has(m[1]) || !T.has(m[2])) throw Error("točke");
-      return { k, tocka: razlika(T.get(m[1]), T.get(m[2])) };
+      return { k, tocka: razlika(T.get(m[1]), T.get(m[2])), ime: m[1] + m[2] };
     }
     case "dolzina": {
       const ime = /dol[žz]in\w* vektorja\s+(?:\\vec\s*)?([a-z])\b/i.exec(naloga)?.[1];
@@ -173,6 +173,14 @@ export function primerjajGeometrijo(naloga, odgovor) {
   const r = izracunaj(String(naloga));
   const lean = LEAN[r.k];
   const s = String(odgovor).trim().replace(/[.!]+$/, "");
+  // oznaka v odgovoru: le take, ki ustrezajo vprašanju; sicer brez sodbe (»BA = (3, 4)« za AB)
+  const oz = /^\s*(\\vec\s*\{?[A-Za-z]+\}?|\|[A-Za-z]+\||[A-Za-z]\w*)\s*[=(]/.exec(s);
+  if (oz) {
+    const DOVOLJENE = { razdalja: ["d", "|AB|"], ploscina: ["S", "P", "p"], naklon: ["k"], dolzina: ["d"], skalarni: [], kot: ["φ", "α", "kot"] };
+    const ime = oz[1].replace(/\s+/g, "");
+    const ok = r.k === "vektorAB" ? new RegExp(`^(?:\\\\vec\\{?)?${r.ime || "AB"}\\}?$`).test(ime) : r.k === "razpolovisce" ? /^[A-Z]$/.test(ime) && !(r.dane || []).includes(ime) : (DOVOLJENE[r.k] || []).includes(ime) || (r.k === "dolzina" && /^\|[a-z]\|$/.test(ime));
+    if (!ok) throw Error("oznaka ne ustreza vprašanju");
+  }
   if (r.tocka) {
     const m = /^(?:[A-Za-z]\w*\s*=\s*)?(?:[A-Z]\s*)?(?:\\vec\s*[A-Za-z]+\s*=\s*)?\(\s*([^()]+?)\s*\)$/.exec(s);
     if (!m) throw Error("odgovor");

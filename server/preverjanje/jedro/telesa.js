@@ -82,6 +82,10 @@ export function primerjajTelo(naloga, odgovor) {
   // potenca enote mora ustrezati količini (cm³ za prostornino, cm² za ploščino, cm za obseg)
   const potenca = eo ? (eo[2] ? (/[3³]/.test(eo[2]) ? 3 : 2) : 1) : null;
   if (potenca && potenca !== { prostornina: 3, povrsina: 2, plasc: 2, ploscina: 2, obseg: 1 }[kol[0]]) throw Error("enota ne ustreza količini");
+  // oznaka v odgovoru mora ustrezati količini (»r = 36π« za prostornino ni odgovor)
+  const oz = /^\s*([A-Za-z]\w*)\s*=/.exec(String(odgovor));
+  const DOVOLJENE = { prostornina: ["V"], povrsina: ["P", "S", "Pov"], plasc: ["pl", "Pl", "M"], ploscina: ["P", "S", "p"], obseg: ["o", "O"] };
+  if (oz && !DOVOLJENE[kol[0]].includes(oz[1])) throw Error("oznaka ne ustreza količini");
   const o = String(odgovor)
     .trim()
     .replace(/[.!]+$/, "")

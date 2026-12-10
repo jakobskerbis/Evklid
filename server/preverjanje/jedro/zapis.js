@@ -14,6 +14,8 @@ export function zetoni(s) {
   if (/\+-|-\+|--/.test(s)) throw Error("dva predznaka");
   // »2·-2^(n-1)«: -(2^…) ali (-2)^…? brez sodbe
   if (/[*/]\s*-\s*\d+(?:\.\d+)?\s*\^/.test(s)) throw Error("dvoumen predznak potence");
+  // »25^1/2«, »2^3/2«, »2^n/2«, »x^1/2«: potenca ali deljenje? (»x^3/3« ostane: nihče ne misli x^(3/3))
+  if (/(?<![\w.])\d+(?:\.\d+)?\s*\^\s*-?\s*[\w.]+\s*\/|\^\s*-?\s*1\s*\//.test(s)) throw Error("dvoumna potenca z ulomkom");
   while (i < s.length) {
     if (/^\s*$/.test(s.slice(i))) break;
     re.lastIndex = i;

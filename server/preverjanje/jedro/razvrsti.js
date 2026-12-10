@@ -43,6 +43,56 @@ export function vecVprasanj(n) {
   return DVE_VPRASANJI.test(n.replace(/središče in polmer/i, "središče"));
 }
 
+// »a/b·c« je po šolskem dogovoru (a/b)·c, učenec pa z »-1/x·x« pogosto misli -1/(x·x).
+// Drugo branje zapre izrecno množenje za ulomkovo črto v imenovalec; sodba velja le, če obe branji dasta isto.
+const ATOM = String.raw`(?:\d+(?:[.,]\d+)?|[a-zA-Zπ]|\((?:[^()]|\([^()]*\))*\))(?:\^(?:-?\d+|[a-zA-Z]|\([^()]*\)))?!?`;
+const CLEN = String.raw`(?:√\s*)?${ATOM}(?:(?:√\s*)?${ATOM})*`;
+const ZA_ULOMKOM = new RegExp(String.raw`\/\s*(${CLEN}(?:\s*[·*]\s*${CLEN})+)`, "g");
+// je za kakšno ulomkovo črto v istem členu (na isti globini oklepajev) izrecno množenje?
+function mnozenjeZaUlomkom(s) {
+  for (let i = s.indexOf("/"); i >= 0; i = s.indexOf("/", i + 1)) {
+    let globina = 0, zacetek = true;
+    for (let j = i + 1; j < s.length; j++) {
+      const c = s[j];
+      if (/\s/.test(c)) continue;
+      if (c === "(") globina++;
+      else if (c === ")") { if (globina-- === 0) break; }
+      else if (globina === 0 && (c === "·" || c === "*")) return true;
+      else if (globina === 0 && c === "," && /\d/.test(s[j - 1]) && /\d/.test(s[j + 1] || "")) continue;
+      else if (globina === 0 && /[+\-=,;<>≤≥]/.test(c) && !zacetek) break;
+      zacetek = false;
+    }
+  }
+  return false;
+}
+export function drugoBranje(s) {
+  if (!mnozenjeZaUlomkom(s)) return s;
+  const d = s.replace(ZA_ULOMKOM, (_, veriga) => `/(${veriga})`);
+  return mnozenjeZaUlomkom(d) ? null : d;
+}
+
+function ena(n, o) {
+  const kandidati = DELI.filter(([, , prepozna]) => prepozna(n, o));
+  // več delov hkrati: naloga ni enoznačna, raje brez sodbe
+  if (kandidati.length !== 1) return null;
+  const [[del, sklop, , primerjaj]] = kandidati;
+  // zaprti svet: del mora razumeti vsako besedo in vsak podatek naloge
+  const besedilo = razumeNalogo(del, n);
+  if (besedilo === null) return null;
+  try {
+    const r = primerjaj(besedilo, o);
+    // decimalno število v odgovoru, ki ni natanko pravo, je lahko zaokroženo: brez sodbe (velja za vse dele)
+    if (r.izid !== "enako" && /\d[.,]\d/.test(o)) return null;
+    return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
+  } catch (e) {
+    if (!(e instanceof Error) || e instanceof TypeError || e instanceof RangeError) {
+      stevecBesedila.nepricakovanih++;
+      if (process.env.EVKLID_JEDRO_DEBUG) console.warn("[jedro] nepričakovana napaka:", del, e);
+    }
+    return null;
+  }
+}
+
 /**
  * Sodba jedra za nalogo v besedilu in končni odgovor: { izid, lean, del, sklop } ali null (brez sodbe).
  * izid: enako (odgovor drži) | napaka | manjka | odvec | oboje.
@@ -51,40 +101,24 @@ export function sodbaBesedila(naloga, odgovor) {
   stevecBesedila.klicev++;
   const n = String(naloga || "").trim();
   const o = String(odgovor || "").trim();
-  // »9!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
-  // »1 + - 2i« (s presledkom) je v odgovoru lahko ±
-  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /[\d)]\s*!+\s*$/.test(o) || /[+-]\s*[+-]/.test(o)) {
+  // »9!« ali »3i!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
+  // »1 + - 2i« (s presledkom) je lahko ±, »x^2 - -x« je nenavaden zapis: brez sodbe v odgovoru in v nalogi
+  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /!\s*$/.test(o) || /[+-]\s*[+-]/.test(o) || /[+-]\s*[+-]/.test(n)) {
     stevecBesedila.brezSodbe++;
     return null;
   }
-  const kandidati = DELI.filter(([, , prepozna]) => prepozna(n, o));
-  // več delov hkrati: naloga ni enoznačna, raje brez sodbe
-  if (kandidati.length !== 1) {
+  // obe branji »a/b·c« (naloga in odgovor neodvisno); ob neskladju ali nerazumljenem zapisu brez sodbe
+  const n2 = drugoBranje(n), o2 = drugoBranje(o);
+  let r = n2 === null || o2 === null ? null : ena(n, o);
+  for (const [a, b] of [[n2, o], [n, o2], [n2, o2]]) {
+    if (!r || (a === n && b === o)) continue;
+    const r2 = ena(a, b);
+    if (!r2 || r2.izid !== r.izid) r = null;
+  }
+  if (!r) {
     stevecBesedila.brezSodbe++;
     return null;
   }
-  const [[del, sklop, , primerjaj]] = kandidati;
-  // zaprti svet: del mora razumeti vsako besedo in vsak podatek naloge
-  const besedilo = razumeNalogo(del, n);
-  if (besedilo === null) {
-    stevecBesedila.brezSodbe++;
-    return null;
-  }
-  try {
-    const r = primerjaj(besedilo, o);
-    // decimalno število v odgovoru, ki ni natanko pravo, je lahko zaokroženo: brez sodbe (velja za vse dele)
-    if (r.izid !== "enako" && /\d[.,]\d/.test(o)) {
-      stevecBesedila.brezSodbe++;
-      return null;
-    }
-    stevecBesedila.odloceno++;
-    return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
-  } catch (e) {
-    stevecBesedila.brezSodbe++;
-    if (!(e instanceof Error) || e instanceof TypeError || e instanceof RangeError) {
-      stevecBesedila.nepricakovanih++;
-      if (process.env.EVKLID_JEDRO_DEBUG) console.warn("[jedro] nepričakovana napaka:", del, e);
-    }
-    return null;
-  }
+  stevecBesedila.odloceno++;
+  return r;
 }

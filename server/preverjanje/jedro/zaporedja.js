@@ -124,6 +124,18 @@ export function primerjajZaporedje(naloga, odgovor) {
   const z = podatki(naloga);
   const v = vprasanje(String(naloga));
   const lean = LEAN_ZAPOREDJA[v.k === "vrsta" ? "vrsta" : z.vrsta];
+  // oznaka v odgovoru mora ustrezati vprašanju (»a9 = 21« za a10 ni odgovor)
+  const oz = /^\s*([a-zA-Z])_?\{?(\w*)\}?\s*=/.exec(String(odgovor));
+  if (oz) {
+    const [, crka, ind] = oz;
+    const ok =
+      (v.k === "clen" && crka === "a" && ind === String(v.n)) ||
+      (v.k === "vsota" && /^[sS]$/.test(crka) && ind === String(v.n)) ||
+      (v.k === "splosni" && crka === "a" && ind === "n") ||
+      (v.k === "vrsta" && /^[sS]$/.test(crka) && ind === "") ||
+      ((v.k === "d" || v.k === "q") && crka === v.k && ind === "");
+    if (!ok) throw Error("oznaka ne ustreza vprašanju");
+  }
   const o = String(odgovor).trim().replace(/[.!]+$/, "").replace(/^[a-zA-Z](?:_?\{?\w+\}?)?\s*=\s*/, "");
   const decimalen = /\d[.,]\d/.test(o);
   const sodba = (prava) => {

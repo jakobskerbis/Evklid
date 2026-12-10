@@ -645,6 +645,38 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["√16·2", "8"],
     ["Geometrijsko zaporedje ima a1 = 2 in q = -2. Zapiši splošni člen", "2·-2^(n-1)"],
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
+    // 7. pregled: »a^1/2«, nepoenostavljena vrednost, napačna oznaka v odgovoru
+    ["√25", "25^1/2"],
+    ["√10", "10^1/2"],
+    ["Zapiši enačbo krožnice s središčem S(0, 0) in polmerom r = 2√2.", "x^2 + y^2 = 8^1/2"],
+    ["Geometrijsko zaporedje ima a1 = 3 in q = 2. Zapiši splošni člen.", "a_n = 3·2^n/2"],
+    ["√3/2 + 0", "2√3/4"],
+    ["√12", "4√3/2"],
+    ["2π", "π + π"],
+    ["√8", "√2 + √2"],
+    ["1", "√1"],
+    ["2", "2/1"],
+    ["V aritmetičnem zaporedju je a1 = 3 in d = 2. Izračunaj a10.", "a9 = 21"],
+    ["Določi koordinate vektorja AB, A(1, 2, 3) in B(4, 0, 5).", "BA = (3, -2, 2)"],
+    ["Izračunaj ploščino kvadrata s stranico a = 5.", "a = 25"],
+    ["Določi razpolovišče daljice AB, A(1, 2), B(4, 6).", "A(2,5; 4)"],
+    // »a/b·c«: (a/b)·c ali a/(b·c)? sodba le, če obe branji dasta isto
+    ["Odvajaj funkcijo f(x) = 1/x.", "-1/x·x"],
+    ["Odvajaj funkcijo f(x) = 1/(2x).", "-1/2·x^-2"],
+    ["Izračunaj nedoločeni integral ∫ x^-3 dx.", "-1/2·x^2 + C"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "4/3·π·27"],
+    ["V geometrijskem zaporedju je a1 = 2 in q = 3. Zapiši splošni člen.", "2/3·3^n"],
+    ["Izračunaj razdaljo med točkama A(0, 0) in B(1, 1).", "1/2·√8"],
+    ["6/2·3", "9"],
+    ["C(6,2)/C(4,2)·2", "5"],
+    ["1/-2·x", "1"],
+    // dvojni predznak v nalogi, klicaj na koncu, »+ 0«, nezapisana izključitev nedefinirane vrednosti
+    ["3 - -2", "5"],
+    ["Odvajaj funkcijo f(x) = x^2 - -x.", "2x + 1"],
+    ["Izračunaj ploščino kroga s polmerom r = 2.", "4π!"],
+    ["Reši enačbo x^2 + 9 = 0 v množici kompleksnih števil.", "x = ±3i!"],
+    ["√8", "2√2 + 0"],
+    ["Reši enačbo x/a = 2 v odvisnosti od parametra a.", "x = 2a"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
   assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke z robom a = 2."), "Izračunaj površino kocke z robom a = 2.");
@@ -674,4 +706,27 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
   assert.equal(primerjajStoznico("Zapiši enačbo elipse s polosema a = 5/2 in b = 3.", "4x^2/25 + y^2/9 = 1").izid, "enako");
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice 4x^2 + 4y^2 = 25.", "r = 2,5; S(0, 0)").izid, "enako");
   assert.equal(primerjajStoznico("Določi središče in polmer krožnice x^2 - 3x + y^2 = 0.", "S(1,5; 0), r = 1,5").izid, "enako");
+  // 7. pregled: pravilne oznake in poenostavljene vrednosti ostanejo »enako«
+  const ENAKO = [
+    ["√3/2 + 0", "√3/2"],
+    ["(1+√2)^2", "3 + 2√2"],
+    ["V aritmetičnem zaporedju je a1 = 3 in d = 2. Izračunaj a10.", "a10 = 21"],
+    ["V aritmetičnem zaporedju je a1 = 3 in d = 2. Izračunaj a10.", "a_{10} = 21"],
+    ["Določi koordinate vektorja AB, A(1, 2, 3) in B(4, 0, 5).", "AB = (3, -2, 2)"],
+    ["Izračunaj ploščino kvadrata s stranico a = 5.", "S = 25"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "V = 36π cm³"],
+    ["Določi razpolovišče daljice AB, A(1, 2), B(4, 6).", "S(2,5; 4)"],
+    ["Izračunaj ∫ x^2 dx.", "x^3/3 + C"],
+    // obe branji »a/b·c« dasta isto
+    ["Reši enačbo 2x^2 + 1 = 0 v množici kompleksnih števil.", "x = ±1/√2·i"],
+    ["Zapiši enačbo elipse s polosema a = 5 in b = 3", "x^2/25 + y^2/9·1 = 1"],
+  ];
+  for (const [n, o] of ENAKO) assert.equal(sodbaBesedila(n, o)?.izid, "enako", `${n} | ${o}`);
+  assert.equal(sodbaBesedila("Izračunaj ploščino kroga s polmerom r = 2.", "16/2·π")?.izid, "napaka");
+  assert.equal(sodbaBesedila("Reši enačbo ax = 3 + 2x v odvisnosti od parametra a.", "x = 3/(a - 2)")?.izid, "manjka");
+  const { drugoBranje } = await import("../../server/preverjanje/jedro/razvrsti.js");
+  assert.equal(drugoBranje("x = -1/2·x^2 + C"), "x = -1/(2·x^2) + C");
+  assert.equal(drugoBranje("C(6,2)/C(4,2)·2"), "C(6,2)/(C(4,2)·2)");
+  assert.equal(drugoBranje("3·2/4 + (1/2, 3)"), "3·2/4 + (1/2, 3)");
+  assert.equal(drugoBranje("1/-2·x"), null);
 });

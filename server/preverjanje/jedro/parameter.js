@@ -170,12 +170,14 @@ export function primerjajParameter(naloga, claim, x = "x", p = "a") {
     if (!prava || !sjeEnak(rfvred(v, R(a0)), prava)) return { izid: "oboje", razlog: `primer ${p} = ${k} ne drži`, lean };
   }
   const manjkajo = [];
+  let nedefManjka = false;
   for (const q of r.primeri) {
     const v = o.primeri.get(qstr(q.a));
     // »za a ≠ 0: x = 2a« pri x/a = 2: izjema, kjer enačba ni definirana, je že izključena
     if (v === undefined && q.vrsta === "nedefinirano" && o.razen.some((w) => qeq(w, q.a))) continue;
     if (v === undefined) {
-      manjkajo.push(`${p} = ${qstr(q.a)}`);
+      if (q.vrsta !== "nedefinirano") manjkajo.push(`${p} = ${qstr(q.a)}`);
+      else nedefManjka = true;
       continue;
     }
     // »ni rešitve« namesto »enačba ni definirana« (in obratno) je stvar dogovora: brez sodbe
@@ -183,5 +185,7 @@ export function primerjajParameter(naloga, claim, x = "x", p = "a") {
     const prav = q.vrsta === "ena" ? typeof v === "object" && sjeEnak(rfvred(v, R(q.a)), q.x) : v === q.vrsta;
     if (!prav) return { izid: "oboje", razlog: `primer ${p} = ${qstr(q.a)} ne drži`, lean };
   }
+  // izrecna izključitev vrednosti, kjer enačba ni definirana (x/a = 2 → »x = 2a«), je stvar dogovora: brez sodbe
+  if (!manjkajo.length && nedefManjka) throw Error("izključitev nedefinirane vrednosti ni zapisana");
   return manjkajo.length ? { izid: "manjka", razlog: `manjka obravnava: ${manjkajo.join(", ")}`, lean } : { izid: "enako", lean };
 }
