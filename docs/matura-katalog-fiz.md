@@ -17,7 +17,7 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 201 (85,5 %), delno: 26 (11,1 %), manjka: 3 (1,3 %), snov OŠ: 5 (2,1 %). Od tega z zvezdico: 77 točk (da 56, delno 18, manjka 3, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 145, delno 8, manjka 0, OŠ 5). Stanje po dopolnitvah F1, F2, F3, F6, F8, F9, F17, F18, F19 in F20 (10. 12. 2026; pred njimi da 190, delno 36, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 208 (88,5 %), delno: 21 (8,9 %), manjka: 3 (1,3 %), snov OŠ: 3 (1,3 %). Od tega z zvezdico: 77 točk (da 60, delno 14, manjka 3, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 148, delno 7, manjka 0, OŠ 3). Stanje po dopolnitvah F1, F2, F3, F6, F8, F9, F10, F11, F12, F17, F18, F19 in F20 (10. 12. 2026; pred njimi da 190, delno 36, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
@@ -32,17 +32,17 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 201 (85,5 %), de
 | 4.9 Notranja energija in toplota | 19 | 15 | 3 | 1 | 0 | 8 (4 / 3 / 1) |
 | 4.10 Električni naboj in polje | 19 | 13 | 3 | 0 | 3 | 6 (3 / 3 / 0) |
 | 4.11 Električni tok | 15 | 15 | 0 | 0 | 0 | 4 (4 / 0 / 0) |
-| 4.12 Magnetno polje | 14 | 8 | 4 | 0 | 2 | 7 (3 / 4 / 0) |
-| 4.13 Indukcija | 12 | 8 | 4 | 0 | 0 | 7 (4 / 3 / 0) |
+| 4.12 Magnetno polje | 14 | 14 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
+| 4.13 Indukcija | 12 | 9 | 3 | 0 | 0 | 7 (4 / 3 / 0) |
 | 4.14 Nihanje | 15 | 11 | 4 | 0 | 0 | 5 (2 / 3 / 0) |
 | 4.15 Valovanje | 19 | 18 | 0 | 1 | 0 | 7 (6 / 0 / 1) |
 | 4.16 Svetloba in optika | 13 | 9 | 4 | 0 | 0 | 4 (3 / 1 / 0) |
 | 4.17 Atom | 11 | 9 | 2 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.18 Atomsko jedro | 16 | 16 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.19 Astronomija | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **201** | **26** | **3** | **5** | **77 (56 / 18 / 3)** |
+| **Skupaj** | **235** | **208** | **21** | **3** | **3** | **77 (60 / 14 / 3)** |
 
-Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 pa sklopa 4.18 in 4.19. Najšibkejši so zdaj sklopi 4.12 Magnetno polje (da 8 od 14), 4.13 Indukcija (8 od 12), 4.5 Izrek o gibalni količini (3 od 6) in 4.16 Svetloba in optika (9 od 13). Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 pa sklop 4.12. Najšibkejši so zdaj sklopi 4.5 Izrek o gibalni količini (da 3 od 6), 4.10 Električni naboj in polje (13 od 19), 4.16 Svetloba in optika (9 od 13), 4.14 Nihanje (11 od 15) in 4.13 Indukcija (9 od 12). Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
 
 ### Manjka
 
@@ -56,11 +56,11 @@ Z zvezdico (samo izpitna pola 2):
 
 ### Samo snov OŠ
 
-10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop, 10.5.1 Mikroskopska razlaga influence (`FIZ-OS-9/elektricni-naboj`); 12.1.1 Sile med magneti, 12.1.2 Polje paličastega in podkvastega magneta ter Zemlje (`FIZ-OS-9/magneti-in-magnetno-polje`).
+10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop, 10.5.1 Mikroskopska razlaga influence (`FIZ-OS-9/elektricni-naboj`). (12.1.1 in 12.1.2 sta od 10. 12. 2026 »da« v `FIZ-SS-3/magnetno-polje`.)
 
 ### Delno (po številkah)
 
-Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 12.2.3, 12.5.3, 12.6.1, 12.7.1, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 16.4.3. Kaj točno manjka, pove opomba v preglednici sklopa.
+Brez zvezdice: 5.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 16.4.3. Kaj točno manjka, pove opomba v preglednici sklopa.
 
 
 ## Po sklopih
@@ -253,26 +253,26 @@ Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z 
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 12.1.1 | Sile med magneti | | (`FIZ-OS-9/magneti-in-magnetno-polje`) | OŠ |
-| 12.1.2 | Polje paličastega in podkvastega magneta ter Zemlje | | (`FIZ-OS-9/magneti-in-magnetno-polje`) | OŠ – v SS le gostota Zemljinega polja kot podatek in »tuljava je kot paličasti magnet« |
+| 12.1.1 | Sile med magneti | | `FIZ-SS-3/magnetno-polje` | da |
+| 12.1.2 | Polje paličastega in podkvastega magneta ter Zemlje | | `FIZ-SS-3/magnetno-polje` | da |
 | 12.2.1 | Kvalitativno: polje ravnega vodnika | | `FIZ-SS-3/magnetno-polje` | da |
 | 12.2.2 | Kvalitativno: polje tuljave | | `FIZ-SS-3/magnetno-polje` | da |
-| 12.2.3 | Delovanje in uporaba elektromagneta | * | `FIZ-SS-3/magnetno-polje` | delno – v SS en stavek; delovanje in uporaba (rele, dvigalni magnet, zvonec) le v OŠ `FIZ-OS-9/elektromagnet` |
+| 12.2.3 | Delovanje in uporaba elektromagneta | * | `FIZ-SS-3/magnetno-polje` | da |
 | 12.3.1 | Lastnosti sile na tokovni vodnik v magnetnem polju | | `FIZ-SS-3/magnetna-sila` | da |
 | 12.4.1 | Gostota magnetnega polja | | `FIZ-SS-3/magnetno-polje`, `FIZ-SS-3/magnetna-sila` | da |
 | 12.4.2 | Gostota polja v okolici ravnega vodnika | * | `FIZ-SS-3/magnetno-polje` | da |
 | 12.4.3 | Gostota polja znotraj dolge tuljave | * | `FIZ-SS-3/magnetno-polje` | da |
 | 12.5.1 | Lastnosti sile na gibajoči se nabiti delec v homogenem magnetnem polju | | `FIZ-SS-3/magnetna-sila` | da |
 | 12.5.2 | Velikost te sile | * | `FIZ-SS-3/magnetna-sila` | da |
-| 12.5.3 | Tir nabitih delcev v homogenem električnem in magnetnem polju, masni spektrometer | * | `FIZ-SS-3/magnetna-sila` | delno – krožni tir v magnetnem polju da; tir v električnem polju (parabola med ploščama) in masni spektrometer manjkata (spektrometer le v tekmovalni `FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila`) |
-| 12.6.1 | Navor na tokovno zanko v homogenem magnetnem polju | * | `FIZ-SS-3/magnetna-sila` | delno – sila na odseke žice v elektromotorju (Primer 1, Primer 4: skupna sila na rotor); navor na zanko (M = NISB sin α, priloga) in vrtenje zanke manjkata |
-| 12.7.1 | Magnetni pretok skozi ploskev v homogenem polju | * | `FIZ-SS-3/indukcija` | delno – le Φ = BS pri pravokotnem polju; Φ = BS cos α (priloga) ni |
+| 12.5.3 | Tir nabitih delcev v homogenem električnem in magnetnem polju, masni spektrometer | * | `FIZ-SS-3/magnetna-sila` | da |
+| 12.6.1 | Navor na tokovno zanko v homogenem magnetnem polju | * | `FIZ-SS-3/magnetna-sila` | da |
+| 12.7.1 | Magnetni pretok skozi ploskev v homogenem polju | * | `FIZ-SS-3/indukcija` | da |
 
 ### 4.13 Indukcija
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 13.1.1 | Kvalitativno: indukcija pri premikanju vodnika v magnetnem polju | | `FIZ-SS-3/indukcija` | delno – en stavek o magnetni sili na elektrone v gibajoči se žici; primer s palico na tirnicah in U_i = lvB (priloga) manjkata |
+| 13.1.1 | Kvalitativno: indukcija pri premikanju vodnika v magnetnem polju | | `FIZ-SS-3/indukcija` | da |
 | 13.1.2 | Kvalitativno: indukcija pri spreminjanju polja v tuljavi | | `FIZ-SS-3/indukcija` | da |
 | 13.1.3 | Splošni indukcijski zakon | * | `FIZ-SS-3/indukcija` | da |
 | 13.1.4 | Lenzovo pravilo | * | `FIZ-SS-3/indukcija` | da |
@@ -485,18 +485,18 @@ Enačbe s priloge, ki jih nobena lekcija ne uporablja ali jih lekcije pišejo dr
 | R = ζl/S | `FIZ-SS-2/elektricni-tok` | Urejeno (10. 12. 2026): lekcija piše ζ kot priloga (točka 7, Primer 5, »Drugače«). |
 | P = λSΔT/Δl | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | Lekcija označi debelino plasti z d namesto Δl; enakovredno. |
 | E = e/(2ε₀S) | `FIZ-SS-2/elektricno-polje` | Lekcija ima le E = e/(ε₀S) med ploščama kondenzatorja; polja ene plošče ni (10.3.4\*). |
-| M = NISB sin α | – | Nobena lekcija (12.6.1\*); `FIZ-SS-3/magnetna-sila` ima le silo na odseke žice v motorju. |
-| Φ = BS cos α | `FIZ-SS-3/indukcija` | Le Φ = BS pri pravokotnem polju. |
-| U_i = lvB | – | Nobena lekcija (13.1.1). |
+| M = NISB sin α | `FIZ-SS-3/magnetna-sila` | Urejeno (10. 12. 2026): navor v obliki s priloge, α med poljem in pravokotnico na ploskev (točka 7, Primer 5, vprašanje). |
+| Φ = BS cos α | `FIZ-SS-3/indukcija` | Urejeno (10. 12. 2026): Φ = BS cos α v točki 2, Primer 5 in vprašanje. |
+| U_i = lvB | `FIZ-SS-3/indukcija` | Urejeno (10. 12. 2026): palica na tirnicah (točka 6, Primer 4, vprašanje s krili letala). |
 | U_i = ωSB sin ωt | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | Le U = U₀ sin ωt, brez U₀ = ωSB. |
-| U_i = −ΔΦ/Δt | `FIZ-SS-3/indukcija` | Lekcija: U_i = NΔΦ/Δt, brez minusa (smer prek Lenzovega pravila). |
+| U_i = −ΔΦ/Δt | `FIZ-SS-3/indukcija` | Lekcija: U_i = NΔΦ/Δt; od 10. 12. 2026 razloži tudi zapis s priloge (minus kot Lenzovo pravilo, Primer 5). |
 | L = Φ/I, W_m = LI²/2 | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | L le opisno; W_m le v »Drugače«. |
 | x = x₀ sin ωt, v = ωx₀ cos ωt, a = −ω²x₀ sin ωt | `FIZ-SS-3/nihanje` | Le x = x₀ cos ωt ter v₀ in a₀ v »Drugače«; v(t) in a(t) ni. |
 | c = √(Fl/m) | `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-3/valovanje` | Urejeno (10. 12. 2026): `FIZ-SS-3/stojece-valovanje` uporablja obliko s priloge (Primera 2 in 3, vprašanje); `FIZ-SS-3/valovanje` ima še c = √(F/μ) v »Drugače«. |
 | sin α = c/v (Machov stožec) | – | Nobena lekcija (15.7.3\*). |
 | ν = ν₀/(1 ∓ v/c), ν = ν₀(1 ± v/c) | `FIZ-SS-3/zvok` | Lekcija: ν′ = νc/(c ∓ v) in ν′ = ν(c ± u)/c; enakovredno, a v drugi obliki in z drugimi oznakami. |
 | sin α/sin β = c₁/c₂ = n₂/n₁ | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/stojece-valovanje` | `FIZ-SS-3/geometrijska-optika`: n₁ sin α = n₂ sin β. Obliko s hitrostma za splošno valovanje ima od 10. 12. 2026 `FIZ-SS-3/stojece-valovanje` (vprašanje z morskimi valovi). |
-| N = N₀e^(−λt), λ = ln 2/t₁/₂, A = λN | `FIZ-SS-4/jedro-in-radioaktivnost` | Le N = N₀·2^(−t/t₁/₂) in A = A₀·2^(−t/t₁/₂). |
+| N = N₀e^(−λt), λ = ln 2/t₁/₂, A = λN | `FIZ-SS-4/jedro-in-radioaktivnost` | Urejeno (10. 12. 2026): blok »Razpadna konstanta« in Primer 4 uporabljata zapis s priloge. |
 | r³/t₀² = konst. | `FIZ-SS-4/osoncje-in-gibanje-planetov`, `FIZ-SS-4/mesane-maturitetne-naloge` | Obhodni čas označujeta s T (priloga in `FIZ-SS-2/gravitacijski-zakon`: t₀). |
 | W_f = ΔW_n, ΔW = Δmc² | `FIZ-SS-4/atom`, `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` | `FIZ-SS-4/atom` in `FIZ-SS-4/zvezde-in-vesolje` pišeta energijo z E (E_n, E = mc²), priloga z W; `FIZ-SS-4/jedrske-reakcije-in-reaktor` piše W_r = Δm c² kot priloga. |
 | m_u c² = 931,494 MeV | `FIZ-SS-4/jedro-in-radioaktivnost`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` | `FIZ-SS-4/jedro-in-radioaktivnost` računa prek kilogramov in c² (z 1 u = 1,661·10⁻²⁷ kg); `FIZ-SS-4/jedrske-reakcije-in-reaktor` uporablja bližnjico 931,5 MeV/u (od 10. 12. 2026). |
@@ -563,9 +563,9 @@ Načrt razvrsti vseh 45 točk, ki po ponovni oceni niso »da« (delno 36, manjka
 | F6 | `FIZ-SS-2/notranja-energija-in-toplota` | 9.1.9\* | Sežigna toplota Q = qm z rešenim primerom (gorivo za ogrevanje vode). Opravljeno 10. 12. 2026. | 1 delno | 1 (z \* 1) |
 | F8 | `FIZ-SS-2/elektricna-vezja` | 11.1.4\* | Rešeni primer vezja z dvema viroma in dvema zankama po Kirchhoffovih izrekih. Opravljeno 10. 12. 2026. | 1 delno | 1 (z \* 1) |
 | F9 | `FIZ-SS-2/elektricni-tok` | 11.2.3 | R = ζl/S iz »Drugače« v razlago, rešeni primer, oznaka ζ kot na prilogi. Opravljeno 10. 12. 2026. | 1 delno | 1 |
-| F10 | `FIZ-SS-3/magnetno-polje` | 12.1.1, 12.1.2, 12.2.3\* | Sile med magneti, silnice paličastega in podkvastega magneta, polje Zemlje, elektromagnet (rele) z vprašanji. | 1 delno, 2 OŠ | 3 (z \* 1) |
-| F11 | `FIZ-SS-3/magnetna-sila` | 12.5.3\*, 12.6.1\* | Parabola v električnem polju, masni spektrometer, navor M = NISB sin α z rešenim primerom. | 2 delno | 2 (z \* 2) |
-| F12 | `FIZ-SS-3/indukcija` | 12.7.1\*, 13.1.1 | Φ = BS cos α; palica na tirnicah, U_i = lvB z rešenim primerom. | 2 delno | 2 (z \* 1) |
+| F10 | `FIZ-SS-3/magnetno-polje` | 12.1.1, 12.1.2, 12.2.3\* | Sile med magneti, silnice paličastega in podkvastega magneta, polje Zemlje, elektromagnet (rele) z vprašanji. Opravljeno 10. 12. 2026. | 1 delno, 2 OŠ | 3 (z \* 1) |
+| F11 | `FIZ-SS-3/magnetna-sila` | 12.5.3\*, 12.6.1\* | Parabola v električnem polju, masni spektrometer, navor M = NISB sin α z rešenim primerom. Opravljeno 10. 12. 2026. | 2 delno | 2 (z \* 2) |
+| F12 | `FIZ-SS-3/indukcija` | 12.7.1\*, 13.1.1 | Φ = BS cos α; palica na tirnicah, U_i = lvB z rešenim primerom. Opravljeno 10. 12. 2026. | 2 delno | 2 (z \* 1) |
 | F13 | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | 13.1.5\*, 13.3.1\*, 13.4.1\* | U₀ = NSBω za generator, L = Φ/I in samoindukcija, W = LI²/2 z rešenim primerom. | 3 delno | 3 (z \* 3) |
 | F14 | `FIZ-SS-3/nihanje` | 14.1.4\*, 14.1.5\*, 14.2.3\*, 14.3.2 | Grafi x(t), v(t), a(t); ω² = k/m iz ma = −kx; energija nitnega nihala s primerom. | 4 delno | 4 (z \* 3) |
 | F15 | `FIZ-SS-3/zvok` | 15.7.3\* | Machov stožec, sin α = c/v, rešeni primer z nadzvočnim letalom. | 1 manjka | 1 (z \* 1) |
@@ -574,7 +574,7 @@ Načrt razvrsti vseh 45 točk, ki po ponovni oceni niso »da« (delno 36, manjka
 | F19 | `FIZ-SS-4/osoncje-in-gibanje-planetov` | 19.1.1 | Meteoroid, meteor in meteorit, z vprašanjem v »Preveri se«. Opravljeno 10. 12. 2026. | 1 delno | 1 |
 | F20 | `FIZ-SS-4/zvezde-in-vesolje` | 19.2.1 | Zvezdne kopice in jate galaksij, z vprašanjem v »Preveri se«. Opravljeno 10. 12. 2026. | 1 delno | 1 |
 
-Skupaj 16 dopolnitev, 26 točk; opravljenih 10 (F1, F2, F3, F6, F8, F9, F17, F18, F19, F20: 11 točk, od tega 3 z zvezdico), odprtih 6 (15 točk).
+Skupaj 16 dopolnitev, 26 točk; opravljenih 13 (F1, F2, F3, F6, F8, F9, F10, F11, F12, F17, F18, F19, F20: 18 točk, od tega 7 z zvezdico), odprtih 3 (F13, F14, F15: 8 točk).
 
 ### b) Nova lekcija
 
@@ -589,10 +589,10 @@ Skupaj 4 nove lekcije, 19 točk.
 
 ### Učinek in vrstni red
 
-- Po opravljenih F1, F2, F3, F6, F8, F9, F17, F18, F19 in F20 (10. 12. 2026) je »da« 201 od 235 (85,5 %; z zvezdico 56 od 77, brez zvezdice 145 od 158).
-- Če so izvedeni vsi paketi, se »da« dvigne z 201 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
-- Samo dopolnitve: 201 + 15 odprtih = 216 (91,9 %), kar že doseže cilj ≥ 90 %.
-- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: dopolnitve F10, F12, F14 (F17–F20 opravljene 10. 12. 2026) in novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato dopolnitve samo z zvezdico (F11, F13, F15) ter novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice).
+- Po opravljenih F1, F2, F3, F6, F8, F9, F10, F11, F12, F17, F18, F19 in F20 (10. 12. 2026) je »da« 208 od 235 (88,5 %; z zvezdico 60 od 77, brez zvezdice 148 od 158).
+- Če so izvedeni vsi paketi, se »da« dvigne z 208 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Samo dopolnitve: 208 + 8 odprtih = 216 (91,9 %), kar že doseže cilj ≥ 90 %.
+- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: dopolnitev F14 (F10, F12 in F17–F20 opravljene 10. 12. 2026) in novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato dopolnitve samo z zvezdico (F13, F15; F11 opravljena 10. 12. 2026) ter novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice).
 - Odvisnosti: F5 je smiseln šele po odločitvi o zapisu prvega zakona termodinamike (lekcije ΔW_n = Q − A, priloga A + Q = ΔW) in o molih ali kilomolih (razdelek »Priloga s formulami«); F13 naj sledi F14 ali gre hkrati (generator rabi sinusni zapis).
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene točk, ki se nanje sklicujejo, ponovno preveriti.
