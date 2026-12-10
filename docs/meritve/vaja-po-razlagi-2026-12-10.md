@@ -20,7 +20,7 @@
 
 ## Metoda
 - Ukaz: `node scripts/meritve/meri-vaja-po-razlagi.mjs --nabor test/fixtures/instruktor-vaja/primeri-2.json --json docs/meritve/vaja-po-razlagi-2026-12-10.json`
-- Commit `main`: 5cbc17800412b5e2a9698c75498cb6cd08a7cf9f; brez modela (vse lokalno, 0 $); Node 22.
+- Commit `main`: 5cbc17800412b5e2a9698c75498cb6cd08a7cf9f (ponovljeno na d1e359f8, enak izid, zapis za zapisom); brez modela (vse lokalno, 0 $); Node 22.
 - Ocenjevanje teme: program (primerjava s sprejemljivimi temami). Naloge: generator kot v aplikaciji (ravni 1–3), koda
   preveri, ali sprejme svoj odgovor.
 
@@ -45,4 +45,4 @@ predmet in drug razred vedno brez gumba. 1 naloga nima številskega odgovora (ni
 - Parafraz in podtem gumb ne prepozna (0 od 35): namenoma strogo iskanje (raje brez gumba kot napačna tema).
 - Naloge niso šle k neodvisnemu reševalcu; generatorje istih vrst je 26. 11. pregledal model (0 težav od 156 nalog).
 - Kdaj inštruktor blok `<<ODPRI vaja>>` napiše, ta meritev ne pove; to pokaže pilot ali zlati nabor s kreditom API.
-- `test/instruktor/vaja-po-razlagi-nabor.test.js` drži oba nabora: 0 napačnih tem, nižji razred samo V090.
+- `test/skripte/meri-vaja-po-razlagi-2.test.js` drži ta nabor (0 napačnih tem, ime teme vsaj 43 od 45), prvega pa `test/skripte/meri-vaja-po-razlagi.test.js`.

@@ -15,6 +15,7 @@ Strošek: paket Starter ≈ 7 $/mesec + disk 1 GB ≈ 0,25 $/mesec. Brezplačni 
    - `EVKLID_ADMIN_EMAILS` – tvoj e-naslov.
    - `EVKLID_ZVEZEK_VSEM` – `1` (privzeto v `render.yaml`, j 9. 12. 2026): Zvezek vidijo vsi računi s potrjenim e-naslovom; `0` = velja samo seznam spodaj.
    - `EVKLID_ZVEZEK_EMAILS` – neobvezno: potrjeni e-naslovi, ki vidijo Zvezek (`server/zvezek.js`); prazno ob `EVKLID_ZVEZEK_VSEM=0` = Zvezek je izklopljen za vse.
+   - `EVKLID_VAJA_PO_RAZLAGI` – `1` (v `render.yaml`, j 10. 12. 2026): gumb »Podobna naloga« po razlagi inštruktorja (`server/instruktor/vaja-po-razlagi.js`); `0` ga skrije.
    - `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `RESEND_FROM` – lahko pustiš prazno; brez njih plačila niso vklopljena, e-pošta pa se le izpiše v dnevnik.
 4. Klikni **Apply**. Po nekaj minutah je aplikacija na naslovu `https://evklid….onrender.com`.
 5. Vsaka sprememba, ki pride v `main`, se objavi sama, ko nihče ne uporablja aplikacije (docs/posodobitve.md).

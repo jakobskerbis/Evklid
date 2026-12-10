@@ -254,6 +254,7 @@
 "test/skripte/meri-primerjava.test.js":18,
 "test/skripte/meri-skener.test.js":8.8,
 "test/skripte/meri-vaja-po-razlagi.test.js":2.3,
+"test/skripte/meri-vaja-po-razlagi-2.test.js":1.5,
 "test/pilot/meritev-natancnosti.test.js":18.3,
 "test/pilot/meritev-po-objavi.test.js":1.8,
 "test/pilot/meritev-prijavljen.test.js":1.2,

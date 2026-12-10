@@ -36,7 +36,8 @@ services:
       #   value: "1"
       # Gumb »Podobna naloga« po razlagi inštruktorja (server/instruktor/vaja-po-razlagi.js): vklop na j-jevo kartico
       # 10. 12. 2026 po meritvi na neodvisnem naboru (docs/meritve/vaja-po-razlagi-2026-12-10.md: 0 od 44 gumbov napačne teme).
-      # Vrnitev: "0" v Renderju (brez nove objave kode).
+      # Velja po sinhronizaciji Blueprinta (ne ob objavi kode); stikalo se bere ob vsakem klicu. Trajna vrnitev: "0" tukaj (PR),
+      # takojšnja: "0" v Renderju (naslednja sinhronizacija Blueprinta bi ga sicer vrnila na to vrednost).
       - key: EVKLID_VAJA_PO_RAZLAGI
         value: "1"
       - key: EVKLID_DB
