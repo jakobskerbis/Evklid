@@ -16,7 +16,8 @@ const kljuc = (r) => JSON.stringify([r.table, r.rowid, r.parent]);
 /**
  * Kršitve v kopiji, ki jih v bazi ni. Z rowid: ista vrstica v bazi ni kršitev in še obstaja (vrstica, pobrisana po
  * kopiji, ni napaka kopije). Brez rowid (WITHOUT ROWID): vrstice se ne da poiskati, zato šteje presežek števila
- * kršitev v kopiji nad bazo za isti par tabela–starš.
+ * kršitev v kopiji nad bazo za isti par tabela–starš. Meji te primerjave (sprejeto): sirota brez rowid, pobrisana v bazi
+ * po kopiji, šteje kot nova (lažen alarm, varen); nova sirota v bazi lahko prikrije eno v kopiji (malo verjetno ob foreign_keys=ON).
  */
 function noveKrsitve(copyRows, live) {
   const liveRows = krsitveFk(live);

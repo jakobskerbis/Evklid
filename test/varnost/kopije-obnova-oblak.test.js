@@ -104,7 +104,7 @@ test("I-03: tuji ključi: nova kršitev v kopiji → napaka; ista kršitev tudi 
   s.done();
 });
 
-test("I-03: tuji ključi v tabeli brez rowid (odpiranje_delov): brez napake ob pobrisani vrstici, presežek v kopiji je napaka", async () => {
+test("I-03: tuji ključi v tabeli brez rowid (odpiranje_delov): brez izjeme, presežek kršitev v kopiji nad bazo je napaka", async () => {
   const sirote = (db, ids) => {
     db.exec("PRAGMA foreign_keys = OFF");
     for (const id of ids) db.prepare("INSERT INTO odpiranje_delov (student_id, del, prvi, zadnji) VALUES (?, 'x', '2026-11-01', '2026-11-01')").run(id);
