@@ -33,7 +33,7 @@ export function nabori({ isto = false } = {}) {
   for (const p of beri("../../test/fixtures/napacni-koraki.json").primeri)
     out.push({ set: "koraki", id: p.id, vrsta: p.vrsta || "-", naloga: p.naloga, prejsnji: p.tutor || "", videno: [p.naloga, p.tutor].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : "napacno", turns: 2 });
   for (const p of beri("../../test/fixtures/napacni-koraki-matura.json").primeri)
-    out.push({ set: "matura", id: p.id, vrsta: p.vrsta, naloga: p.naloga, prejsnji: (p.pogovor || []).at(-1) || "", videno: [p.naloga, ...(p.pogovor || [])].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : p.vrsta === "delni" ? "nepopolno" : "napacno", turns: 1 + 2 * Math.max(1, (p.pogovor || []).length) });
+    out.push({ set: "matura", id: p.id, vrsta: p.vrsta, naloga: p.naloga, ucenecPrej: (p.pogovor || []).filter((_, i) => i % 2 === 1), prejsnji: (p.pogovor || []).at(-1) || "", videno: [p.naloga, ...(p.pogovor || [])].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : p.vrsta === "delni" ? "nepopolno" : "napacno", turns: 1 + 2 * Math.max(1, (p.pogovor || []).length) });
   const v2 = new URL("../../test/fixtures/zlati-nabor/v2.json", import.meta.url);
   if (fs.existsSync(v2)) {
     for (const p of JSON.parse(fs.readFileSync(v2, "utf8")).primeri.filter((x) => x.skupina === "korak")) {
@@ -155,7 +155,7 @@ export async function izmeriCas(primeri = nabori({ isto: true }), { cas } = {}) 
     let v = sv;
     let meritev = null;
     if (!sv) {
-      const k = await sodbaKlepeta({ text: p.korak, isFirst: !!p.isto, claimAsked: !p.isto, earlier: p.isto ? [] : [p.naloga], taskMsg: "", firstPre: p.isto ? null : presolve(p.naloga, { first: true, narrow: false }), prevTutorText: p.prejsnji, stepVerdict, presolve, looksLikeTask, cas });
+      const k = await sodbaKlepeta({ text: p.korak, isFirst: !!p.isto, claimAsked: !p.isto, earlier: p.isto ? [] : [p.naloga, ...(POGOVOR ? p.ucenecPrej || [] : [])], taskMsg: "", firstPre: p.isto ? null : presolve(p.naloga, { first: true, narrow: false }), prevTutorText: p.prejsnji, stepVerdict, presolve, looksLikeTask, cas });
       v = k?.verdict || null;
       meritev = k?.meritev || null;
       if (k?.prvo) pre = !!k.pre || !!k.taskMsg;
@@ -213,6 +213,9 @@ export function porociloCas(izid, naslov = "nabor") {
   return v.join("\n");
 }
 
+// --pogovor: učenčeva vmesna sporočila iz »pogovor« (lihi indeksi; začne inštruktor) gredo v earlier kot v aplikaciji,
+// kjer koda sodi le, ko je naloga zadnje učenčevo sporočilo pred korakom (brez stikala: naloga takoj pred korakom)
+const POGOVOR = process.argv.includes("--pogovor");
 if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes("--cas")) {
   const { casStop } = await import("../../server/cas.js");
   // --gen [n]: dodaj generirane primere z referenco po konstrukciji (scripts/meritve/generiraj-sodbe.mjs), --samo-gen: le te
@@ -234,7 +237,7 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes("--
   // 10. 12. 2026). Po njem se ne uglašuje: služi le za pošteno merjenje pokritosti preverljivih korakov.
   if (process.argv.includes("--matura2"))
     for (const p of JSON.parse(fs.readFileSync(new URL("../../test/fixtures/slepi-matura-koraki.json", import.meta.url), "utf8")).primeri)
-      primeri.push({ set: "matura2", id: p.id, vrsta: p.vrsta, naloga: p.naloga, prejsnji: (p.pogovor || []).at(-1) || "", videno: [p.naloga, ...(p.pogovor || [])].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : p.vrsta === "delni" ? "nepopolno" : "napacno", turns: 1 + 2 * Math.max(1, (p.pogovor || []).length), podrocjeGen: p.podrocje });
+      primeri.push({ set: "matura2", id: p.id, vrsta: p.vrsta, naloga: p.naloga, ucenecPrej: (p.pogovor || []).filter((_, i) => i % 2 === 1), prejsnji: (p.pogovor || []).at(-1) || "", videno: [p.naloga, ...(p.pogovor || [])].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : p.vrsta === "delni" ? "nepopolno" : "napacno", turns: 1 + 2 * Math.max(1, (p.pogovor || []).length), podrocjeGen: p.podrocje });
   const vrstice = await izmeriCas(primeri);
   console.log(porociloCas(povzemiCas(vrstice)));
   if (vrstice.some((r) => r.predloga)) {

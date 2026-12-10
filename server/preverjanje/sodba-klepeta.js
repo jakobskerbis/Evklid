@@ -1,21 +1,34 @@
-// Sodba kode v klepetu: najprej sodba SymPy (sodba-cas.js), nato orodja za korake, ki jih ta ne bere (j 10. 12. 2026:
-// »Mislil sem 100% preverljivih korakov odgovorov«). Vsako orodje ima svoje stikalo, privzeto izklopljeno, dokler ga
-// ne potrdi neodvisni pregled. Napaka ima prednost pred potrditvijo.
+// Sodba učenčevega koraka v klepetu: najprej sodba-cas.js (naloga in odgovor, zaprto branje), nato orodja za
+// preverljive korake (j 10. 12. 2026: »100 % preverljivih korakov«), vsako za svojim stikalom:
+//   računi v koraku (samo »napačno«), prehodi med enačbami, imenovane trditve iz naloge, končna rešitev naloge »Reši …«.
 import { sodbaKlepeta as sodbaCas } from "./sodba-cas.js";
 import { racuniKoraka, racuniKorakaOn } from "./racuni-koraka.js";
 import { korakEnacbe, korakEnacbeOn } from "./korak-enacbe.js";
 import { imenovane, imenovaneOn } from "./imenovane.js";
-
+import { resitevNaloge, resitevNalogeOn } from "./resitev-naloge.js";
+import { predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
 export { sodbaCasOn, zabeleziSodbo } from "./sodba-cas.js";
+
+// naloga za orodja: le zadnje učenčevo sporočilo pred korakom (popravek, pogoj ali nova naloga za njim nalogo spremeni)
+// in le, ko pred njim ni pogojev učenca ali inštruktorja (enaka varovala kot sodba-cas.js)
+function nalogaZaOrodja({ earlier = [], zgodovina = [], textOf = String, looksLikeTask = () => false }) {
+  const naloga = earlier.at(-1) || "";
+  if (!naloga) return "";
+  if (earlier.slice(0, -1).some((m) => !predNalogoCisto(m, looksLikeTask))) return "";
+  if (tutorPredNalogo(zgodovina, textOf).some((t) => !tutorPozdrav(t))) return "";
+  return naloga;
+}
 
 export async function sodbaKlepeta(args) {
   const k = await sodbaCas(args);
   if (k?.verdict || !args.claimAsked) return k;
-  const naloga = args.taskMsg || args.earlier?.at(-1) || "";
+  const naloga = nalogaZaOrodja(args);
   const opts = { naloga, ...(args.cas ? { cas: args.cas } : {}) };
+  const tutor = args.prevTutorText || "";
   const v =
     (racuniKorakaOn() ? racuniKoraka(args.text) : null) ||
     (korakEnacbeOn() ? await korakEnacbe(args.text, opts) : null) ||
-    (imenovaneOn() ? (await imenovane(args.text, { ...opts, tutor: args.prevTutorText || "" }))?.verdict : null);
+    (imenovaneOn() ? (await imenovane(args.text, { ...opts, tutor }))?.verdict : null) ||
+    (resitevNalogeOn() && naloga ? (await resitevNaloge(args.text, { ...opts, tutor }))?.verdict : null);
   return v ? { ...(k || {}), verdict: v } : k;
 }
