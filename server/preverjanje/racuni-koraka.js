@@ -35,7 +35,7 @@ const DOLZINA = { mm: 1e-3, cm: 1e-2, dm: 1e-1, m: 1, km: 1e3 };
 const PROSTORNINA = { ml: 1e-6, cl: 1e-5, dl: 1e-4, l: 1e-3, hl: 1e-1 };
 const MASA = { mg: 1e-6, g: 1e-3, dag: 1e-2, kg: 1, t: 1e3 };
 const CAS = { s: 1, min: 60, h: 3600 };
-function enota(u) {
+export function enota(u) {
   const s = u.replace(/\s+/g, "");
   let m = /^(mm|cm|dm|km|m)(?:\^?([23])|([²³]))?$/.exec(s);
   if (m) {

@@ -1,0 +1,57 @@
+// Rešljivci besedilnih nalog in sodba rezultata (server/preverjanje/resevalci-besedil.js, j 10. 12. 2026). Sodba potrebuje SymPy.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { resiBesedilo, besedilnaNaloga } from "../../server/preverjanje/resevalci-besedil.js";
+import { casAvailable, casStop } from "../../server/cas.js";
+
+const skip = !(await casAvailable()) && "SymPy ni na voljo";
+const rok = () => Date.now() + 20000;
+test.after(() => casStop());
+const sodi = async (t, naloga, tutor = "") => (await besedilnaNaloga(t, { naloga, tutor, rok: rok() }))?.verdict ?? null;
+const blizu = (a, b) => Math.abs(a - b) < 1e-6;
+
+test("rešljivci: vrednosti", () => {
+  const primeri = [
+    ["Kateti pravokotnega trikotnika merita 5 cm in 12 cm. Koliko meri hipotenuza?", 13],
+    ["V trikotniku je a = 7 cm, b = 5 cm in γ = 60°. Izračunaj c.", Math.sqrt(39)],
+    ["V trikotniku je a = 10 cm, α = 30° in β = 45°. Izračunaj b.", 10 * Math.SQRT2],
+    ["Po znižanju za 15 % stane plašč 102 €. Koliko je stal prej?", 120],
+    ["Izdelek stane z DDV (22 %) 61 €. Koliko stane brez DDV?", 50],
+    ["Cena se je najprej zvišala za 20 %, nato znižala za 20 %. Za koliko odstotkov se je spremenila?", -4],
+    ["Delež brezposelnih se je zmanjšal z 8 % na 6 %. Za koliko odstotkov se je zmanjšal?", -25],
+    ["Na začetku je 500 bakterij, vsako uro se njihovo število podvoji. Koliko jih je po 6 urah?", 32000],
+    ["Na banko vložimo 2000 € po 3 % letni obrestni meri z letnim obrestovanjem. Koliko denarja bomo imeli po 5 letih?", 2000 * 1.03 ** 5],
+    ["Določi mediano podatkov: 3, 8, 5, 12, 7, 10", 7.5],
+    ["Podatki: 2, 4, 6. Izračunaj standardni odklon (populacijski).", Math.sqrt(8 / 3)],
+    ["Pot do šole prevoziš s 30 km/h, nazaj (isto pot) s 60 km/h. Kolikšna je povprečna hitrost?", 40],
+  ];
+  for (const [n, v] of primeri) assert.ok(blizu(resiBesedilo(n)?.v, v), n);
+  // dodatno število ali dve vprašanji: brez branja
+  for (const n of ["Kateti pravokotnega trikotnika merita 5 cm in 12 cm, višina 4 cm. Koliko meri hipotenuza?", "Določi mediano in povprečje podatkov: 1, 2, 3. Koliko je razpon?", "Vložimo 2000 € po 3 % letni obrestni meri. Koliko denarja bomo imeli po 5 letih?"])
+    assert.equal(resiBesedilo(n), null, n);
+});
+
+test("napačen rezultat: napačno; pravilen po pravi verigi: pravilno", { skip }, async () => {
+  for (const [t, n, p] of [
+    ["c = 5 + 12 = 17 cm", "Kateti pravokotnega trikotnika merita 5 cm in 12 cm. Koliko meri hipotenuza?", "Odlično. Vstavi podatke in izračunaj $c$."],
+    ["N = 500 * 2 * 6 = 6000", "Na začetku je 500 bakterij, vsako uro se njihovo število podvoji. Koliko jih je po 6 urah?", ""],
+    ["jih uredim: 3, 5, 7, 8, 10, 12. Mediana je 7", "Določi mediano podatkov: 3, 8, 5, 12, 7, 10", "Kaj narediš najprej s podatki?"],
+    ["(30 + 60)/2 = 45 km/h", "Pot do šole prevoziš s 30 km/h, nazaj (isto pot) s 60 km/h. Kolikšna je povprečna hitrost?", ""],
+  ]) assert.equal((await sodi(t, n, p))?.wrong, true, t);
+  assert.equal((await sodi("(2+3+3+4+5+5)/6 = 22/6 = 3,67", "Ocene: 2, 3, 3, 4, 5, 5. Izračunaj povprečno oceno."))?.wrong, false);
+  assert.equal((await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°."))?.wrong, false);
+});
+
+test("vmesni rezultat, vprašanje po delu, zaokrožitev, vzorčni odklon, pravo število po napačnem obrazcu: brez sodbe", { skip }, async () => {
+  const brez = [
+    ["500 · 2 = 1000", "Na začetku je 500 bakterij, vsako uro se njihovo število podvoji. Koliko jih je po 6 urah?", ""],
+    ["102 · 15 % = 15,30 €", "Po znižanju za 15 % stane plašč 102 €. Koliko je stal prej?", "Koliko je 15 % od $102$ €?"],
+    ["c^2 = 25 + 144 = 169", "Kateti pravokotnega trikotnika merita 5 cm in 12 cm. Koliko meri hipotenuza?", ""],
+    ["Mediana je 8", "Določi mediano podatkov: 3, 8, 5, 12, 7, 10", ""],
+    ["s = 2", "Podatki: 2, 4, 6. Izračunaj standardni odklon.", ""],
+    ["c = √(25 + 144) = 13 cm", "Kateti pravokotnega trikotnika merita 5 cm in 12 cm. Koliko meri hipotenuza?", "Kolikšna je vsota kvadratov katet?"],
+    ["znižala se je za 4 %, mislim", "Cena se je najprej zvišala za 20 %, nato znižala za 20 %. Za koliko odstotkov se je spremenila?", ""],
+    ["za 4 %", "Cena se je najprej zvišala za 20 %, nato znižala za 20 %. Za koliko odstotkov se je spremenila?", ""],
+  ];
+  for (const [t, n, p] of brez) assert.equal(await sodi(t, n, p), null, `${t} | ${p}`);
+});

@@ -1,11 +1,13 @@
 // Sodba učenčevega koraka v klepetu: najprej sodba-cas.js (naloga in odgovor, zaprto branje), nato orodja za
 // preverljive korake (j 10. 12. 2026: »100 % preverljivih korakov«), vsako za svojim stikalom:
-//   računi v koraku (samo »napačno«), prehodi med enačbami, imenovane trditve iz naloge, končna rešitev naloge »Reši …«.
+//   računi v koraku (samo »napačno«), prehodi med enačbami, imenovane trditve iz naloge, končna rešitev naloge »Reši …«,
+//   rezultat besedilne naloge (odstotki, obresti, statistika, trikotnik, povprečna hitrost).
 import { sodbaKlepeta as sodbaCas } from "./sodba-cas.js";
 import { racuniKoraka, racuniKorakaOn } from "./racuni-koraka.js";
 import { korakEnacbe, korakEnacbeOn } from "./korak-enacbe.js";
 import { imenovane, imenovaneOn } from "./imenovane.js";
 import { resitevNaloge, resitevNalogeOn } from "./resitev-naloge.js";
+import { besedilnaNaloga, resevalciBesedilOn } from "./resevalci-besedil.js";
 import { predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
 export { sodbaCasOn, zabeleziSodbo } from "./sodba-cas.js";
 
@@ -29,6 +31,7 @@ export async function sodbaKlepeta(args) {
     (racuniKorakaOn() ? racuniKoraka(args.text) : null) ||
     (korakEnacbeOn() ? await korakEnacbe(args.text, opts) : null) ||
     (imenovaneOn() ? (await imenovane(args.text, { ...opts, tutor }))?.verdict : null) ||
-    (resitevNalogeOn() && naloga ? (await resitevNaloge(args.text, { ...opts, tutor }))?.verdict : null);
+    (resitevNalogeOn() && naloga ? (await resitevNaloge(args.text, { ...opts, tutor }))?.verdict : null) ||
+    (resevalciBesedilOn() && naloga ? (await besedilnaNaloga(args.text, { ...opts, tutor }))?.verdict : null);
   return v ? { ...(k || {}), verdict: v } : k;
 }
