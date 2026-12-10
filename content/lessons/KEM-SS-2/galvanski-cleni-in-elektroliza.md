@@ -70,6 +70,38 @@ $$E^\circ_\text{člen} = E^\circ_\text{katoda} - E^\circ_\text{anoda}$$
 
 Za cink in baker: $0{,}34 - (-0{,}76) = 1{,}10$, torej $1{,}10\,\mathrm{V}$. Napetost pravilno sestavljenega člena je vedno pozitivna. Ob drugih koncentracijah se nekoliko spremeni, kar opisuje Nernstova enačba.
 
+**Baterije, akumulatorji in gorivne celice.** Vsak prenosni vir toka je galvanski člen: ima anodo, katodo in elektrolit med njima. Ločijo se po tem, ali jih lahko znova napolnimo in od kod dobijo snovi za reakcijo.
+
+*Alkalna baterija* (AAA, AA, D): anoda je cinkov prah, katoda manganov(IV) oksid $\mathrm{MnO_2}$, elektrolit je pasta kalijevega hidroksida. Napetost je $1{,}5\,\mathrm{V}$. Ko se cink porabi, je baterija prazna in je ne moremo znova napolniti.
+
+*Svinčev akumulator* (avto): anoda je svinec, katoda svinčev(IV) oksid $\mathrm{PbO_2}$, elektrolit raztopina žveplove(VI) kisline. Pri praznjenju na obeh elektrodah nastaja svinčev(II) sulfat. Anoda (−):
+
+$$\mathrm{Pb + SO_4^{2-} \rightarrow PbSO_4 + 2\,e^-}$$
+
+Katoda (+):
+
+$$\mathrm{PbO_2 + 4\,H^+ + SO_4^{2-} + 2\,e^-}$$
+
+$$\mathrm{\rightarrow PbSO_4 + 2\,H_2O}$$
+
+Skupaj:
+
+$$\mathrm{Pb + PbO_2 + 2\,H_2SO_4}$$
+
+$$\mathrm{\rightarrow 2\,PbSO_4 + 2\,H_2O}$$
+
+Kislina se porablja, nastaja voda, zato gostota elektrolita med praznjenjem pada; po gostoti serviser oceni, koliko je akumulator še poln. Ena celica da $2\,\mathrm{V}$, šest zaporedno vezanih $12\,\mathrm{V}$. Pri polnjenju vir poganja obratno reakcijo: akumulator je takrat elektrolizna celica.
+
+*Gorivna celica*: snovi za reakcijo, gorivo in kisik, se sproti dovajajo, zato celica deluje, dokler ju dovajamo. V vodikovi gorivni celici s kislim elektrolitom se na anodi (−) oksidira vodik:
+
+$$\mathrm{H_2 \rightarrow 2\,H^+ + 2\,e^-}$$
+
+Na katodi (+) se reducira kisik:
+
+$$\mathrm{O_2 + 4\,H^+ + 4\,e^- \rightarrow 2\,H_2O}$$
+
+Skupna reakcija je $\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$, napetost iz tabele $1{,}23 - 0{,}00 = 1{,}23$, torej $1{,}23\,\mathrm{V}$. Edini produkt je voda. Take celice poganjajo vodikove avtomobile in so dajale elektriko vesoljskim ladjam.
+
 **Obratno: elektroliza.** Zdaj primerjaj člen z njegovim nasprotjem. Če na elektrodi priključimo zunanji vir, lahko elektrone porinemo v smer, v katero sami ne bi šli. Taka reakcija se ne zgodi sama od sebe (je nespontana), poganja jo energija vira. To je **elektroliza**.
 
 | | galvanski člen | elektroliza |
@@ -88,6 +120,38 @@ Na negativni. Ioni $\mathrm{Cu^{2+}}$ morajo za nastanek bakra sprejeti elektron
 :::
 
 V simulaciji spodaj »Galvanski člen in elektroliza« najprej sestavi člen z največjo napetostjo. Nato preklopi na elektrolizo $\mathrm{CuCl_2}$ in napetost vira počasi zmanjšuj. Opazi, pod katero napetostjo se baker preneha izločati. Pri elektrolizi vode, ki jo v šoli pokažejo v Hofmannovem aparatu (treh povezanih steklenih ceveh), nastajata vodik na katodi in kisik na anodi, vodika dvakrat več po prostornini.
+
+**Elektroliza taline.** V talini natrijevega klorida (nad $801\,^\circ\mathrm{C}$) so le ioni $\mathrm{Na^+}$ in $\mathrm{Cl^-}$. Kationi potujejo h katodi (−), anioni k anodi (+). Katoda:
+
+$$\mathrm{Na^+ + e^- \rightarrow Na}$$
+
+Anoda:
+
+$$\mathrm{2\,Cl^- \rightarrow Cl_2 + 2\,e^-}$$
+
+Skupaj: $\mathrm{2\,NaCl(l) \rightarrow 2\,Na(l) + Cl_2(g)}$. Tako v industriji pridobivajo natrij.
+
+**Elektroliza vodne raztopine.** V raztopini so poleg ionov soli še molekule vode, ki se lahko tudi reducirajo ali oksidirajo. Na katodi se reducira delec, ki laže sprejme elektrone (višji $E^\circ$). Ioni zelo reaktivnih kovin, na primer $\mathrm{K^+}$ ($-2{,}93\,\mathrm{V}$) in $\mathrm{Na^+}$ ($-2{,}71\,\mathrm{V}$), sprejemajo elektrone veliko teže kot voda ($-0{,}83\,\mathrm{V}$). Zato se na katodi reducira voda:
+
+$$\mathrm{2\,H_2O + 2\,e^- \rightarrow H_2 + 2\,OH^-}$$
+
+Ioni $\mathrm{Cu^{2+}}$ in $\mathrm{Ag^+}$ imajo višji potencial kot voda, zato se izločijo kot kovina (kot pri $\mathrm{CuCl_2}$).
+
+Na anodi se oksidira delec, ki laže odda elektrone (nižji $E^\circ$). Jodidni ioni ($E^\circ(\mathrm{I_2/I^-}) = +0{,}54\,\mathrm{V}$) oddajo elektrone laže kot voda ($+1{,}23\,\mathrm{V}$). Ioni $\mathrm{NO_3^-}$ in $\mathrm{SO_4^{2-}}$ se ne oksidirajo, zato se ob njih oksidira voda:
+
+$$\mathrm{2\,H_2O \rightarrow O_2 + 4\,H^+ + 4\,e^-}$$
+
+Pri elektrolizi raztopine kalijevega jodida torej na katodi nastajata vodik in ioni $\mathrm{OH^-}$ (fenolftalein ob katodi pordeči), na anodi pa jod (raztopina ob anodi porjavi):
+
+$$\mathrm{2\,I^- \rightarrow I_2 + 2\,e^-}$$
+
+Pri raztopini $\mathrm{NaNO_3}$ ali $\mathrm{H_2SO_4}$ razpada le voda: na katodi nastaja vodik, na anodi kisik, kot v Hofmannovem aparatu. V slanici (koncentrirani raztopini $\mathrm{NaCl}$) se na anodi kljub višjemu potencialu ($E^\circ(\mathrm{Cl_2/Cl^-}) = +1{,}36\,\mathrm{V}$) izloča klor, ker kisik na elektrodah nastaja zelo počasi.
+
+**Koliko snovi nastane: Faradayev zakon.** Vsak ion na elektrodi sprejme ali odda točno določeno število elektronov: $\mathrm{Cu^{2+}}$ dva, $\mathrm{Ag^+}$ enega. To število označimo z $z$. Koliko elektronov steče skozi celico, pove naboj $Q = I \cdot t$: tok v amperih, čas v sekundah, naboj v coulombih. En mol elektronov nosi naboj $96\,500\,\mathrm{C}$; to je **Faradayeva konstanta** $F = 96\,500\,\mathrm{C/mol}$. Množina elektronov je $\dfrac{Q}{F}$, množina izločene snovi $z$-krat manjša, masa pa $m = n \cdot M$. Skupaj:
+
+$$m = \frac{M \cdot I \cdot t}{z \cdot F}$$
+
+To je **Faradayev zakon**: masa snovi, ki se izloči na elektrodi, je sorazmerna naboju, ki steče skozi celico. Iz iste zveze izračunaš tudi čas, tok ali množino, pri plinu pa še prostornino ($V = n \cdot V_m$).
 
 ## Rešeni primeri
 
@@ -145,7 +209,37 @@ $E^\circ_\text{anoda} = E^\circ_\text{katoda} - E^\circ_\text{člen}$
 4. V členu s cinkom ima nikelj višji potencial, zato je zdaj on katoda: $-0{,}25 - (-0{,}76) = 0{,}51$, torej $0{,}51\,\mathrm{V}$.
 5. Odgovor: kovina je nikelj; v členu s cinkom je katoda, napetost je $0{,}51\,\mathrm{V}$. Ista kovina je lahko anoda ali katoda, odvisno od para.
 
-### Primer 4: zdaj ti
+### Primer 4: koliko bakra dobi ključ
+
+Ključ iz primera 2 pobakrimo s tokom $0{,}50\,\mathrm{A}$, ki teče $30\,\mathrm{min}$. Koliko bakra se izloči na ključu? Koliko časa bi moral teči tok, da bi se izločil $1{,}00\,\mathrm{g}$ bakra?
+
+**Podatki:** $I = 0{,}50\,\mathrm{A}$, $t = 30\,\mathrm{min} = 1800\,\mathrm{s}$, $M(\mathrm{Cu}) = 63{,}55\,\mathrm{g/mol}$, $z = 2$ (ker $\mathrm{Cu^{2+} + 2\,e^- \rightarrow Cu}$), $F = 96\,500\,\mathrm{C/mol}$; za drugo vprašanje $m = 1{,}00\,\mathrm{g}$
+**Iščemo:** maso bakra $m$; čas $t$ za $1{,}00\,\mathrm{g}$ bakra
+
+:::formula
+$m = \dfrac{M \cdot I \cdot t}{z \cdot F}$, torej $t = \dfrac{m \cdot z \cdot F}{M \cdot I}$
+:::
+
+**Rešitev:**
+
+1. Naboj: $Q = 0{,}50 \cdot 1800 = 900$, torej $900\,\mathrm{C}$.
+2. Množina elektronov: $n(e^-) = \dfrac{900}{96\,500} = 0{,}009326$, torej $0{,}009326\,\mathrm{mol}$.
+3. Vsak ion $\mathrm{Cu^{2+}}$ sprejme dva elektrona, zato je bakra pol manj:
+
+   $$n(\mathrm{Cu}) = \frac{0{,}009326}{2}$$
+
+   $$n(\mathrm{Cu}) = 0{,}004663\,\mathrm{mol}$$
+4. Masa bakra:
+
+   $$m = 0{,}004663 \cdot 63{,}55$$
+
+   $$m = 0{,}296\,\mathrm{g}$$
+5. Čas za $1{,}00\,\mathrm{g}$ bakra:
+
+   $$t = \frac{1{,}00 \cdot 2 \cdot 96\,500}{63{,}55 \cdot 0{,}50} = 6074\,\mathrm{s}$$
+6. Odgovor: v pol ure se na ključu izloči $0{,}296\,\mathrm{g}$ bakra. Za $1{,}00\,\mathrm{g}$ bi moral tok teči $6074\,\mathrm{s}$, približno $101\,\mathrm{min}$.
+
+### Primer 5: zdaj ti
 
 Ograja je iz pocinkanega jekla. Na mestu, kjer je cinkova plast opraskana, se v dežju stikata cink in železo. Katera kovina je anoda in kolikšna je napetost takega člena?
 
@@ -183,6 +277,8 @@ Cink je anoda, železo katoda: $E^\circ_\text{člen} = -0{,}44 - (-0{,}76) = 0{,
 - Višji $E^\circ$: rad sprejema elektrone, katoda. Nižji: rad oddaja, anoda.
 - Napetost člena: $E^\circ_\text{člen} = E^\circ_\text{katoda} - E^\circ_\text{anoda}$; Zn in Cu dasta $1{,}10\,\mathrm{V}$. Koeficienti in velikost elektrod nanjo ne vplivajo.
 - Elektroliza poganja nespontano reakcijo z zunanjim virom; najmanjša napetost je enaka napetosti obratnega člena ($\mathrm{CuCl_2}$: $1{,}02\,\mathrm{V}$).
+- V vodni raztopini se na katodi namesto $\mathrm{K^+}$ ali $\mathrm{Na^+}$ reducira voda ($\mathrm{H_2}$ in $\mathrm{OH^-}$); $\mathrm{I^-}$ se oksidira v $\mathrm{I_2}$, ob $\mathrm{NO_3^-}$ in $\mathrm{SO_4^{2-}}$ se oksidira voda v $\mathrm{O_2}$.
+- **Faradayev zakon**: $m = \dfrac{M \cdot I \cdot t}{z \cdot F}$, $F = 96\,500\,\mathrm{C/mol}$.
 
 ## Drugače: Na sliki
 
@@ -271,7 +367,56 @@ Elektroni v členu sami od sebe tečejo od leve točke (anoda) proti desni (kato
 ~ -2,32 | Napetost člena je razlika potencialov, katoda ima višji potencial od anode.
 > $E^\circ_\text{katoda} = E^\circ_\text{člen} + E^\circ_\text{anoda} = 1{,}56\,\mathrm{V} - 0{,}76\,\mathrm{V} = 0{,}80\,\mathrm{V}$. To je srebro.
 
+? Kateri par polreakcij poteka pri elektrolizi vodne raztopine kalijevega jodida?
+- katoda: $\mathrm{K^+ + e^- \rightarrow K}$; anoda: $\mathrm{2\,I^- \rightarrow I_2 + 2\,e^-}$
+~ Tako bi bilo pri elektrolizi taline KI, kjer vode ni. V raztopini voda ($-0{,}83\,\mathrm{V}$) sprejema elektrone veliko laže kot $\mathrm{K^+}$ ($-2{,}93\,\mathrm{V}$).
++ katoda: $\mathrm{2\,H_2O + 2\,e^- \rightarrow H_2 + 2\,OH^-}$; anoda: $\mathrm{2\,I^- \rightarrow I_2 + 2\,e^-}$
+- katoda: $\mathrm{2\,H_2O + 2\,e^- \rightarrow H_2 + 2\,OH^-}$; anoda: $\mathrm{2\,H_2O \rightarrow O_2 + 4\,H^+ + 4\,e^-}$
+~ Tako je pri raztopini $\mathrm{NaNO_3}$. Jodidni ioni ($+0{,}54\,\mathrm{V}$) oddajo elektrone laže kot voda ($+1{,}23\,\mathrm{V}$), zato na anodi nastaja jod.
+- katoda: $\mathrm{2\,I^- \rightarrow I_2 + 2\,e^-}$; anoda: $\mathrm{2\,H_2O + 2\,e^- \rightarrow H_2 + 2\,OH^-}$
+~ Polreakciji sta zamenjani. Na katodi je vedno redukcija (sprejem elektronov), na anodi oksidacija.
+> Na katodi se reducira voda, ker $\mathrm{K^+}$ elektrone sprejema veliko teže. Na anodi se oksidirajo jodidni ioni, ker elektrone oddajo laže kot voda. Ob katodi nastaja vodik in raztopina postane bazična, ob anodi nastaja rjav jod.
+
+? Dijaki v Hofmannovem aparatu elektrolizirajo vodo z malo žveplove(VI) kisline. Tok $0{,}50\,\mathrm{A}$ teče $965\,\mathrm{s}$. Koliko mililitrov vodika nastane na katodi? Pri pogojih v učilnici je $V_m = 24{,}5\,\mathrm{L/mol}$, $F = 96\,500\,\mathrm{C/mol}$.
+= 61,3 mL | 0,5
+~ 122,5 | Pozabil si deliti z $z = 2$: za eno molekulo $\mathrm{H_2}$ sta potrebna dva elektrona.
+~ 30,6 | To je prostornina kisika na anodi, kjer je $z = 4$. Vodika je dvakrat več.
+~ 0,0613 | To je prostornina v litrih. Odgovor vpiši v mililitrih.
+> $Q = 0{,}50 \cdot 965 = 482{,}5\,\mathrm{C}$, $n(e^-) = \dfrac{482{,}5}{96\,500} = 0{,}00500\,\mathrm{mol}$. Za molekulo $\mathrm{H_2}$ sta potrebna dva elektrona, zato $n(\mathrm{H_2}) = 0{,}00250\,\mathrm{mol}$ in $V = 0{,}00250 \cdot 24{,}5 = 0{,}0613\,\mathrm{L} = 61{,}3\,\mathrm{mL}$.
+
+? Kaj se dogaja v svinčevem akumulatorju, ko poganja zaganjalnik avtomobila?
+- Na anodi se svinčev(IV) oksid reducira v svinec.
+~ $\mathrm{PbO_2}$ je katoda. Na anodi je oksidacija: svinec se oksidira v $\mathrm{PbSO_4}$.
++ Na obeh elektrodah nastaja $\mathrm{PbSO_4}$, koncentracija žveplove(VI) kisline pada.
+- Žveplova(VI) kislina nastaja, zato gostota elektrolita raste.
+~ To se dogaja pri polnjenju. Pri praznjenju se kislina porablja in nastaja voda.
+- Akumulator deluje kot elektrolizna celica.
+~ Med praznjenjem reakcija poteka sama: akumulator je galvanski člen. Elektrolizna celica je med polnjenjem.
+> Praznjenje: $\mathrm{Pb + PbO_2 + 2\,H_2SO_4 \rightarrow 2\,PbSO_4 + 2\,H_2O}$. Svinec se oksidira, svinčev(IV) oksid reducira, oba v $\mathrm{PbSO_4}$; kislina se porablja, zato gostota elektrolita pada.
+
+<<RACUN
+vrednost: 0.50*1800 | 900
+vrednost: 900/96500 | 0.009326
+vrednost: 63.55*0.50*1800/(2*96500) | 0.296
+vrednost: 1.00*2*96500/(63.55*0.50) | 6074
+vrednost: 0.50*965/96500/2*24.5*1000 | 61.3
+kemija: 2 NaCl -> 2 Na + Cl2
+kemija: Pb + PbO2 + 2 H2SO4 -> 2 PbSO4 + 2 H2O
+kemija: 2 H2 + O2 -> 2 H2O
+kemija: 2 KI + 2 H2O -> 2 KOH + H2 + I2
+molska: Cu | 63.55
+>>
+
 :::simboli
 E | standardni elektrodni potencial $E^\circ$ (katoda, anoda); z indeksom člen napetost člena | E^\circ_\text{člen} = E^\circ_\text{katoda} - E^\circ_\text{anoda} | V | proti vodikovi elektrodi; Cu: $+0{,}34\,\mathrm{V}$
 U_\text{min} | najmanjša napetost vira pri elektrolizi | | V | napetost obratnega člena
+m | masa izločene snovi | m = \frac{M \cdot I \cdot t}{z \cdot F} | g |
+M | molska masa | | g/mol |
+I | električni tok | | A |
+t | čas elektrolize | | s | minute pretvori v sekunde
+z | število elektronov na delec v polreakciji | | – | za $\mathrm{Cu^{2+}}$ je $z = 2$
+F | Faradayeva konstanta | | C/mol | $96\,500\,\mathrm{C/mol}$, naboj enega mola elektronov
+Q | električni naboj | Q = I \cdot t | C |
+n | množina snovi | n = \frac{m}{M} | mol |
+V_m | molska prostornina plina | | L/mol | $24{,}5\,\mathrm{L/mol}$ pri $25\,^\circ\mathrm{C}$ in $101{,}3\,\mathrm{kPa}$
 :::

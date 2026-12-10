@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 158 (64,8 %), delno: 64 (26,2 %), manjka: 20 (8,2 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 167 (68,4 %), delno: 56 (23,0 %), manjka: 19 (7,8 %), snov OŠ: 2 (0,8 %).
+Po dopolnitvah K11 in K13, pred K14, K15, K16 in K17: da 158 (64,8 %), delno 64 (26,2 %), manjka 20 (8,2 %), OŠ 2 (0,8 %).
 Po dopolnitvah K5, K6, K10 in K12, pred K11 in K13: da 152 (62,3 %), delno 67 (27,5 %), manjka 23 (9,4 %), OŠ 2 (0,8 %).
 Po dopolnitvah K2, K3, K8 in K9, pred K5, K6, K10 in K12: da 143 (58,6 %), delno 74 (30,3 %), manjka 23 (9,4 %), OŠ 4 (1,6 %).
 Po ponovni oceni 10. 12. 2026, pred dopolnitvami K2, K3, K8 in K9: da 138 (56,6 %), delno 78 (32,0 %), manjka 24 (9,8 %), OŠ 4 (1,6 %).
@@ -64,9 +65,9 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.5 Kemijska reakcija | 18 | 18 | 0 | 0 | 0 |
 | 4.6 Raztopine | 11 | 11 | 0 | 0 | 0 |
 | 4.7 Hitrost kemijskih reakcij | 9 | 9 | 0 | 0 | 0 |
-| 4.8 Kemijsko ravnotežje | 14 | 11 | 3 | 0 | 0 |
-| 4.9 Ravnotežja v vodnih raztopinah | 24 | 21 | 3 | 0 | 0 |
-| 4.10 Reakcije oksidacije in redukcije | 8 | 5 | 2 | 1 | 0 |
+| 4.8 Kemijsko ravnotežje | 14 | 14 | 0 | 0 | 0 |
+| 4.9 Ravnotežja v vodnih raztopinah | 24 | 24 | 0 | 0 | 0 |
+| 4.10 Reakcije oksidacije in redukcije | 8 | 8 | 0 | 0 | 0 |
 | 4.11 Elementi v periodnem sistemu | 3 | 3 | 0 | 0 | 0 |
 | 4.12 Alkalijske kovine in halogeni | 8 | 4 | 4 | 0 | 0 |
 | 4.13 Elementi in spojine v bioloških sistemih in sodobnih tehnologijah | 8 | 3 | 5 | 0 | 0 |
@@ -77,15 +78,15 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.18 Organske kisikove spojine | 35 | 14 | 15 | 6 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 3 | 2 | 0 | 0 |
-| **Skupaj** | **244** | **158** | **64** | **20** | **2** |
+| **Skupaj** | **244** | **167** | **56** | **19** | **2** |
 
-Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 115, delno 29, manjka 6, OŠ 2 (ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
-ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 pa sklop 4.7 povsem. Najšibkejši so
+Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 124, delno 21, manjka 5, OŠ 2 (ob prvi oceni da 72, delno 51,
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
+ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9 ter K17 sklop 4.10 povsem. Najšibkejši so
 zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
-Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 20, delno 16, manjka 0, samo OŠ 1 (podrobno spodaj; ob prvi
+Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 22, delno 14, manjka 0, samo OŠ 1 (podrobno spodaj; ob prvi
 oceni 15, 18, 3, 1). Lekcije o pisanju poročila in o laboratorijskih veščinah iz poglavij 6.1 in 6.3 ni.
 
 ### Manjka
@@ -95,7 +96,6 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
 - **4.1** razlikovanje konstante in spremenljivke ter eksperimentalni pogoji (4.1.1); parametri izpostavljenosti
   nevarnim snovem (odmerek, trajanje, pogostost, način vstopa) (4.1.5); pomen LD50 (4.1.6).
 - **4.3** alotropija, diamant in grafit (4.3.19); strukturi NaCl in CsCl (4.3.22).
-- **4.10** Faradayev zakon in izračuni pri elektrolizi (4.10.8).
 - **4.14** hibridizacija ogljikovih atomov (4.14.2) (le v tekmovalnem KEM-TEK-SS/kemijska-vez-in-geometrija-molekul).
 - **4.15** pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji (4.15.4).
 - **4.16** elektrofilne substitucije na benzenu (nitriranje, sulfoniranje, halogeniranje, alkiliranje, aciliranje) in
@@ -109,7 +109,7 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
   kromatografija aminokislin (4.19.10); izoelektrična točka (4.19.12); pomen esencialnih aminokislin (4.19.18).
 
 Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavke sklopov 4.6, 4.9, 4.11 in 4.13 ter
-4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3) ter 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«).
+4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«).
 
 
 ## Po sklopih
@@ -244,13 +244,13 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.8.2 ravnotežje kot dinamičen proces | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.3 enačba ravnotežne reakcije z agregatnimi stanji | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.4 izraz za Kc in njen pomen | `KEM-SS-2/kemijsko-ravnotezje` | da |
-| 4.8.5 razlika med homogenim in heterogenim ravnotežjem | `KEM-SS-2/kemijsko-ravnotezje` | delno – primer z apnencem (trdnine niso v K) da; pojma homogeno in heterogeno ravnotežje nista poimenovana ne primerjana |
+| 4.8.5 razlika med homogenim in heterogenim ravnotežjem | `KEM-SS-2/kemijsko-ravnotezje` | da – pojma homogeno in heterogeno ravnotežje poimenovana in primerjana (H₂/I₂ proti apnenici, K = [CO₂]), vprašanje s C(s) + H₂O(g) |
 | 4.8.6 K je odvisna od temperature | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.7 izračuna K iz ravnotežnih količin in oceni položaj | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.8 iz K izračuna ravnotežne količine | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.9 ravnotežne količine pri vzpostavljanju ravnotežja | `KEM-SS-2/kemijsko-ravnotezje` | da – Primer 4 (začetne in ravnotežne koncentracije) |
-| 4.8.10 položaj ravnotežja na submikroskopski ravni | `KEM-SS-2/kemijsko-ravnotezje` | delno – le simulacija; nalog s submikroskopskimi prikazi ni |
-| 4.8.11 pomen ravnotežnih reakcij v industriji, okolju in organizmih | `KEM-SS-2/kemijsko-ravnotezje` | delno – sinteza amoniaka in apnenica da; okolje in organizmi manjkajo |
+| 4.8.10 položaj ravnotežja na submikroskopski ravni | `KEM-SS-2/kemijsko-ravnotezje` | da – delčni prikaz ravnotežja H₂ + I₂ ⇌ 2 HI (K iz števila molekul), vprašanje s sliko X₂ + Y₂ ⇌ 2 XY |
+| 4.8.11 pomen ravnotežnih reakcij v industriji, okolju in organizmih | `KEM-SS-2/kemijsko-ravnotezje` | da – sinteza amoniaka in apnenica; CO₂ v morju in kapniki (okolje), hemoglobin in kisik (organizmi) z vprašanjem |
 | *Dejavniki* – 4.8.12 dejavniki, ki vplivajo na položaj ravnotežja | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.13 vpliv tlaka (prostornine), temperature in koncentracij | `KEM-SS-2/kemijsko-ravnotezje` | da |
 | 4.8.14 Le Chatelierovo načelo na primerih | `KEM-SS-2/kemijsko-ravnotezje` | da |
@@ -261,11 +261,11 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 |---|---|---|
 | *Protolitska ravnotežja* – 4.9.1 Brønstedova definicija kislin in baz | `KEM-SS-2/kisline-in-baze` | da |
 | 4.9.2 enačbe protolitskih reakcij | `KEM-SS-2/kisline-in-baze` | da |
-| 4.9.3 formule in imena pomembnejših kislin (tudi oksokislin), baz, soli (tudi hidrogensoli in kristalohidratov) in ionov | `KEM-SS-2/kisline-in-baze`, `KEM-SS-2/oksidacijska-stevila`, `KEM-SS-2/elektroliti-in-ionske-reakcije` | delno – oksokisline (-at, -it), hidrogensoli in hidrati razloženi v `KEM-SS-2/elektroliti-in-ionske-reakcije` (Blok 5, kratek test v razlagi); rešenega primera ali vprašanja v »Preveri se« z imeni ni |
+| 4.9.3 formule in imena pomembnejših kislin (tudi oksokislin), baz, soli (tudi hidrogensoli in kristalohidratov) in ionov | `KEM-SS-2/kisline-in-baze`, `KEM-SS-2/oksidacijska-stevila`, `KEM-SS-2/elektroliti-in-ionske-reakcije` | da – oksokisline (-at, -it), hidrogensoli, hidrogensulfatni ion in hidrati v `KEM-SS-2/elektroliti-in-ionske-reakcije` (Blok 5) z vprašanjem z imeni v »Preveri se« |
 | 4.9.4 konjugirana kislina in baza | `KEM-SS-2/kisline-in-baze` | da |
 | 4.9.5 izraz za Ka in Kb, pomen | `KEM-SS-2/sibke-kisline-in-baze` | da |
 | 4.9.6 oceni jakost kislin in baz iz Ka in Kb | `KEM-SS-2/sibke-kisline-in-baze` | da |
-| 4.9.7 položaj ravnotežja v raztopinah kislin in baz na submikroskopski ravni | `KEM-SS-2/kisline-in-baze`, `KEM-SS-2/sibke-kisline-in-baze` | delno – slike prenosa protona da; delčni prikazi močne proti šibki kislini v nalogah manjkajo |
+| 4.9.7 položaj ravnotežja v raztopinah kislin in baz na submikroskopski ravni | `KEM-SS-2/kisline-in-baze`, `KEM-SS-2/sibke-kisline-in-baze` | da – slike prenosa protona; delčni opis HCl proti CH₃COOH in vprašanje s sliko dveh čaš (močna proti šibki kislini) v `KEM-SS-2/sibke-kisline-in-baze` |
 | 4.9.8 pomen ionskega produkta vode Kw | `KEM-SS-2/ph` | da |
 | 4.9.9 opredeli elektrolit | `KEM-SS-2/elektroliti-in-ionske-reakcije` | da |
 | 4.9.10 jakost, koncentracija in zgradba elektrolita ter električna prevodnost | `KEM-SS-2/elektroliti-in-ionske-reakcije`, `KEM-SS-1/kemijske-vezi`, `KEM-SS-4/splosna-in-anorganska-kemija` | da – močni in šibki elektroliti, neelektroliti, vpliv koncentracije, vprašanje s prevodnostjo štirih raztopin |
@@ -280,7 +280,7 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.9.19 izbira indikatorja | `KEM-SS-2/titracija` | da |
 | *Ionske reakcije* – 4.9.20 vzroki za potek ionskih reakcij, ionska enačba z agregatnimi stanji, računanje | `KEM-SS-2/elektroliti-in-ionske-reakcije`, `KEM-SS-1/urejanje-enacb`, `KEM-SS-2/titracija`, `KEM-SS-2/elementi-v-bioloskih-sistemih` | da – trije vzroki, pravila topnosti, ionska in skrajšana ionska enačba z (aq)/(s), masa oborine (Primera 2 in 3, vprašanje) |
 | 4.9.21 razloži, zakaj ionske reakcije potekajo | `KEM-SS-2/elektroliti-in-ionske-reakcije` | da – ioni zapustijo raztopino (oborina, plin, voda), vprašanje z marmorjem |
-| 4.9.22 potek ionskih reakcij na submikroskopski ravni | `KEM-SS-2/elektroliti-in-ionske-reakcije` | delno – delčna slika obarjanja AgCl v »Na sliki«; naloge s submikroskopskim prikazom manjkajo |
+| 4.9.22 potek ionskih reakcij na submikroskopski ravni | `KEM-SS-2/elektroliti-in-ionske-reakcije` | da – delčna slika obarjanja AgCl v »Na sliki«; vprašanje s sliko čaše (3 AgNO₃ + 5 NaCl: ionska enačba, ioni opazovalci, prebitek) |
 | *Protoliza ionov soli* – 4.9.23 kislost oz. bazičnost raztopin soli kot posledica protolize | `KEM-SS-2/elektroliti-in-ionske-reakcije`, `KEM-SS-2/titracija` | da – NH₄Cl, NaCl, CH₃COONa, Na₂CO₃, vprašanje z razvrščanjem |
 | 4.9.24 enačba protolitske reakcije ionov soli | `KEM-SS-2/elektroliti-in-ionske-reakcije`, `KEM-SS-2/titracija`, `KEM-SS-2/kisline-in-baze` | da – NH₄⁺, CH₃COO⁻, CO₃²⁻, HCO₃⁻ (Primer 4) |
 
@@ -292,10 +292,10 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.10.2 prepozna redoks reakcijo, oksidant, reducent, število elektronov | `KEM-SS-2/redoks-reakcije` | da |
 | 4.10.3 uredi enostavne redoks enačbe in računa z njimi | `KEM-SS-2/redoks-reakcije` | da |
 | *Redoks vrsta* – 4.10.4 smer reakcij, razvrščanje oksidantov in reducentov | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-2/redoks-reakcije`, `KEM-SS-2/alkalijske-kovine-in-halogeni` | da |
-| *Galvanski člen* – 4.10.5 zgradba in delovanje galvanskega člena (baterije, akumulatorji, gorivne celice) | `KEM-SS-2/galvanski-cleni-in-elektroliza` | delno – Daniellov člen da; baterije, akumulator in gorivna celica le omenjeni brez zgradbe in reakcij |
+| *Galvanski člen* – 4.10.5 zgradba in delovanje galvanskega člena (baterije, akumulatorji, gorivne celice) | `KEM-SS-2/galvanski-cleni-in-elektroliza` | da – Daniellov člen; alkalna baterija, svinčev akumulator (polreakciji) in vodikova gorivna celica (polreakciji, 1,23 V), vprašanje o praznjenju akumulatorja |
 | 4.10.6 napetost člena iz standardnih potencialov | `KEM-SS-2/galvanski-cleni-in-elektroliza` | da |
-| *Elektroliza* – 4.10.7 elektroliza taline binarne spojine in vodne raztopine binarne soli, reakcije na elektrodah | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – raztopina CuCl₂ z enačbama na elektrodah da; talina NaCl, talina Al₂O₃ in slanica le opisno (vprašanje talina proti slanici); polreakcije pri talini in redukcija vode (2 H₂O + 2 e⁻ → H₂ + 2 OH⁻) niso zapisane, tekmovanje vode pri KI(aq) manjka |
-| 4.10.8 Faradayev zakon za izračun različnih veličin | – | manjka |
+| *Elektroliza* – 4.10.7 elektroliza taline binarne spojine in vodne raztopine binarne soli, reakcije na elektrodah | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – raztopina CuCl₂, talina NaCl s polreakcijama, vodne raztopine (redukcija in oksidacija vode po E°, KI, NaNO₃, H₂SO₄, slanica), vprašanje s polreakcijami pri KI(aq) |
+| 4.10.8 Faradayev zakon za izračun različnih veličin | `KEM-SS-2/galvanski-cleni-in-elektroliza` | da – m = M·I·t/(z·F), rešeni primer (masa bakra in čas), vprašanje s prostornino vodika |
 
 ### 4.11 Elementi v periodnem sistemu
 
@@ -474,7 +474,7 @@ lekcija razloži ozadje, potek, varnost in račun vaje, da učenec pripravi in n
 | 2 | Zgradba atoma – osnovno in vzbujeno stanje (plamenske reakcije, plinske sijalke) | `KEM-SS-1/zgradba-atoma`, `KEM-SS-2/alkalijske-kovine-in-halogeni` | delno – plamenska reakcija (tudi simulacija) da; vzbujeno stanje in črtni spektri sijalk ne |
 | 3 | Zgradba atoma in periodni sistem (lastnosti oksidov in hidridov) | `KEM-SS-2/lastnosti-elementov-v-periodnem-sistemu` | delno – oksidi da; hidridi ne |
 | 4 | Določitev formule spojine (voda v kristalohidratu) | `KEM-SS-4/organska-kemija` | delno – empirična formula organske spojine; kristalohidrat manjka |
-| 5 | Molska prostornina plina (elektroliza vode v Hofmannovem aparatu) | `KEM-SS-1/plini`, `KEM-SS-2/galvanski-cleni-in-elektroliza` | delno – Hofmannov aparat le omenjen, račun manjka |
+| 5 | Molska prostornina plina (elektroliza vode v Hofmannovem aparatu) | `KEM-SS-1/plini`, `KEM-SS-2/galvanski-cleni-in-elektroliza` | da – Hofmannov aparat, Faradayev zakon in vprašanje s prostornino vodika iz naboja (V = n·V_m) |
 | 6 | Stehiometrija (termični razkroj KMnO₄, titracija vitamina C) | `KEM-SS-1/stehiometrija`, `KEM-SS-2/redoks-reakcije` | da |
 | 7 | Kemijska reakcija in energija (Fe + CuSO₄) | `KEM-SS-1/energija-pri-reakcijah` | delno – kalorimetrični račun (Q = m·c·ΔT) manjka |
 | 8 | Molekulske sile (izhlapevanje, izparilna toplota) | `KEM-SS-1/medmolekulske-sile` | da |
@@ -490,7 +490,7 @@ lekcija razloži ozadje, potek, varnost in račun vaje, da učenec pripravi in n
 | 18 | Redoks reakcije (redoks titracija) | `KEM-SS-2/redoks-reakcije` | da – permanganat in železo |
 | 19 | Redoks vrsta (kovine, vodik, halogeni) | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-2/redoks-reakcije`, `KEM-SS-2/alkalijske-kovine-in-halogeni` | da |
 | 20 | Galvanski člen | `KEM-SS-2/galvanski-cleni-in-elektroliza` | da |
-| 21 | Elektroliza vodnih raztopin (KI, NaNO₃, H₂SO₄) | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – tekmovanje vode le pri slanici (kloralkalna elektroliza); KI, NaNO₃ in H₂SO₄ manjkajo |
+| 21 | Elektroliza vodnih raztopin (KI, NaNO₃, H₂SO₄) | `KEM-SS-2/galvanski-cleni-in-elektroliza`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – redukcija in oksidacija vode po E°, KI (jod, H₂ in OH⁻), NaNO₃ in H₂SO₄ (H₂ in O₂), vprašanje s KI |
 | 22 | Koordinacijske spojine (Co, Ni, Cu, Ag kompleksi) | `KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine` | da |
 | 23 | Lastnosti tehnološko pomembnih anorganskih spojin (H₂SO₄, NH₃, HNO₃, H₃PO₄) | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju`, `KEM-SS-2/ph`, `KEM-SS-2/sibke-kisline-in-baze` | da |
 | 24 | Alkalijske kovine in halogeni | `KEM-SS-2/alkalijske-kovine-in-halogeni` | da |
@@ -508,7 +508,7 @@ lekcija razloži ozadje, potek, varnost in račun vaje, da učenec pripravi in n
 | 36 | Kvalitativno določanje neznane organske spojine | lekcije KEM-SS-3 | delno – posamezni dokazi (bromovica, dikromat, Fehling, Tollens, jodovica, biuret) raztreseni; sistematičen postopek in dokaz fenolov manjkata |
 | 37 | Kvalitativno razlikovanje živil (reducenti, barvila, škrob, beljakovine) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – jodovica, Fehling, biuret da; barvila ne |
 
-Povzetek (10. 12. 2026): da 20, delno 16, manjka 0, OŠ 1 (ob prvi oceni da 15, delno 18, manjka 3, OŠ 1).
+Povzetek (10. 12. 2026): da 22, delno 14, manjka 0, OŠ 1 (pred dopolnitvijo K17 da 20, delno 16; ob prvi oceni da 15, delno 18, manjka 3, OŠ 1).
 
 **Laboratorijske veščine (6.1, 6.3).** Navajanje virov in načrtovanje preprostega poskusa, izbrane tehnike, opazovanje
 in zapis meritev, kritično vrednotenje rezultatov in virov napak, predlogi izboljšav, varnost in odnos do okolja ter
@@ -668,10 +668,10 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K11 – opravljeno 10. 12. 2026 | `KEM-SS-1/energija-pri-reakcijah` | 4.5.13, 4.5.14, 4.5.15, 4.5.16, 4.5.18 | Blok o standardni tvorbeni entalpiji, rešeni primer ΔH iz tvorbenih entalpij, fotosinteza; ozadje vaje 7 (kalorimetrični račun Q = m·c·ΔT ni dodan, vaja 7 ostaja »delno«). | 2 delno, 3 manjka | 5 |
 | K12 – opravljeno 10. 12. 2026 | `KEM-SS-1/topnost-in-sestava-raztopin` | 4.6.4, 4.6.11 | Vprašanje o hidrataciji (NaOH se segreje, NH₄NO₃ ohladi) in naloga z delčnim prikazom raztopine. | 2 delno | 2 |
 | K13 – opravljeno 10. 12. 2026 | `KEM-SS-2/hitrost-reakcij` | 4.7.6 | Odstavek o encimih (specifičnost, temperatura, pH) z vprašanjem v »Preveri se«. | 1 delno | 1 |
-| K14 | `KEM-SS-2/kemijsko-ravnotezje` | 4.8.5, 4.8.10, 4.8.11 | Poimenovati homogeno in heterogeno ravnotežje, naloga z delčnim prikazom, primeri iz okolja in organizmov. | 3 delno | 3 |
-| K15 | `KEM-SS-2/elektroliti-in-ionske-reakcije` | 4.9.3, 4.9.22 | Vprašanje z imeni oksokislin, hidrogensoli in hidratov; naloga z delčnim prikazom obarjanja. | 2 delno | 2 |
-| K16 | `KEM-SS-2/sibke-kisline-in-baze` | 4.9.7 | Naloga z delčnim prikazom močne in šibke kisline v »Preveri se«. | 1 delno | 1 |
-| K17 | `KEM-SS-2/galvanski-cleni-in-elektroliza` | 4.10.5, 4.10.7, 4.10.8 | Faradayev zakon z rešenim primerom in vprašanjem; polreakcije pri elektrolizi taline NaCl in raztopine KI (redukcija vode) z vprašanjem; baterija, svinčev akumulator, gorivna celica; vaji 5, 21. | 2 delno, 1 manjka | 3 |
+| K14 – opravljeno 10. 12. 2026 | `KEM-SS-2/kemijsko-ravnotezje` | 4.8.5, 4.8.10, 4.8.11 | Poimenovati homogeno in heterogeno ravnotežje, naloga z delčnim prikazom, primeri iz okolja in organizmov. | 3 delno | 3 |
+| K15 – opravljeno 10. 12. 2026 | `KEM-SS-2/elektroliti-in-ionske-reakcije` | 4.9.3, 4.9.22 | Vprašanje z imeni oksokislin, hidrogensoli in hidratov; naloga z delčnim prikazom obarjanja. | 2 delno | 2 |
+| K16 – opravljeno 10. 12. 2026 | `KEM-SS-2/sibke-kisline-in-baze` | 4.9.7 | Naloga z delčnim prikazom močne in šibke kisline v »Preveri se«. | 1 delno | 1 |
+| K17 – opravljeno 10. 12. 2026 | `KEM-SS-2/galvanski-cleni-in-elektroliza` | 4.10.5, 4.10.7, 4.10.8 | Faradayev zakon z rešenim primerom in vprašanjem; polreakcije pri elektrolizi taline NaCl in raztopine KI (redukcija vode) z vprašanjem; baterija, svinčev akumulator, gorivna celica; vaji 5, 21. | 2 delno, 1 manjka | 3 |
 | K18 | `KEM-SS-2/alkalijske-kovine-in-halogeni` | 4.12.3, 4.12.4, 4.12.5, 4.12.8 | Tališča in gostote proti Fe, Cu; vprašanje o plamenu; viri halogenov; H₂ + X₂, kislost HX. | 4 delno | 4 |
 | K19 | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | 4.13.2, 4.13.3, 4.13.6, 4.13.7, 4.13.8 | Vprašanja o lastnostih H₂SO₄ in HNO₃, imenih klorovih soli, siliciju, steklu, cementu, nanodelcih. | 5 delno | 5 |
 | K22 | `KEM-SS-3/ogljikovodiki` | 4.16.3, 4.16.5, 4.16.10 | Zakaj so alkani nereaktivni; adicije na alkine in cikloalkene; nafta, frakcionirna destilacija, topla greda. | 3 delno | 3 |
@@ -681,7 +681,7 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K27 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
 | K30 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
 
-Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12 in K13 (20 postavk), odprtih 12 dopolnitev s 37 postavkami.
+Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16 in K17 (29 postavk), odprtih 8 dopolnitev s 28 postavkami.
 
 ### b) Nova lekcija
 
@@ -700,14 +700,17 @@ Skupaj 8 novih lekcij, 49 postavk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 158 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Samo dopolnitve: 158 + 37 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
+- Če so izvedeni vsi paketi, se »da« dvigne s 167 (stanje po K2, K3, K5, K6, K8, K9, K10, K11, K12, K13, K14, K15, K16, K17) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Samo dopolnitve: 167 + 28 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
-- Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon; K11 standardne entalpije opravljeno), nato kratke dopolnitve,
-  ki rabijo le vprašanje (K15, K16, K19), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
+- Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
+  ki rabijo le vprašanje (K15 in K16 opravljeno, K19), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
 - K11: če lekcija `KEM-SS-1/energija-pri-reakcijah` z dopolnitvijo postane predolga, se blok izloči v novo lekcijo
   `KEM-SS-1/standardne-entalpije` (iste postavke). Po dopolnitvi ima lekcija 2806 besed (cilj 1300–2300,
   `check-lesson.js` opozori); blok je ostal v lekciji.
+- K14 in K17: po dopolnitvi imata `KEM-SS-2/kemijsko-ravnotezje` 3375 in `KEM-SS-2/galvanski-cleni-in-elektroliza`
+  3125 besed (cilj 1300–2300, `check-lesson.js` opozori). Vsa dodana snov je v besedilu postavk (4.10.5 izrecno našteje
+  baterije, akumulatorje in gorivne celice), zato je ostala v lekcijah; razdelitev lekcij odloči j.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
