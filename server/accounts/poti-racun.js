@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { BRAND } from "../brand.js";
 import { isLocalRequest } from "../pilot/feedback.js";
 import express from "express";
-import { verifyPassword, sha256, readCookie, clearSessionCookie, Throttle } from "./auth.js";
+import { verifyPassword, sha256, readCookie, clearSessionCookie } from "./auth.js";
 import { audit, ensureAuditTable } from "../varnost/dnevnik-dostopov.js";
 import { openMessage } from "../db.js";
 import { openReport } from "../pilot/reports.js";

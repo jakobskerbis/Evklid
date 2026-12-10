@@ -39,7 +39,10 @@ export function namestiPorocila(app, ctx) {
     const p = req.parent;
     if (p.is_guest) return res.status(400).json({ error: "Najprej ustvari račun." });
     if (!childIds(p.id).length) return res.status(400).json({ error: "Najprej dodaj profil." });
-    if (rocnoPorocilo.blocked(p.id)) return res.status(429).json({ error: "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." });
+    if (rocnoPorocilo.blocked(p.id)) {
+      const poslanih = rocnoPorocilo.zapis(p.id)?.count ?? 0;
+      return res.status(429).json({ error: poslanih >= 3 ? "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." : "Pošiljanje poročila že poteka. Počakaj trenutek." });
+    }
     if (rocnoPoskusi.blocked(p.id)) return res.status(429).json({ error: "Danes je bilo preveč poskusov pošiljanja. Poskusi jutri." });
     rocnoPoskusi.fail(p.id);
     const koncaj = rocnoPorocilo.zacni(p.id);

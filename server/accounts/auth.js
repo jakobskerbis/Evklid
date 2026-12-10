@@ -1,5 +1,6 @@
 // Gesla (scrypt), seje s piškotkom in žetoni za e-poštne povezave.
 import crypto from "node:crypto";
+import { auditSecret } from "../varnost/crypto-polje.js";
 
 export const COOKIE = "sm_session";
 const SESSION_DAYS = 365; // prijava enkrat na napravo (j, 2026-10-30: »naj se mora vsak uporabnik prijavit samo enkrat«)
@@ -181,8 +182,8 @@ export function clearSessionCookie(req, res) {
 // zaklepi (count >= max), vsaka v vrstnem redu vstavljanja. Ko je vse polno in ni poteklih zapisov, gre ven najstarejši
 // nezaklenjen zapis (prvi v hits, O(1)); zaklep šele, ko nezaklenjenih ni več. Množica novih ključev tako ne odklene
 // žrtve, dokler napadalec sam ne zaklene maxKeys drugih ključev (vsakega s polnim številom neuspehov).
-// trajno: { db, ime }: zapisi so tudi v tabeli omejitve (ključ kot SHA-256 z imenom omejevalnika, brez e-naslova ali IP
-// v bazi), zato ponovni zagon (objava, sesutje) meje ne ponastavi. Napaka baze ne ustavi omejevanja v pomnilniku.
+// trajno: { db, ime }: zapisi so tudi v tabeli omejitve (ključ kot HMAC z imenom omejevalnika, brez e-naslova ali IP
+// v bazi; v kopije baze ne gre, server/varnost/kopije.js), zato ponovni zagon (objava, sesutje) meje ne ponastavi. Napaka baze ne ustavi omejevanja v pomnilniku.
 export function migrateOmejitve(db) {
   db.exec(`CREATE TABLE IF NOT EXISTS omejitve (
     razred TEXT NOT NULL,
@@ -214,7 +215,10 @@ export class Throttle {
         brisi: db.prepare("DELETE FROM omejitve WHERE razred = ? AND kljuc = ?"),
         pometi: db.prepare("DELETE FROM omejitve WHERE razred = ? AND zacetek < ?"),
       };
-      this.trajno = { db, ime, st, napaka: false };
+      // HMAC s skrivnostjo, izpeljano iz EVKLID_DATA_KEY (kot naslovi IP v dnevniku dostopov): iz baze ali kopije se
+      // e-naslova ali IP ne da dobiti s preizkušanjem vseh naslovov IPv4 ali slovarjem e-naslovov (pregled DPIA 21. 11.).
+      const skrivnost = crypto.createHmac("sha256", auditSecret(db)).update("evklid-omejitve").digest();
+      this.trajno = { db, ime, st, skrivnost, napakaOb: 0 };
       const t = this.now();
       st.pometi.run(ime, t - this.windowMs);
       // Najnovejših maxKeys (zaklepi imajo prednost), v vrstnem redu začetka okna.
@@ -232,8 +236,10 @@ export class Throttle {
     try {
       fn(tr.st, tr.ime);
     } catch (e) {
-      if (!tr.napaka) this.log.error?.(`[evklid] omejevalnik ${tr.ime}: zapis v bazo ni uspel (${e.message})`);
-      tr.napaka = true;
+      // Največ ena vrstica na 10 minut na omejevalnik: trajna okvara ostane vidna, prehodna ne zasuje dnevnika.
+      const t = Date.now();
+      if (t - tr.napakaOb > 10 * 60000) this.log.error?.(`[evklid] omejevalnik ${tr.ime}: zapis v bazo ni uspel (${e.message})`);
+      if (t - tr.napakaOb > 10 * 60000) tr.napakaOb = t;
     }
   }
   // Poskus v teku (I-04): šteje k meji, dokler se ne konča (vrnjena funkcija, kliči v finally). Brez tega bi vsi hkratni
@@ -257,7 +263,7 @@ export class Throttle {
   }
   // Trajni omejevalnik: vedno zgoščen ključ z imenom (v bazi ni e-naslova ali IP, ključi različnih omejevalnikov se ne mešajo).
   #k(key) {
-    return this.trajno ? `#${sha256(`${this.trajno.ime}\0${key}`)}` : Throttle.kljuc(key);
+    return this.trajno ? `#${crypto.createHmac("sha256", this.trajno.skrivnost).update(`${this.trajno.ime}\0${key}`).digest("hex")}` : Throttle.kljuc(key);
   }
   #potekel(h, t) {
     return t - h.start > this.windowMs;
