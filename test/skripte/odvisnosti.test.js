@@ -180,3 +180,33 @@ test("export *: dvoumno ime (dve zvezdi, različen izvor) je napaka uvoza; romb 
   assert.deepEqual(nepreverljiviUvozi(g2), ["server/a.js:1 ← ./zvezdaCjs.js"]);
   fs2.rmSync(dir, { recursive: true, force: true });
 });
+
+test("export: krogi posrednih izvozov se končajo in se ujemajo z Node (razreši, kar Node naloži; javi, kar Node zavrne)", async () => {
+  const fs2 = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { execFileSync } = await import("node:child_process");
+  const dir = fs2.mkdtempSync(path.join(os.tmpdir(), "evklid-graf-"));
+  const pisi = (f, s) => fs2.writeFileSync(path.join(dir, "server", f), s);
+  fs2.mkdirSync(path.join(dir, "server"));
+  // Node naloži: x iz a gre v b, ta prek zvezde nazaj v a (krog, brez rezultata) in v c (najde).
+  pisi("a.js", 'export { x } from "./b.js";');
+  pisi("b.js", 'export * from "./a.js"; export * from "./c.js";');
+  pisi("c.js", "export const x = 1;");
+  // Node zavrne: y samo v krogu zvezde; z v krogu posrednih izvozov; helper v krogu sodov (barrel).
+  pisi("a2.js", 'export { y } from "./b2.js";');
+  pisi("b2.js", 'export * from "./a2.js";');
+  pisi("r1.js", 'export { z } from "./r2.js";');
+  pisi("r2.js", 'export { z } from "./r1.js";');
+  pisi("idx.js", 'export * from "./ba.js"; export * from "./bc.js";');
+  pisi("ba.js", 'import { helper } from "./idx.js"; export { helper };');
+  pisi("bc.js", "export const drugo = 1;");
+  pisi("upor.js", 'import { x } from "./a.js"; import { y } from "./a2.js"; import { z } from "./r1.js"; import { helper } from "./idx.js";');
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  execFileSync("git", ["add", "."], { cwd: dir });
+  const g2 = zgradiGraf(dir, { koreni: ["server"] });
+  const manjka = manjkajocaImena(g2).filter((x) => x.startsWith("server/upor.js")).sort();
+  assert.deepEqual(manjka, ["server/upor.js:1 {helper} ← ./idx.js", "server/upor.js:1 {y} ← ./a2.js", "server/upor.js:1 {z} ← ./r1.js"]);
+  assert.deepEqual(dvoumniIzvozi(g2), []);
+  fs2.rmSync(dir, { recursive: true, force: true });
+});

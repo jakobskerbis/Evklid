@@ -132,36 +132,43 @@ export function zgradiGraf(root = ROOT, { koreni = KORENI } = {}) {
 // ničesar novega. Vrne null, če zvezda kaže na datoteko, ki ni modul ES (tega ne moremo presoditi).
 const potModula = (f, spec) => P.normalize(P.join(P.dirname(f), spec.replace(/[?#].*$/, "")));
 
-// Izvor imena: sledi posrednim izvozom do modula, kjer je ime definirano (za relativne poti; paket ali ne-modul je
-// izvor sam po sebi, npr. "node:fs#readFile").
-function izvorImena(moduli, f, e, videno = new Set()) {
+// Izvor imena: sledi posrednim izvozom do modula, kjer je ime definirano (paket ali datoteka, ki ni modul ES, je izvor
+// sama po sebi, npr. "node:fs#readFile"). aktivni = imena »modul#ime« na trenutni poti razreševanja (kot resolveSet v
+// ResolveExport, skupen obema funkcijama): ponovno srečano ime je krog in se ne razreši (null), zato se razreševanje vedno
+// konča. null pomeni, da ime ni na voljo (krog ali ga cilj nima); tak uvoz v Node vrže SyntaxError.
+function izvorImena(moduli, f, e, aktivni) {
+  const k = `${f}#${e}`;
+  if (aktivni.has(k)) return null;
+  aktivni = new Set(aktivni).add(k);
   const vir = moduli.get(f)?.posredni?.get(e);
-  if (!vir) return `${f}#${e}`;
+  if (!vir) return k;
   if (!vir.spec.startsWith(".")) return `${vir.spec}#${vir.ime}`;
   const cilj = potModula(f, vir.spec);
-  const k = `${f}#${e}`;
-  if (videno.has(k) || !moduli.has(cilj)) return `${cilj}#${vir.ime}`;
-  videno.add(k);
-  if (moduli.get(cilj).izvozi.has(vir.ime) || vir.ime === "default") return izvorImena(moduli, cilj, vir.ime, videno);
-  const sub = izvoziZIzvorom(moduli, cilj);
-  return sub?.imena.get(vir.ime) ?? `${cilj}#${vir.ime}`;
+  if (!moduli.has(cilj)) return `${cilj}#${vir.ime}`;
+  if (moduli.get(cilj).izvozi.has(vir.ime)) return izvorImena(moduli, cilj, vir.ime, aktivni);
+  if (vir.ime === "default") return null; // default ne pride iz export *
+  const sub = izvoziZIzvorom(moduli, cilj, new Set(), aktivni);
+  return sub?.imena.get(vir.ime) ?? null;
 }
 
-function izvoziZIzvorom(moduli, f, videno = new Set()) {
+function izvoziZIzvorom(moduli, f, videno = new Set(), aktivni = new Set()) {
   const m = moduli.get(f);
   if (!m) return null;
   if (videno.has(f)) return { imena: new Map(), dvoumna: new Set() };
   videno = new Set(videno).add(f);
   const imena = new Map();
-  for (const e of m.izvozi) imena.set(e, izvorImena(moduli, f, e));
+  for (const e of m.izvozi) {
+    const izvor = izvorImena(moduli, f, e, aktivni);
+    if (izvor) imena.set(e, izvor);
+  }
   const izZvezd = new Map();
   const dvoumna = new Set();
   for (const z of m.zvezde) {
-    const sub = izvoziZIzvorom(moduli, potModula(f, z), videno);
+    const sub = izvoziZIzvorom(moduli, potModula(f, z), videno, aktivni);
     if (!sub) return null;
-    for (const d of sub.dvoumna) if (!imena.has(d)) dvoumna.add(d);
+    for (const d of sub.dvoumna) if (!m.izvozi.has(d)) dvoumna.add(d);
     for (const [e, izvor] of sub.imena) {
-      if (e === "default" || imena.has(e)) continue;
+      if (e === "default" || m.izvozi.has(e)) continue; // lastni izvoz zasenči zvezdo, tudi ko se sam ne razreši
       if (izZvezd.has(e) && izZvezd.get(e) !== izvor) dvoumna.add(e);
       else izZvezd.set(e, izvor);
     }
@@ -170,6 +177,7 @@ function izvoziZIzvorom(moduli, f, videno = new Set()) {
   for (const [e, izvor] of izZvezd) imena.set(e, izvor);
   return { imena, dvoumna };
 }
+
 /** Moduli z dvoumnimi imeni iz export * (dve zvezdi, različen izvor): ["datoteka: ime"]. */
 export function dvoumniIzvozi({ moduli }) {
   const out = [];
