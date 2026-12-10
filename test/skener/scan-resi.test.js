@@ -80,8 +80,13 @@ test("neodvisna pregleda 10. 12.: dvoumni ali nejasni zapisi gredo AI, ne dobijo
     "√(12 34)", "|x - 12 34| = 5", "1.2.3 + sqrt(4)", "sqrt(100000000000000000001)", "2^x = 9007199254740993", "∫_0^1 9007199254740993 x dx",
     "log3(x)=2", "log5(x)=2", "log(x+0,5)=0", "log(2x+1,5)=0", // log₃ ali log(3x); decimalna vejica ali osnova (AUDIT-127)
     "a(n) = a(n-1) + 3", "f(x) = f(x-1) + 2", "f(x) = 2f(x)", // rekurzija ni zmnožek
-    "∫_0^12x dx", "√72/16", "√2/2", "3√8/2", "sqrt 2/2", "log 2(x) = 3", "log 10(100)", "a / 1 / 7", "x ÷ 2 ÷ 3 = 1", "2. 2x+3=7", "1/20!", "e^(-60)", "f(x) = F(x) + 1", "x^2 dx", "log(1/3,3) / 1 / 7", "V(9,8)/21!", "Odgovor: 3 1/3", "Izračunaj ∫ od 0 do 2 x^2 dx", "a_{10} = 21",
+    "∫_0^12x dx", "√72/16", "√2/2", "3√8/2", "sqrt 2/2", "log 2(x) = 3", "log 10(100)", "a / 1 / 7", "x ÷ 2 ÷ 3 = 1", "2. 2x+3=7", "f(x) = F(x) + 1", "x^2 dx", "log(1/3,3) / 1 / 7", "V(9,8)/21!", "Odgovor: 3 1/3", "Izračunaj ∫ od 0 do 2 x^2 dx", "a_{10} = 21",
   ]) assert.equal(solve(t).ok, false, `${t}: ${solve(t).answer?.tex}`);
+  // zelo majhna vrednost: nikoli »= 0«; od AUDIT-187 (#1461) osnovni reševalnik pokaže pravilen približek
+  for (const [t, prib] of [["1/20!", "4{,}110 \\cdot 10^{-19}"], ["e^(-60)", "8{,}757 \\cdot 10^{-27}"]]) {
+    const r = solve(t);
+    if (r.ok) assert.equal(r.answer.tex, `\\approx ${prib}`, t);
+  }
   // dvojni indeks iz korakov osnovnega reševalnika (x_{1,2}) se ne pokvari v V_{1}_{1,2}
   const r = solve("V_1^2 - 5V_1 + 6 = 0");
   assert.equal(r.answer.tex, "V_{1} = 2,\\quad V_{1} = 3");

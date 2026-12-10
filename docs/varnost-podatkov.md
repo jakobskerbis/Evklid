@@ -9,6 +9,7 @@ odgovor, ki je zakrožil): [krizni-nacrt.md](krizni-nacrt.md).
 | Kaj | Zaščita | Koda |
 |---|---|---|
 | Pogovori (besedilo, fotografije nalog), naslovi in sprotni povzetki pogovorov, prijave napak, mnenja testerjev, urniki, kartice | šifrirano v bazi (AES-256-GCM) | `server/varnost/crypto-polje.js`, `server/varnost/zasebnost.js` |
+| Veliki šifrirani zapisi (namenjeno potezam zvezka; pisanje vklopi nit Zvezka) | stisnjeno, nato šifrirano (`sealStisnjeno`: deflate, AES-256-GCM, zapis `enc1:<id>:!…`, razširitev največ 2 MB); berljivo z istim `unseal`, menjava ključa ohrani stiskanje | `server/varnost/crypto-polje.js` |
 | Urnik v poročilu rasti (točka 8, 19. 11. 2026) | skrbniško poročilo (`/api/admin/rast`, samo skrbnik) iz urnika prebere le datum in vrsto dogodkov vrste test in vrne samo vsote (koliko testov, pred koliko jih je bil učenec aktiven); posameznega učenca, dogodka ali datuma ne pokaže. Pri filtru na šolo z enim ali dvema učencema so vsote blizu podatkom posameznika, zato se jih ne deli naprej | `server/pilot/rast.js` (`vedenjeReport`) |
 | Prijave napak na javni strani (točka 47, 19. 11. 2026) | /zakaj-evklid pokaže samo dve števili: koliko prijav napak (odgovori inštruktorja in koraki lekcij) je bilo in koliko jih je rešenih (zaprtih); brez besedil, učencev, predmetov ali datumov. Skrbnikove prijave iz klepeta ne štejejo. Osvežitev največ vsakih 10 minut | `server/jedro/vidnost.js` (`reportStats`) |
 | Gesla računov in profilov | scrypt (N = 2^17, r = 8, p = 1); stari zapisi se ob prijavi tiho zamenjajo | `server/accounts/auth.js` |

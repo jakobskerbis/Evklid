@@ -35,7 +35,9 @@ export const SVEZ_POSTA_MS = URA; // prehodna napaka pošte (omrežje, 429, 5xx)
 export const SVEZ_ZAGON_MS = URA; // alarm »zagon« še uro po nepričakovanem ponovnem zagonu
 export const OBNOVA_MEJA_DNI = 31; // poskusna obnova kopije zunaj strežnika (I-03): zadnja uspešna največ toliko dni nazaj
 const DAN_MS = 24 * URA;
-export const PRIVZETO_DISK = 90; // % zasedenosti diska z bazo (kot df: brez rezerve ext4), nad tem opozorilo
+// % zasedenosti diska z bazo (kot df: brez rezerve ext4), nad tem opozorilo. 70 % (I-02, načrt 9,5): na 1 GB disku
+// ostane še ~300 MB, dovolj za nekaj dni dnevnih kopij (vsaka je velika kot baza), preden se začnejo krčiti.
+export const PRIVZETO_DISK = 70;
 
 const NAVODILA = `https://github.com/${BRAND.repo}/blob/main/docs/spremljanje.md`;
 

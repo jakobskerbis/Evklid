@@ -474,5 +474,16 @@
   "zv.typeset.noTex": "Das kann ich nicht umwandeln. Korrigiere es.",
   "zv.typeset.done": "Handschrift in Druckschrift umgewandelt. Rückgängig holt sie zurück.",
   "zv.search.src.tisk": "Umgewandelt",
-  "zv.typeset.changed": "Die Handschrift hat sich inzwischen geändert. Wähle sie erneut aus."
+  "zv.typeset.changed": "Die Handschrift hat sich inzwischen geändert. Wähle sie erneut aus.",
+  "zv.pageMenu.versions": "Frühere Versionen",
+  "zv.versions.title": "Frühere Versionen von Seite {i}",
+  "zv.versions.about": "Evklid speichert frühere Stände der Seite laufend: beim Schreiben alle {min} Minuten und vor dem Löschen. Sie bleiben {dni} Tage erhalten.",
+  "zv.versions.none": "Diese Seite hat noch keine früheren Versionen. Sie werden beim Schreiben gespeichert.",
+  "zv.versions.restore": "Diese Version wiederherstellen",
+  "zv.versions.restored": "Die Seite ist auf die frühere Version zurückgesetzt ({cas}). Der Stand davor ist unter den Versionen.",
+  "zv.versions.preview": "Vorschau der gewählten Version",
+  "zv.err.zvezek_razlicica": "Die Seite wurde inzwischen auf einem anderen Gerät geändert. Schließe das Heft und öffne es erneut.",
+  "zv.err.zvezek_razlicica_ni": "Diese Version gibt es nicht mehr.",
+  "zv.versions.objects": "Objekte (Ergebnisse, Graphen, Bilder): {n}",
+  "zv.versions.changed": "Die Seite wurde inzwischen auf einem anderen Gerät geändert. Die neueste ist geladen; du kannst jetzt erneut eine Version wählen."
 }

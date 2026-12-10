@@ -6,7 +6,8 @@
 //   2. 2x+3=7     številka naloge, ne zmnožek 2 · 2x (»x = 1«)
 //   a / 1 / 7     prep bere a / (1/7) = 7a, »a/1/7« pa a/7; »6/8 ÷ 4/9« (ulomek deljen z ulomkom) ostane
 //   15 % od 240   besede (»od«, »je«, »koliko«) je bral kot zmnožek neznank (»36do«)
-// Zelo majhno število (1/20!, e^(−60)) ni več »= 0«: numValue pokaže 0 le pri ostanku zaokroževanja vsote ali funkcije.
+// Zelo majhno število (1/20!, e^(−60)) ni več »= 0«: numValue pokaže 0 le pri ostanku zaokroževanja vsote ali funkcije;
+// »1/20! + 1« je »≈ 1«, ne »= 1« (izgubljen seštevanec).
 import { approxTex } from "./algebra.js";
 
 const INTEGRAL = /∫|\\int(?![a-z])/;
@@ -41,32 +42,54 @@ export function dvoumenZapis(text, prepped) {
 
 const TRIG = /^(?:sin|cos|tan|tg|cot|ctg|sec|csc|cosec)$/;
 // Največja absolutna vrednost seštevanca (pri + in −) ali argumenta kotne funkcije: merilo zaokrožitvene napake izida.
-export function meraZaokrozitve(ast, vrednost) {
-  let m = 0;
-  const vzemi = (n) => {
-    let v = 0;
+// izgubljen: seštevanec, ki ni 0, je premajhen, da bi ga double ohranil ob drugem (»1/20! + 1« da natanko 1), zato
+// izid ni »= 1«, ampak »≈ 1«. Ostanek zaokroževanja (»1 + cos 90°«) ni tak seštevanec.
+export function zaokrozitev(ast, vrednost) {
+  const val = (n) => {
     try {
-      v = Math.abs(vrednost(n));
-    } catch {}
-    if (Number.isFinite(v)) m = Math.max(m, v);
+      const v = vrednost(n);
+      return Number.isFinite(v) ? v : 0;
+    } catch {
+      return 0;
+    }
   };
-  const pojdi = (n) => {
-    if (!n || typeof n !== "object") return;
-    if (Array.isArray(n)) return n.forEach(pojdi);
-    if (n.k === "+" || n.k === "-") [n.a, n.b].filter(Boolean).forEach(vzemi);
-    if (n.k === "call" && TRIG.test(n.f)) (n.args || []).forEach(vzemi); // exp(−60), ln: napake ni, vrednost je majhna
-    for (const c of Object.values(n)) if (c && typeof c === "object") pojdi(c);
+  const mera = (koren) => {
+    let m = 0;
+    const pojdi = (n) => {
+      if (!n || typeof n !== "object") return;
+      if (Array.isArray(n)) return n.forEach(pojdi);
+      if (n.k === "+" || n.k === "-") [n.a, n.b].filter(Boolean).forEach((c) => (m = Math.max(m, Math.abs(val(c)))));
+      if (n.k === "call" && TRIG.test(n.f)) (n.args || []).forEach((c) => (m = Math.max(m, Math.abs(val(c))))); // exp(−60), ln: napake ni, vrednost je majhna
+      for (const c of Object.values(n)) if (c && typeof c === "object") pojdi(c);
+    };
+    pojdi(koren);
+    return m;
   };
-  pojdi(ast);
-  return m;
+  let izgubljen = false;
+  const isci = (n) => {
+    if (izgubljen || !n || typeof n !== "object") return;
+    if (Array.isArray(n)) return n.forEach(isci);
+    if ((n.k === "+" || n.k === "-") && n.a && n.b) {
+      const [a, b] = [val(n.a), val(n.b)];
+      // ob ostanku zaokroževanja (1/20! + cos 90°) se izgubi tudi, kar je pod njegovo mero; seštevanec s točno 4 decimalkami
+      // (10^7 + sin 30°/1000) ostane viden
+      const tocen = (x) => Math.round(x * 1e4) !== 0 && Math.abs(x - Math.round(x * 1e4) / 1e4) <= 1e-12 * Math.max(1, Math.abs(x));
+      for (const [c, d, x, y] of [[n.a, n.b, a, b], [n.b, n.a, b, a]]) if (x !== 0 && !tocen(x) && Math.abs(x) > 1e-12 * mera(c) && (Math.abs(x) <= 1e-10 * Math.abs(y) || Math.abs(x) <= 1e-12 * mera(d))) izgubljen = true;
+    }
+    for (const c of Object.values(n)) if (c && typeof c === "object") isci(c);
+  };
+  isci(ast);
+  return { mera: mera(ast), izgubljen };
 }
 
 // Številski izid na 4 decimalke: ["=", tex] ali ["\\approx", tex], null brez vrednosti.
-// mera: meraZaokrozitve; »= 0« le, ko je |v| v okviru zaokrožitvene napake (sin 150° + cos 120°, cos 90°), ne pri 1/20!.
-export function numValue(v, mera = Infinity) {
+// zaokrozitev(): mera in izgubljen; »= 0« le, ko je |v| v okviru zaokrožitvene napake (sin 150° + cos 120°, cos 90°), ne pri 1/20!.
+export function numValue(v, { mera = Infinity, izgubljen = false } = {}) {
   if (!Number.isFinite(v) || Math.abs(v) > 1e12) return null; // npr. tan 90°, log(−1)
+  // izgubljen seštevanec v majhnem izidu (ln(1 + 10^(−200)) da 0): vrednosti ne poznamo dovolj natančno
+  if (izgubljen && Math.abs(v) < 1e-3) return null;
   const w = Math.round(v * 1e4) / 1e4;
-  if (Math.abs(v - w) <= 1e-10 * Math.max(1, Math.abs(v)) && (w !== 0 || Math.abs(v) <= 1e-12 * mera)) return ["=", approxTex(w, 4)];
+  if (!izgubljen && Math.abs(v - w) <= 1e-10 * Math.max(1, Math.abs(v)) && (w !== 0 || Math.abs(v) <= 1e-12 * mera)) return ["=", approxTex(w, 4)];
   if (Math.abs(v) >= 1e-3) return ["\\approx", approxTex(v, 4)];
   const [m, e] = v.toExponential(3).split("e");
   return ["\\approx", `${m.replace(".", "{,}")} \\cdot 10^{${Number(e)}}`];
