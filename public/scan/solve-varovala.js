@@ -71,7 +71,10 @@ export function zaokrozitev(ast, vrednost) {
     if (Array.isArray(n)) return n.forEach(isci);
     if ((n.k === "+" || n.k === "-") && n.a && n.b) {
       const [a, b] = [val(n.a), val(n.b)];
-      for (const [c, x, y] of [[n.a, a, b], [n.b, b, a]]) if (x !== 0 && Math.abs(x) <= 1e-10 * Math.abs(y) && Math.abs(x) > 1e-12 * mera(c)) izgubljen = true;
+      // ob ostanku zaokroževanja (1/20! + cos 90°) se izgubi tudi, kar je pod njegovo mero; seštevanec s točno 4 decimalkami
+      // (10^7 + sin 30°/1000) ostane viden
+      const tocen = (x) => Math.round(x * 1e4) !== 0 && Math.abs(x - Math.round(x * 1e4) / 1e4) <= 1e-12 * Math.max(1, Math.abs(x));
+      for (const [c, d, x, y] of [[n.a, n.b, a, b], [n.b, n.a, b, a]]) if (x !== 0 && !tocen(x) && Math.abs(x) > 1e-12 * mera(c) && (Math.abs(x) <= 1e-10 * Math.abs(y) || Math.abs(x) <= 1e-12 * mera(d))) izgubljen = true;
     }
     for (const c of Object.values(n)) if (c && typeof c === "object") isci(c);
   };

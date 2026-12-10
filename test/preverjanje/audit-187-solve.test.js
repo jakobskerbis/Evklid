@@ -25,6 +25,9 @@ test("AUDIT-187: zelo majhno število ni »= 0«, zaokrožitveni ostanek vsote a
   // seštevanec, ki ga double ob večjem izgubi, ni »= 1« (prej »1/20! + 1 = 1«, status številsko)
   for (const [t, a] of [["1/20!+1", "\\approx 1"], ["2 - 1/20!", "\\approx 2"], ["1 + e^(-60)", "\\approx 1"], ["sin(30°)+1/20!", "\\approx 0{,}5"]]) assert.equal(odgovor(t), a, t);
   assert.equal(odgovor("ln(1+10^(-200))"), null); // prej »0«
+  for (const t of ["1/20!+cos(90°)+1", "1+(cos(90°)+1/20!)"]) assert.equal(odgovor(t), "\\approx 1", t); // ob ostanku cos 90° (pregled)
+  assert.equal(odgovor("cos(90°)+1/20!"), null);
+  assert.equal(odgovor("10^7+sin(30°)/1000"), "10000000{,}0005"); // točne 4 decimalke ostanejo »=«
   for (const [t, a] of [["1+cos(90°)", "1"], ["5 + sin(150°)+cos(120°)", "5"], ["3!+1", "7"], ["e^(-60) - e^(-60)", "0"]]) assert.equal(odgovor(t), a, t);
 });
 
