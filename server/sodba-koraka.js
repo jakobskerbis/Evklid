@@ -260,10 +260,12 @@ const substQ = (src, v) =>
 // Le vprašanja in navodila (»…?«, »Zdaj vstavi …«, »Koliko znaša …«): »Pravilno, za $x = 2$ je leva stran 0.« ni drugo
 // vprašanje (pregled).
 const ASK_WORD = /(?<!\p{L})(?:izračunaj|določi|vstavi\p{L}*|oceni|koliko|kolikšn\p{L}*|compute|evaluate|find|calculate|substitute|plug)(?!\p{L})/iu;
+// Preizkus z vstavljanjem (»Namig: vstavi x = 3 in preveri.«, »Ali velja za x = 3?«) je o tej nalogi (tretji pregled).
+const CHECK_WORD = /(?<!\p{L})(?:preveri\p{L}*|velja|ustreza\p{L}*|preizk\p{L}*|namig\p{L}*|check\p{L}*|verify|satisf\p{L}*|holds?)(?!\p{L})/iu;
 const askedPart = (src) =>
   src
     .split(/(?<=[.!?])\s+|\n+/)
-    .filter((s) => /\?\s*[)$*_»"]*\s*$/.test(s) || ASK_WORD.test(s))
+    .filter((s) => (/\?\s*[)$*_»"]*\s*$/.test(s) || ASK_WORD.test(s)) && !CHECK_WORD.test(s))
     .join("\n");
 function asksOther(src, v) {
   if (OTHER_Q.test(src)) return true;
@@ -412,7 +414,14 @@ function varOf(pre) {
 
 // Popravek naloge ali dodan pogoj (»Popravek: …«, »narobe sem prepisal«, »x ∈ N«, »samo pozitivne«): naloga ne velja.
 // Opravičilo (»ups«, »oprostite«) samo ne šteje: »Ups, 2x = 6« je korak, »Ups, 2/3 - 1/4« pa račun brez »=« (spodaj).
-const TASK_FIX = /(?<!\p{L})(?:popravek|popravil\p{L}*|popravim|prepisal\p{L}*|zatipkal\p{L}*|tipkarsk\p{L}*|typo|correction|namesto|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|interval\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|domen\p{L}*|pripad\p{L}*|množic\p{L}*|(?:večj|manjš)\p{L}* od|positive|negative|natural|integer\p{L}*|condition|ne\s+[-+]?\d+(?:[.,]\d+)?\s*,?\s+(?:ampak|temveč|but)|(?:lev|desn)\p{L}*(?:\s+strani)?\s+(?:je|bi\s+moral\p{L}*\s+biti)\s+[-+]?\d)(?!\p{L})|∈|∉|\\in(?![a-zA-Z])|\\mathbb|[<>≤≥≠]|\\[lg]eq?(?![a-zA-Z])|\\neq?(?![a-zA-Z])/iu;
+const COND = String.raw`(?:pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|(?:večj|manjš)\p{L}* od|positive|negative|natural|integer\p{L}*)`;
+const TASK_FIX = new RegExp(
+  String.raw`(?<!\p{L})(?:popravek|popravil\p{L}*|popravim|prepisal\p{L}*|zatipkal\p{L}*|tipkarsk\p{L}*|typo|correction|namesto(?!\s+[a-z]\s+vstav)|interval\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|domen\p{L}*|pripad\p{L}*|množic\p{L}*|condition|` +
+    // pogoj z besedami: »samo pozitivne«, »x mora biti večji od nič«, »x je pozitiven« (ne »dobim negativno število«)
+    String.raw`(?:samo|le|mora\p{L}*|naj|only|must)(?!\p{L})[^.?!\n]{0,30}?${COND}|(?<![a-zA-Z])[a-ce-z]\s+(?:je|is)\s+${COND}|` +
+    String.raw`ne\s+[-+]?\d+(?:[.,]\d+)?\s*,?\s+(?:ampak|temveč|but)|(?:lev|desn)\p{L}*(?:\s+strani)?\s+(?:je|bi\s+moral\p{L}*\s+biti)\s+[-+]?\d)(?!\p{L})|∈|∉|\\in(?![a-zA-Z])|\\mathbb|[<>≤≥≠]|\\[lg]eq?(?![a-zA-Z])|\\neq?(?![a-zA-Z])`,
+  "iu",
+);
 // Puščice med koraki (»2x = 6 -> x = 3«, »=>«) in pogoj diskriminante (»D = 1 > 0«, »D je pozitivna«) niso pogoj naloge.
 const NOT_FIX = /<=>|<=?=>|=>|->|-->|[→⇒⇔]|\\(?:Rightarrow|rightarrow|to|implies|iff|Leftrightarrow)(?![a-zA-Z])|(?<![a-zA-Z])D\s*(?:=[^,;<>≤≥\n]*)?[<>≤≥≠]\s*0|(?<!\p{L})(?:D|diskriminant\p{L}*)\s+(?:je\s+)?(?:pozitiv|negativ)\p{L}*/giu;
 const NUM_RE = String.raw`[-+]?\d+(?:[.,]\d+)?(?:\/\d+)?`;
@@ -442,7 +451,8 @@ export function taskCloser(later, pre) {
   };
   const varRe = tv && new RegExp(`(?<![a-zA-Z])${tv}(?![a-zA-Z])`);
   for (const raw of later || []) {
-    const m = plain(String(raw || "").replace(/\u2212/g, "-"));
+    // Oznaka operacije za korakom (»2x = 6 / :2«, »| ·2«, »(:2)«) ni del enačbe (tretji pregled).
+    const m = plain(String(raw || "").replace(/\u2212/g, "-")).replace(/(?:\s\/|\|)\s*[:·*×÷/+-]\s*\(?-?\d+(?:[.,]\d+)?\)?|\(\s*[:·×÷]\s*-?\d+(?:[.,]\d+)?\s*\)/g, " ");
     if (TASK_FIX.test(m.replace(NOT_FIX, " ; "))) return raw;
     if (!/[\d=]/.test(m)) continue; // besedilo brez matematike
     // Le vrednosti ali poskusi (»x = 4«, »x1 = 2, x2 = 4«, »x ≈ 1,5«, »4«, »dobim 4«, »a je 4?«): brez računa in enačbe.
@@ -469,7 +479,7 @@ export function taskCloser(later, pre) {
     }
     const noVar = !tv || !varRe.test(m);
     // Račun brez neznanke s števili na obeh straneh »=« (»D = 25 - 24 = 1«, »2/4 - 1/4 = 1/4«) brez napake: korak.
-    if (noVar && /\d[^=]*=\s*[-+(]?\s*\d/.test(m)) continue;
+    if (noVar && /=\s*[-+(]?\s*[\d√]/.test(m)) continue;
     if (tv && p) {
       // Enačbe v neznanki, katerih rešitve so vse rešitve naloge (»x - 3 = 0 ali x - 2 = 0«, »x = 6/2«): korak;
       // enačba z drugimi rešitvami (»pa 3x + 5 = 20?«, »x^2 + 5x + 6 = 0«) je nova ali popravljena naloga.
