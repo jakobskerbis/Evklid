@@ -81,7 +81,7 @@ import { continueCut, cutNote } from "./instruktor/odrezan-odgovor.js";
 import { checkNoteFor } from "./instruktor/opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./poraba/meje-ai.js";
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
-import { stepVerdict, verdictIgnored, verdictNoteSafe } from "./sodba-koraka.js";
+import { stepVerdict, verdictIgnored, verdictNoteSafe, taskCloser } from "./sodba-koraka.js";
 import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-cas.js";
 import { mountGraphs } from "./orodja/graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./igre/games.js";
@@ -1581,11 +1581,11 @@ export function createApp(store, opts = {}) {
       const prevTutor = fullHistory.filter((m) => m.role === "assistant").at(-1);
       const prevTutorText = prevTutor ? stripMeta(textOf(prevTutor)) : "";
       const claimAsked = !pre && liveCheckOn() && !cached && !image && !win && !hinted && !isFirst && isClaim(text, prevTutorText);
-      // Naloga je zadnja, ki jo je reševalnik rešil (prvo sporočilo ali poznejša »Reši …«): učenčev rezultat
-      // sodi koda le proti nalogi, o kateri pogovor zdaj teče.
-      // Če je učenec po tej nalogi poslal še eno, ki je reševalnik ne zna (»Kaj pa 3x = 15?«), koda ne sodi.
+      // Naloga je zadnja, ki jo je reševalnik rešil (prvo sporočilo ali »Reši …«); za njo ni nove naloge, ki je reševalnik
+      // ne zna (»Kaj pa 3x = 15?«), ne popravka ali pogoja (»Popravek: …«, »x > 0«; AUDIT-184, taskCloser). Sicer koda ne sodi.
       let firstPre = null;
       let taskMsg = "";
+      let closer = null; // sporočilo, ki je nalogo zaprlo (tudi za sodbo s SymPy)
       if (claimAsked) {
         // Brez skrite opombe pole (server/instruktor/paper-context.js), sicer reševalnik prve naloge ne prepozna.
         const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
@@ -1596,7 +1596,7 @@ export function createApp(store, opts = {}) {
           at = i;
         }
         if (firstPre) taskMsg = earlier[at];
-        if (firstPre && earlier.slice(at + 1).some(looksLikeTask)) firstPre = null;
+        if (firstPre && (earlier.slice(at + 1).some(looksLikeTask) || (closer = taskCloser(earlier.slice(at + 1), firstPre)) !== null)) firstPre = null;
       }
       // Sodba kode (server/sodba-koraka.js): računi v sporočilu, enačba proti nalogi ali inštruktorjevi zadnji enačbi,
       // končna vrednost. { wrong, finding, note } ali null, ko koda ne more soditi (tedaj sodbo pregleda model).
@@ -1609,7 +1609,7 @@ export function createApp(store, opts = {}) {
         const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
         const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];
         try {
-          const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, zgodovina: fullHistory, textOf, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask });
+          const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, zgodovina: fullHistory, textOf, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask: closer === null ? looksLikeTask : (m) => m === closer || looksLikeTask(m) });
           if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
