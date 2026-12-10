@@ -139,7 +139,7 @@ export function slepiNabor(d) {
 }
 
 export async function izmeriCas(primeri = nabori({ isto: true }), { cas } = {}) {
-  const { sodbaKlepeta } = await import("../../server/preverjanje/sodba-cas.js");
+  const { sodbaKlepeta } = await import("../../server/preverjanje/sodba-klepeta.js");
   const { looksLikeTask } = await import("../../server/live-check.js");
   const vrstice = [];
   for (const p of primeri) {
@@ -230,6 +230,11 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes("--
     const pot = process.argv[si + 1] && !process.argv[si + 1].startsWith("--") ? process.argv[si + 1] : new URL("../../test/fixtures/slepi-nabor-v1.json", import.meta.url);
     primeri = primeri.concat(slepiNabor(JSON.parse(fs.readFileSync(pot, "utf8"))));
   }
+  // --matura2: slepi nabor maturitetnih korakov (326, napisal ločen agent, ki ni videl kode, oznake preverjene s SymPy;
+  // 10. 12. 2026). Po njem se ne uglašuje: služi le za pošteno merjenje pokritosti preverljivih korakov.
+  if (process.argv.includes("--matura2"))
+    for (const p of JSON.parse(fs.readFileSync(new URL("../../test/fixtures/slepi-matura-koraki.json", import.meta.url), "utf8")).primeri)
+      primeri.push({ set: "matura2", id: p.id, vrsta: p.vrsta, naloga: p.naloga, prejsnji: (p.pogovor || []).at(-1) || "", videno: [p.naloga, ...(p.pogovor || [])].join("\n"), korak: p.ucenec, pricakovano: p.pravilen ? "pravilno" : p.vrsta === "delni" ? "nepopolno" : "napacno", turns: 1 + 2 * Math.max(1, (p.pogovor || []).length), podrocjeGen: p.podrocje });
   const vrstice = await izmeriCas(primeri);
   console.log(porociloCas(povzemiCas(vrstice)));
   if (vrstice.some((r) => r.predloga)) {

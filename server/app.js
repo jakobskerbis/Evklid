@@ -82,7 +82,7 @@ import { checkNoteFor } from "./instruktor/opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./poraba/meje-ai.js";
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe, taskCloser } from "./sodba-koraka.js";
-import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-cas.js";
+import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-klepeta.js";
 import { mountGraphs } from "./orodja/graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./igre/games.js";
 import { mountDailyPuzzle } from "./igre/daily-puzzle.js";

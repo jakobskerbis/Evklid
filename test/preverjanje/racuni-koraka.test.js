@@ -1,0 +1,63 @@
+// Računi, kotne funkcije in pretvorbe enot v učenčevem koraku (server/preverjanje/racuni-koraka.js, j 10. 12. 2026).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { racuniKoraka } from "../../server/preverjanje/racuni-koraka.js";
+import { sodbaKlepeta } from "../../server/preverjanje/sodba-klepeta.js";
+
+test("napačen račun, kotna funkcija, enota ali pretvorba: napačno", () => {
+  for (const t of [
+    "c^2 = 49 + 25 - 2*7*5*cos120 = 74 - 35 = 39, c = 6,24 cm",
+    "2,5 m in 0,8 m, ploščina je 2,5 * 0,8 = 20 m^2",
+    "72 km/h = 72 * 3,6 = 259,2 m/s",
+    "500 m^3 = 50 000 litrov",
+    "V = 64 cm^3 = 0,64 litra",
+    "8 je 2^3, 4^3 je 2^5, skupaj 2^8, torej 8",
+    "tan 135° = 1",
+    "log 100 = 10",
+    "0! = 0",
+  ]) assert.equal(racuniKoraka(t)?.wrong, true, t);
+});
+
+test("pravilen račun ali zapis z dvema branjema: brez sodbe (koda tu nikoli ne potrdi)", () => {
+  for (const t of [
+    "c^2 = 49 + 25 - 2*7*5*cos60 = 74 - 35 = 39, c = 6,24 cm",
+    "S = 1/2 * 6 * 8 * sin 30 = 12 cm^2",
+    "72 km/h = 72 / 3,6 = 20 m/s",
+    "1 m^2 = 10 000 cm^2, torej 35 000 cm^2",
+    "x = ln7/2 ≈ 0,973",
+    "21/28 = 0,75 = 75 %",
+    "1/36 ≈ 2,8 %",
+    "(2+3+3+4+5+5)/6 = 22/6 = 3,67",
+    "b = 10 * 0,5 / 0,707 = 7,07 cm",
+    "x + 3 = 7 = 4",
+    "prej je stal 102 + 15 % = 117,30 €",
+    "preizkus pri x = 2: 4 - 10 + 6 = 0",
+    "Reši enačbo 2x + 1 = 7. 2·3 + 1 = 7",
+    "Izračunaj 3/4 −\n1/6 = 7/12",
+    "${2^{3}}^{2} = 64$",
+    "$\\sqrt(16) \\cdot 2 = 8$",
+    "Ni res, da je 2 + 2 = 5",
+    "ne vem, ali je 4^3 = 2^5",
+  ]) assert.equal(racuniKoraka(t), null, t);
+});
+
+test("TeX ulomki se berejo", () => {
+  assert.equal(racuniKoraka("$\\frac{2}{4} + \\frac{1}{4} = \\frac{5}{4}$")?.wrong, true);
+  assert.equal(racuniKoraka("$\\frac {2}{4} + \\frac {1}{4} = \\frac {3}{4}$"), null);
+});
+
+test("ovoj sodbe v klepetu: orodje le za stikalom in le za poznejši korak", async () => {
+  const prej = process.env.EVKLID_RACUNI_KORAKA;
+  const cas = async () => ({ ok: false });
+  const args = { text: "2,5 * 0,8 = 20 m^2", isFirst: false, claimAsked: true, earlier: ["Izračunaj ploščino pravokotnika 250 cm × 80 cm v m²."], prevTutorText: "Najprej zapiši obe dolžini v isti enoti.", stepVerdict: () => null, presolve: () => null, looksLikeTask: () => true, cas };
+  try {
+    delete process.env.EVKLID_RACUNI_KORAKA;
+    assert.equal((await sodbaKlepeta(args))?.verdict ?? null, null);
+    process.env.EVKLID_RACUNI_KORAKA = "1";
+    assert.equal((await sodbaKlepeta(args))?.verdict?.wrong, true);
+    assert.equal((await sodbaKlepeta({ ...args, claimAsked: false }))?.verdict ?? null, null);
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_RACUNI_KORAKA;
+    else process.env.EVKLID_RACUNI_KORAKA = prej;
+  }
+});
