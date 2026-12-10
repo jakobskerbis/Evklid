@@ -22,7 +22,7 @@ sklopa po vrstnem redu v katalogu) in služi le za sklicevanje v razdelkih »Vrz
 dopolnitev (10. 12. 2026)«.
 
 **Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (39 lekcij;
-ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: osnutek`).
+ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: preverjeno` po treh pregledih Opus).
 KEM-OS-8/9 (osnovna šola) in KEM-TEK-SS (tekmovalni sklop za Preglovo priznanje in olimpijado, ni del poti splošne
 gimnazije) sta navedena le, kadar sta edino pokritje.
 
@@ -40,7 +40,7 @@ Ocena je bila narejena z branjem lekcij (iskanje pojmov z `grep` in branje razde
 
 **Ponovna ocena (10. 12. 2026).** Po prvi oceni so bile dodane štiri lekcije: `KEM-SS-1/topnost-in-sestava-raztopin`,
 `KEM-SS-2/elektroliti-in-ionske-reakcije`, `KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine` in
-`KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` (vse štiri še `stanje: osnutek`). Vse postavke z oceno »delno«,
+`KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` (10. 12. 2026 po treh pregledih Opus `stanje: preverjeno`, PR #1459). Vse postavke z oceno »delno«,
 »manjka« ali »OŠ«, ki bi jih nova lekcija lahko pokrila, je ponovno ocenil Opus z branjem teh lekcij po istih merilih
 (10. 12. 2026); »da« le, če ima postavka v lekciji tudi rešeni primer ali vprašanje v »Preveri se«, sicer »delno«.
 Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni. Ocene drugih postavk so iz 25. in
@@ -725,11 +725,10 @@ Skupaj 8 novih lekcij, 49 postavk; opravljena K7 (9 postavk).
 - K7: nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` ima po pregledu 2 2485 besed (pisec 2525; cilj 1300–2300; `check-lesson.js` ne opozori,
   meja opozorila je 2800). Pregled 2 je odstranil vrstice »Hitro preveri« in podvojene stavke, dodal pa potek vaje 9 v primer 3 in razlago KŠ 8 pri železu in natriju. Devet postavk (štiri vrste kristalov, amorfne snovi, diamant in grafit, KŠ, NaCl proti CsCl)
   ima vsaka razlago in vprašanje v »Preveri se« (8 vprašanj); povezave na `KEM-SS-1/kemijske-vezi` in
-  `KEM-SS-1/medmolekulske-sile` namesto ponovitve vezi. Lekcija je `stanje: osnutek` (pregled 2 narejen 10. 12. 2026, pregled 3 še ne).
+  `KEM-SS-1/medmolekulske-sile` namesto ponovitve vezi. Lekcija je `stanje: preverjeno` (pisec, pregled 2 in bralec 3, vsi Opus, 10. 12. 2026); generator nalog `dod-kem-ss-1-kristali-trdne-snovi`.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
   6.3, vaje 4, 25, 26, 35, 36) in predlog 20 (`KEM-SS-4/mesane-maturitetne-naloge`) iz razdelka »Vrzeli za 4. letnik«
   ostaneta odprta.
-- Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene postavk,
-  ki se nanje sklicujejo, ponovno preveriti.
+- Štiri lekcije, dodane po prvi oceni, so od PR #1459 `stanje: preverjeno` (strokovno jih ni pregledal človek).
