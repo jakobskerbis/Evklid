@@ -90,10 +90,20 @@ export function prune(dbFile, keepDaily, keepManual, now = new Date()) {
       if (n.endsWith(".db.tmp") && Date.now() - fs.statSync(path.join(dir, n)).mtimeMs > HOUR) fs.rmSync(path.join(dir, n), { force: true });
 }
 
+// Čas umika iz imena ostanka obnove (pred-obnovo-<ISO>, -sirota-…-<ms>, .ostanek-<ms>), 0 brez njega. Rok hrambe teče od
+// poznejšega od obeh (čas v imenu, mtime): če osvežitev mtime ni uspela (osvezi), preimenovanje ohrani star mtime in
+// shranjena baza bi bila pobrisana že ob isti obnovi (REV-SRV-008, pregled 2).
+function casIzImena(x) {
+  const iso = x.match(/\.pred-obnovo-(\d{4}-\d\d-\d\dT\d\d)-(\d\d)-(\d\d)-(\d+)Z/);
+  const t = iso ? Date.parse(`${iso[1]}:${iso[2]}:${iso[3]}.${iso[4]}Z`) : 0;
+  const ms = Number(x.match(/(?:-sirota-(?:wal|shm)|\.ostanek)-(\d{12,})$/)?.[1] || 0);
+  return Math.max(Number.isFinite(t) ? t : 0, ms);
+}
+
 /**
  * Rok hrambe kopij ne glede na EVKLID_BACKUPS (kliče se ob kopiji, ob zagonu in v dnevnem čiščenju, server/varnost/zasebnost.js):
  * ročne kopije starejše od MANUAL_MAX_DAYS (po datumu v imenu), shranjene baze pred obnovo ter potekle in pokvarjene
- * obnove starejše od SAVED_DAYS ter zapise seznama izbrisov, starejše od IZBRISI_DNI. Vrne število pobrisanih datotek.
+ * obnove ter umaknjene -wal/-shm (.ostanek-*) starejše od SAVED_DAYS ter zapise seznama izbrisov, starejše od IZBRISI_DNI. Vrne število pobrisanih datotek.
  */
 export function pocistiStare(dbFile, now = new Date()) {
   if (!dbFile || dbFile === ":memory:") return 0;
@@ -108,13 +118,15 @@ export function pocistiStare(dbFile, now = new Date()) {
       n++;
     }
   const dir = path.dirname(path.resolve(dbFile));
-  const leftover = (x) => x.startsWith(`${path.basename(dbFile)}.pred-obnovo-`) || /^obnovi\.db\.(potekla|pokvarjena)$/.test(x);
+  const ime = path.basename(dbFile);
+  const leftover = (x) =>
+    x.startsWith(`${ime}.pred-obnovo-`) || /^obnovi\.db\.(potekla|pokvarjena)$/.test(x) || new RegExp(`^${reEsc(ime)}-(wal|shm)\\.ostanek-\\d+$`).test(x);
   // -wal in -shm shranjene baze gresta skupaj z njo (po roku baze), nikoli prej ali pozneje: sama -wal brez baze bi bila
   // videti kot prekinjena obnova (popraviStaroPrekinitev). Brez baze ju pobriše njun lastni rok.
   const delBaze = (x) => /-(wal|shm)$/.test(x) && fs.existsSync(path.join(dir, x.slice(0, -4)));
   if (fs.existsSync(dir))
     for (const x of fs.readdirSync(dir))
-      if (!obnovaOdprta && leftover(x) && fs.existsSync(path.join(dir, x)) && !delBaze(x) && now - fs.statSync(path.join(dir, x)).mtimeMs > SAVED_DAYS * 24 * HOUR) {
+      if (!obnovaOdprta && leftover(x) && fs.existsSync(path.join(dir, x)) && !delBaze(x) && now - Math.max(fs.statSync(path.join(dir, x)).mtimeMs, casIzImena(x)) > SAVED_DAYS * 24 * HOUR) {
         for (const ext of ["-wal", "-shm", ""]) fs.rmSync(path.join(dir, x + ext), { force: true }); // -wal pred bazo: nikoli sama -wal
         n++;
       }
@@ -430,8 +442,8 @@ export function applyPendingRestore(dbFile, { log = console, now = new Date(), _
     );
   };
   // -wal s potrjenimi zapisi (več kot glava, 32 B) brez baze: nova prazna baza bi jo prepisala. Zagon se ustavi, razen
-  // kadar jo zamenja veljavna obnovi.db (umakniSirote jo umakne, ne pobriše). Prazna -wal ali sama -shm (brez podatkov)
-  // se umakneta na stran.
+  // kadar jo zamenja veljavna obnovi.db (faza »shranjujem« jo shrani ob shranjeni bazi kot <saved>-wal, ne pobriše je).
+  // Prazna -wal ali sama -shm (brez podatkov) se umakneta na stran (.ostanek-*, pocistiStare po SAVED_DAYS).
   const brezBazeWal = !fs.existsSync(dbFile) && fs.existsSync(`${dbFile}-wal`) && fs.statSync(`${dbFile}-wal`).size > 32;
   if (!fs.existsSync(dbFile) && !brezBazeWal)
     for (const ext of ["-wal", "-shm"])

@@ -192,6 +192,75 @@ test("REV-SRV-008: osvežitev časa shranjene baze brez dovoljenja (EPERM) ne us
   s.pocisti();
 });
 
+test("REV-SRV-008: stara nepisana baza in osvežitev časa brez dovoljenja (EPERM): shranjena baza ostane 14 dni od obnove", () => {
+  const s = pripravi();
+  const d = new DatabaseSync(s.file);
+  d.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  d.close();
+  for (const ext of ["-wal", "-shm"]) fs.rmSync(s.file + ext, { force: true });
+  const star = new Date(Date.now() - 60 * DAN);
+  fs.utimesSync(s.file, star, star); // mtime ostane star: preimenovanje ga ohrani, osvežitev ne uspe
+  const nazaj = zamenjaj("utimesSync", () => () => {
+    throw napaka("EPERM");
+  });
+  try {
+    assert.equal(applyPendingRestore(s.file, { log: tih }).restored, true);
+  } finally {
+    nazaj();
+  }
+  const [saved] = savedBeforeRestore(s.file);
+  assert.ok(saved, "shranjena baza po obnovi obstaja");
+  assert.ok(fs.statSync(saved).mtimeMs < Date.now() - 50 * DAN, "mtime res ni osvežen");
+  assert.equal(pocistiStare(s.file), 0);
+  assert.equal(pocistiStare(s.file, new Date(Date.now() + 13 * DAN)), 0, "13 dni po obnovi še ostane");
+  assert.deepEqual(vrstice(saved), ["stara", "stara-wal"]);
+  assert.equal(pocistiStare(s.file, new Date(Date.now() + 15 * DAN)), 1, "po roku se pobriše");
+  assert.equal(fs.existsSync(saved), false);
+  s.pocisti();
+});
+
+test("REV-SRV-008: umik osirotele -wal/-shm med obnovo ob EPERM pri osvežitvi časa: obnova uspe, ostanka ostaneta do roka", () => {
+  const s = pripravi();
+  assert.throws(() => applyPendingRestore(s.file, { log: tih, _korak: (k) => k === "faza-postavljam" && (() => { throw Object.assign(new Error("prekinitev"), { prekinitev: true }); })() }), /prekinitev/);
+  // Med prekinitvama je na mestu baze nastala tuja -wal/-shm (stara, dolgo nepisana).
+  const star = new Date(Date.now() - 60 * DAN);
+  for (const ext of ["-wal", "-shm"]) {
+    fs.writeFileSync(s.file + ext, "x".repeat(4096));
+    fs.utimesSync(s.file + ext, star, star);
+  }
+  const nazaj = zamenjaj("utimesSync", () => () => {
+    throw napaka("EPERM");
+  });
+  try {
+    assert.equal(applyPendingRestore(s.file, { log: tih }).restored, true);
+  } finally {
+    nazaj();
+  }
+  koncnoStanje(s.file);
+  const sirote = () => fs.readdirSync(s.dir).filter((n) => n.includes("-sirota-"));
+  assert.equal(sirote().length, 2, "umaknjeni, ne pobrisani");
+  assert.equal(pocistiStare(s.file), 0, "rok teče od umika (čas v imenu), ne od starega mtime");
+  assert.equal(sirote().length, 2);
+  pocistiStare(s.file, new Date(Date.now() + 15 * DAN));
+  assert.equal(sirote().length, 0, "po roku pobrisani");
+  s.pocisti();
+});
+
+test("REV-SRV-008: umaknjeni prazni -wal/-shm (.ostanek-*) se pobrišeta po roku, ne prej", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-trajnost-"));
+  const file = path.join(dir, "evklid.db");
+  fs.writeFileSync(`${file}-shm`, "s".repeat(100));
+  assert.equal(applyPendingRestore(file, { log: tih }), null);
+  novaBaza(file, "x"); // strežnik ustvari novo bazo
+  const ostanki = () => fs.readdirSync(dir).filter((n) => n.includes(".ostanek-"));
+  assert.equal(ostanki().length, 1);
+  assert.equal(pocistiStare(file), 0);
+  assert.equal(pocistiStare(file, new Date(Date.now() + 15 * DAN)), 1);
+  assert.equal(ostanki().length, 0);
+  assert.deepEqual(vrstice(file), ["x"], "baza nedotaknjena");
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test("REV-SRV-005: seznam izbrisov se zapiše trajno (fsync datoteke in mape), poln disk ne pusti delnega .tmp", async () => {
   const { dodajIzbrise, beriIzbrise } = await import("../../server/varnost/kopije.js");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-trajnost-"));

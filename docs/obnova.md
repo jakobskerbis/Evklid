@@ -54,7 +54,8 @@ V Render → evklid → **Shell**:
 5. Preveri: Render → Logs mora pisati »baza obnovljena iz kopije« (`kopije.obnovaCaka` je `false` tudi, ko je
    obnova potekla in se ni zgodila); prijavi se in odpri profil.
 6. Če je obnova slabša od prej: `node scripts/obnovi-kopijo.js --razveljavi` in še en Restart service (mogoče
-   14 dni po obnovi).
+   14 dni po obnovi; rok teče od časa v imenu `…pred-obnovo-<čas>`, tudi kadar strežnik datoteki ne more osvežiti
+   časa spremembe).
 
 ### Prekinjena obnova
 
@@ -68,7 +69,7 @@ Strežnik se namerno **ne zažene** (Logs: »strežnik se ne zažene, da ne ustv
 je `<baza>.pred-obnovo-*` brez dnevnika (obnova starejše različice, prekinjena med koraki), če je dnevnik
 pokvarjen, če se je obnova po dnevniku končala brez baze (Logs: »je končala brez baze«; dnevnik ostane) ali če je
 ostala `<baza>-wal` s podatki brez baze (Logs: »-wal s potrjenimi zapisi je ostala brez baze«; prazna `-wal` ali sama
-`-shm` se brez ustavitve umakneta v `…ostanek-*`). Prej bi v teh primerih tiho nastala prazna baza.
+`-shm` se brez ustavitve umakneta v `…ostanek-*` in se pobrišeta po 14 dneh). Prej bi v teh primerih tiho nastala prazna baza.
 Dokler baze ni ali dnevnik obstaja, dnevno in urno čiščenje shranjenih baz `*.pred-obnovo-*` ne pobriše (ne glede na
 starost). Ročne kopije v `kopije/` se po roku (22 dni) brišejo vedno, tudi brez baze (obljuba hrambe 30 dni).
 Če zapis dnevnika ali mape na disk ne uspe (poln disk, napaka diska), se obnova ustavi: ob prvem zapisu pred premikom
