@@ -1,5 +1,5 @@
 // Sodba s SymPy (server/preverjanje/sodba-cas.js, naloga.js), j 6. 12. 2026: pokritost matematičnega preverjanja.
-// Stikalo EVKLID_SODBA_CAS=1 (privzeto izklopljeno). Načelo: nikoli lažna potrditev; ob dvomu brez sodbe.
+// Privzeto vklopljeno (EVKLID_SODBA_CAS=0 izklopi). Načelo: nikoli lažna potrditev; ob dvomu brez sodbe.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { casAvailable, casStop, casCheck, casIzpadi } from "../../server/cas.js";
@@ -54,9 +54,11 @@ test("besedni korak postopka se prepozna", () => {
   assert.deepEqual(besedniKoraki("3x = 6\nx = 2"), []);
 });
 
-test("stikalo je privzeto izklopljeno", () => {
+test("stikalo je privzeto vklopljeno, EVKLID_SODBA_CAS=0 izklopi", () => {
   const prej = process.env.EVKLID_SODBA_CAS;
   delete process.env.EVKLID_SODBA_CAS;
+  assert.equal(sodbaCasOn(), true, "privzeto vklopljeno");
+  process.env.EVKLID_SODBA_CAS = "0";
   assert.equal(sodbaCasOn(), false);
   process.env.EVKLID_SODBA_CAS = "1";
   assert.equal(sodbaCasOn(), true);
@@ -149,8 +151,8 @@ async function klepet(sporocila, { stikalo }) {
   const { createApp } = await import("../../server/app.js");
   const { modeParams } = await import("../../server/instruktor/claude.js");
   const prej = process.env.EVKLID_SODBA_CAS;
-  if (stikalo) process.env.EVKLID_SODBA_CAS = "1";
-  else delete process.env.EVKLID_SODBA_CAS;
+  if (stikalo) delete process.env.EVKLID_SODBA_CAS;
+  else process.env.EVKLID_SODBA_CAS = "0";
   const store = openDb(":memory:");
   const klici = [];
   const streamFn = async ({ system, mode, onText, messages }) => {

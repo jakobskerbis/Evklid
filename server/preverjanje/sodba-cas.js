@@ -19,7 +19,7 @@ import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
 import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona } from "./sodba-oblika.js";
 
-export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
+export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS !== "0";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
 
 // Predpomnilnik izidov workerja (isti ukaz z istimi argumenti da vedno isti izid; brez osebnih podatkov, samo zapis).

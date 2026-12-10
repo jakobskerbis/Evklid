@@ -1604,7 +1604,7 @@ export function createApp(store, opts = {}) {
       const seenText = claimAsked ? fullHistory.slice(0, -1).map(textOf).join("\n").slice(-4000) : "";
       let codeVerdict = claimAsked ? stepVerdict(text, { pre: firstPre, prevTutor: prevTutorText, seen: seenText, turns: fullHistory.length - 1 }) : null;
       // Sodba s SymPy (server/preverjanje/sodba-cas.js, j 6. 12. 2026), ko stepVerdict ne sodi, in AUDIT-119: prvo
-      // sporočilo z nalogo in odgovorom (»Izračunaj …. Dobil sem …. Je prav?«). Stikalo EVKLID_SODBA_CAS=1, privzeto izklopljeno.
+      // sporočilo z nalogo in odgovorom (»Izračunaj …. Dobil sem …. Je prav?«). Privzeto vklopljeno; EVKLID_SODBA_CAS=0 izklopi.
       if (sodbaCasOn() && !codeVerdict && liveCheckOn() && !cached && !image && !win && !hinted && (claimAsked || (isFirst && !vajaNote))) {
         const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
         const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];

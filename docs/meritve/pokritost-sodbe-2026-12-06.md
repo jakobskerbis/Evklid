@@ -30,8 +30,8 @@ potrditvami; brez višjega stroška AI na učenca.
   rezultat (status `rezultat`); enako pravilo, ki ga SymPy ne zna ne potrditi ne ovreči, ali dvoumno zapisano pravilo
   (»a^mn«, »1/ab«). Hipoteze (»Če je x = 4 …«), zavrnjeni kandidati, pogoji (»pogoj: x > 1«) in vprašanja
   na koncu (»a je to to?«) niso trditve.
-- `server/app.js`: en blok za stikalom `EVKLID_SODBA_CAS=1` (**privzeto izklopljeno**: brez stikala je vedenje enako
-  kot na `main`). Prvo sporočilo s sodbo kode ni »trditev«: opomba gre modelu, odgovor ni zadržan in ni ponovnega
+- `server/app.js`: en blok za stikalom `EVKLID_SODBA_CAS` (**od 10. 12. privzeto vklopljeno**, kartica j »Najprej popravi, nato
+  vklopi« 9. 12.; `EVKLID_SODBA_CAS=0` izklopi in vrne vedenje, kot je bilo na `main`). Prvo sporočilo s sodbo kode ni »trditev«: opomba gre modelu, odgovor ni zadržan in ni ponovnega
   odgovora (nov strošek AI bi zahteval kartico j). Anonimni dnevni števec `kv.sodbe_kode` (brez besedila in učenca).
 - `server/cas.js`: neobvezen rok klica (`opts.rok`). Klicatelj s proračunom (sodba v klepetu) ob izteku dobi »brez
   sodbe« in ne čaka v vrsti dlje od roka; klic, ki pride na vrsto po roku, se ne izvede. Proces SymPy ob izteku
