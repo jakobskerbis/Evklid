@@ -3477,7 +3477,7 @@ const krMp = (s) => (s[0] === "SiO2" ? `okoli $${qty(s[3], "°C")}$` : `$${qty(s
 // Trditve o vrstah kristalov: vsaka velja le za svojo vrsto.
 const KR_TRD = [
   { ion: "V mrežnih točkah so kationi in anioni, drži jih ionska vez.", mol: "V mrežnih točkah so molekule, med njimi delujejo medmolekulske sile.", kov: "V mrežnih točkah so atomi, s kovalentnimi vezmi povezani v eno samo mrežo.", met: "V mrežnih točkah so kationi, med njimi se gibljejo prosti elektroni." },
-  { ion: "Trden ne prevaja toka, talina ga prevaja; je trd in krhek.", mol: "Je mehak in ima nizko tališče; toka ne prevaja niti kot talina.", kov: "Je zelo trd in ima zelo visoko tališče; talina toka ne prevaja.", met: "Tok prevaja že kot trdna snov in je kovna." },
+  { ion: "Trden ne prevaja toka, talina ga prevaja; je trd in krhek.", mol: "Je mehak in ima nizko tališče; toka ne prevaja niti kot talina.", kov: "Je zelo trd (razen grafita) in ima zelo visoko tališče; talina toka ne prevaja.", met: "Tok prevaja že kot trdna snov in je kovna." },
 ];
 // Koordinacijska števila iz lekcije: [vprašanje, kristal (TeX), KŠ, tipične napake, razlaga]
 const KR_KS = [
@@ -3522,7 +3522,7 @@ const KR_PROF = [
   ["SiO2", "kremen", "kov", 1700, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
   ["C", "diamant", "kov", null, "trdna ne prevaja toka", "v vodi se ne raztopi"],
   ["Al", "aluminij", "met", 660, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
-  ["Zn", "cink", "met", 420, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Au", "zlato", "met", 1064, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
   ["Ag", "srebro", "met", 962, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
   ["Pb", "svinec", "met", 327, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
   ["Cu", "baker", "met", 1085, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
@@ -3546,7 +3546,7 @@ const KR_DG = [
 ];
 const KR_ZAKAJ = [
   { q: "V žveplu ($\\mathrm{S_8}$) in v siliciju ($\\mathrm{Si}$) so atomi povezani s kovalentnimi vezmi. Zakaj se žveplo stali že pri $115\\ {}^\\circ\\mathrm{C}$, silicij pa šele pri $1414\\ {}^\\circ\\mathrm{C}$?", ok: "V žveplu so kovalentne vezi le znotraj molekul S₈, pri taljenju premagamo šibke sile med molekulami; v siliciju trgamo kovalentne vezi skozi vso mrežo.", wrong: [["Vezi S–S so šibkejše od vezi Si–Si.", "Pri taljenju žvepla se vezi S–S sploh ne pretrgajo; premagamo le sile med molekulami."], ["Silicij je kovina, žveplo nekovina.", "Silicij tvori kovalentni kristal, ni kovina."], ["Žveplo je ionski kristal.", "Žveplo je iz molekul S₈, ionov v njem ni."]], gv: ["t_\\mathrm{tal}(\\mathrm{S_8}) = 115\\ {}^\\circ\\mathrm{C}", "t_\\mathrm{tal}(\\mathrm{Si}) = 1414\\ {}^\\circ\\mathrm{C}"], sol: ["Žveplo je molekulski kristal: med molekulami $\\mathrm{S_8}$ delujejo šibke sile.", "Silicij je kovalentni kristal: pri taljenju je treba trgati kovalentne vezi."] },
-  { q: "Ogljikov dioksid je pri sobni temperaturi plin, kremen ($\\mathrm{SiO_2}$) pa se stali šele pri okoli $1700\\ {}^\\circ\\mathrm{C}$. Zakaj?", ok: "CO₂ je iz majhnih molekul s šibkimi medmolekulskimi silami, kremen pa je kovalentni kristal brez molekul.", wrong: [["Vez C=O je šibkejša od vezi Si–O.", "Ko CO₂ preide v plin, se vezi C=O ne pretrgajo; premagamo le sile med molekulami."], ["Kremen je ionski kristal.", "Silicij in kisik sta nekovini; kremen je kovalentni kristal."], ["Molekula SiO₂ je težja od molekule CO₂, zato so sile med njimi močnejše.", "Kremen nima molekul SiO₂: formula pove le razmerje atomov."]], gv: ["t_\\mathrm{tal}(\\mathrm{SiO_2}) = 1700\\ {}^\\circ\\mathrm{C}"], sol: ["V kremenu je vsak Si vezan na štiri O, vsak O na dva Si: ena sama mreža.", "$\\mathrm{CO_2}$ je iz molekul; med njimi delujejo le šibke sile."] },
+  { q: "Ogljikov dioksid je pri sobni temperaturi plin, kremen ($\\mathrm{SiO_2}$) pa se stali šele pri okoli $1700\\ {}^\\circ\\mathrm{C}$. Zakaj?", ok: "CO₂ je iz majhnih molekul s šibkimi medmolekulskimi silami, kremen pa je kovalentni kristal brez molekul.", wrong: [["Vez C=O je šibkejša od vezi Si–O.", "Ko CO₂ preide v plin, se vezi C=O ne pretrgajo; premagamo le sile med molekulami."], ["Kremen je ionski kristal.", "Silicij in kisik sta nekovini; kremen je kovalentni kristal."], ["Molekula SiO₂ je težja od molekule CO₂, zato so sile med njimi močnejše.", "Kremen nima molekul SiO₂: formula pove le razmerje atomov."]], gv: ["t_\\mathrm{tal}(\\mathrm{SiO_2}) \\approx 1700\\ {}^\\circ\\mathrm{C}"], sol: ["V kremenu je vsak Si vezan na štiri O, vsak O na dva Si: ena sama mreža.", "$\\mathrm{CO_2}$ je iz molekul; med njimi delujejo le šibke sile."] },
   { ion: true },
   { q: "Zakaj kovine prevajajo električni tok že kot trdne snovi?", ok: "Med kationi v mreži se gibljejo prosti elektroni.", wrong: [["V kovini se gibljejo kationi in anioni.", "V kovini ni anionov, kationi pa ostanejo na mestih v mreži."], ["Kovine so pri sobni temperaturi delno stopljene.", "Tudi volfram, ki se tali pri 3422 °C, prevaja: prevajajo prosti elektroni."], ["Elektroni se gibljejo le po površini kovine.", "Prosti elektroni se gibljejo po vsem kristalu."]], gv: ["\\text{kristal} = \\text{kovinski}"], sol: ["V kovinskem kristalu so kationi na mestih v mreži.", "Med njimi se gibljejo prosti elektroni, ki prenašajo naboj."] },
   { q: "Zakaj ima $\\mathrm{Cs^+}$ v cezijevem kloridu osem sosedov $\\mathrm{Cl^-}$, $\\mathrm{Na^+}$ v natrijevem kloridu pa le šest?", ok: "Ion Cs⁺ je večji od Na⁺, zato se okoli njega zvrsti več anionov, ki se ga še dotikajo.", wrong: [["Cs⁺ ima večji naboj kot Na⁺.", "Oba iona imata naboj 1+."], ["V CsCl je razmerje ionov 1 : 8.", "Razmerje ionov je v obeh kloridih 1 : 1; KŠ ni razmerje ionov."], ["Ion Cl⁻ je v CsCl manjši kot v NaCl.", "Polmer Cl⁻ je v obeh kristalih 181 pm; razlika je v kationu."]], gv: ["\\text{kristala} = \\mathrm{CsCl},\\ \\mathrm{NaCl}"], sol: ["$r(\\mathrm{Cs^+}) = 167\\ \\mathrm{pm}$, $r(\\mathrm{Na^+}) = 102\\ \\mathrm{pm}$: večji kation ima prostor za več anionov.", "Razmerje polmerov je v $\\mathrm{CsCl}$ večje od $0{,}732$ (KŠ $8$), v $\\mathrm{NaCl}$ med $0{,}414$ in $0{,}732$ (KŠ $6$)."] },
@@ -3609,7 +3609,7 @@ const genKristali = {
         return [lab(p), why];
       });
       return mk(
-        `Razvrsti snovi ${krSn(shown[0])}, ${krSn(shown[1])} in ${krSn(shown[2])} od ${up ? "najnižjega do najvišjega" : "najvišjega do najnižjega"} tališča.`,
+        `Razvrsti snovi od ${up ? "najnižjega do najvišjega" : "najvišjega do najnižjega"} tališča: ${krSn(shown[0])}, ${krSn(shown[1])} in ${krSn(shown[2])}.`,
         mc(r, lab(ok), wrongs),
         "Določi vrsto kristala vsake snovi: molekulski ima nizko, ionski visoko, kovalentni zelo visoko tališče.",
         [`\\text{snovi} = ${shown.map((s) => sp(s[0])).join(",\\ ")}`], [T("vrstni red tališč")], [T("molekulski < ionski < kovalentni kristal")],
@@ -3700,7 +3700,7 @@ const genKristali = {
           ok: KR_T[t],
           wrong: Object.keys(KR_T).filter((x) => x !== t).map((x) => [KR_T[x], `${cap(KR_T[x])}: ${KR_PREP[x]}. Podatki se ne ujemajo.`]),
           hint: "Najprej poglej prevodnost: trdna prevaja – kovinski; le talina ali raztopina – ionski; ne prevaja – odloči tališče.",
-          given: [mp == null ? `\\text{tališče} = \\text{nad } ${qty(3500, "°C")}` : `t_\\mathrm{tal} = ${qty(mp, "°C")}`], find: [T("vrsta kristala")],
+          given: [mp == null ? `\\text{tališče} = \\text{nad } ${qty(3500, "°C")}` : `t_\\mathrm{tal} ${F === "SiO2" ? "\\approx" : "="} ${qty(mp, "°C")}`], find: [T("vrsta kristala")],
           formula: [T("prevaja trden: kovinski; le talina: ionski; ne prevaja: molekulski ali kovalentni")],
           sol: [KR_ZAKAJ_P[t], `Snov X je ${KR_T[t]}, na primer ${ime} ($${sp(F)}$).`],
         });
@@ -3710,9 +3710,11 @@ const genKristali = {
     }
     const k = r.pick([0, 0, 1, 2, 3, 3, 4]);
     if (k === 0) return rrTask(krRR(r.pick(KR_RR)), "ks");
-    if (k === 1) return rrTask(krRR(r.pick(KR_RR)), "mreza");
+    // NaCl, CsCl in ZnS izpustimo: njihovo ime je že v besedilu možnosti (»mreža kot pri NaCl«).
+    if (k === 1) return rrTask(krRR(r.pick(KR_RR.filter((e) => !["NaCl", "CsCl", "ZnS"].includes(e[0])))), "mreza");
     if (k === 2) {
-      const s = r.pick(KR_SNOVI.filter((x) => x[3] != null && (x[2] !== "kov" || x[0] === "SiO2")));
+      // Brez ledu: »talina« ledu je voda, ki jo dijaki poznajo kot (vodovodno) prevodno.
+      const s = r.pick(KR_SNOVI.filter((x) => x[3] != null && x[0] !== "H2O" && (x[2] !== "kov" || x[0] === "SiO2")));
       const ok = s[2] === "mol" || s[2] === "kov" ? "ne" : s[2];
       const why = `${cap(krU(s))} je ${KR_T[s[2]]}: ${KR_PREV_Z[s[2]]}.`;
       return concept(r, {
