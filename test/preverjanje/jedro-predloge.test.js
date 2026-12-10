@@ -90,9 +90,10 @@ test("veriga v odgovoru: pravo število po napačnem obrazcu ni »pravilno«", (
   // krogla-napacen-obrazec (nit pokritosti): obrazec za prostornino, število se ujema slučajno
   assert.equal(sodbaBesedila("Izračunaj površino krogle s polmerom 3 cm.", "P = 4/3 π r^3 = 36π cm^2"), null);
   assert.equal(sodbaBesedila("Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = π r^2 v = π * 9 * 4 = 36π cm^3"), null);
-  // čist račun z isto vrednostjo: sodba po zadnjem členu
-  assert.equal(izid("Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = 1/3 · π · 9 · 4 = 12π cm^3"), "enako");
-  assert.equal(izid("Kvader ima robove 3 cm, 4 cm in 12 cm. Izračunaj telesno diagonalo.", "D = sqrt(9 + 16 + 144) = sqrt(169) = 13 cm"), "enako");
+  // veriga nikoli ne da »enako« (pravega postopka iz števil ne vidimo), napačna zadnja vrednost pa je napaka
+  assert.equal(sodbaBesedila("Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = 1/3 · π · 9 · 4 = 12π cm^3"), null);
+  assert.equal(sodbaBesedila("Kvader ima robove 3 cm, 4 cm in 12 cm. Izračunaj telesno diagonalo.", "D = sqrt(9 + 16 + 144) = sqrt(169) = 13 cm"), null);
+  assert.equal(izid("Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = π · 9 · 4 = 36π cm^3"), "napaka");
   // vmesni račun z drugo vrednostjo: veriga ni dosledna
   assert.equal(sodbaBesedila("Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = π · 9 · 4 = 12π cm^3"), null);
   assert.equal(verigaOdgovora("V = 1/3 · π · 9 · 4 = 12π cm^3"), "V = 12π cm^3");
@@ -125,11 +126,35 @@ test("pregled 1: enota in oznaka pri podobnosti, napačen obrazec s števili, en
     ["Verjetnost, da pada dež, je 0,3, da pada dež in piha veter 0,2, da se zgodi oboje pa 0,1. Kolikšna je verjetnost, da pada dež ali pada dež in piha veter?", "0,4"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, `${n} | ${o}`);
-  // brez trka obrazcev ostane veriga sodljiva
-  assert.equal(izid("Izračunaj obseg kroga s polmerom 3 cm.", "o = 2·π·3 = 6π cm"), "enako");
   // »ter« in »oz.« ločita rešitve, ne verige
   assert.equal(izid("2x + y = 5; x - y = 1", "x = 2 ter y = 1"), "enako");
   assert.equal(verigaOdgovora("x = 1 oz. x = -1"), "x = 1 oz. x = -1");
   // verjetnost sme imeti oznako P(…)
-  assert.equal(izid("Verjetnost, da pada dež, je 0,3, da piha veter 0,4, da se zgodi oboje pa 0,1. Kolikšna je verjetnost, da pada dež ali piha veter?", "P(A ∪ B) = 0,3 + 0,4 - 0,1 = 0,6"), "enako");
+  assert.equal(izid("Verjetnost, da pada dež, je 0,3, da piha veter 0,4, da se zgodi oboje pa 0,1. Kolikšna je verjetnost, da pada dež ali piha veter?", "P(A ∪ B) = 0,6"), "enako");
+  assert.equal(izid("Verjetnost, da pada dež, je 0,3, da piha veter 0,4, da se zgodi oboje pa 0,1. Kolikšna je verjetnost, da pada dež ali piha veter?", "P(A ∪ B) = 0,3 + 0,4 = 7/10"), "napaka");
+});
+
+test("pregled 2: pravo število po napačnem postopku v vseh delih jedra ni »pravilno«", () => {
+  const BREZ = [
+    ["Izračunaj prostornino stožca s polmerom 3 cm in višino 4 cm.", "V = π·3·4 = 12π cm³"],
+    ["Izračunaj prostornino stožca s polmerom r = 3 cm in višino v = 4 cm.", "V = π·3·4 = 12π cm³"],
+    ["Trapez ima osnovnici 3 cm in 1 cm ter višino 2 cm. Izračunaj ploščino.", "P = (3+1)/2 + 2 = 4 cm²"],
+    ["Izračunaj ploščino kvadrata s stranico 2 cm.", "P = 2+2 = 4 cm²"],
+    ["Izračunaj vsoto geometrijske vrste z a1 = 4 in q = 1/2.", "S = 4/(1/2) = 8"],
+    ["Izračunaj smerni koeficient premice skozi A(1, 2) in B(3, 4).", "k = (3 - 1)/(4 - 2) = 1"],
+    ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(3, 0), C(0, 6).", "S = 3 + 6 = 9"],
+    ["Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "N = 5! = 120"],
+    ["C(10,3)", "C = 5! = 120"],
+    ["Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 7?", "P = 1/6 · 1 = 1/6"],
+    // dvoumni »a/b·c« ali »+ -« v vmesnem členu
+    ["Trapez ima osnovnici 10 cm in 6 cm ter višino 4 cm. Izračunaj ploščino.", "P = (10 + 6)/2·4 = 64 cm^2"],
+  ];
+  for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, `${n} | ${o}`);
+  // »da pade noben grb ne pade« ni slovenski stavek
+  assert.equal(besedilna("Kovanec vržemo trikrat. Kolikšna je verjetnost, da pade noben grb ne pade?"), null);
+  assert.equal(izid("Kovanec vržemo trikrat. Kolikšna je verjetnost, da noben grb ne pade?", "1/8"), "enako");
+  // dolg odgovor se zavrne takoj
+  const t0 = Date.now();
+  assert.equal(sodbaBesedila("Izračunaj ploščino kvadrata s stranico 2 cm.", "P = " + "1 + ".repeat(50000) + "1"), null);
+  assert.ok(Date.now() - t0 < 50);
 });

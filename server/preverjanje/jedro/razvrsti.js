@@ -83,8 +83,11 @@ function ena(n, o, veriga = false) {
   const besedilo = razumeNalogo(del, n);
   if (besedilo === null) return null;
   try {
-    // samo telesa bere tretji argument (drugi deli imajo na tem mestu svoje parametre)
-    const r = del === "telesa" ? primerjajTelo(besedilo, o, { veriga }) : primerjaj(besedilo, o);
+    const r = primerjaj(besedilo, o);
+    // veriga z isto vrednostjo kot pravi odgovor še ne pokaže pravega postopka (»V = π·3·4 = 12π« za stožec,
+    // »k = (3 - 1)/(4 - 2) = 1«, »N = 5! = 120«): pravo število po napačnem obrazcu ni »pravilno«, zato brez sodbe;
+    // napačna vrednost na koncu verige ostane napaka
+    if (veriga && r.izid === "enako") return null;
     // decimalno število v odgovoru, ki ni natanko pravo, je lahko zaokroženo: brez sodbe (velja za vse dele)
     if (r.izid !== "enako" && /\d[.,]\d/.test(o)) return null;
     return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
@@ -105,10 +108,21 @@ export function sodbaBesedila(naloga, odgovor) {
   stevecBesedila.klicev++;
   // »×«, »⋅«, »∙« so isto kot »·« (tudi za dvoumni »a/b·c«), »−« (U+2212) isto kot »-«: varovala spodaj berejo surovo besedilo
   const enotno = (s) => String(s || "").trim().replace(/[×⋅∙]/g, "·").replace(/\u2212/g, "-");
+  // dolžina surovega vhoda pred vsem drugim (dolga veriga ne sme upočasniti strežnika)
+  if (String(naloga || "").length > 600 || String(odgovor || "").length > 300) {
+    stevecBesedila.brezSodbe++;
+    return null;
+  }
   // naraven zapis naloge → kanonični zapis delov jedra; veriga »P = 4/3 π r^3 = 36π«: samo čist račun (predloge.js)
   const n = enotno(preoblikuj(enotno(naloga)));
-  const o = verigaOdgovora(enotno(odgovor));
-  const veriga = o !== null && o !== enotno(odgovor);
+  const izvirni = enotno(odgovor);
+  const o = verigaOdgovora(izvirni);
+  const veriga = o !== null && o !== izvirni;
+  // veriga: varovali »a/b·c« in »+ -« veljata za cel odgovor, ne le za zadnji člen
+  if (veriga && (drugoBranje(izvirni) !== izvirni || /[+-]\s*[+-]/.test(izvirni))) {
+    stevecBesedila.brezSodbe++;
+    return null;
+  }
   // »9!« ali »3i!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
   // »1 + - 2i« (s presledkom) je lahko ±, »x^2 - -x« je nenavaden zapis: brez sodbe v odgovoru in v nalogi
   // besedilna predloga (predloge.js) je cel stavek z enim vprašanjem: »ali« v »dež ali veter« ni drugo vprašanje

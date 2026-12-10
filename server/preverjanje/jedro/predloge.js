@@ -6,9 +6,9 @@
 //   ga del jedra že pozna (»stožca s polmerom r = 3 cm in višino v = 4 cm«); sicer naloga nespremenjena.
 // - besedilna(naloga): kombinatorika, verjetnost in podobnost v besedilu → { izraz, podrocje, potenca } (točen izraz,
 //   ki ga izračuna vrednosti.js) ali null.
-// - verigaOdgovora(odgovor): odgovor z verigo »P = 4/3 π r^3 = 36π« sodi jedro le, če je vsak člen med prvim in
-//   zadnjim čist račun z isto vrednostjo kot zadnji (dogovor z nitjo pokritosti: pravo število po napačnem obrazcu ni
-//   »pravilno«); sicer null.
+// - verigaOdgovora(odgovor): odgovor z verigo »P = 4/3 π r^3 = 36π« skrajša na zadnji člen le, če je vsak vmesni člen
+//   čist račun z isto vrednostjo in enoto kot zadnji; sicer null. razvrsti.js iz verige nikoli ne da »enako« (pravo
+//   število po napačnem postopku ni »pravilno«, dogovor z nitjo pokritosti), le »napaka«, ko je zadnja vrednost napačna.
 import { vrednost, enakaVrednost, primerjajVrednost } from "./vrednosti.js";
 
 const N = String.raw`\d+(?:[.,]\d+)?`;
@@ -81,11 +81,11 @@ const BESEDILNE = [
     return { izraz: `C(${n}, ${k})/2^${n}`, podrocje: "verjetnost" };
   }],
   // kovanec n-krat: vsaj en grb / noben grb
-  [new RegExp(`^Kovanec vržemo ${KRAT}\\. Kolikšna je verjetnost, da (?:pade )?(vsaj en|noben) (?:grb|cifra)(?: ne pade)?\\?$`, "u"), (m) => {
+  [new RegExp(`^Kovanec vržemo ${KRAT}\\. Kolikšna je verjetnost, da (?:pade (vsaj en|noben) (?:grb|cifra)|(noben) (?:grb|cifra) ne pade)\\?$`, "u"), (m) => {
     const n = kratKoliko(m[1], m[2]);
     if (!(n >= 1 && n <= 20)) return null;
-    // »da noben grb ne pade« in »da pade noben grb«: oboje pomeni 0 grbov
-    return { izraz: m[3] === "vsaj en" ? `1 - 1/2^${n}` : `1/2^${n}`, podrocje: "verjetnost" };
+    // »da pade noben grb« in »da noben grb ne pade«: oboje pomeni 0 grbov
+    return { izraz: (m[3] || m[4]) === "vsaj en" ? `1 - 1/2^${n}` : `1/2^${n}`, podrocje: "verjetnost" };
   }],
   // unija dveh dogodkov z dano verjetnostjo preseka
   [new RegExp(`^Verjetnost, da (\\p{Ll}[\\p{Ll} ]{2,40}), je (${N}), da (\\p{Ll}[\\p{Ll} ]{2,40}),? (?:pa )?(${N}), da se zgodi(?:ta)? (?:oboje|oba) pa (${N})\\. Kolikšna je verjetnost, da \\1 ali \\3\\?$`, "u"), (m) => {
