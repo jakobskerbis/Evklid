@@ -124,9 +124,98 @@ test("REV-SRV-008: -wal ali -shm brez baze: zagon se ustavi, datoteka ostane ned
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-trajnost-"));
   const file = path.join(dir, "evklid.db");
   assert.equal(applyPendingRestore(file, { log: tih }), null, "nova namestitev: nič ni, zagon gre naprej");
-  fs.writeFileSync(`${file}-wal`, "potrjeni zapisi");
+  const vsebina = "potrjeni zapisi ".repeat(10); // več kot glava WAL (32 B)
+  fs.writeFileSync(`${file}-wal`, vsebina);
   assert.throws(() => applyPendingRestore(file, { log: tih }), /ostala brez baze/);
-  assert.equal(fs.readFileSync(`${file}-wal`, "utf8"), "potrjeni zapisi");
+  assert.equal(fs.readFileSync(`${file}-wal`, "utf8"), vsebina);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("REV-SRV-008: -wal s podatki brez baze in potekla ali pokvarjena obnovi.db: zagon se ustavi, -wal ostane", () => {
+  for (const vrsta of ["potekla", "pokvarjena"]) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-trajnost-"));
+    const file = path.join(dir, "evklid.db");
+    const vsebina = "x".repeat(4096);
+    fs.writeFileSync(`${file}-wal`, vsebina);
+    if (vrsta === "pokvarjena") fs.writeFileSync(restoreFile(file), "to ni baza");
+    else {
+      novaBaza(restoreFile(file), "nova");
+      for (const ext of ["-wal", "-shm"]) fs.rmSync(restoreFile(file) + ext, { force: true });
+      const star = new Date(Date.now() - 3 * 3600e3);
+      fs.utimesSync(restoreFile(file), star, star);
+    }
+    assert.throws(() => applyPendingRestore(file, { log: tih }), /ostala brez baze/, vrsta);
+    assert.equal(fs.readFileSync(`${file}-wal`, "utf8"), vsebina, vrsta);
+    assert.equal(fs.existsSync(file), false);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("REV-SRV-008: samo -shm ali prazna -wal (glava, brez podatkov) brez baze: umaknjeni na stran, zagon gre naprej", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-trajnost-"));
+  const file = path.join(dir, "evklid.db");
+  fs.writeFileSync(`${file}-shm`, "s".repeat(100));
+  fs.writeFileSync(`${file}-wal`, "w".repeat(32));
+  assert.equal(applyPendingRestore(file, { log: tih }), null);
+  assert.equal(fs.existsSync(`${file}-shm`) || fs.existsSync(`${file}-wal`), false);
+  assert.equal(fs.readdirSync(dir).filter((n) => n.includes(".ostanek-")).length, 2, "umaknjeni, ne pobrisani");
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("REV-SRV-008: čisto zaprta stara baza (brez -wal), dolgo nepisana: po obnovi je prvo čiščenje ne pobriše", () => {
+  const s = pripravi();
+  const d = new DatabaseSync(s.file);
+  d.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  d.close(); // zapre čisto: -wal in -shm pobrisana, zapis v datoteki
+  for (const ext of ["-wal", "-shm"]) fs.rmSync(s.file + ext, { force: true });
+  const star = new Date(Date.now() - 60 * DAN);
+  fs.utimesSync(s.file, star, star);
+  assert.equal(applyPendingRestore(s.file, { log: tih }).restored, true);
+  const [saved] = savedBeforeRestore(s.file);
+  assert.equal(pocistiStare(s.file), 0, "rok teče od obnove");
+  assert.ok(fs.existsSync(saved));
+  assert.deepEqual(vrstice(saved), ["stara", "stara-wal"]);
+  s.pocisti();
+});
+
+test("REV-SRV-008: osvežitev časa shranjene baze brez dovoljenja (EPERM) ne ustavi obnove", () => {
+  const s = pripravi();
+  const nazaj = zamenjaj("utimesSync", () => () => {
+    throw napaka("EPERM");
+  });
+  try {
+    assert.equal(applyPendingRestore(s.file, { log: tih }).restored, true);
+  } finally {
+    nazaj();
+  }
+  koncnoStanje(s.file);
+  s.pocisti();
+});
+
+test("REV-SRV-005: seznam izbrisov se zapiše trajno (fsync datoteke in mape), poln disk ne pusti delnega .tmp", async () => {
+  const { dodajIzbrise, beriIzbrise } = await import("../../server/varnost/kopije.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-trajnost-"));
+  const file = path.join(dir, "evklid.db");
+  const fsync = [];
+  let nazaj = zamenjaj("fsyncSync", (prej) => (fd) => (fsync.push(fs.fstatSync(fd).isDirectory() ? "mapa" : "datoteka"), prej(fd)));
+  try {
+    dodajIzbrise(file, [{ at: new Date().toISOString(), r: [1, "abc"] }]);
+  } finally {
+    nazaj();
+  }
+  assert.deepEqual(fsync, ["datoteka", "mapa"]);
+  const prej = fs.readdirSync(dir).filter((n) => !n.endsWith(".tmp"));
+  nazaj = zamenjaj("writeSync", () => () => {
+    throw napaka("ENOSPC");
+  });
+  try {
+    assert.throws(() => dodajIzbrise(file, [{ at: new Date(Date.now() + 1000).toISOString(), r: [2, "def"] }]), /ENOSPC/);
+  } finally {
+    nazaj();
+  }
+  assert.deepEqual(fs.readdirSync(dir).filter((n) => n.endsWith(".tmp")), []);
+  assert.equal(beriIzbrise(file).length, 1, "prejšnji seznam cel");
+  assert.ok(prej.length >= 1);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

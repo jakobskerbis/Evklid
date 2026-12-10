@@ -67,10 +67,13 @@ v `…-sirota-wal-*`.
 Strežnik se namerno **ne zažene** (Logs: »strežnik se ne zažene, da ne ustvari prazne baze«), če baze ni, ob njej pa
 je `<baza>.pred-obnovo-*` brez dnevnika (obnova starejše različice, prekinjena med koraki), če je dnevnik
 pokvarjen, če se je obnova po dnevniku končala brez baze (Logs: »je končala brez baze«; dnevnik ostane) ali če je
-ostala `<baza>-wal` ali `-shm` brez baze (Logs: »ostala brez baze«). Prej bi v teh primerih tiho nastala prazna baza.
-Dokler baze ni ali dnevnik obstaja, dnevno in urno čiščenje shranjenih baz ne pobriše (ne glede na starost), in če
-zapis dnevnika ali mape na disk ne uspe (poln disk, napaka diska), se obnova ustavi pred premikom baze in jo naslednji
-zagon dokonča. Takrat v Render → Shell (na Renderju `/var/data`):
+ostala `<baza>-wal` s podatki brez baze (Logs: »-wal s potrjenimi zapisi je ostala brez baze«; prazna `-wal` ali sama
+`-shm` se brez ustavitve umakneta v `…ostanek-*`). Prej bi v teh primerih tiho nastala prazna baza.
+Dokler baze ni ali dnevnik obstaja, dnevno in urno čiščenje shranjenih baz `*.pred-obnovo-*` ne pobriše (ne glede na
+starost). Ročne kopije v `kopije/` se po roku (22 dni) brišejo vedno, tudi brez baze (obljuba hrambe 30 dni).
+Če zapis dnevnika ali mape na disk ne uspe (poln disk, napaka diska), se obnova ustavi: ob prvem zapisu pred premikom
+baze, pozneje po že opravljenem koraku (vse ostane obnovljivo). Naslednji zagon jo dokonča, ko je prostor spet na
+voljo; dokler je disk poln ali pokvarjen, se storitev ne zažene. Takrat v Render → Shell (na Renderju `/var/data`):
 
 ```
 cd /var/data && ls -la evklid.db* && cat evklid.db.obnova.json
@@ -78,9 +81,12 @@ cd /var/data && ls -la evklid.db* && cat evklid.db.obnova.json
 
 - **`evklid.db` obstaja** (pokvarjen dnevnik pred prvim premikom): baza je cela; samo pobriši dnevnik
   (`rm evklid.db.obnova.json`). Ničesar ne premikaj čez `evklid.db`.
-- **Samo `evklid.db-wal` ali `-shm`, brez baze in brez `pred-obnovo`:** ne briši jih; poišči bazo na disku
-  (`ls -la`) ali obnovi zadnjo kopijo (spodaj), ostanka pa premakni na stran (`mv evklid.db-wal evklid.db-wal.ostanek`).
-- **`evklid.db` ne obstaja:** vrni shranjeno bazo, ki jo navaja dnevnik (polje `saved`), sicer najnovejšo
+- **Samo `evklid.db-wal`, brez baze in brez `pred-obnovo`:** ne briši je. Najprej poišči bazo na disku (`ls -la`).
+  Če je ni, po vrsti: (1) `-wal` in `-shm` premakni na stran (`mv evklid.db-wal evklid.db-wal.ostanek`,
+  `mv evklid.db-shm evklid.db-shm.ostanek`), sicer bi SQLite tujo WAL uporabil na kopiji; (2) zadnjo kopijo prepiši na mesto
+  baze (`cp kopije/<kopija>.db evklid.db`; `scripts/obnovi-kopijo.js` brez baze ne dela).
+- **`evklid.db` ne obstaja:** najprej morebitni `evklid.db-wal` in `-shm` premakni na stran (kot zgoraj; `mv -n` spodaj
+  tuje `-wal` ne prepiše in bi ostala ob vrnjeni bazi), nato vrni shranjeno bazo, ki jo navaja dnevnik (polje `saved`), sicer najnovejšo
   `evklid.db.pred-obnovo-<čas>` iz izpisa `ls`. `mv -n` nikoli ne prepiše obstoječe datoteke:
 
 ```
