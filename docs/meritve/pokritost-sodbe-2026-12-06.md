@@ -498,6 +498,21 @@ je boljše). Pregledi 7–28 brez nove lažne potrditve. Razvojni nabori: matura
 generirano 2.320/2.400, slepi 50/300 (prej 51; večje je boljše; »Katere so?« je zdaj varna odpoved); povsod 0 lažnih
 potrditev in 0 lažnih zavrnitev.
 
+### Trideseti neodvisni pregled (Opus): 2.749 primerov, z oznako realnosti
+
+Dolgi odgovori inštruktorja (markdown, emoji, TeX, povzetki, namigi) so bili vedno brez sodbe. Brez napake so bili tudi
+tipkanje učencev, zaporedja, kombinatorika, statistika in analitična geometrija. 198 resničnih lažnih potrditev je imelo
+tri vzroke: (1) pogoj z besedami v inštruktorjevem sporočilu pred nalogo (»Vse rezultate zaokroži na dve decimalki.«,
+»x je število učencev«); (2) izgubljen eksponent (»(x + 1)2«, »x 2 − 3 x«, »(x − 3)2 = 16«), ki ga je SymPy bral kot
+produkt; (3) vektor brez presledkov (»(1,2)·(3,4)« kot decimalni števili). Popravek: pred nalogo je dovoljen le
+inštruktorjev pozdrav iz zaprtega seznama; »)« ali posamezna črka pred številom (s presledkom ali brez, v nalogi) in
+»(a,b)« brez presledka nimajo sodbe; vrstica, ki se konča z operatorjem, in »ost.« nimata sodbe. Po popravku na
+njegovih primerih: 1 potrditev od 1.710 napačnih (»Izračunaj 32 + 42« z izgubljenima eksponentoma med samimi števili,
+umetno sestavljen primer, ki ga ni mogoče prepoznati; pričakovano 0; manjše je boljše), 2 lažni zavrnitvi od 1.039
+pravilnih (pričakovano 0), 330 pravilnih potrjenih (večje je boljše). Pregledi 7–29 brez nove lažne potrditve.
+Razvojni nabori brez spremembe: matura 36/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 50/300;
+povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

@@ -16,7 +16,7 @@ import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
-import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto, tutorPredNalogo } from "./naloga.js";
+import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
 import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
@@ -616,7 +616,7 @@ const DOVOLJENI_ZNAK = /[\p{L}\p{N}\s+\-−–—*/·×:^=<>≤≥≠≈()[\]{}|
 // (sedemnajsti pregled)
 function dvoumenOdgovor(t) {
   // izgovorjene operacije (»minus 1«, »dva krat tri«): beseda se ob branju izgubi (štiriindvajseti pregled)
-  return dvoumenZapis(t) || /(?<!\p{L})(?:minus|plus|krat|deljeno|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
+  return dvoumenZapis(t) || /(?<!\p{L})(?:minus|plus|krat|deljeno|ost|ostan(?:ek|ka|kom)|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
 }
 function neznanZnak(t) {
   const z = String(t || "");
@@ -1455,7 +1455,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], zg
     // »Izračunaj 2 · 3! Dobil sem 6« (fakulteta ali ločilo?) in »3/4 : 3/8 = 2« (deljenje ali ločilo pred odgovorom?):
     // razdelitev na nalogo in odgovor ni zanesljiva (dvaindvajseti pregled)
     const predOdg = text.includes(r.odgovor) ? text.slice(0, text.lastIndexOf(r.odgovor)) : "";
-    if (/\d\s*!\s*(?:\n|\s+\p{Lu})/u.test(text) || /[\d)]\s*:\s*$/.test(predOdg) || /^[^\n]*\n\s*[-+·*×:]\s*[^=<>≤≥\n]*(?:\n|$)/.test(text) || /\([^()]*\?\s*\)/.test(text)) return null;
+    if (/\d\s*!\s*(?:\n|\s+\p{Lu})/u.test(text) || /[\d)]\s*:\s*$/.test(predOdg) || /^[^\n]*\n\s*[-+·*×:]\s*[^=<>≤≥\n]*(?:\n|$)|(?:[-+−·*×/]|[\d)]\s*:)[ \t]*\n/.test(text) || /\([^()]*\?\s*\)/.test(text)) return null;
     if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || dvoumenOdgovor(odg) || ARG_DVOUMEN.test(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
@@ -1504,7 +1504,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], zg
       if (looksLikeTask(earlier[i])) return null;
     }
   }
-  if (!n?.vrsta || earlier.slice(0, -1).some((m) => !predNalogoCisto(m, looksLikeTask)) || tutorPredNalogo(zgodovina, textOf).some((t) => /[\d$=√^]/.test(t))) return null;
+  if (!n?.vrsta || earlier.slice(0, -1).some((m) => !predNalogoCisto(m, looksLikeTask)) || tutorPredNalogo(zgodovina, textOf).some((t) => !tutorPozdrav(t))) return null;
   const v = await sodbaCas(text, { n, prevTutor: prevTutorText, pre: firstPre, cas });
   return { verdict: v && v.sodba !== null ? oznaciVprasanje(v, text) : null, meritev: v, prvo: false, taskMsg: naloga, pre: firstPre };
 }

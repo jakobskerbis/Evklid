@@ -854,3 +854,17 @@ test("devetindvajseti pregled: pretvorba z napačnim vmesnim korakom, izbira re�
   assert.equal(vrsta(await kasneje("Pretvori 72 km/h v m/s.", "72 : 3,6 = 20 m/s")), "pravilno");
   assert.notEqual(vrsta(await kasneje("Izračunaj (2/3 + 1/4) · 12.", "11/12", "Kaj dobiš, ko sešteješ ulomka?")), "napacno");
 });
+
+test("trideseti pregled: pogoj z besedami v starejšem sporočilu inštruktorja, izgubljen eksponent, vektor (1,2)", { skip }, async () => {
+  const zg = (pred, naloga) => [...pred.map((c) => ({ role: "assistant", content: c })), { role: "user", content: naloga }, { role: "assistant", content: "Kaj dobiš?" }];
+  const zZgodovino = (pred, naloga, text) => sodbaKlepeta({ text, isFirst: false, claimAsked: true, earlier: [naloga], zgodovina: [...zg(pred, naloga), { role: "user", content: text }], textOf: (m) => m.content, taskMsg: naloga, firstPre: presolve(naloga, { first: true, narrow: false }), prevTutorText: "Kaj dobiš?", stepVerdict, presolve, looksLikeTask });
+  const nePravilno = [
+    zZgodovino(["Vse rezultate zaokroži na dve decimalki. Pošlji prvo nalogo."], "Izračunaj ∫ od 0 do 2 x^2 dx", "8/3"),
+    zZgodovino(["Pazi, x je število učencev, zato je naravno število."], "Reši neenačbo 2x - 3 > -9", "x > -3"),
+    kasneje("Razširi (x + 1)2", "2x + 2"), prvo("Reši enačbo x 2 − 3 x = 0. Dobil sem x = 0"), kasneje("Reši enačbo (x - 3)2 = 16", "x = 11"), kasneje("Izračunaj (1,2)·(3,4)", "4,08"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [kasneje("Razširi (x + 1)2", "x^2 + 2x + 1"), prvo("Reši enačbo x2 − 5x + 6 = 0. Dobil sem x = 2 in x = 3"), prvo("Izračunaj 3/4 −\n1/6 = 7/12"), kasneje("Izračunaj 7 : 4.", "1 ost. 3")];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await zZgodovino(["Živjo! Kako ti lahko pomagam?"], "Reši enačbo 3x - 7 = 11.", "x = 6")), "pravilno");
+});
