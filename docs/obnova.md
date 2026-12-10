@@ -66,8 +66,20 @@ v `…-sirota-wal-*`.
 
 Strežnik se namerno **ne zažene** (Logs: »strežnik se ne zažene, da ne ustvari prazne baze«), če baze ni, ob njej pa
 je `<baza>.pred-obnovo-*` brez dnevnika (obnova starejše različice, prekinjena med koraki), ali če je dnevnik
-pokvarjen. Takrat v Shell preimenuj najnovejšo `<baza>.pred-obnovo-<čas>` (in njeni `-wal`, `-shm`) nazaj v `<baza>`
-ali pripravi obnovo po koraku 3 in znova zaženi.
+pokvarjen. Prej bi v tem primeru tiho nastala prazna baza. Takrat v Render → Shell (na Renderju `/var/data`; `<čas>` je
+najnovejši v izpisu `ls`):
+
+```
+cd /var/data && ls -la evklid.db*
+mv evklid.db.pred-obnovo-<čas> evklid.db
+mv evklid.db.pred-obnovo-<čas>-wal evklid.db-wal   # samo, če obstaja
+mv evklid.db.pred-obnovo-<čas>-shm evklid.db-shm   # samo, če obstaja
+```
+
+Pri pokvarjenem dnevniku `evklid.db.obnova.json` najprej preberi (`cat`) in ga po zgornjih premikih pobriši. Nato
+Restart service. `scripts/obnovi-kopijo.js` brez baze ne dela; obnovo iz kopije pripravi šele, ko je baza spet na mestu.
+Če Shell ni dosegljiv, ker se storitev ne zažene, ga odpre začasni Start Command, ki ne zažene strežnika
+(npr. `sleep 3600`; po popravku nastavitev vrni).
 
 Izgubi se vse, kar se je zgodilo po izbrani kopiji. Računi in profili, izbrisani po kopiji, se ob zagonu izbrišejo
 znova (seznam izbrisov, `docs/izbris-izvoz.md`; Logs: »po obnovi znova izbrisano«); nič ni treba narediti ročno.

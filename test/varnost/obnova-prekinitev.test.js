@@ -9,7 +9,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
-import { applyPendingRestore, restoreFile, savedBeforeRestore, dnevnikObnove } from "../../server/varnost/kopije.js";
+import { applyPendingRestore, restoreFile, savedBeforeRestore, dnevnikObnove, pocistiStare } from "../../server/varnost/kopije.js";
 
 const KOPIJE = pathToFileURL(path.resolve("server/varnost/kopije.js")).href;
 const quiet = { info() {}, error() {}, warn() {} };
@@ -177,11 +177,46 @@ test("pokvarjen dnevnik obnove ustavi zagon in ne premakne ničesar", () => {
 
 test("stara različica, prekinjena po premiku -wal: -wal se vrne k bazi, potrjeni zapis ostane (tudi po roku)", () => {
   const s = pripravi();
-  const saved = `${s.file}.pred-obnovo-2026-12-10T00-00-00-000Z`;
+  // Ime ima čas začetka obnove (stara različica: new Date() ob zagonu), torej po pripravi obnovi.db.
+  const saved = `${s.file}.pred-obnovo-${new Date(fs.statSync(restoreFile(s.file)).mtimeMs + 1000).toISOString().replace(/[:.]/g, "-")}`;
   for (const ext of ["-wal", "-shm"]) fs.renameSync(s.file + ext, saved + ext);
   const r = applyPendingRestore(s.file, { log: quiet, now: new Date(Date.now() + URA2) });
   assert.equal(r.reason, "potekla");
   assert.deepEqual(vrstice(s.file), ["stara-v-datoteki", "stara-v-wal"]);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test("tuja -wal shranjene baze (baza po roku pobrisana, obnove ni) se ne premakne k živi bazi", () => {
+  const s = pripravi();
+  fs.rmSync(restoreFile(s.file));
+  const saved = `${s.file}.pred-obnovo-2026-11-20T10-00-00-000Z`;
+  for (const ext of ["-wal", "-shm"]) fs.renameSync(s.file + ext, saved + ext);
+  assert.equal(applyPendingRestore(s.file, { log: quiet }), null);
+  assert.ok(fs.existsSync(`${saved}-wal`) && !fs.existsSync(`${s.file}-wal`), "-wal ostane, kjer je");
+  assert.deepEqual(vrstice(s.file), ["stara-v-datoteki"]);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+test("pocistiStare pobriše -wal in -shm shranjene baze skupaj z bazo, ne prej in ne pozneje", () => {
+  const s = pripravi();
+  const saved = `${s.file}.pred-obnovo-2026-11-20T10-00-00-000Z`;
+  fs.copyFileSync(s.file, saved);
+  for (const ext of ["-wal", "-shm"]) fs.copyFileSync(s.file + ext, saved + ext);
+  const now = Date.now();
+  const star = (f, dni) => fs.utimesSync(f, new Date(now - dni * 864e5), new Date(now - dni * 864e5));
+  star(saved, 13);
+  star(`${saved}-wal`, 20);
+  star(`${saved}-shm`, 20);
+  pocistiStare(s.file, new Date(now));
+  assert.ok(fs.existsSync(`${saved}-wal`) && fs.existsSync(`${saved}-shm`), "-wal ostane, dokler je baza");
+  star(saved, 15);
+  star(`${saved}-wal`, 13);
+  pocistiStare(s.file, new Date(now));
+  assert.deepEqual(
+    fs.readdirSync(s.dir).filter((n) => n.includes("pred-obnovo")),
+    [],
+    "-wal ne ostane brez baze",
+  );
   fs.rmSync(s.dir, { recursive: true, force: true });
 });
 
@@ -195,5 +230,34 @@ test("stara različica, prekinjena po premiku baze, obnovi.db potekla: zagon se 
   // Še veljavna obnovi.db pa jo dokonča.
   assert.equal(applyPendingRestore(s.file, { log: quiet }).restored, true);
   assert.deepEqual(vrstice(s.file), ["nova"]);
+  fs.rmSync(s.dir, { recursive: true, force: true });
+});
+
+// Druga prekinitev med vračanjem prejšnje baze (obnovi.db je izginila): -wal ne sme ostati ločena od baze.
+for (const k of ["faza-vracam", "vrnjeno-", "vrnjeno-wal", "vrnjeno-shm"])
+  test(`vračanje prejšnje baze, prekinjeno po koraku »${k}«, se dokonča z -wal`, () => {
+    const s = pripravi();
+    const prekini = (ob) => (ime) => {
+      if (ime === ob) throw Object.assign(new Error("prekinitev"), { prekinitev: true });
+    };
+    assert.throws(() => applyPendingRestore(s.file, { log: quiet, _korak: prekini("faza-postavljam") }));
+    fs.rmSync(restoreFile(s.file));
+    assert.throws(() => applyPendingRestore(s.file, { log: quiet, _korak: prekini(k) }));
+    const r = applyPendingRestore(s.file, { log: quiet, now: new Date(Date.now() + URA2) });
+    assert.deepEqual([r.restored, r.reason], [false, "kopija izginila"]);
+    assert.deepEqual(vrstice(s.file), ["stara-v-datoteki", "stara-v-wal"]);
+    assert.equal(fs.existsSync(dnevnikObnove(s.file)), false);
+    assert.equal(applyPendingRestore(s.file, { log: quiet }), null, "naslednji zagon ne popravlja ničesar");
+    assert.deepEqual(vrstice(s.file), ["stara-v-datoteki", "stara-v-wal"]);
+    fs.rmSync(s.dir, { recursive: true, force: true });
+  });
+
+test("pokvarjena obnovi.db brez baze (prekinitev stare različice): zagon se ustavi, obnovi.db ostane", () => {
+  const s = pripravi();
+  const saved = `${s.file}.pred-obnovo-2026-12-10T00-00-00-000Z`;
+  for (const ext of ["-wal", "-shm", ""]) fs.renameSync(s.file + ext, saved + ext);
+  fs.writeFileSync(restoreFile(s.file), "ni baza");
+  assert.throws(() => applyPendingRestore(s.file, { log: quiet }), /ne ustvari prazne baze/);
+  assert.equal(fs.existsSync(s.file), false);
   fs.rmSync(s.dir, { recursive: true, force: true });
 });
