@@ -24,11 +24,14 @@ export const SCRYPT_CAKANJE_MS = 60_000;
 let running = Promise.resolve();
 let waiting = 0;
 let enotVVrsti = 0; // vsota cene (N·r·p) izračunov v vrsti
-let msNaEnoto = 0; // drseče povprečje trajanja na enoto cene (0 = še ni meritve)
+// Drseče povprečje trajanja na enoto cene. Začetna ocena je previdna (1,5 s za N = 2^17, r = 8, ~pol jedra Renderja), da
+// prvi naval po zagonu ne sprejme 64 zahtevkov, ki bi jih večina dobila 503 šele po roku; prva meritev jo popravi.
+const ZACETNA_MS_NA_ENOTO = 1500 / 2 ** 20;
+let msNaEnoto = ZACETNA_MS_NA_ENOTO;
 const cena = ({ N, r, p = 1 }) => N * r * p;
 const zaseden = () => Object.assign(new Error("Evklid je trenutno preobremenjen. Poskusi čez nekaj sekund."), { code: "SCRYPT_BUSY", status: 503 });
 function scrypt(password, salt, len, opts, { ura = () => performance.now(), cakanjeMs = SCRYPT_CAKANJE_MS, samoProsto = false } = {}) {
-  if (waiting >= SCRYPT_QUEUE_MAX || (samoProsto && waiting > 0) || (msNaEnoto && enotVVrsti * msNaEnoto > cakanjeMs)) return Promise.reject(zaseden());
+  if (waiting >= SCRYPT_QUEUE_MAX || (samoProsto && waiting > 0) || enotVVrsti * msNaEnoto > cakanjeMs) return Promise.reject(zaseden());
   const enot = cena(opts);
   waiting++;
   enotVVrsti += enot;
@@ -50,7 +53,7 @@ function scrypt(password, salt, len, opts, { ura = () => performance.now(), caka
           crypto.scrypt(String(password), salt, len, { ...opts, maxmem: maxmem(opts) }, (err, key) => {
             konec();
             const m = (ura() - t0) / enot;
-            msNaEnoto = msNaEnoto ? msNaEnoto * 0.8 + m * 0.2 : m;
+            msNaEnoto = msNaEnoto * 0.8 + m * 0.2;
             if (err) reject(err);
             else resolve(key);
           });
@@ -65,7 +68,7 @@ function scrypt(password, salt, len, opts, { ura = () => performance.now(), caka
 }
 
 // Za teste: ponastavi meritev trajanja (vsak test začne brez ocene) in vrsta z drugim rokom.
-export const _ponastaviVrsto = () => (msNaEnoto = 0);
+export const _ponastaviVrsto = (ms = ZACETNA_MS_NA_ENOTO) => (msNaEnoto = ms);
 export const _vrsta = (cakanjeMs) => (password, salt, len, opts) => scrypt(password, salt, len, opts, { cakanjeMs });
 
 export async function hashPassword(password, cost = COST(), { samoProsto = false } = {}) {
@@ -188,6 +191,21 @@ export class Throttle {
     this.now = now;
     this.hits = new Map();
     this.pometeno = 0;
+    this.vTeku = new Map(); // poskusi, ki še čakajo na izid (zacni), po ključu
+  }
+  // Poskus v teku (I-04): šteje k meji, dokler se ne konča (vrnjena funkcija, kliči v finally). Brez tega bi vsi hkratni
+  // poskusi prešli blocked(), preden prvi zabeleži fail() (vrsta za scrypt sprejme do 64 hkrati).
+  zacni(key) {
+    key = Throttle.kljuc(key);
+    this.vTeku.set(key, (this.vTeku.get(key) || 0) + 1);
+    let konec = false;
+    return () => {
+      if (konec) return;
+      konec = true;
+      const n = (this.vTeku.get(key) || 1) - 1;
+      if (n > 0) this.vTeku.set(key, n);
+      else this.vTeku.delete(key);
+    };
   }
   // Ključ je pogosto napadalčev niz (e-naslov iz telesa zahtevka, do 100 kB): dolg ključ hranimo kot SHA-256, da meja
   // zapisov omeji tudi bajte (~150 B na zapis, 20.000 zapisov ≈ 3 MB).
@@ -218,13 +236,14 @@ export class Throttle {
   }
   blocked(key) {
     key = Throttle.kljuc(key);
+    const v = this.vTeku.get(key) || 0;
     const h = this.hits.get(key);
-    if (!h) return false;
+    if (!h) return v >= this.max;
     if (this.#potekel(h, this.now())) {
       this.hits.delete(key);
-      return false;
+      return v >= this.max;
     }
-    return h.count >= this.max;
+    return h.count + v >= this.max;
   }
   fail(key) {
     key = Throttle.kljuc(key);

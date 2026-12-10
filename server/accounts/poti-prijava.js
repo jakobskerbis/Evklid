@@ -588,10 +588,18 @@ export function namestiPrijavo(app, ctx) {
     if (throttle.blocked(key) || emailThrottle.blocked(email) || ipThrottle.blocked(req.ip)) return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut." });
     const p = parentByEmail(email);
     const password = String(req.body?.password || "");
-    // Brez računa enako dolgo računamo, da čas odgovora ne izda, ali e-naslov obstaja.
-    const ok = p ? await verifyPassword(password, p.password_hash) : await fakeVerify();
-    // Močnejši zapis gesla, samo ko vrsta za scrypt ni zasedena (I-04); sicer prijava vseeno uspe, zamenjamo naslednjič.
-    const rehashed = ok && needsRehash(p.password_hash) ? await rehashPassword(password) : null;
+    // Poskusi v teku štejejo k mejam (I-04): hkratni poskusi z istim e-naslovom ne obidejo meje ugibanja.
+    const koncaj = [throttle.zacni(key), emailThrottle.zacni(email), ipThrottle.zacni(req.ip)];
+    let ok;
+    let rehashed;
+    try {
+      // Brez računa enako dolgo računamo, da čas odgovora ne izda, ali e-naslov obstaja.
+      ok = p ? await verifyPassword(password, p.password_hash) : await fakeVerify();
+      // Močnejši zapis gesla, samo ko vrsta za scrypt ni zasedena (I-04); sicer prijava vseeno uspe, zamenjamo naslednjič.
+      rehashed = ok && needsRehash(p.password_hash) ? await rehashPassword(password) : null;
+    } finally {
+      for (const k of koncaj) k();
+    }
     // Med čakanjem na scrypt se je geslo lahko zamenjalo (ponastavitev odjavi vse seje) ali je bil račun izbrisan:
     // takrat staro geslo ne sme odpreti nove seje.
     const same = ok && db.prepare("SELECT password_hash FROM parents WHERE id = ?").get(p.id)?.password_hash === p.password_hash;

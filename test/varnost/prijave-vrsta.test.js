@@ -50,7 +50,7 @@ test("I-04: vrsta ostane omejena: nad SCRYPT_QUEUE_MAX hkrati takoj SCRYPT_BUSY,
 });
 
 test("I-04: izračun, ki bi se začel po roku čakanja, se ne začne (SCRYPT_BUSY); ocena čakanja zavrne takoj", async () => {
-  _ponastaviVrsto();
+  _ponastaviVrsto(1e-9); // ocena skoraj nič: vrsta sprejme vse, rok pa ustavi tiste, ki pridejo na vrsto prepozno
   const opts = { N: 2 ** 14, r: 8, p: 1 };
   const rok = 40;
   const s = _vrsta(rok);
@@ -116,4 +116,54 @@ test("I-04: ob navalu prijave s starim zapisom gesla ne čakajo še na neobvezno
     assert.ok(nov(brez), "brez navala se star zapis zamenja");
   });
   assert.equal(typeof (await rehashPassword("x")), "string", "prazna vrsta: zamenjava teče");
+});
+
+test("I-04: hkratni napačni poskusi za isti e-naslov ne obidejo meje ugibanja (poskusi v teku štejejo)", async () => {
+  _ponastaviVrsto();
+  await streznik(async ({ store, base }) => {
+    const h = await hashPassword("Pravo-geslo-1");
+    store.db.prepare("INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, email_verified_at) VALUES ('zrtev@primer.si', ?, 'v', 't', 'Z1', '2026-01-01')").run(h);
+    const statusi = await Promise.all(
+      Array.from({ length: 40 }, (_, i) =>
+        fetch(`${base}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "zrtev@primer.si", password: `napacno-${i}` }) }).then(async (r) => (await r.text(), r.status)),
+      ),
+    );
+    const preverjenih = statusi.filter((s) => s === 401).length;
+    assert.ok(preverjenih <= 10, `preverjenih gesel ${preverjenih} (meja 10 na e-naslov in IP v 15 min)`);
+    assert.equal(statusi.filter((s) => s === 429).length, 40 - preverjenih, statusi.join(","));
+    // Po navalu: meja velja (vsi neuspehi zabeleženi), tudi pravo geslo zdaj dobi 429.
+    const r = await fetch(`${base}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "zrtev@primer.si", password: "Pravo-geslo-1" }) });
+    assert.equal(r.status, 429);
+  });
+});
+
+test("I-04: poskus v teku: Throttle.zacni šteje k meji do konca, konec je idempotenten", async () => {
+  const { Throttle } = await import("../../server/accounts/auth.js");
+  const t = new Throttle(2, 60_000);
+  const a = t.zacni("k");
+  assert.equal(t.blocked("k"), false);
+  const b = t.zacni("k");
+  assert.equal(t.blocked("k"), true, "dva v teku pri meji 2");
+  a();
+  a();
+  assert.equal(t.blocked("k"), false, "dvojni konec ne odšteje dvakrat");
+  t.fail("k");
+  assert.equal(t.blocked("k"), true, "en neuspeh + en v teku");
+  b();
+  assert.equal(t.blocked("k"), false);
+  assert.equal(t.vTeku.size, 0, "brez puščanja ključev");
+});
+
+test("I-04: začetna ocena po zagonu je previdna: prvi naval nad rokom dobi 503 takoj, ne šele po roku", async () => {
+  _ponastaviVrsto(); // začetna ocena: 1,5 s za N = 2^17, r = 8 → ~0,19 s za N = 2^14
+  const s = _vrsta(1000);
+  const opts = { N: 2 ** 14, r: 8, p: 1 };
+  const t = performance.now();
+  const obljube = Array.from({ length: 20 }, () => s("x", "sol", 64, opts));
+  const izidi = await Promise.allSettled(obljube);
+  const ok = izidi.filter((r) => r.status === "fulfilled").length;
+  const busy = izidi.filter((r) => r.status === "rejected" && r.reason.code === "SCRYPT_BUSY").length;
+  assert.equal(ok + busy, 20);
+  assert.ok(ok >= 3 && ok <= 8, `sprejetih ${ok} (ocena ~5 v 1 s)`);
+  assert.ok(performance.now() - t < 1000 + 2000, "zavrnjeni niso čakali na rok");
 });
