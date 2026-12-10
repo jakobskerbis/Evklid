@@ -166,6 +166,11 @@ test("export *: dvoumno ime (dve zvezdi, različen izvor) je napaka uvoza; romb 
   pisi("naprej.js", 'export * from "./dvoumen.js";');
   pisi("stari.cjs", "module.exports = { a: 1 };");
   pisi("zvezdaCjs.js", 'export * from "./stari.cjs";');
+  // Posredni izvoz istega imena po dveh poteh ni dvoumen (Node ga naloži): export { ime } from in import + export.
+  pisi("px1.js", 'export { ime } from "./x.js";');
+  pisi("px2.js", 'import { ime } from "./x.js"; export { ime };');
+  pisi("posredno.js", 'export * from "./px1.js"; export * from "./px2.js"; export * from "./vmes.js";');
+  pisi("b.js", 'import { ime } from "./posredno.js";');
   pisi("a.js", 'import { ime, samoX } from "./dvoumen.js"; import { ime as i2 } from "./zasencen.js"; import { ime as i3 } from "./romb.js"; import { ime as i4 } from "./naprej.js"; import { a } from "./zvezdaCjs.js";');
   execFileSync("git", ["init", "-q"], { cwd: dir });
   execFileSync("git", ["add", "."], { cwd: dir });

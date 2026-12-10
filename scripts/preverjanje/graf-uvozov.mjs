@@ -39,17 +39,27 @@ function imenaVzorca(p, out) {
 }
 const ime = (n) => n.name ?? n.value;
 
-/** Razčleni en modul: { uvozi: [{ spec, vrstica, dinamicen, imena, privzeto }], izvozi: Set, zvezde: [spec], napaka }. */
+/** Razčleni en modul: { uvozi: [{ spec, vrstica, dinamicen, imena, privzeto }], izvozi: Set, zvezde: [spec], posredni: Map, napaka }. */
 export function razcleni(src) {
   let ast;
   try {
     ast = acorn.parse(src, { ecmaVersion: "latest", sourceType: "module", locations: true, allowHashBang: true, allowAwaitOutsideFunction: true });
   } catch (e) {
-    return { uvozi: [], izvozi: new Set(), zvezde: [], napaka: e.message };
+    return { uvozi: [], izvozi: new Set(), zvezde: [], posredni: new Map(), napaka: e.message };
   }
   const uvozi = [];
   const izvozi = new Set();
   const zvezde = [];
+  // Posredni izvozi: ime → { spec, ime } za export { a as b } from "spec" in za import { a } … export { a as b }
+  // (izvor imena je modul, iz katerega je uvoženo; ResolveExport sledi tej povezavi).
+  const posredni = new Map();
+  const uvozeno = new Map();
+  for (const s of ast.body)
+    if (s.type === "ImportDeclaration")
+      for (const x of s.specifiers) {
+        if (x.type === "ImportSpecifier") uvozeno.set(x.local.name, { spec: s.source.value, ime: ime(x.imported) });
+        else if (x.type === "ImportDefaultSpecifier") uvozeno.set(x.local.name, { spec: s.source.value, ime: "default" });
+      }
   for (const s of ast.body) {
     const vrstica = s.loc.start.line;
     if (s.type === "ImportDeclaration")
@@ -62,7 +72,11 @@ export function razcleni(src) {
         imenaVzorca(v.id, o);
         o.forEach((x) => izvozi.add(x));
       }
-      for (const sp of s.specifiers || []) izvozi.add(ime(sp.exported));
+      for (const sp of s.specifiers || []) {
+        izvozi.add(ime(sp.exported));
+        const vir = s.source ? { spec: s.source.value, ime: ime(sp.local) } : uvozeno.get(ime(sp.local));
+        if (vir) posredni.set(ime(sp.exported), vir);
+      }
       if (s.source) uvozi.push({ spec: s.source.value, vrstica, dinamicen: false, imena: s.specifiers.map((x) => ime(x.local)), privzeto: false });
     } else if (s.type === "ExportDefaultDeclaration") izvozi.add("default");
     else if (s.type === "ExportAllDeclaration") {
@@ -86,7 +100,7 @@ export function razcleni(src) {
     }
   };
   obisci(ast);
-  return { uvozi, izvozi, zvezde, napaka: null };
+  return { uvozi, izvozi, zvezde, posredni, napaka: null };
 }
 
 /**
@@ -112,20 +126,38 @@ export function zgradiGraf(root = ROOT, { koreni = KORENI } = {}) {
 }
 
 // Izvozi modula z izvorom imena (REV-SRV-006), po pravilih ES (ResolveExport): lastni izvozi (tudi export … from in
-// export * as ns) zasenčijo zvezde; isto ime iz dveh zvezd z različnim izvorom je dvoumno (uvoz tega imena je
+// export * as ns) zasenčijo zvezde; izvor sledi posrednim izvozom (export { x } from, import + export { x });
+// dva export * as ns iz istega modula sta dvoumna (tako kot v Node/V8); isto ime iz dveh zvezd z različnim izvorom je dvoumno (uvoz tega imena je
 // SyntaxError ob nalaganju), enak izvor po dveh poteh (romb) ni. Videno velja za eno pot: krog samih export * ne doda
 // ničesar novega. Vrne null, če zvezda kaže na datoteko, ki ni modul ES (tega ne moremo presoditi).
+const potModula = (f, spec) => P.normalize(P.join(P.dirname(f), spec.replace(/[?#].*$/, "")));
+
+// Izvor imena: sledi posrednim izvozom do modula, kjer je ime definirano (za relativne poti; paket ali ne-modul je
+// izvor sam po sebi, npr. "node:fs#readFile").
+function izvorImena(moduli, f, e, videno = new Set()) {
+  const vir = moduli.get(f)?.posredni?.get(e);
+  if (!vir) return `${f}#${e}`;
+  if (!vir.spec.startsWith(".")) return `${vir.spec}#${vir.ime}`;
+  const cilj = potModula(f, vir.spec);
+  const k = `${f}#${e}`;
+  if (videno.has(k) || !moduli.has(cilj)) return `${cilj}#${vir.ime}`;
+  videno.add(k);
+  if (moduli.get(cilj).izvozi.has(vir.ime) || vir.ime === "default") return izvorImena(moduli, cilj, vir.ime, videno);
+  const sub = izvoziZIzvorom(moduli, cilj);
+  return sub?.imena.get(vir.ime) ?? `${cilj}#${vir.ime}`;
+}
+
 function izvoziZIzvorom(moduli, f, videno = new Set()) {
   const m = moduli.get(f);
   if (!m) return null;
   if (videno.has(f)) return { imena: new Map(), dvoumna: new Set() };
   videno = new Set(videno).add(f);
   const imena = new Map();
-  for (const e of m.izvozi) imena.set(e, f);
+  for (const e of m.izvozi) imena.set(e, izvorImena(moduli, f, e));
   const izZvezd = new Map();
   const dvoumna = new Set();
   for (const z of m.zvezde) {
-    const sub = izvoziZIzvorom(moduli, P.normalize(P.join(P.dirname(f), z)), videno);
+    const sub = izvoziZIzvorom(moduli, potModula(f, z), videno);
     if (!sub) return null;
     for (const d of sub.dvoumna) if (!imena.has(d)) dvoumna.add(d);
     for (const [e, izvor] of sub.imena) {
@@ -138,11 +170,6 @@ function izvoziZIzvorom(moduli, f, videno = new Set()) {
   for (const [e, izvor] of izZvezd) imena.set(e, izvor);
   return { imena, dvoumna };
 }
-function vsiIzvozi(moduli, f) {
-  const r = izvoziZIzvorom(moduli, f);
-  return r && new Set(r.imena.keys());
-}
-
 /** Moduli z dvoumnimi imeni iz export * (dve zvezdi, različen izvor): ["datoteka: ime"]. */
 export function dvoumniIzvozi({ moduli }) {
   const out = [];
