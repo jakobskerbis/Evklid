@@ -1,7 +1,8 @@
 // Najnižja podprta različica Node (REV-SRV-004). En vir resnice: package.json »engines.node« (»>=X.Y.Z«).
 // Strežnik uporablja API-je, ki jih starejši Node nima: DatabaseSync.isTransaction (22.16, server/jedro/transakcija.js),
 // DatabaseSync.isOpen (22.15), node:sqlite brez zastavice (22.13). Brez preverjanja bi se strežnik na starejšem Node
-// zagnal in padel šele ob prvem sporočilu; zato server/index.js ta modul uvozi prvega in se ob prenizki različici ustavi.
+// zagnal in padel šele ob prvem sporočilu; zato server/index.js ta modul uvozi prvega in se ob prenizki različici ustavi
+// (z jasnim sporočilom od 22.13; starejši Node pade že ob povezovanju modulov na node:sqlite, preveri-node.js).
 import fs from "node:fs";
 
 const PKG = new URL("../../package.json", import.meta.url);

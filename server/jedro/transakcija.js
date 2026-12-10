@@ -15,7 +15,7 @@
 //   Take napake naj fn ne lovi.
 // - fn lahko spremembe razveljavi brez izjeme: vrne vrednost, za katero razveljavi(vrednost) vrne true.
 // - Napake ukazov same pomoči: SAVEPOINT/BEGIN pade → fn se ne izvede, nič ni zapisano. COMMIT/RELEASE pade (npr.
-//   odložena tuja ključa ob COMMIT) → razveljavitev, napaka gre naprej. ROLLBACK pade → prvotna napaka gre naprej,
+//   odložena tuja ključa ob COMMIT) → razveljavitev, napaka gre naprej. ROLLBACK pade (dvakrat) → prvotna napaka gre naprej,
 //   napaka razveljavitve je v njenem polju napakaRazveljavitve, db.isTransaction pa pove, ali je povezava še v transakciji.
 
 let zaporedna = 0;
@@ -41,14 +41,32 @@ export function transakcija(db, fn, { takoj = true, razveljavi = null } = {}) {
     if (gnezdena) {
       db.exec(`ROLLBACK TO ${ime}`);
       db.exec(`RELEASE ${ime}`);
-    } else db.exec("ROLLBACK");
+    } else
+      try {
+        db.exec("ROLLBACK");
+      } catch (napaka) {
+        // Še en poskus: povezava, ki bi ostala v transakciji, bi vsa nadaljnja pisanja tiho vgnezdila vanjo (izgubljena ob
+        // zaprtju). Če tudi ta pade, gre napaka naprej (napakaRazveljavitve), db.isTransaction ostane true.
+        if (!db.isTransaction) return;
+        try {
+          db.exec("ROLLBACK");
+        } catch {
+          throw napaka;
+        }
+      }
   };
   const razveljaviIn = (e) => {
     try {
       nazaj();
     } catch (napaka) {
       // Prvotna napaka je pomembnejša od napake pri razveljavitvi; ta gre zraven (klicatelj ali dnevnik jo vidi).
-      if (e !== null && typeof e === "object") e.napakaRazveljavitve = napaka;
+      // Zamrznjena napaka (Object.freeze) polja ne sprejme: takrat gre naprej sama, nikoli napaka dodajanja polja.
+      if (e !== null && typeof e === "object")
+        try {
+          e.napakaRazveljavitve = napaka;
+        } catch {
+          // brez polja
+        }
     }
     throw e;
   };

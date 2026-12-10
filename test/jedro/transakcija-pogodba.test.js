@@ -99,6 +99,39 @@ test("ROLLBACK, ki pade: prvotna napaka gre naprej, napaka razveljavitve je zrav
   db.exec("ROLLBACK");
 });
 
+test("ROLLBACK pade enkrat: drugi poskus razveljavi, povezava ni več v transakciji (nadaljnja pisanja niso vgnezdena)", () => {
+  const { db, vrstice, vpisi } = baza();
+  let padcev = 0;
+  const o = ovoj(db, (sql) => sql === "ROLLBACK" && padcev++ === 0);
+  assert.throws(
+    () =>
+      transakcija(o, () => {
+        vpisi(1);
+        throw new Error("prvotna");
+      }),
+    (e) => e.message === "prvotna" && e.napakaRazveljavitve === undefined,
+  );
+  assert.equal(padcev, 2, "drugi poskus je bil");
+  assert.equal(db.isTransaction, false);
+  assert.deepEqual(vrstice(), []);
+  transakcija(o, () => vpisi(2));
+  assert.deepEqual(vrstice(), [2], "naslednja transakcija se potrdi");
+});
+
+test("zamrznjena napaka in ROLLBACK, ki pade: gre naprej prvotna napaka, ne napaka dodajanja polja", () => {
+  const { db } = baza();
+  const o = ovoj(db, (sql) => sql === "ROLLBACK");
+  const zamrznjena = Object.freeze(new Error("zamrznjena"));
+  assert.throws(
+    () =>
+      transakcija(o, () => {
+        throw zamrznjena;
+      }),
+    (e) => e === zamrznjena,
+  );
+  db.exec("ROLLBACK");
+});
+
 test("SAVEPOINT, ki pade: fn se ne izvede, zunanja transakcija ostane in se potrdi", () => {
   const { db, vrstice, vpisi } = baza();
   const o = ovoj(db, (sql) => sql.startsWith("SAVEPOINT"));
