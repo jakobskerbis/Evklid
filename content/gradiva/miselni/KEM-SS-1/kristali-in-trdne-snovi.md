@@ -7,7 +7,7 @@ stanje: osnutek
   - amorfno: steklo, plastika, škrob
   - amorfno se mehča postopoma
 - Osnovna celica
-  - najmanjši del, ki ponavljan zgradi kristal
+  - najmanjši del, ki s ponavljanjem zgradi kristal
   - submikroskopska raven: razpored delcev
 - Štiri vrste kristalov
   - ionski: ioni, ionska vez

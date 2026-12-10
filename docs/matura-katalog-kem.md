@@ -478,7 +478,7 @@ lekcija razloži ozadje, potek, varnost in račun vaje, da učenec pripravi in n
 | 6 | Stehiometrija (termični razkroj KMnO₄, titracija vitamina C) | `KEM-SS-1/stehiometrija`, `KEM-SS-2/redoks-reakcije` | da |
 | 7 | Kemijska reakcija in energija (Fe + CuSO₄) | `KEM-SS-1/energija-pri-reakcijah` | delno – kalorimetrični račun (Q = m·c·ΔT) manjka |
 | 8 | Molekulske sile (izhlapevanje, izparilna toplota) | `KEM-SS-1/medmolekulske-sile` | da |
-| 9 | Lastnosti trdnih snovi (tališče, raztapljanje, prevodnost) | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-1/kemijske-vezi` | da – štiri vrste kristalov po tališču, topnosti in prevodnosti, rešeni primer s štirimi vzorci brez nalepke (K7); prevodnost raztopin je v `KEM-SS-2/elektroliti-in-ionske-reakcije` |
+| 9 | Lastnosti trdnih snovi (tališče, raztapljanje, prevodnost) | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-1/kemijske-vezi` | da – štiri vrste kristalov po tališču, topnosti in prevodnosti, rešeni primer s štirimi vzorci brez nalepke s potekom (segrevanje, topnost v vodi, prevodnost z elektrodama in žarnico) (K7); prevodnost raztopin je v `KEM-SS-2/elektroliti-in-ionske-reakcije` |
 | 10 | Priprava raztopin (w, γ, c, redčenje, koncentriranje, nasičene raztopine, gostota) | `KEM-SS-1/raztopine`, `KEM-SS-1/topnost-in-sestava-raztopin` | da |
 | 11 | Vplivi na hitrost reakcije – kvalitativno | `KEM-SS-2/hitrost-reakcij` | da |
 | 12 | Hitrost reakcije – kvantitativno (Na₂S₂O₃ + HCl, razpad H₂O₂) | `KEM-SS-2/hitrost-reakcij` | da |
@@ -722,10 +722,10 @@ Skupaj 8 novih lekcij, 49 postavk; opravljena K7 (9 postavk).
   `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` 3326 besed (cilj 1300–2300; `check-lesson.js` opozori pri zadnji). Pregled je
   skrajšal dodano besedilo pri K27 (podvojeni opis glikozidnih vezi, segrevanje jodovice, ponovitev α/β v »Bolj natančno«);
   ostalo je v besedilu postavk. Razdelitev odloči j.
-- K7: nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` ima 2525 besed (cilj 1300–2300; `check-lesson.js` ne opozori,
-  meja opozorila je 2800). Devet postavk (štiri vrste kristalov, amorfne snovi, diamant in grafit, KŠ, NaCl proti CsCl)
+- K7: nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` ima po pregledu 2 2485 besed (pisec 2525; cilj 1300–2300; `check-lesson.js` ne opozori,
+  meja opozorila je 2800). Pregled 2 je odstranil vrstice »Hitro preveri« in podvojene stavke, dodal pa potek vaje 9 v primer 3 in razlago KŠ 8 pri železu in natriju. Devet postavk (štiri vrste kristalov, amorfne snovi, diamant in grafit, KŠ, NaCl proti CsCl)
   ima vsaka razlago in vprašanje v »Preveri se« (8 vprašanj); povezave na `KEM-SS-1/kemijske-vezi` in
-  `KEM-SS-1/medmolekulske-sile` namesto ponovitve vezi. Lekcija je `stanje: osnutek` (pregleda 2 in 3 še nista narejena).
+  `KEM-SS-1/medmolekulske-sile` namesto ponovitve vezi. Lekcija je `stanje: osnutek` (pregled 2 narejen 10. 12. 2026, pregled 3 še ne).
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in

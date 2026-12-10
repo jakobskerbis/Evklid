@@ -5,34 +5,30 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Pečica se segreje do $250\,°\mathrm{C}$. Na pekač položiš kocko ledu, žličko sladkorja, ščep soli in košček aluminijaste folije. Po desetih minutah je led voda, sladkor se je stalil in porjavel, sol in folija pa sta nespremenjeni. Led se tali pri $0\,°\mathrm{C}$, sladkor pri okoli $186\,°\mathrm{C}$, aluminij pri $660\,°\mathrm{C}$, sol pri $801\,°\mathrm{C}$.
+Pečica se segreje do $250\,°\mathrm{C}$. Na pekač položiš kocko ledu, žličko sladkorja, ščep soli in košček aluminijaste folije. Po desetih minutah se je led stalil, sladkor se je stalil in porjavel, sol in folija pa sta nespremenjeni. Led se tali pri $0\,°\mathrm{C}$, sladkor pri okoli $186\,°\mathrm{C}$, aluminij pri $660\,°\mathrm{C}$, sol pri $801\,°\mathrm{C}$.
 
-Vse štiri snovi so kristali. Zakaj se tališča razlikujejo za več kot $800$ stopinj? Odloča, kateri delci sestavljajo kristal in kaj jih drži skupaj. Ko to veš, iz formule napoveš trdoto, prevodnost in tališče snovi. Prav to preizkusiš pri maturitetni laboratorijski vaji o lastnostih trdnih snovi.
+Vse štiri snovi so kristali. Zakaj se tališča razlikujejo za več kot $800$ stopinj? Odloča, kateri delci sestavljajo kristal in kaj jih drži skupaj. Ko to veš, iz formule napoveš trdoto, prevodnost in tališče snovi, kar preizkusiš tudi pri maturitetni laboratorijski vaji.
 
 ## Razlaga
 
-**1. Kristal ali amorfna snov.** Zrno soli ima pod povečevalnim steklom ravne ploskve in prave kote. Oblika izdaja notranjost: delci so zloženi v vzorec, ki se ponavlja v vseh treh smereh. Taka snov je **kristalinična**, njen kos je **kristal**. Urejeni razpored delcev je **kristalna mreža**, mesta delcev so **mrežne točke**.
+**1. Kristal ali amorfna snov.** Zrno soli ima pod povečevalnim steklom ravne ploskve in prave kote, ker so delci zloženi v vzorec, ki se ponavlja v vseh treh smereh. Taka snov je **kristalinična**, njen kos je **kristal**. Urejeni razpored delcev je **kristalna mreža**, mesta delcev so **mrežne točke**.
 
 Hitro ohlajena talina sladkorja da trd, prozoren bonbon. Molekule so obtičale v neredu, kot v zamrznjeni tekočini. Taka snov je **amorfna**. Amorfni so tudi steklo, mnoge plastike (lonček za jogurt) in večina škroba v moki.
 
-V kristalu so vsi delci vezani na enak način in popustijo pri isti temperaturi: kristal ima **ostro tališče**. V amorfni snovi so vezi različno močne, zato se snov **mehča postopoma**. Kristal se kolje po ravnih ploskvah, steklo poči v ukrivljene črepinje.
+V kristalu so vsi delci vezani na enak način in popustijo pri isti temperaturi: kristal ima **ostro tališče**. V amorfni snovi so vezi različno močne, zato se snov **mehča postopoma**. Kristal soli se kolje po ravnih ploskvah, steklo poči v ukrivljene črepinje.
 
-**Hitro preveri.** Steklar stekleno cev več minut segreva in počasi upogiba. Je steklo kristal? (Ne, mehča se postopoma.)
-
-**2. Osnovna celica in koordinacijsko število.** Celega kristala ne moremo narisati, zato narišemo **osnovno celico**: najmanjši del mreže, ki s ponavljanjem v treh smereh zgradi ves kristal. To je **submikroskopska raven**, raven delcev, ki jih ne vidimo niti z mikroskopom. Merljive lastnosti so posledica te zgradbe.
+**2. Osnovna celica in koordinacijsko število.** Namesto celega kristala narišemo **osnovno celico**: najmanjši del mreže, ki s ponavljanjem v treh smereh zgradi ves kristal. To je **submikroskopska raven**, raven delcev, ki jih ne vidimo niti z mikroskopom; iz nje izhajajo merljive lastnosti.
 
 Število najbližjih sosedov delca je **koordinacijsko število** (KŠ). V ionskem kristalu štejemo najbližje ione z nasprotnim nabojem.
 
-**3. Štiri vrste kristalov.** Kristale razvrstimo po delcih v mrežnih točkah in po tem, kaj jih drži skupaj. Vezi poznaš iz lekcije »Kemijske vezi«, sile med molekulami iz lekcije »Medmolekulske sile«:
+**3. Štiri vrste kristalov.** Kristale razvrstimo po delcih v mrežnih točkah in po tem, kaj jih drži skupaj (vezi in sile med molekulami že poznaš):
 
 - **ionski kristal**: kationi in anioni, ionska vez (sol);
 - **molekulski kristal**: molekule, medmolekulske sile (led, sladkor);
 - **kovalentni kristal**: atomi, kovalentne vezi (kremenov pult);
 - **kovinski kristal**: kationi in prosti elektroni, kovinska vez (folija, lonec).
 
-Kovalentni kristal imenujemo tudi **atomski kristal**. V njem ni molekul: vsi atomi so s kovalentnimi vezmi povezani v eno mrežo. V kremenu $\mathrm{SiO_2}$ je vsak silicij vezan na štiri kisike, vsak kisik na dva silicija; formula pove le razmerje. V molekulskem kristalu so kovalentne vezi le znotraj molekul.
-
-**Hitro preveri.** Kakšen kristal je suhi led, trdni $\mathrm{CO_2}$? (Molekulski.)
+Kovalentni kristal imenujemo tudi **atomski kristal**. V njem ni molekul: vsi atomi so s kovalentnimi vezmi povezani v eno mrežo. V kremenu $\mathrm{SiO_2}$ je vsak silicij vezan na štiri kisike, vsak kisik na dva silicija; formula pove le razmerje.
 
 **4. Od formule do vrste kristala.** Formulo preberi s tremi vprašanji:
 
@@ -41,8 +37,6 @@ Kovalentni kristal imenujemo tudi **atomski kristal**. V njem ni molekul: vsi at
 3. Same nekovine? Skoraj vedno **molekulski**: $\mathrm{H_2O}$, $\mathrm{I_2}$, $\mathrm{C_{12}H_{22}O_{11}}$.
 
 Izjeme si zapomni: ogljik (diamant, grafit), silicij, kremen $\mathrm{SiO_2}$ in karborund $\mathrm{SiC}$ tvorijo **kovalentne kristale**.
-
-**Hitro preveri.** Kakšen kristal tvori $\mathrm{KBr}$? (Ionski.)
 
 **5. Sile določajo lastnosti.** Pri taljenju premagamo sile, ki držijo delce na mestih v mreži:
 
@@ -55,7 +49,7 @@ Izjeme si zapomni: ogljik (diamant, grafit), silicij, kremen $\mathrm{SiO_2}$ in
 
 Ionski kristal je trd in krhek, molekulski mehak, kovalentni zelo trd, kovina pa kovna. Ionska snov prevaja kot talina ali raztopina, kovina že kot trdna snov.
 
-Ionske in kovalentne kristale drži močna vez skozi ves kristal (kremen: okoli $1700\,°\mathrm{C}$). Pri molekulskem premagamo le medmolekulske sile, molekule ostanejo cele (led $0\,°\mathrm{C}$, jod $114\,°\mathrm{C}$). Tališča kovin segajo od $-39\,°\mathrm{C}$ (živo srebro) do $3422\,°\mathrm{C}$ (volfram). V vodi se topijo mnogi ionski in polarni molekulski kristali, kovalentni in kovinski ne.
+Ionske in kovalentne kristale drži močna vez skozi ves kristal (sol $801\,°\mathrm{C}$, kremen okoli $1700\,°\mathrm{C}$). Pri molekulskem premagamo le medmolekulske sile (led $0\,°\mathrm{C}$, jod $114\,°\mathrm{C}$). Tališča kovin segajo od $-39\,°\mathrm{C}$ (živo srebro) do $3422\,°\mathrm{C}$ (volfram). V vodi se topijo mnogi ionski in polarni molekulski kristali, kovalentni in kovinski ne.
 
 :::premisli
 Jod in diamant sta oba iz atomov nekovine, povezanih s kovalentnimi vezmi. Zakaj se jod stali pri $114\,°\mathrm{C}$, diamant pa ne niti pri $3500\,°\mathrm{C}$?
@@ -72,56 +66,56 @@ opis: Delček mreže diamanta. Poudarjen, polno pobarvan atom ogljika v sredini 
 podnapis: Diamant: vsak atom C ima 4 sosede (tetraeder)
 območje: 0; 0 .. 4,74; 5,8
 enota: 56
-krog: 2,37; 4,16 | 0,22 | ozadje
-krog: 2,37; 4,16 | 0,22 | siva
-krog: 4,37; 2,27 | 0,22 | ozadje
-krog: 4,37; 2,27 | 0,22 | siva
-krog: 0,37; 2,27 | 0,22 | ozadje
-krog: 0,37; 2,27 | 0,22 | siva
-krog: 2,37; 0,37 | 0,22 | ozadje
-krog: 2,37; 0,37 | 0,22 | siva
-črta: 1,37; 3,53 -> 0,37; 2,27 | siva debelo
+črta: 1,37; 3,53 -> 0,37; 3,53 | siva debelo
 črta: 1,37; 3,53 -> 2,37; 4,16 | siva debelo
-krog: 1,37; 3,53 | 0,22 | ozadje
-krog: 1,37; 3,53 | 0,22 | modra
+črta: 1,37; 3,53 -> 0,37; 4,8 | siva debelo
+črta: 1,37; 2,27 -> 0,37; 2,27 | siva debelo
+črta: 1,37; 2,27 -> 0,37; 1 | siva debelo
+črta: 1,37; 2,27 -> 2,37; 1,63 | siva debelo
 črta: 3,37; 1,63 -> 2,37; 0,37 | siva debelo
 črta: 3,37; 1,63 -> 4,37; 2,27 | siva debelo
-krog: 3,37; 1,63 | 0,22 | ozadje
-krog: 3,37; 1,63 | 0,22 | modra
-krog: 4,37; 4,8 | 0,22 | ozadje
-krog: 4,37; 4,8 | 0,22 | siva
-črta: 1,37; 3,53 -> 0,37; 4,8 | siva debelo
-krog: 0,37; 4,8 | 0,22 | ozadje
-krog: 0,37; 4,8 | 0,22 | siva
-črta: 2,37; 2,9 -> 3,37; 1,63 | modra debelo
-črta: 2,37; 2,9 -> 1,37; 3,53 | modra debelo
-krog: 2,37; 2,9 | 0,28 | ozadje
-krog: 2,37; 2,9 | 0,28 | modra polno
 črta: 3,37; 1,63 -> 4,37; 1 | siva debelo
-krog: 4,37; 1 | 0,22 | ozadje
-krog: 4,37; 1 | 0,22 | siva
-krog: 0,37; 1 | 0,22 | ozadje
-krog: 0,37; 1 | 0,22 | siva
-črta: 2,37; 2,9 -> 3,37; 4,16 | modra debelo
-črta: 3,37; 4,16 -> 4,37; 4,8 | siva debelo
-krog: 3,37; 4,16 | 0,22 | ozadje
-krog: 3,37; 4,16 | 0,22 | modra
-črta: 2,37; 2,9 -> 1,37; 2,27 | modra debelo
-črta: 1,37; 2,27 -> 0,37; 1 | siva debelo
-krog: 1,37; 2,27 | 0,22 | ozadje
-krog: 1,37; 2,27 | 0,22 | modra
 črta: 3,37; 4,16 -> 2,37; 5,43 | siva debelo
-krog: 2,37; 5,43 | 0,22 | ozadje
-krog: 2,37; 5,43 | 0,22 | siva
+črta: 3,37; 4,16 -> 4,37; 4,8 | siva debelo
 črta: 3,37; 4,16 -> 4,37; 3,53 | siva debelo
-krog: 4,37; 3,53 | 0,22 | ozadje
-krog: 4,37; 3,53 | 0,22 | siva
-črta: 1,37; 2,27 -> 0,37; 3,53 | siva debelo
+črta: 2,37; 2,9 -> 1,37; 3,53 | modra debelo
+črta: 2,37; 2,9 -> 1,37; 2,27 | modra debelo
+črta: 2,37; 2,9 -> 3,37; 1,63 | modra debelo
+črta: 2,37; 2,9 -> 3,37; 4,16 | modra debelo
 krog: 0,37; 3,53 | 0,22 | ozadje
 krog: 0,37; 3,53 | 0,22 | siva
-črta: 1,37; 2,27 -> 2,37; 1,63 | siva debelo
+krog: 2,37; 4,16 | 0,22 | ozadje
+krog: 2,37; 4,16 | 0,22 | siva
+krog: 0,37; 4,8 | 0,22 | ozadje
+krog: 0,37; 4,8 | 0,22 | siva
+krog: 0,37; 2,27 | 0,22 | ozadje
+krog: 0,37; 2,27 | 0,22 | siva
+krog: 0,37; 1 | 0,22 | ozadje
+krog: 0,37; 1 | 0,22 | siva
 krog: 2,37; 1,63 | 0,22 | ozadje
 krog: 2,37; 1,63 | 0,22 | siva
+krog: 2,37; 0,37 | 0,22 | ozadje
+krog: 2,37; 0,37 | 0,22 | siva
+krog: 4,37; 2,27 | 0,22 | ozadje
+krog: 4,37; 2,27 | 0,22 | siva
+krog: 4,37; 1 | 0,22 | ozadje
+krog: 4,37; 1 | 0,22 | siva
+krog: 2,37; 5,43 | 0,22 | ozadje
+krog: 2,37; 5,43 | 0,22 | siva
+krog: 4,37; 4,8 | 0,22 | ozadje
+krog: 4,37; 4,8 | 0,22 | siva
+krog: 4,37; 3,53 | 0,22 | ozadje
+krog: 4,37; 3,53 | 0,22 | siva
+krog: 1,37; 3,53 | 0,22 | ozadje
+krog: 1,37; 3,53 | 0,22 | modra
+krog: 1,37; 2,27 | 0,22 | ozadje
+krog: 1,37; 2,27 | 0,22 | modra
+krog: 3,37; 1,63 | 0,22 | ozadje
+krog: 3,37; 1,63 | 0,22 | modra
+krog: 3,37; 4,16 | 0,22 | ozadje
+krog: 3,37; 4,16 | 0,22 | modra
+krog: 2,37; 2,9 | 0,28 | ozadje
+krog: 2,37; 2,9 | 0,28 | modra polno
 :::
 
 Diamant je zato izjemno trd in ima zelo visoko tališče. Vsi valenčni elektroni so v vezeh, zato ne prevaja toka. Uporaba: diamantni brus za nože, rezila za steklo, nakit.
@@ -227,14 +221,12 @@ krog: 5,52; 3,38 | 0,13 | modra polno
 krog: 5,87; 3,8 | 0,13 | modra polno
 napis: 4,05; 5,31 | plast: vsak C ima 3 sosede | sredina
 napis: 4,35; 2,46 | šibke sile med plastmi | sredina
-puščica: 0,4; 1,06 -> 0,4; 3,86 | | | siva
-puščica: 0,4; 3,86 -> 0,4; 1,06 | | | siva
-napis: 0,6; 2,91 | 335 pm | desno
+puščica: 0,33; 0,46 -> 0,33; 3,2 | | | siva
+puščica: 0,33; 3,2 -> 0,33; 0,46 | | | siva
+napis: 0,5; 2,3 | 335 pm | desno
 :::
 
-Četrti valenčni elektron se giblje vzdolž plasti, zato grafit prevaja tok. Med plastmi ($335\,\mathrm{pm}$ narazen, vez v plasti meri $142\,\mathrm{pm}$) so le šibke sile, zato plasti drsijo: grafit je mehak in spolzek. Uporaba: svinčniki, elektrode, mazivo. V simulaciji spodaj »3D: Diamant in grafit« preštej sosede atoma v obeh mrežah.
-
-**Hitro preveri.** Zakaj svinčnik pušča sled? (Plasti grafita zdrsnejo na papir.)
+Četrti valenčni elektron se giblje vzdolž plasti, zato grafit prevaja tok. Plasti so $335\,\mathrm{pm}$ narazen (vez v plasti meri $142\,\mathrm{pm}$), med njimi so le šibke sile, zato plasti drsijo: grafit je mehak in spolzek, svinčnik pušča sled. Uporaba: svinčniki, elektrode, mazivo. V simulaciji spodaj »3D: Diamant in grafit« preštej sosede atoma v obeh mrežah.
 
 **7. Koordinacijsko število v ionskih in kovinskih kristalih.** Poglej osnovno celico natrijevega klorida:
 
@@ -418,7 +410,7 @@ napis: 4,4; 0,65 | Cl^- | desno
 
 Ion $\mathrm{Cs^+}$ sedi v središču kocke iz osmih $\mathrm{Cl^-}$ in vsak $\mathrm{Cl^-}$ v središču kocke iz osmih $\mathrm{Cs^+}$. KŠ je $8$.
 
-V kovini so vsi kationi enaki in se zložijo čim tesneje, kot pomaranče na stojnici. V **tesnem skladu** ima atom $12$ sosedov (baker, aluminij), železo in natrij pa imata KŠ $8$. Simulacija spodaj »3D: Kovinska kristalna mreža« pokaže sosede atoma bakra.
+V kovini so vsi kationi enaki in se zložijo čim tesneje, kot pomaranče na stojnici. V **tesnem skladu** ima atom $12$ sosedov (baker, aluminij). Železo in natrij sta zložena manj tesno, kot $\mathrm{CsCl}$ iz samih enakih atomov: KŠ $8$. Simulacija spodaj »3D: Kovinska kristalna mreža« pokaže sosede atoma bakra.
 
 **8. Zakaj NaCl in CsCl nimata enake mreže.** Odloča velikost kationa: $\mathrm{Na^+}$ meri $102\,\mathrm{pm}$, $\mathrm{Cs^+}$ $167\,\mathrm{pm}$, $\mathrm{Cl^-}$ $181\,\mathrm{pm}$. Okoli večjega kationa se zvrsti več anionov, ki se ga še dotikajo. Mera za to je **razmerje polmerov**:
 
@@ -474,16 +466,16 @@ $r_+/r_-$: od $0{,}414$ do $0{,}732$ je KŠ $6$, nad $0{,}732$ je KŠ $8$.
 
 ### Primer 3 (težji): štirje vzorci brez nalepke
 
-Pri laboratorijski vaji dobiš štiri vzorce brez nalepke. Izmerjeni podatki:
+Pri laboratorijski vaji dobiš štiri vzorce brez nalepke. Vsakega segreješ, ga poskusiš raztopiti v vodi in z elektrodama in žarnico preveriš, ali prevaja trden in v raztopini. Tališča poiščeš v priročniku:
 
 | | Tališče | Prevaja | Topen |
 |---|---|---|---|
 | A | $186\,°\mathrm{C}$ | ne | da |
-| B | $801\,°\mathrm{C}$ | talina | da |
+| B | $801\,°\mathrm{C}$ | v vodi | da |
 | C | $1700\,°\mathrm{C}$ | ne | ne |
 | D | $232\,°\mathrm{C}$ | trden | ne |
 
-Tališče vzorca C je približno; »ne« pri prevodnosti pomeni, da ne prevaja niti trden niti kot talina ali raztopina.
+Tališče C je približno. »Ne« pri prevodnosti pomeni, da snov ne prevaja ne trdna ne v vodi.
 
 Kakšen kristal je vsak vzorec?
 
@@ -497,7 +489,7 @@ Prevaja trden: kovinski. Prevaja le raztopina ali talina: ionski. Ne prevaja: pr
 **Rešitev:**
 
 1. D prevaja že trden, ker ima proste elektrone: kovinski (kositer).
-2. B prevaja šele kot talina, ko se ioni gibljejo: ionski (sol).
+2. B prevaja šele raztopljen, ko se ioni gibljejo: ionski (sol).
 3. A in C nimata ne ionov ne prostih elektronov. A se tali že pri $186\,°\mathrm{C}$, ker premagamo le medmolekulske sile: molekulski (sladkor).
 4. C se tali šele pri okoli $1700\,°\mathrm{C}$, ker se trgajo kovalentne vezi: kovalentni (kremenov pesek).
 5. Odgovor: A je molekulski, B ionski, C kovalentni in D kovinski kristal.
