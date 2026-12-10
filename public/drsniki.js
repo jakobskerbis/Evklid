@@ -202,7 +202,20 @@ export function initDrsniki() {
   slog.id = "drs-navpicno";
   slog.textContent = `:where(${BREZ_NAVPICNEGA.join(",")}) { overflow-y: clip; }`;
   document.head.append(slog);
-  ro = new ResizeObserver((vnosi) => oznaciVse(vnosi.map((v) => v.target).filter((el) => !neizrisano(el))));
+  // AUDIT-171: razredi in slogi (uporabi) spremenijo postavitev; v klicu opazovalca bi to v isti sličici spremenilo
+  // velikost že obveščenih elementov (WebKit ob zasuku telefona v kalkulatorju: »ResizeObserver loop completed with
+  // undelivered notifications«, širina spodnje vrstice zavihkov). Zato v naslednji sličici in enkrat na sličico.
+  const zaRo = new Set();
+  let roCaka = 0;
+  ro = new ResizeObserver((vnosi) => {
+    for (const v of vnosi) zaRo.add(v.target);
+    roCaka ||= requestAnimationFrame(() => {
+      roCaka = 0;
+      const els = [...zaRo].filter((el) => el.isConnected && !neizrisano(el));
+      zaRo.clear();
+      oznaciVse(els);
+    });
+  });
   document.addEventListener("contentvisibilityautostatechange", (e) => e.skipped || kmalu(e.target), true);
   const dotik = matchMedia("(pointer: coarse)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (dotik && typeof IntersectionObserver !== "undefined") {
