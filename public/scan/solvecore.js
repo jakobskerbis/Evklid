@@ -12,6 +12,7 @@
 import { parse, compile, diff, simplify, toTex as mathTex, normalize, joinThousands, joinDotThousands, digitGap, twoDots } from "../graph/math.js";
 import { Q, P, AlgebraError, polyOf, tryPoly, constQ, termsTex, termTex, isqrt, lcmInt, gcdInt, approxTex, monoKey, Surd, polyEquationProof, inequalityProof, squareFree, evalCs } from "./algebra.js";
 import { statusOf, statusShows } from "./status.js";
+import { dvoumenZapis, meraZaokrozitve, numValue } from "./solve-varovala.js";
 
 export { Q, P };
 
@@ -1671,15 +1672,6 @@ function withUnit(n, unit) {
   return o;
 }
 // vrednost → [znak, TeX]; »=« le, kadar je vrednost točna na 4 decimalke (sin 30° = 0,5)
-function numValue(v) {
-  if (!Number.isFinite(v) || Math.abs(v) > 1e12) return null; // npr. tan 90°, log(−1)
-  const w = Math.round(v * 1e4) / 1e4;
-  if (Math.abs(v - w) <= 1e-10 * Math.max(1, Math.abs(v))) return ["=", approxTex(w, 4)];
-  if (Math.abs(v) >= 1e-3) return ["\\approx", approxTex(v, 4)];
-  const [m, e] = v.toExponential(3).split("e");
-  return ["\\approx", `${m.replace(".", "{,}")} \\cdot 10^{${Number(e)}}`];
-}
-
 function solveNumeric(ast) {
   let ambiguous = false;
   let manyArgs = false;
@@ -1698,7 +1690,7 @@ function solveNumeric(ast) {
   const top = unwrap(ast);
   const angleOut = top.k === "call" && INV_TRIG.has(top.f);
   const line = (node, deg) => {
-    const v = numValue(compile(ast, { deg })({}));
+    const v = numValue(compile(ast, { deg })({}), meraZaokrozitve(ast, (n) => compile(n, { deg })({})));
     if (!v) return null;
     const unit = angleOut ? (deg ? "^{\\circ}" : "\\,\\text{rad}") : "";
     return { tex: `${tex(node)} ${v[0]} ${v[1]}${unit}`, value: `${v[0]} ${v[1]}${unit}` };
@@ -2392,7 +2384,8 @@ export function bigLiteral(text) {
 // Glavni vstop. Vrne { ok:false, reason } kadar naloge ne znamo rešiti po korakih (takrat pomaga AI).
 
 export function solve(text, { goal = null, complex = false } = {}) {
-  if (unclearNumber(text)) return { ok: false, reason: "parse", goals: [], goal: null, type: "error" };
+  // AUDIT-187: ∫, številka naloge, √2/2, besede (solve-varovala.js)
+  if (unclearNumber(text) || dvoumenZapis(text, (() => { try { return prep(text); } catch { return null; } })())) return { ok: false, reason: "parse", goals: [], goal: null, type: "error" };
   if (bigLiteral(text)) return { ok: false, reason: "unsupported", goals: [], goal: null, type: "big" };
   const info = analyze(text);
   const g = goal && info.goals.includes(goal) ? goal : info.goals[0];
