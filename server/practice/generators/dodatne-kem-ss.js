@@ -3749,15 +3749,15 @@ const genKristali = {
 // =====================================================================
 const MH_V = { e: "elektrofil", n: "nukleofil", r: "radikal", x: "ni ne elektrofil ne nukleofil ne radikal" };
 const MH_KK = "karbokation: ogljik ima okoli sebe le šest elektronov in elektronski par sprejme";
-const MH_ION = "negativen ion z neveznimi pari, zato elektronski par da";
+const MH_ION = "negativen ion z neveznimi pari, ki elektronski par da";
 // Delci: [TeX, Unicode, vrsta, razlaga]
 const MH_DELCI = [
-  ["\\mathrm{H^+}", "H⁺", "e", "pozitiven ion brez elektronov, zato elektronski par sprejme"],
+  ["\\mathrm{H^+}", "H⁺", "e", "pozitiven ion brez elektronov, ki elektronski par sprejme"],
   ["\\mathrm{NO_2^+}", "NO₂⁺", "e", "pozitiven ion, ki elektronski par sprejme"],
   ["\\mathrm{(CH_3)_3C^+}", "(CH₃)₃C⁺", "e", MH_KK], ["\\mathrm{(CH_3)_2CH^+}", "(CH₃)₂CH⁺", "e", MH_KK], ["\\mathrm{CH_3^+}", "CH₃⁺", "e", MH_KK],
   ["\\mathrm{OH^-}", "OH⁻", "n", MH_ION], ["\\mathrm{CN^-}", "CN⁻", "n", MH_ION], ["\\mathrm{Cl^-}", "Cl⁻", "n", MH_ION], ["\\mathrm{Br^-}", "Br⁻", "n", MH_ION], ["\\mathrm{I^-}", "I⁻", "n", MH_ION],
   ["\\mathrm{NH_3}", "NH₃", "n", "nevtralna molekula z neveznim parom na dušiku, ki ga da"],
-  ["\\mathrm{H_2O}", "H₂O", "n", "nevtralna molekula z neveznima paroma na kisiku, zato elektronski par da"],
+  ["\\mathrm{H_2O}", "H₂O", "n", "nevtralna molekula z neveznima paroma na kisiku, ki elektronski par da"],
   ["\\mathrm{HC{\\equiv}C^-}", "HC≡C⁻", "n", "karboanion: ogljik ima nevezni par in ga da"],
   ["\\mathrm{Cl\\cdot}", "Cl·", "r", "nevtralen atom s sedmimi valenčnimi elektroni, eden je nesparjen"],
   ["\\mathrm{Br\\cdot}", "Br·", "r", "nevtralen atom s sedmimi valenčnimi elektroni, eden je nesparjen"],
@@ -3875,7 +3875,7 @@ const MH_VERIGE = [
   [["CH2=CHCH3", "propen"], ["HBr", null], ["CH3CHBrCH3", "2-bromopropan"], ["NaOH", "vt"], ["CH3CH(OH)CH3", "propan-2-ol"], ["AE", "SN"], "sekundarni karbokation CH₃–CH⁺–CH₃"],
   [["(CH3)2C=CH2", "2-metilpropen"], ["HBr", null], ["(CH3)3CBr", "2-bromo-2-metilpropan"], ["NaOH", "vt"], ["(CH3)3COH", "2-metilpropan-2-ol"], ["AE", "SN"], "terciarni karbokation (CH₃)₃C⁺"],
   [["CH2=CHCH2CH3", "but-1-en"], ["HCl", null], ["CH3CHClCH2CH3", "2-klorobutan"], ["NaOH", "vt"], ["CH3CH(OH)CH2CH3", "butan-2-ol"], ["AE", "SN"], "sekundarni karbokation CH₃–CH⁺–CH₂–CH₃"],
-  [["CH2=CH2", "eten"], ["HBr", null], ["CH3CH2Br", "bromoetan"], ["KCN", "et"], ["CH3CH2CN", "propannitril"], ["AE", "SN"], "karbokation CH₃–CH₂⁺"],
+  [["CH2=CH2", "eten"], ["HBr", null], ["CH3CH2Br", "bromoetan"], ["KCN", "et"], ["CH3CH2CN", "propannitril"], ["AE", "SN"], "primarni karbokation CH₃–CH₂⁺"],
   [["CH3CH3", "etan"], ["Br2", "sv"], ["CH3CH2Br", "bromoetan"], ["NaOH", "vt"], ["CH3CH2OH", "etanol"], ["SR", "SN"], "etilni radikal ·CH₂–CH₃"],
   [["CH4", "metan"], ["Cl2", "sv"], ["CH3Cl", "klorometan"], ["NH3", "et"], ["CH3NH2", "metilamin"], ["SR", "SN"], "metilni radikal ·CH₃"],
 ];
@@ -3935,7 +3935,7 @@ const MH_MER = [["propan", 2, 55], ["butan", 2, 72], ["2-metilpropan", 3, 36]];
 // Elektrofilna adicija na nesimetrične alkene: intermediat in produkt po Markovnikovem pravilu (M) in obratno (A).
 const MH_MARK = [
   { ime: "propen", F: "CH2=CHCH3", cM: ["sekundarni", "CH₃–CH⁺–CH₃"], cA: ["primarni", "CH₃–CH₂–CH₂⁺"], pM: (x) => (x ? `2-${x}propan` : "propan-2-ol"), pA: (x) => (x ? `1-${x}propan` : "propan-1-ol") },
-  { ime: "but-1-en", F: "CH2=CHCH2CH3", cM: ["sekundarni", "CH₃–CH⁺–CH₂–CH₃"], cA: ["primarni", "CH₂⁺–CH₂–CH₂–CH₃"], pM: (x) => (x ? `2-${x}butan` : "butan-2-ol"), pA: (x) => (x ? `1-${x}butan` : "butan-1-ol") },
+  { ime: "but-1-en", F: "CH2=CHCH2CH3", cM: ["sekundarni", "CH₃–CH⁺–CH₂–CH₃"], cA: ["primarni", "CH₃–CH₂–CH₂–CH₂⁺"], pM: (x) => (x ? `2-${x}butan` : "butan-2-ol"), pA: (x) => (x ? `1-${x}butan` : "butan-1-ol") },
   { ime: "2-metilpropen", F: "(CH3)2C=CH2", cM: ["terciarni", "(CH₃)₃C⁺"], cA: ["primarni", "(CH₃)₂CH–CH₂⁺"], pM: (x) => (x ? `2-${x}-2-metilpropan` : "2-metilpropan-2-ol"), pA: (x) => (x ? `1-${x}-2-metilpropan` : "2-metilpropan-1-ol") },
   { ime: "2-metilbut-2-en", F: "(CH3)2C=CHCH3", cM: ["terciarni", "(CH₃)₂C⁺–CH₂–CH₃"], cA: ["sekundarni", "(CH₃)₂CH–CH⁺–CH₃"], pM: (x) => (x ? `2-${x}-2-metilbutan` : "2-metilbutan-2-ol"), pA: (x) => (x ? `2-${x}-3-metilbutan` : "3-metilbutan-2-ol") },
 ];
@@ -4075,7 +4075,7 @@ const genMehanizmi = {
         const u = { s: spU(s[0]), rg: spU(s[2]), pg: MH_PG[s[3]][1], p: spU(s[4]) };
         const sh = mhShema(s);
         return concept(r, {
-          q: `${cap(s[1])} pretvorimo po shemi\n\n$$${sh}$$\n\n${vl === "pg" ? "Kaj so v tej shemi reakcijski pogoji?" : `Kaj je v tej shemi ${MH_VLOGA[vl]}?`}`,
+          q: `Reakcijo zapišemo s shemo\n\n$$${sh}$$\n\n${vl === "pg" ? "Kaj so v tej shemi reakcijski pogoji?" : `Kaj je v tej shemi ${MH_VLOGA[vl]}?`}`,
           ok: u[vl],
           wrong: Object.keys(u).filter((x) => x !== vl).map((x) => [u[x], MH_VLOGA_Z[x]]),
           hint: "Substrat stoji levo, reagent nad puščico, pogoji pod njo, produkt desno.",
@@ -4109,7 +4109,7 @@ const genMehanizmi = {
         ok: ok[0],
         wrong: set.filter((x) => x !== ok).map((x) => [x[0], `${x[0]} je ${MH_STAB_V[x[1]]} ${tip}: ${MH_STAB_N[x[1]]}. Obstojnost raste s številom alkilnih skupin.`]),
         hint: "Več alkilnih skupin na ogljiku z nabojem ali nesparjenim elektronom pomeni obstojnejši delec.",
-        given: [`\\text{delci} = \\text{${ime}}`], find: [T(naj ? "najobstojnejši delec" : "najmanj obstojen delec")],
+        given: [`\\text{delci} = \\text{${tip === "karbokation" ? "karbokationi" : "radikali"}}`], find: [T(naj ? "najobstojnejši delec" : "najmanj obstojen delec")],
         formula: [T("terciarni > sekundarni > primarni > metilni")],
         sol: [`Obstojnost: terciarni > sekundarni > primarni > metilni ${tip}.`, `${naj ? "Najobstojnejši" : "Najmanj obstojen"} je ${MH_STAB_V[ok[1]]} ${tip} ${ok[0]}.`],
       });
@@ -4119,7 +4119,7 @@ const genMehanizmi = {
       if (k === 0) {
         const s = r.pick(MH_SHEME);
         const sh = mhShema(s);
-        const pg = s[3] ? `, pogoji: ${MH_PG[s[3]][1]}` : "";
+        const pg = s[3] ? ` (pogoji: ${MH_PG[s[3]][1]})` : "";
         return concept(r, {
           q: r.pick([`Spojino ${s[1]} pretvorimo po shemi\n\n$$${sh}$$\n\nPo katerem mehanizmu poteče reakcija?`, `${name} ${g(name, "je zmešal", "je zmešala")} ${s[1]} in reagent $${org(s[2])}$${pg}. Glavni organski produkt je $${org(s[4])}$. Po katerem mehanizmu poteče reakcija?`]),
           ok: MH_M[s[5]],
@@ -4278,7 +4278,7 @@ const genMehanizmi = {
       ok: "Bromov radikal je manj reaktiven: odtrganje vodika z njim porablja energijo, zato poteče predvsem tam, kjer nastane obstojnejši radikal.",
       wrong: [
         [`Bromov radikal je bolj reaktiven, zato hitreje najde ${MH_VRSTA[a.hi]} vodik.`, "Obratno: manj reaktiven delec je bolj selektiven; klor vzame skoraj vsak vodik, ki ga zadene."],
-        [`${cap(a.ime)} ima več ${MH_VRSTA_G[a.hi]} kot primarnih vodikov.`, `Ima ${Nh} ${MH_VRSTA_G[a.hi]} in ${N1} primarnih; po samem štetju bi prevladal ${mhIme(a, 1, "Br")}.`],
+        [`${cap(a.ime)} ima več ${MH_VRSTA_G[a.hi]} kot primarnih vodikov.`, `${Nh === 1 ? `${cap(MH_VRSTA[a.hi])} vodik je le en` : `${cap(MH_VRSTA_G[a.hi])} vodikov je ${Nh}`}, primarnih ${N1}; po samem štetju bi prevladal ${mhIme(a, 1, "Br")}.`],
         ["Vez H–Br je močnejša od vezi H–Cl, zato brom odtrga več vodikov.", "Vez H–Br (366 kJ/mol) je šibkejša od vezi H–Cl (431 kJ/mol), zato korak z bromom energijo porablja."],
       ],
       hint: "Primerjaj vezi H–Cl in H–Br z vezjo C–H. Kateri korak energijo sprosti in kateri jo porablja?",
