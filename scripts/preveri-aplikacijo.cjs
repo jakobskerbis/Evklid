@@ -214,21 +214,33 @@ async function newPage(browser, phone, label, base) {
   p.base = base;
   p.allow = []; // pričakovani odgovori ≥ 400 (npr. napačno geslo)
   p.on("pageerror", (e) => problem(`${label} ${p.where}`, `napaka strani: ${String(e.message).split("\n")[0].slice(0, 160)}`));
-  // DIAG AUDIT-171 (samo veja za diagnozo, ne združi): kateri opazovalci velikosti so tekli tik pred napako zanke
+  // DIAG AUDIT-171 (samo veja za diagnozo, ne združi): kateri opazovalci velikosti so tekli tik pred napako zanke in
+  // katere opazovane elemente je njihov klic spremenil
   await p.addInitScript(() => {
     const RO = window.ResizeObserver;
     if (!RO) return;
     const log = [];
+    const vsi = new Set(); // [el, where]
+    const ime = (el) => `${el.tagName}${el.id ? "#" + el.id : ""}.${String(el.className || "").split(" ")[0]}`;
+    const mera = () => new Map([...vsi].map(([el]) => [el, el.isConnected ? (({ width: w, height: h }) => `${Math.round(w * 10) / 10}x${Math.round(h * 10) / 10}`)(el.getBoundingClientRect()) : "-"]));
     window.ResizeObserver = class extends RO {
       constructor(cb) {
-        const where = String(new Error().stack || "").split("\n").slice(0, 5).map((x) => x.replace(/https?:\/\/[^/]+/, "")).join(" < ");
+        const where = String(new Error().stack || "").split("\n").slice(1, 3).map((x) => x.replace(/https?:\/\/[^/]+/, "")).join(" < ");
         super((entries, obs) => {
           const t = performance.now();
-          const sizes = entries.map((e) => `${e.target.tagName}${e.target.id ? "#" + e.target.id : ""}.${String(e.target.className || "").split(" ")[0]}:${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`).join(",");
-          log.push({ t: Math.round(t * 10) / 10, where, sizes, frame: window.__roFrame || 0 });
+          const pred = mera();
+          const r = cb(entries, obs);
+          const po = mera();
+          const spr = [...po].filter(([el, v]) => pred.get(el) !== v).map(([el, v]) => `${ime(el)} ${pred.get(el)}→${v}`).join(", ");
+          log.push({ t: Math.round(t * 10) / 10, f: window.__roFrame || 0, where, sizes: entries.map((e) => `${ime(e.target)}:${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`).join(","), spr });
           if (log.length > 600) log.splice(0, 300);
-          return cb(entries, obs);
+          return r;
         });
+        this.__where = where;
+      }
+      observe(el, o) {
+        vsi.add([el, this.__where]);
+        return super.observe(el, o);
       }
     };
     let f = 0;
@@ -237,10 +249,11 @@ async function newPage(browser, phone, label, base) {
     window.addEventListener("error", (e) => {
       if (!String(e.message).includes("ResizeObserver")) return;
       const now = performance.now();
-      console.log("ROLOOP " + JSON.stringify(log.filter((x) => now - x.t < 200)));
+      const fr = window.__roFrame;
+      setTimeout(() => console.log("ROLOOP f" + fr + " " + JSON.stringify(log.filter((x) => x.t > now - 120 && x.t < now + 400))), 500);
     }, true);
   });
-  p.on("console", (m) => m.text().startsWith("ROLOOP") && console.log(`${label} ${p.where} ${m.text().slice(0, 6000)}`));
+  p.on("console", (m) => m.text().startsWith("ROLOOP") && console.log(`${label} ${p.where} ${m.text().slice(0, 12000)}`));
   p.on("console", (m) => {
     if (m.type() !== "error") return;
     const txt = m.text();
