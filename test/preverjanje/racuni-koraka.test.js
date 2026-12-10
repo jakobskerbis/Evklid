@@ -73,3 +73,9 @@ test("35. pregled: merilo načrta, šolski zapis odstotka, »16^1/2«: brez sodb
     assert.equal(racuniKoraka(t), null, t);
   assert.equal(racuniKoraka("12/48 · 100 = 30 %")?.wrong, true);
 });
+
+test("36. pregled: alineja ali minus, deljenje s »2π«, površna tekoča veriga: brez sodbe", () => {
+  for (const t of ["- 3 + 4 = 7\n- 7 · 2 = 14", "– 2 · 3 = 6", "360/2π = 57,3", "1/2π ≈ 0,16", "6/2(1 + 2) = 1", "9 + 16 = √25 = 5", "1/2 + 1/3 = 5/6 · 6 = 5"])
+    assert.equal(racuniKoraka(t), null, t);
+  assert.equal(racuniKoraka("• 7 · 2 = 15")?.wrong, true);
+});

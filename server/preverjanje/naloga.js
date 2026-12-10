@@ -338,6 +338,8 @@ export const presledekMedStevili = (t) => /\d[ \t]+\d/.test(String(t).replace(/(
 // zapis z dvema branjema (»(x + 1)2«, »x 2 − 3x«, »(1,2)·(3,4)«; 30. pregled; »2^3^2«, »e^x^2«, »log_2 8^2«, »6 ÷ 2(1 + 2)«, »12x^2 : 4x«, »sin x^2«, »ln e^2«): brez sodbe (petindvajseti pregled)
 export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([^()]*\))\s*\^|(?<!\p{L})(?:sin|cos|tg|tan|ctg|cot|ln|log|lg)\s*(?:_\s*(?:\{[^{}]*\}|[\d.,]+|[a-z]))?\s*[a-z\d]+\s*\^|\^[a-z][-+]\d|\)[ \t]*\d|(?<![\p{L}\d])[bcdefghjlmnpqrtwxyBCDEFGHJLMNPQRTWXY][ \t]+\d|\(\s*[-+]?\d+,\d+\s*\)|(?:÷|(?:[\d)²³]|(?<!\p{L})[a-z])\s*:)\s*\d+(?:[.,]\d+)?\s*[a-zA-Z(√π]/u.test(String(t));
 // »2^2x«, »e^2x«, »√2x«: eksponent ali koren samo na številu ali na celem produktu? Brez sodbe (35. pregled)
+// »360/2π«, »1/2√2«, »6/2(1 + 2)«, »x/2π«: deljenje s številom ali s celim produktom? (36. pregled)
+export const deljenjeDvoumno = (t) => /\/\s*(?:\d+(?:[.,]\d+)?|[a-zA-Z])\s*[a-zA-Z(√π]/.test(String(t));
 export const dvoumnaPotenca = (t) => /\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?\s*[a-zA-Z]/.test(String(t));
 // Učenčevo sporočilo PRED nalogo (sodimo le, ko je naloga zadnje sporočilo): pogoj ali navodilo (»Rešujemo v N.«,
 // »Pogoj: x > 0«, »Rezultat v obliki ulomka.«) lahko velja za nalogo. Dovoljeno je le: druga naloga brez pogoja, račun

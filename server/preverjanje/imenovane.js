@@ -8,7 +8,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, RIGHT_RULES, value } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { racun } from "./racuni-koraka.js";
-import { dvoumenZapis, dvoumnaPotenca } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno } from "./naloga.js";
 import { TUTOR_NEVTRALNE, oblikaIzraza } from "./sodba-oblika.js";
 
 export const imenovaneOn = () => process.env.EVKLID_IMENOVANE === "1";
@@ -40,12 +40,18 @@ const num = (s) => {
 
 function funkcije(naloga) {
   const out = {};
+  // pred vprašanjem le predpisi in zaprt seznam besed (»kjer je x celo število«, »za x med 1 in 4«, »za nenegativne x«,
+  // »(x je število dijakov)« omejijo funkcijo; 36. pregled)
+  const zac = naloga.search(/(?<!\p{L})(?:izračunaj|določi|zapiši|poišči|odvajaj|koliko|kolikšn\p{L}*|ali)(?!\p{L})/iu);
+  const pred = (zac >= 0 ? naloga.slice(0, zac) : naloga)
+    .replace(/(?<![a-zA-Z])[fgh]\s*\(\s*x\s*\)\s*=\s*[^\n;?]+?(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|kjer|če|ko)\s)/g, " ");
+  if (!(pred.match(/\p{L}{2,}/gu) || []).every((w) => /^(?:dana|dan[aeiou]?|je|sta|so|funkcij\p{L}*|in|ter|naj|bo|imamo|predpis\p{L}*|realn\p{L}*|polinom\p{L}*|kvadratn\p{L}*|linearn\p{L}*|eksponentn\p{L}*|racionaln\p{L}*|naslednj\p{L}*)$/iu.test(w)) || /\(/.test(pred.replace(/(?<![a-zA-Z])[fgh]\s*\(\s*x\s*\)/g, ""))) return out;
   // odsekoma podana ali omejena funkcija (»2x + 1 za x < 0 in x² za x ≥ 0«, »za x ≥ 0«): brez branja (34. pregled)
   if (/[<>≤≥≠]|(?<!\p{L})(?:sicer|odsek\p{L}*|definiran\p{L}*|definicijsk\p{L}*|območj\p{L}*|interval\p{L}*|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|celoštevil\p{L}*)(?!\p{L})|[{[\]∈→ℕℤℚℝ]|[fgh]\s*:|(?<!\p{L})na\s*\(/u.test(naloga) || dvoumnaPotenca(naloga)) return out;
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
     const izraz = m[2].trim();
     // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)
-    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
+    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || deljenjeDvoumno(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
       // »1/2x« (½·x ali 1/(2x)) in kotne funkcije (stopinje ali radiani) sta dvoumna (33. pregled)
       /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /\^\s*\d+\s*\//.test(izraz) || /x\s*\^\s*\(?[^)\s]*x/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
     else out[m[1]] = izraz;
@@ -76,7 +82,8 @@ function kvadratna(naloga) {
 function zaporedje(naloga) {
   const a1 = /(?<![a-zA-Z])a_?\{?1\}?\s*=\s*(-?[\d.,/]+)/.exec(naloga);
   const d = /(?<![a-zA-Z])d\s*=\s*(-?[\d.,/]+)/.exec(naloga);
-  const q = /(?<![a-zA-Z])[qk]\s*=\s*(-?[\d.,/]+)/.exec(naloga);
+  // količnik le kot »q« (»Za k = 4 …« je drugo; 36. pregled)
+  const q = /(?<![a-zA-Z])q\s*=\s*(-?[\d.,/]+)/.exec(naloga);
   if (!a1) return null;
   const A = num(a1[1].replace(/,$/, ""));
   if (A === null) return null;
@@ -166,6 +173,10 @@ function resnica(ime, ctx) {
     // »d« je razdalja le, ko naloga sprašuje po razdalji med natanko dvema točkama (sicer diferenca zaporedja)
     const t = Object.values(ctx.vek.tocke);
     // razdalja točke od izhodišča, osi, premice; razpolovišče: druga količina (33. pregled)
+    // tretja točka v drugem zapisu (»C = (7, 9)«, »T1(…)«, »A'(…)«) ali vprašanje, ki ne imenuje obeh točk (36. pregled)
+    const k = Object.keys(ctx.vek.tocke);
+    if ((ctx.naloga.match(/(?<![a-zA-Z])[A-Z](?:'|_?\d)?\s*=?\s*\(/g) || []).length !== 2 || k.length !== 2 ||
+      !new RegExp(`razdalj\\p{L}*\\s+(?:med\\s+)?(?:točkama\\s+)?(?:${k[0]}\\s+in\\s+${k[1]}|${k[1]}\\s+in\\s+${k[0]})(?!\\p{L})`, "u").test(ctx.naloga)) return null;
     return t.length === 2 && /razdalj/i.test(ctx.naloga) && !/zaporedj|izhodišč|(?<!\p{L})os(?:i|eh)?(?!\p{L})|abscis|ordinat|razpolovišč|središč|premic|ravnin|težišč/iu.test(ctx.naloga) ? razdalja(t[0], t[1]) : null;
   }
   return null;
@@ -282,16 +293,23 @@ const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
 function primerjajStevilo(del, st, priblizno) {
   const r = racun(del);
   if (!r || r.u) return null;
+  if (deljenjeDvoumno(del)) return null;
   const gol = /^-?\d+(?:[.,](\d+))?$/.exec(r.s.replace(/\s+/g, ""));
   const dec = gol?.[1]?.length ?? 0;
-  let tol = 1e-9 * Math.max(1, Math.abs(st));
+  // velika cela števila: relativna toleranca bi dopustila ±1 (»2^30 = 1073741824« za s30; 36. pregled)
+  if (Math.abs(st) >= 1e12) return null;
+  let tol = Math.min(1e-9 * Math.max(1, Math.abs(st)), gol && !dec ? 0.25 : Infinity);
   // potrditev: pravilna zaokrožitev (»1,4« za √2, ne »1,5«); napaka: dlje od enote zadnjega mesta (32. pregled)
+  const tol0 = tol;
   let tolP = tol;
   if (gol && dec) tolP = Math.max(tol, 0.5 * 10 ** -dec * (1 + 1e-9) + 1e-12);
   if (gol && dec) tol = Math.max(tol, 1.01 * 10 ** -dec);
   else if (gol && Math.abs(st - Math.round(st)) > 1e-6) tol = Math.max(tol, 0.51);
   if (r.dec) tol = Math.max(tol, 0.005 * Math.abs(st));
   if (priblizno) tol = Math.max(tol, 1e-5 * Math.max(1, Math.abs(st)));
+  // zaokrožitev, ki ne ohrani dveh veljavnih cifer (»0,00« za 0,001), ali zaokrožen končen decimalni zapis (»1,56« za 1,5625):
+  // potrditev le točne vrednosti (36. pregled)
+  if (gol && dec && (Math.abs(st) < 10 ** (1 - dec) || Math.abs(st * 1e6 - Math.round(st * 1e6)) < 1e-6)) tolP = tol0;
   const enak = r.vrednosti.some((v) => Math.abs(v - st) <= Math.max(tolP, !gol && r.dec ? 0.005 * Math.abs(st) : 0, priblizno ? 1e-5 * Math.max(1, Math.abs(st)) : 0));
   const razlicen = r.vrednosti.every((v) => Math.abs(v - st) > Math.max(tol, priblizno ? 1e-3 * Math.max(1, Math.abs(st)) : 0));
   return enak ? true : razlicen ? false : null;

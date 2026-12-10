@@ -67,3 +67,8 @@ test("35. pregled: več vrednosti za enim »=«, poševnica, tisočice s piko, �
     ["2^2x = 16, 2x = 4, x = 2", ""],
   ]) assert.equal(await korakEnacbe(t, { naloga, rok: rok() }), null, t);
 });
+
+test("36. pregled: zapis operacije v oklepaju ali za zvezdico, dvoumno deljenje: brez sodbe", { skip }, async () => {
+  for (const t of ["2x + 3 = 7   (−3)\n2x = 4", "x - 5 = 2 (+5)\nx = 7", "2x + 3 = 7 *(-1)\n-2x - 3 = -7", "x/2π = 1, x = 2π", "1/2x = 3, x = 1/6"])
+    assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
+});

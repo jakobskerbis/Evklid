@@ -6,7 +6,7 @@ import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
-import { dvoumenZapis, dvoumnaPotenca } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno } from "./naloga.js";
 import { relacijaNaloge } from "./resitev-naloge.js";
 import { TUTOR_NEVTRALNE } from "./sodba-oblika.js";
 
@@ -43,6 +43,9 @@ function relacija(del) {
   if (!s || !/[=<>≤≥]/.test(s) || dvoumenZapis(s) || /(?<![a-z])(?:log|lg)(?!_)/.test(s)) return null;
   // oznaka operacije na desni (»2x + 3 = 9 / -3«, »\qquad / :2«) ni del enačbe
   if (/\s\/\s*[-+−*:·×]?\s*[\w(]*\s*$|\|\s*[-+−*:·×]/.test(s)) return null;
+  // zapis operacije v oklepaju ali za zvezdico (»= 7 (−3)«, »= 2 (+5)«, »= 7 *(-1)«, »= 7 · 2«) in dvoumno deljenje
+  // (»1/2x«, »x/2π«): brez sodbe (36. pregled)
+  if (/\(\s*[-+−:·*×/]\s*[\d.,]+\s*\)\s*$|[*·×:]\s*\(\s*[-+−]?[\d.,]+\s*\)\s*$|=\s*[-−]?[\d.,]+\s+[·*×:]\s*[\d.,]+\s*$|\s\(\s*[-+−]\s*\d/.test(s) || deljenjeDvoumno(s)) return null;
   // veriga »f'(x) = 3x² − 6x = 0« ali »D = b² − 4ac = 1«: ime na začetku odpade, ostane zadnji par
   const deli = s.split(/=/);
   if (deli.length > 2) {

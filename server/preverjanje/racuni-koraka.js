@@ -7,7 +7,7 @@ import { value } from "../sodba-koraka.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
-import { dvoumenZapis } from "./naloga.js";
+import { dvoumenZapis, deljenjeDvoumno } from "./naloga.js";
 
 export const racuniKorakaOn = () => process.env.EVKLID_RACUNI_KORAKA === "1";
 
@@ -70,7 +70,7 @@ export function racun(del) {
     ut = m[2];
     s = m[1].trim();
   }
-  if (!RACUN.test(s.replace(FUNKCIJE, "")) || /\\/.test(s) || dvoumenZapis(s)) return null;
+  if (!RACUN.test(s.replace(FUNKCIJE, "")) || /\\/.test(s) || dvoumenZapis(s) || deljenjeDvoumno(s)) return null;
   // »2: 4 - 10 + 6« (oznaka) ali deljenje? brez sodbe
   if (/\d:\s|\s:\d/.test(s)) return null;
   // odstotek le kot samostojno število (»75 %«), nikoli v računu (»102 + 15 %« je okrajšava, ne 102,15)
@@ -153,6 +153,9 @@ function napakaVerige(deli, priblizno = false) {
     // golo število za golim (»x + 3 = 7 = 4«): površen zapis naslednjega koraka, ne račun
     if (a.gol && b.gol && !(a.u && b.u)) continue;
     if (a.gol && i > 0 && r[i - 1] === null) continue;
+    // površna tekoča veriga (»9 + 16 = √25 = 5«, »1/2 + 1/3 = 5/6 · 6 = 5«): desna stran računa z vrednostjo leve (36. pregled)
+    if (!a.gol && (b.s.match(/\d+(?:[.,]\d+)?/g) || []).some((u) => a.vrednosti.some((v) => Math.abs(v - value(u)) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
+    if (!a.gol && a.vrednosti.some((v) => { const f = /^\s*(\d+)\s*\/\s*(\d+)/.exec(b.s); return f && Math.abs(v - Number(f[1]) / Number(f[2])) <= 1e-9; })) continue;
     // »12/48 · 100 = 25 %«: šolski zapis odstotka (× 100 brez znaka %; 35. pregled)
     if (/%/.test(b.s) && !/%/.test(a.s) && a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - 100 * w) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
     if (razlicna(a, b, 1, 1, priblizno)) return { a, b };
@@ -180,8 +183,11 @@ function merilo(a, b) {
 const URA = /(?<![\d.,])\d{1,2}:[0-5]\d(?![\d.,])|(?<![\d.,])\d{1,2}\.[0-5]\d(?![\d.,]).*(?<![\d.,])\d{1,2}\.[0-5]\d(?![\d.,])|(?<!\p{L})(?:ura|ure|uri|ob)(?!\p{L})/u;
 
 export function racuniKoraka(text) {
-  const t = navaden(text);
+  let t = navaden(text);
   if (!t.trim() || t.length > 1500 || NEGACIJA.test(t)) return null;
+  // alineja ali minus na začetku vrstice (»- 3 + 4 = 7«) je dvoumna: brez sodbe; »• 2 · 7 = 14« odstranimo (36. pregled)
+  if (/^[ \t]*[-−–][ \t]+\S/m.test(t)) return null;
+  t = t.replace(/^[ \t]*[•*][ \t]+(?=\S)/gm, "");
   // periodična decimalka »0,1(6)«, »0,333…« ni produkt ali zaokrožitev (33. pregled)
   if (/\d[.,]\d*\(\d+\)|…|\.\.\./.test(t)) return null;
   // merilo načrta ali zemljevida (»Merilo 1 : 100, 4 cm = 4 m«): enakost ni pretvorba enot (35. pregled)

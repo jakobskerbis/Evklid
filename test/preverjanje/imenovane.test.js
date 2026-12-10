@@ -83,3 +83,20 @@ test("35. pregled: definicijsko območje z ∈ ali puščico, »2^2x«: brez sod
     ["f(2) = 8", "f(x) = 2^2x. Izračunaj f(2)."],
   ]) assert.equal(await sodi(t, naloga), null, t);
 });
+
+test("36. pregled: velika cela števila, zaokrožitev brez cifer, tretja točka, območje z besedami, »k =«: brez lažne sodbe", { skip }, async () => {
+  for (const [t, naloga] of [
+    ["s30 = 2^30 = 1073741824", "V geometrijskem zaporedju je a1 = 1 in q = 2. Izračunaj vsoto prvih 30 členov."],
+    ["f(0,1) = 0,00", "Dana je funkcija f(x) = x^3. Izračunaj f(0,1)."],
+    ["d = 5", "Dane so točke A(1, 1), B(4, 5) in C = (7, 9). Izračunaj razdaljo med A in C."],
+    ["d = 10", "Mravlja leze iz točke A(1, 1) v točko B(4, 5) in nazaj. Kolikšno razdaljo prepleze?"],
+    ["f(1/2) = 2", "f(x) = 2x + 1, kjer je x celo število. Izračunaj f(1/2)."],
+    ["f(-2) = 5", "f(x) = x^2 + 1 za x med 1 in 4. Izračunaj f(-2)."],
+    ["a4 = 162", "Za k = 4 izračunaj člen a4 geometrijskega zaporedja z a1 = 6 in q = 3."],
+    ["f(2) = π", "Dana je funkcija f(x) = x/2π. Izračunaj f(2)."],
+  ]) {
+    const v = await sodi(t, naloga);
+    // »2^30 = 1073741824« za s30 je napaka (prava vsota 1073741823), nikoli potrditev
+    assert.ok(v === null || (t === "a4 = 162" && v.status === "pravilno") || (t.startsWith("s30") && v.wrong), `${t} | ${naloga}`);
+  }
+});
