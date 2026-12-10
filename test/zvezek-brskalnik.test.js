@@ -477,7 +477,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       // Barva in debelina: en gumb, okence v zaslonu, izbira ga zapre.
       await p.locator("[data-slog]").click();
       const okno = await vZaslonu(".zv-slog button");
-      assert.equal(okno.length, 8, "tri barve, dve debelini, paleta, samo pisalo, e-papir");
+      assert.equal(okno.length, 9, "tri barve, dve debelini, paleta, samo pisalo, e-papir, barva papirja");
       for (const x of okno) assert.ok(x.ok, `okence: ${x.sel}`);
       await p.locator('[data-debelina="1"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -489,7 +489,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       assert.equal(await p.locator("[data-slog] .zv-slog-radirka svg").count(), 1);
       await p.locator("[data-slog]").click();
       const radOkno = await vZaslonu(".zv-slog button");
-      assert.equal(radOkno.length, 6, "le del, tri velikosti, samo pisalo, e-papir");
+      assert.equal(radOkno.length, 7, "le del, tri velikosti, samo pisalo, e-papir, barva papirja");
       for (const x of radOkno) assert.ok(x.ok, `okence radirke: ${x.sel}`);
       await p.locator('[data-radirka-v="0"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);

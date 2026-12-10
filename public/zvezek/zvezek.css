@@ -746,3 +746,25 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-pov-del h3 { margin: 12px 0 6px; font-size: 1rem; }
 .zv-pov-lekcije { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .zv-pov-lekcije .zv-kazalo-ime { white-space: normal; }
+/* Barva papirja (funkcija 26): izbira na napravi (stran.js BARVE_PAPIRJA riše list); na temnem papirju svetlejši
+   Evklidov zapis, sveže poteze brez množenja (svetlo črnilo bi na temnem izginilo), naloge, grafi in tabele na
+   svetli kartici. Tisk in PDF ostaneta bela. */
+.zv-papir-temen .zv-sveze { mix-blend-mode: normal; }
+.zv-papir-temen .zv-predmeti { --zv-evklid: #7fdcaa; }
+.zv-papir-temen .zv-predmet[data-vrsta="korak"]:is([data-sodba="izgubljene"], [data-sodba="narobe"]) { color: #ff8a80; }
+.zv-papir-temen .zv-predmet[data-vrsta="korak"][data-sodba=""] { color: #b8c2d4; }
+.zv-papir-temen .zv-predmet:is([data-vrsta="graf"], [data-vrsta="tabela"], [data-vrsta="naloga"], [data-vrsta="foto"], [data-vrsta="vaja"]) {
+  --zv-evklid: #1E7F4F; background: #fffefb; border-radius: 4px;
+}
+.zv-papirji-barve { border: 0; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.zv-papir-barva { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; text-align: center; font-size: 0.85rem; line-height: 1.2; border-radius: var(--radius-sm); border: 1.5px solid transparent; cursor: pointer; }
+.zv-papir-barva input { position: absolute; opacity: 0; pointer-events: none; }
+.zv-papir-barva:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.zv-papir-barva:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zv-papir-vzorec { width: 44px; height: 58px; border-radius: 3px; border: 1px solid var(--border); background-image: linear-gradient(rgba(70, 110, 170, 0.35) 1px, transparent 1px); background-size: 100% 8px; }
+.zv-pv-kremen { background-color: #fffefb; }
+.zv-pv-bel { background-color: #fff; }
+.zv-pv-rumen { background-color: #fbf3d5; }
+.zv-pv-temen { background-color: #1d2330; background-image: linear-gradient(rgba(150, 180, 230, 0.45) 1px, transparent 1px); }
+.dark .zv-papir-vzorec { border-color: #6b7a90; }
+.zv-pv-auto { background: linear-gradient(135deg, #fffefb 50%, #1d2330 50%); }
