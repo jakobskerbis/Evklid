@@ -423,7 +423,7 @@ const TASK_FIX = new RegExp(
   "iu",
 );
 // Puščice med koraki (»2x = 6 -> x = 3«, »=>«) in pogoj diskriminante (»D = 1 > 0«, »D je pozitivna«) niso pogoj naloge.
-const NOT_FIX = /<=>|<=?=>|=>|->|-->|[→⇒⇔]|\\(?:Rightarrow|rightarrow|to|implies|iff|Leftrightarrow)(?![a-zA-Z])|(?<![a-zA-Z])D\s*(?:=[^,;<>≤≥\n]*)?[<>≤≥≠]\s*0|(?<!\p{L})(?:D|diskriminant\p{L}*)\s+(?:je\s+)?(?:pozitiv|negativ)\p{L}*/giu;
+const NOT_FIX = /<=>|<=?=>|=>|-+>|[→⇒⇔]|\\(?:Rightarrow|rightarrow|to|implies|iff|Leftrightarrow)(?![a-zA-Z])|(?<![a-zA-Z])D\s*(?:=[^,;<>≤≥\n]*)?[<>≤≥≠]\s*0|(?<!\p{L})(?:D|diskriminant\p{L}*)\s+(?:je\s+)?(?:pozitiv|negativ)\p{L}*/giu;
 const NUM_RE = String.raw`[-+]?\d+(?:[.,]\d+)?(?:\/\d+)?`;
 
 // Enačbe v neznanki v sporočilu, tudi med besedami (»pa 3x + 5 = 20?«, »x - 3 = 0 ali x - 2 = 0«).
