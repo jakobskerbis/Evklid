@@ -126,6 +126,8 @@ test("alarm in Straža: porabljena kvota je alarm »posta«, 80 % opozorilo", ()
   const s2 = presojaStanja({ ...osnova, posta: posta(kvota(85)) });
   assert.ok(s2.opozorila.some((n) => /80 % kvote/.test(n)), JSON.stringify(s2));
   assert.ok(!s2.napake.some((n) => /kvota/.test(n)));
+  const s3 = presojaStanja({ ...osnova, posta: posta({ napaka: true, meja: { dnevno: 100, mesecno: 3000 }, izcrpana: null, premor: false }) });
+  assert.ok(s3.opozorila.some((n) => /števci kvote niso dosegljivi/.test(n)), JSON.stringify(s3));
 });
 
 test("SRV-002 na strežniku: tedenska poročila ne porabijo rezerve, novo geslo gre ven; po ponovnem zagonu velja isto", async () => {
