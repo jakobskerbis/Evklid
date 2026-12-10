@@ -77,7 +77,7 @@ test("shranjeni odgovori in hitri prvi korak: prošnja za rešitev ima svoj klju
   // Ključ dobi »b6« kot v načinu B (shranjeni odgovori z vodenjem se ne vrnejo).
   const t = "Izračunaj ploščino trikotnika s stranicami 3, 4 in 5. Reši mi to nalogo.";
   assert.match(cacheKey(t, st, "think"), /^[0-9a-f]{64}$/);
-  const src = fs.readFileSync(new URL("../../server/jedro/app-skupno.js", import.meta.url), "utf8");
+  const src = fs.readFileSync(new URL("../../server/poti/app-skupno.js", import.meta.url), "utf8");
   const fn = src.slice(src.indexOf("export function cacheKey("), src.indexOf("export const POSODOBITEV_TEXT"));
   assert.match(fn, /\|\| asksForSolution\(norm\)\) parts\.push\("b6"\)/);
   const prev = process.env.EVKLID_HITRI_KORAK;

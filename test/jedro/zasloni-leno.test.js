@@ -51,8 +51,8 @@ test("prvo odprtje: moduli drugih zaslonov niso v statičnem grafu, varnostni za
     assert.doesNotMatch(src, /from "\.\/i18n\.js"/, `${u}: uvozi cel slovar (i18n.js)`);
     for (const m of src.matchAll(/["'`]([A-Za-z][\w-]*(?:\.[\w-]+)+)["'`]/g)) if (SL[m[1]] !== undefined) assert.ok(jedro.has(m[1]) || del.has(m[1]), `${u}: ${m[1]} ni ne v jedru ne v delu`);
   }
-  // Strežnik jih po zagonu vnaprej stisne (server/jedro/app-staticno.js ZASLONI_POZNEJE), kot datoteke prvega odprtja.
-  const srv = fs.readFileSync(path.join(ROOT, "server", "jedro", "app-staticno.js"), "utf8");
+  // Strežnik jih po zagonu vnaprej stisne (server/poti/app-staticno.js ZASLONI_POZNEJE), kot datoteke prvega odprtja.
+  const srv = fs.readFileSync(path.join(ROOT, "server", "poti", "app-staticno.js"), "utf8");
   const pozneje = srv.match(/const ZASLONI_POZNEJE = \[([^\]]*)\]/)[1];
   for (const u of ["vadnica.js", "racun.js", "kalkulator-zaslon.js", "schedule.js", "flashcards.js", "corner.js", "laboratorij.js", "pilot-naloge.js", "odpri.js", "chat-settings.js", "prijave.js"]) assert.ok(pozneje.includes(`"${u}"`), u);
 });

@@ -74,15 +74,15 @@ import { stanjePreverjevalnikov } from "./jedro/preverjevalniki.js";
 import { startStiskaObvestila, mountStiske, prejemnikStarsa } from "./instruktor/stiska-obvestilo.js";
 import { createVrsta } from "./poraba/vrsta-ai.js";
 import { INSTANCE, mountOldLinkRedirect, securityHeaders, POLJA_OBRAZCA, POLJA_ZETONA } from "./jedro/app-varnost.js";
-import { namestiStaticno } from "./jedro/app-staticno.js";
-import { namestiTisk } from "./jedro/app-poti-tisk.js";
-import { namestiUcence } from "./jedro/app-poti-ucenci.js";
-import { namestiPogovore } from "./jedro/app-poti-pogovori.js";
-import { namestiUcenje } from "./jedro/app-poti-ucenje.js";
+import { namestiStaticno } from "./poti/app-staticno.js";
+import { namestiTisk } from "./poti/app-poti-tisk.js";
+import { namestiUcence } from "./poti/app-poti-ucenci.js";
+import { namestiPogovore } from "./poti/app-poti-pogovori.js";
+import { namestiUcenje } from "./poti/app-poti-ucenje.js";
 // Izvozi, ki so bili prej v tej datoteki (uvozniki v server/, scripts/ in test/ jih uvažajo od tu).
-export { cacheKey, POSODOBITEV_TEXT } from "./jedro/app-skupno.js";
+export { cacheKey, POSODOBITEV_TEXT } from "./poti/app-skupno.js";
 export { CSP, PERMISSIONS_POLICY, POLJA_OBRAZCA, POLJA_ZETONA } from "./jedro/app-varnost.js";
-export { SLIKE_3D_CACHE } from "./jedro/app-staticno.js";
+export { SLIKE_3D_CACHE } from "./poti/app-staticno.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Jezik pogovora v nelatinični pisavi (ru, uk, ar, el, hi, zh …); neznano ali prazno = slovenščina (latinica).
@@ -247,9 +247,9 @@ export function createApp(store, opts = {}) {
   // Skupni kontekst za module createApp (server/jedro/app-*.js), zgrajen enkrat in dopolnjen, ko so vrednosti določene.
   // Spremenljivke, ki se pozneje spremenijo (ustno, stiskaObvestila, zaustavljanje), so v app-poti-pogovori.js z getterjem in setterjem.
   const ctx = { store, opts, accounts };
-  const { filesVersion } = namestiStaticno(app, ctx); // statične datoteke in vstopna stran (server/jedro/app-staticno.js)
+  const { filesVersion } = namestiStaticno(app, ctx); // statične datoteke in vstopna stran (server/poti/app-staticno.js)
 
-  namestiTisk(app, ctx); // učbenik za tiskanje in PDF (server/jedro/app-poti-tisk.js)
+  namestiTisk(app, ctx); // učbenik za tiskanje in PDF (server/poti/app-poti-tisk.js)
 
   const busy = new Set(); // pogovori, ki trenutno čakajo na odgovor
   // Odprti odgovori v klepetu za zaustavitev strežnika (server/index.js, SIGTERM ob objavi): zaustaviOdgovore takoj
@@ -376,10 +376,10 @@ export function createApp(store, opts = {}) {
     tokovi, vrstaAi, streamFn, answerModelOf, liveReviewOn, liveFixOn, verifyLive, verifyHold, settleLater, runVerify, knowledge, intParam, readFn,
     readCalcFn,
   });
-  Object.assign(ctx, namestiUcence(app, ctx)); // /api/config, učenci, novi pogovori (server/jedro/app-poti-ucenci.js)
-  namestiPogovore(app, ctx); // pogovori in sporočila instruktorju (server/jedro/app-poti-pogovori.js)
+  Object.assign(ctx, namestiUcence(app, ctx)); // /api/config, učenci, novi pogovori (server/poti/app-poti-ucenci.js)
+  namestiPogovore(app, ctx); // pogovori in sporočila instruktorju (server/poti/app-poti-pogovori.js)
 
-  namestiUcenje(app, ctx); // učne poti, učbenik, kartice, izpiti, naloge, XP (server/jedro/app-poti-ucenje.js)
+  namestiUcenje(app, ctx); // učne poti, učbenik, kartice, izpiti, naloge, XP (server/poti/app-poti-ucenje.js)
 
   // --- tedenske lige, razredi in skupine prijateljev ---
   const avatars = new Avatars(store.db);
