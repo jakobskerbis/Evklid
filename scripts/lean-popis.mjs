@@ -9,7 +9,8 @@
 //   relacije (zaokrožena vrednost, ne točna trditev);
 // - generatorji nalog: vsak generator je ena trditev (obrazec, po katerem izračuna pravilni odgovor);
 // - pravila jedra: vsak izrek Lean, ki ga navaja sodba jedra (server/preverjanje/jedro*).
-// Dokazana: vrstica lekcije vsebuje citat (»besedilo«) izreka iz lean/trditve.json; pravilo jedra ima izrek v
+// Dokazana: vrstica lekcije vsebuje citat (»besedilo«, vsaj 15 znakov brez presledkov) izreka iz lean/trditve.json;
+// pravilo jedra ima izrek v
 // lean/Evklid/Jedro/MaturaVR.lean; generator ima povezavo na izrek (danes je ni nobene).
 // Uporaba: node scripts/lean-popis.mjs [--json]
 import fs from "node:fs";
@@ -41,10 +42,12 @@ export function trditveLekcije(besedilo, citati = []) {
   return out;
 }
 
-/** Ali je vrstica dokazana: vsebuje citat izreka (ali citat vsebuje vrstico). */
+// citat, krajši od tega (brez presledkov), je preveč splošen (»($9$.)«), da bi z njim vrstico šteli za dokazano
+const NAJKRAJSI_CITAT = 15;
+/** Ali je vrstica dokazana: vsebuje dovolj dolg citat izreka. */
 export function dokazana(vrstica, citati) {
   const n = normaliziraj(vrstica);
-  return citati.some((c) => c.length >= 3 && (n.includes(c) || c.includes(n)));
+  return citati.some((c) => c.length >= NAJKRAJSI_CITAT && n.includes(c));
 }
 
 function lekcije() {
@@ -97,19 +100,18 @@ export async function popis() {
     poPredmetu[k] = (poPredmetu[k] || 0) + 1;
   }
   for (const [k, n] of Object.entries(poPredmetu)) dodaj(k, n, 0, false);
-  // pravila jedra: izreki, ki jih navajajo sodbe jedra, in ali obstajajo v lean/Evklid/Jedro/MaturaVR.lean
+  // pravila jedra: izreki, ki jih navajajo sodbe jedra (server/preverjanje/jedro*.js in jedro/*.js), in ali obstajajo
   const lean = fs.readFileSync(path.join(ROOT, "lean", "Evklid", "Jedro", "MaturaVR.lean"), "utf8");
+  const vsiIzreki = new Set([...lean.matchAll(/^(?:theorem|lemma)\s+([a-z]{3}_\d{3})\b/gm)].map((m) => m[1]));
   const imena = new Set();
-  for (const dir of ["jedro", "."]) {
-    const d = path.join(ROOT, "server", "preverjanje", dir);
-    for (const f of fs.readdirSync(d)) {
-      if (!/^jedro.*\.js$|\.js$/.test(f) || (dir === "." && !f.startsWith("jedro"))) continue;
-      const src = fs.readFileSync(path.join(d, f), "utf8");
-      for (const m of src.matchAll(/["']([a-z]{3}_\d{3})["']/g)) imena.add(m[1]);
-    }
-  }
-  const dokazanaPravila = [...imena].filter((i) => new RegExp(`^(?:theorem|lemma)\\s+${i}\\b`, "m").test(lean));
-  dodaj("pravila jedra", imena.size, dokazanaPravila.length, false);
+  const P = path.join(ROOT, "server", "preverjanje");
+  const datoteke = [
+    ...fs.readdirSync(P).filter((f) => /^jedro.*\.js$/.test(f)).map((f) => path.join(P, f)),
+    ...fs.readdirSync(path.join(P, "jedro")).filter((f) => f.endsWith(".js")).map((f) => path.join(P, "jedro", f)),
+  ];
+  for (const f of datoteke) for (const m of fs.readFileSync(f, "utf8").matchAll(/["']([a-z]{3}_\d{3})["']/g)) imena.add(m[1]);
+  dodaj("pravila jedra (navedena v sodbi)", imena.size, [...imena].filter((i) => vsiIzreki.has(i)).length, false);
+  podrocja.izrekovJedra = vsiIzreki.size;
   return podrocja;
 }
 
@@ -120,11 +122,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log("področje\ttrditev\tdokazanih\tdelež (večje je boljše)\tlekcij z dokazom");
     let vs = 0, ds = 0;
     for (const [k, v] of Object.entries(p).sort()) {
+      if (typeof v !== "object") continue;
       vs += v.trditev;
       ds += v.dokazanih;
       const l = v.lekcij ? `${v.lekcijZDokazom}/${v.lekcij}` : "–";
       console.log(`${k}\t${v.trditev}\t${v.dokazanih}\t${((100 * v.dokazanih) / v.trditev).toFixed(1)} %\t${l}`);
     }
     console.log(`skupaj\t${vs}\t${ds}\t${((100 * ds) / vs).toFixed(1)} %`);
+    console.log(`(izrekov v lean/Evklid/Jedro/MaturaVR.lean: ${p.izrekovJedra}; sodba jih navaja ${p["pravila jedra (navedena v sodbi)"].trditev}; pregled zvestobe šolski matematiki je še odprt)`);
   }
 }
