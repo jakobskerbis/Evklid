@@ -34,12 +34,14 @@ const nicNe = (text, type = "other") => ({ ok: false, reason: "unsupported", goa
 
 // Imena funkcij in oznake, ki niso besede (»sin x«, »x^2 dx«).
 const NE_BESEDE = new Set(["sin", "cos", "tan", "tg", "cot", "ctg", "ln", "log", "lg", "exp", "sqrt", "abs", "pi", "oo", "lim", "arcsin", "arccos", "arctan", "arcctg", "arccot", "arctg", "sinh", "cosh", "tanh", "sec", "csc", "cosec", "sgn", "sign"]);
+const KRATKE = new Set(["od", "do", "je", "in", "na", "za", "ki", "po", "iz", "so", "se", "ga", "ne", "of", "to", "is", "by", "or", "if", "da", "di", "il", "la", "le", "et", "ou", "en", "im", "um", "zu", "ja", "és", "ha", "ez", "az"]);
 // Beseda med presledki (»od«, »je«, »koliko«): naloge z besedami osnovni reševalnik bere kot zmnožek neznank
 // (»15 % od 240« → »36do«, meritev 10. 12.), zato jih lokalno ne rešujemo.
 function imaBesedo(t) {
   for (const m of t.matchAll(/(?<=^|\s)([A-Za-zčšžćđČŠŽĆĐ]{2,})(?=[\s:.,;!?]|$)/g)) {
     const w = m[1].toLowerCase();
-    if (!NE_BESEDE.has(w)) return true;
+    // dve črki sta navadno zmnožek (»Cx«, »ab«), razen kratkih besed (»od«, »je«, »in«, »of« …)
+    if (!NE_BESEDE.has(w) && (w.length > 2 || KRATKE.has(w) || /^d[a-z]$/.test(w))) return true; // »x^2 dx« brez ∫
   }
   return false;
 }
@@ -69,6 +71,24 @@ export function pripravi(text) {
 const INTEGRAL = /^\s*(?:∫|\\int(?![a-z]))/;
 const LIMITA = /^\s*\\?lim(?![a-z])/;
 
+function ujemaSe(t, r) {
+  try {
+    const m = /^(?:[^=]*=\s*)?(-?[\d\s\\,{}]+(?:\{,\}\d+)?)(?:\^\{?\\circ\}?)?\s*$/.exec(String(r.answer?.tex ?? "").replace(/^\\approx\s*/, ""));
+    if (!m) return true; // ni samo število (npr. stopinje in radiani skupaj): pustimo, kot je
+    const shown = Number(m[1].replace(/\\,|\s/g, "").replace("{,}", "."));
+    const ast = parse(prep(t));
+    // prikazano je na 4 decimalke: odstopanje do pol zadnjega mesta (in relativna rezerva za velika števila)
+    // »0« le, kadar je vrednost 0 do zaokrožitvene napake vsote (sin 150° + cos 120°), ne zelo majhno število (1/20!, e^(−60))
+    const cleni = (n, o) => (n.k === "+" || n.k === "-" ? cleni(n.a, o) + cleni(n.b, o) : n.k === "grp" ? cleni(n.a, o) : Math.abs(compile(n, o)({})));
+    return [{}, { deg: true }].some((o) => {
+      const v = compile(ast, o)({});
+      if (!Number.isFinite(v) || Math.abs(v - shown) > 5.1e-5 + 1e-9 * Math.abs(v)) return false;
+      return shown !== 0 || Math.abs(v) <= 1e-12 * cleni(ast, o);
+    });
+  } catch {
+    return true;
+  }
+}
 // Zapisi, ki jih razčlenjevalnik bere drugače, kot jih učenec najverjetneje misli (neodvisni pregled 10. 12.): dodatne poti
 // jih ne rešujejo, ostanejo osnovnemu reševalniku ali AI.
 //   log3(x)       log₃ x ali log(3x)
@@ -76,14 +96,20 @@ const LIMITA = /^\s*\\?lim(?![a-z])/;
 //   a/1/7         razčlenjevalnik bere a / (1/7)
 //   √72/16        razčlenjevalnik bere √(72/16)
 //   ∫_0^12x dx    v TeX je zgornja meja 1, ne 12
+//   log 2(x)      log₂ x ali log(2x) (»log 100« je desetiški logaritem in ostane)
+//   √2/2          razčlenjevalnik bere √(2/2) = 1
+//   2. 2x+3=7     številka naloge, ne zmnožek
+// Velja tudi za osnovni reševalnik (zaslon Skeniraj): ti zapisi gredo AI.
 function dvoumno(t) {
   const s = String(t);
-  if (/(?<![A-Za-z])(?:log|lg|ln)\d/.test(s)) return true;
+  if (/(?<![A-Za-z])(?:log|lg|ln)\d/.test(s) || /(?<![A-Za-z])(?:log|lg|ln)\s*\d+(?:[.,]\d+)?\s*\(/.test(s)) return true;
+  if (/(?<![A-Za-z])sqrt\s+\d/.test(s)) return true;
+  if (/^\s*\d+[.)]\s+\S/.test(s)) return true;
   if (/(?<![A-Za-z])log\s*\([^()]*\d,\d/.test(s)) return true;
-  if (/√\s*\d+(?:[.,]\d+)?\s*\//.test(s)) return true;
-  if (/[_^]\d{2,}[A-Za-z(]/.test(s)) return true;
+  if (/√\s*\d+(?:[.,]\d+)?\s*\/\s*\d/.test(s)) return true;
+  if (INTEGRAL.test(s) && /[_^]\d{2,}[A-Za-z(]/.test(s)) return true;
   try {
-    if (/\/\s*\(\d+\/\d+\)/.test(prep(s))) return true;
+    if (/(?<![)\s])\s*\/\s*\(\d+\/\d+\)/.test(prep(s).replace(/\)\s+\//g, ")/"))) return true;
   } catch {}
   return false;
 }
@@ -105,9 +131,12 @@ export function solve(text, opts = {}) {
   }
   const t = pripravi(t0);
   if (t === null) return nicNe(text, "words");
+  if (dvoumno(t)) return nicNe(t, "error");
   const r = osnova(t, opts);
+  // Številski izid računa, ki se ne ujema z vrednostjo naloge (»1/20!« → »0«): ne pokažemo ga.
+  if (r.ok && r.kind === "arith" && r.status === "numeric" && !ujemaSe(t, r)) return nicNe(t, "arith");
   // Varovala osnovnega reševalnika (nejasno ali predolgo število) veljajo tudi za dodatne poti (neodvisni pregled 10. 12.).
-  if (r.ok || unclearNumber(t) || bigLiteral(t) || dvoumno(t)) return r;
+  if (r.ok || unclearNumber(t) || bigLiteral(t)) return r;
   for (const pot of POTI) {
     let x = null;
     try {
@@ -345,6 +374,8 @@ function potFunkcija(t, opts) {
   if (!m || !new RegExp(`(?<![A-Za-z])${m[2]}(?![A-Za-z])`).test(m[3])) return null;
   // rekurzija (»f(x) = f(x − 1) + 2«, »a(n) = a(n−1) + 3«): ime funkcije na desni ni zmnožek
   if (new RegExp(`(?<![A-Za-z])${m[1]}(?![A-Za-z])`).test(m[3])) return null;
+  // druga črka pred oklepajem (»F(x) + 1«, »M(H2O)·x«) ni zmnožek, če ni znana funkcija
+  for (const k of m[3].matchAll(/([A-Za-z]+)\s*\(/g)) if (!/^(sin|cos|tan|tg|cot|ctg|ln|log|lg|exp|sqrt|abs|arcsin|arccos|arctan|arctg|sinh|cosh|tanh)$/.test(k[1])) return null;
   const info = analyze(m[3]);
   if (info.v && info.v !== m[2]) return null;
   const r = solve(m[3], opts);

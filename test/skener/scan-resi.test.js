@@ -80,7 +80,7 @@ test("neodvisna pregleda 10. 12.: dvoumni ali nejasni zapisi gredo AI, ne dobijo
     "√(12 34)", "|x - 12 34| = 5", "1.2.3 + sqrt(4)", "sqrt(100000000000000000001)", "2^x = 9007199254740993", "∫_0^1 9007199254740993 x dx",
     "log3(x)=2", "log5(x)=2", "log(x+0,5)=0", "log(2x+1,5)=0", // log₃ ali log(3x); decimalna vejica ali osnova (AUDIT-127)
     "a(n) = a(n-1) + 3", "f(x) = f(x-1) + 2", "f(x) = 2f(x)", // rekurzija ni zmnožek
-    "∫_0^12x dx", "√72/16", "log(1/3,3) / 1 / 7", "V(9,8)/21!", "Odgovor: 3 1/3", "Izračunaj ∫ od 0 do 2 x^2 dx", "a_{10} = 21",
+    "∫_0^12x dx", "√72/16", "√2/2", "3√8/2", "sqrt 2/2", "log 2(x) = 3", "log 10(100)", "a / 1 / 7", "x ÷ 2 ÷ 3 = 1", "2. 2x+3=7", "1/20!", "e^(-60)", "f(x) = F(x) + 1", "x^2 dx", "log(1/3,3) / 1 / 7", "V(9,8)/21!", "Odgovor: 3 1/3", "Izračunaj ∫ od 0 do 2 x^2 dx", "a_{10} = 21",
   ]) assert.equal(solve(t).ok, false, `${t}: ${solve(t).answer?.tex}`);
   // dvojni indeks iz korakov osnovnega reševalnika (x_{1,2}) se ne pokvari v V_{1}_{1,2}
   const r = solve("V_1^2 - 5V_1 + 6 = 0");
@@ -90,6 +90,12 @@ test("neodvisna pregleda 10. 12.: dvoumni ali nejasni zapisi gredo AI, ne dobijo
   assert.equal(solve("f(x) = sin(3x)").problemTex.match(/f\(x\)/g).length, 1);
   assert.equal(ans("(x+1)/(x^2-1)"), "\\frac{1}{x - 1},\\quad x \\ne -1,\\ x \\ne 1");
   assert.equal(ans("nCr(5,2)/2/5"), "1");
+  // to ostane: desetiški logaritem s presledkom, ulomek deljen z ulomkom, zmnožek dveh črk, koren deljen s korenom
+  assert.equal(solve("log 100").answer.tex, "2");
+  assert.equal(ans("6/8 ÷ 4/9"), "\\frac{27}{16}");
+  assert.equal(ans("x^2 + Cx + C"), "Cx + x^{2} + C");
+  assert.equal(ans("√16 / √4"), "2");
+  assert.equal(ans("log_10(x)=2"), "x = 100");
 });
 
 test("kjer osnovni reševalnik zna, je izid enak", () => {
