@@ -14,7 +14,7 @@ Mera: vrstice v ponovnem pregledu, manjše je boljše, cilj 0 (merilo PRO-1).
 | AUDIT-092 | P1 | Klepet, sodba koraka | #1190 (`b7b9853d`) | `test/practice/dolgi-minus-naloga.test.js`, `test/preverjanje/sodba-koraka.test.js` |
 | AUDIT-105 | P1 | Inštruktor in skener, mešana števila v nalogi | #1246 (`fb9bec8c`) | `test/practice/mesana-stevila.test.js`, `test/preverjanje/sodba-cas.test.js` |
 | AUDIT-181 | P1 | Skener, vpisana naloga C(n,k), lažna potrditev | #1407 (`bdc49afa`) | `test/skener/scan-kombinatorika-cilj.test.js` |
-| AUDIT-187 | P1 | Lokalni reševalnik solvecore (skener, inštruktor, kalkulator) | #1461 (`15525d78`) | test v #1461 |
+| AUDIT-187 | P1 | Lokalni reševalnik solvecore (skener, inštruktor, kalkulator) | #1461 (`15525d78`), #1465 (`4114426a`), #1467 (`52d716b0`) | testi v #1461, #1465, #1467 |
 | AUDIT-185 | P1 | Klepet, sodba kode proti odgovoru modela | #1449 (`?`) | `test/preverjanje/popravek-ob-meji.test.js` |
 | AUDIT-014 | P2 | Grafični kalkulator, drsniki | #948 (`b50209ba`) | `test/kalkulator/drsnik-majhne.test.js` |
 | AUDIT-031 | P2 | Kalkulator, enačbe | #968 (`f9d1e3ca`) | `test/skripte/revizija-stanje.test.js` |
