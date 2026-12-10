@@ -687,6 +687,7 @@ export const PATHS = {
         "Periodni sistem | periodične lastnosti, elektronegativnost",
         "Kemijske vezi | ionska, kovalentna, kovinska, polarnost",
         "Medmolekulske sile | vodikova vez, vpliv na lastnosti",
+        "Kristali in trdne snovi | ionski, molekulski, kovalentni in kovinski kristali, amorfne snovi, uvrščanje snovi po formuli, lastnosti kristalov, alotropija diamanta in grafita, koordinacijsko število, strukturi NaCl in CsCl",
       ]],
       ["Kemijsko računanje", [
         "Množina snovi | mol, molska masa, Avogadrova konstanta",

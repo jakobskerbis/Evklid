@@ -21,8 +21,8 @@ veljajo za vse kandidate.
 sklopa po vrstnem redu v katalogu) in služi le za sklicevanje v razdelkih »Vrzeli za 4. letnik« in »Načrt
 dopolnitev (10. 12. 2026)«.
 
-**Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (38 lekcij;
-ob prvi oceni 34).
+**Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (39 lekcij;
+ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: osnutek`).
 KEM-OS-8/9 (osnovna šola) in KEM-TEK-SS (tekmovalni sklop za Preglovo priznanje in olimpijado, ni del poti splošne
 gimnazije) sta navedena le, kadar sta edino pokritje.
 
@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 195 (79,9 %), delno: 30 (12,3 %), manjka: 17 (7,0 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 204 (83,6 %), delno: 23 (9,4 %), manjka: 15 (6,1 %), snov OŠ: 2 (0,8 %).
+Po vseh 22 dopolnitvah, pred novo lekcijo K7: da 195 (79,9 %), delno 30 (12,3 %), manjka 17 (7,0 %), OŠ 2 (0,8 %).
 Po dopolnitvah K22, K24 in K25, pred K26, K27 in K30: da 187 (76,6 %), delno 38 (15,6 %), manjka 17 (7,0 %), OŠ 2 (0,8 %).
 Po dopolnitvah K18 in K19, pred K22, K24 in K25: da 176 (72,1 %), delno 47 (19,3 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
 Po dopolnitvah K14, K15, K16 in K17, pred K18 in K19: da 167 (68,4 %), delno 56 (23,0 %), manjka 19 (7,8 %), OŠ 2 (0,8 %).
@@ -63,7 +64,7 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 |---|---|---|---|---|---|
 | 4.1 Uvod v varno eksperimentalno delo | 6 | 0 | 1 | 3 | 2 |
 | 4.2 Delci (gradniki) snovi | 14 | 14 | 0 | 0 | 0 |
-| 4.3 Povezovanje delcev (gradnikov) | 22 | 9 | 11 | 2 | 0 |
+| 4.3 Povezovanje delcev (gradnikov) | 22 | 18 | 4 | 0 | 0 |
 | 4.4 Množina snovi | 7 | 7 | 0 | 0 | 0 |
 | 4.5 Kemijska reakcija | 18 | 18 | 0 | 0 | 0 |
 | 4.6 Raztopine | 11 | 11 | 0 | 0 | 0 |
@@ -81,16 +82,16 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.18 Organske kisikove spojine | 35 | 26 | 4 | 5 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 5 | 0 | 0 | 0 |
-| **Skupaj** | **244** | **195** | **30** | **17** | **2** |
+| **Skupaj** | **244** | **204** | **23** | **15** | **2** |
 
-Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 133, delno 12, manjka 5, OŠ 2 (ob prvi oceni da 72, delno 51,
+Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 142, delno 5, manjka 3, OŠ 2 (pred novo lekcijo K7 da 133, delno 12, manjka 5, OŠ 2; ob prvi oceni da 72, delno 51,
 manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 62, delno 18, manjka 12 (pred dopolnitvami K26, K27 in K30 da 54, delno 26, manjka 12; pred dopolnitvami K22, K24 in K25 da 43, delno 35,
-manjka 14; nova lekcija organskega dela ni bila dodana). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20. Najšibkejši so
-zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
+manjka 14; nova lekcija organskega dela ni bila dodana). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20; nova lekcija K7 je v sklopu 4.3 zaprla kristale (4.3: da 18 od 22, prej 9). Najšibkejši so
+zdaj sklopi 4.1 (da 0 od 6) in 4.15 (1 od 6), v sklopu 4.3 ostaja oblika molekul (K4); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
-Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 22, delno 14, manjka 0, samo OŠ 1 (podrobno spodaj; ob prvi
-oceni 15, 18, 3, 1). Lekcije o pisanju poročila in o laboratorijskih veščinah iz poglavij 6.1 in 6.3 ni.
+Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 23, delno 13, manjka 0, samo OŠ 1 (podrobno spodaj; pred K7
+22, 14, 0, 1; ob prvi oceni 15, 18, 3, 1). Lekcije o pisanju poročila in o laboratorijskih veščinah iz poglavij 6.1 in 6.3 ni.
 
 ### Manjka
 
@@ -98,7 +99,6 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
 
 - **4.1** razlikovanje konstante in spremenljivke ter eksperimentalni pogoji (4.1.1); parametri izpostavljenosti
   nevarnim snovem (odmerek, trajanje, pogostost, način vstopa) (4.1.5); pomen LD50 (4.1.6).
-- **4.3** alotropija, diamant in grafit (4.3.19); strukturi NaCl in CsCl (4.3.22).
 - **4.14** hibridizacija ogljikovih atomov (4.14.2) (le v tekmovalnem KEM-TEK-SS/kemijska-vez-in-geometrija-molekul).
 - **4.15** pojmi substrat, reagent, intermediat, produkt, reakcijski pogoji (4.15.4).
 - **4.16** elektrofilne substitucije na benzenu (nitriranje, sulfoniranje, halogeniranje, alkiliranje, aciliranje) in
@@ -109,7 +109,7 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
   kromatografija aminokislin (4.19.10); izoelektrična točka (4.19.12); pomen esencialnih aminokislin (4.19.18).
 
 Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavke sklopov 4.6, 4.9, 4.11 in 4.13 ter
-4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«.
+4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«, ter 4.3.19 (diamant in grafit) in 4.3.22 (NaCl in CsCl), obe z novo lekcijo K7 zdaj »da«.
 
 
 ## Po sklopih
@@ -160,16 +160,16 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.3.10 opredeli polarizabilnost molekul | `KEM-SS-1/medmolekulske-sile` | da – polarizabilnost razložena, vprašanje z vrelišči halogenov (dopolnitev K6) |
 | *Vodikova vez* – 4.3.11 opredeli in prikaže vodikove vezi (tudi pri organskih spojinah) | `KEM-SS-1/medmolekulske-sile`, `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
 | 4.3.12 vpliv vodikovih vezi na fizikalne lastnosti | `KEM-SS-1/medmolekulske-sile` | da |
-| *Vrste kristalov* – 4.3.13 kristalinične in amorfne snovi, primeri amorfnih (steklo, plastika, škrob) | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – steklo kot amorfna snov proti kristalu kremena (en odstavek); plastika in škrob kot amorfni snovi ter rešeni primer ali vprašanje manjkajo |
-| 4.3.14 vrste kristalov glede na delce v mreži in tip vezi | `KEM-SS-1/kemijske-vezi` | delno – ionski kristal da; molekulski, kovalentni (atomski) in kovinski kristal niso opredeljeni kot vrste kristalov |
-| 4.3.15 iz formule uvrsti snov v vrsto kristala | `KEM-SS-1/kemijske-vezi` | delno – le ionsko proti molekulskemu; kovalentni kristali (diamant, SiO₂) manjkajo |
-| 4.3.16 primerja privlačne sile v ionskih, molekulskih in kovalentnih kristalih in vpliv na lastnosti | `KEM-SS-1/kemijske-vezi`, `KEM-SS-1/medmolekulske-sile` | delno – sol proti sladkorju da; kovalentni kristal ni vključen |
-| 4.3.17 razlike v lastnostih različnih vrst kristalov | `KEM-SS-1/kemijske-vezi` | delno – ionski in kovinski da, pregled vseh štirih vrst manjka |
+| *Vrste kristalov* – 4.3.13 kristalinične in amorfne snovi, primeri amorfnih (steklo, plastika, škrob) | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | da – mreža proti neredu, ostro tališče proti postopnemu mehčanju; steklo, plastika, škrob, bonbon; risba kremen proti steklu, vprašanje o steklu (nova lekcija K7) |
+| 4.3.14 vrste kristalov glede na delce v mreži in tip vezi | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-1/kemijske-vezi` | da – ionski, molekulski, kovalentni (atomski) in kovinski kristal po delcih in vezeh; vprašanje z delčnim prikazom joda (K7) |
+| 4.3.15 iz formule uvrsti snov v vrsto kristala | `KEM-SS-1/kristali-in-trdne-snovi` | da – tri vprašanja do vrste kristala z izjemami (C, Si, SiO₂, SiC); rešeni primer 1, vprašanje CO₂, SiO₂, MgCl₂, Cu (K7) |
+| 4.3.16 primerja privlačne sile v ionskih, molekulskih in kovalentnih kristalih in vpliv na lastnosti | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-1/medmolekulske-sile` | da – sile in tališča vseh vrst, »premisli« jod proti diamantu, razvrščanje H₂O, I₂, NaCl, SiO₂ po tališču (K7) |
+| 4.3.17 razlike v lastnostih različnih vrst kristalov | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-1/kemijske-vezi` | da – preglednica tališča in prevodnosti, trdota, topnost; rešeni primer s štirimi vzorci, vprašanje s snovjo X (MgO) (K7) |
 | 4.3.18 kovinska vez in njen vpliv na lastnosti kovin | `KEM-SS-1/kemijske-vezi` | da |
-| 4.3.19 alotropija, struktura, lastnosti in uporaba diamanta in grafita | – | manjka (grafit le kot elektroda in izjema pri prevodnosti) |
-| *Urejena zgradba trdnih snovi* – 4.3.20 koordinacijsko število v ionskih in kovinskih kristalih | `KEM-SS-1/kemijske-vezi` | delno – »vsak Na⁺ obkroža šest Cl⁻«, pojem koordinacijsko število in kovinski kristali manjkajo |
-| 4.3.21 zgradba kristalov na submikroskopski ravni | `KEM-SS-1/kemijske-vezi` | delno – le dvodimenzionalna shema NaCl |
-| 4.3.22 razlike med strukturama NaCl in CsCl | – | manjka |
+| 4.3.19 alotropija, struktura, lastnosti in uporaba diamanta in grafita | `KEM-SS-1/kristali-in-trdne-snovi` | da – alotropija, diamant (KŠ 4) in grafit (plasti, KŠ 3) z risbama, lastnosti in uporaba, vprašanje o prevodnosti (K7) |
+| *Urejena zgradba trdnih snovi* – 4.3.20 koordinacijsko število v ionskih in kovinskih kristalih | `KEM-SS-1/kristali-in-trdne-snovi` | da – KŠ 6 (NaCl) in 8 (CsCl), kovine 12 (tesni sklad) in 8 (Fe, Na); vprašanje z ravnino NaCl (K7) |
+| 4.3.21 zgradba kristalov na submikroskopski ravni | `KEM-SS-1/kristali-in-trdne-snovi` | da – osnovna celica, risbe celic NaCl in CsCl ter mrež diamanta in grafita, delčna prikaza joda in ravnine NaCl v vprašanjih (K7) |
+| 4.3.22 razlike med strukturama NaCl in CsCl | `KEM-SS-1/kristali-in-trdne-snovi` | da – KŠ 6 proti 8, razmerje polmerov (meji 0,414 in 0,732) z rešenim primerom NaCl in CsCl, MgO, vprašanje CsBr (K7) |
 
 ### 4.4 Množina snovi
 
@@ -478,7 +478,7 @@ lekcija razloži ozadje, potek, varnost in račun vaje, da učenec pripravi in n
 | 6 | Stehiometrija (termični razkroj KMnO₄, titracija vitamina C) | `KEM-SS-1/stehiometrija`, `KEM-SS-2/redoks-reakcije` | da |
 | 7 | Kemijska reakcija in energija (Fe + CuSO₄) | `KEM-SS-1/energija-pri-reakcijah` | delno – kalorimetrični račun (Q = m·c·ΔT) manjka |
 | 8 | Molekulske sile (izhlapevanje, izparilna toplota) | `KEM-SS-1/medmolekulske-sile` | da |
-| 9 | Lastnosti trdnih snovi (tališče, raztapljanje, prevodnost) | `KEM-SS-1/kemijske-vezi` | delno – vrste kristalov nepopolne (4.3); prevodnost raztopin je v `KEM-SS-2/elektroliti-in-ionske-reakcije` |
+| 9 | Lastnosti trdnih snovi (tališče, raztapljanje, prevodnost) | `KEM-SS-1/kristali-in-trdne-snovi`, `KEM-SS-1/kemijske-vezi` | da – štiri vrste kristalov po tališču, topnosti in prevodnosti, rešeni primer s štirimi vzorci brez nalepke (K7); prevodnost raztopin je v `KEM-SS-2/elektroliti-in-ionske-reakcije` |
 | 10 | Priprava raztopin (w, γ, c, redčenje, koncentriranje, nasičene raztopine, gostota) | `KEM-SS-1/raztopine`, `KEM-SS-1/topnost-in-sestava-raztopin` | da |
 | 11 | Vplivi na hitrost reakcije – kvalitativno | `KEM-SS-2/hitrost-reakcij` | da |
 | 12 | Hitrost reakcije – kvantitativno (Na₂S₂O₃ + HCl, razpad H₂O₂) | `KEM-SS-2/hitrost-reakcij` | da |
@@ -546,7 +546,7 @@ kot obstoječe lekcije. Vse nove lekcije pišeta in pregledata Opus (ali Fable),
    4.3.4, 4.3.5, 4.3.6, 4.3.8, 4.3.9, 4.3.10 (7 postavk). Vsebina: model odboja elektronskih parov za BeCl₂, BF₃, CH₄,
    NH₃, H₂O, CO₂, koti, vezni in nevezni pari, energija in dolžina enojne, dvojne, trojne vezi, indukcijske sile in
    polarizabilnost, pravila imen binarnih spojin. Hibridizacija ostane v organskem delu (predlog 11).
-5. **`KEM-SS-1/kristali-in-trdne-snovi`** – *Kristali in trdne snovi* (nova lekcija). Zapira 4.3.13, 4.3.14, 4.3.15,
+5. **`KEM-SS-1/kristali-in-trdne-snovi`** – *Kristali in trdne snovi* (nova lekcija; opravljeno 10. 12. 2026 kot K7). Zapira 4.3.13, 4.3.14, 4.3.15,
    4.3.16, 4.3.17, 4.3.19, 4.3.20, 4.3.21, 4.3.22 (9 postavk) ter ozadje vaje 9. Vsebina: kristalinične in amorfne
    snovi, ionski, molekulski, kovalentni, kovinski kristal, uvrščanje po formuli, alotropija (diamant, grafit),
    koordinacijsko število, NaCl proti CsCl.
@@ -689,18 +689,19 @@ Skupaj 22 dopolnitev, 57 postavk; opravljene vse (K2, K3, K5, K6, K8, K9, K10, K
 |---|---|---|---|---|---|---|
 | K1 | `KEM-SS-1/varno-eksperimentalno-delo` | *Varno eksperimentalno delo in osnove toksikologije* | 4.1.1, 4.1.2, 4.1.3, 4.1.4, 4.1.5, 4.1.6 | Spremenljivka in konstanta, pripomočki, tehnike ločevanja, piktogrami GHS, izpostavljenost, LD50; ozadje vaje 1. | 1 delno, 3 manjka, 2 OŠ | 6 |
 | K4 | `KEM-SS-1/oblika-molekul` | *Oblika molekul in energija vezi* | 4.3.3, 4.3.4, 4.3.5, 4.3.6 | Odboj elektronskih parov (BeCl₂, BF₃, CH₄, NH₃, H₂O), koti, modeli, dolžina in energija vezi. | 4 delno | 4 |
-| K7 | `KEM-SS-1/kristali-in-trdne-snovi` | *Kristali in trdne snovi* | 4.3.13, 4.3.14, 4.3.15, 4.3.16, 4.3.17, 4.3.19, 4.3.20, 4.3.21, 4.3.22 | Štiri vrste kristalov, amorfne snovi, diamant in grafit, koordinacijsko število, NaCl proti CsCl; vaja 9. | 7 delno, 2 manjka | 9 |
+| K7 – opravljeno 10. 12. 2026 | `KEM-SS-1/kristali-in-trdne-snovi` | *Kristali in trdne snovi* | 4.3.13, 4.3.14, 4.3.15, 4.3.16, 4.3.17, 4.3.19, 4.3.20, 4.3.21, 4.3.22 | Štiri vrste kristalov, amorfne snovi, diamant in grafit, koordinacijsko število, NaCl proti CsCl; vaja 9. | 7 delno, 2 manjka | 9 |
 | K20 | `KEM-SS-3/zgradba-organskih-molekul` | *Hibridizacija, formule in imena organskih spojin* | 4.14.2, 4.14.3, 4.14.4, 4.14.6, 4.14.7 | sp³, sp², sp; delitev skeletov; skeletne in empirične formule; etri, nitrili, nitro in ciano skupina. | 4 delno, 1 manjka | 5 |
 | K21 | `KEM-SS-3/mehanizmi-organskih-reakcij` | *Mehanizmi organskih reakcij* | 4.15.1, 4.15.2, 4.15.3, 4.15.4, 4.15.5, 4.16.4 | Elektrofil, nukleofil, radikal; homolitska in heterolitska prekinitev; substrat, reagent, shema; selektivnost halogeniranja. | 5 delno, 1 manjka | 6 |
 | K23 | `KEM-SS-3/areni-in-fenoli` | *Areni in fenoli* | 4.16.9, 4.18.3, 4.18.4 | Pet elektrofilnih substitucij na benzenu z imeni produktov; fenol proti alkoholu, fenolati, dokaz s FeCl₃. | 1 delno, 2 manjka | 3 |
 | K28 | `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` | *Lipidi, mila in detergenti* | 4.18.28, 4.18.29, 4.18.31, 4.18.32, 4.18.33, 4.18.34, 4.18.35 | Umiljivi in neumiljivi lipidi, voski, steroidi, žarkost, micele, mila proti detergentom; ozadje vaje 32. | 3 delno, 4 manjka | 7 |
 | K29 | `KEM-SS-3/aminokisline-in-beljakovine` | *Aminokisline in beljakovine* | 4.19.5, 4.19.9, 4.19.10, 4.19.11, 4.19.12, 4.19.13, 4.19.14, 4.19.16, 4.19.18 | Delitev, izoelektrična točka, ninhidrin, kromatografija, D/L, shema peptida, konjugirani proteini; vaji 33, 34. | 5 delno, 4 manjka | 9 |
 
-Skupaj 8 novih lekcij, 49 postavk.
+Skupaj 8 novih lekcij, 49 postavk; opravljena K7 (9 postavk).
 
 ### Učinek in vrstni red
 
 - Če so izvedeni vsi paketi, se »da« dvigne s 195 (stanje po vseh 22 dopolnitvah) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Po novi lekciji K7: 204 (83,6 %); do cilja 220 manjka še 16 postavk (na primer K21, K28 in K29: 204 + 22 = 226).
 - Samo dopolnitve (vse opravljene): 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
@@ -721,6 +722,10 @@ Skupaj 8 novih lekcij, 49 postavk.
   `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` 3326 besed (cilj 1300–2300; `check-lesson.js` opozori pri zadnji). Pregled je
   skrajšal dodano besedilo pri K27 (podvojeni opis glikozidnih vezi, segrevanje jodovice, ponovitev α/β v »Bolj natančno«);
   ostalo je v besedilu postavk. Razdelitev odloči j.
+- K7: nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` ima 2525 besed (cilj 1300–2300; `check-lesson.js` ne opozori,
+  meja opozorila je 2800). Devet postavk (štiri vrste kristalov, amorfne snovi, diamant in grafit, KŠ, NaCl proti CsCl)
+  ima vsaka razlago in vprašanje v »Preveri se« (8 vprašanj); povezave na `KEM-SS-1/kemijske-vezi` in
+  `KEM-SS-1/medmolekulske-sile` namesto ponovitve vezi. Lekcija je `stanje: osnutek` (pregleda 2 in 3 še nista narejena).
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in

@@ -371,6 +371,7 @@ export const EN = {
   "KEM-SS-1/periodni-sistem": "The periodic table | periodic trends, electronegativity",
   "KEM-SS-1/kemijske-vezi": "Chemical bonds | ionic, covalent, metallic, polarity",
   "KEM-SS-1/medmolekulske-sile": "Intermolecular forces | hydrogen bonding, effect on properties",
+  "KEM-SS-1/kristali-in-trdne-snovi": "Crystals and solids | ionic, molecular, covalent network and metallic crystals, amorphous solids, classifying a substance from its formula, properties of crystals, allotropy of diamond and graphite, coordination number, NaCl and CsCl structures",
   "KEM-SS-1/mnozina-snovi": "The mole | molar mass, Avogadro constant",
   "KEM-SS-1/stehiometrija": "Stoichiometry | calculations from equations, limiting reactant",
   "KEM-SS-1/plini": "Gases | molar volume, ideal gas equation",
