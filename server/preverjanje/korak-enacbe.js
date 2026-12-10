@@ -6,7 +6,7 @@ import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
-import { dvoumenZapis } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca } from "./naloga.js";
 import { relacijaNaloge } from "./resitev-naloge.js";
 import { TUTOR_NEVTRALNE } from "./sodba-oblika.js";
 
@@ -75,6 +75,9 @@ function relacija(del) {
 export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.now() + 1500, cas = casCheck } = {}) {
   const t = navaden(text).replace(/(\d)\.(?=\s)/g, "$1;");
   // sporočilo z nalogo (»Reši 2x = 6 in 3x = 12«): zapisi so lahko ločene naloge, ne izpeljava
+  // »x = 2, 3«, »x = 3 in -3« (več vrednosti za enim »=«), »x = 2 x = 3«, »x = 2 / x = 3«, tisočice s piko (»1.200«),
+  // »2^2x«: brez sodbe (35. pregled)
+  if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−]?\d+(?:[.,]\d+)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma)\s+)[-−]?\d|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga)) return null;
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
   const rel = [];
   for (const odsek of t.split(/\n|;|,\s+|\s+(?:in|ter|torej|zato|nato|potem|oziroma|sledi)\s+|\.\s+(?=\p{L})|→|⇒|=>/u)) {

@@ -77,3 +77,10 @@ test("34. pregled: tisočice v nalogi, namig o vmesni količini, druga enota: br
   assert.equal(await sodi("x = 100 €", "Televizor stane 500 €. Cena se zniža za 20 %. Koliko stane zdaj?"), null);
   assert.equal(await sodi("x = 11 €", "Izdelek stane z DDV (22 %) 61 €. Koliko stane brez DDV?", "Najprej izračunaj DDV."), null);
 });
+
+test("35. pregled: prepisani podatki naloge niso odgovor", { skip }, async () => {
+  assert.equal(await sodi("p = 20 %", "Po znižanju za 20 % stane 320 €. Koliko je stal prej?", "Zapiši podatke."), null);
+  assert.equal(await sodi("p = 20 %", "Po znižanju za 20 % stane 320 €. Koliko je stal prej?"), null);
+  assert.equal(await sodi("p = 5 %, n = 3, G = 1000 €", "Vložimo 1000 € po 5 % letni obrestni meri z letnim obrestovanjem. Koliko denarja bomo imeli po 3 letih?", "Najprej zapiši podatke."), null);
+  assert.equal(await sodi("Cena se zviša za 10 %, nato se zniža za 10 %", "Cena se je najprej zvišala za 10 %, nato pa znižala za 10 %. Za koliko odstotkov se je spremenila?"), null);
+});

@@ -91,7 +91,7 @@ function odstotki(n) {
     const p = num(m[2]) / 100;
     const f = NIZJE.test(m[1]) ? 1 - p : VISJE.test(m[1]) ? 1 + p : null;
     if (!f) return null;
-    return { v: num(m[3]) / f, izraz: `${num(m[3])}/(1 ${f < 1 ? "-" : "+"} ${num(m[2])}/100)`, enota: "€", ime: /^(?:x|c|p|C|C0|c0|cena|prej|prvotna\s+cena|osnovna\s+cena|prej\s+(?:je\s+)?stal\p{L}*|stal\p{L}*\s+prej|je\s+prej\s+stal\p{L}*)$/iu, opis: "osnovna cena" };
+    return { v: num(m[3]) / f, izraz: `${num(m[3])}/(1 ${f < 1 ? "-" : "+"} ${num(m[2])}/100)`, enota: "€", ime: /^(?:x|c|C|C0|c0|cena|prej|prvotna\s+cena|osnovna\s+cena|prej\s+(?:je\s+)?stal\p{L}*|stal\p{L}*\s+prej|je\s+prej\s+stal\p{L}*)$/iu, opis: "osnovna cena" };
   }
   // DDV
   if ((m = new RegExp(String.raw`z\s+DDV\s*\(?${N}\s*%\)?\s*${N}\s*€`, "iu").exec(n)) && Q(/^koliko\s+(?:stane|je\s+cena|znaša\s+cena)(?:\s+\p{L}+)?\s+brez\s+DDV\s*\??$/iu, q))
@@ -144,7 +144,7 @@ function rast(n) {
     const konec = navadno ? K * (1 + (p * L) / 100) : K * (1 + p / 100) ** L;
     const izraz = navadno ? `${K}*(1 + ${p}*${L}/100)` : `${K}*(1 + ${p}/100)**${L}`;
     if (Q(/^koliko\s+obresti\s+(?:dobimo|bomo\s+dobili|dobi|prejmemo|dobite|bo\s+dobil\p{L}*)\s+(?:v|po)\s+\d+\s+letih\s*\??$/iu, q)) return { v: konec - K, izraz: `${izraz} - ${K}`, enota: "€", ime: /^(?:o|O|obresti)$/u, opis: "obresti" };
-    if (Q(/^(?:koliko\s+(?:denarja\s+)?(?:bomo|bo|boste|bi)\s+(?:imeli|imel|imela)(?:\s+na\s+banki)?|kolikšn\p{L}*\s+(?:bo\s+)?(?:znesek|vsota|glavnica))\s+(?:čez|po)\s+\d+\s+letih\s*\??$/iu, q)) return { v: konec, izraz, enota: "€", ime: /^(?:K|G|Kn|K_?\{?\d+\}?|G_?\{?\d+\}?|x|znesek|vsota)$/u, opis: "končna vrednost" };
+    if (Q(/^(?:koliko\s+(?:denarja\s+)?(?:bomo|bo|boste|bi)\s+(?:imeli|imel|imela)(?:\s+na\s+banki)?|kolikšn\p{L}*\s+(?:bo\s+)?(?:znesek|vsota|glavnica))\s+(?:čez|po)\s+\d+\s+letih\s*\??$/iu, q)) return { v: konec, izraz, enota: "€", ime: /^(?:Kn|K_?\{?[1-9]\d*\}?|G_?\{?[1-9]\d*\}?|x|znesek|vsota)$/u, opis: "končna vrednost" };
   }
   return null;
 }
@@ -270,7 +270,7 @@ const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L
 // inštruktorjevo vprašanje: namig o metodi ali splošno vprašanje (»Kako izračunaš aritmetično sredino?«, »Uporabi sinusni
 // izrek.«). Brez sodbe, ko vprašanje vsebuje števila ali izraze (»Koliko je 15 % od $102$?«), sprašuje po drugi količini
 // (»Kolikšna je razlika?«) ali po delu (»vsota«, »prvo leto«).
-const DELNA = /(?<!\p{L})(?:vsot\p{L}*|razlik\p{L}*|vmesn\p{L}*(?! kot)|prv\p{L}*|drug\p{L}*|del|dela|delu|polovic\p{L}*|kvadrat\p{L}*|kateremu|katera|katero|obresti|odstot\p{L}*|faktor\p{L}*|koeficient\p{L}*|osnov\p{L}*|višin\p{L}*|polmer\p{L}*|stranic\p{L}* [abc]|popust\p{L}*|ddv|davek|davk\p{L}*|kolikokrat|najprej\s+(?:izračunaj|določi|poišči|preračunaj)|čim|pomnož\p{L}*|množ\p{L}*|deli\p{L}*|delit\p{L}*|znižanj\p{L}*|podražit\p{L}*|zvišanj\p{L}*|sprememb\p{L}*|faktor|eksponent\p{L}*|potenc\p{L}*)(?!\p{L})/iu;
+const DELNA = /(?<!\p{L})(?:vsot\p{L}*|razlik\p{L}*|vmesn\p{L}*(?! kot)|prv\p{L}*|drug\p{L}*|del|dela|delu|polovic\p{L}*|kvadrat\p{L}*|kateremu|katera|katero|obresti|odstot\p{L}*|faktor\p{L}*|koeficient\p{L}*|osnov\p{L}*|višin\p{L}*|polmer\p{L}*|stranic\p{L}* [abc]|popust\p{L}*|ddv|davek|davk\p{L}*|kolikokrat|najprej\s+(?:izračunaj|določi|poišči|preračunaj)|čim|pomnož\p{L}*|množ\p{L}*|deli\p{L}*|delit\p{L}*|znižanj\p{L}*|podražit\p{L}*|zvišanj\p{L}*|sprememb\p{L}*|faktor|eksponent\p{L}*|potenc\p{L}*|(?:zapiši|izpiši|naštej)\s+(?:vse\s+)?(?:podatk\p{L}*|znan\p{L}*|dan\p{L}*)|kaj\s+(?:poznaš|poznamo|veš|vemo|je\s+(?:dano|znano))|podatk\p{L}*\s+(?:zapiši|izpiši))(?!\p{L})/iu;
 function tutorDopusca(t, r) {
   const s = String(t || "").trim();
   if (!s) return true;
@@ -340,6 +340,12 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
     if (r.enota === "%" && !odstotek) return null;
   }
   if (!Number.isFinite(s)) return null;
+  // prepisan podatek naloge (»p = 20 %«, »G = 1000 €«, »Cena se zviša za 10 %, nato …«) ali več imenovanih količin v koraku:
+  // učenec piše podatke, ne odgovora (35. pregled)
+  const podatki = (String(naloga).replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").match(/\d+(?:[.,]\d+)?/g) || []).map(num);
+  const vrednostiKoraka = (t.match(/\d+(?:[.,]\d+)?/g) || []).map(num);
+  if ((!/^(?:mediana|modus)$/.test(r.opis) && podatki.some((p) => Math.abs(p - Math.abs(s)) < 1e-9)) || (r.sprememba && vrednostiKoraka.length > 1 && vrednostiKoraka.every((u) => podatki.some((p) => Math.abs(p - u) < 1e-9)))) return null;
+  if ((t.match(/(?<![<>≤≥=!])=(?!=)/g) || []).length > 1 && (t.match(/(?:^|[,;\n]\s*)[\p{L}][\p{L}\d_]*\s*=/gu) || []).length > 1) return null;
   // ali je to rezultat naloge? Napaka le, ko učenec imenuje vprašano količino (»c = 17 cm«); vmesni rezultat z vsemi
   // števili naloge (»c² = 3² + 4² = 25«, »50 · 22 % = 11 €«) ni končni odgovor (32. pregled). Potrditev še ob pravi enoti.
   const imeOk = (!!ime && !!r.ime && r.ime.test(ime.replace(/\s+/g, " ").trim())) || (r.sprememba && smer !== 0);

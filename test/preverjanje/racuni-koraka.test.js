@@ -67,3 +67,9 @@ test("33. pregled: periodična decimalka, π ≈ 3,14, zaokrožitev na veljavne 
     assert.equal(racuniKoraka(t), null, t);
   assert.equal(racuniKoraka("1234 · 5 ≈ 6300")?.wrong, true);
 });
+
+test("35. pregled: merilo načrta, šolski zapis odstotka, »16^1/2«: brez sodbe", () => {
+  for (const t of ["Merilo 1 : 100\n4 cm = 4 m", "Načrt je narisan v merilu 1 : 200, zato 3 cm = 6 m.", "4 cm = 4 m", "12/48 · 100 = 25 %", "16^1/2 = 4", "√9+16 = 5"])
+    assert.equal(racuniKoraka(t), null, t);
+  assert.equal(racuniKoraka("12/48 · 100 = 30 %")?.wrong, true);
+});

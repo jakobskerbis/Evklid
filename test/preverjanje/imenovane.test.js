@@ -74,3 +74,12 @@ test("34. pregled: odvod v točki brez odvoda, nedefinirana točka, odsekoma pod
   ]) assert.equal(await sodi(t, naloga), null, t);
   assert.equal((await sodi("f'(2) = 12", "Dana je funkcija f(x) = x^3. Izračunaj f'(2)."))?.status, "pravilno");
 });
+
+test("35. pregled: definicijsko območje z ∈ ali puščico, »2^2x«: brez sodbe", { skip }, async () => {
+  for (const [t, naloga] of [
+    ["f(5) = 11", "f(x) = 2x + 1, x ∈ (0, 3). Izračunaj f(5)."],
+    ["f(-1) = -1", "f(x) = 2x + 1, x ∈ ℕ. Izračunaj f(-1)."],
+    ["f(5) = 11", "Funkcija f: (0, 3) → ℝ, f(x) = 2x + 1. Izračunaj f(5)."],
+    ["f(2) = 8", "f(x) = 2^2x. Izračunaj f(2)."],
+  ]) assert.equal(await sodi(t, naloga), null, t);
+});

@@ -8,7 +8,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, RIGHT_RULES, value } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { racun } from "./racuni-koraka.js";
-import { dvoumenZapis } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca } from "./naloga.js";
 import { TUTOR_NEVTRALNE, oblikaIzraza } from "./sodba-oblika.js";
 
 export const imenovaneOn = () => process.env.EVKLID_IMENOVANE === "1";
@@ -41,7 +41,7 @@ const num = (s) => {
 function funkcije(naloga) {
   const out = {};
   // odsekoma podana ali omejena funkcija (»2x + 1 za x < 0 in x² za x ≥ 0«, »za x ≥ 0«): brez branja (34. pregled)
-  if (/[<>≤≥≠]|(?<!\p{L})(?:sicer|odsek\p{L}*|definiran\p{L}*|definicijsk\p{L}*|območj\p{L}*|interval\p{L}*)(?!\p{L})|[{[\]]/u.test(naloga)) return out;
+  if (/[<>≤≥≠]|(?<!\p{L})(?:sicer|odsek\p{L}*|definiran\p{L}*|definicijsk\p{L}*|območj\p{L}*|interval\p{L}*|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|celoštevil\p{L}*)(?!\p{L})|[{[\]∈→ℕℤℚℝ]|[fgh]\s*:|(?<!\p{L})na\s*\(/u.test(naloga) || dvoumnaPotenca(naloga)) return out;
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
     const izraz = m[2].trim();
     // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)

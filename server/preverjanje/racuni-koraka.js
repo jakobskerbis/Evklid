@@ -75,6 +75,8 @@ export function racun(del) {
   if (/\d:\s|\s:\d/.test(s)) return null;
   // odstotek le kot samostojno število (»75 %«), nikoli v računu (»102 + 15 %« je okrajšava, ne 102,15)
   if (/%/.test(s) && !/^[-−]?\d+(?:[.,]\d+)?\s*%$/.test(s)) return null;
+  // »16^1/2« (koren ali polovica?), »√9 + 16« (izgubljena črta korena?): brez sodbe (35. pregled)
+  if (/\^\s*\d+\s*\/\s*\d/.test(s) || /√\s*\d+(?:[.,]\d+)?\s*[+\-−]/.test(s)) return null;
   // presledek med števili (razen tisočic »50 000«): »1 1/2«, »7 8« sta nejasna
   if (/\d\s+\d/.test(s.replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1"))) return null;
   if (/^[*/^·×÷:)]|[+\-−–*/^·×÷:(]$/.test(s.replace(/\s+/g, ""))) return null;
@@ -151,6 +153,8 @@ function napakaVerige(deli, priblizno = false) {
     // golo število za golim (»x + 3 = 7 = 4«): površen zapis naslednjega koraka, ne račun
     if (a.gol && b.gol && !(a.u && b.u)) continue;
     if (a.gol && i > 0 && r[i - 1] === null) continue;
+    // »12/48 · 100 = 25 %«: šolski zapis odstotka (× 100 brez znaka %; 35. pregled)
+    if (/%/.test(b.s) && !/%/.test(a.s) && a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - 100 * w) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
     if (razlicna(a, b, 1, 1, priblizno)) return { a, b };
   }
   // pretvorba čez celo verigo (»72 km/h = 72 · 3,6 = 259,2 m/s«): vsak par z enotama iste dimenzije
@@ -167,6 +171,8 @@ function napakaVerige(deli, priblizno = false) {
 // merilo zemljevida (»1 cm = 250 m«, »4 cm = 1 km«): različni enoti, vrednosti tisočkrat ali več narazen (32. pregled)
 function merilo(a, b) {
   if (a.ut === b.ut) return false;
+  // isto število v drugi enoti (»4 cm = 4 m«): zapis merila, ne pretvorba
+  if (a.vrednosti[0] === b.vrednosti[0]) return true;
   const x = a.vrednosti[0] * a.u[1], y = b.vrednosti[0] * b.u[1];
   return x > 0 && y > 0 && Math.max(x / y, y / x) >= 1000;
 }
@@ -178,6 +184,8 @@ export function racuniKoraka(text) {
   if (!t.trim() || t.length > 1500 || NEGACIJA.test(t)) return null;
   // periodična decimalka »0,1(6)«, »0,333…« ni produkt ali zaokrožitev (33. pregled)
   if (/\d[.,]\d*\(\d+\)|…|\.\.\./.test(t)) return null;
+  // merilo načrta ali zemljevida (»Merilo 1 : 100, 4 cm = 4 m«): enakost ni pretvorba enot (35. pregled)
+  if (/meril|načrt|zemljevid|maket|skic|(?<![\d.,])1\s*:\s*\d/iu.test(t)) return null;
   // odseki: vrstice, podpičja, vejica s presledkom (decimalna vejica je brez presledka)
   let dvom = false;
   for (const odsek of t.split(/\n|;|,\s+|\.\s+(?=\p{L})/u)) {

@@ -57,3 +57,13 @@ test("34. pregled: izbira ene rešitve, možna tuja rešitev, inštruktor vodi k
     ["x^4 = 81, x = 3", "Reši enačbo x^4 = 81.", "Najprej poišči pozitivno rešitev."],
   ]) assert.equal(await korakEnacbe(t, { naloga, tutor, rok: rok() }), null, t);
 });
+
+test("35. pregled: več vrednosti za enim »=«, poševnica, tisočice s piko, »2^2x«: brez sodbe", { skip }, async () => {
+  for (const [t, naloga] of [
+    ["x^2 - 5x + 6 = 0, x = 2, 3", "Reši x^2 - 5x + 6 = 0"],
+    ["x^2 = 9 → x = 3 in -3", "Reši x^2 = 9"],
+    ["x^2 - 5x + 6 = 0, x = 2 / x = 3", "Reši x^2 - 5x + 6 = 0"],
+    ["x - 200 = 1.000, x = 1.200", ""],
+    ["2^2x = 16, 2x = 4, x = 2", ""],
+  ]) assert.equal(await korakEnacbe(t, { naloga, rok: rok() }), null, t);
+});

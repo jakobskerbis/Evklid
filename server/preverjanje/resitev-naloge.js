@@ -8,7 +8,7 @@ import { casCheck } from "../cas.js";
 import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
-import { dvoumenZapis } from "./naloga.js";
+import { dvoumenZapis, dvoumnaPotenca } from "./naloga.js";
 import { TUTOR_NEVTRALNE, neizracunano, dvoumnoDeljenje } from "./sodba-oblika.js";
 
 export const resitevNalogeOn = () => process.env.EVKLID_RESITEV_NALOGE === "1";
@@ -199,6 +199,8 @@ async function prejCisto(prej, nal, cas, rok) {
 export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.now() + 1500, cas = casCheck } = {}) {
   const nal = relacijaNaloge(naloga);
   if (!nal || !tutorDopusca(tutor, nal.x)) return null;
+  // »2^2x = 16« (2^(2x) ali 4x?), tisočice s piko: brez sodbe (35. pregled)
+  if (dvoumnaPotenca(naloga) || dvoumnaPotenca(text) || /\d\.\d{3}(?!\d)/.test(`${naloga} ${text}`)) return null;
   // »x = ln7/2 ≈ 0,973«: približek za točnim zapisom odpade
   const priblizek = /[≈≐]/.test(String(text));
   const t = navaden(text).replace(/([^\s≈≐])\s*(?:≈|≐)\s*-?\d+(?:[.,]\d+)?(?=\s*(?:$|\n|;|,\s))/g, "$1");
@@ -269,6 +271,8 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   if (PODPRIMER.test(t) || (oznake.length && (oznake.length < 2 || oznake.some((o, i) => o !== i + 1))) || !(await prejCisto(prej, nal, cas, rok))) return null;
   // nepopolno le, ko je v koraku samo končni odgovor: pred njim razcep (»(x − 1)(x² − 5x + 6) = 0, x = 1«) je lahko podprimer
   if (r.vrsta === "izguba" && prej.some((p) => /[=<>≤≥]/.test(p))) return null;
+  // inštruktor z izrazom ali »zdaj« (»Koliko je zdaj $x$?«) lahko sprašuje po enem faktorju (35. pregled)
+  if (r.vrsta === "izguba" && /\$|zdaj|sedaj|faktor|oklepaj|primer/iu.test(tutor)) return null;
   if (r.vrsta === "izguba") {
     const finding = `the student's final answer »${zapis}« is incomplete for the task »${nal.s}«: ${r.why}`;
     return { verdict: { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "resitev",
