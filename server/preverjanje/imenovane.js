@@ -1,0 +1,302 @@
+// Imenovane trditve v učenčevem koraku, katerih resničnost določa naloga sama: vrednost funkcije in odvoda
+// (»f(1) = -1«, »f'(1) = 1«, »f'(x) = 3x^2 - 2«, »f(-x) = -x^3 - x«), diskriminanta enačbe iz naloge (»D = 25 - 24 = 1«),
+// člen in vsota zaporedja (»a20 = 67«, »s6 = 189«), dolžina in skalarni produkt vektorjev, razdalja med točkama.
+// Napačna trditev → »napačno«. Potrditev le, ko je VSAK račun v koraku preverjen in drugih besed ni (»torej«, »je«).
+// j 10. 12. 2026: »Mislil sem 100% preverljivih korakov odgovorov«.
+import { casCheck } from "../cas.js";
+import { NOTE_TAG } from "../live-check.js";
+import { WRONG_RULES, RIGHT_RULES, value } from "../sodba-koraka.js";
+import { texToText } from "../../public/scan/solvecore.js";
+import { racun } from "./racuni-koraka.js";
+import { dvoumenZapis } from "./naloga.js";
+import { TUTOR_NEVTRALNE, oblikaIzraza } from "./sodba-oblika.js";
+
+export const imenovaneOn = () => process.env.EVKLID_IMENOVANE === "1";
+
+const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+function navaden(text) {
+  if (/\\(?:sqrt|[dt]?frac)(?!\s*[{[])/.test(String(text || ""))) return "";
+  return String(text || "")
+    .replace(/\\([a-zA-Z]+)\s+(?=\{)/g, "\\$1")
+    .replace(/\\vec\{([a-z])\}/g, "$1")
+    .replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, a, b) => ` ${texToText(a ?? b)} `)
+    .replace(/(?<=[\w)])[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((c) => SUP[c]).join("")}`)
+    .replace(/[   ]/g, " ")
+    .replace(/[−–]/g, "-");
+}
+const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L}*|ampak|vendar|toda|če|ali\s+je|bi|morda|mogoče|recimo|denimo|predpostav\p{L}*|knjig\p{L}*|piše|pravi|učitelj\p{L}*|sošol\p{L}*|približno)(?!\p{L})|≠|!=/iu;
+// besede, ob katerih je korak še vedno samo račun (za potrditev); vse druge besede pomenijo neprevereno trditev
+const VEZNE = /^(?:torej|zato|potem|nato|tako|in|ter|je|sta|so|dobim\p{L}*|dobiš|imam|sledi|skupaj|kajne|res|da|prav|mislim|oziroma|oz)$/iu;
+
+// ---------------------------------------------------------------------------
+// Kontekst naloge
+
+const X = /(?<![a-zA-Z])x(?![a-zA-Z])/g;
+const vstavi = (izraz, a) => izraz.replace(X, `(${a})`);
+const num = (s) => {
+  const v = value(String(s).replace(/−/g, "-"));
+  return v === null || !Number.isFinite(v) ? null : v;
+};
+
+function funkcije(naloga) {
+  const out = {};
+  for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
+    const izraz = m[2].trim();
+    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
+    else out[m[1]] = izraz;
+  }
+  return out;
+}
+
+// edina kvadratna enačba ali polinom v nalogi: a, b, c
+function kvadratna(naloga) {
+  const enacbe = [...naloga.matchAll(/([^=\n:.]*x\^2[^=\n.]*)=\s*([^\n,;.?]+)/g)];
+  if (enacbe.length !== 1) return null;
+  const [l, d] = [enacbe[0][1], enacbe[0][2]].map((s) => s.replace(/^.*?(?=[-\d(x])/, "").trim());
+  if (/[a-wyzA-Z]/.test(`${l} ${d}`.replace(/x/g, "")) || dvoumenZapis(l) || dvoumenZapis(d)) return null;
+  const p = (t) => {
+    const a = num(vstavi(l, t)), b = num(vstavi(d, t));
+    return a === null || b === null ? null : a - b;
+  };
+  const [p0, p1, pm, p2, p3] = [0, 1, -1, 2, 3].map(p);
+  if ([p0, p1, pm, p2, p3].some((v) => v === null)) return null;
+  const c = p0, a = (p1 + pm) / 2 - c, b = (p1 - pm) / 2;
+  // res kvadratna: p(2) in p(3) se ujemata, a ≠ 0
+  if (Math.abs(a) < 1e-12 || Math.abs(4 * a + 2 * b + c - p2) > 1e-9 || Math.abs(9 * a + 3 * b + c - p3) > 1e-9) return null;
+  return { a, b, c };
+}
+
+function zaporedje(naloga) {
+  const a1 = /(?<![a-zA-Z])a_?\{?1\}?\s*=\s*(-?[\d.,/]+)/.exec(naloga);
+  const d = /(?<![a-zA-Z])d\s*=\s*(-?[\d.,/]+)/.exec(naloga);
+  const q = /(?<![a-zA-Z])[qk]\s*=\s*(-?[\d.,/]+)/.exec(naloga);
+  if (!a1) return null;
+  const A = num(a1[1].replace(/,$/, ""));
+  if (A === null) return null;
+  if (/aritmetičn/i.test(naloga) && d && !q) {
+    const D = num(d[1].replace(/,$/, ""));
+    return D === null ? null : { an: (n) => A + (n - 1) * D, sn: (n) => (n * (2 * A + (n - 1) * D)) / 2 };
+  }
+  if (/geometrijsk/i.test(naloga) && q && !d) {
+    const Q = num(q[1].replace(/,$/, ""));
+    return Q === null ? null : { an: (n) => A * Q ** (n - 1), sn: (n) => (Q === 1 ? n * A : (A * (Q ** n - 1)) / (Q - 1)) };
+  }
+  return null;
+}
+
+function vektorji(naloga) {
+  const out = {};
+  for (const m of naloga.matchAll(/(?<![a-zA-Z])(?:\\vec\{)?([a-z])\}?\s*=\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) out[m[1]] = m[2].split(/\s*,\s*/).map(Number);
+  const tocke = {};
+  for (const m of naloga.matchAll(/(?<![a-zA-Z])([A-Z])\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) tocke[m[1]] = m[2].split(/\s*,\s*/).map(Number);
+  return { vek: out, tocke };
+}
+
+// ---------------------------------------------------------------------------
+// Trditve v koraku
+
+const IMENA = String.raw`[fgh]'{0,2}\(\s*-?x\s*\)|[fgh]'{0,2}\(\s*-?[\d.,/]+\s*\)|D|[as]_?\{?\d+\}?|S_?\{?\d+\}?|\|[a-z]\||\|[A-Z]{2}\||[a-z]\s*[·*]\s*[a-z]|d\s*\(\s*[A-Z]\s*,\s*[A-Z]\s*\)|d`;
+const TRDITEV = new RegExp(`^\\s*(${IMENA})\\s*=\\s*(.+)$`);
+
+// resnična vrednost imenovane količine: { st: število } ali { izraz, x } (simbolno, za odvod) ali null
+function resnica(ime, ctx) {
+  ime = ime.replace(/\s+/g, "");
+  let m;
+  if ((m = /^([fgh])('{0,2})\((-?[\d.,/]+)\)$/.exec(ime))) {
+    const f = ctx.fun[m[1]];
+    if (!f) return null;
+    const a = num(m[3]);
+    if (a === null) return null;
+    const v = (t) => num(vstavi(f, t));
+    if (!m[2]) return { st: v(a) };
+    // odvod numerično (sredinska razlika); potrditev le pri »lepih« vrednostih (spodaj)
+    const h = 1e-4;
+    const d1 = (t) => (v(t + h) - v(t - h)) / (2 * h);
+    const st = m[2].length === 1 ? d1(a) : (v(a + h) - 2 * v(a) + v(a - h)) / (h * h);
+    return Number.isFinite(st) ? { st, priblizno: true } : null;
+  }
+  if ((m = /^([fgh])('{0,2})\((-?)x\)$/.exec(ime))) {
+    const f = ctx.fun[m[1]];
+    if (!f) return null;
+    if (m[3]) return m[2] ? null : { izraz: vstavi(f, "-x"), x: "x" };
+    return { izraz: f, x: "x", odvod: m[2].length };
+  }
+  if (ime === "D") return ctx.kv ? { st: ctx.kv.b ** 2 - 4 * ctx.kv.a * ctx.kv.c } : null;
+  if ((m = /^([asS])_?\{?(\d+)\}?$/.exec(ime))) {
+    if (!ctx.zap) return null;
+    const n = Number(m[2]);
+    if (n < 1 || n > 200) return null;
+    return { st: m[1] === "a" ? ctx.zap.an(n) : ctx.zap.sn(n) };
+  }
+  if ((m = /^\|([a-z])\|$/.exec(ime))) {
+    const v = ctx.vek.vek[m[1]];
+    return v ? { st: Math.hypot(...v) } : null;
+  }
+  if ((m = /^([a-z])[·*]([a-z])$/.exec(ime))) {
+    const a = ctx.vek.vek[m[1]], b = ctx.vek.vek[m[2]];
+    return a && b && a.length === b.length ? { st: a.reduce((s, ai, i) => s + ai * b[i], 0) } : null;
+  }
+  const razdalja = (P, Q) => (P && Q && P.length === Q.length ? { st: Math.hypot(...P.map((p, i) => p - Q[i])) } : null);
+  if ((m = /^\|([A-Z])([A-Z])\|$/.exec(ime)) || (m = /^d\(([A-Z]),([A-Z])\)$/.exec(ime))) return razdalja(ctx.vek.tocke[m[1]], ctx.vek.tocke[m[2]]);
+  if (ime === "d") {
+    // »d« je razdalja le, ko naloga sprašuje po razdalji med natanko dvema točkama (sicer diferenca zaporedja)
+    const t = Object.values(ctx.vek.tocke);
+    return t.length === 2 && /razdalj/i.test(ctx.naloga) && !/zaporedj/i.test(ctx.naloga) ? razdalja(t[0], t[1]) : null;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Ali trditev odgovarja na vprašanje? Pravilna trditev o drugi količini (»f(1) = 0«, ko naloga sprašuje po f(-1);
+// »f'(x) = 2x«, ko inštruktor vpraša »Odvajaj $x^2$«) ni potrditev koraka, napačna pa je lahko ohlapen zapis delnega
+// rezultata. Zato sodimo le, ko inštruktorjevo zadnje vprašanje ali (ob splošnem vprašanju) naloga sprašuje prav po njej.
+
+const norm = (s) => navaden(s).replace(/\s+/g, "").replace(/\\prime|’/g, "'").replace(/_\{?(\d+)\}?/g, "$1").replace(/\\left|\\right/g, "");
+function kljuc(ime) {
+  const i = ime.replace(/\s+/g, "");
+  let m;
+  if ((m = /^([fgh])''\(x\)$/.exec(i))) return { re: /drug\p{L}* odvod|''/iu };
+  if ((m = /^([fgh])'\(x\)$/.exec(i))) return { re: /odvod|odvajaj/iu, ne: /drug\p{L}* odvod|''|'\(\s*-?[\d.,/]+\s*\)/iu };
+  if (/^[fgh]\(-x\)$/.test(i)) return { re: /\(-x\)|sod|lih/iu };
+  if (/^[fgh]'{0,2}\(-?[\d.,/]+\)$/.test(i)) return { tocno: true };
+  if (i === "D") return { re: /diskriminant|(?<![a-zA-Z])D(?![a-zA-Z])/u };
+  if ((m = /^a(\d+)$/.exec(i.replace(/_\{?|\}/g, "")))) return { re: new RegExp(`(?<![a-zA-Z])a_?\\{?${m[1]}(?!\\d)|${m[1]}\\.\\s*člen|splošn\\p{L}* člen`, "iu") };
+  if ((m = /^[sS](\d+)$/.exec(i.replace(/_\{?|\}/g, "")))) return { re: new RegExp(`(?<![a-zA-Z])[sS]_?\\{?${m[1]}(?!\\d)|vsot`, "iu") };
+  if (/^\|[a-z]\|$/.test(i)) return { re: /dolžin|\|[a-z]\||norm/iu };
+  if (/^\|[A-Z]{2}\||^d\(/.test(i) || i === "d") return { re: /razdalj/iu };
+  if (/^[a-z][·*][a-z]$/.test(i)) return { re: /skalarn/iu };
+  return null;
+}
+// inštruktorjevo vprašanje brez lastne matematike (»Kaj dobiš?«, »Izračunaj.«): zaprt seznam besed (sodba-oblika.js) brez
+// »odvajaj, rezultat, tvoj, razstavi …« (»Odvajaj tvoj rezultat.« sprašuje po drugi funkciji)
+const NE_SPLOSNE = /^(?:odvajaj|odvajati|integriraj|integrirati|rezultat|tvoj|tvoja|tvoje|razstavi|razstaviti|razstaviš)$/u;
+const besede = (t) => String(t || "").replace(/\$[^$]*\$/g, " § ").match(/[\p{L}§]+/gu) || [];
+const METODA = /^(?:kateri|katero|obrazec|formulo|pravilo|uporabiš|uporabi)$/u;
+const splosno = (t) => !/[$\d=<>+*/^√∫\\]/.test(t) &&
+  besede(t).every((w) => (TUTOR_NEVTRALNE.has(w.toLowerCase()) || METODA.test(w.toLowerCase())) && !NE_SPLOSNE.test(w.toLowerCase()));
+// besede, ki smejo biti v vprašanju po imenovani količini (»Koliko je odvod funkcije $f$?«, »Uporabi obrazec za vsoto.«);
+// vse druge (»prvega člena«, »dvakrat«, »v točki«, »za četrto potenco«) pomenijo vprašanje po nečem drugem
+const POIMENSKE = /^(?:§|odvod\p{L}*|funkcij\p{L}*|diskriminant\p{L}*|člen\p{L}*|vsot\p{L}*|zaporedj\p{L}*|dolžin\p{L}*|razdalj\p{L}*|vektor\p{L}*|skalarn\p{L}*|produkt\p{L}*|vrednost\p{L}*|drug\p{L}*|določi|zapiši|kolikšn\p{L}*|med|točkama|enačbe|uporabi|uporabiš|pravil[oa]|formul[oa]|obrazec|obrazca|za|iz|po|komponent\p{L}*|sestavljen\p{L}*|kvocienta|se|glasi|splošn\p{L}*|izračunamo|izračunaš|vstavi|podatke|aritmetičn\p{L}*|geometrijsk\p{L}*)$/iu;
+// besede, ob katerih učenčeva trditev ni nujno o celotni količini iz naloge (delni rezultat, druga funkcija, točka)
+const DELNO = /(?<!\p{L})(?:prv\p{L}*|posamezn\p{L}*|notranj\p{L}*|zunanj\p{L}*|potenc\p{L}*|dvakrat|v\s+točk\p{L}*|rezultat\p{L}*|tvoj\p{L}*|ničl\p{L}*|stacionar\p{L}*|tangent\p{L}*|ekstrem\p{L}*|naklon\p{L}*|del|dela|delu|faktoriz\p{L}*|primer\p{L}*|denimo|recimo|nov\p{L}*|drug\p{L}* funkcij\p{L}*)(?!\p{L})/iu;
+// več vprašanj v nalogi (»Odvajaj … Koliko je f'(2)?«): ključna beseda ne zadošča
+const VPRASALNE = /(?<!\p{L})(?:izračunaj|določi|zapiši|reši|odvajaj|poišči|koliko)(?!\p{L})/giu;
+// { zavrni, potrdi }: zavrni = napačna trditev je napaka (količina iz naloge, inštruktor ne sprašuje po drugem izrazu);
+// potrdi = pravilna trditev je odgovor na vprašanje (strožje: zaprt seznam besed v inštruktorjevem vprašanju)
+export function ustreza(ime, tutor, naloga) {
+  const k = kljuc(ime);
+  if (!k) return { zavrni: false, potrdi: false };
+  const imeN = norm(ime);
+  const vsebuje = (t) => norm(t).includes(imeN);
+  const ujema = (t, strogo) => vsebuje(t) || (!k.tocno && !strogo && k.re.test(navaden(t)) && !(k.ne && k.ne.test(navaden(t))));
+  // drug izraz v inštruktorjevem vprašanju (»Odvajaj $x^2$«); obrazci z »=« (»$a_n = a_1 q^{n-1}$«, »$x = -1$«), imena
+  // (»$D$«, »$a_n$«, »$\ln$«) in ta količina sama niso drug izraz
+  const druga = [...String(tutor || "").matchAll(/\$([^$]+)\$/g)].some((m) => !norm(`$${m[1]}$`).includes(imeN) && !/=/.test(m[1]) &&
+    !/^\\?[a-zA-Z]+(?:_\{?[a-z0-9]+\}?)?$/.test(m[1].trim()));
+  const zavrni = !druga && !DELNO.test(String(tutor || "").replace(/\$[^$]*\$/g, " "));
+  if (tutor && !splosno(tutor)) {
+    // inštruktor sprašuje po nečem drugem (»Odvajaj $x^2$«): le, če imenuje prav to količino, nič drugega in brez drugih besed
+    const ostanek = String(tutor).replace(/\$[^$]*\$/g, " § ").replace(/[.!?,:;()]/g, " ");
+    const cisto = !/[\d=<>+*/^√∫]/.test(ostanek) &&
+      besede(ostanek).every((w) => (TUTOR_NEVTRALNE.has(w.toLowerCase()) && !/^(?:rezultat|tvoj|tvoja|tvoje)$/iu.test(w)) || POIMENSKE.test(w));
+    return { zavrni, potrdi: cisto && ujema(tutor) && !druga };
+  }
+  const vec = (navaden(naloga).match(VPRASALNE) || []).length > 1;
+  return { zavrni, potrdi: ujema(naloga, vec) };
+}
+
+const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
+// del verige proti resnični vrednosti: true (enak), false (različen), null (ne vem)
+function primerjajStevilo(del, st, priblizno) {
+  const r = racun(del);
+  if (!r || r.u) return null;
+  const gol = /^-?\d+(?:[.,](\d+))?$/.exec(r.s.replace(/\s+/g, ""));
+  const dec = gol?.[1]?.length ?? 0;
+  let tol = 1e-9 * Math.max(1, Math.abs(st));
+  if (gol && dec) tol = Math.max(tol, 1.01 * 10 ** -dec);
+  else if (gol && Math.abs(st - Math.round(st)) > 1e-6) tol = Math.max(tol, 0.51);
+  if (r.dec) tol = Math.max(tol, 0.005 * Math.abs(st));
+  if (priblizno) tol = Math.max(tol, 1e-5 * Math.max(1, Math.abs(st)));
+  const enak = r.vrednosti.some((v) => Math.abs(v - st) <= tol);
+  const razlicen = r.vrednosti.every((v) => Math.abs(v - st) > Math.max(tol, priblizno ? 1e-3 * Math.max(1, Math.abs(st)) : 0));
+  return enak ? true : razlicen ? false : null;
+}
+
+/**
+ * Sodba imenovanih trditev v koraku: { verdict } ali null. naloga: besedilo naloge (kontekst).
+ */
+export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now() + 1500, cas = casCheck } = {}) {
+  const t = navaden(text).replace(/(\d)\.(?=\s)/g, "$1;");
+  const n = navaden(naloga);
+  if (!t.trim() || !n.trim() || t.length > 1000 || DVOM.test(t)) return null;
+  const ctx = { naloga: n, fun: funkcije(n), kv: kvadratna(n), zap: zaporedje(n), vek: vektorji(n) };
+  const odseki = t.split(/\n|;|,\s+|\s+(?:in|torej|zato|nato|oziroma)\s+/u).map((s) => s.trim()).filter(Boolean);
+  let preverjenih = 0;
+  let vseCisto = true;
+  const potrjeno = [];
+  for (const odsek of odseki) {
+    const m = TRDITEV.exec(odsek.replace(/[.!?]+$/, ""));
+    const u = m ? ustreza(m[1], tutor, naloga) : null;
+    const res = u && (u.zavrni || u.potrdi) ? resnica(m[1], ctx) : null;
+    if (!res) {
+      // drug odsek: čist številski račun (vsi pari enaki) ali vezna beseda; sicer potrditve ni
+      const besede = odsek.match(/\p{L}{2,}/gu) || [];
+      const racunCist = /=/.test(odsek) && odsek.split(/\s*=\s*/).every((d) => racun(d)) && odsek.split(/\s*=\s*/).every((d, i, a) => i === 0 || primerjajStevilo(d, racun(a[0]).vrednosti[0]) === true);
+      if (!(racunCist || besede.every((b) => VEZNE.test(b)) && !/\d/.test(odsek))) vseCisto = false;
+      continue;
+    }
+    const deli = m[2].split(/\s*=\s*/).map((d) => d.trim()).filter(Boolean);
+    if (res.st !== undefined) {
+      if (res.st === null || !Number.isFinite(res.st)) return null;
+      const izidi = deli.map((d) => primerjajStevilo(d, res.st, res.priblizno));
+      // napaka: končni del verige je napačen (vmesni napačni deli: račun ali zapis ostane orodju za račune)
+      if (izidi.at(-1) === false && u.zavrni) return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} = ${fmt(res.st)}`);
+      if (u.potrdi && izidi.every((x) => x === true) && !(res.priblizno && Math.abs(res.st - Math.round(res.st * 1000) / 1000) > 1e-6)) {
+        preverjenih++;
+        potrjeno.push(`${m[1].trim()} = ${deli.at(-1)}`);
+      } else vseCisto = false;
+      continue;
+    }
+    // simbolno: f'(x) = izraz [= izraz …] [= 0 kot enačba]
+    let simb = deli.filter((d) => /x/.test(d));
+    if (deli.length > simb.length) {
+      // »f'(x) = 6x^2 - 12x = 0« je enačba, ne trditev o odvodu: konec »= 0« se ne preverja
+      if (!(deli.at(-1) === "0" && deli.length - simb.length === 1)) {
+        vseCisto = false;
+        continue;
+      }
+      // enačba »… = 0« ni odgovor na »Odvajaj«: napačen odvod je napaka, pravilen pa ni potrjen korak
+      vseCisto = false;
+    }
+    // dve črki skupaj (»xe^x«, »ab«): produkt ali ime? brez sodbe
+    if (!simb.length || simb.some((d) => dvoumenZapis(d) || /[a-zA-Z]{2}/.test(d.replace(/sqrt|sin|cos|tan|ln|log|exp|pi/g, "§")) || /[a-wyzA-Z]/.test(d.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, "")))) {
+      vseCisto = false;
+      continue;
+    }
+    let vsiPravilni = true;
+    for (const d of simb) {
+      const z = d.replace(/(\d),(\d)/g, "$1.$2").replace(/·/g, "*").replace(/√\s*\(/g, "sqrt(");
+      const r = res.odvod ? await cas("diff", [res.izraz, "x", z, String(res.odvod)], { rok }) : await cas("equal", [res.izraz, z], { rok });
+      if (r?.ok === false && d === simb.at(-1) && u.zavrni) return napaka(`the student's »${m[1].trim()} = ${d}« is wrong${r.why ? `: ${r.why}` : ""}`, r.how);
+      if (!(r?.ok === true && r.how === "symbolic")) vsiPravilni = false;
+    }
+    // potrditev le v končni obliki (»2x + 5 - 5«, »3/(3x)« sta pravilna, a nedokončana)
+    if (u.potrdi && vsiPravilni && oblikaIzraza(simb.at(-1).replace(/(\d),(\d)/g, "$1.$2"))) {
+      preverjenih++;
+      potrjeno.push(`${m[1].trim()} = ${simb.at(-1)}`);
+    } else vseCisto = false;
+  }
+  if (!preverjenih || !vseCisto) return null;
+  const finding = `the student's statements ${potrjeno.map((p) => `»${p}«`).join(", ")} are correct`;
+  return {
+    verdict: { wrong: false, finding, fact: null, how: "symbolic", status: "pravilno", vir: "sympy", izvor: "imenovane",
+      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) confirmed every calculation in the student's last message: ${finding}. Whether this is what you asked for was not checked.\n${RIGHT_RULES}\n</${NOTE_TAG}>` },
+  };
+}
+
+function napaka(finding, how = "numeric") {
+  return {
+    verdict: { wrong: true, finding, fact: null, how, status: "napaka", vir: "sympy", izvor: "imenovane",
+      note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` },
+  };
+}
