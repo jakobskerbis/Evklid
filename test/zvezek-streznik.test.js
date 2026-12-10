@@ -652,6 +652,51 @@ test("rezultat samo na zahtevo (funkcija 5): nastavitev zvezka, skrit rezultat (
   });
 });
 
+test("velikost in lega strani (funkcija 30): zvezek in nova stran, dedovanje, predloge strani le A4, kopija, vsebina do roba največje strani", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    // privzeto A4 pokončno (tudi neznana velikost)
+    const z0 = (await c(pot, { method: "POST", body: { naslov: "Navaden" } })).body.zvezek;
+    assert.equal(z0.format, "a4");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "Čudna", format: "a3" } })).status, 400);
+    // ležeč zvezek: prva stran ležeča, nova stran za njo tudi
+    const z = (await c(pot, { method: "POST", body: { naslov: "Ležeči", format: "a4l" } })).body.zvezek;
+    assert.equal(z.format, "a4l");
+    const s1 = (await c(`${pot}/${z.id}`)).body.strani[0];
+    assert.equal(s1.format, "a4l");
+    assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { za: s1.id } })).body.stran.format, "a4l");
+    // izbrana velikost nove strani; za stranjo A5 pride A5
+    const s3 = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "a5" } })).body.stran;
+    assert.equal(s3.format, "a5");
+    assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { za: s3.id } })).body.stran.format, "a5");
+    for (const f of ["a4", "a5l", "siroka"]) assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: f } })).body.stran.format, f);
+    const slaba = await c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "a3" } });
+    assert.equal(slaba.status, 400);
+    // predloge strani (Cornell, plan, poročilo) so narisane za A4 pokončno
+    assert.equal((await c(`${pot}/${z.id}/strani`, { method: "POST", body: { predloga: "cornell", format: "siroka" } })).body.stran.format, "a4");
+    assert.equal((await c(pot, { method: "POST", body: { naslov: "Plan", predloga: "plan", format: "a5" } })).body.zvezek.format, "a4");
+    // poteza in predmet blizu desnega roba široke strani (1280 točk) se shranita; čez rob največje strani ne
+    const s = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "siroka" } })).body.stran;
+    const vsebina = { ...stran([poteza(1250, 700)]), predmeti: [{ vrsta: "racun", id: "r1", x: 1200, y: 700, v: 20, vnos: "1+1", c: 0 }], pr: 1, pj: 1, pf: 1 };
+    // starejša aplikacija (brez pf) strani druge velikosti ne shrani (poteze bi stisnila na A4); A4 stran pa
+    const staro = await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...vsebina, pf: undefined }, razlicica: 1 } });
+    assert.equal(staro.status, 400);
+    assert.equal(staro.body.code, "zvezek_posodobi");
+    const a4 = (await c(`${pot}/${z0.id}`)).body.strani[0];
+    assert.equal((await c(`${pot}/${z0.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: stran([poteza()]), razlicica: 1 } })).status, 200);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina, razlicica: 1 } })).status, 200);
+    const nazaj = (await c(`${pot}/${z.id}`)).body.strani.find((x) => x.id === s.id);
+    assert.equal(nazaj.vsebina.predmeti[0].x, 1200);
+    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(1500, 700)]), pf: 1 }, razlicica: 2 } })).status, 400);
+    // podvojena in v drug zvezek kopirana stran obdrži velikost
+    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}/kopiraj`, { method: "POST", body: {} })).body.stran.format, "siroka");
+    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}/kopiraj`, { method: "POST", body: { v: z0.id } })).body.stran.format, "siroka");
+    // nova stran v zvezku brez »za« dobi velikost zvezka
+    assert.equal((await c(`${pot}/${z0.id}/strani`, { method: "POST", body: {} })).body.stran.format, "a4");
+  });
+});
+
 test("prerazporedi, podvoji in kopiraj strani (funkcija 9): vrstni red, vsebina, meje, tuji zvezek ne", async () => {
   await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}`, EVKLID_ZVEZEK_STRANI: "6" }, async ({ signup }) => {
     const { c, sid } = await signup(A);
@@ -956,4 +1001,25 @@ test("elementi (funkcija 28): shrani, seznam, izbriši; šifrirano, meje, trak i
     if (prej === undefined) delete process.env.EVKLID_DATA_KEY;
     else process.env.EVKLID_DATA_KEY = prej;
   }
+});
+
+test("pretvorjen zapis (funkcija 31): starejša aplikacija (brez pt) ga ob zapisu strani ne izgubi", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Stari" } })).body.zvezek;
+    const s = (await c(`${pot}/${z.id}`)).body.strani[0];
+    const tisk = { vrsta: "tisk", id: "pt1", x: 100, y: 200, v: 27, vnos: "x+1", c: 1, b: "modra" };
+    const racun = { vrsta: "racun", id: "r1", x: 300, y: 200, v: 20, vnos: "1+1", c: 1 };
+    let r = (await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(10, 10)]), predmeti: [tisk, racun], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } })).body.razlicica;
+    // stara aplikacija: pozna predmete, natisnjenega ne (izpusti ga); strežnik ga obdrži, račun pa sme zbrisati
+    r = (await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(10, 10), poteza(20, 20)]), predmeti: [], pr: 1, pj: 1, pf: 1 }, razlicica: r } })).body.razlicica;
+    let v = (await c(`${pot}/${z.id}`)).body.strani[0].vsebina;
+    assert.deepEqual(v.predmeti.map((p) => p.id), ["pt1"]);
+    assert.equal(v.poteze.length, 2);
+    // nova aplikacija (pt) ga sme odstraniti
+    await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([]), pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: r } });
+    v = (await c(`${pot}/${z.id}`)).body.strani[0].vsebina;
+    assert.deepEqual(v.predmeti, []);
+  });
 });

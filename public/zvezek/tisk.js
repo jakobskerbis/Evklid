@@ -1,9 +1,10 @@
 // Izvoz v PDF in tisk (ideja 17, j 3. 12. 2026): strani zvezka (ena ali vse) se za tisk izrišejo kot vektorska slika
 // SVG (papir s predlogo in poteze, ostre tudi pri povečavi PDF-ja) z Evklidovimi zapisi nad njo, nato brskalnikov
-// tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4.
+// tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4; ležeča stran gre
+// na ležeč list, A5 na A5 (funkcija 30: velikost in lega strani, zvezek.css .zv-tisk-stran[data-format]).
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
-import { STRAN_W as W, STRAN_H as H, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva } from "./poteza.js";
-import { KARO, CRTE, DELITEV_X, SREDINA_X, IZHODISCE, imaDelitev, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
+import { mereStrani, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva } from "./poteza.js";
+import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
 const f = (x) => String(Math.round(x * 100) / 100);
@@ -64,6 +65,7 @@ function svgPredloge(p, modra) {
 // Papir s predlogo (bel list, da tisk ne porabi barve za ozadje) in poteze: označevalnik pod črnilom.
 export function svgStrani(stran) {
   const p = stran.predloga;
+  const [W, H] = mereStrani(stran);
   const modra = (d, a, w = 0.6) => (d ? `<path d="${d}" stroke="rgba(70, 110, 170, ${a})" stroke-width="${w}" fill="none"/>` : "");
   const mreza = (k) => {
     let d = "";
@@ -87,12 +89,12 @@ export function svgStrani(stran) {
     papir = modra(d, 0.38);
   }
   if (p === "koord") {
-    const [ox, oy] = IZHODISCE, a = 8, k = KARO;
+    const [ox, oy] = izhodisce(W, H), a = 8, k = KARO;
     papir += `<path d="M${k} ${oy}H${W - k}M${ox} ${H - k}V${k}M${W - k - a} ${oy - a / 2}L${W - k} ${oy}L${W - k - a} ${oy + a / 2}M${ox - a / 2} ${k + a}L${ox} ${k}L${ox + a / 2} ${k + a}" stroke="#2b4a75" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
     papir += `<g fill="#2b4a75" font-family="'Times New Roman', serif"><text x="${W - k - 10}" y="${oy + 18}" font-size="16" font-style="italic">x</text><text x="${ox + 7}" y="${k + 12}" font-size="16" font-style="italic">y</text><text x="${ox - 12}" y="${oy + 15}" font-size="14">0</text></g>`;
   }
   if (PREDLOGE_STRANI.includes(p)) papir += svgPredloge(p, modra);
-  const xd = p === "stolpca" ? SREDINA_X : imaDelitev(p) ? DELITEV_X : null;
+  const xd = p === "stolpca" ? sredinaX(W) : imaDelitev(p) ? delitevX(W) : null;
   const delitev = xd != null ? `<path d="M${xd} 0V${H}" stroke="rgba(210, 55, 55, 0.38)" stroke-width="0.8"/>` : "";
   const poteze = stran.poteze || [];
   const ozn = poteze.filter((s) => s.o === "oznacevalec").map(potezaSvg).join("");
@@ -126,11 +128,14 @@ async function vSliko(cv, url) {
     cv.width = cv.height = 0;
   } catch {}
 }
-export async function natisni(strani, { naslov = "", ustvariPredmet = null, izrisi = null, cakaj = 6000, aktivno = () => true, tiskaj = () => print() } = {}) {
+// vkljuci(p): le ti predmeti (»Skrij Evklida«: le učenčev natisnjen zapis, funkcija 31); brez: vsi
+export async function natisni(strani, { naslov = "", ustvariPredmet = null, vkljuci = null, izrisi = null, cakaj = 6000, aktivno = () => true, tiskaj = () => print() } = {}) {
   pospravi?.();
   document.querySelector(".zv-tisk")?.remove();
   const box = document.createElement("div");
   box.className = "zv-tisk";
+  // listi z imenom (@page zvezek-a4l …): brez njih ležeče strani pomanjšane na pokončen list (zvezek.css)
+  if (!globalThis.CSS?.supports?.("page", "zvezek")) box.classList.add("zv-tisk-brez-listov");
   box.setAttribute("aria-hidden", "true");
   const url = [];
   const prej = document.title;
@@ -153,10 +158,11 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, izri
   for (const st of strani) {
     const list = document.createElement("section");
     list.className = "zv-tisk-stran";
+    if (st.format && st.format !== "a4") list.dataset.format = st.format;
     const v = document.createElement("div");
     v.className = "zv-tisk-list";
     v.innerHTML = svgStrani(st);
-    if (ustvariPredmet) for (const p of st.predmeti || []) zapisi.push({ p, v });
+    if (ustvariPredmet) for (const p of st.predmeti || []) if (!vkljuci || vkljuci(p)) zapisi.push({ p, v });
     list.append(v);
     box.append(list);
   }
