@@ -2697,6 +2697,7 @@ export default {
   "guest.delete": "Izbriši profil in vse podatke",
   "guest.deleteConfirm": "Izbrišem profil, napredek in pogovore? Tega ni mogoče razveljaviti.",
   "guest.logoutConfirm": "Brez računa po odjavi do tega napredka ne prideš več. Raje ustvari račun v zavihku Račun. Se vseeno odjavim?",
+  "logout.zvezekUnsaved": { one: "{n} stran zvezka še ni shranjena v Evklidu. Odjava jo izbriše s te naprave. Se vseeno odjavim?", two: "{n} strani zvezka še nista shranjeni v Evklidu. Odjava ju izbriše s te naprave. Se vseeno odjavim?", few: "{n} strani zvezka še niso shranjene v Evklidu. Odjava jih izbriše s te naprave. Se vseeno odjavim?", other: "{n} strani zvezka še ni shranjenih v Evklidu. Odjava jih izbriše s te naprave. Se vseeno odjavim?" },
   "guest.off": "Uporaba brez računa ni več mogoča. Ustvari račun, da obdržiš svoj napredek.",
   // lige (leagues.js)
   "lg.leagueName": "{tier} liga",

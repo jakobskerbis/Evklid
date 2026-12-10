@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 const poslusalci = {};
 globalThis.addEventListener ||= (t, f) => ((poslusalci[t] ||= []).push(f));
 globalThis.removeEventListener ||= (t, f) => (poslusalci[t] = (poslusalci[t] || []).filter((x) => x !== f));
-const { ustvariShrambo } = await import("../public/zvezek/shramba.js");
+const { ustvariShrambo, posljiPredOdjavo } = await import("../public/zvezek/shramba.js");
 const { MAX_POTEZ } = await import("../public/zvezek/poteza.js");
 
 // Lažen strežnik: odgovori po vrsti iz seznama (status, telo); zadnji velja za vse naslednje.
@@ -218,4 +218,41 @@ test("zapis med počasnim brisanjem strani: ne gre za brisanjem (404), ob neuspe
   assert.deepEqual(k2, ["DELETE", "PUT"]);
   assert.equal(zadnje(), "saved");
   s.zapri();
+});
+
+test("pred odjavo (AUDIT-179): sprememba v zamiku in stran brez povezave gresta na strežnik; kar ne gre, se prešteje", async () => {
+  // Ostanki prejšnjih testov (vrsta v pomnilniku je skupna) gredo najprej na lažen strežnik.
+  streznik([[200, { razlicica: 2 }]]);
+  assert.equal((await posljiPredOdjavo(2000)).ostale, 0);
+  // Strežnik ne dosegljiv: odprta stran (zamik) in čakajoča stran ostaneta na napravi, odjava dobi število 2.
+  let klici = streznik([[0, null]]);
+  const { s } = shramba();
+  const a = stran(301);
+  const b = stran(302);
+  await s.shraniZdaj(1, a);
+  s.shraniKasneje(1, b);
+  assert.deepEqual(await posljiPredOdjavo(2000), { ostale: 2, mreza: true }, "brez povezave: odjava ne sme naprej");
+  assert.equal(klici.filter((k) => k.method === "PUT").length >= 3, true, "vsaka stran poskušena");
+  // Povezava je tu: obe gresta na strežnik (pot s profilom, zvezkom in stranjo), na napravi ne ostane nič.
+  klici = streznik([[200, { razlicica: 2 }]]);
+  assert.deepEqual(await posljiPredOdjavo(2000), { ostale: 0, mreza: false });
+  assert.deepEqual(klici.map((k) => `${k.method} ${k.url}`).sort(), ["PUT /api/students/7/zvezek/1/strani/301", "PUT /api/students/7/zvezek/1/strani/302"]);
+  assert.deepEqual(await s.naNapravi(1), {});
+  // Odprta stran ima po pošiljanju novo različico: naslednja poteza ni spor (brez podvojene strani).
+  klici = streznik([[200, { razlicica: 3 }]]);
+  a.poteze.push(stran(0).poteze[0]);
+  await s.shraniZdaj(1, a);
+  assert.deepEqual(klici.map((k) => k.body.razlicica), [2]);
+  s.zapri();
+  // Zaprt zvezek drugega profila: strežnik stran zavrne (ne povezava) → štetje brez »mreza«, odjava vpraša.
+  const drug = ustvariShrambo(8);
+  streznik([[0, null]]);
+  await drug.shraniZdaj(4, stran(401));
+  drug.pozabiOdprte();
+  drug.zapri();
+  klici = streznik([[400, { error: "x" }]]);
+  assert.deepEqual(await posljiPredOdjavo(2000), { ostale: 1, mreza: false });
+  assert.deepEqual(klici.map((k) => k.url), ["/api/students/8/zvezek/4/strani/401"]);
+  streznik([[200, { razlicica: 2 }]]);
+  assert.equal((await posljiPredOdjavo(2000)).ostale, 0);
 });
