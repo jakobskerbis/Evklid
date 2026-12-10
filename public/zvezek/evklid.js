@@ -14,10 +14,12 @@
 //                                                   (sk: 1 = skrit do dotika, funkcija 5)
 //   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina); par? drsniki,
 //                                                   oz? označene posebne točke (»0ext0«, ideja 7)
+//   { vrsta: "tisk",  id, x, y, v, vnos, c, b }     natisnjen učenčev zapis namesto rokopisa (funkcija 31): KaTeX v
+//                                                   barvi črnila b, x = levi rob, y = sredina, v = velikost pisave
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
+import { okvir, FORMATI, MAX_W, MAX_H, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
 import { KARO, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
@@ -25,7 +27,7 @@ import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
 // cilj povezave (funkcija 24, public/zvezek/povezave.js CILJ; server/zvezek.js CILJ_POVEZAVE)
 export const CILJ_POVEZAVE = /^(s:[1-9]\d{0,11}|l:[A-Z]{2,6}-[A-Z0-9-]{1,20}\/[a-z0-9-]{1,120})$/;
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava", "tisk"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -38,11 +40,13 @@ export const OSI = "#155C39"; // osi in številke grafa v zvezku: temnejša zele
 const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
 export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TEMA
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
+// barva natisnjenega zapisa (funkcija 31): kot barva peresa (server/zvezek.js cistPredmet)
+export const pravaBarvaTiska = (b) => typeof b === "string" && b !== "zelena" && (Object.hasOwn(PERO_BARVE, b) || (LASTNA_BARVA.test(b) && !podobnaZeleni(b)));
 export function predmetIzZapisa(p) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
   if (!pravVnos(p.vnos)) return null;
-  if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, 900) || !stevilo(p.y, -100, 1220)) return null;
+  if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, MAX_W + 100) || !stevilo(p.y, -100, MAX_H + 100)) return null;
   const z1 = (v) => Math.round(v * 10) / 10;
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
@@ -50,6 +54,8 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...o, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
   // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
+  // natisnjen zapis (funkcija 31): b = barva črnila učenca (ne Evklidova zelena)
+  if (p.vrsta === "tisk") return stevilo(p.v, 8, 120) && pravaBarvaTiska(p.b) ? { ...o, v: z1(p.v), b: p.b } : null;
   // naloga na strani (ideja 12): vnos »<pola>#<naloga>«, tocke po delih (server/zvezek.js cistiTockeNaloge)
   if (p.vrsta === "naloga") {
     const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
@@ -78,25 +84,25 @@ export function predmetIzZapisa(p) {
   }
   // povezava (funkcija 24, public/zvezek/povezave.js): cilj = »s:<id strani>« ali »l:<id teme>«, ob kot pri oznaki
   if (p.vrsta === "povezava") {
-    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, 900) && stevilo(p.ob[2], -100, 900) && stevilo(p.ob[1], -100, 1220) && stevilo(p.ob[3], -100, 1220) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, MAX_W + 100) && stevilo(p.ob[2], -100, MAX_W + 100) && stevilo(p.ob[1], -100, MAX_H + 100) && stevilo(p.ob[3], -100, MAX_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
     return typeof p.cilj === "string" && CILJ_POVEZAVE.test(p.cilj) && stevilo(p.v, 8, 120) && ob !== null ? { ...o, v: z1(p.v), cilj: p.cilj, ...(ob ? { ob } : {}) } : null;
   }
   // oznaka zapisa (funkcija 23, public/zvezek/oznake.js): vnos = vrsta oznake, ob = označeni del strani [x0, y0, x1, y1]
   if (p.vrsta === "oznaka") {
-    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, 900) && stevilo(p.ob[2], -100, 900) && stevilo(p.ob[1], -100, 1220) && stevilo(p.ob[3], -100, 1220) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, MAX_W + 100) && stevilo(p.ob[2], -100, MAX_W + 100) && stevilo(p.ob[1], -100, MAX_H + 100) && stevilo(p.ob[3], -100, MAX_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
     return ["ponovi", "vprasaj", "pomembno"].includes(p.vnos) && stevilo(p.v, 8, 120) && ob !== null ? { ...o, v: z1(p.v), ...(ob ? { ob } : {}) } : null;
   }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
-  if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
+  if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, MAX_W) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
   // tabela vrednosti (ideja 8): xs = vrednosti x, par kot pri grafu
   if (p.vrsta === "tabela") {
     const xs = cistiXs(p.xs);
     const par = p.par === undefined ? undefined : cistiParametri(p.par);
-    if (!xs || par === null || !(stevilo(p.w, 40, 800) && stevilo(p.h, 20, 200))) return null;
+    if (!xs || par === null || !(stevilo(p.w, 40, MAX_W) && stevilo(p.h, 20, 200))) return null;
     if (p.s0 !== undefined && !stevilo(p.s0, 20, 400)) return null;
     return { ...o, w: z1(p.w), h: z1(p.h), xs, ...(p.s0 !== undefined ? { s0: z1(p.s0) } : {}), ...(par ? { par } : {}) };
   }
-  if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
+  if (!(stevilo(p.w, 80, MAX_W) && stevilo(p.h, 60, MAX_H))) return null;
   // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
   // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
@@ -886,11 +892,13 @@ const escHtml = (x) => String(x).replace(/[&<>"]/g, (z) => ({ "&": "&amp;", "<":
 
 // Desni rob, do katerega se prelomi zapis z levim robom x: rob stolpca papirja (karo: delitev, dva stolpca: sredina,
 // milimetrski in koordinatni: rob strani), kot laso.js rezultatNaCrto (rob 12).
-export const robRacuna = (x, predloga) => stolpec({ x0: x + 1, x1: x + 1 }, predloga, { W: STRAN_W }).x1 - 12;
+// W: širina strani (funkcija 30: velikost strani)
+export const robRacuna = (x, predloga, W = FORMATI.a4[0]) => stolpec({ x0: x + 1, x1: x + 1 }, predloga, { W }).x1 - 12;
 
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 // mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
-export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo" }) {
+// mere: [W, H] strani, na kateri je zapis (funkcija 30)
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo", mere: [STRAN_W, STRAN_H] = FORMATI.a4 }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText, vars });
   naloziPisavoRoke();
   let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
@@ -901,7 +909,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
   // ulomek pri treh kvadratkih bi bil čez šest; pri dveh je v eni vrstici (mereCelic pol), kot pišemo (tudi po urejanju)
   const m = mereCelic(n === 3 && celice && imaUlomek(celice) ? 2 : n, mreza);
   const x = p.x || 0;
-  const rob = robRacuna(x, predloga);
+  const rob = robRacuna(x, predloga, STRAN_W);
   const vrstice = celice ? vrsticeCelic(celice, Math.max(1, Math.floor((rob - x) / m.cw)), m.ozko) : null;
   const sirina = vrstice ? Math.max(...vrstice.map((v) => sirinaCelic(v, m.ozko))) * m.cw : 0;
   if (celice && (!vrstice.length || x + sirina > STRAN_W + 1)) celice = null;
@@ -956,6 +964,38 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
   el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
   return r;
+}
+
+// Natisnjen zapis (funkcija 31) v element: zapis (ne rezultat) v KaTeX, barva črnila iz CSS (--zv-tisk, zvezek.js).
+// Velikost p.v; zapis, ki bi segel čez rob svojega stolpca (delitev strani, robRacuna) ali strani, se pomanjša (do
+// tretjine), da ostane v njem; izmeri se znova, ko se naložijo pisave KaTeX. Navadno besedilo (besede brez računa)
+// ostane besedilo, ne produkt poševnih črk. mere: [W, H] strani. Vrne { tex } ali null (»?«, vnos ostane za bralnik).
+export const ROB_TISKA = 8;
+export const besediloTiska = (vnos) => /^[\p{L}][\p{L}\s,.!?:'-]*$/u.test(String(vnos).trim()) && /\p{L}{4,}/u.test(vnos);
+export async function izrisiTisk(el, p, { izrisiTex, mere: [STRAN_W] = FORMATI.a4, predloga = "karo" }) {
+  el.style.fontSize = `${p.v}px`;
+  let tex = "";
+  if (besediloTiska(p.vnos)) tex = `\\text{${String(p.vnos).trim().replace(/\s+/g, " ")}}`;
+  else tex = (await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, zaTex: true }).catch(() => null))?.tex || "";
+  if (!tex) {
+    el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
+    el.dataset.ok = "0";
+    return null;
+  }
+  el.innerHTML = izrisiTex(tex);
+  el.dataset.ok = "1";
+  const x = p.x || 0;
+  const prostor = Math.min(STRAN_W - ROB_TISKA, x < robRacuna(x, predloga, STRAN_W) ? robRacuna(x, predloga, STRAN_W) + 12 : STRAN_W) - x;
+  // širina brez povečave pogleda (offsetWidth ne upošteva transform: scale)
+  const prilagodi = () => {
+    if (!el.isConnected) return;
+    el.style.fontSize = `${p.v}px`;
+    const w = el.offsetWidth;
+    if (w > prostor && prostor > 0) el.style.fontSize = `${Math.max(p.v / 3, (p.v * prostor) / w).toFixed(2)}px`;
+  };
+  prilagodi();
+  globalThis.document?.fonts?.ready?.then(prilagodi);
+  return { tex };
 }
 
 // --- pisava roke (j 2. 12. 2026: »vse naj bo kot napisano z roko v zvezek«; grafi in osi natančni, »le pisava ročna«) ---

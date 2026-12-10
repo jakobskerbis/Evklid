@@ -5,7 +5,7 @@
 // premakneta okvir, »Nova vrstica« gre na začetek naslednje; dotik strani postavi okvir tja.
 // Vsaka poteza je en korak zgodovine (Razveljavi jo odstrani). Pero piše z izbrano barvo in debelino; označevalnik
 // in trak ne (okno je za pisanje), radirka v oknu ni na voljo (na strani dela kot prej).
-import { STRAN_W as W, STRAN_H as H, zgladi, razdeli } from "./poteza.js";
+import { FORMATI, mereStrani, zgladi, razdeli } from "./poteza.js";
 import { KARO } from "./oblike.js";
 import { risiStran, risiPotezo } from "./stran.js";
 
@@ -13,34 +13,39 @@ export const VISINA = 3 * KARO; // višina okvirja na strani (točke)
 export const ROB = KARO; // levi in desni rob vrstice na strani
 export const DESNO = 0.75; // pisanje desno od tega dela okna premakne okvir naprej
 
-// Najnižja vrsta na strani: okvir ostane na kvadratkih in na strani.
-export const zadnjaVrsta = (h = VISINA) => Math.floor((H - h) / KARO) * KARO;
+// Mere strani i ([W, H], funkcija 30: velikost strani); pomožne funkcije spodaj privzeto vzamejo A4 pokončno.
+const A4 = () => FORMATI.a4;
+// Najnižja vrsta na strani (višine H): okvir ostane na kvadratkih in na strani.
+export const zadnjaVrsta = (h = VISINA, H = FORMATI.a4[1]) => Math.floor((H - h) / KARO) * KARO;
 // Naslednji okvir (čisto, za preizkuse): naprej za pol širine (zadnji korak do desnega roba), čez desni rob na začetek
 // naslednje vrstice; null, ko je stran polna (novaVrsta).
-export function naprej(b, korak = b.w / 2, steviloStrani = Infinity) {
-  const konec = W - ROB - b.w;
+export function naprej(b, korak = b.w / 2, steviloStrani = Infinity, mere = A4) {
+  const konec = mere(b.i)[0] - ROB - b.w;
   if (b.x < konec - 0.5) return { ...b, x: Math.min(konec, b.x + korak) };
-  return novaVrsta(b, steviloStrani);
+  return novaVrsta(b, steviloStrani, mere);
 }
 export function nazaj(b, korak = b.w / 2) {
   return { ...b, x: Math.max(ROB, b.x - korak) };
 }
 // Nova vrstica pod to; pod zadnjo vrsto na vrh naslednje strani (če obstaja), sicer null (stran je polna).
-export function novaVrsta(b, steviloStrani = Infinity) {
+export function novaVrsta(b, steviloStrani = Infinity, mere = A4) {
   const y = b.y + b.h;
-  if (y <= zadnjaVrsta(b.h)) return { ...b, x: ROB, y };
-  return b.i + 1 < steviloStrani ? { ...b, i: b.i + 1, x: ROB, y: KARO } : null;
+  if (y <= zadnjaVrsta(b.h, mere(b.i)[1])) return { ...b, x: ROB, y };
+  // naslednja stran je lahko ožja (funkcija 30): okvir ostane na njej
+  return b.i + 1 < steviloStrani ? { ...b, i: b.i + 1, x: ROB, y: KARO, w: Math.min(b.w, mere(b.i + 1)[0] - 2 * ROB) } : null;
 }
 // Okvir za okno velikosti (sirina × visina zaslonskih točk): višina VISINA, širina po razmerju okna (največ vrstica).
-export function okvirZa(i, x, y, sirina, visina) {
+export function okvirZa(i, x, y, sirina, visina, mere = A4) {
+  const [W, H] = mere(i);
   const f = visina / VISINA;
   const w = Math.min(W - 2 * ROB, sirina / f);
   const nx = Math.max(ROB, Math.min(W - ROB - w, Math.round(x / KARO) * KARO));
-  const ny = Math.max(0, Math.min(zadnjaVrsta(), Math.round(y / KARO) * KARO));
+  const ny = Math.max(0, Math.min(zadnjaVrsta(VISINA, H), Math.round(y / KARO) * KARO));
   return { i, x: nx, y: ny, w, h: VISINA, f };
 }
 
 export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon, obZapri = () => {}, obSporocilo = () => {} }) {
+  const mere = (i) => mereStrani(strani[i]);
   const el = document.createElement("div");
   el.className = "zv-povecava";
   el.setAttribute("role", "region");
@@ -66,7 +71,13 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
   const PREMOR_MS = 700;
   const prekliciPremik = () => (clearTimeout(premik), (premik = 0));
   // nov okvir ali obvestilo, ko je stran polna
-  const pojdi = (nov) => (nov ? postavi(nov) : obSporocilo(t("zv.zoomWin.pageEnd")));
+  const pojdi = (nov) => {
+    if (!nov) return obSporocilo(t("zv.zoomWin.pageEnd"));
+    const druga = b && nov.i !== b.i;
+    postavi(nov);
+    // stran druge širine (funkcija 30): okvir spet tako širok, kot dovolita okno in ta stran
+    if (druga) prilagodi();
+  };
 
   function velikost() {
     const r = platno.getBoundingClientRect();
@@ -82,7 +93,7 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     b = nov;
     stran = strani[b.i] || null;
     el.dataset.okvir = `${b.i},${b.x},${b.y},${Math.round(b.w)},${b.h}`; // za preizkuse
-    pogon.nastaviPovecavo(b, (i, x, y) => postavi(okvirZa(i, x - b.w / 2, y - b.h / 2, cw, ch)));
+    pogon.nastaviPovecavo(b, (i, x, y) => postavi(okvirZa(i, x - b.w / 2, y - b.h / 2, cw, ch, mere)));
     pogon.pokazi(b.i, b, el.offsetHeight);
     narisi();
   }
@@ -166,7 +177,7 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     narisi();
     // konec poteze v desni četrtini okna: po premoru okvir pol širine naprej
     const [kx] = cista.pts[cista.pts.length - 1];
-    if (kx > b.x + b.w * DESNO) premik = setTimeout(() => ((premik = 0), uskladi() && pojdi(naprej(b, b.w / 2, strani.length))), PREMOR_MS);
+    if (kx > b.x + b.w * DESNO) premik = setTimeout(() => ((premik = 0), uskladi() && pojdi(naprej(b, b.w / 2, strani.length, mere))), PREMOR_MS);
     if (cakaVelikost) ((cakaVelikost = false), prilagodi());
   };
   platno.addEventListener("pointerup", (e) => konec(e));
@@ -176,8 +187,8 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     if (g?.hasAttribute("data-pv-zapri")) return obZapri();
     if (!g || !uskladi()) return;
     if (g.hasAttribute("data-pv-nazaj")) postavi(nazaj(b));
-    else if (g.hasAttribute("data-pv-naprej")) pojdi(naprej(b, b.w / 2, strani.length));
-    else if (g.hasAttribute("data-pv-vrsta")) pojdi(novaVrsta(b, strani.length));
+    else if (g.hasAttribute("data-pv-naprej")) pojdi(naprej(b, b.w / 2, strani.length, mere));
+    else if (g.hasAttribute("data-pv-vrsta")) pojdi(novaVrsta(b, strani.length, mere));
   });
   // Nova velikost okna (vrtenje, naslovna vrstica v Safariju): okvir obdrži lego, le širina se prilagodi. Med potezo
   // počaka do njenega konca (ena poteza, ena preslikava).
@@ -186,6 +197,7 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     if (!uskladi()) return;
     velikost();
     const f = ch / VISINA;
+    const W = mere(b.i)[0];
     const w = Math.min(W - 2 * ROB, cw / f);
     postavi({ ...b, f, w, x: Math.max(ROB, Math.min(W - ROB - w, b.x)) });
   }
@@ -197,7 +209,7 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
   // začetek: okvir na vrhu vidnega dela strani
   velikost();
   const v = pogon.vidnoZgoraj();
-  postavi(okvirZa(v.i, v.x, v.y, cw, ch));
+  postavi(okvirZa(v.i, v.x, v.y, cw, ch, mere));
   ro.observe(platno);
   return {
     el,

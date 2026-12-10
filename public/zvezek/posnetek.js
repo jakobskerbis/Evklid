@@ -2,7 +2,7 @@
 // (poteze so shranjene po vrsti; zbrisane poteze in Evklidovi zapisi niso del posnetka). Poteza se riše točko za
 // točko (TOCKA_MS na točko pri hitrosti 1), ravna črta in lik po dolžini (RAVNA_TOCKA točk strani na TOCKA_MS), med
 // potezami je kratek premor. Riše enako kot platno (stran.js): označevalnik vedno pod črnilom.
-import { STRAN_W as W, STRAN_H as H } from "./poteza.js";
+import { mereStrani } from "./poteza.js";
 import { risiPapir, risiPotezo } from "./stran.js";
 
 export const TOCKA_MS = 10;
@@ -69,9 +69,11 @@ export function ustvariPredvajalnik(
   { sirina, obStanju = () => {}, celePoteze = false },
 ) {
   const dpr = Math.min(2, devicePixelRatio || 1);
+  const [W, H] = mereStrani(stran); // funkcija 30: velikost in lega strani
   const k = sirina / W;
   platno.style.width = `${sirina}px`;
-  platno.style.height = ""; // višina po razmerju strani (zvezek.css), tudi ko se okno pozneje zoži
+  platno.style.height = ""; // višina po razmerju strani, tudi ko se okno pozneje zoži
+  platno.style.aspectRatio = `${W} / ${H}`;
   platno.width = Math.round(sirina * dpr);
   platno.height = Math.round(H * k * dpr);
   const c = platno.getContext("2d");
@@ -131,7 +133,7 @@ export function ustvariPredvajalnik(
         : null; // brez shranjene poti cele
     c.save();
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
-    risiPapir(c, stran.predloga, lw);
+    risiPapir(c, stran.predloga, lw, null, [W, H]);
     c.setTransform(1, 0, 0, 1, 0, 0);
     for (const ime of ["ozn", "crn", "trak"]) {
       c.drawImage(plasti[ime], 0, 0);

@@ -117,7 +117,7 @@ UNITS = {
     "F": U.farad, "uF": U.farad / 10**6, "nF": U.farad / 10**9, "pF": U.farad / 10**12,
     "T": U.tesla, "mT": U.tesla / 1000, "Wb": U.weber, "H": U.henry, "mH": U.henry / 1000,
     "Hz": U.hertz, "kHz": 1000 * U.hertz, "MHz": 10**6 * U.hertz, "GHz": 10**9 * U.hertz,
-    "K": U.kelvin, "mol": U.mole, "mmol": U.mole / 1000, "L": U.liter, "l": U.liter, "mL": U.milliliter, "ml": U.milliliter, "dL": U.liter / 10,
+    "K": U.kelvin, "mol": U.mole, "mmol": U.mole / 1000, "L": U.liter, "l": U.liter, "mL": U.milliliter, "ml": U.milliliter, "dL": U.liter / 10, "dl": U.liter / 10, "cL": U.liter / 100, "cl": U.liter / 100, "hL": 100 * U.liter, "hl": 100 * U.liter,
     "rad": sp.Integer(1), "percent": U.percent, "Bq": U.becquerel, "Gy": U.gray, "Sv": U.gray, "cd": U.candela, "lm": U.candela, "lx": U.candela / U.meter**2,
     "ly": U.lightyear, "au": U.astronomical_unit, "AU": U.astronomical_unit,
 }
@@ -855,6 +855,9 @@ def parse_set(text, x):
 def op_units(expr, claimed):
     """Fizikalni račun z enotami: »3.2*kg * 9.81*m/s^2 | 31.4*N«."""
     e, c = parse(expr, units=True), parse(claimed, units=True)
+    # neznana enota (»dg«, »mN«, ki jih ni v UNITS) postane simbol: ne vemo, ne »napačno«
+    if e.free_symbols or c.free_symbols:
+        raise Unsure("neznana enota")
     # odstotek je število (convert_to ga pusti kot enoto in bi 50 % ≠ 0,5)
     e, c = e.subs(U.percent, sp.Rational(1, 100)), c.subs(U.percent, sp.Rational(1, 100))
     base = [U.meter, U.kilogram, U.second, U.ampere, U.kelvin, U.mole, U.candela]

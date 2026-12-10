@@ -11,7 +11,10 @@ const LASO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="curre
 const EPAPIR_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>`;
 // Radirka (funkcija 2): briši le del poteze (črta s presledkom pod krogom radirke).
 const DEL_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2-3 4-4 6-4"/><path d="M16 12c2 0 4 1 6 4"/><circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/></svg>`;
-const velikostIkona = (r, crtkano = false) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" fill="none" stroke="currentColor" stroke-width="2"${crtkano ? ' stroke-dasharray="3 2"' : ""}/></svg>`;
+// ozn (funkcija 29): radirka briše le označevalnik, krog ima rumeno polnilo označevalnika
+const velikostIkona = (r, crtkano = false, ozn = false) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" fill="${ozn ? OZN_BARVA : "none"}"${ozn ? ' fill-opacity="0.55"' : ""} stroke="currentColor" stroke-width="2"${crtkano ? ' stroke-dasharray="3 2"' : ""}/></svg>`;
+// Radirka samo za označevalnik (funkcija 29): rumen pas označevalnika z vrzeljo pod črtkanim krogom radirke (kot DEL_IKONA)
+const OZN_RADIRKA_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h6v6H2zM16 9h6v6h-6z" fill="${OZN_BARVA}" fill-opacity="0.6" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/></svg>`;
 const RADIRKA_R = [4, 6.5, 9];
 // Trak (funkcija 3): pas lepilnega traku s črticami.
 const TRAK_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M7 8l-2 8M12 8l-2 8M17 8l-2 8"/></svg>`;
@@ -26,6 +29,8 @@ const VRSTA_IKONE = [
   `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="M2 11.5c6-8 10 4 14-2.5s8 4 14-4.5l.2 1.6c-6 6-8-2-13.6 3.4S6 5 2.4 11.8z" fill="currentColor"/><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/></svg>`,
   `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.2 0.8" opacity="0.7"/></svg>`,
 ];
+// Elementi (funkcija 28): lucide »shapes«
+const ELEMENTI_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
 
 function preberi() {
@@ -44,15 +49,16 @@ function preberi() {
       // radirka: privzeto cele poteze, srednja (kot prej)
       radirkaDel: v.radirkaDel === true,
       radirkaV: [0, 1, 2].includes(v.radirkaV) ? v.radirkaV : 1,
+      radirkaOzn: v.radirkaOzn === true, // funkcija 29: briše le označevalnik (črnilo ostane)
       vrsta: cistaVrsta("pero", v.vrsta), // funkcija 20: 0 kemični, 1 nalivno, 2 svinčnik
     };
   } catch {
-    return { orodje: "pero", barva: "modra", debelina: 0, trakD: 0, radirkaDel: false, radirkaV: 1, vrsta: 0, sirina: { pero: null, oznacevalec: null }, zadnje: [] };
+    return { orodje: "pero", barva: "modra", debelina: 0, trakD: 0, radirkaDel: false, radirkaV: 1, radirkaOzn: false, vrsta: 0, sirina: { pero: null, oznacevalec: null }, zadnje: [] };
   }
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null, elementi = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -79,6 +85,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb("data-kotomer", KOTOMER_IKONA, t("zv.protractor"))}
         ${povecava ? gumb("data-povecava", icon("zoom-in"), t("zv.zoomWin")) : ""}
         ${lekcija ? gumb("data-lekcija", icon("graduation-cap"), t("zv.lesson")) : ""}
+        ${elementi ? gumb('data-elementi aria-haspopup="dialog"', ELEMENTI_IKONA, t("zv.elements")) : ""}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span><span class="zv-slog-radirka"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -92,7 +99,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
           ${okence ? gumb("data-paleta", `${icon("palette")}<span class="zv-pika zv-paleta-pika" aria-hidden="true"></span>`, t("zv.palette")) : ""}
         </div>
         <div class="zv-skupina zv-radirka-moznosti" role="group" aria-label="${esc(t("zv.eraser.opts"))}" hidden>
-          ${gumb("data-radirka-del", DEL_IKONA, t("zv.eraser.part"))}<span class="zv-locilo" aria-hidden="true"></span>
+          ${gumb("data-radirka-del", DEL_IKONA, t("zv.eraser.part"))}${gumb("data-radirka-ozn", OZN_RADIRKA_IKONA, t("zv.eraser.hl"))}<span class="zv-locilo" aria-hidden="true"></span>
           ${RADIRKA_R.map((r, v) => gumb(`data-radirka-v="${v}"`, velikostIkona(r), t(`zv.eraser.size${v}`))).join("")}
         </div>
         ${nastavitve || epapir || papir ? `<div class="zv-skupina" role="group">${nastavitve ? gumb('data-nastavitve aria-haspopup="dialog"', icon("settings"), t("zv.settings")) : ""}${epapir ? gumb("data-epapir", EPAPIR_IKONA, t("zv.eink")) : ""}${papir ? gumb('data-papir aria-haspopup="dialog"', icon("sun-moon"), t("zv.paper")) : ""}</div>` : ""}
@@ -148,6 +155,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelector(".zv-debeline")?.toggleAttribute("hidden", st.orodje === "radirka");
     el.querySelector(".zv-radirka-moznosti")?.toggleAttribute("hidden", st.orodje !== "radirka");
     el.querySelector("[data-radirka-del]")?.setAttribute("aria-pressed", String(st.radirkaDel));
+    el.querySelector("[data-radirka-ozn]")?.setAttribute("aria-pressed", String(st.radirkaOzn));
     el.querySelectorAll("[data-radirka-v]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.radirkaV) === st.radirkaV)));
     // Telefon: barva in debelina sta pod enim gumbom (zv-slog-gumb kaže trenutno izbiro, okence zv-slog izbiro).
     const sg = el.querySelector("[data-slog]");
@@ -157,7 +165,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       // radirka: gumb kaže velikost radirke (črtkano: le del poteze) in se imenuje »Možnosti radirke«
       const rad = st.orodje === "radirka";
       sg.querySelector(".zv-pika").style.display = sg.querySelector(".zv-crta").style.display = rad ? "none" : "";
-      sg.querySelector(".zv-slog-radirka").innerHTML = rad ? velikostIkona(RADIRKA_R[st.radirkaV], st.radirkaDel) : "";
+      sg.querySelector(".zv-slog-radirka").innerHTML = rad ? velikostIkona(RADIRKA_R[st.radirkaV], st.radirkaDel, st.radirkaOzn) : "";
       const ime = t(rad ? "zv.eraser.opts" : "zv.style");
       sg.setAttribute("aria-label", ime);
       sg.title = ime;
@@ -221,6 +229,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
       if (SIRINE[st.orodje]) st.sirina[st.orodje] = null; // gumb Tanko ali Debelo velja namesto drsnika
     }
     else if (b.hasAttribute("data-radirka-del")) st.radirkaDel = !st.radirkaDel;
+    else if (b.hasAttribute("data-radirka-ozn")) st.radirkaOzn = !st.radirkaOzn;
     else if (b.dataset.radirkaV) {
       st.radirkaV = Number(b.dataset.radirkaV);
       // okence se zapre (izbrani gumb se skrije): fokus nazaj na gumb »Slog«
@@ -243,6 +252,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     }
     else if (b.hasAttribute("data-povecava")) (povecava?.nastavi(!povecava.je()), zapriPrip(b));
     else if (b.hasAttribute("data-lekcija")) (lekcija?.nastavi(!lekcija.je()), zapriPrip(b));
+    else if (b.hasAttribute("data-elementi")) (zapriPrip(b), elementi?.odpri());
     else if (b.hasAttribute("data-papir")) {
       // barva papirja (funkcija 26): okence; »Slog« se zapre, fokus se po okencu vrne na gumb »Slog«
       odpriSlog(false);
@@ -364,7 +374,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   osvezi();
   return {
     // debelina z drsnika: še najbližji gumb (d), da jo starejša aplikacija nariše podobno
-    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: sir() ? (sir() >= (DEBELINE[st.orodje][0] + DEBELINE[st.orodje][1]) / 2 ? 1 : 0) : deb(), sirina: sir(), vrsta: st.vrsta, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV }),
+    nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: sir() ? (sir() >= (DEBELINE[st.orodje][0] + DEBELINE[st.orodje][1]) / 2 ? 1 : 0) : deb(), sirina: sir(), vrsta: st.vrsta, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV, radirkaOzn: st.radirkaOzn }),
     zgodovina(lahkoR, lahkoP) {
       const r = elZ.querySelector("[data-razveljavi]");
       const p = elZ.querySelector("[data-ponovi]");

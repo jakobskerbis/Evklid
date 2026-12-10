@@ -35,7 +35,7 @@ import { continueCut, cutNote } from "../instruktor/odrezan-odgovor.js";
 import { checkNoteFor } from "../instruktor/opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, FALLBACK_MODES, fitLongPrompt } from "../poraba/meje-ai.js";
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD } from "../live-check.js";
-import { stepVerdict, verdictIgnored, verdictNoteSafe } from "../sodba-koraka.js";
+import { stepVerdict, verdictIgnored, verdictNoteSafe, taskCloser } from "../sodba-koraka.js";
 import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "../preverjanje/sodba-cas.js";
 import { scheduleView, syncTestPlan } from "../orodja/schedule.js";
 import { storeAppRequest } from "../mobile/trgovina.js";
@@ -662,11 +662,11 @@ export function namestiPogovore(app, ctx) {
       const prevTutor = fullHistory.filter((m) => m.role === "assistant").at(-1);
       const prevTutorText = prevTutor ? stripMeta(textOf(prevTutor)) : "";
       const claimAsked = !pre && liveCheckOn() && !cached && !image && !win && !hinted && !isFirst && isClaim(text, prevTutorText);
-      // Naloga je zadnja, ki jo je reševalnik rešil (prvo sporočilo ali poznejša »Reši …«): učenčev rezultat
-      // sodi koda le proti nalogi, o kateri pogovor zdaj teče.
-      // Če je učenec po tej nalogi poslal še eno, ki je reševalnik ne zna (»Kaj pa 3x = 15?«), koda ne sodi.
+      // Naloga je zadnja, ki jo je reševalnik rešil (prvo sporočilo ali »Reši …«); za njo ni nove naloge, ki je reševalnik
+      // ne zna (»Kaj pa 3x = 15?«), ne popravka ali pogoja (»Popravek: …«, »x > 0«; AUDIT-184, taskCloser). Sicer koda ne sodi.
       let firstPre = null;
       let taskMsg = "";
+      let closer = null; // sporočilo, ki je nalogo zaprlo (tudi za sodbo s SymPy)
       if (claimAsked) {
         // Brez skrite opombe pole (server/instruktor/paper-context.js), sicer reševalnik prve naloge ne prepozna.
         const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
@@ -677,7 +677,7 @@ export function namestiPogovore(app, ctx) {
           at = i;
         }
         if (firstPre) taskMsg = earlier[at];
-        if (firstPre && earlier.slice(at + 1).some(looksLikeTask)) firstPre = null;
+        if (firstPre && (earlier.slice(at + 1).some(looksLikeTask) || (closer = taskCloser(earlier.slice(at + 1), firstPre)) !== null)) firstPre = null;
       }
       // Sodba kode (server/sodba-koraka.js): računi v sporočilu, enačba proti nalogi ali inštruktorjevi zadnji enačbi,
       // končna vrednost. { wrong, finding, note } ali null, ko koda ne more soditi (tedaj sodbo pregleda model).
@@ -685,12 +685,12 @@ export function namestiPogovore(app, ctx) {
       const seenText = claimAsked ? fullHistory.slice(0, -1).map(textOf).join("\n").slice(-4000) : "";
       let codeVerdict = claimAsked ? stepVerdict(text, { pre: firstPre, prevTutor: prevTutorText, seen: seenText, turns: fullHistory.length - 1 }) : null;
       // Sodba s SymPy (server/preverjanje/sodba-cas.js, j 6. 12. 2026), ko stepVerdict ne sodi, in AUDIT-119: prvo
-      // sporočilo z nalogo in odgovorom (»Izračunaj …. Dobil sem …. Je prav?«). Stikalo EVKLID_SODBA_CAS=1, privzeto izklopljeno.
+      // sporočilo z nalogo in odgovorom (»Izračunaj …. Dobil sem …. Je prav?«). Privzeto vklopljeno; EVKLID_SODBA_CAS=0 izklopi.
       if (sodbaCasOn() && !codeVerdict && liveCheckOn() && !cached && !image && !win && !hinted && (claimAsked || (isFirst && !vajaNote))) {
         const ownText = (m) => textOf(Array.isArray(m.content) ? { content: m.content.filter((x) => !isHiddenNote(x.text) && !isImagePlaceholder(x.text)) } : m);
         const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];
         try {
-          const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask });
+          const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, zgodovina: fullHistory, textOf, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask: closer === null ? looksLikeTask : (m) => m === closer || looksLikeTask(m) });
           if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
@@ -802,9 +802,9 @@ export function namestiPogovore(app, ctx) {
       let checkNote = "";
       const verdictReserve = checkReserveUsd(MODEL_MID, `${prevTutorText}${text}${result.text || ""}`);
       const judgeable = claim && result.text && result.stopReason !== "refusal" && !result.toolCalls && !settingsTools.state.used;
-      // Koda je sodila, inštruktor pa ji ni sledil (»Prav!« ob napačnem koraku ali zavrnitev pravilnega): brez modela za
-      // pregled takoj ponovni odgovor z ugotovitvijo kode (Gemini 18. 11.).
+      // Koda je sodila, inštruktor ji ni sledil (»Prav!« ob napačnem koraku, zavrnitev pravilnega): ponovni odgovor (Gemini 18. 11.).
       const codeIgnored = judgeable && codeVerdict && verdictIgnored(stripMeta(result.text), codeVerdict);
+      const sodbaOpomba = (odg) => (codeIgnored && verdictNoteSafe(stripMeta(odg || ""), codeVerdict, { prevTutor: prevTutorText, taskMsg, pre: firstPre }) ? checkNoteFor(codeVerdict.fact, jezik, { verdict: true }) : "");
       const modelReview = judgeable && !codeVerdict && liveReviewOn() && needsVerdictReview({ answer: stripMeta(result.text), lite, spentToday: () => usage.kindToday("sodba") }) && hold.take(verdictReserve);
       let firstHeld = null; // zadržani prvi odgovor, dokler ponovni odgovor ne uspe
       if (codeIgnored || modelReview) {
@@ -818,10 +818,9 @@ export function namestiPogovore(app, ctx) {
             hold.settle(verdictReserve);
             reason = rv.reason;
           }
-          // Ponovni odgovor samo, če je zanj prostor pod mejo. Sicer ostane prvi odgovor, ob sodbi kode s konkretno
-          // opombo (»$x = 5$ ni rešitev enačbe …«), ki je resnična tudi, če je verdictIgnored odgovor prebral narobe.
+          // Ponovni odgovor le pod mejo; sicer prvi odgovor z opombo kode (resnična, tudi če je verdictIgnored bral narobe).
           if (reason && !hold.take(mainReserve)) {
-            if (codeIgnored && verdictNoteSafe(stripMeta(result.text), codeVerdict, { prevTutor: prevTutorText, taskMsg, pre: firstPre })) stepNote = checkNoteFor(codeVerdict.fact, jezik, { verdict: true });
+            stepNote = sodbaOpomba(result.text);
           } else if (reason) {
             // Napačna sodba: isti model odgovori še enkrat z ugotovitvijo preverjevalca v skriti opombi.
             const again2 = createStreamFilter({ language: jezik });
@@ -858,6 +857,7 @@ export function namestiPogovore(app, ctx) {
             hold.settle(mainReserve + (r2.contCostUsd || 0)); // rezerva ponovnega odgovora in strošek nadaljevanja sta zapisana
             result = r2;
             rest = again2.end().rest;
+            if (r2.stopReason !== "refusal" && !r2.toolCalls && !settingsTools.state.used) stepNote = sodbaOpomba(r2.text); // spet prezrta sodba (AUDIT-185)
           }
         } catch (e) {
           if (controller.signal.aborted) throw e; // delna poraba (e.usage) se zapiše v zunanjem catch
@@ -865,7 +865,7 @@ export function namestiPogovore(app, ctx) {
           console.warn(`[evklid] pregled sodbe ni uspel: ${e?.message || e}`);
           // Ponovni odgovor ni uspel: učenec vidi prvi odgovor (ne delnega ponovnega), ob sodbi kode z opombo.
           if (firstHeld) held.splice(0, held.length, ...firstHeld);
-          if (codeIgnored && verdictNoteSafe(stripMeta(result.text), codeVerdict, { prevTutor: prevTutorText, taskMsg, pre: firstPre })) stepNote = checkNoteFor(codeVerdict.fact, jezik, { verdict: true });
+          stepNote = sodbaOpomba(result.text);
         }
       }
       phase(false); // preverjanje sodbe je končano: napis »Preverjam odgovor …« izgine
@@ -877,7 +877,7 @@ export function namestiPogovore(app, ctx) {
       if (odrezano) send("delta", { text: odrezano });
       if (stepNote) {
         send("delta", { text: stepNote });
-        noteReviewSkip(store.db, jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS", "meja-sodba");
+        noteReviewSkip(store.db, jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS", !firstHeld ? "meja-sodba" : result === first ? "ponovni-ni-uspel" : "prezrta-sodba");
       }
 
       // Preverjanje odgovora (server/live-check.js): koda vedno, model samo, kjer je potrebno.

@@ -56,7 +56,7 @@ async function withServer(fn, mozn = {}) {
     return { c, jar, sid: s.body.id };
   };
   try {
-    await fn({ base, signup });
+    await fn({ base, signup, store });
   } finally {
     await new Promise((r) => server.close(r));
     store.db.close();
@@ -495,7 +495,7 @@ test("telefon 360: glava in orodja v zaslonu v vsakem stanju; barva in debelina 
       assert.equal(await p.locator("[data-slog] .zv-slog-radirka svg").count(), 1);
       await p.locator("[data-slog]").click();
       const radOkno = await vZaslonu(".zv-slog button");
-      assert.equal(radOkno.length, 7, "le del, tri velikosti, samo pisalo, e-papir, barva papirja");
+      assert.equal(radOkno.length, 8, "le del, samo označevalnik (funkcija 29), tri velikosti, samo pisalo, e-papir, barva papirja");
       for (const x of radOkno) assert.ok(x.ok, `okence radirke: ${x.sel}`);
       await p.locator('[data-radirka-v="0"]').click();
       assert.equal(await p.locator(".zv-slog").isVisible(), false);
@@ -1469,14 +1469,14 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
       console.log("# okence laso 360 px: višina", Math.round(o.h));
       assert.ok(o.h <= 251, `okence laso ni višje kot pred funkcijama 22 in 23 (manjše je boljše): ${o.h}`);
       assert.ok(o.l >= 0 && o.d <= 360 && o.desno <= o.d, JSON.stringify(o));
-      // Kopiraj kot LaTeX (funkcija 22): na telefonu le ikona (ime ostane za bralnik), okence ne zraste
+      // Pretvori ali kopiraj (funkciji 22 in 31): na telefonu le ikona (ime ostane za bralnik), okence ne zraste
       assert.ok(o.lx.w <= 48 && o.lx.d <= o.d, JSON.stringify(o));
-      assert.equal(await p.getByRole("button", { name: "Kopiraj kot LaTeX" }).count(), 1);
+      assert.equal(await p.getByRole("button", { name: "Pretvori ali kopiraj" }).count(), 1);
       // Označi (funkcija 23): prav tako le ikona
       assert.ok((await p.locator(".zv-izbor-okence [data-oznaci]").evaluate((b) => b.getBoundingClientRect().width)) <= 48);
       assert.equal(await p.getByRole("button", { name: "Označi" }).count(), 1);
-      // tri barve, polnilo (funkcija 21), kopiraj, izreži, izbriši
-      assert.ok(o.g.length === 7 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
+      // tri barve, polnilo (funkcija 21), kopiraj, izreži, shrani kot element (funkcija 28), izbriši
+      assert.ok(o.g.length === 8 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
       // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
       const y = async () => p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
       const prej = await y();
@@ -1563,6 +1563,76 @@ test("radirka (funkcija 2): briše le del poteze, tri velikosti, izbira ostane n
       const s2 = await streznik(p, a.sid, z.id);
       const mala = vrzel(s2.strani[0].vsebina.poteze.slice(-2));
       assert.ok(mala > 0 && mala < velika / 2, `mala ${mala}, velika ${velika}`);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("radirka samo za označevalnik (funkcija 29): črnilo ostane, tudi z le delom poteze; izbira ostane na napravi", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Označevalnik" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    const vrste = async () => (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.map((q) => izZapisa(q));
+    try {
+      await vZvezek();
+      // črnilo in čezenj označevalnik
+      await poteza(p, crta([100, 300], [500, 300], 40), { id: 2 });
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      await poteza(p, crta([100, 302], [500, 302], 40), { id: 3 });
+      // črnilo in čezenj trak (funkcija 3)
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, crta([100, 400], [500, 400], 40), { id: 30 });
+      await p.locator('[data-orodje="trak"]').click();
+      await poteza(p, [[150, 400], [450, 400]], { id: 31 });
+      assert.equal(await poteze(p), 4);
+      await p.locator('[data-orodje="radirka"]').click();
+      const ozn = p.locator("[data-radirka-ozn]");
+      assert.equal(await ozn.getAttribute("aria-pressed"), "false", "privzeto radirka briše vse");
+      assert.equal(await ozn.getAttribute("aria-label"), "Briši le označevalnik");
+      await ozn.click();
+      assert.equal(await ozn.getAttribute("aria-pressed"), "true");
+      // poteza radirke le čez črnilo in trak: nič se ne zbriše, obvestilo pove zakaj
+      await poteza(p, crta([300, 380], [300, 420], 8), { id: 32 });
+      assert.equal(await poteze(p), 4);
+      await p.getByText("Radirka briše le označevalnik.", { exact: false }).waitFor();
+      // cele poteze: poteg čez črnilo z označevalnikom zbriše le označevalnik
+      await poteza(p, crta([300, 270], [300, 330], 8), { id: 4 });
+      assert.equal(await poteze(p), 3);
+      let q = await vrste();
+      assert.deepEqual(q.map((s) => s.o).sort(), ["pero", "pero", "trak"], "črnilo in trak ostaneta");
+      // razveljavi vrne označevalnik, trak ostane
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 4);
+      assert.ok((await vrste()).some((s) => s.o === "oznacevalec"));
+      assert.ok((await vrste()).some((s) => s.o === "trak"));
+      // le del poteze: označevalnik v dveh kosih, črnilo celo
+      await p.locator("[data-radirka-del]").click();
+      await poteza(p, [[300, 250], [300, 350]], { id: 5 });
+      assert.equal(await poteze(p), 5);
+      q = await vrste();
+      assert.deepEqual(q.map((s) => s.o).sort(), ["oznacevalec", "oznacevalec", "pero", "pero", "trak"]);
+      const pero = q.find((s) => s.o === "pero" && s.pts[0][1] < 350).pts.map((t) => t[0]);
+      assert.ok(Math.min(...pero) < 120 && Math.max(...pero) > 480, "črnilo ni razrezano");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/60-radirka-oznacevalnik.png` });
+      // izbira ostane na napravi; izklopljena radirka spet briše črnilo
+      await p.reload();
+      await vZvezek();
+      await p.locator('[data-orodje="radirka"]').click();
+      assert.equal(await p.locator("[data-radirka-ozn]").getAttribute("aria-pressed"), "true");
+      // izklop samo tega stikala (le del poteze ostane vklopljen): radirka spet razreže črnilo
+      await p.locator("[data-radirka-ozn]").click();
+      await poteza(p, [[450, 270], [450, 330]], { id: 6 });
+      q = await vrste();
+      assert.equal(q.filter((s) => s.o === "pero").length, 3, JSON.stringify(q.map((s) => s.o)));
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -2036,6 +2106,185 @@ test("matematični papirji (funkcija 8): zvezek s koordinatnim sistemom, nova st
         await q.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/35-papirji.png` });
         await q.close();
       }
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("velikost in lega strani (funkcija 30): ležeč zvezek, nova stran A5 na sredini, predloge le A4, pisanje do desnega roba", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 1024, height: 768 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator("[data-zv-nov]").click();
+      const formati = p.locator(".zv-okence input[name=format]");
+      assert.equal(await formati.count(), 5);
+      assert.equal(await p.locator(".zv-okence input[name=format]:checked").getAttribute("value"), "a4", "privzeto A4 pokončno");
+      // predloga strani (Cornell) je le na A4 pokončno: druge velikosti niso na voljo, opomba pove zakaj
+      await p.locator('.zv-okence label:has(input[value="a4l"])').click();
+      await p.locator('.zv-okence label:has(input[value="cornell"])').click();
+      assert.equal(await p.locator(".zv-okence input[name=format]:checked").getAttribute("value"), "a4");
+      assert.equal(await p.locator('.zv-okence input[value="a4l"]').isDisabled(), true);
+      assert.equal(await p.locator(".zv-format-opomba").isVisible(), true);
+      await p.locator('.zv-okence label:has(input[value="karo"])').click();
+      assert.equal(await p.locator('.zv-okence input[value="a4l"]').isDisabled(), false);
+      assert.equal(await p.locator(".zv-okence input[name=format]:checked").getAttribute("value"), "a4l", "spet izbrana velikost, ki jo je učenec izbral");
+      assert.equal(await p.locator(".zv-format-opomba").isVisible(), false);
+      await p.locator('.zv-okence label:has(input[value="a4l"])').click();
+      await p.locator(".zv-okence input[name=naslov]").fill("Ležeči");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/61-velikost-strani.png` });
+      await p.locator(".zv-okence button[type=submit]").click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // ležeča stran zapolni širino zaslona (1120 točk); pisanje desno od nekdanjega roba A4 (800)
+      const s0 = await p.evaluate(() => Number(document.querySelector(".zv-oder").dataset.kamera.split(",")[2]));
+      assert.ok(Math.abs(s0 - (1024 - 48) / 1120) < 0.05, String(s0));
+      await poteza(p, crta([900, 400], [1080, 400]), { id: 2 });
+      const zid = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki[0].id, a.sid);
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "1");
+      let s = await streznik(p, a.sid, zid);
+      assert.equal(s.strani[0].format, "a4l");
+      await p.waitForFunction(async ([sid, zid]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0].vsebina.poteze.length === 1, [a.sid, zid]);
+      s = await streznik(p, a.sid, zid);
+      const xs = izZapisa(s.strani[0].vsebina.poteze[0]).pts.map((t) => t[0]);
+      assert.ok(Math.max(...xs) > 1050, JSON.stringify(xs));
+      // nova stran A5: okence ponudi velikost te strani
+      await p.locator("[data-zv-nova-papir]").click();
+      assert.equal(await p.locator(".zv-nova-stran input[name=format]:checked").getAttribute("value"), "a4l");
+      await p.locator('.zv-nova-stran label:has(input[value="a5"])').click();
+      await p.locator(".zv-nova-stran button[type=submit]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
+      // A5 (560 točk) je na sredini pod ležečo stranjo: levi rob pri 280, vrh pri 800 + razmik 28
+      await poteza(p, crta([380, 928], [580, 928]), { id: 3 });
+      await p.waitForFunction(async ([sid, zid]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[1]?.vsebina.poteze.length === 1, [a.sid, zid]);
+      s = await streznik(p, a.sid, zid);
+      assert.deepEqual(s.strani.map((x) => x.format), ["a4l", "a5"]);
+      const t2 = izZapisa(s.strani[1].vsebina.poteze[0]).pts;
+      assert.ok(Math.abs(t2[0][0] - 100) < 2 && Math.abs(t2[0][1] - 100) < 2, JSON.stringify(t2[0]));
+      // radirka na A5 strani na sredini zadene potezo na njenem mestu; razveljavi jo vrne
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, crta([480, 900], [480, 960], 8), { id: 4 });
+      assert.equal(await poteze(p), 1);
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 2);
+      // laso na ležeči strani: premik desno se ustavi ob njenem desnem robu (1120), ne ob robu A4
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[880, 370], [1100, 370], [1100, 430], [880, 430], [880, 372]], { id: 5 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await poteza(p, crta([990, 400], [1300, 400], 10), { id: 6 });
+      await p.waitForFunction(async ([sid, zid]) => {
+        const st = (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0];
+        return st.razlicica > 2;
+      }, [a.sid, zid]);
+      s = await streznik(p, a.sid, zid);
+      const xs2 = izZapisa(s.strani[0].vsebina.poteze[0]).pts.map((t) => t[0]);
+      assert.ok(Math.max(...xs2) > 1100 && Math.max(...xs2) <= 1121, JSON.stringify([Math.min(...xs2), Math.max(...xs2)]));
+      // tisk: ležeča stran na ležečem listu A4 (252 × 180 mm), A5 na A5 (126 × 180 mm); brskalnik pozna liste z imenom
+      const tisk = await p.evaluate(async () => {
+        const { natisni, pospraviTisk } = await import("/zvezek/tisk.js");
+        const r = await natisni([{ predloga: "karo", format: "a4l", poteze: [] }, { predloga: "karo", format: "a5", poteze: [] }, { predloga: "karo", poteze: [] }], { tiskaj: () => {} });
+        const mm = (px) => Math.round((px * 25.4) / 96);
+        const out = { listi: CSS.supports("page", "zvezek"), strani: [...r.box.querySelectorAll(".zv-tisk-stran")].map((el) => [el.dataset.format || "a4", mm(el.offsetWidth), mm(el.offsetHeight), getComputedStyle(el).page]) };
+        pospraviTisk();
+        return out;
+      });
+      assert.deepEqual(tisk, { listi: true, strani: [["a4l", 252, 180, "zvezek-a4l"], ["a5", 126, 180, "zvezek-a5"], ["a4", 180, 252, "zvezek"]] });
+      // sličici: ležeča in A5 v okvirju sličice
+      assert.deepEqual(await p.locator(".zv-slicica canvas").evaluateAll((c) => c.map((x) => x.dataset.format || "")), ["a4l", "a5"]);
+      // ponovno odprt zvezek obdrži velikosti
+      await p.reload();
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${zid}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.deepEqual(await p.locator(".zv-slicica canvas").evaluateAll((c) => c.map((x) => x.dataset.format || "")), ["a4l", "a5"]);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/62-lezeca-in-a5.png` });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("zgodovina različic strani (funkcija 35): možnosti strani → Prejšnje različice, predogled, vrni; trenutno stanje ostane med različicami", opts, async () => {
+  await withServer(async ({ base, signup, store }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Različice" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    // stran s 60 potezami, nato skoraj vse zbrisano: strežnik shrani različico pred večjim brisanjem
+    const pz = (x, y) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2, 60, 30, 3] });
+    const pisi = (poteze, razlicica) => a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze, predmeti: [], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica } });
+    assert.equal((await pisi(Array.from({ length: 60 }, (_, k) => pz(60 + (k % 10) * 60, 100 + Math.floor(k / 10) * 80)), 1)).status, 200);
+    assert.equal((await pisi([pz(100, 100)], 2)).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "1");
+      // prvi dotik skoči na vrh strani, drugi (po 400 ms) odpre možnosti strani
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForTimeout(450);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await p.locator('.zv-moznosti-okence [data-akcija="razlicice"]').click();
+      const okno = p.locator(".zv-razlicice-okence");
+      await okno.waitFor();
+      assert.equal(await okno.locator("input[name=v]").count(), 1);
+      assert.match(await okno.locator("label").first().textContent(), /min.*\(\d{1,2}[:.]\d{2}\)/i);
+      // predogled izbrane različice (60 potez na sličici)
+      await p.waitForFunction(() => document.querySelector(".zv-razlicica-predogled")?.dataset.nalozeno === "1", null, { timeout: 10000 });
+      const crnilo = await p.evaluate(() => {
+        const cv = document.querySelector(".zv-razlicica-predogled");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        // črnilo (temnejše od mreže papirja): vsota r + g + b pod 560
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] < 560) n++;
+        return n;
+      });
+      assert.ok(crnilo > 200, `modro črnilo na predogledu: ${crnilo}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/66-razlicice.png` });
+      await okno.locator('button[value="ok"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik").dataset.poteze === "60", null, { timeout: 10000 });
+      // fokus nazaj na sličico vrnjene strani, zvezek po vrnitvi spet odklenjen
+      await p.waitForFunction(() => document.activeElement?.matches('.zv-slicica[data-i="0"]'), null, { timeout: 5000 });
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").inert), false);
+      const sv = await streznik(p, a.sid, z.id);
+      assert.equal(sv.strani[0].vsebina.poteze.length, 60);
+      assert.equal(sv.strani[0].razlicica, 4);
+      // stanje pred vrnitvijo (ena poteza) je zdaj med različicami
+      const l = (await a.c(`${pot}/${z.id}/strani/${s.id}/razlicice`)).body.razlicice;
+      assert.deepEqual(l.map((v) => v.razlicica), [3, 2]);
+      // nadaljnje pisanje se shrani na vrnjeno stran (različica se ujema)
+      await poteza(p, crta([120, 900], [300, 920], 20, 3), { tip: "pen" });
+      const sv2 = await streznik(p, a.sid, z.id);
+      assert.equal(sv2.strani[0].vsebina.poteze.length, 61);
+      // 20 različic na telefonu: predogled je nad seznamom in ostane viden, ko se okence pomakne do najstarejše
+      const vrsta = store.db.prepare("SELECT * FROM zvezek_razlicice ORDER BY id LIMIT 1").get();
+      for (let k = 0; k < 18; k++) store.db.prepare(`INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost, created_at) VALUES (?, ?, ?, ?, ?, datetime('now', '-${(k + 1) * 50} minutes'))`).run(vrsta.stran_id, vrsta.student_id, 100 + k, vrsta.vsebina, vrsta.velikost);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await p.locator('.zv-moznosti-okence [data-akcija="razlicice"]').click();
+      await okno.waitFor();
+      assert.equal(await okno.locator("input[name=v]").count(), 20);
+      const napisi = await okno.locator("label").allTextContents();
+      assert.equal(new Set(napisi).size, 20, JSON.stringify(napisi));
+      await okno.locator("input[name=v]").last().check();
+      await okno.locator("label").last().scrollIntoViewIfNeeded();
+      const lega = await p.evaluate(() => {
+        const d = document.querySelector(".zv-razlicice-okence").getBoundingClientRect();
+        const cv = document.querySelector(".zv-razlicica-predogled").getBoundingClientRect();
+        return { vrh: cv.top - d.top, dno: d.bottom - cv.bottom, pomik: document.querySelector(".zv-razlicice-okence").scrollTop };
+      });
+      assert.ok(lega.pomik > 0 && lega.vrh >= 0 && lega.dno > 0, JSON.stringify(lega));
+      await p.waitForFunction(() => document.querySelector(".zv-razlicica-predogled")?.dataset.nalozeno === "1", null, { timeout: 10000 });
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/67-razlicice-telefon.png` });
+      await okno.locator("[data-zv-preklici]").click();
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

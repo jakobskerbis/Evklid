@@ -10,6 +10,7 @@ import { isMockMode, MODEL, zagonBrezAiKljuca } from "./instruktor/claude.js";
 import { casCheck, casOn } from "./cas.js";
 import { ogrej as ogrejNujno } from "../public/nujno.js";
 import { rokZaustavitveMs } from "./jedro/zdravje.js";
+import { ustvariZaustavitev } from "./jedro/zaustavitev.js";
 
 // Produkcija brez EVKLID_DATA_KEY: osebni podatki bi šli v bazo nešifrirani, zato se strežnik ne zažene.
 const brezKljuca = zagonBrezKljuca();
@@ -112,36 +113,11 @@ const server = app.listen(port, (err) => {
   // GitHubu: .github/workflows/meritev-po-objavi.yml.
 });
 
-// Zaustavitev (objava na Render pošlje SIGTERM): novih zahtev ne sprejmemo, klici AI v teku se lahko končajo
-// (največ 20 s, EVKLID_ZAUSTAVITEV_MS), da se zapiše njihov pravi strošek, ne cela rezerva ob naslednjem zagonu
-// (pregled #462 K3-5). Vprašanja, ki še čakajo v vrsti za AI, in nova vprašanja med zaustavljanjem takoj dobijo
-// obvestilo o posodobitvi; odgovore, ki po roku še tečejo, prekinemo z istim obvestilom (vprašanje ne šteje v dnevno
-// mejo, server/app.js zaustaviOdgovore) in počakamo največ 2 s, da se zapišejo in pošljejo.
-const ROK_ZAUSTAVITVE_MS = rokZaustavitveMs(); // največ 25 s (Render pošlje SIGKILL po 30 s; server/jedro/zdravje.js)
-let stopping = false;
-function shutdown(signal) {
-  if (stopping) return;
-  stopping = true;
-  console.log(`[evklid] ${signal}: zaustavljam, čakam na klice AI v teku …`);
-  server.close();
-  // Če se zanka dogodkov izprazni pred naslednjim tikom, Node izstopi sam: oznaka teka se pobriše tudi takrat.
-  process.once("beforeExit", () => zdravje?.cistaZaustavitev());
-  app.locals.zaustaviOdgovore?.({ samoVrsta: true });
-  const t0 = Date.now();
-  let prekinjeno = 0; // čas, ko so bili odgovori po roku prekinjeni
-  const tick = () => {
-    const busy = (app.locals.usage?.inflight?.size || 0) + (app.locals.odgovoriVTeku?.() || 0);
-    if (busy && !prekinjeno && Date.now() - t0 > ROK_ZAUSTAVITVE_MS) {
-      prekinjeno = Date.now();
-      const n = app.locals.zaustaviOdgovore?.() || 0;
-      if (n) console.log(`[evklid] ${n} odgovorov v teku prekinjenih z obvestilom o posodobitvi`);
-    }
-    if (!busy || (prekinjeno && Date.now() - prekinjeno > 2000)) {
-      zdravje?.cistaZaustavitev();
-      process.exit(0);
-    } else setTimeout(tick, 250); // brez unref: zaustavitev se vedno konča tu, s pobrisano oznako teka
-  };
-  tick();
-}
-process.on("SIGTERM", () => shutdown("SIGTERM"));
-process.on("SIGINT", () => shutdown("SIGINT"));
+// Zaustavitev (objava na Render pošlje SIGTERM): novih zahtev ne sprejmemo, zahteve v teku (tudi ne-AI) in klici AI se
+// lahko končajo (največ 20 s, EVKLID_ZAUSTAVITEV_MS), da se zapišejo podatki in pravi strošek AI, ne cela rezerva ob
+// naslednjem zagonu (pregled #462 K3-5). Vprašanja, ki še čakajo v vrsti za AI, in nova vprašanja med zaustavljanjem takoj
+// dobijo obvestilo o posodobitvi; odgovore, ki po roku še tečejo, prekinemo z istim obvestilom (vprašanje ne šteje v dnevno
+// mejo, server/app.js zaustaviOdgovore), počakamo največ 2 s, nato zapremo bazo (server/jedro/zaustavitev.js, DATA-002).
+const zaustavitev = ustvariZaustavitev({ server, app, store, zdravje, rokMs: rokZaustavitveMs() }); // največ 25 s (Render pošlje SIGKILL po 30 s)
+process.on("SIGTERM", () => zaustavitev.zaustavi("SIGTERM"));
+process.on("SIGINT", () => zaustavitev.zaustavi("SIGINT"));

@@ -1665,7 +1665,7 @@ async function scan(p, label) {
   await click(p, '#view-scan [data-act="solve"]', { wait: 300 });
   await expectVisible(p, "#view-scan .scan-nl-svg", "številska premica");
   await click(p, '#view-scan [data-act="edit"]');
-  await p.fill("#scan-input", "sqrt(x+3) = x - 3");
+  await p.fill("#scan-input", "2^x = x + 3"); // enačbe s korenom skener reši sam (#1453)
   await click(p, '#view-scan [data-act="solve"]', { wait: 600 });
   await expectVisible(p, "#view-scan .scan-ai-state", "naloga za AI (preizkusni način)");
   await click(p, '#view-scan [data-act="new"]', { wait: 200 });

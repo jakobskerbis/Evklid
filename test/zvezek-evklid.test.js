@@ -600,8 +600,8 @@ test("Zvezek: Kopiraj zapis (funkcija 22): laso → LaTeX ali besedilo v odloži
       const tex = p.locator('.zv-prepis [data-kopiraj="tex"]');
       const besedilo = p.locator('.zv-prepis [data-kopiraj="besedilo"]');
       await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-kopiraj="tex"]')?.disabled, null, { timeout: 15000 });
-      // le kopiranje: brez Zapiši, Graf in Tabela (na stran ne gre nič); predogled ulomka s korenom je viden
-      assert.equal(await p.locator(".zv-prepis [data-dejanje]").count(), 0);
+      // kopiranje in »Natisni na stran« (funkcija 31): brez Zapiši, Graf in Tabela; predogled ulomka s korenom je viden
+      assert.deepEqual(await p.locator(".zv-prepis [data-dejanje]").evaluateAll((v) => v.map((b) => b.dataset.dejanje)), ["tisk"]);
       assert.match(await tex.getAttribute("class"), /primary/);
       assert.equal(await p.locator(".zv-prepis-predogled").isVisible(), true, "učenec vidi, kaj bo kopiral");
       await posnetek(p, "45-kopiraj");
@@ -640,6 +640,140 @@ test("Zvezek: Kopiraj zapis (funkcija 22): laso → LaTeX ali besedilo v odloži
       assert.equal(await p.locator(".zv-predmet").count(), 0);
       const shranjeno = await streznik(p, a.sid, z.id);
       assert.deepEqual(shranjeno.strani[0].vsebina.predmeti ?? [], []);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("Zvezek: Pretvori (funkcija 31): laso → Pretvori ali kopiraj → rokopis postane natisnjen zapis na istem mestu; razveljavi, urejanje, skrij Evklida", opts, async () => {
+  await withServer(["sqrt(16)/2", "x+1=3; x=2"], async ({ base, signup, slike }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Natisni" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const stPotez = () => p.evaluate(() => Number(document.querySelector(".zv-urejevalnik").dataset.poteze));
+    const vStrani = (sel) =>
+      p.evaluate((sel) => {
+        const oder = document.querySelector(".zv-oder");
+        const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+        const r = oder.getBoundingClientRect();
+        const b = document.querySelector(sel).getBoundingClientRect();
+        return { x0: (b.left - r.left) / ks + kx, x1: (b.right - r.left) / ks + kx, y0: (b.top - r.top) / ks + ky, y1: (b.bottom - r.top) / ks + ky };
+      }, sel);
+    await p.addInitScript(() => (window.print = () => (window.__tiskano = (window.__tiskano || 0) + 1)));
+    try {
+      await p.reload();
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p, 100, 200); // rokopis: x 100–182, y 200–230
+      await poteza(p, crta([600, 600], [700, 640])); // druga poteza zunaj izbora ostane
+      assert.equal(await stPotez(), 5);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 80, 45));
+      await p.locator('.zv-izbor-okence [data-namen="latex"]').click();
+      const polje = p.locator(".zv-prepis input");
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "sqrt(16)/2", null, { timeout: 15000 });
+      assert.equal(slike.length, 1, "en zapis, eno branje");
+      const gumb = p.locator('.zv-prepis [data-dejanje="tisk"]');
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      // natisni ali kopiraj (brez rezultata, Graf, Tabela, Odstrani); Enter ostane »Kopiraj LaTeX« (funkcija 22)
+      assert.equal(await p.locator(".zv-prepis [data-dejanje]").count(), 1);
+      assert.equal(await p.locator(".zv-prepis [data-kopiraj]").count(), 2);
+      assert.equal(await p.locator(".zv-prepis-rez").textContent(), "");
+      // zapis, ki ga ni mogoče izrisati, se ne natisne
+      await polje.fill("(((");
+      await p.waitForFunction(() => document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await polje.fill("sqrt(16)/2");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await posnetek(p, "63-natisni-plosca");
+      await gumb.click();
+      const tisk = p.locator('.zv-predmet[data-vrsta="tisk"]');
+      await tisk.locator(".katex").waitFor({ state: "visible", timeout: 15000 });
+      assert.equal(await stPotez(), 1, "rokopis izbora je zamenjan, poteza zunaj ostane");
+      assert.equal(await tisk.getAttribute("aria-label"), "sqrt(16)/2");
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.orodje), "pero", "fokus na peresu");
+      // na istem mestu: levi rob kot rokopis, sredina v vrstici rokopisa; barva črnila (modra), ne Evklidova zelena
+      const b = await vStrani('.zv-predmet[data-vrsta="tisk"]');
+      assert.ok(Math.abs(b.x0 - 100) < 4, JSON.stringify(b));
+      assert.ok(Math.abs((b.y0 + b.y1) / 2 - 215) < 6, JSON.stringify(b));
+      assert.equal(await tisk.evaluate((el) => getComputedStyle(el).color), "rgb(35, 64, 142)");
+      assert.equal(await p.locator('[data-orodje="pero"]').getAttribute("aria-pressed"), "true", "po tisku spet pero");
+      await posnetek(p, "64-natisnjeno");
+      let s = await streznik(p, a.sid, z.id);
+      let st0 = s.strani[0].vsebina;
+      assert.equal(st0.poteze.length, 1);
+      assert.deepEqual(st0.predmeti.map(({ vrsta, vnos, b }) => ({ vrsta, vnos, b })), [{ vrsta: "tisk", vnos: "sqrt(16)/2", b: "modra" }]);
+      // Razveljavi vrne rokopis in odstrani natisnjeno (en korak), Ponovi spet natisne
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await stPotez(), 5);
+      assert.equal(await tisk.count(), 0);
+      await p.locator("[data-ponovi]").click();
+      await tisk.waitFor({ state: "visible" });
+      assert.equal(await stPotez(), 1);
+      // Skrij Evklida skrije le Evklidove zapise; natisnjen zapis je učenčev in ostane
+      await p.locator("[data-evklid]").click();
+      assert.equal(await p.locator("[data-evklid]").getAttribute("aria-pressed"), "true");
+      assert.equal(await tisk.isVisible(), true);
+      // tudi v PDF in tisku (Evklidovih zapisov tam takrat ni)
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__tiskano === 1, null, { timeout: 20000 });
+      assert.equal(await p.locator('.zv-tisk .zv-predmet[data-vrsta="tisk"] .katex').count(), 1);
+      await p.mouse.click(5, 5);
+      await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
+      await p.locator("[data-evklid]").click();
+      // dotik z lasom: popravi zapis (ali ga odstrani)
+      await p.locator('[data-orodje="laso"]').click();
+      const sr = await vStrani('.zv-predmet[data-vrsta="tisk"]');
+      await poteza(p, [[(sr.x0 + sr.x1) / 2, (sr.y0 + sr.y1) / 2], [(sr.x0 + sr.x1) / 2 + 1, (sr.y0 + sr.y1) / 2]]);
+      await p.locator(".zv-prepis").waitFor({ state: "visible" });
+      assert.equal(await polje.inputValue(), "sqrt(16)/2");
+      assert.equal(await p.locator('.zv-prepis [data-dejanje="odstrani"]').count(), 1);
+      await polje.fill("x^2+1");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await gumb.click();
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="tisk"]')?.getAttribute("aria-label") === "x^2+1", null, { timeout: 15000 });
+      assert.equal(slike.length, 1, "urejanje ne bere znova");
+      s = await streznik(p, a.sid, z.id);
+      st0 = s.strani[0].vsebina;
+      assert.deepEqual(st0.predmeti.map((q) => q.vnos), ["x^2+1"]);
+      // navadno besedilo ostane besedilo (s presledkom), ne produkt poševnih črk
+      await poteza(p, [[(sr.x0 + sr.x1) / 2, (sr.y0 + sr.y1) / 2], [(sr.x0 + sr.x1) / 2 + 1, (sr.y0 + sr.y1) / 2]]);
+      await p.locator(".zv-prepis").waitFor({ state: "visible" });
+      await polje.fill("Pitagorov izrek");
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await gumb.click();
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="tisk"]')?.getAttribute("aria-label") === "Pitagorov izrek", null, { timeout: 15000 });
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="tisk"] .katex')?.textContent.includes("Pitagorov izrek"), null, { timeout: 15000 });
+      // dve vrstici rokopisa, prepis »a; b«: dva natisnjena zapisa, vsak na mestu svoje vrstice (ne sistem v oklepaju)
+      await p.locator('[data-orodje="pero"]').click();
+      await napisiRacun(p, 100, 400);
+      await napisiRacun(p, 100, 460);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 445, 95, 80));
+      await p.locator('.zv-izbor-okence [data-namen="latex"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "x+1=3; x=2", null, { timeout: 15000 });
+      await p.waitForFunction(() => !document.querySelector('.zv-prepis [data-dejanje="tisk"]')?.disabled, null, { timeout: 15000 });
+      await gumb.click();
+      await p.waitForFunction(() => document.querySelectorAll('.zv-predmet[data-vrsta="tisk"] .katex').length === 3, null, { timeout: 15000 });
+      const vrstici = await p.evaluate(() => [...document.querySelectorAll('.zv-predmet[data-vrsta="tisk"]')].slice(1).map((el) => el.getAttribute("aria-label")));
+      assert.deepEqual(vrstici, ["x+1=3", "x=2"]);
+      const y1 = (await vStrani('.zv-predmet[data-vrsta="tisk"]:nth-child(2)')), y2 = await vStrani('.zv-predmet[data-vrsta="tisk"]:nth-child(3)');
+      assert.ok(Math.abs((y1.y0 + y1.y1) / 2 - 415) < 8 && Math.abs((y2.y0 + y2.y1) / 2 - 475) < 8, JSON.stringify([y1, y2]));
+      assert.equal(await p.locator(".zv-predmet .katex .mopen.delimcenter, .zv-predmet .katex .delimsizing").count(), 0, "brez zavitega oklepaja");
+      await posnetek(p, "65-pretvori-vrstici");
+      // en korak: Razveljavi vrne obe vrstici rokopisa
+      const pred = await stPotez();
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await stPotez(), pred + 8);
+      assert.equal(await tisk.count(), 1);
+      // po ponovnem nalaganju je zapis spet natisnjen
+      await p.reload();
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await tisk.locator(".katex").waitFor({ state: "visible", timeout: 20000 });
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -950,7 +1084,7 @@ test("Zvezek: Predloge strani (funkcija 25): Cornellovi zapiski, tedenski plan, 
       // nova stran s predlogo iz okenca papirjev (predloge pod svojim naslovom)
       await p.locator("[data-zv-nova-papir]").click();
       assert.equal(await p.locator('.zv-nova-stran input[name=predloga]:checked').getAttribute("value"), "crte");
-      assert.deepEqual(await p.locator(".zv-nova-stran fieldset:last-of-type input").evaluateAll((v) => v.map((x) => x.value)), ["cornell", "plan", "lab"]);
+      assert.deepEqual(await p.locator('.zv-nova-stran fieldset:has(input[value="cornell"]) input').evaluateAll((v) => v.map((x) => x.value)), ["cornell", "plan", "lab"]);
       await p.locator('.zv-nova-stran label:has(input[value="cornell"])').click();
       await posnetek(p, "53-predloge-izbira");
       await p.locator(".zv-nova-stran button[type=submit]").click();
@@ -1184,6 +1318,122 @@ test("Zvezek: Hitri zapisek (funkcija 27): en dotik z Učne poti ali iz klepeta 
         const r = await p.evaluate(() => [...document.querySelectorAll("#view-path .path-label-row > *")].map((e) => e.getBoundingClientRect()).map((b) => [b.left, b.right, b.top, b.height]));
         assert.ok(r[0][1] <= r[1][0] && r[1][1] <= r[2][0] + 1 && r[2][1] <= 320 && r.every((b) => Math.abs(b[2] - r[1][2]) < 12), `${jezik}: ${JSON.stringify(r)}`);
       }
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("Zvezek: Elementi (funkcija 28): pripravljeni narisi in shranjen izbor se vstavijo na vidno stran kot izbor", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Elementi" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    const odpriElemente = async () => {
+      if (!(await p.locator("[data-elementi]").isVisible()) && (await p.locator("[data-prip]").isVisible())) await p.locator("[data-prip]").click();
+      await p.locator("[data-elementi]").click();
+      await p.locator(".zv-okence-elementi").waitFor({ state: "visible" });
+    };
+    // sličica ni prazna: temne točke na svetlem ozadju
+    const narisana = (sel) =>
+      p.evaluate((sel) => {
+        const cv = document.querySelector(sel);
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] < 140 && d[i + 1] < 140) n++;
+        return n;
+      }, sel);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await odpriElemente();
+      const d = p.locator(".zv-okence-elementi");
+      assert.equal(await d.locator(".zv-element").count(), 3, "trije pripravljeni");
+      for (const k of ["koord", "krog", "vezje"]) assert.ok((await narisana(`canvas[data-slicica="v:${k}"]`)) > 50, `sličica ${k}`);
+      assert.equal(await d.locator(".zv-elementi-prazno").isVisible(), true, "navodilo, kako shraniš svojega");
+      await posnetek(p, "58-elementi");
+      // dotik sličice vstavi: poteze na stran, izbrane (okence izbora), na kvadratku
+      await d.locator('label:has(input[value="v:koord"])').click();
+      await d.waitFor({ state: "detached" });
+      await p.locator(".zv-izbor-okence:not([hidden])").waitFor();
+      let st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+      const n = st.length;
+      assert.ok(n > 20, `koordinatni sistem ima ${n} potez`);
+      assert.equal(st[0].t[0] % 80, 0, "os x se začne na črti kvadratka");
+      assert.equal(st[0].t[1] % 80, 0);
+      await posnetek(p, "59-element-vstavljen");
+      // Razveljavi vzame cel element
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
+      st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+      assert.equal(st.length, 0, "en korak zgodovine");
+      // svoj element: nariši, izberi z lasom, shrani z imenom
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, crta([100, 300], [200, 300]));
+      await poteza(p, crta([150, 260], [150, 340]));
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(150, 300, 80, 70));
+      await p.locator('.zv-izbor-okence [data-uredi="element"]').click();
+      const ime = p.locator('dialog.zv-okence input[name="naslov"]');
+      await ime.fill("Križ");
+      assert.ok((await narisana("dialog.zv-okence canvas")) > 20, "predogled elementa");
+      await p.locator('dialog.zv-okence button[type="submit"]').click();
+      await p.locator(".toast", { hasText: "Shranjeno med elemente" }).first().waitFor({ timeout: 10000 });
+      const moji = await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek/elementi`)).json()).elementi, a.sid);
+      assert.equal(moji.length, 1);
+      assert.equal(moji[0].ime, "Križ");
+      assert.equal(moji[0].vsebina.poteze.length, 2);
+      assert.equal(Math.min(moji[0].vsebina.poteze[0].t[0], moji[0].vsebina.poteze[1].t[0]), 0, "levi rob v 0");
+      // vstavi svojega (tipkovnica: izbira in »Vstavi«; brez izbire je »Vstavi« onemogočen)
+      await p.keyboard.press("Escape");
+      await p.locator('[data-orodje="pero"]').click();
+      await odpriElemente();
+      await d.locator(".zv-elementi-prazno").waitFor({ state: "hidden" });
+      assert.equal(await d.locator('button[type="submit"]').isDisabled(), true);
+      await d.locator(`input[value="m:${moji[0].id}"]`).focus();
+      await p.keyboard.press("Space");
+      await p.waitForTimeout(200);
+      assert.equal(await d.isVisible(), true, "izbira s tipkovnico še ne vstavi");
+      await d.locator('button[type="submit"]').click();
+      await d.waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
+      st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+      assert.equal(st.length, 4, "dva narisana in dva vstavljena");
+      // izbriši svojega (s potrditvijo); na strani ostane
+      await p.keyboard.press("Escape");
+      await odpriElemente();
+      await d.locator("[data-element-brisi]").click();
+      await p.locator("dialog.zv-okence button.danger").click();
+      await d.locator(".zv-elementi-prazno").waitFor({ state: "visible" });
+      assert.equal(await d.locator(".zv-element").count(), 3);
+      assert.equal((await p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek/elementi`)).json()).elementi, a.sid)).length, 0);
+      await d.locator("[data-zv-preklici]").click();
+      assert.equal((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length, 4);
+      // na dnu strani: element ostane na strani in na kvadratkih
+      await p.keyboard.press("Escape");
+      await p.locator('[data-orodje="pero"]').click();
+      const oder = await p.locator(".zv-oder").boundingBox();
+      await p.mouse.move(oder.x + oder.width / 2, oder.y + oder.height / 2);
+      for (let k = 0; k < 6; k++) await p.mouse.wheel(0, 1500);
+      await p.waitForTimeout(300);
+      await p.evaluate(() => document.querySelector("[data-elementi]").click());
+      await d.waitFor({ state: "visible" });
+      await d.locator('label:has(input[value="v:vezje"])').click();
+      await d.waitFor({ state: "detached" });
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
+      st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.slice(4);
+      assert.ok(st.length > 5);
+      const tocke = st.flatMap((x) => {
+        const o = [];
+        for (let k = 0, X = 0, Y = 0; k < x.t.length; k += 3) (X += x.t[k]), (Y += x.t[k + 1]), o.push([X / 4, Y / 4]);
+        return o;
+      });
+      assert.ok(tocke.every(([x, y]) => x >= -1 && x <= 801 && y >= -1 && y <= 1121), "na strani");
+      assert.ok(Math.max(...tocke.map(([, y]) => y)) > 900, "pri dnu strani");
+      assert.equal(Math.min(...tocke.map(([x]) => x)) % 20, 0, "levi rob na črti kvadratka");
+      assert.equal(Math.min(...tocke.map(([, y]) => y)) % 20, 0, "zgornji rob na črti kvadratka");
+      assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
     }

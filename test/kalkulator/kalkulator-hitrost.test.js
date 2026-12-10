@@ -48,8 +48,11 @@ test("Formule: list se pripravi ob nedejavnosti in izriše po kosih (brez dolge 
 
 test("drsne vrstice: najprej vse mere, nato zapisi (brez ponavljanja postavitve strani za vsako vrstico)", () => {
   const d = src("drsniki.js");
-  assert.match(d, /const oznaciVse = \(els\) => els\.map\(izmeri\)\.forEach\(uporabi\);/);
-  assert.match(d, /new ResizeObserver\(\(vnosi\) => oznaciVse\(/);
+  // Opazovalec velikosti najprej izmeri vse vrstice (v klicu, po postavitvi), zapiše pa v naslednji sličici (AUDIT-171).
+  const opazovalec = d.slice(d.indexOf("ro = new ResizeObserver("), d.indexOf("document.addEventListener(\"contentvisibilityautostatechange\""));
+  assert.match(opazovalec, /\.map\(izmeri\)\) mere\.set/);
+  assert.match(opazovalec, /requestAnimationFrame\([\s\S]*forEach\(uporabi\)/);
+  assert.doesNotMatch(opazovalec.slice(0, opazovalec.indexOf("requestAnimationFrame")), /uporabi/);
   // Pregled po spremembi ne meri (requestAnimationFrame je pred postavitvijo): vrstice znova prijavi opazovalcu velikosti.
   const pregled = d.slice(d.indexOf("function preglej("), d.indexOf("const kmalu"));
   assert.match(pregled, /ro\.unobserve\(el\);\s*ro\.observe\(el\);/);
