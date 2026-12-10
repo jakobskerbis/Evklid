@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-184
+**Naslednji prosti ID:** AUDIT-185
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -191,6 +191,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-181 | P1 | Skener, vpisana naloga C(n,k), lažna potrditev | Vpisana naloga `C(10,3)` na evklid.app: rezultat 0 z »Preverjeno« (pravilno 120). `analyze` (public/scan/solvecore.js) je C bral kot neznanko, zato cilj »odvod«; AI je odvajal konstanto, `verifyAiFull` (server/scan.js) je odvod 0 potrdil s SymPy. Lastnik: skener (nit »Naredi skener zanesljiv«); popravek naredila nit pregleda pripravljenosti pilota, ker blokira pilot 10. 12. | PRIPRAVLJENO ZA PONOVNI PREGLED | `45a710ef` | j, generalna vaja na telefonu 9. 12. (vrstica 3, posnetki zaslona v niti pregleda pripravljenosti pilota); vzrok potrdil Claude (nit pregleda pripravljenosti pilota) lokalno: verifyAiFull("C(10,3)", odvod 0) → verified; popravek PR #1407 (analyze prepiše C/V s celima številoma v nCr/nPr; odvod brez neznank → Nepreverjeno), test test/scan-kombinatorika-cilj.test.js; meri-preverjanje --strogo pred/po enako, 0 napačno potrjenih; neodvisni pregled 2 kroga OK (dodan zapis C_n^k); združen na j kartico 9. 12. ob 10.27 UTC (squash `bdc49afa`); ostane ponovitev vrstice 3 generalne vaje na evklid.app (j) | [#1407](https://github.com/jakobskerbis/Evklid/pull/1407) |
 | AUDIT-182 | P2 | Skener, kombinatorika kot enačba brez neznank | `C_{10}^{3} = 120` (enačba brez neznank) z rešitvami `[]` ali `["1"]` dobi »wrong / missing« (lažno »Napačno«); obstaja že na `main` pred #1407. Lastnik: skener (nit »Naredi skener zanesljiv«) | NOVO | `45a710ef` | Claude (neodvisni pregled PR #1407, nit pregleda pripravljenosti pilota), 9. 12. | — |
 | AUDIT-183 | P2 | Skener, neznanka z indeksom | `V_1^2=4` z rešitvama 2 in −2 (neznanka `V_1`) dobi »Napačno« (»2 ni rešitev«); enako na `main` pred #1407. Lastnik: skener (nit »Naredi skener zanesljiv«) | NOVO | `45a710ef` | Claude (nit pregleda pripravljenosti pilota, pri preverjanju #1407), 9. 12. | — |
+| AUDIT-184 | P1 | Kalkulator, sodba koraka v pogovoru | `stepVerdict` (`server/sodba-koraka.js`) potrdi »pravilno«, ko je učenec za nalogo poslal popravek ali pogoj, ki `looksLikeTask` ne zazna (»Reši enačbo x^2 - 5x + 6 = 0.« + »Popravek: x^2 + 5x + 6 = 0« → »x = 2, x = 3« pravilno; »pa 3x + 5 = 20?« → »x = 3«; »x > 0« → »x = 4, x = -4«; »Ups, 2/3 - 1/4« → »11/12«), in ko inštruktor vpraša po drugi količini (»Kolikšna je vrednost izraza 3x + 5 za x = 4?« → »x = 3« pravilno). Ta pot teče v `server/app.js` pred sodbo SymPy. Primeri: 24. neodvisni pregled niti »Povečaj pokritost matematičnega preverjanja« (vrstice z oznako (sv)). Ista vrzel v `sodba-cas.js` je na PR #1421 zaprta (sodba le, ko je naloga zadnje učenčevo sporočilo). Lastnik: seja kalkulatorja | NOVO | `cfb09d58` | Claude (nit »Povečaj pokritost matematičnega preverjanja«), 10. 12. | — |
 
 ## Zgodovina statusov
 
