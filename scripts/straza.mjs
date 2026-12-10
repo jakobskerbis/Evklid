@@ -12,14 +12,14 @@ const ROK_MS = 20_000;
 const PAUZA_MS = Number(process.env.STRAZA_PAUZA_MS ?? 30_000);
 
 // SEC-003: podrobno stanje samo z žetonom (GitHub skrivnost EVKLID_STANJE_TOKEN, enaka kot na Renderju). Žeton gre
-// samo na /healthz/* lastne domene ali Renderja, nikoli na drug naslov iz ročnega zagona (STRAZA_URL).
+// samo na /healthz/* lastne domene ali storitve evklid* na Renderju, nikoli na drug naslov iz ročnega zagona (STRAZA_URL).
 export function glave(pot, { osnova = OSNOVA, env = process.env } = {}) {
   const zeton = env.EVKLID_STANJE_TOKEN;
   let u = null;
   try {
     u = new URL(osnova);
   } catch {}
-  const zaupanja = u?.protocol === "https:" && (u.hostname === brand.domain || /\.onrender\.com$/.test(u.hostname));
+  const zaupanja = u?.protocol === "https:" && (u.hostname === brand.domain || /^evklid[\w-]*\.onrender\.com$/.test(u.hostname));
   return { "User-Agent": "evklid-straza", ...(zeton && zaupanja && pot.startsWith("/healthz/") ? { Authorization: `Bearer ${zeton}` } : {}) };
 }
 

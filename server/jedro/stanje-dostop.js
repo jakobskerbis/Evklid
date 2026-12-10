@@ -22,11 +22,11 @@ export function javnoStanje(s) {
 
 const zgosti = (t) => crypto.createHash("sha256").update(String(t)).digest();
 
-// Ista naprava: povezava z zanke in brez glav posrednika (Render vedno doda X-Forwarded-For).
+// Ista naprava: povezava z zanke in brez glav posrednika (Render, Cloudflare in ngrok jih vedno dodajo).
 function lokalno(req) {
   const ip = String(req.socket?.remoteAddress || "");
   const h = req.headers || {};
-  return /^(127\.|::1$|::ffff:127\.)/.test(ip) && !h["x-forwarded-for"] && !h.forwarded && !h["x-real-ip"];
+  return /^(127\.|::1$|::ffff:127\.)/.test(ip) && !h["x-forwarded-for"] && !h.forwarded && !h["x-real-ip"] && !h["cf-connecting-ip"];
 }
 
 export function smePodrobno(req, env = process.env) {

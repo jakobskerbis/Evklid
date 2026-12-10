@@ -56,7 +56,7 @@ test("z žetonom: pravilen Bearer ali localhost brez posredniških glav dobi vse
     // scripts/nadzor.js in scripts/vaja-obnove.mjs: isti računalnik.
     assert.ok("pomnilnik" in (await dobi("/healthz/stanje")).telo);
     // Posredovano (tudi z zanke, npr. lokalni posrednik): ni »isti računalnik«.
-    for (const h of [{ Forwarded: "for=203.0.113.7" }, { "X-Real-IP": "203.0.113.7" }, RENDER]) assert.equal((await dobi("/healthz/stanje", h)).telo.podrobno, false, JSON.stringify(h));
+    for (const h of [{ Forwarded: "for=203.0.113.7" }, { "X-Real-IP": "203.0.113.7" }, { "CF-Connecting-IP": "203.0.113.7" }, RENDER]) assert.equal((await dobi("/healthz/stanje", h)).telo.podrobno, false, JSON.stringify(h));
   });
 });
 
@@ -80,7 +80,7 @@ test("Straža: žeton pošlje samo na /healthz/* lastne domene ali Renderja po h
   const env = { EVKLID_STANJE_TOKEN: ZETON };
   assert.equal(glave("/healthz/stanje", { osnova: `https://${brand.domain}`, env }).Authorization, `Bearer ${ZETON}`);
   assert.equal(glave("/healthz/stanje", { osnova: "https://evklid-a6az.onrender.com", env }).Authorization, `Bearer ${ZETON}`);
-  for (const osnova of ["https://napadalec.example", `http://${brand.domain}`, "https://onrender.com.napadalec.example", "ni-naslov"]) {
+  for (const osnova of ["https://napadalec.example", `http://${brand.domain}`, "https://onrender.com.napadalec.example", "https://napadalec.onrender.com", "ni-naslov"]) {
     assert.equal(glave("/healthz/stanje", { osnova, env }).Authorization, undefined, osnova);
   }
   assert.equal(glave("/", { osnova: `https://${brand.domain}`, env }).Authorization, undefined, "ne na druge poti");
