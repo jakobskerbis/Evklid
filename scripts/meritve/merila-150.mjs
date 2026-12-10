@@ -58,7 +58,7 @@ function datoteke(mapa, konec = /\.(?:c|m)?js$/) {
 }
 const vrstic = (p) => beri(p).split("\n").length - (beri(p).endsWith("\n") ? 1 : 0);
 const steviloVzorca = (p, re) => (beri(p).match(re) || []).length;
-const vDatotekah = (mapa, re, konec) => datoteke(mapa, konec).reduce((s, f) => s + (readFileSync(f, "utf8").match(re) || []).length, 0);
+const vDatotekah = (mapa, re, konec, brez = []) => datoteke(mapa, konec).filter((f) => !brez.some((b) => f.endsWith(b))).reduce((s, f) => s + (readFileSync(f, "utf8").match(re) || []).length, 0);
 const datotekZ = (mapa, re, konec) => datoteke(mapa, konec).filter((f) => re.test(readFileSync(f, "utf8"))).length;
 const lekcijZ = (re) => datoteke("content/lessons", ".md").filter((f) => !f.endsWith("README.md") && re.test(readFileSync(f, "utf8"))).length;
 // Različni viri (source: "…"), ki v kodi strežnika pišejo v model znanja (recordSkill, recordToolResult).
@@ -103,7 +103,7 @@ export const MERILA = {
   "KOD-1": { prej: 244, meri: () => new Set(["server", "scripts", "public"].flatMap((m) => datoteke(m).flatMap((f) => readFileSync(f, "utf8").match(/EVKLID_[A-Z0-9_]+/g) || []))).size, opomba: "vsa različna imena EVKLID_*; registra stikal še ni" },
   "KOD-2": { prej: 27, meri: () => Object.keys(JSON.parse(beri("test/skripte/velikost-meje.json"))).filter((k) => !k.startsWith("_")).length },
   "KOD-5": { prej: 1, meri: () => (existsSync(pot("test/skripte/velikost-datotek.test.js")) ? 1 : 0), oblika: (x) => (x ? "varovalo je" : "varovala ni") },
-  "DB-1": { prej: 20, meri: () => vDatotekah("server", /["'`]\s*BEGIN(?: IMMEDIATE| EXCLUSIVE| DEFERRED)?\b/g) },
+  "DB-1": { prej: 20, meri: () => vDatotekah("server", /["'`]\s*BEGIN(?: IMMEDIATE| EXCLUSIVE| DEFERRED)?\b/g, undefined, ["server/jedro/transakcija.js"]), opomba: "brez skupne pomoči server/jedro/transakcija.js" },
   "JED-3": { prej: 0, meri: () => vDatotekah("lean", /\bsorry\b/g, ".lean") },
   "GK-3": { prej: 1, meri: () => JSON.parse(beri("test/skripte/odvisnosti-meje.json")).cikliModulov.filter((c) => c.some((f) => f.startsWith("public/graph/"))).length },
   "UCB-1": { prej: 0, meri: () => lekcijZ(/^pregledal:/m), opomba: "lekcije z glavo »pregledal:«" },
