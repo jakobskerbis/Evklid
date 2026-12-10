@@ -172,3 +172,24 @@ test("gnezdena napaka, ki razveljavi celo transakcijo (RAISE(ROLLBACK)): javi se
   assert.equal(db.isTransaction, false);
   assert.deepEqual(vrednosti(db), []);
 });
+
+test("thenable brez .catch: razveljavljeno in javljeno kot asinhrona funkcija (pregled #1440)", () => {
+  const db = nova();
+  assert.throws(
+    () =>
+      transakcija(db, () => {
+        db.prepare("INSERT INTO t VALUES (1)").run();
+        return { then() {} };
+      }),
+    /sinhrona/,
+  );
+  assert.equal(db.isTransaction, false);
+  assert.deepEqual(vrednosti(db), []);
+});
+
+test("baza brez isTransaction (Node pred 22.16): glasna napaka, nič zapisano (pregled #1440)", () => {
+  const db = nova();
+  const lazna = { exec: (s) => db.exec(s), prepare: (s) => db.prepare(s) };
+  assert.throws(() => transakcija(lazna, () => db.prepare("INSERT INTO t VALUES (1)").run()), /22\.16/);
+  assert.deepEqual(vrednosti(db), []);
+});

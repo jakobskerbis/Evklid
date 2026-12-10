@@ -8,6 +8,9 @@
 //   Asinhrono funkcijo zavrne, preden karkoli zapiše; obljubo, ki jo vrne navadna funkcija, razveljavi in javi.
 // - Privzeto BEGIN IMMEDIATE (zaklep za pisanje takoj, brez nadgradnje bralne transakcije med pisanjem, ki lahko pade
 //   z SQLITE_BUSY ob drugem procesu, npr. skripti ob zagonu); { takoj: false } da navaden BEGIN.
+// - Če fn ujame napako gnezdenega klica, po kateri je SQLite celo transakcijo razveljavil sam (SQLITE_FULL,
+//   RAISE(ROLLBACK)), in piše naprej, ta pisanja niso več v transakciji; ob koncu pade »no transaction is active«.
+//   Take napake naj fn ne lovi.
 // - fn lahko spremembe razveljavi brez izjeme: vrne vrednost, za katero razveljavi(vrednost) vrne true.
 
 let zaporedna = 0;
@@ -18,6 +21,8 @@ const NAPAKA_ASYNC = "transakcija: funkcija mora biti sinhrona (await v transakc
 export function transakcija(db, fn, { takoj = true, razveljavi = null } = {}) {
   if (typeof fn !== "function") throw new TypeError("transakcija: manjka funkcija");
   if (fn.constructor?.name === "AsyncFunction") throw new TypeError(NAPAKA_ASYNC);
+  // DatabaseSync.isTransaction je v Node od 22.16; brez njega bi razveljavitev tiho izostala, zato raje glasno.
+  if (typeof db.isTransaction !== "boolean") throw new Error("transakcija: potreben Node 22.16 ali novejši (DatabaseSync.isTransaction)");
   const gnezdena = db.isTransaction;
   const ime = gnezdena ? `t_${++zaporedna}` : null;
   db.exec(gnezdena ? `SAVEPOINT ${ime}` : takoj ? "BEGIN IMMEDIATE" : "BEGIN");
@@ -43,7 +48,7 @@ export function transakcija(db, fn, { takoj = true, razveljavi = null } = {}) {
   try {
     r = fn();
     if (jeObljuba(r)) {
-      r.catch(() => {}); // napako javi ta izjema, ne neobravnavana obljuba
+      Promise.resolve(r).catch(() => {}); // napako javi ta izjema, ne neobravnavana obljuba
       throw new TypeError(NAPAKA_ASYNC);
     }
     preklici = !!razveljavi?.(r);
