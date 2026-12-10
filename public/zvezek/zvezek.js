@@ -1648,6 +1648,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   };
   platno.addEventListener("pointerdown", (e) => e.target.closest?.(".zv-izbor-okence") || skrijLepljenje(), true);
   const plosca = samoBranje ? null : ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma, multText });
+  let radirkaOznPovedano = false;
   pogon = ustvariPogon(platno, {
     strani,
     samoBranje,
@@ -1670,6 +1671,12 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       try {
         localStorage.setItem(PRSTI_NAMIG_KEY, "1"); // kretnjo pozna: namiga ob gumbu ne potrebuje
       } catch {}
+    },
+    // radirka samo za označevalnik (funkcija 29): poteza radirke je zadela le črnilo; obvestilo enkrat ob odprtju zvezka
+    obRadirkaOzn: () => {
+      if (radirkaOznPovedano) return;
+      radirkaOznPovedano = true;
+      D.toast(t("zv.eraser.hlOnly"));
     },
     // trak (funkcija 3): prvi narisan trak na napravi pove, da ga dotik odpre; odprtje in zaprtje se prebereta
     obTrak: (dogodek) => {

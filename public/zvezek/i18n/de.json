@@ -332,6 +332,8 @@
   "zv.sel.full": "Diese Seite hat schon die höchste Zahl an Strichen. Füge auf einer neuen Seite ein.",
   "zv.eraser.opts": "Radierer",
   "zv.eraser.part": "Nur einen Teil des Strichs radieren",
+  "zv.eraser.hl": "Nur Textmarker radieren",
+  "zv.eraser.hlOnly": "Der Radierer entfernt nur Textmarker. Ausschalten in den Radierer-Optionen.",
   "zv.eraser.size0": "Kleiner Radierer",
   "zv.eraser.size1": "Mittlerer Radierer",
   "zv.eraser.size2": "Großer Radierer",
