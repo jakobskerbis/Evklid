@@ -315,6 +315,8 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
     if (!m || (zadnji.match(/\d+(?:[.,]\d+)?\s*%/g) || []).length !== 1 || /=/.test(zadnji) && !/=\s*[-+]?\d+(?:[.,]\d+)?\s*%\s*\.?$/.test(zadnji)) return null;
     s = num(m[1]);
     k = (m[1].split(/[.,]/)[1] || "").length;
+    // »Po znižanju in zvišanju se je cena povečala za 4 %«: smer iz besed konteksta ne znamo ločiti (39. pregled)
+    if (SMER_DOL.test(zadnji) && SMER_GOR.test(zadnji)) return null;
     smer = SMER_DOL.test(zadnji) ? -1 : SMER_GOR.test(zadnji) ? 1 : 0;
     if (smer && /^[-+]/.test(m[1])) return null;
     if (smer) s = smer * Math.abs(s);

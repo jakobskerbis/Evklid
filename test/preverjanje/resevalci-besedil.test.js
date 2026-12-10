@@ -89,3 +89,9 @@ test("38. pregled: potrditev le končne številke, »S« ni standardni odklon", 
   assert.equal(await sodi("c = √(9 + 16) cm", "Kateti pravokotnega trikotnika merita 3 cm in 4 cm. Koliko meri hipotenuza?"), null);
   assert.equal(await sodi("S = 2 + 4 + 6 + 8 = 20", "Izračunaj standardni odklon podatkov: 2, 4, 6, 8."), null);
 });
+
+test("39. pregled: obe smeri spremembe v stavku: brez sodbe", { skip }, async () => {
+  const n = "Cena izdelka se je najprej znižala za 20 %, nato zvišala za 30 %. Za koliko odstotkov se je spremenila cena?";
+  assert.equal(await sodi("Po znižanju in zvišanju se je cena povečala za 4 %.", n), null);
+  assert.equal(await sodi("Kljub znižanju se je cena na koncu povečala za 4 %.", n), null);
+});

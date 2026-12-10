@@ -109,3 +109,11 @@ test("38. pregled: potrditev le končne oblike", { skip }, async () => {
   ]) assert.equal(await sodi(t, naloga), null, t);
   assert.equal((await sodi("f(2) = 5", "Dana je funkcija f(x) = x^3 - 2x + 1. Izračunaj f(2)."))?.status, "pravilno");
 });
+
+test("39. pregled: inštruktorjeva enačba ali podatek brez »$«: drug izraz, brez zavrnitve", { skip }, async () => {
+  assert.equal(await sodi("D = 16", "Reši enačbo x^2 - 5x + 6 = 0.", "Izračunaj diskriminanto enačbe x^2 - 2x - 3 = 0."), null);
+  assert.equal(await sodi("D = 16", "Reši enačbo x^2 - 5x + 6 = 0.", "Izračunaj diskriminanto enačbe \\(x^2 - 2x - 3 = 0\\)."), null);
+  assert.equal(await sodi("f(2) = 5", "Dana je funkcija f(x) = x^2. Izračunaj f(2).", "Za vajo vzemi f(x) = 2x + 1. Koliko je f(2)?"), null);
+  assert.equal(await sodi("a5 = 15", "V aritmetičnem zaporedju je a1 = 3 in d = 2. Izračunaj a5.", "Kaj pa, ko je d = 3? Koliko je a5?"), null);
+  assert.equal(await sodi("f(3) = 2", "Dana je funkcija f(x) = √x + 1. Izračunaj f(3)."), null);
+});

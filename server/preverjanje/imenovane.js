@@ -53,7 +53,7 @@ function funkcije(naloga) {
     // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)
     if (out[m[1]] !== undefined || dvoumenZapis(izraz) || deljenjeDvoumno(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
       // »1/2x« (½·x ali 1/(2x)) in kotne funkcije (stopinje ali radiani) sta dvoumna (33. pregled)
-      /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /\^\s*\d+\s*\//.test(izraz) || /x\s*\^\s*\(?[^)\s]*x/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
+      /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /\^\s*\d+\s*\//.test(izraz) || /x\s*\^\s*\(?[^)\s]*x/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /(?:√|sqrt)\s*[a-z0-9]+\s*[+\-−]/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
     else out[m[1]] = izraz;
   }
   return out;
@@ -261,7 +261,16 @@ export function vprasanjeCisto(besedilo, ime) {
 }
 // { zavrni, potrdi }: zavrni = napačna trditev je napaka (količina iz naloge, inštruktor ne sprašuje po drugem izrazu);
 // potrdi = pravilna trditev je odgovor na vprašanje (strožje: zaprt seznam besed v inštruktorjevem vprašanju)
-export function ustreza(ime, tutor, naloga) {
+export function ustreza(ime, tutor0, naloga) {
+  // »\(…\)«, »\[…\]« sta TeX kot »$…$« (39. pregled)
+  let tutor = String(tutor0 || "").replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (_, a, b) => `$${a ?? b}$`);
+  // enačba ali predpis brez »$« (»enačbe x^2 − 2x − 3 = 0«, »vzemi f(x) = 2x + 1«), ki ga ni v nalogi: drug izraz
+  const plosko = (u) => String(u).replace(/\$/g, "").replace(/[−–]/g, "-").replace(/\s+/g, "").toLowerCase();
+  const zunajDrug = (String(tutor).replace(/\$[^$]*\$/g, " ").match(/(?:[fgh]'?\s*\(\s*x\s*\)|[0-9x(])[0-9x()^+\-−–*/=.,'²³√ ]*/g) || [])
+    .map((u) => u.trim().replace(/[.,]+$/, "")).some((u) => /=|\^|\dx|[²³]/.test(u) && !plosko(naloga).includes(plosko(u))) ||
+    // drug podatek (»Kaj pa, ko je d = 3?«)
+    [...String(tutor).replace(/\$[^$]*\$/g, " ").matchAll(/(?<![\p{L}\d])[a-zA-Z]\w?\s*=\s*[-−]?\d+(?:[.,]\d+)?/gu)].some((m) => !plosko(naloga).includes(plosko(m[0])));
+  if (zunajDrug) tutor = `${tutor} $§=x§$`;
   const k = kljuc(ime);
   if (!k) return { zavrni: false, potrdi: false };
   const imeN = norm(ime);

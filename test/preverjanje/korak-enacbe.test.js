@@ -83,3 +83,9 @@ test("38. pregled: dva pogoja, enačbi funkcije in odvoda; napačen obrat znaka 
     assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
   assert.equal((await korakEnacbe("-2x > 4, x > -2", { rok: rok() }))?.wrong, true);
 });
+
+test("39. pregled: drug pogoj z drugo mejo ni prehod; obrat znaka ostane napaka", { skip }, async () => {
+  for (const t of ["4 - x > 0, x ≥ 1", "x + 1 > 0, x ≥ -3", "-x + 4 > 0\nx ≥ 1"])
+    assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
+  assert.equal((await korakEnacbe("-2x > 4, x > -2", { rok: rok() }))?.wrong, true);
+});

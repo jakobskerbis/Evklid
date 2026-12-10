@@ -142,6 +142,9 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
       const gor = (z) => /[<>]=?/.exec(z)?.[0]?.startsWith(">");
       const bGor = new RegExp(`^\\s*${a.x}\\s*[<>]`).test(b.z) ? gor(b.z) : !gor(b.z);
       if (Number.isFinite(k) && k > 0 && gor(a.z) !== bGor) continue;
+      // drug pogoj (»4 − x > 0, x ≥ 1«, »x + 1 > 0, x ≥ −3«): meja rešene oblike ni ničla prve (39. pregled)
+      const f0 = ux(pa, 0) - ux(qa, 0), meja = value(b.z.split(/<=|>=|<|>/).find((u) => !new RegExp(`(?<![a-z])${a.x}(?![a-z])`).test(u)) ?? "");
+      if (!Number.isFinite(k) || !k || meja === null || !Number.isFinite(meja) || Math.abs(meja + f0 / k) > 1e-9 * Math.max(1, Math.abs(meja))) continue;
     }
     // dve enačbi »… = 0«, druga nižje stopnje in ne rešena oblika (»x² − 5x + 6 = 0 in 2x − 5 = 0«): drugi izraz, ne prehod
     const stopnja = (u) => Math.max(new RegExp(`(?<![a-z])${a.x}(?![a-z])`).test(u) ? 1 : 0, ...[...u.matchAll(/\^\(?(\d+)/g)].map((m) => Number(m[1])));

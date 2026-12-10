@@ -90,3 +90,10 @@ test("38. pregled: sklepni račun z %, zaokrožen odstotek, negativen kot brez s
   for (const t of ["1 % = 80 : 100 = 0,8 €", "15 % = 15 · 0,8 = 12 €", "1/3 · 100 = 33,3 %", "13/17 · 100 ≈ 76 %", "sin(-30) = -0,5", "cos -60 = 0,5", "6 ÷ 2/3 = 6 · 3/2 = 9"])
     assert.equal(racuniKoraka(t), null, t);
 });
+
+test("39. pregled: ostanek, razmerje treh členov, pika na koncu, klicaj, pika kot množenje, »1/2·3«: brez sodbe", () => {
+  for (const t of ["23 : 4 = 5, ostanek 3", "198 : 54 = 3; ost. 36", "6 : 9 : 15 = 2 : 3 : 5", "a : b : c = 12 : 18 : 24 = 2 : 3 : 4",
+    "Dobim 2000 · (1 + 3/100)^3 ≈ 2185.", "17/3 ≈ 6!", "2.5 + 3 = 13", "1/2·3 = 1/6"])
+    assert.equal(racuniKoraka(t), null, t);
+  for (const t of ["12/48 · 100 = 30 %", "2.5 + 3 = 9", "3 + 4 = 8."]) assert.equal(racuniKoraka(t)?.wrong, true, t);
+});

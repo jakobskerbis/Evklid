@@ -23,7 +23,7 @@ function navaden(text) {
     // vrstica, ki se konča z operatorjem, se nadaljuje v naslednji (»3/4 −\n1/6 = 7/12«)
     .replace(/([+\-−–*/^·×÷:])[ \t]*\n/g, "$1 ")
     // pika za števko pred presledkom je konec stavka ali oštevilčenje (»7. 2·3 + 1 = 7«), ne decimalna pika
-    .replace(/(\d)\.(?=\s)/g, "$1;");
+    .replace(/(\d)\.(?=\s|$)/g, "$1;");
 }
 
 // Dvom, zanikanje, hipoteza ali tuj zapis v delu besedila: tam koda ne sodi.
@@ -126,7 +126,7 @@ function enako(a, va, b, vb, ka = 1, priblizno = false) {
     const dec = m[1]?.length ?? 0;
     // dopustno odstopanje v enoti zapisa; leva stran je pretvorjena v enoto desne (ka)
     if (dec) tol = Math.max(tol, 1.01 * 10 ** -dec * (m[2] ? 0.01 : 1) * (x === a ? ka : 1));
-    else if (Math.abs(vo - Math.round(vo)) > 1e-9) tol = Math.max(tol, 0.51);
+    else if (Math.abs(vo - Math.round(vo)) > 1e-9) tol = Math.max(tol, 0.51 * (m[2] ? 0.01 : 1));
     // zaokrožene vrednosti v računu (»10 · 0,5 / 0,707«) prenesejo napako zaokrožitve
     if (o.dec) tol = Math.max(tol, 0.005 * Math.abs(vo));
   }
@@ -207,17 +207,25 @@ export function racuniKoraka(text) {
   if (/\d[.,]\d*\(\d+\)|…|\.\.\./.test(t)) return null;
   // merilo načrta ali zemljevida (»Merilo 1 : 100, 4 cm = 4 m«): enakost ni pretvorba enot (35. pregled)
   if (/meril|načrt|zemljevid|maket|skic|(?<![\d.,])1\s*:\s*\d/iu.test(t)) return null;
+  // deljenje z ostankom (»23 : 4 = 5, ostanek 3«) in razmerje treh členov (»6 : 9 : 15 = 2 : 3 : 5«, »a : b : c«; 39. pregled)
+  if (/(?<!\p{L})ost(?:an\p{L}*|\.|(?!\p{L}))/iu.test(t) || /[\w)]\s*:\s*[\w(]+(?:[.,]\d+)?\s*:\s*[\w(]/u.test(t)) return null;
   // odseki: vrstice, podpičja, vejica s presledkom (decimalna vejica je brez presledka)
   let dvom = false;
   for (const odsek of t.split(/\n|;|,\s+|\.\s+(?=\p{L})/u)) {
     // dvom velja tudi za odsek za njim (»ne vem, ali je …«, »ni res, da je …«)
     const prej = dvom;
     dvom = DVOM.test(odsek);
-    if (dvom || prej || /==/.test(odsek) || URA.test(odsek)) continue;
+    // klicaj na koncu (»17/3 ≈ 6!«): fakulteta ali vzklik? brez sodbe (39. pregled)
+    if (dvom || prej || /==/.test(odsek) || URA.test(odsek) || /!(?=\s*$|\s+\p{L})/u.test(odsek)) continue;
     const deli = odsek.split(/\s*(?:=|≈|≐)\s*|\s+je\s+/u);
     if (deli.length < 2 || deli.length > 7) continue;
     const n = napakaVerige(deli, /≈|≐/.test(odsek));
     if (!n) continue;
+    // pika med števkama je lahko množenje (»2.5 + 3 = 13«): napaka le, ko je napačno tudi to branje (39. pregled)
+    if (/\d\.\d/.test(odsek) && !napakaVerige(odsek.replace(/(\d)\.(\d)/g, "$1·$2").split(/\s*(?:=|≈|≐)\s*|\s+je\s+/u), /≈|≐/.test(odsek))) continue;
+    // »1/2·3 = 1/6«: učenec je imenovalec bral kot produkt; napaka le, ko je napačno tudi to branje (39. pregled)
+    const imenovalec = odsek.replace(/(\/\s*)(\d+(?:[.,]\d+)?(?:\s*[·*×]\s*\d+(?:[.,]\d+)?)+)/g, "$1($2)");
+    if (imenovalec !== odsek && imenovalec.split(/\s*(?:=|≈|≐)\s*|\s+je\s+/u).every((d) => racun(d)) && !napakaVerige(imenovalec.split(/\s*(?:=|≈|≐)\s*|\s+je\s+/u), /≈|≐/.test(odsek))) continue;
     const z = (x) => `${x.s}${x.ut ? " " + x.ut : ""}`;
     const prav = n.a.u && n.b.u ? `${fmt((n.a.vrednosti[0] * n.a.u[1]) / n.b.u[1])} ${n.b.ut}` : fmt(n.a.vrednosti[0]);
     const finding = `the student's calculation »${z(n.a)} = ${z(n.b)}« is wrong: ${z(n.a)} = ${prav}`;

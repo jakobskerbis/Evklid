@@ -87,3 +87,9 @@ test("38. pregled: nedokončan račun ni končna rešitev, inštruktor vodi k po
   assert.equal(await sodi("x = 2 ali x = 3", "Reši x^3 - 6x^2 + 11x - 6 = 0", "Reši jo."), null);
   assert.equal(await sodi("x = 0,33", "Reši 3x = 1"), null);
 });
+
+test("39. pregled: neizračunan logaritem in deljenje z negativnim nista končna rešitev", { skip }, async () => {
+  for (const [t, n] of [["x = log(100)", "Reši 10^x = 100"], ["x = ln(32)/ln(2)", "Reši 2^x = 32"], ["x = log(8)/log(2)", "Reši 2^x = 8"],
+    ["x = -6/-3", "Reši -3x = -6"], ["x = -6/(-3)", "Reši -3x = -6"], ["x < 6/-2", "Reši -2x > 6"]])
+    assert.notEqual((await sodi(t, n))?.status, "pravilno", t);
+});

@@ -163,6 +163,15 @@ function koncnaOblika(kon, x) {
   if (vrednosti.some((v) => /√\s*\d+/.test(v) && [...v.matchAll(/√\s*\(?\s*(\d+)/g)].some((m) => Number.isInteger(Math.sqrt(+m[1]))))) return false;
   // nedokončan račun (»x = 5 - 2«, »9/2 - 3/2«) ali koren z kvadratnim faktorjem (»√8«): ni končna oblika (38. pregled)
   if (vrednosti.some((v) => /\d\s*[-+·*×]\s*\d+(?:[.,]\d+)?(?!\s*[√π]|\s*[a-zA-Z]|[.,\d])/.test(v.trim().replace(/^[-+−]\s*/, "")))) return false;
+  // »x = -6/-3«, »3/(-1)«: deljenje z negativnim ni končna oblika (39. pregled)
+  if (vrednosti.some((v) => /\/\s*\(?\s*[-−]/.test(v))) return false;
+  // neizračunan logaritem (»log(100)«, »ln(32)/ln(2)«, »2·log(10)«, »log_4 2«): ni končna oblika (39. pregled)
+  if (vrednosti.some((v) => (v.match(/log|ln|lg/g) || []).length > 1 || [...v.matchAll(/(log|ln|lg)\s*(?:_\s*\{?\s*(\d+)\s*\}?)?\s*\(?\s*(\d+(?:[.,]\d+)?)/g)].some((m) => {
+    const a = +m[3].replace(",", "."), b = m[1] === "ln" ? Math.E : +(m[2] || 10);
+    if (a === 1 || !(a > 0) || !(b > 1)) return true;
+    const n = Math.log(a) / Math.log(b);
+    return m[1] !== "ln" && [1, 2, 3, 4, 5, 6, 8, 12].some((q) => Math.abs(n * q - Math.round(n * q)) < 1e-9);
+  }))) return false;
   const kvFaktor = (n) => { for (let q = 2; q * q <= n; q++) if (n % (q * q) === 0) return true; return false; };
   if (vrednosti.some((v) => [...v.matchAll(/√\s*\(?\s*(\d+)/g)].some((m) => kvFaktor(+m[1])))) return false;
   const zz = kon.map((u) => u.z.replace(/\s+/g, ""));
