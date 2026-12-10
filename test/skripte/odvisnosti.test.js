@@ -55,14 +55,16 @@ test("server/app.js (sestava aplikacije) uvaža v server/ samo server/index.js",
 
 // --- orodje samo ---
 test("razcleni: statični, privzeti, imenski, ponovni in dinamični uvozi ter izvozi", () => {
-  const m = razcleni(`import a, { b, c as d } from "./x.js";
-export { e } from "./y.js";
-export * from "./z.js";
-export * as ns from "./w.js";
+  // Poti so sestavljene (${D}), da jih test/skripte/struktura-uvozi.test.js ne bere kot prave uvoze te datoteke.
+  const D = "./";
+  const m = razcleni(`import a, { b, c as d } from "${D}x.js";
+export { e } from "${D}y.js";
+export * from "${D}z.js";
+export * as ns from "${D}w.js";
 export const [f, { g: h }] = [1, { g: 2 }];
-export function i() { return import("./lena.js"); }
+export function i() { return import("${D}lena.js"); }
 export default class {}
-const t = import(\`./tmpl.js\`); const dyn = import(ime);`);
+const t = import(\`${D}tmpl.js\`); const dyn = import(ime);`);
   assert.equal(m.napaka, null);
   assert.deepEqual(m.uvozi.map((u) => [u.spec, u.dinamicen, u.imena.join(","), u.privzeto]), [
     ["./x.js", false, "b,c", true],
@@ -89,4 +91,28 @@ test("komponente: najde krog, samozanko in ne prijavi drevesa", () => {
   assert.equal(podrocje("server/accounts/auth.js"), "server/accounts");
   assert.equal(podrocje("server/db.js"), "server/(vrh)");
   assert.equal(podrocje("test/skripte/x.test.js"), "test");
+});
+
+test("manjkajocaImena: romb in krog export *, modul brez izvozov", async () => {
+  const fs2 = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { execFileSync } = await import("node:child_process");
+  const dir = fs2.mkdtempSync(path.join(os.tmpdir(), "evklid-graf-"));
+  const D = "./";
+  const pisi = (f, s) => fs2.writeFileSync(path.join(dir, "server", f), s);
+  fs2.mkdirSync(path.join(dir, "server"));
+  pisi("d3.js", "export const ok = 1;");
+  pisi("d1.js", `export * from "${D}d3.js";`);
+  pisi("d2.js", `export * from "${D}d3.js";`);
+  pisi("dd.js", `export * from "${D}d1.js"; export * from "${D}d2.js";`);
+  pisi("k1.js", `export * from "${D}k2.js"; export const k = 1;`);
+  pisi("k2.js", `export * from "${D}k1.js";`);
+  pisi("prazen.js", "const x = 1;");
+  pisi("a.js", `import { ok, bogus } from "${D}dd.js"; import { k, zzz } from "${D}k2.js"; import { nic } from "${D}prazen.js";`);
+  execFileSync("git", ["init", "-q"], { cwd: dir });
+  execFileSync("git", ["add", "."], { cwd: dir });
+  const g2 = zgradiGraf(dir, { koreni: ["server"] });
+  assert.deepEqual(manjkajocaImena(g2).sort(), ["server/a.js:1 {bogus} ← ./dd.js", "server/a.js:1 {nic} ← ./prazen.js", "server/a.js:1 {zzz} ← ./k2.js"]);
+  fs2.rmSync(dir, { recursive: true, force: true });
 });

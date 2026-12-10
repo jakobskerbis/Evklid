@@ -19,7 +19,7 @@ const P = path.posix;
 export const KORENI = ["server", "public", "scripts", "test"];
 const KODA = /\.(m?js)$/;
 // Knjižnice tretjih oseb in vnaprej zgrajene datoteke.
-const TUJE = /(^|\/)(node_modules|vendor|lib)\/|\.min\.js$/;
+const TUJE = /(?:^|\/)(?:node_modules|vendor|lib)\/|(?:\.min\.js$)/;
 // Poti, ki jih ni v gitu, ker jih ustvari ali postreže strežnik (kot v test/skripte/struktura-uvozi.test.js).
 export const NAVIDEZNE = /^(node_modules|data)\/|^public\/(vendor\/|lene-odvisnosti\.js$|i18n\/zasloni-sl\.js$|3d\/modeli\/seznam\.json$)/;
 
@@ -91,7 +91,8 @@ export function razcleni(src) {
 
 /**
  * Zgradi graf vseh modulov ES pod KORENI. Vrne { moduli: Map(pot → { uvozi (z .cilj), izvozi, zvezde, napaka }), obstaja }.
- * CommonJS (.cjs) in klasični skripti brez import/export niso del grafa (niso moduli ES).
+ * CommonJS (.cjs) ni del grafa; datoteke .js brez import/export (klasični skripti v public/) se razčlenijo kot moduli,
+ * da je uvoz imena iz datoteke brez izvozov napaka.
  */
 export function zgradiGraf(root = ROOT, { koreni = KORENI } = {}) {
   const datoteke = gitDatoteke(root);
@@ -99,9 +100,8 @@ export function zgradiGraf(root = ROOT, { koreni = KORENI } = {}) {
   const moduli = new Map();
   for (const f of datoteke) {
     if (!KODA.test(f) || TUJE.test(f) || !koreni.some((k) => f.startsWith(`${k}/`))) continue;
-    const src = fs.readFileSync(path.join(root, f), "utf8");
-    if (!/\b(import|export)\b/.test(src)) continue;
-    const m = razcleni(src);
+    if (!fs.existsSync(path.join(root, f))) continue; // izbrisana lokalno, še ne z git rm
+    const m = razcleni(fs.readFileSync(path.join(root, f), "utf8"));
     for (const u of m.uvozi) {
       if (!u.spec.startsWith(".")) continue; // paket (node:…, express …)
       u.cilj = P.normalize(P.join(P.dirname(f), u.spec.replace(/[?#].*$/, "")));
@@ -111,10 +111,13 @@ export function zgradiGraf(root = ROOT, { koreni = KORENI } = {}) {
   return { moduli, obstaja };
 }
 
+// Videno velja za eno pot (ne za sosednje veje): romb export * (a → b, c → d) prešteje d po obeh vejah; krog samih
+// export * ne doda ničesar novega.
 function vsiIzvozi(moduli, f, videno = new Set()) {
   const m = moduli.get(f);
-  if (!m || videno.has(f)) return null; // ni modul ES ali krog izvozov: ne sodimo
-  videno.add(f);
+  if (!m) return null; // ni modul ES: ne sodimo
+  if (videno.has(f)) return new Set();
+  videno = new Set(videno).add(f);
   const s = new Set(m.izvozi);
   for (const z of m.zvezde) {
     const sub = vsiIzvozi(moduli, P.normalize(P.join(P.dirname(f), z)), videno);
