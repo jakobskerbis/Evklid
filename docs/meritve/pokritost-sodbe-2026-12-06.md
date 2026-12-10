@@ -379,6 +379,22 @@ zavrnitev od 622 pravilnih (prej 34; ostaneta dve napačni oznaki pregledovalca 
 večje je boljše). Pregledi 7–21 brez spremembe. Razvojni nabori brez spremembe: matura 37/121, koraki 14/28, v2-isto
 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Triindvajseti neodvisni pregled (Opus): 921 primerov
+
+Pregled je preizkusil, kako se eno sporočilo razdeli na nalogo in odgovor (brez »Dobil sem«, z vprašanji, dvopičji,
+puščicami, novimi vrsticami, podnalogami a) b), prepisano nalogo iz učbenika, v prvi osebi, v angleščini, z emoji, z
+odgovorom pred nalogo, z dvema nalogama) in poznejša sporočila, ko inštruktor pokaže zgled s številkami. Pogoji v
+naslednji vrstici, popravki naloge (»*7«, »oz. 7«), podnaloge, vprašanja in zgledi inštruktorja so zdržali brez lažne
+potrditve. 59 lažnih potrditev je imelo dva vzroka: (1) puščica v nalogi (»2^x = 8 → 16«) je skrila številko za njo
+(popravek naloge ali drug odgovor?); (2) slovenski zapis operacije v nalogi (»2x + 3 = 9 / -3«, »2x = 10 /2«) se je bral
+kot deljenje. Popravek: naloga s puščico, z zapisom operacije (»/ -3«, »/(-3)«, »// -3«, presledek pred »/«) ali s
+številko v oklepaju na koncu (»(5)«, »(2019)«) nima sodbe; na prvem sporočilu tudi druga vrstica, ki se začne z
+operatorjem in nima relacije (nadaljevanje naloge), ter vprašanje v oklepaju (»(še x = 3?)«). Po popravku na njegovih
+primerih: 0 lažnih potrditev od 583 napačnih (pričakovano 0; manjše je boljše), lažne zavrnitve 47 → 2 od 338
+pravilnih (ostaneta dve sprejeti posebnosti: dve enačbi brez glagola in »9°« v linearni enačbi). Pregledi 7–22 brez
+nove napake (ena potrditev manj: »1 / 2 / 3« s presledki). Razvojni nabori brez spremembe: matura 37/121, koraki 14/28,
+v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

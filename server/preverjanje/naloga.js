@@ -329,8 +329,11 @@ const ARG_DVOUMEN_RE = /(?<![a-zA-Z])(?:ln|lg|log(?:_\{?[\w.]+\}?(?![\w.}]))?|si
 // »|2|-3|-5|«: navpičnica, ki lahko zapre ali odpre absolutno vrednost (pred njo operand, za njo operand)
 const absDvoumno = (s) => (s.match(/\|/g) || []).length >= 3 && /(?:\d|(?<![a-zA-Z])[a-zA-Z]|\))\s*\|\s*[-−+]?\s*[\w(√]/.test(s);
 export const ARG_DVOUMEN = { test: (s) => absDvoumno(String(s)) || ARG_DVOUMEN_RE.test(String(s)) || ARG_DVOUMEN_RE.test(String(s).replace(/²/g, "^2").replace(/³/g, "^3")) };
+// Naloga s puščico (»2^x = 8 → 16«: popravek naloge ali odgovor?), z zapisom operacije (»= 9 / -3«, »= 10 / 2«) ali
+// s številko v oklepaju na koncu (»(5)«, »(2019)«): kaj je naloga, ni zanesljivo (triindvajseti pregled)
+const NALOGA_DVOUMNA = /[→⇒⟹]|=>|\/\s*[-+−·:*×/]|\/\s*\(\s*[-+−]\s*\d+\s*\)\s*(?:[.\n]|$)|\s\/\s*[-+−]?\d|(?<!(?:log|ln|lg|sin|cos|tan|tg|ctg|cot|sqrt|exp))\s\(\s*\d+\s*\)\s*(?:[.\n]|$)/;
 export function prepoznajNalogo(text) {
-  if (ARG_DVOUMEN.test(izTeX(String(text || "")))) return null;
+  if (ARG_DVOUMEN.test(izTeX(String(text || ""))) || NALOGA_DVOUMNA.test(izTeX(String(text || "")))) return null;
   // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«
   // (sedemnajsti pregled)
   if (/∫\s*_/.test(izTeX(String(text || "")))) return null;

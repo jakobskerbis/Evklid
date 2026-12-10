@@ -747,3 +747,19 @@ test("dvaindvajseti pregled: »log (x)« s presledkom je desetiški, fakulteta n
   assert.equal(vrsta(await prvo("Izračunaj 5!/3!. Dobil sem 20")), "pravilno");
   assert.equal(vrsta(await prvo("Izračunaj 3/4 : 3/8. Dobil sem 2")), "pravilno");
 });
+
+test("triindvajseti pregled: puščica, zapis operacije in številka v oklepaju v nalogi, nadaljevanje naloge v novi vrstici", { skip }, async () => {
+  const nePravilno = [
+    prvo("Reši enačbo 2^x = 8 → 16. Dobil sem x = 3"), prvo("2x + 3 = 9 → 4\nx = 3"), kasneje("Reši enačbo 3x - 1 = 8 → 9", "x = 3"),
+    prvo("Reši 2x + 3 = 9 / -3\nx = -3"), prvo("Reši enačbo x - 2 = 4 / +2. Rezultat je x = 4"), kasneje("Reši 2x + 3 = 9 / -3", "x = -3"),
+    prvo("Reši 2x = 10 /2\nx = 5/2"), prvo("Reši x^2 - 5x + 6 = 0\nx = 2\n(še x = 3?)"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    prvo("Reši 2x + 3 = 9 / -3. Dobil sem x = 3"), prvo("Izračunaj 2/3 + 1/4\n- 1/6\n= 3/4"), prvo("Reši 3(x - 2) = 2x + 1 (5)\nx = 7"),
+    prvo("Reši 2x + 3 = 9 → 7. Dobil sem x = 2"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await prvo("Reši enačbo x^2 - 5x + 6 = 0.\n- x = 2\n- x = 3")), "pravilno");
+  assert.equal(vrsta(await prvo("Izračunaj log (100). Dobil sem 2")), "pravilno");
+});

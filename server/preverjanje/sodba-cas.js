@@ -1435,7 +1435,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
     // »Izračunaj 2 · 3! Dobil sem 6« (fakulteta ali ločilo?) in »3/4 : 3/8 = 2« (deljenje ali ločilo pred odgovorom?):
     // razdelitev na nalogo in odgovor ni zanesljiva (dvaindvajseti pregled)
     const predOdg = text.includes(r.odgovor) ? text.slice(0, text.lastIndexOf(r.odgovor)) : "";
-    if (/\d\s*!\s*(?:\n|\s+\p{Lu})/u.test(text) || /[\d)]\s*:\s*$/.test(predOdg)) return null;
+    if (/\d\s*!\s*(?:\n|\s+\p{Lu})/u.test(text) || /[\d)]\s*:\s*$/.test(predOdg) || /^[^\n]*\n\s*[-+·*×:]\s*[^=<>≤≥\n]*(?:\n|$)/.test(text) || /\([^()]*\?\s*\)/.test(text)) return null;
     if (NI_CISTO.test(odg) || ZAVRNE.test(odg) || dvoumenOdgovor(odg) || ARG_DVOUMEN.test(odg) || neznanZnak(r.odgovor) || neznanZnak(odg) || /(?<!\p{L})(?:reši|izračunaj|odvajaj|poenostavi|razstavi|določi|pretvori|integriraj)\p{L}*\s+(?:še|tudi|naslednj\p{L}*|nalog\p{L}*)?/iu.test(odg)) return null;
     const pre = presolve(r.naloga, { first: true, narrow: false });
     // ukazi TeX, ki jih bere le izTeX (»\\pm«, »\\lvert«, »\\div«, »\\dfrac«): stepVerdict bi jih izpustil (deseti pregled)
