@@ -42,6 +42,14 @@ let urejevalnik = null; // { zapri }
 // »Vprašaj inštruktorja« (funkcija 10): kam se zvezek vrne iz klepeta ({ ucenec, zid, sid }). Nastavi ga le gumb
 // »Nazaj na: …« v klepetu (app.js chatReturnBack → vrni), prvi prikaz Zvezka istega učenca ga porabi.
 let vrniNa = null;
+// Hitri zapisek (funkcija 27): en dotik z Učne poti ali iz Inštruktorja odpre prazno stran na koncu zvezka
+// »Hitri zapiski« (ustvari ga ob prvem dotiku). Nastavi ga app.js (hitriZapisek), prvi prikaz Zvezka ga porabi;
+// nazaj() vrne učenca tja, od koder je prišel (Učna pot ali klepet), ne v knjižnico.
+let hitriNaVrsti = null;
+export const hitriZapisek = (nazaj = null) => (hitriNaVrsti = { nazaj });
+const HITRI_KEY = "evklid.zvezek.hitri"; // { [id učenca]: id zvezka } na tej napravi
+// ime zvezka v vseh živih jezikih (druga naprava ali drug jezik najde istega; test preveri, da se ujema s prevodi)
+export const HITRI_IMENA = ["Hitri zapiski", "Quick notes", "Schnellnotizen", "Brze bilješke", "Note rapide", "Gyorsjegyzetek"];
 const ROB_NALOGE = KARO; // naloga na strani: kvadratek od levega, desnega in zgornjega roba
 
 export function t(key, vars = {}) {
@@ -94,6 +102,11 @@ const napakaBesedilo = (e) => (e?.code && SL[`zv.err.${e.code}`] ? t(`zv.err.${e
 
 export async function showZvezek(deps) {
   D = deps;
+  // vrnitev iz klepeta in hitri zapisek veljata le za ta prikaz (tudi če se medtem učenec odpravi drugam)
+  const v = vrniNa;
+  vrniNa = null;
+  const hitri = hitriNaVrsti;
+  hitriNaVrsti = null;
   await Promise.all([loadCss(), (loaded ||= loadDicts())]);
   if (D.box()?.closest(".view")?.hidden) return; // med nalaganjem je učenec že odšel drugam
   document.body.classList.add("zvezek-odprt");
@@ -109,12 +122,12 @@ export async function showZvezek(deps) {
     });
     shrambaZa = sid;
   }
-  const v = vrniNa;
-  vrniNa = null;
-  if (v?.ucenec === sid) {
+  if (v?.ucenec === sid || hitri) {
     const u = urejevalnik; // Zvezek je bil morda še odprt (klepet v oknu): stari urejevalnik se zapre kot v knjiznica()
     urejevalnik = null;
+    brezEpapirja();
     await u?.zapri();
+    if (hitri) return odpriHitri(sid, hitri.nazaj);
     return odpriZvezek(v.zid, { stran: v.sid });
   }
   await knjiznica();
@@ -305,7 +318,31 @@ function zacetniEpapir() {
   return !!(globalThis.matchMedia?.("(update: slow)").matches || globalThis.matchMedia?.("(monochrome)").matches);
 }
 
-async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
+// Hitri zapisek (funkcija 27): zvezek po id na tej napravi, sicer po imenu (druga naprava), sicer nov s kvadratki.
+// Brez pisanja (miška na računalniku) se nič ne ustvari: odpre se obstoječi zvezek ali knjižnica.
+async function odpriHitri(sid, vrniSe) {
+  let shranjeni = {};
+  try {
+    shranjeni = JSON.parse(localStorage.getItem(HITRI_KEY) || "{}") || {};
+  } catch {}
+  const ime = t("zv.quick.book");
+  let z;
+  try {
+    const { zvezki } = await shramba.seznam();
+    z = zvezki.find((x) => x.id === shranjeni[sid]) || zvezki.find((x) => x.naslov === ime) || zvezki.find((x) => HITRI_IMENA.includes(x.naslov));
+    if (!z && !lahkoPise()) return D.toast(t("zv.readOnly")), knjiznica();
+    z ||= (await shramba.ustvari(ime, "karo")).zvezek;
+  } catch (e) {
+    D.toast(napakaBesedilo(e));
+    return knjiznica();
+  }
+  try {
+    localStorage.setItem(HITRI_KEY, JSON.stringify({ ...shranjeni, [sid]: z.id }));
+  } catch {}
+  return odpriZvezek(z.id, { hitri: lahkoPise() ? "nova" : "zadnja", vrniSe });
+}
+
+async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = null, vrniSe = null } = {}) {
   const c = ctx();
   const box = c.box;
   box.innerHTML = `<p class="zv-nalaganje muted" role="status">${esc(t("zv.loading"))}</p>`;
@@ -337,7 +374,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   const samoBranje = c.samoBranje;
   box.innerHTML = `<div class="zv-urejevalnik">
     <header class="zv-glava">
-      <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t("zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t("zv.library"))}</span></button>
+      <button type="button" class="ghost back zv-nazaj" data-zv-nazaj aria-label="${esc(t(vrniSe ? "nav.back" : "zv.library"))}">${icon("arrow-left")}<span aria-hidden="true">${esc(t(vrniSe ? "nav.back" : "zv.library"))}</span></button>
       <h1 class="zv-naslov" tabindex="-1">${esc(data.zvezek.naslov)}</h1>
       ${samoBranje ? "" : `<button type="button" class="zv-stanje" data-zv-stanje><span class="zv-stanje-ikona" aria-hidden="true"></span><span class="zv-stanje-txt" aria-hidden="true"></span></button>`}<span class="sr-only" role="status" aria-live="polite" data-zv-zivo></span>
       <button type="button" class="zv-gumb" data-zv-lekcija aria-pressed="false" aria-label="${esc(t("zv.lesson"))}" title="${esc(t("zv.lesson"))}">${icon("graduation-cap")}</button>
@@ -2143,7 +2180,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
     const b = e.target.closest("button");
     if (!b) return;
     try {
-      if (b.hasAttribute("data-zv-nazaj")) return await knjiznica();
+      if (b.hasAttribute("data-zv-nazaj")) return vrniSe ? vrniSe() : await knjiznica();
       if (b.hasAttribute("data-zv-stanje")) {
         const { s: st, koda } = stanjeZdaj;
         if (st !== "error" && st !== "offline") return;
@@ -2301,6 +2338,19 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null } = {}) {
   const k = naStran == null ? -1 : strani.findIndex((x) => x.id === naStran);
   if (k > 0) pogon.pojdiNaStran(k);
   koren.querySelector(".zv-naslov").focus({ preventScroll: true });
+  // hitri zapisek (funkcija 27): prazna zadnja stran se uporabi, sicer nova na koncu (meja strani: ostane zadnja)
+  if (hitri) {
+    const zadnja = strani.length - 1;
+    const polna = zadnja >= 0 && (strani[zadnja].poteze.length || strani[zadnja].predmeti.length);
+    if (hitri === "nova" && (polna || zadnja < 0)) {
+      try {
+        await novaStranZa(zadnja);
+      } catch (e) {
+        D.toast(napakaBesedilo(e));
+      }
+    }
+    if (strani.length > 1) pogon.pojdiNaStran(strani.length - 1);
+  }
   oznaciPolo();
   if (pola) await napolniPolo(pola);
 }
