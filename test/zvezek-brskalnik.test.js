@@ -1475,8 +1475,8 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
       // Označi (funkcija 23): prav tako le ikona
       assert.ok((await p.locator(".zv-izbor-okence [data-oznaci]").evaluate((b) => b.getBoundingClientRect().width)) <= 48);
       assert.equal(await p.getByRole("button", { name: "Označi" }).count(), 1);
-      // tri barve, polnilo (funkcija 21), kopiraj, izreži, izbriši
-      assert.ok(o.g.length === 7 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
+      // tri barve, polnilo (funkcija 21), kopiraj, izreži, shrani kot element (funkcija 28), izbriši
+      assert.ok(o.g.length === 8 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
       // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
       const y = async () => p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
       const prej = await y();

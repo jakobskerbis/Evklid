@@ -252,8 +252,25 @@ const OTHER_Q = /(?<!\p{L})(?:tem(?:e|ena|enu|enom)|ekstrem\p{L}*|stacionar\p{L}
 // Druga neznanka v inštruktorjevem zapisu (»Iz $t = 1$ pa?«, sistem, $f(x)$): ni jasno, katera enačba se rešuje.
 const otherVar = (src, v) =>
   [...src.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g)].some((m) => new RegExp(`(?<![a-zA-Z\\\\])[${"xyztnmpqbcdfghrw".replace(v, "")}](?![a-zA-Z])`).test(texToText(m[1] ?? m[2])));
+// AUDIT-184: vprašanje po vrednosti izraza ali z vstavljeno vrednostjo (»Kolikšna je vrednost izraza 3x + 5 za x = 4?«,
+// »Koliko je $2x$ pri $x = 1$?«) sprašuje po drugi količini, ne po rešitvi naloge, tudi brez »$«.
+const EXPR_Q = /(?<!\p{L})(?:vrednost\p{L}*\s+(?:tega\s+|danega\s+)?izraz\p{L}*|value\s+of\s+the\s+expression)(?!\p{L})/iu;
+const substQ = (src, v) =>
+  !!v && new RegExp(String.raw`(?:(?<!\p{L})(?:za|pri|če(?:\s+je)?|ko\s+je|kadar(?:\s+je)?|vstavi\p{L}*|for|when|at|if|substitut\p{L}*|plug\p{L}*(?:\s+in)?)|\()\s{0,3}\$?\s{0,3}${v}\s*=\s*[-−+]?\s*\d`, "iu").test(src);
+// Le vprašanja in navodila (»…?«, »Zdaj vstavi …«, »Koliko znaša …«): »Pravilno, za $x = 2$ je leva stran 0.« ni drugo
+// vprašanje (pregled).
+const ASK_WORD = /(?<!\p{L})(?:izračunaj|določi|vstavi\p{L}*|oceni|koliko|kolikšn\p{L}*|compute|evaluate|find|calculate|substitute|plug)(?!\p{L})/iu;
+// Preizkus z vstavljanjem (»Namig: vstavi x = 3 in preveri.«, »Ali velja za x = 3?«) je o tej nalogi (tretji pregled).
+const CHECK_WORD = /(?<!\p{L})(?:preveri\p{L}*|velja|ustreza\p{L}*|preizk\p{L}*|namig\p{L}*|check\p{L}*|verify|satisf\p{L}*|holds?)(?!\p{L})/iu;
+const askedPart = (src) =>
+  src
+    .split(/(?<=[.!?])\s+|\n+/)
+    .filter((s) => (/\?\s*[)$*_»"]*\s*$/.test(s) || ASK_WORD.test(s)) && !CHECK_WORD.test(s))
+    .join("\n");
 function asksOther(src, v) {
   if (OTHER_Q.test(src)) return true;
+  const q = askedPart(src);
+  if (EXPR_Q.test(q) || substQ(q, v)) return true;
   for (const m of src.matchAll(/(?:koliko (?:je|znaša|dobiš)|izračunaj|vrednost\p{L}*|what is|compute)\s*\$([^$\n]+?)\$/giu)) {
     const e = texToText(m[1]).replace(/\s+/g, "");
     if (e.includes(v) && !/[=<>≤≥≠]/.test(e) && !new RegExp(`^[-−]?\\d*(?:[.,]\\d+)?${v}(?:_?\\{?\\d+\\}?)?$`).test(e)) return true;
@@ -382,6 +399,104 @@ export const texBraces = (s) =>
   String(s)
     .replace(FRAC_SHORT, (m, f, a, b) => `\\${f}${brace(a)}${brace(b)}`)
     .replace(/\\sqrt(?![a-zA-Z])\s*([0-9a-zA-Z])/g, "\\sqrt{$1}");
+
+/**
+ * AUDIT-184 (taskCloser, taskStillOpen): ali naloga (pre) še velja po učenčevih sporočilih za njo (later: besedila, od najstarejšega)? Sporočilo z
+ * matematiko jo lahko spremeni, ne da bi bilo samo naloga (»Popravek: x^2 + 5x + 6 = 0«, »pa 3x + 5 = 20?«, »x > 0«,
+ * »Ups, 2/3 - 1/4«). Naloga ostane le, če je vsako tako sporočilo samo vrednost neznanke (»x = 4«) ali korak, o katerem
+ * koda sodi in ni napačen, račun brez napake ali enačba z rešitvami naloge. Ob dvomu ne velja (brez sodbe kode, sodi model).
+ */
+// Neznanka naloge z enačbo (»x« pri $x^2 - 5x + 6 = 0$) ali "" (račun, več nalog).
+function varOf(pre) {
+  const p = (pre?.problems || []).find((x) => x.type === "equation");
+  return p ? solverValues(p.answerTex)[0]?.v || noSolution(p)?.[0] || "" : "";
+}
+
+// Popravek naloge ali dodan pogoj (»Popravek: …«, »narobe sem prepisal«, »x ∈ N«, »samo pozitivne«): naloga ne velja.
+// Opravičilo (»ups«, »oprostite«) samo ne šteje: »Ups, 2x = 6« je korak, »Ups, 2/3 - 1/4« pa račun brez »=« (spodaj).
+const COND = String.raw`(?:pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|(?:večj|manjš)\p{L}* od|positive|negative|natural|integer\p{L}*)`;
+const TASK_FIX = new RegExp(
+  String.raw`(?<!\p{L})(?:popravek|popravil\p{L}*|popravim|prepisal\p{L}*|zatipkal\p{L}*|tipkarsk\p{L}*|typo|correction|namesto(?!\s+[a-z]\s+vstav)|interval\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|domen\p{L}*|pripad\p{L}*|množic\p{L}*|condition|` +
+    // pogoj z besedami: »samo pozitivne«, »x mora biti večji od nič«, »x je pozitiven« (ne »dobim negativno število«)
+    String.raw`(?:samo|le|mora\p{L}*|naj|only|must)(?!\p{L})[^.?!\n]{0,30}?${COND}|(?<![a-zA-Z])[a-ce-z]\s+(?:je|is)\s+${COND}|` +
+    String.raw`ne\s+[-+]?\d+(?:[.,]\d+)?\s*,?\s+(?:ampak|temveč|but)|(?:lev|desn)\p{L}*(?:\s+strani)?\s+(?:je|bi\s+moral\p{L}*\s+biti)\s+[-+]?\d)(?!\p{L})|∈|∉|\\in(?![a-zA-Z])|\\mathbb|[<>≤≥≠]|\\[lg]eq?(?![a-zA-Z])|\\neq?(?![a-zA-Z])`,
+  "iu",
+);
+// Puščice med koraki (»2x = 6 -> x = 3«, »=>«) in pogoj diskriminante (»D = 1 > 0«, »D je pozitivna«) niso pogoj naloge.
+const NOT_FIX = /<=>|<=?=>|=>|-+!?>|[→⇒⇔]|\\(?:Rightarrow|rightarrow|to|implies|iff|Leftrightarrow)(?![a-zA-Z])|(?<![a-zA-Z])D\s*(?:=[^,;<>≤≥\n]*)?[<>≤≥≠]\s*0|(?<!\p{L})(?:D|diskriminant\p{L}*)\s+(?:je\s+)?(?:pozitiv|negativ)\p{L}*/giu;
+const NUM_RE = String.raw`[-+]?\d+(?:[.,]\d+)?(?:\/\d+)?`;
+
+// Enačbe v neznanki v sporočilu, tudi med besedami (»pa 3x + 5 = 20?«, »x - 3 = 0 ali x - 2 = 0«).
+const eqPieces = (m, v) =>
+  [...m.replace(/(\d),(?=\d)/g, "$1.").matchAll(new RegExp(String.raw`[\d\s+\-*/^().·×÷√=²³${v}]+`, "g"))]
+    .map((x) => x[0].replace(/^[\s.]+|[\s.]+$/g, "").replace(/²/g, "^2").replace(/³/g, "^3"))
+    .filter((c) => c.includes(v) && c.split("=").length === 2 && c.split("=").every((h) => new RegExp(`[\\d${v}(]`).test(h)));
+
+// Sporočilo, ki nalogo zapre (popravek, pogoj, nova enačba), ali null, ko naloga še velja.
+export function taskCloser(later, pre) {
+  if (!pre) return null;
+  const tv = varOf(pre);
+  const p = (pre.problems || []).find((x) => x.type === "equation");
+  let taskSols;
+  // Enačba je korak te naloge: vse njene rešitve so rešitve naloge ali pa je istovetnost (»x² - 5x + 6 = (x - 2)(x - 3)«).
+  const subsetOfTask = (e) => {
+    taskSols ??= solutionsOf(p.problem, tv) || [];
+    const s = solutionsOf(e, tv);
+    if (s) return s.length > 0 && s.every((x) => has(taskSols, x));
+    try {
+      return e.length <= 160 && solve(e)?.answer?.key === "scan.a.all";
+    } catch {
+      return false;
+    }
+  };
+  const varRe = tv && new RegExp(`(?<![a-zA-Z])${tv}(?![a-zA-Z])`);
+  for (const raw of later || []) {
+    // Oznaka operacije za korakom (»2x = 6 / :2«, »| ·2«, »(:2)«) ni del enačbe (tretji pregled).
+    const m = plain(String(raw || "").replace(/\u2212/g, "-")).replace(/(?:\s\/|\|)\s*[:·*×÷/+-]\s*\(?-?\d+(?:[.,]\d+)?\)?|\(\s*[:·×÷]\s*-?\d+(?:[.,]\d+)?\s*\)/g, " ");
+    if (TASK_FIX.test(m.replace(NOT_FIX, " ; "))) return raw;
+    if (!/[\d=]/.test(m)) continue; // besedilo brez matematike
+    // Le vrednosti ali poskusi (»x = 4«, »x1 = 2, x2 = 4«, »x ≈ 1,5«, »4«, »dobim 4«, »a je 4?«): brez računa in enačbe.
+    const brez = m
+      .replace(new RegExp(String.raw`(?<![\p{L}\d])[a-zA-Z](?:_?\{?\d(?:,\d)?\}?)?\s*(?:=|≈)\s*(?:±|\\pm)?\s*${NUM_RE}(?![\d\/]|[.,]\d|\s*[-+*/:·×÷^=(])`, "gu"), " ")
+      .replace(/(?<=\d)\s*-\s*(?=[\d(a-zA-Z])|(?<=[a-zA-Z)])\s*-\s*(?=[\d(a-zA-Z])/g, " + ");
+    if (!/[=+*/:·×÷^√]/.test(brez)) continue;
+    if (tv && p) {
+      // Prireditev neznanke (»x = 6/2 = 3«, »torej x = (5 ± 1)/2«, »x = 3 (preizkus: 2·3 + 1 = 7)«) ali rešitve z indeksom
+      // (»x_{1,2} = (5 ± 1)/2«, »x1 + x2 = 5«): izračun rešitev te naloge.
+      const lhs = m.slice(0, Math.max(0, m.indexOf("=")));
+      if (new RegExp(String.raw`^[\p{L}\s,.:;!]*(?<![a-zA-Z])${tv}\s*$`, "u").test(lhs)) continue;
+      if (new RegExp(String.raw`(?<![a-zA-Z])${tv}(?:_?\{?\d(?:,\d)?\}?|\d,\d)\s*[=+·*]`).test(m)) continue;
+      // Izraz brez »=« (»(x - 2)(x - 3)«): korak, če ima izraz = 0 rešitve naloge.
+      if (!m.includes("=") && varRe.test(m) && eqPieces(m.replace(/[^\d\s+\-*/^().·×÷√²³a-zA-Z]+/g, " ") + " = 0", tv).some(subsetOfTask)) continue;
+    }
+    const v = stepVerdict(m, { pre, prevTutor: "" });
+    if (v && !v.wrong) continue;
+    if (v?.wrong) {
+      if (arithmeticErrors(m).length) continue; // napačen račun v koraku te naloge (sodi ga koda), ni nova naloga
+      // napačen sklep iz pravilnega koraka te naloge (»2x = 6, torej x = 12«): korak, ne nova naloga
+      if (tv && p && eqPieces(m, tv).some((e) => subsetOfTask(e))) continue;
+      return raw;
+    }
+    const noVar = !tv || !varRe.test(m);
+    // Račun brez neznanke s števili na obeh straneh »=« (»D = 25 - 24 = 1«, »2/4 - 1/4 = 1/4«) brez napake: korak.
+    if (noVar && /=\s*[-+(]?\s*[\d√]/.test(m)) continue;
+    if (tv && p) {
+      // Enačbe v neznanki, katerih rešitve so vse rešitve naloge (»x - 3 = 0 ali x - 2 = 0«, »x = 6/2«): korak;
+      // enačba z drugimi rešitvami (»pa 3x + 5 = 20?«, »x^2 + 5x + 6 = 0«) je nova ali popravljena naloga.
+      const eqs = eqPieces(m, tv);
+      if (eqs.length) {
+        if (eqs.every(subsetOfTask)) continue;
+        return raw;
+      }
+      // Izračun neznanke v verigi (»x = 6/2 = 3«, »2x = 7 - 1 = 6«): desno od prvega »=« ni neznanke.
+      const eq = m.indexOf("=");
+      if (eq > 0 && varRe.test(m.slice(0, eq)) && !varRe.test(m.slice(eq + 1))) continue;
+    }
+    return raw;
+  }
+  return null;
+}
+export const taskStillOpen = (later, pre) => !!pre && taskCloser(later, pre) === null;
 
 export function stepVerdict(text, opts = {}) {
   // Vprašanje-predlog (»x = 5?«, »je 7 · 8 = 54?«, AUDIT-059): sodi se predlog brez uvodne besede in vprašaja;
@@ -585,7 +700,10 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
   // Končna vrednost proti nalogi (obstoječa sodba kode). Ko je inštruktor medtem zastavil drugo enačbo, ne.
   const claim = claimNote(text, pre);
   const eqs = equationFindings(text, pre, prevTutor);
-  const otherTask = pre && (hasExercise(prevTutor) || otherEquation(pre, prevTutor));
+  // AUDIT-184: inštruktor sprašuje po drugi količini (vrednost izraza, vstavljena vrednost, teme …): učenčev »x = 3« ni
+  // odgovor na nalogo, zato ga koda ne sodi proti njej.
+  const taskVar = varOf(pre);
+  const otherTask = pre && (hasExercise(prevTutor) || otherEquation(pre, prevTutor) || (taskVar && asksOther(String(prevTutor || ""), taskVar)));
   const task = (pre?.problems || []).filter((p) => p.type === "equation" || (p.type === "arith" && !p.narrow));
   const tp = task.length === 1 ? task[0] : null;
   if (claim && !otherTask) {
