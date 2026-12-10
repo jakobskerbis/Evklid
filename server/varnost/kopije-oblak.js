@@ -291,6 +291,9 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
       }
       // Seznam izbrisov: novi izbrisi gredo ven v največ 1 uri; izbrisi, ki so bili samo v shrambi (disk obnovljen
       // iz posnetka), se ponovijo v bazi (poIzbrisih; poceni, zato vsakič, tudi če je prenos ob zagonu zamudil rok).
+      // Med zaustavitvijo (SIGTERM med prenosom) se usklajevanje izbrisov ne začne: opravi ga naslednji zagon, zaustavitev pa
+      // ne čaka na še en krog klicev v shrambo (REV-SRV-001).
+      if (opravila.zaprto) return;
       const iz = await uskladiIzbrise(cfg, dbFile, { fetchFn, now });
       if (iz?.dodanih) log.info?.(`[evklid] seznam izbrisov iz shrambe zunaj strežnika: ${iz.dodanih} novih`);
       if (iz?.nalozeno) log.info?.("[evklid] seznam izbrisov naložen v shrambo zunaj strežnika");

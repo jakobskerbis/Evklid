@@ -444,3 +444,68 @@ test("REV-SRV-001: dnevna opravila plačil med zaustavitvijo ne zasedejo opomnik
   assert.ok(r2, "isti dan tek znova (oznaka dneva vrnjena)");
   assert.equal(r2.promo_end, 1);
 });
+
+test("REV-SRV-001: preklic šolske naročnine tik pred zaustavitvijo: obvestilo staršu gre vseeno (sprememba je že zapisana)", async () => {
+  const { mountAccounts } = await import("../../server/accounts/index.js");
+  const { openDb } = await import("../../server/db.js");
+  const { SCHOOL_PLANS } = await import("../../server/accounts/plans.js");
+  const express = (await import("express")).default;
+  const store = openDb(":memory:");
+  const poste = [];
+  const fetchFn = async (url, init = {}) => {
+    const u = new URL(url);
+    if (u.host === "api.resend.com") poste.push(JSON.parse(init.body).subject);
+    // SIGTERM med klicem Stripa (preklic že sprejet): od tu naprej je register zaprt.
+    if (u.pathname.startsWith("/v1/subscriptions/") && init.method === "POST") procesnaOpravila.zapri();
+    return { ok: true, status: 200, json: async () => ({ id: "x", data: [] }) };
+  };
+  const api = mountAccounts(express(), store, {
+    accounts: true,
+    scheduler: false,
+    stripeKey: "sk_test_x",
+    resendKey: "re_x",
+    fetchFn,
+    log: { error() {} },
+    schoolSource: { access: () => null, students: () => [], membership: () => null },
+  });
+  const db = store.db;
+  db.prepare("INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, email_verified_at) VALUES ('s@p.si', 'x', 'v', 't', 'S1', '2026-01-01')").run();
+  const konec = new Date(Date.now() + 100 * 864e5).toISOString();
+  db.prepare("UPDATE parents SET sub_status = 'active', sub_plan = ?, sub_seats = 1, sub_period_end = ?, sub_id = 'sub_1', trial_ends_at = '2020-01-01T00:00:00Z' WHERE id = 1").run(SCHOOL_PLANS[0].key, konec);
+  db.prepare("INSERT INTO students (name, settings, parent_id) VALUES ('Ana', '{}', 1)").run();
+  try {
+    const out = await api.billing.billingDaily(new Date(), { force: true });
+    assert.equal(out?.school_ended, 1, "preklic zapisan");
+    assert.equal(db.prepare("SELECT sub_cancel_at_period_end AS c FROM parents WHERE id = 1").get().c, 1);
+    assert.equal(poste.filter((x) => /šolski licenci/i.test(x)).length, 1, "obvestilo poslano kljub zaustavitvi");
+  } finally {
+    procesnaOpravila.ponastavi();
+  }
+});
+
+test("REV-SRV-001: neovita pot, zahtevek prispe med zaustavitvijo (glave napol poslane pred SIGTERM): odgovor zapre povezavo", async () => {
+  const server = http.createServer((req, res) => res.end("ok"));
+  const port = await poslusaj(server);
+  let koda = null;
+  const konec = new Promise((r) => {
+    globalThis.__z = ustvariZaustavitev({ server, app: { locals: {} }, rokMs: 3000, cakajMs: 500, korakMs: 10, log: tih, izhod: (c) => r((koda = c)), opravila: ustvariOpravila() });
+  });
+  try {
+    const b = await povezi(port);
+    b.sock.write("GET /ogrevanje HTTP/1.1\r\nHost: x\r\n\r\n");
+    await dokler(() => /ok$/.test(b.prejeto()));
+    b.sock.write("GET /drugo HTTP/1.1\r\nHost: x\r\n"); // povezava ni mirujoča: zahtevek se še bere
+    await cakaj(30);
+    globalThis.__z.zaustavi("SIGTERM");
+    b.sock.write("\r\n");
+    await konec;
+    await dokler(() => b.sock.destroyed || (b.prejeto().match(/HTTP\/1\.1 /g) || []).length === 2);
+    const drugi = b.prejeto().split(/(?=HTTP\/1\.1 )/)[1] || "";
+    assert.match(drugi, /^HTTP\/1\.1 200[\s\S]*connection: close/i, `drugi odgovor: ${JSON.stringify(drugi.slice(0, 200))}`);
+    assert.equal(koda, 0);
+    b.sock.destroy();
+  } finally {
+    delete globalThis.__z;
+    server.close();
+  }
+});

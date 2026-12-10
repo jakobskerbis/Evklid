@@ -858,8 +858,10 @@ export function mountBilling(app, ctx) {
   // --- dnevna opravila (enkrat na dan po 3.00 v Ljubljani) ---
   const fmtDate = (isoText) => new Date(isoText).toLocaleDateString("sl-SI", { timeZone: "Europe/Ljubljana" });
   const fmtMoney = (minor, currency) => new Intl.NumberFormat("sl-SI", { style: "currency", currency }).format(minor / 10 ** currencyDecimals(currency));
-  async function remind(p, kind, period, msg) {
-    if (opravila.zaprto) return 0; // zaustavitev: brez zasedbe, opomnik pride ob naslednjem teku (REV-SRV-001)
+  // poSpremembi: obvestilo o spremembi, ki je že zapisana (npr. preklic pri Stripu): pošlje se tudi med zaustavitvijo
+  // (pošta je nadaljevanje začetega dela), sicer ga naslednji tek ne bi nikoli poslal.
+  async function remind(p, kind, period, msg, { poSpremembi = false } = {}) {
+    if (opravila.zaprto && !poSpremembi) return 0; // zaustavitev: brez zasedbe, opomnik pride ob naslednjem teku (REV-SRV-001)
     const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, ?, ?)").run(p.id, kind, period);
     if (!claim.changes) return 0;
     const ok = await sendMail(p.email, msg);
@@ -1101,7 +1103,7 @@ export function mountBilling(app, ctx) {
         }
         out.school_ended++;
         const regular = subPlan(p, 1, "month", "EUR"); // cena stopnje profila (OŠ, SŠ, faks)
-        await remind(p, "school_sub_end", (p.sub_period_end || "").slice(0, 10), schoolSubEndEmail(p.sub_period_end ? fmtDate(p.sub_period_end) : "", fmtMoney(regular.amount, "EUR"), appUrl));
+        await remind(p, "school_sub_end", (p.sub_period_end || "").slice(0, 10), schoolSubEndEmail(p.sub_period_end ? fmtDate(p.sub_period_end) : "", fmtMoney(regular.amount, "EUR"), appUrl), { poSpremembi: true });
       } catch (err) {
         log.error?.("[evklid] konec naročnine po šolski licenci:", p.id, err.message);
       }
