@@ -17,7 +17,6 @@ import { sodbaBesedila } from "./preverjanje/jedro/razvrsti.js";
 import { sodbaJedra } from "./preverjanje/jedro-vr.js";
 import { primerjaj } from "./preverjanje/jedro/resi.js";
 
-export const NACINI = ["senca", "vklop"];
 export function nacinJedra(izbira) {
   const v = izbira ?? process.env.EVKLID_JEDRO_SKENER ?? "";
   return v === "1" || v === "vklop" ? "vklop" : v === "senca" ? "senca" : "";
@@ -25,7 +24,6 @@ export function nacinJedra(izbira) {
 
 // skladno: obe poti isto; neskladno: nasprotni sodbi; zapolnilo: odločilo samo jedro; brezJedra: jedro ni odločilo
 export const stevecSkenerja = { klicev: 0, skladno: 0, neskladno: 0, zapolnilo: 0, brezJedra: 0, napak: 0 };
-const NESKLADJA = [];
 
 const DRZI = new Set(["verified", "numeric", "partial"]);
 const jeCrka = (x) => typeof x === "string" && /^[a-z]$/.test(x);
@@ -51,7 +49,7 @@ function intervalVTrditev(value, x) {
     if (lInf && (!a.trim().startsWith("-") || lo === "[")) return null;
     if (dInf && (b.trim().startsWith("-") || ld === "]")) return null;
     if (lInf && dInf) return null;
-    // prazen ali obrnjen interval in »x« v meji: ni zapis, ki bi ga jedro bralo enako
+    // »x« v meji ni zapis, ki bi ga jedro bralo enako (prazen ali obrnjen interval jedro sodi kot zapisano množico)
     if (new RegExp(`(?<![a-z])${x}(?![a-z])`).test(a + " " + b)) return null;
     const lz = lo === "[" ? "<=" : "<", dz = ld === "]" ? "<=" : "<";
     if (lInf) deli.push(`${x} ${dz} ${b}`);
@@ -64,6 +62,12 @@ function intervalVTrditev(value, x) {
 
 /** Sodba jedra o AI-jevem odgovoru skenerja: { drzi: boolean, del, lean, poti } ali null (jedro ne odloči). */
 export async function sodbaJedraSkenerja(text, sol) {
+  const j = await sodba(text, sol);
+  // decimalni odgovor, ki ni natanko pravi, je lahko zaokrožen (skener: »numerično«): brez sodbe, kot v sodbaBesedila
+  const odgovor = JSON.stringify([sol?.solutions ?? null, sol?.value ?? null]);
+  return j && !j.drzi && /\d[.,]\d/.test(odgovor) ? null : j;
+}
+async function sodba(text, sol) {
   const n = String(text ?? "").trim();
   if (!n || !sol || n.length > 400) return null;
   const x = sol.variable ?? "x";
@@ -142,12 +146,9 @@ export async function zJedrom(check, text, sol, izbira) {
     return { ...check, jedro: j.drzi ? "drzi" : "ne_drzi", poti: 2 };
   }
   stevecSkenerja.neskladno++;
-  if (NESKLADJA.length >= 50) NESKLADJA.shift();
-  NESKLADJA.push({ text: String(text).slice(0, 200), kind: sol?.kind, status: s, jedro: j.drzi ? "drzi" : "ne_drzi", del: j.del });
-  if (process.env.EVKLID_JEDRO_DEBUG) console.warn("[jedro skenerja] neskladje:", NESKLADJA.at(-1));
+  // brez besedila naloge (osebni podatki ostanejo v zahtevi)
+  if (process.env.EVKLID_JEDRO_DEBUG) console.warn("[jedro skenerja] neskladje:", { kind: sol?.kind, status: s, jedro: j.drzi ? "drzi" : "ne_drzi", del: j.del });
   if (nacin === "senca") return { ...check, jedro: "neskladje" };
+  // »Napačno« → »Nepreverjeno«: solveWithRetries ob reason »unknown« ne ponovi klica AI (sodbo je ovrglo jedro)
   return { verified: false, reason: "unknown", status: "unverified", jedro: "neskladje" };
 }
-
-/** Zadnja neskladja (največ 50), za pregled senčnega načina. */
-export const neskladjaJedra = () => NESKLADJA.slice();

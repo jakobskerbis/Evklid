@@ -44,7 +44,12 @@ test("jedro bere oblike odgovorov skenerja", async () => {
     ["x^2>0", ineq("(oo, 1)")],
     ["x^2>0", ineq("(-oo, 0] U [x, oo)")],
     ["x=1", eq(["1 ali 2"])],
+    // zaokrožena rešitev (skener: »numerično«) ni neskladje (pregled I-09)
+    ["x^2=2", eq(["1.41", "-1.41"])],
+    ["3*x=1", eq(["0,33"])],
+    ["x^2<2", ineq("(-1.41, 1.41)")],
   ]) assert.equal(await sodbaJedraSkenerja(t, s), null, t);
+  assert.equal(await drzi("2*x=1", eq(["0.5"])), true); // točen decimalni odgovor jedro sodi
 });
 
 test("združitev: neskladje oslabi le v načinu vklop, jedro nikoli ne okrepi in ne obrne", async () => {
@@ -67,6 +72,8 @@ test("združitev: neskladje oslabi le v načinu vklop, jedro nikoli ne okrepi in
   assert.deepEqual([dve.status, dve.poti, dve.jedro], ["verified", 2, "drzi"]);
   const dveN = await zJedrom(napacno, ...napacna, "vklop");
   assert.deepEqual([dveN.status, dveN.poti, dveN.jedro], ["wrong", 2, "ne_drzi"]);
+  const zaokr = { verified: false, reason: "unknown", status: "numeric" };
+  assert.equal((await zJedrom(zaokr, "x^2=2", eq(["1.41", "-1.41"]), "vklop")).status, "numeric");
   // skener ne odloči: jedro ne zapolni
   for (const t of [pravilna, napacna]) assert.equal((await zJedrom(nepreverjeno, ...t, "vklop")).status, "unverified");
 });
