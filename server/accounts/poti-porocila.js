@@ -48,7 +48,7 @@ export function namestiPorocila(app, ctx) {
     const koncaj = rocnoPorocilo.zacni(p.id);
     let ok = false;
     try {
-      ok = await sendMail(p.email, reportMail(p, req));
+      ok = await sendMail(p.email, { ...reportMail(p, req), nujno: false });
       if (ok) rocnoPorocilo.fail(p.id);
     } finally {
       koncaj();
@@ -66,9 +66,11 @@ export function namestiPorocila(app, ctx) {
       if (db.prepare("SELECT 1 FROM email_log WHERE parent_id = ? AND kind = 'weekly' AND period = ?").get(p.id, period)) continue;
       const report = reportMail(p, null);
       if (report.quiet) continue; // dva tedna brez vaje: ne pošiljamo praznih poročil
+      // Skupna kvota (SRV-002): nenujna pošta se ustavi pred rezervo; neposlani ostanejo za naslednji zagon urnika.
+      if (mailer.kvota && !mailer.kvota.dovoli(false).ok) break;
       const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'weekly', ?)").run(p.id, period);
       if (!claim.changes) continue;
-      const ok = await sendMail(p.email, report);
+      const ok = await sendMail(p.email, { ...report, nujno: false });
       if (!ok) db.prepare("UPDATE email_log SET ok = 0 WHERE parent_id = ? AND kind = 'weekly' AND period = ?").run(p.id, period);
       else sent++;
     }
@@ -90,9 +92,10 @@ export function namestiPorocila(app, ctx) {
         const period = `${date}:${child.id}`;
         // Že poslan danes: brez poizvedbe o vaji. Sicer vadilDanes (ena omejena poizvedba), nato zasedba.
         if (goalSent.get(p.id, period) || vadilDanes(db, child.id, date)) continue;
+        if (mailer.kvota && !mailer.kvota.dovoli(false).ok) return sent; // SRV-002: rezerva kvote ostane nujni pošti
         const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'goal', ?)").run(p.id, period);
         if (!claim.changes) continue;
-        const ok = await sendMail(p.email, buildGoalReminder(child, n, { appUrl: baseUrl(null) + "/", self }));
+        const ok = await sendMail(p.email, { ...buildGoalReminder(child, n, { appUrl: baseUrl(null) + "/", self }), nujno: false });
         if (!ok) db.prepare("UPDATE email_log SET ok = 0 WHERE parent_id = ? AND kind = 'goal' AND period = ?").run(p.id, period);
         else sent++;
       }

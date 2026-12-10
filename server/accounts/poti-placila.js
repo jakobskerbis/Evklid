@@ -300,8 +300,8 @@ export function namestiPlacila(app, ctx) {
       referredReward,
     );
     const appUrl = baseUrl(null);
-    if (referrer) await sendMail(referrer.email, referralRewardEmail(appUrl));
-    await sendMail(p.email, referralRewardEmail(appUrl));
+    if (referrer) await sendMail(referrer.email, { ...referralRewardEmail(appUrl), nujno: false }); // SRV-002: nagrada je že vpisana
+    await sendMail(p.email, { ...referralRewardEmail(appUrl), nujno: false });
   }
 
   billing = mountBilling(app, {

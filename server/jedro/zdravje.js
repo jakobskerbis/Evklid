@@ -112,7 +112,7 @@ export function razlogiAlarma(j, { bazaOk = true, now = Date.now() } = {}) {
   // Pošta: 401/403 (ključ Resend) do prvega uspeha; prehodne napake (omrežje, 429, 5xx) samo prvo uro.
   const po = j.posta;
   const zadnjaPosta = po?.zadnjaNapaka && (!po.zadnjiUspeh || po.zadnjaNapaka > po.zadnjiUspeh) ? String(po.razlog || "") : "";
-  if (po?.nastavljena && (/^(401|403)/.test(zadnjaPosta) || (/^(omrežje|429|5\d\d)/.test(zadnjaPosta) && now - Date.parse(po.zadnjaNapaka) < SVEZ_POSTA_MS))) r.push("posta");
+  if (po?.nastavljena && (/^(401|403)/.test(zadnjaPosta) || (/^(omrežje|429|5\d\d)/.test(zadnjaPosta) && now - Date.parse(po.zadnjaNapaka) < SVEZ_POSTA_MS)) || po?.kvota?.izcrpana) r.push("posta"); // SRV-002: porabljena kvota ustavi tudi nujno pošto
   const pk = j.preverjanjeKopij;
   if (j.kopije?.napaka || j.kopijeZunaj?.napaka || (pk && pk.ok === false && !pk.prehodna)) r.push("kopije");
   if (j.disk && j.disk.delez >= j.disk.opozorilo) r.push("disk");

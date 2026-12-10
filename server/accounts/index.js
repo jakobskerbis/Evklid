@@ -15,6 +15,7 @@ import { createPaidPeriods } from "../placila/placano.js";
 import { accessFor, PRIVACY_VERSION } from "./plans.js";
 import { Stripe } from "./stripe.js";
 import { Mailer, verifyEmail, appleLinkedEmail } from "./email.js";
+import { createPostaKvota } from "./posta-kvota.js";
 import { migrateBilling } from "./billing.js";
 import { termsNotice } from "./potrdilo.js";
 import { isSendTime } from "./weekly.js";
@@ -70,7 +71,7 @@ export function mountAccounts(app, store, opts = {}) {
 
   const env = process.env;
   const stripe = new Stripe({ secretKey: opts.stripeKey ?? env.STRIPE_SECRET_KEY, fetchFn: opts.fetchFn, kv });
-  const mailer = new Mailer({ apiKey: opts.resendKey ?? env.RESEND_API_KEY, fetchFn: opts.fetchFn, log: opts.mailLog });
+  const mailer = new Mailer({ apiKey: opts.resendKey ?? env.RESEND_API_KEY, fetchFn: opts.fetchFn, log: opts.mailLog, kvota: opts.postaKvota === false ? null : createPostaKvota(db, { env }) }); // SRV-002
   const webhookSecret = opts.webhookSecret ?? env.STRIPE_WEBHOOK_SECRET;
   // Isti razčlenjevalnik kot meja lastnika (pilot-meja.js emailList, pregled #477 B3).
   const adminEmails = emailList(env.EVKLID_ADMIN_EMAILS);
