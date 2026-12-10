@@ -352,9 +352,12 @@ export async function zvezekPoslji() {
       poslji = uvoz?.posljiPredOdjavo;
       if (!poslji) throw new Error("zvezek");
     }
-    return poslji ? await poslji() : { ostale: 0, mreza: false };
+    const r = poslji ? await poslji() : { ostale: 0, mreza: false };
+    // Štetje shrambe je lahko prenizko (časovna meja, napaka branja): velja večje, ob razliki učenec potrdi.
+    const n = await zvezekNaNapravi();
+    return n > r.ostale ? { ostale: n, mreza: false } : r;
   } catch {
-    return { ostale: await zvezekNaNapravi(), mreza: false };
+    return { ostale: await zvezekNaNapravi(), mreza: globalThis.navigator?.onLine === false };
   }
 }
 

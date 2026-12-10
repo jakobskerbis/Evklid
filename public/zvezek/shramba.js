@@ -280,6 +280,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       await izprazni();
     },
     kljuci: () => [...zive.values()].map((z) => kljuc(z.zid, z.stran.id)),
+    // caka: brez povezave ali 5xx (nov poskus); odjava pokaže »Ni povezave«, ne vprašanja o izbrisu.
     mreza: (k) => [...caka].some(([sid, zid]) => kljuc(zid, sid) === k),
   };
   odprte.add(zaOdjavo);
