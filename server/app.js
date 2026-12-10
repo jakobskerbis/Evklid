@@ -1721,9 +1721,9 @@ export function createApp(store, opts = {}) {
       let checkNote = "";
       const verdictReserve = checkReserveUsd(MODEL_MID, `${prevTutorText}${text}${result.text || ""}`);
       const judgeable = claim && result.text && result.stopReason !== "refusal" && !result.toolCalls && !settingsTools.state.used;
-      // Koda je sodila, inštruktor pa ji ni sledil (»Prav!« ob napačnem koraku ali zavrnitev pravilnega): brez modela za
-      // pregled takoj ponovni odgovor z ugotovitvijo kode (Gemini 18. 11.).
+      // Koda je sodila, inštruktor ji ni sledil (»Prav!« ob napačnem koraku, zavrnitev pravilnega): ponovni odgovor (Gemini 18. 11.).
       const codeIgnored = judgeable && codeVerdict && verdictIgnored(stripMeta(result.text), codeVerdict);
+      const sodbaOpomba = (odg) => (codeIgnored && verdictNoteSafe(stripMeta(odg || ""), codeVerdict, { prevTutor: prevTutorText, taskMsg, pre: firstPre }) ? checkNoteFor(codeVerdict.fact, jezik, { verdict: true }) : "");
       const modelReview = judgeable && !codeVerdict && liveReviewOn() && needsVerdictReview({ answer: stripMeta(result.text), lite, spentToday: () => usage.kindToday("sodba") }) && hold.take(verdictReserve);
       let firstHeld = null; // zadržani prvi odgovor, dokler ponovni odgovor ne uspe
       if (codeIgnored || modelReview) {
@@ -1737,10 +1737,9 @@ export function createApp(store, opts = {}) {
             hold.settle(verdictReserve);
             reason = rv.reason;
           }
-          // Ponovni odgovor samo, če je zanj prostor pod mejo. Sicer ostane prvi odgovor, ob sodbi kode s konkretno
-          // opombo (»$x = 5$ ni rešitev enačbe …«), ki je resnična tudi, če je verdictIgnored odgovor prebral narobe.
+          // Ponovni odgovor le pod mejo; sicer prvi odgovor z opombo kode (resnična, tudi če je verdictIgnored bral narobe).
           if (reason && !hold.take(mainReserve)) {
-            if (codeIgnored && verdictNoteSafe(stripMeta(result.text), codeVerdict, { prevTutor: prevTutorText, taskMsg, pre: firstPre })) stepNote = checkNoteFor(codeVerdict.fact, jezik, { verdict: true });
+            stepNote = sodbaOpomba(result.text);
           } else if (reason) {
             // Napačna sodba: isti model odgovori še enkrat z ugotovitvijo preverjevalca v skriti opombi.
             const again2 = createStreamFilter({ language: jezik });
@@ -1777,6 +1776,7 @@ export function createApp(store, opts = {}) {
             hold.settle(mainReserve + (r2.contCostUsd || 0)); // rezerva ponovnega odgovora in strošek nadaljevanja sta zapisana
             result = r2;
             rest = again2.end().rest;
+            if (r2.stopReason !== "refusal" && !r2.toolCalls && !settingsTools.state.used) stepNote = sodbaOpomba(r2.text); // spet prezrta sodba (AUDIT-185)
           }
         } catch (e) {
           if (controller.signal.aborted) throw e; // delna poraba (e.usage) se zapiše v zunanjem catch
@@ -1784,7 +1784,7 @@ export function createApp(store, opts = {}) {
           console.warn(`[evklid] pregled sodbe ni uspel: ${e?.message || e}`);
           // Ponovni odgovor ni uspel: učenec vidi prvi odgovor (ne delnega ponovnega), ob sodbi kode z opombo.
           if (firstHeld) held.splice(0, held.length, ...firstHeld);
-          if (codeIgnored && verdictNoteSafe(stripMeta(result.text), codeVerdict, { prevTutor: prevTutorText, taskMsg, pre: firstPre })) stepNote = checkNoteFor(codeVerdict.fact, jezik, { verdict: true });
+          stepNote = sodbaOpomba(result.text);
         }
       }
       phase(false); // preverjanje sodbe je končano: napis »Preverjam odgovor …« izgine
@@ -1796,7 +1796,7 @@ export function createApp(store, opts = {}) {
       if (odrezano) send("delta", { text: odrezano });
       if (stepNote) {
         send("delta", { text: stepNote });
-        noteReviewSkip(store.db, jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS", "meja-sodba");
+        noteReviewSkip(store.db, jeOs(student.settings) ? "OS" : jeSs(student.settings) ? "SS" : "FAKS", !firstHeld ? "meja-sodba" : result === first ? "ponovni-ni-uspel" : "prezrta-sodba");
       }
 
       // Preverjanje odgovora (server/live-check.js): koda vedno, model samo, kjer je potrebno.
