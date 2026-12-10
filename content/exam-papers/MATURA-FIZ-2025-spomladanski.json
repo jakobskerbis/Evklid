@@ -498,7 +498,7 @@
      "ways": [
       {
        "title": "Rešitev z razlago",
-       "text": "Notranja energija je odvisna le od stanja plina, delo in toplota pa od poti med stanji.\n\n- **A je napačna** (iskani odgovor): delo je ploščina pod krivuljo v diagramu $p(V)$. Pri raztezanju po »zgornji« poti plin opravi več dela, kot ga pri stiskanju po »spodnji« poti prejme; razlika je ploščina zanke in ni nič. Na tem temeljijo toplotni stroji.\n- **B drži:** začetno in končno stanje sta isti, zato je $\\Delta W_n = 0$.\n- **C drži:** razlika ploščin pod zgornjo in spodnjo potjo je ravno ploščina, ki jo cikel obkroža.\n- **D drži:** iz prvega zakona termodinamike $\\Delta W_n = Q - A$ (A je delo, ki ga opravi plin) in $\\Delta W_n = 0$ sledi $Q = A$."
+       "text": "Notranja energija je odvisna le od stanja plina, delo in toplota pa od poti med stanji.\n\n- **A je napačna** (iskani odgovor): delo je ploščina pod krivuljo v diagramu $p(V)$. Pri raztezanju po »zgornji« poti plin opravi več dela, kot ga pri stiskanju po »spodnji« poti prejme; razlika je ploščina zanke in ni nič. Na tem temeljijo toplotni stroji.\n- **B drži:** začetno in končno stanje sta isti, zato je $\\Delta W_n = 0$.\n- **C drži:** razlika ploščin pod zgornjo in spodnjo potjo je ravno ploščina, ki jo cikel obkroža.\n- **D drži:** iz prvega zakona termodinamike $A + Q = \\Delta W_n$ ($A$ je delo, ki ga plin prejme od okolice) in $\\Delta W_n = 0$ sledi $Q = -A$, $-A$ pa je ravno delo, ki ga plin opravi."
       }
      ]
     }

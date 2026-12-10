@@ -12,6 +12,7 @@ import { primerjajParameter } from "./parameter.js";
 import { primerjajKompleksno } from "./kompleksne.js";
 import { primerjajVrednost } from "./vrednosti.js";
 import { razumeNalogo } from "./zaprto.js";
+import { preoblikuj, prepoznaBesedilno, primerjajBesedilno, verigaOdgovora, neporacunano } from "./predloge.js";
 
 export const jedroBesediloOn = () => process.env.EVKLID_JEDRO_BESEDILO === "1";
 export const stevecBesedila = { klicev: 0, odloceno: 0, brezSodbe: 0, nepricakovanih: 0 };
@@ -22,10 +23,11 @@ const DELI = [
   ["analiza", "4.13–4.14", (n) => /odvaj|odvod|stacionarn|ekstrem|∫|tangent\w* na graf/i.test(n), primerjajAnalizo],
   ["zaporedja", "4.12", (n) => /zaporedj|geometrijsk\w* vrst/i.test(n), primerjajZaporedje],
   ["geometrija", "4.8–4.9", (n) => /\b[A-Z]\s*\(|\b[a-z]\s*=\s*\(/.test(n) && /razdalj|razpolovi|vektor|smern|naklon|plo[šs][čc]in\w* trikotnik/i.test(n), primerjajGeometrijo],
-  ["telesa", "4.7", (n) => /prostornin|povr[šs]in|plo[šs][čc]in|obseg/i.test(n) && /krogl|\bkrog|kvadrat|pravokotnik|kock|kvad|valj|sto[žz]/i.test(n), primerjajTelo],
+  ["telesa", "4.7", (n) => /prostornin|povr[šs]in|plo[šs][čc]in|obseg|telesn\w* diagonal/i.test(n) && /krogl|\bkrog|kvadrat|pravokotnik|kock|kvad|valj|sto[žz]|trapez/i.test(n), primerjajTelo],
   ["parameter", "4.4", (n) => /parametr/i.test(n) || (/\ba\b|\ba[x(]|[x)]a\b/.test(n) && /\bx\b|\dx|x\b/.test(n) && !/[<>≤≥]/.test(n)), primerjajParameter],
   ["sistemi", "4.10.1", (n) => (n.match(/=/g) || []).length >= 2 && /[;]|\sin\s/.test(n) && /y/.test(n), primerjajSistem],
   ["kompleksne", "4.3.4", (n, o) => /(?:\d|\b)i\b/.test(o) && /=\s*0/.test(n), primerjajKompleksno],
+  ["besedilna", "4.7, 4.15–4.16", (n) => prepoznaBesedilno(n), primerjajBesedilno],
   ["vrednost", "4.15–4.16", (n) => /^[\d\s+\-*/^().,!√π·CVPbinomsqrtpi;]+$/.test(n.replace(/[A-Za-z]+/g, (w) => (["C", "V", "P", "binom", "sqrt", "pi"].includes(w) ? w : "§"))), primerjajVrednost],
 ];
 
@@ -72,7 +74,7 @@ export function drugoBranje(s) {
   return mnozenjeZaUlomkom(d) ? null : d;
 }
 
-function ena(n, o) {
+function ena(n, o, veriga = false) {
   const kandidati = DELI.filter(([, , prepozna]) => prepozna(n, o));
   // več delov hkrati: naloga ni enoznačna, raje brez sodbe
   if (kandidati.length !== 1) return null;
@@ -82,6 +84,10 @@ function ena(n, o) {
   if (besedilo === null) return null;
   try {
     const r = primerjaj(besedilo, o);
+    // veriga z isto vrednostjo kot pravi odgovor še ne pokaže pravega postopka (»V = π·3·4 = 12π« za stožec,
+    // »k = (3 - 1)/(4 - 2) = 1«, »N = 5! = 120«): pravo število po napačnem obrazcu ni »pravilno«, zato brez sodbe;
+    // napačna vrednost na koncu verige ostane napaka
+    if (veriga && r.izid === "enako") return null;
     // decimalno število v odgovoru, ki ni natanko pravo, je lahko zaokroženo: brez sodbe (velja za vse dele)
     if (r.izid !== "enako" && /\d[.,]\d/.test(o)) return null;
     return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
@@ -102,22 +108,40 @@ export function sodbaBesedila(naloga, odgovor) {
   stevecBesedila.klicev++;
   // »×«, »⋅«, »∙« so isto kot »·« (tudi za dvoumni »a/b·c«), »−« (U+2212) isto kot »-«: varovala spodaj berejo surovo besedilo
   const enotno = (s) => String(s || "").trim().replace(/[×⋅∙]/g, "·").replace(/\u2212/g, "-");
-  const n = enotno(naloga);
-  const o = enotno(odgovor);
+  // dolžina surovega vhoda pred vsem drugim (dolga veriga ne sme upočasniti strežnika)
+  if (String(naloga || "").length > 600 || String(odgovor || "").length > 300) {
+    stevecBesedila.brezSodbe++;
+    return null;
+  }
+  // naraven zapis naloge → kanonični zapis delov jedra; veriga »P = 4/3 π r^3 = 36π«: samo čist račun (predloge.js)
+  const n = enotno(preoblikuj(enotno(naloga)));
+  const izvirni = enotno(odgovor);
+  const o = verigaOdgovora(izvirni);
+  const veriga = o !== null && o !== izvirni;
+  // veriga: varovali »a/b·c« in »+ -« veljata za cel odgovor, ne le za zadnji člen
+  if (veriga && (drugoBranje(izvirni) !== izvirni || /[+-]\s*[+-]/.test(izvirni))) {
+    stevecBesedila.brezSodbe++;
+    return null;
+  }
   // »9!« ali »3i!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
   // »1 + - 2i« (s presledkom) je lahko ±, »x^2 - -x« je nenavaden zapis: brez sodbe v odgovoru in v nalogi
-  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /!\s*$/.test(o) || /[+-]\s*[+-]/.test(o) || /[+-]\s*[+-]/.test(n)) {
+  // besedilna predloga (predloge.js) je cel stavek z enim vprašanjem: »ali« v »dež ali veter« ni drugo vprašanje
+  if (!n || o === null || !o || n.length > 600 || o.length > 300 || (vecVprasanj(n) && !prepoznaBesedilno(n)) || /!\s*$/.test(o) || /[+-]\s*[+-]/.test(o) || /[+-]\s*[+-]/.test(n)) {
     stevecBesedila.brezSodbe++;
     return null;
   }
   // obe branji »a/b·c« (naloga in odgovor neodvisno); ob neskladju ali nerazumljenem zapisu brez sodbe
   const n2 = drugoBranje(n), o2 = drugoBranje(o);
-  let r = n2 === null || o2 === null ? null : ena(n, o);
+  let r = n2 === null || o2 === null ? null : ena(n, o, veriga);
   for (const [a, b] of [[n2, o], [n, o2], [n2, o2]]) {
     if (!r || (a === n && b === o)) continue;
-    const r2 = ena(a, b);
+    const r2 = ena(a, b, veriga);
     if (!r2 || r2.izid !== r.izid) r = null;
   }
+  // tudi brez verige: »V = 4·π·3^2« (napačen obrazec, prava vrednost) ni »pravilno« (bere se zapis, kot ga je napisal učenec)
+  // pri stožnicah je kvadrat števila običajen zapis (»(x - 1)^2 + (y + 2)^2 = 3^2«, »x^2/5^2«)
+  const zapis = r?.del === "stoznice" ? o.replace(/(?<![\w^])\d+\s*\^\s*2(?![\d.,])/g, "a") : o;
+  if (r && r.izid === "enako" && neporacunano(zapis)) r = null;
   if (!r) {
     stevecBesedila.brezSodbe++;
     return null;

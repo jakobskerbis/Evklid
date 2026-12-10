@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { BIRTH_MISSING_PAY } from "../accounts/age.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 export const GUARANTEE = { enrollDays: 14, weeks: 8, minDays: 3, claimDays: 60 };
 export const GUARANTEE_SUBJECTS = ["MAT", "FIZ", "KEM", "BIO", "NAR"];
@@ -179,7 +180,7 @@ export function mountGuarantee(app, ctx) {
 
   app.get("/api/guarantee", (req, res) => res.json({ guarantee: viewFor(req.parent) }));
 
-  app.post("/api/guarantee/enroll", json, async (req, res) => {
+  app.post("/api/guarantee/enroll", json, kotOpravilo("placilo", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(403).json({ error: "Najprej ustvari račun." });
     if (birthMissing(p)) return res.status(403).json(BIRTH_MISSING_PAY);
@@ -219,7 +220,7 @@ export function mountGuarantee(app, ctx) {
     }
     audit(db, { req, parentId: p.id, actor: "parent", action: "guarantee_enroll" });
     res.status(201).json({ guarantee: viewFor(p) });
-  });
+  }));
 
   app.post("/api/guarantee/claim", json, (req, res) => {
     const p = req.parent;
@@ -277,7 +278,7 @@ export function mountGuarantee(app, ctx) {
 
   // Vračilo vseh plačil naročnine od prvega plačila in takojšen preklic naročnine.
   // Že vrnjena plačila se ob ponovnem poskusu preskočijo (refunded_payments).
-  app.post("/api/admin/guarantees/:id/refund", json, async (req, res) => {
+  app.post("/api/admin/guarantees/:id/refund", json, kotOpravilo("vračilo", async (req, res) => {
     if (!admin(req, res)) return;
     const g = db.prepare("SELECT * FROM guarantees WHERE id = ?").get(Number(req.params.id));
     if (!g) return res.status(404).json({ error: "Zahtevka ni." });
@@ -294,7 +295,7 @@ export function mountGuarantee(app, ctx) {
     } finally {
       refunding.delete(g.id);
     }
-  });
+  }));
 
   async function refundAll(req, res, g, p) {
     const done = new Set(JSON.parse(g.refunded_payments || "[]"));

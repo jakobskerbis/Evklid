@@ -15,6 +15,12 @@ Iz tega prasketanja bomo razbrali, kaj se pri sevanju zgodi z jedrom, zakaj klik
 
 **1. Kaj je v jedru.** V središču atoma je jedro, ki je približno $100\,000$-krat manjše od atoma, v njem pa je skoraj vsa masa. Sestavljajo ga **protoni** (pozitivni) in **nevtroni** (brez naboja), s skupnim imenom **nukleoni**. Število protonov je **vrstno število** $Z$; to določa element. Število vseh nukleonov je **masno število** $A$. Jedro zapišemo kot ${}^{A}_{Z}\mathrm{X}$: zgoraj masno število $A$, spodaj vrstno število $Z$. Ogljik-14 je ${}^{14}_{6}\mathrm{C}$: $6$ protonov in $8$ nevtronov.
 
+Jedra merimo v **femtometrih**: $1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}$. Nukleoni so tesno skupaj kot kroglice v vrečki, zato je prostornina jedra sorazmerna z $A$, polmer pa s tretjim korenom iz $A$:
+
+$$r = r_0 \sqrt[3]{A}$$
+
+Pri tem je $r_0 \approx 1{,}2\,\mathrm{fm}$. Jedro urana-238 ima polmer okoli $1{,}2\,\mathrm{fm} \cdot \sqrt[3]{238} \approx 7{,}4\,\mathrm{fm}$. Atom meri okoli $10^{-10}\,\mathrm{m} = 100\,000\,\mathrm{fm}$.
+
 Jedra istega elementa z različnim številom nevtronov so **izotopi**. Ogljik-12 in ogljik-14 sta izotopa ogljika. Protoni se električno odbijajo. Jedro kljub temu drži skupaj **močna jedrska sila**, ki privlači vse nukleone, a deluje le na zelo kratke razdalje. Nekatere kombinacije protonov in nevtronov so stabilne, druge ne. Nestabilno jedro prej ali slej **razpade**: izseva delec in se spremeni. Takšno jedro je **radioaktivno**.
 
 **2. Tri vrste razpada.** Rutherford je sevanje ločil po tem, kaj ga ustavi:
@@ -79,6 +85,20 @@ $N_0$ je začetno število jeder. **Aktivnost** $A$ je število razpadov v sekun
 $$A = A_0 \cdot 2^{-t/t_{1/2}}$$
 
 Geigerjev števec zazna le del razpadov, a stalen del. Zato tudi število klikov na minuto pada natanko tako kot aktivnost.
+
+**Razpadna konstanta.** Priloga k maturi zapiše zakon razpada tudi takole:
+
+$$N = N_0 e^{-\lambda t}$$
+
+$\lambda$ je **razpadna konstanta** z enoto $\mathrm{s^{-1}}$. Pove, kolikšen delež jeder razpade v sekundi; večja ko je, krajši je razpolovni čas:
+
+$$\lambda = \frac{\ln 2}{t_{1/2}}$$
+
+Obliki sta enaki: pri $t = t_{1/2}$ je $\lambda t = \ln 2$ in $e^{-\ln 2} = \tfrac12$. Aktivnost je število jeder, pomnoženo z deležem, ki razpade v sekundi:
+
+$$A = \lambda N$$
+
+Z $A = \lambda N$ iz aktivnosti izračunaš, koliko jeder je v vzorcu.
 
 **4. Jedrska energija.** Ko natančno stehtamo jedro, je njegova masa *manjša* od vsote mas posameznih protonov in nevtronov. Razliko imenujemo **masni primanjkljaj** $\Delta m$. Pri vezavi nukleonov v jedro se je ta masa sprostila kot energija, ki jo opiše Einsteinova enačba:
 
@@ -163,7 +183,28 @@ $A = A_0 \cdot 2^{-t/t_{1/2}}$, zato $\dfrac{A_0}{A} = 2^{t/t_{1/2}}$
 4. $t = 3 \cdot 5730 = 17190$ let.
 5. Odgovor: piščal je stara približno $17\,000$ let.
 
-### Primer 4 – zdaj ti: vezavna energija helija
+### Primer 4: koliko jeder je v vzorcu
+
+Bolnišnica dobi vzorec joda-131 z aktivnostjo $400\,\mathrm{MBq}$. Razpolovni čas joda-131 je $8{,}0$ dni. Koliko jeder joda-131 je v vzorcu in koliko jih ostane čez $12$ dni?
+
+**Podatki:** $A = 400\,\mathrm{MBq} = 4{,}00\cdot10^{8}\,\mathrm{Bq}$, $t_{1/2} = 8{,}0\,\mathrm{dni}$, $t = 12\,\mathrm{dni}$
+**Iščemo:** $\lambda$, število jeder $N_0$ in $N$ čez $12$ dni
+
+:::formula
+$\lambda = \dfrac{\ln 2}{t_{1/2}}$, $\quad A = \lambda N$, $\quad N = N_0 e^{-\lambda t}$
+:::
+
+**Rešitev:**
+
+1. V sekundah, ker je $1\,\mathrm{Bq} = 1\,\mathrm{s^{-1}}$: $t_{1/2} = 8{,}0 \cdot 86\,400\,\mathrm{s} = 6{,}91\cdot10^{5}\,\mathrm{s}$.
+2. Razpadna konstanta: $\lambda = \dfrac{0{,}693}{6{,}91\cdot10^{5}\,\mathrm{s}} = 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}$.
+3. $N_0 = \dfrac{A}{\lambda} = \dfrac{4{,}00\cdot10^{8}\,\mathrm{s^{-1}}}{1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}} = 4{,}0\cdot10^{14}$.
+4. Eksponent čez $12$ dni: $\lambda t = 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 1{,}04\cdot10^{6}\,\mathrm{s} = 1{,}04$, zato $e^{-1{,}04} \approx 0{,}35$.
+5. $N = 4{,}0\cdot10^{14} \cdot 0{,}35 = 1{,}4\cdot10^{14}$.
+6. Preizkus: $\dfrac{t}{t_{1/2}} = 1{,}5$ in $2^{-1{,}5} \approx 0{,}35$.
+7. Odgovor: v vzorcu je $4{,}0\cdot10^{14}$ jeder, čez $12$ dni jih ostane $1{,}4\cdot10^{14}$.
+
+### Primer 5 – zdaj ti: vezavna energija helija
 
 Proton ima maso $1{,}00728\,\mathrm{u}$, nevtron $1{,}00866\,\mathrm{u}$, jedro helija-4 pa $4{,}00151\,\mathrm{u}$. Atomska enota mase je $1\,\mathrm{u} = 1{,}661\cdot10^{-27}\,\mathrm{kg}$. Izračunaj vezavno energijo jedra helija-4 v MeV.
 
@@ -201,6 +242,8 @@ $W_v = 5{,}04\cdot10^{-29}\,\mathrm{kg} \cdot (3{,}00\cdot10^{8}\,\mathrm{m/s})^
 - Razpad $\alpha$: odleti ${}^{4}_{2}\mathrm{He}$, masno število $-4$, $Z - 2$. Razpad $\beta^-$: nevtron $\rightarrow$ proton + elektron, $Z + 1$. Sevanje $\gamma$: foton, jedro ostane isti element.
 - Pri zapisu razpada se ohranita vsota masnih in vsota vrstnih števil.
 - Razpolovni čas $t_{1/2}$: v tem času razpade polovica jeder. $N = N_0 \cdot 2^{-t/t_{1/2}}$, enako za aktivnost $A$ (enota Bq).
+- Polmer jedra: $r = r_0 \sqrt[3]{A}$, $r_0 \approx 1{,}2\,\mathrm{fm}$.
+- Razpadna konstanta: $N = N_0 e^{-\lambda t}$, $\lambda = \ln 2 / t_{1/2}$, aktivnost $A = \lambda N$.
 - Masni primanjkljaj $\Delta m$ in vezavna energija $W_v = \Delta m \, c^2$; najtrdneje so zvezana jedra okoli železa.
 - Energija se sprosti pri cepitvi težkih jeder (elektrarna) in pri zlivanju lahkih (zvezde): na eno jedro milijoni eV, pri kemijski reakciji le nekaj eV na molekulo.
 
@@ -282,6 +325,18 @@ Podobno izzveni ton klavirske strune: v vsaki sekundi izgubi približno enak del
 ~ 8 | Razlika vrstnih števil je $8$, a šest razpadov $\alpha$ zmanjša $Z$ za $12$. Razpadi $\beta^-$ ga povečajo nazaj.
 > Masno število se spremeni le pri $\alpha$: $\dfrac{232 - 208}{4} = 6$ razpadov $\alpha$, ki zmanjšajo $Z$ na $90 - 12 = 78$. Do $82$ manjkajo $4$, vsak $\beta^-$ poveča $Z$ za $1$: $4$ razpadi $\beta^-$.
 
+? Kolikšen je polmer jedra aluminija-27? Vzemi $r_0 = 1{,}2\,\mathrm{fm}$ in rezultat vpiši v femtometrih.
+= 3,6 fm | 0,05
+~ 32,4 | Masno število si pomnožil z $r_0$ brez korena. Polmer raste s tretjim korenom iz $A$: $r = r_0 \sqrt[3]{A}$.
+~ 10,8 | Masno število si delil s $3$. Potrebuješ tretji koren: $\sqrt[3]{27} = 3$.
+> $r = r_0 \sqrt[3]{A} = 1{,}2\,\mathrm{fm} \cdot \sqrt[3]{27} = 1{,}2\,\mathrm{fm} \cdot 3 = 3{,}6\,\mathrm{fm}$.
+
+? V kubičnem metru zraka v kleti je $2{,}0\cdot10^{7}$ jeder radona-222 z razpolovnim časom $3{,}8$ dni. Kolikšna je aktivnost radona v tem zraku? Rezultat vpiši v Bq.
+= 42 Bq | 1
+~ 61 | Pozabil si na $\ln 2$: $\lambda = \dfrac{\ln 2}{t_{1/2}}$, ne $\dfrac{1}{t_{1/2}}$.
+~ 3,6·10^6 | Razpolovni čas si pustil v dneh. Bq je razpad na sekundo, zato dneve pretvori v sekunde.
+> $t_{1/2} = 3{,}8 \cdot 86\,400\,\mathrm{s} = 3{,}28\cdot10^{5}\,\mathrm{s}$, $\lambda = \dfrac{0{,}693}{3{,}28\cdot10^{5}\,\mathrm{s}} = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}}$, $A = \lambda N = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 2{,}0\cdot10^{7} \approx 42\,\mathrm{Bq}$.
+
 :::simboli
 N | število nerazpadlih jeder | N = N_0 \cdot 2^{-t/t_{1/2}} | – |
 N_0 | začetno število jeder | | – |
@@ -297,4 +352,8 @@ c | hitrost svetlobe | | m/s | $3{,}00\cdot10^{8}\,\mathrm{m/s}$
 m_p | masa protona | | u |
 m_n | masa nevtrona | | u |
 m_\mathrm{He} | masa jedra helija-4 | | u |
+r | polmer jedra | r = r_0 \sqrt[3]{A} | fm | $A$ je tu masno število
+r_0 | konstanta za polmer jedra | | fm | $r_0 \approx 1{,}2\,\mathrm{fm}$
+e | Eulerjevo število | | – | $e \approx 2{,}718$, osnova naravnega logaritma
+\lambda | razpadna konstanta | \lambda = \frac{\ln 2}{t_{1/2}} | s^{-1} | delež jeder, ki razpade v sekundi
 :::

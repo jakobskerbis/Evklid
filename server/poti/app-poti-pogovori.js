@@ -694,10 +694,8 @@ export function namestiPogovore(app, ctx) {
           if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
-            if (k.prvo) {
-              taskMsg = k.taskMsg;
-              firstPre = k.pre;
-            }
+            taskMsg = k.taskMsg; // AUDIT-188: tudi naloga, ki jo SymPy prepozna med pogovorom (opomba, verdictNoteSafe)
+            if (k.prvo) firstPre = k.pre;
           }
         } catch (e) {
           console.warn(`[evklid] sodba s SymPy ni uspela: ${e?.message || e}`);

@@ -1483,7 +1483,7 @@ export const DODATNE_FIZ_SS = [
     topics: ["FIZ-SS-2/termodinamika"],
     gen(level, r) {
       const n = ime(r);
-      const law = "\\Delta W_n = Q + A";
+      const law = "A + Q = \\Delta W_n";
       if (level === 1) {
         if (r.next() < 0.5) {
           const Q = r.int(5, 60) * 10;
@@ -1492,11 +1492,11 @@ export const DODATNE_FIZ_SS = [
           return T(
             `Plin v valju prejme $${Q}\\ \\mathrm{J}$ toplote in pri tem z razpenjanjem opravi $${Ap}\\ \\mathrm{J}$ dela. Za koliko se spremeni njegova notranja energija?`,
             num(dW, "J", null, [M(Q + Ap, "Delo, ki ga plin opravi, mu energijo odvzame: $A = -A'$."), M(-dW, "Plin prejme več toplote, kot odda z delom, zato se notranja energija poveča.")], { tolerance: 1e-9 }),
-            "Prvi zakon termodinamike: notranja energija se spremeni za prejeto toploto in delo, ki ga na plin opravi okolica. Ko plin opravi delo, je $A$ negativen.",
+            "Prvi zakon termodinamike $A + Q = \\Delta W_n$: $A$ je delo, ki ga plin prejme od okolice. Ko plin opravi delo, je $A$ negativen.",
             [dat("Q", Q, "J"), dat("A'", Ap, "J")],
             ["\\Delta W_n"],
             [law, "A = -A'"],
-            [`Plin opravi delo, zato je delo okolice na plinu $A = -${Ap}\\ \\mathrm{J}$.`, `$\\Delta W_n = Q + A = ${Q}\\ \\mathrm{J} - ${Ap}\\ \\mathrm{J} = ${qty(dW, "J")}$`],
+            [`Plin opravi delo, zato je delo, ki ga plin prejme, $A = -${Ap}\\ \\mathrm{J}$.`, `$\\Delta W_n = A + Q = -${Ap}\\ \\mathrm{J} + ${Q}\\ \\mathrm{J} = ${qty(dW, "J")}$`],
           );
         }
         const A = r.int(5, 50) * 10;
@@ -1506,11 +1506,11 @@ export const DODATNE_FIZ_SS = [
         return T(
           `${ctx}, opravimo na plinu $${A}\\ \\mathrm{J}$ dela, plin pa odda okolici $${Qo}\\ \\mathrm{J}$ toplote. Za koliko se spremeni notranja energija plina? (Zmanjšanje zapiši z negativnim predznakom.)`,
           num(dW, "J", null, [M(A + Qo, "Oddana toplota zmanjša notranjo energijo: $Q$ je negativen."), M(Qo - A, "Delo, ki ga opravimo na plinu, notranjo energijo poveča.")], { tolerance: 1e-9 }),
-          "Delo okolice na plinu je pozitivno, oddana toplota je negativna.",
+          "Delo, ki ga plin prejme od okolice, je pozitivno, oddana toplota je negativna.",
           [dat("A", A, "J"), dat("Q_{odd}", Qo, "J")],
           ["\\Delta W_n"],
           [law],
-          [`$Q = -${Qo}\\ \\mathrm{J}$ (plin toploto odda), $A = +${A}\\ \\mathrm{J}$`, `$\\Delta W_n = Q + A = -${Qo}\\ \\mathrm{J} + ${A}\\ \\mathrm{J} = ${qty(dW, "J")}$`],
+          [`$Q = -${Qo}\\ \\mathrm{J}$ (plin toploto odda), $A = +${A}\\ \\mathrm{J}$`, `$\\Delta W_n = A + Q = ${A}\\ \\mathrm{J} - ${Qo}\\ \\mathrm{J} = ${qty(dW, "J")}$`],
         );
       }
       if (level === 2) {
@@ -1522,12 +1522,12 @@ export const DODATNE_FIZ_SS = [
         const dW = Q - Ap;
         return T(
           `Plin v valju z bremenjenim batom se pri stalnem tlaku $${p}\\ \\mathrm{kPa}$ razširi s $${qty(tx(V1), "L")}$ na $${qty(tx(V1 + dV), "L")}$. Pri tem prejme $${Q}\\ \\mathrm{J}$ toplote. Za koliko se poveča njegova notranja energija?`,
-          num(dW, "J", 0, [M(Q + Ap, "Plin pri razpenjanju opravi delo in s tem izgubi energijo – delo odštej."), M(Q - p * (V1 + dV), "Delo pri stalnem tlaku je $p \\Delta V$, kjer je $\\Delta V$ sprememba prostornine.")]),
-          "Najprej izračunaj delo plina pri stalnem tlaku: $A' = p\\,\\Delta V$ (tlak v Pa, prostornina v m³).",
+          num(dW, "J", 0, [M(Q + Ap, "Plin pri razpenjanju delo oddaja, zato je delo, ki ga prejme, negativno: $A = -p\\,\\Delta V$."), M(Q - p * (V1 + dV), "Velikost dela pri stalnem tlaku je $p \\Delta V$, kjer je $\\Delta V$ sprememba prostornine.")]),
+          "Najprej izračunaj delo, ki ga plin prejme pri stalnem tlaku: $A = -p\\,\\Delta V$ (tlak v Pa, prostornina v m³).",
           [dat("p", p, "kPa"), dat("V_1", tx(V1), "L"), dat("V_2", tx(V1 + dV), "L"), dat("Q", Q, "J")],
           ["\\Delta W_n"],
-          ["A' = p\\,\\Delta V", "\\Delta W_n = Q - A'"],
-          [`$\\Delta V = ${qty(tx(dV), "L")} = ${qty(sci(dV * 1e-3, 1), "m^3")}$`, `$A' = p \\Delta V = ${p * 1000}\\ \\mathrm{Pa} \\cdot ${sci(dV * 1e-3, 1)}\\ \\mathrm{m^3} = ${qty(tx(Ap), "J")}$`, `$\\Delta W_n = Q - A' = ${Q} - ${tx(Ap)}\\ \\mathrm{J} ${res(dW, 0, "J")}$`],
+          ["A = -p\\,\\Delta V", law],
+          [`$\\Delta V = ${qty(tx(dV), "L")} = ${qty(sci(dV * 1e-3, 1), "m^3")}$`, `$A = -p \\Delta V = -${p * 1000}\\ \\mathrm{Pa} \\cdot ${sci(dV * 1e-3, 1)}\\ \\mathrm{m^3} = ${qty(tx(-Ap), "J")}$`, `$\\Delta W_n = A + Q = ${tx(-Ap)} + ${Q}\\ \\mathrm{J} ${res(dW, 0, "J")}$`],
         );
       }
       const nn = r.dec(0.2, 3, 1);
@@ -1541,8 +1541,8 @@ export const DODATNE_FIZ_SS = [
           "Toplota gre v povečanje notranje energije in v delo, ki ga plin opravi pri razpenjanju ($p\\Delta V = nR\\Delta T$).",
           [dat("n", tx(nn), "mol"), dat("\\Delta T", dT, "K"), K.R],
           ["Q"],
-          ["\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "A' = p\\Delta V = n R \\Delta T", "Q = \\Delta W_n + A'"],
-          [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(1.5 * nn * R_GAS * dT, 1, "J")}$`, `$A' = ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(nn * R_GAS * dT, 1, "J")}$`, `$Q = \\Delta W_n + A' ${res(Q, 0, "J")}$`],
+          ["\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "A = -p\\Delta V = -n R \\Delta T", "Q = \\Delta W_n - A"],
+          [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(1.5 * nn * R_GAS * dT, 1, "J")}$`, `$A = -${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(-nn * R_GAS * dT, 1, "J")}$`, `$Q = \\Delta W_n - A ${res(Q, 0, "J")}$`],
         );
       }
       const Q = r.int(20, 200) * 10;
@@ -1553,11 +1553,11 @@ export const DODATNE_FIZ_SS = [
       return T(
         `Vzorec ${gas === "helij" ? "helija" : gas === "argon" ? "argona" : "neona"} z množino $${tx(nn)}\\ \\mathrm{mol}$ prejme $${Q}\\ \\mathrm{J}$ toplote in se pri tem segreje za $${dT}\\ \\mathrm{K}$. Koliko dela opravi plin? Notranja energija enoatomnega plina je $W_n = \\tfrac{3}{2} n R T$, $R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$. Zaokroži na celo število.`,
         num(Ap, "J", 0, [M(dWn, "To je sprememba notranje energije; delo je razlika med toploto in to spremembo."), M(Q + dWn, "Prejeta toplota se razdeli na notranjo energijo in delo – odštej."), M(nn * R_GAS * dT, "Delo $nR\\Delta T$ velja le pri stalnem tlaku; tu uporabi prvi zakon.")]),
-        "Izračunaj spremembo notranje energije, nato iz prvega zakona še delo, ki ga opravi plin.",
+        "Izračunaj spremembo notranje energije, iz prvega zakona $A + Q = \\Delta W_n$ delo $A$, ki ga plin prejme; plin opravi delo $A' = -A$.",
         [dat("n", tx(nn), "mol"), dat("Q", Q, "J"), dat("\\Delta T", dT, "K"), K.R],
         ["A'"],
-        ["\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "Q = \\Delta W_n + A'"],
-        [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(dWn, 1, "J")}$`, `$A' = Q - \\Delta W_n = ${Q} - ${tx(dWn, 1)}\\ \\mathrm{J} ${res(Ap, 0, "J")}$`],
+        ["\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "A = \\Delta W_n - Q", "A' = -A"],
+        [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(dWn, 1, "J")}$`, `$A = \\Delta W_n - Q = ${tx(dWn, 1)} - ${Q}\\ \\mathrm{J} ${res(-Ap, 0, "J")}$`, `Plin opravi delo $A' = -A ${res(Ap, 0, "J")}$`],
       );
     },
   },

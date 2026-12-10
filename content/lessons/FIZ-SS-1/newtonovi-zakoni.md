@@ -126,6 +126,14 @@ Sili sta enako veliki. Postaja pa ima ogromno maso, zato je njen pospešek $a = 
 4. Zapiši $F_\mathrm{r} = m\,a$ s predznaki.
 5. Izračunaj neznanko in preveri enote ter smiselnost.
 
+**6. Sistem teles: zunanje in notranje sile.** Pri več povezanih telesih najprej izberi, kaj opazuješ. Telesa, ki jih izbereš, so **sistem**, vse drugo je **okolica**. Sile med telesi sistema so **notranje sile**. Sile, s katerimi telesa iz okolice delujejo na telesa sistema, so **zunanje sile**.
+
+Vzemi dva vozička, povezana z lahko vrvjo, ki ju vlečeš za prednji voziček. Če je sistem oba vozička, je sila vrvi notranja: vrv vleče zadnji voziček naprej, prednjega pa z enako veliko silo nazaj. Notranje sile nastopajo v parih po tretjem zakonu, zato je njihova vsota nič in gibanja sistema kot celote ne spremenijo. Zunanje sile so tvoja vlečna sila, teži, sili podlage in morebitno trenje. Ko se obe telesi gibljeta z istim pospeškom, za cel sistem velja drugi zakon z vsoto zunanjih sil in skupno maso:
+
+$$F_\mathrm{zun} = (m_1 + m_2)\,a$$
+
+Če za sistem izbereš samo zadnji voziček, je sila vrvi $F_\mathrm{vr}$ nanj zunanja in edina vodoravna sila: $F_\mathrm{vr} = m_2\,a$. Ali je sila notranja ali zunanja, torej ni lastnost sile same. Odvisno je od tega, kaj izbereš za sistem.
+
 ## Rešeni primeri
 
 ### Primer 1 (lažji): škatla s prve slike
@@ -224,6 +232,25 @@ Kolikšna sta $F_\mathrm{r}$ in $a$?
 $F_\mathrm{r} = 7\,600\,000\,\mathrm{N} - 5\,380\,200\,\mathrm{N} = 2\,219\,800\,\mathrm{N}$, $a = \dfrac{2\,219\,800\,\mathrm{N}}{549\,000\,\mathrm{kg}} \approx 4{,}0\,\mathrm{m/s^2}$. Brez teže bi dobil napačnih $13{,}8\,\mathrm{m/s^2}$. Med letom gorivo zgoreva, masa pada, zato pospešek raste.
 :::
 
+### Primer 5: vozička, povezana z vrvjo
+
+Na laboratorijski mizi sta dva vozička, povezana z lahko vrvjo. Prednji voziček z maso $4\,\mathrm{kg}$ vlečeš z vodoravno silo $18\,\mathrm{N}$, zadnji voziček z maso $2\,\mathrm{kg}$ vrv vleče za njim. Trenje zanemari. Kolikšen je pospešek vozičkov in s kolikšno silo vrv vleče zadnji voziček?
+
+**Podatki:** $m_1 = 4\,\mathrm{kg}$ (prednji voziček), $m_2 = 2\,\mathrm{kg}$ (zadnji voziček), $F = 18\,\mathrm{N}$ (vodoravna vlečna sila), trenje zanemarimo
+**Iščemo:** pospešek $a$ in silo vrvi $F_\mathrm{vr}$
+
+:::formula
+Sistem oba vozička: $F = (m_1 + m_2)\,a$; sistem samo zadnji voziček: $F_\mathrm{vr} = m_2\,a$
+:::
+
+**Rešitev:**
+
+1. Za sistem izberi oba vozička. Sila vrvi je zdaj notranja. Teži in sili podlage se izničita, zato je edina zunanja vodoravna sila $F$.
+2. Pospešek: $a = \dfrac{18\,\mathrm{N}}{4\,\mathrm{kg} + 2\,\mathrm{kg}} = 3\,\mathrm{m/s^2}$.
+3. Zdaj za sistem izberi samo zadnji voziček. Sila vrvi je zanj zunanja in je edina vodoravna sila: $F_\mathrm{vr} = 2\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 6\,\mathrm{N}$.
+4. Preizkus s prednjim vozičkom: ti ga vlečeš z $18\,\mathrm{N}$ naprej, vrv pa ga po tretjem zakonu vleče s $6\,\mathrm{N}$ nazaj. Rezultanta je $18\,\mathrm{N} - 6\,\mathrm{N} = 12\,\mathrm{N}$, kar je res $4\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 12\,\mathrm{N}$.
+5. Odgovor: vozička pospešujeta s $3\,\mathrm{m/s^2}$, vrv vleče zadnji voziček s silo $6\,\mathrm{N}$.
+
 ## Pogoste napake
 
 - **»Sila je potrebna za gibanje.«** Tako je mislil Tim. Voziček pa ustavita trenje in upor koles. Po prvem zakonu telo brez rezultante sil nadaljuje enakomerno gibanje. Sila je potrebna za *spremembo* gibanja (pospešek), ne za enakomerno gibanje.
@@ -240,6 +267,7 @@ $F_\mathrm{r} = 7\,600\,000\,\mathrm{N} - 5\,380\,200\,\mathrm{N} = 2\,219\,800\
 - **3. zakon:** sili vzajemnega delovanja sta enako veliki, nasprotno usmerjeni in delujeta na različni telesi.
 - Teža: $F_\mathrm{g} = m\,g$; trenje kaže nasprotno od gibanja.
 - Pri nalogah: skica, vse sile, izbira smeri, $F_\mathrm{r} = m\,a$ s predznaki.
+- **Notranje sile** (med telesi sistema) se v vsoti izničijo; pospešek sistema določajo **zunanje sile** in skupna masa.
 
 ## Drugače: Z analogijo
 
@@ -329,6 +357,13 @@ točka: 30; 2 | | nad
 ~ 1,2 | Silo si delil z vsoto mas. Na težjega deluje le sila lažjega, deli z njegovo maso.
 > Na težjega deluje $150\,\mathrm{N}$, zato je $a = \dfrac{150\,\mathrm{N}}{75\,\mathrm{kg}} = 2\,\mathrm{m/s^2}$. Lažji dobi po tretjem zakonu enako veliko silo nazaj in pospešek $3\,\mathrm{m/s^2}$.
 
+? Dva vozička sta povezana z lahko vrvjo. Prednji voziček z maso $3\,\mathrm{kg}$ vlečeš po vodoravni podlagi z vodoravno silo $24\,\mathrm{N}$, zadnji ima maso $5\,\mathrm{kg}$. Trenje zanemari. S kolikšno silo vrv vleče zadnji voziček?
+= 15 N | 0,2
+~ 24 | Vlečna sila deluje na prednji voziček, ne na zadnjega. Del nje pospešuje prednji voziček, zato je sila vrvi manjša: $F_\mathrm{vr} = m_2\,a$.
+~ 9 | To je $m_1\,a$, rezultanta na prednji voziček. Vrv vleče zadnji voziček, zato vzemi njegovo maso.
+~ 3 | To je pospešek v $\mathrm{m/s^2}$, ne sila vrvi.
+> Za sistem obeh vozičkov je sila vrvi notranja, zato je $a = \dfrac{24\,\mathrm{N}}{3\,\mathrm{kg} + 5\,\mathrm{kg}} = 3\,\mathrm{m/s^2}$. Za zadnji voziček je sila vrvi zunanja in edina vodoravna sila: $F_\mathrm{vr} = 5\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 15\,\mathrm{N}$.
+
 :::simboli
 F_{\mathrm{r}} | rezultanta sil | F_\mathrm{r} = m\,a | N | F_r = 0: telo miruje ali se giblje premo enakomerno
 m | masa | | kg
@@ -344,6 +379,9 @@ F_{\mathrm{g}} | teža | F_\mathrm{g} = m\,g | N
 g | težni pospešek | | m/s^2 | približno 9,8 m/s²
 s | pot | s = v_0 t - \dfrac{1}{2}a t^2 | m | pri zaviranju; pri $v_0 = 0$ je $s = \frac{1}{2}a t^2$
 t | čas | | s
+F_{\mathrm{zun}} | vsota zunanjih sil na sistem | F_\mathrm{zun} = (m_1 + m_2)\,a | N | notranje sile se v vsoti izničijo
+m_1, m_2 | masi teles v sistemu | | kg
+F_{\mathrm{vr}} | sila vrvi | F_\mathrm{vr} = m_2\,a | N | notranja, če sta v sistemu obe telesi
 :::
 
 <<RACUN
@@ -376,5 +414,12 @@ vrednost: 150/75 | 2
 vrednost: 150/50 | 3
 vrednost: 150/125 | 1.2
 vrednost: 20/5 | 4
+vrednost: 18/(4+2) | 3
+vrednost: 2*3 | 6
+vrednost: 18-6 | 12
+vrednost: 4*3 | 12
+vrednost: 24/(3+5) | 3
+vrednost: 5*3 | 15
+vrednost: 3*3 | 9
 enote: 1*N | 1*kg*m/s^2
 >>
