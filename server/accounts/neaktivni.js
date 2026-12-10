@@ -12,6 +12,7 @@
 // Dejavnost: prijava (nova seja), vsak klic API s sejo (parents.last_active_at, enkrat na dan), vprašanja, dogodki
 // učenja, točke, rezultati vaj in odprtje profila na napravi. Zapis obvestila: email_log kind »neaktivni«, period = dan
 // zadnje dejavnosti (po vrnitvi in novem letu mirovanja novo obvestilo, za isto mirovanje nikoli dvakrat).
+import { opravila } from "../proces/opravila.js";
 
 export const NEAKTIVNI = { obvestiloDni: 365, izbrisDni: 730, poObvestiluDni: 30 };
 export const neaktivniVklopljeni = () => process.env.EVKLID_NEAKTIVNI === "1";
@@ -116,6 +117,7 @@ export async function runInactive(ctx, { now = Date.now(), dryRun = false } = {}
     // Izbris najprej 24 mesecev po zadnji dejavnosti, nikoli prej kot 30 dni po obvestilu.
     const lastMs = Date.parse(`${r.last.replace(" ", "T")}Z`);
     const delAt = Math.max(lastMs + NEAKTIVNI.izbrisDni * DAY, now + NEAKTIVNI.poObvestiluDni * DAY);
+    if (opravila.zaprto) break; // zaustavitev: obvestila in izbrisi ob naslednjem teku (REV-SRV-001)
     const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'neaktivni', ?)").run(p.id, period);
     if (!claim.changes) continue; // drug tek je pravkar poslal
     const ok = await ctx.sendMail(p.email, ctx.email({ appUrl: ctx.appUrl, accountUrl: `${ctx.appUrl}?pogled=racun`, dateText: fmtDate(delAt), minor }));
@@ -128,6 +130,7 @@ export async function runInactive(ctx, { now = Date.now(), dryRun = false } = {}
     }
   }
   for (const { p, period } of erased) {
+    if (opravila.zaprto) break;
     // V transakciji izbrisa: račun mora še vedno mirovati od istega dne (prijava med tekom izbris ustavi).
     const check = () => {
       const again = idleAccounts(db, delBefore, { today, id: p.id })[0];
