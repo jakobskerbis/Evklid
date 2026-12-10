@@ -74,7 +74,11 @@ function preberi(publicDir, abs) {
       izvozi.push(del);
     }
   }
-  if ((src.match(/^export\b/gm) || []).length !== izvozniStavki.length) napaka(f, "izvoz v obliki, ki je sestava ne pozna (samo export { … };)");
+  if (vstop) for (const m of src.matchAll(/^export\s+(?:async\s+)?(?:function\s*\*?|class|const|let|var)\s+([\w$]+)/gm)) izvozi.push(m[1]);
+  // Deli izvažajo samo z export { … }; (izvozi odpadejo, imena so v skupnem obsegu). Izvozi app.js ostanejo, kot so, razen
+  // export … from (to je tudi uvoz, ki ga sestava ne bi postavila na pravo mesto).
+  if (vstop ? /^export\s*(?:\*|\{[^}]*\}\s*from\b)/m.test(src) : (src.match(/^export\b/gm) || []).length !== izvozniStavki.length)
+    napaka(f, vstop ? "export … from v app.js" : "izvoz v obliki, ki je sestava ne pozna (samo export { … };)");
   // Uvozi gredo ven; izvozi delov tudi (imena so v skupnem obsegu), izvozi app.js ostanejo.
   const izrezi = [...uvozi, ...(vstop ? [] : izvozniStavki)].sort((a, b) => a.od - b.od);
   let telo = "";
