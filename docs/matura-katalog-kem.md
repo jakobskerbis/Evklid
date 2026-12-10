@@ -23,7 +23,7 @@ dopolnitev (10. 12. 2026)«.
 
 **Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (40 lekcij;
 ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: preverjeno` po treh pregledih Opus;
-40. je nova lekcija `KEM-SS-3/mehanizmi-organskih-reakcij` iz paketa K21, `stanje: osnutek`).
+40. je nova lekcija `KEM-SS-3/mehanizmi-organskih-reakcij` iz paketa K21, `stanje: preverjeno` po treh pregledih Opus).
 KEM-OS-8/9 (osnovna šola) in KEM-TEK-SS (tekmovalni sklop za Preglovo priznanje in olimpijado, ni del poti splošne
 gimnazije) sta navedena le, kadar sta edino pokritje.
 
@@ -732,8 +732,8 @@ Skupaj 8 novih lekcij, 49 postavk; opravljeni K7 (9 postavk) in K21 (6 postavk).
   heterolitska prekinitev, karbokation, karboanion; shema; substrat, reagent, intermediat; vrsta mehanizma iz substrata in
   reagenta; selektivnost radikalskega halogeniranja) ima vsaka razlago in vprašanje v »Preveri se« (7 vprašanj); strukture
   in potek mehanizmov so risbe `:::risba skica`, brez ukrivljenih puščic (katalog jih ne zahteva). Na vrste reakcij,
-  halogenoalkane in nukleofilno adicijo na karbonil se sklicuje, ne ponavlja jih. Lekcija je `stanje: osnutek` (pisec Opus,
-  10. 12. 2026); pregleda 2 in 3 ter generator nalog sta naslednja koraka. Postavka 4.16.9 ostaja »manjka« (paket K23),
+  halogenoalkane in nukleofilno adicijo na karbonil se sklicuje, ne ponavlja jih. Lekcija je `stanje: preverjeno` (pisec,
+  pregled 2 in bralec 3, vsi Opus, 10. 12. 2026). Postavka 4.16.9 ostaja »manjka« (paket K23),
   čeprav lekcija omeni bromiranje in nitriranje benzena kot primera elektrofilne substitucije.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.

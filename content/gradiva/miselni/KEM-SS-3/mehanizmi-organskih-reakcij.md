@@ -12,6 +12,7 @@ stanje: osnutek
 - Kdo napade
   - elektrofil sprejme par: $\mathrm{H^+}$, $\mathrm{NO_2^+}$
   - nukleofil da par: $\mathrm{OH^-}$, $\mathrm{NH_3}$, $\mathrm{H_2O}$
+  - radikal: nesparjen elektron, odtrga vodik
   - napaka: $\mathrm{Cl\cdot}$ in $\mathrm{Cl^-}$ sta različna delca
 - Reakcijska shema
   - reagent nad puščico, pogoji pod njo

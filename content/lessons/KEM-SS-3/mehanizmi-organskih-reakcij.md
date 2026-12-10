@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -98,11 +98,11 @@ Pri 2-bromo-2-metilpropanu. Nastane terciarni karbokation $\mathrm{(CH_3)_3C^+}$
 
 **4. Kdo napade koga.** Delce, ki napadajo organsko molekulo, ločimo po tem, kaj počnejo z elektroni.
 
-- **Elektrofil**: naboj $+$ ali atom brez okteta ($\mathrm{H^+}$, $\mathrm{NO_2^+}$, karbokation). Napade dvojno vez ali benzenov obroč.
-- **Nukleofil**: naboj $-$ ali nevezni par ($\mathrm{OH^-}$, $\mathrm{CN^-}$, $\mathrm{NH_3}$, $\mathrm{H_2O}$). Napade delno pozitivni ogljik.
-- **Radikal**: nesparjen elektron ($\mathrm{Cl\cdot}$, $\mathrm{Br\cdot}$, $\mathrm{{\cdot}CH_3}$). Odtrga vodik z vezi C–H.
+- **Elektrofil** (»ljubi elektrone«) sprejme elektronski par in z njim tvori novo vez. Ima naboj $+$ ali atom brez okteta ($\mathrm{H^+}$, $\mathrm{NO_2^+}$, karbokation).
+- **Nukleofil** (»ljubi jedro«) elektronski par da. Ima naboj $-$ ali nevezni par ($\mathrm{OH^-}$, $\mathrm{CN^-}$, $\mathrm{NH_3}$, $\mathrm{H_2O}$).
+- **Radikal** ima nesparjen elektron ($\mathrm{Cl\cdot}$, $\mathrm{Br\cdot}$, $\mathrm{{\cdot}CH_3}$). Odtrga vodik z vezi C–H.
 
-Elektrofil (»ljubi elektrone«) sprejme elektronski par in z njim tvori novo vez. Nukleofil (»ljubi jedro«) elektronski par da. Naboj ni nujen: nevtralna $\mathrm{NH_3}$ in $\mathrm{H_2O}$ sta nukleofila zaradi neveznega para. Tudi $\mathrm{Br_2}$ postane elektrofil, ko se približa dvojni vezi: elektroni dvojne vezi odrinejo elektrone v $\mathrm{Br_2}$, bližnji atom broma postane delno pozitiven.
+Naboj ni nujen: nevtralna $\mathrm{NH_3}$ in $\mathrm{H_2O}$ sta nukleofila zaradi neveznega para. Tudi $\mathrm{Br_2}$ postane elektrofil ob dvojni vezi: njeni elektroni odrinejo elektrone v $\mathrm{Br_2}$ in bližnji atom broma postane delno pozitiven ($\delta^+$).
 
 :::premisli
 K propanonu dodaš $\mathrm{HCN}$, ki da iona $\mathrm{H^+}$ in $\mathrm{CN^-}$. Kateri ion napade ogljik skupine C=O in kateri se veže na kisik?
@@ -120,7 +120,7 @@ $$\mathrm{CH_4 \xrightarrow[\text{svetloba}]{Cl_2} CH_3Cl}$$
 - **Produkt** je glavni organski produkt, desno. Stranskih produktov ($\mathrm{HCl}$) ne pišemo, zato shema ni urejena enačba.
 - **Intermediat** je delec, ki nastane v enem koraku mehanizma in se porabi v naslednjem (radikal, karbokation). V shemi ga ni.
 
-Večstopenjska shema ima več puščic. Spojina med puščicama je **vmesni produkt**: produkt prvega koraka in substrat drugega. Za razliko od intermediata jo lahko izoliraš. Pot do PVC:
+Večstopenjska shema ima več puščic. Spojina med puščicama je **vmesni produkt**: produkt prvega koraka in substrat drugega. Za razliko od intermediata jo lahko izoliraš. Pot do kloroetena, iz katerega nastane PVC:
 
 $$\mathrm{C_2H_4 \xrightarrow{Cl_2} C_2H_4Cl_2 \xrightarrow[500\,°C]{} C_2H_3Cl}$$
 
@@ -162,7 +162,7 @@ puščica: 4,2; 2,1 -> 4,2; 1,2 | 2. korak | desno
 napis: 4,2; 0,5 | CH_3–CHBr–CH_3 | sredina
 :::
 
-$\mathrm{H^+}$ se veže na končni ogljik, ker tako nastane obstojnejši sekundarni karbokation in ne primarni. Od tod Markovnikovo pravilo.
+$\mathrm{H^+}$ se veže na končni ogljik, ker tako nastane obstojnejši sekundarni karbokation in ne primarni. Od tod **Markovnikovo pravilo**: vodik se veže na tisti ogljik dvojne vezi, ki že ima več vodikov.
 
 Radikalska substitucija pa je **verižna reakcija**: radikal, ki se porabi, ustvari nov radikal.
 
@@ -182,7 +182,7 @@ En razcep $\mathrm{Cl_2}$ sproži na tisoče korakov.
 
 **7. Kateri vodik bo zamenjan.** Propan $\mathrm{CH_3CH_2CH_3}$ ima šest **primarnih** vodikov (na ogljikih, vezanih na en ogljik) in dva **sekundarna** (na ogljiku, vezanem na dva ogljika). **Terciarni** vodik je na ogljiku, vezanem na tri ogljike (2-metilpropan). Po samem štetju bi bilo 1-kloropropana in 2-kloropropana $6 : 2$, torej $75\,\%$ proti $25\,\%$. Izmerijo pa približno $45\,\%$ proti $55\,\%$: iz sekundarnega vodika nastane obstojnejši radikal, zato se zamenja hitreje.
 
-Na en sekundarni vodik pride $55 : 2 = 27{,}5$ odstotne točke, na en primarni $45 : 6 = 7{,}5$. Sekundarni vodik se torej zamenja približno $3{,}7$-krat hitreje. To razmerje je **relativna reaktivnost** $r$ (primarni vodik ima $r = 1$; v tabeli so izmerjene vrednosti za klor pri $25\,°\mathrm{C}$ in brom pri $125\,°\mathrm{C}$):
+Na en sekundarni vodik pride $55 : 2 = 27{,}5$ odstotne točke, na en primarni $45 : 6 = 7{,}5$. Sekundarni vodik se torej zamenja približno $3{,}7$-krat hitreje (z natančnejšim deležem $55{,}9\,\%$ pride $3{,}8$). To razmerje je **relativna reaktivnost** $r$; primarni vodik ima $r = 1$. Tabela velja za klor pri $25\,°\mathrm{C}$ in brom pri $125\,°\mathrm{C}$:
 
 | Vodik | $r$ pri $\mathrm{Cl_2}$ | $r$ pri $\mathrm{Br_2}$ |
 |---|---|---|
@@ -194,9 +194,9 @@ Delež produkta $i$ med monohalogeniranimi produkti je
 
 $$x_i = \frac{N_i \cdot r_i}{N_1 r_1 + N_2 r_2}$$
 
-kjer je $N_i$ število vodikov, katerih zamenjava da ta produkt.
+kjer je $N_i$ število vodikov, katerih zamenjava da ta produkt. V imenovalcu sešteješ $N \cdot r$ za obe vrsti vodikov (1 in 2).
 
-Brom je veliko bolj **selektiven** (izbirčen). Vez H–Cl ($431\,\mathrm{kJ/mol}$) je močnejša od vezi C–H (okoli $413\,\mathrm{kJ/mol}$), zato se pri odtrganju vodika energija sprosti in klor vzame skoraj vsak vodik, ki ga zadene. Vez H–Br ($366\,\mathrm{kJ/mol}$) je šibkejša, korak z bromom energijo porablja in poteče predvsem pri vodiku, iz katerega nastane najobstojnejši radikal. **Manj reaktiven delec je bolj selektiven:** propan z bromom da okoli $97\,\%$ 2-bromopropana.
+Brom je veliko bolj **selektiven** (izbirčen). Vez H–Cl ($431\,\mathrm{kJ/mol}$) je močnejša od vezi C–H (okoli $413\,\mathrm{kJ/mol}$), zato se pri odtrganju vodika energija sprosti in klor vzame skoraj vsak vodik, ki ga zadene. Vez H–Br ($366\,\mathrm{kJ/mol}$) je šibkejša, zato korak z bromom energijo porablja in poteče predvsem pri vodiku, iz katerega nastane najobstojnejši radikal. **Manj reaktiven delec je bolj selektiven:** propan z bromom da okoli $97\,\%$ 2-bromopropana.
 
 ## Rešeni primeri
 
@@ -374,7 +374,7 @@ napis: 7,3; 1 | Br | sredina
 ~ Pri heterolitski prekinitvi gre par k bolj elektronegativnemu bromu, nikoli k ogljiku.
 > Vsak delec je dobil en elektron vezi: homolitska prekinitev. Ogljik z nesparjenim elektronom je vezan na tri ogljike, zato je radikal terciaren.
 
-? V shemi je nad puščico $\mathrm{HBr}$, pod njo ni pogojev, glavni produkt je 2-bromopropan, intermediat pa sekundarni karbokation. Kaj je substrat?
+? V shemi je nad puščico $\mathrm{HBr}$, pod njo ni pogojev, desno 2-bromopropan. Intermediat mehanizma je sekundarni karbokation. Kaj stoji levo, kot substrat?
 - propan
 ~ Propan nima dvojne vezi, ki bi jo $\mathrm{H^+}$ napadel. Z bromom ob svetlobi bi bil intermediat radikal.
 + propen
