@@ -10,6 +10,12 @@ export function zetoni(s) {
   const re = /\s*(?:(\d+(?:\.\d+)?)|(log_\{?\d+\}?|[a-zA-Z]+)|(\*\*|<=|>=|[-+*/^()=<>≤≥√π,]))/y;
   let i = 0;
   s = String(s).replace(/·/g, "*").replace(/−/g, "-");
+  // »+-«, »-+«, »--« brez presledka sta lahko ±: brez sodbe (»x + -4« s presledkom je enoznačen)
+  if (/\+-|-\+|--/.test(s)) throw Error("dva predznaka");
+  // »2·-2^(n-1)«: -(2^…) ali (-2)^…? brez sodbe
+  if (/[*/]\s*-\s*\d+(?:\.\d+)?\s*\^/.test(s)) throw Error("dvoumen predznak potence");
+  // »25^1/2«, »2^3/2«, »2^n/2«, »x^1/2«: potenca ali deljenje? (»x^3/3« ostane: nihče ne misli x^(3/3))
+  if (/(?<![\w.])\d+(?:\.\d+)?\s*\^\s*-?\s*[\w.]+\s*\/|\^\s*-?\s*1\s*\//.test(s)) throw Error("dvoumna potenca z ulomkom");
   while (i < s.length) {
     if (/^\s*$/.test(s.slice(i))) break;
     re.lastIndex = i;
@@ -24,6 +30,8 @@ export function zetoni(s) {
   return out;
 }
 export function stevilo(v) {
+  // »1.000« je lahko tisoč ali 1,000: brez sodbe
+  if (/^[1-9]\d{0,2}\.\d{3}$/.test(v)) throw Error("dvoumna pika");
   const [c, dec = ""] = v.split(".");
   return Q(BigInt(c + dec), 10n ** BigInt(dec.length));
 }
@@ -58,7 +66,7 @@ export function razcleni(tokens, imena) {
         a = { t: "op", op, a, b: enoclen() };
         poDeljenju = op === "div";
       } else if (zacnePrimarno()) {
-        if (poDeljenju || pogled().t === "num") throw Error("dvoumno množenje");
+        if (poDeljenju || pogled().t === "num" || golEksponent) throw Error("dvoumno množenje");
         a = { t: "op", op: "mul", a, b: potenca() };
       } else return a;
     }
@@ -74,12 +82,30 @@ export function razcleni(tokens, imena) {
     }
     return potenca();
   }
+  // gnezdene potence: zmnožek eksponentov v verigi največ 64 (»(x^2 + 1)^3« da, »((q^12)^12)^12« ne), sicer bi
+  // števila eksplodirala v velikosti; številska potenca v eksponentu (»2^(3^4)«) je brez sodbe, »2^(x^2 - 1)« ne
+  const moc = (n) => {
+    if (!n || typeof n !== "object") return 1;
+    if (n.t === "op" && n.op === "pow") return (n.b.t === "num" ? Number(n.b.q[0] / n.b.q[1]) || 1 : 1) * moc(n.a);
+    return Math.max(1, ...["a", "b"].map((k) => moc(n[k])), ...(n.args || []).map(moc));
+  };
+  const imaSpr = (n) => !!n && typeof n === "object" && (n.t === "var" || ["a", "b"].some((k) => imaSpr(n[k])) || (n.args || []).some(imaSpr));
+  // »2^3x« (2^(3x) ali 8x) in »√2i« (√(2i) ali i√2): za golim številom v eksponentu ali pod korenom ne sme slediti
+  // implicitni faktor; zastavico nastavi šele konec faktorja, da notranji oklepaji ne vplivajo nanjo
+  let golEksponent = false;
   function potenca() {
+    const zac = i;
     const a = primarno();
     if (je("^")) {
       i++;
-      return { t: "op", op: "pow", a, b: je("-") ? (i++, { t: "neg", a: primarno() }) : primarno() };
+      const gol = pogled()?.t === "num" || (je("-") && tokens[i + 1]?.t === "num");
+      const b = je("-") ? (i++, { t: "neg", a: primarno() }) : primarno();
+      const p = { t: "op", op: "pow", a, b };
+      if ((moc(b) > 1 && !imaSpr(b)) || moc(p) > 64) throw Error("gnezdena potenca");
+      golEksponent = gol;
+      return p;
     }
+    golEksponent = tokens[zac]?.t === "op" && tokens[zac].v === "√" && tokens[zac + 1]?.t === "num" && i === zac + 2;
     return a;
   }
   function primarno() {
