@@ -11,8 +11,20 @@ export const OSNOVA = (process.env.STRAZA_URL || `https://${brand.domain}`).repl
 const ROK_MS = 20_000;
 const PAUZA_MS = Number(process.env.STRAZA_PAUZA_MS ?? 30_000);
 
+// SEC-003: podrobno stanje samo z žetonom (GitHub skrivnost EVKLID_STANJE_TOKEN, enaka kot na Renderju). Žeton gre
+// samo na /healthz/* lastne domene ali Renderja, nikoli na drug naslov iz ročnega zagona (STRAZA_URL).
+export function glave(pot, { osnova = OSNOVA, env = process.env } = {}) {
+  const zeton = env.EVKLID_STANJE_TOKEN;
+  let u = null;
+  try {
+    u = new URL(osnova);
+  } catch {}
+  const zaupanja = u?.protocol === "https:" && (u.hostname === brand.domain || /\.onrender\.com$/.test(u.hostname));
+  return { "User-Agent": "evklid-straza", ...(zeton && zaupanja && pot.startsWith("/healthz/") ? { Authorization: `Bearer ${zeton}` } : {}) };
+}
+
 async function dobi(pot) {
-  const r = await fetch(OSNOVA + pot, { signal: AbortSignal.timeout(ROK_MS), headers: { "User-Agent": "evklid-straza" }, redirect: "follow" });
+  const r = await fetch(OSNOVA + pot, { signal: AbortSignal.timeout(ROK_MS), headers: glave(pot), redirect: "follow" });
   if (r.status !== 200) throw new Error(`odgovor ${r.status} namesto 200`);
   return r;
 }
@@ -38,6 +50,8 @@ export function presojaStanja(j, now = Date.now(), dogodek = process.env.GITHUB_
   const opozorila = [];
   const sveze = (iso) => !iso || now - Date.parse(iso) < SVEZE_MS;
   if (!j.razlicica || !j.id) napake.push("manjka različica ali id");
+  // SEC-003: brez žetona strežnik vrne samo javna polja; Straža bi bila slepa za vse spodaj.
+  if (j.podrobno === false) napake.push("stanje brez podrobnosti: skrivnost EVKLID_STANJE_TOKEN v GitHubu manjka ali se ne ujema z Renderjem (docs/spremljanje.md)");
   if (j.kopije?.napaka) napake.push("varnostna kopija baze javlja napako");
   // Strežnik brez EVKLID_DATA_KEY (zažene se samo z EVKLID_ALLOW_PLAINTEXT=1) shranjuje osebne podatke nešifrirane.
   if (j.sifriranje === false) napake.push("šifriranje osebnih podatkov v bazi je izklopljeno (EVKLID_DATA_KEY ni nastavljen)");
