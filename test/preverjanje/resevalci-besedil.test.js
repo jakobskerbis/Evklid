@@ -84,3 +84,8 @@ test("35. pregled: prepisani podatki naloge niso odgovor", { skip }, async () =>
   assert.equal(await sodi("p = 5 %, n = 3, G = 1000 €", "Vložimo 1000 € po 5 % letni obrestni meri z letnim obrestovanjem. Koliko denarja bomo imeli po 3 letih?", "Najprej zapiši podatke."), null);
   assert.equal(await sodi("Cena se zviša za 10 %, nato se zniža za 10 %", "Cena se je najprej zvišala za 10 %, nato pa znižala za 10 %. Za koliko odstotkov se je spremenila?"), null);
 });
+
+test("38. pregled: potrditev le končne številke, »S« ni standardni odklon", { skip }, async () => {
+  assert.equal(await sodi("c = √(9 + 16) cm", "Kateti pravokotnega trikotnika merita 3 cm in 4 cm. Koliko meri hipotenuza?"), null);
+  assert.equal(await sodi("S = 2 + 4 + 6 + 8 = 20", "Izračunaj standardni odklon podatkov: 2, 4, 6, 8."), null);
+});

@@ -78,7 +78,9 @@ export function racun(del) {
   // »16^1/2« (koren ali polovica?), »√9 + 16« (izgubljena črta korena?): brez sodbe (35. pregled); »√16·4«, »∛8·27«,
   // »sin π/6«, »sin 2·30°« (koren ali kotna funkcija na produktu ali kvocientu?; 37. pregled)
   if (/\^\s*\d+\s*\/\s*\d/.test(s) || /[√∛]\s*\d+(?:[.,]\d+)?\s*[+\-−·*×\/]/.test(s) ||
-    /(?:sin|cos|tan|tg|ctg|cot)\s*(?!\()[\dπ.,°\s]*[\/·*×]/.test(s)) return null;
+    /(?:sin|cos|tan|tg|ctg|cot)\s*(?!\()[\dπ.,°\s]*[\/·*×]/.test(s) ||
+    // negativen kot brez stopinj (»sin(-30)«, »cos -60«) in »÷« z ulomkom (»6 ÷ 2/3«): brez sodbe (38. pregled)
+    /(?:sin|cos|tan|tg|ctg|cot)\s*\(?\s*[-−]\s*\d+(?:[.,]\d+)?(?!\s*°)(?!\d)/.test(s) || /÷\s*\d+(?:[.,]\d+)?\s*\//.test(s)) return null;
   // presledek med števili (razen tisočic »50 000«): »1 1/2«, »7 8« sta nejasna
   if (/\d\s+\d/.test(s.replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1"))) return null;
   if (/^[*/^·×÷:)]|[+\-−–*/^·×÷:(]$/.test(s.replace(/\s+/g, ""))) return null;
@@ -163,8 +165,14 @@ function napakaVerige(deli, priblizno = false) {
     // površna tekoča veriga (»9 + 16 = √25 = 5«, »1/2 + 1/3 = 5/6 · 6 = 5«): desna stran računa z vrednostjo leve (36. pregled)
     if (!a.gol && (b.s.match(/\d+(?:[.,]\d+)?/g) || []).some((u) => a.vrednosti.some((v) => Math.abs(v - value(u)) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
     if (!a.gol && a.vrednosti.some((v) => { const f = /^\s*(\d+)\s*\/\s*(\d+)/.exec(b.s); return f && Math.abs(v - Number(f[1]) / Number(f[2])) <= 1e-9; })) continue;
-    // »12/48 · 100 = 25 %«: šolski zapis odstotka (× 100 brez znaka %; 35. pregled)
-    if (/%/.test(b.s) && !/%/.test(a.s) && a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - 100 * w) <= 1e-9 * Math.max(1, Math.abs(v))))) continue;
+    // »12/48 · 100 = 25 %«, »1/3 · 100 = 33,3 %«: šolski zapis odstotka (× 100 brez znaka %, zaokroženo; 35., 38. pregled)
+    if (/%/.test(b.s) && !/%/.test(a.s)) {
+      const kb = /[.,](\d+)\s*%/.exec(b.s)?.[1]?.length ?? 0;
+      const tolO = b.gol ? 0.5 * 10 ** -kb * 1.0001 : 1e-9;
+      if (a.vrednosti.some((v) => b.vrednosti.some((w) => Math.abs(v - 100 * w) <= Math.max(tolO, 1e-9 * Math.max(1, Math.abs(v)))))) continue;
+    }
+    // sklepni račun (»1 % = 80 : 100 = 0,8 €«, »15 % = 15 · 0,8 = 12 €«): odstotek na levi je oznaka deleža (38. pregled)
+    if (/%/.test(a.s) && a.gol && !/%/.test(b.s)) continue;
     if (razlicna(a, b, 1, 1, priblizno)) return { a, b };
   }
   // pretvorba čez celo verigo (»72 km/h = 72 · 3,6 = 259,2 m/s«): vsak par z enotama iste dimenzije

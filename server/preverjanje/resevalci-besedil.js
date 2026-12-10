@@ -176,7 +176,7 @@ function statistika(n) {
   if (v(/standardn\p{L}* odklon/iu)) {
     const vz = /vzorčn/i.test(n), po = /populacijsk/i.test(n);
     const pop = Math.sqrt(ss / nn), smp = nn > 1 ? Math.sqrt(ss / (nn - 1)) : NaN;
-    return { v: vz ? smp : pop, alt: vz || po ? [] : [smp], izraz: `sqrt(${ss}/${vz ? nn - 1 : nn})`, enota: null, ime: /^(?:standardni\s+odklon|odklon|σ|s)$/iu, opis: "standardni odklon" };
+    return { v: vz ? smp : pop, alt: vz || po ? [] : [smp], izraz: `sqrt(${ss}/${vz ? nn - 1 : nn})`, enota: null, ime: /^(?:standardni\s+odklon|odklon|σ)$/iu, opis: "standardni odklon" };
   }
   if (v(/varianc/i)) {
     const vz = /vzorčn/i.test(n), po = /populacijsk/i.test(n);
@@ -359,7 +359,8 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   // polovica natanko (»1157,625« → »1157,62«) ni zanesljiva zaokrožitev: brez potrditve (34. pregled)
   const tolP = k >= 1 ? 0.5 * 10 ** -k * (1 - 1e-6) : tolK;
   const celo = Math.abs(v - Math.round(v)) < 1e-9;
-  const enako = k >= 1 ? d <= tolP : k === 0 ? (celo ? d < 1e-9 : false) : d <= 1e-9 * Math.max(1, Math.abs(v));
+  // potrditev le končne številke (»c = √(9 + 16) cm«, »(2 + 4 + 6 + 8)/4«, »80 · 0,85 €« niso; 38. pregled)
+  const enako = (r.sprememba || k >= 0) && (k >= 1 ? d <= tolP : k === 0 ? (celo ? d < 1e-9 : false) : d <= 1e-9 * Math.max(1, Math.abs(v)));
   const alt = (r.alt || []).some((a) => Math.abs(s - a) <= Math.max(tolK, 1e-9) || (k === 0 && Math.abs(s - a) <= 0.5));
   // celo število pri necelem rezultatu: zaokrožitev (»7,5« → »8«) ni napaka, drugo je
   const zaokrozeno = k === 0 && !celo && (Math.abs(d) < 0.5 || s === Math.round(v));

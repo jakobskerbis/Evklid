@@ -346,7 +346,15 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
       const izidi = deli.map((d) => primerjajStevilo(d, res.st, res.priblizno));
       // napaka: končni del verige je napačen (vmesni napačni deli: račun ali zapis ostane orodju za račune)
       if (izidi.at(-1) === false && u.zavrni) return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} = ${fmt(res.st)}`);
-      if (u.potrdi && izidi.every((x) => x === true) && !(res.priblizno && Math.abs(res.st - Math.round(res.st * 1000) / 1000) > 1e-6)) {
+      // potrditev le končne oblike (»f(2) = 8 - 4 + 1«, »|a| = √25«, »a5 = 2 · 3^4« niso; 38. pregled)
+      const zadnji = deli.at(-1).replace(/\s+/g, "");
+      const koren = /^-?\d*√(\d+)$/.exec(zadnji);
+      const kvFaktor = (n) => { for (let q = 2; q * q <= n; q++) if (n % (q * q) === 0) return true; return false; };
+      const gcd = (p, q) => (q ? gcd(q, p % q) : Math.abs(p));
+      const ulomek = /^-?(\d+)\/(\d+)$/.exec(zadnji);
+      const koncna = /^-?\d+(?:[.,]\d+)?$|^-?\d*π(?:\/\d+)?$/.test(zadnji) || (ulomek && +ulomek[2] > 1 && gcd(+ulomek[1], +ulomek[2]) === 1) ||
+        (koren && +koren[1] > 1 && !kvFaktor(+koren[1]));
+      if (u.potrdi && koncna && izidi.every((x) => x === true) && !(res.priblizno && Math.abs(res.st - Math.round(res.st * 1000) / 1000) > 1e-6)) {
         preverjenih++;
         potrjeno.push(`${m[1].trim()} = ${deli.at(-1)}`);
       } else vseCisto = false;

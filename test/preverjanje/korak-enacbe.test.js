@@ -77,3 +77,9 @@ test("37. pregled: drugi primer |L| z obrnjenim predznakom, dve različni enačb
   for (const t of ["x − 1 = 3, 1 − x = 3", "2x − 3 = 5\n3 − 2x = 5", "x − 1 < 2\n1 − x < 2", "f(x) = x^2 − 4 = 0\nf'(x) = 2x = 0", "x^2 − 5x + 6 = 0 in 2x − 5 = 0", "x^2 − 4 > 0, x + 1 > 0", "2x + 3 = 7 − 3, 2x = 4"])
     assert.equal(await korakEnacbe(t, { naloga: "Kako naprej?", rok: rok() }), null, t);
 });
+
+test("38. pregled: dva pogoja, enačbi funkcije in odvoda; napačen obrat znaka ostane napaka", { skip }, async () => {
+  for (const t of ["x - 1 > 0, x ≤ 4", "x - 3 > 0 in x < 5", "x^2 > 4, x > 1", "x - 1 > 0\nx ≤ 4", "2x - 6 = 0\nx^2 - 6x + 5 = 0", "x^2 - 4x + 3 = 0\n2x - 4 = 1"])
+    assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
+  assert.equal((await korakEnacbe("-2x > 4, x > -2", { rok: rok() }))?.wrong, true);
+});

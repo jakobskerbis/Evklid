@@ -85,3 +85,8 @@ test("37. pregled: zaokrožen vmesni člen, »sin π/6«, koren nad produktom: b
     assert.equal(racuniKoraka(t), null, t);
   assert.equal(racuniKoraka("c^2 = 49 + 25 - 2*7*5*cos120 = 74 - 35 = 39")?.wrong, true);
 });
+
+test("38. pregled: sklepni račun z %, zaokrožen odstotek, negativen kot brez stopinj, »÷« z ulomkom: brez sodbe", () => {
+  for (const t of ["1 % = 80 : 100 = 0,8 €", "15 % = 15 · 0,8 = 12 €", "1/3 · 100 = 33,3 %", "13/17 · 100 ≈ 76 %", "sin(-30) = -0,5", "cos -60 = 0,5", "6 ÷ 2/3 = 6 · 3/2 = 9"])
+    assert.equal(racuniKoraka(t), null, t);
+});

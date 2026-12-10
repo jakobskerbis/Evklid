@@ -88,12 +88,16 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
   if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−]?\d+(?:[.,]\d+)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma)\s+)[-−]?\d|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga)) return null;
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
   const rel = [];
-  for (const odsek of t.split(/\n|;|,\s+|\s+(?:in|ter|torej|zato|nato|potem|oziroma|sledi)\s+|\.\s+(?=\p{L})|→|⇒|=>/u)) {
+  // ločilo pred zapisom (»,«, »in«, »\n«, »torej« …) ostane v loc
+  const kosi = t.split(/(\n|;|,\s+|\s+(?:in|ter|torej|zato|nato|potem|oziroma|sledi)\s+|\.\s+(?=\p{L})|→|⇒|=>)/u);
+  for (let i = 0; i < kosi.length; i += 2) {
+    const odsek = kosi[i];
     if (DVOM.test(odsek) || /\s(?:ali|or)\s/i.test(odsek)) {
       rel.push(null);
       continue;
     }
-    rel.push(relacija(odsek));
+    const r = relacija(odsek);
+    rel.push(r && { ...r, loc: i ? kosi[i - 1].trim() : "" });
   }
   // zaporedne preproste enačbe v isti neznanki so seznam rešitev (»x = 2, x = 3« → »x = 2 ali x = 3«); zaporedne
   // preproste neenačbe so presek ali unija (»x > -2 in x < 2«)? brez sodbe
@@ -128,9 +132,23 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     if ((a.ime || b.ime) && a.ime !== b.ime) continue;
     // pogoji (definicijsko območje »x² − 4 > 0, x + 1 > 0«): dve neenačbi proti ničli nista prehod
     if (!a.enacba && !b.enacba && qa === "0" && qb === "0") continue;
+    // dva pogoja, ločena z vejico ali »in« (»x − 1 > 0, x ≤ 4«, »x^2 > 4, x > 1«): seznam, ne prehod (38. pregled)
+    if (!a.enacba && !b.enacba && /^(?:,|in|ter|;)$/.test(b.loc || "") && (!b.prosta || !linearna(pa))) continue;
+    // pogoj v novi vrstici (»x − 1 > 0\nx ≤ 4«): linearna prva s pozitivnim koeficientom in rešena oblika v drugi smeri ni
+    // prehod (napačen obrat znaka pri negativnem koeficientu ostane napaka; 38. pregled)
+    if (!a.enacba && !b.enacba && b.prosta && linearna(pa)) {
+      const ux = (u, t) => value(u.replace(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g"), `(${t})`));
+      const k = ux(pa, 1) - ux(pa, 0) - (ux(qa, 1) - ux(qa, 0));
+      const gor = (z) => /[<>]=?/.exec(z)?.[0]?.startsWith(">");
+      const bGor = new RegExp(`^\\s*${a.x}\\s*[<>]`).test(b.z) ? gor(b.z) : !gor(b.z);
+      if (Number.isFinite(k) && k > 0 && gor(a.z) !== bGor) continue;
+    }
     // dve enačbi »… = 0«, druga nižje stopnje in ne rešena oblika (»x² − 5x + 6 = 0 in 2x − 5 = 0«): drugi izraz, ne prehod
     const stopnja = (u) => Math.max(new RegExp(`(?<![a-z])${a.x}(?![a-z])`).test(u) ? 1 : 0, ...[...u.matchAll(/\^\(?(\d+)/g)].map((m) => Number(m[1])));
     if (a.enacba && b.enacba && qa === "0" && qb === "0" && !b.prosta && stopnja(pb) < stopnja(pa)) continue;
+    // enačba funkcije in odvoda v poljubnem vrstnem redu (»2x − 6 = 0, x^2 − 6x + 5 = 0«, »… = 0, 2x − 4 = 1«): različna
+    // stopnja brez korena ali ulomka v prvi ni prehod (38. pregled)
+    if (a.enacba && b.enacba && !b.prosta && stopnja(pb) !== stopnja(pa) && !/sqrt|√|\/|\|/.test(a.z)) continue;
     // drugi primer |L| z obrnjenim predznakom (»x − 1 = 3, 1 − x = 3«): leva stran je nasprotna (preverjeno numerično)
     const nasprotni = [0.37, 1.91, -2.3, 4.7].every((t) => {
       const u = value(pa.replace(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g"), `(${t})`)), w = value(pb.replace(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g"), `(${t})`));

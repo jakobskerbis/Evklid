@@ -80,3 +80,10 @@ test("37. pregled: kandidati pred preizkusom pri logaritmu ali korenu niso napak
   assert.equal(await sodi("x = 2 ali x = -4", "Reši enačbo log_2(x) + log_2(x + 2) = 3.", "Reši jo."), null);
   assert.equal(await sodi("x = 3 ali x = -2", "Reši enačbo √(x + 6) = x.", "Kaj dobiš?"), null);
 });
+
+test("38. pregled: nedokončan račun ni končna rešitev, inštruktor vodi k podenačbi, decimalni približek", { skip }, async () => {
+  assert.equal(await sodi("x = 5 - 2", "Reši 2x + 4 = 10"), null);
+  assert.equal(await sodi("x = 9/2 - 3/2", "Reši 2x + 3 = 9"), null);
+  assert.equal(await sodi("x = 2 ali x = 3", "Reši x^3 - 6x^2 + 11x - 6 = 0", "Reši jo."), null);
+  assert.equal(await sodi("x = 0,33", "Reši 3x = 1"), null);
+});

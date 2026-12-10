@@ -161,6 +161,10 @@ function koncnaOblika(kon, x) {
   if (vrednosti.some((v) => /\(\s*-?\d+(?:[.,]\d+)?\s*[-+*/·]\s*\d/.test(v))) return false;
   if (vrednosti.some((v) => neizracunano(v) || /[.,]\d*0$|^\+/.test(v.trim()) || /\(.*\)\s*\/|\/\s*1(?!\d)|\d\s*\/\s*\d+\s*$/.test(v) && neizracunano(v))) return false;
   if (vrednosti.some((v) => /√\s*\d+/.test(v) && [...v.matchAll(/√\s*\(?\s*(\d+)/g)].some((m) => Number.isInteger(Math.sqrt(+m[1]))))) return false;
+  // nedokončan račun (»x = 5 - 2«, »9/2 - 3/2«) ali koren z kvadratnim faktorjem (»√8«): ni končna oblika (38. pregled)
+  if (vrednosti.some((v) => /\d\s*[-+·*×]\s*\d+(?:[.,]\d+)?(?!\s*[√π]|\s*[a-zA-Z]|[.,\d])/.test(v.trim().replace(/^[-+−]\s*/, "")))) return false;
+  const kvFaktor = (n) => { for (let q = 2; q * q <= n; q++) if (n % (q * q) === 0) return true; return false; };
+  if (vrednosti.some((v) => [...v.matchAll(/√\s*\(?\s*(\d+)/g)].some((m) => kvFaktor(+m[1])))) return false;
   const zz = kon.map((u) => u.z.replace(/\s+/g, ""));
   if (new Set(zz).size !== zz.length) return false;
   const oz = kon.filter((u) => u.vrsta === "=" && !u.pm).map((u) => u.oznaka || "");
@@ -273,6 +277,10 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   if (r.vrsta === "izguba" && prej.some((p) => /[=<>≤≥]/.test(p))) return null;
   // inštruktor z izrazom ali »zdaj« (»Koliko je zdaj $x$?«) lahko sprašuje po enem faktorju (35. pregled)
   if (r.vrsta === "izguba" && /\$|zdaj|sedaj|faktor|oklepaj|primer/iu.test(tutor)) return null;
+  // »nepopolno« le brez inštruktorja ali ob vprašanju po vseh rešitvah (»Reši jo.« lahko meri na podenačbo; 38. pregled)
+  if (r.vrsta === "izguba" && String(tutor).trim() && !/^(?:(?:dobro|super|odlično|prav|lepo)[.,!]?\s*)?(?:kaj\s+dobiš|kaj\s+narediš(?:\s+najprej)?|katere\s+so\s+(?:vse\s+)?rešitve|kakšn\p{L}*\s+(?:je|so)\s+(?:končn\p{L}*\s+)?(?:rezultat|rešitv\p{L}*|odgovor))\s*\??$/iu.test(String(tutor).trim())) return null;
+  // decimalni približek z »=« (»x = 0,33« za 3x = 1): brez sodbe »napačno« (38. pregled)
+  if (kon.some((u) => /\d[.,]\d/.test(u.v))) return null;
   if (r.vrsta === "izguba") {
     const finding = `the student's final answer »${zapis}« is incomplete for the task »${nal.s}«: ${r.why}`;
     return { verdict: { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "resitev",

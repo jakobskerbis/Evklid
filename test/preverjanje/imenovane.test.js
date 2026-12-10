@@ -100,3 +100,12 @@ test("36. pregled: velika cela števila, zaokrožitev brez cifer, tretja točka,
     assert.ok(v === null || (t === "a4 = 162" && v.status === "pravilno") || (t.startsWith("s30") && v.wrong), `${t} | ${naloga}`);
   }
 });
+
+test("38. pregled: potrditev le končne oblike", { skip }, async () => {
+  for (const [t, naloga] of [
+    ["f(2) = 8 - 4 + 1", "Dana je funkcija f(x) = x^3 - 2x + 1. Izračunaj f(2)."],
+    ["f(3) = 4/2", "Dana je funkcija f(x) = (x + 1)/(x - 1). Izračunaj f(3)."],
+    ["|a| = √169", "Dan je vektor a = (5, 12). Izračunaj dolžino vektorja a."],
+  ]) assert.equal(await sodi(t, naloga), null, t);
+  assert.equal((await sodi("f(2) = 5", "Dana je funkcija f(x) = x^3 - 2x + 1. Izračunaj f(2)."))?.status, "pravilno");
+});
