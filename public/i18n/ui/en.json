@@ -2488,8 +2488,8 @@
   "guest.deleteConfirm": "Delete the profile, progress and conversations? This can't be undone.",
   "guest.logoutConfirm": "Without an account, you can't get back to this progress after logging out. Create an account in the Account tab instead. Log out anyway?",
   "logout.zvezekUnsaved": {
-    "one": "{n} notebook page is not saved on the server yet. Logging out deletes it from this device. Log out anyway?",
-    "other": "{n} notebook pages are not saved on the server yet. Logging out deletes them from this device. Log out anyway?"
+    "one": "{n} notebook page is not saved to Evklid yet. Logging out deletes it from this device. Log out anyway?",
+    "other": "{n} notebook pages are not saved to Evklid yet. Logging out deletes them from this device. Log out anyway?"
   },
   "guest.off": "Using Evklid without an account is no longer possible. Create an account to keep your progress.",
   "games.e.diner": "Diner",

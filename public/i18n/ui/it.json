@@ -2488,8 +2488,8 @@
   "guest.deleteConfirm": "Eliminare profilo, progressi e conversazioni? L’operazione non può essere annullata.",
   "guest.logoutConfirm": "Senza account, dopo l’uscita non potrai più accedere a questi progressi. Meglio creare un account nella scheda Account. Vuoi uscire comunque?",
   "logout.zvezekUnsaved": {
-    "one": "{n} pagina del quaderno non è ancora salvata sul server. Uscendo verrà eliminata da questo dispositivo. Vuoi uscire comunque?",
-    "other": "{n} pagine del quaderno non sono ancora salvate sul server. Uscendo verranno eliminate da questo dispositivo. Vuoi uscire comunque?"
+    "one": "{n} pagina del quaderno non è ancora salvata su Evklid. Uscendo verrà eliminata da questo dispositivo. Vuoi uscire comunque?",
+    "other": "{n} pagine del quaderno non sono ancora salvate su Evklid. Uscendo verranno eliminate da questo dispositivo. Vuoi uscire comunque?"
   },
   "guest.off": "Non è più possibile usare Evklid senza account. Crea un account per conservare i tuoi progressi.",
   "games.e.diner": "Tavola calda",

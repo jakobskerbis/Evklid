@@ -2488,8 +2488,8 @@
   "guest.deleteConfirm": "Profil, Fortschritt und Gespräche löschen? Das kann nicht rückgängig gemacht werden.",
   "guest.logoutConfirm": "Ohne Konto kommst du nach dem Abmelden nicht mehr an diesen Fortschritt heran. Erstelle lieber unter „Konto“ ein Konto. Trotzdem abmelden?",
   "logout.zvezekUnsaved": {
-    "one": "{n} Heftseite ist noch nicht auf dem Server gespeichert. Beim Abmelden wird sie von diesem Gerät gelöscht. Trotzdem abmelden?",
-    "other": "{n} Heftseiten sind noch nicht auf dem Server gespeichert. Beim Abmelden werden sie von diesem Gerät gelöscht. Trotzdem abmelden?"
+    "one": "{n} Heftseite ist noch nicht in Evklid gespeichert. Beim Abmelden wird sie von diesem Gerät gelöscht. Trotzdem abmelden?",
+    "other": "{n} Heftseiten sind noch nicht in Evklid gespeichert. Beim Abmelden werden sie von diesem Gerät gelöscht. Trotzdem abmelden?"
   },
   "guest.off": "Die Nutzung ohne Konto ist nicht mehr möglich. Erstelle ein Konto, um deinen Fortschritt zu behalten.",
   "games.e.diner": "Imbiss",

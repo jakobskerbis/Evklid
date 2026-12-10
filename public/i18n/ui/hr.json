@@ -2500,9 +2500,9 @@
   "guest.deleteConfirm": "Izbrisati profil, napredak i razgovore? To se ne može poništiti.",
   "guest.logoutConfirm": "Bez računa nakon odjave više ne možeš doći do ovog napretka. Radije izradi račun u kartici Račun. Svejedno se odjaviti?",
   "logout.zvezekUnsaved": {
-    "one": "{n} stranica bilježnice još nije spremljena na poslužitelju. Odjava je briše s ovog uređaja. Svejedno se odjaviti?",
-    "few": "{n} stranice bilježnice još nisu spremljene na poslužitelju. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?",
-    "other": "{n} stranica bilježnice još nije spremljeno na poslužitelju. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?"
+    "one": "{n} stranica bilježnice još nije spremljena u Evklidu. Odjava je briše s ovog uređaja. Svejedno se odjaviti?",
+    "few": "{n} stranice bilježnice još nisu spremljene u Evklidu. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?",
+    "other": "{n} stranica bilježnice još nije spremljeno u Evklidu. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?"
   },
   "guest.off": "Korištenje bez računa više nije moguće. Izradi račun da zadržiš svoj napredak.",
   "games.e.diner": "Zalogajnica",
