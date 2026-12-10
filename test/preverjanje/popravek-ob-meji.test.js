@@ -29,7 +29,7 @@ class NearCap extends Usage {
   }
 }
 // chatFail: zaporedna številka klica odgovora (1 = prvi), ki se konča z napako (ponovni odgovor ni uspel).
-async function run({ answers, fixText = "Popravek: $7 \\cdot 8 = 56$.", n = 1, msgs, review = "OK", chatFail = 0 }) {
+async function run({ answers, fixText = "Popravek: $7 \\cdot 8 = 56$.", n = 1, msgs, review = "OK", chatFail = 0, refuse = 0 }) {
   const store = openDb(":memory:");
   const calls = [];
   const fixPrompts = [];
@@ -45,7 +45,7 @@ async function run({ answers, fixText = "Popravek: $7 \\cdot 8 = 56$.", n = 1, m
     }
     const text = isFix ? fixText : (answers.shift() ?? "Odgovor.") + META;
     if (!isFix) onText(text);
-    return { content: [{ type: "text", text }], text, stopReason: "end_turn", model: modeParams(mode).model, usage: { input_tokens: 100, output_tokens: 20 } };
+    return { content: [{ type: "text", text }], text, stopReason: !isFix && chats === refuse ? "refusal" : "end_turn", model: modeParams(mode).model, usage: { input_tokens: 100, output_tokens: 20 } };
   };
   const reviewCreateFn = async (p) => {
     calls.push("review");
@@ -172,18 +172,28 @@ test("AUDIT-060: »Da, pravilno!« ob učenčevem napačnem x = 5 → ponovni od
 test("AUDIT-185: ponovni odgovor spet potrdi napačen korak → opomba kode", async () => {
   for (const [naloga, korak, note] of [
     ["Reši 2x + 3 = 11", "x = 5", R`*(Opomba: $x = 5$ ni rešitev enačbe $2x + 3 = 11$ (rešitev: $x = 4$). Preveri še sam.)*`],
-    ["Reši x^6 = -64", "x = 2", null],
+    ["Reši x^6 = -64", "x = 2", null], // primer iz žive preizkušnje (I-05): splošna opomba kode
   ]) {
     const r = await run({ answers: ["Kaj narediš najprej?", "Da, pravilno!", "Da, pravilno."], n: null, msgs: [naloga, korak] });
-    const chats = r.calls.filter((c) => c === "chat").length;
-    if (note === null && chats === 2) continue; // koda tega koraka ne sodi: brez ponovnega odgovora in brez opombe (kot main)
-    assert.equal(chats, 3, `${korak}: en ponovni odgovor, ne več`);
+    assert.equal(r.calls.filter((c) => c === "chat").length, 3, `${korak}: en ponovni odgovor, ne več`);
     assert.match(r.display, /^Da, pravilno\./, "učenec vidi ponovni odgovor");
     assert.match(r.display, /Preveri (ga )?še sam\./, `${korak}: opomba kode`);
     if (note) has(r, note);
     assert.match(r.skips, /prezrta-sodba/);
     assert.doesNotMatch(r.skips, /meja-sodba/, "ni meja porabe");
   }
+  // pravilen korak, ki ga ponovni odgovor spet zavrne: opomba, da je pravilen
+  const prav = await run({ answers: ["Kaj narediš najprej?", "Ne, to ni prav.", "Ne, to ni prav."], n: null, msgs: ["Reši 2x + 3 = 11", "x = 4?"] });
+  assert.equal(prav.calls.filter((c) => c === "chat").length, 3);
+  assert.match(prav.display, /\$x = 4\$ je pravilna rešitev/);
+  // ponovni odgovor, ki ga model konča kot zavrnitev (stopReason »refusal«): učenec vidi sporočilo ob zavrnitvi, brez opombe kode
+  const zavrnitev = await run({ answers: ["Kaj narediš najprej?", "Da, pravilno!", "Da, pravilno!"], n: null, msgs: ["Reši 2x + 3 = 11", "x = 5"], refuse: 3 });
+  assert.equal(zavrnitev.calls.filter((c) => c === "chat").length, 3);
+  assert.doesNotMatch(zavrnitev.display, /Preveri še sam/);
+  // ponovni odgovor ni uspel: prvi odgovor z opombo, vzrok »ponovni-ni-uspel« (ne meja porabe)
+  const padel = await run({ answers: ["Kaj narediš najprej?", "Da, pravilno!"], n: null, chatFail: 3, msgs: ["Reši 2x + 3 = 11", "x = 5"] });
+  assert.match(padel.skips, /ponovni-ni-uspel/);
+  assert.doesNotMatch(padel.skips, /meja-sodba/);
 });
 
 test("AUDIT-060: odgovor, ki sledi sodbi kode, in pravilen korak ostaneta brez opombe", async () => {
