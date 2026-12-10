@@ -1089,6 +1089,107 @@ test("Zvezek: Barva papirja (funkcija 26): temen papir s svetlim črnilom, samod
   });
 });
 
+test("Zvezek: Hitri zapisek (funkcija 27): en dotik z Učne poti ali iz klepeta do prazne strani v zvezku Hitri zapiski", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a);
+    const zvezki = () => p.evaluate(async (sid) => (await (await fetch(`/api/students/${sid}/zvezek`)).json()).zvezki, a.sid);
+    const odprt = async () => {
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      return p.evaluate(() => ({ naslov: document.querySelector(".zv-naslov")?.textContent.trim() }));
+    };
+    const naPot = async () => {
+      await p.evaluate(() => (document.querySelector('#tabbar [data-view="path"]:not([hidden])') || document.querySelector('[data-view="path"]'))?.click());
+      await p.waitForSelector("#view-path:not([hidden])", { timeout: 20000 });
+    };
+    try {
+      // računalnik z miško (brez pisanja): nič se ne ustvari, odpre se knjižnica z razlago
+      const pc = await odpri(base, a, { isMobile: false, hasTouch: false, viewport: { width: 1280, height: 800 } });
+      try {
+        await pc.p.locator("#path-hitri").waitFor({ state: "visible", timeout: 20000 });
+        await pc.p.locator("#path-hitri").click();
+        await pc.p.locator(".zv-knjiznica").waitFor({ timeout: 20000 });
+        await pc.p.locator(".toast", { hasText: "samo gledaš" }).first().waitFor({ timeout: 5000 });
+        assert.equal((await zvezki()).length, 0, "brez pisala se zvezek ne ustvari");
+      } finally {
+        await pc.ctx.close();
+      }
+      // z Učne poti: zvezek se ustvari, odpre se prazna stran
+      await naPot();
+      await p.locator("#path-hitri").waitFor({ state: "visible", timeout: 20000 });
+      // na ozkem telefonu sta oba gumba v vrstici ob »Učna pot«
+      for (const w of [320, 390]) {
+        await p.setViewportSize({ width: w, height: 844 });
+        const r = await p.evaluate(() => [...document.querySelectorAll("#view-path .path-label-row > *")].map((e) => e.getBoundingClientRect()).map((b) => [b.left, b.right, b.top]));
+        assert.ok(r[0][1] <= r[1][0] && r[1][1] <= r[2][0] + 1 && r[2][1] <= w && r.every((b) => Math.abs(b[2] - r[1][2]) < 12), `${w}: ${JSON.stringify(r)}`);
+        if (w === 390) await posnetek(p, "56-hitri-zapisek-pot");
+      }
+      await p.setViewportSize({ width: 820, height: 1180 });
+      await p.locator("#path-hitri").click();
+      assert.equal((await odprt()).naslov, "Hitri zapiski");
+      let z = (await zvezki()).filter((x) => x.naslov === "Hitri zapiski");
+      assert.equal(z.length, 1);
+      assert.equal(z[0].strani, 1);
+      assert.equal(await p.locator(".zv-nazaj").getAttribute("aria-label"), "Nazaj");
+      await poteza(p, crta([100, 160], [400, 170]));
+      await streznik(p, a.sid, z[0].id);
+      // nazaj: tja, od koder je učenec prišel
+      await p.locator("[data-zv-nazaj]").click();
+      await p.waitForSelector("#view-path:not([hidden])", { timeout: 20000 });
+      // iz glave klepeta: nova prazna stran na koncu istega zvezka
+      await p.evaluate(() => (document.querySelector('#tabbar [data-view="chat"]:not([hidden])') || document.querySelector('[data-view="chat"]'))?.click());
+      await p.waitForSelector("#view-chat:not([hidden])", { timeout: 20000 });
+      await p.locator("#chat-hitri").waitFor({ state: "visible", timeout: 20000 });
+      await p.locator("#chat-hitri").click();
+      await odprt();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[data-i="1"]')?.getAttribute("aria-current") === "page", null, { timeout: 10000 });
+      z = (await zvezki()).filter((x) => x.naslov === "Hitri zapiski");
+      assert.equal(z.length, 1, "isti zvezek");
+      assert.equal(z[0].strani, 2, "nova stran, ker je bila zadnja popisana");
+      await posnetek(p, "57-hitri-zapisek-stran");
+      await p.locator("[data-zv-nazaj]").click();
+      await p.waitForSelector("#view-chat:not([hidden])", { timeout: 20000 });
+      // druga naprava (brez zapomnjenega zvezka) najde istega po imenu
+      await p.evaluate(() => localStorage.removeItem("evklid.zvezek.hitri"));
+      // spet z Učne poti: prazna zadnja stran se uporabi, nove ni
+      await naPot();
+      await p.locator("#path-hitri").click();
+      await odprt();
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[data-i="1"]')?.getAttribute("aria-current") === "page", null, { timeout: 10000 });
+      await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
+      z = (await zvezki()).filter((x) => x.naslov === "Hitri zapiski");
+      assert.equal(z.length, 1, "po imenu isti zvezek");
+      assert.equal(z[0].strani, 2, "prazna zadnja stran ostane ena");
+      await p.waitForFunction(() => document.querySelector('.zv-slicica[data-i="1"]')?.getAttribute("aria-current") === "page", null, { timeout: 10000 });
+      assert.deepEqual(napake, []);
+      // glava klepeta: na telefonu brez ikone (sicer bi Kalkulator padel v drugo vrsto), od 480 px z njo v eni vrsti
+      await p.locator("[data-zv-nazaj]").click();
+      await p.evaluate(() => (document.querySelector('#tabbar [data-view="chat"]:not([hidden])') || document.querySelector('[data-view="chat"]'))?.click());
+      await p.waitForSelector("#view-chat:not([hidden])", { timeout: 20000 });
+      await p.setViewportSize({ width: 390, height: 844 });
+      await p.locator("#chat-hitri").waitFor({ state: "hidden" });
+      await p.setViewportSize({ width: 480, height: 900 });
+      await p.locator("#chat-hitri").waitFor({ state: "visible" });
+      const glava = await p.evaluate(() => [...document.querySelectorAll(".chat-head > button")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().top));
+      assert.ok(glava.every((y) => Math.abs(y - glava[0]) < 4), `gumbi glave v eni vrsti ${glava}`);
+      // vrstica »Učna pot · Hitri zapisek · Kalkulator« na telefonu 320 v vseh živih jezikih
+      await naPot();
+      await p.setViewportSize({ width: 320, height: 700 });
+      for (const jezik of ["en", "de", "hr", "it", "hu"]) {
+        await p.evaluate((j) => localStorage.setItem("evklid.lang", j), jezik);
+        await p.reload();
+        await p.waitForFunction(() => !document.documentElement.hasAttribute("data-zacetek") && !!document.querySelector("#view-path:not([hidden]), #view-me"), null, { timeout: 60000 });
+        await naPot();
+        await p.locator("#path-hitri").waitFor({ state: "visible", timeout: 20000 });
+        const r = await p.evaluate(() => [...document.querySelectorAll("#view-path .path-label-row > *")].map((e) => e.getBoundingClientRect()).map((b) => [b.left, b.right, b.top, b.height]));
+        assert.ok(r[0][1] <= r[1][0] && r[1][1] <= r[2][0] + 1 && r[2][1] <= 320 && r.every((b) => Math.abs(b[2] - r[1][2]) < 12), `${jezik}: ${JSON.stringify(r)}`);
+      }
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);

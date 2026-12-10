@@ -1,7 +1,7 @@
 {
   "public/3d/atlas.js": 1861,
   "public/3d/organ.js": 1889,
-  "public/app.js": 5045,
+  "public/app.js": 5073,
   "public/games/fun.js": 1581,
   "public/games/produce2.js": 1507,
   "public/graph/calc.js": 1981,
@@ -14,10 +14,9 @@
   "public/tipkovnica.js": 1804,
   "public/zvezek/evklid.js": 1638,
   "public/zvezek/stran.js": 1741,
-  "public/zvezek/zvezek.js": 2306,
+  "public/zvezek/zvezek.js": 2356,
   "scripts/meritve/meritev-zmogljivosti.mjs": 2516,
   "scripts/preveri-aplikacijo.cjs": 2648,
-  "server/accounts/index.js": 3388,
   "server/app.js": 2770,
   "server/izpiti/exam-data.js": 1612,
   "server/live-check.js": 1769,
@@ -25,6 +24,6 @@
   "test/accounts/accounts.test.js": 1551,
   "test/placila/stopnje-cene.test.js": 1582,
   "test/preverjanje/live-check.test.js": 1610,
-  "test/zvezek-brskalnik.test.js": 2614,
-  "test/zvezek-evklid.test.js": 1929
+  "test/zvezek-brskalnik.test.js": 2620,
+  "test/zvezek-evklid.test.js": 2030
 }
