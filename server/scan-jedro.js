@@ -137,7 +137,9 @@ export async function zJedrom(check, text, sol, izbira) {
   }
   const s = check.status;
   const skener = s === "wrong" ? false : DRZI.has(s) ? true : null;
-  if (skener === null) {
+  // »Numerično« in »Delno« sta šibka »drži«: jedro »ne drži« je proti njima neskladje, jedro »drži« pa ni druga pot
+  // odločene sodbe, ampak vrzel, ki bi jo jedro lahko zapolnilo (pregled I-09, krog 2)
+  if (skener === null || (j.drzi && s !== "verified")) {
     stevecSkenerja.zapolnilo++;
     return { ...check, jedro: j.drzi ? "drzi" : "ne_drzi" };
   }

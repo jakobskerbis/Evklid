@@ -14,11 +14,14 @@ const ineq = (value) => ({ kind: "inequality", variable: "x", value });
 test("stikalo: privzeto izklopljeno, »senca« in »1« prepoznana", () => {
   const prej = process.env.EVKLID_JEDRO_SKENER;
   delete process.env.EVKLID_JEDRO_SKENER;
-  assert.equal(nacinJedra(), "");
-  assert.equal(nacinJedra("senca"), "senca");
-  assert.equal(nacinJedra("1"), "vklop");
-  assert.equal(nacinJedra("da"), "");
-  if (prej !== undefined) process.env.EVKLID_JEDRO_SKENER = prej;
+  try {
+    assert.equal(nacinJedra(), "");
+    assert.equal(nacinJedra("senca"), "senca");
+    assert.equal(nacinJedra("1"), "vklop");
+    assert.equal(nacinJedra("da"), "");
+  } finally {
+    if (prej !== undefined) process.env.EVKLID_JEDRO_SKENER = prej;
+  }
 });
 
 test("jedro bere oblike odgovorov skenerja", async () => {
@@ -74,6 +77,9 @@ test("združitev: neskladje oslabi le v načinu vklop, jedro nikoli ne okrepi in
   assert.deepEqual([dveN.status, dveN.poti, dveN.jedro], ["wrong", 2, "ne_drzi"]);
   const zaokr = { verified: false, reason: "unknown", status: "numeric" };
   assert.equal((await zJedrom(zaokr, "x^2=2", eq(["1.41", "-1.41"]), "vklop")).status, "numeric");
+  // »Numerično« z jedrom »drži« ni druga pot odločene sodbe
+  const num = await zJedrom({ verified: false, reason: "unknown", status: "numeric" }, ...pravilna, "vklop");
+  assert.deepEqual([num.status, num.poti], ["numeric", undefined]);
   // skener ne odloči: jedro ne zapolni
   for (const t of [pravilna, napacna]) assert.equal((await zJedrom(nepreverjeno, ...t, "vklop")).status, "unverified");
 });
@@ -90,9 +96,13 @@ test("referenčni nabori: jedro ne da nobene napačne sodbe in v načinu vklop n
       const z = await verifyAiFull(p.naloga, p.sol, { cas: false, jedro: "vklop" });
       assert.equal(z.status, brez.status, `${p.id} ${p.naloga}`);
       if (brez.status === "verified" || brez.status === "wrong") odloceno++;
-      if (z.poti === 2) poti2++;
+      if (z.poti === 2) {
+        assert.ok(["verified", "wrong"].includes(z.status), `${p.id}: dve poti le pri odločeni sodbi`);
+        poti2++;
+      }
     }
   }
-  // merilo I-09: sodbe skenerja z dvema neodvisnima potema, večje je boljše (10. 12.: 504 od 919 s SymPy, 510 brez)
-  assert.ok(poti2 >= 500, `dve poti: ${poti2} od ${odloceno}`);
+  // merilo I-09: odločene sodbe skenerja (Preverjeno, Napačno) z dvema neodvisnima potema, večje je boljše
+  // (10. 12.: 503 od 919 s SymPy, 402 od 636 brez SymPy, kot tu)
+  assert.ok(poti2 >= 400, `dve poti: ${poti2} od ${odloceno}`);
 });
