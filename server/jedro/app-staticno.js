@@ -16,7 +16,8 @@ import { mountVidnost } from "./vidnost.js";
 import { compressedStatic, compressedJson, pickEncoding } from "./compress.js";
 import { skrciJs, skrciVklopljeno, skrciOznaka } from "./skrci.js";
 import { slZasloni } from "./i18n-jedro.js";
-import { startupFiles, moduleDeps } from "./startup-files.js";
+import { startupFiles, moduleDeps, zaBrskalnik } from "./startup-files.js";
+import { sestaviApp, preveriSestavo, sestavaVklopljena, SESTAVA_VSTOP } from "./sestava-app.js";
 import { vendorVersion, liveStaticVersion } from "./razlicica.js";
 import { entryPage } from "./vstopna-stran.js";
 import { landingPage } from "./pristajalna-takoj.js";
@@ -58,7 +59,9 @@ export function namestiStaticno(app, ctx) {
   // Različica datotek se ponovno izračuna, ko se public/ spremeni (domači strežnik po posodobitvi, razvoj).
   // Skrčene datoteke JS (server/jedro/skrci.js) so del različice: vklop ali izklop brez nove gradnje da novo različico.
   const skrci = process.env.EVKLID_COMPRESS !== "0" && skrciVklopljeno();
-  const filesVersion = liveStaticVersion(publicDir, undefined, skrci ? `skrci:${skrciOznaka}` : ""); // tudi v vstopni strani, glavi X-Evklid-App in /healthz/stanje
+  const sestava = sestavaVklopljena();
+  // Vklop ali izklop sestave /app.js (EVKLID_SESTAVA) spremeni postreženo vsebino: nova različica kot pri krčenju.
+  const filesVersion = liveStaticVersion(publicDir, undefined, `${skrci ? `skrci:${skrciOznaka}` : ""}${sestava ? "" : "|nesestavljeno"}`); // tudi v vstopni strani, glavi X-Evklid-App in /healthz/stanje
   const vendor = vendorVersion();
   let sw = { app: null, src: "" };
   const swSource = () => {
@@ -187,6 +190,67 @@ export function namestiStaticno(app, ctx) {
       return next(e);
     }
   });
+  // Vstopni modul /app.js kot ena datoteka iz public/app.js in delov v public/aplikacija/ (server/jedro/sestava-app.js):
+  // prvo odprtje brez 9 dodatnih zahtev. Sestavi se enkrat (in znova le, ko se kateri del spremeni: razvoj, domači
+  // strežnik po posodobitvi), skrči in stisne kot druge datoteke aplikacije (no-cache + ETag). server/index.js jo pripravi
+  // takoj po zagonu. Če sestava ne uspe, gre /app.js nesestavljen (express.static) kot prej, z enim opozorilom v dnevniku.
+  const compress = process.env.EVKLID_COMPRESS !== "0";
+  let sestavljen = null; // { kljuc, p: Promise<{ raw, etag, enc: { br?, gzip? } } | null> }
+  let opozorjenoSestava = false;
+  const kljucDatotek = (datoteke) => datoteke.map((f) => { try { return `${f}|${fs.statSync(f).mtimeMs}`; } catch { return `${f}|-`; } }).join("\n");
+  const pripraviSestavo = () => {
+    if (sestavljen && kljucDatotek(sestavljen.datoteke) === sestavljen.kljuc) return sestavljen.p;
+    let s;
+    try {
+      s = sestaviApp(publicDir);
+    } catch (e) {
+      s = { napaka: e, datoteke: [path.join(publicDir, SESTAVA_VSTOP), ...(sestavljen?.datoteke || [])] };
+    }
+    const kljuc = kljucDatotek(s.datoteke);
+    const p = (s.napaka ? Promise.reject(s.napaka) : preveriSestavo(publicDir, s))
+      .then(async () => {
+        const izvor = Buffer.from(s.koda);
+        const skrcen = skrci ? await skrciJs(izvor, path.join(publicDir, SESTAVA_VSTOP)).catch(() => null) : null;
+        const raw = skrcen || izvor;
+        // Oznaka -s kot pri drugih skrčenih datotekah (server/jedro/compress.js).
+        return { raw, etag: `"${crypto.createHash("sha1").update(raw).digest("base64url").slice(0, 20)}`, s: skrcen ? "-s" : "", enc: {} };
+      })
+      .catch((e) => {
+        if (!opozorjenoSestava) console.warn(`[evklid] /app.js gre nesestavljen (deli posebej): ${e?.message || e}`);
+        opozorjenoSestava = true;
+        return null;
+      });
+    sestavljen = { kljuc, datoteke: s.datoteke, p };
+    return p;
+  };
+  // Stisnjeno ob prvi zahtevi s tem kodiranjem (brotli 11 kot besedila zaslonov: enkrat na sestavo, v niti zlib).
+  const stisnjen = (z, enc) =>
+    (z.enc[enc] ||=
+      enc === "br"
+        ? stisni(zlib.brotliCompress, z.raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: z.raw.length } })
+        : stisni(zlib.gzip, z.raw, { level: 9 }));
+  if (sestava) {
+    app.locals.pripraviSestavo = () => pripraviSestavo().then((z) => z && compress && stisnjen(z, "br"));
+    app.get(`/${SESTAVA_VSTOP}`, async (req, res, next) => {
+      try {
+        const z = await pripraviSestavo();
+        if (!z) return next();
+        const enc = compress ? pickEncoding(req.headers["accept-encoding"]) : null;
+        const etag = `${z.etag}${enc ? `-${enc}` : ""}${z.s}"`;
+        res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+        res.setHeader("Cache-Control", "no-cache");
+        res.setHeader("Vary", "Accept-Encoding");
+        res.setHeader("ETag", etag);
+        if (req.headers["if-none-match"] === etag) return res.status(304).end();
+        const body = enc ? await stisnjen(z, enc) : z.raw;
+        if (enc) res.setHeader("Content-Encoding", enc);
+        res.setHeader("Content-Length", body.length);
+        return res.end(body);
+      } catch (e) {
+        return next(e);
+      }
+    });
+  }
   // Lahki način: stisnjene datoteke in JSON (brotli/gzip) za počasne in drage mobilne povezave.
   if (process.env.EVKLID_COMPRESS !== "0") {
     const statics = compressedStatic([
@@ -204,7 +268,8 @@ export function namestiStaticno(app, ctx) {
     // server/index.js po zagonu vnaprej stisne datoteke prvega odprtja strani (prvi obiski po posodobitvi hitri).
     // Paketi nalog iger (games/subjects/*.js) se v brskalniku naložijo z import() po predmetih, zato jih naštejemo posebej.
     const gamePacks = () => fs.readdirSync(path.join(publicDir, "games", "subjects")).filter((f) => f.endsWith(".js")).map((f) => `games/subjects/${f}`);
-    app.locals.warmStatic = () => statics.warm(startupFiles(publicDir, "index.html", ["games/index.js", ...ZASLONI_POZNEJE, ...gamePacks()]));
+    // Sestavljen /app.js pripravi pripraviSestavo (zgoraj), zato ga tu ne stiskamo še nesestavljenega.
+    app.locals.warmStatic = () => statics.warm(zaBrskalnik(publicDir, startupFiles(publicDir, "index.html", ["games/index.js", ...ZASLONI_POZNEJE, ...gamePacks()])).filter((u) => !(sestava && u === `/${SESTAVA_VSTOP}`)));
     app.use("/api", compressedJson());
   }
   app.use(express.static(publicDir));

@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
-import { moduleDeps, startupFiles } from "./startup-files.js";
+import { moduleDeps, startupFiles, zaBrskalnik } from "./startup-files.js";
 import { pickEncoding } from "./compress.js";
 import { icon } from "../../public/icons.js";
 import { translateStatic } from "./pristajalna-takoj.js";
@@ -39,7 +39,7 @@ export function entryHtml(publicDir, { version = "", preload = true } = {}) {
   const file = path.join(publicDir, "index.html");
   const html = withIcons(fs.readFileSync(file, "utf8"));
   const classic = new Set([...html.matchAll(CLASSIC)].map((m) => "/" + m[1].replace(/^\.?\//, "")));
-  const vsi = startupFiles(publicDir, "index.html").filter((u) => u.endsWith(".js") && !u.startsWith("/vendor/") && !classic.has(u));
+  const vsi = zaBrskalnik(publicDir, startupFiles(publicDir, "index.html")).filter((u) => u.endsWith(".js") && !u.startsWith("/vendor/") && !classic.has(u));
   // Najprej moduli obrazca za prijavo in registracijo (zagon.js, account.js z odvisnostmi): na /#registracija ga zagon.js
   // izriše, ko so preneseni, ne šele za celo aplikacijo (public/zacetek.js obrazec). Ostali v istem vrstnem redu; vsi so
   // potrebni pred app.js, zato vrstni red drugih strani ne upočasni.
