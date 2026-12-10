@@ -171,7 +171,10 @@ export function startBackupChecks(db, dbFile, { scheduler = true, mock = false, 
       } catch (e) {
         r = { ok: false, kopija: null, napake: [`preizkus ni uspel: ${e.message}`] };
       }
-      const state = { datum: date, ok: r.ok, kopija: r.kopija, ob: t.toISOString(), napake: r.napake, poslano: prev?.poslano ?? null, poskusov: tries, koncano: true, obnovaOblak: r.oblak?.ok ? date : obnovaOblak, obnovaOblakPoskus: r.oblak ? date : prev?.obnovaOblakPoskus ?? null };
+      // Ponovitev istega dne brez prenosa: neuspela poskusna obnova te noči ostane napaka (e-pošta, alarm).
+      const oblakNapake = r.oblak ? (r.oblak.ok ? [] : r.oblak.napake) : prev?.obnovaOblakPoskus === date ? prev.obnovaOblakNapake ?? [] : [];
+      if (!r.oblak && oblakNapake.length) r = { ...r, ok: false, prehodna: false, napake: [...r.napake, ...oblakNapake.map((n) => `poskusna obnova kopije zunaj strežnika: ${n}`)] };
+      const state = { datum: date, ok: r.ok, kopija: r.kopija, ob: t.toISOString(), napake: r.napake, poslano: prev?.poslano ?? null, poskusov: tries, koncano: true, obnovaOblak: r.oblak?.ok ? date : obnovaOblak, obnovaOblakPoskus: r.oblak ? date : prev?.obnovaOblakPoskus ?? null, obnovaOblakNapake: oblakNapake };
       if (r.oblak?.ok) log.info?.(`[evklid] poskusna obnova kopije zunaj strežnika ${r.oblak.datum}: uspela`);
       if (r.ok) log.info?.(`[evklid] preizkus varnostne kopije ${r.kopija}: obnova bi uspela`);
       else if (r.prehodna && tries < 2) {

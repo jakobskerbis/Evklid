@@ -9,13 +9,41 @@ import { encryptionStats } from "./crypto-polje.js";
 export const TABLES = ["parents", "students", "conversations", "messages", "events", "tasks"];
 const MIN = 60 * 1000;
 
-// Kršitve tujih ključev (PRAGMA foreign_key_check) kot množica »tabela:vrstica:starš«.
-const krsitveFk = (db) => new Set(db.prepare("PRAGMA foreign_key_check").all().map((r) => `${r.table}:${r.rowid}:${r.parent}`));
+// Kršitve tujih ključev (PRAGMA foreign_key_check): [{ table, rowid, parent }]; tabele WITHOUT ROWID dajo rowid null.
+const krsitveFk = (db) => db.prepare("PRAGMA foreign_key_check").all();
+const kljuc = (r) => JSON.stringify([r.table, r.rowid, r.parent]);
+
+/**
+ * Kršitve v kopiji, ki jih v bazi ni. Z rowid: ista vrstica v bazi ni kršitev in še obstaja (vrstica, pobrisana po
+ * kopiji, ni napaka kopije). Brez rowid (WITHOUT ROWID): vrstice se ne da poiskati, zato šteje presežek števila
+ * kršitev v kopiji nad bazo za isti par tabela–starš.
+ */
+function noveKrsitve(copyRows, live) {
+  const liveRows = krsitveFk(live);
+  const vBazi = new Set(liveRows.map(kljuc));
+  const nove = [];
+  const brezRowid = new Map();
+  for (const r of copyRows) {
+    if (r.rowid === null || r.rowid === undefined) {
+      const k = JSON.stringify([r.table, r.parent]);
+      brezRowid.set(k, { table: r.table, kopija: (brezRowid.get(k)?.kopija ?? 0) + 1, baza: 0 });
+      continue;
+    }
+    if (vBazi.has(kljuc(r))) continue;
+    const obstaja = live.prepare(`SELECT 1 FROM "${String(r.table).replace(/"/g, '""')}" WHERE rowid = ?`).get(r.rowid);
+    if (obstaja) nove.push(r.table);
+  }
+  for (const r of liveRows) {
+    const g = brezRowid.get(JSON.stringify([r.table, r.parent]));
+    if (g && (r.rowid === null || r.rowid === undefined)) g.baza++;
+  }
+  for (const g of brezRowid.values()) for (let i = g.baza; i < g.kopija; i++) nove.push(g.table);
+  return nove;
+}
 
 /**
  * Preizkus obnove: kopija je cela, tuji ključi držijo, pogovori berljivi s sedanjim ključem, števila vrstic v
- * primerjavi z bazo. Kršitev tujega ključa v kopiji je napaka samo, če ista vrstica v bazi obstaja in tam ni kršitev
- * (stari zapisi iz časa pred PRAGMA foreign_keys in vrstice, pobrisane po kopiji, niso napaka kopije); število vseh je v fk.
+ * primerjavi z bazo. Kršitev tujega ključa v kopiji je napaka samo, če je v bazi ni (noveKrsitve); število vseh je v fk.
  */
 export function verifyBackup(dbFile, backupFile) {
   const out = { file: backupFile, ok: true, notes: [], counts: {}, unreadable: 0, fk: { kopija: 0, novih: 0 } };
@@ -35,20 +63,13 @@ export function verifyBackup(dbFile, backupFile) {
       out.counts[t] = { kopija: n(copy), baza: n(live) };
     }
     const fkKopija = krsitveFk(copy);
-    out.fk.kopija = fkKopija.size;
-    if (fkKopija.size) {
-      const vBazi = krsitveFk(live);
-      // Nova je kršitev, katere vrstica v bazi še obstaja in tam ni kršitev (vrstica, pobrisana po kopiji, ni napaka).
-      const obstaja = (x) => {
-        const [t, rid] = x.split(":");
-        return !!live.prepare(`SELECT 1 FROM "${t.replace(/"/g, '""')}" WHERE rowid = ?`).get(Number(rid));
-      };
-      const nove = [...fkKopija].filter((x) => !vBazi.has(x) && obstaja(x));
+    out.fk.kopija = fkKopija.length;
+    if (fkKopija.length) {
+      const nove = noveKrsitve(fkKopija, live);
       out.fk.novih = nove.length;
       if (nove.length) {
         out.ok = false;
-        const tabele = [...new Set(nove.map((x) => x.split(":")[0]))].join(", ");
-        out.notes.push(`${nove.length} vrstic v kopiji kaže na manjkajoče vrstice (tuji ključi; tabele: ${tabele})`);
+        out.notes.push(`${nove.length} vrstic v kopiji kaže na manjkajoče vrstice (tuji ključi; tabele: ${[...new Set(nove)].join(", ")})`);
       }
     }
     if (!Object.keys(out.counts).length) {

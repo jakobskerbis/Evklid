@@ -9,7 +9,8 @@ import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { makeBackup, listBackups } from "../../server/varnost/kopije.js";
 import { startBackupChecks, verifyBackup, OBNOVA_OBLAK_DNI } from "../../server/varnost/kopije-preveri.js";
-import { cloudConfig, uploadBackup, prenesiOdsifrirano } from "../../server/varnost/kopije-oblak.js";
+import { cloudConfig, uploadBackup, prenesiOdsifrirano, encryptBackup } from "../../server/varnost/kopije-oblak.js";
+import { migrateOdpiranje } from "../../server/jedro/odpiranje-delov.js";
 import { razlogiAlarma } from "../../server/jedro/zdravje.js";
 import { presojaStanja } from "../../scripts/straza.mjs";
 
@@ -101,6 +102,70 @@ test("I-03: tuji ključi: nova kršitev v kopiji → napaka; ista kršitev tudi 
   assert.match(r2.notes.join("; "), /1 vrstic v kopiji kaže na manjkajoče vrstice \(tuji ključi; tabele: conversations\)/);
   assert.ok(!/999|Ana|\bB\b/.test(r2.notes.join(" ")), "brez vsebine vrstic v obvestilu");
   s.done();
+});
+
+test("I-03: tuji ključi v tabeli brez rowid (odpiranje_delov): brez napake ob pobrisani vrstici, presežek v kopiji je napaka", async () => {
+  const sirote = (db, ids) => {
+    db.exec("PRAGMA foreign_keys = OFF");
+    for (const id of ids) db.prepare("INSERT INTO odpiranje_delov (student_id, del, prvi, zadnji) VALUES (?, 'x', '2026-11-01', '2026-11-01')").run(id);
+    db.exec("PRAGMA foreign_keys = ON");
+  };
+  const s = await zKljucem(() => setup({ before: (db) => {
+    migrateOdpiranje(db);
+    sirote(db, [901, 902, 903]);
+  } }));
+  const kopija = listBackups(s.file)[0].file;
+  assert.deepEqual(verifyBackup(s.file, kopija).fk, { kopija: 3, novih: 0 }, "iste tri tudi v bazi");
+  // V bazi ostane ena sirota (dve pobrisani po kopiji) → presežek dveh v kopiji je napaka, ne izjema.
+  s.store.db.prepare("DELETE FROM odpiranje_delov WHERE student_id IN (902, 903)").run();
+  const r = verifyBackup(s.file, kopija);
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.fk, { kopija: 3, novih: 2 });
+  assert.match(r.notes.join("; "), /tabele: odpiranje_delov/);
+  // V bazi nobene: vse tri so presežek, brez »no such column: rowid«.
+  s.store.db.prepare("DELETE FROM odpiranje_delov").run();
+  assert.deepEqual(verifyBackup(s.file, kopija).fk, { kopija: 3, novih: 3 });
+  s.done();
+});
+
+test("I-03: kopija zunaj strežnika se odšifrira, a ni cela → napaka iz preverjanja obnovljene kopije", async () => {
+  await zKljucem(async () => {
+    const s = await setup();
+    const [key] = [...s.s3.objects][0];
+    s.s3.objects.set(key, encryptBackup(Buffer.from("to ni baza SQLite ".repeat(500))));
+    const checks = startBackupChecks(s.store.db, s.file, { scheduler: false, log: s.log, now: () => NOW, env: CLOUD, mailer: s.mailer, fetchFn: s.s3.fetchFn, worker: false, tmpDir: s.tmpDir });
+    const r = await checks.run();
+    assert.equal(r.ok, false);
+    assert.match(r.napake.join("; "), /poskusna obnova kopije zunaj strežnika: kopija ni cela/);
+    assert.equal(checks.status().obnovaOblak, null);
+    s.done();
+  });
+});
+
+test("I-03: neuspela poskusna obnova ostane napaka tudi ob ponovitvi istega dne (e-pošta ni šla skozi), brez novega prenosa", async () => {
+  await zKljucem(async () => {
+    const s = await setup();
+    const [key, buf] = [...s.s3.objects][0];
+    const pokvarjena = Buffer.from(buf);
+    pokvarjena[pokvarjena.length - 1] ^= 1;
+    s.s3.objects.set(key, pokvarjena);
+    let klicev = 0;
+    const mailer = { enabled: true, sent: [], async send(m) {
+      if (++klicev === 1) throw new Error("Resend 500");
+      this.sent.push(m);
+    } };
+    const checks = startBackupChecks(s.store.db, s.file, { scheduler: false, log: s.log, now: () => NOW, env: { ...CLOUD, EVKLID_ADMIN_EMAILS: "skrbnik@primer.si" }, mailer, fetchFn: s.s3.fetchFn, worker: false, tmpDir: s.tmpDir });
+    const r1 = await checks.run();
+    assert.equal(r1.ok, false);
+    assert.equal(r1.koncano, false, "e-pošta ni šla skozi: ponovitev");
+    const r2 = await checks.run();
+    assert.equal(s.s3.prenosov(), 1, "brez drugega prenosa");
+    assert.equal(r2.ok, false);
+    assert.match(r2.napake.join("; "), /poskusna obnova kopije zunaj strežnika: kopije ni mogoče odšifrirati/);
+    assert.equal(mailer.sent.length, 1);
+    assert.equal(checks.status().ok, false);
+    s.done();
+  });
 });
 
 test("I-03: poskusna obnova kopije zunaj strežnika: prvo noč, nato na 28 dni; začasna kopija se pobriše", async () => {

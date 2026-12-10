@@ -272,6 +272,7 @@ export async function downloadBackup(cfg, dbFile, date, { fetchFn } = {}) {
   const file = path.join(dir, `${stemOf(dbFile)}-${date}-0000.db`);
   if (fs.existsSync(file)) throw new Error(`lokalna kopija ${path.basename(file)} že obstaja`);
   const tmp = `${file}.tmp`;
+  fs.rmSync(tmp, { force: true }); // ostanek prekinjenega prenosa (prej se je prepisal)
   await prenesiOdsifrirano(cfg, dbFile, date, tmp, { fetchFn });
   const ok = checkFile(tmp);
   if (ok !== "ok") {
