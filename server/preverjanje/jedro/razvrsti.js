@@ -100,9 +100,10 @@ function ena(n, o) {
  */
 export function sodbaBesedila(naloga, odgovor) {
   stevecBesedila.klicev++;
-  // »×«, »⋅«, »∙« so isto kot »·« (tudi za dvoumni »a/b·c«)
-  const n = String(naloga || "").trim().replace(/[×⋅∙]/g, "·");
-  const o = String(odgovor || "").trim().replace(/[×⋅∙]/g, "·");
+  // »×«, »⋅«, »∙« so isto kot »·« (tudi za dvoumni »a/b·c«), »−« (U+2212) isto kot »-«: varovala spodaj berejo surovo besedilo
+  const enotno = (s) => String(s || "").trim().replace(/[×⋅∙]/g, "·").replace(/\u2212/g, "-");
+  const n = enotno(naloga);
+  const o = enotno(odgovor);
   // »9!« ali »3i!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
   // »1 + - 2i« (s presledkom) je lahko ±, »x^2 - -x« je nenavaden zapis: brez sodbe v odgovoru in v nalogi
   if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /!\s*$/.test(o) || /[+-]\s*[+-]/.test(o) || /[+-]\s*[+-]/.test(n)) {

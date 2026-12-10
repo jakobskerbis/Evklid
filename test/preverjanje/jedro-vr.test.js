@@ -690,6 +690,11 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["100π", "300"],
     ["Geometrijsko zaporedje ima a1 = 3 in q = 2. Izračunaj a5.", "3·2^5-1"],
     ["(1/2)^3/2", "1/16"],
+    // 9. pregled: »−« (U+2212) skozi ista varovala kot »-«
+    ["Geometrijsko zaporedje ima a1 = 3 in q = 2. Izračunaj a5.", "3·2^5\u22121"],
+    ["Reši enačbo x^2 - 2x + 5 = 0 v ℂ.", "x = 1 + \u2212 2i"],
+    ["Zapiši enačbo tangente na graf funkcije f(x) = x^2 v točki x0 = 1", "y = 2x + \u2212 1"],
+    ["Odvajaj funkcijo f(x) = x^2 \u2212 \u2212x.", "2x + 1"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
   assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke z robom a = 2."), "Izračunaj površino kocke z robom a = 2.");
