@@ -14,8 +14,8 @@ const krsitveFk = (db) => new Set(db.prepare("PRAGMA foreign_key_check").all().m
 
 /**
  * Preizkus obnove: kopija je cela, tuji ključi držijo, pogovori berljivi s sedanjim ključem, števila vrstic v
- * primerjavi z bazo. Kršitev tujega ključa v kopiji je napaka samo, če iste kršitve ni tudi v bazi (stari zapisi
- * iz časa pred PRAGMA foreign_keys niso napaka kopije); število vseh je v fk.
+ * primerjavi z bazo. Kršitev tujega ključa v kopiji je napaka samo, če ista vrstica v bazi obstaja in tam ni kršitev
+ * (stari zapisi iz časa pred PRAGMA foreign_keys in vrstice, pobrisane po kopiji, niso napaka kopije); število vseh je v fk.
  */
 export function verifyBackup(dbFile, backupFile) {
   const out = { file: backupFile, ok: true, notes: [], counts: {}, unreadable: 0, fk: { kopija: 0, novih: 0 } };
@@ -38,7 +38,12 @@ export function verifyBackup(dbFile, backupFile) {
     out.fk.kopija = fkKopija.size;
     if (fkKopija.size) {
       const vBazi = krsitveFk(live);
-      const nove = [...fkKopija].filter((x) => !vBazi.has(x));
+      // Nova je kršitev, katere vrstica v bazi še obstaja in tam ni kršitev (vrstica, pobrisana po kopiji, ni napaka).
+      const obstaja = (x) => {
+        const [t, rid] = x.split(":");
+        return !!live.prepare(`SELECT 1 FROM "${t.replace(/"/g, '""')}" WHERE rowid = ?`).get(Number(rid));
+      };
+      const nove = [...fkKopija].filter((x) => !vBazi.has(x) && obstaja(x));
       out.fk.novih = nove.length;
       if (nove.length) {
         out.ok = false;

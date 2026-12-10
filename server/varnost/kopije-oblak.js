@@ -218,8 +218,7 @@ export async function uploadBackup(cfg, dbFile, backupFile, date, { fetchFn, now
  * Vrne { bytes } (velikost odšifrirane kopije).
  */
 export async function prenesiOdsifrirano(cfg, dbFile, date, cilj, { fetchFn } = {}) {
-  const body = await makeClient(cfg, { fetchFn }).getStream(objectKey(dbFile, date));
-  const out = fs.openSync(cilj, "wx"); // ne prepiše obstoječe datoteke
+  const out = fs.openSync(cilj, "wx"); // ne prepiše obstoječe datoteke; odprta pred prenosom, da ob napaki tok ne ostane odprt
   let glava = Buffer.alloc(0);
   let d = null;
   let bytes = 0;
@@ -228,6 +227,7 @@ export async function prenesiOdsifrirano(cfg, dbFile, date, cilj, { fetchFn } = 
     bytes += b.length;
   };
   try {
+    const body = await makeClient(cfg, { fetchFn }).getStream(objectKey(dbFile, date));
     for await (const kos of body ?? []) {
       let b = Buffer.from(kos);
       if (!d) {

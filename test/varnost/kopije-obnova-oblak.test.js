@@ -87,13 +87,19 @@ test("I-03: tuji ključi: nova kršitev v kopiji → napaka; ista kršitev tudi 
   const r1 = verifyBackup(s.file, kopija);
   assert.equal(r1.ok, true, r1.notes.join("; "));
   assert.deepEqual(r1.fk, { kopija: 1, novih: 0 });
-  // V bazi te kršitve ni več (vrstica pobrisana): kopija bi ob obnovi vrnila nedosledne podatke.
+  // Vrstica, pobrisana po kopiji: ni napaka kopije.
+  s.store.db.exec("PRAGMA foreign_keys = OFF");
   s.store.db.prepare("DELETE FROM conversations WHERE id = 50").run();
+  assert.deepEqual(verifyBackup(s.file, kopija).fk, { kopija: 1, novih: 0 });
+  // V bazi vrstica obstaja in starš je tam (učenec 999), v kopiji pa ga ni: obnova bi vrnila nedosledne podatke.
+  s.store.db.prepare("INSERT INTO students (id, name, settings) VALUES (999, 'B', '{}')").run();
+  s.store.db.prepare("INSERT INTO conversations (id, student_id) VALUES (50, 999)").run();
+  s.store.db.exec("PRAGMA foreign_keys = ON");
   const r2 = verifyBackup(s.file, kopija);
   assert.equal(r2.ok, false);
   assert.deepEqual(r2.fk, { kopija: 1, novih: 1 });
   assert.match(r2.notes.join("; "), /1 vrstic v kopiji kaže na manjkajoče vrstice \(tuji ključi; tabele: conversations\)/);
-  assert.ok(!/999|Ana/.test(r2.notes.join(" ")), "brez vsebine vrstic v obvestilu");
+  assert.ok(!/999|Ana|\bB\b/.test(r2.notes.join(" ")), "brez vsebine vrstic v obvestilu");
   s.done();
 });
 
@@ -137,6 +143,9 @@ test("I-03: pokvarjena kopija zunaj strežnika → napaka z e-pošto, datum zadn
     assert.equal(checks.status().ok, false);
     assert.equal(s.mailer.sent.length, 1);
     assert.deepEqual(fs.readdirSync(s.tmpDir), [], "nič ne ostane v začasni mapi");
+    // Ponovitev istega dne kopije ne prenese znova (največ en prenos na noč).
+    await checks.run({ force: true });
+    assert.equal(s.s3.prenosov(), 1);
     s.done();
   });
 });

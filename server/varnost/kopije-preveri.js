@@ -163,14 +163,15 @@ export function startBackupChecks(db, dbFile, { scheduler = true, mock = false, 
       // Poskusna obnova kopije zunaj strežnika: ko od zadnje uspešne mine OBNOVA_OBLAK_DNI (ali je še ni bilo);
       // neuspela se ponovi naslednjo noč (datum uspešne ostane star).
       const obnovaOblak = prev?.obnovaOblak ?? null;
-      const obnoviIzOblaka = !obnovaOblak || t.getTime() - Date.parse(`${obnovaOblak}T12:00:00Z`) >= OBNOVA_OBLAK_DNI * DAY - DAY / 2;
+      // Največ en prenos na noč: ponovitev istega dne (npr. ker e-pošta ni šla skozi) kopije ne prenaša znova.
+      const obnoviIzOblaka = prev?.obnovaOblakPoskus !== date && (!obnovaOblak || t.getTime() - Date.parse(`${obnovaOblak}T12:00:00Z`) >= OBNOVA_OBLAK_DNI * DAY - DAY / 2);
       let r;
       try {
         r = await checkBackups(dbFile, { now: t, env, fetchFn, worker, timeoutMs, obnoviIzOblaka, ...(tmpDir ? { tmpDir } : {}), ...(statfs ? { statfs } : {}) });
       } catch (e) {
         r = { ok: false, kopija: null, napake: [`preizkus ni uspel: ${e.message}`] };
       }
-      const state = { datum: date, ok: r.ok, kopija: r.kopija, ob: t.toISOString(), napake: r.napake, poslano: prev?.poslano ?? null, poskusov: tries, koncano: true, obnovaOblak: r.oblak?.ok ? date : obnovaOblak };
+      const state = { datum: date, ok: r.ok, kopija: r.kopija, ob: t.toISOString(), napake: r.napake, poslano: prev?.poslano ?? null, poskusov: tries, koncano: true, obnovaOblak: r.oblak?.ok ? date : obnovaOblak, obnovaOblakPoskus: r.oblak ? date : prev?.obnovaOblakPoskus ?? null };
       if (r.oblak?.ok) log.info?.(`[evklid] poskusna obnova kopije zunaj strežnika ${r.oblak.datum}: uspela`);
       if (r.ok) log.info?.(`[evklid] preizkus varnostne kopije ${r.kopija}: obnova bi uspela`);
       else if (r.prehodna && tries < 2) {
