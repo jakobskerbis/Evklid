@@ -35,16 +35,17 @@ Profil je račun Claude, nit je seja. »potrdi« pomeni, da zapis ni preverjen i
 
 | Profil | Nit | Odgovornost |
 |---|---|---|
-| B | Koordinator profila B – odločitve za j | kartice za j, register revizije, živi del plošče, meritve inštruktorja, pilot (`docs/pilot-pripravljenost.md`), skener 1. 12. (AUDIT-106), blok RACUN (AUDIT-118) |
-| B | Kalkulator (profil B) | kalkulator in preverjanje odgovorov (CLAUDE.md), ugotovitve AUDIT kalkulatorja, AUDIT-105 tudi v `public/scan/solvecore.js` |
-| B | UI in UX izboljšave | videz, postavitev, telefon in iPad, dostopnost, `docs/NACRT-UX-UI.md`; Zvezek (#1280, viden samo za `EVKLID_ZVEZEK_EMAILS`, j: izjema od zamrznitve); veje `ccr-78afd36a-h0f54g-*` (#1243, #1271, #1280, #1282–#1287) |
-| B | Evklid razvoja in stabilizacija | proces meritev poziva (#1252, `docs/zlati-nabor.md`), pravila starost in stiska v pozivu |
-| B | Skrajšaj čas testov | hitrost CI; končana 1. 12. (#1247). Nestabilni testi gredo lastniku testa |
-| A | Prevzemi delo profila B (koordinator A) | potrdi |
-| A | Naredi skener zanesljiv | skener (`public/scan/*`, `server/scan.js`); 1. 12. ga je delal koordinator B; potrdi |
-| A | Matematično preverjanje (PV-*) | `server/cas.js`, `docs/preverjanje.md`, nabor trditev; potrdi |
-| A | Lean (L2, L3, L5) in Lean dokazi matematičnega jedra | odmrznjeno 7. 12. (j); jedro (`lean/`) od 8. 12. skupaj s koordinatorjem B (pregled zvestobe, povezava z aplikacijo); ChatGPT samo neobvezni recenzent; osnutki #1172, #1195, #1198 |
-
+| B | UI in UX izboljšave | videz, postavitev, telefon in iPad, dostopnost, `docs/NACRT-UX-UI.md` (načrt po pilotu od 11. 12., točke 1–4); edina dejavna nit profila B (#1399, 9. 12.) |
+| A | Prevzemi delo profila B (koordinator A) | od 2. 12. vse delo profila B razen UI in UX (j, 2. 12.: profilu B je zmanjkalo limita) |
+| A | Prevzemi kalkulator | kalkulator in preverjanje odgovorov (CLAUDE.md), ugotovitve AUDIT kalkulatorja, nočna matrika (AUDIT-171) |
+| A | Naredi skener zanesljiv | skener (`public/scan/*`, `server/scan.js`) |
+| A | Naredi zvezek, ki bere in riše natančno | Zvezek (`public/zvezek/*`, `server/zvezek.js`, `test/zvezek-*.test.js`) |
+| A | Dvigni kakovost AI-inštruktorja na 8,8 | poziv in logika pogovora inštruktorja, meritve zlatega nabora, blok RACUN (`server/racun.js`) |
+| A | Povečaj pokritost matematičnega preverjanja | sodba SymPy v klepetu (`server/preverjanje/*`) |
+| A | Priklopi jedro k sodbi SymPy | jedro (`server/preverjanje/jedro/*`, `lean/`), Lean dokazi |
+| A | Dokončaj modularizacijo in varnost strežnika | strežnik, kopije, prijave, transakcije |
+| A | Kritično oceni prenovo v Evklid 2.0 | model znanja, faza 2 (stikala `EVKLID_PONAVLJANJE_NAPREJ`, `EVKLID_MOJE_NAPAKE`, `EVKLID_ZNANJE`) |
+| A | Dvigni celoten Evklid na 9,5 | načrt 77 izboljšav, register 150 meril (`docs/kakovost/`), register revizije (`docs/revizija/register.md`) in živi del te plošče |
 Nova nit se vpiše sem s PR. Končana nit ostane v tabeli do naslednjega čiščenja plošče.
 
 ## 3. Lastništvo datotek
@@ -53,15 +54,16 @@ Lastnik datoteke jo spreminja sam. Druga nit jo spremeni samo po najavi v živem
 
 | Datoteke | Lastnik | Vir |
 |---|---|---|
-| `public/graph/*`, `public/vnos-formul.js`, `public/predogled-vnosa.js`, `server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js` | Kalkulator (profil B) | CLAUDE.md (#1244) |
-| postavitev, `public/*.css` razen `public/graph.css`, `public/okna.js`, `public/index.html`, navigacija, dostopnost, `scripts/posnetki-naprave.cjs` | UI in UX izboljšave | vrstica za CLAUDE.md v PR #1243 (čaka j) |
+| `public/graph/*`, `public/vnos-formul.js`, `public/predogled-vnosa.js`, `server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js` | Prevzemi kalkulator (profil A) | CLAUDE.md (#1244; j 2. 12.) |
+| postavitev, `public/*.css` razen `public/graph.css`, `public/okna.js`, `public/index.html`, navigacija, dostopnost, `scripts/posnetki-naprave.cjs` | UI in UX izboljšave (profil B) | CLAUDE.md |
 | `public/tipkovnica*.js`, `docs/NACRT-UX-UI.md` | UI in UX izboljšave; potrdi | #1243 ju spreminja; v vrstici za CLAUDE.md nista |
-| Zvezek: `public/zvezek/*`, `server/zvezek.js`, `test/zvezek-*.test.js` | UI in UX izboljšave; potrdi | #1280 (nove datoteke) |
-| `server/racun.js` (blok RACUN) | koordinator B | register AUDIT-118 (kartica j 1. 12.) |
-| `public/scan/*`, `server/scan.js` | nit A »Naredi skener zanesljiv«; 1. 12. koordinator B | register AUDIT-127–129; potrdi |
+| Zvezek: `public/zvezek/*`, `server/zvezek.js`, `test/zvezek-*.test.js` | Naredi zvezek, ki bere in riše natančno (profil A) | prevzem 2. 12. (j) |
+| `server/racun.js` (blok RACUN) | Dvigni kakovost AI-inštruktorja na 8,8 (profil A) | register AUDIT-118; prevzem 2. 12. (j) |
+| `public/scan/*`, `server/scan.js` | Naredi skener zanesljiv (profil A) | register AUDIT-127–129, 182, 183 |
 | `server/cas.js` | profil A (preverjanje); potrdi | iz najav v #539, ne iz odločitve |
-| `docs/revizija/register.md` | koordinator B zapira vrstice; vsak sme dodati vrstico | `docs/pilot-pripravljenost.md` §2; CLAUDE.md (kalkulator) |
-| `docs/pilot-pripravljenost.md` | koordinator B | #1258 |
+| `docs/revizija/register.md` | nit »Dvigni celoten Evklid na 9,5« zapira vrstice (P1 šele po potrditvi ChatGPT); vsak sme dodati vrstico | `docs/pilot-pripravljenost.md` §2; prevzem 2. 12. (j) |
+| `docs/pilot-pripravljenost.md` | nit »Preveri pripravljenost za zaprt pilot« (profil A) | #1258; prevzem 2. 12. (j) |
+| `docs/kakovost/*`, `scripts/meritve/merila-150.mjs` | nit »Dvigni celoten Evklid na 9,5«; vsaka nit sme popraviti »Status« in »Povezano« svojih meril | #1452 |
 | `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih | CLAUDE.md |
 
 **`prompts/system_prompt.md`:** vsaka sprememba se meri s tremi zagoni zlatega nabora pred njo in tremi po njej
@@ -191,7 +193,7 @@ na veji `review/chatgpt-audit`, kjer živi tudi register. Vsebuje samo, česar G
 Stanja PR, CI in štetij P0–P3 ne prepisuj ročno: zastari v manj kot uri. Živi del ima ukaze, ki ga dajo sveže.
 
 **Kako se posodablja brez sporov:**
-- Vsak profil ima svoj razdelek in ureja samo svojega. Skupni razdelek (P1, pilot, meritve) ureja koordinator B.
+- Vsak profil ima svoj razdelek in ureja samo svojega. Skupni razdelek (P1, pilot, meritve) od 2. 12. ureja profil A (nit »Dvigni celoten Evklid na 9,5«).
 - Vsak razdelek ima vrstico »Posodobljeno: datum, ura«. Razdelek, starejši od 24 ur, ne velja kot stanje; predaja po razdelku 10.
 - Koordinator profila posodobi svoj razdelek ob vsakem večjem dogodku: združitev, nov PR, kartica j, nova P0 ali P1, meritev.
 - Commit gre neposredno na `review/chatgpt-audit` z `[skip ci]`, kot pri registru:
