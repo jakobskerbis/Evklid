@@ -950,7 +950,7 @@ test("Zvezek: Predloge strani (funkcija 25): Cornellovi zapiski, tedenski plan, 
       // nova stran s predlogo iz okenca papirjev (predloge pod svojim naslovom)
       await p.locator("[data-zv-nova-papir]").click();
       assert.equal(await p.locator('.zv-nova-stran input[name=predloga]:checked').getAttribute("value"), "crte");
-      assert.deepEqual(await p.locator(".zv-nova-stran fieldset:last-of-type input").evaluateAll((v) => v.map((x) => x.value)), ["cornell", "plan", "lab"]);
+      assert.deepEqual(await p.locator('.zv-nova-stran fieldset:has(input[value="cornell"]) input').evaluateAll((v) => v.map((x) => x.value)), ["cornell", "plan", "lab"]);
       await p.locator('.zv-nova-stran label:has(input[value="cornell"])').click();
       await posnetek(p, "53-predloge-izbira");
       await p.locator(".zv-nova-stran button[type=submit]").click();
