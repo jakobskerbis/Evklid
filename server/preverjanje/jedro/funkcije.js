@@ -8,7 +8,7 @@
 import { zetoni, razcleni, verigaRelacij } from "./zapis.js";
 import { vRf, primerjaj as primerjajMnozico } from "./resi.js";
 import { rf, rfadd, rfmul, rfdiv, rfsub, konst, X, pocisti, stopnja, pvred, rfvred, racionalniRazcep, nicle } from "./polinomi.js";
-import { Q, NIC, qadd, qsub, qmul, qdiv, qneg, qzero, qeq, qstr, R, jeRac } from "./stevila.js";
+import { Q, NIC, qadd, qsub, qmul, qdiv, qneg, qzero, qeq, qstr, qsign, R, jeRac, sjeEnak, sadd, ssign, med, izMeje } from "./stevila.js";
 import { vrednost, enakaVrednost, primerjajVrednost } from "./vrednosti.js";
 import { intervaliOdgovora } from "../jedro-vr.js";
 
@@ -39,12 +39,23 @@ const TOCKA = String.raw`\(\s*(-?\d+(?:/\d+)?)\s*,\s*(-?\d+(?:/\d+)?)\s*\)`;
 const PREDLOGE = [
   // »Poišči ničle polinoma p(x) = x^3 - 4x.«
   ["nicle", new RegExp(String.raw`^(?:Poišči|Določi|Izračunaj)\s+(?:vse\s+)?(?:realne\s+)?ničle\s+(?:polinoma|funkcije)\s+${F}(.+?)${KONEC}`, "iu"),
-    (m) => (cist(m[2]) ? { vrsta: "nicle", naloga: `${m[2]} = 0` } : null)],
+    (m) => {
+      if (!cist(m[2])) return null;
+      // »ničle« brez »realne«: pri nerealnih ničlah bi lahko šlo za kompleksne, brez sodbe
+      const { ostanek } = racionalniRazcep(rfX(m[2]).n);
+      if (ostanek.length === 3 && !/realne/i.test(m[0])) {
+        const [c, b, a] = ostanek;
+        if (qsign(qsub(qmul(b, b), qmul(Q(4n), qmul(a, c)))) < 0) return null;
+      }
+      return { vrsta: "nicle", naloga: `${m[2]} = 0` };
+    }],
   // »Določi definicijsko območje funkcije f(x) = sqrt(6 - 2x).«
   ["obmocje", new RegExp(String.raw`^Določi\s+(?:naravno\s+)?definicijsko\s+območje\s+funkcije\s+${F}(.+?)${KONEC}`, "iu"),
     (m) => {
       const z = /^(sqrt|√|ln|lg|log_\{?\d+\}?)\s*\((.+)\)$/.exec(m[2].trim());
       if (!z || !cist(z[2]) || izrazX(m[2]).t !== "fn") return null;
+      const baza = /^log_\{?(\d+)\}?$/.exec(z[1]);
+      if (baza && (Number(baza[1]) < 2)) return null; // osnova 0 ali 1 ni logaritem
       rfX(z[2]); // notranjost mora biti racionalna v x
       return { vrsta: "obmocje", naloga: `${z[2]} ${/sqrt|√/.test(z[1]) ? ">=" : ">"} 0` };
     }],
@@ -57,8 +68,9 @@ const PREDLOGE = [
       const c = qdiv(Q(1n), p.d[0]);
       const odv = p.n.slice(1).map((a, i) => qmul(qmul(a, Q(BigInt(i + 1))), c));
       const izraz = odv.map((a, i) => (qzero(a) ? null : i === 0 ? `(${qstr(a)})` : `(${qstr(a)})*x${i > 1 ? `^${i}` : ""}`)).filter(Boolean).join(" + ");
-      const zn = m[1].toLowerCase() === "narašča" ? ">" : "<";
-      return { vrsta: "monotonost", naloga: `${izraz} ${zn} 0`, zaprta: `${izraz} ${zn}= 0` };
+      const glagol = m[1].toLowerCase();
+      const zn = glagol === "narašča" ? ">" : "<";
+      return { vrsta: "monotonost", naloga: `${izraz} ${zn} 0`, odv, glagol, intervali: maksimalni(odv, glagol === "narašča" ? 1 : -1) };
     }],
   // »Poišči inverzno funkcijo k f(x) = 3x - 6.«
   ["inverzna", new RegExp(String.raw`^(?:Poišči|Določi|Zapiši|Izračunaj)\s+(?:predpis\s+)?inverzn\w+\s+funkcij\w+\s+(?:k\s+|za\s+)?(?:funkciji\s+|funkcije\s+)?${F}(.+?)${KONEC}`, "iu"),
@@ -127,6 +139,23 @@ const PREDLOGE = [
       return { vrsta: "premica", p: [a, b, qneg(qadd(qmul(a, A[0]), qmul(b, A[1])))] };
     }],
 ];
+
+// največji intervali, kjer je predznak odvoda ves čas enak `smer` (osamljene ničle odvoda so znotraj: x^3 narašča na ℝ)
+function maksimalni(odv, smer) {
+  const nicl = nicle(odv); // napaka, ko ničel odvoda ne znamo vseh izračunati
+  const vzorci = nicl.length
+    ? [sadd(nicl[0], R(Q(-1n))), ...nicl.slice(1).map((t, i) => R(med(nicl[i], t))), sadd(nicl.at(-1), R(Q(1n)))]
+    : [R(NIC)];
+  const out = [];
+  vzorci.forEach((v, i) => {
+    if (ssign(pvred(odv, v)) !== smer) return;
+    const l = i ? nicl[i - 1] : null, d = i < nicl.length ? nicl[i] : null;
+    const zadnji = out.at(-1);
+    if (zadnji && zadnji.d && l && sjeEnak(zadnji.d, l)) zadnji.d = d;
+    else out.push({ l, d });
+  });
+  return out;
+}
 
 /** Naloga → opis predloge ali null. */
 export function funkcija(naloga) {
@@ -234,16 +263,23 @@ export function primerjajFunkcijo(naloga, odgovor) {
       return { izid: r.izid, lean: [...lean, ...r.lean] };
     }
     case "monotonost": {
+      // glagol v odgovoru mora biti glagol naloge (»pada na (2, ∞)« ni odgovor na »narašča«)
+      const g = /(?<!\p{L})(narašč\p{L}*|pad\p{L}*)/iu.exec(o);
+      if (g && !g[1].toLowerCase().startsWith(f.glagol === "narašča" ? "narašč" : "pad")) throw Error("drug glagol");
       const s = o.replace(/^\s*(?:f\s+)?(?:narašča|pada)\s+(?:na\s+(?:intervalu\s+)?|za\s+)?/i, "").replace(/^\s*na\s+(?:intervalu\s+)?/i, "");
-      const { iv, r } = mnozica(f.naloga, izIntervalov(s) ?? s);
-      if (r.izid === "enako") return { izid: "enako", lean };
-      // zaprti robovi: na [2, ∞) x^2 − 4x tudi narašča; točka sama (»x = 2«) ni interval naraščanja
-      const zaprta = primerjajMnozico(f.zaprta, iv, "x");
-      if (zaprta.izid === "enako") {
-        if (iv.some((t) => t.levo !== null && t.desno !== null && JSON.stringify(t.levo) === JSON.stringify(t.desno))) throw Error("točka");
-        return { izid: "enako", lean };
-      }
-      return { izid: r.izid, lean };
+      const iv = intervaliOdgovora(izIntervalov(s) ?? s, "x");
+      if (!iv) throw Error("odgovor ni množica");
+      const dani = iv.map((t) => ({ l: t.levo && izMeje(t.levo), d: t.desno && izMeje(t.desno) }));
+      if (dani.some((t) => t.l && t.d && sjeEnak(t.l, t.d))) throw Error("točka ni interval");
+      // enako: isti največji intervali; robna točka (ničla odvoda) je lahko vključena ali ne
+      const isti = (a, b) => (a === null ? b === null : b !== null && sjeEnak(a, b));
+      const ujema = dani.length === f.intervali.length && dani.every((t) => f.intervali.some((p) => isti(t.l, p.l) && isti(t.d, p.d)));
+      if (ujema) return { izid: "enako", lean };
+      // sicer sodba le, ko se množici razlikujeta na intervalu, ne le v posameznih točkah
+      const r = primerjajMnozico(f.naloga, iv, "x");
+      const celica = (c) => c.levo === null || c.desno === null || JSON.stringify(c.levo) !== JSON.stringify(c.desno);
+      if (r.izid !== "enako" && [...r.manjka, ...r.dodatne].some(celica)) return { izid: r.izid, lean };
+      throw Error("razlika le v točkah");
     }
     case "inverzna": {
       const m = /^\s*(?:f\s*\^\s*\{?\s*-\s*1\s*\}?|f⁻¹|f\s*\^\s*\(\s*-\s*1\s*\))\s*\(\s*x\s*\)\s*=\s*(.+)$|^\s*y\s*=\s*(.+)$/.exec(o);
@@ -273,7 +309,10 @@ export function primerjajFunkcijo(naloga, odgovor) {
         while (besede.length && POLNILO.test(besede[0])) besede.shift();
         const e = /^([xy])\s*=\s*(.+)$/.exec(besede.join(" "));
         if (!e) throw Error("del odgovora");
-        (e[1] === "x" ? xs : ys).push(vrednost(e[2]));
+        const v = vrednost(e[2]);
+        const seznam = e[1] === "x" ? xs : ys;
+        if (seznam.some((w) => enakaVrednost(w, v))) throw Error("ponovljena vrednost");
+        seznam.push(v);
       }
       const ujema = (prave, dane) => dane.every((d) => prave.some((p) => enakaVrednost(vrednost(vrStr(p)), d)));
       if (f.poli) {

@@ -111,3 +111,21 @@ test("premica skozi dve točki ali skozi točko vzporedno / pravokotno", () => {
 test("»narašča« ni parameter a (\\b ne pozna č, š, ž)", () => {
   assert.equal(sodbaBesedila("Na katerem intervalu narašča f(x) = x^2 - 4x?", "x > 2")?.del, "funkcije");
 });
+
+test("1. pregled: ponovljen pol, drug glagol, robovi in osamljene ničle odvoda, nerealne ničle, osnova logaritma", () => {
+  preveri([
+    ["Določi pole funkcije f(x) = 1/(x^2 - 9).", "x = 3, x = 3", null],
+    ["Določi pole funkcije f(x) = 1/(x^2 - 9).", "x = 3, x = -3", "enako"],
+    ["Na katerem intervalu narašča f(x) = x^2 - 4x?", "f pada na (2, ∞)", null],
+    ["Na katerem intervalu pada f(x) = x^2 - 4x?", "narašča na (-∞, 2)", null],
+    ["Na katerem intervalu narašča f(x) = x^3?", "x < 0 ali x > 0", null],
+    ["Na katerem intervalu narašča f(x) = x^3 - 3x?", "x < -1 ali x ≥ 1", "enako"],
+    ["Na katerem intervalu pada f(x) = 3x^4 - 4x^3?", "x < 1", "enako"],
+    ["Na katerem intervalu narašča f(x) = 3x^4 - 4x^3?", "[1, ∞)", "enako"],
+    ["Na katerem intervalu narašča f(x) = 3x^4 - 4x^3?", "x > 2", "manjka"],
+    ["Na katerem intervalu narašča f(x) = 3x^4 - 4x^3?", "x > 0", "odvec"],
+    ["Poišči ničle polinoma p(x) = x^3 - x^2 + x - 1.", "x = 1", null],
+    ["Poišči realne ničle polinoma p(x) = x^3 - x^2 + x - 1.", "x = 1", "enako"],
+    ["Določi definicijsko območje funkcije f(x) = log_1(x)", "x > 0", null],
+  ]);
+});
