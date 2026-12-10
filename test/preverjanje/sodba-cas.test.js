@@ -880,3 +880,13 @@ test("enaintrideseti pregled: dvojna neenačba v uniji in »a ± b« nista lažn
   // »x = ±3« ostane ujeta napaka (stepVerdict)
   assert.equal(vrsta(await prvo("Reši enačbo x^3 = -27. Dobil sem x = ±3")), "napacno");
 });
+
+test("najdba niti kalkulatorja (10. 12.): inštruktorjevo »kaj bi dobil, če bi …« je druga naloga: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [
+    ["Razstavi x^2 - 6x + 8", "(x - 3)^2", "Kaj bi dobil, če bi bilo zadnje število devet?"],
+    ["Razstavi x^2 - 6x + 8", "(x + 2)(x + 4)", "Kaj bi dobil, če bi bil pred šest iks plus?"],
+    ["Poenostavi (a + 2)^2 - a^2", "6a + 9", "Kaj bi dobil, če bi bila na mestu dvojke trojka?"],
+    ["Razstavi x^2 - 6x + 8", "(x - 3)^2", "What would you get if the last number were nine?"],
+  ]) assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Razstavi x^2 - 6x + 8", "(x - 3)^2"))?.verdict?.wrong, true);
+});
