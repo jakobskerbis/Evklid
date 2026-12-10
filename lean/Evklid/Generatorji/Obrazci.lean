@@ -15,7 +15,8 @@ Ni v Leanu: definicije (D = b² − 4ac, ρ = m/V …) in naravni zakoni (pV = n
 Leanu velja tudi brez njih (deljenje z 0 je v Leanu 0): izrek je tako le močnejši, pri šolskih pogojih pove isto.
 Potenčna pravila so dokazana za cele eksponente (a ≠ 0) in za realne (a > 0), odvod potence za realni eksponent
 (x > 0) in cel eksponent (x ≠ 0); nedoločeni integral pove obe smeri: dana funkcija je primitivna in vsaka
-primitivna funkcija je te oblike (na intervalu, kjer obrazec velja).
+primitivna funkcija je te oblike (na intervalu, kjer obrazec velja). Ožje od šole: Vieta za realni rešitvi,
+Newton–Leibniz za a ≤ b (za a > b sledi iz ∫_a^b = −∫_b^a), ∫xⁿ za negativni n le na x > 0.
 -/
 module
 
@@ -213,13 +214,17 @@ obrazec: »(x^n)' = nx^{n-1}« -/
 theorem odvod_potence (n x : ℝ) (hx : 0 < x) : HasDerivAt (fun x => x ^ n) (n * x ^ (n - 1)) x :=
   Real.hasDerivAt_rpow_const (Or.inl hx.ne')
 
+/-- Naraven eksponent, vsak x (tudi x = 0). -/
+theorem odvod_potence_naravna (n : ℕ) (x : ℝ) : HasDerivAt (fun x => x ^ n) (n * x ^ (n - 1)) x := by
+  simpa using hasDerivAt_pow n x
+
 /-- Cel eksponent (tudi negativen, npr. 4/x = 4x⁻¹), x ≠ 0. -/
 theorem odvod_potence_cela (n : ℤ) (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun x => x ^ n) (n * x ^ (n - 1)) x := by
   simpa using hasDerivAt_zpow n x (Or.inl hx)
 
 /-- obrazec: »(c)' = 0« -/
-theorem odvod_konstante (c x : ℝ) : deriv (fun _ : ℝ => c) x = 0 := deriv_const x c
+theorem odvod_konstante (c x : ℝ) : HasDerivAt (fun _ : ℝ => c) 0 x := hasDerivAt_const x c
 
 /-- Nedoločeni integral za naravni n: (x^{n+1}/(n+1) + C)' = xⁿ, in vsaka primitivna funkcija xⁿ je te oblike.
 Realni n ≠ −1 pri x > 0: `integral_potence_realno`.
@@ -278,21 +283,25 @@ theorem integral_kosinusa :
     (fun x => sin x + 0) G cos (fun x _ => hF 0 x) (fun x _ => hG x)
   exact ⟨C, fun x => by simpa using hC x (Set.mem_univ x)⟩
 
-/-- ln|x| + C je primitivna 1/x pri vsakem x ≠ 0; na x > 0 je vsaka primitivna te oblike (na x < 0 prav tako;
-na ℝ \ {0} je konstanta lahko na vsakem delu drugačna, zato obrat velja po intervalih).
+/-- ln|x| + C je primitivna 1/x pri vsakem x ≠ 0; na x > 0 in na x < 0 je vsaka primitivna te oblike (na ℝ \ {0} je
+konstanta lahko na vsakem delu drugačna, zato obrat velja po intervalih).
 obrazec: »\int \dfrac{1}{x}\,dx = \ln|x| + C« -/
 theorem integral_1_x :
     (∀ C x : ℝ, x ≠ 0 → HasDerivAt (fun x => Real.log |x| + C) (1 / x) x) ∧
-    ∀ G : ℝ → ℝ, (∀ x, 0 < x → HasDerivAt G (1 / x) x) → ∃ C, ∀ x, 0 < x → G x = Real.log |x| + C := by
+    (∀ G : ℝ → ℝ, (∀ x, 0 < x → HasDerivAt G (1 / x) x) → ∃ C, ∀ x, 0 < x → G x = Real.log |x| + C) ∧
+    ∀ G : ℝ → ℝ, (∀ x, x < 0 → HasDerivAt G (1 / x) x) → ∃ C, ∀ x, x < 0 → G x = Real.log |x| + C := by
   have hF : ∀ C x : ℝ, x ≠ 0 → HasDerivAt (fun x => Real.log |x| + C) (1 / x) x := by
     intro C x hx
     have h := (Real.hasDerivAt_log hx).add_const C
     simp only [Real.log_abs]
     simpa [one_div] using h
-  refine ⟨hF, fun G hG => ?_⟩
-  obtain ⟨C, hC⟩ := primitivna_do_konstante (Set.Ioi 0) isOpen_Ioi isPreconnected_Ioi
-    (fun x => Real.log |x| + 0) G (fun x => 1 / x) (fun x hx => hF 0 x (ne_of_gt hx)) hG
-  exact ⟨C, fun x hx => by simpa using hC x hx⟩
+  refine ⟨hF, fun G hG => ?_, fun G hG => ?_⟩
+  · obtain ⟨C, hC⟩ := primitivna_do_konstante (Set.Ioi 0) isOpen_Ioi isPreconnected_Ioi
+      (fun x => Real.log |x| + 0) G (fun x => 1 / x) (fun x hx => hF 0 x (ne_of_gt hx)) hG
+    exact ⟨C, fun x hx => by simpa using hC x hx⟩
+  · obtain ⟨C, hC⟩ := primitivna_do_konstante (Set.Iio 0) isOpen_Iio isPreconnected_Iio
+      (fun x => Real.log |x| + 0) G (fun x => 1 / x) (fun x hx => hF 0 x (ne_of_lt hx)) hG
+    exact ⟨C, fun x hx => by simpa using hC x hx⟩
 
 /-- Newton-Leibniz: a ≤ b, F zvezna na [a, b], F' = f na (a, b), f integrabilna ⇒ ∫_a^b f = F(b) − F(a).
 obrazec: »\int_a^b f(x)\,dx = F(b) - F(a)« -/
@@ -433,6 +442,13 @@ example : ∃ C, ∀ x ∈ Set.univ, (fun x : ℝ => x ^ 2 + 5) x = (fun x : ℝ
     (fun x => 2 * x) (fun x _ => by simpa using hasDerivAt_pow 2 x)
     (fun x _ => by simpa using (hasDerivAt_pow 2 x).add_const 5)
 example := (integral_potence_realno 0.5 (by norm_num)).1 0 4 (by norm_num)
+example := (integral_potence_realno 0.5 (by norm_num)).2 (fun x : ℝ => x ^ ((0.5 : ℝ) + 1) / ((0.5 : ℝ) + 1) + 5)
+  ((integral_potence_realno 0.5 (by norm_num)).1 5)
+example := (integral_potence 2).2 (fun x : ℝ => x ^ (2 + 1) / ((2 : ℕ) + 1 : ℝ) + 5) ((integral_potence 2).1 5)
+example := integral_sinusa.2 (fun x => -cos x + 5) (integral_sinusa.1 5)
+example := integral_kosinusa.2 (fun x => sin x + 5) (integral_kosinusa.1 5)
+example := integral_1_x.2.1 (fun x => Real.log |x| + 5) (fun x hx => integral_1_x.1 5 x (ne_of_gt hx))
+example := integral_1_x.2.2 (fun x => Real.log |x| + 5) (fun x hx => integral_1_x.1 5 x (ne_of_lt hx))
 example : (fun t : ℝ => 10 * t ^ 2 / 2) 3 = 10 * 3 ^ 2 / 2 :=
   prosti_pad_pot 10 (fun t => 10 * t ^ 2 / 2) (fun t => 10 * t)
     (fun t => by simpa using (hasDerivAt_id t).const_mul (10 : ℝ))

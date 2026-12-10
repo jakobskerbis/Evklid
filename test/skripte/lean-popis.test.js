@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev } from "../../scripts/lean-popis.mjs";
+import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev, brezPrimera } from "../../scripts/lean-popis.mjs";
 
 test("trditve lekcije: vrstice z matematično relacijo, brez glave, podatkov in zgolj približkov", () => {
   const md = [
@@ -36,7 +36,8 @@ test("dokazana: citat izreka v vrstici (presledki niso pomembni)", () => {
 test("popis: vsa področja imajo števec, dokazanih ni več kot trditev", async () => {
   const p = await popis();
   for (const k of ["MAT", "FIZ", "KEM", "pravila jedra (navedena v sodbi)"]) assert.ok(p[k]?.trditev > 0, k);
-  for (const [k, v] of Object.entries(p)) if (typeof v === "object") assert.ok(v.dokazanih <= v.trditev, k);
+  for (const [k, v] of Object.entries(p)) if (typeof v === "object" && "trditev" in v) assert.ok(v.dokazanih <= v.trditev, k);
+  assert.ok(p.generatorjevBrezObrazca.UNI > 0); // vrzel ostane vidna
   assert.ok(p.izrekovJedra >= p["pravila jedra (navedena v sodbi)"].trditev);
   assert.ok(p.MAT.dokazanih > 0);
   assert.ok(p["obrazci generatorjev MAT"]?.dokazanih > 0);
@@ -49,6 +50,10 @@ test("obrazci generatorjev: splošen obrazec ima relacijo in nima danih števil"
   assert.equal(splosenObrazec("v = 2{,}5 \\cdot 4"), false);
   assert.equal(splosenObrazec("\\text{ploščina = dolžina krat širina}"), false);
   assert.equal(splosenObrazec(["a = b"]), false);
+  // stopinje in odstotki so del obrazca, ne dani podatki; pretvorba enot ostane izločena
+  assert.equal(splosenObrazec("\\alpha + \\beta + \\gamma = 180^\\circ"), true);
+  assert.equal(splosenObrazec("p = \\dfrac{d}{c} \\cdot 100\\,\\%"), true);
+  assert.equal(splosenObrazec("1\\,\\mathrm{km} = 1000\\,\\mathrm{m}"), false);
 });
 
 test("citati Leana: »obrazec:« je dokazan, »iz:« je definicija, presledki niso pomembni", () => {
@@ -79,6 +84,35 @@ test("citati Leana: komentar, docstring brez izreka in »iz:« brez »obrazec:«
   const { dokazani, definicije } = citatiIzLeana(src);
   assert.equal(dokazani.size, 0);
   assert.equal(definicije.size, 0);
+});
+
+test("citati Leana: zakomentiran izrek, vrstični komentar in besedilo za #exit ne štejejo", () => {
+  const src = [
+    "-- /-- obrazec: »a = b« -/ theorem x : True := trivial",
+    "/- /-- obrazec: »c = d« -/",
+    "theorem y : True := trivial -/",
+    "#exit",
+    "/-- obrazec: »e = f« -/",
+    "theorem z : True := trivial",
+  ].join("\n");
+  assert.equal(citatiIzLeana(src).dokazani.size, 0);
+});
+
+test("Generatorji: vsak izrek s predpostavkami ima primer izpolnljivosti; »iz:« le s seznama definicij", () => {
+  const dir = path.join(import.meta.dirname, "..", "..", "lean", "Evklid", "Generatorji");
+  // vsaka nova definicija ali zakon (»iz:«) se doda sem, da je izločitev iz imenovalca vidna v pregledu
+  const DOVOLJENE_DEFINICIJE = [
+    "M=\\dfrac{m}{n}", "V=n\\cdotV_m", "c=\\dfrac{n}{V}", "pV=nRT", "v=\\dfrac{s}{t}", "P=\\dfrac{Q}{t}",
+    "c=\\lambda\\nu", "U=R\\cdotI",
+  ];
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".lean"))) {
+    const src = fs.readFileSync(path.join(dir, f), "utf8");
+    assert.deepEqual(brezPrimera(src), [], f);
+    for (const d of citatiIzLeana(src).definicije) assert.ok(DOVOLJENE_DEFINICIJE.includes(d), `${f}: »iz: ${d}« ni na seznamu`);
+  }
+  // izrek s predpostavko brez primera pade
+  assert.deepEqual(brezPrimera("theorem t (x : ℝ) (hx : 0 < x) : 0 ≤ x := hx.le\nexample : (1 : ℝ) = 1 := rfl"), ["t"]);
+  assert.deepEqual(brezPrimera("theorem t (x : ℝ) (hx : 0 < x) : 0 ≤ x := hx.le\nexample : (0 : ℝ) ≤ 1 := t 1 (by norm_num)"), []);
 });
 
 test("vsak obrazec in vsaka definicija v lean/Evklid/Generatorji je dobesedno obrazec generatorja", async () => {

@@ -70,7 +70,9 @@ pod »Pokaži formulo« (polje `formula`), so dokazani v `lean/Evklid/Generatorj
 obrazec dobesedno: `obrazec: »<niz iz polja formula>«`; kadar obrazec izhaja iz definicije ali naravnega zakona
 (n = m/M, U = R·I …), ta stoji kot `iz: »…«` in se v popisu ne šteje za trditev. Enote niso del izreka (model ℝ).
 `node scripts/lean-popis.mjs` šteje različne splošne obrazce in dokazane; `test/skripte/lean-popis.test.js` zavrne
-citat, ki ni obrazec nobenega generatorja. Pravila zgoraj (primer izpolnljivosti, `--wfail`, aksiomi) veljajo.
+citat, ki ni obrazec nobenega generatorja, izrek s predpostavkami brez `example` (ista presoja kot
+`scripts/lean-lekcije.mjs`) in `iz:`, ki ni na seznamu dovoljenih definicij v testu. Šteje samo docstring javnega
+izreka (komentarji, nizi in besedilo za `#exit` ne). `--wfail` in aksiomi veljajo kot drugod (`lean.yml`).
 
 ## Lekcije (L2)
 

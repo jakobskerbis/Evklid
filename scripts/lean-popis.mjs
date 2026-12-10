@@ -19,6 +19,7 @@
 // Uporaba: node scripts/lean-popis.mjs [--json]
 import fs from "node:fs";
 import path from "node:path";
+import { deklaracije, jePredpostavka, implikacija, uporabi } from "./lean-lekcije.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const LEKCIJE = path.join(ROOT, "content", "lessons");
@@ -74,18 +75,23 @@ const PODROCJE = (vir) => {
 const DANA_STEVILA = /\d{2,}|\d(?:[.,]|\{,\})\d/;
 const RELACIJA_OBRAZCA = /(?<![\\a-zA-Z])(?:=|<|>|≤|≥|≠|⇒|⇔|≡|→)|\\(?:le|ge|leq|geq|neq|ne|lt|gt|Rightarrow|Leftrightarrow|iff|equiv|implies|mapsto|to)(?![a-zA-Z])/;
 /** Ali je obrazec splošen (trditev z relacijo, ne izračun z danimi števili). */
+// stopinje (180°, 360°) in odstotki (· 100 %) so del splošnega obrazca, ne dani podatki
+const STALNA_STEVILA = /\d+\s*\^\s*\{?\s*\\circ\s*\}?|\\cdot\s*100\s*\\?%?(?!\d)|100\s*\\%/g;
 export function splosenObrazec(f) {
-  return typeof f === "string" && RELACIJA_OBRAZCA.test(f.replace(/\\text\{[^}]*\}/g, "")) && !DANA_STEVILA.test(f);
+  return typeof f === "string" && RELACIJA_OBRAZCA.test(f.replace(/\\text\{[^}]*\}/g, "")) && !DANA_STEVILA.test(f.replace(STALNA_STEVILA, "°"));
 }
 
-/** Različni splošni obrazci vseh generatorjev: Map obrazec (brez presledkov) → predmet (MAT/FIZ/KEM/UNI/drugo) prvega generatorja. */
+/** Različni splošni obrazci vseh generatorjev: Map obrazec (brez presledkov) → predmet (MAT/FIZ/KEM/UNI/drugo) prvega
+ * generatorja. Map ima še `brezObrazca`: { predmet: število generatorjev, ki ne pokažejo nobenega splošnega obrazca }. */
 export async function obrazciGeneratorjev() {
   const { GENERATORS, generateTask } = await import(path.join(ROOT, "server", "practice", "index.js"));
   const out = new Map();
+  out.brezObrazca = {};
   for (const g of GENERATORS) {
     const tema = String((g.topics || [])[0] || "?");
     const p = tema.split("-")[0];
     const predmet = ["MAT", "FIZ", "KEM", "UNI"].includes(p) ? p : "drugo";
+    let ima = false;
     for (let raven = 1; raven <= 3; raven++) {
       for (let seme = 1; seme <= 40; seme++) {
         let t;
@@ -96,25 +102,48 @@ export async function obrazciGeneratorjev() {
         }
         for (const f of [].concat(t?.formula || [])) {
           // isti obrazec z drugačnimi presledki je ena trditev
-          if (splosenObrazec(f) && !out.has(normaliziraj(f))) out.set(normaliziraj(f), predmet);
+          if (!splosenObrazec(f)) continue;
+          ima = true;
+          if (!out.has(normaliziraj(f))) out.set(normaliziraj(f), predmet);
         }
       }
     }
+    if (!ima) out.brezObrazca[predmet] = (out.brezObrazca[predmet] || 0) + 1;
   }
   return out;
 }
 
 /** Citati »obrazec: »…«« (dokazani) in »iz: »…«« (definicije, zakoni) iz besedila Leana. Šteje samo docstring
- * (`/-- … -/`), ki mu takoj sledi `theorem` ali `lemma`; »iz:« šteje samo ob »obrazec:« v istem docstringu (sicer bi
- * osamljen »iz:« ali komentar skril pravo trditev iz imenovalca). */
+ * javnega izreka (razčlenjevalnik iz scripts/lean-lekcije.mjs: komentarji in nizi so zakriti, zakomentiran izrek ne
+ * šteje; besedilo za `#exit` se ne prevede, zato ne šteje); »iz:« šteje samo ob »obrazec:« v istem docstringu (sicer bi
+ * osamljen »iz:« skril pravo trditev iz imenovalca). */
 export function citatiIzLeana(src) {
   const dokazani = new Set(), definicije = new Set();
-  for (const d of src.matchAll(/\/--((?:(?!-\/)[\s\S])*)-\/\s*(?:@\[[^\]]*\]\s*)?(?:theorem|lemma)\s/g)) {
-    const vrstice = [...d[1].matchAll(/^\s*(obrazec|iz):\s*»(.+)«/gm)];
+  const izhod = src.search(/^#exit\b/m);
+  for (const d of deklaracije(izhod >= 0 ? src.slice(0, izhod) : src)) {
+    if (d.vrsta !== "theorem" || d.privatno || !d.doc) continue;
+    const vrstice = [...d.doc.text.matchAll(/^\s*(obrazec|iz):\s*»(.+)«/gm)];
     if (!vrstice.some((m) => m[1] === "obrazec")) continue;
     for (const m of vrstice) (m[1] === "obrazec" ? dokazani : definicije).add(normaliziraj(m[2]));
   }
   return { dokazani, definicije };
+}
+
+/** Izreki s predpostavkami (ali »→« v sklepu), ki nimajo primera izpolnljivosti: `example` brez lastnih predpostavk, ki
+ * izrek uporabi na argumentih (docs/lean.md; isto pravilo kot scripts/lean-lekcije.mjs za lekcije). */
+export function brezPrimera(src) {
+  const decl = deklaracije(src);
+  const sprem = (d) => new Set(d.binderji.flatMap((b) => b.imena));
+  const hip = (d) => (b) => jePredpostavka(b, sprem(d));
+  const primeri = decl.filter((d) => {
+    if (d.vrsta !== "example") return false;
+    const telo = d.koda.slice(d.telo - d.start + 2).trimStart();
+    return !d.binderji.some(hip(d)) && !implikacija(d.izjava, ["∧"]) && !/^(?:fun|λ)(?![\p{L}\p{N}_'!?])/u.test(telo);
+  });
+  return decl
+    .filter((t) => t.vrsta === "theorem" && !t.privatno && (t.binderji.some(hip(t)) || implikacija(t.izjava)))
+    .filter((t) => !primeri.some((e) => uporabi(e.koda, t, e.ns, sprem(t))))
+    .map((t) => t.ime);
 }
 
 function citatiObrazcev() {
@@ -156,6 +185,7 @@ export async function popis() {
   const { dokazani, definicije } = citatiObrazcev();
   const obrazci = await obrazciGeneratorjev();
   podrocja.definicijGeneratorjev = 0;
+  podrocja.generatorjevBrezObrazca = obrazci.brezObrazca;
   for (const [f, predmet] of obrazci) {
     if (definicije.has(normaliziraj(f))) {
       podrocja.definicijGeneratorjev++;
@@ -185,13 +215,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log("področje\ttrditev\tdokazanih\tdelež (večje je boljše)\tlekcij z dokazom");
     let vs = 0, ds = 0;
     for (const [k, v] of Object.entries(p).sort()) {
-      if (typeof v !== "object") continue;
+      if (typeof v !== "object" || !("trditev" in v)) continue; // števci, ne področja
       vs += v.trditev;
       ds += v.dokazanih;
       const l = v.lekcij ? `${v.lekcijZDokazom}/${v.lekcij}` : "–";
       console.log(`${k}\t${v.trditev}\t${v.dokazanih}\t${((100 * v.dokazanih) / v.trditev).toFixed(1)} %\t${l}`);
     }
     console.log(`skupaj\t${vs}\t${ds}\t${((100 * ds) / vs).toFixed(1)} %`);
+    const brez = Object.entries(p.generatorjevBrezObrazca).map(([k, n]) => `${k} ${n}`).join(", ");
+    console.log(`(generatorji brez splošnega obrazca, njihove trditve še niso v popisu: ${brez})`);
     console.log(`(obrazcev generatorjev, ki so definicija ali naravni zakon (»iz:«) in niso trditev: ${p.definicijGeneratorjev})`);
     console.log(`(izrekov v lean/Evklid/Jedro/MaturaVR.lean: ${p.izrekovJedra}; sodba jih navaja ${p["pravila jedra (navedena v sodbi)"].trditev}; pregled zvestobe šolski matematiki je še odprt)`);
   }
