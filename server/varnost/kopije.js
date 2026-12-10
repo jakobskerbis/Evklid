@@ -112,7 +112,7 @@ export function pocistiStare(dbFile, now = new Date()) {
   if (fs.existsSync(dir))
     for (const x of fs.readdirSync(dir))
       if (leftover(x) && fs.existsSync(path.join(dir, x)) && !delBaze(x) && now - fs.statSync(path.join(dir, x)).mtimeMs > SAVED_DAYS * 24 * HOUR) {
-        for (const ext of ["", "-wal", "-shm"]) fs.rmSync(path.join(dir, x + ext), { force: true });
+        for (const ext of ["-wal", "-shm", ""]) fs.rmSync(path.join(dir, x + ext), { force: true }); // -wal pred bazo: nikoli sama -wal
         n++;
       }
   // Seznam izbrisov: zapisi, starejši od IZBRISI_DNI, se pobrišejo tudi brez novih izbrisov in brez R2. Pokvarjene

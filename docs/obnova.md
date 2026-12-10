@@ -66,18 +66,25 @@ v `…-sirota-wal-*`.
 
 Strežnik se namerno **ne zažene** (Logs: »strežnik se ne zažene, da ne ustvari prazne baze«), če baze ni, ob njej pa
 je `<baza>.pred-obnovo-*` brez dnevnika (obnova starejše različice, prekinjena med koraki), ali če je dnevnik
-pokvarjen. Prej bi v tem primeru tiho nastala prazna baza. Takrat v Render → Shell (na Renderju `/var/data`; `<čas>` je
-najnovejši v izpisu `ls`):
+pokvarjen. Prej bi v tem primeru tiho nastala prazna baza. Takrat v Render → Shell (na Renderju `/var/data`):
 
 ```
-cd /var/data && ls -la evklid.db*
-mv evklid.db.pred-obnovo-<čas> evklid.db
-mv evklid.db.pred-obnovo-<čas>-wal evklid.db-wal   # samo, če obstaja
-mv evklid.db.pred-obnovo-<čas>-shm evklid.db-shm   # samo, če obstaja
+cd /var/data && ls -la evklid.db* && cat evklid.db.obnova.json
 ```
 
-Pri pokvarjenem dnevniku `evklid.db.obnova.json` najprej preberi (`cat`) in ga po zgornjih premikih pobriši. Nato
-Restart service. `scripts/obnovi-kopijo.js` brez baze ne dela; obnovo iz kopije pripravi šele, ko je baza spet na mestu.
+- **`evklid.db` obstaja** (pokvarjen dnevnik pred prvim premikom): baza je cela; samo pobriši dnevnik
+  (`rm evklid.db.obnova.json`). Ničesar ne premikaj čez `evklid.db`.
+- **`evklid.db` ne obstaja:** vrni shranjeno bazo, ki jo navaja dnevnik (polje `saved`), sicer najnovejšo
+  `evklid.db.pred-obnovo-<čas>` iz izpisa `ls`. `mv -n` nikoli ne prepiše obstoječe datoteke:
+
+```
+mv -n evklid.db.pred-obnovo-<čas> evklid.db
+mv -n evklid.db.pred-obnovo-<čas>-wal evklid.db-wal   # samo, če obstaja
+mv -n evklid.db.pred-obnovo-<čas>-shm evklid.db-shm   # samo, če obstaja
+rm -f evklid.db.obnova.json
+```
+
+Nato Restart service. `scripts/obnovi-kopijo.js` brez baze ne dela; obnovo iz kopije pripravi šele, ko je baza spet na mestu.
 Če Shell ni dosegljiv, ker se storitev ne zažene, ga odpre začasni Start Command, ki ne zažene strežnika
 (npr. `sleep 3600`; po popravku nastavitev vrni).
 
