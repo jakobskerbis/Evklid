@@ -57,10 +57,10 @@ const crke = (beseda) => [...beseda].reduce((m, c) => m.set(c, (m.get(c) || 0) +
 const BESEDILNE = [
   // kombinacije: izbira k-članske skupine (vrstni red ni pomemben)
   [/^Na koliko načinov lahko iz (\d+) (?:dijakov|učencev|oseb|ljudi|igralcev|članov|tekmovalcev) izberemo (\d+)-člansko (?:komisijo|skupino|ekipo|delegacijo)\?$/u,
-    (m) => (Number(m[2]) <= Number(m[1]) && Number(m[2]) >= 1 ? { izraz: `C(${m[1]}, ${m[2]})`, podrocje: "kombinatorika" } : null)],
+    (m) => (Number(m[2]) <= Number(m[1]) && Number(m[2]) >= 1 ? { izraz: `C(${m[1]}, ${m[2]})`, podrocje: "kombinatorika", oznake: STEVILO_NACINOV } : null)],
   // permutacije s ponavljanjem: premetavanje črk besede
   [/^Koliko različnih besed(?: \(tudi nesmiselnih\))? (?:dobimo|lahko sestavimo) s premetavanjem (?:vseh )?črk besede ([A-ZČŠŽ]{2,10})\?$/u,
-    (m) => ({ izraz: `${m[1].length}!/(${[...crke(m[1]).values()].map((k) => `${k}!`).join("*")})`, podrocje: "kombinatorika" })],
+    (m) => ({ izraz: `${m[1].length}!/(${[...crke(m[1]).values()].map((k) => `${k}!`).join("*")})`, podrocje: "kombinatorika", oznake: STEVILO_NACINOV })],
   // dve kocki, vsota pik
   [/^Vržemo dve (?:igralni )?kocki\. Kolikšna je verjetnost, da je vsota pik (\d+)\?$/u, (m) => {
     const v = Number(m[1]);
@@ -105,6 +105,8 @@ const BESEDILNE = [
   }],
 ];
 
+// število načinov: »N = 120«, »n = 120« (ne »P = 120«, »x = 120«)
+const STEVILO_NACINOV = ["N", "n", "k", "K", "m", "M"];
 /** Besedilna naloga → { izraz, podrocje, potenca } ali null (naloga ni v nobeni predlogi). */
 export function besedilna(naloga) {
   const s = String(naloga).replace(/\s+/g, " ").trim();
@@ -176,4 +178,26 @@ export function verigaOdgovora(odgovor) {
     }
   }
   return imaOznako ? `${deli[0].trim()} = ${zadnji.trim()}` : zadnji.trim();
+}
+
+/** Ali odgovor vsebuje neporačunan račun s samimi števili (»4·π·3^2«, »3 + 6«, »(3 - 1)/(4 - 2)«, »720/6«, »6 + 3«)?
+ * Pravo število, zapisano z napačnim računom, ne pokaže pravega postopka: tak odgovor nikoli ne dobi »enako«.
+ * Poenostavljene oblike ostanejo: »3/8«, »2√3«, »3 + 2√2«, »3 + 4i«, »y = 2x - 1«, »x/2 + 1«. */
+const STEVILO = String.raw`(?<![\w.,√^/])\d+(?:[.,]\d+)?(?:\/\d+)?`;
+const NEPORACUNANO = [
+  /\(\s*-?\d+(?:[.,]\d+)?(?:\s*[/+\-·*:^]\s*-?\d+(?:[.,]\d+)?)+\s*\)/, // »4/(1/2)«: oklepaj s samim računom
+  new RegExp(String.raw`${STEVILO}\s*[+\-·*:]\s*\(?\s*-?\d+(?:[.,]\d+)?(?![\w.,√π(^\d])`), // »3 + 6«, »3·7«, »(3 - 1)«
+  /(?<![\w^])\d+(?:[.,]\d+)?\s*\^\s*\(?\s*-?\d/, // »3^2« (potenca števila)
+  /\d\s*[·*]\s*(?:π|√|sqrt)|(?:π|\))\s*[·*]\s*\(?\d/, // »4·π«, »π·3«, »(…)·2«
+];
+export function neporacunano(odgovor) {
+  const s = String(odgovor);
+  if (NEPORACUNANO.some((re) => re.test(s))) return true;
+  // neokrajšan ulomek dveh števil (»720/6«, »4/2«)
+  for (const m of s.matchAll(/(?<![\w.,√^/])(\d+)\s*\/\s*(\d+)(?![\d.,])/g)) {
+    let [a, b] = [BigInt(m[1]), BigInt(m[2])];
+    while (b) [a, b] = [b, a % b];
+    if (a !== 1n) return true;
+  }
+  return false;
 }

@@ -12,7 +12,7 @@ import { primerjajParameter } from "./parameter.js";
 import { primerjajKompleksno } from "./kompleksne.js";
 import { primerjajVrednost } from "./vrednosti.js";
 import { razumeNalogo } from "./zaprto.js";
-import { preoblikuj, prepoznaBesedilno, primerjajBesedilno, verigaOdgovora } from "./predloge.js";
+import { preoblikuj, prepoznaBesedilno, primerjajBesedilno, verigaOdgovora, neporacunano } from "./predloge.js";
 
 export const jedroBesediloOn = () => process.env.EVKLID_JEDRO_BESEDILO === "1";
 export const stevecBesedila = { klicev: 0, odloceno: 0, brezSodbe: 0, nepricakovanih: 0 };
@@ -138,6 +138,10 @@ export function sodbaBesedila(naloga, odgovor) {
     const r2 = ena(a, b, veriga);
     if (!r2 || r2.izid !== r.izid) r = null;
   }
+  // tudi brez verige: »V = 4·π·3^2« (napačen obrazec, prava vrednost) ni »pravilno« (bere se zapis, kot ga je napisal učenec)
+  // pri stožnicah je kvadrat števila običajen zapis (»(x - 1)^2 + (y + 2)^2 = 3^2«, »x^2/5^2«)
+  const zapis = r?.del === "stoznice" ? o.replace(/(?<![\w^])\d+\s*\^\s*2(?![\d.,])/g, "a") : o;
+  if (r && r.izid === "enako" && neporacunano(zapis)) r = null;
   if (!r) {
     stevecBesedila.brezSodbe++;
     return null;

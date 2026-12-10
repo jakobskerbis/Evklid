@@ -158,3 +158,31 @@ test("pregled 2: pravo število po napačnem postopku v vseh delih jedra ni »pr
   assert.equal(sodbaBesedila("Izračunaj ploščino kvadrata s stranico 2 cm.", "P = " + "1 + ".repeat(50000) + "1"), null);
   assert.ok(Date.now() - t0 < 50);
 });
+
+test("pregled 3: neporačunan račun s pravo vrednostjo (brez verige) ni »pravilno«", () => {
+  const BREZ = [
+    ["Izračunaj prostornino krogle s polmerom 3 cm.", "V = 4·π·3^2 cm³"],
+    ["Izračunaj površino krogle s polmerom 3 cm.", "P = π·3^3·4/3"],
+    ["Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = π·3·4 cm³"],
+    ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(3, 0), C(0, 6).", "S = 3 + 6"],
+    ["Izračunaj ploščino kvadrata s stranico 2 cm.", "P = 2 + 2 cm²"],
+    ["Trapez ima osnovnici 3 cm in 1 cm ter višino 2 cm. Izračunaj ploščino.", "P = (3 + 1)/2 + 2"],
+    ["Izračunaj smerni koeficient premice skozi A(1, 2) in B(3, 4).", "k = (3 - 1)/(4 - 2)"],
+    ["Izračunaj vsoto geometrijske vrste z a1 = 4 in q = 1/2.", "S = 4/(1/2)"],
+    ["Izračunaj ∫_0^2 x^2 dx.", "16/6"],
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "(x - 1)^2 + (y + 2)^2 = 6 + 3"],
+    // število načinov z oznako, ki ni število (»P = 120« je ploščina ali verjetnost)
+    ["Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "P = 120"],
+    ["Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "x = 120"],
+  ];
+  for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, `${n} | ${o}`);
+  // poenostavljene oblike ostanejo
+  const ENAKO = [
+    ["Izračunaj prostornino krogle s polmerom 3 cm.", "V = 36π cm³"],
+    ["Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "N = 120"],
+    ["Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "120"],
+    ["Izračunaj vsoto geometrijske vrste z a1 = 4 in q = 1/2.", "S = 8"],
+    ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "(x - 1)^2 + (y + 2)^2 = 3^2"],
+  ];
+  for (const [n, o] of ENAKO) assert.equal(izid(n, o), "enako", `${n} | ${o}`);
+});
