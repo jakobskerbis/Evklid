@@ -55,3 +55,17 @@ test("vmesni rezultat, vprašanje po delu, zaokrožitev, vzorčni odklon, pravo 
   ];
   for (const [t, n, p] of brez) assert.equal(await sodi(t, n, p), null, `${t} | ${p}`);
 });
+
+test("33. pregled: pogoj z besedami, dodatna poved, ena pot, napačna metoda: brez sodbe", { skip }, async () => {
+  for (const n of [
+    "Izračunaj povprečje pozitivnih ocen: 5, 4, 1, 3, 5.",
+    "Ocene: 2, 3, 1, 5, 5, 4, 1. Izračunaj povprečje brez najslabše ocene.",
+    "Na začetku je 64 bakterij, vsako uro se njihovo število podvoji. Ob koncu vsake ure pa četrtina vseh bakterij odmre. Koliko jih je po 3 urah?",
+    "Kateti pravokotnega trikotnika merita 3 cm in 4 cm. Obe kateti podaljšamo na dvakratno dolžino. Koliko meri nova hipotenuza?",
+    "Avto vozi iz kraja A v kraj B s hitrostjo 60 km/h, nazaj pa s hitrostjo 40 km/h. Kolikšna je povprečna hitrost na poti nazaj?",
+    "Avto vozi iz kraja A v kraj B s hitrostjo 60 km/h, nazaj pa po dvakrat daljši poti s hitrostjo 90 km/h. Kolikšna je povprečna hitrost?",
+  ]) assert.equal(resiBesedilo(n), null, n);
+  assert.equal(await sodi("Me = (1 + 9)/2 = 5", "Izračunaj mediano podatkov: 3, 7, 1, 9, 5."), null);
+  assert.equal(await sodi("x̄ = (2 + 8)/2 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."), null);
+  assert.equal((await sodi("x̄ = (2 + 4 + 6 + 8)/4 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."))?.status, "pravilno");
+});

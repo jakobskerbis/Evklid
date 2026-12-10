@@ -31,6 +31,7 @@ function navaden(text) {
 
 // učenec dvomi, zavrača, preverja ali navaja drug vir: brez sodbe
 const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L}*|ampak|vendar|toda|če|bi|morda|mogoče|recimo|denimo|predpostav\p{L}*|knjig\p{L}*|piše|pravi|učitelj\p{L}*|sošol\p{L}*|preizkus\p{L}*|preveri\p{L}*|kandidat\p{L}*|primer\p{L}*|pogoj\p{L}*|odpade|odpadeta|ustreza|velja|izloč\p{L}*|zavrž\p{L}*|približn\p{L}*|okrog|pribl)(?!\p{L})|≠|!=|\?|≈/iu;
+const PODPRIMER = /faktor|oklepaj|(?<!\p{L})(?:prv|drug|tretj|četrt)\p{L}*|horner|razcep|možnost|substituc\p{L}*|uvedem\p{L}*|vstavi\p{L}*|(?<![a-zA-Z])[a-zA-Z]\s*\(\s*[-−]?\d/iu;
 const NALOGA_V_KORAKU = /(?<!\p{L})(?:reši|izračunaj|poenostavi|naloga|sistem\p{L}*|poišči|določi)(?!\p{L})/iu;
 // besede za končnim zapisom, ki ne spremenijo trditve (»…, obe sta rešitvi«, »… in to je edina rešitev«)
 const REP = /^(?:to|je|sta|so|obe|oba|edina|edini|rešitev|rešitvi|rešitve|vse|torej|zato|končno)$/iu;
@@ -255,6 +256,10 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
       note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's final answer with the task: ${finding}. Only this final answer was checked, not every line before it.\n${RIGHT_RULES}\n</${NOTE_TAG}>` } };
   }
   if (izpusceno) return null;
+  // podprimer (33. pregled): »Prvi faktor: x − 3 = 0, torej x = 3«, »p(1) = 0, torej x = 1«, »x2 = 2, x3 = 3« pri kubični;
+  // sodba »napačno«/»nepopolno« le, ko je vse pred odgovorom enakovredno nalogi in so oznake 1 … n
+  const oznake = kon.map((u) => u.oznaka).filter(Boolean).map(Number);
+  if (PODPRIMER.test(t) || (oznake.length && (oznake.length < 2 || oznake.some((o, i) => o !== i + 1))) || !(await prejCisto(prej, nal, cas, rok))) return null;
   if (r.vrsta === "izguba") {
     const finding = `the student's final answer »${zapis}« is incomplete for the task »${nal.s}«: ${r.why}`;
     return { verdict: { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "resitev",

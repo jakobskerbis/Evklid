@@ -43,7 +43,9 @@ function funkcije(naloga) {
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
     const izraz = m[2].trim();
     // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)
-    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
+    if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
+      // »1/2x« (½·x ali 1/(2x)) in kotne funkcije (stopinje ali radiani) sta dvoumna (33. pregled)
+      /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
     else out[m[1]] = izraz;
   }
   return out;
@@ -152,7 +154,8 @@ function resnica(ime, ctx) {
   if (ime === "d") {
     // »d« je razdalja le, ko naloga sprašuje po razdalji med natanko dvema točkama (sicer diferenca zaporedja)
     const t = Object.values(ctx.vek.tocke);
-    return t.length === 2 && /razdalj/i.test(ctx.naloga) && !/zaporedj/i.test(ctx.naloga) ? razdalja(t[0], t[1]) : null;
+    // razdalja točke od izhodišča, osi, premice; razpolovišče: druga količina (33. pregled)
+    return t.length === 2 && /razdalj/i.test(ctx.naloga) && !/zaporedj|izhodišč|(?<!\p{L})os(?:i|eh)?(?!\p{L})|abscis|ordinat|razpolovišč|središč|premic|ravnin|težišč/iu.test(ctx.naloga) ? razdalja(t[0], t[1]) : null;
   }
   return null;
 }
@@ -192,6 +195,48 @@ const POIMENSKE = /^(?:§|odvod\p{L}*|funkcij\p{L}*|diskriminant\p{L}*|člen\p{L
 const DELNO = /(?<!\p{L})(?:prv\p{L}*|posamezn\p{L}*|notranj\p{L}*|zunanj\p{L}*|potenc\p{L}*|dvakrat|v\s+točk\p{L}*|rezultat\p{L}*|tvoj\p{L}*|ničl\p{L}*|stacionar\p{L}*|tangent\p{L}*|ekstrem\p{L}*|naklon\p{L}*|del|dela|delu|faktoriz\p{L}*|primer\p{L}*|denimo|recimo|nov\p{L}*|drug\p{L}* funkcij\p{L}*)(?!\p{L})/iu;
 // več vprašanj v nalogi (»Odvajaj … Koliko je f'(2)?«): ključna beseda ne zadošča
 const VPRASALNE = /(?<!\p{L})(?:izračunaj|določi|zapiši|reši|odvajaj|poišči|koliko)(?!\p{L})/giu;
+// Vprašanje po natanko tej količini (33. pregled): »Izračunaj f(1) in f(2)«, »2·f(1) + 3«, »f(g(1))«, »vsoto členov od a5
+// do a10«, »splošni člen«, »razdaljo točke A od izhodišča« niso vprašanje po f(1), a10, s5 ali |AB|. Edini glagol vprašanja,
+// za njim zaprt vzorec za vrsto količine.
+const ZACETEK = /(?<!\p{L})(?:izračunaj|določi|zapiši|poišči|odvajaj|koliko\s+je|kolikšn\p{L}*\s+(?:je|sta|so)|koliko\s+meri)(?!\p{L})/giu;
+const REP_MAT = (r) => !/[,;]/.test(r) && !(r.match(/\p{L}{2,}/gu) || []).some((w) => !/^(?:sqrt|sin|cos|tan|tg|ln|log|exp|pi)$/i.test(w));
+export function vprasanjeCisto(besedilo, ime) {
+  const n = navaden(besedilo).replace(/\$/g, "");
+  if (/(?<!\p{L})(?:ali|še|nato|potem|tudi)(?!\p{L})/iu.test(n)) return false;
+  if (/(?<!\p{L})(?:kater\p{L}*|kakšn\p{L}*)(?!\p{L})/iu.test(n)) return false;
+  const m = [...n.matchAll(ZACETEK)];
+  if (m.length !== 1) return false;
+  // glagol začne poved (»Kateri je 5. člen in koliko je …« ni)
+  if (/\S/.test(n.slice(0, m[0].index).split(/[.?!:]\s/).at(-1))) return false;
+  const q = n.slice(m[0].index + m[0][0].length).trim().replace(/[.?!]+$/, "").trim();
+  const glagol = m[0][0].toLowerCase();
+  const i = ime.replace(/\s+/g, "").replace(/_\{?(\d+)\}?/g, "$1");
+  const imeN = norm(ime);
+  if (norm(q) === imeN || /^vrednost\p{L}*\s+/iu.test(q) && norm(q.replace(/^vrednost\p{L}*\s+/iu, "")) === imeN) return true;
+  let r;
+  if (/^[fgh]'\(x\)$/.test(i)) {
+    const f = i[0];
+    r = glagol === "odvajaj" ? new RegExp(`^(?:funkcijo\\s+)?${f}(?:\\s*\\(\\s*x\\s*\\))?(?:\\s*=\\s*(.+))?$`, "u").exec(q)
+      : new RegExp(`^(?:prvi\\s+)?odvod\\s+(?:funkcije\\s+)?${f}(?:\\s*\\(\\s*x\\s*\\))?(?:\\s*=\\s*(.+))?$`, "u").exec(q);
+    return !!r && (!r[1] || REP_MAT(r[1]));
+  }
+  if (i === "D") {
+    r = /^diskriminant\p{L}*(?:\s+(?:kvadratn\p{L}*\s+)?(?:enačb\p{L}*|funkcij\p{L}*|polinom\p{L}*|trinom\p{L}*))?(?:\s+(.+))?$/iu.exec(q);
+    return !!r && (!r[1] || REP_MAT(r[1]));
+  }
+  let a;
+  if ((a = /^a(\d+)$/.exec(i))) return (r = /^(\d+)\.\s*člen(?:\s+zaporedja)?$/iu.exec(q)) ? r[1] === a[1] : false;
+  if ((a = /^[sS](\d+)$/.exec(i))) return (r = /^vsot\p{L}*\s+(?:prvih\s+)?(\d+)\s+členov(?:\s+(?:tega\s+)?zaporedja)?$/iu.exec(q)) ? r[1] === a[1] : false;
+  if (/^\|[a-z]\|$/.test(i)) return new RegExp(`^dolžin\\p{L}*\\s+vektorja\\s+${i[1]}$`, "iu").test(q);
+  if (/^\|[A-Z]{2}\|$|^d\(/.test(i) || i === "d") {
+    r = /^razdalj\p{L}*\s+(?:med\s+)?(?:točkama\s+)?([A-Z])\s+in\s+([A-Z])$/u.exec(q) || /^razdalj\p{L}*\s+([A-Z])([A-Z])$/u.exec(q);
+    if (!r) return false;
+    const p = (/^\|([A-Z])([A-Z])\|$/.exec(i) || /^d\(([A-Z]),([A-Z])\)$/.exec(i))?.slice(1);
+    return !p || new Set([r[1], r[2]]).size === 2 && p.every((t) => t === r[1] || t === r[2]);
+  }
+  if (/^[a-z][·*][a-z]$/.test(i)) return new RegExp(`^skalarn\\p{L}*\\s+produkt\\p{L}*\\s+(?:vektorjev\\s+)?(?:${i[0]}\\s+in\\s+${i[2]}|${i[2]}\\s+in\\s+${i[0]})$`, "iu").test(q);
+  return false;
+}
 // { zavrni, potrdi }: zavrni = napačna trditev je napaka (količina iz naloge, inštruktor ne sprašuje po drugem izrazu);
 // potrdi = pravilna trditev je odgovor na vprašanje (strožje: zaprt seznam besed v inštruktorjevem vprašanju)
 export function ustreza(ime, tutor, naloga) {
@@ -202,7 +247,10 @@ export function ustreza(ime, tutor, naloga) {
   const ujema = (t, strogo) => vsebuje(t) || (!k.tocno && !strogo && k.re.test(navaden(t)) && !(k.ne && k.ne.test(navaden(t))));
   // drug izraz v inštruktorjevem vprašanju (»Odvajaj $x^2$«); obrazci z »=« (»$a_n = a_1 q^{n-1}$«, »$x = -1$«), imena
   // (»$D$«, »$a_n$«, »$\ln$«) in ta količina sama niso drug izraz
-  const druga = [...String(tutor || "").matchAll(/\$([^$]+)\$/g)].some((m) => !norm(`$${m[1]}$`).includes(imeN) && !/=/.test(m[1]) &&
+  // enačba z neznanko, ki je ni v nalogi (»diskriminanta enačbe $x^2 - 2x - 3 = 0$«), je drug izraz (33. pregled)
+  const nalN = norm(naloga);
+  const druga = [...String(tutor || "").matchAll(/\$([^$]+)\$/g)].some((m) => !norm(`$${m[1]}$`).includes(imeN) &&
+    (!/=/.test(m[1]) || (/(?<![a-zA-Z\\])x(?![a-zA-Z])/.test(m[1]) && !/^\s*x\s*=[^x]*$/.test(m[1]) && !nalN.includes(norm(`$${m[1]}$`)))) &&
     !/^\\?[a-zA-Z]+(?:_\{?[a-z0-9]+\}?)?$/.test(m[1].trim()));
   const zavrni = !druga && !DELNO.test(String(tutor || "").replace(/\$[^$]*\$/g, " "));
   if (tutor && !splosno(tutor)) {
@@ -210,10 +258,12 @@ export function ustreza(ime, tutor, naloga) {
     const ostanek = String(tutor).replace(/\$[^$]*\$/g, " § ").replace(/[.!?,:;()]/g, " ");
     const cisto = !/[\d=<>+*/^√∫]/.test(ostanek) &&
       besede(ostanek).every((w) => (TUTOR_NEVTRALNE.has(w.toLowerCase()) && !/^(?:rezultat|tvoj|tvoja|tvoje)$/iu.test(w)) || POIMENSKE.test(w));
-    return { zavrni, potrdi: cisto && ujema(tutor) && !druga };
+    const glagol = (navaden(tutor).match(ZACETEK) || []).length > 0;
+    const objekti = (String(tutor).match(/\$[^$]+\$/g) || []).length;
+    return { zavrni, potrdi: cisto && ujema(tutor) && !druga && (glagol ? vprasanjeCisto(tutor, ime) : objekti <= 1 && !/(?<!\p{L})(?:in|ter)(?!\p{L})|,/u.test(String(tutor))) };
   }
   const vec = (navaden(naloga).match(VPRASALNE) || []).length > 1;
-  return { zavrni, potrdi: ujema(naloga, vec) };
+  return { zavrni, potrdi: !vec && ujema(naloga, vec) && vprasanjeCisto(naloga, ime) };
 }
 
 const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");

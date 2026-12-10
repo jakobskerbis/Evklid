@@ -61,3 +61,9 @@ test("ovoj sodbe v klepetu: orodje le za stikalom in le za poznejši korak", asy
     else process.env.EVKLID_RACUNI_KORAKA = prej;
   }
 });
+
+test("33. pregled: periodična decimalka, π ≈ 3,14, zaokrožitev na veljavne cifre: brez sodbe", () => {
+  for (const t of ["1 : 6 = 0,1(6)", "0,8(3) = 5/6", "1/3 = 0,333…", "π · 30² = 2826", "π · 30² = 2830", "1000/3 ≈ 330", "1234 · 5 ≈ 6200"])
+    assert.equal(racuniKoraka(t), null, t);
+  assert.equal(racuniKoraka("1234 · 5 ≈ 6300")?.wrong, true);
+});

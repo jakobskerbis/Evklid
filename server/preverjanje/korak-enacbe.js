@@ -7,6 +7,7 @@ import { NOTE_TAG } from "../live-check.js";
 import { WRONG_RULES, PARTIAL_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { dvoumenZapis } from "./naloga.js";
+import { relacijaNaloge } from "./resitev-naloge.js";
 
 export const korakEnacbeOn = () => process.env.EVKLID_KORAK_ENACBE === "1";
 
@@ -103,6 +104,15 @@ export async function korakEnacbe(text, { naloga = "", rok = Date.now() + 1500, 
     const [lb, db] = b.z.split("=").map((u) => u.trim().replace(/\s+/g, ""));
     const linearna = (u) => !/\^|\)\s*\(|sqrt|log|ln|exp|\//.test(u) && (u.match(new RegExp(`(?<![a-z])${a.x}(?![a-z])`, "g")) || []).length === 1;
     if (a.enacba && b.enacba && ((da === "0" && db === "0" && linearna(la) && linearna(lb)) || (la === lb && (da === `-${db}` || db === `-${da}` || da === `-(${db})` || db === `-(${da})`)))) continue;
+    // primeri razcepa (33. pregled): ista leva stran, desni sta števili (»x² = 1, x² = 4«, »x − 1 < 2, x − 1 > −2«)
+    // ali ista desna stran in nasprotna leva (»x − 1 = 3, −(x − 1) = 3«)
+    const [pa, , qa] = a.z.split(/(<=|>=|=|<|>)/).map((u) => u.trim().replace(/\s+/g, ""));
+    const [pb, , qb] = b.z.split(/(<=|>=|=|<|>)/).map((u) => u.trim().replace(/\s+/g, ""));
+    const prost = (u) => !new RegExp(`(?<![a-z])${a.x}(?![a-z])`).test(u);
+    // analiza predznaka: faktor produkta proti ničli (»(x − 1)(x − 3) < 0, x − 1 > 0«, »x − 1 > 0, x − 3 < 0«)
+    const faktor = (u) => `${a.z}|${String(naloga).replace(/[−–]/g, "-")}`.replace(/\s+/g, "").includes(`(${u})`);
+    if (!a.enacba && qb === "0" && (faktor(pb) || (qa === "0" && linearna(pa) && linearna(pb)))) continue;
+    if ((pa === pb && prost(qa) && prost(qb)) || (qa === qb && (pb === `-(${pa})` || pa === `-(${pb})` || pb === `-${pa}` || pa === `-${pb}`))) continue;
     const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
     if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;
     // b je eden od primerov: skupaj z naslednjimi zapisi (»x² = 1, x² = 4«) ali kot brat prejšnjega primera da isto
@@ -114,6 +124,12 @@ export async function korakEnacbe(text, { naloga = "", rok = Date.now() + 1500, 
       return q?.ok === true && ["ekvivalenca", "posledica"].includes(q.vrsta);
     };
     if (naslednji.length && (await zdruzi(a, [b, ...naslednji]))) continue;
+    // b je primer naloge (33. pregled): vsaka rešitev b reši nalogo ali b sledi iz naloge (»|x − 1| < 2 ⇒ x − 1 > −2«)
+    const nal = relacijaNaloge(naloga);
+    if (nal && nal.x === a.x) {
+      const ok = async (p, q) => { const u = await cas("korak", [p, q, a.x, ""], { rok }); return u?.ok === true && ["ekvivalenca", "posledica"].includes(u.vrsta); };
+      if ((await ok(b.z, nal.z)) || (await ok(nal.z, b.z))) continue;
+    }
     if (i > 0 && rel[i - 1] && rel[i - 1].x === a.x && !rel[i - 1].prosta && !rel[i - 1].seznam && (await zdruzi(rel[i - 1], [a, b]))) continue;
     // prvi zapis je istovetnost (»(x + 1)^2 = x^2 + 2x + 1«), ne enačba: izgubljen »del« realne osi pri enačbah
     if (a.enacba && b.enacba && /manjka del rešitve/.test(r.why || "")) continue;

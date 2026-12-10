@@ -33,3 +33,15 @@ test("pravilen prehod, seznam rešitev, oznaka operacije, istovetnost, namerna i
   ];
   for (const [t, naloga] of brez) assert.equal(await korakEnacbe(t, { naloga, rok: rok() }), null, t);
 });
+
+test("33. pregled: primeri razcepa (absolutna vrednost, analiza predznaka, bikvadratna) niso prehod", { skip }, async () => {
+  for (const [t, naloga] of [
+    ["x − 1 = 3\n-(x − 1) = 3", "Reši enačbo |x − 1| = 3."],
+    ["4x − 5 = 7, -4x + 5 = 7", "Reši enačbo |4x − 5| = 7."],
+    ["x − 1 < 2\nx − 1 > -2", "Reši neenačbo |x − 1| < 2."],
+    ["x − 1 > 0 in x − 3 < 0", "Reši neenačbo (x − 1)(x − 3) < 0."],
+    ["(x − 1)(x − 3) < 0\nx − 1 > 0, x − 3 < 0", "Reši neenačbo (x − 1)(x − 3) < 0."],
+    ["x^2 = 1, x^2 = 4", "Reši enačbo x^4 - 5x^2 + 4 = 0."],
+    ["2^x = 1, 2^x = 4", "Reši enačbo 4^x - 5·2^x + 4 = 0."],
+  ]) assert.equal(await korakEnacbe(t, { naloga, rok: rok() }), null, t);
+});

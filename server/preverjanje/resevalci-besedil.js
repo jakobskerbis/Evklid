@@ -171,7 +171,7 @@ function statistika(n) {
   if (v(/medián|median/i)) {
     const u = [...x].sort((a, b) => a - b);
     const med = nn % 2 ? u[(nn - 1) / 2] : (u[nn / 2 - 1] + u[nn / 2]) / 2;
-    return { v: med, izraz: `(${u[Math.floor((nn - 1) / 2)]} + ${u[Math.floor(nn / 2)]})/2`, enota: null, ime: /^(?:mediana|me|Me|m)$/iu, opis: "mediana" };
+    return { v: med, podatki: x, izraz: `(${u[Math.floor((nn - 1) / 2)]} + ${u[Math.floor(nn / 2)]})/2`, enota: null, ime: /^(?:mediana|me|Me|m)$/iu, opis: "mediana" };
   }
   if (v(/standardn\p{L}* odklon/iu)) {
     const vz = /vzorčn/i.test(n), po = /populacijsk/i.test(n);
@@ -183,7 +183,7 @@ function statistika(n) {
     return { v: vz ? ss / (nn - 1) : ss / nn, alt: vz || po ? [] : [ss / (nn - 1)], izraz: `${ss}/${vz ? nn - 1 : nn}`, enota: null, ime: /^(?:varianca|σ\s*\^?\s*2|σ²|s\s*\^?\s*2|s²)$/iu, opis: "varianca" };
   }
   if (v(/povprečj|povprečn|aritmetičn\p{L}* sredin/iu))
-    return { v: sred, izraz: `(${x.join(" + ")})/${nn}`, enota: null, ime: /^(?:povprečje|povprečna\s+ocena|aritmetična\s+sredina|x̄|μ|\\bar\{?x\}?|xs|x_?s)$/iu, opis: "povprečje" };
+    return { v: sred, podatki: x, izraz: `(${x.join(" + ")})/${nn}`, enota: null, ime: /^(?:povprečje|povprečna\s+ocena|aritmetična\s+sredina|x̄|μ|\\bar\{?x\}?|xs|x_?s)$/iu, opis: "povprečje" };
   if (v(/razpon|variacijsk\p{L}* razmik/iu))
     return { v: Math.max(...x) - Math.min(...x), izraz: `${Math.max(...x)} - ${Math.min(...x)}`, enota: null, ime: /^(?:razpon|R)$/iu, opis: "razpon" };
   if (v(/modus/i)) {
@@ -199,7 +199,9 @@ function statistika(n) {
 
 // --- povprečna hitrost -----------------------------------------------------------------------------------------
 function hitrost(n) {
-  if (!Q(/^kolikšna\s+je\s+(?:\p{L}+\s+)?povprečn\p{L}*\s+hitrost(?:\s+(?:na|za|celotne|cele)\s+\p{L}+(?:\s+\p{L}+)?)?\s*\??$/iu, vprasanje(n)) || stevila(n) !== 2) return null;
+  // vprašanje po celi poti (»na poti nazaj«, »za pot tja« je ena od hitrosti; 33. pregled)
+  if (!Q(/^kolikšna\s+je\s+(?:njegova\s+|njena\s+)?povprečn\p{L}*\s+hitrost(?:\s+(?:na\s+celotni\s+poti|na\s+celi\s+poti|za\s+celotno\s+pot|za\s+celo\s+pot|vožnje|celotne\s+vožnje))?\s*\??$/iu, vprasanje(n)) || stevila(n) !== 2) return null;
+  if (/daljš|krajš|krat|drug\p{L}*\s+pot|ovinek|obvoz|postan|počiva|ustavi/iu.test(n)) return null;
   const v = [...n.matchAll(new RegExp(String.raw`${N}\s*km\/h`, "g"))].map((x) => num(x[1]));
   if (v.length !== 2) return null;
   if (/nazaj|vrne|polovic\p{L}* poti|isto pot/iu.test(n) && !/polovic\p{L}* časa/iu.test(n))
@@ -207,6 +209,32 @@ function hitrost(n) {
   if (/polovic\p{L}* časa/iu.test(n) && !/polovic\p{L}* poti/iu.test(n))
     return { v: (v[0] + v[1]) / 2, izraz: `(${v[0]} + ${v[1]})/2`, enota: "km/h", ime: /^(?:v|v_?s|v_?p|vpov|povprečna\s+hitrost|hitrost)$/iu, opis: "povprečna hitrost (enaka časa)" };
   return null;
+}
+
+// Zaprt besednjak naloge po vrsti (33. pregled): beseda zunaj seznama lahko spremeni nalogo (»pozitivnih ocen«, »brez
+// najslabše«, »četrtina odmre«, »nova hipotenuza«, »po dvakrat daljši poti«), zato brez sodbe.
+const SKUPNE = String.raw`je|so|sta|in|v|z|s|za|na|po|pri|koliko|kolikšn\p{L}*|izračunaj|določi|cm|mm|dm|km|eur\p{L}*`;
+const BESEDNJAK = {
+  trikotnik: String.raw`katet\p{L}*|pravokotn\p{L}*|trikotnik\p{L}*|merita|meri|merijo|hipotenuz\p{L}*|dolžin\p{L}*|drug[ao]|stranic\p{L}*|ploščin\p{L}*|njegov\p{L}*|ki|oklepata|kot|dan\p{L}*|dolg\p{L}*`,
+  rast: String.raw`začetku|imamo|bakterij\p{L}*|celic\p{L}*|vsak\p{L}*|uro|minuto|dan|leto|teden|se|njihovo|število|podvoji|potroji|početveri|prepolovi|jih|bo|urah|minutah|dneh|letih|tednih|vložimo|letni|obrestni|meri|navadn\p{L}*|obrest\p{L}*|letnim|obrestovanjem|letno|obrestovanje|dobimo|bomo|dobili|dobi|prejmemo|dobite|dobil\p{L}*|let|denarja|boste|bi|imeli|imel|imela|bank\p{L}*|obrestovanj\p{L}*|varčevaln\p{L}*|račun|znesek|vsota|glavnica|čez`,
+  statistika: String.raw`podatk\p{L}*|ocen\p{L}*|števil\p{L}*|meritev|meritve|vrednost\p{L}*|aritmetičn\p{L}*|sredin\p{L}*|povprečj\p{L}*|povprečn\p{L}*|median\p{L}*|modus|razpon|variacijsk\p{L}*|razmik|varianc\p{L}*|standardn\p{L}*|odklon|vzorčn\p{L}*|populacijsk\p{L}*|dani|dan\p{L}*|učenc\p{L}*|dijak\p{L}*|razred\p{L}*|test\p{L}*|dosegli|dobili|točk\p{L}*|temperatur\p{L}*|izmerili|izmerjen\p{L}*|rezultat\p{L}*|bile|bili|naslednj\p{L}*`,
+  hitrost: String.raw`pot|poti|do|šole|prevoziš|prevozi|prevozimo|prevozil\p{L}*|vozi|vozimo|vozil\p{L}*|pelje|hitrostjo|nazaj|isto|povprečn\p{L}*|hitrost\p{L}*|avto|kolesar|iz|kraja|kraj|pa|se|vrne|polovic\p{L}*|časa|celotn\p{L}*|cel[oei]|vožnj\p{L}*|tja`,
+};
+const DRUZINA = { "Pitagorov izrek": "trikotnik", "kosinusni izrek": "trikotnik", "sinusni izrek": "trikotnik", "ploščina trikotnika": "trikotnik",
+  "eksponentna rast": "rast", "končna vrednost": "rast", obresti: "rast", mediana: "statistika", "standardni odklon": "statistika",
+  varianca: "statistika", povprečje: "statistika", razpon: "statistika", modus: "statistika",
+  "povprečna hitrost (enaki poti)": "hitrost", "povprečna hitrost (enaka časa)": "hitrost" };
+// odstotki: predmeti so poljubni, zato seznam besed, ki dodajo spremembo (druga znižanja, ponovitve)
+const DODATNO = /(?<!\p{L})(?:drug\p{L}*|dodatn\p{L}*|še|ponovno|vnovič|potem|zatem|kasneje|pozneje|vsak\p{L}*|krat|dvakrat|trikrat|povrh|letno|mesečn\p{L}*|brez(?!\s+DDV)|vključ\p{L}*|prišteje\p{L}*|odšteje\p{L}*|skupaj|vse|vseh|vsi|razlik\p{L}*|prihran\p{L}*|popust\p{L}*|plača\p{L}*|kupi\p{L}*|kupil\p{L}*|dva|dve|tri|štiri|kosov|kos)(?!\p{L})/iu;
+function besednjakOk(n, r) {
+  if (/^(?:skupna sprememba|relativna sprememba|delež|osnovna cena|cena brez DDV|cena z DDV|nova cena)$/.test(r.opis))
+    return !DODATNO.test(n) && (r.opis === "skupna sprememba" || !/(?<!\p{L})(?:nato|najprej)(?!\p{L})/iu.test(n));
+  const d = DRUZINA[r.opis];
+  if (!d) return false;
+  const re = new RegExp(`^(?:${SKUPNE}|${BESEDNJAK[d]})$`, "iu");
+  if (!(n.match(/\p{L}{2,}/gu) || []).every((w) => re.test(w))) return false;
+  // rast: ena sama sprememba (»podvoji«), brez drugih (»prepolovi« po prvem letu)
+  return d !== "rast" || (n.match(/podvoj|potroj|početver|prepolov|obrestn\p{L}* mer/giu) || []).length <= 1;
 }
 
 /** Odgovor besedilne naloge: { v, izraz (SymPy), enota, alt?, sprememba?, ime?, opis } ali null. */
@@ -217,7 +245,7 @@ export function resiBesedilo(naloga) {
   if ((n.match(/\?/g) || []).length > 1 || (n.match(/(?<!\p{L})(?:izračunaj|določi|koliko|kolikšn\p{L}*)(?!\p{L})/giu) || []).length > 1) return null;
   for (const f of [ploscinaKot, trikotnik, odstotki, rast, statistika, hitrost]) {
     const r = f(n);
-    if (r && Number.isFinite(r.v)) return r;
+    if (r && Number.isFinite(r.v)) return besednjakOk(n, r) ? r : null;
   }
   return null;
 }
@@ -329,6 +357,19 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   if (!(enako && (imeOk || (enotaOk && r.enota)) && segStevil === 1) && !(razlicno && imeOk)) return null;
   // mediana: veriga le »(a + b)/2« ali sama vrednost (»(2 + 4 + 6)/3 = 4« je povprečje)
   if (enako && r.opis === "mediana" && deli.slice(ime ? 1 : 0, -1).some((dd) => !/^\(\s*-?\d+(?:[.,]\d+)?\s*\+\s*-?\d+(?:[.,]\d+)?\s*\)\s*\/\s*2$/.test(dd))) return null;
+  // vmesni račun mora uporabiti prave podatke (33. pregled): mediana le srednja dva po velikosti (sodo število podatkov),
+  // povprečje vsota vseh podatkov in njihovo število
+  if (enako && r.podatki && deli.length > (ime ? 2 : 1)) {
+    const st = (u) => (u.match(/-?\d+(?:[.,]\d+)?/g) || []).map(num);
+    const enakSeznam = (a, b) => a.length === b.length && [...a].sort((x, y) => x - y).every((x, i) => Math.abs(x - [...b].sort((p, q) => p - q)[i]) < 1e-9);
+    const u = [...r.podatki].sort((a, b) => a - b), nn = u.length;
+    for (const dd of deli.slice(ime ? 1 : 0, -1)) {
+      const z = st(dd);
+      if (r.opis === "mediana" && (nn % 2 || !enakSeznam(z.slice(0, 2), [u[nn / 2 - 1], u[nn / 2]]))) return null;
+      if (r.opis === "povprečje" && /\+/.test(dd) && !(enakSeznam(z.slice(0, -1), r.podatki) && z.at(-1) === nn)) return null;
+      if (r.opis === "povprečje" && !/\+/.test(dd) && /\//.test(dd) && !(z.length === 2 && Math.abs(z[0] - r.podatki.reduce((a, b) => a + b, 0)) < 1e-9 && z[1] === nn)) return null;
+    }
+  }
   if (enako && r.sprememba && !smer && v !== 0) return null;
   if (enako && r.nePotrdi) return null;
   // potrditev le, ko je vsak del končne verige račun z isto vrednostjo: »P = 4/3 π r^3 = 36π cm^2« ima pravo število po

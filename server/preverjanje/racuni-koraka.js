@@ -90,6 +90,8 @@ function branja(s) {
   // stopinje najprej (prikaz v ugotovitvi), kot s π je v radianih
   const variante = new Set(/π/.test(s) || !/sin|cos|tan|tg|ctg|cot/.test(s) ? [s] : [s.replace(kot, (_, f, n) => `${f}(${n}°)`), s]);
   for (const v of [...variante]) variante.add(v.replace(tesna, "$1($2)"));
+  // π ≈ 3,14 ali 22/7 (33. pregled): učenec sme računati s približkom
+  if (/π/.test(s)) for (const v of [...variante]) for (const p of ["(3.14)", "(22/7)", "(3.1416)"]) variante.add(v.replace(/π/g, p));
   const out = [];
   for (const v of variante) {
     const x = value(v);
@@ -103,10 +105,15 @@ function branja(s) {
 }
 
 const GOL = /^[-−]?\d+(?:[.,](\d+))?\s*(%)?$/;
-function enako(a, va, b, vb, ka = 1) {
+function enako(a, va, b, vb, ka = 1, priblizno = false) {
   const diff = Math.abs(va - vb);
   if (diff <= 1e-9 * Math.max(1, Math.abs(va), Math.abs(vb))) return true;
   let tol = 0;
+  // »1000/3 ≈ 330«: zaokrožitev na veljavne cifre (33. pregled)
+  for (const [x, vo] of [[a, vb], [b, va]]) {
+    const z = /^[-−]?\d*[1-9](0+)$/.exec(x.s.replace(/\s+/g, ""));
+    if (z && (priblizno || Math.abs(vo - Math.round(vo)) > 1e-9)) tol = Math.max(tol, 0.505 * 10 ** z[1].length * (x === a ? ka : 1));
+  }
   for (const [x, vo, o] of [[a, vb, b], [b, va, a]]) {
     const m = GOL.exec(x.s.replace(/\s+/g, ""));
     if (!m) continue;
@@ -121,13 +128,13 @@ function enako(a, va, b, vb, ka = 1) {
   return diff <= tol;
 }
 // Vsa branja leve proti vsem branjem desne: napaka le, ko se nobeno ne ujema.
-function razlicna(a, b, fa = 1, fb = 1) {
-  for (const va of a.vrednosti) for (const vb of b.vrednosti) if (enako(a, (va * fa) / fb, b, vb, fa / fb)) return false;
+function razlicna(a, b, fa = 1, fb = 1, priblizno = false) {
+  for (const va of a.vrednosti) for (const vb of b.vrednosti) if (enako(a, (va * fa) / fb, b, vb, fa / fb, priblizno)) return false;
   return true;
 }
 const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
 
-function napakaVerige(deli) {
+function napakaVerige(deli, priblizno = false) {
   const r = deli.map(racun);
   for (let i = 0; i + 1 < r.length; i++) {
     const a = r[i], b = r[i + 1];
@@ -136,7 +143,7 @@ function napakaVerige(deli) {
     const glava = /^\s*([-−]?\d+(?:[.,]\d+)?)\s*[+\-−–*/·×÷:^]/.exec(b.s);
     if (glava && a.vrednosti.some((v) => Math.abs(v - value(glava[1])) <= 1e-9 * Math.max(1, Math.abs(v)))) continue;
     if (a.u && b.u) {
-      if (a.u[0] !== b.u[0] || merilo(a, b) || !razlicna(a, b, a.u[1], b.u[1])) continue;
+      if (a.u[0] !== b.u[0] || merilo(a, b) || !razlicna(a, b, a.u[1], b.u[1], priblizno)) continue;
       return { a, b };
     }
     // enota le na levi (»72 km/h = 72 · 3,6«): začetek pretvorbe, cilj ni znan
@@ -144,13 +151,13 @@ function napakaVerige(deli) {
     // golo število za golim (»x + 3 = 7 = 4«): površen zapis naslednjega koraka, ne račun
     if (a.gol && b.gol && !(a.u && b.u)) continue;
     if (a.gol && i > 0 && r[i - 1] === null) continue;
-    if (razlicna(a, b)) return { a, b };
+    if (razlicna(a, b, 1, 1, priblizno)) return { a, b };
   }
   // pretvorba čez celo verigo (»72 km/h = 72 · 3,6 = 259,2 m/s«): vsak par z enotama iste dimenzije
   const z = r.filter((x) => x?.u);
   for (let i = 0; i < z.length; i++)
     for (let j = i + 1; j < z.length; j++)
-      if (z[i].u[0] === z[j].u[0] && z[i].u[0] !== "€" && !merilo(z[i], z[j]) && razlicna(z[i], z[j], z[i].u[1], z[j].u[1])) return { a: z[i], b: z[j] };
+      if (z[i].u[0] === z[j].u[0] && z[i].u[0] !== "€" && !merilo(z[i], z[j]) && razlicna(z[i], z[j], z[i].u[1], z[j].u[1], priblizno)) return { a: z[i], b: z[j] };
   return null;
 }
 
@@ -169,6 +176,8 @@ const URA = /(?<![\d.,])\d{1,2}:[0-5]\d(?![\d.,])|(?<![\d.,])\d{1,2}\.[0-5]\d(?!
 export function racuniKoraka(text) {
   const t = navaden(text);
   if (!t.trim() || t.length > 1500 || NEGACIJA.test(t)) return null;
+  // periodična decimalka »0,1(6)«, »0,333…« ni produkt ali zaokrožitev (33. pregled)
+  if (/\d[.,]\d*\(\d+\)|…|\.\.\./.test(t)) return null;
   // odseki: vrstice, podpičja, vejica s presledkom (decimalna vejica je brez presledka)
   let dvom = false;
   for (const odsek of t.split(/\n|;|,\s+|\.\s+(?=\p{L})/u)) {
@@ -178,7 +187,7 @@ export function racuniKoraka(text) {
     if (dvom || prej || /==/.test(odsek) || URA.test(odsek)) continue;
     const deli = odsek.split(/\s*(?:=|≈|≐)\s*|\s+je\s+/u);
     if (deli.length < 2 || deli.length > 7) continue;
-    const n = napakaVerige(deli);
+    const n = napakaVerige(deli, /≈|≐/.test(odsek));
     if (!n) continue;
     const z = (x) => `${x.s}${x.ut ? " " + x.ut : ""}`;
     const prav = n.a.u && n.b.u ? `${fmt((n.a.vrednosti[0] * n.a.u[1]) / n.b.u[1])} ${n.b.ut}` : fmt(n.a.vrednosti[0]);

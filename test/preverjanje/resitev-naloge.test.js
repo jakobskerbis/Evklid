@@ -22,8 +22,12 @@ test("napačna ali nepopolna končna rešitev", { skip }, async () => {
   assert.equal((await sodi("x = 5", "Reši 7 - 3x = 22", "Prav. Koliko je zdaj $x$?"))?.wrong, true);
   assert.equal((await sodi("x < -2 ali x > 3", "Reši x^2 - x - 6 < 0"))?.wrong, true);
   assert.equal((await sodi("delim z x in dobim x = 5", "x^2 = 5x reši", "Kaj narediš najprej?"))?.partial, true);
-  assert.equal((await sodi("2x - 1 = 5, x = 3", "Reši |2x - 1| = 5"))?.partial, true);
-  assert.equal((await sodi("6 - 2x > 0, torej x < 3", "Določi definicijsko območje funkcije f(x) = sqrt(6 - 2x)"))?.partial, true);
+  // prvi primer razcepa (»2x − 1 = 5, x = 3«) ali vmesna vrstica, ki ni enakovredna nalogi: lahko je šele podprimer,
+  // zato brez sodbe (33. pregled)
+  assert.equal(await sodi("2x - 1 = 5, x = 3", "Reši |2x - 1| = 5"), null);
+  assert.equal(await sodi("Prvi faktor: x - 3 = 0, torej x = 3", "Reši enačbo (x - 3)(x - 4) = 0."), null);
+  assert.equal(await sodi("p(1) = 0, torej x = 1", "Poišči ničle polinoma p(x) = x^3 - 6x^2 + 11x - 6."), null);
+  assert.equal((await sodi("x = 3", "Reši |2x - 1| = 5", "Kaj dobiš?"))?.partial, true);
 });
 
 test("pravilna končna rešitev: potrditev le ob čistem postopku in končni obliki", { skip }, async () => {

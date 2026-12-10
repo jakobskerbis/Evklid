@@ -46,3 +46,20 @@ test("ustreza: inštruktorjev drug izraz ali »v točki« prepreči sodbo", () =
   assert.equal(ustreza("f'(x)", "Koliko je odvod v točki x = 1?", "Odvajaj f(x) = x^2.").potrdi, false);
   assert.equal(ustreza("D", "Koliko je $D$?", "Reši x^2 - 5x + 6 = 0.").potrdi, true);
 });
+
+test("33. pregled: vmesna količina, druga enačba v vprašanju, razdalja od izhodišča, dvoumen predpis: brez sodbe", { skip }, async () => {
+  for (const [t, naloga, tutor = ""] of [
+    ["f(1) = 0", "Dana je funkcija f(x) = x^2 - 3x + 2. Izračunaj f(1) in f(2).", "Kaj dobiš?"],
+    ["f(1) = 0", "f(x) = x^2 - 3x + 2. Izračunaj f(1) - f(2)."],
+    ["g(1) = 1", "Dani sta funkciji f(x) = x^2 - 4 in g(x) = 2x - 1. Izračunaj f(g(1))."],
+    ["s5 = 15", "V aritmetičnem zaporedju je a1 = 1 in d = 1. Koliko je vsota členov od a5 do a10?"],
+    ["s5 = 15", "V aritmetičnem zaporedju je a1 = 1 in d = 1. Kateri je 5. člen in koliko je vsota prvih 5 členov?"],
+    ["a10 = 1", "V aritmetičnem zaporedju je a1 = 10 in d = -1. Izračunaj splošni člen."],
+    ["D = 16", "Reši enačbo x^2 - 5x + 6 = 0.", "Za vajo: kolikšna je diskriminanta enačbe $x^2 - 2x - 3 = 0$?"],
+    ["d = 2,24", "Dani sta točki A(1, 2) in B(4, 6). Izračunaj razdaljo točke A od izhodišča."],
+    ["f(4) = 1/8", "Dana je funkcija f(x) = 1/2x. Izračunaj f(4)."],
+    ["f(30) = 0,5", "Dana je funkcija f(x) = sin x. Izračunaj f(30)."],
+  ]) assert.equal(await sodi(t, naloga, tutor), null, `${t} | ${naloga}`);
+  assert.equal((await sodi("f(2) = 0", "Dana je funkcija f(x) = x^2 - 4. Izračunaj f(2)."))?.status, "pravilno");
+  assert.equal((await sodi("s10 = 55", "V aritmetičnem zaporedju je a1 = 1 in d = 1. Izračunaj vsoto prvih 10 členov."))?.status, "pravilno");
+});
