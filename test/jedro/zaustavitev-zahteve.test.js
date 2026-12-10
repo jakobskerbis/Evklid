@@ -109,3 +109,20 @@ test("klici AI v teku štejejo; po roku zaustaviOdgovore prekine, zaustavitev po
   assert.deepEqual(klici, ["vrsta", "vse"]);
   assert.equal(tece, 0, "izhod šele, ko je prekinjen odgovor zapisan");
 });
+
+test("HTTP pipelining in prekinjena povezava: zahtevki v vrsti se ne štejejo naprej (ni puščanja, zaustavitev ne čaka roka)", async () => {
+  const server = http.createServer((req, res) => setTimeout(() => res.end("ok"), req.url === "/pocasi" ? 300 : 0));
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const { sledenjeZahtevam } = await import("../../server/jedro/zaustavitev.js");
+  const z = sledenjeZahtevam(server);
+  const sock = net.connect(server.address().port, "127.0.0.1");
+  await new Promise((r) => sock.once("connect", r));
+  sock.on("error", () => {});
+  sock.write("GET /pocasi HTTP/1.1\r\nHost: x\r\n\r\nGET /a HTTP/1.1\r\nHost: x\r\n\r\nGET /b HTTP/1.1\r\nHost: x\r\n\r\n");
+  for (let i = 0; i < 50 && z.odprtih() < 3; i++) await cakaj(10);
+  assert.equal(z.odprtih(), 3);
+  sock.destroy();
+  for (let i = 0; i < 100 && z.odprtih() > 0; i++) await cakaj(10);
+  assert.equal(z.odprtih(), 0);
+  server.close();
+});

@@ -10,9 +10,12 @@
 
 export function sledenjeZahtevam(server) {
   const odprte = new Set();
-  server.on("request", (_req, res) => {
+  server.on("request", (req, res) => {
     odprte.add(res);
-    res.once("close", () => odprte.delete(res));
+    const konec = () => odprte.delete(res);
+    res.once("close", konec);
+    // Zahtevki v vrsti iste povezave (HTTP pipelining): ob zaprti povezavi njihov odgovor ne odda »close«.
+    req.socket?.once("close", konec);
   });
   return { odprtih: () => odprte.size };
 }
