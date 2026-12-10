@@ -857,6 +857,7 @@ const firstSentence = (s) => (/^[\s\S]{0,240}?(?:[.!?](?=\s|$)|\n|$)/.exec(Strin
  * pravilna zavrnitev in opomba bi le razkrila rešitev (pregled A, 7f565d941). Vprašanje-predlog in zavrnjen pravilen
  * korak že zahtevata izrecen začetek.
  */
+const NALOGA_SPREMENJENA = /(?<!\p{L})(?:kaj pa|kaj če|če bi|namesto|vzemi|vzemimo|zamenj\p{L}*|spremen\p{L}*|recimo|denimo|potem pa|nato pa|pa še|oprosti|pardon|popravek|popravi\p{L}*|mislil\p{L}*|pomotoma|prepisal\p{L}*|v knjigi|what if|instead|suppose|sorry|actually)(?!\p{L})/iu;
 export function verdictNoteSafe(answer, verdict, { prevTutor = "", taskMsg, pre } = {}) {
   if (!verdict || verdict.quiet || !verdictIgnored(answer, verdict)) return false;
   // Opomba le, ko je prejšnji inštruktorjev odgovor navadno vprašanje (»Kaj dobiš za x?«, »Koliko je x?«): brez
@@ -875,10 +876,15 @@ export function verdictNoteSafe(answer, verdict, { prevTutor = "", taskMsg, pre 
   if (!verdict.explicit) {
     // Učenčevo sporočilo z nalogo jo je spremenilo (»Oprosti, mislil sem trinajst.«, »V knjigi piše trinajst, ne
     // enajst: …«): učenčev korak je morda pravilen za njegovo enačbo, zato brez opombe (pregled A, c3b53ee53).
-    if (taskMsg !== undefined && taskModified(taskMsg, pre)) return false;
+    // AUDIT-188: sodba SymPy brez naloge za reševalnik (pre === null; »Določi teme …«, »Izračunaj √50 na dve decimalki«):
+    // sodbaKlepeta je že zahtevala, da je prepoznana naloga zadnje učenčevo sporočilo pred korakom, zato tu le, da je
+    // sporočilo z nalogo ne spreminja (»Oprosti, mislil sem …«, »Kaj pa …«). taskModified bi brez pre vedno rekel »spremenjena«.
+    if (taskMsg !== undefined && (verdict.vir === "sympy" && !pre ? !String(taskMsg).trim() || NALOGA_SPREMENJENA.test(taskMsg) : taskModified(taskMsg, pre))) return false;
     if (verdict.turns != null && verdict.turns > 2) return false;
     if (verdict.bareClaim === false) return false;
-    if (prev && (/\d|\$/.test(prev) || NUMBER_WORD.test(prev) || TUTOR_MOVE.test(prev) || /[.!?;]\s+\S/.test(prev) || prev.split(/\s+/).length > 6)) return false;
+    // Sodba SymPy sama presodi inštruktorjevo vprašanje (sodba-cas.js: vprasanjeInstruktorja, neutralnaPredpona, del naloge)
+    // in brez razumljenega vprašanja ne sodi; to pravilo velja za sodbe proti nalogi in zadnji enačbi (AUDIT-188).
+    if (prev && verdict.vir !== "sympy" && (/\d|\$/.test(prev) || NUMBER_WORD.test(prev) || TUTOR_MOVE.test(prev) || /[.!?;]\s+\S/.test(prev) || prev.split(/\s+/).length > 6)) return false;
   }
   if (verdict.asked || !verdict.wrong) return true;
   const head = firstSentence(answer);
