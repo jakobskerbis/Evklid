@@ -1,4 +1,4 @@
-// Meritev: koliko od 50 šolskih nalog (test/fixtures/sken/solska-50.json) skener reši BREZ AI in ali so te rešitve
+// Meritev: koliko od 50 šolskih nalog (test/fixtures/skener-lokalno/solska-50.json) skener reši BREZ AI in ali so te rešitve
 // pravilne (naloga 5 načrta 9,5, j 10. 12. 2026). Brez klica modela, 0 $.
 //   node scripts/meritve/meri-skener-lokalno.mjs            zaslon Skeniraj (public/scan/resi.js)
 //   node scripts/meritve/meri-skener-lokalno.mjs --osnova   samo osnovni reševalnik (public/scan/solvecore.js), za primerjavo
@@ -14,14 +14,14 @@ import { dirname, join } from "node:path";
 import { texToText, prep, parse, equalNumerically } from "../../public/scan/solvecore.js";
 import { compile } from "../../public/graph/math.js";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const arg = (n) => {
   const i = process.argv.indexOf(n);
   return i >= 0 ? process.argv[i + 1] : null;
 };
 const OSNOVA = process.argv.includes("--osnova");
 const { solve } = await import(OSNOVA ? "../../public/scan/solvecore.js" : "../../public/scan/resi.js");
-const { naloge } = JSON.parse(fs.readFileSync(join(ROOT, "test/fixtures/sken/solska-50.json"), "utf8"));
+const { naloge } = JSON.parse(fs.readFileSync(join(ROOT, "test", "fixtures", "skener-lokalno", "solska-50.json"), "utf8"));
 
 const vrednost = (s) => compile(parse(prep(String(s))))({});
 const blizu = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(b));
