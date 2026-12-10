@@ -9,14 +9,6 @@
     ],
     [
       "public/tipkovnica.js"
-    ],
-    [
-      "server/igre/avatar.js",
-      "server/instruktor/chat-settings.js",
-      "server/instruktor/claude.js",
-      "server/orodja/schedule.js",
-      "server/pilot/feedback.js",
-      "server/poraba/meje-ai.js"
     ]
   ],
   "krozneMape": [
