@@ -17,7 +17,7 @@
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, STRAN_W, STRAN_H } from "./poteza.js";
+import { okvir, FORMATI, MAX_W, MAX_H } from "./poteza.js";
 import { KARO, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
@@ -42,7 +42,7 @@ export function predmetIzZapisa(p) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
   if (!pravVnos(p.vnos)) return null;
-  if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, 900) || !stevilo(p.y, -100, 1220)) return null;
+  if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, MAX_W + 100) || !stevilo(p.y, -100, MAX_H + 100)) return null;
   const z1 = (v) => Math.round(v * 10) / 10;
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
@@ -78,25 +78,25 @@ export function predmetIzZapisa(p) {
   }
   // povezava (funkcija 24, public/zvezek/povezave.js): cilj = »s:<id strani>« ali »l:<id teme>«, ob kot pri oznaki
   if (p.vrsta === "povezava") {
-    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, 900) && stevilo(p.ob[2], -100, 900) && stevilo(p.ob[1], -100, 1220) && stevilo(p.ob[3], -100, 1220) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, MAX_W + 100) && stevilo(p.ob[2], -100, MAX_W + 100) && stevilo(p.ob[1], -100, MAX_H + 100) && stevilo(p.ob[3], -100, MAX_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
     return typeof p.cilj === "string" && CILJ_POVEZAVE.test(p.cilj) && stevilo(p.v, 8, 120) && ob !== null ? { ...o, v: z1(p.v), cilj: p.cilj, ...(ob ? { ob } : {}) } : null;
   }
   // oznaka zapisa (funkcija 23, public/zvezek/oznake.js): vnos = vrsta oznake, ob = označeni del strani [x0, y0, x1, y1]
   if (p.vrsta === "oznaka") {
-    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, 900) && stevilo(p.ob[2], -100, 900) && stevilo(p.ob[1], -100, 1220) && stevilo(p.ob[3], -100, 1220) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, MAX_W + 100) && stevilo(p.ob[2], -100, MAX_W + 100) && stevilo(p.ob[1], -100, MAX_H + 100) && stevilo(p.ob[3], -100, MAX_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
     return ["ponovi", "vprasaj", "pomembno"].includes(p.vnos) && stevilo(p.v, 8, 120) && ob !== null ? { ...o, v: z1(p.v), ...(ob ? { ob } : {}) } : null;
   }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
-  if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, 800) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
+  if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, MAX_W) ? { ...o, v: z1(p.v), w: z1(p.w) } : null;
   // tabela vrednosti (ideja 8): xs = vrednosti x, par kot pri grafu
   if (p.vrsta === "tabela") {
     const xs = cistiXs(p.xs);
     const par = p.par === undefined ? undefined : cistiParametri(p.par);
-    if (!xs || par === null || !(stevilo(p.w, 40, 800) && stevilo(p.h, 20, 200))) return null;
+    if (!xs || par === null || !(stevilo(p.w, 40, MAX_W) && stevilo(p.h, 20, 200))) return null;
     if (p.s0 !== undefined && !stevilo(p.s0, 20, 400)) return null;
     return { ...o, w: z1(p.w), h: z1(p.h), xs, ...(p.s0 !== undefined ? { s0: z1(p.s0) } : {}), ...(par ? { par } : {}) };
   }
-  if (!(stevilo(p.w, 80, 800) && stevilo(p.h, 60, 1120))) return null;
+  if (!(stevilo(p.w, 80, MAX_W) && stevilo(p.h, 60, MAX_H))) return null;
   // par: parametri grafa za drsnik (ideja 6), do 3 črke (ne x, y), vrednost na 4 decimalke
   // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
@@ -886,11 +886,13 @@ const escHtml = (x) => String(x).replace(/[&<>"]/g, (z) => ({ "&": "&amp;", "<":
 
 // Desni rob, do katerega se prelomi zapis z levim robom x: rob stolpca papirja (karo: delitev, dva stolpca: sredina,
 // milimetrski in koordinatni: rob strani), kot laso.js rezultatNaCrto (rob 12).
-export const robRacuna = (x, predloga) => stolpec({ x0: x + 1, x1: x + 1 }, predloga, { W: STRAN_W }).x1 - 12;
+// W: širina strani (funkcija 30: velikost strani)
+export const robRacuna = (x, predloga, W = FORMATI.a4[0]) => stolpec({ x0: x + 1, x1: x + 1 }, predloga, { W }).x1 - 12;
 
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 // mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
-export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo" }) {
+// mere: [W, H] strani, na kateri je zapis (funkcija 30)
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo", mere: [STRAN_W, STRAN_H] = FORMATI.a4 }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText, vars });
   naloziPisavoRoke();
   let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
@@ -901,7 +903,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
   // ulomek pri treh kvadratkih bi bil čez šest; pri dveh je v eni vrstici (mereCelic pol), kot pišemo (tudi po urejanju)
   const m = mereCelic(n === 3 && celice && imaUlomek(celice) ? 2 : n, mreza);
   const x = p.x || 0;
-  const rob = robRacuna(x, predloga);
+  const rob = robRacuna(x, predloga, STRAN_W);
   const vrstice = celice ? vrsticeCelic(celice, Math.max(1, Math.floor((rob - x) / m.cw)), m.ozko) : null;
   const sirina = vrstice ? Math.max(...vrstice.map((v) => sirinaCelic(v, m.ozko))) * m.cw : 0;
   if (celice && (!vrstice.length || x + sirina > STRAN_W + 1)) celice = null;

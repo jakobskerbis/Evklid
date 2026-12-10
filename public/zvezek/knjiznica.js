@@ -5,6 +5,7 @@ import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
 import { PAPIRJI, PREDLOGE_STRANI } from "./oblike.js";
+import { FORMATI, IMENA_FORMATOV } from "./poteza.js";
 import { zvezekNaVrsti } from "../kartice-sklopi.js";
 
 const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
@@ -50,6 +51,33 @@ export const izbiraPapirja = (predloga, { t, esc }) => {
   const izbira = (p) => `<label class="zv-predloga"><input type="radio" name="predloga" value="${p}" ${p === predloga ? "checked" : ""}><span class="zv-ovitek zv-p-${p}" aria-hidden="true"></span><span>${esc(t(`zv.tpl.${p}`))}</span></label>`;
   return `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${PAPIRJI.filter((p) => !PREDLOGE_STRANI.includes(p)).map(izbira).join("")}</fieldset><fieldset class="zv-predloge"><legend>${esc(t("zv.templates"))}</legend>${PREDLOGE_STRANI.map(izbira).join("")}</fieldset>`;
 };
+
+// Velikost in lega strani (funkcija 30): pravokotnik v razmerju strani in ime. Predloge strani (Cornell, plan, poročilo)
+// so narisane za A4 pokončno: ob njihovi izbiri je izbran A4 pokončno, druge velikosti niso na voljo (poveziFormat).
+export const izbiraFormata = (format, { t, esc }) => {
+  const najvec = Math.max(...Object.values(FORMATI).flat());
+  const izbira = (f) => {
+    const [w, h] = FORMATI[f].map((v) => Math.round((36 * v) / najvec));
+    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}</span></label>`;
+  };
+  return `<fieldset class="zv-predloge zv-formati" aria-describedby="zv-format-opomba"><legend>${esc(t("zv.format"))}</legend>${IMENA_FORMATOV.map(izbira).join("")}<small class="muted zv-format-opomba" id="zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
+};
+export function poveziFormat(d) {
+  // zadnja velikost, ki jo je učenec izbral sam: vrne se, ko spet izbere navaden papir
+  let izbrana = d.querySelector("input[name=format]:checked")?.value || "a4";
+  d.addEventListener("change", (e) => e.target.name === "format" && (izbrana = e.target.value));
+  const uskladi = () => {
+    const predloga = PREDLOGE_STRANI.includes(d.querySelector("input[name=predloga]:checked")?.value);
+    for (const r of d.querySelectorAll("input[name=format]")) {
+      r.disabled = predloga && r.value !== "a4";
+      r.checked = predloga ? r.value === "a4" : r.value === izbrana;
+    }
+    const op = d.querySelector(".zv-format-opomba");
+    if (op) op.hidden = !predloga;
+  };
+  d.addEventListener("change", (e) => e.target.name === "predloga" && uskladi());
+  uskladi();
+}
 
 export async function prikaziKnjiznico(ctx) {
   const { box, t, esc, icon, shramba, samoBranje, nazaj, odpri, napaka, kartice, ponovi } = ctx;
@@ -132,17 +160,17 @@ export async function prikaziKnjiznico(ctx) {
     <label class="zv-polje"><span>${esc(t("zv.name"))}</span><input name="naslov" maxlength="80" required value="${esc(naslov)}" placeholder="${esc(t("zv.namePh"))}" autocomplete="off"></label>
     ${
       predloga
-        ? izbiraPapirja(predloga, { t, esc })
+        ? izbiraPapirja(predloga, { t, esc }) + izbiraFormata("a4", { t, esc })
         : ""
     }
     <fieldset class="zv-rezultat-izbira"><legend>${esc(t("zv.result.mode"))}</legend>${["vstavi", "predlagaj", "izklop"]
       .map((m) => `<label><input type="radio" name="rezultat" value="${m}" ${m === rezultat ? "checked" : ""}><span><b>${esc(t(`zv.result.${m}`))}</b><small class="muted zv-rezultat-opis">${esc(t(`zv.result.${m}.opis`))}</small></span></label>`)
       .join("")}</fieldset>`;
   box.querySelector("[data-zv-nov]")?.addEventListener("click", async () => {
-    const v = await okence(`<h2>${esc(t("zv.new"))}</h2>${imeHtml("", "karo")}`, { t, esc, potrdi: t("zv.create") });
+    const v = await okence(`<h2>${esc(t("zv.new"))}</h2>${imeHtml("", "karo")}`, { t, esc, potrdi: t("zv.create"), ob: poveziFormat });
     if (!v) return;
     try {
-      const { zvezek } = await shramba.ustvari(v.naslov.trim(), v.predloga, v.rezultat);
+      const { zvezek } = await shramba.ustvari(v.naslov.trim(), v.predloga, v.rezultat, v.format);
       odpri(zvezek.id);
     } catch (e) {
       napaka(e);

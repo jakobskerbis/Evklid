@@ -1,0 +1,58 @@
+{
+  "_opis": "Dovoljena obstoječa odstopanja od pravil v test/skripte/odvisnosti.test.js (MOVE-001, ARCH-002). Seznami se smejo samo krčiti: nov vnos pomeni nov krog ali kršitev smeri; vnos, ki ga ni več, test zahteva odstraniti.",
+  "cikliModulov": [
+    [
+      "public/graph/calculus.js",
+      "public/graph/cas.js",
+      "public/graph/casalg.js",
+      "public/graph/casmat.js"
+    ],
+    [
+      "public/tipkovnica.js"
+    ]
+  ],
+  "krozneMape": [
+    "server/(vrh) ↔ server/accounts",
+    "server/(vrh) ↔ server/igre",
+    "server/(vrh) ↔ server/instruktor",
+    "server/(vrh) ↔ server/izpiti",
+    "server/(vrh) ↔ server/jedro",
+    "server/(vrh) ↔ server/mobile",
+    "server/(vrh) ↔ server/orodja",
+    "server/(vrh) ↔ server/pilot",
+    "server/(vrh) ↔ server/poraba",
+    "server/(vrh) ↔ server/preverjanje",
+    "server/(vrh) ↔ server/varnost",
+    "server/(vrh) ↔ server/vsebina",
+    "server/accounts ↔ server/jedro",
+    "server/accounts ↔ server/mobile",
+    "server/accounts ↔ server/orodja",
+    "server/accounts ↔ server/pilot",
+    "server/accounts ↔ server/placila",
+    "server/accounts ↔ server/poraba",
+    "server/accounts ↔ server/priprava",
+    "server/accounts ↔ server/varnost",
+    "server/igre ↔ server/napredek",
+    "server/igre ↔ server/pilot",
+    "server/instruktor ↔ server/napredek",
+    "server/instruktor ↔ server/orodja",
+    "server/instruktor ↔ server/pilot",
+    "server/instruktor ↔ server/poraba",
+    "server/instruktor ↔ server/varnost",
+    "server/instruktor ↔ server/vsebina",
+    "server/izpiti ↔ server/napredek",
+    "server/izpiti ↔ server/vsebina",
+    "server/jedro ↔ server/mobile",
+    "server/jedro ↔ server/vsebina",
+    "server/napredek ↔ server/orodja",
+    "server/napredek ↔ server/priprava",
+    "server/napredek ↔ server/vsebina",
+    "server/pilot ↔ server/varnost",
+    "server/practice ↔ server/vsebina",
+    "server/priprava ↔ server/varnost"
+  ],
+  "streznikIzSkript": [
+    "server/jedro/vidnost.js",
+    "server/pilot/meritev-po-objavi.js"
+  ]
+}

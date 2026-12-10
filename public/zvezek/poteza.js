@@ -6,6 +6,14 @@
 
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
+// Velikost in lega strani (funkcija 30; strežnik: server/zvezek.js FORMATI): [širina, višina] v točkah strani.
+// A4 pokončno (privzeto, vse starejše strani), A4 ležeče, A5 (polovica A4 na isti merili, na celih kvadratkih), široka 16 : 10.
+export const FORMATI = Object.freeze({ a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800] });
+export const IMENA_FORMATOV = Object.keys(FORMATI);
+export const MAX_W = Math.max(...Object.values(FORMATI).map((f) => f[0]));
+export const MAX_H = Math.max(...Object.values(FORMATI).map((f) => f[1]));
+// [W, H] strani (neznan format iz novejše aplikacije ali brez strani: A4 pokončno)
+export const mereStrani = (s) => (Object.hasOwn(FORMATI, s?.format) ? FORMATI[s.format] : FORMATI.a4);
 export const PERO_BARVE = {
   modra: "#23408E",
   grafit: "#3A3D42",
@@ -62,8 +70,8 @@ export function kodiraj(pts) {
   let px = 0, py = 0, pp = 0;
   pts.forEach(([x, y, p], i) => {
     // Na strani z robom (strežnik zavrne prvo točko daleč zunaj strani).
-    x = Math.max(-90, Math.min(STRAN_W + 90, x));
-    y = Math.max(-90, Math.min(STRAN_H + 90, y));
+    x = Math.max(-90, Math.min(MAX_W + 90, x));
+    y = Math.max(-90, Math.min(MAX_H + 90, y));
     const X = Math.round(x * 4), Y = Math.round(y * 4), P = Math.round(Math.max(0, Math.min(1, p ?? 0.5)) * 100);
     if (i === 0) t.push(X, Y, P);
     else t.push(X - px, Y - py, P - pp);

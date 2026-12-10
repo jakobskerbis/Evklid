@@ -4,6 +4,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { kodiraj, dekodiraj, vZapis, izZapisa, obris, zadene, okvir, razdeli, MAX_TOCK, podobnaZeleni, barvaHex, cistaSirina, polmer, PALETA, PERO_BARVE, zapolnljiva, razrezi } from "../public/zvezek/poteza.js";
 import { svgStrani } from "../public/zvezek/tisk.js";
+import { delitevX, sredinaX, izhodisce, DELITEV_X, SREDINA_X, IZHODISCE } from "../public/zvezek/oblike.js";
+import { FORMATI, mereStrani, MAX_W, MAX_H } from "../public/zvezek/poteza.js";
+import { FORMATI as FORMATI_STREZNIK } from "../server/zvezek.js";
 import { crniloNaTemnem } from "../public/zvezek/stran.js";
 import { MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, kotKotomera, naKotomeru, obKotomeru, KARO, pripniTocko, pripniKot, jeDaljica, jePravokotnik, jeTrikotnik, jeKrog, jeMnogokotnik, jeElipsa, jePuscica, tockePuscice, ravnaOblika, daljica, obRavnilu, naRavnilu, robovaRavnila, pripniKotRavnila, douglasPeucker } from "../public/zvezek/oblike.js";
 import { cistaVsebina } from "../server/zvezek.js";
@@ -533,4 +536,25 @@ test("barva papirja (funkcija 26): na temnem papirju črnilo obdrži odtenek, te
   assert.ok(hsl(crniloNaTemnem("#D81B60")).h > 300);
   assert.equal(crniloNaTemnem("#000000"), "#ebebeb");
   assert.equal(crniloNaTemnem("ni barva"), "ni barva");
+});
+
+test("velikost strani (funkcija 30): mere, delitev in izhodišče na kvadratkih, tisk v razmerju strani, isto na strežniku", () => {
+  assert.deepEqual(FORMATI, FORMATI_STREZNIK);
+  assert.deepEqual(mereStrani({}), [800, 1120]);
+  assert.deepEqual(mereStrani({ format: "a5l" }), [800, 560]);
+  assert.deepEqual(mereStrani({ format: "a3" }), [800, 1120], "neznana velikost: A4 pokončno");
+  assert.deepEqual([MAX_W, MAX_H], [1280, 1120]);
+  // A4 pokončno kot prej
+  assert.equal(delitevX(800), DELITEV_X);
+  assert.equal(sredinaX(800), SREDINA_X);
+  assert.deepEqual(izhodisce(800, 1120), IZHODISCE);
+  for (const [W, H] of Object.values(FORMATI)) {
+    assert.equal(W % 20, 0);
+    assert.equal(H % 20, 0);
+    assert.equal(delitevX(W) % 20, 0);
+    assert.ok(delitevX(W) > W / 2 && delitevX(W) < W, String(W));
+    assert.deepEqual(izhodisce(W, H).map((v) => v % 20), [0, 0]);
+    const svg = svgStrani({ predloga: "koord", format: Object.keys(FORMATI).find((k) => FORMATI[k][0] === W && FORMATI[k][1] === H), poteze: [] });
+    assert.ok(svg.includes(`viewBox="0 0 ${W} ${H}"`), svg.slice(0, 120));
+  }
 });
