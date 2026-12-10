@@ -24,7 +24,7 @@ export function relacija(s,x,analiza=false,logStyle=null){
   }else if(t==="log"&&logStyle==="machine"){
    if(ts[i++]!=="(")throw Error();const arg=expr(0,d+1);if(ts[i++]!==",")throw Error();const b=expr(0,d+1);if(ts[i++]!==")")throw Error();a=O("log",b,arg);
   }
-  else if(t==="("||t==="sqrt"||analiza&&["sin","cos","exp","ln","abs"].includes(t)){
+  else if(t==="("||["sqrt","abs","ln","exp"].includes(t)||analiza&&["sin","cos"].includes(t)){
    if(t!=="("&&ts[i++]!=="(")throw Error();
    a=expr(0,d+1);if(ts[i++]!==")")throw Error();
    if(t!=="(")a=O(t,a);
@@ -62,7 +62,9 @@ const full=()=>[{levo:null,desno:null,zaprtoLevo:false,zaprtoDesno:false}];
 function set(s,eq,visible){
  s=s.trim();if(s==="R"||!visible&&s==="all")return full();
  if(s==="{}"||!visible&&s==="none")return [];
- if(eq){
+ // Equations may have interval solution sets (identities or restricted domains).
+ // Only explicit bracketed interval grammar, never infer a set from prose.
+ if(eq&&!/^[\[(]/.test(s)&&!/[ \t]+U[ \t]+/.test(s)){
   const m=/^\{([^{}]+)\}$/.exec(s);
   if(visible&&!m||!visible&&m)throw Error("koncna mnozica");
   return (m?m[1]:s).split(",").map(point);

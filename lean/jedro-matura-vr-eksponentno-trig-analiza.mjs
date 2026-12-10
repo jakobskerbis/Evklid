@@ -3,8 +3,8 @@
 // predstavljajo realne sin/cos. Vsi koeficienti in frekvence so racionalni.
 // Različni eksponenti z polinomskimi koeficienti so linearno neodvisni na R.
 // Ni formalni certifikat implementacije ali produkcijski PV motor.
-import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
-const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n],H=[1n,2n];
+import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
+const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n],H=[1n,2n];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
 const add=(a,b)=>C("add",a,b),sub=(a,b)=>C("sub",a,b),mul=(a,b)=>C("mul",a,b),div=(a,b)=>C("div",a,b),neg=a=>sub(Z,a),zero=a=>a[0]===0n;
@@ -58,6 +58,10 @@ function normalize(t,x,s,d=0){
   return sum(single(term(Z,a,0,Z,neg(H)),s),single(term(Z,neg(a),0,Z,H),s),s);
  }
  if(!["add","sub","mul","div","pow"].includes(t.op)||t.args.length!==2)throw Error("operacija");
+ // |u|^2 = u^2 for real, total u; normalize u first to preserve domain failures.
+ if(t.op==="pow"&&keys(t.args[0],"op","args")&&t.args[0].op==="abs"&&Array.isArray(t.args[0].args)&&t.args[0].args.length===1&&keys(t.args[1],"op","vrednost")&&t.args[1].op==="rat"&&t.args[1].vrednost==="2"){
+  const u=normalize(t.args[0].args[0],x,s,d+2);return product(u,u,s);
+ }
  const a=normalize(t.args[0],x,s,d+1);
  if(t.op==="pow"){
   const e=t.args[1];
@@ -88,9 +92,9 @@ export function preveriEksponentnoTrigAnalizo(json){
  if(typeof json!=="string"||json.length>8192)return unknown();
  try{
   const x=JSON.parse(json);
-  if(!keys(x,"vrsta","izraz","odgovor","neznanka","obmocje")||!["odvod","primitivna"].includes(x.vrsta)||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka))return unknown();
+  if(!keys(x,"vrsta","izraz","odgovor","neznanka","obmocje")||!["odvod","primitivna","identiteta"].includes(x.vrsta)||x.obmocje!=="R"||typeof x.neznanka!=="string"||!/^[a-z][a-z0-9_]{0,15}$/.test(x.neznanka))return unknown();
   const s={nodes:128,work:20000},f=normalize(x.izraz,x.neznanka,s),g=normalize(x.odgovor,x.neznanka,s);
-  const d=x.vrsta==="odvod"?sum(derivative(f,s),g,s,true):sum(f,derivative(g,s),s,true);
-  return {diagnostika:d.size?"ne_drzi":"drzi",obseg:x.vrsta==="odvod"?"enakost_odvoda_R":"posamezna_primitivna_R",...(x.vrsta==="primitivna"?{popolnostDruzine:"ni_presojana"}:{}),razlikaClenov:[...d.values()].map(t=>({a:str(t.a),b:str(t.b),n:t.n,u:str(t.u),v:str(t.v)})),dokazi:[]};
+  const d=x.vrsta==="identiteta"?sum(f,g,s,true):x.vrsta==="odvod"?sum(derivative(f,s),g,s,true):sum(f,derivative(g,s),s,true);
+  return {diagnostika:d.size?"ne_drzi":"drzi",obseg:x.vrsta==="identiteta"?"univerzalna_enakost_R":x.vrsta==="odvod"?"enakost_odvoda_R":"posamezna_primitivna_R",...(x.vrsta==="primitivna"?{popolnostDruzine:"ni_presojana"}:{}),razlikaClenov:[...d.values()].map(t=>({a:str(t.a),b:str(t.b),n:t.n,u:str(t.u),v:str(t.v)})),dokazi:[]};
  }catch{return unknown();}
 }

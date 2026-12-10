@@ -35,6 +35,13 @@ function compare(x,y){
  return a*diff;
 }
 const encode=r=>r===null?null:{p:str(r.p),q:str(r.q),d:str(r.d)};
+// Shared exact comparison for derived exclusion points and interval bounds.
+// Use the same literal/domain contract as the interval engine.
+export function enakiRealniMeji(a,b){
+ const x=endpoint(a),y=endpoint(b);
+ if(x===null||y===null)throw Error("izlocitev");
+ return compare(x,y)===0;
+}
 const rels=new Set(["eq","ne","lt","le","gt","ge"]);
 const holds=(op,s)=>({eq:s===0,ne:s!==0,lt:s<0,le:s<=0,gt:s>0,ge:s>=0})[op];
 function polinom(a,b,c){
@@ -86,10 +93,17 @@ function preveriIntervale(json,racionalna,korenska=false,monotona=null){
   }
   if(racionalna){
    const d=x.imenovalec;
-   if(!keys(d,"a","b","c")||!Array.isArray(x.izlocitve)||x.izlocitve.length>16)return unknown();
+   if(!keys(d,"a","b","c")||!Array.isArray(x.izlocitve)||x.izlocitve.length>64)return unknown();
    den=polinom(read(d.a),read(d.b),read(d.c));
    if(den.as===0&&den.bs===0&&den.cs===0)return unknown();
-   excluded=x.izlocitve.map(t=>{const v=endpoint(t);if(v===null)throw Error("izlocitev");return v;});
+   excluded=[];
+   for(const t of x.izlocitve){
+    const v=endpoint(t);if(v===null)throw Error("izlocitev");
+    if(!excluded.some(u=>compare(u,v)===0))excluded.push(v);
+    // Raw syntax is still bounded (64 entries and 8192 chars); the mathematical
+    // cap is 16 distinct exclusions, after exact algebraic deduplication.
+    if(excluded.length>16)return unknown();
+   }
   }
   const intervals=x.intervali.map(t=>{
    if(!keys(t,"levo","desno","zaprtoLevo","zaprtoDesno")||typeof t.zaprtoLevo!=="boolean"||typeof t.zaprtoDesno!=="boolean")throw Error("interval");
