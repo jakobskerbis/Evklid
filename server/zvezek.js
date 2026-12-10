@@ -31,6 +31,9 @@
 // Prepis za iskanje (j 9. 12. 2026, »Izklop za <15, starš vklopi«): profil, mlajši od 15 let ali brez znane starosti,
 // ga dobi šele, ko ga starš vklopi v zavihku Račun (vzor: glas pri ustnem, server/ustno-api.js). Brez vklopa /prepis
 // vrne 403 zvezek_prepis_izklopljen brez klica AI; izklop izbriše že narejene prepise profila.
+//   GET    /api/students/:id/zvezek/elementi                                → { elementi: [{ id, ime, vsebina }], najvec }
+//   POST   /api/students/:id/zvezek/elementi { ime, vsebina }              → 201 { element } (funkcija 28)
+//   DELETE /api/students/:id/zvezek/elementi/:eid                          → { ok }
 //
 // Vsebina strani (JSON, šifrirana s seal() kot prepis zapiskov; docs/varnost-podatkov.md):
 //   { v: 1, poteze: [{ o, b, d, w?, k?, r?, f?, t }], predmeti: [ … ] }  (k: vrsta peresa, 1 nalivno, 2 svinčnik; f: 1 polnilo)  (odjemalec 2. različice pošlje še pr: 1, glej PUT)
@@ -283,6 +286,22 @@ export function cistJezicek(jz) {
   return { ime, b: jz.b };
 }
 const PRAZNA = JSON.stringify({ v: 1, poteze: [], predmeti: [] });
+// Elementi (funkcija 28): shranjen naris učenca (samo poteze peresa in označevalca, levi zgornji kot v 0, 0) za ponovno
+// rabo na kateri koli strani. Meje: število na profil, potez in znakov na element (public/zvezek/elementi.js).
+export const MAX_ELEMENTOV = 40;
+export const MAX_ELEMENT_POTEZ = 800;
+export const MAX_ELEMENT_B = 48_000;
+export const MAX_IME_ELEMENTA = 40;
+export function cistElement(raw) {
+  const ime = typeof raw?.ime === "string" ? raw.ime.replace(/\s+/g, " ").trim() : "";
+  if (!ime || ime.length > MAX_IME_ELEMENTA || /[\u0000-\u001f\u007f]/.test(ime)) return { napaka: "Element potrebuje ime.", koda: "zvezek_element_ime" };
+  const v = raw?.vsebina;
+  if (!v || typeof v !== "object" || !Array.isArray(v.poteze) || !v.poteze.length || v.poteze.length > MAX_ELEMENT_POTEZ || v.poteze.some((p) => p?.o === "trak") || v.predmeti?.length || v.jz !== undefined)
+    return { napaka: "Element ni v pravilni obliki.", koda: "zvezek_element" };
+  const c = cistaVsebina({ v: 1, poteze: v.poteze, predmeti: [] }, { stranB: MAX_ELEMENT_B });
+  if (c.napaka) return { napaka: c.koda === "zvezek_stran_velika" ? "Element je prevelik." : c.napaka, koda: c.koda === "zvezek_stran_velika" ? "zvezek_element_velik" : "zvezek_element" };
+  return { ime, json: c.json };
+}
 // Ime zvezka: samo besedilo (drugo, npr. seznam ali predmet, je neveljavno in da prazno ime → 400).
 const cistNaslov = (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, MAX_NASLOV) : "");
 // Id iz telesa zahteve: celo število ali niz števk; drugo je neveljavno (NaN).
@@ -335,6 +354,16 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       dovoljeno INTEGER NOT NULL DEFAULT 0,
       spremenjeno TEXT NOT NULL DEFAULT (datetime('now'))
     );
+    -- Elementi (funkcija 28): ime in vsebina šifrirana (seal); izbris profila pobriše vse (CASCADE).
+    CREATE TABLE IF NOT EXISTS zvezek_elementi (
+      id INTEGER PRIMARY KEY,
+      student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      ime TEXT NOT NULL,
+      vsebina TEXT NOT NULL,
+      velikost INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_zvezek_elementi_student ON zvezek_elementi(student_id, id);
   `);
   // Prepis za iskanje: brez računov (lokalno) vedno; sicer 15+ ali stikalo starša (neznana starost velja kot pod 15),
   // ista meja starosti kot glas pri ustnem (VOICE_AGE).
@@ -664,6 +693,31 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     return stZvezkov(sid) + zvezki <= m.zvezki && p.strani + strani <= m.strani && p.bajti + bajti <= m.skupajB;
   };
   const brezProstora = (res) => res.status(400).json({ error: "Za vrnitev ni prostora. Izbriši kaj drugega in poskusi znova.", code: "zvezek_kos_prostor" });
+  // Elementi (funkcija 28)
+  const elementJson = (e) => ({ id: e.id, ime: unseal(e.ime, ""), vsebina: JSON.parse(unseal(e.vsebina, PRAZNA) || PRAZNA) });
+  r.get("/elementi", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const elementi = db.prepare("SELECT * FROM zvezek_elementi WHERE student_id = ? ORDER BY id").all(s.id).map(elementJson);
+    res.json({ elementi, najvec: MAX_ELEMENTOV });
+  });
+  r.post("/elementi", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const c = cistElement(req.body);
+    if (c.napaka) return res.status(400).json({ error: c.napaka, code: c.koda });
+    if (db.prepare("SELECT COUNT(*) AS n FROM zvezek_elementi WHERE student_id = ?").get(s.id).n >= MAX_ELEMENTOV)
+      return res.status(400).json({ error: "Imaš že največ elementov. Izbriši kakšnega in poskusi znova.", code: "zvezek_elementi" });
+    const eid = db.prepare("INSERT INTO zvezek_elementi (student_id, ime, vsebina, velikost) VALUES (?, ?, ?, ?)").run(s.id, seal(c.ime), seal(c.json), c.json.length).lastInsertRowid;
+    res.status(201).json({ element: elementJson(db.prepare("SELECT * FROM zvezek_elementi WHERE id = ?").get(eid)) });
+  });
+  r.delete("/elementi/:eid", (req, res) => {
+    const s = profil(req, res);
+    if (!s) return;
+    const n = db.prepare("DELETE FROM zvezek_elementi WHERE id = ? AND student_id = ?").run(id(req.params.eid), s.id).changes;
+    if (!n) return res.status(404).json({ error: "Elementa ni." });
+    res.json({ ok: true });
+  });
   r.get("/kos", (req, res) => {
     const s = profil(req, res);
     if (!s) return;
