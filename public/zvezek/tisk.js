@@ -128,7 +128,8 @@ async function vSliko(cv, url) {
     cv.width = cv.height = 0;
   } catch {}
 }
-export async function natisni(strani, { naslov = "", ustvariPredmet = null, izrisi = null, cakaj = 6000, aktivno = () => true, tiskaj = () => print() } = {}) {
+// vkljuci(p): le ti predmeti (»Skrij Evklida«: le učenčev natisnjen zapis, funkcija 31); brez: vsi
+export async function natisni(strani, { naslov = "", ustvariPredmet = null, vkljuci = null, izrisi = null, cakaj = 6000, aktivno = () => true, tiskaj = () => print() } = {}) {
   pospravi?.();
   document.querySelector(".zv-tisk")?.remove();
   const box = document.createElement("div");
@@ -161,7 +162,7 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, izri
     const v = document.createElement("div");
     v.className = "zv-tisk-list";
     v.innerHTML = svgStrani(st);
-    if (ustvariPredmet) for (const p of st.predmeti || []) zapisi.push({ p, v });
+    if (ustvariPredmet) for (const p of st.predmeti || []) if (!vkljuci || vkljuci(p)) zapisi.push({ p, v });
     list.append(v);
     box.append(list);
   }

@@ -140,7 +140,8 @@ Stranka v Stripu in preklicana naročnina se z obnovo ne vrneta.
      snapshot (cel disk, nato samo Restart; koraki 1, 2 in 4 odpadejo).
 4. `node scripts/obnovi-kopijo.js --preveri <datum>-0000`, nato `node scripts/obnovi-kopijo.js <datum>-0000`.
 5. V naslednji uri Restart service, nato preveri kot v postopku A (5.), na naslovu nove storitve
-   (`https://<ime>.onrender.com`), ker `evklid.app` še kaže na stari strežnik.
+   (`https://<ime>.onrender.com`), ker `evklid.app` še kaže na stari strežnik. Dokler domena ne kaže na novo storitev,
+   nastavi v njej `EVKLID_BASE_URL` na ta naslov, sicer povezave v e-pošti in plačilih vodijo na `https://evklid.app`.
 6. Domena: v novi storitvi Render → Settings → Custom Domains dodaj `evklid.app` in v Cloudflare popravi CNAME
    (objava.md → Lastna domena). Če se je spremenil javni naslov: še `EVKLID_BASE_URL` in Stripe webhook (nov
    `STRIPE_WEBHOOK_SECRET`).

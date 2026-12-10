@@ -784,7 +784,7 @@ export function pripraviMeje(ctx) {
 
   // Točka A9 (odločitev j 14. 11.): skrbniške pravice šele po kodi na e-pošto. Koda velja 10 minut (največ 5 poskusov),
   // potrditev 12 ur za to sejo. Do takrat je skrbnik navaden starš (req.parent.is_admin = 0). Velja v produkciji
-  // (https EVKLID_BASE_URL ali NODE_ENV=production) ali z EVKLID_ADMIN_KODA=1; EVKLID_ADMIN_KODA=0 jo izklopi.
+  // (jeProdukcija: NODE_ENV=production, Render ali https EVKLID_BASE_URL) ali z EVKLID_ADMIN_KODA=1; EVKLID_ADMIN_KODA=0 jo izklopi.
   // Meja AI lastnika (isOwnerParent) ni skrbniška pravica in ostane brez kode.
   // (skrbnikKoda je zgoraj, ob isAdminEmail)
   const SKRBNIK_KODA_MS = 10 * 60000;
