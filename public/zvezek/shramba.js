@@ -250,6 +250,10 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     zaVednoZvezek: (zid) => klic(`/kos/zvezki/${zid}`, { method: "DELETE" }),
     zaVednoStran: (sid) => klic(`/kos/strani/${sid}`, { method: "DELETE" }),
     izprazniKos: () => klic("/kos", { method: "DELETE" }),
+    // elementi (funkcija 28): shranjeni narisi učenca
+    elementi: () => klic("/elementi"),
+    shraniElement: (ime, vsebina) => klic("/elementi", { method: "POST", body: { ime, vsebina } }),
+    izbrisiElement: (eid) => klic(`/elementi/${eid}`, { method: "DELETE" }),
     novaStran: (zid, { za = null, predloga } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}) } }),
     // funkcija 9: prerazporedi; podvoji ali kopiraj (najprej se shrani čakajoči zapis, da kopija dobi zadnjo različico)
     premakniStran: (zid, sid, na) => klic(`/${zid}/strani/${sid}/premakni`, { method: "POST", body: { na } }),
