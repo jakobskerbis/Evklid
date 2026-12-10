@@ -273,6 +273,14 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-predmeti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .zv-predmet { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--zv-evklid); white-space: nowrap; line-height: 1.25; }
 .zv-predmet .katex { font-size: 1em; }
+/* natisnjen zapis (funkcija 31): učenčev zapis v KaTeX, v barvi njegovega črnila (--zv-tisk, na temnem papirju
+   --zv-tisk-temen); Evklidove zapise skrije »Skrij Evklida«, tega ne */
+.zv-predmeti.zv-skriti > .zv-predmet:not([data-vrsta="tisk"]) { display: none; }
+.zv-predmet[data-vrsta="tisk"] { color: var(--zv-tisk, #23408E); line-height: 1.2; }
+.zv-papir-temen .zv-predmet[data-vrsta="tisk"] { color: var(--zv-tisk-temen, var(--zv-tisk, #c9d6ff)); }
+.zv-predmet[data-vrsta="tisk"] .zv-predmet-napaka { color: inherit; }
+/* e-papir: črno kot poteze peresa (stran.js EP_BARVE), ne sivina barve črnila */
+body.zv-epapir .zv-urejevalnik .zv-predmet[data-vrsta="tisk"] { color: #000; }
 /* Evklidov rezultat kot napisan z roko (pisava Caveat, public/zvezek/evklid.js naloziPisavoRoke); znaki, ki jih
    pisava nima (≈, ∈, π …), ostanejo iz KaTeX. Caveat je drobnejša, zato malo večja. */
 .zv-predmet[data-vrsta="racun"] .katex { font-size: 1.32em; }
@@ -718,7 +726,8 @@ body.zv-epapir .zv-lk-pot, body.zv-epapir .zv-lk-prazno, body.zv-epapir .zv-lk-z
 /* e-papir: okvirji »Premisli«, rešitve in podrobnosti v lekciji brez sivih in barvnih ozadij */
 body.zv-epapir .zv-lekcija .tb-think, body.zv-epapir .zv-lekcija .tb-solution, body.zv-epapir .zv-lekcija details, body.zv-epapir .zv-lekcija summary { background: #fff; color: #000; border-color: #000; }
 body.zv-epapir .zv-lekcija .tb-solution > summary { border: 1.5px solid #000; }
-/* Kopiraj zapis (funkcija 22) in Označi (funkcija 23): na telefonu le ikona, da okence laso ne dobi nove vrste (ime
+/* Natisni ali kopiraj zapis (funkciji 22 in 31) in Označi (funkcija 23): na telefonu le ikona, da okence laso ne
+   dobi nove vrste (ime
    ostane za bralnik in namig) */
 @media (max-width: 419px) {
   .zv-izbor-gumb { padding: 0 8px; }
