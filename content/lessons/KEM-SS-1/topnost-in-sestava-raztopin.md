@@ -62,6 +62,8 @@ Raztapljanje ima tudi energijski račun. Za razbitje kristala je treba porabiti 
 
 V nasičeni raztopini hidratacija ne preneha. Ioni se še vedno odcepljajo od kristala, a enako hitro se nanj vračajo. Zato se količina raztopljene soli ne spreminja več.
 
+**Raztopina na ravni delcev.** V raztopini ionske snovi ni »molekul $\mathrm{NaCl}$«. So ločeni hidratirani ioni, enakomerno razporejeni po vsej raztopini, v razmerju, ki ga pove formula. V raztopini $\mathrm{CaCl_2}$ je kloridnih ionov dvakrat več kot kalcijevih. Molekulska snov, kot je sladkor, pa se raztopi kot cele hidratirane molekule, ki ne razpadejo na ione. Ko rišeš delčni prikaz raztopine, nariši vsak ion posebej, ne v parih, in pazi na razmerje. Molekule vode pogosto izpustimo, da je slika preglednejša. Bolj koncentrirana raztopina ima v enaki prostornini več delcev topljenca.
+
 **6. Trije zapisi sestave za isti liter.** Poleg masnega deleža $w$ in množinske koncentracije $c$ uporabljamo še **masno koncentracijo** $\gamma$ (gama). To je masa topljenca v litru raztopine:
 
 $$\gamma = \frac{m_\mathrm{t}}{V}$$
@@ -311,6 +313,51 @@ napis: 64; 150 | KNO_3 | levo | modra
 - $11{,}1\,\%$
 ~ Upošteval si samo dodano sol in pozabil na $40\,\mathrm{kg}$ soli, ki je bila v slanici že prej.
 > Soli je $40\,\mathrm{kg} + 50\,\mathrm{kg} = 90\,\mathrm{kg}$, slanice $400\,\mathrm{kg} + 50\,\mathrm{kg} = 450\,\mathrm{kg}$. $w = \dfrac{90}{450} = 0{,}20 = 20\,\%$.
+
+? Ko v vodi raztapljaš trden $\mathrm{NaOH}$, se čaša segreje. Ko raztapljaš $\mathrm{NH_4NO_3}$, se ohladi. Kaj pojasni razliko?
++ Pri $\mathrm{NaOH}$ se pri hidrataciji ionov sprosti več energije, kot je porabi razbijanje kristala; pri $\mathrm{NH_4NO_3}$ razbijanje kristala porabi več, kot je da hidratacija.
+- $\mathrm{NaOH}$ z vodo reagira v novo snov, $\mathrm{NH_4NO_3}$ pa se le raztopi.
+~ $\mathrm{NaOH}$ se v vodi le raztopi: nastaneta hidratirana iona $\mathrm{Na^+(aq)}$ in $\mathrm{OH^-(aq)}$. Toplota prihaja iz hidratacije.
+- Pri $\mathrm{NH_4NO_3}$ se pri hidrataciji energija porabi, pri $\mathrm{NaOH}$ pa sprosti.
+~ Hidratacija ionov energijo vedno sprosti. Razlika je v tem, ali je sprosti več ali manj, kot je porabi razbijanje kristala (mrežna energija).
+- $\mathrm{NaOH}$ je baza, baze pa se vedno raztapljajo s sproščanjem toplote.
+~ Toplota pri raztapljanju ni odvisna od tega, ali je snov baza. Tudi mnoge soli, na primer $\mathrm{CaCl_2}$, se raztapljajo s sproščanjem toplote.
+> Raztapljanje ima dva dela: razbijanje kristala porabi mrežno energijo, hidratacija ionov sprosti hidratacijsko energijo. Pri $\mathrm{NaOH}$ prevlada hidratacija, zato se raztopina segreje. Pri $\mathrm{NH_4NO_3}$ prevlada mrežna energija, zato se ohladi; tako delujejo hladilne vrečke.
+
+? Na sliki je delčni prikaz raztopine ionske spojine. Molekule vode niso narisane, oznaka v krogu je naboj iona. Katera spojina je raztopljena?
+:::risba skica
+opis: Delčni prikaz raztopine. V posodi so trije manjši krogi z nabojem 2+ (kationi) in šest večjih krogov z nabojem 1− (anioni). Ioni so posamični in razpršeni po vsej posodi.
+območje: 0; 0 .. 12; 8
+enota: 22
+pravokotnik: 0,5; 0,5 .. 11,5; 7,5 | siva
+krog: 2; 5,5 | 0,55 | modra
+napis: 2; 5,5 | 2+ | sredina | modra
+krog: 6,5; 3 | 0,55 | modra
+napis: 6,5; 3 | 2+ | sredina | modra
+krog: 9,5; 6 | 0,55 | modra
+napis: 9,5; 6 | 2+ | sredina | modra
+krog: 4,2; 6,3 | 0,75 | oranžna
+napis: 4,2; 6,3 | − | sredina | oranžna
+krog: 2,5; 2,2 | 0,75 | oranžna
+napis: 2,5; 2,2 | − | sredina | oranžna
+krog: 4,6; 3,8 | 0,75 | oranžna
+napis: 4,6; 3,8 | − | sredina | oranžna
+krog: 8,2; 1,8 | 0,75 | oranžna
+napis: 8,2; 1,8 | − | sredina | oranžna
+krog: 10,2; 3,6 | 0,75 | oranžna
+napis: 10,2; 3,6 | − | sredina | oranžna
+krog: 7,2; 5,6 | 0,75 | oranžna
+napis: 7,2; 5,6 | − | sredina | oranžna
+podnapis: Manjši krogi so kationi z nabojem 2+, večji anioni z nabojem 1−.
+:::
+- $\mathrm{NaCl}$
+~ Ion $\mathrm{Na^+}$ ima naboj $1+$, kationov in anionov pa bi bilo enako.
++ $\mathrm{MgCl_2}$
+- $\mathrm{Na_2SO_4}$
+~ Tu bi bilo kationov dvakrat več kot anionov, kation bi imel naboj $1+$, anion $2-$. Na sliki je obratno.
+- $\mathrm{AlCl_3}$
+~ Ion $\mathrm{Al^{3+}}$ ima naboj $3+$, na vsak kation pa bi prišli trije anioni. Na sliki sta dva.
+> Na sliki so $3$ kationi z nabojem $2+$ in $6$ anionov z nabojem $1-$: razmerje $1 : 2$, vsota nabojev $3 \cdot 2 - 6 \cdot 1 = 0$. To ustreza ionom $\mathrm{Mg^{2+}}$ in $\mathrm{Cl^-}$, torej $\mathrm{MgCl_2}$. Ioni so posamični in razpršeni, ker jih je voda hidratirala.
 
 <<RACUN
 vrednost: 110-31.6 | 78.4

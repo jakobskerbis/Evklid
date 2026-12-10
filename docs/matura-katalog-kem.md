@@ -49,7 +49,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 143 (58,6 %), delno: 74 (30,3 %), manjka: 23 (9,4 %), snov OŠ: 4 (1,6 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 152 (62,3 %), delno: 67 (27,5 %), manjka: 23 (9,4 %), snov OŠ: 2 (0,8 %).
+Po dopolnitvah K2, K3, K8 in K9, pred K5, K6, K10 in K12: da 143 (58,6 %), delno 74 (30,3 %), manjka 23 (9,4 %), OŠ 4 (1,6 %).
 Po ponovni oceni 10. 12. 2026, pred dopolnitvami K2, K3, K8 in K9: da 138 (56,6 %), delno 78 (32,0 %), manjka 24 (9,8 %), OŠ 4 (1,6 %).
 Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %), manjka 39 (16,0 %), OŠ 4 (1,6 %).
 
@@ -57,10 +58,10 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 |---|---|---|---|---|---|
 | 4.1 Uvod v varno eksperimentalno delo | 6 | 0 | 1 | 3 | 2 |
 | 4.2 Delci (gradniki) snovi | 14 | 14 | 0 | 0 | 0 |
-| 4.3 Povezovanje delcev (gradnikov) | 22 | 6 | 14 | 2 | 0 |
+| 4.3 Povezovanje delcev (gradnikov) | 22 | 9 | 11 | 2 | 0 |
 | 4.4 Množina snovi | 7 | 7 | 0 | 0 | 0 |
-| 4.5 Kemijska reakcija | 18 | 9 | 4 | 3 | 2 |
-| 4.6 Raztopine | 11 | 9 | 2 | 0 | 0 |
+| 4.5 Kemijska reakcija | 18 | 13 | 2 | 3 | 0 |
+| 4.6 Raztopine | 11 | 11 | 0 | 0 | 0 |
 | 4.7 Hitrost kemijskih reakcij | 9 | 8 | 1 | 0 | 0 |
 | 4.8 Kemijsko ravnotežje | 14 | 11 | 3 | 0 | 0 |
 | 4.9 Ravnotežja v vodnih raztopinah | 24 | 21 | 3 | 0 | 0 |
@@ -75,12 +76,12 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.18 Organske kisikove spojine | 35 | 14 | 15 | 6 | 0 |
 | 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
 | 4.20 Polimeri | 5 | 3 | 2 | 0 | 0 |
-| **Skupaj** | **244** | **143** | **74** | **23** | **4** |
+| **Skupaj** | **244** | **152** | **67** | **23** | **2** |
 
-Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 100, delno 39, manjka 9, OŠ 4 (ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
-ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 pa sklopa 4.2 in 4.4 povsem. Najšibkejši so
-zdaj sklopi 4.1 (da 0 od 6), 4.3 (6 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
+Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 109, delno 32, manjka 9, OŠ 2 (ob prvi oceni da 72, delno 51,
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4). Organska kemija (4.14–4.20): 92 postavk, da 43, delno 35, manjka 14 (nova lekcija organskega dela
+ni bila dodana, zato brez sprememb). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 pa sklop 4.6 povsem. Najšibkejši so
+zdaj sklopi 4.1 (da 0 od 6), 4.3 (9 od 22; kristali in oblika molekul) in 4.15 (1 od 6); v organskem delu še
 aromatske substitucije in biomolekule (4.18, 4.19).
 
 Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 20, delno 16, manjka 0, samo OŠ 1 (podrobno spodaj; ob prvi
@@ -156,9 +157,9 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | 4.3.5 poveže model snovi z njeno formulo | `KEM-SS-1/kemijske-vezi` | delno – modelov (kroglice, paličice, prostorski) ni v nalogah; le CCl₄ opisno |
 | 4.3.6 razloži razliko v kotih z odboji elektronskih parov | `KEM-SS-3/karbonilne-spojine` | delno – odboj elektronskih oblakov (trikotna planarna oblika, 120°) le pri karbonilni skupini v »Bolj natančno«; vpliv neveznih parov na kote (CH₄, NH₃, H₂O) manjka (sicer le v tekmovalnem KEM-TEK-SS) |
 | 4.3.7 razlikuje polarnost vezi in molekule | `KEM-SS-1/kemijske-vezi` | da |
-| *Nomenklatura IUPAC binarnih spojin* – 4.3.8 formule in imena binarnih spojin | `KEM-SS-2/oksidacijska-stevila`, `KEM-OS-8/formule-spojin` | delno – imena se uporabljajo (železov(III) oksid, ogljikov dioksid), pravila (Stockov zapis, grške predpone) v KEM-SS niso razložena |
-| *Molekulske vezi* – 4.3.9 sile med molekulami glede na polarnost (orientacijske, indukcijske, disperzijske) in vpliv na fizikalne lastnosti | `KEM-SS-1/medmolekulske-sile` | delno – disperzijske in orientacijske (dipol-dipol) da; indukcijske sile (dipol–induciran dipol) manjkajo |
-| 4.3.10 opredeli polarizabilnost molekul | `KEM-SS-1/medmolekulske-sile` | delno – »več elektronov, močnejše disperzijske sile« je razloženo, pojem polarizabilnost ni |
+| *Nomenklatura IUPAC binarnih spojin* – 4.3.8 formule in imena binarnih spojin | `KEM-SS-2/oksidacijska-stevila`, `KEM-OS-8/formule-spojin` | da – pravila imen (-id, Stockov zapis, grške predpone, ne oboje hkrati), vprašanje CuCl₂ in N₂O₃ (dopolnitev K5) |
+| *Molekulske vezi* – 4.3.9 sile med molekulami glede na polarnost (orientacijske, indukcijske, disperzijske) in vpliv na fizikalne lastnosti | `KEM-SS-1/medmolekulske-sile` | da – orientacijske, indukcijske in disperzijske sile kot van der Waalsove sile, vprašanje o paru z indukcijsko silo (dopolnitev K6) |
+| 4.3.10 opredeli polarizabilnost molekul | `KEM-SS-1/medmolekulske-sile` | da – polarizabilnost razložena, vprašanje z vrelišči halogenov (dopolnitev K6) |
 | *Vodikova vez* – 4.3.11 opredeli in prikaže vodikove vezi (tudi pri organskih spojinah) | `KEM-SS-1/medmolekulske-sile`, `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
 | 4.3.12 vpliv vodikovih vezi na fizikalne lastnosti | `KEM-SS-1/medmolekulske-sile` | da |
 | *Vrste kristalov* – 4.3.13 kristalinične in amorfne snovi, primeri amorfnih (steklo, plastika, škrob) | `KEM-SS-4/anorganske-snovi-v-industriji-in-okolju` | delno – steklo kot amorfna snov proti kristalu kremena (en odstavek); plastika in škrob kot amorfni snovi ter rešeni primer ali vprašanje manjkajo |
@@ -188,12 +189,12 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 
 | Vsebina ali cilj (kataloga) | Lekcija | Pokritost |
 |---|---|---|
-| *Snovna sprememba* – 4.5.1 opredeli kemijsko reakcijo kot snovno spremembo | `KEM-OS-8/kemijska-reakcija` | OŠ |
-| 4.5.2 razbere in prikaže snovne spremembe v submikroskopskih prikazih | `KEM-SS-1/urejanje-enacb` | delno – štetje atomov v tabeli; naloge s submikroskopskimi (delčnimi) prikazi reakcij manjkajo |
+| *Snovna sprememba* – 4.5.1 opredeli kemijsko reakcijo kot snovno spremembo | `KEM-SS-1/urejanje-enacb`, `KEM-OS-8/kemijska-reakcija` | da – fizikalna sprememba proti snovni, vprašanje v »Preveri se« (dopolnitev K10) |
+| 4.5.2 razbere in prikaže snovne spremembe v submikroskopskih prikazih | `KEM-SS-1/urejanje-enacb` | da – risba 2 H₂ + O₂ → 2 H₂O, vprašanje z delčnim prikazom 4 H₂ + 3 O₂ (dopolnitev K10) |
 | 4.5.3 kvalitativni in kvantitativni pomen kemijskih enačb | `KEM-SS-1/stehiometrija` | da |
-| 4.5.4 prepozna kemijsko reakcijo | `KEM-OS-8/kemijska-reakcija` | OŠ |
+| 4.5.4 prepozna kemijsko reakcijo | `KEM-SS-1/urejanje-enacb`, `KEM-OS-8/kemijska-reakcija` | da – znaki reakcije (namig, ne dokaz), vprašanje »Katera sprememba je kemijska reakcija?« (dopolnitev K10) |
 | 4.5.5 urejena enačba z označenimi agregatnimi stanji | `KEM-SS-1/urejanje-enacb`, `KEM-SS-1/energija-pri-reakcijah`, `KEM-SS-2/elektroliti-in-ionske-reakcije` | da – oznake (s), (l), (g), (aq) razložene v `KEM-SS-2/elektroliti-in-ionske-reakcije` (Primer 1) |
-| 4.5.6 formule elementov, ki so pri sobnih pogojih večatomne molekule | `KEM-SS-1/urejanje-enacb`, `KEM-SS-1/kemijske-vezi` | delno – H₂, O₂, N₂, Cl₂ se uporabljajo; seznam (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂, P₄, S₈) in pravilo manjkata |
+| 4.5.6 formule elementov, ki so pri sobnih pogojih večatomne molekule | `KEM-SS-1/urejanje-enacb`, `KEM-SS-1/kemijske-vezi` | da – seznam H₂, N₂, O₂, halogeni, P₄, S₈ in pravilo zapisa v enačbi, vprašanje (dopolnitev K10) |
 | 4.5.7 množinska razmerja iz enačbe, kvantitativno vrednotenje | `KEM-SS-1/stehiometrija`, `KEM-SS-4/kemijsko-racunanje` | da |
 | 4.5.8 ugotovi reaktant v presežku | `KEM-SS-1/stehiometrija`, `KEM-SS-4/kemijsko-racunanje` | da |
 | *Energijska sprememba* – 4.5.9 opredeli reakcije kot energijske spremembe | `KEM-SS-1/energija-pri-reakcijah` | da |
@@ -214,14 +215,14 @@ Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavk
 | *Sestava raztopin* – 4.6.1 definicija topnosti snovi | `KEM-SS-1/topnost-in-sestava-raztopin` | da |
 | 4.6.2 vpliv temperature na topnost trdnih snovi | `KEM-SS-1/topnost-in-sestava-raztopin` | da – diagram topnosti KNO₃ in NaCl, vprašanje z odčitkom |
 | 4.6.3 nasičene in nenasičene raztopine | `KEM-SS-1/topnost-in-sestava-raztopin` | da – tudi prenasičena raztopina |
-| 4.6.4 sestava raztopin na submikroskopski ravni | `KEM-SS-1/raztopine`, `KEM-SS-1/topnost-in-sestava-raztopin` | delno – slika s »pikicami« in skica hidratiranih ionov v »Na sliki«, brez nalog |
+| 4.6.4 sestava raztopin na submikroskopski ravni | `KEM-SS-1/raztopine`, `KEM-SS-1/topnost-in-sestava-raztopin` | da – raztopina na ravni delcev (ločeni ioni v razmerju formule), vprašanje z delčnim prikazom raztopine MgCl₂ (dopolnitev K12) |
 | 4.6.5 odčita topnost iz diagrama topnosti in jo preračuna v masni delež | `KEM-SS-1/topnost-in-sestava-raztopin` | da – odčitek z diagrama in w = S/(S + 100 g), vprašanje v »Preveri se« |
 | 4.6.6 izračuna topnost iz masnega deleža v nasičeni raztopini | `KEM-SS-1/topnost-in-sestava-raztopin` | da – vprašanje s KCl |
 | 4.6.7 definira in izračuna sestavo raztopin | `KEM-SS-1/raztopine`, `KEM-SS-1/topnost-in-sestava-raztopin` | da – masni delež in množinska koncentracija |
 | 4.6.8 pretvarja masni delež, množinsko in masno koncentracijo | `KEM-SS-1/topnost-in-sestava-raztopin`, `KEM-SS-1/raztopine`, `KEM-SS-2/titracija` | da – γ = w·ρ, c = γ/M (Primer 2) |
 | 4.6.9 sprememba sestave pri redčenju, koncentriranju in mešanju | `KEM-SS-1/raztopine`, `KEM-SS-1/topnost-in-sestava-raztopin` | da – redčenje, izparevanje (Primer 3), mešanje (Primer 4, vprašanje) |
 | 4.6.10 vpliv temperature in tlaka na topnost plinov in vplivi na okolje | `KEM-SS-1/topnost-in-sestava-raztopin` | da – kisik v ribniku (dve vprašanji), tlak in gazirane pijače kvalitativno |
-| *Raztapljanje* – 4.6.11 procesi pri raztapljanju ionskih in molekulskih kristalov (hidratacija) | `KEM-SS-1/topnost-in-sestava-raztopin` | delno – hidratacija ionov in polarnih molekul ter mrežna in hidratacijska energija razložene s skico; rešenega primera ali vprašanja ni |
+| *Raztapljanje* – 4.6.11 procesi pri raztapljanju ionskih in molekulskih kristalov (hidratacija) | `KEM-SS-1/topnost-in-sestava-raztopin` | da – hidratacija ionov in polarnih molekul, mrežna in hidratacijska energija, vprašanje NaOH segreje, NH₄NO₃ ohladi (dopolnitev K12) |
 
 ### 4.7 Hitrost kemijskih reakcij
 
@@ -640,7 +641,7 @@ kot obstoječe lekcije. Vse nove lekcije pišeta in pregledata Opus (ali Fable),
 
 Ob izvedbi predlogov 1–19 se pokritost dvigne s 115 »da« na 242 od 244: vse »manjka« in »delno« ter postavki 4.1.3 in
 4.1.4 (zdaj le OŠ, zapre ju predlog 17). Ostaneta 4.5.1 in 4.5.4 (kemijska reakcija kot snovna sprememba), ki ju
-zadošča pokriti v OŠ ali z enim stavkom v `KEM-SS-1/urejanje-enacb`. Najprej naj gredo predlogi 1, 2, 3 in 6 (računske naloge za polo 2), nato 7 in 8 (sklopa
+zadošča pokriti v OŠ ali z enim stavkom v `KEM-SS-1/urejanje-enacb` (pokriti z dopolnitvijo K10, 10. 12. 2026). Najprej naj gredo predlogi 1, 2, 3 in 6 (računske naloge za polo 2), nato 7 in 8 (sklopa
 4.11 in 4.13 sta zdaj skoraj prazna), nato 4 in 5 ter organski del. Pred pisanjem lekcij v KEM-SS-4 velja preveriti,
 ali `server/vsebina/curriculum-data.js` za KEM-SS-4 pričakuje točno tri lekcije (vrstni red in dolžina poti učenja).
 
@@ -661,13 +662,13 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 |---|---|---|---|---|---|
 | K2 – opravljeno 10. 12. 2026 | `KEM-SS-1/zgradba-atoma` | 4.2.7, 4.2.9 | Krajši zapis z žlahtnim plinom (Na, Cl⁻), poimenovati osnovno in vzbujeno stanje; dve vprašanji. | 2 delno | 2 |
 | K3 – opravljeno 10. 12. 2026 | `KEM-SS-1/periodni-sistem` | 4.2.12 | Odstavek o polmeru kationa in aniona, vprašanje Na proti Na⁺ in Cl proti Cl⁻. | 1 manjka | 1 |
-| K5 | `KEM-SS-2/oksidacijska-stevila` | 4.3.8 | Pravila imen binarnih spojin (Stockov zapis, grške predpone) z vprašanjem v »Preveri se«. | 1 delno | 1 |
-| K6 | `KEM-SS-1/medmolekulske-sile` | 4.3.9, 4.3.10 | Indukcijske sile in pojem polarizabilnost v razlago, vprašanje z vrelišči halogenov. | 2 delno | 2 |
+| K5 – opravljeno 10. 12. 2026 | `KEM-SS-2/oksidacijska-stevila` | 4.3.8 | Pravila imen binarnih spojin (Stockov zapis, grške predpone) z vprašanjem v »Preveri se«. | 1 delno | 1 |
+| K6 – opravljeno 10. 12. 2026 | `KEM-SS-1/medmolekulske-sile` | 4.3.9, 4.3.10 | Indukcijske sile in pojem polarizabilnost v razlago, vprašanje z vrelišči halogenov. | 2 delno | 2 |
 | K8 – opravljeno 10. 12. 2026 | `KEM-SS-1/mnozina-snovi` | 4.4.1 | Mr proti M (brez enote, g/mol) iz »Bolj natančno« v razlago, z vprašanjem. | 1 delno | 1 |
 | K9 – opravljeno 10. 12. 2026 | `KEM-SS-1/plini` | 4.4.5 | Odstavek o stisljivosti, difuziji in zapolnitvi prostora, vprašanje v »Preveri se«. | 1 delno | 1 |
-| K10 | `KEM-SS-1/urejanje-enacb` | 4.5.1, 4.5.2, 4.5.4, 4.5.6 | Snovna sprememba in znaki reakcije, naloga z delčnim prikazom, seznam večatomnih elementov (H₂ … S₈). | 2 delno, 2 OŠ | 4 |
+| K10 – opravljeno 10. 12. 2026 | `KEM-SS-1/urejanje-enacb` | 4.5.1, 4.5.2, 4.5.4, 4.5.6 | Snovna sprememba in znaki reakcije, naloga z delčnim prikazom, seznam večatomnih elementov (H₂ … S₈). | 2 delno, 2 OŠ | 4 |
 | K11 | `KEM-SS-1/energija-pri-reakcijah` | 4.5.13, 4.5.14, 4.5.15, 4.5.16, 4.5.18 | Blok o standardni tvorbeni entalpiji, rešeni primer ΔH iz tvorbenih entalpij, fotosinteza; ozadje vaje 7. | 2 delno, 3 manjka | 5 |
-| K12 | `KEM-SS-1/topnost-in-sestava-raztopin` | 4.6.4, 4.6.11 | Vprašanje o hidrataciji (NaOH se segreje, NH₄NO₃ ohladi) in naloga z delčnim prikazom raztopine. | 2 delno | 2 |
+| K12 – opravljeno 10. 12. 2026 | `KEM-SS-1/topnost-in-sestava-raztopin` | 4.6.4, 4.6.11 | Vprašanje o hidrataciji (NaOH se segreje, NH₄NO₃ ohladi) in naloga z delčnim prikazom raztopine. | 2 delno | 2 |
 | K13 | `KEM-SS-2/hitrost-reakcij` | 4.7.6 | Odstavek o encimih (specifičnost, temperatura, pH) z vprašanjem v »Preveri se«. | 1 delno | 1 |
 | K14 | `KEM-SS-2/kemijsko-ravnotezje` | 4.8.5, 4.8.10, 4.8.11 | Poimenovati homogeno in heterogeno ravnotežje, naloga z delčnim prikazom, primeri iz okolja in organizmov. | 3 delno | 3 |
 | K15 | `KEM-SS-2/elektroliti-in-ionske-reakcije` | 4.9.3, 4.9.22 | Vprašanje z imeni oksokislin, hidrogensoli in hidratov; naloga z delčnim prikazom obarjanja. | 2 delno | 2 |
@@ -682,7 +683,7 @@ Lekcije pišeta in pregledata Opus (ali Fable); preverba s `node scripts/vsebina
 | K27 | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | 4.18.20, 4.18.21, 4.18.22, 4.18.23, 4.18.27 | Aldoze, ketoze, Fischerjeva in Haworthova formula, laktoza, glikozidne vezi, vprašanje z jodovico. | 5 delno | 5 |
 | K30 | `KEM-SS-3/polimeri` | 4.20.4, 4.20.5 | Kavčuk (poliizopren), teflon in polietri z vprašanjem o monomerih. | 2 delno | 2 |
 
-Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K8 in K9 (5 postavk), odprtih 18 dopolnitev z 52 postavkami.
+Skupaj 22 dopolnitev, 57 postavk; opravljene K2, K3, K5, K6, K8, K9, K10 in K12 (14 postavk), odprtih 14 dopolnitev s 43 postavkami.
 
 ### b) Nova lekcija
 
@@ -701,11 +702,11 @@ Skupaj 8 novih lekcij, 49 postavk.
 
 ### Učinek in vrstni red
 
-- Če so izvedeni vsi paketi, se »da« dvigne s 143 (stanje po K2, K3, K8, K9) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Samo dopolnitve: 143 + 52 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
+- Če so izvedeni vsi paketi, se »da« dvigne s 152 (stanje po K2, K3, K5, K6, K8, K9, K10, K12) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
+- Samo dopolnitve: 152 + 43 = 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K11 standardne entalpije, K17 Faradayev zakon), nato kratke dopolnitve,
-  ki rabijo le vprašanje (K12, K15, K16, K19), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
+  ki rabijo le vprašanje (K15, K16, K19), nato K7 in K4 (sklop 4.3 je najšibkejši) in organski del.
 - K11: če lekcija `KEM-SS-1/energija-pri-reakcijah` z dopolnitvijo postane predolga, se blok izloči v novo lekcijo
   `KEM-SS-1/standardne-entalpije` (iste postavke).
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
