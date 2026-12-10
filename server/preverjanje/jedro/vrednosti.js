@@ -86,6 +86,30 @@ function celo(a, ime) {
   return q[0];
 }
 export const enakaVrednost = (a, b) => a.size === b.size && [...a].every(([k, q]) => b.has(k) && qeq(b.get(k), q));
+// približek vrednosti (samo za odločitev »morda zaokroženo«)
+const priblizek = (v) => [...v].reduce((s, [k, q]) => {
+  const [m, e] = k.split("|").map(Number);
+  return s + (Number(q[0]) / Number(q[1])) * Math.sqrt(m) * Math.PI ** e;
+}, 0);
+/** Racionalen odgovor blizu iracionalne prave vrednosti (»113« za 36π, »14« za 10√2) je morda zaokrožen: brez sodbe. */
+export function preveriZaokrozitev(odgovor, prava) {
+  if (![...prava.keys()].some((k) => k !== "1|0") || ![...odgovor.keys()].every((k) => k === "1|0")) return;
+  const p = priblizek(prava);
+  const o = priblizek(odgovor);
+  if (!Number.isFinite(p) || !Number.isFinite(o) || Math.abs(o - p) <= 0.01 * Math.abs(p) + 0.5) throw Error("morda zaokrožen odgovor");
+}
+// poenostavljena vrednost: »15/128«, »2√3«, »√2/2«, »36π«, »3 + 2√2«, »0,25«; koren brez kvadratnega faktorja, okrajšan ulomek
+const CLEN_V = String.raw`(?:\d+(?:[.,]\d+)?)?(?:√\d+|π)?(?:/\d+)?`;
+function poenostavljeno(s) {
+  const t = s.replace(/\s+/g, "");
+  if (!new RegExp(`^-?${CLEN_V}(?:[+-]${CLEN_V})?$`).test(t) || /[+-]$|^-?$|[+-][+-]/.test(t)) return false;
+  // vsota dveh racionalnih števil (»1/3 + 1/2«) ni poenostavljena
+  const cleni = t.replace(/^-/, "").split(/[+-]/);
+  if (cleni.length === 2 && cleni.every((c) => !/[√π]/.test(c))) return false;
+  for (const m of t.matchAll(/√(\d+)/g)) if (kvProsto(BigInt(m[1]))[0] !== 1n) return false;
+  for (const m of t.matchAll(/(?<![\d.,√])(\d+)\/(\d+)/g)) if (gcd(BigInt(m[1]), BigInt(m[2])) !== 1n) return false;
+  return true;
+}
 
 // ---------- kombinatorika ----------
 function fakulteta(n) {
@@ -108,6 +132,11 @@ const variacije = (n, k) => {
 function zetoni(s) {
   const out = [];
   s = decimalnaVejica(String(s).replace(/·|×/g, "*").replace(/−/g, "-")).replace(/\s+/g, " ");
+  // »+-«, »-+«, »--« brez presledka sta lahko ±: brez sodbe
+  if (/\+-|-\+|--/.test(s)) throw Error("dva predznaka");
+  if (/[*/]\s*-\s*\d+(?:\.\d+)?\s*\^/.test(s)) throw Error("dvoumen predznak potence");
+  // »√16·2«: (√16)·2 ali √(16·2)? brez sodbe (»√2/2« ostane)
+  if (/√\s*\d+(?:\.\d+)?\s*\*\s*\d/.test(s)) throw Error("dvoumen koren");
   const re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z]+)|([-+*/^()!√π;,]))/y;
   let i = 0;
   while (i < s.length) {
@@ -162,19 +191,17 @@ export function vrednost(izraz) {
         a = d ? deli(a, b) : zmnozi(a, b);
         poDeljenju = d;
       } else if (zacne()) {
-        if (poDeljenju || t[i].t === "num" || t[i - 1]?.t === "num" && t[i - 2]?.v === "^") throw Error("dvoumno množenje");
+        // »2^3x«, »2^-3π«: za golim številom v eksponentu implicitni faktor ni enoznačen
+        const golE = t[i - 1]?.t === "num" && (t[i - 2]?.v === "^" || (t[i - 2]?.v === "-" && t[i - 3]?.v === "^"));
+        if (poDeljenju || t[i].t === "num" || golE) throw Error("dvoumno množenje");
         a = zmnozi(a, pot());
       } else return a;
     }
   }
   function eno() {
-    if (je("-")) {
-      i++;
-      return sestej(new Map(), eno(), qneg);
-    }
-    if (je("+")) {
-      i++;
-      return eno();
+    if (je("-") || je("+")) {
+      const minus = t[i++].v === "-";
+      return minus ? sestej(new Map(), eno(), qneg) : eno();
     }
     return pot();
   }
@@ -272,11 +299,12 @@ export function primerjajVrednost(izraz, odgovor, podrocje = "splosno") {
   const a = vrednost(izraz);
   const s = String(odgovor).replace(/^\s*[A-Za-z]\w*\s*=\s*/, "");
   // odgovor je vrednost (število, ulomek, koren, π), ne izraz naloge (»C(10, 3)«, »5!«, »2^10«): sicer brez sodbe
-  if (/[!^]|\b(?:C|V|P|binom)\s*\(/.test(s)) throw Error("odgovor ni vrednost");
-  if (s.replace(/\s+/g, "") === String(izraz).replace(/\s+/g, "")) throw Error("odgovor je prepisana naloga");
+  // odgovor mora biti poenostavljena vrednost (ne »C(10, 3)«, »3·2«, »720/6«, »sqrt(8)«)
+  if (!poenostavljeno(s)) throw Error("odgovor ni poenostavljena vrednost");
   const b = vrednost(s);
   const lean = LEAN_VREDNOSTI[podrocje] || LEAN_VREDNOSTI.splosno;
   if (enakaVrednost(a, b)) return { izid: "enako", lean };
   if (/\d[.,]\d/.test(s)) throw Error("decimalni odgovor ni natančen: morda zaokrožitev");
+  preveriZaokrozitev(b, a);
   return { izid: "napaka", lean };
 }

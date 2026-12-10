@@ -2,7 +2,7 @@
 // »a = (1, 2, 3)«, iz ključne besede pa, kaj naloga sprašuje (razdalja, razpolovišče, ploščina trikotnika, smerni
 // koeficient, vektor AB, dolžina vektorja, skalarni produkt, kot med vektorjema). Vrednosti so točne (vrednosti.js).
 // Ko naloga omenja več vprašanj, ali točk ne prebere natanko: napaka (brez sodbe).
-import { vrednost, enakaVrednost } from "./vrednosti.js";
+import { vrednost, enakaVrednost, preveriZaokrozitev } from "./vrednosti.js";
 
 const LEAN = Object.freeze({
   razdalja: ["xy_001"],
@@ -189,5 +189,6 @@ export function primerjajGeometrijo(naloga, odgovor) {
   const v = V(s.replace(/^[A-Za-z|][\w|]*\s*=\s*/, "").replace(/(\d),(\d)/g, "$1.$2"));
   if (enakaVrednost(v, r.v)) return { izid: "enako", lean };
   if (/\d[.,]\d/.test(s)) throw Error("decimalni odgovor: morda zaokrožitev");
+  preveriZaokrozitev(v, r.v);
   return { izid: "napaka", lean };
 }

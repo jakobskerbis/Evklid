@@ -52,7 +52,8 @@ export function sodbaBesedila(naloga, odgovor) {
   const n = String(naloga || "").trim();
   const o = String(odgovor || "").trim();
   // »9!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
-  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /[\d)]\s*!+\s*$/.test(o)) {
+  // »1 + - 2i« (s presledkom) je v odgovoru lahko ±
+  if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /[\d)]\s*!+\s*$/.test(o) || /[+-]\s*[+-]/.test(o)) {
     stevecBesedila.brezSodbe++;
     return null;
   }
@@ -71,6 +72,11 @@ export function sodbaBesedila(naloga, odgovor) {
   }
   try {
     const r = primerjaj(besedilo, o);
+    // decimalno število v odgovoru, ki ni natanko pravo, je lahko zaokroženo: brez sodbe (velja za vse dele)
+    if (r.izid !== "enako" && /\d[.,]\d/.test(o)) {
+      stevecBesedila.brezSodbe++;
+      return null;
+    }
     stevecBesedila.odloceno++;
     return { izid: r.izid, lean: r.lean, razlog: r.razlog, del, sklop };
   } catch (e) {

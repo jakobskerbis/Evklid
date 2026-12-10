@@ -2,7 +2,7 @@
 // naloge (»Izračunaj prostornino krogle s polmerom r = 3 cm.«). Podatki so oznake z vrednostmi (r, v, a, b, c, d);
 // rezultat je točen (tudi s π in koreni, vrednosti.js). Odgovor sme imeti enoto (»36π cm³«), enota se ne preverja.
 // Več teles, manjkajoč podatek ali nejasno vprašanje: napaka (brez sodbe).
-import { vrednost, enakaVrednost } from "./vrednosti.js";
+import { vrednost, enakaVrednost, preveriZaokrozitev } from "./vrednosti.js";
 
 export const LEAN_TELESA = Object.freeze(["num_024"]);
 
@@ -88,7 +88,9 @@ export function primerjajTelo(naloga, odgovor) {
     .replace(/^[A-Za-z]\w*\s*=\s*/, "")
     .replace(/\s*(?:mm|cm|dm|m|km)(?:\^?[23]|²|³)?$/, "")
     .replace(/(\d),(\d)/g, "$1.$2");
-  if (enakaVrednost(vrednost(o), prava)) return { izid: "enako", lean: LEAN_TELESA };
+  const vo = vrednost(o);
+  if (enakaVrednost(vo, prava)) return { izid: "enako", lean: LEAN_TELESA };
   if (/\d\.\d/.test(o)) throw Error("decimalni odgovor: morda zaokrožitev");
+  preveriZaokrozitev(vo, prava);
   return { izid: "napaka", lean: LEAN_TELESA };
 }

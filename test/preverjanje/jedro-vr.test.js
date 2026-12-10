@@ -633,6 +633,17 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["2^3!", "64"],
     ["Reši sistem: x + y = 3; x - y = 1; c = 5", "(5, 2, 1)"],
     ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(1, 1), C(2, 2)", "0"],
+    // 6. pregled: »+-«, »√2i«, »2^-3π«, zaokroženi odgovori, nepoenostavljena vrednost
+    ["Zapiši enačbo tangente na graf funkcije f(x) = x^2 v točki x0 = 1", "y = 2x +- 1"],
+    ["Reši enačbo x^2 - 2x + 5 = 0 v ℂ", "x = 1 + - 2i"],
+    ["Reši enačbo x^2 + 2 = 0 v ℂ", "x = ±√2i"],
+    ["2^-3π", "π/8"],
+    ["Reši sistem: 2x + y = 6; x - y = 1", "x = 2.33, y = 1.33"],
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm", "113 cm³"],
+    ["1/2 + 1/3", "1/3 + 1/2"],
+    ["C(10,3)", "720/6"],
+    ["√16·2", "8"],
+    ["Geometrijsko zaporedje ima a1 = 2 in q = -2. Zapiši splošni člen", "2·-2^(n-1)"],
     ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "36π cm²"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);

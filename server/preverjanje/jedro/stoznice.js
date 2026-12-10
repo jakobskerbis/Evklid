@@ -7,7 +7,7 @@
 // Vse drugo ali nejasno: napaka (brez sodbe).
 import { Q, NIC, ENA, qadd, qsub, qmul, qdiv, qneg, qzero, qeq, qsign } from "./stevila.js";
 import { zetoni, razcleni } from "./zapis.js";
-import { vrednost, enakaVrednost } from "./vrednosti.js";
+import { vrednost, enakaVrednost, preveriZaokrozitev } from "./vrednosti.js";
 
 export const LEAN_STOZNICE = Object.freeze({ kroznica: ["con_001"], tangenta: ["con_007"], elipsa: ["con_001"] });
 
@@ -138,8 +138,11 @@ export function primerjajStoznico(naloga, odgovor) {
     const mr = /^r\s*=\s*(.+)$/.exec(o.replace(/\bS\s*\([^()]*\)/, "").replace(/^[\s,;]+|[\s,;.]+$/g, ""));
     if (!S || !mr) throw Error("odgovor");
     const okS = qeq(S[0], p) && qeq(S[1], q);
-    const okR = enakaVrednost(vrednost(mr[1].replace(/(\d),(\d)/g, "$1.$2")), vrednost(`sqrt(${r2[0]}/${r2[1]})`));
+    const vr = vrednost(mr[1].replace(/(\d),(\d)/g, "$1.$2"));
+    const pravR = vrednost(`sqrt(${r2[0]}/${r2[1]})`);
+    const okR = enakaVrednost(vr, pravR);
     if (!okR && /\d[.,]\d/.test(mr[1])) throw Error("decimalni polmer");
+    if (!okR) preveriZaokrozitev(vr, pravR);
     return { izid: okS && okR ? "enako" : "napaka", lean: LEAN_STOZNICE.kroznica };
   }
   let prava;
