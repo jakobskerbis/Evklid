@@ -104,10 +104,16 @@ export async function obrazciGeneratorjev() {
   return out;
 }
 
-/** Citati »obrazec: »…«« (dokazani) in »iz: »…«« (definicije, zakoni) iz docstringov v besedilu Leana. */
+/** Citati »obrazec: »…«« (dokazani) in »iz: »…«« (definicije, zakoni) iz besedila Leana. Šteje samo docstring
+ * (`/-- … -/`), ki mu takoj sledi `theorem` ali `lemma`; »iz:« šteje samo ob »obrazec:« v istem docstringu (sicer bi
+ * osamljen »iz:« ali komentar skril pravo trditev iz imenovalca). */
 export function citatiIzLeana(src) {
   const dokazani = new Set(), definicije = new Set();
-  for (const m of src.matchAll(/^(?:\/--)?\s*(obrazec|iz):\s*»(.+)«/gm)) (m[1] === "obrazec" ? dokazani : definicije).add(normaliziraj(m[2]));
+  for (const d of src.matchAll(/\/--((?:(?!-\/)[\s\S])*)-\/\s*(?:@\[[^\]]*\]\s*)?(?:theorem|lemma)\s/g)) {
+    const vrstice = [...d[1].matchAll(/^\s*(obrazec|iz):\s*»(.+)«/gm)];
+    if (!vrstice.some((m) => m[1] === "obrazec")) continue;
+    for (const m of vrstice) (m[1] === "obrazec" ? dokazani : definicije).add(normaliziraj(m[2]));
+  }
   return { dokazani, definicije };
 }
 

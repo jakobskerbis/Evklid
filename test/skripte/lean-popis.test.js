@@ -52,10 +52,33 @@ test("obrazci generatorjev: splošen obrazec ima relacijo in nima danih števil"
 });
 
 test("citati Leana: »obrazec:« je dokazan, »iz:« je definicija, presledki niso pomembni", () => {
-  const src = ["/-- obrazec: »a + b = b + a« -/", "/-- Opis.", "obrazec: »m = n \\cdot M«", "iz: »n = \\dfrac{m}{M}« -/", "  * obrazec: »<vzorec>«"].join("\n");
+  const src = [
+    "/-- obrazec: »a + b = b + a« -/",
+    "theorem t1 : True := trivial",
+    "/-- Opis.",
+    "obrazec: »m = n \\cdot M«",
+    "iz: »n = \\dfrac{m}{M}« -/",
+    "theorem t2 : True := trivial",
+  ].join("\n");
   const { dokazani, definicije } = citatiIzLeana(src);
   assert.deepEqual([...dokazani], ["a+b=b+a", "m=n\\cdotM"]);
   assert.deepEqual([...definicije], ["n=\\dfrac{m}{M}"]);
+});
+
+test("citati Leana: komentar, docstring brez izreka in »iz:« brez »obrazec:« ne štejejo", () => {
+  const src = [
+    "/-! obrazec: »p = -\\dfrac{b}{2a}« -/",
+    "/- obrazec: »x_1 + x_2 = -\\dfrac{b}{a}« -/",
+    "theorem a1 : True := trivial",
+    "/-- obrazec: »a = b« -/",
+    "example : True := trivial",
+    "/-- iz: »c = d« -/",
+    "theorem a2 : True := trivial",
+    "  * obrazec: »<vzorec>«",
+  ].join("\n");
+  const { dokazani, definicije } = citatiIzLeana(src);
+  assert.equal(dokazani.size, 0);
+  assert.equal(definicije.size, 0);
 });
 
 test("vsak obrazec in vsaka definicija v lean/Evklid/Generatorji je dobesedno obrazec generatorja", async () => {
