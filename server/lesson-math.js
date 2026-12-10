@@ -266,6 +266,8 @@ export function normalizeTex(tex, pct = "div", { unitSub = null, colon = true } 
   s = s.replace(/\^\s*(?:\{\\circ\}|\\circ)|°/g, () => (units.push("°"), " "));
   s = s.replace(/\\[dt]?frac\s*\{\s*\}\s*\{\s*\}/g, " "); // ostanek enote m/s
   // Decimalna vejica, ločila stavka, odstotki, operatorji
+  // AUDIT-186: pika za tisočice pred decimalno vejico (»1.234{,}5«, »1.234,5«) je nedvoumna: tisočice brez pike
+  s = s.replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=(?:\{,\}|,)\d)/g, (m) => m.replace(/\./g, ""));
   s = s.replace(/\{,\}/g, ".").replace(/(\d),(\d)/g, "$1.$2").replace(/[.,;]\s*$/, "");
   s = s.replace(/\\%/g, () => (pct === "unit" ? (units.push("%"), " ") : "/100"));
   s = s.replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "/").replace(/\\pi\b/g, " pi ");

@@ -11,7 +11,7 @@ Strošek: paket Starter ≈ 7 $/mesec + disk 1 GB ≈ 0,25 $/mesec. Brezplačni 
 3. Render prebere `render.yaml` in prosi za vrednosti, ki jih ne sme poznati nihče drug. Vpiši jih tam (nikoli v klepet):
    - `ANTHROPIC_API_KEY` – iz <https://console.anthropic.com> → API Keys.
    - `EVKLID_PASSWORD` – začasno skupno geslo, samo brez računov (z `EVKLID_ACCOUNTS=1` ne velja; `EVKLID_GATE=1` ga obdrži).
-   - `EVKLID_BASE_URL` – pusti prazno; po prvem zagonu vpiši naslov, ki ga dobiš (npr. `https://evklid.onrender.com`).
+   - `EVKLID_BASE_URL` – javni naslov aplikacije (`https://evklid.app`; dokler domena ni povezana, naslov storitve, npr. `https://evklid.onrender.com`). Brez njega strežnik v produkciji v povezave v e-pošti in plačilih vpiše `https://evklid.app` (nikoli glave zahteve, SRV-001) in ob zagonu opozori.
    - `EVKLID_ADMIN_EMAILS` – tvoj e-naslov.
    - `EVKLID_ZVEZEK_VSEM` – `1` (privzeto v `render.yaml`, j 9. 12. 2026): Zvezek vidijo vsi računi s potrjenim e-naslovom; `0` = velja samo seznam spodaj.
    - `EVKLID_ZVEZEK_EMAILS` – neobvezno: potrjeni e-naslovi, ki vidijo Zvezek (`server/zvezek.js`); prazno ob `EVKLID_ZVEZEK_VSEM=0` = Zvezek je izklopljen za vse.

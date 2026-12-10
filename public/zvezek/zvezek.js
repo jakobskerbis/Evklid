@@ -14,13 +14,13 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, FORMATI, IMENA_FORMATOV, MAX_POTEZ } from "./poteza.js";
-import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA, risiPotezo } from "./stran.js";
+import { izZapisa, mereStrani, FORMATI, IMENA_FORMATOV, MAX_POTEZ, barvaHex } from "./poteza.js";
+import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA, risiPotezo, crniloNaTemnem } from "./stran.js";
 import { VGRAJENI, zapisElementa, potezeElementa, potezeVgrajenega, narisiSlicico as slicicaElementa } from "./elementi.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat } from "./knjiznica.js";
-import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
+import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiTisk, pravaBarvaTiska, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 // stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
 const stolpecStrani = (ok, stran) => {
@@ -915,6 +915,13 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
             });
         })
         .catch(() => (el.dataset.ok = "0"));
+    } else if (p.vrsta === "tisk") {
+      // natisnjen zapis (funkcija 31): barva učenčevega črnila (na temnem papirju svetla, kot poteze)
+      const hex = barvaHex(p.b);
+      el.style.setProperty("--zv-tisk", hex);
+      el.style.setProperty("--zv-tisk-temen", crniloNaTemnem(hex));
+      const st = strani.find((s) => s.predmeti?.includes(p));
+      gotovo = katex.then(() => izrisiTisk(el, p, { izrisiTex, mere: mereStrani(st), predloga: st?.predloga })).catch(() => (el.dataset.ok = "0"));
     } else if (p.sk === 1 && !odkritiVBranju.has(p.id)) {
       // skrit rezultat (funkcija 5): bled »= ?« v velikosti rezultata, dotik ga pokaže
       el.style.fontSize = `${p.v}px`;
@@ -1333,7 +1340,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (gumb) gumb.disabled = true;
     D.toast(t("zv.print.preparing"));
     try {
-      const r = await natisni(v.obseg === "vse" ? strani : [strani[i]], { naslov: data.zvezek.naslov, ustvariPredmet: skritiZapisi ? null : ustvariPredmet, izrisi, aktivno: () => koren.isConnected });
+      const r = await natisni(v.obseg === "vse" ? strani : [strani[i]], { naslov: data.zvezek.naslov, ustvariPredmet, ...(skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi, aktivno: () => koren.isConnected });
       if (r?.nedokoncani) D.toast(t("zv.print.incomplete", { n: r.nedokoncani }));
     } finally {
       tiskam = false;
@@ -1952,7 +1959,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const berem = beri(image);
     // spremenljivke na mestu, kamor pride zapis (desno od izbora, v njegovi vrstici)
     const vars = await spremenljivkeNa(stran.predmeti, { x: iz.okvir.x1 + 12, y: (iz.okvir.y0 + iz.okvir.y1) / 2, v: visinaPisave(iz.okvir.h) }).catch(() => ({}));
-    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars, rezultat: nacinRezultata });
+    // pretvori v tiskano (funkcija 31) le, ko je na strani še prostor za predmet
+    const { dejanje, vnos, rad, izracun } = await plosca.odpri({ namen, berem, vars, rezultat: nacinRezultata, tisk: stran.predmeti.length < MAX_PREDMETOV });
     const i = strani.indexOf(stran);
     if (!dejanje || !vnos || i < 0) return;
     // med branjem se je stran lahko napolnila (Kopiraj zapis pa predmeta nikoli ne doda)
@@ -1960,6 +1968,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const ok = iz.okvir;
     const st = stolpecStrani(ok, stran); // del strani (naloge | stranski računi), v katerem ostane Evklidov zapis
     const osnova = { id: noviId(), vnos, c: comma ? 1 : 0, ...(rad ? { k: 1 } : {}) };
+    if (dejanje === "tisk") return natisniZapis(iz, i, osnova);
     if (dejanje === "racun" && nacinRezultata === "izklop") return;
     if (dejanje === "skica") return preveriSkico(iz, stran, sid, { vnos, rad, vars });
     if (dejanje === "tabela") {
@@ -2015,6 +2024,38 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r, ...(nacinRezultata === "predlagaj" ? { sk: 1 } : {}) });
     }
     orodja.nastaviOrodje("pero");
+  }
+  // Pretvori (funkcija 31): rokopis (poteze peresa izbora) zamenja natisnjen zapis na istem mestu, v barvi črnila, ki
+  // ga ima največ potez, velik kot vrstica rokopisa. Več vrstic (prepis »a; b«, toliko delov kot vrstic rokopisa) ostane
+  // v več vrsticah, vsaka na svojem mestu (ne kot sistem v zavitem oklepaju). Razveljavi vrne rokopis.
+  // Poteze, ki jih med branjem ni več ali so spremenjene (premik, barva, radirka, druga naprava), ostanejo: če ni
+  // nobene, se ne zgodi nič (zapis bi bil čez spremenjen rokopis).
+  let tiskPovedano = false;
+  function natisniZapis(iz, i, osnova) {
+    const st = strani[i];
+    const peresa = iz.poteze.filter((s) => s.o === "pero" && st?.poteze.includes(s));
+    if (!peresa.length) return void D.toast(t("zv.typeset.changed"));
+    if (st.predmeti.length >= MAX_PREDMETOV) return void D.toast(t("zv.err.predmeti"));
+    const stetje = new Map();
+    for (const s of peresa) stetje.set(s.b, (stetje.get(s.b) || 0) + 1);
+    const b = [...stetje].sort((a, c) => c[1] - a[1]).map(([b]) => b).find(pravaBarvaTiska) || "modra";
+    const z1 = (v) => Math.round(v * 10) / 10;
+    // velikost: ena vrstica rokopisa (visinaVrstice); ulomek z razmikom okoli črte vsaj pol višine vrstice
+    const zapis = (poteze, vnos, id) => {
+      const ok = okvirIzbora(poteze);
+      const v = Math.round(Math.max(14, Math.min(120, Math.max((visinaVrstice(poteze) || ok.h) * 0.9, ok.h / 2))));
+      return { vrsta: "tisk", ...osnova, id, vnos, x: z1(ok.x0), y: z1((ok.y0 + ok.y1) / 2), v, b };
+    };
+    const deli = osnova.vnos.split(";").map((d) => d.trim()).filter(Boolean);
+    const vrstice = deli.length > 1 ? vrsticeIzbora(peresa) : [];
+    const ps = deli.length > 1 && vrstice.length === deli.length && st.predmeti.length + deli.length <= MAX_PREDMETOV ? deli.map((d, k) => zapis(vrstice[k], d, k ? noviId() : osnova.id)) : [zapis(peresa, osnova.vnos, osnova.id)];
+    pogon.zamenjajPotezeSPredmetom(i, peresa, ps);
+    steviloPotez();
+    orodja.nastaviOrodje("pero");
+    // fokus na pero (plošča in okence izbora sta zaprta, pero je spet izbrano); sporočilo enkrat (prvič obvestilo, sicer le bralnik zaslona)
+    koren.querySelector('[data-orodje="pero"]')?.focus({ preventScroll: true });
+    if (!tiskPovedano) (tiskPovedano = true), D.toast(t("zv.typeset.done"));
+    else if (zivoEl) zivoEl.textContent = t("zv.typeset.done");
   }
   // Tabela vrednosti (ideja 8, j 3. 12. 2026): pod zapisom, na kvadratkih, v delu strani zapisa; x iz okna, ki bi ga
   // izbral graf (lepi koraki okoli ničel in temena), y izračuna kalkulator. Vrne { x, y, w, h, xs, s0 } ali null.
@@ -2227,6 +2268,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (dejanje !== "korak" || (prej === p.pred && potem === p.vnos && rad === (p.k === 1))) return;
       const { k, ...brez } = p;
       return pogon.zamenjajPredmet(p, { ...brez, ...(rad ? { k: 1 } : {}), id: noviId(), pred: prej, vnos: potem });
+    }
+    // natisnjen zapis (funkcija 31): popravi zapis ali ga odstrani (Razveljavi vrne tudi rokopis)
+    if (p.vrsta === "tisk") {
+      const { dejanje, vnos, rad } = await plosca.odpri({ namen: "tisk", vnos: p.vnos, obstojec: p, comma: p.c !== 0, rad: p.k === 1 });
+      if (dejanje === "odstrani") return pogon.odstraniPredmet(p);
+      if (dejanje !== "tisk" || !vnos || (vnos === p.vnos && rad === (p.k === 1))) return;
+      const { k, ...brez } = p;
+      return pogon.zamenjajPredmet(p, { ...brez, ...(rad ? { k: 1 } : {}), id: noviId(), vnos });
     }
     // Zapis predmeta se bere v svojem decimalnem ločilu (c) in kotih (k), ne v trenutnih nastavitvah naprave.
     const vars = await spremenljivkeNa(strani.find((st) => st.predmeti?.includes(p))?.predmeti, p).catch(() => ({}));

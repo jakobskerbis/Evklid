@@ -1002,3 +1002,24 @@ test("elementi (funkcija 28): shrani, seznam, izbriši; šifrirano, meje, trak i
     else process.env.EVKLID_DATA_KEY = prej;
   }
 });
+
+test("pretvorjen zapis (funkcija 31): starejša aplikacija (brez pt) ga ob zapisu strani ne izgubi", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Stari" } })).body.zvezek;
+    const s = (await c(`${pot}/${z.id}`)).body.strani[0];
+    const tisk = { vrsta: "tisk", id: "pt1", x: 100, y: 200, v: 27, vnos: "x+1", c: 1, b: "modra" };
+    const racun = { vrsta: "racun", id: "r1", x: 300, y: 200, v: 20, vnos: "1+1", c: 1 };
+    let r = (await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(10, 10)]), predmeti: [tisk, racun], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } })).body.razlicica;
+    // stara aplikacija: pozna predmete, natisnjenega ne (izpusti ga); strežnik ga obdrži, račun pa sme zbrisati
+    r = (await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(10, 10), poteza(20, 20)]), predmeti: [], pr: 1, pj: 1, pf: 1 }, razlicica: r } })).body.razlicica;
+    let v = (await c(`${pot}/${z.id}`)).body.strani[0].vsebina;
+    assert.deepEqual(v.predmeti.map((p) => p.id), ["pt1"]);
+    assert.equal(v.poteze.length, 2);
+    // nova aplikacija (pt) ga sme odstraniti
+    await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...stran([]), pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: r } });
+    v = (await c(`${pot}/${z.id}`)).body.strani[0].vsebina;
+    assert.deepEqual(v.predmeti, []);
+  });
+});

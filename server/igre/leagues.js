@@ -515,6 +515,9 @@ export class Leagues {
 // HTTP poti. `loadStudent(req, res)` vrne učenca ali odgovori s 404.
 // Pri vklopljenih računih (EVKLID_ACCOUNTS=1) so vse poti za prijavo in
 // preverjanjem lastništva učenca; `req.parent` je prijavljeni račun.
+// Enako kot SCHOOL.maxClassesPerTeacher (server/accounts/schools.js); test/accounts/utrditve-racunov.test.js preveri enakost.
+export const NAJVEC_RAZREDOV = 40;
+
 export function mountLeagues(app, store, { loadStudent }) {
   const leagues = new Leagues(store);
   // Brez nevidnih znakov (ime vidijo drugi otroci, public/ime-skupine.js).
@@ -566,6 +569,12 @@ export function mountLeagues(app, store, { loadStudent }) {
     const name = cleanName(req.body?.name);
     if (!name) return res.status(400).json({ error: "Vpiši ime razreda, npr. 8.b." });
     if (nameHasContact(name)) return res.status(400).json({ error: NAME_CONTACT_ERROR, code: "lg.nameContact" });
+    // Ista meja kot /api/teacher/classes (SCHOOL.maxClassesPerTeacher v server/accounts/schools.js; SRV-003: ta pot je
+    // mejo obšla). Brez računov (samo ključ učitelja) lastnika ni in meje ni, kot doslej.
+    if (req.parent) {
+      const n = store.db.prepare("SELECT COUNT(*) AS n FROM classes WHERE kind = 'class' AND owner_parent_id = ?").get(req.parent.id).n;
+      if (n >= NAJVEC_RAZREDOV) return res.status(400).json({ error: `Največ ${NAJVEC_RAZREDOV} razredov na učitelja.` });
+    }
     res.status(201).json(leagues.createClass(name, req.parent?.id ?? null));
   });
   // Ko so računi vklopljeni, vidi učitelj svoje razrede z vsake naprave.
