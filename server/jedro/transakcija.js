@@ -22,37 +22,42 @@ export function transakcija(db, fn, { takoj = true, razveljavi = null } = {}) {
   const ime = gnezdena ? `t_${++zaporedna}` : null;
   db.exec(gnezdena ? `SAVEPOINT ${ime}` : takoj ? "BEGIN IMMEDIATE" : "BEGIN");
   const nazaj = () => {
+    // SQLite ob nekaterih napakah (SQLITE_FULL, RAISE(ROLLBACK) …) razveljavi celo transakcijo sam: takrat ni več ne
+    // transakcije ne točke shranjevanja, drug ROLLBACK bi vrgel in skril prvo napako.
+    if (!db.isTransaction) return;
     if (gnezdena) {
       db.exec(`ROLLBACK TO ${ime}`);
       db.exec(`RELEASE ${ime}`);
-    } else if (db.isTransaction) {
-      // SQLite ob nekaterih napakah (npr. SQLITE_FULL) transakcijo razveljavi sam; drugi ROLLBACK bi vrgel in skril prvo napako.
-      db.exec("ROLLBACK");
+    } else db.exec("ROLLBACK");
+  };
+  const razveljaviIn = (e) => {
+    try {
+      nazaj();
+    } catch {
+      // Prvotna napaka je pomembnejša od napake pri razveljavitvi.
     }
+    throw e;
   };
   let r;
+  let preklici = false;
   try {
     r = fn();
     if (jeObljuba(r)) {
       r.catch(() => {}); // napako javi ta izjema, ne neobravnavana obljuba
       throw new TypeError(NAPAKA_ASYNC);
     }
+    preklici = !!razveljavi?.(r);
   } catch (e) {
-    nazaj();
-    throw e;
+    razveljaviIn(e);
   }
-  if (razveljavi?.(r)) {
+  if (preklici) {
     nazaj();
     return r;
   }
-  if (gnezdena) db.exec(`RELEASE ${ime}`);
-  else {
-    try {
-      db.exec("COMMIT");
-    } catch (e) {
-      nazaj();
-      throw e;
-    }
+  try {
+    db.exec(gnezdena ? `RELEASE ${ime}` : "COMMIT");
+  } catch (e) {
+    razveljaviIn(e);
   }
   return r;
 }

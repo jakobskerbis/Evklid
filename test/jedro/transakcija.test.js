@@ -141,3 +141,34 @@ test("addMessage: sporočilo in čas pogovora se zapišeta skupaj, tudi znotraj 
   assert.equal(store.listMessages(c.id).length, 1);
   assert.notEqual(store.getConversation(c.id).updated_at, "2000-01-01 00:00:00");
 });
+
+test("razveljavi, ki vrže: transakcija se zapre, napaka gre naprej (pregled #1440)", () => {
+  const db = nova();
+  assert.throws(
+    () =>
+      transakcija(db, () => {
+        db.prepare("INSERT INTO t VALUES (1)").run();
+        return null;
+      }, { razveljavi: (x) => x.error }),
+    TypeError,
+  );
+  assert.equal(db.isTransaction, false);
+  assert.deepEqual(vrednosti(db), []);
+  transakcija(db, () => db.prepare("INSERT INTO t VALUES (2)").run());
+  assert.deepEqual(vrednosti(db), [2], "naslednja transakcija se res potrdi");
+});
+
+test("gnezdena napaka, ki razveljavi celo transakcijo (RAISE(ROLLBACK)): javi se prvotna napaka (pregled #1440)", () => {
+  const db = nova();
+  db.exec("CREATE TRIGGER t_ne BEFORE INSERT ON t WHEN NEW.v = 13 BEGIN SELECT RAISE(ROLLBACK, 'prvotna-napaka'); END");
+  assert.throws(
+    () =>
+      transakcija(db, () => {
+        db.prepare("INSERT INTO t VALUES (1)").run();
+        transakcija(db, () => db.prepare("INSERT INTO t VALUES (13)").run());
+      }),
+    /prvotna-napaka/,
+  );
+  assert.equal(db.isTransaction, false);
+  assert.deepEqual(vrednosti(db), []);
+});
