@@ -9,7 +9,7 @@ Zapis v docstringu (bere ga scripts/lean-popis.mjs):
                                                   zakon narave); izrek dokaže le, da obrazec iz njega sledi
 Model: realna števila (ℝ); količine iz fizike in kemije so pozitivna realna števila, enote niso del izreka.
 Dvoumni zapisi so prebrani šolsko: »\int f\,dx = F + C« pomeni F' = f (na področju, kjer je F odvedljiva),
-»(x^n)' = nx^{n-1}« velja za naravni n, »\log_a« zahteva a > 0, a ≠ 1 in pozitivne argumente.
+»\log_a« zahteva a > 0, a ≠ 1 in pozitivne argumente.
 Ni v Leanu: definicije (D = b² − 4ac, ρ = m/V …) in naravni zakoni (pV = nRT, U = RI …) kot taki.
 Šolski pogoji (imenovalec ≠ 0, a ≠ 0 pri a⁰ in a⁻ⁿ, osnova logaritma a > 0, a ≠ 1) so izpuščeni tam, kjer enakost v
 Leanu velja tudi brez njih (deljenje z 0 je v Leanu 0): izrek je tako le močnejši, pri šolskih pogojih pove isto.

@@ -54,6 +54,8 @@ test("obrazci generatorjev: splošen obrazec ima relacijo in nima danih števil"
   assert.equal(splosenObrazec("\\alpha + \\beta + \\gamma = 180^\\circ"), true);
   assert.equal(splosenObrazec("p = \\dfrac{d}{c} \\cdot 100\\,\\%"), true);
   assert.equal(splosenObrazec("1\\,\\mathrm{km} = 1000\\,\\mathrm{m}"), false);
+  assert.equal(splosenObrazec("Q = mL_f + mc\\cdot 100 + mL_v"), false); // 100 brez % je dan podatek
+  assert.equal(splosenObrazec("w = 100\\,\\%"), true);
 });
 
 test("citati Leana: »obrazec:« je dokazan, »iz:« je definicija, presledki niso pomembni", () => {

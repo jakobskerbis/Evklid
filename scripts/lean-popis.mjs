@@ -76,7 +76,7 @@ const DANA_STEVILA = /\d{2,}|\d(?:[.,]|\{,\})\d/;
 const RELACIJA_OBRAZCA = /(?<![\\a-zA-Z])(?:=|<|>|≤|≥|≠|⇒|⇔|≡|→)|\\(?:le|ge|leq|geq|neq|ne|lt|gt|Rightarrow|Leftrightarrow|iff|equiv|implies|mapsto|to)(?![a-zA-Z])/;
 /** Ali je obrazec splošen (trditev z relacijo, ne izračun z danimi števili). */
 // stopinje (180°, 360°) in odstotki (· 100 %) so del splošnega obrazca, ne dani podatki
-const STALNA_STEVILA = /\d+\s*\^\s*\{?\s*\\circ\s*\}?|\\cdot\s*100\s*\\?%?(?!\d)|100\s*\\%/g;
+const STALNA_STEVILA = /\d+\s*\^\s*\{?\s*\\circ\s*\}?|(?<!\d)100\s*(?:\\[,;!]\s*)?\\%/g;
 export function splosenObrazec(f) {
   return typeof f === "string" && RELACIJA_OBRAZCA.test(f.replace(/\\text\{[^}]*\}/g, "")) && !DANA_STEVILA.test(f.replace(STALNA_STEVILA, "°"));
 }

@@ -72,7 +72,8 @@ obrazec dobesedno: `obrazec: »<niz iz polja formula>«`; kadar obrazec izhaja i
 `node scripts/lean-popis.mjs` šteje različne splošne obrazce in dokazane; `test/skripte/lean-popis.test.js` zavrne
 citat, ki ni obrazec nobenega generatorja, izrek s predpostavkami brez `example` (ista presoja kot
 `scripts/lean-lekcije.mjs`) in `iz:`, ki ni na seznamu dovoljenih definicij v testu. Šteje samo docstring javnega
-izreka (komentarji, nizi in besedilo za `#exit` ne). `--wfail` in aksiomi veljajo kot drugod (`lean.yml`).
+izreka (komentarji, nizi in besedilo za `#exit` ne). Omejitev varovala primerov (kot v `lean-lekcije.mjs`): primer šteje za ves izrek, tudi če uporabi
+le en del konjunkcije, zato ima pri izrekih »A ∧ (… → …)« vsak del svoj primer po dogovoru, ne po testu. `--wfail` in aksiomi veljajo kot drugod (`lean.yml`).
 
 ## Lekcije (L2)
 
