@@ -3445,4 +3445,301 @@ const genAnorganske = {
   },
 };
 
-export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske];
+// =====================================================================
+// Kristali in trdne snovi (KEM-SS-1, lekcija 2026-12)
+// =====================================================================
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const KR_T = { ion: "ionski kristal", mol: "molekulski kristal", kov: "kovalentni (atomski) kristal", met: "kovinski kristal" };
+const KR_RAZLOG = {
+  ion: "kovina in nekovina, v mrežnih točkah so kationi in anioni",
+  mol: "same nekovine, v mrežnih točkah so molekule",
+  kov: "izjema med nekovinami: atomi so s kovalentnimi vezmi povezani v eno mrežo brez molekul",
+  met: "sama kovina, v mreži so kationi in prosti elektroni",
+};
+// [formula, ime, vrsta, tališče v °C (null: razpade ali se pri običajnem tlaku ne stali), posebna razlaga]
+// Ionske snovi s tališčem pod 1000 °C so nižje od vseh kovalentnih (Si 1414 °C), molekulske (do 186 °C) nižje od ionskih (od 334 °C).
+const KR_SNOVI = [
+  ["NaCl", "natrijev klorid", "ion", 801], ["KBr", "kalijev bromid", "ion", 734], ["KCl", "kalijev klorid", "ion", 771], ["NaBr", "natrijev bromid", "ion", 747],
+  ["KI", "kalijev jodid", "ion", 681], ["LiF", "litijev fluorid", "ion", 848], ["NaF", "natrijev fluorid", "ion", 996], ["CaCl2", "kalcijev klorid", "ion", 775],
+  ["MgCl2", "magnezijev klorid", "ion", 714], ["KNO3", "kalijev nitrat", "ion", 334, "kovina in večatomni ion NO₃⁻, v mreži so ioni K⁺ in NO₃⁻"],
+  ["Na2SO4", "natrijev sulfat", "ion", 884, "kovina in večatomni ion SO₄²⁻, v mreži so ioni Na⁺ in SO₄²⁻"], ["MgO", "magnezijev oksid", "ion", 2852], ["Al2O3", "aluminijev oksid", "ion", 2072],
+  ["CaCO3", "kalcijev karbonat", "ion", null, "kovina in večatomni ion CO₃²⁻, v mreži so ioni Ca²⁺ in CO₃²⁻"],
+  ["NH4Cl", "amonijev klorid", "ion", null, "same nekovine, a z ionom NH₄⁺: v mreži so ioni NH₄⁺ in Cl⁻"],
+  ["H2O", "led", "mol", 0], ["I2", "jod", "mol", 114], ["C12H22O11", "saharoza", "mol", 186], ["C6H12O6", "glukoza", "mol", 146], ["C10H8", "naftalen", "mol", 80],
+  ["P4", "beli fosfor", "mol", 44], ["S8", "žveplo", "mol", 115], ["CO2", "suhi led", "mol", null],
+  ["C", "diamant", "kov", null], ["C", "grafit", "kov", null], ["Si", "silicij", "kov", 1414], ["SiO2", "kremen", "kov", 1700], ["SiC", "karborund", "kov", null],
+  ["Cu", "baker", "met", 1085], ["Al", "aluminij", "met", 660], ["Fe", "železo", "met", 1538], ["Na", "natrij", "met", 98], ["Zn", "cink", "met", 420],
+  ["Ag", "srebro", "met", 962], ["Sn", "kositer", "met", 232], ["W", "volfram", "met", 3422], ["Mg", "magnezij", "met", 650],
+];
+const krSn = (s) => `${s[1]} ($${sp(s[0])}$)`;
+const krU = (s) => `${s[1]} (${spU(s[0])})`;
+const krMp = (s) => (s[0] === "SiO2" ? `okoli $${qty(s[3], "°C")}$` : `$${qty(s[3], "°C")}$`);
+// Trditve o vrstah kristalov: vsaka velja le za svojo vrsto.
+const KR_TRD = [
+  { ion: "V mrežnih točkah so kationi in anioni, drži jih ionska vez.", mol: "V mrežnih točkah so molekule, med njimi delujejo medmolekulske sile.", kov: "V mrežnih točkah so atomi, s kovalentnimi vezmi povezani v eno samo mrežo.", met: "V mrežnih točkah so kationi, med njimi se gibljejo prosti elektroni." },
+  { ion: "Trden ne prevaja toka, talina ga prevaja; je trd in krhek.", mol: "Je mehak in ima nizko tališče; toka ne prevaja niti kot talina.", kov: "Je zelo trd in ima zelo visoko tališče; talina toka ne prevaja.", met: "Tok prevaja že kot trdna snov in je kovna." },
+];
+// Koordinacijska števila iz lekcije: [vprašanje, kristal (TeX), KŠ, tipične napake, razlaga]
+const KR_KS = [
+  ["Koliko najbližjih ionov $\\mathrm{Cl^-}$ obdaja vsak ion $\\mathrm{Na^+}$ v kristalu natrijevega klorida?", "\\mathrm{NaCl}", 6, [[8, "Osem sosedov ima Cs⁺ v cezijevem kloridu, ne Na⁺."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."], [4, "Štirje sosedi so le v eni ravnini; po en Cl⁻ je še pred njo in za njo."]], "Vsak $\\mathrm{Na^+}$ ima šest najbližjih $\\mathrm{Cl^-}$: levo, desno, zgoraj, spodaj, spredaj in zadaj."],
+  ["Koliko najbližjih ionov $\\mathrm{Na^+}$ obdaja vsak ion $\\mathrm{Cl^-}$ v kristalu natrijevega klorida?", "\\mathrm{NaCl}", 6, [[8, "Osem sosedov imajo ioni v cezijevem kloridu, ne v NaCl."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."], [4, "Štirje sosedi so le v eni ravnini; po en Na⁺ je še pred njo in za njo."]], "Mreža $\\mathrm{NaCl}$ je enaka z vidika obeh ionov: tudi vsak $\\mathrm{Cl^-}$ ima šest sosedov $\\mathrm{Na^+}$."],
+  ["Koliko najbližjih ionov $\\mathrm{Cl^-}$ obdaja vsak ion $\\mathrm{Cs^+}$ v kristalu cezijevega klorida?", "\\mathrm{CsCl}", 8, [[6, "Šest sosedov ima Na⁺ v NaCl; Cs⁺ je večji in ima več sosedov."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."], [12, "Dvanajst sosedov ima atom v tesnem skladu kovine."]], "$\\mathrm{Cs^+}$ sedi v središču kocke, v njenih osmih ogliščih so ioni $\\mathrm{Cl^-}$."],
+  ["Koliko najbližjih ionov $\\mathrm{Cs^+}$ obdaja vsak ion $\\mathrm{Cl^-}$ v kristalu cezijevega klorida?", "\\mathrm{CsCl}", 8, [[6, "Šest sosedov imajo ioni v NaCl, ne v CsCl."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."]], "Tudi vsak $\\mathrm{Cl^-}$ sedi v središču kocke iz osmih $\\mathrm{Cs^+}$."],
+  ["Baker ima kovinsko mrežo s tesnim skladom atomov. Koliko najbližjih sosedov ima vsak atom bakra?", "\\text{baker}", 12, [[8, "Osem sosedov imata železo in natrij, ki sta zložena manj tesno."], [6, "Šest sosedov ima ion v NaCl; v tesnem skladu jih je več."]], "V tesnem skladu ima vsak atom $12$ sosedov: $6$ v svoji plasti, po $3$ v plasti nad njo in pod njo."],
+  ["Aluminij ima kovinsko mrežo s tesnim skladom atomov. Koliko najbližjih sosedov ima vsak atom aluminija?", "\\text{aluminij}", 12, [[8, "Osem sosedov imata železo in natrij, ki sta zložena manj tesno."], [6, "Šest sosedov ima ion v NaCl; v tesnem skladu jih je več."]], "V tesnem skladu ima vsak atom $12$ sosedov: $6$ v svoji plasti, po $3$ v plasti nad njo in pod njo."],
+  ["V kristalu železa sedi vsak atom v središču kocke, v ogliščih kocke pa so enaki atomi železa. Koliko najbližjih sosedov ima atom železa?", "\\text{železo}", 8, [[12, "Dvanajst sosedov je v tesnem skladu (baker); železo je zloženo manj tesno."], [6, "Kocka ima šest ploskev, a sosedi so v njenih ogliščih."]], "Kocka ima osem oglišč, zato ima atom v središču osem sosedov, kot $\\mathrm{Cs^+}$ v $\\mathrm{CsCl}$."],
+  ["V kristalu natrija sedi vsak atom v središču kocke, v ogliščih kocke pa so enaki atomi natrija. Koliko najbližjih sosedov ima atom natrija?", "\\text{natrij}", 8, [[12, "Dvanajst sosedov je v tesnem skladu (baker); natrij je zložen manj tesno."], [6, "Kocka ima šest ploskev, a sosedi so v njenih ogliščih."]], "Kocka ima osem oglišč, zato ima atom v središču osem sosedov."],
+  ["S koliko sosednjimi atomi je s kovalentno vezjo povezan vsak atom ogljika v diamantu?", "\\text{diamant}", 4, [[3, "Tri sosede ima atom ogljika v plasti grafita."], [8, "Osem sosedov ima ion v CsCl; ogljik tvori štiri vezi."]], "Ogljik ima štiri valenčne elektrone in tvori štiri vezi, sosedi so razporejeni v tetraeder."],
+  ["S koliko sosednjimi atomi je s kovalentno vezjo povezan vsak atom ogljika v plasti grafita?", "\\text{grafit}", 3, [[4, "Štiri sosede ima atom v diamantu; v grafitu četrti elektron ni v vezi."], [6, "Šestkotnik ima šest oglišč, a vsak atom je vezan le s tremi sosedi."]], "V grafitu ogljik tri elektrone porabi za vezi s tremi sosedi v plasti, četrti se giblje vzdolž plasti."],
+];
+const KR_AMORF = ["okensko steklo", "trd bonbon iz hitro ohlajene taline sladkorja", "plastični lonček za jogurt"];
+const KR_KRIST = ["kuhinjska sol", "kristalni sladkor", "kremenov pesek", "led", "bakrena žica", "jod"];
+// Polmeri ionov (pm, KŠ 6) in spojine, pri katerih se napoved iz razmerja polmerov ujema z dejansko mrežo.
+// Izpuščene izjeme: KCl (0,762), RbBr, NaF, SrO (napoved KŠ 8, dejansko NaCl), LiBr, MgS (pod 0,414, dejansko NaCl).
+const KR_CAT = { "Li^+": [76, "litijev"], "Na^+": [102, "natrijev"], "K^+": [138, "kalijev"], "Rb^+": [152, "rubidijev"], "Cs^+": [167, "cezijev"], "Mg^2+": [72, "magnezijev"], "Ca^2+": [100, "kalcijev"], "Zn^2+": [74, "cinkov"], "Be^2+": [45, "berilijev"] };
+const KR_AN = { "F^-": [133, "fluorid"], "Cl^-": [181, "klorid"], "Br^-": [196, "bromid"], "I^-": [220, "jodid"], "O^2-": [140, "oksid"], "S^2-": [184, "sulfid"] };
+// [formula, kation, anion, dejansko KŠ kationa]
+const KR_RR = [
+  ["NaCl", "Na^+", "Cl^-", 6], ["NaBr", "Na^+", "Br^-", 6], ["NaI", "Na^+", "I^-", 6], ["LiF", "Li^+", "F^-", 6], ["MgO", "Mg^2+", "O^2-", 6], ["CaO", "Ca^2+", "O^2-", 6],
+  ["CaS", "Ca^2+", "S^2-", 6], ["KBr", "K^+", "Br^-", 6], ["KI", "K^+", "I^-", 6], ["RbI", "Rb^+", "I^-", 6],
+  ["CsCl", "Cs^+", "Cl^-", 8], ["CsBr", "Cs^+", "Br^-", 8], ["CsI", "Cs^+", "I^-", 8], ["ZnS", "Zn^2+", "S^2-", 4], ["BeO", "Be^2+", "O^2-", 4],
+];
+const krRR = (e) => ({ F: e[0], c: e[1], a: e[2], ks: e[3], rc: KR_CAT[e[1]][0], ra: KR_AN[e[2]][0], ime: `${KR_CAT[e[1]][1]} ${KR_AN[e[2]][1]}` });
+const krMeja = (x) => (x < 0.414 ? `manjše od $0{,}414$` : x <= 0.732 ? `med $0{,}414$ in $0{,}732$` : `večje od $0{,}732$`);
+const KR_RR_F = ["\\dfrac{r_+}{r_-} < 0{,}414:\\ \\text{KŠ } 4", "0{,}414 \\le \\dfrac{r_+}{r_-} \\le 0{,}732:\\ \\text{KŠ } 6", "\\dfrac{r_+}{r_-} > 0{,}732:\\ \\text{KŠ } 8"];
+const KR_MR = { 4: "KŠ 4: kation ima štiri sosede (kot cink v ZnS)", 6: "KŠ 6: mreža kot pri NaCl", 8: "KŠ 8: mreža kot pri CsCl", 12: "KŠ 12: tesni sklad kot pri bakru" };
+// Neznana snov iz lastnosti: [formula, ime, vrsta, tališče (null: diamant), prevodnost, topnost v vodi]
+const KR_PROF = [
+  ["KBr", "kalijev bromid", "ion", 734, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["CaCl2", "kalcijev klorid", "ion", 775, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["KNO3", "kalijev nitrat", "ion", 334, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["Na2SO4", "natrijev sulfat", "ion", 884, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["CaF2", "kalcijev fluorid", "ion", 1418, "trdna ne prevaja toka, talina ga prevaja", "v vodi se skoraj ne raztopi"],
+  ["C6H12O6", "glukoza", "mol", 146, "ne prevaja toka ne trdna ne kot talina, tudi vodna raztopina ne", "v vodi se dobro raztopi"],
+  ["C10H8", "naftalen", "mol", 80, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
+  ["I2", "jod", "mol", 114, "ne prevaja toka ne trdna ne kot talina", "v vodi se zelo slabo raztopi"],
+  ["S8", "žveplo", "mol", 115, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
+  ["SiO2", "kremen", "kov", 1700, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
+  ["C", "diamant", "kov", null, "trdna ne prevaja toka", "v vodi se ne raztopi"],
+  ["Al", "aluminij", "met", 660, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Zn", "cink", "met", 420, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Ag", "srebro", "met", 962, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Pb", "svinec", "met", 327, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Cu", "baker", "met", 1085, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+];
+const KR_MEH = { ion: "pri udarcu se zdrobi", kov: "je zelo trda", met: "pri udarcu se ukrivi, ne zdrobi" };
+const KR_PREP = { ion: "trden ne prevaja, talina prevaja, tališče visoko", mol: "nizko tališče, ne prevaja niti kot talina", kov: "zelo visoko tališče, ne prevaja niti kot talina", met: "prevaja že kot trdna snov" };
+const KR_ZAKAJ_P = {
+  ion: "Tok prevaja šele talina ali raztopina: ioni se gibljejo šele, ko mreža razpade.",
+  mol: "Ne prevaja in ima nizko tališče: pri taljenju premagamo le medmolekulske sile.",
+  kov: "Ne prevaja in ima zelo visoko tališče: trgajo se kovalentne vezi skozi vso mrežo.",
+  met: "Tok prevaja že trdna snov: prosti elektroni se gibljejo po vsej mreži.",
+};
+const KR_PREV = { ion: "Trdna ne prevaja, talina prevaja.", met: "Prevaja trdna in tudi talina.", ne: "Ne prevaja ne trdna ne talina.", x: "Trdna prevaja, talina ne." };
+const KR_PREV_Z = { ion: "ioni so v trdni snovi pritrjeni na mesta v mreži, v talini se gibljejo", met: "prosti elektroni se gibljejo v trdni snovi in v talini", mol: "v njem ni ne ionov ne prostih elektronov", kov: "vsi valenčni elektroni so v kovalentnih vezeh, ionov ni" };
+const KR_DG = [
+  { q: "Katera trditev o diamantu je pravilna?", ok: "Vsak atom ogljika je s kovalentnimi vezmi povezan s štirimi sosedi, zato je diamant izjemno trd.", wrong: [["Diamant prevaja električni tok, ker ima vsak atom en prost elektron.", "Vsi štirje valenčni elektroni so v vezeh, zato diamant toka ne prevaja."], ["Diamant je zgrajen iz plasti, ki drsijo druga ob drugi.", "Plasti ima grafit; diamant je povezan v vseh treh smereh."], ["Diamant je molekulski kristal iz majhnih molekul ogljika.", "V diamantu ni molekul: vsi atomi so povezani v eno mrežo."]], sol: ["V diamantu ima vsak atom C štiri sosede, razporejene v tetraeder (KŠ $4$).", "Mreža je v vseh treh smereh povezana z močnimi kovalentnimi vezmi, zato je diamant izjemno trd."] },
+  { q: "Grafitno palčko lahko uporabimo kot elektrodo, ker prevaja električni tok. Kaj omogoča prevodnost grafita?", ok: "Vsak atom C tri elektrone porabi za vezi, četrti se giblje vzdolž plasti.", wrong: [["Grafit je kovina.", "Grafit je ogljik, nekovina; prevaja zaradi gibljivih elektronov v plasteh."], ["V grafitu so ioni ogljika, ki se gibljejo.", "Grafit je iz atomov, ne iz ionov."], ["Med plastmi so ujete molekule vode, ki prevajajo.", "Tok prevajajo gibljivi elektroni v plasteh, ne voda."]], sol: ["Ogljik ima štiri valenčne elektrone; v grafitu je vezan le s tremi sosedi v plasti.", "Četrti elektron ni v vezi in se giblje vzdolž plasti, zato grafit prevaja tok."] },
+  { q: "Zakaj je grafit mehak in spolzek, da ga lahko uporabimo kot mazivo?", ok: "Med plastmi delujejo le šibke sile, zato plasti drsijo druga ob drugi.", wrong: [["Vezi med atomi v plasti so šibke.", "Vezi v plasti so močne kovalentne vezi; šibke so le sile med plastmi."], ["Grafit je molekulski kristal iz majhnih molekul.", "Plast grafita je velika mreža atomov, ne majhna molekula."], ["Prosti elektroni v grafitu zmanjšajo trenje.", "Prosti elektroni pojasnijo prevodnost, ne mehkobe."]], sol: ["Plasti so $335\\ \\mathrm{pm}$ narazen, med njimi delujejo le šibke sile.", "Plasti zato drsijo druga ob drugi: grafit je mehak, svinčnik pušča sled."] },
+  { q: "Diamant in grafit sta zgrajena iz istega elementa, a imata različno mrežo. Kako imenujemo ta pojav?", ok: "alotropija", wrong: [["izotopija", "Izotopi se razlikujejo po številu nevtronov; diamant in grafit se razlikujeta po razporedu atomov."], ["izomerija", "Izomerija velja za spojine z enako molekulsko formulo; tu gre za element."], ["amorfnost", "Diamant in grafit sta oba kristala, ne amorfni snovi."]], sol: ["Če element obstaja v več oblikah z različnim razporedom atomov, je to alotropija.", "Diamant in grafit sta alotropski modifikaciji ogljika."] },
+  { q: "Za katero uporabo je primeren grafit, diamant pa ne?", ok: "za elektrode in mazivo", wrong: [["za rezila za steklo", "Za rezanje stekla potrebujemo trdoto diamanta."], ["za brusne plošče za nože", "Brus mora biti zelo trd: uporabimo diamant."], ["za nakit", "Za nakit uporabljamo diamant."]], sol: ["Grafit prevaja tok in je spolzek, ker plasti drsijo.", "Zato je primeren za elektrode in mazivo, diamant pa ne prevaja in je trd."] },
+];
+const KR_ZAKAJ = [
+  { q: "V žveplu ($\\mathrm{S_8}$) in v siliciju ($\\mathrm{Si}$) so atomi povezani s kovalentnimi vezmi. Zakaj se žveplo stali že pri $115\\ {}^\\circ\\mathrm{C}$, silicij pa šele pri $1414\\ {}^\\circ\\mathrm{C}$?", ok: "V žveplu so kovalentne vezi le znotraj molekul S₈, pri taljenju premagamo šibke sile med molekulami; v siliciju trgamo kovalentne vezi skozi vso mrežo.", wrong: [["Vezi S–S so šibkejše od vezi Si–Si.", "Pri taljenju žvepla se vezi S–S sploh ne pretrgajo; premagamo le sile med molekulami."], ["Silicij je kovina, žveplo nekovina.", "Silicij tvori kovalentni kristal, ni kovina."], ["Žveplo je ionski kristal.", "Žveplo je iz molekul S₈, ionov v njem ni."]], gv: ["t_\\mathrm{tal}(\\mathrm{S_8}) = 115\\ {}^\\circ\\mathrm{C}", "t_\\mathrm{tal}(\\mathrm{Si}) = 1414\\ {}^\\circ\\mathrm{C}"], sol: ["Žveplo je molekulski kristal: med molekulami $\\mathrm{S_8}$ delujejo šibke sile.", "Silicij je kovalentni kristal: pri taljenju je treba trgati kovalentne vezi."] },
+  { q: "Ogljikov dioksid je pri sobni temperaturi plin, kremen ($\\mathrm{SiO_2}$) pa se stali šele pri okoli $1700\\ {}^\\circ\\mathrm{C}$. Zakaj?", ok: "CO₂ je iz majhnih molekul s šibkimi medmolekulskimi silami, kremen pa je kovalentni kristal brez molekul.", wrong: [["Vez C=O je šibkejša od vezi Si–O.", "Ko CO₂ preide v plin, se vezi C=O ne pretrgajo; premagamo le sile med molekulami."], ["Kremen je ionski kristal.", "Silicij in kisik sta nekovini; kremen je kovalentni kristal."], ["Molekula SiO₂ je težja od molekule CO₂, zato so sile med njimi močnejše.", "Kremen nima molekul SiO₂: formula pove le razmerje atomov."]], gv: ["t_\\mathrm{tal}(\\mathrm{SiO_2}) = 1700\\ {}^\\circ\\mathrm{C}"], sol: ["V kremenu je vsak Si vezan na štiri O, vsak O na dva Si: ena sama mreža.", "$\\mathrm{CO_2}$ je iz molekul; med njimi delujejo le šibke sile."] },
+  { ion: true },
+  { q: "Zakaj kovine prevajajo električni tok že kot trdne snovi?", ok: "Med kationi v mreži se gibljejo prosti elektroni.", wrong: [["V kovini se gibljejo kationi in anioni.", "V kovini ni anionov, kationi pa ostanejo na mestih v mreži."], ["Kovine so pri sobni temperaturi delno stopljene.", "Tudi volfram, ki se tali pri 3422 °C, prevaja: prevajajo prosti elektroni."], ["Elektroni se gibljejo le po površini kovine.", "Prosti elektroni se gibljejo po vsem kristalu."]], gv: ["\\text{kristal} = \\text{kovinski}"], sol: ["V kovinskem kristalu so kationi na mestih v mreži.", "Med njimi se gibljejo prosti elektroni, ki prenašajo naboj."] },
+  { q: "Zakaj ima $\\mathrm{Cs^+}$ v cezijevem kloridu osem sosedov $\\mathrm{Cl^-}$, $\\mathrm{Na^+}$ v natrijevem kloridu pa le šest?", ok: "Ion Cs⁺ je večji od Na⁺, zato se okoli njega zvrsti več anionov, ki se ga še dotikajo.", wrong: [["Cs⁺ ima večji naboj kot Na⁺.", "Oba iona imata naboj 1+."], ["V CsCl je razmerje ionov 1 : 8.", "Razmerje ionov je v obeh kloridih 1 : 1; KŠ ni razmerje ionov."], ["Ion Cl⁻ je v CsCl manjši kot v NaCl.", "Polmer Cl⁻ je v obeh kristalih 181 pm; razlika je v kationu."]], gv: ["\\text{kristala} = \\mathrm{CsCl},\\ \\mathrm{NaCl}"], sol: ["$r(\\mathrm{Cs^+}) = 167\\ \\mathrm{pm}$, $r(\\mathrm{Na^+}) = 102\\ \\mathrm{pm}$: večji kation ima prostor za več anionov.", "Razmerje polmerov je v $\\mathrm{CsCl}$ večje od $0{,}732$ (KŠ $8$), v $\\mathrm{NaCl}$ med $0{,}414$ in $0{,}732$ (KŠ $6$)."] },
+  { q: "Trd bonbon (hitro ohlajena talina sladkorja) se pri segrevanju mehča postopoma, kristalni sladkor pa ima ostro tališče. Zakaj?", ok: "V bonbonu so molekule razporejene neurejeno, zato sile med njimi niso vse enako močne.", wrong: [["Bonbon je iz drugih molekul kot kristalni sladkor.", "Molekule so enake; razlikuje se njihov razpored."], ["V bonbonu so ioni, v sladkorju molekule.", "Oba sta iz molekul sladkorja."], ["Kristalni sladkor je kovalentni kristal.", "Sladkor je molekulski kristal; ostro tališče ima, ker so molekule urejene."]], gv: ["\\text{snovi} = \\text{trd bonbon, kristalni sladkor}"], sol: ["Bonbon je amorfen: molekule so obtičale v neredu.", "Šibkejše povezave popustijo prej, močnejše pozneje, zato se mehča postopoma. V kristalu so vse enake in popustijo hkrati."] },
+];
+const krPerm = (a) => [[a[0], a[1], a[2]], [a[0], a[2], a[1]], [a[1], a[0], a[2]], [a[1], a[2], a[0]], [a[2], a[0], a[1]], [a[2], a[1], a[0]]];
+
+const genKristali = {
+  id: "dod-kem-ss-1-kristali-trdne-snovi",
+  topics: ["KEM-SS-1/kristali-in-trdne-snovi"],
+  gen(level, r) {
+    const name = nm(r);
+    // Razmerje polmerov: kation v števec (naloga včasih najprej našteje anion).
+    const rrTask = (e, ask) => {
+      const x = e.rc / e.ra;
+      const opis = r.pick([
+        `Polmer iona $${sp(e.c)}$ je $${qty(e.rc, "pm")}$, polmer iona $${sp(e.a)}$ pa $${qty(e.ra, "pm")}$.`,
+        `${cap(e.ime)} ($${sp(e.F)}$) je zgrajen iz ionov $${sp(e.a)}$ s polmerom $${qty(e.ra, "pm")}$ in $${sp(e.c)}$ s polmerom $${qty(e.rc, "pm")}$.`,
+      ]);
+      const given = [`r(${sp(e.c)}) = ${qty(e.rc, "pm")}`, `r(${sp(e.a)}) = ${qty(e.ra, "pm")}`];
+      const korak = [`Kation je $${sp(e.c)}$, anion $${sp(e.a)}$; polmer kationa gre v števec.`, `$\\dfrac{r_+}{r_-} = \\dfrac{${e.rc}\\ \\mathrm{pm}}{${e.ra}\\ \\mathrm{pm}} ${res(x, 3)}$`, `Razmerje je ${krMeja(x)}, zato je KŠ kationa $${e.ks}$.`];
+      if (ask === "x") {
+        return mk(
+          `${opis} Izračunaj razmerje polmerov $r_+/r_-$ za ${e.ime}. ${zaokr(3)}`,
+          num(x, null, 3, [[e.ra / e.rc, "Obrnil si razmerje: polmer kationa gre v števec."], [e.rc / (e.rc + e.ra), "Deli s polmerom aniona, ne z vsoto polmerov."]]),
+          "Polmer kationa deli s polmerom aniona; enoti se pokrajšata.",
+          given, ["r_+/r_-"], ["\\text{razmerje polmerov} = \\dfrac{r_+}{r_-}"], korak
+        );
+      }
+      const others = [4, 6, 8].filter((k) => k !== e.ks);
+      const zakaj = `Razmerje ${tx(x, 3)} je ${krMeja(x)}, zato je KŠ ${e.ks}.`;
+      if (ask === "ks") {
+        return mk(
+          `${opis} Iz razmerja polmerov napovej koordinacijsko število kationa za ${e.ime}.`,
+          num(e.ks, null, null, others.map((k) => [k, zakaj])),
+          "Izračunaj $r_+/r_-$ (kation v števec) in ga primerjaj z mejama $0{,}414$ in $0{,}732$.",
+          given, [T("KŠ kationa")], KR_RR_F, korak
+        );
+      }
+      return mk(
+        `${opis} Kakšno mrežo napoveš iz razmerja polmerov za ${e.ime}?`,
+        mc(r, KR_MR[e.ks], [...others, 12].map((k) => [KR_MR[k], k === 12 ? "Dvanajst sosedov imajo enaki atomi v tesnem skladu kovine, ne ionski kristal." : zakaj])),
+        "Izračunaj $r_+/r_-$ (kation v števec) in ga primerjaj z mejama $0{,}414$ in $0{,}732$.",
+        given, [T("tip mreže")], KR_RR_F, korak
+      );
+    };
+    // Razvrščanje po tališču: ena molekulska, ena ionska (pod 1000 °C) in ena kovalentna snov.
+    const orderTask = (up) => {
+      const pickT = (t, f) => r.pick(KR_SNOVI.filter((s) => s[2] === t && s[3] != null && f(s)));
+      const m = pickT("mol", () => true), i = pickT("ion", (s) => s[3] < 1000), k = pickT("kov", () => true);
+      const ok = up ? [m, i, k] : [k, i, m];
+      const shown = r.shuffle(ok);
+      const sep = up ? " < " : " > ";
+      const lab = (p) => p.map((s) => spU(s[0])).join(sep);
+      const wrongs = r.shuffle(krPerm(ok).slice(1)).slice(0, 3).map((p) => {
+        const molOk = up ? p[0] === m : p[2] === m;
+        const why = molOk
+          ? `${cap(krU(k))} je kovalentni kristal: pri taljenju se trgajo kovalentne vezi skozi vso mrežo, zato ima najvišje tališče.`
+          : `${cap(krU(m))} je molekulski kristal: pri taljenju premagamo le medmolekulske sile, zato ima najnižje tališče.`;
+        return [lab(p), why];
+      });
+      return mk(
+        `Razvrsti snovi ${krSn(shown[0])}, ${krSn(shown[1])} in ${krSn(shown[2])} od ${up ? "najnižjega do najvišjega" : "najvišjega do najnižjega"} tališča.`,
+        mc(r, lab(ok), wrongs),
+        "Določi vrsto kristala vsake snovi: molekulski ima nizko, ionski visoko, kovalentni zelo visoko tališče.",
+        [`\\text{snovi} = ${shown.map((s) => sp(s[0])).join(",\\ ")}`], [T("vrstni red tališč")], [T("molekulski < ionski < kovalentni kristal")],
+        [`${cap(krSn(m))}: molekulski kristal, tališče ${krMp(m)}.`, `${cap(krSn(i))}: ionski kristal, tališče ${krMp(i)}.`, `${cap(krSn(k))}: kovalentni kristal, tališče ${krMp(k)}.`, `Vrstni red: $${ok.map((s) => sp(s[0])).join(sep)}$.`]
+      );
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 1, 2, 2, 3]);
+      if (k === 0) {
+        const s = r.pick(KR_SNOVI);
+        const why = `${cap(krU(s))}: ${s[4] || KR_RAZLOG[s[2]]}.`;
+        return concept(r, {
+          q: r.pick([`Kakšen kristal tvori ${krSn(s)}?`, `${name} ${g(name, "razvršča", "razvršča")} trdne snovi po vrsti kristala. Kam ${g(name, "uvrsti", "uvrsti")} ${krSn(s)}?`]),
+          ok: KR_T[s[2]],
+          wrong: Object.keys(KR_T).filter((x) => x !== s[2]).map((x) => [KR_T[x], why]),
+          hint: "Same kovine: kovinski. Kovina z nekovino ali ion NH₄⁺: ionski. Same nekovine: molekulski, razen C, Si, SiO₂ in SiC (kovalentni).",
+          given: [`\\text{snov} = ${sp(s[0])}`], find: [T("vrsta kristala")],
+          formula: [T("kovina: kovinski; kovina z nekovino: ionski; nekovine: molekulski"), "\\text{izjeme } \\mathrm{C},\\ \\mathrm{Si},\\ \\mathrm{SiO_2},\\ \\mathrm{SiC}:\\ \\text{kovalentni}"],
+          sol: [why, `${cap(s[1])} tvori ${KR_T[s[2]]}.`],
+        });
+      }
+      if (k === 1) {
+        const set = r.pick(KR_TRD);
+        const t = r.pick(Object.keys(KR_T));
+        return concept(r, {
+          q: `Katera trditev velja za ${KR_T[t]}?`,
+          ok: set[t],
+          wrong: Object.keys(KR_T).filter((x) => x !== t).map((x) => [set[x], `To velja za ${KR_T[x]}.`]),
+          hint: "Pomisli, kateri delci so v mrežnih točkah in kaj jih drži skupaj; iz tega sledijo lastnosti.",
+          given: [`\\text{kristal} = \\text{${KR_T[t]}}`], find: [T("pravilna trditev")],
+          sol: [`${cap(KR_T[t])}: ${set[t][0].toLowerCase() + set[t].slice(1)}`],
+        });
+      }
+      if (k === 2) {
+        const [q, kr, ks, ms, sol] = r.pick(KR_KS);
+        return mk(
+          q,
+          num(ks, null, null, ms),
+          "Koordinacijsko število je število najbližjih sosedov delca; ni povezano z indeksi v formuli.",
+          [`\\text{kristal} = ${kr}`], [T("KŠ")], [T("KŠ = število najbližjih sosedov delca")],
+          [sol, `KŠ je $${ks}$.`]
+        );
+      }
+      const v = r.int(0, 2);
+      if (v === 0) {
+        const ok = r.pick(KR_AMORF);
+        const kr = r.shuffle(KR_KRIST).slice(0, 3);
+        return concept(r, {
+          q: "Katera od naštetih trdnih snovi je amorfna?",
+          ok,
+          wrong: kr.map((x) => [x, `${cap(x)} je kristal: delci so urejeni v mrežo in snov ima ostro tališče.`]),
+          hint: "Amorfna snov nima urejene mreže; nastane npr. s hitrim ohlajanjem taline.",
+          given: [`\\text{snovi} = \\text{${[ok, ...kr].sort().join(", ")}}`], find: [T("amorfna snov")],
+          sol: [`${cap(ok)} je amorfna snov: delci so razporejeni neurejeno, kot v zamrznjeni tekočini.`, "Pri segrevanju se mehča postopoma, nima ostrega tališča."],
+        });
+      }
+      if (v === 1) {
+        const ok = r.pick(KR_KRIST);
+        return concept(r, {
+          q: "Katera od naštetih snovi ima ostro tališče?",
+          ok,
+          wrong: KR_AMORF.map((x) => [x, `${cap(x)} je amorfna snov: pri segrevanju se mehča postopoma.`]),
+          hint: "Ostro tališče imajo kristali, v katerih so vsi delci vezani na enak način.",
+          given: [`\\text{snovi} = \\text{${[ok, ...KR_AMORF].sort().join(", ")}}`], find: [T("snov z ostrim tališčem")],
+          sol: [`${cap(ok)} je kristal: delci so urejeni v mrežo in popustijo pri isti temperaturi.`, "Steklo, trd bonbon in plastika so amorfni, zato se mehčajo postopoma."],
+        });
+      }
+      const am = r.pick(KR_AMORF);
+      return concept(r, {
+        q: `Kaj se zgodi, ko segrevamo ${am}?`,
+        ok: "Mehča se postopoma, ker povezave med neurejenimi delci niso enako močne.",
+        wrong: [["Stali se pri točno določeni temperaturi.", "Ostro tališče imajo kristali; ta snov je amorfna."], ["Najprej razpade na atome, nato se stali.", "Pri mehčanju se delci le začnejo premikati, snov ne razpade na atome."], ["Pri segrevanju se ne spremeni, ker je trdna snov.", "Tudi amorfna snov se pri segrevanju zmehča."]],
+        hint: "Ali so delci v tej snovi urejeni v mrežo?",
+        given: [`\\text{snov} = \\text{${am}}`], find: [T("obnašanje pri segrevanju")],
+        sol: [`${cap(am)} je amorfna snov: delci niso urejeni v mrežo.`, "Šibkejše povezave popustijo prej, močnejše pozneje, zato se snov mehča postopoma."],
+      });
+    }
+    if (level === 2) {
+      const k = r.pick([0, 0, 1, 1, 2, 2, 3]);
+      if (k === 0) return orderTask(true);
+      if (k === 1) return rrTask(krRR(r.pick(KR_RR)), "x");
+      if (k === 2) {
+        const [F, ime, t, mp, prev, top] = r.pick(KR_PROF);
+        const mpTxt = mp == null ? `ne stali se niti pri $${qty(3500, "°C")}$` : `tali se pri ${F === "SiO2" ? "okoli " : ""}$${qty(mp, "°C")}$`;
+        const meh = KR_MEH[t] ? `; ${KR_MEH[t]}` : "";
+        return concept(r, {
+          q: `${name} ${g(name, "je preiskal", "je preiskala")} neznano trdno snov X: ${mpTxt}; ${prev}; ${top}${meh}. Kakšen kristal tvori snov X?`,
+          ok: KR_T[t],
+          wrong: Object.keys(KR_T).filter((x) => x !== t).map((x) => [KR_T[x], `${cap(KR_T[x])}: ${KR_PREP[x]}. Podatki se ne ujemajo.`]),
+          hint: "Najprej poglej prevodnost: trdna prevaja – kovinski; le talina ali raztopina – ionski; ne prevaja – odloči tališče.",
+          given: [mp == null ? `\\text{tališče} = \\text{nad } ${qty(3500, "°C")}` : `t_\\mathrm{tal} = ${qty(mp, "°C")}`], find: [T("vrsta kristala")],
+          formula: [T("prevaja trden: kovinski; le talina: ionski; ne prevaja: molekulski ali kovalentni")],
+          sol: [KR_ZAKAJ_P[t], `Snov X je ${KR_T[t]}, na primer ${ime} ($${sp(F)}$).`],
+        });
+      }
+      const c = r.pick(KR_DG);
+      return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Primerjaj, s koliko sosedi je vezan atom ogljika v diamantu in v grafitu.", given: ["\\text{snovi} = \\text{diamant, grafit}"], find: [T("pravilni odgovor")], sol: c.sol });
+    }
+    const k = r.pick([0, 0, 1, 2, 3, 3, 4]);
+    if (k === 0) return rrTask(krRR(r.pick(KR_RR)), "ks");
+    if (k === 1) return rrTask(krRR(r.pick(KR_RR)), "mreza");
+    if (k === 2) {
+      const s = r.pick(KR_SNOVI.filter((x) => x[3] != null && (x[2] !== "kov" || x[0] === "SiO2")));
+      const ok = s[2] === "mol" || s[2] === "kov" ? "ne" : s[2];
+      const why = `${cap(krU(s))} je ${KR_T[s[2]]}: ${KR_PREV_Z[s[2]]}.`;
+      return concept(r, {
+        q: `Ali ${krSn(s)} prevaja električni tok kot trdna snov in kot talina?`,
+        ok: KR_PREV[ok],
+        wrong: Object.keys(KR_PREV).filter((x) => x !== ok).map((x) => [KR_PREV[x], why]),
+        hint: "Določi vrsto kristala; tok prevajajo gibljivi ioni ali prosti elektroni.",
+        given: [`\\text{snov} = ${sp(s[0])}`], find: [T("prevodnost trdne snovi in taline")],
+        formula: [T("kovinski: prevaja trden in talina; ionski: le talina; molekulski, kovalentni: ne")],
+        sol: [why, KR_PREV[ok]],
+      });
+    }
+    if (k === 3) {
+      const c = r.pick(KR_ZAKAJ);
+      if (!c.ion) return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Ugotovi, kateri delci so v mreži in katere sile ali vezi je treba premagati.", given: c.gv, find: [T("razlaga")], sol: c.sol });
+      const s = r.pick(KR_SNOVI.filter((x) => x[2] === "ion" && x[3] != null && !x[4]));
+      return concept(r, {
+        q: `Zakaj trden ${s[1]} ($${sp(s[0])}$) ne prevaja električnega toka, njegova talina pa ga prevaja?`,
+        ok: "V trdni snovi so ioni pritrjeni na mesta v mreži, v talini se lahko gibljejo.",
+        wrong: [["Pri taljenju nastanejo prosti elektroni.", "Talina prevaja zaradi gibljivih ionov, ne elektronov."], [`Pri taljenju molekule ${spU(s[0])} razpadejo na ione.`, `${spU(s[0])} nima molekul: ioni so že v trdnem kristalu.`], ["Trdna snov je molekulski kristal, talina pa iz ionov.", "Snov je ionski kristal že v trdnem stanju."]],
+        hint: "Tok prevajajo delci z nabojem, ki se lahko gibljejo.",
+        given: [`\\text{snov} = ${sp(s[0])}`], find: [T("razlaga")],
+        sol: [`$${sp(s[0])}$ je ionski kristal: ioni so že v trdni snovi, a pritrjeni na mesta v mreži.`, "V talini mreža razpade in ioni se gibljejo, zato talina prevaja tok."],
+      });
+    }
+    return orderTask(r.next() < 0.5);
+  },
+};
+
+export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske, genKristali];
