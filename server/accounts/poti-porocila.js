@@ -5,12 +5,11 @@ import { buildWeeklyReport, weekKey } from "./weekly.js";
 import { buildGoalReminder, reminderDays, ljNow, vadilDanes } from "./goal-reminder.js";
 import { eraseAccount } from "./izbris.js";
 import { runInactive, neaktivniVklopljeni } from "./neaktivni.js";
-import { Throttle } from "./auth.js";
 
 export function namestiPorocila(app, ctx) {
   const {
     baseUrl, db, children, selfIds, aiUsage, childIds, sendMail, mailer, selfOnly, isMinor, isAdminEmail, log, stripeCustomerToForget, guests,
-    recordPilotDeletion, clearPilotLevels, forgetStripeCustomer,
+    recordPilotDeletion, clearPilotLevels, forgetStripeCustomer, omejitev,
   } = ctx;
 
   // --- tedensko poročilo ---
@@ -31,15 +30,26 @@ export function namestiPorocila(app, ctx) {
   app.get("/api/account/weekly-report/preview", (req, res) => res.type("html").send(reportFor(req.parent, req).html));
 
   // Ročno pošiljanje poročila: vsak klic je e-pošta, zato meja na račun (SRV-002: brez nje je en račun lahko porabil
-  // kvoto pošiljanja za vse, tudi za potrditve in nova gesla).
-  const rocnoPorocilo = new Throttle(3, 24 * 3600000);
+  // kvoto pošiljanja za vse, tudi za potrditve in nova gesla). Trajni meji (ponovni zagon ju ne ponastavi): 3 poslana
+  // poročila na dan (šteje samo uspešno poslano; pošiljanje v teku šteje, da hkratni kliki ne obidejo meje) in 10
+  // poskusov na dan (tudi neuspelih: ponavljanje ob izpadu Resend ne pošilja v nedogled).
+  const rocnoPorocilo = omejitev("porocilo-poslano", 3, 24 * 3600000);
+  const rocnoPoskusi = omejitev("porocilo-poskusi", 10, 24 * 3600000);
   app.post("/api/account/weekly-report/send", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(400).json({ error: "Najprej ustvari račun." });
     if (!childIds(p.id).length) return res.status(400).json({ error: "Najprej dodaj profil." });
     if (rocnoPorocilo.blocked(p.id)) return res.status(429).json({ error: "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." });
-    rocnoPorocilo.fail(p.id);
-    const ok = await sendMail(p.email, reportMail(p, req));
+    if (rocnoPoskusi.blocked(p.id)) return res.status(429).json({ error: "Danes je bilo preveč poskusov pošiljanja. Poskusi jutri." });
+    rocnoPoskusi.fail(p.id);
+    const koncaj = rocnoPorocilo.zacni(p.id);
+    let ok = false;
+    try {
+      ok = await sendMail(p.email, reportMail(p, req));
+      if (ok) rocnoPorocilo.fail(p.id);
+    } finally {
+      koncaj();
+    }
     res.status(ok ? 200 : 502).json(ok ? { ok: true, dev: !mailer.enabled } : { error: "Pošiljanje ni uspelo." });
   });
 

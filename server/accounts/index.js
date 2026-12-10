@@ -76,30 +76,32 @@ export function mountAccounts(app, store, opts = {}) {
   const adminEmails = emailList(env.EVKLID_ADMIN_EMAILS);
   const sessions = new Sessions(db);
   const devices = new Devices(db);
-  const throttle = new Throttle();
+  // Varnostne meje in meje e-pošte so trajne (REV-SRV-007): objava ali sesutje jih ne ponastavi (tabela omejitve).
+  const omejitev = (ime, max, okno) => new Throttle(max, okno, { trajno: { db, ime } });
+  const throttle = omejitev("prijava");
   // Ugibanje kod vabila (AUDIT-138): isti omejevalnik kot stran /api/vabilo (server/app.js ga da obema; IP 10 / 15 min,
   // vse napačne kode skupaj 200 / uro). Brez njega (samostojni testi računov) svoj.
   const inviteLimiter = opts.inviteLimiter || createInviteLimiter();
   // Brez skupnega gesla je registracija odprta spletu: največ 5 novih računov z enega naslova IP na dan.
-  const signupThrottle = new Throttle(Number(env.EVKLID_SIGNUPS_PER_DAY) || 5, 24 * 3600000);
+  const signupThrottle = omejitev("registracija", Number(env.EVKLID_SIGNUPS_PER_DAY) || 5, 24 * 3600000);
   // Veljavna, še neporabljena koda vabila v pilot obide to mejo (šesti maturant na istem šolskem Wi-Fi ali za istim
   // mobilnim CGNAT naslovom bi sicer čakal do jutri). Ostaneta meji: z eno kodo največ 3 registracije na dan mimo
   // meje (koda se porabi šele ob potrditvi e-naslova), z omrežja nad mejo največ 10 poskusov s kodo na dan (veljavnih
   // ali ne: ugibanje kod in preverjanje e-naslovov).
-  const vabiloMimoMejeThrottle = new Throttle(3, 24 * 3600000);
-  const vabiloUgibanjeThrottle = new Throttle(10, 24 * 3600000);
+  const vabiloMimoMejeThrottle = omejitev("vabilo-mimo-meje", 3, 24 * 3600000);
+  const vabiloUgibanjeThrottle = omejitev("vabilo-ugibanje", 10, 24 * 3600000);
   // Povezava za potrditev ali novo geslo v odgovoru (ko e-pošta ni nastavljena) samo na računalniku s strežnikom
   // ali za skupnim geslom; sicer bi kdorkoli prevzel tuj račun (»pozabljeno geslo«) ali potrdil izmišljen e-naslov.
-  const forgotThrottle = new Throttle(5, 3600000); // pošiljanje povezav za novo geslo: 5 na uro
+  const forgotThrottle = omejitev("pozabljeno-geslo", 5, 3600000); // pošiljanje povezav za novo geslo: 5 na uro
   // Prošnja za starše (premlad za lasten račun): z enega naslova IP 3 na uro, na isti e-naslov 2 na dan.
-  const inviteIpThrottle = new Throttle(3, 3600000);
-  const inviteToThrottle = new Throttle(2, 24 * 3600000);
+  const inviteIpThrottle = omejitev("prosnja-ip", 3, 3600000);
+  const inviteToThrottle = omejitev("prosnja-naslov", 2, 24 * 3600000);
   // Skupaj največ 30 na dan za ves strežnik, da prošnje ne porabijo kvote Resend za potrditve in gesla.
-  const inviteAllThrottle = new Throttle(30, 24 * 3600000);
+  const inviteAllThrottle = omejitev("prosnja-vse", 30, 24 * 3600000);
   // Ponovno pošiljanje povezave za potrditev (#747 točka 4): vsak klic pošlje e-pošto, zato na račun 3 v 15 min in
   // z enega omrežja 10 v 15 min (spletni 60-sekundni zaklep v public/account.js je samo prijaznost, ne zaščita).
-  const resendThrottle = new Throttle(3, 15 * 60000);
-  const resendNetThrottle = new Throttle(10, 15 * 60000);
+  const resendThrottle = omejitev("potrditev-racun", 3, 15 * 60000);
+  const resendNetThrottle = omejitev("potrditev-omrezje", 10, 15 * 60000);
   // Povezave za potrditev in novo geslo v odgovoru (brez e-pošte) samo na računalniku, kjer teče strežnik, in nikoli
   // v produkciji: s skupnim geslom (EVKLID_GATE) bi jih sicer dobil vsak tester za tuj e-naslov in prevzel račun
   // (ponastavitev gesla) ali postal skrbnik (EVKLID_ADMIN_EMAILS), če Resend ne deluje (pregled #492 B, P2-4).
@@ -116,16 +118,16 @@ export function mountAccounts(app, store, opts = {}) {
   // Zaklep računa: dejanja lastnika zahtevajo geslo računa. Privzeto izklopljen (j, 2026-10-30: geslo samo
   // enkrat); EVKLID_ACCOUNT_LOCK=1 ga vklopi. Izvoz in izbris računa geslo zahtevata vedno.
   const accountLockOn = opts.accountLock ?? env.EVKLID_ACCOUNT_LOCK === "1";
-  const accountThrottle = new Throttle(10);
+  const accountThrottle = omejitev("zaklep-racuna");
   // Račun brez gesla (prijava z Apple) ali gost: zaklepa ni, ker ni gesla za odklep.
   const lockable = (p) => accountLockOn && !p.is_guest && !String(p.password_hash || "").startsWith("none$");
   const reauthHooks = []; // potrditev izbrisa računa brez gesla (prijava z Apple)
-  const profileThrottle = new Throttle(10);
+  const profileThrottle = omejitev("geslo-profila");
   // Poskusi ugibanja z več naslovov IP: e-naslov 30 napačnih na uro, en naslov IP 100 na 15 minut,
   // profil (geslo ima lahko samo 4 znake) in račun 30 na uro ne glede na IP.
-  const emailThrottle = new Throttle(30, 3600000);
-  const ipThrottle = new Throttle(100, 15 * 60000);
-  const acrossThrottle = new Throttle(30, 3600000);
+  const emailThrottle = omejitev("prijava-naslov", 30, 3600000);
+  const ipThrottle = omejitev("prijava-ip", 100, 15 * 60000);
+  const acrossThrottle = omejitev("racun-vse", 30, 3600000);
   // Meja za ves račun (acct<id>: odklep, izvoz, geslo profila) velja eno uro; prijava z geslom računa napravo odklene.
   const ACCT_BLOCKED = "Preveč napačnih poskusov. Poskusi čez eno uro ali se odjavi in znova prijavi z geslom računa.";
   // Potrditev, da dejanje opravi imetnik računa (geslo računa ali nova prijava z Apple), ne kdo drug na napravi s
@@ -308,7 +310,7 @@ export function mountAccounts(app, store, opts = {}) {
     inviteAllThrottle, resendThrottle, resendNetThrottle, devLinks, locks, profileLockOn, profileLocked, accountLocks, accountThrottle, lockable,
     reauthHooks, profileThrottle, emailThrottle, ipThrottle, acrossThrottle, ACCT_BLOCKED, noPassword, confirmOwner, json, log, promoCfg, promo,
     accessOf, baseUrl, getParent, parentByEmail, parentByCustomer, childIds, birthYear, children, ownerOf, update, dropForeignAccess, dropPreConfirm,
-    preConfirmLoss, isAdminEmail, skrbnikKoda, isMinor, pismoPotrditve, birthMissing, publicParent, pozni: [],
+    preConfirmLoss, isAdminEmail, skrbnikKoda, isMinor, pismoPotrditve, birthMissing, publicParent, omejitev, pozni: [],
   };
   Object.assign(ctx, pripraviMeje(ctx));
   Object.assign(ctx, namestiPrijavo(app, ctx));
