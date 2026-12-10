@@ -599,7 +599,8 @@ const DOVOLJENI_ZNAK = /[\p{L}\p{N}\s+\-−–—*/·×:^=<>≤≥≠≈()[\]{}|
 // »x = 3!« (fakulteta?), »x = 2 x = 3« (veriga ali dve rešitvi?), »x = 3 ali y = 2« (sistem z »ali«): ne sodimo
 // (sedemnajsti pregled)
 function dvoumenOdgovor(t) {
-  return /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
+  // izgovorjene operacije (»minus 1«, »dva krat tri«): beseda se ob branju izgubi (štiriindvajseti pregled)
+  return /(?<!\p{L})(?:minus|plus|krat|deljeno|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
 }
 function neznanZnak(t) {
   const z = String(t || "");
@@ -1466,17 +1467,16 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], ta
   if (GOLO_STEVILO.test(izTeX(text)) && /\$[^$\n]*[-+*/^\\·×:][^$\n]*\$/.test(String(prevTutorText).slice(-400))) return null;
   // taskMsg velja le skupaj s firstPre: app.js počisti firstPre, ko je za nalogo nova naloga (pregled 2)
   let naloga = firstPre ? taskMsg : "";
-  if (naloga) {
-    const i = earlier.lastIndexOf(naloga);
-    if (i >= 0 && earlier.slice(i + 1).some(looksLikeTask)) naloga = "";
-  }
+  // vsako učenčevo sporočilo za nalogo (popravek, različica, pogoj »x > 0«, »na 2 decimalki«, »drugi odvod«) lahko nalogo
+  // spremeni: sodimo le, ko je naloga zadnje učenčevo sporočilo pred odgovorom (štiriindvajseti pregled)
+  if (naloga && earlier.lastIndexOf(naloga) !== earlier.length - 1) return null;
   let n = naloga ? prepoznajNalogo(naloga) : null;
   if (!n?.vrsta) {
     // zadnje učenčevo sporočilo z nalogo, ki jo prepoznamo; za njim ne sme biti nove naloge
     for (let i = earlier.length - 1; i >= 0; i--) {
       const k = prepoznajNalogo(earlier[i]);
       if (k?.vrsta) {
-        if (earlier.slice(i + 1).some(looksLikeTask)) return null;
+        if (i !== earlier.length - 1) return null;
         naloga = earlier[i];
         n = k;
         break;

@@ -763,3 +763,28 @@ test("triindvajseti pregled: puščica, zapis operacije in številka v oklepaju 
   assert.equal(vrsta(await prvo("Reši enačbo x^2 - 5x + 6 = 0.\n- x = 2\n- x = 3")), "pravilno");
   assert.equal(vrsta(await prvo("Izračunaj log (100). Dobil sem 2")), "pravilno");
 });
+
+// kot app.js: firstPre in taskMsg iz zadnjega učenčevega sporočila, ki ga presolve prepozna
+async function pogovor(earlier, text) {
+  let firstPre = null, taskMsg = "", at = -1;
+  for (let i = earlier.length - 1; i >= 0 && !firstPre; i--) { firstPre = presolve(earlier[i], { first: i === 0, narrow: false }); at = i; }
+  if (firstPre) taskMsg = earlier[at];
+  if (firstPre && earlier.slice(at + 1).some(looksLikeTask)) firstPre = null;
+  return sodbaKlepeta({ text, isFirst: false, claimAsked: true, earlier, taskMsg, firstPre, prevTutorText: "Kaj dobiš?", stepVerdict, presolve, looksLikeTask });
+}
+
+test("štiriindvajseti pregled: učenčevo sporočilo za nalogo (popravek, pogoj, druga zahteva) in izgovorjeni »minus«", { skip }, async () => {
+  const nePravilno = [
+    pogovor(["Izračunaj √8.", "na 2 decimalki prosim"], "2√2"), pogovor(["Odvajaj f(x) = x^3 - 3x.", "drugi odvod prosim"], "f'(x) = 3x^2 - 3"),
+    pogovor(["Reši enačbo x^2 - 5x + 6 = 0.", "Popravek: x^2 + 5x + 6 = 0"], "x = 2, x = 3"), pogovor(["Reši enačbo 3x + 5 = 14.", "pa 3x + 5 = 20?"], "x = 3"),
+    pogovor(["Izračunaj log 100.", "z osnovo 2"], "2"), pogovor(["Reši enačbo x^2 = 16.", "x > 0"], "x = 4, x = -4"), pogovor(["Izračunaj 2/3 + 1/4.", "Ups, 2/3 - 1/4"], "11/12"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [
+    kasneje("Izračunaj 2 - 3.", "minus 1"), kasneje("Izračunaj 1/2 - 1/3 - 1/2.", "minus 1/3"), prvo("Izračunaj 2 - 7. Dobim minus 5."),
+    pogovor(["Reši enačbo 3x + 5 = 14.", "Pomota: enačba je 3x + 5 = 11."], "x = 2"), pogovor(["Izračunaj 3 · 4 + 2.", "oklepaj: 3 · (4 + 2)"], "18"),
+  ];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await pogovor(["Reši enačbo 3x + 5 = 14."], "x = 3")), "pravilno");
+  assert.equal(vrsta(await pogovor(["Reši enačbo 3x + 5 = 14.", "Reši enačbo 3x + 5 = 20."], "x = 5")), "pravilno");
+});

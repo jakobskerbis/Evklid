@@ -395,6 +395,26 @@ pravilnih (ostaneta dve sprejeti posebnosti: dve enačbi brez glagola in »9°«
 nove napake (ena potrditev manj: »1 / 2 / 3« s presledki). Razvojni nabori brez spremembe: matura 37/121, koraki 14/28,
 v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
 
+### Štiriindvajseti neodvisni pregled (Opus): 1.051 primerov
+
+Pregled je prvič preizkusil pogovore z več učenčevimi sporočili za nalogo (pomožni skript, ki ponovi pripravo `earlier`,
+`taskMsg` in `firstPre` iz `server/app.js`). Odgovori z besedami, besedilne naloge, geometrija, namigi inštruktorja,
+zapisi števil, sistemi, naloge z obliko, trigonometrija, logaritmi in kompleksna števila so zdržali brez napake.
+47 lažnih potrditev je imelo en vzrok: učenčevo sporočilo za nalogo, ki ni bilo videti kot nova naloga, se je prezrlo
+(popravek »Popravek: x^2 + 5x + 6 = 0«, različica »pa 3x + 5 = 20?«, pogoj »x > 0«, »na 2 decimalki prosim«,
+»drugi odvod prosim«, »z osnovo 2«); odgovor se je potrdil proti prvotni nalogi. 16 lažnih zavrnitev: beseda »minus«
+se je ob branju izgubila (»minus 1« se je bralo kot 1). Popravek: v poznejšem sporočilu koda sodi le, ko je naloga
+zadnje učenčevo sporočilo pred odgovorom; odgovor z izgovorjeno operacijo (»minus«, »plus«, »krat«, »deljeno«,
+»kvadrat«, »koren«) nima sodbe. Po popravku na njegovih primerih: 1 potrditev od 637 napačnih (pričakovano 0; manjše je
+boljše; znana oblika »1/3?«, kjer je vrednost pravilna), 0 lažnih zavrnitev od 401 pravilnih (pričakovano 0), 99
+pravilnih potrjenih (večje je boljše). Pregledi 7–23 brez spremembe. Razvojni nabori brez spremembe (vsi imajo nalogo
+v zadnjem sporočilu): matura 37/121, koraki 14/28, v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih
+potrditev in 0 lažnih zavrnitev. V pogovoru z več koraki bo koda v živo sodila redkeje (varna odpoved).
+
+Za lastnika kalkulatorja (register AUDIT): `stepVerdict` v `server/sodba-koraka.js` potrdi isti odgovor tudi, ko
+učenec za nalogo pošlje popravek ali pogoj, in ko inštruktor vpraša po drugi količini (»Kolikšna je vrednost izraza
+3x + 5 za x = 4?« → »x = 3« pravilno); ta pot teče pred sodbo SymPy.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |
