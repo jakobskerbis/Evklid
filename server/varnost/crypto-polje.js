@@ -272,11 +272,13 @@ export const SEALED = [
   { table: "pilot_mnenja", cols: ["liked", "bothers"] },
   // Učenčevi zapiski (server/orodja/zapiski.js): naslov in prepis rokopisa.
   { table: "zapiski", cols: ["naslov", "prepis"] },
-  // Zvezek (server/zvezek.js): ime zvezka, vsebina strani (poteze) in prepis rokopisa strani za iskanje.
+  // Zvezek (server/zvezek.js): ime zvezka, vsebina strani (poteze), prepis rokopisa strani za iskanje, elementi in
+  // prejšnje različice strani (funkcija 35).
   { table: "zvezki", cols: ["naslov"] },
   { table: "zvezek_strani", cols: ["vsebina"] },
   { table: "zvezek_prepisi", cols: ["besedilo"] },
   { table: "zvezek_elementi", cols: ["ime", "vsebina"] },
+  { table: "zvezek_razlicice", cols: ["vsebina"] },
   // Priprava na test iz zapiskov (server/priprava/): naslov priprave in ime naložene datoteke. Izvirniki so šifrirani
   // binarno (sealBytes) v priprava_izvirniki in jih ta seznam ne zajame.
   { table: "priprave", cols: ["naslov"] },

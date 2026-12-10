@@ -16,7 +16,7 @@ services:
       sizeGB: 1
     envVars:
       - key: NODE_VERSION
-        value: "22"                # node:sqlite brez zastavice šele od 22.13
+        value: "22"                # zadnja 22.x; najmanj 22.16 (package.json engines, preverjeno ob zagonu)
       # Pomnilnik (17. 11. 2026, PR »Pomnilnik«): glibc sicer obdrži sproščen pomnilnik zlib/brotli, izrisa učbenika in
       # scrypt (RSS je rasel v stopnicah do ~400 MB in se ni vrnil). S temi tremi vrne velike kose sistemu: lokalno
       # (preizkusni način, enak promet) RSS strežnika po prometu 653 → 381 MB, v mirovanju po predgretju 384 → 240 MB.

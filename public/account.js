@@ -6,7 +6,7 @@ import { currentLang, currentRegion, deviceRegion, locale, t } from "./i18n-osno
 import { dateText } from "./datum.js";
 import { openProfileMenu } from "./profile-menu.js";
 import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay-ui.js";
-import { clearPrivate, checkOwner, endedSession, syncOffline } from "./offline.js";
+import { clearPrivate, checkOwner, endedSession, syncOffline, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
 import { currentSource } from "./vir.js";
 // Starševski račun: prijava, potrditev e-naslova, otroci s soglasjem, naročnina, priporočila.
@@ -316,6 +316,7 @@ export function openProfileLock(student, students = []) {
     const out = $(".lock-logout", box);
     submit(out, async () => {
       await sendQueued();
+      if (!(await zvezekPredOdjavo())) return;
       await logoutRequest();
       await finishLogout();
     });
@@ -1442,6 +1443,15 @@ async function sendQueued() {
   await Promise.race([send, new Promise((r) => setTimeout(r, 6000))]);
 }
 
+// Zvezek: strani, ki še čakajo na strežnik, gredo pred odjavo nanj (AUDIT-179, public/offline.js). true = odjava sme
+// naprej; brez povezave obvestilo in ne; strani, ki jih strežnik ni sprejel, izgubi le s potrditvijo.
+async function zvezekPredOdjavo() {
+  const r = await zvezekPoslji();
+  if (!r.ostale) return true;
+  if (r.mreza) return (toast(t("lock.offline")), false);
+  return confirm(t("logout.zvezekUnsaved", { n: r.ostale }));
+}
+
 // Po odjavi na strežniku: naprava se pobriše (P7) in stran se odpre na začetku.
 async function finishLogout() {
   await clearPrivate(); // predpomnilnik API, paketi vaj, seznam profilov, zgodovina skenerja …
@@ -1459,6 +1469,11 @@ export async function logout() {
   odjavaTece = true;
   // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
   await sendQueued();
+  // Strani zvezka, ki jih strežnik ni sprejel: brez potrditve odjava ne izbriše ničesar.
+  if (!(await zvezekPredOdjavo())) {
+    odjavaTece = false;
+    return;
+  }
   // Zahteve dela v prostem času, ki so že na poti (liga vnaprej), naj pridejo na strežnik pred odjavo (največ 3 s).
   await Promise.race([Promise.all([...predOdjavo].map((f) => f())), new Promise((r) => setTimeout(r, 3000))]);
   try {
