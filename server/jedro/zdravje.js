@@ -33,7 +33,9 @@ export const NOV_IZPAD_MS = { prehodna: 6 * URA, kriticna: URA };
 export const SVEZ_AI_MS = { kriticna: 6 * URA, prehodna: URA };
 export const SVEZ_POSTA_MS = URA; // prehodna napaka pošte (omrežje, 429, 5xx) v alarmu eno uro kot v Straži
 export const SVEZ_ZAGON_MS = URA; // alarm »zagon« še uro po nepričakovanem ponovnem zagonu
-export const PRIVZETO_DISK = 90; // % zasedenosti diska z bazo (kot df: brez rezerve ext4), nad tem opozorilo
+// % zasedenosti diska z bazo (kot df: brez rezerve ext4), nad tem opozorilo. 70 % (I-02, načrt 9,5): na 1 GB disku
+// ostane še ~300 MB, dovolj za nekaj dni dnevnih kopij (vsaka je velika kot baza), preden se začnejo krčiti.
+export const PRIVZETO_DISK = 70;
 
 const NAVODILA = `https://github.com/${BRAND.repo}/blob/main/docs/spremljanje.md`;
 

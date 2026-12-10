@@ -10,6 +10,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { listBackups, backupDir, checkFile, dodajIzbrise } from "./kopije.js";
 import { backupKey } from "./crypto-polje.js";
+import { opravila, rokKlica } from "../proces/opravila.js";
 
 const MAGIC = Buffer.from("BKP1");
 const PREFIX = "kopije/";
@@ -153,9 +154,10 @@ export function makeClient(cfg, { fetchFn = globalThis.fetch, now = () => new Da
   // tok: { stream(), bytes, sha256 } namesto body (encryptBackupFile): pošlje se po kosih z znano dolžino.
   const call = async (method, url, body, tok = null) => {
     const headers = signRequest({ method, url, body: body ?? "", payloadHash: tok?.sha256, keyId: cfg.keyId, secret: cfg.secret, region: cfg.region, now: now() });
-    const init = { method, headers, body: body ?? undefined, signal: AbortSignal.timeout(tok ? 600_000 : 120_000) };
+    const init = { method, headers, body: body ?? undefined, signal: rokKlica(tok ? 600_000 : 120_000) };
     if (tok) Object.assign(init, { body: tok.stream(), duplex: "half", headers: { ...headers, "content-length": String(tok.bytes) } });
-    const res = await fetchFn(url, init);
+    // Opravilo v teku (REV-SRV-001): zaustavitev počaka na prenos v shrambo ali ga ob roku prekine.
+    const res = await opravila.sledi(`shramba ${method}`, () => fetchFn(url, init), { nadaljevanje: true });
     if (!res.ok) {
       const text = await res.text().catch(() => "");
       const code = text.match(/<Code>([^<]+)<\/Code>/)?.[1];
@@ -276,8 +278,9 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
   let failed = false;
   let busy = false;
   const run = async () => {
-    if (off || busy) return;
+    if (off || busy || opravila.zaprto) return; // med zaustavitvijo se nov prenos ne začne (naslednji zagon ga opravi)
     busy = true;
+    const koncaj = opravila.zacni("kopija v shrambo"); // začet prenos zaustavitev počaka (ali ga ob roku prekine)
     // Vse v try: run teče iz setTimeout/setInterval, zavrnjena obljuba bi ustavila strežnik.
     try {
       const latest = listBackups(dbFile).find((b) => !b.manual);
@@ -288,6 +291,9 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
       }
       // Seznam izbrisov: novi izbrisi gredo ven v največ 1 uri; izbrisi, ki so bili samo v shrambi (disk obnovljen
       // iz posnetka), se ponovijo v bazi (poIzbrisih; poceni, zato vsakič, tudi če je prenos ob zagonu zamudil rok).
+      // Med zaustavitvijo (SIGTERM med prenosom) se usklajevanje izbrisov ne začne: opravi ga naslednji zagon, zaustavitev pa
+      // ne čaka na še en krog klicev v shrambo (REV-SRV-001).
+      if (opravila.zaprto) return;
       const iz = await uskladiIzbrise(cfg, dbFile, { fetchFn, now });
       if (iz?.dodanih) log.info?.(`[evklid] seznam izbrisov iz shrambe zunaj strežnika: ${iz.dodanih} novih`);
       if (iz?.nalozeno) log.info?.("[evklid] seznam izbrisov naložen v shrambo zunaj strežnika");
@@ -298,6 +304,7 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
       log.error?.(`[evklid] kopija zunaj strežnika ni uspela: ${e.message}`);
     } finally {
       busy = false;
+      koncaj();
     }
   };
   if (!off && !backupKey()) log.warn?.("[evklid] OPOZORILO: kopija zunaj strežnika je nastavljena, EVKLID_DATA_KEY pa ne, zato se ne nalaga.");

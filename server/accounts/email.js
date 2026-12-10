@@ -1,5 +1,6 @@
 // Pošiljanje e-pošte prek Resend. Brez ključa se sporočilo izpiše v dnevnik (razvoj).
 import { BRAND } from "../brand.js";
+import { opravila, rokKlica } from "../proces/opravila.js";
 import { jeProdukcija } from "../varnost/crypto-polje.js";
 
 export const esc = (s) =>
@@ -38,19 +39,28 @@ export class Mailer {
     }
     this.kvota?.poskus();
     let res;
+    let body;
     try {
-      res = await this.fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: this.from, to: [to], subject, html, text, ...(headers ? { headers } : {}) }),
-        signal: AbortSignal.timeout(30_000), // obdelava dogodka Stripe ne sme čakati na pošto dlje od prevzema (točka A7)
-      });
+      // REV-SRV-001: klic in branje odgovora štejeta kot opravilo (tudi pošta po odgovoru, npr. potrdilo nakupa, se pošlje
+      // pred zaustavitvijo); ob roku zaustavitve se prekine.
+      ({ res, body } = await opravila.sledi(
+        "e-pošta",
+        async () => {
+          const r = await this.fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ from: this.from, to: [to], subject, html, text, ...(headers ? { headers } : {}) }),
+            signal: rokKlica(30_000), // obdelava dogodka Stripe ne sme čakati na pošto dlje od prevzema (točka A7)
+          });
+          return { res: r, body: await r.json().catch(() => ({})) };
+        },
+        { nadaljevanje: true },
+      ));
     } catch (err) {
       this.failed(`omrežje: ${err.message}`);
       this.kvota?.napaka(null);
       throw err;
     }
-    const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       const msg = body?.message || `Resend ${res.status}`;
       this.failed(`${res.status} ${msg}`);
