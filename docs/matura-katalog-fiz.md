@@ -17,7 +17,7 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 196 (83,4 %), delno: 31 (13,2 %), manjka: 3 (1,3 %), snov OŠ: 5 (2,1 %). Od tega z zvezdico: 77 točk (da 55, delno 19, manjka 3, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 141, delno 12, manjka 0, OŠ 5). Stanje po dopolnitvah F1, F2, F3, F6, F8 in F9 (10. 12. 2026; pred njimi da 190, delno 36, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 201 (85,5 %), delno: 26 (11,1 %), manjka: 3 (1,3 %), snov OŠ: 5 (2,1 %). Od tega z zvezdico: 77 točk (da 56, delno 18, manjka 3, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 145, delno 8, manjka 0, OŠ 5). Stanje po dopolnitvah F1, F2, F3, F6, F8, F9, F17, F18, F19 in F20 (10. 12. 2026; pred njimi da 190, delno 36, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
@@ -37,12 +37,12 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 196 (83,4 %), de
 | 4.14 Nihanje | 15 | 11 | 4 | 0 | 0 | 5 (2 / 3 / 0) |
 | 4.15 Valovanje | 19 | 18 | 0 | 1 | 0 | 7 (6 / 0 / 1) |
 | 4.16 Svetloba in optika | 13 | 9 | 4 | 0 | 0 | 4 (3 / 1 / 0) |
-| 4.17 Atom | 11 | 8 | 3 | 0 | 0 | 1 (1 / 0 / 0) |
-| 4.18 Atomsko jedro | 16 | 14 | 2 | 0 | 0 | 7 (6 / 1 / 0) |
-| 4.19 Astronomija | 6 | 4 | 2 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **196** | **31** | **3** | **5** | **77 (55 / 19 / 3)** |
+| 4.17 Atom | 11 | 9 | 2 | 0 | 0 | 1 (1 / 0 / 0) |
+| 4.18 Atomsko jedro | 16 | 16 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
+| 4.19 Astronomija | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
+| **Skupaj** | **235** | **201** | **26** | **3** | **5** | **77 (56 / 18 / 3)** |
 
-Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11. Najšibkejši so zdaj sklopi 4.12 Magnetno polje (da 8 od 14), 4.13 Indukcija (8 od 12), 4.5 Izrek o gibalni količini (3 od 6) in 4.16 Svetloba in optika (9 od 13). Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 pa sklopa 4.18 in 4.19. Najšibkejši so zdaj sklopi 4.12 Magnetno polje (da 8 od 14), 4.13 Indukcija (8 od 12), 4.5 Izrek o gibalni količini (3 od 6) in 4.16 Svetloba in optika (9 od 13). Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
 
 ### Manjka
 
@@ -60,7 +60,7 @@ Z zvezdico (samo izpitna pola 2):
 
 ### Delno (po številkah)
 
-Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17.2.2, 18.1.2, 19.1.1, 19.2.1. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 12.2.3, 12.5.3, 12.6.1, 12.7.1, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 16.4.3, 18.3.3. Kaj točno manjka, pove opomba v preglednici sklopa.
+Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 12.2.3, 12.5.3, 12.6.1, 12.7.1, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 16.4.3. Kaj točno manjka, pove opomba v preglednici sklopa.
 
 
 ## Po sklopih
@@ -356,7 +356,7 @@ Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17
 | 17.1.3 | Sestava atoma s periodnim sistemom | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 17.1.4 | Naboj in masa elektrona | | `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da |
 | 17.2.1 | Energija fotona | | `FIZ-SS-4/fotoefekt-in-foton` | da |
-| 17.2.2 | Fotoefekt in delovanje fotocelice | | `FIZ-SS-4/fotoefekt-in-foton` | delno – fotoefekt da; zaporna napetost le v »Drugače: Bolj natančno«; fotocelica kot vezje (katoda, anoda, fototok in njegova odvisnost od svetlobe) ni razložena |
+| 17.2.2 | Fotoefekt in delovanje fotocelice | | `FIZ-SS-4/fotoefekt-in-foton` | da – fotocelica v razlagi (katoda, anoda, fototok, nasičeni tok ∝ jakost, zaporna napetost e₀U_z = W_k), vprašanje |
 | 17.2.3 | Izstopno delo, mejna frekvenca, kinetična energija elektronov | * | `FIZ-SS-4/fotoefekt-in-foton` | da |
 | 17.3.1 | Energijska stanja atomov | | `FIZ-SS-4/atom` | da |
 | 17.3.2 | Prehodi med energijskimi stanji | | `FIZ-SS-4/atom` | da |
@@ -368,7 +368,7 @@ Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
 | 18.1.1 | Naboj in masa nukleonov | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
-| 18.1.2 | Sestava in velikost jedra | | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – sestava da; velikost le »100 000-krat manjše od atoma«, red velikosti v fm in odvisnost od A manjkata |
+| 18.1.2 | Sestava in velikost jedra | | `FIZ-SS-4/jedro-in-radioaktivnost` | da – r = r₀∛A, r₀ ≈ 1,2 fm, U-238 ≈ 7,4 fm v razlagi; vprašanje (Al-27) |
 | 18.1.3 | Masno in vrstno število | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.1.4 | Izotopi | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.1.5 | Zveza med maso in energijo | | `FIZ-SS-4/jedro-in-radioaktivnost`, `FIZ-SS-4/zvezde-in-vesolje` | da |
@@ -376,7 +376,7 @@ Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17
 | 18.2.2 | Specifična vezavna energija in stabilnost jedra | * | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.3.1 | Razpadi alfa, beta in gama ter njihove lastnosti | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.3.2 | Reakcijska energija pri razpadu jedra | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor` | da – razpada alfa in beta iz atomskih mas (Primer 2, vprašanje s ⁶⁰Co) |
-| 18.3.3 | Aktivnost, razpolovni čas in razpadna konstanta | * | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – aktivnost in razpolovni čas da; razpadna konstanta λ, A = λN, N = N₀e^(−λt), λ = ln 2/t₁/₂ (priloga) manjkajo |
+| 18.3.3 | Aktivnost, razpolovni čas in razpadna konstanta | * | `FIZ-SS-4/jedro-in-radioaktivnost` | da – λ = ln 2/t₁/₂, A = λN, N = N₀e^(−λt) (Primer 5, vprašanje z radonom) |
 | 18.4.1 | Jedrske reakcije s periodnim sistemom | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor`, `FIZ-SS-4/jedro-in-radioaktivnost` | da – obstreljevanje, neznani delec iz A in Z (Primer 1) |
 | 18.4.2 | Jedrska cepitev in zlivanje jeder | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.4.3 | Ohranitveni zakoni pri jedrskih reakcijah | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor`, `FIZ-SS-4/jedro-in-radioaktivnost` | da – tudi energija in gibalna količina (odboj pri razpadu alfa, Primer 2) |
@@ -388,8 +388,8 @@ Brez zvezdice: 5.1.1, 13.1.1, 14.3.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 19.1.1 | Glavni tipi objektov v Osončju (planet, satelit, asteroid, komet, meteoroid) | | `FIZ-SS-4/osoncje-in-gibanje-planetov` | delno – meteoroid (meteor, meteorit) manjka |
-| 19.2.1 | Glavni tipi objektov v vesolju (zvezda, zvezdna kopica, galaksija, jata galaksij) | | `FIZ-SS-4/zvezde-in-vesolje` | delno – zvezda in galaksija da; zvezdna kopica in jata galaksij manjkata |
+| 19.1.1 | Glavni tipi objektov v Osončju (planet, satelit, asteroid, komet, meteoroid) | | `FIZ-SS-4/osoncje-in-gibanje-planetov` | da – meteoroid, meteor in meteorit v razlagi, vprašanje |
+| 19.2.1 | Glavni tipi objektov v vesolju (zvezda, zvezdna kopica, galaksija, jata galaksij) | | `FIZ-SS-4/zvezde-in-vesolje` | da – razsuta in kroglasta kopica, galaksija, jata galaksij (razlaga 7), vprašanje |
 | 19.2.2 | Velikosti in razdalje v Osončju in vesolju, svetlobno leto | | `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-4/osoncje-in-gibanje-planetov` | da |
 | 19.3.1 | Gravitacijski zakon pri kroženju planetov in satelitov | * | `FIZ-SS-4/osoncje-in-gibanje-planetov`, `FIZ-SS-2/gravitacijski-zakon` | da |
 | 19.4.1 | Temperatura površja Sonca in gostota svetlobnega toka | * | `FIZ-SS-4/zvezde-in-vesolje` | da |
@@ -569,12 +569,12 @@ Načrt razvrsti vseh 45 točk, ki po ponovni oceni niso »da« (delno 36, manjka
 | F13 | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | 13.1.5\*, 13.3.1\*, 13.4.1\* | U₀ = NSBω za generator, L = Φ/I in samoindukcija, W = LI²/2 z rešenim primerom. | 3 delno | 3 (z \* 3) |
 | F14 | `FIZ-SS-3/nihanje` | 14.1.4\*, 14.1.5\*, 14.2.3\*, 14.3.2 | Grafi x(t), v(t), a(t); ω² = k/m iz ma = −kx; energija nitnega nihala s primerom. | 4 delno | 4 (z \* 3) |
 | F15 | `FIZ-SS-3/zvok` | 15.7.3\* | Machov stožec, sin α = c/v, rešeni primer z nadzvočnim letalom. | 1 manjka | 1 (z \* 1) |
-| F17 | `FIZ-SS-4/fotoefekt-in-foton` | 17.2.2 | Fotocelica kot vezje: katoda, anoda, fototok in zaporna napetost v razlago, vprašanje. | 1 delno | 1 |
-| F18 | `FIZ-SS-4/jedro-in-radioaktivnost` | 18.1.2, 18.3.3\* | Velikost jedra v fm; λ, A = λN, N = N₀e^(−λt), λ = ln 2/t₁/₂ s primerom. | 2 delno | 2 (z \* 1) |
-| F19 | `FIZ-SS-4/osoncje-in-gibanje-planetov` | 19.1.1 | Meteoroid, meteor in meteorit, z vprašanjem v »Preveri se«. | 1 delno | 1 |
-| F20 | `FIZ-SS-4/zvezde-in-vesolje` | 19.2.1 | Zvezdne kopice in jate galaksij, z vprašanjem v »Preveri se«. | 1 delno | 1 |
+| F17 | `FIZ-SS-4/fotoefekt-in-foton` | 17.2.2 | Fotocelica kot vezje: katoda, anoda, fototok in zaporna napetost v razlago, vprašanje. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F18 | `FIZ-SS-4/jedro-in-radioaktivnost` | 18.1.2, 18.3.3\* | Velikost jedra v fm; λ, A = λN, N = N₀e^(−λt), λ = ln 2/t₁/₂ s primerom. Opravljeno 10. 12. 2026. | 2 delno | 2 (z \* 1) |
+| F19 | `FIZ-SS-4/osoncje-in-gibanje-planetov` | 19.1.1 | Meteoroid, meteor in meteorit, z vprašanjem v »Preveri se«. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F20 | `FIZ-SS-4/zvezde-in-vesolje` | 19.2.1 | Zvezdne kopice in jate galaksij, z vprašanjem v »Preveri se«. Opravljeno 10. 12. 2026. | 1 delno | 1 |
 
-Skupaj 16 dopolnitev, 26 točk; opravljenih 6 (F1, F2, F3, F6, F8, F9: 6 točk, od tega 2 z zvezdico), odprtih 10 (20 točk).
+Skupaj 16 dopolnitev, 26 točk; opravljenih 10 (F1, F2, F3, F6, F8, F9, F17, F18, F19, F20: 11 točk, od tega 3 z zvezdico), odprtih 6 (15 točk).
 
 ### b) Nova lekcija
 
@@ -589,10 +589,10 @@ Skupaj 4 nove lekcije, 19 točk.
 
 ### Učinek in vrstni red
 
-- Po opravljenih F1, F2, F3, F6, F8 in F9 (10. 12. 2026) je »da« 196 od 235 (83,4 %; z zvezdico 55 od 77, brez zvezdice 141 od 158).
-- Če so izvedeni vsi paketi, se »da« dvigne s 196 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
-- Samo dopolnitve: 196 + 20 odprtih = 216 (91,9 %), kar že doseže cilj ≥ 90 %.
-- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: dopolnitve F10, F12, F14, F17, F18, F19, F20 in novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato dopolnitve samo z zvezdico (F11, F13, F15) ter novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice).
+- Po opravljenih F1, F2, F3, F6, F8, F9, F17, F18, F19 in F20 (10. 12. 2026) je »da« 201 od 235 (85,5 %; z zvezdico 56 od 77, brez zvezdice 145 od 158).
+- Če so izvedeni vsi paketi, se »da« dvigne z 201 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Samo dopolnitve: 201 + 15 odprtih = 216 (91,9 %), kar že doseže cilj ≥ 90 %.
+- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: dopolnitve F10, F12, F14 (F17–F20 opravljene 10. 12. 2026) in novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato dopolnitve samo z zvezdico (F11, F13, F15) ter novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice).
 - Odvisnosti: F5 je smiseln šele po odločitvi o zapisu prvega zakona termodinamike (lekcije ΔW_n = Q − A, priloga A + Q = ΔW) in o molih ali kilomolih (razdelek »Priloga s formulami«); F13 naj sledi F14 ali gre hkrati (generator rabi sinusni zapis).
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene točk, ki se nanje sklicujejo, ponovno preveriti.
