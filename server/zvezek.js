@@ -136,7 +136,7 @@ const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && 
 const z1 = (v) => Math.round(v * 10) / 10;
 
 // Živi predmeti Evklida na strani (public/zvezek/evklid.js ZIVI_PREDMETI, MAX_PREDMETOV, MAX_VNOS).
-export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava"];
+export const ZIVI_PREDMETI = ["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava", "tisk"];
 export const MAX_PREDMETOV = 60;
 export const CILJ_POVEZAVE = /^(s:[1-9]\d{0,11}|l:[A-Z]{2,6}-[A-Z0-9-]{1,20}\/[a-z0-9-]{1,120})$/; // public/zvezek/povezave.js CILJ
 export const OZNAKE_ZAPISOV = ["ponovi", "vprasaj", "pomembno"]; // public/zvezek/oznake.js OZNAKE
@@ -153,6 +153,11 @@ export function cistPredmet(p) {
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const osnova = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...osnova, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
+  // natisnjen zapis (funkcija 31): v = velikost pisave, b = barva črnila kot pri peresu (ne Evklidova zelena)
+  if (p.vrsta === "tisk") {
+    const b = typeof p.b === "string" && (PERO_BARVE.includes(p.b) || (LASTNA_BARVA.test(p.b) && !podobnaZeleni(p.b)));
+    return b && stevilo(p.v, 8, 120) ? { ...osnova, v: z1(p.v), b: p.b } : null;
+  }
   // korak (preveri korak): vnos je vrstica »potem«, pred vrstica »prej«
   if (p.vrsta === "korak") {
     const pred = typeof p.pred === "string" && p.pred.trim() && p.pred.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(p.pred);
@@ -286,7 +291,7 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   // pr: 1 = odjemalec pozna predmete (2. različica). Starejši odjemalec (odprt zavihek, vrsta na napravi) vedno pošlje
   // predmeti: [] in bi jih ob vsaki potezi izbrisal; zato PUT njegovemu zapisu pusti shranjene predmete.
   // pf: 1 = odjemalec pozna velikost strani (funkcija 30); starejši bi poteze ležeče ali široke strani stisnil na A4
-  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1, poznaFormat: raw.pf === 1 };
+  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1, poznaFormat: raw.pf === 1, poznaTisk: raw.pt === 1 };
 }
 // Jeziček strani (public/zvezek/kazalo.js cistJezicek): ime brez krmilnih znakov, barva 0–5.
 export const MAX_JEZICEK = 40;
@@ -886,9 +891,17 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     if (c.napaka) return res.status(c.koda ? 413 : 400).json({ error: c.napaka, ...(c.koda ? { code: c.koda } : {}) });
     // starejša aplikacija (pred funkcijo 30) strani druge velikosti ne shrani: zapis bi odrezal vse desno ali spodaj
     if (!c.poznaFormat && cistFormat(o.st.format) !== "a4") return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
-    if (!c.poznaPredmete || !c.poznaJezicek) {
+    if (!c.poznaPredmete || !c.poznaJezicek || !c.poznaTisk) {
       const prej = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
       if (!c.poznaPredmete && prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });
+      // odjemalec brez natisnjenega zapisa (pred funkcijo 31) ga ne pozna in bi ga izpustil: rokopisa, ki ga je
+      // nadomestil, ni več, zato zapis ostane
+      else if (!c.poznaTisk && prej.predmeti?.some((p) => p.vrsta === "tisk")) {
+        const nova = JSON.parse(c.json);
+        const ids = new Set(nova.predmeti.map((p) => p.id));
+        nova.predmeti = [...nova.predmeti, ...prej.predmeti.filter((p) => p.vrsta === "tisk" && !ids.has(p.id))].slice(0, MAX_PREDMETOV);
+        c.json = JSON.stringify(nova);
+      }
       // odjemalec brez jezičkov (starejša različica) jeziček strani pusti
       if (!c.poznaJezicek && prej.jz) c.json = JSON.stringify({ ...JSON.parse(c.json), jz: prej.jz });
       if (c.json.length > meje().stranB) return res.status(413).json({ error: "Stran je prevelika. Nadaljuj na novi strani.", code: "zvezek_stran_velika" });
