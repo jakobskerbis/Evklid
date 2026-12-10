@@ -1090,6 +1090,7 @@
   "sc.meSub": "Scientific and graphing calculator, units, periodic table, formulas",
   "zvezek.title": "Notebook",
   "zvezek.meSub": "Write with a pen on squared pages",
+  "zvezek.quick": "Quick note",
   "sc.title": "Scientific calculator",
   "sc.placeholder": "Type a calculation",
   "sc.empty": "Type a calculation, equation or inequality and press =. The result is also stored in Ans.",
