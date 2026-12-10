@@ -97,6 +97,12 @@ export function preveriZaokrozitev(odgovor, prava) {
   const p = priblizek(prava);
   const o = priblizek(odgovor);
   if (!Number.isFinite(p) || !Number.isFinite(o) || Math.abs(o - p) <= 0.01 * Math.abs(p) + 0.5) throw Error("morda zaokrožen odgovor");
+  // »310« ali »300« za 100π: zaokroženo na dve ali eno veljavno mesto (zadnja neničelna števka določa natančnost)
+  if (Number.isInteger(o) && o !== 0) {
+    let mesto = 1;
+    while (o % (mesto * 10) === 0) mesto *= 10;
+    if (Math.abs(o - p) <= mesto / 2) throw Error("morda zaokrožen odgovor");
+  }
 }
 // poenostavljena vrednost: »15/128«, »2√3«, »√2/2«, »36π«, »3 + 2√2«, »0,25«; koren brez kvadratnega faktorja, okrajšan ulomek
 const CLEN_V = String.raw`(?:\d+(?:[.,]\d+)?)?(?:√\d+|π)?(?:/\d+)?`;
@@ -130,11 +136,11 @@ function fakulteta(n) {
 }
 function kombinacije(n, k) {
   if (n < 0n || n > MEJA_N || k < 0n) throw Error("kombinacije");
-  if (k > n) return 0n;
+  if (k > n) throw Error("k > n: definicija ni enotna");
   return fakulteta(n) / (fakulteta(k) * fakulteta(n - k));
 }
 const variacije = (n, k) => {
-  if (k < 0n) throw Error("variacije");
+  if (k < 0n || k > n) throw Error("variacije");
   return k > n ? 0n : fakulteta(n) / fakulteta(n - k);
 };
 
@@ -146,7 +152,7 @@ function zetoni(s) {
   if (/\+-|-\+|--/.test(s)) throw Error("dva predznaka");
   if (/[*/]\s*-\s*\d+(?:\.\d+)?\s*\^/.test(s)) throw Error("dvoumen predznak potence");
   // »25^1/2«, »2^3/2«, »2^n/2«, »x^1/2«: potenca ali deljenje? (»x^3/3« ostane: nihče ne misli x^(3/3))
-  if (/(?<![\w.])\d+(?:\.\d+)?\s*\^\s*-?\s*[\w.]+\s*\/|\^\s*-?\s*1\s*\//.test(s)) throw Error("dvoumna potenca z ulomkom");
+  if (/(?:(?<![\w.])\d+(?:\.\d+)?|\))\s*\^\s*-?\s*[\w.]+\s*\/|\^\s*-?\s*1\s*\//.test(s)) throw Error("dvoumna potenca z ulomkom");
   // »√16·2«: (√16)·2 ali √(16·2)? brez sodbe (»√2/2« ostane)
   if (/√\s*\d+(?:\.\d+)?\s*\*\s*\d/.test(s)) throw Error("dvoumen koren");
   const re = /\s*(?:(\d+(?:\.\d+)?)|([A-Za-z]+)|([-+*/^()!√π;,]))/y;

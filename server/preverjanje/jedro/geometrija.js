@@ -108,7 +108,7 @@ function izracunaj(naloga) {
   switch (k) {
     case "razdalja": {
       const [A, B] = dveTocki();
-      return { k, v: koren(dolzina2(razlika(A, B))) };
+      return { k, v: koren(dolzina2(razlika(A, B))), dane: [...T.keys()] };
     }
     case "razpolovisce": {
       const [A, B] = dveTocki();
@@ -142,7 +142,7 @@ function izracunaj(naloga) {
       const ime = /dol[žz]in\w* vektorja\s+(?:\\vec\s*)?([a-z])\b/i.exec(naloga)?.[1];
       const u = ime && W.get(ime);
       if (!u) throw Error("vektor");
-      return { k, v: koren(dolzina2(u)) };
+      return { k, v: koren(dolzina2(u)), ime };
     }
     case "skalarni": {
       const [u, w] = dvaVektorja();
@@ -176,9 +176,10 @@ export function primerjajGeometrijo(naloga, odgovor) {
   // oznaka v odgovoru: le take, ki ustrezajo vprašanju; sicer brez sodbe (»BA = (3, 4)« za AB)
   const oz = /^\s*(\\vec\s*\{?[A-Za-z]+\}?|\|[A-Za-z]+\||[A-Za-z]\w*)\s*[=(]/.exec(s);
   if (oz) {
-    const DOVOLJENE = { razdalja: ["d", "|AB|"], ploscina: ["S", "P", "p"], naklon: ["k"], dolzina: ["d"], skalarni: [], kot: ["φ", "α", "kot"] };
+    const [P1, P2] = r.dane || [];
+    const DOVOLJENE = { razdalja: ["d", `|${P1}${P2}|`, `|${P2}${P1}|`, `d(${P1},${P2})`], ploscina: ["S", "P", "p"], naklon: ["k"], dolzina: ["d"], skalarni: [], kot: ["φ", "α", "kot"] };
     const ime = oz[1].replace(/\s+/g, "");
-    const ok = r.k === "vektorAB" ? new RegExp(`^(?:\\\\vec\\{?)?${r.ime || "AB"}\\}?$`).test(ime) : r.k === "razpolovisce" ? /^[A-Z]$/.test(ime) && !(r.dane || []).includes(ime) : (DOVOLJENE[r.k] || []).includes(ime) || (r.k === "dolzina" && /^\|[a-z]\|$/.test(ime));
+    const ok = r.k === "vektorAB" ? new RegExp(`^(?:\\\\vec\\{?)?${r.ime || "AB"}\\}?$`).test(ime) : r.k === "razpolovisce" ? /^[A-Z]$/.test(ime) && !(r.dane || []).includes(ime) : (DOVOLJENE[r.k] || []).includes(ime) || (r.k === "dolzina" && ime === `|${r.ime}|`);
     if (!ok) throw Error("oznaka ne ustreza vprašanju");
   }
   if (r.tocka) {

@@ -677,6 +677,19 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     ["Reši enačbo x^2 + 9 = 0 v množici kompleksnih števil.", "x = ±3i!"],
     ["√8", "2√2 + 0"],
     ["Reši enačbo x/a = 2 v odvisnosti od parametra a.", "x = 2a"],
+    // 8. pregled: »×« kot »·«, »a/b/c«, oznake po imenih iz naloge, C(n, k) pri k > n, zaokrožitve, »2^5-1«
+    ["Izračunaj prostornino krogle s polmerom r = 3 cm.", "4/3×π×27"],
+    ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(4, 0), C(0, 3).", "1/2×4×3"],
+    ["Izračunaj ∫_0^1 x^2 dx.", "2/2×3"],
+    ["Izračunaj obseg kroga s polmerom r = 1/6.", "2π/2×3"],
+    ["1/2/3", "1/6"],
+    ["Izračunaj razdaljo med točkama C(1, 2) in D(4, 6).", "|AB| = 5"],
+    ["Izračunaj dolžino vektorja a = (3, 4).", "|b| = 5"],
+    ["C(5,6)", "0"],
+    ["Izračunaj ploščino kroga s polmerom r = 10 m.", "310 m²"],
+    ["100π", "300"],
+    ["Geometrijsko zaporedje ima a1 = 3 in q = 2. Izračunaj a5.", "3·2^5-1"],
+    ["(1/2)^3/2", "1/16"],
   ];
   for (const [n, o] of BREZ) assert.equal(sodbaBesedila(n, o), null, n);
   assert.equal(razumeNalogo("telesa", "Izračunaj površino kocke z robom a = 2."), "Izračunaj površino kocke z robom a = 2.");
@@ -720,9 +733,13 @@ test("zaprti svet (pregled #1429): naloga, ki je jedro ne razume v celoti, ostan
     // obe branji »a/b·c« dasta isto
     ["Reši enačbo 2x^2 + 1 = 0 v množici kompleksnih števil.", "x = ±1/√2·i"],
     ["Zapiši enačbo elipse s polosema a = 5 in b = 3", "x^2/25 + y^2/9·1 = 1"],
+    ["Izračunaj razdaljo med točkama C(1, 2) in D(4, 6).", "|DC| = 5"],
+    ["Izračunaj dolžino vektorja a = (3, 4).", "|a| = 5"],
+    ["Izračunaj ploščino trikotnika ABC: A(0, 0), B(4, 0), C(0, 3).", "6"],
   ];
   for (const [n, o] of ENAKO) assert.equal(sodbaBesedila(n, o)?.izid, "enako", `${n} | ${o}`);
   assert.equal(sodbaBesedila("Izračunaj ploščino kroga s polmerom r = 2.", "16/2·π")?.izid, "napaka");
+  assert.equal(sodbaBesedila("Izračunaj ploščino kroga s polmerom r = 10 m.", "200 m²")?.izid, "napaka");
   assert.equal(sodbaBesedila("Reši enačbo ax = 3 + 2x v odvisnosti od parametra a.", "x = 3/(a - 2)")?.izid, "manjka");
   const { drugoBranje } = await import("../../server/preverjanje/jedro/razvrsti.js");
   assert.equal(drugoBranje("x = -1/2·x^2 + C"), "x = -1/(2·x^2) + C");

@@ -57,7 +57,8 @@ function mnozenjeZaUlomkom(s) {
       if (/\s/.test(c)) continue;
       if (c === "(") globina++;
       else if (c === ")") { if (globina-- === 0) break; }
-      else if (globina === 0 && (c === "·" || c === "*")) return true;
+      // »a/b·c« in »a/b/c«: dvoumno
+      else if (globina === 0 && (c === "·" || c === "*" || c === "/")) return true;
       else if (globina === 0 && c === "," && /\d/.test(s[j - 1]) && /\d/.test(s[j + 1] || "")) continue;
       else if (globina === 0 && /[+\-=,;<>≤≥]/.test(c) && !zacetek) break;
       zacetek = false;
@@ -99,8 +100,9 @@ function ena(n, o) {
  */
 export function sodbaBesedila(naloga, odgovor) {
   stevecBesedila.klicev++;
-  const n = String(naloga || "").trim();
-  const o = String(odgovor || "").trim();
+  // »×«, »⋅«, »∙« so isto kot »·« (tudi za dvoumni »a/b·c«)
+  const n = String(naloga || "").trim().replace(/[×⋅∙]/g, "·");
+  const o = String(odgovor || "").trim().replace(/[×⋅∙]/g, "·");
   // »9!« ali »3i!« na koncu odgovora: klicaj ali fakulteta? brez sodbe
   // »1 + - 2i« (s presledkom) je lahko ±, »x^2 - -x« je nenavaden zapis: brez sodbe v odgovoru in v nalogi
   if (!n || !o || n.length > 600 || o.length > 300 || vecVprasanj(n) || /!\s*$/.test(o) || /[+-]\s*[+-]/.test(o) || /[+-]\s*[+-]/.test(n)) {

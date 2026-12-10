@@ -139,6 +139,8 @@ export function primerjajZaporedje(naloga, odgovor) {
   const o = String(odgovor).trim().replace(/[.!]+$/, "").replace(/^[a-zA-Z](?:_?\{?\w+\}?)?\s*=\s*/, "");
   const decimalen = /\d[.,]\d/.test(o);
   const sodba = (prava) => {
+    // »3·2^5-1« za a5: učenec pogosto misli 2^(5-1); brez sodbe
+    if (/\^\s*[\w.]+\s*[-+]\s*\d/.test(o)) throw Error("dvoumen eksponent");
     if (enakaVrednost(vrednost(o.replace(/(\d),(\d)/g, "$1.$2")), kot(prava))) return { izid: "enako", lean };
     if (decimalen) throw Error("decimalni odgovor: morda zaokrožitev");
     return { izid: "napaka", lean };
