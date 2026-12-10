@@ -474,5 +474,16 @@
   "zv.typeset.noTex": "Ovo ne znam pretvoriti. Ispravi zapis.",
   "zv.typeset.done": "Rukopis je pretvoren u tiskani oblik. Poništi ga vraća.",
   "zv.search.src.tisk": "Pretvoreno",
-  "zv.typeset.changed": "Rukopis se u međuvremenu promijenio. Odaberi ga ponovno."
+  "zv.typeset.changed": "Rukopis se u međuvremenu promijenio. Odaberi ga ponovno.",
+  "zv.pageMenu.versions": "Prethodne verzije",
+  "zv.versions.title": "Prethodne verzije stranice {i}",
+  "zv.versions.about": "Evklid usput sprema prethodna stanja stranice: svakih {min} minuta pisanja i prije brisanja. Čuvaju se {dni} dana.",
+  "zv.versions.none": "Ova stranica još nema prethodnih verzija. Spremaju se dok pišeš.",
+  "zv.versions.restore": "Vrati ovu verziju",
+  "zv.versions.restored": "Stranica je vraćena na verziju ({cas}). Stanje prije vraćanja je među verzijama.",
+  "zv.versions.preview": "Pregled odabrane verzije",
+  "zv.err.zvezek_razlicica": "Stranica je u međuvremenu promijenjena na drugom uređaju. Zatvori bilježnicu i ponovno je otvori.",
+  "zv.err.zvezek_razlicica_ni": "Ove verzije više nema.",
+  "zv.versions.objects": "Objekti (rezultati, grafovi, slike): {n}",
+  "zv.versions.changed": "Stranica je u međuvremenu promijenjena na drugom uređaju. Učitana je najnovija; sada možeš ponovno odabrati verziju."
 }

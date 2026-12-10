@@ -37,6 +37,7 @@ import { namestiRacun } from "./poti-racun.js";
 import { namestiUcence } from "./poti-ucenci.js";
 import { namestiPlacila } from "./poti-placila.js";
 import { namestiPorocila } from "./poti-porocila.js";
+import { opravila } from "../proces/opravila.js";
 
 export { CONSENT_TEXT, SELF_CONSENT_TEXT, VERIFY_DAYS } from "./skupno.js";
 
@@ -328,11 +329,14 @@ export function mountAccounts(app, store, opts = {}) {
 
   if (opts.scheduler !== false) {
     const timer = setInterval(() => {
-      inactiveDaily().catch((e) => log.error?.("[evklid] neaktivni računi:", e.message));
-      if (process.env.EVKLID_WEEKLY_EMAIL !== "0" && isSendTime()) sendWeeklyAll().catch((e) => log.error?.("[evklid] tedenska poročila:", e.message));
-      if (process.env.EVKLID_GOAL_EMAIL !== "0" && isReminderTime()) sendGoalRemindersAll().catch((e) => log.error?.("[evklid] opomniki cilja:", e.message));
-      billing.billingDaily().catch((e) => log.error?.("[evklid] dnevna opravila plačil:", e.message));
-      withdrawals?.retryAcks().catch((e) => log.error?.("[evklid] potrdila o odstopu (ponovno):", e.message));
+      // Med zaustavitvijo se opravila v ozadju ne začnejo; začeta zaustavitev počaka do konca (REV-SRV-001).
+      if (opravila.zaprto) return;
+      const vOzadju = (ime, fn) => opravila.sledi(ime, fn).catch((e) => log.error?.(`[evklid] ${ime}:`, e.message));
+      vOzadju("neaktivni računi", inactiveDaily);
+      if (process.env.EVKLID_WEEKLY_EMAIL !== "0" && isSendTime()) vOzadju("tedenska poročila", sendWeeklyAll);
+      if (process.env.EVKLID_GOAL_EMAIL !== "0" && isReminderTime()) vOzadju("opomniki cilja", sendGoalRemindersAll);
+      vOzadju("dnevna opravila plačil", () => billing.billingDaily());
+      if (withdrawals) vOzadju("potrdila o odstopu (ponovno)", () => withdrawals.retryAcks());
       try {
         guests.cleanup();
       } catch (e) {

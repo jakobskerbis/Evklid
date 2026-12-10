@@ -5,6 +5,7 @@ import { buildWeeklyReport, weekKey } from "./weekly.js";
 import { buildGoalReminder, reminderDays, ljNow, vadilDanes } from "./goal-reminder.js";
 import { eraseAccount } from "./izbris.js";
 import { runInactive, neaktivniVklopljeni } from "./neaktivni.js";
+import { kotOpravilo, opravila } from "../proces/opravila.js";
 
 export function namestiPorocila(app, ctx) {
   const {
@@ -35,7 +36,7 @@ export function namestiPorocila(app, ctx) {
   // poskusov na dan (tudi neuspelih: ponavljanje ob izpadu Resend ne pošilja v nedogled).
   const rocnoPorocilo = omejitev("porocilo-poslano", 3, 24 * 3600000);
   const rocnoPoskusi = omejitev("porocilo-poskusi", 10, 24 * 3600000);
-  app.post("/api/account/weekly-report/send", async (req, res) => {
+  app.post("/api/account/weekly-report/send", kotOpravilo("poročilo", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(400).json({ error: "Najprej ustvari račun." });
     if (!childIds(p.id).length) return res.status(400).json({ error: "Najprej dodaj profil." });
@@ -57,7 +58,7 @@ export function namestiPorocila(app, ctx) {
       koncaj();
     }
     res.status(ok ? 200 : 502).json(ok ? { ok: true, dev: !mailer.enabled } : { error: "Pošiljanje ni uspelo." });
-  });
+  }));
 
   async function sendWeeklyAll(now = new Date()) {
     const period = weekKey(now);
@@ -73,6 +74,8 @@ export function namestiPorocila(app, ctx) {
       if (db.prepare("SELECT 1 FROM email_log WHERE parent_id = ? AND kind = 'weekly' AND period = ?").get(p.id, period)) continue;
       const report = reportMail(p, null);
       if (report.quiet) continue; // dva tedna brez vaje: ne pošiljamo praznih poročil
+      // Zaustavitev (REV-SRV-001): naslednjega prejemnika ne zasedemo; ostali dobijo poročilo ob naslednjem teku.
+      if (opravila.zaprto) break;
       // Skupna kvota (SRV-002): nenujna pošta se ustavi pred rezervo; neposlani ostanejo za naslednji zagon urnika.
       if (mailer.kvota && !mailer.kvota.dovoli(false).ok) break;
       const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'weekly', ?)").run(p.id, period);
@@ -92,6 +95,7 @@ export function namestiPorocila(app, ctx) {
     const parents = db.prepare("SELECT * FROM parents WHERE email_verified_at IS NOT NULL").all();
     let sent = 0;
     for (const p of parents) {
+      if (opravila.zaprto) break; // zaustavitev: ostali ob naslednjem teku (REV-SRV-001)
       const self = selfOnly(p.id);
       for (const child of children(p.id)) {
         const n = reminderDays(child, date);
@@ -99,6 +103,7 @@ export function namestiPorocila(app, ctx) {
         const period = `${date}:${child.id}`;
         // Že poslan danes: brez poizvedbe o vaji. Sicer vadilDanes (ena omejena poizvedba), nato zasedba.
         if (goalSent.get(p.id, period) || vadilDanes(db, child.id, date)) continue;
+        if (opravila.zaprto) break;
         if (mailer.kvota && !mailer.kvota.dovoli(false).ok) return sent; // SRV-002: rezerva kvote ostane nujni pošti
         const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'goal', ?)").run(p.id, period);
         if (!claim.changes) continue;
