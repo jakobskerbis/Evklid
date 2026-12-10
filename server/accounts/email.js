@@ -1,6 +1,7 @@
 // Pošiljanje e-pošte prek Resend. Brez ključa se sporočilo izpiše v dnevnik (razvoj).
 import { BRAND } from "../brand.js";
 import { opravila, rokKlica } from "../proces/opravila.js";
+import { jeProdukcija } from "../varnost/crypto-polje.js";
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -21,7 +22,7 @@ export class Mailer {
   async send({ to, subject, html, text, headers }) {
     if (!this.key) {
       // Na javnem strežniku brez e-naslova in vsebine (povezave za novo geslo so kot geslo); lokalno cela vsebina.
-      const prod = process.env.NODE_ENV === "production" || /^https:/i.test(process.env.EVKLID_BASE_URL || "");
+      const prod = jeProdukcija(); // tudi Render brez NODE_ENV (SRV-005)
       this.log(prod ? `[evklid] E-pošta ni poslana (Resend ni nastavljen): ${subject}` : `[evklid] E-pošta (Resend ni nastavljen) za ${to}: ${subject}\n${text || ""}`);
       return { id: null, dev: true };
     }

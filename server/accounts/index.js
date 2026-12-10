@@ -7,7 +7,8 @@ import express from "express";
 import { migrateAccounts } from "./schema.js";
 import { verifyPassword, randomToken, sha256, Sessions, Throttle } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
-import { auditSecret } from "../varnost/crypto-polje.js";
+import { auditSecret, jeProdukcija } from "../varnost/crypto-polje.js";
+import { BRAND } from "../brand.js";
 import { migratePredprijava } from "./predprijava.js";
 import { emailList, privilegedEmail } from "./pilot-meja.js";
 import { createPaidPeriods } from "../placila/placano.js";
@@ -103,7 +104,7 @@ export function mountAccounts(app, store, opts = {}) {
   // Povezave za potrditev in novo geslo v odgovoru (brez e-pošte) samo na računalniku, kjer teče strežnik, in nikoli
   // v produkciji: s skupnim geslom (EVKLID_GATE) bi jih sicer dobil vsak tester za tuj e-naslov in prevzel račun
   // (ponastavitev gesla) ali postal skrbnik (EVKLID_ADMIN_EMAILS), če Resend ne deluje (pregled #492 B, P2-4).
-  const production = env.NODE_ENV === "production" || /^https:/i.test(env.EVKLID_BASE_URL || "");
+  const production = jeProdukcija(env); // tudi Render brez NODE_ENV in brez https EVKLID_BASE_URL (SRV-005)
   // Za naslove s seznama pilota ali skrbnikov nikoli (pregled #477 A): sicer bi kdorkoli za vstopnimi vrati
   // registriral tak naslov, ga sam »potrdil« in dobil mejo pilota oziroma inštruktorja brez meje.
   const devLinks = (req, email) => !mailer.enabled && !production && isLocalRequest(req) && !privilegedEmail(email);
@@ -163,7 +164,13 @@ export function mountAccounts(app, store, opts = {}) {
   // Število profilov pri aktivacijski kodi je lastnost kode, ki jo je račun porabil.
   const accessOf = (p) => accessFor(p, Date.now(), p.promo_until ? promo.termsOf(p.id).seats : promoCfg.seats);
 
-  const baseUrl = (req) => (env.EVKLID_BASE_URL || (req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)).replace(/\/$/, "");
+  // Naslov v povezavah e-pošte in plačil. V produkciji brez EVKLID_BASE_URL nikoli iz glave Host (SRV-001: kdor pošlje
+  // tujo glavo Host, bi dobil povezavo za novo geslo na svoj strežnik) in ne localhost (opravila v ozadju), ampak domena.
+  const baseUrl = (req) =>
+    (env.EVKLID_BASE_URL ||
+      (jeProdukcija(env) ? `https://${BRAND.domain}` : req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)
+    ).replace(/\/$/, "");
+  if (jeProdukcija(env) && !env.EVKLID_BASE_URL) log.warn?.(`[evklid] EVKLID_BASE_URL ni nastavljen: povezave v e-pošti in plačilih kažejo na https://${BRAND.domain}`);
 
   // --- podatki ---
   // Vroče poizvedbe (pravice in meje se na eno sporočilo inštruktorju izračunajo večkrat: ~340 branj staršev) imajo
@@ -250,7 +257,7 @@ export function mountAccounts(app, store, opts = {}) {
   const isAdminEmail = (p) => !!p?.email_verified_at && adminEmails.includes(String(p.email).toLowerCase());
   // Točka A9: skrbniške pravice šele po kodi na e-pošto (glej skrbnik_potrditve spodaj).
   const skrbnikKoda =
-    env.EVKLID_ADMIN_KODA === "1" || (env.EVKLID_ADMIN_KODA !== "0" && (env.NODE_ENV === "production" || /^https:/i.test(env.EVKLID_BASE_URL || "")));
+    env.EVKLID_ADMIN_KODA === "1" || (env.EVKLID_ADMIN_KODA !== "0" && jeProdukcija(env));
 
   // Imetnik računa, mlajši od 18 let (dijak, ki je račun ustvaril sam): sme imeti samo svoj profil.
   const isMinor = (p) => {

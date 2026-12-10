@@ -117,7 +117,6 @@ function pogledKmalu(v) {
 export function oznaci(el) {
   uporabi(izmeri(el));
 }
-const oznaciVse = (els) => els.map(izmeri).forEach(uporabi);
 // Vrstica v delu strani, ki ga brskalnik še ne izriše (content-visibility: auto, kot sirina.js): ne merimo je,
 // ker bi merjenje ta del postavilo takoj; pregledamo jo, ko se del izriše.
 const neizrisano = (el) => !!el.checkVisibility && !el.checkVisibility({ contentVisibilityAuto: true });
@@ -151,7 +150,8 @@ function pokukaj(el) {
 // porabilo ~30–40 ms vsakega tapa (CPU 4×; kliki 20. 11. 2026). Vrstica, ki postane vidna ali spremeni velikost
 // (skrit pogled se pokaže, okno se zoži), sproži opazovalca velikosti (ro), ki jo izmeri sam.
 // Tu ničesar ne merimo: najdene vrstice znova prijavimo opazovalcu velikosti, ki jih v istem okvirju izmeri po
-// postavitvi in pred risanjem (ponovna prijava vedno sproži klic za vidno vrstico). Merjenje tu (requestAnimationFrame,
+// postavitvi in pred risanjem (ponovna prijava vedno sproži klic za vidno vrstico), oznake pa zapiše v naslednji
+// sličici (AUDIT-171). Merjenje tu (requestAnimationFrame,
 // pred postavitvijo) je po tapu vsililo še en preračun sloga novega pogleda (Inštruktor, Nazaj; kliki 20. 11. 2026).
 function preglej() {
   caka = false;
@@ -202,7 +202,21 @@ export function initDrsniki() {
   slog.id = "drs-navpicno";
   slog.textContent = `:where(${BREZ_NAVPICNEGA.join(",")}) { overflow-y: clip; }`;
   document.head.append(slog);
-  ro = new ResizeObserver((vnosi) => oznaciVse(vnosi.map((v) => v.target).filter((el) => !neizrisano(el))));
+  // Mere v klicu opazovalca (po postavitvi, pred risanjem: branje ne vsili nove postavitve), zapisi pa v naslednji sličici.
+  // AUDIT-171: razredi in slogi (uporabi) spremenijo postavitev; v klicu opazovalca bi to v isti sličici spremenilo
+  // velikost že javljenih elementov (WebKit ob zasuku telefona v kalkulatorju: »ResizeObserver loop completed with
+  // undelivered notifications«, širina spodnje vrstice zavihkov).
+  const mere = new Map();
+  let roCaka = 0;
+  ro = new ResizeObserver((vnosi) => {
+    for (const m of vnosi.map((v) => v.target).filter((el) => !neizrisano(el)).map(izmeri)) mere.set(m.el, m);
+    roCaka ||= requestAnimationFrame(() => {
+      roCaka = 0;
+      const vse = [...mere.values()].filter((m) => m.el.isConnected);
+      mere.clear();
+      vse.forEach(uporabi);
+    });
+  });
   document.addEventListener("contentvisibilityautostatechange", (e) => e.skipped || kmalu(e.target), true);
   const dotik = matchMedia("(pointer: coarse)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (dotik && typeof IntersectionObserver !== "undefined") {
