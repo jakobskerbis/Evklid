@@ -26,6 +26,8 @@ const VRSTA_IKONE = [
   `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="M2 11.5c6-8 10 4 14-2.5s8 4 14-4.5l.2 1.6c-6 6-8-2-13.6 3.4S6 5 2.4 11.8z" fill="currentColor"/><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/></svg>`,
   `<svg class="zv-vrsta-ikona" viewBox="0 0 32 16" aria-hidden="true"><path d="${VZOREC}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.2 0.8" opacity="0.7"/></svg>`,
 ];
+// Elementi (funkcija 28): lucide »shapes«
+const ELEMENTI_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>`;
 const OZN_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>`;
 
 function preberi() {
@@ -52,7 +54,7 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null, elementi = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
@@ -79,6 +81,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb("data-kotomer", KOTOMER_IKONA, t("zv.protractor"))}
         ${povecava ? gumb("data-povecava", icon("zoom-in"), t("zv.zoomWin")) : ""}
         ${lekcija ? gumb("data-lekcija", icon("graduation-cap"), t("zv.lesson")) : ""}
+        ${elementi ? gumb('data-elementi aria-haspopup="dialog"', ELEMENTI_IKONA, t("zv.elements")) : ""}
       </div>
       <button type="button" class="zv-gumb zv-slog-gumb" data-slog aria-expanded="false" aria-controls="zv-slog" aria-label="${esc(t("zv.style"))}" title="${esc(t("zv.style"))}"><span class="zv-pika"></span><span class="zv-crta"></span><span class="zv-slog-radirka"></span></button>
       <div class="zv-slog" id="zv-slog">
@@ -243,6 +246,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     }
     else if (b.hasAttribute("data-povecava")) (povecava?.nastavi(!povecava.je()), zapriPrip(b));
     else if (b.hasAttribute("data-lekcija")) (lekcija?.nastavi(!lekcija.je()), zapriPrip(b));
+    else if (b.hasAttribute("data-elementi")) (zapriPrip(b), elementi?.odpri());
     else if (b.hasAttribute("data-papir")) {
       // barva papirja (funkcija 26): okence; »Slog« se zapre, fokus se po okencu vrne na gumb »Slog«
       odpriSlog(false);

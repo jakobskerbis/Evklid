@@ -905,3 +905,55 @@ test("kartice iz zvezka: sklop brez imena zvezka (tudi od starejšega odjemalca 
     assert.deepEqual(store.db.prepare("SELECT topic FROM flashcards WHERE student_id = ? ORDER BY id").all(a.sid).map((x) => x.topic), ["Zvezek", "Notebook", "Algebra: osnove"]);
   });
 });
+
+test("elementi (funkcija 28): shrani, seznam, izbriši; šifrirano, meje, trak in prazno ime ne, tuj profil ne, izvoz in izbris profila", async () => {
+  const prej = process.env.EVKLID_DATA_KEY;
+  process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
+  try {
+    await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}` }, async ({ signup, store }) => {
+      const a = await signup(A);
+      const b = await signup(B);
+      const pot = `/api/students/${a.sid}/zvezek/elementi`;
+      const el = (ime, poteze = [poteza(0, 0)]) => a.c(pot, { method: "POST", body: { ime, vsebina: { v: 1, poteze } } });
+      assert.deepEqual((await a.c(pot)).body, { elementi: [], najvec: 40 });
+      const r = await el("  Celica  ");
+      assert.equal(r.status, 201, JSON.stringify(r.body));
+      assert.equal(r.body.element.ime, "Celica");
+      assert.equal(r.body.element.vsebina.poteze[0].t[0], 0);
+      const v = store.db.prepare("SELECT ime, vsebina FROM zvezek_elementi WHERE id = ?").get(r.body.element.id);
+      assert.match(v.ime, /^enc1:/);
+      assert.match(v.vsebina, /^enc1:/);
+      // neveljavno: brez imena, predolgo ime, prazna risba, trak, predmeti, preveč potez, prevelik
+      assert.equal((await el("   ")).body.code, "zvezek_element_ime");
+      assert.equal((await el("x".repeat(41))).body.code, "zvezek_element_ime");
+      assert.equal((await el("Prazno", [])).body.code, "zvezek_element");
+      assert.equal((await el("Trak", [poteza(0, 0, { o: "trak", b: "trak", r: 1 })])).body.code, "zvezek_element");
+      assert.equal((await a.c(pot, { method: "POST", body: { ime: "P", vsebina: { v: 1, poteze: [poteza()], predmeti: [{ vrsta: "racun" }] } } })).body.code, "zvezek_element");
+      assert.equal((await el("Mnogo", Array.from({ length: 801 }, () => poteza()))).body.code, "zvezek_element");
+      const dolga = { o: "pero", b: "modra", d: 0, t: [400, 400, 50, ...Array.from({ length: 3990 }, (_, i) => [i % 2 ? -7 : 7, 0, 0]).flat()] };
+      assert.equal((await el("Velik", Array.from({ length: 2 }, () => dolga))).body.code, "zvezek_element_velik");
+      // tuj profil ne vidi in ne izbriše
+      assert.notEqual((await b.c(pot)).status, 200);
+      assert.deepEqual((await b.c(`/api/students/${b.sid}/zvezek/elementi`)).body.elementi, []);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/elementi/${r.body.element.id}`, { method: "DELETE" })).status, 404);
+      // največ 40
+      for (let i = 1; i < 40; i++) assert.equal((await el(`E${i}`)).status, 201);
+      assert.equal((await el("Preveč")).body.code, "zvezek_elementi");
+      assert.equal((await a.c(pot)).body.elementi.length, 40);
+      // izvoz računa zajame elemente (odšifrirano)
+      const exp = await a.c("/api/account/export", { method: "POST", body: { password: "geslo1234" } });
+      assert.equal(exp.status, 200);
+      assert.equal(exp.body.other.zvezek_elementi.find((e) => e.id === r.body.element.id).ime, "Celica");
+      // izbriši
+      assert.equal((await a.c(`${pot}/${r.body.element.id}`, { method: "DELETE" })).status, 200);
+      assert.equal((await a.c(`${pot}/${r.body.element.id}`, { method: "DELETE" })).status, 404);
+      assert.equal((await a.c(pot)).body.elementi.length, 39);
+      // izbris profila pobriše elemente
+      assert.equal((await a.c(`/api/students/${a.sid}`, { method: "DELETE", body: { password: "geslo1234" } })).status, 200);
+      assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM zvezek_elementi WHERE student_id = ?").get(a.sid).n, 0);
+    });
+  } finally {
+    if (prej === undefined) delete process.env.EVKLID_DATA_KEY;
+    else process.env.EVKLID_DATA_KEY = prej;
+  }
+});

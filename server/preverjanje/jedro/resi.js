@@ -12,7 +12,7 @@
 //   koren        f = A + B·√u (en koren), ali c₁√u = c₂√v
 //   logaritem    f = Σ cᵢ·log_b(uᵢ) + K (ista osnova, celi cᵢ)
 //   potenca      c₁·g^E₁ = c₂·g^E₂ (skupna osnova g) ali f racionalna v t = g^x
-import { smul as smulS, Q, NIC, ENA, qadd, qsub, qmul, qdiv, qneg, qzero, qsign, qeq, qstr, qpowInt, qroot, R, jeRac, ssign, ssub, sjeEnak, scmp, med, vMeje, izMeje } from "./stevila.js";
+import { smul as smulS, gcd, Q, NIC, ENA, qadd, qsub, qmul, qdiv, qneg, qzero, qsign, qeq, qstr, qpowInt, qroot, R, jeRac, ssign, ssub, sjeEnak, scmp, med, vMeje, izMeje } from "./stevila.js";
 import { X, konst, rf, rfadd, rfsub, rfmul, rfdiv, rfneg, rfpow, rfkonst, rfvrednostKonst, rfvred, nicle, stopnja } from "./polinomi.js";
 import { verigaRelacij } from "./zapis.js";
 
@@ -31,6 +31,7 @@ export const LEAN_OBLIKE = Object.freeze({
   koren: ["pow_013", "pow_006", "alg_014"],
   logaritem: ["fun_024", "fun_025", "fun_026", "fun_027", "fun_029"],
   potenca: ["fun_021", "fun_022"],
+  zamenjava: ["fun_021", "fun_022", "fun_017", "alg_014"],
 });
 
 const kljuc = (n) => JSON.stringify(n, (_, v) => (typeof v === "bigint" ? `${v}n` : v));
@@ -49,23 +50,25 @@ function celEksponent(n) {
 }
 
 // ---------- drevo → racionalna funkcija (|u| po vzorcu predznakov) ----------
-function vRf(n, x, vzorec = null) {
+export function vRf(n, x, vzorec = null, zam = null) {
+  if (zam?.has(kljuc(n))) return zam.get(kljuc(n));
   switch (n.t) {
     case "num":
       return rf(konst(n.q));
     case "var":
       if (n.ime !== x) throw Error("druga spremenljivka");
+      if (zam) throw Error("spremenljivka zunaj potenc");
       return rf(X);
     case "neg":
-      return rfneg(vRf(n.a, x, vzorec));
+      return rfneg(vRf(n.a, x, vzorec, zam));
     case "op": {
       if (n.op === "pow") {
         const k = celEksponent(n.b);
         if (k === null || k > 12n || k < -12n) throw Error("eksponent");
-        return rfpow(vRf(n.a, x, vzorec), Number(k));
+        return rfpow(vRf(n.a, x, vzorec, zam), Number(k));
       }
-      const a = vRf(n.a, x, vzorec);
-      const b = vRf(n.b, x, vzorec);
+      const a = vRf(n.a, x, vzorec, zam);
+      const b = vRf(n.b, x, vzorec, zam);
       return { add: rfadd, sub: rfsub, mul: rfmul, div: rfdiv }[n.op](a, b);
     }
     case "fn":
@@ -358,27 +361,150 @@ function oblikaPotenca(f, x) {
       return { oblika: "potenca", kandidati, predznak: (pt) => predznakV(h, pt) };
     }
   }
-  return null; // substitucija t = g^x: naslednji korak
+  return null;
+}
+
+// Zamenjava t = g^(u·x) (npr. 4^x − 3·2^x + 2 = 0 → t² − 3t + 2 = 0, t > 0): vse potence imajo skupno osnovo g in
+// linearen eksponent; f postane racionalna funkcija F(t). Točke so pozitivne ničle in poli F in imenovalcev izvirnega
+// zapisa; vsaka se vrne v x = log_g(t)/u, ki mora biti racionalen (sicer brez sodbe). Ker je t = g^(u·x) strogo
+// monotona, ima F na vsaki celici v x en predznak, ki ga izračunamo v ustrezni celici v t.
+function oblikaZamenjava(f, x) {
+  const at = [...atomi(f).values()];
+  if (!at.length || at.some((a) => !(a.t === "op" && a.op === "pow" && jeKonstantaDrevesa(a.a)))) return null;
+  const baze = at.map((a) => rfvrednostKonst(vRf(a.a, x)));
+  if (baze.some((b) => qsign(b) <= 0)) throw Error("osnova");
+  const s = skupnaOsnova(baze);
+  if (!s) throw Error("ni skupne osnove");
+  const { g } = s;
+  // eksponent v osnovi g: m_i·(a_i·x + b_i)
+  const lin = at.map((a, i) => {
+    const e = vRf(a.b, x);
+    if (stopnja(e.d) !== 0 || stopnja(e.n) > 1) throw Error("eksponent ni linearen");
+    const c = qmul(Q(s.m[i]), qdiv(ENA, e.d[0]));
+    return { a: qmul(e.n[1] || NIC, c), b: qmul(e.n[0] || NIC, c) };
+  });
+  if (lin.some((l) => qzero(l.a))) throw Error("konstantna potenca");
+  // u = največji skupni delitelj koeficientov a_i (racionalno), n_i = a_i/u cela
+  let num = 0n;
+  let den = 1n;
+  for (const { a } of lin) {
+    num = gcd(num, a[0] < 0n ? -a[0] : a[0]);
+    den = (den * a[1]) / gcd(den, a[1]);
+  }
+  const u = Q(num, den);
+  const pot = (b) => {
+    if (b[1] === 1n) return qpowInt(g, b[0]);
+    const r = qroot(g, b[1]);
+    if (!r) throw Error("osnova na necelo potenco");
+    return qpowInt(r, b[0]);
+  };
+  const zam = new Map();
+  at.forEach((a, i) => {
+    const n = qdiv(lin[i].a, u);
+    if (n[1] !== 1n || n[0] > 12n || n[0] < -12n) throw Error("eksponent");
+    zam.set(kljuc(a), rfmul(rf(konst(pot(lin[i].b))), rfpow(rf(X), Number(n[0]))));
+  });
+  const F = vRf(f, x, null, zam);
+  // imenovalci izvirnega zapisa (deljenje, negativna potenca) kot racionalne funkcije v t
+  const imen = [];
+  const zberi = (n) => {
+    if (!n || typeof n !== "object") return;
+    if (n.t === "op" && n.op === "div") imen.push(vRf(n.b, x, null, zam));
+    if (n.t === "op" && n.op === "pow" && !zam.has(kljuc(n))) {
+      const k = celEksponent(n.b);
+      if (k === null) throw Error("eksponent");
+      if (k <= 0n) imen.push(vRf(n.a, x, null, zam));
+    }
+    for (const k of ["a", "b"]) zberi(n[k]);
+    for (const a of n.args || []) zberi(a);
+  };
+  zberi(f);
+  const vObmT = (t) => imen.every((d) => {
+    const v = rfvred(d, t);
+    return v !== null && ssign(v) !== 0;
+  });
+  // pozitivne kritične točke v t
+  const tt = [];
+  for (const t of [...mejeRf(F), ...imen.flatMap(mejeRf)]) if (ssign(t) > 0 && !tt.some((y) => sjeEnak(t, y))) tt.push(t);
+  if (tt.length > 24) throw Error("preveč točk");
+  // log_g(t) racionalen: g^k = t^d za majhna d in k
+  const logG = (t) => {
+    if (!jeRac(t)) throw Error("logaritem ni racionalen");
+    for (let d = 1n; d <= 6n; d++) {
+      const T = qpowInt(t.p, d);
+      for (let k = -64n; k <= 64n; k++) if (qeq(qpowInt(g, k), T)) return Q(k, d);
+    }
+    throw Error("logaritem ni racionalen");
+  };
+  const pari = tt.map((t) => ({ t, x: R(qdiv(logG(t), u)) }));
+  pari.sort((p1, p2) => scmp(p1.x, p2.x));
+  const rast = qsign(u) > 0; // t narašča z x
+  const vzorecT = (pt) => {
+    const i = pari.findIndex((p) => sjeEnak(p.x, pt));
+    if (i >= 0) return pari[i].t;
+    const j = pari.filter((p) => scmp(p.x, pt) < 0).length; // celica med pari[j-1] in pari[j]
+    const levo = j > 0 ? pari[j - 1].t : null;
+    const desno = j < pari.length ? pari[j].t : null;
+    // meje celice v t (null pri levem robu pomeni 0 ali ∞)
+    const [nizje, visje] = rast ? [levo, desno] : [desno, levo];
+    if (nizje && visje) return R(med(nizje, visje));
+    if (visje) return R(qdiv(visje.p, Q(2n))); // (0, t₀): t₀ racionalen
+    if (nizje) return R(qadd(nizje.p, ENA));
+    return R(ENA);
+  };
+  return {
+    oblika: "zamenjava",
+    kandidati: pari.map((p) => p.x),
+    vObm: (pt) => vObmT(vzorecT(pt)),
+    predznak: (pt) => predznakV(F, vzorecT(pt)),
+  };
 }
 
 const RELACIJE = { eq: (s) => s === 0, lt: (s) => s < 0, le: (s) => s <= 0, gt: (s) => s > 0, ge: (s) => s >= 0 };
 
 // Množica rešitev kot celična razdelitev: { tocke: [{x, v}], celice: [{v}] } (celice med točkami, n + 1)
+// Naloga je ena relacija, dvojna neenačba (»-1 < 2x + 1 < 5«) ali sistem, ločen s podpičjem ali »in«
+// (»x^2 - 4 < 0; x - 1 > 0«): množica rešitev je presek množic rešitev vseh relacij.
 export function resi(naloga, x) {
-  const { deli, rels } = verigaRelacij(naloga, [x]);
-  if (rels.length !== 1) throw Error("ena relacija");
-  const rel = rels[0];
-  const f = { t: "op", op: "sub", a: deli[0], b: deli[1] };
-  if (vsebuje(f, (n) => n.t === "pi" || n.t === "e" || (n.t === "fn" && ["sin", "cos", "tan"].includes(n.f)))) throw Error("nepodprto");
-  const pogs = pogoji(f, x);
-  const ob = oblikaRacionalna(f, x) || oblikaKoren(f, x) || oblikaLog(f, x) || oblikaPotenca(f, x);
-  if (!ob) throw Error("nepodprta oblika");
+  const kosi = String(naloga).split(/\s*;\s*|\s+in\s+/).filter((k) => k.trim());
+  if (!kosi.length || kosi.length > 4) throw Error("sistem");
+  const deli = [];
+  for (const k of kosi) {
+    const { deli: d, rels } = verigaRelacij(k, [x]);
+    if (!rels.length || rels.length > 2) throw Error("relacija");
+    rels.forEach((rel, i) => deli.push(resiDel({ t: "op", op: "sub", a: d[i], b: d[i + 1] }, rel, x)));
+  }
+  if (deli.length === 1) return deli[0];
   const tocke = [];
-  for (const t of [...ob.kandidati, ...pogs.flatMap(({ u }) => mejeRf(u))]) if (!tocke.some((y) => sjeEnak(t, y))) tocke.push(t);
+  for (const t of deli.flatMap((d) => d.tocke)) if (!tocke.some((y) => sjeEnak(t, y))) tocke.push(t);
   if (tocke.length > 64) throw Error("preveč točk");
   tocke.sort(scmp);
-  const drzi = (pt) => vObmocju(pogs, pt) && RELACIJE[rel](ob.predznak(pt));
-  return { tocke, drzi, oblika: ob.oblika, rel };
+  return {
+    tocke,
+    drzi: (pt) => deli.every((d) => d.drzi(pt)),
+    oblika: "sistem",
+    lean: [...new Set(["alg_014", ...deli.flatMap((d) => d.lean)])],
+  };
+}
+
+function resiDel(f, rel, x) {
+  if (vsebuje(f, (n) => n.t === "pi" || n.t === "e" || (n.t === "fn" && ["sin", "cos", "tan"].includes(n.f)))) throw Error("nepodprto");
+  // pogoji izvirnega zapisa; pri zamenjavi t = g^x (imenovalci s potencami) jih da oblika sama
+  let pogs = null;
+  try {
+    pogs = pogoji(f, x);
+  } catch (e) {
+    if (!(e instanceof Error) || e instanceof TypeError || e instanceof RangeError) throw e;
+  }
+  const ob = (pogs && (oblikaRacionalna(f, x) || oblikaKoren(f, x) || oblikaLog(f, x) || oblikaPotenca(f, x))) || oblikaZamenjava(f, x);
+  if (!ob) throw Error("nepodprta oblika");
+  if (!pogs && !ob.vObm) throw Error("območje");
+  const tocke = [];
+  for (const t of [...ob.kandidati, ...(pogs || []).flatMap(({ u }) => mejeRf(u))]) if (!tocke.some((y) => sjeEnak(t, y))) tocke.push(t);
+  if (tocke.length > 64) throw Error("preveč točk");
+  tocke.sort(scmp);
+  const drzi = (pt) => (ob.vObm ? ob.vObm(pt) : vObmocju(pogs, pt)) && RELACIJE[rel](ob.predznak(pt));
+  return { tocke, drzi, oblika: ob.oblika, lean: LEAN_OBLIKE[ob.oblika] };
 }
 
 // Primerjava z učenčevim odgovorom (unija intervalov z mejami {p, q, d}); izid kot pri jedru ChatGPT.
@@ -417,7 +543,7 @@ export function primerjaj(naloga, intervali, x) {
     }
   }
   const izid = manjka.length && dodatne.length ? "oboje" : manjka.length ? "manjka" : dodatne.length ? "odvec" : "enako";
-  return { izid, manjka, dodatne, oblika: r.oblika, lean: LEAN_OBLIKE[r.oblika] };
+  return { izid, manjka, dodatne, oblika: r.oblika, lean: r.lean };
 }
 // celi števili pod in nad t = p + q√m (|q√m| < |q|·(m + 1))
 function odmik(t) {
