@@ -413,9 +413,10 @@ function prenesi(url, encoding) {
 }
 
 async function staticnoPrvo(seja) {
-  const { startupFiles } = await import(pathToFileURL(path.join(ROOT, "server", "jedro", "startup-files.js")).href);
+  const { startupFiles, zaBrskalnik = (_d, u) => u } = await import(pathToFileURL(path.join(ROOT, "server", "jedro", "startup-files.js")).href);
   const publicDir = path.join(ROOT, "public");
-  const datoteke = startupFiles(publicDir, "index.html");
+  // Brez delov app.js (public/aplikacija/), ki so v sestavljenem /app.js (server/jedro/sestava-app.js).
+  const datoteke = zaBrskalnik(publicDir, startupFiles(publicDir, "index.html"));
   const vrsta = (u) => (u === "/" ? "html" : /\.m?js$/.test(u) ? "js" : /\.css$/.test(u) ? "css" : /\.(woff2?|ttf|otf)$/.test(u) ? "pisava" : "drugo");
   const sk = {};
   for (const u of datoteke) {

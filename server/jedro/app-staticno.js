@@ -195,7 +195,7 @@ export function namestiStaticno(app, ctx) {
   // strežnik po posodobitvi), skrči in stisne kot druge datoteke aplikacije (no-cache + ETag). server/index.js jo pripravi
   // takoj po zagonu. Če sestava ne uspe, gre /app.js nesestavljen (express.static) kot prej, z enim opozorilom v dnevniku.
   const compress = process.env.EVKLID_COMPRESS !== "0";
-  let sestavljen = null; // { kljuc, p: Promise<{ raw, etag, enc: { br?, gzip? } } | null> }
+  let sestavljen = null; // { kljuc, datoteke, p: Promise<{ raw, etag, s, enc: { br?, gzip? } } | null> }
   let opozorjenoSestava = false;
   const kljucDatotek = (datoteke) => datoteke.map((f) => { try { return `${f}|${fs.statSync(f).mtimeMs}`; } catch { return `${f}|-`; } }).join("\n");
   const pripraviSestavo = () => {
@@ -207,10 +207,10 @@ export function namestiStaticno(app, ctx) {
       s = { napaka: e, datoteke: [path.join(publicDir, SESTAVA_VSTOP), ...(sestavljen?.datoteke || [])] };
     }
     const kljuc = kljucDatotek(s.datoteke);
-    const p = (s.napaka ? Promise.reject(s.napaka) : preveriSestavo(publicDir, s))
-      .then(async () => {
-        const izvor = Buffer.from(s.koda);
-        const skrcen = skrci ? await skrciJs(izvor, path.join(publicDir, SESTAVA_VSTOP)).catch(() => null) : null;
+    // Preverjanje in krčenje hkrati (oboje esbuild, ~60 + ~25 ms); postreže se šele preverjena sestava.
+    const izvor = s.napaka ? null : Buffer.from(s.koda);
+    const p = (s.napaka ? Promise.reject(s.napaka) : Promise.all([preveriSestavo(publicDir, s), skrci ? skrciJs(izvor, path.join(publicDir, SESTAVA_VSTOP)).catch(() => null) : null]))
+      .then(([, skrcen]) => {
         const raw = skrcen || izvor;
         // Oznaka -s kot pri drugih skrčenih datotekah (server/jedro/compress.js).
         return { raw, etag: `"${crypto.createHash("sha1").update(raw).digest("base64url").slice(0, 20)}`, s: skrcen ? "-s" : "", enc: {} };
