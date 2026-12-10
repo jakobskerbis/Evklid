@@ -14,6 +14,7 @@ import { audit } from "../varnost/dnevnik-dostopov.js";
 import { BIRTH_MISSING_PAY } from "../accounts/age.js";
 import { insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, livePayBlocked, LIVE_BLOCKED } from "../accounts/potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 export const PODARI_DAYS = 90; // 3 mesece
 export const PODARI_MONTHS = 3;
@@ -124,7 +125,7 @@ export function mountPodari(app, ctx) {
   // Javni števec (tudi brez prijave, za stran za šole).
   app.get("/api/podari", (_req, res) => res.json(stats()));
 
-  app.post("/api/billing/podari", json, async (req, res) => {
+  app.post("/api/billing/podari", json, kotOpravilo("placilo", async (req, res) => {
     const p = req.parent;
     if (pilotOf(p)) return res.status(409).json({ error: "Med pilotom nakup ni mogoč. Po koncu pilota bo spet na voljo.", pilot: true });
     if (!stripe.enabled) return res.status(503).json({ error: "Plačila še niso nastavljena (manjka STRIPE_SECRET_KEY)." });
@@ -161,9 +162,9 @@ export function mountPodari(app, ctx) {
       log.error?.("[evklid] Stripe podari:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
-  app.post("/api/billing/podari/confirm", json, async (req, res) => {
+  app.post("/api/billing/podari/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (!stripe.enabled) return res.status(503).json({ error: "Plačila še niso nastavljena (manjka STRIPE_SECRET_KEY)." });
     const sid = String(req.body?.session_id || "");
     if (!/^cs_[\w]+$/.test(sid)) return res.status(400).json({ error: "Plačila ni mogoče najti." });
@@ -177,7 +178,7 @@ export function mountPodari(app, ctx) {
       log.error?.("[evklid] Stripe podari (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osveži stran čez minuto." });
     }
-  });
+  }));
 
   // --- skrbnik: kode za šole ---
   const admin = (req, res) => {
