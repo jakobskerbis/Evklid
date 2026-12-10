@@ -955,7 +955,7 @@ test("75 %: zajamčeni AI po paketih, skupen delež družine, regijske cene po p
   const { u, id, spend } = usageSetup();
   const worstAi = (gu) => {
     const ids = Array.from({ length: gu.profiles }, (_, i) => id(`Najslabši ${i}`));
-    const ceil = Math.max(gu.usd, MIN_CEILING_USD); // accounts/index.js guaranteeFor
+    const ceil = Math.max(gu.usd, MIN_CEILING_USD); // accounts/meje-racuna.js guaranteeFor
     u.configure({ guaranteeOf: (s) => (ids.includes(s) ? ceil : 0), poolOf: (s) => (gu.pool && ids.includes(s) ? ids : null) });
     const sb = u.studentBudget(ids[0]);
     assert.ok(Math.abs(sb.allowance * (1 + FAST_TAIL) - sb.ceiling) < 1e-9, "hitri način je znotraj meje");
@@ -980,7 +980,7 @@ test("75 %: zajamčeni AI po paketih, skupen delež družine, regijske cene po p
   }
   // Paketi pred testom: trda meja aiUsd (billing.js passPremium), brez hitrega načina nad njo.
   for (const p of [...PASSES, ...FAKS_PASSES]) assert.ok(worstProfit(p.amount / 100, p.aiUsd) >= 0.75, `${p.key}: ${worstProfit(p.amount / 100, p.aiUsd)}`);
-  // Darilo = letna cena stopnje, eno plačilo, zajamčeni AI kot letna naročnina stopnje (accounts/index.js subGuarantee).
+  // Darilo = letna cena stopnje, eno plačilo, zajamčeni AI kot letna naročnina stopnje (accounts/meje-racuna.js subGuarantee).
   for (const l of ["OS", "SS", "FAKS"]) {
     // Kupec darila ni znan: največ 25 % brez DDV po najvišji stopnji (VAT_MAX).
     assert.equal(giftGuarantee(l, l).total, Math.min(guaranteeUsd(l, "year"), aiCapFromEur(GIFT_PRICES[l] / 100 / 12, VAT_MAX)));
@@ -1076,7 +1076,7 @@ test("E-pošta o porabi razlag: enkrat na obdobje paketa (10. → 10.), datum ko
       [u.periodOf, u.periodEndOf] = [periodOf, periodEndOf];
     }
   });
-  // Prava povezava (accounts/index.js aiPeriodStart/aiPeriodEnd): naročnina z obnovitvijo čez 20 dni → datum obnovitve.
+  // Prava povezava (accounts/meje-racuna.js aiPeriodStart/aiPeriodEnd): naročnina z obnovitvijo čez 20 dni → datum obnovitve.
   await withAccounts(async ({ db, api, kid, subscribe, stripe }) => {
     const mails = () => stripe.calls.filter((c) => c.host === "api.resend.com" && /podrobne razlage/.test(c.body.subject || ""));
     const sl = (t) => new Date(t).toLocaleDateString("sl-SI", { timeZone: "Europe/Ljubljana" });

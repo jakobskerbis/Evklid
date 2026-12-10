@@ -1178,7 +1178,7 @@ async function napolniVelikoBazo(dbFile) {
 // Učenec dela v zaprti zanki brez premora (najslabši primer: c zahtev je ves čas v teku; --premor ms doda naključen
 // premor 0–2× toliko med dejanji): 3 sporočila inštruktorju (SSE do konca), nato fotografija, izmenično v klepetu
 // (slika 342 KB) in v skeniranje (POST /api/students/:id/scan/read). Po 9 sporočilih v pogovoru začne nov pogovor (nova
-// naloga). Dnevna meja vprašanj na profil (question_log, server/accounts/index.js dailyBlock; z naročnino ≥ 60 na dan)
+// naloga). Dnevna meja vprašanj na profil (question_log, server/accounts/meje-racuna.js dailyBlock; z naročnino ≥ 60 na dan)
 // se iz merilnika ponastavi pred vsako stopnjo, ko ni nobene zahteve v teku: strežnik ima eno povezavo z bazo in na
 // zaklep drugega procesa čaka največ 2 s (busy_timeout v server/db.js), zato tuj zapis med obremenitvijo ne sodi v
 // meritev. V eni stopnji učenec pri privzetih nastavitvah naredi < 35 vprašanj; morebitni 429 so šteti posebej.
