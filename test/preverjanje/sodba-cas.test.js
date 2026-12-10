@@ -678,7 +678,8 @@ test("osemnajsti pregled: argument funkcije brez oklepaja, meja neenačbe, dvoum
   ];
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await prvo("Reši neenačbo 3x - 7 > 11. Dobil sem x > 6")), "pravilno");
-  assert.equal(vrsta(await prvo("Izračunaj ln e^2. Dobil sem 2")), "pravilno");
+  // »ln e^2«: (ln e)^2 ali ln(e^2)? od petindvajsetega pregleda brez sodbe, nikoli »napačno«
+  assert.notEqual(vrsta(await prvo("Izračunaj ln e^2. Dobil sem 2")), "napacno");
 });
 
 test("devetnajsti pregled: \\frac z mešanimi oklepaji, Unicode potence, »sin 2 x«, dvoumne navpičnice", { skip }, async () => {
@@ -765,12 +766,12 @@ test("triindvajseti pregled: puščica, zapis operacije in številka v oklepaju 
 });
 
 // kot app.js: firstPre in taskMsg iz zadnjega učenčevega sporočila, ki ga presolve prepozna
-async function pogovor(earlier, text) {
+async function pogovor(earlier, text, prevTutorText = "Kaj dobiš?") {
   let firstPre = null, taskMsg = "", at = -1;
   for (let i = earlier.length - 1; i >= 0 && !firstPre; i--) { firstPre = presolve(earlier[i], { first: i === 0, narrow: false }); at = i; }
   if (firstPre) taskMsg = earlier[at];
   if (firstPre && earlier.slice(at + 1).some(looksLikeTask)) firstPre = null;
-  return sodbaKlepeta({ text, isFirst: false, claimAsked: true, earlier, taskMsg, firstPre, prevTutorText: "Kaj dobiš?", stepVerdict, presolve, looksLikeTask });
+  return sodbaKlepeta({ text, isFirst: false, claimAsked: true, earlier, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask });
 }
 
 test("štiriindvajseti pregled: učenčevo sporočilo za nalogo (popravek, pogoj, druga zahteva) in izgovorjeni »minus«", { skip }, async () => {
@@ -787,4 +788,20 @@ test("štiriindvajseti pregled: učenčevo sporočilo za nalogo (popravek, pogoj
   for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
   assert.equal(vrsta(await pogovor(["Reši enačbo 3x + 5 = 14."], "x = 3")), "pravilno");
   assert.equal(vrsta(await pogovor(["Reši enačbo 3x + 5 = 14.", "Reši enačbo 3x + 5 = 20."], "x = 5")), "pravilno");
+});
+
+test("petindvajseti pregled: namig »Kako …?« o drugi količini, nezračunan produkt, številki s presledkom, »lahko«", { skip }, async () => {
+  const nePravilno = [
+    pogovor(["Odvajaj f(x) = sin x."], "cos x", "Kako odvajaš tangens?"), pogovor(["Izračunaj ∫ cos x dx."], "sin x + C", "Kako integriraš sin x?"),
+    pogovor(["Izračunaj 2/3 + 1/4."], "11/12", "Kako izračunaš obratno vrednost?"), pogovor(["Odvajaj f(x) = sin x."], "cos x", "Uporabi tabelo odvodov in povej f'(π)."),
+    pogovor(["Reši enačbo 3x + 5 = 14."], "x = 3", "Kako rešiš drugo enačbo?"), pogovor(["Reši enačbo x^2 - 5x + 6 = 0."], "x = 2, x = 3", "Uporabi obrazec za D. Kaj dobiš?"),
+    kasneje("Izračunaj 3 · 4 + 2.", "7*2"), kasneje("Izračunaj 2^5.", "(4)(8)"), kasneje("Reši enačbo 3x = 54.", "x = 2*9"), kasneje("Izračunaj 7 · 8.", "7 8"),
+    kasneje("Izračunaj 2 + 3.", "1 5"), prvo("Izračunaj 3 4 + 1. Dobil sem 13."), kasneje("Reši enačbo 2x + 3 = 11.", "lahko da x = 4"), kasneje("Izračunaj 1/2 + 1/3.", "5/6 lahko"),
+  ];
+  for (const [i, k] of (await Promise.all(nePravilno)).entries()) assert.notEqual(vrsta(k), "pravilno", `primer ${i}`);
+  const neNapacno = [pogovor(["Odvajaj f(x) = sin x."], "-sin x", "Kako odvajaš cos x?"), pogovor(["Izračunaj 2/3 + 1/4."], "12/11", "Kaj je obratna vrednost rezultata?")];
+  for (const [i, k] of (await Promise.all(neNapacno)).entries()) assert.notEqual(vrsta(k), "napacno", `pravilen ${i}`);
+  assert.equal(vrsta(await pogovor(["Odvajaj f(x) = (x + 1)/(x - 1)"], "f'(x) = -2/(x-1)^2", "Uporabi pravilo za odvod kvocienta.")), "pravilno");
+  assert.equal(vrsta(await kasneje("Izračunaj 1000,5 + 1000.", "2 000,5")), "pravilno");
+  assert.equal(vrsta(await prvo("Izračunaj ∫ od 1 do 3 2x dx. Dobil sem 8.")), "pravilno");
 });

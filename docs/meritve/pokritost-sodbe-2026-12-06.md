@@ -415,6 +415,26 @@ Za lastnika kalkulatorja (register AUDIT): `stepVerdict` v `server/sodba-koraka.
 učenec za nalogo pošlje popravek ali pogoj, in ko inštruktor vpraša po drugi količini (»Kolikšna je vrednost izraza
 3x + 5 za x = 4?« → »x = 3« pravilno); ta pot teče pred sodbo SymPy.
 
+### Petindvajseti neodvisni pregled (Opus): 2.670 primerov
+
+Popravka 24. pregleda zdržita (36 novih pogovorov s popravkom, različico ali pogojem za nalogo: vsi brez sodbe; »minus«
+brez sodbe). Okrog 417 lažnih potrditev je imelo štiri vzroke: (1) inštruktorjev namig, ki se začne kot metoda
+(»Kako odvajaš …?«, »Uporabi …«), je veljal za splošno vprašanje, ne glede na to, kaj je vprašal (»Kako odvajaš
+tangens?«, »Kako izračunaš obratno vrednost?«, »… povej f'(π)«); (2) nezračunan produkt (»7*2«, »(4)(8)«, »x = 2*9«)
+je veljal za končno število; (3) številki s presledkom (»7 8«, »1 5«, »2x = 1 0«) sta se brali kot produkt; (4)
+»lahko da x = 4« ni štel kot dvom. 13 lažnih zavrnitev je imelo vzrok (1) (pravilen odgovor na drugo vprašanje,
+ocenjen proti nalogi). Popravek: ostanek povedi z namigom o metodi mora biti iz zaprtega seznama (pravilo, obrazec,
+ulomek …, področne besede naloge, besedne zveze za funkcijo, ki je v nalogi), drugače brez sodbe; imena funkcij in
+količin v besedilu (tangens, logaritem, obratna vrednost, polovica, koren, kvadrat, manjka …) pomenijo drugo
+vprašanje, razen funkcije iz naloge; produkt števil in številki s presledkom (razen tisočic »3 500« in mej »od 1 do 3«)
+nista končna oblika in nimata sodbe; »lahko« (razen »lahko preveriš«) je dvom; dvojna potenca (»2^3^2«) in potenca
+pri argumentu funkcije brez oklepaja (»ln e^2«, »sin x^2«) nimata sodbe. Po popravku na njegovih primerih: 11 potrditev
+od 1.650 napačnih, vse znane napačne oznake pregledovalca (običajno branje »√16+9 = 13«, »12 : 3 · 2 = 8«, »1/2·3 = 3/2«)
+ali vprašanje s pravilno vrednostjo (pričakovano 0 resničnih; manjše je boljše), 0 lažnih zavrnitev od 1.020 pravilnih
+(pričakovano 0), 631 pravilnih potrjenih (večje je boljše). Pregledi 7–24 brez nove lažne potrditve; potrditev manj
+pri »ln e^3 = 3« in podobnih (zdaj varna odpoved). Razvojni nabori brez spremembe: matura 37/121, koraki 14/28,
+v2-isto 10/55, generirano 2.320/2.400, slepi 51/300; povsod 0 lažnih potrditev in 0 lažnih zavrnitev.
+
 ### Po področju (slepi nabor po popravkih)
 
 | Področje | Pokritost prej | Pokritost potem | Primerov | Napačne potrditve | Napačne zavrnitve | Preostale omejitve |

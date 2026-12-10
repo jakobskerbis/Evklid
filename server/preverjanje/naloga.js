@@ -332,11 +332,17 @@ export const ARG_DVOUMEN = { test: (s) => absDvoumno(String(s)) || ARG_DVOUMEN_R
 // Naloga s puščico (»2^x = 8 → 16«: popravek naloge ali odgovor?), z zapisom operacije (»= 9 / -3«, »= 10 / 2«) ali
 // s številko v oklepaju na koncu (»(5)«, »(2019)«): kaj je naloga, ni zanesljivo (triindvajseti pregled)
 const NALOGA_DVOUMNA = /[→⇒⟹]|=>|\/\s*[-+−·:*×/]|\/\s*\(\s*[-+−]\s*\d+\s*\)\s*(?:[.\n]|$)|\s\/\s*[-+−]?\d|(?<!(?:log|ln|lg|sin|cos|tan|tg|ctg|cot|sqrt|exp))\s\(\s*\d+\s*\)\s*(?:[.\n]|$)/;
+// številki, ločeni s presledkom (»7 8«, »1 5«, »2x = 1 0«): produkt, seznam ali tipkarska napaka; tisočice (»3 500«) in meje
+// »od 1 do 3 2x« nista dvoumni (petindvajseti pregled)
+export const presledekMedStevili = (t) => /\d[ \t]+\d/.test(String(t).replace(/(?<![\d.,])\d{1,3}(?:[ \t]\d{3})+(?:,\d+)?(?![\d.,])/g, "N").replace(/(?<!\p{L})od\s+\S+\s+do\s+[-+]?[\d.,]+|_\s*\{?[\d.,]+\}?/giu, "M"));
+// zapis z dvema branjema (»2^3^2«, »sin x^2«, »ln e^2«): brez sodbe (petindvajseti pregled)
+export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:\d+|\([^()]*\))\s*\^|(?<!\p{L})(?:sin|cos|tg|tan|ctg|cot|ln|log|lg)\s*[a-z\d]+\s*\^/u.test(String(t));
 export function prepoznajNalogo(text) {
   if (ARG_DVOUMEN.test(izTeX(String(text || ""))) || NALOGA_DVOUMNA.test(izTeX(String(text || "")))) return null;
   // določeni integral z mejami kot indeksoma brez TeX (»∫_0^1 2x dx«): beremo le »od a do b« in TeX »\int_0^1«
   // (sedemnajsti pregled)
-  if (/∫\s*_/.test(izTeX(String(text || "")))) return null;
+  // številki s presledkom (»2x = 1 0«, »3 4 + 1«): produkt ali tipkarska napaka (petindvajseti pregled)
+  if (/∫\s*_/.test(izTeX(String(text || ""))) || dvoumenZapis(izTeX(String(text || "")))) return null;
   const out = prepoznajNalogoZapis(text);
   if (out && ["izraz", "vrednost", "razstavi"].includes(out.vrsta) && ENOTA_V_RACUNU.test(izTeX(String(text || "")))) return null;
   return out;

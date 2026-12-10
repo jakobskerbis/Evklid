@@ -1,6 +1,6 @@
 // Končna oblika odgovora in pomožne funkcije za sodbo SymPy (iz sodba-cas.js, varovalo velikosti #1419).
 // Vedenje je nespremenjeno; sodba-cas.js jih uvozi.
-import { izTeX, vSympy } from "./naloga.js";
+import { izTeX, vSympy, presledekMedStevili } from "./naloga.js";
 
 
 // Končna oblika (peti pregled): rezultat, ki je enak nalogi, še ni odgovor (»Izračunaj 2^10.« → »2^10«, »Okrajšaj 12/16«
@@ -13,6 +13,8 @@ export const kvadratProst = (k) => {
 // Zapis vSympy ima implicitno množenje (»(x + 1)(x - 2)«, »2x«) in »^«: za polinome ga zapišemo izrecno.
 export const eksplicitno = (s) => String(s).replace(/\s+/g, "").replace(/\^/g, "**").replace(/(\d)(?=[a-zA-Z(])/g, "$1*").replace(/([a-zA-Z)])(?=[a-zA-Z(\d])/g, "$1*");
 export function steviloKoncno(p) {
+  // nezračunan produkt (»7*2«, »(4)(8)«, »1/(2*3)«) ali številki s presledkom (»7 8«) nista končno število (petindvajseti pregled)
+  if (/\d\s*[*·×]\s*[-+]?\(?\d|\)\s*[*·×]?\s*\(|\d\s*\(|\)\s*\d/.test(izTeX(p)) || presledekMedStevili(izTeX(p))) return false;
   const z = izTeX(p).replace(/\s+/g, "").replace(/[−–—]/g, "-").replace(/\*/g, "").replace(/sqrt\((\d+)\)/g, "√$1").replace(/\bpi\b/g, "π")
     .replace(/\(([-+]?(?:√?\d+|\d*π))\)/g, "$1").replace(/^([-+]?)\(([^()]*)\)$/, "$1$2");
   let m;

@@ -16,7 +16,7 @@ import { WRONG_RULES, PARTIAL_RULES, RIGHT_RULES } from "../sodba-koraka.js";
 import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
-import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN } from "./naloga.js";
+import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis } from "./naloga.js";
 import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS === "1";
@@ -109,7 +109,7 @@ function vprasanZapis(prevTutor, stopinje, vars) {
 // odvod kvocienta.«, »Izračunaj še $y$.«), »del« (zapis, ki je del naloge: »Prenesi $-7$ na desno.«, »Razširi
 // $(x+1)^2$.«: učenčev izraz je morda le ta del) ali »drugo« (druga količina ali nov račun: »Kolikšna je vsota
 // rešitev?«, »Integriraj še $2x + 1$.«, »Kje so ničle?«, »Kaj dobiš pri x = 3?«): pri »drugo« ne sodimo (šesti pregled).
-const DRUGA_KOLICINA = /(?<!\p{L})(?:dobljen\p{L}*|mej[aeio]\p{L}*|zgornj\p{L}*|spodnj\p{L}*|cel(?!otn)\p{L}+|množic\p{L}*|lih\p{L}*|sod[aeio]\p{L}*|samo|le|eno|ena|linearn\p{L}*|brez|faktor\p{L}*|tretj\p{L}*|odpad\p{L}*|tuj\p{L}*|ustreza\p{L}*|poštev|definiran\p{L}*|kvadrir\p{L}*|odlogaritm\p{L}*|logaritmir\p{L}*|sinus\p{L}*|kosinus\p{L}*|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|celoštevil\p{L}*|razstavljen\p{L}*|pravzaprav|resnic\p{L}*|dolžin\p{L}*|obravnav\p{L}*|razširi\s+(?!ulom)\p{L}+|v\s+primer\p{L}*|ko\s+rešiš|ko\s+odvajaš|ko\s+integriraš|ko\s+vstaviš|te\s+enačb\p{L}*|na\s+kvadrat|kvadratn\p{L}*\s+enačb\p{L}*|skozi|izhodišč\p{L}*|pazi|pozor|upoštevaj|obrn\p{L}*|zamenja\p{L}*|spremeni\p{L}*|namesto|interval\p{L}*|zaokro\p{L}*|točk\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|kdaj|odvod\p{L}*|integral\p{L}*|integrir\p{L}*|odvaja\p{L}*)(?!\p{L})|zapiši\b[^.?!]*\bkot\b|(?<!\p{L})(?:pri|ko je|če je)\s+[a-z]\s*=|(?<!\p{L})od\s+\S+\s+do(?!\p{L})|enak\p{L}*\s+(?:nič|0)|(?:z|kot|v obliki|v)\s+(?:ulomk\p{L}*|potenc\p{L}*|stopinj\p{L}*|radian\p{L}*)(?!\p{L})/iu;
+const DRUGA_KOLICINA = /(?<!\p{L})(?:dobljen\p{L}*|mej[aeio]\p{L}*|zgornj\p{L}*|spodnj\p{L}*|cel(?!otn)\p{L}+|množic\p{L}*|lih\p{L}*|sod[aeio]\p{L}*|samo|le|eno|ena|linearn\p{L}*|brez|faktor\p{L}*|tretj\p{L}*|odpad\p{L}*|tuj\p{L}*|ustreza\p{L}*|poštev|definiran\p{L}*|kvadrir\p{L}*|odlogaritm\p{L}*|logaritmir\p{L}*|sinus\p{L}*|kosinus\p{L}*|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|celoštevil\p{L}*|razstavljen\p{L}*|pravzaprav|resnic\p{L}*|dolžin\p{L}*|obravnav\p{L}*|razširi\s+(?!ulom)\p{L}+|v\s+primer\p{L}*|ko\s+rešiš|ko\s+odvajaš|ko\s+integriraš|ko\s+vstaviš|te\s+enačb\p{L}*|na\s+kvadrat|kvadratn\p{L}*\s+enačb\p{L}*|skozi|izhodišč\p{L}*|pazi|pozor|upoštevaj|obrn\p{L}*|zamenja\p{L}*|spremeni\p{L}*|namesto|interval\p{L}*|zaokro\p{L}*|točk\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|diskriminant\p{L}*|ničl\p{L}*|pol(?:e|i|ov|ih)|odstot\p{L}*|mešan\p{L}*|razcepljen\p{L}*|oblik\p{L}*|ekstrem\p{L}*|stacionar\p{L}*|tangent\p{L}*|ploščin\p{L}*|učbenik\p{L}*|piše|določen\p{L}*|nedoločen\p{L}*|povprečj\p{L}*|graf\p{L}*|preizkus\p{L}*|kandidat\p{L}*|manjš\p{L}*|večj\p{L}*|najmanjš\p{L}*|največj\p{L}*|nov\p{L}*|decimal\p{L}*|povedal\p{L}*|pogoj\p{L}*|definicijsk\p{L}*|kdaj|odvod\p{L}*|integral\p{L}*|integrir\p{L}*|odvaja\p{L}*|tangens\p{L}*|kotangens\p{L}*|logarit\p{L}*|kore[nm]\p{L}*|kvadrat\p{L}*|obratn\p{L}*|nasprotn\p{L}*|recipro\p{L}*|polovic\p{L}*|dvakrat\p{L}*|kvocient\p{L}*|količnik\p{L}*|manjka|sin|cos|tg|tan|ctg|cot|ln|log|lg|exp)(?!\p{L})|zapiši\b[^.?!]*\bkot\b|(?<!\p{L})(?:pri|ko je|če je)\s+[a-z]\s*=|(?<!\p{L})od\s+\S+\s+do(?!\p{L})|enak\p{L}*\s+(?:nič|0)|(?:z|kot|v obliki|v)\s+(?:ulomk\p{L}*|potenc\p{L}*|stopinj\p{L}*|radian\p{L}*)(?!\p{L})/iu;
 const PODROCNE = { pretvori: /(?<!\p{L})(?:stopinj\p{L}*|radian\p{L}*)(?!\p{L})/giu, teme: /(?<!\p{L})(?:tem\p{L}*|koordinat\p{L}*)(?!\p{L})/giu, odvod: /(?<!\p{L})(?:odvod\p{L}*|odvaja\p{L}*)(?!\p{L})/giu, integral: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*)(?!\p{L})/giu, dolocen: /(?<!\p{L})(?:integral\p{L}*|integrir\p{L}*|določen\p{L}*)(?!\p{L})/giu };
 const plosko = (x) => izTeX(String(x)).replace(/[\s(){}*·]/g, "").replace(/\^/g, "").replace(/[−–—]/g, "-");
 // Ukaz za operacijo, ki ni operacija naloge (»Zdaj razstavi.« pri razširjanju, »Reši.« pri poenostavljanju), ukaz na
@@ -163,6 +163,7 @@ function vprasanjeInstruktorja(prevTutor, n) {
   }
   let besede = proza;
   if (PODROCNE[n.vrsta]) besede = besede.replace(PODROCNE[n.vrsta], " ");
+  for (const [w, f] of [[/(?<!\p{L})(?:tangens\p{L}*|tg|tan)(?!\p{L})/giu, /tan|tg/], [/(?<!\p{L})(?:logarit\p{L}*|log|ln|lg)(?!\p{L})/giu, /log|ln|lg/], [/(?<!\p{L})sin(?!\p{L})/giu, /sin/], [/(?<!\p{L})cos(?!\p{L})/giu, /cos/], [/(?<=(?<!\p{L})(?:za|pravil\p{L}*)\s+)(?:kvocienta|produkta)(?!\p{L})/giu, /odvaj/i]]) if (f.test(nalogaT)) besede = besede.replace(w, " ");
   if (DRUGA_KOLICINA.test(besede)) return "drugo";
   // »še« brez neznanke naloge (»Integriraj še …«, »Zdaj izračunaj še določeni integral.«): nov račun
   if (/(?<!\p{L})še(?!\p{L})/u.test(proza) && !spremenljivka) return "drugo";
@@ -179,6 +180,17 @@ const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo dobiva k
   "kakšni gremo še koliko ga jo sedaj ti postopek nalogo katere kateri katera so razstavi razstaviti razstaviš izračunati rešiti " +
   "poenostavi poenostaviti odvajaj odvajati integriraj integrirati").split(/\s+/));
 const METODA = /^(?:\p{L}+[.!,]\s+){0,2}(?:kako\s+(?:bi\s+)?(?:zdaj\s+)?(?:izračunaš|pretvoriš|rešiš|odvajaš|integriraš|poenostaviš|razstaviš|nadaljuješ|začneš)|uporabi\s|katero pravilo|kateri obrazec|razširi ulomek)/iu;
+const METODA_BESEDE = /^(?:pravil[aoi]?m?|za|odvod[a]?|kvocienta|produkta|verižn\p{L}*|obraz\p{L}*|formul\p{L}*|vietov\p{L}*|substitucij\p{L}*|per|partes|po|delih|skupn\p{L}*|imenoval\p{L}*|ulom\p{L}*|enačb[oe]|kvadratn\p{L}*|potenc\p{L}*|lastnost\p{L}*|metod\p{L}*|poznaš|v|s|z|tega|ta|to|ki|si|ga|jo)$/iu;
+// ostanek povedi z namigom o metodi: le zaprt seznam, področne besede naloge in besedne zveze za funkcijo iz naloge
+function metodaOstanek(stavek, n) {
+  const t = izTeX(n.besedilo || "");
+  let r = stavek.replace(METODA, " ").replace(/\$[^$]*\$/g, " ").replace(n.vrsta === "teme" ? /(?:prv|drug)\p{L}*\s+(?=koordinat)/giu : /$^/, " ");
+  if (PODROCNE[n.vrsta]) r = r.replace(PODROCNE[n.vrsta], " ");
+  if (/(?<!\p{L})i(?!\p{L})/u.test(t)) r = r.replace(/(?:absolutn|konjugiran)\p{L}*\s+vrednost\p{L}*(?:\s+kompleksn\p{L}*\s+števil\p{L}*)?/giu, " ");
+  if (/(?:sin|cos|tg|tan)\s*2/.test(t)) r = r.replace(/dvojn\p{L}*\s+kot\p{L}*/giu, " ");
+  if (/log|ln|lg/.test(t)) r = r.replace(/prehod\p{L}*\s+na\s+drugo\s+osnovo|desetišk\p{L}*\s+logarit\p{L}*|na\s+primer/giu, " ");
+  return (r.match(/\p{L}+/gu) || []).every((w) => w === "VAR" || TUTOR_NEVTRALNE.has(w.toLowerCase()) || METODA_BESEDE.test(w));
+}
 function splosnoVprasanje(prevTutor, n) {
   const t = String(prevTutor || "").replace(/\s+/g, " ").trim();
   if (!t) return true;
@@ -191,6 +203,7 @@ function splosnoVprasanje(prevTutor, n) {
   for (const stavek of stavki.slice(0, -1)) {
     const prej = brezVar(stavek);
     if (/\$/.test(prej)) return false;
+    if (METODA.test(prej) && !metodaOstanek(prej, n)) return false;
     if (!METODA.test(prej) && ((/[\d=<>+*/^√∫]/.test(prej)) || !(prej.match(/\p{L}+/gu) || []).every((w) => w === "VAR" || TUTOR_NEVTRALNE.has(w.toLowerCase())))) return false;
   }
   const z = brezVar(stavki.at(-1) || "");
@@ -438,7 +451,11 @@ export async function sodbaCas(text, opts = {}) {
   const vprasanje = opts.prvo ? "splosno" : vprasanjeInstruktorja(prevTutor, n);
   // namig o metodi za to nalogo (»Uporabi pravilo za odvod kvocienta.«, »Kako izračunaš prvo koordinato temena $p$?«):
   // učenec nadaljuje nalogo; potrditev, če vprašanje ni o drugi količini (vprasanjeInstruktorja)
-  const metoda = vprasanje === "splosno" && METODA.test(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).at(-1) || "");
+  // ostanek povedi za »Kako odvajaš …«/»Uporabi …« le iz zaprtega seznama (»Kako odvajaš tangens?«, »… obratno vrednost?«:
+  // drugo vprašanje, brez sodbe; petindvajseti pregled)
+  const zadnja = String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).at(-1) || "";
+  if (!opts.prvo && METODA.test(zadnja) && !metodaOstanek(zadnja, n)) return null;
+  const metoda = vprasanje === "splosno" && METODA.test(zadnja);
   const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");
   const ug = []; // ugotovitve: { ok: true|false|"delno", kaj, how, ref }
@@ -600,7 +617,7 @@ const DOVOLJENI_ZNAK = /[\p{L}\p{N}\s+\-−–—*/·×:^=<>≤≥≠≈()[\]{}|
 // (sedemnajsti pregled)
 function dvoumenOdgovor(t) {
   // izgovorjene operacije (»minus 1«, »dva krat tri«): beseda se ob branju izgubi (štiriindvajseti pregled)
-  return /(?<!\p{L})(?:minus|plus|krat|deljeno|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
+  return dvoumenZapis(t) || /(?<!\p{L})(?:minus|plus|krat|deljeno|kvadrat\p{L}*|koren\p{L}*|na\s+(?:drugo|tretjo))(?!\p{L})/iu.test(t) || /\d\s*!/.test(t) || /=[ \t]*[-−]?\d+(?:[.,]\d+)?[ \t]+[a-zA-Z][ \t]*=/.test(t) || /(?<![a-zA-Z])([a-z])\s*=\s*[^=\n]{1,40}?\s(?:ali|oziroma)\s+(?!\1(?![a-zA-Z]))[a-z]\s*=/.test(t);
 }
 function neznanZnak(t) {
   const z = String(t || "");
@@ -609,7 +626,7 @@ function neznanZnak(t) {
   return /(?:^|[,;:\n→⇒⟹!?])\s*\(?\s*[-+−·×*/]\s*\)?\s*(?=$|[,;:.!?\n])/m.test(z);
 }
 const NI_CISTO = /(?<!\p{L})(?:tuj\p{L}*|navidezn\p{L}*|lažn\p{L}*|neustrezn\p{L}*|izključ\p{L}*|ni\s+dovoljen\p{L}*|ni\s+v\s+D|vendar|ampak|toda|narobe|napačn\p{L}*|pravilno\s+je|ah|oh|ups|ne,|ne\s+\p{L}|pa\s+ne|prvič|drugič|ana|gemini|photomath|chatgpt|sošol\p{L}*|prijatelj\p{L}*|učitelj\p{L}*|profesor\p{L}*|zvezk\p{L}*|učbenik\p{L}*|rešitv\p{L}*\s+(?:v|na)\s|prejšnj\p{L}*|naslednj\p{L}*|nalog\p{L}*\s+[a-z]\)|del\s+[a-z](?!\p{L})|primerjav\p{L}*|preveril\p{L}*|preizkus\p{L}*|za\s+x\s*=|pri\s+x\s*=|teme\p{L}*|vsot\p{L}*|produkt\p{L}*|najprej|potem|opazil\p{L}*|ugibal\p{L}*|nikakor|ne\s+pa|ni\s+(?:definiran|možen|mogoč)\p{L}*|pri|med\s+njima|ali\s+bi)(?!\p{L})|\((?:ne|da)\)|x_?\{?1\}?\s*[+·*]\s*x_?\{?2|✗|✘|❌|R\s*=\s*\{|≠|(?:^|\n)\s*[a-z]\)\s/iu;
-const DVOM = /(?<!\p{L})(?:ampak|vendar|toda|nisem\s+(?:prepričan|siguren|gotov)\p{L}*|dvom\p{L}*|mogoče|morda|ne vem)(?!\p{L})/iu;
+const DVOM = /(?<!\p{L})(?:ampak|vendar|toda|nisem\s+(?:prepričan|siguren|gotov)\p{L}*|dvom\p{L}*|mogoče|morda|ne vem|lahko(?!\s+(?:preveriš|preveri|pogledaš|potrdiš)))(?!\p{L})/iu;
 const BESEDNI_KORAK = /(?<!\p{L})(?:prečrt\p{L}*|krajš\p{L}*|okrajša\p{L}*|delim|delimo|množim|množimo|pomnož\p{L}*|kvadrir\p{L}*|korenim\p{L}*|odštejem|odštejemo|prištejem|prištejemo|prenes\p{L}*|obrnem|obrnemo|zamenja\p{L}*|uporab\p{L}*|vstav\p{L}*|logaritmir\p{L}*|izpostav\p{L}*|ker\s+je|pravilo|po\s+pravilu|krajšam\p{L}*|poenostavim|združim|odpravim)(?!\p{L})/iu;
 export function besedniKoraki(text) {
   return String(text || "")
