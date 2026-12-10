@@ -1387,6 +1387,7 @@ export default {
   "sc.meSub": "Znanstveni in grafični kalkulator, enote, periodni sistem, formule",
   "zvezek.title": "Zvezek",
   "zvezek.meSub": "Piši s pisalom na karirast papir",
+  "zvezek.quick": "Hitri zapisek",
   "sc.title": "Znanstveni kalkulator",
   "sc.placeholder": "Vpiši račun",
   "sc.empty": "Vpiši račun, enačbo ali neenačbo in pritisni =. Rezultat je tudi v Ans.",

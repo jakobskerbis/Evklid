@@ -378,7 +378,7 @@ export const passForDaysLeft = (daysLeft, level = "OS") => passesFor(level).find
 // (to se pokaže učencu kot »še N razlag«), nato hitri model (Haiku) še FAST_TAIL (15 % podrobnega dela) do meje. Nad
 // mejo profil vsak dan do konca obdobja paketa (ali do dokupa) dela kot brezplačni paket: dnevna meja vprašanj
 // (freeDailyQuestions, 10 na dan, hitri model) in brezplačni rep, razporejen po dnevih (j 2026-11-17; server/poraba/usage.js
-// overCeiling/tailToday, server/accounts/index.js dailyLimitFor).
+// overCeiling/tailToday, server/accounts/meje-racuna.js dailyLimitFor).
 export const AI_GUARANTEE_USD = { OS: 1.9, SS: 2.9, FAKS: 4.5 };
 export const AI_GUARANTEE_YEAR_USD = { OS: 1.7, SS: 2.3, FAKS: 3.8 };
 export const FAMILY_POOL_USD = { druzina: { month: 3.2, year: 2.6 }, druzina_student: { month: 5.5, year: 4.3 } };
@@ -411,7 +411,7 @@ export const marketVat = (plan) => {
   const r = plan?.currency && plan.currency !== "EUR" ? REGIONAL_PRICES[plan.currency] : null;
   return r ? Math.max(...r.countries.map(vatRateFor)) : VAT_MAX;
 };
-// vat: stopnja DDV države kupca (server/accounts/index.js subGuarantee), sicer najvišja na trgu paketa.
+// vat: stopnja DDV države kupca (server/accounts/meje-racuna.js subGuarantee), sicer najvišja na trgu paketa.
 export function planGuarantee(plan, vat = marketVat(plan)) {
   if (!plan) return null;
   const g = planGuaranteeRaw(plan);

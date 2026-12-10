@@ -136,7 +136,13 @@ test("brez Zvezka: aplikacija kot prej (brez vstopa in zahtevkov), tuj zvezek ni
       await naJaz(p);
       await p.waitForTimeout(1500);
       assert.equal(await p.locator("#me-zvezek").isHidden(), true, "vstop pod Jaz je skrit");
+      // hitri zapisek (funkcija 27): gumba na Učni poti in v glavi klepeta sta skrita
+      assert.equal(await p.locator("#path-hitri").isHidden(), true);
+      assert.equal(await p.locator("#chat-hitri").isHidden(), true);
       // Skrit vstop (ali stara povezava) ne odpre Zvezka.
+      await p.evaluate(() => document.querySelector("#path-hitri").click());
+      await p.waitForTimeout(300);
+      assert.equal(await p.locator("#view-zvezek").isHidden(), true);
       await p.evaluate(() => document.querySelector("#me-zvezek").click());
       await p.waitForTimeout(800);
       assert.equal(await p.locator("#view-me").isVisible(), true);

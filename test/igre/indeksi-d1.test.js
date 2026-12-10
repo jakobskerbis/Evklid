@@ -29,7 +29,7 @@ test("D1 indeksi: pogovori, poraba, naloge seje, dogodki pogovora in razredi uč
     ["SELECT c.* FROM class_members m JOIN classes c ON c.id = m.class_id WHERE m.student_id = ? ORDER BY m.joined_at, c.id", [1], /SEARCH m USING (COVERING )?INDEX idx_class_members_student/],
     // Vsote za ves mesec ali 30 dni (pregled 2): stavka iz kode ostaneta na idx_usage(created_at) in ne bereta vse
     // zgodovine prek idx_usage_student (planer bi ga sicer izbral zaradi GROUP BY oziroma student_id IS NOT NULL).
-    [izKode("server/accounts/index.js", "GROUP BY student_id\").all"), [], /SEARCH usage USING INDEX idx_usage \(created_at>\?\)/],
+    [izKode("server/accounts/meje-racuna.js", "GROUP BY student_id\").all"), [], /SEARCH usage USING INDEX idx_usage \(created_at>\?\)/],
     [izKode("server/poraba/usage.js", "SELECT DISTINCT student_id AS id FROM usage"), [], /SEARCH usage USING INDEX idx_usage \(created_at>\?\)/],
   ];
   for (const [sql, args, vzorec] of primeri) {
