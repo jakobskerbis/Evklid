@@ -129,7 +129,7 @@ export function migrateBilling(db) {
     );
     -- Naročnina iz trgovine (Apple, Google) za en profil: cene ob podaljšanju ne moremo zamenjati sami, zato je višja
     -- stopnja profila odprta samo do konca obdobja, v katerem je profil prešel nanjo (until), nato le stopnja
-    -- izdelka in nižje (server/accounts/index.js storeGrace).
+    -- izdelka in nižje (server/accounts/meje-racuna.js storeGrace).
     CREATE TABLE IF NOT EXISTS store_level_grace (
       parent_id INTEGER NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
       sub_id TEXT NOT NULL,
@@ -1023,7 +1023,7 @@ export function mountBilling(app, ctx) {
 
   // Poraba podrobnih razlag (j 2026-11-01): pri profilu, mlajšem od 15 let, dobi starš e-pošto pri 80 % in 100 %
   // (enkrat na obdobje za vsako mejo, email_log). Starejši in polnoletni vidijo obvestilo v aplikaciji.
-  // Obdobje je obdobje paketa (accounts/index.js aiPeriodStart/aiPeriodEnd; mesečno ali preizkus/bonus),
+  // Obdobje je obdobje paketa (accounts/meje-racuna.js aiPeriodStart/aiPeriodEnd; mesečno ali preizkus/bonus),
   // sicer (pilot, brez paketa) koledarski mesec kot prej.
   async function allowanceMail(studentId, stage, now = new Date()) {
     if (stage !== "low" && stage !== "out") return 0;

@@ -49,7 +49,7 @@ async function withServer(prepisi, fn, { namigi = [], skice = [], rokopisi = [] 
   // Ponaredek prepisa strani (iskanje po rokopisu): naslednji prepis iz seznama; zapomni si slike.
   const strani = [];
   const zvezekPrepisFn = async ({ imageBase64, mediaType }) => {
-    strani.push({ dolzina: imageBase64.length, mediaType });
+    strani.push({ dolzina: imageBase64.length, mediaType, slika: imageBase64 });
     return { text: rokopisi.length ? rokopisi.shift() : null, usage: null, model: "ponaredek" };
   };
   const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn, zvezekPrepisFn });
@@ -964,6 +964,124 @@ test("Zvezek: Predloge strani (funkcija 25): Cornellovi zapiski, tedenski plan, 
       assert.equal(await p.locator(".zv-nova-stran input[name=predloga]").count(), 11);
       await posnetek(p, "54-predloge-telefon");
       await p.locator(".zv-nova-stran [data-zv-preklici]").click();
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("Zvezek: Barva papirja (funkcija 26): temen papir s svetlim črnilom, samodejno po temi, e-papir bel, tisk bel", opts, async () => {
+  await withServer([], async ({ base, signup, strani }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Temno" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    // svetlost (povprečje barvnih komponent) najtemnejše in najsvetlejše točke v okolici (x, y) strani
+    const svetlost = (x, y, r = 4) =>
+      p.evaluate(([x, y, r]) => {
+        const cv = document.querySelector(".zv-oder canvas");
+        const [kx, ky, ks] = document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number);
+        const dpr = cv.width / cv.clientWidth;
+        const d = cv.getContext("2d").getImageData(Math.round((x - kx) * ks * dpr) - r, Math.round((y - ky) * ks * dpr) - r, 2 * r + 1, 2 * r + 1).data;
+        let min = 255, max = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = (d[i] + d[i + 1] + d[i + 2]) / 3;
+          (min = Math.min(min, v)), (max = Math.max(max, v));
+        }
+        return { min, max };
+      }, [x, y, r]);
+    // »Slog« je okence le na ozkem zaslonu; na računalniku so gumbi v vrstici
+    const slog = async () => {
+      if (await p.locator("[data-slog]").isVisible()) await p.locator("[data-slog]").click();
+    };
+    const izberi = async (v) => {
+      await slog();
+      await p.locator("[data-papir]").click();
+      const d = p.locator(".zv-okence-papir");
+      await d.waitFor({ state: "visible" });
+      await d.locator(`label:has(input[value="${v}"])`).click();
+      await d.locator('button[type="submit"]').click();
+      await d.waitFor({ state: "detached" });
+    };
+    try {
+      await p.clock.install();
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p, 100, 200);
+      assert.ok((await svetlost(410, 710, 1)).min > 230, "privzeto svetel papir");
+      // brez izbire papir sledi temi aplikacije (j 10. 12. 2026)
+      await p.evaluate(() => document.documentElement.classList.add("dark"));
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik.zv-papir-temen"), null, { timeout: 5000 });
+      assert.ok((await svetlost(410, 710, 1)).max < 60, "privzeto v temni temi: temen papir");
+      await p.evaluate(() => document.documentElement.classList.remove("dark"));
+      await p.waitForFunction(() => !document.querySelector(".zv-urejevalnik.zv-papir-temen"), null, { timeout: 5000 });
+      await izberi("temen");
+      assert.equal(await p.locator(".zv-urejevalnik.zv-papir-temen").count(), 1);
+      assert.ok((await svetlost(410, 710, 1)).max < 60, "temen papir");
+      assert.ok((await svetlost(110, 215, 8)).max > 150, "črnilo na temnem papirju je svetlo");
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.zvezek.papir")), "temen");
+      // tisk in PDF ostaneta bela
+      const svg = await p.evaluate(async () => (await import("/zvezek/tisk.js")).svgStrani({ predloga: "karo", poteze: [] }));
+      assert.match(svg, /<rect width="800" height="1120" fill="#fff"\/>/);
+      await posnetek(p, "55-temen-papir");
+      // e-papir je vedno bel
+      await slog();
+      await p.locator("[data-epapir]").click();
+      assert.ok((await svetlost(410, 710, 1)).min > 230, "e-papir bel");
+      assert.equal(await p.locator(".zv-urejevalnik.zv-papir-temen").count(), 0);
+      await slog();
+      await p.locator("[data-epapir]").click();
+      assert.ok((await svetlost(410, 710, 1)).max < 60);
+      // samodejno: sledi temi aplikacije
+      await izberi("auto");
+      assert.ok((await svetlost(410, 710, 1)).min > 230, "svetla tema: svetel papir");
+      await p.evaluate(() => document.documentElement.classList.add("dark"));
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik.zv-papir-temen"), null, { timeout: 5000 });
+      assert.ok((await svetlost(410, 710, 1)).max < 60, "temna tema: temen papir");
+      await p.evaluate(() => document.documentElement.classList.remove("dark"));
+      await p.waitForFunction(() => !document.querySelector(".zv-urejevalnik.zv-papir-temen"), null, { timeout: 5000 });
+      // izbira ostane na napravi ob ponovnem odprtju
+      await izberi("rumen");
+      await p.locator("[data-zv-nazaj]").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const rumen = await p.evaluate(() => {
+        const cv = document.querySelector(".zv-oder canvas");
+        const [kx, ky, ks] = document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number);
+        const dpr = cv.width / cv.clientWidth;
+        return [...cv.getContext("2d").getImageData(Math.round((410 - kx) * ks * dpr), Math.round((710 - ky) * ks * dpr), 1, 1).data];
+      });
+      assert.ok(rumen[0] > 240 && rumen[2] < 225, `rumenkast papir ${rumen}`);
+      // nova stran z izbiro papirja deluje tudi ob izbrani barvi papirja
+      await p.locator("[data-zv-nova-papir]").click();
+      await p.locator('dialog.zv-okence input[name="predloga"]').first().waitFor();
+      await p.keyboard.press("Escape");
+      await p.locator("dialog.zv-okence").waitFor({ state: "detached" });
+      // prepis rokopisa (iskanje) dobi svetlo stran tudi s temnega papirja
+      await izberi("temen");
+      await poteza(p, crta([100, 300], [400, 310]));
+      await poteza(p, crta([100, 340], [380, 350]));
+      await poteza(p, crta([100, 380], [300, 390]));
+      await streznik(p, a.sid, z.id);
+      await p.clock.runFor(100_000);
+      for (let k = 0; k < 100 && !strani.length; k++) await p.waitForTimeout(100);
+      assert.ok(strani.length >= 1, "stran se prepiše");
+      const svetlostSlike = await p.evaluate(async (b64) => {
+        const img = new Image();
+        img.src = `data:image/jpeg;base64,${b64}`;
+        await img.decode();
+        const cv = document.createElement("canvas");
+        (cv.width = img.width), (cv.height = img.height);
+        const g = cv.getContext("2d");
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, cv.width, cv.height).data;
+        let v = 0;
+        for (let i = 0; i < d.length; i += 4) v += (d[i] + d[i + 1] + d[i + 2]) / 3;
+        return v / (d.length / 4);
+      }, strani.at(-1).slika);
+      assert.ok(svetlostSlike > 220, `prepis dobi svetlo stran (${svetlostSlike})`);
+      assert.ok((await svetlost(410, 710, 1)).max < 60, "na zaslonu ostane temen papir");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
