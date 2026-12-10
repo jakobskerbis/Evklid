@@ -20,7 +20,7 @@ import { NO_PRICE_AGE } from "../placila/ponudbe.js";
 import { CREDIT_PACKS, packById, creditUsdFor, conversationsFor } from "../placila/krediti.js";
 import { migrateTerms, insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, subItem, firstChargeText, consentText, livePayBlocked, LIVE_BLOCKED, TERMS_VERSION } from "./potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
-import { kotOpravilo } from "../proces/opravila.js";
+import { kotOpravilo, opravila } from "../proces/opravila.js";
 
 // Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/vmesnik/pogoji-potrditev.test.js primerja vsa besedila.
 export const ADULT_TEXT = "Sem polnoletna oseba in plačujem za svoj profil ali kot starš oziroma skrbnik.";
@@ -859,6 +859,7 @@ export function mountBilling(app, ctx) {
   const fmtDate = (isoText) => new Date(isoText).toLocaleDateString("sl-SI", { timeZone: "Europe/Ljubljana" });
   const fmtMoney = (minor, currency) => new Intl.NumberFormat("sl-SI", { style: "currency", currency }).format(minor / 10 ** currencyDecimals(currency));
   async function remind(p, kind, period, msg) {
+    if (opravila.zaprto) return 0; // zaustavitev: brez zasedbe, opomnik pride ob naslednjem teku (REV-SRV-001)
     const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, ?, ?)").run(p.id, kind, period);
     if (!claim.changes) return 0;
     const ok = await sendMail(p.email, msg);
@@ -869,11 +870,22 @@ export function mountBilling(app, ctx) {
   async function billingDaily(now = new Date(), { force = false } = {}) {
     const { date, hour } = ljNow(now);
     if (!force && (hour < 3 || kv.get("billing_daily") === date)) return null;
+    const prej = kv.get("billing_daily");
     kv.set("billing_daily", date);
+    try {
+      return await dnevnaOpravila(now);
+    } finally {
+      // Prekinjen tek (zaustavitev, REV-SRV-001): oznaka dneva se vrne, ostanek opravi naslednji tek istega dne.
+      if (opravila.zaprto) kv.set("billing_daily", prej ?? "");
+    }
+  }
+
+  async function dnevnaOpravila(now) {
     const out = { synced: 0, sync_errors: 0, expired: passes.expirePending(), promo_end: 0, renewal: 0 };
     // Usklajevanje s Stripom: če je kak webhook izgubljen (strežnik ugasnjen), ga ujame to.
     if (stripe.enabled) {
       for (const p of db.prepare("SELECT * FROM parents WHERE stripe_customer_id IS NOT NULL AND sub_id IS NOT NULL").all()) {
+        if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
         try {
           await syncCustomer(p);
           out.synced++;
@@ -887,6 +899,7 @@ export function mountBilling(app, ctx) {
     const nowIso = iso(now.getTime());
     const in7 = iso(now.getTime() + 7 * 86400000);
     for (const p of db.prepare("SELECT * FROM parents WHERE email_verified_at IS NOT NULL AND is_guest = 0 AND promo_until > ? AND promo_until <= ?").all(nowIso, in7)) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if (paidActive(p, now.getTime())) continue;
       out.promo_end += await remind(p, "promo_end", p.promo_until.slice(0, 10), promoEndingEmail(fmtDate(p.promo_until), appUrl));
     }
@@ -896,6 +909,7 @@ export function mountBilling(app, ctx) {
     await priceDrops(now, out);
     const in30 = iso(now.getTime() + 30 * 86400000);
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_period_end > ? AND sub_period_end <= ? AND sub_cancel_at_period_end = 0").all(nowIso, in30)) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       const plan = planByKey(p.sub_plan);
       if (plan?.interval !== "year" || !paidActive(p, now.getTime())) continue;
       // Čakajoča nova cena (prehod stopnje) ob tem podaljšanju: opomnik navede znesek, ki bo res zaračunan.
@@ -932,6 +946,7 @@ export function mountBilling(app, ctx) {
     out.plan_notified = 0;
     out.plan_applied = 0;
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_id IS NOT NULL").all()) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if ((p.sub_provider || "stripe") !== "stripe" || !paidActive(p, now.getTime())) continue;
       const plan = planByKey(p.sub_plan);
       let row = changeOf(p.id);
@@ -992,6 +1007,7 @@ export function mountBilling(app, ctx) {
     out.price_dropped = 0;
     if (!stripe.enabled) return;
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_id IS NOT NULL AND sub_cancel_at_period_end = 0").all()) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if ((p.sub_provider || "stripe") !== "stripe" || !String(p.sub_id).startsWith("sub_") || !paidActive(p, now.getTime())) continue;
       const plan = planByKey(p.sub_plan);
       if (!plan || plan.legacy || plan.school || (plan.currency && plan.currency !== "EUR")) continue;
@@ -1066,6 +1082,7 @@ export function mountBilling(app, ctx) {
     out.school_resumed = 0;
     if (!stripe.enabled) return;
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_id IS NOT NULL").all()) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if ((p.sub_provider || "stripe") !== "stripe" || !isSchoolPlan(p.sub_plan) || !paidActive(p, now.getTime())) continue;
       const key = `school_sub_end:${p.id}`;
       try {

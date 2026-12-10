@@ -1,7 +1,8 @@
 // REV-SRV-001: povezava HTTP in opravilo nimata istega življenjskega cikla (prekinjena povezava, opravilo teče naprej,
 // zapis v bazo, sočasen SIGTERM). REV-SRV-002: poslušalke »close« se na povezavi keep-alive ne kopičijo.
 // server/jedro/zaustavitev.js, server/proces/opravila.js.
-import test from "node:test";
+import nodeTest from "node:test";
+const test = (ime, fn) => nodeTest(ime, { timeout: 20_000 }, fn);
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -15,6 +16,14 @@ import { ustvariZaustavitev, sledenjeZahtevam } from "../../server/jedro/zaustav
 import { ustvariOpravila, kotOpravilo, opravila as procesnaOpravila, ZaustavitevVTeku } from "../../server/proces/opravila.js";
 
 const cakaj = (ms) => new Promise((r) => setTimeout(r, ms));
+// Omejeno čakanje: regresija test podre, ne obesi.
+async function dokler(pogoj, ms = 5000) {
+  const t0 = Date.now();
+  while (!pogoj()) {
+    if (Date.now() - t0 > ms) throw new Error(`pogoj ni izpolnjen v ${ms} ms`);
+    await cakaj(5);
+  }
+}
 const tih = { log() {}, error() {}, warn() {} };
 
 function lazenZdravje() {
@@ -125,14 +134,14 @@ test("REV-SRV-001: med zaustavitvijo nova zahteva na odprti povezavi keep-alive 
     a.sock.write("POST /prvo HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\n\r\n");
     const b = await povezi(port); // druga povezava keep-alive, trenutno brez zahtevka
     b.sock.write("GET /ogrevanje HTTP/1.1\r\nHost: x\r\n\r\n");
-    while (!/ok$/.test(b.prejeto())) await cakaj(5);
+    await dokler(() => /ok$/.test(b.prejeto()));
     globalThis.__z.zaustavi("SIGTERM");
     // Nova zahteva na prvi povezavi (pipelining) med zaustavljanjem.
     a.sock.write("POST /novo HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\n\r\n");
     await cakaj(50);
     sprosti();
     await konec;
-    while (!a.sock.destroyed && !/\r\n\r\n.*\r\n\r\n/s.test(a.prejeto())) await cakaj(5);
+    await dokler(() => a.sock.destroyed || /\r\n\r\n.*\r\n\r\n/s.test(a.prejeto()));
     const odg = a.prejeto();
     const [prvi, drugi = ""] = odg.split(/(?=HTTP\/1\.1 )/);
     assert.match(prvi, /^HTTP\/1\.1 200/);
@@ -160,36 +169,39 @@ test("REV-SRV-001: ovita pot, ki jo pokliče nova povezava med zaustavitvijo, od
   assert.equal(r.status, 503);
   assert.equal(r.headers.get("retry-after"), "60");
   assert.equal(r.headers.get("connection"), "close");
-  assert.equal((await r.json()).posodobitev, true);
+  assert.match(r.headers.get("content-type"), /^text\/plain/, "brez JSON: odjemalec pokaže »se posodablja« in tiho ponovi (public/restart-retry.js)");
   assert.equal(izvedeno, 0);
   server.close();
 });
 
-test("REV-SRV-001: Express, sinhrona pot: odgovor med zaustavitvijo ima »Connection: close« (oznaka pred zapisom glav)", async () => {
+test("REV-SRV-001: Express, odgovor v teku ob SIGTERM ima »Connection: close« (povezava keep-alive se ne nadaljuje)", async () => {
   const express = (await import("express")).default;
   const reg = ustvariOpravila();
   const app = express();
-  app.get("/sinhrono", (_req, res) => res.json({ ok: true }));
+  let sprosti;
+  const caka = new Promise((r) => (sprosti = r));
+  let zacel = false;
+  app.get("/pocasi", async (_req, res) => {
+    zacel = true;
+    await caka;
+    res.json({ ok: true });
+  });
   const server = app.listen(0, "127.0.0.1");
   await new Promise((r) => server.once("listening", r));
-  const koncajOpravilo = reg.zacni("plačilo"); // drži zaustavitev odprto
   let koda = null;
   const konec = new Promise((r) => {
     globalThis.__z = ustvariZaustavitev({ server, app, rokMs: 3000, cakajMs: 500, korakMs: 10, log: tih, izhod: (c) => r((koda = c)), opravila: reg });
   });
   try {
     const c = await povezi(server.address().port);
-    c.sock.write("GET /sinhrono HTTP/1.1\r\nHost: x\r\n\r\n");
-    while (!/\}$/.test(c.prejeto())) await cakaj(5);
-    assert.match(c.prejeto(), /connection: keep-alive/i, "pred zaustavitvijo keep-alive");
+    c.sock.write("GET /pocasi HTTP/1.1\r\nHost: x\r\n\r\n");
+    await dokler(() => zacel);
     globalThis.__z.zaustavi("SIGTERM");
-    // Povezava je bila ob SIGTERM mirujoča: zaprta takoj ali pa naslednji odgovor zapre povezavo.
-    const pred = c.prejeto().length;
-    c.sock.write("GET /sinhrono HTTP/1.1\r\nHost: x\r\n\r\n");
-    for (let i = 0; i < 100 && !c.sock.destroyed && c.prejeto().length === pred; i++) await cakaj(5);
-    const drugi = c.prejeto().slice(pred);
-    if (drugi) assert.match(drugi, /connection: close/i, drugi);
-    koncajOpravilo();
+    sprosti();
+    await dokler(() => /\}$/.test(c.prejeto()));
+    assert.match(c.prejeto(), /^HTTP\/1\.1 200/);
+    assert.match(c.prejeto(), /connection: close/i, c.prejeto());
+    await dokler(() => c.sock.destroyed || c.sock.readableEnded, 2000).catch(() => {});
     await konec;
     assert.equal(koda, 0);
     c.sock.destroy();
@@ -373,7 +385,7 @@ test("REV-SRV-002: pipelining in prekinjena povezava: zahtevki v vrsti se odšte
   const port = await poslusaj(server);
   const { sock } = await povezi(port);
   sock.write("GET /1 HTTP/1.1\r\nHost: x\r\n\r\nGET /2 HTTP/1.1\r\nHost: x\r\n\r\nGET /3 HTTP/1.1\r\nHost: x\r\n\r\n");
-  while (!drzi) await cakaj(5);
+  await dokler(() => drzi);
   assert.ok(sledenje.odprtih() >= 1);
   sock.destroy();
   for (let i = 0; i < 100 && sledenje.odprtih(); i++) await cakaj(5);
@@ -407,4 +419,28 @@ test("REV-SRV-001: tedenska poročila med zaustavitvijo ne zasedejo naslednjih p
     procesnaOpravila.ponastavi();
   }
   assert.equal(await api.sendWeeklyAll(), 2, "naslednji tek pošlje vsem");
+});
+
+test("REV-SRV-001: dnevna opravila plačil med zaustavitvijo ne zasedejo opomnikov; oznaka dneva se vrne za ponovni tek", async () => {
+  const { mountAccounts } = await import("../../server/accounts/index.js");
+  const { openDb } = await import("../../server/db.js");
+  const express = (await import("express")).default;
+  const store = openDb(":memory:");
+  const fetchFn = async () => ({ ok: true, status: 200, json: async () => ({ id: "e" }) });
+  const api = mountAccounts(express(), store, { accounts: true, scheduler: false, resendKey: "re_x", fetchFn, log: { error() {} } });
+  const cez3 = new Date(Date.now() + 3 * 864e5).toISOString().replace("T", " ").slice(0, 19);
+  store.db.prepare(`INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, email_verified_at, promo_until) VALUES ('a@p.si', 'x', 'v', 't', 'C1', '2026-01-01', ?)`).run(cez3);
+  const zjutraj = new Date();
+  zjutraj.setUTCHours(10, 0, 0, 0);
+  procesnaOpravila.zapri();
+  try {
+    const r = await api.billing.billingDaily(zjutraj);
+    assert.equal(r.promo_end, 0);
+    assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM email_log").get().n, 0, "nihče ni zaseden (ok = 0 se ne bi nikoli ponovil)");
+  } finally {
+    procesnaOpravila.ponastavi();
+  }
+  const r2 = await api.billing.billingDaily(zjutraj);
+  assert.ok(r2, "isti dan tek znova (oznaka dneva vrnjena)");
+  assert.equal(r2.promo_end, 1);
 });

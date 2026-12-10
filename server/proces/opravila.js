@@ -99,8 +99,11 @@ export function kotOpravilo(ime, handler, reg = opravila) {
   return (req, res, next) => {
     if (reg.zaprto) {
       res.shouldKeepAlive = false;
-      res.writeHead(503, { "Content-Type": "application/json; charset=utf-8", "Retry-After": "60" });
-      return res.end(JSON.stringify({ error: "Evklid se posodablja. Poskusi znova čez minuto.", posodobitev: true }));
+      // Brez JSON, kot 503 gostitelja med objavo: odjemalec (public/restart-retry.js, mobile/src/lib/api.ts) pokaže
+      // »… se posodablja« in zahtevo tiho ponovi; ponovitev je varna, ker se obdelava ni začela. Stripe in Google Play
+      // dogodek ob 503 dostavita znova.
+      res.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" });
+      return res.end("Strežnik se posodablja. Poskusi znova čez minuto.");
     }
     const koncaj = reg.zacni(ime);
     let r;
