@@ -8,6 +8,7 @@ import { WRONG_RULES, PARTIAL_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { dvoumenZapis } from "./naloga.js";
 import { relacijaNaloge } from "./resitev-naloge.js";
+import { TUTOR_NEVTRALNE } from "./sodba-oblika.js";
 
 export const korakEnacbeOn = () => process.env.EVKLID_KORAK_ENACBE === "1";
 
@@ -71,7 +72,7 @@ function relacija(del) {
 /**
  * Napačen prehod med zapisoma v istem koraku: sodba ali null. naloga: besedilo naloge (pogoj prepreči »izgubo«).
  */
-export async function korakEnacbe(text, { naloga = "", rok = Date.now() + 1500, cas = casCheck } = {}) {
+export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.now() + 1500, cas = casCheck } = {}) {
   const t = navaden(text).replace(/(\d)\.(?=\s)/g, "$1;");
   // sporočilo z nalogo (»Reši 2x = 6 in 3x = 12«): zapisi so lahko ločene naloge, ne izpeljava
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
@@ -128,13 +129,19 @@ export async function korakEnacbe(text, { naloga = "", rok = Date.now() + 1500, 
     const nal = relacijaNaloge(naloga);
     if (nal && nal.x === a.x) {
       const ok = async (p, q) => { const u = await cas("korak", [p, q, a.x, ""], { rok }); return u?.ok === true && ["ekvivalenca", "posledica"].includes(u.vrsta); };
-      if ((await ok(b.z, nal.z)) || (await ok(nal.z, b.z))) continue;
+      // rešena oblika (»x = 3«) je odgovor, ne primer: izgubljena rešitev ostane »nepopolno«
+      if ((!b.prosta && (await ok(b.z, nal.z))) || (await ok(nal.z, b.z))) continue;
     }
     if (i > 0 && rel[i - 1] && rel[i - 1].x === a.x && !rel[i - 1].prosta && !rel[i - 1].seznam && (await zdruzi(rel[i - 1], [a, b]))) continue;
     // prvi zapis je istovetnost (»(x + 1)^2 = x^2 + 2x + 1«), ne enačba: izgubljen »del« realne osi pri enačbah
     if (a.enacba && b.enacba && /manjka del rešitve/.test(r.why || "")) continue;
     // izguba le pri čisti nalogi z isto neznanko (enačba, ničle, stacionarne točke), brez pogoja in brez besedilne naloge
     // tujo rešitev pri logaritmu, korenu, ulomku ali absolutni vrednosti učenec zavrže namerno
+    // izguba le pri nalogi »Reši …« brez pogoja, brez možne tuje rešitve (ulomek, koren, logaritem, absolutna vrednost) in ob
+    // splošnem inštruktorjevem vprašanju (»Poišči največjo rešitev«, »x ≠ 0«, »\frac«, »Najprej poišči pozitivno«; 34. pregled)
+    const nalR = relacijaNaloge(naloga);
+    if (r.vrsta === "izguba" && (!nalR || /log|sqrt|Abs|\//.test(nalR.z) || /≠|\\|\)\s*:\s*\(|[\dx)]\s*:\s*[\dx(]|(?<!\p{L})(?:eno|ena|eni|koren\p{L}*|največ\p{L}*|najmanj\p{L}*|večj\p{L}*|manjš\p{L}*|celošt\p{L}*|sod\p{L}*|lih\p{L}*|različ\p{L}*|pozitiv\p{L}*|negativ\p{L}*|nenegativ\p{L}*)(?!\p{L})/iu.test(naloga) ||
+      !(String(tutor).match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase())) || /\$/.test(tutor))) return null;
     if (r.vrsta === "izguba" && (POGOJ_NALOGE.test(naloga) || MNOZICA_NALOGE.test(naloga) || BESEDILNA.test(naloga) || /log|ln|√|sqrt|\/|\|/.test(naloga) || !new RegExp(`(?<![a-zA-Z])${a.x}(?![a-zA-Z])`).test(naloga))) return null;
     const finding = `from the student's »${a.s}« does not follow »${b.s}«: ${r.why}`;
     if (r.vrsta === "izguba")

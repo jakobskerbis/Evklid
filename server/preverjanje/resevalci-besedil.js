@@ -241,6 +241,8 @@ function besednjakOk(n, r) {
 export function resiBesedilo(naloga) {
   const n = String(naloga || "").replace(/\s+/g, " ").replace(/[−–]/g, "-").trim();
   if (!n || n.length > 400 || /\$|\\/.test(n)) return null;
+  // tisočice (»1.200 €«, »1 200 €«) bralniki preberejo narobe: brez sodbe (34. pregled)
+  if (/\d[.\s]\d{3}(?!\d)/.test(n)) return null;
   // več vprašanj: brez sodbe
   if ((n.match(/\?/g) || []).length > 1 || (n.match(/(?<!\p{L})(?:izračunaj|določi|koliko|kolikšn\p{L}*)(?!\p{L})/giu) || []).length > 1) return null;
   for (const f of [ploscinaKot, trikotnik, odstotki, rast, statistika, hitrost]) {
@@ -268,12 +270,12 @@ const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L
 // inštruktorjevo vprašanje: namig o metodi ali splošno vprašanje (»Kako izračunaš aritmetično sredino?«, »Uporabi sinusni
 // izrek.«). Brez sodbe, ko vprašanje vsebuje števila ali izraze (»Koliko je 15 % od $102$?«), sprašuje po drugi količini
 // (»Kolikšna je razlika?«) ali po delu (»vsota«, »prvo leto«).
-const DELNA = /(?<!\p{L})(?:vsot\p{L}*|razlik\p{L}*|vmesn\p{L}*(?! kot)|prv\p{L}*|drug\p{L}*|del|dela|delu|polovic\p{L}*|kvadrat\p{L}*|kateremu|katera|katero|obresti|odstot\p{L}*|faktor\p{L}*|koeficient\p{L}*|osnov\p{L}*|višin\p{L}*|polmer\p{L}*|stranic\p{L}* [abc])(?!\p{L})/iu;
+const DELNA = /(?<!\p{L})(?:vsot\p{L}*|razlik\p{L}*|vmesn\p{L}*(?! kot)|prv\p{L}*|drug\p{L}*|del|dela|delu|polovic\p{L}*|kvadrat\p{L}*|kateremu|katera|katero|obresti|odstot\p{L}*|faktor\p{L}*|koeficient\p{L}*|osnov\p{L}*|višin\p{L}*|polmer\p{L}*|stranic\p{L}* [abc]|popust\p{L}*|ddv|davek|davk\p{L}*|kolikokrat|najprej\s+(?:izračunaj|določi|poišči|preračunaj)|čim|pomnož\p{L}*|množ\p{L}*|deli\p{L}*|delit\p{L}*|znižanj\p{L}*|podražit\p{L}*|zvišanj\p{L}*|sprememb\p{L}*|faktor|eksponent\p{L}*|potenc\p{L}*)(?!\p{L})/iu;
 function tutorDopusca(t, r) {
   const s = String(t || "").trim();
   if (!s) return true;
-  // $…$ le posamezna črka (»izračunaj $c$«, »po $t$ urah«)
-  if ([...s.matchAll(/\$([^$]*)\$/g)].some((m) => !/^\s*\\?[a-zA-Zαβγ]+\s*$/.test(m[1]) || m[1].trim().length > 6)) return false;
+  // $…$ le posamezna črka (»izračunaj $c$«, »po $t$ urah«), in to vprašana količina (»Izračunaj $r$« ni; 34. pregled)
+  if ([...s.matchAll(/\$([^$]*)\$/g)].some((m) => !/^\s*\\?[a-zA-Zαβγ]+\s*$/.test(m[1]) || m[1].trim().length > 6 || !(r.ime && r.ime.test(m[1].trim())))) return false;
   const brez = s.replace(/\$[^$]*\$/g, " x ");
   if (/[\d=<>+*/^√\\%€]/.test(brez)) return false;
   // vprašanje po količini: le po vprašani (»Kolikšna je povprečna hitrost?«)
@@ -330,7 +332,8 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
     if (r.enota && r.enota !== "%") {
       const re = enota(r.enota.replace("^2", "²").replace("^3", "³"));
       if (rc.u) {
-        if (!re || rc.u[0] !== re[0]) return null;
+        // druga enota iste dimenzije (»7 m/s« za 24 km/h): zaokrožitev v drugi enoti ne znamo presoditi (34. pregled)
+        if (!re || rc.u[0] !== re[0] || Math.abs(rc.u[1] - re[1]) > 1e-12 * Math.max(rc.u[1], re[1])) return null;
         s = (s * rc.u[1]) / re[1];
       }
     } else if (rc.u || (odstotek && r.enota !== "%")) return null;
@@ -347,14 +350,17 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   const d = Math.abs(s - v);
   const tolK = k >= 1 ? 1.01 * 10 ** -k : 1e-9 * Math.max(1, Math.abs(v));
   // potrditev: pravilna zaokrožitev (»6,24« za 6,245; »6,3« ni), napaka: dlje od enote zadnjega mesta
-  const tolP = k >= 1 ? 0.5 * 10 ** -k * (1 + 1e-9) + 1e-12 : tolK;
+  // polovica natanko (»1157,625« → »1157,62«) ni zanesljiva zaokrožitev: brez potrditve (34. pregled)
+  const tolP = k >= 1 ? 0.5 * 10 ** -k * (1 - 1e-6) : tolK;
   const celo = Math.abs(v - Math.round(v)) < 1e-9;
   const enako = k >= 1 ? d <= tolP : k === 0 ? (celo ? d < 1e-9 : false) : d <= 1e-9 * Math.max(1, Math.abs(v));
   const alt = (r.alt || []).some((a) => Math.abs(s - a) <= Math.max(tolK, 1e-9) || (k === 0 && Math.abs(s - a) <= 0.5));
   // celo število pri necelem rezultatu: zaokrožitev (»7,5« → »8«) ni napaka, drugo je
   const zaokrozeno = k === 0 && !celo && (Math.abs(d) < 0.5 || s === Math.round(v));
   const razlicno = !alt && !zaokrozeno && d > Math.max(tolK, 0.01 * Math.abs(v)) && !(r.sprememba && !smer && Math.abs(Math.abs(s) - Math.abs(v)) <= Math.max(tolK, 0.01 * Math.abs(v)));
-  if (!(enako && (imeOk || (enotaOk && r.enota)) && segStevil === 1) && !(razlicno && imeOk)) return null;
+  // napaka le ob imenu, ki ni splošna neznanka (»x = 100 €« je lahko popust; 34. pregled)
+  const imeNapaka = imeOk && !/^[xX]$/.test(ime.trim());
+  if (!(enako && (imeOk || (enotaOk && r.enota)) && segStevil === 1) && !(razlicno && imeNapaka)) return null;
   // mediana: veriga le »(a + b)/2« ali sama vrednost (»(2 + 4 + 6)/3 = 4« je povprečje)
   if (enako && r.opis === "mediana" && deli.slice(ime ? 1 : 0, -1).some((dd) => !/^\(\s*-?\d+(?:[.,]\d+)?\s*\+\s*-?\d+(?:[.,]\d+)?\s*\)\s*\/\s*2$/.test(dd))) return null;
   // vmesni račun mora uporabiti prave podatke (33. pregled): mediana le srednja dva po velikosti (sodo število podatkov),

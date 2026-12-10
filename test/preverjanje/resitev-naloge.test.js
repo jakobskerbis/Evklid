@@ -64,3 +64,9 @@ test("ovoj: naloga je le zadnje učenčevo sporočilo pred korakom", { skip }, a
     else process.env.EVKLID_RESITEV_NALOGE = prej;
   }
 });
+
+test("34. pregled: kandidati in izbrana rešitev v novi vrstici, razstavljen produkt: brez napačne sodbe", { skip }, async () => {
+  assert.equal(await sodi("x1 = 2, x2 = -1\nx = 2", "Reši √(x + 2) = x"), null);
+  assert.equal(await sodi("x1 = 2; x2 = -1; x = 2", "Reši √(x + 2) = x"), null);
+  assert.equal(await sodi("(x - 1)(x^2 - 5x + 6) = 0\nx = 1", "Reši x^3 - 6x^2 + 11x - 6 = 0"), null);
+});

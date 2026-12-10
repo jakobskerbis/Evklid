@@ -11,8 +11,10 @@ test.after(() => casStop());
 test("napačen prehod: napačno; izgubljena rešitev pri čisti enačbi: nepopolno", { skip }, async () => {
   for (const t of ["32 = 2^5, torej x + 1 = 5 in x = 6", "k^3 = 162/6 = 27, k = 9", "2^(-x) > 2^3, torej -x > 3 in x > -3", "8 - y = 5, y = -3"])
     assert.equal((await korakEnacbe(t, { rok: rok() }))?.wrong, true, t);
-  const k = await korakEnacbe("f'(x) = 3x^2 - 6x = 0, x = 2", { naloga: "Poišči stacionarne točke funkcije f(x) = x^3 - 3x^2 + 1.", rok: rok() });
+  // »nepopolno« le pri nalogi »Reši …« brez pogoja (34. pregled); pri stacionarnih točkah brez sodbe
+  const k = await korakEnacbe("x^2 - 3x = 0, x = 3", { naloga: "Reši enačbo x^2 = 3x.", rok: rok() });
   assert.equal(k?.partial, true);
+  assert.equal(await korakEnacbe("f'(x) = 3x^2 - 6x = 0, x = 2", { naloga: "Poišči stacionarne točke funkcije f(x) = x^3 - 3x^2 + 1.", rok: rok() }), null);
 });
 
 test("pravilen prehod, seznam rešitev, oznaka operacije, istovetnost, namerna izguba: brez sodbe", { skip }, async () => {
@@ -44,4 +46,14 @@ test("33. pregled: primeri razcepa (absolutna vrednost, analiza predznaka, bikva
     ["x^2 = 1, x^2 = 4", "Reši enačbo x^4 - 5x^2 + 4 = 0."],
     ["2^x = 1, 2^x = 4", "Reši enačbo 4^x - 5·2^x + 4 = 0."],
   ]) assert.equal(await korakEnacbe(t, { naloga, rok: rok() }), null, t);
+});
+
+test("34. pregled: izbira ene rešitve, možna tuja rešitev, inštruktor vodi k primeru: brez sodbe »nepopolno«", { skip }, async () => {
+  for (const [t, naloga, tutor = ""] of [
+    ["x^2 - 5x + 6 = 0, x = 3", "Poišči največjo rešitev enačbe x^2 - 5x + 6 = 0."],
+    ["x^2 - 2x = 0, x = 2", "Reši enačbo x^2 = 2x, x ≠ 0."],
+    ["x^2 - 1 = 0, x = -1", "Za katere x velja $\\frac{x^2-1}{x-1}=0$?"],
+    ["x + 2 = x^2, x = 2", "Reši enačbo koren iz (x + 2) = x."],
+    ["x^4 = 81, x = 3", "Reši enačbo x^4 = 81.", "Najprej poišči pozitivno rešitev."],
+  ]) assert.equal(await korakEnacbe(t, { naloga, tutor, rok: rok() }), null, t);
 });

@@ -40,12 +40,14 @@ const num = (s) => {
 
 function funkcije(naloga) {
   const out = {};
+  // odsekoma podana ali omejena funkcija (»2x + 1 za x < 0 in x² za x ≥ 0«, »za x ≥ 0«): brez branja (34. pregled)
+  if (/[<>≤≥≠]|(?<!\p{L})(?:sicer|odsek\p{L}*|definiran\p{L}*|definicijsk\p{L}*|območj\p{L}*|interval\p{L}*)(?!\p{L})|[{[\]]/u.test(naloga)) return out;
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([fgh])\s*\(\s*x\s*\)\s*=\s*([^\n;?]+?)(?=$|\n|;|\?|,\s|\.\s|\.$|\s(?:in|ter|na|za|pri|v|ter)\s)/g)) {
     const izraz = m[2].trim();
     // »log(x)« brez osnove je v šoli desetiški, SymPy pa naravni: brez sodbe (32. pregled)
     if (out[m[1]] !== undefined || dvoumenZapis(izraz) || /(?<![a-z_])(?:log|lg)(?!_)/.test(izraz) ||
       // »1/2x« (½·x ali 1/(2x)) in kotne funkcije (stopinje ali radiani) sta dvoumna (33. pregled)
-      /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
+      /\d\s*\/\s*\d+(?:[.,]\d+)?\s*[a-z(√]/.test(izraz) || /\^\s*\d+\s*\//.test(izraz) || /x\s*\^\s*\(?[^)\s]*x/.test(izraz) || /sin|cos|tan|tg|ctg|cot/.test(izraz) || /[a-wyzA-Z]/.test(izraz.replace(/sqrt|sin|cos|tan|ln|log|exp|e\^|pi/g, ""))) out[m[1]] = null;
     else out[m[1]] = izraz;
   }
   return out;
@@ -91,6 +93,8 @@ function zaporedje(naloga) {
 
 function vektorji(naloga) {
   const out = {};
+  // decimalna vejica v komponentah (»(1,5, 2)«) je dvoumna: brez branja (34. pregled)
+  if (/\(\s*[^)]*\d,\d/.test(naloga)) return { vek: out, tocke: {} };
   for (const m of naloga.matchAll(/(?<![a-zA-Z])(?:\\vec\{)?([a-z])\}?\s*=\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) out[m[1]] = m[2].split(/\s*,\s*/).map(Number);
   const tocke = {};
   for (const m of naloga.matchAll(/(?<![a-zA-Z])([A-Z])\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) tocke[m[1]] = m[2].split(/\s*,\s*/).map(Number);
@@ -113,11 +117,18 @@ function resnica(ime, ctx) {
     const a = num(m[3]);
     if (a === null) return null;
     const v = (t) => num(vstavi(f, t));
-    if (!m[2]) return { st: v(a) };
+    const fa = v(a);
+    // funkcija v točki ni definirana (»(x² − 1)/(x − 1)« pri 1): brez sodbe (34. pregled)
+    if (fa === null || !Number.isFinite(fa)) return null;
+    if (!m[2]) return { st: fa };
     // odvod numerično (sredinska razlika); potrditev le pri »lepih« vrednostih (spodaj)
     const h = 1e-4;
     const d1 = (t) => (v(t + h) - v(t - h)) / (2 * h);
-    const st = m[2].length === 1 ? d1(a) : (v(a + h) - 2 * v(a) + v(a - h)) / (h * h);
+    const st = m[2].length === 1 ? d1(a) : (v(a + h) - 2 * fa + v(a - h)) / (h * h);
+    // odvod v točki ne obstaja (»|x|« pri 0, »x|x|« drugi odvod pri 0): enostranska kvocienta se razlikujeta (34. pregled)
+    const levo = m[2].length === 1 ? (fa - v(a - h)) / h : (fa - 2 * v(a - h) + v(a - 2 * h)) / (h * h);
+    const desno = m[2].length === 1 ? (v(a + h) - fa) / h : (v(a + 2 * h) - 2 * v(a + h) + fa) / (h * h);
+    if (![levo, desno].every(Number.isFinite) || Math.abs(levo - desno) > 1e-2 * Math.max(1, Math.abs(st))) return null;
     return Number.isFinite(st) ? { st, priblizno: true } : null;
   }
   if ((m = /^([fgh])('{0,2})\((-?)x\)$/.exec(ime))) {

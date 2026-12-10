@@ -222,6 +222,11 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
     const r = resena(seg[j], nal.x);
     if (!r) break;
     kon.unshift(...r.map((u, i) => ({ ...u, loc: i ? "ali" : loc[j] })));
+    // nova vrstica brez veznika začne končni odgovor (»x1 = 2, x2 = -1\nx = 2«; 34. pregled)
+    if (loc[j] === "\n") {
+      j--;
+      break;
+    }
     if (/^(?:torej|zato|sledi|končno|potem|nato|→|⇒|=>)$/i.test(loc[j]) || /^\s*(?:torej|zato|sledi|končno|rešitev\s+je|rešitve\s+so|rešitvi\s+sta)(?!\p{L})/iu.test(seg[j])) {
       j--;
       break;
@@ -259,7 +264,11 @@ export async function resitevNaloge(text, { naloga = "", tutor = "", rok = Date.
   // podprimer (33. pregled): »Prvi faktor: x − 3 = 0, torej x = 3«, »p(1) = 0, torej x = 1«, »x2 = 2, x3 = 3« pri kubični;
   // sodba »napačno«/»nepopolno« le, ko je vse pred odgovorom enakovredno nalogi in so oznake 1 … n
   const oznake = kon.map((u) => u.oznaka).filter(Boolean).map(Number);
+  // ista vrednost dvakrat ali mešane oznake (»x1 = 2; x2 = -1; x = 2«): kandidati in izbrani odgovor skupaj (34. pregled)
+  if (vse.size < kon.length || (oznake.length && oznake.length < kon.length)) return null;
   if (PODPRIMER.test(t) || (oznake.length && (oznake.length < 2 || oznake.some((o, i) => o !== i + 1))) || !(await prejCisto(prej, nal, cas, rok))) return null;
+  // nepopolno le, ko je v koraku samo končni odgovor: pred njim razcep (»(x − 1)(x² − 5x + 6) = 0, x = 1«) je lahko podprimer
+  if (r.vrsta === "izguba" && prej.some((p) => /[=<>≤≥]/.test(p))) return null;
   if (r.vrsta === "izguba") {
     const finding = `the student's final answer »${zapis}« is incomplete for the task »${nal.s}«: ${r.why}`;
     return { verdict: { wrong: false, partial: true, finding, fact: null, how: "symbolic", status: "delno", vir: "sympy", izvor: "resitev",

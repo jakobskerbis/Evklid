@@ -63,3 +63,14 @@ test("33. pregled: vmesna količina, druga enačba v vprašanju, razdalja od izh
   assert.equal((await sodi("f(2) = 0", "Dana je funkcija f(x) = x^2 - 4. Izračunaj f(2)."))?.status, "pravilno");
   assert.equal((await sodi("s10 = 55", "V aritmetičnem zaporedju je a1 = 1 in d = 1. Izračunaj vsoto prvih 10 členov."))?.status, "pravilno");
 });
+
+test("34. pregled: odvod v točki brez odvoda, nedefinirana točka, odsekoma podana funkcija: brez sodbe", { skip }, async () => {
+  for (const [t, naloga] of [
+    ["f'(0) = 0", "f(x) = |x|. Izračunaj f'(0)."],
+    ["f'(1) = 1", "f(x) = (x^2 - 1)/(x - 1). Izračunaj f'(1)."],
+    ["f(3) = 7", "f(x) = 2x + 1 za x < 0 in x^2 za x ≥ 0. Izračunaj f(3)."],
+    ["f(5) = 11", "f(x) = 2x + 1 na intervalu [0, 3]. Izračunaj f(5)."],
+    ["f(9) = 3", "Dana je funkcija f(x) = x^1/2. Izračunaj f(9)."],
+  ]) assert.equal(await sodi(t, naloga), null, t);
+  assert.equal((await sodi("f'(2) = 12", "Dana je funkcija f(x) = x^3. Izračunaj f'(2)."))?.status, "pravilno");
+});

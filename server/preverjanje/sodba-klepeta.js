@@ -29,7 +29,7 @@ export async function sodbaKlepeta(args) {
   const tutor = args.prevTutorText || "";
   const v =
     (racuniKorakaOn() ? racuniKoraka(args.text) : null) ||
-    (korakEnacbeOn() ? await korakEnacbe(args.text, opts) : null) ||
+    (korakEnacbeOn() ? await korakEnacbe(args.text, { ...opts, tutor }) : null) ||
     (imenovaneOn() ? (await imenovane(args.text, { ...opts, tutor }))?.verdict : null) ||
     (resitevNalogeOn() && naloga ? (await resitevNaloge(args.text, { ...opts, tutor }))?.verdict : null) ||
     (resevalciBesedilOn() && naloga ? (await besedilnaNaloga(args.text, { ...opts, tutor }))?.verdict : null);

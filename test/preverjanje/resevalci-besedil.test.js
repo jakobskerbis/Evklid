@@ -69,3 +69,11 @@ test("33. pregled: pogoj z besedami, dodatna poved, ena pot, napačna metoda: br
   assert.equal(await sodi("x̄ = (2 + 8)/2 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."), null);
   assert.equal((await sodi("x̄ = (2 + 4 + 6 + 8)/4 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."))?.status, "pravilno");
 });
+
+test("34. pregled: tisočice v nalogi, namig o vmesni količini, druga enota: brez sodbe", { skip }, async () => {
+  assert.equal(resiBesedilo("Po znižanju za 20 % stane 1.200 €. Koliko je stal prej?"), null);
+  assert.equal(resiBesedilo("Po znižanju za 20 % stane 1 200 €. Koliko je stal prej?"), null);
+  assert.equal(await sodi("x = 100 €", "Televizor stane 500 €. Cena se zniža za 20 %. Koliko stane zdaj?", "Najprej izračunaj popust."), null);
+  assert.equal(await sodi("x = 100 €", "Televizor stane 500 €. Cena se zniža za 20 %. Koliko stane zdaj?"), null);
+  assert.equal(await sodi("x = 11 €", "Izdelek stane z DDV (22 %) 61 €. Koliko stane brez DDV?", "Najprej izračunaj DDV."), null);
+});
