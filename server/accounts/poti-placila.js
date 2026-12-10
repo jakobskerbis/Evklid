@@ -18,6 +18,7 @@ import { mountPodari } from "../placila/podari.js";
 import { parentFromMeta, unmatchedRecorder } from "./ponoven-id.js";
 import { appMark } from "../mobile/trgovina.js";
 import { PAID } from "./skupno.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 export function namestiPlacila(app, ctx) {
   const {
@@ -45,7 +46,7 @@ export function namestiPlacila(app, ctx) {
     return c.id;
   }
 
-  app.post("/api/billing/checkout", json, async (req, res) => {
+  app.post("/api/billing/checkout", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const p = req.parent;
     if (specialOf(p)) return res.status(409).json({ error: "Ta račun ima v pilotu poln paket brezplačno, zato naročnina ni potrebna.", pilot: true });
@@ -96,10 +97,10 @@ export function namestiPlacila(app, ctx) {
       log.error?.("[evklid] Stripe checkout:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
   // Nadgradnja na višjo stopnjo: Stripe zaračuna razliko za preostanek obdobja takoj (always_invoice), dostop je takoj.
-  app.post("/api/billing/upgrade", json, async (req, res) => {
+  app.post("/api/billing/upgrade", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     // j še nima s.p.: nadgradnja s proracijo samo v testnem načinu Stripa (EVKLID_STRIPE_LIVE_UPGRADE=1 jo vklopi).
     if (!stripe.testMode && env.EVKLID_STRIPE_LIVE_UPGRADE !== "1") return res.status(503).json({ error: "Nadgradnja trenutno ni na voljo." });
@@ -152,9 +153,9 @@ export function namestiPlacila(app, ctx) {
       log.error?.("[evklid] Stripe nadgradnja:", err.message);
       res.status(502).json({ error: "Nadgradnja ni uspela. Poskusi znova." });
     }
-  });
+  }));
 
-  app.post("/api/billing/portal", async (req, res) => {
+  app.post("/api/billing/portal", kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const p = req.parent;
     if (!p.stripe_customer_id) return res.status(400).json({ error: "Naročnine še nimaš." });
@@ -167,7 +168,7 @@ export function namestiPlacila(app, ctx) {
       log.error?.("[evklid] Stripe portal:", err.message);
       res.status(502).json({ error: "Strani za upravljanje naročnine ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
   // opts.noFallback: brez prehoda na drugo naročnino (garancija: vrnjena so vsa plačila); opts.retry: napaka seznama
   // naročnin se vrže naprej (webhook odgovori 500 in Stripe dogodek pošlje znova); opts.adopt: notranji prehod.
@@ -251,7 +252,7 @@ export function namestiPlacila(app, ctx) {
   // Največ en klic Stripa na 5 s za istega starša (vrnitev v aplikacijo po plačilu, public/pay-ui.js
   // watchReturnFromPay, in več zavihkov hkrati); vmes stanje iz baze.
   const syncedAt = new Map();
-  app.post("/api/billing/sync", async (req, res) => {
+  app.post("/api/billing/sync", kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const now = Date.now();
     const id = req.parent.id;
@@ -264,7 +265,7 @@ export function namestiPlacila(app, ctx) {
       log.error?.("[evklid] Stripe sync:", err.message);
     }
     res.json(accountView(req, getParent(req.parent.id)));
-  });
+  }));
 
   // Priporočilo: ko povabljeni prvič plača, oba dobita mesec brezplačno.
   async function giveFreeMonth(p) {
@@ -517,7 +518,7 @@ export function namestiPlacila(app, ctx) {
   // Oznaka prevzema dogodka Stripe (točka A7) in čas, po katerem velja prevzem za opuščen.
   const PREVZEM = "v obdelavi";
   const PREVZEM_MS = 5 * 60 * 1000;
-  app.post("/api/stripe/webhook", express.raw({ type: "*/*", limit: "1mb" }), async (req, res) => {
+  app.post("/api/stripe/webhook", express.raw({ type: "*/*", limit: "1mb" }), kotOpravilo("webhook Stripe", async (req, res) => {
     const raw = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : "";
     if (!verifyWebhook(raw, req.get("stripe-signature"), webhookSecret)) return res.status(400).json({ error: "Neveljaven podpis." });
     let event;
@@ -557,7 +558,7 @@ export function namestiPlacila(app, ctx) {
       if (id) db.prepare("UPDATE billing_events SET error = ? WHERE id = ? AND error = ?").run(`napaka: ${String(err.message).slice(0, 290)}`, id, oznaka);
       res.status(500).json({ error: "Napaka pri obdelavi." });
     }
-  });
+  }));
 
   return { maybeRewardReferral, withdrawals, billing, gifts, guarantee, podari };
 }
