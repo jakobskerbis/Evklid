@@ -1115,10 +1115,8 @@ async function oknaVsi(p) {
 }
 
 async function okna(p, label) {
-  // Spodnji list je pravilo naprave, ne oznake toka: okna.js sheetMode (ozko ali dotik). iPad Pro ležeče (1366 × 1024,
-  // dotik) gre po toku »racunalnik« (posnetki-naprave.cjs tokZa), aplikacija pa tam pravilno odpre list (7. 12. 2026:
-  // pričakovano »okno« je padlo, odprt list je zaprl pot vsem nadaljnjim korakom, 42 težav).
-  const sheet = await p.evaluate(() => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches);
+  // Spodnji list je pravilo naprave (okna.js sheetMode); ležeča tablica ima od 10. 12. 2026 okna kot računalnik (j).
+  const sheet = await p.evaluate(() => matchMedia("(max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px)").matches);
   await tab(p, "chat");
   // Skrbnik (računalnik s strežnikom): »Prijavi napako« v glavi klepeta; brez opisa opozori, z opisom pošlje.
   await click(p, "#chat-bug", { wait: 150 });
@@ -1340,7 +1338,9 @@ async function examsView(p, label) {
     if ((await p.locator(".pv.op [data-op-ch]").first().getAttribute("aria-pressed")) !== "true") throw new Error("naša pola: dotik ne izbere odgovora");
   }
   await screen(p, `nasa-pola-izbira-${label}`);
-  await click(p, ".pv.op [data-op-finish]", { wait: 300 });
+  const t0 = Date.now(); // na dotik izris rešitev pole SŠ zasede stran 3–5 s (UX-173): daljši rok, da pola ne zapre poti naprej
+  await click(p, ".pv.op [data-op-finish]", { wait: 300, timeout: 20000 });
+  if (Date.now() - t0 > 2500) notes.push(`naša pola (${label}): »Preveri rešitve« ${((Date.now() - t0) / 1000).toFixed(1)} s (UX-173)`);
   await expectVisible(p, ".pv.op .op-sol", "naša pola: rešitve na koncu");
   await screen(p, `nasa-pola-resitve-${label}`);
   await p.keyboard.press("Escape");

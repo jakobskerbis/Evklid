@@ -1,7 +1,7 @@
 // Posnetki in dimni test na več napravah za zunanji pregled (j, 25. 11. 2026, R3 v »Evklid – zunanji pregled«).
 // Za vsako napravo (pokončno in ležeče) zažene scripts/preveri-aplikacijo.cjs z --zaslon na svojem preizkusnem
 // strežniku (začasna baza, vzorčni odgovori inštruktorja, brez pravih API-klicev in brez produkcije). Tok izbere
-// isto pravilo kot aplikacija (public/style.css, spodnja vrstica): do 760 px ali dotik do 1240 px → »telefon«,
+// isto pravilo kot aplikacija (public/style.css, spodnja vrstica): do 760 px ali dotik do 1240 px pokončno ali do 600 px visoko → »telefon«,
 // sicer »računalnik«. Vsaka naprava teče v svetli in temni temi, z meritvami (--meritve).
 // Nato preveri tipkovnico (Tab: je fokus viden?) in pisalo (dogodki pointerType »pen« na platnu za risanje,
 // le delno: Playwright pravega pisala nima) ter zapiše kazalo.html in POVZETEK.md za recenzenta.
@@ -49,8 +49,9 @@ for (const n of NAPRAVE) {
   for (const tema of TEME)
     for (const [lega, w, h] of lege) ZAGONI.push({ ...n, id: `${n.ime}${lega}-${tema}`, lega: lega ? lega.slice(1) : "", tema, w, h });
 }
-// Isto pravilo kot public/style.css (»spodnja vrstica«): telefon do 760 px, tablica na dotik do 1240 px.
-const tokZa = (z) => (z.w <= 760 || (z.dotik && z.w <= 1240) ? "telefon" : "racunalnik");
+// Isto pravilo kot public/style.css (»spodnja vrstica«): telefon do 760 px, tablica na dotik do 1240 px pokončno ali do
+// 600 px visoka (ležeč telefon); ležeča tablica je kot računalnik (j, 10. 12. 2026).
+const tokZa = (z) => (z.w <= 760 || (z.dotik && z.w <= 1240 && (!(z.w > z.h) || z.h <= 600)) ? "telefon" : "racunalnik");
 // Slovenska množina: mn(1, ["težava", "težavi", "težave", "težav"]) → »1 težava«.
 const mn = (n, o) => `${n} ${o[n % 100 === 1 ? 0 : n % 100 === 2 ? 1 : n % 100 === 3 || n % 100 === 4 ? 2 : 3]}`;
 const TEZAV = ["težava", "težavi", "težave", "težav"];

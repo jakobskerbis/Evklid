@@ -260,3 +260,25 @@ dialog:has(> .tk:not([hidden])) { margin-bottom: calc(var(--tk-h, 0px) + var(--t
 .tk-moje-hint { grid-column: 1 / -1; align-self: center; padding: 4px 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
 .tk-k.moje.del { gap: 4px; color: var(--tk-del, #d14343); } /* --danger ni v /3d (3d.css html.k3-stran) */
 .tk-k.moje.del > span[aria-hidden] { font-weight: 800; margin-right: 4px; }
+
+/* Cilji dotika na zaslonu na dotik (UX-158, merilo TAB-3): zavihki plasti (123, ABC, f(x), Σ), ⌄, dejanja naloge v vrstici
+   zavihkov, podzavihki in čipi enot so bili visoki 30–36 px (Σ širok 31 px). Telefon vsaj 40 px, tablica 44 px kot tipke.
+   Podzavihki plasti Kem so 4 px nižji, da je ta plast enako visoka kot druge (tipkovnica ne skače). Ležeč telefon
+   (do 500 px visok) ohrani nižje zavihke: tam mora biti vsaka plast cela ob strani (640 × 360). */
+@media (pointer: coarse) and (min-height: 501px) {
+  .tk-tabs { min-height: 40px; }
+  .tk-tab, .tk-hide { min-height: 40px; min-width: 40px; }
+  .tk-tabs .tk-k.dej { min-height: 40px; height: 40px; }
+  .tk-subtab:not(.tk-sub2 > *), .tk-chip { min-height: 40px; }
+  .tk-rows[data-layer="kem"] .tk-subtab { min-height: 36px; }
+  /* Σ → Kemija: vrsta skupin Σ je zdaj 40 px, zato so tipke 2 px nižje (260 px kot druge plasti). */
+  .tk-multi .tk-rows[data-kem="sym"] .tk-k { height: 40px; min-height: 40px; }
+}
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 600px) {
+  .tk-tabs { min-height: 44px; }
+  .tk-tab, .tk-hide { min-height: 44px; min-width: 44px; }
+  .tk-tabs .tk-k.dej { min-height: 44px; height: 44px; }
+  .tk-subtab:not(.tk-sub2 > *), .tk-chip, .tk-chip.unit { min-height: 44px; }
+  .tk-rows[data-layer="kem"] .tk-subtab { min-height: 40px; }
+  .tk-multi .tk-rows[data-kem="sym"] .tk-k { height: 52px; min-height: 52px; }
+}
