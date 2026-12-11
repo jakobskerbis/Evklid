@@ -2,6 +2,7 @@
 import { ADULT_AGE } from "./accounts/age.js";
 import "./env.js";
 import { createPomnilnik } from "./jedro/pomnilnik.js";
+import { smePodrobno, javnoStanje } from "./jedro/stanje-dostop.js";
 import { mountMeritevPoObjavi } from "./pilot/meritev-po-objavi.js";
 import express from "express";
 import helmet from "helmet";
@@ -379,9 +380,8 @@ export function createApp(store, opts = {}) {
   const pomnilnik = createPomnilnik({ zacni: opts.pomnilnik !== false });
   app.locals.pomnilnik = pomnilnik;
   const stanje = (cas = casStanje(), ai = zdravje?.ai() ?? null) => ({ id: INSTANCE, razlicica: version, datoteke: filesVersion(), aktivni: activity.active, mirujeMs: activity.lastSend ? Date.now() - activity.lastSend : null, gorMs: Math.round(process.uptime() * 1000), posta: accounts?.mailer?.status?.() ?? null, kopije: backups?.status() ?? null, kopijeZunaj: cloudBackups?.status() ?? null, preverjanjeKopij: backupChecks?.status() ?? null, pdfUcbenika: app.locals.pdfStore?.status() ?? null, pomnilnik: pomnilnik.stanje(), aiStrosek: aiCostAlert?.status() ?? null, varnostniPregled: varnostStanje(app.locals.usage), sifriranje: encryptionOn(), mock: isMockMode(), ai, zagoni: zdravje?.zagoni() ?? null, disk: zdravje?.disk() ?? null, pilot: zdravje?.pilot() ?? null, cas, preverjevalniki: stanjePreverjevalnikov({ cas, ai }) });
-  app.get("/healthz/stanje", (_req, res) => {
-    res.set("Cache-Control", "no-store");
-    res.json(stanje());
+  app.get("/healthz/stanje", (req, res) => {
+    res.set("Cache-Control", "no-store").json(smePodrobno(req) ? stanje() : javnoStanje(stanje())); // SEC-003
   });
   // Javni alarm za drugi monitor UptimeRobot (server/jedro/zdravje.js razlogiAlarma): 200 »ok« ali 503 s kratkimi kodami
   // (baza, ai, posta, kopije, disk, pomnilnik, zagon, varnost) brez podrobnosti; podrobnosti so v /healthz/stanje.
@@ -1613,10 +1613,8 @@ export function createApp(store, opts = {}) {
           if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
-            if (k.prvo) {
-              taskMsg = k.taskMsg;
-              firstPre = k.pre;
-            }
+            taskMsg = k.taskMsg; // AUDIT-188: tudi naloga, ki jo SymPy prepozna med pogovorom (opomba, verdictNoteSafe)
+            if (k.prvo) firstPre = k.pre;
           }
         } catch (e) {
           console.warn(`[evklid] sodba s SymPy ni uspela: ${e?.message || e}`);
