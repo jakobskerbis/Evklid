@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Astronavt na Mednarodni vesoljski postaji (ISS) vdihne pol litra zraka. Zrak v kabini ima tlak $1{,}0 \cdot 10^5\,\mathrm{Pa}$ in temperaturo približno $300\,\mathrm{K}$, tako kot na Zemlji. S plinsko enačbo dobiš $n = \dfrac{pV}{RT} \approx 2{,}0 \cdot 10^{-5}\,\mathrm{kmol}$, kar je približno $1{,}2 \cdot 10^{22}$ molekul.
+Astronavt na Mednarodni vesoljski postaji (ISS) vdihne pol litra zraka. Zrak v kabini ima tlak $1{,}0 \cdot 10^5\,\mathrm{Pa}$ in temperaturo približno $300\,\mathrm{K}$, tako kot na Zemlji. S plinsko enačbo dobiš $n = pV/(RT) \approx 2{,}0 \cdot 10^{-5}\,\mathrm{kmol}$, kar je približno $1{,}2 \cdot 10^{22}$ molekul.
 
 Je to veliko? Vesolje je staro približno $4{,}4 \cdot 10^{17}\,\mathrm{s}$. Če bi od velikega poka štel eno molekulo na sekundo, bi do danes preštel manj kot desettisočinko molekul iz enega samega vdiha.
 
@@ -13,22 +13,22 @@ Iz gibanja teh drobnih delcev vseeno izračunamo, kaj pomeni temperatura, koliko
 
 ## Razlaga
 
-**1. Koliko delcev je v telesu.** En kilomol snovi vsebuje $N_A = 6{,}02 \cdot 10^{26}$ delcev (atomov ali molekul). Telo z maso $m$ iz snovi z molsko maso $M$ ima $n = \dfrac{m}{M}$ kilomolov, zato je število delcev
+**1. Koliko delcev je v telesu.** En kilomol snovi vsebuje $N_A = 6{,}02 \cdot 10^{26}$ delcev (atomov ali molekul). Telo z maso $m$ iz snovi z molsko maso $M$ ima $n = m/M$ kilomolov, zato je število delcev
 
 $$N = \frac{m N_A}{M}$$
 
-Molsko maso pišemo v $\mathrm{kg/kmol}$; številka je enaka kot v $\mathrm{g/mol}$ (železo $56$, voda $18$, helij $4$). Kozarec z $18\,\mathrm{g} = 0{,}018\,\mathrm{kg}$ vode ima $0{,}001\,\mathrm{kmol}$, torej $6{,}02 \cdot 10^{23}$ molekul.
+Molsko maso pišemo v $\mathrm{kg/kmol}$; številka je enaka kot v $\mathrm{g/mol}$ (železo $56$, voda $18$, helij $4$). Požirek z $18\,\mathrm{g} = 0{,}018\,\mathrm{kg}$ vode ima $0{,}001\,\mathrm{kmol}$, torej $6{,}02 \cdot 10^{23}$ molekul.
 
 *Kratek preizkus:* koliko atomov je v $12\,\mathrm{g}$ ogljika ($M = 12\,\mathrm{kg/kmol}$)? Odgovor: $6{,}02 \cdot 10^{23}$, ker je to spet tisočinka kilomola.
 
-**2. Kako velik je atom.** V trdnini ali kapljevini se atomi skoraj dotikajo. En kilomol zavzame prostornino $\dfrac{M}{\rho}$, kjer je $\rho$ gostota. Ker je v njem $N_A$ atomov, pride na en atom
+**2. Kako velik je atom.** V trdnini ali kapljevini se atomi skoraj dotikajo. En kilomol zavzame prostornino $M/\rho$, kjer je $\rho$ gostota. Ker je v njem $N_A$ atomov, pride na en atom
 
-$$V_1 = \frac{M}{\rho N_A}$$
+$$V_0 = \frac{M}{\rho N_A}$$
 
-Atom si predstavljaj v kocki s stranico $d$, kot kaže slika. Potem je $V_1 = d^3$, premer atoma pa je približno $d = \sqrt[3]{V_1}$.
+Atom si predstavljaj v kocki s stranico $d$, kot kaže slika. Potem je $V_0 = d^3$, premer atoma pa je približno $d = \sqrt[3]{V_0}$.
 
 :::risba skica
-opis: Devet enako velikih krogov v treh vrstah in treh stolpcih, ki se dotikajo. En krog je obdan s črtkanim kvadratom s stranico d. Ob strani je napis V₁ = d³.
+opis: Devet enako velikih krogov v treh vrstah in treh stolpcih, ki se dotikajo. En krog je obdan s črtkanim kvadratom s stranico d. Ob strani je napis V₀ = d³.
 območje: 0; 0 .. 6; 4
 enota: 40
 krog: 1; 1 | 0,5 | modra
@@ -42,11 +42,11 @@ krog: 2; 3 | 0,5 | modra
 krog: 3; 3 | 0,5 | modra
 pravokotnik: 2,5; 1,5 .. 3,5; 2,5 | oranžna črtkano
 puščica: 4; 1,5 -> 4; 2,5 | d | desno
-napis: 4,9; 3,3 | V_1 = d^3 | sredina
-podnapis: Vsak atom »zasede« kocko s prostornino V₁ = d³.
+napis: 4,9; 3,3 | V_0 = d^3 | sredina
+podnapis: Vsak atom »zasede« kocko s prostornino V₀ = d³.
 :::
 
-Za vodo dobimo $V_1 = 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$. Atomi in majhne molekule so veliki okoli $10^{-10}\,\mathrm{m}$ ($0{,}1\,\mathrm{nm}$). To je le ocena velikostnega reda: atomi niso kocke, med njimi so vrzeli.
+Za vodo dobimo $V_0 = 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$. Atomi in majhne molekule so veliki okoli $10^{-10}\,\mathrm{m}$ ($0{,}1\,\mathrm{nm}$). To je le ocena velikostnega reda: atomi niso kocke, med njimi so vrzeli.
 
 V plinu pri sobnih pogojih zavzame kilomol okoli $25\,\mathrm{m^3}$, voda pa le $0{,}018\,\mathrm{m^3}$. Prostornina na molekulo je okoli $1400$-krat večja, razdalje pa okoli $\sqrt[3]{1400} \approx 11$-krat. V **idealnem plinu** so molekule zato drobne kroglice, ki med trki ne delujejo druga na drugo.
 
@@ -55,9 +55,9 @@ Zlato ima precej večjo gostoto kot železo ($19\,300$ proti $7870\,\mathrm{kg/m
 ---
 Ne. Za zlato je
 
-$$V_1 = \frac{197\,\mathrm{m^3}}{19\,300 \cdot 6{,}02 \cdot 10^{26}}$$
+$$V_0 = \frac{197\,\mathrm{m^3}}{19\,300 \cdot 6{,}02 \cdot 10^{26}}$$
 
-$$V_1 \approx 1{,}7 \cdot 10^{-29}\,\mathrm{m^3}$$
+$$V_0 \approx 1{,}7 \cdot 10^{-29}\,\mathrm{m^3}$$
 
 za železo pa $1{,}2 \cdot 10^{-29}\,\mathrm{m^3}$. Atom zlata je celo nekoliko večji ($d \approx 2{,}6 \cdot 10^{-10}\,\mathrm{m}$ proti $2{,}3 \cdot 10^{-10}\,\mathrm{m}$). Gostota je velika zato, ker je atom zlata zelo težak, ne ker bi bil majhen.
 :::
@@ -66,9 +66,9 @@ za železo pa $1{,}2 \cdot 10^{-29}\,\mathrm{m^3}$. Atom zlata je celo nekoliko 
 
 $$\overline{W}_k = \frac{3}{2} k T$$
 
-Ta enačba je na prilogi. Konstanta $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ je **Boltzmannova konstanta** (v lekciji o plinski enačbi $k_B$). To je plinska konstanta, preračunana na eno molekulo: $k = \dfrac{R}{N_A}$. Pri $300\,\mathrm{K}$ je $\overline{W}_k = 6{,}2 \cdot 10^{-21}\,\mathrm{J}$, enako za helij, dušik in ogljikov dioksid.
+Ta enačba je na prilogi. Konstanta $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ je **Boltzmannova konstanta** (v lekciji o plinski enačbi $k_B$). To je plinska konstanta, preračunana na eno molekulo: $k = R/N_A$. Pri $300\,\mathrm{K}$ je $\overline{W}_k = 6{,}2 \cdot 10^{-21}\,\mathrm{J}$, enako za helij, dušik in ogljikov dioksid.
 
-Lažje molekule so zato hitrejše. Iz $\overline{W}_k = \dfrac{m_0 v^2}{2}$, kjer je $m_0 = \dfrac{M}{N_A}$ masa ene molekule, dobiš značilno hitrost molekule. Za dušik pri $300\,\mathrm{K}$ je okoli $520\,\mathrm{m/s}$, hitreje od zvoka. Temperatura je torej mera za povprečno kinetično energijo molekul; pri absolutni ničli bi gibanje zamrlo.
+Lažje molekule so zato hitrejše. Iz $\overline{W}_k = m_0 v^2/2$, kjer je $m_0 = M/N_A$ masa ene molekule, dobiš značilno hitrost molekule. Za dušik pri $300\,\mathrm{K}$ je okoli $520\,\mathrm{m/s}$, hitreje od zvoka. Temperatura je torej mera za povprečno kinetično energijo molekul; pri absolutni ničli bi gibanje zamrlo.
 
 V simulaciji spodaj »Hitrost molekul in temperatura« ohladi snov na $-200\,^\circ\mathrm{C}$, nato jo segrej na $200\,^\circ\mathrm{C}$. Absolutna temperatura naraste s $73\,\mathrm{K}$ na $473\,\mathrm{K}$, okoli $6{,}5$-krat. Za toliko naraste povprečna kinetična energija, povprečna hitrost pa le okoli $2{,}5$-krat ($\sqrt{6{,}5}$).
 
@@ -78,11 +78,15 @@ V simulaciji spodaj »Hitrost molekul in temperatura« ohladi snov na $-200\,^\c
 
 $$W_n = \frac{3}{2} N k T$$
 
-Ker je $Nk = nR$ in $n = \dfrac{m}{M}$, velja tudi
+Ker je $Nk = nR$ in $n = m/M$, velja tudi
 
 $$W_n = \frac{3}{2}\,\frac{m}{M}\,R T$$
 
-Odvisna je samo od temperature in količine plina, ne od tlaka ali prostornine. Dvoatomne molekule (dušik, kisik, zato tudi zrak) se pri sobni temperaturi še vrtijo. Zato imajo več notranje energije: $W_n = \dfrac{5}{2}\,\dfrac{m}{M}\,R T$. Povprečna kinetična energija premega gibanja je še vedno $\dfrac{3}{2} kT$.
+Odvisna je samo od temperature in količine plina, ne od tlaka ali prostornine. Dvoatomne molekule (dušik, kisik, zato tudi zrak) se pri sobni temperaturi še vrtijo. Zato imajo več notranje energije:
+
+$$W_n = \frac{5}{2}\,\frac{m}{M}\,R T$$
+
+Povprečna kinetična energija premega gibanja je še vedno $3kT/2$.
 
 :::premisli
 Plin v valju počasi stisnemo, da njegova temperatura ostane enaka. Na plinu smo opravili delo. Ali se mu je notranja energija povečala?
@@ -103,11 +107,11 @@ opis: Diagram p–V z dvema izotermama. Na vodoravni osi je prostornina V v litr
 x: 0 .. 4 | 1 | V [L]
 y: 0 .. 5 | 1 | p [10^5 Pa]
 lik: 1; 0 -> 1; 2 -> 1,25; 1,6 -> 1,5; 1,333 -> 1,75; 1,143 -> 2; 1 -> 2; 0 | modra
-f: 2/x | modra debelo | 0,5 .. 4
-f: 4/x | rdeča črtkano | 0,8 .. 4
+f: 2/x | modra debelo | 0,5 .. 3,7
+f: 4/x | rdeča črtkano | 0,8 .. 3,7
 točka: 1; 2 | A | desno
 točka: 2; 1 | B | nad
-napis: 3,5; 0,3 | T_1 | sredina
+napis: 3,3; 0,95 | T_1 | sredina
 napis: 2,9; 2 | T_2 = 2T_1 | sredina
 podnapis: Izotermna razširitev od A do B: osenčena ploščina je velikost dela, Q = −A.
 :::
@@ -124,15 +128,23 @@ Pri vseh treh je $\Delta W_n = m c_v \Delta T$ (točka 6), pri izotermni torej $
 
 **6. Specifični toploti plina (višja raven).** Pri trdninah in kapljevinah velja $Q = m c \Delta T$. Pri plinu pa je toplota za isto segrevanje odvisna od tega, ali se plin pri tem razpenja.
 
-*Stalna prostornina.* Plin ne opravi dela ($A = 0$), vsa toplota gre v notranjo energijo. Za enoatomni plin je $Q = \Delta W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,R\,\Delta T$. To zapišemo kot $Q = m c_v \Delta T$, kjer je **specifična toplota pri stalni prostornini**
+*Stalna prostornina.* Plin ne opravi dela ($A = 0$), vsa toplota gre v notranjo energijo. Za enoatomni plin je
+
+$$Q = \Delta W_n = \frac{3}{2}\,\frac{m}{M}\,R\,\Delta T$$
+
+To zapišemo kot $Q = m c_v \Delta T$, kjer je **specifična toplota pri stalni prostornini**
 
 $$c_v = \frac{3R}{2M}$$
 
-*Stalni tlak.* Plin se pri segrevanju razširi in opravi delo. Iz $pV = \dfrac{m}{M}RT$ pri stalnem $p$ sledi $p\,\Delta V = \dfrac{m}{M}R\,\Delta T$, zato je $A = -\dfrac{m}{M}R\,\Delta T$. Toplota mora pokriti še to delo: $Q = \Delta W_n - A$. Tako dobimo **specifično toploto pri stalnem tlaku** $c_p$, za katero velja
+*Stalni tlak.* Plin se pri segrevanju razširi in opravi delo. Iz $pV = nRT$ z $n = m/M$ pri stalnem $p$ sledi $p\,\Delta V = nR\,\Delta T$, zato je $A = -nR\,\Delta T$. Notranja energija je odvisna le od temperature, zato je tudi tu $\Delta W_n = m c_v \Delta T$. Toplota mora pokriti še delo, $Q = \Delta W_n - A$:
+
+$$Q = m c_v \Delta T + \frac{m}{M} R\,\Delta T$$
+
+To zapišemo kot $Q = m c_p \Delta T$, kjer je **specifična toplota pri stalnem tlaku** $c_p$. Iz zgornje vrstice sledi
 
 $$c_p - c_v = \frac{R}{M}$$
 
-Za enoatomni plin je $c_p = \dfrac{5R}{2M}$. Za helij to da $c_v \approx 3120\,\mathrm{J/(kg\,K)}$ in $c_p \approx 5190\,\mathrm{J/(kg\,K)}$. Za dvoatomni plin je $c_v = \dfrac{5R}{2M}$ in $c_p = \dfrac{7R}{2M}$; za zrak ($M = 29\,\mathrm{kg/kmol}$) to da $716$ in $1003\,\mathrm{J/(kg\,K)}$, izmerjeno je $718$ in $1005\,\mathrm{J/(kg\,K)}$.
+Za enoatomni plin je $c_p = 5R/(2M)$. Za helij to da $c_v \approx 3120\,\mathrm{J/(kg\,K)}$ in $c_p \approx 5190\,\mathrm{J/(kg\,K)}$. Za dvoatomni plin je $c_v = 5R/(2M)$ in $c_p = 7R/(2M)$; za zrak ($M = 29\,\mathrm{kg/kmol}$) to da $716$ in $1003\,\mathrm{J/(kg\,K)}$, izmerjeno je $718$ in $1005\,\mathrm{J/(kg\,K)}$.
 
 Ker je notranja energija odvisna samo od temperature, velja $\Delta W_n = m c_v \Delta T$ pri vsaki spremembi idealnega plina, tudi pri izobarni.
 
@@ -146,7 +158,7 @@ Košček železnega meteorita ima maso $56\,\mathrm{g}$. Gostota železa je $787
 **Iščemo:** število atomov $N$ in premer atoma $d$
 
 :::formula
-$N = \dfrac{m N_A}{M}$, $V_1 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_1}$
+$N = \dfrac{m N_A}{M}$, $V_0 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_0}$
 :::
 
 **Rešitev:**
@@ -159,9 +171,9 @@ $N = \dfrac{m N_A}{M}$, $V_1 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_1}$
    $$N = 6{,}02 \cdot 10^{23}$$
 3. Prostornina na atom:
 
-   $$V_1 = \frac{56\,\mathrm{m^3}}{7870 \cdot 6{,}02 \cdot 10^{26}}$$
+   $$V_0 = \frac{56\,\mathrm{m^3}}{7870 \cdot 6{,}02 \cdot 10^{26}}$$
 
-   $$V_1 \approx 1{,}18 \cdot 10^{-29}\,\mathrm{m^3}$$
+   $$V_0 \approx 1{,}18 \cdot 10^{-29}\,\mathrm{m^3}$$
 4. Tretji koren je lažji, če eksponent razdeliš s $3$: $1{,}18 \cdot 10^{-29} = 11{,}8 \cdot 10^{-30}$, $\sqrt[3]{11{,}8} \approx 2{,}28$ in $\sqrt[3]{10^{-30}} = 10^{-10}$.
 5. Odgovor: košček ima $6{,}02 \cdot 10^{23}$ atomov, premer atoma železa je približno $2{,}3 \cdot 10^{-10}\,\mathrm{m}$.
 
@@ -208,7 +220,7 @@ $\Delta W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,R\,\Delta T$, $A = -\dfrac{m}{M}R\,\De
 
 **Rešitev:**
 
-1. Količina helija: $n = \dfrac{0{,}40}{4}\,\mathrm{kmol} = 0{,}10\,\mathrm{kmol}$.
+1. Količina helija: $n = m/M = 0{,}10\,\mathrm{kmol}$.
 2. Notranja energija je odvisna le od temperature:
 
    $$\Delta W_n = 1{,}5 \cdot 0{,}10 \cdot 8310 \cdot 20$$
@@ -224,12 +236,12 @@ $\Delta W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,R\,\Delta T$, $A = -\dfrac{m}{M}R\,\De
    $$Q = 24\,930\,\mathrm{J} + 16\,620\,\mathrm{J}$$
 
    $$Q = 41\,550\,\mathrm{J} \approx 41{,}6\,\mathrm{kJ}$$
-5. Preverba s $c_p = \dfrac{5R}{2M} \approx 5194\,\mathrm{J/(kg\,K)}$: $Q = m c_p \Delta T \approx 41{,}6\,\mathrm{kJ}$.
+5. Preverba: $c_p = 5R/(2M)$ je približno $5194\,\mathrm{J/(kg\,K)}$, zato je $Q = m c_p \Delta T \approx 41{,}6\,\mathrm{kJ}$.
 6. Odgovor: notranja energija naraste za $24{,}9\,\mathrm{kJ}$, helij prejme delo $A \approx -16{,}6\,\mathrm{kJ}$ (to pomeni, da $16{,}6\,\mathrm{kJ}$ dela odda), Sonce mu da $41{,}6\,\mathrm{kJ}$ toplote. V togi jeklenki bi za isto segrevanje zadoščalo $24{,}9\,\mathrm{kJ}$.
 
 ### Primer 4 – zdaj ti: zračna črpalka na postaji (višja raven)
 
-V valju črpalke na postaji sta $2{,}0\,\mathrm{L}$ zraka pri tlaku $1{,}0 \cdot 10^5\,\mathrm{Pa}$. Bat počasi potisnemo, da ima zrak le še $1{,}0\,\mathrm{L}$, temperatura pa ostane $300\,\mathrm{K}$. Merilnik pokaže, da je zrak pri tem prejel $139\,\mathrm{J}$ dela. Kolikšen je končni tlak in koliko toplote zrak izmenja z okolico?
+V valju črpalke na postaji sta $2{,}0\,\mathrm{L}$ zraka pri tlaku $1{,}0 \cdot 10^5\,\mathrm{Pa}$. Bat počasi potisnemo, da ima zrak le še $1{,}0\,\mathrm{L}$, temperatura pa ostane $300\,\mathrm{K}$. Pri tem zrak prejme $139\,\mathrm{J}$ dela. Kolikšen je končni tlak in koliko toplote zrak izmenja z okolico?
 
 **Podatki:** $V_1 = 2{,}0\,\mathrm{L}$, $p_1 = 1{,}0 \cdot 10^5\,\mathrm{Pa}$, $V_2 = 1{,}0\,\mathrm{L}$, $T = 300\,\mathrm{K}$ stalna, $A = 139\,\mathrm{J}$
 **Iščemo:** tlak $p_2$ in toploto $Q$
@@ -240,7 +252,7 @@ $p_1 V_1 = p_2 V_2$, $A + Q = \Delta W_n$ z $\Delta W_n = 0$
 
 **Rešitev:**
 
-1. Izotermna sprememba, $p_2 = \dfrac{p_1 V_1}{V_2}$:
+1. Izotermna sprememba, $p_2 = p_1 V_1/V_2$:
 
    $$p_2 = \frac{1{,}0 \cdot 10^5 \cdot 2{,}0}{1{,}0}\,\mathrm{Pa}$$
 
@@ -256,22 +268,20 @@ $Q = -A = -139\,\mathrm{J}$. Zrak odda okolici $139\,\mathrm{J}$ toplote, prav t
 
 ## Pogoste napake
 
-- **»Težje molekule imajo večjo kinetično energijo.«** Pri isti temperaturi imajo vse molekule enako povprečno kinetično energijo $\dfrac{3}{2} kT$. Težja molekula ima enako energijo pri manjši hitrosti.
-- **Temperatura v stopinjah Celzija.** V $\overline{W}_k = \dfrac{3}{2} kT$ in $W_n = \dfrac{3}{2}\,\dfrac{m}{M}RT$ je $T$ absolutna temperatura. Z $27\,^\circ\mathrm{C}$ namesto $300\,\mathrm{K}$ dobiš enajstkrat premalo.
+- **»Težje molekule imajo večjo kinetično energijo.«** Pri isti temperaturi imajo vse molekule enako povprečno kinetično energijo $3kT/2$. Težja molekula ima enako energijo pri manjši hitrosti.
+- **Temperatura v stopinjah Celzija.** V $\overline{W}_k = 3kT/2$ in $W_n = 3mRT/(2M)$ je $T$ absolutna temperatura. Z $27\,^\circ\mathrm{C}$ namesto $300\,\mathrm{K}$ dobiš enajstkrat premalo.
 - **»Izotermno pomeni brez toplote.«** Brez izmenjave toplote je adiabatna sprememba ($Q = 0$). Pri izotermni se ne spremeni notranja energija, toplota pa teče: $Q = -A$.
 - **Kilomoli in moli skupaj.** $M$ v $\mathrm{kg/kmol}$ zahteva $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$ in $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$. Mešanje da rezultat, ki je tisočkrat napačen.
 - **$\Delta W_n = m c_p \Delta T$ pri stalnem tlaku.** S $c_p$ izračunaš toploto. Notranja energija se pri vsaki spremembi spremeni za $m c_v \Delta T$; razlika je delo.
 
 ## Povzetek
 
-- **Število delcev** v masi $m$:
-$$N = \frac{m N_A}{M}$$ $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$, $M$ v $\mathrm{kg/kmol}$.
-- **Velikost atoma** oceniš iz $V_1 = \dfrac{M}{\rho N_A}$ in $d \approx \sqrt[3]{V_1}$; atomi merijo okoli $10^{-10}\,\mathrm{m}$.
-- **Povprečna kinetična energija** molekule:
-$$\overline{W}_k = \frac{3}{2} k T$$ $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$, $T$ v kelvinih.
-- **Notranja energija** enoatomnega idealnega plina: $W_n = \dfrac{3}{2}NkT = \dfrac{3}{2}\dfrac{m}{M}RT$; odvisna je le od temperature.
+- **Število delcev** v masi $m$: $N = m N_A/M$, kjer je $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$, $M$ v $\mathrm{kg/kmol}$.
+- **Velikost atoma** oceniš iz $V_0 = M/(\rho N_A)$ in $d \approx \sqrt[3]{V_0}$; atomi merijo okoli $10^{-10}\,\mathrm{m}$.
+- **Povprečna kinetična energija** molekule: $\overline{W}_k = 3kT/2$, kjer je $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$, $T$ v kelvinih.
+- **Notranja energija** enoatomnega idealnega plina: $W_n = 3NkT/2$ ali $W_n = 3mRT/(2M)$; odvisna je le od temperature.
 - **Izotermna sprememba:** $\Delta W_n = 0$, zato $Q = -A$.
-- **Specifični toploti:** $c_p - c_v = \dfrac{R}{M}$; enoatomni plin $c_v = \dfrac{3R}{2M}$, dvoatomni $\dfrac{5R}{2M}$.
+- **Specifični toploti:** $c_p - c_v = R/M$; enoatomni plin $c_v = 3R/(2M)$, dvoatomni $5R/(2M)$.
 - Pri vsaki spremembi: $\Delta W_n = m c_v \Delta T$.
 
 ## Drugače: Na sliki
@@ -309,11 +319,11 @@ Hitrejše molekule močneje zadevajo stene, zato je tlak večji. Če se posoda p
 
 ## Drugače: Bolj natančno
 
-**Od kod $\dfrac{3}{2}kT$.** Ko seštejemo sunke molekul, ki se odbijajo od sten posode, dobimo $pV = \dfrac{2}{3}N\overline{W}_k$. Plinska enačba v obliki $pV = NkT$ pove isto stvar z merljivo temperaturo. Primerjava obeh zapisov da $\overline{W}_k = \dfrac{3}{2}kT$.
+**Od kod $3kT/2$.** Ko seštejemo sunke molekul, ki se odbijajo od sten posode, dobimo $pV = 2N\overline{W}_k/3$. Plinska enačba v obliki $pV = NkT$ pove isto stvar z merljivo temperaturo. Primerjava obeh zapisov da $\overline{W}_k = 3kT/2$.
 
-**Prostostne stopnje.** Vsak neodvisen način gibanja molekule ima v povprečju $\dfrac{1}{2}kT$ energije. Premo gibanje v treh smereh da $\dfrac{3}{2}kT$. Dvoatomna molekula se lahko vrti še okoli dveh osi, zato ima $\dfrac{5}{2}kT$. Nihanje atomov v molekuli se oglasi šele pri visokih temperaturah. Razmerje $\kappa = \dfrac{c_p}{c_v}$ je za enoatomni plin $\dfrac{5}{3}$, za dvoatomni $\dfrac{7}{5}$.
+**Prostostne stopnje.** Vsak neodvisen način gibanja molekule ima v povprečju $kT/2$ energije. Premo gibanje v treh smereh da $3kT/2$. Dvoatomna molekula se lahko vrti še okoli dveh osi, zato ima $5kT/2$. Nihanje atomov v molekuli se oglasi šele pri visokih temperaturah. Razmerje $\kappa = c_p/c_v$ je za enoatomni plin $5/3$, za dvoatomni $7/5$.
 
-**Delo pri izotermni spremembi.** Krivulja $pV = \text{konst.}$ ni ravna, zato ploščine pod njo ne izračunaš s pravokotnikom. Z višjo matematiko dobimo $|A| = p_1 V_1 \ln\dfrac{V_1}{V_2}$; v Primeru 4 je $200\,\mathrm{J} \cdot \ln 2 \approx 139\,\mathrm{J}$. Na maturi je delo pri izotermi navadno podano ali ga oceniš iz ploščine na grafu.
+**Delo pri izotermni spremembi.** Krivulja $pV = \text{konst.}$ ni ravna, zato ploščine pod njo ne izračunaš s pravokotnikom. Z višjo matematiko dobimo $|A| = p_1 V_1 \ln(V_1/V_2)$; v Primeru 4 je $200\,\mathrm{J} \cdot \ln 2 \approx 139\,\mathrm{J}$. Na maturi je delo pri izotermi navadno podano ali ga oceniš iz ploščine na grafu.
 
 ## Preveri se
 
@@ -321,28 +331,28 @@ Hitrejše molekule močneje zadevajo stene, zato je tlak večji. Če se posoda p
 = 2 kg | 0,01
 ~ 2000 | Delil si z $N_A$ za mol ($6{,}02 \cdot 10^{23}$), $M$ pa vzel v $\mathrm{kg/kmol}$. S kilomoli: $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$.
 ~ 0,125 | Količino $n = 0{,}5\,\mathrm{kmol}$ si delil z $M$. Masa je $m = nM$.
-> $n = \dfrac{N}{N_A} = \dfrac{3{,}01 \cdot 10^{26}}{6{,}02 \cdot 10^{26}}\,\mathrm{kmol} = 0{,}5\,\mathrm{kmol}$, $m = nM = 0{,}5 \cdot 4\,\mathrm{kg} = 2\,\mathrm{kg}$.
+> $n = N/N_A = 0{,}5\,\mathrm{kmol}$, $m = nM = 0{,}5 \cdot 4\,\mathrm{kg} = 2\,\mathrm{kg}$.
 
 ? Oceni premer atoma aluminija. Gostota aluminija je $2700\,\mathrm{kg/m^3}$, molska masa $27\,\mathrm{kg/kmol}$. Rezultat vpiši v nanometrih.
 = 0,26 nm | 0,02
 ~ 0,026 | $M$ si vzel v $\mathrm{kg/mol}$ ($0{,}027$), $N_A$ pa na kilomol. Prostornina je zato tisočkrat premajhna.
 ~ 0,017 | To je prostornina na atom v $\mathrm{nm^3}$. Premer je tretji koren te prostornine.
-> $V_1 = \dfrac{27}{2700 \cdot 6{,}02 \cdot 10^{26}}\,\mathrm{m^3} \approx 1{,}66 \cdot 10^{-29}\,\mathrm{m^3}$, $d \approx \sqrt[3]{V_1} \approx 2{,}6 \cdot 10^{-10}\,\mathrm{m} = 0{,}26\,\mathrm{nm}$.
+> $V_0 = M/(\rho N_A) = 27/(2700 \cdot 6{,}02 \cdot 10^{26})\,\mathrm{m^3} \approx 1{,}66 \cdot 10^{-29}\,\mathrm{m^3}$, $d \approx \sqrt[3]{V_0} \approx 2{,}6 \cdot 10^{-10}\,\mathrm{m} = 0{,}26\,\mathrm{nm}$.
 
 ? V posodi sta pomešana helij in dušik pri isti temperaturi. Kaj velja za povprečni kinetični energiji njunih molekul?
 - Dušikove molekule imajo večjo, ker so težje.
 ~ Večja masa pri isti energiji pomeni manjšo hitrost. Energijo določa le temperatura.
 + Enaki sta; helijeve molekule so zato hitrejše.
 - Helijeve molekule imajo večjo, ker so hitrejše.
-~ Helij je res hitrejši, a njegove molekule so lažje. Pri isti temperaturi je $\dfrac{m_0 v^2}{2}$ enak.
-> $\overline{W}_k = \dfrac{3}{2}kT$ je odvisna le od temperature. Lažja molekula ima pri enaki energiji večjo hitrost.
+~ Helij je res hitrejši, a njegove molekule so lažje. Pri isti temperaturi je $m_0 v^2/2$ enak.
+> $\overline{W}_k = 3kT/2$ je odvisna le od temperature. Lažja molekula ima pri enaki energiji večjo hitrost.
 
 ? Kolikšna je notranja energija $1{,}0\,\mathrm{kg}$ helija ($M = 4\,\mathrm{kg/kmol}$) pri $300\,\mathrm{K}$? Vpiši v kilojoulih.
 = 935 kJ | 5
-~ 623 | To je $nRT$. Kinetična energija enoatomnega plina je $\dfrac{3}{2}nRT$.
-~ 1558 | Uporabil si $\dfrac{5}{2}$, ki velja za dvoatomne molekule. Helij je enoatomen.
+~ 623 | To je $nRT$. Kinetična energija enoatomnega plina je $3nRT/2$.
+~ 1558 | Uporabil si $5/2$, ki velja za dvoatomne molekule. Helij je enoatomen.
 ~ 0,935 | $R$ si vzel za mol, $M$ pa v $\mathrm{kg/kmol}$. Vzemi $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$.
-> $W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,RT = 1{,}5 \cdot 0{,}25 \cdot 8{,}31 \cdot 10^3 \cdot 300\,\mathrm{J} \approx 935\,\mathrm{kJ}$.
+> $W_n = 1{,}5\,(m/M)\,RT = 1{,}5 \cdot 0{,}25 \cdot 8{,}31 \cdot 10^3 \cdot 300\,\mathrm{J} \approx 935\,\mathrm{kJ}$.
 
 ? Diagram $p$–$V$ kaže tri spremembe plina iz istega začetnega stanja Z. Pri kateri velja $\Delta W_n = 0$ in zato $Q = -A$?
 :::risba graf
@@ -366,29 +376,29 @@ napis: 2,3; 1,6 | 3 | sredina
 
 ? Za neki plin izmerimo $c_p = 5190\,\mathrm{J/(kg\,K)}$ in $c_v = 3120\,\mathrm{J/(kg\,K)}$. Kolikšna je njegova molska masa v $\mathrm{kg/kmol}$?
 = 4,0 kg/kmol | 0,1
-~ 1,6 | Delil si $R$ s $c_p$. Molsko maso da razlika: $M = \dfrac{R}{c_p - c_v}$.
+~ 1,6 | Delil si $R$ s $c_p$. Molsko maso da razlika: $M = R/(c_p - c_v)$.
 ~ 2,7 | Delil si $R$ s $c_v$. Uporabi razliko obeh specifičnih toplot.
 ~ 0,004 | Vzel si $R$ za mol. Z $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$ dobiš $M$ v $\mathrm{kg/kmol}$.
-> $M = \dfrac{R}{c_p - c_v} = \dfrac{8{,}31 \cdot 10^3}{2070}\,\mathrm{kg/kmol} \approx 4{,}0\,\mathrm{kg/kmol}$. To je helij.
+> $M = R/(c_p - c_v) = (8{,}31 \cdot 10^3 / 2070)\,\mathrm{kg/kmol} \approx 4{,}0\,\mathrm{kg/kmol}$. To je helij.
 
 ? Helij v balonu segrevamo pri stalnem tlaku. Kolikšen del dovedene toplote odda helij kot delo pri razpenjanju?
 - Nič, ker se tlak ne spremeni.
 ~ Delo ni odvisno od spremembe tlaka, ampak od spremembe prostornine: $A = -p\,\Delta V$.
 - $60\,\%$
-~ To je delež, ki ostane v notranji energiji: $\dfrac{c_v}{c_p} = \dfrac{3}{5}$.
+~ To je delež, ki ostane v notranji energiji: $c_v/c_p = 3/5$.
 + $40\,\%$
 - $100\,\%$
 ~ Vsa toplota gre v delo le pri izotermni spremembi. Tu se helij segreva, zato mu notranja energija naraste.
-> $Q = \dfrac{5}{2}nR\Delta T$, delo, ki ga plin odda, je $nR\Delta T$, torej $\dfrac{2}{5} = 40\,\%$ toplote. Ostalih $60\,\%$ poveča notranjo energijo (Primer 3: $16{,}6$ od $41{,}6\,\mathrm{kJ}$).
+> $Q = 5nR\,\Delta T/2$, delo, ki ga plin odda, je $nR\,\Delta T$, torej $2/5 = 40\,\%$ toplote. Ostalih $60\,\%$ poveča notranjo energijo (Primer 3: $16{,}6$ od $41{,}6\,\mathrm{kJ}$).
 
 :::simboli
 N | število delcev | N = \frac{m N_A}{M} | –
 m | masa telesa ali plina | | kg
 M | molska masa | | kg/kmol | ista številka kot v g/mol
-N_A | Avogadrovo število | | kmol^{-1} | $6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$
-V_1 | prostornina na en atom | V_1 = \frac{M}{\rho N_A} | m^3
+N_A | Avogadrova konstanta | | kmol^{-1} | $6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$
+V_0 | prostornina na en atom | V_0 = \frac{M}{\rho N_A} | m^3
 \rho | gostota snovi | | kg/m^3
-d | premer atoma (ocena) | d = \sqrt[3]{V_1} | m | okoli $10^{-10}\,\mathrm{m}$
+d | premer atoma (ocena) | d = \sqrt[3]{V_0} | m | okoli $10^{-10}\,\mathrm{m}$
 \overline{W}_k | povprečna kinetična energija molekule | \overline{W}_k = \frac{3}{2} k T | J
 k | Boltzmannova konstanta | k = \frac{R}{N_A} | J/K | $1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$
 T | absolutna temperatura | | K

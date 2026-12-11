@@ -7,7 +7,7 @@ stanje: osnutek
   - $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$, $M$ v kg/kmol
   - napaka: kilomoli in moli skupaj
 - Velikost atoma
-  - $V_1 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_1}$
+  - $V_0 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_0}$
   - okoli $10^{-10}\,\mathrm{m}$
   - le ocena velikostnega reda
 - Povprečna kinetična energija

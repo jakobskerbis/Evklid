@@ -351,7 +351,7 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4. Z zvezdico: 5.2.3, 10.2.5, 10.3.3,
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 17.1.1 | Velikost atoma | | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da – ocena iz gostote, molske mase in N_A: V₁ = M/(ρN_A), d ≈ ∛V₁, s skico (točka 2, Primer 1 z železom, »Premisli« z zlatom, vprašanje z aluminijem; 11. 12. 2026) |
+| 17.1.1 | Velikost atoma | | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da – ocena iz gostote, molske mase in N_A: V₀ = M/(ρN_A), d ≈ ∛V₀, s skico (točka 2, Primer 1 z železom, »Premisli« z zlatom, vprašanje z aluminijem; 11. 12. 2026) |
 | 17.1.2 | Število molekul ali atomov v dani masi čiste snovi | | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/plinska-enacba` | da – N = mN_A/M s kilomoli kot na prilogi (točka 1, Primer 1, obratno vprašanje z maso helija; 11. 12. 2026) |
 | 17.1.3 | Sestava atoma s periodnim sistemom | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 17.1.4 | Naboj in masa elektrona | | `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da |
