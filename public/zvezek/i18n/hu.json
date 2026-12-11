@@ -180,6 +180,7 @@
   "zv.calc.empty": "Írj be egy kifejezést.",
   "zv.calc.error": "Ezt nem tudom kiszámolni. Ellenőrizd a kifejezést.",
   "zv.calc.undefined": "Az eredmény nem értelmezett (például osztás 0-val).",
+  "zv.calc.matrix": "Önmagában a mátrixot nem számolom ki: írd így: det(…) vagy inverse(…). Mátrixműveleteket (szorzás, összeadás) még nem tudok.",
   "zv.calc.none": "Itt nincs mit kiszámolni vagy megrajzolni.",
   "zv.err.predmeti": "Ezen az oldalon már a legtöbb Evklid-bejegyzés van. Folytasd új oldalon.",
   "zv.angles": "Szögek",

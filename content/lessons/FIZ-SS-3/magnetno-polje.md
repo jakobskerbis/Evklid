@@ -44,17 +44,7 @@ Polje rišemo s **silnicami**. To so črte, na katere se tangentno postavljajo k
 
 Smer določiš s **pravilom desne roke**: žico objameš z desno roko, palec kaže v smeri toka, ukrivljeni prsti kažejo smer silnic.
 
-Slika v besedah, pogled od zgoraj na navpično žico, tok teče proti tebi (iz zaslona). Znak $(\bullet)$ je konica puščice toka, ki gleda vate:
-
-```
-      ←  ←
-   ↓        ↑
-   ↓   (•)  ↑
-   ↓        ↑
-      →  →
-```
-
-Puščice tečejo v nasprotni smeri urnega kazalca. Če tok teče v zaslon, se obrnejo.
+Poglejmo navpično žico od zgoraj, tok pa naj teče proti tebi, iz zaslona. Silnice so krožnice s središčem v žici, puščice na njih pa tečejo v nasprotni smeri urnega kazalca. Če tok teče v zaslon, se obrnejo in tečejo v smeri urnega kazalca.
 
 **4. Kolikšno je polje ravne žice.** Žici, po kateri teče tok, rečemo tudi **tokovodnik** ali vodnik s tokom. Meritve pokažejo dvoje. Polje je premo sorazmerno s tokom $I$ in obratno sorazmerno z razdaljo $r$ od žice:
 
@@ -77,6 +67,48 @@ Tuljavo raztegnemo na dvojno dolžino, število ovojev in tok ostaneta enaka. So
 ---
 Razpolovi se. Ovojev je enako, a so razporejeni na dvakrat daljši dolžini, zato je $\dfrac{N}{l}$ dvakrat manjši. Ista žica in isti tok ne zadoščata, šteje gostota navitja.
 :::
+
+**6. Trajni magneti, njihove silnice in Zemlja.** Vsak magnet ima dva pola, **severnega** (N) in **južnega** (S). Pola ne moreš ločiti: če magnet prelomiš, ima vsak kos spet oba pola. Za sile med magneti velja preprosto pravilo: **istoimenska pola se odbijata, raznoimenska se privlačita**. Bližje kot sta pola, večja je sila. Magnet privlači tudi nenamagneteno železo. V polju se železo samo namagneti tako, da je magnetu obrnjen raznoimenski pol.
+
+Silnice zunaj magneta izstopajo iz severnega pola in vstopajo v južnega. V magnetu se nadaljujejo od S do N, zato so sklenjene, brez začetka in konca.
+
+- **Paličasti magnet:** silnice gredo v lokih od N okoli magneta do S (slika spodaj). Ob polih so najgostejše, tam je polje najmočnejše. Podobno polje ima zunaj tuljava s tokom (točka 5).
+- **Podkvasti magnet:** to je paličasti magnet, upognjen v črko U, zato sta pola blizu skupaj in obrnjena drug proti drugemu. Med krakoma tečejo silnice skoraj vzporedno in enako gosto od N do S. Tam je polje skoraj **homogeno**, zato podkvasti magnet uporabimo, kadar potrebujemo enakomerno polje.
+- **Zemlja:** njeno polje je podobno polju velikega paličastega magneta v notranjosti. Severni pol kompasove igle kaže proti geografskemu severu. Ker se privlačita raznoimenska pola, je blizu geografskega severnega tečaja magnetni **južni** pol. Zunaj Zemlje tečejo silnice od juga proti severu. Pri nas niso vodoravne, ampak so nagnjene v tla za okoli $60^\circ$.
+
+:::risba skica
+opis: Paličasti magnet leži vodoravno, desno severni pol N, levo južni pol S. Nad magnetom in pod njim gredo po trije loki od N do S, največji do višine 5,5, najmanjši do 1,9. Ob osi gre silnica od N v desno in od leve v S. Puščice kažejo od N proti S. Ob polih so silnice najgostejše.
+območje: -6; -6 .. 6; 6
+enota: 24
+pravokotnik: 0; -0,5 .. 2; 0,5 | rdeča ozadje
+pravokotnik: -2; -0,5 .. 0; 0,5 | siva ozadje
+napis: 1; 0 | N | sredina
+napis: -1; 0 | S | sredina
+črta: 1,8; 0,5 -> 2; 1 -> 2,1; 1,4 -> 2,2; 1,9 -> 2,3; 2,4 -> 2,3; 2,9 -> 2,2; 3,4 -> 2,1; 3,9 -> 1,9; 4,3 -> 1,6; 4,7 -> 1,2; 5,1 -> 0,8; 5,3 -> 0,3; 5,4 -> 0; 5,5 -> -0,3; 5,4 -> -0,8; 5,3 -> -1,2; 5,1 -> -1,6; 4,7 -> -1,9; 4,3 -> -2,1; 3,9 -> -2,2; 3,4 -> -2,3; 2,9 -> -2,3; 2,4 -> -2,2; 1,9 -> -2,1; 1,4 -> -2; 1 -> -1,8; 0,5 | modra
+črta: 1,8; -0,5 -> 2; -1 -> 2,1; -1,4 -> 2,2; -1,9 -> 2,3; -2,4 -> 2,3; -2,9 -> 2,2; -3,4 -> 2,1; -3,9 -> 1,9; -4,3 -> 1,6; -4,7 -> 1,2; -5,1 -> 0,8; -5,3 -> 0,3; -5,4 -> 0; -5,5 -> -0,3; -5,4 -> -0,8; -5,3 -> -1,2; -5,1 -> -1,6; -4,7 -> -1,9; -4,3 -> -2,1; -3,9 -> -2,2; -3,4 -> -2,3; -2,9 -> -2,3; -2,4 -> -2,2; -1,9 -> -2,1; -1,4 -> -2; -1 -> -1,8; -0,5 | modra
+črta: 1,6; 0,5 -> 1,6; 1 -> 1,6; 1,5 -> 1,5; 2 -> 1,3; 2,4 -> 1; 2,9 -> 0,6; 3,1 -> 0,2; 3,3 -> 0; 3,3 -> -0,2; 3,3 -> -0,6; 3,1 -> -1; 2,9 -> -1,3; 2,4 -> -1,5; 2 -> -1,6; 1,5 -> -1,6; 1 -> -1,6; 0,5 | modra
+črta: 1,6; -0,5 -> 1,6; -1 -> 1,6; -1,5 -> 1,5; -2 -> 1,3; -2,4 -> 1; -2,9 -> 0,6; -3,1 -> 0,2; -3,3 -> 0; -3,3 -> -0,2; -3,3 -> -0,6; -3,1 -> -1; -2,9 -> -1,3; -2,4 -> -1,5; -2 -> -1,6; -1,5 -> -1,6; -1 -> -1,6; -0,5 | modra
+črta: 1,4; 0,5 -> 1,2; 1 -> 0,9; 1,4 -> 0,5; 1,7 -> 0,1; 1,9 -> 0; 1,9 -> -0,1; 1,9 -> -0,5; 1,7 -> -0,9; 1,4 -> -1,2; 1 -> -1,4; 0,5 | modra
+črta: 1,4; -0,5 -> 1,2; -1 -> 0,9; -1,4 -> 0,5; -1,7 -> 0,1; -1,9 -> 0; -1,9 -> -0,1; -1,9 -> -0,5; -1,7 -> -0,9; -1,4 -> -1,2; -1 -> -1,4; -0,5 | modra
+črta: 2; 0 -> 5,8; 0 | modra
+črta: -5,8; 0 -> -2; 0 | modra
+puščica: 0,5; 5,5 -> -0,5; 5,5 | | | modra
+puščica: 0,5; -5,5 -> -0,5; -5,5 | | | modra
+puščica: 4; 0 -> 5; 0 | | | modra
+puščica: -5; 0 -> -4; 0 | | | modra
+podnapis: Silnice zunaj magneta tečejo od severnega pola N k južnemu polu S.
+:::
+
+**7. Elektromagnet in rele.** Elektromagnet je tuljava z železnim jedrom (točka 5). Polje vklopiš in izklopiš s tokom, z večjim tokom ga okrepiš, z obratom toka zamenjaš pola. Zato ga najdeš v dvigalnem magnetu na odpadu (ko tok izklopiš, železo odpade), v električni ključavnici, zvoncu in releju.
+
+**Rele** je stikalo, ki ga sklene elektromagnet. Ima dva ločena kroga:
+
+1. V **krmilnem krogu** teče šibek tok, na primer iz stikala ali čipa, skozi tuljavo elektromagneta.
+2. Elektromagnet pritegne premično železno ploščico, **kotvo**.
+3. Kotva pritisne kontakta **delovnega kroga** skupaj. Po njem lahko teče velik tok, na primer v zaganjač avtomobila.
+4. Ko krmilni tok preneha, vzmet kotvo odmakne in delovni krog se prekine.
+
+Kroga nista električno povezana. Šibek tok vklaplja močnega le prek magnetne sile.
 
 ## Rešeni primeri
 
@@ -175,6 +207,8 @@ $r = 0{,}04\,\mathrm{m} = 4\,\mathrm{cm}$. Bližje od $4\,\mathrm{cm}$ polje ži
 - Okoli ravne žice so silnice koncentrične krožnice (pravilo desne roke): $B = \dfrac{\mu_0 I}{2\pi r}$, pada z $\dfrac{1}{r}$.
 - V dolgi tuljavi je polje homogeno: $B = \dfrac{\mu_0 N I}{l}$; šteje gostota navitja $\dfrac{N}{l}$.
 - $\mu_0 = 4\pi\cdot10^{-7}\,\mathrm{V\,s/(A\,m)}$; razdalje in dolžine vstavljaj v metrih.
+- **Magneti:** istoimenska pola se odbijata, raznoimenska privlačita; silnice zunaj magneta tečejo od N do S. Blizu geografskega severa je magnetni južni pol Zemlje.
+- **Elektromagnet** (tuljava z železnim jedrom) vklopiš s tokom; v releju šibek tok prek kotve sklene močan delovni krog.
 
 ## Drugače: Kot zgodba
 
@@ -261,6 +295,30 @@ Za tuljavo postopek ponovi v treh korakih:
 ~ 200 | Dolžino tuljave moraš vstaviti v metrih: $31{,}4\,\mathrm{cm} = 0{,}314\,\mathrm{m}$.
 ~ 2,0·10^3 | Gostoto polja moraš vstaviti v teslah: $8{,}0\,\mathrm{mT} = 8{,}0\cdot10^{-3}\,\mathrm{T}$.
 > $I = \dfrac{B l}{\mu_0 N} = \dfrac{8{,}0\cdot10^{-3}\,\mathrm{T} \cdot 0{,}314\,\mathrm{m}}{4\pi\cdot10^{-7}\,\mathrm{V\,s/(A\,m)} \cdot 1000} \approx 2{,}0\,\mathrm{A}$.
+
+? Paličasti magnet prelomiš na pol. Kosa pustiš obrnjena kot prej in prelomljena konca spet približaš. Kaj opaziš?
+- Konca se odbijata, ker sta oba »košček severnega pola«.
+~ Pola ne moreš ločiti. Vsak kos dobi na prelomu nov pol, in ta dva sta raznoimenska.
++ Konca se privlačita.
+- Konca ne delujeta drug na drugega, ker na prelomu ni pola.
+~ Vsak kos je spet cel magnet z N in S, tudi na prelomljenem koncu je pol.
+> Kos s prvotnim N dobi na prelomu S, kos s prvotnim S dobi na prelomu N. Raznoimenska pola se privlačita.
+
+? Severni pol kompasove igle kaže proti geografskemu severu. Kateri magnetni pol Zemlje je torej blizu geografskega severnega tečaja?
+- Severni magnetni pol, saj je tam geografski sever.
+~ Severni pol igle bi severni magnetni pol odbijal. Igla kaže tja, kjer je raznoimenski pol.
++ Južni magnetni pol.
+- Nobeden, Zemljino polje ima pola na ekvatorju.
+~ Zemljino polje je podobno polju paličastega magneta, ki leži približno v smeri osi vrtenja, zato sta pola blizu tečajev.
+> Raznoimenska pola se privlačita. Ker severni pol igle kaže na sever, je tam magnetni južni pol; zunaj Zemlje silnice tečejo od juga proti severu.
+
+? Šibek tok iz stikala na volanu mora vklopiti močan tok za zaganjač avtomobila. Kako to naredi rele?
+- Šibek tok steče skozi rele naprej v zaganjač in se tam ojača.
+~ Kroga releja nista električno povezana. Tok krmilnega kroga ostane v tuljavi.
++ Tok v tuljavi naredi elektromagnet, ki pritegne železno kotvo, ta pa sklene kontakta delovnega kroga.
+- Tok segreje tuljavo, ta se raztegne in pritisne kontakta skupaj.
+~ To je toplotno stikalo. Rele deluje z magnetno silo elektromagneta na železno kotvo.
+> Krmilni krog vodi tok skozi tuljavo z železnim jedrom; elektromagnet pritegne kotvo, ki sklene delovni krog. Ko tok preneha, vzmet kotvo odmakne.
 
 :::simboli
 B | gostota magnetnega polja | B = \dfrac{\mu_0\, I}{2\pi\, r} | T | v tuljavi B = μ₀ N I / l

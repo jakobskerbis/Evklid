@@ -39,17 +39,27 @@ function imenaVzorca(p, out) {
 }
 const ime = (n) => n.name ?? n.value;
 
-/** Razčleni en modul: { uvozi: [{ spec, vrstica, dinamicen, imena, privzeto }], izvozi: Set, zvezde: [spec], napaka }. */
+/** Razčleni en modul: { uvozi: [{ spec, vrstica, dinamicen, imena, privzeto }], izvozi: Set, zvezde: [spec], posredni: Map, napaka }. */
 export function razcleni(src) {
   let ast;
   try {
     ast = acorn.parse(src, { ecmaVersion: "latest", sourceType: "module", locations: true, allowHashBang: true, allowAwaitOutsideFunction: true });
   } catch (e) {
-    return { uvozi: [], izvozi: new Set(), zvezde: [], napaka: e.message };
+    return { uvozi: [], izvozi: new Set(), zvezde: [], posredni: new Map(), napaka: e.message };
   }
   const uvozi = [];
   const izvozi = new Set();
   const zvezde = [];
+  // Posredni izvozi: ime → { spec, ime } za export { a as b } from "spec" in za import { a } … export { a as b }
+  // (izvor imena je modul, iz katerega je uvoženo; ResolveExport sledi tej povezavi).
+  const posredni = new Map();
+  const uvozeno = new Map();
+  for (const s of ast.body)
+    if (s.type === "ImportDeclaration")
+      for (const x of s.specifiers) {
+        if (x.type === "ImportSpecifier") uvozeno.set(x.local.name, { spec: s.source.value, ime: ime(x.imported) });
+        else if (x.type === "ImportDefaultSpecifier") uvozeno.set(x.local.name, { spec: s.source.value, ime: "default" });
+      }
   for (const s of ast.body) {
     const vrstica = s.loc.start.line;
     if (s.type === "ImportDeclaration")
@@ -62,7 +72,11 @@ export function razcleni(src) {
         imenaVzorca(v.id, o);
         o.forEach((x) => izvozi.add(x));
       }
-      for (const sp of s.specifiers || []) izvozi.add(ime(sp.exported));
+      for (const sp of s.specifiers || []) {
+        izvozi.add(ime(sp.exported));
+        const vir = s.source ? { spec: s.source.value, ime: ime(sp.local) } : uvozeno.get(ime(sp.local));
+        if (vir) posredni.set(ime(sp.exported), vir);
+      }
       if (s.source) uvozi.push({ spec: s.source.value, vrstica, dinamicen: false, imena: s.specifiers.map((x) => ime(x.local)), privzeto: false });
     } else if (s.type === "ExportDefaultDeclaration") izvozi.add("default");
     else if (s.type === "ExportAllDeclaration") {
@@ -86,7 +100,7 @@ export function razcleni(src) {
     }
   };
   obisci(ast);
-  return { uvozi, izvozi, zvezde, napaka: null };
+  return { uvozi, izvozi, zvezde, posredni, napaka: null };
 }
 
 /**
@@ -111,20 +125,79 @@ export function zgradiGraf(root = ROOT, { koreni = KORENI } = {}) {
   return { moduli, obstaja };
 }
 
-// Videno velja za eno pot (ne za sosednje veje): romb export * (a → b, c → d) prešteje d po obeh vejah; krog samih
-// export * ne doda ničesar novega.
-function vsiIzvozi(moduli, f, videno = new Set()) {
+// Izvozi modula z izvorom imena (REV-SRV-006), po pravilih ES (ResolveExport): lastni izvozi (tudi export … from in
+// export * as ns) zasenčijo zvezde; izvor sledi posrednim izvozom (export { x } from, import + export { x });
+// dva export * as ns iz istega modula sta dvoumna (tako kot v Node/V8); isto ime iz dveh zvezd z različnim izvorom je dvoumno (uvoz tega imena je
+// SyntaxError ob nalaganju), enak izvor po dveh poteh (romb) ni. Videno velja za eno pot: krog samih export * ne doda
+// ničesar novega. Vrne null, če zvezda kaže na datoteko, ki ni modul ES (tega ne moremo presoditi).
+const potModula = (f, spec) => P.normalize(P.join(P.dirname(f), spec.replace(/[?#].*$/, "")));
+
+// Izvor imena: sledi posrednim izvozom do modula, kjer je ime definirano (paket ali datoteka, ki ni modul ES, je izvor
+// sama po sebi, npr. "node:fs#readFile"). aktivni = imena »modul#ime« na trenutni poti razreševanja (kot resolveSet v
+// ResolveExport, skupen obema funkcijama): ponovno srečano ime je krog in se ne razreši (null), zato se razreševanje vedno
+// konča. null pomeni, da ime ni na voljo (krog ali ga cilj nima); tak uvoz v Node vrže SyntaxError.
+function izvorImena(moduli, f, e, aktivni) {
+  const k = `${f}#${e}`;
+  if (aktivni.has(k)) return null;
+  aktivni = new Set(aktivni).add(k);
+  const vir = moduli.get(f)?.posredni?.get(e);
+  if (!vir) return k;
+  if (!vir.spec.startsWith(".")) return `${vir.spec}#${vir.ime}`;
+  const cilj = potModula(f, vir.spec);
+  if (!moduli.has(cilj)) return `${cilj}#${vir.ime}`;
+  if (moduli.get(cilj).izvozi.has(vir.ime)) return izvorImena(moduli, cilj, vir.ime, aktivni);
+  if (vir.ime === "default") return null; // default ne pride iz export *
+  const sub = izvoziZIzvorom(moduli, cilj, new Set(), aktivni);
+  return sub?.imena.get(vir.ime) ?? null;
+}
+
+function izvoziZIzvorom(moduli, f, videno = new Set(), aktivni = new Set()) {
   const m = moduli.get(f);
-  if (!m) return null; // ni modul ES: ne sodimo
-  if (videno.has(f)) return new Set();
+  if (!m) return null;
+  if (videno.has(f)) return { imena: new Map(), dvoumna: new Set() };
   videno = new Set(videno).add(f);
-  const s = new Set(m.izvozi);
-  for (const z of m.zvezde) {
-    const sub = vsiIzvozi(moduli, P.normalize(P.join(P.dirname(f), z)), videno);
-    if (!sub) return null;
-    for (const e of sub) if (e !== "default") s.add(e);
+  const imena = new Map();
+  for (const e of m.izvozi) {
+    const izvor = izvorImena(moduli, f, e, aktivni);
+    if (izvor) imena.set(e, izvor);
   }
-  return s;
+  const izZvezd = new Map();
+  const dvoumna = new Set();
+  for (const z of m.zvezde) {
+    const sub = izvoziZIzvorom(moduli, potModula(f, z), videno, aktivni);
+    if (!sub) return null;
+    for (const d of sub.dvoumna) if (!m.izvozi.has(d)) dvoumna.add(d);
+    for (const [e, izvor] of sub.imena) {
+      if (e === "default" || m.izvozi.has(e)) continue; // lastni izvoz zasenči zvezdo, tudi ko se sam ne razreši
+      if (izZvezd.has(e) && izZvezd.get(e) !== izvor) dvoumna.add(e);
+      else izZvezd.set(e, izvor);
+    }
+  }
+  for (const d of dvoumna) izZvezd.delete(d);
+  for (const [e, izvor] of izZvezd) imena.set(e, izvor);
+  return { imena, dvoumna };
+}
+
+/** Moduli z dvoumnimi imeni iz export * (dve zvezdi, različen izvor): ["datoteka: ime"]. */
+export function dvoumniIzvozi({ moduli }) {
+  const out = [];
+  for (const [f, m] of moduli) {
+    if (!m.zvezde.length) continue;
+    const r = izvoziZIzvorom(moduli, f);
+    if (r) for (const d of [...r.dvoumna].sort()) out.push(`${f}: ${d}`);
+  }
+  return out;
+}
+
+/** Uvozi imen, ki jih ni mogoče preveriti (export * vodi v datoteko, ki ni modul ES): ["datoteka:vrstica ← spec"]. */
+export function nepreverljiviUvozi({ moduli }) {
+  const out = [];
+  for (const [f, m] of moduli)
+    for (const u of m.uvozi) {
+      if (!u.cilj || !moduli.has(u.cilj) || (!u.imena.length && !u.privzeto)) continue;
+      if (!izvoziZIzvorom(moduli, u.cilj)) out.push(`${f}:${u.vrstica} ← ${u.spec}`);
+    }
+  return out;
 }
 
 /** Nerazrešeni relativni uvozi: ["datoteka:vrstica → spec"]. */
@@ -141,10 +214,10 @@ export function manjkajocaImena({ moduli }) {
   for (const [f, m] of moduli)
     for (const u of m.uvozi) {
       if (!u.cilj || !moduli.has(u.cilj)) continue;
-      const iz = vsiIzvozi(moduli, u.cilj);
-      if (!iz) continue;
-      for (const n of u.imena) if (!iz.has(n)) out.push(`${f}:${u.vrstica} {${n}} ← ${u.spec}`);
-      if (u.privzeto && !iz.has("default")) out.push(`${f}:${u.vrstica} {default} ← ${u.spec}`);
+      const r = izvoziZIzvorom(moduli, u.cilj);
+      if (!r) continue;
+      for (const n of u.imena) if (!r.imena.has(n)) out.push(`${f}:${u.vrstica} {${n}}${r.dvoumna.has(n) ? " (dvoumno: export *)" : ""} ← ${u.spec}`);
+      if (u.privzeto && !r.imena.has("default")) out.push(`${f}:${u.vrstica} {default} ← ${u.spec}`);
     }
   return out;
 }
@@ -209,10 +282,16 @@ export function cikliModulov({ moduli }, { dinamicni = false } = {}) {
   return komponente(g);
 }
 
-/** Področna mapa modula: server/<mapa>, server/(vrh), public/<mapa> …; test/ in scripts/ kot celota. */
+// Sestavni koren: server/app.js sestavi aplikacijo iz vseh področij, server/index.js jo zažene. Po namenu uvažata vse
+// in ju nihče ne uvaža (test »server/app.js uvaža v server/ samo server/index.js«), zato sta svoje vozlišče in ne
+// del server/(vrh), kjer so skupni moduli (db.js, env.js, brand.js …), ki jih uvažajo področja.
+export const SESTAVA = new Set(["server/app.js", "server/index.js"]);
+
+/** Področna mapa modula: server/<mapa>, server/(vrh), server/(sestava), public/<mapa> …; test/ in scripts/ kot celota. */
 export function podrocje(f) {
   const d = f.split("/");
   if (d[0] === "test" || d[0] === "scripts") return d[0];
+  if (SESTAVA.has(f)) return "server/(sestava)";
   return d.length > 2 ? `${d[0]}/${d[1]}` : `${d[0]}/(vrh)`;
 }
 
@@ -242,6 +321,54 @@ export function krozneMape(povezave) {
   return out.sort();
 }
 
+/** Graf področij (samo tista s predpono) iz povezavePodrocij: Map(a → [b]). */
+export function grafPodrocij(povezave, predpona = "server/") {
+  const g = new Map();
+  for (const k of povezave.keys()) {
+    const [a, b] = k.split(" → ");
+    if (!a.startsWith(predpona) || !b.startsWith(predpona)) continue;
+    if (!g.has(a)) g.set(a, []);
+    if (!g.has(b)) g.set(b, []);
+    g.get(a).push(b);
+  }
+  return g;
+}
+
+/**
+ * Krogi med mapami poljubne dolžine (REV-SRV-006): močno povezane komponente grafa področij (Tarjan) in povezave
+ * znotraj njih. Povezava a → b je krožna, če iz b vodi pot nazaj v a; nova taka povezava je nov krog (tudi a → b → c → a,
+ * ki ga pari krozneMape ne vidijo). Vrne { komponente: [[mape]], povezave: ["a → b"] }.
+ */
+export function krogiMap(povezave, predpona = "server/") {
+  const g = grafPodrocij(povezave, predpona);
+  const komp = komponente(g);
+  const v = new Map();
+  komp.forEach((c, i) => c.forEach((x) => v.set(x, i)));
+  const out = [];
+  for (const [a, bs] of g) for (const b of bs) if (v.has(a) && v.get(a) === v.get(b)) out.push(`${a} → ${b}`);
+  return { komponente: komp, povezave: out.sort() };
+}
+
+/** Najkrajši krog skozi povezavo a → b (pot b … a), za razumljivo sporočilo: ["a", "b", …, "a"] ali null. */
+export function krogSkozi(povezave, a, b, predpona = "server/") {
+  const g = grafPodrocij(povezave, predpona);
+  const prej = new Map([[b, null]]);
+  const vrsta = [b];
+  while (vrsta.length) {
+    const x = vrsta.shift();
+    if (x === a) {
+      const pot = [];
+      for (let y = a; y !== null; y = prej.get(y)) pot.unshift(y);
+      return [a, ...pot];
+    }
+    for (const y of g.get(x) || []) if (!prej.has(y)) {
+      prej.set(y, x);
+      vrsta.push(y);
+    }
+  }
+  return null;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const g = zgradiGraf();
   const pov = povezavePodrocij(g);
@@ -254,6 +381,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     cikliZDinamicnimi: cikliModulov(g, { dinamicni: true }),
     krozneMapeServer: krozneMape(pov).filter((x) => x.startsWith("server/")),
     krozneMapeVse: krozneMape(pov).length,
+    krogiMapServer: krogiMap(pov),
+    dvoumniIzvozi: dvoumniIzvozi(g),
+    nepreverljiviUvozi: nepreverljiviUvozi(g),
   };
   if (process.argv.includes("--json")) console.log(JSON.stringify({ ...r, povezave: Object.fromEntries([...pov].map(([k, v]) => [k, v.length])) }, null, 1));
   else {
@@ -262,6 +392,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(`krožni statični uvozi (komponent): ${r.cikliStaticni.length}`);
     for (const c of r.cikliStaticni) console.log(`  ${c.join(", ")}`);
     console.log(`krožni uvozi z dinamičnimi (komponent): ${r.cikliZDinamicnimi.length}`);
-    console.log(`krožne mape v server/: ${r.krozneMapeServer.length}`);
+    console.log(`dvosmerni pari map v server/: ${r.krozneMapeServer.length}`);
+    for (const k of ["dvoumniIzvozi", "nepreverljiviUvozi"]) console.log(`${k}: ${r[k].length}${r[k].length ? `\n  ${r[k].join("\n  ")}` : ""}`);
+    const km = r.krogiMapServer;
+    console.log(`krogi map v server/ (Tarjan): komponent ${km.komponente.length}, map v krogih ${km.komponente.flat().length}, krožnih povezav ${km.povezave.length}`);
+    for (const c of km.komponente) console.log(`  ${c.join(", ")}`);
   }
 }

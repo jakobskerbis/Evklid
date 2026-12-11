@@ -20,7 +20,7 @@ function sifriraneTabele() {
   for (const f of datoteke(koren)) {
     if (f.endsWith("crypto-polje.js") || f.endsWith("zasebnost.js")) continue;
     const src = fs.readFileSync(f, "utf8");
-    for (const m of src.matchAll(/\b(?:seal|sealJson)\(/g)) {
+    for (const m of src.matchAll(/\b(?:seal|sealJson|sealStisnjeno)\(/g)) {
       const okno = src.slice(Math.max(0, m.index - 600), m.index);
       const pred = okno.slice(okno.lastIndexOf(";") + 1); // samo isti stavek
       const sql = [...pred.matchAll(/\b(?:INSERT(?:\s+OR\s+\w+)?\s+INTO\s+(\w+)|UPDATE\s+(\w+)\s+SET)\b/g)].at(-1);
