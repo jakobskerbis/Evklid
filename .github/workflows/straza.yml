@@ -37,4 +37,5 @@ jobs:
       - name: Preveri živo spletišče
         env:
           STRAZA_URL: ${{ github.event.inputs.naslov }}
+          EVKLID_STANJE_TOKEN: ${{ secrets.EVKLID_STANJE_TOKEN }}
         run: node scripts/straza.mjs
