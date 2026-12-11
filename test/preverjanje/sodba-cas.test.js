@@ -905,3 +905,11 @@ test("43. pregled: inštruktorjevo vprašanje zunaj zaprtega besednjaka (drug je
     assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
   assert.equal((await kasneje("Reši enačbo 2x + 3 = 11.", "x = 5", "Prenesi $3$ na desno stran."))?.verdict?.wrong, true);
 });
+
+test("44. pregled: vprašanje po drugem delu (»Kateri x ni rešitev?«, »Kaj dobiš na desni?«, »Kaj mora veljati za x?«), gol ukaz: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Reši enačbo log_2(x) + log_2(x - 2) = 3.", "x = -2", "Kateri x ni rešitev?"],
+    ["Poenostavi (x + 1)^2 + (x - 1)^2.", "x^2 - 2x + 1", "Kaj dobiš na desni?"], ["Reši neenačbo log_3(x - 2) > 1.", "x > 2", "Kaj mora veljati za x?"],
+    ["Poenostavi (x - 2)^2 + 4x.", "x^2 - 4x + 4", "Zmnoži."], ["Izračunaj 2/3 + 1/4.", "3/12", "Razširi ulomek s 3."]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Reši neenačbo -3x + 2 ≥ 11", "x ≥ -3", "Prav. Kaj dobiš za $x$?"))?.verdict?.wrong, true);
+});

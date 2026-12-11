@@ -103,6 +103,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     const r = relacija(odsek);
     rel.push(r && { ...r, loc: i ? kosi[i - 1].trim() : "", ki: i });
   }
+  // preproste neenačbe pred združevanjem (»x < 1/2 in x < 0« je presek s pogojem; 44. pregled)
+  const prosteNeenacbe = rel.filter((q) => q && !q.enacba && q.prosta).length;
   // zaporedne preproste enačbe v isti neznanki so seznam rešitev (»x = 2, x = 3« → »x = 2 ali x = 3«); zaporedne
   // preproste neenačbe so presek ali unija (»x > -2 in x < 2«)? brez sodbe
   for (let i = 0; i < rel.length; i++) {
@@ -169,10 +171,11 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     if ((pa === pb && prost(qa) && prost(qb)) || (qa === qb && (pb === `-(${pa})` || pa === `-(${pb})` || pb === `-${pa}` || pa === `-${pb}`))) continue;
     // neenačba ob pogoju (»Reši 1/x > 2 za x > 0«, »x > 0, zato 1/x > 2 → 1 > 2x«): prehod je lahko pravilen le na pogoju (42. pregled)
     if (!a.enacba && (MNOZICA_NALOGE.test(naloga) || /interval|območ|naravn|cel\p{L}* števil|∈|[ℕℤℚℝ]|pozitiv|negativ|(?<!\p{L})(?:za|če|kjer|ko|pri)\s+[a-z]\s*[<>≤≥]/iu.test(`${naloga} ${t}`) ||
-      (String(naloga).match(/[<>≤≥]/g) || []).length > 1 || rel.some((q) => q && q !== b && !q.enacba && q.prosta) ||
+      (String(naloga).match(/[<>≤≥]/g) || []).length > 1 || (t.replace(/sqrt|log|ln|sin|cos|tan|exp/g, " ").match(/\p{L}{2,}/gu) || []).some((w) => !/^(?:torej|zato|sledi|in|ter|potem|nato|dobim|dobimo|je|velja)$/iu.test(w)) ||
+      rel.some((q) => q && q !== b && !q.enacba && q.prosta) || prosteNeenacbe > (b.prosta && !b.enacba ? 1 : 0) ||
       // pogoj v sporočilu ali namigu (»x < 0:«, »1) x > 0«, »Ker je x > 0«, »Obravnavaj primer x > 0.«) ali rešena oblika, ki ji sledi
       // še zapis (pogoj med koraki); 43. pregled
-      /:|(?<!\p{L})(?:ker|če|kjer|ko|za|primer\p{L}*|pogoj\p{L}*)(?!\p{L})|(?:^|\n)\s*(?:\d+|[a-zA-Z]{1,3})\)/iu.test(t) ||
+      /:|(?<!\p{L})(?:ker|če|kjer|ko|za|primer\p{L}*|pogoj\p{L}*|naj|kadar|predpostav\p{L}*|vzemi\p{L}*|denimo|recimo|dokler|sedaj|zdaj|manjš\p{L}*|večj\p{L}*|pozitiv\p{L}*|negativ\p{L}*)(?!\p{L})|(?:^|\n)\s*(?:\d+|[a-zA-Z]{1,3})\)/iu.test(t) ||
       /[<>≤≥]|primer|pozitiv|negativ|pogoj|obravnav/iu.test(String(tutor)) || (String(naloga).trim() && !relacijaNaloge(naloga)) ||
       !zaprtTutor(tutor, naloga) || (b.prosta && rel.slice(i + 2).some(Boolean)) ||
       [a, ...rel.slice(0, i)].some((q) => q && !q.enacba && /[<>]=?\s*0$/.test(q.z) && imenovalci.has(q.z.split(/[<>]/)[0].replace(/\s+/g, ""))))) continue;

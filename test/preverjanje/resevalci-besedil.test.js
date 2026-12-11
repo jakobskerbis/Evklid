@@ -114,3 +114,8 @@ test("42. pregled: količina z besedo »dvanajst« v nalogi o odstotkih: brez so
   for (const t of ["c = 4,80 €", "c = 0,40 €"])
     assert.equal(await sodi(t, "Dvanajst svinčnikov stane 6 €. Cena se zniža za 20 %. Koliko stane svinčnik zdaj?"), null, t);
 });
+
+test("44. pregled: »stane 20 € več«, »spet«: brez sodbe", { skip }, async () => {
+  assert.equal(await sodi("Cena = 16 €", "Po podražitvi za 25 % stane kolo 20 € več. Koliko je stalo prej?"), null);
+  assert.equal(await sodi("cena = 25,60 €", "Majica stane 40 €. Cena se zniža za 20 %, čez teden spet. Koliko stane zdaj?"), null);
+});

@@ -453,7 +453,7 @@ export async function sodbaCas(text, opts = {}) {
   // povedi pred vprašanjem iz zaprtega seznama tudi ob namigu o metodi; neznan pogoj pred vprašanjem (»Iščemo nenegativne
   // rešitve.«, »Rezultat podaj v procentih.«): brez sodbe, tudi brez napake (osemindvajseti pregled)
   const predOk = splosnoVprasanje(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).slice(0, -1).filter((x) => !/^začni\s+s\s+kvadratom\s+binoma\.$/iu.test(x)).concat("Kaj dobiš?").join(" "), n);
-  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS) || (!METODA.test(zadnja) && !zaprtTutor(zadnja, n.besedilo)))) return null;
+  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS) || (!METODA.test(zadnja) ? !zaprtTutor(zadnja, n.besedilo) : /\d/.test(zadnja.replace(/\$[^$]*\$/g, ""))))) return null;
   const metoda = vprasanje === "splosno" && METODA.test(zadnja);
   const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");

@@ -306,7 +306,8 @@ export function ustreza(ime, tutor0, naloga) {
       besede(ostanek).every((w) => (TUTOR_NEVTRALNE.has(w.toLowerCase()) && !/^(?:rezultat|tvoj|tvoja|tvoje)$/iu.test(w)) || POIMENSKE.test(w));
     const glagol = (navaden(tutor).match(ZACETEK) || []).length > 0;
     const objekti = (String(tutor).match(/\$[^$]+\$/g) || []).length;
-    return { zavrni, potrdi: cisto && ujema(tutor) && !druga && (glagol ? vprasanjeCisto(tutor, ime) : objekti <= 1 && !/(?<!\p{L})(?:in|ter)(?!\p{L})|,/u.test(String(tutor))) };
+    // tudi tu zavrnitev le ob čistem vprašanju naloge (»Izračunaj a5 zaporedja z razliko 7.« + »Koliko je $a_5$?«; 44. pregled)
+    return { zavrni: zavrni && (!ujema(naloga, true) || vprasanjeCisto(naloga, ime)), potrdi: cisto && ujema(tutor) && !druga && (glagol ? vprasanjeCisto(tutor, ime) : objekti <= 1 && !/(?<!\p{L})(?:in|ter)(?!\p{L})|,/u.test(String(tutor))) };
   }
   const vec = (navaden(naloga).match(VPRASALNE) || []).length > 1;
   // tudi zavrnitev le ob čistem vprašanju naloge (»Izračunaj a5 zaporedja z razliko 7.«, »Koliko je f(-3), če …«; 43. pregled)

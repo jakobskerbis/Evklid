@@ -119,3 +119,8 @@ test("43. pregled: pogoj primera pri neenačbi, »//« kot zapis operacije: brez
   assert.equal(await korakEnacbe("x - 3 > 0\n2x + 1 < x - 3", { naloga: "Reši neenačbo (2x + 1)/(x - 3) < 1.", rok: rok() }), null);
   assert.equal(await korakEnacbe("2x + 3 = 7 //-3\n2x = 4", { rok: rok() }), null);
 });
+
+test("44. pregled: predpostavka z besedo, pogoj za korakom: brez sodbe", { skip }, async () => {
+  for (const t of ["Naj bo x < 3.\n6/(x - 3) > 3\n6 < 3(x - 3)", "1/x < 2\n1 > 2x\nx < 1/2 in x < 0", "Množim z x, ki je < 0. 1/x < 2 → 1 > 2x"])
+    assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
+});

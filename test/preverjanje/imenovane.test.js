@@ -144,3 +144,7 @@ test("43. pregled: naloga sama spremeni podatke: brez sodbe", { skip }, async ()
   assert.equal(await sodi("|a| = 5", "Vektor a = (3, 4) pomnožimo s 2. Izračunaj dolžino vektorja a."), null);
   assert.equal(await sodi("f(2) = 7", "Dana je funkcija f(x) = x^2 + 1. Koliko je f(2), če v predpisu 1 zamenjamo s 3?"), null);
 });
+
+test("44. pregled: inštruktor imenuje količino, vprašanje naloge pa ni čisto: brez zavrnitve", { skip }, async () => {
+  assert.equal(await sodi("a5 = 31", "Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a5 zaporedja z razliko 7.", "Koliko je $a_5$?"), null);
+});
