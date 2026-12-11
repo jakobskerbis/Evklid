@@ -4358,31 +4358,35 @@ const LP_OLJA = [
   ["oljčno olje", "predvsem oleinsko kislino z eno dvojno vezjo", 1],
   ["goveji loj", "predvsem nasičene kisline brez dvojnih vezi", 0],
 ];
-const LP_SHR = [["na sončnem oknu", "v temni hladni kleti", "svetloba in toplota ustvarita prve radikale"], ["v odprti steklenici", "v dobro zaprti steklenici", "v odprti steklenici ima kisik prost dostop"], ["brez dodanega antioksidanta", "z dodanim vitaminom E (tokoferolom)", "vitamin E prekine radikalsko verigo"]];
+const LP_SHR = [["na sončnem oknu", "v temni hladni kleti", "svetloba in toplota ustvarita prve radikale", "tema in hlad"], ["v odprti steklenici", "v dobro zaprti steklenici", "v odprti steklenici ima kisik prost dostop", "zaprta steklenica"], ["brez dodanega antioksidanta", "z dodanim vitaminom E (tokoferolom)", "vitamin E prekine radikalsko verigo", "vitamin E"]];
 const LP_ZAKAJ = [
   {
-    q: "Zakaj sintetični detergent pere tudi v trdi vodi, milo pa šele, ko se ioni $\\mathrm{Ca^{2+}}$ in $\\mathrm{Mg^{2+}}$ oborijo?",
+    q: ["Zakaj sintetični detergent pere tudi v trdi vodi, milo pa šele, ko se ioni $\\mathrm{Ca^{2+}}$ in $\\mathrm{Mg^{2+}}$ oborijo?", "V kraju s trdo vodo ob robu kadi z milnico ostane siva plast, z raztopino detergenta pa ne. Zakaj?"],
+    h: "Primerjaj topnost kalcijevih soli mila in detergenta.",
     ok: "Kalcijeve in magnezijeve soli detergenta so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo.",
     wrong: [["Detergent je močnejša baza in oborino raztopi.", "Bazična je milnica; raztopina detergenta je skoraj nevtralna."], ["Glava detergenta nima naboja, zato ionov Ca²⁺ ne privlači.", "Glava –SO₃⁻ je negativno nabita; razlika je v topnosti kalcijevih soli."], ["Detergent nima nepolarnega repa, zato se z ioni ne veže.", "Detergent ima rep kot milo; drugačna je le glava."]],
     gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
     sol: ["Anioni mila dajo z ioni $\\mathrm{Ca^{2+}}$ netopno kalcijevo milo, ki se izloči kot siva oborina.", "Kalcijeve soli detergentov so precej bolj topne, zato se detergenta obori le malo in pere tudi v trdi vodi."],
   },
   {
-    q: "Pripraviš milnico iz natrijevega stearata in raztopino natrijevega dodecil sulfata. Katera raztopina je bazična in zakaj?",
+    q: ["Pripraviš milnico iz natrijevega stearata in raztopino natrijevega dodecil sulfata. Katera raztopina je bazična in zakaj?", "V milnico iz natrijevega stearata in v raztopino natrijevega dodecil sulfata kaneš fenolftalein. Katera se obarva rožnato (je bazična) in zakaj?"],
+    h: "Kateri anion je iz šibke kisline in zato sprejme proton iz vode?",
     ok: "Milnica: anion šibke stearinske kisline sprejme proton iz vode, pri tem nastanejo ioni OH⁻.",
     wrong: [["Raztopina detergenta: glava –OSO₃⁻ sprejme proton iz vode.", "Glava detergenta je anion močne kisline in protona ne sprejme; raztopina je skoraj nevtralna."], ["Obe enako, ker sta obe natrijevi soli.", "Ioni Na⁺ pH ne spremenijo; odloča anion: šibke kisline (milo) ali močne (detergent)."], ["Milnica, ker ioni Na⁺ z vodo dajo NaOH.", "Ion Na⁺ protona ne sprejme in ne odda; bazičnost povzroči anion RCOO⁻."]],
     gv: ["\\text{milo} = \\text{natrijev stearat}", "\\text{detergent} = \\text{natrijev dodecil sulfat}"],
     sol: ["$\\mathrm{RCOO^- + H_2O \\rightleftharpoons RCOOH + OH^-}$: anion šibke kisline sprejme proton, zato je milnica bazična (pH $9$ do $10$).", "Glava detergenta je anion močne kisline, protona ne sprejme; raztopina je skoraj nevtralna."],
   },
   {
-    q: "Zakaj milo v kisli vodi ne pere, sintetični detergent pa?",
+    q: ["Zakaj milo v kisli vodi ne pere, sintetični detergent pa?", "V milnico, ki pere, naliješ kis in olje se spet izloči. Z raztopino detergenta se to ne zgodi. Zakaj?"],
+    h: "Kaj se zgodi z glavo $\\mathrm{{-}COO^-}$, ko sprejme proton, in kaj z glavo $\\mathrm{{-}SO_3^-}$?",
     ok: "Anion mila sprejme proton in nastane netopna maščobna kislina brez naboja; glava detergenta je anion močne kisline in protona ne sprejme.",
     wrong: [["Kislina milo pretvori nazaj v maščobo.", "Brez glicerola maščoba ne nastane; nastane maščobna kislina."], ["Kislina obori ione Na⁺ iz mila.", "Natrijeve soli so topne; spremeni se anion mila, ki sprejme proton."], ["Detergent je baza in kislino nevtralizira.", "Raztopina detergenta je skoraj nevtralna; detergent pere, ker njegova glava protona ne sprejme."]],
     gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
     sol: ["$\\mathrm{RCOO^- + H^+ \\rightarrow RCOOH}$: maščobna kislina nima naboja in je v vodi netopna, micele razpadejo.", "Glava $\\mathrm{{-}SO_3^-}$ je anion močne kisline, zato ostane nabita in detergent pere tudi v kislem."],
   },
   {
-    q: "Zakaj madež olja z milnico splaknemo, s čisto vodo pa ne?",
+    q: ["Zakaj madež olja z milnico splaknemo, s čisto vodo pa ne?", "Mastne roke si pod vodo ne opereš, z milom pa. Zakaj?"],
+    h: "Kateri del aniona mila se druži z oljem in kateri z vodo?",
     ok: "Repi mila se zarijejo v olje, glave ostanejo v vodi: olje se razbije v micele (emulgira), ki jih voda odnese.",
     wrong: [["Milo olje raztopi tako, kot voda raztopi sladkor.", "Olje se ne porazdeli med molekule vode; ostane v kapljicah, zaprtih v micele."], ["Milo olje umili v glicerol in milo.", "Umiljenje poteče le z vročo raztopino NaOH; milo olja kemijsko ne spremeni."], ["Milo zviša površinsko napetost vode.", "Milo površinsko napetost zniža, zato voda laže omoči tkanino."]],
     gv: ["\\text{rep} = \\text{hidrofoben}", "\\text{glava} = \\text{hidrofilna}"],
@@ -4470,11 +4474,16 @@ const genLipidi = {
       const ion = r.pick(["Ca", "Mg"]);
       const a = LP_KIS[r.pick(LP_MILA)];
       const Ms = lpM(`${a.R}COONa`);
-      const V = r.pick([5, 6, 8, 10, 12, 15, 20, 25, 40, 50]);
+      // Prostornina se ujema s posodo (vedro, pralni stroj, kad).
+      const [kje, V] = obr ? ["", r.pick([5, 8, 10, 12, 15, 20, 25, 40, 50])] : r.pick([
+        ["V vedru za pranje je", r.pick([5, 6, 8, 10, 12])],
+        ["Pralni stroj pri enem pranju porabi", r.pick([40, 50, 60])],
+        ["V kadi je", r.pick([80, 100, 120])],
+        ["Za ročno pranje perila je pripravljenih", r.pick([10, 15, 20, 25])],
+      ]);
       const ionT = `\\mathrm{${ion}^{2+}}`;
       const enacba = `$${ionT} + 2\\,${sp(`${a.R}COO^-`)} \\rightarrow ${sp(`(${a.R}COO)2${ion}`)}$: en ion veže dva aniona mila.`;
       const milo = `natrijevega ${a.an}a`;
-      const kje = r.pick(["Pralni stroj pri enem pranju porabi", "V kadi je", "V vedru za pranje je"]);
       if (!obr) {
         const c = r.pick([1.2, 1.5, 1.8, 2, 2.4, 2.5, 3, 3.2, 3.5, 4]);
         const nI = (c / 1000) * V;
@@ -4492,7 +4501,7 @@ const genLipidi = {
       const nS = ms / Ms;
       const c = (nS / 2 / V) * 1000;
       return mk(
-        `${name} ${g(name, "je opral", "je oprala")} perilo z milom v $${V}\\ \\mathrm{L}$ trde vode. Preden je milo začelo prati, se je v oborini izgubilo $${tx(ms, 1)}\\ \\mathrm{g}$ ${milo} ($M = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$). Kolikšna je bila koncentracija ionov $${ionT}$ v mmol/L? Drugih ionov v vodi ni. ${zaokr(2)}`,
+        `${name} ${g(name, "je opral", "je oprala")} perilo z milom v $${V}\\ \\mathrm{L}$ trde vode. Preden je milo začelo prati, se je v oborini izgubilo $${tx(ms, 1)}\\ \\mathrm{g}$ ${milo} ($M = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$). Kolikšna je bila koncentracija ionov $${ionT}$ v mmol/L? Drugih ionov, ki obarjajo milo, v vodi ni. ${zaokr(2)}`,
         num(c, "mmol/L", 2, [[2 * c, `En ion ${ion}²⁺ veže dva aniona mila: množino mila deli z 2.`], [c / 1000, "To je koncentracija v mol/L; pretvori jo v mmol/L."], [(nS / 2) * 1000, "Množino ionov deli še s prostornino vode."]], { unitAlternatives: ["mmol/l", "mM"], alsoAccept: [(roundHalfUp(roundHalfUp(nS, 5) / 2, 6) / V) * 1000] }),
         "Iz mase mila izračunaj njegovo množino; ionov je pol manj kot anionov mila.",
         [dat("V", V, "L"), dat("m(\\text{milo})", tx(ms, 1), "g"), dat("M(\\text{milo})", tx(Ms, 1), "g/mol")], [`c(${ionT})`],
@@ -4522,11 +4531,15 @@ const genLipidi = {
       }
       const mo = r.pick([1, 2, 2.5, 4, 5, 8]);
       const mx = roundHalfUp(K * (mo / Mo) * Mx, 2);
-      const [no, nx] = [mo / Mo, mx / Mx];
+      // Pri »katera kislina?« natančna M triglicerida izda kislino (873,3 / 879,4 / 885,4), zato podamo
+      // le približno povprečno M olja; k se kljub temu jasno zaokroži na celo število.
+      const Mu = ask === "k" ? Mo : 880;
+      const MuT = ask === "k" ? tx(Mo, 1) : "880";
+      const [no, nx] = [mo / Mu, mx / Mx];
       const kk = nx / no;
-      const uvod = `Triglicerid olja ima $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$, vse tri kisline so enake, z $18$ ogljiki. Vzorec $${tx(mo, 2)}\\ \\mathrm{g}$ olja adira $${tx(mx, 2)}\\ \\mathrm{g}$ ${X.rod} ($M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$).`;
-      const given = [dat("m(\\text{olje})", tx(mo, 2), "g"), dat("M(\\text{olje})", tx(Mo, 1), "g/mol"), dat(`m(${XT})`, tx(mx, 2), "g"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")];
-      const sol = [`$n(\\text{olje}) = \\dfrac{${tx(mo, 2)}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 6, "mol")}$`, `$n(${XT}) = \\dfrac{${tx(mx, 2)}\\ \\mathrm{g}}{${tx(Mx, 1)}\\ \\mathrm{g/mol}} ${res(nx, 5, "mol")}$`, `$k = \\dfrac{${tx(roundHalfUp(nx, 5), 5)}}{${tx(roundHalfUp(no, 6), 6)}} ${res(kk, 1)}$, torej $${K}$ ${K === 3 ? "dvojne vezi" : "dvojnih vezi"} v molekuli.`];
+      const uvod = `${ask === "k" ? `Triglicerid olja ima $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$` : `Trigliceridi olja imajo molsko maso približno $880\\ \\mathrm{g/mol}$`}, vse tri kisline so enake, z $18$ ogljiki. Vzorec $${tx(mo, 2)}\\ \\mathrm{g}$ olja adira $${tx(mx, 2)}\\ \\mathrm{g}$ ${X.rod} ($M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$).`;
+      const given = [dat("m(\\text{olje})", tx(mo, 2), "g"), dat("M(\\text{olje})", MuT, "g/mol"), dat(`m(${XT})`, tx(mx, 2), "g"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")];
+      const sol = [`$n(\\text{olje}) = \\dfrac{${tx(mo, 2)}\\ \\mathrm{g}}{${MuT}\\ \\mathrm{g/mol}} ${res(no, 6, "mol")}$`, `$n(${XT}) = \\dfrac{${tx(mx, 2)}\\ \\mathrm{g}}{${tx(Mx, 1)}\\ \\mathrm{g/mol}} ${res(nx, 5, "mol")}$`, `$k = \\dfrac{${tx(roundHalfUp(nx, 5), 5)}}{${tx(roundHalfUp(no, 6), 6)}} ${res(kk, 1)}$, zaokroženo na celo število $${K}$ ${K === 3 ? "dvojne vezi" : "dvojnih vezi"} v molekuli.`];
       const formula = ["n = \\dfrac{m}{M}", `k = \\dfrac{n(${XT})}{n(\\text{olje})}`];
       if (ask === "k") {
         return mk(
@@ -4580,7 +4593,7 @@ const genLipidi = {
       }
       const ok = LP_RAZ[cls];
       return concept(r, {
-        q: r.pick([`${opis} V katero skupino lipidov sodi?`, `${name} ${g(name, "razvršča", "razvršča")} lipide. ${opis} Kam ${g(name, "jo uvrsti", "jo uvrsti")}?`]),
+        q: r.pick([`${opis} V katero skupino lipidov sodi?`, `${name} ${g(name, "razvršča", "razvršča")} lipide. ${opis} Kam uvrsti to snov?`]),
         ok,
         wrong: Object.keys(LP_RAZ).filter((x) => x !== cls).map((x) => [LP_RAZ[x], `Ni ${LP_RAZ[x]}: ${LP_RAZ_Z[cls]}.`]),
         hint: "Poišči estrske vezi: tri (z glicerolom) ali eno (z dolgoverižnim alkoholom)? Brez estrske vezi: štirje obroči ali le C in H?",
@@ -4610,7 +4623,7 @@ const genLipidi = {
       const v = r.int(0, 2);
       if (v === 2) {
         return concept(r, {
-          q: "Zakaj se lahko zastrupimo z vitaminom A ali D, odvečni vitamin C pa ni nevaren?",
+          q: r.pick(["Zakaj se lahko zastrupimo z vitaminom A ali D, odvečni vitamin C pa ni nevaren?", "Zdravnik svari pred velikimi odmerki vitaminov A in D v tabletah, pri vitaminu C pa ne. Zakaj?"]),
           ok: "A in D sta topna v maščobah in se kopičita v jetrih in maščevju; vitamin C je topen v vodi in se odvečni izloči s sečem.",
           wrong: [["A in D sta topna v vodi, zato se vsrkata hitreje kot C.", "A in D sta pretežno nepolarna in topna v maščobah."], ["Vitamin C telo izdela samo, zato ga ni nikoli preveč.", "Človek vitamina C ne zna izdelati; odvečnega izloči s sečem."], ["A in D v telesu razpadeta v strupene radikale.", "Strupena je prevelika količina samega vitamina, ki se kopiči v jetrih in maščevju."]],
           hint: "Primerjaj topnost vitaminov v vodi in v maščobah.",
@@ -4649,13 +4662,15 @@ const genLipidi = {
         });
       }
       if (v === 2) {
+        const tri = r.next() < 0.5;
+        const [om, kis, st, n, nDrug] = tri ? [3, "α-linolenski", "tretjem", "tri", "linolna kislina ima dve in je omega-6, oleinska eno in je omega-9"] : [6, "linolni", "šestem", "šest", "linolna kislina ima dve, α-linolenska tri in je omega-3"];
         return concept(r, {
-          q: "Kaj pove oznaka omega-3 pri α-linolenski kislini?",
-          ok: "Prva dvojna vez je na tretjem ogljiku, če štejemo od konca CH₃.",
-          wrong: [["Kislina ima tri dvojne vezi.", "Število dvojnih vezi oznaka ne pove: linolna kislina ima dve in je omega-6."], ["Prva dvojna vez je na tretjem ogljiku od skupine COOH.", "Ogljike štejemo od nasprotnega konca, od skupine CH₃."], ["Kislina ima tri ogljike manj kot stearinska.", "Obe kislini imata 18 ogljikov; oznaka pove položaj dvojne vezi."]],
+          q: `Kaj pove oznaka omega-${om} pri ${kis} kislini?`,
+          ok: `Prva dvojna vez je na ${st} ogljiku, če štejemo od konca CH₃.`,
+          wrong: [[`Število ${om} pove, koliko dvojnih vezi ima veriga.`, `Število dvojnih vezi oznaka ne pove: ${nDrug}.`], [`Prva dvojna vez je na ${st} ogljiku od skupine COOH.`, "Ogljike štejemo od nasprotnega konca, od skupine CH₃."], [`Kislina ima ${n} ogljikov manj kot stearinska.`.replace("tri ogljikov", "tri ogljike"), "Obe kislini imata 18 ogljikov; oznaka pove položaj dvojne vezi."]],
           hint: "Pri oznaki omega štejemo ogljike od konca verige, ki je daleč od skupine COOH.",
-          given: ["\\text{oznaka} = \\text{omega-3}"], find: [T("pomen oznake")], formula: F,
-          sol: ["Ogljike štejemo od konca $\\mathrm{CH_3}$.", "Pri α-linolenski kislini je prva dvojna vez na tretjem ogljiku: omega-3."],
+          given: [`\\text{oznaka} = \\text{omega-${om}}`], find: [T("pomen oznake")], formula: F,
+          sol: ["Ogljike štejemo od konca $\\mathrm{CH_3}$.", `Pri ${kis} kislini je prva dvojna vez na ${st} ogljiku: omega-${om}.`],
         });
       }
       return concept(r, {
@@ -4678,7 +4693,7 @@ const genLipidi = {
         return concept(r, {
           q: "Isto olje hranimo na štiri načine. Kje bo najprej postalo žarko?",
           ok: lab(ok),
-          wrong: wr.map((c) => [lab(c), `Tu ${c.map((b, j) => (b ? LP_SHR[j][1] : null)).filter(Boolean).join(" in ")} upočasni žarkenje.`]),
+          wrong: wr.map((c) => [lab(c), `Tu je ugodno: ${c.map((b, j) => (b ? LP_SHR[j][3] : null)).filter(Boolean).join(", ")}; to žarkenje upočasni.`]),
           hint: "Žarkenje pospešijo svetloba, toplota in kisik; antioksidant ga upočasni.",
           given: ["\\text{snov} = \\text{isto olje}"], find: [T("najhitreje žarkne")], formula: Fz,
           sol: LP_SHR.map((s) => `${cap(s[0])}: ${s[2]}.`).concat(["Najprej se pokvari olje, pri katerem so vsi trije pogoji neugodni."]),
@@ -4691,11 +4706,11 @@ const genLipidi = {
         const TRI = ["tristearin", "triolein", "trilinolein", "trilinolenin"];
         const lab = (o) => (tri ? TRI[o[2]] : o[0]);
         const zap = (o) => (tri ? `${lab(o)} (${o[2] ? `${["", "ena dvojna vez", "dve dvojni vezi", "tri dvojne vezi"][o[2]]} v vsaki verigi` : "nasičene verige"})` : lab(o));
-        const opis = (o) => (tri ? `${lpImaDV(o[2])} v vsaki verigi` : `vsebuje ${o[1]}`);
+        const opis = (o) => (tri ? (o[2] ? `ima ${LP_DV[o[2]]} v vsaki verigi` : "ima nasičene verige brez dvojnih vezi") : `vsebuje ${o[1]}`);
         return concept(r, {
           q: `Katera maščoba ob enakih pogojih (svetloba, zrak, sobna temperatura) ${hitro ? "najhitreje" : "najpočasneje"} postane žarka?`,
           ok: zap(ok),
-          wrong: LP_OLJA.filter((o) => o !== ok).map((o) => [zap(o), `${cap(lab(o))} ${opis(o)}; ${hitro ? "olje z več dvojnimi vezmi žarkne hitreje" : "maščoba z manj dvojnimi vezmi žarkne počasneje"}.`]),
+          wrong: LP_OLJA.filter((o) => o !== ok).map((o) => [zap(o), `${cap(lab(o))} ${opis(o)}; ${hitro ? "maščoba z več dvojnimi vezmi žarkne hitreje" : "maščoba z manj dvojnimi vezmi žarkne počasneje"}.`]),
           hint: "Kisik napade verigo najlaže ob dvojni vezi: več dvojnih vezi, več mest za napad.",
           given: ["\\text{pogoji} = \\text{enaki}"], find: [T(hitro ? "najhitreje žarkne" : "najpočasneje žarkne")], formula: Fz,
           sol: [`${cap(lab(ok))} ${opis(ok)}.`, hitro ? "Več dvojnih vezi pomeni več mest za napad kisika, zato žarkne najhitreje." : "Brez dvojnih vezi ima kisik najmanj mest za napad, zato žarkne najpočasneje."],
@@ -4703,7 +4718,7 @@ const genLipidi = {
       }
       if (v === 2) {
         return concept(r, {
-          q: "Kako vitamin E (tokoferol), dodan olju, upočasni žarkenje?",
+          q: r.pick(["Kako vitamin E (tokoferol), dodan olju, upočasni žarkenje?", "Na nalepki sončničnega olja piše »antioksidant: tokoferol (vitamin E)«. Kako ta dodatek upočasni žarkenje?"]),
           ok: "Radikalu da vodik in tako prekine radikalsko verižno reakcijo.",
           wrong: [["Dvojne vezi v olju zasiči z vodikom.", "Dvojne vezi ostanejo; antioksidant prekine verigo radikalov."], ["Ubije bakterije, ki hidrolizirajo estrske vezi.", "To bi zaviralo hidrolitsko žarkost; vitamin E je antioksidant in ustavi radikalsko verigo."], ["Z maščobo naredi ester, ki ga kisik ne napade.", "Vitamin E z maščobo ne reagira; reagira z radikali."]],
           hint: "Vitamin E je antioksidant. Pomisli na verigo R· in ROO·.",
@@ -4712,7 +4727,7 @@ const genLipidi = {
         });
       }
       return concept(r, {
-        q: "Maslo je zaradi bakterij postalo žarko in smrdi. Katera snov se je sprostila pri hidrolitski žarkosti?",
+        q: r.pick(["Maslo je zaradi bakterij postalo žarko in smrdi. Katera snov se je sprostila pri hidrolitski žarkosti?", "Maslo, ki je dolgo stalo na toplem, smrdi po žarkem, ker so ga razkrajale bakterije (hidrolitska žarkost). Katera smrdeča snov se je sprostila?"]),
         ok: "butanojska kislina, ki jo encimi sprostijo iz estrskih vezi",
         wrong: [["glicerol, ki smrdi po žarkem", "Glicerol ne smrdi; smrdi sproščena kratka kislina."], ["hidroperoksidi ROOH iz reakcije s kisikom", "Ti nastanejo pri žarkenju s kisikom (radikalska veriga), ne pri hidrolizi."], ["natrijev butanoat (milo)", "Brez NaOH sol ne nastane; encimi sprostijo kislino."]],
         hint: "Hidroliza pretrga estrsko vez: nastaneta alkohol in kislina.",
@@ -4725,7 +4740,7 @@ const genLipidi = {
       const Fm = [T("rep: nepolaren, hidrofoben; glava: nabita, hidrofilna")];
       if (v === 0) {
         return concept(r, {
-          q: r.pick(["Kako so razporejeni anioni mila v miceli, ki v vodi obdaja kapljico olja?", "Nariši micelo mila v vodi. Kako so obrnjeni anioni mila?"]),
+          q: r.pick(["Kako so razporejeni anioni mila v miceli, ki v vodi obdaja kapljico olja?", "Nariši si micelo mila v vodi. Kako so obrnjeni anioni mila?"]),
           ok: "Repi so obrnjeni navznoter v olje, nabite glave navzven proti vodi.",
           wrong: [["Glave so obrnjene navznoter v olje, repi navzven v vodo.", "Rep je hidrofoben in se druži z oljem; glava je nabita in jo privlači voda."], ["Anioni ležijo ob kapljici vzporedno, glave in repi izmenično.", "Glave so vse zunaj v vodi, repi vsi v olju."], ["Repi in glave so obrnjeni naključno.", "Razporeditev ni naključna: podobno se druži s podobnim."]],
           hint: "Rep je nepolaren in se druži z oljem, glava $\\mathrm{{-}COO^-}$ z vodo.",
@@ -4735,7 +4750,7 @@ const genLipidi = {
       }
       if (v === 1) {
         return concept(r, {
-          q: "V čašo vode kaneš malo mila. Kako se anioni mila uredijo na gladini?",
+          q: r.pick(["V čašo vode kaneš malo mila. Kako se anioni mila uredijo na gladini?", "Milo zniža površinsko napetost vode, ker se njegovi anioni zberejo na gladini. Kako so tam obrnjeni?"]),
           ok: "Glave so v vodi, repi štrlijo v zrak.",
           wrong: [["Repi so v vodi, glave štrlijo v zrak.", "Rep je hidrofoben in se vodi izogne; v vodi je nabita glava."], ["Anioni ležijo ploško na gladini, ves anion v vodi.", "Rep z vodo ne tvori vodikovih vezi, zato ne ostane v vodi."], ["Anioni potonejo na dno čaše.", "Površinsko aktivna snov se zbere na gladini."]],
           hint: "Kateri del aniona vodo privlači in kateri jo odbija?",
@@ -4798,7 +4813,7 @@ const genLipidi = {
     if (k === 4) return umilj(r.pick(["milo", "baza"]));
     if (k === 5) {
       const c = r.pick(LP_ZAKAJ);
-      return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Primerjaj glavi $\\mathrm{{-}COO^-}$ in $\\mathrm{{-}SO_3^-}$: kateri anion je iz šibke kisline in katere kalcijeve soli so netopne?", given: c.gv, find: [T("razlaga")], formula: [T("milo: glava –COO⁻, anion šibke kisline; detergent: glava –SO₃⁻, anion močne kisline"), T("rep: nepolaren; glava: nabita")], sol: c.sol });
+      return concept(r, { q: r.pick(c.q), ok: c.ok, wrong: c.wrong, hint: c.h, given: c.gv, find: [T("razlaga")], formula: [T("milo: glava –COO⁻, anion šibke kisline; detergent: glava –SO₃⁻, anion močne kisline"), T("rep: nepolaren; glava: nabita")], sol: c.sol });
     }
     return oborina();
   },
