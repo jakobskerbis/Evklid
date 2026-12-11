@@ -8,7 +8,7 @@ import { WRONG_RULES, PARTIAL_RULES, value } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno, dvoumenKoren } from "./naloga.js";
 import { relacijaNaloge } from "./resitev-naloge.js";
-import { TUTOR_NEVTRALNE } from "./sodba-oblika.js";
+import { TUTOR_NEVTRALNE, zaprtTutor } from "./sodba-oblika.js";
 
 export const korakEnacbeOn = () => process.env.EVKLID_KORAK_ENACBE === "1";
 
@@ -42,7 +42,7 @@ function relacija(del) {
   // »log« brez osnove je v šoli desetiški, SymPy pa ga bere kot naravnega: brez sodbe
   if (!s || !/[=<>≤≥]/.test(s) || dvoumenZapis(s) || /(?<![a-z])(?:log|lg)(?!_)/.test(s)) return null;
   // oznaka operacije na desni (»2x + 3 = 9 / -3«, »\qquad / :2«) ni del enačbe
-  if (/\s\/\s*[-+−*:·×]?\s*[\w(]*\s*$|\|\s*[-+−*:·×]/.test(s)) return null;
+  if (/\s\/\s*[-+−*:·×]?\s*[\w(]*\s*$|\|\s*[-+−*:·×]/.test(s) || /\/\s*\//.test(s) || /\/\s*[-−–+]/.test(s)) return null;
   // zapis operacije v oklepaju ali za zvezdico (»= 7 (−3)«, »= 2 (+5)«, »= 7 *(-1)«, »= 7 · 2«) in dvoumno deljenje
   // (»1/2x«, »x/2π«): brez sodbe (36. pregled)
   if (/\(\s*[-+−:·*×/]\s*[\d.,]+\s*\)\s*$|[*·×:]\s*\(\s*[-+−]?[\d.,]+\s*\)\s*$|=\s*[-−]?[\d.,]+\s+[·*×:]\s*[\d.,]+\s*$|\s\(\s*[-+−]\s*\d/.test(s) || deljenjeDvoumno(s)) return null;
@@ -112,6 +112,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     const skupina = rel.slice(i, j + 1);
     rel.splice(i, j - i + 1, skupina.every((r) => r.enacba) ? { ...skupina[0], ki: skupina.at(-1).ki, s: skupina.map((r) => r.s).join(", "), z: skupina.map((r) => r.z).join(" ali "), seznam: true } : null);
   }
+  // imenovalci v nalogi in koraku (»(2x + 1)/(x − 3)«, »1/x«): neenačba »x − 3 > 0« je pogoj primera (43. pregled)
+  const imenovalci = new Set([...`${String(naloga).replace(/[−–]/g, "-")} ${rel.map((q) => q?.z || "").join(" ")}`.matchAll(/\/\s*(?:\(([^()]*)\)|([a-z]))/g)].map((m) => (m[1] ?? m[2]).replace(/\s+/g, "")));
   for (let i = 0; i + 1 < rel.length; i++) {
     const a = rel[i], b = rel[i + 1];
     // iz rešene oblike se ne izpeljuje: za njo se začne nov račun (»x - 1 = 0 → x = 1; x + 2 = 0 → x = -2«)
@@ -167,7 +169,13 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     if ((pa === pb && prost(qa) && prost(qb)) || (qa === qb && (pb === `-(${pa})` || pa === `-(${pb})` || pb === `-${pa}` || pa === `-${pb}`))) continue;
     // neenačba ob pogoju (»Reši 1/x > 2 za x > 0«, »x > 0, zato 1/x > 2 → 1 > 2x«): prehod je lahko pravilen le na pogoju (42. pregled)
     if (!a.enacba && (MNOZICA_NALOGE.test(naloga) || /interval|območ|naravn|cel\p{L}* števil|∈|[ℕℤℚℝ]|pozitiv|negativ|(?<!\p{L})(?:za|če|kjer|ko|pri)\s+[a-z]\s*[<>≤≥]/iu.test(`${naloga} ${t}`) ||
-      (String(naloga).match(/[<>≤≥]/g) || []).length > 1 || rel.slice(0, i).some((q) => q && !q.enacba && q.prosta))) continue;
+      (String(naloga).match(/[<>≤≥]/g) || []).length > 1 || rel.some((q) => q && q !== b && !q.enacba && q.prosta) ||
+      // pogoj v sporočilu ali namigu (»x < 0:«, »1) x > 0«, »Ker je x > 0«, »Obravnavaj primer x > 0.«) ali rešena oblika, ki ji sledi
+      // še zapis (pogoj med koraki); 43. pregled
+      /:|(?<!\p{L})(?:ker|če|kjer|ko|za|primer\p{L}*|pogoj\p{L}*)(?!\p{L})|(?:^|\n)\s*(?:\d+|[a-zA-Z]{1,3})\)/iu.test(t) ||
+      /[<>≤≥]|primer|pozitiv|negativ|pogoj|obravnav/iu.test(String(tutor)) || (String(naloga).trim() && !relacijaNaloge(naloga)) ||
+      !zaprtTutor(tutor, naloga) || (b.prosta && rel.slice(i + 2).some(Boolean)) ||
+      [a, ...rel.slice(0, i)].some((q) => q && !q.enacba && /[<>]=?\s*0$/.test(q.z) && imenovalci.has(q.z.split(/[<>]/)[0].replace(/\s+/g, ""))))) continue;
     const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
     if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;
     // b je eden od primerov: skupaj z naslednjimi zapisi (»x² = 1, x² = 4«) ali kot brat prejšnjega primera da isto

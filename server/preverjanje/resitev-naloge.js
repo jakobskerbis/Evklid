@@ -42,7 +42,8 @@ const FUN = /(?:sqrt|ln|exp|log)/g;
 function sympy(s, x) {
   // tisočice s presledkom (»1 000«, »2 500«): SymPy bi bral produkt
   let z = s.trim().replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d),(\d)/g, "$1.$2").replace(/[·×]/g, "*").replace(/π/g, "pi").replace(/≤/g, "<=").replace(/≥/g, ">=");
-  if (/\d,\s*\d|[;:∓!]|\d[.,]\(/.test(z) || dvoumenZapis(z) || dvoumnoDeljenje(z) || /\s\/\s*[-+*]?\s*\d+(?:[.,]\d+)?\s*$/.test(z)) return null;
+  // »3 +- 1«, »(6 +- 2)/2«, »3 -+ 1« (± v izrazu; 43. pregled)
+  if (/\+\s*\/?\s*[-−–]|[-−–]\s*\/?\s*\+/.test(z) || /\d,\s*\d|[;:∓!]|\d[.,]\(/.test(z) || dvoumenZapis(z) || dvoumnoDeljenje(z) || /\s\/\s*[-+*]?\s*\d+(?:[.,]\d+)?\s*$/.test(z)) return null;
   // |a| → Abs(a): le en par
   const bars = (z.match(/\|/g) || []).length;
   if (bars === 2) z = z.replace(/\|([^|]+)\|/, "Abs($1)");

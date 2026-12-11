@@ -897,3 +897,11 @@ test("42. pregled: inštruktor spremeni nalogo z glagolom ali besedo za število
     assert.equal((await kasneje("Reši enačbo 2x + 3 = 7.", t, p))?.verdict ?? null, null, p);
   assert.equal((await kasneje("Reši enačbo 2x + 3 = 7.", "x = 3"))?.verdict?.wrong, true);
 });
+
+test("43. pregled: inštruktorjevo vprašanje zunaj zaprtega besednjaka (drug jezik, ukaz, »tista z minusom«): brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Reši enačbo x^2 = 9.", "x = 3", "Which solution is positive?"], ["Reši enačbo x^2 = 9.", "x = 3", "Welche Lösung ist positiv?"],
+    ["Reši enačbo 2x + 3 = 11.", "x = 19/2", "Podvoji desno stran."], ["Reši enačbo x^2 = 16.", "x = -4", "Tista z minusom?"],
+    ["Reši enačbo x^2 - 3x = 0.", "x = 3", "Kaj je neničelna rešitev?"]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Reši enačbo 2x + 3 = 11.", "x = 5", "Prenesi $3$ na desno stran."))?.verdict?.wrong, true);
+});

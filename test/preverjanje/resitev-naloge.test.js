@@ -105,3 +105,8 @@ test("41. pregled: točke »(2)« na koncu naloge, »e^x/2«, »6/x^2-1«, »x+1
     ["x = 2 ali x = -2", "Reši enačbo 6/x^2-1 = 2."], ["x = 5", "Reši enačbo x+1/2 = 3."]])
     assert.equal(await sodi(t, n), null, t);
 });
+
+test("43. pregled: »3 +- 1« v izrazu: brez sodbe", { skip }, async () => {
+  for (const [t, n] of [["x = 3 +- 1", "Reši (x - 3)^2 = 1."], ["x = (6 +- 2)/2", "Reši x^2 - 6x + 8 = 0."], ["x = 3 -+ 1", "Reši (x - 3)^2 = 1."]])
+    assert.equal(await sodi(t, n), null, t);
+});

@@ -377,7 +377,8 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   const zaokrozeno = k === 0 && !celo && (Math.abs(d) < 0.5 || s === Math.round(v));
   const razlicno = !alt && !zaokrozeno && d > Math.max(tolK, 0.01 * Math.abs(v)) && !(r.sprememba && !smer && Math.abs(Math.abs(s) - Math.abs(v)) <= Math.max(tolK, 0.01 * Math.abs(v)));
   // napaka le ob imenu, ki ni splošna neznanka (»x = 100 €« je lahko popust; 34. pregled)
-  const imeNapaka = imeOk && !/^[xX]$/.test(ime.trim());
+  // zgodaj zaokrožena kotna funkcija (»24 · 0,17«, »cos 10° ≈ 0,98«): napake ne znamo omejiti (43. pregled)
+  const imeNapaka = imeOk && !/^[xX]$/.test(ime.trim()) && !(/sin|cos|tan|tg/.test(`${r.izraz} ${t}`) && (/\d[.,]\d/.test(t) || d <= 0.05 * Math.abs(v)));
   if (!(enako && (imeOk || (enotaOk && r.enota)) && segStevil === 1) && !(razlicno && imeNapaka)) return null;
   // mediana: veriga le »(a + b)/2« ali sama vrednost (»(2 + 4 + 6)/3 = 4« je povprečje)
   if (enako && r.opis === "mediana" && deli.slice(ime ? 1 : 0, -1).some((dd) => !/^\(\s*-?\d+(?:[.,]\d+)?\s*\+\s*-?\d+(?:[.,]\d+)?\s*\)\s*\/\s*2$/.test(dd))) return null;

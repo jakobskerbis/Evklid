@@ -111,3 +111,11 @@ test("42. pregled: druga rešitev za b, »±« kot »+-«, neenačba ob pogoju n
     assert.equal(await korakEnacbe(t, { naloga: n, rok: rok() }), null, t);
   assert.equal((await korakEnacbe("2^(-x) > 2^3, torej -x > 3 in x > -3", { naloga: "Reši neenačbo (1/2)^x > 8", rok: rok() }))?.wrong, true);
 });
+
+test("43. pregled: pogoj primera pri neenačbi, »//« kot zapis operacije: brez sodbe", { skip }, async () => {
+  const n = "Reši neenačbo (x-1)/x > 2.";
+  for (const [t, p] of [["x<0:\n(x-1)/x > 2\nx - 1 < 2x", ""], ["(x-1)/x > 2\nx - 1 > 2x", "Obravnavaj primer x > 0."], ["(x-1)/x > 2\nx > 0\nx - 1 > 2x", ""]])
+    assert.equal(await korakEnacbe(t, { naloga: n, tutor: p, rok: rok() }), null, t);
+  assert.equal(await korakEnacbe("x - 3 > 0\n2x + 1 < x - 3", { naloga: "Reši neenačbo (2x + 1)/(x - 3) < 1.", rok: rok() }), null);
+  assert.equal(await korakEnacbe("2x + 3 = 7 //-3\n2x = 4", { rok: rok() }), null);
+});

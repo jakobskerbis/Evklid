@@ -137,3 +137,10 @@ test("42. pregled: ime, podano dvakrat v nalogi: brez sodbe", { skip }, async ()
   for (const t of ["a20 = 41", "a20 = 81"]) assert.equal(await sodi(t, n), null, t);
   assert.equal(await sodi("a·b = 11", "Dana sta vektorja a = (1, 2) in b = (3, 4). Izračunaj a·b. Nato vzemi a = (2, 2)."), null);
 });
+
+test("43. pregled: naloga sama spremeni podatke: brez sodbe", { skip }, async () => {
+  assert.equal(await sodi("a5 = 26", "Aritmetično zaporedje ima a1 = 6 in d = 5. Vsakemu členu prištejemo 5. Izračunaj a5."), null);
+  assert.equal(await sodi("a5 = 34", "Aritmetično zaporedje ima a1 = 6 in d = 5. Izračunaj a5 zaporedja z razliko 7."), null);
+  assert.equal(await sodi("|a| = 5", "Vektor a = (3, 4) pomnožimo s 2. Izračunaj dolžino vektorja a."), null);
+  assert.equal(await sodi("f(2) = 7", "Dana je funkcija f(x) = x^2 + 1. Koliko je f(2), če v predpisu 1 zamenjamo s 3?"), null);
+});

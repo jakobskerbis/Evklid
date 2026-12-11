@@ -17,7 +17,7 @@ import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
-import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona } from "./sodba-oblika.js";
+import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona, zaprtTutor } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS !== "0";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -453,7 +453,7 @@ export async function sodbaCas(text, opts = {}) {
   // povedi pred vprašanjem iz zaprtega seznama tudi ob namigu o metodi; neznan pogoj pred vprašanjem (»Iščemo nenegativne
   // rešitve.«, »Rezultat podaj v procentih.«): brez sodbe, tudi brez napake (osemindvajseti pregled)
   const predOk = splosnoVprasanje(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).slice(0, -1).filter((x) => !/^začni\s+s\s+kvadratom\s+binoma\.$/iu.test(x)).concat("Kaj dobiš?").join(" "), n);
-  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS))) return null;
+  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS) || (!METODA.test(zadnja) && !zaprtTutor(zadnja, n.besedilo)))) return null;
   const metoda = vprasanje === "splosno" && METODA.test(zadnja);
   const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");

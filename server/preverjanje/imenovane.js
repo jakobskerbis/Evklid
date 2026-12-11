@@ -79,6 +79,7 @@ function kvadratna(naloga) {
   return { a, b, c };
 }
 
+const ZAPRTA_NALOGA = /^(?:aritmetičn\p{L}*|geometrijsk\p{L}*|zaporedj\p{L}*|ima|imamo|je|so|sta|dan\p{L}*|in|ter|izračunaj|določi|zapiši|poišči|koliko|kolikšn\p{L}*|člen\p{L}*|vsot\p{L}*|prvih|razlik\p{L}*|količnik\p{L}*|vektor\p{L}*|točk\p{L}*|dolžin\p{L}*|razdalj\p{L}*|med|skalarn\p{L}*|produkt\p{L}*|diskriminant\p{L}*|enačb\p{L}*|reši|kvadratn\p{L}*|polinom\p{L}*|trinom\p{L}*|funkcij\p{L}*|odvod\p{L}*|odvajaj|vrednost|naj|bo|njegov\p{L}*|njen\p{L}*|ki|za|od|do|iz|v|na|s|z|sqrt|vec)$/iu;
 function zaporedje(naloga) {
   // isto ime dvakrat (»Zdaj vzemi a1 = 5 in d = 4«, »drugo pa …«): brez branja (42. pregled)
   if ([/(?<![a-zA-Z])a_?\{?1\}?\s*=/g, /(?<![a-zA-Z])d\s*=/g, /(?<![a-zA-Z])q\s*=/g].some((re) => (naloga.match(re) || []).length > 1)) return null;
@@ -308,7 +309,8 @@ export function ustreza(ime, tutor0, naloga) {
     return { zavrni, potrdi: cisto && ujema(tutor) && !druga && (glagol ? vprasanjeCisto(tutor, ime) : objekti <= 1 && !/(?<!\p{L})(?:in|ter)(?!\p{L})|,/u.test(String(tutor))) };
   }
   const vec = (navaden(naloga).match(VPRASALNE) || []).length > 1;
-  return { zavrni, potrdi: !vec && ujema(naloga, vec) && vprasanjeCisto(naloga, ime) };
+  // tudi zavrnitev le ob čistem vprašanju naloge (»Izračunaj a5 zaporedja z razliko 7.«, »Koliko je f(-3), če …«; 43. pregled)
+  return { zavrni: zavrni && vprasanjeCisto(naloga, ime), potrdi: !vec && ujema(naloga, vec) && vprasanjeCisto(naloga, ime) };
 }
 
 const fmt = (v) => String(Number(v.toPrecision(6))).replace(".", ",");
@@ -347,7 +349,9 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
   if (!t.trim() || !n.trim() || t.length > 1000 || DVOM.test(t)) return null;
   // učenec ali inštruktor preoblikuje enačbo (deli, pomnoži, druga enačba v koraku): D se nanaša na novo enačbo
   const preoblikuje = /(?<!\p{L})(?:del\p{L}*|pomnož\p{L}*|množ\p{L}*|okrajš\p{L}*|krajš\p{L}*)(?!\p{L})/iu.test(`${t} ${navaden(tutor)}`) || /x\^?2[^=\n]*=\s*-?\d/.test(t.replace(/D\s*=.*$/s, ""));
-  const ctx = { naloga: n, fun: funkcije(n), kv: kvadratna(n), zap: zaporedje(n), vek: vektorji(n), preoblikuje };
+  // naloga mora biti iz zaprtega seznama besed (»Vsakemu členu prištejemo 5.«, »Vektor a pomnožimo s 2.«: brez branja; 43. pregled)
+  const zaprta = (n.replace(/(?<![a-zA-Z])[fgh]\s*\(\s*x\s*\)\s*=[^\n;?]*/g, " ").match(/\p{L}{2,}/gu) || []).every((w) => ZAPRTA_NALOGA.test(w));
+  const ctx = { naloga: n, fun: funkcije(n), kv: zaprta ? kvadratna(n) : null, zap: zaprta ? zaporedje(n) : null, vek: zaprta ? vektorji(n) : { vek: {}, tocke: {} }, preoblikuje };
   const odseki = t.split(/\n|;|,\s+|\s+(?:in|torej|zato|nato|oziroma)\s+/u).map((s) => s.trim()).filter(Boolean);
   let preverjenih = 0;
   let vseCisto = true;
