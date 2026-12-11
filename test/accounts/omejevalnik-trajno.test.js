@@ -93,6 +93,7 @@ async function streznik(store, posta) {
     accounts: true,
     scheduler: false,
     resendKey: "re_x",
+    postaKvota: false, // samo meja na račun; skupna kvota in premor po okvarah: test/accounts/posta-kvota.test.js
     log: { error() {} },
     fetchFn: async (url, init = {}) => {
       const body = init.body ? JSON.parse(init.body) : null;
