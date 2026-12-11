@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -51,7 +51,7 @@ Aminokisline se razlikujejo **samo v stranski skupini R**.
 
 Stranske skupine: Gly $\mathrm{{-}H}$, Ala $\mathrm{{-}CH_3}$, Ser $\mathrm{{-}CH_2OH}$, Phe $\mathrm{{-}CH_2C_6H_5}$, Asp $\mathrm{{-}CH_2COOH}$, Lys $\mathrm{{-}(CH_2)_4NH_2}$, Val $\mathrm{{-}CH(CH_3)_2}$. Levcin in izolevcin sta razvejana izomera z $\mathrm{R} = \mathrm{{-}C_4H_9}$.
 
-**3. D in L v Fischerjevi formuli.** Razen glicina so vse aminokisline kiralne (lekcija Izomerija). Enantiomera narišemo s **Fischerjevo formulo** kot pri glukozi: $\mathrm{{-}COOH}$ zgoraj, $\mathrm{R}$ spodaj, vodoravni vezi kažeta proti tebi, navpični od tebe. Če je $\mathrm{{-}NH_2}$ **levo**, je to **L**-aminokislina, če je **desno**, **D**-aminokislina.
+**3. D in L v Fischerjevi formuli.** Razen glicina, ki ima na ogljiku α dva vodika, so vse aminokisline kiralne (lekcija Izomerija). Enantiomera narišemo s **Fischerjevo formulo** kot pri glukozi: $\mathrm{{-}COOH}$ zgoraj, $\mathrm{R}$ spodaj, vodoravni vezi kažeta proti tebi, navpični od tebe. Če je $\mathrm{{-}NH_2}$ **levo**, je to **L**-aminokislina, če je **desno**, **D**-aminokislina.
 
 :::risba molekula
 opis: Fischerjevi formuli aminokisline. Levo: zgoraj COOH, spodaj stranska skupina R, na sredini ogljik C, levo od njega H₂N, desno H; to je L-aminokislina. Desno zrcalna slika: H levo, NH₂ desno; to je D-aminokislina.
@@ -85,13 +85,13 @@ H3N⁺ – C – COO⁻
        R
 :::
 
-Ko kisli raztopini dodajamo bazo, protona odideta po vrsti, najprej s karboksilne, nato z amino skupine:
+Ko kisli raztopini dodajamo bazo, odda aminokislina dva protona po vrsti, najprej z $\mathrm{{-}COOH}$, nato z $\mathrm{{-}NH_3^+}$:
 
 - v kisli raztopini je kation $\mathrm{H_3N^+CHRCOOH}$;
 - vmes je dipolarni ion $\mathrm{H_3N^+CHRCOO^-}$;
 - v bazični raztopini je anion $\mathrm{H_2NCHRCOO^-}$.
 
-**Izoelektrična točka** $\mathrm{pI}$ je pH, pri katerem je skupni naboj aminokisline nič: je dipolarni ion in v električnem polju miruje. Pri $\mathrm{pH} < \mathrm{pI}$ je pozitivna in potuje h **katodi** (negativni elektrodi). Pri $\mathrm{pH} > \mathrm{pI}$ je negativna in potuje k **anodi**. Temu ločevanju pravimo **elektroforeza**.
+**Izoelektrična točka** $\mathrm{pI}$ je pH, pri katerem je skupni naboj aminokisline nič: je dipolarni ion in v električnem polju miruje. Pri $\mathrm{pH} < \mathrm{pI}$ je pozitivna in potuje h **katodi** (negativni elektrodi). Pri $\mathrm{pH} > \mathrm{pI}$ je negativna in potuje k **anodi** (pozitivni). Temu ločevanju pravimo **elektroforeza**.
 
 Vrednost pI oceniš iz vrste aminokisline: nevtralne imajo pI okoli $6$ (glicin $6{,}0$), kisle okoli $3$ (asparaginska kislina $2{,}8$), bazične nad $7$ (histidin $7{,}6$, lizin $9{,}7$).
 
@@ -169,25 +169,25 @@ puščica: 5,3; 4,3 -> 5,3; 2
 
 Peptid ima prosto skupino $\mathrm{{-}NH_2}$ na **N-koncu** (pišemo ga levo) in prosto $\mathrm{{-}COOH}$ na **C-koncu** (desno). Ime beremo od N- proti C-koncu, zato sta Gly-Ala in Ala-Gly različni spojini. **Hidroliza** (kislina ali encimi, na primer pepsin) pretrga peptidne vezi; vsaka porabi eno molekulo vode. V simulaciji spodaj »Nastanek peptida iz aminokislin« napovej, koliko vode se odcepi pri desetih aminokislinah, nato preveri.
 
-**6. Od zaporedja do oblike.** Zaporedje aminokislin določi, kako se veriga zvije. Nepolarne skupine $\mathrm{R}$ (Val, Leu, Phe) se skrijejo v notranjost, nabite in polarne (Asp, Lys, Ser) ostanejo zunaj ob vodi. Obliko držijo vodikove vezi, ionske vezi med $\mathrm{{-}COO^-}$ in $\mathrm{{-}NH_3^+}$ stranskih skupin ter disulfidni mostički $\mathrm{{-}S{-}S{-}}$ med cisteini.
+**6. Od zaporedja do oblike.** Zaporedje aminokislin določi, kako se veriga zvije. Nepolarne skupine $\mathrm{R}$ (Val, Leu, Phe) se skrijejo v notranjost, nabite in polarne (Asp, Lys, Ser) ostanejo zunaj ob vodi. Obliko držijo vodikove vezi, ionske vezi med $\mathrm{{-}COO^-}$ in $\mathrm{{-}NH_3^+}$ stranskih skupin ter disulfidni mostički $\mathrm{{-}S{-}S{-}}$ med cisteini (cistein ima v R skupino $\mathrm{{-}SH}$).
 
 **Enostavne beljakovine** so samo iz aminokislin. **Konjugirane** (sestavljene) beljakovine imajo še **nebeljakovinski del**, prostetično skupino. Hemoglobin v krvi in mioglobin v mišicah nosita hem z železovim ionom $\mathrm{Fe^{2+}}$, ki veže kisik. Kazein v mleku ima fosfatne skupine, protitelesa sladkorje, lipoproteini v krvi lipide. V simulaciji spodaj »3D: Hemoglobin, konjugirana beljakovina« poišči hem in preveri, ali je del verige.
 
-**7. Dokaz: ninhidrin in biuret (vaji 33 in 34).** **Ninhidrin** ob segrevanju s prosto amino skupino da vijolično barvo, prolin rumeno. Dokazuje predvsem proste aminokisline; forenziki z njim razkrijejo prstne odtise iz znoja. **Biuretna reakcija**: vzorcu dodaš raztopino $\mathrm{NaOH}$ in nekaj kapljic razredčene raztopine $\mathrm{CuSO_4}$. Ioni $\mathrm{Cu^{2+}}$ se vežejo na dušike vsaj **dveh** peptidnih vezi in raztopina postane vijolična. Aminokisline in dipeptidi ostanejo modri.
+**7. Dokaz: ninhidrin in biuret (vaji 33 in 34).** **Ninhidrin** ob segrevanju s prosto amino skupino da vijolično barvo, prolin rumeno. Dokazuje predvsem proste aminokisline; forenziki z njim razkrijejo prstne odtise iz znoja. **Biuretna reakcija**: vzorcu dodaš $\mathrm{NaOH}$ in nekaj kapljic razredčenega $\mathrm{CuSO_4}$. Ioni $\mathrm{Cu^{2+}}$ se vežejo na dušike vsaj **dveh** peptidnih vezi in raztopina postane vijolična. Aminokisline in dipeptidi ostanejo modri.
 
-**8. Papirna kromatografija.** Na papir s svinčnikom zarišemo **startno črto** in nanjo kanemo vzorec in znane aminokisline (standarde). Rob papirja potopimo v topilo, na primer zmes butanola, ocetne kisline in vode. Topilo se dviga in nosi aminokisline: bolj nepolarne (Leu, Val) potujejo dlje, bolj polarne in nabite (Lys, Asp) zaostajajo. Ko je topilo blizu vrha, označimo **fronto topila**, papir posušimo, popršimo z ninhidrinom in segrejemo. Lego lise opiše **faktor zadrževanja**:
+**8. Papirna kromatografija.** Na papir s svinčnikom zarišemo **startno črto** in nanjo kanemo vzorec in znane aminokisline (standarde). Spodnji rob papirja v zaprti posodi potopimo v topilo (zmes butanola, ocetne kisline in vode), startna črta pa ostane nad gladino. Topilo se dviga in nosi aminokisline: nepolarne (Leu, Val) potujejo dlje, polarne in nabite (Lys, Asp) zaostajajo. Ko je topilo blizu vrha, označimo, do kod je prišlo (**fronta topila**), papir posušimo, popršimo z ninhidrinom in segrejemo. Lego lise opiše **faktor zadrževanja**:
 
 $$R_\mathrm{f} = \frac{l_\mathrm{a}}{l_\mathrm{t}}$$
 
 Tu je $l_\mathrm{a}$ razdalja od startne črte do sredine lise, $l_\mathrm{t}$ pa do fronte topila. $R_\mathrm{f}$ je med $0$ in $1$. Ista aminokislina ima v enakih pogojih enak $R_\mathrm{f}$, zato vzorec primerjamo s standardi na istem papirju.
 
-**9. Esencialne aminokisline.** Iz aminokislin hrane telo gradi mišice, encime, hormone in protitelesa. **Esencialnih** aminokislin ne zna narediti samo, zato morajo biti v hrani: izolevcin, levcin, lizin, metionin, fenilalanin, treonin, triptofan, valin in histidin. Histidin je nujen zlasti za otroke, zato ga mnogi učbeniki ne štejejo in naštejejo osem. Mleko, jajca, meso in soja jih imajo dovolj, žita malo lizina, stročnice malo metionina: fižol in kruh se dopolnjujeta. Odvečnih aminokislin telo ne shrani, dušik izloči kot sečnino.
+**9. Esencialne aminokisline.** Iz aminokislin hrane telo gradi mišice, encime, hormone in protitelesa. **Esencialnih** aminokislin ne zna narediti samo, zato morajo biti v hrani: izolevcin, levcin, lizin, metionin, fenilalanin, treonin, triptofan, valin in histidin. Histidin je nujen zlasti za otroke, zato mnogi učbeniki naštejejo le osem. Mleko, jajca, meso in soja jih imajo dovolj, žita malo lizina, stročnice malo metionina: fižol in kruh se dopolnjujeta. Odvečnih aminokislin telo ne shrani, dušik izloči kot sečnino.
 
 ## Rešeni primeri
 
 ### Primer 1: kaj je v napitku
 
-Tilen je na papir nanesel raztopino napitka in standarde Leu, Val in Gly. Fronta topila je $12{,}5\,\mathrm{cm}$ od startne črte. Napitek da dve lisi, na $9{,}0\,\mathrm{cm}$ in na $7{,}5\,\mathrm{cm}$. Lise standardov so: Leu $9{,}0\,\mathrm{cm}$, Val $7{,}5\,\mathrm{cm}$, Gly $3{,}2\,\mathrm{cm}$.
+Tilen je na papir nanesel raztopino napitka in standarde Leu, Val in Gly. Napitek da dve lisi. Katere aminokisline so v napitku? Razdalje od startne črte so v podatkih.
 
 :::risba skica
 opis: Kromatogram. Pravokoten papir, spodaj črtkana startna črta, zgoraj črtkana fronta topila. Štiri proge: Leu z liso visoko, Val z liso malo niže, Gly z liso nizko, napitek z dvema lisama na višini lis Leu in Val.
@@ -226,7 +226,7 @@ $R_\mathrm{f} = \dfrac{l_\mathrm{a}}{l_\mathrm{t}}$
 
    $$R_\mathrm{f} = \frac{7{,}5\,\mathrm{cm}}{12{,}5\,\mathrm{cm}} = 0{,}60$$
 
-3. Standardi imajo enake razdalje, zato Leu $0{,}72$ in Val $0{,}60$; glicin:
+3. Standarda Leu in Val sta na enakih razdaljah kot lisi, zato ima Leu $0{,}72$ in Val $0{,}60$. Glicin:
 
    $$R_\mathrm{f} = \frac{3{,}2\,\mathrm{cm}}{12{,}5\,\mathrm{cm}} = 0{,}256 \approx 0{,}26$$
 
@@ -303,7 +303,7 @@ Peptid razrežeš med $\mathrm{C{=}O}$ in $\mathrm{N}$ vsake peptidne vezi $\mat
 Na traku za elektroforezo s $\mathrm{pH} = 6{,}0$ so asparaginska kislina ($\mathrm{pI} = 2{,}8$), glicin ($\mathrm{pI} = 6{,}0$) in lizin ($\mathrm{pI} = 9{,}7$). Kam se premakne vsaka? Pri katerem pH bi na startu ostal lizin in kam bi takrat šel glicin?
 
 **Podatki:** $\mathrm{pH} = 6{,}0$; $\mathrm{pI(Asp)} = 2{,}8$; $\mathrm{pI(Gly)} = 6{,}0$; $\mathrm{pI(Lys)} = 9{,}7$
-**Iščemo:** smer gibanja vsake aminokisline; pH, pri katerem lizin miruje, in smer glicina pri tem pH
+**Iščemo:** smer gibanja vsake aminokisline; pH, pri katerem lizin miruje, in takratna smer glicina
 
 :::formula
 $\mathrm{pH} < \mathrm{pI}$: kation, potuje h katodi ($-$). $\mathrm{pH} = \mathrm{pI}$: miruje. $\mathrm{pH} > \mathrm{pI}$: anion, potuje k anodi ($+$).
@@ -374,7 +374,7 @@ $$R_\mathrm{f} = \frac{l_\mathrm{a}}{l_\mathrm{t}}$$
 Aminokisline so igralci v enakih dresih (ogljik α z $\mathrm{{-}NH_2}$ in $\mathrm{{-}COOH}$); razlikuje jih le številka na hrbtu, skupina $\mathrm{R}$.
 
 - **Peptid** je vrsta igralcev, ki se držijo za roke: desna roka ($\mathrm{{-}COOH}$) prime levo ($\mathrm{{-}NH_2}$) naslednjega. Prvi ima prosto levo roko (N-konec), zadnji desno (C-konec). Zapisnik se začne pri prvem, zato Gly-Ala ni Ala-Gly.
-- **Izoelektrična točka** je vlečenje vrvi med enako močnima ekipama: pozitivni naboj vleče h katodi, negativni k anodi, vrv miruje. Kislina doda pozitivni ekipi igralca ($\mathrm{H^+}$), zato vrv steče h katodi.
+- **Izoelektrična točka** je vlečenje vrvi med enako močnima ekipama: pozitivni naboj vleče h katodi, negativni k anodi, vrv miruje. Kislina negativni ekipi vzame igralca ($\mathrm{H^+}$ se veže na $\mathrm{{-}COO^-}$), zato vrv steče h katodi.
 
 ## Drugače: Bolj natančno
 
@@ -467,7 +467,7 @@ H2N – C – H
 - korak 2
 ~ Ta korak drži: $\mathrm{{-}COOH}$ alanina se veže z $\mathrm{{-}NH_2}$ glicina.
 - korak 3
-~ Ta korak drži.
+~ Ta korak drži: $\mathrm{{-}OH}$ da karboksilna skupina alanina, $\mathrm{H}$ amino skupina glicina.
 + korak 4
 > Dipeptid ima le eno peptidno vez, biuretna reakcija pa jih potrebuje vsaj dve.
 
@@ -527,7 +527,7 @@ napis: 7,84; 1,6 | COOH | sredina
 
 ? Zakaj hemoglobin uvrščamo med konjugirane beljakovine?
 - Ker ima štiri verige aminokislin.
-~ Več verig pomeni kvartarno zgradbo, ne konjugirane beljakovine.
+~ Več verig imajo tudi enostavne beljakovine; konjugirano jo naredi šele nebeljakovinski del.
 + Ker ima poleg verig aminokislin še nebeljakovinski del, hem z ionom $\mathrm{Fe^{2+}}$.
 - Ker so njegove aminokisline povezane z disulfidnimi mostički.
 ~ Disulfidni mostički povezujejo cisteine; niso nebeljakovinski del.

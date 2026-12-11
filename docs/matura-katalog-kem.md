@@ -25,7 +25,7 @@ dopolnitev (10. 12. 2026)«.
 ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: preverjeno` po treh pregledih Opus;
 40. je nova lekcija `KEM-SS-3/mehanizmi-organskih-reakcij` iz paketa K21, `stanje: preverjeno` po treh pregledih Opus;
 41. je nova lekcija `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` iz paketa K28, `stanje: preverjeno` po treh pregledih Opus;
-42. je nova lekcija `KEM-SS-3/aminokisline-in-beljakovine` iz paketa K29, `stanje: osnutek`).
+42. je nova lekcija `KEM-SS-3/aminokisline-in-beljakovine` iz paketa K29, `stanje: preverjeno` po treh pregledih Opus).
 KEM-OS-8/9 (osnovna šola) in KEM-TEK-SS (tekmovalni sklop za Preglovo priznanje in olimpijado, ni del poti splošne
 gimnazije) sta navedena le, kadar sta edino pokritje.
 
@@ -755,7 +755,7 @@ Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk), K
   `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`, na kiralnost v `KEM-SS-3/izomerija` ter na amine in dipolarni ion v
   `KEM-SS-3/dusikove-organske-spojine` sklicuje in jih ne ponavlja; stare lekcije ne spreminja (skrajšanje odloči j).
   Ozadje vaje 33 (ninhidrin, potek kromatografije, R_f) je zdaj »da«, vaja 34 ima novo lekcijo kot dodaten vir. Lekcija je
-  `stanje: osnutek` (pisec Opus, pregled 2 Opus, 10.–11. 12. 2026); pregled 3 in generator nalog sta naslednja koraka.
+  `stanje: preverjeno` (pisec, pregled 2 in bralec 3, vsi Opus, 10.–11. 12. 2026).
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
