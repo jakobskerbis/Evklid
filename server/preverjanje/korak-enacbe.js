@@ -88,7 +88,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
   // sporočilo z nalogo (»Reši 2x = 6 in 3x = 12«): zapisi so lahko ločene naloge, ne izpeljava
   // »x = 2, 3«, »x = 3 in -3« (več vrednosti za enim »=«), »x = 2 x = 3«, »x = 2 / x = 3«, tisočice s piko (»1.200«),
   // »2^2x«: brez sodbe (35. pregled)
-  if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−]?\d+(?:[.,]\d+)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma)\s+)[-−]?\d|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga) || dvoumenKoren(t) || dvoumenKoren(naloga)) return null;
+  // »x = 3 in –3«, »x = 3 in (−3)«, »x = 3 in minus 3«, »x = +-3« (42. pregled)
+  if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−–]?\s*\(?\s*\d+(?:[.,]\d+)?\s*\)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma|pa)\s+)(?:tudi\s+|še\s+)?(?:\\\(\s*)?\(?\s*(?:[-−–]|minus|plus)?\s*\(?\s*\d|\+\s*\/?\s*[-−–]|[-−–]\s*\/?\s*\+|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga) || dvoumenKoren(t) || dvoumenKoren(naloga)) return null;
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
   const rel = [];
   // ločilo pred zapisom (»,«, »in«, »\n«, »torej« …) ostane v loc
@@ -100,7 +101,7 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
       continue;
     }
     const r = relacija(odsek);
-    rel.push(r && { ...r, loc: i ? kosi[i - 1].trim() : "" });
+    rel.push(r && { ...r, loc: i ? kosi[i - 1].trim() : "", ki: i });
   }
   // zaporedne preproste enačbe v isti neznanki so seznam rešitev (»x = 2, x = 3« → »x = 2 ali x = 3«); zaporedne
   // preproste neenačbe so presek ali unija (»x > -2 in x < 2«)? brez sodbe
@@ -109,7 +110,7 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     while (rel[j + 1]?.prosta && rel[i]?.prosta && rel[j + 1].x === rel[i].x) j++;
     if (j === i) continue;
     const skupina = rel.slice(i, j + 1);
-    rel.splice(i, j - i + 1, skupina.every((r) => r.enacba) ? { ...skupina[0], s: skupina.map((r) => r.s).join(", "), z: skupina.map((r) => r.z).join(" ali "), seznam: true } : null);
+    rel.splice(i, j - i + 1, skupina.every((r) => r.enacba) ? { ...skupina[0], ki: skupina.at(-1).ki, s: skupina.map((r) => r.s).join(", "), z: skupina.map((r) => r.z).join(" ali "), seznam: true } : null);
   }
   for (let i = 0; i + 1 < rel.length; i++) {
     const a = rel[i], b = rel[i + 1];
@@ -164,6 +165,9 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     });
     if (qa === qb && nasprotni) continue;
     if ((pa === pb && prost(qa) && prost(qb)) || (qa === qb && (pb === `-(${pa})` || pa === `-(${pb})` || pb === `-${pa}` || pa === `-${pb}`))) continue;
+    // neenačba ob pogoju (»Reši 1/x > 2 za x > 0«, »x > 0, zato 1/x > 2 → 1 > 2x«): prehod je lahko pravilen le na pogoju (42. pregled)
+    if (!a.enacba && (MNOZICA_NALOGE.test(naloga) || /interval|območ|naravn|cel\p{L}* števil|∈|[ℕℤℚℝ]|pozitiv|negativ|(?<!\p{L})(?:za|če|kjer|ko|pri)\s+[a-z]\s*[<>≤≥]/iu.test(`${naloga} ${t}`) ||
+      (String(naloga).match(/[<>≤≥]/g) || []).length > 1 || rel.slice(0, i).some((q) => q && !q.enacba && q.prosta))) continue;
     const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
     if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;
     // b je eden od primerov: skupaj z naslednjimi zapisi (»x² = 1, x² = 4«) ali kot brat prejšnjega primera da isto
@@ -192,6 +196,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
     const nalR = relacijaNaloge(naloga);
     // »x = 2 in tudi x = -2«, »druga rešitev je x = −2«: zapis, ki ga relacija ne prebere, ima še eno vrednost (41. pregled)
     const reX = new RegExp(`(?<![a-zA-Z])${a.x}(?:_?\\{?\\d\\}?)?\\s*=`, "g");
+    // izguba le, ko za b ni ničesar več (»…, pa še −3«, »negativna rešitev je −3«, »x' = −3«; 42. pregled)
+    if (r.vrsta === "izguba" && kosi.some((k, j) => j > b.ki && j % 2 === 0 && /[\p{L}\d]/u.test(k))) return null;
     if (r.vrsta === "izguba" && (t.match(reX) || []).length > rel.reduce((s, q) => s + ((q?.s || "").match(reX) || []).length, 0)) return null;
     if (r.vrsta === "izguba" && (!nalR || /log|sqrt|Abs|\//.test(nalR.z) || /≠|\\|\)\s*:\s*\(|[\dx)]\s*:\s*[\dx(]|(?<!\p{L})(?:eno|ena|eni|koren\p{L}*|največ\p{L}*|najmanj\p{L}*|večj\p{L}*|manjš\p{L}*|celošt\p{L}*|sod\p{L}*|lih\p{L}*|različ\p{L}*|pozitiv\p{L}*|negativ\p{L}*|nenegativ\p{L}*)(?!\p{L})/iu.test(naloga) ||
       !(String(tutor).match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase())) || /\$/.test(tutor))) return null;

@@ -131,3 +131,9 @@ test("41. pregled: »f(x) = 1/x+1«, »4/x-1«, »log_2 x+1« v nalogi: brez sod
     ["f(3) = 2", "Dana je funkcija f(x) = 4/x-1. Izračunaj f(3)."]])
     assert.equal(await sodi(t, n), null, t);
 });
+
+test("42. pregled: ime, podano dvakrat v nalogi: brez sodbe", { skip }, async () => {
+  const n = "Aritmetično zaporedje ima a1 = 3 in d = 2. Zdaj vzemi a1 = 5 in d = 4. Izračunaj a20.";
+  for (const t of ["a20 = 41", "a20 = 81"]) assert.equal(await sodi(t, n), null, t);
+  assert.equal(await sodi("a·b = 11", "Dana sta vektorja a = (1, 2) in b = (3, 4). Izračunaj a·b. Nato vzemi a = (2, 2)."), null);
+});

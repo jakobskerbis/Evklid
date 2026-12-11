@@ -103,3 +103,11 @@ test("41. pregled: druga rešitev z besedami ni izgubljena; »4^x/2«, »√x/2�
     assert.equal(await korakEnacbe(t, { naloga: n, rok: rok() }), null, t);
   assert.equal((await korakEnacbe("x^2 = 3x, x = 3", { naloga: "Reši enačbo x^2 = 3x.", rok: rok() }))?.partial, true);
 });
+
+test("42. pregled: druga rešitev za b, »±« kot »+-«, neenačba ob pogoju naloge ali sporočila: brez sodbe", { skip }, async () => {
+  for (const [t, n] of [["x^2 = 9, x = 3, pa še −3", "Reši enačbo x^2 = 9."], ["x^2 = 9, x = 3, negativna rešitev je −3", "Reši enačbo x^2 = 9."],
+    ["x^2 = 9 → x = +-3", "Reši enačbo x^2 = 9."], ["x^2 = 9, x = 3 in –3", "Reši enačbo x^2 = 9."], ["x^2 = 9 → x = 3.\nx = −3.", "Reši enačbo x^2 = 9."],
+    ["1/x > 2 → 1 > 2x → x < 1/2", "Reši 1/x > 2 za x > 0."], ["x > 0, zato 1/x > 2 → 1 > 2x", ""]])
+    assert.equal(await korakEnacbe(t, { naloga: n, rok: rok() }), null, t);
+  assert.equal((await korakEnacbe("2^(-x) > 2^3, torej -x > 3 in x > -3", { naloga: "Reši neenačbo (1/2)^x > 8", rok: rok() }))?.wrong, true);
+});

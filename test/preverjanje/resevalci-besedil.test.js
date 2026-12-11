@@ -109,3 +109,8 @@ test("41. pregled: inštruktor opisno spremeni podatke, količina z besedo v nal
   assert.equal(await sodi("30 €", "Paket petih zvezkov stane 40 €. Cena se zniža za 25 %. Koliko stane zvezek zdaj?"), null);
   assert.equal((await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°.", "Kateri obrazec za ploščino uporabiš, ko poznaš dve stranici in vmesni kot?"))?.status, "pravilno");
 });
+
+test("42. pregled: količina z besedo »dvanajst« v nalogi o odstotkih: brez sodbe", { skip }, async () => {
+  for (const t of ["c = 4,80 €", "c = 0,40 €"])
+    assert.equal(await sodi(t, "Dvanajst svinčnikov stane 6 €. Cena se zniža za 20 %. Koliko stane svinčnik zdaj?"), null, t);
+});

@@ -80,6 +80,8 @@ function kvadratna(naloga) {
 }
 
 function zaporedje(naloga) {
+  // isto ime dvakrat (»Zdaj vzemi a1 = 5 in d = 4«, »drugo pa …«): brez branja (42. pregled)
+  if ([/(?<![a-zA-Z])a_?\{?1\}?\s*=/g, /(?<![a-zA-Z])d\s*=/g, /(?<![a-zA-Z])q\s*=/g].some((re) => (naloga.match(re) || []).length > 1)) return null;
   const a1 = /(?<![a-zA-Z])a_?\{?1\}?\s*=\s*(-?[\d.,/]+)/.exec(naloga);
   const d = /(?<![a-zA-Z])d\s*=\s*(-?[\d.,/]+)/.exec(naloga);
   // količnik le kot »q« (»Za k = 4 …« je drugo; 36. pregled)
@@ -102,9 +104,12 @@ function vektorji(naloga) {
   const out = {};
   // decimalna vejica v komponentah (»(1,5, 2)«) je dvoumna: brez branja (34. pregled)
   if (/\(\s*[^)]*\d,\d/.test(naloga)) return { vek: out, tocke: {} };
-  for (const m of naloga.matchAll(/(?<![a-zA-Z])(?:\\vec\{)?([a-z])\}?\s*=\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) out[m[1]] = m[2].split(/\s*,\s*/).map(Number);
+  for (const m of naloga.matchAll(/(?<![a-zA-Z])(?:\\vec\{)?([a-z])\}?\s*=\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) out[m[1]] = m[1] in out ? null : m[2].split(/\s*,\s*/).map(Number);
   const tocke = {};
-  for (const m of naloga.matchAll(/(?<![a-zA-Z])([A-Z])\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) tocke[m[1]] = m[2].split(/\s*,\s*/).map(Number);
+  for (const m of naloga.matchAll(/(?<![a-zA-Z])([A-Z])\s*\(\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+){1,2})\s*\)/g)) tocke[m[1]] = m[1] in tocke ? null : m[2].split(/\s*,\s*/).map(Number);
+  // ime, podano dvakrat (»Nato vzemi a = (2, 2)«): brez branja (42. pregled)
+  for (const o of [out, tocke]) for (const k of Object.keys(o)) if (!o[k]) delete o[k];
+  if (Object.keys(out).length + Object.keys(tocke).length < (naloga.match(/(?<![a-zA-Z])(?:\\vec\{)?[a-z]\}?\s*=\s*\(|(?<![a-zA-Z])[A-Z]\s*\(\s*-?\d/g) || []).length) return { vek: {}, tocke: {} };
   return { vek: out, tocke };
 }
 

@@ -890,3 +890,10 @@ test("najdba niti kalkulatorja (10. 12.): inštruktorjevo »kaj bi dobil, če bi
   ]) assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
   assert.equal((await kasneje("Razstavi x^2 - 6x + 8", "(x - 3)^2"))?.verdict?.wrong, true);
 });
+
+test("42. pregled: inštruktor spremeni nalogo z glagolom ali besedo za število (»ponovi z devetko«, »z enajst na desni«): brez sodbe", { skip }, async () => {
+  for (const [t, p] of [["x = 3", "Kaj dobiš, če desno stran povečaš za dva?"], ["x = 3", "Ponovi z devetko."], ["x = 4", "Kaj dobiš z enajst na desni?"],
+    ["x = 4", "Try eleven instead."], ["x = 1", "Kaj dobiš s koeficientom štiri?"], ["x = 4", "Pa z dvajset na koncu?"]])
+    assert.equal((await kasneje("Reši enačbo 2x + 3 = 7.", t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Reši enačbo 2x + 3 = 7.", "x = 3"))?.verdict?.wrong, true);
+});
