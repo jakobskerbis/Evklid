@@ -60,9 +60,10 @@
   .okno-rs-e { right: -16px; }
   .okno-rs-w { left: -16px; }
   .okno-rs-s { bottom: -16px; height: 24px; }
-  .okno-rs-se, .okno-rs-sw { bottom: -14px; width: 32px; height: 32px; background-size: 18px 18px; background-repeat: no-repeat; }
-  .okno-rs-se { right: -14px; }
-  .okno-rs-sw { left: -14px; }
+  /* Vogala: 32 px, v okno 8 px kot robova (tipki 0 in = v kalkulatorju ostaneta celi); črtice vogala bi bile zunaj okna. */
+  .okno-rs-se, .okno-rs-sw { bottom: -24px; width: 32px; height: 32px; }
+  .okno-rs-se { right: -24px; background: none; }
+  .okno-rs-sw { left: -24px; }
 }
 
 /* Predogled pripenjanja ob robu zaslona. */

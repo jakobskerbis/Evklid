@@ -76,11 +76,11 @@ test("obrat iPada: okna ↔ spodnji list, brez odmika, vnos, fokus in zgodovina 
     assert.ok(tk, "tipkovnica ostane odprta");
     assert.ok(tk.dno <= tk.vrh + 1, `polje nad tipkovnico (${tk.dno} ≤ ${tk.vrh})`);
 
-    // Nazaj ležeče: list postane okno, vrne se tudi okno »Uči se«, ki ga je list zaprl; vnos in fokus ostaneta.
+    // Nazaj ležeče: list postane okno (zaprto okno »Uči se« se ne vrne samo); vnos in fokus ostaneta.
     await p.setViewportSize({ width: 1180, height: 820 });
-    await p.waitForFunction(() => document.querySelectorAll("#okna .okno:not(.okno-sheet)").length === 2);
+    await p.waitForFunction(() => document.querySelector("#okna .okno:not(.okno-sheet)"));
     s = await stanje();
-    assert.deepEqual(s.okna, ["chat:okno", "uci:okno"]);
+    assert.deepEqual(s.okna, ["chat:okno"]);
     assert.equal(s.vnos, "2 + 3");
     assert.equal(s.fokus, "input");
     assert.ok(s.rocaji > 0, "okno ima ročaje za velikost");
@@ -95,13 +95,35 @@ test("obrat iPada: okna ↔ spodnji list, brez odmika, vnos, fokus in zgodovina 
         rob: o.querySelector(".okno-rs-w").getBoundingClientRect().width,
         znotraj: !!document.elementFromPoint(r.left + 12, y)?.closest(".okno-rs"),
         zunaj: !!document.elementFromPoint(r.left - 6, y)?.closest(".okno-rs-w"),
+        vogal: !!document.elementFromPoint(r.left + 10, r.bottom - 10)?.closest(".okno-rs"),
       };
     });
     assert.ok(mere.gumb >= 44, `gumb okna ${mere.gumb} px`);
     assert.ok(mere.rob >= 24, `ročaj za velikost ${mere.rob} px`);
     assert.equal(mere.znotraj, false, "12 px od roba je vsebina okna, ne ročaj");
     assert.equal(mere.zunaj, true, "ročaj sega čez rob okna");
+    assert.equal(mere.vogal, false, "10 px od vogala je vsebina okna, ne ročaj");
     assert.deepEqual(errors, []);
+
+    // Računalnik (miška): okno brskalnika, zoženo pod 760 px in nazaj, ne zapira oken (preklop velja samo na dotik).
+    const pc = await ctx.browser().newContext({ viewport: { width: 1180, height: 820 }, serviceWorkers: "block" });
+    try {
+      const q = await pc.newPage();
+      await q.goto(base + "/healthz");
+      await q.evaluate((id) => (localStorage.setItem("studentId", String(id)), localStorage.setItem("evklid.tour", "1")), id);
+      await q.goto(base + "/");
+      await q.waitForFunction(() => window.evklid && window.evklid.openWindow, null, { timeout: 60000 });
+      await q.waitForSelector("#view-path #xp-card .hero", { timeout: 60000 });
+      await q.evaluate(() => (window.evklid.openWindow("uci"), window.evklid.openWindow("chat")));
+      await q.setViewportSize({ width: 700, height: 820 });
+      await q.waitForTimeout(300);
+      await q.setViewportSize({ width: 1180, height: 820 });
+      await q.waitForTimeout(300);
+      const okna = await q.evaluate(() => [...document.querySelectorAll("#okna .okno")].map((o) => `${o.dataset.view}:${o.classList.contains("okno-sheet") ? "list" : "okno"}`).sort());
+      assert.deepEqual(okna, ["chat:okno", "uci:okno"]);
+    } finally {
+      await pc.close();
+    }
   } finally {
     await ctx.close();
     server.close();
