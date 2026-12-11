@@ -21,10 +21,11 @@ veljajo za vse kandidate.
 sklopa po vrstnem redu v katalogu) in služi le za sklicevanje v razdelkih »Vrzeli za 4. letnik« in »Načrt
 dopolnitev (10. 12. 2026)«.
 
-**Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (41 lekcij;
+**Lekcija.** Pot do lekcije v `content/lessons/` brez `.md`. Ocenjene so lekcije KEM-SS-1 do KEM-SS-4 (42 lekcij;
 ob prvi oceni 34; 39. je nova lekcija `KEM-SS-1/kristali-in-trdne-snovi` iz paketa K7, `stanje: preverjeno` po treh pregledih Opus;
 40. je nova lekcija `KEM-SS-3/mehanizmi-organskih-reakcij` iz paketa K21, `stanje: preverjeno` po treh pregledih Opus;
-41. je nova lekcija `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` iz paketa K28, `stanje: preverjeno` po treh pregledih Opus).
+41. je nova lekcija `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` iz paketa K28, `stanje: preverjeno` po treh pregledih Opus;
+42. je nova lekcija `KEM-SS-3/aminokisline-in-beljakovine` iz paketa K29, `stanje: osnutek`).
 KEM-OS-8/9 (osnovna šola) in KEM-TEK-SS (tekmovalni sklop za Preglovo priznanje in olimpijado, ni del poti splošne
 gimnazije) sta navedena le, kadar sta edino pokritje.
 
@@ -51,7 +52,8 @@ Nova lekcija je dodana kot vir tudi pri postavkah »da«, ki jih očitno dopolni
 
 ## Povzetek pokritosti
 
-Postavk (ciljev kataloga): 244. Pokrito (»da«): 217 (88,9 %), delno: 15 (6,1 %), manjka: 10 (4,1 %), snov OŠ: 2 (0,8 %).
+Postavk (ciljev kataloga): 244. Pokrito (»da«): 226 (92,6 %), delno: 10 (4,1 %), manjka: 6 (2,5 %), snov OŠ: 2 (0,8 %).
+Po novi lekciji K28, pred novo lekcijo K29: da 217 (88,9 %), delno 15 (6,1 %), manjka 10 (4,1 %), OŠ 2 (0,8 %).
 Po novi lekciji K21, pred novo lekcijo K28: da 210 (86,1 %), delno 18 (7,4 %), manjka 14 (5,7 %), OŠ 2 (0,8 %).
 Po novi lekciji K7, pred novo lekcijo K21: da 204 (83,6 %), delno 23 (9,4 %), manjka 15 (6,1 %), OŠ 2 (0,8 %).
 Po vseh 22 dopolnitvah, pred novo lekcijo K7: da 195 (79,9 %), delno 30 (12,3 %), manjka 17 (7,0 %), OŠ 2 (0,8 %).
@@ -84,18 +86,18 @@ Ob prvi oceni (25.–26. 11. 2026, 34 lekcij): da 115 (47,1 %), delno 86 (35,2 %
 | 4.16 Ogljikovodiki | 11 | 10 | 0 | 1 | 0 |
 | 4.17 Halogenirani ogljikovodiki | 5 | 5 | 0 | 0 | 0 |
 | 4.18 Organske kisikove spojine | 35 | 33 | 1 | 1 | 0 |
-| 4.19 Organske dušikove spojine | 18 | 9 | 5 | 4 | 0 |
+| 4.19 Organske dušikove spojine | 18 | 18 | 0 | 0 | 0 |
 | 4.20 Polimeri | 5 | 5 | 0 | 0 | 0 |
-| **Skupaj** | **244** | **217** | **15** | **10** | **2** |
+| **Skupaj** | **244** | **226** | **10** | **6** | **2** |
 
 Splošna in anorganska kemija (4.1–4.13): 152 postavk, da 142, delno 5, manjka 3, OŠ 2 (pred novo lekcijo K7 da 133, delno 12, manjka 5, OŠ 2; ob prvi oceni da 72, delno 51,
-manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 75, delno 10, manjka 7 (pred novo lekcijo K28 da 68, delno 13, manjka 11; pred novo lekcijo K21 da 62, delno 18, manjka 12; pred dopolnitvami K26, K27 in K30 da 54, delno 26, manjka 12; pred dopolnitvami K22, K24 in K25 da 43, delno 35,
-manjka 14; nova lekcija organskega dela K21 je zaprla sklop 4.15 in postavko 4.16.4, nova lekcija K28 lipide v sklopu 4.18). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20; nova lekcija K7 je v sklopu 4.3 zaprla kristale (4.3: da 18 od 22, prej 9). Najšibkejši je
-zdaj sklop 4.1 (da 0 od 6), v sklopu 4.3 ostaja oblika molekul (K4); v organskem delu še hibridizacija in formule (4.14),
-aromatske substitucije in fenoli (4.16, 4.18) ter aminokisline (4.19).
+manjka 25, OŠ 4; pred dopolnitvami K2, K3, K8, K9 da 95, delno 43, manjka 10; pred K5, K6, K10, K12 da 100, delno 39, manjka 9, OŠ 4; pred K11, K13 da 109, delno 32, manjka 9, OŠ 2; pred K14–K17 da 115, delno 29, manjka 6, OŠ 2; pred K18, K19 da 124, delno 21, manjka 5, OŠ 2). Organska kemija (4.14–4.20): 92 postavk, da 84, delno 5, manjka 3 (pred novo lekcijo K29 da 75, delno 10, manjka 7; pred novo lekcijo K28 da 68, delno 13, manjka 11; pred novo lekcijo K21 da 62, delno 18, manjka 12; pred dopolnitvami K26, K27 in K30 da 54, delno 26, manjka 12; pred dopolnitvami K22, K24 in K25 da 43, delno 35,
+manjka 14; nova lekcija organskega dela K21 je zaprla sklop 4.15 in postavko 4.16.4, nova lekcija K28 lipide v sklopu 4.18, nova lekcija K29 sklop 4.19). Nove lekcije so sklope 4.6, 4.9 in 4.11 skoraj ali povsem zaprle, dopolnitve K2, K3, K8 in K9 sklopa 4.2 in 4.4, K12 sklop 4.6, K10 in K11 sklop 4.5, K13 sklop 4.7, K14 sklop 4.8, K15 in K16 sklop 4.9, K17 sklop 4.10 ter K18 in K19 sklopa 4.12 in 4.13 povsem, K24 sklop 4.17, K30 pa sklop 4.20; nova lekcija K7 je v sklopu 4.3 zaprla kristale (4.3: da 18 od 22, prej 9). Najšibkejši je
+zdaj sklop 4.1 (da 0 od 6), v sklopu 4.3 ostaja oblika molekul (K4); v organskem delu še hibridizacija in formule (4.14)
+ter aromatske substitucije in fenoli (4.16, 4.18).
 
-Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 24, delno 12, manjka 0, samo OŠ 1 (podrobno spodaj; pred K28
-23, 13, 0, 1; pred K7 22, 14, 0, 1; ob prvi oceni 15, 18, 3, 1). Lekcije o pisanju poročila in o laboratorijskih veščinah iz poglavij 6.1 in 6.3 ni.
+Laboratorijske vaje (poglavje 6.2, 37 naslovov): pokrito 25, delno 11, manjka 0, samo OŠ 1 (podrobno spodaj; pred K29
+24, 12, 0, 1; pred K28 23, 13, 0, 1; pred K7 22, 14, 0, 1; ob prvi oceni 15, 18, 3, 1). Lekcije o pisanju poročila in o laboratorijskih veščinah iz poglavij 6.1 in 6.3 ni.
 
 ### Manjka
 
@@ -107,11 +109,9 @@ Postavke, ki jih ne razloži nobena lekcija KEM-SS (stanje 10. 12. 2026):
 - **4.16** elektrofilne substitucije na benzenu (nitriranje, sulfoniranje, halogeniranje, alkiliranje, aciliranje) in
   imena produktov (4.16.9).
 - **4.18** razlika med alkoholi in fenoli (4.18.3).
-- **4.19** delitev aminokislin (nevtralne, kisle, bazične, alifatske, aromatske, heterociklične) (4.19.5);
-  kromatografija aminokislin (4.19.10); izoelektrična točka (4.19.12); pomen esencialnih aminokislin (4.19.18).
 
 Od prve ocene so iz tega seznama izpadle (zdaj »da« ali »delno«) vse postavke sklopov 4.6, 4.9, 4.11 in 4.13 ter
-4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«, ter 4.3.19 (diamant in grafit) in 4.3.22 (NaCl in CsCl), obe z novo lekcijo K7 zdaj »da«, ter 4.15.4 (substrat, reagent, intermediat), z novo lekcijo K21 zdaj »da«, ter 4.18.28 (umiljivi in neumiljivi lipidi), 4.18.32 (žarkost), 4.18.33 (steroidi) in 4.18.34 (površinsko aktivne snovi), z novo lekcijo K28 zdaj »da«.
+4.3.13 (kristalinične in amorfne snovi), 4.2.12 (dopolnitev K3), 4.5.13, 4.5.15 in 4.5.16 (dopolnitev K11, zdaj »da«) ter 4.10.8 (dopolnitev K17, zdaj »da«), 4.17.3 (dopolnitev K24) in 4.18.14 (dopolnitev K25), obe zdaj »da«, ter 4.3.19 (diamant in grafit) in 4.3.22 (NaCl in CsCl), obe z novo lekcijo K7 zdaj »da«, ter 4.15.4 (substrat, reagent, intermediat), z novo lekcijo K21 zdaj »da«, ter 4.18.28 (umiljivi in neumiljivi lipidi), 4.18.32 (žarkost), 4.18.33 (steroidi) in 4.18.34 (površinsko aktivne snovi), z novo lekcijo K28 zdaj »da«, ter 4.19.5 (delitev aminokislin), 4.19.10 (kromatografija), 4.19.12 (izoelektrična točka) in 4.19.18 (esencialne aminokisline), z novo lekcijo K29 zdaj »da«.
 
 
 ## Po sklopih
@@ -438,21 +438,21 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | *Amini* – 4.19.1 bazičnost aminov | `KEM-SS-3/dusikove-organske-spojine` | da |
 | 4.19.2 reakcije aminov s kislinami | `KEM-SS-3/dusikove-organske-spojine` | da |
 | 4.19.3 primarni, sekundarni, terciarni amini | `KEM-SS-3/dusikove-organske-spojine` | da |
-| *Proteinogene aminokisline* – 4.19.4 osnovna struktura | `KEM-SS-3/dusikove-organske-spojine` | da |
-| 4.19.5 delitev na nevtralne, kisle, bazične, alifatske, aromatske, heterociklične | – | manjka |
-| 4.19.6 kisle in bazične lastnosti aminokislin | `KEM-SS-3/dusikove-organske-spojine` | da |
-| 4.19.7 dipolarna struktura in agregatno stanje | `KEM-SS-3/dusikove-organske-spojine` | da |
-| 4.19.8 struktura v kislem, nevtralnem in bazičnem okolju | `KEM-SS-3/dusikove-organske-spojine` | da – Primer 2 (glicin) |
-| 4.19.9 dokazni reakciji: biuretska in ninhidrinski test | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – biuretska da; ninhidrinski test manjka |
-| 4.19.10 kromatografija aminokislin | – | manjka |
-| 4.19.11 splošna formula D- in L-aminokisline | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`, `KEM-SS-3/izomerija` | delno – »v živih bitjih le L« v »Bolj natančno«; Fischerjev zapis D/L manjka |
-| 4.19.12 izoelektrična točka in ocena njene vrednosti | – | manjka |
-| *Proteini* – 4.19.13 reakcijska shema nastanka peptida | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – nastanek peptidne vezi z besedami in računom mas (Primer 3); shema s strukturnimi formulami manjka |
-| 4.19.14 iz formule peptida ugotovi aminokisline | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – brez naloge z dano formulo tri- ali tetrapeptida |
+| *Proteinogene aminokisline* – 4.19.4 osnovna struktura | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da |
+| 4.19.5 delitev na nevtralne, kisle, bazične, alifatske, aromatske, heterociklične | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: merili (naboj in skelet R), razvrstitev 15 aminokislin s kraticami, stranske skupine sedmih; vprašanje »kdo ne spada zraven« (aromatski fenilalanin) |
+| 4.19.6 kisle in bazične lastnosti aminokislin | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da |
+| 4.19.7 dipolarna struktura in agregatno stanje | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da |
+| 4.19.8 struktura v kislem, nevtralnem in bazičnem okolju | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da – Primer 2 (glicin); kation, dipolarni ion, anion s splošno formulo (K29) |
+| 4.19.9 dokazni reakciji: biuretska in ninhidrinski test | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – nova lekcija K29: ninhidrin (proste amino skupine, vijolično, prolin rumeno), biuretna reakcija (NaOH, CuSO₄, vsaj dve peptidni vezi); vprašanji »vzrok in posledica« (ninhidrin +, biuret −) in »kateri korak je napačen« (dipeptid) |
+| 4.19.10 kromatografija aminokislin | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: papirna kromatografija (startna črta, topilo, fronta, ninhidrin), R_f, primerjava s standardi; Primer 1 (račun R_f z risbo kromatograma, Leu in Ile v isti lisi), vprašanje »vpiši število« z risbo in »razvrsti« (koraki postopka) |
+| 4.19.11 splošna formula D- in L-aminokisline | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/izomerija` | da – nova lekcija K29: Fischerjeva formula D- in L-aminokisline (risba), zasuk za 180° (premisli), D/L ni smer sukanja svetlobe; Primer 4 (D-serin), vprašanje z risbo (L-valin) |
+| 4.19.12 izoelektrična točka in ocena njene vrednosti | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: pI, naboj pod in nad pI, elektroforeza, ocena (nevtralne okoli 6, kisle okoli 3, bazične nad 7), pI iz pK_a v »Bolj natančno«; Primer 3 (Asp, Gly, Lys pri pH 6,0), vprašanje (Glu pri pH 7) |
+| *Proteini* – 4.19.13 reakcijska shema nastanka peptida | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – nova lekcija K29: shema glicin + alanin → Gly-Ala + voda s strukturnimi formulami (risba), N- in C-konec, hidroliza; vprašanje »kateri korak je napačen« (Ala-Gly) |
+| 4.19.14 iz formule peptida ugotovi aminokisline | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – nova lekcija K29: postopek razreza pri peptidnih vezeh; Primer 2 (tripeptid Ser-Ala-Phe z risbo, voda pri hidrolizi), vprašanje z risbo tripeptida (Ala-Gly-Lys) |
 | 4.19.15 lastnosti peptidne oz. amidne vezi | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/karboksilne-kisline-in-derivati` | da |
-| 4.19.16 zgradba proteinov (zaporedje, zvijanje, konjugirani proteini) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – primarna do kvartarna zgradba da; konjugirani proteini (nebeljakovinski del) manjkajo |
+| 4.19.16 zgradba proteinov (zaporedje, zvijanje, konjugirani proteini) | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – primarna do kvartarna zgradba (stara lekcija); nova lekcija K29: zaporedje določi zvitje (nepolarni R znotraj, vodikove in ionske vezi, disulfidni mostički), enostavne in konjugirane beljakovine (hem v hemoglobinu in mioglobinu, fosfo-, gliko-, lipoproteini); vprašanje (zakaj je hemoglobin konjugiran) |
 | 4.19.17 pomen strukture za funkcijo, denaturacija | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
-| 4.19.18 pomen beljakovin in esencialnih aminokislin v prehrani | – | manjka |
+| 4.19.18 pomen beljakovin in esencialnih aminokislin v prehrani | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: vloga beljakovin, devet esencialnih aminokislin, popolne beljakovine, žita (malo lizina) in stročnice (malo metionina) se dopolnjujejo, odvečni dušik kot sečnina; vprašanje »vzrok in posledica« (veslač brez lizina) |
 
 ### 4.20 Polimeri
 
@@ -504,13 +504,13 @@ lekcija razloži ozadje, potek, varnost in račun vaje, da učenec pripravi in n
 | 30 | Alkoholi (lastnosti in reaktivnost) | `KEM-SS-3/halogenoalkani-in-alkoholi` | da |
 | 31 | Dokazne reakcije aldehidov, ketonov in ogljikovih hidratov | `KEM-SS-3/karbonilne-spojine`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
 | 32 | Lipidi (sinteza mila) | `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`, `KEM-SS-3/karboksilne-kisline-in-derivati` | da – potek (NaOH, etanol, izsoljevanje z NaCl, preizkus pene, trde vode in fenolftaleina), račun mase mila (Primer 1), micele (nova lekcija K28) |
-| 33 | Aminokisline (dokazne reakcije, kromatografija) | `KEM-SS-3/dusikove-organske-spojine` | delno – lastnosti da; ninhidrin in kromatografija manjkata |
-| 34 | Beljakovine (denaturacija, biuretska reakcija) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
+| 33 | Aminokisline (dokazne reakcije, kromatografija) | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/dusikove-organske-spojine` | da – ninhidrin, papirna kromatografija (potek, R_f, standardi, Primer 1, vprašanje »razvrsti«) (nova lekcija K29) |
+| 34 | Beljakovine (denaturacija, biuretska reakcija) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`, `KEM-SS-3/aminokisline-in-beljakovine` | da – biuretna reakcija s potekom tudi v novi lekciji K29 |
 | 35 | Sinteza organske spojine (aspirin, paracetamol, metiloranž, estri) | `KEM-SS-3/karboksilne-kisline-in-derivati` | delno – esterifikacija in izkoristek da; aspirin, paracetamol, azo barvilo ne |
 | 36 | Kvalitativno določanje neznane organske spojine | lekcije KEM-SS-3 | delno – posamezni dokazi (bromovica, dikromat, Fehling, Tollens, jodovica, biuret) raztreseni; sistematičen postopek in dokaz fenolov manjkata |
 | 37 | Kvalitativno razlikovanje živil (reducenti, barvila, škrob, beljakovine) | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | delno – jodovica, Fehling, biuret da; barvila ne |
 
-Povzetek (10. 12. 2026): da 24, delno 12, manjka 0, OŠ 1 (pred novo lekcijo K28 da 23, delno 13; pred novo lekcijo K7 da 22, delno 14; pred dopolnitvijo K17 da 20, delno 16; ob prvi oceni da 15, delno 18, manjka 3, OŠ 1).
+Povzetek (10. 12. 2026): da 25, delno 11, manjka 0, OŠ 1 (pred novo lekcijo K29 da 24, delno 12; pred novo lekcijo K28 da 23, delno 13; pred novo lekcijo K7 da 22, delno 14; pred dopolnitvijo K17 da 20, delno 16; ob prvi oceni da 15, delno 18, manjka 3, OŠ 1).
 
 **Laboratorijske veščine (6.1, 6.3).** Navajanje virov in načrtovanje preprostega poskusa, izbrane tehnike, opazovanje
 in zapis meritev, kritično vrednotenje rezultatov in virov napak, predlogi izboljšav, varnost in odnos do okolja ter
@@ -696,14 +696,14 @@ Skupaj 22 dopolnitev, 57 postavk; opravljene vse (K2, K3, K5, K6, K8, K9, K10, K
 | K21 – opravljeno 10. 12. 2026 | `KEM-SS-3/mehanizmi-organskih-reakcij` | *Mehanizmi organskih reakcij* | 4.15.1, 4.15.2, 4.15.3, 4.15.4, 4.15.5, 4.16.4 | Elektrofil, nukleofil, radikal; homolitska in heterolitska prekinitev; substrat, reagent, shema; selektivnost halogeniranja. | 5 delno, 1 manjka | 6 |
 | K23 | `KEM-SS-3/areni-in-fenoli` | *Areni in fenoli* | 4.16.9, 4.18.3, 4.18.4 | Pet elektrofilnih substitucij na benzenu z imeni produktov; fenol proti alkoholu, fenolati, dokaz s FeCl₃. | 1 delno, 2 manjka | 3 |
 | K28 – opravljeno 10. 12. 2026 | `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` | *Lipidi, mila in detergenti* | 4.18.28, 4.18.29, 4.18.31, 4.18.32, 4.18.33, 4.18.34, 4.18.35 | Umiljivi in neumiljivi lipidi, voski, steroidi, žarkost, micele, mila proti detergentom; ozadje vaje 32. | 3 delno, 4 manjka | 7 |
-| K29 | `KEM-SS-3/aminokisline-in-beljakovine` | *Aminokisline in beljakovine* | 4.19.5, 4.19.9, 4.19.10, 4.19.11, 4.19.12, 4.19.13, 4.19.14, 4.19.16, 4.19.18 | Delitev, izoelektrična točka, ninhidrin, kromatografija, D/L, shema peptida, konjugirani proteini; vaji 33, 34. | 5 delno, 4 manjka | 9 |
+| K29 – opravljeno 10. 12. 2026 | `KEM-SS-3/aminokisline-in-beljakovine` | *Aminokisline in beljakovine* | 4.19.5, 4.19.9, 4.19.10, 4.19.11, 4.19.12, 4.19.13, 4.19.14, 4.19.16, 4.19.18 | Delitev, izoelektrična točka, ninhidrin, kromatografija, D/L, shema peptida, konjugirani proteini; vaji 33, 34. | 5 delno, 4 manjka | 9 |
 
-Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk) in K28 (7 postavk).
+Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk), K28 (7 postavk) in K29 (9 postavk).
 
 ### Učinek in vrstni red
 
 - Če so izvedeni vsi paketi, se »da« dvigne s 195 (stanje po vseh 22 dopolnitvah) na 244 od 244 (100 %; cilj ≥ 90 % je 220 postavk).
-- Po novi lekciji K7: 204 (83,6 %). Po novi lekciji K21: 210 (86,1 %). Po novi lekciji K28: 217 (88,9 %); do cilja 220 manjkajo še 3 postavke (na primer K29: 217 + 9 = 226).
+- Po novi lekciji K7: 204 (83,6 %). Po novi lekciji K21: 210 (86,1 %). Po novi lekciji K28: 217 (88,9 %). Po novi lekciji K29: 226 (92,6 %); cilj 220 (≥ 90 %) je dosežen.
 - Samo dopolnitve (vse opravljene): 195 (79,9 %), cilja ne dosežejo. Cilj doseže na primer vse dopolnitve in nove lekcije
   K7, K21, K28 in K29: 195 + 31 = 226 (92,6 %).
 - Prednost: najprej računski cilji za polo 2 (K17 Faradayev zakon in K11 standardne entalpije opravljeno), nato kratke dopolnitve,
@@ -745,6 +745,17 @@ Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk) in
   `KEM-SS-3/mehanizmi-organskih-reakcij` sklicuje in ju ne ponavlja; stare lekcije ne spreminja (skrajšanje odloči j).
   Ozadje vaje 32 (potek, izsoljevanje, preizkusi mila, račun mase mila v Primeru 1, micele) je zdaj »da«. Lekcija je
   `stanje: preverjeno` (pisec, pregled 2 in bralec 3, vsi Opus, 10.–11. 12. 2026).
+- K29: nova lekcija `KEM-SS-3/aminokisline-in-beljakovine` (za `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi`) ima 2651 besed
+  (cilj 1300–2300; `check-lesson.js` ne opozori, meja opozorila je 2800). Devet postavk (delitev aminokislin, ninhidrin in
+  biuret, kromatografija in R_f, D/L v Fischerjevi formuli, izoelektrična točka, shema nastanka peptida, aminokisline iz
+  formule tripeptida, zgradba in konjugirane beljakovine, esencialne aminokisline) ima vsaka razlago in vprašanje v »Preveri se«
+  (10 vprašanj); 4.19.4, 4.19.6, 4.19.7 in 4.19.8 imajo novo lekcijo kot dodaten vir. Strukture (alanin in splošna formula,
+  Fischerjevi formuli D in L, dipolarni ion, shema glicin + alanin, tripeptida, serin, valin) so risbe `:::risba molekula/skica`,
+  kromatograma `:::risba skica`. Lekcija se na peptidno vez, ravni zgradbe, denaturacijo in biuret v
+  `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`, na kiralnost v `KEM-SS-3/izomerija` ter na amine in dipolarni ion v
+  `KEM-SS-3/dusikove-organske-spojine` sklicuje in jih ne ponavlja; stare lekcije ne spreminja (skrajšanje odloči j).
+  Ozadje vaje 33 (ninhidrin, potek kromatografije, R_f) je zdaj »da«, vaja 34 ima novo lekcijo kot dodaten vir. Lekcija je
+  `stanje: osnutek` (pisec Opus, 10.–11. 12. 2026); pregleda 2 in 3 ter generator nalog sta naslednja koraka.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in

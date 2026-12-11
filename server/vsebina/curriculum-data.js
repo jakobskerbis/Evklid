@@ -744,6 +744,7 @@ export const PATHS = {
       ["Biološko pomembne spojine", [
         "Ogljikovi hidrati, lipidi, beljakovine | zgradba in lastnosti",
         "Lipidi in površinsko aktivne snovi | umiljivi in neumiljivi lipidi, trigliceridi in voski, maščobe v prehrani, esencialne maščobne kisline, v maščobah topni vitamini, žarkost, steroidi, mila in detergenti, micele, trda voda, biorazgradljivost",
+        "Aminokisline in beljakovine | delitev aminokislin, D- in L-aminokisline v Fischerjevi projekciji, dipolarni ion, izoelektrična točka, ninhidrinski test, papirna kromatografija in Rf, nastanek in hidroliza peptidov, aminokisline iz formule peptida, zgradba beljakovin, konjugirane beljakovine, biuretska reakcija, esencialne aminokisline",
         "Polimeri | polimerizacija, polikondenzacija",
       ]],
     ],
