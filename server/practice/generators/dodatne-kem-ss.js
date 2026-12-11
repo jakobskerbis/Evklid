@@ -5324,9 +5324,9 @@ const genAminokisline = {
         q: r.pick([`Katera od teh aminokislin ${je ? "je esencialna" : "ni esencialna"}?`, `${name} ${g(name, "sestavlja", "sestavlja")} jedilnik za športnika. Katera od teh aminokislin ${je ? "mora biti v hrani, ker je telo ne zna narediti" : "ni esencialna (telo jo zna narediti samo)"}?`]),
         ok: cap(akIme(ok)),
         wrong: wr.map((c) => [cap(akIme(c)), je ? `${cap(akIme(c))} ni esencialna aminokislina: telo jo zna narediti samo.` : `${cap(akIme(c))} je esencialna aminokislina: telo je ne zna narediti.`]),
-        hint: "Esencialne: izolevcin, levcin, lizin, metionin, fenilalanin, treonin, triptofan, valin (in histidin).",
+        hint: "Spomni se seznama devetih esencialnih aminokislin iz lekcije. Preproste aminokisline, kot sta glicin in alanin, telo naredi samo.",
         given: ["\\text{esencialna} = \\text{telo je ne naredi}"], find: [T("aminokislina")],
-        formula: [T("esencialne: Ile, Leu, Lys, Met, Phe, Thr, Trp, Val, His")],
+        formula: [T("esencialna aminokislina = mora biti v hrani")],
         sol: [`${cap(akIme(ok))} ${AK_ESS.includes(ok) ? "je esencialna aminokislina: telo je ne zna narediti, zato mora biti v hrani" : "ni esencialna aminokislina: telo jo zna narediti samo"}.`, AK_HIS],
       });
     };
