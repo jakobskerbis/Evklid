@@ -1,11 +1,11 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Pritisni prst na zaslon telefona: ostane masten odtis. Krpica, namočena v vodo, ga le razmaže. Ko v vodo kapneš kapljico detergenta za posodo, je zaslon čist.
+Pritisni prst na zaslon telefona: ostane masten odtis. Mokra krpica ga le razmaže. S kapljico detergenta za posodo v vodi je zaslon čist.
 
 Odtis je **sebum** iz žlez v koži: približno polovica trigliceridov in maščobnih kislin, četrtina voskov, desetina ogljikovodika skvalena in nekaj holesterola. Kako se ti lipidi razlikujejo, zakaj se olje pokvari in kako detergent spravi mast v vodo?
 
@@ -42,7 +42,7 @@ CH –– O – C – C17H33
 CH2 – O – C – C15H31
 :::
 
-V **vosku** je namesto glicerola alkohol z eno skupino $\mathrm{{-}OH}$ in verigo s $16$ do $36$ ogljiki, zato ima ester eno estrsko vez in dve dolgi verigi. Glavna sestavina čebeljega voska je ester palmitinske kisline in alkohola s $30$ ogljiki:
+V **vosku** je namesto glicerola alkohol z eno skupino $\mathrm{{-}OH}$ in verigo s $16$ do $36$ ogljiki: ena estrska vez, dve dolgi verigi. V čebeljem vosku je predvsem ester palmitinske kisline in alkohola s $30$ ogljiki:
 
 :::risba molekula
 opis: Strukturna formula estra iz čebeljega voska. Veriga C₁₅H₃₁ – C – O – C₃₀H₆₁; na ogljik C je navzgor z dvojno vezjo vezan kisik O. Levi del izvira iz palmitinske kisline, desni del O – C₃₀H₆₁ iz alkohola s 30 ogljiki.
@@ -52,7 +52,7 @@ opis: Strukturna formula estra iz čebeljega voska. Veriga C₁₅H₃₁ – C 
 C15H31 – C – O – C30H61
 :::
 
-Vosek je skoraj ves iz nepolarnih verig, zato je še bolj vodoodbojen od maščob; tali se pri $60$ do $90\,^\circ\mathrm{C}$. Z njim so prevlečeni listi in jabolka, iz ovčje volne dobimo lanolin za kreme. Pri trigliceridih tališče določi oblika verig: nasičene se tesno zložijo (trden loj), dvojna vez *cis* naredi pregib (tekoče olje).
+Vosek je skoraj ves iz nepolarnih verig, zato vodo odbija še bolj kot maščoba; tali se pri $60$ do $90\,^\circ\mathrm{C}$. Ščiti liste in jabolka, lanolin iz ovčje volne je v kremah. Pri trigliceridih tališče določi oblika verig: nasičene se tesno zložijo (trden loj), dvojna vez *cis* naredi pregib (tekoče olje).
 
 **3. Steroidi.** Neumiljiv je **holesterol**, najbolj znan steroid. **Steroidi** imajo ogrodje iz štirih zraščenih obročev: treh šestčlenskih (A, B, C) in petčlenskega (D). Sosednja obroča si delita dva ogljika, zato ima skelet $17$ ogljikov. Steroidi se razlikujejo po skupinah na njem.
 
@@ -91,9 +91,9 @@ Skvalen in holesterol, ki nimata estrske vezi in se ne umilita, ter dolgoverižn
 **4. Maščobe v prehrani.** Gram maščobe da $37\,\mathrm{kJ}$, več kot dvakrat toliko kot gram sladkorja.
 
 - **Esencialni maščobni kislini** mora telo dobiti s hrano: linolno $\mathrm{C_{17}H_{31}COOH}$ z dvema dvojnima vezema in α-linolensko $\mathrm{C_{17}H_{29}COOH}$ s tremi. Če štejemo od konca $\mathrm{CH_3}$, je prva dvojna vez pri linolni na šestem ogljiku (**omega-6**), pri linolenski na tretjem (**omega-3**). Tako blizu konca telo dvojne vezi ne zna narediti. Viri: sončnično in laneno olje, orehi, ribe.
-- **Vitamini A, D, E in K** so pretežno nepolarni, zato topni v maščobah. Vsrkajo se le skupaj z maščobo, telo jih shranjuje v jetrih in maščevju. Zato se z A in D lahko zastrupimo, odvečni vitamin C (topen v vodi) pa se izloči s sečem.
+- **Vitamini A, D, E in K** so pretežno nepolarni, zato topni v maščobah. Vsrkajo se le z maščobo in se kopičijo v jetrih in maščevju, zato se z A in D lahko zastrupimo; odvečni vitamin C (topen v vodi) se izloči s sečem.
 
-**5. Žarkost.** Olje na sončni polici po nekaj tednih neprijetno zadiši: je **žarko**. Največkrat je kriv kisik v radikalski verižni reakciji (lekcija Mehanizmi organskih reakcij). Svetloba, toplota ali sledovi kovin ustvarijo prvi radikal. Ta odtrga vodik verigi maščobne kisline, najlaže ob dvojni vezi. Nastali radikal $\mathrm{R\cdot}$ veže kisik, novi radikal pa odtrga vodik naslednji molekuli:
+**5. Žarkost.** Olje na sončni polici po nekaj tednih neprijetno zadiši: je **žarko**. Največkrat je kriv kisik v radikalski verižni reakciji (lekcija Mehanizmi organskih reakcij). Svetloba, toplota ali sledovi kovin ustvarijo prvi radikal, ta pa odtrga vodik verigi maščobne kisline $\mathrm{RH}$, najlaže ob dvojni vezi. Nastali radikal $\mathrm{R\cdot}$ veže kisik, novi radikal $\mathrm{ROO\cdot}$ pa odtrga vodik naslednji verigi:
 
 $$\mathrm{R\cdot + O_2 \rightarrow ROO\cdot}$$
 
@@ -105,7 +105,7 @@ Pri **hidrolitski žarkosti** encimi bakterij hidrolizirajo estrske vezi; iz mas
 
 Maščobo zaščitimo s temo, hladom in zaprto posodo. **Antioksidanti**, kot je vitamin E, radikalu dajo vodik in verigo prekinejo.
 
-**6. Molekula z dvema koncema.** Pri umiljenju nastane natrijev stearat. Njegov anion je dolg nepolaren rep s polarno, nabito glavo:
+**6. Molekula z dvema koncema.** Pri umiljenju tristearina nastane natrijev stearat. Njegov anion je dolg nepolaren rep s polarno, nabito glavo:
 
 :::risba molekula
 opis: Strukturna formula natrijevega stearata. Veriga CH₃(CH₂)₁₆ – C – O⁻, na ogljik C je navzgor z dvojno vezjo vezan kisik O. Desno je ion Na⁺.
@@ -115,7 +115,7 @@ opis: Strukturna formula natrijevega stearata. Veriga CH₃(CH₂)₁₆ – C �
 CH3(CH2)16 – C – O⁻  Na⁺
 :::
 
-Rep je **hidrofoben**: z vodo ne tvori vodikovih vezi, druži se z nepolarnimi molekulami. Glava $\mathrm{{-}COO^-}$ je **hidrofilna**: vodo privlači. Taka snov se zbere na gladini, glave v vodi, repi zunaj: je **površinsko aktivna snov** (tenzid). Zmanjša površinsko napetost, zato voda laže omoči tkanino.
+Rep je **hidrofoben**: z vodo ne tvori vodikovih vezi, druži se z nepolarnimi molekulami. Glava $\mathrm{{-}COO^-}$ je **hidrofilna**: vodo privlači. Taka snov se zbere na gladini, glave v vodi, repi v zraku: je **površinsko aktivna snov** (tenzid). Zmanjša površinsko napetost, zato voda laže omoči tkanino.
 
 Ko je mila več, se anioni združijo v kroglice, **micele**: repi navznoter, glave navzven v vodo. Olje se zbere med repi:
 
@@ -164,7 +164,7 @@ V milnico, v kateri so micele z oljem, naliješ kis. Kaj napoveš, da se zgodi z
 Olje se spet izloči. Ioni $\mathrm{H^+}$ iz kisa se vežejo na glave $\mathrm{{-}COO^-}$ in nastane stearinska kislina, ki nima naboja in je v vodi netopna. Micele razpadejo, milo ne pere več.
 :::
 
-**7. Milo in sintetični detergent.** Sintetični **detergenti** imajo prav tako rep in glavo, a drugačno glavo. Pogost je natrijev dodecil sulfat z glavo $\mathrm{{-}OSO_3^-}$; v praških so tudi alkilbenzensulfonati z glavo $\mathrm{{-}SO_3^-}$ na benzenovem obroču. Obe glavi imata skupino $\mathrm{{-}SO_3^-}$.
+**7. Milo in sintetični detergent.** Sintetični **detergenti** imajo rep kot milo, a drugačno glavo. Pogost je natrijev dodecil sulfat z glavo $\mathrm{{-}OSO_3^-}$; v praških so tudi alkilbenzensulfonati z glavo $\mathrm{{-}SO_3^-}$ na benzenovem obroču. Obe glavi imata skupino $\mathrm{{-}SO_3^-}$.
 
 :::risba molekula
 opis: Strukturna formula natrijevega dodecil sulfata. Veriga CH₃(CH₂)₁₁ – O – S – O⁻; na žveplo S sta navzgor in navzdol z dvojno vezjo vezana kisika O. Desno je ion Na⁺.
@@ -180,7 +180,7 @@ CH3(CH2)11 – O – S – O⁻ Na⁺
 
 $$\begin{aligned} &\mathrm{Ca^{2+} + 2\,C_{17}H_{35}COO^-} \\ &\rightarrow \mathrm{(C_{17}H_{35}COO)_2Ca} \end{aligned}$$
 
-Milo pere šele, ko so vsi ioni kalcija oborjeni. Kalcijeve soli detergentov so topne, zato detergent pere tudi v trdi vodi.
+Milo pere šele, ko so vsi ioni $\mathrm{Ca^{2+}}$ in $\mathrm{Mg^{2+}}$ oborjeni. Kalcijeve soli detergentov so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo in pere tudi v trdi vodi.
 
 - **pH.** Stearinska kislina je šibka, zato njen anion v vodi sprejme proton:
 
@@ -193,7 +193,7 @@ Milnica je bazična, s $\mathrm{pH}$ okoli $9$ do $10$ (izmeri ga v simulaciji s
 | | milo | detergent |
 |---|---|---|
 | glava | $\mathrm{{-}COO^-}$ | $\mathrm{{-}SO_3^-}$ |
-| sol s $\mathrm{Ca^{2+}}$ | netopna | topna |
+| sol s $\mathrm{Ca^{2+}}$ | netopna | bolj topna |
 | pH | $9$ do $10$ | okoli $7$ |
 
 **Vaja 32** (sinteza mila). Maščobo segrevamo z raztopino $\mathrm{NaOH}$ in malo etanola, ki maščobo in lug zmeša. Nato dodamo nasičeno raztopino $\mathrm{NaCl}$, v kateri je milo slabo topno in se izloči na površini (**izsoljevanje**). Milo se z destilirano vodo peni, s trdo vodo da oborino, s fenolftaleinom se obarva rožnato.
@@ -227,10 +227,10 @@ Mila je več kot maščobe, ker vsak anion dobi ion $\mathrm{Na^+}$; masa se ohr
 
 ### Primer 2: pralni stroj in trda voda
 
-Pralni stroj pri enem pranju porabi $12\,\mathrm{L}$ vode s $c = 2{,}5\,\mathrm{mmol/L}$ ionov $\mathrm{Ca^{2+}}$. Koliko natrijevega stearata se izgubi v oborini, preden začne milo prati? In koliko natrijevega dodecil sulfata?
+Pralni stroj pri enem pranju porabi $12\,\mathrm{L}$ vode s $c = 2{,}5\,\mathrm{mmol/L}$ ionov $\mathrm{Ca^{2+}}$. Koliko natrijevega stearata se izgubi v oborini, preden začne milo prati? Zakaj je izguba natrijevega dodecil sulfata veliko manjša?
 
 **Podatki:** $V = 12\,\mathrm{L}$, $c_\mathrm{Ca} = 2{,}5\,\mathrm{mmol/L} = 0{,}0025\,\mathrm{mol/L}$, $M_\mathrm{S} = 306{,}5\,\mathrm{g/mol}$
-**Iščemo:** $m_\mathrm{S}$ v oborini; izgubo detergenta
+**Iščemo:** $m_\mathrm{S}$ v oborini; primerjavo z detergentom
 
 :::formula
 $$\begin{aligned} &\mathrm{Ca^{2+} + 2\,C_{17}H_{35}COO^-} \\ &\rightarrow \mathrm{(C_{17}H_{35}COO)_2Ca} \end{aligned}$$
@@ -243,8 +243,8 @@ $n_\mathrm{Ca} = c_\mathrm{Ca} \cdot V$, $n_\mathrm{S} = 2\,n_\mathrm{Ca}$
 1. Ioni kalcija: $0{,}0025 \cdot 12 = 0{,}030$, torej $n_\mathrm{Ca} = 0{,}030\,\mathrm{mol}$.
 2. En ion $\mathrm{Ca^{2+}}$ veže dva aniona mila, da je oborina nevtralna: $2 \cdot 0{,}030 = 0{,}060$, torej $n_\mathrm{S} = 0{,}060\,\mathrm{mol}$.
 3. Masa mila v oborini: $0{,}060 \cdot 306{,}5 \approx 18{,}4$, torej $m_\mathrm{S} \approx 18{,}4\,\mathrm{g}$.
-4. Kalcijev dodecil sulfat je topen, zato se detergenta ne izgubi nič.
-5. Odgovor: z milom bi pri vsakem pranju $18{,}4\,\mathrm{g}$ mila končalo v sivi oborini, z detergentom nič.
+4. Kalcijev dodecil sulfat je precej bolj topen kot kalcijev stearat, zato se detergenta obori le malo.
+5. Odgovor: z milom pri vsakem pranju $18{,}4\,\mathrm{g}$ mila konča v sivi oborini, z detergentom veliko manj.
 
 ### Primer 3 – zdaj ti: koliko dvojnih vezi ima olje
 
@@ -281,7 +281,7 @@ $$k = \frac{0{,}03411}{0{,}005686} = 6{,}0$$
 - **»Vosek je trda maščoba.«** Trdnost ne pove zgradbe. Vosek ima namesto glicerola dolgoverižni alkohol z eno skupino $\mathrm{{-}OH}$, zato le eno estrsko vez.
 - **»Več dvojnih vezi pomeni bolj obstojno olje.«** Ravno obratno: kisik napade verigo ob dvojni vezi, zato se olja z esencialnimi kislinami najhitreje pokvarijo.
 - **»Milo maščobo raztopi.«** Olje se ne porazdeli med molekule vode. Milo ga zapre v micele, v kapljice, ki jih splaknemo (emulzija).
-- **»Detergent pere bolje, ker je močnejša baza.«** Bazična je milnica. Detergent pere v trdi in kisli vodi, ker so njegove kalcijeve soli topne in glava ne sprejme protona.
+- **»Detergent pere bolje, ker je močnejša baza.«** Bazična je milnica. Detergent pere v trdi in kisli vodi, ker so njegove kalcijeve soli precej bolj topne in glava ne sprejme protona.
 
 ## Povzetek
 
@@ -290,7 +290,7 @@ $$k = \frac{0{,}03411}{0{,}005686} = 6{,}0$$
 - **Esencialni** sta linolna (omega-6) in α-linolenska kislina (omega-3); vitamini A, D, E, K so topni v maščobah.
 - **Žarkost**: radikalska veriga s kisikom, hitrejša ob svetlobi, toploti in več dvojnih vezeh; hidrolitska sprosti kisline.
 - **Površinsko aktivna snov**: hidrofoben rep, hidrofilna glava; **micele** emulgirajo olje.
-- **Milo** ($\mathrm{{-}COO^-}$) da s $\mathrm{Ca^{2+}}$ oborino in bazično raztopino; **detergent** ($\mathrm{{-}OSO_3^-}$, $\mathrm{{-}SO_3^-}$) ne. Razgradljive so ravne verige.
+- **Milo** ($\mathrm{{-}COO^-}$) da s $\mathrm{Ca^{2+}}$ oborino in bazično raztopino; **detergent** ($\mathrm{{-}OSO_3^-}$, $\mathrm{{-}SO_3^-}$) se obori malo, raztopina je skoraj nevtralna. Razgradljive so ravne verige.
 
 ## Drugače: Na sliki
 
@@ -337,7 +337,7 @@ Pri pranju se repi zarijejo v mastni madež, glave ostanejo v vodi; madež se dv
 
 ## Drugače: Iz vsakdanjega življenja
 
-- **Šampon** je detergent, ne milo, zato v trdi vodi ne pusti sive obloge na laseh.
+- **Šampon** je detergent, ne milo, zato v trdi vodi skoraj ne pusti sive obloge na laseh.
 - **Oljčno olje** je v temnih steklenicah, ker svetloba sproži žarkost. Na nalepki živil najdeš antioksidant tokoferol (vitamin E).
 
 ## Preveri se
@@ -380,11 +380,11 @@ C13H27 – C – O – C16H33
 > Vitamini A, D, E, K so topni v maščobah; brez maščobe jih telo vsrka malo.
 
 ? Razvrsti korake, v katerih olje na svetlobi postane žarko.
-1. Svetloba ali toplota povzroči nastanek prvega radikala.
-2. Radikal odtrga vodik verigi maščobne kisline ob dvojni vezi.
+1. Svetloba ali toplota ustvari prvi radikal.
+2. Radikal odtrga vodik verigi ob dvojni vezi.
 3. Nastali radikal veže molekulo kisika.
 4. Radikal s kisikom odtrga vodik naslednji molekuli; veriga se nadaljuje.
-5. Hidroperoksidi razpadejo v aldehide in kisline z neprijetnim vonjem.
+5. Hidroperoksidi razpadejo v smrdeče aldehide in kisline.
 > Začetek ustvari radikal, nato se ponavljata koraka $\mathrm{R\cdot + O_2}$ in $\mathrm{ROO\cdot + RH}$. Kopičijo se hidroperoksidi, ki razpadejo v smrdeče snovi.
 
 ? Na risbi je steroidni skelet. Koliko ogljikovih atomov ga sestavlja?
