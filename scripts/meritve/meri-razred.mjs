@@ -178,10 +178,18 @@ async function zazeniStreznik(dbFile, { cgroup = null, okolje = {}, profil = nul
     pathToFileURL(PREDLOG).href,
     "server/index.js",
   ];
-  let [cmd, argv] = TASKSET ? ["taskset", ["-c", "0", process.execPath, ...nodeArgs]] : [process.execPath, nodeArgs];
-  if (cgroup) [cmd, argv] = ["sh", ["-c", 'while [ "$1" != "--" ]; do echo $$ > "$1" || exit 1; shift; done; shift; exec "$@"', "sh", ...cgroup.procs, "--", cmd, ...argv]];
+  const [cmd, argv] = TASKSET ? ["taskset", ["-c", "0", process.execPath, ...nodeArgs]] : [process.execPath, nodeArgs];
   const env = { ...OKOLJE, PORT: String(port), [`${BRAND.env}_DB`]: dbFile, ...okolje };
+  // Brez lupine: proces gre v skupino cgroup takoj po zagonu (taskset ga zamenja z node pod istim PID; cgroup.procs
+  // premakne vse niti). Meja velja od prvih milisekund zagona, dolgo pred obremenitvijo.
   const srv = spawn(cmd, argv, { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe", "ipc"] });
+  if (cgroup)
+    try {
+      for (const f of cgroup.procs) fs.writeFileSync(f, String(srv.pid));
+    } catch (e) {
+      srv.kill("SIGKILL");
+      throw new Error(`strežnika ni bilo mogoče dati v skupino cgroup: ${e.message}`);
+    }
   const izpis = [];
   srv.stdout.on("data", (d) => izpis.push(String(d)));
   srv.stderr.on("data", (d) => izpis.push(String(d)));
