@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -13,7 +13,7 @@ Iz gibanja teh drobnih delcev vseeno izračunamo, kaj pomeni temperatura, koliko
 
 ## Razlaga
 
-**1. Koliko delcev je v telesu.** En kilomol snovi vsebuje $N_A = 6{,}02 \cdot 10^{26}$ delcev (atomov ali molekul). Telo z maso $m$ iz snovi z molsko maso $M$ ima $n = m/M$ kilomolov, zato je število delcev
+**1. Koliko delcev je v telesu.** En kilomol snovi vsebuje $N_A = 6{,}02 \cdot 10^{26}$ delcev (atomov ali molekul); $N_A$ je **Avogadrova konstanta**. Telo z maso $m$ iz snovi z molsko maso $M$ ima $n = m/M$ kilomolov, zato je število delcev
 
 $$N = \frac{m N_A}{M}$$
 
@@ -21,7 +21,7 @@ Molsko maso pišemo v $\mathrm{kg/kmol}$; številka je enaka kot v $\mathrm{g/mo
 
 *Kratek preizkus:* koliko atomov je v $12\,\mathrm{g}$ ogljika ($M = 12\,\mathrm{kg/kmol}$)? Odgovor: $6{,}02 \cdot 10^{23}$, ker je to spet tisočinka kilomola.
 
-**2. Kako velik je atom.** V trdnini ali kapljevini se atomi skoraj dotikajo. En kilomol zavzame prostornino $M/\rho$, kjer je $\rho$ gostota. Ker je v njem $N_A$ atomov, pride na en atom
+**2. Kako velik je atom.** V trdnini ali kapljevini se atomi skoraj dotikajo. En kilomol ima maso $M$ (v kilogramih), zato zavzame prostornino $M/\rho$, kjer je $\rho$ gostota. Ker je v njem $N_A$ atomov, pride na en atom
 
 $$V_0 = \frac{M}{\rho N_A}$$
 
@@ -46,9 +46,9 @@ napis: 4,9; 3,3 | V_0 = d^3 | sredina
 podnapis: Vsak atom »zasede« kocko s prostornino V₀ = d³.
 :::
 
-Za vodo dobimo $V_0 = 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$. Atomi in majhne molekule so veliki okoli $10^{-10}\,\mathrm{m}$ ($0{,}1\,\mathrm{nm}$). To je le ocena velikostnega reda: atomi niso kocke, med njimi so vrzeli.
+Za vodo ($M = 18\,\mathrm{kg/kmol}$, $\rho = 1000\,\mathrm{kg/m^3}$) dobimo $V_0 = 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$. Atomi in majhne molekule so veliki okoli $10^{-10}\,\mathrm{m}$ ($0{,}1\,\mathrm{nm}$). To je le ocena velikostnega reda: atomi niso kocke, med njimi so vrzeli.
 
-V plinu pri sobnih pogojih zavzame kilomol okoli $25\,\mathrm{m^3}$, voda pa le $0{,}018\,\mathrm{m^3}$. Prostornina na molekulo je okoli $1400$-krat večja, razdalje pa okoli $\sqrt[3]{1400} \approx 11$-krat. V **idealnem plinu** so molekule zato drobne kroglice, ki med trki ne delujejo druga na drugo.
+V plinu pri sobnih pogojih zavzame kilomol okoli $25\,\mathrm{m^3}$, voda pa le $0{,}018\,\mathrm{m^3}$. Prostornina na molekulo je okoli $1400$-krat večja, razdalje pa okoli $\sqrt[3]{1400} \approx 11$-krat. Molekule plina so torej majhne v primerjavi z razdaljami med njimi. V modelu **idealnega plina** so zato drobne kroglice, ki druga na drugo delujejo le ob trkih.
 
 :::premisli
 Zlato ima precej večjo gostoto kot železo ($19\,300$ proti $7870\,\mathrm{kg/m^3}$). Ali so zato atomi zlata manjši? Napovej, nato preveri z $M = 197\,\mathrm{kg/kmol}$ za zlato in $56\,\mathrm{kg/kmol}$ za železo.
@@ -78,7 +78,7 @@ V simulaciji spodaj »Hitrost molekul in temperatura« ohladi snov na $-200\,^\c
 
 $$W_n = \frac{3}{2} N k T$$
 
-Ker je $Nk = nR$ in $n = m/M$, velja tudi
+Ker je $N = n N_A$ in $k = R/N_A$, je $Nk = nR$; z $n = m/M$ velja tudi
 
 $$W_n = \frac{3}{2}\,\frac{m}{M}\,R T$$
 
@@ -94,7 +94,7 @@ Plin v valju počasi stisnemo, da njegova temperatura ostane enaka. Na plinu smo
 Ne. Notranja energija idealnega plina je odvisna samo od temperature, ta pa se ni spremenila, zato je $\Delta W_n = 0$. Energija, ki smo jo plinu dali z delom, je odtekla v okolico kot toplota. To je izotermna sprememba (točka 5).
 :::
 
-**5. Izotermna sprememba (višja raven).** Prvi zakon termodinamike $A + Q = \Delta W_n$ z $A = -p\,\Delta V$ pri stalnem tlaku poznaš iz lekcije o termodinamiki, tam sta tudi izobarna in izohorna sprememba. Pri **izotermni spremembi** je temperatura stalna, zato je $\Delta W_n = 0$ in
+**5. Izotermna sprememba (višja raven).** Prvi zakon termodinamike poznaš iz lekcije o termodinamiki: $A + Q = \Delta W_n$, kjer sta $A$ delo in $Q$ toplota, ki ju plin *prejme*. Pri stalnem tlaku je $A = -p\,\Delta V$. V isti lekciji sta tudi izobarna in izohorna sprememba. Pri **izotermni spremembi** je temperatura stalna, zato je $\Delta W_n = 0$ in
 
 $$Q = -A$$
 
@@ -116,7 +116,7 @@ napis: 2,9; 2 | T_2 = 2T_1 | sredina
 podnapis: Izotermna razširitev od A do B: osenčena ploščina je velikost dela, Q = −A.
 :::
 
-Vse tri spremembe skupaj (prvi stolpec pove, katera količina je stalna: izohorna, izobarna, izotermna):
+Vse tri spremembe skupaj (prvi stolpec pove, katera količina je stalna: izohorna, izobarna, izotermna; specifični toploti $c_v$ in $c_p$ razložimo v točki 6):
 
 | Stalna | $A$ | $Q$ |
 |---|---|---|
@@ -140,7 +140,7 @@ $$c_v = \frac{3R}{2M}$$
 
 $$Q = m c_v \Delta T + \frac{m}{M} R\,\Delta T$$
 
-To zapišemo kot $Q = m c_p \Delta T$, kjer je **specifična toplota pri stalnem tlaku** $c_p$. Iz zgornje vrstice sledi
+To zapišemo kot $Q = m c_p \Delta T$, kjer je **specifična toplota pri stalnem tlaku** $c_p$. Ko zgornjo vrstico deliš z $m\,\Delta T$, sledi
 
 $$c_p - c_v = \frac{R}{M}$$
 
