@@ -2314,3 +2314,67 @@ test("Zvezek: matrike in determinante (ideja 38): prebrana determinanta se izra�
     }
   });
 });
+
+test("Zvezek: 3D graf ploskve (ideja 39): z = x² + y² → Nariši graf → ploskev v prostoru, drsnika zasuka in nagiba se shranita", opts, async () => {
+  await withServer(["z = x^2 + y^2"], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Ploskve" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      await napisiRacun(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, elipsa(141, 215, 75, 40));
+      await p.locator('.zv-izbor-okence [data-namen="racun"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-prepis input")?.value === "z = x^2 + y^2", null, { timeout: 15000 });
+      // ni računa, je ploskev: namig in »Nariši graf«
+      await p.waitForFunction(() => /ploskev v prostoru/.test(document.querySelector(".zv-prepis")?.textContent || ""), null, { timeout: 15000 });
+      assert.equal(await p.locator('.zv-prepis [data-dejanje="racun"]').isDisabled(), true);
+      await p.locator('.zv-prepis [data-dejanje="graf"]').click();
+      const graf = p.locator('.zv-predmet[data-vrsta="graf"]');
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="graf"]')?.dataset.ploskev === "1", null, { timeout: 15000 });
+      // barvna ploskev (modra do rumena), ne prazen okvir
+      const barvnih = async () =>
+        p.evaluate(() => {
+          const cv = document.querySelector('.zv-predmet[data-vrsta="graf"] canvas');
+          const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+          let n = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 60) n++;
+          return n;
+        });
+      assert.ok((await barvnih()) > 5000, "barvna ploskev");
+      assert.match(await graf.getAttribute("aria-label"), /3D graf ploskve z = x\^2 \+ y\^2/);
+      const drsniki = graf.locator(".zv-drsniki input[type=range]");
+      assert.equal(await drsniki.count(), 2);
+      assert.deepEqual(await graf.locator(".zv-drsnik span").allTextContents(), ["Zasuk −40°", "Nagib 30°"]);
+      await posnetek(p, "70-ploskev");
+      // zasuk: drsnik zapiše pogled ob spustu (en korak zgodovine), strežnik ga shrani
+      const prej = await p.evaluate(() => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas').toDataURL());
+      await drsniki.first().evaluate((x) => {
+        x.value = "60";
+        x.dispatchEvent(new Event("input", { bubbles: true }));
+        x.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      await p.waitForFunction(async () => true);
+      await p.waitForFunction((d) => document.querySelector('.zv-predmet[data-vrsta="graf"] canvas')?.toDataURL() !== d, prej, { timeout: 10000 });
+      const sv = await streznik(p, a.sid, z.id);
+      assert.deepEqual(sv.strani[0].vsebina.predmeti.find((x) => x.vrsta === "graf").r3, [60, 30]);
+      assert.match(await graf.locator(".zv-drsnik span").first().textContent(), /Zasuk 60°/);
+      assert.equal(await graf.locator(".zv-drsniki input").first().getAttribute("aria-valuetext"), "Zasuk 60°");
+      // s tipkovnico: puščica, po premoru zapis; fokus ostane na drsniku zasuka (nov element grafa)
+      await graf.locator(".zv-drsniki input").first().focus();
+      const pid = await p.evaluate(() => document.activeElement.closest("[data-pid]").dataset.pid);
+      await p.keyboard.press("ArrowRight");
+      await p.waitForFunction((star) => document.activeElement?.dataset.par === "a" && document.activeElement.closest("[data-pid]")?.dataset.pid !== star && document.activeElement.value === "61", pid, { timeout: 5000 });
+      await p.waitForFunction(async () => true);
+      const sv2 = await streznik(p, a.sid, z.id);
+      assert.deepEqual(sv2.strani[0].vsebina.predmeti.find((x) => x.vrsta === "graf").r3, [61, 30]);
+      assert.equal(await p.evaluate(() => document.activeElement?.dataset.par), "a", "fokus ostane na drsniku");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

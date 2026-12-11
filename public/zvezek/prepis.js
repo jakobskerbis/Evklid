@@ -231,7 +231,7 @@ export function ustvariPloscoPrepisa(koren, { t, esc, icon, izrisiTex, comma: co
           kotiEl.hidden = !r?.koti;
           gRacun.disabled = !r?.rez || rezultat === "izklop";
           gRacun.hidden = rezultat === "izklop";
-          gGraf.disabled = !r?.graf;
+          gGraf.disabled = !(r?.graf || r?.ploskev); // ploskev z = f(x, y): 3D graf (ideja 39)
           gTabela.disabled = !r?.tabela; // tabela vrednosti (ideja 8): le funkcija y = f(x)
           if (gSkica) gSkica.disabled = !r?.tabela; // skica: le graf funkcije y = f(x)
         })();
