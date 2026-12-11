@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Dve skupini lipidov
+  - umiljivi: estrska vez, $\mathrm{NaOH}$ jih hidrolizira
+  - neumiljivi: holesterol, skvalen, vitamini A, D, E, K
+- Triglicerid in vosek
+  - triglicerid: glicerol + tri maščobne kisline
+  - vosek: ena kislina + alkohol z dolgo verigo
+  - napaka: vosek ni trda maščoba
+- Steroidi
+  - trije šestčlenski in en petčlenski obroč
+  - skelet ima $17$ ogljikov, ne $23$
+  - holesterol: membrane, hormoni, vitamin D
+- Maščobe v prehrani
+  - $37\,\mathrm{kJ/g}$, več kot sladkor
+  - esencialni: linolna (omega-6), α-linolenska (omega-3)
+  - vitamini A, D, E, K se vsrkajo z maščobo
+- Žarkost
+  - radikalska veriga: $\mathrm{R\cdot + O_2 \rightarrow ROO\cdot}$
+  - več dvojnih vezi, hitrejša žarkost
+  - zaščita: tema, hlad, zaprto, vitamin E
+- Rep in glava
+  - rep hidrofoben, glava $\mathrm{{-}COO^-}$ hidrofilna
+  - micela: repi v olju, glave v vodi
+  - olje emulgirano, ne raztopljeno
+- Milo proti detergentu
+  - milo + $\mathrm{Ca^{2+}}$: netopna oborina
+  - milnica bazična, detergent skoraj nevtralen
+  - razgradljive so ravne verige

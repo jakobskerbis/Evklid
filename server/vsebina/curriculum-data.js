@@ -743,6 +743,7 @@ export const PATHS = {
       ]],
       ["Biološko pomembne spojine", [
         "Ogljikovi hidrati, lipidi, beljakovine | zgradba in lastnosti",
+        "Lipidi in površinsko aktivne snovi | umiljivi in neumiljivi lipidi, trigliceridi in voski, maščobe v prehrani, esencialne maščobne kisline, v maščobah topni vitamini, žarkost, steroidi, mila in detergenti, micele, trda voda, biorazgradljivost",
         "Polimeri | polimerizacija, polikondenzacija",
       ]],
     ],

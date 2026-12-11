@@ -399,6 +399,7 @@ export const EN = {
   "KEM-SS-3/organske-reakcije": "Organic reactions | addition, substitution, elimination",
   "KEM-SS-3/mehanizmi-organskih-reakcij": "Mechanisms of organic reactions | electrophiles, nucleophiles and radicals, homolytic and heterolytic bond cleavage, carbocation, carbanion, substrate, reagent, intermediate, product, reaction conditions, reaction schemes, radical substitution, electrophilic addition, electrophilic aromatic substitution, nucleophilic substitution and addition, selectivity of radical halogenation",
   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine": "Carbohydrates, lipids, proteins | structure and properties",
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi": "Lipids and surfactants | saponifiable and non-saponifiable lipids, triglycerides and waxes, fats in nutrition, essential fatty acids, fat-soluble vitamins, rancidity, steroids, soaps and detergents, micelles, hard water, biodegradability",
   "KEM-SS-3/polimeri": "Polymers | addition and condensation polymerisation",
   // KEM-SS-4
   "KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine": "Transition elements and coordination compounds | position and properties of transition metals, multiple oxidation states, colours, central ion, ligands, coordination number, naming complexes",
