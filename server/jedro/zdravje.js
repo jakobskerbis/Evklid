@@ -116,7 +116,7 @@ export function razlogiAlarma(j, { bazaOk = true, now = Date.now() } = {}) {
   // Pošta: 401/403 (ključ Resend) do prvega uspeha; prehodne napake (omrežje, 429, 5xx) samo prvo uro.
   const po = j.posta;
   const zadnjaPosta = po?.zadnjaNapaka && (!po.zadnjiUspeh || po.zadnjaNapaka > po.zadnjiUspeh) ? String(po.razlog || "") : "";
-  if (po?.nastavljena && (/^(401|403)/.test(zadnjaPosta) || (/^(omrežje|429|5\d\d)/.test(zadnjaPosta) && now - Date.parse(po.zadnjaNapaka) < SVEZ_POSTA_MS))) r.push("posta");
+  if (po?.nastavljena && (/^(401|403)/.test(zadnjaPosta) || (/^(omrežje|429|5\d\d)/.test(zadnjaPosta) && now - Date.parse(po.zadnjaNapaka) < SVEZ_POSTA_MS)) || po?.kvota?.izcrpana) r.push("posta"); // SRV-002: porabljena kvota ustavi tudi nujno pošto
   const pk = j.preverjanjeKopij;
   // Poskusna obnova kopije zunaj strežnika (I-03): zadnja uspešna največ 31 dni nazaj (teče na 28 dni). Brez datuma
   // ni alarma: prva teče prvo noč po objavi, njen neuspeh pa da pk.ok === false.
