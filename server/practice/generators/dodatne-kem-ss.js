@@ -4289,4 +4289,519 @@ const genMehanizmi = {
   },
 };
 
-export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske, genKristali, genMehanizmi];
+// =====================================================================
+// KEM-SS-3: lipidi in površinsko aktivne snovi
+// =====================================================================
+// Molske mase računamo iz formul (zaokrožene na desetinko, kot v lekciji: tristearin 891,5, Br₂ 159,8 g/mol).
+const LP_AR = { C: 12.01, H: 1.008, O: 16.0, Na: 22.99, K: 39.1, Br: 79.9, I: 126.9 };
+const lpM = (f) => roundHalfUp(Object.entries(parseFormula(f)).reduce((s, [e, k]) => s + LP_AR[e] * k, 0), 1);
+// Maščobne kisline: veriga R, število dvojnih vezi C=C v verigi, ime triglicerida in aniona.
+const LP_KIS = {
+  st: { ime: "stearinska", R: "C17H35", k: 0, tri: "tristearin", an: "stearat" },
+  pa: { ime: "palmitinska", R: "C15H31", k: 0, tri: "tripalmitin", an: "palmitat" },
+  ol: { ime: "oleinska", R: "C17H33", k: 1, tri: "triolein", an: "oleat" },
+  li: { ime: "linolna", R: "C17H31", k: 2, tri: "trilinolein", an: "linoleat" },
+  ln: { ime: "α-linolenska", R: "C17H29", k: 3, tri: "trilinolenin", an: "linolenat" },
+};
+const lpTri = (a) => `(${a.R}COO)3C3H5`;
+const LP_BAZA = { Na: { F: "NaOH", el: "Na", rod: "natrijevega" }, K: { F: "KOH", el: "K", rod: "kalijevega" } };
+const LP_X = { Br: { F: "Br2", rod: "broma", el: "Br" }, I: { F: "I2", rod: "joda", el: "I" } };
+const LP_DV = ["nobene dvojne vezi", "eno dvojno vez", "dve dvojni vezi", "tri dvojne vezi"];
+const LP_DV_Z = ["brez dvojnih vezi", "eno dvojno vezjo", "dvema dvojnima vezema", "tremi dvojnimi vezmi"];
+const lpImaDV = (k) => (k ? `ima ${LP_DV[k]}` : "nima dvojnih vezi");
+// Umiljivi in neumiljivi lipidi: [ime, zakaj].
+const LP_UMI = [
+  ["tristearin", "triglicerid s tremi estrskimi vezmi"],
+  ["triolein", "triglicerid s tremi estrskimi vezmi"],
+  ["tripalmitin", "triglicerid s tremi estrskimi vezmi"],
+  ["cetil palmitat (C₁₅H₃₁COOC₁₆H₃₃)", "vosek z eno estrsko vezjo"],
+  ["ester iz čebeljega voska (C₁₅H₃₁COOC₃₀H₆₁)", "vosek z eno estrsko vezjo"],
+  ["oljčno olje", "zmes trigliceridov z estrskimi vezmi"],
+  ["goveji loj", "zmes trigliceridov z estrskimi vezmi"],
+];
+const LP_NEUMI = [
+  ["holesterol", "steroid brez estrske vezi"],
+  ["skvalen", "ogljikovodik brez estrske vezi"],
+  ["testosteron", "steroid brez estrske vezi"],
+  ["kortizol", "steroid brez estrske vezi"],
+  ["vitamin A (retinol)", "alkohol brez estrske vezi"],
+  ["β-karoten", "ogljikovodik brez estrske vezi"],
+];
+const LP_RAZ = { tg: "triglicerid", vo: "vosek", st: "steroid", og: "ogljikovodik" };
+const LP_RAZ_Z = {
+  tg: "triglicerid ima glicerol in tri estrske vezi",
+  vo: "vosek ima eno estrsko vez med maščobno kislino in dolgoverižnim alkoholom",
+  st: "steroid ima ogrodje iz štirih zraščenih obročev in nima estrske vezi",
+  og: "ogljikovodik ima le atome C in H, brez estrske vezi",
+};
+// Opisi: [razred, besedilo, podatek za »Podatki«].
+const LP_OPIS = [
+  ["tg", "Pri umiljenju ene molekule te snovi nastanejo glicerol in tri molekule mila.", "\\text{produkti umiljenja} = \\text{glicerol in milo}"],
+  ["tg", "Snov je ester glicerola z oleinsko, palmitinsko in stearinsko kislino.", "\\text{alkohol} = \\text{glicerol}"],
+  ["vo", "Snov je glavna sestavina snovi, iz katere čebele gradijo satje: ester palmitinske kisline in alkohola s $30$ ogljiki.", "N(\\mathrm{C}) = 30\\ \\text{(alkohol)}"],
+  ["vo", "Pri umiljenju ene molekule te snovi nastaneta en anion mila in dolgoverižni alkohol z eno skupino OH.", "\\text{produkti umiljenja} = \\text{milo in dolgoverižni alkohol}"],
+  ["st", "Snov ima ogrodje iz treh šestčlenskih in enega petčlenskega zraščenega obroča in skupino OH; estrske vezi nima.", "\\text{ogrodje} = \\text{štirje zraščeni obroči}"],
+  ["st", "Iz te snovi telo naredi žolčne kisline in spolne hormone, v koži pa ob svetlobi UV vitamin D.", "\\text{vloga} = \\text{izhodna snov za hormone}"],
+  ["st", "Hormon kortizol ima ogrodje s $17$ ogljiki iz štirih zraščenih obročev.", "N(\\mathrm{C}) = 17\\ \\text{(ogrodje)}"],
+  ["og", "Skvalen iz sebuma ima verigo s $30$ ogljiki in šest dvojnih vezi; v molekuli so le atomi C in H.", "N(\\mathrm{C}) = 30"],
+  ["og", "β-karoten iz korenja ima formulo $\\mathrm{C_{40}H_{56}}$, brez kisikovih atomov.", "\\text{formula} = \\mathrm{C_{40}H_{56}}"],
+];
+const LP_VIT_M = ["A", "D", "E", "K"];
+const LP_VIT_V = ["C", "B₁ (tiamin)", "B₂ (riboflavin)", "B₆", "B₁₂"];
+// Nenasičene maščobne kisline za štetje dvojnih vezi (brez obročev in trojnih vezi).
+const LP_FA = ["C13H25COOH", "C15H29COOH", "C17H33COOH", "C17H31COOH", "C17H29COOH", "C19H31COOH", "C19H29COOH", "C21H31COOH", "C17H35COOH"];
+const lpCH = (R) => R.match(/C(\d+)H(\d+)/).slice(1).map(Number);
+// Maščobe po hitrosti žarkenja (oksidativna žarkost): več dvojnih vezi, hitreje.
+const LP_OLJA = [
+  ["laneno olje", "veliko α-linolenske kisline s tremi dvojnimi vezmi", 3],
+  ["sončnično olje", "veliko linolne kisline z dvema dvojnima vezema", 2],
+  ["oljčno olje", "predvsem oleinsko kislino z eno dvojno vezjo", 1],
+  ["goveji loj", "predvsem nasičene kisline brez dvojnih vezi", 0],
+];
+const LP_SHR = [["na sončnem oknu", "v temni hladni kleti", "svetloba in toplota ustvarita prve radikale"], ["v odprti steklenici", "v dobro zaprti steklenici", "v odprti steklenici ima kisik prost dostop"], ["brez dodanega antioksidanta", "z dodanim vitaminom E (tokoferolom)", "vitamin E prekine radikalsko verigo"]];
+const LP_ZAKAJ = [
+  {
+    q: "Zakaj sintetični detergent pere tudi v trdi vodi, milo pa šele, ko se ioni $\\mathrm{Ca^{2+}}$ in $\\mathrm{Mg^{2+}}$ oborijo?",
+    ok: "Kalcijeve in magnezijeve soli detergenta so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo.",
+    wrong: [["Detergent je močnejša baza in oborino raztopi.", "Bazična je milnica; raztopina detergenta je skoraj nevtralna."], ["Glava detergenta nima naboja, zato ionov Ca²⁺ ne privlači.", "Glava –SO₃⁻ je negativno nabita; razlika je v topnosti kalcijevih soli."], ["Detergent nima nepolarnega repa, zato se z ioni ne veže.", "Detergent ima rep kot milo; drugačna je le glava."]],
+    gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
+    sol: ["Anioni mila dajo z ioni $\\mathrm{Ca^{2+}}$ netopno kalcijevo milo, ki se izloči kot siva oborina.", "Kalcijeve soli detergentov so precej bolj topne, zato se detergenta obori le malo in pere tudi v trdi vodi."],
+  },
+  {
+    q: "Pripraviš milnico iz natrijevega stearata in raztopino natrijevega dodecil sulfata. Katera raztopina je bazična in zakaj?",
+    ok: "Milnica: anion šibke stearinske kisline sprejme proton iz vode, pri tem nastanejo ioni OH⁻.",
+    wrong: [["Raztopina detergenta: glava –OSO₃⁻ sprejme proton iz vode.", "Glava detergenta je anion močne kisline in protona ne sprejme; raztopina je skoraj nevtralna."], ["Obe enako, ker sta obe natrijevi soli.", "Ioni Na⁺ pH ne spremenijo; odloča anion: šibke kisline (milo) ali močne (detergent)."], ["Milnica, ker ioni Na⁺ z vodo dajo NaOH.", "Ion Na⁺ protona ne sprejme in ne odda; bazičnost povzroči anion RCOO⁻."]],
+    gv: ["\\text{milo} = \\text{natrijev stearat}", "\\text{detergent} = \\text{natrijev dodecil sulfat}"],
+    sol: ["$\\mathrm{RCOO^- + H_2O \\rightleftharpoons RCOOH + OH^-}$: anion šibke kisline sprejme proton, zato je milnica bazična (pH $9$ do $10$).", "Glava detergenta je anion močne kisline, protona ne sprejme; raztopina je skoraj nevtralna."],
+  },
+  {
+    q: "Zakaj milo v kisli vodi ne pere, sintetični detergent pa?",
+    ok: "Anion mila sprejme proton in nastane netopna maščobna kislina brez naboja; glava detergenta je anion močne kisline in protona ne sprejme.",
+    wrong: [["Kislina milo pretvori nazaj v maščobo.", "Brez glicerola maščoba ne nastane; nastane maščobna kislina."], ["Kislina obori ione Na⁺ iz mila.", "Natrijeve soli so topne; spremeni se anion mila, ki sprejme proton."], ["Detergent je baza in kislino nevtralizira.", "Raztopina detergenta je skoraj nevtralna; detergent pere, ker njegova glava protona ne sprejme."]],
+    gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
+    sol: ["$\\mathrm{RCOO^- + H^+ \\rightarrow RCOOH}$: maščobna kislina nima naboja in je v vodi netopna, micele razpadejo.", "Glava $\\mathrm{{-}SO_3^-}$ je anion močne kisline, zato ostane nabita in detergent pere tudi v kislem."],
+  },
+  {
+    q: "Zakaj madež olja z milnico splaknemo, s čisto vodo pa ne?",
+    ok: "Repi mila se zarijejo v olje, glave ostanejo v vodi: olje se razbije v micele (emulgira), ki jih voda odnese.",
+    wrong: [["Milo olje raztopi tako, kot voda raztopi sladkor.", "Olje se ne porazdeli med molekule vode; ostane v kapljicah, zaprtih v micele."], ["Milo olje umili v glicerol in milo.", "Umiljenje poteče le z vročo raztopino NaOH; milo olja kemijsko ne spremeni."], ["Milo zviša površinsko napetost vode.", "Milo površinsko napetost zniža, zato voda laže omoči tkanino."]],
+    gv: ["\\text{rep} = \\text{hidrofoben}", "\\text{glava} = \\text{hidrofilna}"],
+    sol: ["Nepolarni repi se družijo z oljem, nabite glave $\\mathrm{{-}COO^-}$ z vodo.", "Olje se zapre v micele z glavami navzven; micele se odbijajo, olje je emulgirano in ga splaknemo."],
+  },
+];
+// Mila: natrijeve soli treh kislin.
+const LP_MILA = ["st", "pa", "ol"];
+
+const genLipidi = {
+  id: "dod-kem-ss-3-lipidi",
+  topics: ["KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi"],
+  gen(level, r) {
+    const name = nm(r);
+    // Umiljenje triglicerida: masa baze, mila ali glicerola.
+    const umilj = (ask) => {
+      const a = LP_KIS[r.pick(["st", "pa", "ol"])];
+      const b = LP_BAZA[r.pick(["Na", "Na", "K"])];
+      const m = r.pick([5, 8, 10, 12, 15, 20, 25, 30, 40, 50]);
+      const [Mt, Mb, Ms, Mg] = [lpM(lpTri(a)), lpM(b.F), lpM(`${a.R}COO${b.el}`), lpM("C3H8O3")];
+      const n = m / Mt;
+      const nR = roundHalfUp(n, 5);
+      const milo = `${b.rod} ${a.an}a`;
+      const tri = `${a.tri}a`;
+      const enacba = `Enačba: $${eqTex(`${lpTri(a)} + 3${b.F} -> C3H5(OH)3 + 3${a.R}COO${b.el}`)}$`;
+      const korak1 = `$n(\\text{${a.tri}}) = \\dfrac{${m}\\ \\mathrm{g}}{${tx(Mt, 1)}\\ \\mathrm{g/mol}} ${res(n, 5, "mol")}$`;
+      const uvod = r.pick([
+        `${name} ${g(name, "je umilil", "je umilila")} $${m}\\ \\mathrm{g}$ ${tri} ($${sp(lpTri(a))}$) z vročo raztopino $\\mathrm{${b.F}}$.`,
+        `Pri sintezi mila segrevamo $${m}\\ \\mathrm{g}$ ${tri} ($${sp(lpTri(a))}$) z raztopino $\\mathrm{${b.F}}$, dokler se vsa maščoba ne umili.`,
+      ]);
+      const Mtri = dat(`M(\\text{${a.tri}})`, tx(Mt, 1), "g/mol");
+      const base = [dat(`m(\\text{${a.tri}})`, m, "g"), Mtri];
+      if (ask === "baza") {
+        const v = 3 * n * Mb;
+        return mk(
+          `${uvod} Koliko gramov $\\mathrm{${b.F}}$ je najmanj potrebnih? $M(\\text{${a.tri}}) = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$, $M(\\mathrm{${b.F}}) = ${tx(Mb, 1)}\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
+          num(v, "g", 2, [[n * Mb, "Vsaka molekula maščobe ima tri estrske vezi, vsaka porabi en ion OH⁻: n(baza) = 3 n(maščoba)."], [(n / 3) * Mb, "Množino maščobe pomnoži s 3, ne deli."]], { alsoAccept: [roundHalfUp(3 * nR, 5) * Mb] }),
+          "Izračunaj množino maščobe; vsaka molekula ima tri estrske vezi.",
+          [...base, dat(`M(\\mathrm{${b.F}})`, tx(Mb, 1), "g/mol")], [`m(\\mathrm{${b.F}})`],
+          ["n = \\dfrac{m}{M}", `n(\\mathrm{${b.F}}) = 3\\,n(\\text{maščoba})`, "m = n \\cdot M"],
+          [enacba, korak1, `$n(\\mathrm{${b.F}}) = 3 \\cdot ${tx(nR, 5)}\\ \\mathrm{mol} ${res(3 * n, 5, "mol")}$`, `$m(\\mathrm{${b.F}}) = ${tx(roundHalfUp(3 * n, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mb, 1)}\\ \\mathrm{g/mol} ${res(v, 2, "g")}$`]
+        );
+      }
+      if (ask === "milo") {
+        const v = 3 * n * Ms;
+        return mk(
+          `${uvod} Koliko gramov ${milo} lahko največ nastane? $M(\\text{${a.tri}}) = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$, $M(\\text{${b.rod.replace(/ega$/, "")} ${a.an}}) = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+          num(v, "g", 1, [[n * Ms, "Iz ene molekule maščobe nastanejo tri molekule mila."], [m + 3 * n * Mb, "Seštel si maso maščobe in baze; del mase odide v glicerol."]], { alsoAccept: [roundHalfUp(3 * nR, 5) * Ms] }),
+          "Izračunaj množino maščobe; iz vsake estrske vezi nastane en anion mila.",
+          [...base, dat(`M(\\text{milo})`, tx(Ms, 1), "g/mol")], ["m(\\text{milo})"],
+          ["n = \\dfrac{m}{M}", "n(\\text{milo}) = 3\\,n(\\text{maščoba})", "m = n \\cdot M"],
+          [enacba, korak1, `$n(\\text{milo}) = 3 \\cdot ${tx(nR, 5)}\\ \\mathrm{mol} ${res(3 * n, 5, "mol")}$`, `$m(\\text{milo}) = ${tx(roundHalfUp(3 * n, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Ms, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`, "Mila je več kot maščobe, ker vsak anion dobi kation baze."]
+        );
+      }
+      const v = n * Mg;
+      return mk(
+        `${uvod} Koliko gramov glicerola ($\\mathrm{C_3H_5(OH)_3}$) nastane? $M(\\text{${a.tri}}) = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$, $M(\\text{glicerol}) = ${tx(Mg, 1)}\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
+        num(v, "g", 2, [[3 * n * Mg, "Iz ene molekule maščobe nastane ena molekula glicerola (in tri molekule mila)."], [(m * Mg) / Mt / 3, "Množine glicerola ne deli s 3: na molekulo maščobe je en glicerol."]], { alsoAccept: [nR * Mg] }),
+        "Ena molekula triglicerida ima en glicerolni del.",
+        [...base, dat("M(\\text{glicerol})", tx(Mg, 1), "g/mol")], ["m(\\text{glicerol})"],
+        ["n = \\dfrac{m}{M}", "n(\\text{glicerol}) = n(\\text{maščoba})", "m = n \\cdot M"],
+        [enacba, korak1, `$n(\\text{glicerol}) = n(\\text{${a.tri}}) ${res(n, 5, "mol")}$`, `$m(\\text{glicerol}) = ${tx(nR, 5)}\\ \\mathrm{mol} \\cdot ${tx(Mg, 1)}\\ \\mathrm{g/mol} ${res(v, 2, "g")}$`]
+      );
+    };
+    // Koliko maščobe umili dana masa baze.
+    const umiljObr = () => {
+      const a = LP_KIS[r.pick(["st", "pa", "ol"])];
+      const b = LP_BAZA[r.pick(["Na", "K"])];
+      const mb = r.pick([2, 3, 4, 5, 6, 8, 10, 12]);
+      const [Mt, Mb] = [lpM(lpTri(a)), lpM(b.F)];
+      const nb = mb / Mb;
+      const v = (nb / 3) * Mt;
+      const nbR = roundHalfUp(nb, 4);
+      return mk(
+        `${name} ima $${mb}\\ \\mathrm{g}$ $\\mathrm{${b.F}}$. Koliko gramov ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$) lahko s to bazo največ umili? $M(\\mathrm{${b.F}}) = ${tx(Mb, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+        num(v, "g", 1, [[3 * nb * Mt, "Za eno molekulo maščobe so potrebni trije ioni OH⁻: množino baze deli s 3, ne množi."], [nb * Mt, "Množino baze deli s 3: vsaka molekula maščobe porabi tri ione OH⁻."]], { alsoAccept: [roundHalfUp(nbR / 3, 5) * Mt] }),
+        "Iz mase baze izračunaj njeno množino; ena molekula maščobe porabi tri ione OH⁻.",
+        [dat(`m(\\mathrm{${b.F}})`, mb, "g"), dat(`M(\\mathrm{${b.F}})`, tx(Mb, 1), "g/mol"), dat(`M(\\text{${a.tri}})`, tx(Mt, 1), "g/mol")], [`m(\\text{${a.tri}})`],
+        ["n = \\dfrac{m}{M}", `n(\\text{maščoba}) = \\dfrac{n(\\mathrm{${b.F}})}{3}`],
+        [`Enačba: $${eqTex(`${lpTri(a)} + 3${b.F} -> C3H5(OH)3 + 3${a.R}COO${b.el}`)}$`, `$n(\\mathrm{${b.F}}) = \\dfrac{${mb}\\ \\mathrm{g}}{${tx(Mb, 1)}\\ \\mathrm{g/mol}} ${res(nb, 4, "mol")}$`, `$n(\\text{${a.tri}}) = ${tx(nbR, 4)}\\ \\mathrm{mol} : 3 ${res(nb / 3, 5, "mol")}$`, `$m = ${tx(roundHalfUp(nb / 3, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mt, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+      );
+    };
+    // Trda voda: masa mila v oborini ali koncentracija ionov iz mase oborjenega mila.
+    const trda = (obr) => {
+      const ion = r.pick(["Ca", "Mg"]);
+      const a = LP_KIS[r.pick(LP_MILA)];
+      const Ms = lpM(`${a.R}COONa`);
+      const V = r.pick([5, 6, 8, 10, 12, 15, 20, 25, 40, 50]);
+      const ionT = `\\mathrm{${ion}^{2+}}`;
+      const enacba = `$${ionT} + 2\\,${sp(`${a.R}COO^-`)} \\rightarrow ${sp(`(${a.R}COO)2${ion}`)}$: en ion veže dva aniona mila.`;
+      const milo = `natrijevega ${a.an}a`;
+      const kje = r.pick(["Pralni stroj pri enem pranju porabi", "V kadi je", "V vedru za pranje je"]);
+      if (!obr) {
+        const c = r.pick([1.2, 1.5, 1.8, 2, 2.4, 2.5, 3, 3.2, 3.5, 4]);
+        const nI = (c / 1000) * V;
+        const v = 2 * nI * Ms;
+        return mk(
+          `${kje} $${V}\\ \\mathrm{L}$ trde vode s $c(${ionT}) = ${tx(c)}\\ \\mathrm{mmol/L}$. Koliko gramov ${milo} ($M = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$) se izgubi v oborini, preden začne milo prati? ${zaokr(1)}`,
+          num(v, "g", 1, [[nI * Ms, `En ion ${ion}²⁺ veže dva aniona mila.`], [v * 1000, "Pretvori mmol v mol: deli s 1000."], [2 * nI, "To je množina mila v molih; pomnoži jo še z molsko maso."]]),
+          `Izračunaj množino ionov ${ion}²⁺; vsak veže dva aniona mila.`,
+          [dat("V", V, "L"), `c(${ionT}) = ${qty(tx(c), "mmol/L")}`, dat("M(\\text{milo})", tx(Ms, 1), "g/mol")], ["m(\\text{milo})"],
+          [`n(${ionT}) = c \\cdot V`, `n(\\text{milo}) = 2\\,n(${ionT})`, "m = n \\cdot M"],
+          [enacba, `$n(${ionT}) = ${tx(c / 1000)}\\ \\mathrm{mol/L} \\cdot ${V}\\ \\mathrm{L} = ${tx(nI)}\\ \\mathrm{mol}$`, `$n(\\text{milo}) = 2 \\cdot ${tx(nI)}\\ \\mathrm{mol} = ${tx(2 * nI)}\\ \\mathrm{mol}$`, `$m = ${tx(2 * nI)}\\ \\mathrm{mol} \\cdot ${tx(Ms, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+        );
+      }
+      const ms = roundHalfUp(2 * (r.pick([1.5, 2, 2.5, 3, 3.5, 4]) / 1000) * V * Ms * r.pick([0.9, 1, 1.1]), 1);
+      const nS = ms / Ms;
+      const c = (nS / 2 / V) * 1000;
+      return mk(
+        `${name} ${g(name, "je opral", "je oprala")} perilo z milom v $${V}\\ \\mathrm{L}$ trde vode. Preden je milo začelo prati, se je v oborini izgubilo $${tx(ms, 1)}\\ \\mathrm{g}$ ${milo} ($M = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$). Kolikšna je bila koncentracija ionov $${ionT}$ v mmol/L? Drugih ionov v vodi ni. ${zaokr(2)}`,
+        num(c, "mmol/L", 2, [[2 * c, `En ion ${ion}²⁺ veže dva aniona mila: množino mila deli z 2.`], [c / 1000, "To je koncentracija v mol/L; pretvori jo v mmol/L."], [(nS / 2) * 1000, "Množino ionov deli še s prostornino vode."]], { unitAlternatives: ["mmol/l", "mM"], alsoAccept: [(roundHalfUp(roundHalfUp(nS, 5) / 2, 6) / V) * 1000] }),
+        "Iz mase mila izračunaj njegovo množino; ionov je pol manj kot anionov mila.",
+        [dat("V", V, "L"), dat("m(\\text{milo})", tx(ms, 1), "g"), dat("M(\\text{milo})", tx(Ms, 1), "g/mol")], [`c(${ionT})`],
+        ["n = \\dfrac{m}{M}", `n(${ionT}) = \\dfrac{n(\\text{milo})}{2}`, "c = \\dfrac{n}{V}"],
+        [enacba, `$n(\\text{milo}) = \\dfrac{${tx(ms, 1)}\\ \\mathrm{g}}{${tx(Ms, 1)}\\ \\mathrm{g/mol}} ${res(nS, 5, "mol")}$`, `$n(${ionT}) = ${tx(roundHalfUp(nS, 5), 5)}\\ \\mathrm{mol} : 2 ${res(nS / 2, 6, "mol")}$`, `$c = \\dfrac{${tx(roundHalfUp(nS / 2, 6), 6)}\\ \\mathrm{mol}}{${V}\\ \\mathrm{L}} ${res(c / 1000, 6, "mol/L")} ${res(c, 2, "mmol/L")}$`]
+      );
+    };
+    // Adicija broma ali joda na olje s tremi enakimi nenasičenimi kislinami.
+    const adic = (ask) => {
+      const a = LP_KIS[r.pick(["ol", "li", "ln"])];
+      const X = LP_X[r.pick(["Br", "I"])];
+      const [Mo, Mx] = [lpM(lpTri(a)), lpM(X.F)];
+      const K = 3 * a.k;
+      const XT = sp(X.F);
+      if (ask === "100") {
+        const mo = r.pick([5, 10, 20, 25, 50, 100]);
+        const no = mo / Mo;
+        const v = K * no * Mx;
+        return mk(
+          `Olje iz čistega ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$) vsebuje ${a.ime.replace(/a$/, "o")} kislino z ${LP_DV_Z[a.k]} v verigi. Koliko gramov ${X.rod} adira $${mo}\\ \\mathrm{g}$ olja? $M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+          num(v, "g", 1, [[a.k * no * Mx, "Molekula ima tri verige: dvojnih vezi je trikrat toliko kot v eni verigi."], [v / 2, `Uporabi molsko maso molekule ${spU(X.F)}, ne atoma ${X.el}.`], [no * Mx, "Ena dvojna vez adira eno molekulo halogena; preštej vse dvojne vezi v molekuli."]], { alsoAccept: [roundHalfUp(K * roundHalfUp(no, 5), 5) * Mx] }),
+          "Preštej dvojne vezi v celi molekuli (tri verige); vsaka adira eno molekulo halogena.",
+          [dat("m(\\text{olje})", mo, "g"), dat("M(\\text{olje})", tx(Mo, 1), "g/mol"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")], [`m(${XT})`],
+          ["n = \\dfrac{m}{M}", `n(${XT}) = k \\cdot n(\\text{olje})`],
+          [`Molekula ima tri verige, vsaka z ${LP_DV_Z[a.k]}: $k = 3 \\cdot ${a.k} = ${K}$.`, `$n(\\text{olje}) = \\dfrac{${mo}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 5, "mol")}$`, `$n(${XT}) = ${K} \\cdot ${tx(roundHalfUp(no, 5), 5)}\\ \\mathrm{mol} ${res(K * no, 5, "mol")}$`, `$m(${XT}) = ${tx(roundHalfUp(K * no, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mx, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+        );
+      }
+      const mo = r.pick([1, 2, 2.5, 4, 5, 8]);
+      const mx = roundHalfUp(K * (mo / Mo) * Mx, 2);
+      const [no, nx] = [mo / Mo, mx / Mx];
+      const kk = nx / no;
+      const uvod = `Triglicerid olja ima $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$, vse tri kisline so enake, z $18$ ogljiki. Vzorec $${tx(mo, 2)}\\ \\mathrm{g}$ olja adira $${tx(mx, 2)}\\ \\mathrm{g}$ ${X.rod} ($M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$).`;
+      const given = [dat("m(\\text{olje})", tx(mo, 2), "g"), dat("M(\\text{olje})", tx(Mo, 1), "g/mol"), dat(`m(${XT})`, tx(mx, 2), "g"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")];
+      const sol = [`$n(\\text{olje}) = \\dfrac{${tx(mo, 2)}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 6, "mol")}$`, `$n(${XT}) = \\dfrac{${tx(mx, 2)}\\ \\mathrm{g}}{${tx(Mx, 1)}\\ \\mathrm{g/mol}} ${res(nx, 5, "mol")}$`, `$k = \\dfrac{${tx(roundHalfUp(nx, 5), 5)}}{${tx(roundHalfUp(no, 6), 6)}} ${res(kk, 1)}$, torej $${K}$ ${K === 3 ? "dvojne vezi" : "dvojnih vezi"} v molekuli.`];
+      const formula = ["n = \\dfrac{m}{M}", `k = \\dfrac{n(${XT})}{n(\\text{olje})}`];
+      if (ask === "k") {
+        return mk(
+          `${uvod} Koliko dvojnih vezi $\\mathrm{C{=}C}$ ima ena molekula triglicerida?`,
+          num(K, null, null, [[a.k, "To je število dvojnih vezi v eni verigi; molekula ima tri verige."], [2 * K, `Uporabi molsko maso molekule ${spU(X.F)}, ne atoma ${X.el}.`]]),
+          "Izračunaj množino olja in množino halogena; ena dvojna vez adira eno molekulo halogena.",
+          given, ["k"], formula, sol
+        );
+      }
+      const opts = ["ol", "li", "ln", "st"];
+      return mk(
+        `${uvod} Katera maščobna kislina je v olju?`,
+        mc(r, `${a.ime} kislina`, opts.filter((x) => LP_KIS[x] !== a).map((x) => [`${LP_KIS[x].ime} kislina`, `${cap(LP_KIS[x].ime)} kislina ${lpImaDV(LP_KIS[x].k)} v verigi; triglicerid bi imel k = ${3 * LP_KIS[x].k}, izračunani k pa je ${K}.`])),
+        "Izračunaj število dvojnih vezi v molekuli in ga razdeli na tri verige.",
+        given, [T("maščobna kislina")], formula,
+        [...sol, `Na eno verigo: $${K} : 3 = ${a.k}$; ${LP_DV[a.k]} ima ${a.ime} kislina $${sp(`${a.R}COOH`)}$.`]
+      );
+    };
+    // Število dvojnih vezi iz formule maščobne kisline.
+    const stejDV = () => {
+      const F = r.pick(LP_FA.slice(0, -1).concat(r.next() < 0.15 ? ["C17H35COOH"] : []));
+      const [c, h] = lpCH(F);
+      const k = (2 * c + 1 - h) / 2;
+      return mk(
+        r.pick([`Maščobna kislina $${sp(F)}$ ima nerazvejeno verigo brez obročev in trojnih vezi. Koliko dvojnih vezi $\\mathrm{C{=}C}$ je v njeni verigi?`, c >= 19 ? `V ribjem olju je tudi kislina $${sp(F)}$ (nerazvejena veriga, brez obročev in trojnih vezi). Koliko dvojnih vezi $\\mathrm{C{=}C}$ ima veriga?` : `Koliko dvojnih vezi $\\mathrm{C{=}C}$ ima veriga nerazvejene maščobne kisline $${sp(F)}$? Obročev in trojnih vezi ni.`]),
+        num(k, null, null, [[2 * k, "Vsaka dvojna vez pomeni dva vodika manj: razliko deli z 2."], [k + 1, "Dvojna vez C=O v skupini COOH ni vez C=C v verigi."]]),
+        "Nasičena veriga $\\mathrm{C}_n\\mathrm{H}_{2n+1}$ ima največ vodikov; vsaka dvojna vez jih vzame dva.",
+        [`\\text{kislina} = ${sp(F)}`], ["k"],
+        ["\\text{nasičena veriga: } \\mathrm{C}_n\\mathrm{H}_{2n+1}", "k = \\dfrac{(2n + 1) - N(\\mathrm{H})}{2}"],
+        [`Veriga $${sp(`C${c}H${h}`)}$ ima $${c}$ ogljikov; nasičena bi imela $2 \\cdot ${c} + 1 = ${2 * c + 1}$ vodikov.`, `Manjka $${2 * c + 1} - ${h} = ${2 * c + 1 - h}$ vodikov, vsaka dvojna vez C=C pomeni dva manj.`, `$k = ${2 * c + 1 - h} : 2 = ${k}$`]
+      );
+    };
+    // Razvrsti lipid: triglicerid, vosek, steroid ali ogljikovodik.
+    const razvrsti = (formula) => {
+      let cls, opis, gv;
+      if (formula) {
+        cls = r.pick(["tg", "vo"]);
+        if (cls === "tg") {
+          const a = LP_KIS[r.pick(Object.keys(LP_KIS))];
+          opis = `Snov ima formulo $${sp(lpTri(a))}$.`;
+          gv = `\\text{formula} = ${sp(lpTri(a))}`;
+        } else {
+          const [x, y] = r.pick([[15, 30], [15, 16], [17, 18], [25, 26], [25, 30], [13, 30], [17, 30], [15, 26]]);
+          const F = `C${x}H${2 * x + 1}COOC${y}H${2 * y + 1}`;
+          opis = `Snov ima formulo $${sp(F)}$.`;
+          gv = `\\text{formula} = ${sp(F)}`;
+        }
+      } else {
+        const o = r.pick(LP_OPIS);
+        [cls, opis, gv] = o;
+      }
+      const ok = LP_RAZ[cls];
+      return concept(r, {
+        q: r.pick([`${opis} V katero skupino lipidov sodi?`, `${name} ${g(name, "razvršča", "razvršča")} lipide. ${opis} Kam ${g(name, "jo uvrsti", "jo uvrsti")}?`]),
+        ok,
+        wrong: Object.keys(LP_RAZ).filter((x) => x !== cls).map((x) => [LP_RAZ[x], `Ni ${LP_RAZ[x]}: ${LP_RAZ_Z[cls]}.`]),
+        hint: "Poišči estrske vezi: tri (z glicerolom) ali eno (z dolgoverižnim alkoholom)? Brez estrske vezi: štirje obroči ali le C in H?",
+        given: [gv], find: [T("skupina lipidov")],
+        formula: [T("triglicerid: glicerol in tri kisline; vosek: kislina in dolgoverižni alkohol"), T("steroid: štirje zraščeni obroči; ogljikovodik: le C in H")],
+        sol: [`${cap(LP_RAZ_Z[cls])}.`, `Snov je ${ok}.`],
+      });
+    };
+    // Umiljiv ali neumiljiv lipid.
+    const umiljiv = () => {
+      const ne = r.next() < 0.5;
+      const [okL, otherL] = ne ? [LP_NEUMI, LP_UMI] : [LP_UMI, LP_NEUMI];
+      const ok = r.pick(okL);
+      const wr = r.shuffle(otherL).slice(0, 3);
+      return concept(r, {
+        q: r.pick([`${name} ${g(name, "segreva", "segreva")} štiri lipide z vročo raztopino $\\mathrm{NaOH}$. Kateri se ${ne ? "ne umili (ostane netopen)" : "umili"}?`, `Kateri od teh lipidov ${ne ? "je neumiljiv" : "je umiljiv"}?`]),
+        ok: ok[0],
+        wrong: wr.map((w) => [w[0], `${cap(w[0])} je ${w[1]}, zato se ${ne ? "" : "ne "}umili.`]),
+        hint: "Umili se lipid z estrsko vezjo: NaOH jo hidrolizira v alkohol in sol maščobne kisline.",
+        given: ["\\text{reagent} = \\mathrm{NaOH}"], find: [T(ne ? "neumiljiv lipid" : "umiljiv lipid")],
+        formula: [T("umiljiv: estrska vez; neumiljiv: brez estrske vezi")],
+        sol: [`${cap(ok[0])} je ${ok[1]}.`, `Zato se ${ne ? "ne " : ""}umili.`],
+      });
+    };
+    // Vitamini, topni v maščobah ali v vodi.
+    const vitamini = () => {
+      const v = r.int(0, 2);
+      if (v === 2) {
+        return concept(r, {
+          q: "Zakaj se lahko zastrupimo z vitaminom A ali D, odvečni vitamin C pa ni nevaren?",
+          ok: "A in D sta topna v maščobah in se kopičita v jetrih in maščevju; vitamin C je topen v vodi in se odvečni izloči s sečem.",
+          wrong: [["A in D sta topna v vodi, zato se vsrkata hitreje kot C.", "A in D sta pretežno nepolarna in topna v maščobah."], ["Vitamin C telo izdela samo, zato ga ni nikoli preveč.", "Človek vitamina C ne zna izdelati; odvečnega izloči s sečem."], ["A in D v telesu razpadeta v strupene radikale.", "Strupena je prevelika količina samega vitamina, ki se kopiči v jetrih in maščevju."]],
+          hint: "Primerjaj topnost vitaminov v vodi in v maščobah.",
+          given: ["\\text{vitamini} = \\text{A, D, C}"], find: [T("razlaga")],
+          formula: [T("A, D, E, K: topni v maščobah; C, B: topni v vodi")],
+          sol: ["Vitamina A in D sta pretežno nepolarna: topna sta v maščobah in se kopičita v jetrih in maščevju.", "Vitamin C je topen v vodi; odvečni se izloči s sečem."],
+        });
+      }
+      const mast = v === 0;
+      const ok = mast ? r.pick(LP_VIT_M) : r.pick(LP_VIT_V);
+      const wr = r.shuffle(mast ? LP_VIT_V : LP_VIT_M).slice(0, 3);
+      return concept(r, {
+        q: r.pick([`Kateri vitamin je topen v ${mast ? "maščobah" : "vodi"}?`, `${name} ${g(name, "je zapisal", "je zapisala")} na listek štiri vitamine. Kateri od njih se ${mast ? "vsrka le skupaj z maščobo" : "raztaplja v vodi in se odvečni izloči s sečem"}?`]),
+        ok: `vitamin ${ok}`,
+        wrong: wr.map((w) => [`vitamin ${w}`, mast ? `Vitamin ${w} je topen v vodi.` : `Vitamin ${w} je pretežno nepolaren in topen v maščobah.`]),
+        hint: "Topni v maščobah so štirje vitamini: A, D, E in K.",
+        given: [`\\text{lastnost} = \\text{topen v ${mast ? "maščobah" : "vodi"}}`], find: [T("vitamin")],
+        formula: [T("A, D, E, K: topni v maščobah; C, B: topni v vodi")],
+        sol: [`Vitamini A, D, E in K so pretežno nepolarni in topni v maščobah; vitamin C in vitamini B so topni v vodi.`, `Pravilno: vitamin ${ok}.`],
+      });
+    };
+    // Esencialne maščobne kisline, omega-3 in omega-6.
+    const omega = () => {
+      const v = r.int(0, 3);
+      const f = (x) => `${LP_KIS[x].ime} kislina (${spU(`${LP_KIS[x].R}COOH`)})`;
+      const F = [T("omega-n: prva dvojna vez na n-tem ogljiku od konca CH₃"), T("esencialni: linolna (omega-6), α-linolenska (omega-3)")];
+      if (v <= 1) {
+        const [ok, drug, om, omD] = v === 0 ? ["ln", "li", 3, 6] : ["li", "ln", 6, 3];
+        return concept(r, {
+          q: `Katera kislina je esencialna maščobna kislina omega-${om}?`,
+          ok: f(ok),
+          wrong: [[f(drug), `Je esencialna, a omega-${omD}: prva dvojna vez je na ${omD === 3 ? "tretjem" : "šestem"} ogljiku od konca CH₃.`], [f("ol"), "Ima eno dvojno vez, daleč od konca CH₃; telo jo naredi samo, zato ni esencialna."], [f("st"), "Je nasičena, brez dvojnih vezi; telo jo naredi samo."]],
+          hint: "Esencialni sta linolna in α-linolenska; omega pove, na katerem ogljiku od konca CH₃ je prva dvojna vez.",
+          given: [`\\text{oznaka} = \\text{omega-${om}}`], find: [T("kislina")], formula: F,
+          sol: [`Linolna kislina ima prvo dvojno vez na šestem ogljiku od konca CH₃ (omega-6), α-linolenska na tretjem (omega-3).`, `Omega-${om}: ${f(ok)}.`],
+        });
+      }
+      if (v === 2) {
+        return concept(r, {
+          q: "Kaj pove oznaka omega-3 pri α-linolenski kislini?",
+          ok: "Prva dvojna vez je na tretjem ogljiku, če štejemo od konca CH₃.",
+          wrong: [["Kislina ima tri dvojne vezi.", "Število dvojnih vezi oznaka ne pove: linolna kislina ima dve in je omega-6."], ["Prva dvojna vez je na tretjem ogljiku od skupine COOH.", "Ogljike štejemo od nasprotnega konca, od skupine CH₃."], ["Kislina ima tri ogljike manj kot stearinska.", "Obe kislini imata 18 ogljikov; oznaka pove položaj dvojne vezi."]],
+          hint: "Pri oznaki omega štejemo ogljike od konca verige, ki je daleč od skupine COOH.",
+          given: ["\\text{oznaka} = \\text{omega-3}"], find: [T("pomen oznake")], formula: F,
+          sol: ["Ogljike štejemo od konca $\\mathrm{CH_3}$.", "Pri α-linolenski kislini je prva dvojna vez na tretjem ogljiku: omega-3."],
+        });
+      }
+      return concept(r, {
+        q: "Zakaj sta linolna in α-linolenska kislina esencialni?",
+        ok: "Telo dvojne vezi tako blizu konca CH₃ ne zna narediti, zato ju mora dobiti s hrano.",
+        wrong: [["Sta nasičeni in zato zelo obstojni.", "Obe sta nenasičeni: linolna ima dve, α-linolenska tri dvojne vezi."], ["Telo ju potrebuje le kot vir energije.", "Energijo dajo vse maščobe; esencialni sta, ker ju telo ne zna izdelati."], ["Sta topni v vodi, zato se hitro izločita.", "Maščobne kisline z dolgo verigo so v vodi netopne."]],
+        hint: "Esencialno je tisto, česar telo ne zna izdelati samo.",
+        given: ["\\text{kislini} = \\text{linolna, α-linolenska}"], find: [T("razlaga")], formula: F,
+        sol: ["Prva dvojna vez je pri linolni kislini na šestem, pri α-linolenski na tretjem ogljiku od konca CH₃.", "Tako blizu konca telo dvojne vezi ne zna narediti, zato ju mora dobiti s hrano (olja, orehi, ribe)."],
+      });
+    };
+    // Žarkost.
+    const zarkost = (v) => {
+      const Fz = [T("žarkost: radikalska veriga s kisikom ob dvojnih vezeh"), T("pospešijo: svetloba, toplota, kisik, sledovi kovin")];
+      if (v === 0) {
+        const combos = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [0, 1, 2].map((j) => (i >> j) & 1));
+        const lab = (c) => `olje ${c.map((b, j) => LP_SHR[j][b]).join(", ")}`;
+        const ok = [0, 0, 0];
+        const wr = r.shuffle(combos.slice(1)).slice(0, 3);
+        return concept(r, {
+          q: "Isto olje hranimo na štiri načine. Kje bo najprej postalo žarko?",
+          ok: lab(ok),
+          wrong: wr.map((c) => [lab(c), `Tu ${c.map((b, j) => (b ? LP_SHR[j][1] : null)).filter(Boolean).join(" in ")} upočasni žarkenje.`]),
+          hint: "Žarkenje pospešijo svetloba, toplota in kisik; antioksidant ga upočasni.",
+          given: ["\\text{snov} = \\text{isto olje}"], find: [T("najhitreje žarkne")], formula: Fz,
+          sol: LP_SHR.map((s) => `${cap(s[0])}: ${s[2]}.`).concat(["Najprej se pokvari olje, pri katerem so vsi trije pogoji neugodni."]),
+        });
+      }
+      if (v === 1) {
+        const hitro = r.next() < 0.6;
+        const ok = hitro ? LP_OLJA[0] : LP_OLJA[3];
+        const tri = r.next() < 0.5;
+        const TRI = ["tristearin", "triolein", "trilinolein", "trilinolenin"];
+        const lab = (o) => (tri ? TRI[o[2]] : o[0]);
+        const zap = (o) => (tri ? `${lab(o)} (${o[2] ? `${["", "ena dvojna vez", "dve dvojni vezi", "tri dvojne vezi"][o[2]]} v vsaki verigi` : "nasičene verige"})` : lab(o));
+        const opis = (o) => (tri ? `${lpImaDV(o[2])} v vsaki verigi` : `vsebuje ${o[1]}`);
+        return concept(r, {
+          q: `Katera maščoba ob enakih pogojih (svetloba, zrak, sobna temperatura) ${hitro ? "najhitreje" : "najpočasneje"} postane žarka?`,
+          ok: zap(ok),
+          wrong: LP_OLJA.filter((o) => o !== ok).map((o) => [zap(o), `${cap(lab(o))} ${opis(o)}; ${hitro ? "olje z več dvojnimi vezmi žarkne hitreje" : "maščoba z manj dvojnimi vezmi žarkne počasneje"}.`]),
+          hint: "Kisik napade verigo najlaže ob dvojni vezi: več dvojnih vezi, več mest za napad.",
+          given: ["\\text{pogoji} = \\text{enaki}"], find: [T(hitro ? "najhitreje žarkne" : "najpočasneje žarkne")], formula: Fz,
+          sol: [`${cap(lab(ok))} ${opis(ok)}.`, hitro ? "Več dvojnih vezi pomeni več mest za napad kisika, zato žarkne najhitreje." : "Brez dvojnih vezi ima kisik najmanj mest za napad, zato žarkne najpočasneje."],
+        });
+      }
+      if (v === 2) {
+        return concept(r, {
+          q: "Kako vitamin E (tokoferol), dodan olju, upočasni žarkenje?",
+          ok: "Radikalu da vodik in tako prekine radikalsko verižno reakcijo.",
+          wrong: [["Dvojne vezi v olju zasiči z vodikom.", "Dvojne vezi ostanejo; antioksidant prekine verigo radikalov."], ["Ubije bakterije, ki hidrolizirajo estrske vezi.", "To bi zaviralo hidrolitsko žarkost; vitamin E je antioksidant in ustavi radikalsko verigo."], ["Z maščobo naredi ester, ki ga kisik ne napade.", "Vitamin E z maščobo ne reagira; reagira z radikali."]],
+          hint: "Vitamin E je antioksidant. Pomisli na verigo R· in ROO·.",
+          given: ["\\text{dodatek} = \\text{vitamin E}"], find: [T("delovanje")], formula: Fz,
+          sol: ["Žarkost je radikalska veriga: $\\mathrm{R\\cdot + O_2 \\rightarrow ROO\\cdot}$, $\\mathrm{ROO\\cdot + RH \\rightarrow ROOH + R\\cdot}$.", "Antioksidant da radikalu vodik in sam postane malo reaktiven radikal, zato se veriga prekine."],
+        });
+      }
+      return concept(r, {
+        q: "Maslo je zaradi bakterij postalo žarko in smrdi. Katera snov se je sprostila pri hidrolitski žarkosti?",
+        ok: "butanojska kislina, ki jo encimi sprostijo iz estrskih vezi",
+        wrong: [["glicerol, ki smrdi po žarkem", "Glicerol ne smrdi; smrdi sproščena kratka kislina."], ["hidroperoksidi ROOH iz reakcije s kisikom", "Ti nastanejo pri žarkenju s kisikom (radikalska veriga), ne pri hidrolizi."], ["natrijev butanoat (milo)", "Brez NaOH sol ne nastane; encimi sprostijo kislino."]],
+        hint: "Hidroliza pretrga estrsko vez: nastaneta alkohol in kislina.",
+        given: ["\\text{vrsta žarkosti} = \\text{hidrolitska}"], find: [T("sproščena snov")], formula: [T("ester + voda → alkohol + kislina")],
+        sol: ["Encimi bakterij hidrolizirajo estrske vezi trigliceridov v maslu.", "Sprosti se kratka butanojska kislina, ki neprijetno smrdi."],
+      });
+    };
+    // Površinsko aktivna snov: rep, glava, micela, gladina.
+    const micela = (v) => {
+      const Fm = [T("rep: nepolaren, hidrofoben; glava: nabita, hidrofilna")];
+      if (v === 0) {
+        return concept(r, {
+          q: r.pick(["Kako so razporejeni anioni mila v miceli, ki v vodi obdaja kapljico olja?", "Nariši micelo mila v vodi. Kako so obrnjeni anioni mila?"]),
+          ok: "Repi so obrnjeni navznoter v olje, nabite glave navzven proti vodi.",
+          wrong: [["Glave so obrnjene navznoter v olje, repi navzven v vodo.", "Rep je hidrofoben in se druži z oljem; glava je nabita in jo privlači voda."], ["Anioni ležijo ob kapljici vzporedno, glave in repi izmenično.", "Glave so vse zunaj v vodi, repi vsi v olju."], ["Repi in glave so obrnjeni naključno.", "Razporeditev ni naključna: podobno se druži s podobnim."]],
+          hint: "Rep je nepolaren in se druži z oljem, glava $\\mathrm{{-}COO^-}$ z vodo.",
+          given: ["\\text{okolica} = \\text{voda}", "\\text{v sredini} = \\text{olje}"], find: [T("razporeditev")], formula: Fm,
+          sol: ["Nepolarni repi se zberejo v sredini z oljem.", "Nabite glave so zunaj v vodi; površina micele je negativno nabita."],
+        });
+      }
+      if (v === 1) {
+        return concept(r, {
+          q: "V čašo vode kaneš malo mila. Kako se anioni mila uredijo na gladini?",
+          ok: "Glave so v vodi, repi štrlijo v zrak.",
+          wrong: [["Repi so v vodi, glave štrlijo v zrak.", "Rep je hidrofoben in se vodi izogne; v vodi je nabita glava."], ["Anioni ležijo ploško na gladini, ves anion v vodi.", "Rep z vodo ne tvori vodikovih vezi, zato ne ostane v vodi."], ["Anioni potonejo na dno čaše.", "Površinsko aktivna snov se zbere na gladini."]],
+          hint: "Kateri del aniona vodo privlači in kateri jo odbija?",
+          given: ["\\text{meja} = \\text{voda in zrak}"], find: [T("razporeditev na gladini")], formula: Fm,
+          sol: ["Glava $\\mathrm{{-}COO^-}$ je hidrofilna in ostane v vodi.", "Rep je hidrofoben in štrli v zrak; taka snov zmanjša površinsko napetost."],
+        });
+      }
+      const det = r.next() < 0.4;
+      const [F, glava, rep] = det ? ["CH3(CH2)11OSO3^-", "skupina –OSO₃⁻ (glava)", "veriga CH₃(CH₂)₁₁– (rep)"] : ["CH3(CH2)16COO^-", "skupina –COO⁻ (glava)", "veriga CH₃(CH₂)₁₆– (rep)"];
+      const fil = r.next() < 0.5;
+      return concept(r, {
+        q: `Kateri del aniona $${sp(F)}$ je ${fil ? "hidrofilen" : "hidrofoben"}?`,
+        ok: fil ? glava : rep,
+        wrong: [[fil ? rep : glava, fil ? "Veriga je nepolarna in z vodo ne tvori vodikovih vezi: je hidrofobna." : "Glava je nabita in vodo privlači: je hidrofilna."], ["noben, ves anion je enako polaren", "Anion ima dva konca: nepolaren rep in nabito glavo."], ["oba dela, ker je anion nabit", "Naboj je le na glavi; veriga je nepolarna."]],
+        hint: "Hidrofilno vodo privlači (nabito, polarno), hidrofobno jo odbija (nepolarno).",
+        given: [`\\text{anion} = ${sp(F)}`], find: [T(fil ? "hidrofilni del" : "hidrofobni del")], formula: Fm,
+        sol: [`Glava ${glava.split(" (")[0].replace("skupina ", "")} je nabita: hidrofilna.`, `Veriga ${rep.split(" (")[0].replace("veriga ", "")} je nepolarna: hidrofobna.`],
+      });
+    };
+    // Oborina v trdi vodi.
+    const oborina = () => {
+      const a = LP_KIS[r.pick(LP_MILA)];
+      const ion = r.pick(["Ca", "Mg"]);
+      const ok = `(${a.R}COO)2${ion}`;
+      return concept(r, {
+        q: `Z natrijevim ${a.an}om pereš v trdi vodi z ioni $\\mathrm{${ion}^{2+}}$. Katera snov je siva oborina?`,
+        ok: spU(ok),
+        wrong: [[spU(`${a.R}COO${ion}`), `Ion ${ion}²⁺ ima naboj 2+, zato veže dva aniona mila.`], [spU(`${a.R}COONa`), "To je milo samo; natrijeve soli so v vodi topne."], [spU("C3H5(OH)3"), "Glicerol je v vodi topen in v milnici ni ionov, ki bi ga oborili."]],
+        hint: `Ion ${ion}²⁺ ima naboj 2+, anion mila 1−; oborina je nevtralna.`,
+        given: [`\\text{ion} = \\mathrm{${ion}^{2+}}`, `\\text{milo} = ${sp(`${a.R}COONa`)}`], find: [T("oborina")],
+        formula: [`\\mathrm{${ion}^{2+}} + 2\\,\\mathrm{RCOO^-} \\rightarrow \\mathrm{(RCOO)_2${ion}}`],
+        sol: [`$\\mathrm{${ion}^{2+}} + 2\\,${sp(`${a.R}COO^-`)} \\rightarrow ${sp(ok)}$`, "Kalcijeve in magnezijeve soli maščobnih kislin so netopne in tvorijo sivo oborino."],
+      });
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 1, 2, 3, 4, 4, 5, 5, 6]);
+      if (k === 0) return umiljiv();
+      if (k === 1) return razvrsti(false);
+      if (k === 2) return vitamini();
+      if (k === 3) return omega();
+      if (k === 4) return zarkost(r.pick([0, 1]));
+      if (k === 5) return micela(r.pick([0, 1]));
+      return stejDV();
+    }
+    if (level === 2) {
+      const k = r.pick([0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 6]);
+      if (k === 0) return umilj(r.pick(["baza", "milo", "glicerol"]));
+      if (k === 1) return trda(false);
+      if (k === 2) return stejDV();
+      if (k === 3) return razvrsti(true);
+      if (k === 4) return omega();
+      if (k === 5) return zarkost(r.pick([1, 2, 3]));
+      return micela(2);
+    }
+    const k = r.pick([0, 0, 1, 1, 2, 3, 4, 5, 5, 6]);
+    if (k === 0) return adic("k");
+    if (k === 1) return adic(r.pick(["kislina", "100"]));
+    if (k === 2) return umiljObr();
+    if (k === 3) return trda(true);
+    if (k === 4) return umilj(r.pick(["milo", "baza"]));
+    if (k === 5) {
+      const c = r.pick(LP_ZAKAJ);
+      return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Primerjaj glavi $\\mathrm{{-}COO^-}$ in $\\mathrm{{-}SO_3^-}$: kateri anion je iz šibke kisline in katere kalcijeve soli so netopne?", given: c.gv, find: [T("razlaga")], formula: [T("milo: glava –COO⁻, anion šibke kisline; detergent: glava –SO₃⁻, anion močne kisline"), T("rep: nepolaren; glava: nabita")], sol: c.sol });
+    }
+    return oborina();
+  },
+};
+
+export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske, genKristali, genMehanizmi, genLipidi];
