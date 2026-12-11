@@ -57,6 +57,9 @@ export function presojaStanja(j, now = Date.now(), dogodek = process.env.GITHUB_
     if (sveze(pk.ob)) napake.push(`nočni preizkus obnove iz kopije (${pk.datum}) ni uspel`);
     else opozorila.push(`nočni preizkus obnove iz kopije (${pk.datum}) ni uspel (že javljeno)`);
   }
+  // Poskusna obnova kopije zunaj strežnika (I-03): enako pravilo kot koda »kopije« v /healthz/alarm (zadnja uspešna ≤ 31 dni).
+  if (j.kopijeZunaj && pk?.obnovaOblak && Math.floor((now - Date.parse(`${pk.obnovaOblak}T00:00:00Z`)) / 86_400_000) > 31)
+    napake.push(`poskusna obnova kopije zunaj strežnika ni uspela več kot 31 dni (zadnja uspešna ${pk.obnovaOblak})`);
   // E-pošta: zadnje pošiljanje ni uspelo zaradi Resenda ali omrežja (ne zaradi enega napačnega naslova).
   const po = j.posta;
   if (po?.nastavljena && po.zadnjaNapaka && (!po.zadnjiUspeh || po.zadnjaNapaka > po.zadnjiUspeh) && /^(omrežje|401|403|429|5\d\d)/.test(po.razlog || "")) {

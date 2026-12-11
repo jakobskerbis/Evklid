@@ -12,7 +12,7 @@
   "public/graph/scisolve.js": 1806,
   "public/scan/solvecore.js": 2511,
   "public/tipkovnica.js": 1804,
-  "public/zvezek/evklid.js": 1678,
+  "public/zvezek/evklid.js": 1682,
   "public/zvezek/stran.js": 1872,
   "public/zvezek/zvezek.js": 2622,
   "scripts/meritve/meritev-zmogljivosti.mjs": 2516,
@@ -24,5 +24,5 @@
   "test/placila/stopnje-cene.test.js": 1582,
   "test/preverjanje/live-check.test.js": 1610,
   "test/zvezek-brskalnik.test.js": 2869,
-  "test/zvezek-evklid.test.js": 2280
+  "test/zvezek-evklid.test.js": 2316
 }
