@@ -27,7 +27,7 @@
   button.ghost, .text-btn { min-height: 44px; }
 }
 /* Ležeča tablica s postavitvijo računalnika: zgornji zavihki so cilji za prst (vsaj 44 px). */
-@media (min-width: 761px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 601px) {
+@media (min-width: 761px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 600.02px) {
   .topbar .tabs .tab { min-height: 44px; }
 }
 

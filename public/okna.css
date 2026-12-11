@@ -48,6 +48,13 @@
 .okno-rs-se { right: 0; cursor: nwse-resize; background: linear-gradient(135deg, transparent 0 55%, var(--border) 55% 62%, transparent 62% 72%, var(--border) 72% 79%, transparent 79%); }
 .okno-rs-sw { left: 0; cursor: nesw-resize; }
 .okno.snapped .okno-rs-se { background: none; }
+/* Na dotik (od 10. 12. 2026 ima ležeča tablica okna kot računalnik, j): gumba 44 px, ročaji vsaj 24 px za prst (WCAG 2.5.8). */
+@media (pointer: coarse) {
+  .okno-btn { width: 44px; height: 44px; }
+  .okno-rs-e, .okno-rs-w { top: 52px; bottom: 32px; width: 24px; }
+  .okno-rs-s { left: 32px; right: 32px; height: 24px; }
+  .okno-rs-se, .okno-rs-sw { width: 32px; height: 32px; }
+}
 
 /* Predogled pripenjanja ob robu zaslona. */
 .okno-snap {
