@@ -452,7 +452,7 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | 4.19.15 lastnosti peptidne oz. amidne vezi | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/karboksilne-kisline-in-derivati` | da |
 | 4.19.16 zgradba proteinov (zaporedje, zvijanje, konjugirani proteini) | `KEM-SS-3/aminokisline-in-beljakovine`, `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da – primarna do kvartarna zgradba (stara lekcija); nova lekcija K29: zaporedje določi zvitje (nepolarni R znotraj, vodikove in ionske vezi, disulfidni mostički), enostavne in konjugirane beljakovine (hem v hemoglobinu in mioglobinu, fosfo-, gliko-, lipoproteini); vprašanje (zakaj je hemoglobin konjugiran) |
 | 4.19.17 pomen strukture za funkcijo, denaturacija | `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` | da |
-| 4.19.18 pomen beljakovin in esencialnih aminokislin v prehrani | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: vloga beljakovin, devet esencialnih aminokislin, popolne beljakovine, žita (malo lizina) in stročnice (malo metionina) se dopolnjujejo, odvečni dušik kot sečnina; vprašanje »vzrok in posledica« (veslač brez lizina) |
+| 4.19.18 pomen beljakovin in esencialnih aminokislin v prehrani | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: vloga beljakovin, devet esencialnih aminokislin (histidin zlasti za otroke, zato mnogi učbeniki naštejejo osem), popolne beljakovine, žita (malo lizina) in stročnice (malo metionina) se dopolnjujejo, odvečni dušik kot sečnina; vprašanje »vzrok in posledica« (veslač brez lizina) |
 
 ### 4.20 Polimeri
 
@@ -745,8 +745,8 @@ Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk), K
   `KEM-SS-3/mehanizmi-organskih-reakcij` sklicuje in ju ne ponavlja; stare lekcije ne spreminja (skrajšanje odloči j).
   Ozadje vaje 32 (potek, izsoljevanje, preizkusi mila, račun mase mila v Primeru 1, micele) je zdaj »da«. Lekcija je
   `stanje: preverjeno` (pisec, pregled 2 in bralec 3, vsi Opus, 10.–11. 12. 2026).
-- K29: nova lekcija `KEM-SS-3/aminokisline-in-beljakovine` (za `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi`) ima 2651 besed
-  (cilj 1300–2300; `check-lesson.js` ne opozori, meja opozorila je 2800). Devet postavk (delitev aminokislin, ninhidrin in
+- K29: nova lekcija `KEM-SS-3/aminokisline-in-beljakovine` (za `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi`) ima 2533 besed
+  (pisec 2651, pregled 2 skrajšal; cilj 1300–2300, dlje zaradi devetih postavk in desetih vprašanj; `check-lesson.js` ne opozori, meja opozorila je 2800). Devet postavk (delitev aminokislin, ninhidrin in
   biuret, kromatografija in R_f, D/L v Fischerjevi formuli, izoelektrična točka, shema nastanka peptida, aminokisline iz
   formule tripeptida, zgradba in konjugirane beljakovine, esencialne aminokisline) ima vsaka razlago in vprašanje v »Preveri se«
   (10 vprašanj); 4.19.4, 4.19.6, 4.19.7 in 4.19.8 imajo novo lekcijo kot dodaten vir. Strukture (alanin in splošna formula,
@@ -755,7 +755,7 @@ Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk), K
   `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`, na kiralnost v `KEM-SS-3/izomerija` ter na amine in dipolarni ion v
   `KEM-SS-3/dusikove-organske-spojine` sklicuje in jih ne ponavlja; stare lekcije ne spreminja (skrajšanje odloči j).
   Ozadje vaje 33 (ninhidrin, potek kromatografije, R_f) je zdaj »da«, vaja 34 ima novo lekcijo kot dodaten vir. Lekcija je
-  `stanje: osnutek` (pisec Opus, 10.–11. 12. 2026); pregleda 2 in 3 ter generator nalog sta naslednja koraka.
+  `stanje: osnutek` (pisec Opus, pregled 2 Opus, 10.–11. 12. 2026); pregled 3 in generator nalog sta naslednja koraka.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in

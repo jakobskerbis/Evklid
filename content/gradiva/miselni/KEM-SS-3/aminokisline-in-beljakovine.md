@@ -28,5 +28,5 @@ stanje: osnutek
   - $R_\mathrm{f} = l_\mathrm{a} / l_\mathrm{t}$, med 0 in 1
   - merimo od startne črte, ne od roba
 - Esencialne aminokisline
-  - devet, telo jih ne naredi
+  - devet (s histidinom), telo jih ne naredi
   - žita malo lizina, stročnice malo metionina
