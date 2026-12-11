@@ -1269,7 +1269,7 @@ body.pad-open #view-topic { padding-bottom: calc(var(--pad-h, 0px) + 20px); }
 
 /* ---------- spodnja vrstica (telefon in tablica na dotik) ---------- */
 .tabbar { display: none; }
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   .topbar .tabs { display: none; }
   .tabbar {
     display: flex; flex-shrink: 0; position: relative; z-index: 4;

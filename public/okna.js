@@ -48,7 +48,9 @@ const readJson = (k, d) => {
 
 export const windowsOn = () => ls.get(ON_KEY) !== "0";
 /** Telefon in tablica na dotik: okno je spodnji list. */
-export const sheetMode = () => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches;
+// Spodnji list namesto plavajočega okna: telefon in tablica na dotik pokončno ali na nizkem zaslonu. Ležeča tablica (tudi
+// iPad Pro) ima plavajoča okna ob strani kot računalnik (j, 10. 12. 2026, kartica »Kot računalnik«; touch.css).
+export const sheetMode = () => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait), (hover: none) and (pointer: coarse) and (max-height: 600px)").matches;
 
 let ctx = null;
 const wins = new Map(); // ime pogleda → { el, body, view, ph }
