@@ -180,6 +180,7 @@
   "zv.calc.empty": "Type an expression.",
   "zv.calc.error": "I can't calculate this. Check the expression.",
   "zv.calc.undefined": "The result is undefined (for example division by 0).",
+  "zv.calc.matrix": "I can't calculate a matrix on its own: write det(…) or inverse(…). Matrix arithmetic (products, sums) isn't supported yet.",
   "zv.calc.none": "There is nothing to calculate or draw here.",
   "zv.err.predmeti": "This page already has the most Evklid notes it can hold. Continue on a new page.",
   "zv.angles": "Angles",
