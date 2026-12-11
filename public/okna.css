@@ -48,12 +48,21 @@
 .okno-rs-se { right: 0; cursor: nwse-resize; background: linear-gradient(135deg, transparent 0 55%, var(--border) 55% 62%, transparent 62% 72%, var(--border) 72% 79%, transparent 79%); }
 .okno-rs-sw { left: 0; cursor: nesw-resize; }
 .okno.snapped .okno-rs-se { background: none; }
-/* Na dotik (od 10. 12. 2026 ima ležeča tablica okna kot računalnik, j): gumba 44 px, ročaji vsaj 24 px za prst (WCAG 2.5.8). */
+/* Na dotik (od 10. 12. 2026 ima ležeča tablica okna kot računalnik, j): gumba 44 px, ročaji vsaj 24 px za prst (WCAG 2.5.8).
+   Ročaj sega v okno le 8 px kot na računalniku, ostalo je zunaj okna: robne tipke kalkulatorja ostanejo cele (pregled 3).
+   Zato okno ne reže vsebine (overflow), zaobljene vogale ohranita glava in telo. */
 @media (pointer: coarse) {
+  .okno:not(.okno-sheet) { overflow: visible; }
+  .okno:not(.okno-sheet) > .okno-head { border-start-start-radius: inherit; border-start-end-radius: inherit; }
+  .okno:not(.okno-sheet) > .okno-body { border-end-start-radius: inherit; border-end-end-radius: inherit; }
   .okno-btn { width: 44px; height: 44px; }
-  .okno-rs-e, .okno-rs-w { top: 52px; bottom: 32px; width: 24px; }
-  .okno-rs-s { left: 32px; right: 32px; height: 24px; }
-  .okno-rs-se, .okno-rs-sw { width: 32px; height: 32px; }
+  .okno-rs-e, .okno-rs-w { width: 24px; }
+  .okno-rs-e { right: -16px; }
+  .okno-rs-w { left: -16px; }
+  .okno-rs-s { bottom: -16px; height: 24px; }
+  .okno-rs-se, .okno-rs-sw { bottom: -14px; width: 32px; height: 32px; background-size: 18px 18px; background-repeat: no-repeat; }
+  .okno-rs-se { right: -14px; }
+  .okno-rs-sw { left: -14px; }
 }
 
 /* Predogled pripenjanja ob robu zaslona. */

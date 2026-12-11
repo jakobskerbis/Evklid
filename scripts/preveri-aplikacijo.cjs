@@ -1116,7 +1116,7 @@ async function oknaVsi(p) {
 
 async function okna(p, label) {
   // Spodnji list je pravilo naprave (okna.js sheetMode); ležeča tablica ima od 10. 12. 2026 okna kot računalnik (j).
-  const sheet = await p.evaluate(() => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse) and (orientation: portrait), (hover: none) and (pointer: coarse) and (max-height: 600px)").matches);
+  const sheet = await p.evaluate(() => matchMedia("(max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px)").matches);
   await tab(p, "chat");
   // Skrbnik (računalnik s strežnikom): »Prijavi napako« v glavi klepeta; brez opisa opozori, z opisom pošlje.
   await click(p, "#chat-bug", { wait: 150 });
