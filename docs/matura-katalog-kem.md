@@ -736,15 +736,15 @@ Skupaj 8 novih lekcij, 49 postavk; opravljene K7 (9 postavk), K21 (6 postavk) in
   halogenoalkane in nukleofilno adicijo na karbonil se sklicuje, ne ponavlja jih. Lekcija je `stanje: preverjeno` (pisec,
   pregled 2 in bralec 3, vsi Opus, 10. 12. 2026). Postavka 4.16.9 ostaja »manjka« (paket K23),
   čeprav lekcija omeni bromiranje in nitriranje benzena kot primera elektrofilne substitucije.
-- K28: nova lekcija `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` (za `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`) ima 2720 besed
-  (cilj 1300–2300; `check-lesson.js` ne opozori, meja opozorila je 2800). Sedem postavk (umiljivi in neumiljivi lipidi,
+- K28: nova lekcija `KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi` (za `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine`) ima 2461 besed
+  (pisec 2720, pregled 2 skrajšal brez izgube postavk; cilj 1300–2300; `check-lesson.js` ne opozori, meja opozorila je 2800). Sedem postavk (umiljivi in neumiljivi lipidi,
   triglicerid in vosek, maščobe v prehrani, žarkost, steroidni skelet, delovanje površinsko aktivnih snovi, mila proti
   detergentom) ima vsaka razlago in vprašanje v »Preveri se« (8 vprašanj); 4.18.30 je dodana kot vir. Strukture (triglicerid,
   ester voska, holesterol, stearat, dodecil sulfat, micela, gladina z milom) so risbe `:::risba molekula/skica`. Lekcija se na
   osnovo trigliceridov in umiljenja v `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` ter na radikalsko verigo v
   `KEM-SS-3/mehanizmi-organskih-reakcij` sklicuje in ju ne ponavlja; stare lekcije ne spreminja (skrajšanje odloči j).
   Ozadje vaje 32 (potek, izsoljevanje, preizkusi mila, račun mase mila v Primeru 1, micele) je zdaj »da«. Lekcija je
-  `stanje: osnutek` (pisec Opus, 10. 12. 2026); pregleda 2 in 3 ter generator nalog sta naslednja koraka.
+  `stanje: osnutek` (pisec in pregled 2 Opus, 10. 12. 2026); pregled 3 in generator nalog sta naslednja koraka.
 - K27, K28, K29: lekcija `KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine` se dopolni pri ogljikovih hidratih; ali se po
   novih lekcijah o lipidih in o aminokislinah njen del o lipidih in beljakovinah skrajša, odloči j.
 - Zunaj paketov (niso postavke poglavja 4): predlog 18 (`KEM-SS-4/laboratorijske-vaje-in-porocila`, veščine 6.1 in
