@@ -16,6 +16,7 @@ import { levelProgress, cleanXpGoal } from "../../public/xp-levels.js";
 import { nowParts } from "../orodja/schedule.js";
 import { schoolYear } from "../igre/games.js";
 import { aktivnaPriprava, nastaviTest, odstraniTest } from "../priprava/aktivna.js";
+import { transakcija } from "../jedro/transakcija.js";
 
 // Tekmovalni trening in poskusno tekmovanje veljata tudi za priprave na izpite.
 const isPrepPath = (key) => isCompetitionPath(key) || isExamPath(key);
@@ -992,6 +993,13 @@ export class Progress {
     if (!view) return null;
     const topics = view.units.filter((u) => !u.ahead).flatMap((u) => u.topics.map((t) => ({ ...t, unit: u.title }))).filter((t) => t.practice);
     const path = getPath(pathKey);
+    // Vsa pisanja paketa (do ~120 vrstic) v eni transakciji namesto vsaka v svoji (skalabilnost: paket ob prvem odprtju
+    // dneva, pri razredu ~100 hkrati; scripts/meritve/meri-razred.mjs). Transakcija z izdelavo nalog traja največ ~60 ms
+    // (FIZ-TEK-SS, en procesor, 10. 12. 2026); napaka sredi paketa ga razveljavi celega (paket se ne šteje v dnevno mejo).
+    return transakcija(this.db, () => this.#offlinePackV(studentId, pathKey, perTopic, view, topics, path));
+  }
+
+  #offlinePackV(studentId, pathKey, perTopic, view, topics, path) {
     const tasks = {};
     const info = {};
     // Omejitev izdaje: največ RULES.offlinePacksPerDay paketov na dan (tabela offline_issued ne raste neomejeno).

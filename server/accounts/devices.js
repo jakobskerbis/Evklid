@@ -10,6 +10,10 @@ export const DEVICE_COOKIE = "sm_device";
 export const DEVICE_MAX_AGE = 400 * 86400;
 export const CLAIM_IDLE_MS = 30 * 60000; // po 30 minutah nedejavnosti profil prevzame druga naprava brez vprašanja
 export const SWAP_DAYS = 30;
+// Zapisi »nazadnje viden« (naprava, profil na napravi, zasedenost) največ enkrat na minuto za isti profil in napravo
+// (Devices.use). Rok nedejavnosti CLAIM_IDLE_MS se zato lahko izteče do minute prej; seznam naprav kaže čas na minuto.
+export const USE_WRITE_MS = 60_000;
+const ZADNJI_NAJVEC = 20_000; // ~3 MB
 export const deviceWarnLimit = () => Number(process.env.EVKLID_DEVICE_WARN) || 3;
 
 export function deviceLabel(ua = "") {
@@ -21,6 +25,7 @@ export function deviceLabel(ua = "") {
 export class Devices {
   constructor(db) {
     this.db = db;
+    this.zadnji = new Map(); // id naprave → "id profila|oznaka" zadnjega zapisa v use() (samo za izpust zapisov)
   }
 
   // Vrne id naprave; ob prvem klicu na tej napravi nastavi piškotek naprave.
@@ -58,10 +63,17 @@ export class Devices {
   // takeover = true: ta naprava prevzame profil (stara se ustavi ob naslednji zahtevi).
   use(studentId, deviceId, label, { takeover = false, now = Date.now() } = {}) {
     const db = this.db;
+    const claim = db.prepare("SELECT device_id, last_seen FROM profile_claims WHERE student_id = ?").get(studentId);
+    // Skalabilnost (več učencev hkrati): ta klic teče ob vsaki zahtevi profila (tudi ob notranjih klicih strani »/«) in je
+    // pisal tri vrstice, vsako v svoji transakciji (~12 % procesorja strežnika pri 100 učencih, meri-razred.mjs). Če ima
+    // profil že ta naprava, je bil zadnji zapis te naprave za isti profil z isto oznako in je mlajši od USE_WRITE_MS, se
+    // spremeni samo čas »nazadnje«: zapisi počakajo. Preverjanje zasedenosti (zgoraj) teče vedno, zato prevzem druge
+    // naprave velja takoj. Menjava profila na napravi (A → B → A) zapiše takoj (zadnji profil naprave, server/mobile/app-link.js).
+    const kljuc = `${studentId}|${label}`;
+    if (claim && claim.device_id === deviceId && now >= claim.last_seen && now - claim.last_seen < USE_WRITE_MS && this.zadnji.get(deviceId) === kljuc) return { ok: true };
     db.prepare(
       `INSERT INTO devices (id, label) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET last_seen = datetime('now'), label = excluded.label`,
     ).run(deviceId, label);
-    const claim = db.prepare("SELECT device_id, last_seen FROM profile_claims WHERE student_id = ?").get(studentId);
     const free = !claim || claim.device_id === deviceId || now - claim.last_seen > CLAIM_IDLE_MS;
     if (!free && !takeover) {
       const other = db.prepare("SELECT label FROM devices WHERE id = ?").get(claim.device_id);
@@ -75,6 +87,9 @@ export class Devices {
       `INSERT INTO profile_devices (student_id, device_id) VALUES (?, ?)
        ON CONFLICT(student_id, device_id) DO UPDATE SET last_seen = datetime('now')`,
     ).run(studentId, deviceId);
+    if (this.zadnji.size >= ZADNJI_NAJVEC) this.zadnji.clear(); // meja pomnilnika; po praznjenju samo en zapis več
+    this.zadnji.delete(deviceId);
+    this.zadnji.set(deviceId, kljuc);
     return { ok: true };
   }
 
