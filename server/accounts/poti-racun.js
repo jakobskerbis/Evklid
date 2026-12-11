@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { BRAND } from "../brand.js";
 import { isLocalRequest } from "../pilot/feedback.js";
 import express from "express";
-import { verifyPassword, sha256, readCookie, clearSessionCookie, Throttle } from "./auth.js";
+import { verifyPassword, sha256, readCookie, clearSessionCookie } from "./auth.js";
 import { audit, ensureAuditTable } from "../varnost/dnevnik-dostopov.js";
 import { openMessage } from "../db.js";
 import { openReport } from "../pilot/reports.js";
@@ -37,7 +37,7 @@ export function namestiRacun(app, ctx) {
     db, childIds, claimPilotInvite, getParent, json, guestAllowed, publicParent, children, stripe, mailer, lockable, accountLocks, isMinor,
     noPassword, devLinks, SKRBNIK_KODA_MS, SKRBNIK_POSKUSOV, SKRBNIK_POTRJENO_MS, confirmOwner, accountThrottle, acrossThrottle, ACCT_BLOCKED, env,
     levelOf, specialOf, store, log, accessOf, profileSeats, schools, rightsFor, premiumFor, questionsToday, aiUsage, devices, locks, promo, promoCfg,
-    baseUrl, isAdminEmail, invites, pendInvite, inviteLimiter, throttle, update, reauthHooks, guests, recordPilotDeletion, clearPilotLevels,
+    baseUrl, isAdminEmail, invites, pendInvite, inviteLimiter, throttle, update, reauthHooks, guests, recordPilotDeletion, clearPilotLevels, omejitev,
   } = ctx;
   // Objekti plačil nastanejo šele v poti-placila.js (mountBilling ipd.), ki jih sporoči prek ctx.pozni.
   let billing = null, gifts = null, guarantee = null, podari = null;
@@ -113,7 +113,7 @@ export function namestiRacun(app, ctx) {
     code_hash TEXT NOT NULL,
     expires_at INTEGER NOT NULL
   )`);
-  const codeThrottle = new Throttle(3, 3600000);
+  const codeThrottle = omejitev("koda-lastnika", 3, 3600000);
   app.post("/api/account/owner-code", json, async (req, res) => {
     const p = req.parent;
     if (!p) return res.status(401).json({ error: "Prijavi se.", login: true });

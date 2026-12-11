@@ -1,5 +1,6 @@
 // Gesla (scrypt), seje s piškotkom in žetoni za e-poštne povezave.
 import crypto from "node:crypto";
+import { auditSecret } from "../varnost/crypto-polje.js";
 
 export const COOKIE = "sm_session";
 const SESSION_DAYS = 365; // prijava enkrat na napravo (j, 2026-10-30: »naj se mora vsak uporabnik prijavit samo enkrat«)
@@ -176,27 +177,75 @@ export function clearSessionCookie(req, res) {
   res.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`);
 }
 
-// Preprosta omejitev poskusov (v pomnilniku), na ključ (e-naslov, IP, račun …) v drsnem oknu windowMs.
-// SEC-002: pomnilnik je strogo omejen. Potekli zapisi se pobrišejo ob branju in z občasnim pometanjem (največ enkrat na
-// desetino okna, sicer bi vsak neuspeh pri polni tabeli pregledal vse zapise). Ko je tabela polna (maxKeys) in ni
-// poteklih, se izrine najstarejši zapis, ki še ni zaklep (Map hrani vrstni red vstavljanja; zapis, ki se po poteku
-// začne znova, gre na konec). Množica novih ključev tako ne odklene žrtve: zaklep izgine šele, če je med 64 najstarejšimi
-// zapisi samo zaklepov (napadalec bi moral sam zakleniti na tisoče ključev, vsak s polnim številom neuspehov).
-const IZRINI_PREGLED = 64;
+// Omejitev poskusov na ključ (e-naslov, IP, račun …) v oknu windowMs (okno se začne s prvim neuspehom).
+// SEC-002 / REV-SRV-007: pomnilnik je strogo omejen (maxKeys). Zapisi so v dveh tabelah: hits (še ni zaklep) in
+// zaklepi (count >= max), vsaka v vrstnem redu vstavljanja. Ko je vse polno in ni poteklih zapisov, gre ven najstarejši
+// nezaklenjen zapis (prvi v hits, O(1)); zaklep šele, ko nezaklenjenih ni več. Množica novih ključev tako ne odklene
+// žrtve, dokler napadalec sam ne zaklene maxKeys drugih ključev (vsakega s polnim številom neuspehov).
+// trajno: { db, ime }: zapisi so tudi v tabeli omejitve (ključ kot HMAC z imenom omejevalnika, brez e-naslova ali IP
+// v bazi; v kopije baze ne gre, server/varnost/kopije.js), zato ponovni zagon (objava, sesutje) meje ne ponastavi. Napaka baze ne ustavi omejevanja v pomnilniku.
+export function migrateOmejitve(db) {
+  db.exec(`CREATE TABLE IF NOT EXISTS omejitve (
+    razred TEXT NOT NULL,
+    kljuc TEXT NOT NULL,
+    zacetek INTEGER NOT NULL,
+    stevec INTEGER NOT NULL,
+    PRIMARY KEY (razred, kljuc)
+  ) WITHOUT ROWID`);
+}
 export class Throttle {
-  constructor(max = 10, windowMs = 15 * 60000, { maxKeys = 20000, now = () => Date.now() } = {}) {
+  constructor(max = 10, windowMs = 15 * 60000, { maxKeys = 20000, now = () => Date.now(), trajno = null, log = console } = {}) {
     this.max = max;
     this.windowMs = windowMs;
     this.maxKeys = maxKeys;
     this.now = now;
-    this.hits = new Map();
+    this.hits = new Map(); // še ni zaklep
+    this.zaklepi = new Map(); // count >= max
     this.pometeno = 0;
     this.vTeku = new Map(); // poskusi, ki še čakajo na izid (zacni), po ključu
+    this.trajno = null;
+    this.log = log;
+    if (trajno?.db) this.#odpriTrajno(trajno);
+  }
+  #odpriTrajno({ db, ime }) {
+    try {
+      migrateOmejitve(db);
+      const st = {
+        pisi: db.prepare("INSERT INTO omejitve (razred, kljuc, zacetek, stevec) VALUES (?, ?, ?, ?) ON CONFLICT (razred, kljuc) DO UPDATE SET zacetek = excluded.zacetek, stevec = excluded.stevec"),
+        brisi: db.prepare("DELETE FROM omejitve WHERE razred = ? AND kljuc = ?"),
+        pometi: db.prepare("DELETE FROM omejitve WHERE razred = ? AND zacetek < ?"),
+      };
+      // HMAC s skrivnostjo, izpeljano iz EVKLID_DATA_KEY (kot naslovi IP v dnevniku dostopov): iz baze ali kopije se
+      // e-naslova ali IP ne da dobiti s preizkušanjem vseh naslovov IPv4 ali slovarjem e-naslovov (pregled DPIA 21. 11.).
+      const skrivnost = crypto.createHmac("sha256", auditSecret(db)).update("evklid-omejitve").digest();
+      this.trajno = { db, ime, st, skrivnost, napakaOb: 0 };
+      const t = this.now();
+      st.pometi.run(ime, t - this.windowMs);
+      // Najnovejših maxKeys (zaklepi imajo prednost), v vrstnem redu začetka okna.
+      const vrstice = db.prepare("SELECT kljuc, zacetek, stevec FROM omejitve WHERE razred = ? ORDER BY stevec >= ? DESC, zacetek DESC LIMIT ?").all(ime, this.max, this.maxKeys);
+      vrstice.sort((a, b) => a.zacetek - b.zacetek);
+      for (const v of vrstice) (v.stevec >= this.max ? this.zaklepi : this.hits).set(v.kljuc, { start: v.zacetek, count: v.stevec });
+    } catch (e) {
+      this.trajno = null;
+      this.log.error?.(`[evklid] omejevalnik ${ime}: trajni zapis ni na voljo (${e.message}); meja velja samo do ponovnega zagona`);
+    }
+  }
+  #trajno(fn) {
+    const tr = this.trajno;
+    if (!tr || tr.db.isOpen === false) return;
+    try {
+      fn(tr.st, tr.ime);
+    } catch (e) {
+      // Največ ena vrstica na 10 minut na omejevalnik: trajna okvara ostane vidna, prehodna ne zasuje dnevnika.
+      const t = Date.now();
+      if (t - tr.napakaOb > 10 * 60000) this.log.error?.(`[evklid] omejevalnik ${tr.ime}: zapis v bazo ni uspel (${e.message})`);
+      if (t - tr.napakaOb > 10 * 60000) tr.napakaOb = t;
+    }
   }
   // Poskus v teku (I-04): šteje k meji, dokler se ne konča (vrnjena funkcija, kliči v finally). Brez tega bi vsi hkratni
   // poskusi prešli blocked(), preden prvi zabeleži fail() (vrsta za scrypt sprejme do 64 hkrati).
   zacni(key) {
-    key = Throttle.kljuc(key);
+    key = this.#k(key);
     this.vTeku.set(key, (this.vTeku.get(key) || 0) + 1);
     let konec = false;
     return () => {
@@ -212,59 +261,82 @@ export class Throttle {
   static kljuc(key) {
     return typeof key === "string" && key.length > 256 ? `#${sha256(key)}` : key;
   }
+  // Trajni omejevalnik: vedno zgoščen ključ z imenom (v bazi ni e-naslova ali IP, ključi različnih omejevalnikov se ne mešajo).
+  #k(key) {
+    return this.trajno ? `#${crypto.createHmac("sha256", this.trajno.skrivnost).update(`${this.trajno.ime}\0${key}`).digest("hex")}` : Throttle.kljuc(key);
+  }
   #potekel(h, t) {
     return t - h.start > this.windowMs;
   }
-  #pometi(t) {
+  #pometi(t, { zaklepi = true } = {}) {
     for (const [k, v] of this.hits) {
       if (!this.#potekel(v, t)) break; // vrstni red vstavljanja = vrstni red začetka okna
       this.hits.delete(k);
     }
+    if (!zaklepi) return; // polna tabela ob vsakem novem ključu: samo hitri del (sicer O(zaklepov) na neuspeh)
+    // Zaklepi so v vrstnem redu zaklepa, ne začetka okna: pregledamo vse, a največ enkrat na desetino okna.
+    for (const [k, v] of this.zaklepi) if (this.#potekel(v, t)) this.zaklepi.delete(k);
+    this.#trajno((st, ime) => st.pometi.run(ime, t - this.windowMs));
     this.pometeno = t;
   }
-  // Izrine najstarejši zapis, ki še ni zaklep (napadalčevi enkratni neuspehi gredo prvi); zaklenjene šele, ko med prvimi
-  // IZRINI_PREGLED ni nobenega drugega. Tako množica novih ključev ne odklene žrtve.
+  #brisi(m, k) {
+    m.delete(k);
+    this.#trajno((st, ime) => st.brisi.run(ime, k));
+  }
+  // Najstarejši nezaklenjen zapis; zaklep šele, ko nezaklenjenih ni.
   #izrini() {
-    let prvi;
-    let n = 0;
-    for (const [k, v] of this.hits) {
-      prvi ??= k;
-      if (v.count < this.max) return this.hits.delete(k);
-      if (++n >= IZRINI_PREGLED) break;
-    }
-    this.hits.delete(prvi);
+    const m = this.hits.size ? this.hits : this.zaklepi;
+    const prvi = m.keys().next().value;
+    this.#brisi(m, prvi);
+  }
+  /** Zapis ključa ({ start, count }) ali undefined. */
+  zapis(key) {
+    key = this.#k(key);
+    return this.zaklepi.get(key) ?? this.hits.get(key);
   }
   blocked(key) {
-    key = Throttle.kljuc(key);
+    key = this.#k(key);
     const v = this.vTeku.get(key) || 0;
-    const h = this.hits.get(key);
+    const m = this.zaklepi.has(key) ? this.zaklepi : this.hits;
+    const h = m.get(key);
     if (!h) return v >= this.max;
     if (this.#potekel(h, this.now())) {
-      this.hits.delete(key);
+      this.#brisi(m, key);
       return v >= this.max;
     }
     return h.count + v >= this.max;
   }
   fail(key) {
-    key = Throttle.kljuc(key);
+    key = this.#k(key);
     const t = this.now();
     if (t - this.pometeno > this.windowMs / 10) this.#pometi(t);
-    const h = this.hits.get(key);
+    const m = this.zaklepi.has(key) ? this.zaklepi : this.hits;
+    const h = m.get(key);
     if (h && !this.#potekel(h, t)) {
       h.count++;
+      if (m === this.hits && h.count >= this.max) {
+        this.hits.delete(key);
+        this.zaklepi.set(key, h);
+      }
+      this.#trajno((st, ime) => st.pisi.run(ime, key, h.start, h.count));
       return;
     }
-    if (h) this.hits.delete(key); // novo okno: na konec vrstnega reda
-    if (this.hits.size >= this.maxKeys) {
-      this.#pometi(t);
-      while (this.hits.size >= this.maxKeys) this.#izrini();
+    if (h) m.delete(key); // novo okno: na konec vrstnega reda
+    if (this.size >= this.maxKeys) {
+      this.#pometi(t, { zaklepi: false });
+      while (this.size >= this.maxKeys) this.#izrini();
     }
-    this.hits.set(key, { start: t, count: 1 });
+    const nov = { start: t, count: 1 };
+    (nov.count >= this.max ? this.zaklepi : this.hits).set(key, nov);
+    this.#trajno((st, ime) => st.pisi.run(ime, key, t, 1));
   }
   reset(key) {
-    this.hits.delete(Throttle.kljuc(key));
+    key = this.#k(key);
+    this.hits.delete(key);
+    this.zaklepi.delete(key);
+    this.#trajno((st, ime) => st.brisi.run(ime, key));
   }
   get size() {
-    return this.hits.size;
+    return this.hits.size + this.zaklepi.size;
   }
 }
