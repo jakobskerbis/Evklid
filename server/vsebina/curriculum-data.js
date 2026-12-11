@@ -626,6 +626,7 @@ export const PATHS = {
         "Notranja energija in toplota | specifična toplota, fazni prehodi",
         "Prevajanje toplote in sevanje | toplotni tok, toplotna prevodnost, Stefanov zakon sevanja",
         "Termodinamika | prvi zakon, toplotni stroji, izkoristek",
+        "Kinetična teorija plinov | molekule, velikost atoma, število molekul v dani masi, povprečna kinetična energija molekul, Boltzmannova konstanta, notranja energija idealnega plina, izotermna sprememba in prvi zakon, specifični toploti plina pri stalnem tlaku in stalni prostornini",
       ]],
       ["Elektrika", [
         "Električni naboj in Coulombov zakon | sila med naboji",
