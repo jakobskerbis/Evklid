@@ -4819,4 +4819,576 @@ const genLipidi = {
   },
 };
 
-export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske, genKristali, genMehanizmi, genLipidi];
+// =====================================================================
+// KEM-SS-3: aminokisline in beljakovine
+// =====================================================================
+// Aminokisline iz lekcije: ime, rodilnik, stranska skupina R (TeX in Unicode), naboj (n/k/b) in skelet (al/ar/het).
+// Triptofan (benzenov obroč in obroč z dušikom) ni v razvrščanju, da je odgovor enoličen.
+const AK = {
+  Gly: { ime: "glicin", rod: "glicina", R: "H", u: "–H", nb: "n", sk: "al" },
+  Ala: { ime: "alanin", rod: "alanina", R: "CH_3", u: "–CH₃", nb: "n", sk: "al" },
+  Ser: { ime: "serin", rod: "serina", R: "CH_2OH", u: "–CH₂OH", nb: "n", sk: "al" },
+  Val: { ime: "valin", rod: "valina", R: "CH(CH_3)_2", u: "–CH(CH₃)₂", nb: "n", sk: "al" },
+  Leu: { ime: "levcin", rod: "levcina", R: "CH_2CH(CH_3)_2", u: "–CH₂CH(CH₃)₂", nb: "n", sk: "al" },
+  Ile: { ime: "izolevcin", rod: "izolevcina", R: "CH(CH_3)CH_2CH_3", u: "–CH(CH₃)CH₂CH₃", nb: "n", sk: "al" },
+  Phe: { ime: "fenilalanin", rod: "fenilalanina", R: "CH_2C_6H_5", u: "–CH₂C₆H₅", nb: "n", sk: "ar" },
+  Tyr: { ime: "tirozin", rod: "tirozina", R: "CH_2C_6H_4OH", u: "–CH₂C₆H₄OH", nb: "n", sk: "ar" },
+  Pro: { ime: "prolin", rod: "prolina", opis: "veriga $\\mathrm{{-}CH_2CH_2CH_2{-}}$, ki se veže nazaj na dušik amino skupine, zato je dušik del petčlenskega obroča", u: "–CH₂CH₂CH₂– (sklenjena na dušik)", nb: "n", sk: "het" },
+  Cys: { ime: "cistein", rod: "cisteina", R: "CH_2SH", u: "–CH₂SH", nb: "n", sk: "al" },
+  Asp: { ime: "asparaginska kislina", rod: "asparaginske kisline", R: "CH_2COOH", u: "–CH₂COOH", nb: "k", sk: "al" },
+  Glu: { ime: "glutaminska kislina", rod: "glutaminske kisline", R: "CH_2CH_2COOH", u: "–CH₂CH₂COOH", nb: "k", sk: "al" },
+  Lys: { ime: "lizin", rod: "lizina", R: "(CH_2)_4NH_2", u: "–(CH₂)₄NH₂", nb: "b", sk: "al" },
+  Arg: { ime: "arginin", rod: "arginina", R: "(CH_2)_3NHC({=}NH)NH_2", u: "–(CH₂)₃NHC(=NH)NH₂", nb: "b", sk: "al" },
+  His: { ime: "histidin", rod: "histidina", opis: "skupina $\\mathrm{{-}CH_2{-}}$, vezana na petčlenski obroč z dvema dušikovima atomoma (imidazol)", u: "–CH₂– na obroču z dvema N", nb: "b", sk: "het" },
+};
+const akR = (c) => (AK[c].R ? `$\\mathrm{R} = \\mathrm{{-}${AK[c].R}}$` : AK[c].opis);
+const akO = (c) => `${AK[c].ime} (${c})`;
+const AK_RAZ = { "n-al": "nevtralna, alifatska", "n-ar": "nevtralna, aromatska", "n-het": "nevtralna, heterociklična", "k-al": "kisla, alifatska", "b-al": "bazična, alifatska", "b-het": "bazična, heterociklična" };
+const AK_NB = { n: "v R nima ne kisle ne bazične skupine", k: "ima v R še eno skupino –COOH", b: "ima v R še en bazični dušik" };
+const AK_SK = { al: "R je veriga brez obroča", ar: "R ima benzenov obroč", het: "R ima obroč z dušikom" };
+const AK_RAZ_C = ["Gly", "Ala", "Ser", "Val", "Leu", "Ile", "Phe", "Tyr", "Pro", "Asp", "Glu", "Lys", "Arg", "His"];
+// Izoelektrične točke iz lekcije.
+const AK_PI = { Gly: 5.97, Asp: 2.8, Glu: 3.2, His: 7.6, Lys: 9.7 };
+// Okvirni R_f v zmesi butanol–ocetna kislina–voda (lekcija: Leu 0,72, Val 0,60, Gly 0,26); razmik vsaj 0,12.
+const AK_RF = { Leu: 0.72, Val: 0.6, Ala: 0.38, Gly: 0.26, Lys: 0.14 };
+// pK_a nevtralnih aminokislin [–COOH, –NH₃⁺]; »tocen«: povprečje je natančno na dve decimalki.
+const AK_PKA = { Gly: [2.34, 9.6], Ala: [2.34, 9.69], Val: [2.32, 9.62], Leu: [2.36, 9.6], Ile: [2.36, 9.68], Phe: [1.83, 9.13], Ser: [2.21, 9.15], Pro: [1.99, 10.96] };
+const AK_PKA_TOCEN = ["Gly", "Val", "Leu", "Ile", "Phe", "Ser"];
+// Kisle in bazične: [α-COOH, α-NH₃⁺, skupina v R]; pI je povprečje obeh kislih oz. obeh bazičnih skupin.
+const AK_PKA3 = { Asp: [1.88, 9.6, 3.65, "–COOH"], Glu: [2.19, 9.67, 4.25, "–COOH"], Lys: [2.18, 8.95, 10.53, "–NH₃⁺"], Arg: [2.17, 9.04, 12.48, "gvanidinijeva skupina"], His: [1.82, 9.17, 6.0, "imidazolijev obroč"] };
+const AK_M = { Gly: 75.07, Ala: 89.09, Ser: 105.09, Val: 117.15, Cys: 121.16, Leu: 131.17, Phe: 165.19 };
+const AK_PEPT = { 2: "dipeptid", 3: "tripeptid", 4: "tetrapeptid", 5: "pentapeptid", 6: "heksapeptid", 7: "heptapeptid", 8: "oktapeptid", 9: "nonapeptid", 10: "dekapeptid" };
+// Pri branju peptida: aminokislina s podobno stransko skupino (za napačno možnost).
+const AK_ZAMENJAJ = { Gly: "Ala", Ala: "Gly", Ser: "Cys", Cys: "Ser", Val: "Leu", Leu: "Val", Phe: "Tyr", Lys: "Arg", Asp: "Glu" };
+const AK_ESS = ["Ile", "Leu", "Lys", "Met", "Phe", "Thr", "Trp", "Val"];
+const AK_NEESS = ["Gly", "Ala", "Ser", "Asp", "Glu", "Pro"];
+const AK_IME_X = { Met: "metionin", Thr: "treonin", Trp: "triptofan" };
+const akIme = (c) => (AK[c] ? AK[c].ime : AK_IME_X[c]);
+const AK_HIS = "Histidin je esencialen zlasti za otroke, zato nekateri učbeniki naštejejo le osem esencialnih aminokislin.";
+// Konjugirane beljakovine: [ime, rodilnik, ključ nebeljakovinskega dela].
+const AK_KONJ = [["hemoglobin", "hemoglobina", "hem"], ["mioglobin", "mioglobina", "hem"], ["kazein iz mleka", "kazeina iz mleka", "fos"], ["protitelesa", "protiteles", "slad"], ["lipoproteini v krvi", "lipoproteinov v krvi", "lip"]];
+const AK_PROST = { hem: "hem z ionom Fe²⁺", fos: "fosfatne skupine", slad: "sladkorji (ogljikovi hidrati)", lip: "lipidi" };
+const AK_ENOST = ["inzulin", "keratin v laseh", "fibroin svile", "albumin iz krvne plazme"];
+const akBeh = (pI, pH) => (pH < pI ? "kation in potuje h katodi" : pH > pI ? "anion in potuje k anodi" : "dipolarni ion s skupnim nabojem nič in ostane na startu");
+const AK_PI_F = [T("pH < pI: kation, potuje h katodi"), T("pH = pI: miruje"), T("pH > pI: anion, potuje k anodi")];
+const AK_RF_F = "R_\\mathrm{f} = \\dfrac{l_\\mathrm{a}}{l_\\mathrm{t}}";
+const pol = (x, d) => Math.abs(x * 10 ** d - Math.floor(x * 10 ** d) - 0.5) < 1e-6;
+
+const genAminokisline = {
+  id: "dod-kem-ss-3-aminokisline",
+  topics: ["KEM-SS-3/aminokisline-in-beljakovine"],
+  gen(level, r) {
+    const name = nm(r);
+    // Razvrsti aminokislino po stranski skupini (naboj in skelet).
+    const razvrsti = () => {
+      const c = r.pick(AK_RAZ_C);
+      const cls = `${AK[c].nb}-${AK[c].sk}`;
+      // Prolin ima v obroču verigo CH₂, histidin je mejno bazičen: sporne napačne možnosti izpustimo.
+      const izpusti = { Pro: "n-al", His: "n-het" }[c];
+      const wr = r.shuffle(Object.keys(AK_RAZ).filter((k) => k !== cls && k !== izpusti)).slice(0, 3);
+      const [nb, sk] = cls.split("-");
+      return concept(r, {
+        q: r.pick([`Stranska skupina ${AK[c].rod} je ${akR(c)}. Kam uvrstimo to aminokislino?`, `${name} ${g(name, "razvršča", "razvršča")} aminokisline po stranski skupini. Stranska skupina ${AK[c].rod} (${c}) je ${akR(c)}. Kam naj uvrsti to aminokislino?`]),
+        ok: AK_RAZ[cls],
+        wrong: wr.map((k) => {
+          const n2 = k.split("-")[0];
+          return [AK_RAZ[k], n2 !== nb ? `${cap(AK[c].ime)} ${AK_NB[nb]}, zato je ${AK_RAZ[cls].split(",")[0]} aminokislina.` : `${cap(AK[c].ime)}: ${AK_SK[sk]}, zato ni ${AK_RAZ[k].split(", ")[1]} aminokislina.`];
+        }),
+        hint: "Najprej poglej, ali ima R še eno kislo ali bazično skupino; nato, ali je R veriga, benzenov obroč ali obroč z dušikom.",
+        given: [AK[c].R ? `\\mathrm{R} = \\mathrm{{-}${AK[c].R}}` : `\\text{aminokislina} = \\text{${AK[c].ime}}`], find: [T("vrsta aminokisline")],
+        formula: [T("kisla: še ena –COOH; bazična: še en bazični dušik; nevtralna: nobene"), T("alifatska: veriga; aromatska: benzenov obroč; heterociklična: obroč z dušikom")],
+        sol: [`${cap(AK[c].ime)} ${AK_NB[nb]}: je ${AK_RAZ[cls].split(",")[0]} aminokislina.`, `${AK_SK[sk].replace(/^R/, "Stranska skupina")}, zato je aminokislina ${AK_RAZ[cls].split(", ")[1]}.`],
+      });
+    };
+    // Katera od štirih aminokislin ima dano lastnost?
+    const katera = () => {
+      const lastn = r.pick(["k", "b", "ar", "het"]);
+      const ima = (c) => (lastn === "k" || lastn === "b" ? AK[c].nb === lastn : AK[c].sk === lastn);
+      // Pri »aromatska« ne ponujamo aminokislin z obročem z dušikom (triptofan ima tudi benzenov obroč).
+      const pool = AK_RAZ_C.filter((c) => !ima(c) && !(lastn === "ar" && AK[c].sk === "het"));
+      const ok = r.pick(lastn === "het" ? ["Pro", "His"] : AK_RAZ_C.filter(ima));
+      const wr = r.shuffle(pool).slice(0, 3);
+      const L = { k: "kisla", b: "bazična", ar: "aromatska", het: "heterociklična" }[lastn];
+      const why = (c) => (lastn === "k" || lastn === "b" ? `${cap(AK[c].ime)} ${AK_NB[AK[c].nb]}: je ${AK_RAZ[`${AK[c].nb}-${AK[c].sk}`].split(",")[0]} aminokislina.` : `${cap(AK[c].ime)}: ${AK_SK[AK[c].sk]}.`);
+      return concept(r, {
+        q: `Katera od teh aminokislin je ${L}?`,
+        ok: `${akO(ok)}, R = ${AK[ok].u}`,
+        wrong: wr.map((c) => [`${akO(c)}, R = ${AK[c].u}`, why(c)]),
+        hint: lastn === "k" || lastn === "b" ? "Poišči stransko skupino z dodatno skupino –COOH (kisla) ali z dodatnim dušikom (bazična)." : "Poišči stransko skupino z benzenovim obročem (aromatska) ali z obročem, v katerem je dušik (heterociklična).",
+        given: [`\\text{lastnost} = \\text{${L}}`], find: [T("aminokislina")],
+        formula: [T("kisla: še ena –COOH; bazična: še en bazični dušik"), T("aromatska: benzenov obroč; heterociklična: obroč z dušikom")],
+        sol: [`${why(ok)}`, `${cap(AK[ok].ime)} je ${L} aminokislina; ostale ${lastn === "k" || lastn === "b" ? "nimajo te skupine" : "takega obroča nimajo"}.`],
+      });
+    };
+    // R_f iz razdalj; rob = razdalje izmerjene od spodnjega roba papirja.
+    const rfRac = (rob) => {
+      let lt, la, v;
+      do {
+        lt = r.pick([8, 10, 12, 12.5, 14, 15, 16, 18, 20]);
+        la = roundHalfUp((lt * r.int(10, 85)) / 100, 1);
+        v = la / lt;
+      } while (pol(v, 2) || la <= 0);
+      const F = ["R_\\mathrm{f} = \\dfrac{l_\\mathrm{a}}{l_\\mathrm{t}}"];
+      const fin = `$R_\\mathrm{f} = \\dfrac{${tx(la, 1)}\\ \\mathrm{cm}}{${tx(lt, 1)}\\ \\mathrm{cm}} ${res(v, 2)}$`;
+      if (!rob) {
+        return mk(
+          r.pick([`${name} ${g(name, "je", "je")} pri papirni kromatografiji aminokislin ${g(name, "izmeril", "izmerila")}, da je fronta topila $${tx(lt, 1)}\\ \\mathrm{cm}$ nad startno črto, sredina lise pa $${tx(la, 1)}\\ \\mathrm{cm}$ nad njo. Izračunaj $R_\\mathrm{f}$ lise. ${zaokr(2)}`, `Na kromatogramu je razdalja od startne črte do sredine lise $${tx(la, 1)}\\ \\mathrm{cm}$, do fronte topila pa $${tx(lt, 1)}\\ \\mathrm{cm}$. Kolikšen je faktor zadrževanja $R_\\mathrm{f}$? ${zaokr(2)}`]),
+          num(v, null, 2, [[lt / la, "Delil si obratno: R_f je razdalja lise deljeno z razdaljo fronte in ni nikoli večji od 1."], [lt - la, "R_f je količnik razdalj, ne razlika."]]),
+          "Razdaljo lise deli z razdaljo fronte topila; obe merimo od startne črte.",
+          [dat("l_\\mathrm{a}", tx(la, 1), "cm"), dat("l_\\mathrm{t}", tx(lt, 1), "cm")], ["R_\\mathrm{f}"], F,
+          [fin, `$R_\\mathrm{f}$ je med $0$ in $1$, kot mora biti.`]
+        );
+      }
+      const s = r.pick([1, 1.5, 2]);
+      const [A, B] = [roundHalfUp(la + s, 1), roundHalfUp(lt + s, 1)];
+      return mk(
+        `${name} je startno črto zarisal${g(name, "", "a")} $${tx(s, 1)}\\ \\mathrm{cm}$ nad spodnjim robom papirja. Po razvijanju je od spodnjega roba izmeril${g(name, "", "a")} $${tx(A, 1)}\\ \\mathrm{cm}$ do sredine lise in $${tx(B, 1)}\\ \\mathrm{cm}$ do fronte topila. Izračunaj $R_\\mathrm{f}$ lise. ${zaokr(2)}`,
+        num(v, null, 2, [[A / B, "Razdalje merimo od startne črte, ne od roba papirja: od obeh odštej višino startne črte."], [B / A, "Delil si obratno, pa še od roba papirja: R_f ni nikoli večji od 1."], [(A - s) / B, "Višino startne črte odštej tudi od razdalje do fronte."]]),
+        "Najprej obe razdalji preračunaj na razdalji od startne črte.",
+        [dat("h(\\text{start})", tx(s, 1), "cm"), dat("x(\\text{lisa})", tx(A, 1), "cm"), dat("x(\\text{fronta})", tx(B, 1), "cm")], ["R_\\mathrm{f}"],
+        ["l = x - h(\\text{start})", ...F],
+        [`$l_\\mathrm{a} = ${tx(A, 1)}\\ \\mathrm{cm} - ${tx(s, 1)}\\ \\mathrm{cm} = ${tx(la, 1)}\\ \\mathrm{cm}$`, `$l_\\mathrm{t} = ${tx(B, 1)}\\ \\mathrm{cm} - ${tx(s, 1)}\\ \\mathrm{cm} = ${tx(lt, 1)}\\ \\mathrm{cm}$`, fin]
+      );
+    };
+    // Katera aminokislina je v lisi: primerjava s standardi (drug = standardi na drugem papirju, dane razdalje).
+    const rfId = (drug) => {
+      const std = r.shuffle(Object.keys(AK_RF)).slice(0, 4);
+      const ok = r.pick(std);
+      const lt = r.pick([10, 12, 12.5, 15, 16, 20]);
+      const la = roundHalfUp(AK_RF[ok] * lt, 1);
+      const v = la / lt;
+      const lt2 = r.pick([8, 10, 14, 18, 20].filter((x) => x !== lt));
+      const d = Object.fromEntries(std.map((c) => [c, roundHalfUp(AK_RF[c] * lt2, 1)]));
+      const rf = (c) => (drug ? d[c] / lt2 : AK_RF[c]);
+      const vzorec = r.pick(["napitka", "hidrolizata peptida", "vzorca iz prehranskega dodatka"]);
+      const uvod = `Pri papirni kromatografiji ${vzorec} je fronta topila $${tx(lt, 1)}\\ \\mathrm{cm}$ nad startno črto, lisa pa $${tx(la, 1)}\\ \\mathrm{cm}$ nad njo.`;
+      const stdT = drug
+        ? `Standarde je ${name} v enakih pogojih ${g(name, "razvil", "razvila")} na drugem papirju, kjer je fronta prišla $${tx(lt2, 1)}\\ \\mathrm{cm}$ daleč; lise standardov so bile od startne črte oddaljene: ${std.map((c) => `${c} $${tx(d[c], 1)}\\ \\mathrm{cm}$`).join(", ")}.`
+        : `Standardi so na istem papirju dali $R_\\mathrm{f}$: ${std.map((c) => `${c} $${tx(AK_RF[c], 2)}$`).join(", ")}.`;
+      const given = [dat("l_\\mathrm{t}", tx(lt, 1), "cm"), dat("l_\\mathrm{a}", tx(la, 1), "cm"), ...(drug ? [dat("l_\\mathrm{t}'", tx(lt2, 1), "cm"), ...std.map((c) => dat(`l(\\mathrm{${c}})`, tx(d[c], 1), "cm"))] : std.map((c) => `R_\\mathrm{f}(\\mathrm{${c}}) = ${tx(AK_RF[c], 2)}`))];
+      return concept(r, {
+        q: `${uvod} ${stdT} Kateri standard se ujema z liso?`,
+        ok: akO(ok),
+        wrong: std.filter((c) => c !== ok).map((c) => [akO(c), `${cap(AK[c].ime)} ima R_f ${tx(rf(c), 2)}, lisa pa ${tx(v, 2)}.`]),
+        hint: drug ? "Razdalje na različnih papirjih niso primerljive; primerjaj vrednosti R_f." : "Izračunaj R_f lise in ga primerjaj s standardi.",
+        given, find: [T("aminokislina v lisi")], formula: [AK_RF_F, `${T("enaka snov, enaki pogoji: enak ")}R_\\mathrm{f}`],
+        sol: [
+          `$R_\\mathrm{f}(\\text{lisa}) = \\dfrac{${tx(la, 1)}\\ \\mathrm{cm}}{${tx(lt, 1)}\\ \\mathrm{cm}} ${res(v, 2)}$`,
+          ...(drug ? [`Standardi: ${std.map((c) => `$R_\\mathrm{f}(\\mathrm{${c}}) = \\dfrac{${tx(d[c], 1)}}{${tx(lt2, 1)}} ${res(d[c] / lt2, 2)}$`).join(", ")}.`] : []),
+          `Najbližje je ${AK[ok].ime} (${c2(rf(ok))}), zato je v lisi ${AK[ok].ime}.`,
+          ...(ok === "Leu" ? ["Izolevcin ima skoraj enak $R_\\mathrm{f}$ kot levcin, zato ju ta kromatogram ne bi ločil; med standardi pa je le levcin."] : []),
+        ],
+      });
+    };
+    const c2 = (x) => `$R_\\mathrm{f} ${res(x, 2)}$`;
+    // Kje bo lisa na drugem papirju z daljšo ali krajšo potjo topila.
+    const rfDruga = () => {
+      let c, lt1, la1, lt2, v;
+      do {
+        c = r.pick(Object.keys(AK_RF));
+        lt1 = r.pick([10, 12, 12.5, 15]);
+        la1 = roundHalfUp(AK_RF[c] * lt1 + r.pick([-0.1, 0, 0.1]), 1);
+        lt2 = r.pick([8, 9, 14, 16, 18, 20]);
+        v = (la1 / lt1) * lt2;
+      } while (pol(v, 1));
+      return mk(
+        `${name} je na papir za kromatografijo ${g(name, "nanesel", "nanesla")} ${AK[c].ime}. Po razvijanju je bila lisa $${tx(la1, 1)}\\ \\mathrm{cm}$ nad startno črto, fronta topila $${tx(lt1, 1)}\\ \\mathrm{cm}$. V enakih pogojih (isto topilo, enak papir) je na drugem papirju topilo prišlo $${tx(lt2, 1)}\\ \\mathrm{cm}$ daleč. Kako daleč od startne črte pričakuješ liso ${AK[c].rod}? ${zaokr(1)}`,
+        num(v, "cm", 1, [[(la1 * lt1) / lt2, "Obrnil si razmerje: R_f = l_a / l_t ostane enak, zato l_a' = R_f · l_t'."], [la1 + (lt2 - lt1), "Lisa se ne premakne za enako razdaljo kot fronta; ohrani se razmerje R_f."], [la1, "Enak ostane R_f, ne razdalja: pri drugačni poti topila je drugačna tudi pot lise."]]),
+        "V enakih pogojih ima ista aminokislina enak $R_\\mathrm{f}$.",
+        [dat("l_\\mathrm{a}", tx(la1, 1), "cm"), dat("l_\\mathrm{t}", tx(lt1, 1), "cm"), dat("l_\\mathrm{t}'", tx(lt2, 1), "cm")], ["l_\\mathrm{a}'"],
+        [AK_RF_F, "l_\\mathrm{a}' = R_\\mathrm{f} \\cdot l_\\mathrm{t}'"],
+        [`$R_\\mathrm{f} = \\dfrac{${tx(la1, 1)}\\ \\mathrm{cm}}{${tx(lt1, 1)}\\ \\mathrm{cm}} ${res(la1 / lt1, 4)}$`, `$l_\\mathrm{a}' = ${tx(roundHalfUp(la1 / lt1, 4), 4)} \\cdot ${tx(lt2, 1)}\\ \\mathrm{cm} ${res(v, 1, "cm")}$`],
+        { alsoAccept: [roundHalfUp(la1 / lt1, 4) * lt2] }
+      );
+    };
+    // Naboj in smer gibanja ene aminokisline pri danem pH.
+    const naboj = () => {
+      const c = r.pick(Object.keys(AK_PI));
+      const pI = AK_PI[c];
+      const pH = r.next() < 0.2 ? pI : r.pick([1, 1.5, 2, 4, 5, 7, 8, 9, 10, 11, 12, 13].filter((x) => Math.abs(x - pI) >= 0.8));
+      const O = { p: "pozitiven, potuje h katodi (negativni elektrodi)", n: "negativen, potuje k anodi (pozitivni elektrodi)", z: "nič, ostane na startu", x: "pozitiven, potuje k anodi (pozitivni elektrodi)" };
+      const k = pH < pI ? "p" : pH > pI ? "n" : "z";
+      const W = { p: `Pozitiven naboj ima pri pH pod pI (${tx(pI)}).`, n: `Negativen naboj ima pri pH nad pI (${tx(pI)}).`, z: `Skupni naboj nič ima le pri pH = pI = ${tx(pI)}.`, x: "Pozitiven ion privlači negativna elektroda, katoda, ne anoda." };
+      return concept(r, {
+        q: r.pick([`${cap(AK[c].ime)} (${c}) ima $\\mathrm{pI} = ${tx(pI)}$. Kakšen je skupni naboj te aminokisline v raztopini s $\\mathrm{pH} = ${tx(pH)}$ in kam potuje pri elektroforezi?`, `${name} ${g(name, "je", "je")} na trak za elektroforezo s $\\mathrm{pH} = ${tx(pH)}$ ${g(name, "nanesel", "nanesla")} ${AK[c].ime.replace(/a kislina$/, "o kislino")} ($\\mathrm{pI} = ${tx(pI)}$). Kakšen je skupni naboj aminokisline in kam potuje?`]),
+        ok: O[k],
+        wrong: Object.keys(O).filter((x) => x !== k).map((x) => [O[x], W[x]]),
+        hint: "Primerjaj pH raztopine z izoelektrično točko: pod pI je aminokislina kation, nad pI anion.",
+        given: [`\\mathrm{pI} = ${tx(pI)}`, `\\mathrm{pH} = ${tx(pH)}`], find: [T("naboj in smer gibanja")], formula: AK_PI_F,
+        sol: [`$\\mathrm{pH} = ${tx(pH)} ${k === "p" ? "<" : k === "n" ? ">" : "="} ${tx(pI)} = \\mathrm{pI}$`, `${cap(AK[c].ime)} je ${akBeh(pI, pH)}.`],
+      });
+    };
+    // Elektroforeza zmesi: katera aminokislina potuje h katodi, k anodi ali ostane na startu.
+    const elfor = () => {
+      let izb, smer, pH, ok;
+      for (let i = 0; i < 500; i++) {
+        izb = r.shuffle(Object.keys(AK_PI)).slice(0, 4);
+        smer = r.pick(["kat", "an", "st"]);
+        pH = smer === "st" ? AK_PI[r.pick(izb)] : r.pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+        const ust = izb.filter((c) => (smer === "kat" ? AK_PI[c] > pH : smer === "an" ? AK_PI[c] < pH : AK_PI[c] === pH));
+        const jasno = izb.every((c) => AK_PI[c] === pH || Math.abs(AK_PI[c] - pH) >= 0.5);
+        if (ust.length === 1 && jasno) {
+          ok = ust[0];
+          break;
+        }
+      }
+      const S = { kat: "potuje h katodi (negativni elektrodi)", an: "potuje k anodi (pozitivni elektrodi)", st: "ostane na startu" };
+      return concept(r, {
+        q: `Na trak za elektroforezo s $\\mathrm{pH} = ${tx(pH)}$ ${name} ${g(name, "nanese", "nanese")} zmes: ${izb.map((c) => `${AK[c].ime} ($\\mathrm{pI} = ${tx(AK_PI[c])}$)`).join(", ")}. Katera aminokislina ${S[smer]}?`,
+        ok: akO(ok),
+        wrong: izb.filter((c) => c !== ok).map((c) => [akO(c), `Pri pH ${tx(pH)} je ${AK[c].ime} ${akBeh(AK_PI[c], pH)}.`]),
+        hint: "Za vsako aminokislino primerjaj pH traku z njeno izoelektrično točko.",
+        given: [`\\mathrm{pH} = ${tx(pH)}`, ...izb.map((c) => `\\mathrm{pI(${c})} = ${tx(AK_PI[c])}`)], find: [T("aminokislina")], formula: AK_PI_F,
+        sol: [...izb.map((c) => `${cap(AK[c].ime)}: $\\mathrm{pI} = ${tx(AK_PI[c])}$, zato je ${akBeh(AK_PI[c], pH)}.`), `${S[smer].replace(/^./, (x) => x.toUpperCase())} le ${AK[ok].ime}.`],
+      });
+    };
+    // pI nevtralne aminokisline iz dveh pK_a (ali pK_a2 iz pI).
+    const pIn = (obr) => {
+      const c = r.pick(obr ? AK_PKA_TOCEN : Object.keys(AK_PKA));
+      const [a, b] = AK_PKA[c];
+      const pI = (a + b) / 2;
+      const opis = `$\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}$ (skupina $\\mathrm{{-}COOH}$)`;
+      if (!obr) {
+        return mk(
+          `${cap(AK[c].ime)} ima ${opis} in $\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}$ (skupina $\\mathrm{{-}NH_3^+}$). Izračunaj njegovo izoelektrično točko. ${zaokr(2)}`,
+          num(pI, null, 2, [[(b - a) / 2, "pI je povprečje obeh pK_a: vrednosti seštej, ne odštej."], [a + b, "Vsoto pK_a deli z 2."]]),
+          "Pri nevtralni aminokislini je pI povprečje obeh $\\mathrm{p}K_\\mathrm{a}$.",
+          [`\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}`, `\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}`], ["\\mathrm{pI}"],
+          ["\\mathrm{pI} = \\dfrac{\\mathrm{p}K_\\mathrm{a1} + \\mathrm{p}K_\\mathrm{a2}}{2}"],
+          [`$\\mathrm{pI} = \\dfrac{${tx(a, 2)} + ${tx(b, 2)}}{2} ${res(pI, 2)}$`, "Pri tem pH je aminokislina dipolarni ion in v električnem polju miruje."]
+        );
+      }
+      const pIr = roundHalfUp(pI, 2);
+      const v = 2 * pIr - a;
+      return mk(
+        `${cap(AK[c].ime)} ima ${opis} in izoelektrično točko $\\mathrm{pI} = ${tx(pIr, 2)}$. Kolikšen je $\\mathrm{p}K_\\mathrm{a2}$ skupine $\\mathrm{{-}NH_3^+}$? ${zaokr(2)}`,
+        num(v, null, 2, [[pIr - a, "pI je povprečje: pK_a2 = 2 · pI − pK_a1."], [2 * pIr + a, "pK_a1 odštej, ne prištej."], [pIr + a, "pK_a2 = 2 · pI − pK_a1."]]),
+        "pI je povprečje obeh $\\mathrm{p}K_\\mathrm{a}$; enačbo razreši na $\\mathrm{p}K_\\mathrm{a2}$.",
+        [`\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}`, `\\mathrm{pI} = ${tx(pIr, 2)}`], ["\\mathrm{p}K_\\mathrm{a2}"],
+        ["\\mathrm{pI} = \\dfrac{\\mathrm{p}K_\\mathrm{a1} + \\mathrm{p}K_\\mathrm{a2}}{2}", "\\mathrm{p}K_\\mathrm{a2} = 2\\,\\mathrm{pI} - \\mathrm{p}K_\\mathrm{a1}"],
+        [`$\\mathrm{p}K_\\mathrm{a2} = 2 \\cdot ${tx(pIr, 2)} - ${tx(a, 2)} ${res(v, 2)}$`, `Preizkus: $\\dfrac{${tx(a, 2)} + ${tx(v, 2)}}{2} = ${tx(pIr, 2)}$`]
+      );
+    };
+    // pI kisle ali bazične aminokisline iz treh pK_a.
+    const pI3 = () => {
+      const c = r.pick(Object.keys(AK_PKA3));
+      const [a, b, x, sk] = AK_PKA3[c];
+      const kisla = AK[c].nb === "k";
+      const pI = kisla ? (a + x) / 2 : (b + x) / 2;
+      const [p, q] = kisla ? [a, x] : [x, b];
+      return mk(
+        `${cap(AK[c].ime)} (${c}) ima tri skupine, ki oddajo proton: $\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}$ (skupina $\\mathrm{{-}COOH}$ na ogljiku α), $\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}$ (skupina $\\mathrm{{-}NH_3^+}$ na ogljiku α) in $\\mathrm{p}K_\\mathrm{aR} = ${tx(x, 2)}$ (${sk} v stranski skupini). Izračunaj izoelektrično točko. ${zaokr(2)}`,
+        num(pI, null, 2, [[(a + b + x) / 3, "Ne povprečja vseh treh: vzemi le obe kisli (pri kisli aminokislini) oziroma obe bazični skupini (pri bazični)."], [(a + b) / 2, `To velja za nevtralne aminokisline; ${AK[c].ime} je ${kisla ? "kisla" : "bazična"} aminokislina.`], [kisla ? (x + b) / 2 : (a + x) / 2, `Vzemi povprečje obeh ${kisla ? "kislih" : "bazičnih"} skupin.`]]),
+        `${cap(AK[c].ime)} je ${kisla ? "kisla" : "bazična"} aminokislina: pI je povprečje $\\mathrm{p}K_\\mathrm{a}$ obeh ${kisla ? "kislih skupin (–COOH)" : "bazičnih skupin"}.`,
+        [`\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}`, `\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}`, `\\mathrm{p}K_\\mathrm{aR} = ${tx(x, 2)}`], ["\\mathrm{pI}"],
+        [T("kisla: povprečje obeh kislih skupin"), T("bazična: povprečje obeh bazičnih skupin")],
+        [`${cap(AK[c].ime)} je ${kisla ? "kisla aminokislina: obe kisli skupini sta –COOH na ogljiku α in v stranski skupini" : `bazična aminokislina: bazični skupini sta –NH₃⁺ na ogljiku α in ${sk} v stranski skupini`}.`, `$\\mathrm{pI} = \\dfrac{${tx(p, 2)} + ${tx(q, 2)}}{2} ${res(pI, 2)}$`, ...(AK_PI[c] ? [`Lekcija navaja zaokroženo vrednost $${tx(AK_PI[c])}$.`] : [])]
+      );
+    };
+    // Peptidne vezi in molekule vode pri n-peptidu.
+    const vezi = (obr) => {
+      const n = r.pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 29, 30]);
+      const ime = AK_PEPT[n] ? `${AK_PEPT[n]}a (iz $${n}$ aminokislin)` : `peptida iz $${n}$ aminokislin`;
+      if (obr) {
+        const w = n - 1;
+        return mk(
+          `Pri popolni hidrolizi peptida se je porabilo $${w}$ ${w === 1 ? "molekula" : w === 2 ? "molekuli" : w <= 4 ? "molekule" : "molekul"} vode. Iz koliko aminokislin je bil peptid (veriga brez razvejitev)?`,
+          num(n, null, null, [[w, "Vsaka peptidna vez porabi eno molekulo vode, aminokislin pa je za ena več kot vezi."], [w - 1, "Aminokislin je za ena več kot peptidnih vezi, ne manj."]]),
+          "Vsaka peptidna vez porabi pri hidrolizi eno molekulo vode.",
+          [`N(\\mathrm{H_2O}) = ${w}`], ["n"], ["N(\\mathrm{H_2O}) = N(\\text{vezi}) = n - 1"],
+          [`Porabljenih molekul vode je toliko kot peptidnih vezi: $${w}$.`, `$n = ${w} + 1 = ${n}$`]
+        );
+      }
+      const k = r.pick(["vezi", "nastanek", "hidroliza"]);
+      const q = { vezi: `Koliko peptidnih vezi ima veriga ${ime}?`, nastanek: `Koliko molekul vode se odcepi, ko iz aminokislin nastane veriga ${ime}?`, hidroliza: `Koliko molekul vode se porabi pri popolni hidrolizi ${ime}?` }[k];
+      return mk(
+        q.replace("veriga peptida", "peptid"),
+        num(n - 1, null, null, [[n, "Med n aminokislinami v verigi je n − 1 vezi: prva in zadnja imata prosto skupino."], [n + 1, "Vezi je za ena manj kot aminokislin."]]),
+        "Vez povezuje dve sosednji aminokislini; prva (N-konec) in zadnja (C-konec) imata eno skupino prosto.",
+        [`n = ${n}`], [k === "vezi" ? "N(\\text{vezi})" : "N(\\mathrm{H_2O})"], ["N(\\text{vezi}) = n - 1", "N(\\mathrm{H_2O}) = N(\\text{vezi})"],
+        [`$N(\\text{vezi}) = ${n} - 1 = ${n - 1}$`, k === "vezi" ? "Vsaka vez povezuje dve sosednji aminokislini." : k === "nastanek" ? "Ob nastanku vsake peptidne vezi se odcepi ena molekula vode." : "Hidroliza vsake peptidne vezi porabi eno molekulo vode."]
+      );
+    };
+    // Molska masa peptida iz molskih mas aminokislin.
+    const Mpep = () => {
+      const n = r.pick([2, 3, 3, 4]);
+      const seq = Array.from({ length: n }, () => r.pick(Object.keys(AK_M)));
+      const raz = [...new Set(seq)];
+      const sum = seq.reduce((s, c) => s + AK_M[c], 0);
+      const v = sum - (n - 1) * 18.02;
+      const pep = seq.join("-");
+      return mk(
+        `Izračunaj molsko maso ${AK_PEPT[n]}a ${pep}. Molske mase aminokislin: ${raz.map((c) => `$M(\\mathrm{${c}}) = ${tx(AK_M[c], 2)}\\ \\mathrm{g/mol}$`).join(", ")}; $M(\\mathrm{H_2O}) = 18{,}02\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
+        num(v, "g/mol", 2, [[sum, "Ob nastanku vsake peptidne vezi se odcepi molekula vode: odštej jih."], [sum - n * 18.02, `Peptidnih vezi je n − 1 = ${n - 1}, zato maso vode odštej ${n - 1}-krat, ne ${n}-krat.`], [sum + (n - 1) * 18.02, "Vodo odštej, ne prištej: ob nastanku vezi se odcepi."]], U_GMOL),
+        "Seštej molske mase vseh aminokislin v verigi in odštej vodo, ki se odcepi pri vsaki peptidni vezi.",
+        [...raz.map((c) => dat(`M(\\mathrm{${c}})`, tx(AK_M[c], 2), "g/mol")), dat("M(\\mathrm{H_2O})", "18{,}02", "g/mol")], ["M(\\text{peptid})"],
+        ["M(\\text{peptid}) = \\sum M(\\text{aminokislin}) - (n - 1) \\cdot M(\\mathrm{H_2O})"],
+        [`Peptid ima $${n}$ ${n === 2 ? "aminokislini" : "aminokisline"}${raz.length < n ? " (nekatere se ponovijo, vsako štejemo tolikokrat, kot se pojavi)" : ""} in $${n - 1}$ ${n - 1 === 1 ? "peptidno vez" : n - 1 === 2 ? "peptidni vezi" : "peptidne vezi"}.`, `$\\sum M = ${seq.map((c) => tx(AK_M[c], 2)).join(" + ")} ${res(sum, 2, "g/mol")}$`, `$M = ${tx(roundHalfUp(sum, 2), 2)}\\ \\mathrm{g/mol} - ${n - 1} \\cdot 18{,}02\\ \\mathrm{g/mol} ${res(v, 2, "g/mol")}$`]
+      );
+    };
+    // Število različnih zaporedij.
+    const zaporedja = (ponov) => {
+      const fak = (k) => (k <= 1 ? 1 : k * fak(k - 1));
+      if (!ponov) {
+        const k = r.pick([2, 3, 3, 4, 4, 5]);
+        const izb = r.shuffle(["Gly", "Ala", "Ser", "Val", "Leu", "Lys", "Phe", "Pro", "Tyr"]).slice(0, k);
+        const v = fak(k);
+        return mk(
+          `Koliko različnih ${AK_PEPT[k]}ov lahko nastane iz $${k}$ aminokislin: ${izb.slice(0, -1).map((c) => AK[c].rod).join(", ")} in ${AK[izb[k - 1]].rod}, če je v vsakem ${AK_PEPT[k]}u vsaka od njih natanko enkrat?`,
+          num(v, null, null, [[1, `Zaporedje je pomembno: ${izb.join("-")} in ${[...izb].reverse().join("-")} sta različna peptida (N-konec je levo).`], [k, `Na prvo mesto lahko postaviš katero koli od ${k}, na drugo katero koli od preostalih …: ${k}!.`], [k ** k, "Vsaka aminokislina je natanko enkrat, zato se izbira na vsakem mestu zmanjša za ena."]]),
+          "Na prvem mestu (N-konec) je lahko katera koli aminokislina, na drugem katera koli od preostalih …",
+          [`k = ${k}`], ["N(\\text{zaporedij})"], ["N = k! = k \\cdot (k - 1) \\cdots 1"],
+          [`Peptid beremo od N- do C-konca, zato sta npr. ${izb.join("-")} in ${[...izb].reverse().join("-")} različna.`, `$N = ${k}! = ${Array.from({ length: k }, (_, i) => k - i).join(" \\cdot ")} = ${v}$`]
+        );
+      }
+      const [n, k] = r.pick([[2, 3], [2, 4], [3, 2], [3, 3], [3, 4], [2, 20], [3, 20], [4, 2], [4, 3]]);
+      const v = k ** n;
+      return mk(
+        `Koliko različnih ${AK_PEPT[n]}ov (veriga iz $${n}$ aminokislin) lahko sestaviš iz $${k}$ različnih aminokislin, če se lahko ista aminokislina v verigi ponovi?`,
+        num(v, null, null, [[n ** k, `Za vsako od ${n} mest izbiraš med ${k} aminokislinami: k^n, ne n^k.`], [k >= n ? fak(k) / fak(k - n) : NaN, "Aminokisline se lahko ponovijo, zato je na vsakem mestu na voljo vseh k."], [k * n, "Možnosti na posameznih mestih zmnoži, ne seštej."]]),
+        "Na vsakem mestu verige lahko izbereš katero koli od danih aminokislin.",
+        [`n = ${n}`, `k = ${k}`], ["N(\\text{zaporedij})"], ["N = k^n"],
+        [`Na vsakem od $${n}$ mest je $${k}$ možnosti, zaporedje je pomembno (N-konec levo).`, `$N = ${k}^${n} = ${v}$`]
+      );
+    };
+    // Branje peptida iz formule (lahko zapisane od C-konca).
+    const branje = (obrni) => {
+      const seq = r.shuffle(Object.keys(AK_ZAMENJAJ)).slice(0, 3);
+      const seg = (c) => (c === "Gly" ? "CH_2" : `CH(${AK[c].R})`);
+      const chain = obrni ? `HOOC{-}${[...seq].reverse().map(seg).join("{-}NH{-}CO{-}")}{-}NH_2` : `H_2N{-}${seq.map(seg).join("{-}CO{-}NH{-}")}{-}COOH`;
+      const ok = seq.join("-");
+      const rev = [...seq].reverse().join("-");
+      const i = r.int(0, 2);
+      const zam = seq.map((c, j) => (j === i ? AK_ZAMENJAJ[c] : c)).join("-");
+      const perms = [[1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0]].map((p) => p.map((j) => seq[j]).join("-"));
+      const perm = perms.find((p) => ![ok, rev, zam].includes(p));
+      const Rc = (c) => (c === "Gly" ? "–H" : AK[c].u);
+      return concept(r, {
+        q: `Iz katerih aminokislin je zgrajen tripeptid $\\mathrm{${chain}}$? Zaporedje zapiši od N-konca proti C-koncu.`,
+        ok,
+        wrong: [[rev, "Ime pišemo od N-konca, aminokisline s prosto skupino –NH₂."], [zam, `Stranska skupina ${Rc(seq[i])} je skupina ${AK[seq[i]].rod}, ne ${AK[AK_ZAMENJAJ[seq[i]]].rod}.`], [perm, "Vrstni red se mora ujemati z verigo od N-konca do C-konca."]],
+        hint: "Poišči prosto skupino –NH₂ (N-konec) in beri od tam; vsak ogljik α nosi eno stransko skupino.",
+        given: [`\\text{formula} = \\mathrm{${chain}}`], find: [T("zaporedje od N-konca")],
+        formula: [T("N-konec: prosta –NH₂; C-konec: prosta –COOH"), T("peptidna vez: –CO–NH–")],
+        sol: [obrni ? "Formula je zapisana od C-konca (levo $\\mathrm{HOOC}$), N-konec s prosto $\\mathrm{{-}NH_2}$ je desno: beremo od desne proti levi." : "N-konec s prosto $\\mathrm{{-}NH_2}$ je levo: beremo od leve proti desni.", `Stranske skupine od N-konca: ${seq.map((c) => `${Rc(c)} (${c})`).join(", ")}.`, `Tripeptid je ${ok}.`],
+      });
+    };
+    // N- ali C-konec v imenu peptida.
+    const konec = () => {
+      const seq = r.shuffle(["Gly", "Ala", "Ser", "Val", "Lys", "Phe", "Leu", "Asp", "Cys"]).slice(0, 3);
+      const N = r.next() < 0.5;
+      const ok = N ? seq[0] : seq[2];
+      const pep = seq.join("-");
+      return concept(r, {
+        q: `${name} ${g(name, "je", "je")} na listek ${g(name, "zapisal", "zapisala")} tripeptid ${pep}. Katera aminokislina v njem ima prosto skupino $\\mathrm{${N ? "{-}NH_2" : "{-}COOH"}}$?`,
+        ok: akO(ok),
+        wrong: [[akO(N ? seq[2] : seq[0]), N ? "Ta je na C-koncu (desno) in ima prosto –COOH." : "Ta je na N-koncu (levo) in ima prosto –NH₂."], [akO(seq[1]), "Srednja aminokislina ima obe skupini vezani v peptidnih vezeh."], ["vse tri enako", "V verigi ostaneta prosti le –NH₂ prve in –COOH zadnje aminokisline."]],
+        hint: "Ime peptida pišemo od N-konca (levo) proti C-koncu (desno).",
+        given: [`\\text{peptid} = \\text{${pep}}`], find: [T(N ? "N-konec" : "C-konec")],
+        formula: [T("ime: od N-konca (prosta –NH₂) do C-konca (prosta –COOH)")],
+        sol: [`V imenu ${pep} je levo N-konec, desno C-konec.`, `Prosto skupino $\\mathrm{${N ? "{-}NH_2" : "{-}COOH"}}$ ima ${AK[ok].ime}.`],
+      });
+    };
+    // Dokazni reakciji: biuretna in ninhidrinska.
+    const dokaz = (v) => {
+      if (v === 0) {
+        const ok = r.pick(["raztopina jajčnega beljaka (albumin)", "posneto mleko (kazein)", "raztopina želatine", "raztopina tripeptida Gly-Ala-Ser", "raztopina tetrapeptida Ala-Gly-Gly-Val"]);
+        const wr = r.shuffle([["raztopina glicina", "Prosta aminokislina nima peptidne vezi; raztopina ostane modra."], ["raztopina dipeptida Gly-Ala", "Dipeptid ima le eno peptidno vez, reakcija pa jih potrebuje vsaj dve."], ["raztopina glukoze", "Glukoza nima peptidnih vezi; raztopina ostane modra."], ["raztopina alanina", "Prosta aminokislina nima peptidne vezi; raztopina ostane modra."], ["raztopina dipeptida Ala-Ser", "Dipeptid ima le eno peptidno vez, reakcija pa jih potrebuje vsaj dve."]]).slice(0, 3);
+        return concept(r, {
+          q: r.pick(["Kateri vzorec se z biuretnim reagentom ($\\mathrm{NaOH}$ in nekaj kapljic razredčenega $\\mathrm{CuSO_4}$) obarva vijolično?", `${name} ${g(name, "je", "je")} štirim vzorcem ${g(name, "dodal", "dodala")} $\\mathrm{NaOH}$ in razredčeno raztopino $\\mathrm{CuSO_4}$. Kateri postane vijoličen?`]),
+          ok, wrong: wr,
+          hint: "Ioni $\\mathrm{Cu^{2+}}$ se vežejo na dušike vsaj dveh peptidnih vezi.",
+          given: ["\\text{reagent} = \\mathrm{NaOH} + \\mathrm{CuSO_4}"], find: [T("vzorec z vijolično barvo")],
+          formula: [T("biuretna reakcija: vsaj dve peptidni vezi, vijolično")],
+          sol: [`${cap(ok)}: ${/tri|tetra/.test(ok) ? "peptid ima vsaj dve peptidni vezi" : "beljakovina ima veliko peptidnih vezi"}.`, "Ioni $\\mathrm{Cu^{2+}}$ se vežejo na dušike peptidnih vezi, raztopina postane vijolična; aminokisline, dipeptidi in sladkorji ostanejo modri."],
+        });
+      }
+      if (v === 1) {
+        const wr = r.shuffle(["Gly", "Lys", "Leu", "Ala", "Val", "Phe"]).slice(0, 3);
+        return concept(r, {
+          q: "Kromatogram aminokislin popršimo z ninhidrinom in segrejemo. Vse lise so vijolične, ena pa je rumena. Katera aminokislina je v rumeni lisi?",
+          ok: akO("Pro"),
+          wrong: wr.map((c) => [akO(c), `${cap(AK[c].ime)} ima prosto amino skupino in da vijolično barvo.`]),
+          hint: "Pri kateri aminokislini je dušik del obroča?",
+          given: ["\\text{barva lise} = \\text{rumena}"], find: [T("aminokislina")],
+          formula: [T("ninhidrin: prosta amino skupina vijolično, prolin rumeno")],
+          sol: ["Ninhidrin s prosto amino skupino da vijolično barvo.", "Pri prolinu je dušik del obroča, zato da rumeno barvo: rumena lisa je prolin."],
+        });
+      }
+      return concept(r, {
+        q: r.pick(["Vzorec iz prehranskega dodatka da z biuretnim reagentom vijolično barvo. Katera trditev zagotovo drži?", `${name} ${g(name, "je", "je")} raztopini ${g(name, "dodal", "dodala")} $\\mathrm{NaOH}$ in razredčen $\\mathrm{CuSO_4}$; raztopina je postala vijolična. Kaj zagotovo velja za vzorec?`]),
+        ok: "V vzorcu so molekule z vsaj dvema peptidnima vezema (peptidi ali beljakovine).",
+        wrong: [["V vzorcu so le proste aminokisline.", "Proste aminokisline z biuretnim reagentom ostanejo modre."], ["V vzorcu so dipeptidi.", "Dipeptid ima le eno peptidno vez in ostane moder."], ["V vzorcu ni nobene proste aminokisline.", "Biuretna reakcija o prostih aminokislinah ne pove nič; dokažeš jih z ninhidrinom."]],
+        hint: "Kaj potrebujejo ioni $\\mathrm{Cu^{2+}}$, da raztopina postane vijolična?",
+        given: ["\\text{biuretna reakcija} = \\text{vijolična}"], find: [T("sklep")],
+        formula: [T("biuretna reakcija: vsaj dve peptidni vezi; ninhidrin: proste amino skupine")],
+        sol: ["Biuretna reakcija je pozitivna le, če ima molekula vsaj dve peptidni vezi.", "Ali so v vzorcu tudi proste aminokisline, bi pokazal šele ninhidrin."],
+      });
+    };
+    // D ali L v Fischerjevi formuli (zasuk = formula zasukana za 180° v ravnini papirja).
+    const dl = (zasuk) => {
+      const c = zasuk && r.next() < 0.25 ? "Gly" : r.pick(["Ala", "Ser", "Val", "Leu", "Phe", "Cys", "Lys", "Asp"]);
+      const obrnjen = zasuk && c !== "Gly" && r.next() < 0.6;
+      const nh2L = r.next() < 0.5;
+      const Rt = c === "Gly" ? "\\mathrm{H}" : `\\mathrm{{-}${AK[c].R}}`;
+      const [zg, sp2] = obrnjen ? [Rt, "\\mathrm{{-}COOH}"] : ["\\mathrm{{-}COOH}", Rt];
+      const [lv, ds] = nh2L ? ["\\mathrm{{-}NH_2}", "\\mathrm{H}"] : ["\\mathrm{H}", "\\mathrm{{-}NH_2}"];
+      const jeL = obrnjen ? !nh2L : nh2L;
+      const im = AK[c].ime;
+      const O = { L: `L-${im}`, D: `D-${im}`, n: `ni ne D ne L, ker ${im} nima kiralnega ogljika`, x: `zmes D- in L-${AK[c].rod} (racemat)` };
+      const k = c === "Gly" ? "n" : jeL ? "L" : "D";
+      const W = {
+        L: c === "Gly" ? "Ogljik α glicina ima dva vodika, zato glicin ni kiralen." : obrnjen ? "Formula je zasukana: –COOH je spodaj. Zasukaj jo za 180° nazaj, da bo –COOH zgoraj." : "–NH₂ je desno, kar pri –COOH zgoraj pomeni D.",
+        D: c === "Gly" ? "Ogljik α glicina ima dva vodika, zato glicin ni kiralen." : obrnjen ? "Formula je zasukana: –COOH je spodaj. Zasukaj jo za 180° nazaj, da bo –COOH zgoraj." : "–NH₂ je levo, kar pri –COOH zgoraj pomeni L.",
+        n: `Ogljik α ${AK[c].rod} ima štiri različne skupine; nekiralen je le glicin.`,
+        x: "Ena Fischerjeva formula prikazuje eno molekulo, ne zmesi.",
+      };
+      return concept(r, {
+        q: `V Fischerjevi formuli ${AK[c].rod} je zgoraj $${zg}$, spodaj $${sp2}$, levo od ogljika α $${lv}$, desno $${ds}$. Katera oblika je to?`,
+        ok: O[k],
+        wrong: Object.keys(O).filter((x) => x !== k).map((x) => [O[x], W[x]]),
+        hint: "Pravilo »–NH₂ levo: L, desno: D« velja, ko je –COOH zgoraj in R spodaj.",
+        given: [`\\text{zgoraj} = ${zg}`, `\\text{levo} = ${lv}`], find: [T("D ali L")],
+        formula: [T("–COOH zgoraj, R spodaj: –NH₂ levo pomeni L, desno D")],
+        sol: c === "Gly"
+          ? ["Ogljik α glicina ima dva vodika, zato ni kiralen.", "Glicin nima enantiomerov: ni ne D ne L."]
+          : [obrnjen ? `Formula je zasukana za $180°$: zasukaj jo nazaj v ravnini papirja. Zdaj je $\\mathrm{{-}COOH}$ zgoraj, $\\mathrm{{-}NH_2}$ pa ${nh2L ? "desno" : "levo"}.` : `$\\mathrm{{-}COOH}$ je zgoraj, R spodaj, zato pravilo velja brez zasuka; $\\mathrm{{-}NH_2}$ je ${nh2L ? "levo" : "desno"}.`, `To je ${O[k]}.${jeL ? " Takšne aminokisline gradijo beljakovine." : " Beljakovine gradijo L-aminokisline."}`],
+      });
+    };
+    // D/L ni smer sukanja polarizirane svetlobe.
+    const dlSvetloba = () => {
+      const [c, smer] = r.pick([["Ala", "desno (+)"], ["Leu", "levo (−)"]]);
+      return concept(r, {
+        q: `${cap(AK[c].ime)}, pridobljen s hidrolizo beljakovin iz mišic, suče polarizirano svetlobo v ${smer}. Katera oblika je to?`,
+        ok: `L-${AK[c].ime}: beljakovine gradijo L-aminokisline, smer sukanja pa je izmerjena lastnost`,
+        wrong: [[c === "Ala" ? "D-alanin, ker D pomeni sukanje v desno" : "D-levcin, ker L-aminokisline sučejo svetlobo v desno", "D in L opisujeta razporeditev v Fischerjevi formuli, ne smeri sukanja: L-alanin suče v desno, L-levcin v levo."], [`zmes D- in L-${AK[c].rod} (racemat)`, "Racemat svetlobe ne suče, ta vzorec pa jo."], [`ni ne D ne L, ker ${AK[c].ime} nima kiralnega ogljika`, "Ogljik α ima štiri različne skupine; nekiralen je le glicin."]],
+        hint: "Kaj opisujeta črki D in L in kaj znak (+) oziroma (−)?",
+        given: [`\\text{smer sukanja} = \\text{${smer}}`], find: [T("D ali L")],
+        formula: [T("D, L: razporeditev v Fischerjevi formuli; (+), (−): izmerjena smer sukanja")],
+        sol: ["Beljakovine živih bitij gradijo L-aminokisline, zato je to L-oblika.", `Smer sukanja je izmerjena lastnost: L-alanin suče v desno, L-levcin v levo.`],
+      });
+    };
+    // Konjugirane beljakovine.
+    const konj = (v) => {
+      const b = r.pick(AK_KONJ);
+      if (v === 0) {
+        return concept(r, {
+          q: `Kaj je nebeljakovinski del (prostetična skupina) ${b[1]}?`,
+          ok: AK_PROST[b[2]],
+          wrong: Object.keys(AK_PROST).filter((x) => x !== b[2]).map((x) => [AK_PROST[x], `${cap(AK_PROST[x])} ${x === "hem" ? "je v hemoglobinu in mioglobinu" : x === "fos" ? "so v kazeinu iz mleka" : x === "slad" ? "so v protitelesih" : "so v lipoproteinih"}.`]),
+          hint: "Konjugirana beljakovina ima poleg verige aminokislin še nebeljakovinski del.",
+          given: [`\\text{beljakovina} = \\text{${b[0]}}`], find: [T("prostetična skupina")],
+          formula: [T("konjugirana beljakovina: veriga aminokislin in prostetična skupina")],
+          sol: [`${cap(b[0])}: nebeljakovinski del so ${AK_PROST[b[2]]}.`.replace("so hem", "je hem"), b[2] === "hem" ? "Hem z ionom $\\mathrm{Fe^{2+}}$ veže kisik." : "Beljakovina z nebeljakovinskim delom je konjugirana."],
+        });
+      }
+      const wr = r.shuffle(AK_ENOST).slice(0, 3);
+      return concept(r, {
+        q: "Katera od teh beljakovin je konjugirana (sestavljena)?",
+        ok: b[0],
+        wrong: wr.map((x) => [x, `${cap(x)} je enostavna beljakovina: zgrajen je samo iz aminokislin.`]),
+        hint: "Konjugirana beljakovina ima še nebeljakovinski del, na primer hem ali fosfatne skupine.",
+        given: ["\\text{konjugirana} = \\text{z nebeljakovinskim delom}"], find: [T("konjugirana beljakovina")],
+        formula: [T("enostavna: samo aminokisline; konjugirana: še prostetična skupina")],
+        sol: [`${cap(b[0])}: nebeljakovinski del so ${AK_PROST[b[2]]}.`.replace("so hem", "je hem"), "Ostale beljakovine so enostavne, zgrajene samo iz aminokislin."],
+      });
+    };
+    // Esencialne aminokisline in dopolnjevanje hrane.
+    const esenc = () => {
+      const v = r.int(0, 2);
+      if (v === 2) {
+        const zita = r.next() < 0.5;
+        return concept(r, {
+          q: zita ? "Žita (kruh, riž) imajo malo esencialne aminokisline lizina. S katero hrano jih vegetarijanec najbolje dopolni?" : "Stročnice (fižol, leča) imajo malo esencialne aminokisline metionina. S katero hrano jih vegetarijanec najbolje dopolni?",
+          ok: zita ? "s fižolom ali lečo (stročnice)" : "s kruhom ali rižem (žita)",
+          wrong: zita
+            ? [["s koruzno polento", "Koruza je žito in ima prav tako malo lizina."], ["z ovsenimi kosmiči", "Oves je žito in ima prav tako malo lizina."], ["z dodatnim kruhom", "Več kruha ne doda lizina, ki ga kruhu manjka."]]
+            : [["z grahom", "Grah je stročnica in ima prav tako malo metionina."], ["z dodatno lečo", "Leča je stročnica in ima prav tako malo metionina."], ["s čičeriko", "Čičerika je stročnica in ima prav tako malo metionina."]],
+          hint: "Poišči hrano, ki ima dovolj prav tiste aminokisline, ki je v prvi hrani malo.",
+          given: [`\\text{manjka} = \\text{${zita ? "lizin" : "metionin"}}`], find: [T("dopolnilna hrana")],
+          formula: [T("žita: malo lizina; stročnice: malo metionina")],
+          sol: ["Esencialnih aminokislin telo ne zna narediti, zato morajo biti v hrani.", `${zita ? "Stročnice imajo dovolj lizina" : "Žita imajo dovolj metionina"}: fižol in kruh se dopolnjujeta.`],
+        });
+      }
+      const je = v === 0;
+      const ok = r.pick(je ? AK_ESS : AK_NEESS);
+      const wr = r.shuffle(je ? AK_NEESS : AK_ESS).slice(0, 3);
+      return concept(r, {
+        q: r.pick([`Katera od teh aminokislin ${je ? "je esencialna" : "ni esencialna"}?`, `${name} ${g(name, "sestavlja", "sestavlja")} jedilnik za športnika. Katera od teh aminokislin ${je ? "mora biti v hrani, ker je telo ne zna narediti" : "ni esencialna (telo jo zna narediti samo)"}?`]),
+        ok: cap(akIme(ok)),
+        wrong: wr.map((c) => [cap(akIme(c)), je ? `${cap(akIme(c))} ni esencialna aminokislina: telo jo zna narediti samo.` : `${cap(akIme(c))} je esencialna aminokislina: telo je ne zna narediti.`]),
+        hint: "Esencialne: izolevcin, levcin, lizin, metionin, fenilalanin, treonin, triptofan, valin (in histidin).",
+        given: ["\\text{esencialna} = \\text{telo je ne naredi}"], find: [T("aminokislina")],
+        formula: [T("esencialne: Ile, Leu, Lys, Met, Phe, Thr, Trp, Val, His")],
+        sol: [`${cap(akIme(ok))} ${AK_ESS.includes(ok) ? "je esencialna aminokislina: telo je ne zna narediti, zato mora biti v hrani" : "ni esencialna aminokislina: telo jo zna narediti samo"}.`, AK_HIS],
+      });
+    };
+    // Zvijanje beljakovine: nepolarne skupine v notranjosti, disulfidni mostički.
+    const zvijanje = () => {
+      if (r.next() < 0.6) {
+        const ok = r.pick(["Val", "Leu", "Ile", "Phe", "Ala"]);
+        const wr = r.shuffle(["Asp", "Lys", "Ser", "Glu", "Arg"]).slice(0, 3);
+        return concept(r, {
+          q: "Beljakovina se v vodi zvije. Stranska skupina katere aminokisline je najverjetneje skrita v notranjosti molekule?",
+          ok: `${akO(ok)}, R = ${AK[ok].u}`,
+          wrong: wr.map((c) => [`${akO(c)}, R = ${AK[c].u}`, `${cap(AK[c].ime)} ima ${AK[c].nb === "n" ? "polarno skupino –OH" : "nabito stransko skupino"}, ki ostane zunaj ob vodi.`]),
+          hint: "Katera stranska skupina je nepolarna in se vodi »izogiba«?",
+          given: ["\\text{topilo} = \\text{voda}"], find: [T("aminokislina v notranjosti")],
+          formula: [T("nepolarne R v notranjost, polarne in nabite R ob vodo")],
+          sol: [`${cap(AK[ok].ime)} ima nepolarno stransko skupino ${AK[ok].u}.`, "Nepolarne skupine se skrijejo v notranjost, nabite in polarne ostanejo zunaj ob vodi."],
+        });
+      }
+      return concept(r, {
+        q: "Katera vez poveže stranski skupini dveh cisteinov ($\\mathrm{R} = \\mathrm{{-}CH_2SH}$) v zviti beljakovini?",
+        ok: "disulfidni mostiček –S–S–",
+        wrong: [["peptidna vez –CO–NH–", "Peptidna vez povezuje –COOH in –NH₂ na ogljikih α v verigi, ne stranskih skupin."], ["ionska vez med –COO⁻ in –NH₃⁺", "Ionska vez nastane med nabitimi stranskimi skupinami (npr. Asp in Lys); –SH ni nabita."], ["estrska vez", "Estrska vez nastane med kislino in alkoholom; v cisteinu je skupina –SH."]],
+        hint: "Poglej, katero skupino ima cistein v stranski skupini.",
+        given: ["\\mathrm{R} = \\mathrm{{-}CH_2SH}"], find: [T("vrsta vezi")],
+        formula: [T("–SH + HS– → –S–S– (disulfidni mostiček)")],
+        sol: ["Skupini $\\mathrm{{-}SH}$ dveh cisteinov se povežeta v disulfidni mostiček $\\mathrm{{-}S{-}S{-}}$.", "Mostiček drži obliko beljakovine skupaj z vodikovimi in ionskimi vezmi."],
+      });
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10]);
+      if (k === 0) return razvrsti();
+      if (k === 1) return katera();
+      if (k === 2) return rfRac(false);
+      if (k === 3) return naboj();
+      if (k === 4) return esenc();
+      if (k === 5) return dokaz(r.pick([0, 1]));
+      if (k === 6) return konj(r.int(0, 1));
+      if (k === 7) return dl(false);
+      if (k === 8) return vezi(false);
+      if (k === 9) return konec();
+      return katera();
+    }
+    if (level === 2) {
+      const k = r.pick([0, 1, 1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 9, 10, 11]);
+      if (k === 0) return rfRac(true);
+      if (k === 1) return rfId(false);
+      if (k === 2) return rfDruga();
+      if (k === 3) return elfor();
+      if (k === 4) return pIn(false);
+      if (k === 5) return zaporedja(false);
+      if (k === 6) return branje(r.next() < 0.3);
+      if (k === 7) return dl(true);
+      if (k === 8) return dokaz(r.pick([1, 2]));
+      if (k === 9) return zvijanje();
+      if (k === 10) return vezi(true);
+      return razvrsti();
+    }
+    const k = r.pick([0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 9]);
+    if (k === 0) return pI3();
+    if (k === 1) return pIn(true);
+    if (k === 2) return Mpep();
+    if (k === 3) return zaporedja(true);
+    if (k === 4) return rfId(true);
+    if (k === 5) return elfor();
+    if (k === 6) return dlSvetloba();
+    if (k === 7) return branje(true);
+    if (k === 8) return dl(true);
+    return rfDruga();
+  },
+};
+
+export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske, genKristali, genMehanizmi, genLipidi, genAminokisline];
