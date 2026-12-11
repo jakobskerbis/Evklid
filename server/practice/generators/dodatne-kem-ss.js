@@ -4939,7 +4939,7 @@ const genAminokisline = {
       if (!rob) {
         return mk(
           r.pick([`${name} ${g(name, "je", "je")} pri papirni kromatografiji aminokislin ${g(name, "izmeril", "izmerila")}, da je fronta topila $${tx(lt, 1)}\\ \\mathrm{cm}$ nad startno črto, sredina lise pa $${tx(la, 1)}\\ \\mathrm{cm}$ nad njo. Izračunaj $R_\\mathrm{f}$ lise. ${zaokr(2)}`, `Na kromatogramu je razdalja od startne črte do sredine lise $${tx(la, 1)}\\ \\mathrm{cm}$, do fronte topila pa $${tx(lt, 1)}\\ \\mathrm{cm}$. Kolikšen je faktor zadrževanja $R_\\mathrm{f}$? ${zaokr(2)}`]),
-          num(v, null, 2, [[lt / la, "Delil si obratno: R_f je razdalja lise deljeno z razdaljo fronte in ni nikoli večji od 1."], [lt - la, "R_f je količnik razdalj, ne razlika."]]),
+          num(v, null, 2, [[lt / la, "Delil si obratno: Rf je razdalja lise deljeno z razdaljo fronte in ni nikoli večji od 1."], [lt - la, "Rf je količnik razdalj, ne razlika."]]),
           "Razdaljo lise deli z razdaljo fronte topila; obe merimo od startne črte.",
           [dat("l_\\mathrm{a}", tx(la, 1), "cm"), dat("l_\\mathrm{t}", tx(lt, 1), "cm")], ["R_\\mathrm{f}"], F,
           [fin, `$R_\\mathrm{f}$ je med $0$ in $1$, kot mora biti.`]
@@ -4949,7 +4949,7 @@ const genAminokisline = {
       const [A, B] = [roundHalfUp(la + s, 1), roundHalfUp(lt + s, 1)];
       return mk(
         `${name} je startno črto zarisal${g(name, "", "a")} $${tx(s, 1)}\\ \\mathrm{cm}$ nad spodnjim robom papirja. Po razvijanju je od spodnjega roba izmeril${g(name, "", "a")} $${tx(A, 1)}\\ \\mathrm{cm}$ do sredine lise in $${tx(B, 1)}\\ \\mathrm{cm}$ do fronte topila. Izračunaj $R_\\mathrm{f}$ lise. ${zaokr(2)}`,
-        num(v, null, 2, [[A / B, "Razdalje merimo od startne črte, ne od roba papirja: od obeh odštej višino startne črte."], [B / A, "Delil si obratno, pa še od roba papirja: R_f ni nikoli večji od 1."], [(A - s) / B, "Višino startne črte odštej tudi od razdalje do fronte."]]),
+        num(v, null, 2, [[A / B, "Razdalje merimo od startne črte, ne od roba papirja: od obeh odštej višino startne črte."], [B / A, "Delil si obratno, pa še od roba papirja: Rf ni nikoli večji od 1."], [(A - s) / B, "Višino startne črte odštej tudi od razdalje do fronte."]]),
         "Najprej obe razdalji preračunaj na razdalji od startne črte.",
         [dat("h(\\text{start})", tx(s, 1), "cm"), dat("x(\\text{lisa})", tx(A, 1), "cm"), dat("x(\\text{fronta})", tx(B, 1), "cm")], ["R_\\mathrm{f}"],
         ["l = x - h(\\text{start})", ...F],
