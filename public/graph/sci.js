@@ -830,7 +830,7 @@ export function createScientific(root, opts) {
         break;
       case "ineq":
         e.res = intervalsTex(r, c, st.format);
-        e.r = pick(r, ["v", "intervals"]); // ±∞ se v JSON shrani kot null
+        e.r = pick(r, ["v", "intervals", "exactEndpoints"]); // ±∞ se v JSON shrani kot null
         if (r.interval) e.note = { key: "sc.onePeriod", tex: r.interval };
         if (r.cond) e.note = { key: "sc.cas.cond", tex: r.cond };
         e.steps = true;

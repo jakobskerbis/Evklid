@@ -55,6 +55,7 @@ test("koreni s črkami: |x|, pogoji, lihi koreni, potence z ulomki", () => {
   assert.equal(res("poenostavi(8^(2/3))"), "4");
   assert.deepEqual(both("poenostavi(x^(1/3)-cbrt(x))"), ["0", undefined]);
   assert.deepEqual(both("poenostavi(x^(1/5)-root(x;5))"), ["0", undefined]);
+  assert.deepEqual(both("poenostavi(x^(-1/3)*cbrt(x))"), ["1", "x \\ne 0"]);
   assert.equal(res("poenostavi(√(-x))"), "\\sqrt{-x}");
   // pod sodim korenom samo negativno: ni definirano
   assert.equal(code("poenostavi(√(-4))"), "undef");

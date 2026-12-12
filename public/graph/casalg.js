@@ -330,6 +330,7 @@ function powQ(ctx, base, k) {
   const p = Number(k.n);
   const q = Number(k.d);
   if (Math.abs(p) > KIT.MAX_POW || q > MAX_L) throw fail("big");
+  if (p < 0 && q % 2 && !base.n.isConst()) ctx.dens.push(base.n);
   const rr = rootR(ctx, powInt(ctx, base, Math.abs(p)), q, q % 2 === 0, p < 0);
   return p < 0 ? ops.div(ctx, R(ONE()), rr, false) : rr;
 }

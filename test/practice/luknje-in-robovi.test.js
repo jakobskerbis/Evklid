@@ -153,4 +153,7 @@ test("AUDIT-080 izpis: rešitev tik ob luknji in polu se v zgodovini loči od to
     await fmt.selectOption({ index: 0 });
     assert.match(await page.locator(".sc-h-row .sc-h-res annotation").first().textContent(), /1\{,\}0000001/);
   }
+  const interval = await res("floor(x)=1234567890123");
+  assert.ok(interval.includes("1234567890123") && interval.includes("1234567890124"), interval);
+
 });
