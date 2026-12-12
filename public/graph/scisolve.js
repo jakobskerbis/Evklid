@@ -1079,7 +1079,7 @@ export function intervalsTex(r, comma = true, mode = "auto") {
   const I = r.intervals;
   if (!I.length) return `${v} \\in \\varnothing`;
   if (I.length === 1 && I[0].lo === -Infinity && I[0].hi === Infinity) return `${v} \\in \\mathbb{R}`;
-  const end = (x) => (x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : plainTex(x, comma, mode));
+  const end = (x) => (x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
   const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo)}${comma ? ";\\," : ",\\,"}${end(i.hi)}${i.hiIn ? "]" : ")"}`);
   // en sam interval zapišemo tudi kot neenačbo (−2 < x < 2)
   let ineq = "";

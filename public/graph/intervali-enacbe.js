@@ -62,8 +62,8 @@ function absolutePieces(terms, v, scope) {
     if (prev && prev.hi === piece.lo) Object.assign(prev, { hi: piece.hi, hiIn: piece.hiIn });
     else joined.push(piece);
   }
-  if (joined.every((p) => p.lo === p.hi)) return { kind: "solve", v, roots: joined.map((p) => p.lo), complex: [] };
-  return { kind: "ineq", v, intervals: joined };
+  if (joined.every((p) => p.lo === p.hi)) return { kind: "solve", v, roots: joined.map((p) => p.lo), rex: joined.map(() => true), complex: [] };
+  return { kind: "ineq", v, exactEndpoints: true, intervals: joined };
 }
 
 export function exactPiecewiseEquation(terms, v, scope) {
@@ -77,7 +77,7 @@ export function exactPiecewiseEquation(terms, v, scope) {
       if (!literal) continue;
       if (a.f === "exp" && b.v <= 0) return { kind: "solve", v, none: true, roots: [], complex: [] };
       if (a.f === "floor" && arg.k === "var" && arg.name === v && Number.isSafeInteger(b.v) && Number.isSafeInteger(b.v + 1)) {
-        return { kind: "ineq", v, intervals: [{ lo: b.v, loIn: true, hi: b.v + 1, hiIn: false }] };
+        return { kind: "ineq", v, exactEndpoints: true, intervals: [{ lo: b.v, loIn: true, hi: b.v + 1, hiIn: false }] };
       }
     }
     return absolutePieces(terms, v, scope);

@@ -78,3 +78,11 @@ test("AUDIT-190: podtek eksponentne funkcije ni interval ničel, oddaljeni rob a
   assert.deepEqual(iv("abs(x-2000000000000)=x-2000000000000"), [[2000000000000, true, Infinity, false]]);
   assert.deepEqual(iv("0=floor(x)"), [[0, true, 1, false]]);
 });
+
+test("AUDIT-190: velika sosednja krajišča ostanejo ločena tudi v prikazu", () => {
+  for (const comma of [true, false]) {
+    const tex = intervalsTex(an("floor(x)=1234567890123"), comma);
+    assert.ok(tex.includes("1234567890123") && tex.includes("1234567890124"), tex);
+    assert.ok(intervalsTex(an("abs(x-1234567890123)=x-1234567890123"), comma).includes("1234567890123"));
+  }
+});
