@@ -57,13 +57,16 @@ export function priceText(t, prices, loc = "sl") {
   const plans = (prices?.plans || []).filter(single);
   const month = plans.filter((p) => p.interval === "month");
   if (!month.length) return "";
+  // Dnevna meja brezplačnega paketa iz /api/account/prices (free_daily_questions = EVKLID_FREE_DAILY_QUESTIONS), ne iz kode strani.
+  const n = prices.free_daily_questions;
+  if (!Number.isFinite(n)) return "";
   const cur = month[0].currency || prices.currency || "EUR";
   const fmt = (minor) => money(minor, cur, loc);
   const min = Math.min(...month.map((p) => p.amount));
   const ss = month.find((p) => p.level === "SS");
   const ssYear = plans.find((p) => p.level === "SS" && p.interval === "year");
-  if (ss && ssYear && ss.amount !== min) return t("price.levels", { ss: fmt(ss.amount), ssYear: fmt(ssYear.amount), price: fmt(min) });
-  return t("price.one", { price: fmt(ss ? ss.amount : min) });
+  if (ss && ssYear && ss.amount !== min) return t("price.levels", { ss: fmt(ss.amount), ssYear: fmt(ssYear.amount), price: fmt(min), n });
+  return t("price.one", { price: fmt(ss ? ss.amount : min), n });
 }
 
 // Prvi segment so gimnazijci med letom in maturanti (j 2026-11-15; matura v uvodu, P1 21. 11. 2026). Glavni gumb na vrhu,

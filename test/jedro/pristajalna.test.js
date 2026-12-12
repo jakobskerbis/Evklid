@@ -28,7 +28,7 @@ const primaries = (html) => (html.match(/class="btn-primary/g) || []).length;
 // Pregled javnih strani 21. 11. 2026 (P1, P2; j izbral »vse, kar je varno med pilotom«): matura v uvodu, vrstica s ceno
 // iz cenika, pas zaupanja in drugi gumb »Začni brezplačno« pod dokazi. Prej (j 2026-11-15) en gumb in brez cen.
 test("glavni gumb na vrhu in pod dokazi, prijava kot navadna povezava, matura v uvodu", () => {
-  const prices = { currency: "EUR", plans: plansFor("EUR"), trial_days: 7, min_age: 15 };
+  const prices = { currency: "EUR", plans: plansFor("EUR"), trial_days: 7, free_daily_questions: 10, min_age: 15 };
   for (const html of [landingHtml(t, { name: "Evklid" }), landingHtml(t, { name: "Evklid", prices })]) {
     assert.equal(primaries(html), 2, "gumb na vrhu in pod dokazi");
     assert.doesNotMatch(html, /btn-secondary|<button/);
@@ -59,7 +59,7 @@ test("glavni gumb na vrhu in pod dokazi, prijava kot navadna povezava, matura v 
 });
 
 test("vrstica s ceno: zneski iz cenika (srednja šola mesečno in letno, najnižja mesečna), zapis v jeziku vmesnika, regijske cene, brez cen in v aplikaciji iz trgovine brez nje", () => {
-  const eur = { currency: "EUR", plans: plansFor("EUR"), trial_days: 7, min_age: 15 };
+  const eur = { currency: "EUR", plans: plansFor("EUR"), trial_days: 7, free_daily_questions: 10, min_age: 15 };
   const line = (html) => html.match(/<p class="land-price">([\s\S]*?)<\/p>/)?.[1];
   const nb = (s) => s.replace(/\u00a0/g, " ");
   const os = plansFor("EUR").find((p) => p.level === "OS" && p.interval === "month" && !p.family).amount;
@@ -67,20 +67,22 @@ test("vrstica s ceno: zneski iz cenika (srednja šola mesečno in letno, najniž
   const ssy = plansFor("EUR").find((p) => p.level === "SS" && p.interval === "year" && p.seats === 1 && !p.family).amount;
   const fmt = (c) => `${(c / 100).toFixed(2).replace(".", ",")} €`;
   // Maturant najprej vidi svojo ceno, mesečno in letno (pregled 3, S1).
-  assert.equal(nb(line(landingHtml(t, { name: "Evklid", prices: eur }))), `Nato naročnina za srednjo šolo ${fmt(ss)} na mesec ali ${fmt(ssy)} na leto (za osnovno šolo od ${fmt(os)} na mesec) ali brezplačni paket z omejenim številom vprašanj. <a href="/o-evklidu#cene">Cene</a>`);
+  assert.equal(nb(line(landingHtml(t, { name: "Evklid", prices: eur }))), `Nato naročnina za srednjo šolo ${fmt(ss)} na mesec ali ${fmt(ssy)} na leto (za osnovno šolo od ${fmt(os)} na mesec) ali brezplačni paket (do 10 vprašanj na dan). <a href="/o-evklidu#cene">Cene</a>`);
   // Zapis zneskov v jeziku vmesnika kot izbirnik paketov (pregled 3, S2): angleško »€13.99«, slovensko »13,99 €«.
   const en = priceText((k, v) => `${k} ${JSON.stringify(v)}`, eur, "en");
   assert.match(en, new RegExp(`"ss":"€${(ss / 100).toFixed(2).replace(".", "\\.")}"`), en);
   // Brez letnega paketa SŠ: en znesek, cena srednje šole.
   const noYear = { ...eur, plans: eur.plans.filter((p) => !(p.level === "SS" && p.interval === "year")) };
-  assert.equal(nb(priceText(t, noYear)), `Nato naročnina ${fmt(ss)} na mesec ali brezplačni paket z omejenim številom vprašanj.`);
+  assert.equal(nb(priceText(t, noYear)), `Nato naročnina ${fmt(ss)} na mesec ali brezplačni paket (do 10 vprašanj na dan).`);
+  // Število dnevnih vprašanj pride iz odgovora strežnika (EVKLID_FREE_DAILY_QUESTIONS), ne iz kode strani.
+  assert.match(nb(priceText(t, { ...noYear, free_daily_questions: 7 })), /\(do 7 vprašanj na dan\)\.$/);
   // Drug cenik: vrstica sledi podatkom, številk v kodi strani ni.
   const changed = { ...eur, plans: eur.plans.map((p) => (p.level === "SS" && p.interval === "month" && !p.family ? { ...p, amount: 1499 } : p)) };
   assert.match(nb(line(landingHtml(t, { name: "Evklid", prices: changed }))), /za srednjo šolo 14,99 €/);
   const src = readFileSync(new URL("../../public/pristajalna.js", import.meta.url), "utf8");
   assert.doesNotMatch(src, /9[,.]99|13[,.]99|\b999\b|\b1399\b/, "brez zapisanih cen");
   // Regijske cene (ena za vse stopnje): brez »srednjo šolo«.
-  const inr = line(landingHtml(t, { name: "Evklid", prices: { currency: "INR", plans: plansFor("INR"), trial_days: 7 } }));
+  const inr = line(landingHtml(t, { name: "Evklid", prices: { currency: "INR", plans: plansFor("INR"), trial_days: 7, free_daily_questions: 10 } }));
   assert.ok(inr && !/srednjo šolo/.test(inr) && /₹/.test(inr), inr);
   assert.equal(line(landingHtml(t, { name: "Evklid" })), undefined, "brez odgovora strežnika ni vrstice");
   const store = landingHtml(t, { name: "Evklid", prices: eur, store: true });
@@ -163,7 +165,7 @@ test("account.js: nov obiskovalec dobi pristajalno stran, znana naprava prijavo;
 // Pas pri vrhu (j 2026-11-10): garancija samo, ko jo strežnik oglašuje; dejstva so odstranjena (j 2026-11-15).
 
 test("pas pri vrhu: brez stikala garancije ni pasu", () => {
-  const prices = { currency: "EUR", plans: plansFor("EUR"), trial_days: 7, min_age: 15 };
+  const prices = { currency: "EUR", plans: plansFor("EUR"), trial_days: 7, free_daily_questions: 10, min_age: 15 };
   for (const html of [landingHtml(t, { name: "Evklid" }), landingHtml(t, { name: "Evklid", prices })]) {
     assert.doesNotMatch(html, /garancija\.html|land-gar|land-top|Boljša ocena/);
   }
