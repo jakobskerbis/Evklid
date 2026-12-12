@@ -253,7 +253,8 @@ export function infoFor(text, r, { profile = null, comma = true, env: base = nul
     const bad = roots.length !== (r.roots || []).filter(Number.isFinite).length;
     if (!roots.length && !r.all) rows.push({ key: "sc.infoSolutions", text: "sc.infoNoRoots" });
     else if (!r.all) add("sc.infoSolutions", P ? periodicTex(roots, P, env, nt, num) : roots.length > 4 || bad ? rootsTex(roots, nt) : safe(() => solutionTex(solved, comma)));
-    const p = r.poly || safe(() => polyCoeffs(F));
+    // racionalna enačba (AUDIT-190) ni polinom: brez diskriminante, Viete in temena iz vzorcev
+    const p = r.rational ? null : r.poly || safe(() => polyCoeffs(F));
     if (p && p.length === 3 && p[0]) {
       const [a, b, c] = p;
       add("sc.infoDisc", `D = ${nt(b * b - 4 * a * c)}`);

@@ -928,6 +928,49 @@ export function exactPolyIn(L, Rn, scope, v, ms = LIVE_MS) {
 }
 
 /**
+ * Racionalna enačba (AUDIT-190): L − R = N/D z racionalnimi koeficienti in v v imenovalcu. Vrne števec N brez ničel
+ * imenovalcev (vsak faktor, ki ga ima skupnega s katerim koli imenovalcem, tudi notranjim, odstranimo), od najvišje
+ * potence kot pri exactPolyIn, ali null (ni racionalna v v, druge črke, ni imenovalca z v). Ničle vrnjenega števca so
+ * natanko rešitve enačbe: (x² − 1)/(x − 1) = 2 da konstanto (rešitve ni), 1/(1 + (x − 1000)²) = 1 pa x = 1000.
+ */
+export function exactRationalIn(L, Rn, scope, v, ms = LIVE_MS) {
+  const saved = deadline;
+  try {
+    deadline = Date.now() + ms;
+    return withLimit(10n ** 400n, () => {
+      const ctx = { scope, dens: [], dec: false };
+      const a = rat(L, ctx);
+      const b = rat(Rn, ctx);
+      const dens = [a.d, b.d, ...ctx.dens].filter((d) => !d.isConst());
+      if (!dens.length) return null; // polinom: exactPolyIn
+      if (dens.some((d) => d.vars().some((w) => w !== v))) return null;
+      let N = a.n.mul(b.d).sub(b.n.mul(a.d));
+      if (N.zero || N.vars().some((w) => w !== v)) return null; // istovetnost: identityOf
+      for (const D of dens) {
+        for (let k = 0; k < 64 && !N.isConst(); k++) {
+          const g = gcd(N, D);
+          if (g.isConst()) break;
+          N = divExact(N, g);
+        }
+      }
+      const deg = N.isConst() ? 0 : N.degree(v);
+      if (deg > 60) return null;
+      const out = [];
+      for (let k = deg; k >= 0; k--) {
+        const c = coefIn(N, v, k);
+        const q = c.zero ? Q.ZERO : c.constValue();
+        out.push({ n: q.n, d: q.d });
+      }
+      return out;
+    });
+  } catch {
+    return null;
+  } finally {
+    deadline = saved;
+  }
+}
+
+/**
  * Kot exactPolyIn, a s π in e kot simboloma: L − R ∈ ℚ[π, e][v]. Vrne koeficiente od najvišje potence, vsak kot
  * seznam členov [{ n, d, pi, e }] (n/d·π^pi·e^e), ali null. Za AUDIT-044 (toolscore polyRootsSym).
  */
