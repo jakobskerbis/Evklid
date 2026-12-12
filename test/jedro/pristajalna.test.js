@@ -276,3 +276,20 @@ test("index.html brez JavaScripta: najprej pristajalna stran, lupina skrita, bre
   assert.doesNotMatch(src, /začasno izklopljen/);
   assert.match(src, /<div id="chat-off" class="chat-off" role="status" data-i18n="chat\.off" hidden><\/div>/);
 });
+
+// AUDIT-192 (12. 12. 2026): »Prenesi aplikacijo« na slovenski naslovnici je odprl angleško stran za prenos, ker /prenesi
+// brez ?lang izbere jezik po brskalniku. Povezava zdaj nosi jezik strani (tudi statična slovenska stran v index.html).
+test("»Prenesi aplikacijo« odpre stran za prenos v jeziku naslovnice (AUDIT-192)", async () => {
+  const { jezikStrani } = await import("../../public/pristajalna.js");
+  assert.equal(jezikStrani("sl"), "sl");
+  assert.equal(jezikStrani("en-GB"), "en");
+  assert.equal(jezikStrani("sr-Latn-RS"), "sr-Latn");
+  assert.equal(jezikStrani(undefined), "sl");
+  const sl = landingHtml(t, { name: "Evklid", loc: "sl" });
+  assert.match(sl, /href="\/prenesi\?lang=sl"/);
+  assert.doesNotMatch(sl, /href="\/prenesi"/);
+  assert.match(landingHtml(t, { name: "Evklid", loc: "en-GB" }), /href="\/prenesi\?lang=en"/);
+  const index = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(index, /href="\/prenesi"/, "statična slovenska naslovnica brez jezika v povezavi");
+  assert.match(index, /href="\/prenesi\?lang=sl"/);
+});

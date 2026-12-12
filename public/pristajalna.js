@@ -12,6 +12,10 @@ import { icon } from "./icons.js";
 // test/jedro/pristajalna.test.js preveri, da se ne razidejo.
 export const PROVIDER = Object.freeze({ name: "Jakob Skerbiš", email: "zasebnost@evklid.app" });
 
+// Jezik strani za povezavo »Prenesi aplikacijo«: /prenesi brez ?lang izbere jezik po brskalniku, zato je slovenska stran
+// v angleškem brskalniku odprla angleško stran za prenos (AUDIT-192, 12. 12. 2026). loc je »sl«, »en-GB« ali »sr-Latn…«.
+export const jezikStrani = (loc) => (/^sr-Latn/i.test(String(loc)) ? "sr-Latn" : String(loc || "sl").split("-")[0]);
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Dokazi (trije od j 2026-11-15, šest od 3. 12. 2026): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
@@ -137,7 +141,7 @@ export function landingHtml(t, { name, prices = null, noscript = false, store = 
       <a href="/odstop.html">${esc(t("land.withdraw"))}</a>
       <a href="/starsi.html">${esc(t("land.par.t"))}</a>
       <a href="/sole">${esc(t("land.sch.t"))}</a>
-      <a href="/prenesi">${esc(t("land.app.go"))}</a>
+      <a href="/prenesi?lang=${esc(jezikStrani(loc))}">${esc(t("land.app.go"))}</a>
       <p class="land-provider">${esc(t("land.provider", { app: name, name: PROVIDER.name }))} · <span class="land-contact">${esc(t("land.contact"))}: <a href="mailto:${PROVIDER.email}">${PROVIDER.email}</a></span></p>
     </footer>
   </div>`;
