@@ -688,3 +688,26 @@ test("exam readiness (AUDIT-189): »I already know this topic« does not count f
   assert.equal(r2.percent - r0.percent, Math.round(100 / n));
   assert.ok(!r2.weakest.some((w) => w.id === T));
 });
+
+test("AUDIT-189: starejše znanje na povezani poti ne skrije zgrešene ponovitve", () => {
+  const store = openDb(":memory:");
+  try {
+    const p = new Progress(store);
+    const sid = store.createStudent("Eva", SS4).id;
+    const topic = "MAT-EX-MATURA/matematicna-indukcija";
+    const base = baseOf(topic);
+    const ready = () => p.examReadiness(sid, "MAT-EX-MATURA", "VR");
+    masterAll(store, sid, [topic, base]);
+    const full = ready().percent;
+    failReview(store, p, sid, base);
+    assert.equal(ready().weakestTried?.id, base);
+    assert.ok(ready().percent <= full);
+    const win = store.db.prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, first_try_correct, hint_used) VALUES (?, ?, 'practice', 1, '{}', 1, ?)");
+    win.run(store.createStudent("Jan", SS4).id, topic, 0);
+    win.run(sid, topic, 1);
+    assert.ok(ready().weakestTried);
+    win.run(sid, topic, 0);
+    assert.equal(ready().weakestTried, null);
+    assert.equal(ready().percent, full);
+  } finally { store.db.close(); }
+});

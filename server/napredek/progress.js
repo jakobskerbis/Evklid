@@ -762,23 +762,34 @@ export class Progress {
     const forRaven = ravenKeeps(raven);
     const now = nowSql();
     const stateOf = this.db.prepare(STANJE_OCENE);
-    const tries = this.db.prepare("SELECT COUNT(*) AS n, SUM(CASE WHEN first_try_correct = 0 THEN 1 ELSE 0 END) AS wrong FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL");
+    const tries = this.db.prepare(`SELECT COUNT(*) AS n, SUM(first_try_correct = 0) AS wrong,
+      MAX(CASE WHEN mode = 'review' AND first_try_correct = 0 THEN id END) AS failed,
+      MAX(CASE WHEN mode IN ('practice','review','list') AND first_try_correct = 1 AND hint_used = 0 THEN id END) AS passed
+      FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL`);
     const ui = this.uiLang(studentId);
-    const scoreOf = (s) => topicScore(s, now);
     const topics = [];
     path.units.forEach((u, ui0) =>
       u.topics.forEach((t0, ti) => {
         if (!forRaven(t0) || !hasGenerator(t0.id)) return;
         const ids = [t0.id, ...(t0.base || [])];
-        let score = 0;
+        const states = [];
+        let lastFailure = 0;
+        let lastSuccess = 0;
         let n = 0;
         let wrong = 0;
         for (const id of ids) {
-          score = Math.max(score, scoreOf(stateOf.get(studentId, id)));
+          const state = stateOf.get(studentId, id);
           const r = tries.get(studentId, id);
+          if (state) states.push(state);
+          if (state?.review_failed) lastFailure = Math.max(lastFailure, r.failed || 0);
+          lastSuccess = Math.max(lastSuccess, r.passed || 0);
           n += r.n || 0;
           wrong += r.wrong || 0;
         }
+        // Izpitna in povezana osnovna tema predstavljata isto znanje. Starejša osvojitev na eni
+        // ne sme skriti novejše napake na drugi. Samostojen prvi poskus na obeh poteh šteje.
+        const reviewFailed = lastFailure > lastSuccess;
+        const score = Math.max(0, ...states.map((s) => topicScore({ ...s, review_failed: reviewFailed }, now)));
         const t = localTopic(t0, ui);
         topics.push({ id: t0.id, ids, name: t.name, unit: localUnitTitle(u, ui), score, tried: n, wrongRate: n ? wrong / n : 0, order: ui0 * 1000 + ti });
       }),
