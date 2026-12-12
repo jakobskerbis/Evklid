@@ -80,7 +80,7 @@ Ne. Novi kombinaciji sta $\mathrm{KNO_3}$ in $\mathrm{Na_2SO_4}$, obe topni (nit
 | $\mathrm{H_3PO_4}$ | fosforjeva(V) | fosfat |
 | $\mathrm{H_2CO_3}$ | ogljikova | karbonat |
 
-**Hidrogensoli** imajo v anionu še vodik, ki ga kislina ni oddala: $\mathrm{NaHCO_3}$ je natrijev hidrogenkarbonat, $\mathrm{NaHSO_4}$ natrijev hidrogensulfat, $\mathrm{KH_2PO_4}$ kalijev dihidrogenfosfat.
+**Hidrogensoli** imajo v anionu še vodik, ki ga kislina ni oddala: $\mathrm{NaHCO_3}$ je natrijev hidrogenkarbonat, $\mathrm{NaHSO_4}$ natrijev hidrogensulfat, $\mathrm{KH_2PO_4}$ kalijev dihidrogenfosfat. Enako imenujemo ione: $\mathrm{H_2SO_4}$ odda en proton in nastane **hidrogensulfatni ion** $\mathrm{HSO_4^-}$, odda oba in nastane sulfatni ion $\mathrm{SO_4^{2-}}$.
 
 **Hidrati** imajo v kristalu vezano vodo, ki jo zapišemo s piko: $\mathrm{CuSO_4 \cdot 5\,H_2O}$ je bakrov(II) sulfat pentahidrat (modra galica), $\mathrm{Na_2CO_3 \cdot 10\,H_2O}$ natrijev karbonat dekahidrat. Segreta modra galica izgubi kristalno vodo in pobeli; z vodo spet pomodri.
 
@@ -387,6 +387,64 @@ korak: 10
 - D
 ~ D sploh ne prevaja in ni kisla: to je neelektrolit sladkor. Šibek elektrolit vsaj malo prevaja.
 > C je kisla, a prevaja slabo, ker le majhen del molekul odda proton: to je šibka ocetna kislina.
+
+? Pri kateri izbiri so vsa tri imena pravilna?
+- $\mathrm{HNO_2}$ dušikova(V) kislina; $\mathrm{NaHCO_3}$ natrijev hidrogenkarbonat; $\mathrm{CuSO_4 \cdot 5\,H_2O}$ bakrov(II) sulfat pentahidrat
+~ Dušik ima v $\mathrm{HNO_2}$ oksidacijsko število $+3$: to je dušikova(III) kislina, njen anion je nitrit.
++ $\mathrm{H_2SO_4}$ žveplova(VI) kislina; $\mathrm{HSO_4^-}$ hidrogensulfatni ion; $\mathrm{CuSO_4 \cdot 5\,H_2O}$ bakrov(II) sulfat pentahidrat
+- $\mathrm{H_2SO_3}$ žveplova(VI) kislina; $\mathrm{KHSO_4}$ kalijev hidrogensulfat; $\mathrm{Na_2CO_3 \cdot 10\,H_2O}$ natrijev karbonat dekahidrat
+~ Žveplo ima v $\mathrm{H_2SO_3}$ oksidacijsko število $+4$: to je žveplova(IV) kislina, njen anion je sulfit.
+- $\mathrm{H_3PO_4}$ fosforjeva(V) kislina; $\mathrm{NaHCO_3}$ natrijev karbonat; $\mathrm{CuSO_4 \cdot 5\,H_2O}$ bakrov(II) sulfat pentahidrat
+~ V anionu $\mathrm{HCO_3^-}$ je še vodik, zato je to natrijev hidrogenkarbonat. Natrijev karbonat je $\mathrm{Na_2CO_3}$.
+> V $\mathrm{H_2SO_4}$ ima žveplo $+6$, zato žveplova(VI) kislina. Ko odda en proton, nastane hidrogensulfatni ion $\mathrm{HSO_4^-}$. Pika v $\mathrm{CuSO_4 \cdot 5\,H_2O}$ pomeni vezano kristalno vodo: pet molekul vode, pentahidrat.
+
+? Zmešali smo raztopino s tremi formulskimi enotami $\mathrm{AgNO_3}$ in raztopino s petimi formulskimi enotami $\mathrm{NaCl}$. Slika kaže čašo po reakciji. Katera trditev se ujema s sliko?
+:::risba skica
+opis: Delčni prikaz čaše po mešanju raztopin srebrovega nitrata in natrijevega klorida. V raztopini plava pet ionov Na⁺, trije ioni NO₃⁻ in dva iona Cl⁻, vsi posamič. Na dnu čaše leži trdna snov iz treh ionov Ag⁺ in treh ionov Cl⁻, ki se izmenično dotikajo. V raztopini ni nobenega iona Ag⁺.
+območje: 0; 0 .. 11; 6
+enota: 28
+črta: 0,5; 5,6 -> 0,5; 0,4 -> 10,5; 0,4 -> 10,5; 5,6 | siva
+krog: 1,5; 4,8 | 0,5 | modra
+napis: 1,5; 4,8 | Na^+ | sredina | modra
+krog: 3,3; 4,8 | 0,5 | zelena
+napis: 3,3; 4,8 | NO_3^- | sredina | zelena
+krog: 5,1; 4,8 | 0,5 | modra
+napis: 5,1; 4,8 | Na^+ | sredina | modra
+krog: 6,9; 4,8 | 0,5 | oranžna
+napis: 6,9; 4,8 | Cl^- | sredina | oranžna
+krog: 8,7; 4,8 | 0,5 | modra
+napis: 8,7; 4,8 | Na^+ | sredina | modra
+krog: 2,4; 3 | 0,5 | zelena
+napis: 2,4; 3 | NO_3^- | sredina | zelena
+krog: 4,2; 3 | 0,5 | modra
+napis: 4,2; 3 | Na^+ | sredina | modra
+krog: 6; 3 | 0,5 | zelena
+napis: 6; 3 | NO_3^- | sredina | zelena
+krog: 7,8; 3 | 0,5 | oranžna
+napis: 7,8; 3 | Cl^- | sredina | oranžna
+krog: 9,6; 3 | 0,5 | modra
+napis: 9,6; 3 | Na^+ | sredina | modra
+krog: 3,25; 1 | 0,45 | siva
+napis: 3,25; 1 | Ag^+ | sredina
+krog: 4,15; 1 | 0,45 | oranžna
+napis: 4,15; 1 | Cl^- | sredina | oranžna
+krog: 5,05; 1 | 0,45 | siva
+napis: 5,05; 1 | Ag^+ | sredina
+krog: 5,95; 1 | 0,45 | oranžna
+napis: 5,95; 1 | Cl^- | sredina | oranžna
+krog: 6,85; 1 | 0,45 | siva
+napis: 6,85; 1 | Ag^+ | sredina
+krog: 7,75; 1 | 0,45 | oranžna
+napis: 7,75; 1 | Cl^- | sredina | oranžna
+:::
++ Nastala je oborina po enačbi $\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$; kloridni ioni so bili v prebitku.
+- Nastala je oborina $\mathrm{AgCl}$; srebrovi ioni so bili v prebitku.
+~ V raztopini ni nobenega iona $\mathrm{Ag^+}$, ostala pa sta dva iona $\mathrm{Cl^-}$. V prebitku so bili kloridni ioni.
+- Reagirala sta tudi $\mathrm{Na^+}$ in $\mathrm{NO_3^-}$: $\mathrm{Na^+ + NO_3^- \rightarrow NaNO_3(s)}$.
+~ Iona $\mathrm{Na^+}$ in $\mathrm{NO_3^-}$ plavata posamič po raztopini. Sta iona opazovalca, $\mathrm{NaNO_3}$ je topen.
+- Reakcije ni bilo, ker so vsi ioni še vedno v čaši.
+~ Ioni $\mathrm{Ag^+}$ in $\mathrm{Cl^-}$ so se zložili v trdno snov na dnu. Zapustili so raztopino: to je oborina.
+> Trije ioni $\mathrm{Ag^+}$ so se s tremi ioni $\mathrm{Cl^-}$ zložili v oborino $\mathrm{AgCl(s)}$ na dnu. V raztopini sta ostala dva iona $\mathrm{Cl^-}$ (prebitek), pet ionov $\mathrm{Na^+}$ in trije ioni $\mathrm{NO_3^-}$ pa so ioni opazovalci, ki jih v skrajšani ionski enačbi ne pišemo.
 
 <<RACUN
 kemija: AgNO3 + NaCl -> AgCl + NaNO3
