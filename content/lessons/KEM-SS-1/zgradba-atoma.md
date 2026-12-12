@@ -51,6 +51,8 @@ jedro ($11\,p^+$) → lupina $n = 1$: $2\,e^-$ → $n = 2$: $8\,e^-$ → $n = 3$
 
 V plamenu toplota dvigne elektron na višji energijski nivo. Ko se vrne, odda svetlobo, katere barva je določena z razliko energij obeh nivojev. Ker ima vsak element drugačne razlike, sveti v svojih barvah.
 
+Atom, v katerem so vsi elektroni na najnižjih mogočih energijskih nivojih, je v **osnovnem stanju**. Ko elektron sprejme energijo (toploto plamena ali električno razelektritev) in preskoči na višji nivo, je atom v **vzbujenem stanju**. Vzbujeno stanje ni obstojno: elektron se v delčku sekunde vrne v osnovno stanje in razliko energij odda kot svetlobo. Barva plamena je torej svetloba, ki jo atomi oddajo ob vračanju iz vzbujenega v osnovno stanje.
+
 *Preveri:* koliko elektronov ima natrij v tretji lupini? ($1$.)
 
 **Kocka 6: podlupine in orbitale.** Lupine se delijo na **podlupine** $s$, $p$, $d$. Vsaka podlupina ima nekaj **orbital** (območij, kjer je elektron najverjetneje). V eni orbitali sta največ $2$ elektrona.
@@ -70,6 +72,10 @@ Lupina $n$ sprejme največ $2n^2$ elektronov: $2$, $8$, $18$.
 $$1s,\ 2s,\ 2p,\ 3s,\ 3p,\ 4s,\ 3d,\ 4p$$
 
 Natrij ima zato $1s^2\,2s^2\,2p^6\,3s^1$.
+
+**Krajši zapis z žlahtnim plinom.** Notranji elektroni so razporejeni enako kot v atomu žlahtnega plina iz prejšnje periode. Ta del nadomestimo s simbolom žlahtnega plina v oglatem oklepaju in izpišemo le zunanje elektrone. Neon ima $1s^2\,2s^2\,2p^6$, zato je natrij v krajšem zapisu $[\mathrm{Ne}]\,3s^1$. Klor ($Z = 17$) je $[\mathrm{Ne}]\,3s^2\,3p^5$. Kloridni ion $\mathrm{Cl^-}$ ima en elektron več, skupaj $18$: $[\mathrm{Ne}]\,3s^2\,3p^6$. To je enaka konfiguracija kot pri argonu, zato jo lahko zapišeš tudi kot $[\mathrm{Ar}]$. Krajši zapis takoj pokaže valenčne elektrone: pri natriju je zunaj oklepaja le en elektron.
+
+S konfiguracijo zapišemo tudi vzbujeno stanje. V plamenu se natrijev elektron iz $3s$ dvigne v $3p$. Osnovno stanje je $[\mathrm{Ne}]\,3s^1$, vzbujeno $[\mathrm{Ne}]\,3p^1$. Ko se elektron vrne v $3s$, natrij odda rumeno svetlobo. Elektronov je v obeh stanjih enako, $11$; razlikuje se le njihova razporeditev.
 
 :::premisli
 Kalij ima $Z = 19$. Do $3p$ je napolnjenih $18$ mest. Napovej: gre devetnajsti elektron v $3d$ ali v $4s$, in kaj ima potem kalij skupnega z natrijem?
@@ -164,25 +170,38 @@ $1s^2\,2s^2\,2p^6\,3s^2\,3p^6\,4s^1$, vsota $2 + 2 + 6 + 2 + 6 + 1 = 19$. V zuna
 - Izotopi: enak $Z$, različno število nevtronov; kemijsko skoraj enaki, različna masa. Relativna atomska masa je uteženo povprečje izotopov.
 - Lupine $n = 1, 2, 3$ sprejmejo $2n^2$ elektronov; podlupine $s$, $p$, $d$ sprejmejo $2$, $6$, $10$.
 - Vrstni red polnjenja: $1s, 2s, 2p, 3s, 3p, 4s, 3d$. Valenčni elektroni so v zunanji lupini.
+- **Krajši zapis**: žlahtni plin v oklepaju in zunanji elektroni, npr. Na $[\mathrm{Ne}]\,3s^1$, $\mathrm{Cl^-}$ $[\mathrm{Ne}]\,3s^2\,3p^6$.
+- **Osnovno stanje**: elektroni na najnižjih nivojih; **vzbujeno stanje**: elektron je na višjem nivoju.
 - Prehodi elektronov med energijskimi nivoji dajo vsakemu elementu svoje barve svetlobe; po njih astronomi prepoznajo elemente v zvezdah.
 
 ## Drugače: Na sliki
 
-Izotopi vodika, narisani kot jedra (znak $+$ je proton, $0$ nevtron):
-
-```
-1H:  [+]        1 elektron
-2H:  [+ 0]      1 elektron
-3H:  [+ 0 0]    1 elektron
-```
+Izotope vodika si predstavljaj kot tri jedra: jedro $^{1}\mathrm{H}$ je en sam proton, jedro $^{2}\mathrm{H}$ (devterij) ima proton in en nevtron, jedro $^{3}\mathrm{H}$ (tritij) pa proton in dva nevtrona. Okoli vsakega jedra kroži en elektron.
 
 Jedro se spreminja, ovojnica ostaja enaka. Zato se kemijsko vedejo enako.
 
 Konfiguracija kot predalčki. Vsak predalček je orbitala, puščica je elektron. Primer dušika ($Z = 7$):
 
-```
-1s [↑↓]   2s [↑↓]   2p [↑ ][↑ ][↑ ]
-```
+:::risba skica
+opis: Grafični zapis dušika s predalčki. Predalček 1s ima dva elektrona, puščici gor in dol. Predalček 2s ima prav tako dva elektrona, puščici gor in dol. Trije predalčki 2p imajo vsak po en elektron, puščico gor.
+območje: 0; 0 .. 9; 2,4
+enota: 30
+pravokotnik: 0,5; 0,3 .. 1,5; 1,3
+pravokotnik: 3; 0,3 .. 4; 1,3
+pravokotnik: 5,5; 0,3 .. 6,5; 1,3
+pravokotnik: 6,5; 0,3 .. 7,5; 1,3
+pravokotnik: 7,5; 0,3 .. 8,5; 1,3
+puščica: 0,8; 0,45 -> 0,8; 1,15
+puščica: 1,2; 1,15 -> 1,2; 0,45
+puščica: 3,3; 0,45 -> 3,3; 1,15
+puščica: 3,7; 1,15 -> 3,7; 0,45
+puščica: 6; 0,45 -> 6; 1,15
+puščica: 7; 0,45 -> 7; 1,15
+puščica: 8; 0,45 -> 8; 1,15
+napis: 1; 1,85 | 1s
+napis: 3,5; 1,85 | 2s
+napis: 7; 1,85 | 2p
+:::
 
 Predalčkov $2p$ so trije, ker ima $p$ tri orbitale. V vsakem sta lahko največ dve puščici. Dušik ima tri valenčne elektrone v $2p$ in dva v $2s$, skupaj pet.
 
@@ -265,6 +284,26 @@ $$A_r = \sum_i x_i\, m_i$$
 ~ 29 | Pozitiven naboj pomeni, da je atom elektrone oddal, zato jih ima manj kot protonov.
 ~ 30 | To je število nevtronov, $56 - 26$.
 > Nevtralni atom železa ima $Z = 26$ elektronov. Naboj $3+$ pomeni tri elektrone manj: $26 - 3 = 23$.
+
+? Kateri je krajši zapis elektronske konfiguracije kloridnega iona $\mathrm{Cl^-}$ (klor ima $Z = 17$)?
+- $[\mathrm{Ne}]\,3s^2\,3p^5$
+~ To je atom klora s $17$ elektroni. Anion $\mathrm{Cl^-}$ ima en elektron več.
+- $[\mathrm{Ne}]\,3s^2\,3p^4$
+~ Elektron si odvzel. Minus pomeni, da je ion elektron sprejel, zato ima $18$ elektronov.
+- $[\mathrm{Ar}]\,3s^2\,3p^6$
+~ Argon že vsebuje $3s^2\,3p^6$. Te elektrone bi štel dvakrat, skupaj $26$.
++ $[\mathrm{Ne}]\,3s^2\,3p^6$
+> $\mathrm{Cl^-}$ ima $17 + 1 = 18$ elektronov: $10$ v delu, ki ga nadomesti $[\mathrm{Ne}]$, in še $3s^2\,3p^6$. Ta konfiguracija je enaka argonovi, zato jo lahko zapišeš tudi kot $[\mathrm{Ar}]$.
+
+? Natrijeva sol obarva plamen rumeno. Kateri zapis opisuje vzbujen atom natrija, ki bo v naslednjem trenutku oddal rumeno svetlobo?
+- $[\mathrm{Ne}]\,3s^1$
+~ To je osnovno stanje: vsi elektroni so na najnižjih mogočih nivojih. Iz njega atom ne more oddati svetlobe.
++ $[\mathrm{Ne}]\,3p^1$
+- $[\mathrm{Ne}]$
+~ Tako zapišemo ion $\mathrm{Na^+}$, ki je elektron oddal. Pri vzbujanju elektron ostane v atomu.
+- $[\mathrm{Ne}]\,3s^2$
+~ Ta zapis ima $12$ elektronov, to je magnezij. Pri vzbujanju se število elektronov ne spremeni.
+> Toplota dvigne elektron iz $3s$ v $3p$, atom je v vzbujenem stanju $[\mathrm{Ne}]\,3p^1$. Ko se elektron vrne v $3s$, v osnovno stanje $[\mathrm{Ne}]\,3s^1$, atom odda rumeno svetlobo.
 
 :::simboli
 s | podlupina s | | | ena orbitala, največ 2 elektrona

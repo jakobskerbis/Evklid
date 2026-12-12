@@ -85,6 +85,74 @@ Kaj nastane, če etanamid kuhaš z raztopino $\mathrm{NaOH}$? Po čem bi to zavo
 Amid se hidrolizira kot ester: nastaneta natrijev etanoat in amoniak, $\mathrm{CH_3CONH_2 + NaOH \to CH_3COONa + NH_3}$. Zavohal bi oster vonj amoniaka.
 :::
 
+**6. Kislinski kloridi, anhidridi in nitrili.** Skupino $\mathrm{{-}OH}$ kisline lahko zamenjajo še drugi atomi.
+
+**Kislinski klorid** $\mathrm{R{-}COCl}$ ima namesto $\mathrm{{-}OH}$ atom klora. Nastane, ko kislino segrevaš s tionil kloridom $\mathrm{SOCl_2}$ (ali s $\mathrm{PCl_5}$):
+
+$$\begin{aligned} &\mathrm{CH_3COOH + SOCl_2} \\ &\rightarrow \mathrm{CH_3COCl + SO_2 + HCl} \end{aligned}$$
+
+Ime dobi končnico **-oil klorid**: $\mathrm{CH_3COCl}$ je etanoil klorid.
+
+:::risba molekula
+opis: Strukturna formula etanoil klorida. Veriga CH₃ – C – Cl; na ogljik C je navzgor z dvojno vezjo vezan kisik O.
+---
+      O
+      ‖
+CH3 – C – Cl
+:::
+
+Klor in kisik pritegneta elektrone, zato ima ogljik skupine $\mathrm{C{=}O}$ velik delni pozitivni naboj. Kislinski klorid je najbolj reaktiven derivat: v vlažnem zraku se kadi, ker z vodo burno da kislino in $\mathrm{HCl}$. Z alkoholom da ester, z amoniakom amid:
+
+$$\begin{aligned} &\mathrm{CH_3COCl + C_2H_5OH} \\ &\rightarrow \mathrm{CH_3COOC_2H_5 + HCl} \end{aligned}$$
+
+$$\begin{aligned} &\mathrm{CH_3COCl + 2\,NH_3} \\ &\rightarrow \mathrm{CH_3CONH_2 + NH_4Cl} \end{aligned}$$
+
+Ester tu nastane hitro in do konca, brez ravnotežja. Druga molekula amoniaka veže nastali $\mathrm{HCl}$.
+
+**Anhidrid** si predstavljaj kot dve molekuli kisline, ki sta izgubili eno molekulo vode (»anhidrid« pomeni »brez vode«). Etanojski anhidrid $\mathrm{(CH_3CO)_2O}$ pripravimo iz kislinskega klorida in natrijeve soli kisline:
+
+$$\begin{aligned} &\mathrm{CH_3COCl + CH_3COONa} \\ &\rightarrow \mathrm{(CH_3CO)_2O + NaCl} \end{aligned}$$
+
+:::risba molekula
+opis: Strukturna formula etanojskega anhidrida. Veriga CH₃ – C – O – C – CH₃; na oba ogljika C je navzgor z dvojno vezjo vezan kisik O. Srednji kisik povezuje dva kislinska dela.
+---
+      O       O
+      ‖       ‖
+CH3 – C – O – C – CH3
+:::
+
+Anhidrid reagira kot klorid, le mirneje; namesto $\mathrm{HCl}$ se sprosti molekula kisline. Z etanojskim anhidridom izdelujejo aspirin (acetilsalicilno kislino).
+
+**Nitril** $\mathrm{R{-}C{\equiv}N}$ nima kisika: ogljik je s trojno vezjo vezan na dušik. Med derivate kislin spada, ker ima ogljik enako oksidacijsko število ($+3$) kot v skupini $\mathrm{{-}COOH}$ in ker hidroliza da kislino. Nastane, ko amid segrevaš s $\mathrm{P_4O_{10}}$, ki odvzame vodo, ali iz halogenoalkana in kalijevega cianida:
+
+$$\begin{aligned} &\mathrm{CH_3CH_2Br + KCN} \\ &\rightarrow \mathrm{CH_3CH_2CN + KBr} \end{aligned}$$
+
+Ogljik skupine $\mathrm{{-}CN}$ šteje v verigo, ime dobi končnico **-nitril**: $\mathrm{CH_3CN}$ je etannitril, $\mathrm{CH_3CH_2CN}$ propannitril. Iz bromoetana z dvema ogljikoma je torej nastal nitril s tremi. Segrevanje s kislino ga hidrolizira v kislino z enakim številom ogljikov:
+
+$$\begin{aligned} &\mathrm{CH_3CN + 2\,H_2O + H^+} \\ &\rightarrow \mathrm{CH_3COOH + NH_4^+} \end{aligned}$$
+
+**Shema pretvorb.** Derivate razvrstimo po reaktivnosti: kislinski klorid > anhidrid > ester > amid. Bolj reaktiven derivat z alkoholom ali amoniakom preide v manj reaktivnega, obratno ne. Vsi se z vodo hidrolizirajo do kisline, z $\mathrm{NaOH}$ do njene soli.
+
+:::risba skica
+opis: Shema pretvorb derivatov karboksilnih kislin. Levi stolpec od zgoraj navzdol: kislinski klorid R–COCl, anhidrid (RCO)₂O, ester R–COOR′, amid R–CONH₂. Puščice vodijo navzdol: od klorida do anhidrida z RCOO⁻, od anhidrida do estra z R′OH, od estra do amida z NH₃. Desno je kislina R–COOH; puščica s SOCl₂ vodi od kisline do klorida, puščica s H₂O od estra do kisline. Od amida vodi puščica z odcepom vode do nitrila R–C≡N spodaj desno, od nitrila puščica s H₂O in H⁺ navzgor do kisline.
+območje: 0; 0 .. 10; 10
+enota: 30
+napis: 2,3; 9,3 | R–COCl | sredina | debelo
+napis: 2,3; 6,7 | (RCO)₂O | sredina | debelo
+napis: 2,3; 4,1 | R–COOR′ | sredina | debelo
+napis: 2,3; 1,5 | R–CONH₂ | sredina | debelo
+puščica: 2,3; 8,7 -> 2,3; 7,3 | RCOO⁻ | levo
+puščica: 2,3; 6,1 -> 2,3; 4,7 | R′OH | levo
+puščica: 2,3; 3,5 -> 2,3; 2,1 | NH₃ | levo
+napis: 7,5; 6,7 | R–COOH | sredina | debelo
+puščica: 6,4; 7,2 -> 3,8; 8,9 | SOCl₂ | nad desno
+puščica: 3,9; 4,4 -> 6,4; 6,2 | H₂O | pod desno
+napis: 7,5; 1,5 | R–C≡N | sredina | debelo
+puščica: 3,9; 1,5 -> 6,3; 1,5 | −H₂O | nad
+puščica: 7,5; 2,1 -> 7,5; 6,1 | H₂O, H⁺ | desno
+podnapis: Navzdol po levem stolpcu reaktivnost pada.
+:::
+
 ## Rešeni primeri
 
 ### Primer 1: ime in molska masa estra
@@ -185,6 +253,7 @@ $m = 0{,}200\,\mathrm{mol} \cdot 17{,}03\,\mathrm{g/mol} = 3{,}41\,\mathrm{g}$. 
 - Hidroliza estra je obratna reakcija; z $\mathrm{NaOH}$ poteče do konca (umiljenje): sol + alkohol.
 - Amid $\mathrm{R{-}CONH_2}$ (končnica -amid) nastane iz amonijeve soli kisline s segrevanjem; ni bazičen; hidroliza z $\mathrm{NaOH}$ da sol in amoniak.
 - Pri ravnotežnih reakcijah upoštevaj izkoristek: $m = \eta \cdot m_{\mathrm{teor}}$.
+- Reaktivnost derivatov: kislinski klorid $\mathrm{R{-}COCl}$ > anhidrid $\mathrm{(RCO)_2O}$ > ester > amid; bolj reaktiven preide v manj reaktivnega, vsi z vodo dajo kislino. Nitril $\mathrm{R{-}C{\equiv}N}$ (iz amida ali iz halogenoalkana in $\mathrm{KCN}$) se hidrolizira v kislino.
 
 ## Drugače: Kot zgodba
 
@@ -261,6 +330,26 @@ Koliko etil etanoata dobiš iz $30\,\mathrm{g}$ etanojske kisline pri izkoristku
 = 100 mL | 1
 ~ 0,1 | To je prostornina v litrih. Pretvori jo v mililitre.
 > $n = \dfrac{0{,}60\,\mathrm{g}}{60\,\mathrm{g/mol}} = 0{,}010\,\mathrm{mol}$, razmerje $1 : 1$, $V = \dfrac{0{,}010\,\mathrm{mol}}{0{,}10\,\mathrm{mol/L}} = 0{,}10\,\mathrm{L} = 100\,\mathrm{mL}$.
+
+? Katera pretvorba poteče tako, kot je zapisana?
+- $\mathrm{CH_3CONH_2 + C_2H_5OH \to CH_3COOC_2H_5 + NH_3}$
+~ Amid je najmanj reaktiven derivat. Iz manj reaktivnega derivata bolj reaktivnega ne dobiš.
+- $\mathrm{CH_3COOC_2H_5 + HCl \to CH_3COCl + C_2H_5OH}$
+~ Kislinski klorid je bolj reaktiven od estra, zato ta pretvorba ne poteče. Klorid dobiš iz kisline s $\mathrm{SOCl_2}$.
++ $\mathrm{CH_3COCl + 2\,NH_3 \to CH_3CONH_2 + NH_4Cl}$
+- $\mathrm{CH_3COCl + C_2H_5OH \rightleftharpoons CH_3COOC_2H_5 + H_2O}$
+~ Klorid z alkoholom da ester in $\mathrm{HCl}$, ne vode, in reakcija poteče do konca. Voda nastane pri esterifikaciji kisline.
+> Bolj reaktiven derivat (klorid) preide v manj reaktivnega (amid). Druga molekula amoniaka veže nastali $\mathrm{HCl}$ v $\mathrm{NH_4Cl}$.
+
+? Iz bromoetana $\mathrm{CH_3CH_2Br}$ želiš pripraviti propanojsko kislino. Katera pot je pravilna?
+- najprej $\mathrm{NaOH(aq)}$, nato oksidacija
+~ Tako nastane etanol in iz njega etanojska kislina z dvema ogljikoma. Propanojska kislina jih ima tri.
+- najprej $\mathrm{SOCl_2}$, nato voda
+~ $\mathrm{SOCl_2}$ zamenja skupino $\mathrm{{-}OH}$ kisline s klorom. Bromoetan te skupine nima, ogljika pa noben od teh reagentov ne doda.
++ najprej $\mathrm{KCN}$, nato segrevanje z vodo in kislino
+- najprej $\mathrm{NH_3}$, nato $\mathrm{P_4O_{10}}$
+~ Amoniak z bromoetanom da amin, ne amida. Veriga ostane dvoogljična.
+> $\mathrm{KCN}$ da propannitril $\mathrm{CH_3CH_2CN}$: veriga se podaljša za en ogljik. Hidroliza nitrila nato da propanojsko kislino $\mathrm{CH_3CH_2COOH}$.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol

@@ -154,6 +154,82 @@ Reakcija bi tekla v smer nastajanja HI, ker bi razmerje padlo pod $64$. $K$ osta
 
 V simulaciji spodaj »Dinamično ravnotežje in Le Chatelierovo načelo« poteka reakcija $2\,\mathrm{NO_2} \rightleftharpoons \mathrm{N_2O_4}$, ki je v smeri nastajanja $\mathrm{N_2O_4}$ eksotermna. Pritisni »Dodaj NO₂« in na grafu spremljaj obe krivulji: koliko $\mathrm{NO_2}$ se porabi in koliko $\mathrm{N_2O_4}$ nastane. Preden zvišaš temperaturo, napovej, katera krivulja se bo dvignila.
 
+**7. Ravnotežje na ravni delcev.** Kako bi ravnotežje videl, če bi lahko pogledal med molekule? Slika kaže prvi poskus v ravnotežju. Koncentracije $0{,}20$; $0{,}20$ in $1{,}60\,\mathrm{mol/L}$ so v razmerju $1 : 1 : 8$, zato na eno molekulo $\mathrm{H_2}$ in eno molekulo $\mathrm{I_2}$ pride osem molekul HI.
+
+:::risba skica
+opis: Delčni prikaz ravnotežne zmesi vodika, joda in vodikovega jodida v zaprti posodi. V posodi je ena molekula H₂ (dva kroga z oznako H), ena molekula I₂ (dva kroga z oznako I) in osem molekul HI (krog H ob krogu I). Molekule so razpršene po vsej posodi.
+območje: 0; 0 .. 11; 7
+enota: 28
+pravokotnik: 0,2; 0,3 .. 10,8; 6,7 | siva
+krog: 1,45; 5,4 | 0,45 | modra
+napis: 1,45; 5,4 | H | sredina | modra
+krog: 2,35; 5,4 | 0,45 | modra
+napis: 2,35; 5,4 | H | sredina | modra
+krog: 7,75; 1,6 | 0,45 | oranžna
+napis: 7,75; 1,6 | I | sredina | oranžna
+krog: 8,65; 1,6 | 0,45 | oranžna
+napis: 8,65; 1,6 | I | sredina | oranžna
+krog: 4,75; 5,5 | 0,45 | modra
+napis: 4,75; 5,5 | H | sredina | modra
+krog: 5,65; 5,5 | 0,45 | oranžna
+napis: 5,65; 5,5 | I | sredina | oranžna
+krog: 8,15; 5,3 | 0,45 | modra
+napis: 8,15; 5,3 | H | sredina | modra
+krog: 9,05; 5,3 | 0,45 | oranžna
+napis: 9,05; 5,3 | I | sredina | oranžna
+krog: 0,85; 3,6 | 0,45 | modra
+napis: 0,85; 3,6 | H | sredina | modra
+krog: 1,75; 3,6 | 0,45 | oranžna
+napis: 1,75; 3,6 | I | sredina | oranžna
+krog: 2,95; 3,6 | 0,45 | modra
+napis: 2,95; 3,6 | H | sredina | modra
+krog: 3,85; 3,6 | 0,45 | oranžna
+napis: 3,85; 3,6 | I | sredina | oranžna
+krog: 6,35; 3,6 | 0,45 | modra
+napis: 6,35; 3,6 | H | sredina | modra
+krog: 7,25; 3,6 | 0,45 | oranžna
+napis: 7,25; 3,6 | I | sredina | oranžna
+krog: 8,85; 3,5 | 0,45 | modra
+napis: 8,85; 3,5 | H | sredina | modra
+krog: 9,75; 3,5 | 0,45 | oranžna
+napis: 9,75; 3,5 | I | sredina | oranžna
+krog: 1,35; 1,6 | 0,45 | modra
+napis: 1,35; 1,6 | H | sredina | modra
+krog: 2,25; 1,6 | 0,45 | oranžna
+napis: 2,25; 1,6 | I | sredina | oranžna
+krog: 4,55; 1,5 | 0,45 | modra
+napis: 4,55; 1,5 | H | sredina | modra
+krog: 5,45; 1,5 | 0,45 | oranžna
+napis: 5,45; 1,5 | I | sredina | oranžna
+podnapis: Ravnotežje H₂ + I₂ ⇌ 2 HI: 1 molekula H₂, 1 molekula I₂ in 8 molekul HI
+:::
+
+Ker sta na obeh straneh enačbe po dve molekuli, se prostornina posode v $K$ pokrajša in iz števila delcev dobiš kar $K$: $\dfrac{8^2}{1 \cdot 1} = 64$. Če bi sliko »posnel« minuto pozneje, bi bilo število molekul vsake vrste enako. To pa ne bi bile iste molekule: nekaj molekul HI je medtem razpadlo, enako število pa jih je na novo nastalo. Na ravni delcev je torej ravnotežje zmes vseh snovi iz enačbe, v kateri se delci ves čas spreminjajo, njihovo število pa ostaja stalno.
+
+**8. Homogeno in heterogeno ravnotežje.** Kadar so vse snovi v isti fazi, je ravnotežje **homogeno**. Taki sta $\mathrm{H_2(g)} + \mathrm{I_2(g)} \rightleftharpoons 2\,\mathrm{HI(g)}$ (sami plini) in ravnotežje ocetne kisline v vodni raztopini (vse raztopljeno). Kadar so snovi v dveh ali več fazah, je ravnotežje **heterogeno**. Zgled je apnenica:
+
+$$\mathrm{CaCO_3(s)} \rightleftharpoons \mathrm{CaO(s)} + \mathrm{CO_2(g)}$$
+
+V izraz za $K$ heterogenega ravnotežja pišemo le pline in raztopljene snovi. Koncentracija trdne snovi (in čiste tekočine) je stalna, ne glede na to, koliko je je, zato je že vključena v $K$. Za apnenico je zato $K = [\mathrm{CO_2}]$.
+
+*Hitri preizkus:* zapiši $K$ za $\mathrm{C(s)} + \mathrm{CO_2(g)} \rightleftharpoons 2\,\mathrm{CO(g)}$. ($K = \dfrac{[\mathrm{CO}]^2}{[\mathrm{CO_2}]}$; ogljik je trden, zato ga ni v izrazu.)
+
+**9. Ravnotežja v okolju in v telesu.** Ravnotežne reakcije niso le v tovarnah (sinteza amoniaka) in apnenicah.
+
+*Ogljikov dioksid v morju.* $\mathrm{CO_2}$ iz zraka se raztaplja v morski vodi, raztopljeni $\mathrm{CO_2}$ pa raztaplja apnenec (kalcijev karbonat) v lupinah školjk in koral:
+
+$$\mathrm{CaCO_3} + \mathrm{CO_2} + \mathrm{H_2O}$$
+
+$$\rightleftharpoons \mathrm{Ca^{2+}} + 2\,\mathrm{HCO_3^-}$$
+
+Več $\mathrm{CO_2}$ v zraku pomeni več raztopljenega $\mathrm{CO_2}$ v morju. Ravnotežje se premakne v desno in lupine se počasi raztapljajo. Ista reakcija oblikuje kraške jame: deževnica s $\mathrm{CO_2}$ raztaplja apnenec. Ko voda v jami kaplja s stropa, $\mathrm{CO_2}$ uhaja v zrak, ravnotežje se premakne v levo in $\mathrm{CaCO_3}$ se izloči. Tako rastejo kapniki, na primer v Postojnski jami.
+
+*Hemoglobin in kisik.* Rdeče krvničke prenašajo kisik s hemoglobinom (Hb). Poenostavljeno:
+
+$$\mathrm{Hb} + \mathrm{O_2} \rightleftharpoons \mathrm{HbO_2}$$
+
+V pljučih je kisika veliko, zato se ravnotežje premakne v desno in hemoglobin se nasiti s kisikom. V mišicah, ki kisik porabljajo, ga je malo, zato se ravnotežje premakne v levo in $\mathrm{HbO_2}$ kisik odda. Isti hemoglobin tako kisik v pljučih sprejme, v tkivih pa odda, brez posebnega »stikala«: dela ga Le Chatelierjevo načelo.
+
 ## Rešeni primeri
 
 ### Primer 1: izračun konstante
@@ -271,6 +347,7 @@ $0{,}10^2 = 0{,}01$ in $K = \dfrac{0{,}050}{0{,}01} = 5$. To je manj kot $8$, to
 - Velik $K$: v ravnotežju prevladujejo produkti; majhen $K$: prevladujejo reaktanti. $K$ je odvisna le od temperature.
 - Le Chatelierjevo načelo: motnja premakne ravnotežje v smer, ki jo delno izniči (koncentracija, tlak pri plinih, temperatura).
 - Katalizator ravnotežja ne premakne, ga le hitreje vzpostavi.
+- **Homogeno** ravnotežje: vse snovi v isti fazi; **heterogeno**: snovi v več fazah, trdnih snovi ni v $K$.
 
 ## Drugače: Na sliki
 
@@ -366,6 +443,71 @@ napis: 30; 1,5 | B | nad | modra
 + višji tlak
 > Na levi so štiri molekule plina, na desni dve. Stiskanje premakne ravnotežje na stran z manj molekulami, k amoniaku.
 
+? Za ravnotežje $\mathrm{C(s)} + \mathrm{H_2O(g)} \rightleftharpoons \mathrm{CO(g)} + \mathrm{H_2(g)}$ izberi pravilno trditev.
+- Ravnotežje je homogeno, $K = \dfrac{[\mathrm{CO}] \cdot [\mathrm{H_2}]}{[\mathrm{C}] \cdot [\mathrm{H_2O}]}$.
+~ Ogljik je trden, ostale snovi so plini: faz je več, zato je ravnotežje heterogeno. Trdne snovi v $K$ ne pišemo.
+- Ravnotežje je homogeno, $K = \dfrac{[\mathrm{CO}] \cdot [\mathrm{H_2}]}{[\mathrm{H_2O}]}$.
+~ Izraz je pravilen, ime ne: ker je ogljik trden, snovi niso v isti fazi.
++ Ravnotežje je heterogeno, $K = \dfrac{[\mathrm{CO}] \cdot [\mathrm{H_2}]}{[\mathrm{H_2O}]}$.
+- Ravnotežje je heterogeno, $K = [\mathrm{CO}] \cdot [\mathrm{H_2}]$.
+~ Voda je tu plin (g), ne čista tekočina, zato je v imenovalcu.
+> Trdni ogljik in plini so v različnih fazah, zato je ravnotežje heterogeno. V $K$ pišemo samo pline: $\mathrm{CO}$ in $\mathrm{H_2}$ v števcu, vodno paro v imenovalcu.
+
+? Slika kaže ravnotežno zmes za reakcijo $\mathrm{X_2} + \mathrm{Y_2} \rightleftharpoons 2\,\mathrm{XY}$ v zaprti posodi. Vsaka molekula na sliki pomeni koncentracijo $0{,}10\,\mathrm{mol/L}$. Preštej molekule in izračunaj $K$.
+:::risba skica
+opis: Delčni prikaz ravnotežne zmesi v zaprti posodi. V posodi sta dve molekuli X₂ (dva kroga z oznako X), dve molekuli Y₂ (dva kroga z oznako Y) in štiri molekule XY (krog X ob krogu Y). Molekule so razpršene po vsej posodi.
+območje: 0; 0 .. 11; 7
+enota: 28
+pravokotnik: 0,2; 0,3 .. 10,8; 6,7 | siva
+krog: 1,55; 5,4 | 0,45 | modra
+napis: 1,55; 5,4 | X | sredina | modra
+krog: 2,45; 5,4 | 0,45 | modra
+napis: 2,45; 5,4 | X | sredina | modra
+krog: 8,75; 2 | 0,45 | modra
+napis: 8,75; 2 | X | sredina | modra
+krog: 9,65; 2 | 0,45 | modra
+napis: 9,65; 2 | X | sredina | modra
+krog: 4,85; 5,6 | 0,45 | oranžna
+napis: 4,85; 5,6 | Y | sredina | oranžna
+krog: 5,75; 5,6 | 0,45 | oranžna
+napis: 5,75; 5,6 | Y | sredina | oranžna
+krog: 1,75; 1,6 | 0,45 | oranžna
+napis: 1,75; 1,6 | Y | sredina | oranžna
+krog: 2,65; 1,6 | 0,45 | oranžna
+napis: 2,65; 1,6 | Y | sredina | oranžna
+krog: 8,15; 5,4 | 0,45 | modra
+napis: 8,15; 5,4 | X | sredina | modra
+krog: 9,05; 5,4 | 0,45 | oranžna
+napis: 9,05; 5,4 | Y | sredina | oranžna
+krog: 3,15; 3,5 | 0,45 | modra
+napis: 3,15; 3,5 | X | sredina | modra
+krog: 4,05; 3,5 | 0,45 | oranžna
+napis: 4,05; 3,5 | Y | sredina | oranžna
+krog: 6,55; 3,6 | 0,45 | modra
+napis: 6,55; 3,6 | X | sredina | modra
+krog: 7,45; 3,6 | 0,45 | oranžna
+napis: 7,45; 3,6 | Y | sredina | oranžna
+krog: 5,15; 1,4 | 0,45 | modra
+napis: 5,15; 1,4 | X | sredina | modra
+krog: 6,05; 1,4 | 0,45 | oranžna
+napis: 6,05; 1,4 | Y | sredina | oranžna
+:::
+= 4 | 0,05
+~ 10 | Pozabil si kvadrat: $0{,}40 / (0{,}20 \cdot 0{,}20)$. Koeficient $2$ pred XY postane eksponent.
+~ 20 | Koeficient $2$ si uporabil kot faktor: $2 \cdot 0{,}40$. Koeficient postane eksponent: $0{,}40^2$.
+~ 0,25 | Ulomek je obrnjen. Produkt XY je v števcu.
+> Na sliki sta $2$ molekuli $\mathrm{X_2}$, $2$ molekuli $\mathrm{Y_2}$ in $4$ molekule XY, torej $[\mathrm{X_2}] = [\mathrm{Y_2}] = 0{,}20\,\mathrm{mol/L}$ in $[\mathrm{XY}] = 0{,}40\,\mathrm{mol/L}$. $K = \dfrac{0{,}40^2}{0{,}20 \cdot 0{,}20} = 4$. Produkta je več kot reaktantov, zato je $K > 1$.
+
+? Hemoglobin veže kisik: $\mathrm{Hb} + \mathrm{O_2} \rightleftharpoons \mathrm{HbO_2}$. Kaj se dogaja v mišici, ki med tekom porablja veliko kisika?
+- Ravnotežje se premakne v desno, hemoglobin veže še več kisika.
+~ Tako je v pljučih, kjer je kisika veliko. V mišici kisika primanjkuje, zato se ravnotežje premakne v levo.
++ Ravnotežje se premakne v levo, $\mathrm{HbO_2}$ odda kisik.
+- Ravnotežje se ne premakne, ker se $K$ v telesu ne spreminja.
+~ $K$ ostane enaka, a koncentracija kisika se spremeni. Zato se premakne lega ravnotežja.
+- Hemoglobin razpade, da sprosti kisik.
+~ Hemoglobin ostane cel. Odda le vezani kisik in ga v pljučih spet sprejme.
+> Mišica kisik porablja, zato je njegova koncentracija majhna. Po Le Chatelierjevem načelu sistem odvzeti kisik nadomešča: $\mathrm{HbO_2}$ ga odda. V pljučih je obratno.
+
 <<RACUN
 vrednost: 1.6^2/(0.2*0.2) | 64
 vrednost: 1.6^2/(0.4*0.2) | 32
@@ -378,6 +520,8 @@ vrednost: 0.05/0.1^2 | 5
 vrednost: 1^2/(0.1*0.4) | 25
 vrednost: 1.5^2/0.25 | 9
 vrednost: 8*0.2^2 | 0.32
+vrednost: 8^2/(1*1) | 64
+vrednost: 0.4^2/(0.2*0.2) | 4
 kemija: H2 + I2 -> 2 HI
 kemija: 2 NO2 -> N2O4
 kemija: N2 + 3 H2 -> 2 NH3

@@ -3445,4 +3445,1957 @@ const genAnorganske = {
   },
 };
 
-export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske];
+// =====================================================================
+// Kristali in trdne snovi (KEM-SS-1, lekcija 2026-12)
+// =====================================================================
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const KR_T = { ion: "ionski kristal", mol: "molekulski kristal", kov: "kovalentni (atomski) kristal", met: "kovinski kristal" };
+const KR_RAZLOG = {
+  ion: "kovina in nekovina, v mrežnih točkah so kationi in anioni",
+  mol: "same nekovine, v mrežnih točkah so molekule",
+  kov: "izjema med nekovinami: atomi so s kovalentnimi vezmi povezani v eno mrežo brez molekul",
+  met: "sama kovina, v mreži so kationi in prosti elektroni",
+};
+// [formula, ime, vrsta, tališče v °C (null: razpade ali se pri običajnem tlaku ne stali), posebna razlaga]
+// Ionske snovi s tališčem pod 1000 °C so nižje od vseh kovalentnih (Si 1414 °C), molekulske (do 186 °C) nižje od ionskih (od 334 °C).
+const KR_SNOVI = [
+  ["NaCl", "natrijev klorid", "ion", 801], ["KBr", "kalijev bromid", "ion", 734], ["KCl", "kalijev klorid", "ion", 771], ["NaBr", "natrijev bromid", "ion", 747],
+  ["KI", "kalijev jodid", "ion", 681], ["LiF", "litijev fluorid", "ion", 848], ["NaF", "natrijev fluorid", "ion", 996], ["CaCl2", "kalcijev klorid", "ion", 775],
+  ["MgCl2", "magnezijev klorid", "ion", 714], ["KNO3", "kalijev nitrat", "ion", 334, "kovina in večatomni ion NO₃⁻, v mreži so ioni K⁺ in NO₃⁻"],
+  ["Na2SO4", "natrijev sulfat", "ion", 884, "kovina in večatomni ion SO₄²⁻, v mreži so ioni Na⁺ in SO₄²⁻"], ["MgO", "magnezijev oksid", "ion", 2852], ["Al2O3", "aluminijev oksid", "ion", 2072],
+  ["CaCO3", "kalcijev karbonat", "ion", null, "kovina in večatomni ion CO₃²⁻, v mreži so ioni Ca²⁺ in CO₃²⁻"],
+  ["NH4Cl", "amonijev klorid", "ion", null, "same nekovine, a z ionom NH₄⁺: v mreži so ioni NH₄⁺ in Cl⁻"],
+  ["H2O", "led", "mol", 0], ["I2", "jod", "mol", 114], ["C12H22O11", "saharoza", "mol", 186], ["C6H12O6", "glukoza", "mol", 146], ["C10H8", "naftalen", "mol", 80],
+  ["P4", "beli fosfor", "mol", 44], ["S8", "žveplo", "mol", 115], ["CO2", "suhi led", "mol", null],
+  ["C", "diamant", "kov", null], ["C", "grafit", "kov", null], ["Si", "silicij", "kov", 1414], ["SiO2", "kremen", "kov", 1700], ["SiC", "karborund", "kov", null],
+  ["Cu", "baker", "met", 1085], ["Al", "aluminij", "met", 660], ["Fe", "železo", "met", 1538], ["Na", "natrij", "met", 98], ["Zn", "cink", "met", 420],
+  ["Ag", "srebro", "met", 962], ["Sn", "kositer", "met", 232], ["W", "volfram", "met", 3422], ["Mg", "magnezij", "met", 650],
+];
+const krSn = (s) => `${s[1]} ($${sp(s[0])}$)`;
+const krU = (s) => `${s[1]} (${spU(s[0])})`;
+const krMp = (s) => (s[0] === "SiO2" ? `okoli $${qty(s[3], "°C")}$` : `$${qty(s[3], "°C")}$`);
+// Trditve o vrstah kristalov: vsaka velja le za svojo vrsto.
+const KR_TRD = [
+  { ion: "V mrežnih točkah so kationi in anioni, drži jih ionska vez.", mol: "V mrežnih točkah so molekule, med njimi delujejo medmolekulske sile.", kov: "V mrežnih točkah so atomi, s kovalentnimi vezmi povezani v eno samo mrežo.", met: "V mrežnih točkah so kationi, med njimi se gibljejo prosti elektroni." },
+  { ion: "Trden ne prevaja toka, talina ga prevaja; je trd in krhek.", mol: "Je mehak in ima nizko tališče; toka ne prevaja niti kot talina.", kov: "Je zelo trd (razen grafita) in ima zelo visoko tališče; talina toka ne prevaja.", met: "Tok prevaja že kot trdna snov in je kovna." },
+];
+// Koordinacijska števila iz lekcije: [vprašanje, kristal (TeX), KŠ, tipične napake, razlaga]
+const KR_KS = [
+  ["Koliko najbližjih ionov $\\mathrm{Cl^-}$ obdaja vsak ion $\\mathrm{Na^+}$ v kristalu natrijevega klorida?", "\\mathrm{NaCl}", 6, [[8, "Osem sosedov ima Cs⁺ v cezijevem kloridu, ne Na⁺."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."], [4, "Štirje sosedi so le v eni ravnini; po en Cl⁻ je še pred njo in za njo."]], "Vsak $\\mathrm{Na^+}$ ima šest najbližjih $\\mathrm{Cl^-}$: levo, desno, zgoraj, spodaj, spredaj in zadaj."],
+  ["Koliko najbližjih ionov $\\mathrm{Na^+}$ obdaja vsak ion $\\mathrm{Cl^-}$ v kristalu natrijevega klorida?", "\\mathrm{NaCl}", 6, [[8, "Osem sosedov imajo ioni v cezijevem kloridu, ne v NaCl."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."], [4, "Štirje sosedi so le v eni ravnini; po en Na⁺ je še pred njo in za njo."]], "Mreža $\\mathrm{NaCl}$ je enaka z vidika obeh ionov: tudi vsak $\\mathrm{Cl^-}$ ima šest sosedov $\\mathrm{Na^+}$."],
+  ["Koliko najbližjih ionov $\\mathrm{Cl^-}$ obdaja vsak ion $\\mathrm{Cs^+}$ v kristalu cezijevega klorida?", "\\mathrm{CsCl}", 8, [[6, "Šest sosedov ima Na⁺ v NaCl; Cs⁺ je večji in ima več sosedov."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."], [12, "Dvanajst sosedov ima atom v tesnem skladu kovine."]], "$\\mathrm{Cs^+}$ sedi v središču kocke, v njenih osmih ogliščih so ioni $\\mathrm{Cl^-}$."],
+  ["Koliko najbližjih ionov $\\mathrm{Cs^+}$ obdaja vsak ion $\\mathrm{Cl^-}$ v kristalu cezijevega klorida?", "\\mathrm{CsCl}", 8, [[6, "Šest sosedov imajo ioni v NaCl, ne v CsCl."], [1, "Formula pove razmerje ionov 1 : 1, ne števila sosedov."]], "Tudi vsak $\\mathrm{Cl^-}$ sedi v središču kocke iz osmih $\\mathrm{Cs^+}$."],
+  ["Baker ima kovinsko mrežo s tesnim skladom atomov. Koliko najbližjih sosedov ima vsak atom bakra?", "\\text{baker}", 12, [[8, "Osem sosedov imata železo in natrij, ki sta zložena manj tesno."], [6, "Šest sosedov ima ion v NaCl; v tesnem skladu jih je več."]], "V tesnem skladu ima vsak atom $12$ sosedov: $6$ v svoji plasti, po $3$ v plasti nad njo in pod njo."],
+  ["Aluminij ima kovinsko mrežo s tesnim skladom atomov. Koliko najbližjih sosedov ima vsak atom aluminija?", "\\text{aluminij}", 12, [[8, "Osem sosedov imata železo in natrij, ki sta zložena manj tesno."], [6, "Šest sosedov ima ion v NaCl; v tesnem skladu jih je več."]], "V tesnem skladu ima vsak atom $12$ sosedov: $6$ v svoji plasti, po $3$ v plasti nad njo in pod njo."],
+  ["V kristalu železa sedi vsak atom v središču kocke, v ogliščih kocke pa so enaki atomi železa. Koliko najbližjih sosedov ima atom železa?", "\\text{železo}", 8, [[12, "Dvanajst sosedov je v tesnem skladu (baker); železo je zloženo manj tesno."], [6, "Kocka ima šest ploskev, a sosedi so v njenih ogliščih."]], "Kocka ima osem oglišč, zato ima atom v središču osem sosedov, kot $\\mathrm{Cs^+}$ v $\\mathrm{CsCl}$."],
+  ["V kristalu natrija sedi vsak atom v središču kocke, v ogliščih kocke pa so enaki atomi natrija. Koliko najbližjih sosedov ima atom natrija?", "\\text{natrij}", 8, [[12, "Dvanajst sosedov je v tesnem skladu (baker); natrij je zložen manj tesno."], [6, "Kocka ima šest ploskev, a sosedi so v njenih ogliščih."]], "Kocka ima osem oglišč, zato ima atom v središču osem sosedov."],
+  ["S koliko sosednjimi atomi je s kovalentno vezjo povezan vsak atom ogljika v diamantu?", "\\text{diamant}", 4, [[3, "Tri sosede ima atom ogljika v plasti grafita."], [8, "Osem sosedov ima ion v CsCl; ogljik tvori štiri vezi."]], "Ogljik ima štiri valenčne elektrone in tvori štiri vezi, sosedi so razporejeni v tetraeder."],
+  ["S koliko sosednjimi atomi je s kovalentno vezjo povezan vsak atom ogljika v plasti grafita?", "\\text{grafit}", 3, [[4, "Štiri sosede ima atom v diamantu; v grafitu četrti elektron ni v vezi."], [6, "Šestkotnik ima šest oglišč, a vsak atom je vezan le s tremi sosedi."]], "V grafitu ogljik tri elektrone porabi za vezi s tremi sosedi v plasti, četrti se giblje vzdolž plasti."],
+];
+const KR_AMORF = ["okensko steklo", "trd bonbon iz hitro ohlajene taline sladkorja", "plastični lonček za jogurt"];
+const KR_KRIST = ["kuhinjska sol", "kristalni sladkor", "kremenov pesek", "led", "bakrena žica", "jod"];
+// Polmeri ionov (pm, KŠ 6) in spojine, pri katerih se napoved iz razmerja polmerov ujema z dejansko mrežo.
+// Izpuščene izjeme: KCl (0,762), RbBr, NaF, SrO (napoved KŠ 8, dejansko NaCl), LiBr, MgS (pod 0,414, dejansko NaCl).
+const KR_CAT = { "Li^+": [76, "litijev"], "Na^+": [102, "natrijev"], "K^+": [138, "kalijev"], "Rb^+": [152, "rubidijev"], "Cs^+": [167, "cezijev"], "Mg^2+": [72, "magnezijev"], "Ca^2+": [100, "kalcijev"], "Zn^2+": [74, "cinkov"], "Be^2+": [45, "berilijev"] };
+const KR_AN = { "F^-": [133, "fluorid"], "Cl^-": [181, "klorid"], "Br^-": [196, "bromid"], "I^-": [220, "jodid"], "O^2-": [140, "oksid"], "S^2-": [184, "sulfid"] };
+// [formula, kation, anion, dejansko KŠ kationa]
+const KR_RR = [
+  ["NaCl", "Na^+", "Cl^-", 6], ["NaBr", "Na^+", "Br^-", 6], ["NaI", "Na^+", "I^-", 6], ["LiF", "Li^+", "F^-", 6], ["MgO", "Mg^2+", "O^2-", 6], ["CaO", "Ca^2+", "O^2-", 6],
+  ["CaS", "Ca^2+", "S^2-", 6], ["KBr", "K^+", "Br^-", 6], ["KI", "K^+", "I^-", 6], ["RbI", "Rb^+", "I^-", 6],
+  ["CsCl", "Cs^+", "Cl^-", 8], ["CsBr", "Cs^+", "Br^-", 8], ["CsI", "Cs^+", "I^-", 8], ["ZnS", "Zn^2+", "S^2-", 4], ["BeO", "Be^2+", "O^2-", 4],
+];
+const krRR = (e) => ({ F: e[0], c: e[1], a: e[2], ks: e[3], rc: KR_CAT[e[1]][0], ra: KR_AN[e[2]][0], ime: `${KR_CAT[e[1]][1]} ${KR_AN[e[2]][1]}` });
+const krMeja = (x) => (x < 0.414 ? `manjše od $0{,}414$` : x <= 0.732 ? `med $0{,}414$ in $0{,}732$` : `večje od $0{,}732$`);
+const KR_RR_F = ["\\dfrac{r_+}{r_-} < 0{,}414:\\ \\text{KŠ } 4", "0{,}414 \\le \\dfrac{r_+}{r_-} \\le 0{,}732:\\ \\text{KŠ } 6", "\\dfrac{r_+}{r_-} > 0{,}732:\\ \\text{KŠ } 8"];
+const KR_MR = { 4: "KŠ 4: kation ima štiri sosede (kot cink v ZnS)", 6: "KŠ 6: mreža kot pri NaCl", 8: "KŠ 8: mreža kot pri CsCl", 12: "KŠ 12: tesni sklad kot pri bakru" };
+// Neznana snov iz lastnosti: [formula, ime, vrsta, tališče (null: diamant), prevodnost, topnost v vodi]
+const KR_PROF = [
+  ["KBr", "kalijev bromid", "ion", 734, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["CaCl2", "kalcijev klorid", "ion", 775, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["KNO3", "kalijev nitrat", "ion", 334, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["Na2SO4", "natrijev sulfat", "ion", 884, "trdna ne prevaja toka, talina in vodna raztopina ga prevajata", "v vodi se dobro raztopi"],
+  ["CaF2", "kalcijev fluorid", "ion", 1418, "trdna ne prevaja toka, talina ga prevaja", "v vodi se skoraj ne raztopi"],
+  ["C6H12O6", "glukoza", "mol", 146, "ne prevaja toka ne trdna ne kot talina, tudi vodna raztopina ne", "v vodi se dobro raztopi"],
+  ["C10H8", "naftalen", "mol", 80, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
+  ["I2", "jod", "mol", 114, "ne prevaja toka ne trdna ne kot talina", "v vodi se zelo slabo raztopi"],
+  ["S8", "žveplo", "mol", 115, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
+  ["SiO2", "kremen", "kov", 1700, "ne prevaja toka ne trdna ne kot talina", "v vodi se ne raztopi"],
+  ["C", "diamant", "kov", null, "trdna ne prevaja toka", "v vodi se ne raztopi"],
+  ["Al", "aluminij", "met", 660, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Au", "zlato", "met", 1064, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Ag", "srebro", "met", 962, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Pb", "svinec", "met", 327, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+  ["Cu", "baker", "met", 1085, "prevaja tok že kot trdna snov in tudi kot talina", "v vodi se ne raztopi"],
+];
+const KR_MEH = { ion: "pri udarcu se zdrobi", kov: "je zelo trda", met: "pri udarcu se ukrivi, ne zdrobi" };
+const KR_PREP = { ion: "trden ne prevaja, talina prevaja, tališče visoko", mol: "nizko tališče, ne prevaja niti kot talina", kov: "zelo visoko tališče, ne prevaja niti kot talina", met: "prevaja že kot trdna snov" };
+const KR_ZAKAJ_P = {
+  ion: "Tok prevaja šele talina ali raztopina: ioni se gibljejo šele, ko mreža razpade.",
+  mol: "Ne prevaja in ima nizko tališče: pri taljenju premagamo le medmolekulske sile.",
+  kov: "Ne prevaja in ima zelo visoko tališče: trgajo se kovalentne vezi skozi vso mrežo.",
+  met: "Tok prevaja že trdna snov: prosti elektroni se gibljejo po vsej mreži.",
+};
+const KR_PREV = { ion: "Trdna ne prevaja, talina prevaja.", met: "Prevaja trdna in tudi talina.", ne: "Ne prevaja ne trdna ne talina.", x: "Trdna prevaja, talina ne." };
+const KR_PREV_Z = { ion: "ioni so v trdni snovi pritrjeni na mesta v mreži, v talini se gibljejo", met: "prosti elektroni se gibljejo v trdni snovi in v talini", mol: "v njem ni ne ionov ne prostih elektronov", kov: "vsi valenčni elektroni so v kovalentnih vezeh, ionov ni" };
+const KR_DG = [
+  { q: "Katera trditev o diamantu je pravilna?", ok: "Vsak atom ogljika je s kovalentnimi vezmi povezan s štirimi sosedi, zato je diamant izjemno trd.", wrong: [["Diamant prevaja električni tok, ker ima vsak atom en prost elektron.", "Vsi štirje valenčni elektroni so v vezeh, zato diamant toka ne prevaja."], ["Diamant je zgrajen iz plasti, ki drsijo druga ob drugi.", "Plasti ima grafit; diamant je povezan v vseh treh smereh."], ["Diamant je molekulski kristal iz majhnih molekul ogljika.", "V diamantu ni molekul: vsi atomi so povezani v eno mrežo."]], sol: ["V diamantu ima vsak atom C štiri sosede, razporejene v tetraeder (KŠ $4$).", "Mreža je v vseh treh smereh povezana z močnimi kovalentnimi vezmi, zato je diamant izjemno trd."] },
+  { q: "Grafitno palčko lahko uporabimo kot elektrodo, ker prevaja električni tok. Kaj omogoča prevodnost grafita?", ok: "Vsak atom C tri elektrone porabi za vezi, četrti se giblje vzdolž plasti.", wrong: [["Grafit je kovina.", "Grafit je ogljik, nekovina; prevaja zaradi gibljivih elektronov v plasteh."], ["V grafitu so ioni ogljika, ki se gibljejo.", "Grafit je iz atomov, ne iz ionov."], ["Med plastmi so ujete molekule vode, ki prevajajo.", "Tok prevajajo gibljivi elektroni v plasteh, ne voda."]], sol: ["Ogljik ima štiri valenčne elektrone; v grafitu je vezan le s tremi sosedi v plasti.", "Četrti elektron ni v vezi in se giblje vzdolž plasti, zato grafit prevaja tok."] },
+  { q: "Zakaj je grafit mehak in spolzek, da ga lahko uporabimo kot mazivo?", ok: "Med plastmi delujejo le šibke sile, zato plasti drsijo druga ob drugi.", wrong: [["Vezi med atomi v plasti so šibke.", "Vezi v plasti so močne kovalentne vezi; šibke so le sile med plastmi."], ["Grafit je molekulski kristal iz majhnih molekul.", "Plast grafita je velika mreža atomov, ne majhna molekula."], ["Prosti elektroni v grafitu zmanjšajo trenje.", "Prosti elektroni pojasnijo prevodnost, ne mehkobe."]], sol: ["Plasti so $335\\ \\mathrm{pm}$ narazen, med njimi delujejo le šibke sile.", "Plasti zato drsijo druga ob drugi: grafit je mehak, svinčnik pušča sled."] },
+  { q: "Diamant in grafit sta zgrajena iz istega elementa, a imata različno mrežo. Kako imenujemo ta pojav?", ok: "alotropija", wrong: [["izotopija", "Izotopi se razlikujejo po številu nevtronov; diamant in grafit se razlikujeta po razporedu atomov."], ["izomerija", "Izomerija velja za spojine z enako molekulsko formulo; tu gre za element."], ["amorfnost", "Diamant in grafit sta oba kristala, ne amorfni snovi."]], sol: ["Če element obstaja v več oblikah z različnim razporedom atomov, je to alotropija.", "Diamant in grafit sta alotropski modifikaciji ogljika."] },
+  { q: "Za katero uporabo je primeren grafit, diamant pa ne?", ok: "za elektrode in mazivo", wrong: [["za rezila za steklo", "Za rezanje stekla potrebujemo trdoto diamanta."], ["za brusne plošče za nože", "Brus mora biti zelo trd: uporabimo diamant."], ["za nakit", "Za nakit uporabljamo diamant."]], sol: ["Grafit prevaja tok in je spolzek, ker plasti drsijo.", "Zato je primeren za elektrode in mazivo, diamant pa ne prevaja in je trd."] },
+];
+const KR_ZAKAJ = [
+  { q: "V žveplu ($\\mathrm{S_8}$) in v siliciju ($\\mathrm{Si}$) so atomi povezani s kovalentnimi vezmi. Zakaj se žveplo stali že pri $115\\ {}^\\circ\\mathrm{C}$, silicij pa šele pri $1414\\ {}^\\circ\\mathrm{C}$?", ok: "V žveplu so kovalentne vezi le znotraj molekul S₈, pri taljenju premagamo šibke sile med molekulami; v siliciju trgamo kovalentne vezi skozi vso mrežo.", wrong: [["Vezi S–S so šibkejše od vezi Si–Si.", "Pri taljenju žvepla se vezi S–S sploh ne pretrgajo; premagamo le sile med molekulami."], ["Silicij je kovina, žveplo nekovina.", "Silicij tvori kovalentni kristal, ni kovina."], ["Žveplo je ionski kristal.", "Žveplo je iz molekul S₈, ionov v njem ni."]], gv: ["t_\\mathrm{tal}(\\mathrm{S_8}) = 115\\ {}^\\circ\\mathrm{C}", "t_\\mathrm{tal}(\\mathrm{Si}) = 1414\\ {}^\\circ\\mathrm{C}"], sol: ["Žveplo je molekulski kristal: med molekulami $\\mathrm{S_8}$ delujejo šibke sile.", "Silicij je kovalentni kristal: pri taljenju je treba trgati kovalentne vezi."] },
+  { q: "Ogljikov dioksid je pri sobni temperaturi plin, kremen ($\\mathrm{SiO_2}$) pa se stali šele pri okoli $1700\\ {}^\\circ\\mathrm{C}$. Zakaj?", ok: "CO₂ je iz majhnih molekul s šibkimi medmolekulskimi silami, kremen pa je kovalentni kristal brez molekul.", wrong: [["Vez C=O je šibkejša od vezi Si–O.", "Ko CO₂ preide v plin, se vezi C=O ne pretrgajo; premagamo le sile med molekulami."], ["Kremen je ionski kristal.", "Silicij in kisik sta nekovini; kremen je kovalentni kristal."], ["Molekula SiO₂ je težja od molekule CO₂, zato so sile med njimi močnejše.", "Kremen nima molekul SiO₂: formula pove le razmerje atomov."]], gv: ["t_\\mathrm{tal}(\\mathrm{SiO_2}) = 1700\\ {}^\\circ\\mathrm{C}"], sol: ["V kremenu je vsak Si vezan na štiri O, vsak O na dva Si: ena sama mreža.", "$\\mathrm{CO_2}$ je iz molekul; med njimi delujejo le šibke sile."] },
+  { ion: true },
+  { q: "Zakaj kovine prevajajo električni tok že kot trdne snovi?", ok: "Med kationi v mreži se gibljejo prosti elektroni.", wrong: [["V kovini se gibljejo kationi in anioni.", "V kovini ni anionov, kationi pa ostanejo na mestih v mreži."], ["Kovine so pri sobni temperaturi delno stopljene.", "Tudi volfram, ki se tali pri 3422 °C, prevaja: prevajajo prosti elektroni."], ["Elektroni se gibljejo le po površini kovine.", "Prosti elektroni se gibljejo po vsem kristalu."]], gv: ["\\text{kristal} = \\text{kovinski}"], sol: ["V kovinskem kristalu so kationi na mestih v mreži.", "Med njimi se gibljejo prosti elektroni, ki prenašajo naboj."] },
+  { q: "Zakaj ima $\\mathrm{Cs^+}$ v cezijevem kloridu osem sosedov $\\mathrm{Cl^-}$, $\\mathrm{Na^+}$ v natrijevem kloridu pa le šest?", ok: "Ion Cs⁺ je večji od Na⁺, zato se okoli njega zvrsti več anionov, ki se ga še dotikajo.", wrong: [["Cs⁺ ima večji naboj kot Na⁺.", "Oba iona imata naboj 1+."], ["V CsCl je razmerje ionov 1 : 8.", "Razmerje ionov je v obeh kloridih 1 : 1; KŠ ni razmerje ionov."], ["Ion Cl⁻ je v CsCl manjši kot v NaCl.", "Polmer Cl⁻ je v obeh kristalih 181 pm; razlika je v kationu."]], gv: ["\\text{kristala} = \\mathrm{CsCl},\\ \\mathrm{NaCl}"], sol: ["$r(\\mathrm{Cs^+}) = 167\\ \\mathrm{pm}$, $r(\\mathrm{Na^+}) = 102\\ \\mathrm{pm}$: večji kation ima prostor za več anionov.", "Razmerje polmerov je v $\\mathrm{CsCl}$ večje od $0{,}732$ (KŠ $8$), v $\\mathrm{NaCl}$ med $0{,}414$ in $0{,}732$ (KŠ $6$)."] },
+  { q: "Trd bonbon (hitro ohlajena talina sladkorja) se pri segrevanju mehča postopoma, kristalni sladkor pa ima ostro tališče. Zakaj?", ok: "V bonbonu so molekule razporejene neurejeno, zato sile med njimi niso vse enako močne.", wrong: [["Bonbon je iz drugih molekul kot kristalni sladkor.", "Molekule so enake; razlikuje se njihov razpored."], ["V bonbonu so ioni, v sladkorju molekule.", "Oba sta iz molekul sladkorja."], ["Kristalni sladkor je kovalentni kristal.", "Sladkor je molekulski kristal; ostro tališče ima, ker so molekule urejene."]], gv: ["\\text{snovi} = \\text{trd bonbon, kristalni sladkor}"], sol: ["Bonbon je amorfen: molekule so obtičale v neredu.", "Šibkejše povezave popustijo prej, močnejše pozneje, zato se mehča postopoma. V kristalu so vse enake in popustijo hkrati."] },
+];
+const krPerm = (a) => [[a[0], a[1], a[2]], [a[0], a[2], a[1]], [a[1], a[0], a[2]], [a[1], a[2], a[0]], [a[2], a[0], a[1]], [a[2], a[1], a[0]]];
+
+const genKristali = {
+  id: "dod-kem-ss-1-kristali-trdne-snovi",
+  topics: ["KEM-SS-1/kristali-in-trdne-snovi"],
+  gen(level, r) {
+    const name = nm(r);
+    // Razmerje polmerov: kation v števec (naloga včasih najprej našteje anion).
+    const rrTask = (e, ask) => {
+      const x = e.rc / e.ra;
+      const opis = r.pick([
+        `Polmer iona $${sp(e.c)}$ je $${qty(e.rc, "pm")}$, polmer iona $${sp(e.a)}$ pa $${qty(e.ra, "pm")}$.`,
+        `${cap(e.ime)} ($${sp(e.F)}$) je zgrajen iz ionov $${sp(e.a)}$ s polmerom $${qty(e.ra, "pm")}$ in $${sp(e.c)}$ s polmerom $${qty(e.rc, "pm")}$.`,
+      ]);
+      const given = [`r(${sp(e.c)}) = ${qty(e.rc, "pm")}`, `r(${sp(e.a)}) = ${qty(e.ra, "pm")}`];
+      const korak = [`Kation je $${sp(e.c)}$, anion $${sp(e.a)}$; polmer kationa gre v števec.`, `$\\dfrac{r_+}{r_-} = \\dfrac{${e.rc}\\ \\mathrm{pm}}{${e.ra}\\ \\mathrm{pm}} ${res(x, 3)}$`, `Razmerje je ${krMeja(x)}, zato je KŠ kationa $${e.ks}$.`];
+      if (ask === "x") {
+        return mk(
+          `${opis} Izračunaj razmerje polmerov $r_+/r_-$ za ${e.ime}. ${zaokr(3)}`,
+          num(x, null, 3, [[e.ra / e.rc, "Obrnil si razmerje: polmer kationa gre v števec."], [e.rc / (e.rc + e.ra), "Deli s polmerom aniona, ne z vsoto polmerov."]]),
+          "Polmer kationa deli s polmerom aniona; enoti se pokrajšata.",
+          given, ["r_+/r_-"], ["\\text{razmerje polmerov} = \\dfrac{r_+}{r_-}"], korak
+        );
+      }
+      const others = [4, 6, 8].filter((k) => k !== e.ks);
+      const zakaj = `Razmerje ${tx(x, 3)} je ${krMeja(x)}, zato je KŠ ${e.ks}.`;
+      if (ask === "ks") {
+        return mk(
+          `${opis} Iz razmerja polmerov napovej koordinacijsko število kationa za ${e.ime}.`,
+          num(e.ks, null, null, others.map((k) => [k, zakaj])),
+          "Izračunaj $r_+/r_-$ (kation v števec) in ga primerjaj z mejama $0{,}414$ in $0{,}732$.",
+          given, [T("KŠ kationa")], KR_RR_F, korak
+        );
+      }
+      return mk(
+        `${opis} Kakšno mrežo napoveš iz razmerja polmerov za ${e.ime}?`,
+        mc(r, KR_MR[e.ks], [...others, 12].map((k) => [KR_MR[k], k === 12 ? "Dvanajst sosedov imajo enaki atomi v tesnem skladu kovine, ne ionski kristal." : zakaj])),
+        "Izračunaj $r_+/r_-$ (kation v števec) in ga primerjaj z mejama $0{,}414$ in $0{,}732$.",
+        given, [T("tip mreže")], KR_RR_F, korak
+      );
+    };
+    // Razvrščanje po tališču: ena molekulska, ena ionska (pod 1000 °C) in ena kovalentna snov.
+    const orderTask = (up) => {
+      const pickT = (t, f) => r.pick(KR_SNOVI.filter((s) => s[2] === t && s[3] != null && f(s)));
+      const m = pickT("mol", () => true), i = pickT("ion", (s) => s[3] < 1000), k = pickT("kov", () => true);
+      const ok = up ? [m, i, k] : [k, i, m];
+      const shown = r.shuffle(ok);
+      const sep = up ? " < " : " > ";
+      const lab = (p) => p.map((s) => spU(s[0])).join(sep);
+      const wrongs = r.shuffle(krPerm(ok).slice(1)).slice(0, 3).map((p) => {
+        const molOk = up ? p[0] === m : p[2] === m;
+        const why = molOk
+          ? `${cap(krU(k))} je kovalentni kristal: pri taljenju se trgajo kovalentne vezi skozi vso mrežo, zato ima najvišje tališče.`
+          : `${cap(krU(m))} je molekulski kristal: pri taljenju premagamo le medmolekulske sile, zato ima najnižje tališče.`;
+        return [lab(p), why];
+      });
+      return mk(
+        `Razvrsti snovi od ${up ? "najnižjega do najvišjega" : "najvišjega do najnižjega"} tališča: ${krSn(shown[0])}, ${krSn(shown[1])} in ${krSn(shown[2])}.`,
+        mc(r, lab(ok), wrongs),
+        "Določi vrsto kristala vsake snovi: molekulski ima nizko, ionski visoko, kovalentni zelo visoko tališče.",
+        [`\\text{snovi} = ${shown.map((s) => sp(s[0])).join(",\\ ")}`], [T("vrstni red tališč")], [T("molekulski < ionski < kovalentni kristal")],
+        [`${cap(krSn(m))}: molekulski kristal, tališče ${krMp(m)}.`, `${cap(krSn(i))}: ionski kristal, tališče ${krMp(i)}.`, `${cap(krSn(k))}: kovalentni kristal, tališče ${krMp(k)}.`, `Vrstni red: $${ok.map((s) => sp(s[0])).join(sep)}$.`]
+      );
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 1, 2, 2, 3]);
+      if (k === 0) {
+        const s = r.pick(KR_SNOVI);
+        const why = `${cap(krU(s))}: ${s[4] || KR_RAZLOG[s[2]]}.`;
+        return concept(r, {
+          q: r.pick([`Kakšen kristal tvori ${krSn(s)}?`, `${name} ${g(name, "razvršča", "razvršča")} trdne snovi po vrsti kristala. Kam ${g(name, "uvrsti", "uvrsti")} ${krSn(s)}?`]),
+          ok: KR_T[s[2]],
+          wrong: Object.keys(KR_T).filter((x) => x !== s[2]).map((x) => [KR_T[x], why]),
+          hint: "Same kovine: kovinski. Kovina z nekovino ali ion NH₄⁺: ionski. Same nekovine: molekulski, razen C, Si, SiO₂ in SiC (kovalentni).",
+          given: [`\\text{snov} = ${sp(s[0])}`], find: [T("vrsta kristala")],
+          formula: [T("kovina: kovinski; kovina z nekovino: ionski; nekovine: molekulski"), "\\text{izjeme } \\mathrm{C},\\ \\mathrm{Si},\\ \\mathrm{SiO_2},\\ \\mathrm{SiC}:\\ \\text{kovalentni}"],
+          sol: [why, `${cap(s[1])} tvori ${KR_T[s[2]]}.`],
+        });
+      }
+      if (k === 1) {
+        const set = r.pick(KR_TRD);
+        const t = r.pick(Object.keys(KR_T));
+        return concept(r, {
+          q: `Katera trditev velja za ${KR_T[t]}?`,
+          ok: set[t],
+          wrong: Object.keys(KR_T).filter((x) => x !== t).map((x) => [set[x], `To velja za ${KR_T[x]}.`]),
+          hint: "Pomisli, kateri delci so v mrežnih točkah in kaj jih drži skupaj; iz tega sledijo lastnosti.",
+          given: [`\\text{kristal} = \\text{${KR_T[t]}}`], find: [T("pravilna trditev")],
+          sol: [`${cap(KR_T[t])}: ${set[t][0].toLowerCase() + set[t].slice(1)}`],
+        });
+      }
+      if (k === 2) {
+        const [q, kr, ks, ms, sol] = r.pick(KR_KS);
+        return mk(
+          q,
+          num(ks, null, null, ms),
+          "Koordinacijsko število je število najbližjih sosedov delca; ni povezano z indeksi v formuli.",
+          [`\\text{kristal} = ${kr}`], [T("KŠ")], [T("KŠ = število najbližjih sosedov delca")],
+          [sol, `KŠ je $${ks}$.`]
+        );
+      }
+      const v = r.int(0, 2);
+      if (v === 0) {
+        const ok = r.pick(KR_AMORF);
+        const kr = r.shuffle(KR_KRIST).slice(0, 3);
+        return concept(r, {
+          q: "Katera od naštetih trdnih snovi je amorfna?",
+          ok,
+          wrong: kr.map((x) => [x, `${cap(x)} je kristal: delci so urejeni v mrežo in snov ima ostro tališče.`]),
+          hint: "Amorfna snov nima urejene mreže; nastane npr. s hitrim ohlajanjem taline.",
+          given: [`\\text{snovi} = \\text{${[ok, ...kr].sort().join(", ")}}`], find: [T("amorfna snov")],
+          sol: [`${cap(ok)} je amorfna snov: delci so razporejeni neurejeno, kot v zamrznjeni tekočini.`, "Pri segrevanju se mehča postopoma, nima ostrega tališča."],
+        });
+      }
+      if (v === 1) {
+        const ok = r.pick(KR_KRIST);
+        return concept(r, {
+          q: "Katera od naštetih snovi ima ostro tališče?",
+          ok,
+          wrong: KR_AMORF.map((x) => [x, `${cap(x)} je amorfna snov: pri segrevanju se mehča postopoma.`]),
+          hint: "Ostro tališče imajo kristali, v katerih so vsi delci vezani na enak način.",
+          given: [`\\text{snovi} = \\text{${[ok, ...KR_AMORF].sort().join(", ")}}`], find: [T("snov z ostrim tališčem")],
+          sol: [`${cap(ok)} je kristal: delci so urejeni v mrežo in popustijo pri isti temperaturi.`, "Steklo, trd bonbon in plastika so amorfni, zato se mehčajo postopoma."],
+        });
+      }
+      const am = r.pick(KR_AMORF);
+      return concept(r, {
+        q: `Kaj se zgodi, ko segrevamo ${am}?`,
+        ok: "Mehča se postopoma, ker povezave med neurejenimi delci niso enako močne.",
+        wrong: [["Stali se pri točno določeni temperaturi.", "Ostro tališče imajo kristali; ta snov je amorfna."], ["Najprej razpade na atome, nato se stali.", "Pri mehčanju se delci le začnejo premikati, snov ne razpade na atome."], ["Pri segrevanju se ne spremeni, ker je trdna snov.", "Tudi amorfna snov se pri segrevanju zmehča."]],
+        hint: "Ali so delci v tej snovi urejeni v mrežo?",
+        given: [`\\text{snov} = \\text{${am}}`], find: [T("obnašanje pri segrevanju")],
+        sol: [`${cap(am)} je amorfna snov: delci niso urejeni v mrežo.`, "Šibkejše povezave popustijo prej, močnejše pozneje, zato se snov mehča postopoma."],
+      });
+    }
+    if (level === 2) {
+      const k = r.pick([0, 0, 1, 1, 2, 2, 3]);
+      if (k === 0) return orderTask(true);
+      if (k === 1) return rrTask(krRR(r.pick(KR_RR)), "x");
+      if (k === 2) {
+        const [F, ime, t, mp, prev, top] = r.pick(KR_PROF);
+        const mpTxt = mp == null ? `ne stali se niti pri $${qty(3500, "°C")}$` : `tali se pri ${F === "SiO2" ? "okoli " : ""}$${qty(mp, "°C")}$`;
+        const meh = KR_MEH[t] ? `; ${KR_MEH[t]}` : "";
+        return concept(r, {
+          q: `${name} ${g(name, "je preiskal", "je preiskala")} neznano trdno snov X: ${mpTxt}; ${prev}; ${top}${meh}. Kakšen kristal tvori snov X?`,
+          ok: KR_T[t],
+          wrong: Object.keys(KR_T).filter((x) => x !== t).map((x) => [KR_T[x], `${cap(KR_T[x])}: ${KR_PREP[x]}. Podatki se ne ujemajo.`]),
+          hint: "Najprej poglej prevodnost: trdna prevaja – kovinski; le talina ali raztopina – ionski; ne prevaja – odloči tališče.",
+          given: [mp == null ? `\\text{tališče} = \\text{nad } ${qty(3500, "°C")}` : `t_\\mathrm{tal} = ${qty(mp, "°C")}`], find: [T("vrsta kristala")],
+          formula: [T("prevaja trden: kovinski; le talina: ionski; ne prevaja: molekulski ali kovalentni")],
+          sol: [KR_ZAKAJ_P[t], `Snov X je ${KR_T[t]}, na primer ${ime} ($${sp(F)}$).`],
+        });
+      }
+      const c = r.pick(KR_DG);
+      return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Primerjaj, s koliko sosedi je vezan atom ogljika v diamantu in v grafitu.", given: ["\\text{snovi} = \\text{diamant, grafit}"], find: [T("pravilni odgovor")], sol: c.sol });
+    }
+    const k = r.pick([0, 0, 1, 2, 3, 3, 4]);
+    if (k === 0) return rrTask(krRR(r.pick(KR_RR)), "ks");
+    // NaCl, CsCl in ZnS izpustimo: njihovo ime je že v besedilu možnosti (»mreža kot pri NaCl«).
+    if (k === 1) return rrTask(krRR(r.pick(KR_RR.filter((e) => !["NaCl", "CsCl", "ZnS"].includes(e[0])))), "mreza");
+    if (k === 2) {
+      // Brez ledu: »talina« ledu je voda, ki jo dijaki poznajo kot (vodovodno) prevodno.
+      const s = r.pick(KR_SNOVI.filter((x) => x[3] != null && x[0] !== "H2O" && (x[2] !== "kov" || x[0] === "SiO2")));
+      const ok = s[2] === "mol" || s[2] === "kov" ? "ne" : s[2];
+      const why = `${cap(krU(s))} je ${KR_T[s[2]]}: ${KR_PREV_Z[s[2]]}.`;
+      return concept(r, {
+        q: `Ali ${krSn(s)} prevaja električni tok kot trdna snov in kot talina?`,
+        ok: KR_PREV[ok],
+        wrong: Object.keys(KR_PREV).filter((x) => x !== ok).map((x) => [KR_PREV[x], why]),
+        hint: "Določi vrsto kristala; tok prevajajo gibljivi ioni ali prosti elektroni.",
+        given: [`\\text{snov} = ${sp(s[0])}`], find: [T("prevodnost trdne snovi in taline")],
+        formula: [T("kovinski: prevaja trden in talina; ionski: le talina; molekulski, kovalentni: ne")],
+        sol: [why, KR_PREV[ok]],
+      });
+    }
+    if (k === 3) {
+      const c = r.pick(KR_ZAKAJ);
+      if (!c.ion) return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Ugotovi, kateri delci so v mreži in katere sile ali vezi je treba premagati.", given: c.gv, find: [T("razlaga")], sol: c.sol });
+      const s = r.pick(KR_SNOVI.filter((x) => x[2] === "ion" && x[3] != null && !x[4]));
+      return concept(r, {
+        q: `Zakaj trden ${s[1]} ($${sp(s[0])}$) ne prevaja električnega toka, njegova talina pa ga prevaja?`,
+        ok: "V trdni snovi so ioni pritrjeni na mesta v mreži, v talini se lahko gibljejo.",
+        wrong: [["Pri taljenju nastanejo prosti elektroni.", "Talina prevaja zaradi gibljivih ionov, ne elektronov."], [`Pri taljenju molekule ${spU(s[0])} razpadejo na ione.`, `${spU(s[0])} nima molekul: ioni so že v trdnem kristalu.`], ["Trdna snov je molekulski kristal, talina pa iz ionov.", "Snov je ionski kristal že v trdnem stanju."]],
+        hint: "Tok prevajajo delci z nabojem, ki se lahko gibljejo.",
+        given: [`\\text{snov} = ${sp(s[0])}`], find: [T("razlaga")],
+        sol: [`$${sp(s[0])}$ je ionski kristal: ioni so že v trdni snovi, a pritrjeni na mesta v mreži.`, "V talini mreža razpade in ioni se gibljejo, zato talina prevaja tok."],
+      });
+    }
+    return orderTask(r.next() < 0.5);
+  },
+};
+
+// =====================================================================
+// Mehanizmi organskih reakcij (KEM-SS-3, lekcija 2026-12)
+// =====================================================================
+const MH_V = { e: "elektrofil", n: "nukleofil", r: "radikal", x: "ni ne elektrofil ne nukleofil ne radikal" };
+const MH_KK = "karbokation: ogljik ima okoli sebe le šest elektronov in elektronski par sprejme";
+const MH_ION = "negativen ion z neveznimi pari, ki elektronski par da";
+// Delci: [TeX, Unicode, vrsta, razlaga]
+const MH_DELCI = [
+  ["\\mathrm{H^+}", "H⁺", "e", "pozitiven ion brez elektronov, ki elektronski par sprejme"],
+  ["\\mathrm{NO_2^+}", "NO₂⁺", "e", "pozitiven ion, ki elektronski par sprejme"],
+  ["\\mathrm{(CH_3)_3C^+}", "(CH₃)₃C⁺", "e", MH_KK], ["\\mathrm{(CH_3)_2CH^+}", "(CH₃)₂CH⁺", "e", MH_KK], ["\\mathrm{CH_3^+}", "CH₃⁺", "e", MH_KK],
+  ["\\mathrm{OH^-}", "OH⁻", "n", MH_ION], ["\\mathrm{CN^-}", "CN⁻", "n", MH_ION], ["\\mathrm{Cl^-}", "Cl⁻", "n", MH_ION], ["\\mathrm{Br^-}", "Br⁻", "n", MH_ION], ["\\mathrm{I^-}", "I⁻", "n", MH_ION],
+  ["\\mathrm{NH_3}", "NH₃", "n", "nevtralna molekula z neveznim parom na dušiku, ki ga da"],
+  ["\\mathrm{H_2O}", "H₂O", "n", "nevtralna molekula z neveznima paroma na kisiku, ki elektronski par da"],
+  ["\\mathrm{HC{\\equiv}C^-}", "HC≡C⁻", "n", "karboanion: ogljik ima nevezni par in ga da"],
+  ["\\mathrm{Cl\\cdot}", "Cl·", "r", "nevtralen atom s sedmimi valenčnimi elektroni, eden je nesparjen"],
+  ["\\mathrm{Br\\cdot}", "Br·", "r", "nevtralen atom s sedmimi valenčnimi elektroni, eden je nesparjen"],
+  ["\\mathrm{{\\cdot}CH_3}", "·CH₃", "r", "metilni radikal: ogljik ima nesparjen elektron"],
+  ["\\mathrm{{\\cdot}CH_2CH_3}", "·CH₂CH₃", "r", "etilni radikal: ogljik ima nesparjen elektron"],
+];
+const MH_NIC = [
+  ["\\mathrm{CH_4}", "CH₄", "x", "molekula brez naboja, neveznega para in nesparjenega elektrona"],
+  ["\\mathrm{C_2H_6}", "C₂H₆", "x", "molekula brez naboja, neveznega para in nesparjenega elektrona"],
+];
+const MH_DELEC_F = [T("pika (nesparjen elektron): radikal"), T("pozitiven naboj ali atom brez okteta: elektrofil"), T("negativen naboj ali nevezni par: nukleofil")];
+// Prekinitev vezi: [vez, kje, pogoji, pogoji (kratko), homolitska?, delec A, delec B, ime B]
+const MH_PREK = [
+  ["\\mathrm{Cl{-}Cl}", "v molekuli klora", "ob svetlobi", "svetloba", true, "Cl", "Cl"],
+  ["\\mathrm{Br{-}Br}", "v molekuli broma", "ob svetlobi", "svetloba", true, "Br", "Br"],
+  ["\\mathrm{C{-}C}", "v etanu ($\\mathrm{CH_3{-}CH_3}$)", "pri zelo visoki temperaturi brez zraka", "visoka temperatura", true, "CH₃", "CH₃"],
+  ["\\mathrm{H{-}Cl}", "v vodikovem kloridu", "v vodi", "voda", false, "H", "Cl", "klor"],
+  ["\\mathrm{H{-}Br}", "v vodikovem bromidu", "v vodi", "voda", false, "H", "Br", "brom"],
+  ["\\mathrm{C{-}Br}", "v 2-bromo-2-metilpropanu ($\\mathrm{(CH_3)_3CBr}$)", "v vodi", "voda", false, "(CH₃)₃C", "Br", "brom"],
+  ["\\mathrm{C{-}Cl}", "v 2-kloro-2-metilpropanu ($\\mathrm{(CH_3)_3CCl}$)", "v vodi", "voda", false, "(CH₃)₃C", "Cl", "klor"],
+];
+const mhRad = (x) => (x === "CH₃" ? "·CH₃" : `${x}·`);
+const MH_HOMO = "Pri homolitski prekinitvi nastaneta nevtralna radikala, ne iona.";
+// Delec na ogljiku po prekinitvi vezi: { q, ok, wrong, gv, sol }
+const mhTerc = (ime, F, X, c, prim, primWhy) => ({
+  q: `${cap(ime)} ($${F}$) daš v vodo. Vez C–${X} se pretrga. Kakšen delec nastane na ogljiku?`,
+  ok: `terciarni karbokation ${c("⁺")}`,
+  wrong: [
+    [`terciarni karboanion ${c("⁻")}`, `${X} je bolj elektronegativen od ogljika in odnese oba elektrona vezi; ogljik ostane pozitiven.`],
+    [`terciarni radikal ${c("·")}`, `V vodi se polarna vez C–${X} pretrga heterolitsko, ne homolitsko.`],
+    [prim, primWhy],
+  ],
+  gv: [`\\text{snov} = \\text{${ime}}`, "\\text{topilo} = \\text{voda}"],
+  sol: [`Vez C–${X} je polarna; v vodi se pretrga heterolitsko. Oba elektrona dobi bolj elektronegativni ${X === "Br" ? "brom" : "klor"}.`, `Na ogljiku, vezanem na tri ogljike, ostane pozitiven naboj: terciarni karbokation ${c("⁺")}.`],
+});
+const mhOdtrg = (rad, ime, F, kje, ok, okWhy, deg, drug, drugWhy) => ({
+  q: `Radikal $${rad}$ odtrga ${ime}u ($${F}$) atom vodika ${kje}. Kakšen delec ostane iz ${ime}a?`,
+  ok: `${deg} radikal ${ok}`,
+  wrong: [
+    [`${deg} karbokation ${ok.replace("·", "⁺")}`, "Radikal odtrga atom vodika z enim elektronom vezi; ogljiku ostane en elektron, naboja ni."],
+    [`${deg} karboanion ${ok.replace("·", "⁻")}`, "Karboanion bi imel na ogljiku elektronski par in naboj −; tu ostane le en elektron."],
+    [drug, drugWhy],
+  ],
+  gv: [`\\text{reagent} = ${rad}`, `\\text{alkan} = \\text{${ime}}`],
+  sol: [`Radikal odtrga atom vodika: vez C–H se pretrga homolitsko, ogljik obdrži en elektron.`, `${okWhy} Nastane ${deg} radikal ${ok}.`],
+});
+const MH_OGLJIK = [
+  mhTerc("2-bromo-2-metilpropan", "\\mathrm{(CH_3)_3CBr}", "Br", (q) => `(CH₃)₃C${q}`, "primarni karbokation (CH₃)₂CH–CH₂⁺", "Pozitiven ostane ogljik, ki je bil vezan na brom; ta je vezan na tri ogljike."),
+  mhTerc("2-kloro-2-metilpropan", "\\mathrm{(CH_3)_3CCl}", "Cl", (q) => `(CH₃)₃C${q}`, "primarni karbokation (CH₃)₂CH–CH₂⁺", "Pozitiven ostane ogljik, ki je bil vezan na klor; ta je vezan na tri ogljike."),
+  mhTerc("2-bromo-2-metilbutan", "\\mathrm{(CH_3)_2CBrCH_2CH_3}", "Br", (q) => `(CH₃)₂C${q}–CH₂–CH₃`, "sekundarni karbokation (CH₃)₂CH–CH⁺–CH₃", "Pozitiven ostane ogljik C2, ki je bil vezan na brom; ta je vezan na tri ogljike."),
+  mhOdtrg("\\mathrm{Br\\cdot}", "2-metilpropan", "\\mathrm{(CH_3)_3CH}", "s srednjega ogljika", "(CH₃)₃C·", "Srednji ogljik je vezan na tri ogljike.", "terciarni", "primarni radikal (CH₃)₂CH–CH₂·", "Vodik je bil odtrgan s srednjega ogljika, ki je vezan na tri ogljike."),
+  mhOdtrg("\\mathrm{Cl\\cdot}", "propan", "\\mathrm{CH_3CH_2CH_3}", "s srednjega ogljika", "(CH₃)₂CH·", "Srednji ogljik je vezan na dva ogljika.", "sekundarni", "primarni radikal CH₃–CH₂–CH₂·", "Vodik je bil odtrgan s srednjega ogljika, ki je vezan na dva ogljika."),
+  mhOdtrg("\\mathrm{Cl\\cdot}", "butan", "\\mathrm{CH_3CH_2CH_2CH_3}", "s končnega ogljika", "CH₃–CH₂–CH₂–CH₂·", "Končni ogljik je vezan le na en ogljik.", "primarni", "sekundarni radikal CH₃–CH₂–CH·–CH₃", "Vodik je bil odtrgan s končnega ogljika, ki je vezan le na en ogljik."),
+  mhOdtrg("\\mathrm{Cl\\cdot}", "2-metilpropan", "\\mathrm{(CH_3)_3CH}", "s skupine $\\mathrm{CH_3}$", "(CH₃)₂CH–CH₂·", "Ogljik skupine CH₃ je vezan le na en ogljik.", "primarni", "terciarni radikal (CH₃)₃C·", "Vodik je bil odtrgan s skupine CH₃, katere ogljik je vezan le na en ogljik."),
+  {
+    q: "Zelo močna baza odtrga etinu ($\\mathrm{HC{\\equiv}CH}$) vodik kot ion $\\mathrm{H^+}$. Kakšen delec ostane na ogljiku?",
+    ok: "karboanion HC≡C⁻",
+    wrong: [["karbokation HC≡C⁺", "Baza odtrga vodik kot ion H⁺ brez elektronov; oba elektrona vezi ostaneta na ogljiku."], ["radikal HC≡C·", "Odide ion H⁺, ne atom H; ogljik obdrži elektronski par."], ["karbokation H₂C=CH⁺", "Baza vodik odvzame, ne doda; nastane anion."]],
+    gv: ["\\text{snov} = \\text{etin}", "\\text{reagent} = \\text{zelo močna baza}"],
+    sol: ["Baza odtrga ion H⁺: vez C–H se pretrga heterolitsko, elektronski par ostane na ogljiku.", "Nastane karboanion HC≡C⁻."],
+  },
+  {
+    q: "Pri zelo visoki temperaturi brez zraka se v etanu ($\\mathrm{CH_3{-}CH_3}$) pretrga vez med ogljikoma. Kakšna delca nastaneta?",
+    ok: "dva metilna radikala ·CH₃",
+    wrong: [["metilni kation CH₃⁺ in metilni anion CH₃⁻", "Nepolarna vez C–C se pri visoki temperaturi pretrga homolitsko; vsak del dobi en elektron."], ["dva metilna kationa CH₃⁺", "Iz nevtralne molekule ne moreta nastati dva kationa; vsak del dobi en elektron vezi."], ["dva etilna radikala ·CH₂CH₃", "Pretrga se vez med ogljikoma, zato vsak del obdrži en ogljik."]],
+    gv: ["\\text{snov} = \\text{etan}", "\\text{pogoji} = \\text{visoka temperatura}"],
+    sol: ["Vez C–C je nepolarna in se pri visoki temperaturi pretrga homolitsko.", "Vsak ogljik dobi en elektron: nastaneta dva metilna radikala ·CH₃."],
+  },
+];
+// Reakcijske sheme: substrat, ime, reagent, pogoji [TeX, Unicode] ali null, produkt, mehanizem
+const MH_PG = {
+  sv: ["\\text{svetloba}", "svetloba"],
+  vt: ["\\text{voda, toplota}", "voda, toplota"],
+  et: ["\\text{etanol, toplota}", "etanol, toplota"],
+  fb: ["\\mathrm{FeBr_3}", "FeBr₃"],
+  fc: ["\\mathrm{FeCl_3}", "FeCl₃"],
+  hs: ["\\text{konc. }\\mathrm{H_2SO_4}", "konc. H₂SO₄"],
+  ks: ["\\mathrm{H^+},\\ \\text{toplota}", "H⁺, toplota"],
+};
+const MH_SHEME = [
+  ["CH4", "metan", "Cl2", "sv", "CH3Cl", "SR"], ["CH3CH3", "etan", "Br2", "sv", "CH3CH2Br", "SR"], ["C6H12", "cikloheksan", "Cl2", "sv", "C6H11Cl", "SR"],
+  ["C6H6", "benzen", "Br2", "fb", "C6H5Br", "SE"], ["C6H6", "benzen", "Cl2", "fc", "C6H5Cl", "SE"], ["C6H6", "benzen", "HNO3", "hs", "C6H5NO2", "SE"],
+  ["CH3CH2Br", "bromoetan", "NaOH", "vt", "CH3CH2OH", "SN"], ["CH3CHBrCH3", "2-bromopropan", "NaOH", "vt", "CH3CH(OH)CH3", "SN"],
+  ["CH3CH2Br", "bromoetan", "KCN", "et", "CH3CH2CN", "SN"], ["CH3CH2I", "jodoetan", "NH3", "et", "CH3CH2NH2", "SN"],
+  ["CH2=CH2", "eten", "H2O", "ks", "CH3CH2OH", "AE"],
+  ["CH2=CHCH3", "propen", "HBr", null, "CH3CHBrCH3", "AE"], ["CH2=CH2", "eten", "Br2", null, "CH2BrCH2Br", "AE"], ["C6H10", "cikloheksen", "Br2", null, "C6H10Br2", "AE"],
+  ["CH3COCH3", "propanon", "HCN", null, "(CH3)2C(OH)CN", "AN"], ["CH3CHO", "etanal", "HCN", null, "CH3CH(OH)CN", "AN"], ["CH3CH2CHO", "propanal", "HCN", null, "CH3CH2CH(OH)CN", "AN"],
+];
+const mhShema = (s) => `${org(s[0])} \\xrightarrow${s[3] ? `[${MH_PG[s[3]][0]}]` : ""}{${org(s[2])}} ${org(s[4])}`;
+const MH_VLOGA = { s: "substrat", rg: "reagent", pg: "reakcijski pogoji", p: "produkt" };
+const MH_VLOGA_Z = {
+  s: "To je substrat: organska spojina levo od puščice, ki jo spreminjamo.",
+  rg: "To je reagent: stoji nad puščico in se pri reakciji porabi.",
+  pg: "To so reakcijski pogoji: stojijo pod puščico.",
+  p: "To je produkt: stoji desno od puščice.",
+};
+const MH_M = { SR: "radikalska substitucija", AE: "elektrofilna adicija", SE: "elektrofilna substitucija", SN: "nukleofilna substitucija", AN: "nukleofilna adicija" };
+const MH_MZ = {
+  SR: "Radikalska substitucija poteče pri alkanu s halogenom ob svetlobi: alkan napade le radikal.",
+  AE: "Elektrofilna adicija poteče na dvojni vezi alkena, ki privabi elektrofil.",
+  SE: "Elektrofilna substitucija poteče na benzenovem obroču: elektrofil zamenja vodik, obroč ostane cel.",
+  SN: "Nukleofilna substitucija poteče na halogenoalkanu: nukleofil zamenja halogen na delno pozitivnem ogljiku.",
+  AN: "Nukleofilna adicija poteče na skupini C=O aldehida ali ketona, ki jo napade nukleofil.",
+};
+const MH_TU = {
+  SR: "alkan s halogenom ob svetlobi",
+  AE: "alken: dvojna vez privabi elektrofil",
+  SE: "benzen z elektrofilom ob katalizatorju",
+  SN: "halogenoalkan z nukleofilom",
+  AN: "spojina s skupino C=O in nukleofil CN⁻ iz HCN",
+};
+const mhMeh = (m) => Object.keys(MH_M).filter((x) => x !== m).map((x) => [MH_M[x], `${MH_MZ[x]} Tu pa je ${MH_TU[m]}.`]);
+// Dvostopenjske sheme: substrat, 1. reagent, vmesni produkt, 2. reagent s pogoji, produkt, mehanizma, intermediat 1. koraka
+const MH_VERIGE = [
+  [["CH2=CHCH3", "propen"], ["HBr", null], ["CH3CHBrCH3", "2-bromopropan"], ["NaOH", "vt"], ["CH3CH(OH)CH3", "propan-2-ol"], ["AE", "SN"], "sekundarni karbokation CH₃–CH⁺–CH₃"],
+  [["(CH3)2C=CH2", "2-metilpropen"], ["HBr", null], ["(CH3)3CBr", "2-bromo-2-metilpropan"], ["NaOH", "vt"], ["(CH3)3COH", "2-metilpropan-2-ol"], ["AE", "SN"], "terciarni karbokation (CH₃)₃C⁺"],
+  [["CH2=CHCH2CH3", "but-1-en"], ["HCl", null], ["CH3CHClCH2CH3", "2-klorobutan"], ["NaOH", "vt"], ["CH3CH(OH)CH2CH3", "butan-2-ol"], ["AE", "SN"], "sekundarni karbokation CH₃–CH⁺–CH₂–CH₃"],
+  [["CH2=CH2", "eten"], ["HBr", null], ["CH3CH2Br", "bromoetan"], ["KCN", "et"], ["CH3CH2CN", "propannitril"], ["AE", "SN"], "primarni karbokation CH₃–CH₂⁺"],
+  [["CH3CH3", "etan"], ["Br2", "sv"], ["CH3CH2Br", "bromoetan"], ["NaOH", "vt"], ["CH3CH2OH", "etanol"], ["SR", "SN"], "etilni radikal ·CH₂–CH₃"],
+  [["CH4", "metan"], ["Cl2", "sv"], ["CH3Cl", "klorometan"], ["NH3", "et"], ["CH3NH2", "metilamin"], ["SR", "SN"], "metilni radikal ·CH₃"],
+];
+const mhKorak = (rg) => `\\xrightarrow${rg[1] ? `[${MH_PG[rg[1]][0]}]` : ""}{${org(rg[0])}}`;
+// Alkani: skelet ogljikovih atomov (vezi med indeksi). Vrste vodikov štejemo iz skeleta, ne na roko.
+const mhAdj = (n, e) => {
+  const a = Array.from({ length: n }, () => []);
+  for (const [x, y] of e) a[x].push(y), a[y].push(x);
+  return a;
+};
+const mhVer = (n) => Array.from({ length: n - 1 }, (_, i) => [i, i + 1]);
+// { 1: [št. ogljikov, št. vodikov], 2: …, 3: … } za ogljike, vezane na 1, 2 ali 3 ogljike.
+function mhVodiki(adj) {
+  const v = {};
+  for (const s of adj) {
+    const d = s.length;
+    if (d < 1 || d > 3) continue;
+    v[d] = v[d] || [0, 0];
+    v[d][0]++;
+    v[d][1] += 4 - d;
+  }
+  return v;
+}
+const MH_ALKANI = [
+  ["propan", "CH3CH2CH3", mhAdj(3, mhVer(3))], ["butan", "CH3CH2CH2CH3", mhAdj(4, mhVer(4))], ["pentan", "CH3(CH2)3CH3", mhAdj(5, mhVer(5))],
+  ["heksan", "CH3(CH2)4CH3", mhAdj(6, mhVer(6))], ["2-metilpropan", "(CH3)3CH", mhAdj(4, [[0, 1], [1, 2], [1, 3]])],
+  ["2-metilbutan", "(CH3)2CHCH2CH3", mhAdj(5, [[0, 1], [1, 2], [2, 3], [1, 4]])], ["2,2-dimetilpropan", "C(CH3)4", mhAdj(5, [[0, 1], [0, 2], [0, 3], [0, 4]])],
+  ["2-metilpentan", "(CH3)2CHCH2CH2CH3", mhAdj(6, [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5]])], ["3-metilpentan", "CH3CH2CH(CH3)CH2CH3", mhAdj(6, [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5]])],
+  ["2,2-dimetilbutan", "(CH3)3CCH2CH3", mhAdj(6, [[0, 1], [1, 2], [2, 3], [1, 4], [1, 5]])], ["2,3-dimetilbutan", "(CH3)2CHCH(CH3)2", mhAdj(6, [[0, 1], [1, 2], [2, 3], [1, 4], [2, 5]])],
+  ["cikloheksan", "C6H12", mhAdj(6, [...mhVer(6), [5, 0]])],
+];
+// Alkani z dvema vrstama vodikov, pri katerih vsaka vrsta da en sam monohalogeniran produkt (# = kloro/bromo).
+const MH_HAL = [
+  ["propan", "CH3CH2CH3", mhAdj(3, mhVer(3)), { 1: "1-#propan", 2: "2-#propan" }],
+  ["butan", "CH3CH2CH2CH3", mhAdj(4, mhVer(4)), { 1: "1-#butan", 2: "2-#butan" }],
+  ["2-metilpropan", "(CH3)3CH", mhAdj(4, [[0, 1], [1, 2], [1, 3]]), { 1: "1-#-2-metilpropan", 3: "2-#-2-metilpropan" }],
+  ["2,3-dimetilbutan", "(CH3)2CHCH(CH3)2", mhAdj(6, [[0, 1], [1, 2], [2, 3], [1, 4], [2, 5]]), { 1: "1-#-2,3-dimetilbutan", 3: "2-#-2,3-dimetilbutan" }],
+].map(([ime, F, adj, prod]) => {
+  const v = mhVodiki(adj);
+  if (Object.keys(v).join() !== Object.keys(prod).join()) throw new Error(`MH_HAL ${ime}: vrste vodikov se ne ujemajo s produkti`);
+  return { ime, F, v, prod, hi: Number(Object.keys(prod)[1]) };
+});
+const MH_X = {
+  Cl: { r: { 1: 1, 2: 3.8, 3: 5 }, t: 25, pre: "kloro", gl: "kloriraš", mono: "monokloriranih", el: "Cl_2" },
+  Br: { r: { 1: 1, 2: 82, 3: 1600 }, t: 125, pre: "bromo", gl: "bromiraš", mono: "monobromiranih", el: "Br_2" },
+};
+const MH_L = { 1: "p", 2: "s", 3: "t" };
+const MH_VRSTA = { 1: "primarni", 2: "sekundarni", 3: "terciarni" };
+const MH_VRSTA_G = { 1: "primarnih", 2: "sekundarnih", 3: "terciarnih" };
+const MH_VRSTA_1 = { 1: "primarnega", 2: "sekundarnega", 3: "terciarnega" };
+const MH_CW = { 1: "en ogljik", 2: "dva ogljika", 3: "tri ogljike" };
+const MH_HW = { 1: "en vodik", 2: "dva vodika", 3: "tri vodike" };
+const mhIme = (a, k, X) => a.prod[k].replace("#", MH_X[X].pre);
+const mhStej = (a) => Object.keys(a.v).map((k) => `$N_\\mathrm{${MH_L[k]}} = ${a.v[k][0]} \\cdot ${4 - k} = ${a.v[k][1]}$ (${MH_VRSTA_G[k]}, produkt ${mhIme(a, k, "Cl").replace("kloro", "halogeno")})`).join(", ");
+// Izmerjeni deleži pri kloriranju (25 °C): [alkan, vrsta, delež produkta te vrste v %]
+const MH_MER = [["propan", 2, 55], ["butan", 2, 72], ["2-metilpropan", 3, 36]];
+// Elektrofilna adicija na nesimetrične alkene: intermediat in produkt po Markovnikovem pravilu (M) in obratno (A).
+const MH_MARK = [
+  { ime: "propen", F: "CH2=CHCH3", cM: ["sekundarni", "CH₃–CH⁺–CH₃"], cA: ["primarni", "CH₃–CH₂–CH₂⁺"], pM: (x) => (x ? `2-${x}propan` : "propan-2-ol"), pA: (x) => (x ? `1-${x}propan` : "propan-1-ol") },
+  { ime: "but-1-en", F: "CH2=CHCH2CH3", cM: ["sekundarni", "CH₃–CH⁺–CH₂–CH₃"], cA: ["primarni", "CH₃–CH₂–CH₂–CH₂⁺"], pM: (x) => (x ? `2-${x}butan` : "butan-2-ol"), pA: (x) => (x ? `1-${x}butan` : "butan-1-ol") },
+  { ime: "2-metilpropen", F: "(CH3)2C=CH2", cM: ["terciarni", "(CH₃)₃C⁺"], cA: ["primarni", "(CH₃)₂CH–CH₂⁺"], pM: (x) => (x ? `2-${x}-2-metilpropan` : "2-metilpropan-2-ol"), pA: (x) => (x ? `1-${x}-2-metilpropan` : "2-metilpropan-1-ol") },
+  { ime: "2-metilbut-2-en", F: "(CH3)2C=CHCH3", cM: ["terciarni", "(CH₃)₂C⁺–CH₂–CH₃"], cA: ["sekundarni", "(CH₃)₂CH–CH⁺–CH₃"], pM: (x) => (x ? `2-${x}-2-metilbutan` : "2-metilbutan-2-ol"), pA: (x) => (x ? `2-${x}-3-metilbutan` : "3-metilbutan-2-ol") },
+];
+// [reagent, predpona, nukleofil v 2. koraku]
+const MH_HX = [["HCl", "kloro", "ion Cl⁻"], ["HBr", "bromo", "ion Br⁻"], ["HI", "jodo", "ion I⁻"], ["H2O", null, "molekula vode, ki nato odda H⁺"]];
+const mhR2 = (v) => `${needsRounding(v, 2) ? "\\approx" : "="} ${tx(roundHalfUp(v, 2))}`;
+const mhG = (v) => v.replace(/i$/, "ega");
+// Obstojnost karbokationov in radikalov: [Unicode, število alkilnih skupin na nabitem ogljiku]
+const MH_STAB = {
+  karbokation: [[["(CH₃)₃C⁺", 3], ["(CH₃)₂C⁺–CH₂–CH₃", 3]], [["(CH₃)₂CH⁺", 2], ["CH₃–CH⁺–CH₂–CH₃", 2]], [["CH₃–CH₂⁺", 1], ["CH₃–CH₂–CH₂⁺", 1]], [["CH₃⁺", 0]]],
+  radikal: [[["(CH₃)₃C·", 3], ["(CH₃)₂C·–CH₂–CH₃", 3]], [["(CH₃)₂CH·", 2], ["CH₃–CH·–CH₂–CH₃", 2]], [["CH₃–CH₂·", 1], ["CH₃–CH₂–CH₂·", 1]], [["·CH₃", 0]]],
+};
+const MH_STAB_V = { 3: "terciarni", 2: "sekundarni", 1: "primarni", 0: "metilni" };
+const MH_STAB_N = { 3: "na ogljiku so tri alkilne skupine", 2: "na ogljiku sta dve alkilni skupini", 1: "na ogljiku je ena alkilna skupina", 0: "na ogljiku ni nobene alkilne skupine" };
+const MH_ZAKAJ = [
+  {
+    q: "Zakaj alkan s klorom reagira šele ob svetlobi ali pri visoki temperaturi?",
+    ok: "Alkan nima ne dvojne vezi ne delnega naboja, zato ga napade le radikal; radikale Cl· iz molekul Cl₂ ustvari svetloba.",
+    wrong: [["Svetloba razcepi vezi C–H v alkanu na ione.", "Nepolarne vezi se ob svetlobi trgajo homolitsko; nastanejo radikali, ne ioni."], ["Svetloba ustvari ione Cl⁻, ki napadejo alkan.", "Ion Cl⁻ ima oktet in alkana ne napade; svetloba ustvari radikale Cl·."], ["Svetloba je potrebna le, da se klor raztopi v alkanu.", "Svetloba homolitsko razcepi molekulo Cl₂ na dva radikala."]],
+    gv: ["\\text{reaktanta} = \\text{alkan, klor}"],
+    sol: ["Alkan nima mesta, ki bi privabilo elektrofil ali nukleofil; napade ga le radikal.", "Svetloba ali toplota homolitsko razcepi Cl₂ na radikala Cl·, ki sprožita verižno reakcijo."],
+  },
+  {
+    q: "Benzen z bromom ob $\\mathrm{FeBr_3}$ da bromobenzen in $\\mathrm{HBr}$, eten z bromom pa produkt adicije. Zakaj benzen ne da produkta adicije?",
+    ok: "Obroč z delokaliziranimi elektroni je obstojen; pri substituciji ostane cel, pri adiciji bi se porušil.",
+    wrong: [["Benzen nima elektronov, ki bi jih elektrofil napadel.", "Benzen ima delokalizirane elektrone, ki jih elektrofil napade; obroč pa ostane cel."], ["FeBr₃ spremeni brom v radikale, ki dajo substitucijo.", "FeBr₃ naredi iz broma močnejši elektrofil, ne radikalov."], ["Bromobenzen nastane z nukleofilno substitucijo, ker je Br⁻ nukleofil.", "Obroč napade elektrofil (delno pozitiven brom), ne nukleofil."]],
+    gv: ["\\text{reagent} = \\mathrm{Br_2/FeBr_3}"],
+    sol: ["Delokalizirani elektroni naredijo benzenov obroč posebno obstojen.", "Elektrofil zamenja vodik in obroč ostane cel: elektrofilna substitucija, ne adicija."],
+  },
+  {
+    q: "Zakaj je amoniak ($\\mathrm{NH_3}$) nukleofil, čeprav nima naboja?",
+    ok: "Na dušiku ima nevezni elektronski par, ki ga da.",
+    wrong: [["Ker ima tri atome vodika, ki jih odda kot H⁺.", "Nukleofil da elektronski par; oddajanje H⁺ ni lastnost nukleofila."], ["Ker ima nesparjen elektron.", "NH₃ nima nesparjenega elektrona; tak delec bi bil radikal."], ["Ker sprejme elektronski par.", "Delec, ki elektronski par sprejme, je elektrofil."]],
+    gv: ["\\text{delec} = \\mathrm{NH_3}"],
+    sol: ["Nukleofil je delec, ki da elektronski par za novo vez.", "Dušik v NH₃ ima nevezni par, zato je NH₃ nukleofil tudi brez naboja."],
+  },
+  {
+    q: "Kuhinjska sol vsebuje ione $\\mathrm{Cl^-}$ in je obstojna, radikal $\\mathrm{Cl\\cdot}$ pa odtrga vodik skoraj vsaki organski molekuli. Zakaj?",
+    ok: "Cl⁻ ima osem valenčnih elektronov, Cl· le sedem in en nesparjen elektron.",
+    wrong: [["Cl· ima naboj −1, Cl⁻ pa je nevtralen.", "Obratno: radikal Cl· je nevtralen, Cl⁻ ima naboj −1."], ["Cl⁻ je večji od Cl·, zato ne pride do molekule.", "Odloča število valenčnih elektronov, ne velikost delca."], ["Cl· je elektrofil, Cl⁻ pa radikal.", "Cl· je radikal (nesparjen elektron), Cl⁻ pa nukleofil."]],
+    gv: ["\\text{delca} = \\mathrm{Cl^-},\\ \\mathrm{Cl\\cdot}"],
+    sol: ["Ion Cl⁻ ima oktet in je obstojen.", "Radikal Cl· ima sedem valenčnih elektronov; z nesparjenim elektronom odtrga atom vodika in tvori vez H–Cl."],
+  },
+];
+
+const genMehanizmi = {
+  id: "dod-kem-ss-3-mehanizmi",
+  topics: ["KEM-SS-3/mehanizmi-organskih-reakcij"],
+  gen(level, r) {
+    const name = nm(r);
+    // Delež produkta pri radikalskem halogeniranju (x v %).
+    const delez = (X) => {
+      const a = r.pick(MH_HAL);
+      const H = MH_X[X];
+      const k = r.pick([1, a.hi, a.hi]);
+      const o = k === 1 ? a.hi : 1;
+      const [N1, Nh] = [a.v[1][1], a.v[a.hi][1]];
+      const [rh, Nk, rk, No, ro] = [H.r[a.hi], a.v[k][1], H.r[k], a.v[o][1], H.r[o]];
+      const den = N1 + Nh * rh;
+      const x = (100 * Nk * rk) / den;
+      const L = MH_L[a.hi], Lk = MH_L[k];
+      const ime = mhIme(a, k, X);
+      return mk(
+        `${cap(a.ime)} ($${org(a.F)}$) ${H.gl} ob svetlobi pri $${qty(H.t, "°C")}$. Relativna reaktivnost vodikov: primarni $r_\\mathrm{p} = 1$, ${MH_VRSTA[a.hi]} $r_\\mathrm{${L}} = ${tx(rh)}$. Koliko odstotkov ${H.mono} produktov je ${ime}? ${zaokr(1)}`,
+        num(x, "%", 1, [
+          [(100 * Nk) / (N1 + Nh), "To je le statistično razmerje po številu vodikov; pomnoži še z relativno reaktivnostjo."],
+          [100 - x, `To je delež drugega produkta, ${mhIme(a, o, X)}.`],
+          [(100 * rk) / (1 + rh), "Relativno reaktivnost pomnoži s številom vodikov vsake vrste."],
+        ]),
+        "Preštej primarne in " + MH_VRSTA_G[a.hi] + " vodike; vsako število pomnoži z relativno reaktivnostjo.",
+        [`r_\\mathrm{p} = 1`, `r_\\mathrm{${L}} = ${tx(rh)}`], [`x_\\mathrm{${Lk}}`],
+        [`x_\\mathrm{${Lk}} = \\dfrac{N_\\mathrm{${Lk}} \\cdot r_\\mathrm{${Lk}}}{N_\\mathrm{p} r_\\mathrm{p} + N_\\mathrm{${L}} r_\\mathrm{${L}}}`],
+        [
+          `Vodiki: ${mhStej(a)}.`,
+          `Utežena števila: $${N1} \\cdot 1 = ${N1}$ in $${Nh} \\cdot ${tx(rh)} = ${tx(Nh * rh)}$, skupaj $${tx(den)}$.`,
+          `$x_\\mathrm{${Lk}} = \\dfrac{${tx(Nk * rk)}}{${tx(den)}} \\cdot 100\\ \\% ${res(x, 1, "\\%")}$`,
+          `Drugi produkt, ${mhIme(a, o, X)}, je preostalih $${tx(100 - x, 1)}\\ \\%$.`,
+        ]
+      );
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 2, 2, 3, 3, 4, 4, 5]);
+      if (k === 0) {
+        const d = r.pick(MH_DELCI);
+        const why = `${d[1]} je ${d[3]}, zato je ${MH_V[d[2]]}.`;
+        return concept(r, {
+          q: r.pick([`Kakšen delec je $${d[0]}$ v organskih reakcijah?`, `${name} ${g(name, "razvršča", "razvršča")} delce, ki napadajo organske molekule. Kam ${g(name, "uvrsti", "uvrsti")} $${d[0]}$?`]),
+          ok: MH_V[d[2]],
+          wrong: Object.keys(MH_V).filter((x) => x !== d[2]).map((x) => [MH_V[x], why]),
+          hint: "Najprej poišči piko (nesparjen elektron). Nato vprašaj: ali delec elektronski par da ali ga sprejme?",
+          given: [`\\text{delec} = ${d[0]}`], find: [T("vrsta delca")], formula: MH_DELEC_F,
+          sol: [`${d[1]} je ${d[3]}.`, `Zato je ${MH_V[d[2]]}.`],
+        });
+      }
+      if (k === 1) {
+        const c = r.pick(["e", "n", "r"]);
+        const set = ["e", "n", "r"].map((v) => r.pick(MH_DELCI.filter((d) => d[2] === v))).concat([r.pick(MH_NIC)]);
+        const ok = set.find((d) => d[2] === c);
+        const shown = r.shuffle(set);
+        return concept(r, {
+          q: `Kateri od delcev ${shown.slice(0, 3).map((d) => `$${d[0]}$`).join(", ")} in $${shown[3][0]}$ je ${MH_V[c]}?`,
+          ok: ok[1],
+          wrong: set.filter((d) => d !== ok).map((d) => [d[1], d[2] === "x" ? `${d[1]} je ${d[3]}, zato ni ${MH_V[c]}.` : `${d[1]} je ${d[3]}, zato je ${MH_V[d[2]]}.`]),
+          hint: "Pika pomeni radikal. Elektrofil elektronski par sprejme, nukleofil ga da.",
+          given: [`\\text{delci} = ${shown.map((d) => d[0]).join(",\\ ")}`], find: [T(MH_V[c])], formula: MH_DELEC_F,
+          sol: [`${ok[1]} je ${ok[3]}.`, `Zato je ${ok[1]} ${MH_V[c]}.`],
+        });
+      }
+      if (k === 2) {
+        const [v, kje, pog, kr, hom, A, B, Bime] = r.pick(MH_PREK);
+        const ok = hom ? `homolitsko: nastaneta dva radikala ${mhRad(A)}` : `heterolitsko: nastaneta ${A}⁺ in ${B}⁻`;
+        const wrong = hom
+          ? [
+              [`heterolitsko: nastaneta ${A}⁺ in ${A}⁻`, `Vez je nepolarna, zato se ${pog} pretrga homolitsko: vsak atom dobi po en elektron.`],
+              [`homolitsko: nastaneta ${A}⁺ in ${A}⁻`, MH_HOMO],
+              [`heterolitsko: nastaneta dva radikala ${mhRad(A)}`, "Heterolitska prekinitev da kation in anion; dva radikala nastaneta pri homolitski."],
+            ]
+          : [
+              [`heterolitsko: nastaneta ${A}⁻ in ${B}⁺`, `Oba elektrona vezi dobi bolj elektronegativni ${Bime}, zato postane anion.`],
+              [`homolitsko: nastaneta ${mhRad(A)} in ${mhRad(B)}`, "Vez je polarna; v vodi se pretrga heterolitsko, ne homolitsko."],
+              [`homolitsko: nastaneta ${A}⁺ in ${B}⁻`, MH_HOMO],
+            ];
+        return concept(r, {
+          q: `Vez $${v}$ ${kje} se ${pog} pretrga. Kako se pretrga in kateri delci nastanejo?`,
+          ok, wrong,
+          hint: "Je vez polarna ali nepolarna? Nepolarne vezi se ob svetlobi ali pri visoki temperaturi trgajo homolitsko, polarne v vodi heterolitsko.",
+          given: [`\\text{vez} = ${v}`, `\\text{pogoji} = \\text{${kr}}`], find: [T("način prekinitve, nastali delci")],
+          formula: [T("homolitska: vsak atom dobi en elektron, nastaneta radikala"), T("heterolitska: par dobi bolj elektronegativni atom, nastaneta kation, anion")],
+          sol: hom
+            ? [`Vez je nepolarna; ${pog} se pretrga homolitsko.`, `Vsak del dobi po en elektron vezi: nastaneta dva radikala ${mhRad(A)}.`]
+            : [`Vez je polarna; ${pog} se pretrga heterolitsko.`, `Oba elektrona dobi bolj elektronegativni ${Bime}: nastaneta ${A}⁺ in ${B}⁻.`],
+        });
+      }
+      if (k === 3) {
+        const s = r.pick(MH_SHEME.filter((x) => x[3]));
+        const vl = r.pick(["s", "rg", "pg", "p"]);
+        const u = { s: spU(s[0]), rg: spU(s[2]), pg: MH_PG[s[3]][1], p: spU(s[4]) };
+        const sh = mhShema(s);
+        return concept(r, {
+          q: `Reakcijo zapišemo s shemo\n\n$$${sh}$$\n\n${vl === "pg" ? "Kaj so v tej shemi reakcijski pogoji?" : `Kaj je v tej shemi ${MH_VLOGA[vl]}?`}`,
+          ok: u[vl],
+          wrong: Object.keys(u).filter((x) => x !== vl).map((x) => [u[x], MH_VLOGA_Z[x]]),
+          hint: "Substrat stoji levo, reagent nad puščico, pogoji pod njo, produkt desno.",
+          given: [`\\text{shema} = ${sh}`], find: [T(MH_VLOGA[vl])],
+          formula: [T("levo: substrat; nad puščico: reagent; pod puščico: pogoji; desno: produkt")],
+          sol: [`Substrat je ${u.s} (levo), reagent ${u.rg} (nad puščico), pogoji: ${u.pg} (pod puščico), produkt ${u.p} (desno).`, `${cap(MH_VLOGA[vl])}: ${u[vl]}.`],
+        });
+      }
+      if (k === 4) {
+        const [ime, F, adj] = r.pick(MH_ALKANI);
+        const v = mhVodiki(adj);
+        const c = Number(r.pick(Object.keys(v)));
+        const [nC, nH] = v[c];
+        const vsi = Object.values(v).reduce((s, x) => s + x[1], 0);
+        return mk(
+          `Koliko ${MH_VRSTA_G[c]} vodikovih atomov ima ${ime} ($${org(F)}$)?`,
+          num(nH, null, null, [[nC, `To je število ${MH_VRSTA_G[c]} ogljikov; vsak ima ${MH_HW[4 - c]}.`], [vsi, `To so vsi vodiki; štej le ${MH_VRSTA[c].replace(/i$/, "e")}.`]]),
+          "Za vsak ogljik preštej, na koliko ogljikov je vezan; nato seštej njegove vodike.",
+          [`\\text{alkan} = \\text{${ime}}`], [`N_\\mathrm{${MH_L[c]}}`],
+          [T("primarni vodik: na ogljiku, vezanem na en ogljik; sekundarni: na dva; terciarni: na tri")],
+          [`${cap(MH_VRSTA[c])} vodik je na ogljiku, vezanem na ${MH_CW[c]}; tak ogljik ima ${MH_HW[4 - c]}.`, `Takih ogljikov je $${nC}$: $N_\\mathrm{${MH_L[c]}} = ${nC} \\cdot ${4 - c} = ${nH}$.`]
+        );
+      }
+      const tip = r.pick(["karbokation", "radikal"]);
+      const naj = r.next() < 0.6;
+      const set = MH_STAB[tip].map((grp) => r.pick(grp));
+      const ok = naj ? set[0] : set[3];
+      const ime = tip === "karbokation" ? "karbokationov" : "radikalov";
+      return concept(r, {
+        q: `Kateri od naštetih ${ime} je ${naj ? "najobstojnejši" : "najmanj obstojen"}?`,
+        ok: ok[0],
+        wrong: set.filter((x) => x !== ok).map((x) => [x[0], `${x[0]} je ${MH_STAB_V[x[1]]} ${tip}: ${MH_STAB_N[x[1]]}. Obstojnost raste s številom alkilnih skupin.`]),
+        hint: "Več alkilnih skupin na ogljiku z nabojem ali nesparjenim elektronom pomeni obstojnejši delec.",
+        given: [`\\text{delci} = \\text{${tip === "karbokation" ? "karbokationi" : "radikali"}}`], find: [T(naj ? "najobstojnejši delec" : "najmanj obstojen delec")],
+        formula: [T("terciarni > sekundarni > primarni > metilni")],
+        sol: [`Obstojnost: terciarni > sekundarni > primarni > metilni ${tip}.`, `${naj ? "Najobstojnejši" : "Najmanj obstojen"} je ${MH_STAB_V[ok[1]]} ${tip} ${ok[0]}.`],
+      });
+    }
+    if (level === 2) {
+      const k = r.pick([0, 0, 1, 1, 2, 2, 3, 3, 4]);
+      if (k === 0) {
+        const s = r.pick(MH_SHEME);
+        const sh = mhShema(s);
+        const pg = s[3] ? ` (pogoji: ${MH_PG[s[3]][1]})` : "";
+        return concept(r, {
+          q: r.pick([`Spojino ${s[1]} pretvorimo po shemi\n\n$$${sh}$$\n\nPo katerem mehanizmu poteče reakcija?`, `${name} ${g(name, "je zmešal", "je zmešala")} ${s[1]} in reagent $${org(s[2])}$${pg}. Glavni organski produkt je $${org(s[4])}$. Po katerem mehanizmu poteče reakcija?`]),
+          ok: MH_M[s[5]],
+          wrong: r.shuffle(mhMeh(s[5])),
+          hint: "Poglej substrat: alkan, alken, benzen, halogenoalkan ali spojina s C=O? Nato reagent: radikal, elektrofil ali nukleofil?",
+          given: [`\\text{substrat} = \\text{${s[1]}}`, `\\text{reagent} = ${org(s[2])}`], find: [T("mehanizem")],
+          formula: [T("alkan, halogen, svetloba: radikalska substitucija"), T("alken: elektrofilna adicija; benzen: elektrofilna substitucija"), T("halogenoalkan: nukleofilna substitucija; aldehid, keton: nukleofilna adicija")],
+          sol: [`Substrat: ${s[1]}; tu je ${MH_TU[s[5]]}.`, `${MH_MZ[s[5]]}`, `Mehanizem: ${MH_M[s[5]]}.`],
+        });
+      }
+      if (k === 1) {
+        const a = r.pick(MH_MARK);
+        const [rg, pre, nuk] = r.pick(MH_HX);
+        const [pM, pA] = [a.pM(pre), a.pA(pre)];
+        const opt = (c, p) => `intermediat ${c[0]} karbokation ${c[1]}, produkt ${p}`;
+        return concept(r, {
+          q: `${cap(a.ime)} ($${org(a.F)}$) reagira ${pre ? `z reagentom $${sp(rg)}$` : "z vodo ob kislini"} po mehanizmu elektrofilne adicije. Kateri karbokation nastane kot intermediat in kateri je glavni produkt?`,
+          ok: opt(a.cM, pM),
+          wrong: [
+            [opt(a.cA, pA), `${cap(a.cA[0])} karbokation je manj obstojen od ${mhG(a.cM[0])}; H⁺ se veže tako, da nastane obstojnejši.`],
+            [opt(a.cM, pA), `Nukleofil se veže na ogljik s pozitivnim nabojem; iz ${mhG(a.cM[0])} karbokationa nastane ${pM}.`],
+            [opt(a.cA, pM), `Iz ${mhG(a.cA[0])} karbokationa bi nastal ${pA}; H⁺ pa se veže tako, da nastane obstojnejši ${a.cM[0]} karbokation.`],
+          ],
+          hint: "H⁺ se veže na tisti ogljik dvojne vezi, pri katerem nastane obstojnejši karbokation (terciarni > sekundarni > primarni).",
+          given: [`\\text{alken} = \\text{${a.ime}}`, `\\text{reagent} = ${sp(rg)}`], find: [T("intermediat, glavni produkt")],
+          formula: [T("vodik se veže na ogljik dvojne vezi z več vodiki (Markovnikovo pravilo)"), T("terciarni > sekundarni > primarni karbokation")],
+          sol: [
+            `1. korak: elektrofil H⁺ se veže na ogljik dvojne vezi z več vodiki.`,
+            `Nastane ${a.cM[0]} karbokation ${a.cM[1]}, obstojnejši od ${mhG(a.cA[0])} ${a.cA[1]}.`,
+            `2. korak: na pozitivni ogljik se veže ${nuk}. Glavni produkt je ${pM}.`,
+          ],
+        });
+      }
+      if (k === 2) {
+        const c = r.pick(MH_OGLJIK);
+        return concept(r, {
+          q: c.q, ok: c.ok, wrong: c.wrong,
+          hint: "Ugotovi, ali se vez pretrga homolitsko ali heterolitsko in kam gresta elektrona vezi. Nato preštej, na koliko ogljikov je vezan ogljik z nabojem ali nesparjenim elektronom.",
+          given: c.gv, find: [T("delec na ogljiku")],
+          formula: [T("homolitska prekinitev: radikal; heterolitska: karbokation ali karboanion"), T("ogljik vezan na 1, 2, 3 ogljike: primarni, sekundarni, terciarni")],
+          sol: c.sol,
+        });
+      }
+      if (k === 3) return delez("Cl");
+      const a = r.pick(MH_HAL);
+      const kk = r.pick([1, a.hi]);
+      const [N1, Nh] = [a.v[1][1], a.v[a.hi][1]];
+      const Nk = a.v[kk][1];
+      const x = (100 * Nk) / (N1 + Nh);
+      const X = r.pick(["Cl", "Br"]);
+      const ime = mhIme(a, kk, X);
+      return mk(
+        `Koliko odstotkov ${MH_X[X].mono} produktov bi bil ${ime}, če bi ${X === "Cl" ? "klor" : "brom"} ${a.ime}u vse vodike odtrgal enako hitro? ${zaokr(1)}`,
+        num(x, "%", 1, [[(100 * Nk * MH_X[X].r[kk]) / (N1 + Nh * MH_X[X].r[a.hi]), "To je dejanski delež z relativno reaktivnostjo; tu so vsi vodiki enako reaktivni."], [100 - x, `To je delež drugega produkta, ${mhIme(a, kk === 1 ? a.hi : 1, X)}.`]]),
+        "Preštej vodike, katerih zamenjava da ta produkt, in jih deli s številom vseh vodikov.",
+        [`\\text{alkan} = \\text{${a.ime}}`], [`x_\\mathrm{${MH_L[kk]}}`],
+        [`x_\\mathrm{${MH_L[kk]}} = \\dfrac{N_\\mathrm{${MH_L[kk]}}}{N_\\mathrm{p} + N_\\mathrm{${MH_L[a.hi]}}}`],
+        [`Vodiki: ${mhStej(a)}.`, `$x_\\mathrm{${MH_L[kk]}} = \\dfrac{${Nk}}{${N1} + ${Nh}} \\cdot 100\\ \\% ${res(x, 1, "\\%")}$`, "Dejanski delež se od tega razlikuje, ker se vodiki ne zamenjajo enako hitro."]
+      );
+    }
+    const k = r.pick([0, 0, 1, 2, 3, 3, 4, 4]);
+    if (k === 0) return delez(r.pick(["Cl", "Br"]));
+    if (k === 1) {
+      const [im, hi, val] = r.pick(MH_MER);
+      const a = MH_HAL.find((x) => x.ime === im);
+      const dano = r.pick([hi, 1]);
+      const pod = dano === hi ? val : 100 - val;
+      const [N1, Nh] = [a.v[1][1], a.v[hi][1]];
+      const [xh, x1] = [val, 100 - val];
+      const rr = xh / Nh / (x1 / N1);
+      const L = MH_L[hi];
+      const pIme = mhIme(a, dano, "Cl");
+      return mk(
+        `Pri kloriranju ${a.ime}a ob svetlobi pri $${qty(25, "°C")}$ so izmerili, da je med monokloriranimi produkti $${pod}\\ \\%$ ${pIme}a. Izračunaj relativno reaktivnost ${MH_VRSTA_1[hi]} vodika, če je za primarni vodik $r_\\mathrm{p} = 1$. ${zaokr(1)}`,
+        num(rr, null, 1, [[xh / x1, "Deli še s številom vodikov vsake vrste: primerjamo en vodik z enim."], [xh / N1 / (x1 / Nh), "Zamenjal si števili vodikov: delež vsakega produkta deli s številom njegovih vodikov."]]),
+        "Delež vsakega produkta deli s številom vodikov, ki ga dajo; dobiš prispevek enega vodika. Nato ju deli.",
+        [`x(\\text{${pIme}}) = ${pod}\\ \\%`, "r_\\mathrm{p} = 1"], [`r_\\mathrm{${L}}`],
+        [`r_\\mathrm{${L}} = \\dfrac{x_\\mathrm{${L}} / N_\\mathrm{${L}}}{x_\\mathrm{p} / N_\\mathrm{p}}`],
+        [
+          `Vodiki: ${mhStej(a)}.`,
+          dano === hi ? `Primarni produkt: $x_\\mathrm{p} = 100\\ \\% - ${val}\\ \\% = ${x1}\\ \\%$.` : `${cap(MH_VRSTA[hi])} produkt: $x_\\mathrm{${L}} = 100\\ \\% - ${x1}\\ \\% = ${xh}\\ \\%$.`,
+          `Na en vodik: $${xh} : ${Nh} ${mhR2(xh / Nh)}$ in $${x1} : ${N1} ${mhR2(x1 / N1)}$.`,
+          `$r_\\mathrm{${L}} = \\dfrac{${tx(roundHalfUp(xh / Nh, 2))}}{${tx(roundHalfUp(x1 / N1, 2))}} ${res(rr, 1)}$`,
+        ]
+      );
+    }
+    if (k === 2) {
+      const a = r.pick(MH_HAL);
+      const L = MH_L[a.hi];
+      const [N1, Nh] = [a.v[1][1], a.v[a.hi][1]];
+      const sh = (X) => (100 * Nh * MH_X[X].r[a.hi]) / (N1 + Nh * MH_X[X].r[a.hi]);
+      const [xc, xb] = [sh("Cl"), sh("Br")];
+      const d = xb - xc;
+      const [iC, iB] = [mhIme(a, a.hi, "Cl"), mhIme(a, a.hi, "Br")];
+      return mk(
+        `${cap(a.ime)} ($${org(a.F)}$) halogeniraš ob svetlobi enkrat s klorom in enkrat z bromom. Relativna reaktivnost ${MH_VRSTA_1[a.hi]} vodika je pri kloru $r_\\mathrm{${L}} = ${tx(MH_X.Cl.r[a.hi])}$, pri bromu $r_\\mathrm{${L}} = ${tx(MH_X.Br.r[a.hi])}$; za primarni vodik je $r_\\mathrm{p} = 1$. Za koliko odstotnih točk je delež ${iB}a med monobromiranimi produkti večji od deleža ${iC}a med monokloriranimi? ${zaokr(1)}`,
+        num(d, null, 1, [[xb, "To je le delež pri bromiranju; odštej še delež pri kloriranju."], [xc, "To je le delež pri kloriranju; izračunaj še delež pri bromiranju in ju odštej."]], { alsoAccept: [roundHalfUp(xb, 1) - roundHalfUp(xc, 1)] }),
+        "Izračunaj delež istega izomera pri kloriranju in pri bromiranju, nato ju odštej.",
+        ["r_\\mathrm{p} = 1", `r_\\mathrm{${L}}(\\mathrm{Cl_2}) = ${tx(MH_X.Cl.r[a.hi])}`, `r_\\mathrm{${L}}(\\mathrm{Br_2}) = ${tx(MH_X.Br.r[a.hi])}`], ["\\Delta x"],
+        [`x_\\mathrm{${L}} = \\dfrac{N_\\mathrm{${L}} r_\\mathrm{${L}}}{N_\\mathrm{p} r_\\mathrm{p} + N_\\mathrm{${L}} r_\\mathrm{${L}}}`, "\\Delta x = x(\\mathrm{Br_2}) - x(\\mathrm{Cl_2})"],
+        [
+          `Vodiki: ${mhStej(a)}.`,
+          `Klor: $x = \\dfrac{${Nh} \\cdot ${tx(MH_X.Cl.r[a.hi])}}{${N1} + ${tx(Nh * MH_X.Cl.r[a.hi])}} \\cdot 100\\ \\% ${mhR2(xc)}\\ \\%$`,
+          `Brom: $x = \\dfrac{${Nh} \\cdot ${MH_X.Br.r[a.hi]}}{${N1} + ${Nh * MH_X.Br.r[a.hi]}} \\cdot 100\\ \\% ${mhR2(xb)}\\ \\%$`,
+          `$\\Delta x = ${tx(roundHalfUp(xb, 2))} - ${tx(roundHalfUp(xc, 2))} ${res(d, 1)}$ odstotne točke. Brom je veliko bolj selektiven.`,
+        ]
+      );
+    }
+    if (k === 3) {
+      const [s, k1, v, k2, p, m, int] = r.pick(MH_VERIGE);
+      const sh = `${org(s[0])} ${mhKorak(k1)} ${org(v[0])} ${mhKorak(k2)} ${org(p[0])}`;
+      const q = r.pick(["m1", "m2", "v", "i"]);
+      const uvod = `Spojino ${s[1]} pretvoriš v ${p[1]} v dveh korakih:\n\n$$${sh}$$\n\n`;
+      const base = { hint: "Vmesni produkt stoji med puščicama in ga lahko izoliraš; intermediat obstaja le delček sekunde in ga v shemi ni.", given: [`\\text{substrat} = \\text{${s[1]}}`, `\\text{produkt} = \\text{${p[1]}}`] };
+      if (q === "m1" || q === "m2") {
+        const i = q === "m1" ? 0 : 1;
+        return concept(r, {
+          ...base,
+          q: `${uvod}Po katerem mehanizmu poteče ${i + 1}. korak?`,
+          ok: MH_M[m[i]], wrong: r.shuffle(mhMeh(m[i])),
+          hint: "Za ta korak poglej substrat (spojino levo od puščice) in reagent nad puščico.",
+          find: [T(`mehanizem ${i + 1}. koraka`)],
+          formula: [T("alkan, halogen, svetloba: radikalska substitucija"), T("alken: elektrofilna adicija; halogenoalkan: nukleofilna substitucija")],
+          sol: [`${i + 1}. korak: substrat je ${i ? v[1] : s[1]}, reagent ${spU(i ? k2[0] : k1[0])}; tu je ${MH_TU[m[i]]}.`, `Mehanizem: ${MH_M[m[i]]}.`],
+        });
+      }
+      const opts = { s: `${s[1]} (${spU(s[0])})`, v: `${v[1]} (${spU(v[0])})`, p: `${p[1]} (${spU(p[0])})`, i: int };
+      const zakaj = {
+        s: "To je substrat 1. koraka: stoji čisto levo.",
+        p: "To je končni produkt: stoji čisto desno.",
+        v: "To je vmesni produkt: obstojna snov med puščicama, ki jo lahko izoliraš.",
+        i: "To je intermediat 1. koraka: obstaja le delček sekunde in ga v shemi ni.",
+      };
+      const ok = q === "v" ? "v" : "i";
+      return concept(r, {
+        ...base,
+        q: `${uvod}${ok === "v" ? "Katera snov je v tej shemi vmesni produkt?" : "Kateri delec je intermediat mehanizma 1. koraka?"}`,
+        ok: opts[ok],
+        wrong: Object.keys(opts).filter((x) => x !== ok).map((x) => [opts[x], zakaj[x]]),
+        find: [T(ok === "v" ? "vmesni produkt" : "intermediat")],
+        formula: [T("vmesni produkt: med puščicama, obstojen; intermediat: le v mehanizmu, kratkoživ")],
+        sol: [`Vmesni produkt je ${v[1]}: produkt 1. koraka in substrat 2. koraka.`, `Intermediat 1. koraka (${MH_M[m[0]]}) je ${int}; v shemi ga ni.`],
+      });
+    }
+    if (r.next() < 0.5) {
+      const c = r.pick(MH_ZAKAJ);
+      return concept(r, { q: c.q, ok: c.ok, wrong: c.wrong, hint: "Pomisli, kaj delec počne z elektroni in kateri delci nastanejo.", given: c.gv, find: [T("razlaga")], sol: c.sol });
+    }
+    // Brez propana (to vprašanje je že v lekciji) in 2,3-dimetilbutana (pri bromu »okoli 100 %«).
+    const a = r.pick(MH_HAL.filter((x) => x.ime === "butan" || x.ime === "2-metilpropan"));
+    const [N1, Nh] = [a.v[1][1], a.v[a.hi][1]];
+    const sh = (X) => roundHalfUp((100 * Nh * MH_X[X].r[a.hi]) / (N1 + Nh * MH_X[X].r[a.hi]), 0);
+    const [pC, pB] = [sh("Cl"), sh("Br")];
+    return concept(r, {
+      q: `${cap(a.ime)} da ob svetlobi z bromom okoli $${pB}\\ \\%$ ${mhIme(a, a.hi, "Br")}a, s klorom pa le okoli $${pC}\\ \\%$ ${mhIme(a, a.hi, "Cl")}a. Zakaj je brom bolj selektiven?`,
+      ok: "Bromov radikal je manj reaktiven: odtrganje vodika z njim porablja energijo, zato poteče predvsem tam, kjer nastane obstojnejši radikal.",
+      wrong: [
+        [`Bromov radikal je bolj reaktiven, zato hitreje najde ${MH_VRSTA[a.hi]} vodik.`, "Obratno: manj reaktiven delec je bolj selektiven; klor vzame skoraj vsak vodik, ki ga zadene."],
+        [`${cap(a.ime)} ima več ${MH_VRSTA_G[a.hi]} kot primarnih vodikov.`, `${Nh === 1 ? `${cap(MH_VRSTA[a.hi])} vodik je le en` : `${cap(MH_VRSTA_G[a.hi])} vodikov je ${Nh}`}, primarnih ${N1}; po samem štetju bi prevladal ${mhIme(a, 1, "Br")}.`],
+        ["Vez H–Br je močnejša od vezi H–Cl, zato brom odtrga več vodikov.", "Vez H–Br (366 kJ/mol) je šibkejša od vezi H–Cl (431 kJ/mol), zato korak z bromom energijo porablja."],
+      ],
+      hint: "Primerjaj vezi H–Cl in H–Br z vezjo C–H. Kateri korak energijo sprosti in kateri jo porablja?",
+      given: [`x(\\mathrm{Br_2}) = ${pB}\\ \\%`, `x(\\mathrm{Cl_2}) = ${pC}\\ \\%`], find: [T("razlaga")],
+      formula: [T("manj reaktiven delec je bolj selektiven")],
+      sol: [`Vez H–Cl ($431\\ \\mathrm{kJ/mol}$) je močnejša od vezi C–H (okoli $413\\ \\mathrm{kJ/mol}$): klor pri odtrganju vodika energijo sprosti in vzame skoraj vsak vodik.`, `Vez H–Br ($366\\ \\mathrm{kJ/mol}$) je šibkejša: korak z bromom energijo porablja in poteče predvsem pri ${MH_VRSTA_G[a.hi].replace(/ih$/, "em")} vodiku, iz katerega nastane obstojnejši radikal.`],
+    });
+  },
+};
+
+// =====================================================================
+// KEM-SS-3: lipidi in površinsko aktivne snovi
+// =====================================================================
+// Molske mase računamo iz formul (zaokrožene na desetinko, kot v lekciji: tristearin 891,5, Br₂ 159,8 g/mol).
+const LP_AR = { C: 12.01, H: 1.008, O: 16.0, Na: 22.99, K: 39.1, Br: 79.9, I: 126.9 };
+const lpM = (f) => roundHalfUp(Object.entries(parseFormula(f)).reduce((s, [e, k]) => s + LP_AR[e] * k, 0), 1);
+// Maščobne kisline: veriga R, število dvojnih vezi C=C v verigi, ime triglicerida in aniona.
+const LP_KIS = {
+  st: { ime: "stearinska", R: "C17H35", k: 0, tri: "tristearin", an: "stearat" },
+  pa: { ime: "palmitinska", R: "C15H31", k: 0, tri: "tripalmitin", an: "palmitat" },
+  ol: { ime: "oleinska", R: "C17H33", k: 1, tri: "triolein", an: "oleat" },
+  li: { ime: "linolna", R: "C17H31", k: 2, tri: "trilinolein", an: "linoleat" },
+  ln: { ime: "α-linolenska", R: "C17H29", k: 3, tri: "trilinolenin", an: "linolenat" },
+};
+const lpTri = (a) => `(${a.R}COO)3C3H5`;
+const LP_BAZA = { Na: { F: "NaOH", el: "Na", rod: "natrijevega" }, K: { F: "KOH", el: "K", rod: "kalijevega" } };
+const LP_X = { Br: { F: "Br2", rod: "broma", el: "Br" }, I: { F: "I2", rod: "joda", el: "I" } };
+const LP_DV = ["nobene dvojne vezi", "eno dvojno vez", "dve dvojni vezi", "tri dvojne vezi"];
+const LP_DV_Z = ["brez dvojnih vezi", "eno dvojno vezjo", "dvema dvojnima vezema", "tremi dvojnimi vezmi"];
+const lpImaDV = (k) => (k ? `ima ${LP_DV[k]}` : "nima dvojnih vezi");
+// Umiljivi in neumiljivi lipidi: [ime, zakaj].
+const LP_UMI = [
+  ["tristearin", "triglicerid s tremi estrskimi vezmi"],
+  ["triolein", "triglicerid s tremi estrskimi vezmi"],
+  ["tripalmitin", "triglicerid s tremi estrskimi vezmi"],
+  ["cetil palmitat (C₁₅H₃₁COOC₁₆H₃₃)", "vosek z eno estrsko vezjo"],
+  ["ester iz čebeljega voska (C₁₅H₃₁COOC₃₀H₆₁)", "vosek z eno estrsko vezjo"],
+  ["oljčno olje", "zmes trigliceridov z estrskimi vezmi"],
+  ["goveji loj", "zmes trigliceridov z estrskimi vezmi"],
+];
+const LP_NEUMI = [
+  ["holesterol", "steroid brez estrske vezi"],
+  ["skvalen", "ogljikovodik brez estrske vezi"],
+  ["testosteron", "steroid brez estrske vezi"],
+  ["kortizol", "steroid brez estrske vezi"],
+  ["vitamin A (retinol)", "alkohol brez estrske vezi"],
+  ["β-karoten", "ogljikovodik brez estrske vezi"],
+];
+const LP_RAZ = { tg: "triglicerid", vo: "vosek", st: "steroid", og: "ogljikovodik" };
+const LP_RAZ_Z = {
+  tg: "triglicerid ima glicerol in tri estrske vezi",
+  vo: "vosek ima eno estrsko vez med maščobno kislino in dolgoverižnim alkoholom",
+  st: "steroid ima ogrodje iz štirih zraščenih obročev in nima estrske vezi",
+  og: "ogljikovodik ima le atome C in H, brez estrske vezi",
+};
+// Opisi: [razred, besedilo, podatek za »Podatki«].
+const LP_OPIS = [
+  ["tg", "Pri umiljenju ene molekule te snovi nastanejo glicerol in tri molekule mila.", "\\text{produkti umiljenja} = \\text{glicerol in milo}"],
+  ["tg", "Snov je ester glicerola z oleinsko, palmitinsko in stearinsko kislino.", "\\text{alkohol} = \\text{glicerol}"],
+  ["vo", "Snov je glavna sestavina snovi, iz katere čebele gradijo satje: ester palmitinske kisline in alkohola s $30$ ogljiki.", "N(\\mathrm{C}) = 30\\ \\text{(alkohol)}"],
+  ["vo", "Pri umiljenju ene molekule te snovi nastaneta en anion mila in dolgoverižni alkohol z eno skupino OH.", "\\text{produkti umiljenja} = \\text{milo in dolgoverižni alkohol}"],
+  ["st", "Snov ima ogrodje iz treh šestčlenskih in enega petčlenskega zraščenega obroča in skupino OH; estrske vezi nima.", "\\text{ogrodje} = \\text{štirje zraščeni obroči}"],
+  ["st", "Iz te snovi telo naredi žolčne kisline in spolne hormone, v koži pa ob svetlobi UV vitamin D.", "\\text{vloga} = \\text{izhodna snov za hormone}"],
+  ["st", "Hormon kortizol ima ogrodje s $17$ ogljiki iz štirih zraščenih obročev.", "N(\\mathrm{C}) = 17\\ \\text{(ogrodje)}"],
+  ["og", "Skvalen iz sebuma ima verigo s $30$ ogljiki in šest dvojnih vezi; v molekuli so le atomi C in H.", "N(\\mathrm{C}) = 30"],
+  ["og", "β-karoten iz korenja ima formulo $\\mathrm{C_{40}H_{56}}$, brez kisikovih atomov.", "\\text{formula} = \\mathrm{C_{40}H_{56}}"],
+];
+const LP_VIT_M = ["A", "D", "E", "K"];
+const LP_VIT_V = ["C", "B₁ (tiamin)", "B₂ (riboflavin)", "B₆", "B₁₂"];
+// Nenasičene maščobne kisline za štetje dvojnih vezi (brez obročev in trojnih vezi).
+const LP_FA = ["C13H25COOH", "C15H29COOH", "C17H33COOH", "C17H31COOH", "C17H29COOH", "C19H31COOH", "C19H29COOH", "C21H31COOH", "C17H35COOH"];
+const lpCH = (R) => R.match(/C(\d+)H(\d+)/).slice(1).map(Number);
+// Maščobe po hitrosti žarkenja (oksidativna žarkost): več dvojnih vezi, hitreje.
+const LP_OLJA = [
+  ["laneno olje", "veliko α-linolenske kisline s tremi dvojnimi vezmi", 3],
+  ["sončnično olje", "veliko linolne kisline z dvema dvojnima vezema", 2],
+  ["oljčno olje", "predvsem oleinsko kislino z eno dvojno vezjo", 1],
+  ["goveji loj", "predvsem nasičene kisline brez dvojnih vezi", 0],
+];
+const LP_SHR = [["na sončnem oknu", "v temni hladni kleti", "svetloba in toplota ustvarita prve radikale", "tema in hlad"], ["v odprti steklenici", "v dobro zaprti steklenici", "v odprti steklenici ima kisik prost dostop", "zaprta steklenica"], ["brez dodanega antioksidanta", "z dodanim vitaminom E (tokoferolom)", "vitamin E prekine radikalsko verigo", "vitamin E"]];
+const LP_ZAKAJ = [
+  {
+    q: ["Zakaj sintetični detergent pere tudi v trdi vodi, milo pa šele, ko se ioni $\\mathrm{Ca^{2+}}$ in $\\mathrm{Mg^{2+}}$ oborijo?", "V kraju s trdo vodo ob robu kadi z milnico ostane siva plast, z raztopino detergenta pa ne. Zakaj?"],
+    h: "Primerjaj topnost kalcijevih soli mila in detergenta.",
+    ok: "Kalcijeve in magnezijeve soli detergenta so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo.",
+    wrong: [["Detergent je močnejša baza in oborino raztopi.", "Bazična je milnica; raztopina samega detergenta (tenzida) je skoraj nevtralna."], ["Glava detergenta nima naboja, zato ionov Ca²⁺ ne privlači.", "Glava –SO₃⁻ je negativno nabita; razlika je v topnosti kalcijevih soli."], ["Detergent nima nepolarnega repa, zato se z ioni ne veže.", "Detergent ima rep kot milo; drugačna je le glava."]],
+    gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
+    sol: ["Anioni mila dajo z ioni $\\mathrm{Ca^{2+}}$ netopno kalcijevo milo, ki se izloči kot siva oborina.", "Kalcijeve soli detergentov so precej bolj topne, zato se detergenta obori le malo in pere tudi v trdi vodi; popolnoma netopne niso, zato pralni praški vsebujejo še mehčalce vode."],
+  },
+  {
+    q: ["Pripraviš milnico iz natrijevega stearata in raztopino natrijevega dodecil sulfata. Katera raztopina je bazična in zakaj?", "V milnico iz natrijevega stearata in v raztopino natrijevega dodecil sulfata kaneš fenolftalein. Katera se obarva rožnato (je bazična) in zakaj?"],
+    h: "Kateri anion je iz šibke kisline in zato sprejme proton iz vode?",
+    ok: "Milnica: anion šibke stearinske kisline sprejme proton iz vode, pri tem nastanejo ioni OH⁻.",
+    wrong: [["Raztopina detergenta: glava –OSO₃⁻ sprejme proton iz vode.", "Glava detergenta je anion močne kisline in protona ne sprejme; raztopina je skoraj nevtralna."], ["Obe enako, ker sta obe natrijevi soli.", "Ioni Na⁺ pH ne spremenijo; odloča anion: šibke kisline (milo) ali močne (detergent)."], ["Milnica, ker ioni Na⁺ z vodo dajo NaOH.", "Ion Na⁺ protona ne sprejme in ne odda; bazičnost povzroči anion RCOO⁻."]],
+    gv: ["\\text{milo} = \\text{natrijev stearat}", "\\text{detergent} = \\text{natrijev dodecil sulfat}"],
+    sol: ["$\\mathrm{RCOO^- + H_2O \\rightleftharpoons RCOOH + OH^-}$: anion šibke kisline sprejme proton, zato je milnica bazična (pH $9$ do $10$).", "Glava detergenta je anion močne kisline, protona ne sprejme; raztopina je skoraj nevtralna."],
+  },
+  {
+    q: ["Zakaj milo v kisli vodi ne pere, sintetični detergent pa?", "V milnico, ki pere, naliješ kis in olje se spet izloči. Z raztopino detergenta se to ne zgodi. Zakaj?"],
+    h: "Kaj se zgodi z glavo $\\mathrm{{-}COO^-}$, ko sprejme proton, in kaj z glavo $\\mathrm{{-}SO_3^-}$?",
+    ok: "Anion mila sprejme proton in nastane netopna maščobna kislina brez naboja; glava detergenta je anion močne kisline in protona ne sprejme.",
+    wrong: [["Kislina milo pretvori nazaj v maščobo.", "Brez glicerola maščoba ne nastane; nastane maščobna kislina."], ["Kislina obori ione Na⁺ iz mila.", "Natrijeve soli so topne; spremeni se anion mila, ki sprejme proton."], ["Detergent je baza in kislino nevtralizira.", "Raztopina detergenta je skoraj nevtralna; detergent pere, ker njegova glava protona ne sprejme."]],
+    gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
+    sol: ["$\\mathrm{RCOO^- + H^+ \\rightarrow RCOOH}$: maščobna kislina nima naboja in je v vodi netopna, micele razpadejo.", "Glava $\\mathrm{{-}SO_3^-}$ je anion močne kisline, zato ostane nabita in detergent pere tudi v kislem."],
+  },
+  {
+    q: ["Zakaj madež olja z milnico splaknemo, s čisto vodo pa ne?", "Mastne roke si pod vodo ne opereš, z milom pa. Zakaj?"],
+    h: "Kateri del aniona mila se druži z oljem in kateri z vodo?",
+    ok: "Repi mila se zarijejo v olje, glave ostanejo v vodi: olje se razbije v micele (emulgira), ki jih voda odnese.",
+    wrong: [["Milo olje raztopi tako, kot voda raztopi sladkor.", "Olje se ne porazdeli med molekule vode; ostane v kapljicah, zaprtih v micele."], ["Milo olje umili v glicerol in milo.", "Umiljenje poteče le z vročo raztopino NaOH; milo olja kemijsko ne spremeni."], ["Milo zviša površinsko napetost vode.", "Milo površinsko napetost zniža, zato voda laže omoči tkanino."]],
+    gv: ["\\text{rep} = \\text{hidrofoben}", "\\text{glava} = \\text{hidrofilna}"],
+    sol: ["Nepolarni repi se družijo z oljem, nabite glave $\\mathrm{{-}COO^-}$ z vodo.", "Olje se zapre v micele z glavami navzven; micele se odbijajo, olje je emulgirano in ga splaknemo."],
+  },
+];
+// Mila: natrijeve soli treh kislin.
+const LP_MILA = ["st", "pa", "ol"];
+
+const genLipidi = {
+  id: "dod-kem-ss-3-lipidi",
+  topics: ["KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi"],
+  gen(level, r) {
+    const name = nm(r);
+    // Umiljenje triglicerida: masa baze, mila ali glicerola.
+    const umilj = (ask) => {
+      const a = LP_KIS[r.pick(["st", "pa", "ol"])];
+      const b = LP_BAZA[r.pick(["Na", "Na", "K"])];
+      const m = r.pick([5, 8, 10, 12, 15, 20, 25, 30, 40, 50]);
+      const [Mt, Mb, Ms, Mg] = [lpM(lpTri(a)), lpM(b.F), lpM(`${a.R}COO${b.el}`), lpM("C3H8O3")];
+      const n = m / Mt;
+      const nR = roundHalfUp(n, 5);
+      const milo = `${b.rod} ${a.an}a`;
+      const tri = `${a.tri}a`;
+      const enacba = `Enačba: $${eqTex(`${lpTri(a)} + 3${b.F} -> C3H5(OH)3 + 3${a.R}COO${b.el}`)}$`;
+      const korak1 = `$n(\\text{${a.tri}}) = \\dfrac{${m}\\ \\mathrm{g}}{${tx(Mt, 1)}\\ \\mathrm{g/mol}} ${res(n, 5, "mol")}$`;
+      const uvod = r.pick([
+        `${name} ${g(name, "je umilil", "je umilila")} $${m}\\ \\mathrm{g}$ ${tri} ($${sp(lpTri(a))}$) z vročo raztopino $\\mathrm{${b.F}}$.`,
+        `Pri sintezi mila segrevamo $${m}\\ \\mathrm{g}$ ${tri} ($${sp(lpTri(a))}$) z raztopino $\\mathrm{${b.F}}$, dokler se vsa maščoba ne umili.`,
+      ]);
+      const Mtri = dat(`M(\\text{${a.tri}})`, tx(Mt, 1), "g/mol");
+      const base = [dat(`m(\\text{${a.tri}})`, m, "g"), Mtri];
+      if (ask === "baza") {
+        const v = 3 * n * Mb;
+        return mk(
+          `${uvod} Koliko gramov $\\mathrm{${b.F}}$ je najmanj potrebnih? $M(\\text{${a.tri}}) = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$, $M(\\mathrm{${b.F}}) = ${tx(Mb, 1)}\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
+          num(v, "g", 2, [[n * Mb, "Vsaka molekula maščobe ima tri estrske vezi, vsaka porabi en ion OH⁻: n(baza) = 3 n(maščoba)."], [(n / 3) * Mb, "Množino maščobe pomnoži s 3, ne deli."]], { alsoAccept: [roundHalfUp(3 * nR, 5) * Mb] }),
+          "Izračunaj množino maščobe; vsaka molekula ima tri estrske vezi.",
+          [...base, dat(`M(\\mathrm{${b.F}})`, tx(Mb, 1), "g/mol")], [`m(\\mathrm{${b.F}})`],
+          ["n = \\dfrac{m}{M}", `n(\\mathrm{${b.F}}) = 3\\,n(\\text{maščoba})`, "m = n \\cdot M"],
+          [enacba, korak1, `$n(\\mathrm{${b.F}}) = 3 \\cdot ${tx(nR, 5)}\\ \\mathrm{mol} ${res(3 * n, 5, "mol")}$`, `$m(\\mathrm{${b.F}}) = ${tx(roundHalfUp(3 * n, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mb, 1)}\\ \\mathrm{g/mol} ${res(v, 2, "g")}$`]
+        );
+      }
+      if (ask === "milo") {
+        const v = 3 * n * Ms;
+        return mk(
+          `${uvod} Koliko gramov ${milo} lahko največ nastane? $M(\\text{${a.tri}}) = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$, $M(\\text{${b.rod.replace(/ega$/, "")} ${a.an}}) = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+          num(v, "g", 1, [[n * Ms, "Iz ene molekule maščobe nastanejo tri molekule mila."], [m + 3 * n * Mb, "Seštel si maso maščobe in baze; del mase odide v glicerol."]], { alsoAccept: [roundHalfUp(3 * nR, 5) * Ms] }),
+          "Izračunaj množino maščobe; iz vsake estrske vezi nastane en anion mila.",
+          [...base, dat(`M(\\text{milo})`, tx(Ms, 1), "g/mol")], ["m(\\text{milo})"],
+          ["n = \\dfrac{m}{M}", "n(\\text{milo}) = 3\\,n(\\text{maščoba})", "m = n \\cdot M"],
+          [enacba, korak1, `$n(\\text{milo}) = 3 \\cdot ${tx(nR, 5)}\\ \\mathrm{mol} ${res(3 * n, 5, "mol")}$`, `$m(\\text{milo}) = ${tx(roundHalfUp(3 * n, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Ms, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`, "Mila je več kot maščobe, ker vsak anion dobi kation baze."]
+        );
+      }
+      const v = n * Mg;
+      return mk(
+        `${uvod} Koliko gramov glicerola ($\\mathrm{C_3H_5(OH)_3}$) nastane? $M(\\text{${a.tri}}) = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$, $M(\\text{glicerol}) = ${tx(Mg, 1)}\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
+        num(v, "g", 2, [[3 * n * Mg, "Iz ene molekule maščobe nastane ena molekula glicerola (in tri molekule mila)."], [(m * Mg) / Mt / 3, "Množine glicerola ne deli s 3: na molekulo maščobe je en glicerol."]], { alsoAccept: [nR * Mg] }),
+        "Ena molekula triglicerida ima en glicerolni del.",
+        [...base, dat("M(\\text{glicerol})", tx(Mg, 1), "g/mol")], ["m(\\text{glicerol})"],
+        ["n = \\dfrac{m}{M}", "n(\\text{glicerol}) = n(\\text{maščoba})", "m = n \\cdot M"],
+        [enacba, korak1, `$n(\\text{glicerol}) = n(\\text{${a.tri}}) ${res(n, 5, "mol")}$`, `$m(\\text{glicerol}) = ${tx(nR, 5)}\\ \\mathrm{mol} \\cdot ${tx(Mg, 1)}\\ \\mathrm{g/mol} ${res(v, 2, "g")}$`]
+      );
+    };
+    // Koliko maščobe umili dana masa baze.
+    const umiljObr = () => {
+      const a = LP_KIS[r.pick(["st", "pa", "ol"])];
+      const b = LP_BAZA[r.pick(["Na", "K"])];
+      const mb = r.pick([2, 3, 4, 5, 6, 8, 10, 12]);
+      const [Mt, Mb] = [lpM(lpTri(a)), lpM(b.F)];
+      const nb = mb / Mb;
+      const v = (nb / 3) * Mt;
+      const nbR = roundHalfUp(nb, 4);
+      return mk(
+        `${name} ima $${mb}\\ \\mathrm{g}$ $\\mathrm{${b.F}}$. Koliko gramov ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mt, 1)}\\ \\mathrm{g/mol}$) lahko s to bazo največ umili? $M(\\mathrm{${b.F}}) = ${tx(Mb, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+        num(v, "g", 1, [[3 * nb * Mt, "Za eno molekulo maščobe so potrebni trije ioni OH⁻: množino baze deli s 3, ne množi."], [nb * Mt, "Množino baze deli s 3: vsaka molekula maščobe porabi tri ione OH⁻."]], { alsoAccept: [roundHalfUp(nbR / 3, 5) * Mt] }),
+        "Iz mase baze izračunaj njeno množino; ena molekula maščobe porabi tri ione OH⁻.",
+        [dat(`m(\\mathrm{${b.F}})`, mb, "g"), dat(`M(\\mathrm{${b.F}})`, tx(Mb, 1), "g/mol"), dat(`M(\\text{${a.tri}})`, tx(Mt, 1), "g/mol")], [`m(\\text{${a.tri}})`],
+        ["n = \\dfrac{m}{M}", `n(\\text{maščoba}) = \\dfrac{n(\\mathrm{${b.F}})}{3}`],
+        [`Enačba: $${eqTex(`${lpTri(a)} + 3${b.F} -> C3H5(OH)3 + 3${a.R}COO${b.el}`)}$`, `$n(\\mathrm{${b.F}}) = \\dfrac{${mb}\\ \\mathrm{g}}{${tx(Mb, 1)}\\ \\mathrm{g/mol}} ${res(nb, 4, "mol")}$`, `$n(\\text{${a.tri}}) = ${tx(nbR, 4)}\\ \\mathrm{mol} : 3 ${res(nb / 3, 5, "mol")}$`, `$m = ${tx(roundHalfUp(nb / 3, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mt, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+      );
+    };
+    // Trda voda: masa mila v oborini ali koncentracija ionov iz mase oborjenega mila.
+    const trda = (obr) => {
+      const ion = r.pick(["Ca", "Mg"]);
+      const a = LP_KIS[r.pick(LP_MILA)];
+      const Ms = lpM(`${a.R}COONa`);
+      // Prostornina se ujema s posodo (vedro, pralni stroj, kad).
+      const [kje, V] = obr ? ["", r.pick([5, 8, 10, 12, 15, 20, 25, 40, 50])] : r.pick([
+        ["V vedru za pranje je", r.pick([5, 6, 8, 10, 12])],
+        ["Pralni stroj pri enem pranju porabi", r.pick([40, 50, 60])],
+        ["V kadi je", r.pick([80, 100, 120])],
+        ["Za ročno pranje perila je pripravljenih", r.pick([10, 15, 20, 25])],
+      ]);
+      const ionT = `\\mathrm{${ion}^{2+}}`;
+      const enacba = `$${ionT} + 2\\,${sp(`${a.R}COO^-`)} \\rightarrow ${sp(`(${a.R}COO)2${ion}`)}$: en ion veže dva aniona mila.`;
+      const milo = `natrijevega ${a.an}a`;
+      if (!obr) {
+        const c = r.pick([1.2, 1.5, 1.8, 2, 2.4, 2.5, 3, 3.2, 3.5, 4]);
+        const nI = (c / 1000) * V;
+        const v = 2 * nI * Ms;
+        return mk(
+          `${kje} $${V}\\ \\mathrm{L}$ trde vode s $c(${ionT}) = ${tx(c)}\\ \\mathrm{mmol/L}$. Koliko gramov ${milo} ($M = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$) se izgubi v oborini, preden začne milo prati? ${zaokr(1)}`,
+          num(v, "g", 1, [[nI * Ms, `En ion ${ion}²⁺ veže dva aniona mila.`], [v * 1000, "Pretvori mmol v mol: deli s 1000."], [2 * nI, "To je množina mila v molih; pomnoži jo še z molsko maso."]]),
+          `Izračunaj množino ionov ${ion}²⁺; vsak veže dva aniona mila.`,
+          [dat("V", V, "L"), `c(${ionT}) = ${qty(tx(c), "mmol/L")}`, dat("M(\\text{milo})", tx(Ms, 1), "g/mol")], ["m(\\text{milo})"],
+          [`n(${ionT}) = c \\cdot V`, `n(\\text{milo}) = 2\\,n(${ionT})`, "m = n \\cdot M"],
+          [enacba, `$n(${ionT}) = ${tx(c / 1000)}\\ \\mathrm{mol/L} \\cdot ${V}\\ \\mathrm{L} = ${tx(nI)}\\ \\mathrm{mol}$`, `$n(\\text{milo}) = 2 \\cdot ${tx(nI)}\\ \\mathrm{mol} = ${tx(2 * nI)}\\ \\mathrm{mol}$`, `$m = ${tx(2 * nI)}\\ \\mathrm{mol} \\cdot ${tx(Ms, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+        );
+      }
+      const ms = roundHalfUp(2 * (r.pick([1.5, 2, 2.5, 3, 3.5, 4]) / 1000) * V * Ms * r.pick([0.9, 1, 1.1]), 1);
+      const nS = ms / Ms;
+      const c = (nS / 2 / V) * 1000;
+      return mk(
+        `${name} ${g(name, "je opral", "je oprala")} perilo z milom v $${V}\\ \\mathrm{L}$ trde vode. Preden je milo začelo prati, se je v oborini izgubilo $${tx(ms, 1)}\\ \\mathrm{g}$ ${milo} ($M = ${tx(Ms, 1)}\\ \\mathrm{g/mol}$). Kolikšna je bila koncentracija ionov $${ionT}$ v mmol/L? Drugih ionov, ki obarjajo milo, v vodi ni. ${zaokr(2)}`,
+        num(c, "mmol/L", 2, [[2 * c, `En ion ${ion}²⁺ veže dva aniona mila: množino mila deli z 2.`], [c / 1000, "To je koncentracija v mol/L; pretvori jo v mmol/L."], [(nS / 2) * 1000, "Množino ionov deli še s prostornino vode."]], { unitAlternatives: ["mmol/l", "mM"], alsoAccept: [(roundHalfUp(roundHalfUp(nS, 5) / 2, 6) / V) * 1000] }),
+        "Iz mase mila izračunaj njegovo množino; ionov je pol manj kot anionov mila.",
+        [dat("V", V, "L"), dat("m(\\text{milo})", tx(ms, 1), "g"), dat("M(\\text{milo})", tx(Ms, 1), "g/mol")], [`c(${ionT})`],
+        ["n = \\dfrac{m}{M}", `n(${ionT}) = \\dfrac{n(\\text{milo})}{2}`, "c = \\dfrac{n}{V}"],
+        [enacba, `$n(\\text{milo}) = \\dfrac{${tx(ms, 1)}\\ \\mathrm{g}}{${tx(Ms, 1)}\\ \\mathrm{g/mol}} ${res(nS, 5, "mol")}$`, `$n(${ionT}) = ${tx(roundHalfUp(nS, 5), 5)}\\ \\mathrm{mol} : 2 ${res(nS / 2, 6, "mol")}$`, `$c = \\dfrac{${tx(roundHalfUp(nS / 2, 6), 6)}\\ \\mathrm{mol}}{${V}\\ \\mathrm{L}} ${res(c / 1000, 6, "mol/L")} ${res(c, 2, "mmol/L")}$`]
+      );
+    };
+    // Adicija broma ali joda na olje s tremi enakimi nenasičenimi kislinami.
+    const adic = (ask) => {
+      const a = LP_KIS[r.pick(["ol", "li", "ln"])];
+      const X = LP_X[r.pick(["Br", "I"])];
+      const [Mo, Mx] = [lpM(lpTri(a)), lpM(X.F)];
+      const K = 3 * a.k;
+      const XT = sp(X.F);
+      if (ask === "100") {
+        const mo = r.pick([5, 10, 20, 25, 50, 100]);
+        const no = mo / Mo;
+        const v = K * no * Mx;
+        return mk(
+          `Olje iz čistega ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$) vsebuje ${a.ime.replace(/a$/, "o")} kislino z ${LP_DV_Z[a.k]} v verigi. Koliko gramov ${X.rod} adira $${mo}\\ \\mathrm{g}$ olja? $M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+          num(v, "g", 1, [[a.k * no * Mx, "Molekula ima tri verige: dvojnih vezi je trikrat toliko kot v eni verigi."], [v / 2, `Uporabi molsko maso molekule ${spU(X.F)}, ne atoma ${X.el}.`], [no * Mx, "Ena dvojna vez adira eno molekulo halogena; preštej vse dvojne vezi v molekuli."]], { alsoAccept: [roundHalfUp(K * roundHalfUp(no, 5), 5) * Mx] }),
+          "Preštej dvojne vezi v celi molekuli (tri verige); vsaka adira eno molekulo halogena.",
+          [dat("m(\\text{olje})", mo, "g"), dat("M(\\text{olje})", tx(Mo, 1), "g/mol"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")], [`m(${XT})`],
+          ["n = \\dfrac{m}{M}", `n(${XT}) = k \\cdot n(\\text{olje})`],
+          [`Molekula ima tri verige, vsaka z ${LP_DV_Z[a.k]}: $k = 3 \\cdot ${a.k} = ${K}$.`, `$n(\\text{olje}) = \\dfrac{${mo}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 5, "mol")}$`, `$n(${XT}) = ${K} \\cdot ${tx(roundHalfUp(no, 5), 5)}\\ \\mathrm{mol} ${res(K * no, 5, "mol")}$`, `$m(${XT}) = ${tx(roundHalfUp(K * no, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mx, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+        );
+      }
+      const mo = r.pick([1, 2, 2.5, 4, 5, 8]);
+      const mx = roundHalfUp(K * (mo / Mo) * Mx, 2);
+      // Pri »katera kislina?« natančna M triglicerida izda kislino (873,3 / 879,4 / 885,4), zato podamo
+      // le približno povprečno M olja; k se kljub temu jasno zaokroži na celo število.
+      const Mu = ask === "k" ? Mo : 880;
+      const MuT = ask === "k" ? tx(Mo, 1) : "880";
+      const [no, nx] = [mo / Mu, mx / Mx];
+      const kk = nx / no;
+      const uvod = `${ask === "k" ? `Triglicerid olja ima $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$` : `Trigliceridi olja imajo molsko maso približno $880\\ \\mathrm{g/mol}$`}, vse tri kisline so enake, z $18$ ogljiki. Vzorec $${tx(mo, 2)}\\ \\mathrm{g}$ olja adira $${tx(mx, 2)}\\ \\mathrm{g}$ ${X.rod} ($M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$).`;
+      const given = [dat("m(\\text{olje})", tx(mo, 2), "g"), dat("M(\\text{olje})", MuT, "g/mol"), dat(`m(${XT})`, tx(mx, 2), "g"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")];
+      const sol = [`$n(\\text{olje}) = \\dfrac{${tx(mo, 2)}\\ \\mathrm{g}}{${MuT}\\ \\mathrm{g/mol}} ${res(no, 6, "mol")}$`, `$n(${XT}) = \\dfrac{${tx(mx, 2)}\\ \\mathrm{g}}{${tx(Mx, 1)}\\ \\mathrm{g/mol}} ${res(nx, 5, "mol")}$`, `$k = \\dfrac{${tx(roundHalfUp(nx, 5), 5)}}{${tx(roundHalfUp(no, 6), 6)}} ${res(kk, 1)}$, zaokroženo na celo število $${K}$ ${K === 3 ? "dvojne vezi" : "dvojnih vezi"} v molekuli.`];
+      const formula = ["n = \\dfrac{m}{M}", `k = \\dfrac{n(${XT})}{n(\\text{olje})}`];
+      if (ask === "k") {
+        return mk(
+          `${uvod} Koliko dvojnih vezi $\\mathrm{C{=}C}$ ima ena molekula triglicerida?`,
+          num(K, null, null, [[a.k, "To je število dvojnih vezi v eni verigi; molekula ima tri verige."], [2 * K, `Uporabi molsko maso molekule ${spU(X.F)}, ne atoma ${X.el}.`]]),
+          "Izračunaj množino olja in množino halogena; ena dvojna vez adira eno molekulo halogena.",
+          given, ["k"], formula, sol
+        );
+      }
+      const opts = ["ol", "li", "ln", "st"];
+      return mk(
+        `${uvod} Katera maščobna kislina je v olju?`,
+        mc(r, `${a.ime} kislina`, opts.filter((x) => LP_KIS[x] !== a).map((x) => [`${LP_KIS[x].ime} kislina`, `${cap(LP_KIS[x].ime)} kislina ${lpImaDV(LP_KIS[x].k)} v verigi; triglicerid bi imel k = ${3 * LP_KIS[x].k}, izračunani k pa je ${K}.`])),
+        "Izračunaj število dvojnih vezi v molekuli in ga razdeli na tri verige.",
+        given, [T("maščobna kislina")], formula,
+        [...sol, `Na eno verigo: $${K} : 3 = ${a.k}$; ${LP_DV[a.k]} ima ${a.ime} kislina $${sp(`${a.R}COOH`)}$.`]
+      );
+    };
+    // Število dvojnih vezi iz formule maščobne kisline.
+    const stejDV = () => {
+      const F = r.pick(LP_FA.slice(0, -1).concat(r.next() < 0.15 ? ["C17H35COOH"] : []));
+      const [c, h] = lpCH(F);
+      const k = (2 * c + 1 - h) / 2;
+      return mk(
+        r.pick([`Maščobna kislina $${sp(F)}$ ima nerazvejeno verigo brez obročev in trojnih vezi. Koliko dvojnih vezi $\\mathrm{C{=}C}$ je v njeni verigi?`, c >= 19 ? `V ribjem olju je tudi kislina $${sp(F)}$ (nerazvejena veriga, brez obročev in trojnih vezi). Koliko dvojnih vezi $\\mathrm{C{=}C}$ ima veriga?` : `Koliko dvojnih vezi $\\mathrm{C{=}C}$ ima veriga nerazvejene maščobne kisline $${sp(F)}$? Obročev in trojnih vezi ni.`]),
+        num(k, null, null, [[2 * k, "Vsaka dvojna vez pomeni dva vodika manj: razliko deli z 2."], [k + 1, "Dvojna vez C=O v skupini COOH ni vez C=C v verigi."]]),
+        "Nasičena veriga $\\mathrm{C}_n\\mathrm{H}_{2n+1}$ ima največ vodikov; vsaka dvojna vez jih vzame dva.",
+        [`\\text{kislina} = ${sp(F)}`], ["k"],
+        ["\\text{nasičena veriga: } \\mathrm{C}_n\\mathrm{H}_{2n+1}", "k = \\dfrac{(2n + 1) - N(\\mathrm{H})}{2}"],
+        [`Veriga $${sp(`C${c}H${h}`)}$ ima $${c}$ ogljikov; nasičena bi imela $2 \\cdot ${c} + 1 = ${2 * c + 1}$ vodikov.`, `Manjka $${2 * c + 1} - ${h} = ${2 * c + 1 - h}$ vodikov, vsaka dvojna vez C=C pomeni dva manj.`, `$k = ${2 * c + 1 - h} : 2 = ${k}$`]
+      );
+    };
+    // Razvrsti lipid: triglicerid, vosek, steroid ali ogljikovodik.
+    const razvrsti = (formula) => {
+      let cls, opis, gv;
+      if (formula) {
+        cls = r.pick(["tg", "vo"]);
+        if (cls === "tg") {
+          const a = LP_KIS[r.pick(Object.keys(LP_KIS))];
+          opis = `Snov ima formulo $${sp(lpTri(a))}$.`;
+          gv = `\\text{formula} = ${sp(lpTri(a))}`;
+        } else {
+          const [x, y] = r.pick([[15, 30], [15, 16], [17, 18], [25, 26], [25, 30], [13, 30], [17, 30], [15, 26]]);
+          const F = `C${x}H${2 * x + 1}COOC${y}H${2 * y + 1}`;
+          opis = `Snov ima formulo $${sp(F)}$.`;
+          gv = `\\text{formula} = ${sp(F)}`;
+        }
+      } else {
+        const o = r.pick(LP_OPIS);
+        [cls, opis, gv] = o;
+      }
+      const ok = LP_RAZ[cls];
+      return concept(r, {
+        q: r.pick([`${opis} V katero skupino lipidov sodi?`, `${name} ${g(name, "razvršča", "razvršča")} lipide. ${opis} Kam uvrsti to snov?`]),
+        ok,
+        wrong: Object.keys(LP_RAZ).filter((x) => x !== cls).map((x) => [LP_RAZ[x], `Ni ${LP_RAZ[x]}: ${LP_RAZ_Z[cls]}.`]),
+        hint: "Poišči estrske vezi: tri (z glicerolom) ali eno (z dolgoverižnim alkoholom)? Brez estrske vezi: štirje obroči ali le C in H?",
+        given: [gv], find: [T("skupina lipidov")],
+        formula: [T("triglicerid: glicerol in tri kisline; vosek: kislina in dolgoverižni alkohol"), T("steroid: štirje zraščeni obroči; ogljikovodik: le C in H")],
+        sol: [`${cap(LP_RAZ_Z[cls])}.`, `Snov je ${ok}.`],
+      });
+    };
+    // Umiljiv ali neumiljiv lipid.
+    const umiljiv = () => {
+      const ne = r.next() < 0.5;
+      const [okL, otherL] = ne ? [LP_NEUMI, LP_UMI] : [LP_UMI, LP_NEUMI];
+      const ok = r.pick(okL);
+      const wr = r.shuffle(otherL).slice(0, 3);
+      return concept(r, {
+        q: r.pick([`${name} ${g(name, "segreva", "segreva")} štiri lipide z vročo raztopino $\\mathrm{NaOH}$. Kateri se ${ne ? "ne umili (ostane netopen)" : "umili"}?`, `Kateri od teh lipidov ${ne ? "je neumiljiv" : "je umiljiv"}?`]),
+        ok: ok[0],
+        wrong: wr.map((w) => [w[0], `${cap(w[0])} je ${w[1]}, zato se ${ne ? "" : "ne "}umili.`]),
+        hint: "Umili se lipid z estrsko vezjo: NaOH jo hidrolizira v alkohol in sol maščobne kisline.",
+        given: ["\\text{reagent} = \\mathrm{NaOH}"], find: [T(ne ? "neumiljiv lipid" : "umiljiv lipid")],
+        formula: [T("umiljiv: estrska vez; neumiljiv: brez estrske vezi")],
+        sol: [`${cap(ok[0])} je ${ok[1]}.`, `Zato se ${ne ? "ne " : ""}umili.`],
+      });
+    };
+    // Vitamini, topni v maščobah ali v vodi.
+    const vitamini = () => {
+      const v = r.int(0, 2);
+      if (v === 2) {
+        return concept(r, {
+          q: r.pick(["Zakaj se lahko zastrupimo z vitaminom A ali D, odvečni vitamin C pa ni nevaren?", "Zdravnik svari pred velikimi odmerki vitaminov A in D v tabletah, pri vitaminu C pa ne. Zakaj?"]),
+          ok: "A in D sta topna v maščobah in se kopičita v jetrih in maščevju; vitamin C je topen v vodi in se odvečni izloči s sečem.",
+          wrong: [["A in D sta topna v vodi, zato se vsrkata hitreje kot C.", "A in D sta pretežno nepolarna in topna v maščobah."], ["Vitamin C telo izdela samo, zato ga ni nikoli preveč.", "Človek vitamina C ne zna izdelati; odvečnega izloči s sečem."], ["A in D v telesu razpadeta v strupene radikale.", "Strupena je prevelika količina samega vitamina, ki se kopiči v jetrih in maščevju."]],
+          hint: "Primerjaj topnost vitaminov v vodi in v maščobah.",
+          given: ["\\text{vitamini} = \\text{A, D, C}"], find: [T("razlaga")],
+          formula: [T("A, D, E, K: topni v maščobah; C, B: topni v vodi")],
+          sol: ["Vitamina A in D sta pretežno nepolarna: topna sta v maščobah in se kopičita v jetrih in maščevju.", "Vitamin C je topen v vodi; odvečni se izloči s sečem."],
+        });
+      }
+      const mast = v === 0;
+      const ok = mast ? r.pick(LP_VIT_M) : r.pick(LP_VIT_V);
+      const wr = r.shuffle(mast ? LP_VIT_V : LP_VIT_M).slice(0, 3);
+      return concept(r, {
+        q: r.pick([`Kateri vitamin je topen v ${mast ? "maščobah" : "vodi"}?`, `${name} ${g(name, "je zapisal", "je zapisala")} na listek štiri vitamine. Kateri od njih se ${mast ? "vsrka le skupaj z maščobo" : "raztaplja v vodi in se odvečni izloči s sečem"}?`]),
+        ok: `vitamin ${ok}`,
+        wrong: wr.map((w) => [`vitamin ${w}`, mast ? `Vitamin ${w} je topen v vodi.` : `Vitamin ${w} je pretežno nepolaren in topen v maščobah.`]),
+        hint: "Topni v maščobah so štirje vitamini: A, D, E in K.",
+        given: [`\\text{lastnost} = \\text{topen v ${mast ? "maščobah" : "vodi"}}`], find: [T("vitamin")],
+        formula: [T("A, D, E, K: topni v maščobah; C, B: topni v vodi")],
+        sol: [`Vitamini A, D, E in K so pretežno nepolarni in topni v maščobah; vitamin C in vitamini B so topni v vodi.`, `Pravilno: vitamin ${ok}.`],
+      });
+    };
+    // Esencialne maščobne kisline, omega-3 in omega-6.
+    const omega = () => {
+      const v = r.int(0, 3);
+      const f = (x) => `${LP_KIS[x].ime} kislina (${spU(`${LP_KIS[x].R}COOH`)})`;
+      const F = [T("omega-n: prva dvojna vez na n-tem ogljiku od konca CH₃"), T("esencialni: linolna (omega-6), α-linolenska (omega-3)")];
+      if (v <= 1) {
+        const [ok, drug, om, omD] = v === 0 ? ["ln", "li", 3, 6] : ["li", "ln", 6, 3];
+        return concept(r, {
+          q: `Katera kislina je esencialna maščobna kislina omega-${om}?`,
+          ok: f(ok),
+          wrong: [[f(drug), `Je esencialna, a omega-${omD}: prva dvojna vez je na ${omD === 3 ? "tretjem" : "šestem"} ogljiku od konca CH₃.`], [f("ol"), "Ima eno dvojno vez, daleč od konca CH₃; telo jo naredi samo, zato ni esencialna."], [f("st"), "Je nasičena, brez dvojnih vezi; telo jo naredi samo."]],
+          hint: "Esencialni sta linolna in α-linolenska; omega pove, na katerem ogljiku od konca CH₃ je prva dvojna vez.",
+          given: [`\\text{oznaka} = \\text{omega-${om}}`], find: [T("kislina")], formula: F,
+          sol: [`Linolna kislina ima prvo dvojno vez na šestem ogljiku od konca CH₃ (omega-6), α-linolenska na tretjem (omega-3).`, `Omega-${om}: ${f(ok)}.`],
+        });
+      }
+      if (v === 2) {
+        const tri = r.next() < 0.5;
+        const [om, kis, st, n, nDrug] = tri ? [3, "α-linolenski", "tretjem", "tri", "linolna kislina ima dve in je omega-6, oleinska eno in je omega-9"] : [6, "linolni", "šestem", "šest", "linolna kislina ima dve, α-linolenska tri in je omega-3"];
+        return concept(r, {
+          q: `Kaj pove oznaka omega-${om} pri ${kis} kislini?`,
+          ok: `Prva dvojna vez je na ${st} ogljiku, če štejemo od konca CH₃.`,
+          wrong: [[`Število ${om} pove, koliko dvojnih vezi ima veriga.`, `Število dvojnih vezi oznaka ne pove: ${nDrug}.`], [`Prva dvojna vez je na ${st} ogljiku od skupine COOH.`, "Ogljike štejemo od nasprotnega konca, od skupine CH₃."], [`Kislina ima ${n} ogljikov manj kot stearinska.`.replace("tri ogljikov", "tri ogljike"), "Obe kislini imata 18 ogljikov; oznaka pove položaj dvojne vezi."]],
+          hint: "Pri oznaki omega štejemo ogljike od konca verige, ki je daleč od skupine COOH.",
+          given: [`\\text{oznaka} = \\text{omega-${om}}`], find: [T("pomen oznake")], formula: F,
+          sol: ["Ogljike štejemo od konca $\\mathrm{CH_3}$.", `Pri ${kis} kislini je prva dvojna vez na ${st} ogljiku: omega-${om}.`],
+        });
+      }
+      return concept(r, {
+        q: "Zakaj sta linolna in α-linolenska kislina esencialni?",
+        ok: "Telo dvojne vezi tako blizu konca CH₃ ne zna narediti, zato ju mora dobiti s hrano.",
+        wrong: [["Sta nasičeni in zato zelo obstojni.", "Obe sta nenasičeni: linolna ima dve, α-linolenska tri dvojne vezi."], ["Telo ju potrebuje le kot vir energije.", "Energijo dajo vse maščobe; esencialni sta, ker ju telo ne zna izdelati."], ["Sta topni v vodi, zato se hitro izločita.", "Maščobne kisline z dolgo verigo so v vodi netopne."]],
+        hint: "Esencialno je tisto, česar telo ne zna izdelati samo.",
+        given: ["\\text{kislini} = \\text{linolna, α-linolenska}"], find: [T("razlaga")], formula: F,
+        sol: ["Prva dvojna vez je pri linolni kislini na šestem, pri α-linolenski na tretjem ogljiku od konca CH₃.", "Tako blizu konca telo dvojne vezi ne zna narediti, zato ju mora dobiti s hrano (olja, orehi, ribe)."],
+      });
+    };
+    // Žarkost.
+    const zarkost = (v) => {
+      const Fz = [T("žarkost: radikalska veriga s kisikom ob dvojnih vezeh"), T("pospešijo: svetloba, toplota, kisik, sledovi kovin")];
+      if (v === 0) {
+        const combos = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [0, 1, 2].map((j) => (i >> j) & 1));
+        const lab = (c) => `olje ${c.map((b, j) => LP_SHR[j][b]).join(", ")}`;
+        const ok = [0, 0, 0];
+        const wr = r.shuffle(combos.slice(1)).slice(0, 3);
+        return concept(r, {
+          q: "Isto olje hranimo na štiri načine. Kje bo najprej postalo žarko?",
+          ok: lab(ok),
+          wrong: wr.map((c) => [lab(c), `Tu je ugodno: ${c.map((b, j) => (b ? LP_SHR[j][3] : null)).filter(Boolean).join(", ")}; to žarkenje upočasni.`]),
+          hint: "Žarkenje pospešijo svetloba, toplota in kisik; antioksidant ga upočasni.",
+          given: ["\\text{snov} = \\text{isto olje}"], find: [T("najhitreje žarkne")], formula: Fz,
+          sol: LP_SHR.map((s) => `${cap(s[0])}: ${s[2]}.`).concat(["Najprej se pokvari olje, pri katerem so vsi trije pogoji neugodni."]),
+        });
+      }
+      if (v === 1) {
+        const hitro = r.next() < 0.6;
+        const ok = hitro ? LP_OLJA[0] : LP_OLJA[3];
+        const tri = r.next() < 0.5;
+        const TRI = ["tristearin", "triolein", "trilinolein", "trilinolenin"];
+        const lab = (o) => (tri ? TRI[o[2]] : o[0]);
+        const zap = (o) => (tri ? `${lab(o)} (${o[2] ? `${["", "ena dvojna vez", "dve dvojni vezi", "tri dvojne vezi"][o[2]]} v vsaki verigi` : "nasičene verige"})` : lab(o));
+        const opis = (o) => (tri ? (o[2] ? `ima ${LP_DV[o[2]]} v vsaki verigi` : "ima nasičene verige brez dvojnih vezi") : `vsebuje ${o[1]}`);
+        return concept(r, {
+          q: `Katera maščoba ob enakih pogojih (svetloba, zrak, sobna temperatura) ${hitro ? "najhitreje" : "najpočasneje"} postane žarka?`,
+          ok: zap(ok),
+          wrong: LP_OLJA.filter((o) => o !== ok).map((o) => [zap(o), `${cap(lab(o))} ${opis(o)}; ${hitro ? "maščoba z več dvojnimi vezmi žarkne hitreje" : "maščoba z manj dvojnimi vezmi žarkne počasneje"}.`]),
+          hint: "Kisik napade verigo najlaže ob dvojni vezi: več dvojnih vezi, več mest za napad.",
+          given: ["\\text{pogoji} = \\text{enaki}"], find: [T(hitro ? "najhitreje žarkne" : "najpočasneje žarkne")], formula: Fz,
+          sol: [`${cap(lab(ok))} ${opis(ok)}.`, hitro ? "Več dvojnih vezi pomeni več mest za napad kisika, zato žarkne najhitreje." : "Brez dvojnih vezi ima kisik najmanj mest za napad, zato žarkne najpočasneje."],
+        });
+      }
+      if (v === 2) {
+        return concept(r, {
+          q: r.pick(["Kako vitamin E (tokoferol), dodan olju, upočasni žarkenje?", "Na nalepki sončničnega olja piše »antioksidant: tokoferol (vitamin E)«. Kako ta dodatek upočasni žarkenje?"]),
+          ok: "Radikalu da vodik in tako prekine radikalsko verižno reakcijo.",
+          wrong: [["Dvojne vezi v olju zasiči z vodikom.", "Dvojne vezi ostanejo; antioksidant prekine verigo radikalov."], ["Ubije bakterije, ki hidrolizirajo estrske vezi.", "To bi zaviralo hidrolitsko žarkost; vitamin E je antioksidant in ustavi radikalsko verigo."], ["Z maščobo naredi ester, ki ga kisik ne napade.", "Vitamin E z maščobo ne reagira; reagira z radikali."]],
+          hint: "Vitamin E je antioksidant. Pomisli na verigo R· in ROO·.",
+          given: ["\\text{dodatek} = \\text{vitamin E}"], find: [T("delovanje")], formula: Fz,
+          sol: ["Žarkost je radikalska veriga: $\\mathrm{R\\cdot + O_2 \\rightarrow ROO\\cdot}$, $\\mathrm{ROO\\cdot + RH \\rightarrow ROOH + R\\cdot}$.", "Antioksidant da radikalu vodik in sam postane malo reaktiven radikal, zato se veriga prekine."],
+        });
+      }
+      return concept(r, {
+        q: r.pick(["Maslo je zaradi bakterij postalo žarko in smrdi. Katera snov se je sprostila pri hidrolitski žarkosti?", "Maslo, ki je dolgo stalo na toplem, smrdi po žarkem, ker so ga razkrajale bakterije (hidrolitska žarkost). Katera smrdeča snov se je sprostila?"]),
+        ok: "butanojska kislina, ki jo encimi sprostijo iz estrskih vezi",
+        wrong: [["glicerol, ki smrdi po žarkem", "Glicerol ne smrdi; smrdi sproščena kratka kislina."], ["hidroperoksidi ROOH iz reakcije s kisikom", "Ti nastanejo pri žarkenju s kisikom (radikalska veriga), ne pri hidrolizi."], ["natrijev butanoat (milo)", "Brez NaOH sol ne nastane; encimi sprostijo kislino."]],
+        hint: "Hidroliza pretrga estrsko vez: nastaneta alkohol in kislina.",
+        given: ["\\text{vrsta žarkosti} = \\text{hidrolitska}"], find: [T("sproščena snov")], formula: [T("ester + voda → alkohol + kislina")],
+        sol: ["Encimi bakterij hidrolizirajo estrske vezi trigliceridov v maslu.", "Sprosti se kratka butanojska kislina, ki neprijetno smrdi."],
+      });
+    };
+    // Površinsko aktivna snov: rep, glava, micela, gladina.
+    const micela = (v) => {
+      const Fm = [T("rep: nepolaren, hidrofoben; glava: nabita, hidrofilna")];
+      if (v === 0) {
+        return concept(r, {
+          q: r.pick(["Kako so razporejeni anioni mila v miceli, ki v vodi obdaja kapljico olja?", "Nariši si micelo mila v vodi. Kako so obrnjeni anioni mila?"]),
+          ok: "Repi so obrnjeni navznoter v olje, nabite glave navzven proti vodi.",
+          wrong: [["Glave so obrnjene navznoter v olje, repi navzven v vodo.", "Rep je hidrofoben in se druži z oljem; glava je nabita in jo privlači voda."], ["Anioni ležijo ob kapljici vzporedno, glave in repi izmenično.", "Glave so vse zunaj v vodi, repi vsi v olju."], ["Repi in glave so obrnjeni naključno.", "Razporeditev ni naključna: podobno se druži s podobnim."]],
+          hint: "Rep je nepolaren in se druži z oljem, glava $\\mathrm{{-}COO^-}$ z vodo.",
+          given: ["\\text{okolica} = \\text{voda}", "\\text{v sredini} = \\text{olje}"], find: [T("razporeditev")], formula: Fm,
+          sol: ["Nepolarni repi se zberejo v sredini z oljem.", "Nabite glave so zunaj v vodi; površina micele je negativno nabita."],
+        });
+      }
+      if (v === 1) {
+        return concept(r, {
+          q: r.pick(["V čašo vode kaneš malo mila. Kako se anioni mila uredijo na gladini?", "Milo zniža površinsko napetost vode, ker se njegovi anioni zberejo na gladini. Kako so tam obrnjeni?"]),
+          ok: "Glave so v vodi, repi štrlijo v zrak.",
+          wrong: [["Repi so v vodi, glave štrlijo v zrak.", "Rep je hidrofoben in se vodi izogne; v vodi je nabita glava."], ["Anioni ležijo ploško na gladini, ves anion v vodi.", "Rep z vodo ne tvori vodikovih vezi, zato ne ostane v vodi."], ["Anioni potonejo na dno čaše.", "Površinsko aktivna snov se zbere na gladini."]],
+          hint: "Kateri del aniona vodo privlači in kateri jo odbija?",
+          given: ["\\text{meja} = \\text{voda in zrak}"], find: [T("razporeditev na gladini")], formula: Fm,
+          sol: ["Glava $\\mathrm{{-}COO^-}$ je hidrofilna in ostane v vodi.", "Rep je hidrofoben in štrli v zrak; taka snov zmanjša površinsko napetost."],
+        });
+      }
+      const det = r.next() < 0.4;
+      const [F, glava, rep] = det ? ["CH3(CH2)11OSO3^-", "skupina –OSO₃⁻ (glava)", "veriga CH₃(CH₂)₁₁– (rep)"] : ["CH3(CH2)16COO^-", "skupina –COO⁻ (glava)", "veriga CH₃(CH₂)₁₆– (rep)"];
+      const fil = r.next() < 0.5;
+      return concept(r, {
+        q: `Kateri del aniona $${sp(F)}$ je ${fil ? "hidrofilen" : "hidrofoben"}?`,
+        ok: fil ? glava : rep,
+        wrong: [[fil ? rep : glava, fil ? "Veriga je nepolarna in z vodo ne tvori vodikovih vezi: je hidrofobna." : "Glava je nabita in vodo privlači: je hidrofilna."], ["noben, ves anion je enako polaren", "Anion ima dva konca: nepolaren rep in nabito glavo."], ["oba dela, ker je anion nabit", "Naboj je le na glavi; veriga je nepolarna."]],
+        hint: "Hidrofilno vodo privlači (nabito, polarno), hidrofobno jo odbija (nepolarno).",
+        given: [`\\text{anion} = ${sp(F)}`], find: [T(fil ? "hidrofilni del" : "hidrofobni del")], formula: Fm,
+        sol: [`Glava ${glava.split(" (")[0].replace("skupina ", "")} je nabita: hidrofilna.`, `Veriga ${rep.split(" (")[0].replace("veriga ", "")} je nepolarna: hidrofobna.`],
+      });
+    };
+    // Oborina v trdi vodi.
+    const oborina = () => {
+      const a = LP_KIS[r.pick(LP_MILA)];
+      const ion = r.pick(["Ca", "Mg"]);
+      const ok = `(${a.R}COO)2${ion}`;
+      return concept(r, {
+        q: `Z natrijevim ${a.an}om pereš v trdi vodi z ioni $\\mathrm{${ion}^{2+}}$. Katera snov je siva oborina?`,
+        ok: spU(ok),
+        wrong: [[spU(`${a.R}COO${ion}`), `Ion ${ion}²⁺ ima naboj 2+, zato veže dva aniona mila.`], [spU(`${a.R}COONa`), "To je milo samo; natrijeve soli so v vodi topne."], [spU("C3H5(OH)3"), "Glicerol je v vodi topen in v milnici ni ionov, ki bi ga oborili."]],
+        hint: `Ion ${ion}²⁺ ima naboj 2+, anion mila 1−; oborina je nevtralna.`,
+        given: [`\\text{ion} = \\mathrm{${ion}^{2+}}`, `\\text{milo} = ${sp(`${a.R}COONa`)}`], find: [T("oborina")],
+        formula: [`\\mathrm{${ion}^{2+}} + 2\\,\\mathrm{RCOO^-} \\rightarrow \\mathrm{(RCOO)_2${ion}}`],
+        sol: [`$\\mathrm{${ion}^{2+}} + 2\\,${sp(`${a.R}COO^-`)} \\rightarrow ${sp(ok)}$`, "Kalcijeve in magnezijeve soli maščobnih kislin so netopne in tvorijo sivo oborino."],
+      });
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 1, 2, 3, 4, 4, 5, 5, 6]);
+      if (k === 0) return umiljiv();
+      if (k === 1) return razvrsti(false);
+      if (k === 2) return vitamini();
+      if (k === 3) return omega();
+      if (k === 4) return zarkost(r.pick([0, 1]));
+      if (k === 5) return micela(r.pick([0, 1]));
+      return stejDV();
+    }
+    if (level === 2) {
+      const k = r.pick([0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 6]);
+      if (k === 0) return umilj(r.pick(["baza", "milo", "glicerol"]));
+      if (k === 1) return trda(false);
+      if (k === 2) return stejDV();
+      if (k === 3) return razvrsti(true);
+      if (k === 4) return omega();
+      if (k === 5) return zarkost(r.pick([1, 2, 3]));
+      return micela(2);
+    }
+    const k = r.pick([0, 0, 1, 1, 2, 3, 4, 5, 5, 6]);
+    if (k === 0) return adic("k");
+    if (k === 1) return adic(r.pick(["kislina", "100"]));
+    if (k === 2) return umiljObr();
+    if (k === 3) return trda(true);
+    if (k === 4) return umilj(r.pick(["milo", "baza"]));
+    if (k === 5) {
+      const c = r.pick(LP_ZAKAJ);
+      return concept(r, { q: r.pick(c.q), ok: c.ok, wrong: c.wrong, hint: c.h, given: c.gv, find: [T("razlaga")], formula: [T("milo: glava –COO⁻, anion šibke kisline; detergent: glava –SO₃⁻, anion močne kisline"), T("rep: nepolaren; glava: nabita")], sol: c.sol });
+    }
+    return oborina();
+  },
+};
+
+// =====================================================================
+// KEM-SS-3: aminokisline in beljakovine
+// =====================================================================
+// Aminokisline iz lekcije: ime, rodilnik, stranska skupina R (TeX in Unicode), naboj (n/k/b) in skelet (al/ar/het).
+// Triptofan (benzenov obroč in obroč z dušikom) ni v razvrščanju, da je odgovor enoličen.
+const AK = {
+  Gly: { ime: "glicin", rod: "glicina", R: "H", u: "–H", nb: "n", sk: "al" },
+  Ala: { ime: "alanin", rod: "alanina", R: "CH_3", u: "–CH₃", nb: "n", sk: "al" },
+  Ser: { ime: "serin", rod: "serina", R: "CH_2OH", u: "–CH₂OH", nb: "n", sk: "al" },
+  Val: { ime: "valin", rod: "valina", R: "CH(CH_3)_2", u: "–CH(CH₃)₂", nb: "n", sk: "al" },
+  Leu: { ime: "levcin", rod: "levcina", R: "CH_2CH(CH_3)_2", u: "–CH₂CH(CH₃)₂", nb: "n", sk: "al" },
+  Ile: { ime: "izolevcin", rod: "izolevcina", R: "CH(CH_3)CH_2CH_3", u: "–CH(CH₃)CH₂CH₃", nb: "n", sk: "al" },
+  Phe: { ime: "fenilalanin", rod: "fenilalanina", R: "CH_2C_6H_5", u: "–CH₂C₆H₅", nb: "n", sk: "ar" },
+  Tyr: { ime: "tirozin", rod: "tirozina", R: "CH_2C_6H_4OH", u: "–CH₂C₆H₄OH", nb: "n", sk: "ar" },
+  Pro: { ime: "prolin", rod: "prolina", opis: "veriga $\\mathrm{{-}CH_2CH_2CH_2{-}}$, ki se veže nazaj na dušik amino skupine, zato je dušik del petčlenskega obroča", u: "–CH₂CH₂CH₂– (sklenjena na dušik)", nb: "n", sk: "het" },
+  Cys: { ime: "cistein", rod: "cisteina", R: "CH_2SH", u: "–CH₂SH", nb: "n", sk: "al" },
+  Asp: { ime: "asparaginska kislina", rod: "asparaginske kisline", R: "CH_2COOH", u: "–CH₂COOH", nb: "k", sk: "al" },
+  Glu: { ime: "glutaminska kislina", rod: "glutaminske kisline", R: "CH_2CH_2COOH", u: "–CH₂CH₂COOH", nb: "k", sk: "al" },
+  Lys: { ime: "lizin", rod: "lizina", R: "(CH_2)_4NH_2", u: "–(CH₂)₄NH₂", nb: "b", sk: "al" },
+  Arg: { ime: "arginin", rod: "arginina", R: "(CH_2)_3NHC({=}NH)NH_2", u: "–(CH₂)₃NHC(=NH)NH₂", nb: "b", sk: "al" },
+  His: { ime: "histidin", rod: "histidina", opis: "skupina $\\mathrm{{-}CH_2{-}}$, vezana na petčlenski obroč z dvema dušikovima atomoma (imidazol)", u: "–CH₂– na obroču z dvema N", nb: "b", sk: "het" },
+};
+const akR = (c) => (AK[c].R ? `$\\mathrm{R} = \\mathrm{{-}${AK[c].R}}$` : AK[c].opis);
+const akO = (c) => `${AK[c].ime} (${c})`;
+const AK_RAZ = { "n-al": "nevtralna, alifatska", "n-ar": "nevtralna, aromatska", "n-het": "nevtralna, heterociklična", "k-al": "kisla, alifatska", "b-al": "bazična, alifatska", "b-het": "bazična, heterociklična" };
+const AK_NB = { n: "v R nima ne kisle ne bazične skupine", k: "ima v R še eno skupino –COOH", b: "ima v R še en bazični dušik" };
+const AK_SK = { al: "R je veriga brez obroča", ar: "R ima benzenov obroč", het: "R ima obroč z dušikom" };
+// Glicin: R je le atom H (lekcija ga šteje med alifatske), zato ne pišemo »veriga«.
+const akSk = (c, sk) => (c === "Gly" && sk === "al" ? "R je le atom vodika, brez obroča" : AK_SK[sk]);
+const AK_RAZ_C = ["Gly", "Ala", "Ser", "Val", "Leu", "Ile", "Phe", "Tyr", "Pro", "Asp", "Glu", "Lys", "Arg", "His"];
+// Izoelektrične točke iz lekcije.
+// Glicin: glavno besedilo lekcije ima 6,0 (iz pK_a natančneje 5,97, gl. pIn).
+const AK_PI = { Gly: 6.0, Asp: 2.8, Glu: 3.2, His: 7.6, Lys: 9.7 };
+// pI vedno na eno decimalko (6,0, ne 6); pH, ki je enak kateri od pI, prav tako.
+const pIt = (x) => tx(x, 1);
+const pHt = (x) => (Object.values(AK_PI).includes(x) ? tx(x, 1) : tx(x));
+// Okvirni R_f v zmesi butanol–ocetna kislina–voda (lekcija: Leu 0,72, Val 0,60, Gly 0,26); razmik vsaj 0,12.
+const AK_RF = { Leu: 0.72, Val: 0.6, Ala: 0.38, Gly: 0.26, Lys: 0.14 };
+// pK_a nevtralnih aminokislin [–COOH, –NH₃⁺]; »tocen«: povprečje je natančno na dve decimalki.
+const AK_PKA = { Gly: [2.34, 9.6], Ala: [2.34, 9.69], Val: [2.32, 9.62], Leu: [2.36, 9.6], Ile: [2.36, 9.68], Phe: [1.83, 9.13], Ser: [2.21, 9.15], Pro: [1.99, 10.96] };
+const AK_PKA_TOCEN = ["Gly", "Val", "Leu", "Ile", "Phe", "Ser"];
+// Kisle in bazične: [α-COOH, α-NH₃⁺, skupina v R]; pI je povprečje obeh kislih oz. obeh bazičnih skupin.
+const AK_PKA3 = { Asp: [1.88, 9.6, 3.65, "–COOH"], Glu: [2.19, 9.67, 4.25, "–COOH"], Lys: [2.18, 8.95, 10.53, "–NH₃⁺"], Arg: [2.17, 9.04, 12.48, "gvanidinijeva skupina"], His: [1.82, 9.17, 6.0, "imidazolijev obroč"] };
+const AK_M = { Gly: 75.07, Ala: 89.09, Ser: 105.09, Val: 117.15, Cys: 121.16, Leu: 131.17, Phe: 165.19 };
+const AK_PEPT = { 2: "dipeptid", 3: "tripeptid", 4: "tetrapeptid", 5: "pentapeptid", 6: "heksapeptid", 7: "heptapeptid", 8: "oktapeptid", 9: "nonapeptid", 10: "dekapeptid" };
+// Pri branju peptida: aminokislina s podobno stransko skupino (za napačno možnost).
+const AK_ZAMENJAJ = { Gly: "Ala", Ala: "Gly", Ser: "Cys", Cys: "Ser", Val: "Leu", Leu: "Val", Phe: "Tyr", Lys: "Arg", Asp: "Glu" };
+const AK_ESS = ["Ile", "Leu", "Lys", "Met", "Phe", "Thr", "Trp", "Val"];
+const AK_NEESS = ["Gly", "Ala", "Ser", "Asp", "Glu", "Pro"];
+const AK_IME_X = { Met: "metionin", Thr: "treonin", Trp: "triptofan" };
+const akIme = (c) => (AK[c] ? AK[c].ime : AK_IME_X[c]);
+const AK_HIS = "Histidin je esencialen zlasti za otroke, zato mnogi učbeniki naštejejo le osem esencialnih aminokislin.";
+// Konjugirane beljakovine: [ime, rodilnik, ključ nebeljakovinskega dela].
+const AK_KONJ = [["hemoglobin", "hemoglobina", "hem"], ["mioglobin", "mioglobina", "hem"], ["kazein iz mleka", "kazeina iz mleka", "fos"], ["protitelesa", "protiteles", "slad"], ["lipoproteini v krvi", "lipoproteinov v krvi", "lip"]];
+const AK_PROST = { hem: "hem z ionom Fe²⁺", fos: "fosfatne skupine", slad: "sladkorji (ogljikovi hidrati)", lip: "lipidi" };
+const AK_ENOST = ["inzulin", "keratin v laseh", "fibroin svile", "albumin iz krvne plazme"];
+const akBeh = (pI, pH) => (pH < pI ? "kation in potuje h katodi" : pH > pI ? "anion in potuje k anodi" : "dipolarni ion s skupnim nabojem nič in ostane na startu");
+const AK_PI_F = [T("pH < pI: kation, potuje h katodi"), T("pH = pI: miruje"), T("pH > pI: anion, potuje k anodi")];
+const AK_RF_F = "R_\\mathrm{f} = \\dfrac{l_\\mathrm{a}}{l_\\mathrm{t}}";
+const pol = (x, d) => Math.abs(x * 10 ** d - Math.floor(x * 10 ** d) - 0.5) < 1e-6;
+
+const genAminokisline = {
+  id: "dod-kem-ss-3-aminokisline",
+  topics: ["KEM-SS-3/aminokisline-in-beljakovine"],
+  gen(level, r) {
+    const name = nm(r);
+    // Razvrsti aminokislino po stranski skupini (naboj in skelet).
+    const razvrsti = () => {
+      const c = r.pick(AK_RAZ_C);
+      const cls = `${AK[c].nb}-${AK[c].sk}`;
+      // Prolin ima v obroču verigo CH₂, histidin je mejno bazičen: sporne napačne možnosti izpustimo.
+      const izpusti = { Pro: "n-al", His: "n-het" }[c];
+      const wr = r.shuffle(Object.keys(AK_RAZ).filter((k) => k !== cls && k !== izpusti)).slice(0, 3);
+      const [nb, sk] = cls.split("-");
+      return concept(r, {
+        q: r.pick([`Stranska skupina ${AK[c].rod} je ${akR(c)}. Kam uvrstimo to aminokislino?`, `${name} ${g(name, "razvršča", "razvršča")} aminokisline po stranski skupini. Stranska skupina ${AK[c].rod} (${c}) je ${akR(c)}. Kam naj uvrsti to aminokislino?`]),
+        ok: AK_RAZ[cls],
+        wrong: wr.map((k) => {
+          const n2 = k.split("-")[0];
+          return [AK_RAZ[k], n2 !== nb ? `${cap(AK[c].ime)} ${AK_NB[nb]}, zato je ${AK_RAZ[cls].split(",")[0]} aminokislina.` : `${cap(AK[c].ime)}: ${akSk(c, sk)}, zato ni ${AK_RAZ[k].split(", ")[1]} aminokislina.`];
+        }),
+        hint: "Najprej poglej, ali ima R še eno kislo ali bazično skupino; nato, ali je R veriga, benzenov obroč ali obroč z dušikom.",
+        given: [AK[c].R ? `\\mathrm{R} = \\mathrm{{-}${AK[c].R}}` : `\\text{aminokislina} = \\text{${AK[c].ime}}`], find: [T("vrsta aminokisline")],
+        formula: [T("kisla: še ena –COOH; bazična: še en bazični dušik; nevtralna: nobene"), T("alifatska: veriga; aromatska: benzenov obroč; heterociklična: obroč z dušikom")],
+        sol: [`${cap(AK[c].ime)} ${AK_NB[nb]}: je ${AK_RAZ[cls].split(",")[0]} aminokislina.`, `${akSk(c, sk).replace(/^R/, "Stranska skupina")}, zato je aminokislina ${AK_RAZ[cls].split(", ")[1]}.`],
+      });
+    };
+    // Katera od štirih aminokislin ima dano lastnost?
+    const katera = () => {
+      const lastn = r.pick(["k", "b", "ar", "het"]);
+      const ima = (c) => (lastn === "k" || lastn === "b" ? AK[c].nb === lastn : AK[c].sk === lastn);
+      // Pri »aromatska« ne ponujamo aminokislin z obročem z dušikom (triptofan ima tudi benzenov obroč).
+      const pool = AK_RAZ_C.filter((c) => !ima(c) && !(lastn === "ar" && AK[c].sk === "het"));
+      const ok = r.pick(lastn === "het" ? ["Pro", "His"] : AK_RAZ_C.filter(ima));
+      const wr = r.shuffle(pool).slice(0, 3);
+      const L = { k: "kisla", b: "bazična", ar: "aromatska", het: "heterociklična" }[lastn];
+      const why = (c) => (lastn === "k" || lastn === "b" ? `${cap(AK[c].ime)} ${AK_NB[AK[c].nb]}: je ${AK_RAZ[`${AK[c].nb}-${AK[c].sk}`].split(",")[0]} aminokislina.` : `${cap(AK[c].ime)}: ${akSk(c, AK[c].sk)}.`);
+      return concept(r, {
+        q: `Katera od teh aminokislin je ${L}?`,
+        ok: `${akO(ok)}, R = ${AK[ok].u}`,
+        wrong: wr.map((c) => [`${akO(c)}, R = ${AK[c].u}`, why(c)]),
+        hint: lastn === "k" || lastn === "b" ? "Poišči stransko skupino z dodatno skupino –COOH (kisla) ali z dodatnim dušikom (bazična)." : "Poišči stransko skupino z benzenovim obročem (aromatska) ali z obročem, v katerem je dušik (heterociklična).",
+        given: [`\\text{lastnost} = \\text{${L}}`], find: [T("aminokislina")],
+        formula: [T("kisla: še ena –COOH; bazična: še en bazični dušik"), T("aromatska: benzenov obroč; heterociklična: obroč z dušikom")],
+        sol: [`${why(ok)}`, `${cap(AK[ok].ime)} je ${L} aminokislina; ostale ${lastn === "k" || lastn === "b" ? "nimajo te skupine" : "takega obroča nimajo"}.`],
+      });
+    };
+    // R_f iz razdalj; rob = razdalje izmerjene od spodnjega roba papirja.
+    const rfRac = (rob) => {
+      let lt, la, v;
+      do {
+        lt = r.pick([8, 10, 12, 12.5, 14, 15, 16, 18, 20]);
+        la = roundHalfUp((lt * r.int(10, 85)) / 100, 1);
+        v = la / lt;
+      } while (pol(v, 2) || la <= 0);
+      const F = ["R_\\mathrm{f} = \\dfrac{l_\\mathrm{a}}{l_\\mathrm{t}}"];
+      const fin = `$R_\\mathrm{f} = \\dfrac{${tx(la, 1)}\\ \\mathrm{cm}}{${tx(lt, 1)}\\ \\mathrm{cm}} ${res(v, 2)}$`;
+      if (!rob) {
+        return mk(
+          r.pick([`${name} ${g(name, "je", "je")} pri papirni kromatografiji aminokislin ${g(name, "izmeril", "izmerila")}, da je fronta topila $${tx(lt, 1)}\\ \\mathrm{cm}$ nad startno črto, sredina lise pa $${tx(la, 1)}\\ \\mathrm{cm}$ nad njo. Izračunaj $R_\\mathrm{f}$ lise. ${zaokr(2)}`, `Na kromatogramu je razdalja od startne črte do sredine lise $${tx(la, 1)}\\ \\mathrm{cm}$, do fronte topila pa $${tx(lt, 1)}\\ \\mathrm{cm}$. Kolikšen je faktor zadrževanja $R_\\mathrm{f}$? ${zaokr(2)}`]),
+          num(v, null, 2, [[lt / la, "Delil si obratno: Rf je razdalja lise deljeno z razdaljo fronte in ni nikoli večji od 1."], [lt - la, "Rf je količnik razdalj, ne razlika."]]),
+          "Razdaljo lise deli z razdaljo fronte topila; obe merimo od startne črte.",
+          [dat("l_\\mathrm{a}", tx(la, 1), "cm"), dat("l_\\mathrm{t}", tx(lt, 1), "cm")], ["R_\\mathrm{f}"], F,
+          [fin, `$R_\\mathrm{f}$ je med $0$ in $1$, kot mora biti.`]
+        );
+      }
+      const s = r.pick([1, 1.5, 2]);
+      const [A, B] = [roundHalfUp(la + s, 1), roundHalfUp(lt + s, 1)];
+      return mk(
+        `${name} je startno črto zarisal${g(name, "", "a")} $${tx(s, 1)}\\ \\mathrm{cm}$ nad spodnjim robom papirja. Po razvijanju je od spodnjega roba izmeril${g(name, "", "a")} $${tx(A, 1)}\\ \\mathrm{cm}$ do sredine lise in $${tx(B, 1)}\\ \\mathrm{cm}$ do fronte topila. Izračunaj $R_\\mathrm{f}$ lise. ${zaokr(2)}`,
+        num(v, null, 2, [[A / B, "Razdalje merimo od startne črte, ne od roba papirja: od obeh odštej višino startne črte."], [B / A, "Delil si obratno, pa še od roba papirja: Rf ni nikoli večji od 1."], [(A - s) / B, "Višino startne črte odštej tudi od razdalje do fronte."]]),
+        "Najprej obe razdalji preračunaj na razdalji od startne črte.",
+        [dat("h(\\text{start})", tx(s, 1), "cm"), dat("x(\\text{lisa})", tx(A, 1), "cm"), dat("x(\\text{fronta})", tx(B, 1), "cm")], ["R_\\mathrm{f}"],
+        ["l = x - h(\\text{start})", ...F],
+        [`$l_\\mathrm{a} = ${tx(A, 1)}\\ \\mathrm{cm} - ${tx(s, 1)}\\ \\mathrm{cm} = ${tx(la, 1)}\\ \\mathrm{cm}$`, `$l_\\mathrm{t} = ${tx(B, 1)}\\ \\mathrm{cm} - ${tx(s, 1)}\\ \\mathrm{cm} = ${tx(lt, 1)}\\ \\mathrm{cm}$`, fin]
+      );
+    };
+    // Katera aminokislina je v lisi: primerjava s standardi (drug = standardi na drugem papirju, dane razdalje).
+    const rfId = (drug) => {
+      const std = r.shuffle(Object.keys(AK_RF)).slice(0, 4);
+      const ok = r.pick(std);
+      const lt = r.pick([10, 12, 12.5, 15, 16, 20]);
+      const la = roundHalfUp(AK_RF[ok] * lt, 1);
+      const v = la / lt;
+      const lt2 = r.pick([8, 10, 14, 18, 20].filter((x) => x !== lt));
+      const d = Object.fromEntries(std.map((c) => [c, roundHalfUp(AK_RF[c] * lt2, 1)]));
+      const rf = (c) => (drug ? d[c] / lt2 : AK_RF[c]);
+      const vzorec = r.pick(["napitka", "hidrolizata peptida", "vzorca iz prehranskega dodatka"]);
+      const uvod = `Pri papirni kromatografiji ${vzorec} je fronta topila $${tx(lt, 1)}\\ \\mathrm{cm}$ nad startno črto, lisa pa $${tx(la, 1)}\\ \\mathrm{cm}$ nad njo.`;
+      const stdT = drug
+        ? `Standarde je ${name} v enakih pogojih ${g(name, "razvil", "razvila")} na drugem papirju, kjer je fronta prišla $${tx(lt2, 1)}\\ \\mathrm{cm}$ daleč; lise standardov so bile od startne črte oddaljene: ${std.map((c) => `${c} $${tx(d[c], 1)}\\ \\mathrm{cm}$`).join(", ")}.`
+        : `Standardi so na istem papirju dali $R_\\mathrm{f}$: ${std.map((c) => `${c} $${tx(AK_RF[c], 2)}$`).join(", ")}.`;
+      const given = [dat("l_\\mathrm{t}", tx(lt, 1), "cm"), dat("l_\\mathrm{a}", tx(la, 1), "cm"), ...(drug ? [dat("l_\\mathrm{t}'", tx(lt2, 1), "cm"), ...std.map((c) => dat(`l(\\mathrm{${c}})`, tx(d[c], 1), "cm"))] : std.map((c) => `R_\\mathrm{f}(\\mathrm{${c}}) = ${tx(AK_RF[c], 2)}`))];
+      return concept(r, {
+        q: `${uvod} ${stdT} Kateri standard se ujema z liso?`,
+        ok: akO(ok),
+        wrong: std.filter((c) => c !== ok).map((c) => [akO(c), `${cap(AK[c].ime)} ima R_f ${tx(rf(c), 2)}, lisa pa ${tx(v, 2)}.`]),
+        hint: drug ? "Razdalje na različnih papirjih niso primerljive; primerjaj vrednosti R_f." : "Izračunaj R_f lise in ga primerjaj s standardi.",
+        given, find: [T("aminokislina v lisi")], formula: [AK_RF_F, `${T("enaka snov, enaki pogoji: enak ")}R_\\mathrm{f}`],
+        sol: [
+          `$R_\\mathrm{f}(\\text{lisa}) = \\dfrac{${tx(la, 1)}\\ \\mathrm{cm}}{${tx(lt, 1)}\\ \\mathrm{cm}} ${res(v, 2)}$`,
+          ...(drug ? [`Standardi: ${std.map((c) => `$R_\\mathrm{f}(\\mathrm{${c}}) = \\dfrac{${tx(d[c], 1)}}{${tx(lt2, 1)}} ${res(d[c] / lt2, 2)}$`).join(", ")}.`] : []),
+          `Najbližje je ${AK[ok].ime} (${c2(rf(ok))}), zato je v lisi ${AK[ok].ime}.`,
+          ...(ok === "Leu" ? ["Izolevcin ima skoraj enak $R_\\mathrm{f}$ kot levcin, zato ju ta kromatogram ne bi ločil; med standardi pa je le levcin."] : []),
+        ],
+      });
+    };
+    const c2 = (x) => `$R_\\mathrm{f} ${res(x, 2)}$`;
+    // Kje bo lisa na drugem papirju z daljšo ali krajšo potjo topila.
+    const rfDruga = () => {
+      let c, lt1, la1, lt2, v;
+      do {
+        c = r.pick(Object.keys(AK_RF));
+        lt1 = r.pick([10, 12, 12.5, 15]);
+        la1 = roundHalfUp(AK_RF[c] * lt1 + r.pick([-0.1, 0, 0.1]), 1);
+        lt2 = r.pick([8, 9, 14, 16, 18, 20]);
+        v = (la1 / lt1) * lt2;
+      } while (pol(v, 1));
+      return mk(
+        `${name} je na papir za kromatografijo ${g(name, "nanesel", "nanesla")} ${AK[c].ime}. Po razvijanju je bila lisa $${tx(la1, 1)}\\ \\mathrm{cm}$ nad startno črto, fronta topila $${tx(lt1, 1)}\\ \\mathrm{cm}$. V enakih pogojih (isto topilo, enak papir) je na drugem papirju topilo prišlo $${tx(lt2, 1)}\\ \\mathrm{cm}$ daleč. Kako daleč od startne črte pričakuješ liso ${AK[c].rod}? ${zaokr(1)}`,
+        num(v, "cm", 1, [[(la1 * lt1) / lt2, "Obrnil si razmerje: R_f = l_a / l_t ostane enak, zato l_a' = R_f · l_t'."], [la1 + (lt2 - lt1), "Lisa se ne premakne za enako razdaljo kot fronta; ohrani se razmerje R_f."], [la1, "Enak ostane R_f, ne razdalja: pri drugačni poti topila je drugačna tudi pot lise."]]),
+        "V enakih pogojih ima ista aminokislina enak $R_\\mathrm{f}$.",
+        [dat("l_\\mathrm{a}", tx(la1, 1), "cm"), dat("l_\\mathrm{t}", tx(lt1, 1), "cm"), dat("l_\\mathrm{t}'", tx(lt2, 1), "cm")], ["l_\\mathrm{a}'"],
+        [AK_RF_F, "l_\\mathrm{a}' = R_\\mathrm{f} \\cdot l_\\mathrm{t}'"],
+        [`$R_\\mathrm{f} = \\dfrac{${tx(la1, 1)}\\ \\mathrm{cm}}{${tx(lt1, 1)}\\ \\mathrm{cm}} ${res(la1 / lt1, 4)}$`, `$l_\\mathrm{a}' = ${tx(roundHalfUp(la1 / lt1, 4), 4)} \\cdot ${tx(lt2, 1)}\\ \\mathrm{cm} ${res(v, 1, "cm")}$`],
+        { alsoAccept: [roundHalfUp(la1 / lt1, 4) * lt2] }
+      );
+    };
+    // Naboj in smer gibanja ene aminokisline pri danem pH.
+    const naboj = () => {
+      const c = r.pick(Object.keys(AK_PI));
+      const pI = AK_PI[c];
+      const pH = r.next() < 0.2 ? pI : r.pick([1, 1.5, 2, 4, 5, 7, 8, 9, 10, 11, 12, 13].filter((x) => Math.abs(x - pI) >= 0.8));
+      const O = { p: "pozitiven, potuje h katodi (negativni elektrodi)", n: "negativen, potuje k anodi (pozitivni elektrodi)", z: "nič, ostane na startu", x: "pozitiven, potuje k anodi (pozitivni elektrodi)" };
+      const k = pH < pI ? "p" : pH > pI ? "n" : "z";
+      const W = { p: `Pozitiven naboj ima pri pH pod pI (${pIt(pI)}).`, n: `Negativen naboj ima pri pH nad pI (${pIt(pI)}).`, z: `Skupni naboj nič ima le pri pH = pI = ${pIt(pI)}.`, x: "Pozitiven ion privlači negativna elektroda, katoda, ne anoda." };
+      return concept(r, {
+        q: r.pick([`${cap(AK[c].ime)} (${c}) ima $\\mathrm{pI} = ${pIt(pI)}$. Kakšen je skupni naboj te aminokisline v raztopini s $\\mathrm{pH} = ${pHt(pH)}$ in kam potuje pri elektroforezi?`, `${name} ${g(name, "je", "je")} na trak za elektroforezo s $\\mathrm{pH} = ${pHt(pH)}$ ${g(name, "nanesel", "nanesla")} ${AK[c].ime.replace(/a kislina$/, "o kislino")} ($\\mathrm{pI} = ${pIt(pI)}$). Kakšen je skupni naboj aminokisline in kam potuje?`]),
+        ok: O[k],
+        wrong: Object.keys(O).filter((x) => x !== k).map((x) => [O[x], W[x]]),
+        hint: "Primerjaj pH raztopine z izoelektrično točko: pod pI je aminokislina kation, nad pI anion.",
+        given: [`\\mathrm{pI} = ${pIt(pI)}`, `\\mathrm{pH} = ${pHt(pH)}`], find: [T("naboj in smer gibanja")], formula: AK_PI_F,
+        sol: [`$\\mathrm{pH} = ${pHt(pH)} ${k === "p" ? "<" : k === "n" ? ">" : "="} ${pIt(pI)} = \\mathrm{pI}$`, `${cap(AK[c].ime)} je ${akBeh(pI, pH)}.`],
+      });
+    };
+    // Elektroforeza zmesi: katera aminokislina potuje h katodi, k anodi ali ostane na startu.
+    const elfor = () => {
+      let izb, smer, pH, ok;
+      for (let i = 0; i < 500; i++) {
+        izb = r.shuffle(Object.keys(AK_PI)).slice(0, 4);
+        smer = r.pick(["kat", "an", "st"]);
+        pH = smer === "st" ? AK_PI[r.pick(izb)] : r.pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+        const ust = izb.filter((c) => (smer === "kat" ? AK_PI[c] > pH : smer === "an" ? AK_PI[c] < pH : AK_PI[c] === pH));
+        const jasno = izb.every((c) => AK_PI[c] === pH || Math.abs(AK_PI[c] - pH) >= 0.5);
+        if (ust.length === 1 && jasno) {
+          ok = ust[0];
+          break;
+        }
+      }
+      const S = { kat: "potuje h katodi (negativni elektrodi)", an: "potuje k anodi (pozitivni elektrodi)", st: "ostane na startu" };
+      return concept(r, {
+        q: `Na trak za elektroforezo s $\\mathrm{pH} = ${pHt(pH)}$ ${name} ${g(name, "nanese", "nanese")} zmes: ${izb.map((c) => `${AK[c].ime} ($\\mathrm{pI} = ${pIt(AK_PI[c])}$)`).join(", ")}. Katera aminokislina ${S[smer]}?`,
+        ok: akO(ok),
+        wrong: izb.filter((c) => c !== ok).map((c) => [akO(c), `Pri pH ${pHt(pH)} je ${AK[c].ime} ${akBeh(AK_PI[c], pH)}.`]),
+        hint: "Za vsako aminokislino primerjaj pH traku z njeno izoelektrično točko.",
+        given: [`\\mathrm{pH} = ${pHt(pH)}`, ...izb.map((c) => `\\mathrm{pI(${c})} = ${pIt(AK_PI[c])}`)], find: [T("aminokislina")], formula: AK_PI_F,
+        sol: [...izb.map((c) => `${cap(AK[c].ime)}: $\\mathrm{pI} = ${pIt(AK_PI[c])}$, zato je ${akBeh(AK_PI[c], pH)}.`), `${S[smer].replace(/^./, (x) => x.toUpperCase())} le ${AK[ok].ime}.`],
+      });
+    };
+    // pI nevtralne aminokisline iz dveh pK_a (ali pK_a2 iz pI).
+    const pIn = (obr) => {
+      const c = r.pick(obr ? AK_PKA_TOCEN : Object.keys(AK_PKA));
+      const [a, b] = AK_PKA[c];
+      const pI = (a + b) / 2;
+      const opis = `$\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}$ (skupina $\\mathrm{{-}COOH}$)`;
+      if (!obr) {
+        return mk(
+          `${cap(AK[c].ime)} ima ${opis} in $\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}$ (skupina $\\mathrm{{-}NH_3^+}$). Izračunaj njegovo izoelektrično točko. ${zaokr(2)}`,
+          num(pI, null, 2, [[(b - a) / 2, "pI je povprečje obeh pK_a: vrednosti seštej, ne odštej."], [a + b, "Vsoto pK_a deli z 2."]]),
+          "Pri nevtralni aminokislini je pI povprečje obeh $\\mathrm{p}K_\\mathrm{a}$.",
+          [`\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}`, `\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}`], ["\\mathrm{pI}"],
+          ["\\mathrm{pI} = \\dfrac{\\mathrm{p}K_\\mathrm{a1} + \\mathrm{p}K_\\mathrm{a2}}{2}"],
+          [`$\\mathrm{pI} = \\dfrac{${tx(a, 2)} + ${tx(b, 2)}}{2} ${res(pI, 2)}$`, "Pri tem pH je aminokislina dipolarni ion in v električnem polju miruje.", ...(c === "Gly" ? ["V glavnem besedilu lekcije je ta vrednost zaokrožena na $6{,}0$."] : [])]
+        );
+      }
+      const pIr = roundHalfUp(pI, 2);
+      const v = 2 * pIr - a;
+      return mk(
+        `${cap(AK[c].ime)} ima ${opis} in izoelektrično točko $\\mathrm{pI} = ${tx(pIr, 2)}$. Kolikšen je $\\mathrm{p}K_\\mathrm{a2}$ skupine $\\mathrm{{-}NH_3^+}$? ${zaokr(2)}`,
+        num(v, null, 2, [[pIr - a, "pI je povprečje: pK_a2 = 2 · pI − pK_a1."], [2 * pIr + a, "pK_a1 odštej, ne prištej."], [pIr + a, "pK_a2 = 2 · pI − pK_a1."]]),
+        "pI je povprečje obeh $\\mathrm{p}K_\\mathrm{a}$; enačbo razreši na $\\mathrm{p}K_\\mathrm{a2}$.",
+        [`\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}`, `\\mathrm{pI} = ${tx(pIr, 2)}`], ["\\mathrm{p}K_\\mathrm{a2}"],
+        ["\\mathrm{pI} = \\dfrac{\\mathrm{p}K_\\mathrm{a1} + \\mathrm{p}K_\\mathrm{a2}}{2}", "\\mathrm{p}K_\\mathrm{a2} = 2\\,\\mathrm{pI} - \\mathrm{p}K_\\mathrm{a1}"],
+        [`$\\mathrm{p}K_\\mathrm{a2} = 2 \\cdot ${tx(pIr, 2)} - ${tx(a, 2)} ${res(v, 2)}$`, `Preizkus: $\\dfrac{${tx(a, 2)} + ${tx(v, 2)}}{2} = ${tx(pIr, 2)}$`]
+      );
+    };
+    // pI kisle ali bazične aminokisline iz treh pK_a.
+    const pI3 = () => {
+      const c = r.pick(Object.keys(AK_PKA3));
+      const [a, b, x, sk] = AK_PKA3[c];
+      const kisla = AK[c].nb === "k";
+      const pI = kisla ? (a + x) / 2 : (b + x) / 2;
+      const [p, q] = kisla ? [a, x] : [x, b];
+      return mk(
+        `${cap(AK[c].ime)} (${c}) ima tri skupine, ki oddajo proton: $\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}$ (skupina $\\mathrm{{-}COOH}$ na ogljiku α), $\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}$ (skupina $\\mathrm{{-}NH_3^+}$ na ogljiku α) in $\\mathrm{p}K_\\mathrm{aR} = ${tx(x, 2)}$ (${sk} v stranski skupini). Izračunaj izoelektrično točko. ${zaokr(2)}`,
+        num(pI, null, 2, [[(a + b + x) / 3, "Ne povprečja vseh treh: vzemi le obe kisli (pri kisli aminokislini) oziroma obe bazični skupini (pri bazični)."], [(a + b) / 2, `To velja za nevtralne aminokisline; ${AK[c].ime} je ${kisla ? "kisla" : "bazična"} aminokislina.`], [kisla ? (x + b) / 2 : (a + x) / 2, `Vzemi povprečje obeh ${kisla ? "kislih" : "bazičnih"} skupin.`]]),
+        `${cap(AK[c].ime)} je ${kisla ? "kisla" : "bazična"} aminokislina: pI je povprečje $\\mathrm{p}K_\\mathrm{a}$ obeh ${kisla ? "kislih skupin (–COOH)" : "bazičnih skupin"}.`,
+        [`\\mathrm{p}K_\\mathrm{a1} = ${tx(a, 2)}`, `\\mathrm{p}K_\\mathrm{a2} = ${tx(b, 2)}`, `\\mathrm{p}K_\\mathrm{aR} = ${tx(x, 2)}`], ["\\mathrm{pI}"],
+        [T("kisla: povprečje obeh kislih skupin"), T("bazična: povprečje obeh bazičnih skupin")],
+        [`${cap(AK[c].ime)} je ${kisla ? "kisla aminokislina: obe kisli skupini sta –COOH na ogljiku α in v stranski skupini" : `bazična aminokislina: bazični skupini sta –NH₃⁺ na ogljiku α in ${sk} v stranski skupini`}.`, `$\\mathrm{pI} = \\dfrac{${tx(p, 2)} + ${tx(q, 2)}}{2} ${res(pI, 2)}$`, ...(AK_PI[c] ? [`Lekcija navaja zaokroženo vrednost $${tx(AK_PI[c])}$.`] : [])]
+      );
+    };
+    // Peptidne vezi in molekule vode pri n-peptidu.
+    const vezi = (obr) => {
+      const n = r.pick([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 29, 30]);
+      const ime = AK_PEPT[n] ? `${AK_PEPT[n]}a (iz $${n}$ aminokislin)` : `peptida iz $${n}$ aminokislin`;
+      if (obr) {
+        const w = n - 1;
+        return mk(
+          `Popolna hidroliza peptida porabi $${w}$ ${w === 1 ? "molekulo" : w === 2 ? "molekuli" : w <= 4 ? "molekule" : "molekul"} vode. Iz koliko aminokislin je peptid (veriga brez razvejitev)?`,
+          num(n, null, null, [[w, "Vsaka peptidna vez porabi eno molekulo vode, aminokislin pa je za ena več kot vezi."], [w - 1, "Aminokislin je za ena več kot peptidnih vezi, ne manj."]]),
+          "Vsaka peptidna vez porabi pri hidrolizi eno molekulo vode.",
+          [`N(\\mathrm{H_2O}) = ${w}`], ["n"], ["N(\\mathrm{H_2O}) = N(\\text{vezi}) = n - 1"],
+          [`Porabljenih molekul vode je toliko kot peptidnih vezi: $${w}$.`, `$n = ${w} + 1 = ${n}$`]
+        );
+      }
+      const k = r.pick(["vezi", "nastanek", "hidroliza"]);
+      const q = { vezi: `Koliko peptidnih vezi ima veriga ${ime}?`, nastanek: `Koliko molekul vode se odcepi, ko iz aminokislin nastane veriga ${ime}?`, hidroliza: `Koliko molekul vode se porabi pri popolni hidrolizi ${ime}?` }[k];
+      return mk(
+        q.replace("veriga peptida", "peptid"),
+        num(n - 1, null, null, [[n, "Med n aminokislinami v verigi je n − 1 vezi: prva in zadnja imata prosto skupino."], [n + 1, "Vezi je za ena manj kot aminokislin."]]),
+        "Vez povezuje dve sosednji aminokislini; prva (N-konec) in zadnja (C-konec) imata eno skupino prosto.",
+        [`n = ${n}`], [k === "vezi" ? "N(\\text{vezi})" : "N(\\mathrm{H_2O})"], ["N(\\text{vezi}) = n - 1", "N(\\mathrm{H_2O}) = N(\\text{vezi})"],
+        [`$N(\\text{vezi}) = ${n} - 1 = ${n - 1}$`, k === "vezi" ? "Vsaka vez povezuje dve sosednji aminokislini." : k === "nastanek" ? "Ob nastanku vsake peptidne vezi se odcepi ena molekula vode." : "Hidroliza vsake peptidne vezi porabi eno molekulo vode."]
+      );
+    };
+    // Molska masa peptida iz molskih mas aminokislin.
+    const Mpep = () => {
+      const n = r.pick([2, 3, 3, 4]);
+      const seq = Array.from({ length: n }, () => r.pick(Object.keys(AK_M)));
+      const raz = [...new Set(seq)];
+      const sum = seq.reduce((s, c) => s + AK_M[c], 0);
+      const v = sum - (n - 1) * 18.02;
+      const pep = seq.join("-");
+      return mk(
+        `Izračunaj molsko maso ${AK_PEPT[n]}a ${pep}. Molske mase aminokislin: ${raz.map((c) => `$M(\\mathrm{${c}}) = ${tx(AK_M[c], 2)}\\ \\mathrm{g/mol}$`).join(", ")}; $M(\\mathrm{H_2O}) = 18{,}02\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
+        num(v, "g/mol", 2, [[sum, "Ob nastanku vsake peptidne vezi se odcepi molekula vode: odštej jih."], [sum - n * 18.02, `Peptidnih vezi je n − 1 = ${n - 1}, zato maso vode odštej ${n - 1}-krat, ne ${n}-krat.`], [sum + (n - 1) * 18.02, "Vodo odštej, ne prištej: ob nastanku vezi se odcepi."]], U_GMOL),
+        "Seštej molske mase vseh aminokislin v verigi in odštej vodo, ki se odcepi pri vsaki peptidni vezi.",
+        [...raz.map((c) => dat(`M(\\mathrm{${c}})`, tx(AK_M[c], 2), "g/mol")), dat("M(\\mathrm{H_2O})", "18{,}02", "g/mol")], ["M(\\text{peptid})"],
+        ["M(\\text{peptid}) = \\sum M(\\text{aminokislin}) - (n - 1) \\cdot M(\\mathrm{H_2O})"],
+        [`Peptid ima $${n}$ ${n === 2 ? "aminokislini" : "aminokisline"}${raz.length < n ? " (nekatere se ponovijo, vsako štejemo tolikokrat, kot se pojavi)" : ""} in $${n - 1}$ ${n - 1 === 1 ? "peptidno vez" : n - 1 === 2 ? "peptidni vezi" : "peptidne vezi"}.`, `$\\sum M = ${seq.map((c) => tx(AK_M[c], 2)).join(" + ")} ${res(sum, 2, "g/mol")}$`, `$M = ${tx(roundHalfUp(sum, 2), 2)}\\ \\mathrm{g/mol} - ${n - 1} \\cdot 18{,}02\\ \\mathrm{g/mol} ${res(v, 2, "g/mol")}$`]
+      );
+    };
+    // Število različnih zaporedij.
+    const zaporedja = (ponov) => {
+      const fak = (k) => (k <= 1 ? 1 : k * fak(k - 1));
+      if (!ponov) {
+        const k = r.pick([2, 3, 3, 4, 4, 5]);
+        const izb = r.shuffle(["Gly", "Ala", "Ser", "Val", "Leu", "Lys", "Phe", "Pro", "Tyr"]).slice(0, k);
+        const v = fak(k);
+        return mk(
+          `Koliko različnih ${AK_PEPT[k]}ov lahko nastane iz $${k}$ aminokislin: ${izb.slice(0, -1).map((c) => AK[c].rod).join(", ")} in ${AK[izb[k - 1]].rod}, če je v vsakem ${AK_PEPT[k]}u vsaka od njih natanko enkrat?`,
+          num(v, null, null, [[1, `Zaporedje je pomembno: ${izb.join("-")} in ${[...izb].reverse().join("-")} sta različna peptida (N-konec je levo).`], [k, `Na prvo mesto lahko postaviš katero koli od ${k}, na drugo katero koli od preostalih …: ${k}!.`], [k ** k, "Vsaka aminokislina je natanko enkrat, zato se izbira na vsakem mestu zmanjša za ena."]]),
+          "Na prvem mestu (N-konec) je lahko katera koli aminokislina, na drugem katera koli od preostalih …",
+          [`k = ${k}`], ["N(\\text{zaporedij})"], ["N = k! = k \\cdot (k - 1) \\cdots 1"],
+          [`Peptid beremo od N- do C-konca, zato sta npr. ${izb.join("-")} in ${[...izb].reverse().join("-")} različna.`, `$N = ${k}! = ${Array.from({ length: k }, (_, i) => k - i).join(" \\cdot ")} = ${v}$`]
+        );
+      }
+      const [n, k] = r.pick([[2, 3], [2, 4], [3, 2], [3, 3], [3, 4], [2, 20], [3, 20], [4, 2], [4, 3]]);
+      const v = k ** n;
+      return mk(
+        `Na voljo imaš $${k}$ ${k === 2 ? "različni aminokislini" : k <= 4 ? "različne aminokisline" : "različnih aminokislin"}. Koliko različnih ${AK_PEPT[n]}ov (veriga iz $${n}$ aminokislin) lahko sestaviš, če lahko vsako aminokislino v verigi uporabiš večkrat ali pa sploh ne?`,
+        num(v, null, null, [[n ** k, `Za vsako od ${n} mest izbiraš med ${k} aminokislinami: k^n, ne n^k.`], [k >= n ? fak(k) / fak(k - n) : NaN, "Aminokisline se lahko ponovijo, zato je na vsakem mestu na voljo vseh k."], [k * n, "Možnosti na posameznih mestih zmnoži, ne seštej."]]),
+        "Na vsakem mestu verige lahko izbereš katero koli od danih aminokislin.",
+        [`n = ${n}`, `k = ${k}`], ["N(\\text{zaporedij})"], ["N = k^n"],
+        [`Na vsakem od $${n}$ mest je $${k}$ možnosti, zaporedje je pomembno (N-konec levo).`, `$N = ${k}^${n} = ${v}$`]
+      );
+    };
+    // Branje peptida iz formule (lahko zapisane od C-konca).
+    const branje = (obrni) => {
+      const seq = r.shuffle(Object.keys(AK_ZAMENJAJ)).slice(0, 3);
+      const seg = (c) => (c === "Gly" ? "CH_2" : `CH(${AK[c].R})`);
+      const chain = obrni ? `HOOC{-}${[...seq].reverse().map(seg).join("{-}NH{-}CO{-}")}{-}NH_2` : `H_2N{-}${seq.map(seg).join("{-}CO{-}NH{-}")}{-}COOH`;
+      const ok = seq.join("-");
+      const rev = [...seq].reverse().join("-");
+      const i = r.int(0, 2);
+      const zam = seq.map((c, j) => (j === i ? AK_ZAMENJAJ[c] : c)).join("-");
+      const perms = [[1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0]].map((p) => p.map((j) => seq[j]).join("-"));
+      const perm = perms.find((p) => ![ok, rev, zam].includes(p));
+      const Rc = (c) => (c === "Gly" ? "–H" : AK[c].u);
+      return concept(r, {
+        q: `Iz katerih aminokislin je zgrajen tripeptid $\\mathrm{${chain}}$? Zaporedje zapiši od N-konca proti C-koncu.`,
+        ok,
+        wrong: [[rev, "Ime pišemo od N-konca, aminokisline s prosto skupino –NH₂."], [zam, `Stranska skupina ${Rc(seq[i])} je skupina ${AK[seq[i]].rod}, ne ${AK[AK_ZAMENJAJ[seq[i]]].rod}.`], [perm, "Vrstni red se mora ujemati z verigo od N-konca do C-konca."]],
+        hint: "Poišči prosto skupino –NH₂ na koncu glavne verige (N-konec; skupine v oklepajih so stranske) in beri od tam; vsak ogljik α nosi eno stransko skupino.",
+        given: [`\\text{formula} = \\mathrm{${chain}}`], find: [T("zaporedje od N-konca")],
+        formula: [T("N-konec: prosta –NH₂; C-konec: prosta –COOH"), T("peptidna vez: –CO–NH–")],
+        sol: [obrni ? "Formula je zapisana od C-konca (levo $\\mathrm{HOOC}$), N-konec s prosto $\\mathrm{{-}NH_2}$ je desno: beremo od desne proti levi." : "N-konec s prosto $\\mathrm{{-}NH_2}$ je levo: beremo od leve proti desni.", `Stranske skupine od N-konca: ${seq.map((c) => `${Rc(c)} (${c})`).join(", ")}.`, `Tripeptid je ${ok}.`],
+      });
+    };
+    // N- ali C-konec v imenu peptida.
+    const konec = () => {
+      // Brez Lys in Asp: njuna stranska skupina ima še eno prosto –NH₂ oz. –COOH (dva odgovora).
+      const seq = r.shuffle(["Gly", "Ala", "Ser", "Val", "Ile", "Phe", "Leu", "Tyr", "Cys"]).slice(0, 3);
+      const N = r.next() < 0.5;
+      const ok = N ? seq[0] : seq[2];
+      const pep = seq.join("-");
+      return concept(r, {
+        q: `${name} ${g(name, "je", "je")} na listek ${g(name, "zapisal", "zapisala")} tripeptid ${pep}. Katera aminokislina v njem ima prosto skupino $\\mathrm{${N ? "{-}NH_2" : "{-}COOH"}}$?`,
+        ok: akO(ok),
+        wrong: [[akO(N ? seq[2] : seq[0]), N ? "Ta je na C-koncu (desno) in ima prosto –COOH." : "Ta je na N-koncu (levo) in ima prosto –NH₂."], [akO(seq[1]), "Srednja aminokislina ima obe skupini vezani v peptidnih vezeh."], ["vse tri enako", "V verigi ostaneta prosti le –NH₂ prve in –COOH zadnje aminokisline."]],
+        hint: "Ime peptida pišemo od N-konca (levo) proti C-koncu (desno).",
+        given: [`\\text{peptid} = \\text{${pep}}`], find: [T(N ? "N-konec" : "C-konec")],
+        formula: [T("ime: od N-konca (prosta –NH₂) do C-konca (prosta –COOH)")],
+        sol: [`V imenu ${pep} je levo N-konec, desno C-konec.`, `Prosto skupino $\\mathrm{${N ? "{-}NH_2" : "{-}COOH"}}$ ima ${AK[ok].ime}.`],
+      });
+    };
+    // Dokazni reakciji: biuretna in ninhidrinska.
+    const dokaz = (v) => {
+      if (v === 0) {
+        const ok = r.pick(["raztopina jajčnega beljaka (albumin)", "posneto mleko (kazein)", "raztopina želatine", "raztopina tripeptida Gly-Ala-Ser", "raztopina tetrapeptida Ala-Gly-Gly-Val"]);
+        const wr = r.shuffle([["raztopina glicina", "Prosta aminokislina nima peptidne vezi; raztopina ostane modra."], ["raztopina dipeptida Gly-Ala", "Dipeptid ima le eno peptidno vez, reakcija pa jih potrebuje vsaj dve."], ["raztopina glukoze", "Glukoza nima peptidnih vezi; raztopina ostane modra."], ["raztopina alanina", "Prosta aminokislina nima peptidne vezi; raztopina ostane modra."], ["raztopina dipeptida Ala-Ser", "Dipeptid ima le eno peptidno vez, reakcija pa jih potrebuje vsaj dve."]]).slice(0, 3);
+        return concept(r, {
+          q: r.pick(["Kateri vzorec se z biuretnim reagentom ($\\mathrm{NaOH}$ in nekaj kapljic razredčenega $\\mathrm{CuSO_4}$) obarva vijolično?", `${name} ${g(name, "je", "je")} štirim vzorcem ${g(name, "dodal", "dodala")} $\\mathrm{NaOH}$ in razredčeno raztopino $\\mathrm{CuSO_4}$. Kateri postane vijoličen?`]),
+          ok, wrong: wr,
+          hint: "Ioni $\\mathrm{Cu^{2+}}$ se vežejo na dušike vsaj dveh peptidnih vezi.",
+          given: ["\\text{reagent} = \\mathrm{NaOH} + \\mathrm{CuSO_4}"], find: [T("vzorec z vijolično barvo")],
+          formula: [T("biuretna reakcija: vsaj dve peptidni vezi, vijolično")],
+          sol: [`${cap(ok)}: ${/tri|tetra/.test(ok) ? "peptid ima vsaj dve peptidni vezi" : "beljakovina ima veliko peptidnih vezi"}.`, "Ioni $\\mathrm{Cu^{2+}}$ se vežejo na dušike peptidnih vezi, raztopina postane vijolična; aminokisline, dipeptidi in sladkorji ostanejo modri."],
+        });
+      }
+      if (v === 1) {
+        const wr = r.shuffle(["Gly", "Lys", "Leu", "Ala", "Val", "Phe"]).slice(0, 3);
+        return concept(r, {
+          q: "Kromatogram aminokislin popršimo z ninhidrinom in segrejemo. Vse lise so vijolične, ena pa je rumena. Katera aminokislina je v rumeni lisi?",
+          ok: akO("Pro"),
+          wrong: wr.map((c) => [akO(c), `${cap(AK[c].ime)} ima prosto amino skupino in da vijolično barvo.`]),
+          hint: "Pri kateri aminokislini je dušik del obroča?",
+          given: ["\\text{barva lise} = \\text{rumena}"], find: [T("aminokislina")],
+          formula: [T("ninhidrin: prosta amino skupina vijolično, prolin rumeno")],
+          sol: ["Ninhidrin s prosto amino skupino da vijolično barvo.", "Pri prolinu je dušik del obroča, zato da rumeno barvo: rumena lisa je prolin."],
+        });
+      }
+      return concept(r, {
+        q: r.pick(["Vzorec iz prehranskega dodatka da z biuretnim reagentom vijolično barvo. Katera trditev zagotovo drži?", `${name} ${g(name, "je", "je")} raztopini ${g(name, "dodal", "dodala")} $\\mathrm{NaOH}$ in razredčen $\\mathrm{CuSO_4}$; raztopina je postala vijolična. Kaj zagotovo velja za vzorec?`]),
+        ok: "V vzorcu so molekule z vsaj dvema peptidnima vezema (peptidi ali beljakovine).",
+        wrong: [["V vzorcu so le proste aminokisline.", "Proste aminokisline z biuretnim reagentom ostanejo modre."], ["V vzorcu so dipeptidi.", "Dipeptid ima le eno peptidno vez in ostane moder."], ["V vzorcu ni nobene proste aminokisline.", "Biuretna reakcija o prostih aminokislinah ne pove nič; dokažeš jih z ninhidrinom."]],
+        hint: "Kaj potrebujejo ioni $\\mathrm{Cu^{2+}}$, da raztopina postane vijolična?",
+        given: ["\\text{biuretna reakcija} = \\text{vijolična}"], find: [T("sklep")],
+        formula: [T("biuretna reakcija: vsaj dve peptidni vezi; ninhidrin: proste amino skupine")],
+        sol: ["Biuretna reakcija je pozitivna le, če ima molekula vsaj dve peptidni vezi.", "Ali so v vzorcu tudi proste aminokisline, bi pokazal šele ninhidrin."],
+      });
+    };
+    // D ali L v Fischerjevi formuli (zasuk = formula zasukana za 180° v ravnini papirja).
+    const dl = (zasuk) => {
+      const c = zasuk && r.next() < 0.25 ? "Gly" : r.pick(["Ala", "Ser", "Val", "Leu", "Phe", "Cys", "Lys", "Asp"]);
+      const obrnjen = zasuk && c !== "Gly" && r.next() < 0.6;
+      const nh2L = r.next() < 0.5;
+      const Rt = c === "Gly" ? "\\mathrm{H}" : `\\mathrm{{-}${AK[c].R}}`;
+      const [zg, sp2] = obrnjen ? [Rt, "\\mathrm{{-}COOH}"] : ["\\mathrm{{-}COOH}", Rt];
+      const [lv, ds] = nh2L ? ["\\mathrm{{-}NH_2}", "\\mathrm{H}"] : ["\\mathrm{H}", "\\mathrm{{-}NH_2}"];
+      const jeL = obrnjen ? !nh2L : nh2L;
+      const im = AK[c].ime;
+      const O = { L: `L-${im}`, D: `D-${im}`, n: `ni ne D ne L, ker ${im} nima kiralnega ogljika`, x: `zmes D- in L-${AK[c].rod} (racemat)` };
+      const k = c === "Gly" ? "n" : jeL ? "L" : "D";
+      const W = {
+        L: c === "Gly" ? "Ogljik α glicina ima dva vodika, zato glicin ni kiralen." : obrnjen ? "Formula je zasukana: –COOH je spodaj. Zasukaj jo za 180° nazaj, da bo –COOH zgoraj." : "–NH₂ je desno, kar pri –COOH zgoraj pomeni D.",
+        D: c === "Gly" ? "Ogljik α glicina ima dva vodika, zato glicin ni kiralen." : obrnjen ? "Formula je zasukana: –COOH je spodaj. Zasukaj jo za 180° nazaj, da bo –COOH zgoraj." : "–NH₂ je levo, kar pri –COOH zgoraj pomeni L.",
+        n: `Ogljik α ${AK[c].rod} ima štiri različne skupine; nekiralen je le glicin.`,
+        x: "Ena Fischerjeva formula prikazuje eno molekulo, ne zmesi.",
+      };
+      return concept(r, {
+        q: `V Fischerjevi formuli ${AK[c].rod} je zgoraj $${zg}$, spodaj $${sp2}$, levo od ogljika α $${lv}$, desno $${ds}$. Katera oblika je to?`,
+        ok: O[k],
+        wrong: Object.keys(O).filter((x) => x !== k).map((x) => [O[x], W[x]]),
+        hint: "Pravilo »–NH₂ levo: L, desno: D« velja, ko je –COOH zgoraj in R spodaj.",
+        given: [`\\text{zgoraj} = ${zg}`, `\\text{levo} = ${lv}`], find: [T("D ali L")],
+        formula: [T("–COOH zgoraj, R spodaj: –NH₂ levo pomeni L, desno D")],
+        sol: c === "Gly"
+          ? ["Ogljik α glicina ima dva vodika, zato ni kiralen.", "Glicin nima enantiomerov: ni ne D ne L."]
+          : [obrnjen ? `Formula je zasukana za $180°$: zasukaj jo nazaj v ravnini papirja. Zdaj je $\\mathrm{{-}COOH}$ zgoraj, $\\mathrm{{-}NH_2}$ pa ${nh2L ? "desno" : "levo"}.` : `$\\mathrm{{-}COOH}$ je zgoraj, R spodaj, zato pravilo velja brez zasuka; $\\mathrm{{-}NH_2}$ je ${nh2L ? "levo" : "desno"}.`, `To je ${O[k]}.${jeL ? " Takšne aminokisline gradijo beljakovine." : " Beljakovine gradijo L-aminokisline."}`],
+      });
+    };
+    // D/L ni smer sukanja polarizirane svetlobe.
+    const dlSvetloba = () => {
+      const [c, smer] = r.pick([["Ala", "desno (+)"], ["Leu", "levo (−)"]]);
+      return concept(r, {
+        q: `${cap(AK[c].ime)}, pridobljen s hidrolizo beljakovin iz mišic, v vodni raztopini suče polarizirano svetlobo v ${smer}. Katera oblika je to?`,
+        ok: `L-${AK[c].ime}: beljakovine gradijo L-aminokisline; smer sukanja z D in L ni povezana`,
+        wrong: [[c === "Ala" ? "D-alanin, ker D pomeni sukanje v desno" : "D-levcin, ker L-aminokisline sučejo svetlobo v desno", "D in L opisujeta razporeditev v Fischerjevi formuli, ne smeri sukanja: L-alanin suče v desno, L-levcin v levo."], [`zmes D- in L-${AK[c].rod} (racemat)`, "Racemat svetlobe ne suče, ta vzorec pa jo."], [`ni ne D ne L, ker ${AK[c].ime} nima kiralnega ogljika`, "Ogljik α ima štiri različne skupine; nekiralen je le glicin."]],
+        hint: "Kaj opisujeta črki D in L in kaj znak (+) oziroma (−)?",
+        given: [`\\text{smer sukanja} = \\text{${smer}}`], find: [T("D ali L")],
+        formula: [T("D, L: razporeditev v Fischerjevi formuli; (+), (−): izmerjena smer sukanja")],
+        sol: ["Beljakovine živih bitij gradijo L-aminokisline, zato je to L-oblika.", "Smer sukanja (+) ali (−) je izmerjena lastnost in z D ali L ni povezana: v vodi L-alanin suče v desno, L-levcin v levo. Iz znaka sukanja zato ne moreš sklepati na D ali L."],
+      });
+    };
+    // Konjugirane beljakovine.
+    const konj = (v) => {
+      const b = r.pick(AK_KONJ);
+      if (v === 0) {
+        return concept(r, {
+          q: `Kaj je nebeljakovinski del (prostetična skupina) ${b[1]}?`,
+          ok: AK_PROST[b[2]],
+          wrong: Object.keys(AK_PROST).filter((x) => x !== b[2]).map((x) => [AK_PROST[x], `${cap(AK_PROST[x])} ${x === "hem" ? "je v hemoglobinu in mioglobinu" : x === "fos" ? "so v kazeinu iz mleka" : x === "slad" ? "so v protitelesih" : "so v lipoproteinih"}.`]),
+          hint: "Konjugirana beljakovina ima poleg verige aminokislin še nebeljakovinski del.",
+          given: [`\\text{beljakovina} = \\text{${b[0]}}`], find: [T("prostetična skupina")],
+          formula: [T("konjugirana beljakovina: veriga aminokislin in prostetična skupina")],
+          sol: [`${cap(b[0])}: nebeljakovinski del so ${AK_PROST[b[2]]}.`.replace("so hem", "je hem"), b[2] === "hem" ? "Hem z ionom $\\mathrm{Fe^{2+}}$ veže kisik." : "Beljakovina z nebeljakovinskim delom je konjugirana."],
+        });
+      }
+      const wr = r.shuffle(AK_ENOST).slice(0, 3);
+      return concept(r, {
+        q: "Katera od teh beljakovin je konjugirana (sestavljena)?",
+        ok: b[0],
+        wrong: wr.map((x) => [x, `${cap(x)} je enostavna beljakovina: zgrajen je samo iz aminokislin.`]),
+        hint: "Konjugirana beljakovina ima še nebeljakovinski del, na primer hem ali fosfatne skupine.",
+        given: ["\\text{konjugirana} = \\text{z nebeljakovinskim delom}"], find: [T("konjugirana beljakovina")],
+        formula: [T("enostavna: samo aminokisline; konjugirana: še prostetična skupina")],
+        sol: [`${cap(b[0])}: nebeljakovinski del so ${AK_PROST[b[2]]}.`.replace("so hem", "je hem"), "Ostale beljakovine so enostavne, zgrajene samo iz aminokislin."],
+      });
+    };
+    // Esencialne aminokisline in dopolnjevanje hrane.
+    const esenc = () => {
+      const v = r.int(0, 2);
+      if (v === 2) {
+        const zita = r.next() < 0.5;
+        return concept(r, {
+          q: zita ? "Žita (kruh, riž) imajo malo esencialne aminokisline lizina. S katero hrano jih vegetarijanec najbolje dopolni?" : "Stročnice (fižol, leča) imajo malo esencialne aminokisline metionina. S katero hrano jih vegetarijanec najbolje dopolni?",
+          ok: zita ? "s fižolom ali lečo (stročnice)" : "s kruhom ali rižem (žita)",
+          wrong: zita
+            ? [["s koruzno polento", "Koruza je žito in ima prav tako malo lizina."], ["z ovsenimi kosmiči", "Oves je žito in ima prav tako malo lizina."], ["z dodatnim kruhom", "Več kruha ne doda lizina, ki ga kruhu manjka."]]
+            : [["z grahom", "Grah je stročnica in ima prav tako malo metionina."], ["z dodatno lečo", "Leča je stročnica in ima prav tako malo metionina."], ["s čičeriko", "Čičerika je stročnica in ima prav tako malo metionina."]],
+          hint: "Poišči hrano, ki ima dovolj prav tiste aminokisline, ki je v prvi hrani malo.",
+          given: [`\\text{manjka} = \\text{${zita ? "lizin" : "metionin"}}`], find: [T("dopolnilna hrana")],
+          formula: [T("žita: malo lizina; stročnice: malo metionina")],
+          sol: ["Esencialnih aminokislin telo ne zna narediti, zato morajo biti v hrani.", `${zita ? "Stročnice imajo dovolj lizina" : "Žita imajo dovolj metionina"}: fižol in kruh se dopolnjujeta.`],
+        });
+      }
+      const je = v === 0;
+      const ok = r.pick(je ? AK_ESS : AK_NEESS);
+      const wr = r.shuffle(je ? AK_NEESS : AK_ESS).slice(0, 3);
+      return concept(r, {
+        q: r.pick([`Katera od teh aminokislin ${je ? "je esencialna" : "ni esencialna"}?`, `${name} ${g(name, "sestavlja", "sestavlja")} jedilnik za športnika. Katera od teh aminokislin ${je ? "mora biti v hrani, ker je telo ne zna narediti" : "ni esencialna (telo jo zna narediti samo)"}?`]),
+        ok: cap(akIme(ok)),
+        wrong: wr.map((c) => [cap(akIme(c)), je ? `${cap(akIme(c))} ni esencialna aminokislina: telo jo zna narediti samo.` : `${cap(akIme(c))} je esencialna aminokislina: telo je ne zna narediti.`]),
+        hint: "Spomni se seznama devetih esencialnih aminokislin iz lekcije. Preproste aminokisline, kot sta glicin in alanin, telo naredi samo.",
+        given: ["\\text{esencialna} = \\text{telo je ne naredi}"], find: [T("aminokislina")],
+        formula: [T("esencialna aminokislina = mora biti v hrani")],
+        sol: [`${cap(akIme(ok))} ${AK_ESS.includes(ok) ? "je esencialna aminokislina: telo je ne zna narediti, zato mora biti v hrani" : "ni esencialna aminokislina: telo jo zna narediti samo"}.`, AK_HIS],
+      });
+    };
+    // Zvijanje beljakovine: nepolarne skupine v notranjosti, disulfidni mostički.
+    const zvijanje = () => {
+      if (r.next() < 0.6) {
+        const ok = r.pick(["Val", "Leu", "Ile", "Phe", "Ala"]);
+        const wr = r.shuffle(["Asp", "Lys", "Ser", "Glu", "Arg"]).slice(0, 3);
+        return concept(r, {
+          q: "Beljakovina se v vodi zvije. Stranska skupina katere aminokisline je najverjetneje skrita v notranjosti molekule?",
+          ok: `${akO(ok)}, R = ${AK[ok].u}`,
+          wrong: wr.map((c) => [`${akO(c)}, R = ${AK[c].u}`, `${cap(AK[c].ime)} ima ${AK[c].nb === "n" ? "polarno skupino –OH" : "nabito stransko skupino"}, ki ostane zunaj ob vodi.`]),
+          hint: "Katera stranska skupina je nepolarna in se vodi »izogiba«?",
+          given: ["\\text{topilo} = \\text{voda}"], find: [T("aminokislina v notranjosti")],
+          formula: [T("nepolarne R v notranjost, polarne in nabite R ob vodo")],
+          sol: [`${cap(AK[ok].ime)} ima nepolarno stransko skupino ${AK[ok].u}.`, "Nepolarne skupine se skrijejo v notranjost, nabite in polarne ostanejo zunaj ob vodi."],
+        });
+      }
+      return concept(r, {
+        q: "Katera vez poveže stranski skupini dveh cisteinov ($\\mathrm{R} = \\mathrm{{-}CH_2SH}$) v zviti beljakovini?",
+        ok: "disulfidni mostiček –S–S–",
+        wrong: [["peptidna vez –CO–NH–", "Peptidna vez povezuje –COOH in –NH₂ na ogljikih α v verigi, ne stranskih skupin."], ["ionska vez med –COO⁻ in –NH₃⁺", "Ionska vez nastane med nabitimi stranskimi skupinami (npr. Asp in Lys); –SH ni nabita."], ["estrska vez", "Estrska vez nastane med kislino in alkoholom; v cisteinu je skupina –SH."]],
+        hint: "Poglej, katero skupino ima cistein v stranski skupini.",
+        given: ["\\mathrm{R} = \\mathrm{{-}CH_2SH}"], find: [T("vrsta vezi")],
+        formula: [T("–SH + HS– → –S–S– (disulfidni mostiček)")],
+        sol: ["Skupini $\\mathrm{{-}SH}$ dveh cisteinov se povežeta v disulfidni mostiček $\\mathrm{{-}S{-}S{-}}$.", "Mostiček drži obliko beljakovine skupaj z vodikovimi in ionskimi vezmi."],
+      });
+    };
+    if (level === 1) {
+      const k = r.pick([0, 0, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10]);
+      if (k === 0) return razvrsti();
+      if (k === 1) return katera();
+      if (k === 2) return rfRac(false);
+      if (k === 3) return naboj();
+      if (k === 4) return esenc();
+      if (k === 5) return dokaz(r.pick([0, 1]));
+      if (k === 6) return konj(r.int(0, 1));
+      if (k === 7) return dl(false);
+      if (k === 8) return vezi(false);
+      if (k === 9) return konec();
+      return katera();
+    }
+    if (level === 2) {
+      const k = r.pick([0, 1, 1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 9, 10, 11]);
+      if (k === 0) return rfRac(true);
+      if (k === 1) return rfId(false);
+      if (k === 2) return rfDruga();
+      if (k === 3) return elfor();
+      if (k === 4) return pIn(false);
+      if (k === 5) return zaporedja(false);
+      if (k === 6) return branje(r.next() < 0.3);
+      if (k === 7) return dl(true);
+      if (k === 8) return dokaz(r.pick([1, 2]));
+      if (k === 9) return zvijanje();
+      if (k === 10) return vezi(true);
+      return razvrsti();
+    }
+    const k = r.pick([0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 9]);
+    if (k === 0) return pI3();
+    if (k === 1) return pIn(true);
+    if (k === 2) return Mpep();
+    if (k === 3) return zaporedja(true);
+    if (k === 4) return rfId(true);
+    if (k === 5) return elfor();
+    if (k === 6) return dlSvetloba();
+    if (k === 7) return branje(true);
+    if (k === 8) return dl(true);
+    return rfDruga();
+  },
+};
+
+export const DODATNE_KEM_SS = [...SS12, ...SS3, genSplosna, genOrganska, genRacunanje, genTopnost, genElektroliti, genPrehodni, genAnorganske, genKristali, genMehanizmi, genLipidi, genAminokisline];
