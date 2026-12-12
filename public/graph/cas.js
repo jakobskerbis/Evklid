@@ -892,6 +892,42 @@ function verifyExpr(line, vs, check, scale) {
   return ok >= Math.min(5, vs.length ? 5 : 1);
 }
 
+// Izključene racionalne točke s končno limito. Vrednost izračunamo v pokrajšanem
+// ulomku, ničle imenovalcev pa iz prvotnega izraza. Na grafu poli ostanejo brez krožca.
+export function rationalHoles(node, variable, scope) {
+  while (node?.k === "grp") node = node.a;
+  if (node?.k !== "/") return [];
+  const saved = deadline;
+  try {
+    deadline = Date.now() + 15;
+    return withLimit(10n ** 200n, () => {
+      const values = { ...scope };
+      delete values[variable]; // lokalni parameter f(a) ima prednost pred drsnikom a
+      const ctx = { scope: values, dens: [], dec: false };
+      const reduced = rat(node, ctx);
+      const holes = new Map();
+      for (const den of ctx.dens) {
+        if (den.vars().some((name) => name !== variable)) continue;
+        for (const { p } of factorP(den).fs) {
+          if (p.degree(variable) !== 1) continue;
+          const root = p.coef(variable, 0).neg().div(p.coef(variable, 1));
+          const at = { [variable]: root };
+          const divisor = reduced.d.evalQ(at);
+          if (divisor.zero) continue;
+          const x = root.num();
+          const y = reduced.n.evalQ(at).div(divisor).num();
+          if (Number.isFinite(x) && Number.isFinite(y)) holes.set(x, [x, y]);
+        }
+      }
+      return [...holes.values()];
+    });
+  } catch {
+    return [];
+  } finally {
+    deadline = saved;
+  }
+}
+
 // ---------- točen polinom za številski reševalnik ----------
 
 /**

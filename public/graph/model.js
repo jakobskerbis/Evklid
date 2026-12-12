@@ -1,6 +1,7 @@
 // Grafični kalkulator – iz seznama vrstic (izrazi, tabele, opombe) zgradi model:
 // kaj vsaka vrstica je (funkcija, krivulja, drsnik, točka …), prevedene funkcije za risanje
 // in vrednosti spremenljivk. Brez DOM (testi v test/graph.test.js).
+import { rationalHoles } from "./cas.js";
 import { hasPolRec, vectorTuple } from "./vektor.js";
 import { parse, compile, freeVars, toTex, normalize, simplify, diff, inlineUfn, MathError, BUILTINS, walk, calcText, calcRewrite, argSeparators, oneArgFn } from "./math.js";
 
@@ -675,6 +676,10 @@ export function buildModel(state, { comma = true } = {}) {
       }
       return false;
     };
+  }
+
+  for (const o of out) {
+    if (o.kind === "y" || o.kind === "x" || o.plot === "y") o.holes = rationalHoles(o.ast2, o.varName, scope);
   }
 
   // 5. tabele: točke in regresija

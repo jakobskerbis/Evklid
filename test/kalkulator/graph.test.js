@@ -229,3 +229,10 @@ test("intersections: dotikališča (tangentna presečišča) najdemo, skoraj-dot
   // brez dotikov (za »Prilagodi«, da se okno ne razširi do ±50)
   assert.deepEqual(intersections((x) => Math.sin(x), () => 1, -50, 50, 2000, false), []);
 });
+
+test("AUDIT-191: odstranjena ničla imenovalca ima končno limito, pol pa ne", () => {
+  const { items } = model(["y=(x^2-1)/(x-1)", "x=(y^2-1)/(y-1)", "f(x)=(x^2-1)/(x^2-x)", "y=1/(x-1)", "y=x+1"]);
+  assert.deepEqual(items.map((o) => o.holes), [[[1, 2]], [[1, 2]], [[1, 2]], [], []]);
+  assert.ok(!Number.isFinite(items[0].fn(1)));
+  assert.equal(items[0].fn(2), 3);
+});

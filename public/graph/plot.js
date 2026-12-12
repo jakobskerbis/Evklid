@@ -10,6 +10,17 @@ import { divergesAt } from "./divergenca.js";
 export const PALETTE = ["--g-red", "--g-blue", "--g-green", "--g-purple", "--g-orange", "--g-black", "--g-teal", "--g-pink"];
 const PLOTTABLE = new Set(["y", "x", "polar", "param", "implicit", "ineq-y", "ineq-x", "region", "points", "table", "func"]);
 
+function drawPoint(ctx, px, py, radius, color, background) {
+  ctx.beginPath();
+  ctx.arc(px, py, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = background || color;
+  ctx.fill();
+  if (background) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
+}
 function niceStep(span, px, target = 90) {
   const raw = (span / Math.max(1, px)) * target;
   const p = 10 ** Math.floor(Math.log10(raw));
@@ -587,6 +598,7 @@ export class GraphView {
       }
       this.stroke(ctx, o, color, { width: w });
       this.strokePaths(ctx, all);
+      for (const [a, b] of o.holes || []) drawPoint(ctx, this.X(swap ? b : a), this.Y(swap ? a : b), 5, color, C.bg);
       this.polylines.set(o.id, all);
       if (o.deriv && o.src?.tools?.deriv) {
         const dp = this.sampleExplicit((x) => toNum(o.deriv.fn(x)));
@@ -663,19 +675,7 @@ export class GraphView {
           ctx.globalAlpha = 1;
           this.handles.push({ kind: "point", id: o.id, x: px, y: py, r: 22 });
         }
-        ctx.beginPath();
-        ctx.arc(px, py, sel ? 6.5 : 5.5, 0, 2 * Math.PI);
-        if (o.src?.open) {
-          // prazen krožec (limita, kjer funkcija ni definirana; v-graf.js)
-          ctx.fillStyle = C.bg;
-          ctx.fill();
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = color;
-          ctx.fill();
-        }
+        drawPoint(ctx, px, py, sel ? 6.5 : 5.5, color, o.src?.open ? C.bg : null);
         if (o.src?.label !== false && pts.length <= 12) this.pointLabel(ctx, C, px, py, `(${this.hooks.fmt(x, 4)}; ${this.hooks.fmt(y, 4)})`, color);
       }
       this.polylines.set(o.id, [pts.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y)).map(([x, y]) => [this.X(x), this.Y(y)])]);
