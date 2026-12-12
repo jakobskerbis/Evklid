@@ -13,8 +13,12 @@ import { icon } from "./icons.js";
 export const PROVIDER = Object.freeze({ name: "Jakob Skerbiš", email: "zasebnost@evklid.app" });
 
 // Jezik strani za povezavo »Prenesi aplikacijo«: /prenesi brez ?lang izbere jezik po brskalniku, zato je slovenska stran
-// v angleškem brskalniku odprla angleško stran za prenos (AUDIT-192, 12. 12. 2026). loc je »sl«, »en-GB« ali »sr-Latn…«.
-export const jezikStrani = (loc) => (/^sr-Latn/i.test(String(loc)) ? "sr-Latn" : String(loc || "sl").split("-")[0]);
+// v angleškem brskalniku odprla angleško stran za prenos (AUDIT-192, 12. 12. 2026). loc je »sl«, »en-GB«, »sr-Latn-RS« ali
+// »zh-Hant-TW«: jezik s pisavo (sr-Latn, zh-Hant) ostane cel, sicer samo jezik.
+export const jezikStrani = (loc) => {
+  const s = String(loc || "sl");
+  return /^(sr-Latn|zh-Hant)\b/i.exec(s)?.[1] || s.split("-")[0];
+};
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

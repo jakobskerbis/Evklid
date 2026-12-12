@@ -284,6 +284,9 @@ test("»Prenesi aplikacijo« odpre stran za prenos v jeziku naslovnice (AUDIT-19
   assert.equal(jezikStrani("sl"), "sl");
   assert.equal(jezikStrani("en-GB"), "en");
   assert.equal(jezikStrani("sr-Latn-RS"), "sr-Latn");
+  assert.equal(jezikStrani("zh-Hant-TW"), "zh-Hant");
+  assert.equal(jezikStrani("zh-Hans"), "zh");
+  assert.equal(jezikStrani("sr"), "sr");
   assert.equal(jezikStrani(undefined), "sl");
   const sl = landingHtml(t, { name: "Evklid", loc: "sl" });
   assert.match(sl, /href="\/prenesi\?lang=sl"/);
