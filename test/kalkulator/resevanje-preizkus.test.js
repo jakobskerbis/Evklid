@@ -72,3 +72,9 @@ test("AUDIT-190: točna vrednost, ki je prikaz ne zapiše, je »≈«", () => {
   // točne ostanejo »=«
   for (const s of ["1/3", "2/4", "3/8", "1/3+1/3+1/3", "1e-10+1", "0,1+0,2", "-1/2"]) assert.ok(!an(s).est, s);
 });
+
+test("AUDIT-190: podtek eksponentne funkcije ni interval ničel, oddaljeni rob absolutne vrednosti ostane končen", () => {
+  for (const s of ["exp(-x^2)=0", "0=exp(-(x-3000)^2)"]) assert.equal(an(s).none, true);
+  assert.deepEqual(iv("abs(x-2000000000000)=x-2000000000000"), [[2000000000000, true, Infinity, false]]);
+  assert.deepEqual(iv("0=floor(x)"), [[0, true, 1, false]]);
+});

@@ -1,3 +1,4 @@
+import { exactPiecewiseEquation, minDecOf } from "./intervali-enacbe.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -778,71 +779,7 @@ function formOk(F, x, vf, strict) {
 }
 const withGx = (F, r, vf, strict = false) => ({ ...r, gx: r.roots.map((x) => formOk(F, x, vf, strict)) });
 
-/**
- * Intervali, kjer je F točno 0 (AUDIT-190), in osamljene ničle zunaj njih, kot pri neenačbah: [{ lo, loIn, hi, hiIn }]
- * ali null. Mreža na [−R, R]; interval, ki seže do roba, nadaljujemo po logaritemski mreži do ±FAR in ga, če je F
- * tam še vedno 0, zapišemo do ±∞. Rob intervala je točka, kjer se F loči od 0 (bisekcija do sosednjih števil):
- * zaprt, če je F v (zaokroženi) točki 0 (|x| = x pri 0), sicer odprt (⌊x⌋ = 0 pri 1).
- */
-function zeroIntervals(F, R, points) {
-  const z = (x) => F(x) === 0;
-  const edge = (a, b) => {
-    // a: F = 0, b: F ≠ 0
-    for (let k = 0; k < 200; k++) {
-      const m = (a + b) / 2;
-      if (m === a || m === b) break;
-      if (z(m)) a = m;
-      else b = m;
-    }
-    const c = clean(a);
-    return z(c) ? { x: c, in: true } : { x: clean(b), in: false };
-  };
-  // mreža: logaritemsko od −FAR do −R, gosto na [−R, R], logaritemsko do FAR
-  const per = 40;
-  const nf = Math.ceil(Math.log10(FAR / R) * per);
-  const xs = [];
-  for (let i = nf; i >= 1; i--) xs.push(-R * 10 ** (i / per));
-  for (let i = 0; i <= SAMPLES; i++) xs.push(-R + (i * 2 * R) / SAMPLES);
-  for (let i = 1; i <= nf; i++) xs.push(R * 10 ** (i / per));
-  const out = [];
-  let start = null;
-  for (let i = 0; i <= xs.length; i++) {
-    if (i % 1000 === 0 && Date.now() > deadline) throw new MathError("notCalc");
-    const zero = i < xs.length && z(xs[i]);
-    if (zero && start === null) start = i;
-    if (!zero && start !== null) {
-      const last = i - 1;
-      if (last > start) {
-        const lo = start === 0 ? { x: -Infinity, in: false } : edge(xs[start], xs[start - 1]);
-        const hi = last === xs.length - 1 ? { x: Infinity, in: false } : edge(xs[last], xs[last + 1]);
-        out.push({ lo: lo.x, loIn: lo.in, hi: hi.x, hiIn: hi.in });
-      }
-      start = null;
-    }
-  }
-  if (!out.length) return null;
-  const inside = (x) => out.some((I) => (x > I.lo || (I.loIn && x === I.lo)) && (x < I.hi || (I.hiIn && x === I.hi)));
-  // osamljene ničle (ne rob intervala; near(∞, x) je vedno true, zato le končni robovi)
-  const atEdge = (x) => out.some((I) => [I.lo, I.hi].some((e) => Number.isFinite(e) && near(e, x)));
-  for (const x of points) if (!inside(x) && !atEdge(x)) out.push({ lo: x, loIn: true, hi: x, hiIn: true });
-  return out.sort((a, b) => a.lo - b.lo);
-}
-
-// F je točno 0 tudi med sosednjima ničlama: enačba velja na intervalu (AUDIT-190)
-const hasZeroRun = (F, xs) => xs.some((a, i) => i + 1 < xs.length && [0.25, 0.5, 0.75].every((t) => F(a + t * (xs[i + 1] - a)) === 0));
-
-// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana
-function minDecOf(F, roots) {
-  let minDec = 0;
-  for (const x of roots) {
-    let k = 6;
-    while (k < 15 && Math.abs(x) >= 1e-3 && !fin(F(Number(x.toFixed(k))))) k++;
-    if (k > 6) minDec = Math.max(minDec, k);
-  }
-  return minDec;
-}
-
-function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null }) {
+function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, constant = null }) {
   // polinom iz drevesa (polyRootsOf): ničle z večkratnostmi, točno ali po faktorjih z oceno napake
   // racionalna enačba, katere števec brez ničel imenovalcev je konstanta: rešitve ni (točno, AUDIT-190)
   if (pr?.rational && pr.deg === 0) return { kind: "solve", v, none: true, roots: [], complex: [], rational: true };
@@ -885,47 +822,8 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null }) {
     if (md) out.minDec = md;
     return out;
   }
-  let poly = polyCoeffs(F);
-  // F je polinom razen v luknji, ki je vzorci ne zadenejo ((x² − 2)/(x − √2) = 2√2, (4x² − 1)/(2x − 1) = 2):
-  // ničla polinoma v luknji ni rešitev, zato gre taka enačba po številski poti, ki luknje upošteva (AUDIT-080)
-  if (poly && poly.length > 1 && polyRoots(poly).some(([re, im]) => Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re)) && holeAt(F, re) !== null)) poly = null;
-  // AUDIT-190: polinom je le sklep iz vzorcev blizu 0. Vsako realno ničlo vstavimo nazaj v enačbo, konstanto pa
-  // preverimo še daleč od 0 (e^(−(x − 3000)²) = 1 je na −100 … 100 videti kot −1 = 0). Sicer številska pot.
-  if (poly && poly.length > 1 && polyRoots(poly).some(([re, im]) => Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re)) && !isRoot(F, clean(re)))) poly = null;
-  // neničelna konstanta iz vzorcev ni dokaz, da rešitve ni (točne konstante ujame identityOf); 0 pa preverimo spodaj še daleč
-  if (poly && poly.length === 1 && poly[0] !== 0) poly = null;
-  // polinom mora veljati tudi daleč od 0: |x − 300| = x − 300 je na −100 … 100 premica 600 − 2x, rešitev pa je x ≥ 300
-  if (poly) {
-    const ev = (x) => poly.reduce((s, a) => s * x + a, 0);
-    for (let k = 2; k <= 12 && poly; k += 0.5)
-      for (const x of [10 ** k, -(10 ** k), 3.7 * 10 ** k, -3.7 * 10 ** k]) {
-        const y = F(x);
-        if (fin(y) && !near(ev(x), y, 1e-7)) {
-          poly = null;
-          break;
-        }
-      }
-  }
-  if (poly) {
-    const d = poly.length - 1;
-    if (d === 0) return poly[0] === 0 ? { kind: "solve", v, all: true, roots: [] } : { kind: "solve", v, none: true, roots: [] };
-    if (d === 2) {
-      const ex = quadraticExact(poly, v, comma);
-      if (ex) return { kind: "solve", v, roots: ex.roots, complex: ex.complex || [], exact: ex.tex, poly };
-    }
-    // večkratne ničle ((x − 5)³ = 0) le enkrat in točno; brez preizkušenih ničel stara numerična pot
-    const mult = polyRootsMult(poly);
-    const all = mult ? mult.map((r) => [r.re, r.im]) : polyRoots(poly);
-    const roots = [];
-    const complex = [];
-    for (const [re, im] of all) {
-      if (Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re))) {
-        const r = clean(re);
-        if (!roots.some((x) => near(x, r, 1e-7))) roots.push(r);
-      } else if (!complex.some(([a, b]) => near(a, re, 1e-7) && near(b, im, 1e-7))) complex.push([clean(re), clean(im)]);
-    }
-    return withGx(F, { kind: "solve", v, roots: roots.sort((a, b) => a - b), complex, poly }, vf, true);
-  }
+  // O konstantni razliki odločajo izključno koeficienti iz izvornega izraza.
+  if (constant?.length === 1) return { kind: "solve", v, roots: [], ...(constant[0].n === 0n ? { all: true } : { none: true }) };
   const P = PERIOD[unit];
   if (TRIG.test(src) && isPeriodic(F, P)) {
     // periodična enačba: rešitve na eni periodi kota (v stopinjah [0°, 360°), v gradih [0, 400), v radianih [0, 2π))
@@ -937,13 +835,6 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null }) {
   const near0 = criticalPoints(F, -R, R);
   const step = (2 * R) / SAMPLES;
   let roots = withoutHoles(F, near0, 2 * step).roots;
-  // AUDIT-190: enačba velja na celem intervalu (|x| = x za vsak x ≥ 0, ⌊x⌋ = 0 na [0, 1)). Mreža najde vsako točko
-  // posebej in prej izpisala 12 števil od 0 do 1,1·10⁻⁷. Če je F točno 0 tudi med sosednjima ničlama, rešitev
-  // zapišemo z intervali (kot neenačbo z »=«).
-  if (hasZeroRun(F, roots)) {
-    const intervals = zeroIntervals(F, R, roots);
-    if (intervals) return { kind: "ineq", v, intervals };
-  }
   // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
   // v stopinjah: sin(3x/2) = 0 v DEG je imela le x = 0, cos(3x/2) = 0 nobene (pregled 28. 11.)
   if (roots.length > 12) {
@@ -960,10 +851,6 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null }) {
   else if (near0.length <= 12) {
     const fp = farPoints(F, R);
     const all = uniq([...roots, ...withoutHoles(F, fp, Math.max(step, ...fp.map((x) => Math.abs(x) * 0.012))).roots]);
-    // interval rešitev daleč od 0 (|x − 300| = x − 300 za x ≥ 300)
-    const hasFarRun = hasZeroRun(F, all) || all.some((x) => Math.abs(x) >= R && F(x * 1.001) === 0 && F(x * 1.002) === 0);
-    const intervals = hasFarRun ? zeroIntervals(F, R, all) : null;
-    if (intervals) return { kind: "ineq", v, intervals };
     // največ 12, najbližje 0, nato po vrsti
     roots = all.sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 12).sort((a, b) => a - b);
   }
@@ -971,7 +858,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null }) {
   // rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana
   // ((x² − 1)/(x − 1) = 2,0000001: 1,0000001, ne »≈ 1«; 1/(x² − 4) = 10⁶: 2,0000003, ne »≈ 2«)
   const minDec = minDecOf(F, roots);
-  return withGx(F, { kind: "solve", v, roots, complex: [], ...(minDec ? { minDec } : {}), ...(roots.length ? {} : { searched: FAR_TEX }) }, vf);
+  return withGx(F, { kind: "solve", v, roots, complex: [], ...(minDec ? { minDec } : {}), ...(roots.length ? { sampled: true } : { searched: FAR_TEX }) }, vf);
 }
 
 // Ali je število v zapisu točno: celo, kratek decimalni zapis (≤ 6 decimalk) ali točna oblika (ulomek, koren, π)
@@ -1033,7 +920,7 @@ export function solutionTex(r, comma = true, mode = "auto", multText = MULT_SL) 
   const v = r.v;
   if (r.all) return `${v} \\in \\mathbb{R}`;
   // numerično iskanje brez rešitve: na preiskanem intervalu je ni, zunaj ga nismo iskali (AUDIT-015)
-  if (r.searched && !r.roots.length && !r.complex?.length) return `${v} \\notin ${r.searched}`;
+  if (r.searched && !r.roots.length && !r.complex?.length) return `${v} = \\text{?}`;
   if (r.none || (!r.roots.length && !r.complex?.length)) return `${v} \\in \\varnothing`;
   const parts = [];
   if (r.exact) parts.push(r.exact);
@@ -1734,10 +1621,12 @@ export function analyze(text, env = {}) {
           const L = fnOf(ast.terms[0], v);
           const R = fnOf(ast.terms[1], v);
           const F = (x) => L(x) - R(x);
+          const piece = exactPiecewiseEquation(ast.terms, v, scope);
+          if (piece) return { ...piece, tex, plot };
           const pr = polyRootsOf(ast.terms[0], ast.terms[1], v, scope, run, unitOf(env), { rational: true });
           // AUDIT-053: točen preizkus številske rešitve, kadar je enačba v racionalnih številih in π
           const vf = (x) => verifiedForm(ast.terms[0], ast.terms[1], scope, v, x, 0, true, unitOf(env));
-          const res = solveOne(F, v, { comma, unit: unitOf(env), src: raw, pr, vf });
+          const res = solveOne(F, v, { comma, unit: unitOf(env), src: raw, pr, vf, constant: pr ? null : exactPolyIn(ast.terms[0], ast.terms[1], scope, v) });
           return { ...res, tex, plot };
         }
         const pairs = [];

@@ -36,7 +36,7 @@ test("AUDIT-080: luknja ni rešitev", () => {
   for (const s of ["(x^2-1)/(x-1)=2", "(x^2-2)/(x-√2)=2√2", "(4x^2-1)/(2x-1)=2", "(x^2-10^6)/(x-1000)=2000", "sin(x)/x=1", "(1-cos(x))/x^2=0,5", "x^2/x=0"]) {
     const r = an(s);
     assert.equal(r.roots.length, 0, `${s}: ${r.roots}`);
-    assert.match(solutionTex(r), /notin|varnothing/, s);
+    assert.match(solutionTex(r), r.searched ? /\?/ : /varnothing/, s);
   }
 });
 

@@ -1157,6 +1157,8 @@
   "sc.mult.3": "dreifache Lösung",
   "sc.mult.n": "{n}-fache Lösung",
   "sc.noReal": "Keine reellen Lösungen, nur komplexe.",
+  "sc.searchMiss": "Die numerische Suche hat im folgenden Intervall keine Lösung gefunden",
+  "sc.searchPartial": "Gefundene Lösungen. Es kann weitere geben.",
   "sc.searchedNone": "Keine Lösung im Intervall (außerhalb habe ich nicht gesucht):",
   "sc.sysNone": "Das System hat keine Lösung.",
   "sc.sysMany": "Das System hat unendlich viele Lösungen.",

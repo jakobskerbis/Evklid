@@ -1157,6 +1157,8 @@
   "sc.mult.3": "radice tripla",
   "sc.mult.n": "radice di molteplicità {n}",
   "sc.noReal": "Nessuna soluzione reale, solo complesse.",
+  "sc.searchMiss": "La ricerca numerica non ha trovato soluzioni nell’intervallo",
+  "sc.searchPartial": "Soluzioni trovate. Potrebbero essercene altre.",
   "sc.searchedNone": "Nessuna soluzione nell'intervallo (fuori non ho cercato):",
   "sc.sysNone": "Il sistema non ha soluzioni.",
   "sc.sysMany": "Il sistema ha infinite soluzioni.",

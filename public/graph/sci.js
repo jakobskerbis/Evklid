@@ -822,7 +822,7 @@ export function createScientific(root, opts) {
         e.res = solutionTex(r, c, st.format, multText);
         e.r = pick(r, ["v", "roots", "complex", "exact", "all", "none", "deg", "grad", "approx", "searched", "rex", "forms", "noPi", "mult", "cmult", "runc", "cerr", "cex", "vx", "gx", "minDec"]);
         if (r.interval) e.note = { key: "sc.onePeriod", tex: r.interval };
-        if (r.searched) e.note = { key: "sc.searchedNone", tex: r.searched };
+        if (r.sampled || r.searched) e.note = r.searched ? { key: "sc.searchMiss", tex: r.searched } : { key: "sc.searchPartial" };
         if (!r.roots.length && r.complex?.length) e.note = { key: "sc.noReal" };
         if (r.all && r.cond) e.note = { key: "sc.cas.cond", tex: r.cond }; // x ∈ ℝ, velja za x ≠ 2 (AUDIT-048)
         e.steps = true;
