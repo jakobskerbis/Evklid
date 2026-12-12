@@ -281,7 +281,7 @@ function absP(ctx, f) {
   const a = atom(ctx, "abs:" + k, { kind: "abs", base: f, rel: { L: 2, r: f.mul(f) }, free: true, val: (env) => Math.abs(f.eval(env)) });
   return P.v(a.name);
 }
-/** ⁿ√r; forced: potenca z ulomkom v eksponentu (x^(1/3) je v kalkulatorju definiran le za x ≥ 0). */
+/** ⁿ√r; forced: potenca s sodim imenovalcem v okrajšanem eksponentu. */
 function rootR(ctx, r, n, forced = false, strict = false) {
   if (hasAtoms(r)) throw fail("unsupported");
   if (r.n.zero) return R(new P());
@@ -330,7 +330,7 @@ function powQ(ctx, base, k) {
   const p = Number(k.n);
   const q = Number(k.d);
   if (Math.abs(p) > KIT.MAX_POW || q > MAX_L) throw fail("big");
-  const rr = rootR(ctx, powInt(ctx, base, Math.abs(p)), q, true, p < 0);
+  const rr = rootR(ctx, powInt(ctx, base, Math.abs(p)), q, q % 2 === 0, p < 0);
   return p < 0 ? ops.div(ctx, R(ONE()), rr, false) : rr;
 }
 
