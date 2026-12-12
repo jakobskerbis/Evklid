@@ -748,7 +748,7 @@
   "exam.meSub": "Spremnost, probni ispit i prošli ispiti",
   "comp.meSub": "Natjecateljski trening i probno natjecanje",
   "ready.title": "Spremnost",
-  "ready.pctNote": "Udio tema ispita koje već svladavaš (računa se i put učenja).",
+  "ready.pctNote": "Udio tema ispita koje već svladavaš (računa se i put učenja). Teme označene s „Ovu temu već znam” računaju se u potpunosti kada ih potvrdiš zadacima.",
   "ready.date": "Datum ispita",
   "ready.saveNote": "Datum spremamo kao tvoj cilj; možeš ga promijeniti u Postavkama.",
   "ready.changeDate": "Promijeni datum",

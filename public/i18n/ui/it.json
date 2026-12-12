@@ -742,7 +742,7 @@
   "exam.meSub": "Preparazione, simulazione d’esame e prove passate",
   "comp.meSub": "Allenamento per le gare e gara di prova",
   "ready.title": "Preparazione",
-  "ready.pctNote": "Quota degli argomenti d’esame che padroneggi già (conta anche il percorso di studio).",
+  "ready.pctNote": "Quota degli argomenti d’esame che padroneggi già (conta anche il percorso di studio). Gli argomenti segnati con «Conosco già questo argomento» contano del tutto quando li confermi con gli esercizi.",
   "ready.date": "Data dell’esame",
   "ready.saveNote": "Salviamo la data come tuo obiettivo; puoi cambiarla nelle Impostazioni.",
   "ready.changeDate": "Cambia data",

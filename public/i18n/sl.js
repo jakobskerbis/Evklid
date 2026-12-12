@@ -1231,7 +1231,7 @@ export default {
   "exam.meSub": "Pripravljenost, poskusni izpit in pretekle pole",
   "comp.meSub": "Tekmovalni trening in poskusno tekmovanje",
   "ready.title": "Pripravljenost",
-  "ready.pctNote": "Delež tem izpita, ki jih že obvladaš (šteje tudi Učna pot).",
+  "ready.pctNote": "Delež tem izpita, ki jih že obvladaš (šteje tudi Učna pot). Teme, označene s »To temo že znam«, štejejo polno, ko jih potrdiš z nalogami.",
   "ready.date": "Datum izpita",
   "ready.saveNote": "Datum shranimo kot tvoj cilj, spremeniš ga lahko v Nastavitvah.",
   "ready.changeDate": "Spremeni datum",

@@ -742,7 +742,7 @@
   "exam.meSub": "Readiness, mock exam and past papers",
   "comp.meSub": "Competition training and mock contest",
   "ready.title": "Readiness",
-  "ready.pctNote": "Share of the exam topics you have already mastered (your learning path counts too).",
+  "ready.pctNote": "Share of the exam topics you have already mastered (your learning path counts too). Topics marked “I already know this topic” count fully once you confirm them with exercises.",
   "ready.date": "Exam date",
   "ready.saveNote": "We save the date as your goal; you can change it in Settings.",
   "ready.changeDate": "Change date",

@@ -742,7 +742,7 @@
   "exam.meSub": "Felkészültség, próbavizsga és korábbi feladatsorok",
   "comp.meSub": "Versenyedzés és próbaverseny",
   "ready.title": "Felkészültség",
-  "ready.pctNote": "A vizsgatémák aránya, amelyeket már elsajátítottál (a tanulási út is számít).",
+  "ready.pctNote": "A vizsgatémák aránya, amelyeket már elsajátítottál (a tanulási út is számít). Az „Ezt a témát már tudom” jelölésű témák akkor számítanak teljesen, amikor feladatokkal megerősíted őket.",
   "ready.date": "Vizsga dátuma",
   "ready.saveNote": "A dátumot célként mentjük; a Beállításokban módosíthatod.",
   "ready.changeDate": "Dátum módosítása",

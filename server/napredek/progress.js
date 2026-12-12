@@ -92,31 +92,33 @@ function shuffle(a) {
   return b;
 }
 
-// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness) in načrt priprave na test (priprava/nacrt.js):
-// obvladana 1 (za ponovitev 0,8), v učenju 0,2–0,6 po stopnji, nova 0. izkazano (priprava na test: »pripravljenost mora
-// temeljiti na dejansko izkazanem znanju«): tema, ki jo je učenec samo označil kot obvladano (source manual), šteje 0,4,
-// dokler je ne potrdi z nalogami po oznaki (manual_proven); obvladana tema, ki je zgrešila ponovitev in je od tedaj ni
-// pravilno rešila (review_failed), 0,6. Pripravljenost na izpit zaenkrat ostaja brez tega (ročna oznaka na Učni poti tam
-// šteje; odloči j). s: vrstica iz STANJE_OCENE (ali null), now: datetime v UTC (nowSql).
-export function topicScore(s, now, { izkazano = false } = {}) {
+// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness), načrt priprave na test (priprava/nacrt.js) in
+// pregled znanja (znanje.js): obvladana 1 (za ponovitev 0,8), v učenju 0,2–0,6 po stopnji, nova 0. Šteje izkazano znanje
+// (»pripravljenost mora temeljiti na dejansko izkazanem znanju«): tema, ki jo je učenec samo označil kot obvladano (»To
+// temo že znam«, source manual), šteje 0,4, dokler je ne potrdi z nalogami po oznaki (manual_proven); obvladana tema, ki
+// je zgrešila ponovitev in je od tedaj ni rešila samostojno (review_failed), 0,6. AUDIT-189 (12. 12. 2026): prej je
+// izpit to prezrl, zato je zgrešena ponovitev (nov rok jutri) dvignila temo z 0,8 na 1 in jo umaknila iz »Najprej vadi«.
+// s: vrstica iz STANJE_OCENE (ali null), now: datetime v UTC (nowSql).
+export function topicScore(s, now) {
   if (!s) return 0;
   if (s.status === "mastered") {
-    if (izkazano && s.source === "manual" && !s.manual_proven) return 0.4;
-    if (izkazano && s.review_failed) return 0.6;
+    if (s.source === "manual" && !s.manual_proven) return 0.4;
+    if (s.review_failed) return 0.6;
     return s.review_due && s.review_due <= now ? 0.8 : 1;
   }
   if (s.status === "learning") return 0.2 * Math.min(3, s.level || 1);
   return 0;
 }
 // Stanje teme za topicScore (samo obvladane teme z mastered_at sprožijo podpoizvedbi; naloge vaje, ponavljanja in lista):
-// - review_failed: obstaja zgrešena ponovitev po obvladanju, po kateri ni nobene pravilne naloge teme v prvem poskusu;
+// - review_failed: obstaja zgrešena ponovitev po obvladanju, po kateri ni nobene samostojne rešitve teme (pravilno v
+//   prvem poskusu brez namiga in brez pomoči inštruktorja, AUDIT-189);
 // - manual_proven: po ročni oznaki vsaj reviewPerTopic pravilnih ponovitev ali masteryCorrect pravilnih nalog.
 const PO_OBVLADANJU = "u.student_id = ts.student_id AND u.topic_id = ts.topic_id AND u.created_at >= ts.mastered_at AND u.mode IN ('practice','review','list')";
 export const STANJE_OCENE = `SELECT ts.status, ts.level, ts.review_due, ts.source, ts.mastered_at,
   CASE WHEN ts.status = 'mastered' AND ts.mastered_at IS NOT NULL THEN EXISTS (
     SELECT 1 FROM tasks u WHERE ${PO_OBVLADANJU} AND u.mode = 'review' AND u.first_try_correct = 0
       AND NOT EXISTS (SELECT 1 FROM tasks v WHERE v.student_id = u.student_id AND v.topic_id = u.topic_id AND v.id > u.id
-        AND v.mode IN ('practice','review','list') AND v.first_try_correct = 1)) END AS review_failed,
+        AND v.mode IN ('practice','review','list') AND v.first_try_correct = 1 AND v.hint_used = 0)) END AS review_failed,
   CASE WHEN ts.status = 'mastered' AND ts.source = 'manual' AND ts.mastered_at IS NOT NULL THEN (
     SELECT SUM(u.mode = 'review') >= ${RULES.reviewPerTopic} OR COUNT(*) >= ${RULES.masteryCorrect}
     FROM tasks u WHERE ${PO_OBVLADANJU} AND u.first_try_correct = 1) END AS manual_proven
@@ -753,7 +755,7 @@ export class Progress {
 
   // Pripravljenost na izpit (NPZ, matura): delež snovi izpita, ki jo učenec že zna, in tri najšibkejše teme.
   // Tema izpita šteje kot njena osnovna tema na Učni poti (MAT-EX-NPZ9/… ↔ MAT-OS-8/…): velja boljše stanje.
-  // Ocena teme: topicScore (brez strogega načina; ročna oznaka šteje). Šibke so teme z najnižjo oceno; ob enaki oceni najprej tiste z več napačnimi prvimi odgovori.
+  // Ocena teme: topicScore (izkazano znanje, iste ocene kot priprava na test; AUDIT-189). Šibke so teme z najnižjo oceno; ob enaki oceni najprej tiste z več napačnimi prvimi odgovori.
   examReadiness(studentId, pathKey, raven = null) {
     if (!isExamPath(pathKey)) return null;
     const path = getPath(pathKey);
