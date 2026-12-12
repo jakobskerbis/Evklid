@@ -742,7 +742,7 @@
   "exam.meSub": "Vorbereitungsstand, Probeprüfung und alte Prüfungen",
   "comp.meSub": "Wettbewerbstraining und Probewettbewerb",
   "ready.title": "Vorbereitungsstand",
-  "ready.pctNote": "Anteil der Prüfungsthemen, die du schon beherrschst (der Lernpfad zählt mit).",
+  "ready.pctNote": "Anteil der Prüfungsthemen, die du schon beherrschst (der Lernpfad zählt mit). Themen, die du mit „Dieses Thema kann ich schon“ markiert hast, zählen voll, sobald du sie mit Aufgaben bestätigst.",
   "ready.date": "Prüfungsdatum",
   "ready.saveNote": "Wir speichern das Datum als dein Ziel; du kannst es in den Einstellungen ändern.",
   "ready.changeDate": "Datum ändern",
