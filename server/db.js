@@ -324,6 +324,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // vprašal inštruktorja). Starejše naloge ga nimajo in v meritvi ne štejejo.
   const taskCols = db.prepare("PRAGMA table_info(tasks)").all().map((c) => c.name);
   if (!taskCols.includes("answered_at")) db.exec("ALTER TABLE tasks ADD COLUMN answered_at TEXT");
+  if (!taskCols.includes("answer_order")) db.exec("ALTER TABLE tasks ADD COLUMN answer_order INTEGER");
+  db.exec("CREATE INDEX IF NOT EXISTS idx_tasks_answer_order ON tasks(answer_order) WHERE answer_order IS NOT NULL");
   // Začetni test predznanja teme: koliko stopenj (0–3) je učenec rešil zapored od lažje proti težji.
   const stateCols = db.prepare("PRAGMA table_info(topic_state)").all().map((c) => c.name);
   if (!stateCols.includes("pretest")) db.exec("ALTER TABLE topic_state ADD COLUMN pretest INTEGER");

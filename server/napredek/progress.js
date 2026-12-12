@@ -113,11 +113,14 @@ export function topicScore(s, now) {
 // - review_failed: obstaja zgrešena ponovitev po obvladanju, po kateri ni nobene samostojne rešitve teme (pravilno v
 //   prvem poskusu brez namiga in brez pomoči inštruktorja, AUDIT-189);
 // - manual_proven: po ročni oznaki vsaj reviewPerTopic pravilnih ponovitev ali masteryCorrect pravilnih nalog.
-const PO_OBVLADANJU = "u.student_id = ts.student_id AND u.topic_id = ts.topic_id AND u.created_at >= ts.mastered_at AND u.mode IN ('practice','review','list')";
+// Pri starejših nalogah sta na voljo čas prvega odgovora oziroma le čas izdaje.
+const answerTime = (alias) => `COALESCE(${alias}.answered_at, ${alias}.created_at)`;
+const answerKey = (alias) => `(${answerTime(alias)} || printf('|%019d', COALESCE(${alias}.answer_order, ${alias}.id)))`;
+const PO_OBVLADANJU = `u.student_id = ts.student_id AND u.topic_id = ts.topic_id AND ${answerTime('u')} >= ts.mastered_at AND u.mode IN ('practice','review','list')`;
 export const STANJE_OCENE = `SELECT ts.status, ts.level, ts.review_due, ts.source, ts.mastered_at,
   CASE WHEN ts.status = 'mastered' AND ts.mastered_at IS NOT NULL THEN EXISTS (
     SELECT 1 FROM tasks u WHERE ${PO_OBVLADANJU} AND u.mode = 'review' AND u.first_try_correct = 0
-      AND NOT EXISTS (SELECT 1 FROM tasks v WHERE v.student_id = u.student_id AND v.topic_id = u.topic_id AND v.id > u.id
+      AND NOT EXISTS (SELECT 1 FROM tasks v WHERE v.student_id = u.student_id AND v.topic_id = u.topic_id AND ${answerKey("v")} > ${answerKey("u")}
         AND v.mode IN ('practice','review','list') AND v.first_try_correct = 1 AND v.hint_used = 0)) END AS review_failed,
   CASE WHEN ts.status = 'mastered' AND ts.source = 'manual' AND ts.mastered_at IS NOT NULL THEN (
     SELECT SUM(u.mode = 'review') >= ${RULES.reviewPerTopic} OR COUNT(*) >= ${RULES.masteryCorrect}
@@ -763,8 +766,8 @@ export class Progress {
     const now = nowSql();
     const stateOf = this.db.prepare(STANJE_OCENE);
     const tries = this.db.prepare(`SELECT COUNT(*) AS n, SUM(first_try_correct = 0) AS wrong,
-      MAX(CASE WHEN mode = 'review' AND first_try_correct = 0 THEN id END) AS failed,
-      MAX(CASE WHEN mode IN ('practice','review','list') AND first_try_correct = 1 AND hint_used = 0 THEN id END) AS passed
+      MAX(CASE WHEN mode = 'review' AND first_try_correct = 0 THEN ${answerKey("tasks")} END) AS failed,
+      MAX(CASE WHEN mode IN ('practice','review','list') AND first_try_correct = 1 AND hint_used = 0 THEN ${answerKey("tasks")} END) AS passed
       FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL`);
     const ui = this.uiLang(studentId);
     const topics = [];
@@ -773,16 +776,16 @@ export class Progress {
         if (!forRaven(t0) || !hasGenerator(t0.id)) return;
         const ids = [t0.id, ...(t0.base || [])];
         const states = [];
-        let lastFailure = 0;
-        let lastSuccess = 0;
+        let lastFailure = "";
+        let lastSuccess = "";
         let n = 0;
         let wrong = 0;
         for (const id of ids) {
           const state = stateOf.get(studentId, id);
           const r = tries.get(studentId, id);
           if (state) states.push(state);
-          if (state?.review_failed) lastFailure = Math.max(lastFailure, r.failed || 0);
-          lastSuccess = Math.max(lastSuccess, r.passed || 0);
+          if (state?.review_failed && r.failed > lastFailure) lastFailure = r.failed;
+          if (r.passed > lastSuccess) lastSuccess = r.passed;
           n += r.n || 0;
           wrong += r.wrong || 0;
         }
@@ -1103,10 +1106,12 @@ export class Progress {
     this.db
       .prepare(
         `UPDATE tasks SET attempts = ?, solved = ?, last_answer = ?, first_try_correct = COALESCE(first_try_correct, ?),
-         answered_at = CASE WHEN ? THEN COALESCE(answered_at, datetime('now')) ELSE answered_at END WHERE id = ?`,
+         answered_at = CASE WHEN ? THEN COALESCE(answered_at, datetime('now')) ELSE answered_at END,
+         answer_order = CASE WHEN ? THEN MAX((SELECT MAX(id) FROM tasks),
+           1 + COALESCE((SELECT MAX(answer_order) FROM tasks WHERE answer_order IS NOT NULL), 0)) ELSE answer_order END WHERE id = ?`,
       )
       // Čas prvega odgovora (N-09) samo ob prvem odgovoru: naloga, začeta pred to različico, ga ne dobi ob drugem.
-      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, taskId);
+      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, firstTry ? 1 : 0, taskId);
 
     const topic = getTopic(row.topic_id);
     // Analitika za šibke točke (enako kot META iz klepeta); test predznanja ne šteje,

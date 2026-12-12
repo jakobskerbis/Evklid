@@ -711,3 +711,30 @@ test("AUDIT-189: starejše znanje na povezani poti ne skrije zgrešene ponovitve
     assert.equal(ready().percent, full);
   } finally { store.db.close(); }
 });
+
+test("AUDIT-189: pri odprtih nalogah šteje vrstni red odgovorov na obeh poteh", () => {
+  const store = openDb(":memory:");
+  try {
+    const p = new Progress(store);
+    const topic = "MAT-EX-MATURA/matematicna-indukcija";
+    const base = baseOf(topic);
+    for (const practice of [topic, base]) {
+      for (const reviewFirst of [true, false]) {
+        const sid = store.createStudent("Eva", SS4).id;
+        masterAll(store, sid, [topic, base]);
+        const openPractice = () => p.nextPractice(sid, practice).task;
+        const openReview = () => {
+          store.db.prepare("UPDATE topic_state SET review_due = datetime('now', '-1 hour') WHERE student_id = ? AND topic_id = ?").run(sid, base);
+          return p.startReview(sid, { subject: "MAT" }).task;
+        };
+        const first = reviewFirst ? openReview() : openPractice() || openPractice();
+        const second = reviewFirst ? openPractice() || openPractice() : openReview();
+        const win = (task) => assert.equal(p.answer(sid, task.id, correctInput(p.getTask(task.id).payload.answer)).correct, true);
+        const lose = (task) => assert.equal(p.answer(sid, task.id, task.answerType === "choice" ? "Z" : "987654321").correct, false);
+        if (reviewFirst) { win(second); lose(first); }
+        else { lose(second); win(first); }
+        assert.equal(Boolean(p.examReadiness(sid, "MAT-EX-MATURA", "VR").weakestTried), reviewFirst);
+      }
+    }
+  } finally { store.db.close(); }
+});
