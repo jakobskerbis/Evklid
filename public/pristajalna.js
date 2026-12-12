@@ -59,7 +59,7 @@ export function priceText(t, prices, loc = "sl") {
   if (!month.length) return "";
   // Dnevna meja brezplačnega paketa iz /api/account/prices (free_daily_questions = EVKLID_FREE_DAILY_QUESTIONS), ne iz kode strani.
   const n = prices.free_daily_questions;
-  if (!Number.isFinite(n)) return "";
+  if (!(Number.isFinite(n) && n > 0)) return "";
   const cur = month[0].currency || prices.currency || "EUR";
   const fmt = (minor) => money(minor, cur, loc);
   const min = Math.min(...month.map((p) => p.amount));
