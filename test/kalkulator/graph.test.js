@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parse, compile, diff, simplify, toTex, fromTex, plottableFromText, niceNumber, integrate, normalize } from "../../public/graph/math.js";
+import { GraphView } from "../../public/graph/plot.js";
 import { buildModel, emptyState, specialPoints, intersections, regression, toNum } from "../../public/graph/model.js";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
@@ -235,4 +236,25 @@ test("AUDIT-191: odstranjena ničla imenovalca ima končno limito, pol pa ne", (
   assert.deepEqual(items.map((o) => o.holes), [[[1, 2]], [[1, 2]], [[1, 2]], [], []]);
   assert.ok(!Number.isFinite(items[0].fn(1)));
   assert.equal(items[0].fn(2), 3);
+});
+
+test("AUDIT-191: izbrana krivulja ohrani luknjo in bližnje pravo presečišče", () => {
+  const view = { xmin: -10, xmax: 10, ymin: -10, ymax: 10 };
+  const graph = Object.assign(Object.create(GraphView.prototype), { hooks: { getState: () => ({ view }) }, W: 387, H: 400 });
+  const points = (rows, selected = 0) => {
+    const { items } = model(rows);
+    graph.selected = items[selected].id;
+    graph.computePois(items);
+    return graph.pois;
+  };
+  for (const width of [387, 932]) {
+    graph.W = width;
+    for (const selected of [0, 1]) {
+      assert.ok(!points(["y=(x^2-1)/(x-1)", "y=2"], selected).some((p) => p.types.includes("int")));
+    }
+    assert.ok(!points(["y=(x-1)^3/(x-1)"]).some((p) => Math.abs(p.x - 1) < 1e-8));
+    assert.ok(points(["y=(x^2-1)/(x-1)", "y=2.0000001"]).some((p) => p.types.includes("int") && Math.abs(p.x - 1.0000001) < 1e-12));
+  }
+  assert.ok(Number.isNaN(model(["y=1/(1/x)"]).items[0].fn(0)));
+  assert.ok(!points(["y=1/(1/x)"]).some((p) => p.types.includes("yint") || p.types.includes("root")));
 });

@@ -894,9 +894,9 @@ function verifyExpr(line, vs, check, scale) {
 
 // Izključene racionalne točke s končno limito. Vrednost izračunamo v pokrajšanem
 // ulomku, ničle imenovalcev pa iz prvotnega izraza. Na grafu poli ostanejo brez krožca.
-export function rationalHoles(node, variable, scope) {
+export function graphRational(node, variable, scope, original) {
   while (node?.k === "grp") node = node.a;
-  if (node?.k !== "/") return [];
+  if (node?.k !== "/") return null;
   const saved = deadline;
   try {
     deadline = Date.now() + 15;
@@ -919,10 +919,26 @@ export function rationalHoles(node, variable, scope) {
           if (Number.isFinite(x) && Number.isFinite(y)) holes.set(x, [x, y]);
         }
       }
-      return [...holes.values()];
+      if (!holes.size) return null;
+      const numerator = factorP(reduced.n);
+      const denominator = factorP(reduced.d);
+      const at = { [variable]: 0 };
+      return { holes: [...holes.values()], fn(x) {
+        if (holes.has(x)) return NaN;
+        const value = original(x);
+        if (!Number.isFinite(value)) return value;
+        // Tik ob luknji je prvotni ulomek občutljiv na odštevanje skoraj enakih števil.
+        for (const root of holes.keys()) {
+          if (Math.abs(x - root) <= 1e-4 * Math.max(1, Math.abs(root))) {
+            at[variable] = x;
+            return evalFactored(numerator, at) / evalFactored(denominator, at);
+          }
+        }
+        return value;
+      } };
     });
   } catch {
-    return [];
+    return null;
   } finally {
     deadline = saved;
   }

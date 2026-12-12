@@ -1,7 +1,7 @@
 // Grafični kalkulator – iz seznama vrstic (izrazi, tabele, opombe) zgradi model:
 // kaj vsaka vrstica je (funkcija, krivulja, drsnik, točka …), prevedene funkcije za risanje
 // in vrednosti spremenljivk. Brez DOM (testi v test/graph.test.js).
-import { rationalHoles } from "./cas.js";
+import { graphRational } from "./cas.js";
 import { hasPolRec, vectorTuple } from "./vektor.js";
 import { parse, compile, freeVars, toTex, normalize, simplify, diff, inlineUfn, MathError, BUILTINS, walk, calcText, calcRewrite, argSeparators, oneArgFn } from "./math.js";
 
@@ -679,7 +679,8 @@ export function buildModel(state, { comma = true } = {}) {
   }
 
   for (const o of out) {
-    if (o.kind === "y" || o.kind === "x" || o.plot === "y") o.holes = rationalHoles(o.ast2, o.varName, scope);
+    if (o.kind !== "y" && o.kind !== "x" && o.plot !== "y") continue;
+    Object.assign(o, graphRational(o.ast2, o.varName, scope, o.fn) || { holes: [] });
   }
 
   // 5. tabele: točke in regresija
@@ -782,7 +783,10 @@ function golden(f, a, b, sign) {
  * Posebne točke funkcije y = f(x) na [a, b]: ničle, ekstremi in začetna vrednost.
  * @returns {{x:number,y:number,type:"root"|"max"|"min"|"yint"}[]}
  */
-export function specialPoints(fn, a, b, n = 600) {
+function excludedAt(x, holes) {
+  return holes.some(([h]) => Math.abs(x - h) <= 8 * Number.EPSILON * Math.max(1, Math.abs(h)));
+}
+export function specialPoints(fn, a, b, n = 600, holes = []) {
   const f = (x) => toNum(fn(x));
   const out = [];
   const h = (b - a) / n;
@@ -801,7 +805,7 @@ export function specialPoints(fn, a, b, n = 600) {
   const tol = (b - a) * 1e-9;
   const snap = (v) => (Math.abs(v) < (b - a) * 1e-7 ? 0 : v);
   const add = (p) => {
-    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || excludedAt(p.x, holes)) return;
     p.x = snap(p.x);
     if (Math.abs(p.y) < span * 1e-9) p.y = 0;
     if (out.some((q) => Math.abs(q.x - p.x) < Math.max(tol, h * 0.25) && q.type === p.type)) return;
@@ -852,7 +856,7 @@ export function specialPoints(fn, a, b, n = 600) {
  * spremeni predznaka (sin x in y = 1, parabola in njena tangenta; AUDIT-019). Dotik velja z isto mejo kot
  * dotik osi x pri ničlah (specialPoints): najmanjša |f − g| pod 10⁻⁷ razpona razlike.
  */
-export function intersections(f, g, a, b, n = 600, touch = true) {
+export function intersections(f, g, a, b, n = 600, touch = true, holes = []) {
   const d = (x) => toNum(f(x)) - toNum(g(x));
   const out = [];
   const h = (b - a) / n;
@@ -890,7 +894,7 @@ export function intersections(f, g, a, b, n = 600, touch = true) {
     if (Math.abs(dx) < span * 1e-7 && Math.abs(dx) < 1e-9 * (1 + Math.abs(toNum(f(x))) + Math.abs(toNum(g(x))) + Math.abs(d0) + Math.abs(d2))) out.push(x);
   }
   out.sort((p, q) => p - q);
-  return out.filter((x, i) => i === 0 || x - out[i - 1] > h / 4).map((x) => ({ x, y: toNum(f(x)), type: "int" }));
+  return out.filter((x) => !excludedAt(x, holes)).filter((x, i, xs) => i === 0 || x - xs[i - 1] > h / 4).map((x) => ({ x, y: toNum(f(x)), type: "int" }));
 }
 
 // ---------- regresija ----------

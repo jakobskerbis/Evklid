@@ -1189,15 +1189,15 @@ export class GraphView {
     const isFn = (x) => !x.src?.hidden && (x.kind === "y" || (x.kind === "func" && x.plot === "y")) && x.fn;
     if (isFn(o)) {
       const fs = this.branches(o.fn, (v.xmin + v.xmax) / 2);
-      for (const f of fs) this.pois.push(...specialPoints(f, v.xmin, v.xmax, Math.max(300, Math.round(this.W))).map((p) => ({ ...p, id: o.id })));
+      for (const f of fs) this.pois.push(...specialPoints(f, v.xmin, v.xmax, Math.max(300, Math.round(this.W)), o.holes).map((p) => ({ ...p, id: o.id })));
       for (const other of items) {
         if (other === o || !isFn(other)) continue;
         const gs = this.branches(other.fn, (v.xmin + v.xmax) / 2);
-        for (const f of fs) for (const g of gs) this.pois.push(...intersections(f, g, v.xmin, v.xmax, Math.max(300, Math.round(this.W))).map((p) => ({ ...p, id: o.id })));
+        for (const f of fs) for (const g of gs) this.pois.push(...intersections(f, g, v.xmin, v.xmax, Math.max(300, Math.round(this.W)), true, [...(o.holes || []), ...(other.holes || [])]).map((p) => ({ ...p, id: o.id })));
       }
     } else if (o.kind === "x" && o.fn) {
       // x = f(y): presečišče z osjo y in ničle
-      for (const p of specialPoints((y) => toNum(o.fn(y)), v.ymin, v.ymax, 400)) {
+      for (const p of specialPoints((y) => toNum(o.fn(y)), v.ymin, v.ymax, 400, o.holes)) {
         if (p.type === "root") this.pois.push({ x: 0, y: p.x, type: "yint", id: o.id });
         if (p.type === "yint") this.pois.push({ x: p.y, y: 0, type: "root", id: o.id });
       }
@@ -1661,14 +1661,14 @@ export class GraphView {
       if (o.kind === "table") for (const s of o.series || []) for (const [x, y] of s) xs.push(x), ys.push(y);
       if ((o.kind === "y" || o.plot === "y") && o.fn) {
         const v = this.view;
-        for (const p of specialPoints((x) => toNum(o.fn(x)), v.xmin, v.xmax, 300)) xs.push(p.x), ys.push(p.y);
+        for (const p of specialPoints((x) => toNum(o.fn(x)), v.xmin, v.xmax, 300, o.holes)) xs.push(p.x), ys.push(p.y);
       }
     }
     // presečišča funkcij (tudi zunaj trenutnega okna, do ±50)
     const fns = model.items.filter((o) => !o.src?.hidden && (o.kind === "y" || o.plot === "y") && o.fn);
     for (let i = 0; i < fns.length; i++)
       for (let j = i + 1; j < fns.length; j++)
-        for (const p of intersections((x) => toNum(fns[i].fn(x)), (x) => toNum(fns[j].fn(x)), -50, 50, 2000, false)) xs.push(p.x), ys.push(p.y);
+        for (const p of intersections((x) => toNum(fns[i].fn(x)), (x) => toNum(fns[j].fn(x)), -50, 50, 2000, false, [...(fns[i].holes || []), ...(fns[j].holes || [])])) xs.push(p.x), ys.push(p.y);
     const fin = (a) => a.filter(Number.isFinite);
     const X = fin(xs);
     const Y = fin(ys);
