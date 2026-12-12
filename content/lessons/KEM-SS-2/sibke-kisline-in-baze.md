@@ -27,6 +27,8 @@ Pri klorovodikovi kislini velja, kar poznaš iz lekcije o pH: $[\mathrm{H_3O^+}]
 
 **Šibka kislina** je kislina, ki v vodi odda proton le delno; vzpostavi se ravnotežje. Pozor: »šibka« pomeni *majhen delež*, ne *majhne koncentracije*. Tudi koncentriran kis je šibka kislina.
 
+Na ravni delcev je razlika dobro vidna. V raztopini klorovodikove kisline ni celih molekul HCl, le ioni $\mathrm{H_3O^+}$ in $\mathrm{Cl^-}$. V raztopini ocetne kisline z enako koncentracijo so skoraj same cele molekule $\mathrm{CH_3COOH}$, med njimi pa redki ioni $\mathrm{H_3O^+}$ in $\mathrm{CH_3COO^-}$ (pri $0{,}10\,\mathrm{mol/L}$ trinajst parov na tisoč molekul).
+
 **2. Konstanta kislosti.** Za ravnotežje že znaš zapisati konstanto. Ocetno kislino zapišimo splošno kot $\mathrm{HA}$, njeno konjugirano bazo $\mathrm{CH_3COO^-}$ (acetatni ion) pa kot $\mathrm{A^-}$:
 
 $$\mathrm{HA} + \mathrm{H_2O} \rightleftharpoons \mathrm{H_3O^+} + \mathrm{A^-}$$
@@ -264,6 +266,73 @@ Beseda pufer prihaja iz nemške besede za **blažilnik**, kakršnega imajo žele
 ~ 5,05 | Razmerje si obrnil: $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot \dfrac{[\mathrm{HA}]}{[\mathrm{A^-}]}$, kislina je v števcu.
 ~ 4,74 | To je $\mathrm{p}K_\mathrm{a}$. Enak pH bi imel pufer le pri enakih koncentracijah kisline in baze.
 > $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}20}{0{,}10} = 3{,}6 \cdot 10^{-5}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(3{,}6 \cdot 10^{-5}) = 4{,}44$. Kisline je več, zato je pH pod $\mathrm{p}K_\mathrm{a}$.
+
+? Sliki kažeta raztopini klorovodikove in ocetne kisline z enako koncentracijo; molekule vode niso narisane. Krog s $+$ je ion $\mathrm{H_3O^+}$, krog z $-$ anion kisline ($\mathrm{Cl^-}$ ali $\mathrm{CH_3COO^-}$), par H–A pa cela molekula kisline. Katera raztopina je katera?
+:::risba skica
+opis: Delčni prikaz dveh raztopin kislin z enako koncentracijo, v vsaki je po šest enot kisline. V levi čaši X je pet celih molekul kisline (par krogov H in A) ter en ion H₃O⁺ (krog s plusom) in en anion (krog z minusom). V desni čaši Y ni nobene cele molekule, le šest ionov H₃O⁺ in šest anionov.
+območje: 0; 0 .. 11; 6,5
+enota: 28
+črta: 0,3; 5,4 -> 0,3; 0,3 -> 5,2; 0,3 -> 5,2; 5,4 | siva
+črta: 5,8; 5,4 -> 5,8; 0,3 -> 10,7; 0,3 -> 10,7; 5,4 | siva
+napis: 2,75; 5,9 | X | sredina | debelo
+napis: 8,25; 5,9 | Y | sredina | debelo
+krog: 1; 4,5 | 0,4 | siva
+napis: 1; 4,5 | H | sredina | siva
+krog: 1,8; 4,5 | 0,4 | oranžna
+napis: 1,8; 4,5 | A | sredina | oranžna
+krog: 3,5; 4,6 | 0,4 | siva
+napis: 3,5; 4,6 | H | sredina | siva
+krog: 4,3; 4,6 | 0,4 | oranžna
+napis: 4,3; 4,6 | A | sredina | oranžna
+krog: 2,2; 3 | 0,4 | siva
+napis: 2,2; 3 | H | sredina | siva
+krog: 3; 3 | 0,4 | oranžna
+napis: 3; 3 | A | sredina | oranžna
+krog: 0,9; 1,3 | 0,4 | siva
+napis: 0,9; 1,3 | H | sredina | siva
+krog: 1,7; 1,3 | 0,4 | oranžna
+napis: 1,7; 1,3 | A | sredina | oranžna
+krog: 3,6; 1,2 | 0,4 | siva
+napis: 3,6; 1,2 | H | sredina | siva
+krog: 4,4; 1,2 | 0,4 | oranžna
+napis: 4,4; 1,2 | A | sredina | oranžna
+krog: 4,3; 3 | 0,4 | modra
+napis: 4,3; 3 | + | sredina | modra
+krog: 2,65; 1,6 | 0,4 | oranžna
+napis: 2,65; 1,6 | − | sredina | oranžna
+krog: 6,5; 4,6 | 0,4 | modra
+napis: 6,5; 4,6 | + | sredina | modra
+krog: 7,7; 4,6 | 0,4 | oranžna
+napis: 7,7; 4,6 | − | sredina | oranžna
+krog: 8,9; 4,6 | 0,4 | modra
+napis: 8,9; 4,6 | + | sredina | modra
+krog: 10,1; 4,6 | 0,4 | oranžna
+napis: 10,1; 4,6 | − | sredina | oranžna
+krog: 6,3; 3 | 0,4 | oranžna
+napis: 6,3; 3 | − | sredina | oranžna
+krog: 7,5; 3 | 0,4 | modra
+napis: 7,5; 3 | + | sredina | modra
+krog: 8,7; 3 | 0,4 | oranžna
+napis: 8,7; 3 | − | sredina | oranžna
+krog: 9,9; 3 | 0,4 | modra
+napis: 9,9; 3 | + | sredina | modra
+krog: 6,5; 1,3 | 0,4 | modra
+napis: 6,5; 1,3 | + | sredina | modra
+krog: 7,7; 1,3 | 0,4 | oranžna
+napis: 7,7; 1,3 | − | sredina | oranžna
+krog: 8,9; 1,3 | 0,4 | modra
+napis: 8,9; 1,3 | + | sredina | modra
+krog: 10,1; 1,3 | 0,4 | oranžna
+napis: 10,1; 1,3 | − | sredina | oranžna
+:::
+- X je klorovodikova kislina, ker so v njej molekule kisline, ki lahko oddajo proton.
+~ Cele molekule pomenijo, da kislina protona ni oddala. Močna kislina HCl odda proton z vsako molekulo, zato v njeni raztopini celih molekul ni.
++ X je ocetna kislina, ker je večina molekul celih; Y je klorovodikova kislina, ker so vse molekule oddale proton.
+- Y je ocetna kislina, ker je v njej več delcev in je zato bolj razredčena.
+~ V obeh čašah je enako enot kisline (šest). Več delcev ima Y, ker je vsaka molekula razpadla na dva iona: to je močna kislina.
+- Ni mogoče odločiti, ker imata raztopini enako koncentracijo.
+~ Pri enaki koncentraciji se kislini ločita po deležu molekul, ki oddajo proton. Ta delež je na sliki viden.
+> V Y ni nobene cele molekule, le $6$ ionov $\mathrm{H_3O^+}$ in $6$ anionov: to je močna klorovodikova kislina. V X je proton oddala le $1$ molekula od $6$: to je šibka ocetna kislina. Slika delež pretirava; v resnici pri $0{,}10\,\mathrm{mol/L}$ odda proton le $13$ molekul od $1000$. Ker je v Y več ionov $\mathrm{H_3O^+}$, ima Y nižji pH.
 
 :::simboli
 K_\mathrm{a} | konstanta kislosti | K_\mathrm{a} = \frac{[\mathrm{H_3O^+}] \cdot [\mathrm{A^-}]}{[\mathrm{HA}]} | mol/L | večja $K_\mathrm{a}$, močnejša kislina

@@ -67,6 +67,23 @@ $$\mathrm{CH_3CHBrCH_3 + KOH \rightarrow CH_2{=}CHCH_3 + KBr + H_2O}$$
 
 V obeh primerih reagira hidroksid, a pogoji in produkt so drugačni. Zato moraš pri halogenoalkanih vedno pogledati, ali reakcija poteka v vodi ali v etanolu.
 
+Halogen lahko zamenja tudi **amoniak**. Dušik v $\mathrm{NH_3}$ ima nevezni elektronski par, s katerim napade ogljik $\delta^+$. Halogenoalkan segrevamo s presežkom amoniaka v etanolu v zaprti posodi. Nastane **amin**, spojina s skupino $\mathrm{{-}NH_2}$, iz bromoetana etanamin:
+
+$$\mathrm{C_2H_5Br + NH_3 \rightarrow C_2H_5NH_2 + HBr}$$
+
+Nastali HBr s presežkom amoniaka da amonijev bromid, $\mathrm{NH_4Br}$.
+
+Kako hitro substitucija poteče, je odvisno od halogena. Vez C–X se mora pretrgati, zato odloča njena **energija vezi**:
+
+| vez | energija vezi [kJ/mol] |
+|---|---|
+| C–F | $485$ |
+| C–Cl | $327$ |
+| C–Br | $285$ |
+| C–I | $213$ |
+
+Atom joda je velik, vez C–I je dolga in najšibkejša. Reaktivnost zato pada v vrsti **C–I > C–Br > C–Cl > C–F**. Vez C–F je sicer najbolj polarna, a tako močna, da fluoroalkani skoraj ne reagirajo. Zato so freoni in teflon tako obstojni.
+
 **6. Reakcije alkoholov.** Alkoholi gorijo do ogljikovega dioksida in vode, metanol in etanol z modrikastim, skoraj nevidnim plamenom. Z natrijem sproščajo vodik, podobno kot voda, le počasneje. Nastane natrijev alkoksid, iz etanola natrijev etoksid $\mathrm{C_2H_5ONa}$.
 
 Pomembnejše so tri preobrazbe. S koncentrirano žveplovo kislino ob segrevanju alkohol odda molekulo vode in nastane alken. Z bromovodikom nastane nazaj bromoalkan. Z oksidantom, na primer okisanim kalijevim dikromatom, se alkohol oksidira. Oranžna raztopina dikromata pri tem pozeleni.
@@ -87,6 +104,38 @@ Pri oksidaciji alkohola se odcepita dva vodika: eden s skupine $\mathrm{{-}OH}$,
 ---
 Pri oksidaciji alkohola se odcepita vodik s skupine $\mathrm{{-}OH}$ in vodik z ogljika, ki to skupino nosi. Tako nastane dvojna vez C=O. V terciarnem alkoholu je ta ogljik vezan na tri atome C in na skupino OH, vodika nima. Brez trganja vezi C–C oksidacija ni mogoča.
 :::
+
+**7. Iz alkohola halogenoalkan ali eter.** Z vodikovim halogenidom HX (na primer HBr) se skupina OH odcepi kot voda, na njeno mesto pa se veže halogen. To je substitucija, obratna reakciji iz točke 5:
+
+$$\mathrm{C_2H_5OH + HBr \rightarrow C_2H_5Br + H_2O}$$
+
+S koncentrirano $\mathrm{H_2SO_4}$ pa je produkt odvisen od temperature. Pri približno $170\,^\circ\mathrm{C}$ nastane eten (tabela zgoraj). Pri približno $140\,^\circ\mathrm{C}$ in s presežkom etanola molekulo vode odcepita dve molekuli alkohola skupaj. Povežeta se prek kisika in nastane **eter**:
+
+$$\mathrm{2\,C_2H_5OH \rightarrow (C_2H_5)_2O + H_2O}$$
+
+Nastali dietil eter je $\mathrm{C_2H_5{-}O{-}C_2H_5}$.
+
+V etru $\mathrm{R{-}O{-}R'}$ kisik povezuje dve alkilni skupini. Eter nima vodika na kisiku, zato med njegovimi molekulami ni vodikovih vezi. Dietil eter vre pri $35\,^\circ\mathrm{C}$, njegov funkcionalni izomer butan-1-ol ($\mathrm{C_4H_{10}O}$) pa pri $118\,^\circ\mathrm{C}$. Dietil eter je hlapno in zelo vnetljivo topilo.
+
+**8. Metanol, etanol, glicerol.** Etanol nastaja z **alkoholnim vrenjem** (fermentacijo). Kvasovke z encimi brez kisika razgradijo glukozo:
+
+$$\mathrm{C_6H_{12}O_6 \rightarrow 2\,C_2H_5OH + 2\,CO_2}$$
+
+Vrenje poteka pri sobni temperaturi ali malo višji. Pri približno $15\,\%$ etanola kvasovke odmrejo, zato močnejše pijače dobijo z destilacijo. Plin $\mathrm{CO_2}$ daje mehurčke v penini in vzhaja testo. Etanol uporabljamo v pijačah, razkužilih, kot topilo in kot dodatek bencinu.
+
+**Metanol** pridobivajo iz ogljikovega oksida in vodika ($\mathrm{CO + 2\,H_2 \rightarrow CH_3OH}$, katalizator, tlak). Je topilo, surovina za metanal in sestavina zimske tekočine za vetrobransko steklo. Je zelo strupen: v jetrih se oksidira v metanal in metanojsko kislino. Že okoli $10\,\mathrm{mL}$ lahko povzroči slepoto, okoli $30\,\mathrm{mL}$ je lahko smrtnih. Po vonju ga od etanola ne ločiš.
+
+**Glicerol** (propan-1,2,3-triol) ima na vsakem od treh ogljikov skupino OH:
+
+:::risba molekula
+opis: Strukturna formula glicerola. Veriga treh ogljikov CH₂ – CH – CH₂; na vsak ogljik je navzdol vezana skupina OH.
+---
+CH2 – CH – CH2
+ |    |     |
+ OH   OH    OH
+:::
+
+Tri skupine OH tvorijo veliko vodikovih vezi. Glicerol je zato gosta, sladka tekočina, ki vre pri $290\,^\circ\mathrm{C}$ in se z vodo meša v vsakem razmerju. Ni strupen. Je sestavni del maščob. Zadržuje vlago, zato je v kremah in zobnih pastah, uporabljajo ga v živilih in zdravilih ter za izdelavo nitroglicerina.
 
 ## Rešeni primeri
 
@@ -174,6 +223,9 @@ $m = 0{,}2\,\mathrm{mol} \cdot 60\,\mathrm{g/mol} = 12\,\mathrm{g}$. Število mo
 - Halogenoalkan + NaOH v vodi → alkohol (substitucija); + KOH v etanolu, toplota → alken (eliminacija).
 - Alkohol: gori, z Na da vodik, s konc. $\mathrm{H_2SO_4}$ da alken, s HBr bromoalkan.
 - Oksidacija z dikromatom: primarni → aldehid (→ karboksilna kislina), sekundarni → keton, terciarni se ne oksidira.
+- Halogenoalkan + $\mathrm{NH_3}$ → **amin**; reaktivnost C–I > C–Br > C–Cl > C–F (šibkejša vez, hitreje).
+- Alkohol + HX → halogenoalkan; s konc. $\mathrm{H_2SO_4}$ pri $140\,^\circ\mathrm{C}$ → **eter** R–O–R' (nizko vrelišče).
+- **Alkoholno vrenje**: glukoza → etanol + $\mathrm{CO_2}$. Metanol je strupen, glicerol (tri OH) gost in nestrupen.
 
 ## Drugače: Na sliki
 
@@ -264,6 +316,54 @@ Da tekočina zavre, mora vsaka molekula pretrgati te povezave. Več in močnejš
 ~ 2,24 | Pozabil si na koeficient $2$: iz ene molekule etanola nastaneta dve molekuli $\mathrm{CO_2}$.
 ~ 6,72 | Uporabil si koeficient kisika ($3$). Za $\mathrm{CO_2}$ je razmerje $1 : 2$.
 > $n(\mathrm{C_2H_5OH}) = 0{,}100\,\mathrm{mol}$, $n(\mathrm{CO_2}) = 0{,}200\,\mathrm{mol}$, $V = 0{,}200\,\mathrm{mol} \cdot 22{,}4\,\mathrm{L/mol} = 4{,}48\,\mathrm{L}$.
+
+? 1-bromopropan segrevaš s presežkom amoniaka v etanolu. Kateri organski produkt nastane?
+- propan-1-ol
+~ Alkohol nastane z ioni $\mathrm{OH^-}$ v vodni raztopini. Tu brom zamenja amoniak, zato se na ogljik veže skupina $\mathrm{NH_2}$.
++ propan-1-amin, $\mathrm{CH_3CH_2CH_2NH_2}$
+- propen
+~ Propen nastane z eliminacijo s KOH v etanolu. Amoniak z neveznim parom napade ogljik $\delta^+$ in zamenja brom.
+> Substitucija: $\mathrm{C_3H_7Br + NH_3 \rightarrow C_3H_7NH_2 + HBr}$. HBr s presežkom amoniaka da $\mathrm{NH_4Br}$.
+
+? Enake množine 1-fluoro-, 1-kloro-, 1-bromo- in 1-jodobutana segrevaš z vodno raztopino NaOH. Razvrsti jih od najhitrejše do najpočasnejše reakcije.
+1. 1-jodobutan
+2. 1-bromobutan
+3. 1-klorobutan
+4. 1-fluorobutan
+> Hitrost določa energija vezi C–X, ki se mora pretrgati: C–I ($213\,\mathrm{kJ/mol}$) je najšibkejša, C–F ($485\,\mathrm{kJ/mol}$) najmočnejša. Polarnost tu ne odloča.
+
+? Etanol segrevaš s koncentrirano $\mathrm{H_2SO_4}$. Pri katerih pogojih nastane predvsem dietil eter?
+- pri približno $170\,^\circ\mathrm{C}$
+~ Pri višji temperaturi vsaka molekula etanola sama odda vodo in nastane eten.
++ pri približno $140\,^\circ\mathrm{C}$ in s presežkom etanola
+- z dodatkom okisanega kalijevega dikromata
+~ Dikromat etanol oksidira v etanal, ne v eter.
+> Pri $140\,^\circ\mathrm{C}$ vodo odcepita dve molekuli etanola skupaj: $\mathrm{2\,C_2H_5OH \rightarrow C_2H_5{-}O{-}C_2H_5 + H_2O}$.
+
+? Propan-2-ol segrevaš s koncentrirano bromovodikovo kislino. Kaj nastane?
++ 2-bromopropan in voda
+- 1-bromopropan in voda
+~ Halogen se veže na isti ogljik, s katerega je odšla skupina OH, torej na drugega.
+- propanon in vodik
+~ Propanon nastane z oksidacijo, na primer z dikromatom. HBr alkohola ne oksidira.
+- natrijev propoksid in vodik
+~ Alkoksid in vodik nastaneta z natrijem, ne s HBr.
+> Substitucija: $\mathrm{CH_3CH(OH)CH_3 + HBr \rightarrow CH_3CHBrCH_3 + H_2O}$.
+
+? Pri alkoholnem vrenju kvasovke razgradijo glukozo: $\mathrm{C_6H_{12}O_6 \rightarrow 2\,C_2H_5OH + 2\,CO_2}$. Koliko gramov etanola ($M = 46\,\mathrm{g/mol}$) nastane iz $45\,\mathrm{g}$ glukoze ($M = 180\,\mathrm{g/mol}$), če se vsa razgradi?
+= 23 g | 0,1
+~ 11,5 | Pozabil si koeficient $2$: iz ene molekule glukoze nastaneta dve molekuli etanola.
+~ 45 | Masa se ohranja za vse snovi skupaj. Del mase odide kot $\mathrm{CO_2}$.
+~ 0,5 | To je množina etanola v molih. Pomnoži jo z molsko maso.
+> $n(\mathrm{C_6H_{12}O_6}) = \dfrac{45\,\mathrm{g}}{180\,\mathrm{g/mol}} = 0{,}250\,\mathrm{mol}$, $n(\mathrm{C_2H_5OH}) = 0{,}500\,\mathrm{mol}$, $m = 0{,}500\,\mathrm{mol} \cdot 46\,\mathrm{g/mol} = 23\,\mathrm{g}$.
+
+? Katera trditev o metanolu in glicerolu drži?
+- Metanol je manj nevaren od etanola, ker ima manjše molekule.
+~ Metanol je veliko bolj strupen: v jetrih se oksidira v metanal in metanojsko kislino. Že majhna količina povzroči slepoto.
++ Glicerol vre pri veliko višji temperaturi kot metanol, ker tvori več vodikovih vezi.
+- Glicerol se v vodi ne raztaplja, ker ima tri atome C.
+~ Tri skupine OH tvorijo z vodo vodikove vezi, zato se glicerol z vodo meša v vsakem razmerju.
+> Vsaka molekula glicerola ima tri skupine OH, zato je glicerol gost in vre pri $290\,^\circ\mathrm{C}$, metanol pa pri $65\,^\circ\mathrm{C}$.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol

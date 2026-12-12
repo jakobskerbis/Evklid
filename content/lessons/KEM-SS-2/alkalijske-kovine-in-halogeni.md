@@ -19,6 +19,20 @@ Ob levi stolpec nariši puščico navzdol z napisom »bolj reaktivna«. Spodnji 
 
 **2. Alkalijske kovine od blizu.** Vse so mehke (natrij se reže z nožem), lahke in svetleče na svežem rezu, ki pa na zraku hitro potemni. Hranimo jih pod petrolejem, da ne pridejo v stik z zrakom in vlago.
 
+Kako »lahke« in mehke so, pokaže primerjava z železom in bakrom:
+
+| Kovina | Tališče | Gostota |
+|---|---|---|
+| Li | $180{,}5\,^\circ\mathrm{C}$ | $0{,}53\,\mathrm{g/cm^3}$ |
+| Na | $97{,}8\,^\circ\mathrm{C}$ | $0{,}97\,\mathrm{g/cm^3}$ |
+| K | $63{,}5\,^\circ\mathrm{C}$ | $0{,}86\,\mathrm{g/cm^3}$ |
+| Fe | $1538\,^\circ\mathrm{C}$ | $7{,}87\,\mathrm{g/cm^3}$ |
+| Cu | $1085\,^\circ\mathrm{C}$ | $8{,}96\,\mathrm{g/cm^3}$ |
+
+Natrij in kalij se stalita že pod $100\,^\circ\mathrm{C}$, železo in baker šele v plavžu ali talilni peči. Litij, natrij in kalij imajo gostoto manjšo od vode ($1{,}00\,\mathrm{g/cm^3}$), zato plavajo na njej. Razlog je v kovinski vezi. Vsak atom alkalijske kovine prispeva k vezi le en elektron, atomi so veliki in elektroni so daleč od jeder, zato je vez šibka. Po skupini navzdol so atomi še večji in tališče pada. Velik atom z majhno maso pomeni tudi majhno gostoto.
+
+Z vodo in v plamenu se kovine razlikujejo takole:
+
 | Kovina | Z vodo | Barva plamena |
 |---|---|---|
 | Li | mirno mehurjenje | karminsko rdeča |
@@ -81,6 +95,33 @@ Zakaj brom iz raztopine kalijevega klorida ne izpodrine klora?
 ---
 Brom bi moral kloridnemu ionu odvzeti elektron. Klor pa elektron drži močneje kot brom, ker je njegov atom manjši in jedro bliže. Šibkejši oksidant močnejšemu ne more vzeti elektrona.
 :::
+
+**7. Halogeni v naravi.** Halogeni so preveč reaktivni, da bi v naravi obstajali kot elementi $\mathrm{X_2}$. Najdemo jih vezane, večinoma kot halogenidne ione:
+
+- **Klor**: največ ga je v morski vodi kot $\mathrm{Cl^-}$. V solinah (npr. Sečoveljskih) voda izhlapi in ostane morska sol. Kjer so pred milijoni let izhlapela cela morja, je nastala **kamena sol** (halit, $\mathrm{NaCl}$), ki jo kopljejo v rudnikih.
+- **Fluor**: v mineralih **fluorit** $\mathrm{CaF_2}$ in **kriolit** $\mathrm{Na_3AlF_6}$.
+- **Brom**: kot bromid v morski vodi in v slanih jezerih (Mrtvo morje), a mnogo manj kot klorid.
+- **Jod**: v morskih algah, ki ga kopičijo iz morja, in kot jodati v čilskem solitru, predvsem kalcijev jodat $\mathrm{Ca(IO_3)_2}$.
+
+Element pridobijo iz halogenida. Klor dobijo z elektrolizo slanice ali taline $\mathrm{NaCl}$ (to si spoznal pri elektrolizi). Brom iz morske vode pa pridobivajo prav z izpodrivanjem: v vodo uvajajo klor, ki bromid oksidira v $\mathrm{Br_2}$:
+
+$$\mathrm{Cl_2 + 2\,Br^- \rightarrow 2\,Cl^- + Br_2}$$
+
+**8. Halogeni z vodikom.** Vsi halogeni reagirajo z vodikom v **vodikov halogenid**:
+
+$$\mathrm{H_2 + X_2 \rightarrow 2\,HX}$$
+
+Hitrost reakcije sledi reaktivnosti halogena. Fluor in vodik eksplodirata že v temi in na mrazu. Zmes klora in vodika v temi reagira počasi, na svetlobi ali ob iskri pa eksplodira: $\mathrm{H_2 + Cl_2 \rightarrow 2\,HCl}$. Brom reagira šele pri segrevanju. Jod pri segrevanju reagira le delno, saj je $\mathrm{H_2 + I_2 \rightleftharpoons 2\,HI}$ ravnotežna reakcija.
+
+Vodikovi halogenidi so pri sobni temperaturi plini in se zelo dobro topijo v vodi. Njihove vodne raztopine so kisline: fluorovodikova, klorovodikova (solna), bromovodikova in jodovodikova. $\mathrm{HCl}$, $\mathrm{HBr}$ in $\mathrm{HI}$ v vodi popolnoma ionizirajo, zato so **močne kisline**:
+
+$$\mathrm{HCl + H_2O \rightarrow H_3O^+ + Cl^-}$$
+
+**$\mathrm{HF}$ je šibka kislina.** Le majhen del molekul odda proton vodi:
+
+$$\mathrm{HF + H_2O \rightleftharpoons H_3O^+ + F^-}$$
+
+Atom fluora je majhen, vez $\mathrm{H{-}F}$ je kratka in zelo močna, zato proton težko odda. Po skupini navzdol so atomi večji, vez $\mathrm{H{-}X}$ je daljša in šibkejša, zato kislost narašča od $\mathrm{HF}$ do $\mathrm{HI}$. Fluorovodikova kislina je kljub temu nevarna: raztaplja steklo, zato jo hranijo v plastičnih posodah.
 
 ## Rešeni primeri
 
@@ -177,6 +218,7 @@ $m = 0{,}154\,\text{mol} \cdot 22{,}99\,\text{g/mol} \approx 3{,}54\,\text{g}$.
 - Halogeni ($\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$, $\mathrm{I_2}$) imajo sedem zunanjih elektronov, sprejmejo enega in tvorijo halogenide $\mathrm{X^-}$; reaktivnost pada navzdol, vrelišče raste.
 - Bolj reaktiven halogen izpodrine manj reaktivnega iz njegove soli, npr. $\mathrm{Cl_2 + 2\,KBr \rightarrow 2\,KCl + Br_2}$.
 - Halogenidni ion ni isto kot halogen: $\mathrm{NaCl}$ je jed, $\mathrm{Cl_2}$ je strup.
+- **Vodikovi halogenidi:** $\mathrm{H_2 + X_2 \rightarrow 2\,HX}$; $\mathrm{HCl}$, $\mathrm{HBr}$, $\mathrm{HI}$ so močne kisline, $\mathrm{HF}$ šibka.
 
 ## Drugače: Z analogijo
 
@@ -254,6 +296,46 @@ Alkalijske kovine so ravno nasprotje: elektrona nočejo obdržati. Večji kot je
 ~ 60,7 | To je masni delež klora. Natrij je lažji del soli.
 ~ 64,8 | Maso natrija si delil z maso klora. Deliti moraš z molsko maso cele spojine.
 > $M(\mathrm{NaCl}) = 23 + 35{,}5 = 58{,}5\,\text{g/mol}$, $w(\mathrm{Na}) = \dfrac{23}{58{,}5} = 0{,}393 = 39{,}3\,\%$.
+
+? Natrij, železo in baker so kovine. Katera trditev o natriju drži?
+- Natrij ima višje tališče kot železo, ker je bolj reaktiven.
+~ Reaktivnost ne pomeni visokega tališča. Kovinska vez v natriju je šibka, zato se tali že pri $97{,}8\,^\circ\mathrm{C}$, železo pa pri $1538\,^\circ\mathrm{C}$.
++ Natrij ima mnogo nižje tališče in manjšo gostoto kot železo in baker, zato se stali že pod $100\,^\circ\mathrm{C}$ in plava na vodi.
+- Košček natrija v vodi potone kot košček bakra.
+~ Gostota natrija je $0{,}97\,\mathrm{g/cm^3}$, manjša od gostote vode, zato plava. Baker z gostoto $8{,}96\,\mathrm{g/cm^3}$ potone.
+- Natrij je trd kot baker, zato ga hranimo pod petrolejem.
+~ Natrij je tako mehak, da ga režeš z nožem. Pod petrolejem je zato, ker bi reagiral z zrakom in vlago.
+> Vsak atom natrija prispeva k kovinski vezi le en elektron, atomi so veliki, vez je šibka. Zato ima natrij tališče $97{,}8\,^\circ\mathrm{C}$ in gostoto $0{,}97\,\mathrm{g/cm^3}$, železo pa $1538\,^\circ\mathrm{C}$ in $7{,}87\,\mathrm{g/cm^3}$.
+
+? Pri plamenski reakciji neznana bela sol obarva plamen vijolično. Katera sol je to?
+- $\mathrm{NaCl}$
+~ Natrijev ion obarva plamen rumeno.
+- $\mathrm{LiCl}$
+~ Litijev ion obarva plamen karminsko rdeče.
++ $\mathrm{KCl}$
+- Kateri koli klorid, saj barvo plamena določa kloridni ion.
+~ Barvo določa kovinski ion. $\mathrm{NaCl}$ in $\mathrm{LiCl}$ sta oba klorida, a obarvata plamen različno.
+> Vijolično obarva plamen kalijev ion $\mathrm{K^+}$. Litij da karminsko rdečo, natrij rumeno barvo.
+
+? Katera trditev o halogenih v naravi drži?
+- V ozračju je nekaj plinastega klora, ki ga ločijo pri utekočinjanju zraka.
+~ Klor $\mathrm{Cl_2}$ je preveč reaktiven, da bi v naravi ostal kot element. Najdemo ga le vezanega, kot kloridni ion.
++ Klor je v morski vodi in kameni soli kot kloridni ion, fluor pa v mineralu fluoritu $\mathrm{CaF_2}$.
+- Jod kopljejo kot čisti element v rudnikih kamene soli.
+~ Kamena sol je $\mathrm{NaCl}$. Jod dobijo iz morskih alg in iz jodatov v čilskem solitru.
+- V morski vodi je največ bromida, manj klorida.
+~ Ravno obratno: v morju je daleč največ klorida, bromida je nekaj stokrat manj.
+> Halogeni so v naravi vezani: klorid v morski vodi in kameni soli (halit), fluor v fluoritu in kriolitu, bromid v morju in slanih jezerih, jod v algah in jodatih.
+
+? Katera trditev o vodikovih halogenidih drži?
+- Vodik reagira z jodom burneje kot s klorom.
+~ Reaktivnost halogenov po skupini navzdol pada. Klor z vodikom na svetlobi eksplodira, jod reagira šele pri segrevanju in le delno.
+- Iz vodika in klora nastane ena molekula: $\mathrm{H_2 + Cl_2 \rightarrow HCl}$.
+~ Enačba ni urejena: na levi sta po dva atoma H in Cl. Prav je $\mathrm{H_2 + Cl_2 \rightarrow 2\,HCl}$.
++ $\mathrm{HF}$ v vodi ionizira le delno, $\mathrm{HCl}$, $\mathrm{HBr}$ in $\mathrm{HI}$ pa popolnoma.
+- $\mathrm{HF}$ je najmočnejša od teh kislin, ker je fluor najbolj reaktiven halogen.
+~ Vez $\mathrm{H{-}F}$ je najmočnejša, zato $\mathrm{HF}$ proton najteže odda. Fluorovodikova kislina je šibka.
+> $\mathrm{HCl}$, $\mathrm{HBr}$ in $\mathrm{HI}$ so močne kisline. $\mathrm{HF}$ je šibka, ker je vez med majhnim atomom fluora in vodikom kratka in močna.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol
