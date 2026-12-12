@@ -439,7 +439,7 @@ vprašanja za pet postavk so dodana z dopolnitvijo K19.
 | 4.19.2 reakcije aminov s kislinami | `KEM-SS-3/dusikove-organske-spojine` | da |
 | 4.19.3 primarni, sekundarni, terciarni amini | `KEM-SS-3/dusikove-organske-spojine` | da |
 | *Proteinogene aminokisline* – 4.19.4 osnovna struktura | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da |
-| 4.19.5 delitev na nevtralne, kisle, bazične, alifatske, aromatske, heterociklične | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: merili (naboj in skelet R), razvrstitev 15 aminokislin s kraticami, stranske skupine sedmih; vprašanje »kdo ne spada zraven« (aromatski fenilalanin) |
+| 4.19.5 delitev na nevtralne, kisle, bazične, alifatske, aromatske, heterociklične | `KEM-SS-3/aminokisline-in-beljakovine` | da – nova lekcija K29: merili (naboj in skelet R), razvrstitev 18 aminokislin s kraticami, stranske skupine sedmih; vprašanje »kdo ne spada zraven« (aromatski fenilalanin) |
 | 4.19.6 kisle in bazične lastnosti aminokislin | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da |
 | 4.19.7 dipolarna struktura in agregatno stanje | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da |
 | 4.19.8 struktura v kislem, nevtralnem in bazičnem okolju | `KEM-SS-3/dusikove-organske-spojine`, `KEM-SS-3/aminokisline-in-beljakovine` | da – Primer 2 (glicin); kation, dipolarni ion, anion s splošno formulo (K29) |

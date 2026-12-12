@@ -290,12 +290,12 @@ korak: 5
 ? Na kocko sladkorja kaneš koncentrirano žveplovo kislino. Sladkor počrni, nabrekne in se segreje. Katera lastnost kisline se pri tem kaže?
 - Je močna kislina, zato sladkor nevtralizira.
 ~ Sladkor ni baza, zato ne gre za nevtralizacijo. Črna snov je ogljik, ki ostane, ko kislina sladkorju odvzame vodo.
-+ Sladkorju odvzame vodo, ostane ogljik.
++ Deluje dehidratacijsko: sladkorju odvzame vodik in kisik v razmerju $2 : 1$, ostane ogljik.
 - Je hlapna, njeni hlapi sladkor obarvajo črno.
 ~ Žveplova kislina ni hlapna. Črna barva je ogljik iz sladkorja, ne barva kisline.
 - Je razredčena, zato sladkor v njej le raztopi.
-~ Razredčena kislina bi sladkor res le raztopila. Koncentrirana je higroskopna in vodo veže tako močno, da jo odvzame tudi iz molekul sladkorja.
-> Koncentrirana $\mathrm{H_2SO_4}$ je higroskopna in odvzema vodo: $\mathrm{C_{12}H_{22}O_{11} \to 12\,C + 11\,H_2O}$. Ker veže vlago, z njo sušijo tudi pline.
+~ Razredčena kislina bi sladkor res le raztopila. Koncentrirana deluje dehidratacijsko: iz molekul sladkorja odvzame vodik in kisik v razmerju $2 : 1$.
+> Koncentrirana $\mathrm{H_2SO_4}$ deluje dehidratacijsko: sladkorju odvzame vodik in kisik v razmerju $2 : 1$, $\mathrm{C_{12}H_{22}O_{11} \to 12\,C + 11\,H_2O}$. Je tudi higroskopna (veže vlago), zato z njo sušijo pline.
 
 ? Košček bakra daš v razredčeno klorovodikovo kislino, drugega v koncentrirano dušikovo kislino. Kaj opaziš?
 - V obeh kislinah se razvija vodik.

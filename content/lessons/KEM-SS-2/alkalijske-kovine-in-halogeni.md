@@ -101,7 +101,7 @@ Brom bi moral kloridnemu ionu odvzeti elektron. Klor pa elektron drži močneje 
 - **Klor**: največ ga je v morski vodi kot $\mathrm{Cl^-}$. V solinah (npr. Sečoveljskih) voda izhlapi in ostane morska sol. Kjer so pred milijoni let izhlapela cela morja, je nastala **kamena sol** (halit, $\mathrm{NaCl}$), ki jo kopljejo v rudnikih.
 - **Fluor**: v mineralih **fluorit** $\mathrm{CaF_2}$ in **kriolit** $\mathrm{Na_3AlF_6}$.
 - **Brom**: kot bromid v morski vodi in v slanih jezerih (Mrtvo morje), a mnogo manj kot klorid.
-- **Jod**: v morskih algah, ki ga kopičijo iz morja, in kot natrijev jodat $\mathrm{NaIO_3}$ v čilskem solitru.
+- **Jod**: v morskih algah, ki ga kopičijo iz morja, in kot jodati v čilskem solitru, predvsem kalcijev jodat $\mathrm{Ca(IO_3)_2}$.
 
 Element pridobijo iz halogenida. Klor dobijo z elektrolizo slanice ali taline $\mathrm{NaCl}$ (to si spoznal pri elektrolizi). Brom iz morske vode pa pridobivajo prav z izpodrivanjem: v vodo uvajajo klor, ki bromid oksidira v $\mathrm{Br_2}$:
 

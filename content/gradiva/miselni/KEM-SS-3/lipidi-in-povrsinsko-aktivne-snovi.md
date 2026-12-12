@@ -27,5 +27,5 @@ stanje: osnutek
   - olje emulgirano, ne raztopljeno
 - Milo proti detergentu
   - milo + $\mathrm{Ca^{2+}}$: netopna oborina
-  - milnica bazična, detergent skoraj nevtralen
+  - milnica bazična, sam detergent skoraj nevtralen (prašek bazičen zaradi dodatkov)
   - razgradljive so ravne verige

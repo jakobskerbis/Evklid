@@ -13,7 +13,7 @@ Vse štiri snovi so kristali. Zakaj se tališča razlikujejo za več kot $800$ s
 
 **1. Kristal ali amorfna snov.** Zrno soli ima pod povečevalnim steklom ravne ploskve in prave kote, ker so delci zloženi v vzorec, ki se ponavlja v vseh treh smereh. Taka snov je **kristalinična**, njen kos je **kristal**. Urejeni razpored delcev je **kristalna mreža**, mesta delcev so **mrežne točke**.
 
-Hitro ohlajena talina sladkorja da trd, prozoren bonbon. Molekule so obtičale v neredu, kot v zamrznjeni tekočini. Taka snov je **amorfna**. Amorfni so tudi steklo, mnoge plastike (lonček za jogurt) in večina škroba v moki.
+Hitro ohlajena talina sladkorja da trd, prozoren bonbon. Molekule so obtičale v neredu, kot v zamrznjeni tekočini. Taka snov je **amorfna**. Amorfni so tudi steklo in mnoge plastike (lonček za jogurt).
 
 V kristalu so vsi delci vezani na enak način in popustijo pri isti temperaturi: kristal ima **ostro tališče**. V amorfni snovi so vezi različno močne, zato se snov **mehča postopoma**. Kristal soli se kolje po ravnih ploskvah, steklo poči v ukrivljene črepinje.
 

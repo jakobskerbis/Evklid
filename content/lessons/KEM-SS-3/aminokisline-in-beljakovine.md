@@ -7,7 +7,7 @@ avtor: AI
 
 Tilen kolesari in pije napitek z oznako »BCAA: levcin, izolevcin, valin, same esencialne aminokisline«. Ali so v vrečki res te aminokisline? In zakaj mu sestra vegetarijanka pravi, naj fižol je skupaj s kruhom?
 
-Prvo preveri pri šolski vaji 33 s papirno kromatografijo in ninhidrinom. Za drugo mora vedeti, katerih aminokislin telo ne zna narediti. Peptidno vez in dipolarni ion že poznaš; tu greš globlje.
+Prvo preveri pri maturitetni laboratorijski vaji z aminokislinami, s papirno kromatografijo in ninhidrinom. Za drugo mora vedeti, katerih aminokislin telo ne zna narediti. Peptidno vez in dipolarni ion že poznaš; tu greš globlje.
 
 ## Razlaga
 
@@ -40,9 +40,9 @@ napis: 7,41; 1,3 | COOH | sredina
 
 Aminokisline se razlikujejo **samo v stranski skupini R**.
 
-**2. Delitev po stranski skupini.** Po naboju: **nevtralne** nimajo v R ne kisle ne bazične skupine, **kisle** imajo še eno $\mathrm{{-}COOH}$, **bazične** še en bazični dušik. Po skeletu R: **alifatske** imajo verigo, **aromatske** benzenov obroč, **heterociklične** obroč z dušikom.
+**2. Delitev po stranski skupini.** Po naboju: **nevtralne** nimajo v R ne kisle ne bazične skupine, **kisle** imajo še eno $\mathrm{{-}COOH}$, **bazične** še en bazični dušik. Po skeletu R: **alifatske** imajo verigo, **aromatske** benzenov obroč, **heterociklične** obroč z dušikom. Primeri po skupinah:
 
-- **nevtralne, alifatske**: glicin Gly, alanin Ala, serin Ser, valin Val, levcin Leu, izolevcin Ile;
+- **nevtralne, alifatske**: glicin Gly, alanin Ala, serin Ser, treonin Thr, cistein Cys, metionin Met, valin Val, levcin Leu, izolevcin Ile;
 - **nevtralne, aromatske**: fenilalanin Phe, tirozin Tyr;
 - **nevtralne, heterociklične**: triptofan Trp, prolin Pro (njegov dušik je del obroča);
 - **kisle** (alifatske): asparaginska kislina Asp, glutaminska kislina Glu;
@@ -173,7 +173,7 @@ Peptid ima prosto skupino $\mathrm{{-}NH_2}$ na **N-koncu** (pišemo ga levo) in
 
 **Enostavne beljakovine** so samo iz aminokislin. **Konjugirane** (sestavljene) beljakovine imajo še **nebeljakovinski del**, prostetično skupino. Hemoglobin v krvi in mioglobin v mišicah nosita hem z železovim ionom $\mathrm{Fe^{2+}}$, ki veže kisik. Kazein v mleku ima fosfatne skupine, protitelesa sladkorje, lipoproteini v krvi lipide. V simulaciji spodaj »3D: Hemoglobin, konjugirana beljakovina« poišči hem in preveri, ali je del verige.
 
-**7. Dokaz: ninhidrin in biuret (vaji 33 in 34).** **Ninhidrin** ob segrevanju s prosto amino skupino da vijolično barvo, prolin rumeno. Dokazuje predvsem proste aminokisline; forenziki z njim razkrijejo prstne odtise iz znoja. **Biuretna reakcija**: vzorcu dodaš $\mathrm{NaOH}$ in nekaj kapljic razredčenega $\mathrm{CuSO_4}$. Ioni $\mathrm{Cu^{2+}}$ se vežejo na dušike vsaj **dveh** peptidnih vezi in raztopina postane vijolična. Aminokisline in dipeptidi ostanejo modri.
+**7. Dokaz: ninhidrin in biuret (laboratorijski vaji z aminokislinami in z beljakovinami).** **Ninhidrin** ob segrevanju s prosto amino skupino da vijolično barvo, prolin rumeno. Dokazuje predvsem proste aminokisline; forenziki z njim razkrijejo prstne odtise iz znoja. **Biuretna reakcija**: vzorcu dodaš $\mathrm{NaOH}$ in nekaj kapljic razredčenega $\mathrm{CuSO_4}$. Ioni $\mathrm{Cu^{2+}}$ se vežejo na dušike vsaj **dveh** peptidnih vezi in raztopina postane vijolična. Aminokisline in dipeptidi ostanejo modri.
 
 **8. Papirna kromatografija.** Na papir s svinčnikom zarišemo **startno črto** in nanjo kanemo vzorec in znane aminokisline (standarde). Spodnji rob papirja v zaprti posodi potopimo v topilo (zmes butanola, ocetne kisline in vode), startna črta pa ostane nad gladino. Topilo se dviga in nosi aminokisline: nepolarne (Leu, Val) potujejo dlje, polarne in nabite (Lys, Asp) zaostajajo. Ko je topilo blizu vrha, označimo, do kod je prišlo (**fronta topila**), papir posušimo, popršimo z ninhidrinom in segrejemo. Lego lise opiše **faktor zadrževanja**:
 

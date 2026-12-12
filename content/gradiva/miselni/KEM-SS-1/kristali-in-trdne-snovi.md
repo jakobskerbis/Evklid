@@ -4,7 +4,7 @@ stanje: osnutek
 ---
 - Kristal ali amorfno
   - kristal: urejena mreža, ostro tališče
-  - amorfno: steklo, plastika, škrob
+  - amorfno: steklo, plastika, bonbon
   - amorfno se mehča postopoma
 - Osnovna celica
   - najmanjši del, ki s ponavljanjem zgradi kristal

@@ -4364,9 +4364,9 @@ const LP_ZAKAJ = [
     q: ["Zakaj sintetični detergent pere tudi v trdi vodi, milo pa šele, ko se ioni $\\mathrm{Ca^{2+}}$ in $\\mathrm{Mg^{2+}}$ oborijo?", "V kraju s trdo vodo ob robu kadi z milnico ostane siva plast, z raztopino detergenta pa ne. Zakaj?"],
     h: "Primerjaj topnost kalcijevih soli mila in detergenta.",
     ok: "Kalcijeve in magnezijeve soli detergenta so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo.",
-    wrong: [["Detergent je močnejša baza in oborino raztopi.", "Bazična je milnica; raztopina detergenta je skoraj nevtralna."], ["Glava detergenta nima naboja, zato ionov Ca²⁺ ne privlači.", "Glava –SO₃⁻ je negativno nabita; razlika je v topnosti kalcijevih soli."], ["Detergent nima nepolarnega repa, zato se z ioni ne veže.", "Detergent ima rep kot milo; drugačna je le glava."]],
+    wrong: [["Detergent je močnejša baza in oborino raztopi.", "Bazična je milnica; raztopina samega detergenta (tenzida) je skoraj nevtralna."], ["Glava detergenta nima naboja, zato ionov Ca²⁺ ne privlači.", "Glava –SO₃⁻ je negativno nabita; razlika je v topnosti kalcijevih soli."], ["Detergent nima nepolarnega repa, zato se z ioni ne veže.", "Detergent ima rep kot milo; drugačna je le glava."]],
     gv: ["\\text{glava mila} = \\mathrm{{-}COO^-}", "\\text{glava detergenta} = \\mathrm{{-}SO_3^-}"],
-    sol: ["Anioni mila dajo z ioni $\\mathrm{Ca^{2+}}$ netopno kalcijevo milo, ki se izloči kot siva oborina.", "Kalcijeve soli detergentov so precej bolj topne, zato se detergenta obori le malo in pere tudi v trdi vodi."],
+    sol: ["Anioni mila dajo z ioni $\\mathrm{Ca^{2+}}$ netopno kalcijevo milo, ki se izloči kot siva oborina.", "Kalcijeve soli detergentov so precej bolj topne, zato se detergenta obori le malo in pere tudi v trdi vodi; popolnoma netopne niso, zato pralni praški vsebujejo še mehčalce vode."],
   },
   {
     q: ["Pripraviš milnico iz natrijevega stearata in raztopino natrijevega dodecil sulfata. Katera raztopina je bazična in zakaj?", "V milnico iz natrijevega stearata in v raztopino natrijevega dodecil sulfata kaneš fenolftalein. Katera se obarva rožnato (je bazična) in zakaj?"],

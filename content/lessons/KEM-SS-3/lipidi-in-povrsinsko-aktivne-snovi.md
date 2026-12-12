@@ -180,13 +180,13 @@ CH3(CH2)11 – O – S – O⁻ Na⁺
 
 $$\begin{aligned} &\mathrm{Ca^{2+} + 2\,C_{17}H_{35}COO^-} \\ &\rightarrow \mathrm{(C_{17}H_{35}COO)_2Ca} \end{aligned}$$
 
-Milo pere šele, ko so vsi ioni $\mathrm{Ca^{2+}}$ in $\mathrm{Mg^{2+}}$ oborjeni. Kalcijeve soli detergentov so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo in pere tudi v trdi vodi.
+Milo pere šele, ko so vsi ioni $\mathrm{Ca^{2+}}$ in $\mathrm{Mg^{2+}}$ oborjeni. Kalcijeve soli detergentov so precej bolj topne kot kalcijevo milo, zato se detergenta obori malo in pere tudi v trdi vodi. Popolnoma netopne pa niso, zato pralni praški vsebujejo še mehčalce vode.
 
 - **pH.** Stearinska kislina je šibka, zato njen anion v vodi sprejme proton:
 
 $$\mathrm{RCOO^- + H_2O \rightleftharpoons RCOOH + OH^-}$$
 
-Milnica je bazična, s $\mathrm{pH}$ okoli $9$ do $10$ (izmeri ga v simulaciji spodaj, »Laboratorij: pH mila, čistil in drugih snovi«). V kisli vodi milo ne deluje, ker nastane netopna kislina. Glava detergenta je anion močne kisline: protona ne sprejme, raztopina je skoraj nevtralna in detergent pere tudi v kislem.
+Milnica je bazična, s $\mathrm{pH}$ okoli $9$ do $10$ (izmeri ga v simulaciji spodaj, »Laboratorij: pH mila, čistil in drugih snovi«). V kisli vodi milo ne deluje, ker nastane netopna kislina. Glava detergenta je anion močne kisline: protona ne sprejme, raztopina samega detergenta (tenzida) je skoraj nevtralna in detergent pere tudi v kislem. Pralni praški so kljub temu bazični (pH $9$ do $11$) zaradi dodatkov.
 
 - **Biorazgradljivost.** Bakterije razgrajujejo ravne verige po dva ogljika naenkrat, zato je milo hitro razgradljivo. Prvi detergenti so imeli razvejene verige, ki jih bakterije niso zmogle, in na rekah se je nabirala pena; današnji imajo ravne. Fosfate, ki so v jezerih gnojili alge, so iz praškov večinoma umaknili.
 
@@ -194,15 +194,15 @@ Milnica je bazična, s $\mathrm{pH}$ okoli $9$ do $10$ (izmeri ga v simulaciji s
 |---|---|---|
 | glava | $\mathrm{{-}COO^-}$ | $\mathrm{{-}SO_3^-}$ |
 | sol s $\mathrm{Ca^{2+}}$ | netopna | bolj topna |
-| pH | $9$ do $10$ | okoli $7$ |
+| pH | $9$ do $10$ | sam okoli $7$, prašek $9$ do $11$ |
 
-**Vaja 32** (sinteza mila). Maščobo segrevamo z raztopino $\mathrm{NaOH}$ in malo etanola, ki maščobo in lug zmeša. Nato dodamo nasičeno raztopino $\mathrm{NaCl}$, v kateri je milo slabo topno in se izloči na površini (**izsoljevanje**). Milo se z destilirano vodo peni, s trdo vodo da oborino, s fenolftaleinom se obarva rožnato.
+**Maturitetna laboratorijska vaja: sinteza mila.** Maščobo segrevamo z raztopino $\mathrm{NaOH}$ in malo etanola, ki maščobo in lug zmeša. Nato dodamo nasičeno raztopino $\mathrm{NaCl}$, v kateri je milo slabo topno in se izloči na površini (**izsoljevanje**). Milo se z destilirano vodo peni, s trdo vodo da oborino, s fenolftaleinom se obarva rožnato.
 
 ## Rešeni primeri
 
 ### Primer 1: koliko mila iz tristearina
 
-Pri vaji 32 umilimo $10{,}0\,\mathrm{g}$ tristearina $\mathrm{(C_{17}H_{35}COO)_3C_3H_5}$. Koliko natrijevega hidroksida je najmanj potrebno in koliko natrijevega stearata lahko največ nastane?
+Pri laboratorijski vaji (sinteza mila) umilimo $10{,}0\,\mathrm{g}$ tristearina $\mathrm{(C_{17}H_{35}COO)_3C_3H_5}$. Koliko natrijevega hidroksida je najmanj potrebno in koliko natrijevega stearata lahko največ nastane?
 
 **Podatki:** $m_\mathrm{M} = 10{,}0\,\mathrm{g}$ (tristearin), $M_\mathrm{M} = 891{,}5\,\mathrm{g/mol}$, $M_\mathrm{NaOH} = 40{,}0\,\mathrm{g/mol}$, $M_\mathrm{S} = 306{,}5\,\mathrm{g/mol}$ (natrijev stearat)
 **Iščemo:** $m_\mathrm{NaOH}$ in $m_\mathrm{S}$
@@ -243,7 +243,7 @@ $n_\mathrm{Ca} = c_\mathrm{Ca} \cdot V$, $n_\mathrm{S} = 2\,n_\mathrm{Ca}$
 1. Ioni kalcija: $0{,}0025 \cdot 12 = 0{,}030$, torej $n_\mathrm{Ca} = 0{,}030\,\mathrm{mol}$.
 2. En ion $\mathrm{Ca^{2+}}$ veže dva aniona mila, da je oborina nevtralna: $2 \cdot 0{,}030 = 0{,}060$, torej $n_\mathrm{S} = 0{,}060\,\mathrm{mol}$.
 3. Masa mila v oborini: $0{,}060 \cdot 306{,}5 \approx 18{,}4$, torej $m_\mathrm{S} \approx 18{,}4\,\mathrm{g}$.
-4. Kalcijev dodecil sulfat je precej bolj topen kot kalcijev stearat, zato se detergenta obori le malo.
+4. Kalcijev dodecil sulfat je precej bolj topen kot kalcijev stearat, zato se detergenta obori le malo; popolnoma netopen pa ni, zato pralni praški vsebujejo še mehčalce vode.
 5. Odgovor: z milom pri vsakem pranju $18{,}4\,\mathrm{g}$ mila konča v sivi oborini, z detergentom veliko manj.
 
 ### Primer 3 – zdaj ti: koliko dvojnih vezi ima olje
@@ -281,7 +281,7 @@ $$k = \frac{0{,}03411}{0{,}005686} = 6{,}0$$
 - **»Vosek je trda maščoba.«** Trdnost ne pove zgradbe. Vosek ima namesto glicerola dolgoverižni alkohol z eno skupino $\mathrm{{-}OH}$, zato le eno estrsko vez.
 - **»Več dvojnih vezi pomeni bolj obstojno olje.«** Ravno obratno: kisik napade verigo ob dvojni vezi, zato se olja z esencialnimi kislinami najhitreje pokvarijo.
 - **»Milo maščobo raztopi.«** Olje se ne porazdeli med molekule vode. Milo ga zapre v micele, v kapljice, ki jih splaknemo (emulzija).
-- **»Detergent pere bolje, ker je močnejša baza.«** Bazična je milnica. Detergent pere v trdi in kisli vodi, ker so njegove kalcijeve soli precej bolj topne in glava ne sprejme protona.
+- **»Detergent pere bolje, ker je močnejša baza.«** Bazična je milnica. Detergent pere v trdi in kisli vodi, ker so njegove kalcijeve soli precej bolj topne in glava ne sprejme protona. Raztopina samega detergenta je skoraj nevtralna, pralni praški pa so bazični (pH $9$ do $11$) zaradi dodatkov.
 
 ## Povzetek
 
@@ -290,7 +290,7 @@ $$k = \frac{0{,}03411}{0{,}005686} = 6{,}0$$
 - **Esencialni** sta linolna (omega-6) in α-linolenska kislina (omega-3); vitamini A, D, E, K so topni v maščobah.
 - **Žarkost**: radikalska veriga s kisikom, hitrejša ob svetlobi, toploti in več dvojnih vezeh; hidrolitska sprosti kisline.
 - **Površinsko aktivna snov**: hidrofoben rep, hidrofilna glava; **micele** emulgirajo olje.
-- **Milo** ($\mathrm{{-}COO^-}$) da s $\mathrm{Ca^{2+}}$ oborino in bazično raztopino; **detergent** ($\mathrm{{-}OSO_3^-}$, $\mathrm{{-}SO_3^-}$) se obori malo, raztopina je skoraj nevtralna. Razgradljive so ravne verige.
+- **Milo** ($\mathrm{{-}COO^-}$) da s $\mathrm{Ca^{2+}}$ oborino in bazično raztopino; **detergent** ($\mathrm{{-}OSO_3^-}$, $\mathrm{{-}SO_3^-}$) se obori malo, raztopina samega detergenta (tenzida) je skoraj nevtralna; pralni praški so bazični zaradi dodatkov. Razgradljive so ravne verige.
 
 ## Drugače: Na sliki
 
@@ -430,7 +430,7 @@ napis: 6,35; 3 | D | sredina | debelo
 - Imeli so glavo $\mathrm{{-}SO_3^-}$, ki je bakterije ne razgradijo.
 ~ Tako glavo imajo tudi današnji, razgradljivi detergenti.
 - Bili so bazični kot milo.
-~ Raztopine detergentov so skoraj nevtralne; pena s pH ni povezana.
+~ Raztopina samega detergenta (tenzida) je skoraj nevtralna; pena s pH ni povezana.
 > Razvejenost ustavi razgradnjo; z ravnimi verigami je pena izginila.
 
 :::simboli
