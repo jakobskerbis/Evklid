@@ -187,11 +187,11 @@
   :root:is([data-style="cist"], :not([data-style])) .k3 {
     --k3-bg: #202b27;
     --k3-povrsina: #28352f;
-    --k3-povrsina-2: #34433a;
+    --k3-povrsina-2: #303d34;
     --k3-steklo: rgb(40 53 47 / 0.9);
     --k3-rob: #46554c;
     --k3-besedilo: #f2f1e7;
-    --k3-muted: #b8c5b8;
+    --k3-muted: #c3cdbf;
     --k3-accent: #d4eb96;
     --k3-accent-soft: #3a4936;
   }
@@ -201,9 +201,9 @@
   :root.k3-stran {
     --bg: #202b27;
     --surface: #28352f;
-    --surface-2: #34433a;
+    --surface-2: #303d34;
     --text: #f2f1e7;
-    --muted: #b8c5b8;
+    --muted: #c3cdbf;
     --border: #46554c;
     --accent: #d4eb96;
     --accent-soft: #3a4936;

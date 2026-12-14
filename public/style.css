@@ -7,7 +7,7 @@
   --surface: #fffdf7;
   --surface-2: #f0eee5;
   --text: #25382e;
-  --muted: #59665b;
+  --muted: #4f5c50;
   --border: #d8d8ca;
   --accent: #245744;
   --fx-tone-1: #a1520d; --fx-tone-2: #aa0e76; --fx-tone-3: #0a7b39;
@@ -38,9 +38,9 @@
 :root.dark {
   --bg: #202b27;
   --surface: #28352f;
-  --surface-2: #34433a;
+  --surface-2: #303d34;
   --text: #f2f1e7;
-  --muted: #b8c5b8;
+  --muted: #c3cdbf;
   --border: #46554c;
   --accent: #d4eb96;
   --fx-tone-1: #f2a35f; --fx-tone-2: #f25fc1; --fx-tone-3: #5ff29c;
@@ -54,7 +54,7 @@
   --user-text: #202b27;
   --ok: #4cd38c;
   --ok-bg: #12301f;
-  --danger: #ff6b6e;
+  --danger: #ff999b;
   --gold-text: var(--gold);
   --danger-bg: #3a1a1f;
   --warm: #f5a35c;
