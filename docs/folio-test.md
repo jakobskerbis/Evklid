@@ -61,3 +61,25 @@ References:
 Folio 2 desktop rail was removed after regressions in window dragging and admin table responsiveness (run 49322934033). Restore native horizontal navigation instead of changing body width. The original infinite GPU pulse remains tested in Igriv; Folio gets its own test of the deliberate static, visible marker and real progress. The previous narrow-phone pretest spacing fix is retained. The test suite and browser screenshots are required before merge. Native is a coordinated palette only; full native illustration work and every individual view still require a device review.
 
 No changes to production, access controls, or server data. This remains an experiment.
+
+
+## Folio 4 — mathematical typewriter and illustrated geometry (2026-12-14)
+
+Branch owner scope: `chatgpt/folio-test`, draft PR #1495, isolated Render preview. The preceding baseline `33cc1058` passed Testi and CodeQL. Main is not a target for this work.
+
+- Calculator → Tools → Mathematics → Geometry → Geometrijska telesa: a lazy mount of the **existing** `public/3d/modeli/matematika/telesa.js` and its standard viewer. Default example is the square pyramid. The original controls, construction, sections, nets, labels and formulas are reused. No parallel geometry or mathematical engine. GPU resources are disposed when the calculator tool is hidden or detached; control values are retained in the current calculator session. Full-screen link uses the same model and selected parameters.
+- Ink is explicit via the model parameter `folio=1`; only geometry receives the paper stage, matte pigments, dark edges, preserved dashed hidden edges and shader hatching. Biology, chemistry and the ordinary geometry display retain their original presentation. Hatching changes color only, not vertex positions, picking or section math.
+- The existing scientific calculator gets a metal-and-ivory typewriter treatment and a paper calculation history; 2D plotting uses paper/ink colors. No new or fake keyboard controls, sound, physical 3D mechanism or claim of RTX output. Standalone calculator also loads Folio last. Existing dark mode and forced-color fallback remain.
+- The label uses the model's Slovenian name; other UI languages reuse their translated Geometry topic plus 3D. Existing model-specific Slovenian control labels have not been independently translated.
+
+### Coordination and acceptance gates
+
+| Work | Scope | State |
+|---|---|---|
+| Calculator / geometry presentation | Folio branch only | Implemented; CI and visual validation required |
+| Other active calculator work | #1491 (discontinuous graph), #1481 (notebook 3D graph), #1483 (responsive windows) | Keep separate; compare changes before a future integration |
+| RTX | Existing `scripts/atlas/rtx/`, `scripts/lab-foto/`; #994 awaits chemistry renders | Do not overwrite `naloga.txt`, swap manifests, stop a process, or use GPU without checking local `stanje.json` and agreeing on a free slot |
+| Asset prototype | Standalone typewriter and textbook-plate preview in `scripts/folio-ink/`, no production assets | RTX run and image review remain blocked without device access |
+| Release | PR #1495 and free test Render | Do not merge; verify exact SHA and actual preview |
+
+Required checks: select/change dimensions of a pyramid, cone, cylinder and Platonic solid; verify volume and surface outputs against existing tests; rotate, unfold, section, reset, change tools, return, and confirm state and WebGL resources; check mobile, zoom, keyboard, dark and high-contrast modes, and offline/error states. Compare actual screenshots to a hand-illustrated textbook, not just CSS declarations. Review the GPU job with its owner before any local execution. No coordinator access to another person's private workspace or local computer is assumed.

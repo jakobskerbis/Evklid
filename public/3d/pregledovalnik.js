@@ -80,6 +80,7 @@ const stevilo = (v, korak) => Number(v).toFixed(decimalke(korak)).replace(".", "
 export function odpriModel(el, mod, opts = {}) {
   const { info, zgradi } = mod;
   const zacetek = { ...(opts.zacetek || {}) };
+  const folioInk = info.id === "telesa" && String(zacetek.folio) === "1";
   let kit = null;
   let model = null;
   let izbran = null;
@@ -94,6 +95,7 @@ export function odpriModel(el, mod, opts = {}) {
 
   el.replaceChildren();
   el.classList.add("k3", "k3-pregled");
+  el.classList.toggle("k3-ink", folioInk);
   const oder = mk("div", "k3-oder-ovoj");
   const povzetekEl = mk("div", "k3-povzetek");
   povzetekEl.hidden = true;
@@ -957,7 +959,7 @@ export function odpriModel(el, mod, opts = {}) {
     } catch {}
     if (model?.group) kit?.scene.remove(model.group);
     if (!kit) {
-      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true });
+      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true, ...(folioInk ? { ozadje: 0xf3e7d0 } : {}) });
       poveziGumbVrtenja(btnVrtenje, kit, icon, t);
       oder.append(orodja, povzetekEl);
       kit.naTap((ndc) => {
@@ -1001,7 +1003,7 @@ export function odpriModel(el, mod, opts = {}) {
           return true;
         }),
       );
-      if (kit.kakovost === "visoka") kit.pripraviAO(0.3);
+      if (kit.kakovost === "visoka" && !folioInk) kit.pripraviAO(0.3);
       if (opts.stran) {
         // Namig na odru, dokler se ga prvič ne dotakneš (kot v atlasu).
         const grob = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;

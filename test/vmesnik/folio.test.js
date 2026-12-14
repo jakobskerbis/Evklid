@@ -51,7 +51,7 @@ test("Folio is the final app stylesheet and remains in first-paint styles", () =
   const links = [...read("public/index.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   assert.equal(links.at(-1), "folio.css");
   assert.match(read("server/jedro/vstopna-stran.js"), /PRVI_IZRIS = \[[^\]]*"folio\.css"/);
-  assert.match(rules, /--folio-revision: 3;/);
+  assert.match(rules, /--folio-revision: 4;/);
 });
 test("Folio study index retains actual actions, state and visible keyboard targets", () => {
   const markup = read("public/zacetna.js");
@@ -71,4 +71,17 @@ test("Folio original illustrated index shows only data derived from the learning
     assert.match(svg, /<svg/);
     assert.doesNotMatch(svg, /<script|<image|https?:\/\/(?!www\.w3\.org)/);
   }
+});
+
+test("Folio 4 reuses the full mathematical solid viewer and releases it when hidden", () => {
+  const bridge = read("public/graph/folio-telesa.js");
+  assert.match(read("public/graph/tools-groups.js"), /\["geo", \["vec", "plot3", "telesa"\]\]/);
+  assert.match(bridge, /import\("\.\.\/3d\/modeli\/matematika\/telesa\.js"\)/);
+  assert.match(bridge, /api\.unici\(\)/);
+  assert.match(bridge, /new ResizeObserver\(resize\)/);
+  assert.match(read("public/3d/modeli/matematika/telesa.js"), /uInk \* \(1\.0 - uSteklo\)/);
+  assert.match(read("public/3d/pregledovalnik.js"), /info\.id === "telesa" && String\(zacetek\.folio\) === "1"/);
+  assert.match(rules, /--folio-key-bed: #2b2420/);
+  const links = [...read("public/kalkulator.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
+  assert.equal(links.at(-1), "folio.css");
 });
