@@ -4,14 +4,14 @@
 import { useColorScheme, type TextStyle } from "react-native";
 
 const light = {
-  bg: "#F6F7F9",
-  surface: "#FFFFFF",
-  surface2: "#EEF1F5",
-  text: "#141821",
-  muted: "#566070",
-  border: "#E1E5EB",
-  accent: "#2353D1",
-  accentSoft: "#E8EEFC",
+  bg: "#FBF9F2",
+  surface: "#FFFDF7",
+  surface2: "#F0EEE5",
+  text: "#25382E",
+  muted: "#59665B",
+  border: "#D8D8CA",
+  accent: "#245744",
+  accentSoft: "#E7EBDF",
   accentText: "#FFFFFF",
   ok: "#1E7A4C",
   okSoft: "#E5F4EC",
@@ -21,30 +21,30 @@ const light = {
   gold: "#F5A524",
   goldSoft: "#FFF6E0",
   warm: "#B0500A",
-  heroA: "#2353D1",
-  heroB: "#3563DC",
+  heroA: "#244B39",
+  heroB: "#305840",
 };
 
 const dark: typeof light = {
-  bg: "#0D1117",
-  surface: "#151B23",
-  surface2: "#1E2631",
-  text: "#E6EAF0",
-  muted: "#9DA7B6",
-  border: "#2A3340",
-  accent: "#6E9BFF",
-  accentSoft: "#1A2A4A",
-  accentText: "#0D1117",
+  bg: "#202B27",
+  surface: "#28352F",
+  surface2: "#34433A",
+  text: "#F2F1E7",
+  muted: "#B8C5B8",
+  border: "#46554C",
+  accent: "#D4EB96",
+  accentSoft: "#3A4936",
+  accentText: "#202B27",
   ok: "#4CD38C",
   okSoft: "#12301F",
   danger: "#FF6B6E",
-  dangerText: "#0D1117",
+  dangerText: "#202B27",
   dangerSoft: "#3A1A1F",
   gold: "#F5A524",
   goldSoft: "#3A2E10",
   warm: "#F5A35C",
-  heroA: "#2353D1",
-  heroB: "#2F5FD8",
+  heroA: "#244B39",
+  heroB: "#305840",
 };
 
 export type Theme = typeof light & { dark: boolean };
@@ -57,8 +57,8 @@ export function useTheme(): Theme {
   return useColorScheme() === "dark" ? DARK : LIGHT;
 }
 
-// --radius 14 px (kartice) in --radius-sm 10 px (gumbi, polja) kot na spletu.
-export const radius = { card: 14, button: 10, pill: 999 };
+// Folio na testni veji: robovi kartic 6 px in gumbov 4 px.
+export const radius = { card: 6, button: 4, pill: 999 };
 
 // Pisava Instrument Sans (spletni --font). Statične datoteke TTF v assets/fonts so izrezane iz
 // spremenljive pisave @fontsource-variable/instrument-sans (latin + latin-ext, OFL); Android ne bere woff2.

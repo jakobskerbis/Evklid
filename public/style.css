@@ -3,20 +3,20 @@
 :root {
   --rob-strani: clamp(16px, 2.5vw, 40px); /* rob vsebine ob straneh pogleda, brez praznega pasu (j 2026-11-04) */
   /* Slog Čist (privzeti, docs/oblikovanje.md); Igriv je v ui.css (»Slogi«) in theme.js. */
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --text: #141821;
-  --muted: #566070;
-  --border: #e1e5eb;
-  --accent: #2353d1;
+  --bg: #fbf9f2;
+  --surface: #fffdf7;
+  --surface-2: #f0eee5;
+  --text: #25382e;
+  --muted: #59665b;
+  --border: #d8d8ca;
+  --accent: #245744;
   --fx-tone-1: #a1520d; --fx-tone-2: #aa0e76; --fx-tone-3: #0a7b39;
-  --accent-2: #4a74e0;
-  --accent-grad: #3d6fe8;
-  --accent-soft: #e8eefc;
+  --accent-2: #315c45;
+  --accent-grad: #38644c;
+  --accent-soft: #e7ebdf;
   --accent-text: #ffffff;
-  --hero-a: #2353d1;  /* podlaga pod belim besedilom (kartica Današnji trening, logotip) */
-  --hero-b: #3563dc;
+  --hero-a: #244b39;  /* podlaga pod belim besedilom (kartica Današnji trening, logotip) */
+  --hero-b: #305840;
   --gold: #f5a524;
   --gold-text: #975800; /* zlato za besedilo na svetli podlagi (kontrast 5,7 : 1, WCAG 1.4.3) */
   --user-bubble: var(--accent);
@@ -36,22 +36,22 @@
   color-scheme: light;
 }
 :root.dark {
-  --bg: #0d1117;
-  --surface: #151b23;
-  --surface-2: #1e2631;
-  --text: #e6eaf0;
-  --muted: #9da7b6;
-  --border: #2a3340;
-  --accent: #6e9bff;
+  --bg: #202b27;
+  --surface: #28352f;
+  --surface-2: #34433a;
+  --text: #f2f1e7;
+  --muted: #b8c5b8;
+  --border: #46554c;
+  --accent: #d4eb96;
   --fx-tone-1: #f2a35f; --fx-tone-2: #f25fc1; --fx-tone-3: #5ff29c;
-  --accent-2: #8fb2ff;
-  --accent-grad: #5b8cf5;
-  --accent-soft: #1a2a4a;
-  --accent-text: #0d1117;
-  --hero-a: #2353d1;
-  --hero-b: #2f5fd8;
+  --accent-2: #e0efa9;
+  --accent-grad: #bbd578;
+  --accent-soft: #3a4936;
+  --accent-text: #202b27;
+  --hero-a: #244b39;
+  --hero-b: #305840;
   --user-bubble: var(--accent);
-  --user-text: #0d1117;
+  --user-text: #202b27;
   --ok: #4cd38c;
   --ok-bg: #12301f;
   --danger: #ff6b6e;

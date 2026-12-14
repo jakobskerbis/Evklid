@@ -1,0 +1,229 @@
+/* Folio: experimental presentation layer for the complete Evklid app.
+   cist remains the saved style id; its default visual system is Folio in this branch.
+   Existing routes, hidden states, math and input handling remain authoritative.
+   Standalone public pages share the same tokens; the 3D renderer retains its own stage. */
+@media screen and (forced-colors: none) {
+  :root:is([data-style="cist"], :not([data-style])) {
+    --radius: 6px;
+    --radius-sm: 4px;
+    --folio-head: Georgia, "Times New Roman", serif;
+    --folio-rail: 208px;
+    --folio-detail: #a34128;
+    --shadow: 0 1px 2px rgb(37 56 46 / 0.045);
+  }
+  :root.dark:is([data-style="cist"], :not([data-style])) {
+    --folio-detail: #f0ac91;
+    --shadow: none;
+  }
+
+  /* Shared editorial hierarchy. Do not change mathematical fonts or label sizes. */
+  :root:is([data-style="cist"], :not([data-style])) :is(h1:not(.sr-only), .tb-book h2, .tb-part-head h2, .unit-title h2, .hero h2, .lab-title, .brand-name, .path-level) {
+    font-family: var(--folio-head);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.view, .uci-pane) h1:not(.sr-only) {
+    line-height: 1.15;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.eyebrow, .tb-book .eyebrow, .pm-label, .qs-title) {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.035em;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .brand-name { font-size: 1.6rem; }
+  :root:is([data-style="cist"], :not([data-style])) .logo {
+    border-radius: 5px;
+    background: var(--hero-a);
+    box-shadow: none;
+  }
+
+  /* Navigation: existing tab buttons and accessibility semantics; no duplicate menus. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.topbar, .tabbar) .tab {
+    border-radius: 4px;
+    font-weight: 650;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabs .tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabbar .tab {
+    border-block-start: 2px solid transparent;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabbar .tab.active {
+    border-block-start-color: var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabbar .tab svg.i { border-radius: 4px; }
+  :root:is([data-style="cist"], :not([data-style])) .topbar .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .profile-btn { border-radius: 5px; }
+
+  /* Reading-room rail on roomy desktop screens; preserve tablet, touch, modal,
+     docked-window and keyboard layouts exactly as in the underlying app. */
+  @media (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open):has(> .topbar:not([hidden]) > .tabs) {
+      padding-inline-start: var(--folio-rail);
+    }
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open):has(> .topbar:not([hidden]) > .tabs) > .topbar {
+      margin-inline-start: calc(-1 * var(--folio-rail));
+      position: relative;
+    }
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open) > .topbar:not([hidden]) > .tabs {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 100%;
+      width: var(--folio-rail);
+      height: calc(100dvh - 100%);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 18px 12px;
+      margin: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--surface-2);
+      border-inline-end: 1px solid var(--border);
+      mask-image: none;
+      -webkit-mask-image: none;
+      overscroll-behavior: contain;
+    }
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open) > .topbar:not([hidden]) > .tabs .tab {
+      flex: none;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 10px;
+      border-inline-start: 3px solid transparent;
+      white-space: normal;
+      text-align: start;
+      justify-content: flex-start;
+    }
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open) > .topbar:not([hidden]) > .tabs .tab.active {
+      border-inline-start-color: var(--accent);
+    }
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open) > .topbar:not([hidden]) > .tabs .tab span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open) > .topbar:not([hidden]) > .xp-badge {
+      margin-inline-start: auto;
+    }
+  }
+
+  /* Ritem: real daily training, learning modes and path, without sample data. */
+  :root:is([data-style="cist"], :not([data-style])) .path-head .field-label {
+    font-family: var(--folio-head);
+    font-size: clamp(1.45rem, 2vw, 2rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero h2 { font-size: 1.55rem; }
+  :root:is([data-style="cist"], :not([data-style])) .hero p { color: var(--muted); }
+  :root:is([data-style="cist"], :not([data-style])) .hero-icon {
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero-icon svg.i { color: var(--accent); }
+  :root:is([data-style="cist"], :not([data-style])) .hero button.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: none;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero :focus-visible { outline-color: var(--accent); }
+  :root:is([data-style="cist"], :not([data-style])) :is(.modes .ic, .list-row .ic, .lab-card-head .ic) {
+    border-radius: 4px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .unit { border-top: 2px solid var(--border); }
+  :root:is([data-style="cist"], :not([data-style])) .node { border-radius: 5px; }
+
+  /* Atlas: textbook, practice, exam papers, lab, flashcards and other lists. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.tb-part-head, .lab-group > h2, .uci-3d-area > h2) {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 12px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.tb-search input, .tb-topic, .lab-card, .uci-3d-card) {
+    border-radius: var(--radius);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tb-topic { border-radius: 4px !important; }
+  :root:is([data-style="cist"], :not([data-style])) .tb-topic + .tb-topic {
+    border-block-start: 1px solid var(--border) !important;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tb-book {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 14px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tb-section .explanation { line-height: 1.7; }
+  :root:is([data-style="cist"], :not([data-style])) .uci-head > .seg { box-shadow: var(--shadow); }
+
+  /* Studio: original graphing/scientific calculator, tutor, notebook, scanner
+     and floating windows retain their functional layouts and data colors. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.seg, .seg > button) {
+    border-radius: 5px !important;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.msg.assistant, .msg.user) { border-radius: 6px; }
+  :root:is([data-style="cist"], :not([data-style])) .msg.assistant {
+    border-inline-start: 2px solid var(--border);
+    box-shadow: none;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.chat-head, .go-head, .gc-bar, .sc-bar) {
+    box-shadow: inset 0 -1px var(--border);
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.sc-key, .gc .gc-btn, .sc-format) { border-radius: 4px; }
+  :root:is([data-style="cist"], :not([data-style])) .sc-h-row { border-bottom-style: solid; }
+  :root:is([data-style="cist"], :not([data-style])) .sc-preview { font-variant-numeric: tabular-nums; }
+
+  /* 3D atlas and microscope: dark Folio chrome; keep the calibrated model
+     stage, material colors, labels, camera and pointer handling intact. */
+  :root:is([data-style="cist"], :not([data-style])) .k3 {
+    --k3-bg: #202b27;
+    --k3-povrsina: #28352f;
+    --k3-povrsina-2: #34433a;
+    --k3-steklo: rgb(40 53 47 / 0.9);
+    --k3-rob: #46554c;
+    --k3-besedilo: #f2f1e7;
+    --k3-muted: #b8c5b8;
+    --k3-accent: #d4eb96;
+    --k3-accent-soft: #3a4936;
+  }
+  :root.k3-stran, :root.k3-stran body {
+    background: #202b27;
+  }
+  :root.k3-stran {
+    --bg: #202b27;
+    --surface: #28352f;
+    --surface-2: #34433a;
+    --text: #f2f1e7;
+    --muted: #b8c5b8;
+    --border: #46554c;
+    --accent: #d4eb96;
+    --accent-soft: #3a4936;
+    --accent-text: #202b27;
+    --menu-accent: #d4eb96;
+    --menu-accent-text: #202b27;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 :is(.k3-hub-vrh h1, .k3-model-vrh h1, .k3-podrocje h2) {
+    font-family: var(--folio-head);
+    font-weight: 400;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 :is(.k3-kartica, .k3-info, .k3-pill, .a3-pill, .mk-sekcija) {
+    border-radius: 6px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 .k3-zvezda-ic {
+    background: var(--k3-accent);
+    border-radius: 6px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 .a3-pill.a3-glavni:hover {
+    background: var(--k3-accent);
+    filter: brightness(1.06);
+  }
+}

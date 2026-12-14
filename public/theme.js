@@ -228,8 +228,8 @@
   // Osnovne barve slogov. Čist je enak privzetim barvam v style.css (brez izračuna).
   const BASES = {
     cist: {
-      light: { bg: "#f6f7f9", surface: "#ffffff", menu: "#ffffff", text: "#141821", accent: "#2353d1" },
-      dark: { bg: "#0d1117", surface: "#151b23", menu: "#151b23", text: "#e6eaf0", accent: "#6e9bff" },
+      light: { bg: "#fbf9f2", surface: "#fffdf7", menu: "#fffdf7", text: "#25382e", accent: "#245744" },
+      dark: { bg: "#202b27", surface: "#28352f", menu: "#28352f", text: "#f2f1e7", accent: "#d4eb96" },
     },
     igriv: {
       light: { bg: "#fff6ea", surface: "#ffffff", menu: "#ffffff", text: "#1f1a2e", accent: "#6a3bd6" },
