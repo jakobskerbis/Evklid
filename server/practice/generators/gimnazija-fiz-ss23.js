@@ -1,7 +1,7 @@
 // Gimnazija: drugi tip naloge za teme fiz-ss23, ki so imele en sam generator (j, 2026-11-25).
 // Merila: docs/kakovost.md §2. Vsak rezultat je izračunan v kodi iz istih (zaokroženih) števil,
 // ki jih dijak vidi v besedilu. Slog sledi dodatne-fiz-ss.js.
-import { NAMES, g } from "../rng.js";
+import { NAMES } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { wrapGens } from "./matura-util.js";
