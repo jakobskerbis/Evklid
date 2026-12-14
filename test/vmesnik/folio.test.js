@@ -42,7 +42,22 @@ test("native shell shares the web palette", () => {
 });
 test("Folio leaves hidden views and the existing navigation in charge", () => {
   assert.doesNotMatch(rules, /\[hidden\]\s*\{[^}]*display\s*:/);
-  assert.match(rules, /min-width: 1440px/);
+  assert.match(rules, /min-width: 1280px/);
   assert.match(rules, /\.docked, \.pad-open, \.tk-open/);
-  assert.match(rules, /forced-colors: none/);
+  assert.match(rules, /forced-colors: active/);
+});
+
+test("Folio is the final app stylesheet and remains in first-paint styles", () => {
+  const links = [...read("public/index.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
+  assert.equal(links.at(-1), "folio.css");
+  assert.match(read("server/jedro/vstopna-stran.js"), /PRVI_IZRIS = \[[^\]]*"folio\.css"/);
+  assert.match(rules, /--folio-revision: 2;/);
+});
+test("Folio study index retains actual actions, state and visible keyboard targets", () => {
+  const markup = read("public/zacetna.js");
+  assert.match(markup, /data-open="\$\{tp.id\}"/);
+  assert.match(markup, /p.next.id === tp.id/);
+  assert.match(markup, /--p:\$\{pct\}/);
+  assert.match(rules, /#path-content \.node\.current::before \{ content: none; \}/);
+  assert.match(rules, /#path-content \.node \{[\s\S]*?min-height: 48px;/);
 });

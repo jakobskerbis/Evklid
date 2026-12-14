@@ -2,12 +2,13 @@
    cist remains the saved style id; its default visual system is Folio in this branch.
    Existing routes, hidden states, math and input handling remain authoritative.
    Standalone public pages share the same tokens; the 3D renderer retains its own stage. */
-@media screen and (forced-colors: none) {
+@media screen {
   :root:is([data-style="cist"], :not([data-style])) {
     --radius: 6px;
     --radius-sm: 4px;
     --folio-head: Georgia, "Times New Roman", serif;
-    --folio-rail: 208px;
+    --folio-rail: 184px;
+    --folio-revision: 2;
     --folio-detail: #a34128;
     --shadow: 0 1px 2px rgb(37 56 46 / 0.045);
   }
@@ -17,20 +18,18 @@
   }
 
   /* Shared editorial hierarchy. Do not change mathematical fonts or label sizes. */
-  :root:is([data-style="cist"], :not([data-style])) :is(h1:not(.sr-only), .tb-book h2, .tb-part-head h2, .unit-title h2, .hero h2, .lab-title, .brand-name, .path-level) {
+  :root:is([data-style="cist"], :not([data-style])) :is(.tb-book h2, .tb-part-head h2, .tb-title, .unit-title h2, .hero h2, .lab-title, .path-level) {
     font-family: var(--folio-head);
     font-weight: 400;
     letter-spacing: -0.025em;
   }
-  :root:is([data-style="cist"], :not([data-style])) :is(.view, .uci-pane) h1:not(.sr-only) {
-    line-height: 1.15;
-  }
+  /* Preserve the original heading metrics of quizzes and compact dialogs. */
   :root:is([data-style="cist"], :not([data-style])) :is(.eyebrow, .tb-book .eyebrow, .pm-label, .qs-title) {
-    font-family: var(--font-mono);
+    font-family: var(--font);
     font-weight: 600;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.045em;
   }
-  :root:is([data-style="cist"], :not([data-style])) .brand-name { font-size: 1.6rem; }
+  :root:is([data-style="cist"], :not([data-style])) .brand-name { font-size: 1.25rem; font-weight: 800; }
   :root:is([data-style="cist"], :not([data-style])) .logo {
     border-radius: 5px;
     background: var(--hero-a);
@@ -62,7 +61,7 @@
 
   /* Reading-room rail on roomy desktop screens; preserve tablet, touch, modal,
      docked-window and keyboard layouts exactly as in the underlying app. */
-  @media (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+  @media (min-width: 1280px) and (min-height: 640px) and (hover: hover) and (pointer: fine) {
     :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open):has(> .topbar:not([hidden]) > .tabs) {
       padding-inline-start: var(--folio-rail);
     }
@@ -78,12 +77,12 @@
       height: calc(100dvh - 100%);
       flex-direction: column;
       align-items: stretch;
-      gap: 4px;
-      padding: 18px 12px;
+      gap: 2px;
+      padding: 20px 10px;
       margin: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      background: var(--surface-2);
+      background: var(--surface);
       border-inline-end: 1px solid var(--border);
       mask-image: none;
       -webkit-mask-image: none;
@@ -95,7 +94,8 @@
       min-width: 0;
       min-height: 44px;
       padding: 9px 10px;
-      border-inline-start: 3px solid transparent;
+      border-inline-start: 2px solid transparent;
+      border-radius: 0;
       white-space: normal;
       text-align: start;
       justify-content: flex-start;
@@ -104,6 +104,7 @@
       border-inline-start-color: var(--accent);
     }
     :root[data-style="cist"] body:not(.auth-mode, .onboarding, .docked, .pad-open, .tk-open) > .topbar:not([hidden]) > .tabs .tab span {
+      display: inline;
       min-width: 0;
       overflow-wrap: anywhere;
     }
@@ -114,11 +115,11 @@
 
   /* Ritem: real daily training, learning modes and path, without sample data. */
   :root:is([data-style="cist"], :not([data-style])) .path-head .field-label {
-    font-family: var(--folio-head);
-    font-size: clamp(1.45rem, 2vw, 2rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    color: var(--muted);
   }
   :root:is([data-style="cist"], :not([data-style])) .hero {
     background: var(--surface);
@@ -155,8 +156,8 @@
     border-radius: var(--radius);
   }
   :root:is([data-style="cist"], :not([data-style])) .tb-topic { border-radius: 4px !important; }
-  :root:is([data-style="cist"], :not([data-style])) .tb-topic + .tb-topic {
-    border-block-start: 1px solid var(--border) !important;
+  :root:is([data-style="cist"], :not([data-style])) .tb-list > li + li {
+    border-block-start: 1px solid var(--border);
   }
   :root:is([data-style="cist"], :not([data-style])) .tb-book {
     border-inline-start: 3px solid var(--accent);
@@ -226,4 +227,202 @@
     background: var(--k3-accent);
     filter: brightness(1.06);
   }
+
+  /* Folio 2: a functional study index rather than a dashboard of containers.
+     State, progress and current lesson come from the original path renderer. */
+  :root[data-style="cist"] #view-path .path-level {
+    font-family: var(--folio-head);
+    font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+    margin-block: 6px 2px;
+  }
+  :root[data-style="cist"] #view-path .path-lower { font-weight: 500; text-underline-offset: 3px; }
+  :root[data-style="cist"] #view-path .path-side { min-width: 0; }
+  :root[data-style="cist"] #view-path .modes {
+    gap: 0 12px;
+    border-block-start: 1px solid var(--border);
+  }
+  :root[data-style="cist"] #view-path .modes button {
+    background: transparent;
+    border: 0;
+    border-block-end: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 52px;
+    padding: 9px 5px;
+  }
+  :root[data-style="cist"] #view-path .modes button:hover:not(:disabled),
+  :root[data-style="cist"] #view-path .modes button.active { background: var(--accent-soft); }
+  :root[data-style="cist"] #view-path .modes .ic {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    color: var(--accent);
+  }
+  :root[data-style="cist"] #view-path .modes .m-name { font-weight: 650; flex-shrink: 1; }
+  :root[data-style="cist"] #view-path .modes .m-sub { font-weight: 500; }
+  :root[data-style="cist"] #path-content {
+    gap: 8px 26px;
+    min-width: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+  :root[data-style="cist"] #path-content .legend {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--border);
+  }
+  :root[data-style="cist"] #path-content .legend svg.i {
+    border-radius: 4px;
+  }
+  :root[data-style="cist"] #path-content .unit {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    border-block-start: 2px solid var(--border);
+    border-radius: 0;
+    padding: 18px 0 12px;
+    min-width: 0;
+    margin-block-end: 12px;
+  }
+  :root[data-style="cist"] #path-content .unit:has(.node.current) {
+    border-block-start-color: var(--accent);
+  }
+  :root[data-style="cist"] #path-content .unit-head {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  :root[data-style="cist"] #path-content .unit-title {
+    order: -1;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  :root[data-style="cist"] #path-content .unit-title h2 {
+    font-family: var(--folio-head);
+    font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-block: 3px 4px;
+  }
+  :root[data-style="cist"] #path-content .unit .ring {
+    width: 50px;
+    height: 36px;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    background: none;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    gap: 3px;
+  }
+  :root[data-style="cist"] #path-content .unit .ring::before {
+    position: static;
+    order: 2;
+    width: 100%;
+    height: 4px;
+    flex: none;
+    border-radius: 1px;
+    background: linear-gradient(to right, var(--ok) calc(var(--p) * 1%), var(--border) 0);
+  }
+  :root[dir="rtl"][data-style="cist"] #path-content .unit .ring::before {
+    background: linear-gradient(to left, var(--ok) calc(var(--p) * 1%), var(--border) 0);
+  }
+  :root[data-style="cist"] #path-content .path { margin: 14px 0 6px; }
+  :root[data-style="cist"] #path-content .path::before { content: none; }
+  :root[data-style="cist"] #path-content .path li + li { border-block-start: 1px solid var(--border); }
+  :root[data-style="cist"] #path-content .node {
+    gap: 9px;
+    min-height: 48px;
+    padding: 7px 8px;
+    border-inline-start: 3px solid transparent;
+    border-radius: 2px;
+  }
+  :root[data-style="cist"] #path-content .node-dot {
+    width: 27px;
+    height: 27px;
+    border-radius: 3px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    animation: none;
+    color: var(--muted);
+  }
+  :root[data-style="cist"] #path-content .node-dot svg.i { width: 18px; height: 18px; }
+  :root[data-style="cist"] #path-content .node.mastered .node-dot { color: var(--ok); }
+  :root[data-style="cist"] #path-content .node.learning .node-dot,
+  :root[data-style="cist"] #path-content .node.current .node-dot { color: var(--accent); }
+  :root[data-style="cist"] #path-content .node.due .node-dot { color: var(--gold-text); }
+  :root[data-style="cist"] #path-content .node.current {
+    background: var(--accent-soft);
+    border-inline-start-color: var(--accent);
+  }
+  :root[data-style="cist"] #path-content .node.current::before { content: none; }
+  :root[data-style="cist"] #path-content .node:hover:not(:disabled) .node-dot { transform: none; }
+  :root[data-style="cist"] #path-content .node-name { font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+  :root[data-style="cist"] #path-content .node.current .node-name { font-weight: 800; }
+  :root[data-style="cist"] #path-content .node-sub { font-weight: 500; }
+  :root[data-style="cist"] #path-content .unit-actions { padding-top: 8px; }
+  :root[data-style="cist"] #path-content .unit-actions button { min-height: 40px; }
+  /* A pilot test remains the single primary action, even on the light training surface. */
+  :root[data-style="cist"] #view-path.pilot-prvi .hero button.primary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Reference index and science workspace: only real experiments or chapters get a surface. */
+  :root[data-style="cist"] .uci-head > .seg { box-shadow: none; border: 1px solid var(--border); }
+  :root[data-style="cist"] .uci-head::after { background: none; height: 0; }
+  :root[data-style="cist"] .tb-unit.card,
+  :root[data-style="cist"] .lab-card:not(.locked) {
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+  :root[data-style="cist"] .lab-card-head .ic,
+  :root[data-style="cist"] .set-grp-head .ic,
+  :root[data-style="cist"] .list-row .ic { background: transparent; }
+  :root[data-style="cist"] .tb-topic { min-height: 44px; }
+  :root[data-style="cist"] .lab-start { min-height: 44px; }
+  :root[data-style="cist"] .topbar .stat:not(.goal-chip, .usage-meter) {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    :root[data-style="cist"] body:not(.docked, .pad-open, .tk-open) > #view-path {
+      grid-template-columns: var(--split-path, minmax(280px, 320px)) minmax(0, 1fr);
+      gap: 0 24px;
+    }
+  }
+  @media (max-width: 760px) {
+    :root[data-style="cist"] #view-path .modes button { min-height: 52px; }
+    :root[data-style="cist"] #path-content { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    :root[data-style="cist"] #path-content .unit { padding-block-start: 14px; }
+  }
+  @media (max-width: 390px) {
+    /* Keep the pre-test instruction visible with both test banners present.
+       Reduce whitespace, never the text or the focus target. */
+    :root[data-style="cist"] #pn-quiz > p { margin-block: 8px; }
+    :root[data-style="cist"] #pn-quiz .pn-actions { margin-top: 8px; }
+  }
+  @media (forced-colors: active) {
+    :root[data-style="cist"] #path-content .node.current {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+      border-inline-start-color: Highlight;
+    }
+    :root[data-style="cist"] #path-content .unit .ring::before { background: none; border-block-end: 1px solid CanvasText; }
+  }
+
 }

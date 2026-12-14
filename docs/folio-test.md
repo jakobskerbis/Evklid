@@ -28,3 +28,22 @@ Use a fresh checkout with its own local database and no production environment o
 - Check browser console/network, contrast, overflow, focus, touch targets, service worker/offline startup, actual simulation and graph behavior. This branch is not ready to merge solely because static checks pass.
 
 No merge or production deployment is part of this experiment.
+
+
+## Folio 2: anti-generic design review (2026-12-14)
+
+The test-site screenshot showed a largely unchanged original layout. Folio is now the final first-paint stylesheet; its study index and desktop rail are deliberately different from a generic card dashboard.
+
+Evidence reviewed:
+- Nielsen Norman Group, [Problems with Generic Prompts in Design Work](https://www.nngroup.com/articles/vague-prototyping/): clutter, repetition, low information density and illogical content flow.
+- CHI EA 2026, [Looks Good, But Is It Usable?](https://doi.org/10.1145/3772363.3799002): guidance, error recovery, prevention and efficiency are weaker than surface convention.
+- [How to recognise a UI made by AI and how to avoid it](https://stacks.jakubdudek.com/anti-slop-ui): practitioner commentary (not peer-reviewed), including the second-wave cream/serif/green visual cliché.
+
+Design acceptance criteria:
+1. Learning path uses real chapter sequence, completion percentage and next lesson; no invented metrics or duplicate action handlers. A compact index replaces stacked cards and pulsing nodes. Existing access restrictions and navigation semantics remain.
+2. Use functional grouping, not a card around every item. Existing controls must remain reachable by touch, keyboard and screen reader. Do not remove a working feature to achieve visual simplicity.
+3. Illustrations belong to actual lessons and experiments; scientific colors, equations, geometry, controls and animation are not restyled for decoration. The calculator, scanner and notebook are work surfaces, not promotional landing pages.
+4. Type and color express meaning; don't substitute a fashionable editorial palette for deliberate hierarchy. Preserve the Evklid logo and familiar terminology. Avoid fake status badges, arbitrary icons, sales copy and gratuitous effects.
+5. Check every future feature for waiting, empty, offline, error, retry, focus, overflow, language and access-gated states. The mock AI banner must remain truthful. Do not claim functional coverage without testing.
+
+Desktop rail begins at 1280 CSS px with sufficient height, mouse and no docked window. Compact pilot pre-test spacing is adjusted for 360 px screens without reducing its instruction text or button target. Browser, device and RTL checks are still required; this revision is not approved for production.
