@@ -159,7 +159,6 @@ export const TEK_MAT_OS = [
     gen(level, r) {
       if (level <= 2) {
         const c = [r.int(3, 12), r.int(3, 12), r.int(3, 12)];
-        const names = ["rdečih", "modrih", "zelenih"];
         const text0 = `V predalu je v temi pomešanih ${c[0]} rdečih, ${c[1]} modrih in ${c[2]} zelenih nogavic.`;
         const given = [`r = ${c[0]}`, `m = ${c[1]}`, `z = ${c[2]}`];
         if (level === 1) {

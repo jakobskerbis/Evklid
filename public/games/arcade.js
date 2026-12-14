@@ -80,7 +80,7 @@ export const maze = {
   options: 4,
   timer: 30,
   create(G) {
-    let cell = 30, ox = 0, oy = 0, tokens = [], pellets = new Set(), inv = 0, bugs = [], start = null, sel = -1;
+    let cell = 30, ox = 0, oy = 0, tokens = [], pellets = new Set(), inv = 0, bugs = [], start = null;
     const P = walker(4, 7);
     P.want = null;
     const toXY = (gx, gy) => [ox + (gx + 0.5) * cell, oy + (gy + 0.5) * cell];
@@ -181,7 +181,6 @@ export const maze = {
         const d = DIRS[k];
         if (!d) return false;
         setWant(d);
-        sel = -1;
         return true;
       },
       draw(g) {

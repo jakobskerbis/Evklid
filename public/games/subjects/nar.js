@@ -122,7 +122,6 @@ const MEASURE = [
 ];
 const MEASURE_BANK = bank(MEASURE);
 def("n_measure", "nr_mer", 6, "Merjenje", "Measuring", (t, ctx) => {
-  const n = ctx.num;
   if (t === 2 && Math.random() < 0.5) {
     if (Math.random() < 0.5) {
       const V1 = R(4, 16) * 5, d = R(1, 6) * 5, V2 = V1 + d;

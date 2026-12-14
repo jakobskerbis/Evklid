@@ -669,7 +669,7 @@ const COUL = bank([
   [1, "Naboja +2 µAs in −3 µAs se?|privlačita|odbijata|ne čutita|vrtita", "Charges +2 µC and −3 µC?|attract|repel|ignore each other|spin"],
 ]);
 def("f2_coul", "fz_ele", 11, "q₁q₂", "Coulombov zakon", "Coulomb's law", (t, ctx) => {
-  const n = ctx.num, U = L(ctx, "µAs", "µC");
+  const n = ctx.num;
   if (t === 1) return Math.random() < 0.65 ? lawQ(ctx, 1, "q", "Električna sila", "Electric force") : COUL(1, ctx);
   if (t === 2) {
     if (Math.random() < 0.2) return lawQ(ctx, 2, "q", "Električna sila", "Electric force");

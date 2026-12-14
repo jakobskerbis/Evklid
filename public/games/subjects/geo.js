@@ -521,7 +521,6 @@ export const CONCEPTS = [
     year: 13,
     name: { sl: "Vrste kamnin", en: "Rock types" },
     gen(t, ctx) {
-      const sl = ctx.lang === "sl";
       if (t === 1) {
         const gi = R(0, 2);
         const q = [["Magmatska kamnina?", "Igneous rock?"], ["Sedimentna kamnina?", "Sedimentary rock?"], ["Metamorfna kamnina?", "Metamorphic rock?"]][gi];
