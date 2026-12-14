@@ -42,7 +42,7 @@ test("native shell shares the web palette", () => {
 });
 test("Folio leaves hidden views and the existing navigation in charge", () => {
   assert.doesNotMatch(rules, /\[hidden\]\s*\{[^}]*display\s*:/);
-  assert.match(rules, /min-width: 1280px/);
+  assert.doesNotMatch(rules, /padding-inline-start: var\(--folio-rail\)/);
   assert.match(rules, /\.docked, \.pad-open, \.tk-open/);
   assert.match(rules, /forced-colors: active/);
 });
@@ -51,7 +51,7 @@ test("Folio is the final app stylesheet and remains in first-paint styles", () =
   const links = [...read("public/index.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   assert.equal(links.at(-1), "folio.css");
   assert.match(read("server/jedro/vstopna-stran.js"), /PRVI_IZRIS = \[[^\]]*"folio\.css"/);
-  assert.match(rules, /--folio-revision: 2;/);
+  assert.match(rules, /--folio-revision: 3;/);
 });
 test("Folio study index retains actual actions, state and visible keyboard targets", () => {
   const markup = read("public/zacetna.js");
@@ -60,4 +60,15 @@ test("Folio study index retains actual actions, state and visible keyboard targe
   assert.match(markup, /--p:\$\{pct\}/);
   assert.match(rules, /#path-content \.node\.current::before \{ content: none; \}/);
   assert.match(rules, /#path-content \.node \{[\s\S]*?min-height: 48px;/);
+});
+
+test("Folio original illustrated index shows only data derived from the learning path", () => {
+  const markup = read("public/zacetna.js");
+  assert.match(markup, /const completed = relevant\.filter/);
+  assert.match(markup, /value="\$\{completed\}" max="\$\{relevant.length\}"/);
+  for (const name of ["compass", "pencil", "review", "notebook", "cards"]) {
+    const svg = read("public/folio/" + name + ".svg");
+    assert.match(svg, /<svg/);
+    assert.doesNotMatch(svg, /<script|<image|https?:\/\/(?!www\.w3\.org)/);
+  }
 });

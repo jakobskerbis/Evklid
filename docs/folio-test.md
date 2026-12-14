@@ -47,3 +47,17 @@ Design acceptance criteria:
 5. Check every future feature for waiting, empty, offline, error, retry, focus, overflow, language and access-gated states. The mock AI banner must remain truthful. Do not claim functional coverage without testing.
 
 Desktop rail begins at 1280 CSS px with sufficient height, mouse and no docked window. Compact pilot pre-test spacing is adjusted for 360 px screens without reducing its instruction text or button target. Browser, device and RTL checks are still required; this revision is not approved for production.
+
+
+## Folio 3 — Inkwell (2026-12-14)
+
+User-directed visual language: hand-inked 1930s cartoon and printed animation title cards, as seen in the historical references behind Cuphead. All five SVGs are original drawings made for Evklid, with no reused characters or game assets. The drafting-compass figure represents the learning index; the four drawn signs label existing learning actions. Aggregate completion is calculated from the actual path and renders identically on the server and client. Ink frames and uneven outlines are reserved for key controls and the title, not every content container. Scientific illustrations, geometry, formula rendering, actual graphs, and simulation logic are unchanged.
+
+References:
+- Studio MDHR's [developer interview](https://www.gamedeveloper.com/business/road-to-the-igf-studio-mdhr-s-i-cuphead-i-) on traditional inked drawings and 1930s rubber-hose animation.
+- [Viewer comments under the r/webdesign redesign video](https://www.reddit.com/r/webdesign/comments/1tzf8j3/ai_will_replace_designers/): a generic restyle still lacks personality; fix layout, spacing and typography, not only colors.
+- [r/webdesign discussion](https://www.reddit.com/r/webdesign/comments/1umxxfg/when_a_website_looks_ai_what_does_that_actually/): redundant status, fake buttons, template composition, poor readability.
+
+Folio 2 desktop rail was removed after regressions in window dragging and admin table responsiveness (run 49322934033). Restore native horizontal navigation instead of changing body width. The original infinite GPU pulse remains tested in Igriv; Folio gets its own test of the deliberate static, visible marker and real progress. The previous narrow-phone pretest spacing fix is retained. The test suite and browser screenshots are required before merge. Native is a coordinated palette only; full native illustration work and every individual view still require a device review.
+
+No changes to production, access controls, or server data. This remains an experiment.

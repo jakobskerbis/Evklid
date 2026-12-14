@@ -3,27 +3,27 @@
 :root {
   --rob-strani: clamp(16px, 2.5vw, 40px); /* rob vsebine ob straneh pogleda, brez praznega pasu (j 2026-11-04) */
   /* Slog Čist (privzeti, docs/oblikovanje.md); Igriv je v ui.css (»Slogi«) in theme.js. */
-  --bg: #fbf9f2;
-  --surface: #fffdf7;
-  --surface-2: #f0eee5;
-  --text: #25382e;
-  --muted: #4f5c50;
-  --border: #d8d8ca;
-  --accent: #245744;
+  --bg: #f6ecd7;
+  --surface: #fff8e9;
+  --surface-2: #eee0c7;
+  --text: #28211d;
+  --muted: #594a3e;
+  --border: #c5b194;
+  --accent: #92372c;
   --fx-tone-1: #a1520d; --fx-tone-2: #aa0e76; --fx-tone-3: #0a7b39;
-  --accent-2: #315c45;
-  --accent-grad: #38644c;
-  --accent-soft: #e7ebdf;
+  --accent-2: #7f3026;
+  --accent-grad: #a24430;
+  --accent-soft: #f0d7b9;
   --accent-text: #ffffff;
-  --hero-a: #244b39;  /* podlaga pod belim besedilom (kartica Današnji trening, logotip) */
-  --hero-b: #305840;
+  --hero-a: #7a2c25;  /* podlaga pod belim besedilom (kartica Današnji trening, logotip) */
+  --hero-b: #8b382b;
   --gold: #f5a524;
   --gold-text: #975800; /* zlato za besedilo na svetli podlagi (kontrast 5,7 : 1, WCAG 1.4.3) */
   --user-bubble: var(--accent);
   --user-text: #ffffff;
   --ok: #1e7a4c;
   --ok-bg: #e5f4ec;
-  --danger: #c8323a; /* 4,6 : 1 na --danger-bg (WCAG 1.4.3) */
+  --danger: #bd2932; /* 4,6 : 1 na --danger-bg (WCAG 1.4.3) */
   --danger-bg: #fdecec;
   --warm: #b0500a;   /* niz dni, odštevanje do cilja */
   --radius: 14px;
@@ -36,22 +36,22 @@
   color-scheme: light;
 }
 :root.dark {
-  --bg: #202b27;
-  --surface: #28352f;
-  --surface-2: #303d34;
-  --text: #f2f1e7;
-  --muted: #c3cdbf;
-  --border: #46554c;
-  --accent: #d4eb96;
+  --bg: #25211f;
+  --surface: #302925;
+  --surface-2: #382f29;
+  --text: #f6ecd8;
+  --muted: #d4c2aa;
+  --border: #69594d;
+  --accent: #f4a27e;
   --fx-tone-1: #f2a35f; --fx-tone-2: #f25fc1; --fx-tone-3: #5ff29c;
-  --accent-2: #e0efa9;
-  --accent-grad: #bbd578;
-  --accent-soft: #3a4936;
-  --accent-text: #202b27;
-  --hero-a: #244b39;
-  --hero-b: #305840;
+  --accent-2: #f8bb9a;
+  --accent-grad: #e38964;
+  --accent-soft: #4d342d;
+  --accent-text: #25211f;
+  --hero-a: #7a2c25;
+  --hero-b: #8b382b;
   --user-bubble: var(--accent);
-  --user-text: #202b27;
+  --user-text: #25211f;
   --ok: #4cd38c;
   --ok-bg: #12301f;
   --danger: #ff999b;
