@@ -79,7 +79,9 @@ Branch owner scope: `chatgpt/folio-test`, draft PR #1495, isolated Render previe
 | Calculator / geometry presentation | Folio branch only | Implemented; CI and visual validation required |
 | Other active calculator work | #1491 (discontinuous graph), #1481 (notebook 3D graph), #1483 (responsive windows) | Keep separate; compare changes before a future integration |
 | RTX | Existing `scripts/atlas/rtx/`, `scripts/lab-foto/`; #994 awaits chemistry renders | Do not overwrite `naloga.txt`, swap manifests, stop a process, or use GPU without checking local `stanje.json` and agreeing on a free slot |
-| Asset prototype | Standalone typewriter and textbook-plate preview in `scripts/folio-ink/`, no production assets | RTX run and image review remain blocked without device access |
+| Asset prototype | Standalone RTX typewriter and textbook-plate preview planned; no production assets | RTX run and image review remain blocked without device access |
 | Release | PR #1495 and free test Render | Do not merge; verify exact SHA and actual preview |
 
 Required checks: select/change dimensions of a pyramid, cone, cylinder and Platonic solid; verify volume and surface outputs against existing tests; rotate, unfold, section, reset, change tools, return, and confirm state and WebGL resources; check mobile, zoom, keyboard, dark and high-contrast modes, and offline/error states. Compare actual screenshots to a hand-illustrated textbook, not just CSS declarations. Review the GPU job with its owner before any local execution. No coordinator access to another person's private workspace or local computer is assumed.
+
+Direct calculator preview: `/kalkulator?mode=tools&tool=telesa`. Direct 3D geometry preview: `/3d#telesa?telo=piramida4&folio=1`.

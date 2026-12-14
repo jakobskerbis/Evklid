@@ -42,6 +42,7 @@ export function createSolids(el, { t, locale }) {
     remember();
     api.unici();
     api = null;
+    host.replaceChildren();
   };
   async function load() {
     if (!visible() || loading || api || failed) return;
