@@ -118,3 +118,14 @@ test("Native tabs use bundled 1x and 3x illustrations without changing destinati
     }
   }
 });
+
+test("Folio – preizkusna prijava in stran 404 imata vdelano risbo brez dodatnega prenosa", async () => {
+  const { folioGlava, folioSlog } = await import("../../server/jedro/folio-list.js");
+  const { simplePage } = await import("../../server/jedro/ni-strani.js");
+  const page = simplePage({ title: "Te strani ni", body: "<p>404</p>" });
+  assert.ok(page.includes(folioGlava) && page.includes(folioSlog));
+  assert.doesNotMatch(page, /<script\b|<link rel="stylesheet"/);
+  assert.equal(Buffer.from(folioGlava.match(/base64,([^"]+)/)[1], "base64").toString(), read("public/folio/alps.svg"));
+  assert.match(folioSlog, /prefers-color-scheme: dark/);
+  assert.match(folioSlog, /:focus-visible/);
+});

@@ -2,6 +2,7 @@
 // Namesto okna brskalnika (HTTP Basic) pokažemo stran za prijavo in si geslo
 // zapomnimo v piškotku, ki deluje tudi v aplikaciji na začetnem zaslonu telefona.
 // Povezava ".../?geslo=..." prijavi takoj (za prijatelje, ki preizkušajo).
+import { folioGlava, folioSlog } from "../jedro/folio-list.js";
 import "../env.js";
 import { BRAND, LEGACY } from "../brand.js";
 import crypto from "node:crypto";
@@ -30,34 +31,21 @@ function loginPage({ next = "/", error = "" } = {}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evklid – prijava</title>
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#92372c">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/icon-192.png?v=kristal">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=kristal">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Evklid">
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: linear-gradient(180deg, #22b8f0, #2563eb); color: #0f172a; padding: 16px; box-sizing: border-box; }
-  .card { box-sizing: border-box; background: #fff; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 360px; box-shadow: 0 20px 50px rgba(15,23,42,.25); text-align: center; }
-  img { width: 72px; height: 72px; border-radius: 18px; }
-  h1 { font-size: 1.5rem; margin: 12px 0 4px; }
-  p { color: #475569; margin: 0 0 18px; line-height: 1.4; }
-  input { width: 100%; box-sizing: border-box; font-size: 1.1rem; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; }
-  input:focus { outline: none; border-color: #2563eb; }
-  button { width: 100%; margin-top: 12px; font-size: 1.1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 12px; background: #2563eb; color: #fff; }
-  .err { color: #b91c1c; font-weight: 600; margin: 0 0 12px; }
-  .tip { font-size: .9rem; margin: 18px 0 0; }
-</style>
+<style>${folioSlog}</style>
 </head><body>
 <form class="card" method="post" action="/prijava">
-  <img src="/icons/icon-192.png?v=kristal" alt="">
+  ${folioGlava}
   <h1>Evklid</h1>
   <p>Testna različica. Vpiši geslo za preizkus.</p>
   ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ""}
-  <input type="password" name="geslo" placeholder="Geslo" autocomplete="current-password" autofocus required>
+  <input type="password" name="geslo" aria-label="Geslo" placeholder="Geslo" autocomplete="current-password" autofocus required>
   <input type="hidden" name="naprej" value="${esc(next)}">
   <button type="submit">Vstopi</button>
   <p class="tip">Namig: po prijavi v meniju brskalnika izberi »Dodaj na začetni zaslon«, da bo Evklid na telefonu kot aplikacija.</p>

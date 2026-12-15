@@ -109,3 +109,7 @@ Run node --test test/vmesnik/folio*.test.js with the CI Playwright installation
 for the phone keyboard, theme switch, high contrast, missing sheet and desktop
 calculation. Check the preview on an actual phone and iPad before any merge.
 No production deployment or release of the native app is part of this test.
+
+The separate test password form, error pages and report unsubscribe screen
+share a self-contained illustrated sheet. Images are embedded at startup.
+The list of public URLs and the password handling are unchanged.
