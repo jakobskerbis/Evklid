@@ -371,7 +371,7 @@ test("Učna pot (Folio): vidno označena naslednja tema brez stalnega utripa, de
     const progress = document.querySelector(".folio-index-progress");
     return { theme: getComputedStyle(document.documentElement).getPropertyValue("--folio-revision").trim(), border: getComputedStyle(node).borderInlineStartWidth, data: node.dataset.open, value: progress?.value, max: progress?.max, continuous: document.getAnimations().filter(a => a.effect?.getComputedTiming().iterations === Infinity && a.effect.target?.closest?.("#view-path .node.current")).length };
   });
-  assert.equal(m.theme, "3");
+  assert.equal(m.theme, "4");
   assert.ok(parseFloat(m.border) >= 2 && m.data);
   assert.ok(m.max > 0 && m.value >= 0 && m.value <= m.max);
   assert.equal(m.continuous, 0);

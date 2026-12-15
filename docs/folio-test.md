@@ -85,3 +85,6 @@ Branch owner scope: `chatgpt/folio-test`, draft PR #1495, isolated Render previe
 Required checks: select/change dimensions of a pyramid, cone, cylinder and Platonic solid; verify volume and surface outputs against existing tests; rotate, unfold, section, reset, change tools, return, and confirm state and WebGL resources; check mobile, zoom, keyboard, dark and high-contrast modes, and offline/error states. Compare actual screenshots to a hand-illustrated textbook, not just CSS declarations. Review the GPU job with its owner before any local execution. No coordinator access to another person's private workspace or local computer is assumed.
 
 Direct calculator preview: `/kalkulator?mode=tools&tool=telesa`. Direct 3D geometry preview: `/3d#telesa?telo=piramida4&folio=1`.
+
+### Graphite refinement (2026-12-15)
+Folio solids use three density-dependent, antialiased pencil hatch layers, subtle grain, matte desaturated pigments and layered contact shadows. The actual lit surface controls hatch density. Transparent mode and ordinary model rendering remain unchanged. No RTX render or visual validation claimed. The previous CI failure was a stale exact revision assertion (3 instead of 4), corrected without removing the functional assertions.

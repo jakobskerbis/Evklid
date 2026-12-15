@@ -369,11 +369,33 @@ export function zgradi(THREE, ctx) {
         float kRob = 1.0 - smoothstep(0.0, uAOw, max(dRob, 0.0));
         diffuseColor.rgb *= (1.0 - uAO * kRob * (1.0 - uSteklo)) * (1.0 + uOdt * vRobB.z);
         // Printed hatch changes color only, never vertex positions or hidden edge geometry.
-        float inkPhase = (gl_FragCoord.x + 0.72 * gl_FragCoord.y) / 8.0;
-        float inkDist = abs(fract(inkPhase) - 0.5);
-        float inkWidth = max(fwidth(inkPhase), 0.001);
-        float hatch = 1.0 - smoothstep(0.05, 0.13 + inkWidth, inkDist);
-        diffuseColor.rgb *= 1.0 - uInk * (1.0 - uSteklo) * hatch * (0.13 + 0.20 * kRob);`)
+        // Keep the original hatch term for the material contract; add graphite layers
+        // after normal evaluation so shade density follows actual surface lighting.
+        float hatch = 0.0;
+        diffuseColor.rgb *= 1.0 - uInk * (1.0 - uSteklo) * hatch;`)
+      .replace("#include <opaque_fragment>", ` 
+        if (uInk > 0.5 && uSteklo < 0.5) {
+          // Luminance of the actual lit surface, not a random dark overlay.
+          float shade = clamp(1.0 - dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)) * 1.65, 0.0, 1.0);
+          vec2 p = gl_FragCoord.xy;
+          float grain = fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453);
+          float drift = 0.21 * sin(p.y * 0.09) + 0.13 * sin(p.x * 0.17);
+          float h1 = (p.x + 0.73 * p.y) / 5.8 + drift;
+          float h2 = (p.x - 0.92 * p.y) / 7.7 + 0.15 * sin(p.y * 0.12);
+          float h3 = (p.x + 0.19 * p.y) / 4.6 + 0.16 * sin(p.x * 0.11);
+          float a1 = max(fwidth(h1), 0.001);
+          float a2 = max(fwidth(h2), 0.001);
+          float a3 = max(fwidth(h3), 0.001);
+          float s1 = 1.0 - smoothstep(0.10, 0.10 + a1, abs(fract(h1) - 0.5));
+          float s2 = 1.0 - smoothstep(0.09, 0.09 + a2, abs(fract(h2) - 0.5));
+          float s3 = 1.0 - smoothstep(0.07, 0.07 + a3, abs(fract(h3) - 0.5));
+          float graphite = s1 * smoothstep(0.12, 0.65, shade) * 0.29
+                         + s2 * smoothstep(0.40, 0.86, shade) * 0.26
+                         + s3 * smoothstep(0.68, 0.98, shade) * 0.18;
+          graphite *= 0.68 + 0.32 * grain;
+          outgoingLight = mix(outgoingLight, vec3(0.035, 0.029, 0.023), clamp(graphite + 0.045 * grain * shade, 0.0, 0.70));
+        }
+        #include <opaque_fragment>`)
       .replace("#include <premultiplied_alpha_fragment>", `#include <premultiplied_alpha_fragment>
         if (uSteklo > 0.5) {
           float nv = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);
@@ -394,7 +416,7 @@ export function zgradi(THREE, ctx) {
   const mOsnF = ploskevMat("#5C8BF2", THREE.FrontSide), mOsnB = ploskevMat("#3E5DA6", THREE.BackSide);
   const mPlF = ploskevMat("#E8973A", THREE.FrontSide), mPlB = ploskevMat("#9A6428", THREE.BackSide);
   // [material, barva neprosojno, barva steklo]
-  const BARVE = ink ? [[mOsnF, "#739b95", "#89b2ab"], [mOsnB, "#4e706d", "#6e8f89"], [mPlF, "#d3a05f", "#e7bb80"], [mPlB, "#a97845", "#c59768"]] : [[mOsnF, "#5C8BF2", "#A9C6FF"], [mOsnB, "#3E5DA6", "#5D7BC0"], [mPlF, "#E8973A", "#FFD39A"], [mPlB, "#9A6428", "#B58955"]];
+  const BARVE = ink ? [[mOsnF, "#b8b8ac", "#89b2ab"], [mOsnB, "#8d9087", "#6e8f89"], [mPlF, "#c7b9a0", "#e7bb80"], [mPlB, "#9d8e77", "#c59768"]] : [[mOsnF, "#5C8BF2", "#A9C6FF"], [mOsnB, "#3E5DA6", "#5D7BC0"], [mPlF, "#E8973A", "#FFD39A"], [mPlB, "#9A6428", "#B58955"]];
   const mDuh = new THREE.MeshBasicMaterial({ color: "#AFC4FF", transparent: true, opacity: 0.1, depthWrite: false, side: THREE.FrontSide, clippingPlanes: duhKlipi });
   const mRob = new THREE.MeshStandardMaterial({ color: ink ? "#211914" : "#F1F4FF", roughness: ink ? 1 : 0.35, metalness: ink ? 0 : 0.05, transparent: true, opacity: 1 });
   // skrite robove rišemo črtkano (črtice sestavimo sami, neodvisno od gonilnika)
@@ -1215,7 +1237,7 @@ export function zgradi(THREE, ctx) {
     };
     h.clearRect(0, 0, TS, TS);
     const OD = TS * 4; // senco narišemo z zamikom, obris pa izven platna (shadowBlur deluje v vseh brskalnikih)
-    for (const [samoStik, blur, alfa] of [[false, 22, 0.42], [true, 6, 0.38]]) {
+    for (const [samoStik, blur, alfa] of (ink ? [[false, 28, 0.20], [false, 12, 0.25], [true, 3, 0.43]] : [[false, 22, 0.42], [true, 6, 0.38]])) {
       obris(samoStik);
       h.save(); h.shadowColor = `rgba(0,0,0,${alfa})`; h.shadowBlur = blur; h.shadowOffsetX = OD; h.drawImage(obrisPlatno, -OD, 0); h.restore();
     }
