@@ -1,5 +1,5 @@
-// Spodnja vrstica z zavihki: sistemska (iOS Liquid Glass, Android Material), v istem vrstnem redu in z
-// enakimi ikonami kot spletna aplikacija na telefonu (public/index.html #tabbar): Učna pot, Uči se (Učbenik,
+// Sistemski zavihki z risbami iz public/folio/stamps.svg in enakim vrstnim redom
+// kot spletna aplikacija na telefonu (public/index.html #tabbar): Učna pot, Uči se (Učbenik,
 // Laboratorij, 3D svet), Inštruktor, nato Skeniraj na mestu spletnih Tekmovanj ali NPZ/mature (ju aplikacija
 // brez povezave nima), Jaz.
 import React from "react";
@@ -13,23 +13,23 @@ export default function TabLayout() {
   return (
     <NativeTabs tintColor={th.accent}>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Icon sf={{ default: "map", selected: "map.fill" }} md="map" />
+        <NativeTabs.Trigger.Icon src={require("../../../assets/folio/map.png")} renderingMode="original" />
         <NativeTabs.Trigger.Label>{t("nav.path")}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="textbook">
-        <NativeTabs.Trigger.Icon sf={{ default: "graduationcap", selected: "graduationcap.fill" }} md="school" />
+        <NativeTabs.Trigger.Icon src={require("../../../assets/folio/book.png")} renderingMode="original" />
         <NativeTabs.Trigger.Label>{t("nav.learn")}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="tutor">
-        <NativeTabs.Trigger.Icon sf={{ default: "message", selected: "message.fill" }} md="chat" />
+        <NativeTabs.Trigger.Icon src={require("../../../assets/folio/tutor.png")} renderingMode="original" />
         <NativeTabs.Trigger.Label>{t("nav.chat")}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="scan">
-        <NativeTabs.Trigger.Icon sf={{ default: "camera.viewfinder", selected: "camera.viewfinder" }} md="document_scanner" />
+        <NativeTabs.Trigger.Icon src={require("../../../assets/folio/camera.png")} renderingMode="original" />
         <NativeTabs.Trigger.Label>{t("mob.scan")}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="me">
-        <NativeTabs.Trigger.Icon sf={{ default: "person", selected: "person.fill" }} md="person" />
+        <NativeTabs.Trigger.Icon src={require("../../../assets/folio/profile.png")} renderingMode="original" />
         <NativeTabs.Trigger.Label>{t("nav.me")}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
     </NativeTabs>

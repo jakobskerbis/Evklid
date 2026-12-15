@@ -51,7 +51,7 @@ test("Folio is the final app stylesheet and remains in first-paint styles", () =
   const links = [...read("public/index.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   assert.equal(links.at(-1), "folio.css");
   assert.match(read("server/jedro/vstopna-stran.js"), /PRVI_IZRIS = \[[^\]]*"folio\.css"/);
-  assert.match(rules, /--folio-revision: 4;/);
+  assert.match(rules, /--folio-revision: 5;/);
 });
 test("Folio study index retains actual actions, state and visible keyboard targets", () => {
   const markup = read("public/zacetna.js");
@@ -84,4 +84,37 @@ test("Folio 4 reuses the full mathematical solid viewer and releases it when hid
   assert.match(rules, /--folio-key-bed: #2b2420/);
   const links = [...read("public/kalkulator.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   assert.equal(links.at(-1), "folio.css");
+});
+
+test("Folio 5 ships the local ink plates and a complete set of tab drawings", () => {
+  const sources = new Set([...rules.matchAll(/url\("\/folio\/([\w-]+\.svg)"\)/g)].map((m) => m[1]));
+  for (const name of ["stamps", "alps", "edge", "edge-dark", "line", "paper"]) assert.ok(sources.has(name + ".svg"), name);
+  for (const name of sources) {
+    const svg = read("public/folio/" + name);
+    assert.match(svg, /^<svg/);
+    assert.doesNotMatch(svg, /<script|<image|<foreignObject|https?:\/\/(?!www\.w3\.org)/i);
+  }
+  const stamps = read("public/folio/stamps.svg");
+  const tiles = [...rules.matchAll(/--stamp: ([\d.]+)% ([\d.]+)%;/g)].map(([, x, y]) => Math.round(+x / 20) + 6 * Math.round(+y * 3 / 100));
+  assert.deepEqual(tiles, [...Array(24).keys()]);
+  assert.equal((stamps.match(/<g id="/g) || []).length, tiles.length);
+  const tabs = [...read("public/index.html").matchAll(/<button [^>]+data-view="[^"]+"[^>]*><i data-icon="([^"]+)"/g)];
+  assert.ok(tabs.length >= 15);
+  for (const [, name] of tabs) assert.ok(rules.includes(`[data-i="${name}"]`), name);
+  const loader = read("public/icons.js").split("  let stamps;")[1].split("\n}")[0];
+  assert.ok(loader.includes("stamps.onload") && loader.includes("stamps.onerror"));
+  assert.ok(read("scripts/slike/build-icons.js").includes(loader), "regeneration preserves the offline fallback");
+});
+
+test("Native tabs use bundled 1x and 3x illustrations without changing destinations", () => {
+  const tabs = read("mobile/src/app/(tabs)/_layout.tsx");
+  assert.deepEqual([...tabs.matchAll(/<NativeTabs.Trigger name="(\w+)"/g)].map((m) => m[1]), ["index", "textbook", "tutor", "scan", "me"]);
+  for (const name of ["map", "book", "tutor", "camera", "profile"]) {
+    assert.ok(tabs.includes("assets/folio/" + name + ".png"));
+    for (const [suffix, size] of [["", 25], ["@3x", 75]]) {
+      const file = readFileSync(new URL(`mobile/assets/folio/${name}${suffix}.png`, root));
+      assert.equal(file.readUInt32BE(16), size);
+      assert.equal(file.readUInt32BE(20), size);
+    }
+  }
 });

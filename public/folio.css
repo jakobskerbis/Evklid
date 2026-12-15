@@ -6,8 +6,8 @@
   :root:is([data-style="cist"], :not([data-style])) {
     --radius: 6px;
     --radius-sm: 4px;
-    --folio-head: "Nunito Variable", "Nunito", Georgia, sans-serif;
-    --folio-revision: 4;
+    --folio-head: Georgia, "Iowan Old Style", "DejaVu Serif", serif;
+    --folio-revision: 5;
     --folio-detail: #92372c;
     --folio-ink: var(--text);
     --shadow: none;
@@ -717,4 +717,429 @@
     .tl-telesa .folio-solids-host > .k3 > .k3-spodaj { min-width: 0; }
   }
 
+}
+
+/* Folio 5. The same paper and pen for the shell, lazy views and standalone pages.
+   All new paint stays off the print surface and out of forced-colour mode.
+   Nine-slice borders use the existing border box, even around a moving window. */
+@media screen and (forced-colors: none) {
+  :root:is([data-style="cist"], :not([data-style])) {
+    --folio-rule: color-mix(in srgb, var(--text) 52%, var(--border));
+    --folio-edge: url("/folio/edge.svg");
+    --folio-grain: url("/folio/paper.svg");
+    --folio-stroke: url("/folio/line.svg");
+    --folio-corners: 4px 9px 5px 8px / 8px 4px 9px 5px;
+    --folio-oval: 48% 52% 46% 54% / 54% 46% 52% 48%;
+    --folio-hatch: repeating-linear-gradient(123deg, transparent 0 3px, color-mix(in srgb, var(--text) 8%, transparent) 3px 4px);
+    --folio-type: "Courier New", "Liberation Mono", ui-monospace, monospace;
+    --shadow-lg: 3px 4px 0 color-mix(in srgb, var(--text) 28%, transparent);
+  }
+  :root.dark:is([data-style="cist"], :not([data-style])) {
+    --folio-edge: url("/folio/edge-dark.svg");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-style]) body:not(.calc-page) { --folio-edge: url("/folio/edge-dark.svg"); }
+  }
+  :root.lite:is([data-style="cist"], :not([data-style])) {
+    --folio-grain: none;
+    --folio-edge: none;
+    --folio-stroke: none;
+  }
+
+  /* Keep these rules together so switching to another saved style undoes them
+     immediately, including in dialogs attached directly to body. */
+  :root:is([data-style="cist"], :not([data-style])) {
+    & body, & .sidebar, & .messages, & .gc-panel, & .zv-knjiznica, & .k3-hub {
+      background-image: var(--folio-grain);
+    }
+    & :is(h1, .view h2, .doc h2, .land h2, .land h3, .empty p.big, .set-grp-head b,
+           .me-name, .gm-title, .okno-title, .mkt-name, .zv-naslov, .k3-kartica b) {
+      font-family: var(--folio-head);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -.025em;
+    }
+    & :is(.view.narrow, .doc, .auth-box, .zv-knj-glava, .land-sec, .k3-hub-vrh) > :is(h1, h2):not(.sr-only) {
+      background: var(--folio-stroke) left bottom / min(145px, 42%) 6px no-repeat;
+      padding-block-end: 10px;
+      overflow-wrap: anywhere;
+    }
+    &:dir(rtl) :is(.view.narrow, .doc, .auth-box, .zv-knj-glava, .land-sec, .k3-hub-vrh) > :is(h1, h2) {
+      background-position: right bottom;
+    }
+    & :is(.eyebrow, .land-eyebrow, .scan-label, .qs-title, .pm-label, .k3-nadnaslov, .fc-side) {
+      font-family: var(--folio-type);
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    & :is(.topbar, .tabbar, .mkt-top, .chat-head, .calc-top, .go-head, .sc-bar, .gc-bar,
+           .okno-head, .pad-head, .pv-bar, .kv-head, .zv-glava, .zv-orodja, .zv-n-glava,
+           .zv-prepis-glava, .k3-model-vrh, .mk-vrh, .a3-list-vrh) {
+      background-image: var(--folio-grain), var(--folio-hatch);
+      background-size: auto, 100% 5px;
+      background-repeat: repeat, no-repeat;
+      background-position: 0 0, bottom;
+      border-block-end-color: currentColor;
+    }
+    & .tabbar { background-position: 0 0, top; border-block-start-color: var(--text); }
+    & .topbar .tabs .tab.active, & .tabbar .tab.active {
+      background: var(--folio-stroke) center bottom / 92% 5px no-repeat, var(--accent-soft);
+      border-radius: var(--folio-corners);
+      box-shadow: none;
+    }
+    & .tabbar .tab.active { border-block-start-color: transparent; }
+    & :is(.pm-avatar, .me-avatar, .land-ic, .land-gar-ic, .lc-ic, .stat-ic, .session-icon, .gm-card-ic, .scan-shutter, .scan-shutter span) {
+      border-radius: var(--folio-oval);
+      box-shadow: inset 0 0 0 1.4px var(--folio-rule), 1px 2px 0 var(--folio-rule);
+    }
+    & .tabbar .tab.active svg.i { background-color: transparent; }
+    & :is(.tab, .list-row, .pm-item, .dd-opt, .seg button, .idea, .tb-topic, .lr-text, .btn-secondary,
+           .zv-gumb, .gm-btn, .icon-only, .icon-btn, .ghost, .fc-set, .gc-btn, .k3-izbor, .k3-iskalnik,
+           .k3-pill, .a3-pill, .k3-stikalo, .a3-meni-vrsta, .sch-lesson, .sch-day, .zb-tile, .zb-card) {
+      border-radius: var(--folio-corners);
+    }
+    & :is(.card, .land-trust, .land-cta, .land-gar, .form fieldset, .list-card, .dd-list, .overlay-card,
+           .contest-card, .news-card, .sch-weekbox, .kv-card, .lab-bench, .lab-vod, .uci-3d-card,
+           .gm-card, .fc-face, .tl-card, .un-card, .zv-zvezek, .zv-okence, .gc-pop, .fx-pop, .tour-card) {
+      border-radius: var(--folio-corners);
+      border-color: color-mix(in srgb, var(--text) 24%, var(--border));
+    }
+    /* Full ink contour for the outer sheet. Inner cards and live feedback keep
+       their own semantic fills, progress values and correct/incorrect colours. */
+    & :is(.land-demo, .mkt-chat, .land-level, .land-proof, .land-feat, .auth-box > .card, .doc > .card, .auth-brand, .lock-card, .me-head,
+           .set-grp, .list-card, .pilot-card, .contest-card, .news-card, .sch-weekbox, .league-hero,
+           .gm-card, .fc-face, .scan-cam, .kv-lobby, .lab-vod, .tl-card, .un-card, .zv-zvezek,
+           .overlay-card, .quick-pop, .profile-pop, .usage-pop, .dd-list, .tour-card, .fx-pop,
+           .okno, .gc-pop, .sc-panel, .zv-okence, .pad, .mn-okno, .toast),
+    & #path-content > .folio-index-intro, & #view-path .hero {
+      border-image: var(--folio-edge) 9 / 9px / 0 stretch;
+      box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 22%, transparent);
+    }
+    & :is(.list-card, .me-head, .auth-box > .card, .doc > .card, .auth-brand, .land-demo, .news-card, .set-grp, .fc-face, .sch-weekbox, .zv-zvezek, .tl-card, .un-card) {
+      background-image: var(--folio-grain);
+    }
+    & :is(.set-grp-head, .list-row, .dd-opt, .pm-item, .sch-h, .tc-h, .kv-foot, .fc-bar, .task-top,
+           .tb-part-head, .lab-group > h2, .uci-3d-area > h2, .zv-knj-gumbi, .zv-trak, .sc-h-row) {
+      border-block-end-style: dashed;
+      border-block-end-width: 1px;
+      border-block-end-color: var(--border);
+    }
+    & :is(.list-row, .dd-opt, .pm-item):last-child { border-block-end-width: 0; }
+    & :is(.dd-opt.active, .pm-item[aria-checked="true"], .list-row[aria-current="page"], .side-active, #conversation-list li.active) {
+      background-color: var(--accent-soft);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    & :is(.primary, .btn-primary, .mkt-cta, .secondary, button.danger, .choice-btn, button.idea,
+           .lp-opt, .fc-set, .tb-step-btn, .lab-start, .open-btn, .scan-side, .gc-q, .gc-chip, .sc-ex,
+           .fm-item, .tl-pick, .sk-step-btn, .pad-tabs button, .zv-izbira, .zv-prip-gumb, .a3-pill.a3-glavni) {
+      border-radius: var(--folio-corners);
+      box-shadow: inset 0 0 0 1px var(--folio-rule), 1px 2px 0 var(--folio-rule);
+    }
+    & :is(button.primary, .btn-primary, .mkt-cta, button.danger):not(:disabled) {
+      box-shadow: inset 0 0 0 1.4px var(--text), inset 0 0 0 3px rgb(255 246 209 / .21), 2px 3px 0 var(--text);
+    }
+    & :is(button.primary, button.secondary, .btn-primary, .btn-secondary, .mkt-cta, button.danger, .idea, .lp-opt,
+           .choice-btn, .lab-start, .sc-ex, .gc-q, .scan-side, .fc-set, .zv-izbira):active:not(:disabled) {
+      box-shadow: inset 0 0 0 2px currentColor;
+    }
+    & :is(.seg, .seg > button, .chip-row > button, .chip-row > a) { border-radius: var(--folio-corners) !important; }
+    & .seg { box-shadow: inset 0 0 0 1px var(--folio-rule); }
+    & .seg > button:is(.active, .on, [aria-selected="true"], [aria-pressed="true"]) {
+      background-image: var(--folio-stroke) !important;
+      background-position: bottom !important;
+      background-size: 87% 4px !important;
+      background-repeat: no-repeat !important;
+      font-weight: 800;
+    }
+    & :is(.form, .inline, .tb-search, .answer-row, .scan-input-row, .report-box, .fb-form, .fc-form,
+           .dd-search, .tl-field, .tl-search, .fm-search, .zv-iskanje, .auth-box, .doc) :is(input:not([type]), input[type="text"],
+           input[type="search"], input[type="number"], input[type="email"], input[type="password"], input[type="date"], textarea, select),
+    & :is(.dd-btn, #path-select, .sc-format, .zv-kazalo-vnos, .zv-prepis-vnos, .zv-oznaka-vnos, .work-text) {
+      border-radius: 7px 3px 6px 4px / 4px 8px 3px 6px;
+      box-shadow: inset 0 -1.5px 0 var(--folio-rule);
+    }
+    & :is(.form, .inline, .auth-box, .answer-row, .tb-search, .scan-input-row, .fc-form, .fb-form, .doc)
+      :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"], [type="color"]):focus-visible,
+    & :is(.dd-btn, .sc-format, .work-text):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    & :is(.switch, .okno-btn) { border-radius: var(--folio-corners); }
+    & :is(.k3-krog, .a3-krog) { border-radius: var(--folio-oval); }
+    & :is(.form, .inline, .check-row, .check, .form-actions) input:is([type="checkbox"], [type="radio"]) { accent-color: var(--accent); }
+
+    & :is(.pm-item, .dd-opt):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -3px;
+    }
+    & :is(.banner, .chat-off, .scan-warn, .wait-note) {
+      background-image: var(--folio-grain);
+      box-shadow: inset 0 -1px 0 currentColor;
+    }
+    & :is(.form-error, .fc-err, .tl-err, .rep-err, .sch-err):not(:empty) {
+      border-inline-start: 3px double currentColor;
+      padding-inline-start: 8px;
+    }
+    & :is(.goal-chip, .pill, .goal-line, .level-card, .chip-btn, .plan, .credit-pack, .order-row, .order-ctl input,
+           .tc-table, .tc-add, .tc-warn, .scan-step-n, .chat-off, .lp-opt, .tk-pop, .fx-sheet, .boot-down .card) {
+      border-radius: var(--folio-corners);
+    }
+    & .okno.front .okno-head { box-shadow: inset 0 -2px 0 var(--accent); }
+    & .set-grp > .card, & .list-card > .card { border-image: none; box-shadow: none; }
+
+    /* Frontispiece and landing example. Leave the registration links first. */
+    & .auth-brand {
+      color: var(--text);
+      background: var(--folio-grain), var(--surface);
+    }
+    & .auth-brand .brand-name { font-family: var(--folio-head); color: var(--text); font-style: italic; }
+    & .auth-brand .brand-name span { color: var(--accent); }
+    & .auth-brand .logo { background: var(--hero-a); border-radius: var(--folio-oval); }
+    &:not(.lite) .auth-brand::after {
+      content: "";
+      width: 100%;
+      aspect-ratio: 490 / 131;
+      background: url("/folio/alps.svg") center bottom / contain no-repeat;
+    }
+    & .land-hero {
+      background: var(--folio-grain), var(--surface);
+      color: var(--text);
+      border: 2px solid var(--folio-rule);
+      border-radius: var(--folio-corners);
+      border-image: var(--folio-edge) 9 / 9px;
+      box-shadow: 3px 4px 0 var(--folio-rule);
+    }
+    & .land-hero h1 { color: var(--text); letter-spacing: -.04em; }
+    & .land-hero :is(.land-eyebrow, .land-login a, .land-price a) { color: var(--accent); opacity: 1; }
+    & .land-hero .land-actions a.btn-primary { background: var(--accent); color: var(--accent-text); }
+    & .land-hero .land-actions a.btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--text); }
+    & .land-hero a:focus-visible { outline-color: var(--accent); }
+    & .land-demo { background-color: var(--bg); }
+    & .land-demo figcaption { border-color: var(--folio-rule); }
+    &:not(.lite) .land-demo::before, &:not(.lite) .doc > h1:first-child::before {
+      content: "";
+      display: block;
+      width: min(100%, 490px);
+      aspect-ratio: 490 / 131;
+      margin: 0 auto 12px;
+      background: url("/folio/alps.svg") center bottom / contain no-repeat;
+    }
+    & :is(.mkt-foot, .land-foot, .odstop-foot) { border-block-start: 3px double var(--folio-rule); padding-block-start: 10px; }
+    & :is(.doc, .about, .tc-table) :is(th, summary), & .form legend { font-weight: 800; }
+
+    /* Study desk, exercises, flashcards and notebook library. Do not select
+       the notebook sheet or canvas, answer status colours or selectable inks. */
+    & #path-content > .folio-index-intro {
+      background-image: var(--folio-grain), var(--folio-hatch);
+      background-size: auto, 100% 8px;
+      background-position: 0 0, bottom;
+      background-repeat: repeat, no-repeat;
+    }
+    & .folio-index-art { height: auto; }
+    @media (min-width: 1000px) and (hover: hover) {
+      /* A real grid cell keeps the drawing clear of long chapter names. */
+      &:not(.lite) body:not(.docked, .pad-open, .tk-open) > #view-path:not(.in-okno) #path-content > .folio-index-intro {
+        grid-template-columns: minmax(0, 1fr) min(32%, 390px) clamp(88px, 12vw, 140px);
+      }
+      &:not(.lite) body:not(.docked, .pad-open, .tk-open) > #view-path:not(.in-okno) #path-content > .folio-index-intro::before {
+        content: "";
+        grid-column: 2;
+        grid-row: 1;
+        aspect-ratio: 490 / 131;
+        width: 100%;
+        background: url("/folio/alps.svg") center / contain no-repeat;
+      }
+    }
+    & .folio-index-progress { border-radius: var(--folio-corners); overflow: hidden; }
+    & .folio-index-progress::-webkit-progress-bar { background-color: var(--surface-2); box-shadow: inset 0 0 0 1px var(--folio-rule); }
+    & .folio-index-progress::-webkit-progress-value { background: var(--folio-hatch), var(--accent); }
+    & :is(.tp-bar, .lvl-bar, .pn-bar, .zb-bar, .kv-bar, .score-bar, .fc-progress, .check-bar, .lab-vod-proga) {
+      border-radius: 2px 5px 3px 4px;
+      background-image: var(--folio-hatch);
+    }
+    & :is(.task, .fc-face, .fc-start, .scan-answer, .solution, .feedback, .kv-opt, .choice, .tb-opt,
+           .sch-g-cell, .zb-slot, .gm-item, .gm-item-btn, .style-card, .task-data, .report-box, .hint-box, .fb-card) {
+      border-radius: var(--folio-corners);
+    }
+    & :is(.tb-topic, .lab-card-head, .uci-3d-card, .uci-3d-veja, .gm-item, .fc-row-btns, .sch-card-head, .kv-qn, .tc-body, .zv-knj-glava) {
+      text-underline-offset: .22em;
+    }
+    & :is(.tb-num, .gm-card-ic, .zv-vrsta-ikona, .uci-3d-veja-ikona, .k3-veja-ikona, .unit .node-dot, .zb-thumb) {
+      border-radius: var(--folio-oval);
+    }
+    & :is(.uci-3d-veja-ikona, .k3-veja-ikona, .k3-zvezda-ic) {
+      box-shadow: inset 0 0 0 2px currentColor, inset 0 0 0 5px var(--folio-rule);
+    }
+    & :is(.zv-gumb, .zv-n-gumb, .zv-slog-gumb, .zv-izbor-gumb, .zv-izbira, .zv-prip-gumb, .zv-element-izbira) {
+      border-radius: var(--folio-corners);
+    }
+    & :is(.zv-gumb, .zv-n-gumb, .zv-slog-gumb, .zv-prip-gumb, .icon-btn, .gc-btn, .okno-btn)[aria-pressed="true"] {
+      box-shadow: inset 0 -3px 0 currentColor;
+    }
+    /* The conversation remains an open writing surface. */
+    & .messages {
+      background-image: var(--folio-grain), repeating-linear-gradient(transparent 0 30px, color-mix(in srgb, var(--muted) 9%, transparent) 30px 31px);
+    }
+    & :is(.msg.assistant, .land-msg.tutor) {
+      border: 1px solid var(--folio-rule);
+      border-image: var(--folio-edge) 9 / 8px;
+      border-radius: var(--folio-corners);
+      box-shadow: 1px 2px 0 var(--border);
+    }
+    & :is(.msg.user, .land-msg.me) {
+      border-radius: 11px 5px 4px 9px / 5px 10px 4px 9px;
+      box-shadow: inset 0 0 0 1px var(--text), 2px 2px 0 var(--text);
+    }
+    &:not(.lite) .empty .tutor-avatar.big, &:not(.lite) .msg.assistant::before {
+      background: #f4e3bf url("/folio/compass.svg") center / contain no-repeat;
+      border-radius: var(--folio-oval);
+      box-shadow: inset 0 0 0 1.5px #432e22, 1px 2px 0 var(--folio-rule);
+    }
+    &:not(.lite) .empty .tutor-avatar.big svg.i { opacity: 0; }
+    &:not(.lite) .msg.assistant::after { content: none; }
+    & .composer-row { border-color: var(--folio-rule); border-block-start-style: dashed; }
+    & .composer-row:focus-within { border-block-start: 2px solid var(--accent); }
+    & .composer textarea, & .sc-input, & .sc-h-note { font-family: var(--folio-type); }
+    & :is(.sc-screen, .sc-entry, .sc-h-row, .gc-list, .gc-pop, .sc-panel, .sc-consts, .gc-use, .tl-body, .fm-body) {
+      background-image: var(--folio-grain);
+    }
+    & .sc-history {
+      background-image: linear-gradient(90deg, transparent 16px, rgb(192 88 60 / .35) 16px 17px, transparent 17px),
+        repeating-linear-gradient(transparent 0 30px, color-mix(in srgb, var(--text) 8%, transparent) 30px 31px);
+    }
+    & .sc-entry { border-top: 3px double var(--folio-paper-border); }
+    & .sc-empty { font-family: var(--folio-type); }
+    & .sc-keys, & .tk {
+      background-color: #2b2420;
+      background-image: repeating-linear-gradient(124deg, transparent 0 4px, rgb(236 198 139 / .06) 4px 5px);
+      box-shadow: inset 0 2px 0 #af8d56, inset 0 4px 0 #17110e;
+    }
+    & .tk {
+      --tk-key: #fff2d6;
+      --tk-fn: #e3c893;
+      --tk-board: #2b2420;
+      --tk-ink: #322319;
+      --tk-dim: #f6e5c4;
+      color: var(--tk-dim);
+      border-top-color: #17110e;
+    }
+    & .tk :is(.tk-tab, .tk-hide, .tk-moje-hint) { color: var(--tk-dim); }
+    & .tk :is(.tk-chip, .tk-subtab) { border-radius: var(--folio-corners); background: #f9eacf; color: #38291e; border-color: #ae884d; }
+    & .tk .tk-chip.unit { color: #842d20; }
+    & .tk .tk-tab.on, & .tk .tk-subtab.on { background: #ffedc7; color: #842d20; box-shadow: inset 0 -3px 0 #c1613e; }
+    & .tk .tk-k:not(.letter), & .sc .sc-key, & .sc .sc-mk {
+      border-radius: 46% 49% 45% 48% / 33% 34% 39% 37%;
+      box-shadow: inset 0 0 0 1px #805d31, inset 0 0 0 2px #fff9e6, inset 0 -3px 0 #bc9a65, 0 2px 0 #100e0b;
+      font-weight: 700;
+    }
+    & .tk .tk-k:not(.letter) { color: var(--tk-ink); background: var(--tk-key); }
+    & .tk .tk-k.fn { background: var(--tk-fn); }
+    & .tk .tk-k.dig { background: #fffaf0; }
+    & .tk .tk-k .tk-v { color: #64503a; }
+    & .tk .tk-k.moje.del { color: #92281e; }
+    & .tk .tk-k.letter { color: var(--tk-dim); border-color: #dfc798; }
+    & .tk .tk-k.letter.on { color: var(--tk-ink); background: var(--tk-fn); }
+    & .tk .tk-k:is(.go, .shift.on), & .sc .sc-key:is(.eq, [aria-expanded="true"], .second[aria-pressed="true"]) {
+      background: #8c3428; color: #fff8e9;
+      box-shadow: inset 0 0 0 1px #dca765, inset 0 -3px 0 #561d15, 0 2px 0 #130d09;
+    }
+    & .tk .tk-k.shift.lock { box-shadow: inset 0 0 0 1px #ffedc7, inset 0 -5px 0 #ffedc7; }
+    & .tk-rows[data-layer="abc"] .tk-k:not(.fn, .go, .space), & .sc .sc-key.digit, & .tk .tk-prev {
+      font-family: var(--folio-type);
+      border-radius: var(--folio-oval);
+    }
+    & .tk .tk-k:is(.word, .space, .dej, .txt), & .sc .sc-mk { border-radius: 8px 11px 7px 10px; }
+    & .sc .sc-mk { background: #fff2d6; color: #33251b; }
+    & .tk .tk-k:is(.down, :active), & .sc :is(.sc-key, .sc-mk):is(.down, :active) {
+      box-shadow: inset 0 2px 4px #735327, inset 0 0 0 2px #af8b53;
+    }
+    & .tk :is(.tk-k, .tk-tab, .tk-hide, .tk-chip, .tk-subtab):focus-visible,
+    & .sc .sc-key:focus-visible {
+      outline: 2px solid #ffc867;
+      outline-offset: 1px;
+    }
+    & .sc .sc-mk:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    /* The 3D stage keeps its own camera, scientific textures and native labels. */
+    & .k3 {
+      --folio-edge: url("/folio/edge-dark.svg");
+      --folio-rule: #bca27b;
+    }
+    & .k3 :is(.k3-kartica, .k3-info, .k3-zvezda, .k3-list, .k3-izbor-seznam, .a3-kartica, .a3-list, .a3-meni, .mk-sekcija, .mk-izb-okno) {
+      border-image: var(--folio-edge) 9 / 9px;
+      border-radius: var(--folio-corners);
+      box-shadow: 2px 3px 0 rgb(0 0 0 / .48);
+    }
+    & .k3 :is(.k3-spodaj, .k3-kartica-besedilo, .a3-list-telo, .mk-sekcija, .k3-list-vsebina) {
+      background-image: var(--folio-grain);
+    }
+    & .k3 :is(.k3-pill, .a3-pill, .k3-izbor, .k3-iskalnik, .a3-iskanje, .mk-iskanje, .mk-obj, .mk-izb-gumb) {
+      border-radius: var(--folio-corners);
+      border-color: var(--folio-rule);
+    }
+    & .k3 :is(.k3-iskalnik, .a3-iskanje):focus-within { outline: 2px solid var(--k3-accent); outline-offset: 2px; }
+    & .k3 :is(.k3-pill, .a3-pill, .a3-krog, .k3-krog)[aria-pressed="true"] { box-shadow: inset 0 -3px 0 currentColor; }
+  }
+
+  /* The 24 drawings share one request. The original SVG remains in place and
+     is restored by the cascade on load failure, style change or high contrast. */
+  :root[data-folio-stamps]:is([data-style="cist"], :not([data-style])) {
+    & [data-i="map"] { --stamp: 0% 0%; }
+    & [data-i="book-open"], & [data-i="graduation-cap"] { --stamp: 20% 0%; }
+    & [data-i="message-circle"] { --stamp: 40% 0%; }
+    & [data-i="scan-line"], & [data-i="camera"] { --stamp: 60% 0%; }
+    & [data-i="calculator"] { --stamp: 80% 0%; }
+    & [data-i="medal"], & [data-i="award"] { --stamp: 100% 0%; }
+    & [data-i="user"] { --stamp: 0% 33.333333%; }
+    & [data-i="clipboard-check"] { --stamp: 20% 33.333333%; }
+    & [data-i="gamepad-2"] { --stamp: 40% 33.333333%; }
+    & [data-i="calendar"], & [data-i="calendar-days"] { --stamp: 60% 33.333333%; }
+    & [data-i="newspaper"] { --stamp: 80% 33.333333%; }
+    & [data-i="chart-column"] { --stamp: 100% 33.333333%; }
+    & [data-i="settings"] { --stamp: 0% 66.666667%; }
+    & [data-i="trophy"] { --stamp: 20% 66.666667%; }
+    & [data-i="message-square-heart"] { --stamp: 40% 66.666667%; }
+    & [data-i="notebook-pen"] { --stamp: 60% 66.666667%; }
+    & [data-i="flask-conical"] { --stamp: 80% 66.666667%; }
+    & [data-i="box"] { --stamp: 100% 66.666667%; }
+    & [data-i="chart-spline"] { --stamp: 0% 100%; }
+    & [data-i="ruler"] { --stamp: 20% 100%; }
+    & [data-i="atom"] { --stamp: 40% 100%; }
+    & [data-i="timer"] { --stamp: 60% 100%; }
+    & [data-i="smartphone"] { --stamp: 80% 100%; }
+    & [data-i="pencil"] { --stamp: 100% 100%; }
+
+    & :is(.tab, .ic, .uci-tabs, .calc-modes, .land-ic, .land-gar-ic, .with-icon, .chat-head,
+           .pm-item, .okno-ic, .scan-cam-ic, .scan-side, .composer-row, .topic-top, .k3-zvezda-ic)
+      svg.i:is(
+        [data-i="map"], [data-i="book-open"], [data-i="graduation-cap"], [data-i="message-circle"],
+        [data-i="scan-line"], [data-i="camera"], [data-i="calculator"], [data-i="medal"], [data-i="award"],
+        [data-i="user"], [data-i="clipboard-check"], [data-i="gamepad-2"],
+        [data-i="calendar"], [data-i="calendar-days"], [data-i="newspaper"], [data-i="chart-column"],
+        [data-i="settings"], [data-i="trophy"], [data-i="message-square-heart"],
+        [data-i="notebook-pen"], [data-i="flask-conical"], [data-i="box"],
+        [data-i="chart-spline"], [data-i="ruler"], [data-i="atom"],
+        [data-i="timer"], [data-i="smartphone"], [data-i="pencil"]
+      ) {
+      background-image: url("/folio/stamps.svg");
+      background-size: 600% 400%;
+      background-position: var(--stamp);
+      background-repeat: no-repeat;
+      stroke: transparent;
+      fill: none;
+      padding: 0;
+      border-radius: 0;
+      transition: none;
+    }
+  }
+  /* Reserve the same boxes before and after the sheet arrives. */
+  :root:is([data-style="cist"], :not([data-style])) {
+    & .tabbar .tab svg.i { padding: 2px; width: 30px; height: 30px; }
+    & .topbar .tab svg.i { width: 1.48em; height: 1.48em; }
+    & :is(.list-row .ic, .set-grp-head .ic, h1.with-icon) > svg.i {
+      width: 32px;
+      height: 32px;
+    }
+    & .land-ic { background: none; box-shadow: none; }
+    & .land-ic svg.i { width: 42px; height: 42px; }
+  }
 }

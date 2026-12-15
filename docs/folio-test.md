@@ -88,3 +88,24 @@ Direct calculator preview: `/kalkulator?mode=tools&tool=telesa`. Direct 3D geome
 
 ### Graphite refinement (2026-12-15)
 Folio solids use three density-dependent, antialiased pencil hatch layers, subtle grain, matte desaturated pigments and layered contact shadows. The actual lit surface controls hatch density. Transparent mode and ordinary model rendering remain unchanged. No RTX render or visual validation claimed. The previous CI failure was a stale exact revision assertion (3 instead of 4), corrected without removing the functional assertions.
+
+## Folio 5 — illustrated interface (2026-12-15)
+
+The shared screen stylesheet draws the navigation, menus, fields, buttons,
+dialogs, windows, messages, study and practice views, tools, notebook controls,
+scanner frame, 3D and microscope controls, account, teacher and public pages.
+The Alpine illustration is original. A 6 × 4 SVG sheet supplies the 24 small
+drawings. The existing icon is replaced visually only after the sheet loads.
+Keep the loader in sync with scripts/slike/build-icons.js when regenerating icons.
+The existing Evklid soft keyboard and scientific calculator use the same
+typewriter keys. The system keyboard, formulas, plots, camera and notebook
+content remain under their existing renderers.
+
+Native tabs use five 25 and 75 pixel PNG exports from the same sheet (map,
+book, tutor, camera, profile). Shared native controls use the paper and ink
+theme. Native builds still need device review.
+
+Run node --test test/vmesnik/folio*.test.js with the CI Playwright installation
+for the phone keyboard, theme switch, high contrast, missing sheet and desktop
+calculation. Check the preview on an actual phone and iPad before any merge.
+No production deployment or release of the native app is part of this test.
