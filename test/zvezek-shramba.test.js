@@ -33,6 +33,29 @@ function shramba(dodatno = {}) {
   return { s, stanja, napake, zadnje: () => stanja.at(-1)?.[0] };
 }
 
+test("#539: uspeh starega PUT v pomnilniški vrsti ne izbriše druge kopije", async () => {
+  const { s: a } = shramba();
+  const { s: b } = shramba();
+  let spusti, zacel;
+  const zaceto = new Promise((ok) => (zacel = ok));
+  globalThis.fetch = () => new Promise((ok) => { spusti = ok; zacel(); });
+  const prvi = a.shraniZdaj(77, stran(1));
+  await zaceto;
+  try {
+    streznik([[0, null]]);
+    await b.shraniZdaj(77, stran(1, 2));
+    const prej = (await b.naNapravi(77))[1];
+    assert.equal(prej.vsebina.poteze.length, 2);
+    spusti({ ok: true, status: 200, json: async () => ({ razlicica: 2 }) });
+    await prvi;
+    assert.deepEqual((await a.naNapravi(77))[1], prej);
+  } finally {
+    spusti({ ok: true, status: 200, json: async () => ({ razlicica: 2 }) });
+    await prvi;
+    a.zapri(); b.zapri();
+  }
+});
+
 test("zavrnjena stran (400, 413, 500) ostane na napravi; stanje ni »Shranjeno«; naslednja sprememba jo shrani", async () => {
   for (const [status, koda, pricakovano] of [[400, undefined, "error"], [413, "zvezek_poln", "error"], [500, undefined, "offline"], [0, undefined, "offline"]]) {
     const klici = streznik([[status, { error: "x", code: koda }], [200, { razlicica: 2 }]]);
@@ -92,7 +115,7 @@ test("spor različic: kopija ostane, če nove strani ni bilo mogoče narediti; o
   assert.equal(neuspeh.stanja.at(-1)[1], "zvezek_strani", "razlog je v stanju (ne obvestilo brez gumba)");
   assert.ok((await neuspeh.s.naNapravi(1))[11], "kopija ostane");
   neuspeh.s.zapri();
-  const uspeh = shramba({ obSporu: async (zid, st) => (await uspeh.s.pozabiNaNapravi(zid, st.id), true) });
+  const uspeh = shramba({ obSporu: async () => true });
   await uspeh.s.shraniZdaj(1, stran(12));
   assert.equal(uspeh.zadnje(), "saved");
   assert.equal((await uspeh.s.naNapravi(1))[12], undefined);

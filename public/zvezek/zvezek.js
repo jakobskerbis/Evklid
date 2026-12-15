@@ -366,7 +366,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   for (const st of strani) {
     const l = lokalno[st.id];
     if (!l) continue;
-    // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
+    // Kopija na napravi ostane do potrditve; ob ponovnem pošiljanju ohrani identiteto prebranega osnutka.
     if (l.razlicica === st.razlicica) {
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.predmeti = predmetiIz(l.vsebina);
@@ -375,7 +375,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (lj) st.jz = lj;
       else if (l.vsebina.pj === 1) delete st.jz;
       st.izNaprave = true;
-    } else spori.push({ st, vsebina: l.vsebina });
+    } else spori.push({ st, osnutek: l });
   }
   const samoBranje = c.samoBranje;
   box.innerHTML = `<div class="zv-urejevalnik">
@@ -2550,14 +2550,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (zivoEl.textContent !== besedilo) zivoEl.textContent = besedilo;
     },
     // Strežnik ima novejšo različico strani: njegova ostane, učenčeva postane nova stran za njo (obe kopiji).
-    // Kopija na napravi se pozabi šele, ko je nova stran ustvarjena in njena vsebina zapisana (strežnik ali naprava).
-    async spor(z, st, vsebina) {
+    // Po uspehu pri obnovitvi pogojno pozabimo prebrani osnutek; pri sporu iz PUT to naredi shramba.
+    async spor(z, st, vsebina, osnutek = null) {
       if (z !== zid) return false;
       const i = strani.indexOf(st);
       if (i < 0) return false;
       // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
       await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina), strani[i]?.predloga); // isti papir kot zapis
-      await shramba.pozabiNaNapravi(zid, st.id);
+      if (osnutek) await shramba.pozabiNaNapravi(zid, st.id, osnutek);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
       if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));
       izrisiSlicice();
@@ -2598,8 +2598,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   };
   urejevalnik.stanje("saved");
   // Neshranjeno z naprave gre zdaj na strežnik; spori postanejo nove strani.
-  for (const st of strani) if (st.izNaprave) shramba.shraniKasneje(zid, st);
-  for (const { st, vsebina } of spori) await urejevalnik.spor(zid, st, vsebina).catch(() => {});
+  for (const st of strani) if (st.izNaprave) shramba.shraniKasneje(zid, st, lokalno[st.id]);
+  for (const { st, osnutek } of spori) await urejevalnik.spor(zid, st, osnutek.vsebina, osnutek).catch(() => {});
   // vrnitev iz klepeta (funkcija 10): na stran, s katere je bilo vprašanje
   const k = naStran == null ? -1 : strani.findIndex((x) => x.id === naStran);
   if (k > 0) pogon.pojdiNaStran(k);

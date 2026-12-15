@@ -41,16 +41,57 @@ async function idb(nacin, fn) {
   return new Promise((ok) => {
     try {
       const tr = db.transaction(TRGOVINA, nacin);
-      const r = fn(tr.objectStore(TRGOVINA));
-      tr.oncomplete = () => ok(r?.result);
-      tr.onerror = tr.onabort = () => ok(undefined);
+      fn(tr.objectStore(TRGOVINA));
+      tr.oncomplete = () => ok(true);
+      tr.onerror = tr.onabort = () => ok(false);
     } catch {
-      ok(undefined);
+      ok(false);
     }
   });
 }
-const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : void spomin.set(kljuc, v)));
-const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : void spomin.delete(kljuc)));
+const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : (spomin.set(kljuc, v), true)));
+const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : (spomin.delete(kljuc), true)));
+// Identiteta posamezne kopije, ne strani ali strežniške različice (različna zavihka imata lahko isto različico).
+const novIdZapisa = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16).padStart(8, "0")).join("");
+function enakZapis(a, b) {
+  if (!a || !b || a.razlicica !== b.razlicica) return false;
+  if (a.idZapisa || b.idZapisa) return a.idZapisa === b.idZapisa;
+  // Stare kopije brez ID: sprejmemo samo enako vsebino iste strani in različice.
+  return a.zid === b.zid && a.sid === b.sid && JSON.stringify(a.vsebina) === JSON.stringify(b.vsebina);
+}
+// Preverjanje in sprememba MORATA biti v isti readwrite transakciji. Brez vmesnega await.
+async function vrstaSpremeni(kljuc, pricakovan, novi = null, dovoliManjkajoc = false) {
+  const ustreza = (v) => enakZapis(v, pricakovan) || (dovoliManjkajoc && novi !== null && v === undefined);
+  const db = await baza();
+  if (!db) {
+    if (!ustreza(spomin.get(kljuc))) return false;
+    if (novi) spomin.set(kljuc, novi);
+    else spomin.delete(kljuc);
+    return true;
+  }
+  return new Promise((ok) => {
+    try {
+      const tr = db.transaction(TRGOVINA, "readwrite");
+      const s = tr.objectStore(TRGOVINA);
+      let spremenjen = false;
+      tr.oncomplete = () => ok(spremenjen);
+      tr.onerror = tr.onabort = () => ok(false);
+      const r = s.get(kljuc);
+      r.onsuccess = () => {
+        if (!ustreza(r.result)) return;
+        try {
+          if (novi) s.put(novi, kljuc);
+          else s.delete(kljuc);
+          spremenjen = true;
+        } catch {
+          tr.abort();
+        }
+      };
+    } catch {
+      ok(false);
+    }
+  });
+}
 async function vrstaVse(predpona) {
   const db = await baza();
   if (!db) return [...spomin].filter(([k]) => k.startsWith(predpona)).map(([kljuc, v]) => ({ kljuc, ...v }));
@@ -86,23 +127,23 @@ export async function posljiPredOdjavo(rok = 8000) {
   await pocakaj(Promise.all(shrambe.map((o) => o.predOdjavo().catch(() => {}))), rok / 2);
   const odprtiKljuci = new Set(shrambe.flatMap((o) => o.kljuci()));
   const mreza = new Set(); // ključi, ki niso šli zaradi povezave
-  const poslani = new Set(); // ključi, ki jih je poslala ta zanka (njen izid velja, ne stanje shrambe)
+  const poslani = new Map(); // poslane kopije, ne le ključi
   for (const v of (await pocakaj(vrstaVse(""), ostane())) || []) {
     if (odprtiKljuci.has(v.kljuc) || Date.now() >= konec) continue;
     const [profil, zid, sid] = String(v.kljuc).split(":");
-    poslani.add(v.kljuc);
+    poslani.set(v.kljuc, v);
     try {
       const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ostane()) : undefined;
       const res = await fetch(`/api/students/${profil}/zvezek/${zid}/strani/${sid}`, { method: "PUT", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vsebina: v.vsebina, razlicica: v.razlicica }), signal });
-      if (res.ok) await vrstaBrisi(v.kljuc);
+      if (res.ok) await vrstaSpremeni(v.kljuc, v);
       else if (res.status === 503 && res.headers?.get?.("X-Offline")) mreza.add(v.kljuc);
     } catch {
       mreza.add(v.kljuc);
     }
   }
   const ostale = (await pocakaj(vrstaVse(""), 2000)) || [];
-  const zaradiMreze = (k) => (poslani.has(k) ? mreza.has(k) : shrambe.some((o) => o.mreza(k)));
-  return { ostale: ostale.length, mreza: ostale.length > 0 && ostale.every((v) => zaradiMreze(v.kljuc)) };
+  const zaradiMreze = (v) => enakZapis(poslani.get(v.kljuc), v) ? mreza.has(v.kljuc) : !poslani.has(v.kljuc) && shrambe.some((o) => o.mreza(v.kljuc));
+  return { ostale: ostale.length, mreza: ostale.length > 0 && ostale.every(zaradiMreze) };
 }
 globalThis.evklidZvezekPredOdjavo = posljiPredOdjavo;
 
@@ -148,6 +189,35 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: 1, pt: 1 });
   const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
 
+  // Zadnja kopija tega objekta strani. Zamik, odjava in retry je ne zapišejo znova čez kopijo drugega zavihka.
+  const lokalni = new WeakMap();
+  const zadnjiZapisan = new WeakMap(); // samo potrjen commit ali prebrani osnutek; ne neuspešen poskus
+  function pripravi(zid, stran, obnovljeni = null) {
+    const vsebina = zapis(stran);
+    const ser = JSON.stringify(vsebina);
+    const k = kljuc(zid, stran.id);
+    const prejsnji = lokalni.get(stran);
+    if (!obnovljeni && prejsnji?.ser === ser) {
+      // Napaka IDB ni uspeh: isti posnetek poskusi na napravo znova, ne da bi prepisal drug zavihek.
+      prejsnji.zapisano = prejsnji.zapisano.then(async (uspel) => {
+        if (uspel || lokalni.get(stran) !== prejsnji) return uspel;
+        const v = prejsnji.v;
+        const shranjen = await vrstaSpremeni(k, zadnjiZapisan.get(stran), v, true);
+        if (shranjen) zadnjiZapisan.set(stran, v);
+        return shranjen;
+      });
+      return;
+    }
+    const v = obnovljeni || { vsebina: JSON.parse(ser), razlicica: stran.razlicica, zid, sid: stran.id, idZapisa: novIdZapisa() };
+    const n = { v, ser, zapisano: null };
+    lokalni.set(stran, n);
+    if (obnovljeni) zadnjiZapisan.set(stran, v);
+    n.zapisano = (obnovljeni ? Promise.resolve(true) : vrstaZapisi(k, v)).then((uspel) => {
+      if (uspel) zadnjiZapisan.set(stran, v);
+      return uspel;
+    });
+  }
+
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
   // drugega zavrnil kot spor.
   const veriga = new Map();
@@ -160,6 +230,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     const c = cakajo.get(stran.id);
     if (c) clearTimeout(c.casovnik);
     cakajo.delete(stran.id);
+    pripravi(zid, stran);
     vTeku++;
     const p = (veriga.get(stran.id) || Promise.resolve()).then(() => izvedi(zid, stran));
     veriga.set(stran.id, p);
@@ -169,11 +240,14 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     return p;
   }
   async function izvedi(zid, stran) {
-    const vsebina = zapis(stran);
     const k = kljuc(zid, stran.id);
+    const n = lokalni.get(stran);
+    let v;
     try {
-      // Najprej na napravo: ob zaprtju zavihka ali izpadu povezave stran ne izgine.
-      await vrstaZapisi(k, { vsebina, razlicica: stran.razlicica, zid, sid: stran.id });
+      if (!n) return; // prejšnji člen verige je že shranil zadnjo kopijo
+      await n.zapisano;
+      v = n.v; // poslana kopija je nespremenljiv posnetek
+      const { vsebina } = v;
       // Polna stran (meja strežnika): ne pošljemo, ponudimo novo stran; kopija ostane na napravi.
       if (vsebina.poteze.length > MAX_POTEZ || JSON.stringify(vsebina).length > STRAN_B) {
         zavrnjene.set(stran.id, "zvezek_stran_velika");
@@ -182,21 +256,37 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
         return;
       }
       stanje();
-      const r = await klic(`/${zid}/strani/${stran.id}`, { method: "PUT", body: { vsebina, razlicica: stran.razlicica } });
+      const r = await klic(`/${zid}/strani/${stran.id}`, { method: "PUT", body: { vsebina, razlicica: v.razlicica } });
       stran.razlicica = r.razlicica;
       caka.delete(stran.id);
       zavrnjene.delete(stran.id);
       // Medtem nova sprememba: zapis na napravi ostane za naslednje shranjevanje, a z novo različico (sicer bi ga
       // ob naslednjem odprtju, npr. po zaprtem zavihku, šteli za spor in podvojili stran).
-      if (!cakajo.has(stran.id)) await vrstaBrisi(k);
-      else await vrstaZapisi(k, { vsebina: zapis(stran), razlicica: r.razlicica, zid, sid: stran.id });
+      const naslednji = lokalni.get(stran);
+      if (naslednji === n) lokalni.delete(stran);
+      else if (naslednji?.v.razlicica === v.razlicica) {
+        const prejsnji = naslednji.v;
+        const novi = { ...prejsnji, razlicica: r.razlicica, idZapisa: novIdZapisa() };
+        naslednji.v = novi;
+        naslednji.zapisano = naslednji.zapisano.then(() => vrstaSpremeni(k, prejsnji, novi)).then((uspel) => {
+          if (uspel) zadnjiZapisan.set(stran, novi);
+          return uspel;
+        });
+        await naslednji.zapisano;
+      }
+      await vrstaSpremeni(k, v);
     } catch (e) {
       if (zaPonovno(e)) caka.set(stran.id, zid);
       else if (e.status === 409 && e.code === "zvezek_razlicica") {
         // Spor različic: obSporu shrani učenčevo vsebino kot novo stran in šele nato pozabi to kopijo.
         try {
-          if (!(await obSporu(zid, stran, vsebina))) zavrnjene.set(stran.id, "zvezek_razlicica");
-          else zavrnjene.delete(stran.id);
+          if (!(await obSporu(zid, stran, v.vsebina))) zavrnjene.set(stran.id, "zvezek_razlicica");
+          else {
+            await vrstaSpremeni(k, v);
+            if (lokalni.get(stran) === n) lokalni.delete(stran);
+            caka.delete(stran.id);
+            zavrnjene.delete(stran.id);
+          }
         } catch (e2) {
           if (zaPonovno(e2)) caka.set(stran.id, zid);
           else zavrnjene.set(stran.id, e2.code || "other");
@@ -212,7 +302,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       stanje();
     }
   }
-  function shraniKasneje(zid, stran) {
+  function shraniKasneje(zid, stran, obnovljeni = null) {
     if (brisem.has(stran.id)) return void brisem.set(stran.id, { zid, stran });
     zive.set(stran.id, { stran, zid });
     zavrnjene.delete(stran.id); // nova vsebina: nov poskus
@@ -220,7 +310,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     if (c) clearTimeout(c.casovnik);
     cakajo.set(stran.id, { stran, zid, casovnik: setTimeout(() => shraniZdaj(zid, stran), ZAMIK) });
     // Na napravo takoj (brez čakanja na zamik): zapis v IndexedDB je poceni.
-    vrstaZapisi(kljuc(zid, stran.id), { vsebina: zapis(stran), razlicica: stran.razlicica, zid, sid: stran.id });
+    pripravi(zid, stran, obnovljeni);
     stanje();
   }
   async function izprazni() {
@@ -256,7 +346,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
         }
         try {
           await klic(`/${zid}/strani/${sid}`, { method: "PUT", body: { vsebina: v.vsebina, razlicica: v.razlicica } });
-          await vrstaBrisi(v.kljuc);
+          await vrstaSpremeni(v.kljuc, v);
           caka.delete(sid);
         } catch (e) {
           // Spor ali zavrnitev: kopija ostane na napravi, reši se ob naslednjem odprtju zvezka (naNapravi).
@@ -370,7 +460,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     prepisi: (zid) => klic(`/${zid}/prepisi`),
     prepisStrani: (zid, sid, razlicica, image) => klic("/prepis", { method: "POST", body: { zid, sid, razlicica, image } }),
     naNapravi,
-    pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
+    pozabiNaNapravi: (zid, sid, v) => vrstaSpremeni(kljuc(zid, sid), v),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.
     poskusiZnova() {
       for (const sid of [...zavrnjene.keys(), ...caka.keys()]) {
