@@ -37,3 +37,16 @@ test("47. pregled: prave napake ostanejo (splošno vprašanje, napačen korak, v
   assert.equal(vrsta(await kasneje("Izračunaj ∫ x^3 dx", "3x^2 + C", "Katero pravilo za integral potence poznaš?")), "napacno");
   assert.equal(vrsta(await kasneje("Izračunaj 3/4 + 1/6.", "3/4 + 1/6 = 4/10")), "napacno");
 });
+
+test("48. pregled: dve vrednosti z »ne«/»da«/»ali« nista ena trditev: brez zavrnitve", { skip }, async () => {
+  for (const [n, t, p] of [
+    ["Izračunaj 2/3 + 5/6.", "Rezultat je 3/2, ne 5/3", "Kakšen je tvoj odgovor?"],
+    ["Razstavi x^2 + 5x + 6.", "(x + 2)(x + 3) da, (x + 1)(x + 6) ne", "Kakšen je rezultat?"],
+    ["Izračunaj ∫ cos x dx.", "sin x + C, ne -sin x + C", "Kakšen je rezultat?"],
+    ["Izračunaj 2/3 + 5/6.", "Je rezultat 3/2 ali 5/3?", "Kaj dobiš?"],
+    ["Reši enačbo 2x + 3 = 9.", "x = 3 da, x = 6 ne", "Kaj dobiš?"],
+  ]) assert.notEqual(vrsta(await kasneje(n, t, p)), "napacno", `${n} | ${t} | ${p}`);
+  assert.notEqual(vrsta(await prvo("Izračunaj 2/3 + 5/6. Rezultat je 3/2, ne 5/3")), "napacno");
+  // ena vrednost ostane zavrnjena
+  assert.equal(vrsta(await kasneje("Izračunaj 12/18 + 1/6.", "Torej je 1.")), "napacno");
+});

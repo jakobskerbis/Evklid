@@ -22,6 +22,9 @@ const ploskaNaloga = (t) => izTeX(String(t || "")).replace(/\$/g, " ").replace(/
 const jedroNaloge = (t) => ploskaNaloga(izTeX(String(t || "")).replace(/\$/g, " ").replace(/^\s*(?:(?!(?:tg|tan|sin|cos|ctg|cot|ln|lg|log)(?!\p{L}))\p{L}{2,}[\s:,]*)+/u, ""));
 // vprašanje po koraku (»Kako bi začel?«, »Nadaljuj.«, »Kako izračunaš?«): odgovor je lahko le naslednji korak
 const KORAKNO = /^(?:kako|začel|začela|začneš|začni|nadaljeval|nadaljevala|nadaljuješ|nadaljuj|nadaljujva|naprej|najprej|pokaži|pokažeš)$/iu;
+// del besedila z računom (število, operator, oklepaj, ∫, √ ali ime funkcije)
+const racun = (d) => /[\d∫√π=+\-−^/()|]/u.test(d) || besede(d).some((w) => FUNKCIJE.test(w));
+const alternativi = (t, aliTudi) => String(t).split(aliTudi ? /(?<!\p{L})(?:ne|da|ali)(?!\p{L})/iu : /(?<!\p{L})(?:ne|da)(?!\p{L})/iu).filter(racun).length > 1;
 const crke = (z) => new Set((String(z).match(/\p{L}+/gu) || []).filter((w) => !FUNKCIJE.test(w)).map((w) => w.toLowerCase()));
 
 export function varnaZavrnitev(args = {}, k = null) {
@@ -30,10 +33,13 @@ export function varnaZavrnitev(args = {}, k = null) {
   const nalogaBesedilo = k.taskMsg || args.taskMsg || (args.earlier || []).at(-1) || "";
   const prvo = !!(k.prvo || args.isFirst);
   const n = prvo ? prepoznajNalogo(args.text) : prepoznajNalogo(nalogaBesedilo);
-  if (!n || !RACUNSKE.test(n.vrsta || "")) return true;
   // na prvem sporočilu je naloga del besedila (»Odvajaj f(x) = …\nDobil sem f'(x) = …«): presojamo le odgovor za njo
   const text = prvo && k.taskMsg && String(args.text || "").includes(k.taskMsg) ? String(args.text).replace(k.taskMsg, " ") : String(args.text || "");
   const t = izTeX(text).replace(/\$/g, " ");
+  // 48. pregled: dve vrednosti, ločeni z »ne«/»da« (pri računskih nalogah tudi »ali«): »Rezultat je 3/2, ne 5/3«,
+  //    »(x + 2)(x + 3) da, (x + 1)(x + 6) ne«, »Je 3/2 ali 5/3?«: ena je zavrnjena ali je vprašanje, ni ena trditev
+  if (alternativi(t, !!n && RACUNSKE.test(n.vrsta || ""))) return false;
+  if (!n || !RACUNSKE.test(n.vrsta || "")) return true;
   // 3. več integralov ali več vrstic z enačajem: rešitev po delih (»∫ 3x^2 dx = x^3 + C … Skupaj: …«); vrstica, ki se
   //    začne z »=«, se lahko napačno stakne s prejšnjo, zato tudi brez sodbe o koraku
   if ((t.match(/∫/g) || []).length > (prvo ? 2 : 1) || text.split(/\n/).filter((l) => /=/.test(l)).length > 1) return false;
