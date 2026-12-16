@@ -1631,7 +1631,7 @@
  "x_1x_2=\\dfrac{c}{a}": "trditev",
  "x_2=180^\\circ-x_1": "trditev",
  "x_2=360^\\circ-x_1": "trditev",
- "x_2=\\bar{x}_1,\\p,q\\in\\mathbb{R}": "trditev",
+ "x_2=\\bar{x}_1,\\p,q\\in\\mathbb{R},\\x_1\\notin\\mathbb{R}": "trditev",
  "x_2=x_1+180^\\circ": "trditev",
  "x_S=\\dfrac{x_1+x_2}{2}": "trditev",
  "x_S=\\dfrac{x_A+x_B}{2}\\Rightarrowx_B=2x_S-x_A": "trditev",

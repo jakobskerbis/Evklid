@@ -427,7 +427,7 @@ const KOMPLEKSNA = {
         answer: num(askQ ? m * m + an * an : -2 * m, null, askQ ? [M(m * m - an * an, "$(m + ni)(m - ni) = m^2 - n^2i^2 = m^2 + n^2$."), M(m * m + an, "Kvadrirati moraš tudi imaginarni del.")] : [M(2 * m, "Po Vietu je $x_1 + x_2 = -p$: pazi na predznak."), M(-m, "Vsota obeh rešitev je $2m$, ne $m$.")]),
         hint: "Enačba z realnimi koeficienti ima za drugo rešitev konjugirano število prve. Uporabi Vietovi pravili.",
         data: { given: [`x_1 = ${x1}`], find: [askQ ? "q" : "p"] },
-        formula: ["x_2 = \\bar{x}_1,\\ p, q \\in \\mathbb{R}", "x_1 + x_2 = -p", "x_1 \\cdot x_2 = q"],
+        formula: ["x_2 = \\bar{x}_1,\\ p, q \\in \\mathbb{R},\\ x_1 \\notin \\mathbb{R}", "x_1 + x_2 = -p", "x_1 \\cdot x_2 = q"],
         solution: askQ ? L(`$x_2 = \\bar{x}_1 = ${zt(m, -n)}$`, `$q = x_1 x_2 = ${pt(m)}^2 + ${an}^2$`, `$q = ${m * m + an * an}$`) : L(`$x_2 = \\bar{x}_1 = ${zt(m, -n)}$`, `$x_1 + x_2 = ${2 * m}$`, `$p = -(x_1 + x_2) = ${-2 * m}$`),
       };
     }
