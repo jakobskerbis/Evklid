@@ -994,6 +994,13 @@ export class Progress {
     if (!view) return null;
     const topics = view.units.filter((u) => !u.ahead).flatMap((u) => u.topics.map((t) => ({ ...t, unit: u.title }))).filter((t) => t.practice);
     const path = getPath(pathKey);
+    // Vsa pisanja paketa (do ~120 vrstic) v eni transakciji namesto vsaka v svoji (skalabilnost: paket ob prvem odprtju
+    // dneva, pri razredu ~100 hkrati; scripts/meritve/meri-razred.mjs; Store.transakcija v server/db.js). Transakcija z izdelavo nalog traja največ ~60 ms
+    // (FIZ-TEK-SS, en procesor, 10. 12. 2026); napaka sredi paketa ga razveljavi celega (paket se ne šteje v dnevno mejo).
+    return this.store.transakcija(() => this.#offlinePackV(studentId, pathKey, perTopic, view, topics, path));
+  }
+
+  #offlinePackV(studentId, pathKey, perTopic, view, topics, path) {
     const tasks = {};
     const info = {};
     // Omejitev izdaje: največ RULES.offlinePacksPerDay paketov na dan (tabela offline_issued ne raste neomejeno).
