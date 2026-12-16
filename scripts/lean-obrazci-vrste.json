@@ -2374,7 +2374,7 @@
  "f'_-(a)\\nef'_+(a)\\Rightarrowf\\text{v}a\\text{niodvedljiva}": "trditev",
  "f(-x)=-f(x)\\\\text{(liha)}": "definicija",
  "f(-x)=f(x)\\\\text{(soda)}": "definicija",
- "f(1)=a,\\f(k)=a\\,k^n": "trditev",
+ "f(1)=a,\\f(k)=a\\,k^n": "naloga",
  "f(a)\\cdotf(b)<0\\Rightarrowf(\\xi)=0\\text{zaneki}\\xi\\in(a,b)": "trditev",
  "f(a)\\cdotf(c)<0\\Rightarrow[a,c],\\text{sicer}[c,b]": "postopek",
  "f(c)=\\lim_{x\\toc}f(x)": "trditev",

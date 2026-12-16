@@ -154,3 +154,7 @@ import Evklid.Jedro.MaturaVR
 import Evklid.Generatorji.Obrazci
 import Evklid.Generatorji.Obrazci2
 import Evklid.Generatorji.Obrazci3
+import Evklid.Generatorji.Obrazci4
+import Evklid.Generatorji.Obrazci5
+import Evklid.Generatorji.Obrazci6
+import Evklid.Generatorji.Obrazci7
