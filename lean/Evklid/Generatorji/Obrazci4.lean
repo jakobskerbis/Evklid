@@ -148,16 +148,18 @@ theorem cas_iz_hitrosti (s v t : ℝ) (hv : v ≠ 0) (h : v = s / t) : t = s / v
   field_simp
 
 /-- Sistem dveh linearnih enačb a₁x + b₁y = c₁, a₂x + b₂y = c₂ z neničelnimi koeficienti: število rešitev glede na
-razmerja koeficientov (pogoj c₂ ≠ 0 je potreben le pri »ni rešitve«, kjer nastopa c₁/c₂ kot vrednost).
+razmerja koeficientov. Pri c₁ = c₂ = 0 (razmerje 0/0) šteje sistem s sorazmernima a, b za »neskončno rešitev«; pri
+»ni rešitve« je vsaj en c neničeln.
 obrazec: »\dfrac{a_1}{a_2} \ne \dfrac{b_1}{b_2}: \text{ ena rešitev}«
 obrazec: »\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} \ne \dfrac{c_1}{c_2}: \text{ ni rešitve}«
 obrazec: »\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}: \text{ neskončno rešitev}« -/
 theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0) :
     (a₁ / a₂ ≠ b₁ / b₂ → ∃! p : ℝ × ℝ, a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂) ∧
-    (c₂ ≠ 0 → a₁ / a₂ = b₁ / b₂ → b₁ / b₂ ≠ c₁ / c₂ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
-    (a₁ / a₂ = b₁ / b₂ → b₁ / b₂ = c₁ / c₂ →
+    (c₁ ≠ 0 ∨ c₂ ≠ 0 → a₁ / a₂ = b₁ / b₂ → b₁ / b₂ ≠ c₁ / c₂ →
+      {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
+    (a₁ / a₂ = b₁ / b₂ → b₁ / b₂ = c₁ / c₂ ∨ c₁ = 0 ∧ c₂ = 0 →
       {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂}.Infinite) := by
-  refine ⟨fun h => ?_, fun hc₂ h hc => ?_, fun h hc => ?_⟩
+  refine ⟨fun h => ?_, fun hc0 h hc => ?_, fun h hc => ?_⟩
   · have hD : a₁ * b₂ - a₂ * b₁ ≠ 0 := by
       intro hD
       exact h ((div_eq_div_iff ha₂ hb₂).2 (by linarith))
@@ -179,14 +181,23 @@ theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ �
         linear_combination a₁ * h2 - a₂ * h1
   · have h' := (div_eq_div_iff ha₂ hb₂).1 h
     refine Set.eq_empty_iff_forall_notMem.2 fun ⟨x, y⟩ ⟨h1, h2⟩ => hc ?_
-    rw [div_eq_div_iff hb₂ hc₂, ← h1, ← h2]
-    linear_combination (-x) * h'
-  · have hc₂ : c₂ ≠ 0 := by
-      rintro rfl
-      rw [div_zero, div_eq_zero_iff] at hc
-      exact hc.elim hb₁ hb₂
-    have h' := (div_eq_div_iff ha₂ hb₂).1 h
-    have hc' := (div_eq_div_iff hb₂ hc₂).1 hc
+    rcases eq_or_ne c₂ 0 with rfl | hc₂
+    · exfalso
+      apply hc0.resolve_right (by simp)
+      have e : b₂ * (a₁ * x + b₁ * y) = b₁ * (a₂ * x + b₂ * y) := by linear_combination x * h'
+      rw [h1, h2, mul_zero] at e
+      exact (mul_eq_zero.1 e).resolve_left hb₂
+    · rw [div_eq_div_iff hb₂ hc₂, ← h1, ← h2]
+      linear_combination (-x) * h'
+  · have h' := (div_eq_div_iff ha₂ hb₂).1 h
+    have hc' : b₁ * c₂ = c₁ * b₂ := by
+      rcases hc with hc | ⟨rfl, rfl⟩
+      · have hc₂ : c₂ ≠ 0 := by
+          rintro rfl
+          rw [div_zero, div_eq_zero_iff] at hc
+          exact hc.elim hb₁ hb₂
+        exact (div_eq_div_iff hb₂ hc₂).1 hc
+      · ring
     refine Set.infinite_of_injective_forall_mem (f := fun x : ℝ => (x, (c₁ - a₁ * x) / b₁)) ?_ ?_
     · intro x y hxy
       exact (Prod.mk.inj hxy).1
@@ -200,8 +211,8 @@ theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ �
 obrazec: »\frac{a_2}{a_1} = \frac{b_2}{b_1} = \frac{c_2}{c_1} \Rightarrow \text{neskončno rešitev}«
 obrazec: »\frac{a_2}{a_1} = \frac{b_2}{b_1} \ne \frac{c_2}{c_1} \Rightarrow \text{ni rešitve}« -/
 theorem sistem_dveh_enacb' (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₁ : a₁ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0) :
-    (c₁ ≠ 0 → a₂ / a₁ = b₂ / b₁ → b₂ / b₁ ≠ c₂ / c₁ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
-    (a₂ / a₁ = b₂ / b₁ → b₂ / b₁ = c₂ / c₁ →
+    (c₂ ≠ 0 ∨ c₁ ≠ 0 → a₂ / a₁ = b₂ / b₁ → b₂ / b₁ ≠ c₂ / c₁ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
+    (a₂ / a₁ = b₂ / b₁ → b₂ / b₁ = c₂ / c₁ ∨ c₂ = 0 ∧ c₁ = 0 →
       {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂}.Infinite) := by
   have e : {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} =
       {p : ℝ × ℝ | a₂ * p.1 + b₂ * p.2 = c₂ ∧ a₁ * p.1 + b₁ * p.2 = c₁} := Set.ext fun _ => And.comm
@@ -652,26 +663,37 @@ theorem primitivna (F f : ℝ → ℝ) (hF : ∀ x, HasDerivAt F (f x) x) :
     ∀ G : ℝ → ℝ, (∀ x, HasDerivAt G (f x) x) → ∃ C, ∀ x, G x = F x + C :=
   fun G hG => konstanta F G f hF hG
 
-/-- ∫xⁿ dx: za naravni n na vsem ℝ, za realni n ≠ −1 na x > 0 (obe smeri: primitivna in vse primitivne).
+/-- ∫xⁿ dx: za naravni n na vsem ℝ, za realni n ≠ −1 (tudi negativni in ulomljeni, npr. x^{−1/2}) na x > 0; v obeh
+primerih obe smeri: x^{n+1}/(n+1) + C je primitivna funkcija in vsaka primitivna funkcija je te oblike.
 obrazec: »\int x^n\,dx = \dfrac{x^{n+1}}{n + 1} + C,\ n \ne -1« -/
 theorem integral_xn (n : ℕ) (r : ℝ) (hr : r ≠ -1) :
     (∀ C x : ℝ, HasDerivAt (fun x : ℝ => x ^ (n + 1) / (n + 1) + C) (x ^ n) x) ∧
     (∀ G : ℝ → ℝ, (∀ x, HasDerivAt G (x ^ n) x) → ∃ C, ∀ x, G x = x ^ (n + 1) / (n + 1) + C) ∧
-    (∀ C x : ℝ, 0 < x → HasDerivAt (fun x : ℝ => x ^ (r + 1) / (r + 1) + C) (x ^ r) x) := by
+    (∀ C x : ℝ, 0 < x → HasDerivAt (fun x : ℝ => x ^ (r + 1) / (r + 1) + C) (x ^ r) x) ∧
+    (∀ G : ℝ → ℝ, (∀ x, 0 < x → HasDerivAt G (x ^ r) x) →
+      ∃ C, ∀ x, 0 < x → G x = x ^ (r + 1) / (r + 1) + C) := by
   have hF : ∀ C x : ℝ, HasDerivAt (fun x : ℝ => x ^ (n + 1) / (n + 1) + C) (x ^ n) x := by
     intro C x
     have h := ((hasDerivAt_pow (n + 1) x).div_const ((n : ℝ) + 1)).add_const C
     convert h using 1
     push_cast
     field_simp
-  refine ⟨hF, fun G hG => ?_, fun C x hx => ?_⟩
-  · obtain ⟨C, hC⟩ := konstanta _ G _ (hF 0) hG
-    exact ⟨C, fun x => by rw [hC x, add_zero]⟩
-  · have hr1 : r + 1 ≠ 0 := fun h => hr (by linarith)
+  have hR : ∀ C x : ℝ, 0 < x → HasDerivAt (fun x : ℝ => x ^ (r + 1) / (r + 1) + C) (x ^ r) x := by
+    intro C x hx
+    have hr1 : r + 1 ≠ 0 := fun h => hr (by linarith)
     have h := ((Real.hasDerivAt_rpow_const (p := r + 1) (Or.inl hx.ne')).div_const (r + 1)).add_const C
     convert h using 1
     rw [add_sub_cancel_right]
     field_simp
+  refine ⟨hF, fun G hG => ?_, hR, fun G hG => ?_⟩
+  · obtain ⟨C, hC⟩ := konstanta _ G _ (hF 0) hG
+    exact ⟨C, fun x => by rw [hC x, add_zero]⟩
+  · obtain ⟨C, hC⟩ := (isOpen_Ioi (a := (0 : ℝ))).exists_eq_add_of_deriv_eq isPreconnected_Ioi
+      (g := fun x : ℝ => x ^ (r + 1) / (r + 1) + 0)
+      (fun x hx => (hG x hx).differentiableAt.differentiableWithinAt)
+      (fun x hx => (hR 0 x hx).differentiableAt.differentiableWithinAt)
+      (fun x hx => (hG x hx).deriv.trans (hR 0 x hx).deriv.symm)
+    exact ⟨C, fun x hx => by rw [hC hx]; simp⟩
 
 /-- ∫√x dx = (2/3) x√x + C na x > 0.
 obrazec: »\int \sqrt{x}\,dx = \dfrac{2}{3}x\sqrt{x} + C« -/
@@ -795,13 +817,17 @@ example := cas_iz_hitrosti 6 2 3 (by norm_num) (by norm_num)
 example := (sistem_dveh_enacb 1 1 2 1 2 3 (by norm_num) (by norm_num) (by norm_num)).1 (by norm_num)
 example := (sistem_dveh_enacb 1 1 2 1 2 0 (by norm_num) (by norm_num) (by norm_num)).1 (by norm_num)
 example := (sistem_dveh_enacb 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_num)).2.1
-  (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl one_ne_zero) (by norm_num) (by norm_num)
+example := (sistem_dveh_enacb 1 2 1 2 4 0 (by norm_num) (by norm_num) (by norm_num)).2.1
+  (Or.inl one_ne_zero) (by norm_num) (by norm_num)
 example := (sistem_dveh_enacb 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num)).2.2
-  (by norm_num) (by norm_num)
+  (by norm_num) (Or.inl (by norm_num))
+example := (sistem_dveh_enacb 1 2 0 2 4 0 (by norm_num) (by norm_num) (by norm_num)).2.2
+  (by norm_num) (Or.inr ⟨rfl, rfl⟩)
 example := (sistem_dveh_enacb' 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_num)).1
-  (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (by norm_num)
 example := (sistem_dveh_enacb' 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num)).2
-  (by norm_num) (by norm_num)
+  (by norm_num) (Or.inl (by norm_num))
 example := lihi_koren 3 (by decide) (-8)
 example := (koren_potence 2 (-3)).1 (by decide) (by norm_num)
 example := (koren_potence 3 (-2)).2 (by decide)
@@ -837,7 +863,9 @@ example := odvod_xy id 1 2 (hasDerivAt_id 2)
 example := primitivna sin cos hasDerivAt_sin
 example := (integral_xn 2 (1 / 2) (by norm_num)).2.1 (fun x => x ^ (2 + 1) / ((2 : ℕ) + 1 : ℝ) + 5)
   ((integral_xn 2 (1 / 2) (by norm_num)).1 5)
-example := (integral_xn 2 (1 / 2) (by norm_num)).2.2 0 1 one_pos
+example := (integral_xn 2 (1 / 2) (by norm_num)).2.2.1 0 1 one_pos
+example := (integral_xn 2 (-1 / 2) (by norm_num)).2.2.2 (fun x => x ^ ((-1 / 2 : ℝ) + 1) / ((-1 / 2 : ℝ) + 1) + 7)
+  ((integral_xn 2 (-1 / 2) (by norm_num)).2.2.1 7)
 example := integral_korena 0 1 one_pos
 example := pot_iz_hitrosti id (fun _ => 1) 1 (fun t => hasDerivAt_id t) intervalIntegrable_const
 example := (eksponentna_rast 1).2 (fun x => exp (1 * x)) (eksp_odvod 1) 0

@@ -342,24 +342,31 @@ theorem kubicni_razcep (p : ℝ[X]) (x₁ x₂ x₃ : ℝ) (hd : p.natDegree = 3
   conv_lhs => rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C hc, he]
   simp [mul_assoc]
 
-/-- Vodoravna asimptota racionalne funkcije p/q v +∞: pri st(p) < st(q) je y = 0, pri st(p) = st(q) je y = aₙ/bₙ
+/-- Vodoravna asimptota racionalne funkcije p/q (v +∞ in v −∞): pri st(p) < st(q) je y = 0, pri st(p) = st(q) je y = aₙ/bₙ
 (količnik vodilnih koeficientov).
 obrazec: »\text{st}(p) < \text{st}(q):\ y = 0«
 obrazec: »\text{st}(p) = \text{st}(q):\ y = \dfrac{a_n}{b_n}«
 obrazec: »y = \dfrac{a_n}{b_n}« -/
 theorem asimptota_racionalne (p q : ℝ[X]) :
-    (p.degree < q.degree → Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 0)) ∧
+    (p.degree < q.degree → Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 0) ∧
+      Tendsto (fun x => p.eval x / q.eval x) atBot (𝓝 0)) ∧
     (p.natDegree = q.natDegree →
-      Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 (p.leadingCoeff / q.leadingCoeff))) := by
-  refine ⟨fun h => (isLittleO_atTop_of_degree_lt (P := p) (Q := q) h).tendsto_div_nhds_zero, fun hd => ?_⟩
-  have h := (isEquivalent_atTop_div (P := p) (Q := q)).symm
-  simp only [hd, sub_self, zpow_zero, mul_one] at h
-  exact h.tendsto_nhds tendsto_const_nhds
+      Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 (p.leadingCoeff / q.leadingCoeff)) ∧
+      Tendsto (fun x => p.eval x / q.eval x) atBot (𝓝 (p.leadingCoeff / q.leadingCoeff))) := by
+  refine ⟨fun h => ⟨(isLittleO_atTop_of_degree_lt (P := p) (Q := q) h).tendsto_div_nhds_zero,
+    (isLittleO_atBot_of_degree_lt (P := p) (Q := q) h).tendsto_div_nhds_zero⟩, fun hd => ⟨?_, ?_⟩⟩
+  · have h := (isEquivalent_atTop_div (P := p) (Q := q)).symm
+    simp only [hd, sub_self, zpow_zero, mul_one] at h
+    exact h.tendsto_nhds tendsto_const_nhds
+  · have h := (isEquivalent_atBot_div (P := p) (Q := q)).symm
+    simp only [hd, sub_self, zpow_zero, mul_one] at h
+    exact h.tendsto_nhds tendsto_const_nhds
 
-/-- Poševna asimptota: pri f = k + o/q s st(o) < st(q) gre f − k proti 0.
+/-- Poševna asimptota: pri f = k + o/q s st(o) < st(q) gre f − k proti 0 v +∞ in v −∞.
 obrazec: »f(x) = k(x) + \dfrac{o}{q(x)}\ \Rightarrow\ y = k(x)« -/
 theorem posevna_asimptota (k o q : ℝ[X]) (h : o.degree < q.degree) :
-    Tendsto (fun x => (k.eval x + o.eval x / q.eval x) - k.eval x) atTop (𝓝 0) := by
+    Tendsto (fun x => (k.eval x + o.eval x / q.eval x) - k.eval x) atTop (𝓝 0) ∧
+    Tendsto (fun x => (k.eval x + o.eval x / q.eval x) - k.eval x) atBot (𝓝 0) := by
   simpa using (asimptota_racionalne o q).1 h
 
 /-! ## Binomski izrek in vrste -/

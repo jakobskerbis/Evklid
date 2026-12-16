@@ -417,6 +417,21 @@ theorem elipsa_premaknjena (x₀ y₀ a b e x y : ℝ) (hb : 0 < b) (he : 0 ≤ 
       rw [dist_comm _ !₂[x, y], dist_comm _ !₂[x, y], hF] at h2
       nlinarith
 
+/-- Zamenjava koordinat ohrani razdaljo v ravnini. -/
+private lemma razdalja_zamenjava (x y p q : ℝ) : dist !₂[x, y] !₂[p, q] = dist !₂[y, x] !₂[q, p] := by
+  rw [razdalja_tock, razdalja_tock, add_comm]
+
+/-- Elipsa z navpično veliko osjo (b ≥ a > 0): središče (x₀, y₀), gorišči (x₀, y₀ ± e), e ≥ 0,
+e² = b² − a²; množica točk z vsoto razdalj do gorišč 2b je ista krivulja (x − x₀)²/a² + (y − y₀)²/b² = 1. Skupaj z
+`elipsa_premaknjena` (a ≥ b) zajame vse a, b > 0.
+obrazec: »\dfrac{(x - x_0)^2}{a^2} + \dfrac{(y - y_0)^2}{b^2} = 1«
+obrazec: »\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1« -/
+theorem elipsa_navpicna (x₀ y₀ a b e x y : ℝ) (ha : 0 < a) (he : 0 ≤ e) (hab : e ^ 2 = b ^ 2 - a ^ 2) (hb : 0 < b) :
+    dist !₂[x, y] !₂[x₀, y₀ + -e] + dist !₂[x, y] !₂[x₀, y₀ + e] = 2 * b ↔
+      (x - x₀) ^ 2 / a ^ 2 + (y - y₀) ^ 2 / b ^ 2 = 1 := by
+  rw [razdalja_zamenjava x y x₀, razdalja_zamenjava x y x₀, elipsa_premaknjena y₀ x₀ b a e y x ha he hab hb]
+  constructor <;> intro h <;> linarith
+
 /-- Elipsa s središčem v izhodišču, polosema a ≥ b > 0 in goriščema (±e, 0), e = √(a² − b²) (linearna
 ekscentričnost; v angleških nalogah c): množica točk z vsoto razdalj do gorišč 2a je krivulja z enačbo. Gorišči sta
 s tem določeni: če ima ista krivulja gorišči (±f, 0), f ≥ 0, je f = √(a² − b²), f² = a² − b² in b² = a² − f².
@@ -543,15 +558,17 @@ theorem hiperbola_gorisci (a b f : ℝ) (ha : 0 < a) (hb : 0 < b)
   have := (mul_eq_zero.1 h16).resolve_left ha2
   linarith
 
-/-- Asimptoti hiperbole x²/a² − y²/b² = 1: veji y = ±(b/a)√(x² − a²) (x ≥ a) ležita na hiperboli in se premicama
-y = ±(b/a)x v neskončnosti približujeta.
+/-- Asimptoti hiperbole x²/a² − y²/b² = 1: točke (x, ±(b/a)√(x² − a²)) pri |x| ≥ a ležijo na hiperboli; na desni veji
+(x → +∞) se polovici približujeta premicama y = ±(b/a)x, na levi veji (x → −∞) premicama y = ∓(b/a)x.
 obrazec: »y = \pm\dfrac{b}{a}x«
 obrazec: »y = \pm \frac{b}{a}x« -/
 theorem asimptoti_hiperbole (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    (∀ x, a ≤ x → x ^ 2 / a ^ 2 - (b / a * √(x ^ 2 - a ^ 2)) ^ 2 / b ^ 2 = 1 ∧
+    (∀ x, a ≤ |x| → x ^ 2 / a ^ 2 - (b / a * √(x ^ 2 - a ^ 2)) ^ 2 / b ^ 2 = 1 ∧
       x ^ 2 / a ^ 2 - (-(b / a) * √(x ^ 2 - a ^ 2)) ^ 2 / b ^ 2 = 1) ∧
     Tendsto (fun x => b / a * √(x ^ 2 - a ^ 2) - b / a * x) atTop (𝓝 0) ∧
-    Tendsto (fun x => -(b / a) * √(x ^ 2 - a ^ 2) - -(b / a) * x) atTop (𝓝 0) := by
+    Tendsto (fun x => -(b / a) * √(x ^ 2 - a ^ 2) - -(b / a) * x) atTop (𝓝 0) ∧
+    Tendsto (fun x => b / a * √(x ^ 2 - a ^ 2) - -(b / a) * x) atBot (𝓝 0) ∧
+    Tendsto (fun x => -(b / a) * √(x ^ 2 - a ^ 2) - b / a * x) atBot (𝓝 0) := by
   have hlim : Tendsto (fun x => x - √(x ^ 2 - a ^ 2)) atTop (𝓝 0) := by
     have hup : Tendsto (fun x : ℝ => a ^ 2 / x) atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_id
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hup ?_ ?_
@@ -564,14 +581,26 @@ theorem asimptoti_hiperbole (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
       have hs2 := Real.sq_sqrt (show 0 ≤ x ^ 2 - a ^ 2 by nlinarith)
       rw [le_div_iff₀ hx0]
       nlinarith
-  refine ⟨fun x hx => ?_, ?_, ?_⟩
-  · have hs2 := Real.sq_sqrt (show 0 ≤ x ^ 2 - a ^ 2 by nlinarith)
+  have hlim' : Tendsto (fun x => -x - √(x ^ 2 - a ^ 2)) atBot (𝓝 0) := by
+    have := hlim.comp tendsto_neg_atBot_atTop
+    refine this.congr fun x => ?_
+    simp
+  refine ⟨fun x hx => ?_, ?_, ?_, ?_, ?_⟩
+  · have hs2 := Real.sq_sqrt (show 0 ≤ x ^ 2 - a ^ 2 by nlinarith [sq_abs x, abs_nonneg x])
     constructor <;> (rw [mul_pow, hs2]; field_simp; ring)
   · have := hlim.const_mul (-(b / a))
     rw [mul_zero] at this
     refine this.congr fun x => ?_
     ring
   · have := hlim.const_mul (b / a)
+    rw [mul_zero] at this
+    refine this.congr fun x => ?_
+    ring
+  · have := hlim'.const_mul (-(b / a))
+    rw [mul_zero] at this
+    refine this.congr fun x => ?_
+    ring
+  · have := hlim'.const_mul (b / a)
     rw [mul_zero] at this
     refine this.congr fun x => ?_
     ring
@@ -745,6 +774,7 @@ example := teme_parabole 1 2 3 one_ne_zero 0
 example := (teme_parabole 1 2 3 one_ne_zero 0).1 one_pos
 example := (teme_parabole (-1) 2 3 (by norm_num) 0).2 (by norm_num)
 example := elipsa_premaknjena 1 2 5 4 3 6 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := elipsa_navpicna 1 2 4 5 3 1 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 private lemma e_5_4 : (3 : ℝ) = √(5 ^ 2 - 4 ^ 2) := by
   rw [show (5 : ℝ) ^ 2 - 4 ^ 2 = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
@@ -759,6 +789,7 @@ example := hiperbola_gorisci 3 4 5 (by norm_num) (by norm_num)
   (fun x y => hiperbola 3 4 5 x y (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 example := asimptoti_hiperbole 3 4 (by norm_num) (by norm_num)
 example := (asimptoti_hiperbole 3 4 (by norm_num) (by norm_num)).1 5 (by norm_num)
+example := (asimptoti_hiperbole 3 4 (by norm_num) (by norm_num)).1 (-5) (by norm_num)
 example := parabola_4ax 1 1 2 one_pos
 example := (parabola_4ax 1 1 2 one_pos).2.2.2 (by norm_num)
 example := parabola_4ay 1 2 1 one_pos

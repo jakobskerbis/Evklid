@@ -153,6 +153,7 @@ theorem diagonali_romba (A B C D : V) (a : ℝ) (h : C = B + D - A) (hAB : dist 
   linear_combination hp / 4
 
 /-- Koti paralelograma ABCD (C − B = D − A, nedegeneriran): α + β = 180°, γ = α, β = δ.
+obrazec: »\alpha + \beta = 180^\circ«
 obrazec: »\gamma = \alpha«
 obrazec: »\beta = \delta« -/
 theorem koti_paralelograma (A B C D : V) (h : C - B = D - A) :
