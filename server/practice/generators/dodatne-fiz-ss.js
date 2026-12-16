@@ -6730,4 +6730,652 @@ export const DODATNE_FIZ_SS = [
       return T(P.q, choice(r, P.ok, P.w), P.h, [P.g], ["\\text{pravilna trditev}"], Q === "silnice" ? ["A_e = e U_{AB}"] : FS, [`Pravilno: ${P.ok}`, P.s]);
     },
   },
+  {
+    id: "dod-fiz-ss-prozni-trki",
+    topics: ["FIZ-SS-1/prozni-trki-in-trki-v-ravnini"],
+    gen(level, r) {
+      const sigd = (x, s = 3) => (x === 0 ? 2 : Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x)))));
+      const dec = (x) => Math.min(2, sigd(x)); // 3 veljavna mesta, največ dve decimalki
+      const sig3 = (x) => sigd(x); // vmesne gibalne količine: 3 veljavna mesta (0,036 ostane 0,036)
+      const d2 = () => 2; // hitrosti na premici: dve decimalki
+      // zaokrožitev na s veljavnih mest (vmesni rezultat, kot ga zapiše učenec): 0,1846 → 0,185
+      const rsig = (x, s = 3) => {
+        if (!x) return 0;
+        const p = 10 ** (Math.floor(Math.log10(Math.abs(x))) - s + 1);
+        return roundHalfUp(x / p, 0) * p;
+      };
+      const par = (v, d = null) => (v < 0 ? `(${tx(v, d)})` : tx(v, d));
+      const cap = (s) => s[0].toUpperCase() + s.slice(1);
+      const UP = { unitAlternatives: ["kg m/s", "Ns", "kgm/s"] };
+      // alsoAccept: vrednosti, ki jih učenec dobi, če vmesne rezultate zaokroži (3 veljavna mesta), a se zaokrožijo drugače
+      const alt = (exact, approx, d) => {
+        const ok = roundHalfUp(exact, d);
+        const v = [...new Set([].concat(approx).filter(Number.isFinite).map((a) => roundHalfUp(a, d)))].filter((a) => Math.abs(a - ok) > 1e-9);
+        return v.length ? { alsoAccept: v } : {};
+      };
+      // tipična napaka, ki se zaokroži v vrednost iz alsoAccept, bi bila sprejeta: izpustimo jo
+      const numX = (value, unit, d, mistakes, extra = {}) => num(value, unit, d, mistakes.filter((m) => m && !(extra.alsoAccept || []).some((a) => Math.abs(roundHalfUp(m.value, d) - a) < 1e-9)), extra);
+      const vpis = (u, d) => `Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`;
+      // decimalke vmesnih vrednosti v rešitvi: vsaj base(x), a toliko, da račun z zapisanimi vmesnimi vrednostmi da zapisani rezultat
+      const prikaz = (parts, f, total, dT, base = dec) => {
+        for (let k = 0; k < 6; k++) {
+          const ds = parts.map((c) => base(c) + k);
+          if (Math.abs(roundHalfUp(f(parts.map((c, i) => roundHalfUp(c, ds[i]))), dT) - roundHalfUp(total, dT)) < 1e-9) return ds;
+        }
+        return parts.map((c) => base(c) + 6);
+      };
+      // izbirni odgovor brez podvojenih možnosti
+      const choiceU = (ok, wrong) => choice(r, ok, wrong.filter((w, i, arr) => w[0] !== ok && arr.findIndex((x) => x[0] === w[0]) === i));
+      const IZREK = "\\vec F\\,\\Delta t = \\Delta\\vec p";
+      const OHR = "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'";
+      const REL = "v_1 - v_2 = v_2' - v_1'";
+      const pick = level === 1 ? ["odboj", "odboj", "prozni", "prozni", "ravnina", "pojmi"] : level === 2 ? ["odboj", "odboj", "prozni", "prozni", "ravnina", "ravnina", "pojmi"] : ["odboj", "prozni", "oba", "oba", "ravnina", "ravnina", "pojmi"];
+      const kind = r.pick(pick);
+
+      // (1) poševni odboj od stene ali tal: |Δp| = 2 m v⊥ pravokotno od podlage, povprečna sila F = Δp/Δt
+      if (kind === "odboj") {
+        const POD = {
+          stena: { v: "v steno", na: "steno", z: "steno", norm: "pravokotnico na steno", od: "pravokotno od stene", proti: "pravokotno proti steni", vzp: "vzporedno s steno" },
+          tla: { v: "na tla", na: "tla", z: "tlemi", norm: "navpičnico", od: "navpično navzgor, od tal", proti: "navpično navzdol, proti tlom", vzp: "vodoravno, vzporedno s tlemi" },
+          ograda: { v: "v ogrado drsališča", na: "ogrado", z: "ogrado", norm: "pravokotnico na ogrado", od: "pravokotno od ograde", proti: "pravokotno proti ogradi", vzp: "vzporedno z ogrado" },
+          tabla: { v: "v tablo koša", na: "tablo", z: "tablo", norm: "pravokotnico na tablo", od: "pravokotno od table", proti: "pravokotno proti tabli", vzp: "vzporedno s tablo" },
+          rob: { v: "v rob biljardne mize", na: "rob mize", z: "robom mize", norm: "pravokotnico na rob mize", od: "pravokotno od roba mize", proti: "pravokotno proti robu mize", vzp: "vzporedno z robom mize" },
+        };
+        const TEL = [
+          { opis: "Teniška žogica", rod: "žogice", z: "žogico", g: 57, v: [15, 32], dt: [3, 6], pod: ["stena", "tla"] },
+          { opis: "Žogica za squash", rod: "žogice", z: "žogico", g: 24, v: [12, 30], dt: [3, 5], pod: ["stena"] },
+          { opis: "Nogometna žoga", rod: "žoge", z: "žogo", kg: 0.43, v: [8, 25], dt: [8, 12], pod: ["stena", "tla"] },
+          { opis: "Košarkarska žoga", rod: "žoge", z: "žogo", kg: 0.62, v: [4, 10], dt: [10, 16], pod: ["tla", "tabla"] },
+          { opis: "Odbojkarska žoga", rod: "žoge", z: "žogo", kg: 0.27, v: [8, 20], dt: [6, 12], pod: ["tla", "stena"] },
+          { opis: "Hokejski plošček", rod: "ploščka", z: "ploščkom", g: 165, v: [10, 30], dt: [4, 9], pod: ["ograda"] },
+          { opis: "Biljardna krogla", rod: "krogle", z: "kroglo", g: 170, v: [1, 4], dt: [3, 8], pod: ["rob"] },
+        ];
+        const B = r.pick(TEL);
+        const pk = r.pick(B.pod);
+        const P = POD[pk];
+        const norm = level >= 2 && r.next() < 0.45; // kot glede na pravokotnico (navpičnico) namesto glede na podlago
+        const a = norm ? r.pick([15, 20, 25, 30, 35, 40, 50, 55, 60]) : r.pick([20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]);
+        const v = r.int(B.v[0], B.v[1]);
+        const m = B.g ? B.g / 1000 : B.kg;
+        const mTxt = B.g ? qty(B.g, "g") : qty(tx(B.kg), "kg");
+        const trig = norm ? Math.cos(rad(a)) : Math.sin(rad(a));
+        const trigN = norm ? Math.sin(rad(a)) : Math.cos(rad(a));
+        const trigT = norm ? "\\cos" : "\\sin";
+        const vp = v * trig;
+        const dp = 2 * m * vp;
+        const ask = r.pick(level === 1 ? ["dp", "dp", "F"] : level === 2 ? ["dp", "F", "F", "smer"] : ["F", "F", "dp", "smer"]);
+        const uvod = `${B.opis} z maso $${mTxt}$ prileti ${P.v} s hitrostjo $${v}\\ \\mathrm{m/s}$ pod kotom $${deg(a)}$ glede na ${norm ? P.norm : P.na} in se odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari${pk === "tla" ? ", prav tako težo med kratkim stikom" : ""}.`;
+        const given = [B.g ? dat("m", B.g, "g") : dat("m", tx(B.kg), "kg"), dat("v", v, "m/s"), dat("\\alpha", deg(a))];
+        const korM = B.g ? [`$m = ${qty(B.g, "g")} = ${qty(tx(m), "kg")}$`] : [];
+        const korKomp = `Vzporedna komponenta hitrosti se ne spremeni, pravokotna se obrne. Kot je merjen od ${norm ? (pk === "tla" ? "navpičnice" : "pravokotnice") : "podlage"}, zato je pravokotna komponenta`;
+        const korDp = (dv, ddp) => [`${korKomp} $v_\\perp = v ${trigT}\\alpha = ${v} \\cdot ${trigT} ${deg(a)}\\ \\mathrm{m/s} ${res(vp, dv, "m/s")}$.`, `$\\Delta p = 2 m v_\\perp = 2 \\cdot ${tx(m)} \\cdot ${tx(vp, dv)}\\ \\mathrm{N\\,s} ${res(dp, ddp, "N\\,s")}$, ${P.od}.`];
+        const FORM_DP = ["\\Delta\\vec p = m\\,\\vec v' - m\\,\\vec v", "\\Delta p = 2 m v_\\perp"];
+        const zakajTrig = norm ? `Kot je merjen od ${pk === "tla" ? "navpičnice" : "pravokotnice na podlago"}, zato je pravokotna komponenta v cos α, ne v sin α.` : "Kot je merjen od podlage, zato je pravokotna komponenta v sin α, ne v cos α.";
+        if (ask === "smer") {
+          const ddp = dec(dp);
+          const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
+          const val = plain(dp, ddp);
+          const ok = `${val} N s, ${P.od}.`;
+          const wrong = [
+            [`${val} N s, v smeri gibanja ${B.rod} pred odbojem.`, `Sprememba gibalne količine ima smer sunka sile, ne smer gibanja. Podlaga deluje le pravokotno nanjo, zato Δp kaže ${P.od}.`],
+            [`${val} N s, ${P.proti}.`, "Proti podlagi je kazala pravokotna komponenta gibalne količine pred odbojem. Sprememba gre od p do p′, zato kaže stran od podlage."],
+            [`${val} N s, ${P.vzp}.`, "Vzporedna komponenta hitrosti se pri odboju ne spremeni, zato v tej smeri ni spremembe gibalne količine."],
+            ["0 N s, ker se velikost hitrosti ne spremeni.", "Velikost hitrosti ostane enaka, smer pa se spremeni; razlika vektorjev p′ − p zato ni nič."],
+            [`${plain(2 * m * v, dec(2 * m * v))} N s, ${P.od}.`, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."],
+          ]
+          return T(
+            `${uvod} Kolikšna je sprememba gibalne količine ${B.rod} in kam kaže?`,
+            choiceU(ok, wrong),
+            "Hitrost razstavi na komponento vzporedno s podlago in komponento pravokotno nanjo. Katera se pri odboju spremeni?",
+            given,
+            ["\\Delta\\vec p"],
+            [IZREK, ...FORM_DP],
+            [...korM, ...korDp(dv, ddp), `Pravilno: ${ok}`],
+          );
+        }
+        const dt = r.int(B.dt[0], B.dt[1]);
+        const napTrig = M(2 * m * v * trigN, zakajTrig);
+        if (ask === "dp") {
+          const ddp = dec(dp);
+          const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
+          const napake = [
+            M(m * vp, "Pravokotna komponenta gibalne količine se obrne: iz m v⊥ proti podlagi v m v⊥ od nje. Sprememba je zato 2 m v⊥."),
+            M(2 * m * v, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."),
+            napTrig,
+            M(0, "Velikost hitrosti ostane enaka, smer pa se spremeni; razlika vektorjev p′ − p zato ni nič."),
+            B.g ? M(dp * 1000, "Maso pretvori v kilograme: 1 g = 0,001 kg.") : null,
+          ];
+          return T(
+            `${uvod} Kolikšna je sprememba gibalne količine ${B.rod}? ${vpis("N s", ddp)}`,
+            numX(dp, "N s", ddp, napake, { ...UP, ...alt(dp, [2 * m * rsig(vp), 2 * m * v * rsig(trig)], ddp) }),
+            "Hitrost razstavi na komponento vzporedno s podlago in komponento pravokotno nanjo. Premisli, katera se pri odboju obrne.",
+            given,
+            ["\\Delta p"],
+            FORM_DP,
+            [...korM, ...korDp(dv, ddp)],
+          );
+        }
+        const F = dp / (dt / 1000);
+        const dF = dec(F);
+        const [ddp] = prikaz([dp], ([x]) => x / (dt / 1000), F, dF);
+        const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
+        const tq = dt / 1000;
+        const napake = [
+          M(F / 2, "Pravokotna komponenta gibalne količine se obrne, zato je sprememba 2 m v⊥, ne m v⊥."),
+          M((2 * m * v) / tq, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."),
+          M((2 * m * v * trigN) / tq, zakajTrig),
+          M(F / 1000, "Čas pretvori v sekunde: 1 ms = 0,001 s."),
+        ];
+        return T(
+          `${uvod} Stik traja $${dt}\\ \\mathrm{ms}$. Kolikšna je povprečna sila med ${B.z} in ${P.z}? ${vpis("N", dF)}`,
+          numX(F, "N", dF, napake, alt(F, [(2 * m * rsig(vp)) / tq, rsig(dp) / tq, rsig(2 * m * rsig(vp)) / tq], dF)),
+          "Najprej izračunaj spremembo gibalne količine: pri odboju se spremeni le komponenta pravokotno na podlago. Čas zapiši v sekundah.",
+          [...given, dat("\\Delta t", dt, "ms")],
+          ["F"],
+          [...FORM_DP, "F = \\frac{\\Delta p}{\\Delta t}"],
+          [...korM, ...korDp(dv, ddp), `$F = \\frac{\\Delta p}{\\Delta t} = \\frac{${tx(dp, ddp)}}{${tx(tq)}}\\ \\mathrm{N} ${res(F, dF, "N")}$, prav tako ${P.od}.`],
+        );
+      }
+
+      // (2) prožni trk na premici, drugo telo miruje (in preizkus z energijo)
+      if (kind === "prozni") {
+        const SC = [
+          { t: "drsnik", t2: "drsnik", mir: "mirujoči drsnik", prvi: "prvi drsnik", rod: "drsnika", uvod: "Na vodoravni zračni drči", g: true, m: () => r.int(2, 12) * 50, v: () => r.int(20, 120) / 100 },
+          { t: "voziček", t2: "voziček", mir: "mirujoči voziček", prvi: "prvi voziček", rod: "vozička", uvod: "Na vodoravni tirnici", g: false, m: () => r.int(5, 40) / 10, v: () => r.int(3, 25) / 10 },
+          { t: "jeklena kroglica", t2: "kroglica", mir: "mirujočo kroglico", prvi: "prva kroglica", rod: "kroglice", uvod: "V vodoravnem žlebu", g: true, m: () => r.int(1, 10) * 10, v: () => r.int(5, 30) / 10 },
+        ];
+        const S = r.pick(SC);
+        const ask = r.pick(level === 1 ? ["v2", "v1", "smer"] : level === 2 ? ["v1", "v2", "W", "smer", "energija"] : ["v1", "W", "energija", "v2"]);
+        const kg = (x) => (S.g ? x / 1000 : x);
+        const mq = (x) => (S.g ? qty(x, "g") : qty(tx(x), "kg"));
+        const mD = (sym, x) => (S.g ? dat(sym, x, "g") : dat(sym, tx(x), "kg"));
+        const smerB = (x) => (x > 0 ? "v desno" : "v levo");
+        if (ask === "energija") {
+          // izmerjeni hitrosti po trku (prožen trk ali delno prožen s koeficientom e); vrednosti so točne na dve decimalki
+          const drsS = SC[0];
+          const ex = (x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;
+          const prozenT = r.next() < 0.5;
+          let s = null;
+          for (let i = 0; i < 3000 && !s; i++) {
+            const m1 = r.int(2, 10) * 50;
+            const m2 = r.int(2, 10) * 50;
+            const v1 = r.int(20, 120) / 100;
+            const e = prozenT ? 1 : r.pick([0.4, 0.5, 0.6, 0.7, 0.8]); // e: razmerje hitrosti razmikanja in približevanja
+            if (m1 === m2 && r.next() < 0.8) continue; // enaki masi (izmenjava hitrosti) le redko
+            const w1 = ((m1 - e * m2) * v1) / (m1 + m2);
+            const w2 = ((1 + e) * m1 * v1) / (m1 + m2);
+            if (!ex(w1) || !ex(w2) || w2 < 0.05) continue;
+            const W0 = (m1 * v1 * v1) / 2; // mJ (masa v g)
+            const W1 = (m1 * w1 * w1 + m2 * w2 * w2) / 2;
+            if (e < 1 && plain(W0, dec(W0)) === plain(W1, dec(W1))) continue;
+            s = { m1, m2, v1, e, w1: Math.round(w1 * 100) / 100, w2: Math.round(w2 * 100) / 100, W0, W1 };
+          }
+          if (!s) s = { m1: 200, m2: 600, v1: 0.6, e: 1, w1: -0.3, w2: 0.3, W0: 36, W1: 36 };
+          const { m1, m2, v1, e, w1, w2, W0, W1 } = s;
+          const prozen = e === 1;
+          const fW = (x) => plain(x, dec(x));
+          const opis1 = w1 === 0 ? "prvi drsnik obmiruje ($v_1' = 0$)" : `prvi drsnik se giblje ${smerB(w1)} s hitrostjo $${qty(tx(Math.abs(w1)), "m/s")}$`;
+          const p0 = (m1 / 1000) * v1;
+          const ok = prozen ? `Da: kinetična energija je pred trkom in po njem ${fW(W0)} mJ.` : `Ne: pred trkom je kinetična energija ${fW(W0)} mJ, po trku le ${fW(W1)} mJ.`;
+          const wrong = prozen
+            ? [
+                ["Ne: po trku je kinetične energije manj kot pred trkom.", `Vsota m v²/2 obeh drsnikov po trku je ${fW(W1)} mJ, prav toliko kot pred trkom.`],
+                ["Ne, ker se je prvi drsnik po trku upočasnil ali obrnil.", "Hitrosti teles se spremenita pri vsakem trku, tudi pri prožnem. O prožnosti odloča primerjava kinetičnih energij."],
+                ["Tega ni mogoče ugotoviti, ker se gibalna količina ohrani pri vsakem trku.", "Ohranitev gibalne količine res ne loči prožnega trka od neprožnega, zato primerjaj kinetično energijo pred trkom in po njem."],
+              ]
+            : [
+                ["Da, ker se gibalna količina ohrani.", "Gibalna količina se ohrani pri vsakem trku. Prožen je trk, pri katerem se ohrani tudi kinetična energija, ta pa se je zmanjšala."],
+                ["Da, ker se drsnika po trku gibljeta z različnima hitrostma.", `Drsnika se razideta tudi pri delno prožnem trku. Odloči primerjava kinetičnih energij: ${fW(W0)} mJ pred trkom in ${fW(W1)} mJ po njem.`],
+                ["Ne, ker se gibalna količina ni ohranila.", `Gibalna količina se je ohranila: pred trkom in po njem je ${plain(p0)} kg m/s. Zmanjšala se je kinetična energija.`],
+              ];
+          return T(
+            `${drsS.uvod} drsnik z maso $${qty(m1, "g")}$ s hitrostjo $${qty(tx(v1), "m/s")}$ v desno zadene mirujoči drsnik z maso $${qty(m2, "g")}$. Po trku izmerijo: ${opis1}, drugi pa se giblje v desno s hitrostjo $${qty(tx(w2), "m/s")}$. Je bil trk prožen?`,
+            choiceU(ok, wrong),
+            "Prožen je trk, pri katerem se ohrani kinetična energija. Izračunaj vsoto kinetičnih energij obeh drsnikov pred trkom in po njem.",
+            [dat("m_1", m1, "g"), dat("m_2", m2, "g"), dat("v_1", tx(v1), "m/s"), ...(w1 === 0 ? ["v_1' = 0"] : [`${dat("v_1'", tx(Math.abs(w1)), "m/s")}\\ \\text{${smerB(w1)}}`]), dat("v_2'", tx(w2), "m/s")],
+            ["\\text{ali je trk prožen}"],
+            ["W_k = \\frac{m v^2}{2}"],
+            [
+              "Maso v gramih in hitrost v m/s dasta kinetično energijo v mJ.",
+              `Pred trkom: $W_k = \\frac{${m1} \\cdot ${tx(v1)}^2}{2}\\ \\mathrm{mJ} ${res(W0, dec(W0), "mJ")}$`,
+              `Po trku: $W_k' = \\frac{${m1} \\cdot ${tx(Math.abs(w1))}^2}{2} + \\frac{${m2} \\cdot ${tx(w2)}^2}{2}\\ \\mathrm{mJ} ${res(W1, dec(W1), "mJ")}$`,
+              prozen ? "Kinetična energija se ohrani, zato je trk prožen." : `Manjka približno $${qty(tx(roundHalfUp(roundHalfUp(W0, dec(W0)) - roundHalfUp(W1, dec(W1)), 6)), "mJ")}$: ta del se je pretvoril v notranjo energijo, zato trk ni prožen.`,
+              `Pravilno: ${ok}`,
+            ],
+          );
+        }
+        let s = null;
+        for (let i = 0; i < 200 && !s; i++) {
+          const m1 = S.m();
+          const m2 = S.m();
+          const v1 = S.v();
+          if (m1 === m2) continue;
+          const w1 = ((m1 - m2) / (m1 + m2)) * v1;
+          const w2 = ((2 * m1) / (m1 + m2)) * v1;
+          if (Math.abs(w1) < Math.max(0.05, 0.1 * v1) || Math.abs(roundHalfUp(Math.abs(w1), 2) - roundHalfUp(w2, 2)) < 1e-9) continue;
+          s = { m1, m2, v1, w1, w2 };
+        }
+        if (!s) s = S.g ? { m1: 300, m2: 500, v1: 0.8, w1: -0.2, w2: 0.6 } : { m1: 1.5, m2: 0.5, v1: 1.2, w1: 0.6, w2: 1.8 };
+        const { m1, m2, v1, w1, w2 } = s;
+        const lazje = m1 < m2;
+        const uvod = `${S.uvod} ${S.t} z maso $${mq(m1)}$ s hitrostjo $${qty(tx(v1), "m/s")}$ prožno in čelno zadene ${S.mir} z maso $${mq(m2)}$. Gibanje je na premici, smer v desno (smer gibanja prvega telesa pred trkom) je pozitivna.`;
+        const given = [mD("m_1", m1), mD("m_2", m2), dat("v_1", tx(v1), "m/s")];
+        const enMas = S.g ? "Masi lahko vstavimo kar v gramih, ker se enota v ulomku krajša." : null;
+        const kor1 = (dd = 2) => `$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1 = \\frac{${tx(m1)} - ${tx(m2)}}{${tx(m1)} + ${tx(m2)}} \\cdot ${tx(v1)}\\ \\mathrm{m/s} ${res(w1, dd, "m/s")}$`;
+        const kor2 = (dd = 2) => `$v_2' = \\frac{2 m_1}{m_1 + m_2}\\,v_1 = \\frac{2 \\cdot ${tx(m1)}}{${tx(m1)} + ${tx(m2)}} \\cdot ${tx(v1)}\\ \\mathrm{m/s} ${res(w2, dd, "m/s")}$`;
+        const besede1 = lazje ? `Predznak je negativen: prvo telo se odbije nazaj, v levo, s hitrostjo $${qty(tx(Math.abs(w1), 2), "m/s")}$.` : `Predznak je pozitiven: prvo telo nadaljuje v desno, počasneje kot pred trkom.`;
+        const FORM = ["v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1", "v_2' = \\frac{2 m_1}{m_1 + m_2}\\,v_1"];
+        const zakajZnak = lazje ? "Prvo telo je lažje od drugega, zato se odbije nazaj: hitrost po trku je negativna." : "Prvo telo je težje od drugega, zato po trku nadaljuje v isto smer: hitrost po trku je pozitivna.";
+        const lepi = (m1 * v1) / (m1 + m2);
+        if (ask === "smer") {
+          const val = plain(Math.abs(w1), 2);
+          const ok = lazje ? `V levo (nazaj) s hitrostjo ${val} m/s.` : `V desno (naprej) s hitrostjo ${val} m/s.`;
+          const wrong = [
+            [lazje ? `V desno (naprej) s hitrostjo ${val} m/s.` : `V levo (nazaj) s hitrostjo ${val} m/s.`, zakajZnak],
+            ["Obmiruje.", "Prvo telo obmiruje le, če sta masi enaki. Tu sta različni."],
+            [`V desno s hitrostjo ${plain(lepi, 2)} m/s, skupaj z drugim telesom.`, "Skupaj se telesi gibljeta le, če se sprimeta. Pri prožnem trku se razideta."],
+            lazje
+              ? [`V levo (nazaj) s hitrostjo ${plain(v1, 2)} m/s, kot od stene.`, "S polno hitrostjo se telo odbije le od zelo težkega telesa. Tu drugo telo ni dosti težje in odnese del energije."]
+              : [`V desno (naprej) s hitrostjo ${plain(v1, 2)} m/s, kot da trka ne bi bilo.`, "Drugo telo dobi del gibalne količine, zato se prvo telo pri trku upočasni."],
+          ]
+          return T(
+            `${uvod} Kam in s kolikšno hitrostjo se giblje ${S.prvi} po trku?`,
+            choiceU(ok, wrong),
+            "Uporabi izraz za hitrost prvega telesa po prožnem trku z mirujočim telesom in premisli, kaj pomeni predznak.",
+            given,
+            ["v_1'"],
+            [FORM[0]],
+            [...(enMas ? [enMas] : []), kor1(), besede1, `Pravilno: ${ok}`],
+          );
+        }
+        if (ask === "v1") {
+          return T(
+            `${uvod} Kolikšna je hitrost prvega telesa po trku? Rezultat zapiši s predznakom v m/s in zaokroži na dve decimalki.`,
+            numX(w1, "m/s", 2, [M(-w1, zakajZnak), M(0, "Prvo telo se ustavi le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), lazje ? M(-v1, "S polno hitrostjo nazaj se telo odbije le od zelo težkega telesa. Tu drugo telo odnese del energije.") : null], alt(w1, ((m1 - m2) / (m1 + m2)) * v1, 2)),
+            "Pri prožnem trku se ohranita gibalna količina in kinetična energija. Za mirujoče drugo telo uporabi izraz za hitrost prvega telesa po trku in pazi na predznak.",
+            given,
+            ["v_1'"],
+            [OHR, REL],
+            [...(enMas ? [enMas] : []), kor1(), besede1],
+          );
+        }
+        if (ask === "v2") {
+          return T(
+            `${uvod} Kolikšna je hitrost drugega telesa po trku? Rezultat zapiši v m/s in zaokroži na dve decimalki.`,
+            numX(w2, "m/s", 2, [M(v1, "Telesi si izmenjata hitrosti le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), M((m1 * v1) / m2, "Prvo telo se po trku ne ustavi, ker masi nista enaki. Poleg ohranitve gibalne količine uporabi še pravilo relativne hitrosti."), M(Math.abs(w1), "To je velikost hitrosti prvega telesa po trku, ne drugega.")], {}),
+            "Pri prožnem trku se ohranita gibalna količina in kinetična energija. Za mirujoče drugo telo uporabi izraz za hitrost drugega telesa po trku.",
+            given,
+            ["v_2'"],
+            [OHR, REL],
+            [...(enMas ? [enMas] : []), kor2(), `Drugo telo se giblje v desno, v smeri prvega pred trkom. Preizkus: hitrost razmikanja $v_2' - v_1'$ je enaka hitrosti približevanja $${qty(tx(v1), "m/s")}$.`],
+          );
+        }
+        // ask === "W": kinetična energija drugega telesa po trku
+        const m2k = kg(m2);
+        const W = (m2k * w2 * w2) / 2; // J
+        const mJ = W < 1;
+        const Wu = mJ ? W * 1000 : W;
+        const u = mJ ? "mJ" : "J";
+        const fk = mJ ? 1000 : 1;
+        const dW = dec(Wu);
+        const [dv2] = prikaz([w2], ([x]) => (m2k * x * x * fk) / 2, Wu, dW, d2);
+        const W0 = (kg(m1) * v1 * v1 * fk) / 2;
+        return T(
+          `${uvod} Kolikšna je kinetična energija drugega telesa po trku? ${vpis(u, dW)}`,
+          numX(Wu, u, dW, [M(W0, "Vso kinetično energijo prejme drugo telo le, če sta masi enaki. Tu prvo telo obdrži del energije."), M((m2k * v1 * v1 * fk) / 2, "Drugo telo po trku nima hitrosti v₁. Najprej izračunaj njegovo hitrost po trku."), M((m2k * w2 * fk) / 2, "Hitrost v izrazu za kinetično energijo kvadriraj.")], alt(Wu, (m2k * rsig(w2) ** 2 * fk) / 2, dW)),
+          "Najprej izračunaj hitrost drugega telesa po prožnem trku, nato njegovo kinetično energijo. Maso zapiši v kilogramih.",
+          given,
+          ["W_{k2}'"],
+          [FORM[1], "W_k = \\frac{m v^2}{2}"],
+          [...(enMas ? [enMas] : []), kor2(dv2), `$W_{k2}' = \\frac{m_2 v_2'^2}{2} = \\frac{${tx(m2k)} \\cdot ${tx(w2, dv2)}^2}{2}\\ \\mathrm{J} ${res(Wu, dW, u)}$`],
+        );
+      }
+
+      // (3) prožni trk na premici, gibljeta se obe telesi (gibalna količina + pravilo relativne hitrosti)
+      if (kind === "oba") {
+        const vozicka = r.next() < 0.6;
+        const naproti = r.next() < 0.6;
+        let s = null;
+        for (let i = 0; i < 300 && !s; i++) {
+          const m1 = vozicka ? r.int(5, 30) / 10 : r.int(2, 12) * 50;
+          const m2 = vozicka ? r.int(5, 30) / 10 : r.int(2, 12) * 50;
+          const a1 = r.int(3, 15) / 10;
+          const a2 = r.int(1, 12) / 10;
+          if (m1 === m2 || (!naproti && a2 >= a1 - 0.1)) continue;
+          const v1 = a1;
+          const v2 = naproti ? -a2 : a2;
+          const M1 = vozicka ? m1 : m1 / 1000;
+          const M2 = vozicka ? m2 : m2 / 1000;
+          const p = roundHalfUp(M1 * v1 + M2 * v2, 8);
+          const u = roundHalfUp(v1 - v2, 8);
+          const w1 = (p - M2 * u) / (M1 + M2);
+          const w2 = w1 + u;
+          if (Math.abs(w1) < 0.05 || Math.abs(w2) < 0.05) continue;
+          s = { m1, m2, M1, M2, v1, v2, a2, p, u, w1, w2 };
+        }
+        if (!s) s = { m1: 0.3, m2: 0.2, M1: 0.3, M2: 0.2, v1: 0.5, v2: -0.3, a2: 0.3, p: 0.09, u: 0.8, w1: -0.14, w2: 0.66 };
+        const { m1, m2, M1, M2, v1, v2, a2, p, u, w1, w2 } = s;
+        const t = vozicka ? "voziček" : "drsnik";
+        const rod = vozicka ? "vozička" : "drsnika";
+        const mq = (x) => (vozicka ? qty(tx(x), "kg") : qty(x, "g"));
+        const drugo = naproti ? `Naproti mu prihaja ${t} z maso $${mq(m2)}$ s hitrostjo $${qty(tx(a2), "m/s")}$ v levo.` : `Pred njim se v isto smer giblje ${t} z maso $${mq(m2)}$ s hitrostjo $${qty(tx(a2), "m/s")}$; prvi ga dohiti.`;
+        const kje = vozicka ? "Na vodoravni tirnici se" : "Na vodoravni zračni drči se";
+        const askV1 = r.next() < 0.5;
+        const uvod = `${kje} ${t} z maso $${mq(m1)}$ giblje v desno s hitrostjo $${qty(tx(v1), "m/s")}$. ${drugo} Odbijača sta prožna, zato je trk prožen. Smer v desno je pozitivna.`;
+        const given = [vozicka ? dat("m_1", tx(m1), "kg") : dat("m_1", m1, "g"), vozicka ? dat("m_2", tx(m2), "kg") : dat("m_2", m2, "g"), dat("v_1", tx(v1), "m/s"), `${dat("v_2", tx(a2), "m/s")}\\ \\text{${naproti ? "v levo" : "v desno"}}`];
+        const [dw1] = prikaz([w1], ([x]) => x + u, w2, 2, d2);
+        const mm = M1 + M2;
+        const desna = roundHalfUp(p - M2 * u, 8);
+        const smerB = (x) => (x > 0 ? "v desno" : "v levo");
+        const koraki = [
+          ...(vozicka ? [] : [`Masi v kilogramih: $m_1 = ${qty(tx(M1), "kg")}$, $m_2 = ${qty(tx(M2), "kg")}$.`]),
+          `Hitrosti s predznakom: $v_1 = ${qty(tx(v1), "m/s")}$, $v_2 = ${qty(tx(v2), "m/s")}$.`,
+          `Gibalna količina pred trkom: $p = m_1 v_1 + m_2 v_2 = ${tx(M1)} \\cdot ${tx(v1)} + ${tx(M2)} \\cdot ${par(v2)}\\ \\mathrm{kg\\,m/s} = ${qty(tx(p), "kg\\,m/s")}$`,
+          `Hitrost približevanja: $v_1 - v_2 = ${tx(v1)} - ${par(v2)}\\ \\mathrm{m/s} = ${qty(tx(u), "m/s")}$, zato je po trku $v_2' = v_1' + ${qty(tx(u), "m/s")}$.`,
+          `Vstavimo v ohranitev gibalne količine: $${tx(M1)}\\,v_1' + ${tx(M2)}\\,(v_1' + ${tx(u)}) = ${tx(p)}$, torej $${tx(mm)}\\,v_1' = ${tx(desna)}$.`,
+          `$v_1' = \\frac{${tx(desna)}}{${tx(mm)}}\\ \\mathrm{m/s} ${res(w1, askV1 ? 2 : dw1, "m/s")}$`,
+          ...(askV1 ? [] : [`$v_2' = v_1' + ${tx(u)}\\ \\mathrm{m/s} = ${par(w1, dw1)} + ${tx(u)}\\ \\mathrm{m/s} ${res(w2, 2, "m/s")}$`]),
+          askV1 ? `Prvi ${t} se po trku giblje ${smerB(w1)}.` : `Drugi ${t} se po trku giblje ${smerB(w2)}.`,
+        ];
+        // napačni predznak druge hitrosti: v2 → −v2
+        const z = (vv2) => {
+          const pp = M1 * v1 + M2 * vv2;
+          const uu = v1 - vv2;
+          const x1 = (pp - M2 * uu) / mm;
+          return [x1, x1 + uu];
+        };
+        const [z1, z2] = z(-v2);
+        const zakajZ = naproti ? `Drugi ${t} se giblje v levo, zato je njegova hitrost negativna: v₂ = −${plain(a2)} m/s.` : `Oba ${rod} se gibljeta v desno, zato sta obe hitrosti pozitivni.`;
+        const lepi = p / mm;
+        const r1 = (p + M2 * u) / mm; // obrnjeno pravilo relativne hitrosti
+        const napake = askV1
+          ? [M(z1, zakajZ), M(v2, "Telesi si izmenjata hitrosti le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), M(r1, "Po prožnem trku se telesi razmikata: v₂′ − v₁′ = v₁ − v₂, zato je v₂′ = v₁′ + (v₁ − v₂), ne v₁′ − (v₁ − v₂).")]
+          : [M(z2, zakajZ), M(v1, "Telesi si izmenjata hitrosti le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), M(r1 - u, "Po prožnem trku se telesi razmikata: v₂′ − v₁′ = v₁ − v₂, zato je v₂′ = v₁′ + (v₁ − v₂), ne v₁′ − (v₁ − v₂).")];
+        const ans = askV1 ? w1 : w2;
+        return T(
+          `${uvod} Kolikšna je hitrost ${askV1 ? "prvega" : "drugega"} ${rod} po trku? Rezultat zapiši s predznakom v m/s in zaokroži na dve decimalki.`,
+          numX(ans, "m/s", 2, napake, askV1 ? {} : alt(w2, [roundHalfUp(w1, 2) + u, rsig(w1) + u], 2)),
+          "Zapiši ohranitev gibalne količine s predznaki hitrosti in pravilo, da je hitrost razmikanja po trku enaka hitrosti približevanja pred njim. Iz teh dveh enačb izračunaj neznani hitrosti.",
+          given,
+          [askV1 ? "v_1'" : "v_2'"],
+          [OHR, REL],
+          koraki,
+        );
+      }
+
+      // (4) popolnoma neprožen trk v ravnini pod pravim kotom (telesi se sprimeta)
+      if (kind === "ravnina") {
+        const ask = r.pick(level === 1 ? ["v", "v"] : level === 2 ? ["v", "kot", "obratno"] : ["obratno", "obratno", "kot", "v"]);
+        if (ask === "obratno") {
+          // iz sledi razbitine (hitrost in smer tik po trku) nazaj do hitrosti enega vozila pred trkom
+          const vozilo = r.next() < 0.5 ? "A" : "B";
+          let s = null;
+          for (let i = 0; i < 300 && !s; i++) {
+            const mA = r.int(18, 30) * 50;
+            const mB = r.int(30, 50) * 50;
+            const vp = r.int(40, 150) / 10;
+            const al = r.int(20, 70);
+            const pp = (mA + mB) * vp;
+            const vA = (pp * Math.cos(rad(al))) / mA;
+            const vB = (pp * Math.sin(rad(al))) / mB;
+            if (vA * 3.6 < 25 || vA * 3.6 > 110 || vB * 3.6 < 20 || vB * 3.6 > 90) continue;
+            s = { mA, mB, vp, al, pp, vA, vB };
+          }
+          if (!s) s = { mA: 1100, mB: 2000, vp: 8, al: 50, pp: 24800, vA: (24800 * Math.cos(rad(50))) / 1100, vB: (24800 * Math.sin(rad(50))) / 2000 };
+          const { mA, mB, vp, al, pp } = s;
+          const jeA = vozilo === "A";
+          const mi = jeA ? mA : mB;
+          const fT = jeA ? Math.cos(rad(al)) : Math.sin(rad(al));
+          const fN = jeA ? Math.sin(rad(al)) : Math.cos(rad(al));
+          const pk = pp * fT;
+          const vms = pk / mi;
+          const vkmh = vms * 3.6;
+          const [dvms] = prikaz([vms], ([x]) => x * 3.6, vkmh, 0, d2);
+          const [dpk] = prikaz([pk], ([x]) => x / mi, vms, dvms, () => 0);
+          const imeV = jeA ? "osebnega avta" : "kombija";
+          const smerK = jeA ? "proti vzhodu" : "proti severu";
+          return T(
+            `Na križišču osebni avto z maso $${mA}\\ \\mathrm{kg}$, ki vozi proti vzhodu, trči v kombi z maso $${mB}\\ \\mathrm{kg}$, ki vozi proti severu. Vozili se zagozdita. Iz sledi na cesti izračunajo, da se je razbitina tik po trku gibala s hitrostjo $${qty(tx(vp), "m/s")}$ pod kotom $${deg(al)}$ severno od vzhoda. Zunanje sile med kratkim trkom zanemari. Kolikšna je bila hitrost ${imeV} pred trkom? Rezultat zapiši v km/h in zaokroži na celo število.`,
+            numX(vkmh, "km/h", 0, [M((pp * fN * 3.6) / mi, `Kot je merjen od vzhoda, zato je komponenta ${smerK} p′ ${jeA ? "cos α" : "sin α"}, ne p′ ${jeA ? "sin α" : "cos α"}.`), M(vp * fT * 3.6, `Pred trkom je imel gibalno količino ${smerK} le ${jeA ? "avto" : "kombi"}, zato deli z njegovo maso, ne z vsoto mas.`), M(vms, "Rezultat pretvori v km/h: 1 m/s = 3,6 km/h."), M(vp * 3.6 * ((mA + mB) / mi), `Gibalno količino razbitine razstavi na komponenti; ${jeA ? "avtu" : "kombiju"} pripada le komponenta ${smerK}.`)], alt(vkmh, [(rsig(pk) / mi) * 3.6, rsig(vms) * 3.6, roundHalfUp(vms, 2) * 3.6, (pp * rsig(fT) * 3.6) / mi], 0)),
+            `Gibalna količina se ohrani po komponentah. Pred trkom je imel komponento ${smerK} le ${jeA ? "avto" : "kombi"}.`,
+            [dat("m_A", mA, "kg"), dat("m_B", mB, "kg"), dat("v'", tx(vp), "m/s"), dat("\\alpha", deg(al))],
+            [jeA ? "v_A" : "v_B"],
+            [jeA ? "m_A v_A = (m_A + m_B)\\,v'\\cos\\alpha" : "m_B v_B = (m_A + m_B)\\,v'\\sin\\alpha"],
+            [
+              `Gibalna količina razbitine: $p' = (m_A + m_B)\\,v' = ${mA + mB} \\cdot ${tx(vp)}\\ \\mathrm{N\\,s} = ${qty(tx(pp), "N\\,s")}$`,
+              `Komponenta ${smerK}: $p' ${jeA ? "\\cos" : "\\sin"}\\alpha = ${tx(pp)} \\cdot ${jeA ? "\\cos" : "\\sin"} ${deg(al)}\\ \\mathrm{N\\,s} ${res(pk, dpk, "N\\,s")}$. Pred trkom jo je imel le ${jeA ? "avto" : "kombi"}.`,
+              `$v_${vozilo} = \\frac{${tx(pk, dpk)}}{${mi}}\\ \\mathrm{m/s} ${res(vms, dvms, "m/s")}$`,
+              `$v_${vozilo} ${eq(vms, dvms)} ${tx(vms, dvms)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(vkmh, 0, "km/h")}$`,
+            ],
+          );
+        }
+        const avta = r.next() < 0.55;
+        let mA, mB, vA, vB, uv, uvod, osA, osB, kotTxt;
+        if (avta) {
+          mA = r.int(18, 30) * 50;
+          mB = r.int(30, 50) * 50;
+          vA = r.int(20, 70);
+          vB = r.int(20, 70);
+          uv = "km/h";
+          uvod = `Na križišču osebni avto z maso $${mA}\\ \\mathrm{kg}$, ki vozi proti vzhodu s hitrostjo $${vA}\\ \\mathrm{km/h}$, trči v kombi z maso $${mB}\\ \\mathrm{kg}$, ki vozi proti severu s hitrostjo $${vB}\\ \\mathrm{km/h}$. Vozili se zagozdita in po trku drsita skupaj. Zunanje sile med kratkim trkom zanemari.`;
+          osA = "proti vzhodu";
+          osB = "proti severu";
+          kotTxt = "severno od vzhoda";
+        } else {
+          mA = r.int(4, 18) * 5;
+          mB = r.int(4, 18) * 5;
+          vA = r.int(3, 15) / 10;
+          vB = r.int(3, 15) / 10;
+          uv = "m/s";
+          uvod = `Na zračni mizi drsi kepa plastelina z maso $${mA}\\ \\mathrm{g}$ v smeri osi $x$ s hitrostjo $${qty(tx(vA), "m/s")}$. Zadene kepo plastelina z maso $${mB}\\ \\mathrm{g}$, ki drsi v smeri osi $y$ s hitrostjo $${qty(tx(vB), "m/s")}$. Kepi se sprimeta.`;
+          osA = "v smeri osi x";
+          osB = "v smeri osi y";
+          kotTxt = "glede na os $x$, proti osi $y$";
+        }
+        const MA = avta ? mA : mA / 1000;
+        const MB = avta ? mB : mB / 1000;
+        const pA = roundHalfUp(MA * vA, 8);
+        const pB = roundHalfUp(MB * vB, 8);
+        const pp = Math.hypot(pA, pB);
+        const Mt = MA + MB;
+        const v = pp / Mt;
+        const beta = todeg(Math.atan2(pB, pA));
+        const up = avta ? "kg\\,km/h" : "kg\\,m/s";
+        const given = [avta ? dat("m_A", mA, "kg") : dat("m_A", mA, "g"), avta ? dat("m_B", mB, "kg") : dat("m_B", mB, "g"), dat("v_A", tx(vA), uv), dat("v_B", tx(vB), uv)];
+        const tanb = pB / pA;
+        const [dtan] = prikaz([tanb], ([x]) => todeg(Math.atan(x)), beta, 0, sig3);
+        const korP = [
+          ...(avta ? ["Hitrosti pustimo v km/h: gibalne količine so potem v kg km/h, hitrost po trku pa spet v km/h."] : [`Masi v kilogramih: $m_A = ${qty(tx(MA), "kg")}$, $m_B = ${qty(tx(MB), "kg")}$.`]),
+          `Komponenta ${osA} (ima jo le prvo telo): $p_A = m_A v_A = ${tx(MA)} \\cdot ${tx(vA)}\\ \\mathrm{${up}} = ${qty(tx(pA), up)}$`,
+          `Komponenta ${osB} (ima jo le drugo telo): $p_B = m_B v_B = ${tx(MB)} \\cdot ${tx(vB)}\\ \\mathrm{${up}} = ${qty(tx(pB), up)}$`,
+        ];
+        const korKot = (dd = 0) => `Smer: $\\tan\\beta = \\frac{p_B}{p_A} = \\frac{${tx(pB)}}{${tx(pA)}} ${res(tanb, dtan)}$, torej $\\beta ${resd(beta, dd)}$ ${kotTxt}.`;
+        if (ask === "kot") {
+          return T(
+            `${uvod} V kateri smeri se telesi gibljeta tik po trku? Izračunaj kot $\\beta$ ${kotTxt} v stopinjah in ga zaokroži na celo število.`,
+            numX(beta, "°", 0, [M(90 - beta, `Kot je merjen od smeri ${avta ? "vzhoda" : "osi x"}, zato je tangens kota komponenta ${osB} deljena s komponento ${osA}, ne obratno.`), M(todeg(Math.atan2(vB, vA)), "V tangens vstavi komponenti gibalne količine, ne hitrosti: masi teles sta različni.")], { unitAlternatives: ["stopinj", "stopinje"], ...alt(beta, [todeg(Math.atan(rsig(tanb))), todeg(Math.atan(roundHalfUp(tanb, 2)))], 0) }),
+            "Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento. Smer skupne gibalne količine določi s tangensom.",
+            given,
+            ["\\beta"],
+            ["p_A = m_A v_A", "\\tan\\beta = \\frac{p_B}{p_A}"],
+            [...korP, korKot()],
+          );
+        }
+        const dv = dec(v);
+        const [dpp] = prikaz([pp], ([x]) => x / Mt, v, dv, sig3);
+        return T(
+          `${uvod} Kolikšna je hitrost sprijetih teles tik po trku? ${vpis(uv, dv)}`,
+          numX(v, uv, dv, [M((pA + pB) / Mt, "Gibalni količini sta pravokotni, zato ju sestaviš s Pitagorovim izrekom, ne seštevaš kot števili."), M(Math.hypot(vA, vB), "Sestaviti moraš gibalni količini, ne hitrosti, in nato deliti s skupno maso."), M(pp / Math.max(MA, MB), "Po trku se giblje skupna masa obeh teles, zato deli z vsoto mas.")], alt(v, [rsig(pp) / Mt, Math.hypot(rsig(pA), rsig(pB)) / Mt], dv)),
+          "Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento; po trku se giblje skupna masa.",
+          given,
+          ["v'"],
+          ["p_A = m_A v_A", "p' = \\sqrt{p_A^2 + p_B^2}", "v' = \\frac{p'}{m_A + m_B}"],
+          [
+            ...korP,
+            `Velikost skupne gibalne količine: $p' = \\sqrt{p_A^2 + p_B^2} = \\sqrt{${tx(pA)}^2 + ${tx(pB)}^2}\\ \\mathrm{${up}} ${res(pp, dpp, up)}$`,
+            `$v' = \\frac{p'}{m_A + m_B} = \\frac{${tx(pp, dpp)}}{${tx(Mt)}}\\ \\mathrm{${uv}} ${res(v, dv, uv)}$`,
+            korKot(),
+          ],
+        );
+      }
+
+      // (5) pojmi: izmenjava hitrosti, lahko telo od težkega, ohranjene količine, smer Δp, pravi kot pri enakih masah, relativna hitrost
+      const Q = r.pick(level === 1 ? ["izmenjava", "ohranjene", "smerdp", "stena"] : level === 2 ? ["izmenjava", "ohranjene", "smerdp", "stena", "kot90", "relativna"] : ["kot90", "kot90", "relativna", "stena", "ohranjene", "smerdp"]);
+      if (Q === "izmenjava") {
+        const krogla = r.next() < 0.5;
+        const v = krogla ? r.int(5, 30) / 10 : r.int(2, 9) / 10;
+        const tel = krogla ? "Biljardna krogla" : "Kovanec za 1 evro";
+        // oblike: [prvi, drugi, oba] za kroglo (ženski spol) in kovanec (moški spol)
+        const [P1, D2, OB, pr] = krogla ? ["Prva krogla", "druga", "Obe krogli", "prve"] : ["Prvi kovanec", "drugi", "Oba kovanca", "prvega"];
+        const ok = `${P1} obmiruje, ${D2} se giblje s hitrostjo ${plain(v)} m/s v smeri ${pr}.`;
+        return T(
+          `${tel} s hitrostjo $${qty(tx(v), "m/s")}$ čelno in prožno zadene ${krogla ? "mirujočo enako kroglo" : "mirujoč enak kovanec"}. Kaj se zgodi tik po trku?`,
+          choiceU(ok, [
+            [`${OB} se gibljeta skupaj s hitrostjo ${plain(v / 2)} m/s.`, "Tako bi bilo, če bi se telesi sprimeli. Gibalna količina bi se ohranila, polovica kinetične energije pa bi se izgubila, zato tak trk ni prožen."],
+            [`${P1} se odbije nazaj s hitrostjo ${plain(v)} m/s, ${D2} ostane na mestu.`, "Tako se lahko telo odbije od zelo težkega. Pri enakih masah bi se gibalna količina obrnila, torej se ne bi ohranila."],
+            [`${OB} se gibljeta naprej, ${krogla ? "prva" : "prvi"} počasneje od ${krogla ? "druge" : "drugega"}.`, "To velja, ko je prvo telo težje od drugega. Pri enakih masah iz ohranitve gibalne količine in kinetične energije sledi, da se prvo telo ustavi."],
+            [`${P1} obmiruje, ${D2} se giblje s hitrostjo ${plain(2 * v)} m/s.`, "Potem bi imelo drugo telo dvakrat večjo gibalno količino, kot jo je imelo prvo pred trkom; gibalna količina se ne bi ohranila."],
+          ]),
+          "Zapiši ohranitev gibalne količine in pravilo relativne hitrosti za enaki masi, ko drugo telo miruje.",
+          [dat("v_1", tx(v), "m/s"), "\\text{masi} = \\text{enaki}"],
+          ["v_1'", "v_2'"],
+          [OHR, REL],
+          ["Ohranitev gibalne količine pri enakih masah: $v_1 = v_1' + v_2'$.", "Pravilo relativne hitrosti: $v_1 = v_2' - v_1'$.", "Seštejemo: $v_2' = v_1$, zato je $v_1' = 0$. Telesi si izmenjata hitrosti.", `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "stena") {
+        const v = r.int(3, 12);
+        const mk = r.pick([5, 6, 7]);
+        const ok = `Odbije se nazaj s skoraj enako veliko hitrostjo, približno ${plain(v)} m/s; krogla se skoraj ne premakne.`;
+        const w1 = ((0.0027 - mk) / (0.0027 + mk)) * v;
+        return T(
+          `Žogica za namizni tenis z maso $2{,}7\\ \\mathrm{g}$ s hitrostjo $${v}\\ \\mathrm{m/s}$ čelno in prožno zadene mirujočo kroglo za kegljanje z maso $${mk}\\ \\mathrm{kg}$. Kaj se zgodi z žogico?`,
+          choiceU(ok, [
+            [`Obmiruje, krogla pa se začne gibati s hitrostjo ${plain(v)} m/s.`, "Telesi si izmenjata hitrosti le pri enakih masah. Krogla s tako hitrostjo bi imela več tisočkrat večjo gibalno količino, kot jo je imela žogica."],
+            ["Nadaljuje naprej s skoraj enako hitrostjo, krogla pa odleti s skoraj dvojno hitrostjo žogice.", "To se zgodi, ko težko telo zadene lahko. Tu je obratno: lahka žogica zadene težko kroglo."],
+            ["Žogica in krogla se gibljeta naprej skupaj z zelo majhno hitrostjo.", "Skupaj se telesi gibljeta le, če se sprimeta. Pri prožnem trku se razideta in žogica se odbije."],
+            ["Odbije se nazaj s polovično hitrostjo, ker polovico kinetične energije prejme krogla.", "Zelo težka krogla dobi le majhno hitrost in zato skoraj nič kinetične energije. Žogica obdrži skoraj vso energijo."],
+          ]),
+          "Uporabi izraz za hitrost prvega telesa po prožnem trku z mirujočim telesom in premisli, kaj se zgodi, ko je drugo telo veliko težje.",
+          [dat("m_1", "2{,}7", "g"), dat("m_2", mk, "kg"), dat("v_1", v, "m/s")],
+          ["v_1'"],
+          ["v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1"],
+          [`$v_1' = \\frac{0{,}0027 - ${mk}}{0{,}0027 + ${mk}} \\cdot ${v}\\ \\mathrm{m/s} ${res(w1, 2, "m/s")}$`, "Žogica se odbije skoraj kot od stene; krogla dobi zelo majhno hitrost.", `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "ohranjene") {
+        const vag = r.next() < 0.5;
+        if (vag) {
+          const ok = "Gibalna količina se ohrani, del kinetične energije pa se pretvori v notranjo energijo.";
+          return T(
+            "Vagon zapelje v mirujoč vagon na vodoravnem tiru, sklopki se zaskočita in vagona nadaljujeta skupaj. Kaj velja za ta trk? Trenje med kratkim trkom zanemari.",
+            choiceU(ok, [
+              ["Ohranita se gibalna količina in kinetična energija.", "Kinetična energija se ohrani le pri prožnem trku. Ko se vagona speta, se del energije porabi za deformacijo in segrevanje."],
+              ["Ohrani se kinetična energija, gibalna količina pa ne.", "Obratno: gibalna količina se ohrani pri vsakem trku, kinetična energija pri sprijetju ne."],
+              ["Ne ohrani se nobena, ker se vagona po trku gibljeta skupaj.", "Med trkom delujejo le notranje sile med vagonoma, zato se gibalna količina ohrani tudi pri sprijetju."],
+            ]),
+            "Katera količina se ohrani pri vsakem trku in katera le pri prožnem?",
+            ["\\text{trk} = \\text{vagona se speta}"],
+            ["\\text{ohranjene količine}"],
+            [OHR, "W_k = \\frac{m v^2}{2}"],
+            ["Med trkom delujeta le nasprotno enaki notranji sili, zato se gibalna količina ohrani.", "Trk, pri katerem se telesi sprimeta, je neprožen: del kinetične energije se pretvori v notranjo.", `Pravilno: ${ok}`],
+          );
+        }
+        const ok = "Gibalna količina se ohrani pri vsakem trku, kinetična energija pa le pri prožnem.";
+        return T(
+          "Dve telesi trčita, zunanje sile med kratkim trkom lahko zanemarimo. Katera trditev je pravilna?",
+          choiceU(ok, [
+            ["Kinetična energija se ohrani pri vsakem trku, gibalna količina pa le pri prožnem.", "Obratno: sili med telesoma sta nasprotno enaki, zato se gibalna količina ohrani vedno; kinetična energija se pri neprožnem trku delno pretvori v notranjo."],
+            ["Pri prožnem trku se ohrani hitrost vsakega telesa posebej.", "Hitrosti teles se pri trku spremenita. Ohranita se vsota gibalnih količin in vsota kinetičnih energij."],
+            ["Pri neprožnem trku se ne ohrani nobena od obeh količin.", "Gibalna količina se ohrani pri vsakem trku, ker med trkom delujejo le notranje sile med telesoma."],
+            ["Pri prožnem trku se ohrani le kinetična energija, gibalna količina pa ne.", "Gibalna količina se ohrani pri vsakem trku, tudi pri prožnem; prožni trk ohrani še kinetično energijo."],
+          ]),
+          "Premisli, kakšni sta sili, s katerima telesi delujeta drugo na drugo, in kam gre energija pri deformaciji.",
+          ["\\text{zunanje sile} = \\text{zanemarljive}"],
+          ["\\text{ohranjene količine}"],
+          [OHR, "W_k = \\frac{m v^2}{2}"],
+          ["Sili med telesoma sta po 3. Newtonovem zakonu nasprotno enaki, zato se gibalna količina ohrani pri vsakem trku.", "Kinetična energija se ohrani le pri prožnem trku; pri neprožnem se del pretvori v notranjo energijo.", `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "smerdp") {
+        const tla = r.next() < 0.5;
+        const a = r.pick([25, 30, 35, 40, 50, 55, 60]);
+        const ok = tla ? "Navpično navzgor, pravokotno od tal." : "Pravokotno od stene.";
+        return T(
+          tla
+            ? `Žoga prileti na tla pod kotom $${deg(a)}$ glede na tla in se prožno odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari. Kam kaže sprememba gibalne količine žoge?`
+            : `Žoga prileti v steno pod kotom $${deg(a)}$ glede na steno in se prožno odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari. Kam kaže sprememba gibalne količine žoge?`,
+          choiceU(ok, [
+            ["V smeri gibanja žoge pred odbojem.", "Sprememba gibalne količine ima smer sunka sile, ne smer gibanja. Podlaga deluje na žogo le pravokotno nanjo."],
+            ["V smeri gibanja žoge po odboju.", "To je smer p′, ne razlike p′ − p."],
+            [tla ? "Navpično navzdol, proti tlom." : "Pravokotno proti steni.", "Proti podlagi je kazala pravokotna komponenta pred odbojem. Sprememba gre od p do p′, torej stran od podlage."],
+            [tla ? "Vodoravno, vzporedno s tlemi." : "Vzporedno s steno.", "Vzporedna komponenta hitrosti se pri odboju ne spremeni, zato v tej smeri ni spremembe gibalne količine."],
+            ["Nikamor, ker je sprememba nič.", "Velikost hitrosti ostane enaka, smer pa se spremeni; razlika vektorjev p′ − p zato ni nič."],
+          ]),
+          "Nariši p in p′ iz iste točke. Sprememba gre od konice p do konice p′.",
+          [dat("\\alpha", deg(a)), "\\text{odboj} = \\text{prožen}"],
+          ["\\text{smer } \\Delta\\vec p"],
+          [IZREK, "\\Delta\\vec p = m\\,\\vec v' - m\\,\\vec v"],
+          ["Vzporedna komponenta hitrosti se ne spremeni, pravokotna se obrne.", `Zato $\\Delta\\vec p$ kaže pravokotno na podlago, stran od nje; v to smer deluje tudi sila ${tla ? "tal" : "stene"}.`, `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "kot90") {
+        if (level === 3) {
+          const th = r.pick([20, 25, 30, 35, 40, 50, 55, 60, 65, 70]);
+          const ok = `Pod kotom ${90 - th}° na drugo stran prvotne smeri.`;
+          return T(
+            `Biljardna krogla poševno (ne čelno) in prožno zadene mirujočo enako kroglo. Prva krogla po trku nadaljuje pod kotom $${deg(th)}$ glede na prvotno smer. Pod kolikšnim kotom glede na prvotno smer odleti druga krogla? Vrtenje krogel zanemari.`,
+            choiceU(ok, [
+              [`Pod kotom ${90 - th}° na isto stran prvotne smeri kot prva krogla.`, "Pravokotno na prvotno smer je bila gibalna količina pred trkom nič, zato imata krogli po trku nasprotni pravokotni komponenti in odletita na nasprotni strani."],
+              [`Pod kotom ${th}° na drugo stran prvotne smeri.`, `Enaka odklona bi dala med potema kot ${2 * th}°. Pri prožnem trku enakih mas poti oklepata pravi kot, zato je odklon druge krogle 90° − ${th}°.`],
+              [`Pod kotom ${180 - th}° na drugo stran prvotne smeri.`, "Pri tem kotu bi druga krogla letela nazaj, med potema pa bi bil kot 180°. Poti oklepata pravi kot, zato krogla odleti naprej."],
+            ]),
+            "Pri prožnem trku enakih mas, ko druga krogla miruje, poti po trku oklepata poseben kot. Pomisli tudi, na kateri strani prvotne smeri mora biti druga krogla.",
+            [dat("\\alpha_1", deg(th)), "\\text{masi} = \\text{enaki}"],
+            ["\\alpha_2"],
+            ["\\vec v_1 = \\vec v_1' + \\vec v_2'", "v_1^2 = v_1'^2 + v_2'^2"],
+            ["Pri enakih masah velja vektorsko $\\vec v_1 = \\vec v_1' + \\vec v_2'$, iz ohranitve energije pa $v_1^2 = v_1'^2 + v_2'^2$.", "Trikotnik hitrosti izpolnjuje Pitagorov izrek, zato sta $\\vec v_1'$ in $\\vec v_2'$ pravokotna.", `Druga krogla odleti pod kotom $90^\\circ - ${deg(th)} = ${deg(90 - th)}$ na drugo stran prvotne smeri, da se pravokotni komponenti gibalne količine izničita.`, `Pravilno: ${ok}`],
+          );
+        }
+        const v = r.int(5, 25) / 10;
+        const ok = "90°";
+        const PIT = "Pri enakih masah iz ohranitve gibalne količine in kinetične energije sledi v₁² = v₁′² + v₂′². To je Pitagorov izrek, zato sta hitrosti po trku pravokotni.";
+        return T(
+          `Biljardna krogla s hitrostjo $${qty(tx(v), "m/s")}$ poševno (ne čelno) in prožno zadene mirujočo enako kroglo. Kolikšen kot oklepata poti krogel tik po trku? Vrtenje krogel zanemari.`,
+          choiceU(ok, [
+            ["0°, krogli se gibljeta skupaj.", "Skupaj se krogli gibljeta le, če se sprimeta; tak trk ni prožen."],
+            ["45°", PIT],
+            ["180°, krogli odletita v nasprotnih smereh.", PIT],
+            ["Odvisno od hitrosti prve krogle.", "Pravi kot sledi iz enakih mas, prožnosti in mirovanja druge krogle, ne glede na hitrost."],
+          ]),
+          "Zapiši ohranitev gibalne količine kot vektorsko vsoto hitrosti (masi sta enaki) in ohranitev kinetične energije. Kateri izrek iz geometrije opisuje tak trikotnik?",
+          [dat("v_1", tx(v), "m/s"), "\\text{masi} = \\text{enaki}"],
+          ["\\text{kot med potema}"],
+          ["\\vec v_1 = \\vec v_1' + \\vec v_2'", "v_1^2 = v_1'^2 + v_2'^2"],
+          ["Masi sta enaki, zato se pri gibalni količini krajšata: $\\vec v_1 = \\vec v_1' + \\vec v_2'$.", "Iz kinetične energije: $v_1^2 = v_1'^2 + v_2'^2$.", "Trikotnik hitrosti izpolnjuje Pitagorov izrek, zato je kot med $\\vec v_1'$ in $\\vec v_2'$ pravi.", `Pravilno: ${ok}`],
+        );
+      }
+      // relativna hitrost: hitrost razmikanja po prožnem trku je enaka hitrosti približevanja
+      const a1 = r.int(2, 9) / 10;
+      let a2 = r.int(1, 8) / 10;
+      if (a1 === a2) a2 = a2 + 0.1 > 0.9 ? a2 - 0.1 : a2 + 0.1;
+      a2 = roundHalfUp(a2, 1);
+      const vs = roundHalfUp(a1 + a2, 1);
+      const ok = `${plain(vs)} m/s`;
+      return T(
+        `Na zračni drči se drsnik A giblje v desno s hitrostjo $${qty(tx(a1), "m/s")}$, naproti mu prihaja drsnik B s hitrostjo $${qty(tx(a2), "m/s")}$. Drsnika trčita prožno. S kolikšno hitrostjo se razmikata po trku? Mas drsnikov ne poznaš.`,
+        choiceU(ok, [
+          [`${plain(roundHalfUp(Math.abs(a1 - a2), 1))} m/s`, "Drsnika se gibljeta drug proti drugemu, zato se hitrosti pri približevanju seštejeta: hitrost drsnika B je negativna, zato je v₁ − v₂ vsota obeh velikosti."],
+          ["0 m/s, ker se po trku gibljeta skupaj.", "Skupaj se telesi gibljeta le po neprožnem trku, ko se sprimeta. Pri prožnem trku se razmikata."],
+          ["Brez mas drsnikov tega ni mogoče izračunati.", "Pravilo relativne hitrosti velja za vsak prožni trk na premici, ne glede na masi: hitrost razmikanja je enaka hitrosti približevanja."],
+          [`${plain(roundHalfUp(vs / 2, 2))} m/s`, "Hitrost razmikanja ni polovica hitrosti približevanja. Pri prožnem trku sta enaki."],
+        ]),
+        "Pri prožnem trku na premici velja preprosto pravilo, ki povezuje hitrost približevanja pred trkom in hitrost razmikanja po njem.",
+        [dat("v_A", tx(a1), "m/s"), dat("v_B", tx(a2), "m/s")],
+        ["v_2' - v_1'"],
+        [REL],
+        [`Desno je pozitivno: $v_1 = ${qty(tx(a1), "m/s")}$, $v_2 = ${qty(tx(-a2), "m/s")}$.`, `Hitrost približevanja: $v_1 - v_2 = ${tx(a1)} - (${tx(-a2)})\\ \\mathrm{m/s} = ${qty(tx(vs), "m/s")}$`, "Pri prožnem trku je hitrost razmikanja enaka hitrosti približevanja.", `Pravilno: ${ok}`],
+      );
+    },
+  },
 ];
