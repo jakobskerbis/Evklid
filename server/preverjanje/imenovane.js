@@ -11,7 +11,7 @@ import { racun } from "./racuni-koraka.js";
 import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno, dvoumenKoren } from "./naloga.js";
 import { TUTOR_NEVTRALNE, oblikaIzraza } from "./sodba-oblika.js";
 
-export const imenovaneOn = () => process.env.EVKLID_IMENOVANE === "1";
+export const imenovaneOn = () => process.env.EVKLID_IMENOVANE !== "0";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 function navaden(text) {

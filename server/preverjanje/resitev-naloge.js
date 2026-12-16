@@ -11,7 +11,7 @@ import { texToText } from "../../public/scan/solvecore.js";
 import { dvoumenZapis, dvoumnaPotenca, dvoumenKoren } from "./naloga.js";
 import { TUTOR_NEVTRALNE, neizracunano, dvoumnoDeljenje } from "./sodba-oblika.js";
 
-export const resitevNalogeOn = () => process.env.EVKLID_RESITEV_NALOGE === "1";
+export const resitevNalogeOn = () => process.env.EVKLID_RESITEV_NALOGE !== "0";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3" };

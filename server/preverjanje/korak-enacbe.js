@@ -10,7 +10,7 @@ import { dvoumenZapis, dvoumnaPotenca, deljenjeDvoumno, dvoumenKoren } from "./n
 import { relacijaNaloge } from "./resitev-naloge.js";
 import { TUTOR_NEVTRALNE, zaprtTutor } from "./sodba-oblika.js";
 
-export const korakEnacbeOn = () => process.env.EVKLID_KORAK_ENACBE === "1";
+export const korakEnacbeOn = () => process.env.EVKLID_KORAK_ENACBE !== "0";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L}*|ampak|vendar|toda|če|bi|morda|mogoče|recimo|denimo|predpostav\p{L}*|knjig\p{L}*|piše|pravi|učitelj\p{L}*|sošol\p{L}*|preizkus\p{L}*|preveri\p{L}*|kandidat\p{L}*|primer\p{L}*|pogoj\p{L}*|odpade|ustreza|velja)(?!\p{L})|≠|!=|\?/iu;
