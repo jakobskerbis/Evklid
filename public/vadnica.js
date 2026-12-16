@@ -1106,9 +1106,9 @@ async function openSim(entry, subjectName, y = 0) {
         set: (v) => localStorageSet(key, JSON.stringify(v)),
         clear: () => localStorageSet(key, ""),
       },
-      onSave: async ({ pola, points, seconds }) => {
+      onSave: async ({ pola, points, izbira, seconds }) => {
         try {
-          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, seconds } });
+          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, izbira, seconds } });
           if (state.student?.id === sid && currentView === "exams") loadExams(state.examKey);
           return res;
         } catch (err) {

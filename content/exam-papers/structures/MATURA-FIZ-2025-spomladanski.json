@@ -9,6 +9,7 @@
  ],
  "tools": "pisalo, svinčnik, radirka, šilček, računalo in geometrijsko orodje; priložena sta periodni sistem in perforiran list s konstantami in enačbami; pri poli 1 tudi list za odgovore",
  "choice": "Pola 1: 35 izbirnih nalog s po štirimi možnostmi (A–D), vsaka 1 točka, natanko en pravilen odgovor. Pola 2: šest strukturiranih nalog po 15 točk, vsaka iz drugega področja (1 merjenje, 2 mehanika, 3 termodinamika, 4 elektrika in magnetizem, 5 nihanje, valovanje in optika, 6 moderna fizika in astronomija); kandidat izbere in reši tri ter jih označi v preglednici (sicer se ocenijo prve tri rešene). Pri poli 2 mora biti pot do rezultata jasno prikazana.",
+ "choose": {"pola": 2, "solve": 3, "of": 6, "points": 45},
  "tasks": [
   {"pola": 1, "n": 1, "points": [1], "format": ["choice"], "topic": "enote hitrosti: razvrstiti hitrosti v različnih (tudi nenavadnih) enotah in izbrati največjo"},
   {"pola": 1, "n": 2, "points": [1], "format": ["choice"], "topic": "kinematika: skupna pot pri več odsekih z različnimi povprečnimi hitrostmi in časi (pretvorbe enot, past z m/s)"},
