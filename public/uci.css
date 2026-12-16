@@ -29,7 +29,7 @@
 }
 /* Telefon in tablica na dotik: odprta lekcija ali poskus imata svoj gumb Nazaj (← Učbenik, ← Laboratorij), zato se
    preklopnik umakne branju (kot spodnja vrstica, touch.css). Na računalniku ostane za hiter preklop. */
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   .uci-view:has(> #view-textbook:not([hidden]) .tb-lesson-grid) > .uci-head,
   .uci-view:has(> #view-lab:not([hidden]).lab-open) > .uci-head { display: none; }
 }

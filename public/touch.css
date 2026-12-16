@@ -6,20 +6,29 @@
 
 /* Nazaj na »Jaz« s podstrani (Napredek, Lige, Nastavitve, Račun): samo ob spodnji vrstici. */
 .me-back { display: none !important; }
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   .me-back { display: inline-flex !important; }
 }
 
-/* ---------- tablica na dotik: spodnja vrstica z napisi namesto samih ikon zgoraj ---------- */
-@media (min-width: 761px) and (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+/* ---------- tablica na dotik: spodnja vrstica z napisi namesto samih ikon zgoraj ----------
+   Spodnja vrstica le pokončno in na nizkem zaslonu (ležeč telefon). Ležeča tablica (višja od 600 px) ima postavitev
+   kot računalnik: zgornje zavihke in okna ob strani (j, 10. 12. 2026, kartica »Kot računalnik«). Isto pravilo je v
+   vseh datotekah s spodnjo vrstico, v okna.js (sheetMode) in v skriptah posnetkov (tokZa). */
+@media (min-width: 761px) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (min-width: 761px) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   .topbar { padding: 10px 20px; gap: 12px; }
   .brand-name { display: inline; }
   .stat .xp-unit { display: inline; }
   .tabbar { justify-content: center; padding: 6px 16px calc(6px + var(--varno-sp, env(safe-area-inset-bottom, 0px))); }
   .tabbar .tab { max-width: 150px; font-size: 0.8rem; }
   .tabbar .tab:not(.active) span { display: block; }
-  /* Gumbi na dotik vsaj 44 px. */
+}
+/* Gumbi na dotik vsaj 44 px na vsaki tablici (tudi ležeči s postavitvijo računalnika in iPadu Pro). */
+@media (min-width: 761px) and (hover: none) and (pointer: coarse) {
   button.ghost, .text-btn { min-height: 44px; }
+}
+/* Ležeča tablica s postavitvijo računalnika: zgornji zavihki so cilji za prst (vsaj 44 px). */
+@media (min-width: 761px) and (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 600.02px) {
+  .topbar .tabs .tab { min-height: 44px; }
 }
 
 /* ---------- plošča za vnos ---------- */
@@ -65,7 +74,7 @@
    (vsi slogi); profil in nastavitve so pod »Jaz«, obvestili ostaneta na drugih zaslonih. Samo ko je klepet glavni
    pogled (ne v oknu ali listu). Glava dobi odmik za zarezo zaslona (safe-area). Obvestilo »Brez povezave« je samo na
    Učni poti, klepet ima svoje (#chat-off). */
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   body:has(> #view-chat:not([hidden]):not(.in-okno)) > :is(.topbar, #mock-banner, #test-notice) { display: none; }
   body > #view-chat:not(.in-okno) .chat-head { padding-top: max(10px, var(--varno-zg, env(safe-area-inset-top, 0px))); }
   body > #view-chat:not(.in-okno) .sidebar.open { padding-top: calc(72px + var(--varno-zg, env(safe-area-inset-top, 0px))); }
@@ -128,6 +137,11 @@
      se prelomi in gumbi zdrsnejo pod polje. */
   body.tk-open #composer button.send span { display: none; }
   body.tk-open #composer button.send { padding: 6px 10px; }
+  /* Naloga ob tipkovnici (UX-150): polje za odgovor je bilo ob »Piši« in »Preveri« široko le 95 px (844 × 390). »Piši«
+     samo z ikono kot pokončno; če polje še vedno ne bi bilo vsaj 180 px, gresta gumba v vrstico pod njim. */
+  body.tk-open .answer-row { flex-wrap: wrap; }
+  body.tk-open .answer-row input { flex: 1 1 180px; }
+  body.tk-open .answer-row .pad-open-btn span { display: none; }
 }
 /* Ležeč telefon: pasici (testna različica, preizkusni način) v eni vrstici kot na telefonu pokončno. Z dolgim besedilom
    sta skupaj vzeli do 130 px od 390 px višine (uvod je imel le 201 px prostora). Polno besedilo ostane za »Kaj še ne deluje«. */
@@ -152,7 +166,7 @@
    prepozna, da se vrstica umika, zato pogoje pišemo samo tu. Seznam pogovorov (odprt .sidebar) je pregledni zaslon:
    vrstica je tam v postavitvi in vidna (j 2026-12-01, pred pilotom; public/noga.js PREGLED). */
 .chat-back { display: none; }
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   body:is(:has(> #view-chat:not([hidden]):not(.in-okno)), :has(> #view-topic:not([hidden]):not(.in-okno)),
     :has(> #view-cards:not([hidden]):not(.in-okno)), :has(> #view-graph:not([hidden]):not(.in-okno)),
     :has(> #view-uci:not([hidden]):not(.in-okno) > #view-textbook:not([hidden]) .tb-lesson-grid),
@@ -184,7 +198,7 @@
    Zasloni za branje zgoraj imajo močnejše pravilo (--tb-y) in ostanejo po starem. Med vodičem (kaže na zavihke) je
    vrstica vedno na mestu, prav tako na preglednih zaslonih (Učna pot, Jaz, NPZ in matura, seznam pogovorov;
    j 2026-12-01), tudi če je uporabnik nanje prišel s skrito vrstico (PREGLED v public/noga.js). */
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) {
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
   body:is(.tb-mir, .tb-vraca):not(:has(> #tour:not([hidden]), > :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno),
     > #view-chat:not([hidden]):not(.in-okno) > .sidebar.open)) > .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-noga, 30); transition: transform 0.22s ease; }
   body.tb-mir:not(:has(> #tour:not([hidden]), > :is(#view-path, #view-me, #view-exams):not([hidden]):not(.in-okno),
