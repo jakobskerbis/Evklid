@@ -3103,7 +3103,13 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
       await p.mouse.move(box.x + 300, box.y + 300);
       await p.mouse.down();
       for (let k = 1; k <= 10; k++) await p.mouse.move(box.x + 300 + k * 20, box.y + 300);
-      assert.ok((await rdecih()) > 100, "sled na 1. strani");
+      await p.waitForFunction(() => {
+        const cv = document.querySelector(".zv-laser");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 60 && d[i] > 200 && d[i + 1] < 120) n++;
+        return n > 100;
+      }, null, { timeout: 3000 });
       await p.keyboard.press("ArrowRight");
       assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
       assert.equal(await vidnih(), 0, "nova stran je čista");
