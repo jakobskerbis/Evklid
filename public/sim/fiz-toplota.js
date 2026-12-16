@@ -34,12 +34,13 @@ export function delci(el, { mode = "temperatura" } = {}) {
     P.forEach((p, i) => dots.push(s("circle", { cx: p.x, cy: p.y, r: 7, class: `particle fill-${i === 0 ? "c" : snovi ? "b" : "a"}` }, svg)));
     if (!snovi) {
       // termometer in porazdelitev hitrosti
-      const tx = 270, ty0 = 30, ty1 = 200, hT = clamp((Tc + 50) / 250, 0, 1) * (ty1 - ty0);
+      const tx = 270, ty0 = 30, ty1 = 200, hT = clamp((Tc + 200) / 400, 0, 1) * (ty1 - ty0);
       s("rect", { x: tx - 7, y: ty0, width: 14, height: ty1 - ty0, rx: 7, class: "box" }, svg);
       s("rect", { x: tx - 4, y: ty1 - hT, width: 8, height: hT, rx: 4, class: "fill-danger" }, svg);
       s("circle", { cx: tx, cy: ty1 + 10, r: 11, class: "fill-danger" }, svg);
-      [-50, 0, 50, 100, 150, 200].forEach((c) => {
-        const y = ty1 - ((c + 50) / 250) * (ty1 - ty0);
+      // Lestvica pokrije ves razpon drsnika (−200 do 200 °C).
+      [-200, -100, 0, 100, 200].forEach((c) => {
+        const y = ty1 - ((c + 200) / 400) * (ty1 - ty0);
         s("line", { x1: tx + 8, y1: y, x2: tx + 14, y2: y, class: "axis thin" }, svg);
         label(svg, tx + 17, y, `${c} °C`, "tick small", "start");
       });
@@ -85,7 +86,7 @@ export function delci(el, { mode = "temperatura" } = {}) {
   if (snovi) ctl.push(segmented({ options: [["trdno", "trdno"], ["tekoce", "kapljevina"], ["plin", "plin"]], value: state, onChange: (v) => ((state = v), place(), draw(), info()) }));
   ctl.push(slider({ label: "temperatura", min: snovi ? -20 : -200, max: snovi ? 120 : 200, step: 10, value: Tc, unit: "°C", onInput: (v) => ((Tc = v), info(), snovi || draw()) }));
   ctl.push(buttons(playButton(anim, { play: "Predvajaj", pause: "Ustavi" })));
-  layout(el, { stage: [svg], controls: ctl, out, tryText: snovi ? "Primerjaj, kako daleč narazen so delci v trdni snovi, kapljevini in plinu." : "Ohladi na −200 °C in segrej na 200 °C. Kolikokrat se poveča povprečna hitrost delcev?" });
+  layout(el, { stage: [svg], controls: ctl, out, tryText: snovi ? "Primerjaj, kako daleč narazen so delci v trdni snovi, kapljevini in plinu." : "Ohladi na −200 °C in segrej na 200 °C. Kolikokrat se poveča značilna hitrost delcev?" });
   place();
   draw();
   info();

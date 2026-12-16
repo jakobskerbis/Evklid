@@ -62,7 +62,7 @@ $$V_0 \approx 1{,}7 \cdot 10^{-29}\,\mathrm{m^3}$$
 za železo pa $1{,}2 \cdot 10^{-29}\,\mathrm{m^3}$. Atom zlata je celo nekoliko večji ($d \approx 2{,}6 \cdot 10^{-10}\,\mathrm{m}$ proti $2{,}3 \cdot 10^{-10}\,\mathrm{m}$). Gostota je velika zato, ker je atom zlata zelo težak, ne ker bi bil majhen.
 :::
 
-**3. Povprečna kinetična energija molekul (višja raven).** Molekule plina letijo v vse smeri in se ves čas zaletavajo. Nekatere so hitre, druge počasne, a povprečna kinetična energija ene molekule je odvisna le od absolutne temperature:
+**3. Povprečna kinetična energija molekul (posebno znanje, pola 2).** Molekule plina letijo v vse smeri in se ves čas zaletavajo. Nekatere so hitre, druge počasne, a povprečna kinetična energija ene molekule je odvisna le od absolutne temperature:
 
 $$\overline{W}_k = \frac{3}{2} k T$$
 
@@ -70,11 +70,11 @@ Ta enačba je na prilogi. Konstanta $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ je
 
 Lažje molekule so zato hitrejše. Iz $\overline{W}_k = m_0 v^2/2$, kjer je $m_0 = M/N_A$ masa ene molekule, dobiš značilno hitrost molekule. Za dušik pri $300\,\mathrm{K}$ je okoli $520\,\mathrm{m/s}$, hitreje od zvoka. Temperatura je torej mera za povprečno kinetično energijo molekul; pri absolutni ničli bi gibanje zamrlo.
 
-V simulaciji spodaj »Hitrost molekul in temperatura« ohladi snov na $-200\,^\circ\mathrm{C}$, nato jo segrej na $200\,^\circ\mathrm{C}$. Absolutna temperatura naraste s $73\,\mathrm{K}$ na $473\,\mathrm{K}$, okoli $6{,}5$-krat. Za toliko naraste povprečna kinetična energija, povprečna hitrost pa le okoli $2{,}5$-krat ($\sqrt{6{,}5}$).
+V simulaciji spodaj »Hitrost molekul in temperatura« ohladi snov na $-200\,^\circ\mathrm{C}$, nato jo segrej na $200\,^\circ\mathrm{C}$. Absolutna temperatura naraste s $73\,\mathrm{K}$ na $473\,\mathrm{K}$, okoli $6{,}5$-krat. Račun pokaže, da za toliko naraste povprečna kinetična energija, značilna hitrost pa le okoli $2{,}5$-krat ($\sqrt{6{,}5}$).
 
 *Kratek preizkus:* kolikokrat se poveča $\overline{W}_k$, ko plin segreješ s $27\,^\circ\mathrm{C}$ na $327\,^\circ\mathrm{C}$? Odgovor: dvakrat ($300\,\mathrm{K} \to 600\,\mathrm{K}$), ne dvanajstkrat.
 
-**4. Notranja energija idealnega plina (višja raven).** Notranja energija je vsota kinetičnih in potencialnih energij delcev. V idealnem plinu so molekule daleč narazen in med seboj ne delujejo, zato potencialne energije ni. Pri enoatomnem plinu (helij, neon, argon) je notranja energija le vsota kinetičnih energij $N$ molekul:
+**4. Notranja energija idealnega plina (posebno znanje, pola 2).** Notranja energija je vsota kinetičnih in potencialnih energij delcev. V idealnem plinu so molekule daleč narazen in med seboj ne delujejo, zato potencialne energije ni. Pri enoatomnem plinu (helij, neon, argon) je notranja energija le vsota kinetičnih energij $N$ molekul:
 
 $$W_n = \frac{3}{2} N k T$$
 
@@ -94,7 +94,7 @@ Plin v valju počasi stisnemo, da njegova temperatura ostane enaka. Na plinu smo
 Ne. Notranja energija idealnega plina je odvisna samo od temperature, ta pa se ni spremenila, zato je $\Delta W_n = 0$. Energija, ki smo jo plinu dali z delom, je odtekla v okolico kot toplota. To je izotermna sprememba (točka 5).
 :::
 
-**5. Izotermna sprememba (višja raven).** Prvi zakon termodinamike poznaš iz lekcije o termodinamiki: $A + Q = \Delta W_n$, kjer sta $A$ delo in $Q$ toplota, ki ju plin *prejme*. Pri stalnem tlaku je $A = -p\,\Delta V$. V isti lekciji sta tudi izobarna in izohorna sprememba. Pri **izotermni spremembi** je temperatura stalna, zato je $\Delta W_n = 0$ in
+**5. Izotermna sprememba.** Zveza $p_1 V_1 = p_2 V_2$ in izoterma v diagramu $p$–$V$ sta splošno znanje. Uporaba energijskega zakona v nadaljevanju točke je posebno znanje (pola 2). Prvi zakon termodinamike poznaš iz lekcije o termodinamiki: $A + Q = \Delta W_n$, kjer sta $A$ delo in $Q$ toplota, ki ju plin *prejme*. Pri stalnem tlaku je $A = -p\,\Delta V$. V isti lekciji sta tudi izobarna in izohorna sprememba. Pri **izotermni spremembi** je temperatura stalna, zato je $\Delta W_n = 0$ in
 
 $$Q = -A$$
 
@@ -126,7 +126,7 @@ Vse tri spremembe skupaj (prvi stolpec pove, katera količina je stalna: izohorn
 
 Pri vseh treh je $\Delta W_n = m c_v \Delta T$ (točka 6), pri izotermni torej $0$.
 
-**6. Specifični toploti plina (višja raven).** Pri trdninah in kapljevinah velja $Q = m c \Delta T$. Pri plinu pa je toplota za isto segrevanje odvisna od tega, ali se plin pri tem razpenja.
+**6. Specifični toploti plina (posebno znanje, pola 2).** Pri trdninah in kapljevinah velja $Q = m c \Delta T$. Pri plinu pa je toplota za isto segrevanje odvisna od tega, ali se plin pri tem razpenja.
 
 *Stalna prostornina.* Plin ne opravi dela ($A = 0$), vsa toplota gre v notranjo energijo. Za enoatomni plin je
 
@@ -177,7 +177,7 @@ $N = \dfrac{m N_A}{M}$, $V_0 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_0}$
 4. Tretji koren je lažji, če eksponent razdeliš s $3$: $1{,}18 \cdot 10^{-29} = 11{,}8 \cdot 10^{-30}$, $\sqrt[3]{11{,}8} \approx 2{,}28$ in $\sqrt[3]{10^{-30}} = 10^{-10}$.
 5. Odgovor: košček ima $6{,}02 \cdot 10^{23}$ atomov, premer atoma železa je približno $2{,}3 \cdot 10^{-10}\,\mathrm{m}$.
 
-### Primer 2: molekule v ozračju Marsa (višja raven)
+### Primer 2: molekule v ozračju Marsa (posebno znanje, pola 2)
 
 Ozračje Marsa je skoraj iz samega ogljikovega dioksida ($M = 44\,\mathrm{kg/kmol}$). Povprečna temperatura na površju je $210\,\mathrm{K}$. Kolikšna je povprečna kinetična energija ene molekule in kolikšna je njena značilna hitrost?
 
@@ -207,7 +207,7 @@ $\overline{W}_k = \dfrac{3}{2} k T$, $m_0 = \dfrac{M}{N_A}$, $v = \sqrt{\dfrac{2
    $$v \approx 345\,\mathrm{m/s}$$
 4. Odgovor: molekula ima v povprečju $4{,}35 \cdot 10^{-21}\,\mathrm{J}$ kinetične energije in se giblje s hitrostjo okoli $345\,\mathrm{m/s}$.
 
-### Primer 3: helijev balon v stratosferi (višja raven, težji)
+### Primer 3: helijev balon v stratosferi (posebno znanje, pola 2, težji)
 
 Raziskovalni balon nosi $0{,}40\,\mathrm{kg}$ helija. Sonce helij segreje za $20\,\mathrm{K}$, tlak v balonu pa ostane stalen. Za koliko se spremeni notranja energija helija, kolikšno delo prejme in koliko toplote mu da Sonce?
 
@@ -239,7 +239,7 @@ $\Delta W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,R\,\Delta T$, $A = -\dfrac{m}{M}R\,\De
 5. Preverba: $c_p = 5R/(2M)$ je približno $5194\,\mathrm{J/(kg\,K)}$, zato je $Q = m c_p \Delta T \approx 41{,}6\,\mathrm{kJ}$.
 6. Odgovor: notranja energija naraste za $24{,}9\,\mathrm{kJ}$, helij prejme delo $A \approx -16{,}6\,\mathrm{kJ}$ (to pomeni, da $16{,}6\,\mathrm{kJ}$ dela odda), Sonce mu da $41{,}6\,\mathrm{kJ}$ toplote. V togi jeklenki bi za isto segrevanje zadoščalo $24{,}9\,\mathrm{kJ}$.
 
-### Primer 4 – zdaj ti: zračna črpalka na postaji (višja raven)
+### Primer 4 – zdaj ti: zračna črpalka na postaji (posebno znanje, pola 2)
 
 V valju črpalke na postaji sta $2{,}0\,\mathrm{L}$ zraka pri tlaku $1{,}0 \cdot 10^5\,\mathrm{Pa}$. Bat počasi potisnemo, da ima zrak le še $1{,}0\,\mathrm{L}$, temperatura pa ostane $300\,\mathrm{K}$. Pri tem zrak prejme $139\,\mathrm{J}$ dela. Kolikšen je končni tlak in koliko toplote zrak izmenja z okolico?
 
@@ -323,7 +323,7 @@ Hitrejše molekule močneje zadevajo stene, zato je tlak večji. Če se posoda p
 
 **Prostostne stopnje.** Vsak neodvisen način gibanja molekule ima v povprečju $kT/2$ energije. Premo gibanje v treh smereh da $3kT/2$. Dvoatomna molekula se lahko vrti še okoli dveh osi, zato ima $5kT/2$. Nihanje atomov v molekuli se oglasi šele pri visokih temperaturah. Razmerje $\kappa = c_p/c_v$ je za enoatomni plin $5/3$, za dvoatomni $7/5$.
 
-**Delo pri izotermni spremembi.** Krivulja $pV = \text{konst.}$ ni ravna, zato ploščine pod njo ne izračunaš s pravokotnikom. Z višjo matematiko dobimo $|A| = p_1 V_1 \ln(V_1/V_2)$; v Primeru 4 je $200\,\mathrm{J} \cdot \ln 2 \approx 139\,\mathrm{J}$. Na maturi je delo pri izotermi navadno podano ali ga oceniš iz ploščine na grafu.
+**Delo pri izotermni spremembi.** Krivulja $pV = \text{konst.}$ ni ravna, zato ploščine pod njo ne izračunaš s pravokotnikom. Z višjo matematiko dobimo $A = p_1 V_1 \ln(V_1/V_2)$: pri stiskanju ($V_2 < V_1$) je $A > 0$, pri razširitvi $A < 0$. V Primeru 4 je $A = 200\,\mathrm{J} \cdot \ln 2 \approx 139\,\mathrm{J}$. Na maturi je delo pri izotermi navadno podano ali ga oceniš iz ploščine na grafu.
 
 ## Preveri se
 
