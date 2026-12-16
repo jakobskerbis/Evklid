@@ -369,14 +369,14 @@ export function lece(el) {
     out.innerHTML = (dg ? `<p>Predmet je v gorišču: žarki za lečo so vzporedni, slike ni (nastane v neskončnosti).</p>` :
       texBlock(`\\frac{1}{f} = \\frac{1}{a} + \\frac{1}{b} \\Rightarrow b = ${T(b / 10, 1)}\\ \\text{cm},\\quad \\frac{S}{P} = \\frac{|b|}{a} = ${T(Math.abs(m), 2)}`) +
       `<p>Slika je <b>${virtual ? "navidezna, pokončna" : "realna, obrnjena"}</b> in ${Math.abs(m) > 1.02 ? "povečana" : Math.abs(m) < 0.98 ? "pomanjšana" : "enako velika"}. ${virtual ? "Žarki se za lečo razhajajo; njihova podaljška (črtkano) se sekata na isti strani kot predmet." : "Žarki se za lečo zberejo v točki slike (zaslon jo pokaže)."}</p>`) +
-      `<p class="muted">Gorišče f = ${f / 10} cm. ${kind === "zbiralna" ? "Zbiralna leča: lupa (a < f), fotoaparat (a > 2f), projektor (f < a < 2f)." : "Razpršilna leča da vedno navidezno, pokončno, pomanjšano sliko (očala za kratkovidne)."}</p>`;
+      `<p class="muted">Goriščna razdalja f = ${fmt(F / 10, 1)} cm${kind === "zbiralna" ? "" : " (pri razpršilni leči je f negativna)"}. ${kind === "zbiralna" ? "Zbiralna leča: lupa (a < f), fotoaparat (a > 2f), projektor (f < a < 2f)." : "Razpršilna leča da vedno navidezno, pokončno, pomanjšano sliko (očala za kratkovidne)."}</p>`;
   };
   layout(el, {
     stage: [svg],
     controls: [
       segmented({ options: [["zbiralna", "zbiralna leča"], ["razprsilna", "razpršilna leča"]], value: kind, onChange: (v) => ((kind = v), draw()) }),
       slider({ label: "razdalja predmeta a", min: 20, max: 165, step: 5, value: a, onInput: (v) => ((a = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
-      slider({ label: "goriščna razdalja f", min: 30, max: 80, step: 5, value: f, onInput: (v) => ((f = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
+      slider({ label: "velikost goriščne razdalje |f|", min: 30, max: 80, step: 5, value: f, onInput: (v) => ((f = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
       slider({ label: "velikost predmeta", min: 20, max: 60, step: 5, value: hgt, onInput: (v) => ((hgt = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
     ],
     out,
