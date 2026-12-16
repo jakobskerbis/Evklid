@@ -123,7 +123,8 @@ th_u = np.degrees(3.2e-3 / r_sred)  # ustnici ±3,2 mm od sredine (na ramenih hr
 # (Z-Anatomy: 1). K_* = množitelji višin.
 # Izmerjeno (greben_profil, nizka mreža): vir 1,4–2,3 mm / FWHM 7–8 mm; v4s2 5,0–5,6 mm z ravnim vrhom.
 K_LA, K_PROKS, K_DIST = (1.0, 0.8, 1.0) if VIR_JSON else (1.0, 1.0, 1.0)
-greben("linea_aspera_pilaster", [tocka(x, 0) for x in (0.22, 0.32, 0.45, 0.55, 0.66, 0.76)], 4.0e-3, 2.6e-3, 0.9, (0.25, 0.25),
+# v4s7 (ocena 9. 12.: »širok plitev pas«): višji in ožji hrib (4,0 → 4,8 mm, σ 2,6 → 2,1 mm; pod 1,2 mm se bere kot vrez)
+greben("linea_aspera_pilaster", [tocka(x, 0) for x in (0.22, 0.32, 0.45, 0.55, 0.66, 0.76)], 4.8e-3, 2.1e-3, 0.9, (0.25, 0.25),
        sirina=lambda u: 1.0 + 0.4 * smooth(0.4, 0.05, u) + 0.4 * smooth(0.6, 0.95, u), pas_=0.8)
 t_g = t_lt - 0.012  # zgornji konec glutealne grčavine: pod bazo velikega obrtca, v višini malega obrtca
 mlg = (G1 - c0) @ med
@@ -157,7 +158,10 @@ izboklina(lt - 5e-3 * os_, 28e-3, 2.0e-3 * K_PROKS, 0.5, 2.0)
 d_l = G1 - lt; d_la = d_l @ osd
 dd_l = np.sqrt(np.linalg.norm(d_l - np.outer(d_la, osd), axis=1) ** 2 + (np.minimum(d_la, 0) / 1.6) ** 2 + d_la.clip(0) ** 2)
 # v4s3: vrh kot kupola (kvadratni profil), ne linearen stožec: od zgoraj (pogled 7) je bila konica videti kot trn pod glavico
-prof_l = (np.clip(1 - (dd_l / 18e-3) ** 2, 0, 1) ** 1.4 * 2.4e-3 + np.clip(1 - (dd_l / 9e-3) ** 2, 0, 1) ** 1.5 * 1.4e-3) * (1 - cart_m)
+# v4s7 (ocena 9. 12.: »okrogel gumb«): manjša kupola; vrh dobi stožec spodaj (premik v smeri zadaj-medialno, ne po normalah)
+prof_l = (np.clip(1 - (dd_l / 18e-3) ** 2, 0, 1) ** 1.4 * 2.4e-3 + np.clip(1 - (dd_l / 9e-3) ** 2, 0, 1) ** 1.5 * 0.4e-3) * (1 - cart_m)
+smer_lt = zad + med - 0.25 * os_; smer_lt /= np.linalg.norm(smer_lt)
+stozec_lt = 3.6e-3 * K_PROKS * np.clip(1 - dd_l / 13e-3, 0, 1) ** 1.3 * (1 - cart_m)
 prof_l *= K_PROKS
 hp_m += prof_l; np.maximum(hrap1, smooth(0.2e-3, 1.5e-3, prof_l), out=hrap1)  # vrh: stožec s topo konico, hrapav
 # intertrohanterni greben (zadaj): od zadnjega zgornjega vogala velikega obrtca do malega obrtca, s kvadratno grčico
@@ -202,6 +206,9 @@ hp_m -= 2.2e-3 * fosa * K_DIST
 # žleb facies patellaris (trohlea): sredinski žleb spredaj med lateralnim in medialnim robom, poglobljen 1,2 mm
 tro = (t1 < 0.16) * smooth(0.0, 0.3, N1 @ spr) * gauss(mlg - mid - 2e-3, 5e-3) * smooth(0.2, 0.6, cart_m) * smooth(0.16, 0.10, t1)
 hp_m -= 1.8e-3 * tro * K_DIST  # v4s6: V-trohlea globlja (prej 1,2 mm)
+# v4s7 (ocena 9. 12.): lateralna ustnica facies patellaris višja od medialne (~13 mm lateralno od žleba)
+lab_l = (t1 < 0.16) * smooth(0.0, 0.3, N1 @ spr) * gauss(mlg - mid + 13e-3, 5e-3) * smooth(0.16, 0.10, t1)
+hp_m += 1.6e-3 * lab_l * K_DIST
 # zadnja izbočenost kondilov: zadnji del obeh kondilov malo bolj nazaj (proč od jame)
 zk = (t1 < 0.12) * smooth(0.1, 0.5, N1 @ zad) * smooth(7e-3, 13e-3, np.abs(mlg - mid)) * smooth(0.12, 0.07, t1)
 hp_m += 1.8e-3 * zk * K_DIST  # v4s6: kondila zadaj bolj ovalna (prej 1,2 mm)
@@ -229,6 +236,7 @@ if not VIR_JSON:  # Z-Anatomy: okrogel gumb malega obrtca in reža trohanterne j
     G1d = taubin(G1d, smooth(26e-3, 12e-3, np.linalg.norm(G1 - lt, axis=1)), 6.0e-3)
     G1d = taubin(G1d, smooth(18e-3, 8e-3, np.linalg.norm(G1 - fossa_c, axis=1)), 4.0e-3)
 G1d = G1d + N1 * hp_m[:, None]
+G1d = G1d + np.outer(stozec_lt, smer_lt)  # v4s7: stožec malega obrtca
 G1d = taubin(G1d, smooth(16e-3, 8e-3, np.linalg.norm(G1 - fos_c, axis=1)), 2.0e-3)  # strop medkondilarne jame brez gube
 # glavica: kapa skoraj na kroglo (ostane 25 % odstopanj vira < 1,5 mm): zapolni izvrtino brez roba in zgladi grbine
 d_h1 = np.linalg.norm(G1d - hc, axis=1); u_h1 = (G1d - hc) / d_h1[:, None]

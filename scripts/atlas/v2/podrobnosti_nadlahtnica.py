@@ -116,7 +116,7 @@ ts_s, th_s = sledi(0.90, 0.72, 150.0, 22, -1)
 ts_cma, th_cma = sledi(0.88, 0.70, 122.0, 16, +1)
 ts_cmi, th_cmi = sledi(0.87, 0.70, 215.0, 18, +1)
 # h1s3 (ocena 25. 11.: žleb ni viden, tuberkla »gruča«, deltoidna grčavina in radialni žleb komaj vidna): globlje in višje
-greben("sulcus_intertubercularis", pot(ts_s, th_s), -2.2e-3, 3.4e-3, 0.0, (0.1, 0.35))
+greben("sulcus_intertubercularis", pot(ts_s, th_s), -3.4e-3, 3.2e-3, 0.0, (0.1, 0.35))  # h1s5: globlji (ocena 9. 12.: »komaj viden«)
 # h1s4 (ocena 2. 12.: tuberkla z gubami): grebena manj hrapava
 greben("crista_tuberculi_majoris", pot(ts_cma, th_cma), 1.3e-3, 2.8e-3, 0.4, (0.2, 0.25))
 greben("crista_tuberculi_minoris", pot(ts_cmi, th_cmi), 1.1e-3, 2.8e-3, 0.4, (0.2, 0.3))
@@ -162,7 +162,15 @@ def najglobje(maska, smer):
 
 
 f_cor = najglobje(troh, spr); f_rad = najglobje(capm, spr); f_ole = najglobje(troh | ((t1 > 0.06) & (t1 < 0.17) & (np.abs(mlg - ml_zleb) < 4e-3)), zad)
-for c_, rr_, h_ in ((f_cor, 13e-3, -1.6e-3), (f_rad, 9e-3, -1.0e-3), (f_ole, 17e-3, -2.8e-3)):
+# h1s5 (ocena 9. 12.: »dve enaki krogli«, fossa radialis manjka): trohlea kot vretence (žleb −1,8 mm), capitulum manjši in obrnjen naprej (spodaj −1,2 mm), žleb med njima; na hrustancu neposredno v hp_m
+spodaj = smooth(0.2, 0.7, N1 @ (-os_))
+dist_hr = (t1 < 0.12) * smooth(0.3, 0.7, cart1)
+ml_max = float(ml_hr.max())
+hp_m -= 1.8e-3 * dist_hr * gauss(mlg - (ml_zleb + 0.45 * (ml_max - ml_zleb)), 2.5e-3)
+# (medialna ustnica +1,8 mm je dala »prst«, ocena 16. 12.: ostane le žleb, ustnica nespremenjena)
+hp_m -= 1.2e-3 * dist_hr * spodaj * smooth(-2e-3, -5e-3, mlg - ml_zleb)
+hp_m -= 0.8e-3 * dist_hr * gauss(mlg - ml_zleb, 3.2e-3)  # širši (σ 2 mm je dal stopnico)
+for c_, rr_, h_ in ((f_cor, 13e-3, -2.2e-3), (f_rad, 10e-3, -1.8e-3), (f_ole, 17e-3, -2.8e-3)):
     if c_ is not None:
         izboklina(c_, rr_, h_, 0.0, 2.0)
 # epikondila: hrapava (pripoji); obliko ima vir
