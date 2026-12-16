@@ -26,18 +26,22 @@ export function simScope(paper, pola = null) {
   return { pola, tasks, maxPoints: Math.max(1, listed - (last ? extra : 0)), minutes: info?.minutes || paper.minutes, tools: info?.tools || (polas.length ? "" : paper.tools || ""), choice: groups.length > 0, groups };
 }
 
-// Naloge obsega, ki štejejo (AUDIT-198): vse obvezne, iz vsake skupine izbirnih pa natanko solve celih nalog: najprej
-// tiste z vsaj enim ocenjenim delom po vrsti (kot na izpitu, ko kandidat izbire ne označi: ocenijo se prve rešene), nato
-// do solve še prve neocenjene. Neocenjeni deli štetih nalog so 0 točk; ostale izbirne naloge ne štejejo nikamor.
-// given: { ključ dela: točke }; manjkajoč ali null pomeni neocenjen del.
-export function simCounted(scope, given) {
-  const graded = (tk) => tk.parts.some((p) => given?.[partKey(tk, p)] !== undefined && given?.[partKey(tk, p)] !== null);
-  const out = new Set(scope.tasks);
+// Naloge obsega, ki štejejo (AUDIT-198): vse obvezne, iz vsake skupine izbirnih pa največ solve celih nalog z vsaj enim
+// ocenjenim delom, po vrsti na poli (kot na izpitu, ko kandidat izbire ne označi: ocenijo se prve rešene). Naloge, ki
+// jih je učenec ocenil sam, imajo prednost pred nalogami s samo samodejno ocenjenimi deli (auto: ključi delov, ki jih je
+// ocenila aplikacija in jih učenec ni spremenil). Neocenjeni deli štetih nalog so 0 točk; ostale izbirne naloge ne
+// štejejo nikamor. open: prosta mesta (izbirne naloge, ki jih učenec ni rešil): 0 točk pri rezultatu, a brez teme.
+// given: { ključ dela: točke }; manjkajoč ali null pomeni neocenjen del. → { tasks: Set, open: število }
+export function simCounted(scope, given, auto = null) {
+  const has = (tk, own) => tk.parts.some((p) => given?.[partKey(tk, p)] !== undefined && given?.[partKey(tk, p)] !== null && (!own || !auto?.includes(partKey(tk, p))));
+  const tasks = new Set(scope.tasks);
+  let open = 0;
   for (const g of scope.groups || []) {
-    const keep = [...g.tasks.filter(graded), ...g.tasks.filter((tk) => !graded(tk))].slice(0, g.solve);
-    for (const tk of g.tasks) if (!keep.includes(tk)) out.delete(tk);
+    const keep = [...g.tasks.filter((tk) => has(tk, true)), ...g.tasks.filter((tk) => has(tk, false) && !has(tk, true))].slice(0, g.solve);
+    for (const tk of g.tasks) if (!keep.includes(tk)) tasks.delete(tk);
+    open += g.solve - keep.length;
   }
-  return out;
+  return { tasks, open };
 }
 
 // Vse izpitne pole za uvod poskusnega izpita (pola brez delitve: ena, pola = null).

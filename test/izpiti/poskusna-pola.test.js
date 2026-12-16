@@ -2,7 +2,7 @@
 // izpitne pole, ocena po temah, shranjevanje, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { simScope, simPolas, partKey } from "../../public/our-paper-key.js";
+import { simScope, simPolas, partKey, simCounted } from "../../public/our-paper-key.js";
 import { gradeSim, SIM_PER_DAY } from "../../server/izpiti/poskusna-pola.js";
 import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
 import { paperTopics } from "../../server/napredek/weaknesses.js";
@@ -67,7 +67,9 @@ test("gradeSim: točke po delih in temah, napačne točke in tuji deli so napaka
   const pm = loadOurPaper("POKLICNA-MAT-2026-spomladanski");
   const [tk0] = simScope(pm, null).tasks;
   const pmOne = gradeSim("POKLICNA-MAT-2026-spomladanski", pm, null, { [partKey(tk0, tk0.parts[0])]: 0 });
-  assert.equal(pmOne.topics.reduce((a, x) => a + x.max, 0), 70);
+  // Brez ocenjene B: obe izbirni mesti sta prosti (0 točk pri rezultatu, a brez teme), A šteje vseh 50.
+  assert.equal(pmOne.topics.reduce((a, x) => a + x.max, 0), 50);
+  assert.equal(pmOne.open, 2);
   // Del pole 2 pri poli 1 se ne šteje; brez ocenjenega dela je napaka.
   const p2 = simScope(p, 2).tasks[0];
   assert.match(gradeSim(MAT, p, 1, { [partKey(p2, p2.parts[0])]: 1 }).error, /vsaj en del/);
@@ -110,10 +112,34 @@ test("AUDIT-198: prazen poddel izbrane B šteje 0, neizbrana B ne šteje nikamor
   const map = paperTopics(PM, p);
   const row = r.topics.find((x) => x.id === (map.get("B1b") || ""));
   assert.ok(row && row.max >= 6 && row.got <= row.max - 6);
-  // Brez ocenjene B: štejeta prvi dve (0 točk), obseg ostane 70.
+  // Brez ocenjene B: 50/70, prosti mesti nista pripisani nobeni nalogi ali temi.
   const onlyA = gradeSim(PM, p, null, a);
-  assert.equal(onlyA.points, 50);
-  assert.equal(maxSum(onlyA), 70);
+  assert.deepEqual([onlyA.points, onlyA.maxPoints, maxSum(onlyA), onlyA.open], [50, 70, 50, 2]);
+});
+
+test("AUDIT-198: ena ocenjena B: prosto mesto je 0 točk pri rezultatu, a ne obremeni teme B1 (ni Vadi ne zgodovine)", () => {
+  const p = loadOurPaper(PM);
+  const r = gradeSim(PM, p, null, full(keysOf(p, null, (x) => x.tk.section === "A" || x.tk.n === 2)));
+  assert.deepEqual([r.points, r.maxPoints, r.percent, r.open], [60, 70, 86, 1]);
+  assert.equal(maxSum(r), 60, "B1 in B3 nista v tematskem pregledu");
+  assert.ok(r.topics.every((x) => x.got === x.max), "brez Vadi za nerešeno izbirno nalogo");
+  assert.deepEqual(vadi(r), []);
+});
+
+test("AUDIT-198: samodejno ocenjen del ne prevzame izbirnega mesta pred nalogo, ki jo je učenec ocenil sam", () => {
+  const BIO = "MATURA-BIO-2025-spomladanski";
+  const bio = loadOurPaper(BIO);
+  const sc = simScope(bio, 2);
+  const b7 = full(keysOf(bio, 2, (x) => x.tk.n === 7));
+  const given = { ...b7, "2-B6h": 1 };
+  const names = (c) => [...c.tasks].filter((tk) => tk.section === "B").map((tk) => tk.n);
+  assert.deepEqual(names(simCounted(sc, given)), [6], "brez podatka o samodejni oceni šteje prva po vrsti");
+  assert.deepEqual(names(simCounted(sc, given, ["2-B6h"])), [7], "B7 (ocenil učenec) pred B6 (samo samodejno)");
+  // Samo samodejno ocenjena naloga zasede mesto, kadar druge ni.
+  assert.deepEqual(names(simCounted(sc, { "2-B6h": 1 }, ["2-B6h"])), [6]);
+  // Odjemalec pošlje samo točke štetih nalog, zato strežnik izbere isto (B7, 10/10 pri delu B).
+  const r = gradeSim(BIO, bio, 2, b7);
+  assert.deepEqual([r.points, r.open], [10, 3]);
 });
 
 test("AUDIT-198: tretja ocenjena B ne poviša rezultata ne največ točk po temah (štejeta prvi ocenjeni)", () => {
@@ -143,16 +169,16 @@ test("AUDIT-198: matura BIO pola 2 (A 3 od 5, B 1 od 2) in FIZ pola 2 (3 od 6) s
   const all = gradeSim(BIO, bio, 2, full(keysOf(bio, 2, () => true)));
   assert.deepEqual([all.points, all.maxPoints, maxSum(all)], [40, 40, 40]);
   assert.deepEqual([...new Set(all.parts.map((x) => x.key.replace(/[a-z]$/, "")))], ["2-A1", "2-A2", "2-A3", "2-B6"]);
-  // Samo A4 in B7 ocenjeni: štejejo A4, A1, A2 (prazni 0) in B7.
+  // Samo A4 in B7 ocenjeni: štejeta A4 in B7, dve mesti v delu A sta prosti (0 točk, brez teme).
   const some = gradeSim(BIO, bio, 2, full(keysOf(bio, 2, (x) => (x.tk.section === "A" && x.tk.n === 4) || x.tk.n === 7)));
-  assert.deepEqual([some.points, maxSum(some)], [20, 40]);
+  assert.deepEqual([some.points, some.maxPoints, maxSum(some), some.open], [20, 40, 20, 2]);
   const FIZ = "MATURA-FIZ-2025-spomladanski";
   const fiz = loadOurPaper(FIZ);
   assert.deepEqual(simScope(fiz, 2).groups.map((g) => [g.solve, g.tasks.length]), [[3, 6]]);
   const f = gradeSim(FIZ, fiz, 2, full(keysOf(fiz, 2, (x) => x.tk.n >= 4)));
   assert.deepEqual([f.points, f.maxPoints, maxSum(f)], [45, 45, 45]);
   const f6 = gradeSim(FIZ, fiz, 2, full(keysOf(fiz, 2, (x) => x.tk.n === 6)));
-  assert.deepEqual([f6.points, maxSum(f6)], [15, 45]);
+  assert.deepEqual([f6.points, f6.maxPoints, maxSum(f6), f6.open], [15, 45, 15, 2]);
   // Pola 1 nima izbire: neocenjeni deli štejejo 0, obseg vseh 35 točk.
   const [t1] = simScope(fiz, 1).tasks;
   assert.equal(maxSum(gradeSim(FIZ, fiz, 1, { [partKey(t1, t1.parts[0])]: 1 })), 35);
@@ -218,6 +244,7 @@ test("API: shrani poskusno polo, šibke točke, zgodovina na strani NPZ in matur
     assert.equal(r.status, 200);
     assert.equal(r.body.points, 0);
     assert.equal(r.body.maxPoints, 60);
+    assert.equal(r.body.open, 0);
     assert.ok(r.body.weak.length > 0 && r.body.weak.length <= 3);
     // Šibke točke: deli s temo štejejo kot napaka (vir »paper«), vsak del enkrat.
     const n = store.db.prepare("SELECT SUM(n) AS n, SUM(wrong) AS w FROM skill_results WHERE student_id = ? AND source = 'paper'").get(s.id);

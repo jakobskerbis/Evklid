@@ -12,8 +12,8 @@ import { getTopic } from "../vsebina/curriculum.js";
 
 export const SIM_PER_DAY = 20; // varovalka pred zlorabo (pola traja vsaj 45 minut)
 
-// Rezultat: { points, maxPoints, percent, topics: [{ id, name, got, max }], parts (ocenjeni deli) } (šibkejše teme
-// najprej, »Drugo« na koncu). Točke so cela števila (JSON number), ne besedilo.
+// Rezultat: { points, maxPoints, percent, topics: [{ id, name, got, max }], parts (ocenjeni deli), open (nerešene
+// izbirne naloge: 0 točk, brez teme) } (šibkejše teme najprej, »Drugo« na koncu). Točke so cela števila (JSON number), ne besedilo.
 export function gradeSim(paperId, paper, pola, given) {
   const scope = simScope(paper, pola);
   if (!scope) return null;
@@ -27,8 +27,10 @@ export function gradeSim(paperId, paper, pola, given) {
       if (raw !== undefined && raw !== null && (typeof raw !== "number" || !Number.isInteger(raw) || raw < 0 || raw > p.points)) return { error: `Neveljavne točke pri ${partKey(tk, p)}.` };
     }
   // Štejejo obvezne naloge in izbrane izbirne (simCounted); neizbrana izbirna naloga ne šteje ne pri rezultatu ne pri
-  // temah in šibkih točkah. Neocenjen del štete naloge je 0 točk, tudi pri temi (AUDIT-198).
-  for (const tk of simCounted(scope, given))
+  // temah in šibkih točkah. Neocenjen del štete naloge je 0 točk, tudi pri temi. Nerešena izbirna naloga (prosto mesto)
+  // je 0 točk pri rezultatu (največ ostane), ni pa pripisana nobeni temi (AUDIT-198).
+  const { tasks, open } = simCounted(scope, given);
+  for (const tk of tasks)
     for (const p of tk.parts) {
       const key = partKey(tk, p);
       const raw = given?.[key];
@@ -46,7 +48,7 @@ export function gradeSim(paperId, paper, pola, given) {
   const topics = [...byTopic.values()]
     .map((r) => ({ ...r, name: r.id ? getTopic(r.id)?.name || "" : "" }))
     .sort((a, b) => !a.id - !b.id || a.got / a.max - b.got / b.max || b.max - a.max);
-  return { points, maxPoints: scope.maxPoints, percent: Math.round((100 * points) / scope.maxPoints), topics, parts };
+  return { points, maxPoints: scope.maxPoints, percent: Math.round((100 * points) / scope.maxPoints), topics, parts, open };
 }
 
 // Zadnji rezultati poskusnih pol za izpit in predmet (stran »NPZ in matura«).
@@ -96,6 +98,6 @@ export function mountPoskusnaPola(app, store, { loadStudent }) {
       perTopic.set(topicId, (perTopic.get(topicId) || 0) + 1);
       recordSkill(db, s.id, { source: "paper", topicId, n: 1, wrong: 2 * p.got < p.max ? 1 : 0 });
     }
-    res.json({ points: r.points, maxPoints: r.maxPoints, percent: r.percent, topics: r.topics, weak: weakOf(r.topics) });
+    res.json({ points: r.points, maxPoints: r.maxPoints, percent: r.percent, topics: r.topics, weak: weakOf(r.topics), open: r.open });
   });
 }

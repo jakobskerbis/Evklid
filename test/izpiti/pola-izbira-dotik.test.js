@@ -39,7 +39,7 @@ const paperIzb = { minutes: 10, maxPoints: 4, choose: { section: "B", solve: 2 }
   { section: "B", n: 2, parts: [izbPart("B2", 1)] },
   { section: "B", n: 3, parts: [izbPart("B3", 1)] },
 ] };
-window.odpriSimIzb = () => openExamSim(paperIzb, { title: "Izbira", rich: (s) => String(s), store: { get: () => window.sim, set: (v) => (window.sim = JSON.parse(JSON.stringify(v))), clear: () => (window.sim = null) }, onSave: async () => ({ points: 0, maxPoints: 4, percent: 0, topics: [] }) });
+window.odpriSimIzb = () => openExamSim(paperIzb, { title: "Izbira", rich: (s) => String(s), store: { get: () => window.sim, set: (v) => (window.sim = JSON.parse(JSON.stringify(v))), clear: () => (window.sim = null) }, onSave: async (x) => ((window.poslano = x), { points: 0, maxPoints: 4, percent: 0, topics: [] }) });
 window.zapri = closeOurPaper;
 window.odprta = ourPaperOpen;
 window.ready = true;
@@ -183,6 +183,16 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   assert.equal(await page.locator('[data-op="B1"] [data-sim-pt][aria-pressed="true"]').count(), 0);
   assert.match(await page.textContent(".op-score"), /^2 \/ 4 /);
   assert.doesNotMatch(await page.textContent("[data-sim-rest]"), /B\d/);
+  assert.equal(await page.getAttribute("[data-sim-rest]", "aria-live"), "polite");
+  // Samo B2 ocenjena: eno izbirno mesto je prosto (0 točk), brez imena naloge.
+  await page.tap('[data-op="B3"] [data-sim-pt="1"]');
+  assert.match(await page.textContent("[data-sim-rest]"), /: 1 \(0 /);
+  // B1, B2, B3 ocenjene: štejeta B1 in B2; strežnik dobi samo njune točke, rezultat imenuje B3.
+  for (const k of ["B1", "B3"]) await page.tap(`[data-op="${k}"] [data-sim-pt="1"]`);
+  await page.tap("[data-sim-save]");
+  await page.waitForSelector("[data-sim-notes]");
+  assert.deepEqual(await page.evaluate(() => window.poslano.points), { B1: 1, B2: 1 });
+  assert.match(await page.textContent("[data-sim-notes]"), /: B3\./);
   await page.evaluate(() => window.zapri());
   assert.deepEqual(napake, []);
 });

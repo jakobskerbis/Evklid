@@ -321,6 +321,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
 // topics, weak }>; onPractice(topicId); fokusPo() → element za fokus po zaprtju, če gumba, ki je polo odprl, ni več;
 // onClose(): pola je zaprta (×, Esc, Nazaj, druga pola), ne ob osvežitvi strani.
 // Stanje: { pola, start (ms), phase: "write" | "grade", pts: { ključ: točke }, izb: { ključ: [izbrani odgovori] },
+// auto: [ključi delov, ki jih je ocenila aplikacija in jih učenec ni spremenil],
 // spent (s, ob koncu pisanja) }.
 export function openExamSim(paper, { title, rich, store, onSave, onPractice, fokusPo = null, onClose = null }) {
   closeOurPaper();
@@ -343,10 +344,19 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
   const partsOf = (pola) => tasksOf(pola).flatMap((tk) => tk.parts.map((p) => ({ tk, p, key: label(tk, p) })));
   const left = () => Math.max(0, Math.round(info().minutes * 60 - (Date.now() - st.start) / 1000));
   const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-  // Deli nalog, ki štejejo: obvezne in izbrane izbirne (simCounted, isto kot strežnik; AUDIT-198).
+  // Deli nalog, ki štejejo: obvezne in izbrane izbirne (simCounted; strežnik dobi samo te točke, zato šteje isto;
+  // AUDIT-198). notCounted: ocenjene izbirne naloge čez število izbranih (oznake »B3«); open: nerešene izbirne naloge.
+  const counting = () => simCounted(info(), st.pts, st.auto);
   const countedParts = () => {
-    const c = simCounted(info(), st.pts);
+    const c = counting().tasks;
     return partsOf(st.pola).filter((x) => c.has(x.tk));
+  };
+  const notCounted = () => {
+    const c = counting().tasks;
+    return tasksOf(st.pola)
+      .filter((tk) => !c.has(tk) && tk.parts.some((p) => st.pts[label(tk, p)] !== undefined))
+      .map((tk) => `${tk.section || ""}${tk.n}`)
+      .join(", ");
   };
   const sum = () => Math.min(info().points, countedParts().reduce((a, x) => a + (st.pts[x.key] || 0), 0));
   const save = () => store.set(st);
@@ -408,7 +418,11 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     st.phase = "grade";
     st.spent = Math.min(info().minutes * 60, Math.round((Date.now() - st.start) / 1000));
     // Izbirni del z enim pravilnim odgovorom, ki ga je učenec izbral, dobi točke sam (učenec jih lahko še popravi).
-    for (const x of partsOf(st.pola)) if (samodejno(x.p) && st.izb?.[x.key]?.length && st.pts[x.key] === undefined) st.pts[x.key] = pravilno(x.p, st.izb[x.key]) ? x.p.points : 0;
+    for (const x of partsOf(st.pola))
+      if (samodejno(x.p) && st.izb?.[x.key]?.length && st.pts[x.key] === undefined) {
+        st.pts[x.key] = pravilno(x.p, st.izb[x.key]) ? x.p.points : 0;
+        st.auto = [...(st.auto || []), x.key];
+      }
     save();
     grade(timeUp);
   };
@@ -431,7 +445,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         const more = r.postopek(tk, p);
         return `<li class="op-part" data-op="${esc(key)}">${r.question(tk, p, p.format === "choice" && p.choices ? { sel: st.izb?.[key], konec: true } : null)}<div class="op-sol">${r.kratko(tk, p)}</div>${picker(p, key)}${more ? `<details class="op-more"><summary>${esc(t("pi.more"))}</summary><div class="op-sol">${more}</div></details>` : ""}</li>`;
       })}
-      <div class="op-sim-end"><p class="muted small-note" data-sim-rest></p><button type="button" class="primary big" data-sim-save>${icon("check")}<span>${esc(t("pi.save"))}</span></button>${resetBtn}</div>`)}`);
+      <div class="op-sim-end"><p class="muted small-note" data-sim-rest aria-live="polite"></p><button type="button" class="primary big" data-sim-save>${icon("check")}<span>${esc(t("pi.save"))}</span></button>${resetBtn}</div>`)}`);
     updateRest();
   };
   const updateRest = () => {
@@ -439,15 +453,16 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     const all = counted.length;
     const done = counted.filter((x) => st.pts[x.key] !== undefined).length;
     const n = all - done;
-    // Ocenjene izbirne naloge čez število izbranih ne štejejo (učenec oceno odstrani s ponovnim dotikom točk).
-    const extra = tasksOf(st.pola).filter((tk) => !counted.some((x) => x.tk === tk) && tk.parts.some((p) => st.pts[label(tk, p)] !== undefined));
+    const extra = notCounted();
+    const { open } = counting();
     const rest = el.querySelector("[data-sim-rest]");
     if (rest)
       rest.textContent = [
         t("pi.gradeScore", { done, all }),
         n ? t("pi.ungraded", { n }) : "",
         info().choice ? t("pi.choiceRule") : "",
-        extra.length ? t("pi.notCounted", { tasks: extra.map((tk) => `${tk.section || ""}${tk.n}`).join(", ") }) : "",
+        open ? t("pi.openTasks", { n: open }) : "",
+        extra ? `${t("pi.notCounted", { tasks: extra })} ${t("pi.notCountedHow")}` : "",
       ]
         .filter(Boolean)
         .join(" ");
@@ -455,14 +470,16 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     if (sc) sc.textContent = gradeHead();
   };
 
-  const result = (res) => {
+  const result = (res, extra = "", open = 0) => {
     const pct = (g, m) => Math.round((100 * g) / m);
+    const notes = [open ? t("pi.openTasks", { n: open }) : "", extra ? t("pi.notCounted", { tasks: extra }) : ""].filter(Boolean).join(" ");
     show(`${bar("")}${body(`
       <section class="card op-sim-result">
         <div class="ring er-ring" style="--p:${res.percent}" role="img" aria-label="${esc(t("pi.resultAria", { got: res.points, max: res.maxPoints, pct: res.percent }))}"><span>${res.percent}%</span></div>
         <div><h2>${esc(t("pi.result", { got: res.points, max: res.maxPoints }))}</h2>
           <p class="muted">${esc(t("pi.time", { time: r.minutes(Math.max(1, Math.round((st.spent || 0) / 60))) }))}</p></div>
       </section>
+      ${notes ? `<p class="muted small-note" data-sim-notes>${esc(notes)}</p>` : ""}
       <h3>${esc(t("pi.byTopic"))}</h3>
       <ul class="op-sim-topics">${res.topics
         .map(
@@ -517,6 +534,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
       const off = st.pts[key] === Number(pt.dataset.simPt);
       if (off) delete st.pts[key];
       else st.pts[key] = Number(pt.dataset.simPt);
+      if (st.auto?.includes(key)) st.auto = st.auto.filter((k) => k !== key); // učenec je del ocenil sam
       save();
       for (const b of pt.parentElement.querySelectorAll("[data-sim-pt]")) {
         const on = b === pt && !off;
@@ -531,9 +549,12 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
       saving = true;
       sv.disabled = true;
       try {
-        const res = await onSave({ pola: st.pola, points: st.pts, seconds: st.spent || 0 });
+        // Pošlje samo točke nalog, ki štejejo, zato strežnik izbere iste izbirne naloge (AUDIT-198).
+        const points = Object.fromEntries(countedParts().filter((x) => st.pts[x.key] !== undefined).map((x) => [x.key, st.pts[x.key]]));
+        const extra = notCounted();
+        const res = await onSave({ pola: st.pola, points, seconds: st.spent || 0 });
         store.clear();
-        if (current?.el === el) result(res);
+        if (current?.el === el) result(res, extra, res.open ?? counting().open);
       } catch {
         sv.disabled = false;
       } finally {
