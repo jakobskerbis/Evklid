@@ -2,7 +2,7 @@
 // izpitne pole, ocena po temah, shranjevanje, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { simScope, simPolas, partKey, simCounted } from "../../public/our-paper-key.js";
+import { simScope, simPolas, partKey, simCounted, taskKey } from "../../public/our-paper-key.js";
 import { gradeSim, SIM_PER_DAY } from "../../server/izpiti/poskusna-pola.js";
 import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
 import { paperTopics } from "../../server/napredek/weaknesses.js";
@@ -212,6 +212,67 @@ test("AUDIT-198: vsaka pola z izbiro ima pravilo, ki se izide z največ točkami
   const [t0] = sc.tasks;
   const r = gradeSim(NPZ, npz, null, { [partKey(t0, t0.parts[0])]: t0.parts[0].points });
   assert.deepEqual([r.points, r.maxPoints, maxSum(r), r.parts.length], [t0.parts[0].points, npz.points, npz.points, 1]);
+});
+
+test("AUDIT-198: izrecna izbira B1/B3 (RIC: najprej štejejo označene naloge) da 55/70 ne glede na B2", () => {
+  const p = loadOurPaper(PM);
+  const sc = simScope(p, null);
+  // A = 46 (A2 = 0), B1 = 7, B3 = 2.
+  const base = { ...full(keysOf(p, null, (x) => x.tk.section === "A")), A2: 0, B1a: 4, B1b: 3, B3a: 2, B3b: 0 };
+  const b2full = { ...base, B2a: 7, B2b: 3 };
+  const b2zero = { ...base, B2a: 0 };
+  const izbira = ["B1", "B3"];
+  assert.deepEqual(sc.groups[0].tasks.map(taskKey), ["B1", "B2", "B3"]);
+  for (const g of [base, b2full, b2zero]) {
+    const r = gradeSim(PM, p, null, g, izbira);
+    assert.deepEqual([r.points, r.maxPoints, maxSum(r), r.open], [55, 70, 70, 0]);
+    assert.ok(!r.parts.some((x) => x.key.startsWith("B2")), "B2 ne šteje ne pri temah ne pri šibkih točkah");
+  }
+  // Brez oznake ostane dosedanje pravilo: prvi ocenjeni po vrsti (ročna ocena B2 zamenja B3).
+  assert.equal(gradeSim(PM, p, null, b2full).points, 63);
+  assert.equal(gradeSim(PM, p, null, b2zero).points, 53);
+  assert.equal(gradeSim(PM, p, null, base).points, 55);
+  // B2 samo samodejno ocenjena (odjemalec): štejeta B1 in B3, tudi brez oznake.
+  const names = (c) => [...c.tasks].filter((tk) => tk.section === "B").map(taskKey);
+  assert.deepEqual(names(simCounted(sc, b2full, ["B2a", "B2b"])), ["B1", "B3"]);
+  assert.deepEqual(names(simCounted(sc, b2full, null, izbira)), ["B1", "B3"]);
+  // Ena oznaka: šteje natanko označena, drugo mesto je prosto (0 točk, brez teme).
+  const one = gradeSim(PM, p, null, b2full, ["B3"]);
+  assert.deepEqual([one.points, one.open, maxSum(one)], [48, 1, 60]);
+  // Neveljavna izbira: tuja ali obvezna naloga, ponovitev, preveč nalog, ne seznam.
+  for (const bad of [["B4"], ["A1"], ["B1", "B1"], ["B1", "B2", "B3"], "B1", { B1: true }, [1]]) assert.match(gradeSim(PM, p, null, b2full, bad).error, /izbira|preveč/i, JSON.stringify(bad));
+  // Pola brez izbire: vsaka izbira je neveljavna, prazna je dovoljena.
+  assert.match(gradeSim(MAT, loadOurPaper(MAT), 1, { "1-1": 0 }, ["1-1"]).error, /izbira/);
+  assert.equal(gradeSim(PM, p, null, b2full, []).points, 63);
+});
+
+test("AUDIT-198: API sprejme izbiro, zavrne neveljavno, zgodovina ima isti rezultat", async () => {
+  const store = openDb(":memory:");
+  const app = createApp(store, { streamFn: async () => ({ content: [], text: "", stopReason: "end_turn" }) });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = async (path, body) => {
+    const res = await fetch(base + path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    return { status: res.status, body: await res.json() };
+  };
+  try {
+    const s = (await call("/api/students", { name: "Eva", settings: { educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik OR", subject: "MAT" } })).body;
+    const p = loadOurPaper(PM);
+    const points = { ...full(keysOf(p, null, (x) => x.tk.section === "A")), A2: 0, B1a: 4, B1b: 3, B2a: 7, B2b: 3, B3a: 2, B3b: 0 };
+    const url = `/api/students/${s.id}/exam-sim`;
+    assert.equal((await call(url, { paper: PM, pola: null, points, izbira: ["B1", "B2", "B3"] })).status, 400);
+    assert.equal((await call(url, { paper: PM, pola: null, points, izbira: ["A1"] })).status, 400);
+    const r = await call(url, { paper: PM, pola: null, points, izbira: ["B1", "B3"], seconds: 600 });
+    assert.equal(r.status, 200);
+    assert.deepEqual([r.body.points, r.body.maxPoints, r.body.open], [55, 70, 0]);
+    assert.equal(r.body.topics.reduce((a, x) => a + x.max, 0), 70);
+    const row = store.db.prepare("SELECT params FROM sessions WHERE student_id = ? AND kind = 'pola'").get(s.id);
+    const saved = JSON.parse(row.params);
+    assert.deepEqual([saved.points, saved.maxPoints], [55, 70]);
+    assert.deepEqual(saved.topics, r.body.topics);
+  } finally {
+    server.close();
+  }
 });
 
 test("API: shrani poskusno polo, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi 4xx", async () => {

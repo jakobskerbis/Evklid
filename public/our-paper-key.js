@@ -1,6 +1,8 @@
 // Oznake delov naše pole (public/our-paper.js, server/instruktor/paper-context.js). Pola z dvema izpitnima polama ali deli
 // A/B lahko ima nalogo 1 večkrat, zato ključ vsebuje polo in del: »3b«, »A3b«, »2-5«, »1-A3b«.
 export const partKey = (tk, p) => `${tk.pola ? `${tk.pola}-` : ""}${tk.section || ""}${tk.n}${p.id || ""}`;
+// Oznaka cele naloge za izbiro izbirnih nalog (»B1«, »2-A3«; AUDIT-198).
+export const taskKey = (tk) => partKey(tk, {});
 // Oznaka za učenca in inštruktorja brez pole (»A3b«); pola gre posebej (»2. izpitna pola«).
 export const partLabel = (tk, p) => `${tk.section || ""}${tk.n}${p.id || ""}`;
 // Poskusni izpit (server/izpiti/poskusna-pola.js, public/our-paper.js openExamSim): naloge in največ točk ene izpitne pole
@@ -26,22 +28,36 @@ export function simScope(paper, pola = null) {
   return { pola, tasks, maxPoints: Math.max(1, listed - (last ? extra : 0)), minutes: info?.minutes || paper.minutes, tools: info?.tools || (polas.length ? "" : paper.tools || ""), choice: groups.length > 0, groups };
 }
 
-// Naloge obsega, ki štejejo (AUDIT-198): vse obvezne, iz vsake skupine izbirnih pa največ solve celih nalog z vsaj enim
+// Naloge obsega, ki štejejo (AUDIT-198): vse obvezne, iz vsake skupine izbirnih pa največ solve celih nalog. Kot na
+// izpitu (RIC) najprej štejejo naloge, ki jih je učenec označil (izbira: ključi taskKey); v skupini z vsaj eno oznako
+// štejejo natanko označene, ne glede na ocene drugih. Brez oznake v skupini štejejo naloge z vsaj enim
 // ocenjenim delom, po vrsti na poli (kot na izpitu, ko kandidat izbire ne označi: ocenijo se prve rešene). Naloge, ki
 // jih je učenec ocenil sam, imajo prednost pred nalogami s samo samodejno ocenjenimi deli (auto: ključi delov, ki jih je
 // ocenila aplikacija in jih učenec ni spremenil). Neocenjeni deli štetih nalog so 0 točk; ostale izbirne naloge ne
 // štejejo nikamor. open: prosta mesta (izbirne naloge, ki jih učenec ni rešil): 0 točk pri rezultatu, a brez teme.
 // given: { ključ dela: točke }; manjkajoč ali null pomeni neocenjen del. → { tasks: Set, open: število }
-export function simCounted(scope, given, auto = null) {
+export function simCounted(scope, given, auto = null, izbira = null) {
   const has = (tk, own) => tk.parts.some((p) => given?.[partKey(tk, p)] !== undefined && given?.[partKey(tk, p)] !== null && (!own || !auto?.includes(partKey(tk, p))));
   const tasks = new Set(scope.tasks);
   let open = 0;
   for (const g of scope.groups || []) {
-    const keep = [...g.tasks.filter((tk) => has(tk, true)), ...g.tasks.filter((tk) => has(tk, false) && !has(tk, true))].slice(0, g.solve);
+    const marked = g.tasks.filter((tk) => izbira?.includes(taskKey(tk)));
+    const keep = (marked.length ? marked : [...g.tasks.filter((tk) => has(tk, true)), ...g.tasks.filter((tk) => has(tk, false) && !has(tk, true))]).slice(0, g.solve);
     for (const tk of g.tasks) if (!keep.includes(tk)) tasks.delete(tk);
     open += g.solve - keep.length;
   }
   return { tasks, open };
+}
+
+// Preveri izbiro učenca (AUDIT-198): seznam ključev taskKey, vsak iz ene skupine izbirnih nalog, brez ponovitev, največ
+// solve na skupino. Vrne napako (besedilo) ali "".
+export function simIzbiraError(scope, izbira) {
+  if (izbira === undefined || izbira === null) return "";
+  if (!Array.isArray(izbira) || izbira.length > 50 || new Set(izbira).size !== izbira.length) return "Neveljavna izbira nalog.";
+  const groups = scope.groups || [];
+  for (const k of izbira) if (!groups.some((g) => g.tasks.some((tk) => taskKey(tk) === k))) return "Neveljavna izbira nalog.";
+  for (const g of groups) if (g.tasks.filter((tk) => izbira.includes(taskKey(tk))).length > g.solve) return "Izbranih je preveč nalog.";
+  return "";
 }
 
 // Vse izpitne pole za uvod poskusnega izpita (pola brez delitve: ena, pola = null).
