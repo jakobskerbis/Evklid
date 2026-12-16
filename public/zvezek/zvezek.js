@@ -21,6 +21,7 @@ import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat } from "./knjiznica.js";
 import { slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiTisk, pravaBarvaTiska, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
+import { ZASUK } from "./ploskev.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 // stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
 const stolpecStrani = (ok, stran) => {
@@ -924,6 +925,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const q = za.tisk ? 2 : Math.min(2, Math.max(1, devicePixelRatio || 1));
     const el = document.createElement("div");
     let gotovo;
+    el.dataset.pid = p.id; // drsnik po zapisu najde svoj novi element (fokus s tipkovnice)
     el.setAttribute("role", "img");
     el.setAttribute("aria-label", p.vrsta === "korak" ? `${p.pred} → ${p.vnos}` : p.vnos);
     if (p.vrsta === "korak") {
@@ -1005,11 +1007,18 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       const st = strani.find((s) => s.predmeti?.includes(p));
       const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       // spremenljivke s strani nad grafom (a = 5)
-      const moznosti = (vars) => ({ label, q, mreza, vars });
+      const drsniki = !samoBranje && !za.tisk; // 3D ploskev pusti prostor za drsnika pogleda le, ko sta na grafu
+      const moznosti = (vars) => ({ label, q, mreza, vars, drsniki });
       gotovo = spremenljivkeNa(st?.predmeti, p)
         .then(async (vars) => {
           const r = await izrisiGraf(el, p, moznosti(vars));
           tockeGrafov.set(p, r?.tocke || []);
+          // 3D ploskev (ideja 39): drsnika zasuka in nagiba; med vlečenjem ostrina 1 (sproti tudi na iPadu)
+          if (r?.ploskev) {
+            el.setAttribute("aria-label", t("zv.graph3d.aria", { vnos: p.vnos }));
+            if (r.r3 && drsniki) dodajDrsnike(el, p, { a: r.r3[0], e: r.r3[1] }, (v) => izrisiGraf(el, { ...p, r3: [Math.round(v.a), Math.round(v.e)] }, { ...moznosti(vars), q: 1 }), { pogled: true });
+            return;
+          }
           // označene točke tudi za bralnik zaslona; data-tocke = ključi in mesta (za preizkus dotika)
           const oznacene = (r?.tocke || []).filter((t) => p.oz?.includes(t.k)).map((t) => t.zapis);
           if (oznacene.length) el.setAttribute("aria-label", `${p.vnos}: ${oznacene.join(" ")}`);
@@ -1694,15 +1703,19 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   }
   // Drsnik na grafu (ideja 6, j 3. 12. 2026): y = a·x² ima pod grafom drsnik za a; graf se riše sproti, spuščen
   // drsnik zapiše novo vrednost (en korak zgodovine). Korak 1/10000, prikaz na 2 decimalki (j 12. 11.).
-  function dodajDrsnike(el, p, parametri, narisi) {
+  // drsniki parametrov grafa (ideja 6); pogled: drsnika zasuka in nagiba 3D ploskve (ideja 39), zapišeta p.r3
+  function dodajDrsnike(el, p, parametri, narisi, { pogled = false } = {}) {
     const par = { ...parametri };
     const zapis = (v) => v.toFixed(2).replace(".", p.c !== 0 ? "," : ".").replace("-", "−");
+    const ime = pogled ? (l) => t(l === "a" ? "zv.graph3d.turn" : "zv.graph3d.tilt") : (l) => l;
+    const napis = (l, v) => (pogled ? `${ime(l)} ${String(Math.round(v)).replace("-", "−")}°` : `${l} = ${zapis(v)}`);
     const box = document.createElement("div");
     box.className = "zv-drsniki";
     box.innerHTML = Object.entries(par)
       .map(([l, v]) => {
         const meja = Math.max(10, Math.ceil(Math.abs(v) * 2));
-        return `<label class="zv-drsnik"><span data-ime="${esc(l)}">${esc(l)} = ${zapis(v)}</span><input type="range" data-par="${esc(l)}" min="${-meja}" max="${meja}" step="0.0001" value="${v}" aria-label="${esc(t("zv.slider", { ime: l }))}"></label>`;
+        const [min, max, korak] = pogled ? (l === "a" ? [ZASUK.aMin, ZASUK.aMax, 1] : [ZASUK.eMin, ZASUK.eMax, 1]) : [-meja, meja, 0.0001];
+        return `<label class="zv-drsnik"><span data-ime="${esc(l)}">${esc(napis(l, v))}</span><input type="range" data-par="${esc(l)}" min="${min}" max="${max}" step="${korak}" value="${v}" aria-label="${esc(pogled ? ime(l) : t("zv.slider", { ime: l }))}" aria-valuetext="${esc(napis(l, v))}"></label>`;
       })
       .join("");
     // dotik drsnika ne začne poteze na strani; dlan ob pisalu (iPad) pa drsnika ne premakne: gre na stran, kjer jo
@@ -1734,17 +1747,36 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       const l = e.target.dataset.par;
       if (!l) return;
       par[l] = Number(e.target.value);
-      box.querySelector(`[data-ime="${CSS.escape(l)}"]`).textContent = `${l} = ${zapis(par[l])}`;
+      box.querySelector(`[data-ime="${CSS.escape(l)}"]`).textContent = napis(l, par[l]);
+      e.target.setAttribute("aria-valuetext", napis(l, par[l]));
       narisiSproti();
     });
     // vrednost se zapiše (en korak zgodovine) ob spustu; s puščicami na tipkovnici, ko drsnik miruje (ne vsak pritisk)
     let zapisi = 0;
+    // zapis predmeta nariše graf znova (nov element): drsnik s fokusom (tipkovnica) ga dobi nazaj v novem
+    const zamenjaj = (nov) => {
+      const fokus = box.contains(document.activeElement) ? document.activeElement.dataset.par : null;
+      pogon.zamenjajPredmet(p, nov);
+      if (!fokus) return;
+      const konec = Date.now() + 3000;
+      const najdi = () => {
+        const x = platno.querySelector(`[data-pid="${CSS.escape(nov.id)}"] .zv-drsniki [data-par="${CSS.escape(fokus)}"]`);
+        if (x) x.focus({ preventScroll: true });
+        else if (Date.now() < konec) setTimeout(najdi, 50);
+      };
+      najdi();
+    };
     const zapisi_ = () => {
       clearTimeout(zapisi);
       if (!el.isConnected) return;
+      if (pogled) {
+        const r3 = [Math.round(par.a), Math.round(par.e)];
+        if (p.r3?.[0] === r3[0] && p.r3?.[1] === r3[1]) return;
+        return zamenjaj({ ...p, id: noviId(), r3 });
+      }
       const cist = Object.fromEntries(Object.entries(par).map(([l, v]) => [l, Math.round(v * 1e4) / 1e4]));
       if (Object.entries(cist).every(([l, v]) => p.par?.[l] === v)) return;
-      pogon.zamenjajPredmet(p, { ...p, id: noviId(), par: cist });
+      zamenjaj({ ...p, id: noviId(), par: cist });
     };
     box.addEventListener("change", () => {
       clearTimeout(zapisi);
