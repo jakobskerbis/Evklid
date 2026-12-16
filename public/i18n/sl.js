@@ -1240,6 +1240,10 @@ export default {
   "ready.practice": "Vadi",
   "ready.official": "uradni datum NPZ",
   "ready.officialMatura": "začetek spomladanskega roka mature (uradni koledar)",
+  // ready.officialMatura ni več v uporabi (AUDIT-194: kartica kaže dan pisnega izpita); ostane, ker ga imajo zamrznjeni jeziki.
+  "ready.officialPisni": "uradni datum pisnega izpita (koledar RIC)",
+  "ready.officialTretji": "uradni datum NPZ, če je ta predmet tretji predmet na tvoji šoli",
+  "ready.tretjiList": "seznam šol",
   "ready.saved": "Datum izpita je shranjen.",
   "pp.title": "Pretekle pole",
   "pp.text": "Uradne pole in navodila za ocenjevanje objavlja Državni izpitni center (RIC), ki ima nanje vse pravice. Ne kopiramo jih: vsaka povezava odpre dokument na ric.si.",

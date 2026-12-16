@@ -32,28 +32,55 @@ export function daysUntil(date, today = null) {
   return Math.round((Date.parse(`${date}T00:00:00Z`) - t0) / 86400000);
 }
 
-// Začetek spomladanskega roka splošne in poklicne mature (pisni del) po okvirnem koledarju ministrstva za šolsko leto
-// (gov.si, »okvirni koledar splošne in poklicne mature«; 2026/27: sobota 29. 5. 2027). Vsako leto dopiši novi datum.
-export const MATURA_SPOMLADI = ["2027-05-29"];
-// Prvi rok mature od danes naprej ali "" (za tisto leto datuma še ni).
-export const maturaDatum = (today = null) => MATURA_SPOMLADI.find((d) => daysUntil(d, today) >= 0) || "";
+// Uradni datumi pisnih izpitov spomladanskega roka po koledarjih RIC (ric.si, »Koledar splošne mature« in »Koledar
+// poklicne mature«; AUDIT-194): po vrsti mature in predmetu, le predmeti z izpiti v aplikaciji (server/izpiti/exam-data-si.js).
+// 2026/27: splošna matura MAT 5. 6., BIO 14. 6., FIZ 16. 6., KEM 18. 6. 2027 (29. 5. je angleščina), poklicna MAT 5. 6. 2027.
+// Vsako šolsko leto dopiši novo vrstico; predmeta brez objavljenega datuma ne dopisuj (brez datuma kartica vpraša za svojega).
+export const MATURA_ROKI = [{ leto: "2026/27", MATURA: { MAT: "2027-06-05", BIO: "2027-06-14", FIZ: "2027-06-16", KEM: "2027-06-18" }, POKLICNA: { MAT: "2027-06-05" } }];
+// Pisna matematika splošne mature od danes naprej ali "" (za tisto leto datuma še ni): privzeti cilj maturanta (privzetiCilj).
+export const maturaDatum = (today = null) => uradniDatum("MATURA", "MAT", today);
+// Datum cilja »matura«, ki je enak uradnemu datumu pisne matematike (tak je samodejni cilj privzetiCilj), pomeni izpit sam,
+// ne lastnega roka priprave: kartica Pripravljenost pri drugem predmetu tedaj pokaže uradni datum tistega predmeta.
+// Starih shranjenih 29. 5. 2027 (prejšnji privzeti datum) ne štejemo sem, ker iz nastavitev ni razvidno, ali so ročni.
+export const samodejniDatum = (s = {}) => s.goal === "matura" && MATURA_ROKI.some((r) => r.MATURA.MAT === s.goal_date || r.POKLICNA.MAT === s.goal_date);
 
-// NPZ po navodilih ministrstva o šolskem koledarju (gov.si, »Navodila o šolskem koledarju 2026/27 – NPZ«): matematika
-// za 6. in 9. razred, tretji predmet 9. razreda (FIZ, KEM, BIO). 2026/27: četrtek 1. 4. 2027 in sreda 24. 3. 2027.
-// Vsako leto dopiši nov rok.
-export const NPZ_ROKI = [{ MAT: "2027-04-01", tretji: "2027-03-24" }];
-// Uradni datum izpita s strani »NPZ in matura« (od danes naprej) ali "": matura in poklicna matura = začetek
-// spomladanskega roka (točen dan predmeta objavi RIC pozneje), NPZ = dan predmeta.
-export function uradniDatum(exam, subject, today = null) {
-  if (exam === "MATURA" || exam === "POKLICNA") return maturaDatum(today);
-  const key = subject === "MAT" ? "MAT" : exam === "NPZ9" && ["FIZ", "KEM", "BIO"].includes(subject) ? "tretji" : "";
-  if ((exam !== "NPZ6" && exam !== "NPZ9") || !key) return "";
-  return NPZ_ROKI.map((r) => r[key]).find((d) => d && daysUntil(d, today) >= 0) || "";
+// NPZ po koledarju RIC (ric.si, »Koledar NPZ«): matematika za 6. in 9. razred, tretji predmet 9. razreda. Tretji predmet
+// minister vsako šolsko leto določi vsaki šoli posebej (AUDIT-200; 2026/27: sklep na gov.si 1. 9. 2026 – DKE, fizika,
+// glasbena umetnost, tuji jezik, drugi jezik na NMO). tretjiPredmeti = predmeti NPZ9 v aplikaciji s tega seznama: le zanje
+// velja datum tretjega predmeta, in to pogojno (kartica: »če je ta predmet tretji predmet na tvoji šoli« s povezavo
+// na seznam); drugi (2026/27 KEM, BIO) nimajo uradnega datuma, vadba in stare pole ostanejo. Vsako leto dopiši nov rok.
+export const NPZ_ROKI = [
+  {
+    leto: "2026/27",
+    MAT: "2027-04-01",
+    tretji: "2027-03-24",
+    tretjiPredmeti: ["FIZ"],
+    seznam: "https://www.gov.si/novice/2026-09-01-nacionalno-preverjanje-znanja-v-solskem-letu-20262027/",
+  },
+];
+// Rok NPZ od danes naprej: [datum, povezava na seznam šol, če velja le pri dodeljenem tretjem predmetu] ali null.
+function npzRok(exam, subject, today) {
+  if (exam !== "NPZ6" && exam !== "NPZ9") return null;
+  for (const r of NPZ_ROKI) {
+    const tretji = exam === "NPZ9" && r.tretjiPredmeti.includes(subject);
+    const d = subject === "MAT" ? r.MAT : tretji ? r.tretji : "";
+    if (d && daysUntil(d, today) >= 0) return [d, tretji ? r.seznam : ""];
+  }
+  return null;
 }
+// Uradni datum izpita s strani »NPZ in matura« (od danes naprej) ali "": matura in poklicna matura = dan pisnega izpita
+// predmeta, NPZ = dan predmeta (tretji predmet le, če je na seznamu za šolsko leto).
+export function uradniDatum(exam, subject, today = null) {
+  if (exam === "MATURA" || exam === "POKLICNA") return MATURA_ROKI.map((r) => r[exam]?.[subject]).find((d) => d && daysUntil(d, today) >= 0) || "";
+  return npzRok(exam, subject, today)?.[0] || "";
+}
+// Datum tretjega predmeta NPZ velja le na šolah, ki jim ga je minister dodelil: povezava na seznam šol ali "".
+export const tretjiSeznam = (exam, subject, today = null) => npzRok(exam, subject, today)?.[1] || "";
 
-// Maturant (j, 20. 11. 2026): 4. letnik srednje šole v Sloveniji pri matematiki ima cilj matura z datumom spomladanskega
-// roka (raven ostane v curriculum_level: »4. letnik OR/VR«, »še ne vem« = »4. letnik«). Opomnika (in e-pošte
-// staršu) samodejno ne vklopimo; vklopi ga učenec v Nastavitvah. Vrne popravek nastavitev ali {}.
+// Maturant (j, 20. 11. 2026): 4. letnik srednje šole v Sloveniji pri matematiki ima cilj matura z datumom pisne
+// matematike (AUDIT-194: uradni dan izpita, prej začetek roka 29. 5.; raven ostane v curriculum_level: »4. letnik OR/VR«,
+// »še ne vem« = »4. letnik«). Opomnika (in e-pošte staršu) samodejno ne vklopimo; vklopi ga učenec v Nastavitvah.
+// Vrne popravek nastavitev ali {}.
 export function privzetiCilj(settings = {}, today = null) {
   const s = settings || {};
   if ((s.school_system || "SI") !== "SI" || !jeSs(s) || (s.subject || "MAT") !== "MAT" || !/^4\. letnik\b/.test(String(s.curriculum_level || ""))) return {};

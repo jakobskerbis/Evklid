@@ -1,0 +1,123 @@
+// AUDIT-194 in AUDIT-200: uradni datum izpita na kartici Pripravljenost (public/vadnica.js readinessHtml) in »Danes«
+// (public/zacetna.js heroHtml). Matura: dan pisnega izpita po vrsti mature in predmetu (koledar RIC 2027), ločen od
+// samodejnega cilja maturanta; ročni cilj ima prednost in se ne prepiše. NPZ 9: tretji predmet le s ministrovega
+// seznama za šolsko leto (2026/27 FIZ pogojno s povezavo na seznam, KEM in BIO brez uradnega datuma).
+// Kartico izrišemo z dejansko funkcijo iz vadnica.js (modul potrebuje brskalnik, zato jo vzamemo iz izvorne kode),
+// datum naprave je zaklenjen z mock.timers.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import SL from "../../public/i18n/sl.js";
+import * as cilj from "../../public/goal-data.js";
+import { odstevanje, heroHtml } from "../../public/zacetna.js";
+import { jeOs } from "../../public/stopnja.js";
+import { LOCILO } from "../../public/datum.js";
+import { openDb } from "../../server/db.js";
+
+const t = (k, p = {}) => {
+  let v = SL[k] ?? k;
+  if (typeof v === "object") v = v.other;
+  return v.replace(/\{(\w+)\}/g, (_, x) => p[x] ?? "");
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const ms = (d) => Date.parse(`${d}T10:00:00`);
+
+const src = fs.readFileSync(new URL("../../public/vadnica.js", import.meta.url), "utf8");
+const zacetek = src.indexOf("function readinessHtml(c)");
+const readinessSrc = src.slice(zacetek, src.indexOf("\n}\n", zacetek) + 2);
+const siGoalSrc = src.match(/^const siGoal = .*$/m)?.[0];
+
+// Kartica Pripravljenost za profil (settings) in izpit c = { exam, subject }.
+function kartica(settings, c) {
+  assert.ok(zacetek >= 0 && siGoalSrc, "readinessHtml in siGoal v public/vadnica.js");
+  const ctx = vm.createContext({
+    state: { student: { settings } },
+    ...{ validDate: cilj.validDate, uradniDatum: cilj.uradniDatum, samodejniDatum: cilj.samodejniDatum, tretjiSeznam: cilj.tretjiSeznam },
+    ...{ t, jeOs, LOCILO, escapeHtml: esc, icon: () => "", NODE: {}, levelLabel: String, siExamName: (e) => e },
+    fmtDate: cilj.fmtDateSl,
+    countdown: (d) => odstevanje(t, d),
+  });
+  vm.runInContext(`${siGoalSrc}\n${readinessSrc}\nthis.readinessHtml = readinessHtml;`, ctx);
+  return ctx.readinessHtml({ readiness: { percent: 0, weakest: [] }, ...c });
+}
+// Vrstica z datumom kot besedilo (brez oznak) ali null, ko kartica datuma nima (vpraša za svojega).
+const vrstica = (html) => {
+  const m = html.match(/<p class="er-when">([\s\S]*?)<\/p>/);
+  return m ? m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : null;
+};
+
+const SS4 = { educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik OR", subject: "MAT" };
+const OS9 = { educational_track: "OSNOVNA_SOLA", curriculum_level: "9. razred", subject: "MAT" };
+
+test("AUDIT-194: nov maturant na 30. 5. 2027 – Danes in Pripravljenost: pisna matematika čez 6 dni, BIO/FIZ/KEM svoj dan", (tt) => {
+  tt.mock.timers.enable({ apis: ["Date"], now: ms("2026-12-16") });
+  const s = openDb(":memory:").createStudent("Ana", SS4).settings;
+  assert.deepEqual([s.goal, s.goal_date, s.goal_reminder], ["matura", "2027-06-05", false], "samodejni cilj = dan pisne matematike, opomnik izklopljen");
+
+  tt.mock.timers.setTime(ms("2027-05-30"));
+  assert.match(cilj.goalPrompt(s), /cilj učenca: matura \(5\. 6\. 2027, še 6 dni\)$/, "inštruktor ne dobi »že mimo«");
+  const [danes] = heroHtml(t, { danes: { next: { id: "MAT-SS-4/Odvod", name: "Odvod" }, minutes: 15, odsoten: 0 } }, false, s.goal_date);
+  assert.match(danes, /še 6 dni/);
+  assert.doesNotMatch(danes, /že mimo/);
+
+  const uradno = t("ready.officialPisni");
+  const roki = { MAT: ["5. 6. 2027", 6], BIO: ["14. 6. 2027", 15], FIZ: ["16. 6. 2027", 17], KEM: ["18. 6. 2027", 19] };
+  for (const [subject, [datum, n]] of Object.entries(roki)) {
+    const v = vrstica(kartica(s, { exam: "MATURA", subject }));
+    assert.ok(v?.includes(datum) && v.includes(`še ${n} dni`) && v.includes(uradno), `${subject}: ${v}`);
+  }
+  assert.ok(vrstica(kartica(s, { exam: "POKLICNA", subject: "MAT" })).includes("5. 6. 2027"), "poklicna matura, matematika");
+  assert.ok(!vrstica(kartica(s, { exam: "MATURA", subject: "MAT" })).includes(t("ready.officialMatura")), "ne več »začetek roka«");
+});
+
+test("AUDIT-194: ročni cilj ostane nespremenjen in ni označen kot uraden; star 29. 5. se ne prepiše", (tt) => {
+  tt.mock.timers.enable({ apis: ["Date"], now: ms("2026-12-16") });
+  const store = openDb(":memory:");
+  const rocni = store.createStudent("Bor", { ...SS4, goal: "matura", goal_date: "2027-06-01", goal_reminder: true }).settings;
+  assert.deepEqual([rocni.goal, rocni.goal_date, rocni.goal_reminder], ["matura", "2027-06-01", true]);
+  // Ponudba »cilj matura« ga ne ponudi znova, samodejni cilj ga ne povozi.
+  assert.ok(!cilj.ponudiMaturo(rocni));
+
+  tt.mock.timers.setTime(ms("2027-05-30"));
+  for (const subject of ["MAT", "BIO"]) {
+    const html = kartica(rocni, { exam: "MATURA", subject });
+    assert.ok(vrstica(html).includes("1. 6. 2027") && vrstica(html).includes("še 2 dni"), subject);
+    assert.doesNotMatch(html, /er-official/, `${subject}: ročni datum ni uraden`);
+  }
+  // Prej samodejno shranjen 29. 5. 2027: iz nastavitev ni razvidno, ali je ročen, zato ostane učenčev datum.
+  const star = { ...SS4, goal: "matura", goal_date: "2027-05-29", goal_reminder: false };
+  assert.equal(cilj.samodejniDatum(star), false);
+  assert.ok(vrstica(kartica(star, { exam: "MATURA", subject: "MAT" })).includes("29. 5. 2027"));
+});
+
+test("AUDIT-200: NPZ 9 – KEM in BIO brez uradnega datuma, FIZ le pogojno s seznamom, MAT 1. 4. 2027", (tt) => {
+  tt.mock.timers.enable({ apis: ["Date"], now: ms("2026-12-16") });
+  const s = { ...OS9, goal: "sprotno", goal_date: "" };
+  for (const subject of ["KEM", "BIO"]) {
+    const html = kartica(s, { exam: "NPZ9", subject });
+    assert.equal(vrstica(html), null, `${subject}: brez uradnega datuma`);
+    assert.doesNotMatch(html, /24\. 3\. 2027|er-official/);
+    assert.match(html, /<div class="er-form" >/, `${subject}: kartica vpraša za datum`);
+  }
+  const fiz = kartica(s, { exam: "NPZ9", subject: "FIZ" });
+  assert.ok(vrstica(fiz).includes("24. 3. 2027") && vrstica(fiz).includes(t("ready.officialTretji")), vrstica(fiz));
+  assert.match(fiz, /<a href="https:\/\/www\.gov\.si\/novice\/2026-09-01-nacionalno-preverjanje-znanja-v-solskem-letu-20262027\/" target="_blank" rel="noopener">/);
+  for (const exam of ["NPZ9", "NPZ6"]) {
+    const html = kartica(s, { exam, subject: "MAT" });
+    assert.ok(vrstica(html).includes("1. 4. 2027") && vrstica(html).includes(t("ready.official")), exam);
+    assert.doesNotMatch(html, /gov\.si|tretji predmet/, `${exam} MAT: brez pogoja`);
+  }
+  // Ročni datum cilja NPZ ima prednost in ni označen kot uraden.
+  const rocni = kartica({ ...OS9, goal: "npz", goal_date: "2027-03-20" }, { exam: "NPZ9", subject: "FIZ" });
+  assert.ok(vrstica(rocni).includes("20. 3. 2027"));
+  assert.doesNotMatch(rocni, /er-official/);
+});
+
+test("AUDIT-200: tretji predmet NPZ je vezan na šolsko leto (seznam in povezava v vrstici leta)", () => {
+  for (const r of cilj.NPZ_ROKI) {
+    assert.match(r.leto, /^\d{4}\/\d{2}$/);
+    assert.ok(Array.isArray(r.tretjiPredmeti) && r.seznam.startsWith("https://"), r.leto);
+  }
+  assert.deepEqual(cilj.NPZ_ROKI.find((r) => r.leto === "2026/27").tretjiPredmeti, ["FIZ"]);
+});
