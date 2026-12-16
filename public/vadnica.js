@@ -15,7 +15,7 @@ import { accountsOn, accountStatus } from "./account.js";
 import { povabiPoUspehu } from "./povabi.js";
 import { SUBJECT_NAMES } from "./programs.js";
 import { jeOs, TRACK, stopnja } from "./stopnja.js";
-import { validDate, uradniDatum } from "./goal-data.js";
+import { validDate, efektivniDatum, tretjiSeznam } from "./goal-data.js";
 import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, paperLabel } from "./exam-papers.js";
 import { levelLabel } from "./level-picker.js";
 import { fmtDate, countdown } from "./goal.js";
@@ -320,8 +320,11 @@ function renderTask(task, ctx) {
     checking = true;
     sendBtns.forEach((b) => (b.disabled = true));
     try {
-      finished = await checkTask(task, ctx, value);
-      odgovorShrani(task.id, ""); // poslano: osnutek ni več potreben (odgovor ostane v polju)
+      const izid = await checkTask(task, ctx, value);
+      finished = izid === true;
+      // Izid prejet: osnutek ni več potreben (odgovor ostane v polju). Zahteva ni uspela (null, AUDIT-197): osnutek
+      // ostane za osvežitev in ročni ponovni »Preveri«; samodejno ga ne pošljemo, ker je strežnik morda že odgovoril.
+      if (izid !== null) odgovorShrani(task.id, "");
     } finally {
       checking = false;
     }
@@ -607,7 +610,7 @@ async function checkTask(task, ctx, value) {
     // Učenec napako vidi, namesto da se ne zgodi nič. Z »Preveri povezavo« samo, ko strežnik ni odgovoril.
     const msg = escapeHtml(err.message);
     fb.innerHTML = `<div class="fb bad">${icon("circle-x")}<span>${err.status ? t("task.checkFailed", { msg }) : t("task.checkError", { msg })}</span></div>`;
-    return false;
+    return null; // brez izida (ne false = »poskusi znova«): klicatelj obdrži osnutek (AUDIT-197)
   }
   if (r.correct) markFirstTask(asked); // po prvi rešeni nalogi pridejo vprašalnik zanimanj in vodič (maybeIntro)
   const next = (label = t("task.next")) => `<div class="actions"><button class="primary big" id="fb-next">${label}${icon("arrow-right")}</button></div>`;
@@ -834,10 +837,16 @@ const siGoal = () => (jeOs(state.student?.settings) ? "npz" : "matura");
 function readinessHtml(c) {
   const s = state.student.settings;
   const r = c.readiness || { percent: 0, weakest: [] };
-  // Brez lastnega datuma velja uradni datum izpita (goal-data.js uradniDatum), dokler učenec ne shrani svojega.
-  const own = s.goal === siGoal() && validDate(s.goal_date) ? s.goal_date : "";
-  const official = own ? "" : uradniDatum(c.exam, c.subject);
-  const date = own || official;
+  // Brez lastnega datuma velja uradni datum izpita, dokler učenec ne shrani svojega. Samodejni cilj maturanta ni lasten
+  // rok: vsak predmet pokaže svoj uradni dan (AUDIT-194). Isti izračun kot »Danes« in inštruktor (goal-data.js efektivniDatum).
+  const e = efektivniDatum(s, c.exam, c.subject);
+  const date = e.datum;
+  const official = e.uraden ? date : "";
+  // Tretji predmet NPZ velja le na dodeljenih šolah: pogojna oznaka s povezavo na seznam (AUDIT-200).
+  const seznam = official ? tretjiSeznam(c.exam, c.subject) : "";
+  const officialNote = seznam
+    ? `${t("ready.officialTretji")}${LOCILO}<a href="${escapeHtml(seznam)}" target="_blank" rel="noopener">${t("ready.tretjiList")}</a>`
+    : t(c.exam === "MATURA" || c.exam === "POKLICNA" ? "ready.officialPisni" : "ready.official");
   const d = new Date();
   const min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   // Raven mature iz matematike (izbrana ob profilu, »4. letnik VR«) se vidi ob imenu izpita (Geminijev pregled 17. 11.).
@@ -862,7 +871,7 @@ function readinessHtml(c) {
       <div class="er-text"><span class="eyebrow">${t("ready.title")}</span><h2>${escapeHtml(name)}</h2><p class="muted small-note">${t("ready.pctNote")}</p></div>
     </div>
     <div class="er-date">
-      ${date ? `<p class="er-when">${icon("calendar")}<span><b>${escapeHtml(fmtDate(date))}</b>${LOCILO}${escapeHtml(countdown(date))}${official ? `<small class="muted er-official">${t(c.exam === "MATURA" || c.exam === "POKLICNA" ? "ready.officialMatura" : "ready.official")}</small>` : ""}</span><button type="button" class="text-btn" data-er-edit>${t("ready.changeDate")}</button></p>` : ""}
+      ${date ? `<p class="er-when">${icon("calendar")}<span><b>${escapeHtml(fmtDate(date))}</b>${LOCILO}${escapeHtml(countdown(date))}${official ? `<small class="muted er-official">${officialNote}</small>` : ""}</span><button type="button" class="text-btn" data-er-edit>${t("ready.changeDate")}</button></p>` : ""}
       ${dateForm}
     </div>
     <h3 class="er-weak-title">${t("ready.weakTitle")}</h3>
@@ -1103,9 +1112,9 @@ async function openSim(entry, subjectName, y = 0) {
         set: (v) => localStorageSet(key, JSON.stringify(v)),
         clear: () => localStorageSet(key, ""),
       },
-      onSave: async ({ pola, points, seconds }) => {
+      onSave: async ({ pola, points, izbira, seconds }) => {
         try {
-          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, seconds } });
+          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, izbira, seconds } });
           if (state.student?.id === sid && currentView === "exams") loadExams(state.examKey);
           return res;
         } catch (err) {

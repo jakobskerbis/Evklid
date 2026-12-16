@@ -2763,8 +2763,8 @@ export const EXAM_IN_MAT = [
           text: L(R`If $\tan^{-1}${fracTex(p1, q1)} ${sg1} \tan^{-1}${fracTex(p2, q2)} = \tan^{-1}x$, find x.`, R`यदि $\tan^{-1}${fracTex(p1, q1)} ${sg1} \tan^{-1}${fracTex(p2, q2)} = \tan^{-1}x$ है, तो x ज्ञात कीजिए।`) + fracNote(L),
           answer: fractionM(n, d, [[n / (q1 * q2), L("tan⁻¹a ± tan⁻¹b is not tan⁻¹(a ± b); use the formula with 1 ∓ ab.", "tan⁻¹a ± tan⁻¹b, tan⁻¹(a ± b) नहीं है; 1 ∓ ab वाला सूत्र लगाइए।")], [n / (plus ? q1 * q2 + p1 * p2 : q1 * q2 - p1 * p2), L(`Check the sign in the denominator: it is 1 ${plus ? "−" : "+"} ab.`, `हर में चिह्न जाँचिए: यह 1 ${plus ? "−" : "+"} ab है।`)]]),
           data: { given: [`a = ${fracTex(p1, q1)}`, `b = ${fracTex(p2, q2)}`], find: ["x"] },
-          hint: L("Use the addition formula for tan⁻¹ (here ab < 1).", "tan⁻¹ के योग/अंतर सूत्र का प्रयोग कीजिए (यहाँ ab < 1 है)।"),
-          formula: plus ? R`\tan^{-1}a + \tan^{-1}b = \tan^{-1}\dfrac{a + b}{1 - ab}` : R`\tan^{-1}a - \tan^{-1}b = \tan^{-1}\dfrac{a - b}{1 + ab}`,
+          hint: plus ? L("Use the addition formula for tan⁻¹ (here ab < 1).", "tan⁻¹ के योग सूत्र का प्रयोग कीजिए (यहाँ ab < 1 है)।") : L("Use the subtraction formula for tan⁻¹ (here ab > −1).", "tan⁻¹ के अंतर सूत्र का प्रयोग कीजिए (यहाँ ab > −1 है)।"),
+          formula: plus ? R`\tan^{-1}a + \tan^{-1}b = \tan^{-1}\dfrac{a + b}{1 - ab} \quad (ab < 1)` : R`\tan^{-1}a - \tan^{-1}b = \tan^{-1}\dfrac{a - b}{1 + ab} \quad (ab > -1)`,
           solution: S(
             R`$x = \dfrac{${fracTex(p1, q1)} ${sg1} ${fracTex(p2, q2)}}{1 ${plus ? "-" : "+"} ${fracTex(p1, q1)} \cdot ${fracTex(p2, q2)}} = \dfrac{${fracTex(n, q1 * q2)}}{${fracTex(d, q1 * q2)}}$`,
             R`$x = ${fracTex(n, d)}$`,

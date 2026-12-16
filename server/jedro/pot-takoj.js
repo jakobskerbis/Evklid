@@ -13,7 +13,7 @@ import { translator, landingLanguage, translateStatic } from "./pristajalna-tako
 import * as izris from "../../public/zacetna.js";
 import { stopnja, jeFaks } from "../../public/stopnja.js";
 import { gamesOn } from "../../public/games/stage.js";
-import { hasGoal } from "../../public/goal-data.js";
+import { hasGoal, datumCilja } from "../../public/goal-data.js";
 import { levelProgress } from "../../public/xp-levels.js";
 
 // Ključi SI_EXAMS v public/exam-papers.js (zavihek »NPZ in matura«); test/jedro/pot-takoj.test.js preveri, da sta enaka.
@@ -127,7 +127,7 @@ export function potStrani(html, podatki, req, { publicDir, nakljucno = Math.rand
   let inst = mesto("install-card");
   if (dev.mobile) inst = element(inst, "install-card", { cls: "card list-card install-mini", html: izris.installMiniHtml(t, true), hidden: false, attrs: ' data-pogoj="inst"' });
   // Današnji trening (app.js loadPath) in dnevna uganka (stanje iz /daily).
-  let xc = izris.xpCardHtml(t, { p, done: modes.daily?.done, scan: true, games, goalDate: st.goal_date });
+  let xc = izris.xpCardHtml(t, { p, done: modes.daily?.done, scan: true, games, goalDate: datumCilja(st) });
   const dz = games ? parse(d[`/api/students/${sid}/daily`]) : null;
   if (dz?.streak?.today) xc = zamenjaj(xc, `<span class="next-name">${t("dz.statusNew")}</span>`, `<span class="next-name">${izris.esc(t("dz.streak", { n: dz.streak.days }))}</span>`);
   const kartica = { "xp-card": element(mesto("xp-card"), "xp-card", { html: xc }) + fb + inst };
