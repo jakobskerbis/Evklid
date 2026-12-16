@@ -426,10 +426,6 @@ private lemma pravi_kot_C : ∠ (1 : ℂ) 0 Complex.I = π / 2 := by
   rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]
   simp [Complex.inner]
 
-private lemma pravi_kot_I : ∠ Complex.I 0 (1 : ℂ) = π / 2 := by
-  rw [EuclideanGeometry.angle_comm]
-  exact pravi_kot_C
-
 private lemma sredina_1 : AffineMap.lineMap (1 : ℂ) (-1) (1 / 2 : ℝ) = 0 := by
   rw [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add]
   apply Complex.ext <;> norm_num
@@ -467,16 +463,88 @@ private lemma enakostranicni_C : dist (0 : ℂ) 1 = dist (1 : ℂ) (1 / 2 + √3
   · rw [eq_comm, Real.sqrt_eq_one]; ring_nf; nlinarith
   · congr 1; ring_nf
 
-private lemma kot_0_1_2 : ∠ (1 : ℂ) 0 2 = 0 := by
-  rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero,
-    show (2 : ℂ) = (2 : ℝ) • (1 : ℂ) by simp, InnerProductGeometry.angle_smul_right_of_pos _ _ two_pos,
-    InnerProductGeometry.angle_self one_ne_zero]
+private lemma kot_C (z w : ℂ) :
+    InnerProductGeometry.angle z w = Real.arccos ((z.re * w.re + z.im * w.im) / (‖z‖ * ‖w‖)) := by
+  rw [InnerProductGeometry.angle]
+  congr 2
+  simp [Complex.inner]
+  ring
 
-private lemma kot_2_1_0 : ∠ (1 : ℂ) 2 0 = 0 := by
-  rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, show (1 : ℂ) - 2 = -1 by norm_num,
-    show (0 : ℂ) - 2 = (2 : ℝ) • (-1 : ℂ) by simp,
-    InnerProductGeometry.angle_smul_right_of_pos _ _ two_pos,
-    InnerProductGeometry.angle_self (neg_ne_zero.2 one_ne_zero)]
+private lemma norma_C (x y : ℝ) : ‖(x + y * Complex.I : ℂ)‖ = √(x ^ 2 + y ^ 2) := by
+  rw [Complex.norm_def, Complex.normSq_apply]
+  simp
+  ring_nf
+
+/-- Enakostranični trikotnik A = 0, B = 1, C = 1/2 + (√3/2)i, središče včrtane krožnice S = 1/2 + (√3/6)i:
+∠SAB = π/6 = ∠CAB/2. -/
+private lemma vcrtana_A : ∠ (1 / 2 + √3 / 6 * Complex.I : ℂ) 0 1 = ∠ (1 / 2 + √3 / 2 * Complex.I : ℂ) 0 1 / 2 := by
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h3p : 0 < √3 := by positivity
+  have hS : ‖(1 / 2 + √3 / 6 * Complex.I : ℂ)‖ = √3 / 3 := by
+    rw [Complex.norm_def, Complex.normSq_apply]
+    simp
+    rw [Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity)]
+    ring_nf
+    rw [h3]
+    norm_num
+  have hC : ‖(1 / 2 + √3 / 2 * Complex.I : ℂ)‖ = 1 := by
+    rw [Complex.norm_def, Complex.normSq_apply]
+    simp
+    ring_nf
+    rw [h3]
+    norm_num
+  rw [EuclideanGeometry.angle, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero,
+    sub_zero, kot_C, kot_C, hS, hC]
+  simp
+  have e1 : (2⁻¹ : ℝ) / (√3 / 3) = cos (π / 6) := by
+    rw [cos_pi_div_six]
+    field_simp
+    nlinarith
+  have e2 : (2⁻¹ : ℝ) = cos (π / 3) := by rw [cos_pi_div_three]; norm_num
+  rw [e1, e2, arccos_cos (by positivity) (by linarith [pi_pos]), arccos_cos (by positivity) (by linarith [pi_pos])]
+  ring
+
+/-- Isti trikotnik pri oglišču B = 1: ∠SBA = π/6 = ∠CBA/2. -/
+private lemma vcrtana_B : ∠ (1 / 2 + √3 / 6 * Complex.I : ℂ) 1 0 = ∠ (1 / 2 + √3 / 2 * Complex.I : ℂ) 1 0 / 2 := by
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h3p : 0 < √3 := by positivity
+  rw [EuclideanGeometry.angle, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub,
+    show (1 / 2 + √3 / 6 * Complex.I : ℂ) - 1 = ((-1 / 2 : ℝ) + (√3 / 6 : ℝ) * Complex.I) by push_cast; ring,
+    show (1 / 2 + √3 / 2 * Complex.I : ℂ) - 1 = ((-1 / 2 : ℝ) + (√3 / 2 : ℝ) * Complex.I) by push_cast; ring,
+    show (0 : ℂ) - 1 = ((-1 : ℝ) + (0 : ℝ) * Complex.I) by push_cast; ring, kot_C, kot_C, norma_C, norma_C, norma_C]
+  have hS : √((-1 / 2 : ℝ) ^ 2 + (√3 / 6) ^ 2) = √3 / 3 := by
+    rw [Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity)]
+    ring_nf
+    rw [h3]
+    norm_num
+  have hC : √((-1 / 2 : ℝ) ^ 2 + (√3 / 2) ^ 2) = 1 := by
+    rw [Real.sqrt_eq_one]
+    ring_nf
+    rw [h3]
+    norm_num
+  have hA : √((-1 : ℝ) ^ 2 + 0 ^ 2) = 1 := by norm_num
+  rw [hS, hC, hA]
+  simp
+  rw [show -(-1 / 2 : ℝ) = 2⁻¹ by norm_num]
+  have e1 : (2⁻¹ : ℝ) / (√3 / 3) = cos (π / 6) := by
+    rw [cos_pi_div_six]
+    field_simp
+    nlinarith
+  have e2 : (2⁻¹ : ℝ) = cos (π / 3) := by rw [cos_pi_div_three]; norm_num
+  rw [e1, e2, arccos_cos (by positivity) (by linarith [pi_pos]), arccos_cos (by positivity) (by linarith [pi_pos])]
+  ring
+
+/-- Prostor ℝ³ za primer pravilne piramide: S = 0, A = e₁, B = e₂, vrh T = e₃. -/
+private abbrev R3 := EuclideanSpace ℝ (Fin 3)
+
+private lemma pravi_R3 (i j : Fin 3) (hij : i ≠ j) :
+    ∠ (EuclideanSpace.single i (1 : ℝ) : R3) 0 (EuclideanSpace.single j 1) = π / 2 := by
+  rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]
+  simp [EuclideanSpace.inner_single_left, hij]
+
+private lemma razdalja_R3 (i j : Fin 3) :
+    dist (0 : R3) (EuclideanSpace.single i 1) = dist (0 : R3) (EuclideanSpace.single j 1) := by
+  simp [dist_eq_norm]
 
 example := najdaljsa_tetiva (0 : ℂ) 1 zero_le_one
 example := sovrsna_kota (1 : ℂ) (-1) Complex.I (-Complex.I) 0 (by
@@ -494,8 +562,9 @@ example := koti_paralelograma (0 : ℂ) 1 (1 + Complex.I) Complex.I (by ring)
 example := koti_trapeza (0 : ℂ) 1 (1 + Complex.I) Complex.I 1 one_pos (by simp)
 example := stozec (0 : ℂ) 1 Complex.I pravi_kot_C
 example := projekcija_daljice (0 : ℂ) 1 Complex.I pravi_kot_C
-example := piramida_rob (0 : ℂ) Complex.I 1 Complex.I (dist (1 : ℂ) Complex.I) pravi_kot_C
-  (by simp [Complex.dist_eq]) rfl pravi_kot_I
+example := piramida_rob (0 : R3) (EuclideanSpace.single 2 1) (EuclideanSpace.single 0 1) (EuclideanSpace.single 1 1)
+  (dist (EuclideanSpace.single 0 1 : R3) (EuclideanSpace.single 1 1)) (pravi_R3 0 1 (by decide)) (razdalja_R3 0 1) rfl
+  (pravi_R3 2 0 (by decide))
 example := piramida_apotema (0 : ℂ) (1 - Complex.I) 1 Complex.I (dist (1 : ℂ) Complex.I) pravi_kot_C rfl (by
   rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]
   simp [Complex.inner, midpoint_eq_smul_add])
@@ -510,7 +579,8 @@ example := tangentna_odseka ⟨0, 1⟩ 1 Complex.I (1 + Complex.I) tangenta_1 ta
 example := tangenta_sekanta ⟨0, 1⟩ (-1) (3 / 5 + 4 / 5 * Complex.I) 1 (1 + Complex.I)
   (EuclideanGeometry.mem_sphere.2 (by simp)) na_kroznici_35
   (by rw [← sekanta]; exact AffineMap.lineMap_mem_affineSpan_pair _ _ _) tangenta_1
-example := kot_pri_sredriscu_vcrtane (0 : ℂ) 2 1 1 one_ne_zero (by rw [kot_0_1_2]; simp) (by rw [kot_2_1_0]; simp)
+example := kot_pri_sredriscu_vcrtane (0 : ℂ) 1 (1 / 2 + √3 / 2 * Complex.I) (1 / 2 + √3 / 6 * Complex.I)
+  (fun h => by simpa using congrArg Complex.re h) vcrtana_A vcrtana_B
 example := izrek_o_vzporednicah (0 : ℂ) 1 Complex.I (0 + (1 / 2 : ℝ) • (1 - 0)) (0 + (1 / 2 : ℝ) • (Complex.I - 0))
   (1 / 2) (1 / 2) (1 / 2) (fun m n h => by
     have h1 := congrArg Complex.re h

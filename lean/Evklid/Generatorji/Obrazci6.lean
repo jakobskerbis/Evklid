@@ -103,13 +103,21 @@ theorem zrcaljenje_y_a (a x y x' y' : ℝ) : Zrcalna 0 a 1 0 x y x' y' ↔ x' = 
     subst x' y'
     exact ⟨⟨x, by ring, by ring⟩, by ring⟩
 
-/-- Dve zrcaljenji čez vzporedni premici x = a in x = b sta premik za 2d, d = b − a (vzporedno z normalo premic).
+/-- Dve zrcaljenji čez vzporedni premici sta premik za 2d v smeri normale premic, d = b − a: pri navpičnih
+premicah x = a, x = b in pri vodoravnih premicah y = a, y = b.
 obrazec: »\text{dve zrcaljenji čez vzporedni premici} = \text{premik za } 2d« -/
-theorem dve_zrcaljenji (a b x y x₁ y₁ x₂ y₂ : ℝ) (h₁ : Zrcalna a 0 0 1 x y x₁ y₁) (h₂ : Zrcalna b 0 0 1 x₁ y₁ x₂ y₂) :
-    x₂ = x + 2 * (b - a) ∧ y₂ = y := by
-  obtain ⟨hx₁, hy₁⟩ := (zrcaljenje_x_a a x y x₁ y₁).1 h₁
-  obtain ⟨hx₂, hy₂⟩ := (zrcaljenje_x_a b x₁ y₁ x₂ y₂).1 h₂
-  constructor <;> linarith
+theorem dve_zrcaljenji (a b x y x₁ y₁ x₂ y₂ : ℝ) :
+    (Zrcalna a 0 0 1 x y x₁ y₁ → Zrcalna b 0 0 1 x₁ y₁ x₂ y₂ → x₂ = x + 2 * (b - a) ∧ y₂ = y) ∧
+    (Zrcalna 0 a 1 0 x y x₁ y₁ → Zrcalna 0 b 1 0 x₁ y₁ x₂ y₂ → x₂ = x ∧ y₂ = y + 2 * (b - a)) := by
+  constructor
+  · intro h₁ h₂
+    obtain ⟨hx₁, hy₁⟩ := (zrcaljenje_x_a a x y x₁ y₁).1 h₁
+    obtain ⟨hx₂, hy₂⟩ := (zrcaljenje_x_a b x₁ y₁ x₂ y₂).1 h₂
+    constructor <;> linarith
+  · intro h₁ h₂
+    obtain ⟨hx₁, hy₁⟩ := (zrcaljenje_y_a a x y x₁ y₁).1 h₁
+    obtain ⟨hx₂, hy₂⟩ := (zrcaljenje_y_a b x₁ y₁ x₂ y₂).1 h₂
+    constructor <;> linarith
 
 /-- Zrcaljenje čez izhodišče (točka O je razpolovišče TT') je vrtež za 180°.
 obrazec: »(x, y) \mapsto (-x, -y)«
@@ -410,7 +418,8 @@ theorem elipsa_premaknjena (x₀ y₀ a b e x y : ℝ) (hb : 0 < b) (he : 0 ≤ 
       nlinarith
 
 /-- Elipsa s središčem v izhodišču, polosema a ≥ b > 0 in goriščema (±e, 0), e = √(a² − b²) (linearna
-ekscentričnost; v angleških nalogah c).
+ekscentričnost; v angleških nalogah c): množica točk z vsoto razdalj do gorišč 2a je krivulja z enačbo. Gorišči sta
+s tem določeni: če ima ista krivulja gorišči (±f, 0), f ≥ 0, je f = √(a² − b²), f² = a² − b² in b² = a² − f².
 obrazec: »\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1«
 obrazec: »e = \sqrt{a^2 - b^2}«
 obrazec: »e^2 = a^2 - b^2«
@@ -418,12 +427,27 @@ obrazec: »c^2 = a^2 - b^2«
 obrazec: »b^2 = a^2 - c^2« -/
 theorem elipsa (a b e x y : ℝ) (hb : 0 < b) (hba : b ≤ a) (he : e = √(a ^ 2 - b ^ 2)) :
     (dist !₂[x, y] !₂[-e, 0] + dist !₂[x, y] !₂[e, 0] = 2 * a ↔ x ^ 2 / a ^ 2 + y ^ 2 / b ^ 2 = 1) ∧
-    e ^ 2 = a ^ 2 - b ^ 2 ∧ b ^ 2 = a ^ 2 - e ^ 2 := by
+    ∀ f : ℝ, 0 ≤ f →
+      (∀ x y : ℝ, dist !₂[x, y] !₂[-f, 0] + dist !₂[x, y] !₂[f, 0] = 2 * a ↔ x ^ 2 / a ^ 2 + y ^ 2 / b ^ 2 = 1) →
+      f = √(a ^ 2 - b ^ 2) ∧ f ^ 2 = a ^ 2 - b ^ 2 ∧ b ^ 2 = a ^ 2 - f ^ 2 := by
   have he2 : e ^ 2 = a ^ 2 - b ^ 2 := by rw [he, Real.sq_sqrt (by nlinarith)]
-  refine ⟨?_, he2, by linarith⟩
-  have h := elipsa_premaknjena 0 0 a b e x y hb (by rw [he]; positivity) he2 (by linarith)
-  simp only [zero_add, sub_zero] at h
-  exact h
+  refine ⟨?_, fun f hf hloc => ?_⟩
+  · have h := elipsa_premaknjena 0 0 a b e x y hb (by rw [he]; positivity) he2 (by linarith)
+    simp only [zero_add, sub_zero] at h
+    exact h
+  · have hpt := (hloc 0 b).2 (by field_simp; ring)
+    have h1 := kvadrat_do_gorisca 0 b 0 0 (-f)
+    have h2 := kvadrat_do_gorisca 0 b 0 0 f
+    simp only [zero_add] at h1 h2
+    set u := dist !₂[(0 : ℝ), b] !₂[-f, 0]
+    set v := dist !₂[(0 : ℝ), b] !₂[f, 0]
+    have hu0 : 0 ≤ u := dist_nonneg
+    have hv0 : 0 ≤ v := dist_nonneg
+    have huv : u = v := by nlinarith
+    have hua : u = a := by linarith
+    have hf2 : f ^ 2 = a ^ 2 - b ^ 2 := by rw [← hua]; nlinarith
+    refine ⟨?_, hf2, by linarith⟩
+    rw [← hf2, Real.sqrt_sq hf]
 
 /-- Numerična ekscentričnost ε = e/a: b² = a²(1 − ε²) pri elipsi (e² = a² − b²) in b²/a² = ε² − 1 pri hiperboli
 (e² = a² + b²).
@@ -461,8 +485,7 @@ theorem latus_rectum_elipse (a b e : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : e ^ 2
 
 /-- Hiperbola s središčem v izhodišču, a, b > 0, gorišči (±e, 0), e ≥ 0, e² = a² + b²: množica točk z absolutno
 razliko razdalj do gorišč 2a je krivulja z enačbo.
-obrazec: »\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1«
-obrazec: »e^2 = a^2 + b^2« -/
+obrazec: »\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1« -/
 theorem hiperbola (a b e x y : ℝ) (ha : 0 < a) (hb : 0 < b) (he : 0 ≤ e) (hab : e ^ 2 = a ^ 2 + b ^ 2) :
     |dist !₂[x, y] !₂[0 + -e, 0] - dist !₂[x, y] !₂[0 + e, 0]| = 2 * a ↔ x ^ 2 / a ^ 2 - y ^ 2 / b ^ 2 = 1 := by
   set u := dist !₂[x, y] !₂[0 + -e, 0]
@@ -491,6 +514,34 @@ theorem hiperbola (a b e x y : ℝ) (ha : 0 < a) (hb : 0 < b) (he : 0 ≤ e) (ha
       rw [dist_comm _ !₂[x, y], hF] at h2
       nlinarith
     · exact h1
+
+/-- Gorišči hiperbole sta z enačbo določeni: če je x²/a² − y²/b² = 1 natanko množica točk z |d₁ − d₂| = 2a do
+točk (±f, 0), je f² = a² + b² (preizkus v točki (a√2, b) krivulje).
+obrazec: »e^2 = a^2 + b^2« -/
+theorem hiperbola_gorisci (a b f : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (hloc : ∀ x y : ℝ, |dist !₂[x, y] !₂[0 + -f, 0] - dist !₂[x, y] !₂[0 + f, 0]| = 2 * a ↔
+      x ^ 2 / a ^ 2 - y ^ 2 / b ^ 2 = 1) : f ^ 2 = a ^ 2 + b ^ 2 := by
+  have hs2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hpt := (hloc (a * √2) b).2 (by
+    rw [mul_pow, hs2]
+    field_simp
+    ring)
+  have hu := kvadrat_do_gorisca (a * √2) b 0 0 (-f)
+  have hv := kvadrat_do_gorisca (a * √2) b 0 0 f
+  set u := dist !₂[a * √2, b] !₂[0 + -f, 0]
+  set v := dist !₂[a * √2, b] !₂[0 + f, 0]
+  have hsq : (u - v) ^ 2 = (2 * a) ^ 2 := by rw [← sq_abs, hpt]
+  have key : (u ^ 2 + v ^ 2 - 4 * a ^ 2) ^ 2 - 4 * u ^ 2 * v ^ 2 = 0 := by
+    have : u ^ 2 + v ^ 2 - 4 * a ^ 2 = 2 * u * v := by linear_combination hsq
+    rw [this]
+    ring
+  have hpoly : (u ^ 2 + v ^ 2 - 4 * a ^ 2) ^ 2 - 4 * u ^ 2 * v ^ 2 = 16 * a ^ 2 * (f ^ 2 - a ^ 2 - b ^ 2) := by
+    rw [hu, hv]
+    linear_combination (16 * a ^ 2 * f ^ 2 - 16 * a ^ 4) * hs2
+  have h16 : 16 * a ^ 2 * (f ^ 2 - a ^ 2 - b ^ 2) = 0 := by rw [← hpoly, key]
+  have ha2 : 16 * a ^ 2 ≠ 0 := by positivity
+  have := (mul_eq_zero.1 h16).resolve_left ha2
+  linarith
 
 /-- Asimptoti hiperbole x²/a² − y²/b² = 1: veji y = ±(b/a)√(x² − a²) (x ≥ a) ležita na hiperboli in se premicama
 y = ±(b/a)x v neskončnosti približujeta.
@@ -664,8 +715,10 @@ theorem tangenta_parabole (p x₀ y₀ x₁ y₁ : ℝ) (hp : p ≠ 0) (h₁ : (
 
 /-! ## Primeri: predpostavke izrekov so izpolnljive -/
 
-example := dve_zrcaljenji 1 3 0 5 2 5 4 5 ((zrcaljenje_x_a 1 0 5 2 5).2 ⟨by norm_num, rfl⟩)
+example := (dve_zrcaljenji 1 3 0 5 2 5 4 5).1 ((zrcaljenje_x_a 1 0 5 2 5).2 ⟨by norm_num, rfl⟩)
   ((zrcaljenje_x_a 3 2 5 4 5).2 ⟨by norm_num, rfl⟩)
+example := (dve_zrcaljenji 1 3 5 0 5 2 5 4).2 ((zrcaljenje_y_a 1 5 0 5 2).2 ⟨rfl, by norm_num⟩)
+  ((zrcaljenje_y_a 3 5 2 5 4).2 ⟨rfl, by norm_num⟩)
 example := kroznica_splosna 1 2 5 4 6 (by norm_num)
 example := odsekovna_oblika 2 3 1 (3 / 2) (by norm_num) (by norm_num)
 example := razdalja_od_ravnine (!₂[(1 : ℝ), 0]) (!₂[3, 4]) 1 (by
@@ -692,12 +745,18 @@ example := teme_parabole 1 2 3 one_ne_zero 0
 example := (teme_parabole 1 2 3 one_ne_zero 0).1 one_pos
 example := (teme_parabole (-1) 2 3 (by norm_num) 0).2 (by norm_num)
 example := elipsa_premaknjena 1 2 5 4 3 6 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-example := elipsa 5 4 3 5 0 (by norm_num) (by norm_num) (by
-  rw [show (5 : ℝ) ^ 2 - 4 ^ 2 = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
+private lemma e_5_4 : (3 : ℝ) = √(5 ^ 2 - 4 ^ 2) := by
+  rw [show (5 : ℝ) ^ 2 - 4 ^ 2 = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+example := elipsa 5 4 3 5 0 (by norm_num) (by norm_num) e_5_4
+example := (elipsa 5 4 3 0 0 (by norm_num) (by norm_num) e_5_4).2 3 (by norm_num)
+  (fun x y => (elipsa 5 4 3 x y (by norm_num) (by norm_num) e_5_4).1)
 example := (numericna_ekscentricnost 5 4 3 (by norm_num)).1 (by norm_num)
 example := (numericna_ekscentricnost 3 4 5 (by norm_num)).2 (by norm_num)
 example := latus_rectum_elipse 5 4 3 (by norm_num) (by norm_num) (by norm_num)
 example := hiperbola 3 4 5 3 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := hiperbola_gorisci 3 4 5 (by norm_num) (by norm_num)
+  (fun x y => hiperbola 3 4 5 x y (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 example := asimptoti_hiperbole 3 4 (by norm_num) (by norm_num)
 example := (asimptoti_hiperbole 3 4 (by norm_num) (by norm_num)).1 5 (by norm_num)
 example := parabola_4ax 1 1 2 one_pos

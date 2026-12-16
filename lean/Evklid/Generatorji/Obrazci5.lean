@@ -539,7 +539,9 @@ example := legendre 2 10 4 Nat.prime_two (Nat.log_lt_of_lt_pow (by norm_num) (by
 example := dvig_eksponenta 3 2 (by norm_num) (by norm_num) (by norm_num) (by decide)
 example := dve_na_k_krat_liho 12 (by norm_num)
 example := dirichlet ({1, 2, 3} : Finset ℕ) ({0, 1} : Finset ℕ) (fun x => x % 2) 2 (by decide) (by decide)
-example := logaritemska_funkcija (fun _ => 0) (fun _ _ _ _ => by norm_num) 1 1
+example := logaritemska_funkcija (fun n => Real.log n) (fun x y hx hy => by
+  push_cast
+  exact Real.log_mul (Nat.cast_ne_zero.2 hx.ne') (Nat.cast_ne_zero.2 hy.ne')) 1 1
 example := linearna_rekurzija (fun n => 2 ^ n - 1) 2 1 (by norm_num) (fun n => by ring) 3 (by norm_num)
 example := ag_dve 1 4 (by norm_num) (by norm_num)
 example := ag_tri 1 2 3 (by norm_num) (by norm_num) (by norm_num)

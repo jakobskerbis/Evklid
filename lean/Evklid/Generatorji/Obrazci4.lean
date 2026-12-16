@@ -148,17 +148,16 @@ theorem cas_iz_hitrosti (s v t : ℝ) (hv : v ≠ 0) (h : v = s / t) : t = s / v
   field_simp
 
 /-- Sistem dveh linearnih enačb a₁x + b₁y = c₁, a₂x + b₂y = c₂ z neničelnimi koeficienti: število rešitev glede na
-razmerja koeficientov.
+razmerja koeficientov (pogoj c₂ ≠ 0 je potreben le pri »ni rešitve«, kjer nastopa c₁/c₂ kot vrednost).
 obrazec: »\dfrac{a_1}{a_2} \ne \dfrac{b_1}{b_2}: \text{ ena rešitev}«
 obrazec: »\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} \ne \dfrac{c_1}{c_2}: \text{ ni rešitve}«
 obrazec: »\dfrac{a_1}{a_2} = \dfrac{b_1}{b_2} = \dfrac{c_1}{c_2}: \text{ neskončno rešitev}« -/
-theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0)
-    (hc₂ : c₂ ≠ 0) :
+theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0) :
     (a₁ / a₂ ≠ b₁ / b₂ → ∃! p : ℝ × ℝ, a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂) ∧
-    (a₁ / a₂ = b₁ / b₂ → b₁ / b₂ ≠ c₁ / c₂ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
+    (c₂ ≠ 0 → a₁ / a₂ = b₁ / b₂ → b₁ / b₂ ≠ c₁ / c₂ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
     (a₁ / a₂ = b₁ / b₂ → b₁ / b₂ = c₁ / c₂ →
       {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂}.Infinite) := by
-  refine ⟨fun h => ?_, fun h hc => ?_, fun h hc => ?_⟩
+  refine ⟨fun h => ?_, fun hc₂ h hc => ?_, fun h hc => ?_⟩
   · have hD : a₁ * b₂ - a₂ * b₁ ≠ 0 := by
       intro hD
       exact h ((div_eq_div_iff ha₂ hb₂).2 (by linarith))
@@ -182,7 +181,11 @@ theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ �
     refine Set.eq_empty_iff_forall_notMem.2 fun ⟨x, y⟩ ⟨h1, h2⟩ => hc ?_
     rw [div_eq_div_iff hb₂ hc₂, ← h1, ← h2]
     linear_combination (-x) * h'
-  · have h' := (div_eq_div_iff ha₂ hb₂).1 h
+  · have hc₂ : c₂ ≠ 0 := by
+      rintro rfl
+      rw [div_zero, div_eq_zero_iff] at hc
+      exact hc.elim hb₁ hb₂
+    have h' := (div_eq_div_iff ha₂ hb₂).1 h
     have hc' := (div_eq_div_iff hb₂ hc₂).1 hc
     refine Set.infinite_of_injective_forall_mem (f := fun x : ℝ => (x, (c₁ - a₁ * x) / b₁)) ?_ ?_
     · intro x y hxy
@@ -196,15 +199,14 @@ theorem sistem_dveh_enacb (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₂ : a₂ �
 /-- Isti izrek z razmerji a₂ : a₁ (vrstni red enačb ne spremeni množice rešitev).
 obrazec: »\frac{a_2}{a_1} = \frac{b_2}{b_1} = \frac{c_2}{c_1} \Rightarrow \text{neskončno rešitev}«
 obrazec: »\frac{a_2}{a_1} = \frac{b_2}{b_1} \ne \frac{c_2}{c_1} \Rightarrow \text{ni rešitve}« -/
-theorem sistem_dveh_enacb' (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₁ : a₁ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0)
-    (hc₁ : c₁ ≠ 0) :
-    (a₂ / a₁ = b₂ / b₁ → b₂ / b₁ ≠ c₂ / c₁ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
+theorem sistem_dveh_enacb' (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₁ : a₁ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0) :
+    (c₁ ≠ 0 → a₂ / a₁ = b₂ / b₁ → b₂ / b₁ ≠ c₂ / c₁ → {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
     (a₂ / a₁ = b₂ / b₁ → b₂ / b₁ = c₂ / c₁ →
       {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂}.Infinite) := by
   have e : {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} =
       {p : ℝ × ℝ | a₂ * p.1 + b₂ * p.2 = c₂ ∧ a₁ * p.1 + b₁ * p.2 = c₁} := Set.ext fun _ => And.comm
   rw [e]
-  have s := sistem_dveh_enacb a₂ b₂ c₂ a₁ b₁ c₁ ha₁ hb₂ hb₁ hc₁
+  have s := sistem_dveh_enacb a₂ b₂ c₂ a₁ b₁ c₁ ha₁ hb₂ hb₁
   exact ⟨s.2.1, s.2.2⟩
 
 /-! ## Koreni -/
@@ -393,11 +395,6 @@ obrazec: »f(x) = k \Rightarrow x = f^{-1}(k)« -/
 theorem inverzna_funkcija {α β : Type*} (f : α → β) (g : β → α) (hg : Function.LeftInverse g f) (x : α) (k : β)
     (h : f x = k) : x = g k := by
   rw [← h, hg x]
-
-/-- Potenčna funkcija f(x) = a xⁿ (n celo število).
-obrazec: »f(1) = a,\ f(k) = a\,k^n« -/
-theorem potencna_funkcija (a k : ℝ) (n : ℤ) :
-    (fun x : ℝ => a * x ^ n) 1 = a ∧ (fun x : ℝ => a * x ^ n) k = a * k ^ n := ⟨by simp, rfl⟩
 
 /-- Graf g(x) = a f(x − p) + q je slika grafa f s preslikavo (x, y) ↦ (x + p, ay + q).
 obrazec: »g(x) = a\,f(x - p) + q«
@@ -795,14 +792,15 @@ example := (stevilo_resitev 1 0 1 one_ne_zero).2.2 (by norm_num)
 example := linearna_ena_resitev 2 4 (by norm_num)
 example := trapez_osnovnica 6 1 2 4 (by norm_num) (by norm_num)
 example := cas_iz_hitrosti 6 2 3 (by norm_num) (by norm_num)
-example := (sistem_dveh_enacb 1 1 2 1 2 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1 (by norm_num)
-example := (sistem_dveh_enacb 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2.1
+example := (sistem_dveh_enacb 1 1 2 1 2 3 (by norm_num) (by norm_num) (by norm_num)).1 (by norm_num)
+example := (sistem_dveh_enacb 1 1 2 1 2 0 (by norm_num) (by norm_num) (by norm_num)).1 (by norm_num)
+example := (sistem_dveh_enacb 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_num)).2.1
+  (by norm_num) (by norm_num) (by norm_num)
+example := (sistem_dveh_enacb 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num)).2.2
   (by norm_num) (by norm_num)
-example := (sistem_dveh_enacb 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2.2
-  (by norm_num) (by norm_num)
-example := (sistem_dveh_enacb' 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
-  (by norm_num) (by norm_num)
-example := (sistem_dveh_enacb' 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2
+example := (sistem_dveh_enacb' 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_num)).1
+  (by norm_num) (by norm_num) (by norm_num)
+example := (sistem_dveh_enacb' 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num)).2
   (by norm_num) (by norm_num)
 example := lihi_koren 3 (by decide) (-8)
 example := (koren_potence 2 (-3)).1 (by decide) (by norm_num)
@@ -849,7 +847,7 @@ example := (podvojitev_razpolovitev (fun x => exp (Real.log 2 * x)) (Real.log 2)
   one_ne_zero).1 (by norm_num [Real.exp_log])
 example := (podvojitev_razpolovitev (fun x => exp (-Real.log 2 * x)) (-Real.log 2) 1 (eksp_odvod _) (by simp)
   one_ne_zero).2 (by norm_num [Real.exp_neg, Real.exp_log])
-example := cas_razpada 1 1 1 0 one_pos one_ne_zero (by norm_num)
+example := cas_razpada (1 / 4) 1 1 2 one_pos one_ne_zero (by rw [div_one, Real.rpow_two]; norm_num)
 example := (integrirajoci_faktor id (fun _ => 0) (fun _ => 1) (fun _ => 0) (fun x => hasDerivAt_const x 0)
   (fun x => (hasDerivAt_id x).congr_deriv (by ring))).2 (fun x => id x * exp 0)
   (integrirajoci_faktor id (fun _ => 0) (fun _ => 1) (fun _ => 0) (fun x => hasDerivAt_const x 0)
