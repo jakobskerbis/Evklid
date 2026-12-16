@@ -44,8 +44,20 @@ test("popis: vsa področja imajo števec, dokazanih ni več kot trditev", async 
   // »napacno« ostane v imenovalcu kot nedokazano (pošten imenovalec), definicije in enačbe nalog ne
   assert.ok(p.napacniObrazci.length > 0);
   const vrste = vrsteObrazcev();
-  const vImenovalcu = Object.entries(p).filter(([k]) => k.startsWith("obrazci generatorjev ")).reduce((s, [, v]) => s + v.trditev, 0);
-  assert.ok(vImenovalcu >= p.napacniObrazci.length);
+  // natančen imenovalec MAT: trditve + napacno + nerazvrščeni, brez »iz:« definicij iz Leana
+  const mapa = new URL("../../lean/Evklid/Generatorji/", import.meta.url);
+  const src = fs.readdirSync(mapa).filter((f) => f.endsWith(".lean")).map((f) => fs.readFileSync(new URL(f, mapa), "utf8")).join("\n");
+  const iz = new Set(citatiIzLeana(src).definicije);
+  let pricakovano = 0;
+  for (const [f, predmet] of await obrazciGeneratorjev()) {
+    if (predmet !== "MAT" || iz.has(f)) continue;
+    if ([undefined, "trditev", "napacno"].includes(vrste[f])) pricakovano++;
+  }
+  assert.equal(p["obrazci generatorjev MAT"].trditev, pricakovano);
+  assert.ok(p.napacniObrazci.length > 0 && pricakovano > p.napacniObrazci.length);
+  // vsak ključ razvrstitve je še obrazec generatorja (ni zastarel)
+  const vsi = new Set([...(await obrazciGeneratorjev()).keys()]);
+  for (const f of Object.keys(vrste)) assert.ok(vsi.has(f), `zastarel ključ: ${f}`);
   for (const f of p.napacniObrazci) assert.equal(vrste[f.replace(/\s+/g, "")], "napacno", f);
 });
 

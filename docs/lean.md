@@ -79,8 +79,9 @@ Pošten imenovalec (16. 12. 2026): `scripts/lean-obrazci-vrste.json` razvrsti vs
 presledkov) v `trditev`, `definicija`, `naloga` (enačba ene naloge), `postopek` ali `napacno`. V imenovalcu so trditve,
 še nerazvrščeni obrazci in `napacno`; definicije, enačbe nalog in postopki niso. `napacno` je trditev, ki je brez pogoja
 ob obrazcu napačna (√(a²) = a, vsota geometrijske vrste brez |q| < 1 …): tako zapisane se ne da dokazati, zato ostane
-v imenovalcu kot nedokazana in je na seznamu za popravek generatorja. Pogoj v obrazcu ali v okviru naloge (n ∈ ℕ)
-naredi trditev. Test zavrne neznano vrsto, ključ s presledki in dokazan obrazec z vrsto `napacno`. FIZ in KEM še
+v imenovalcu kot nedokazana in je na seznamu za popravek generatorja. Pogoj v obrazcu, v besedilu
+naloge ali v njenem okviru (a, n ∈ ℕ; »pozitivna realna«; »graf brez trikotnika«) naredi trditev. Test zavrne neznano vrsto, ključ s presledki, zastarel ključ, dokazan obrazec z vrsto `napacno` in imenovalec MAT,
+ki ni natanko trditve + `napacno` + nerazvrščeni. FIZ in KEM še
 nista razvrščena (vsi njuni obrazci so v imenovalcu).
 
 ## Lekcije (L2)
