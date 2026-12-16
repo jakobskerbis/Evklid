@@ -564,7 +564,7 @@ export function namestiPrijavo(app, ctx) {
     const acct = `resend${p.id}`;
     const net = netKey(req.ip);
     const own = resendThrottle.blocked(acct);
-    const hit = own ? resendThrottle.hits.get(acct) : resendNetThrottle.blocked(net) ? resendNetThrottle.hits.get(net) : null;
+    const hit = own ? resendThrottle.zapis(acct) : resendNetThrottle.blocked(net) ? resendNetThrottle.zapis(net) : null;
     if (hit && !isLocalRequest(req)) {
       const retry = Math.max(1, Math.ceil((hit.start + resendThrottle.windowMs - Date.now()) / 1000));
       const min = Math.ceil(retry / 60);
@@ -584,7 +584,7 @@ export function namestiPrijavo(app, ctx) {
 
   app.post("/api/auth/login", json, async (req, res) => {
     const email = String(req.body?.email || "").trim().toLowerCase();
-    const key = `${email}|${req.ip}`;
+    const key = `prijava|${email}|${req.ip}`; // predpona: ključi drugih poti v istem omejevalniku (export5|IP, promo|5) se ne prekrivajo z e-naslovom
     if (throttle.blocked(key) || emailThrottle.blocked(email) || ipThrottle.blocked(req.ip)) return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut." });
     const p = parentByEmail(email);
     const password = String(req.body?.password || "");

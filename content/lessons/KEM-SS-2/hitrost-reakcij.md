@@ -184,6 +184,8 @@ Katalizator ne spremeni končne količine produkta in ne sproščene energije.
 
 Primeri: manganov(IV) oksid $\mathrm{MnO_2}$ pospeši razkroj vodikovega peroksida, platina v avtomobilskem katalizatorju pretvarja strupeni $\mathrm{CO}$ v $\mathrm{CO_2}$ (reakcija poteka na njeni površini, zato je tam nanesena v drobnih delcih), platina tudi vžge zmes vodika in kisika brez iskre. Biološkim katalizatorjem pravimo **encimi**. Katalaza v krvi zniža hrib razkroja vodikovega peroksida pod $10\,\mathrm{kJ/mol}$; amilaza v slini razgrajuje škrob.
 
+Encimi so večinoma beljakovine in pospešujejo skoraj vse reakcije v celicah. Encim je **specifičen**: substrat (reaktant) se veže v **aktivno mesto**, ki se mu prilega kot ključ ključavnici. Zato amilaza razgrajuje škrob, beljakovin pa ne. Hitrost raste do optimalne temperature (pri človeških encimih okoli $37\,^\circ\mathrm{C}$), nato strmo pade: beljakovina izgubi obliko. To je **denaturacija**, navadno nepovratna, kot pri kuhanem jajcu. Tudi pH ima optimum: pepsin v želodcu deluje pri pH okoli $2$, amilaza v slini okoli $7$.
+
 **Na koncu še simboli.** Povprečno hitrost v časovnem intervalu zapišemo kot spremembo koncentracije, deljeno s časom:
 
 $$v = \frac{|\Delta c|}{\Delta t}$$
@@ -388,6 +390,16 @@ napis: 0,2; -108 | črtkana: s katalizatorjem | desno | oranžna
 ~ 30 | To sta le dve podvojitvi, potrebne so tri.
 ~ 360 | Pri višji temperaturi je reakcija hitrejša, zato traja manj časa, ne več.
 > Trije koraki po $10\,^\circ\mathrm{C}$ pomenijo $8$-krat večjo hitrost, zato čas $\dfrac{120\,\mathrm{s}}{8} = 15\,\mathrm{s}$.
+
+? Raztopino amilaze iz sline kuhamo, ohladimo na $37\,^\circ\mathrm{C}$ in dodamo škrob. Kaj opazimo?
+- Škrob se razgradi hitreje kot prej.
+~ Vročina je encimu trajno spremenila obliko, ohlajen ne deluje bolje.
+- Škrob se razgradi enako hitro, ker se katalizator ne porabi.
+~ V reakciji se encim ne porabi, kuhanje pa ga uniči.
++ Škrob se skoraj ne razgradi, ker je encim denaturiran.
+- Amilaza zdaj razgrajuje beljakovine.
+~ Encim je specifičen, denaturiran pa ne deluje več.
+> Kuhanje nepovratno spremeni obliko aktivnega mesta, zato se škrob vanj ne veže več.
 
 :::simboli
 v | hitrost reakcije | v = \frac{\lvert \Delta c \rvert}{\Delta t} | mol/(L s) | pri merjenju plina v = V : t, v mL/s

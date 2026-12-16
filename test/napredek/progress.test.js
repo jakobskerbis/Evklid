@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { Progress, RULES } from "../../server/napredek/progress.js";
-import { getTopic } from "../../server/vsebina/curriculum.js";
+import { getTopic, getPath } from "../../server/vsebina/curriculum.js";
+import { hasGenerator } from "../../server/practice/index.js";
 import { roundHalfUp, fmt } from "../../server/practice/check.js";
 import { windowHistory } from "../../server/poraba/usage.js";
 import { nowParts } from "../../server/orodja/schedule.js";
@@ -622,4 +623,68 @@ test("practice (AUDIT-142): the worked example does not come back as a task", ()
   // Zgled je za učenca in temo vedno isti (seme), zato ga lahko izračunamo znova.
   assert.equal(p.exampleSeed(1, T4), p.exampleSeed(1, T4));
   assert.notEqual(p.exampleSeed(1, T4), p.exampleSeed(2, T4));
+});
+
+// AUDIT-189 (12. 12. 2026): po napačnem prvem poskusu pri ponovitvi se je pripravljenost na izpit zvišala (nov rok ponovitve
+// jutri, zgrešena ponovitev prezrta: 0,8 → 1), tema pa je izpadla iz »Najprej vadi«. Izpit zdaj šteje kot priprava na test
+// (topicScore): zgrešena ponovitev 0,6 do samostojne rešitve, samoocena »To temo že znam« 0,4 do potrditve z nalogami.
+const NPZ6 = "MAT-EX-NPZ6";
+const npz6Topics = () => getPath(NPZ6).units.flatMap((u) => u.topics.map((t) => t.id)).filter(hasGenerator);
+function masterAll(store, sid, ids) {
+  const ins = store.db.prepare(`INSERT INTO topic_state (student_id, topic_id, level, streak, status, source, mastered_at, review_stage, review_due, updated_at)
+    VALUES (?, ?, 3, 0, 'mastered', 'practice', datetime('now', '-10 days'), 1, datetime('now', '+5 days'), datetime('now'))`);
+  for (const id of ids) ins.run(sid, id);
+}
+function failReview(store, p, sid, topic) {
+  store.db.prepare("UPDATE topic_state SET review_due = datetime('now', '-1 hour') WHERE student_id = ? AND topic_id = ?").run(sid, topic);
+  const { task } = p.startReview(sid, { subject: "MAT" });
+  assert.equal(p.getTask(task.id).topic_id, topic);
+  const res = p.answer(sid, task.id, task.answerType === "choice" ? "Z" : "987654321");
+  assert.ok(!res.correct, "napačen prvi poskus");
+}
+
+test("exam readiness (AUDIT-189): a failed review does not raise readiness and the topic stays in »practise first«", () => {
+  const store = openDb(":memory:");
+  const p = new Progress(store);
+  const s = store.createStudent("Eva");
+  const ids = npz6Topics().slice(0, 10);
+  masterAll(store, s.id, ids);
+  const T = ids[3];
+  store.db.prepare("UPDATE topic_state SET review_due = datetime('now', '-1 hour') WHERE student_id = ? AND topic_id = ?").run(s.id, T);
+  const r0 = p.examReadiness(s.id, NPZ6);
+  assert.deepEqual(r0.weakest.map((w) => w.id).slice(0, 1), [T], "tema za ponovitev je med šibkimi");
+  failReview(store, p, s.id, T);
+  const r1 = p.examReadiness(s.id, NPZ6);
+  assert.ok(r1.percent < r0.percent, `zgrešena ponovitev ne zviša pripravljenosti: ${r0.percent} → ${r1.percent}`);
+  assert.equal(r1.weakest[0]?.id, T, JSON.stringify(r1.weakest));
+  assert.equal(r1.weakestTried?.id, T, "kartica Danes ponudi isto temo");
+  // Pravilno, a z namigom: še ni samostojno, tema ostane šibka.
+  const ins = store.db.prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, first_try_correct, hint_used, attempts, solved) VALUES (?, ?, 'practice', 2, '{}', 1, ?, 1, 1)");
+  ins.run(s.id, T, 1);
+  assert.equal(p.examReadiness(s.id, NPZ6).weakest[0]?.id, T, "rešitev z namigom temo pusti v »Najprej vadi«");
+  // Samostojna rešitev (prvi poskus brez namiga): tema se vrne v normalno stanje (rok ponovitve je jutri).
+  ins.run(s.id, T, 0);
+  const r2 = p.examReadiness(s.id, NPZ6);
+  assert.ok(!r2.weakest.some((w) => w.id === T), JSON.stringify(r2.weakest));
+  assert.ok(r2.percent >= r0.percent);
+});
+
+test("exam readiness (AUDIT-189): »I already know this topic« does not count fully until proven with tasks", () => {
+  const store = openDb(":memory:");
+  const p = new Progress(store);
+  const s = store.createStudent("Eva");
+  const [T] = npz6Topics();
+  const r0 = p.examReadiness(s.id, NPZ6);
+  p.setStatus(s.id, T, "mastered"); // »To temo že znam«: preskok ostane mogoč
+  assert.equal(p.state(s.id, T).status, "mastered");
+  const r1 = p.examReadiness(s.id, NPZ6);
+  const n = npz6Topics().length;
+  assert.equal(r1.percent - r0.percent, Math.round((100 * 0.4) / n), "samoocena ne da polne teže");
+  assert.equal(r1.weakestTried?.id, T, "tema ostane v »Najprej vadi«");
+  // Potrditev z nalogami po oznaki (masteryCorrect pravilnih): polna teža.
+  const ins = store.db.prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, first_try_correct, attempts, solved) VALUES (?, ?, 'practice', 2, '{}', 1, 1, 1)");
+  for (let i = 0; i < RULES.masteryCorrect; i++) ins.run(s.id, T);
+  const r2 = p.examReadiness(s.id, NPZ6);
+  assert.equal(r2.percent - r0.percent, Math.round(100 / n));
+  assert.ok(!r2.weakest.some((w) => w.id === T));
 });

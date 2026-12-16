@@ -33,7 +33,13 @@ Vodna para, torej cele molekule $\mathrm{H_2O}$. Pri vrenju premagamo le šibke 
 
 Delujejo med vsemi molekulami. Večja kot je molekula in več elektronov ima, močnejše so. Zato fluor ($M_r = 38$) vre pri $-188\,°\mathrm{C}$, klor ($M_r = 71$) pri $-34\,°\mathrm{C}$, brom ($M_r = 160$) pa je pri sobni temperaturi tekočina.
 
+**Polarizabilnost.** Zakaj več elektronov pomeni močnejše sile? Pri velikem atomu so zunanji elektroni daleč od jedra in jih jedro drži šibkeje. Njihov oblak se zato pod vplivom bližnjega naboja ali dipola lažje premakne. Kako lahko se elektronski oblak molekule deformira, pove **polarizabilnost**. Večja ko je, lažje nastajajo kratkotrajni dipoli in močnejše so disperzijske sile. Polarizabilnost raste z velikostjo molekule in s številom elektronov, pri halogenih od $\mathrm{F_2}$ proti $\mathrm{I_2}$.
+
 **3. Dipol-dipol: polarne molekule.** Za razliko od kratkotrajnih dipolov imajo polarne molekule delna naboja stalno. Konec $\delta^+$ ene molekule privlači konec $\delta^-$ sosednje. Tej sili rečemo **dipol-dipol**; v učbenikih jo najdeš tudi kot **orientacijsko silo**. Spominja na ionsko vez, a naboja sta le delna, zato je mnogo šibkejša. Primer je vodikov klorid $\overset{\delta+}{\mathrm{H}}{-}\overset{\delta-}{\mathrm{Cl}}$.
+
+**Indukcijske sile: dipol in induciran dipol.** Kaj pa, ko se polarna molekula sreča z nepolarno? Stalni dipol polarne molekule premakne elektrone v sosednji nepolarni molekuli in v njej **inducira** (povzroči) dipol. Med stalnim in induciranim dipolom nastane privlak: **indukcijska sila** (dipol–induciran dipol). Tako molekule vode privlačijo molekule kisika $\mathrm{O_2}$. Te sile skupaj z disperzijskimi pomagajo, da se v vodi raztopi nekaj kisika, ki ga dihajo ribe. Indukcijska sila je tem močnejša, čim bolj polarna je prva molekula in čim večja je polarizabilnost druge. Navadno je šibkejša od sile dipol-dipol.
+
+Orientacijske (dipol-dipol), indukcijske in disperzijske sile skupaj imenujemo **van der Waalsove sile**.
 
 **4. Vodikova vez: posebno močan dipol.** Vodik, vezan na zelo elektronegativen atom, je skoraj gol: elektronski par vezi je potegnjen proč od njega. Najmočneje se to zgodi pri vezeh $\mathrm{F{-}H}$, $\mathrm{O{-}H}$ in $\mathrm{N{-}H}$. Tak vodik privlači **prost (nevezni) elektronski par** atoma $\mathrm{F}$, $\mathrm{O}$ ali $\mathrm{N}$ v sosednji molekuli. To je par valenčnih elektronov, ki ni v nobeni vezi: kisik v vodi ima dva taka para, dušik v amoniaku enega.
 
@@ -156,6 +162,7 @@ Amoniak. Vodik je vezan na dušik, ki je med $\mathrm{F}$, $\mathrm{O}$, $\mathr
 - Medmolekulske sile delujejo med molekulami in so mnogo šibkejše od kemijskih vezi. Pri taljenju in vrenju premagamo njih, molekule ostanejo cele.
 - Disperzijske sile delujejo med vsemi molekulami; večja molekula, močnejše sile.
 - Dipol-dipol deluje med polarnimi molekulami ($\delta^+$ privlači $\delta^-$).
+- Indukcijska sila: polarna molekula inducira dipol v sosednji nepolarni. **Polarizabilnost** (kako lahko se elektronski oblak deformira) raste s številom elektronov.
 - Vodikova vez: vodik, vezan na $\mathrm{F}$, $\mathrm{O}$ ali $\mathrm{N}$, privlači prost elektronski par $\mathrm{F}$, $\mathrm{O}$ ali $\mathrm{N}$ sosednje molekule. Najmočnejša medmolekulska sila.
 - Močnejše sile: višje vrelišče in tališče. Podobno se topi v podobnem. Led je zaradi vodikovih vezi redkejši od vode.
 
@@ -237,6 +244,24 @@ Vrelišča od zgoraj navzdol: $-162\,°\mathrm{C}$, $-85\,°\mathrm{C}$, $100\,�
 ~ 369 | Energije ne množiš z maso. $41\,\mathrm{kJ}$ velja za $1\,\mathrm{mol}$, zato najprej izračunaj množino $n = \dfrac{m}{M}$.
 ~ 82 | Množino si izračunal obratno: $n = \dfrac{m}{M} = \dfrac{9{,}0}{18}\,\mathrm{mol}$, ne $\dfrac{18}{9{,}0}$.
 > $n = \dfrac{9{,}0\,\mathrm{g}}{18\,\mathrm{g/mol}} = 0{,}50\,\mathrm{mol}$, $Q = 0{,}50\,\mathrm{mol} \cdot 41\,\mathrm{kJ/mol} = 20{,}5\,\mathrm{kJ}$. Toliko energije gre le za premagovanje medmolekulskih sil, molekule vode ostanejo cele.
+
+? Vrelišča halogenov so: $\mathrm{F_2}$ $-188\,°\mathrm{C}$, $\mathrm{Cl_2}$ $-34\,°\mathrm{C}$, $\mathrm{Br_2}$ $59\,°\mathrm{C}$, $\mathrm{I_2}$ $184\,°\mathrm{C}$. Kaj najbolje pojasni ta trend?
+- Od $\mathrm{F_2}$ proti $\mathrm{I_2}$ so molekule vse bolj polarne, zato so sile dipol-dipol vse močnejše.
+~ Molekula iz dveh enakih atomov je vedno nepolarna. Med molekulami halogenov delujejo le disperzijske sile.
++ Od $\mathrm{F_2}$ proti $\mathrm{I_2}$ je v molekulah vse več elektronov, polarizabilnost raste in z njo disperzijske sile.
+- Med molekulami joda nastajajo vodikove vezi.
+~ V molekuli $\mathrm{I_2}$ ni vodika, zato vodikovih vezi ne more biti.
+- Vez v molekuli $\mathrm{I_2}$ je najmočnejša, zato jod najtežje izpari.
+~ Pri vrenju vezi znotraj molekul ostanejo cele. Vrelišče določajo sile med molekulami.
+> Jod ima največ elektronov in največje atome. Njegov elektronski oblak se najlažje deformira (največja polarizabilnost), zato so disperzijske sile med molekulami $\mathrm{I_2}$ najmočnejše in vrelišče najvišje.
+
+? Med katerima molekulama deluje indukcijska sila (dipol–induciran dipol)?
+- med dvema molekulama $\mathrm{HCl}$
+~ Obe molekuli sta polarni in imata stalna dipola, zato med njima deluje sila dipol-dipol (orientacijska sila).
++ med molekulo $\mathrm{H_2O}$ in molekulo $\mathrm{O_2}$
+- med dvema molekulama $\mathrm{CH_4}$
+~ Obe molekuli sta nepolarni. Stalnega dipola ni, zato delujejo le disperzijske sile.
+> Voda je polarna, kisik nepolaren. Stalni dipol vode premakne elektrone v molekuli $\mathrm{O_2}$ in v njej inducira dipol.
 
 :::simboli
 M_r | relativna molekulska masa | | – | vsota A_r vseh atomov v molekuli

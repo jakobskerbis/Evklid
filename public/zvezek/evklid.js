@@ -466,7 +466,9 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
         if (z && !z.error) tex = z.tex || "";
       } catch {}
     }
-    return { ...prazno, tex, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
+    // matrike (ideja 38): singularna in nekvadratna matrika imata svoje besedilo kalkulatorja
+    const kljuc = r.error.code === "casSingular" ? "sc.cas.singular" : r.error.code === "casMatrix" ? "sc.cas.matrix" : "zv.calc.error";
+    return { ...prazno, tex, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc } };
   }
   if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
@@ -501,7 +503,9 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   } catch {
     rez = null;
   }
-  const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
+  // matrika sama ali račun z matrikami (množenje, vsota) nima vrednosti: pove, kaj zna (det, inverz), ne »deljenje z 0«
+  const matrika = r.kind === "value" && rez == null && /\[\s*\[/.test(besedilo);
+  const napaka = rez || graf || opomba ? null : { kljuc: matrika ? "zv.calc.matrix" : r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
   return { tex: r.tex || "", rez, graf, ...(tabela ? { tabela } : {}), napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
 }
 

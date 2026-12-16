@@ -1,5 +1,5 @@
 // Simulacije: ravninska geometrija (točke, premice, koti, liki, konstrukcije, simetrija).
-import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, stage, layout, tex, texBlock, fmt, tfmt, clamp, label, axes, draggable, handle, deg, rad, animate, rint } from "./kit.js";
+import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, tex, texBlock, fmt, tfmt, clamp, label, axes, draggable, handle, deg, rad, animate, rint } from "./kit.js";
 
 export const dist = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
 // Kot pri vrhu V med VA in VB v stopinjah (0–180).
@@ -944,7 +944,7 @@ export function tales(el) {
   const draw = () => {
     svg.replaceChildren();
     const S = [25, 250], L = 300;
-    const r1 = [Math.cos(0), 0], r2 = [Math.cos(rad(ang)), -Math.sin(rad(ang))];
+    const r2 = [Math.cos(rad(ang)), -Math.sin(rad(ang))];
     s("line", { x1: S[0], y1: S[1], x2: S[0] + L, y2: S[1], class: "ray-line" }, svg);
     s("line", { x1: S[0], y1: S[1], x2: S[0] + L * r2[0], y2: S[1] + L * r2[1], class: "ray-line" }, svg);
     // vzporednici s smerjo d (nagib)

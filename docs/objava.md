@@ -84,7 +84,9 @@ Render → Disks naredi dnevni posnetek diska samodejno (hrani se 7 dni).
 
 Poleg tega Evklid sam naredi kopijo baze **enkrat na dan** (prvič 2 minuti po zagonu; datum je v času UTC) v `/var/data/kopije/evklid-LLLL-MM-DD.db` in hrani zadnjih 7 (`server/varnost/kopije.js`). Ko zmanjkuje prostora na disku, najprej pobriše najstarejše kopije. Taka kopija pomaga, ko je pokvarjena samo baza (napaka v posodobitvi, pomotoma izbrisani podatki), posnetek diska pa, ko odpove cel disk. Stanje: `https://evklid.app/healthz/stanje` → `kopije` (`zadnja`, `kopij`, `napaka`, `obnovaCaka`). `EVKLID_BACKUPS=0` kopije izklopi.
 
-Vsako noč (med 4.30 in 8.00 po ljubljanskem času) strežnik sam naredi isti preizkus obnove kot `--preveri` (spodaj) na najnovejši dnevni kopiji, v ločeni niti, in preveri, ali je kopija današnja ter (če je nastavljena) tudi zunaj strežnika (`server/varnost/kopije-preveri.js`). Ob napaki zapiše vrstico `[evklid] NAPAKA: preizkus varnostne kopije ni uspel: …` in pošlje en e-mail na dan naslovom iz `EVKLID_ADMIN_EMAILS` (prek Resend); ob uspehu nič. Stanje: `/healthz/stanje` → `preverjanjeKopij` (`datum`, `ok`). `EVKLID_KOPIJE_PREVERI=0` preizkus izklopi.
+Vsako noč (med 4.30 in 8.00 po ljubljanskem času) strežnik sam naredi isti preizkus obnove kot `--preveri` (spodaj) na najnovejši dnevni kopiji, v ločeni niti, in preveri, ali je kopija današnja ter (če je nastavljena) tudi zunaj strežnika (`server/varnost/kopije-preveri.js`). Ob napaki zapiše vrstico `[evklid] NAPAKA: preizkus varnostne kopije ni uspel: …` in pošlje en e-mail na dan naslovom iz `EVKLID_ADMIN_EMAILS` (prek Resend); ob uspehu nič. Stanje: `/healthz/stanje` → `preverjanjeKopij` (`datum`, `ok`, `obnovaOblak`). `EVKLID_KOPIJE_PREVERI=0` preizkus izklopi.
+
+Preizkus preveri tudi tuje ključe (`PRAGMA foreign_key_check`): napaka je kršitev v kopiji, ki je v bazi ni. Ko je nastavljena kopija zunaj strežnika, enkrat na 28 dni (in prvo noč po objavi) najnovejšo kopijo iz shrambe prenese in po kosih odšifrira v začasno mapo, jo preveri enako kot dnevno in pobriše (poskusna obnova, I-03); prej preveri, da je prostora vsaj za velikost kopije in 64 MB. Neuspela se ponovi naslednjo noč. Datum zadnje uspešne je `preverjanjeKopij.obnovaOblak`; če je starejši od 31 dni, `/healthz/alarm` javi `kopije` in Straža pade. Ročno isto: `--oblak-prenesi LLLL-MM-DD`, nato `--preveri LLLL-MM-DD-0000`.
 
 V Render → evklid → **Shell**:
 
@@ -92,7 +94,7 @@ V Render → evklid → **Shell**:
 |---|---|
 | `node scripts/obnovi-kopijo.js` | seznam kopij; pove tudi, če obnova čaka |
 | `node scripts/obnovi-kopijo.js --zdaj` | dodatna kopija takoj (npr. pred tvegano spremembo); obstoječih ne prepiše, ročne se hranijo 3 |
-| `node scripts/obnovi-kopijo.js --preveri` | **preizkus obnove** brez spreminjanja: kopija je cela, pogovori se dajo prebrati s sedanjim ključem, števila vrstic |
+| `node scripts/obnovi-kopijo.js --preveri` | **preizkus obnove** brez spreminjanja: kopija je cela, tuji ključi držijo, pogovori se dajo prebrati s sedanjim ključem, števila vrstic |
 | `node scripts/obnovi-kopijo.js 2026-11-04` | pripravi obnovo iz te kopije. V naslednji uri: Manual Deploy → **Restart service**. Pozneje ne velja več. |
 | `node scripts/obnovi-kopijo.js --preklici` | prekliče pripravljeno obnovo |
 | `node scripts/obnovi-kopijo.js --razveljavi` | po obnovi: pripravi vrnitev na bazo izpred obnove (hrani se 14 dni), nato Restart service |

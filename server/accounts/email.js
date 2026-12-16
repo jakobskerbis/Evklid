@@ -7,25 +7,37 @@ export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export class Mailer {
-  constructor({ apiKey = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM, fetchFn = globalThis.fetch, log = console.log } = {}) {
+  // kvota: skupna meja pošiljanja (server/accounts/posta-kvota.js, SRV-002); brez nje se pošilja brez meje (testi, zasilni pošiljatelji).
+  constructor({ apiKey = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM, fetchFn = globalThis.fetch, log = console.log, kvota = null } = {}) {
     this.key = apiKey;
+    this.kvota = kvota;
     this.from = from || "Evklid <onboarding@resend.dev>";
     this.fetch = fetchFn;
     this.log = log;
     // Stanje pošiljanja od zagona (za /healthz/stanje): ali Resend sprejema sporočila, brez naslovov.
-    this.stats = { poslanih: 0, napak: 0, zadnjiUspeh: null, zadnjaNapaka: null, razlog: null };
+    this.stats = { poslanih: 0, napak: 0, zavrnjenih: 0, zadnjiUspeh: null, zadnjaNapaka: null, razlog: null };
   }
   get enabled() {
     return !!this.key;
   }
   // headers: dodatne glave sporočila (Resend »headers«), npr. List-Unsubscribe pri tedenskem poročilu.
-  async send({ to, subject, html, text, headers }) {
+  // nujno: false za pošto, ki lahko počaka (poročila, opomniki, nagrade); nujni pošti ostane rezerva kvote.
+  async send({ to, subject, html, text, headers, nujno = true }) {
     if (!this.key) {
       // Na javnem strežniku brez e-naslova in vsebine (povezave za novo geslo so kot geslo); lokalno cela vsebina.
       const prod = jeProdukcija(); // tudi Render brez NODE_ENV (SRV-005)
       this.log(prod ? `[evklid] E-pošta ni poslana (Resend ni nastavljen): ${subject}` : `[evklid] E-pošta (Resend ni nastavljen) za ${to}: ${subject}\n${text || ""}`);
       return { id: null, dev: true };
     }
+    const dovoljeno = this.kvota?.dovoli(nujno !== false) ?? { ok: true };
+    if (!dovoljeno.ok) {
+      // Ni napaka Resend (ne sproži alarma »posta«); klicatelj dobi napako kot pri neuspelem pošiljanju.
+      this.stats.zavrnjenih++;
+      const err = new Error(dovoljeno.razlog);
+      err.kvota = true;
+      throw err;
+    }
+    this.kvota?.poskus();
     let res;
     let body;
     try {
@@ -46,13 +58,16 @@ export class Mailer {
       ));
     } catch (err) {
       this.failed(`omrežje: ${err.message}`);
+      this.kvota?.napaka(null);
       throw err;
     }
     if (!res.ok) {
       const msg = body?.message || `Resend ${res.status}`;
       this.failed(`${res.status} ${msg}`);
+      this.kvota?.napaka(res.status, String(body?.name || msg));
       throw new Error(msg);
     }
+    this.kvota?.uspeh();
     this.stats.poslanih++;
     this.stats.zadnjiUspeh = new Date().toISOString();
     return body;
@@ -64,7 +79,7 @@ export class Mailer {
     this.stats.razlog = String(reason).replace(/[^\s<>"']+@[^\s<>"']+/g, "…").slice(0, 200);
   }
   status() {
-    return { nastavljena: this.enabled, ...this.stats };
+    return { nastavljena: this.enabled, ...this.stats, ...(this.kvota ? { kvota: this.kvota.stanje() } : {}) };
   }
 }
 

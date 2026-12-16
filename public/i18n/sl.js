@@ -1231,7 +1231,7 @@ export default {
   "exam.meSub": "Pripravljenost, poskusni izpit in pretekle pole",
   "comp.meSub": "Tekmovalni trening in poskusno tekmovanje",
   "ready.title": "Pripravljenost",
-  "ready.pctNote": "Delež tem izpita, ki jih že obvladaš (šteje tudi Učna pot).",
+  "ready.pctNote": "Delež tem izpita, ki jih že obvladaš (šteje tudi Učna pot). Teme, označene s »To temo že znam«, štejejo polno, ko jih potrdiš z nalogami.",
   "ready.date": "Datum izpita",
   "ready.saveNote": "Datum shranimo kot tvoj cilj, spremeniš ga lahko v Nastavitvah.",
   "ready.changeDate": "Spremeni datum",
@@ -4775,8 +4775,8 @@ export default {
   "land.trust.ads": "Brez oglasov in sledilnikov",
   "land.trust.ai": "Tvoji pogovori se ne uporabljajo za učenje umetne inteligence",
   "land.trust.more": "Več o zasebnosti",
-  "price.levels": "Nato naročnina za srednjo šolo {ss} na mesec ali {ssYear} na leto (za osnovno šolo od {price} na mesec) ali brezplačni paket z omejenim številom vprašanj.",
-  "price.one": "Nato naročnina {price} na mesec ali brezplačni paket z omejenim številom vprašanj.",
+  "price.levels": "Nato naročnina za srednjo šolo {ss} na mesec ali {ssYear} na leto (za osnovno šolo od {price} na mesec) ali brezplačni paket (do {n} vprašanj na dan).",
+  "price.one": "Nato naročnina {price} na mesec ali brezplačni paket (do {n} vprašanj na dan).",
   "price.none": "Nato izbereš naročnino ali ostaneš na brezplačnem paketu z omejenim številom vprašanj.",
   // Obrazec za prijavo in registracijo (public/account.js renderLogin; P9, 21. 11. 2026: prej zapisano v kodi, v drugih
   // jezikih napol slovensko). Ostali napisi obrazca so mob.* (isti kot v mobilni aplikaciji), guest.name, land.haveAccount.

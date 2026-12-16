@@ -1490,6 +1490,14 @@
    "h": "377555d5b02d",
    "o": "D"
   },
+  "KEM-SS-1/kristali-in-trdne-snovi#p0": {
+   "h": "34ce764af068",
+   "o": "D"
+  },
+  "KEM-SS-1/kristali-in-trdne-snovi#p1": {
+   "h": "3f0f44505dee",
+   "o": "D"
+  },
   "KEM-SS-1/medmolekulske-sile#p0": {
    "h": "a7f9ce9e9db6",
    "o": "D"
@@ -1649,6 +1657,23 @@
     "Razredčenje zmanjša vse koncentracije, ravnotežje pa se premakne v smer, kjer je več raztopljenih delcev: iz ene molekule $\\mathrm{HA}$ nastaneta dva iona"
    ]
   },
+  "KEM-SS-3/aminokisline-in-beljakovine#p0": {
+   "h": "a2d89293b0a4",
+   "o": "D",
+   "k": [
+    "Ne. Zasuk v ravnini papirja molekule ne spremeni",
+    "Zdaj je spodaj $\\mathrm{{-}COOH}$, pravilo »levo L, desno D« pa velja le, ko je $\\mathrm{{-}COOH}$ zgoraj"
+   ]
+  },
+  "KEM-SS-3/aminokisline-in-beljakovine#p1": {
+   "h": "870ab9c9365c",
+   "o": "D"
+  },
+  "KEM-SS-3/aminokisline-in-beljakovine#p2": {
+   "h": "b3f99982e84c",
+   "o": "I",
+   "r": "»to« je Fischerjeva formula iz primera 4"
+  },
   "KEM-SS-3/dusikove-organske-spojine#p0": {
    "h": "ea8bc59d100f",
    "o": "D"
@@ -1678,6 +1703,28 @@
    "h": "0d3122ee6cf8",
    "o": "I",
    "r": "X in Y sta iz naloge v lekciji"
+  },
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p0": {
+   "h": "fa03c29aa4e6",
+   "o": "I",
+   "r": "sestava odtisa (skvalen, voski, holesterol) je iz zgodbe lekcije"
+  },
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p1": {
+   "h": "c84d6d5327e7",
+   "o": "D"
+  },
+  "KEM-SS-3/mehanizmi-organskih-reakcij#p0": {
+   "h": "a9023d9e3c12",
+   "o": "D"
+  },
+  "KEM-SS-3/mehanizmi-organskih-reakcij#p1": {
+   "h": "92b5e3348045",
+   "o": "D",
+   "r": "sklic na lekcijo ni vprašan",
+   "k": [
+    "$\\mathrm{CN^-}$ je nukleofil, zato napade delno pozitivni ogljik ($\\delta^+$)",
+    "$\\mathrm{H^+}$ je elektrofil in se veže na delno negativni kisik ($\\delta^-$)"
+   ]
   },
   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine#p1": {
    "h": "39f64338c10a",

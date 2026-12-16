@@ -794,7 +794,6 @@ def("pyth", "ge", 8, "Pitagorov izrek", "Pythagoras' theorem", (t) => {
   if (t === 2) return num(`a = ${a}, c = ${c}, b = ?`, b, [c - a, Math.round(Math.sqrt(a * a + c * c)), c + a]);
   const x = R(1, 6), y = R(1, 6);
   const s = x * x + y * y;
-  const r = Math.sqrt(s);
   const root = (n) => (Math.sqrt(n) % 1 === 0 ? fmt(Math.sqrt(n)) : `√${n}`);
   return mk(`a = ${x}, b = ${y}, c = ?`, root(s), [root(x + y), root(Math.abs(x * x - y * y) || 2), fmt(x + y)], () => root(R(2, 80)));
 });

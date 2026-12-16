@@ -1294,7 +1294,6 @@ export const UNI_GENERATORS = [
       const d = (n * lam) / (2 * Math.sin(th * DEG));
       if (level === 3) {
         const [h, k, l] = r.pick([[1, 1, 1], [2, 0, 0], [2, 2, 0], [3, 1, 1], [1, 1, 0]]);
-        const a = d * Math.sqrt(h * h + k * k + l * l);
         return {
           text: `Odboj prvega reda od ravnin $(${h}${k}${l})$ kubičnega kristala opazimo pri kotu $\\theta = ${tx(th)}^\\circ$; valovna dolžina rentgenske svetlobe je $${tx(lam)}\\ \\mathrm{pm}$. Kolikšen je mrežni parameter $a$? Zaokroži ${decWord(1)}.`,
           answer: num((lam / (2 * Math.sin(th * DEG))) * Math.sqrt(h * h + k * k + l * l), "pm", 1),

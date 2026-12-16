@@ -50,7 +50,7 @@ export function znanjeTeme(store, progress, student, { subject = null } = {}) {
     tema(r.topic_id).pot = {
       status: s.status,
       level: s.level,
-      ocena: topicScore(s, now, { izkazano: true }),
+      ocena: topicScore(s, now),
       rocno: s.source === "manual",
       ponavljanjeZgreseno: !!s.review_failed,
       ponavljanje: s.review_due || null,
