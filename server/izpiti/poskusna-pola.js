@@ -7,7 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { loadOurPaper } from "./our-papers.js";
 import { paperTopics, recordSkill, firstTime, PAPER_MAX } from "../napredek/weaknesses.js";
-import { partKey, simScope } from "../../public/our-paper-key.js";
+import { partKey, simScope, simCounted } from "../../public/our-paper-key.js";
 import { getTopic } from "../vsebina/curriculum.js";
 
 export const SIM_PER_DAY = 20; // varovalka pred zlorabo (pola traja vsaj 45 minut)
@@ -23,12 +23,15 @@ export function gradeSim(paperId, paper, pola, given) {
   let points = 0;
   for (const tk of scope.tasks)
     for (const p of tk.parts) {
+      const raw = given?.[partKey(tk, p)];
+      if (raw !== undefined && raw !== null && (typeof raw !== "number" || !Number.isInteger(raw) || raw < 0 || raw > p.points)) return { error: `Neveljavne točke pri ${partKey(tk, p)}.` };
+    }
+  // Štejejo obvezne naloge in izbrane izbirne (simCounted); neizbrana izbirna naloga ne šteje ne pri rezultatu ne pri
+  // temah in šibkih točkah. Neocenjen del štete naloge je 0 točk, tudi pri temi (AUDIT-198).
+  for (const tk of simCounted(scope, given))
+    for (const p of tk.parts) {
       const key = partKey(tk, p);
       const raw = given?.[key];
-      // Neocenjen del: pri izbirnih nalogah ga učenec ni izbral (ne šteje nikamor), sicer šteje 0 točk tudi pri temi.
-      if (raw === undefined || raw === null) {
-        if (scope.choice) continue;
-      } else if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 0 || raw > p.points) return { error: `Neveljavne točke pri ${key}.` };
       const got = raw ?? 0;
       points += got;
       if (raw !== undefined && raw !== null) parts.push({ key, got, max: p.points });

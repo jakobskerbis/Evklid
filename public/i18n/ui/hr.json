@@ -838,6 +838,8 @@
   "pi.topicNote": "Teme s manje od 70 % bodova imaju gumb Vježbaj. Rezultat se ubraja i u tvoje slabe točke.",
   "pi.close": "Zatvori",
   "pi.ungradedChoice": "Kod izbornih zadataka ocijeni samo odabrane; neocijenjeni se ne računaju.",
+  "pi.choiceRule": "Od izbornih zadataka računaju se samo prvi ocijenjeni (onoliko koliko ih rješavaš na ispitu); ostali se ne računaju.",
+  "pi.notCounted": "Ovi izborni zadaci se ne računaju jer se računaju prvi ocijenjeni: {tasks}. Za drukčiji izbor ukloni ocjenu ponovnim dodirom odabranih bodova.",
   "pi.reset": "Počni ispočetka",
   "pi.resetSure": "Pritisni još jednom: ispit počinje ispočetka, bodovi se brišu",
   "pi.more": "Postupak i česta pogreška",

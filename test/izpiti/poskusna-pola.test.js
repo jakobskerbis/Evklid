@@ -58,7 +58,8 @@ test("gradeSim: točke po delih in temah, napačne točke in tuji deli so napaka
   assert.match(gradeSim(MAT, p, 1, { [parts[0].key]: "" }).error, /Neveljavne/);
   assert.match(gradeSim(MAT, p, 1, { [parts[0].key]: "1" }).error, /Neveljavne/);
   assert.match(gradeSim(MAT, p, 1, { [parts[0].key]: false }).error, /Neveljavne/);
-  // Neocenjeni deli štejejo 0 točk tudi pri temah (max teme = vse točke pole); pri izbirnih nalogah ne štejejo.
+  // Neocenjeni deli štejejo 0 točk tudi pri temah (max teme = vse točke pole); pri izbirnih nalogah štejejo obvezne in
+  // toliko izbirnih, kot jih učenec izbere (AUDIT-198: prej so neocenjeni obvezni deli A odpadli).
   const one = gradeSim(MAT, p, 1, { [parts[0].key]: parts[0].max });
   assert.equal(one.points, parts[0].max);
   assert.equal(one.topics.reduce((a, x) => a + x.max, 0), 60);
@@ -66,10 +67,125 @@ test("gradeSim: točke po delih in temah, napačne točke in tuji deli so napaka
   const pm = loadOurPaper("POKLICNA-MAT-2026-spomladanski");
   const [tk0] = simScope(pm, null).tasks;
   const pmOne = gradeSim("POKLICNA-MAT-2026-spomladanski", pm, null, { [partKey(tk0, tk0.parts[0])]: 0 });
-  assert.equal(pmOne.topics.reduce((a, x) => a + x.max, 0), tk0.parts[0].points);
+  assert.equal(pmOne.topics.reduce((a, x) => a + x.max, 0), 70);
   // Del pole 2 pri poli 1 se ne šteje; brez ocenjenega dela je napaka.
   const p2 = simScope(p, 2).tasks[0];
   assert.match(gradeSim(MAT, p, 1, { [partKey(p2, p2.parts[0])]: 1 }).error, /vsaj en del/);
+});
+
+// ---------- AUDIT-198: obvezne naloge in izbira celih nalog (pravilo choose iz zgradbe izvirne pole) ----------
+const PM = "POKLICNA-MAT-2026-spomladanski";
+const keysOf = (paper, pola, pick) =>
+  simScope(paper, pola).tasks.flatMap((tk) => tk.parts.map((p) => ({ tk, p, key: partKey(tk, p) }))).filter(pick);
+const full = (list) => Object.fromEntries(list.map((x) => [x.key, x.p.points]));
+const maxSum = (r) => r.topics.reduce((a, x) => a + x.max, 0);
+const vadi = (r) => r.topics.filter((x) => x.id && x.got / x.max < 0.7).map((x) => x.id);
+
+test("AUDIT-198: prazna obvezna A2 je isto kot izrecna 0 (66/70, tema A2 z Vadi)", () => {
+  const p = loadOurPaper(PM);
+  assert.deepEqual(p.choose, { section: "B", solve: 2, of: 3, points: 20 }, "pravilo iz zgradbe pride do točkovanja");
+  const sc = simScope(p, null);
+  assert.deepEqual(sc.groups.map((g) => [g.solve, g.tasks.map((tk) => `${tk.section}${tk.n}`)]), [[2, ["B1", "B2", "B3"]]]);
+  const base = full(keysOf(p, null, (x) => (x.tk.section === "A" && x.tk.n !== 2) || (x.tk.section === "B" && x.tk.n !== 3)));
+  const empty = gradeSim(PM, p, null, base);
+  const zero = gradeSim(PM, p, null, { ...base, A2: 0 });
+  for (const r of [empty, zero]) {
+    assert.equal(r.points, 66);
+    assert.equal(r.maxPoints, 70);
+    assert.equal(maxSum(r), 70, "tematski pregled obsega vseh 70 točk");
+  }
+  assert.deepEqual(empty.topics, zero.topics);
+  const a2 = paperTopics(PM, p).get("A2");
+  assert.ok(a2 && vadi(empty).includes(a2), "Vadi za temo A2 tudi pri prazni A2");
+});
+
+test("AUDIT-198: prazen poddel izbrane B šteje 0, neizbrana B ne šteje nikamor", () => {
+  const p = loadOurPaper(PM);
+  const a = full(keysOf(p, null, (x) => x.tk.section === "A"));
+  const r = gradeSim(PM, p, null, { ...a, B1a: 4, B2a: 7, B2b: 3 }); // B1b prazen
+  assert.equal(r.points, 64);
+  assert.equal(maxSum(r), 70);
+  assert.ok(!r.parts.some((x) => x.key.startsWith("B3")));
+  // Tema B1b je v pregledu z 0 točkami; teme samo iz B3 ne.
+  const map = paperTopics(PM, p);
+  const row = r.topics.find((x) => x.id === (map.get("B1b") || ""));
+  assert.ok(row && row.max >= 6 && row.got <= row.max - 6);
+  // Brez ocenjene B: štejeta prvi dve (0 točk), obseg ostane 70.
+  const onlyA = gradeSim(PM, p, null, a);
+  assert.equal(onlyA.points, 50);
+  assert.equal(maxSum(onlyA), 70);
+});
+
+test("AUDIT-198: tretja ocenjena B ne poviša rezultata ne največ točk po temah (štejeta prvi ocenjeni)", () => {
+  const p = loadOurPaper(PM);
+  const r = gradeSim(PM, p, null, full(keysOf(p, null, () => true)));
+  assert.equal(r.points, 70);
+  assert.equal(maxSum(r), 70);
+  assert.deepEqual(r.parts.filter((x) => x.key.startsWith("B")).map((x) => x.key), ["B1a", "B1b", "B2a", "B2b"]);
+  // Prazna A2 in vse tri B: 66/70, ne 70/70 (prej) in tematski pregled 70, ne 76.
+  const r2 = gradeSim(PM, p, null, full(keysOf(p, null, (x) => !(x.tk.section === "A" && x.tk.n === 2))));
+  assert.equal(r2.points, 66);
+  assert.equal(maxSum(r2), 70);
+  // B1 z 0 točkami je ocenjena, zato štejeta B1 in B2 (prvi ocenjeni po vrsti), B3 ne.
+  const r3 = gradeSim(PM, p, null, { ...full(keysOf(p, null, (x) => x.tk.section === "A" || x.tk.n > 1)), B1a: 0 });
+  assert.equal(r3.points, 60);
+  assert.equal(maxSum(r3), 70);
+  // B2 in B3 brez B1: štejeta B2 in B3.
+  const r4 = gradeSim(PM, p, null, full(keysOf(p, null, (x) => x.tk.section === "A" || x.tk.n > 1)));
+  assert.equal(r4.points, 70);
+});
+
+test("AUDIT-198: matura BIO pola 2 (A 3 od 5, B 1 od 2) in FIZ pola 2 (3 od 6) s svojim pravilom", () => {
+  const BIO = "MATURA-BIO-2025-spomladanski";
+  const bio = loadOurPaper(BIO);
+  assert.deepEqual(simScope(bio, 1).groups, []);
+  assert.deepEqual(simScope(bio, 2).groups.map((g) => [g.solve, g.tasks.length]), [[3, 5], [1, 2]]);
+  const all = gradeSim(BIO, bio, 2, full(keysOf(bio, 2, () => true)));
+  assert.deepEqual([all.points, all.maxPoints, maxSum(all)], [40, 40, 40]);
+  assert.deepEqual([...new Set(all.parts.map((x) => x.key.replace(/[a-z]$/, "")))], ["2-A1", "2-A2", "2-A3", "2-B6"]);
+  // Samo A4 in B7 ocenjeni: štejejo A4, A1, A2 (prazni 0) in B7.
+  const some = gradeSim(BIO, bio, 2, full(keysOf(bio, 2, (x) => (x.tk.section === "A" && x.tk.n === 4) || x.tk.n === 7)));
+  assert.deepEqual([some.points, maxSum(some)], [20, 40]);
+  const FIZ = "MATURA-FIZ-2025-spomladanski";
+  const fiz = loadOurPaper(FIZ);
+  assert.deepEqual(simScope(fiz, 2).groups.map((g) => [g.solve, g.tasks.length]), [[3, 6]]);
+  const f = gradeSim(FIZ, fiz, 2, full(keysOf(fiz, 2, (x) => x.tk.n >= 4)));
+  assert.deepEqual([f.points, f.maxPoints, maxSum(f)], [45, 45, 45]);
+  const f6 = gradeSim(FIZ, fiz, 2, full(keysOf(fiz, 2, (x) => x.tk.n === 6)));
+  assert.deepEqual([f6.points, maxSum(f6)], [15, 45]);
+  // Pola 1 nima izbire: neocenjeni deli štejejo 0, obseg vseh 35 točk.
+  const [t1] = simScope(fiz, 1).tasks;
+  assert.equal(maxSum(gradeSim(FIZ, fiz, 1, { [partKey(t1, t1.parts[0])]: 1 })), 35);
+});
+
+test("AUDIT-198: vsaka pola z izbiro ima pravilo, ki se izide z največ točkami; pole brez izbire nespremenjene", () => {
+  for (const id of ourPaperIds().keys()) {
+    const p = loadOurPaper(id);
+    for (const sc of simPolas(p)) {
+      const pts = (tk) => tk.parts.reduce((a, q) => a + q.points, 0);
+      const listed = sc.tasks.reduce((a, tk) => a + pts(tk), 0);
+      if (!sc.choice) {
+        assert.equal(sc.maxPoints, listed, `${id} ${sc.pola}: brez izbire šteje vse`);
+        continue;
+      }
+      const inGroup = new Set(sc.groups.flatMap((g) => g.tasks));
+      const mandatory = sc.tasks.filter((tk) => !inGroup.has(tk)).reduce((a, tk) => a + pts(tk), 0);
+      const chosen = sc.groups.reduce((a, g) => {
+        assert.equal(new Set(g.tasks.map(pts)).size, 1, `${id}: naloge skupine imajo enako točk`);
+        return a + g.solve * pts(g.tasks[0]);
+      }, 0);
+      assert.equal(mandatory + chosen, sc.maxPoints, `${id} ${sc.pola}: obvezne + izbrane = največ točk`);
+    }
+  }
+  // Pola brez izbire (NPZ): en ocenjen del, ostali 0, obseg vse točke pole.
+  const NPZ = "NPZ9-MAT-2024-redni";
+  const npz = loadOurPaper(NPZ);
+  assert.equal(npz.choose, undefined);
+  const sc = simScope(npz, null);
+  assert.deepEqual([sc.choice, sc.groups], [false, []]);
+  const [t0] = sc.tasks;
+  const r = gradeSim(NPZ, npz, null, { [partKey(t0, t0.parts[0])]: t0.parts[0].points });
+  assert.deepEqual([r.points, r.maxPoints, maxSum(r), r.parts.length], [t0.parts[0].points, npz.points, npz.points, 1]);
 });
 
 test("API: shrani poskusno polo, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi 4xx", async () => {

@@ -832,6 +832,8 @@
   "pi.topicNote": "Themen mit weniger als 70 % der Punkte haben die Schaltfläche Üben. Das Ergebnis zählt auch zu deinen Schwachstellen.",
   "pi.close": "Schließen",
   "pi.ungradedChoice": "Bei Wahlaufgaben bewertest du nur die gewählten; nicht bewertete zählen nicht.",
+  "pi.choiceRule": "Von den Wahlaufgaben zählen nur die ersten bewerteten (so viele, wie du in der Prüfung löst); die anderen zählen nicht.",
+  "pi.notCounted": "Diese Wahlaufgaben zählen nicht, weil die ersten bewerteten zählen: {tasks}. Um anders zu wählen, entferne eine Bewertung, indem du die gewählten Punkte noch einmal antippst.",
   "pi.reset": "Neu beginnen",
   "pi.resetSure": "Noch einmal tippen: Der Bogen beginnt neu, die Punkte werden gelöscht",
   "pi.more": "Lösungsweg und häufiger Fehler",

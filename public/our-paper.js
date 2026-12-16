@@ -9,7 +9,7 @@ import { prilagodiSirino } from "./sirina.js";
 import { icon } from "./icons.js";
 import { oznakeHtml } from "./oznake-vsebine.js";
 import { zadrziFokus, escZaOkno } from "./fokus-okna.js";
-import { partKey, simPolas } from "./our-paper-key.js";
+import { partKey, simPolas, simCounted } from "./our-paper-key.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const label = partKey;
@@ -343,7 +343,12 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
   const partsOf = (pola) => tasksOf(pola).flatMap((tk) => tk.parts.map((p) => ({ tk, p, key: label(tk, p) })));
   const left = () => Math.max(0, Math.round(info().minutes * 60 - (Date.now() - st.start) / 1000));
   const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-  const sum = () => Math.min(info().points, partsOf(st.pola).reduce((a, x) => a + (st.pts[x.key] || 0), 0));
+  // Deli nalog, ki štejejo: obvezne in izbrane izbirne (simCounted, isto kot strežnik; AUDIT-198).
+  const countedParts = () => {
+    const c = simCounted(info(), st.pts);
+    return partsOf(st.pola).filter((x) => c.has(x.tk));
+  };
+  const sum = () => Math.min(info().points, countedParts().reduce((a, x) => a + (st.pts[x.key] || 0), 0));
   const save = () => store.set(st);
   const bar = (right) => `<header class="pv-bar">
       <button type="button" class="ghost pv-ic" data-op-close aria-label="${esc(t("pp.viewerClose"))}" title="${esc(t("pp.viewerClose"))}">${icon("x")}</button>
@@ -430,10 +435,22 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     updateRest();
   };
   const updateRest = () => {
-    const all = partsOf(st.pola).length;
-    const n = all - graded();
+    const counted = countedParts();
+    const all = counted.length;
+    const done = counted.filter((x) => st.pts[x.key] !== undefined).length;
+    const n = all - done;
+    // Ocenjene izbirne naloge čez število izbranih ne štejejo (učenec oceno odstrani s ponovnim dotikom točk).
+    const extra = tasksOf(st.pola).filter((tk) => !counted.some((x) => x.tk === tk) && tk.parts.some((p) => st.pts[label(tk, p)] !== undefined));
     const rest = el.querySelector("[data-sim-rest]");
-    if (rest) rest.textContent = [t("pi.gradeScore", { done: graded(), all }), n ? t(info().choice ? "pi.ungradedChoice" : "pi.ungraded", { n }) : ""].filter(Boolean).join(" ");
+    if (rest)
+      rest.textContent = [
+        t("pi.gradeScore", { done, all }),
+        n ? t("pi.ungraded", { n }) : "",
+        info().choice ? t("pi.choiceRule") : "",
+        extra.length ? t("pi.notCounted", { tasks: extra.map((tk) => `${tk.section || ""}${tk.n}`).join(", ") }) : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
     const sc = el.querySelector(".op-score");
     if (sc) sc.textContent = gradeHead();
   };
@@ -496,10 +513,13 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     const pt = e.target.closest("[data-sim-pt]");
     if (pt) {
       const key = pt.closest("[data-op]").dataset.op;
-      st.pts[key] = Number(pt.dataset.simPt);
+      // Ponovni dotik izbranih točk odstrani oceno dela (drugačna izbira izbirnih nalog, AUDIT-198).
+      const off = st.pts[key] === Number(pt.dataset.simPt);
+      if (off) delete st.pts[key];
+      else st.pts[key] = Number(pt.dataset.simPt);
       save();
       for (const b of pt.parentElement.querySelectorAll("[data-sim-pt]")) {
-        const on = b === pt;
+        const on = b === pt && !off;
         b.classList.toggle("on", on);
         b.setAttribute("aria-pressed", String(on));
       }

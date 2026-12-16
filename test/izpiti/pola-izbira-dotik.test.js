@@ -31,6 +31,15 @@ window.oddano = null;
 window.odpri = () => openOurPaper(paper, { title: "Pola", rich: (s) => String(s), onTutor: () => {}, score: { get: () => window.shranjeno, set: (v) => (window.shranjeno = v) }, onChecked: (p) => (window.oddano = p) });
 window.sim = null;
 window.odpriSim = () => openExamSim(paper, { title: "Na čas", rich: (s) => String(s), store: { get: () => window.sim, set: (v) => (window.sim = JSON.parse(JSON.stringify(v))), clear: () => (window.sim = null) }, onSave: async () => ({ points: 0, maxPoints: 5, percent: 0, topics: [] }) });
+// AUDIT-198: obvezni del A in izbirni del B (štejeta 2 od 3 nalog), kot poklicna matura.
+const izbPart = (t, points) => ({ format: "open", text: t, points, answer: "x" });
+const paperIzb = { minutes: 10, maxPoints: 4, choose: { section: "B", solve: 2 }, sections: { A: "Obvezne", B: "Izberi dve" }, tasks: [
+  { section: "A", n: 1, parts: [izbPart("A1", 2)] },
+  { section: "B", n: 1, parts: [izbPart("B1", 1)] },
+  { section: "B", n: 2, parts: [izbPart("B2", 1)] },
+  { section: "B", n: 3, parts: [izbPart("B3", 1)] },
+] };
+window.odpriSimIzb = () => openExamSim(paperIzb, { title: "Izbira", rich: (s) => String(s), store: { get: () => window.sim, set: (v) => (window.sim = JSON.parse(JSON.stringify(v))), clear: () => (window.sim = null) }, onSave: async () => ({ points: 0, maxPoints: 4, percent: 0, topics: [] }) });
 window.zapri = closeOurPaper;
 window.odprta = ourPaperOpen;
 window.ready = true;
@@ -159,5 +168,21 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   assert.equal(await page.evaluate(() => window.sim.pts["1b"]), undefined, "več pravilnih: točke da učenec");
   await page.evaluate(() => window.zapri());
   assert.equal(await page.evaluate(() => window.odprta()), false);
+
+  // AUDIT-198: tretja ocenjena izbirna naloga ne šteje (vsota ostane v obsegu, sporočilo jo imenuje); ponovni dotik
+  // izbranih točk odstrani oceno, nato štejeta B2 in B3. Neocenjena obvezna A1 šteje 0.
+  await page.evaluate(() => (window.sim = null));
+  await page.evaluate(() => window.odpriSimIzb());
+  await page.tap("[data-sim-start]");
+  await page.tap("[data-sim-finish]");
+  for (const k of ["B1", "B2", "B3"]) await page.tap(`[data-op="${k}"] [data-sim-pt="1"]`);
+  assert.match(await page.textContent(".op-score"), /^2 \/ 4 /);
+  assert.match(await page.textContent("[data-sim-rest]"), /: B3\./, "sporočilo imenuje naloge, ki ne štejejo");
+  await page.tap('[data-op="B1"] [data-sim-pt="1"]');
+  assert.equal(await page.evaluate(() => window.sim.pts.B1), undefined, "ponovni dotik odstrani oceno");
+  assert.equal(await page.locator('[data-op="B1"] [data-sim-pt][aria-pressed="true"]').count(), 0);
+  assert.match(await page.textContent(".op-score"), /^2 \/ 4 /);
+  assert.doesNotMatch(await page.textContent("[data-sim-rest]"), /B\d/);
+  await page.evaluate(() => window.zapri());
   assert.deepEqual(napake, []);
 });

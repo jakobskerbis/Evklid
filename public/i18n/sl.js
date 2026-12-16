@@ -1321,6 +1321,8 @@ export default {
   "pi.topicNote": "Teme z manj kot 70 % točk imajo gumb Vadi. Rezultat se upošteva tudi pri tvojih šibkih točkah.",
   "pi.close": "Zapri",
   "pi.ungradedChoice": "Pri izbirnih nalogah oceni samo izbrane; neocenjene ne štejejo.",
+  "pi.choiceRule": "Iz izbirnih nalog štejejo prve ocenjene (toliko, kot jih rešiš na izpitu); druge ne štejejo.",
+  "pi.notCounted": "Te izbirne naloge ne štejejo, ker štejejo prve ocenjene: {tasks}. Če želiš drugo izbiro, odstrani oceno: ponovno se dotakni izbranih točk.",
   "pi.reset": "Začni znova",
   "pi.resetSure": "Pritisni še enkrat: pola se začne znova, točke se izbrišejo",
   "pi.more": "Postopek in pogosta napaka",

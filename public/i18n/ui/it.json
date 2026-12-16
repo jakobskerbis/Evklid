@@ -832,6 +832,8 @@
   "pi.topicNote": "Gli argomenti con meno del 70 % dei punti hanno il pulsante Esercitati. Il risultato conta anche tra i tuoi punti deboli.",
   "pi.close": "Chiudi",
   "pi.ungradedChoice": "Per gli esercizi a scelta valuta solo quelli scelti; quelli non valutati non contano.",
+  "pi.choiceRule": "Degli esercizi a scelta contano solo i primi valutati (tanti quanti ne risolvi all'esame); gli altri non contano.",
+  "pi.notCounted": "Questi esercizi a scelta non contano, perché contano i primi valutati: {tasks}. Per scegliere diversamente, togli una valutazione toccando di nuovo i punti selezionati.",
   "pi.reset": "Ricomincia",
   "pi.resetSure": "Premi di nuovo: la prova ricomincia e i punti vengono cancellati",
   "pi.more": "Procedimento ed errore frequente",

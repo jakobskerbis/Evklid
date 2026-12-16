@@ -6,7 +6,9 @@ export const partLabel = (tk, p) => `${tk.section || ""}${tk.n}${p.id || ""}`;
 // Poskusni izpit (server/izpiti/poskusna-pola.js, public/our-paper.js openExamSim): naloge in največ točk ene izpitne pole
 // (pola = 1, 2) ali cele pole brez delitve (pola = null).
 // Pri izbirnih nalogah (maxPoints, učenec izbere nekaj nalog) je izbira v zadnji izpitni poli (matura BIO/FIZ pola 2,
-// poklicna matura): največ točk te pole je vsota naštetih minus presežek.
+// poklicna matura): največ točk te pole je vsota naštetih minus presežek. groups: skupine izbirnih nalog po pravilu
+// paper.choose (zgradba izvirne pole: { pola?, section?, solve } ali seznam), npr. poklicna matura »iz dela B 2 od 3«;
+// vse ostale naloge so obvezne (AUDIT-198).
 export function simScope(paper, pola = null) {
   const polas = (paper.polas || []).map((x) => x.pola);
   if (polas.length ? !polas.includes(pola) : pola !== null) return null;
@@ -16,7 +18,26 @@ export function simScope(paper, pola = null) {
   const extra = paper.maxPoints ? total - paper.maxPoints : 0;
   const last = !polas.length || pola === polas[polas.length - 1];
   const info = (paper.polas || []).find((x) => x.pola === pola);
-  return { pola, tasks, maxPoints: Math.max(1, listed - (last ? extra : 0)), minutes: info?.minutes || paper.minutes, tools: info?.tools || (polas.length ? "" : paper.tools || ""), choice: last && extra > 0 };
+  const groups = [paper.choose || []]
+    .flat()
+    .filter((c) => Number.isInteger(c?.solve) && c.solve > 0 && (c.pola ?? null) === pola)
+    .map((c) => ({ solve: c.solve, tasks: tasks.filter((tk) => c.section === undefined || tk.section === c.section) }))
+    .filter((g) => g.tasks.length > g.solve);
+  return { pola, tasks, maxPoints: Math.max(1, listed - (last ? extra : 0)), minutes: info?.minutes || paper.minutes, tools: info?.tools || (polas.length ? "" : paper.tools || ""), choice: groups.length > 0, groups };
+}
+
+// Naloge obsega, ki štejejo (AUDIT-198): vse obvezne, iz vsake skupine izbirnih pa natanko solve celih nalog: najprej
+// tiste z vsaj enim ocenjenim delom po vrsti (kot na izpitu, ko kandidat izbire ne označi: ocenijo se prve rešene), nato
+// do solve še prve neocenjene. Neocenjeni deli štetih nalog so 0 točk; ostale izbirne naloge ne štejejo nikamor.
+// given: { ključ dela: točke }; manjkajoč ali null pomeni neocenjen del.
+export function simCounted(scope, given) {
+  const graded = (tk) => tk.parts.some((p) => given?.[partKey(tk, p)] !== undefined && given?.[partKey(tk, p)] !== null);
+  const out = new Set(scope.tasks);
+  for (const g of scope.groups || []) {
+    const keep = [...g.tasks.filter(graded), ...g.tasks.filter((tk) => !graded(tk))].slice(0, g.solve);
+    for (const tk of g.tasks) if (!keep.includes(tk)) out.delete(tk);
+  }
+  return out;
 }
 
 // Vse izpitne pole za uvod poskusnega izpita (pola brez delitve: ena, pola = null).
