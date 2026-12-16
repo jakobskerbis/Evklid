@@ -79,6 +79,14 @@ Litij je kovina in je manj elektronegativen od vodika. Vezni par zato dodelimo v
 
 Oksidacijsko število poznaš že iz imen: v imenu železov(III) oksid rimska številka pove, da ima železo $+3$.
 
+**Imena binarnih spojin.** Binarna spojina je zgrajena iz dveh elementov. V formuli in v imenu je prvi manj elektronegativni element. Njegovo ime dobi pridevniško obliko (natrijev, železov, ogljikov), drugi element pa končnico -id: oksid, klorid, sulfid, nitrid, hidrid.
+
+- **Kovina z več oksidacijskimi števili** (Fe, Cu, Pb, Sn, Mn): oksidacijsko število zapišeš z rimsko številko v oklepaju takoj za imenom kovine, brez presledka. To je **Stockov zapis**: $\mathrm{FeCl_2}$ je železov(II) klorid, $\mathrm{FeCl_3}$ železov(III) klorid, $\mathrm{Cu_2O}$ bakrov(I) oksid. Številko izračunaš po pravilih zgoraj.
+- **Kovina z enim samim oksidacijskim številom** (1. in 2. skupina, Al, Zn): številke ne pišeš, ker ime ni dvoumno: $\mathrm{NaCl}$ je natrijev klorid, $\mathrm{Al_2O_3}$ aluminijev oksid.
+- **Dve nekovini:** število atomov povedo grške predpone mono- ($1$), di- ($2$), tri- ($3$), tetra- ($4$), penta- ($5$), heksa- ($6$), hepta- ($7$). $\mathrm{CO_2}$ je ogljikov dioksid, $\mathrm{SF_6}$ žveplov heksafluorid, $\mathrm{N_2O_4}$ didušikov tetroksid. Predpone mono- pri prvem elementu ne pišeš, pri drugem jo navadno izpustiš: $\mathrm{CO}$ je ogljikov oksid (tudi ogljikov monoksid). Pri predponah na -a se pred »oksid« končni a navadno izgubi: tetroksid, pentoksid (di- in tri- ostaneta: dioksid, trioksid).
+
+Tudi pri nekovinah srečaš Stockov zapis, na primer žveplov(VI) oksid za $\mathrm{SO_3}$. V enem imenu pa ne pišeš obojega: »bakrov(II) diklorid« je napačno, pravilno je bakrov(II) klorid.
+
 ## Rešeni primeri
 
 ### Primer 1: rja na Marsu
@@ -179,6 +187,7 @@ $+2 + x - 8 = 0$, torej $x = +6$. Preizkus: $+2 + 6 - 8 = 0$.
 - Vsota je $0$ v nevtralni spojini in enaka naboju v ionu; neznano število izračunaš iz te enačbe, pri čemer upoštevaš indekse.
 - Isti element ima lahko različna števila: ogljik od $-4$ ($\mathrm{CH_4}$) do $+4$ ($\mathrm{CO_2}$), dušik od $-3$ ($\mathrm{NH_4^+}$) do $+4$ ($\mathrm{N_2O_4}$) in več.
 - Sprememba oksidacijskega števila v reakciji pokaže prenos elektronov (osnova redoks reakcij).
+- **Imena binarnih spojin:** kovina z več oksidacijskimi števili dobi rimsko številko (železov(III) oksid, Stockov zapis), dve nekovini grške predpone (didušikov tetroksid).
 
 ## Drugače: Korak za korakom s številkami
 
@@ -266,6 +275,16 @@ Na koncu dneva se mora knjiga ujemati: seštevek vseh zapisov je enak skupnemu n
 ~ 3 | Pozabil si na naboj iona: vsota oksidacijskih števil je $-2$, ne $0$.
 ~ 4 | Upoštevati moraš indeks: žveplova atoma sta dva, zato $2x$.
 > $2x + 3 \cdot (-2) = -2$, $2x = 4$, $x = +2$.
+
+? Kako pravilno poimenuješ spojini $\mathrm{CuCl_2}$ in $\mathrm{N_2O_3}$?
++ bakrov(II) klorid in didušikov trioksid
+- bakrov klorid in didušikov trioksid
+~ Baker ima v spojinah lahko $+1$ ali $+2$, zato brez rimske številke ne veš, za katero spojino gre.
+- bakrov(II) diklorid in didušikov trioksid
+~ Stockov zapis in grške predpone ne pišeš hkrati. Rimska številka že pove, koliko kloridnih ionov je v formuli.
+- bakrov(II) klorid in dušikov trioksid
+~ Predpona di- pri prvem elementu ostane. »Dušikov trioksid« bi bil $\mathrm{NO_3}$, ne $\mathrm{N_2O_3}$.
+> Baker: $x + 2 \cdot (-1) = 0$, torej $+2$ in Stockov zapis bakrov(II) klorid. $\mathrm{N_2O_3}$ je spojina dveh nekovin: dva dušika (di-) in trije kisiki (tri-), torej didušikov trioksid.
 
 :::simboli
 x | iskano oksidacijsko število | | – | v vsakem primeru za drug element

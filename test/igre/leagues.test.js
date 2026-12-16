@@ -170,7 +170,7 @@ test("HTTP: teacher creates class, student joins, teacher sees nicknames only", 
 });
 
 test("logged-in teacher manages own classes without the key", () => {
-  const { store, leagues } = setup();
+  const { leagues } = setup();
   const mine = leagues.createClass("7.a", 42);
   assert.ok(leagues.authTeacher(mine.code, null, 42));
   assert.equal(leagues.authTeacher(mine.code, null, 7), null);

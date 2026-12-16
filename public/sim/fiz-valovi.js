@@ -1,6 +1,6 @@
 // Simulacije pri fiziki: senca, odboj in lom svetlobe, Luna in letni časi, valovanje in zvok, leče,
 // interferenca, fotoefekt, spekter vodika, radioaktivni razpad.
-import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, texBlock, fmt, tfmt, clamp, label, arrow, animate, playButton, draggable, handle } from "./kit.js";
+import { s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, texBlock, fmt, tfmt, clamp, label, arrow, animate, playButton, draggable, handle } from "./kit.js";
 
 const T = (x, d = 2) => tfmt(x, d);
 const rad = (d) => (d * Math.PI) / 180, deg = (r) => (r * 180) / Math.PI;

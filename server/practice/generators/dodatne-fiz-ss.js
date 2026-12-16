@@ -1549,7 +1549,6 @@ export const DODATNE_FIZ_SS = [
       const dWn = 1.5 * nn * R_GAS * dT;
       if (dWn >= Q) return null;
       const Ap = Q - dWn;
-      const pct = (Ap / Q) * 100;
       return T(
         `Vzorec ${gas === "helij" ? "helija" : gas === "argon" ? "argona" : "neona"} z množino $${tx(nn)}\\ \\mathrm{mol}$ prejme $${Q}\\ \\mathrm{J}$ toplote in se pri tem segreje za $${dT}\\ \\mathrm{K}$. Koliko dela opravi plin? Notranja energija enoatomnega plina je $W_n = \\tfrac{3}{2} n R T$, $R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$. Zaokroži na celo število.`,
         num(Ap, "J", 0, [M(dWn, "To je sprememba notranje energije; delo je razlika med toploto in to spremembo."), M(Q + dWn, "Prejeta toplota se razdeli na notranjo energijo in delo – odštej."), M(nn * R_GAS * dT, "Delo $nR\\Delta T$ velja le pri stalnem tlaku; tu uporabi prvi zakon.")]),
@@ -3532,8 +3531,6 @@ export const DODATNE_FIZ_SS = [
       ];
       const I = r.pick(ISO);
       const ut = I.u === "h" ? "\\mathrm{h}" : `\\text{${I.u}}`;
-      const unit = I.u === "h" ? "h" : I.u;
-      const ualt = I.u === "dni" ? ["dan", "dneva", "d"] : I.u === "let" ? ["leta", "leto", "l"] : ["ur", "ure"];
       if (level === 1) {
         const k = r.int(1, 5);
         const m0 = r.int(2, 40) * 10;
