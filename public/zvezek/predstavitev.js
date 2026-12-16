@@ -31,9 +31,13 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
   const stevec = plast.querySelector(".zv-predstavitev-stran");
   let i = Math.max(0, pogon.tekoca);
   let koncano = false;
+  let prikazana = -1;
   const pokazi = () => {
     if (koncano) return;
     i = Math.max(0, Math.min(n() - 1, i));
+    // nova stran: sled s prejšnje ne ostane (pregled #1515); »Naprej« na zadnji strani ne briše
+    if (i !== prikazana && prikazana >= 0) pocistiSled();
+    prikazana = i;
     pogon.predstavi(i);
     stevec.textContent = t("zv.present.page", { i: i + 1, n: n() });
     const a = document.activeElement;
@@ -85,8 +89,18 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
       g.fill();
     }
     g.globalAlpha = 1;
-    if (tocke.length || kazem) raf = requestAnimationFrame(risi);
+    // le dokler je kaj vidnega: mirujoče pritisnjeno pisalo ne vrti zanke (nov premik jo spet zažene)
+    if (tocke.length) raf = requestAnimationFrame(risi);
   };
+  function pocistiSled() {
+    tocke = [];
+    cancelAnimationFrame(raf);
+    raf = 0;
+    g.clearRect(0, 0, cv.width, cv.height);
+    // poteza, ki teče, se na novi strani nadaljuje kot nova (brez črte s prejšnje strani)
+    for (const k of aktivni.keys()) aktivni.set(k, ++poteza);
+    if (miska) miska = ++poteza;
+  }
   // vsak prst ali pisalo svoja poteza (dlan ob pisalu ne prekine sledi); dotiki prstov se med pisalom ne štejejo
   const aktivni = new Map(); // pointerId → številka poteze
   let kazem = false;

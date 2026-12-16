@@ -24,6 +24,6 @@
   "test/accounts/accounts.test.js": 1551,
   "test/placila/stopnje-cene.test.js": 1582,
   "test/preverjanje/live-check.test.js": 1610,
-  "test/zvezek-brskalnik.test.js": 3168,
+  "test/zvezek-brskalnik.test.js": 3195,
   "test/zvezek-evklid.test.js": 2380
 }

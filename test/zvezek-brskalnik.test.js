@@ -3091,6 +3091,33 @@ test("predstavitev (ideja 42): ena stran čez cel zaslon, naprej in nazaj s tipk
         for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return false;
         return true;
       }, null, { timeout: 3000 });
+      // pregled #1515: sled ne ostane na naslednji strani; poteza, ki teče, na novi strani riše naprej
+      const vidnih = () =>
+        p.evaluate(() => {
+          const cv = document.querySelector(".zv-laser");
+          const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+          let n = 0;
+          for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+          return n;
+        });
+      await p.mouse.move(box.x + 300, box.y + 300);
+      await p.mouse.down();
+      for (let k = 1; k <= 10; k++) await p.mouse.move(box.x + 300 + k * 20, box.y + 300);
+      assert.ok((await rdecih()) > 100, "sled na 1. strani");
+      await p.keyboard.press("ArrowRight");
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
+      assert.equal(await vidnih(), 0, "nova stran je čista");
+      for (let k = 1; k <= 10; k++) await p.mouse.move(box.x + 500, box.y + 300 + k * 20);
+      await p.waitForFunction(() => {
+        const cv = document.querySelector(".zv-laser");
+        const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
+        return false;
+      }, null, { timeout: 3000 });
+      await p.mouse.up();
+      await p.keyboard.press("ArrowLeft");
+      assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "1 / 2");
+      assert.equal(await vidnih(), 0, "nazaj: stran je čista");
       // naprej in nazaj; preslednica vedno naprej (tudi ko ima fokus gumb »nazaj«)
       await p.keyboard.press(" ");
       assert.equal(await p.locator(".zv-predstavitev-stran").textContent(), "2 / 2");
