@@ -11,17 +11,18 @@ stanje: osnutek
   - napaka: $\Delta p = 0$, ker je hitrost enaka
 - Prožni trk
   - ohranita se gibalna količina in kinetična energija
-  - $W_k = \frac{m v^2}{2}$ pred in po enaka
+  - vsota $W_k = \frac{m v^2}{2}$ pred in po enaka
 - Relativna hitrost
   - $v_1 - v_2 = v_2' - v_1'$
   - z ohranitvijo $p$ dve linearni enačbi
 - Posebni primeri
   - enaki masi si izmenjata hitrosti
   - lahko od težkega: odboj kot od stene
-  - težko v lahko: lahko odleti z $2\,v_1$
+  - težko v lahko: lahko odleti s skoraj $2\,v_1$
 - Neprožni trk
   - del $W_k$ postane notranja energija
   - gibalna količina se vseeno ohrani
 - Trk v ravnini
   - ohranitev posebej za $x$ in $y$
   - velikost s Pitagorovim izrekom, smer s tangensom
+  - enaki masi, prožno, drugo miruje: poti pod $90^\circ$
