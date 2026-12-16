@@ -747,7 +747,9 @@ function judgeStep(text, { pre = null, prevTutor = "", seen = "" } = {}) {
     const missing = partial ? sols.filter((s) => !nums.some((n) => has([n.x], s.x, n.tol))) : [];
     // Druga rešitev v svojem sporočilu (»x_1 = 4«, »In x_2?«, »x_2 = 3«; pregled 49 pokritosti): manjkajoča rešitev je
     // že v pogovoru. »seen« meša učenca in inštruktorja, zato se rešitvi ne štejeta skupaj kot popoln odgovor: brez sodbe.
-    const prej = missing.length ? statedRoots(seen, sols[0].v).concat(String(seen || "").split("\n").filter((l) => /^\s*[-−]?\d+(?:[.,]\d+)?\s*$/.test(l)).map((l) => ({ x: Number(l.trim().replace("−", "-").replace(",", ".")), tol: decimalsTol(l.trim()) }))) : [];
+    // Šteje le vrstica, ki je sama trditev rešitve (ne naloga »x^2 - x = 0«, namig »Kaj pa x = 4?«, dvom »x = 4?«);
+    // golo število le, ko inštruktor sprašuje po drugi rešitvi (ne odgovor »4« na »Koliko je D?«).
+    const prej = missing.length ? prejsnjeResitve(seen, sols[0].v, DRUGA_RESITEV.test(String(prevTutor || ""))) : [];
     if (missing.length && missing.every((s) => prej.some((n) => has([n.x], s.x, n.tol)))) return null;
     const incomplete = missing.length > 0;
     if (incomplete) {
@@ -761,6 +763,25 @@ function judgeStep(text, { pre = null, prevTutor = "", seen = "" } = {}) {
     return { wrong: false, finding, fact: eqs.rightFacts[0] || null, note: `<${NOTE_TAG}>\nAn exact check compared the student's last message with the equation being solved: ${finding}.\n${RIGHT_RULES}\n</${NOTE_TAG}>` };
   }
   return null;
+}
+
+// Prejšnje vrstice pogovora, ki so le trditev rešitve (»x_1 = 4«, »$x = -1/2$«, »x_1 = 4, x_2 = 3«), in ob golo = true
+// tudi vrstica z golim številom (»4«).
+const DRUGA_RESITEV = /(?<!\p{L})(?:drug\p{L}*|še|ostal\p{L}*|other|second|another)(?!\p{L})|(?<![\p{L}\d])[a-z]_?\{?2\}?(?![\p{L}\d])/iu;
+function prejsnjeResitve(seen, v, golo) {
+  const st = "[-−]?\\d+(?:[.,]\\d+)?(?:\\/\\d+)?";
+  const tr = `${v}(?:_?\\{?\\d\\}?)?\\s*=\\s*(?:±|\\\\pm\\s*)?${st}`;
+  const vrstica = new RegExp(`^\\s*\\$?\\s*${tr}(?:\\s*(?:[,;]|in|ali|and|or)\\s*${tr})*\\s*\\$?\\s*[.!]?\\s*$`, "u");
+  const stevilo = new RegExp(`^\\s*\\$?\\s*(${st})\\s*\\$?\\s*[.!]?\\s*$`, "u");
+  const out = [];
+  for (const l of String(seen || "").split("\n")) {
+    if (vrstica.test(l)) out.push(...statedRoots(l, v));
+    else if (golo && stevilo.test(l)) {
+      const [a, b] = stevilo.exec(l)[1].replace("−", "-").replace(",", ".").split("/");
+      out.push({ x: Number(a) / (b ? Number(b) : 1), tol: b ? 0 : decimalsTol(a) });
+    }
+  }
+  return out;
 }
 
 // Vse učenčeve končne vrednosti neznanke v sporočilu (»x = 2 in x = 3«, »x1 = 2, x2 = 3«, »x = ±2«); vrednost,

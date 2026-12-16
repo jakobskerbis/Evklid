@@ -24,6 +24,19 @@ test("brez druge rešitve v pogovoru ostane opomba INCOMPLETE", () => {
   }
 });
 
+test("rešitev v nalogi, namigu, dvomu ali vmesnem koraku ni učenčeva rešitev: INCOMPLETE ostane", () => {
+  const nepopolno = (v) => v && !v.wrong && v.partial && /INCOMPLETE/.test(v.finding);
+  const zNalogo = (n, t, prej = []) => stepVerdict(t, { pre: presolve(n, { first: true }), prevTutor: "Kaj dobiš?", seen: [n, ...prej].join("\n"), turns: 2 });
+  assert.ok(nepopolno(zNalogo("Reši $x^2 - x = 0$.", "x = 1")), "x = 0 v nalogi");
+  assert.ok(nepopolno(zNalogo("Reši $x^2 + x = 0$.", "x = -1", ["x(x+1) = 0"])), "x = 0 v nalogi po koraku");
+  for (const prej of [["Ali je x = 4 rešitev?"], ["x = 3", "Dobro. Je to vse? Kaj pa x = 4?"], ["x = 4?", "Vstavi in preveri."], ["x = 4 je narobe"], ["Koliko je D?", "4", "Prav. Zdaj formula."]]) {
+    assert.ok(nepopolno(sodba("x = 3", "Kaj dobiš?", prej)), prej.join(" | "));
+  }
+  const pre2 = presolve("Reši $x^2 - 6x + 8 = 0$.", { first: true });
+  assert.ok(nepopolno(stepVerdict("x = 2", { pre: pre2, prevTutor: "Prav. Zdaj formula.", seen: "Reši $x^2 - 6x + 8 = 0$.\nKoliko je D?\n4\nPrav. Zdaj formula.", turns: 4 })));
+  assert.equal(sodba("x_2 = 3", "Super, še druga?", ["$x_1 = 4$."]), null);
+});
+
 test("napačna druga rešitev ostane napaka, popoln odgovor ostane pravilen", () => {
   assert.equal(sodba("x_2 = 5", "Dobro. In x_2?", ["x_1 = 4"])?.wrong, true);
   const v = sodba("x_1 = 3, x_2 = 4", "Kaj dobiš?", []);
