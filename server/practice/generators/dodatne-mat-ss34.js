@@ -2260,7 +2260,7 @@ const GENS = [
             answer: frAns(n, d, ms),
             hint: "Razpiši število kot vsoto: vsaka ponovitev periode je naslednji člen geometrijske vrste.",
             data: { given: [`x = ${tex}`], find: ["x \\text{ kot ulomek}"] },
-            formula: "s = \\dfrac{a_1}{1 - q}",
+            formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
             solution: steps,
           };
         }
@@ -2277,7 +2277,7 @@ const GENS = [
             ]),
             hint: "V formulo za vsoto vstavi znani količini in izrazi $q$.",
             data: { given: [`s = ${S}`, `a_1 = ${a1}`], find: ["q"] },
-            formula: "s = \\dfrac{a_1}{1 - q}",
+            formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
             solution: `$${S} = \\dfrac{${a1}}{1 - q}$\n$1 - q = ${ft(a1, S)}$\n$q = ${ft(qn, qd)}$`,
           };
         }
@@ -2286,7 +2286,7 @@ const GENS = [
           answer: num(a1, null, [{ value: S * (1 + qn / qd), why: "Iz $s = \\frac{a_1}{1 - q}$ sledi $a_1 = s(1 - q)$." }, { value: S / (1 - qn / qd), why: "Izraziti moraš $a_1$: pomnoži, ne deli." }]),
           hint: "Iz formule za vsoto izrazi $a_1$.",
           data: { given: [`q = ${ft(qn, qd)}`, `s = ${S}`], find: ["a_1"] },
-          formula: "s = \\dfrac{a_1}{1 - q}",
+          formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
           solution: `$a_1 = s(1 - q) = ${S} \\cdot \\left(1 - ${ft(qn, qd)}\\right)$\n$a_1 = ${S} \\cdot ${ft(qd - qn, qd)} = ${a1}$`,
         };
       }
@@ -2304,7 +2304,7 @@ const GENS = [
           ], "m"),
           hint: "Pot = prvi padec + 2-krat (vsota vseh višin po odbojih). Višine po odbojih tvorijo geometrijsko vrsto.",
           data: { given: [`h = ${tx(h)}\\ \\mathrm{m}`, `q = ${tx(q * 100)}\\ \\%`], find: ["s"] },
-          formula: ["s = h + 2 \\cdot \\dfrac{hq}{1 - q}", "\\text{vsota} = \\dfrac{a_1}{1 - q}"],
+          formula: ["s = h + 2 \\cdot \\dfrac{hq}{1 - q}", "\\text{vsota} = \\dfrac{a_1}{1 - q},\\ |q| < 1"],
           solution: `Višine po odbojih: $${tx(h * q)}, ${tx(h * q * q)}, \\ldots$ z vsoto $\\dfrac{${tx(h * q)}}{1 - ${tx(q)}} = ${tx((h * q) / (1 - q), 3)}\\ \\mathrm{m}$\n$s = ${tx(h)} + 2 \\cdot ${tx((h * q) / (1 - q), 3)}$\n$s ${Math.abs(tot - roundHalfUp(tot, 2)) < 1e-9 ? "=" : "\\approx"} ${tx(tot, 2)}\\ \\mathrm{m}$`,
         };
       }
@@ -2317,7 +2317,7 @@ const GENS = [
             answer: num(2 * a * a, null, [{ value: (a * a) / (1 - Math.SQRT1_2), why: "Stranice se zmanjšujejo s faktorjem $\\frac{\\sqrt{2}}{2}$, ploščine pa s kvadratom tega faktorja." }, { value: (4 / 3) * a * a, why: "Nova ploščina je polovica prejšnje, ne četrtina." }], "cm^2"),
             hint: "Kolikšna je ploščina drugega kvadrata v primerjavi s prvim? To je kvocient vrste.",
             data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["S"] },
-            formula: ["q = \\dfrac{S_2}{S_1}", "S = \\dfrac{S_1}{1 - q}"],
+            formula: ["q = \\dfrac{S_2}{S_1}", "S = \\dfrac{S_1}{1 - q},\\ |q| < 1"],
             solution: `Stranica včrtanega kvadrata je $\\dfrac{a\\sqrt{2}}{2}$, ploščina $\\dfrac{a^2}{2}$, torej $q = \\dfrac{1}{2}$.\n$S = \\dfrac{${a * a}}{1 - \\frac{1}{2}} = ${2 * a * a}\\ \\mathrm{cm^2}$`,
           };
         }
@@ -2328,7 +2328,7 @@ const GENS = [
             answer: num(v, 2, [{ value: 8 * a, why: "Obsegi se zmanjšujejo s faktorjem $\\frac{\\sqrt{2}}{2}$, ne $\\frac{1}{2}$ (to velja za ploščine)." }, { value: 4 * a / (1 - 0.5) / 2, why: "Preveri kvocient: razmerje stranic dveh zaporednih kvadratov." }], "cm"),
             hint: "Kolikšna je stranica drugega kvadrata? Razmerje stranic je kvocient vrste.",
             data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["o"] },
-            formula: ["q = \\dfrac{\\sqrt{2}}{2}", "o = \\dfrac{o_1}{1 - q}"],
+            formula: ["q = \\dfrac{\\sqrt{2}}{2}", "o = \\dfrac{o_1}{1 - q},\\ |q| < 1"],
             solution: `Stranica včrtanega kvadrata je $\\dfrac{a\\sqrt{2}}{2}$, zato je $q = \\dfrac{\\sqrt{2}}{2}$.\n$o = \\dfrac{${4 * a}}{1 - \\frac{\\sqrt{2}}{2}}$\n$o \\approx ${tx(v, 2)}\\ \\mathrm{cm}$`,
           };
         }
@@ -2339,7 +2339,7 @@ const GENS = [
           answer: num(v, 2, [{ value: S1 / 0.5, why: "Stranica se razpolovi, ploščina pa se zmanjša na četrtino." }, { value: (a * a) / 0.75, why: "Ploščina enakostraničnega trikotnika je $\\frac{a^2\\sqrt{3}}{4}$." }], "cm^2"),
           hint: "Srednjice razdelijo trikotnik na 4 skladne trikotnike. Kolikšen je torej kvocient ploščin?",
           data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["S"] },
-          formula: ["S_1 = \\dfrac{a^2\\sqrt{3}}{4}", "S = \\dfrac{S_1}{1 - q}"],
+          formula: ["S_1 = \\dfrac{a^2\\sqrt{3}}{4}", "S = \\dfrac{S_1}{1 - q},\\ |q| < 1"],
           solution: `$S_1 = \\dfrac{${a * a}\\sqrt{3}}{4} \\approx ${tx(S1, 3)}\\ \\mathrm{cm^2}$, $q = \\dfrac{1}{4}$\n$S = \\dfrac{S_1}{1 - \\frac{1}{4}} = \\dfrac{4}{3}S_1$\n$S \\approx ${tx(v, 2)}\\ \\mathrm{cm^2}$`,
         };
       }
