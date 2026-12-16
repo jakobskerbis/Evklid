@@ -9,6 +9,7 @@ import { imenovane, imenovaneOn } from "./imenovane.js";
 import { resitevNaloge, resitevNalogeOn } from "./resitev-naloge.js";
 import { besedilnaNaloga, resevalciBesedilOn } from "./resevalci-besedil.js";
 import { predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
+import { varnaZavrnitev } from "./varna-zavrnitev.js";
 export { sodbaCasOn, zabeleziSodbo } from "./sodba-cas.js";
 
 // naloga za orodja: le zadnje učenčevo sporočilo pred korakom (popravek, pogoj ali nova naloga za njim nalogo spremeni)
@@ -22,7 +23,9 @@ function nalogaZaOrodja({ earlier = [], zgodovina = [], textOf = String, looksLi
 }
 
 export async function sodbaKlepeta(args) {
-  const k = await sodbaCas(args);
+  let k = await sodbaCas(args);
+  // zavrnitev pri računski nalogi le ob splošnem vprašanju, brez proze in z verigo od naloge (47. pregled)
+  if (k?.verdict && !varnaZavrnitev(args, k)) k = { ...k, verdict: null };
   if (k?.verdict || !args.claimAsked) return k;
   const naloga = nalogaZaOrodja(args);
   const opts = { naloga, ...(args.cas ? { cas: args.cas } : {}) };

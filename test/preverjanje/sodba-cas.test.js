@@ -135,7 +135,8 @@ test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev,
   assert.equal(izid.skupaj.laznePotrditve, 0);
   assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
   // 36: »Kaj pomeni absolutna vrednost? Kaj narediš?« (pogoj ali drugo vprašanje pred vprašanjem) je od osemindvajsetega pregleda brez sodbe
-  assert.ok(izid.matura.sodba >= 36, `matura ${izid.matura.sodba}/121`);
+  // 35: od sedeminštiridesetega pregleda varna-zavrnitev.js ne zavrne verige s prozo o drugi količini (krajšanje-seštevanca)
+  assert.ok(izid.matura.sodba >= 35, `matura ${izid.matura.sodba}/121`);
   // 11 → 10 v štirinajstem pregledu: »tuja rešitev« v odgovoru je zdaj varna odpoved
   assert.ok(izid["v2-isto"].sodba >= 10, `v2-isto ${izid["v2-isto"].sodba}/55`);
   assert.equal(izid.matura.lazneZavrnitve, 0);
