@@ -5,20 +5,23 @@ import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { Progress } from "../../server/napredek/progress.js";
-import { privzetiCilj, maturaDatum, ponudiMaturo, ciljObrazca, MATURA_SPOMLADI } from "../../public/goal-data.js";
+import { privzetiCilj, maturaDatum, ponudiMaturo, ciljObrazca, MATURA_ROKI } from "../../public/goal-data.js";
 import { brezUvoda } from "../../public/stopnja.js";
 
 const SS4 = (raven = " OR") => ({ educational_track: "SREDNJA_SOLA", curriculum_level: `4. letnik${raven}`, subject: "MAT" });
 
-test("matura date: first spring term from today on, empty when the year has no date yet", () => {
-  assert.ok(MATURA_SPOMLADI.includes("2027-05-29"));
-  assert.equal(maturaDatum("2026-11-20"), "2027-05-29");
-  assert.equal(maturaDatum("2027-05-29"), "2027-05-29");
-  assert.equal(maturaDatum("2027-05-30"), "");
+// AUDIT-194: prej začetek spomladanskega roka (29. 5. 2027, to je angleščina), zato je bil 30. 5. datum že »mimo«
+// in rezervni datum prazen; zdaj dan pisne matematike po koledarju RIC (5. 6. 2027).
+test("matura date: written maths exam from today on (RIC), empty when the year has no date yet", () => {
+  assert.equal(MATURA_ROKI[0].MATURA.MAT, "2027-06-05");
+  assert.equal(maturaDatum("2026-11-20"), "2027-06-05");
+  assert.equal(maturaDatum("2027-05-30"), "2027-06-05");
+  assert.equal(maturaDatum("2027-06-05"), "2027-06-05");
+  assert.equal(maturaDatum("2027-06-06"), "");
 });
 
 test("default goal: 4. letnik SŠ maths with OR, VR or »še ne vem« gets matura, others nothing", () => {
-  for (const r of [" OR", " VR", ""]) assert.deepEqual(privzetiCilj(SS4(r), "2026-11-20"), { goal: "matura", goal_date: "2027-05-29", goal_reminder: false }, r);
+  for (const r of [" OR", " VR", ""]) assert.deepEqual(privzetiCilj(SS4(r), "2026-11-20"), { goal: "matura", goal_date: "2027-06-05", goal_reminder: false }, r);
   assert.deepEqual(privzetiCilj({ ...SS4(), curriculum_level: "3. letnik VR" }), {});
   assert.deepEqual(privzetiCilj({ ...SS4(), subject: "FIZ" }), {});
   assert.deepEqual(privzetiCilj({ educational_track: "OSNOVNA_SOLA", curriculum_level: "9. razred" }), {});
@@ -45,7 +48,7 @@ test("new profile: no goal chosen → matura with date and raven, reminder off; 
 
 test("onboarding form touched: the prefilled matura date still leaves the reminder off, a chosen date or goal does not", () => {
   const today = "2026-11-20";
-  assert.deepEqual(ciljObrazca({ goal: "matura", goal_date: "2027-05-29" }, SS4(), today), { goal: "matura", goal_date: "2027-05-29", goal_reminder: false });
+  assert.deepEqual(ciljObrazca({ goal: "matura", goal_date: "2027-06-05" }, SS4(), today), { goal: "matura", goal_date: "2027-06-05", goal_reminder: false });
   assert.deepEqual(ciljObrazca({ goal: "matura", goal_date: "2027-05-20" }, SS4(), today), { goal: "matura", goal_date: "2027-05-20" });
   assert.deepEqual(ciljObrazca({ goal: "test", goal_date: "2027-05-29" }, SS4(), today), { goal: "test", goal_date: "2027-05-29" });
   assert.deepEqual(ciljObrazca({ goal: "npz", goal_date: "2027-05-05" }, { educational_track: "OSNOVNA_SOLA", curriculum_level: "9. razred" }, today), { goal: "npz", goal_date: "2027-05-05" });

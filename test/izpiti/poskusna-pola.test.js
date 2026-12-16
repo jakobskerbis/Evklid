@@ -341,15 +341,25 @@ test("API: shrani poskusno polo, šibke točke, zgodovina na strani NPZ in matur
   }
 });
 
-test("uradni datum izpita: NPZ matematika in tretji predmet, matura od začetka roka, mimo roka prazno", async () => {
-  const { uradniDatum } = await import("../../public/goal-data.js");
+// AUDIT-194/AUDIT-200: matura je prej za vse predmete vrnila začetek roka (29. 5.), NPZ9 KEM in BIO pa datum tretjega
+// predmeta, čeprav ju 2026/27 ni na ministrovem seznamu; zdaj dan pisnega izpita predmeta (RIC) in le predmeti s seznama.
+test("uradni datum izpita: NPZ matematika in tretji predmet s seznama, matura po predmetu, mimo roka prazno", async () => {
+  const { uradniDatum, tretjiSeznam } = await import("../../public/goal-data.js");
   const nov = "2026-11-25";
   assert.equal(uradniDatum("NPZ9", "MAT", nov), "2027-04-01");
   assert.equal(uradniDatum("NPZ6", "MAT", nov), "2027-04-01");
   assert.equal(uradniDatum("NPZ9", "FIZ", nov), "2027-03-24");
+  assert.match(tretjiSeznam("NPZ9", "FIZ", nov), /^https:\/\/www\.gov\.si\//);
+  assert.equal(tretjiSeznam("NPZ9", "MAT", nov), "");
+  assert.equal(uradniDatum("NPZ9", "KEM", nov), "");
+  assert.equal(uradniDatum("NPZ9", "BIO", nov), "");
   assert.equal(uradniDatum("NPZ6", "FIZ", nov), "");
-  assert.equal(uradniDatum("MATURA", "MAT", nov), "2027-05-29");
-  assert.equal(uradniDatum("POKLICNA", "MAT", nov), "2027-05-29");
+  assert.equal(uradniDatum("MATURA", "MAT", nov), "2027-06-05");
+  assert.equal(uradniDatum("MATURA", "BIO", nov), "2027-06-14");
+  assert.equal(uradniDatum("MATURA", "FIZ", nov), "2027-06-16");
+  assert.equal(uradniDatum("MATURA", "KEM", nov), "2027-06-18");
+  assert.equal(uradniDatum("POKLICNA", "MAT", nov), "2027-06-05");
+  assert.equal(uradniDatum("POKLICNA", "FIZ", nov), "");
   assert.equal(uradniDatum("SAT", "MAT", nov), "");
   assert.equal(uradniDatum("NPZ9", "MAT", "2027-04-02"), "");
 });

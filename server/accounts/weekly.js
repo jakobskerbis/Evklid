@@ -4,7 +4,7 @@ import { getTopic, localTopic, pathKeyFor } from "../vsebina/curriculum.js";
 import { weakTopicsFor } from "../napredek/weaknesses.js";
 import { Progress } from "../napredek/progress.js";
 import { SUBJECT_NAMES } from "../vsebina/subjects.js";
-import { GOALS, daysUntil, fmtDateSl, validDate } from "../../public/goal-data.js";
+import { GOALS, daysUntil, fmtDateSl, validDate, datumCilja } from "../../public/goal-data.js";
 import { BRAND } from "../brand.js";
 import { esc, layout, button } from "./email.js";
 
@@ -166,8 +166,9 @@ export function childWeek(db, student, { now = Date.now() } = {}) {
   }
 
   const s = student.settings || {};
-  const goalDays = GOALS.includes(s.goal) && GOAL_NAMES[s.goal] && validDate(s.goal_date) ? daysUntil(s.goal_date) : null;
-  const goal = goalDays !== null && goalDays >= 0 ? { name: GOAL_NAMES[s.goal], date: fmtDateSl(s.goal_date), days: goalDays } : null;
+  const goalDate = datumCilja(s); // samodejni cilj maturanta: uradni dan izpita (AUDIT-194)
+  const goalDays = GOALS.includes(s.goal) && GOAL_NAMES[s.goal] && validDate(goalDate) ? daysUntil(goalDate) : null;
+  const goal = goalDays !== null && goalDays >= 0 ? { name: GOAL_NAMES[s.goal], date: fmtDateSl(goalDate), days: goalDays } : null;
 
   return {
     active_days: dates.size,
