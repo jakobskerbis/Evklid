@@ -4623,6 +4623,8 @@
   "verify.sent": "Elküldtük. Keresd az Evklid üzenetét a Promóciók és a Spam mappában is.",
   "verify.tooMany": "A linket már többször elküldtük. Keresd meg az e-mailjeid között, vagy próbáld újra {min} perc múlva.",
   "verify.tooManyNet": "Erről a hálózatról sok link ment ki. Próbáld újra {min} perc múlva.",
+  "verify.mailDown": "Az e-mail-küldés most nem működik. Új linket nem küldtünk, ezért az előző még érvényes (ha nem járt le). Próbáld újra néhány perc múlva.",
+  "verify.mailQuota": "Elértük az e-mail-küldési korlátot. Új linket nem küldtünk, ezért az előző még érvényes (ha nem járt le). Próbáld újra {h} óra múlva.",
   "verify.laterNote": "Az e-mail-címedet később is megerősítheted, és már most elkezdhetsz tanulni.",
   "verify.laterNoteChild": "Gyermekprofilt az e-mail-cím megerősítése után adhat hozzá.",
   "verify.back": "Vissza a tanuláshoz",

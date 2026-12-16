@@ -4625,6 +4625,8 @@
   "verify.sent": "Sent. Look for the message from Evklid, also in the Promotions and Spam folders.",
   "verify.tooMany": "We have already sent the link several times. Look for it in your email or try again in {min} min.",
   "verify.tooManyNet": "Many links have been sent from this network. Try again in {min} min.",
+  "verify.mailDown": "Sending email is not working right now. We did not send a new link, so the previous one still works (unless it has expired). Try again in a few minutes.",
+  "verify.mailQuota": "The email sending limit has been reached. We did not send a new link, so the previous one still works (unless it has expired). Try again in {h} h.",
   "verify.laterNote": "You can confirm your email later and start learning right now.",
   "verify.laterNoteChild": "You can add a profile for a child once your email is confirmed.",
   "verify.back": "Back to learning",

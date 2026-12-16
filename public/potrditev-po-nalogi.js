@@ -44,7 +44,11 @@ export async function potrdiPoNalogi(slot) {
       const res = await fetch("/api/auth/resend-verification", { method: "POST", headers: { "Content-Type": "application/json" } });
       const r = await res.json().catch(() => ({}));
       if (r.verified) return (slot.innerHTML = "");
-      if (res.status === 429) note.textContent = t(r.net ? "verify.tooManyNet" : "verify.tooMany", { min: Math.max(1, Math.ceil((Number(r.retry_after) || 900) / 60)) });
+      // AUDIT-196: sporočilo ni bilo poslano (ponudnik ali kvota pošte); prejšnja povezava velja, gumb ostane na voljo.
+      if (r.code === "verify.mailDown" || r.code === "verify.mailQuota") {
+        send.disabled = false;
+        note.textContent = t(r.code, r.params || {});
+      } else if (res.status === 429) note.textContent = t(r.net ? "verify.tooManyNet" : "verify.tooMany", { min: Math.max(1, Math.ceil((Number(r.retry_after) || 900) / 60)) });
       else if (!res.ok) throw new Error(r.error || String(res.status));
       else note.textContent = t("verify.sent");
     } catch (err) {

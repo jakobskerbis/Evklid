@@ -4845,6 +4845,8 @@ export default {
   "verify.sent": "Poslano. Poišči sporočilo od Evklida, tudi v mapah Promocije in Vsiljena pošta.",
   "verify.tooMany": "Povezavo smo poslali že večkrat. Poišči jo v e-pošti ali poskusi znova čez {min} min.",
   "verify.tooManyNet": "Iz tega omrežja je bilo poslanih veliko povezav. Poskusi znova čez {min} min.",
+  "verify.mailDown": "Pošiljanje e-pošte trenutno ne deluje. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez nekaj minut.",
+  "verify.mailQuota": "Dosežena je meja pošiljanja e-pošte. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez {h} h.",
   "verify.laterNote": "E-naslov lahko potrdiš pozneje in se že zdaj začneš učiti.",
   "verify.laterNoteChild": "Profil za otroka dodate, ko potrdite e-naslov.",
   "verify.back": "Nazaj na učenje",

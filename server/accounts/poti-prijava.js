@@ -573,12 +573,31 @@ export function namestiPrijavo(app, ctx) {
       if (!own) return res.status(429).json({ error: `Iz tega omrežja je bilo poslanih veliko povezav. Poskusi znova čez ${min} min.`, code: "verify.tooManyNet", retry_after: retry, net: true });
       return res.status(429).json({ error: `Povezavo smo poslali že večkrat. Poišči jo v e-pošti (tudi v mapah Promocije in Vsiljena pošta) ali poskusi znova čez ${min} min.`, retry_after: retry });
     }
+    // Neuspelo pošiljanje tudi šteje v mejo: skript ob izpadu ponudnika ne kliče Resend brez konca.
     resendThrottle.fail(acct);
     resendNetThrottle.fail(net);
     const token = randomToken();
-    update(p.id, { verify_token_hash: sha256(token), verify_expires_at: isoIn(VERIFY_DAYS) });
     const url = `${baseUrl(req)}/api/auth/verify?token=${token}`;
-    await sendMail(p.email, pismoPotrditve(p, url));
+    // AUDIT-196: nov žeton zamenja starega šele, ko ponudnik sporočilo sprejme; ob napaki prejšnja povezava velja naprej.
+    // (Brez ključa Resend, lokalni razvoj: mailer sporočilo izpiše v dnevnik in to šteje kot poslano.)
+    if (!(await sendMail(p.email, pismoPotrditve(p, url)))) {
+      const kvota = mailer.kvota?.dovoli(true);
+      if (kvota && !kvota.ok) {
+        // Kvota pošte (naša ali Resend): nova pošta gre ven šele naslednji dan oz. mesec UTC.
+        const d = new Date();
+        const naprej = /mesečn/.test(kvota.razlog) ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) : Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+        const retry = Math.max(60, Math.ceil((naprej - d.getTime()) / 1000));
+        const h = Math.ceil(retry / 3600);
+        res.set("Retry-After", String(retry));
+        return res.status(429).json({ error: `Dosežena je meja pošiljanja e-pošte. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez ${h} h.`, code: "verify.mailQuota", params: { h }, retry_after: retry });
+      }
+      res.set("Retry-After", "60");
+      return res.status(503).json({ error: "Pošiljanje e-pošte trenutno ne deluje. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez nekaj minut.", code: "verify.mailDown", retry_after: 60 });
+    }
+    // Med pošiljanjem je bil e-naslov morda potrjen ali žeton zamenjan (ponastavitev gesla, drugo pošiljanje): takrat ne pišemo.
+    const zapis = db.prepare("UPDATE parents SET verify_token_hash = ?, verify_expires_at = ? WHERE id = ? AND email_verified_at IS NULL AND verify_token_hash IS ?")
+      .run(sha256(token), isoIn(VERIFY_DAYS), p.id, p.verify_token_hash ?? null);
+    if (!zapis.changes && getParent(p.id)?.email_verified_at) return res.json({ ok: true, verified: true });
     res.json({ ok: true, ...(devLinks(req, p.email) ? { dev_verify_url: url } : {}) });
   });
 

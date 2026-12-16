@@ -1272,7 +1272,9 @@ function renderVerify(forChild = false) {
     } catch (err) {
       resend.disabled = false;
       const min = Math.max(1, Math.ceil((Number(err.data?.retry_after) || 900) / 60));
-      say(err instanceof TypeError ? t("lock.offline") : err.data?.net ? t("verify.tooManyNet", { min }) : err.data?.retry_after ? t("verify.tooMany", { min }) : err.message);
+      // AUDIT-196: sporočilo ni bilo poslano (ponudnik ali kvota pošte); prejšnja povezava velja, gumb ostane na voljo.
+      const mail = err.data?.code === "verify.mailDown" || err.data?.code === "verify.mailQuota";
+      say(err instanceof TypeError ? t("lock.offline") : mail ? t(err.data.code, err.data.params || {}) : err.data?.net ? t("verify.tooManyNet", { min }) : err.data?.retry_after ? t("verify.tooMany", { min }) : err.message);
     }
   });
   $("#verify-logout").addEventListener("click", logout);
