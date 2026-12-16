@@ -816,7 +816,6 @@ def("f_lens", "fz_val", 12, "Leče", "Lenses", (t, ctx) => {
 });
 
 def("f_halflife", "fz_val", 13, "Radioaktivni razpad", "Radioactive decay", (t, ctx) => {
-  const n = ctx.num;
   if (t === 1) {
     const N0 = pick([400, 800, 1600, 1000, 640, 3200, 2000]), k = R(1, 4), N = N0 / 2 ** k;
     const sl = k === 1 ? "po 1 razpolovnem času" : `po ${k} razpolovnih časih`;
@@ -862,7 +861,6 @@ const ATOM = bank([
   [3, "Pri razpadu β⁻ se v jedru nevtron spremeni v?|proton|pozitron|foton|delec α", "In β⁻ decay a neutron becomes a?|proton|positron|photon|α particle"],
 ]);
 def("f_atom", "fz_val", 13, "Atom in jedro", "Atom and nucleus", (t, ctx) => {
-  const n = ctx.num;
   const [s, A, Z] = pick(NUCLIDES);
   if (t === 1 && Math.random() < 0.4) return nq(ctx, L(ctx, `${s}-${A} (Z = ${Z}): število nevtronov?`, `${s}-${A} (Z = ${Z}): number of neutrons?`), A - Z, "", [A, Z, A + Z]);
   if (t === 2 && Math.random() < 0.4) {

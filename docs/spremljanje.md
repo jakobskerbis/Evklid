@@ -23,6 +23,7 @@ Tri poti, neodvisne ena od druge:
 | Strežnik ne odgovori ali vrne napako (`/healthz`, domača stran, `app.js`, atlas, `/api/config`) | da, ob vsakem zagonu, dokler traja | – |
 | Strošek AI danes (UTC) nad `EVKLID_OPOZORILO_AI_USD` (privzeto 3 $) | da, prvo uro po preseganju (in prvo uro po drugem e-mailu) | da, z zneskom; drugič istega dne pri 3-kratniku meje |
 | Nočni preizkus obnove iz kopije ni uspel (4.30–8.00) | da, prvo uro po preizkusu (ne ob prehodni napaki, ki jo strežnik čez 10 min ponovi) | da, enkrat na dan, z razlogom (`server/varnost/kopije-preveri.js`) |
+| Zadnja uspešna poskusna obnova kopije zunaj strežnika je starejša od 31 dni (teče na 28 dni) | da, dokler ne uspe | da, ob vsakem neuspelem poskusu (en e-mail na dan) |
 | Nova oznaka stiske (inštruktor `flag=distress`; `server/instruktor/stiska-obvestilo.js`) | – | da, takoj; v nizu največ en e-mail na 10 min s številom. Brez imena, vsebine in sporočila: vrsta, stopnja, čas in povezava `/api/admin/stiske` (prijava skrbnika), kjer oznako v 24 urah označiš kot pregledano (`pregledano_ob`). Tudi namestniku iz `EVKLID_STISKA_EMAIL_NAMESTNIK`; stran `/api/admin/stiske` odpre samo skrbnik, zato mora biti namestnik, ki naj oznake tudi pregleduje, še v `EVKLID_ADMIN_EMAILS`. E-mail velja za poslan, ko uspe vsaj enemu prejemniku (neuspeh drugemu gre samo v dnevnik). `EVKLID_STISKA_EMAIL=0` izklopi |
 | Dnevna kopija baze ni narejena (`kopije.napaka`) | da, dokler traja | – |
 | Šifriranje osebnih podatkov izklopljeno (`sifriranje: false`; strežnik brez `EVKLID_DATA_KEY` se v produkciji zažene samo z `EVKLID_ALLOW_PLAINTEXT=1`) | da, dokler traja | – |
@@ -43,6 +44,23 @@ zagon po objavi, zato teh stanj od Straže **večinoma ne dobiš** (glej »Česa
 samo »Opozorilo«. En
 napačen e-naslov uporabnika (Resend 422) ni napaka e-pošte. Opozorila (PDF, R2) so vidna samo v dnevniku zagona:
 Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
+
+## Zaščita podrobnega stanja (SEC-003)
+
+`/healthz/stanje` javno vrne samo `id`, `razlicica`, `datoteke`, `aktivni`, `mirujeMs`, `gorMs` (in `podrobno: false`),
+ko je na Renderju nastavljen `EVKLID_STANJE_TOKEN`. Podrobnosti (pošta, kopije, disk, pomnilnik, AI, zagoni,
+preverjevalniki) dobi samo klic z glavo `Authorization: Bearer <žeton>` (Straža) ali klic z istega računalnika
+(`scripts/nadzor.js`). `/healthz` in `/healthz/alarm` (UptimeRobot) ostaneta javna. Dokler žeton ni nastavljen, je
+vse kot prej.
+
+Vklop (naredi j, v tem vrstnem redu, sicer Straža pade z »stanje brez podrobnosti«):
+1. Ustvari naključen žeton, npr. `openssl rand -hex 32` (64 znakov).
+2. GitHub → Settings → Secrets and variables → Actions → New repository secret `EVKLID_STANJE_TOKEN` = žeton.
+3. Render → evklid → Environment → `EVKLID_STANJE_TOKEN` = isti žeton (velja ob naslednji objavi).
+4. Actions → Straža → Run workflow: zagon mora biti zelen.
+
+Straža žeton pošlje samo na `/healthz/*` lastne domene ali `evklid*.onrender.com` po https; ročni zagon z drugim naslovom ga ne dobi.
+Menjava žetona: najprej GitHub, nato Render (vmes ena Straža lahko pade).
 
 ## Ko dobiš e-pošto GitHuba »Run failed«
 

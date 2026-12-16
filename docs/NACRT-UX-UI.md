@@ -66,6 +66,7 @@ Odločitve j 1. 12. 2026 (kartica po reviziji poti člana pilota, predlogih slog
   2. Poti v Zvezek iz Učbenika, Vadnice in Skenerja (zdaj samo Jaz); Zvezek ponudi pravkar brano lekcijo; tok razlaga → Zvezek → preverjanje → vaja (zdaj ~24 dotikov na telefonu).
   3. En števec »Danes ponovi: N« namesto »Ponavljanje« in »Kartice«; načini učenja višje na Učni poti. Razmiki ponavljanja (`server/progress.js`, `server/flashcards.js`) so učna logika: kartica j.
   4. Tablica ležeče: kalkulator iz naloge ob nalogi (s sejo kalkulatorja); povezava za preskok (13 postankov Tab na računalniku); zavihki tipkovnice ≥ 44 px (UX-158); besedilo pri 200 %; gumb »Piši« brez imena (AUDIT-174, seja kalkulatorja).
+  5. Vzorčna naloga brez računa (j, 12. 12., kartica v koordinacijski niti profila B; po prvem tednu pilota, ne prej): novinec na naslovnici reši vzorčno nalogo brez računa; ko inštruktor (AI) ni dosegljiv, se ponudi vaja iz iste teme, že vpisani postopek ostane. Iz neodvisne ocene 12. 12. Načrt in PR na kartici j.
 - **Veje:** seja UI/UX sme vzporedne PR-je odpirati z dodatnih vej (`-2`, `-3` …); vsak PR posebej na kartici j.
 
 Odprto:

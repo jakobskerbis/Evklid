@@ -87,17 +87,11 @@ export function poli(koef, x = "x") {
   if (!deli.length) return "0";
   return deli.map((d, k) => (k === 0 ? (d.z === "-" ? "-" : "") + d.telo : ` ${d.z} ${d.telo}`)).join("");
 }
-const mnoziPoli = (a, b) => {
-  const out = Array(a.length + b.length - 1).fill(null).map(() => new Q(0));
-  a.forEach((x, i) => b.forEach((y, j) => (out[i + j] = out[i + j].add(q(x).mul(q(y))))));
-  return out;
-};
 const odvodPoli = (k) => k.slice(1).map((c, i) => q(c).mul(i + 1));
 const integralPoli = (k) => [new Q(0), ...k.map((c, i) => q(c).div(i + 1))];
 const vrednostPoli = (k, x) => k.reduce((s, c, i) => s.add(q(c).mul(potenca(q(x), i))), new Q(0));
 const potenca = (b, n) => { let r = new Q(1); for (let i = 0; i < n; i++) r = r.mul(b); return r; };
 
-const vez = (x, minus) => (minus && x.sign() < 0 ? `${x}`.replace("-", "−") : `${x}`);
 const clen = (c, z = "") => (c.sign() < 0 ? ` - ${c.neg()}${z}` : ` + ${c}${z}`);
 
 // --- predloge ---

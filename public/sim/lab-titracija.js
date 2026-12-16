@@ -376,7 +376,6 @@ export function labTitracija(el) {
 
   // ---------------------------------------------------------------- čas
   const drops = [];
-  let dropAcc = 0;
   function tick(dt) {
     if (pip) {
       pip.t += dt;

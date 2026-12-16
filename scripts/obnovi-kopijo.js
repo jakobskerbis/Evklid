@@ -2,7 +2,7 @@
 //   node scripts/obnovi-kopijo.js               seznam kopij (in ali čaka obnova)
 //   node scripts/obnovi-kopijo.js --zdaj        dodatna kopija takoj (z uro; obstoječih ne prepiše)
 //   node scripts/obnovi-kopijo.js --preveri     preizkus obnove brez spreminjanja: najnovejša kopija je cela,
-//                                               pogovori se dajo prebrati s sedanjim ključem, števila vrstic
+//                                               tuji ključi držijo, pogovori se dajo prebrati s sedanjim ključem, števila vrstic
 //   node scripts/obnovi-kopijo.js 2026-11-04    pripravi obnovo iz te kopije; velja ob zagonu v naslednji uri
 //                                               (Render → Manual Deploy → Restart service)
 //   node scripts/obnovi-kopijo.js --preklici    prekliče pripravljeno obnovo
@@ -91,6 +91,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const r = verifyBackup(file, b.file);
     console.log(`Kopija ${b.date} (${mbs(b.bytes)} MB): ${r.ok ? "OBNOVA BI USPELA" : "NAPAKA – obnova iz te kopije ne bi uspela"}`);
     for (const [t, c] of Object.entries(r.counts)) console.log(`  ${t.padEnd(14)} kopija ${String(c.kopija).padStart(7)}   zdaj ${String(c.baza).padStart(7)}`);
+    console.log(`  tuji ključi    ${r.fk.kopija} kršitev v kopiji, ${r.fk.novih} takih, ki jih v bazi ni`);
     for (const n of r.notes) console.log(`  ! ${n}`);
     if (!r.ok) process.exitCode = 1;
   } else if (arg.startsWith("--oblak")) {

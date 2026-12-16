@@ -51,6 +51,16 @@ Keton dobi končnico **-on**. Kadar je možnih več položajev, dodamo številko
 
 *Hitri preizkus:* kaj nastane z oksidacijo butan-2-ola? *(Butanon, saj je butan-2-ol sekundarni alkohol.)*
 
+Karbonilne spojine nastanejo še iz alkinov in iz karboksilnih kislin.
+
+- **Hidratacija alkinov.** Ob katalizatorju (razredčena $\mathrm{H_2SO_4}$ in $\mathrm{HgSO_4}$) se na trojno vez adira voda. Najprej nastane **enol**, spojina s skupino OH ob dvojni vezi C=C. Ta je neobstojna in se takoj preuredi v karbonilno spojino. Iz etina nastane etanal, iz propina propanon, ker se OH veže na srednji ogljik:
+
+$$\mathrm{HC{\equiv}CH + H_2O \rightarrow CH_3CHO}$$
+
+- **Iz karboksilnih kislin.** Kalcijeva sol kisline pri močnem segrevanju razpade v keton. Tako so iz kalcijevega etanoata ($\mathrm{R = CH_3}$) nekoč pridobivali aceton (propanon):
+
+$$\mathrm{(RCOO)_2Ca \rightarrow R_2CO + CaCO_3}$$
+
 **5. Lastnosti.** Kisik je bolj elektronegativen od ogljika, zato je vez $\mathrm{C{=}O}$ polarna. Molekule se privlačijo z dipol-dipol silami. Vodik pa je v aldehidih in ketonih vezan le na ogljik, nikoli na kisik. Zato molekule med seboj ne tvorijo vodikovih vezi.
 
 :::premisli
@@ -87,6 +97,32 @@ Propan-2-ol. Kisik ostane na srednjem ogljiku in postane skupina –OH. Ogljik j
 :::
 
 *Hitri preizkus:* kateri reagent loči propanal od propanona? *(Fehlingov ali Tollensov: oborino ali ogledalo da le propanal.)*
+
+**7. Adicije na karbonilno skupino.** Karbonilni ogljik je $\delta^+$, kisik $\delta^-$. Delec z neveznim parom (**nukleofil**) napade ogljik, na kisik se nato veže $\mathrm{H^+}$. Dvojna vez C=O postane enojna. Taki reakciji rečemo **nukleofilna adicija**.
+
+- **HCN.** Ion $\mathrm{CN^-}$ napade ogljik in nastane **hidroksinitril** (cianohidrin). Veriga se podaljša za en atom C. HCN je hlapen in zelo strupen, zato v praksi uporabimo NaCN in kislino. Za aldehid $\mathrm{RCHO}$ velja:
+
+$$\mathrm{RCHO + HCN \rightarrow RCH(OH)CN}$$
+
+- **$\mathrm{NaHSO_3}$.** Aldehidi in majhni ketoni z nasičeno raztopino natrijevega hidrogensulfita dajo kristale adukta. Skupina $\mathrm{SO_3^-}$ se veže na ogljik, na kisik pa vodik:
+
+:::risba molekula
+opis: Strukturna formula adukta aldehida z natrijevim hidrogensulfitom. Ogljik je vezan na skupino R levo, na SO₃Na desno, na OH navzgor in na H navzdol.
+---
+     OH
+     |
+R  – C – SO3Na
+     |
+     H
+:::
+
+Tako aldehid ločimo iz zmesi, s kislino ali bazo pa ga spet sprostimo.
+
+- **Adicija z eliminacijo.** Spojine s skupino $\mathrm{{-}NH_2}$ (amini, hidrazin $\mathrm{H_2N{-}NH_2}$) se najprej adirajo. Nato se odcepi voda in nastane dvojna vez C=N. Z aminom nastane imin, s hidrazinom **hidrazon**:
+
+$$\mathrm{C{=}O + H_2N{-}R \rightarrow C{=}N{-}R + H_2O}$$
+
+**2,4-dinitrofenilhidrazin** (2,4-DNFH) da z aldehidi in ketoni rumeno do oranžno rdečo oborino 2,4-dinitrofenilhidrazona. To je **dokaz karbonilne skupine**. Alkoholi in karboksilne kisline oborine ne dajo. Aldehid od ketona nato ločiš s Fehlingovim ali Tollensovim reagentom.
 
 ## Rešeni primeri
 
@@ -154,6 +190,51 @@ Kako se imenujeta X in Y? Kakšna je formula Y?
 X je butan-2-ol, edini sekundarni alkohol s formulo $\mathrm{C_4H_{10}O}$. Y je butanon, $\mathrm{CH_3COCH_2CH_3}$, s formulo $\mathrm{C_4H_8O}$: pri oksidaciji odideta dva atoma H.
 :::
 
+### Primer 4: napiši produkt
+
+Propanon reagira (a) z NaCN v kisli raztopini, (b) s hidrazinom. Napiši strukturni formuli organskih produktov in njune molekulske formule.
+
+**Podatki:** propanon $\mathrm{CH_3COCH_3}$ ($\mathrm{C_3H_6O}$); (a) NaCN in kislina (HCN); (b) hidrazin $\mathrm{H_2N{-}NH_2}$ ($\mathrm{N_2H_4}$)
+**Iščemo:** strukturni in molekulski formuli produktov (a) in (b)
+
+:::formula
+Nukleofilna adicija: $\mathrm{C{=}O + H{-}Nu \rightarrow C(OH){-}Nu}$
+
+Adicija z eliminacijo:
+
+$$\mathrm{C{=}O + H_2NR \rightarrow C{=}NR + H_2O}$$
+:::
+
+**Rešitev:**
+
+1. (a) Ion $\mathrm{CN^-}$ napade karbonilni ogljik, kisik prevzame $\mathrm{H^+}$ iz kisline. Na srednjem ogljiku sta zdaj skupini OH in CN:
+
+:::risba molekula
+opis: Strukturna formula produkta (a), 2-hidroksi-2-metilpropannitrila. Srednji ogljik je vezan na dve skupini CH₃ levo in desno, navzgor na skupino OH in navzdol na skupino CN.
+---
+      OH
+      |
+CH3 – C – CH3
+      |
+      CN
+:::
+
+2. Atome seštejemo: propanon $\mathrm{C_3H_6O}$ in HCN dasta $\mathrm{C_4H_7NO}$. Produkt je 2-hidroksi-2-metilpropannitril.
+3. (b) Hidrazin se najprej adira, nato se odcepi voda. Med ogljikom in dušikom nastane dvojna vez:
+
+:::risba molekula
+opis: Strukturna formula produkta (b), hidrazona propanona. Ogljik, na katerega sta vezani dve skupini CH₃, je z dvojno vezjo vezan na dušik N, ta pa z enojno vezjo na skupino NH₂.
+---
+CH3
+   \
+    C = N – NH2
+   /
+CH3
+:::
+
+4. $\mathrm{C_3H_6O}$ in $\mathrm{N_2H_4}$ dasta $\mathrm{C_3H_{10}N_2O}$, brez molekule vode ostane $\mathrm{C_3H_8N_2}$.
+5. Odgovor: (a) $\mathrm{(CH_3)_2C(OH)CN}$, $\mathrm{C_4H_7NO}$; (b) hidrazon $\mathrm{(CH_3)_2C{=}N{-}NH_2}$, $\mathrm{C_3H_8N_2}$, in voda.
+
 ## Pogoste napake
 
 - **»Dvojna vez C=O je močna, zato je vrelišče visoko.«** Pri vrenju se vezi v molekuli ne trgajo, premagajo se le sile med molekulami. Aldehidi in ketoni nimajo vodikovih vezi med seboj, zato vrejo nižje od alkoholov s podobno maso.
@@ -171,6 +252,8 @@ X je butan-2-ol, edini sekundarni alkohol s formulo $\mathrm{C_4H_{10}O}$. Y je 
 - Polarna vez C=O: dipol-dipol sile, vrelišče med alkanom in alkoholom; kratki so topni v vodi.
 - Aldehid se oksidira v karboksilno kislino (Fehling: rdeča oborina, Tollens: srebrno ogledalo); keton ne.
 - Redukcija: aldehid → primarni alkohol, keton → sekundarni alkohol.
+- Nastanejo tudi s hidratacijo alkinov (etin → etanal) in s segrevanjem kalcijevih soli karboksilnih kislin (keton).
+- **Nukleofilna adicija** na C=O: HCN ($\mathrm{NaCN/H^+}$) → hidroksinitril, $\mathrm{NaHSO_3}$ → adukt. **Adicija z eliminacijo**: amini, hidrazini → C=N; 2,4-DNFH: oranžna oborina dokaže C=O.
 
 ## Drugače: Na sliki
 
@@ -251,6 +334,36 @@ Baker se reducira iz $+2$ na $+1$, aldehid pa se oksidira v anion karboksilne ki
 ~ 5,4 | Pozabil si, da en mol etanala izloči dva mola srebra.
 ~ 0,1 | To je množina srebra v molih. Pomnoži jo z molsko maso srebra.
 > $n(\mathrm{CH_3CHO}) = \dfrac{2{,}2\,\mathrm{g}}{44\,\mathrm{g/mol}} = 0{,}050\,\mathrm{mol}$, $n(\mathrm{Ag}) = 0{,}100\,\mathrm{mol}$, $m = 0{,}100\,\mathrm{mol} \cdot 107{,}9\,\mathrm{g/mol} = 10{,}79\,\mathrm{g}$.
+
+? Kateri alkin da s hidratacijo (voda, $\mathrm{H_2SO_4}$, $\mathrm{HgSO_4}$) propanon?
+- etin
+~ Iz etina nastane etanal: z dvema atomoma C keton ne more nastati.
++ propin
+- but-2-in
+~ But-2-in ima štiri atome C, zato da keton butanon.
+- propen
+~ Propen je alken: z vodo da alkohol propan-2-ol, ne ketona.
+> Voda se adira na trojno vez propina, OH se veže na srednji ogljik. Nastali enol se preuredi v propanon, $\mathrm{CH_3COCH_3}$.
+
+? Kateri organski produkt nastane, ko etanal reagira s hidrazinom $\mathrm{H_2N{-}NH_2}$?
++ $\mathrm{CH_3CH{=}N{-}NH_2}$
+- $\mathrm{CH_3CH(OH){-}NH{-}NH_2}$
+~ To je le vmesni produkt adicije. Pri adiciji z eliminacijo se nato odcepi voda in nastane dvojna vez C=N.
+- $\mathrm{CH_3CH(OH)CN}$
+~ Hidroksinitril nastane s HCN, ne s hidrazinom.
+- $\mathrm{CH_3COOH}$
+~ Karboksilna kislina nastane z oksidacijo. Hidrazin ni oksidant.
+> Adicija z eliminacijo: $\mathrm{CH_3CHO + H_2N{-}NH_2 \rightarrow CH_3CH{=}N{-}NH_2 + H_2O}$. Produkt je hidrazon.
+
+? Snov X da z 2,4-dinitrofenilhidrazinom oranžno oborino, s Tollensovim reagentom pa srebrnega ogledala ne da. Kaj je X?
+- etanol
+~ Alkoholi nimajo karbonilne skupine, zato z 2,4-DNFH ne dajo oborine.
+- etanal
+~ Etanal je aldehid: s Tollensovim reagentom bi dal srebrno ogledalo.
++ propanon
+- etanojska kislina
+~ Karboksilne kisline z 2,4-DNFH ne dajo oborine.
+> Oborina z 2,4-DNFH dokaže karbonilno skupino. Ker ni srebrnega ogledala, X ni aldehid, ampak keton.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol

@@ -62,6 +62,9 @@ export function withoutPilotPhotos(file) {
   const db = new DatabaseSync(file);
   try {
     const izvirnikov = brezIzvirnikov(db);
+    // Števci omejitev poskusov (server/accounts/auth.js) so kratkotrajni (do 24 ur): v kopije ne gredo (REV-SRV-007).
+    // secure_delete: izbrisane vrstice se prepišejo z ničlami (brez VACUUM cele kopije ob vsaki dnevni kopiji).
+    if (db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'omejitve'").get()) db.exec("PRAGMA secure_delete = ON; DELETE FROM omejitve;");
     if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'pilot_photos'").get()) {
       if (izvirnikov) db.exec("VACUUM");
       return 0;

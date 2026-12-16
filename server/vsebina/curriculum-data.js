@@ -687,6 +687,7 @@ export const PATHS = {
         "Periodni sistem | periodične lastnosti, elektronegativnost",
         "Kemijske vezi | ionska, kovalentna, kovinska, polarnost",
         "Medmolekulske sile | vodikova vez, vpliv na lastnosti",
+        "Kristali in trdne snovi | ionski, molekulski, kovalentni in kovinski kristali, amorfne snovi, uvrščanje snovi po formuli, lastnosti kristalov, alotropija diamanta in grafita, koordinacijsko število, strukturi NaCl in CsCl",
       ]],
       ["Kemijsko računanje", [
         "Množina snovi | mol, molska masa, Avogadrova konstanta",
@@ -738,9 +739,12 @@ export const PATHS = {
         "Karboksilne kisline in derivati | estri, amidi",
         "Dušikove organske spojine | amini, amidi, aminokisline, bazičnost aminov",
         "Organske reakcije | adicija, substitucija, eliminacija",
+        "Mehanizmi organskih reakcij | elektrofili, nukleofili in radikali, homolitska in heterolitska prekinitev vezi, karbokation, karboanion, substrat, reagent, intermediat, produkt, reakcijski pogoji, reakcijska shema, radikalska substitucija, elektrofilna adicija, elektrofilna aromatska substitucija, nukleofilna substitucija in adicija, selektivnost radikalskega halogeniranja",
       ]],
       ["Biološko pomembne spojine", [
         "Ogljikovi hidrati, lipidi, beljakovine | zgradba in lastnosti",
+        "Lipidi in površinsko aktivne snovi | umiljivi in neumiljivi lipidi, trigliceridi in voski, maščobe v prehrani, esencialne maščobne kisline, v maščobah topni vitamini, žarkost, steroidi, mila in detergenti, micele, trda voda, biorazgradljivost",
+        "Aminokisline in beljakovine | delitev aminokislin, D- in L-aminokisline v Fischerjevi projekciji, dipolarni ion, izoelektrična točka, ninhidrinski test, papirna kromatografija in Rf, nastanek in hidroliza peptidov, aminokisline iz formule peptida, zgradba beljakovin, konjugirane beljakovine, biuretska reakcija, esencialne aminokisline",
         "Polimeri | polimerizacija, polikondenzacija",
       ]],
     ],

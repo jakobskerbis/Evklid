@@ -17,7 +17,69 @@ Gradimo po en košček. Za vsakim je vprašanje v eni vrstici; odgovori, preden 
 
 **1. Monosaharidi.** Najmanjši ogljikovi hidrati so **monosaharidi**. Najpomembnejši je **glukoza** $\mathrm{C_6H_{12}O_6}$. V odprti obliki je veriga šestih ogljikov: na prvem je aldehidna skupina $\mathrm{{-}CHO}$, na ostalih petih po ena skupina $\mathrm{{-}OH}$. **Fruktoza** (sadni sladkor) ima isto formulo, a namesto aldehidne ima ketonsko skupino na drugem ogljiku. Glukoza in fruktoza sta torej izomera.
 
+Monosaharide delimo na dva načina. Po številu ogljikov so **trioze** (3 C), **pentoze** (5 C, npr. riboza) in **heksoze** (6 C: glukoza, fruktoza, galaktoza). Po karbonilni skupini so **aldoze** (aldehidna skupina na prvem ogljiku) in **ketoze** (ketonska skupina, navadno na drugem ogljiku). Oboje združimo v eno ime: glukoza je aldoheksoza, fruktoza ketoheksoza, riboza aldopentoza.
+
+Odprto verigo narišemo s **Fischerjevo formulo**: veriga je navpična, ogljik 1 je zgoraj, skupine $\mathrm{{-}OH}$ in atomi H so levo in desno od nje.
+
+:::risba molekula
+opis: Fischerjevi formuli. Levo glukoza: od zgoraj navzdol CHO, nato štirje ogljiki s skupino OH desno, levo, desno, desno (H na nasprotni strani), spodaj CH₂OH. Desno fruktoza: zgoraj CH₂OH, pod njim C = O, nato trije ogljiki s skupino OH levo, desno, desno, spodaj CH₂OH.
+podnapis: Levo glukoza (aldoza), desno fruktoza (ketoza).
+---
+     CHO            CH2OH
+     |              |
+ H – C – OH         C = O
+     |              |
+HO – C – H     HO – C – H
+     |              |
+ H – C – OH     H – C – OH
+     |              |
+ H – C – OH     H – C – OH
+     |              |
+     CH2OH          CH2OH
+:::
+
 V vodi se glukoza večinoma zapre v šesterokotni obroč iz petih ogljikov in enega kisika. Skupina $\mathrm{{-}OH}$ na petem ogljiku se pri tem adira na aldehidno skupino na prvem ogljiku iste molekule.
+
+Obroč narišemo s **Haworthovo formulo**: obroč leži vodoravno, sprednji robovi so odebeljeni. Skupina, ki je v Fischerjevi formuli desno, je v Haworthovi pod obročem, skupina z leve pa nad njim. Skupina $\mathrm{{-}CH_2OH}$ (ogljik 6) je nad obročem. Na ogljiku 1 nastane nova skupina $\mathrm{{-}OH}$: pod obročem pri **α-glukozi**, nad njim pri **β-glukozi**. Šestčlenskemu obroču s kisikom rečemo **piranoza**. Fruktoza se zapre v petčlenski obroč, **furanozo**: skupina $\mathrm{{-}OH}$ na petem ogljiku se adira na ketonsko skupino na drugem.
+
+:::risba skica
+opis: Haworthova formula α-glukoze. Šestčlenski obroč iz ogljikov 1 do 5 in kisika, kisik je zadaj desno. Pod obročem so skupine OH na ogljikih 1, 2 in 4, nad obročem skupina OH na ogljiku 3 in skupina CH₂OH na ogljiku 5. Na nasprotni strani vsakega ogljika je atom H.
+območje: 0; 0,6 .. 10; 7,4
+enota: 30
+črta: 1,8; 4 -> 3,8; 5,2
+črta: 3,8; 5,2 -> 5,85; 5,2
+črta: 6,55; 5 -> 8,2; 4
+črta: 8,2; 4 -> 6,8; 2,8 | debelo
+črta: 6,8; 2,8 -> 3,2; 2,8 | debelo
+črta: 3,2; 2,8 -> 1,8; 4 | debelo
+napis: 6,2; 5,2 | O | sredina | debelo
+črta: 8,2; 4 -> 8,2; 2,9
+napis: 8,2; 2,5 | OH | sredina
+črta: 8,2; 4 -> 8,2; 4,8
+napis: 8,2; 5,2 | H | sredina
+črta: 6,8; 2,8 -> 6,8; 1,7
+napis: 6,8; 1,3 | OH | sredina
+črta: 6,8; 2,8 -> 6,8; 3,25
+napis: 6,8; 3,6 | H | sredina
+črta: 3,2; 2,8 -> 3,2; 3,25
+napis: 3,2; 3,6 | OH | sredina
+črta: 3,2; 2,8 -> 3,2; 1,7
+napis: 3,2; 1,3 | H | sredina
+črta: 1,8; 4 -> 1,8; 2,9
+napis: 1,8; 2,5 | OH | sredina
+črta: 1,8; 4 -> 1,8; 4,8
+napis: 1,8; 5,2 | H | sredina
+črta: 3,8; 5,2 -> 3,8; 6,4
+napis: 3,8; 6,8 | CH₂OH | sredina
+črta: 3,8; 5,2 -> 3,8; 4,75
+napis: 3,8; 4,4 | H | sredina
+napis: 8,6; 3,75 | 1 | sredina | siva
+napis: 7,15; 2,5 | 2 | sredina | siva
+napis: 2,85; 2,5 | 3 | sredina | siva
+napis: 1,4; 3,75 | 4 | sredina | siva
+napis: 4,15; 5,5 | 5 | sredina | siva
+podnapis: α-glukoza: OH na ogljiku 1 je pod obročem.
+:::
 
 Lastnosti izhajajo iz skupin $\mathrm{{-}OH}$. Monosaharidi tvorijo z vodo veliko vodikovih vezi, zato so v njej dobro topni. So trdni, kristalni in sladki. Glukoza se v raztopini deloma odpre in kot aldehid reducira Fehlingov reagent (oborina $\mathrm{Cu_2O}$) in Tollensov reagent (srebrno ogledalo).
 
@@ -26,6 +88,14 @@ Lastnosti izhajajo iz skupin $\mathrm{{-}OH}$. Monosaharidi tvorijo z vodo velik
 **2. Od dveh do tisočih glukoz.** Dva monosaharida se povežeta tako, da skupina $\mathrm{{-}OH}$ ene molekule reagira s skupino $\mathrm{{-}OH}$ druge. Nastane **glikozidna vez** $\mathrm{C{-}O{-}C}$, odcepi se molekula vode. Taki reakciji, pri kateri se dve molekuli združita in se odcepi majhna molekula, rečemo **kondenzacija**.
 
 Iz glukoze in fruktoze nastane **saharoza** (namizni sladkor), iz dveh glukoz maltoza. To sta **disaharida**. Saharoza ne reducira Fehlingovega reagenta: karbonilni skupini obeh monosaharidov sta porabljeni za glikozidno vez.
+
+Glikozidno vez zapišemo z ogljikoma, ki ju povezuje, in z obliko (α ali β) prvega ogljika. **Laktoza** (mlečni sladkor) vsebuje **galaktozo**, aldoheksozo, ki se od glukoze razlikuje le v legi skupine $\mathrm{{-}OH}$ na ogljiku 4.
+
+- **maltoza**: glukoza + glukoza; ogljik 1 α-glukoze je prek kisika vezan na ogljik 4 druge glukoze, vez **α(1→4)**;
+- **laktoza**: galaktoza + glukoza; ogljik 1 β-galaktoze je vezan na ogljik 4 glukoze, vez **β(1→4)**;
+- **saharoza**: glukoza + fruktoza; vez povezuje ogljik 1 α-glukoze in ogljik 2 β-fruktoze, **α1→β2**.
+
+V maltozi in laktozi ostane ogljik 1 druge glukoze prost. Njen obroč se lahko odpre v aldehid, zato reducirata Fehlingov reagent. Laktozo v črevesju razgradi encim laktaza; kdor ga nima dovolj, mleka ne prenaša dobro.
 
 :::premisli
 Saharoza nastane iz glukoze in fruktoze, ki imata obe molsko maso $180\,\mathrm{g/mol}$. Napovej molsko maso saharoze, ne da bi seštel atome v $\mathrm{C_{12}H_{22}O_{11}}$.
@@ -39,7 +109,9 @@ Ko se poveže na stotine ali tisoče glukoz, nastanejo **polisaharidi**:
 - **glikogen**: zaloga glukoze v jetrih in mišicah živali in človeka;
 - **celuloza**: gradi stene rastlinskih celic; dolge ravne verige se povežejo v trdna vlakna, ki so netopna v vodi.
 
-Obratna reakcija kondenzacije je **hidroliza**: z vodo (ob kislini ali encimih v prebavilih) se polisaharid razgradi nazaj do glukoze. Škrob in celuloza sta oba zgrajena iz glukoze, a so glukoze v njiju povezane drugače usmerjene. Naši encimi znajo hidrolizirati le vezi v škrobu, zato škrob prebavimo, celulozo pa ne.
+Obratna reakcija kondenzacije je **hidroliza**: z vodo (ob kislini ali encimih v prebavilih) se polisaharid razgradi nazaj do glukoze. Škrob in celuloza sta oba zgrajena iz glukoze, a so glukoze v njiju povezane drugače usmerjene. Naši encimi znajo hidrolizirati le vezi v škrobu, zato škrob prebavimo, celulozo pa ne. V škrobu in glikogenu so glukoze povezane z vezmi α(1→4), razvejitve pa z vezmi α(1→6); v celulozi z vezmi β(1→4).
+
+**Dokaz škroba z jodovico.** Jodovica je rjava raztopina joda v vodni raztopini kalijevega jodida. S škrobom se obarva modro-črno: veriga škroba se zvije v vijačnico, v katero se ujamejo molekule joda. Glukoza, maltoza in celuloza takih vijačnic nimajo, zato jodovica z njimi ostane rjava. Z jodovico spremljamo hidrolizo škroba: ko je ves škrob razgrajen, se vzorec ne obarva več modro.
 
 *Preveri v eni vrstici:* koliko molekul vode se odcepi, ko se poveže pet glukoz v ravno verigo? *(Štiri, ena za vsako vez.)*
 
@@ -165,6 +237,7 @@ $m(\mathrm{H_2O}) = 0{,}0200\,\mathrm{mol} \cdot 18\,\mathrm{g/mol} = 0{,}360\,\
 - Beljakovine so verige aminokislin s peptidnimi vezmi $\mathrm{{-}CO{-}NH{-}}$; vsebujejo tudi N (in S). Zgradba: primarna, sekundarna, terciarna, kvaterna. Denaturacija poruši obliko, ne peptidnih vezi.
 - Pri vsaki vezi med gradniki se odcepi voda (kondenzacija); hidroliza je obratna reakcija.
 - Energija: ogljikovi hidrati in beljakovine $17\,\mathrm{kJ/g}$, maščobe $37\,\mathrm{kJ/g}$, ker vsebujejo malo kisika.
+- Aldoze in ketoze; trioze, pentoze, heksoze. Glukoza tvori piranozo (α: OH na ogljiku 1 pod obročem), fruktoza furanozo. Maltoza α(1→4), laktoza (galaktoza + glukoza) β(1→4), saharoza α1→β2. Škrob se z jodovico obarva modro-črno.
 
 ## Drugače: Na sliki
 
@@ -190,7 +263,7 @@ Tri skupine kot tri nize:
 
 ## Drugače: Bolj natančno
 
-**Obroč glukoze.** V obroču je prvi ogljik nov stereocenter: skupina $\mathrm{{-}OH}$ na njem je pod ravnino obroča (α-glukoza) ali nad njo (β-glukoza). Škrob in glikogen sta iz α-glukoze, celuloza iz β-glukoze. V celulozi je vsaka naslednja glukoza obrnjena; ravne verige se z vodikovimi vezmi povežejo v vlakna. Naši encimi cepijo le vezi α.
+**Obroč glukoze.** Ogljik 1 je v obroču nov stereocenter, zato obstajata α- in β-glukoza. V celulozi je vsaka naslednja glukoza obrnjena; ravne verige se z vodikovimi vezmi povežejo v vlakna. Naši encimi cepijo le vezi α.
 
 **Kiralnost.** Vse aminokisline v beljakovinah razen glicina so kiralne; v živih bitjih je skoraj vedno le oblika L.
 
@@ -252,6 +325,87 @@ Tri skupine kot tri nize:
 ~ 1314 | Energijski vrednosti si zamenjal: maščobe dajo $37\,\mathrm{kJ/g}$, ogljikovi hidrati $17\,\mathrm{kJ/g}$.
 ~ 444 | To je le energija maščob. Prištej še energijo ogljikovih hidratov.
 > Maščobe: $12\,\mathrm{g} \cdot 37\,\mathrm{kJ/g} = 444\,\mathrm{kJ}$. Ogljikovi hidrati: $30\,\mathrm{g} \cdot 17\,\mathrm{kJ/g} = 510\,\mathrm{kJ}$. Skupaj $954\,\mathrm{kJ}$.
+
+? Riboza $\mathrm{C_5H_{10}O_5}$ ima v odprti obliki aldehidno skupino. Kam jo uvrstimo?
+- med ketopentoze
+~ Ketoze imajo ketonsko skupino, riboza pa aldehidno.
++ med aldopentoze
+- med aldoheksoze
+~ Heksoze imajo šest ogljikov, riboza pa pet.
+- med disaharide
+~ Disaharid nastane iz dveh monosaharidov. Riboza je en sam monosaharid.
+> Pet ogljikov pomeni pentozo, aldehidna skupina aldozo: riboza je aldopentoza.
+
+? Na risbi je fruktoza v obročni obliki (Haworthova formula). Katera trditev o njej je pravilna?
+:::risba skica
+opis: Haworthova formula fruktoze. Obroč iz štirih ogljikov, označenih z 2, 3, 4 in 5, in enega kisika zadaj. Na ogljiku 2 sta skupina OH nad obročem in skupina CH₂OH pod njim. Ogljik 3 ima OH nad obročem, ogljik 4 OH pod obročem, ogljik 5 skupino CH₂OH nad obročem. Na drugi strani ogljikov 3, 4 in 5 je atom H.
+območje: 0; 0,6 .. 10; 7,4
+enota: 30
+črta: 2,6; 4,2 -> 4,64; 5,22
+črta: 5,36; 5,22 -> 7,4; 4,2
+črta: 7,4; 4,2 -> 6,2; 2,6 | debelo
+črta: 6,2; 2,6 -> 3,8; 2,6 | debelo
+črta: 3,8; 2,6 -> 2,6; 4,2 | debelo
+napis: 5; 5,4 | O | sredina | debelo
+črta: 7,4; 4,2 -> 7,4; 5,3
+napis: 7,4; 5,7 | OH | sredina
+črta: 7,4; 4,2 -> 7,4; 1,4
+napis: 7,4; 1 | CH₂OH | sredina
+črta: 6,2; 2,6 -> 6,2; 3,2
+napis: 6,2; 3,6 | OH | sredina
+črta: 6,2; 2,6 -> 6,2; 2
+napis: 6,2; 1,6 | H | sredina
+črta: 3,8; 2,6 -> 3,8; 1,9
+napis: 3,8; 1,5 | OH | sredina
+črta: 3,8; 2,6 -> 3,8; 3,2
+napis: 3,8; 3,6 | H | sredina
+črta: 2,6; 4,2 -> 2,6; 5,4
+napis: 2,6; 5,8 | CH₂OH | sredina
+črta: 2,6; 4,2 -> 2,6; 3,5
+napis: 2,6; 3,1 | H | sredina
+napis: 7,75; 4,45 | 2 | sredina | siva
+napis: 6,55; 2,35 | 3 | sredina | siva
+napis: 3,45; 2,35 | 4 | sredina | siva
+napis: 2,25; 4,45 | 5 | sredina | siva
+:::
++ Obroč je petčlenski (štirje ogljiki in kisik), zato je to furanoza.
+- Obroč je šestčlenski, zato je to piranoza.
+~ Preštej oglišča obroča: štirje ogljiki in en kisik, skupaj pet. Šestčlenski obroč, piranozo, tvori glukoza.
+- Skupina $\mathrm{{-}OH}$ na ogljiku 2 je nastala iz aldehidne skupine.
+~ Fruktoza je ketoza. Na ogljiku 2 je bila ketonska skupina; aldehidne skupine fruktoza nima.
+- Kisik v obroču izvira iz skupine $\mathrm{{-}OH}$ na ogljiku 6.
+~ Obroč zapre skupina $\mathrm{{-}OH}$ na ogljiku 5. Ogljik 6 je v skupini $\mathrm{{-}CH_2OH}$ zgoraj levo, zunaj obroča.
+> Skupina $\mathrm{{-}OH}$ na ogljiku 5 se adira na ketonsko skupino na ogljiku 2. Nastane petčlenski obroč (furanoza), na ogljiku 2 pa nova skupina $\mathrm{{-}OH}$.
+
+? Mleko vsebuje laktozo. Kaj nastane, ko jo encim laktaza v črevesju hidrolizira?
+- dve molekuli glukoze
+~ To sta gradnika maltoze. Laktoza ima namesto ene glukoze galaktozo.
+- glukoza in fruktoza
+~ To sta gradnika saharoze, namiznega sladkorja.
++ galaktoza in glukoza
+- glicerol in maščobne kisline
+~ To so produkti hidrolize maščob. Laktoza je disaharid.
+> Laktoza je iz galaktoze in glukoze, povezanih z vezjo β(1→4). Hidroliza pretrga to vez in porabi eno molekulo vode.
+
+? Laktoza reducira Fehlingov reagent, saharoza pa ne. Zakaj?
+- Vez v laktozi je šibkejša in se v reagentu pretrga.
+~ Fehlingov reagent glikozidne vezi ne cepi. Reducira ga aldehidna skupina, ki nastane, ko se prosti obroč odpre.
+- Saharoza nima glikozidne vezi.
+~ Saharoza je disaharid, zato ima glikozidno vez α1→β2 med glukozo in fruktozo.
++ Vez β(1→4) v laktozi pusti ogljik 1 glukoze prost, vez α1→β2 v saharozi pa poveže oba karbonilna ogljika.
+- Laktoza je monosaharid, saharoza pa disaharid.
+~ Obe sta disaharida. Laktoza je iz galaktoze in glukoze.
+> V laktozi se obroč glukoze s prostim ogljikom 1 lahko odpre v aldehid, ki reducira $\mathrm{Cu^{2+}}$ do $\mathrm{Cu_2O}$. V saharozi sta karbonilna ogljika obeh enot porabljena za vez.
+
+? Raztopini škroba dodaš slino (v njej je encim amilaza) in jo držiš pri $37\,^\circ\mathrm{C}$. Vsako minuto kapneš kapljico zmesi v jodovico. Prvi vzorci se obarvajo modro-črno, po desetih minutah ostane jodovica rjava. Kaj to pomeni?
+- Jod je škrob oksidiral do glukoze.
+~ Jod je le reagent za dokaz in škroba ne razgradi. Razgradi ga amilaza s hidrolizo.
++ Amilaza je škrob hidrolizirala do manjših sladkorjev, ki z jodom ne dajo modre barve.
+- Škrob se je pri $37\,^\circ\mathrm{C}$ le raztopil, zato barve ne vidimo.
+~ Tudi raztopljen škrob se z jodovico obarva modro-črno. Barva izgine šele, ko škroba ni več.
+- Iz škroba je nastala celuloza.
+~ Amilaza škrob razgrajuje, ne gradi celuloze. Nastanejo maltoza in drugi manjši sladkorji.
+> Modro-črna barva nastane, ko se jod ujame v vijačnico škroba. Ko amilaza škrob razgradi do maltoze in drugih manjših sladkorjev, vijačnic ni več in jodovica ostane rjava.
 
 :::simboli
 w | masni delež kisika | | – |

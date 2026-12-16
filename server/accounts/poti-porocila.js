@@ -6,12 +6,11 @@ import { buildGoalReminder, reminderDays, ljNow, vadilDanes } from "./goal-remin
 import { eraseAccount } from "./izbris.js";
 import { runInactive, neaktivniVklopljeni } from "./neaktivni.js";
 import { kotOpravilo, opravila } from "../proces/opravila.js";
-import { Throttle } from "./auth.js";
 
 export function namestiPorocila(app, ctx) {
   const {
     baseUrl, db, children, selfIds, aiUsage, childIds, sendMail, mailer, selfOnly, isMinor, isAdminEmail, log, stripeCustomerToForget, guests,
-    recordPilotDeletion, clearPilotLevels, forgetStripeCustomer,
+    recordPilotDeletion, clearPilotLevels, forgetStripeCustomer, omejitev,
   } = ctx;
 
   // --- tedensko poročilo ---
@@ -32,21 +31,42 @@ export function namestiPorocila(app, ctx) {
   app.get("/api/account/weekly-report/preview", (req, res) => res.type("html").send(reportFor(req.parent, req).html));
 
   // Ročno pošiljanje poročila: vsak klic je e-pošta, zato meja na račun (SRV-002: brez nje je en račun lahko porabil
-  // kvoto pošiljanja za vse, tudi za potrditve in nova gesla).
-  const rocnoPorocilo = new Throttle(3, 24 * 3600000);
+  // kvoto pošiljanja za vse, tudi za potrditve in nova gesla). Trajni meji (ponovni zagon ju ne ponastavi): 3 poslana
+  // poročila na dan (šteje samo uspešno poslano; pošiljanje v teku šteje, da hkratni kliki ne obidejo meje) in 10
+  // poskusov na dan (tudi neuspelih: ponavljanje ob izpadu Resend ne pošilja v nedogled).
+  const rocnoPorocilo = omejitev("porocilo-poslano", 3, 24 * 3600000);
+  const rocnoPoskusi = omejitev("porocilo-poskusi", 10, 24 * 3600000);
   app.post("/api/account/weekly-report/send", kotOpravilo("poročilo", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(400).json({ error: "Najprej ustvari račun." });
     if (!childIds(p.id).length) return res.status(400).json({ error: "Najprej dodaj profil." });
-    if (rocnoPorocilo.blocked(p.id)) return res.status(429).json({ error: "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." });
-    rocnoPorocilo.fail(p.id);
-    const ok = await sendMail(p.email, reportMail(p, req));
+    if (rocnoPorocilo.blocked(p.id)) {
+      const poslanih = rocnoPorocilo.zapis(p.id)?.count ?? 0;
+      return res.status(429).json({ error: poslanih >= 3 ? "Poročilo je bilo danes poslano že trikrat. Poskusi jutri." : "Pošiljanje poročila že poteka. Počakaj trenutek." });
+    }
+    if (rocnoPoskusi.blocked(p.id)) return res.status(429).json({ error: "Danes je bilo preveč poskusov pošiljanja. Poskusi jutri." });
+    // Skupna kvota e-pošte (SRV-002) dosežena: ne porabi uporabnikovega poskusa.
+    const kvota = mailer.kvota?.dovoli(false);
+    if (kvota && !kvota.ok) return res.status(503).json({ error: /počaka/.test(kvota.razlog) ? "Pošiljanje e-pošte trenutno ne deluje. Poskusi čez nekaj minut." : "Pošiljanje poročil je danes začasno ustavljeno. Poskusi jutri." });
+    rocnoPoskusi.fail(p.id);
+    const koncaj = rocnoPorocilo.zacni(p.id);
+    let ok = false;
+    try {
+      ok = await sendMail(p.email, { ...reportMail(p, req), nujno: false });
+      if (ok) rocnoPorocilo.fail(p.id);
+    } finally {
+      koncaj();
+    }
     res.status(ok ? 200 : 502).json(ok ? { ok: true, dev: !mailer.enabled } : { error: "Pošiljanje ni uspelo." });
   }));
 
   async function sendWeeklyAll(now = new Date()) {
     const period = weekKey(now);
-    const parents = db.prepare("SELECT * FROM parents WHERE weekly_email = 1 AND email_verified_at IS NOT NULL").all();
+    // Najprej tisti, ki so poročilo dobili najdlje nazaj (ali nikoli): če skupna kvota e-pošte (SRV-002) ustavi
+    // pošiljanje, naslednji teden ne izpadejo isti starši.
+    const parents = db.prepare(`SELECT p.* FROM parents p WHERE p.weekly_email = 1 AND p.email_verified_at IS NOT NULL
+      ORDER BY (SELECT MAX(e.period) FROM email_log e WHERE e.parent_id = p.id AND e.kind = 'weekly' AND e.ok IS NOT 0) IS NOT NULL,
+        (SELECT MAX(e.period) FROM email_log e WHERE e.parent_id = p.id AND e.kind = 'weekly' AND e.ok IS NOT 0), p.id`).all();
     let sent = 0;
     for (const p of parents) {
       if (!childIds(p.id).length) continue;
@@ -56,9 +76,11 @@ export function namestiPorocila(app, ctx) {
       if (report.quiet) continue; // dva tedna brez vaje: ne pošiljamo praznih poročil
       // Zaustavitev (REV-SRV-001): naslednjega prejemnika ne zasedemo; ostali dobijo poročilo ob naslednjem teku.
       if (opravila.zaprto) break;
+      // Skupna kvota (SRV-002): nenujna pošta se ustavi pred rezervo; neposlani ostanejo za naslednji zagon urnika.
+      if (mailer.kvota && !mailer.kvota.dovoli(false).ok) break;
       const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'weekly', ?)").run(p.id, period);
       if (!claim.changes) continue;
-      const ok = await sendMail(p.email, report);
+      const ok = await sendMail(p.email, { ...report, nujno: false });
       if (!ok) db.prepare("UPDATE email_log SET ok = 0 WHERE parent_id = ? AND kind = 'weekly' AND period = ?").run(p.id, period);
       else sent++;
     }
@@ -82,9 +104,10 @@ export function namestiPorocila(app, ctx) {
         // Že poslan danes: brez poizvedbe o vaji. Sicer vadilDanes (ena omejena poizvedba), nato zasedba.
         if (goalSent.get(p.id, period) || vadilDanes(db, child.id, date)) continue;
         if (opravila.zaprto) break;
+        if (mailer.kvota && !mailer.kvota.dovoli(false).ok) return sent; // SRV-002: rezerva kvote ostane nujni pošti
         const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, 'goal', ?)").run(p.id, period);
         if (!claim.changes) continue;
-        const ok = await sendMail(p.email, buildGoalReminder(child, n, { appUrl: baseUrl(null) + "/", self }));
+        const ok = await sendMail(p.email, { ...buildGoalReminder(child, n, { appUrl: baseUrl(null) + "/", self }), nujno: false });
         if (!ok) db.prepare("UPDATE email_log SET ok = 0 WHERE parent_id = ? AND kind = 'goal' AND period = ?").run(p.id, period);
         else sent++;
       }

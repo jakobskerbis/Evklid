@@ -279,7 +279,6 @@ function rezultat(k) {
   const m = /(-\s*)?(\d+(?:[.,]\d+)?)/.exec(del);
   return m ? Number(`${m[1] ? "-" : ""}${m[2].replace(",", ".")}`) : null;
 }
-const decimalna = (t) => stevila(String(t).replace(/(\d)\s+(\d{3})(?!\d)/g, "$1$2")).map(Number);
 
 // Ali se rešitev (AI ali lastni reševalnik) ujema s pričakovano: vsak pričakovani rezultat najden; pri AI rešitvah
 // enačbe tudi nobena odvečna (npr. lažna rešitev korenske enačbe).

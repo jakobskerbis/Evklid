@@ -33,6 +33,8 @@ export const NOV_IZPAD_MS = { prehodna: 6 * URA, kriticna: URA };
 export const SVEZ_AI_MS = { kriticna: 6 * URA, prehodna: URA };
 export const SVEZ_POSTA_MS = URA; // prehodna napaka pošte (omrežje, 429, 5xx) v alarmu eno uro kot v Straži
 export const SVEZ_ZAGON_MS = URA; // alarm »zagon« še uro po nepričakovanem ponovnem zagonu
+export const OBNOVA_MEJA_DNI = 31; // poskusna obnova kopije zunaj strežnika (I-03): zadnja uspešna največ toliko dni nazaj
+const DAN_MS = 24 * URA;
 // % zasedenosti diska z bazo (kot df: brez rezerve ext4), nad tem opozorilo. 70 % (I-02, načrt 9,5): na 1 GB disku
 // ostane še ~300 MB, dovolj za nekaj dni dnevnih kopij (vsaka je velika kot baza), preden se začnejo krčiti.
 export const PRIVZETO_DISK = 70;
@@ -114,9 +116,12 @@ export function razlogiAlarma(j, { bazaOk = true, now = Date.now() } = {}) {
   // Pošta: 401/403 (ključ Resend) do prvega uspeha; prehodne napake (omrežje, 429, 5xx) samo prvo uro.
   const po = j.posta;
   const zadnjaPosta = po?.zadnjaNapaka && (!po.zadnjiUspeh || po.zadnjaNapaka > po.zadnjiUspeh) ? String(po.razlog || "") : "";
-  if (po?.nastavljena && (/^(401|403)/.test(zadnjaPosta) || (/^(omrežje|429|5\d\d)/.test(zadnjaPosta) && now - Date.parse(po.zadnjaNapaka) < SVEZ_POSTA_MS))) r.push("posta");
+  if (po?.nastavljena && (/^(401|403)/.test(zadnjaPosta) || (/^(omrežje|429|5\d\d)/.test(zadnjaPosta) && now - Date.parse(po.zadnjaNapaka) < SVEZ_POSTA_MS)) || po?.kvota?.izcrpana) r.push("posta"); // SRV-002: porabljena kvota ustavi tudi nujno pošto
   const pk = j.preverjanjeKopij;
-  if (j.kopije?.napaka || j.kopijeZunaj?.napaka || (pk && pk.ok === false && !pk.prehodna)) r.push("kopije");
+  // Poskusna obnova kopije zunaj strežnika (I-03): zadnja uspešna največ 31 dni nazaj (teče na 28 dni). Brez datuma
+  // ni alarma: prva teče prvo noč po objavi, njen neuspeh pa da pk.ok === false.
+  const staraObnova = j.kopijeZunaj && pk?.obnovaOblak && Math.floor((now - Date.parse(`${pk.obnovaOblak}T00:00:00Z`)) / DAN_MS) > OBNOVA_MEJA_DNI;
+  if (j.kopije?.napaka || j.kopijeZunaj?.napaka || (pk && pk.ok === false && !pk.prehodna) || staraObnova) r.push("kopije");
   if (j.disk && j.disk.delez >= j.disk.opozorilo) r.push("disk");
   const pm = j.pomnilnik;
   if (pm && pm.najvecDelez > (pm.opozorilo ?? 85)) r.push("pomnilnik");

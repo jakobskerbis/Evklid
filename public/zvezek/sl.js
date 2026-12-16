@@ -225,6 +225,7 @@ export default {
   "zv.calc.empty": "Vpiši zapis.",
   "zv.calc.error": "Tega ne znam izračunati. Preveri zapis.",
   "zv.calc.undefined": "Rezultat ni definiran (na primer deljenje z 0).",
+  "zv.calc.matrix": "Matrike same ne izračunam: napiši det(…) ali inverz(…). Računov z matrikami (množenje, vsota) še ne znam.",
   "zv.calc.none": "Tu ni ničesar za izračunati ali narisati.",
   "zv.angles": "Koti",
   "zv.deg": "Stopinje",
