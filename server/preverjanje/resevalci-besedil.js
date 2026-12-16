@@ -258,7 +258,7 @@ export function resiBesedilo(naloga) {
 
 // --- sodba koraka ----------------------------------------------------------------------------------------------
 
-export const resevalciBesedilOn = () => process.env.EVKLID_RESEVALCI_BESEDIL === "1";
+export const resevalciBesedilOn = () => process.env.EVKLID_RESEVALCI_BESEDIL !== "0";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 function navaden(text) {

@@ -51,9 +51,10 @@ test("ovoj sodbe v klepetu: orodje le za stikalom in le za poznejši korak", asy
   const cas = async () => ({ ok: false });
   const args = { text: "2,5 * 0,8 = 20 m^2", isFirst: false, claimAsked: true, earlier: ["Izračunaj ploščino pravokotnika 250 cm × 80 cm v m²."], prevTutorText: "Najprej zapiši obe dolžini v isti enoti.", stepVerdict: () => null, presolve: () => null, looksLikeTask: () => true, cas };
   try {
-    delete process.env.EVKLID_RACUNI_KORAKA;
+    // privzeto vklopljeno (j 16. 12., kartica »Združi in vklopi vseh 5«); EVKLID_RACUNI_KORAKA=0 izklopi
+    process.env.EVKLID_RACUNI_KORAKA = "0";
     assert.equal((await sodbaKlepeta(args))?.verdict ?? null, null);
-    process.env.EVKLID_RACUNI_KORAKA = "1";
+    delete process.env.EVKLID_RACUNI_KORAKA;
     assert.equal((await sodbaKlepeta(args))?.verdict?.wrong, true);
     assert.equal((await sodbaKlepeta({ ...args, claimAsked: false }))?.verdict ?? null, null);
   } finally {
