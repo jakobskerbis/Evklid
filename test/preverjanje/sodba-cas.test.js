@@ -906,6 +906,17 @@ test("43. pregled: inštruktorjevo vprašanje zunaj zaprtega besednjaka (drug je
   assert.equal((await kasneje("Reši enačbo 2x + 3 = 11.", "x = 5", "Prenesi $3$ na desno stran."))?.verdict?.wrong, true);
 });
 
+test("45. pregled: matematika inštruktorja zunaj $…$, ukaz za podoperacijo, odvod odvoda: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Izračunaj √64 + 2^3.", "8", "Koliko je \\(\\sqrt{64}\\)?"], ["Reši enačbo x^2 - 5x + 6 = 0.", "x = 3", "Koliko je x₁?"],
+    ["Reši enačbo x^2 - 5x + 6 = 0.", "x = 3", "Kaj dobiš z »+«?"], ["Reši enačbo 2x + 6 = 0.", "x = 3", "Reši 2x = 6."],
+    ["Izračunaj sin 30° + cos 60°.", "1/2", "Koliko je sin 30°?"], ["Izračunaj (3 + 4i)(1 - 2i).", "5√5", "Izračunaj absolutno vrednost."],
+    ["Izračunaj (3 + 4i)(1 - 2i).", "5√5", "Kako izračunaš absolutno vrednost?"], ["Izračunaj 1/2 + 1/4 · 2/3.", "1/6", "Zmnoži ulomka."],
+    ["Poenostavi (x - 1)(x + 1) + 2x.", "x^2 - 1", "Kar zmnoži."], ["Odvajaj f(x) = x^3 - 2x.", "6x", "Odvajaj odvod."],
+    ["Izračunaj 3/4 + 1/6.", "9/12 in 2/12", "Kaj dobiš?"], ["Izračunaj 3/4 + 1/6.", "12", "Razširi ulomka."]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Izračunaj (2 + 3i)(1 - i)", "2 - 2i + 3i - 3i^2 = 2 + i - 3 = -1 + i", "Zmnoži vsak člen z vsakim."))?.verdict?.wrong, true);
+});
+
 test("44. pregled: vprašanje po drugem delu (»Kateri x ni rešitev?«, »Kaj dobiš na desni?«, »Kaj mora veljati za x?«), gol ukaz: brez sodbe", { skip }, async () => {
   for (const [n, t, p] of [["Reši enačbo log_2(x) + log_2(x - 2) = 3.", "x = -2", "Kateri x ni rešitev?"],
     ["Poenostavi (x + 1)^2 + (x - 1)^2.", "x^2 - 2x + 1", "Kaj dobiš na desni?"], ["Reši neenačbo log_3(x - 2) > 1.", "x > 2", "Kaj mora veljati za x?"],

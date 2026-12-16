@@ -17,7 +17,7 @@ import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
-import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona, zaprtTutor } from "./sodba-oblika.js";
+import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona, zaprtTutor, matematikaZunaj, podoperacija, vecVrednosti } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS !== "0";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -78,7 +78,7 @@ function kvadratna(sym, x = "x") {
 // Inštruktorjevo zadnje sporočilo
 
 // Inštruktor sprašuje po delu naloge (števec, faktor, notranja funkcija …): učenčev izraz ni rezultat vse naloge.
-const DEL_NALOGE = /(?<!\p{L})(?:števec|števc\p{L}*|imenovalec|imenovalc\p{L}*|faktor\p{L}*|člen\p{L}*|oklepaj\p{L}*|kvadrat binoma|notranj\p{L}*|zunanj\p{L}*|skupn\p{L}*|koeficient\p{L}*|osnov\p{L}*|eksponent\p{L}*|potenc\p{L}*|prv\p{L}*|drug\p{L}*|najprej|vmesn\p{L}*|del\p{L}*|zamenjav\p{L}*|substituc\p{L}*|nov\p{L}* spremenljiv\p{L}*|kandidat\p{L}*|vstavi\p{L}*|preizkus\p{L}*|preveri\p{L}*|diskriminant\p{L}*|teme\p{L}*|primer\p{L}*)(?!\p{L})/iu;
+const DEL_NALOGE = /(?<!\p{L})(?:razširi\p{L}*|pretvori\p{L}*|uredi\s+ulom\p{L}*|števec|števc\p{L}*|imenovalec|imenovalc\p{L}*|faktor\p{L}*|člen\p{L}*|oklepaj\p{L}*|kvadrat binoma|notranj\p{L}*|zunanj\p{L}*|skupn\p{L}*|koeficient\p{L}*|osnov\p{L}*|eksponent\p{L}*|potenc\p{L}*|prv\p{L}*|drug\p{L}*|najprej|vmesn\p{L}*|del\p{L}*|zamenjav\p{L}*|substituc\p{L}*|nov\p{L}* spremenljiv\p{L}*|kandidat\p{L}*|vstavi\p{L}*|preizkus\p{L}*|preveri\p{L}*|diskriminant\p{L}*|teme\p{L}*|primer\p{L}*)(?!\p{L})/iu;
 // Hipoteza ali nova naloga v inštruktorjevem sporočilu: sodba proti nalogi ne velja.
 // vprašanje po enem členu (»integral prvega člena«, »Odvajaj najprej prvi člen.«; enajsti pregled)
 const DEL_PO_VRSTI = /(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|tretj\p{L}*|zadnj\p{L}*|najprej|posamezn\p{L}*)(?!\p{L})/iu;
@@ -453,7 +453,7 @@ export async function sodbaCas(text, opts = {}) {
   // povedi pred vprašanjem iz zaprtega seznama tudi ob namigu o metodi; neznan pogoj pred vprašanjem (»Iščemo nenegativne
   // rešitve.«, »Rezultat podaj v procentih.«): brez sodbe, tudi brez napake (osemindvajseti pregled)
   const predOk = splosnoVprasanje(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).slice(0, -1).filter((x) => !/^začni\s+s\s+kvadratom\s+binoma\.$/iu.test(x)).concat("Kaj dobiš?").join(" "), n);
-  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS) || (!METODA.test(zadnja) ? !zaprtTutor(zadnja, n.besedilo) : /\d/.test(zadnja.replace(/\$[^$]*\$/g, ""))))) return null;
+  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS) || (!METODA.test(zadnja) ? !zaprtTutor(zadnja, n.besedilo) : matematikaZunaj(zadnja) || podoperacija(zadnja, n.besedilo)))) return null;
   const metoda = vprasanje === "splosno" && METODA.test(zadnja);
   const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");
@@ -1484,7 +1484,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], zg
     return izid(sv || vs, v);
   }
   if (!claimAsked) return null;
-  if (GOLO_STEVILO.test(izTeX(text)) && /\$[^$\n]*[-+*/^\\·×:][^$\n]*\$/.test(String(prevTutorText).slice(-400))) return null;
+  if ((GOLO_STEVILO.test(izTeX(text)) && /\$[^$\n]*[-+*/^\\·×:][^$\n]*\$/.test(String(prevTutorText).slice(-400))) || matematikaZunaj(prevTutorText) || vecVrednosti(text, taskMsg)) return null;
   // taskMsg velja le skupaj s firstPre: app.js počisti firstPre, ko je za nalogo nova naloga (pregled 2)
   let naloga = firstPre ? taskMsg : "";
   // vsako učenčevo sporočilo za nalogo (popravek, različica, pogoj »x > 0«, »na 2 decimalki«, »drugi odvod«) lahko nalogo

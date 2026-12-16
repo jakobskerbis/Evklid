@@ -416,13 +416,35 @@ const KORAK_BESEDE = /^(?:prenesi|preneseš|prenesemo|deli|deliš|delimo|pomnož
 // vprašanje (»Kateri x ni rešitev?«, »Kaj dobiš na desni?«, »Kaj mora veljati za x?«, »Kaj dobiš z obrazcem?«): brez besed, ki
 // izberejo del ali drugo količino; gol ukaz z eno besedo (»Zmnoži.«) je lahko le del računa (44. pregled)
 const NEVARNE_V_VPRASANJU = /^(?:velja|veljati|mora|moraš|absolutn\p{L}*|konjugiran\p{L}*|levi|desni|levo|desno|stran|strani|stranema|kateri|katera|katero|katerega|obrazec|obrazca|obrazcem|obrazcu|formul\p{L}*|odvod\p{L}*|integral\p{L}*|vrednost\p{L}*|ni|ne|narobe|pravilen|pravilna|člen\p{L}*|izraz\p{L}*|del)$/iu;
+// Matematika inštruktorja zunaj $…$ (»Koliko je \\(\\sqrt{64}\\)?«, »Koliko je x₁?«, »Reši 3x = 6.«, »z »+««): brez sodbe,
+// ker vprašanja po delu ali drugi enačbi beremo le v $…$ (45. pregled)
+export const matematikaZunaj = (t) => /[0-9=+\-−/^√∛²³¹⁰-⁹₀-₉₊₋½⅓⅔¼¾⅛π°∫∑∏≤≥<>±·×÷\\|]/u.test(String(t || "").replace(/\$\$[^$]*\$\$|\$[^$]*\$/g, " "));
+// Več vrednosti brez enačaja pri nalogi brez enačbe (»9/12 in 2/12« pri »Izračunaj 3/4 + 1/6«): vmesni korak, ne odgovor (45. pregled)
+export const vecVrednosti = (text, naloga) => !/[=<>≤≥]|reši|ničl|rešitv/iu.test(String(naloga || "")) && !/[=<>≤≥]/.test(String(text || "")) &&
+  /\d[^,;]*?(?:\s+(?:in|ter|pa)\s+|,\s+|;\s*)[^,;]*?\d/iu.test(String(text || "")) &&
+  (String(text || "").match(/\p{L}{2,}/gu) || []).every((w) => /^(?:in|ter|pa)$/iu.test(w));
+// Ukaz za podoperacijo (»Zmnoži ulomka.«, »Izračunaj absolutno vrednost.«, »Odvajaj odvod.«): le del računa, razen če je beseda
+// v nalogi (45. pregled)
+const PODOPERACIJA = /^(?:zmnož\p{L}*|množ\p{L}*|pomnož\p{L}*|sešte\p{L}*|seštej|odšte\p{L}*|odštej|prište\p{L}*|prištej|absolutn\p{L}*|konjugiran\p{L}*|vsot\p{L}*|razlik\p{L}*)$/iu;
+// »Zmnoži vsak člen z vsakim.« pri nalogi, ki je le zmnožek oklepajev, je cela naloga
+const celZmnozek = (t, nal) => /vsak\p{L}*\s+člen\p{L}*\s+z\s+vsakim/iu.test(t) && /^(?:\([^()]*\))+\.?$/u.test(String(nal).replace(/^[^(]*/u, "").replace(/\s+/g, ""));
+// tudi v namigu o metodi (»Kako izračunaš absolutno vrednost?«, »Uporabi obrazec za absolutno vrednost.«)
+export function podoperacija(t, besediloNaloge) {
+  const nal = new Set((izTeX(String(besediloNaloge || "")).match(/\p{L}+/gu) || []).map((w) => w.toLowerCase()));
+  const zmnozek = celZmnozek(String(t || ""), besediloNaloge);
+  return /odvod\p{L}*\s+odvod|odvaj\p{L}*\s+odvod/iu.test(String(t)) || (String(t || "").replace(/\$[^$]*\$/g, " ").match(/\p{L}+/gu) || [])
+    .some((w) => PODOPERACIJA.test(w) && !nal.has(w.toLowerCase()) && !(zmnozek && /^(?:zmnož|množ|pomnož)/iu.test(w)) &&
+      !(/^absolutn/iu.test(w) && /\|/.test(besediloNaloge)) && !(/^konjugiran/iu.test(w) && /[/÷:]/.test(besediloNaloge)));
+}
 export function zaprtTutor(t, besediloNaloge) {
+  if (matematikaZunaj(t) || /odvod\p{L}*\s+odvod|odvaj\p{L}*\s+odvod/iu.test(String(t))) return false;
+  const zmnozek = celZmnozek(String(t || ""), besediloNaloge);
   const nal = new Set((izTeX(String(besediloNaloge || "")).match(/\p{L}+/gu) || []).map((w) => w.toLowerCase()));
   const proza = String(t || "").replace(/\$[^$]*\$/g, " ").replace(/\\\(.*?\\\)/g, " ");
   const vprasanje = /\?/.test(proza) || /^\s*(?:\p{L}+[.!,]\s+){0,2}(?:kaj|kateri|katera|katero|kako|kje|koliko|kolikšn\p{L}*|kakšn\p{L}*|ali|zakaj|kdaj)(?!\p{L})/iu.test(proza);
   const besede = proza.match(/\p{L}+/gu) || [];
   if (besede.length === 1 && !/\$/.test(String(t)) && !TUTOR_NEVTRALNE.has(besede[0].toLowerCase())) return false;
-  const sme = (w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || nal.has(w.toLowerCase()) || (KORAK_BESEDE.test(w) && !(vprasanje && NEVARNE_V_VPRASANJU.test(w)));
+  const sme = (w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || nal.has(w.toLowerCase()) || (KORAK_BESEDE.test(w) && !(PODOPERACIJA.test(w) && !(zmnozek && /^(?:zmnož|množ|pomnož)/iu.test(w))) && !(vprasanje && NEVARNE_V_VPRASANJU.test(w)));
   return besede.every(sme);
 }
 // »Na dve decimalki natančno, koliko je $…$?«: besedilo pred »koliko je« v isti povedi mora biti iz zaprtega seznama

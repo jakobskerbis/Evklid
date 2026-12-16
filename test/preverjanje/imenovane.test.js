@@ -145,6 +145,12 @@ test("43. pregled: naloga sama spremeni podatke: brez sodbe", { skip }, async ()
   assert.equal(await sodi("f(2) = 7", "Dana je funkcija f(x) = x^2 + 1. Koliko je f(2), če v predpisu 1 zamenjamo s 3?"), null);
 });
 
+test("45. pregled: inštruktor vpraša po drugem zaporedju, enačbi ali vektorju ali po drugem odvodu: brez zavrnitve", { skip }, async () => {
+  assert.equal(await sodi("a10 = 47", "Aritmetično zaporedje ima a1 = 3 in d = 4. Izračunaj a10.", "Izračunaj a10 drugega zaporedja."), null);
+  assert.equal(await sodi("D = 49", "Izračunaj diskriminanto enačbe x^2 - 5x + 6 = 0.", "Izračunaj diskriminanto druge enačbe."), null);
+  assert.equal(await sodi("f'(x) = 6x", "Dana je funkcija f(x) = x^3 - 2x. Odvajaj funkcijo f.", "Odvajaj odvod."), null);
+});
+
 test("44. pregled: inštruktor imenuje količino, vprašanje naloge pa ni čisto: brez zavrnitve", { skip }, async () => {
   assert.equal(await sodi("a5 = 31", "Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a5 zaporedja z razliko 7.", "Koliko je $a_5$?"), null);
 });
