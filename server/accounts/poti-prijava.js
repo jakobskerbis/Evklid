@@ -571,7 +571,8 @@ export function namestiPrijavo(app, ctx) {
       res.set("Retry-After", String(retry));
       // Meja omrežja (šola, skupna povezava): nevtralno besedilo, ne »smo ti poslali« (#747 pregled 3).
       if (!own) return res.status(429).json({ error: `Iz tega omrežja je bilo poslanih veliko povezav. Poskusi znova čez ${min} min.`, code: "verify.tooManyNet", retry_after: retry, net: true });
-      return res.status(429).json({ error: `Povezavo smo poslali že večkrat. Poišči jo v e-pošti (tudi v mapah Promocije in Vsiljena pošta) ali poskusi znova čez ${min} min.`, retry_after: retry });
+      // Meja šteje tudi neuspela pošiljanja (AUDIT-196): besedilo ne trdi, da je sporočilo prišlo.
+      return res.status(429).json({ error: `Za povezavo je bilo v kratkem že več zahtev. Če je sporočilo prišlo, ga poišči v e-pošti (tudi v mapah Promocije in Vsiljena pošta), sicer poskusi znova čez ${min} min.`, retry_after: retry });
     }
     // Neuspelo pošiljanje tudi šteje v mejo: skript ob izpadu ponudnika ne kliče Resend brez konca.
     resendThrottle.fail(acct);
@@ -584,20 +585,27 @@ export function namestiPrijavo(app, ctx) {
       const kvota = mailer.kvota?.dovoli(true);
       if (kvota && !kvota.ok) {
         // Kvota pošte (naša ali Resend): nova pošta gre ven šele naslednji dan oz. mesec UTC.
-        const d = new Date();
-        const naprej = /mesečn/.test(kvota.razlog) ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) : Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
-        const retry = Math.max(60, Math.ceil((naprej - d.getTime()) / 1000));
+        const zdaj = new Date();
+        const naprej = /mesečn/.test(kvota.razlog) ? Date.UTC(zdaj.getUTCFullYear(), zdaj.getUTCMonth() + 1, 1) : Date.UTC(zdaj.getUTCFullYear(), zdaj.getUTCMonth(), zdaj.getUTCDate() + 1);
+        const retry = Math.max(60, Math.ceil((naprej - zdaj.getTime()) / 1000));
         const h = Math.ceil(retry / 3600);
+        const d = Math.ceil(retry / 86400); // mesečna kvota: do ~744 h, nad 48 h v dneh (vsaj 3)
+        const cez = h > 48 ? { code: "verify.mailQuotaDays", params: { d }, text: `${d} dni` } : { code: "verify.mailQuota", params: { h }, text: `${h} h` };
         res.set("Retry-After", String(retry));
-        return res.status(429).json({ error: `Dosežena je meja pošiljanja e-pošte. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez ${h} h.`, code: "verify.mailQuota", params: { h }, retry_after: retry });
+        return res.status(429).json({ error: `Dosežena je meja pošiljanja e-pošte. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez ${cez.text}.`, code: cez.code, params: cez.params, retry_after: retry });
       }
       res.set("Retry-After", "60");
       return res.status(503).json({ error: "Pošiljanje e-pošte trenutno ne deluje. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez nekaj minut.", code: "verify.mailDown", retry_after: 60 });
     }
-    // Med pošiljanjem je bil e-naslov morda potrjen ali žeton zamenjan (ponastavitev gesla, drugo pošiljanje): takrat ne pišemo.
-    const zapis = db.prepare("UPDATE parents SET verify_token_hash = ?, verify_expires_at = ? WHERE id = ? AND email_verified_at IS NULL AND verify_token_hash IS ?")
-      .run(sha256(token), isoIn(VERIFY_DAYS), p.id, p.verify_token_hash ?? null);
-    if (!zapis.changes && getParent(p.id)?.email_verified_at) return res.json({ ok: true, verified: true });
+    // Velja zadnje uspešno poslano sporočilo (hkratni »Pošlji znova« v dveh zavihkih, kot pred AUDIT-196). Ne pišemo, če
+    // je bil e-naslov med pošiljanjem potrjen (potrditev, nova gesla, Apple: vsi ti tokovi žeton počistijo in naslov
+    // potrdijo) ali zamenjan (pošta je šla na star naslov).
+    const zapis = db.prepare("UPDATE parents SET verify_token_hash = ?, verify_expires_at = ? WHERE id = ? AND email_verified_at IS NULL AND email = ?")
+      .run(sha256(token), isoIn(VERIFY_DAYS), p.id, p.email);
+    if (!zapis.changes) {
+      if (getParent(p.id)?.email_verified_at) return res.json({ ok: true, verified: true });
+      return res.status(409).json({ error: "Račun se je medtem spremenil. Osveži stran in poskusi znova." });
+    }
     res.json({ ok: true, ...(devLinks(req, p.email) ? { dev_verify_url: url } : {}) });
   });
 

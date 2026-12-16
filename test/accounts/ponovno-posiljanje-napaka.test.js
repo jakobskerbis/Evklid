@@ -17,10 +17,12 @@ async function withServer({ env = {}, resendKey = "re_x" } = {}, fn) {
   }
   const store = openDb(":memory:");
   const mails = [];
-  const state = { mode: "ok", calls: 0 };
+  const state = { mode: "ok", calls: 0, gates: [] }; // gates: obljube, ki zadržijo naslednje klice ponudnika
   const fetchFn = async (url, init = {}) => {
     if (new URL(url).host === "api.resend.com") {
       state.calls++;
+      const gate = state.gates.shift();
+      if (gate) await gate;
       if (state.mode === "p503") return { ok: false, status: 503, json: async () => ({ name: "internal_server_error", message: "down" }) };
       if (state.mode === "p429quota") return { ok: false, status: 429, json: async () => ({ name: "daily_quota_exceeded", message: "quota" }) };
       mails.push(JSON.parse(init.body));
@@ -55,7 +57,7 @@ async function withServer({ env = {}, resendKey = "re_x" } = {}, fn) {
   const resend = (opts = {}) => call("/api/auth/resend-verification", { method: "POST", ...opts });
   const verified = () => !!store.db.prepare("SELECT email_verified_at FROM parents WHERE email = ?").get(email).email_verified_at;
   try {
-    await fn({ call, resend, state, mails, hash, oldLink, verified });
+    await fn({ call, resend, state, mails, hash, oldLink, verified, store });
   } finally {
     server.close();
     for (const [k, v] of Object.entries(prev)) v === undefined ? delete process.env[k] : (process.env[k] = v);
@@ -142,6 +144,8 @@ test("AUDIT-196: po napaki gumb deluje – ponovni poskus uspe; neuspeli poskusi
     const blocked = await resend();
     assert.equal(blocked.status, 429, "meja #747 šteje tudi neuspele poskuse");
     assert.equal(blocked.body.code, undefined, "sporočilo meje na račun, ne kvote pošte");
+    // Meja šteje tudi neuspela pošiljanja: besedilo ne trdi, da je sporočilo prišlo.
+    assert.match(blocked.body.error, /^Za povezavo je bilo v kratkem že več zahtev\. Če je sporočilo prišlo, ga poišči v e-pošti/);
     assert.equal(state.calls, 4, "četrti klic ne gre do ponudnika");
     assert.equal((await call(oldLink)).loc, "/?verified=0");
     assert.equal((await call(LINK.exec(mails.at(-1).text)[0])).loc, "/?verified=1");
@@ -158,5 +162,63 @@ test("AUDIT-196: lokalni razvoj brez ključa Resend – »poslano« z dev_verify
     assert.equal((await call(LINK.exec(r.body.dev_verify_url)[0], { local: true })).loc, "/?verified=1");
     // Že potrjen: »že potrjeno« brez pošiljanja.
     assert.deepEqual((await resend({ local: true })).body, { ok: true, verified: true });
+  });
+});
+
+test("AUDIT-196: mesečna kvota – nad 48 h čas v dneh (verify.mailQuotaDays), sicer v urah", async () => {
+  await withServer({ env: { EVKLID_POSTA_MESECNO: "1" } }, async ({ resend, state }) => {
+    const r = await resend();
+    assert.equal(r.status, 429, JSON.stringify(r.body));
+    assert.equal(state.calls, 1, "samo registracija");
+    const h = Math.ceil(r.body.retry_after / 3600);
+    const d = new Date();
+    assert.ok(Math.abs(Date.now() + r.body.retry_after * 1000 - Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)) < 5000, "do začetka naslednjega meseca UTC");
+    if (h > 48) {
+      assert.equal(r.body.code, "verify.mailQuotaDays");
+      assert.equal(r.body.params.d, Math.ceil(r.body.retry_after / 86400));
+      assert.ok(r.body.params.d >= 3);
+      assert.match(r.body.error, new RegExp(`Poskusi znova čez ${r.body.params.d} dni\\.$`));
+    } else {
+      assert.equal(r.body.code, "verify.mailQuota");
+      assert.equal(r.body.params.h, h);
+    }
+  });
+});
+
+test("AUDIT-196: dve hkratni ponovni pošiljanji – obe 200, velja povezava iz zadnjega sprejetega sporočila", async () => {
+  await withServer({}, async ({ call, resend, state, mails, oldLink }) => {
+    let pusti;
+    state.gates.push(new Promise((r) => (pusti = r))); // prvo pošiljanje (A) čaka, dokler drugo (B) ne konča
+    const a = resend();
+    while (state.calls < 2) await new Promise((r) => setTimeout(r, 5));
+    const b = await resend();
+    assert.equal(b.status, 200, JSON.stringify(b.body));
+    const linkB = LINK.exec(mails.at(-1).text)[0];
+    pusti();
+    const ra = await a;
+    assert.equal(ra.status, 200, JSON.stringify(ra.body));
+    assert.deepEqual(ra.body, { ok: true });
+    assert.equal(mails.length, 3, "registracija + B + A");
+    const linkA = LINK.exec(mails.at(-1).text)[0];
+    assert.notEqual(linkA, linkB);
+    assert.equal((await call(oldLink)).loc, "/?verified=0");
+    assert.equal((await call(linkB)).loc, "/?verified=0", "starejše sporočilo ne velja");
+    assert.equal((await call(linkA)).loc, "/?verified=1", "zadnje sprejeto sporočilo potrdi");
+  });
+});
+
+test("AUDIT-196: e-naslov potrjen med pošiljanjem – odgovor »že potrjeno«, žeton se ne vrne", async () => {
+  await withServer({}, async ({ call, resend, state, hash, oldLink, verified }) => {
+    let pusti;
+    state.gates.push(new Promise((r) => (pusti = r)));
+    const a = resend();
+    while (state.calls < 2) await new Promise((r) => setTimeout(r, 5));
+    assert.equal((await call(oldLink)).loc, "/?verified=1");
+    assert.equal(hash(), null);
+    pusti();
+    const r = await a;
+    assert.deepEqual(r.body, { ok: true, verified: true });
+    assert.ok(verified());
+    assert.equal(hash(), null, "potrditev je žeton počistila; pošiljanje ga ne obnovi");
   });
 });
