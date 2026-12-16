@@ -65,6 +65,12 @@
   .gc-bar { gap: 2px; padding-inline: 6px; }
   .gc .gc-text-btn { padding-inline: 6px; }
 }
+/* AUDIT-199: napis, ki ne gre cel v vrstico (vrstica-gumbov.js), ostane le za bralnike zaslona, ne skrčen na nekaj pik */
+.gc-bar.gc-bar-ikone .gc-text-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gc .gc-bar-tesno { gap: 2px; padding-inline: 6px; }
+.gc .gc-bar-tesno .gc-btn { min-width: 36px; padding-inline: 4px; }
+.gc .gc-bar-tesno .gc-angle > button { padding: 4px 6px !important; }
+.gc .gc-bar-vrste { flex-wrap: wrap; row-gap: 4px; }
 @container gc-panel (max-width: 370px) {
   .gc-text-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .gc .gc-btn { min-width: 36px; padding-inline: 4px; }
