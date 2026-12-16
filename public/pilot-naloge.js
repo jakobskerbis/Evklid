@@ -733,13 +733,15 @@ function impactHtml(im, { pc, few }) {
       <p class="muted small">${esc(t("pilot.n.quizConceptNote"))}</p>`
     : "";
   // Končali (vsi) so v vrstici poteka; seznam pod njo šteje samo prikazano analizo (zaprti paketi), iz katere so
-  // povprečja, razlika in interval (AUDIT-201).
+  // povprečja, razlika in interval (AUDIT-201). Interval je za skupno razliko vseh parov; povprečje obeh vrstnih redov
+  // je v svoji vrstici, ne v isti kot interval.
   return `<h3>${esc(t("pilot.n.quiz"))}</h3>
     <p>${esc(t("pilot.n.quizFunnel", { invited: q.invited ?? "–", started: q.started, pre: q.nPre, paired: q.nPaired, dropped: q.dropped, days: q.dropDays, waiting: q.waiting }))}</p>
     ${concept}
     <ul class="pilot-sum"><li>${esc(t("pilot.n.quizPre", { n: q.shownPre ?? "–", avg: pc(q.pre) }))}</li>
       <li>${esc(t("pilot.n.quizPaired", { n: q.shownPaired ?? "–", pre: pc(q.pairedPre), post: pc(q.pairedPost), diff: pp(q.diff) }))}</li>${forms}${orders}
-      ${q.ci95 ? `<li>${esc(t("pilot.n.quizCi", { lo: pp(q.ci95[0]), hi: pp(q.ci95[1]), bal: pp(q.diffBalanced) }))}</li>` : ""}
+      ${q.ci95 ? `<li>${esc(t("pilot.n.quizCiPooled", { lo: pp(q.ci95[0]), hi: pp(q.ci95[1]) }))}</li>` : ""}
+      ${q.diffBalanced != null ? `<li>${esc(t("pilot.n.quizBalanced", { bal: pp(q.diffBalanced) }))}</li>` : ""}
       ${q.diffBalanced == null && q.shownPaired ? `<li>${esc(t("pilot.n.quizBalancedNA"))}</li>` : ""}</ul>
     ${slots}
     ${q.pairedPre != null ? `<p class="muted small">${esc(t("pilot.n.quizNote"))}</p>` : ""}

@@ -412,9 +412,11 @@ export function pilotTasksMarkdown(r) {
       ``,
       `- potek: povabljeni ${q.invited ?? "–"}, začeli prvi preizkus ${q.started}, končali prvega ${q.nPre}, končali oba ${q.nPaired}, odpadli ${q.dropped} (drugega niso končali v ${q.dropDays} dneh po odprtju), še lahko končajo ${q.waiting}`,
       // Končali (vsi) in v prikazani analizi (zaprti paketi, brez samo »Ne vem«) ločeno: povprečja, razlika in interval
-      // veljajo samo za prikazano analizo (AUDIT-201).
+      // veljajo samo za prikazano analizo (AUDIT-201). Razlika in interval sta skupna za vse pare (brez uteži po vrstnem
+      // redu); povprečje obeh vrstnih redov je v svoji vrstici. »Ob drugem preizkusu«, ne »po 14 dneh«: 14 dni je samo
+      // prag odprtja, drugi preizkus je lahko končan pozneje.
       `- začetni preizkus: končali ${q.nPre}, v prikazani analizi ${q.shownPre ?? "–"}; povprečje (samo prikazana analiza) ${pc(q.pre)}`,
-      `- oba preizkusa (isti učenci): končali ${q.nPaired}, v prikazani analizi ${q.shownPaired ?? "–"}; v tej analizi prej ${pc(q.pairedPre)}, po 14 dneh ${pc(q.pairedPost)}, razlika ${pp(q.diff)}${q.ci95 ? ` (95 % interval ${pp(q.ci95[0])} do ${pp(q.ci95[1])})` : ""}`,
+      `- oba preizkusa (isti učenci): končali ${q.nPaired}, v prikazani analizi ${q.shownPaired ?? "–"}; v tej analizi prej ${pc(q.pairedPre)}, ob drugem preizkusu ${pc(q.pairedPost)}, skupna razlika vseh parov ${pp(q.diff)}${q.ci95 ? ` (95 % interval skupne razlike ${pp(q.ci95[0])} do ${pp(q.ci95[1])})` : ""}`,
     );
     if (q.diffBalanced != null) lines.push(`- razlika kot povprečje obeh vrstnih redov (izravna razliko med oblikama): ${pp(q.diffBalanced)}`);
     else if (q.shownPaired) {
