@@ -832,7 +832,7 @@
   "pi.topicNote": "A 70 %-nál kevesebb pontot hozó témáknál van Gyakorlás gomb. Az eredmény a gyenge pontjaid közé is beszámít.",
   "pi.close": "Bezárás",
   "pi.ungradedChoice": "A választható feladatoknál csak a választottakat pontozd; a nem pontozottak nem számítanak.",
-  "pi.choiceRule": "A választható feladatoknál jelöld meg, melyek számítanak (Feladat beszámítása). Jelölés nélkül az első pontozottak számítanak a feladatlap sorrendjében, így egy másik feladatnál beírt 0 is kiszoríthat egy feladatot.",
+  "pi.choiceRule": "A választható feladatoknál jelöld meg, melyek számítanak (Feladat beszámítása). A jelölés nélküli helyeket az első pontozottak töltik ki a feladatlap sorrendjében, így egy másik feladatnál beírt 0 is kiszoríthat egy feladatot.",
   "pi.notCounted": "Ezek a választható feladatok nem számítanak: {tasks}.",
   "pi.notCountedHow": "Ha másik feladatot szeretnél beszámítani, jelöld meg a Feladat beszámítása jelölővel.",
   "pi.openTasks": "Meg nem oldott választható feladatok: {n} (0 pont).",

@@ -236,9 +236,17 @@ test("AUDIT-198: izrecna izbira B1/B3 (RIC: najprej štejejo označene naloge) d
   const names = (c) => [...c.tasks].filter((tk) => tk.section === "B").map(taskKey);
   assert.deepEqual(names(simCounted(sc, b2full, ["B2a", "B2b"])), ["B1", "B3"]);
   assert.deepEqual(names(simCounted(sc, b2full, null, izbira)), ["B1", "B3"]);
-  // Ena oznaka: šteje natanko označena, drugo mesto je prosto (0 točk, brez teme).
+  // Manj oznak kot mest: najprej označene, preostalo mesto zapolni prva ocenjena neoznačena (dosedanje pravilo).
   const one = gradeSim(PM, p, null, b2full, ["B3"]);
-  assert.deepEqual([one.points, one.open, maxSum(one)], [48, 1, 60]);
+  assert.deepEqual([one.points, one.open, maxSum(one)], [55, 0, 70], "B3 označena + B1 (prva ocenjena)");
+  const b1 = gradeSim(PM, p, null, base, ["B1"]);
+  assert.deepEqual([b1.points, b1.maxPoints, b1.open, maxSum(b1)], [55, 70, 0, 70], "B1 označena + B3 ocenjena, ne 53/70 z open 1");
+  assert.deepEqual(names(simCounted(sc, base, null, ["B1"])), ["B1", "B3"]);
+  // Preostalo mesto: ročno ocenjena pred samo samodejno; prosto ostane le, če ni nobene ocenjene.
+  assert.deepEqual(names(simCounted(sc, { ...base, B2a: 7 }, ["B2a"], ["B1"])), ["B1", "B3"]);
+  assert.deepEqual(names(simCounted(sc, { ...base, B2a: 7 }, ["B3a", "B3b"], ["B1"])), ["B1", "B2"]);
+  const solo = gradeSim(PM, p, null, { ...full(keysOf(p, null, (x) => x.tk.section === "A")), B1a: 4 }, ["B1"]);
+  assert.deepEqual([solo.points, solo.open, maxSum(solo)], [54, 1, 60]);
   // Neveljavna izbira: tuja ali obvezna naloga, ponovitev, preveč nalog, ne seznam.
   for (const bad of [["B4"], ["A1"], ["B1", "B1"], ["B1", "B2", "B3"], "B1", { B1: true }, [1]]) assert.match(gradeSim(PM, p, null, b2full, bad).error, /izbira|preveč/i, JSON.stringify(bad));
   // Pola brez izbire: vsaka izbira je neveljavna, prazna je dovoljena.

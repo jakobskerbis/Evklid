@@ -207,6 +207,9 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   assert.match(await page.textContent("[data-sim-rest]"), /\(2\)/, "sporočilo o največ dveh");
   // Odznači B3 in označi B2: štejeta B1 in B2.
   await page.tap('input[data-sim-izb="B3"]');
+  // Samo B1 označena: drugo mesto zapolni prva ocenjena neoznačena (B2), nobeno mesto ni prosto.
+  assert.match(await page.textContent("[data-sim-rest]"), /: B1, B2\./);
+  assert.doesNotMatch(await page.textContent("[data-sim-rest]"), /\(0 /);
   await page.tap('input[data-sim-izb="B2"]');
   assert.deepEqual(await page.evaluate(() => window.sim.izbira), ["B1", "B2"]);
   await page.tap('input[data-sim-izb="B2"]');

@@ -462,7 +462,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     const { open, tasks } = counting();
     const groups = info().groups || [];
     const chosen = tasksOf(st.pola).filter((tk) => tasks.has(tk) && groupOf(tk)).map(tkName).join(", ");
-    const unmarked = groups.some((g) => !g.tasks.some((tk) => st.izbira?.includes(taskKey(tk))));
+    const unmarked = groups.some((g) => g.tasks.filter((tk) => st.izbira?.includes(taskKey(tk))).length < g.solve); // mesta brez oznake
     const rest = el.querySelector("[data-sim-rest]");
     if (rest)
       rest.textContent = [

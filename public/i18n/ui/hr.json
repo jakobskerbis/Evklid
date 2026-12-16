@@ -838,7 +838,7 @@
   "pi.topicNote": "Teme s manje od 70 % bodova imaju gumb Vježbaj. Rezultat se ubraja i u tvoje slabe točke.",
   "pi.close": "Zatvori",
   "pi.ungradedChoice": "Kod izbornih zadataka ocijeni samo odabrane; neocijenjeni se ne računaju.",
-  "pi.choiceRule": "Kod izbornih zadataka označi koji se računaju (Računaj zadatak). Bez oznake računaju se prvi ocijenjeni po redoslijedu u ispitu, pa i ručno upisana 0 kod drugog zadatka može zamijeniti zadatak.",
+  "pi.choiceRule": "Kod izbornih zadataka označi koji se računaju (Računaj zadatak). Mjesta bez oznake popunjavaju prvi ocijenjeni po redoslijedu u ispitu, pa i ručno upisana 0 kod drugog zadatka može zamijeniti zadatak.",
   "pi.notCounted": "Ovi se izborni zadaci ne računaju: {tasks}.",
   "pi.notCountedHow": "Da bi se računao drugi zadatak, označi ga s Računaj zadatak.",
   "pi.openTasks": "Neriješeni izborni zadaci: {n} (0 bodova).",

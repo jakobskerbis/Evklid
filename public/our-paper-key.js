@@ -29,8 +29,8 @@ export function simScope(paper, pola = null) {
 }
 
 // Naloge obsega, ki štejejo (AUDIT-198): vse obvezne, iz vsake skupine izbirnih pa največ solve celih nalog. Kot na
-// izpitu (RIC) najprej štejejo naloge, ki jih je učenec označil (izbira: ključi taskKey); v skupini z vsaj eno oznako
-// štejejo natanko označene, ne glede na ocene drugih. Brez oznake v skupini štejejo naloge z vsaj enim
+// izpitu (RIC) najprej štejejo naloge, ki jih je učenec označil (izbira: ključi taskKey), ne glede na ocene drugih.
+// Preostala mesta (brez oznak ali z manj oznakami kot solve) zapolnijo neoznačene naloge z vsaj enim
 // ocenjenim delom, po vrsti na poli (kot na izpitu, ko kandidat izbire ne označi: ocenijo se prve rešene). Naloge, ki
 // jih je učenec ocenil sam, imajo prednost pred nalogami s samo samodejno ocenjenimi deli (auto: ključi delov, ki jih je
 // ocenila aplikacija in jih učenec ni spremenil). Neocenjeni deli štetih nalog so 0 točk; ostale izbirne naloge ne
@@ -42,7 +42,8 @@ export function simCounted(scope, given, auto = null, izbira = null) {
   let open = 0;
   for (const g of scope.groups || []) {
     const marked = g.tasks.filter((tk) => izbira?.includes(taskKey(tk)));
-    const keep = (marked.length ? marked : [...g.tasks.filter((tk) => has(tk, true)), ...g.tasks.filter((tk) => has(tk, false) && !has(tk, true))]).slice(0, g.solve);
+    const rest = g.tasks.filter((tk) => !marked.includes(tk));
+    const keep = [...marked, ...rest.filter((tk) => has(tk, true)), ...rest.filter((tk) => has(tk, false) && !has(tk, true))].slice(0, g.solve);
     for (const tk of g.tasks) if (!keep.includes(tk)) tasks.delete(tk);
     open += g.solve - keep.length;
   }

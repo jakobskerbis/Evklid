@@ -1321,7 +1321,7 @@ export default {
   "pi.topicNote": "Teme z manj kot 70 % točk imajo gumb Vadi. Rezultat se upošteva tudi pri tvojih šibkih točkah.",
   "pi.close": "Zapri",
   "pi.ungradedChoice": "Pri izbirnih nalogah oceni samo izbrane; neocenjene ne štejejo.",
-  "pi.choiceRule": "Pri izbirnih nalogah označi, katere štejejo (Štej nalogo). Brez oznake štejejo prve ocenjene po vrstnem redu na poli, zato tudi ročno vpisana 0 pri drugi nalogi zamenja nalogo.",
+  "pi.choiceRule": "Pri izbirnih nalogah označi, katere štejejo (Štej nalogo). Mesta brez oznake zapolnijo prve ocenjene po vrstnem redu na poli, zato lahko tudi ročno vpisana 0 pri drugi nalogi zamenja nalogo.",
   "pi.notCounted": "Te izbirne naloge ne štejejo: {tasks}.",
   "pi.notCountedHow": "Če želiš, da šteje druga naloga, jo označi s Štej nalogo.",
   "pi.openTasks": "Nerešene izbirne naloge: {n} (0 točk).",
