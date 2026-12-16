@@ -104,7 +104,7 @@ export function razumeNalogo(del, naloga) {
     return m ? m.groups.jedro.replace(/[\s.,]+$/, "") : null;
   }
   if (del === "vrednost") return s; // razvrsti že zahteva samo števke, operatorje in znane funkcije
-  if (del === "besedilna") return s; // predloge.js prepozna samo cele stavke z vlogo vsakega podatka
+  if (del === "besedilna" || del === "funkcije") return s; // predloge.js prepozna samo cele stavke z vlogo vsakega podatka
   if (del === "geometrija") {
     for (const [r, ime] of GEOMETRIJA) {
       const m = r.exec(s);
