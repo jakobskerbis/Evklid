@@ -152,6 +152,11 @@ Zadnji stolpec izpolniš ti. Koraki 1–17 so pred 10. 12. 2026, korak 18 je za�
 
 ## 6. Znana tveganja, ki niso pogoj faze 1
 
+- **Prva prijava doma, ne v razredu (odločitev j, 16. 12.).** Če se cel razred z gesli prijavi v isti minuti, zadnji
+  čaka do 32 s (prijava preverja geslo enega za drugim; `docs/meritve/razred-2026-12-11.md`). Zato naj se vsak
+  udeleženec in vsak učenec prvič prijavi doma pred prvo uro, na napravi, ki jo bo imel v razredu. Seja na tej
+  napravi velja eno leto (`SESSION_DAYS` v `server/accounts/auth.js`), zato se v razredu ne prijavlja
+  več. To povej v vabilu in učitelju pred prvo uro. V kodi se nič ne spremeni.
 - **Pred koncem pilota te nič ne opozori.** Opozorila Straže o bližnjem koncu na `main` ni (`scripts/straza.mjs`). Je
   v odprtem PR #1256 (spori z `main` po #1248 so rešeni, CI zelen), ki doda še varovalo za `render.yaml`, testi pilota
   pa ne padejo več 31. 12. in 1.–14. 1. Čaka tvojo odločitev o združitvi. Lastnik: koordinacijska nit profila B.
