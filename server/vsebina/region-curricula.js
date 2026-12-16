@@ -344,6 +344,7 @@ export const EN = {
   "FIZ-SS-2/plinska-enacba": "Gas laws | ideal gas equation",
   "FIZ-SS-2/notranja-energija-in-toplota": "Internal energy and heat | specific heat capacity, changes of state",
   "FIZ-SS-2/termodinamika": "Thermodynamics | first law, heat engines, efficiency",
+  "FIZ-SS-2/kineticna-teorija-plinov": "Kinetic theory of gases | molecules, size of an atom, number of molecules in a given mass, average kinetic energy of molecules, Boltzmann constant, internal energy of an ideal gas, isothermal change and the first law, specific heats of a gas at constant pressure and constant volume",
   "FIZ-SS-2/elektricni-naboj-in-coulombov-zakon": "Electric charge and Coulomb's law | force between charges",
   "FIZ-SS-2/elektricno-polje": "Electric field | field strength, potential difference, capacitors",
   "FIZ-SS-2/elektricni-tok": "Electric current | current, resistance, Ohm's law",
@@ -825,7 +826,7 @@ export const IN_PATHS = {
       ]],
       ["Thermodynamics and Kinetic Theory", [
         "Thermodynamics | first and second law, heat engines => FIZ-SS-2/termodinamika",
-        "Kinetic theory of gases => FIZ-SS-2/plinska-enacba",
+        "Kinetic theory of gases => FIZ-SS-2/plinska-enacba, FIZ-SS-2/kineticna-teorija-plinov",
       ]],
       ["Oscillations and Waves", [
         "Oscillations | simple harmonic motion, pendulum => FIZ-SS-3/nihanje",

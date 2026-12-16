@@ -1,0 +1,28 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Število delcev
+  - $N = \dfrac{m N_A}{M}$
+  - $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$, $M$ v kg/kmol
+  - napaka: kilomoli in moli skupaj
+- Velikost atoma
+  - $V_0 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_0}$
+  - okoli $10^{-10}\,\mathrm{m}$
+  - le ocena velikostnega reda
+- Povprečna kinetična energija
+  - $\overline{W}_k = \dfrac{3}{2} k T$ (priloga)
+  - $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$, $T$ v kelvinih
+  - enaka za vse pline pri isti $T$
+- Notranja energija plina
+  - enoatomni: $W_n = \dfrac{3}{2} N k T$
+  - odvisna le od temperature
+  - dvoatomni: $\dfrac{5}{2}$ namesto $\dfrac{3}{2}$
+- Izotermna sprememba
+  - $\Delta W_n = 0$, zato $Q = -A$
+  - izoterma: $pV$ stalen
+  - napaka: izotermno ni brez toplote
+- Specifični toploti
+  - $c_p - c_v = \dfrac{R}{M}$
+  - enoatomni: $c_v = \dfrac{3R}{2M}$
+  - vedno $\Delta W_n = m c_v \Delta T$
