@@ -320,8 +320,11 @@ function renderTask(task, ctx) {
     checking = true;
     sendBtns.forEach((b) => (b.disabled = true));
     try {
-      finished = await checkTask(task, ctx, value);
-      odgovorShrani(task.id, ""); // poslano: osnutek ni več potreben (odgovor ostane v polju)
+      const izid = await checkTask(task, ctx, value);
+      finished = izid === true;
+      // Izid prejet: osnutek ni več potreben (odgovor ostane v polju). Zahteva ni uspela (null, AUDIT-197): osnutek
+      // ostane za osvežitev in ročni ponovni »Preveri«; samodejno ga ne pošljemo, ker je strežnik morda že odgovoril.
+      if (izid !== null) odgovorShrani(task.id, "");
     } finally {
       checking = false;
     }
@@ -607,7 +610,7 @@ async function checkTask(task, ctx, value) {
     // Učenec napako vidi, namesto da se ne zgodi nič. Z »Preveri povezavo« samo, ko strežnik ni odgovoril.
     const msg = escapeHtml(err.message);
     fb.innerHTML = `<div class="fb bad">${icon("circle-x")}<span>${err.status ? t("task.checkFailed", { msg }) : t("task.checkError", { msg })}</span></div>`;
-    return false;
+    return null; // brez izida (ne false = »poskusi znova«): klicatelj obdrži osnutek (AUDIT-197)
   }
   if (r.correct) markFirstTask(asked); // po prvi rešeni nalogi pridejo vprašalnik zanimanj in vodič (maybeIntro)
   const next = (label = t("task.next")) => `<div class="actions"><button class="primary big" id="fb-next">${label}${icon("arrow-right")}</button></div>`;
