@@ -94,7 +94,7 @@ Plin v valju počasi stisnemo, da njegova temperatura ostane enaka. Na plinu smo
 Ne. Notranja energija idealnega plina je odvisna samo od temperature, ta pa se ni spremenila, zato je $\Delta W_n = 0$. Energija, ki smo jo plinu dali z delom, je odtekla v okolico kot toplota. To je izotermna sprememba (točka 5).
 :::
 
-**5. Izotermna sprememba.** Zveza $p_1 V_1 = p_2 V_2$ in izoterma v diagramu $p$–$V$ sta splošno znanje. Uporaba energijskega zakona v nadaljevanju točke je posebno znanje (pola 2). Prvi zakon termodinamike poznaš iz lekcije o termodinamiki: $A + Q = \Delta W_n$, kjer sta $A$ delo in $Q$ toplota, ki ju plin *prejme*. Pri stalnem tlaku je $A = -p\,\Delta V$. V isti lekciji sta tudi izobarna in izohorna sprememba. Pri **izotermni spremembi** je temperatura stalna, zato je $\Delta W_n = 0$ in
+**5. Izotermna sprememba.** Zveza $p_1 V_1 = p_2 V_2$ in izoterma v diagramu $p$–$V$ sta splošno znanje. Uporaba prvega zakona termodinamike v nadaljevanju točke je posebno znanje (pola 2). Prvi zakon termodinamike poznaš iz lekcije o termodinamiki: $A + Q = \Delta W_n$, kjer sta $A$ delo in $Q$ toplota, ki ju plin *prejme*. Pri stalnem tlaku je $A = -p\,\Delta V$. V isti lekciji sta tudi izobarna in izohorna sprememba. Pri **izotermni spremembi** je temperatura stalna, zato je $\Delta W_n = 0$ in
 
 $$Q = -A$$
 
