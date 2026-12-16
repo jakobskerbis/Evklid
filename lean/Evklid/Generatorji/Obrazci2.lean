@@ -6,7 +6,8 @@ potence in logaritmi, kompleksna števila, enačbe, kotne funkcije, limite, zapo
 statistika, premica, odvod, integral, geometrija, merjenje in verjetnost so v Obrazci3.lean.
 
 Zapis v docstringu (bere ga scripts/lean-popis.mjs): `obrazec: »<dobesedni niz iz polja formula>«`.
-Model: realna števila (ℝ). Kot v stopinjah je zapisan v radianih (180° = π, 360° = 2π, 90° = π/2).
+Model: realna števila (ℝ); Vietove formule in identitete za vsote potenc rešitev veljajo v poljubnem polju oziroma
+komutativnem kolobarju (tudi za kompleksne rešitve). Kot v stopinjah je zapisan v radianih (180° = π, 360° = 2π, 90° = π/2).
 Šolski pomen pojmov: vsota »1 + 2 + … + n« je vsota po i = 1 … n; zaporedje je podano z rekurzijo (a_{n+1} = a_n + d,
 a_{n+1} = q·a_n); n-ti koren nenegativnega števila je a^(1/n); »\log« brez osnove je desetiški logaritem.
 Šolski pogoji so izpuščeni tam, kjer izrek velja tudi brez njih (izrek je le močnejši).
@@ -36,16 +37,16 @@ theorem kub_naslednika (n : ℝ) : (n + 1) ^ 3 = n ^ 3 + 3 * n ^ 2 + 3 * n + 1 :
 /-- obrazec: »a^2 + b^2 = (a + b)^2 - 2ab«
 obrazec: »\alpha^2 + \beta^2 = (\alpha + \beta)^2 - 2\alpha\beta«
 obrazec: »x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2« -/
-theorem vsota_kvadratov (a b : ℝ) : a ^ 2 + b ^ 2 = (a + b) ^ 2 - 2 * a * b := by ring
+theorem vsota_kvadratov {R : Type*} [CommRing R] (a b : R) : a ^ 2 + b ^ 2 = (a + b) ^ 2 - 2 * a * b := by ring
 
 /-- obrazec: »a^2 + b^2 = (a - b)^2 + 2ab« -/
 theorem vsota_kvadratov' (a b : ℝ) : a ^ 2 + b ^ 2 = (a - b) ^ 2 + 2 * a * b := by ring
 
 /-- obrazec: »x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2)« -/
-theorem vsota_kubov_vieta (x₁ x₂ : ℝ) : x₁ ^ 3 + x₂ ^ 3 = (x₁ + x₂) ^ 3 - 3 * x₁ * x₂ * (x₁ + x₂) := by ring
+theorem vsota_kubov_vieta {R : Type*} [CommRing R] (x₁ x₂ : R) : x₁ ^ 3 + x₂ ^ 3 = (x₁ + x₂) ^ 3 - 3 * x₁ * x₂ * (x₁ + x₂) := by ring
 
 /-- obrazec: »x_1^2 + x_2^2 + x_3^2 = (x_1 + x_2 + x_3)^2 - 2(x_1x_2 + x_2x_3 + x_3x_1)« -/
-theorem vsota_treh_kvadratov (x₁ x₂ x₃ : ℝ) :
+theorem vsota_treh_kvadratov {R : Type*} [CommRing R] (x₁ x₂ x₃ : R) :
     x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2 = (x₁ + x₂ + x₃) ^ 2 - 2 * (x₁ * x₂ + x₂ * x₃ + x₃ * x₁) := by ring
 
 /-- obrazec: »a^2 - 1 = (a - 1)(a + 1)« -/
@@ -237,13 +238,13 @@ theorem vsota_obratnih_kolicnikov (α β : ℝ) (hα : α ≠ 0) (hβ : β ≠ 0
   ring
 
 /-- obrazec: »\dfrac{1}{x_1^2} + \dfrac{1}{x_2^2} = \dfrac{(x_1 + x_2)^2 - 2x_1x_2}{(x_1x_2)^2}« -/
-theorem vsota_reciprocnih_kvadratov (x₁ x₂ : ℝ) (h₁ : x₁ ≠ 0) (h₂ : x₂ ≠ 0) :
+theorem vsota_reciprocnih_kvadratov {K : Type*} [Field K] (x₁ x₂ : K) (h₁ : x₁ ≠ 0) (h₂ : x₂ ≠ 0) :
     1 / x₁ ^ 2 + 1 / x₂ ^ 2 = ((x₁ + x₂) ^ 2 - 2 * x₁ * x₂) / (x₁ * x₂) ^ 2 := by
   field_simp
   ring
 
 /-- obrazec: »\sum \dfrac{1}{x_i} = \dfrac{x_1x_2 + x_2x_3 + x_3x_1}{x_1x_2x_3}« -/
-theorem vsota_reciprocnih_treh (x₁ x₂ x₃ : ℝ) (h₁ : x₁ ≠ 0) (h₂ : x₂ ≠ 0) (h₃ : x₃ ≠ 0) :
+theorem vsota_reciprocnih_treh {K : Type*} [Field K] (x₁ x₂ x₃ : K) (h₁ : x₁ ≠ 0) (h₂ : x₂ ≠ 0) (h₃ : x₃ ≠ 0) :
     1 / x₁ + 1 / x₂ + 1 / x₃ = (x₁ * x₂ + x₂ * x₃ + x₃ * x₁) / (x₁ * x₂ * x₃) := by
   field_simp
   ring
@@ -621,14 +622,15 @@ theorem celi_del (u : ℝ) (k : ℤ) : ⌊u⌋ = k ↔ (k : ℝ) ≤ u ∧ u < k
 
 /-! ## Kvadratna in kubična enačba -/
 
-/-- Vieta: x₁ ≠ x₂ sta rešitvi ax² + bx + c = 0 (a ≠ 0); pri dvojni rešitvi `vieta_dvojna`.
+/-- Vieta: x₁ ≠ x₂ sta rešitvi ax² + bx + c = 0 (a ≠ 0) v poljubnem polju (realni ali kompleksni rešitvi);
+pri dvojni rešitvi `vieta_dvojna`.
 obrazec: »x_1 x_2 = \dfrac{c}{a}«
 obrazec: »x_1 + x_2 = -\tfrac{b}{a}, \; x_1 x_2 = \tfrac{c}{a}«
 obrazec: »x_1 + x_2 = -\dfrac{b}{a}, \quad x_1 x_2 = \dfrac{c}{a}«
 obrazec: »\alpha + \beta = -\dfrac{b}{a},\quad \alpha\beta = \dfrac{c}{a}«
 obrazec: »\alpha + \beta = -\dfrac{b}{a}«
 obrazec: »\alpha\beta = \dfrac{c}{a}« -/
-theorem vieta (a b c x₁ x₂ : ℝ) (ha : a ≠ 0) (hne : x₁ ≠ x₂)
+theorem vieta {K : Type*} [Field K] (a b c x₁ x₂ : K) (ha : a ≠ 0) (hne : x₁ ≠ x₂)
     (h₁ : a * x₁ ^ 2 + b * x₁ + c = 0) (h₂ : a * x₂ ^ 2 + b * x₂ + c = 0) :
     x₁ + x₂ = -b / a ∧ x₁ * x₂ = c / a := by
   have h : (x₁ - x₂) * (a * (x₁ + x₂) + b) = 0 := by linear_combination h₁ - h₂
@@ -650,14 +652,14 @@ theorem vieta_dvojna (a b c x₀ : ℝ) (ha : a ≠ 0) (hD : b ^ 2 - 4 * a * c =
   · rw [eq_div_iff ha]
     linear_combination -h + x₀ * h3
 
-/-- Normirana enačba x² + px + q = 0 z rešitvama x₁ ≠ x₂.
+/-- Normirana enačba x² + px + q = 0 z rešitvama x₁ ≠ x₂ (poljubno polje, tudi kompleksni rešitvi).
 obrazec: »x_1 + x_2 = -p«
 obrazec: »x_1 \cdot x_2 = q«
 obrazec: »x_1 + x_2 = -b«
 obrazec: »x_1 \cdot x_2 = c« -/
-theorem vieta_normirana (p q x₁ x₂ : ℝ) (hne : x₁ ≠ x₂)
+theorem vieta_normirana {K : Type*} [Field K] (p q x₁ x₂ : K) (hne : x₁ ≠ x₂)
     (h₁ : x₁ ^ 2 + p * x₁ + q = 0) (h₂ : x₂ ^ 2 + p * x₂ + q = 0) : x₁ + x₂ = -p ∧ x₁ * x₂ = q := by
-  have := vieta 1 p q x₁ x₂ one_ne_zero hne (by linarith) (by linarith)
+  have := vieta 1 p q x₁ x₂ one_ne_zero hne (by linear_combination h₁) (by linear_combination h₂)
   simpa using this
 
 /-- Razcep kvadratne funkcije z ničlama x₁ ≠ x₂.
@@ -677,14 +679,24 @@ theorem razcep_normirane (b c x₁ x₂ : ℝ) (hne : x₁ ≠ x₂)
   have := razcep_kvadratne 1 b c x₁ x₂ hne (by linarith) (by linarith) x
   simpa using this
 
-/-- Temenska oblika: p = −b/(2a), q = −D/(4a), D = b² − 4ac (a ≠ 0).
+/-- Temenska oblika: p = −b/(2a), q = −D/(4a), D = b² − 4ac (a ≠ 0); da je T(p, q) teme, pove `teme_parabole`.
 obrazec: »f(x) = a(x - p)^2 + q«
-obrazec: »y = a(x - p)^2 + q«
-obrazec: »f(x) = a(x - p)^2 + q, \ T(p, q)« -/
+obrazec: »y = a(x - p)^2 + q« -/
 theorem temenska_oblika (a b c x : ℝ) (ha : a ≠ 0) :
     a * x ^ 2 + b * x + c = a * (x - -b / (2 * a)) ^ 2 + -(b ^ 2 - 4 * a * c) / (4 * a) := by
   field_simp
   ring
+
+/-- Temenska oblika s temenom T(p, q): f(p) = q; pri a > 0 je q najmanjša vrednost f, pri a < 0 največja.
+obrazec: »f(x) = a(x - p)^2 + q, \ T(p, q)« -/
+theorem teme_parabole (a b c p q : ℝ) (ha : a ≠ 0) (hp : p = -b / (2 * a)) (hq : q = -(b ^ 2 - 4 * a * c) / (4 * a)) :
+    (∀ x, a * x ^ 2 + b * x + c = a * (x - p) ^ 2 + q) ∧ a * p ^ 2 + b * p + c = q ∧
+      (0 < a → ∀ x, q ≤ a * x ^ 2 + b * x + c) ∧ (a < 0 → ∀ x, a * x ^ 2 + b * x + c ≤ q) := by
+  subst hp hq
+  have hf := fun x => temenska_oblika a b c x ha
+  refine ⟨hf, by rw [hf]; ring, fun h x => ?_, fun h x => ?_⟩ <;> rw [hf]
+  · nlinarith [mul_nonneg h.le (sq_nonneg (x - -b / (2 * a)))]
+  · nlinarith [mul_nonneg (neg_nonneg.2 h.le) (sq_nonneg (x - -b / (2 * a)))]
 
 /-- obrazec: »q = f(p) = -\dfrac{D}{4a}« -/
 theorem teme_vrednost (a b c : ℝ) (ha : a ≠ 0) :
@@ -1212,8 +1224,9 @@ example := kolicnik_v_produkt 6 2 3 (by norm_num)
 example := imenovalec_iz_kolicnika 6 2 3 (by norm_num) (by norm_num)
 example := vsota_reciprocnih 2 3 (by norm_num) (by norm_num)
 example := vsota_obratnih_kolicnikov 2 3 (by norm_num) (by norm_num)
-example := vsota_reciprocnih_kvadratov 2 3 (by norm_num) (by norm_num)
-example := vsota_reciprocnih_treh 1 2 3 (by norm_num) (by norm_num) (by norm_num)
+example := vsota_reciprocnih_kvadratov (2 : ℝ) 3 (by norm_num) (by norm_num)
+example := vsota_reciprocnih_kvadratov Complex.I (-Complex.I) Complex.I_ne_zero (neg_ne_zero.2 Complex.I_ne_zero)
+example := vsota_reciprocnih_treh (1 : ℝ) 2 3 (by norm_num) (by norm_num) (by norm_num)
 example := vzporedna_vezava 2 3 (by norm_num) (by norm_num)
 example := kolicnik_potenc 2 (by norm_num) 3 1
 example := produkt_potenc 2 (by norm_num) 3 1
@@ -1258,12 +1271,16 @@ example := absolutna_enacba (-3) 3 (by norm_num)
 example := absolutna_enacba_neg 1 (-1) (by norm_num)
 example := vsota_razdalj 1 5 2 (by norm_num) (by norm_num)
 example := korenska_enacba 4 2 (by norm_num)
-example := vieta 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := vieta (1 : ℝ) (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := vieta (1 : ℂ) 0 1 Complex.I (-Complex.I) one_ne_zero (by norm_num [Complex.ext_iff])
+  (by simp) (by simp)
 example := vieta_dvojna 1 (-2) 1 1 (by norm_num) (by norm_num) (by norm_num)
-example := vieta_normirana (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num)
+example := vieta_normirana (-3 : ℝ) 2 1 2 (by norm_num) (by norm_num) (by norm_num)
+example := vieta_normirana (0 : ℂ) 1 Complex.I (-Complex.I) (by norm_num [Complex.ext_iff]) (by simp) (by simp)
 example := razcep_kvadratne 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 0
 example := razcep_normirane (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 0
 example := temenska_oblika 1 (-3) 2 0 (by norm_num)
+example := teme_parabole 1 (-2) 1 1 0 (by norm_num) (by norm_num) (by norm_num)
 example := teme_vrednost 1 (-3) 2 (by norm_num)
 example := teme_med_niclama 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := pozitivna_kvadratna 1 0 1 (by norm_num) (by norm_num) 0

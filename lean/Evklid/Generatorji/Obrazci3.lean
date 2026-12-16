@@ -6,7 +6,7 @@ geometrija, merjenje, verjetnost). Dogovori zapisa so v Obrazci.lean.
 Zapis v docstringu (bere ga scripts/lean-popis.mjs): `obrazec: »<dobesedni niz iz polja formula>«`.
 Model: realna števila (ℝ). Geometrija: evklidski prostor iz Mathliba (`EuclideanGeometry`, `∠`, `dist`); izrek velja
 v vsakem realnem prostoru s skalarnim produktom, ravnina in prostor sta posebna primera, primeri so v kompleksni
-ravnini ℂ. Koordinate: `EuclideanSpace ℝ (Fin 2)` (zapis !₂[x, y]). Ploščina in prostornina sta Lebesguova mera
+ravnini ℂ; obstoj trikotnika z danimi stranicami je dokazan v ℂ. Koordinate: `EuclideanSpace ℝ (Fin 2)` (zapis !₂[x, y]). Ploščina in prostornina sta Lebesguova mera
 (`volume`). Kot v stopinjah je zapisan v radianih (180° = π, 90° = π/2).
 Šolski pomen pojmov: D(a, b) je največji skupni delitelj (IsGreatest), v(a, b) najmanjši pozitivni skupni večkratnik
 (IsLeast); nedoločeni integral ∫ f dx = F + C pomeni, da so primitivne funkcije f natanko F + C; pogojna verjetnost
@@ -707,13 +707,22 @@ theorem integral_dt_t :
     ∀ G : ℝ → ℝ, (∀ t, t < 0 → HasDerivAt G (1 / t) t) → ∃ C, ∀ t, t < 0 → G t = Real.log |t| + C := by
   simpa using integral_k_x_a 1 0
 
-/-- Per partes (določeni integral; u, v zvezno odvedljivi na [a, b]).
+/-- Per partes (določeni integral; u, v zvezno odvedljivi na [a, b]); nedoločeni: `per_partes_nedoloceni`.
 obrazec: »\int u\,v'\,dx = u\,v - \int u'\,v\,dx« -/
 theorem per_partes (u v u' v' : ℝ → ℝ) (a b : ℝ) (hu : ∀ x ∈ Set.uIcc a b, HasDerivAt u (u' x) x)
     (hv : ∀ x ∈ Set.uIcc a b, HasDerivAt v (v' x) x) (hu' : IntervalIntegrable u' volume a b)
     (hv' : IntervalIntegrable v' volume a b) :
     ∫ x in a..b, u x * v' x = (u b * v b - u a * v a) - ∫ x in a..b, u' x * v x :=
   intervalIntegral.integral_mul_deriv_eq_deriv_mul hu hv hu' hv'
+
+/-- Per partes (nedoločeni integral): če je G primitivna funkcija u'·v (u, v odvedljivi), je u·v − G primitivna
+funkcija u·v'.
+obrazec: »\int u\,v'\,dx = u\,v - \int u'\,v\,dx« -/
+theorem per_partes_nedoloceni (u v u' v' G : ℝ → ℝ) (hu : ∀ x, HasDerivAt u (u' x) x)
+    (hv : ∀ x, HasDerivAt v (v' x) x) (hG : ∀ x, HasDerivAt G (u' x * v x) x) (x : ℝ) :
+    HasDerivAt (fun x => u x * v x - G x) (u x * v' x) x := by
+  convert ((hu x).mul (hv x)).sub (hG x) using 1
+  ring
 
 /-- obrazec: »\int_b^a f\,dx = -\int_a^b f\,dx« -/
 theorem integral_zamenjava_mej (f : ℝ → ℝ) (a b : ℝ) : ∫ x in b..a, f x = -∫ x in a..b, f x :=
@@ -828,9 +837,7 @@ private lemma strogo {A B C : P} (h : ¬Collinear ℝ {A, B, C}) : dist A B < di
   have hc := (dist_add_dist_eq_iff.1 he.symm).collinear
   rwa [Set.pair_comm] at hc
 
-/-- Trikotniška neenakost za nekolinearne A, B, C (c = |AB|, a = |BC|, b = |CA|).
-obrazec: »|a - b| < c < a + b«
-obrazec: »a + b > c \text{ (za najdaljšo stranico } c)« -/
+/-- Trikotniška neenakost za nekolinearne A, B, C (c = |AB|, a = |BC|, b = |CA|); obrat je `trikotnik_obstaja`. -/
 theorem trikotniska (A B C : P) (h : ¬Collinear ℝ {A, B, C}) :
     |dist B C - dist C A| < dist A B ∧ dist A B < dist B C + dist C A := by
   have h1 : dist A B < dist A C + dist C B := strogo h
@@ -842,6 +849,59 @@ theorem trikotniska (A B C : P) (h : ¬Collinear ℝ {A, B, C}) :
   rw [dist_comm B A, dist_comm A C] at h2
   rw [dist_comm C B, dist_comm B A] at h3
   refine ⟨abs_sub_lt_iff.2 ⟨by linarith, by linarith⟩, by linarith⟩
+
+/-- Stroge trikotniške neenakosti izključujejo kolinearnost (pri kolinearnih je ena točka med drugima). -/
+theorem nekolinearne_iz_strogih {A B C : P} (h₁ : dist A B < dist B C + dist C A)
+    (h₂ : dist B C < dist C A + dist A B) (h₃ : dist C A < dist A B + dist B C) : ¬Collinear ℝ {A, B, C} := by
+  intro hc
+  rcases hc.wbtw_or_wbtw_or_wbtw with h | h | h
+  · have := h.dist_add_dist; rw [dist_comm A C] at this; linarith
+  · have := h.dist_add_dist; rw [dist_comm B A] at this; linarith
+  · have := h.dist_add_dist; rw [dist_comm C B] at this; linarith
+
+/-- Trikotnik s stranicami a, b, c (c = |AB|, a = |BC|, b = |CA|, oglišča nekolinearna) obstaja natanko tedaj,
+ko je |a − b| < c < a + b (od tod sledi a, b, c > 0). Ravnina je kompleksna ravnina ℂ.
+obrazec: »|a - b| < c < a + b« -/
+theorem trikotnik_obstaja (a b c : ℝ) :
+    (∃ A B C : ℂ, ¬Collinear ℝ {A, B, C} ∧ dist A B = c ∧ dist B C = a ∧ dist C A = b) ↔
+      |a - b| < c ∧ c < a + b := by
+  constructor
+  · rintro ⟨A, B, C, h, hc, ha, hb⟩
+    rw [← ha, ← hb, ← hc]
+    exact trikotniska A B C h
+  · rintro ⟨h₁, h₂⟩
+    obtain ⟨h₃, h₄⟩ := abs_sub_lt_iff.1 h₁
+    have hc : 0 < c := by linarith
+    -- A = 0, B = c, C = x + iy z x = (b² + c² − a²)/(2c), y = √(b² − x²) > 0
+    set x := (b ^ 2 + c ^ 2 - a ^ 2) / (2 * c) with hx
+    have hxb : x ^ 2 < b ^ 2 := by
+      rw [hx, div_pow, div_lt_iff₀ (by positivity)]
+      nlinarith [mul_pos (by linarith : (0 : ℝ) < a + b - c) (by linarith : (0 : ℝ) < a - b + c),
+        mul_pos (by linarith : (0 : ℝ) < b - a + c) (by linarith : (0 : ℝ) < a + b + c)]
+    have hy : 0 < b ^ 2 - x ^ 2 := by linarith
+    have hxc : (c - x) ^ 2 + (b ^ 2 - x ^ 2) = a ^ 2 := by
+      rw [hx]; field_simp; ring
+    have dAB : dist (0 : ℂ) c = c := by simp [Complex.dist_eq, abs_of_pos hc]
+    have dBC : dist (c : ℂ) ⟨x, √(b ^ 2 - x ^ 2)⟩ = a := by
+      rw [Complex.dist_eq_re_im]; simp only [Complex.ofReal_re, Complex.ofReal_im]
+      rw [zero_sub, neg_sq, sq_sqrt hy.le, hxc, sqrt_sq (by linarith)]
+    have dCA : dist (⟨x, √(b ^ 2 - x ^ 2)⟩ : ℂ) 0 = b := by
+      rw [Complex.dist_eq_re_im]; simp only [Complex.zero_re, Complex.zero_im, sub_zero]
+      rw [sq_sqrt hy.le, add_sub_cancel, sqrt_sq (by linarith)]
+    refine ⟨0, c, ⟨x, √(b ^ 2 - x ^ 2)⟩, nekolinearne_iz_strogih ?_ ?_ ?_, dAB, dBC, dCA⟩ <;>
+      rw [dAB, dBC, dCA] <;> linarith
+
+/-- Pri najdaljši stranici c (a, b > 0, c ≥ a, c ≥ b) iz a + b > c sledi |a − b| < c < a + b. -/
+theorem najdaljsa_stranica (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hca : a ≤ c) (hcb : b ≤ c) (h : a + b > c) :
+    |a - b| < c ∧ c < a + b :=
+  ⟨abs_sub_lt_iff.2 ⟨by linarith, by linarith⟩, h⟩
+
+/-- Pri najdaljši stranici c (a, b > 0, c ≥ a, c ≥ b) trikotnik obstaja natanko tedaj, ko je a + b > c.
+obrazec: »a + b > c \text{ (za najdaljšo stranico } c)« -/
+theorem trikotnik_najdaljsa (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hca : a ≤ c) (hcb : b ≤ c) :
+    (∃ A B C : ℂ, ¬Collinear ℝ {A, B, C} ∧ dist A B = c ∧ dist B C = a ∧ dist C A = b) ↔ a + b > c := by
+  rw [trikotnik_obstaja]
+  exact ⟨fun h => h.2, najdaljsa_stranica a b c ha hb hca hcb⟩
 
 /-- Sinusni izrek za nekolinearne A, B, C: a/sin α = b/sin β (a = |BC|, b = |CA|, α = ∠BAC, β = ∠ABC).
 obrazec: »\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta}« -/
@@ -1288,6 +1348,8 @@ example := integral_dt_t.2.1 (fun t => Real.log |t| + 5) (fun t ht => integral_d
 example := integral_dt_t.2.2 (fun t => Real.log |t| + 5) (fun t ht => integral_dt_t.1 5 t ht.ne)
 example := per_partes id id (fun _ => 1) (fun _ => 1) 0 1 (fun x _ => hasDerivAt_id x) (fun x _ => hasDerivAt_id x)
   intervalIntegrable_const intervalIntegrable_const
+example := per_partes_nedoloceni id (fun _ => 1) (fun _ => 1) (fun _ => 0) id (fun x => hasDerivAt_id x)
+  (fun x => hasDerivAt_const x 1) (fun x => by simpa using hasDerivAt_id x) 0
 example := integral_aditivnost (fun _ => 1) 0 1 2 intervalIntegrable_const intervalIntegrable_const
 example := integral_vsote (fun _ => 1) (fun _ => 2) 0 1 intervalIntegrable_const intervalIntegrable_const
 example := integral_kf_m (fun _ => 1) 0 1 2 3 intervalIntegrable_const
@@ -1300,6 +1362,12 @@ example := zunanji_kot (0 : ℂ) Complex.I (midpoint ℝ 0 2) 2 Complex.I_ne_zer
   (EuclideanGeometry.angle_midpoint_eq_pi 0 2 (by norm_num))
 example := enakokraki (1 : ℂ) (-1) 0 (by norm_num [Complex.ext_iff]) (by norm_num [Complex.dist_eq])
 example := trikotniska (0 : ℂ) 1 Complex.I nekolinearne_C
+example := nekolinearne_iz_strogih (A := (0 : ℂ)) (B := 3) (C := ⟨0, 4⟩)
+  (by simp only [Complex.dist_eq_re_im]; norm_num) (by simp only [Complex.dist_eq_re_im]; norm_num)
+  (by simp only [Complex.dist_eq_re_im]; norm_num)
+example := (trikotnik_obstaja 3 4 5).2 ⟨by norm_num [abs_of_neg], by norm_num⟩
+example := najdaljsa_stranica 3 4 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := trikotnik_najdaljsa 3 4 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := sinusni_izrek (0 : ℂ) 1 Complex.I nekolinearne_C
 example := sinus_beta (0 : ℂ) 1 Complex.I (by norm_num [Complex.ext_iff])
 example := stranica_c (0 : ℂ) 1 Complex.I nekolinearne_C
