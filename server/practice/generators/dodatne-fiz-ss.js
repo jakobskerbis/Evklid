@@ -6249,4 +6249,469 @@ export const DODATNE_FIZ_SS = [
       );
     },
   },
+  {
+    // Električno polje in prevodniki (lekcija FIZ-SS-2/elektricno-polje-in-prevodniki): naboj e, 1/(4πε₀) = 9,0·10⁹ V m/As,
+    // ε₀ = 8,85·10⁻¹² As/(V m), E v N/As = V/m. Točkasti naboj E = e/(4πε₀r²), vsota po komponentah; ena velika plošča
+    // E = e/(2ε₀S), dve nasprotno nabiti plošči e/(ε₀S) vmes in 0 zunaj, U = E d; prevodniki, elektroskop, ekvipotencialne ploskve.
+    id: "dod-fiz-ss-polje-prevodniki",
+    topics: ["FIZ-SS-2/elektricno-polje-in-prevodniki"],
+    gen(level, r) {
+      const KC = 9.0e9;
+      const cK = "\\frac{1}{4\\pi\\varepsilon_0} = 9{,}0 \\cdot 10^9\\ \\mathrm{V\\,m/As}";
+      const cE = "\\varepsilon_0 = 8{,}85 \\cdot 10^{-12}\\ \\mathrm{As/(V\\,m)}";
+      const sigd = (x, s = 3) => Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x))));
+      const dec = (x) => Math.min(2, sigd(x)); // 3 veljavna mesta, največ dve decimalki
+      const rs = (x) => roundHalfUp(x, dec(x));
+      // zaokrožitev na s veljavnih mest (vmesni rezultat, kot ga zapiše učenec): 56483 → 56500
+      const rsig = (x, s = 3) => {
+        const p = 10 ** (Math.floor(Math.log10(Math.abs(x))) - s + 1);
+        return roundHalfUp(x / p, 0) * p;
+      };
+      const nab = (q) => (q > 0 ? `+${tx(q)}` : tx(q));
+      const zn = (q) => (q > 0 ? "pozitiven" : "negativen");
+      const par = (v, d = null) => (v < 0 ? `(${tx(v, d)})` : tx(v, d));
+      const nAs = (v) => qty(nab(v), "nAs");
+      const UE_K = { unitAlternatives: ["kV/m", "kN/C"] };
+      const UE_V = { unitAlternatives: ["N/As", "N/C"] };
+      const UE_kV = { unitAlternatives: ["kN/As", "kN/C"] };
+      const UQ = { unitAlternatives: ["nC"] };
+      const FE = "E_i = \\frac{e_i}{4\\pi\\varepsilon_0 r_i^2}";
+      const KVAD = "Razdaljo v formuli kvadriraj: polje točkastega naboja pada s kvadratom razdalje.";
+      const CM2 = "Ploščino pretvori v kvadratne metre: 1 cm² = 0,0001 m².";
+      const MM = "Razmik pretvori v metre: 1 mm = 0,001 m.";
+      // alsoAccept, če učenec vmesna rezultata zaokroži na 3 veljavna mesta in dobi drugo zaokroženo vrednost
+      const alt = (exact, approx, d) => (Number.isFinite(approx) && roundHalfUp(approx, d) !== roundHalfUp(exact, d) ? { alsoAccept: [roundHalfUp(approx, d)] } : {});
+      // tipična napaka, ki se zaokroži v vrednost iz alsoAccept, bi bila sprejeta: izpustimo jo
+      const numX = (value, unit, d, mistakes, extra = {}) => num(value, unit, d, mistakes.filter((m) => !m || !(extra.alsoAccept || []).includes(roundHalfUp(m.value, d))), extra);
+      const vpis = (u, d) => `Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`;
+      const pick = level === 1 ? ["os", "os", "plosca", "plosca", "pojmi"] : level === 2 ? ["os", "os", "pravi", "plosca", "dve", "dve", "pojmi"] : ["os", "trikotnik", "trikotnik", "pravi", "plosca", "dve", "dve", "pojmi"];
+      const kind = r.pick(pick);
+
+      // (1) dva naboja na premici, točka P na zveznici (med nabojema ali zunaj)
+      if (kind === "os") {
+        const lega = level === 1 ? "med" : r.pick(level === 2 ? ["med", "zunaj"] : ["med", "zunaj", "zunaj"]);
+        let s = null;
+        for (let i = 0; i < 200 && !s; i++) {
+          const d = r.int(3, 10) * 2;
+          const q1 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          const q2 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          let xp;
+          let opisP;
+          if (lega === "med") {
+            const sredina = r.next() < 0.5;
+            xp = sredina ? d / 2 : r.int(2, d - 2);
+            opisP = sredina ? "na sredini daljice AB" : `na daljici AB, $${xp}\\ \\mathrm{cm}$ desno od A`;
+            if (!sredina && xp === d / 2) opisP = "na sredini daljice AB";
+          } else {
+            const b = r.int(2, 10);
+            const desno = r.next() < 0.5;
+            xp = desno ? d + b : -b;
+            opisP = desno ? `na podaljšku zveznice, $${b}\\ \\mathrm{cm}$ desno od B` : `na podaljšku zveznice, $${b}\\ \\mathrm{cm}$ levo od A`;
+          }
+          const r1 = Math.abs(xp);
+          const r2 = Math.abs(xp - d);
+          // prispevka v kN/As s predznakom (os x v desno)
+          const c1 = (KC * q1 * 1e-9 * Math.sign(xp)) / (r1 / 100) ** 2 / 1000;
+          const c2 = (KC * q2 * 1e-9 * Math.sign(xp - d)) / (r2 / 100) ** 2 / 1000;
+          const Ex = c1 + c2;
+          const [lo, hi] = [Math.min(Math.abs(c1), Math.abs(c2)), Math.max(Math.abs(c1), Math.abs(c2))];
+          if (Math.abs(Ex) < 1 || Math.abs(Ex) < 0.2 * hi || lo < 0.1 * hi) continue; // oba prispevka štejeta, vsota ni skoraj nič
+          s = { d, q1, q2, xp, opisP, r1, r2, c1, c2, Ex };
+        }
+        if (!s) s = { d: 10, q1: 4, q2: -4, xp: 5, opisP: "na sredini daljice AB", r1: 5, r2: 5, c1: 14.4, c2: 14.4, Ex: 28.8 };
+        const { d, q1, q2, xp, opisP, r1, r2, c1, c2, Ex } = s;
+        const E = Math.abs(Ex);
+        const dE = dec(E);
+        const smer = (c) => (c > 0 ? "v desno" : "v levo");
+        const istaSmer = Math.sign(c1) === Math.sign(c2);
+        const given = [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AB}", d, "cm"), ...(lega === "med" && xp !== d / 2 ? [dat("\\overline{AP}", xp, "cm")] : []), ...(lega === "zunaj" ? [dat(xp > d ? "\\overline{BP}" : "\\overline{AP}", xp > d ? xp - d : -xp, "cm")] : []), cK];
+        const uvod = `Naboj $e_1 = ${nAs(q1)}$ je v točki A, naboj $e_2 = ${nAs(q2)}$ pa v točki B, $${d}\\ \\mathrm{cm}$ desno od A. Točka P leži ${opisP}.`;
+        const E1 = Math.abs(c1);
+        const E2 = Math.abs(c2);
+        const korakE = (i, q, rr, Ei, c) => `$E_${i} = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q))} \\cdot 10^{-9}}{${tx(rr / 100)}^2}\\ \\mathrm{N/As} ${res(Ei, dec(Ei), "kN/As")}$; naboj $e_${i}$ je ${zn(q)}, zato $E_${i}$ kaže ${q > 0 ? "stran od njega" : "proti njemu"}, ${smer(c)}.`;
+        const koraki = [
+          `Razdalji do P: $r_1 = ${qty(tx(r1 / 100), "m")}$, $r_2 = ${qty(tx(r2 / 100), "m")}$.`,
+          korakE(1, q1, r1, E1, c1),
+          korakE(2, q2, r2, E2, c2),
+          `Os $x$ v desno, prispevka seštejemo s predznakoma: $E_x = ${tx(rs(c1), dec(c1))} + ${par(c2, dec(c2))} ${res(Ex, dE, "kN/As")}$.`,
+        ];
+        const smerTxt = Ex > 0 ? "V desno (v smeri od A proti B)." : "V levo (v smeri od B proti A).";
+        if (level >= 2 && r.next() < 0.35) {
+          const nasprotna = Ex > 0 ? "V levo (v smeri od B proti A)." : "V desno (v smeri od A proti B).";
+          const [dom, oth, Ed, Eo] = E1 > E2 ? [1, 2, E1, E2] : [2, 1, E2, E1];
+          const zakajNasp = istaSmer
+            ? `Oba prispevka v P kažeta ${smer(Ex)}: polje pozitivnega naboja kaže stran od njega, polje negativnega proti njemu.`
+            : `Prispevka sta nasprotna in prevlada večji, E${dom === 1 ? "₁" : "₂"} ≈ ${plain(Ed, dec(Ed))} kN/As proti E${oth === 1 ? "₁" : "₂"} ≈ ${plain(Eo, dec(Eo))} kN/As; ta kaže ${smer(Ex)}.`;
+          return T(
+            `${uvod} Kam kaže jakost električnega polja v P?`,
+            choice(r, smerTxt, [
+              [nasprotna, zakajNasp],
+              ["Polje v P je nič.", istaSmer ? "Prispevka se ne izničita, ker kažeta v isto smer." : "Prispevka sta nasprotna, a nista enako velika, zato se ne izničita."],
+              ["Pravokotno na zveznico AB.", "Točka P leži na zveznici, zato oba prispevka ležita na tej premici; tudi njuna vsota je vzdolž zveznice."],
+            ]),
+            "Za vsak naboj posebej določi smer njegovega polja v P (stran od pozitivnega, proti negativnemu naboju) in primerjaj velikosti prispevkov.",
+            given,
+            ["\\text{smer } \\vec{E}"],
+            [FE, "E_x = E_{1x} + E_{2x}"],
+            [...koraki, `Pravilno: ${smerTxt}`],
+          );
+        }
+        const narobeVsota = istaSmer ? M(Math.abs(E1 - E2), "Prispevka v P kažeta v isto smer, zato ju seštej. Smer vsakega določi s skico (stran od pozitivnega, proti negativnemu naboju), ne s predznakom naboja v formuli.") : M(E1 + E2, "Prispevka v P kažeta v nasprotni smeri, zato ju odštej, ne seštej.");
+        const nek = (rr) => (KC * 1e-9) / (rr / 100) / 1000;
+        const bk = (a, b) => Math.abs(Math.sign(c1) * a + Math.sign(c2) * b);
+        const napake = [narobeVsota, M(bk(nek(r1) * Math.abs(q1), nek(r2) * Math.abs(q2)), KVAD)];
+        if (lega === "zunaj") {
+          const blizu = Math.min(r1, r2);
+          const dalec = (rr) => (rr === blizu ? rr : d); // do oddaljenega naboja vzame le AB
+          napake.push(M(bk((KC * Math.abs(q1) * 1e-9) / (dalec(r1) / 100) ** 2 / 1000, (KC * Math.abs(q2) * 1e-9) / (dalec(r2) / 100) ** 2 / 1000), "Do bolj oddaljenega naboja je razdalja vsota razdalje AB in razdalje od bližjega naboja do P, ne samo AB."));
+        } else if (r1 !== r2) {
+          napake.push(M(bk((KC * Math.abs(q1) * 1e-9) / (r1 / 100) ** 2 / 1000, (KC * Math.abs(q2) * 1e-9) / (r1 / 100) ** 2 / 1000), "Naboja sta od P različno oddaljena: do A je razdalja AP, do B pa AB − AP."));
+        }
+        return T(
+          `${uvod} Kolikšna je jakost električnega polja v P? ${vpis("kN/As", dE)}`,
+          numX(E, "kN/As", dE, napake.filter((m) => m.value > 1e-9), { ...UE_K, ...alt(E, Math.abs(Math.sign(c1) * rsig(E1) + Math.sign(c2) * rsig(E2)), dE) }),
+          "Izračunaj prispevek vsakega naboja posebej, nato na skici določi, kam v P kaže vsak od njiju, in ju seštej s predznakoma.",
+          given,
+          ["E"],
+          [FE, "E_x = E_{1x} + E_{2x}"],
+          [...koraki, `Jakost polja v P je $E ${res(E, dE, "kN/As")}$, ${smer(Ex)}${istaSmer ? "" : `, v smeri večjega prispevka`}.`],
+        );
+      }
+
+      // (2a) pravokotni trikotnik: naboja v A in B, točka C pri pravem kotu
+      if (kind === "pravi") {
+        let s = null;
+        for (let i = 0; i < 200 && !s; i++) {
+          const a = r.int(2, 12);
+          const b = r.int(2, 12);
+          if (a === b) continue;
+          const q1 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          const q2 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          const E1 = (KC * Math.abs(q1) * 1e-9) / (a / 100) ** 2 / 1000;
+          const E2 = (KC * Math.abs(q2) * 1e-9) / (b / 100) ** 2 / 1000;
+          if (Math.hypot(E1, E2) < 1 || Math.min(E1, E2) < 0.15 * Math.max(E1, E2)) continue;
+          s = { a, b, q1, q2, E1, E2 };
+        }
+        if (!s) s = { a: 4, b: 6, q1: 4, q2: -6, E1: 22.5, E2: 15 };
+        const { a, b, q1, q2, E1, E2 } = s;
+        const E = Math.hypot(E1, E2);
+        const dE = dec(E);
+        return T(
+          `V oglišču A pravokotnega trikotnika ABC s pravim kotom pri C je naboj $e_1 = ${nAs(q1)}$, v oglišču B pa naboj $e_2 = ${nAs(q2)}$. Kateti merita $\\overline{AC} = ${a}\\ \\mathrm{cm}$ in $\\overline{BC} = ${b}\\ \\mathrm{cm}$. Kolikšna je jakost električnega polja v oglišču C? ${vpis("kN/As", dE)}`,
+          numX(E, "kN/As", dE, [M(E1 + E2, "Prispevka sta pravokotna drug na drugega, zato velikosti vsote ne dobiš z navadnim seštevanjem, ampak po Pitagorovem izreku."), M(Math.abs(E1 - E2), "Odštevanje velja le za nasprotna prispevka na isti premici; ta prispevka sta pravokotna."), M(Math.hypot((KC * Math.abs(q1) * 1e-9) / (a / 100) / 1000, (KC * Math.abs(q2) * 1e-9) / (b / 100) / 1000), KVAD)], { ...UE_K, ...alt(E, Math.hypot(rsig(E1), rsig(E2)), dE) }),
+          "Izračunaj prispevek vsakega naboja v C. Premisli, kakšen kot oklepata, preden ju sešteješ.",
+          [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AC}", a, "cm"), dat("\\overline{BC}", b, "cm"), cK],
+          ["E"],
+          [FE, "E = \\sqrt{E_x^2 + E_y^2}"],
+          [
+            `$E_1 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q1))} \\cdot 10^{-9}}{${tx(a / 100)}^2}\\ \\mathrm{N/As} ${res(E1, dec(E1), "kN/As")}$, vzdolž CA ${q1 > 0 ? "stran od A" : "proti A"}.`,
+            `$E_2 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q2))} \\cdot 10^{-9}}{${tx(b / 100)}^2}\\ \\mathrm{N/As} ${res(E2, dec(E2), "kN/As")}$, vzdolž CB ${q2 > 0 ? "stran od B" : "proti B"}.`,
+            "Kateti sta pravokotni, zato sta prispevka komponenti vsote v smereh CA in CB.",
+            `$E = \\sqrt{E_1^2 + E_2^2} = \\sqrt{${tx(rs(E1), dec(E1))}^2 + ${tx(rs(E2), dec(E2))}^2}\\ \\mathrm{kN/As} ${res(E, dE, "kN/As")}$`,
+          ],
+        );
+      }
+
+      // (2b) točka P nad sredino daljice AB, geometrija 3-4-5
+      if (kind === "trikotnik") {
+        const k = r.pick([1, 1.5, 2, 2.5, 3]);
+        const [p, h0] = r.pick([[3, 4], [4, 3]]);
+        const a = p * k; // pol razdalje AB v cm
+        const h = h0 * k;
+        const rr = 5 * k;
+        const enaka = r.next() < 0.45;
+        const q1 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+        const q2 = enaka ? Math.abs(q1) * (r.next() < 0.5 ? 1 : -1) : r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+        const E1 = (KC * Math.abs(q1) * 1e-9) / (rr / 100) ** 2 / 1000;
+        const E2 = (KC * Math.abs(q2) * 1e-9) / (rr / 100) ** 2 / 1000;
+        const cx = a / rr;
+        const cy = h / rr;
+        // A(−a, 0), B(a, 0), P(0, h): vektor od A do P (a, h), od B do P (−a, h)
+        const E1x = Math.sign(q1) * E1 * cx;
+        const E1y = Math.sign(q1) * E1 * cy;
+        const E2x = -Math.sign(q2) * E2 * cx;
+        const E2y = Math.sign(q2) * E2 * cy;
+        const Ex = E1x + E2x;
+        const Ey = E1y + E2y;
+        const E = Math.hypot(Ex, Ey);
+        const dE = dec(E);
+        const AB = 2 * a;
+        const given = [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AB}", tx(AB), "cm"), dat("h", tx(h), "cm"), cK];
+        const uvod = `Naboj $e_1 = ${nAs(q1)}$ je v točki A, naboj $e_2 = ${nAs(q2)}$ v točki B, $${qty(tx(AB), "cm")}$ desno od A. Točka P leži $${qty(tx(h), "cm")}$ nad sredino daljice AB.`;
+        const f2 = (x) => tx(x, 2);
+        const koraki = [
+          `Izhodišče v sredini AB, os $x$ v desno, $y$ navzgor: A $(${tx(-a)}; 0)$, B $(${tx(a)}; 0)$, P $(0; ${tx(h)})$, v centimetrih.`,
+          `$r = \\sqrt{${tx(a)}^2 + ${tx(h)}^2}\\ \\mathrm{cm} = ${qty(tx(rr), "cm")}$`,
+          `$E_1 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q1))} \\cdot 10^{-9}}{${tx(rr / 100)}^2}\\ \\mathrm{N/As} ${res(E1, dec(E1), "kN/As")}$, $E_2 ${res(E2, dec(E2), "kN/As")}$`,
+          `Deleža smeri sta $${tx(a)}/${tx(rr)} = ${f2(cx)}$ vodoravno in $${tx(h)}/${tx(rr)} = ${f2(cy)}$ navpično. $E_1$ kaže ${q1 > 0 ? "stran od A" : "proti A"}: $E_{1x} ${res(E1x, dec(E1x), "kN/As")}$, $E_{1y} ${res(E1y, dec(E1y), "kN/As")}$.`,
+          `$E_2$ kaže ${q2 > 0 ? "stran od B" : "proti B"}: $E_{2x} ${res(E2x, dec(E2x), "kN/As")}$, $E_{2y} ${res(E2y, dec(E2y), "kN/As")}$.`,
+          `$E_x = E_{1x} + E_{2x} ${Math.abs(Ex) < 1e-9 ? "= 0" : res(Ex, dec(Ex), "kN/As")}$, $E_y = E_{1y} + E_{2y} ${Math.abs(Ey) < 1e-9 ? "= 0" : res(Ey, dec(Ey), "kN/As")}$`,
+        ];
+        const H_AB = "Vzporedno z AB, v smeri od A proti B.";
+        const H_BA = "Vzporedno z AB, v smeri od B proti A.";
+        const V_OUT = "Pravokotno na AB, stran od daljice AB.";
+        const V_IN = "Pravokotno na AB, proti daljici AB.";
+        if (enaka && r.next() < 0.4) {
+          let ok;
+          let wrong;
+          if (q1 * q2 < 0) {
+            const [pos, neg] = q1 > 0 ? ["A", "B"] : ["B", "A"];
+            ok = q1 > 0 ? H_AB : H_BA;
+            const navp = "Naboja sta nasprotna, zato ena navpična komponenta kaže stran od AB, druga proti AB; enako veliki sta, zato se izničita.";
+            wrong = [[q1 > 0 ? H_BA : H_AB, `Polje kaže stran od pozitivnega naboja in proti negativnemu, zato vodoravni komponenti obeh prispevkov kažeta od ${pos} proti ${neg}.`], [V_OUT, navp], [V_IN, navp]];
+          } else {
+            ok = q1 > 0 ? V_OUT : V_IN;
+            const vod = "Vodoravni komponenti prispevkov sta enako veliki in nasprotni, zato se izničita.";
+            wrong = [[H_AB, vod], [H_BA, vod], [q1 > 0 ? V_IN : V_OUT, q1 > 0 ? "Polje pozitivnih nabojev kaže stran od njiju, zato navpični komponenti kažeta stran od AB." : "Polje negativnih nabojev kaže proti njima, zato navpični komponenti kažeta proti AB."]];
+          }
+          return T(
+            `${uvod} Kam kaže jakost električnega polja v P?`,
+            choice(r, ok, wrong),
+            "Nariši oba prispevka v P (stran od pozitivnega, proti negativnemu naboju) in ju razstavi na vodoravno in navpično komponento.",
+            given,
+            ["\\text{smer } \\vec{E}"],
+            [FE, "E = \\sqrt{E_x^2 + E_y^2}"],
+            [...koraki, `Pravilno: ${ok}`],
+          );
+        }
+        const ra = a / 100;
+        const Ea = (q) => (KC * Math.abs(q) * 1e-9) / ra ** 2 / 1000;
+        const Exa = Math.sign(q1) * Ea(q1) * cx - Math.sign(q2) * Ea(q2) * cx;
+        const Eya = Math.sign(q1) * Ea(q1) * cy + Math.sign(q2) * Ea(q2) * cy;
+        const smerOpis = Math.abs(Ey) < 1e-9 ? `, vzporedno z AB, ${Ex > 0 ? "od A proti B" : "od B proti A"}` : Math.abs(Ex) < 1e-9 ? `, pravokotno na AB, ${Ey > 0 ? "stran od daljice AB" : "proti daljici AB"}` : "";
+        const altE = Math.hypot(Math.sign(q1) * rsig(E1) * cx - Math.sign(q2) * rsig(E2) * cx, Math.sign(q1) * rsig(E1) * cy + Math.sign(q2) * rsig(E2) * cy);
+        return T(
+          `${uvod} Kolikšna je jakost električnega polja v P? ${vpis("kN/As", dE)}`,
+          numX(E, "kN/As", dE, [M(E1 + E2, "Prispevka nista vzporedna: razstavi ju na komponenti x in y, ju posebej seštej in šele nato izračunaj velikost."), M(Math.hypot(Exa, Eya), "Razdalja od naboja do P je hipotenuza pravokotnega trikotnika s katetama AB/2 in h, ne polovica AB."), Math.abs(Ex) > 1e-9 && Math.abs(Ey) > 1e-9 ? M(Math.abs(Ex), "Upoštevaj obe komponenti vsote: velikost je koren vsote kvadratov komponent x in y.") : null], { ...UE_K, ...alt(E, altE, dE) }),
+          "Postavi koordinatni sistem s središčem v sredini AB. Za vsak naboj izračunaj razdaljo do P in velikost prispevka, nato prispevka razstavi na komponenti.",
+          given,
+          ["E"],
+          ["r = \\sqrt{(\\overline{AB}/2)^2 + h^2}", FE, "E = \\sqrt{E_x^2 + E_y^2}"],
+          [...koraki, `$E = \\sqrt{E_x^2 + E_y^2} ${res(E, dE, "kN/As")}$${smerOpis}.`],
+        );
+      }
+
+      // (3) ena velika enakomerno nabita plošča
+      if (kind === "plosca") {
+        const folija = r.next() < 0.4;
+        let S; // m²
+        let uvodS;
+        let gS;
+        let korS = [];
+        if (folija) {
+          const fa = r.dec(0.5, 2.5, 1);
+          const fb = r.dec(0.5, 2.0, 1);
+          S = fa * fb;
+          uvodS = r.pick([`Plast plastične folije velikosti $${qty(tx(fa), "m")} \\times ${qty(tx(fb), "m")}$`, `Velik list folije za prekrivanje pohištva velikosti $${qty(tx(fa), "m")} \\times ${qty(tx(fb), "m")}$`]);
+          gS = [dat("a", tx(fa), "m"), dat("b", tx(fb), "m")];
+          korS = [`$S = ${tx(fa)} \\cdot ${tx(fb)}\\ \\mathrm{m^2} = ${qty(tx(S), "m^2")}$`];
+        } else {
+          const Scm = r.int(8, 50) * 50; // od 20 cm × 20 cm naprej
+          S = Scm / 1e4;
+          uvodS = r.pick([`Tanka kovinska plošča s ploščino $${Scm}\\ \\mathrm{cm^2}$`, `Velika ravna plošča s ploščino $${Scm}\\ \\mathrm{cm^2}$`]);
+          gS = [dat("S", Scm, "cm^2")];
+          korS = [`$S = ${Scm}\\ \\mathrm{cm^2} = ${qty(tx(S), "m^2")}$`];
+        }
+        const ScmV = S * 1e4; // za napako »ploščina v cm²«
+        if (level >= 2 && r.next() < 0.4) {
+          // naboj iz izmerjene jakosti
+          const Ev = r.int(5, 90) * 100;
+          const q = 2 * EPS0 * S * Ev * 1e9; // nAs
+          const dq = dec(q);
+          return T(
+            `${uvodS} ima enakomerno razporejen naboj. Blizu sredine ${folija ? "folije" : "plošče"} izmerimo jakost električnega polja $${Ev}\\ \\mathrm{V/m}$. Kolikšen je naboj ${folija ? "folije" : "plošče"}? ${vpis("nAs", dq)}`,
+            numX(q, "nAs", dq, [M(q / 2, "Ena plošča pošilja silnice na obe strani, zato je naboj e = 2 ε₀ S E, ne ε₀ S E."), folija ? null : M(q * 1e4, CM2), M(q / 4, "Pri izražanju naboja faktor 2 iz imenovalca preide v števec: e = 2 ε₀ S E, ne ε₀ S E/2.")], UQ),
+            "Iz formule za jakost polja ene razsežne plošče izrazi naboj. Ploščino zapiši v m².",
+            [...gS, dat("E", Ev, "V/m"), cE],
+            ["e"],
+            ["E = \\frac{e}{2\\varepsilon_0 S}"],
+            [...korS, `$e = 2 \\varepsilon_0 S E = 2 \\cdot 8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)} \\cdot ${Ev}\\ \\mathrm{As} ${res(q, dq, "nAs")}$`],
+          );
+        }
+        const qn = folija ? r.dec(0.1, 1.5, 2) * 1000 : r.int(2, 40); // nAs
+        const qGiven = folija ? qty(tx(qn / 1000), "\\mathrm{\\mu As}") : qty(qn, "nAs");
+        const gQ = folija ? dat("e", tx(qn / 1000), "\\mathrm{\\mu As}") : dat("e", qn, "nAs");
+        const Ev = (qn * 1e-9) / (2 * EPS0 * S);
+        const kV = Ev >= 1e4;
+        const u = kV ? "kV/m" : "V/m";
+        const v = kV ? Ev / 1000 : Ev;
+        const dv = dec(v);
+        const x = r.next() < 0.5 ? (folija ? r.int(2, 20) : r.int(1, 3)) : null;
+        const tocka = x ? `v točki $${x}\\ \\mathrm{cm}$ pred sredino ${folija ? "folije" : "plošče"}` : `blizu sredine ${folija ? "folije" : "plošče"}`;
+        const fk = kV ? 1000 : 1;
+        return T(
+          `${uvodS} ima enakomerno razporejen naboj $${qGiven}$. Kolikšna je jakost električnega polja ${tocka}? ${vpis(u, dv)}`,
+          numX(v, u, dv, [M(2 * v, "To je polje med ploščama kondenzatorja. Ena plošča pošilja silnice na obe strani, zato deli še z 2."), folija ? null : M((qn * 1e-9) / (2 * EPS0 * ScmV) / fk, CM2), x ? M((KC * qn * 1e-9) / (x / 100) ** 2 / fk, "Polje velike plošče ni odvisno od razdalje, ker so silnice vzporedne; formula za točkasti naboj tu ne velja.") : null], kV ? UE_kV : UE_V),
+          "Polje razsežne enakomerno nabite plošče je homogeno; ena plošča pošilja silnice na obe strani. Naboj zapiši v As, ploščino v m².",
+          [...gS, gQ, ...(x ? [dat("x", x, "cm")] : []), cE],
+          ["E"],
+          ["E = \\frac{e}{2\\varepsilon_0 S}"],
+          [
+            ...korS,
+            `$E = \\frac{e}{2 \\varepsilon_0 S} = \\frac{${sci(qn * 1e-9, 2)}}{2 \\cdot 8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)}}\\ \\mathrm{V/m} ${res(v, dv, u)}$`,
+            ...(x ? ["Razdalja od plošče v formuli ne nastopa: dokler je točka blizu velike plošče, je polje homogeno."] : []),
+          ],
+        );
+      }
+
+      // (4) dve nasprotno nabiti vzporedni plošči
+      if (kind === "dve") {
+        const Scm = r.int(10, 90) * 10;
+        const S = Scm / 1e4;
+        const dmm = r.int(2, 15);
+        const ask = r.pick(level === 2 ? ["E", "U", "U", "zunaj"] : ["U", "e", "e", "zunaj"]);
+        const uvod = (z) => `Vzporedni kovinski plošči s ploščino $${Scm}\\ \\mathrm{cm^2}$${z}`;
+        if (ask === "e") {
+          const U = r.int(5, 200) * 10;
+          const q = (EPS0 * S * U) / (dmm / 1000) * 1e9;
+          const dq = dec(q);
+          return T(
+            `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen, med njima je zrak.`)} Napetost med njima je $${U}\\ \\mathrm{V}$. Kolikšen naboj je na pozitivni plošči? ${vpis("nAs", dq)}`,
+            numX(q, "nAs", dq, [M(2 * q, "Formula z 2 v imenovalcu velja za eno samo ploščo. Med ploščama se polji obeh plošč seštejeta: E = e/(ε₀S)."), M(q / 1000, MM), M(q * 1e4, CM2)], { ...UQ, ...alt(q, EPS0 * S * rsig(U / (dmm / 1000)) * 1e9, dq) }),
+            "Iz napetosti in razmika izračunaj jakost homogenega polja med ploščama, nato iz nje naboj.",
+            [dat("S", Scm, "cm^2"), dat("d", dmm, "mm"), dat("U", U, "V"), cE],
+            ["e"],
+            ["U = E d", "E = \\frac{e}{\\varepsilon_0 S}"],
+            [`$E = \\frac{U}{d} = \\frac{${U}}{${tx(dmm / 1000)}}\\ \\mathrm{V/m} ${res(U / (dmm / 1000), 0, "V/m")}$`, `$e = \\varepsilon_0 S E = 8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)} \\cdot ${tx(U / (dmm / 1000), 0)}\\ \\mathrm{As} ${res(q, dq, "nAs")}$`],
+          );
+        }
+        const qn = r.int(2, 30);
+        const Ev = (qn * 1e-9) / (EPS0 * S);
+        const Ek = Ev / 1000;
+        const gi = [dat("S", Scm, "cm^2"), dat("e", qn, "nAs")];
+        const naboja = `$+${qn}\\ \\mathrm{nAs}$ in $-${qn}\\ \\mathrm{nAs}$`;
+        const korE = `$E = \\frac{e}{\\varepsilon_0 S} = \\frac{${qn} \\cdot 10^{-9}}{8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)}}\\ \\mathrm{V/m} ${res(Ek, dec(Ek), "kV/m")}$`;
+        if (ask === "zunaj") {
+          const E1 = Ek / 2;
+          return T(
+            `${uvod(` imata naboja ${naboja} in sta postavljeni blizu skupaj.`)} Kolikšna je jakost električnega polja zunaj plošč, blizu sredine ene od njiju?`,
+            choice(r, "Nič.", [
+              [`Približno ${plain(E1, dec(E1))} kV/m, kot ob eni sami plošči.`, "Ena plošča res da tolikšno polje, a zunaj kaže polje druge plošče v nasprotno smer in ga izniči."],
+              [`Približno ${plain(Ek, dec(Ek))} kV/m, enako kot med ploščama.`, "Prispevka plošč kažeta v isto smer le med ploščama; zunaj sta nasprotna in se izničita."],
+              ["Ni nič, ampak pada s kvadratom razdalje od plošč.", "Veliki plošči ustvarjata homogeno polje, ki z razdaljo ne slabi; zunaj se prispevka izničita na vsaki razdalji."],
+            ]),
+            "Nariši polje vsake plošče posebej: pozitivna ga pošilja stran od sebe na obe strani, negativna proti sebi z obeh strani.",
+            [...gi, cE],
+            ["E_{\\text{zunaj}}"],
+            ["E_1 = \\frac{e}{2\\varepsilon_0 S}"],
+            [`Ena plošča da $E_1 = \\frac{e}{2\\varepsilon_0 S} ${res(E1, dec(E1), "kV/m")}$ na obeh straneh.`, "Med ploščama kažeta prispevka v isto smer in se seštejeta, zunaj sta nasprotna in se izničita.", "Pravilno: Nič."],
+          );
+        }
+        if (ask === "E") {
+          const dE = dec(Ek);
+          return T(
+            `${uvod(` imata naboja ${naboja}.`)} Kolikšna je jakost električnega polja med ploščama? ${vpis("kV/m", dE)}`,
+            numX(Ek, "kV/m", dE, [M(Ek / 2, "To je polje ene same plošče. Med ploščama kažeta polji obeh plošč v isto smer, zato se seštejeta."), M(Ek * 1e-4, CM2), M(2 * Ek, "Vsaka plošča ima naboj e; ne seštevaj nabojev obeh plošč, ampak polji.")], UE_kV),
+            "Med ploščama se polji obeh plošč seštejeta. Ploščino zapiši v m², naboj v As.",
+            [...gi, cE],
+            ["E"],
+            ["E = \\frac{e}{\\varepsilon_0 S}"],
+            [`$S = ${Scm}\\ \\mathrm{cm^2} = ${qty(tx(S), "m^2")}$`, korE],
+          );
+        }
+        const U = Ev * (dmm / 1000);
+        const dU = dec(U);
+        return T(
+          `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen in imata naboja ${naboja}.`)} Kolikšna je napetost med ploščama? ${vpis("V", dU)}`,
+          numX(U, "V", dU, [M(U / 2, "Med ploščama je jakost e/(ε₀S), ne polje ene same plošče; polje druge plošče kaže v isto smer."), M(U * 1000, MM), M(U * 1e-4, CM2)], alt(U, rsig(Ev) * (dmm / 1000), dU)),
+          "Najprej izračunaj jakost homogenega polja med ploščama, nato napetost.",
+          [...gi, dat("d", dmm, "mm"), cE],
+          ["U"],
+          ["E = \\frac{e}{\\varepsilon_0 S}", "U = E d"],
+          [`$S = ${qty(tx(S), "m^2")}$, $d = ${qty(tx(dmm / 1000), "m")}$`, korE, `$U = E d ${res(U, dU, "V")}$`],
+        );
+      }
+
+      // (5) pojmi: prevodnik v ravnovesju, odvečni naboj, kletka, elektroskop, ekvipotencialne ploskve
+      const Q = r.pick(level === 1 ? ["notranjost", "povrsina", "kletka", "influenca"] : level === 2 ? ["notranjost", "povrsina", "influenca", "ozemljitev", "silnice", "ekvi"] : ["ozemljitev", "ozemljitev", "ekvi", "silnice", "notranjost"]);
+      const FS = ["\\vec{F} = e\\,\\vec{E}"];
+      if (Q === "ekvi") {
+        const U1 = r.int(2, 24) * 5;
+        const q = r.int(2, 30);
+        const sp = r.int(2, 15);
+        return T(
+          `Drobno kroglico z nabojem $${q}\\ \\mathrm{nAs}$ počasi premakneš po ekvipotencialni ploskvi, ki ima proti zemlji napetost $${U1}\\ \\mathrm{V}$, za $${sp}\\ \\mathrm{cm}$. Koliko dela pri tem opravi električno polje?`,
+          choice(r, "Nič.", [
+            [`${plain(q * U1)} nJ`, "Zmnožek naboja in napetosti proti zemlji bi bil delo pri premiku do zemlje; med dvema točkama iste ekvipotencialne ploskve je napetost nič."],
+            [`${plain((q * U1 * sp) / 100)} nJ`, "Delo polja je naboj krat napetost med začetno in končno točko, ne krat dolžina poti; na ekvipotencialni ploskvi je ta napetost nič."],
+            ["Brez jakosti polja ga ni mogoče izračunati.", "Jakost ni potrebna: med točkama iste ekvipotencialne ploskve je napetost nič, zato je delo nič."],
+          ]),
+          "Delo polja je odvisno le od napetosti med začetno in končno točko premika.",
+          [dat("e", q, "nAs"), dat("U_1", U1, "V"), dat("s", sp, "cm")],
+          ["A_e"],
+          ["A_e = e U_{AB}"],
+          ["Začetna in končna točka sta na isti ekvipotencialni ploskvi, zato je napetost med njima $U_{AB} = 0$.", "$A_e = e U_{AB} = 0$; sila polja je pravokotna na ploskev in na vsak premik po njej.", "Pravilno: Nič."],
+        );
+      }
+      if (Q === "ozemljitev" || Q === "influenca") {
+        const poz = r.next() < 0.5;
+        const palica = poz ? "pozitivno" : "negativno";
+        if (Q === "influenca") {
+          const ok = "Ob palici se razmakneta, ker imata naboj istega predznaka kot palica; ko palico odmakneš, se sesedeta.";
+          return T(
+            `Gumbu nevtralnega elektroskopa približaš ${palica} nabito palico, ne da bi se ga dotaknila, nato palico spet odmakneš. Kaj se dogaja z lističema?`,
+            choice(r, ok, [
+              ["Ob palici se razmakneta in ostaneta razmaknjena tudi, ko palico odmakneš.", "S palice ne preide noben naboj; ko jo odmakneš, se elektroni vrnejo in elektroskop je spet nevtralen."],
+              ["Ves čas ostaneta skupaj, ker se palica gumba ne dotakne.", "Palica s svojim poljem premakne proste elektrone v kovini (influenca), zato lističa dobita naboj istega predznaka in se odbijata."],
+              ["Ob palici se razmakneta, ker imata naboj nasprotnega predznaka kot palica; ko palico odmakneš, se sesedeta.", poz ? "Pozitivna palica pritegne elektrone v gumb, zato lističema elektroni manjkajo in sta pozitivna kot palica." : "Negativna palica odrine elektrone iz gumba v lističa, zato sta negativna kot palica."],
+            ]),
+            "Palica s poljem premakne proste elektrone v kovini elektroskopa. Kam se premaknejo in ali kaj naboja preide nanj?",
+            [`\\text{palica} = \\text{${poz ? "pozitivna" : "negativna"}}`],
+            ["\\text{lističa}"],
+            FS,
+            [poz ? "Pozitivna palica pritegne proste elektrone v gumb, lističa ostaneta pozitivna in se odbijata." : "Negativna palica odrine proste elektrone iz gumba v lističa, ta sta negativna in se odbijata.", "Naboj ne preide, zato se po odmiku palice elektroni vrnejo in lističa se sesedeta.", `Pravilno: ${ok}`],
+          );
+        }
+        const ok = poz ? "Negativen." : "Pozitiven.";
+        return T(
+          `Elektroskop nabiješ z influenco: gumbu približaš ${palica} nabito palico, s prstom se za hip dotakneš gumba, umakneš prst in šele nato odmakneš palico. Kakšen naboj ima elektroskop na koncu?`,
+          choice(r, ok, [
+            [poz ? "Pozitiven." : "Negativen.", `Naboj istega predznaka kot palica dobi elektroskop z dotikom palice. Pri ozemljitvi ob palici ${poz ? "iz tal pritečejo elektroni, ki jih palica privlači" : "v tla odtečejo elektroni, ki jih palica odbija"}, zato je naboj nasproten.`],
+            ["Nevtralen, ker se ga palica ni dotaknila.", poz ? "Prek prsta so v elektroskop pritekli elektroni; ker prst umakneš pred palico, ostanejo na njem." : "Prek prsta so elektroni odtekli v tla; ker prst umakneš pred palico, se ne morejo vrniti."],
+            ["Gumb ima naboj nasprotnega predznaka kot lističa.", "Ko palico odmakneš, se naboj razporedi po vsej kovini, zato imajo gumb in lističa naboj istega predznaka."],
+          ]),
+          "Premisli, v katero smer tečejo elektroni skozi prst, ko je palica ob gumbu, in zakaj je pomembno, da prst umakneš pred palico.",
+          [`\\text{palica} = \\text{${poz ? "pozitivna" : "negativna"}}`],
+          ["\\text{naboj elektroskopa}"],
+          FS,
+          [poz ? "Pozitivna palica privlači elektrone: ob dotiku s prstom pritečejo iz tal v elektroskop." : "Negativna palica odbija elektrone: ob dotiku s prstom odtečejo iz elektroskopa v tla.", "Prst umakneš pred palico, zato se naboj ne more več izravnati; po odmiku palice se razporedi tudi po lističih.", `Pravilno: ${ok} Elektroskop je nabit nasprotno od palice.`],
+        );
+      }
+      const P = {
+        notranjost: {
+          q: r.pick(["Nevtralno kovinsko kroglo postaviš med plošči nabitega kondenzatorja in počakaš, da se naboji umirijo.", "Kovinski kvader na izolirnem stojalu približaš nabiti palici in počakaš, da se naboji umirijo.", "Kovinsko kroglo na izolirnem stojalu naelektriš in počakaš, da se naboj umiri."]) + " Kolikšna je jakost električnega polja v notranjosti kovine?",
+          ok: "Nič.",
+          w: [["Enaka zunanjemu polju, ker kovina polja ne ovira.", "Prosti elektroni se premaknejo, dokler polje induciranih nabojev v kovini ne izniči zunanjega."], ["Manjša od zunanjega, a ne nič, kot v izolatorju.", "Oslabitev, a ne na nič, velja za polariziran izolator; v prevodniku elektroni tečejo, dokler polje ni nič."], ["Največja je v sredini kovine.", "Če bi bilo v kovini kjerkoli polje, bi prosti elektroni še tekli; v ravnovesju je polje povsod v kovini nič."]],
+          s: "Prosti elektroni se premikajo, dokler nanje deluje sila. V ravnovesju zato v notranjosti prevodnika velja $E = 0$.",
+          g: "\\text{prevodnik} = \\text{v ravnovesju}",
+          h: "Na proste elektrone v kovini deluje sila, dokler je v kovini polje.",
+        },
+        povrsina: {
+          q: r.pick(["Kovinsko kroglo na izolirnem stojalu naelektriš z odvečnim nabojem.", "Votlo kovinsko kroglo na izolirnem stojalu naelektriš z odvečnim nabojem."]) + " Kje je odvečni naboj, ko se umiri?",
+          ok: "Na zunanji površini krogle.",
+          w: [["Enakomerno po vsej prostornini kovine.", "Istoimenski naboji se odbijajo in se razmaknejo, kolikor se le da; v prevodniku je to površina."], ["Zbran v središču krogle.", "Odbojne sile naboje razženejo narazen, ne skupaj; zberejo se na površini."], ["Ostane na mestu, kjer se je krogle dotaknila nabita palica.", "Tako se obnaša izolator; v kovini se naboj prosto premika in razporedi po površini."]],
+          s: "Odvečni naboj se v prevodniku odbija sam s seboj in se razmakne, kolikor se le more: zbere se na površini, v kovini je polje nič.",
+          g: "\\text{telo} = \\text{prevodnik}",
+          h: "Istoimenski naboji se odbijajo, v kovini pa se lahko prosto premikajo.",
+        },
+        kletka: {
+          q: "Med nevihto sediš v avtomobilu s kovinsko karoserijo. Zakaj te ta ščiti pred zunanjim električnim poljem?",
+          ok: "Prosti elektroni v kovini se prerazporedijo tako, da je polje v notranjosti nič.",
+          w: [["Gume avto izolirajo od tal.", "Ščiti kovinska lupina: v zaprti kovinski lupini je polje nič ne glede na to, ali se dotika tal."], ["Kovina ne prepušča električnih nabojev.", "Kovina je prevodnik in naboje dobro prevaja; ščiti prav zato, ker se elektroni v njej prosto premikajo."], ["Steklo oken polje popolnoma ustavi.", "Steklo je izolator; v njem se polje zaradi polarizacije le oslabi, ne izniči."]],
+          s: "Kovinska karoserija deluje kot Faradayeva kletka: inducirani naboji na njej izničijo zunanje polje v notranjosti.",
+          g: "\\text{lupina} = \\text{kovinska}",
+          h: "Spomni se, kaj se zgodi s prostimi elektroni v kovini, ko je ta v zunanjem polju.",
+        },
+        silnice: {
+          q: r.pick(["Kako so silnice električnega polja usmerjene glede na ekvipotencialne ploskve?", "Kako so silnice ob površini nabitega prevodnika v ravnovesju usmerjene glede na površino?"]),
+          ok: "Povsod so pravokotne nanje.",
+          w: [["Vzporedne so z njimi.", "Potem bi polje pri premiku naboja po ploskvi opravljalo delo, med točkami ekvipotencialne ploskve pa ni napetosti."], ["Z njimi oklepajo kot 45 stopinj.", "Vsaka komponenta polja vzdolž ploskve bi pri premiku po njej opravila delo; ker ga ne, take komponente ni."], ["Odvisno od predznaka naboja, ki ustvarja polje.", "Predznak obrne smer silnic, kot med silnico in ploskvijo pa ostane pravi."]],
+          s: "Med točkami ekvipotencialne ploskve (tudi površine prevodnika v ravnovesju) ni napetosti, zato polje pri premiku po njej ne opravi dela; sila mora biti pravokotna na vsak tak premik.",
+          g: "U_{AB} = 0",
+          h: "Koliko dela opravi polje pri premiku naboja po ekvipotencialni ploskvi?",
+        },
+      }[Q];
+      return T(P.q, choice(r, P.ok, P.w), P.h, [P.g], ["\\text{pravilna trditev}"], Q === "silnice" ? ["A_e = e U_{AB}"] : FS, [`Pravilno: ${P.ok}`, P.s]);
+    },
+  },
 ];
