@@ -6775,11 +6775,11 @@ export const DODATNE_FIZ_SS = [
       // (1) poševni odboj od stene ali tal: |Δp| = 2 m v⊥ pravokotno od podlage, povprečna sila F = Δp/Δt
       if (kind === "odboj") {
         const POD = {
-          stena: { v: "v steno", na: "steno", z: "steno", norm: "pravokotnico na steno", od: "pravokotno od stene", proti: "pravokotno proti steni", vzp: "vzporedno s steno" },
-          tla: { v: "na tla", na: "tla", z: "tlemi", norm: "navpičnico", od: "navpično navzgor, od tal", proti: "navpično navzdol, proti tlom", vzp: "vodoravno, vzporedno s tlemi" },
-          ograda: { v: "v ogrado drsališča", na: "ogrado", z: "ogrado", norm: "pravokotnico na ogrado", od: "pravokotno od ograde", proti: "pravokotno proti ogradi", vzp: "vzporedno z ogrado" },
-          tabla: { v: "v tablo koša", na: "tablo", z: "tablo", norm: "pravokotnico na tablo", od: "pravokotno od table", proti: "pravokotno proti tabli", vzp: "vzporedno s tablo" },
-          rob: { v: "v rob biljardne mize", na: "rob mize", z: "robom mize", norm: "pravokotnico na rob mize", od: "pravokotno od roba mize", proti: "pravokotno proti robu mize", vzp: "vzporedno z robom mize" },
+          stena: { v: "v steno", na: "steno", z: "steno", rod: "stene", norm: "pravokotnico na steno", normRod: "pravokotnice na steno", od: "pravokotno od stene", proti: "pravokotno proti steni", vzp: "vzporedno s steno" },
+          tla: { v: "na tla", na: "tla", z: "tlemi", rod: "tal", norm: "navpičnico", normRod: "navpičnice", od: "navpično navzgor, od tal", proti: "navpično navzdol, proti tlom", vzp: "vodoravno, vzporedno s tlemi" },
+          ograda: { v: "v ogrado drsališča", na: "ogrado", z: "ogrado", rod: "ograde", norm: "pravokotnico na ogrado", normRod: "pravokotnice na ogrado", od: "pravokotno od ograde", proti: "pravokotno proti ogradi", vzp: "vzporedno z ogrado" },
+          tabla: { v: "v tablo koša", na: "tablo", z: "tablo", rod: "table", norm: "pravokotnico na tablo", normRod: "pravokotnice na tablo", od: "pravokotno od table", proti: "pravokotno proti tabli", vzp: "vzporedno s tablo" },
+          rob: { v: "v rob biljardne mize", na: "rob mize", z: "robom mize", rod: "roba mize", norm: "pravokotnico na rob mize", normRod: "pravokotnice na rob mize", od: "pravokotno od roba mize", proti: "pravokotno proti robu mize", vzp: "vzporedno z robom mize" },
         };
         const TEL = [
           { opis: "Teniška žogica", rod: "žogice", z: "žogico", g: 57, v: [15, 32], dt: [3, 6], pod: ["stena", "tla"] },
@@ -6807,10 +6807,16 @@ export const DODATNE_FIZ_SS = [
         const uvod = `${B.opis} z maso $${mTxt}$ prileti ${P.v} s hitrostjo $${v}\\ \\mathrm{m/s}$ pod kotom $${deg(a)}$ glede na ${norm ? P.norm : P.na} in se odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari${pk === "tla" ? ", prav tako težo med kratkim stikom" : ""}.`;
         const given = [B.g ? dat("m", B.g, "g") : dat("m", tx(B.kg), "kg"), dat("v", v, "m/s"), dat("\\alpha", deg(a))];
         const korM = B.g ? [`$m = ${qty(B.g, "g")} = ${qty(tx(m), "kg")}$`] : [];
-        const korKomp = `Vzporedna komponenta hitrosti se ne spremeni, pravokotna se obrne. Kot je merjen od ${norm ? (pk === "tla" ? "navpičnice" : "pravokotnice") : "podlage"}, zato je pravokotna komponenta`;
-        const korDp = (dv, ddp) => [`${korKomp} $v_\\perp = v ${trigT}\\alpha = ${v} \\cdot ${trigT} ${deg(a)}\\ \\mathrm{m/s} ${res(vp, dv, "m/s")}$.`, `$\\Delta p = 2 m v_\\perp = 2 \\cdot ${tx(m)} \\cdot ${tx(vp, dv)}\\ \\mathrm{N\\,s} ${res(dp, ddp, "N\\,s")}$, ${P.od}.`];
+        const korKomp = `Vzporedna komponenta hitrosti se ne spremeni, pravokotna se obrne. Kot je merjen od ${norm ? P.normRod : P.rod}, zato je pravokotna komponenta`;
+        // Δp iz zapisane v⊥; če bi skladen račun zahteval predolgo v⊥, Δp računamo kar iz v in kota
+        const korDp = (dv, ddp) => {
+          const kratka = dv <= dec(vp) + 1;
+          const dvz = kratka ? dv : dec(vp);
+          const vstavi = kratka ? `2 \\cdot ${tx(m)} \\cdot ${tx(vp, dv)}` : `2 m v ${trigT}\\alpha = 2 \\cdot ${tx(m)} \\cdot ${v} \\cdot ${trigT} ${deg(a)}`;
+          return [`${korKomp} $v_\\perp = v ${trigT}\\alpha = ${v} \\cdot ${trigT} ${deg(a)}\\ \\mathrm{m/s} ${res(vp, dvz, "m/s")}$.`, `$\\Delta p = 2 m v_\\perp = ${vstavi}\\ \\mathrm{N\\,s} ${res(dp, ddp, "N\\,s")}$, ${P.od}.`];
+        };
         const FORM_DP = ["\\Delta\\vec p = m\\,\\vec v' - m\\,\\vec v", "\\Delta p = 2 m v_\\perp"];
-        const zakajTrig = norm ? `Kot je merjen od ${pk === "tla" ? "navpičnice" : "pravokotnice na podlago"}, zato je pravokotna komponenta v cos α, ne v sin α.` : "Kot je merjen od podlage, zato je pravokotna komponenta v sin α, ne v cos α.";
+        const zakajTrig = `Kot je merjen od ${norm ? P.normRod : P.rod}, zato je pravokotna komponenta v ${norm ? "cos α, ne v sin α" : "sin α, ne v cos α"}.`;
         if (ask === "smer") {
           const ddp = dec(dp);
           const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
@@ -6855,25 +6861,31 @@ export const DODATNE_FIZ_SS = [
             [...korM, ...korDp(dv, ddp)],
           );
         }
-        const F = dp / (dt / 1000);
-        const dF = dec(F);
-        const [ddp] = prikaz([dp], ([x]) => x / (dt / 1000), F, dF);
-        const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
         const tq = dt / 1000;
+        const F = dp / tq;
+        // nad 1000 N v kN: tri veljavna mesta kot pri podatkih (v N bi bila štiri in vmesno zaokroževanje bi dalo raztresene vrednosti)
+        const kN = F >= 1000;
+        const fu = kN ? 1e-3 : 1;
+        const uF = kN ? "kN" : "N";
+        const Fu = F * fu;
+        const dF = dec(Fu);
+        const [ddp] = prikaz([dp], ([x]) => (x / tq) * fu, Fu, dF);
+        const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
         const napake = [
-          M(F / 2, "Pravokotna komponenta gibalne količine se obrne, zato je sprememba 2 m v⊥, ne m v⊥."),
-          M((2 * m * v) / tq, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."),
-          M((2 * m * v * trigN) / tq, zakajTrig),
-          M(F / 1000, "Čas pretvori v sekunde: 1 ms = 0,001 s."),
+          M(Fu / 2, "Pravokotna komponenta gibalne količine se obrne, zato je sprememba 2 m v⊥, ne m v⊥."),
+          M(((2 * m * v) / tq) * fu, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."),
+          M(((2 * m * v * trigN) / tq) * fu, zakajTrig),
+          kN ? null : M(F / 1000, "Čas pretvori v sekunde: 1 ms = 0,001 s."), // N s / ms = kN: deljenje z ms da pravilen rezultat v kN
         ];
+        const Fkor = kN ? `\\ \\mathrm{N} ${res(F, 0, "N")} ${res(Fu, dF, "kN")}` : `\\ \\mathrm{N} ${res(F, dF, "N")}`;
         return T(
-          `${uvod} Stik traja $${dt}\\ \\mathrm{ms}$. Kolikšna je povprečna sila med ${B.z} in ${P.z}? ${vpis("N", dF)}`,
-          numX(F, "N", dF, napake, alt(F, [(2 * m * rsig(vp)) / tq, rsig(dp) / tq, rsig(2 * m * rsig(vp)) / tq], dF)),
+          `${uvod} Stik traja $${dt}\\ \\mathrm{ms}$. Kolikšna je povprečna sila med ${B.z} in ${P.z}? ${vpis(uF, dF)}`,
+          numX(Fu, uF, dF, napake, alt(Fu, [(2 * m * rsig(vp) * fu) / tq, (rsig(dp) * fu) / tq, (rsig(2 * m * rsig(vp)) * fu) / tq], dF)),
           "Najprej izračunaj spremembo gibalne količine: pri odboju se spremeni le komponenta pravokotno na podlago. Čas zapiši v sekundah.",
           [...given, dat("\\Delta t", dt, "ms")],
           ["F"],
           [...FORM_DP, "F = \\frac{\\Delta p}{\\Delta t}"],
-          [...korM, ...korDp(dv, ddp), `$F = \\frac{\\Delta p}{\\Delta t} = \\frac{${tx(dp, ddp)}}{${tx(tq)}}\\ \\mathrm{N} ${res(F, dF, "N")}$, prav tako ${P.od}.`],
+          [...korM, ...korDp(dv, ddp), `$F = \\frac{\\Delta p}{\\Delta t} = \\frac{${tx(dp, ddp)}}{${tx(tq)}}${Fkor}$, prav tako ${P.od}.`],
         );
       }
 
@@ -6939,7 +6951,7 @@ export const DODATNE_FIZ_SS = [
               "Maso v gramih in hitrost v m/s dasta kinetično energijo v mJ.",
               `Pred trkom: $W_k = \\frac{${m1} \\cdot ${tx(v1)}^2}{2}\\ \\mathrm{mJ} ${res(W0, dec(W0), "mJ")}$`,
               `Po trku: $W_k' = \\frac{${m1} \\cdot ${tx(Math.abs(w1))}^2}{2} + \\frac{${m2} \\cdot ${tx(w2)}^2}{2}\\ \\mathrm{mJ} ${res(W1, dec(W1), "mJ")}$`,
-              prozen ? "Kinetična energija se ohrani, zato je trk prožen." : `Manjka približno $${qty(tx(roundHalfUp(roundHalfUp(W0, dec(W0)) - roundHalfUp(W1, dec(W1)), 6)), "mJ")}$: ta del se je pretvoril v notranjo energijo, zato trk ni prožen.`,
+              prozen ? "Kinetična energija se ohrani, zato je trk prožen." : `Manjka${needsRounding(W0, dec(W0)) || needsRounding(W1, dec(W1)) ? " približno" : ""} $${qty(tx(roundHalfUp(roundHalfUp(W0, dec(W0)) - roundHalfUp(W1, dec(W1)), 6)), "mJ")}$: ta del se je pretvoril v notranjo energijo, zato trk ni prožen.`,
               `Pravilno: ${ok}`,
             ],
           );
@@ -7027,7 +7039,7 @@ export const DODATNE_FIZ_SS = [
           given,
           ["W_{k2}'"],
           [FORM[1], "W_k = \\frac{m v^2}{2}"],
-          [...(enMas ? [enMas] : []), kor2(dv2), `$W_{k2}' = \\frac{m_2 v_2'^2}{2} = \\frac{${tx(m2k)} \\cdot ${tx(w2, dv2)}^2}{2}\\ \\mathrm{J} ${res(Wu, dW, u)}$`],
+          [...(enMas ? [enMas] : []), kor2(dv2), `$W_{k2}' = \\frac{m_2 v_2'^2}{2} = \\frac{${tx(m2k)} \\cdot ${tx(w2, dv2)}^2}{2}\\ \\mathrm{J} ${mJ ? `${res(W, dW + 3, "J")} = ${qty(tx(roundHalfUp(Wu, dW), dW), "mJ")}` : res(Wu, dW, u)}$`],
         );
       }
 
@@ -7174,47 +7186,64 @@ export const DODATNE_FIZ_SS = [
         }
         const MA = avta ? mA : mA / 1000;
         const MB = avta ? mB : mB / 1000;
-        const pA = roundHalfUp(MA * vA, 8);
-        const pB = roundHalfUp(MB * vB, 8);
+        // računamo v SI: pri avtih hitrosti delimo s 3,6 (gibalne količine v kg m/s), rezultat pa spet v km/h
+        const fk = avta ? 3.6 : 1;
+        const pA = avta ? (MA * vA) / fk : roundHalfUp(MA * vA, 8);
+        const pB = avta ? (MB * vB) / fk : roundHalfUp(MB * vB, 8);
         const pp = Math.hypot(pA, pB);
         const Mt = MA + MB;
-        const v = pp / Mt;
+        const vms = pp / Mt; // m/s
+        const v = vms * fk; // v enoti odgovora
         const beta = todeg(Math.atan2(pB, pA));
-        const up = avta ? "kg\\,km/h" : "kg\\,m/s";
+        const up = "kg\\,m/s";
         const given = [avta ? dat("m_A", mA, "kg") : dat("m_A", mA, "g"), avta ? dat("m_B", mB, "kg") : dat("m_B", mB, "g"), dat("v_A", tx(vA), uv), dat("v_B", tx(vB), uv)];
         const tanb = pB / pA;
-        const [dtan] = prikaz([tanb], ([x]) => todeg(Math.atan(x)), beta, 0, sig3);
-        const korP = [
-          ...(avta ? ["Hitrosti pustimo v km/h: gibalne količine so potem v kg km/h, hitrost po trku pa spet v km/h."] : [`Masi v kilogramih: $m_A = ${qty(tx(MA), "kg")}$, $m_B = ${qty(tx(MB), "kg")}$.`]),
-          `Komponenta ${osA} (ima jo le prvo telo): $p_A = m_A v_A = ${tx(MA)} \\cdot ${tx(vA)}\\ \\mathrm{${up}} = ${qty(tx(pA), up)}$`,
-          `Komponenta ${osB} (ima jo le drugo telo): $p_B = m_B v_B = ${tx(MB)} \\cdot ${tx(vB)}\\ \\mathrm{${up}} = ${qty(tx(pB), up)}$`,
+        const [tA, tB, tel, telR, telS] = avta ? ["le avto", "le kombi", "vozili", "razbitine", "vozili"] : ["le prva kepa", "le druga kepa", "kepi", "sprijetih kep", "kepi"];
+        // zapis vmesnih gibalnih količin: avta na cele kg m/s (ali več, če je treba za skladen račun); pri kepah sta točni
+        const pBase = avta ? () => 0 : sig3;
+        const vIn = (x) => (avta ? `\\frac{${x}}{3{,}6}` : tx(x));
+        const korP = (dA, dB) => [
+          avta ? "Hitrosti pretvorimo v m/s (delimo s 3,6), da dobimo gibalne količine v kg m/s." : `Masi v kilogramih: $m_A = ${qty(tx(MA), "kg")}$, $m_B = ${qty(tx(MB), "kg")}$.`,
+          `Komponenta ${osA} (ima jo ${tA}): $p_A = m_A v_A = ${tx(MA)} \\cdot ${vIn(vA)}\\ \\mathrm{${up}} ${res(pA, dA, up)}$`,
+          `Komponenta ${osB} (ima jo ${tB}): $p_B = m_B v_B = ${tx(MB)} \\cdot ${vIn(vB)}\\ \\mathrm{${up}} ${res(pB, dB, up)}$`,
         ];
-        const korKot = (dd = 0) => `Smer: $\\tan\\beta = \\frac{p_B}{p_A} = \\frac{${tx(pB)}}{${tx(pA)}} ${res(tanb, dtan)}$, torej $\\beta ${resd(beta, dd)}$ ${kotTxt}.`;
+        const [dtan] = prikaz([tanb], ([x]) => todeg(Math.atan(x)), beta, 0, sig3);
         if (ask === "kot") {
+          const [dA, dB] = avta ? prikaz([pA, pB], ([a, b]) => b / a, tanb, dtan, pBase) : [null, null];
           return T(
-            `${uvod} V kateri smeri se telesi gibljeta tik po trku? Izračunaj kot $\\beta$ ${kotTxt} v stopinjah in ga zaokroži na celo število.`,
-            numX(beta, "°", 0, [M(90 - beta, `Kot je merjen od smeri ${avta ? "vzhoda" : "osi x"}, zato je tangens kota komponenta ${osB} deljena s komponento ${osA}, ne obratno.`), M(todeg(Math.atan2(vB, vA)), "V tangens vstavi komponenti gibalne količine, ne hitrosti: masi teles sta različni.")], { unitAlternatives: ["stopinj", "stopinje"], ...alt(beta, [todeg(Math.atan(rsig(tanb))), todeg(Math.atan(roundHalfUp(tanb, 2)))], 0) }),
+            `${uvod} V kateri smeri se ${tel} gibljeta tik po trku? Izračunaj kot $\\beta$ ${kotTxt} v stopinjah in ga zaokroži na celo število.`,
+            numX(beta, "°", 0, [M(90 - beta, `Kot je merjen od smeri ${avta ? "vzhoda" : "osi x"}, zato je tangens kota komponenta ${osB} deljena s komponento ${osA}, ne obratno.`), M(todeg(Math.atan2(vB, vA)), `V tangens vstavi komponenti gibalne količine, ne hitrosti: masi ${avta ? "vozil" : "kep"} sta različni.`)], { unitAlternatives: ["stopinj", "stopinje"], ...alt(beta, [todeg(Math.atan(rsig(tanb))), todeg(Math.atan(roundHalfUp(tanb, 2)))], 0) }),
             "Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento. Smer skupne gibalne količine določi s tangensom.",
             given,
             ["\\beta"],
             ["p_A = m_A v_A", "\\tan\\beta = \\frac{p_B}{p_A}"],
-            [...korP, korKot()],
+            [...korP(dA, dB), `Smer: $\\tan\\beta = \\frac{p_B}{p_A} = \\frac{${tx(pB, dB)}}{${tx(pA, dA)}} ${res(tanb, dtan)}$, torej $\\beta ${resd(beta, 0)}$ ${kotTxt}.`],
           );
         }
-        const dv = dec(v);
-        const [dpp] = prikaz([pp], ([x]) => x / Mt, v, dv, sig3);
+        const dv = avta ? 0 : dec(v); // hitrosti avtov so podane na cele km/h
+        const [dvms] = avta ? prikaz([vms], ([x]) => x * 3.6, v, dv, d2) : [dv];
+        const [dpp] = prikaz([pp], ([x]) => x / Mt, vms, dvms, pBase);
+        const [dA, dB] = avta ? prikaz([pA, pB], ([a, b]) => Math.hypot(a, b), pp, dpp, pBase) : [null, null];
+        const r2 = (x) => roundHalfUp(x, 2);
+        const varA = avta ? [Math.hypot(MA * r2(vA / 3.6), MB * r2(vB / 3.6)) / Mt, Math.hypot(MA * rsig(vA / 3.6), MB * rsig(vB / 3.6)) / Mt, rsig(vms), r2(vms)] : [];
+        const napV = [
+          M(((pA + pB) / Mt) * fk, "Gibalni količini sta pravokotni, zato ju sestaviš s Pitagorovim izrekom, ne seštevaš kot števili."),
+          M(Math.hypot(vA, vB), "Sestaviti moraš gibalni količini, ne hitrosti, in nato deliti s skupno maso."),
+          M((pp / Math.max(MA, MB)) * fk, "Po trku se giblje skupna masa obeh teles, zato deli z vsoto mas."),
+          avta ? M(vms, "To je hitrost v m/s. Rezultat pretvori v km/h: 1 m/s = 3,6 km/h.") : null,
+        ];
         return T(
-          `${uvod} Kolikšna je hitrost sprijetih teles tik po trku? ${vpis(uv, dv)}`,
-          numX(v, uv, dv, [M((pA + pB) / Mt, "Gibalni količini sta pravokotni, zato ju sestaviš s Pitagorovim izrekom, ne seštevaš kot števili."), M(Math.hypot(vA, vB), "Sestaviti moraš gibalni količini, ne hitrosti, in nato deliti s skupno maso."), M(pp / Math.max(MA, MB), "Po trku se giblje skupna masa obeh teles, zato deli z vsoto mas.")], alt(v, [rsig(pp) / Mt, Math.hypot(rsig(pA), rsig(pB)) / Mt], dv)),
-          "Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento; po trku se giblje skupna masa.",
+          `${uvod} Kolikšna je hitrost ${telR} tik po trku? ${vpis(uv, dv)}`,
+          numX(v, uv, dv, napV, alt(v, [rsig(pp) / Mt, Math.hypot(rsig(pA), rsig(pB)) / Mt, ...varA].map((x) => x * fk), dv)),
+          `Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento; po trku se ${telS} gibljeta skupaj.`,
           given,
           ["v'"],
           ["p_A = m_A v_A", "p' = \\sqrt{p_A^2 + p_B^2}", "v' = \\frac{p'}{m_A + m_B}"],
           [
-            ...korP,
-            `Velikost skupne gibalne količine: $p' = \\sqrt{p_A^2 + p_B^2} = \\sqrt{${tx(pA)}^2 + ${tx(pB)}^2}\\ \\mathrm{${up}} ${res(pp, dpp, up)}$`,
-            `$v' = \\frac{p'}{m_A + m_B} = \\frac{${tx(pp, dpp)}}{${tx(Mt)}}\\ \\mathrm{${uv}} ${res(v, dv, uv)}$`,
-            korKot(),
+            ...korP(dA, dB),
+            `Velikost skupne gibalne količine: $p' = \\sqrt{p_A^2 + p_B^2} = \\sqrt{${tx(pA, dA)}^2 + ${tx(pB, dB)}^2}\\ \\mathrm{${up}} ${res(pp, dpp, up)}$`,
+            `$v' = \\frac{p'}{m_A + m_B} = \\frac{${tx(pp, dpp)}}{${tx(Mt)}}\\ \\mathrm{m/s} ${res(vms, dvms, "m/s")}$`,
+            ...(avta ? [`$v' ${eq(vms, dvms)} ${tx(vms, dvms)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(v, dv, "km/h")}$`] : []),
           ],
         );
       }
@@ -7371,10 +7400,10 @@ export const DODATNE_FIZ_SS = [
           [`${plain(roundHalfUp(vs / 2, 2))} m/s`, "Hitrost razmikanja ni polovica hitrosti približevanja. Pri prožnem trku sta enaki."],
         ]),
         "Pri prožnem trku na premici velja preprosto pravilo, ki povezuje hitrost približevanja pred trkom in hitrost razmikanja po njem.",
-        [dat("v_A", tx(a1), "m/s"), dat("v_B", tx(a2), "m/s")],
+        [`${dat("v_A", tx(a1), "m/s")}\\ \\text{v desno}`, `${dat("v_B", tx(a2), "m/s")}\\ \\text{v levo}`],
         ["v_2' - v_1'"],
         [REL],
-        [`Desno je pozitivno: $v_1 = ${qty(tx(a1), "m/s")}$, $v_2 = ${qty(tx(-a2), "m/s")}$.`, `Hitrost približevanja: $v_1 - v_2 = ${tx(a1)} - (${tx(-a2)})\\ \\mathrm{m/s} = ${qty(tx(vs), "m/s")}$`, "Pri prožnem trku je hitrost razmikanja enaka hitrosti približevanja.", `Pravilno: ${ok}`],
+        [`Desno je pozitivno; drsnik A je telo 1, drsnik B telo 2: $v_1 = ${qty(tx(a1), "m/s")}$, $v_2 = ${qty(tx(-a2), "m/s")}$.`, `Hitrost približevanja: $v_1 - v_2 = ${tx(a1)} - (${tx(-a2)})\\ \\mathrm{m/s} = ${qty(tx(vs), "m/s")}$`, "Pri prožnem trku je hitrost razmikanja enaka hitrosti približevanja.", `Pravilno: ${ok}`],
       );
     },
   },
