@@ -527,7 +527,7 @@ def solve_one(e, x, claim_text, names):
     def near(f, ex, tol):
         try:
             fv = complex(sp.N(f))
-            return any(abs(fv - complex(sp.N(ex.subs(k, kv)))) <= tol + 1e-12 for kv in (range(-12, 13) if ex.has(k) else [0]))
+            return any(abs(fv - complex(sp.N(ex.subs(k, kv)))) <= tol + 1e-12 for kv in (_k_kandidati(ex, k, fv) if ex.has(k) else [0]))
         except Exception:
             return False
 
@@ -583,10 +583,28 @@ def solve_one(e, x, claim_text, names):
     return True, ""
 
 
+def _k_kandidati(ex, k, fv):
+    # k = −12 … 12 in, pri družini, linearni v k (»π/4 + kπ/2«, »k·60°«), še celi k ob (f − ex(0)) / korak: kratka perioda
+    # (49. pregled) potrebuje |k| > 12, da pokrije okno [−20, 20]
+    ks = set(range(-12, 13))
+    try:
+        d = sp.diff(ex, k)
+        if not d.has(k):
+            dv = complex(sp.N(d))
+            if abs(dv) > 1e-12:
+                kr = (fv - complex(sp.N(ex.subs(k, 0)))) / dv
+                if abs(kr.imag) < 1e-6 and abs(kr.real) < 10**6:
+                    c = int(round(kr.real))
+                    ks.update((c - 1, c, c + 1))
+    except Exception:
+        pass
+    return sorted(ks)
+
+
 def _in_family(f, ex, k):
-    oslabi("numeric")  # član družine iščemo s števili (k = −12 … 12)
+    oslabi("numeric")  # član družine iščemo s števili (k = −12 … 12 in k ob korak družine)
     fv = complex(sp.N(f))
-    for kv in range(-12, 13):
+    for kv in _k_kandidati(ex, k, fv):
         try:
             if abs(complex(sp.N(ex.subs(k, kv))) - fv) < 1e-9:
                 return True
