@@ -6060,7 +6060,7 @@ export const DODATNE_FIZ_SS = [
           const D = 100 / aR - 100 / dB;
           const alt = roundHalfUp(100 / aR, 2) - roundHalfUp(100 / dB, 2);
           const kaj = r.pick(BERE);
-          const uvod = r.next() < 0.5 ? `${n} ima daljnovidne oči: brez očal ostro vidi le predmete, ki so od oči oddaljeni vsaj $${dB}\\ \\mathrm{cm}$ (bližnja točka).` : `Babica z leti ne vidi več ostro od blizu: bližnja točka njenih oči je $${dB}\\ \\mathrm{cm}$ od oči.`;
+          const uvod = r.next() < 0.5 ? `${n} ima daljnovidne oči: brez očal ostro vidi le predmete, ki so od oči oddaljeni vsaj $${dB}\\ \\mathrm{cm}$ (bližnja točka).` : `Babica z leti ne vidi več ostro od blizu: njena bližnja točka je $${dB}\\ \\mathrm{cm}$ od oči.`;
           return T(
             `${uvod} ${kaj[0].toUpperCase()}${kaj.slice(1)} želi brati na razdalji $${aR}\\ \\mathrm{cm}$. Kolikšno lomnost morajo imeti očala za branje? Razdaljo med očali in očesom zanemari. Zaokroži na dve decimalki.`,
             num(D, "dpt", 2, [M(100 / aR + 100 / dB, "Slika v bližnji točki je navidezna, zato je b negativen: 1/b odštej."), M(100 / aR, "Očala ne preslikajo besedila v neskončnost, ampak v bližnjo točko."), M(-D, "Daljnovidno oko lomi prešibko, zato potrebuje zbiralno lečo s pozitivno lomnostjo.")], { ...UA, ...(roundHalfUp(alt, 2) !== roundHalfUp(D, 2) ? { alsoAccept: [roundHalfUp(alt, 2)] } : {}) }),
@@ -6085,7 +6085,7 @@ export const DODATNE_FIZ_SS = [
         const alt = roundHalfUp(-100 / roundHalfUp(inv, 2), 0);
         const kaj = r.pick(BERE);
         return T(
-          `${n} nosi očala za branje z lomnostjo $${tx(Dv)}\\ \\mathrm{dpt}$. Z njimi ostro bere ${kaj} na razdalji $${aR}\\ \\mathrm{cm}$, ki ${kaj === "knjigo" ? "jo" : "ga"} očala preslikajo ravno v bližnjo točko očesa. Kako daleč od očesa je bližnja točka brez očal? Razdaljo med očali in očesom zanemari. Rezultat zapiši v cm in zaokroži na celo število.`,
+          `${n} nosi očala za branje z lomnostjo $${tx(Dv)}\\ \\mathrm{dpt}$. Z njimi ostro bere ${kaj} na razdalji $${aR}\\ \\mathrm{cm}$: očala ${kaj === "knjigo" ? "jo" : "ga"} preslikajo ravno v bližnjo točko očesa. Kako daleč od očesa je bližnja točka brez očal? Razdaljo med očali in očesom zanemari. Rezultat zapiši v cm in zaokroži na celo število.`,
           num(dB, "cm", 0, [M(100 / (Dv + 100 / aR), "Iz 1/f = 1/a + 1/b sledi 1/b = D - 1/a: 1/a odštej od lomnosti."), M(100 / Dv, "Bližnja točka ni goriščna razdalja očal; uporabi enačbo leče z navidezno sliko."), M(dB / 100, "Rezultat pretvori v centimetre.")], alt !== roundHalfUp(dB, 0) ? { alsoAccept: [alt] } : {}),
           "Očala preslikajo besedilo v navidezno sliko v bližnji točki. Iz enačbe leče izrazi $\\frac{1}{b}$; razdalje zapiši v metrih.",
           [dat("D", tx(Dv), "dpt"), dat("a", aR, "cm")],
@@ -6105,7 +6105,7 @@ export const DODATNE_FIZ_SS = [
           { f: [8, 30], real: true, virt: true, P: [2, 8, 0], t: (z, a, P) => `Pri vaji iz optike postavimo svečo${P ? `, visoko $${P}$,` : ""} $${a}$ pred vbočeno (zbiralno) zrcalo ${z}.` },
           { f: [15, 40], real: false, virt: true, P: [2, 3, 1], t: (z, a, P) => `Kozmetično zrcalo je vbočeno (zbiralno) zrcalo ${z}. ${n} si v njem ogleduje oko${P ? `, visoko $${P}$` : ""}, ki je $${a}$ pred zrcalom.` },
           { f: [2, 5], real: true, virt: false, aR: [12, 35], P: [18, 24, 0], t: (z, a, P) => `Notranja stran žlice je vbočeno (zbiralno) zrcalo ${z}. Obraz${P ? `, visok $${P}$,` : ""} je $${a}$ pred žlico.` },
-          { f: [20, 60], real: true, virt: false, aR: [150, 400], P: [10, 40, 0], t: (z, a, P) => `Na mizi stoji vbočeno (zbiralno) zrcalo ${z}. Vaza z rožo${P ? `, visoka $${P}$,` : ""} je $${a}$ pred zrcalom.` },
+          { f: [20, 60], real: true, virt: false, aR: [150, 400], P: [10, 40, 0], t: (z, a, P) => `Na mizi stoji vbočeno (zbiralno) zrcalo ${z}. Vaza z rožo na drugem koncu sobe${P ? `, visoka $${P}$,` : ""} je $${a}$ pred zrcalom.` },
         ],
         izboceno: [
           { u: "m", R: [1.5, 3, 1], a: [5, 25, 0], P: [1.4, 1.6, 1], t: (z, a, P) => `Na nepreglednem ovinku stoji izbočeno (razpršilno) prometno zrcalo ${z}. Avto${P ? `, visok $${P}$,` : ""} je $${a}$ pred zrcalom.` },
@@ -6236,7 +6236,7 @@ export const DODATNE_FIZ_SS = [
       const extra = roundHalfUp(S2, dS) !== roundHalfUp(S, dS) ? { alsoAccept: [roundHalfUp(S2, dS)] } : {};
       return T(
         `${zac(qty(tx(P), u))} Kolikšna je višina slike? Rezultat zapiši v cm in zaokroži ${dw(dS)}.`,
-        num(S, "cm", dS, [M(((P * a) / Math.abs(b)) * k, "Povečavo si obrnil: S/P = |b|/a, ne a/|b|."), ...fAlt.map((x) => M(SofB(bOf(x.f, a)), x.why)), M(SofB(bPlus), plusWhy)], extra),
+        num(S, "cm", dS, [M(((P * a) / Math.abs(b)) * k, "Razmerje velikosti je obrnjeno: S/P = |b|/a, ne a/|b|."), ...fAlt.map((x) => M(SofB(bOf(x.f, a)), x.why)), M(SofB(bPlus), plusWhy)], extra),
         `${baseHint}, nato višino slike iz povečave.`,
         [...gF, dat("a", tx(a), u), dat("P", tx(P), u)],
         ["S"],
