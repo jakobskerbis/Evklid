@@ -45,6 +45,23 @@ samo »Opozorilo«. En
 napačen e-naslov uporabnika (Resend 422) ni napaka e-pošte. Opozorila (PDF, R2) so vidna samo v dnevniku zagona:
 Actions → Straža → zadnji zagon → korak »Preveri živo spletišče«.
 
+## Zaščita podrobnega stanja (SEC-003)
+
+`/healthz/stanje` javno vrne samo `id`, `razlicica`, `datoteke`, `aktivni`, `mirujeMs`, `gorMs` (in `podrobno: false`),
+ko je na Renderju nastavljen `EVKLID_STANJE_TOKEN`. Podrobnosti (pošta, kopije, disk, pomnilnik, AI, zagoni,
+preverjevalniki) dobi samo klic z glavo `Authorization: Bearer <žeton>` (Straža) ali klic z istega računalnika
+(`scripts/nadzor.js`). `/healthz` in `/healthz/alarm` (UptimeRobot) ostaneta javna. Dokler žeton ni nastavljen, je
+vse kot prej.
+
+Vklop (naredi j, v tem vrstnem redu, sicer Straža pade z »stanje brez podrobnosti«):
+1. Ustvari naključen žeton, npr. `openssl rand -hex 32` (64 znakov).
+2. GitHub → Settings → Secrets and variables → Actions → New repository secret `EVKLID_STANJE_TOKEN` = žeton.
+3. Render → evklid → Environment → `EVKLID_STANJE_TOKEN` = isti žeton (velja ob naslednji objavi).
+4. Actions → Straža → Run workflow: zagon mora biti zelen.
+
+Straža žeton pošlje samo na `/healthz/*` lastne domene ali `evklid*.onrender.com` po https; ročni zagon z drugim naslovom ga ne dobi.
+Menjava žetona: najprej GitHub, nato Render (vmes ena Straža lahko pade).
+
 ## Ko dobiš e-pošto GitHuba »Run failed«
 
 1. Odpri povezavo v e-pošti → korak »Preveri živo spletišče«: na koncu je slovenski povzetek, kaj ne deluje.
