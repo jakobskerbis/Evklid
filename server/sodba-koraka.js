@@ -692,7 +692,7 @@ function guessVerdict(core, { prevTutor = "" } = {}) {
   if (wordProblemResult({ lhs: expr, rhs: c, lv: y, rv: x }) || otherMeaning(expr, c, x)) return { wrong: true, askValue: y, finding, fact: null, quiet: true, note: note("") };
   return { wrong: true, askValue: y, finding, fact: { kind: "calc", wrong: `${tex} = ${said}`, right }, note: note(slipNote(x, y, c)) };
 }
-function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
+function judgeStep(text, { pre = null, prevTutor = "", seen = "" } = {}) {
   const wrong = [];
   const right = [];
   const facts = []; // ugotovitve za opombo brez modela ob meji porabe (AUDIT-060), v istem vrstnem redu kot »wrong«
@@ -744,7 +744,14 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     // »INCOMPLETE« bi tedaj zavrnila popoln odgovor, zato le, ko kakšne rešitve ni nikjer med števili v sporočilu.
     const pt = plain(text);
     const nums = [...pt.matchAll(/(?<![\d.,^])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].filter((m) => !rejectedAfter(pt, m.index + m[0].length)).map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
-    const incomplete = partial && sols.some((s) => !nums.some((n) => has([n.x], s.x, n.tol)));
+    const missing = partial ? sols.filter((s) => !nums.some((n) => has([n.x], s.x, n.tol))) : [];
+    // Druga rešitev v svojem sporočilu (»x_1 = 4«, »In x_2?«, »x_2 = 3«; pregled 49 pokritosti): manjkajoča rešitev je
+    // že v pogovoru. »seen« meša učenca in inštruktorja, zato se rešitvi ne štejeta skupaj kot popoln odgovor: brez sodbe.
+    // Šteje le vrstica, ki je sama trditev rešitve (ne naloga »x^2 - x = 0«, namig »Kaj pa x = 4?«, dvom »x = 4?«);
+    // golo število le takoj za nalogo ali vprašanjem po drugi rešitvi (ne odgovor »4« na »Koliko je D?«).
+    const prej = missing.length ? prejsnjeResitve(seen, sols[0].v, (pre.problems || []).find((x) => x.type === "equation")) : [];
+    if (missing.length && missing.every((s) => prej.some((n) => has([n.x], s.x, n.tol)))) return null;
+    const incomplete = missing.length > 0;
     if (incomplete) {
       const finding = `the student's value is one of the solutions, but the answer is INCOMPLETE: the task has ${sols.length} solutions (exact result of the task: ${/is CORRECT \(exact result of the task: (.+?)\)\.\n/.exec(claim)?.[1] || "several values"})`;
       return { wrong: false, partial, finding, note: `<${NOTE_TAG}>\nAn exact check compared the student's last message with the task: ${finding}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
@@ -756,6 +763,35 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     return { wrong: false, finding, fact: eqs.rightFacts[0] || null, note: `<${NOTE_TAG}>\nAn exact check compared the student's last message with the equation being solved: ${finding}.\n${RIGHT_RULES}\n</${NOTE_TAG}>` };
   }
   return null;
+}
+
+// Prejšnje vrstice pogovora od naloge naprej (ne prejšnja naloga), ki so le trditev rešitve (»x_1 = 4«, »$x = -1/2$.«,
+// »$x_1 = \frac{1}{2}$«, »x_1 = 4, x_2 = 3«), in golo število (»4«) le takoj za nalogo ali za vprašanjem po drugi rešitvi
+// (ne odgovor »4« na »Koliko je D?«, pregled ChatGPT #1503). Vzorci brez dvoumnih presledkov (pregled: »x = 4« + 4000
+// presledkov je trajalo 12 s), dolge vrstice se ne berejo.
+const DRUGA_RESITEV = /(?<!\p{L})(?:(?:še\s+)?(?:drug[aoi]|ostal[aoie])(?:\s+(?:rešit\p{L}*|vrednost\p{L}*|ničl\p{L}*|koren\p{L}*))?|(?:the\s+)?(?:other|second|another)(?:\s+(?:one|solution|root|value))?|\$?[a-z]_?\{?2\}?\$?)\s*\?[*_\s]*$/iu;
+function prejsnjeResitve(seen, v, problem) {
+  const st = "[-−]?\\d+(?:[.,]\\d+)?(?:\\/\\d+)?";
+  const tr = `${v}(?:_?\\{?\\d\\}?)?\\s*=\\s*(?:±|\\\\pm\\s*)?${st}`;
+  const vrstica = new RegExp(`^\\s*(?:\\$\\s*)?${tr}(?:\\s*(?:[,;]|in|ali|and|or)\\s*${tr})*\\s*(?:\\$\\s*)?(?:[.!]\\s*)?$`, "u");
+  const stevilo = new RegExp(`^\\s*(?:\\$\\s*)?(${st})\\s*(?:\\$\\s*)?(?:[.!]\\s*)?$`, "u");
+  const norm = (t) => String(t || "").replace(/\\left|\\right|\\[,;! ]|[\s{}$]/g, "");
+  const naloga = [norm(problem?.problem), norm(problem?.problemTex)].filter(Boolean);
+  let out = [];
+  let golo = false; // prejšnja vrstica je naloga ali vprašanje po drugi rešitvi
+  for (const vr of String(seen || "").split("\n")) {
+    if (!vr.trim()) continue;
+    const l = vr.length > 120 ? "" : vr.replace(/(-?)\s*\\[dt]?frac\s*\{\s*(-?\d+)\s*\}\s*\{\s*(\d+)\s*\}/g, "$1$2/$3").replace(/--/g, "");
+    const jeNaloga = naloga.some((n) => norm(vr).includes(n));
+    if (jeNaloga) out = []; // od (zadnje) naloge naprej
+    else if (vrstica.test(l)) out.push(...statedRoots(l, v));
+    else if (golo && stevilo.test(l)) {
+      const [a, b] = stevilo.exec(l)[1].replace("−", "-").replace(",", ".").split("/");
+      out.push({ x: Number(a) / (b ? Number(b) : 1), tol: b ? 0 : decimalsTol(a) });
+    }
+    golo = jeNaloga || DRUGA_RESITEV.test(vr.trim());
+  }
+  return out;
 }
 
 // Vse učenčeve končne vrednosti neznanke v sporočilu (»x = 2 in x = 3«, »x1 = 2, x2 = 3«, »x = ±2«); vrednost,
