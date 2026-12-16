@@ -749,7 +749,7 @@ function judgeStep(text, { pre = null, prevTutor = "", seen = "" } = {}) {
     // že v pogovoru. »seen« meša učenca in inštruktorja, zato se rešitvi ne štejeta skupaj kot popoln odgovor: brez sodbe.
     // Šteje le vrstica, ki je sama trditev rešitve (ne naloga »x^2 - x = 0«, namig »Kaj pa x = 4?«, dvom »x = 4?«);
     // golo število le, ko inštruktor sprašuje po drugi rešitvi (ne odgovor »4« na »Koliko je D?«).
-    const prej = missing.length ? prejsnjeResitve(seen, sols[0].v, DRUGA_RESITEV.test(String(prevTutor || ""))) : [];
+    const prej = missing.length ? prejsnjeResitve(seen, sols[0].v, DRUGA_RESITEV.test(String(prevTutor || "").trim()), (pre.problems || []).find((x) => x.type === "equation")) : [];
     if (missing.length && missing.every((s) => prej.some((n) => has([n.x], s.x, n.tol)))) return null;
     const incomplete = missing.length > 0;
     if (incomplete) {
@@ -765,17 +765,22 @@ function judgeStep(text, { pre = null, prevTutor = "", seen = "" } = {}) {
   return null;
 }
 
-// Prejšnje vrstice pogovora, ki so le trditev rešitve (»x_1 = 4«, »$x = -1/2$«, »x_1 = 4, x_2 = 3«), in ob golo = true
-// tudi vrstica z golim številom (»4«).
-const DRUGA_RESITEV = /(?<!\p{L})(?:drug\p{L}*|še|ostal\p{L}*|other|second|another)(?!\p{L})|(?<![\p{L}\d])[a-z]_?\{?2\}?(?![\p{L}\d])/iu;
-function prejsnjeResitve(seen, v, golo) {
+// Prejšnje vrstice pogovora od naloge naprej (ne prejšnja naloga), ki so le trditev rešitve (»x_1 = 4«, »$x = -1/2$.«,
+// »x_1 = 4, x_2 = 3«), in ob golo = true tudi vrstica z golim številom (»4«). Vzorci brez dvoumnih presledkov (pregled:
+// »x = 4« + 4000 presledkov je trajalo 12 s), dolge vrstice se ne berejo.
+const DRUGA_RESITEV = /(?<!\p{L})(?:(?:še\s+)?(?:drug[aoi]|ostal[aoie])(?:\s+(?:rešit\p{L}*|vrednost\p{L}*|ničl\p{L}*|koren\p{L}*))?|(?:the\s+)?(?:other|second|another)(?:\s+(?:one|solution|root|value))?|\$?[a-z]_?\{?2\}?\$?)\s*\?[*_\s]*$/iu;
+function prejsnjeResitve(seen, v, golo, problem) {
   const st = "[-−]?\\d+(?:[.,]\\d+)?(?:\\/\\d+)?";
   const tr = `${v}(?:_?\\{?\\d\\}?)?\\s*=\\s*(?:±|\\\\pm\\s*)?${st}`;
-  const vrstica = new RegExp(`^\\s*\\$?\\s*${tr}(?:\\s*(?:[,;]|in|ali|and|or)\\s*${tr})*\\s*\\$?\\s*[.!]?\\s*$`, "u");
-  const stevilo = new RegExp(`^\\s*\\$?\\s*(${st})\\s*\\$?\\s*[.!]?\\s*$`, "u");
-  const out = [];
+  const vrstica = new RegExp(`^\\s*(?:\\$\\s*)?${tr}(?:\\s*(?:[,;]|in|ali|and|or)\\s*${tr})*\\s*(?:\\$\\s*)?(?:[.!]\\s*)?$`, "u");
+  const stevilo = new RegExp(`^\\s*(?:\\$\\s*)?(${st})\\s*(?:\\$\\s*)?(?:[.!]\\s*)?$`, "u");
+  const norm = (t) => String(t || "").replace(/\\left|\\right|\\[,;! ]|[\s{}$]/g, "");
+  const naloga = [norm(problem?.problem), norm(problem?.problemTex)].filter(Boolean);
+  let out = [];
   for (const l of String(seen || "").split("\n")) {
-    if (vrstica.test(l)) out.push(...statedRoots(l, v));
+    if (naloga.some((n) => norm(l).includes(n))) out = []; // od (zadnje) naloge naprej
+    else if (l.length > 120) continue;
+    else if (vrstica.test(l)) out.push(...statedRoots(l, v));
     else if (golo && stevilo.test(l)) {
       const [a, b] = stevilo.exec(l)[1].replace("−", "-").replace(",", ".").split("/");
       out.push({ x: Number(a) / (b ? Number(b) : 1), tol: b ? 0 : decimalsTol(a) });

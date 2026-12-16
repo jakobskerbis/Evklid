@@ -37,6 +37,22 @@ test("rešitev v nalogi, namigu, dvomu ali vmesnem koraku ni učenčeva rešitev
   assert.equal(sodba("x_2 = 3", "Super, še druga?", ["$x_1 = 4$."]), null);
 });
 
+test("ohlapni inštruktorjevi stavki, prejšnja naloga in dolge vrstice ne štejejo (2. pregled)", () => {
+  const nepopolno = (v) => v && !v.wrong && v.partial && /INCOMPLETE/.test(v.finding);
+  const n2 = "Reši $x^2 - 6x + 8 = 0$.";
+  const pre2 = presolve(n2, { first: true });
+  for (const prev of ["Prav. Zdaj vstavi še v formulo.", "Prav. Poskusi drugače: razstavi.", "Prav. Drugi korak je formula.", "Prav. $x_2 = \\frac{6-2}{2}$, kaj dobiš?", "Še enkrat preveri. Kaj dobiš?"]) {
+    assert.ok(nepopolno(stepVerdict("x = 2", { pre: pre2, prevTutor: prev, seen: [n2, "Koliko je D?", "4", prev].join("\n"), turns: 4 })), prev);
+  }
+  assert.equal(sodba("x = 3", "In $x_2$?", ["4"]), null);
+  assert.equal(sodba("x = 3", "Kaj pa druga rešitev?", ["x = 4"]), null);
+  // prejšnja naloga »2x = 8« z »x = 4« ni del te naloge
+  assert.ok(nepopolno(stepVerdict("x = 3", { pre, prevTutor: "Kaj dobiš?", seen: ["Reši 2x = 8.", "x = 4", "Odlično! Naslednja naloga.", naloga, "Kaj dobiš?"].join("\n"), turns: 5 })));
+  const t0 = Date.now();
+  assert.ok(nepopolno(sodba("x = 3", "Še druga rešitev?", ["x = 4" + " ".repeat(3990) + "a", "4" + " ".repeat(3990) + "a"])));
+  assert.ok(Date.now() - t0 < 500, `dolga vrstica: ${Date.now() - t0} ms`);
+});
+
 test("napačna druga rešitev ostane napaka, popoln odgovor ostane pravilen", () => {
   assert.equal(sodba("x_2 = 5", "Dobro. In x_2?", ["x_1 = 4"])?.wrong, true);
   const v = sodba("x_1 = 3, x_2 = 4", "Kaj dobiš?", []);
