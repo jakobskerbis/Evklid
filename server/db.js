@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
-import { privzetiCilj } from "../public/goal-data.js";
+import { privzetiCilj, samodejniDatum, datumCilja } from "../public/goal-data.js";
 import { Flashcards } from "./instruktor/flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
@@ -484,7 +484,7 @@ export class Store {
     return row ? parseStudent(row) : null;
   }
   createStudent(name, settings = DEFAULT_SETTINGS) {
-    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z datumom roka (public/goal-data.js);
+    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z dnem pisne matematike (public/goal-data.js);
     // z izbranim ciljem je odločitev že sprejeta, zato mu Učna pot ponudbe ne pokaže.
     const izbran = settings?.goal !== undefined;
     let s = normalizeSettings(settings || {});
@@ -498,7 +498,12 @@ export class Store {
   updateStudent(id, { name, settings, manual_weaknesses }) {
     const cur = this.getStudent(id);
     if (!cur) return null;
-    const next = mergeSettings(cur.settings, settings || {});
+    // Samodejni cilj maturanta (tudi star 29. 5. z izklopljenim opomnikom): sprememba cilja ali opomnika brez datuma
+    // (orodje inštruktorja, katera koli zahteva) shrani prikazani uradni dan (datumCilja, kot obrazec in get_settings),
+    // da star 29. 5. ne postane tiho učenčev lasten datum (AUDIT-194).
+    const p = settings || {};
+    const cilj = p.goal_date === undefined && (p.goal !== undefined || p.goal_reminder !== undefined) && samodejniDatum(cur.settings);
+    const next = mergeSettings(cur.settings, cilj ? { ...p, goal_date: datumCilja(cur.settings) } : p);
     const levelChanged = ["educational_track", "curriculum_level", "study_program", "school_system"].some((k) => next[k] !== cur.settings[k]);
     this.db
       .prepare(

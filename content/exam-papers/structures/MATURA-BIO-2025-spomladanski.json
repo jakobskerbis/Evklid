@@ -13,6 +13,7 @@
   "B": "pola 2, del B: dve nalogi po 10 točk iz raziskovanja in poskusov (opis šolskega poskusa s preglednicami meritev, spremenljivke, hipoteza, risanje linijskega grafikona, mikroskopiranje); kandidat reši 1"
  },
  "choice": "Pola 1: 40 izbirnih nalog s štirimi možnostmi (A–D), vsaka 1 točka. Pola 2: v delu A kandidat izbere 3 od 5 nalog, v delu B 1 od 2 nalog (vsaka 10 točk, skupaj 40); izbiro označi v preglednici, sicer se ocenijo prve tri iz dela A in prva iz dela B.",
+ "choose": [{"pola": 2, "section": "A", "solve": 3, "of": 5, "points": 30}, {"pola": 2, "section": "B", "solve": 1, "of": 2, "points": 10}],
  "tasks": [
   {"pola": 1, "n": 1, "points": [1], "format": ["choice"], "topic": "biološke vede: v katero področje biologije sodi kratek opis delovanja organa (anatomija, fiziologija …)"},
   {"pola": 1, "n": 2, "points": [1], "format": ["choice"], "topic": "biološke makromolekule: iz slike monomera izbrati dve makromolekuli, ki ju gradi", "figure": "strukturna formula monomera"},
