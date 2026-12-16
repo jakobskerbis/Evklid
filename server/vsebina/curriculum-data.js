@@ -655,6 +655,7 @@ export const PATHS = {
       ["Optika", [
         "Elektromagnetno valovanje | nastanek, spekter, hitrost svetlobe, c = λν",
         "Geometrijska optika | odboj, lom, popolni odboj, leče",
+        "Zrcala in oko | ravno zrcalo, vbočeno in izbočeno zrcalo, gorišče in središče ukrivljenosti, f = r/2, konstrukcija slike pri zrcalu, enačba zrcala, dogovor o predznakih, povečava, konstrukcija slike pri razpršilni leči, fotoaparat, človeško oko, akomodacija, bližnja točka, kratkovidnost in daljnovidnost, očala, dioptrija",
         "Valovna optika | uklon, interferenca, polarizacija",
       ]],
     ],

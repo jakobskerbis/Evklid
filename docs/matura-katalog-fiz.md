@@ -17,7 +17,7 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 222 (94,5 %), delno: 9 (3,8 %), manjka: 1 (0,4 %), snov OŠ: 3 (1,3 %). Od tega z zvezdico: 77 točk (da 71, delno 5, manjka 1, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 151, delno 4, manjka 0, OŠ 3). Stanje po novi lekciji F5 `FIZ-SS-2/kineticna-teorija-plinov` (11. 12. 2026; pred njo da 216, delno 14, manjka 2, OŠ 3) in po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 226 (96,2 %), delno: 5 (2,1 %), manjka: 1 (0,4 %), snov OŠ: 3 (1,3 %). Od tega z zvezdico: 77 točk (da 72, delno 4, manjka 1, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 154, delno 1, manjka 0, OŠ 3). Stanje po novi lekciji F16 `FIZ-SS-3/zrcala-in-oko` (16. 12. 2026; pred njo da 222, delno 9, manjka 1, OŠ 3), po novi lekciji F5 `FIZ-SS-2/kineticna-teorija-plinov` (11. 12. 2026; pred njo da 216, delno 14, manjka 2, OŠ 3) in po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
@@ -36,13 +36,13 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 222 (94,5 %), de
 | 4.13 Indukcija | 12 | 12 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.14 Nihanje | 15 | 15 | 0 | 0 | 0 | 5 (5 / 0 / 0) |
 | 4.15 Valovanje | 19 | 19 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
-| 4.16 Svetloba in optika | 13 | 9 | 4 | 0 | 0 | 4 (3 / 1 / 0) |
+| 4.16 Svetloba in optika | 13 | 13 | 0 | 0 | 0 | 4 (4 / 0 / 0) |
 | 4.17 Atom | 11 | 11 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.18 Atomsko jedro | 16 | 16 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.19 Astronomija | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **222** | **9** | **1** | **3** | **77 (71 / 5 / 1)** |
+| **Skupaj** | **235** | **226** | **5** | **1** | **3** | **77 (72 / 4 / 1)** |
 
-Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 sklope 4.13, 4.14 in 4.15, nova lekcija F5 (11. 12. 2026) pa sklopa 4.9 in 4.17. Odprti so le še sklopi 4.5 Izrek o gibalni količini (da 3 od 6), 4.10 Električni naboj in polje (13 od 19) in 4.16 Svetloba in optika (9 od 13); vse preostale točke pokrivajo nove lekcije F4, F7 in F16. Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 sklope 4.13, 4.14 in 4.15, nova lekcija F5 (11. 12. 2026) sklopa 4.9 in 4.17, nova lekcija F16 (16. 12. 2026) pa sklop 4.16. Odprta sta le še sklopa 4.5 Izrek o gibalni količini (da 3 od 6) in 4.10 Električni naboj in polje (13 od 19); vse preostale točke pokrivata novi lekciji F4 in F7. Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
 
 ### Manjka
 
@@ -60,7 +60,7 @@ Z zvezdico (samo izpitna pola 2):
 
 ### Delno (po številkah)
 
-Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4. Z zvezdico: 5.2.3, 10.2.5, 10.3.3, 10.3.4, 16.4.3. (13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«; 9.1.6, 9.4.1, 9.4.2, 17.1.1 in 17.1.2 od 11. 12. 2026.) Kaj točno manjka, pove opomba v preglednici sklopa.
+Brez zvezdice: 5.1.1. Z zvezdico: 5.2.3, 10.2.5, 10.3.3, 10.3.4. (13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«; 9.1.6, 9.4.1, 9.4.2, 17.1.1 in 17.1.2 od 11. 12. 2026; 16.4.1, 16.4.2, 16.4.3 in 16.4.4 od 16. 12. 2026.) Kaj točno manjka, pove opomba v preglednici sklopa.
 
 
 ## Po sklopih
@@ -340,10 +340,10 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4. Z zvezdico: 5.2.3, 10.2.5, 10.3.3,
 | 16.3.1 | Odbojni zakon | | `FIZ-SS-3/geometrijska-optika` | da |
 | 16.3.2 | Lomni zakon in lomni količnik | | `FIZ-SS-3/geometrijska-optika` | da |
 | 16.3.3 | Popolni odboj | | `FIZ-SS-3/geometrijska-optika` | da |
-| 16.4.1 | Grafično: preslikave z ravnim in ukrivljenim zrcalom | | (`FIZ-OS-8/odboj-svetlobe`) | delno – ravno zrcalo le v OŠ; ukrivljenih zrcal v maturitetnih lekcijah ni (le tekmovalna `FIZ-TEK-SS/geometrijska-optika`) |
-| 16.4.2 | Grafično: preslikave z lečami | | `FIZ-SS-3/geometrijska-optika` | delno – konstrukcija za zbiralno lečo da; za razpršilno lečo ni (le negativen f) |
-| 16.4.3 | Enačbe preslikav z lečami in zrcali | * | `FIZ-SS-3/geometrijska-optika` | delno – enačba leče in povečava da; zrcalo (f = r/2) manjka |
-| 16.4.4 | Kvalitativno: model fotoaparata in človeško oko | | `FIZ-SS-3/geometrijska-optika` | delno – fotoaparat (Primer 3) da; oko (akomodacija, napake vida) manjka |
+| 16.4.1 | Grafično: preslikave z ravnim in ukrivljenim zrcalom | | `FIZ-SS-3/zrcala-in-oko`, `FIZ-OS-8/odboj-svetlobe` | da – ravno zrcalo s konstrukcijo, vbočeno (zbiralno) zrcalo (predmet za C in med F in zrcalom) in izbočeno (razpršilno) zrcalo z značilnimi žarki, vse s :::risba; imeni in oznaka središča S kot v maturitetnih nalogah (točke 1–4, vprašanje »katera trditev drži«; 16. 12. 2026) |
+| 16.4.2 | Grafično: preslikave z lečami | | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/zrcala-in-oko` | da – konstrukcija za zbiralno lečo v `geometrijska-optika`; za razpršilno lečo trije značilni žarki in risba v `zrcala-in-oko` (točka 6, simulacija »Razpršilna in zbiralna leča«, vprašanje z risbo, predmet v gorišču; 16. 12. 2026) |
+| 16.4.3 | Enačbe preslikav z lečami in zrcali | * | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/zrcala-in-oko` | da – enačba leče in povečava v `geometrijska-optika`; f = r/2, enačba zrcala 1/f = 1/a + 1/b, dogovor o predznakih (f < 0 izbočeno, b < 0 navidezna za zrcalom) in povečava S/P = b/a v `zrcala-in-oko` (točka 5, Primera 1 in 2, vpiši-število s kozmetičnim zrcalom; 16. 12. 2026) |
+| 16.4.4 | Kvalitativno: model fotoaparata in človeško oko | | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/zrcala-in-oko` | da – fotoaparat (Primer 3) v `geometrijska-optika`; v `zrcala-in-oko` model fotoaparata ob očesu, akomodacija, bližnja in daljna točka, kratkovidnost in daljnovidnost s popravkom, lomnost D = 1/f v dioptrijah, risba kratkovidnega očesa z očali (točka 7, Primer 3, vprašanji o očalih in o izostritvi očesa in fotoaparata; 16. 12. 2026) |
 | 16.5.1 | Moč in gostota svetlobnega toka točkastega svetila | * | `FIZ-SS-4/zvezde-in-vesolje` | da |
 | 16.5.2 | Stefanov zakon | * | `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
 
@@ -452,8 +452,8 @@ Povzetek (10. 12. 2026): 62 vaj; da 23, delno 26, ne 13 (ob prvi oceni da 23, de
 | Nihanje, valovanje, optika | Lomni količnik | `FIZ-SS-3/geometrijska-optika` | da – tabela izmerjenih kotov |
 | Nihanje, valovanje, optika | Optična prizma | – | ne (disperzija ni razložena) |
 | Nihanje, valovanje, optika | Totalni odboj | `FIZ-SS-3/geometrijska-optika` | delno – mejni kot, ne meritev |
-| Nihanje, valovanje, optika | Goriščna razdalja zbiralne in razpršilne leče | `FIZ-SS-3/geometrijska-optika` | delno – razpršilna leča le s predznakom |
-| Nihanje, valovanje, optika | Preslikave z lečami in zrcali | `FIZ-SS-3/geometrijska-optika` | delno – zrcala manjkajo |
+| Nihanje, valovanje, optika | Goriščna razdalja zbiralne in razpršilne leče | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/zrcala-in-oko` | delno – konstrukcija za razpršilno lečo v `zrcala-in-oko` (16. 12. 2026); meritev ne |
+| Nihanje, valovanje, optika | Preslikave z lečami in zrcali | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/zrcala-in-oko` | delno – teorija za leče in zrcala da (zrcala od 16. 12. 2026 v `zrcala-in-oko`); meritev ne |
 | Nihanje, valovanje, optika | Valovna dolžina z uklonsko mrežico | `FIZ-SS-3/valovna-optika` | da |
 | Nihanje, valovanje, optika | Mikrovalovi: stoječe valovanje, Braggov uklon | `FIZ-SS-3/stojece-valovanje` | delno – stoječe valovanje (vozli na λ/2); Braggov uklon in meritev ne |
 | Nihanje, valovanje, optika | Hitrost EMV v koaksialnem kablu | – | ne |
@@ -583,17 +583,19 @@ Skupaj 16 dopolnitev, 26 točk; opravljenih vseh 16 (10. 12. 2026: 26 točk, od 
 | F4 | `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | *Prožni trki in trki v ravnini* | 5.1.1, 5.2.3\*, 5.2.4\* | Vektorski sunek (poševni odboj), prožni trk z ohranitvijo kinetične energije, trk v ravnini. | 2 delno, 1 manjka | 3 (z \* 2) |
 | F5 | `FIZ-SS-2/kineticna-teorija-plinov` | *Molekule, kinetična teorija in specifični toploti plinov* | 9.1.6\*, 9.1.7\*, 9.4.1\*, 9.4.2\*, 17.1.1, 17.1.2 | Število molekul, velikost atoma, povprečna 3kT/2, notranja energija plina, izotermna sprememba, c_p in c_v. Opravljeno 11. 12. 2026 (naslov teme v učnem načrtu: »Kinetična teorija plinov«, za »Termodinamika«). | 5 delno, 1 manjka | 6 (z \* 4) |
 | F7 | `FIZ-SS-2/elektricno-polje-in-prevodniki` | *Polje več nabojev, prevodniki in influenca* | 10.1.2, 10.1.3, 10.2.5\*, 10.3.3\*, 10.3.4\*, 10.5.1 | Vektorska vsota polj, polje plošče e/(2ε₀S), ekvipotencialne ploskve, prevodniki, elektroskop, influenca. | 3 delno, 3 OŠ | 6 (z \* 3) |
-| F16 | `FIZ-SS-3/zrcala-in-oko` | *Zrcala, oko in optične naprave* | 16.4.1, 16.4.2, 16.4.3\*, 16.4.4 | Ravno in ukrivljeno zrcalo, f = r/2, konstrukcija za razpršilno lečo, oko, akomodacija, napake vida. | 4 delno | 4 (z \* 1) |
+| F16 | `FIZ-SS-3/zrcala-in-oko` | *Zrcala, oko in optične naprave* | 16.4.1, 16.4.2, 16.4.3\*, 16.4.4 | Ravno in ukrivljeno zrcalo, f = r/2, konstrukcija za razpršilno lečo, oko, akomodacija, napake vida. Opravljeno 16. 12. 2026 (naslov teme v učnem načrtu: »Zrcala in oko«, da se ujema z id `zrcala-in-oko`, za »Geometrijska optika«). | 4 delno | 4 (z \* 1) |
 
-Skupaj 4 nove lekcije, 19 točk; opravljena F5 (11. 12. 2026: 6 točk, od tega 4 z zvezdico).
+Skupaj 4 nove lekcije, 19 točk; opravljeni F5 (11. 12. 2026: 6 točk, od tega 4 z zvezdico) in F16 (16. 12. 2026: 4 točke, od tega 1 z zvezdico).
 
 ### Učinek in vrstni red
 
 - Po opravljenih vseh 16 dopolnitvah (F1–F3, F6, F8–F15, F17–F20; 10. 12. 2026) je »da« 216 od 235 (91,9 %; z zvezdico 67 od 77, brez zvezdice 149 od 158).
 - Po novi lekciji F5 (11. 12. 2026) je »da« 222 od 235 (94,5 %; z zvezdico 71 od 77, brez zvezdice 151 od 158).
-- Če so izvedene še preostale tri nove lekcije (F4, F7, F16; 13 točk), se »da« dvigne z 222 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Po novi lekciji F16 (16. 12. 2026) je »da« 226 od 235 (96,2 %; z zvezdico 72 od 77, brez zvezdice 154 od 158).
+- Če sta izvedeni še preostali novi lekciji (F4, F7; 9 točk), se »da« dvigne z 226 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
 - Samo dopolnitve: 216 (91,9 %), cilj ≥ 90 % je dosežen.
-- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026.
+- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026, novi lekciji F5 (11. 12. 2026) in F16 (16. 12. 2026) tudi; odprti sta F7 in F4.
 - Odvisnosti: odvisnost F5 od odločitve o zapisu prvega zakona termodinamike in o molih ali kilomolih je razrešena (j, 10. 12. 2026: lekcije uporabljajo zapis s priloge). `FIZ-SS-2/termodinamika` računa z A + Q = ΔW_n (A delo, ki ga plin prejme, A = −pΔV), `FIZ-SS-2/plinska-enacba` pokaže kilomole s priloge; F5 naj sledi istemu zapisu.
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni (PR #1459), in nova lekcija F5 `FIZ-SS-2/kineticna-teorija-plinov` (pisec, pregled 2 in bralec 3, vsi Opus, 11. 12. 2026) so `stanje: preverjeno`; strokovno jih ni pregledal človek.
+- Nova lekcija F16 `FIZ-SS-3/zrcala-in-oko` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.

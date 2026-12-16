@@ -449,6 +449,7 @@ export const SIM_TOPICS = {
   "FIZ-SS-3/stojece-valovanje": [["stojece", "Stoječe valovanje na struni"], ["val", "Odboj valovanja", { mode: "odboj" }]],
   "FIZ-SS-3/zvok": ["val", "Zvok: frekvenca in glasnost", { mode: "zvok" }],
   "FIZ-SS-3/geometrijska-optika": [["lece", "Leče in slike"], ["zarki", "Lom in popolni odboj", { mode: "lom" }], ["lab-lom", "Laboratorij: lomni količnik in popolni odboj"], ["lab-leca", "Laboratorij: enačba leče na optični klopi"]],
+  "FIZ-SS-3/zrcala-in-oko": ["lece", "Razpršilna in zbiralna leča"],
   "FIZ-SS-3/valovna-optika": ["interferenca", "Interferenca na dveh režah"],
   "FIZ-SS-3/izmenicni-tok-in-nihajni-krog": [["izmenicni", "Izmenična napetost in efektivna vrednost", { mode: "sinus" }], ["izmenicni", "Električni nihajni krog", { mode: "lc" }]],
   "FIZ-SS-3/elektromagnetno-valovanje": [["em-spekter", "Elektromagnetni spekter"], ["val", "Valovna dolžina in frekvenca", { mode: "precno" }]],

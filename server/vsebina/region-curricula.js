@@ -359,6 +359,7 @@ export const EN = {
   "FIZ-SS-3/stojece-valovanje": "Standing waves | reflection at free and fixed ends, snapshots of waves, standing waves on a string, normal modes, wave speed and string tension",
   "FIZ-SS-3/zvok": "Sound | loudness, Doppler effect",
   "FIZ-SS-3/geometrijska-optika": "Ray optics | reflection, refraction, total internal reflection, lenses",
+  "FIZ-SS-3/zrcala-in-oko": "Mirrors and the eye | plane mirror, concave and convex mirrors, focal point and centre of curvature, f = r/2, ray diagrams for mirrors, mirror equation, sign convention, magnification, ray diagram for a diverging lens, camera, the human eye, accommodation, near point, short and long sight, spectacles, dioptre",
   "FIZ-SS-3/valovna-optika": "Wave optics | diffraction, interference, polarisation",
   // FIZ-SS-4
   "FIZ-SS-4/fotoefekt-in-foton": "Photoelectric effect and photons | photon energy, work function",
@@ -788,11 +789,11 @@ export const IN_PATHS = {
     label: "Science – Physics, Class 10",
     units: [
       ["Light – Reflection and Refraction", [
-        "Reflection and spherical mirrors | mirror formula, magnification => FIZ-OS-8/odboj-svetlobe, FIZ-SS-3/geometrijska-optika",
+        "Reflection and spherical mirrors | mirror formula, magnification => FIZ-OS-8/odboj-svetlobe, FIZ-SS-3/geometrijska-optika, FIZ-SS-3/zrcala-in-oko",
         "Refraction and lenses | refractive index, lens formula, power => FIZ-OS-8/lom-svetlobe, FIZ-SS-3/geometrijska-optika",
       ]],
       ["The Human Eye and the Colourful World", [
-        "The human eye and defects of vision; dispersion and scattering of light => FIZ-SS-3/geometrijska-optika",
+        "The human eye and defects of vision; dispersion and scattering of light => FIZ-SS-3/geometrijska-optika, FIZ-SS-3/zrcala-in-oko",
       ]],
       ["Electricity", [
         "Electric current and potential difference => FIZ-OS-9/elektricni-tok-in-napetost",
