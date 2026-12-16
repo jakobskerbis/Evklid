@@ -193,6 +193,26 @@ test("AUDIT-194: obrazec cilja, tedensko poročilo in orodje nastavitev inštruk
   assert.match(cilj.goalPrompt(ana.settings), /5\. 6\. 2027, še 6 dni/);
 });
 
+test("AUDIT-194: inštruktor vklopi le opomnik pri starem samodejnem 29. 5. – shrani se 5. 6., cilj ostane samodejen", async (tt) => {
+  tt.mock.timers.enable({ apis: ["Date"], now: ms("2027-05-30") });
+  const store = openDb(":memory:");
+  const id = store.createStudent("Ana", { ...SS4, goal: "matura" }).id;
+  store.updateStudent(id, { settings: { goal: "matura", goal_date: "2027-05-29", goal_reminder: false } });
+  const orodja = createSettingsTools({ store, studentId: id, conversationId: 1, pending: new Map() });
+  const r = JSON.parse((await orodja.onToolUse("change_settings", { changes: { goal_reminder: "on" } })).content);
+  assert.ok(r.applied.some((x) => x.setting === "goal_reminder"), JSON.stringify(r));
+  const s = store.getStudent(id).settings;
+  assert.deepEqual([s.goal_date, s.goal_reminder, cilj.samodejniDatum(s)], ["2027-06-05", true, true]);
+  assert.match(cilj.goalPrompt(s), /matura \(5\. 6\. 2027, še 6 dni\)$/);
+  assert.equal(JSON.parse((await orodja.onToolUse("get_settings", {})).content).profile.goal_date, "2027-06-05");
+  // Ročni datum ali sprememba z datumom ostane, kot jo pošlje učenec; sprememba drugih polj ne doda datuma.
+  const rocni = store.createStudent("Bor", { ...SS4, goal: "matura", goal_date: "2027-05-29", goal_reminder: true }).id;
+  assert.equal(store.updateStudent(rocni, { settings: { goal_reminder: false } }).settings.goal_date, "2027-05-29");
+  store.updateStudent(id, { settings: { goal_date: "2027-05-29", goal_reminder: false } });
+  assert.equal(store.updateStudent(id, { settings: { language: "en" } }).settings.goal_date, "2027-05-29");
+  assert.equal(store.updateStudent(id, { settings: { goal_reminder: true, goal_date: "2027-06-01" } }).settings.goal_date, "2027-06-01");
+});
+
 test("AUDIT-194: po izpitu samodejni cilj ostane uradni dan (»5. 6. 2027, že mimo«), ročni datum se ne spremeni", (tt) => {
   tt.mock.timers.enable({ apis: ["Date"], now: ms("2027-06-10") });
   for (const s of [{ ...SS4, goal: "matura", goal_date: "2027-05-29", goal_reminder: false }, { ...SS4, goal: "matura", goal_date: "2027-06-05", goal_reminder: false }]) {
