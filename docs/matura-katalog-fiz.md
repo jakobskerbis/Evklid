@@ -600,4 +600,4 @@ Skupaj 4 nove lekcije, 19 točk; opravljeni F5 (11. 12. 2026: 6 točk, od tega 4
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni (PR #1459), in nova lekcija F5 `FIZ-SS-2/kineticna-teorija-plinov` (pisec, pregled 2 in bralec 3, vsi Opus, 11. 12. 2026) so `stanje: preverjeno`; strokovno jih ni pregledal človek.
 - Nova lekcija F16 `FIZ-SS-3/zrcala-in-oko` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.
-- Nova lekcija F7 `FIZ-SS-2/elektricno-polje-in-prevodniki` (pisec Opus, 16. 12. 2026) je `stanje: osnutek`, dokler ne opravi drugega (pregledovalec Opus) in tretjega prehoda (bralec Opus); strokovno (človeško) še ni pregledana.
+- Nova lekcija F7 `FIZ-SS-2/elektricno-polje-in-prevodniki` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.

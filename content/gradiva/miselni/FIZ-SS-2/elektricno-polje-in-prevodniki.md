@@ -1,6 +1,6 @@
 ---
 avtor: AI
-stanje: osnutek
+stanje: preverjeno
 ---
 - Superpozicija
   - $\vec{E} = \vec{E}_1 + \vec{E}_2 + \ldots$
