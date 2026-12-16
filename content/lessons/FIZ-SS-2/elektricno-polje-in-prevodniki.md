@@ -5,11 +5,11 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-V trgovini z računalniško opremo kupiš pomnilniški modul za $60$ evrov. Prodajalec ga poda v srebrnkasti vrečki in opozori: »Ne odpiraj je, dokler se ne dotakneš ohišja računalnika. Iskra, ki je niti ne začutiš, lahko čip uniči.« V vrečki je tanka plast kovine, zato prevaja.
+V trgovini z računalniško opremo kupiš pomnilniški modul. Prodajalec ga poda v srebrnkasti vrečki in opozori: »Ne odpiraj je, dokler se ne dotakneš ohišja računalnika. Iskra, ki je niti ne začutiš, lahko čip uniči.« Vrečka ima tanko kovinsko plast, zato prevaja.
 
-Tu nekaj ne gre skupaj. Če prevodno vrečko primeš z naelektreno roko, bi moral naboj steči po njej do čipa. Zakaj potem čipe pakirajo v prevodne vrečke, ne v plastične?
+Tu nekaj ne gre skupaj: če prevodno vrečko primeš z naelektreno roko, bi moral naboj steči po njej do čipa. Zakaj torej prevodna vrečka, ne plastična?
 
-Odgovor se zdi narobe obrnjen: **prav zato, ker se naboj po kovini prosto premika**, je v zaprti kovinski lupini polje enako nič. Do tega vodita dve orodji: seštevanje polj več nabojev in razumevanje, kaj prosti elektroni v kovini naredijo ob bližnjem naboju.
+Odgovor je ravno obraten: **prav zato, ker se naboj po kovini prosto premika**, je v zaprti kovinski lupini polje nič. Pot do tja: najprej seštevanje polj več nabojev, nato prosti elektroni v kovini ob bližnjem naboju.
 
 ## Razlaga
 
@@ -19,7 +19,7 @@ $$E_1 = 9{,}0 \cdot 10^9 \cdot \frac{4 \cdot 10^{-9}}{0{,}03^2}\,\mathrm{N/As}$$
 
 $$E_1 = 4 \cdot 10^4\,\mathrm{N/As}$$
 
-Smeri premislimo posebej. Polje pozitivnega naboja kaže stran od njega, torej proti $e_2$. Polje negativnega naboja kaže proti njemu, torej spet proti $e_2$. Puščici kažeta v isto smer, zato je v M jakost $8 \cdot 10^4\,\mathrm{N/As}$, od pozitivnega proti negativnemu naboju.
+Še smeri: polje pozitivnega naboja kaže stran od njega, proti $e_2$; polje negativnega kaže proti njemu, spet proti $e_2$. Puščici se seštejeta, zato je v M jakost $8 \cdot 10^4\,\mathrm{N/As}$, od pozitivnega proti negativnemu naboju.
 
 :::premisli
 Naj bo tudi drugi naboj pozitiven, $e_2 = +4\,\mathrm{nAs}$. Napovej jakost polja v M.
@@ -33,11 +33,11 @@ $$\vec{E} = \vec{E}_1 + \vec{E}_2 + \ldots$$
 
 Velja, ker se sile seštevajo kot vektorji. Na zveznici nabojev ležijo vse puščice na isti premici in jih seštevaš s predznaki, kot v M. Zunaj zveznice uporabiš komponente:
 
-1. za vsak naboj izračunaj velikost $E_i = e_i/(4\pi\varepsilon_0 r_i^2)$;
-2. določi smer: stran od pozitivnega, proti negativnemu naboju;
-3. puščico razstavi na komponenti $x$ in $y$, s predznakom;
+1. velikost vsakega prispevka: $E_i = e_i/(4\pi\varepsilon_0 r_i^2)$;
+2. smer: stran od pozitivnega, proti negativnemu naboju;
+3. puščico razstavi na komponenti $x$ in $y$ s predznakom;
 4. posebej seštej komponente $x$ in posebej $y$;
-5. velikost vsote izračunaj po Pitagorovem izreku:
+5. velikost vsote po Pitagorovem izreku:
 
 $$E = \sqrt{E_x^2 + E_y^2}$$
 
@@ -64,13 +64,13 @@ podnapis: Navpični komponenti E₁ in E₂ se izničita, vodoravni se seštejet
 
 Številke za to sliko izračunamo v Primeru 2. V simulaciji spodaj »Polje dveh nabojev« izberi »+ in +« in poišči točko, kjer puščica sile na preizkusni naboj izgine.
 
-**3. Polje nabite plošče (posebno znanje, pola 2).** Kaj pa naboj, enakomerno razporejen po veliki plošči? Vsak delček naboja ima na drugi strani točke svoj par, zato se komponente vzporedno s ploščo izničijo. Silnice izhajajo iz plošče pravokotno, vzporedno in na obe strani.
+**3. Polje nabite plošče (posebno znanje, pola 2).** Pri naboju, enakomerno razporejenem po veliki plošči, ima vsak delček simetrično na drugi strani točke svoj par, zato se komponente vzporedno s ploščo izničijo. Silnice izhajajo iz plošče pravokotno, vzporedno in na obe strani.
 
 Iz lekcije Električno polje veš, da iz naboja $e$ izhaja »$e/\varepsilon_0$ silnic«. Pri kondenzatorju so vse šle skozi ploščino $S$ med ploščama. Ena plošča jih pošlje na obe strani, skozi skupno ploščino $2S$:
 
 $$E = \frac{e}{2\varepsilon_0 S}$$
 
-Razdalje v formuli ni. Vzporedne silnice se ne razmikajo, zato polje z oddaljenostjo ne slabi, dokler je točka blizu plošče v primerjavi z njeno velikostjo.
+Razdalje v formuli ni: vzporedne silnice se ne razmikajo, zato polje ne slabi, dokler je točka blizu plošče v primerjavi z njeno velikostjo.
 
 :::risba skica
 opis: Navpična pozitivno nabita plošča na sredini. Na vsaki strani sta dve puščici stran od plošče, ena blizu in ena daleč, vse enako dolge in označene E.
@@ -86,7 +86,7 @@ puščica: 1,7; 1,7 -> 0,5; 1,7 | E | nad | modra
 podnapis: Blizu plošče in dlje od nje je polje enako: polje razsežne plošče je homogeno.
 :::
 
-Vzemi **dve vzporedni plošči** z nabojema $+e$ in $-e$. Polje pozitivne kaže stran od nje, polje negativne proti njej. Med ploščama kažeta v isto smer in se seštejeta v $e/(\varepsilon_0 S)$, kar je formula kondenzatorja iz lekcije Električno polje. Zunaj sta nasprotni in se izničita.
+Vzemi **dve vzporedni plošči** z nabojema $+e$ in $-e$. Polje pozitivne kaže stran od nje, polje negativne proti njej. Med ploščama kažeta v isto smer in se seštejeta v $e/(\varepsilon_0 S)$, formulo kondenzatorja. Zunaj sta nasprotni in se izničita.
 
 :::risba skica
 opis: Pozitivna plošča levo, negativna desno. Zgornja vrsta puščic je polje E₁ pozitivne plošče: levo od nje kaže v levo, med ploščama in desno v desno. Srednja vrsta je polje E₂ negativne plošče: levo in med ploščama kaže v desno, desno od negativne plošče v levo. Spodaj je vsota: zunaj plošč E = 0, med ploščama dvakrat daljša puščica v desno.
@@ -148,24 +148,24 @@ puščica: 0; -0,35 -> 0; -3,3 | | | modra
 puščica: 0,25; -0,25 -> 2,33; -2,33 | | | modra
 napis: 0; 0 | + | sredina | debelo
 napis: 2,77; 1,15 | R | desno
-napis: 1,39; 0,57 | R/2 | desno
-napis: 0,92; 0,38 | R/3 | desno
+napis: 1,39; -0,57 | R/2 | desno
+napis: -0,92; 0,38 | R/3 | levo
 podnapis: Ekvipotencialne ploskve točkastega naboja so krogle; silnice jih sekajo pravokotno.
 :::
 
 V simulaciji spodaj »3D: Ekvipotencialne ploskve točkastega naboja« zavrti pogled in preveri, da so ploskve krogle. Povečaj naboj: oblika ostane, napetost $\Delta V$ med sosednjima ploskvama v izpisu raste.
 
-**5. Prevodniki in izolatorji.** V kovini vsak atom odda enega ali dva zunanja elektrona v skupno »morje«. Ti **prosti elektroni** se gibljejo po vsem kosu, ioni ostanejo na svojih mestih; v bakru jih je okoli $8 \cdot 10^{28}$ v kubičnem metru. Snov s prostimi nosilci naboja je **prevodnik**. Odvečni naboj se v njem odbija sam s seboj in se razmakne, kolikor se le more: **zbere se na površini**.
+**5. Prevodniki in izolatorji.** V kovini vsak atom odda enega ali dva zunanja elektrona v skupno »morje«. Ti **prosti elektroni** se gibljejo po vsem kosu, ioni ostanejo na svojih mestih. Snov s prostimi nosilci naboja je **prevodnik**. Odvečni naboj se v njem odbija sam s seboj in se razmakne, kolikor se le more: **zbere se na površini**.
 
-V **izolatorju** (plastika, steklo, suh zrak) so elektroni vezani na atome, zato naboj ostane, kjer je nastal. V polju se elektronski oblak vsake molekule malo premakne, polarne molekule (voda) se zasučejo. Molekule postanejo drobni dipoli; na površini ostane tanka plast naboja, na strani ob nabitem telesu nasprotnega predznaka. To je **polarizacija dielektrika**. Polje v dielektriku oslabi, a ne na nič. Zato nabit glavnik privlači koščke papirja.
+V **izolatorju** (plastika, steklo, suh zrak) so elektroni vezani na atome, zato naboj ostane, kjer je nastal. V polju se elektronski oblak vsake molekule malo premakne, polarne molekule (voda) se zasučejo. Molekule postanejo drobni dipoli: na strani ob nabitem telesu ostane tanka plast nasprotnega naboja, na drugi strani istoimenskega. To je **polarizacija dielektrika**; polje v njem oslabi, a ne na nič. Nabit glavnik zato privlači koščke papirja: nasprotni naboj je glavniku bližje kot istoimenski.
 
-**6. Influenca v kovini.** Nevtralni kovini približaš pozitivno palico. Prosti elektroni se pomaknejo proti palici: bližnja stran postane negativna, na oddaljeni ostanejo ioni brez elektronov. S palice ne preide nič, kovina ostane nevtralna. To je **influenca**; po njej ima ime influenčna konstanta $\varepsilon_0$.
+**6. Influenca v kovini.** Nevtralni kovini približaš pozitivno palico. Prosti elektroni se pomaknejo proti palici: bližnja stran postane negativna, oddaljena, kjer elektroni manjkajo, pozitivna. S palice ne preide nič, kovina ostane nevtralna. To je **influenca**; po njej ima ime influenčna konstanta $\varepsilon_0$.
 
-Inducirani naboji ustvarijo polje, ki v kovini kaže nasprotno od zunanjega. Elektroni tečejo, dokler se polji ne izničita, sicer bi nanje še delovala sila. V ravnovesju, ki nastopi v hipu, velja:
+Inducirani naboji ustvarijo polje, ki v kovini kaže nasprotno od zunanjega. Elektroni tečejo, dokler se polji ne izničita, sicer bi nanje še delovala sila. V ravnovesju (nastopi v hipu) velja:
 
 - **v notranjosti prevodnika je $E = 0$;**
-- naboj je le na površini;
-- ves prevodnik ima isto napetost, silnice vstopajo vanj pravokotno.
+- odvečni in inducirani naboj sta le na površini;
+- ves prevodnik ima isto napetost, zato so silnice pravokotne na njegovo površino.
 
 :::risba skica
 opis: Levo pozitivno nabita palica, desno nevtralen kovinski kvader. Na njegovi levi strani, bližji palici, so trije minusi, na desni trije plusi. Iz palice gredo tri silnice do leve ploskve kvadra, iz desne ploskve tri silnice naprej v desno. V kvadru piše E = 0.
@@ -200,7 +200,7 @@ Tudi v votlini kovine je polje nič, če v njej ni nabojev. Zaprta kovinska lupi
 - **Z dotikom:** nabita palica se dotakne gumba, del naboja se razporedi po kovini do lističev. Lističa imata naboj istega predznaka kot palica, se odbijata in ostaneta razprta.
 - **Z influenco:** palico le približaš. Pozitivna palica pritegne elektrone v gumb, lističa ostaneta pozitivna in se razmakneta. Ko palico umakneš, se sesedeta.
 
-Trajno ga z influenco nabiješ tako, da se ob približani palici s prstom dotakneš gumba: iz telesa pritečejo elektroni, ki jih privlači palica. Umakneš prst, nato palico. Dodatni elektroni ostanejo in elektroskop je nabit **nasprotno** od palice. Razmik lističev pove, koliko naboja je na njih, ne pa predznaka.
+Trajno ga z influenco nabiješ tako, da se ob približani palici s prstom dotakneš gumba: iz telesa pritečejo elektroni, ki jih privlači palica, in lističa se sesedeta. Umakneš prst, nato palico. Dodatni elektroni ostanejo, razporedijo se tudi po lističih, ki se spet razmakneta: elektroskop je nabit **nasprotno** od palice. Razmik lističev pove, koliko naboja je na njih, ne pa predznaka.
 
 :::risba skica
 opis: Elektroskop v ohišju: zgoraj kovinski gumb, iz njega navpična palica skozi pokrov, spodaj dva razmaknjena lističa. Levo od gumba je pozitivno nabita palica, ki se ga ne dotika. Na gumbu je minus, na obeh lističih plus.
@@ -293,7 +293,7 @@ $$E = \sqrt{E_x^2 + E_y^2}$$
 
 ### Primer 3: folija iz trgovine
 
-V trgovini z gradbenim materialom kupiš folijo za prekrivanje pohištva. Doma ločiš dve zlepljeni plasti velikosti $2{,}0\,\mathrm{m} \times 1{,}5\,\mathrm{m}$. Vsaka dobi naboj $0{,}50\,\mu\mathrm{As}$, ena pozitivnega, druga negativnega, enakomerno razporejen. Kolikšna je jakost ob sredini ene plasti, ko je druga daleč? Kolikšni sta jakost in napetost, ko plasti držiš vzporedno $4{,}0\,\mathrm{cm}$ narazen?
+Pri prekrivanju pohištva ločiš dve zlepljeni plasti folije velikosti $2{,}0\,\mathrm{m} \times 1{,}5\,\mathrm{m}$. Vsaka dobi naboj $0{,}50\,\mu\mathrm{As}$, ena pozitivnega, druga negativnega, enakomerno razporejen. Kolikšna je jakost ob sredini ene plasti, ko je druga daleč? Kolikšni sta jakost in napetost, ko plasti držiš vzporedno $4{,}0\,\mathrm{cm}$ narazen?
 
 **Podatki:** $a = 2{,}0\,\mathrm{m}$, $b = 1{,}5\,\mathrm{m}$, $e = 5{,}0 \cdot 10^{-7}\,\mathrm{As}$ (na vsaki plasti), $d = 0{,}040\,\mathrm{m}$, $\varepsilon_0 = 8{,}85 \cdot 10^{-12}\,\mathrm{As/(V\,m)}$
 **Iščemo:** jakost $E_1$ ene plasti, jakost $E$ med plastema in zunaj, napetost $U$
@@ -356,13 +356,13 @@ $E_{2x} = -8640\,\mathrm{N/As}$, $E_{2y} = 11520\,\mathrm{N/As}$. Zato $E_x = 0$
 
 ## Povzetek
 
-- **Polje več nabojev** je vektorska vsota polj posameznih nabojev; zunaj zveznice seštevaš komponente:
+- **Polje več nabojev** je vektorska vsota prispevkov; zunaj zveznice seštevaš komponente:
 $$E = \sqrt{E_x^2 + E_y^2}$$
-- **Razsežna nabita plošča** ima na obeh straneh homogeno polje, neodvisno od razdalje:
+- **Razsežna nabita plošča:** homogeno polje na obeh straneh, neodvisno od razdalje:
 $$E = \frac{e}{2\varepsilon_0 S}$$
 - **Dve nasprotno nabiti plošči:** med njima $E = e/(\varepsilon_0 S)$, zunaj nič.
-- **Ekvipotencialne ploskve** so pravokotne na silnice, po njih polje ne opravi dela. Homogeno polje: ravnine; točkasti naboj: krogle.
-- **Prevodnik** ima proste elektrone in naboj na površini; **izolator** se v polju polarizira.
+- **Ekvipotencialne ploskve** so pravokotne na silnice, po njih polje ne opravi dela: v homogenem polju ravnine, okoli točkastega naboja krogle.
+- **Prevodnik** ima proste elektrone, odvečni naboj je na površini; **izolator** se v polju polarizira.
 - **Influenca:** elektroni se prerazporedijo, dokler v kovini ni $E = 0$ (Faradayeva kletka).
 - **Elektroskop** z dotikom dobi naboj istega predznaka kot palica, z influenco in ozemljitvijo nasprotnega.
 
@@ -370,11 +370,11 @@ $$E = \frac{e}{2\varepsilon_0 S}$$
 
 **Kad z vodo.** Prosti elektroni so kot voda v plitvi kadi. Ko kad nagneš, voda steče k nižjemu robu in se tam nabere, dokler gladina spet ni vodoravna. Nagib je zunanje polje, nakopičena voda inducirani naboj, vodoravna gladina ravnovesje brez polja v kovini.
 
-**Strop trgovine.** Ena žarnica sveti dvakrat dlje štirikrat šibkeje, kot polje točkastega naboja. V veliki trgovini pa so svetilke razporejene po vsem stropu. Ko splezaš po lestvi bliže stropu, je svetlo skoraj enako: bližnje svetilke so bliže, a jih je v tvojem vidnem kotu manj. Tako je ob nabiti plošči.
+**Strop trgovine.** Ena žarnica na dvakratni razdalji osvetli štirikrat šibkeje, kot polje točkastega naboja. V veliki trgovini pa so svetilke po vsem stropu. Ko splezaš po lestvi bliže stropu, je svetlo skoraj enako: bližnje svetilke so bliže, a jih je v tvojem vidnem kotu manj. Tako je ob nabiti plošči.
 
 ## Drugače: Bolj natančno
 
-**Polmeri $R$, $R/2$, $R/3$.** Natančen račun da napetost med točko na razdalji $r$ od točkastega naboja in zelo oddaljeno točko $e/(4\pi\varepsilon_0 r)$. Na kroglah $R$, $R/2$ in $R/3$ je napetost sorazmerna z $1/R$, $2/R$ in $3/R$, koraki so enaki.
+**Polmeri $R$, $R/2$, $R/3$** (dodatna razlaga, presega formule za maturo; v nalogah je ne potrebuješ). Polje z razdaljo slabi, zato $U = Ed$ tu ne zadošča; račun z integralom da napetost med točko na razdalji $r$ od točkastega naboja in zelo oddaljeno točko $e/(4\pi\varepsilon_0 r)$. Na kroglah $R$, $R/2$ in $R/3$ je ta napetost sorazmerna z $1/R$, $2/R$ in $3/R$, zato so koraki med sosednjima kroglama enaki.
 
 ## Preveri se
 
@@ -425,7 +425,7 @@ točka: 0; -1,2 | D | levo
 :::
 + iz A v B
 - iz A v C
-~ A in C sta na isti silnici. Premik vzdolž silnice je v smeri sile, delo je tu največje.
+~ A in C sta na isti silnici, premik je vzporeden s silo. C je na drugi ekvipotencialni ploskvi, zato polje opravi delo.
 - iz B v D
 ~ B in D sta na različnih krogih, med njima je napetost.
 - pri nobenem, ker na naboj ves čas deluje sila
