@@ -548,6 +548,12 @@ export class Store {
     return this.db.prepare("DELETE FROM conversations WHERE id = ?").run(id).changes > 0;
   }
 
+  // Transakcija nad bazo trgovine (server/jedro/transakcija.js) za module, ki jedra ne smejo uvoziti sami (krog map,
+  // test/skripte/odvisnosti.test.js), npr. server/napredek/progress.js.
+  transakcija(fn, opts) {
+    return transakcija(this.db, fn, opts);
+  }
+
   // --- sporočila ---
   // Sporočilo in čas pogovora skupaj (DATA-003): ob padcu med njima ne ostane sporočilo v pogovoru s starim časom.
   addMessage(conversationId, role, apiContent, displayText, hasImage = false) {

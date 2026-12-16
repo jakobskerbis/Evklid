@@ -35,7 +35,7 @@ const MATRIKA = [
   { id: "firefox-1920", opis: "računalnik 1920 × 1080, Firefox", brskalnik: "firefox", w: 1920, h: 1080, dotik: false, mobilno: false },
 ];
 // Isto pravilo kot public/style.css (»spodnja vrstica«) in scripts/posnetki-naprave.cjs.
-const tokZa = (z) => (z.w <= 760 || (z.dotik && z.w <= 1240) ? "telefon" : "racunalnik");
+const tokZa = (z) => (z.w <= 760 || (z.dotik && z.w <= 1240 && (!(z.w > z.h) || z.h <= 600)) ? "telefon" : "racunalnik");
 
 // Vrste napak dimnega testa, ki jih K-12 šteje posebej.
 const VRSTE = [
