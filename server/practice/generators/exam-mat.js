@@ -308,7 +308,7 @@ export const EXAM_MAT = [
         answer: fraction(sn, sd),
         inputHint: eg(L, "27/2"),
         hint: L("For $|q| < 1$: $S = \\dfrac{a_1}{1 - q}$.", "$|q| < 1$ के लिए: $S = \\dfrac{a_1}{1 - q}$।"),
-        formula: "S_\\infty = \\dfrac{a_1}{1 - q}",
+        formula: "S_\\infty = \\dfrac{a_1}{1 - q},\\ |q| < 1",
         solution: L(sol, `अनंत पदों तक योग: ${sol}`),
       });
     },
