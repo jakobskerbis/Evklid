@@ -164,6 +164,10 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   await page.tap("[data-sim-finish]");
   assert.equal(await page.evaluate(() => window.sim.pts["1a"]), 0, "napačen odgovor: 0 točk");
   assert.equal(await page.locator('[data-op="1a"] [data-sim-pt="0"].on').count(), 1);
+  // AUDIT-198: pola brez izbire: dotik izbranega gumba (samodejna ocena) oceno ohrani.
+  await page.tap('[data-op="1a"] [data-sim-pt="0"]');
+  assert.equal(await page.evaluate(() => window.sim.pts["1a"]), 0, "ocena ostane");
+  assert.equal(await page.locator('[data-op="1a"] [data-sim-pt="0"][aria-pressed="true"]').count(), 1);
   assert.equal(await page.locator('[data-op="1a"] .op-ch.narobe').count(), 1);
   assert.equal(await page.evaluate(() => window.sim.pts["1b"]), undefined, "več pravilnih: točke da učenec");
   await page.evaluate(() => window.zapri());

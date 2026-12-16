@@ -530,8 +530,10 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     const pt = e.target.closest("[data-sim-pt]");
     if (pt) {
       const key = pt.closest("[data-op]").dataset.op;
-      // Ponovni dotik izbranih točk odstrani oceno dela (drugačna izbira izbirnih nalog, AUDIT-198).
-      const off = st.pts[key] === Number(pt.dataset.simPt);
+      // Ponovni dotik izbranih točk odstrani oceno dela, a samo pri izbirnih nalogah (drugačna izbira, AUDIT-198);
+      // drugod ostane kot prej (dotik izbranega gumba, npr. samodejne ocene, ne spremeni ničesar).
+      const izbirna = (info().groups || []).some((g) => g.tasks.some((tk) => tk.parts.some((p) => label(tk, p) === key)));
+      const off = izbirna && st.pts[key] === Number(pt.dataset.simPt);
       if (off) delete st.pts[key];
       else st.pts[key] = Number(pt.dataset.simPt);
       if (st.auto?.includes(key)) st.auto = st.auto.filter((k) => k !== key); // učenec je del ocenil sam
