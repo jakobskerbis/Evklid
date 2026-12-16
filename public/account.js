@@ -1197,8 +1197,7 @@ function renderBirth() {
 // Ponovno pošiljanje: gumb je 60 s po pošiljanju zaklenjen in pove, čez koliko časa bo spet na voljo (ostane
 // zaklenjen tudi ob ponovnem izrisu zaslona). Nova povezava zamenja prejšnjo (strežnik shrani nov žeton).
 const RESEND_WAIT = 60000;
-// Odgovori »Pošlji znova«, ko sporočilo ni bilo poslano (ponudnik ali kvota pošte, AUDIT-196): prejšnja povezava velja,
-// gumb ostane na voljo. Uporablja tudi kartica po nalogi (public/potrditev-po-nalogi.js).
+// »Pošlji znova« brez poslanega sporočila (ponudnik ali kvota pošte, AUDIT-196): prejšnja povezava velja, gumb ostane na voljo; tudi v potrditev-po-nalogi.js.
 export const MAIL_FAIL_CODES = ["verify.mailDown", "verify.mailQuota", "verify.mailQuotaDays"];
 // Besedilo napake »Pošlji znova« na zaslonu za potrditev: neuspelo pošiljanje pred mejami (tudi 429 z retry_after).
 export function resendErrorText(err) {
