@@ -53,6 +53,15 @@ test("ohlapni inštruktorjevi stavki, prejšnja naloga in dolge vrstice ne štej
   assert.ok(Date.now() - t0 < 500, `dolga vrstica: ${Date.now() - t0} ms`);
 });
 
+test("pregled ChatGPT na #1503: ulomek v TeX in golo število za vmesnim vprašanjem", () => {
+  const r = (n, prej, prev, t) => stepVerdict(t, { pre: presolve(n, { first: true }), prevTutor: prev, seen: [n, ...prej, prev].join("\n"), turns: prej.length + 2 });
+  assert.equal(r("Reši $2x^2 - 5x + 2 = 0$.", ["$x_1 = \\frac{1}{2}$"], "In x_2?", "x_2 = 2"), null);
+  assert.equal(r("Reši $2x^2 - 5x + 2 = 0$.", ["x_1 = 1/2"], "In x_2?", "x_2 = 2"), null);
+  const v = r("Reši $x^2 - 10x + 24 = 0$.", ["Koliko je diskriminanta D?", "4"], "Katera je druga rešitev?", "x = 6");
+  assert.ok(v && !v.wrong && v.partial && /INCOMPLETE/.test(v.finding));
+  assert.equal(r("Reši $x^2 - 10x + 24 = 0$.", ["x_1 = 4"], "Katera je druga rešitev?", "x = 7")?.wrong, true);
+});
+
 test("napačna druga rešitev ostane napaka, popoln odgovor ostane pravilen", () => {
   assert.equal(sodba("x_2 = 5", "Dobro. In x_2?", ["x_1 = 4"])?.wrong, true);
   const v = sodba("x_1 = 3, x_2 = 4", "Kaj dobiš?", []);
