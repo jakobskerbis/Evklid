@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Superpozicija
+  - $\vec{E} = \vec{E}_1 + \vec{E}_2 + \ldots$
+  - zunaj zveznice: komponente, $E = \sqrt{E_x^2 + E_y^2}$
+  - napaka: jakosti sešteješ kot števili
+- Smer prispevka
+  - stran od pozitivnega naboja
+  - proti negativnemu naboju
+- Nabita plošča
+  - $E = \frac{e}{2\varepsilon_0 S}$, neodvisno od razdalje
+  - dve nasprotni plošči: vmes $e/(\varepsilon_0 S)$, zunaj $0$
+- Ekvipotencialne ploskve
+  - pravokotne na silnice, delo po njih $0$
+  - homogeno polje: ravnine; točkasti naboj: krogle
+- Prevodnik in izolator
+  - prosti elektroni, naboj na površini
+  - izolator: polarizacija dielektrika
+- Influenca
+  - elektroni se prerazporedijo, telo ostane nevtralno
+  - v prevodniku $E = 0$, Faradayeva kletka
+- Elektroskop
+  - dotik: naboj istega predznaka kot palica
+  - influenca z ozemljitvijo: nasprotni predznak

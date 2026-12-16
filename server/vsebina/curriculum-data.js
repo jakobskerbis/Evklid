@@ -631,6 +631,7 @@ export const PATHS = {
       ["Elektrika", [
         "Električni naboj in Coulombov zakon | sila med naboji",
         "Električno polje | jakost polja, napetost, kondenzator",
+        "Električno polje in prevodniki | polje več nabojev, vektorska vsota jakosti polja, polje enakomerno nabite plošče, ekvipotencialne ploskve, prevodniki in izolatorji, influenca, polje v prevodniku, Faradayeva kletka, elektroskop, polarizacija dielektrika",
         "Električni tok | tok, upor, Ohmov zakon",
         "Električna vezja | Kirchhoffova zakona, zaporedna in vzporedna vezava, moč",
       ]],

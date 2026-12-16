@@ -347,6 +347,7 @@ export const EN = {
   "FIZ-SS-2/kineticna-teorija-plinov": "Kinetic theory of gases | molecules, size of an atom, number of molecules in a given mass, average kinetic energy of molecules, Boltzmann constant, internal energy of an ideal gas, isothermal change and the first law, specific heats of a gas at constant pressure and constant volume",
   "FIZ-SS-2/elektricni-naboj-in-coulombov-zakon": "Electric charge and Coulomb's law | force between charges",
   "FIZ-SS-2/elektricno-polje": "Electric field | field strength, potential difference, capacitors",
+  "FIZ-SS-2/elektricno-polje-in-prevodniki": "Electric field and conductors | field of several charges, vector sum of field strengths, field of a uniformly charged plate, equipotential surfaces, conductors and insulators, electrostatic induction, field inside a conductor, Faraday cage, electroscope, polarisation of a dielectric",
   "FIZ-SS-2/elektricni-tok": "Electric current | current, resistance, Ohm's law",
   "FIZ-SS-2/elektricna-vezja": "Electric circuits | Kirchhoff's laws, series and parallel, power",
   // FIZ-SS-3
