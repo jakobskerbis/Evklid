@@ -523,11 +523,22 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     return i;
   };
   const visina = () => oy(strani.length) - RAZMIK;
+  let predstavitev = -1; // predstavitev (ideja 42): stran, prilegana zaslonu (kamera se ne omejuje)
+  let predPredstavitvijo = null; // povečava pred predstavitvijo (glede na prilegaj), vrne se ob koncu
   function omeji() {
+    if (predstavitev >= 0) return void predstavi_(predstavitev);
     kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s));
     const ws = vw / kam.s, hs = vh / kam.s, W = sirinaVseh();
     kam.x = ws >= W ? -(ws - W) / 2 : Math.max(-ws * 0.4, Math.min(W - ws * 0.6, kam.x));
     kam.y = Math.max(-hs * 0.5, Math.min(visina() - hs * 0.5, kam.y));
+  }
+  // cela stran i na zaslonu, na sredini (brez meje povečave: pokončna stran na ležečem zaslonu)
+  function predstavi_(i) {
+    if (i >= strani.length) i = predstavitev = strani.length - 1; // stran izbrisana med predstavitvijo
+    const [W, H] = mere(i);
+    kam.s = Math.min(vw / W, vh / H) * 0.97;
+    kam.x = ox(i) - (vw / kam.s - W) / 2;
+    kam.y = oy(i) - (vh / kam.s - H) / 2;
   }
   function velikost() {
     const r = oder.getBoundingClientRect();
@@ -1553,6 +1564,24 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // ali je pogled na vrhu strani i (dotik sličice tekoče strani: na vrhu odpre možnosti, sicer skoči na vrh)
     naVrhuStrani: (i) => Math.abs(kam.y - (oy(i) - (vw < 600 ? 8 : 24) / kam.s)) * kam.s < 24,
     // y: mesto na strani (oznaka zapisa, funkcija 23), ki naj bo v zgornji tretjini zaslona
+    // predstavitev (ideja 42): i = stran čez cel zaslon; null konča (povečava kot pred predstavitvijo)
+    predstavi(i) {
+      if (i == null) {
+        if (predstavitev < 0) return;
+        predstavitev = -1;
+        velikost();
+        // povečava kot pred predstavitvijo (glede na širino strani na novi velikosti zaslona)
+        if (predPredstavitvijo) kam.s = prilegaj * predPredstavitvijo.s;
+        predPredstavitvijo = null;
+        omeji();
+        narisi();
+        return;
+      }
+      if (!strani[i]) return;
+      if (predstavitev < 0) predPredstavitvijo = { s: kam.s / prilegaj };
+      predstavitev = i;
+      velikost();
+    },
     pojdiNaStran(i, y = null) {
       kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s + (Number.isFinite(y) ? Math.max(0, y - vh / 3 / kam.s) : 0);
       omeji();

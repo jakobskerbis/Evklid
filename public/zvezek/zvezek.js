@@ -22,6 +22,7 @@ import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat } from "./knjiznica.js";
 import { izracunaj, slikaIzbora, preberi, zahtevajNamig, izrisiNamig, spremenljivkeNa, podpisPrirejanj, izrisiRacun, izrisiTisk, pravaBarvaTiska, izrisiGraf, izrisiKorak, izrisiTabelo, tabelaVrednosti, mereTabeleNaStrani, lastnostiGrafa, zahtevajSkico, celiceIzTex, sirinaCelic, najdaljsiDel, imaUlomek, mereCelic, noviId, visinaPisave, zmoreIzbor, predmetIzZapisa, zahtevajPodobno, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV, MAX_VRSTIC_IZPELJAVE, MAX_OZNAK } from "./evklid.js";
 import { ZASUK } from "./ploskev.js";
+import { zacniPredstavitev } from "./predstavitev.js";
 import { mestoRezultata, mestoGrafa, rezultatNaCrto, grafNaKaro, stolpec, visinaVrstice, vrsticeIzbora, okvirIzbora } from "./laso.js";
 // stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
 const stolpecStrani = (ok, stran) => {
@@ -393,7 +394,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     <div class="zv-orodja"></div>
     ${samoBranje ? `<p class="zv-opomba">${icon("eye")} ${esc(t("zv.readOnly"))}</p>` : ""}
     <div class="zv-platno-ovoj"><div class="zv-platno" role="img" aria-label="${esc(data.zvezek.naslov)}"></div><nav class="zv-jezicki" aria-label="${esc(t("zv.toc"))}" hidden></nav></div>
-    <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol><button type="button" class="zv-gumb" data-zv-posnetek aria-haspopup="dialog" aria-label="${esc(t("zv.replay"))}" title="${esc(t("zv.replay"))}">${icon("play")}</button>${
+    <nav class="zv-trak" aria-label="${esc(t("zv.pagesNav"))}"><ol class="zv-slicice"></ol><button type="button" class="zv-gumb" data-zv-posnetek aria-haspopup="dialog" aria-label="${esc(t("zv.replay"))}" title="${esc(t("zv.replay"))}">${icon("play")}</button><button type="button" class="zv-gumb" data-zv-predstavi aria-label="${esc(t("zv.present.start"))}" title="${esc(t("zv.present.start"))}">${icon("monitor-play")}</button>${
       samoBranje
         ? ""
         : `<button type="button" class="zv-gumb" data-zv-nova aria-label="${esc(t("zv.addPage"))}" title="${esc(t("zv.addPage"))}">${icon("plus")}</button><button type="button" class="zv-gumb" data-zv-nova-papir aria-haspopup="dialog" aria-label="${esc(t("zv.addPagePaper"))}" title="${esc(t("zv.addPagePaper"))}">${icon("grid-2x2")}</button><button type="button" class="zv-gumb" data-zv-naloga aria-label="${esc(t("zv.task.add"))}" title="${esc(t("zv.task.add"))}">${icon("file-text")}</button><button type="button" class="zv-gumb" data-zv-foto aria-label="${esc(t("zv.photo.add"))}" title="${esc(t("zv.photo.add"))}">${icon("camera")}</button><button type="button" class="zv-gumb" data-zv-brisi-stran aria-label="${esc(t("zv.deletePage"))}" title="${esc(t("zv.deletePage"))}">${icon("trash-2")}</button>`
@@ -1548,6 +1549,30 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (skok !== null && koren.isConnected) pogon.pojdiNaStran(skok, skokY);
   }
   // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
+  // Predstavitev (ideja 42): ena stran čez cel zaslon, laserski kazalec namesto pisanja (public/zvezek/predstavitev.js)
+  let predstavitev = null;
+  let zapiram = false; // zvezek se zapira: po predstavitvi nič ne odpiraj znova
+  function predstavi() {
+    if (predstavitev) return;
+    plosca?.zapri();
+    // izbor, okno povečave in lekcija bi ostali pod plastjo (izbor bi Delete še brisal)
+    pogon.pocistiIzbor();
+    okenceIzbora?.postavi(null);
+    if (povecava) zapriPovecavo();
+    const zLekcijo = !!lekcija;
+    if (zLekcijo) preklopiLekcijo(false);
+    predstavitev = zacniPredstavitev(koren, {
+      pogon,
+      n: () => strani.length,
+      t,
+      icon,
+      esc,
+      obKoncu: () => {
+        predstavitev = null;
+        if (zLekcijo && !zapiram) preklopiLekcijo(true);
+      },
+    });
+  }
   async function odpriPosnetek() {
     const i = Math.max(0, pogon.tekoca);
     const st = strani[i];
@@ -2675,6 +2700,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (b.hasAttribute("data-zv-lekcija")) return preklopiLekcijo(!lekcija);
       if (b.hasAttribute("data-zv-tisk")) return await izvozi();
       if (b.hasAttribute("data-zv-posnetek")) return await odpriPosnetek();
+      if (b.hasAttribute("data-zv-predstavi")) return predstavi();
       if (b.dataset.zvNaStran !== undefined) return pogon.pojdiNaStran(Number(b.dataset.zvNaStran));
       if (b.hasAttribute("data-zv-foto")) return prilepiFoto();
       if (b.hasAttribute("data-zv-nova")) {
@@ -2781,6 +2807,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       }
     },
     async zapri() {
+      zapiram = true;
+      predstavitev?.konec();
       temaOpazovalec.disconnect();
       lekcija?.unici();
       lekcija = null;
