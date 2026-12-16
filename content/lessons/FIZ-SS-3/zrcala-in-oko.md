@@ -371,7 +371,7 @@ puščica: -3; 0 -> -3; 1,2 | P | levo | zelena debelo
 ? (Posebno znanje, pola 2.) Kozmetično vbočeno zrcalo ima polmer ukrivljenosti $50\,\mathrm{cm}$. Obraz je $15\,\mathrm{cm}$ pred zrcalom. Kolikokrat je slika obraza večja od obraza?
 = 2,5 | 0,05
 ~ 1,4 | Vzel si $f = r = 50\,\mathrm{cm}$. Gorišče je na polovici polmera: $f = 25\,\mathrm{cm}$.
-~ 0,4 | Povečavo si obrnil: $S/P = |b|/a$, ne $a/|b|$.
+~ 0,4 | Razmerje je obrnjeno: $S/P = |b|/a$, ne $a/|b|$.
 ~ 0,63 | Predznak: $1/b = 1/f - 1/a$, ne $1/f + 1/a$.
 > $f = 25\,\mathrm{cm}$, $1/b = 1/25 - 1/15$, $b = -37{,}5\,\mathrm{cm}$ (navidezna slika za zrcalom). Povečava $|b|/a = 37{,}5/15 = 2{,}5$.
 
