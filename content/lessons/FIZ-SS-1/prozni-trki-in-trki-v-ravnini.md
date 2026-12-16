@@ -1,11 +1,11 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Na gladko kuhinjsko mizo položi dva kovanca za 1 evro. Enega s prstom sunkovito švigni naravnost v drugega. Prvi kovanec obstane skoraj na mestu, drugi odpelje naprej s skoraj enako hitrostjo. Zdaj švigni kovanec za 1 cent v mirujoč kovanec za 2 evra: mali kovanec se odbije nazaj. Na koncu zadeni mirujoči evro malo po strani. Kovanca se razletita in njuni poti oklepata skoraj pravi kot.
+Na gladko kuhinjsko mizo položi dva kovanca za 1 evro. Enega s prstom sunkovito švigni naravnost v drugega. Prvi kovanec obstane skoraj na mestu, drugi zdrsi naprej s skoraj enako hitrostjo. Zdaj švigni kovanec za 1 cent v mirujoč kovanec za 2 evra: mali kovanec se odbije nazaj. Na koncu zadeni mirujoči evro malo po strani. Kovanca se razletita in njuni poti oklepata skoraj pravi kot.
 
 Zakon o ohranitvi gibalne količine iz lekcije »Gibalna količina« vsega tega ne pojasni. Pri prvem poskusu bi dovoljeval tudi, da se kovanca sprimeta in nadaljujeta s polovično hitrostjo. Pri tretjem pa se kovanca ne gibljeta več po isti premici. Potrebujemo gibalno količino kot pravi vektor in še eno ohranjeno količino, ki jo poznaš iz lekcije »Energija«.
 
@@ -19,17 +19,17 @@ območje: 0; 3,4 .. 10; 7,4
 enota: 30
 črta: 0; 6,3 -> 10; 6,3 | siva debelo
 napis: 5; 6,9 | stena | sredina
-krog: 5; 6 | 0,3 | siva polno
+krog: 5; 6 | 0,3 | siva
 puščica: 1,536; 4 -> 5; 6 | v | pod desno | modra debelo
 puščica: 5; 6 -> 8,464; 4 | v′ | pod levo | oranžna debelo
 puščica: 1,536; 4 -> 1,536; 6 | v_⊥ | levo | modra črtkano
-puščica: 1,536; 6 -> 4,6; 6 | v_∥ | pod | modra črtkano
-puščica: 5,4; 6 -> 8,464; 6 | v_∥ | pod | oranžna črtkano
+puščica: 1,536; 6 -> 5; 6 | v_∥ | pod levo | modra črtkano
+puščica: 5; 6 -> 8,464; 6 | v_∥ | pod desno | oranžna črtkano
 puščica: 8,464; 6 -> 8,464; 4 | v_⊥ | desno | oranžna črtkano
 podnapis: Vzporedna komponenta ostane enaka, pravokotna se obrne.
 :::
 
-Stena deluje na žogico le pravokotno nanjo (trenje zanemarimo). Vzporedna komponenta se zato ne spremeni, pravokotna pa se obrne. Izrek o gibalni količini zdaj zapišemo z vektorji:
+Stena deluje na žogico le s silo, pravokotno na steno (trenje zanemarimo). Vzporedna komponenta se zato ne spremeni, pravokotna pa se obrne. Izrek o gibalni količini zdaj zapišemo z vektorji:
 
 $$\vec F\,\Delta t = \Delta\vec p$$
 
@@ -53,16 +53,16 @@ napis: 2,8; 3,2 | p_∥ | pod
 podnapis: Δp = p′ − p kaže pravokotno od stene.
 :::
 
-Pravokotna komponenta gibalne količine se spremeni z $+m v_\perp$ na $-m v_\perp$, zato je $\Delta p = 2\,m\,v_\perp$. Vzporedna se ne spremeni. Smer $\Delta\vec p$ je smer sunka stene, torej pravokotno od stene, ne v smeri gibanja žogice.
+Pravokotna komponenta gibalne količine se spremeni z $+m v_\perp$ na $-m v_\perp$, zato je sprememba velika $\Delta p = 2\,m\,v_\perp$. Vzporedna se ne spremeni. Smer $\Delta\vec p$ je smer sunka stene, torej pravokotno od stene, ne v smeri gibanja žogice.
 
 :::premisli
 Žogica z enako veliko hitrostjo prileti pravokotno na steno. Bo sunek stene večji, manjši ali enak kot pri poševnem odboju pod $30^\circ$?
 ---
-Dvakrat večji. Zdaj je vsa hitrost pravokotna na steno, $v_\perp = 10\,\mathrm{m/s}$, zato je sprememba v $\mathrm{N\,s}$ namesto $0{,}027$:
+Dvakrat večji. Zdaj je vsa hitrost pravokotna na steno, $v_\perp = 10\,\mathrm{m/s}$, zato je sprememba gibalne količine (v $\mathrm{N\,s}$):
 
 $$\Delta p = 2 \cdot 0{,}0027 \cdot 10 = 0{,}054$$
 
-Poševni odboj steno »oplazi«.
+Pri poševnem odboju je bila $0{,}027\,\mathrm{N\,s}$: žogica steno le »oplazi«.
 :::
 
 **2. Prožni trk: kaj se še ohrani (posebno znanje, pola 2).** Na zračni drči v šolskem laboratoriju drsnik 1 s hitrostjo $0{,}6\,\mathrm{m/s}$ zadene mirujoči drsnik 2. Odbijača sta iz prožnih vzmeti. Izmerjene hitrosti pred trkom ($v$) in po njem ($v'$) v $\mathrm{m/s}$:
@@ -73,7 +73,7 @@ Poševni odboj steno »oplazi«.
 | B: $0{,}2$; $0{,}6$ | $0{,}6$; $0$ | $-0{,}3$; $0{,}3$ |
 | C: $0{,}6$; $0{,}2$ | $0{,}6$; $0$ | $0{,}3$; $0{,}9$ |
 
-Gibalna količina se ohrani v vseh treh vrsticah, to že veš. Izračunaj še vsoto kinetičnih energij $W_k = \frac{m v^2}{2}$ iz lekcije »Energija« pred trkom in po njem. Pri A in B dobiš pred in po $0{,}036\,\mathrm{J}$, pri C pred in po $0{,}108\,\mathrm{J}$. Primerjaj s trkom C iz lekcije »Gibalna količina«, kjer se kosa ledu po $2\,\mathrm{kg}$ s hitrostma $4$ in $-1\,\mathrm{m/s}$ sprimeta in nadaljujeta z $1{,}5\,\mathrm{m/s}$: pred trkom imata $17\,\mathrm{J}$, po njem le $4{,}5\,\mathrm{J}$. Razlika postane notranja energija (segrevanje, deformacija).
+Gibalna količina se ohrani v vseh treh vrsticah, to že veš. Izračunaj še vsoto kinetičnih energij $W_k = \frac{m v^2}{2}$ iz lekcije »Energija« pred trkom in po njem. Pri A in B dobiš pred in po $0{,}036\,\mathrm{J}$, pri C pred in po $0{,}108\,\mathrm{J}$. Primerjaj s trkom iz lekcije »Gibalna količina«, kjer se kosa ledu po $2\,\mathrm{kg}$ s hitrostma $4$ in $-1\,\mathrm{m/s}$ sprimeta in nadaljujeta z $1{,}5\,\mathrm{m/s}$: pred trkom imata $17\,\mathrm{J}$, po njem le $4{,}5\,\mathrm{J}$. Razlika postane notranja energija (segrevanje, deformacija).
 
 Trku, pri katerem se ohranita gibalna količina **in** kinetična energija, pravimo **prožni trk**:
 
@@ -83,13 +83,13 @@ $$\frac{m_1 v_1^2}{2} + \frac{m_2 v_2^2}{2} = \frac{m_1 v_1'^2}{2} + \frac{m_2 v
 
 Skoraj prožni so trki biljardnih krogel, jeklenih kroglic in kovancev.
 
-**3. Relativna hitrost.** Poglej še enkrat tabelo. Drsnika se pred trkom približujeta z $0{,}6\,\mathrm{m/s}$ in se po njem razmikata z $0{,}6\,\mathrm{m/s}$, v vseh treh vrsticah. S tem pravilom smo v lekciji »Gibalna količina« opisali prožni trk. Zdaj pokažimo, da sledi iz obeh ohranitev. Enačbi zgoraj preuredimo tako, da so na levi količine telesa 1:
+**3. Relativna hitrost (posebno znanje, pola 2).** Poglej še enkrat tabelo. Drsnika se pred trkom približujeta z $0{,}6\,\mathrm{m/s}$ in se po njem razmikata z $0{,}6\,\mathrm{m/s}$, v vseh treh vrsticah. S tem pravilom smo v lekciji »Gibalna količina« opisali prožni trk. Zdaj pokažimo, da sledi iz obeh ohranitev. Enačbi zgoraj preuredimo tako, da so na levi količine telesa 1 (energijsko pomnožimo še z 2):
 
 $$m_1 (v_1 - v_1') = m_2 (v_2' - v_2)$$
 
 $$m_1 (v_1^2 - v_1'^2) = m_2 (v_2'^2 - v_2^2)$$
 
-Drugo enačbo delimo s prvo (razlika kvadratov) in dobimo $v_1 + v_1' = v_2 + v_2'$, kar preuredimo v pravilo
+Na obeh straneh druge enačbe je razlika kvadratov, $v_1^2 - v_1'^2 = (v_1 - v_1')(v_1 + v_1')$. Drugo enačbo zato delimo s prvo in dobimo $v_1 + v_1' = v_2 + v_2'$, kar preuredimo v pravilo
 
 $$v_1 - v_2 = v_2' - v_1'$$
 
@@ -102,7 +102,7 @@ $$v_2' = \frac{2\,m_1}{m_1 + m_2}\,v_1$$
 Posebni primeri:
 
 - **Enaki masi** ($m_1 = m_2$): $v_1' = 0$, $v_2' = v_1$. Telesi si izmenjata hitrosti, kot kovanca za 1 evro.
-- **Lahko telo zadene zelo težko** ($m_2 \gg m_1$): $v_1' \approx -v_1$, $v_2' \approx 0$. Žogica se odbije kot od stene; tako se odbije tudi cent od kovanca za 2 evra, le počasneje.
+- **Lahko telo zadene zelo težko** ($m_2 \gg m_1$): $v_1' \approx -v_1$, $v_2' \approx 0$. Žogica se odbije kot od stene.
 - **Težko telo zadene lahko** ($m_1 \gg m_2$): $v_1' \approx v_1$, $v_2' \approx 2\,v_1$. Lahko telo odleti s skoraj dvojno hitrostjo težkega; zato žogica za golf po udarcu leti hitreje od glave palice.
 
 :::premisli
@@ -113,7 +113,7 @@ Manjša in kaže nazaj. $v_1' = \frac{2{,}3 - 8{,}5}{10{,}8}\,v_1 \approx -0{,}5
 
 V simulaciji spodaj »Prožni trk: hitrosti in kinetična energija« izberi prožni trk, nastavi $m_1 = 1\,\mathrm{kg}$, $v_1 = 3\,\mathrm{m/s}$, $m_2 = 5\,\mathrm{kg}$ in $v_2 = 0$. Napovej z zgornjima izrazoma: $v_1' = -2\,\mathrm{m/s}$, $v_2' = 1\,\mathrm{m/s}$. Zaženi in preveri, da se izpiše kinetična energija $4{,}5\,\mathrm{J}$ pred trkom in po njem.
 
-**4. Trki v ravnini (posebno znanje, pola 2).** Ko se kovanca razletita na stran, izrek o gibalni količini velja za vektorje. Vektorja sta enaka, kadar sta enaki obe komponenti. Zato izberemo osi $x$ in $y$ in zakon o ohranitvi zapišemo **za vsako komponento posebej**:
+**4. Trki v ravnini (posebno znanje, pola 2).** Ko se kovanca razletita na stran, zakon o ohranitvi gibalne količine velja za vektorje. Vektorja sta enaka, kadar sta enaki obe komponenti. Zato izberemo osi $x$ in $y$ in zakon o ohranitvi zapišemo **za vsako komponento posebej**:
 
 $$p_{1x} + p_{2x} = p_{1x}' + p_{2x}'$$
 
@@ -168,7 +168,7 @@ $m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'$ in $v_1 - v_2 = v_2' - v_1'$
 $$p = 0{,}15 - 0{,}06 = 0{,}09\,\mathrm{kg\,m/s}$$
 
 2. Hitrost približevanja: $0{,}50 - (-0{,}30) = 0{,}80\,\mathrm{m/s}$, zato velja $v_2' = v_1' + 0{,}80\,\mathrm{m/s}$.
-3. Vstavimo v ohranitev gibalne količine (enačba):
+3. Vstavimo v ohranitev gibalne količine:
 
 $$0{,}30\,v_1' + 0{,}20\,(v_1' + 0{,}80) = 0{,}09$$
 
@@ -228,7 +228,7 @@ $$v_2' = \sqrt{0{,}45^2 + 0{,}26^2} = 0{,}52\,\mathrm{m/s}$$
 
 Smer: $\tan\beta = \frac{0{,}26}{0{,}45} \approx 0{,}58$, torej $\beta \approx 30^\circ$ na drugo stran osi $x$.
 5. Energija: pred trkom je $v_1^2 = 0{,}36\,\mathrm{m^2/s^2}$, po njem $0{,}30^2 + 0{,}52^2 = 0{,}36\,\mathrm{m^2/s^2}$ (masa in polovica se krajšata). Kinetična energija se ohrani, trk je prožen.
-6. Odgovor: drugi kovanec odpelje s hitrostjo $0{,}52\,\mathrm{m/s}$ pod kotom $30^\circ$ na drugo stran prvotne smeri. Poti oklepata $60^\circ + 30^\circ = 90^\circ$, kot pri poskusu na mizi.
+6. Odgovor: drugi kovanec zdrsi s hitrostjo $0{,}52\,\mathrm{m/s}$ pod kotom $30^\circ$ na drugo stran prvotne smeri. Poti oklepata $60^\circ + 30^\circ = 90^\circ$, kot pri poskusu na mizi.
 
 :::risba skica
 opis: Trikotnik gibalnih količin kovancev v enotah 0,001 N s. Modra puščica p₁ dolžine 4,5 kaže vodoravno v desno. Oranžna puščica p₁′ dolžine 2,25 kaže iz iste točke 60 stopinj navzgor. Zelena puščica p₂′ dolžine 3,9 gre od konice p₁′ do konice p₁; ob konici p₁′ je pravi kot. Črtkana zelena puščica p₂′ iz začetne točke kaže 30 stopinj navzdol.
@@ -244,7 +244,7 @@ napis: 1,1; -0,32 | 30° | sredina
 podnapis: p₁′ + p₂′ = p₁ (vektorsko).
 :::
 
-Pravi kot ni naključje. Pri enakih masah velja vektorsko $\vec v_1 = \vec v_1\,' + \vec v_2\,'$, iz energije pa $v_1^2 = v_1'^2 + v_2'^2$. Trikotnik iz teh puščic izpolnjuje Pitagorov izrek, zato sta $\vec v_1\,'$ in $\vec v_2\,'$ pravokotna. To velja za vsak prožen trk, ki ni čelni, če sta masi enaki in drugo telo miruje. Pri pravih kovancih trenje med njima in vrtenje to malo pokvarita, zato je kot le skoraj pravi.
+Pravi kot ni naključje. Pri enakih masah velja vektorsko $\vec v_1 = \vec v_1\,' + \vec v_2\,'$, iz energije pa $v_1^2 = v_1'^2 + v_2'^2$. Trikotnik iz teh puščic torej izpolnjuje Pitagorov izrek, zato je pravokoten: pravi kot je med $\vec v_1\,'$ in $\vec v_2\,'$. To velja za vsak prožen trk, ki ni čelni, če sta masi enaki in drugo telo miruje. Pri pravih kovancih trenje med njima in vrtenje to malo pokvarita, zato je kot le skoraj pravi.
 
 ### Primer 4: zdaj ti
 
@@ -273,7 +273,7 @@ $v_A = \frac{16087}{1200} = 13{,}4\,\mathrm{m/s}$, to je $48\,\mathrm{km/h}$. $v
 
 - **»Pri poševnem odboju je $\Delta p = 0$, ker je hitrost enako velika.«** Velikost ostane, smer ne. Razlika vektorjev je $2\,m\,v_\perp$.
 - **»$\Delta\vec p$ kaže v smer gibanja.«** Sprememba gibalne količine ima smer sunka sile. Stena potiska le pravokotno nanjo, zato $\Delta\vec p$ kaže pravokotno od stene.
-- **»Pri vsakem trku se ohrani kinetična energija.«** Ohrani se le pri prožnem trku. Pri trku C iz lekcije »Gibalna količina« je od $17\,\mathrm{J}$ ostalo $4{,}5\,\mathrm{J}$. Gibalna količina pa se ohrani pri vseh trkih.
+- **»Pri vsakem trku se ohrani kinetična energija.«** Ohrani se le pri prožnem trku. Pri sprijetih kosih ledu iz lekcije »Gibalna količina« je od $17\,\mathrm{J}$ ostalo $4{,}5\,\mathrm{J}$. Gibalna količina pa se ohrani pri vseh trkih.
 - **»Pri prožnem trku telesi zamenjata hitrosti.«** To velja le za enaki masi. Pri $0{,}30$ in $0{,}20\,\mathrm{kg}$ v Primeru 2 sta hitrosti po trku $-0{,}14$ in $0{,}66\,\mathrm{m/s}$.
 - **Seštevanje velikosti v ravnini.** Ohranitev zapiši posebej za $x$ in za $y$, šele nato izračunaj velikost.
 
@@ -292,7 +292,7 @@ $$v_1 - v_2 = v_2' - v_1'$$
 
 ## Drugače: Korak za korakom s številkami
 
-Recept za prožni trk na premici, na drsnikih iz tabele (vrstica B: $0{,}2\,\mathrm{kg}$ s $0{,}6\,\mathrm{m/s}$ v mirujočih $0{,}6\,\mathrm{kg}$):
+Recept za prožni trk na premici, na drsnikih iz tabele (vrstica B: $0{,}2\,\mathrm{kg}$ s $0{,}6\,\mathrm{m/s}$ v mirujoči drsnik z maso $0{,}6\,\mathrm{kg}$):
 
 1. **Smer.** Desno je pozitivno: $v_1 = 0{,}6\,\mathrm{m/s}$, $v_2 = 0$.
 2. **Gibalna količina.** $0{,}2 \cdot 0{,}6 = 0{,}12\,\mathrm{kg\,m/s}$ mora ostati.
@@ -357,7 +357,7 @@ napis: 0,6; 1,8 | D | pod
 ~ Hitrost ni ohranjena količina. Ohranita se gibalna količina in (pri prožnem trku) kinetična energija.
 > Pri $m_1 = m_2$ in $v_2 = 0$ obe enačbi skupaj dasta $v_1' = 0$ in $v_2' = v_1$: kovanca si izmenjata hitrosti.
 
-? Dve enaki kepici testa po $50\,\mathrm{g}$ drsita po naoljenem pekaču pravokotno druga na drugo, vsaka s hitrostjo $2{,}0\,\mathrm{m/s}$. Ob trku se sprimeta. Oceni skupno hitrost tik po trku.
+? Dve enaki kepici testa po $50\,\mathrm{g}$ drsita po naoljenem pekaču pravokotno druga na drugo, vsaka s hitrostjo $2{,}0\,\mathrm{m/s}$. Ob trku se sprimeta. Kolikšna je njuna skupna hitrost tik po trku (v m/s)?
 = 1,41 m/s | 0,03
 ~ 2 | Hitrosti si seštel kot števili in delil z 2. Pravokotni gibalni količini sestaviš s Pitagorovim izrekom.
 ~ 2,83 | To je velikost vsote hitrosti. Deliti moraš še z dvojno maso, ker se giblje $100\,\mathrm{g}$.

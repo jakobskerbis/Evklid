@@ -1,6 +1,6 @@
 ---
 avtor: AI
-stanje: osnutek
+stanje: preverjeno
 ---
 - Sunek kot vektor
   - $\vec F\,\Delta t = \Delta\vec p$

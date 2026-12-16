@@ -597,4 +597,4 @@ Skupaj 4 nove lekcije, 19 točk; opravljeni F5 (11. 12. 2026: 6 točk, od tega 4
 - Štiri lekcije, dodane po prvi oceni (PR #1459), in nova lekcija F5 `FIZ-SS-2/kineticna-teorija-plinov` (pisec, pregled 2 in bralec 3, vsi Opus, 11. 12. 2026) so `stanje: preverjeno`; strokovno jih ni pregledal človek.
 - Nova lekcija F16 `FIZ-SS-3/zrcala-in-oko` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.
 - Nova lekcija F7 `FIZ-SS-2/elektricno-polje-in-prevodniki` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.
-- Nova lekcija F4 `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` (pisec Opus, 16. 12. 2026) je `stanje: osnutek`; drugi (pregledovalec Opus) in tretji prehod (bralec Opus) še čakata, strokovno (človeško) ni pregledana.
+- Nova lekcija F4 `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) ni pregledana.
