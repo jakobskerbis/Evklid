@@ -5524,6 +5524,7 @@ export const DODATNE_FIZ_SS = [
         };
         const vpisi = (ex, unit = "") => `Rezultat zapiši kot $x \\cdot 10^{${ex}}${unit ? `\\ \\mathrm{${unit}}` : ""}$ in vpiši $x$, zaokrožen na dve decimalki.`;
         // 19300 → 19\,300 (kot v lekciji); enako v besedilu in podatkih
+        const big4 = (s) => s.replace(/^(\d{2,})(\d{3})(?=$|\{)/, "$1\\,$2"); // 14543 → 14\,543 (TeX niz)
         const big = (v) => (Math.abs(v) >= 10000 ? String(v).replace(/(\d)(?=(\d{3})+$)/, "$1\\,") : `${v}`);
         const par = (v) => (v < 0 ? `(${tx(v)})` : tx(v));
         const fDel = (at) => (at === 1 ? 3 : 5);
@@ -5604,7 +5605,7 @@ export const DODATNE_FIZ_SS = [
               [`N = ${tx(xn, 2)} \\cdot 10^{${e}}`, dat("M", G.M, "kg/kmol"), cNA],
               ["m"],
               ["n = \\frac{N}{N_A}", "m = n M"],
-              [`$n = \\frac{N}{N_A} = \\frac{${tx(xn, 2)} \\cdot 10^{${e}}}{6{,}02 \\cdot 10^{26}}\\ \\mathrm{kmol} \\approx ${qty(sci(nk, 2), "kmol")}$`, `$m = n M \\approx ${qty(sci(mg / 1000, 2), "kg")}$`, `$m ${res(mg, d, "g")}$`],
+              [`$n = \\frac{N}{N_A} = \\frac{${tx(xn, 2)} \\cdot 10^{${e}}}{6{,}02 \\cdot 10^{26}}\\ \\mathrm{kmol} \\approx ${qty(sci(nk, 2), "kmol")}$`, `$m = n M \\approx ${qty(mg >= 10 ? tx(mg / 1000, sigd(mg / 1000)) : sci(mg / 1000, 2), "kg")}$`, `$m ${res(mg, d, "g")}$`],
             );
           }
           const s = r.pick(SNOVI);
@@ -5649,14 +5650,14 @@ export const DODATNE_FIZ_SS = [
               { c: "Dušikova para nad tekočim dušikom", lo: 77, hi: 90 },
               { c: "Zrak v vroči pečici", lo: 420, hi: 473 },
               { c: "Zrak v zamrzovalniku", lo: 250, hi: 258 },
-              { c: "Helij v balonu na vrtu", lo: 278, hi: 305 },
+              { c: "Helij v balonu na vrtu", lo: 278, hi: 305, del: "enega atoma helija" },
               { c: "Plin v zaprti posodi", lo: 60, hi: 473 },
             ]);
             const Tm = temp(C.lo, C.hi);
             const Wk = 1.5 * KB * Tm.T;
             const x = Wk / 1e-21;
             return T(
-              `${C.c} ima temperaturo $${Tm.tex}$. Kolikšna je povprečna kinetična energija ene molekule? ${vpisi(-21, "J")}`,
+              `${C.c} ima temperaturo $${Tm.tex}$. Kolikšna je povprečna kinetična energija ${C.del || "ene molekule"}? ${vpisi(-21, "J")}`,
               num(x, "", 2, [M(Tm.t ? (1.5 * KB * Tm.t) / 1e-21 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih, ne v stopinjah Celzija."), M((KB * Tm.T) / 1e-21, "Povprečna kinetična energija je 1,5-krat kT, ne samo kT."), M((3 * KB * Tm.T) / 1e-21, "Zmnožek 3kT deli še z 2.")]),
               "Povprečna kinetična energija molekule je odvisna le od absolutne temperature: $\\overline{W}_k = \\frac{3}{2} k T$.",
               [Tm.g, cK],
@@ -5666,12 +5667,13 @@ export const DODATNE_FIZ_SS = [
             );
           }
           if (kind === "temperatura") {
-            const T0 = r.int(100, 470);
+            const [kaj, lo, hi] = r.pick([["molekul plina v zaprti posodi", 100, 470], ["atomov helija v balonu", 250, 310], ["molekul dušika v jeklenki", 250, 320], ["atomov argona v žarnici", 300, 470]]);
+            const T0i = r.int(lo, hi);
+            const T0 = Math.abs(T0i - 273) <= 1 ? T0i + 5 : T0i; // brez 0 °C (odgovor se ne sme zaokrožiti na 0)
             const xw = roundHalfUp((1.5 * KB * T0) / 1e-21, 2);
             const Wk = xw * 1e-21;
             const Tx = (2 * Wk) / (3 * KB);
             const vC = r.next() < 0.4;
-            const kaj = r.pick(["molekul plina v zaprti posodi", "atomov helija v balonu", "molekul dušika v jeklenki", "atomov argona v žarnici"]);
             return T(
               `Povprečna kinetična energija ${kaj} je $${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}$. Kolikšna je temperatura plina${vC ? " v stopinjah Celzija" : ""}? Zaokroži na celo število.`,
               vC
@@ -5808,7 +5810,7 @@ export const DODATNE_FIZ_SS = [
             const d = sigd(p2);
             return T(
               `${zac} Kolikšen je tlak na koncu? Zaokroži ${dw(d)}.`,
-              num(p2, "kPa", d, [M((p1 * V2) / V1, "Pri stalni temperaturi je zmnožek tlaka in prostornine stalen: manjša prostornina, večji tlak."), M(p1, "Tlak se spremeni: pri izotermni spremembi je stalen zmnožek tlaka in prostornine.")]),
+              num(p2, "kPa", d, [M((p1 * V2) / V1, `Pri stalni temperaturi je zmnožek tlaka in prostornine stalen: ${stisk ? "manjša prostornina, večji tlak" : "večja prostornina, manjši tlak"}.`), M(p1, "Tlak se spremeni: pri izotermni spremembi je stalen zmnožek tlaka in prostornine.")]),
               "Pri izotermni spremembi je zmnožek tlaka in prostornine stalen.",
               gi,
               ["p_2"],
@@ -5848,17 +5850,19 @@ export const DODATNE_FIZ_SS = [
           const sw = G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5.";
           const sub = r.pick(["cv", "cp", "M"]);
           if (sub === "M") {
-            const cvR = roundHalfUp(cv, 0);
-            const cpR = roundHalfUp(cp, 0);
+            // 4 veljavna mesta: razlika da M plina tudi na eno decimalko (argon 519,4 − 311,6 → 40,0, ne 40,1)
+            const cvR = roundHalfUp(cv, sigd(cv, 4));
+            const cpR = roundHalfUp(cp, sigd(cp, 4));
+            const cTx = (v) => big4(tx(v, sigd(v, 4)));
             const Mx = RK / (cpR - cvR);
             return T(
-              `Za neki ${G.at === 1 ? "enoatomni" : "dvoatomni"} plin izmerimo specifični toploti $c_p = ${big(cpR)}\\ \\mathrm{J/(kg\\,K)}$ in $c_v = ${big(cvR)}\\ \\mathrm{J/(kg\\,K)}$. Kolikšna je njegova molska masa? Zaokroži na eno decimalko.`,
+              `Za neki ${G.at === 1 ? "enoatomni" : "dvoatomni"} plin izmerimo specifični toploti $c_p = ${cTx(cpR)}\\ \\mathrm{J/(kg\\,K)}$ in $c_v = ${cTx(cvR)}\\ \\mathrm{J/(kg\\,K)}$. Kolikšna je njegova molska masa? Zaokroži na eno decimalko.`,
               num(Mx, "kg/kmol", 1, [M(RK / cpR, "Molsko maso da razlika specifičnih toplot: M = R/(cp − cv), ne R/cp."), M(RK / cvR, "Uporabi razliko obeh specifičnih toplot, ne samo specifične toplote pri stalni prostornini."), M(8.31 / (cpR - cvR), ZA_KMOL)], { unitAlternatives: ["g/mol"] }),
               "Razlika specifičnih toplot plina je $c_p - c_v = \\frac{R}{M}$.",
-              [dat("c_p", big(cpR), "J/(kg\\,K)"), dat("c_v", big(cvR), "J/(kg\\,K)"), cR],
+              [dat("c_p", cTx(cpR), "J/(kg\\,K)"), dat("c_v", cTx(cvR), "J/(kg\\,K)"), cR],
               ["M"],
               ["c_p - c_v = \\frac{R}{M}", "M = \\frac{R}{c_p - c_v}"],
-              [`$c_p - c_v = ${qty(big(cpR - cvR), "J/(kg\\,K)")}$`, `$M = \\frac{8{,}31 \\cdot 10^3}{${big(cpR - cvR)}}\\ \\mathrm{kg/kmol} ${res(Mx, 1, "kg/kmol")}$`, `To se ujema z molsko maso ${G.rod} (${G.M} kg/kmol).`],
+              [`$c_p - c_v = ${qty(big4(tx(roundHalfUp(cpR - cvR, 1))), "J/(kg\\,K)")}$`, `$M = \\frac{8{,}31 \\cdot 10^3}{${big4(tx(roundHalfUp(cpR - cvR, 1)))}}\\ \\mathrm{kg/kmol} ${res(Mx, 1, "kg/kmol")}$`, `To se ujema z molsko maso ${G.rod} (${G.M} kg/kmol).`],
             );
           }
           const isV = sub === "cv";
@@ -5866,7 +5870,7 @@ export const DODATNE_FIZ_SS = [
           const fx = isV ? f : f + 2;
           return T(
             `Kolikšna je specifična toplota ${opis(G)} pri ${isV ? "stalni prostornini" : "stalnem tlaku"}? Zaokroži na celo število.`,
-            num(val, "J/(kg K)", 0, [isV ? M(cp, "To je specifična toplota pri stalnem tlaku; pri stalni prostornini plin ne opravi dela, zato je manjša.") : M(cv, "To je specifična toplota pri stalni prostornini; pri stalnem tlaku toplota pokrije še delo, zato prištej R/M."), M(val / 1000, ZA_KMOL), M(isV ? (((8 - f) / 2) * RK) / G.M : ((((8 - f) + 2) / 2) * RK) / G.M, sw)], UA),
+            num(val, "J/(kg K)", 0, [isV ? M(cp, "To je specifična toplota pri stalnem tlaku; pri stalni prostornini plin ne opravi dela, zato je manjša.") : M(cv, "To je specifična toplota pri stalni prostornini; pri stalnem tlaku toplota pokrije še delo, zato prištej R/M."), M(val / 1000, ZA_KMOL), M(isV ? (((8 - f) / 2) * RK) / G.M : ((((8 - f) + 2) / 2) * RK) / G.M, isV ? sw : G.at === 1 ? "Faktor 3,5 velja za dvoatomne pline; za enoatomni plin je specifična toplota pri stalnem tlaku 2,5 R/M." : "Faktor 2,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato je pri stalnem tlaku faktor 3,5.")], UA),
             isV ? "Pri stalni prostornini gre vsa toplota v notranjo energijo." : "Pri stalnem tlaku je specifična toplota za $R/M$ večja kot pri stalni prostornini.",
             [dat("M", G.M, "kg/kmol"), cR],
             [isV ? "c_v" : "c_p"],
