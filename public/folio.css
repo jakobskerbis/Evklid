@@ -7,7 +7,7 @@
     --radius: 6px;
     --radius-sm: 4px;
     --folio-head: Georgia, "Iowan Old Style", "DejaVu Serif", serif;
-    --folio-revision: 5;
+    --folio-revision: 6;
     --folio-detail: #92372c;
     --folio-ink: var(--text);
     --shadow: none;
@@ -1141,5 +1141,182 @@
     }
     & .land-ic { background: none; box-shadow: none; }
     & .land-ic svg.i { width: 42px; height: 42px; }
+  }
+}
+
+/* Folio 6. Rokopis samo na učnem listu. Pisava iz istega lokalnega paketa
+   kot v Zvezku se prenese šele ob vidnem besedilu. Latin-ext vključuje ČŠŽ. */
+@font-face {
+  font-family: "Folio Roka";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/vendor/caveat/files/caveat-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+0300-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "Folio Roka";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/vendor/caveat/files/caveat-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.folio-study, .folio-mark { display: none; }
+@media screen and (forced-colors: none) {
+  :root:is([data-style="cist"], :not([data-style])) {
+    --folio-roka: "Folio Roka", "Bradley Hand", "Segoe Print", var(--folio-head);
+    --folio-mrezica: color-mix(in srgb, var(--text) 6%, transparent);
+    --folio-skica: var(--folio-grain), linear-gradient(var(--folio-mrezica) 1px, transparent 1px),
+      linear-gradient(90deg, var(--folio-mrezica) 1px, transparent 1px);
+    --folio-medenina: url("#mat-folio-medenina") #dca453;
+    --folio-les: url("#mat-folio-les") #d8ae74;
+    &.lite { --folio-roka: var(--folio-head); }
+    & .tb-lesson-grid, & .tb-lesson-grid > * { min-width: 0; }
+
+    /* Enote, zapisi kod, vnosi, formule in oznake pri oseh imajo svojo tipografijo. */
+    & :is(.tb-main .tb-title, .tb-unit h2, .tb-part-head h2, .tb-book h2, .tb-lesson-grid h2,
+      .tb-lesson-grid :is(h3, h4, .sub-head), .lab-stage h2.lab-title, .lab-card-head h3, .lab-group > h2) {
+      font-family: var(--folio-roka);
+      font-weight: 700;
+      font-synthesis: none;
+      font-style: normal;
+      letter-spacing: normal;
+      line-height: 1.14;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+    & .tb-main h1.tb-title, & .lab-stage h2.lab-title {
+      font-size: clamp(2.15rem, 1.85rem + 1.2vw, 3.15rem);
+      margin-block: .14em .26em;
+      padding-bottom: .18em;
+      background: var(--folio-stroke) left bottom / min(170px, 52%) .13em no-repeat;
+    }
+    & :is(.tb-unit h2, .tb-part-head h2, .tb-book h2, .tb-lesson-grid h2, .lab-group > h2) {
+      font-size: clamp(1.7rem, 1.57rem + .55vw, 2.05rem);
+      color: var(--accent);
+    }
+    & .tb-lesson-grid :is(h3, h4, .sub-head), & .lab-card-head h3 { font-size: 1.55rem; }
+    & .tb-lesson-grid :is(.explanation, .tb-goals, .tb-q, .tb-why, .tb-opt, .tb-alt-body, .tb-pretest p, .tb-ans,
+      .tb-checks > ol, .tb-checks > p, .tb-locked p, .tb-step > p),
+    & :is(.lab-desc, .lab-intro, .demo-try, .demo-readout > p, .lab-hint, .lab-notes, .sk-hint, .risba figcaption) {
+      font-family: var(--folio-roka);
+      font-size: clamp(1.33rem, 1.26rem + .35vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+    & .tb-lesson-grid :is(.tb-crumb, .tb-sel-hint), & .tb-topic .tb-name {
+      font: 600 1.35rem/1.26 var(--folio-roka);
+    }
+    & .tb-section .explanation :is(p, li, blockquote, summary, td, th), & .tb-alt-body p {
+      font-family: var(--folio-roka);
+      font-size: inherit;
+      line-height: inherit;
+    }
+    & .tb-lesson-grid :is(b, strong) { font-weight: 700; }
+    & .tb-lesson-grid :is(code, pre, kbd, samp) { font: 1rem/1.55 var(--font-mono); }
+    & .tb-lesson-grid :is(.explanation, .tb-opt, .tb-why, .tb-q, .tb-goals, .tb-alt-body) .katex {
+      font-size: max(1.08rem, .91em);
+    }
+    & :is(.tb-section, .tb-checks, .tb-demo, .lab-stage > .lab-bench) {
+      border-radius: var(--folio-corners);
+      background-image: var(--folio-grain);
+      border-image: var(--folio-edge) 9 / 8px;
+      box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 18%, transparent);
+    }
+    & .tb-section > h2 { border-block-end: 1px solid var(--border); padding-block-end: 5px; }
+    & :is(.tb-tools, .lab-stage > .lab-bench, .lab-stage > .lab-locked) { clear: both; }
+    &:not(.lite) .folio-study {
+      display: block;
+      float: inline-end;
+      width: min(29%, 160px);
+      aspect-ratio: 5 / 4;
+      margin: 0 0 .4rem .65rem;
+      pointer-events: none;
+      user-select: none;
+    }
+    & .folio-study > svg:not(.i) { width: 100%; height: auto; margin: 0; display: block; }
+    &.dark .folio-study { background-color: #efdbb5; border-radius: var(--folio-corners); }
+    &.lite .folio-study:empty { display: none; }
+    & .lab-stage .lab-title > span { min-width: 0; }
+    & .lab-stage .lab-title > svg.i { width: .72em; height: .72em; }
+    & .tb-lesson-grid .tb-main .risba .rs { font-family: var(--font); }
+
+    /* Risanje v izvornih koordinatah SVG. Stikala plasti ter barve vzorcev,
+       pH, svetlobnih žarkov, atomov, kazalnikov in uporov ostanejo pri modelu. */
+    & :is(.textbook, .gr-video, .lab-view, .demo) {
+      --demo-a: #b85927;
+      --demo-b: #207d72;
+      --demo-c: #805399;
+    }
+    &.dark :is(.textbook, .gr-video, .lab-view, .demo) {
+      --demo-a: #ffb978;
+      --demo-b: #73cfb4;
+      --demo-c: #d3a8ee;
+    }
+    & .demo.lab {
+      --mat-st-rob: var(--text);
+      --mat-st-crta: var(--text);
+      --mat-stena: var(--folio-grain), var(--surface);
+      --mat-ozadje: var(--surface);
+      --mat-miza-0: #efd1a0;
+      --mat-miza-1: #cd9c64;
+      --mat-miza-2: #996336;
+      --mat-mer-0: var(--surface);
+      --mat-mer-1: var(--surface-2);
+      --mat-mer-2: var(--border);
+    }
+    & :is(.demo-svg:not(.lab-foto-on, .sk-svg), .risba > svg.rs, .demo-stage > canvas) {
+      background-image: var(--folio-skica);
+      background-size: auto, 21px 21px, 21px 21px;
+      border-radius: var(--folio-corners);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    & :is(.demo-svg.tg-graph, .demo-svg.lab-graph, .risba .rs:has(.rs-grid)) { background-image: var(--folio-grain); }
+    & :is(.demo-svg, .rs) :is(.axis, .graph-line, .guide, .grid, .shape, .vec, .string, .wire, .beaker, .ground, .spring, .rs-l, .rs-axis) {
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    & .demo-svg .folio-mark { display: inline; pointer-events: none; }
+    & .demo-svg .folio-standard { display: none; }
+    & .demo-svg .folio-arc { fill: none; stroke: var(--accent); stroke-width: 1.15; stroke-dasharray: 4 3; }
+    & .demo-svg .folio-glint { fill: none; stroke: #fff7de; stroke-width: 2; stroke-linecap: round; opacity: .8; }
+    & .demo-svg .folio-wheel { fill: none; stroke: #f8d699; stroke-width: 1.6; stroke-linecap: round; }
+    & .demo-svg .folio-oak { fill: var(--folio-les); stroke: var(--text); stroke-width: 1.25; }
+    & .demo-svg :is(.folio-brass, .ball, .lab-sil-mass) { fill: var(--folio-medenina); stroke: var(--text); stroke-width: 1.4; }
+    & .demo-svg .box { fill: var(--surface-2); stroke-width: 1.7; }
+    & .demo-svg :is(.ground, .string, .wire, .beaker) { stroke: var(--text); }
+    & .demo-svg .shape:not(.dashed) { stroke-width: 1.7; stroke-linejoin: round; }
+    & .demo-svg :is(.meter, .lab-meter-body, .lab-glass, .lab-ek-glass) { stroke: var(--text); stroke-linejoin: round; }
+    & .demo-svg :is(.lab-gib-miza, .mat-miza, .lab-sil-les, .mat-les) { fill: var(--folio-les); }
+    & .demo-svg :is(.mat-kovina, .mat-naprava, .mat-valj-x, .mat-valj-y) { fill: url("#mat-folio-pero") transparent; }
+    & .demo-svg .mat-tek { fill: url("#mat-folio-voda") transparent; opacity: .5; }
+    & .demo-svg .mat-senca { fill: url("#mat-folio-pero") transparent; opacity: .55; }
+    & .demo-svg :is(.lab-gib-skripec, .lab-gib-kolo) { fill: #a0432c; stroke: #422c1f; stroke-width: .8; }
+    & .demo-svg .lab-gib-os { fill: #ebba67; stroke: #452c1d; stroke-width: .4; }
+    & .demo-svg .lab-gib-telo { fill: #427769; stroke: var(--text); }
+    & .demo-svg :is(.lab-gib-nit, .lab-gib-vrvica, .lab-gib-nosilec) { stroke: var(--text); }
+    & .demo-svg :is(.lab-bubble, .lab-top-bubble, .lab-tit-air) { stroke: var(--mat-st-crta); stroke-width: .6; }
+    & .demo-svg .lab-smoke { animation-timing-function: steps(19, end); }
+    & .demo-svg .lab-rise { animation-timing-function: steps(17, end); }
+    & .demo-svg .lab-ek-spin { animation-timing-function: steps(5, end); }
+    & .demo-svg .lab-rk-flame { animation-timing-function: steps(2, end); }
+    & :is(.demo-try, .demo-val, .lab-lcd, .lab-grp, .lab-step, .demo-table, .lab-table, .sk-chip, .sk-frame) {
+      border-radius: var(--folio-corners);
+      box-shadow: inset 0 0 0 1px var(--folio-rule), 1px 2px 0 var(--border);
+    }
+    & :is(.demo-slider, .rs-drsnik) input[type="range"] { accent-color: var(--accent); }
+    & :is(.demo-controls, .lab-meters, .demo-layers, .lab-tit-top) { min-width: 0; }
+    & .demo-try { border-inline-start: 3px double var(--accent); }
+    & .demo-val b, & .lab-lcd b, & .demo-slider output { font-variant-numeric: tabular-nums; }
+    & :is(.sk-frame, .lab-table, .demo-table) { background-image: var(--folio-grain); }
+    & .lab-card { border-image: var(--folio-edge) 9 / 8px; background-image: var(--folio-grain); }
+    & .k3-oder:not(.k3-ink *)::after {
+      background-image: var(--folio-grain), repeating-linear-gradient(124deg, transparent 0 5px, rgb(55 36 21 / .075) 5px 6px);
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-style="cist"] .demo-svg :is(.lab-smoke, .lab-rise, .lab-ek-spin, .lab-rk-flame) { animation: none; }
   }
 }

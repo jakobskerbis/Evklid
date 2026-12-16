@@ -12,6 +12,20 @@ const rad = (id, stops, extra = "") => `<radialGradient id="mat-${id}" ${extra}>
 
 // <defs> kot besedilo (test preveri, da ima vsak url(#mat-…) iz CSS tukaj svoj id).
 export const DEFS = [
+  // Listi tuša. Na steklu in kapljevinah ostane spodaj dejanska barva, na lesu letnice.
+  `<pattern id="mat-folio-pero" width="9" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+    <path d="M1 0L1.3 7 1 10M5.5 0l-.4 3 .4 7" fill="none" stroke="#382719" stroke-width=".8" opacity=".52"/>
+    <path d="M3 0l.2 4M7.2 7v3" stroke="#fff1cd" stroke-width=".9" opacity=".58"/></pattern>`,
+  `<pattern id="mat-folio-voda" width="17" height="13" patternUnits="userSpaceOnUse">
+    <path d="M0 3q4 1 8 0m3 0h6M3 9h6" stroke="#fff9dc" stroke-width=".8" opacity=".48" fill="none"/>
+    <path d="M6 4h6M0 11h4m9 0h4" stroke="#493017" opacity=".26" stroke-width=".65"/></pattern>`,
+  `<pattern id="mat-folio-les" width="36" height="12" patternUnits="userSpaceOnUse">
+    <path fill="#d8ae74" d="M0 0h36v12H0z"/>
+    <path d="M0 2C7 3 21 1 36 2M0 6q6 0 11 2 7 4 15-1l10-1M12 6q4 3 10 0-5-3-10 0M3 10h6m20 0h4" fill="none" stroke="#80512f" stroke-width=".8"/></pattern>`,
+  `<radialGradient id="mat-folio-medenina" cx=".28" cy=".24" r=".82">
+    <stop stop-color="#fff5c8"/><stop offset=".18" stop-color="#fff5c8"/><stop offset=".2" stop-color="#e7ae4f"/>
+    <stop offset=".68" stop-color="#e7ae4f"/><stop offset=".7" stop-color="#b96736"/><stop offset=".91" stop-color="#a6522a"/>
+    <stop offset=".94" stop-color="#e8aa51"/></radialGradient>`,
   // steklo: temnejša robova (lom svetlobe v debelini stene), oster odsev levo, skoraj prozorna sredina, šibek odsev desno
   lin("steklo", [vstop(0, "--mat-st-rob", 0.34), stop(0.07, "#fff", 0.78), stop(0.17, "#fff", 0.2), stop(0.3, "#cfe3f2", 0.1), stop(0.7, "#cfe3f2", 0.12), stop(0.86, "#a9c3d6", 0.2), stop(0.93, "#fff", 0.42), vstop(1, "--mat-st-rob", 0.42)]),
   // tekočina: temnejša ob steni (daljša pot svetlobe), svetel pas ob levem robu

@@ -51,7 +51,7 @@ test("Folio is the final app stylesheet and remains in first-paint styles", () =
   const links = [...read("public/index.html").matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
   assert.equal(links.at(-1), "folio.css");
   assert.match(read("server/jedro/vstopna-stran.js"), /PRVI_IZRIS = \[[^\]]*"folio\.css"/);
-  assert.match(rules, /--folio-revision: 5;/);
+  assert.match(rules, /--folio-revision: 6;/);
 });
 test("Folio study index retains actual actions, state and visible keyboard targets", () => {
   const markup = read("public/zacetna.js");

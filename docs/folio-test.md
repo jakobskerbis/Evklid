@@ -4,8 +4,8 @@ Branch: `chatgpt/folio-test`, starting from main at `a553e3b124b67f8c0e92ab21aed
 
 - The existing device style id `cist` is retained to avoid migrating settings. In this branch its display name is Folio and its default light and dark palettes are replaced. Other style choices, custom colors and language settings remain available.
 - All existing web entry points, views and dynamic modules use the shared presentation layer. The navigation is the real existing navigation; on a wide desktop with a mouse it becomes a reading-room rail. On narrower, touch, docked, keyboard and authentication layouts the established navigation remains.
-- Atlas: serif reading hierarchy, textbook, practice, lab, exam papers and cards. Ritem: real learning path, daily training and progress, without invented data. Studio: existing tutor, scientific and graphing calculator, tools, notes, scanner, windows. Their existing interaction code and data-driven colors are not rewritten.
-- 3D atlas and microscope use dark Folio chrome. Geometry, models, camera behavior, scientific animations, measurements and rendering stage are intentionally untouched.
+- Atlas: handwritten lesson sheets, textbook, practice, lab, exam papers and cards. Ritem: real learning path, daily training and progress, without invented data. Studio: existing tutor, scientific and graphing calculator, tools, notes, scanner, windows. Their existing interaction code and data-driven colors are not rewritten.
+- 3D atlas and microscope use dark Folio chrome. The Folio pen pass shades solid surfaces. Geometry, camera controls, model time steps and measurements retain their original logic.
 - Native shell shares the palette and smaller radius values; WebViews use this branch only if they point at an isolated test server. No Android/iOS release has been built or published.
 - Standalone public, account, payment and teacher pages share the colors and typography. No change to payment, permissions, server logic, AI calls, content or database migrations.
 
@@ -113,3 +113,17 @@ No production deployment or release of the native app is part of this test.
 The separate test password form, error pages and report unsubscribe screen
 share a self-contained illustrated sheet. Images are embedded at startup.
 The list of public URLs and the password handling are unchanged.
+
+## Folio 6 · Lesson sheets and moving illustrations
+
+Caveat is served locally in two subsets for Slovenian headings and paragraphs.
+KaTeX, source code and instrument scales keep their own lettering. Four original
+SVG studies use 48 drawings each and play once over four seconds. The reduced
+motion setting leaves the first drawing in place. Lite mode omits the studies.
+
+Experiment diagrams use ink contours, hatching and wood grain. Wheel angles
+come from the cart and string displacement. The existing model clock controls
+the physics. The three experiments with a photo option start in drawing mode
+on Folio and continue to honor an explicit selection. The viewer applies pen
+shading to ordinary solid materials. It preserves special shaders, textured
+surfaces, transparent parts, data colors and the dedicated organ display.
