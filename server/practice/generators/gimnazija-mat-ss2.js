@@ -1017,7 +1017,7 @@ const EKSP = {
           answer: num(k, null, [k > 0 ? M(ab ** k / ab, "Eksponentne enačbe ne rešiš z deljenjem; $a^x \\cdot b^x = (ab)^x$.") : M(-k, "$\\dfrac{1}{c^k} = c^{-k}$: pazi na predznak eksponenta."), M(Math.log(ab ** k) / Math.log(a + b), "$a^x \\cdot b^x = (a \\cdot b)^x$, ne $(a + b)^x$.")]),
           hint: "Potenci z enakim eksponentom združi v eno potenco.",
           data: { given: [E], find: ["x"] },
-          formula: ["a^x \\cdot b^x = (a \\cdot b)^x", "a^m = a^n \\iff m = n,\\ a > 0,\\ a \\ne 1"],
+          formula: ["a^x \\cdot b^x = (a \\cdot b)^x", "a^m = a^n \\iff m = n \\quad (a > 0,\\ a \\ne 1)"],
           solution: L(`$${a}^x \\cdot ${b}^x = ${ab}^x$`, `$${ab}^x = ${R} = ${ab}^{${k}}$`, `$x = ${k}$`),
         };
       }
@@ -1031,7 +1031,7 @@ const EKSP = {
         answer: frA(-q, p, [M((1 - q) / p, "$1 = b^0$, ne $b^1$: eksponent izenači z 0."), M(q / p, "Pri prenosu člena na drugo stran spremeni predznak.")]),
         hint: "Število 1 zapiši kot potenco z osnovo $" + b + "$.",
         data: { given: [E], find: ["x"] },
-        formula: ["a^0 = 1", "a^m = a^n \\iff m = n,\\ a > 0,\\ a \\ne 1"],
+        formula: ["a^0 = 1", "a^m = a^n \\iff m = n \\quad (a > 0,\\ a \\ne 1)"],
         solution: L(`$${b}^{${lin}} = ${b}^0$`, `$${lin} = 0$`, `$x = ${ft(-q, p)}$`),
       };
     }
@@ -1074,7 +1074,7 @@ const EKSP = {
           answer: num(r2, null, [M(r1, "To je manjša rešitev."), M(-r2, "Pazi na predznake pri razcepu.")]),
           hint: `Desno stran zapiši kot potenco z osnovo $${b}$ in izenači eksponenta.`,
           data: { given: [E], find: ["x"] },
-          formula: ["a^m = a^n \\iff m = n,\\ a > 0,\\ a \\ne 1", "\\dfrac{1}{a^n} = a^{-n}"],
+          formula: ["a^m = a^n \\iff m = n \\quad (a > 0,\\ a \\ne 1)", "\\dfrac{1}{a^n} = a^{-n}"],
           solution: L(`$${R} = ${b}^{${k}}$`, `$${ex} = ${k}$`, k ? `$${poly([1, p, -k])} = 0$` : null, `$${fac(r1)}${fac(r2)} = 0$, $x_1 = ${r1}$, $x_2 = ${r2}$`),
         };
       }

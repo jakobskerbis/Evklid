@@ -714,7 +714,7 @@ const GENS = [
           answer: pickAns(r, correct, OPT.filter((o) => o !== correct).map((o) => [o, why[o]])),
           hint: "Najprej primerjaj vrednosti obeh formul v tej točki, nato še njuna odvoda.",
           data: { given: [`f_1(x) = ${left}`, `f_2(x) = ${rt}`, `a = ${m}`], find: ["\\text{zveznost in odvedljivost v } a"] },
-          formula: ["f_1(a) = f_2(a) \\Rightarrow \\text{zvezna}", "f_1(a) = f_2(a),\\ f_1'(a) = f_2'(a) \\Rightarrow \\text{odvedljiva}"],
+          formula: ["f_1(a) = f_2(a) \\Rightarrow \\text{zvezna}", "\\text{zvezna},\\ f_1'(a) = f_2'(a) \\Rightarrow \\text{odvedljiva}"],
           solution: `Vrednosti: $f_1(${m}) = ${fm}$, $f_2(${m}) = ${right}$${fm === right ? ": enaki, $f$ je zvezna." : ": različni, $f$ ni zvezna in zato ni odvedljiva."}${fm === right ? `\nOdvoda: $f_1'(x) = ${le(2 * pp, 0)}$, $f_1'(${m}) = ${d}$; $f_2'(${m}) = ${s}$${d === s ? ": enaka, $f$ je odvedljiva." : ": različna, $f$ ni odvedljiva."}` : ""}\nPravilno: ${correct}.`,
         };
       }

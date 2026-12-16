@@ -585,7 +585,7 @@ const GENS = [
           answer: num(H, 1, [{ value: (a * qd) / (qd - qn), why: "Prišteti moraš še začetno višino sadike." }, { value: h0 + (a * qd) / qn, why: "V imenovalcu je $1 - q$, kjer je $q$ delež prejšnjega prirastka." }], "cm"),
           hint: "Prirastki tvorijo geometrijsko vrsto; njeno vsoto prištej začetni višini.",
           data: { given: [`h_0 = ${h0}\\ \\mathrm{cm}`, `a_1 = ${a}\\ \\mathrm{cm}`, `q = ${ft(qn, qd)}`], find: ["h"] },
-          formula: "h = h_0 + \\dfrac{a_1}{1 - q}",
+          formula: "h = h_0 + \\dfrac{a_1}{1 - q} \\quad (|q| < 1)",
           solution: `Vsota prirastkov: $\\dfrac{${a}}{1 - ${ft(qn, qd)}} = \\dfrac{${a}}{${ft(qd - qn, qd)}} = ${tx((a * qd) / (qd - qn))}\\ \\mathrm{cm}$\n$h = ${h0} + ${tx((a * qd) / (qd - qn))}$\n$h ${ap(H, 1)} ${txr(H, 1)}\\ \\mathrm{cm}$`,
         };
       }
@@ -620,7 +620,7 @@ const GENS = [
           answer: num(val, 1, [{ value: (D / (1 - p / 100)) * (po ? 1 : p / 100), why: "Kvocient je delež, ki v telesu ostane: $q = 1 - \\frac{p}{100}$." }, { value: po ? before : after, why: po ? "To je količina tik pred odmerkom; po zaužitju je v telesu še cel nov odmerek." : "To je količina tik po odmerku; do naslednjega odmerka se del izloči." }, { value: po ? D : D * q, why: "Ostanki prejšnjih odmerkov se seštevajo." }], "mg"),
           hint: "Tik po $n$-tem odmerku je v telesu $D + Dq + Dq^2 + \\ldots + Dq^{n-1}$. Kaj se zgodi, ko gre $n$ proti neskončnosti?",
           data: { given: [`D = ${D}\\ \\mathrm{mg}`, `p = ${p}\\ \\%`], find: ["m"] },
-          formula: ["q = 1 - \\dfrac{p}{100}", "D + Dq + Dq^2 + \\ldots = \\dfrac{D}{1 - q},\\ |q| < 1"],
+          formula: ["q = 1 - \\dfrac{p}{100}", "D + Dq + Dq^2 + \\ldots = \\dfrac{D}{1 - q} \\quad (|q| < 1)"],
           solution: `$q = 1 - ${tx(p / 100)} = ${tx(q)}$\nTik po odmerku na dolgi rok: $\\dfrac{${D}}{1 - ${tx(q)}} ${ap(after, 1)} ${txr(after, 1)}\\ \\mathrm{mg}$${po ? "" : `\nTik pred odmerkom ostane delež $q$: $${txr(after, 1)} \\cdot ${tx(q)} ${ap(before, 1)} ${txr(before, 1)}\\ \\mathrm{mg}$`}`,
         };
       }

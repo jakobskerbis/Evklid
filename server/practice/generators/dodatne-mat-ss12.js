@@ -2841,7 +2841,7 @@ export const DODATNE_MAT_SS12 = [
     id: "dod-mat-ss12-eksponentne-enacbe",
     topics: ["MAT-SS-2/eksponentne-enacbe", "MAT-SS-2/mesane-naloge-1-in-2-letnika", "MAT-SS-4/vadbena-maturitetna-pola"],
     gen(level, r) {
-      const RULE = "a^{m} = a^{n} \\iff m = n,\\ a > 0,\\ a \\ne 1";
+      const RULE = "a^{m} = a^{n} \\iff m = n \\quad (a > 0,\\ a \\ne 1)";
       const ef = (k, e) => (k === 1 ? e : k === -1 ? `-(${e})` : `${k}(${e})`);
       if (level === 1) {
         for (;;) {
