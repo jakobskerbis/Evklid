@@ -12,6 +12,7 @@ import { THREE } from "./scena.js";
 import { seznamDatotek } from "./modeli.js";
 import { prostorOrgana, brezPregrad } from "./organ-prostor.js";
 import { presekMreze } from "./organ-presek.js";
+import { arterijaKoncaGLSL } from "./organ-zivec.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarva } from "./barve.js";
 
 const BAZA = new URL("./modeli/organi-3d/", import.meta.url).href;
@@ -394,7 +395,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         ${t.sarenica ? sarenicaGLSL(t, merilo, izh) : ""}
         ${t.foto ? fotoGLSL(t, merilo, izh) : ""}
         ${t.limbus ? limbusGLSL(t, merilo, izh, "barva") : ""}
-        ${t.konec ? konecGLSL(t, merilo, izh) : ""}
+        ${t.konec ? konecGLSL(t, merilo, izh, F, V) : ""}
         float orgListi = 0.0;
         float orgCelH = 0.0;
         ${celice}
@@ -588,10 +589,9 @@ function limbusGLSL(t, merilo, izh, del) {
 // Prerezan konec živca (tkivo.konec { sredisce, os, polmer } v metrih, oko-dodelava.mjs): na ravnem pokrovu konca
 // ovojnice (trda ovojnica, pajčevnica, mehka ovojnica) kot obroči in snopiči živčnih vlaken z vezivnimi pretini. Brez
 // osrednje arterije in vene mrežnice (krog 11): ti vstopita v živec ≈ 10 mm za zrklom, konec pri vidnem kanalu ju nima.
-function konecGLSL(t, merilo, izh) {
-  const z = t.konec;
+function konecGLSL(t, merilo, izh, F, V) {
+  const z = t.konec, R = fl(+(z.polmer * merilo).toFixed(6));
   const v3 = (a, smer = false) => `vec3( ${a.map((x, i) => fl(+(smer ? x : (x - izh[i]) * merilo).toFixed(5))).join(", ")} )`;
-  const R = fl(+(z.polmer * merilo).toFixed(6));
   return `{
           vec3 kA = normalize( ${v3(z.os, true)} ); vec3 kD = vOrgPos - ${v3(z.sredisce)};
           float ka = dot( kD, kA ); vec3 kR = kD - kA * ka; float kr = length( kR ) / ${R};
@@ -608,7 +608,7 @@ function konecGLSL(t, merilo, izh) {
             kc = mix( kc, vec3( 0.95, 0.91, 0.86 ), pia );
             kc = mix( kc, vec3( 0.72, 0.58, 0.52 ), arach );
             kc = mix( kc, vec3( 0.91, 0.88, 0.83 ) * ( 0.94 + 0.12 * orgSum( vOrgPos * ${fl(+(1 / (0.0002 * merilo)).toPrecision(4))} ) ), dura );
-            diffuseColor.rgb = kc;
+            ${z.arterija ? arterijaKoncaGLSL(z.arterija, R, F, V) : ""}diffuseColor.rgb = kc;
           }
         }`;
 }

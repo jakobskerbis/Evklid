@@ -281,7 +281,17 @@
      0.2851,
      -0.6048
     ],
-    "polmer": 0.0012
+    "polmer": 0.0012,
+    "arterija": {
+     "smer": [
+      -0.0149,
+      -0.9114,
+      -0.4113
+     ],
+     "r": 0.8,
+     "velikost": 0.12,
+     "barva": "#9b2a22"
+    }
    },
    "tekstura": false,
    "zile": 0.5,
@@ -745,8 +755,8 @@
  },
  "velikost": 0.082,
  "trikotniki": {
-  "racunalnik": 150099,
-  "telefon": 46590
+  "racunalnik": 150953,
+  "telefon": 47692
  },
  "luci": [
   {

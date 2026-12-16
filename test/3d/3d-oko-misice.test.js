@@ -123,7 +123,10 @@ test("oko r5: vidni živec in duralna ovojnica se končata v skupnem kitnem obro
   for (const datoteka of ["oko.glb", "oko-telefon.glb"]) {
     const po = await tocke(datoteka);
     const najdi = (rx) => [...po.entries()].find(([ime]) => rx.test(ime))?.[1];
-    const O = najdi(/^Common tendinous ring/);
+    // r6: obroč je ploščat in nagnjen proti izvorom mišic; merilo je njegov notranji rob, ki objame živec
+    const radij = (p) => { const d = p.map((x, k) => x - sredisce[k]); const t = d[0] * a[0] + d[1] * a[1] + d[2] * a[2]; return Math.hypot(d[0] - t * a[0], d[1] - t * a[1], d[2] - t * a[2]); };
+    const Ov = najdi(/^Common tendinous ring/), rMin = Math.min(...Ov.map(radij));
+    const O = Ov.filter((p) => radij(p) < rMin + 0.0003);
     const c = [0, 1, 2].map((k) => O.reduce((v, p) => v + p[k], 0) / O.length);
     const pol = Math.max(...O.map((p) => Math.abs(s(p, c)))); // pol debeline obroča vzdolž osi živca
     for (const rx of [/^Optic nerve/, /^Dural sheath/]) {
