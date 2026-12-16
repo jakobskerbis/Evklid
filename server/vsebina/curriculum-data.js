@@ -603,11 +603,11 @@ export const PATHS = {
         "Navor in ravnovesje | navor sile, ročica, ravnovesje togega telesa, težišče, vzvod",
         "Trenje | lepenje, drsenje, klanec",
         "Gibalna količina | izrek o gibalni količini, trki",
-        "Prožni trki in trki v ravnini | sunek sile v vektorski obliki, poševni odboj od stene, prožni trk, ohranitev kinetične energije, relativna hitrost pred trkom in po njem, izrek o gibalni količini v ravnini, ohranitev gibalne količine po komponentah",
       ]],
       ["Delo in energija", [
         "Delo in moč | delo sile, moč",
         "Energija | kinetična, potencialna, prožnostna, ohranitev energije",
+        "Prožni trki in trki v ravnini | sunek sile v vektorski obliki, poševni odboj od stene, prožni trk, ohranitev kinetične energije, relativna hitrost pred trkom in po njem, izrek o gibalni količini v ravnini, ohranitev gibalne količine po komponentah",
       ]],
       ["Tekočine", [
         "Tlak in vzgon | hidrostatični tlak, Arhimedov zakon",
