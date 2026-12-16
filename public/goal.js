@@ -33,11 +33,12 @@ export function goalSummary(settings = {}) {
 }
 export { hasGoal }; // public/goal-data.js (tudi strežnik: server/jedro/pot-takoj.js)
 
-// Polja za obrazec (nov profil in Nastavitve). withReminder: stikalo za opomnik in gumb Izbriši datum.
+// Polja za obrazec (nov profil in Nastavitve). withReminder: stikalo za opomnik in gumb Izbriši datum. Datum je datumCilja:
+// samodejni cilj maturanta (tudi star 29. 5.) pokaže uradni dan, ki se shrani šele, ko učenec obrazec shrani (AUDIT-194).
 export function goalFieldsHtml(settings = {}, { withReminder = false, idPrefix = "goal" } = {}) {
   const goals = goalsFor(settings);
   const cur = goals.includes(settings.goal) ? settings.goal : DEFAULT_GOAL;
-  const date = validDate(settings.goal_date) ? settings.goal_date : "";
+  const date = datumCilja(settings);
   const today = new Date();
   const min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
   return `

@@ -13,8 +13,10 @@ import SL from "../../public/i18n/sl.js";
 import * as cilj from "../../public/goal-data.js";
 import { odstevanje, heroHtml } from "../../public/zacetna.js";
 import { jeOs } from "../../public/stopnja.js";
-import { LOCILO } from "../../public/datum.js";
+import { LOCILO, zdruzi } from "../../public/datum.js";
 import { openDb } from "../../server/db.js";
+import { childWeek } from "../../server/accounts/weekly.js";
+import { createSettingsTools } from "../../server/instruktor/chat-settings.js";
 
 const t = (k, p = {}) => {
   let v = SL[k] ?? k;
@@ -42,6 +44,22 @@ function kartica(settings, c) {
   vm.runInContext(`${siGoalSrc}\n${readinessSrc}\nthis.readinessHtml = readinessHtml;`, ctx);
   return ctx.readinessHtml({ readiness: { percent: 0, weakest: [] }, ...c });
 }
+// Obrazec cilja (Nastavitve in nov profil) iz public/goal.js goalFieldsHtml, enako kot kartica: modul potrebuje brskalnik.
+const goalSrc = fs.readFileSync(new URL("../../public/goal.js", import.meta.url), "utf8");
+const zacetekObrazca = goalSrc.indexOf("export function goalFieldsHtml(");
+const obrazecSrc = goalSrc.slice(zacetekObrazca, goalSrc.indexOf("\n}\n", zacetekObrazca) + 2).replace(/^export /, "");
+function obrazec(settings) {
+  assert.ok(zacetekObrazca >= 0, "goalFieldsHtml v public/goal.js");
+  const ctx = vm.createContext({
+    ...{ t, esc, icon: () => "", zdruzi, goalsFor: cilj.goalsFor, DEFAULT_GOAL: cilj.DEFAULT_GOAL, datumCilja: cilj.datumCilja, OPOMNIK_URA: cilj.OPOMNIK_URA },
+    ...{ goalName: (g) => t(`goal.${g}`), countdown: (d) => odstevanje(t, d), fmtDate: cilj.fmtDateSl },
+  });
+  vm.runInContext(`${obrazecSrc}\nthis.goalFieldsHtml = goalFieldsHtml;`, ctx);
+  const h = ctx.goalFieldsHtml(settings, { withReminder: true });
+  const txt = (re) => (h.match(re)?.[1] || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return { datum: h.match(/name="goal_date"[^>]*value="([^"]*)"/)?.[1], odstevanje: txt(/class="goal-countdown"[^>]*>([\s\S]*?)<\/p>/), opomba: txt(/class="gr-text"><b[^>]*>[^<]*<\/b><small class="muted">([^<]*)<\/small>/) };
+}
+
 // Vrstica z datumom kot besedilo (brez oznak) ali null, ko kartica datuma nima (vpraša za svojega).
 const vrstica = (html) => {
   const m = html.match(/<p class="er-when">([\s\S]*?)<\/p>/);
@@ -143,8 +161,48 @@ test("AUDIT-200: NPZ 9 – KEM in BIO brez uradnega datuma, FIZ le pogojno s sez
 
 test("AUDIT-194: »Danes« dobi datum iz datumCilja v odjemalcu in strežniku (isti izračun kot kartica)", () => {
   const vir = (f) => fs.readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
-  assert.match(vir("public/app.js"), /xpCardHtml\([^\n]*goalDate: datumCilja\(state\.student\.settings\) \}/);
-  assert.match(vir("server/jedro/pot-takoj.js"), /xpCardHtml\([^\n]*goalDate: datumCilja\(st\) \}/);
+  for (const f of ["public/app.js", "server/jedro/pot-takoj.js"]) assert.ok(vir(f).includes("goalDate: datumCilja("), f);
+});
+
+test("AUDIT-194: obrazec cilja, tedensko poročilo in orodje nastavitev inštruktorja kažejo isti datum kot »Danes«", async (tt) => {
+  tt.mock.timers.enable({ apis: ["Date"], now: ms("2027-05-30") });
+  const star = { ...SS4, goal: "matura", goal_date: "2027-05-29", goal_reminder: false };
+  const f = obrazec(star);
+  assert.equal(f.datum, "2027-06-05");
+  assert.ok(f.odstevanje.includes("še 6 dni"), f.odstevanje);
+  assert.ok(f.opomba.includes("5. 6. 2027"), f.opomba);
+  // Učenec vklopi opomnik in shrani: obrazec pošlje prikazani 5. 6., ki ostane uradni dan, ne postane star 29. 5. kot lasten.
+  const store = openDb(":memory:");
+  const id = store.createStudent("Ana", { ...SS4, goal: "matura" }).id;
+  store.updateStudent(id, { settings: star });
+  const shranjen = store.updateStudent(id, { settings: { goal: "matura", goal_date: f.datum, goal_reminder: true } }).settings;
+  assert.deepEqual([shranjen.goal_date, shranjen.goal_reminder, cilj.samodejniDatum(shranjen), cilj.datumCilja(shranjen)], ["2027-06-05", true, true, "2027-06-05"]);
+  // Ročni datumi ostanejo, kot so bili.
+  assert.equal(obrazec({ ...SS4, goal: "matura", goal_date: "2027-06-01", goal_reminder: true }).datum, "2027-06-01");
+  assert.equal(obrazec({ ...SS4, goal: "matura", goal_date: "2027-05-29", goal_reminder: true }).datum, "2027-05-29");
+  assert.equal(obrazec({ ...OS9, goal: "npz", goal_date: "2027-03-20" }).datum, "2027-03-20");
+
+  // Tedensko poročilo (e-pošta) in orodje get_settings za star profil.
+  store.updateStudent(id, { settings: star });
+  const ana = store.getStudent(id);
+  assert.equal(ana.settings.goal_date, "2027-05-29", "shranjeno ostane");
+  assert.deepEqual(childWeek(store.db, ana).goal, { name: childWeek(store.db, ana).goal?.name, date: "5. 6. 2027", days: 6 });
+  const orodja = createSettingsTools({ store, studentId: id, conversationId: 1, pending: new Map() });
+  const prof = JSON.parse((await orodja.onToolUse("get_settings", {})).content).profile;
+  assert.equal(prof.goal_date, "2027-06-05");
+  assert.match(cilj.goalPrompt(ana.settings), /5\. 6\. 2027, še 6 dni/);
+});
+
+test("AUDIT-194: po izpitu samodejni cilj ostane uradni dan (»5. 6. 2027, že mimo«), ročni datum se ne spremeni", (tt) => {
+  tt.mock.timers.enable({ apis: ["Date"], now: ms("2027-06-10") });
+  for (const s of [{ ...SS4, goal: "matura", goal_date: "2027-05-29", goal_reminder: false }, { ...SS4, goal: "matura", goal_date: "2027-06-05", goal_reminder: false }]) {
+    assert.equal(cilj.datumCilja(s), "2027-06-05", s.goal_date);
+    assert.match(cilj.goalPrompt(s), /matura \(5\. 6\. 2027, že mimo\)$/);
+    assert.equal(obrazec(s).datum, "2027-06-05");
+  }
+  const rocni = { ...SS4, goal: "matura", goal_date: "2027-06-01", goal_reminder: true };
+  assert.equal(cilj.datumCilja(rocni), "2027-06-01");
+  assert.match(cilj.goalPrompt(rocni), /matura \(1\. 6\. 2027, že mimo\)$/);
 });
 
 test("AUDIT-200: tretji predmet NPZ je vezan na šolsko leto (seznam in povezava v vrstici leta)", () => {

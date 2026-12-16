@@ -89,10 +89,15 @@ export function efektivniDatum(s = {}, exam, subject, today = null) {
   if (s.goal === (jeOs(s) ? "npz" : "matura") && validDate(s.goal_date) && !samodejniDatum(s)) return { datum: s.goal_date, uraden: false };
   return { datum: uradniDatum(exam, subject, today), uraden: true };
 }
-// Datum cilja za odštevanje izven strani izpita (»Danes«, gumb in vrstica cilja, inštruktor): shranjeni datum, pri samodejnem
-// cilju maturanta pa uradni dan pisne matematike (efektivniDatum); po izpitu ostane shranjeni datum (»že mimo«).
+// Uradni dan pisne matematike za šolsko leto samodejnega cilja, tudi po izpitu (star 29. 5. 2027 = vrstica 2026/27).
+function samodejniRok(s) {
+  const r = MATURA_ROKI.find((r) => r.MATURA?.MAT === s.goal_date || r.POKLICNA?.MAT === s.goal_date) || (s.goal_date === STARI_PRIVZETI ? MATURA_ROKI.find((r) => r.leto === "2026/27") : null);
+  return r?.MATURA?.MAT || r?.POKLICNA?.MAT || s.goal_date;
+}
+// Datum cilja izven strani izpita (»Danes«, gumb in vrstica cilja, obrazec cilja, inštruktor, tedensko poročilo): shranjeni
+// datum, pri samodejnem cilju maturanta pa uradni dan pisne matematike (efektivniDatum), po izpitu ta dan (»5. 6. 2027, že mimo«).
 export const datumCilja = (s = {}, today = null) =>
-  (samodejniDatum(s) && efektivniDatum(s, "MATURA", "MAT", today).datum) || (validDate(s.goal_date) ? s.goal_date : "");
+  samodejniDatum(s) ? efektivniDatum(s, "MATURA", "MAT", today).datum || samodejniRok(s) : validDate(s.goal_date) ? s.goal_date : "";
 
 // Maturant (j, 20. 11. 2026): 4. letnik srednje šole v Sloveniji pri matematiki ima cilj matura z datumom pisne
 // matematike (AUDIT-194: uradni dan izpita, prej začetek roka 29. 5.; raven ostane v curriculum_level: »4. letnik OR/VR«,
