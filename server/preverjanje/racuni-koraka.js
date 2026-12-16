@@ -9,7 +9,7 @@ import { WRONG_RULES } from "../sodba-koraka.js";
 import { texToText } from "../../public/scan/solvecore.js";
 import { dvoumenZapis, deljenjeDvoumno } from "./naloga.js";
 
-export const racuniKorakaOn = () => process.env.EVKLID_RACUNI_KORAKA === "1";
+export const racuniKorakaOn = () => process.env.EVKLID_RACUNI_KORAKA !== "0";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 function navaden(text) {
