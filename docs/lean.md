@@ -81,8 +81,10 @@ presledkov) v `trditev`, `definicija`, `naloga` (enačba ene naloge), `postopek`
 ob obrazcu napačna (√(a²) = a, vsota geometrijske vrste brez |q| < 1 …): tako zapisane se ne da dokazati, zato ostane
 v imenovalcu kot nedokazana in je na seznamu za popravek generatorja. Pogoj v obrazcu, v besedilu
 naloge ali v njenem okviru (a, n ∈ ℕ; »pozitivna realna«; »graf brez trikotnika«) naredi trditev. Test zavrne neznano vrsto, ključ s presledki, zastarel ključ, dokazan obrazec z vrsto `napacno` in imenovalec MAT,
-ki ni natanko trditve + `napacno` + nerazvrščeni. FIZ in KEM še
-nista razvrščena (vsi njuni obrazci so v imenovalcu).
+ki ni natanko trditve + `napacno` + nerazvrščeni. Pri FIZ in KEM
+(razvrščena 16. 12.) je `definicija` samo kanonična oblika definicije ali naravnega zakona (ρ = m/V, U = R·I, zakon o
+idealnem plinu, Hessov zakon …), ki je v Leanu aksiom; vsaka preureditev (m = ρ·V), kombinacija in posledica (t = √(2h/g),
+razmerja množin iz urejene enačbe) je `trditev`. Ob dvomu velja `trditev` (imenovalec se ne zmanjša).
 
 ## Lekcije (L2)
 
