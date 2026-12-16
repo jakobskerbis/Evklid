@@ -5994,4 +5994,259 @@ export const DODATNE_FIZ_SS = [
       });
     },
   },
+  {
+    // Zrcala in oko (lekcija FIZ-SS-3/zrcala-in-oko): f = r/2 pri vbočenem (zbiralnem), f = −r/2 pri izbočenem (razpršilnem)
+    // zrcalu, razpršilna leča f < 0; 1/f = 1/a + 1/b, b < 0 pri navidezni sliki, S/P = |b|/a; lomnost D = 1/f (f v metrih).
+    id: "dod-fiz-ss-zrcala-oko",
+    topics: ["FIZ-SS-3/zrcala-in-oko"],
+    gen(level, r) {
+      const n = ime(r);
+      const sigd = (x, s = 3) => Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x))));
+      const dec = (x) => Math.min(2, sigd(x)); // 2–3 veljavna mesta, največ dve decimalki
+      const bOf = (f, a) => 1 / (1 / f - 1 / a);
+      const ul = (x, u) => `\\frac{1}{${qty(tx(x), u)}}`; // 1/x z enoto
+      const ulS = (x, u) => (x < 0 ? `-${ul(-x, u)}` : ul(x, u)); // predznak pred ulomkom
+      const ENACBA = "\\frac{1}{f} = \\frac{1}{a} + \\frac{1}{b}";
+      const POV = "\\frac{S}{P} = \\frac{|b|}{a}";
+      const UA = { unitAlternatives: ["D", "1/m", "m-1", "m^-1", "dioptrij"] };
+      const kind = r.pick(["zbiralno", "zbiralno", "izboceno", "leca", "oko", "oko"]);
+
+      if (kind === "oko") {
+        const sub = r.pick(level === 1 ? ["kratko", "recept"] : level === 2 ? ["kratko", "daljno", "recept"] : ["daljno", "daljno", "bliznja"]);
+        const FO = [ENACBA, "D = \\frac{1}{f}"];
+        const BERE = ["knjigo", "časopis", "zemljevid", "recept za kosilo"];
+        if (sub === "kratko") {
+          const d = r.int(4, 40) * 5; // daljna točka v cm (20 … 200)
+          const dm = d / 100;
+          const D = -1 / dm;
+          return T(
+            `${n} ima kratkovidne oči: brez očal ostro vidi le predmete, ki so od oči oddaljeni največ $${d}\\ \\mathrm{cm}$ (daljna točka). Kolikšno lomnost morajo imeti očala, s katerimi bodo ostri tudi zelo oddaljeni predmeti? Razdaljo med očali in očesom zanemari. Zaokroži na dve decimalki.`,
+            num(D, "dpt", 2, [M(-D, "Kratkovidno oko lomi premočno, zato potrebuje razpršilno lečo z negativno lomnostjo."), M(-1 / d, "Razdaljo pretvori v metre, ker je dioptrija enaka 1/m."), M(-dm, "Lomnost je obratna vrednost goriščne razdalje: D = 1/f.")], UA),
+            "Očala morajo zelo oddaljen predmet preslikati v navidezno sliko v daljni točki, na strani predmeta. Razdalje zapiši v metrih.",
+            [`\\text{daljna točka} = ${d}\\ \\mathrm{cm}`],
+            ["D"],
+            FO,
+            [
+              "Očala morajo zelo oddaljen predmet preslikati v daljno točko, na isto stran, kjer je predmet; ta slika je navidezna.",
+              `$\\frac{1}{a} \\approx 0$, $b = ${qty(tx(-dm), "m")}$`,
+              `$D = \\frac{1}{f} = \\frac{1}{a} + \\frac{1}{b} = 0 - ${ul(dm, "m")} ${res(D, 2, "dpt")}$`,
+              "Lomnost je negativna: očala so razpršilna leča.",
+            ],
+          );
+        }
+        if (sub === "recept") {
+          const Dv = -r.int(2, 16) / 4; // −0,5 … −4 dpt
+          const fm = 1 / Dv;
+          const far = -100 / Dv; // cm
+          const alt = roundHalfUp(roundHalfUp(-fm, 2) * 100, 0);
+          return T(
+            `Očala, ki jih nosi ${n}, imajo lomnost $${tx(Dv)}\\ \\mathrm{dpt}$ in so ravno prava za gledanje v daljavo. Kako daleč je daljna točka očesa, torej do katere razdalje so predmeti brez očal še ostri? Razdaljo med očali in očesom zanemari. Rezultat zapiši v cm in zaokroži na celo število.`,
+            num(far, "cm", 0, [M(far / 100, "Rezultat pretvori v centimetre."), M(-far, "Razdalja do daljne točke je pozitivna; negativen je le b navidezne slike."), M(-Dv * 100, "Goriščna razdalja je obratna vrednost lomnosti: f = 1/D, ne D.")], alt !== roundHalfUp(far, 0) ? { alsoAccept: [alt] } : {}),
+            "Očala oddaljen predmet preslikajo v navidezno sliko v daljni točki. Iz lomnosti izračunaj goriščno razdaljo.",
+            [dat("D", tx(Dv), "dpt")],
+            ["\\text{daljna točka}"],
+            FO,
+            [
+              `$f = \\frac{1}{D} = \\frac{1}{${qty(tx(Dv), "m^{-1}")}} ${res(fm, 2, "m")}$`,
+              "Oddaljen predmet ima $\\frac{1}{a} \\approx 0$, zato je $b = f$: navidezna slika na strani predmeta.",
+              `Daljna točka je $|b| ${res(far, 0, "cm")}$ od očesa.`,
+            ],
+          );
+        }
+        if (sub === "daljno") {
+          const dB = r.int(5, 30) * 10; // bližnja točka v cm (50 … 300)
+          let aR = r.pick([25, 25, 25, 30, 35, 40]);
+          if (aR > dB - 20) aR = 25;
+          const D = 100 / aR - 100 / dB;
+          const alt = roundHalfUp(100 / aR, 2) - roundHalfUp(100 / dB, 2);
+          const kaj = r.pick(BERE);
+          const uvod = r.next() < 0.5 ? `${n} ima daljnovidne oči: brez očal ostro vidi le predmete, ki so od oči oddaljeni vsaj $${dB}\\ \\mathrm{cm}$ (bližnja točka).` : `Babica z leti ne vidi več ostro od blizu: bližnja točka njenih oči je $${dB}\\ \\mathrm{cm}$ od oči.`;
+          return T(
+            `${uvod} ${kaj[0].toUpperCase()}${kaj.slice(1)} želi brati na razdalji $${aR}\\ \\mathrm{cm}$. Kolikšno lomnost morajo imeti očala za branje? Razdaljo med očali in očesom zanemari. Zaokroži na dve decimalki.`,
+            num(D, "dpt", 2, [M(100 / aR + 100 / dB, "Slika v bližnji točki je navidezna, zato je b negativen: 1/b odštej."), M(100 / aR, "Očala ne preslikajo besedila v neskončnost, ampak v bližnjo točko."), M(-D, "Daljnovidno oko lomi prešibko, zato potrebuje zbiralno lečo s pozitivno lomnostjo.")], { ...UA, ...(roundHalfUp(alt, 2) !== roundHalfUp(D, 2) ? { alsoAccept: [roundHalfUp(alt, 2)] } : {}) }),
+            "Očala morajo besedilo preslikati v navidezno sliko v bližnji točki, na strani besedila. Razdalje zapiši v metrih.",
+            [`\\text{bližnja točka} = ${dB}\\ \\mathrm{cm}`, dat("a", aR, "cm")],
+            ["D"],
+            FO,
+            [
+              "Očala morajo besedilo preslikati v bližnjo točko, na isto stran, kjer je besedilo; slika je navidezna.",
+              `$a = ${qty(tx(aR / 100), "m")}$, $b = ${qty(tx(-dB / 100), "m")}$`,
+              `$D = \\frac{1}{a} + \\frac{1}{b} = ${ul(aR / 100, "m")} - ${ul(dB / 100, "m")} ${res(D, 2, "dpt")}$`,
+              "Lomnost je pozitivna: očala so zbiralna leča.",
+            ],
+          );
+        }
+        // bliznja: iz lomnosti očal za branje in razdalje branja izračunaj bližnjo točko
+        const aR = r.pick([25, 25, 30, 40]);
+        const Dv = r.int(Math.ceil((100 / aR - 2) * 4), Math.floor((100 / aR - 0.5) * 4)) / 4;
+        const inv = Dv - 100 / aR; // 1/b v m^-1 (< 0)
+        const bm = 1 / inv;
+        const dB = -100 * bm;
+        const alt = roundHalfUp(-100 / roundHalfUp(inv, 2), 0);
+        const kaj = r.pick(BERE);
+        return T(
+          `${n} nosi očala za branje z lomnostjo $${tx(Dv)}\\ \\mathrm{dpt}$. Z njimi ostro bere ${kaj} na razdalji $${aR}\\ \\mathrm{cm}$, ki ${kaj === "knjigo" ? "jo" : "ga"} očala preslikajo ravno v bližnjo točko očesa. Kako daleč od očesa je bližnja točka brez očal? Razdaljo med očali in očesom zanemari. Rezultat zapiši v cm in zaokroži na celo število.`,
+          num(dB, "cm", 0, [M(100 / (Dv + 100 / aR), "Iz 1/f = 1/a + 1/b sledi 1/b = D - 1/a: 1/a odštej od lomnosti."), M(100 / Dv, "Bližnja točka ni goriščna razdalja očal; uporabi enačbo leče z navidezno sliko."), M(dB / 100, "Rezultat pretvori v centimetre.")], alt !== roundHalfUp(dB, 0) ? { alsoAccept: [alt] } : {}),
+          "Očala preslikajo besedilo v navidezno sliko v bližnji točki. Iz enačbe leče izrazi $\\frac{1}{b}$; razdalje zapiši v metrih.",
+          [dat("D", tx(Dv), "dpt"), dat("a", aR, "cm")],
+          ["\\text{bližnja točka}"],
+          [...FO, "\\frac{1}{b} = D - \\frac{1}{a}"],
+          [
+            `$\\frac{1}{b} = D - \\frac{1}{a} = ${qty(tx(Dv), "m^{-1}")} - ${ul(aR / 100, "m")} ${res(inv, 2, "m^{-1}")}$`,
+            `$b ${res(bm, 2, "m")}$: slika je navidezna, na strani besedila.`,
+            `Bližnja točka je $|b| ${res(dB, 0, "cm")}$ od očesa.`,
+          ],
+        );
+      }
+
+      // Zrcala in razpršilna leča: razdalja slike b, višina slike S ali vrsta slike
+      const VZOR = {
+        zbiralno: [
+          { f: [8, 30], real: true, virt: true, P: [2, 8, 0], t: (z, a, P) => `Pri vaji iz optike postavimo svečo${P ? `, visoko $${P}$,` : ""} $${a}$ pred vbočeno (zbiralno) zrcalo ${z}.` },
+          { f: [15, 40], real: false, virt: true, P: [2, 3, 1], t: (z, a, P) => `Kozmetično zrcalo je vbočeno (zbiralno) zrcalo ${z}. ${n} si v njem ogleduje oko${P ? `, visoko $${P}$` : ""}, ki je $${a}$ pred zrcalom.` },
+          { f: [2, 5], real: true, virt: false, aR: [12, 35], P: [18, 24, 0], t: (z, a, P) => `Notranja stran žlice je vbočeno (zbiralno) zrcalo ${z}. Obraz${P ? `, visok $${P}$,` : ""} je $${a}$ pred žlico.` },
+          { f: [20, 60], real: true, virt: false, aR: [150, 400], P: [10, 40, 0], t: (z, a, P) => `Na mizi stoji vbočeno (zbiralno) zrcalo ${z}. Vaza z rožo${P ? `, visoka $${P}$,` : ""} je $${a}$ pred zrcalom.` },
+        ],
+        izboceno: [
+          { u: "m", R: [1.5, 3, 1], a: [5, 25, 0], P: [1.4, 1.6, 1], t: (z, a, P) => `Na nepreglednem ovinku stoji izbočeno (razpršilno) prometno zrcalo ${z}. Avto${P ? `, visok $${P}$,` : ""} je $${a}$ pred zrcalom.` },
+          { u: "cm", R: [3, 5, 0], a: [20, 100, 0], P: [20, 24, 0], t: (z, a, P) => `Zrcalna novoletna kroglica je izbočeno (razpršilno) zrcalo ${z}. Obraz${P ? `, visok $${P}$,` : ""} je $${a}$ pred kroglico.` },
+          { u: "m", R: [0.8, 2, 1], a: [3, 12, 0], P: [1.6, 1.9, 2], t: (z, a, P) => `V trgovini visi varnostno izbočeno (razpršilno) zrcalo ${z}. Kupec${P ? `, visok $${P}$,` : ""} stoji $${a}$ pred zrcalom.` },
+          { u: "m", R: [1.2, 2.5, 1], a: [8, 40, 0], P: [1.4, 1.6, 1], t: (z, a, P) => `Bočno ogledalo avtomobila je izbočeno (razpršilno) zrcalo ${z}. Avto za nami${P ? `, visok $${P}$,` : ""} je $${a}$ od ogledala.` },
+        ],
+        leca: [
+          { f: () => -r.int(8, 30), a: [5, 60, 0], P: [2, 8, 0], t: (z, a, P) => `Pri vaji iz optike postavimo puščico${P ? `, visoko $${P}$,` : ""} $${a}$ pred razpršilno lečo ${z}.` },
+          { f: () => -r.int(5, 20) * 5, a: [20, 150, 0], P: [2, 6, 0], t: (z, a, P) => `Leča kratkovidnih očal je razpršilna, ${z}. ${n} skozi lečo gleda napis${P ? `, visok $${P}$` : ""}, ki je $${a}$ pred lečo.` },
+          { f: () => -r.dec(1, 3, 1), a: [80, 250, 0], P: [160, 190, 0], t: (z, a, P) => `V preprostem modelu je kukalo na vratih ena sama razpršilna leča ${z}. Obiskovalec${P ? `, visok $${P}$,` : ""} stoji $${a}$ pred kukalom.` },
+        ],
+      }[kind];
+      const V = r.pick(VZOR);
+      let ask = r.pick(
+        kind === "zbiralno"
+          ? level === 1 ? ["b", "b", "vrsta"] : level === 2 ? ["b", "S", "vrsta"] : ["S", "S", "vrsta"]
+          : level === 1 ? ["b"] : level === 2 ? ["b", "S"] : ["S"],
+      );
+      const u = V.u || "cm";
+      const zrcalo = kind !== "leca";
+      let f, R, a, z, gF, fKorak, fForm, fAlt, fHint;
+      if (kind === "zbiralno") {
+        f = r.int(V.f[0], V.f[1]);
+        const zR = r.next() < (level === 1 ? 0.5 : level === 2 ? 0.7 : 1);
+        R = 2 * f;
+        const real = V.real && (!V.virt || r.next() < 0.65);
+        for (let i = 0; i < 30; i++) {
+          a = real ? (V.aR ? r.int(V.aR[0], V.aR[1]) : r.int(Math.ceil(1.3 * f), Math.max(Math.ceil(1.3 * f) + 2, Math.round(5 * f)))) : r.int(Math.max(2, Math.ceil(0.3 * f)), Math.floor(0.75 * f));
+          if (Math.abs(a - 2 * f) >= 0.2 * f) break; // brez slike, enako velike kot predmet (vrsta slike)
+        }
+        z = zR ? `s polmerom ukrivljenosti $${qty(tx(R), u)}$` : `z goriščno razdaljo $${qty(tx(f), u)}$`;
+        gF = [zR ? dat("r", tx(R), u) : dat("f", tx(f), u)];
+        fKorak = zR ? [`$f = \\frac{r}{2} = \\frac{${tx(R)}}{2}\\ \\mathrm{${u}} = ${qty(tx(f), u)}$`] : [];
+        fForm = zR ? ["f = \\frac{r}{2}"] : [];
+        fAlt = zR ? [{ f: R, why: "Goriščna razdalja zrcala je polovica polmera ukrivljenosti: f = r/2." }] : [];
+        fHint = zR ? "Najprej izračunaj goriščno razdaljo zrcala iz polmera ukrivljenosti. " : "";
+      } else if (kind === "izboceno") {
+        R = r.dec(V.R[0], V.R[1], V.R[2]);
+        f = -R / 2;
+        a = r.int(V.a[0], V.a[1]);
+        z = `s polmerom ukrivljenosti $${qty(tx(R), u)}$`;
+        gF = [dat("r", tx(R), u)];
+        fKorak = [`Zrcalo je izbočeno (razpršilno), zato je goriščna razdalja negativna: $f = -\\frac{r}{2} = -\\frac{${tx(R)}}{2}\\ \\mathrm{${u}} = ${qty(tx(f), u)}$`];
+        fForm = ["f = -\\frac{r}{2}"];
+        fAlt = [{ f: R / 2, why: "Izbočeno zrcalo je razpršilno, zato ima negativno goriščno razdaljo: f = -r/2." }, { f: -R, why: "Goriščna razdalja je polovica polmera ukrivljenosti: f = -r/2, ne -r." }];
+        fHint = "Najprej izračunaj goriščno razdaljo; izbočeno zrcalo je razpršilno, zato je $f < 0$. ";
+      } else {
+        f = V.f();
+        for (let i = 0; i < 30; i++) {
+          a = r.int(V.a[0], V.a[1]);
+          if (Math.abs(a + f) >= 0.15 * -f) break; // a ni blizu |f| (smiselna tipična napaka s pozitivnim f)
+        }
+        z = `z goriščno razdaljo $${qty(tx(f), u)}$`;
+        gF = [dat("f", tx(f), u)];
+        fKorak = [];
+        fForm = [];
+        fAlt = [{ f: -f, why: "Razpršilna leča ima negativno goriščno razdaljo; vstavi f z negativnim predznakom." }];
+        fHint = "Razpršilna leča ima negativno goriščno razdaljo. ";
+      }
+      const b = bOf(f, a);
+      const db = dec(b);
+      const bR = roundHalfUp(b, db);
+      const m = Math.abs(b) / a;
+      const real = b > 0;
+      if (ask === "vrsta" && Math.abs(m - 1) < 0.05) ask = "b"; // skoraj enako velika slika: brez vprašanja o velikosti
+      const vel = Math.abs(m - 1) < 1e-9 ? "enako velika" : m > 1 ? "povečana" : "pomanjšana";
+      const opis = `${real ? "realna, obrnjena" : "navidezna, pokončna"}, ${vel}`;
+      const lega = real ? "pred zrcalom" : zrcalo ? "za zrcalom" : "pred lečo, na strani predmeta";
+      const kje = zrcalo ? "zrcala" : "leče";
+      const korakB = [
+        ...fKorak,
+        `$\\frac{1}{b} = \\frac{1}{f} - \\frac{1}{a} = ${ulS(f, u)} - ${ul(a, u)}$`,
+        `$b ${res(b, db, u)}$`,
+        `$b ${real ? ">" : "<"} 0$: slika je ${real ? "realna" : "navidezna"}, ${lega}.`,
+      ];
+      const znakWhy =
+        kind === "zbiralno"
+          ? real
+            ? "Realna slika zrcala nastane pred zrcalom, zato je b pozitiven."
+            : "Predmet je bližje od gorišča, zato je slika navidezna, za zrcalom, in b je negativen."
+          : kind === "izboceno"
+            ? "Izbočeno zrcalo da navidezno sliko za zrcalom, zato je b negativen."
+            : "Razpršilna leča da navidezno sliko na strani predmeta, zato je b negativen.";
+      const plusWhy = "Iz 1/f = 1/a + 1/b sledi 1/b = 1/f - 1/a: 1/a odštej, ne prištej.";
+      const bPlus = 1 / (1 / f + 1 / a);
+      const zac = (P) => V.t(z, qty(tx(a), u), P);
+      const baseHint = `${fHint}Iz enačbe ${kje} izrazi $\\frac{1}{b}$`;
+
+      if (ask === "b") {
+        return T(
+          `${zac("")} Kje nastane slika? Izračunaj razdaljo slike $b$ od ${zrcalo ? "temena zrcala" : "leče"}; pri navidezni sliki zapiši $b$ z negativnim predznakom. Rezultat zapiši v ${u} in zaokroži ${dw(db)}.`,
+          num(b, u, db, [...fAlt.map((x) => M(bOf(x.f, a), x.why)), M(-b, znakWhy), M(bPlus, plusWhy)]),
+          `${baseHint}. Pazi na predznake: $f < 0$ pri razpršilni napravi, $b < 0$ pri navidezni sliki.`,
+          [...gF, dat("a", tx(a), u)],
+          ["b"],
+          [...fForm, ENACBA],
+          [...korakB, `Slika je ${opis}.`],
+        );
+      }
+      if (ask === "vrsta") {
+        const OPC = ["realna, obrnjena, pomanjšana", "realna, obrnjena, povečana", "navidezna, pokončna, povečana", "navidezna, pokončna, pomanjšana"];
+        const ok = `${opis[0].toUpperCase()}${opis.slice(1)}`;
+        const zakaj = (o) => {
+          if (o.startsWith("navidezna") && real) return "Predmet je dlje od gorišča, zato se odbiti žarki sekajo pred zrcalom: slika je realna in obrnjena.";
+          if (o.startsWith("realna") && !real) return "Predmet je bližje od gorišča, zato se odbiti žarki razhajajo; sekajo se le njihovi podaljški za zrcalom: slika je navidezna in pokončna.";
+          if (!real) return "Navidezno pomanjšano sliko da izbočeno zrcalo; navidezna slika vbočenega zrcala je povečana.";
+          return m < 1 ? "Predmet je dlje od središča ukrivljenosti (a > r), zato je slika bližje zrcalu in manjša od predmeta." : "Predmet je med goriščem in središčem ukrivljenosti, zato je slika dlje od zrcala kot predmet in večja od njega.";
+        };
+        const wrong = OPC.filter((o) => o !== opis).map((o) => [`${o[0].toUpperCase()}${o.slice(1)}`, zakaj(o)]);
+        return T(
+          `${zac("")} Kakšna je slika?`,
+          choice(r, ok, wrong),
+          `${baseHint}, nato primerjaj $|b|$ z $a$.`,
+          [...gF, dat("a", tx(a), u)],
+          ["\\text{vrsta slike}"],
+          [...fForm, ENACBA, POV],
+          [...korakB, `$\\frac{S}{P} = \\frac{|b|}{a} ${res(m, 2)}$`, `Slika je ${opis}.`],
+        );
+      }
+      // ask === "S": višina slike (v cm)
+      const P = V.P[2] ? r.dec(V.P[0], V.P[1], V.P[2]) : r.int(V.P[0], V.P[1]);
+      const k = u === "m" ? 100 : 1;
+      const SofB = (bb) => ((P * Math.abs(bb)) / a) * k;
+      const S = SofB(b);
+      const dS = dec(S);
+      const S2 = SofB(bR);
+      const extra = roundHalfUp(S2, dS) !== roundHalfUp(S, dS) ? { alsoAccept: [roundHalfUp(S2, dS)] } : {};
+      return T(
+        `${zac(qty(tx(P), u))} Kolikšna je višina slike? Rezultat zapiši v cm in zaokroži ${dw(dS)}.`,
+        num(S, "cm", dS, [M(((P * a) / Math.abs(b)) * k, "Povečavo si obrnil: S/P = |b|/a, ne a/|b|."), ...fAlt.map((x) => M(SofB(bOf(x.f, a)), x.why)), M(SofB(bPlus), plusWhy)], extra),
+        `${baseHint}, nato višino slike iz povečave.`,
+        [...gF, dat("a", tx(a), u), dat("P", tx(P), u)],
+        ["S"],
+        [...fForm, ENACBA, POV],
+        [
+          ...korakB,
+          `$S = P \\cdot \\frac{|b|}{a} = ${tx(P)} \\cdot \\frac{${tx(Math.abs(bR), db)}}{${tx(a)}}\\ \\mathrm{${u}} ${u === "m" ? `${res(S / 100, dS + 2, "m")} = ${qty(tx(roundHalfUp(S, dS), dS), "cm")}` : res(S, dS, "cm")}$`,
+          `Slika je ${opis}.`,
+        ],
+      );
+    },
+  },
 ];
