@@ -130,3 +130,18 @@ test("vsak obrazec in vsaka definicija v lean/Evklid/Generatorji je dobesedno ob
   }
   assert.ok(n > 0);
 });
+
+test("razvrstitev obrazcev generatorjev: le znane vrste, dokazan obrazec ni »napacno«", async () => {
+  const { vrsteObrazcev, VRSTE_OBRAZCEV } = await import("../../scripts/lean-popis.mjs");
+  const vrste = vrsteObrazcev();
+  assert.ok(Object.keys(vrste).length > 1000);
+  for (const [f, v] of Object.entries(vrste)) {
+    assert.ok(VRSTE_OBRAZCEV.includes(v), `${f}: ${v}`);
+    assert.ok(!/\s/.test(f), `ključ brez presledkov: ${f}`);
+  }
+  const fs = await import("node:fs");
+  const mapa = new URL("../../lean/Evklid/Generatorji/", import.meta.url);
+  const src = fs.readdirSync(mapa).filter((f) => f.endsWith(".lean")).map((f) => fs.readFileSync(new URL(f, mapa), "utf8")).join("\n");
+  const { citatiIzLeana } = await import("../../scripts/lean-popis.mjs");
+  for (const f of citatiIzLeana(src).dokazani) assert.notEqual(vrste[f.replace(/\s+/g, "")], "napacno", f);
+});
