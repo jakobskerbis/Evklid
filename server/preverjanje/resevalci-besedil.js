@@ -330,6 +330,9 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
     if (smer && /^[-+]/.test(m[1])) return null;
     if (smer) s = smer * Math.abs(s);
     odstotek = true;
+    // »z 20 % na 25 %«: odgovor v odstotnih točkah (»za 5 %«) je pogost in ga učbeniki ne ločijo dosledno (pregled jedra, PR #1502)
+    const pp = /z\s+(\d+(?:[.,]\d+)?)\s*%\s+na\s+(\d+(?:[.,]\d+)?)\s*%/iu.exec(String(naloga));
+    if (pp && Math.abs(Math.abs(s) - Math.abs(num(pp[2]) - num(pp[1]))) < 1e-9) return null;
     ime = ime || (smer ? "sprememba" : "");
   } else {
     const rc = racun(konec);
@@ -362,6 +365,8 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   const imeOk = (!!ime && !!r.ime && r.ime.test(ime.replace(/\s+/g, " ").trim())) || (r.sprememba && smer !== 0);
   const enotaOk = !!r.enota && r.enota !== "%" && /[a-zA-Z€]/.test(konec.replace(/sqrt|sin|cos|π|pi/g, ""));
   if (!imeOk && !enotaOk) return null;
+  // ime, ki ni vprašana količina (»o = 10 cm«, »p = 10 cm« pri hipotenuzi): učenec trdi drugo količino, brez sodbe (pregled jedra)
+  if (!imeOk && ime && !/^(?:(?:torej|zato|skupaj|rezultat|odgovor|dobim|dobimo|to|tako|in)\s*)*$/iu.test(ime.trim())) return null;
   const segStevil = segs.filter((u) => /\d/.test(u)).length;
   const v = r.v;
   const d = Math.abs(s - v);
@@ -401,6 +406,9 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   // napačnem obrazcu (prostornina), zato ga ne potrdimo
   if (enako && !r.sprememba) {
     const racuni = deli.slice(deli.length > 1 && !/\d/.test(deli[0]) ? 1 : 0);
+    // potrditev le gole končne vrednosti (ime, vrednost, enota), kot pri jedru (verigaOdgovora): napačen račun s pravim
+    // številom (»c = 3² − 4 = 5 cm«, »v = 2·12 = 24 km/h«) ni potrjen; veriga sme dati le napako (pregled jedra, PR #1502)
+    if (racuni.length > 1) return null;
     // račun v verigi mora imeti podpis metode (»c = 3 + 4 − 2 = 5 cm« ni Pitagorov izrek; 32. pregled)
     const podpis = PODPIS[r.opis];
     if (racuni.length > 1 && podpis && !racuni.slice(0, -1).every((dd) => podpis.test(dd))) return null;

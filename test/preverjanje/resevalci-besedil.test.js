@@ -38,8 +38,10 @@ test("napačen rezultat: napačno; pravilen po pravi verigi: pravilno", { skip }
     ["jih uredim: 3, 5, 7, 8, 10, 12. Mediana je 7", "Določi mediano podatkov: 3, 8, 5, 12, 7, 10", "Kaj narediš najprej s podatki?"],
     ["v = (30 + 60)/2 = 45 km/h", "Pot do šole prevoziš s 30 km/h, nazaj (isto pot) s 60 km/h. Kolikšna je povprečna hitrost?", ""],
   ]) assert.equal((await sodi(t, n, p))?.wrong, true, t);
-  assert.equal((await sodi("povprečje je (2+3+3+4+5+5)/6 = 22/6 = 3,67", "Ocene: 2, 3, 3, 4, 5, 5. Izračunaj povprečno oceno."))?.wrong, false);
-  assert.equal((await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°."))?.wrong, false);
+  // pravilna veriga: od pregleda niti jedra (PR #1502) potrdimo le golo končno vrednost, veriga ostane brez sodbe
+  assert.equal(await sodi("povprečje je (2+3+3+4+5+5)/6 = 22/6 = 3,67", "Ocene: 2, 3, 3, 4, 5, 5. Izračunaj povprečno oceno."), null);
+  assert.equal(await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°."), null);
+  assert.equal((await sodi("S = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°."))?.wrong, false);
 });
 
 test("vmesni rezultat, vprašanje po delu, zaokrožitev, vzorčni odklon, pravo število po napačnem obrazcu: brez sodbe", { skip }, async () => {
@@ -67,7 +69,7 @@ test("33. pregled: pogoj z besedami, dodatna poved, ena pot, napačna metoda: br
   ]) assert.equal(resiBesedilo(n), null, n);
   assert.equal(await sodi("Me = (1 + 9)/2 = 5", "Izračunaj mediano podatkov: 3, 7, 1, 9, 5."), null);
   assert.equal(await sodi("x̄ = (2 + 8)/2 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."), null);
-  assert.equal((await sodi("x̄ = (2 + 4 + 6 + 8)/4 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."))?.status, "pravilno");
+  assert.equal(await sodi("x̄ = (2 + 4 + 6 + 8)/4 = 5", "Izračunaj povprečje podatkov: 2, 4, 6, 8."), null);
 });
 
 test("34. pregled: tisočice v nalogi, namig o vmesni količini, druga enota: brez sodbe", { skip }, async () => {
@@ -107,7 +109,7 @@ test("41. pregled: inštruktor opisno spremeni podatke, količina z besedo v nal
   assert.equal(await sodi("v = 48 km/h", h, "Zdaj pa naj se vrne z dvakrat večjo hitrostjo. Kaj dobiš?"), null);
   assert.equal(await sodi("cena = 4,5 €", "Pol kilograma sira stane 6 €. Cena se zniža za 25 %. Koliko stane kilogram zdaj?"), null);
   assert.equal(await sodi("30 €", "Paket petih zvezkov stane 40 €. Cena se zniža za 25 %. Koliko stane zvezek zdaj?"), null);
-  assert.equal((await sodi("S = 1/2 * 6 * 8 * sin 30 = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°.", "Kateri obrazec za ploščino uporabiš, ko poznaš dve stranici in vmesni kot?"))?.status, "pravilno");
+  assert.equal((await sodi("S = 12 cm^2", "Izračunaj ploščino trikotnika s stranicama 6 cm in 8 cm, ki oklepata kot 30°.", "Kateri obrazec za ploščino uporabiš, ko poznaš dve stranici in vmesni kot?"))?.status, "pravilno");
 });
 
 test("42. pregled: količina z besedo »dvanajst« v nalogi o odstotkih: brez sodbe", { skip }, async () => {
@@ -118,4 +120,17 @@ test("42. pregled: količina z besedo »dvanajst« v nalogi o odstotkih: brez so
 test("44. pregled: »stane 20 € več«, »spet«: brez sodbe", { skip }, async () => {
   assert.equal(await sodi("Cena = 16 €", "Po podražitvi za 25 % stane kolo 20 € več. Koliko je stalo prej?"), null);
   assert.equal(await sodi("cena = 25,60 €", "Majica stane 40 €. Cena se zniža za 20 %, čez teden spet. Koliko stane zdaj?"), null);
+});
+
+test("pregled niti jedra (PR #1502): veriga ni potrjena, drugo ime ni potrjeno, odstotne točke brez sodbe", { skip }, async () => {
+  const hip = "Kateti pravokotnega trikotnika merita 3 cm in 4 cm. Koliko meri hipotenuza?";
+  for (const t of ["c = 3² − 4 = 5 cm", "c = 2² + 1 = 5 cm"]) assert.notEqual((await sodi(t, hip))?.status, "pravilno", t);
+  assert.notEqual((await sodi("v = 2·12 = 24 km/h", "Pot do šole prevoziš s 20 km/h, nazaj (isto pot) s 30 km/h. Kolikšna je povprečna hitrost?"))?.status, "pravilno");
+  const hip2 = "Kateti pravokotnega trikotnika merita 6 cm in 8 cm. Koliko meri hipotenuza?";
+  for (const t of ["o = 10 cm", "p = 10 cm"]) assert.equal(await sodi(t, hip2), null, t);
+  // gola končna vrednost z imenom ali enoto ostane potrjena
+  assert.equal((await sodi("c = 10 cm", hip2))?.status, "pravilno");
+  assert.equal((await sodi("10 cm", hip2))?.status, "pravilno");
+  assert.equal((await sodi("Torej je 10 cm.", hip2))?.status, "pravilno");
+  assert.equal(await sodi("Zvišala se je za 5 %.", "Cena se je zvišala z 20 % na 25 %. Za koliko odstotkov se je zvišala?"), null);
 });

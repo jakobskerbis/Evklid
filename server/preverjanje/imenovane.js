@@ -194,6 +194,7 @@ function resnica(ime, ctx) {
 // rezultata. Zato sodimo le, ko inštruktorjevo zadnje vprašanje ali (ob splošnem vprašanju) naloga sprašuje prav po njej.
 
 const norm = (s) => navaden(s).replace(/\s+/g, "").replace(/\\prime|’/g, "'").replace(/_\{?(\d+)\}?/g, "$1").replace(/\\left|\\right/g, "");
+const indeksRe = (vzorec, n, sicer) => ({ test: (t) => sicer.test(t) || [...String(t).matchAll(vzorec)].some((x) => (x[1] || x[2]) === n) });
 function kljuc(ime) {
   const i = ime.replace(/\s+/g, "");
   let m;
@@ -202,8 +203,9 @@ function kljuc(ime) {
   if (/^[fgh]\(-x\)$/.test(i)) return { re: /\(-x\)|sod|lih/iu };
   if (/^[fgh]'{0,2}\(-?[\d.,/]+\)$/.test(i)) return { tocno: true };
   if (i === "D") return { re: /diskriminant|(?<![a-zA-Z])D(?![a-zA-Z])/u };
-  if ((m = /^a(\d+)$/.exec(i.replace(/_\{?|\}/g, "")))) return { re: new RegExp(`(?<![a-zA-Z])a_?\\{?${m[1]}(?!\\d)|${m[1]}\\.\\s*člen|splošn\\p{L}* člen`, "iu") };
-  if ((m = /^[sS](\d+)$/.exec(i.replace(/_\{?|\}/g, "")))) return { re: new RegExp(`(?<![a-zA-Z])[sS]_?\\{?${m[1]}(?!\\d)|vsot`, "iu") };
+  // indeks iz besedila primerjamo kot število, brez regularnega izraza iz vnosa (CodeQL: regex injection)
+  if ((m = /^a(\d+)$/.exec(i.replace(/_\{?|\}/g, "")))) return { re: indeksRe(/(?<![a-zA-Z])a_?\{?(\d+)(?!\d)|(\d+)\.\s*člen/giu, m[1], /splošn\p{L}* člen/iu) };
+  if ((m = /^[sS](\d+)$/.exec(i.replace(/_\{?|\}/g, "")))) return { re: indeksRe(/(?<![a-zA-Z])[sS]_?\{?(\d+)(?!\d)/giu, m[1], /vsot/iu) };
   if (/^\|[a-z]\|$/.test(i)) return { re: /dolžin|\|[a-z]\||norm/iu };
   if (/^\|[A-Z]{2}\||^d\(/.test(i) || i === "d") return { re: /razdalj/iu };
   if (/^[a-z][·*][a-z]$/.test(i)) return { re: /skalarn/iu };
