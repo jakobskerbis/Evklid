@@ -1322,6 +1322,16 @@ example := odvod_ln 2 (by norm_num)
 example := odvod_1_x 2 (by norm_num)
 example := odvod_korena 4 (by norm_num)
 example := ekstrem_drugi_odvod (fun _ => 0) 0 continuousAt_const (by simp)
+private lemma drugi_odvod_kvadrata (c : ℝ) : deriv (deriv (fun x : ℝ => c * x ^ 2)) = fun _ => 2 * c := by
+  have h1 : deriv (fun x : ℝ => c * x ^ 2) = fun x => c * (2 * x) := by
+    funext x; simp
+  rw [h1]; funext x
+  have : (fun x : ℝ => c * (2 * x)) = fun x => (2 * c) * x := by funext y; ring
+  rw [this]; simp
+example : IsLocalMin (fun x : ℝ => 1 * x ^ 2) 0 :=
+  (ekstrem_drugi_odvod (fun x => 1 * x ^ 2) 0 (by fun_prop) (by simp)).1 (by rw [drugi_odvod_kvadrata]; norm_num)
+example : IsLocalMax (fun x : ℝ => -1 * x ^ 2) 0 :=
+  (ekstrem_drugi_odvod (fun x => -1 * x ^ 2) 0 (by fun_prop) (by simp)).2 (by rw [drugi_odvod_kvadrata]; norm_num)
 example := konveksna (fun x => x ^ 2) Set.univ convex_univ (Continuous.continuousOn (continuous_pow 2))
   (fun x _ => by norm_num [Finset.prod_range_succ])
 example := konkavna (fun x => -x ^ 2) Set.univ convex_univ (Continuous.continuousOn (continuous_pow 2).neg)

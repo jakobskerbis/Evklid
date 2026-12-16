@@ -259,12 +259,10 @@ theorem vzporedna_vezava (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) : 1 / (a * b 
 
 /-- Cela eksponenta, a ≠ 0.
 obrazec: »a^m : a^n = a^{m - n}«
-obrazec: »a^{m} : a^{n} = a^{m - n}«
-obrazec: »\dfrac{x^m}{x^n} = x^{m - n}« -/
+obrazec: »a^{m} : a^{n} = a^{m - n}« -/
 theorem kolicnik_potenc (a : ℝ) (ha : a ≠ 0) (m n : ℤ) : a ^ m / a ^ n = a ^ (m - n) := (zpow_sub₀ ha m n).symm
 
 /-- Cela eksponenta, a ≠ 0.
-obrazec: »x^m \cdot x^n = x^{m + n}«
 obrazec: »a^{m} \cdot a^{n} = a^{m + n}« -/
 theorem produkt_potenc (a : ℝ) (ha : a ≠ 0) (m n : ℤ) : a ^ m * a ^ n = a ^ (m + n) := (zpow_add₀ ha m n).symm
 
@@ -274,10 +272,22 @@ theorem produkt_in_kolicnik_potenc (a : ℝ) (ha : a ≠ 0) (m n : ℤ) :
   ⟨(zpow_add₀ ha m n).symm, (zpow_sub₀ ha m n).symm⟩
 
 /-- Cela eksponenta.
-obrazec: »\left(a^{m}\right)^{n} = a^{m \cdot n}«
+obrazec: »\left(a^{m}\right)^{n} = a^{m \cdot n}« -/
+theorem potenca_potence (a : ℝ) (m n : ℤ) : (a ^ m) ^ n = a ^ (m * n) := (zpow_mul a m n).symm
+
+/-- Realna (tudi ulomljena) eksponenta, x > 0: generatorji jih kažejo pri racionalnih eksponentih in
+eksponentnih enačbah (x^{3/2}, 4^{x+2}).
+obrazec: »\dfrac{x^m}{x^n} = x^{m - n}«
+obrazec: »x^m \cdot x^n = x^{m + n}« -/
+theorem produkt_in_kolicnik_realnih_potenc (x : ℝ) (hx : 0 < x) (m n : ℝ) :
+    x ^ m * x ^ n = x ^ (m + n) ∧ x ^ m / x ^ n = x ^ (m - n) :=
+  ⟨(rpow_add hx m n).symm, (rpow_sub hx m n).symm⟩
+
+/-- Realna eksponenta, x ≥ 0 (pri racionalnih eksponentih in eksponentnih enačbah).
 obrazec: »(a^m)^n = a^{mn}«
 obrazec: »(x^{m})^{n} = x^{mn}« -/
-theorem potenca_potence (a : ℝ) (m n : ℤ) : (a ^ m) ^ n = a ^ (m * n) := (zpow_mul a m n).symm
+theorem potenca_realne_potence (x : ℝ) (hx : 0 ≤ x) (m n : ℝ) : (x ^ m) ^ n = x ^ (m * n) :=
+  (rpow_mul hx m n).symm
 
 /-- obrazec: »(a \cdot b)^{n} = a^{n} \cdot b^{n}« -/
 theorem potenca_produkta (a b : ℝ) (n : ℤ) : (a * b) ^ n = a ^ n * b ^ n := mul_zpow a b n
@@ -1231,6 +1241,8 @@ example := vzporedna_vezava 2 3 (by norm_num) (by norm_num)
 example := kolicnik_potenc 2 (by norm_num) 3 1
 example := produkt_potenc 2 (by norm_num) 3 1
 example := produkt_in_kolicnik_potenc 2 (by norm_num) 3 1
+example := produkt_in_kolicnik_realnih_potenc 2 (by norm_num) (3 / 2) (1 / 4)
+example := potenca_realne_potence 125 (by norm_num) (3 / 2) (2 / 3)
 example := potenca_vsote 2 (by norm_num) 1 1
 example := potenca_vsote' 2 (by norm_num) 1 1
 example := potenca_razlike 2 (by norm_num) 3 1
@@ -1281,6 +1293,7 @@ example := razcep_kvadratne 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_nu
 example := razcep_normirane (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 0
 example := temenska_oblika 1 (-3) 2 0 (by norm_num)
 example := teme_parabole 1 (-2) 1 1 0 (by norm_num) (by norm_num) (by norm_num)
+example := (teme_parabole (-1) 2 0 1 1 (by norm_num) (by norm_num) (by norm_num)).2.2.2 (by norm_num)
 example := teme_vrednost 1 (-3) 2 (by norm_num)
 example := teme_med_niclama 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := pozitivna_kvadratna 1 0 1 (by norm_num) (by norm_num) 0
