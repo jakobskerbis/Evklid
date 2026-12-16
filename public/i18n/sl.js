@@ -1242,7 +1242,7 @@ export default {
   "ready.officialMatura": "začetek spomladanskega roka mature (uradni koledar)",
   // ready.officialMatura ni več v uporabi (AUDIT-194: kartica kaže dan pisnega izpita); ostane, ker ga imajo zamrznjeni jeziki.
   "ready.officialPisni": "uradni datum pisnega izpita (koledar RIC)",
-  "ready.officialTretji": "uradni datum NPZ, če je ta predmet tretji predmet na tvoji šoli",
+  "ready.officialTretji": "uradni datum NPZ, če ga tvoja šola preverja kot tretji predmet",
   "ready.tretjiList": "seznam šol",
   "ready.saved": "Datum izpita je shranjen.",
   "pp.title": "Pretekle pole",

@@ -484,7 +484,7 @@ export class Store {
     return row ? parseStudent(row) : null;
   }
   createStudent(name, settings = DEFAULT_SETTINGS) {
-    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z datumom roka (public/goal-data.js);
+    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z dnem pisne matematike (public/goal-data.js);
     // z izbranim ciljem je odločitev že sprejeta, zato mu Učna pot ponudbe ne pokaže.
     const izbran = settings?.goal !== undefined;
     let s = normalizeSettings(settings || {});

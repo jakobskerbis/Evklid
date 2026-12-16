@@ -15,7 +15,7 @@ import { accountsOn, accountStatus } from "./account.js";
 import { povabiPoUspehu } from "./povabi.js";
 import { SUBJECT_NAMES } from "./programs.js";
 import { jeOs, TRACK, stopnja } from "./stopnja.js";
-import { validDate, uradniDatum, samodejniDatum, tretjiSeznam } from "./goal-data.js";
+import { validDate, efektivniDatum, tretjiSeznam } from "./goal-data.js";
 import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, paperLabel } from "./exam-papers.js";
 import { levelLabel } from "./level-picker.js";
 import { fmtDate, countdown } from "./goal.js";
@@ -834,11 +834,11 @@ const siGoal = () => (jeOs(state.student?.settings) ? "npz" : "matura");
 function readinessHtml(c) {
   const s = state.student.settings;
   const r = c.readiness || { percent: 0, weakest: [] };
-  // Brez lastnega datuma velja uradni datum izpita (goal-data.js uradniDatum), dokler učenec ne shrani svojega. Samodejni
-  // cilj maturanta (datum pisne matematike, samodejniDatum) ni lasten rok: vsak predmet pokaže svoj uradni dan (AUDIT-194).
-  const own = s.goal === siGoal() && validDate(s.goal_date) && !samodejniDatum(s) ? s.goal_date : "";
-  const official = own ? "" : uradniDatum(c.exam, c.subject);
-  const date = own || official;
+  // Brez lastnega datuma velja uradni datum izpita, dokler učenec ne shrani svojega. Samodejni cilj maturanta ni lasten
+  // rok: vsak predmet pokaže svoj uradni dan (AUDIT-194). Isti izračun kot »Danes« in inštruktor (goal-data.js efektivniDatum).
+  const e = efektivniDatum(s, c.exam, c.subject);
+  const date = e.datum;
+  const official = e.uraden ? date : "";
   // Tretji predmet NPZ velja le na dodeljenih šolah: pogojna oznaka s povezavo na seznam (AUDIT-200).
   const seznam = official ? tretjiSeznam(c.exam, c.subject) : "";
   const officialNote = seznam

@@ -1,4 +1,4 @@
-import { jeFaks, jeSs } from "./stopnja.js";
+import { jeFaks, jeSs, jeOs } from "./stopnja.js";
 // Cilj učenca (NPZ, matura, tekmovanje, izpit …) in neobvezni datum. Vpraša se enkrat ob novem profilu,
 // spremeni ali izbriše se v Nastavitvah. Brez DOM: uporabljata ga strežnik (prompt, opomnik) in odjemalec.
 
@@ -39,10 +39,17 @@ export function daysUntil(date, today = null) {
 export const MATURA_ROKI = [{ leto: "2026/27", MATURA: { MAT: "2027-06-05", BIO: "2027-06-14", FIZ: "2027-06-16", KEM: "2027-06-18" }, POKLICNA: { MAT: "2027-06-05" } }];
 // Pisna matematika splošne mature od danes naprej ali "" (za tisto leto datuma še ni): privzeti cilj maturanta (privzetiCilj).
 export const maturaDatum = (today = null) => uradniDatum("MATURA", "MAT", today);
-// Datum cilja »matura«, ki je enak uradnemu datumu pisne matematike (tak je samodejni cilj privzetiCilj), pomeni izpit sam,
-// ne lastnega roka priprave: kartica Pripravljenost pri drugem predmetu tedaj pokaže uradni datum tistega predmeta.
-// Starih shranjenih 29. 5. 2027 (prejšnji privzeti datum) ne štejemo sem, ker iz nastavitev ni razvidno, ali so ročni.
-export const samodejniDatum = (s = {}) => s.goal === "matura" && MATURA_ROKI.some((r) => r.MATURA.MAT === s.goal_date || r.POKLICNA.MAT === s.goal_date);
+// Prejšnji samodejni datum mature (začetek roka, do AUDIT-194). Shranjena vrednost se nikoli ne prepiše.
+const STARI_PRIVZETI = "2027-05-29";
+// Datum cilja »matura«, ki ga je vpisala aplikacija (privzetiCilj), pomeni izpit sam, ne lastnega roka priprave: kartica
+// Pripravljenost, »Danes« in inštruktor tedaj pokažejo uradni dan izpita (efektivniDatum). Tak je datum, enak uradnemu
+// dnevu pisne matematike; tudi ročno izbran 5. 6. 2027 šteje sem (je dan izpita), zato pri BIO/FIZ/KEM kartica pokaže
+// njihov uradni dan, shranjeni datum pa ostane. Star samodejni 29. 5. 2027 šteje le z izklopljenim opomnikom (tako ga je
+// shranil privzetiCilj); z vklopljenim opomnikom ali drug datum je učenčev lasten.
+export const samodejniDatum = (s = {}) =>
+  s.goal === "matura" &&
+  validDate(s.goal_date) &&
+  (MATURA_ROKI.some((r) => r.MATURA?.MAT === s.goal_date || r.POKLICNA?.MAT === s.goal_date) || (s.goal_date === STARI_PRIVZETI && s.goal_reminder === false));
 
 // NPZ po koledarju RIC (ric.si, »Koledar NPZ«): matematika za 6. in 9. razred, tretji predmet 9. razreda. Tretji predmet
 // minister vsako šolsko leto določi vsaki šoli posebej (AUDIT-200; 2026/27: sklep na gov.si 1. 9. 2026 – DKE, fizika,
@@ -76,6 +83,16 @@ export function uradniDatum(exam, subject, today = null) {
 }
 // Datum tretjega predmeta NPZ velja le na šolah, ki jim ga je minister dodelil: povezava na seznam šol ali "".
 export const tretjiSeznam = (exam, subject, today = null) => npzRok(exam, subject, today)?.[1] || "";
+// Datum izpita za odštevanje, skupen kartici Pripravljenost, »Danes« in inštruktorju: učenčev lasten datum cilja šole (NPZ
+// v OŠ, matura v SŠ) ali, brez njega oziroma pri samodejnem cilju, uradni dan izpita predmeta. { datum, uraden } (datum "" = ni).
+export function efektivniDatum(s = {}, exam, subject, today = null) {
+  if (s.goal === (jeOs(s) ? "npz" : "matura") && validDate(s.goal_date) && !samodejniDatum(s)) return { datum: s.goal_date, uraden: false };
+  return { datum: uradniDatum(exam, subject, today), uraden: true };
+}
+// Datum cilja za odštevanje izven strani izpita (»Danes«, gumb in vrstica cilja, inštruktor): shranjeni datum, pri samodejnem
+// cilju maturanta pa uradni dan pisne matematike (efektivniDatum); po izpitu ostane shranjeni datum (»že mimo«).
+export const datumCilja = (s = {}, today = null) =>
+  (samodejniDatum(s) && efektivniDatum(s, "MATURA", "MAT", today).datum) || (validDate(s.goal_date) ? s.goal_date : "");
 
 // Maturant (j, 20. 11. 2026): 4. letnik srednje šole v Sloveniji pri matematiki ima cilj matura z datumom pisne
 // matematike (AUDIT-194: uradni dan izpita, prej začetek roka 29. 5.; raven ostane v curriculum_level: »4. letnik OR/VR«,
@@ -105,8 +122,9 @@ const NAMES_SL = { sprotno: "sprotno učenje", test: "test v šoli", npz: "NPZ",
 export function goalPrompt(settings = {}, today = null) {
   const g = GOALS.includes(settings.goal) ? settings.goal : DEFAULT_GOAL;
   if (g === DEFAULT_GOAL && !validDate(settings.goal_date)) return "";
-  const n = daysUntil(settings.goal_date, today);
-  const when = n === null ? "" : n < 0 ? ` (${fmtDateSl(settings.goal_date)}, že mimo)` : ` (${fmtDateSl(settings.goal_date)}, še ${n} dni)`;
+  const date = datumCilja(settings, today);
+  const n = daysUntil(date, today);
+  const when = n === null ? "" : n < 0 ? ` (${fmtDateSl(date)}, že mimo)` : ` (${fmtDateSl(date)}, še ${n} dni)`;
   return `; cilj učenca: ${NAMES_SL[g]}${when}`;
 }
 

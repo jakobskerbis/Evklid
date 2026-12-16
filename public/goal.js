@@ -4,7 +4,7 @@
 import { t, locale } from "./i18n-osnova.js";
 import { icon } from "./icons.js";
 import { odstevanje } from "./zacetna.js";
-import { goalsFor, daysUntil, validDate, DEFAULT_GOAL, hasGoal, privzetiCilj, ciljObrazca, OPOMNIK_URA } from "./goal-data.js";
+import { goalsFor, daysUntil, validDate, DEFAULT_GOAL, hasGoal, privzetiCilj, ciljObrazca, OPOMNIK_URA, datumCilja } from "./goal-data.js";
 import { celDatum, zdruzi } from "./datum.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -23,10 +23,12 @@ export function fmtDate(s) {
 // »še 215 dni« / »danes« / »datum je že mimo« / "" brez datuma (public/zacetna.js, skupno s kartico »Danes«)
 export const countdown = (date) => odstevanje(t, date);
 
-// Kratek napis za vrstico in zgornjo vrstico: »Matura · 1. 6. 2027 · še 215 dni«
+// Kratek napis za vrstico in zgornjo vrstico: »Matura · 1. 6. 2027 · še 215 dni« (samodejni cilj maturanta: uradni dan
+// izpita, goal-data.js datumCilja, kot kartica »Danes«).
 export function goalSummary(settings = {}) {
   const parts = [goalName(settings.goal)];
-  if (validDate(settings.goal_date)) parts.push(fmtDate(settings.goal_date), countdown(settings.goal_date));
+  const date = datumCilja(settings);
+  if (date) parts.push(fmtDate(date), countdown(date));
   return zdruzi(parts);
 }
 export { hasGoal }; // public/goal-data.js (tudi strežnik: server/jedro/pot-takoj.js)
@@ -118,7 +120,7 @@ export function readGoalFields(box) {
 // brezDni: brez »še N dni« (na Učni poti pri cilju matura odštevanje že kaže kartica »Danes«; j, 20. 11. 2026).
 export function goalLineHtml(student, levelText = "", brezDni = false) {
   const s = student?.settings || {};
-  const sum = brezDni ? zdruzi([goalName(s.goal), fmtDate(s.goal_date)]) : goalSummary(s);
+  const sum = brezDni ? zdruzi([goalName(s.goal), fmtDate(datumCilja(s))]) : goalSummary(s);
   const parts = zdruzi([levelText, sum]);
   return `<span class="gl-ic" aria-hidden="true">${icon("target")}</span><span class="gl-text">${esc(parts)}</span>
     <button type="button" class="text-btn gl-edit" data-view="settings" data-goal-edit>${esc(t("goal.change"))}</button>`;
@@ -163,7 +165,7 @@ export function reminderCardHtml(student, { preview = false } = {}) {
 }
 
 // Cilj v obrazcu ob prvem zagonu (app.js onboard). Dokler cilja ne izbere sam, velja privzeti cilj šole (4. letnik SŠ:
-// matura z datumom roka, goal-data.js privzetiCilj) in obrazec ga ne pošlje: strežnik ga določi po istem pravilu
+// matura z dnem pisne matematike, goal-data.js privzetiCilj) in obrazec ga ne pošlje: strežnik ga določi po istem pravilu
 // (server/db.js createStudent). read() vrne polja za POST, draw() izriše znova ob spremembi šole ali letnika.
 export function onbGoal(box, f) {
   let touched = false;
