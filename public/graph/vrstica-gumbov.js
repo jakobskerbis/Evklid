@@ -4,21 +4,31 @@
 // graf. Merjenje je v rAF (ne v klicu ResizeObserver, AUDIT-171), širina vrstice od razreda ni odvisna, zato ni zanke.
 const stanje = new WeakMap();
 
+// Klic iz refresh() (vsak korak predvajanja drsnikov): ponovno merjenje le, ko se pokaže ali skrije »Predvajaj vse«;
+// širino in pisave pokrivata ResizeObserver in document.fonts (pregled: 484 namesto 121 postavitev v 2 s predvajanja).
 export function prilagodiVrstico(bar) {
   if (!bar) return;
-  if (!stanje.has(bar)) {
-    stanje.set(bar, { cakam: 0, sirina: -1 });
+  const kljuc = !!bar.querySelector(".gc-playall")?.hidden;
+  const s = stanje.get(bar);
+  if (s) {
+    if (s.kljuc === kljuc) return;
+    s.kljuc = kljuc;
+  } else {
+    stanje.set(bar, { cakam: 0, sirina: -1, kljuc });
     if (typeof ResizeObserver === "function") {
       new ResizeObserver((e) => {
-        const s = stanje.get(bar);
+        const st = stanje.get(bar);
         const w = Math.round(e[0].contentRect.width);
-        if (w !== s.sirina) {
-          s.sirina = w;
+        if (w !== st.sirina) {
+          st.sirina = w;
           nacrtuj(bar);
         }
       }).observe(bar);
     }
-    globalThis.document?.fonts?.ready?.then(() => nacrtuj(bar)); // širina napisov je znana šele s pisavo
+    // širina napisov je znana šele s pisavo; tudi pisava, ki se naloži kasneje
+    const pisave = globalThis.document?.fonts;
+    pisave?.ready?.then(() => nacrtuj(bar));
+    pisave?.addEventListener?.("loadingdone", () => nacrtuj(bar));
   }
   nacrtuj(bar);
 }
