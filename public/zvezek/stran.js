@@ -700,7 +700,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         // zapis po kvadratkih (evklid.js izrisiRacun): vse njegove vrstice (dataset.vrh, vis)
         const vis = p.vrsta === "racun" ? Number(el?.dataset.vis) || 0 : 0;
         // namig: skrit element nima višine, zato velikodušna ocena (do 8 vrstic)
-        const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : vis || (p.v || 24) * 2.1;
+        // natisnjen zapis (funkcija 31): višina izrisa (sistem v več vrsticah), sicer ena vrstica KaTeX
+        const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : p.vrsta === "tisk" ? el?.offsetHeight || p.v * 1.3 : vis || (p.v || 24) * 2.1;
         const top = vrh + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
         const vidno = top + h >= y0 - 50 && top <= y1 + 50;
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
@@ -726,7 +727,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
   // okvirni(p): modul zgoraj
   function vPredmetu(p, x, y, rob, { tesno = false } = {}) {
-    if (skrito) return false;
+    if (skrito && p.vrsta !== "tisk") return false;
     const el = elementi.get(p);
     const w = okvirni(p) ? p.w : (el?.offsetWidth || 80);
     // rezultat je v pisavi roke 1,32-krat večji od p.v (zvezek.css)
@@ -739,7 +740,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const top = Number(el.dataset.vrh) - u;
       return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + vis + 2 * u + rob;
     }
-    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" || p.vrsta === "povezava" ? p.v : (p.v || 24) * (tesno ? 1.05 : 2.1);
+    const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 4 : p.vrsta === "oznaka" || p.vrsta === "povezava" ? p.v : p.vrsta === "tisk" ? (el?.offsetHeight || p.v * 1.3) * (tesno ? 0.85 : 1) : (p.v || 24) * (tesno ? 1.05 : 2.1);
     const top = okvirni(p) ? p.y : p.y - h / 2;
     return x >= p.x - rob && x <= p.x + w + rob && y >= top - rob && y <= top + h + rob;
   }
@@ -789,7 +790,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       for (const o of v.pDodani || []) q.push(o);
     }
     // skriti Evklidovi zapisi: ob spremembi predmeta (razveljavi, ponovi) se pokažejo, da se nič ne zgodi nevidno
-    if (skrito && ((v.pDodani || []).length || (v.pOdstranjeni || []).length)) obPokaziPredmete();
+    if (skrito && [...(v.pDodani || []), ...(v.pOdstranjeni || []).map(([, o]) => o)].some((o) => o.vrsta !== "tisk")) obPokaziPredmete();
     pocistiIzbor();
     narisi();
     obSpremembi(v.stran);
@@ -1617,13 +1618,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     skrijPredmete(da) {
       skrito = !!da;
-      plastPredmetov.hidden = skrito;
+      // natisnjen zapis (funkcija 31) je učenčev, ne Evklidov: ostane viden (zvezek.css .zv-skriti)
+      plastPredmetov.classList.toggle("zv-skriti", skrito);
       return skrito;
     },
     dodajPredmet(i, p) {
       const st = strani[i];
       if (!st) return;
-      if (skrito && p.vrsta !== "oznaka" && p.vrsta !== "povezava") obPokaziPredmete(); // oznaka in povezava ne razkrijeta skritih Evklidovih zapisov
+      if (skrito && p.vrsta !== "oznaka" && p.vrsta !== "povezava" && p.vrsta !== "tisk") obPokaziPredmete(); // oznaka in povezava ne razkrijeta skritih Evklidovih zapisov
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
       narisi();
@@ -1640,7 +1642,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       obSpremembi(st);
     },
     zamenjajPredmet(star, nov) {
-      if (skrito) obPokaziPredmete();
+      if (skrito && nov.vrsta !== "tisk") obPokaziPredmete();
       const st = strani.find((s) => s.predmeti.includes(star));
       if (!st) return;
       const k = st.predmeti.indexOf(star);
@@ -1649,6 +1651,21 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [nov], pOdstranjeni: [[k, star]] });
       narisi();
       obSpremembi(st);
+    },
+    // Pretvori rokopis (funkcija 31): poteze rokopisa na strani i zamenjajo predmeti ps (en ali več); en korak
+    // zgodovine (Razveljavi vrne rokopis). Poteze, ki jih na strani ni več, se preskočijo. Vrne število odstranjenih.
+    zamenjajPotezeSPredmetom(i, stare, ps) {
+      const st = strani[i];
+      if (!st) return 0;
+      prekliciVlek();
+      const odstranjene = stare.map((s) => [st.poteze.indexOf(s), s]).filter(([k]) => k >= 0).sort((a, b) => a[0] - b[0]);
+      for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
+      st.predmeti.push(...ps);
+      zapisi({ stran: st, dodane: [], odstranjene, pDodani: [...ps], pOdstranjeni: [] });
+      if (izbor?.i === i && izbor.poteze.some((s) => stare.includes(s))) pocistiIzbor();
+      narisi();
+      obSpremembi(st);
+      return odstranjene.length;
     },
     odstraniPredmet(p) {
       const st = strani.find((s) => s.predmeti.includes(p));

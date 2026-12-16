@@ -1,0 +1,1183 @@
+{
+ "prej-300-1": {
+  "nastavitve": {
+   "ucencev": 300,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 30,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": false,
+   "ip": "razlicni",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/tmp/vu/prej",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 207.9,
+  "zanka": {
+   "p50": 0.2,
+   "p99": 75.7,
+   "max": 800.5
+  },
+  "cpuStreznikaPct": 20.4,
+  "najvecRssMB": 255.3,
+  "kopicaMB": 117.9,
+  "cgNajvecMB": 309.7,
+  "oom": 0,
+  "duseniS": 18.8,
+  "vrste": [
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 519,
+    "ok": 519,
+    "p50": 70,
+    "p95": 363,
+    "p99": 1030,
+    "max": 3398,
+    "statusi": {
+     "200": 519
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 2076,
+    "ok": 2076,
+    "p50": 85,
+    "p95": 405,
+    "p99": 1782,
+    "max": 4094,
+    "statusi": {
+     "200": 1557,
+     "403": 519
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 299,
+    "ok": 299,
+    "p50": 269,
+    "p95": 1150,
+    "p99": 3800,
+    "max": 4311,
+    "statusi": {
+     "200": 299
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 1261,
+    "ok": 1261,
+    "p50": 4,
+    "p95": 208,
+    "p99": 357,
+    "max": 3397,
+    "statusi": {
+     "200": 1261
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 132,
+    "ok": 132,
+    "p50": 15,
+    "p95": 337,
+    "p99": 539,
+    "max": 794,
+    "statusi": {
+     "200": 132
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 984,
+    "ok": 984,
+    "p50": 6,
+    "p95": 226,
+    "p99": 368,
+    "max": 4628,
+    "statusi": {
+     "200": 656,
+     "204": 328
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 375,
+    "ok": 375,
+    "p50": 760,
+    "p95": 5360,
+    "p99": 8559,
+    "max": 11017,
+    "statusi": {
+     "200": 375
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 118,
+    "ok": 118,
+    "p50": 3,
+    "p95": 339,
+    "p99": 428,
+    "max": 2584,
+    "statusi": {
+     "200": 118
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 1578,
+    "ok": 1578,
+    "p50": 3,
+    "p95": 23,
+    "p99": 165,
+    "max": 401,
+    "statusi": {
+     "200": 1578
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 794,
+    "ok": 794,
+    "p50": 2,
+    "p95": 13,
+    "p99": 102,
+    "max": 376,
+    "statusi": {
+     "200": 794
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 8136,
+   "ok": 8136,
+   "napak": 0,
+   "naSekundo": 39.1,
+   "p50": 5,
+   "p95": 725,
+   "p99": 1687
+  }
+ },
+ "potem-300-1": {
+  "nastavitve": {
+   "ucencev": 300,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 30,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": false,
+   "ip": "razlicni",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/home/user/Evklid",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 208,
+  "zanka": {
+   "p50": 0.2,
+   "p99": 64.8,
+   "max": 768.6
+  },
+  "cpuStreznikaPct": 18.8,
+  "najvecRssMB": 251.3,
+  "kopicaMB": 117.4,
+  "cgNajvecMB": 237.9,
+  "oom": 0,
+  "duseniS": 16.7,
+  "vrste": [
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 553,
+    "ok": 553,
+    "p50": 47,
+    "p95": 374,
+    "p99": 3210,
+    "max": 4872,
+    "statusi": {
+     "200": 553
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 2212,
+    "ok": 2212,
+    "p50": 34,
+    "p95": 408,
+    "p99": 1896,
+    "max": 4384,
+    "statusi": {
+     "200": 1659,
+     "403": 553
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 299,
+    "ok": 299,
+    "p50": 211,
+    "p95": 1104,
+    "p99": 3101,
+    "max": 4525,
+    "statusi": {
+     "200": 299
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 1243,
+    "ok": 1243,
+    "p50": 3,
+    "p95": 138,
+    "p99": 283,
+    "max": 4662,
+    "statusi": {
+     "200": 1243
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 125,
+    "ok": 125,
+    "p50": 14,
+    "p95": 163,
+    "p99": 379,
+    "max": 412,
+    "statusi": {
+     "200": 125
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 1140,
+    "ok": 1140,
+    "p50": 5,
+    "p95": 149,
+    "p99": 518,
+    "max": 4550,
+    "statusi": {
+     "200": 760,
+     "204": 380
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 119,
+    "ok": 119,
+    "p50": 2,
+    "p95": 220,
+    "p99": 266,
+    "max": 402,
+    "statusi": {
+     "200": 119
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 376,
+    "ok": 376,
+    "p50": 752,
+    "p95": 7000,
+    "p99": 7880,
+    "max": 9386,
+    "statusi": {
+     "200": 376
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 1555,
+    "ok": 1555,
+    "p50": 3,
+    "p95": 18,
+    "p99": 97,
+    "max": 379,
+    "statusi": {
+     "200": 1555
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 785,
+    "ok": 785,
+    "p50": 2,
+    "p95": 6,
+    "p99": 34,
+    "max": 402,
+    "statusi": {
+     "200": 785
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 8407,
+   "ok": 8407,
+   "napak": 0,
+   "naSekundo": 40.4,
+   "p50": 4,
+   "p95": 723,
+   "p99": 1818
+  }
+ },
+ "prej-300-2": {
+  "nastavitve": {
+   "ucencev": 300,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 30,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": false,
+   "ip": "razlicni",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/tmp/vu/prej",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 208.8,
+  "zanka": {
+   "p50": 0.2,
+   "p99": 82.3,
+   "max": 880.8
+  },
+  "cpuStreznikaPct": 20.6,
+  "najvecRssMB": 250.8,
+  "kopicaMB": 116.3,
+  "cgNajvecMB": 244.8,
+  "oom": 0,
+  "duseniS": 20.1,
+  "vrste": [
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 540,
+    "ok": 540,
+    "p50": 72,
+    "p95": 435,
+    "p99": 5327,
+    "max": 6894,
+    "statusi": {
+     "200": 540
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 2160,
+    "ok": 2160,
+    "p50": 98,
+    "p95": 521,
+    "p99": 3417,
+    "max": 6710,
+    "statusi": {
+     "200": 1620,
+     "403": 540
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 299,
+    "ok": 299,
+    "p50": 311,
+    "p95": 1316,
+    "p99": 5628,
+    "max": 6825,
+    "statusi": {
+     "200": 299
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 1246,
+    "ok": 1246,
+    "p50": 4,
+    "p95": 249,
+    "p99": 409,
+    "max": 758,
+    "statusi": {
+     "200": 1246
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 1164,
+    "ok": 1164,
+    "p50": 7,
+    "p95": 252,
+    "p99": 425,
+    "max": 7088,
+    "statusi": {
+     "200": 776,
+     "204": 388
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 339,
+    "ok": 339,
+    "p50": 765,
+    "p95": 8277,
+    "p99": 9188,
+    "max": 10457,
+    "statusi": {
+     "200": 339
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 128,
+    "ok": 128,
+    "p50": 16,
+    "p95": 234,
+    "p99": 432,
+    "max": 817,
+    "statusi": {
+     "200": 128
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 1505,
+    "ok": 1505,
+    "p50": 4,
+    "p95": 23,
+    "p99": 195,
+    "max": 406,
+    "statusi": {
+     "200": 1505
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 133,
+    "ok": 133,
+    "p50": 3,
+    "p95": 208,
+    "p99": 301,
+    "max": 574,
+    "statusi": {
+     "200": 133
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 758,
+    "ok": 758,
+    "p50": 3,
+    "p95": 8,
+    "p99": 112,
+    "max": 580,
+    "statusi": {
+     "200": 758
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 8272,
+   "ok": 8272,
+   "napak": 0,
+   "naSekundo": 39.6,
+   "p50": 5,
+   "p95": 728,
+   "p99": 3449
+  }
+ },
+ "potem-300-2": {
+  "nastavitve": {
+   "ucencev": 300,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 30,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": false,
+   "ip": "razlicni",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/home/user/Evklid",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 207.9,
+  "zanka": {
+   "p50": 0.2,
+   "p99": 80,
+   "max": 1011.8
+  },
+  "cpuStreznikaPct": 21.9,
+  "najvecRssMB": 253.3,
+  "kopicaMB": 116.2,
+  "cgNajvecMB": 245.4,
+  "oom": 0,
+  "duseniS": 20.5,
+  "vrste": [
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 525,
+    "ok": 525,
+    "p50": 72,
+    "p95": 449,
+    "p99": 2550,
+    "max": 4436,
+    "statusi": {
+     "200": 525
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 2100,
+    "ok": 2100,
+    "p50": 97,
+    "p95": 503,
+    "p99": 1288,
+    "max": 2883,
+    "statusi": {
+     "200": 1575,
+     "403": 525
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 299,
+    "ok": 299,
+    "p50": 320,
+    "p95": 1187,
+    "p99": 2807,
+    "max": 3264,
+    "statusi": {
+     "200": 299
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 135,
+    "ok": 135,
+    "p50": 18,
+    "p95": 387,
+    "p99": 835,
+    "max": 911,
+    "statusi": {
+     "200": 135
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 1222,
+    "ok": 1222,
+    "p50": 4,
+    "p95": 253,
+    "p99": 422,
+    "max": 3765,
+    "statusi": {
+     "200": 1222
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 1107,
+    "ok": 1107,
+    "p50": 6,
+    "p95": 227,
+    "p99": 467,
+    "max": 2144,
+    "statusi": {
+     "200": 738,
+     "204": 369
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 391,
+    "ok": 391,
+    "p50": 774,
+    "p95": 9438,
+    "p99": 9895,
+    "max": 10862,
+    "statusi": {
+     "200": 391
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 140,
+    "ok": 140,
+    "p50": 3,
+    "p95": 379,
+    "p99": 583,
+    "max": 625,
+    "statusi": {
+     "200": 140
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 1496,
+    "ok": 1496,
+    "p50": 4,
+    "p95": 26,
+    "p99": 142,
+    "max": 486,
+    "statusi": {
+     "200": 1496
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 755,
+    "ok": 755,
+    "p50": 2,
+    "p95": 8,
+    "p99": 95,
+    "max": 492,
+    "statusi": {
+     "200": 755
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 8170,
+   "ok": 8170,
+   "napak": 0,
+   "naSekundo": 39.3,
+   "p50": 5,
+   "p95": 745,
+   "p99": 1761
+  }
+ },
+ "prej-100": {
+  "nastavitve": {
+   "ucencev": 100,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 30,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": false,
+   "ip": "razlicni",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/tmp/vu/prej",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 208,
+  "zanka": {
+   "p50": 0.2,
+   "p99": 45.6,
+   "max": 673.7
+  },
+  "cpuStreznikaPct": 12.4,
+  "najvecRssMB": 260.1,
+  "kopicaMB": 115.9,
+  "cgNajvecMB": 357.9,
+  "oom": 0,
+  "duseniS": 13,
+  "vrste": [
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 174,
+    "ok": 174,
+    "p50": 5,
+    "p95": 191,
+    "p99": 676,
+    "max": 705,
+    "statusi": {
+     "200": 174
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 696,
+    "ok": 696,
+    "p50": 6,
+    "p95": 104,
+    "p99": 577,
+    "max": 784,
+    "statusi": {
+     "200": 522,
+     "403": 174
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 99,
+    "ok": 99,
+    "p50": 19,
+    "p95": 296,
+    "p99": 977,
+    "max": 977,
+    "statusi": {
+     "200": 99
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 421,
+    "ok": 421,
+    "p50": 5,
+    "p95": 57,
+    "p99": 174,
+    "max": 416,
+    "statusi": {
+     "200": 421
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 42,
+    "ok": 42,
+    "p50": 18,
+    "p95": 28,
+    "p99": 416,
+    "max": 416,
+    "statusi": {
+     "200": 42
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 387,
+    "ok": 387,
+    "p50": 7,
+    "p95": 88,
+    "p99": 262,
+    "max": 644,
+    "statusi": {
+     "200": 258,
+     "204": 129
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 131,
+    "ok": 131,
+    "p50": 740,
+    "p95": 1879,
+    "p99": 2275,
+    "max": 4482,
+    "statusi": {
+     "200": 131
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 518,
+    "ok": 518,
+    "p50": 5,
+    "p95": 40,
+    "p99": 191,
+    "max": 424,
+    "statusi": {
+     "200": 518
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 36,
+    "ok": 36,
+    "p50": 4,
+    "p95": 112,
+    "p99": 294,
+    "max": 294,
+    "statusi": {
+     "200": 36
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 262,
+    "ok": 262,
+    "p50": 3,
+    "p95": 8,
+    "p99": 89,
+    "max": 282,
+    "statusi": {
+     "200": 262
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 2766,
+   "ok": 2766,
+   "napak": 0,
+   "naSekundo": 13.3,
+   "p50": 5,
+   "p95": 705,
+   "p99": 783
+  }
+ },
+ "potem-100": {
+  "nastavitve": {
+   "ucencev": 100,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 30,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": false,
+   "ip": "razlicni",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/home/user/Evklid",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 207,
+  "zanka": {
+   "p50": 0.2,
+   "p99": 45.3,
+   "max": 602.9
+  },
+  "cpuStreznikaPct": 11.4,
+  "najvecRssMB": 270.1,
+  "kopicaMB": 115.9,
+  "cgNajvecMB": 378.2,
+  "oom": 0,
+  "duseniS": 11.7,
+  "vrste": [
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 183,
+    "ok": 183,
+    "p50": 3,
+    "p95": 87,
+    "p99": 181,
+    "max": 181,
+    "statusi": {
+     "200": 183
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 732,
+    "ok": 732,
+    "p50": 4,
+    "p95": 105,
+    "p99": 208,
+    "max": 324,
+    "statusi": {
+     "200": 549,
+     "403": 183
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 99,
+    "ok": 99,
+    "p50": 14,
+    "p95": 213,
+    "p99": 224,
+    "max": 224,
+    "statusi": {
+     "200": 99
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 416,
+    "ok": 416,
+    "p50": 4,
+    "p95": 50,
+    "p99": 149,
+    "max": 305,
+    "statusi": {
+     "200": 416
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 50,
+    "ok": 50,
+    "p50": 16,
+    "p95": 89,
+    "p99": 165,
+    "max": 165,
+    "statusi": {
+     "200": 50
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 363,
+    "ok": 363,
+    "p50": 6,
+    "p95": 29,
+    "p99": 130,
+    "max": 313,
+    "statusi": {
+     "200": 242,
+     "204": 121
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 128,
+    "ok": 128,
+    "p50": 733,
+    "p95": 1742,
+    "p99": 2217,
+    "max": 3586,
+    "statusi": {
+     "200": 128
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 42,
+    "ok": 42,
+    "p50": 3,
+    "p95": 90,
+    "p99": 171,
+    "max": 171,
+    "statusi": {
+     "200": 42
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 528,
+    "ok": 528,
+    "p50": 4,
+    "p95": 18,
+    "p99": 112,
+    "max": 269,
+    "statusi": {
+     "200": 528
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 267,
+    "ok": 267,
+    "p50": 2,
+    "p95": 7,
+    "p99": 72,
+    "max": 195,
+    "statusi": {
+     "200": 267
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 2808,
+   "ok": 2808,
+   "napak": 0,
+   "naSekundo": 13.6,
+   "p50": 4,
+   "p95": 219,
+   "p99": 758
+  }
+ },
+ "sola-prijava-100": {
+  "nastavitve": {
+   "ucencev": 100,
+   "trajanjeS": 180,
+   "premorMs": 15000,
+   "zacetekS": 60,
+   "cpu": 0.5,
+   "pomnilnikMB": 512,
+   "mockZamikMs": 15,
+   "prijava": true,
+   "ip": "sola",
+   "seme": 1,
+   "taskset": true
+  },
+  "koren": "/home/user/Evklid",
+  "commit": "5cbc1780",
+  "cgroup": {
+   "cpu": 0.5,
+   "pomnilnikMB": 512
+  },
+  "preziveo": true,
+  "trajaloS": 206.3,
+  "zanka": {
+   "p50": 0.1,
+   "p99": 69.3,
+   "max": 783.2
+  },
+  "cpuStreznikaPct": 25.2,
+  "najvecRssMB": 389.3,
+  "kopicaMB": 114.3,
+  "cgNajvecMB": 399.2,
+  "oom": 0,
+  "duseniS": 46,
+  "vrste": [
+   {
+    "vrsta": "prijava z geslom",
+    "n": 100,
+    "ok": 100,
+    "p50": 15579,
+    "p95": 29908,
+    "p99": 31541,
+    "max": 32294,
+    "statusi": {
+     "200": 100
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: stran z začetnimi podatki",
+    "n": 161,
+    "ok": 161,
+    "p50": 3,
+    "p95": 82,
+    "p99": 136,
+    "max": 186,
+    "statusi": {
+     "200": 161
+    }
+   },
+   {
+    "vrsta": "odpri aplikacijo: API",
+    "n": 644,
+    "ok": 644,
+    "p50": 6,
+    "p95": 98,
+    "p99": 183,
+    "max": 384,
+    "statusi": {
+     "200": 483,
+     "403": 161
+    }
+   },
+   {
+    "vrsta": "paket vaj brez povezave (enkrat na dan)",
+    "n": 99,
+    "ok": 99,
+    "p50": 78,
+    "p95": 282,
+    "p99": 402,
+    "max": 402,
+    "statusi": {
+     "200": 99
+    }
+   },
+   {
+    "vrsta": "vaja: naslednja naloga",
+    "n": 356,
+    "ok": 356,
+    "p50": 5,
+    "p95": 97,
+    "p99": 338,
+    "max": 800,
+    "statusi": {
+     "200": 356
+    }
+   },
+   {
+    "vrsta": "odpri temo",
+    "n": 321,
+    "ok": 321,
+    "p50": 7,
+    "p95": 74,
+    "p99": 262,
+    "max": 406,
+    "statusi": {
+     "200": 214,
+     "204": 107
+    }
+   },
+   {
+    "vrsta": "inštruktor (SSE do konca)",
+    "n": 96,
+    "ok": 96,
+    "p50": 739,
+    "p95": 2029,
+    "p99": 3120,
+    "max": 3120,
+    "statusi": {
+     "200": 96
+    }
+   },
+   {
+    "vrsta": "vaja: odgovor",
+    "n": 408,
+    "ok": 408,
+    "p50": 4,
+    "p95": 54,
+    "p99": 168,
+    "max": 297,
+    "statusi": {
+     "200": 408
+    }
+   },
+   {
+    "vrsta": "skeniraj nalogo (scan/read)",
+    "n": 30,
+    "ok": 30,
+    "p50": 19,
+    "p95": 107,
+    "p99": 185,
+    "max": 185,
+    "statusi": {
+     "200": 30
+    }
+   },
+   {
+    "vrsta": "kartice",
+    "n": 30,
+    "ok": 30,
+    "p50": 4,
+    "p95": 61,
+    "p99": 69,
+    "max": 69,
+    "statusi": {
+     "200": 30
+    }
+   },
+   {
+    "vrsta": "vaja: načini",
+    "n": 205,
+    "ok": 205,
+    "p50": 3,
+    "p95": 16,
+    "p99": 106,
+    "max": 306,
+    "statusi": {
+     "200": 205
+    }
+   }
+  ],
+  "skupaj": {
+   "n": 2450,
+   "ok": 2450,
+   "napak": 0,
+   "naSekundo": 11.9,
+   "p50": 6,
+   "p95": 1522,
+   "p99": 23873
+  }
+ }
+}

@@ -22,7 +22,7 @@ Osebni AI inštruktor za matematiko, fiziko in kemijo za slovenske učence (OŠ 
 
 ## Zagon
 
-Potrebuješ Node.js 22.13 ali novejši.
+Potrebuješ Node.js 22.16 ali novejši (strežnik ob zagonu preveri različico in se pri starejši ustavi).
 
 ```bash
 npm install

@@ -151,3 +151,4 @@ import Evklid.Lekcije.MAT_OS_7.VrsteStirikotnikov
 import Evklid.Lekcije.MAT_OS_7.VrsteTrikotnikovInNotranjiKoti
 import Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika
 import Evklid.Jedro.MaturaVR
+import Evklid.Generatorji.Obrazci

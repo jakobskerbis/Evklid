@@ -22,6 +22,7 @@ import { audit } from "../varnost/dnevnik-dostopov.js";
 import { withdrawalAckEmail, withdrawalAdminEmail } from "../accounts/email.js";
 import { emailList } from "../accounts/pilot-meja.js";
 import { moneyText, CONTACT_EMAIL } from "../accounts/potrdilo.js";
+import { kotOpravilo, opravila } from "../proces/opravila.js";
 
 export const WITHDRAW_LABEL = "Kliknite tukaj za odstop od pogodbe";
 export const CONFIRM_LABEL = "Potrdi odstop od pogodbe";
@@ -261,7 +262,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     if (sent) db.prepare("UPDATE withdrawals SET admin_alerted = 1 WHERE id = ?").run(id);
   }
 
-  app.post("/api/withdrawal", json, async (req, res) => {
+  app.post("/api/withdrawal", json, kotOpravilo("odstop", async (req, res) => {
     const ipKey = `odstop|${req.ip}`;
     if (throttle.blocked(ipKey)) return fail(res, 429, "throttle", `Preveč obvestil v kratkem času. Poskusite čez eno uro ali pišite na ${CONTACT_EMAIL}.`);
     const name = String(req.body?.name ?? "").trim().replace(/\s+/g, " ").slice(0, 120);
@@ -308,7 +309,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     if (!result?.ok && !result?.running) await alertAdmin(id, { flood: held }).catch((e) => log.error?.("[evklid] opozorilo o odstopu:", e.message));
     const row = db.prepare("SELECT * FROM withdrawals WHERE id = ?").get(id);
     res.status(201).json({ withdrawal: publicRow(row), ack_sent: ok, processed: result?.ok === true });
-  });
+  }));
 
   const canAuto = (p) => autoOn() && stripe.enabled && (stripe.testMode || liveOn()) && !isMinor(p);
 
@@ -449,6 +450,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     let sent = 0;
     for (const w of db.prepare("SELECT * FROM withdrawals WHERE ack_ok = 0 AND ack_tries < ?").all(ACK_TRIES)) {
       if (w.ack_tried_at && now - Date.parse(w.ack_tried_at) < ACK_RETRY_MS) continue;
+      if (opravila.zaprto) break; // zaustavitev: poskus se ne porabi, ponovi se ob naslednjem teku (REV-SRV-001)
       if (await sendAck(w, appUrl(null))) sent++;
     }
     return sent;
@@ -485,7 +487,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     audit(db, { req, parentId: req.parent?.id, actor: "admin", action: "withdrawal_list" });
     res.json({ withdrawals: adminList(), mode: refundMode(), auto: autoOn(), live: liveOn(), test_mode: !!stripe.testMode });
   });
-  app.post("/api/admin/withdrawals/:id/process", json, async (req, res) => {
+  app.post("/api/admin/withdrawals/:id/process", json, kotOpravilo("vračilo", async (req, res) => {
     if (!admin(req, res)) return;
     const id = Number(req.params.id);
     const w = db.prepare("SELECT * FROM withdrawals WHERE id = ?").get(id);
@@ -502,7 +504,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     const r = await processRow(id, { req, actor: "admin" });
     if (!r.ok) return res.status(409).json({ error: r.error, withdrawals: adminList() });
     res.json({ withdrawals: adminList() });
-  });
+  }));
   app.post("/api/admin/withdrawals/:id/close", json, (req, res) => {
     if (!admin(req, res)) return;
     const note = String(req.body?.note || "").trim().slice(0, 300);
@@ -516,7 +518,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     res.json({ withdrawals: adminList() });
   });
   // Potrdilo znova (tudi zadržano nad mejo, ko je skrbnik preveril, da je obvestilo pravo).
-  app.post("/api/admin/withdrawals/:id/ack", json, async (req, res) => {
+  app.post("/api/admin/withdrawals/:id/ack", json, kotOpravilo("odstop", async (req, res) => {
     if (!admin(req, res)) return;
     const w = db.prepare("SELECT * FROM withdrawals WHERE id = ?").get(Number(req.params.id));
     if (!w) return res.status(404).json({ error: "Zapisa ni." });
@@ -524,7 +526,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
     audit(db, { req, parentId: req.parent?.id, actor: "admin", action: "withdrawal_ack", target: `withdrawal:${w.id}` });
     if (!ok) return res.status(502).json({ error: "Potrdila ni bilo mogoče poslati.", withdrawals: adminList() });
     res.json({ withdrawals: adminList() });
-  });
+  }));
   // Izbris neželenega obvestila brez prijave (ni povezano z računom, nič vrnjeno).
   app.delete("/api/admin/withdrawals/:id", (req, res) => {
     if (!admin(req, res)) return;

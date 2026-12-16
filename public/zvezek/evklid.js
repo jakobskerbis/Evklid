@@ -14,18 +14,21 @@
 //                                                   (sk: 1 = skrit do dotika, funkcija 5)
 //   { vrsta: "graf",  id, x, y, w, h, vnos, c }     graf v okvirju (levi zgornji kot, širina, višina); par? drsniki,
 //                                                   oz? označene posebne točke (»0ext0«, ideja 7)
+//   { vrsta: "tisk",  id, x, y, v, vnos, c, b }     natisnjen učenčev zapis namesto rokopisa (funkcija 31): KaTeX v
+//                                                   barvi črnila b, x = levi rob, y = sredina, v = velikost pisave
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, FORMATI, MAX_W, MAX_H } from "./poteza.js";
+import { okvir, FORMATI, MAX_W, MAX_H, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
 import { KARO, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
+import { narisiPloskev, ZASUK, ROB_PLOSKVE } from "./ploskev.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
 // cilj povezave (funkcija 24, public/zvezek/povezave.js CILJ; server/zvezek.js CILJ_POVEZAVE)
 export const CILJ_POVEZAVE = /^(s:[1-9]\d{0,11}|l:[A-Z]{2,6}-[A-Z0-9-]{1,20}\/[a-z0-9-]{1,120})$/;
-export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava"]);
+export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava", "tisk"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
 export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
@@ -38,6 +41,8 @@ export const OSI = "#155C39"; // osi in številke grafa v zvezku: temnejša zele
 const stevilo = (v, min, max) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
 export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TEMA
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
+// barva natisnjenega zapisa (funkcija 31): kot barva peresa (server/zvezek.js cistPredmet)
+export const pravaBarvaTiska = (b) => typeof b === "string" && b !== "zelena" && (Object.hasOwn(PERO_BARVE, b) || (LASTNA_BARVA.test(b) && !podobnaZeleni(b)));
 export function predmetIzZapisa(p) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
@@ -50,6 +55,8 @@ export function predmetIzZapisa(p) {
   if (p.vrsta === "racun") return stevilo(p.v, 8, 120) && (p.sk === undefined || p.sk === 1) ? { ...o, v: z1(p.v), ...(p.sk === 1 ? { sk: 1 } : {}) } : null;
   // korak: vnos je vrstica »potem«, pred vrstica »prej« (sodba se izračuna ob izrisu)
   if (p.vrsta === "korak") return stevilo(p.v, 8, 120) && pravVnos(p.pred) ? { ...o, pred: p.pred, v: z1(p.v) } : null;
+  // natisnjen zapis (funkcija 31): b = barva črnila učenca (ne Evklidova zelena)
+  if (p.vrsta === "tisk") return stevilo(p.v, 8, 120) && pravaBarvaTiska(p.b) ? { ...o, v: z1(p.v), b: p.b } : null;
   // naloga na strani (ideja 12): vnos »<pola>#<naloga>«, tocke po delih (server/zvezek.js cistiTockeNaloge)
   if (p.vrsta === "naloga") {
     const tocke = p.tocke === undefined ? undefined : cistiTockeNaloge(p.tocke);
@@ -101,11 +108,15 @@ export function predmetIzZapisa(p) {
   // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
-  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
+  // r3: pogled 3D grafa ploskve (ideja 39) [zasuk, nagib] v celih stopinjah
+  const r3 = p.r3 === undefined ? undefined : cistPogled(p.r3);
+  if (r3 === null) return null;
+  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}), ...(r3 ? { r3 } : {}) };
   if (p.par === undefined) return g;
   const par = cistiParametri(p.par);
   return par ? { ...g, par } : null;
 }
+export const cistPogled = (r3) => (Array.isArray(r3) && r3.length === 2 && Number.isInteger(r3[0]) && Number.isInteger(r3[1]) && r3[0] >= ZASUK.aMin && r3[0] <= ZASUK.aMax && r3[1] >= ZASUK.eMin && r3[1] <= ZASUK.eMax ? [r3[0], r3[1]] : null);
 // ena črka, ne x, y (osi) in ne r (polarna koordinata v kalkulatorju grafov)
 const PARAMETER = /^(?!r$)[a-wzA-WZ]$/;
 export function cistiParametri(par) {
@@ -388,10 +399,40 @@ const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v 
 // par (graf, ideja 6): vrednosti parametrov grafa (drsnik); {} = parametri dovoljeni, privzeto 1; null = brez.
 // zaTex (Kopiraj zapis, funkcija 22): ob manjkajoči vrednosti (A = πr²) vrne vsaj zapis; vrednosti izmišljene črke ne
 // vplivajo na zapis, rezultat ostane prazen.
+// z = f(x, y) ali f(x, y) = … s spremenljivko y (z = 5 ali z = x + 1 ostaneta zapisa, ki ju zna kalkulator); črke s
+// strani (a = 2) se vstavijo. Ko sta x ali y na strani (x = 2), je zapis račun, ne ploskev. Koti kot nastavitev zvezka
+// (rad), kot pri 2D grafu; v stopinjah s kotno funkcijo je območje x, y od −360° do 360°, sicer od −3 do 3.
+// Vrne { f(x, y), tex, rob, koti } ali null.
+const PLOSKEV = /^\s*(?:z|f\s*\(\s*x\s*[,;]\s*y\s*\))\s*=\s*([^=<>≤≥≠]+)$/;
+const KOTNE = /\b(?:a?sin|a?cos|a?tan|a?cot|arcsin|arccos|arctan|arccot|tg|ctg|sec|csc)\b/i;
+let anaJedro = null;
+export async function ploskevIz(besedilo, vars = {}, { comma = true, rad = false } = {}) {
+  const m = PLOSKEV.exec(String(besedilo ?? ""));
+  if (!m || Number.isFinite(vars.x) || Number.isFinite(vars.y)) return null;
+  try {
+    const A = await (anaJedro ||= import("../graph/anacore.js").catch((e) => ((anaJedro = null), Promise.reject(e))));
+    const koti = KOTNE.test(m[1]);
+    const F = A.fn(m[1], { deg: !rad });
+    const proste = [...F.vars].filter((v) => !["x", "y"].includes(v));
+    if (!F.vars.has("y") || proste.some((v) => !Number.isFinite(vars[v]))) return null;
+    const pv = Object.fromEntries(proste.map((v) => [v, vars[v]]));
+    const f = (x, y) => F.f({ ...pv, x, y });
+    const rob = koti && !rad ? 360 : ROB_PLOSKVE;
+    let realnih = 0;
+    for (let i = 0; i <= 8 && realnih < 3; i++) for (let j = 0; j <= 8; j++) if (Number.isFinite(f(rob * (i / 4 - 1), rob * (j / 4 - 1)))) realnih++;
+    if (!realnih) return null;
+    return { f, rob, koti, tex: `${/^\s*z/.test(besedilo) ? "z" : "f(x, y)"} = ${A.toTex(F.node, { comma })}` };
+  } catch {
+    return null;
+  }
+}
 export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {}, par = null, zaTex = false } = {}) {
   const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
   const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
   if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
+  // ploskev v prostoru (ideja 39): z = f(x, y) ali f(x, y) = …, v katerem nastopa y; nariše se kot 3D graf
+  const pl = await ploskevIz(besedilo, vars, { comma, rad });
+  if (pl) return { ...prazno, tex: pl.tex, ploskev: true, koti: pl.koti, napaka: null, opomba: { kljuc: "zv.graph3d.hint" } };
   const [S, C, E] = await naloziRacunalo();
   // račun z enotami (ideja 14): 5 km + 300 m = 5,3 km
   const zEnotami = vEnote(besedilo, E.knownUnit, Object.keys(vars));
@@ -460,7 +501,9 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
         if (z && !z.error) tex = z.tex || "";
       } catch {}
     }
-    return { ...prazno, tex, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc: "zv.calc.error" } };
+    // matrike (ideja 38): singularna in nekvadratna matrika imata svoje besedilo kalkulatorja
+    const kljuc = r.error.code === "casSingular" ? "sc.cas.singular" : r.error.code === "casMatrix" ? "sc.cas.matrix" : "zv.calc.error";
+    return { ...prazno, tex, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc } };
   }
   if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
   const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
@@ -495,7 +538,9 @@ export async function izracunaj(vnos, { comma = true, rad = false, multText, var
   } catch {
     rez = null;
   }
-  const napaka = rez || graf || opomba ? null : { kljuc: r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
+  // matrika sama ali račun z matrikami (množenje, vsota) nima vrednosti: pove, kaj zna (det, inverz), ne »deljenje z 0«
+  const matrika = r.kind === "value" && rez == null && /\[\s*\[/.test(besedilo);
+  const napaka = rez || graf || opomba ? null : { kljuc: matrika ? "zv.calc.matrix" : r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
   return { tex: r.tex || "", rez, graf, ...(tabela ? { tabela } : {}), napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
 }
 
@@ -958,6 +1003,38 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
   el.innerHTML = r.rez ? izrisiTex(r.rez.replace(/\^\s*(?:\{\s*\\circ\s*\}|\\circ)/g, "\\degree ")) : `<span class="zv-predmet-napaka">?</span>`;
   el.dataset.ok = r.rez ? "1" : "0";
   return r;
+}
+
+// Natisnjen zapis (funkcija 31) v element: zapis (ne rezultat) v KaTeX, barva črnila iz CSS (--zv-tisk, zvezek.js).
+// Velikost p.v; zapis, ki bi segel čez rob svojega stolpca (delitev strani, robRacuna) ali strani, se pomanjša (do
+// tretjine), da ostane v njem; izmeri se znova, ko se naložijo pisave KaTeX. Navadno besedilo (besede brez računa)
+// ostane besedilo, ne produkt poševnih črk. mere: [W, H] strani. Vrne { tex } ali null (»?«, vnos ostane za bralnik).
+export const ROB_TISKA = 8;
+export const besediloTiska = (vnos) => /^[\p{L}][\p{L}\s,.!?:'-]*$/u.test(String(vnos).trim()) && /\p{L}{4,}/u.test(vnos);
+export async function izrisiTisk(el, p, { izrisiTex, mere: [STRAN_W] = FORMATI.a4, predloga = "karo" }) {
+  el.style.fontSize = `${p.v}px`;
+  let tex = "";
+  if (besediloTiska(p.vnos)) tex = `\\text{${String(p.vnos).trim().replace(/\s+/g, " ")}}`;
+  else tex = (await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, zaTex: true }).catch(() => null))?.tex || "";
+  if (!tex) {
+    el.innerHTML = `<span class="zv-predmet-napaka">?</span>`;
+    el.dataset.ok = "0";
+    return null;
+  }
+  el.innerHTML = izrisiTex(tex);
+  el.dataset.ok = "1";
+  const x = p.x || 0;
+  const prostor = Math.min(STRAN_W - ROB_TISKA, x < robRacuna(x, predloga, STRAN_W) ? robRacuna(x, predloga, STRAN_W) + 12 : STRAN_W) - x;
+  // širina brez povečave pogleda (offsetWidth ne upošteva transform: scale)
+  const prilagodi = () => {
+    if (!el.isConnected) return;
+    el.style.fontSize = `${p.v}px`;
+    const w = el.offsetWidth;
+    if (w > prostor && prostor > 0) el.style.fontSize = `${Math.max(p.v / 3, (p.v * prostor) / w).toFixed(2)}px`;
+  };
+  prilagodi();
+  globalThis.document?.fonts?.ready?.then(prilagodi);
+  return { tex };
 }
 
 // --- pisava roke (j 2. 12. 2026: »vse naj bo kot napisano z roko v zvezek«; grafi in osi natančni, »le pisava ročna«) ---
@@ -1570,7 +1647,41 @@ export async function izrisiTabelo(el, p, { q = 2, vars = {}, mreza = 0 } = {}) 
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
 // (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
 // okno: med vlečenjem drsnika ostane okno grafa, kot je bilo (osi ne skačejo); vrne ga v r.okno.
-export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null }) {
+const SPODAJ_PLOSKVE = 64; // prostor za drsnika zasuka in nagiba (le, ko sta na grafu)
+async function izrisiPloskev(el, p, pl, { q, drsniki }) {
+  await naloziPisavoRoke();
+  const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");
+  const k = Math.max(1, Math.min(4, q));
+  const W = Math.round(p.w * k), H = Math.round(p.h * k);
+  const cv = star?.tagName === "CANVAS" && star.width === W && star.height === H ? star : document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const g = cv.getContext("2d");
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const [a, e] = p.r3 || [ZASUK.a, ZASUK.e];
+  const fmt = (v) => String(v).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−");
+  // spodaj prostor za drsnika zasuka in nagiba (ne v PDF in samo za branje, kjer ju ni)
+  const r = narisiPloskev(g, p.w, p.h, { f: pl.f, rob: pl.rob, stopinje: pl.rob === 360, a, e, osi: OSI, pisava: PISAVA_ROKE, fmt, spodaj: drsniki ? SPODAJ_PLOSKVE : 0 });
+  if (!r) {
+    const n = document.createElement("span");
+    n.className = "zv-predmet-napaka";
+    n.textContent = "?";
+    star ? star.replaceWith(n) : el.prepend(n);
+    el.dataset.ok = "0";
+    return { ploskev: true };
+  }
+  if (star !== cv) {
+    for (const x of ["role", "aria-label"]) if (star?.hasAttribute?.(x)) cv.setAttribute(x, star.getAttribute(x));
+    star ? star.replaceWith(cv) : el.prepend(cv);
+  }
+  el.dataset.ok = "1";
+  el.dataset.ploskev = "1";
+  return { ploskev: true, tocke: [], r3: [a, e] };
+}
+export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null, drsniki = false }) {
+  // ploskev z = f(x, y) (ideja 39): 3D graf v pogledu p.r3 = [zasuk, nagib] v stopinjah
+  const pl = await ploskevIz(p.vnos, vars, { comma: p.c !== 0, rad: p.k === 1 });
+  if (pl) return izrisiPloskev(el, p, pl, { q, drsniki });
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars, par: p.par || {} });
   // zamenja se le slika grafa (drsniki pod njim ostanejo)
   const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");

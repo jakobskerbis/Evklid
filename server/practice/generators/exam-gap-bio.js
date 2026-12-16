@@ -4,7 +4,7 @@
 // morfologija ter živalska tkiva (NCERT 11), mikrobi v človekovo korist (NCERT 12) in osnove vedenja (A-level, A/L).
 // Pojmovni motor (izbire v slogu NEET/CBSE z razlago vsake napačne možnosti) je kopija motorja iz exam-in-bio.js.
 // Naključna števila in izbire so v obeh jezikih enake (r.* nikoli znotraj veje, ki je odvisna od jezika).
-import { en, numM, task as baseTask, bi, roundToL, fracTex, fraction, fractionM } from "./exam-util.js";
+import { en, numM, task as baseTask, bi, roundToL, fracTex, fractionM } from "./exam-util.js";
 
 // Hindijska rešitev, ki je samo račun, dobi uvodno vrstico »हल:« (kot v učbenikih NCERT v hindijščini).
 const DEV = /[\u0900-\u097F]/;
@@ -26,7 +26,6 @@ const strip = (s) => String(s).replace(/[*$\\{}^_%&#~]/g, "");
 const tx = (s) => `\\text{${strip(s)}}`;
 const S = (...lines) => lines.filter((x) => x !== null && x !== undefined && x !== "").join("\n");
 const fill = (s, x) => s.split("%").join(x);
-const sum = (a) => a.reduce((x, y) => x + y, 0);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Izbira ene pravilne možnosti: correct = [en, hi]; wrong = [[en, hi, whyEn, whyHi], …] (uporabi prve tri).

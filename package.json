@@ -5,7 +5,7 @@
   "description": "Evklid – AI inštruktor za matematiko, fiziko in kemijo",
   "type": "module",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.16.0"
   },
   "scripts": {
     "start": "exec node --max-old-space-size=${EVKLID_KOPICA_MB:-256} --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",

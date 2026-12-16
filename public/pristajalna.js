@@ -12,6 +12,14 @@ import { icon } from "./icons.js";
 // test/jedro/pristajalna.test.js preveri, da se ne razidejo.
 export const PROVIDER = Object.freeze({ name: "Jakob Skerbiš", email: "zasebnost@evklid.app" });
 
+// Jezik strani za povezavo »Prenesi aplikacijo«: /prenesi brez ?lang izbere jezik po brskalniku, zato je slovenska stran
+// v angleškem brskalniku odprla angleško stran za prenos (AUDIT-192, 12. 12. 2026). loc je »sl«, »en-GB«, »sr-Latn-RS« ali
+// »zh-Hant-TW«: jezik s pisavo (sr-Latn, zh-Hant) ostane cel, sicer samo jezik.
+export const jezikStrani = (loc) => {
+  const s = String(loc || "sl");
+  return /^(sr-Latn|zh-Hant)\b/i.exec(s)?.[1] || s.split("-")[0];
+};
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Dokazi (trije od j 2026-11-15, šest od 3. 12. 2026): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
@@ -57,13 +65,16 @@ export function priceText(t, prices, loc = "sl") {
   const plans = (prices?.plans || []).filter(single);
   const month = plans.filter((p) => p.interval === "month");
   if (!month.length) return "";
+  // Dnevna meja brezplačnega paketa iz /api/account/prices (free_daily_questions = EVKLID_FREE_DAILY_QUESTIONS), ne iz kode strani.
+  const n = prices.free_daily_questions;
+  if (!(Number.isFinite(n) && n > 0)) return "";
   const cur = month[0].currency || prices.currency || "EUR";
   const fmt = (minor) => money(minor, cur, loc);
   const min = Math.min(...month.map((p) => p.amount));
   const ss = month.find((p) => p.level === "SS");
   const ssYear = plans.find((p) => p.level === "SS" && p.interval === "year");
-  if (ss && ssYear && ss.amount !== min) return t("price.levels", { ss: fmt(ss.amount), ssYear: fmt(ssYear.amount), price: fmt(min) });
-  return t("price.one", { price: fmt(ss ? ss.amount : min) });
+  if (ss && ssYear && ss.amount !== min) return t("price.levels", { ss: fmt(ss.amount), ssYear: fmt(ssYear.amount), price: fmt(min), n });
+  return t("price.one", { price: fmt(ss ? ss.amount : min), n });
 }
 
 // Prvi segment so gimnazijci med letom in maturanti (j 2026-11-15; matura v uvodu, P1 21. 11. 2026). Glavni gumb na vrhu,
@@ -137,7 +148,7 @@ export function landingHtml(t, { name, prices = null, noscript = false, store = 
       <a href="/odstop.html">${esc(t("land.withdraw"))}</a>
       <a href="/starsi.html">${esc(t("land.par.t"))}</a>
       <a href="/sole">${esc(t("land.sch.t"))}</a>
-      <a href="/prenesi">${esc(t("land.app.go"))}</a>
+      <a href="/prenesi?lang=${esc(jezikStrani(loc))}">${esc(t("land.app.go"))}</a>
       <p class="land-provider">${esc(t("land.provider", { app: name, name: PROVIDER.name }))} · <span class="land-contact">${esc(t("land.contact"))}: <a href="mailto:${PROVIDER.email}">${PROVIDER.email}</a></span></p>
     </footer>
   </div>`;

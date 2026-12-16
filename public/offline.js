@@ -317,6 +317,50 @@ function pozabiZvezekProfila(id) {
   } catch {}
 }
 
+// Število strani zvezka, ki čakajo na strežnik (vseh profilov; odjava, public/account.js). Baze, ki je ni, ne ustvarimo.
+function zvezekNaNapravi() {
+  return new Promise((ok) => {
+    try {
+      const r = indexedDB.open("evklid-zvezek");
+      r.onupgradeneeded = () => r.transaction.abort();
+      r.onerror = (e) => (e.preventDefault?.(), ok(0));
+      r.onsuccess = () => {
+        const db = r.result;
+        try {
+          const q = db.transaction("vrsta").objectStore("vrsta").count();
+          q.onsuccess = () => (db.close(), ok(q.result));
+          q.onerror = () => (db.close(), ok(0));
+        } catch {
+          db.close();
+          ok(0);
+        }
+      };
+    } catch {
+      ok(0);
+    }
+  });
+}
+
+// Pred odjavo (public/account.js, AUDIT-179): strani zvezka, ki čakajo na strežnik, gredo nanj, saj jih clearPrivate
+// izbriše. Zvezek, ki ni bil odprt: shramba se naloži le, če so strani na napravi. { ostale, mreza } kot
+// posljiPredOdjavo (public/zvezek/shramba.js); ob napaki (shramba se ne naloži) štetje strani na napravi.
+export async function zvezekPoslji() {
+  try {
+    let poslji = globalThis.evklidZvezekPredOdjavo;
+    if (!poslji && (await zvezekNaNapravi())) {
+      const uvoz = await Promise.race([import("./zvezek/shramba.js"), new Promise((ok) => setTimeout(ok, 4000))]);
+      poslji = uvoz?.posljiPredOdjavo;
+      if (!poslji) throw new Error("zvezek");
+    }
+    const r = poslji ? await poslji() : { ostale: 0, mreza: false };
+    // Štetje shrambe je lahko prenizko (časovna meja, napaka branja): velja večje, ob razliki učenec potrdi.
+    const n = await zvezekNaNapravi();
+    return n > r.ostale ? { ostale: n, mreza: false } : r;
+  } catch {
+    return { ostale: await zvezekNaNapravi(), mreza: globalThis.navigator?.onLine === false };
+  }
+}
+
 // Ali so na napravi osebni podatki (brez zapisa o lastniku).
 function hasPrivate() {
   try {

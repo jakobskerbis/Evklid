@@ -3,9 +3,9 @@ import "../env.js";
 import Anthropic from "@anthropic-ai/sdk";
 import { systemBlocks } from "./prompt.js";
 import { isHiddenNote } from "./skrite-opombe.js";
-import { mockToolCall, mockToolText } from "./chat-settings.js";
-// Zgornja meja vhoda ob prekinitvi pred message_start (krožni uvoz: meje-ai.js uporablja claude.js le v funkcijah).
-import { systemTokens, messageTokens } from "../poraba/meje-ai.js";
+import { mockToolCall, mockToolText } from "./chat-settings-mock.js";
+// Zgornja meja vhoda ob prekinitvi pred message_start (ocene žetonov v zetoni.js, brez kroga z meje-ai.js).
+import { systemTokens, messageTokens } from "../poraba/zetoni.js";
 import { jeProdukcija } from "../varnost/crypto-polje.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -730,6 +730,13 @@ export async function readCalcInk({ imageBase64, mediaType = "image/png", comma 
               (comma ? "decimalna števila z vejico (2,5), " : "decimalna števila s piko (2.5), argumente funkcij loči s ; ") +
               "enačba z =, neenačba z <, >, ≤, ≥, " +
               "sistem enačb z ; med enačbama.\n" +
+              // zvezek, ideja 38: matrike in determinante (izračun zna det in inverse)
+              "Matrika (kvadratna mreža števil ali črk, vsaj 2 × 2, v oglatih ali okroglih oklepajih) kot [[a; b]; [c; d]]: " +
+              "vsaka vrstica v svojih oglatih oklepajih, elementi in vrstice ločeni s ;. Navpični črti okoli take mreže sta " +
+              "determinanta: det([[a; b]; [c; d]]); navpični črti okoli enega izraza ostaneta absolutna vrednost |…|. " +
+              "Matrika z eksponentom -1 kot inverse([[a; b]; [c; d]]); ^(-1) pri številu, črki ali oklepaju ostane potenca. " +
+              "Sistem pod zavitim oklepajem ostane sistem z ;. " +
+              "Zapis matrike, det( in inverse( ni dodajanje oklepajev.\n" +
               // j, 27. 11.: »izboljšaj prepoznavo pisave« (pogoste zamenjave v rokopisu in razbiranje po položaju)
               "Beri po položaju: manjši znak desno zgoraj je eksponent (x^2), znaki nad in pod vodoravno črto so ulomek, " +
               "kratka vodoravna črta med členoma je minus" +

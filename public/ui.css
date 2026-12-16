@@ -385,7 +385,7 @@ html.lite[data-era] .view::before { display: none; }
 :root[data-era] .topbar::after { bottom: 3px; }
 :root[data-era] .tabbar { border-top: 0; padding-top: calc(6px + var(--edge-h, var(--band-h))); }
 :root[data-era] .tabbar::after { top: 2px; }
-@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) { :root[data-era] .topbar { padding-bottom: calc(8px + var(--edge-h, var(--band-h))); } }
+@media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) { :root[data-era] .topbar { padding-bottom: calc(8px + var(--edge-h, var(--band-h))); } }
 :root[data-era] :is(.quick-pop, .profile-pop, .usage-pop, .dd-list, .overlay-card, .iq.card) { border-top: 3px solid var(--edge-c, var(--band-c)); }
 /* Žetoni (XP, niz dni, stanje pogovora) v odtenku poudarka. */
 /* Kartica Današnji trening: neobvezen tanek okvir v barvi obdobja (ERAS[…].light/dark.hero[2], Egipt zlato).

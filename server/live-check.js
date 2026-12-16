@@ -252,7 +252,7 @@ function* statedEntries(answer, vars, all = false) {
       // »±« je par vrednosti; »≈« (texToText ga izpusti) loči točno vrednost od približka.
       if (/\\pm|\\mp|[±∓]/.test(tex)) {
         const pm = all ? /^\s*([a-zA-Z])(?:_\{?\d+\}?)?\s*=\s*(?:\\pm|±)\s*([^=]+)$/.exec(tex) : null;
-        const x = pm && vars.includes(pm[1]) ? num(texToText(pm[2])) : null;
+        const x = pm && vars.includes(pm[1]) ? num(texToText(pm[2].replace(/\{,\}/g, ","))) : null;
         if (x !== null) for (const y of [x, -x]) yield { key: pm[1], v: pm[1], val: String(y), approx: false, line, lineIdx, start: m.index, end: m.index + m[0].length, tex: null };
         continue;
       }
@@ -263,7 +263,7 @@ function* statedEntries(answer, vars, all = false) {
         approx = !head.includes("=");
         tex = approx ? head + "=" + tex.slice(ap).replace(/^(\\approx|\\doteq|≈|≐)/, "") : head;
       }
-      const parts = texToText(tex).split("=").map((p) => p.trim());
+      const parts = texToText(tex.replace(/\{,\}/g, ",")).split("=").map((p) => p.trim()); // AUDIT-186: »1.234{,}5«
       if (parts.length < 2) continue;
       const lhs = /^([a-zA-Z])(?:_?\(?(\d)\)?)?$/.exec(parts[0]);
       if (!lhs || !vars.includes(lhs[1])) continue;
@@ -293,7 +293,7 @@ export function solverValues(answerTex) {
   const out = [];
   for (const part of String(answerTex || "").split(/,?\s*\\quad\s*|;/)) {
     const m = /^\s*([a-zA-Z])(?:_\{?\d+\}?)?\s*=([^=]+)$/.exec(part);
-    const v = m ? num(texToText(m[2])) : null;
+    const v = m ? num(texToText(m[2].replace(/\{,\}/g, ","))) : null;
     if (v !== null) out.push({ v: m[1], x: v });
   }
   return out;

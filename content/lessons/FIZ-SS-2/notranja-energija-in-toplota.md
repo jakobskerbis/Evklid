@@ -176,6 +176,21 @@ Para. Ko se zgosti, odda $0{,}001 \cdot 2\,260\,000\,\text{J} = 2260\,\text{J}$,
 
 **7. Račun po odsekih.** Če je med segrevanjem fazni prehod, račun razdelimo kot krivuljo: segrevanje v eni fazi ($Q = mc\Delta T$, s $c$ te faze), fazni prehod ($Q = mq_t$ ali $Q = mq_i$), spet segrevanje. Toplote vseh odsekov seštejemo.
 
+**8. Sežigna toplota.** Gorilnik v kampu dobi energijo za vse te račune z gorenjem plina. Pri gorenju se sprosti energija, ki je bila shranjena v kemijskih vezeh goriva. Sproščena toplota je sorazmerna z maso goriva, ki zgori:
+
+$$Q = q\,m$$
+
+**Specifična sežigna toplota** $q$ (tudi kurilnost) pove, koliko toplote se sprosti, ko popolnoma zgori $1\,\text{kg}$ goriva. Enota je $\text{J/kg}$, navadno jo podajamo v $\text{MJ/kg}$. Priloga s formulami ima obliko $Q = qm$ tudi za talilno in izparilno toploto; v tej lekciji ju zaradi razlikovanja pišemo z $q_t$ in $q_i$.
+
+| gorivo | $q$ [MJ/kg] |
+|---|---|
+| suh les | $15$ |
+| etanol (špirit) | $27$ |
+| kurilno olje | $43$ |
+| butan (plinska kartuša) | $46$ |
+
+V vodo gre le del sproščene toplote, drugo segreje posodo, gorilnik in zrak. Delež, ki res preide v vodo, je **izkoristek** $\eta$.
+
 ## Rešeni primeri
 
 ### Primer 1: voda za pomivanje v kampu (lažji)
@@ -259,6 +274,24 @@ Koliko toplote je prejel led?
 Segrevanje vode: $0{,}50 \cdot 4200 \cdot 8\,\text{J} = 16\,800\,\text{J}$. Skupaj $Q = 167\,000\,\text{J} + 16\,800\,\text{J} = 183\,800\,\text{J}$, približno $1{,}8 \cdot 10^5\,\text{J}$. Večino je led prejel za taljenje, zato led hladi veliko bolje kot enaka masa mrzle vode.
 :::
 
+### Primer 5: koliko plina za lonec vode?
+
+V kampu na plinskem gorilniku segreješ $2{,}0\,\text{kg}$ vode z $20\,^\circ\text{C}$ do vrenja pri $100\,^\circ\text{C}$. Gorilnik kuri butan s specifično sežigno toploto $46\,\text{MJ/kg}$. V vodo preide le polovica sproščene toplote. Koliko butana zgori? Uporabi $c = 4200\,\text{J/(kg\,K)}$.
+
+**Podatki:** $m_{\text{voda}} = 2{,}0\,\text{kg}$, $t_1 = 20\,^\circ\text{C}$, $t_2 = 100\,^\circ\text{C}$, $c = 4200\,\text{J/(kg\,K)}$, $q = 46\,\text{MJ/kg} = 4{,}6 \cdot 10^7\,\text{J/kg}$, izkoristek $\eta = 0{,}50$
+**Iščemo:** maso butana $m_{\text{g}}$
+
+:::formula
+$Q_{\text{voda}} = m_{\text{voda}}\,c\,\Delta T$, $Q_{\text{g}} = \dfrac{Q_{\text{voda}}}{\eta}$, iz $Q_{\text{g}} = q\,m_{\text{g}}$ sledi $m_{\text{g}} = \dfrac{Q_{\text{g}}}{q}$
+:::
+
+**Rešitev:**
+
+1. Toplota, ki jo prejme voda: $Q_{\text{voda}} = 2{,}0\,\text{kg} \cdot 4200\,\text{J/(kg\,K)} \cdot 80\,\text{K} = 672\,000\,\text{J}$.
+2. V vodo gre le polovica, zato mora gorivo sprostiti dvakrat več: $Q_{\text{g}} = \dfrac{672\,000\,\text{J}}{0{,}50} = 1\,344\,000\,\text{J}$.
+3. Masa goriva: $m_{\text{g}} = \dfrac{1\,344\,000\,\text{J}}{46\,000\,000\,\text{J/kg}} \approx 0{,}029\,\text{kg}$.
+4. Odgovor: zgori približno $29\,\text{g}$ butana. Kartuša z $230\,\text{g}$ butana zadošča za približno osem takih loncev.
+
 ## Pogoste napake
 
 - **Mešanje toplote in temperature.** »Vroč čaj v termovki vsebuje veliko toplote.« Toplota je energija, ki se *prenaša*; čaj ima visoko temperaturo in veliko notranjo energijo. Prav: o toploti govori samo, ko energija prehaja z enega telesa na drugo.
@@ -275,6 +308,7 @@ Segrevanje vode: $0{,}50 \cdot 4200 \cdot 8\,\text{J} = 16\,800\,\text{J}$. Skup
 - Med faznim prehodom temperatura stoji: $Q = mq_t$ (taljenje) ali $Q = mq_i$ (izparevanje); za vodo $334\,\text{kJ/kg}$ in $2260\,\text{kJ/kg}$.
 - Vrelišče je odvisno od tlaka: na Kredarici voda zavre pri približno $92\,^\circ\text{C}$.
 - Naloge s prehodi računamo po odsekih krivulje segrevanja in toplote seštejemo.
+- Gorenje: $Q = q\,m$; $q$ je specifična sežigna toplota (butan $46\,\text{MJ/kg}$).
 
 ## Drugače: Z analogijo
 
@@ -350,6 +384,13 @@ y: 0 .. 140 | 20 | t [°C]
 ~ 85700 | Če si računal pravilno v J, deli s 1000: $85\,700\,\text{J} = 85{,}7\,\text{kJ}$. Če pa si maso vstavil v gramih, si dobil 1000-krat preveč: $200\,\text{g} = 0{,}20\,\text{kg}$.
 > Po odsekih: led do $0\,^\circ\text{C}$: $0{,}20 \cdot 2100 \cdot 5\,\text{J} = 2100\,\text{J}$; taljenje: $0{,}20 \cdot 334\,000\,\text{J} = 66\,800\,\text{J}$; voda do $20\,^\circ\text{C}$: $0{,}20 \cdot 4200 \cdot 20\,\text{J} = 16\,800\,\text{J}$. Skupaj $85\,700\,\text{J} = 85{,}7\,\text{kJ}$.
 
+? V planinski koči na štedilniku na drva segrejejo $10\,\text{kg}$ vode s $15\,^\circ\text{C}$ na $75\,^\circ\text{C}$. Suha drva imajo specifično sežigno toploto $15\,\text{MJ/kg}$, v vodo pa preide $30\,\%$ sproščene toplote. Koliko kilogramov drv morajo zažgati? Uporabi $c = 4200\,\text{J/(kg\,K)}$.
+= 0,56 kg | 0,01
+~ 0,17 | Tako bi bilo, če bi vsa toplota šla v vodo. V vodo gre le $30\,\%$, zato mora gorivo sprostiti več: deli z $0{,}30$.
+~ 0,05 | Z izkoristkom si množil namesto delil. Sproščena toplota mora biti večja od toplote, ki jo prejme voda.
+~ 560 | To je masa v gramih. Naloga sprašuje po kilogramih.
+> Voda prejme $Q_{\text{voda}} = 10 \cdot 4200 \cdot 60\,\text{J} = 2\,520\,000\,\text{J}$. Drva morajo sprostiti $Q_{\text{g}} = \dfrac{2\,520\,000\,\text{J}}{0{,}30} = 8\,400\,000\,\text{J}$, zato je $m_{\text{g}} = \dfrac{8{,}4 \cdot 10^6\,\text{J}}{1{,}5 \cdot 10^7\,\text{J/kg}} = 0{,}56\,\text{kg}$.
+
 :::simboli
 \Delta W_n | sprememba notranje energije | \Delta W_n = Q | J | kadar ni dela
 W_n | notranja energija | | J | kinetične in potencialne energije delcev
@@ -378,6 +419,11 @@ Q_3 | toplota za segrevanje vode do vrelišča | Q_3 = m\,c_{\text{voda}}\,\Delt
 c_{\text{led}} | specifična toplota ledu | | J/(kg\,K) | 2100 J/(kg K)
 c_{\text{voda}} | specifična toplota vode | | J/(kg\,K) | 4200 J/(kg K)
 C | toplotna kapaciteta posode | C = \frac{Q}{\Delta T} | J/K | kalorimeter
+q | specifična sežigna toplota (kurilnost) | q = \frac{Q}{m} | J/kg | butan 46 MJ/kg; na prilogi $Q = qm$
+Q_{\text{g}} | toplota, ki se sprosti pri gorenju | Q_{\text{g}} = q\,m_{\text{g}} | J
+m_{\text{g}} | masa goriva | m_{\text{g}} = \frac{Q_{\text{g}}}{q} | kg
+Q_{\text{voda}} | toplota, ki jo prejme voda | Q_{\text{voda}} = m_{\text{voda}}\,c\,\Delta T | J
+\eta | izkoristek | \eta = \frac{Q_{\text{voda}}}{Q_{\text{g}}} | – | delež sproščene toplote, ki preide v vodo
 :::
 
 <<RACUN
@@ -406,4 +452,13 @@ vrednost: 450*(74.19-20) | 24386
 vrednost: 84*0.1 | 8.4
 vrednost: 418*0.1 | 41.8
 vrednost: 838*0.1 | 83.8
+vrednost: 2.0*4200*80 | 672000
+vrednost: 672000/0.50 | 1344000
+vrednost: 1344000/46000000 | 0.02922
+vrednost: 230/29.2 | 7.88
+vrednost: 10*4200*60 | 2520000
+vrednost: 2520000/0.30 | 8400000
+vrednost: 8400000/15000000 | 0.56
+vrednost: 2520000/15000000 | 0.168
+vrednost: 2520000*0.30/15000000 | 0.0504
 >>

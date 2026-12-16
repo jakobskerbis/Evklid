@@ -7,13 +7,15 @@ import express from "express";
 import { migrateAccounts } from "./schema.js";
 import { verifyPassword, randomToken, sha256, Sessions, Throttle } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
-import { auditSecret } from "../varnost/crypto-polje.js";
+import { auditSecret, jeProdukcija } from "../varnost/crypto-polje.js";
+import { BRAND } from "../brand.js";
 import { migratePredprijava } from "./predprijava.js";
 import { emailList, privilegedEmail } from "./pilot-meja.js";
 import { createPaidPeriods } from "../placila/placano.js";
 import { accessFor, PRIVACY_VERSION } from "./plans.js";
 import { Stripe } from "./stripe.js";
 import { Mailer, verifyEmail, appleLinkedEmail } from "./email.js";
+import { createPostaKvota } from "./posta-kvota.js";
 import { migrateBilling } from "./billing.js";
 import { termsNotice } from "./potrdilo.js";
 import { isSendTime } from "./weekly.js";
@@ -35,6 +37,7 @@ import { namestiRacun } from "./poti-racun.js";
 import { namestiUcence } from "./poti-ucenci.js";
 import { namestiPlacila } from "./poti-placila.js";
 import { namestiPorocila } from "./poti-porocila.js";
+import { opravila } from "../proces/opravila.js";
 
 export { CONSENT_TEXT, SELF_CONSENT_TEXT, VERIFY_DAYS } from "./skupno.js";
 
@@ -69,40 +72,42 @@ export function mountAccounts(app, store, opts = {}) {
 
   const env = process.env;
   const stripe = new Stripe({ secretKey: opts.stripeKey ?? env.STRIPE_SECRET_KEY, fetchFn: opts.fetchFn, kv });
-  const mailer = new Mailer({ apiKey: opts.resendKey ?? env.RESEND_API_KEY, fetchFn: opts.fetchFn, log: opts.mailLog });
+  const mailer = new Mailer({ apiKey: opts.resendKey ?? env.RESEND_API_KEY, fetchFn: opts.fetchFn, log: opts.mailLog, kvota: opts.postaKvota === false ? null : createPostaKvota(db, { env }) }); // SRV-002
   const webhookSecret = opts.webhookSecret ?? env.STRIPE_WEBHOOK_SECRET;
   // Isti razčlenjevalnik kot meja lastnika (pilot-meja.js emailList, pregled #477 B3).
   const adminEmails = emailList(env.EVKLID_ADMIN_EMAILS);
   const sessions = new Sessions(db);
   const devices = new Devices(db);
-  const throttle = new Throttle();
+  // Varnostne meje in meje e-pošte so trajne (REV-SRV-007): objava ali sesutje jih ne ponastavi (tabela omejitve).
+  const omejitev = (ime, max, okno) => new Throttle(max, okno, { trajno: { db, ime } });
+  const throttle = omejitev("prijava");
   // Ugibanje kod vabila (AUDIT-138): isti omejevalnik kot stran /api/vabilo (server/app.js ga da obema; IP 10 / 15 min,
   // vse napačne kode skupaj 200 / uro). Brez njega (samostojni testi računov) svoj.
   const inviteLimiter = opts.inviteLimiter || createInviteLimiter();
   // Brez skupnega gesla je registracija odprta spletu: največ 5 novih računov z enega naslova IP na dan.
-  const signupThrottle = new Throttle(Number(env.EVKLID_SIGNUPS_PER_DAY) || 5, 24 * 3600000);
+  const signupThrottle = omejitev("registracija", Number(env.EVKLID_SIGNUPS_PER_DAY) || 5, 24 * 3600000);
   // Veljavna, še neporabljena koda vabila v pilot obide to mejo (šesti maturant na istem šolskem Wi-Fi ali za istim
   // mobilnim CGNAT naslovom bi sicer čakal do jutri). Ostaneta meji: z eno kodo največ 3 registracije na dan mimo
   // meje (koda se porabi šele ob potrditvi e-naslova), z omrežja nad mejo največ 10 poskusov s kodo na dan (veljavnih
   // ali ne: ugibanje kod in preverjanje e-naslovov).
-  const vabiloMimoMejeThrottle = new Throttle(3, 24 * 3600000);
-  const vabiloUgibanjeThrottle = new Throttle(10, 24 * 3600000);
+  const vabiloMimoMejeThrottle = omejitev("vabilo-mimo-meje", 3, 24 * 3600000);
+  const vabiloUgibanjeThrottle = omejitev("vabilo-ugibanje", 10, 24 * 3600000);
   // Povezava za potrditev ali novo geslo v odgovoru (ko e-pošta ni nastavljena) samo na računalniku s strežnikom
   // ali za skupnim geslom; sicer bi kdorkoli prevzel tuj račun (»pozabljeno geslo«) ali potrdil izmišljen e-naslov.
-  const forgotThrottle = new Throttle(5, 3600000); // pošiljanje povezav za novo geslo: 5 na uro
+  const forgotThrottle = omejitev("pozabljeno-geslo", 5, 3600000); // pošiljanje povezav za novo geslo: 5 na uro
   // Prošnja za starše (premlad za lasten račun): z enega naslova IP 3 na uro, na isti e-naslov 2 na dan.
-  const inviteIpThrottle = new Throttle(3, 3600000);
-  const inviteToThrottle = new Throttle(2, 24 * 3600000);
+  const inviteIpThrottle = omejitev("prosnja-ip", 3, 3600000);
+  const inviteToThrottle = omejitev("prosnja-naslov", 2, 24 * 3600000);
   // Skupaj največ 30 na dan za ves strežnik, da prošnje ne porabijo kvote Resend za potrditve in gesla.
-  const inviteAllThrottle = new Throttle(30, 24 * 3600000);
+  const inviteAllThrottle = omejitev("prosnja-vse", 30, 24 * 3600000);
   // Ponovno pošiljanje povezave za potrditev (#747 točka 4): vsak klic pošlje e-pošto, zato na račun 3 v 15 min in
   // z enega omrežja 10 v 15 min (spletni 60-sekundni zaklep v public/account.js je samo prijaznost, ne zaščita).
-  const resendThrottle = new Throttle(3, 15 * 60000);
-  const resendNetThrottle = new Throttle(10, 15 * 60000);
+  const resendThrottle = omejitev("potrditev-racun", 3, 15 * 60000);
+  const resendNetThrottle = omejitev("potrditev-omrezje", 10, 15 * 60000);
   // Povezave za potrditev in novo geslo v odgovoru (brez e-pošte) samo na računalniku, kjer teče strežnik, in nikoli
   // v produkciji: s skupnim geslom (EVKLID_GATE) bi jih sicer dobil vsak tester za tuj e-naslov in prevzel račun
   // (ponastavitev gesla) ali postal skrbnik (EVKLID_ADMIN_EMAILS), če Resend ne deluje (pregled #492 B, P2-4).
-  const production = env.NODE_ENV === "production" || /^https:/i.test(env.EVKLID_BASE_URL || "");
+  const production = jeProdukcija(env); // tudi Render brez NODE_ENV in brez https EVKLID_BASE_URL (SRV-005)
   // Za naslove s seznama pilota ali skrbnikov nikoli (pregled #477 A): sicer bi kdorkoli za vstopnimi vrati
   // registriral tak naslov, ga sam »potrdil« in dobil mejo pilota oziroma inštruktorja brez meje.
   const devLinks = (req, email) => !mailer.enabled && !production && isLocalRequest(req) && !privilegedEmail(email);
@@ -115,16 +120,16 @@ export function mountAccounts(app, store, opts = {}) {
   // Zaklep računa: dejanja lastnika zahtevajo geslo računa. Privzeto izklopljen (j, 2026-10-30: geslo samo
   // enkrat); EVKLID_ACCOUNT_LOCK=1 ga vklopi. Izvoz in izbris računa geslo zahtevata vedno.
   const accountLockOn = opts.accountLock ?? env.EVKLID_ACCOUNT_LOCK === "1";
-  const accountThrottle = new Throttle(10);
+  const accountThrottle = omejitev("zaklep-racuna");
   // Račun brez gesla (prijava z Apple) ali gost: zaklepa ni, ker ni gesla za odklep.
   const lockable = (p) => accountLockOn && !p.is_guest && !String(p.password_hash || "").startsWith("none$");
   const reauthHooks = []; // potrditev izbrisa računa brez gesla (prijava z Apple)
-  const profileThrottle = new Throttle(10);
+  const profileThrottle = omejitev("geslo-profila");
   // Poskusi ugibanja z več naslovov IP: e-naslov 30 napačnih na uro, en naslov IP 100 na 15 minut,
   // profil (geslo ima lahko samo 4 znake) in račun 30 na uro ne glede na IP.
-  const emailThrottle = new Throttle(30, 3600000);
-  const ipThrottle = new Throttle(100, 15 * 60000);
-  const acrossThrottle = new Throttle(30, 3600000);
+  const emailThrottle = omejitev("prijava-naslov", 30, 3600000);
+  const ipThrottle = omejitev("prijava-ip", 100, 15 * 60000);
+  const acrossThrottle = omejitev("racun-vse", 30, 3600000);
   // Meja za ves račun (acct<id>: odklep, izvoz, geslo profila) velja eno uro; prijava z geslom računa napravo odklene.
   const ACCT_BLOCKED = "Preveč napačnih poskusov. Poskusi čez eno uro ali se odjavi in znova prijavi z geslom računa.";
   // Potrditev, da dejanje opravi imetnik računa (geslo računa ali nova prijava z Apple), ne kdo drug na napravi s
@@ -162,7 +167,13 @@ export function mountAccounts(app, store, opts = {}) {
   // Število profilov pri aktivacijski kodi je lastnost kode, ki jo je račun porabil.
   const accessOf = (p) => accessFor(p, Date.now(), p.promo_until ? promo.termsOf(p.id).seats : promoCfg.seats);
 
-  const baseUrl = (req) => (env.EVKLID_BASE_URL || (req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)).replace(/\/$/, "");
+  // Naslov v povezavah e-pošte in plačil. V produkciji brez EVKLID_BASE_URL nikoli iz glave Host (SRV-001: kdor pošlje
+  // tujo glavo Host, bi dobil povezavo za novo geslo na svoj strežnik) in ne localhost (opravila v ozadju), ampak domena.
+  const baseUrl = (req) =>
+    (env.EVKLID_BASE_URL ||
+      (jeProdukcija(env) ? `https://${BRAND.domain}` : req ? `${req.protocol}://${req.get("host")}` : `http://localhost:${env.PORT || 3000}`)
+    ).replace(/\/$/, "");
+  if (jeProdukcija(env) && !env.EVKLID_BASE_URL) log.warn?.(`[evklid] EVKLID_BASE_URL ni nastavljen: povezave v e-pošti in plačilih kažejo na https://${BRAND.domain}`);
 
   // --- podatki ---
   // Vroče poizvedbe (pravice in meje se na eno sporočilo inštruktorju izračunajo večkrat: ~340 branj staršev) imajo
@@ -249,7 +260,7 @@ export function mountAccounts(app, store, opts = {}) {
   const isAdminEmail = (p) => !!p?.email_verified_at && adminEmails.includes(String(p.email).toLowerCase());
   // Točka A9: skrbniške pravice šele po kodi na e-pošto (glej skrbnik_potrditve spodaj).
   const skrbnikKoda =
-    env.EVKLID_ADMIN_KODA === "1" || (env.EVKLID_ADMIN_KODA !== "0" && (env.NODE_ENV === "production" || /^https:/i.test(env.EVKLID_BASE_URL || "")));
+    env.EVKLID_ADMIN_KODA === "1" || (env.EVKLID_ADMIN_KODA !== "0" && jeProdukcija(env));
 
   // Imetnik računa, mlajši od 18 let (dijak, ki je račun ustvaril sam): sme imeti samo svoj profil.
   const isMinor = (p) => {
@@ -301,7 +312,7 @@ export function mountAccounts(app, store, opts = {}) {
     inviteAllThrottle, resendThrottle, resendNetThrottle, devLinks, locks, profileLockOn, profileLocked, accountLocks, accountThrottle, lockable,
     reauthHooks, profileThrottle, emailThrottle, ipThrottle, acrossThrottle, ACCT_BLOCKED, noPassword, confirmOwner, json, log, promoCfg, promo,
     accessOf, baseUrl, getParent, parentByEmail, parentByCustomer, childIds, birthYear, children, ownerOf, update, dropForeignAccess, dropPreConfirm,
-    preConfirmLoss, isAdminEmail, skrbnikKoda, isMinor, pismoPotrditve, birthMissing, publicParent, pozni: [],
+    preConfirmLoss, isAdminEmail, skrbnikKoda, isMinor, pismoPotrditve, birthMissing, publicParent, omejitev, pozni: [],
   };
   Object.assign(ctx, pripraviMeje(ctx));
   Object.assign(ctx, namestiPrijavo(app, ctx));
@@ -318,11 +329,14 @@ export function mountAccounts(app, store, opts = {}) {
 
   if (opts.scheduler !== false) {
     const timer = setInterval(() => {
-      inactiveDaily().catch((e) => log.error?.("[evklid] neaktivni računi:", e.message));
-      if (process.env.EVKLID_WEEKLY_EMAIL !== "0" && isSendTime()) sendWeeklyAll().catch((e) => log.error?.("[evklid] tedenska poročila:", e.message));
-      if (process.env.EVKLID_GOAL_EMAIL !== "0" && isReminderTime()) sendGoalRemindersAll().catch((e) => log.error?.("[evklid] opomniki cilja:", e.message));
-      billing.billingDaily().catch((e) => log.error?.("[evklid] dnevna opravila plačil:", e.message));
-      withdrawals?.retryAcks().catch((e) => log.error?.("[evklid] potrdila o odstopu (ponovno):", e.message));
+      // Med zaustavitvijo se opravila v ozadju ne začnejo; začeta zaustavitev počaka do konca (REV-SRV-001).
+      if (opravila.zaprto) return;
+      const vOzadju = (ime, fn) => opravila.sledi(ime, fn).catch((e) => log.error?.(`[evklid] ${ime}:`, e.message));
+      vOzadju("neaktivni računi", inactiveDaily);
+      if (process.env.EVKLID_WEEKLY_EMAIL !== "0" && isSendTime()) vOzadju("tedenska poročila", sendWeeklyAll);
+      if (process.env.EVKLID_GOAL_EMAIL !== "0" && isReminderTime()) vOzadju("opomniki cilja", sendGoalRemindersAll);
+      vOzadju("dnevna opravila plačil", () => billing.billingDaily());
+      if (withdrawals) vOzadju("potrdila o odstopu (ponovno)", () => withdrawals.retryAcks());
       try {
         guests.cleanup();
       } catch (e) {

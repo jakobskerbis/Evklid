@@ -13,6 +13,7 @@ import { BIRTH_MISSING_PAY } from "../accounts/age.js";
 import { insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, livePayBlocked, LIVE_BLOCKED } from "../accounts/potrdilo.js";
 import { STOPNJE, visja } from "../../public/stopnja.js";
 import { appMark } from "../mobile/trgovina.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // brez I, O, 0, 1
 export const newCode = () =>
@@ -172,7 +173,7 @@ export function mountGifts(app, ctx) {
         created_at: g.created_at,
       }));
 
-  app.post("/api/billing/gift", json, async (req, res) => {
+  app.post("/api/billing/gift", json, kotOpravilo("placilo", async (req, res) => {
     const p = req.parent;
     if (pilotOf(p)) return res.status(409).json({ error: "Med pilotom nakup ni mogoč. Po koncu pilota bo spet na voljo.", pilot: true });
     if (!stripe.enabled)
@@ -255,10 +256,10 @@ export function mountGifts(app, ctx) {
           error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova.",
         });
     }
-  });
+  }));
 
   // Vrnitev s plačilne strani (deluje tudi brez webhooka).
-  app.post("/api/billing/gift/confirm", json, async (req, res) => {
+  app.post("/api/billing/gift/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (!stripe.enabled)
       return res
         .status(503)
@@ -289,7 +290,7 @@ export function mountGifts(app, ctx) {
           error: "Plačila ni bilo mogoče preveriti. Osveži stran čez minuto.",
         });
     }
-  });
+  }));
 
   return {
     complete,

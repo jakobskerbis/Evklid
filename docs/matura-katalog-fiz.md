@@ -12,59 +12,56 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 **Kako je ocenjeno.** Prvi pregledovalec (Opus), 25. 11. 2026: iskanje pojmov po vseh 42 lekcijah FIZ-SS-1 do FIZ-SS-4 (`grep`) in branje ustreznih odlomkov (razlaga, rešeni primeri, »Preveri se«, »Drugače«). Vse lekcije FIZ-SS imajo v glavi `avtor: AI` in `stanje: preverjeno`, kar pomeni strojno preverjeno (oblika, numerični koraki), ne strokovno recenzirano. Ta preglednica je torej strojna ocena, ki sta jo potrdila dva neodvisna pregledovalca (glej »Pregled«); vzorec naj pred objavo preveri še učitelj fizike.
 
+**Ponovna ocena (10. 12. 2026).** Po prvi oceni so bile dodane štiri lekcije: `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` in `FIZ-SS-4/meritve-grafi-in-porocilo` (vse štiri še `stanje: osnutek`, ne `preverjeno`). Ocenjenih je zdaj 46 lekcij FIZ-SS-1 do FIZ-SS-4 (ob prvi oceni 42). Vse točke z oceno »delno«, »manjka« ali »OŠ«, ki bi jih nova lekcija lahko pokrila, je ponovno ocenil Opus z branjem teh lekcij po istih merilih (10. 12. 2026); nova lekcija je dodana kot vir tudi pri točkah »da«, ki jih očitno dopolni. Ocene drugih točk so iz 25. 11. 2026. Vse vsote (tudi z zvezdico) so preštete iz preglednic s skripto, ne ročno.
+
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 170 (72,3 %), delno: 48, manjka: 11, snov OŠ: 6. Od tega z zvezdico: 77 točk (da 41, delno 29, manjka 7, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 129, delno 19, manjka 4, OŠ 6).
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 216 (91,9 %), delno: 14 (6,0 %), manjka: 2 (0,9 %), snov OŠ: 3 (1,3 %). Od tega z zvezdico: 77 točk (da 67, delno 8, manjka 2, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 149, delno 6, manjka 0, OŠ 3). Stanje po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
-| 4.1 Fizikalne količine in enote | 9 | 7 | 2 | 0 | 0 | 1 (0 / 1 / 0) |
+| 4.1 Fizikalne količine in enote | 9 | 9 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.2 Premo in krivo gibanje | 18 | 18 | 0 | 0 | 0 | 6 (6 / 0 / 0) |
-| 4.3 Sila in navor | 15 | 13 | 2 | 0 | 0 | 3 (3 / 0 / 0) |
-| 4.4 Newtonovi zakoni in gravitacija | 8 | 7 | 0 | 0 | 1 | 2 (2 / 0 / 0) |
+| 4.3 Sila in navor | 15 | 15 | 0 | 0 | 0 | 3 (3 / 0 / 0) |
+| 4.4 Newtonovi zakoni in gravitacija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.5 Izrek o gibalni količini | 6 | 3 | 2 | 1 | 0 | 2 (0 / 1 / 1) |
 | 4.6 Delo in energija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.7 Tekočine | 3 | 3 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.8 Temperatura | 9 | 9 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| 4.9 Notranja energija in toplota | 19 | 14 | 4 | 1 | 0 | 8 (3 / 4 / 1) |
+| 4.9 Notranja energija in toplota | 19 | 15 | 3 | 1 | 0 | 8 (4 / 3 / 1) |
 | 4.10 Električni naboj in polje | 19 | 13 | 3 | 0 | 3 | 6 (3 / 3 / 0) |
-| 4.11 Električni tok | 15 | 13 | 2 | 0 | 0 | 4 (3 / 1 / 0) |
-| 4.12 Magnetno polje | 14 | 8 | 4 | 0 | 2 | 7 (3 / 4 / 0) |
-| 4.13 Indukcija | 12 | 8 | 4 | 0 | 0 | 7 (4 / 3 / 0) |
-| 4.14 Nihanje | 15 | 6 | 7 | 2 | 0 | 5 (0 / 4 / 1) |
-| 4.15 Valovanje | 19 | 11 | 3 | 5 | 0 | 7 (2 / 2 / 3) |
+| 4.11 Električni tok | 15 | 15 | 0 | 0 | 0 | 4 (4 / 0 / 0) |
+| 4.12 Magnetno polje | 14 | 14 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
+| 4.13 Indukcija | 12 | 12 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
+| 4.14 Nihanje | 15 | 15 | 0 | 0 | 0 | 5 (5 / 0 / 0) |
+| 4.15 Valovanje | 19 | 19 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.16 Svetloba in optika | 13 | 9 | 4 | 0 | 0 | 4 (3 / 1 / 0) |
-| 4.17 Atom | 11 | 8 | 3 | 0 | 0 | 1 (1 / 0 / 0) |
-| 4.18 Atomsko jedro | 16 | 8 | 6 | 2 | 0 | 7 (1 / 5 / 1) |
-| 4.19 Astronomija | 6 | 4 | 2 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **170** | **48** | **11** | **6** | **77 (41 / 29 / 7)** |
+| 4.17 Atom | 11 | 9 | 2 | 0 | 0 | 1 (1 / 0 / 0) |
+| 4.18 Atomsko jedro | 16 | 16 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
+| 4.19 Astronomija | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
+| **Skupaj** | **235** | **216** | **14** | **2** | **3** | **77 (67 / 8 / 2)** |
 
-Najšibkejši so sklopi 4.14 Nihanje (da 6 od 15), 4.18 Atomsko jedro (da 8 od 16), 4.12 Magnetno polje (da 8 od 14) in 4.15 Valovanje (da 11 od 19, z največ točkami »manjka«, 5). Mehanika (4.2–4.8) je skoraj v celoti pokrita.
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 pa sklope 4.13, 4.14 in 4.15. Odprti so le še sklopi 4.5 Izrek o gibalni količini (da 3 od 6), 4.9 Notranja energija in toplota (15 od 19), 4.10 Električni naboj in polje (13 od 19), 4.16 Svetloba in optika (9 od 13) in 4.17 Atom (9 od 11); vse preostale točke pokrivajo nove lekcije F4, F5, F7 in F16. Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
 
 ### Manjka
 
-Brez zvezdice (preverja se tudi v izpitni poli 1):
-
-- 14.5.2 Resonančna krivulja.
-- 15.3.2 Odboj valovanja na krajišču vrvi; 15.4.3 Nastanek in lastnosti stoječega valovanja na struni.
-- 18.4.5 Verižna reakcija.
+Brez zvezdice: nobena (od 10. 12. 2026; prej 14.5.2, 15.3.2, 15.4.3, 18.4.5).
 
 Z zvezdico (samo izpitna pola 2):
 
 - 5.2.4\* Izrek o gibalni količini v dveh dimenzijah.
 - 9.1.7\* Specifična toplota pri stalnem tlaku in stalni prostornini.
-- 14.4.2\* Časovni potek dušenega nihanja, eksponentno pojemanje amplitude.
-- 15.4.2\* Zaporedne slike stoječega valovanja; 15.4.4\* Pogoj za lastna nihanja strune; 15.7.3\* Gibanje, hitrejše od valov, Machov stožec.
-- 18.3.2\* Reakcijska energija pri razpadu jedra.
+
+(15.7.3\* Machov stožec je od 10. 12. 2026 »da« v `FIZ-SS-3/zvok`.)
 
 ### Samo snov OŠ
 
-4.2.2 Masa in gostota (`FIZ-OS-8/gostota`); 10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop, 10.5.1 Mikroskopska razlaga influence (`FIZ-OS-9/elektricni-naboj`); 12.1.1 Sile med magneti, 12.1.2 Polje paličastega in podkvastega magneta ter Zemlje (`FIZ-OS-9/magneti-in-magnetno-polje`).
+10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop, 10.5.1 Mikroskopska razlaga influence (`FIZ-OS-9/elektricni-naboj`). (12.1.1 in 12.1.2 sta od 10. 12. 2026 »da« v `FIZ-SS-3/magnetno-polje`.)
 
 ### Delno (po številkah)
 
-Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.1, 15.5.2, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2, 17.2.2, 18.1.2, 19.1.1, 19.2.1. Z zvezdico: 1.2.4, 5.2.3, 9.1.6, 9.1.9, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 11.1.4, 12.2.3, 12.5.3, 12.6.1, 12.7.1, 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3, 14.4.3, 15.4.1, 15.4.5, 16.4.3, 18.3.3, 18.4.1, 18.4.3, 18.4.4, 18.4.6. Kaj točno manjka, pove opomba v preglednici sklopa.
+Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 16.4.3. (13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«.) Kaj točno manjka, pove opomba v preglednici sklopa.
 
 
 ## Po sklopih
@@ -78,10 +75,10 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 1.1.3 | Pretvarjanje enot, eksponentni zapis in velikostni redi | | `FIZ-SS-1/fizikalne-kolicine-in-enote` | da |
 | 1.2.1 | Merjenje fizikalnih količin | | `FIZ-SS-1/merske-napake` | da – merila, najmanjši razdelek, slučajne in sistematične napake |
 | 1.2.2 | Povprečna vrednost, absolutna in relativna napaka meritev | | `FIZ-SS-1/merske-napake` | da |
-| 1.2.3 | Zapis rezultata z absolutno in relativno mersko napako | | `FIZ-SS-1/merske-napake` | da |
-| 1.2.4 | Računanje z napakami (seštevanje, odštevanje, množenje, deljenje, potenciranje) | * | (`MAT-SS-1/priblizki-ter-absolutna-in-relativna-napaka`) | delno – v fizikalnih lekcijah ga ni; vsoto, razliko, produkt in količnik razlaga le matematična lekcija; potenciranje in uporaba na fizikalni meritvi (gostota, g iz nihala, ploščina) manjkata |
-| 1.2.5 | Grafične predstavitve meritev | | `FIZ-SS-1/proznost`, `FIZ-SS-1/merske-napake` | delno – grafi meritev so prikazani, pravila za risanje grafa iz meritev (izbira osi in merila, napaka kot pas, premica najboljšega prileganja, linearizacija) niso razložena |
-| 1.2.6 | Razbiranje vrednosti fizikalnih količin iz grafov meritev | | `FIZ-SS-1/proznost`, `FIZ-SS-2/elektricni-tok`, `FIZ-SS-2/elektricno-polje` | da – k iz F(x), R iz I(U), C iz grafa e(U) |
+| 1.2.3 | Zapis rezultata z absolutno in relativno mersko napako | | `FIZ-SS-1/merske-napake`, `FIZ-SS-4/meritve-grafi-in-porocilo` | da |
+| 1.2.4 | Računanje z napakami (seštevanje, odštevanje, množenje, deljenje, potenciranje) | * | `FIZ-SS-4/meritve-grafi-in-porocilo` | da – vsota, razlika, produkt, količnik in potenca na fizikalnih meritvah (Primeri 1, 2 in 4, vprašanji) |
+| 1.2.5 | Grafične predstavitve meritev | | `FIZ-SS-4/meritve-grafi-in-porocilo`, `FIZ-SS-1/proznost`, `FIZ-SS-1/merske-napake` | da – osi, merilo, daljice napak, premica najboljšega prileganja, linearizacija (T² proti l, p proti 1/V) |
+| 1.2.6 | Razbiranje vrednosti fizikalnih količin iz grafov meritev | | `FIZ-SS-1/proznost`, `FIZ-SS-2/elektricni-tok`, `FIZ-SS-2/elektricno-polje`, `FIZ-SS-4/meritve-grafi-in-porocilo` | da – k iz F(x), R iz I(U), C iz grafa e(U), g iz naklona T²(l) (Primer 3, vprašanje) |
 
 ### 4.2 Premo in krivo gibanje
 
@@ -115,10 +112,10 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 3.1.3 | Razstavljanje sil na komponente v pravokotnem koordinatnem sistemu | * | `FIZ-SS-1/sile`, `FIZ-SS-1/trenje` | da |
 | 3.2.1 | Izrek o ravnovesju sil | | `FIZ-SS-1/sile` | da |
 | 3.2.2 | Sile na klancu | * | `FIZ-SS-1/trenje` | da |
-| 3.3.1 | Zunanje in notranje sile | | `FIZ-SS-1/gibalna-kolicina` | delno – le omemba »vsota zunanjih sil« pri ohranitvi gibalne količine; sistem, okolica in notranje sile (npr. vrv med povezanima telesoma) niso razloženi |
+| 3.3.1 | Zunanje in notranje sile | | `FIZ-SS-1/newtonovi-zakoni`, `FIZ-SS-1/gibalna-kolicina` | da – sistem, okolica, notranje in zunanje sile (točka 6), Primer 5 (vozička z vrvjo), vprašanje (10. 12. 2026) |
 | 3.4.1 | Prožnostne lastnosti vzmeti (Hookov zakon) | | `FIZ-SS-1/proznost` | da |
 | 3.4.2 | Vzmet kot merilnik sil | | `FIZ-SS-1/proznost`, `FIZ-SS-1/sile` | da – dinamometer, Primer 1 |
-| 3.5.1 | Kvalitativno: trenje, lepenje in sila upora sredstva | | `FIZ-SS-1/trenje` | delno – trenje in lepenje da; sila upora sredstva (odvisnost od hitrosti, oblike in sredstva, končna hitrost) le omenjena v `FIZ-SS-1/energija` |
+| 3.5.1 | Kvalitativno: trenje, lepenje in sila upora sredstva | | `FIZ-SS-1/trenje` | da – sila upora sredstva (hitrost, oblika, sredstvo) in končna hitrost padalca, vprašanje (10. 12. 2026) |
 | 3.5.2 | Trenje in koeficient trenja | | `FIZ-SS-1/trenje` | da |
 | 3.5.3 | Lepenje in koeficient lepenja | * | `FIZ-SS-1/trenje` | da |
 | 3.6.1 | Površinsko porazdeljene sile in tlak | | `FIZ-SS-1/tlak-in-vzgon` | da |
@@ -134,7 +131,7 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 4.1.2 | Zakon o vzajemnem učinku (3. Newtonov zakon) | | `FIZ-SS-1/newtonovi-zakoni` | da |
 | 4.1.3 | Newtonovi zakoni in kroženje | | `FIZ-SS-2/enakomerno-krozenje`, `FIZ-SS-2/gravitacijski-zakon` | da |
 | 4.2.1 | Teža in masa | | `FIZ-SS-1/sile`, `FIZ-SS-1/newtonovi-zakoni` | da |
-| 4.2.2 | Masa in gostota | | (`FIZ-OS-8/gostota`) | OŠ – v SS le privzeto (ρ = m/V) in uporabljeno pri vzgonu v `FIZ-SS-1/tlak-in-vzgon` |
+| 4.2.2 | Masa in gostota | | `FIZ-SS-1/tlak-in-vzgon` | da – blok o masi in gostoti s preglednico, Primer 5 (akvarij), vprašanje (10. 12. 2026) |
 | 4.3.1 | Gravitacijski zakon | | `FIZ-SS-2/gravitacijski-zakon` | da |
 | 4.3.2 | Odvisnost težnega pospeška od razdalje do središča Zemlje | * | `FIZ-SS-2/gravitacijski-zakon` | da |
 | 4.3.3 | Gibanje planetov in satelitov | * | `FIZ-SS-2/gravitacijski-zakon`, `FIZ-SS-4/osoncje-in-gibanje-planetov` | da |
@@ -179,7 +176,7 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 8.2.1 | Kvalitativno: linearna temperaturna razteznost | | `FIZ-SS-2/temperatura-in-raztezanje` | da |
 | 8.2.2 | Kvantitativno: linearna temperaturna razteznost | * | `FIZ-SS-2/temperatura-in-raztezanje` | da |
 | 8.2.3 | Prostorninska temperaturna razteznost | * | `FIZ-SS-2/temperatura-in-raztezanje` | da |
-| 8.3.1 | Splošna plinska enačba | | `FIZ-SS-2/plinska-enacba` | da – v molih, priloga v kmol (glej 9.2) |
+| 8.3.1 | Splošna plinska enačba | | `FIZ-SS-2/plinska-enacba` | da – v molih in v kilomolih kot priloga (glej 9.2) |
 | 8.3.2 | Spremembe pri stalni temperaturi | | `FIZ-SS-2/plinska-enacba` | da |
 | 8.3.3 | Spremembe pri stalnem tlaku | | `FIZ-SS-2/plinska-enacba` | da |
 | 8.3.4 | Spremembe pri stalni prostornini | | `FIZ-SS-2/plinska-enacba` | da |
@@ -191,13 +188,13 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 |---|---|---|---|---|
 | 9.1.1 | Toplota kot način izmenjave energije | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
 | 9.1.2 | Notranja energija – kvalitativni opisi pojavov | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
-| 9.1.3 | Energijski zakon | | `FIZ-SS-2/termodinamika` | da – zapis ΔW_n = Q − A ima nasprotni predznak dela kot priloga (A + Q = ΔW) |
+| 9.1.3 | Energijski zakon | | `FIZ-SS-2/termodinamika` | da – zapis s priloge A + Q = ΔW_n, A = −pΔV (glej 9.2) |
 | 9.1.4 | Specifična toplota | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
 | 9.1.5 | Delo tlaka | * | `FIZ-SS-2/termodinamika` | da |
 | 9.1.6 | Energijski zakon in termodinamične spremembe idealnega plina | * | `FIZ-SS-2/termodinamika` | delno – izobarna in izohorna sprememba da, hitro stiskanje le kvalitativno; izotermna sprememba (ΔW = 0) in zveza ΔW = m c_v ΔT manjkata |
 | 9.1.7 | Specifična toplota pri stalnem tlaku in stalni prostornini | * | – | manjka |
 | 9.1.8 | Agregatna stanja in fazni prehodi | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
-| 9.1.9 | Latentna toplota (talilna, izparilna, sežigna) | * | `FIZ-SS-2/notranja-energija-in-toplota` | delno – talilna in izparilna da; sežigna toplota (Q = qm) manjka |
+| 9.1.9 | Latentna toplota (talilna, izparilna, sežigna) | * | `FIZ-SS-2/notranja-energija-in-toplota` | da – sežigna toplota Q = qm (točka 8, preglednica goriv), Primer 5 (butan), vprašanje (10. 12. 2026) |
 | 9.2.1 | Toplotni tok | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
 | 9.2.2 | Koeficient toplotne prevodnosti | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
 | 9.2.3 | Toplotni tok v stacionarnih razmerah | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
@@ -240,10 +237,10 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 11.1.1 | Naboj in jakost električnega toka | | `FIZ-SS-2/elektricni-tok` | da |
 | 11.1.2 | Napetost vira in napetost na porabniku | | `FIZ-SS-2/elektricna-vezja` | da |
 | 11.1.3 | Kirchhoffova izreka v preprostih vezjih | | `FIZ-SS-2/elektricna-vezja` | da |
-| 11.1.4 | Kirchhoffova izreka v sestavljenih vezjih | * | `FIZ-SS-2/elektricna-vezja` | delno – rešena le mešana vezava z enim virom; vezja z več viri ali več zankami ni (le v tekmovalni `FIZ-TEK-SS/tokokrogi-s-kirchhoffovimi-pravili`) |
+| 11.1.4 | Kirchhoffova izreka v sestavljenih vezjih | * | `FIZ-SS-2/elektricna-vezja` | da – postopek za vezja z več viri, Primer 5 (dva vira, dve zanki), vprašanje z negativnim tokom (10. 12. 2026) |
 | 11.2.1 | Napetost in tok pri idealnih upornikih | | `FIZ-SS-2/elektricni-tok` | da |
 | 11.2.2 | Upor upornika | | `FIZ-SS-2/elektricni-tok` | da |
-| 11.2.3 | Specifični upor snovi | | `FIZ-SS-2/elektricni-tok` | delno – R = ρl/S le v »Drugače: Bolj natančno«, brez primera; priloga piše ζ |
+| 11.2.3 | Specifični upor snovi | | `FIZ-SS-2/elektricni-tok` | da – R = ζl/S v razlagi (točka 7, oznaka kot priloga), Primer 5 (grelna žica), vprašanje (10. 12. 2026) |
 | 11.2.4 | Nadomestni upor pri zaporedni in vzporedni vezavi | | `FIZ-SS-2/elektricna-vezja` | da |
 | 11.2.5 | Merjenje električnega toka | | `FIZ-SS-2/elektricni-tok` | da |
 | 11.2.6 | Merjenje električne napetosti | | `FIZ-SS-2/elektricni-tok` | da |
@@ -257,33 +254,33 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 12.1.1 | Sile med magneti | | (`FIZ-OS-9/magneti-in-magnetno-polje`) | OŠ |
-| 12.1.2 | Polje paličastega in podkvastega magneta ter Zemlje | | (`FIZ-OS-9/magneti-in-magnetno-polje`) | OŠ – v SS le gostota Zemljinega polja kot podatek in »tuljava je kot paličasti magnet« |
+| 12.1.1 | Sile med magneti | | `FIZ-SS-3/magnetno-polje` | da |
+| 12.1.2 | Polje paličastega in podkvastega magneta ter Zemlje | | `FIZ-SS-3/magnetno-polje` | da |
 | 12.2.1 | Kvalitativno: polje ravnega vodnika | | `FIZ-SS-3/magnetno-polje` | da |
 | 12.2.2 | Kvalitativno: polje tuljave | | `FIZ-SS-3/magnetno-polje` | da |
-| 12.2.3 | Delovanje in uporaba elektromagneta | * | `FIZ-SS-3/magnetno-polje` | delno – v SS en stavek; delovanje in uporaba (rele, dvigalni magnet, zvonec) le v OŠ `FIZ-OS-9/elektromagnet` |
+| 12.2.3 | Delovanje in uporaba elektromagneta | * | `FIZ-SS-3/magnetno-polje` | da |
 | 12.3.1 | Lastnosti sile na tokovni vodnik v magnetnem polju | | `FIZ-SS-3/magnetna-sila` | da |
 | 12.4.1 | Gostota magnetnega polja | | `FIZ-SS-3/magnetno-polje`, `FIZ-SS-3/magnetna-sila` | da |
 | 12.4.2 | Gostota polja v okolici ravnega vodnika | * | `FIZ-SS-3/magnetno-polje` | da |
 | 12.4.3 | Gostota polja znotraj dolge tuljave | * | `FIZ-SS-3/magnetno-polje` | da |
 | 12.5.1 | Lastnosti sile na gibajoči se nabiti delec v homogenem magnetnem polju | | `FIZ-SS-3/magnetna-sila` | da |
 | 12.5.2 | Velikost te sile | * | `FIZ-SS-3/magnetna-sila` | da |
-| 12.5.3 | Tir nabitih delcev v homogenem električnem in magnetnem polju, masni spektrometer | * | `FIZ-SS-3/magnetna-sila` | delno – krožni tir v magnetnem polju da; tir v električnem polju (parabola med ploščama) in masni spektrometer manjkata (spektrometer le v tekmovalni `FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila`) |
-| 12.6.1 | Navor na tokovno zanko v homogenem magnetnem polju | * | `FIZ-SS-3/magnetna-sila` | delno – sila na odseke žice v elektromotorju (Primer 1, Primer 4: skupna sila na rotor); navor na zanko (M = NISB sin α, priloga) in vrtenje zanke manjkata |
-| 12.7.1 | Magnetni pretok skozi ploskev v homogenem polju | * | `FIZ-SS-3/indukcija` | delno – le Φ = BS pri pravokotnem polju; Φ = BS cos α (priloga) ni |
+| 12.5.3 | Tir nabitih delcev v homogenem električnem in magnetnem polju, masni spektrometer | * | `FIZ-SS-3/magnetna-sila` | da |
+| 12.6.1 | Navor na tokovno zanko v homogenem magnetnem polju | * | `FIZ-SS-3/magnetna-sila` | da |
+| 12.7.1 | Magnetni pretok skozi ploskev v homogenem polju | * | `FIZ-SS-3/indukcija` | da |
 
 ### 4.13 Indukcija
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 13.1.1 | Kvalitativno: indukcija pri premikanju vodnika v magnetnem polju | | `FIZ-SS-3/indukcija` | delno – en stavek o magnetni sili na elektrone v gibajoči se žici; primer s palico na tirnicah in U_i = lvB (priloga) manjkata |
+| 13.1.1 | Kvalitativno: indukcija pri premikanju vodnika v magnetnem polju | | `FIZ-SS-3/indukcija` | da |
 | 13.1.2 | Kvalitativno: indukcija pri spreminjanju polja v tuljavi | | `FIZ-SS-3/indukcija` | da |
 | 13.1.3 | Splošni indukcijski zakon | * | `FIZ-SS-3/indukcija` | da |
 | 13.1.4 | Lenzovo pravilo | * | `FIZ-SS-3/indukcija` | da |
-| 13.1.5 | Kvantitativno: indukcija pri vrtenju tuljave v magnetnem polju | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | delno – U = U₀ sin ωt je podan, zveza U₀ = NSBω in račun za generator manjkata |
+| 13.1.5 | Kvantitativno: indukcija pri vrtenju tuljave v magnetnem polju | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da – U_i = ωSB sin ωt (priloga) in U₀ = NSBω, šolski generator (Primer 5, vprašanje) |
 | 13.2.1 | Transformiranje napetosti | | `FIZ-SS-3/indukcija` | da |
-| 13.3.1 | Induktivnost tuljave | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | delno – le opisno (»upira se spremembi toka«); L = Φ/I in samoindukcija manjkata |
-| 13.4.1 | Energija tuljave, po kateri teče tok | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | delno – W = LI²/2 le v »Drugače« pri izpeljavi Thomsonove enačbe, brez primera |
+| 13.3.1 | Induktivnost tuljave | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da – L = Φ/I (Φ skozi vse ovoje), samoindukcija U_i = −LΔI/Δt (točka 8, Primer 6, vprašanje) |
+| 13.4.1 | Energija tuljave, po kateri teče tok | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da – W_m = LI²/2 v točki 8 (Primer 6, dve vprašanji) |
 | 13.5.1 | Nihajni krog – kvalitativno: zgradba in delovanje | | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da |
 | 13.5.2 | Energijske pretvorbe v nihajnem krogu | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da |
 | 13.5.3 | Lastni nihajni čas nihajnega kroga | * | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da |
@@ -296,18 +293,18 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 14.1.1 | Odmik, amplituda in ravnovesna lega | | `FIZ-SS-3/nihanje` | da |
 | 14.1.2 | Nihajni čas in frekvenca | | `FIZ-SS-3/nihanje` | da |
 | 14.1.3 | Graf odmika od časa pri sinusnem nihanju | | `FIZ-SS-3/nihanje` | da |
-| 14.1.4 | Grafi odmika, hitrosti in pospeška pri periodičnem gibanju | * | `FIZ-SS-3/nihanje` | delno – le graf odmika; grafa hitrosti in pospeška ter njun zamik manjkata |
-| 14.1.5 | Časovna odvisnost odmika, hitrosti in pospeška pri sinusnem nihanju | * | `FIZ-SS-3/nihanje` | delno – x = x₀ cos ωt ter v₀ = ωx₀, a₀ = ω²x₀ le v »Drugače«; v(t) in a(t) (priloga) manjkata |
+| 14.1.4 | Grafi odmika, hitrosti in pospeška pri periodičnem gibanju | * | `FIZ-SS-3/nihanje` | da – grafi x/x₀, v/v₀, a/a₀ z zamikom četrt nihaja in a = −ω²x (točka 6, vprašanje z grafom) |
+| 14.1.5 | Časovna odvisnost odmika, hitrosti in pospeška pri sinusnem nihanju | * | `FIZ-SS-3/nihanje` | da – x = x₀ sin ωt, v = ωx₀ cos ωt, a = −ω²x₀ sin ωt s priloge (točka 6, Primer 4, vprašanje) |
 | 14.2.1 | Nihalo na vijačno vzmet | | `FIZ-SS-3/nihanje` | da |
 | 14.2.2 | Nitno nihalo | | `FIZ-SS-3/nihanje`, `FIZ-SS-4/mesane-maturitetne-naloge` | da |
-| 14.2.3 | Newtonov zakon za nihajni čas nihala na vzmet | * | `FIZ-SS-3/nihanje` | delno – le omemba »iz Newtonovega zakona«; ω² = k/m iz ma = −kx ni izpeljan |
+| 14.2.3 | Newtonov zakon za nihajni čas nihala na vzmet | * | `FIZ-SS-3/nihanje` | da – ω² = k/m iz ma = −kx (točka 6, vprašanje s pospeškom in odmikom) |
 | 14.3.1 | Energijske pretvorbe pri nihalu na vzmet | | `FIZ-SS-3/nihanje` | da |
-| 14.3.2 | Energijske pretvorbe pri nitnem nihalu | | `FIZ-SS-3/nihanje` | delno – en stavek, brez primera ali vprašanja |
-| 14.4.1 | Kvalitativno: dušeno nihanje in razlogi za dušenje | | `FIZ-SS-3/nihanje` | delno – dva stavka (trenje, upor zraka); brez grafa in razlage |
-| 14.4.2 | Graf dušenega nihanja, eksponentno pojemanje amplitude | * | – | manjka – le stavek »amplituda se manjša« (šteto pri 14.4.1); grafa in eksponentnega pojemanja ni |
-| 14.4.3 | Energija pri dušenem nihanju | * | `FIZ-SS-3/nihanje` | delno – en stavek v razlagi (trenje in upor zraka odvzemata energijo); zveza energije z amplitudo (W ∝ x₀²) in izguba energije v enem nihaju manjkata |
-| 14.5.1 | Vsiljeno nihanje in lastna frekvenca | | `FIZ-SS-3/nihanje`, `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | delno – lastna frekvenca razložena (nihala, nihajni krog s primeri); vsiljeno nihanje (vzbujanje z drugo frekvenco, odziv nihala) manjka |
-| 14.5.2 | Resonančna krivulja | | – | manjka |
+| 14.3.2 | Energijske pretvorbe pri nitnem nihalu | | `FIZ-SS-3/nihanje` | da – h = l(1 − cos φ₀), mgh = mv₀²/2 (Primer 5 z gugalnico, vprašanje) |
+| 14.4.1 | Kvalitativno: dušeno nihanje in razlogi za dušenje | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/nihanje` | da |
+| 14.4.2 | Graf dušenega nihanja, eksponentno pojemanje amplitude | * | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – ovojnica, razpolovni čas amplitude, x₀(0)·e^(−t/τ) (Primer 1) |
+| 14.4.3 | Energija pri dušenem nihanju | * | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – W ∝ x₀², izguba energije v enem nihaju (Primer 2, vprašanji) |
+| 14.5.1 | Vsiljeno nihanje in lastna frekvenca | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/nihanje`, `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da – vzbujevalnik, nihanje s frekvenco vzbujevalnika, lastna frekvenca brvi (Primer 3) |
+| 14.5.2 | Resonančna krivulja | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – vpliv dušenja na višino in širino vrha, vprašanje z blažilniki |
 
 ### 4.15 Valovanje
 
@@ -317,20 +314,20 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 15.1.2 | Zveza med hitrostjo, valovno dolžino in frekvenco | | `FIZ-SS-3/valovanje` | da |
 | 15.2.1 | Longitudinalno in transverzalno valovanje | | `FIZ-SS-3/valovanje` | da |
 | 15.3.1 | Grafično sestavljanje valovanj | | `FIZ-SS-3/valovanje` | da |
-| 15.3.2 | Odboj valovanja na krajišču vrvi | | – | manjka – prosto in vpeto krajišče, obrat faze |
-| 15.4.1 | Zaporedne slike gibanja delov snovi pri potujočem valovanju | * | `FIZ-SS-3/valovanje` | delno – le simulacija sledenja delcu; smer gibanja delca iz trenutne slike in zaporedne slike niso razložene |
-| 15.4.2 | Zaporedne slike gibanja delov snovi pri stoječem valovanju | * | – | manjka |
-| 15.4.3 | Nastanek in lastnosti stoječega valovanja na struni | | – | manjka – razloženo le v tekmovalni `FIZ-TEK-SS/nihanje-in-valovanje` |
-| 15.4.4 | Stoječe valovanje na struni, pogoj za lastna nihanja | * | – | manjka |
-| 15.4.5 | Hitrost valovanja in napetost strune | * | `FIZ-SS-3/valovanje` | delno – c = √(F/μ) le v »Drugače: Bolj natančno«, v razlagi in »Preveri se« le kvalitativno (hitrost določa napetost vrvi); rešeni primer in oblika c = √(Fl/m) iz priloge manjkata |
+| 15.3.2 | Odboj valovanja na krajišču vrvi | | `FIZ-SS-3/stojece-valovanje` | da – prosto in vpeto krajišče, obrat faze |
+| 15.4.1 | Zaporedne slike gibanja delov snovi pri potujočem valovanju | * | `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-3/valovanje` | da – premik slike za cΔt, smer gibanja delcev (Primer 1) |
+| 15.4.2 | Zaporedne slike gibanja delov snovi pri stoječem valovanju | * | `FIZ-SS-3/stojece-valovanje` | da |
+| 15.4.3 | Nastanek in lastnosti stoječega valovanja na struni | | `FIZ-SS-3/stojece-valovanje` | da – vozli, hrbti, energija ujeta med vozli (vprašanje) |
+| 15.4.4 | Stoječe valovanje na struni, pogoj za lastna nihanja | * | `FIZ-SS-3/stojece-valovanje` | da – L = nλ/2, ν_n = nc/(2L) (Primer 2, vprašanje) |
+| 15.4.5 | Hitrost valovanja in napetost strune | * | `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-3/valovanje` | da – c = √(Fl/m) s priloge (Primera 2 in 3, vprašanje) |
 | 15.5.1 | Prehod valovanja med območjema z različnima hitrostma | | `FIZ-SS-3/valovanje` | da – frekvenca ostane, spremenita se hitrost in valovna dolžina |
-| 15.5.2 | Lomni zakon | | `FIZ-SS-3/geometrijska-optika` | delno – le za svetlobo z lomnimi količniki; oblika sin α/sin β = c₁/c₂ za valove na vodi in zvok ni |
+| 15.5.2 | Lomni zakon | | `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-3/geometrijska-optika` | da – sin α/sin β = c₁/c₂ za valove na vodi (vprašanje) |
 | 15.6.1 | Uklon valovanja | | `FIZ-SS-3/valovna-optika` | da |
 | 15.6.2 | Interferenca, ojačitve in oslabitve | | `FIZ-SS-3/valovanje` | da |
 | 15.6.3 | Smeri ojačitev in oslabitev pri dveh sočasnih izvirih | * | `FIZ-SS-3/valovanje`, `FIZ-SS-3/valovna-optika` | da |
 | 15.7.1 | Kvalitativno: Dopplerjev pojav | | `FIZ-SS-3/zvok` | da |
 | 15.7.2 | Dopplerjev pojav in sprememba frekvence | * | `FIZ-SS-3/zvok` | da |
-| 15.7.3 | Gibanje, hitrejše od valov, Machov stožec in njegov kot | * | – | manjka |
+| 15.7.3 | Gibanje, hitrejše od valov, Machov stožec in njegov kot | * | `FIZ-SS-3/zvok` | da – Machov stožec, sin α = c/v (skica, Primer 5 z nadzvočnim letalom, vprašanje) |
 | 15.8.1 | Zvok kot longitudinalno valovanje | | `FIZ-SS-3/zvok` | da |
 
 ### 4.16 Svetloba in optika
@@ -360,7 +357,7 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | 17.1.3 | Sestava atoma s periodnim sistemom | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 17.1.4 | Naboj in masa elektrona | | `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da |
 | 17.2.1 | Energija fotona | | `FIZ-SS-4/fotoefekt-in-foton` | da |
-| 17.2.2 | Fotoefekt in delovanje fotocelice | | `FIZ-SS-4/fotoefekt-in-foton` | delno – fotoefekt da; zaporna napetost le v »Drugače: Bolj natančno«; fotocelica kot vezje (katoda, anoda, fototok in njegova odvisnost od svetlobe) ni razložena |
+| 17.2.2 | Fotoefekt in delovanje fotocelice | | `FIZ-SS-4/fotoefekt-in-foton` | da – fotocelica v razlagi (katoda, anoda, fototok, nasičeni tok ∝ jakost, zaporna napetost e₀U_z = W_k), vprašanje |
 | 17.2.3 | Izstopno delo, mejna frekvenca, kinetična energija elektronov | * | `FIZ-SS-4/fotoefekt-in-foton` | da |
 | 17.3.1 | Energijska stanja atomov | | `FIZ-SS-4/atom` | da |
 | 17.3.2 | Prehodi med energijskimi stanji | | `FIZ-SS-4/atom` | da |
@@ -372,28 +369,28 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
 | 18.1.1 | Naboj in masa nukleonov | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
-| 18.1.2 | Sestava in velikost jedra | | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – sestava da; velikost le »100 000-krat manjše od atoma«, red velikosti v fm in odvisnost od A manjkata |
+| 18.1.2 | Sestava in velikost jedra | | `FIZ-SS-4/jedro-in-radioaktivnost` | da – r = r₀∛A, r₀ ≈ 1,2 fm, U-238 ≈ 7,4 fm v razlagi; vprašanje (Al-27) |
 | 18.1.3 | Masno in vrstno število | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.1.4 | Izotopi | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.1.5 | Zveza med maso in energijo | | `FIZ-SS-4/jedro-in-radioaktivnost`, `FIZ-SS-4/zvezde-in-vesolje` | da |
 | 18.2.1 | Masni defekt in vezavna energija | | `FIZ-SS-4/jedro-in-radioaktivnost` | da – Primer 4 |
 | 18.2.2 | Specifična vezavna energija in stabilnost jedra | * | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 18.3.1 | Razpadi alfa, beta in gama ter njihove lastnosti | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
-| 18.3.2 | Reakcijska energija pri razpadu jedra | * | – | manjka – Δm c² je uporabljen le pri vezavni energiji in cepitvi; energija, ki se sprosti pri razpadu alfa ali beta, ni omenjena |
-| 18.3.3 | Aktivnost, razpolovni čas in razpadna konstanta | * | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – aktivnost in razpolovni čas da; razpadna konstanta λ, A = λN, N = N₀e^(−λt), λ = ln 2/t₁/₂ (priloga) manjkajo |
-| 18.4.1 | Jedrske reakcije s periodnim sistemom | * | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – zapis razpadov da; reakcije z obstreljevanjem (npr. nevtron in jedro) in iskanje neznanega delca manjkajo |
+| 18.3.2 | Reakcijska energija pri razpadu jedra | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor` | da – razpada alfa in beta iz atomskih mas (Primer 2, vprašanje s ⁶⁰Co) |
+| 18.3.3 | Aktivnost, razpolovni čas in razpadna konstanta | * | `FIZ-SS-4/jedro-in-radioaktivnost` | da – λ = ln 2/t₁/₂, A = λN, N = N₀e^(−λt) (Primer 5, vprašanje z radonom) |
+| 18.4.1 | Jedrske reakcije s periodnim sistemom | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor`, `FIZ-SS-4/jedro-in-radioaktivnost` | da – obstreljevanje, neznani delec iz A in Z (Primer 1) |
 | 18.4.2 | Jedrska cepitev in zlivanje jeder | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
-| 18.4.3 | Ohranitveni zakoni pri jedrskih reakcijah | * | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – ohranitev masnega in vrstnega števila da; ohranitev energije in gibalne količine pri reakciji ni |
-| 18.4.4 | Energija jedrskih reakcij | * | `FIZ-SS-4/zvezde-in-vesolje` | delno – le račun zlivanja vodika v helij; splošni postopek (razlika mas, 931,5 MeV na u) za cepitev in reakcije manjka |
-| 18.4.5 | Verižna reakcija | | – | manjka |
-| 18.4.6 | Zgradba in delovanje jedrskega reaktorja | * | `FIZ-SS-4/jedro-in-radioaktivnost` | delno – le en odstavek v »Drugače: Iz vsakdanjega življenja« (Krško: toplota cepitve segreva vodo, para poganja turbino); gorivo, moderator, krmilne palice, hladilo in nadzor verižne reakcije manjkajo |
+| 18.4.3 | Ohranitveni zakoni pri jedrskih reakcijah | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor`, `FIZ-SS-4/jedro-in-radioaktivnost` | da – tudi energija in gibalna količina (odboj pri razpadu alfa, Primer 2) |
+| 18.4.4 | Energija jedrskih reakcij | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor`, `FIZ-SS-4/zvezde-in-vesolje` | da – Δm · 931,5 MeV/u za cepitev in reakcije z obstreljevanjem (Primeri 1, 3 in 4) |
+| 18.4.5 | Verižna reakcija | | `FIZ-SS-4/jedrske-reakcije-in-reaktor` | da – faktor množenja, kritična masa (vprašanji) |
+| 18.4.6 | Zgradba in delovanje jedrskega reaktorja | * | `FIZ-SS-4/jedrske-reakcije-in-reaktor`, `FIZ-SS-4/jedro-in-radioaktivnost` | da – gorivo, moderator, kontrolne palice, hladilo, NEK (vprašanje) |
 
 ### 4.19 Astronomija
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 19.1.1 | Glavni tipi objektov v Osončju (planet, satelit, asteroid, komet, meteoroid) | | `FIZ-SS-4/osoncje-in-gibanje-planetov` | delno – meteoroid (meteor, meteorit) manjka |
-| 19.2.1 | Glavni tipi objektov v vesolju (zvezda, zvezdna kopica, galaksija, jata galaksij) | | `FIZ-SS-4/zvezde-in-vesolje` | delno – zvezda in galaksija da; zvezdna kopica in jata galaksij manjkata |
+| 19.1.1 | Glavni tipi objektov v Osončju (planet, satelit, asteroid, komet, meteoroid) | | `FIZ-SS-4/osoncje-in-gibanje-planetov` | da – meteoroid, meteor in meteorit v razlagi, vprašanje |
+| 19.2.1 | Glavni tipi objektov v vesolju (zvezda, zvezdna kopica, galaksija, jata galaksij) | | `FIZ-SS-4/zvezde-in-vesolje` | da – razsuta in kroglasta kopica, galaksija, jata galaksij (razlaga 7), vprašanje |
 | 19.2.2 | Velikosti in razdalje v Osončju in vesolju, svetlobno leto | | `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-4/osoncje-in-gibanje-planetov` | da |
 | 19.3.1 | Gravitacijski zakon pri kroženju planetov in satelitov | * | `FIZ-SS-4/osoncje-in-gibanje-planetov`, `FIZ-SS-2/gravitacijski-zakon` | da |
 | 19.4.1 | Temperatura površja Sonca in gostota svetlobnega toka | * | `FIZ-SS-4/zvezde-in-vesolje` | da |
@@ -402,13 +399,13 @@ Brez zvezdice: 1.2.5, 3.3.1, 3.5.1, 5.1.1, 11.2.3, 13.1.1, 14.3.2, 14.4.1, 14.5.
 
 ## Laboratorijske vaje (6.2)
 
-Vaje so notranji del izpita (20 %); katalog jih predlaga, učitelj izbere. Evklid ima virtualni laboratorij; tu je ocenjeno le, ali katera lekcija razloži meritev in obdelavo podatkov (»da«), samo fiziko ozadja brez meritve (»delno – …«) ali nič (»ne«). Vaje z oznako ∆ katalog priporoča izvesti z računalnikom in vmesnikom. Priporočil za pisanje poročil (6.3) in eksperimentalnih ciljev iz 2.2 (načrtovanje poskusa, vrednotenje podatkov) ne razlaga nobena lekcija.
+Vaje so notranji del izpita (20 %); katalog jih predlaga, učitelj izbere. Evklid ima virtualni laboratorij; tu je ocenjeno le, ali katera lekcija razloži meritev in obdelavo podatkov (»da«), samo fiziko ozadja brez meritve (»delno – …«) ali nič (»ne«). Vaje z oznako ∆ katalog priporoča izvesti z računalnikom in vmesnikom. Sestavo poročila (6.3), računanje z napakami in risanje grafa meritev od 10. 12. 2026 razlaga `FIZ-SS-4/meritve-grafi-in-porocilo` (na primeru nitnega nihala); načrtovanja poskusa iz eksperimentalnih ciljev 2.2 ne razlaga nobena lekcija.
 
-Povzetek: 62 vaj; da 23, delno 21, ne 18.
+Povzetek (10. 12. 2026): 62 vaj; da 23, delno 26, ne 13 (ob prvi oceni da 23, delno 21, ne 18).
 
 | Področje | Vaja | Lekcija | Razlaga meritve in analize |
 |---|---|---|---|
-| Mehanika | Merjenje dolžine, mase, prostornine, gostote | `FIZ-SS-1/merske-napake` | delno – napake da, gostota le OŠ |
+| Mehanika | Merjenje dolžine, mase, prostornine, gostote | `FIZ-SS-1/merske-napake`, `FIZ-SS-4/meritve-grafi-in-porocilo` | delno – napake in računanje z njimi da, gostota le OŠ |
 | Mehanika | Dolžina žice v svitku (posredna meritev) | – | ne |
 | Mehanika | Razstavljanje in sestavljanje sil | `FIZ-SS-1/sile` | da – trije dinamometri na obročku |
 | Mehanika | Hookov zakon za prožno vzmet | `FIZ-SS-1/proznost` | da |
@@ -444,11 +441,11 @@ Povzetek: 62 vaj; da 23, delno 21, ne 18.
 | Elektrika in magnetizem | Gostota magnetnega polja (tehtanje sile, ∆ indukcija, ∆ Hallov merilnik, primerjanje) | `FIZ-SS-3/magnetna-sila`, `FIZ-SS-3/indukcija`, `FIZ-SS-3/magnetno-polje` | delno – primerjanje z Zemljinim poljem da, tehtanje in indukcija le kot naloga, Hallov merilnik ne |
 | Nihanje, valovanje, optika | Lastni nihajni čas nihal | `FIZ-SS-3/nihanje` | da |
 | Nihanje, valovanje, optika | ∆ Vzmetno nihalo | `FIZ-SS-3/nihanje` | da |
-| Nihanje, valovanje, optika | ∆ Dušeno nihanje težnega nihala | – | ne |
-| Nihanje, valovanje, optika | Težni pospešek z nihalom | `FIZ-SS-3/nihanje`, `FIZ-SS-4/mesane-maturitetne-naloge` | da |
-| Nihanje, valovanje, optika | Resonanca | – | ne |
-| Nihanje, valovanje, optika | ∆ Dušeno nihanje električnega kroga | – | ne |
-| Nihanje, valovanje, optika | Vsiljeno nihanje električnega nihajnega kroga | – | ne |
+| Nihanje, valovanje, optika | ∆ Dušeno nihanje težnega nihala | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | delno – fizika ozadja (ovojnica, razpolovni čas amplitude), meritev ne |
+| Nihanje, valovanje, optika | Težni pospešek z nihalom | `FIZ-SS-3/nihanje`, `FIZ-SS-4/mesane-maturitetne-naloge`, `FIZ-SS-4/meritve-grafi-in-porocilo` | da – tudi graf T² proti l in g z napako |
+| Nihanje, valovanje, optika | Resonanca | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | delno – resonančna krivulja, meritev ne |
+| Nihanje, valovanje, optika | ∆ Dušeno nihanje električnega kroga | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | delno – le upor kot vzrok dušenja; električne količine in meritev ne |
+| Nihanje, valovanje, optika | Vsiljeno nihanje električnega nihajnega kroga | `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | delno – resonanca nihajnega kroga v sprejemniku (vprašanje), meritev ne |
 | Nihanje, valovanje, optika | Oscilator | – | ne |
 | Nihanje, valovanje, optika | ∆ Hitrost zvoka | `FIZ-SS-3/zvok` | delno – podatek, ne metoda |
 | Nihanje, valovanje, optika | ∆ Analiza zvoka z računalnikom | – | ne |
@@ -459,7 +456,7 @@ Povzetek: 62 vaj; da 23, delno 21, ne 18.
 | Nihanje, valovanje, optika | Goriščna razdalja zbiralne in razpršilne leče | `FIZ-SS-3/geometrijska-optika` | delno – razpršilna leča le s predznakom |
 | Nihanje, valovanje, optika | Preslikave z lečami in zrcali | `FIZ-SS-3/geometrijska-optika` | delno – zrcala manjkajo |
 | Nihanje, valovanje, optika | Valovna dolžina z uklonsko mrežico | `FIZ-SS-3/valovna-optika` | da |
-| Nihanje, valovanje, optika | Mikrovalovi: stoječe valovanje, Braggov uklon | – | ne |
+| Nihanje, valovanje, optika | Mikrovalovi: stoječe valovanje, Braggov uklon | `FIZ-SS-3/stojece-valovanje` | delno – stoječe valovanje (vozli na λ/2); Braggov uklon in meritev ne |
 | Nihanje, valovanje, optika | Hitrost EMV v koaksialnem kablu | – | ne |
 | Nihanje, valovanje, optika | ∆ Porazdelitev energije v spektru svetlobe | `FIZ-SS-4/zvezde-in-vesolje` | delno – barva in temperatura |
 | Nihanje, valovanje, optika | ∆ Gostota svetlobnega toka pada s kvadratom razdalje | `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-3/zvok` | delno – zakon, ne meritev |
@@ -478,35 +475,37 @@ Enačbe s priloge, ki jih nobena lekcija ne uporablja ali jih lekcije pišejo dr
 
 | Enačba v prilogi | Lekcija | Kaj je drugače ali manjka |
 |---|---|---|
-| A + Q = ΔW | `FIZ-SS-2/termodinamika` | Lekcija: ΔW_n = Q − A, kjer je A delo, ki ga plin opravi; v prilogi je A delo, ki ga plin prejme. Lekcija na razliko opozori, a računa z obratnim predznakom. |
-| A = −pΔV | `FIZ-SS-2/termodinamika` | Lekcija: A = pΔV (delo plina). |
-| N_A = 6,02·10²⁶ kmol⁻¹, R = 8,31·10³ J kmol⁻¹ K⁻¹ | `FIZ-SS-2/plinska-enacba` | Lekcija računa v molih (6,02·10²³ mol⁻¹, 8,31 J/(mol K)); preračun s kilomoli ni pokazan. |
+| A + Q = ΔW | `FIZ-SS-2/termodinamika` | Urejeno (10. 12. 2026): lekcija računa z A + Q = ΔW_n, A je delo, ki ga plin prejme (točka 2, Primera 1 in 2, Povzetek, vprašanja); zapis ΔW_n = Q − A′ z delom plina A′ = −A ostane le kot opomba v »Drugače«. Enako miselni vzorec, generator `dod-fiz-ss-prvi-zakon`, rešitev naloge 17 v `MATURA-FIZ-2025-spomladanski` in izpis simulacije »Plin v valju: p–V diagram«. |
+| A = −pΔV | `FIZ-SS-2/termodinamika` | Urejeno (10. 12. 2026): A = −pΔV v točki 1 (pri razpenjanju A < 0), Primer 2, vprašanje s p–V in novo vprašanje o predznaku A. |
+| N_A = 6,02·10²⁶ kmol⁻¹, R = 8,31·10³ J kmol⁻¹ K⁻¹ | `FIZ-SS-2/plinska-enacba` | Urejeno (10. 12. 2026): blok »Kilomoli, kot na prilogi« (n = m/M = N/N_A, isti nRT v mol in kmol), korak 4 v Primeru 3 in vprašanje z jeklenko kisika s konstantami s priloge; primeri v molih ostanejo. |
 | n = m/M = N/N_A | `FIZ-SS-2/plinska-enacba` | n = m/M da; N/N_A le v preglednici in »Drugače«. |
 | W_k = 3kT/2 | – | Nobena lekcija; `FIZ-SS-2/plinska-enacba` ima le pV = Nk_BT v »Drugače« (9.4.1\*). |
-| Q = qm | – | Nobena lekcija (sežigna toplota, 9.1.9\*). |
+| Q = qm | `FIZ-SS-2/notranja-energija-in-toplota` | Urejeno (10. 12. 2026): sežigna toplota Q = qm (točka 8, Primer 5); talilno in izparilno toploto lekcija piše z q_t in q_i. |
 | G = mv, FΔt = ΔG | `FIZ-SS-1/gibalna-kolicina` | Lekcija piše p; oznako G le omeni. |
 | F = k_t F_n | `FIZ-SS-1/trenje` | Lekcija: F_tr = k_tr F_p. |
-| R = ζl/S | `FIZ-SS-2/elektricni-tok` | Lekcija: ρ, le v »Drugače«. |
+| R = ζl/S | `FIZ-SS-2/elektricni-tok` | Urejeno (10. 12. 2026): lekcija piše ζ kot priloga (točka 7, Primer 5, »Drugače«). |
 | P = λSΔT/Δl | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | Lekcija označi debelino plasti z d namesto Δl; enakovredno. |
 | E = e/(2ε₀S) | `FIZ-SS-2/elektricno-polje` | Lekcija ima le E = e/(ε₀S) med ploščama kondenzatorja; polja ene plošče ni (10.3.4\*). |
-| M = NISB sin α | – | Nobena lekcija (12.6.1\*); `FIZ-SS-3/magnetna-sila` ima le silo na odseke žice v motorju. |
-| Φ = BS cos α | `FIZ-SS-3/indukcija` | Le Φ = BS pri pravokotnem polju. |
-| U_i = lvB | – | Nobena lekcija (13.1.1). |
-| U_i = ωSB sin ωt | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | Le U = U₀ sin ωt, brez U₀ = ωSB. |
-| U_i = −ΔΦ/Δt | `FIZ-SS-3/indukcija` | Lekcija: U_i = NΔΦ/Δt, brez minusa (smer prek Lenzovega pravila). |
-| L = Φ/I, W_m = LI²/2 | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | L le opisno; W_m le v »Drugače«. |
-| x = x₀ sin ωt, v = ωx₀ cos ωt, a = −ω²x₀ sin ωt | `FIZ-SS-3/nihanje` | Le x = x₀ cos ωt ter v₀ in a₀ v »Drugače«; v(t) in a(t) ni. |
-| c = √(Fl/m) | `FIZ-SS-3/valovanje` | Le c = √(F/μ) (μ masa na meter) v »Drugače: Bolj natančno«, brez primera (15.4.5\*). |
-| sin α = c/v (Machov stožec) | – | Nobena lekcija (15.7.3\*). |
+| M = NISB sin α | `FIZ-SS-3/magnetna-sila` | Urejeno (10. 12. 2026): navor v obliki s priloge, α med poljem in pravokotnico na ploskev (točka 7, Primer 5, vprašanje). |
+| Φ = BS cos α | `FIZ-SS-3/indukcija` | Urejeno (10. 12. 2026): Φ = BS cos α v točki 2, Primer 5 in vprašanje. |
+| U_i = lvB | `FIZ-SS-3/indukcija` | Urejeno (10. 12. 2026): palica na tirnicah (točka 6, Primer 4, vprašanje s krili letala). |
+| U_i = ωSB sin ωt | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | Urejeno (10. 12. 2026): zapis s priloge za en ovoj in U₀ = NSBω za tuljavo (Primer 5, vprašanje). |
+| U_i = −ΔΦ/Δt | `FIZ-SS-3/indukcija`, `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | Urejeno (10. 12. 2026): `FIZ-SS-3/indukcija` računa z U_i = NΔΦ/Δt in razloži zapis s priloge (minus kot Lenzovo pravilo, Primer 5); `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` ga uporabi za samoindukcijo, U_i = −ΔΦ/Δt = −LΔI/Δt (točka 8). |
+| L = Φ/I, W_m = LI²/2 | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | Urejeno (10. 12. 2026): točka 8 (Φ pretok skozi vse ovoje), Primer 6, vprašanji. |
+| x = x₀ sin ωt, v = ωx₀ cos ωt, a = −ω²x₀ sin ωt | `FIZ-SS-3/nihanje` | Urejeno (10. 12. 2026): zapis s priloge v točki 6 (grafi, Primer 4, vprašanje); lekcija pojasni, da je kosinusni zapis iz točke 3 in »Drugače« le drug začetek štetja časa. |
+| c = √(Fl/m) | `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-3/valovanje` | Urejeno (10. 12. 2026): `FIZ-SS-3/stojece-valovanje` uporablja obliko s priloge (Primera 2 in 3, vprašanje); `FIZ-SS-3/valovanje` ima še c = √(F/μ) v »Drugače«. |
+| sin α = c/v (Machov stožec) | `FIZ-SS-3/zvok` | Urejeno (10. 12. 2026): Machov stožec s skico, Primer 5, vprašanje (15.7.3\*). |
 | ν = ν₀/(1 ∓ v/c), ν = ν₀(1 ± v/c) | `FIZ-SS-3/zvok` | Lekcija: ν′ = νc/(c ∓ v) in ν′ = ν(c ± u)/c; enakovredno, a v drugi obliki in z drugimi oznakami. |
-| sin α/sin β = c₁/c₂ = n₂/n₁ | `FIZ-SS-3/geometrijska-optika` | Lekcija: n₁ sin α = n₂ sin β; oblika s hitrostma za splošno valovanje manjka (15.5.2). |
-| N = N₀e^(−λt), λ = ln 2/t₁/₂, A = λN | `FIZ-SS-4/jedro-in-radioaktivnost` | Le N = N₀·2^(−t/t₁/₂) in A = A₀·2^(−t/t₁/₂). |
+| sin α/sin β = c₁/c₂ = n₂/n₁ | `FIZ-SS-3/geometrijska-optika`, `FIZ-SS-3/stojece-valovanje` | `FIZ-SS-3/geometrijska-optika`: n₁ sin α = n₂ sin β. Obliko s hitrostma za splošno valovanje ima od 10. 12. 2026 `FIZ-SS-3/stojece-valovanje` (vprašanje z morskimi valovi). |
+| N = N₀e^(−λt), λ = ln 2/t₁/₂, A = λN | `FIZ-SS-4/jedro-in-radioaktivnost` | Urejeno (10. 12. 2026): blok »Razpadna konstanta« in Primer 4 uporabljata zapis s priloge. |
 | r³/t₀² = konst. | `FIZ-SS-4/osoncje-in-gibanje-planetov`, `FIZ-SS-4/mesane-maturitetne-naloge` | Obhodni čas označujeta s T (priloga in `FIZ-SS-2/gravitacijski-zakon`: t₀). |
-| W_f = ΔW_n, ΔW = Δmc² | `FIZ-SS-4/atom`, `FIZ-SS-4/zvezde-in-vesolje` | Lekciji pišeta energijo z E (E_n, E = mc²), priloga z W. |
-| m_u c² = 931,494 MeV | `FIZ-SS-4/jedro-in-radioaktivnost` | Lekcija računa prek kilogramov in c² (z 1 u = 1,661·10⁻²⁷ kg); bližnjica 931,5 MeV na u ni uporabljena. |
+| W_f = ΔW_n, ΔW = Δmc² | `FIZ-SS-4/atom`, `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` | `FIZ-SS-4/atom` in `FIZ-SS-4/zvezde-in-vesolje` pišeta energijo z E (E_n, E = mc²), priloga z W; `FIZ-SS-4/jedrske-reakcije-in-reaktor` piše W_r = Δm c² kot priloga. |
+| m_u c² = 931,494 MeV | `FIZ-SS-4/jedro-in-radioaktivnost`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` | `FIZ-SS-4/jedro-in-radioaktivnost` računa prek kilogramov in c² (z 1 u = 1,661·10⁻²⁷ kg); `FIZ-SS-4/jedrske-reakcije-in-reaktor` uporablja bližnjico 931,5 MeV/u (od 10. 12. 2026). |
 
 
 ## Vrzeli za 4. letnik
+
+*Stanje 25. 11. 2026, ohranjeno za sled. Predlogi 1, 2, 3 in 5 so izvedeni; veljavni načrt za preostale točke je v razdelku »Načrt dopolnitev (10. 12. 2026)« na koncu.*
 
 Seznam zapre vseh 65 točk z oceno »delno«, »manjka« ali »OŠ«. Pot sledi letniku, v katerem Evklid že razlaga sorodno snov (nihanje, valovanje in optika so v FIZ-SS-3, termodinamika in elektrostatika v FIZ-SS-2); nova snov 4. letnika in vadbene lekcije za maturo so v FIZ-SS-4. Vse nove lekcije in razširitve naj bodo vključene v maturitetno učno pot, da jih četrtošolci (matura 2027) najdejo ne glede na mapo.
 
@@ -549,3 +548,52 @@ Primerjava `M-FIZ-2028.pdf` (določen na 251. seji 16. 4. 2026, velja od spomlad
 - **Poglavje 3 (zgradba in ocenjevanje), 6.2 (laboratorijske vaje) in 5 (primeri nalog):** brez vsebinskih sprememb (le prelom vrstic in postavitev).
 - **Priloga 9.2:** pri težnem pospešku je dodano »g = 9,81 m s⁻² ≈ 10 m s⁻²« (zaokrožena vrednost je odslej dovoljena za ocene); »Avogadrovo število« je preimenovano v »Avogadrova konstanta« (lekcije že uporabljajo izraz konstanta, npr. `FIZ-SS-2/plinska-enacba`).
 - **Ostalo:** spremenjeni so letnica, seja, avtorji kataloga in podpisniki; na vsebino izpita to ne vpliva.
+
+
+## Načrt dopolnitev (10. 12. 2026)
+
+Načrt razvrsti vseh 45 točk, ki po ponovni oceni niso »da« (delno 36, manjka 3, OŠ 6; od tega 24 z zvezdico), v 20 paketov: 16 dopolnitev obstoječih lekcij in 4 nove lekcije. Vsaka točka je v natanko enem paketu. Dopolnitev je izbrana, kadar manjka le odstavek, rešeni primer ali vprašanje; nova lekcija le za povezano skupino vsaj treh odprtih točk ali za snov, ki je nobena maturitetna lekcija ne obravnava. Pot sledi letniku, v katerem Evklid in gimnazijski učni načrt sorodno snov že razlagata. Stolpec »Zdaj« pove sedanje ocene točk v paketu, zadnji stolpec pa, koliko točk paket premakne v »da« (v oklepaju tiste z zvezdico). Lekcije pišeta in pregledata Opus (ali Fable).
+
+### a) Dopolnitev obstoječe lekcije
+
+| Paket | Lekcija | Postavke | Kaj dodati | Zdaj | V »da« |
+|---|---|---|---|---|---|
+| F1 | `FIZ-SS-1/newtonovi-zakoni` | 3.3.1 | Sistem, okolica, zunanje in notranje sile; rešeni primer z vrvjo med vozičkoma. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F2 | `FIZ-SS-1/trenje` | 3.5.1 | Odstavek o sili upora sredstva in končni hitrosti, vprašanje s padalcem. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F3 | `FIZ-SS-1/tlak-in-vzgon` | 4.2.2 | Kratek blok o gostoti z rešenim računom mase iz gostote in prostornine. Opravljeno 10. 12. 2026. | 1 OŠ | 1 |
+| F6 | `FIZ-SS-2/notranja-energija-in-toplota` | 9.1.9\* | Sežigna toplota Q = qm z rešenim primerom (gorivo za ogrevanje vode). Opravljeno 10. 12. 2026. | 1 delno | 1 (z \* 1) |
+| F8 | `FIZ-SS-2/elektricna-vezja` | 11.1.4\* | Rešeni primer vezja z dvema viroma in dvema zankama po Kirchhoffovih izrekih. Opravljeno 10. 12. 2026. | 1 delno | 1 (z \* 1) |
+| F9 | `FIZ-SS-2/elektricni-tok` | 11.2.3 | R = ζl/S iz »Drugače« v razlago, rešeni primer, oznaka ζ kot na prilogi. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F10 | `FIZ-SS-3/magnetno-polje` | 12.1.1, 12.1.2, 12.2.3\* | Sile med magneti, silnice paličastega in podkvastega magneta, polje Zemlje, elektromagnet (rele) z vprašanji. Opravljeno 10. 12. 2026. | 1 delno, 2 OŠ | 3 (z \* 1) |
+| F11 | `FIZ-SS-3/magnetna-sila` | 12.5.3\*, 12.6.1\* | Parabola v električnem polju, masni spektrometer, navor M = NISB sin α z rešenim primerom. Opravljeno 10. 12. 2026. | 2 delno | 2 (z \* 2) |
+| F12 | `FIZ-SS-3/indukcija` | 12.7.1\*, 13.1.1 | Φ = BS cos α; palica na tirnicah, U_i = lvB z rešenim primerom. Opravljeno 10. 12. 2026. | 2 delno | 2 (z \* 1) |
+| F13 | `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | 13.1.5\*, 13.3.1\*, 13.4.1\* | U₀ = NSBω za generator, L = Φ/I in samoindukcija, W = LI²/2 z rešenim primerom. Opravljeno 10. 12. 2026. | 3 delno | 3 (z \* 3) |
+| F14 | `FIZ-SS-3/nihanje` | 14.1.4\*, 14.1.5\*, 14.2.3\*, 14.3.2 | Grafi x(t), v(t), a(t); ω² = k/m iz ma = −kx; energija nitnega nihala s primerom. Opravljeno 10. 12. 2026. | 4 delno | 4 (z \* 3) |
+| F15 | `FIZ-SS-3/zvok` | 15.7.3\* | Machov stožec, sin α = c/v, rešeni primer z nadzvočnim letalom. Opravljeno 10. 12. 2026. | 1 manjka | 1 (z \* 1) |
+| F17 | `FIZ-SS-4/fotoefekt-in-foton` | 17.2.2 | Fotocelica kot vezje: katoda, anoda, fototok in zaporna napetost v razlago, vprašanje. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F18 | `FIZ-SS-4/jedro-in-radioaktivnost` | 18.1.2, 18.3.3\* | Velikost jedra v fm; λ, A = λN, N = N₀e^(−λt), λ = ln 2/t₁/₂ s primerom. Opravljeno 10. 12. 2026. | 2 delno | 2 (z \* 1) |
+| F19 | `FIZ-SS-4/osoncje-in-gibanje-planetov` | 19.1.1 | Meteoroid, meteor in meteorit, z vprašanjem v »Preveri se«. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+| F20 | `FIZ-SS-4/zvezde-in-vesolje` | 19.2.1 | Zvezdne kopice in jate galaksij, z vprašanjem v »Preveri se«. Opravljeno 10. 12. 2026. | 1 delno | 1 |
+
+Skupaj 16 dopolnitev, 26 točk; opravljenih vseh 16 (10. 12. 2026: 26 točk, od tega 14 z zvezdico).
+
+### b) Nova lekcija
+
+| Paket | Pot | Naslov | Postavke | Vsebina | Zdaj | V »da« |
+|---|---|---|---|---|---|---|
+| F4 | `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | *Prožni trki in trki v ravnini* | 5.1.1, 5.2.3\*, 5.2.4\* | Vektorski sunek (poševni odboj), prožni trk z ohranitvijo kinetične energije, trk v ravnini. | 2 delno, 1 manjka | 3 (z \* 2) |
+| F5 | `FIZ-SS-2/kineticna-teorija-plinov` | *Molekule, kinetična teorija in specifični toploti plinov* | 9.1.6\*, 9.1.7\*, 9.4.1\*, 9.4.2\*, 17.1.1, 17.1.2 | Število molekul, velikost atoma, povprečna 3kT/2, notranja energija plina, izotermna sprememba, c_p in c_v. | 5 delno, 1 manjka | 6 (z \* 4) |
+| F7 | `FIZ-SS-2/elektricno-polje-in-prevodniki` | *Polje več nabojev, prevodniki in influenca* | 10.1.2, 10.1.3, 10.2.5\*, 10.3.3\*, 10.3.4\*, 10.5.1 | Vektorska vsota polj, polje plošče e/(2ε₀S), ekvipotencialne ploskve, prevodniki, elektroskop, influenca. | 3 delno, 3 OŠ | 6 (z \* 3) |
+| F16 | `FIZ-SS-3/zrcala-in-oko` | *Zrcala, oko in optične naprave* | 16.4.1, 16.4.2, 16.4.3\*, 16.4.4 | Ravno in ukrivljeno zrcalo, f = r/2, konstrukcija za razpršilno lečo, oko, akomodacija, napake vida. | 4 delno | 4 (z \* 1) |
+
+Skupaj 4 nove lekcije, 19 točk.
+
+### Učinek in vrstni red
+
+- Po opravljenih vseh 16 dopolnitvah (F1–F3, F6, F8–F15, F17–F20; 10. 12. 2026) je »da« 216 od 235 (91,9 %; z zvezdico 67 od 77, brez zvezdice 149 od 158).
+- Če so izvedene še štiri nove lekcije (F4, F5, F7, F16; 19 točk), se »da« dvigne z 216 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Samo dopolnitve: 216 (91,9 %), cilj ≥ 90 % je dosežen.
+- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026.
+- Odvisnosti: odvisnost F5 od odločitve o zapisu prvega zakona termodinamike in o molih ali kilomolih je razrešena (j, 10. 12. 2026: lekcije uporabljajo zapis s priloge). `FIZ-SS-2/termodinamika` računa z A + Q = ΔW_n (A delo, ki ga plin prejme, A = −pΔV), `FIZ-SS-2/plinska-enacba` pokaže kilomole s priloge; F5 naj sledi istemu zapisu.
+- Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
+- Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene točk, ki se nanje sklicujejo, ponovno preveriti.

@@ -24,6 +24,9 @@ const FORMULE = {
   "valj|povrsina": "2*π*r^2 + 2*π*r*v",
   "valj|plasc": "2*π*r*v",
   "stozec|prostornina": "1/3*π*r^2*v",
+  "kocka|diagonala": "sqrt(3*a^2)",
+  "kvader|diagonala": "sqrt(a^2 + b^2 + c^2)",
+  "trapez|ploscina": "(a + c)/2*v",
 };
 const TELESA = [
   ["krogla", /krogl/i],
@@ -34,8 +37,10 @@ const TELESA = [
   ["kvader", /kvader|kvadr(?!at)/i],
   ["valj", /valj/i],
   ["stozec", /sto[žz]/i],
+  ["trapez", /trapez/i],
 ];
 const KOLICINE = [
+  ["diagonala", /telesn\w* diagonal/i],
   ["prostornina", /prostornin/i],
   ["povrsina", /povr[šs]in/i],
   ["plasc", /pla[šs][čc]/i],
@@ -59,7 +64,8 @@ function podatki(naloga) {
 export function primerjajTelo(naloga, odgovor) {
   const s = String(naloga);
   // del telesa, sestavljena telesa, pretvorbe enot in zaokroževanje: formula iz tabele ne velja ali odgovor ni točen
-  if (/pol(?:krog|valj|sto|kock|kvad)|[čc]etrt|votl|prisekan|izsek|odsek|krožn\w* lok|v[čc]rtan|o[čc]rtan|diagonal|zaokro|pribli[žz]|decimal|lit[e]?r|pretvor|sestavljen|skupaj|razlik/i.test(s))
+  // telesna diagonala kocke ali kvadra je v tabeli; ploskovna diagonala ni
+  if (/pol(?:krog|valj|sto|kock|kvad)|[čc]etrt|votl|prisekan|izsek|odsek|krožn\w* lok|v[čc]rtan|o[čc]rtan|(?<!telesn[a-zčšž]*\s)diagonal|zaokro|pribli[žz]|decimal|lit[e]?r|pretvor|sestavljen|skupaj|razlik/i.test(s))
     throw Error("posebna naloga");
   const enote = new Set([...s.matchAll(/\d\s*(mm|cm|dm|km|m)(?![a-zšžč])/gi)].map((m) => m[1].toLowerCase()));
   if (enote.size > 1) throw Error("različne enote");
@@ -81,10 +87,10 @@ export function primerjajTelo(naloga, odgovor) {
   if (eo && enote.size === 1 && !enote.has(eo[1].toLowerCase())) throw Error("druga enota v odgovoru");
   // potenca enote mora ustrezati količini (cm³ za prostornino, cm² za ploščino, cm za obseg)
   const potenca = eo ? (eo[2] ? (/[3³]/.test(eo[2]) ? 3 : 2) : 1) : null;
-  if (potenca && potenca !== { prostornina: 3, povrsina: 2, plasc: 2, ploscina: 2, obseg: 1 }[kol[0]]) throw Error("enota ne ustreza količini");
+  if (potenca && potenca !== { prostornina: 3, povrsina: 2, plasc: 2, ploscina: 2, obseg: 1, diagonala: 1 }[kol[0]]) throw Error("enota ne ustreza količini");
   // oznaka v odgovoru mora ustrezati količini (»r = 36π« za prostornino ni odgovor)
   const oz = /^\s*([A-Za-z]\w*)\s*=/.exec(String(odgovor));
-  const DOVOLJENE = { prostornina: ["V"], povrsina: ["P", "S", "Pov"], plasc: ["pl", "Pl", "M"], ploscina: ["P", "S", "p"], obseg: ["o", "O"] };
+  const DOVOLJENE = { prostornina: ["V"], povrsina: ["P", "S", "Pov"], plasc: ["pl", "Pl", "M"], ploscina: ["P", "S", "p"], obseg: ["o", "O"], diagonala: ["D", "d"] };
   if (oz && !DOVOLJENE[kol[0]].includes(oz[1])) throw Error("oznaka ne ustreza količini");
   const o = String(odgovor)
     .trim()

@@ -1,6 +1,7 @@
 // Tanek odjemalec za Stripe REST API (brez dodatne knjižnice) in preverjanje webhookov.
 import crypto from "node:crypto";
 import { plansFor, planByKey, SCHOOL_PLANS } from "./plans.js";
+import { opravila, rokKlica } from "../proces/opravila.js";
 
 // Stripe GET /prices sprejme največ 10 lookup_keys naenkrat.
 const LOOKUP_CHUNK = 10;
@@ -44,8 +45,16 @@ export class Stripe {
     }
     // Največ 60 s na klic (točka A7): obdelava dogodka Stripe mora končati precej pred PREVZEM_MS (5 min), sicer bi
     // jo ponovna dostava prevzela in izvedla še enkrat (privzeta meja fetch je 300 s za glave in 300 s za telo).
-    const res = await this.fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
-    const body = await res.json().catch(() => ({}));
+    // Klic šteje kot opravilo v teku (REV-SRV-001): zaustavitev počaka nanj in na obdelavo odgovora; ob roku zaustavitve
+    // se prekine (rokKlica), obdelava napake pa se še izvede.
+    const { res, body } = await opravila.sledi(
+      `Stripe ${method}`,
+      async () => {
+        const res = await this.fetch(url, { ...init, signal: rokKlica(60_000) });
+        return { res, body: await res.json().catch(() => ({})) };
+      },
+      { nadaljevanje: true },
+    );
     if (!res.ok) {
       const err = new Error(body?.error?.message || `Stripe ${res.status}`);
       err.status = res.status;

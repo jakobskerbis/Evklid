@@ -68,7 +68,7 @@ podnapis: Delo plina je ploščina pod krivuljo: izobara (polna) da več dela ko
 
 Pri izotermni spremembi je delo $A_\mathrm{pl} = nRT\ln\frac{V_2}{V_1}$, pri izohorni nič. Ko plin stiskamo, je $\Delta V < 0$ in delo plina negativno: tedaj okolica opravi delo na plinu.
 
-V simulaciji spodaj, »Procesi v p–V diagramu«, izberi izobarno spremembo in potisni potek do $100\,\%$, nato enako naredi pri izotermni. Opazuj senčeno ploščino: plin pride do iste končne prostornine, a pri izobarni opravi približno $200\,\mathrm{J}$, pri izotermni le okoli $110\,\mathrm{J}$.
+V simulaciji spodaj, »Procesi v p–V diagramu«, izberi izobarno spremembo in potisni potek do $100\,\%$, nato enako naredi pri izotermni. Opazuj senčeno ploščino: plin pride do iste končne prostornine, a pri izobarni opravi približno $200\,\mathrm{J}$, pri izotermni le okoli $110\,\mathrm{J}$. Izpis v simulaciji uporablja zapis s priloge $A + Q = \Delta W_n$, kjer je $A = -A_\mathrm{pl}$ delo, ki ga plin prejme, zato tam vidiš $A \approx -200\,\mathrm{J}$.
 
 **5. Četrta skušnjava: »toplota segreje plin, pa to je to«.** Molekule plina se gibljejo. Vsota njihovih kinetičnih energij je **notranja energija** $W_n$. Pri idealnem plinu je odvisna samo od temperature; za **enoatomni** plin (helij, argon) velja
 

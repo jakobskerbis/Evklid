@@ -15,52 +15,56 @@ Odgovor ne zahteva preizkusa naprave. Dovolj sta dva zakona o energiji, ki ju sp
 
 **1. En primer do konca.** V valju z gibljivim batom je zrak. Bat je lahek in se premika brez trenja, zato je tlak plina ves čas enak zunanjemu, $p = 1{,}0 \cdot 10^5\,\mathrm{Pa}$. Valj počasi segrejemo z gorilnikom in plinu dovedemo toploto $Q = 350\,\mathrm{J}$. Plin se razširi z $1{,}0\,\mathrm{L}$ na $2{,}0\,\mathrm{L}$ in pri tem potisne bat navzven.
 
-Ko plin potiska bat, **opravi delo**. Sila plina na bat je $F = pS$, kjer je $S$ ploščina bata. Bat se premakne za $s$, zato je delo $F s = p S s$. Produkt $S s$ je ravno povečanje prostornine $\Delta V$. Pri stalnem tlaku je torej delo plina
+Ko plin potiska bat, **opravi delo** na batu. Sila plina na bat je $F = pS$, kjer je $S$ ploščina bata. Bat se premakne za $s$, zato plin opravi delo $F s = p S s$. Produkt $S s$ je ravno povečanje prostornine $\Delta V$, torej plin pri stalnem tlaku opravi delo $p\,\Delta V$.
 
-$$A = p\,\Delta V$$
+Dogovor pa je drugačen: z $A$ označimo delo, ki ga plin **prejme** od okolice, tako kot pri toploti štejemo, koliko je plin prejme. Tako ga zapiše tudi maturitetna priloga s formulami. Ko plin potiska bat, delo oddaja, zato je delo, ki ga prejme, negativno:
+
+$$A = -p\,\Delta V$$
 
 V našem primeru je $\Delta V = 1{,}0\,\mathrm{L} = 1{,}0 \cdot 10^{-3}\,\mathrm{m^3}$, torej
 
-$$A = 1{,}0 \cdot 10^5 \cdot 1{,}0 \cdot 10^{-3} = 100\,\mathrm{J}$$
+$$A = -1{,}0 \cdot 10^5 \cdot 1{,}0 \cdot 10^{-3} = -100\,\mathrm{J}$$
 
-Od $350\,\mathrm{J}$ dovedene toplote je šlo le $100\,\mathrm{J}$ v delo. Preostalih $250\,\mathrm{J}$ ni izginilo: ostalo je v plinu kot večja **notranja energija** $W_n$. Molekule se gibljejo hitreje, temperatura plina se je zvišala.
+Plin je batu oddal $100\,\mathrm{J}$ dela. Od $350\,\mathrm{J}$ dovedene toplote je torej šlo le $100\,\mathrm{J}$ v delo. Preostalih $250\,\mathrm{J}$ ni izginilo: ostalo je v plinu kot večja **notranja energija** $W_n$. Molekule se gibljejo hitreje, temperatura plina se je zvišala.
 
-**2. Prvi zakon termodinamike.** Iz enega primera lahko zapišemo splošno pravilo. Toplota, ki jo plin prejme, se porabi za spremembo notranje energije in za delo, ki ga plin opravi:
+**2. Prvi zakon termodinamike.** Iz enega primera lahko zapišemo splošno pravilo. Notranjo energijo plina spremenita delo, ki ga plin prejme, in toplota, ki jo plin prejme:
 
-$$\Delta W_n = Q - A$$
+$$A + Q = \Delta W_n$$
 
-To je **prvi zakon termodinamike**, zakon o ohranitvi energije za toploto in delo. Paziti moraš na predznake:
+To je **prvi zakon termodinamike**, zakon o ohranitvi energije za toploto in delo. Na prilogi s formulami je zapisan kot $A + Q = \Delta W$, kjer $\Delta W$ pomeni spremembo notranje energije. Za naš valj:
+
+$$\Delta W_n = -100\,\mathrm{J} + 350\,\mathrm{J} = 250\,\mathrm{J}$$
+
+Paziti moraš na predznake. Obe količini na levi štejemo z vidika plina: kar plin prejme, je pozitivno, kar odda, negativno.
 
 | Količina | pozitivna, ko … | negativna, ko … |
 |---|---|---|
 | $Q$ | plin prejme toploto | plin odda toploto |
-| $A$ | plin se razširi (potiska) | plin stisnemo |
+| $A$ | plin stisnemo | plin se razširi |
 | $\Delta W_n$ | temperatura naraste | temperatura pade |
-
-V šolskem učbeniku morda piše $\Delta W_n = A + Q$. Tam $A$ pomeni delo, ki ga plin *prejme*, pri nas pa delo, ki ga plin *opravi*. Fizika je ista, zamenjan je le predznak dela.
 
 :::premisli
 Plin v valju segrejemo z enako toploto $350\,\mathrm{J}$, le da bat trdno pritrdimo. Bo temperatura plina narasla bolj ali manj kot prej? Zakaj?
 ---
-Bolj. Plin se ne more razširiti, zato ne opravi dela ($A = 0$). Vseh $350\,\mathrm{J}$ gre v notranjo energijo, prej le $250\,\mathrm{J}$.
+Bolj. Plin se ne more razširiti, zato dela ne odda in ne prejme ($A = 0$). Vseh $350\,\mathrm{J}$ gre v notranjo energijo, prej le $250\,\mathrm{J}$.
 :::
 
 Iz lekcije o notranji energiji poznaš $\Delta W_n = Q$. To je ravno primer s pritrjenim batom: prostornina se ne spreminja in je $A = 0$.
 
-**3. Delo na diagramu $p$–$V$.** Stanje plina lahko narišemo kot točko v diagramu, kjer je na vodoravni osi prostornina, na navpični tlak. Naše razpenjanje pri stalnem tlaku je vodoravna daljica. Ploščina pod njo je pravokotnik s stranicama $p$ in $\Delta V$, torej ravno delo plina.
+**3. Delo na diagramu $p$–$V$.** Stanje plina lahko narišemo kot točko v diagramu, kjer je na vodoravni osi prostornina, na navpični tlak. Naše razpenjanje pri stalnem tlaku je vodoravna daljica. Ploščina pod njo je pravokotnik s stranicama $p$ in $\Delta V$, torej ravno delo, ki ga plin odda batu. Ker se plin razširi, je delo, ki ga prejme, $A = -100\,\mathrm{J}$.
 
 :::risba graf
-opis: Diagram p–V. Na vodoravni osi je prostornina V v litrih od 0 do 3, na navpični tlak p v enotah 10⁵ Pa od 0 do 1,5. Vodoravna daljica pri p = 1 gre od V = 1 L do V = 2 L, puščica kaže proti večji prostornini. Pravokotnik pod daljico je osenčen in označen z A = 100 J.
+opis: Diagram p–V. Na vodoravni osi je prostornina V v litrih od 0 do 3, na navpični tlak p v enotah 10⁵ Pa od 0 do 1,5. Vodoravna daljica pri p = 1 gre od V = 1 L do V = 2 L, puščica kaže proti večji prostornini. Pravokotnik pod daljico je osenčen in označen s ploščino 100 J.
 x: 0 .. 3 | 1 | V [L]
 y: 0 .. 1,5 | 0,5 | p [10^5 Pa]
 pravokotnik: 1; 0 .. 2; 1 | modra ozadje
 črta: 1; 1 -> 2; 1 | modra debelo
 puščica: 1,2; 1,2 -> 1,8; 1,2 | razpenjanje | nad
-napis: 1,5; 0,5 | A = 100 J | sredina
-podnapis: Ploščina pod črto v diagramu p–V je delo plina.
+napis: 1,5; 0,5 | ploščina 100 J | sredina
+podnapis: Ploščina pod črto v diagramu p–V je velikost dela. Pri razpenjanju je A = −100 J.
 :::
 
-To velja tudi, ko tlak ni stalen: delo je vedno ploščina pod črto v diagramu $p$–$V$. V simulaciji spodaj »Plin v valju: p–V diagram« plin enkrat razširi pri stalnem tlaku, drugič pri stalni temperaturi med istima prostorninama. Opazuj, pri katerem procesu je ploščina pod črto večja in kje plin zato opravi več dela.
+To velja tudi, ko tlak ni stalen: velikost dela je vedno ploščina pod črto v diagramu $p$–$V$; predznak $A$ je negativen pri razpenjanju in pozitiven pri stiskanju. V simulaciji spodaj »Plin v valju: p–V diagram« plin enkrat razširi pri stalnem tlaku, drugič pri stalni temperaturi med istima prostorninama. Opazuj, pri katerem procesu je ploščina pod črto večja in kje plin zato opravi več dela.
 
 **4. Toplotni stroj.** Bat, ki se samo enkrat potisne ven, ne poganja avtomobila. Stroj mora delati v krogu: plin se segreje in razširi, nato ga ohladimo in stisnemo nazaj v začetno stanje. Ker se plin vrne v isto stanje, je na koncu kroga njegova notranja energija enaka kot na začetku. Vsa energija, ki pride vanj, mora iti tudi ven.
 
@@ -85,7 +89,7 @@ puščica: 4; 2,2 -> 4; 1,2 | Q_2 | desno
 puščica: 4,8; 3 -> 7,2; 3 | A | nad
 :::
 
-Pri stroju računamo z velikostmi energij, vse tri so pozitivne. Ohranitev energije za en krog pove
+Pri stroju računamo z velikostmi energij, zato so vse tri pozitivne. Pozor: $A$ tu ni delo, ki ga plin prejme, ampak delo, ki ga stroj v enem krogu odda. Ohranitev energije za en krog pove
 
 $$Q_1 = A + Q_2$$
 
@@ -113,37 +117,37 @@ Poveča se: $T_1 = 600\,\mathrm{K}$, $T_2 = 300\,\mathrm{K}$, $\eta_{\max} = 1 -
 
 Matic napihuje žogo z ročno tlačilko. Ko enkrat potisne ročaj, na zraku v tlačilki opravi delo $60\,\mathrm{J}$, zrak pa medtem skozi stene odda $15\,\mathrm{J}$ toplote. Za koliko se spremeni notranja energija zraka?
 
-**Podatki:** delo, ki ga opravi Matic na zraku, $60\,\mathrm{J}$, zato je delo zraka $A = -60\,\mathrm{J}$; oddana toplota $15\,\mathrm{J}$, zato je $Q = -15\,\mathrm{J}$
+**Podatki:** delo, ki ga opravi Matic na zraku, $60\,\mathrm{J}$, zato zrak prejme delo $A = 60\,\mathrm{J}$; oddana toplota $15\,\mathrm{J}$, zato je $Q = -15\,\mathrm{J}$
 **Iščemo:** spremembo notranje energije $\Delta W_n$
 
 :::formula
-$\Delta W_n = Q - A$
+$A + Q = \Delta W_n$
 :::
 
 **Rešitev:**
 
-1. Določimo predznaka. Zrak je stisnjen, zato je njegovo delo negativno: $A = -60\,\mathrm{J}$. Toploto oddaja, zato $Q = -15\,\mathrm{J}$.
-2. Vstavimo: $\Delta W_n = -15\,\mathrm{J} - (-60\,\mathrm{J}) = 45\,\mathrm{J}$.
+1. Določimo predznaka. Zrak je stisnjen, delo prejme, zato je $A = +60\,\mathrm{J}$. Toploto oddaja, zato $Q = -15\,\mathrm{J}$.
+2. Vstavimo: $\Delta W_n = (60 - 15)\,\mathrm{J} = 45\,\mathrm{J}$.
 3. Rezultat je pozitiven, zato se zrak segreje, z njim pa tudi tlačilka.
 4. Odgovor: notranja energija zraka se poveča za $45\,\mathrm{J}$.
 
 ### Primer 2: razpenjanje pri stalnem tlaku
 
-Plin v valju z batom je pri stalnem tlaku $2{,}0 \cdot 10^5\,\mathrm{Pa}$. Segrejemo ga s toploto $750\,\mathrm{J}$ in prostornina se poveča s $3{,}0\,\mathrm{L}$ na $4{,}5\,\mathrm{L}$. Koliko dela opravi plin in za koliko se mu poveča notranja energija?
+Plin v valju z batom je pri stalnem tlaku $2{,}0 \cdot 10^5\,\mathrm{Pa}$. Segrejemo ga s toploto $750\,\mathrm{J}$ in prostornina se poveča s $3{,}0\,\mathrm{L}$ na $4{,}5\,\mathrm{L}$. Kolikšno je delo, ki ga plin prejme, in za koliko se mu poveča notranja energija?
 
 **Podatki:** $p = 2{,}0 \cdot 10^5\,\mathrm{Pa}$, $Q = 750\,\mathrm{J}$, $V_1 = 3{,}0\,\mathrm{L}$, $V_2 = 4{,}5\,\mathrm{L}$
-**Iščemo:** delo $A$ in spremembo notranje energije $\Delta W_n$
+**Iščemo:** delo $A$, ki ga plin prejme, in spremembo notranje energije $\Delta W_n$
 
 :::formula
-$A = p\,\Delta V$, nato $\Delta W_n = Q - A$
+$A = -p\,\Delta V$, nato $\Delta W_n = A + Q$
 :::
 
 **Rešitev:**
 
 1. Sprememba prostornine: $\Delta V = 4{,}5\,\mathrm{L} - 3{,}0\,\mathrm{L} = 1{,}5\,\mathrm{L} = 1{,}5 \cdot 10^{-3}\,\mathrm{m^3}$. Litre pretvorimo, ker je tlak v pascalih.
-2. Delo plina: $A = 2{,}0 \cdot 10^5\,\mathrm{Pa} \cdot 1{,}5 \cdot 10^{-3}\,\mathrm{m^3} = 300\,\mathrm{J}$. Plin se razširi, zato je delo pozitivno.
-3. Prvi zakon: $\Delta W_n = 750\,\mathrm{J} - 300\,\mathrm{J} = 450\,\mathrm{J}$.
-4. Odgovor: plin opravi $300\,\mathrm{J}$ dela, notranja energija se mu poveča za $450\,\mathrm{J}$.
+2. Delo: $A = -2{,}0 \cdot 10^5 \cdot 1{,}5 \cdot 10^{-3}\,\mathrm{J} = -300\,\mathrm{J}$. Plin se razširi in delo oddaja, zato je $A$ negativen.
+3. Prvi zakon: $\Delta W_n = (-300 + 750)\,\mathrm{J} = 450\,\mathrm{J}$.
+4. Odgovor: plin prejme delo $A = -300\,\mathrm{J}$ (batu odda $300\,\mathrm{J}$ dela), notranja energija se mu poveča za $450\,\mathrm{J}$.
 
 ### Primer 3: ali je oglas pošten?
 
@@ -190,15 +194,15 @@ $\eta = \dfrac{54\,\mathrm{MJ}}{180\,\mathrm{MJ}} = 0{,}30$, torej $30\,\%$. V d
 ## Pogoste napake
 
 - **Celzijeve stopinje v Carnotovi formuli.** Z $1 - \dfrac{27}{127}$ dobiš okoli $0{,}79$ in misliš, da je Anin oglas pošten. Razmerje temperatur ima pomen le pri absolutni temperaturi. Vedno najprej prištej $273$.
-- **Delo plina prišteješ.** Kdor zapiše $\Delta W_n = Q + A$ z delom, ki ga plin opravi, dobi pri razpenjanju preveč notranje energije. Ko plin potiska bat, energijo oddaja, zato se delo odšteje. Pri stiskanju je $A$ negativen in notranja energija naraste.
+- **Napačen predznak dela.** Kdor v $A + Q = \Delta W_n$ pri razpenjanju vstavi $A = +p\,\Delta V$, dobi preveč notranje energije. Ko plin potiska bat, energijo oddaja, zato je $A = -p\,\Delta V$ negativen. Pri stiskanju je $A$ pozitiven in notranja energija naraste.
 - **Izkoristek glede na odvedeno toploto.** $\dfrac{A}{Q_2}$ ni izkoristek. Primerjaš s tem, kar plačaš, torej s prejeto toploto $Q_1$. Tudi $\dfrac{Q_2}{Q_1}$ ni izkoristek, ampak delež, ki gre v izgubo.
 - **»Dober stroj ima lahko $100\,\%$.«** Tudi brez trenja mora stroj del toplote oddati hladnejšemu telesu. Boljša tehnika se lahko le približa meji $1 - \dfrac{T_2}{T_1}$.
 - **»Brez toplote se temperatura ne spremeni.«** Pri hitrem stiskanju toplota ne uspe uiti ($Q = 0$), a delo, ki ga opravimo na plinu, mu poveča notranjo energijo. Zato se tlačilka segreje.
 
 ## Povzetek
 
-- Pri stalnem tlaku plin opravi delo $A = p\,\Delta V$; v splošnem je delo ploščina pod črto v diagramu $p$–$V$.
-- Prvi zakon termodinamike: $\Delta W_n = Q - A$. $Q > 0$, ko plin prejme toploto, $A > 0$, ko se plin razširi.
+- $A$ je delo, ki ga plin prejme. Pri stalnem tlaku je $A = -p\,\Delta V$, pri razpenjanju je $A < 0$; velikost dela je ploščina pod črto v diagramu $p$–$V$.
+- Prvi zakon termodinamike: $A + Q = \Delta W_n$ (na prilogi $A + Q = \Delta W$). $Q > 0$, ko plin prejme toploto, $A > 0$, ko plin stisnemo.
 - Toplotni stroj v krogu prejme $Q_1$ od toplejšega telesa, opravi delo $A$ in odda $Q_2$ hladnejšemu: $Q_1 = A + Q_2$.
 - Izkoristek $\eta = \dfrac{A}{Q_1}$, brez enote, pogosto v odstotkih.
 - Največji izkoristek (Carnot): $\eta_{\max} = 1 - \dfrac{T_2}{T_1}$, temperature v kelvinih. Izkoristek $100\,\%$ ni mogoč (drugi zakon termodinamike).
@@ -217,7 +221,7 @@ Analogija ima mejo: pri mlinu voda ostane voda, pri toplotnem stroju pa se del e
 
 ## Drugače: Bolj natančno
 
-**Predznaki v drugih knjigah.** Nekateri učbeniki z $A$ označijo delo, ki ga plin *prejme*, in pišejo $\Delta W_n = Q + A$. Fizika je ista, zamenjan je le predznak dela. Preden uporabiš formulo, preveri, kaj pomeni $A$.
+**Predznaki v drugih knjigah.** Nekateri učbeniki delo, ki ga plin *opravi*, označijo z $A'$ (ali kar z $A$) in pišejo $\Delta W_n = Q - A'$. Ker je $A' = -A$, je to ista enačba kot $A + Q = \Delta W_n$: fizika je ista, zamenjan je le predznak dela. Preden uporabiš formulo, preveri, kaj pomeni delo v njej; na maturi računaj z zapisom s priloge.
 
 **Krožni proces v diagramu $p$–$V$.** Pri stroju plin opiše zaprto krivuljo. Pri razpenjanju (zgornji del krivulje, večji tlak) plin opravi več dela, kot ga pri stiskanju (spodnji del, manjši tlak) prejme. Ploščina znotraj zanke je delo, ki ga stroj odda v enem krogu.
 
@@ -252,8 +256,8 @@ Analogija ima mejo: pri mlinu voda ostane voda, pri toplotnem stroju pa se del e
 ~ Notranja energija se spremeni tudi z delom. $Q = 0$ ne pomeni $\Delta W_n = 0$.
 + Naraste, ker delo, ki ga opravimo na zraku, poveča njegovo notranjo energijo.
 - Pade, ker se je prostornina zmanjšala.
-~ Manjša prostornina ne pomeni nižje temperature. Pri stiskanju je $A < 0$, zato $\Delta W_n = -A > 0$.
-> Pri $Q = 0$ je $\Delta W_n = -A$. Pri stiskanju je $A$ negativen, zato notranja energija in temperatura narasteta.
+~ Manjša prostornina ne pomeni nižje temperature. Pri stiskanju je $A > 0$, zato $\Delta W_n = A > 0$.
+> Pri $Q = 0$ je $\Delta W_n = A$. Pri stiskanju zrak delo prejme, $A$ je pozitiven, zato notranja energija in temperatura narasteta.
 
 ? Jure računa največji izkoristek stroja med $227\,^\circ\mathrm{C}$ in $27\,^\circ\mathrm{C}$. Korak 1: $\eta_{\max} = 1 - \dfrac{T_2}{T_1}$. Korak 2: $\eta_{\max} = 1 - \dfrac{27}{227} \approx 0{,}88$. Korak 3: to je $88\,\%$. Kateri korak je napačen?
 - Korak 1
@@ -277,9 +281,15 @@ Analogija ima mejo: pri mlinu voda ostane voda, pri toplotnem stroju pa se del e
 
 ? Plin v valju se pri stalnem tlaku $1{,}0 \cdot 10^5\,\mathrm{Pa}$ razširi z $2{,}0\,\mathrm{L}$ na $5{,}0\,\mathrm{L}$ in pri tem prejme $800\,\mathrm{J}$ toplote. Kolikšna je sprememba njegove notranje energije?
 = 500 J | 1
-~ 1100 | Delo si prištel. Plin se razširi, zato je $A > 0$ in $\Delta W_n = Q - A$.
-~ 300 | To je delo plina $A = p\,\Delta V$, ne sprememba notranje energije.
-> $A = p\,\Delta V = 1{,}0 \cdot 10^5\,\mathrm{Pa} \cdot 3{,}0 \cdot 10^{-3}\,\mathrm{m^3} = 300\,\mathrm{J}$, $\Delta W_n = Q - A = 800\,\mathrm{J} - 300\,\mathrm{J} = 500\,\mathrm{J}$.
+~ 1100 | Delo ima napačen predznak. Plin se razširi, zato je $A = -p\,\Delta V < 0$.
+~ 300 | To je velikost dela $p\,\Delta V$, ne sprememba notranje energije.
+~ -300 | To je delo $A$, ki ga plin prejme, ne sprememba notranje energije.
+> $A = -p\,\Delta V = -1{,}0 \cdot 10^5\,\mathrm{Pa} \cdot 3{,}0 \cdot 10^{-3}\,\mathrm{m^3} = -300\,\mathrm{J}$, $\Delta W_n = A + Q = -300\,\mathrm{J} + 800\,\mathrm{J} = 500\,\mathrm{J}$.
+
+? Plin v valju se razširi in pri tem batu odda $200\,\mathrm{J}$ dela. Kolikšno je delo $A$ v zapisu s priloge $A + Q = \Delta W$?
+= -200 J | 1
+~ 200 | To je delo, ki ga plin opravi. Na prilogi je $A$ delo, ki ga plin prejme, zato je pri razpenjanju negativno.
+> Plin delo oddaja, zato je delo, ki ga prejme, $A = -200\,\mathrm{J}$.
 
 ? Parna turbina dela med temperaturama $527\,^\circ\mathrm{C}$ in $27\,^\circ\mathrm{C}$. Kolikšen je njen največji mogoči izkoristek v odstotkih?
 = 62,5 % | 0,2
@@ -288,10 +298,10 @@ Analogija ima mejo: pri mlinu voda ostane voda, pri toplotnem stroju pa se del e
 > $\eta_{\max} = 1 - \dfrac{T_2}{T_1} = 1 - \dfrac{300\,\mathrm{K}}{800\,\mathrm{K}} = 0{,}625 = 62{,}5\,\%$. Prava turbina doseže manj.
 
 :::simboli
-\Delta W_n | sprememba notranje energije | \Delta W_n = Q - A | J | pozitivna, ko temperatura naraste
+\Delta W_n | sprememba notranje energije | \Delta W_n = A + Q | J | na prilogi $\Delta W$; pozitivna, ko temperatura naraste
 W_n | notranja energija | | J
 Q | toplota, ki jo plin prejme | | J | pri oddajanju negativna
-A | delo, ki ga plin ali stroj opravi | A = p\,\Delta V | J | pri stiskanju plina negativno
+A | delo, ki ga plin prejme od okolice | A = -p\,\Delta V | J | pri razpenjanju negativno; pri stroju velikost oddanega dela
 p | tlak | | Pa
 \Delta V | sprememba prostornine | \Delta V = V_2 - V_1 | m^3
 V | prostornina | | m^3

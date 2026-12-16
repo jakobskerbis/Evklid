@@ -11,9 +11,11 @@ import { verifyAi, normalizeSet, zaokrozenRacun, kindOfText, parseIntegral, pars
 import { prep, splitSystem, kombinatorika, argumentiKlica, mesanaStevila } from "../public/scan/solvecore.js";
 import { parse, splitTop, freeVars } from "../public/graph/math.js";
 import { cleanUnclear, unclearCount, hasUnclear, normalizeUnclear } from "../public/scan/nejasno.js";
+import { preimenujIndeks } from "../public/scan/neznanka.js";
 import { casCheck } from "./cas.js";
 import { STATUSES } from "../public/scan/status.js";
 import { preveriPodatke, cleanRacun, iskanaKolicina } from "../public/scan/podatki.js";
+import { zJedrom } from "./scan-jedro.js";
 
 // AI rešitev preverita dve neodvisni kodi: public/scan/verify.js (točna algebra za polinome, sicer numerika) in
 // SymPy (server/cas.js). SymPy je odločilen, kadar se odloči (true/false); kadar ne zna (null), velja verify.js.
@@ -114,9 +116,49 @@ function intervalSPiko(value) {
   if (!/[()[\]]/.test(v)) return v.replace(/(\d),(\d)/g, "$1.$2");
   return v.replace(/([([\]])([^()[\]]*)([)\][])/g, (m, a, b, c) => (/,\s/.test(b) ? a + b.replace(/(\d),(\d)/g, "$1.$2") + c : m));
 }
+// Neznanke naloge, kot jih vidi lokalno preverjanje; null, če zapisa ne prebere (takrat ne sklepamo ničesar).
+function neznankeAliNull(t) {
+  try {
+    return freeVars(parse(prep(kombinatorika(String(t ?? "")))));
+  } catch {
+    return null;
+  }
+}
+// AUDIT-183: edina neznanka naloge ni tista, ki jo preverjanje vstavlja (privzeto x, AI ime odreže na 2 znaka). Ime z
+// indeksom (»V_1^2 = 4«) dosledno preimenujemo v svežo črko (public/scan/neznanka.js), pri eni črki (»a^2 = 4« z
+// »variable: x«) pa vstavljamo v to črko. Brez tega je »2« veljal za napačno rešitev, »ni rešitve« pa za potrjeno.
+// e, i, E, I izpustimo: SymPy in lokalno preverjanje ju bereta različno (konstanta, imaginarna enota).
+function edinaNeznanka(text, sol, kind) {
+  if ((kind !== "equation" && kind !== "inequality") || !sol) return null;
+  const vs = neznankeAliNull(text);
+  if (!vs || vs.size !== 1) return null;
+  const [ime] = vs;
+  // »V_n^2 = 16«, »C_n^2«, »P_n = 6«: s črko v indeksu je to lahko kombinatorika (variacije, kombinacije, permutacije
+  // n elementov), ne potenca neznanke; branje je dvoumno, zato ne sodimo (neodvisni pregled 10. 12.).
+  if (/^[CVP]_[A-Za-z]/.test(ime)) return { neSodi: true };
+  if (/^[a-df-hj-zA-DF-HJ-Z]$/.test(ime)) return sol.variable === ime ? null : { text, sol: { ...sol, variable: ime } };
+  const sols = Array.isArray(sol.solutions) ? sol.solutions : [];
+  const p = preimenujIndeks(ime, [text, typeof sol.value === "string" ? sol.value : "", ...sols.map((x) => String(x ?? ""))]);
+  if (!p) return null;
+  const [t, value, ...nove] = p.besedila;
+  const po = neznankeAliNull(t);
+  if (!po || po.size !== 1 || !po.has(p.crka)) return null;
+  return { text: t, sol: { ...sol, variable: p.crka, ...(typeof sol.value === "string" ? { value } : {}), ...(Array.isArray(sol.solutions) ? { solutions: nove } : {}) } };
+}
+// I-09: jedro kot druga, neodvisna sodba (server/scan-jedro.js; stikalo EVKLID_JEDRO_SKENER, privzeto izklopljeno)
 export async function verifyAiFull(text, sol, opts = {}) {
+  const r = await verifyAiFull1(text, sol, opts);
+  return zJedrom(r, mesanaStevila(text), sol, opts.jedro);
+}
+async function verifyAiFull1(text, sol, opts) {
   text = mesanaStevila(text); // »2 1/2 + 1 1/4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
   const kind0 = kindOfText(text) ?? sol?.kind;
+  // AUDIT-182: enačba ali neenačba brez neznanke (»C_{10}^{3} = 120« po prepisu 120 = 120) je trditev, ne naloga za
+  // reševanje: seznam rešitev (prazen, »1«) o njej ne pove ničesar, zato ni ne »Napačno« ne »Preverjeno«.
+  if ((kind0 === "equation" || kind0 === "inequality") && neznankeAliNull(text)?.size === 0) return neSodi();
+  const ena = edinaNeznanka(text, sol, kind0);
+  if (ena?.neSodi) return neSodi();
+  if (ena) ({ text, sol } = ena);
   // AUDIT-181: odvod izraza brez neznank (»C(10,3)« = 120) je vedno 0, zato preverjanje odvoda ne dokaže, da je AI rešil
   // nalogo, ki jo je učenec dal (9. 12.: »C(10,3)« → odvod 0 s »Preverjeno«). Ne sodimo: »Nepreverjeno«.
   if (kind0 === "derivative" && !neznanke(text).size) return neSodi();

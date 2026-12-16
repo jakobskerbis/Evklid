@@ -85,7 +85,52 @@ $$W = \frac{1}{2} m v_0^2$$
 
 Tu je $v_0$ največja hitrost, ki jo ima utež v ravnovesni legi. Za naš primer je $W = 0{,}05\,\mathrm{J}$ in $v_0 = 0{,}5\,\mathrm{m/s}$. Pri viseči uteži je v $W$ že upoštevana tudi teža, ker odmik merimo od ravnovesne lege. Pri matematičnem nihalu se na enak način pretakata potencialna in kinetična energija.
 
+**Energija nitnega nihala.** Pri nitnem (matematičnem) nihalu je potencialna energija težnostna. Ko utež odmakneš za kot $\varphi_0$, se dvigne nad najnižjo lego za višino
+
+$$h = l(1 - \cos\varphi_0)$$
+
+V skrajni legi je energija nihanja $W = mgh$, vsa potencialna. V najnižji legi je vsa kinetična. Iz enačbe $mgh = \dfrac{1}{2} m v_0^2$ se masa pokrajša:
+
+$$v_0 = \sqrt{2gh}$$
+
+Ta račun velja pri vsakem odmiku, ne le pri majhnem.
+
 V resnici trenje in upor zraka energijo počasi odvzemata. Amplituda se manjša, nihanje je **dušeno**. Zvok glasbenih vilic zato pojema. Metronom pa dobiva energijo iz navite vzmeti, zato tiktaka naprej.
+
+**6. Odmik, hitrost in pospešek s časom.** Za račun potrebuješ **krožno frekvenco** $\omega = \dfrac{2\pi}{t_0}$. Na maturitetni prilogi so zveze zapisane takole:
+
+$$x = x_0 \sin\omega t$$
+
+$$v = \omega x_0 \cos\omega t$$
+
+$$a = -\omega^2 x_0 \sin\omega t$$
+
+Kot $\omega t$ je v radianih, zato računalo nastavi na RAD. Zapis s sinusom velja, ko čas štejemo od trenutka, ko gre utež skozi ravnovesno lego v pozitivni smeri. Graf v točki 3 je kosinusni, $x = x_0 \cos\omega t$, ker smo tam čas šteli od skrajne lege. Oba zapisa opisujeta isto nihanje, razlikuje se le začetek štetja časa. Na maturi računaj z obliko s priloge, razen če naloga pove, da je utež ob $t = 0$ v skrajni legi.
+
+:::risba graf
+opis: Grafi odmika, hitrosti in pospeška za eno nihanje, vsak deljen s svojo največjo vrednostjo, za utež z ω = 10 na sekundo, nihajni čas 0,63 s. Odmik x/x₀ je sinus in začne pri 0 navzgor. Hitrost v/v₀ je kosinus in začne pri 1, za četrt nihaja pred odmikom. Pospešek a/a₀ je zrcalna slika odmika: začne pri 0 navzdol.
+x: 0 .. 1,3 | 0,2 | t [s]
+y: -1,4 .. 1,4 | 0,5 | delež največje vrednosti
+f: sin(10*x) | modra | 0 .. 1,3
+f: cos(10*x) | oranžna črtkano | 0 .. 1,3
+f: -sin(10*x) | rdeča debelo | 0 .. 1,3
+napis: 0,16; 1 | x/x₀ | nad | modra
+napis: 0,02; 1 | v/v₀ | nad desno | oranžna
+napis: 0,16; -1 | a/a₀ | pod | rdeča
+podnapis: Modro odmik, oranžno črtkano hitrost, rdeče debelo pospešek
+:::
+
+Največja hitrost je $v_0 = \omega x_0$, največji pospešek $a_0 = \omega^2 x_0$. Z grafov razbereš:
+
+- v skrajni legi je hitrost nič, pospešek pa največji in kaže proti ravnovesni legi;
+- v ravnovesni legi je hitrost največja, pospešek pa nič;
+- graf hitrosti je za četrt nihaja pred grafom odmika, graf pospeška je zrcalna slika grafa odmika: $a = -\omega^2 x$.
+
+**Od kod $\omega^2 = \dfrac{k}{m}$.** Če upoštevamo smer, je rezultanta sil $F = -kx$: minus pove, da kaže proti ravnovesni legi. Newtonov zakon da enačbo $ma = -kx$. Vanjo vstavimo $a = -\omega^2 x$ in dobimo enačbo $m\omega^2 x = kx$. Odmik se pokrajša in ostane:
+
+$$\omega^2 = \frac{k}{m}$$
+
+Ker je $t_0 = \dfrac{2\pi}{\omega}$, od tod sledi $t_0 = 2\pi\sqrt{\dfrac{m}{k}}$ iz točke 3. Za utež iz točke 1 je $\omega = 10\,\mathrm{s^{-1}}$.
 
 ## Rešeni primeri
 
@@ -149,6 +194,47 @@ Kolikšna je dolžina $l$? Kako bi jo moral spremeniti za dvakrat počasnejši t
 $l = \dfrac{9{,}81\,\mathrm{m/s^2} \cdot (1\,\mathrm{s})^2}{4\pi^2} = 0{,}248\,\mathrm{m}$, torej okoli $25\,\mathrm{cm}$. Za dvakrat počasnejši tempo mora biti nihajni čas dvakrat daljši, dolžina pa štirikrat večja: okoli $0{,}99\,\mathrm{m}$.
 :::
 
+### Primer 4: odmik, hitrost in pospešek ob danem času
+
+Utež z maso $0{,}4\,\mathrm{kg}$ niha na vzmeti s koeficientom $40\,\mathrm{N/m}$ z amplitudo $5\,\mathrm{cm}$. Ob $t = 0$ gre skozi ravnovesno lego navzgor (pozitivna smer). Kolikšni so odmik, hitrost in pospešek ob $t = 0{,}2\,\mathrm{s}$?
+
+**Podatki:** $m = 0{,}4\,\mathrm{kg}$, $k = 40\,\mathrm{N/m}$, $x_0 = 5\,\mathrm{cm}$, $t = 0{,}2\,\mathrm{s}$, ob $t = 0$ ravnovesna lega
+**Iščemo:** odmik $x$, hitrost $v$ in pospešek $a$ ob $t = 0{,}2\,\mathrm{s}$
+
+:::formula
+$\omega = \sqrt{\dfrac{k}{m}}$, nato $x = x_0 \sin\omega t$, $v = \omega x_0 \cos\omega t$ in $a = -\omega^2 x_0 \sin\omega t$
+:::
+
+**Rešitev:**
+
+1. $\omega = \sqrt{\dfrac{40\,\mathrm{N/m}}{0{,}4\,\mathrm{kg}}} = 10\,\mathrm{s^{-1}}$, zato je $\omega t = 2$ (v radianih).
+2. $x = 0{,}05\,\mathrm{m} \cdot \sin 2 = 0{,}045\,\mathrm{m}$.
+3. Največja hitrost je $v_0 = \omega x_0 = 0{,}5\,\mathrm{m/s}$.
+4. $v = 0{,}5\,\mathrm{m/s} \cdot \cos 2$, to je $v = -0{,}21\,\mathrm{m/s}$.
+5. Največji pospešek je $a_0 = \omega^2 x_0 = 5\,\mathrm{m/s^2}$.
+6. $a = -5\,\mathrm{m/s^2} \cdot \sin 2$, to je $a = -4{,}5\,\mathrm{m/s^2}$.
+7. Odgovor: utež je $4{,}5\,\mathrm{cm}$ nad ravnovesno lego in se že vrača navzdol s hitrostjo $0{,}21\,\mathrm{m/s}$. Pospešek $4{,}5\,\mathrm{m/s^2}$ kaže navzdol, proti ravnovesni legi.
+
+### Primer 5: energija gugalnice
+
+Otrok z maso $20\,\mathrm{kg}$ se guga na gugalnici z vrvmi dolžine $2{,}5\,\mathrm{m}$. V skrajni legi sta vrvi odklonjeni za $30°$ od navpičnice. Kolikšna je energija nihanja in kolikšna hitrost v najnižji legi? Trenje zanemari.
+
+**Podatki:** $m = 20\,\mathrm{kg}$, $l = 2{,}5\,\mathrm{m}$, $\varphi_0 = 30°$, $g = 9{,}81\,\mathrm{m/s^2}$
+**Iščemo:** energijo nihanja $W$ in hitrost $v_0$ v najnižji legi
+
+:::formula
+$h = l(1 - \cos\varphi_0)$, $W = mgh$ in $v_0 = \sqrt{2gh}$
+:::
+
+**Rešitev:**
+
+1. Dvig v skrajni legi: $1 - \cos 30° = 0{,}134$.
+2. $h = 2{,}5\,\mathrm{m} \cdot 0{,}134 = 0{,}335\,\mathrm{m}$.
+3. Energija: $W = 20 \cdot 9{,}81 \cdot 0{,}335\,\mathrm{J}$, to je $65{,}7\,\mathrm{J}$.
+4. V najnižji legi je vsa energija kinetična: $v_0 = \sqrt{2gh}$.
+5. $v_0 = \sqrt{2 \cdot 9{,}81 \cdot 0{,}335}\,\mathrm{m/s}$, to je $2{,}56\,\mathrm{m/s}$.
+6. Odgovor: energija nihanja je $65{,}7\,\mathrm{J}$, v najnižji legi ima otrok hitrost $2{,}56\,\mathrm{m/s}$. Pri $30°$ nihanje ni več povsem harmonično, ohranitev energije pa velja pri vsakem odmiku.
+
 ## Pogoste napake
 
 - **»Težja utež na vrvici niha počasneje.«** To velja pri vzmeti, ne pri matematičnem nihalu. Pri matematičnem nihalu nihajni čas določata le $l$ in $g$.
@@ -164,6 +250,8 @@ $l = \dfrac{9{,}81\,\mathrm{m/s^2} \cdot (1\,\mathrm{s})^2}{4\pi^2} = 0{,}248\,\
 - Nihalo na vzmeti: $t_0 = 2\pi\sqrt{\dfrac{m}{k}}$. Težja utež niha počasneje, trša vzmet hitreje.
 - Matematično nihalo pri majhnih odmikih: $t_0 = 2\pi\sqrt{\dfrac{l}{g}}$; masa in amplituda ne vplivata. Štirikrat daljše nihalo ima dvakrat daljši nihajni čas.
 - Energija se pretaka med prožnostno (potencialno) in kinetično: $W = \dfrac{1}{2} k x_0^2 = \dfrac{1}{2} m v_0^2$. Trenje nihanje duši.
+- Priloga: $x = x_0 \sin\omega t$, $v = \omega x_0 \cos\omega t$, $a = -\omega^2 x_0 \sin\omega t$; iz $ma = -kx$ sledi $\omega^2 = \dfrac{k}{m}$.
+- Nitno nihalo: dvig $h = l(1 - \cos\varphi_0)$, hitrost v najnižji legi $v_0 = \sqrt{2gh}$.
 - Uporaba: metronom, nihalna ura, glasbene vilice.
 
 ## Drugače: Z analogijo
@@ -184,7 +272,7 @@ Ko je kondenzator poln, tok ne teče, tako kot utež v skrajni legi miruje. Ko j
 
 ## Drugače: Bolj natančno
 
-**Krožna frekvenca.** Odmik pri harmoničnem nihanju je $x = x_0 \cos(\omega t)$, kjer je $\omega = \dfrac{2\pi}{t_0}$ krožna frekvenca. Za nihalo na vzmeti je $\omega = \sqrt{\dfrac{k}{m}}$. Največja hitrost je $v_0 = \omega x_0$, največji pospešek $a_0 = \omega^2 x_0$.
+**Krožna frekvenca.** Odmik pri harmoničnem nihanju je $x = x_0 \cos(\omega t)$ (čas štejemo od skrajne lege, točka 6), kjer je $\omega = \dfrac{2\pi}{t_0}$ krožna frekvenca. Za nihalo na vzmeti je $\omega = \sqrt{\dfrac{k}{m}}$. Največja hitrost je $v_0 = \omega x_0$, največji pospešek $a_0 = \omega^2 x_0$.
 
 Za utež iz razlage je $\omega = 10\,\mathrm{s^{-1}}$. Največja hitrost je $10 \cdot 0{,}05 = 0{,}5\,\mathrm{m/s}$, enako kot iz energije. Največji pospešek je $10^2 \cdot 0{,}05 = 5\,\mathrm{m/s^2}$, enako kot iz sile $2\,\mathrm{N}$ na $0{,}4\,\mathrm{kg}$.
 
@@ -258,8 +346,46 @@ Ura z nihalom, ki niha z $10°$ namesto z $1°$, bi na dan zaostala skoraj tri m
 ~ 0,004 | Amplitudo moraš vstaviti v metrih: $10\,\mathrm{cm} = 0{,}10\,\mathrm{m}$.
 > Energija se ohranja: $\dfrac{1}{2} k x_0^2 = \dfrac{1}{2} m v_0^2$, zato $k = \dfrac{m v_0^2}{x_0^2} = \dfrac{0{,}40\,\mathrm{kg} \cdot (1{,}0\,\mathrm{m/s})^2}{(0{,}10\,\mathrm{m})^2} = 40\,\mathrm{N/m}$.
 
+? Graf kaže odmik uteži na vzmeti, $x = x_0 \sin\omega t$. V kateri označeni točki je hitrost po velikosti največja, pospešek pa nič?
+:::risba graf
+opis: Graf odmika x v centimetrih v odvisnosti od časa t v sekundah. Sinusna krivulja z amplitudo 4 cm in nihajnim časom 0,8 s začne pri 0. Točka A je pri t = 0,2 s na vrhu (4 cm), točka B pri t = 0,4 s na osi (0 cm), točka C pri t = 0,6 s na dnu (−4 cm).
+x: 0 .. 0,8 | 0,2 | t [s]
+y: -5 .. 5 | 2 | x [cm]
+f: 4*sin(7,854*x) | modra
+točka: 0,2; 4 | A | nad
+točka: 0,4; 0 | B | desno
+točka: 0,6; -4 | C | pod
+:::
+- A
+~ A je skrajna lega: utež za hip miruje, pospešek pa je tam največji.
++ B
+- C
+~ Tudi C je skrajna lega: hitrost je nič, pospešek je največji in kaže navzgor.
+- V nobeni, pospešek nikoli ni nič.
+~ Ob prehodu skozi ravnovesno lego je rezultanta sil nič, zato je nič tudi pospešek ($a = -\omega^2 x$).
+> V B gre utež skozi ravnovesno lego: $x = 0$, zato je $a = 0$, hitrost pa je največja (graf je tam najbolj strm).
+
+? Utež niha po zvezi $x = x_0 \sin\omega t$ z $x_0 = 8\,\mathrm{cm}$ in $\omega = 5\,\mathrm{s^{-1}}$. Kolikšna je njena hitrost ob $t = 0{,}1\,\mathrm{s}$? (Na stotinko m/s.)
+= 0,35 m/s | 0,01
+~ 0,40 | Računalo je bilo nastavljeno na stopinje. Kot $\omega t = 0{,}5$ je v radianih.
+~ 0,19 | Za hitrost uporabi kosinus: $v = \omega x_0 \cos\omega t$.
+> $v = \omega x_0 \cos\omega t = 5\,\mathrm{s^{-1}} \cdot 0{,}08\,\mathrm{m} \cdot \cos 0{,}5 \approx 0{,}35\,\mathrm{m/s}$.
+
+? Ko je utež na vzmeti $4\,\mathrm{cm}$ od ravnovesne lege, ima pospešek $1{,}6\,\mathrm{m/s^2}$. Kolikšen je nihajni čas? Mase in koeficienta vzmeti ne poznaš. (Na stotinko sekunde.)
+= 0,99 s | 0,01
+~ 9,93 | Odmik vstavi v metrih: $4\,\mathrm{cm} = 0{,}04\,\mathrm{m}$.
+~ 0,16 | $\dfrac{a}{x}$ je $\omega^2$, ne $\omega$: najprej koreni.
+> Iz $ma = -kx$ sledi $a = -\omega^2 x$, torej $\omega^2 = \dfrac{1{,}6}{0{,}04}\,\mathrm{s^{-2}} = 40\,\mathrm{s^{-2}}$. Nato $\omega = 6{,}32\,\mathrm{s^{-1}}$ in $t_0 = \dfrac{2\pi}{\omega} = 0{,}99\,\mathrm{s}$.
+
+? Nitno nihalo z dolžino $1{,}2\,\mathrm{m}$ odmaknemo za $20°$ in spustimo. Kolikšna je hitrost uteži v najnižji legi? Vzemi $g = 9{,}81\,\mathrm{m/s^2}$. (Na stotinko m/s.)
+= 1,19 m/s | 0,02
+~ 4,70 | Dvig je $h = l(1 - \cos\varphi_0)$, ne $l\cos\varphi_0$.
+~ 2,84 | Dvig je $h = l(1 - \cos\varphi_0)$, ne $l\sin\varphi_0$.
+> $h = 1{,}2\,\mathrm{m} \cdot (1 - \cos 20°) = 0{,}072\,\mathrm{m}$, nato $v_0 = \sqrt{2gh} = 1{,}19\,\mathrm{m/s}$.
+
 :::simboli
 t_0 | nihajni čas | | s | čas enega celega nihaja
+t | čas | | s | merjen od izbranega začetka
 \nu | frekvenca | \nu = \frac{1}{t_0} | Hz
 m | masa uteži | | kg
 k | koeficient vzmeti | | N/m
@@ -270,5 +396,10 @@ x_0 | amplituda (največji odmik) | | m
 F | sila, ki vleče nazaj | F = k x | N | rezultanta sile vzmeti in teže, kaže proti ravnovesni legi
 W | energija nihanja | W = \frac{1}{2} k x_0^2 | J | stalna, če ni trenja
 v_0 | največja hitrost | v_0 = \sqrt{\frac{2W}{m}} | m/s | v ravnovesni legi
-\omega | krožna frekvenca | \omega = \frac{2\pi}{t_0} | s^{-1}
+\omega | krožna frekvenca | \omega = \frac{2\pi}{t_0} | s^{-1} | za nihalo na vzmeti $\omega^2 = \frac{k}{m}$
+v | hitrost uteži | v = \omega x_0 \cos\omega t | m/s
+a | pospešek uteži | a = -\omega^2 x_0 \sin\omega t | m/s^2 | kaže proti ravnovesni legi
+a_0 | največji pospešek | a_0 = \omega^2 x_0 | m/s^2 | v skrajni legi
+\varphi_0 | največji odklon nitnega nihala | | ^\circ
+h | dvig uteži nad najnižjo lego | h = l(1 - \cos\varphi_0) | m
 :::

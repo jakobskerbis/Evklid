@@ -116,6 +116,21 @@ Zakaj je premica za $40\,\Omega$ ravno pol tako strma kot premica za $20\,\Omega
 Pri vsaki napetosti teče skozi dvakrat večji upor pol manjši tok, $I = \dfrac{U}{R}$. Vsaka točka črtkane premice je zato na polovični višini, na primer $0{,}3\,\text{A}$ namesto $0{,}6\,\text{A}$ pri $12\,\text{V}$.
 :::
 
+**7. Upor žice in specifični upor.** Upor žice je odvisen od snovi in od oblike žice. Dvakrat daljša žica je kot dve enaki žici, vezani druga za drugo: elektroni morajo prečkati dvakrat več kristalne mreže, zato je upor dvakrat večji. Žica z dvakrat večjim presekom $S$ je kot dve enaki žici druga ob drugi: tok ima na voljo dvakrat več poti, zato je upor pol manjši. Za homogeno žico dolžine $l$ in preseka $S$ zato velja:
+
+$$R = \frac{\zeta\,l}{S}$$
+
+Količina $\zeta$ (grška črka zeta) je **specifični upor** snovi. Pove, kolikšen upor ima kos snovi z dolžino $1\,\text{m}$ in presekom $1\,\text{m}^2$. Enota je $\Omega\,\text{m}$. Tako ga označuje priloga s formulami na maturi; ponekod ga označujejo z $\rho$, ki pa ga ne zamenjaj z gostoto. Presek žic je navadno podan v $\text{mm}^2$; pred vstavljanjem ga pretvori: $1\,\text{mm}^2 = 10^{-6}\,\text{m}^2$.
+
+| snov | $\zeta$ [$\Omega\,\text{m}$] |
+|---|---|
+| baker | $1{,}7 \cdot 10^{-8}$ |
+| aluminij | $2{,}7 \cdot 10^{-8}$ |
+| železo | $1{,}0 \cdot 10^{-7}$ |
+| kromnikelj | $1{,}1 \cdot 10^{-6}$ |
+
+Kabli so zato iz bakra, ki ima zelo majhen specifični upor. Grelne žice pa so iz zlitin, kot je kromnikelj, ki imajo več kot petdesetkrat večji specifični upor. Specifični upor kovin s temperaturo raste, zato se upor žarilne nitke ob segrevanju poveča.
+
 ## Rešeni primeri
 
 ### Primer 1: tok iz naboja in časa
@@ -199,6 +214,25 @@ Koliko naboja steče skozi lučko?
 $e = I \cdot t = 0{,}25\,\text{A} \cdot 600\,\text{s} = 150\,\text{As}$. Skozi lučko steče $150\,\text{As}$ naboja.
 :::
 
+### Primer 5: kako dolga je grelna žica?
+
+Grelna žica Majinega grelca za skodelico ima upor $20\,\Omega$. Narejena je iz kromnikljeve žice s presekom $0{,}10\,\text{mm}^2$. Specifični upor kromnikla je $1{,}1 \cdot 10^{-6}\,\Omega\,\text{m}$. Kako dolga je žica?
+
+**Podatki:** $R = 20\,\Omega$, $S = 0{,}10\,\text{mm}^2$, $\zeta = 1{,}1 \cdot 10^{-6}\,\Omega\,\text{m}$
+**Iščemo:** dolžino žice $l$
+
+:::formula
+$R = \dfrac{\zeta\,l}{S}$, torej $l = \dfrac{R\,S}{\zeta}$
+:::
+
+**Rešitev:**
+
+1. Presek pretvori v kvadratne metre, ker je $\zeta$ v $\Omega\,\text{m}$: $S = 0{,}10 \cdot 10^{-6}\,\text{m}^2 = 1{,}0 \cdot 10^{-7}\,\text{m}^2$.
+2. Iz $R = \dfrac{\zeta\,l}{S}$ izrazi dolžino: pomnoži s $S$ in deli z $\zeta$, $l = \dfrac{R\,S}{\zeta}$.
+3. Vstavi: $l = \dfrac{20\,\Omega \cdot 1{,}0 \cdot 10^{-7}\,\text{m}^2}{1{,}1 \cdot 10^{-6}\,\Omega\,\text{m}} \approx 1{,}8\,\text{m}$.
+4. Enote: $\dfrac{\Omega \cdot \text{m}^2}{\Omega\,\text{m}} = \text{m}$. ✓
+5. Odgovor: žica je dolga približno $1{,}8\,\text{m}$. Zato je v grelcu navita v tesno spiralo. Bakrena žica enakega preseka bi za isti upor morala biti dolga več kot $100\,\text{m}$.
+
 ## Pogoste napake
 
 - **Zamenjava formul.** »$I = \dfrac{R}{U} = \dfrac{20}{10} = 2\,\text{A}$.« Večji upor bi tako dal večji tok, kar je v nasprotju z vsem, kar upor pomeni. Pomagaj si s trikotnikom: $U$ je zgoraj, $I$ in $R$ spodaj; prekrij količino, ki jo iščeš. Na koncu preveri: večji upor, manjši tok.
@@ -214,6 +248,7 @@ $e = I \cdot t = 0{,}25\,\text{A} \cdot 600\,\text{s} = 150\,\text{As}$. Skozi l
 - Ohmov zakon: $U = I \cdot R$, torej $I = \dfrac{U}{R}$ in $R = \dfrac{U}{I}$.
 - Pri kovinskih upornikih pri stalni temperaturi je tok sorazmeren z napetostjo, graf $I(U)$ je premica skozi izhodišče.
 - Ampermeter vežemo zaporedno, voltmeter vzporedno.
+- Upor žice: $R = \dfrac{\zeta\,l}{S}$; $\zeta$ je specifični upor snovi v $\Omega\,\text{m}$.
 
 ## Drugače: Z analogijo
 
@@ -229,9 +264,9 @@ Analogija ima mejo. Voda teče hitro, elektroni v žici pa lezejo zelo počasi. 
 
 **Upor žice.** Upor je odvisen od snovi (baker prevaja bolje kot železo), od temperature in od oblike žice. Za homogeno žico dolžine $l$ in preseka $S$ velja
 
-$$R = \rho \cdot \frac{l}{S},$$
+$$R = \zeta \cdot \frac{l}{S},$$
 
-kjer je $\rho$ **specifični upor** snovi. Dvakrat daljša žica ima dvakrat večji upor, dvakrat večji presek pa polovični upor.
+kjer je $\zeta$ **specifični upor** snovi. Dvakrat daljša žica ima dvakrat večji upor, dvakrat večji presek pa polovični upor.
 
 **Meje Ohmovega zakona.** Ohmov zakon ne velja za vse snovi in naprave. Za diodo ali svetlečo diodo (LED) graf $I(U)$ ni premica: količnik $U/I$ se spreminja z napetostjo. Pri žarnici z žarilno nitko se upor poveča, ko se nitka segreje, zato graf $I(U)$ ni premica. Upornike, pri katerih velja Ohmov zakon, imenujemo ohmski. Pomembno je razlikovati med zakonom ($I \sim U$ pri stalni temperaturi) in definicijo upora ($R = U/I$), ki jo lahko izračunamo za vsak porabnik.
 
@@ -246,6 +281,12 @@ kjer je $\rho$ **specifični upor** snovi. Dvakrat daljša žica ima dvakrat ve�
 ~ Ta trditev drži, to je Ohmov zakon. Iskana trditev je tista, ki trdi, da se z napetostjo spremeni upor.
 + Če podvojimo napetost, se podvoji upor.
 > Upor je lastnost upornika (snov, dolžina, presek, temperatura). Ko podvojimo napetost, se podvoji tok, upor $\dfrac{U}{I}$ pa ostane enak.
+
+? Podaljšek ima bakreno žico z dolžino $25\,\text{m}$ in presekom $1{,}5\,\text{mm}^2$. Specifični upor bakra je $1{,}7 \cdot 10^{-8}\,\Omega\,\text{m}$. Kolikšen je upor žice?
+= 0,28 Ω | 0,01
+~ 2,8·10^-7 | Preseka nisi pretvoril v $\text{m}^2$: $1{,}5\,\text{mm}^2 = 1{,}5 \cdot 10^{-6}\,\text{m}^2$.
+~ 6,4·10^-13 | Presek si pomnožil. Večji presek pomeni manjši upor, zato s presekom delimo.
+> $R = \dfrac{\zeta\,l}{S} = \dfrac{1{,}7 \cdot 10^{-8}\,\Omega\,\text{m} \cdot 25\,\text{m}}{1{,}5 \cdot 10^{-6}\,\text{m}^2} \approx 0{,}28\,\Omega$. Majhen upor je pri kablu zaželen, ker se na njem izgubi malo napetosti.
 
 ? Skozi žarnico steče v $5\,\text{s}$ naboj $10\,\text{As}$. Kolikšen je tok?
 = 2 A | 0,05
@@ -300,10 +341,10 @@ I | električni tok | I = \dfrac{e}{t} | A
 e | električni naboj | | A\,s | 1 A s = 1 C
 t | čas | | s
 U | električna napetost | U = I \cdot R | V
-R | električni upor | R = \dfrac{U}{I} | Ω | za žico tudi $R = \rho l/S$; pri kovini pri stalni temperaturi stalen
+R | električni upor | R = \dfrac{U}{I} | Ω | za žico tudi $R = \zeta l/S$; pri kovini pri stalni temperaturi stalen
 E | jakost električnega polja v žici | E = \dfrac{U}{l} | V/m
 A_e | delo električne sile | U = \dfrac{A_e}{e} | J
-\rho | specifični upor snovi | | Ω\,m
+\zeta | specifični upor snovi | R = \dfrac{\zeta\,l}{S} | Ω\,m | na prilogi $\zeta$, ponekod $\rho$
 l | dolžina žice | | m
 S | presek žice | | m^2
 R_{\min} | najmanjši dovoljeni upor | R_{\min} = \dfrac{U}{I_{\max}} | Ω
@@ -330,4 +371,7 @@ vrednost: 0.25*600 | 150
 vrednost: 10/5 | 2
 vrednost: 10/20 | 0.5
 vrednost: 8/0.2 | 40
+vrednost: 20*0.10*10^-6/(1.1*10^-6) | 1.818
+vrednost: 20*0.10*10^-6/(1.7*10^-8) | 117.6
+vrednost: 1.7*10^-8*25/(1.5*10^-6) | 0.2833
 >>

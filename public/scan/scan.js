@@ -5,7 +5,8 @@
 import { icon, hydrateIcons } from "../icons.js";
 import { t } from "../i18n.js";
 import { jeOs } from "../stopnja.js";
-import { solve, analyze, prep, tex as exprTex, parseTask, izvorOznak, oznakaGrafa } from "./solvecore.js";
+import { analyze, prep, tex as exprTex, parseTask, izvorOznak, oznakaGrafa } from "./solvecore.js";
+import { solve } from "./resi.js"; // solvecore.solve in dodatne poti brez AI (korenske, absolutne, eksponentne enačbe …)
 import { configureKeyboard, toggleKeyboard, keyboardOpenFor, keyboardLayer, hideKeyboard } from "../tipkovnica.js";
 import { measureSource, problemOf, tiltAngle } from "./kakovost.js";
 import { answerParts, soughtParts, soughtNeedsAi } from "./odgovor.js";

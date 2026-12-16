@@ -20,7 +20,8 @@ stanje: osnutek
   - vremenski balon na višini
 - Plinska enačba
   - $pV = nRT$, $R = 8{,}31\,\mathrm{J/(mol\,K)}$
-  - $n = \dfrac{m}{M}$
+  - $n = \dfrac{m}{M} = \dfrac{N}{N_A}$
+  - priloga v kmol: $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$
   - v $pV = nRT$: Pa in $\mathrm{m^3}$
 - Idealni plin
   - molekule kot točke, le trki

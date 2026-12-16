@@ -398,7 +398,6 @@ export const TEK_MAT_SS = [
     gen(level, r) {
       const p = r.int(-9, 9) || 3, q = r.nonZero(-12, 12);
       const eq = `x^2 ${p > 0 ? "-" : "+"} ${Math.abs(p)}x ${q > 0 ? "+" : "-"} ${Math.abs(q)} = 0`;
-      const given = [`x_1 + x_2 = ${p}`, `x_1 x_2 = ${q}`];
       if (level === 1) {
         return {
           text: `Naj bosta $x_1$ in $x_2$ rešitvi enačbe $${eq}$ (lahko tudi kompleksni). Izračunaj $x_1^2 + x_2^2$.`,
@@ -966,7 +965,7 @@ export const TEK_MAT_SS = [
       }
       const m = r.int(1, 5), n = r.int(1, 5), p = r.int(1, 5), q = r.int(1, 5);
       // D na BC z BD:DC = m:n, E na AC z AE:EC = p:q; AD in BE se sekata v P. AP:PD = p(m+n) : (q m)
-      const A = [0, 0], B = [1, 0], C = [0.3, 0.9];
+      const B = [1, 0], C = [0.3, 0.9];
       const D = [B[0] + (m / (m + n)) * (C[0] - B[0]), B[1] + (m / (m + n)) * (C[1] - B[1])];
       const E = [(p / (p + q)) * C[0], (p / (p + q)) * C[1]];
       // A + s(D - A) = B + t(E - B)

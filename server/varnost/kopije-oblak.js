@@ -10,6 +10,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { listBackups, backupDir, checkFile, dodajIzbrise } from "./kopije.js";
 import { backupKey } from "./crypto-polje.js";
+import { opravila, rokKlica } from "../proces/opravila.js";
 
 const MAGIC = Buffer.from("BKP1");
 const PREFIX = "kopije/";
@@ -151,11 +152,12 @@ export function signRequest({ method, url, body = "", payloadHash: hash = null, 
 export function makeClient(cfg, { fetchFn = globalThis.fetch, now = () => new Date() } = {}) {
   const objUrl = (key) => `${cfg.url}/${enc(cfg.bucket)}/${key.split("/").map(enc).join("/")}`;
   // tok: { stream(), bytes, sha256 } namesto body (encryptBackupFile): pošlje se po kosih z znano dolžino.
-  const call = async (method, url, body, tok = null) => {
+  const call = async (method, url, body, tok = null, rokMs = null) => {
     const headers = signRequest({ method, url, body: body ?? "", payloadHash: tok?.sha256, keyId: cfg.keyId, secret: cfg.secret, region: cfg.region, now: now() });
-    const init = { method, headers, body: body ?? undefined, signal: AbortSignal.timeout(tok ? 600_000 : 120_000) };
+    const init = { method, headers, body: body ?? undefined, signal: rokKlica(rokMs ?? (tok ? 600_000 : 120_000)) };
     if (tok) Object.assign(init, { body: tok.stream(), duplex: "half", headers: { ...headers, "content-length": String(tok.bytes) } });
-    const res = await fetchFn(url, init);
+    // Opravilo v teku (REV-SRV-001): zaustavitev počaka na prenos v shrambo ali ga ob roku prekine.
+    const res = await opravila.sledi(`shramba ${method}`, () => fetchFn(url, init), { nadaljevanje: true });
     if (!res.ok) {
       const text = await res.text().catch(() => "");
       const code = text.match(/<Code>([^<]+)<\/Code>/)?.[1];
@@ -169,6 +171,8 @@ export function makeClient(cfg, { fetchFn = globalThis.fetch, now = () => new Da
     put: (key, body) => call("PUT", objUrl(key), body),
     putStream: (key, tok) => call("PUT", objUrl(key), null, tok),
     get: async (key) => Buffer.from(await (await call("GET", objUrl(key))).arrayBuffer()),
+    // Telo odgovora kot tok (prenos velike kopije brez cele datoteke v pomnilniku; I-03). Za velike kopije 10 min.
+    getStream: async (key) => (await call("GET", objUrl(key), null, null, 600_000)).body,
     del: (key) => call("DELETE", objUrl(key)),
     // Do 1000 ključev (hranimo največ ~30 dnevnih kopij).
     list: async (prefix) => {
@@ -210,17 +214,68 @@ export async function uploadBackup(cfg, dbFile, backupFile, date, { fetchFn, now
 }
 
 /**
+ * Prenese kopijo `date` iz shrambe in jo po kosih odšifrira v datoteko `cilj` (v pomnilniku je naenkrat en kos, ne cela
+ * kopija: pri 60 MB bazi bi sicer prenos in odšifriranje zasedla ~120 MB od 512 MB na Renderju). Oznaka GCM je v glavi
+ * pred telom, zato se pristnost preveri ob koncu (final); če ne drži ali prenos pade, se `cilj` pobriše in napaka vrže.
+ * Vrne { bytes } (velikost odšifrirane kopije).
+ */
+export async function prenesiOdsifrirano(cfg, dbFile, date, cilj, { fetchFn } = {}) {
+  const out = fs.openSync(cilj, "wx"); // ne prepiše obstoječe datoteke; odprta pred prenosom, da ob napaki tok ne ostane odprt
+  let glava = Buffer.alloc(0);
+  let d = null;
+  let bytes = 0;
+  const pisi = (b) => {
+    if (b.length) fs.writeSync(out, b);
+    bytes += b.length;
+  };
+  try {
+    const body = await makeClient(cfg, { fetchFn }).getStream(objectKey(dbFile, date));
+    for await (const kos of body ?? []) {
+      let b = Buffer.from(kos);
+      if (!d) {
+        glava = Buffer.concat([glava, b]);
+        if (glava.length < 40) continue;
+        if (!glava.subarray(0, 4).equals(MAGIC)) throw new Error("datoteka ni šifrirana kopija Evklida");
+        const id = glava.subarray(4, 12).toString("ascii");
+        const k = backupKey(id);
+        if (!k) throw new Error(`kopija je šifrirana s ključem ${id}, ki ga ni v EVKLID_DATA_KEY ali EVKLID_DATA_KEYS_OLD`);
+        d = crypto.createDecipheriv("aes-256-gcm", k.key, glava.subarray(12, 24));
+        d.setAAD(glava.subarray(0, 12));
+        d.setAuthTag(glava.subarray(24, 40));
+        b = glava.subarray(40);
+      }
+      pisi(d.update(b));
+    }
+    if (!d) throw new Error("datoteka ni šifrirana kopija Evklida");
+    try {
+      pisi(d.final());
+    } catch {
+      throw new Error("kopije ni mogoče odšifrirati (napačen ključ ali poškodovana datoteka)");
+    }
+    fs.fsyncSync(out);
+    fs.closeSync(out);
+    return { bytes };
+  } catch (e) {
+    try {
+      fs.closeSync(out);
+    } catch {} // že zaprta (napaka po zaprtju)
+    fs.rmSync(cilj, { force: true });
+    throw e;
+  }
+}
+
+/**
  * Prenese kopijo `date` iz shrambe, jo odšifrira in preveri ter jo shrani med lokalne kopije kot ročno kopijo
  * <ime>-<datum>-0000.db, da jo scripts/obnovi-kopijo.js obnovi po običajni poti (argument <datum>-0000).
  */
 export async function downloadBackup(cfg, dbFile, date, { fetchFn } = {}) {
-  const buf = decryptBackup(await makeClient(cfg, { fetchFn }).get(objectKey(dbFile, date)));
   const dir = backupDir(dbFile);
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, `${stemOf(dbFile)}-${date}-0000.db`);
   if (fs.existsSync(file)) throw new Error(`lokalna kopija ${path.basename(file)} že obstaja`);
   const tmp = `${file}.tmp`;
-  fs.writeFileSync(tmp, buf);
+  fs.rmSync(tmp, { force: true }); // ostanek prekinjenega prenosa (prej se je prepisal)
+  await prenesiOdsifrirano(cfg, dbFile, date, tmp, { fetchFn });
   const ok = checkFile(tmp);
   if (ok !== "ok") {
     fs.rmSync(tmp, { force: true });
@@ -276,8 +331,9 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
   let failed = false;
   let busy = false;
   const run = async () => {
-    if (off || busy) return;
+    if (off || busy || opravila.zaprto) return; // med zaustavitvijo se nov prenos ne začne (naslednji zagon ga opravi)
     busy = true;
+    const koncaj = opravila.zacni("kopija v shrambo"); // začet prenos zaustavitev počaka (ali ga ob roku prekine)
     // Vse v try: run teče iz setTimeout/setInterval, zavrnjena obljuba bi ustavila strežnik.
     try {
       const latest = listBackups(dbFile).find((b) => !b.manual);
@@ -288,6 +344,9 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
       }
       // Seznam izbrisov: novi izbrisi gredo ven v največ 1 uri; izbrisi, ki so bili samo v shrambi (disk obnovljen
       // iz posnetka), se ponovijo v bazi (poIzbrisih; poceni, zato vsakič, tudi če je prenos ob zagonu zamudil rok).
+      // Med zaustavitvijo (SIGTERM med prenosom) se usklajevanje izbrisov ne začne: opravi ga naslednji zagon, zaustavitev pa
+      // ne čaka na še en krog klicev v shrambo (REV-SRV-001).
+      if (opravila.zaprto) return;
       const iz = await uskladiIzbrise(cfg, dbFile, { fetchFn, now });
       if (iz?.dodanih) log.info?.(`[evklid] seznam izbrisov iz shrambe zunaj strežnika: ${iz.dodanih} novih`);
       if (iz?.nalozeno) log.info?.("[evklid] seznam izbrisov naložen v shrambo zunaj strežnika");
@@ -298,6 +357,7 @@ export function startCloudBackups(dbFile, { scheduler = true, log = console, fet
       log.error?.(`[evklid] kopija zunaj strežnika ni uspela: ${e.message}`);
     } finally {
       busy = false;
+      koncaj();
     }
   };
   if (!off && !backupKey()) log.warn?.("[evklid] OPOZORILO: kopija zunaj strežnika je nastavljena, EVKLID_DATA_KEY pa ne, zato se ne nalaga.");

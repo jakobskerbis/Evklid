@@ -38,6 +38,12 @@ $$\Phi = B S$$
 
 Enota je $\mathrm{T\,m^2} = \mathrm{V\,s}$, imenujemo jo **weber** ($\mathrm{Wb}$). Pretok si predstavljaj kot število silnic, ki gredo skozi zanko.
 
+Če polje ni pravokotno na ploskev, gre skozi zanko manj silnic. Kot $\alpha$ merimo med poljem in **pravokotnico na ploskev** zanke (zapis kot na prilogi):
+
+$\Phi = B S \cos\alpha$
+
+Pri $\alpha = 0^\circ$ je ploskev pravokotna na polje in pretok je največji, $\Phi = B S$ (formula zgoraj). Pri $\alpha = 90^\circ$ leži ploskev vzdolž silnic, te gredo mimo nje in $\Phi = 0$. Pretok se torej spremeni tudi, če zanko le zasučeš.
+
 **3. Inducirana napetost.** Napetost, ki se pojavi v tuljavi zaradi spremembe pretoka, je **inducirana napetost** $U_i$. Odvisna je od tega, kako hitro se pretok spreminja, in od števila ovojev $N$:
 
 $$U_i = N \frac{\Delta \Phi}{\Delta t}$$
@@ -59,6 +65,8 @@ Zakaj ne more biti obratno? Kaj bi se zgodilo, če bi tuljava magnet, ki ga poti
 ---
 Magnet bi se sam pospeševal v tuljavo, tok bi bil vse večji in privlak še močnejši. Dobili bi električno energijo in kinetično energijo iz nič. Lenzovo pravilo je posledica ohranitve energije: električna energija induciranega toka pride iz dela, ki ga opraviš ti.
 :::
+
+Na maturitetni prilogi je indukcijski zakon zapisan za en ovoj in z minusom: $U_i = -\dfrac{\Delta \Phi}{\Delta t}$. Minus je Lenzovo pravilo v formuli: inducirana napetost nasprotuje spremembi pretoka. Pri $N$ ovojih je napetost $N$-krat večja (točka 3). Ko računaš velikost napetosti, minus izpustiš, smer pa določiš z Lenzovim pravilom.
 
 **5. Transformator.** Dve tuljavi navijemo na skupno železno jedro. Na prvo, **primarno** tuljavo z $N_1$ ovoji, priključimo izmenično napetost $U_1$. Taka je napetost v vtičnici: ves čas se spreminja in menja smer. Izmenični tok v njej ustvarja v jedru pretok, ki se ves čas spreminja. Železo vodi ta pretok tudi skozi drugo, **sekundarno** tuljavo z $N_2$ ovoji.
 
@@ -91,6 +99,15 @@ Več ovojev na sekundarni strani pomeni višjo napetost, manj ovojev nižjo. Ene
 $$U_1 I_1 = U_2 I_2$$
 
 Kjer je napetost višja, je tok manjši. Pri enosmerni napetosti transformator ne deluje, ker se pretok ne spreminja.
+
+**6. Palica na tirnicah.** Dve vzporedni vodoravni tirnici sta na enem koncu povezani z upornikom. Čeznje leži kovinska palica dolžine $l$, ki jo vlečemo s stalno hitrostjo $v$. Vse je v homogenem polju $B$, pravokotnem na ravnino tirnic. Palica, tirnici in upornik sklenejo zanko.
+
+- **Sila na elektrone:** na vsak elektron v palici deluje magnetna sila $e v B$ vzdolž palice (lekcija Magnetna sila). Elektroni se naberejo na enem koncu, med koncema palice nastane napetost.
+- **Pretok:** v času $\Delta t$ palica prepotuje $v\,\Delta t$, zato ploščina zanke naraste za $\Delta S = l\, v\, \Delta t$ in pretok za $\Delta \Phi = B\, l\, v\, \Delta t$. Ko to delimo z $\Delta t$, dobimo (zapis kot na prilogi):
+
+$U_i = l v B$
+
+Formula velja, ko so palica, hitrost in polje med seboj pravokotni. Inducirani tok teče tudi po palici, zato nanjo deluje magnetna sila $I l B$. Po Lenzovem pravilu ta sila zavira gibanje. Da se palica ne upočasni, jo moraš vleči, in tvoje delo se v uporniku spremeni v toploto.
 
 ## Rešeni primeri
 
@@ -156,6 +173,46 @@ Kolikšen je tok $I_1$ v primarni tuljavi? Je večji ali manjši od $I_2$?
 $I_1 = \dfrac{483\,\mathrm{W}}{230\,\mathrm{V}} = 2{,}1\,\mathrm{A}$. Je $300$-krat večji od $I_2$: napetost na primarni strani je $300$-krat nižja, moč pa enaka.
 :::
 
+### Primer 4: palica na tirnicah
+
+Kovinska palica dolžine $40\,\mathrm{cm}$ drsi po vodoravnih tirnicah s hitrostjo $2{,}5\,\mathrm{m/s}$. Navpično polje ima gostoto $0{,}50\,\mathrm{T}$. Tirnici sta povezani z upornikom $0{,}25\,\Omega$, upor palice in tirnic zanemarimo. Kolikšna napetost se inducira, kolikšen tok teče in s kolikšno silo moraš vleči palico, da se giblje enakomerno (brez trenja)?
+
+**Podatki:** $l = 40\,\mathrm{cm}$, $v = 2{,}5\,\mathrm{m/s}$, $B = 0{,}50\,\mathrm{T}$, $R = 0{,}25\,\Omega$
+**Iščemo:** napetost $U_i$, tok $I$ in silo $F$
+
+:::formula
+$U_i = l v B$, $I = \dfrac{U_i}{R}$, $F = I l B$
+:::
+
+**Rešitev:**
+
+1. Dolžina v metrih: $l = 0{,}40\,\mathrm{m}$.
+2. Napetost: $U_i = 0{,}40 \cdot 2{,}5 \cdot 0{,}50\,\mathrm{V}$, to je $0{,}50\,\mathrm{V}$.
+3. Preverba s pretokom: v $1\,\mathrm{s}$ zanka naraste za $0{,}40\,\mathrm{m} \cdot 2{,}5\,\mathrm{m} = 1{,}0\,\mathrm{m^2}$, pretok za $0{,}50\,\mathrm{T} \cdot 1{,}0\,\mathrm{m^2} = 0{,}50\,\mathrm{V\,s}$, kar da $0{,}50\,\mathrm{V}$.
+4. Tok: $I = \dfrac{0{,}50\,\mathrm{V}}{0{,}25\,\Omega} = 2{,}0\,\mathrm{A}$.
+5. Zavorna sila na palico: $F = 2{,}0 \cdot 0{,}40 \cdot 0{,}50\,\mathrm{N}$, to je $0{,}40\,\mathrm{N}$. Enako veliko silo moraš dodati ti.
+6. Odgovor: inducira se $0{,}50\,\mathrm{V}$, teče $2{,}0\,\mathrm{A}$, palico vlečeš s silo $0{,}40\,\mathrm{N}$.
+
+### Primer 5: zasukana zanka
+
+Kvadratna zanka s stranico $20\,\mathrm{cm}$ je v homogenem polju $0{,}40\,\mathrm{T}$. Pravokotnica na njeno ploskev oklepa s poljem kot $60^\circ$. Zanko v $0{,}05\,\mathrm{s}$ zasučemo, da je ploskev pravokotna na polje. Kolikšna je povprečna inducirana napetost?
+
+**Podatki:** $a = 20\,\mathrm{cm}$, $B = 0{,}40\,\mathrm{T}$, $\alpha_1 = 60^\circ$, $\alpha_2 = 0^\circ$, $\Delta t = 0{,}05\,\mathrm{s}$
+**Iščemo:** inducirano napetost $U_i$
+
+:::formula
+$\Phi = B S \cos\alpha$, $U_i = -\dfrac{\Delta \Phi}{\Delta t}$
+:::
+
+**Rešitev:**
+
+1. Ploščina: $S = (0{,}20\,\mathrm{m})^2 = 0{,}04\,\mathrm{m^2}$.
+2. Največji pretok: $B S = 0{,}40 \cdot 0{,}04\,\mathrm{V\,s}$, to je $0{,}016\,\mathrm{V\,s}$.
+3. Na začetku je $\cos 60^\circ = 0{,}5$, zato $\Phi_1 = 0{,}008\,\mathrm{V\,s}$. Na koncu je $\cos 0^\circ = 1$, zato $\Phi_2 = 0{,}016\,\mathrm{V\,s}$.
+4. Sprememba pretoka: $\Delta \Phi = \Phi_2 - \Phi_1 = 0{,}008\,\mathrm{V\,s}$.
+5. Velikost napetosti: $U_i = \dfrac{0{,}008\,\mathrm{V\,s}}{0{,}05\,\mathrm{s}} = 0{,}16\,\mathrm{V}$. Minus pove le, da inducirani tok nasprotuje naraščanju pretoka.
+6. Odgovor: povprečna inducirana napetost je $0{,}16\,\mathrm{V}$.
+
 ## Pogoste napake
 
 - **»Močan magnet požene tok.«** Mirujoč magnet v tuljavi ne inducira ničesar, tudi če je zelo močan. Napetost je sorazmerna s hitrostjo spremembe pretoka $\dfrac{\Delta \Phi}{\Delta t}$, ne s pretokom $\Phi$.
@@ -167,8 +224,10 @@ $I_1 = \dfrac{483\,\mathrm{W}}{230\,\mathrm{V}} = 2{,}1\,\mathrm{A}$. Je $300$-k
 ## Povzetek
 
 - Magnetni pretok skozi zanko: $\Phi = B S$ (polje pravokotno na ploskev); enota $\mathrm{Wb} = \mathrm{V\,s}$.
+- Pri poljubnem kotu: $\Phi = B S \cos\alpha$, $\alpha$ med poljem in pravokotnico na ploskev.
 - Indukcijski zakon: $U_i = N \dfrac{\Delta \Phi}{\Delta t}$. Napetost nastane le, ko se pretok spreminja; hitrejša sprememba in več ovojev pomenita večjo napetost.
-- Lenzovo pravilo: polje induciranega toka nasprotuje spremembi pretoka, ki ga je povzročila. Je posledica ohranitve energije.
+- Lenzovo pravilo: polje induciranega toka nasprotuje spremembi pretoka, ki ga je povzročila. Je posledica ohranitve energije. Priloga ga vključi z minusom: $U_i = -\dfrac{\Delta \Phi}{\Delta t}$.
+- Palica, ki se giblje pravokotno na polje: $U_i = l v B$.
 - Transformator: $\dfrac{U_2}{U_1} = \dfrac{N_2}{N_1}$; idealni ima $U_1 I_1 = U_2 I_2$. Deluje le z izmenično napetostjo.
 - Primeri iz medicine: polžev vsadek in polnjenje vsadkov skozi kožo, magnetna stimulacija možganov, transformator rentgenskega aparata.
 
@@ -257,12 +316,24 @@ V drugem intervalu je polje največje, napetosti pa ni. Tudi tu šteje le spreme
 ~ 80 | Razmerje tokov si obrnil: $\dfrac{I_1}{I_2} = \dfrac{U_2}{U_1}$, zato je primarni tok manjši od sekundarnega: $I_1 = \dfrac{P}{U_1}$.
 > Idealni transformator ne izgublja moči: $U_1 I_1 = P$, torej $I_1 = \dfrac{46\,\mathrm{W}}{230\,\mathrm{V}} = 0{,}20\,\mathrm{A}$.
 
+? Zanka s ploščino $50\,\mathrm{cm^2}$ je v homogenem polju $0{,}20\,\mathrm{T}$. Ploskev zanke oklepa s silnicami kot $30^\circ$. Kolikšen je magnetni pretok skozi zanko? Rezultat vpiši v $\mathrm{mWb}$.
+= 0,50 mWb | 0,01
+~ 0,87 | Vzel si $\cos 30^\circ$. Kot $\alpha$ v $\Phi = B S \cos\alpha$ je med poljem in pravokotnico na ploskev, tu $60^\circ$.
+~ 1,0 | To je največji pretok, ko je ploskev pravokotna na polje. Pri $\alpha = 60^\circ$ je manjši.
+> $S = 5{,}0\cdot10^{-3}\,\mathrm{m^2}$, $\alpha = 90^\circ - 30^\circ = 60^\circ$; $\Phi = 0{,}20\,\mathrm{T} \cdot 5{,}0\cdot10^{-3}\,\mathrm{m^2} \cdot \cos 60^\circ = 5{,}0\cdot10^{-4}\,\mathrm{V\,s} = 0{,}50\,\mathrm{mWb}$.
+
+? Letalo z razponom kril $36\,\mathrm{m}$ leti vodoravno s hitrostjo $250\,\mathrm{m/s}$. Navpična komponenta Zemljinega magnetnega polja je $45\,\mu\mathrm{T}$. Kolikšna napetost se inducira med konicama kril?
+= 0,41 V | 0,01
+~ 405000 | Gostoto polja moraš vstaviti v teslah: $45\,\mu\mathrm{T} = 4{,}5\cdot10^{-5}\,\mathrm{T}$.
+~ 0,20 | Krila so cela palica dolžine $36\,\mathrm{m}$, ne pol razpona.
+> Krila so palica, ki seka navpične silnice: $U_i = l v B = 36\,\mathrm{m} \cdot 250\,\mathrm{m/s} \cdot 4{,}5\cdot10^{-5}\,\mathrm{T} \approx 0{,}41\,\mathrm{V}$.
+
 :::simboli
 \Phi | magnetni pretok | \Phi = B S | V\,s | enota weber, Wb
 B | gostota magnetnega polja | | T
 S | ploščina zanke (ovoja) | S = \pi r^2 | m^2 | za krožno zanko
 r | polmer zanke | | m
-U_i | inducirana napetost | U_i = N \frac{\Delta \Phi}{\Delta t} | V
+U_i | inducirana napetost | U_i = N \frac{\Delta \Phi}{\Delta t} | V | na prilogi z minusom (Lenzovo pravilo); za palico na tirnicah $U_i = lvB$
 N | število ovojev | | –
 \Delta \Phi | sprememba pretoka skozi en ovoj | \Delta \Phi = S\,\Delta B | V\,s
 \Delta B | sprememba gostote polja | | T
@@ -274,4 +345,12 @@ N_2 | število ovojev sekundarne tuljave | N_2 = N_1 \frac{U_2}{U_1} | –
 I_1 | tok v primarni tuljavi | I_1 = \frac{P}{U_1} | A
 I_2 | tok v sekundarni tuljavi | | A
 P | moč transformatorja | P = U_2 I_2 | W | enaka na obeh straneh
+\alpha | kot med poljem in pravokotnico na ploskev zanke | | ^\circ
+l | dolžina palice | | m
+v | hitrost palice | | m/s
+R | upor upornika | | \Omega
+I | inducirani tok | I = \frac{U_i}{R} | A
+F | zavorna magnetna sila na palico | F = I l B | N
+a | stranica kvadratne zanke | | m
+\Phi_1, \Phi_2 | pretok na začetku in na koncu | \Phi = B S \cos\alpha | V\,s
 :::

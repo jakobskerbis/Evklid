@@ -13,7 +13,7 @@
 // IMAGE_TOKENS; vsak vhodni žeton po najvišji ceni (zapis v predpomnilnik za 1 h = 2× vhod); izhod = max_tokens.
 import "../env.js";
 import { PRICES, modeParams, MODEL, MODEL_MID, supportsFallback } from "../instruktor/claude.js";
-import { SPLIT_MARKER } from "../instruktor/prompt.js";
+import { IMAGE_TOKENS, MSG_OVERHEAD, bytes, messageTokens, systemTokens } from "./zetoni.js";
 import {
   PLANS, LEGACY_PLANS, SCHOOL_PLANS, REGIONAL_PRICES, plansFor, planGuarantee, planEurMonth, PASSES, FAKS_PASSES, passCapUsd,
   giftFor, giftGuarantee, LEGACY_GIFT_CENTS, COST, freeStudentMonthlyUsd, freeMonthlyPoolUsd, TRIAL_DAYS, REFERRAL_DAYS, netOfVat, VAT_RATE, VAT_MAX, marketVat,
@@ -43,10 +43,9 @@ export const NOPAY_USD = {
 export const nopayPoolUsd = () => num("EVKLID_NOPAY_POOL_USD", 20);
 
 // ---------- rezerva enega klica ----------
-// Modeli Claude 4.7 in novejši sprejmejo slike do 2576 px in največ 4784 žetonov (platform.claude.com, vision).
-export const IMAGE_TOKENS = 4800;
-const MSG_OVERHEAD = 20; // oznake vlog in blokov
-const bytes = (s) => Buffer.byteLength(String(s ?? ""), "utf8");
+// Ocena žetonov (IMAGE_TOKENS, messageTokens, systemTokens) je v server/poraba/zetoni.js, da je claude.js lahko uvozi brez
+// krožnega uvoza (ARCH-002); tu ostane ponovni izvoz za obstoječe klicatelje.
+export { IMAGE_TOKENS, messageTokens, systemTokens };
 // Najdražji model (leno: claude.js se lahko naloži za tem modulom).
 const mostExpensive = () => Object.values(PRICES).flatMap((p) => [p, p.long].filter(Boolean)).reduce((a, p) => (p.out > a.out ? p : a));
 export function priceOf(model) {
@@ -57,29 +56,6 @@ export function priceOf(model) {
 // Najvišja cena vhodnega žetona: zapis v predpomnilnik za 1 h (2× vhod) ali 5 min (cacheWrite).
 const inMax = (p) => Math.max(p.in * 2, p.cacheWrite, p.in);
 
-// Zgornja meja vhodnih žetonov sporočil (bajti, slike po IMAGE_TOKENS).
-export function messageTokens(messages) {
-  let t = 0;
-  for (const m of [].concat(messages || [])) {
-    t += MSG_OVERHEAD;
-    const content = typeof m?.content === "string" ? [{ type: "text", text: m.content }] : Array.isArray(m?.content) ? m.content : [];
-    for (const b of content) {
-      t += MSG_OVERHEAD;
-      if (b?.type === "image" || b?.type === "document") t += IMAGE_TOKENS;
-      else if (b?.type === "text") t += bytes(b.text);
-      else t += bytes(JSON.stringify(b ?? ""));
-    }
-  }
-  return t;
-}
-// Zgornja meja žetonov sistemskega prompta: stalni del (naša navodila) bajti / 2, del za učenca (ime, nastavitve) bajti.
-export function systemTokens(system) {
-  if (Array.isArray(system)) return system.reduce((t, b) => t + MSG_OVERHEAD + bytes(b?.text), 0);
-  const s = String(system ?? "");
-  const at = s.indexOf(SPLIT_MARKER);
-  if (at === -1) return Math.ceil(bytes(s) / 2) + MSG_OVERHEAD;
-  return Math.ceil(bytes(s.slice(0, at)) / 2) + bytes(s.slice(at)) + MSG_OVERHEAD;
-}
 // Najvišji strošek klica v $.
 export function callMaxUsd(model, inputTokens, outputTokens) {
   let p = priceOf(model);
