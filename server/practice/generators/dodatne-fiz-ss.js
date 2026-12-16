@@ -5498,4 +5498,500 @@ export const DODATNE_FIZ_SS = [
       return T(`${nm} piše poročilo o merjenju $g$ z nihalom. ${Q.q}`, choice(r, Q.ok, Q.wrong), "Spomni se pravil za graf in sedmih delov poročila: namen, pripomočki, potek, tabela, graf, izračun z napako, sklep.", ["\\text{meritev} = g \\text{ z nitnim nihalom}"], ["\\text{pravilen odgovor}"], ["T^2 = \\dfrac{4\\pi^2}{g}\\, l"], [`Pravilno: ${Q.ok}`, "Graf: spreminjana količina vodoravno, merjena navpično; naklon iz dveh točk na premici; sklep primerja rezultat s pričakovanim."]);
     },
   },
+  {
+    // Kinetična teorija plinov (lekcija FIZ-SS-2/kineticna-teorija-plinov): kilomoli, N_A = 6,02·10²⁶ kmol⁻¹,
+    // R = 8,31·10³ J/(kmol K), k = 1,38·10⁻²³ J/K, A + Q = ΔW_n z A = −pΔV. Točke 3–6 lekcije so višja raven (2. in 3. stopnja).
+    id: "dod-fiz-ss-kineticna-teorija",
+    topics: ["FIZ-SS-2/kineticna-teorija-plinov"],
+    gen(level, r0) {
+      // T = t + 273 K ali t + 273,15 K: obe računanji sta pravilni (meritev K-08).
+      const seme = r0.int(0, 2147483646);
+      return obaKelvina((KEL) => {
+        const r = makeRng(seme);
+        const NA = 6.02e26;
+        const RK = 8.31e3;
+        const KB = 1.38e-23;
+        const cNA = "N_A = 6{,}02 \\cdot 10^{26}\\ \\mathrm{kmol^{-1}}";
+        const cR = "R = 8{,}31 \\cdot 10^3\\ \\mathrm{J/(kmol\\,K)}";
+        const cK = "k = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}";
+        const KT = (t) => t + KEL;
+        // decimalke za s veljavnih mest; eksponent za x · 10^ex (1 ≤ x < 10 po zaokrožitvi na d decimalk)
+        const sigd = (x, s = 3) => Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x))));
+        const mant = (x, d = 2) => {
+          let ex = Math.floor(Math.log10(Math.abs(x)));
+          if (Math.abs(roundHalfUp(x / 10 ** ex, d)) >= 10) ex++;
+          return ex;
+        };
+        const vpisi = (ex, unit = "") => `Rezultat zapiši kot $x \\cdot 10^{${ex}}${unit ? `\\ \\mathrm{${unit}}` : ""}$ in vpiši $x$, zaokrožen na dve decimalki.`;
+        // 19300 → 19\,300 (kot v lekciji); enako v besedilu in podatkih
+        const big4 = (s) => s.replace(/^(\d{2,})(\d{3})(?=$|\{)/, "$1\\,$2"); // 14543 → 14\,543 (TeX niz)
+        const big = (v) => (Math.abs(v) >= 10000 ? String(v).replace(/(\d)(?=(\d{3})+$)/, "$1\\,") : `${v}`);
+        const par = (v) => (v < 0 ? `(${tx(v)})` : tx(v));
+        const fDel = (at) => (at === 1 ? 3 : 5);
+        const PLINI = [
+          { ime: "helij", rod: "helija", f: "He", M: 4, at: 1 },
+          { ime: "neon", rod: "neona", f: "Ne", M: 20, at: 1 },
+          { ime: "argon", rod: "argona", f: "Ar", M: 40, at: 1 },
+          { ime: "dušik", rod: "dušika", f: "N_2", M: 28, at: 2 },
+          { ime: "kisik", rod: "kisika", f: "O_2", M: 32, at: 2 },
+          { ime: "vodik", rod: "vodika", f: "H_2", M: 2, at: 2 },
+          { ime: "zrak", rod: "zraka", f: null, M: 29, at: 2 },
+        ];
+        const opis = (G) => `${G.rod} (${G.f ? `$\\mathrm{${G.f}}$, ` : ""}$M = ${G.M}\\ \\mathrm{kg/kmol}$, ${G.at === 1 ? "enoatomni" : "dvoatomni"} plin)`;
+        const SNOVI = [
+          { rod: "železa", pred: "Železen žebelj", M: 56, rho: 7870, m: [2, 15, 1] },
+          { rod: "aluminija", pred: "Aluminijasta pločevinka", M: 27, rho: 2700, m: [10, 20, 1] },
+          { rod: "bakra", pred: "Kos bakrene žice", M: 64, rho: 8960, m: [5, 50, 0] },
+          { rod: "zlata", pred: "Zlat prstan", M: 197, rho: 19300, m: [2, 12, 1] },
+          { rod: "srebra", pred: "Srebrna verižica", M: 108, rho: 10500, m: [3, 25, 1] },
+          { rod: "svinca", pred: "Svinčena utež za ribiško vrvico", M: 207, rho: 11300, m: [5, 60, 0] },
+          { rod: "titana", pred: "Titanov vijak", M: 48, rho: 4510, m: [1, 10, 1] },
+          { rod: "živega srebra", pred: "Kapljica živega srebra", M: 201, rho: 13600, m: [0.5, 5, 1] },
+          { rod: "vode", pred: "Voda v kozarcu", M: 18, rho: 1000, m: [150, 250, 0], mol: true },
+          { rod: "silicija", pred: "Silicijeva rezina", M: 28, rho: 2330, m: [5, 40, 1] },
+        ];
+        // Temperatura v besedilu: v kelvinih ali v °C (T = t + 273 K).
+        const temp = (lo, hi) => {
+          if (r.next() < 0.5) {
+            const T0 = r.int(lo, hi);
+            return { T: T0, tex: `${T0}\\ \\mathrm{K}`, g: dat("T", T0, "K"), t: null, korak: [], form: [] };
+          }
+          const t = r.int(lo - 273, hi - 273);
+          return { T: KT(t), tex: `${t}\\ ^\\circ\\mathrm{C}`, g: `t = ${t}\\ ^\\circ\\mathrm{C}`, t, korak: [`$T = t + 273\\ \\mathrm{K} = ${KT(t)}\\ \\mathrm{K}$`], form: ["T = t + 273\\ \\mathrm{K}"] };
+        };
+        const ZA_KMOL = "Z molsko maso v kg/kmol vzemi R = 8,31·10³ J/(kmol K), na kilomol in ne na mol.";
+
+        if (level === 1) {
+          const kind = r.pick(["stevilo", "stevilo", "masa", "velikost", "velikost"]);
+          if (kind === "stevilo") {
+            let S;
+            if (r.next() < 0.3) {
+              const G = r.pick(PLINI.filter((p) => p.f));
+              const m = r.dec(0.5, 20, 1);
+              S = { M: G.M, m, delec: G.at === 1 ? "atomov" : "molekul", uvod: `V ${G.ime === "helij" ? "balonu za zabavo" : "majhni jeklenki"} je $${qty(tx(m), "g")}$ ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$).` };
+            } else {
+              const s = r.pick(SNOVI);
+              const m = r.dec(s.m[0], s.m[1], s.m[2]);
+              S = { M: s.M, m, delec: s.mol ? "molekul" : "atomov", uvod: `${s.pred} ima maso $${qty(tx(m), "g")}$. Molska masa ${s.rod} je $${s.M}\\ \\mathrm{kg/kmol}$.` };
+            }
+            const mkg = S.m / 1000;
+            const N = (mkg * NA) / S.M;
+            const ex = mant(N);
+            const x = N / 10 ** ex;
+            return T(
+              `${S.uvod} Koliko ${S.delec} vsebuje? ${vpisi(ex)}`,
+              num(x, "", 2, [M(x * 1000, "Maso pretvori v kilograme, ker je molska masa v kg/kmol."), M(x / 1000, "Z molsko maso v kg/kmol uporabi Avogadrovo konstanto na kilomol, 6,02·10²⁶ kmol⁻¹.")]),
+              "Najprej izračunaj, koliko kilomolov snovi je v telesu ($n = m/M$), nato to pomnoži z Avogadrovo konstanto. Maso zapiši v kilogramih.",
+              [dat("m", tx(S.m), "g"), dat("M", S.M, "kg/kmol"), cNA],
+              ["N"],
+              ["N = \\frac{m N_A}{M}"],
+              [`$m = ${qty(tx(S.m), "g")} = ${qty(tx(mkg), "kg")}$`, `$N = \\frac{m N_A}{M} = \\frac{${tx(mkg)} \\cdot 6{,}02 \\cdot 10^{26}}{${S.M}} \\approx ${sci(N, 2)}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+            );
+          }
+          if (kind === "masa") {
+            const plin = r.next() < 0.5;
+            const G = plin ? r.pick(PLINI.filter((p) => p.f)) : r.pick(SNOVI);
+            const delec = plin ? (G.at === 1 ? "atomov" : "molekul") : G.mol ? "molekul" : "atomov";
+            const xn = r.dec(1.01, 9.99, 2);
+            const e = r.int(22, 24);
+            const N = xn * 10 ** e;
+            const mg = ((N * G.M) / NA) * 1000;
+            const d = sigd(mg);
+            const nk = N / NA;
+            return T(
+              `Vzorec ${G.rod} vsebuje $${tx(xn, 2)} \\cdot 10^{${e}}$ ${delec}. Molska masa ${G.rod} je $${G.M}\\ \\mathrm{kg/kmol}$. Kolikšna je masa vzorca? Rezultat zapiši v gramih in zaokroži ${dw(d)}.`,
+              num(mg, "g", d, [M(mg / 1000, "To je masa v kilogramih; pretvori jo v grame."), M(mg * 1000, "Z molsko maso v kg/kmol uporabi Avogadrovo konstanto na kilomol, 6,02·10²⁶ kmol⁻¹."), M((nk / G.M) * 1000, "Množino snovi pomnoži z molsko maso, ne deli z njo: m = n M.")]),
+              "Iz števila delcev izračunaj množino snovi v kilomolih ($n = N/N_A$), nato maso $m = nM$.",
+              [`N = ${tx(xn, 2)} \\cdot 10^{${e}}`, dat("M", G.M, "kg/kmol"), cNA],
+              ["m"],
+              ["n = \\frac{N}{N_A}", "m = n M"],
+              [`$n = \\frac{N}{N_A} = \\frac{${tx(xn, 2)} \\cdot 10^{${e}}}{6{,}02 \\cdot 10^{26}}\\ \\mathrm{kmol} \\approx ${qty(sci(nk, 2), "kmol")}$`, `$m = n M \\approx ${qty(mg >= 10 ? tx(mg / 1000, sigd(mg / 1000)) : sci(mg / 1000, 2), "kg")}$`, `$m ${res(mg, d, "g")}$`],
+            );
+          }
+          const s = r.pick(SNOVI);
+          const V0 = s.M / (s.rho * NA);
+          const del = s.mol ? "molekulo" : "atom";
+          const uvod = `Gostota ${s.rod} je $${big(s.rho)}\\ \\mathrm{kg/m^3}$, molska masa pa $${s.M}\\ \\mathrm{kg/kmol}$.`;
+          const gi = [dat("\\rho", big(s.rho), "kg/m^3"), dat("M", s.M, "kg/kmol"), cNA];
+          const korakV = `$V_0 = \\frac{M}{\\rho N_A} = \\frac{${s.M}}{${big(s.rho)} \\cdot 6{,}02 \\cdot 10^{26}}\\ \\mathrm{m^3} \\approx ${qty(sci(V0, 2), "m^3")}$`;
+          if (r.next() < 0.4) {
+            const ex = mant(V0);
+            const x = V0 / 10 ** ex;
+            return T(
+              `${uvod} Kolikšna prostornina pride na ${s.mol ? "eno molekulo" : "en atom"}? ${vpisi(ex, "m^3")}`,
+              num(x, "", 2, [M(x / 1000, "Prostornina je tisočkrat premajhna: molsko maso pusti v kg/kmol, ker je Avogadrova konstanta na kilomol."), M(x * 1000, "Prostornina je tisočkrat prevelika: z molsko maso v kg/kmol vzemi Avogadrovo konstanto na kilomol, 6,02·10²⁶ kmol⁻¹.")]),
+              "En kilomol ima maso $M$ in zavzame prostornino $M/\\rho$. Razdeli jo na $N_A$ delcev.",
+              gi,
+              ["V_0"],
+              ["V_0 = \\frac{M}{\\rho N_A}"],
+              [korakV, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+            );
+          }
+          const d = Math.cbrt(V0);
+          const ex = mant(d);
+          const x = d / 10 ** ex;
+          return T(
+            `${uvod} Oceni premer ${s.mol ? "molekule" : "atoma"} ${s.rod}: vsak delec si predstavljaj v kocki, ki jo zapolni. ${vpisi(ex, "m")}`,
+            num(x, "", 2, [M(x / 10, "Prostornina na delec je tisočkrat premajhna, ker si molsko maso vzel v kg/mol, Avogadrovo konstanto pa na kilomol."), M(x * 10, "Prostornina na delec je tisočkrat prevelika: Avogadrovo konstanto vzemi na kilomol in gostoto v kg/m³.")]),
+            "Najprej izračunaj prostornino, ki pride na en delec, nato stranico kocke s to prostornino (tretji koren).",
+            gi,
+            ["d"],
+            ["V_0 = \\frac{M}{\\rho N_A}", "d \\approx \\sqrt[3]{V_0}"],
+            [korakV, `$d \\approx \\sqrt[3]{V_0} \\approx ${qty(sci(d, 2), "m")}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`, `Delci snovi so veliki okoli $10^{-10}\\ \\mathrm{m}$.`],
+          );
+        }
+
+        if (level === 2) {
+          const kind = r.pick(["wk", "wk", "temperatura", "wn", "dwn", "pojmi"]);
+          if (kind === "wk") {
+            const C = r.pick([
+              { c: "Zrak v učilnici", lo: 288, hi: 298 },
+              { c: "Ogljikov dioksid v ozračju Marsa", lo: 150, hi: 270 },
+              { c: "Dušikova para nad tekočim dušikom", lo: 77, hi: 90 },
+              { c: "Zrak v vroči pečici", lo: 420, hi: 473 },
+              { c: "Zrak v zamrzovalniku", lo: 250, hi: 258 },
+              { c: "Helij v balonu na vrtu", lo: 278, hi: 305, del: "enega atoma helija" },
+              { c: "Plin v zaprti posodi", lo: 60, hi: 473 },
+            ]);
+            const Tm = temp(C.lo, C.hi);
+            const Wk = 1.5 * KB * Tm.T;
+            const x = Wk / 1e-21;
+            return T(
+              `${C.c} ima temperaturo $${Tm.tex}$. Kolikšna je povprečna kinetična energija ${C.del || "ene molekule"}? ${vpisi(-21, "J")}`,
+              num(x, "", 2, [M(Tm.t ? (1.5 * KB * Tm.t) / 1e-21 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih, ne v stopinjah Celzija."), M((KB * Tm.T) / 1e-21, "Povprečna kinetična energija je 1,5-krat kT, ne samo kT."), M((3 * KB * Tm.T) / 1e-21, "Zmnožek 3kT deli še z 2.")]),
+              "Povprečna kinetična energija molekule je odvisna le od absolutne temperature: $\\overline{W}_k = \\frac{3}{2} k T$.",
+              [Tm.g, cK],
+              ["\\overline{W}_k"],
+              ["\\overline{W}_k = \\frac{3}{2} k T", ...Tm.form],
+              [...Tm.korak, `$\\overline{W}_k = \\frac{3}{2} k T = 1{,}5 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(Wk, 2), "J")}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+            );
+          }
+          if (kind === "temperatura") {
+            const [kaj, lo, hi] = r.pick([["molekul plina v zaprti posodi", 100, 470], ["atomov helija v balonu", 250, 310], ["molekul dušika v jeklenki", 250, 320], ["atomov argona v žarnici", 300, 470]]);
+            const T0i = r.int(lo, hi);
+            const T0 = Math.abs(T0i - 273) <= 1 ? T0i + 5 : T0i; // brez 0 °C (odgovor se ne sme zaokrožiti na 0)
+            const xw = roundHalfUp((1.5 * KB * T0) / 1e-21, 2);
+            const Wk = xw * 1e-21;
+            const Tx = (2 * Wk) / (3 * KB);
+            const vC = r.next() < 0.4;
+            return T(
+              `Povprečna kinetična energija ${kaj} je $${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}$. Kolikšna je temperatura plina${vC ? " v stopinjah Celzija" : ""}? Zaokroži na celo število.`,
+              vC
+                ? num(Tx - KEL, "°C", 0, [M(Tx, "To je absolutna temperatura v kelvinih; vprašanje sprašuje po temperaturi v stopinjah Celzija."), M(Wk / KB - KEL, "Povprečna kinetična energija je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB) - KEL, "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k.")])
+                : num(Tx, "K", 0, [M(Wk / KB, "Povprečna kinetična energija je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB), "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k."), M(Tx - KEL, "To je temperatura v stopinjah Celzija; vprašanje sprašuje po absolutni temperaturi.")]),
+              "Iz $\\overline{W}_k = \\frac{3}{2} k T$ izrazi absolutno temperaturo.",
+              [`\\overline{W}_k = ${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}`, cK],
+              [vC ? "t" : "T"],
+              ["T = \\frac{2 \\overline{W}_k}{3 k}", ...(vC ? ["t = T - 273\\ \\mathrm{K}"] : [])],
+              [`$T = \\frac{2 \\overline{W}_k}{3 k} = \\frac{2 \\cdot ${tx(xw, 2)} \\cdot 10^{-21}}{3 \\cdot 1{,}38 \\cdot 10^{-23}}\\ \\mathrm{K} ${res(Tx, vC ? 1 : 0, "K")}$`, ...(vC ? [`$t = T - 273\\ \\mathrm{K} ${eq(Tx - KEL, 0)} ${tx(Tx - KEL, 0)}\\ ^\\circ\\mathrm{C}$`] : [])],
+            );
+          }
+          if (kind === "wn") {
+            const G = r.pick(PLINI);
+            const f = fDel(G.at);
+            const m = r.dec(0.2, 3, 1);
+            const Tm = temp(250, 400);
+            const nk = m / G.M;
+            const W = (f / 2) * nk * RK * Tm.T;
+            const Wk = W / 1000;
+            const d = sigd(Wk);
+            const posoda = r.pick(["V jeklenki", "V zaprti posodi", "V togem rezervoarju"]);
+            return T(
+              `${posoda} je $${qty(tx(m), "kg")}$ ${opis(G)} pri temperaturi $${Tm.tex}$. Kolikšna je notranja energija plina? Plin obravnavaj kot idealni plin. Rezultat zapiši v kJ in zaokroži ${dw(d)}.`,
+              num(Wk, "kJ", d, [M(Tm.t ? ((f / 2) * nk * RK * Tm.t) / 1000 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(((8 - f) / 2) * nk * RK * Tm.T / 1000, G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5."), M((nk * RK * Tm.T) / 1000, `To je n R T; notranja energija ${G.at === 1 ? "enoatomnega" : "dvoatomnega"} plina je še ${G.at === 1 ? "1,5" : "2,5"}-krat večja.`), M(Wk / 1000, ZA_KMOL)]),
+              `Notranja energija idealnega plina je odvisna le od temperature in količine plina. ${G.at === 1 ? "Enoatomni" : "Dvoatomni"} plin: $W_n = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R T$.`,
+              [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), Tm.g, cR],
+              ["W_n"],
+              [`W_n = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R T`, ...Tm.form],
+              [...Tm.korak, `$n = \\frac{m}{M} = \\frac{${tx(m)}}{${G.M}}\\ \\mathrm{kmol} ${res(nk, sigd(nk), "kmol")}$`, `$W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(W, 3), "J")}$`, `$W_n ${res(Wk, d, "kJ")}$`],
+            );
+          }
+          if (kind === "dwn") {
+            const G = r.pick(PLINI);
+            const f = fDel(G.at);
+            const m = r.dec(0.2, 3, 1);
+            const t1 = r.int(-10, 40);
+            const dT = r.int(2, 12) * 10 * (r.next() < 0.7 ? 1 : -1);
+            const t2 = t1 + dT;
+            const stP = r.next() < 0.65;
+            const nk = m / G.M;
+            const W = (f / 2) * nk * RK * dT;
+            const kJ = Math.abs(W) >= 10000;
+            const u = kJ ? "kJ" : "J";
+            const v = kJ ? W / 1000 : W;
+            const d = sigd(v);
+            const ctx = stP
+              ? `V valju z bremenjenim batom je $${qty(tx(m), "kg")}$ ${opis(G)}. Pri stalnem tlaku ga ${dT > 0 ? "segrejemo" : "ohladimo"} od $${t1}\\ ^\\circ\\mathrm{C}$ do $${t2}\\ ^\\circ\\mathrm{C}$.`
+              : `V zaprti jeklenki je $${qty(tx(m), "kg")}$ ${opis(G)}. Plin ${dT > 0 ? "segrejemo" : "ohladimo"} od $${t1}\\ ^\\circ\\mathrm{C}$ do $${t2}\\ ^\\circ\\mathrm{C}$.`;
+            const k = kJ ? 1000 : 1;
+            return T(
+              `${ctx} Za koliko se spremeni notranja energija plina? Zmanjšanje zapiši z negativnim predznakom. Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`,
+              num(v, u, d, [M(((f + 2) / 2) * nk * RK * dT / k, stP ? "To je toplota pri stalnem tlaku. Notranja energija se pri vsaki spremembi spremeni za m krat specifična toplota pri stalni prostornini krat ΔT; razliko odnese delo." : "Specifična toplota pri stalnem tlaku tu ne velja: notranja energija se spremeni za m krat specifična toplota pri stalni prostornini krat ΔT."), dT < 0 ? M(-v, "Plin se ohladi, zato se notranja energija zmanjša; zapiši negativen predznak.") : null, M(((8 - f) / 2) * nk * RK * dT / k, G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5."), M(v / 1000, ZA_KMOL)]),
+              "Notranja energija idealnega plina je odvisna le od temperature, zato se pri vsaki spremembi spremeni za $\\Delta W_n = m c_v \\Delta T$, tudi pri stalnem tlaku.",
+              [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), `t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`, cR],
+              ["\\Delta W_n"],
+              [`\\Delta W_n = m c_v \\Delta T = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R\\,\\Delta T`],
+              [`$\\Delta T = t_2 - t_1 = ${dT}\\ \\mathrm{K}$`, `$\\Delta W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${par(dT)}\\ \\mathrm{J} \\approx ${qty(sci(W, 3), "J")}$`, ...(kJ ? [`$\\Delta W_n ${res(v, d, "kJ")}$`] : [`$\\Delta W_n ${res(v, d, "J")}$`]), stP ? "Pri stalnem tlaku plin še izmenja delo, a to ne spremeni zveze $\\Delta W_n = m c_v \\Delta T$." : "V zaprti jeklenki plin ne izmenja dela, vsa toplota gre v notranjo energijo."],
+            );
+          }
+          // pojmi: pomen temperature, enaka povprečna energija, razmerja
+          const Q = r.pick(["pomen", "mesanica", "razmerje", "hitrost", "odvisnost"]);
+          const giP = ["\\text{model} = \\text{idealni plin}"];
+          const fP = ["\\overline{W}_k = \\frac{3}{2} k T"];
+          if (Q === "razmerje") {
+            const [T1, c] = r.pick([[300, 2], [300, 1.5], [350, 2], [400, 2], [400, 1.5], [500, 2], [300, 3], [350, 3]]);
+            const t1 = T1 - 273;
+            const t2 = T1 * c - 273;
+            const o = (x) => `${fmt(x)}-krat`;
+            const wrongs = [[`približno ${o(roundHalfUp(t2 / t1, 1))}`, "Razmerje temperatur v stopinjah Celzija nima pomena; vzemi absolutni temperaturi."], [`približno ${o(roundHalfUp(Math.sqrt(c), 2))}`,"Tolikokrat se poveča značilna hitrost; energija je sorazmerna s kvadratom hitrosti."], ["Ostane enaka.", "Povprečna kinetična energija je sorazmerna z absolutno temperaturo."]];
+            return T(
+              `Plin segrejemo od $${t1}\\ ^\\circ\\mathrm{C}$ do $${t2}\\ ^\\circ\\mathrm{C}$. Kolikokrat se poveča povprečna kinetična energija njegovih molekul?`,
+              choice(r, o(c), wrongs.filter((w) => w[0] !== o(c))),
+              "Povprečna kinetična energija je sorazmerna z absolutno temperaturo. Obe temperaturi pretvori v kelvine.",
+              [`t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`],
+              ["\\frac{\\overline{W}_{k2}}{\\overline{W}_{k1}}"],
+              fP,
+              [`$T_1 = ${T1}\\ \\mathrm{K}$, $T_2 = ${T1 * c}\\ \\mathrm{K}$`, `$\\frac{\\overline{W}_{k2}}{\\overline{W}_{k1}} = \\frac{T_2}{T_1} = ${tx(c)}$`],
+            );
+          }
+          if (Q === "hitrost") {
+            const c = r.pick([4, 9, 16]);
+            const s = Math.sqrt(c);
+            return T(
+              `Absolutna temperatura plina se poveča ${c}-krat. Kolikokrat se poveča značilna hitrost njegovih molekul?`,
+              choice(r, `${s}-krat`, [[`${c}-krat`, "Tolikokrat se poveča povprečna kinetična energija; ta je sorazmerna s kvadratom hitrosti."], [`${c * c}-krat`, "Hitrost raste počasneje od temperature, ne hitreje."], ["Ostane enaka.", "Pri višji temperaturi se molekule v povprečju gibljejo hitreje."]]),
+              "Povprečna kinetična energija $\\frac{1}{2} m_0 v^2$ je sorazmerna z absolutno temperaturo.",
+              [`\\frac{T_2}{T_1} = ${c}`],
+              ["\\frac{v_2}{v_1}"],
+              ["\\frac{1}{2} m_0 v^2 = \\frac{3}{2} k T"],
+              [`$v^2 \\propto T$, zato $\\frac{v_2}{v_1} = \\sqrt{\\frac{T_2}{T_1}} = \\sqrt{${c}} = ${s}$`],
+            );
+          }
+          const P = {
+            pomen: {
+              q: "Kaj pove absolutna temperatura plina o njegovih molekulah?",
+              ok: "Sorazmerna je s povprečno kinetično energijo molekul.",
+              w: [["Pove, kako hitro se giblje vsaka posamezna molekula.", "Molekule imajo različne hitrosti; temperatura je povezana s povprečno kinetično energijo."], ["Pove, koliko molekul je v posodi.", "Število molekul je odvisno od količine plina, ne od temperature."], ["Sorazmerna je z maso ene molekule.", "Pri isti temperaturi imajo lahke in težke molekule enako povprečno kinetično energijo."], ["Sorazmerna je s potencialno energijo med molekulami.", "V idealnem plinu molekule med seboj ne delujejo; temperatura je povezana s kinetično energijo."]],
+              s: "Povprečna kinetična energija molekule je $\\overline{W}_k = \\frac{3}{2} k T$: temperatura je mera za povprečno kinetično energijo molekul.",
+            },
+            mesanica: {
+              q: "V posodi sta pomešana helij in dušik pri isti temperaturi. Kaj velja za povprečni kinetični energiji njunih molekul?",
+              ok: "Enaki sta; helijevi atomi so zato hitrejši.",
+              w: [["Dušikove molekule imajo večjo, ker so težje.", "Večja masa pri isti energiji pomeni manjšo hitrost; energijo določa le temperatura."], ["Helijevi atomi imajo večjo, ker so hitrejši.", "Helij je res hitrejši, a njegovi atomi so lažji; pri isti temperaturi je povprečna kinetična energija enaka."], ["Enaki sta; zato so dušikove molekule hitrejše.", "Pri enaki energiji je hitrejša lažja molekula, to je helij."]],
+              s: "$\\overline{W}_k = \\frac{3}{2} k T$ je odvisna le od temperature. Lažji helijev atom ima pri enaki energiji večjo hitrost.",
+            },
+            odvisnost: {
+              q: "Od česa je odvisna notranja energija dane količine idealnega plina?",
+              ok: "Samo od temperature.",
+              w: [["Samo od tlaka.", "Pri izotermni spremembi se tlak spremeni, notranja energija pa ne."], ["Samo od prostornine.", "Molekule idealnega plina med seboj ne delujejo, zato razdalje med njimi ne vplivajo na energijo."], ["Od oblike posode.", "Notranja energija je vsota kinetičnih energij molekul; oblika posode nanjo ne vpliva."]],
+              s: "Molekule idealnega plina med seboj ne delujejo, zato je notranja energija vsota njihovih kinetičnih energij in je odvisna samo od temperature: $W_n = \\frac{3}{2} N k T$ za enoatomni plin.",
+            },
+          }[Q];
+          return T(P.q, choice(r, P.ok, P.w), "Spomni se, kaj določa povprečno kinetično energijo molekule.", giP, ["\\text{pravilna trditev}"], Q === "odvisnost" ? ["W_n = \\frac{3}{2} N k T"] : fP, [`Pravilno: ${P.ok}`, P.s]);
+        }
+
+        // level 3 (višja raven): izotermna sprememba, specifični toploti, toplota pri stalnem V in p, hitrost molekul
+        const kind = r.pick(["izoterma", "izoterma", "cv", "toplota", "hitrost", "pojmi"]);
+        if (kind === "izoterma") {
+          const p1 = r.int(8, 30) * 10;
+          const V1 = r.dec(1, 6, 1);
+          const stisk = r.next() < 0.5;
+          const V2 = stisk ? Math.max(0.2, r.dec(0.3 * V1, 0.8 * V1, 1)) : r.dec(1.3 * V1, 3 * V1, 1);
+          const Tt = r.int(280, 310);
+          const Aabs = roundHalfUp(Math.abs(p1 * V1 * Math.log(V1 / V2)), 0); // kPa · L = J
+          const ask = r.pick(["Q", "Q", "p2", "A"]);
+          const zac = stisk
+            ? `V valju je $${qty(tx(V1), "L")}$ zraka pri tlaku $${p1}\\ \\mathrm{kPa}$ in temperaturi $${Tt}\\ \\mathrm{K}$. Bat počasi potisnemo, da ima zrak le še $${qty(tx(V2), "L")}$, temperatura pa ostane enaka.`
+            : `V valju s prostim batom je $${qty(tx(V1), "L")}$ plina pri tlaku $${p1}\\ \\mathrm{kPa}$ in temperaturi $${Tt}\\ \\mathrm{K}$. Plin se počasi razširi na $${qty(tx(V2), "L")}$, njegova temperatura pa ostane enaka.`;
+          const gi = [dat("V_1", tx(V1), "L"), dat("p_1", p1, "kPa"), dat("V_2", tx(V2), "L"), dat("T", Tt, "K")];
+          const kdo = stisk ? "Zrak" : "Plin";
+          if (ask === "p2") {
+            const p2 = (p1 * V1) / V2;
+            const d = sigd(p2);
+            return T(
+              `${zac} Kolikšen je tlak na koncu? Zaokroži ${dw(d)}.`,
+              num(p2, "kPa", d, [M((p1 * V2) / V1, `Pri stalni temperaturi je zmnožek tlaka in prostornine stalen: ${stisk ? "manjša prostornina, večji tlak" : "večja prostornina, manjši tlak"}.`), M(p1, "Tlak se spremeni: pri izotermni spremembi je stalen zmnožek tlaka in prostornine.")]),
+              "Pri izotermni spremembi je zmnožek tlaka in prostornine stalen.",
+              gi,
+              ["p_2"],
+              ["p_1 V_1 = p_2 V_2"],
+              [`$p_2 = \\frac{p_1 V_1}{V_2} = \\frac{${p1} \\cdot ${tx(V1)}}{${tx(V2)}}\\ \\mathrm{kPa} ${res(p2, d, "kPa")}$`],
+            );
+          }
+          const A = stisk ? Aabs : -Aabs;
+          const Qv = -A;
+          if (ask === "Q") {
+            return T(
+              `${zac} Pri tem ${stisk ? `zrak prejme $${Aabs}\\ \\mathrm{J}$ dela` : `plin opravi $${Aabs}\\ \\mathrm{J}$ dela`}. Koliko toplote ${stisk ? "zrak" : "plin"} prejme od okolice? Če toploto odda, jo zapiši z negativnim predznakom.`,
+              num(Qv, "J", null, [M(A, "Pri izotermni spremembi ima toplota nasprotni predznak kot delo, ki ga plin prejme: Q = −A."), M(0, "Izotermno ne pomeni brez toplote. Brez toplote je adiabatna sprememba; pri izotermni se ne spremeni notranja energija.")], { tolerance: 1e-9 }),
+              "Temperatura idealnega plina se ne spremeni, zato se ne spremeni niti notranja energija. Uporabi prvi zakon $A + Q = \\Delta W_n$.",
+              [...gi, stisk ? dat("A", Aabs, "J") : dat("A'", Aabs, "J")],
+              ["Q"],
+              ["A + Q = \\Delta W_n", "\\Delta W_n = 0", "Q = -A"],
+              ["Temperatura je stalna, zato je $\\Delta W_n = 0$.", stisk ? `${kdo} prejme delo: $A = ${qty(Aabs, "J")}$.` : `Plin delo opravi, zato je delo, ki ga prejme, negativno: $A = -A' = ${qty(-Aabs, "J")}$.`, `$Q = -A = ${qty(tx(Qv), "J")}$`, stisk ? `Zrak odda okolici $${Aabs}\\ \\mathrm{J}$ toplote, prav toliko, kot je prejel dela; zato se ne segreje.` : `Plin prejme iz okolice $${Aabs}\\ \\mathrm{J}$ toplote, prav toliko, kot odda dela; zato se ne ohladi.`],
+            );
+          }
+          return T(
+            `${zac} Pri tem ${stisk ? `zrak odda okolici $${Aabs}\\ \\mathrm{J}$ toplote` : `plin prejme iz okolice $${Aabs}\\ \\mathrm{J}$ toplote`}. Koliko dela $A$ prejme ${stisk ? "zrak" : "plin"}? Če ${stisk ? "zrak" : "plin"} delo opravi, zapiši $A$ z negativnim predznakom.`,
+            num(A, "J", null, [M(-A, "Pri izotermni spremembi ima delo nasprotni predznak kot toplota: A = −Q."), M(0, "Temperatura je stalna, zato se ne spremeni notranja energija; vsa izmenjana toplota je enaka delu z nasprotnim predznakom.")], { tolerance: 1e-9 }),
+            "Temperatura idealnega plina se ne spremeni, zato se ne spremeni niti notranja energija. Uporabi prvi zakon $A + Q = \\Delta W_n$.",
+            [...gi, stisk ? dat("Q_{odd}", Aabs, "J") : dat("Q", Aabs, "J")],
+            ["A"],
+            ["A + Q = \\Delta W_n", "\\Delta W_n = 0", "A = -Q"],
+            ["Temperatura je stalna, zato je $\\Delta W_n = 0$.", `$Q = ${qty(tx(Qv), "J")}$ (${stisk ? "zrak toploto odda" : "plin toploto prejme"})`, `$A = -Q = ${qty(tx(A), "J")}$`, stisk ? "Zrak prejme delo, ker ga stisnemo." : "Plin delo opravi, ker se razširi."],
+          );
+        }
+        if (kind === "cv") {
+          const G = r.pick(PLINI);
+          const f = fDel(G.at);
+          const cv = ((f / 2) * RK) / G.M;
+          const cp = (((f + 2) / 2) * RK) / G.M;
+          const UA = { unitAlternatives: ["J/kgK", "J/(kg°C)"] };
+          const sw = G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5.";
+          const sub = r.pick(["cv", "cp", "M"]);
+          if (sub === "M") {
+            // 4 veljavna mesta: razlika da M plina tudi na eno decimalko (argon 519,4 − 311,6 → 40,0, ne 40,1)
+            const cvR = roundHalfUp(cv, sigd(cv, 4));
+            const cpR = roundHalfUp(cp, sigd(cp, 4));
+            const cTx = (v) => big4(tx(v, sigd(v, 4)));
+            const Mx = RK / (cpR - cvR);
+            return T(
+              `Za neki ${G.at === 1 ? "enoatomni" : "dvoatomni"} plin izmerimo specifični toploti $c_p = ${cTx(cpR)}\\ \\mathrm{J/(kg\\,K)}$ in $c_v = ${cTx(cvR)}\\ \\mathrm{J/(kg\\,K)}$. Kolikšna je njegova molska masa? Zaokroži na eno decimalko.`,
+              num(Mx, "kg/kmol", 1, [M(RK / cpR, "Molsko maso da razlika specifičnih toplot: M = R/(cp − cv), ne R/cp."), M(RK / cvR, "Uporabi razliko obeh specifičnih toplot, ne samo specifične toplote pri stalni prostornini."), M(8.31 / (cpR - cvR), ZA_KMOL)], { unitAlternatives: ["g/mol"] }),
+              "Razlika specifičnih toplot plina je $c_p - c_v = \\frac{R}{M}$.",
+              [dat("c_p", cTx(cpR), "J/(kg\\,K)"), dat("c_v", cTx(cvR), "J/(kg\\,K)"), cR],
+              ["M"],
+              ["c_p - c_v = \\frac{R}{M}", "M = \\frac{R}{c_p - c_v}"],
+              [`$c_p - c_v = ${qty(big4(tx(roundHalfUp(cpR - cvR, 1))), "J/(kg\\,K)")}$`, `$M = \\frac{8{,}31 \\cdot 10^3}{${big4(tx(roundHalfUp(cpR - cvR, 1)))}}\\ \\mathrm{kg/kmol} ${res(Mx, 1, "kg/kmol")}$`, `To se ujema z molsko maso ${G.rod} (${G.M} kg/kmol).`],
+            );
+          }
+          const isV = sub === "cv";
+          const val = isV ? cv : cp;
+          const fx = isV ? f : f + 2;
+          return T(
+            `Kolikšna je specifična toplota ${opis(G)} pri ${isV ? "stalni prostornini" : "stalnem tlaku"}? Zaokroži na celo število.`,
+            num(val, "J/(kg K)", 0, [isV ? M(cp, "To je specifična toplota pri stalnem tlaku; pri stalni prostornini plin ne opravi dela, zato je manjša.") : M(cv, "To je specifična toplota pri stalni prostornini; pri stalnem tlaku toplota pokrije še delo, zato prištej R/M."), M(val / 1000, ZA_KMOL), M(isV ? (((8 - f) / 2) * RK) / G.M : ((((8 - f) + 2) / 2) * RK) / G.M, isV ? sw : G.at === 1 ? "Faktor 3,5 velja za dvoatomne pline; za enoatomni plin je specifična toplota pri stalnem tlaku 2,5 R/M." : "Faktor 2,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato je pri stalnem tlaku faktor 3,5.")], UA),
+            isV ? "Pri stalni prostornini gre vsa toplota v notranjo energijo." : "Pri stalnem tlaku je specifična toplota za $R/M$ večja kot pri stalni prostornini.",
+            [dat("M", G.M, "kg/kmol"), cR],
+            [isV ? "c_v" : "c_p"],
+            isV ? [`c_v = \\frac{${f}R}{2M}`] : [`c_v = \\frac{${f}R}{2M}`, "c_p = c_v + \\frac{R}{M}"],
+            [...(isV ? [] : [`$c_v = \\frac{${f} \\cdot 8{,}31 \\cdot 10^3}{2 \\cdot ${G.M}}\\ \\mathrm{J/(kg\\,K)} ${res(cv, 1, "J/(kg\\,K)")}$`]), `$${isV ? "c_v" : "c_p"} = \\frac{${fx} \\cdot 8{,}31 \\cdot 10^3}{2 \\cdot ${G.M}}\\ \\mathrm{J/(kg\\,K)} ${res(val, 0, "J/(kg\\,K)")}$`],
+          );
+        }
+        if (kind === "toplota") {
+          const G = r.pick(PLINI);
+          const f = fDel(G.at);
+          const m = r.dec(0.2, 2, 1);
+          const dT = r.int(1, 8) * 10;
+          const nk = m / G.M;
+          const Qv = (f / 2) * nk * RK * dT;
+          const Qp = ((f + 2) / 2) * nk * RK * dT;
+          const Ad = nk * RK * dT;
+          const sub = r.pick(["Qp", "Qv", "razlika"]);
+          const val = sub === "Qp" ? Qp : sub === "Qv" ? Qv : Ad;
+          const kJ = Math.abs(val) >= 10000;
+          const u = kJ ? "kJ" : "J";
+          const k = kJ ? 1000 : 1;
+          const v = val / k;
+          const d = sigd(v);
+          const uvod = {
+            Qp: `V balonu je $${qty(tx(m), "kg")}$ ${opis(G)}. Pri stalnem tlaku ga segrejemo za $${dT}\\ \\mathrm{K}$. Koliko toplote za to potrebujemo?`,
+            Qv: `V togi jeklenki je $${qty(tx(m), "kg")}$ ${opis(G)}. Koliko toplote potrebujemo, da ga segrejemo za $${dT}\\ \\mathrm{K}$?`,
+            razlika: `$${qty(tx(m), "kg")}$ ${opis(G)} segrejemo za $${dT}\\ \\mathrm{K}$ enkrat v togi posodi, drugič v valju z bremenjenim batom pri stalnem tlaku. Koliko več toplote potrebujemo pri stalnem tlaku?`,
+          }[sub];
+          const mist = {
+            Qp: [M(Qv / k, "To je toplota pri stalni prostornini; pri stalnem tlaku mora toplota pokriti še delo pri razpenjanju."), M(Ad / k, "To je le delo pri razpenjanju; dodaj še spremembo notranje energije."), M(v / 1000, ZA_KMOL)],
+            Qv: [M(Qp / k, "Pri stalni prostornini plin ne opravi dela, zato potrebuje manj toplote kot pri stalnem tlaku."), M(((8 - f) / 2) * nk * RK * dT / k, G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5."), M(v / 1000, ZA_KMOL)],
+            razlika: [M(Qp / k, "To je vsa toplota pri stalnem tlaku; vprašanje sprašuje po razliki med obema toplotama."), M(Qv / k, "To je toplota pri stalni prostornini; razlika med toplotama je delo, ki ga plin odda pri razpenjanju."), M(v / 1000, ZA_KMOL)],
+          }[sub];
+          const fs = { Qp: [`c_p = \\frac{${f + 2}R}{2M}`, "Q = m c_p \\Delta T"], Qv: [`c_v = \\frac{${f}R}{2M}`, "Q = m c_v \\Delta T"], razlika: ["c_p - c_v = \\frac{R}{M}", "Q_p - Q_v = m (c_p - c_v) \\Delta T"] }[sub];
+          const korak = {
+            Qp: `$Q = m c_p \\Delta T = \\frac{${f + 2}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${dT}\\ \\mathrm{J} ${res(v, d, u)}$`,
+            Qv: `$Q = m c_v \\Delta T = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${dT}\\ \\mathrm{J} ${res(v, d, u)}$`,
+            razlika: `$Q_p - Q_v = \\frac{m}{M} R \\Delta T = \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${dT}\\ \\mathrm{J} ${res(v, d, u)}$`,
+          }[sub];
+          return T(
+            `${uvod[0].toUpperCase()}${uvod.slice(1)} Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`,
+            num(v, u, d, mist),
+            sub === "razlika" ? "Pri stalnem tlaku toplota pokrije še delo pri razpenjanju: $c_p - c_v = \\frac{R}{M}$." : "Specifična toplota plina je odvisna od tega, ali se plin pri segrevanju razpenja.",
+            [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), dat("\\Delta T", dT, "K"), cR],
+            [sub === "razlika" ? "Q_p - Q_v" : "Q"],
+            fs,
+            [korak, sub === "Qv" ? "Plin ne opravi dela, vsa toplota gre v notranjo energijo." : `Delo, ki ga plin odda pri razpenjanju, je $\\frac{m}{M} R \\Delta T$; ${sub === "Qp" ? "toplota ga pokrije poleg spremembe notranje energije" : "za toliko več toplote potrebujemo"}.`],
+          );
+        }
+        if (kind === "hitrost") {
+          const G = r.pick(PLINI.filter((p) => p.f));
+          const Tm = temp(150, 600);
+          const Wk = 1.5 * KB * Tm.T;
+          const m0 = G.M / NA;
+          const v = Math.sqrt((2 * Wk) / m0);
+          // drugi pravilni poti: s 3RT/M ali z vmesnima rezultatoma na tri mesta (kot v lekciji)
+          const W3 = Number(Wk.toPrecision(3));
+          const m3 = Number(m0.toPrecision(3));
+          const alt = [Math.sqrt((3 * RK * Tm.T) / G.M), Math.sqrt((2 * W3) / m3)].filter((a) => roundHalfUp(a, 0) !== roundHalfUp(v, 0));
+          return T(
+            `Kolikšna je značilna hitrost molekule ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$) pri temperaturi $${Tm.tex}$? Izračunaj jo iz povprečne kinetične energije molekule. Zaokroži na celo število.`,
+            num(v, "m/s", 0, [M(Tm.t && Tm.t > 0 ? Math.sqrt((3 * KB * Tm.t) / m0) : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(Math.sqrt((2 * KB * Tm.T) / m0), "Povprečna kinetična energija je 1,5-krat kT, ne samo kT."), M(Math.sqrt((2 * Wk) / (G.M / 6.02e23)), "Masa ene molekule je molska masa, deljena z Avogadrovo konstanto na kilomol (6,02·10²⁶ kmol⁻¹), ker je molska masa v kg/kmol.")], alt.length ? { alsoAccept: [...new Set(alt.map((a) => roundHalfUp(a, 0)))] } : {}),
+            "Izračunaj povprečno kinetično energijo molekule in maso ene molekule $m_0 = M/N_A$, nato iz $\\overline{W}_k = \\frac{1}{2} m_0 v^2$ hitrost.",
+            [dat("M", G.M, "kg/kmol"), Tm.g, cK, cNA],
+            ["v"],
+            ["\\overline{W}_k = \\frac{3}{2} k T", "m_0 = \\frac{M}{N_A}", "v = \\sqrt{\\frac{2 \\overline{W}_k}{m_0}}", ...Tm.form],
+            [...Tm.korak, `$\\overline{W}_k = 1{,}5 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(Wk, 2), "J")}$`, `$m_0 = \\frac{${G.M}\\ \\mathrm{kg}}{6{,}02 \\cdot 10^{26}} \\approx ${qty(sci(m0, 2), "kg")}$`, `$v = \\sqrt{\\frac{2 \\overline{W}_k}{m_0}} ${res(v, 0, "m/s")}$`],
+          );
+        }
+        // pojmi višje ravni: c_p > c_v, izotermna sprememba, delež dela, vrtenje dvoatomnih molekul
+        const Q = r.pick(["cpcv", "izoterm", "delez", "dvoatomni", "katera"]);
+        const giP = ["\\text{model} = \\text{idealni plin}"];
+        if (Q === "delez") {
+          const G = r.pick(PLINI.filter((p) => p.f));
+          const mono = G.at === 1;
+          const ok = mono ? "40 %" : "približno 29 %";
+          const w = mono
+            ? [["60 %", "To je delež, ki ostane v notranji energiji: razmerje 3 proti 5."], ["0 %", "Pri stalnem tlaku se plin razširi in opravi delo."], ["100 %", "Vsa toplota gre v delo le pri izotermni spremembi; tu se plin segreva."]]
+            : [["približno 71 %", "To je delež, ki ostane v notranji energiji: razmerje 5 proti 7."], ["40 %", "Ta delež velja za enoatomni plin; dvoatomni plin ima večjo specifično toploto."], ["0 %", "Pri stalnem tlaku se plin razširi in opravi delo."]];
+          return T(
+            `${G.ime[0].toUpperCase()}${G.ime.slice(1)} ($\\mathrm{${G.f}}$, ${mono ? "enoatomni" : "dvoatomni"} plin) segrevamo pri stalnem tlaku. Kolikšen del dovedene toplote odda plin kot delo pri razpenjanju?`,
+            choice(r, ok, w),
+            "Primerjaj delo pri razpenjanju $\\frac{m}{M} R \\Delta T$ z vso toploto $m c_p \\Delta T$.",
+            giP,
+            ["\\frac{A'}{Q}"],
+            ["A' = \\frac{m}{M} R \\Delta T", `Q = m c_p \\Delta T = \\frac{${mono ? 5 : 7}}{2}\\,\\frac{m}{M} R \\Delta T`],
+            [`$\\frac{A'}{Q} = \\frac{2}{${mono ? 5 : 7}} ${mono ? "= 0{,}40" : "\\approx 0{,}29"}$`, `Ostanek, $\\frac{${mono ? 3 : 5}}{${mono ? 5 : 7}}$ toplote, poveča notranjo energijo.`],
+          );
+        }
+        const P = {
+          cpcv: {
+            q: "Zakaj je specifična toplota plina pri stalnem tlaku večja kot pri stalni prostornini?",
+            ok: "Pri stalnem tlaku se plin razširi in opravi delo, zato potrebuje za isto segrevanje več toplote.",
+            w: [["Pri stalnem tlaku se molekule ob istem segrevanju gibljejo hitreje.", "Pri isti spremembi temperature se notranja energija spremeni enako; razlika je delo."], ["Pri stalni prostornini plin odda del toplote skozi stene.", "Pri stalni prostornini gre vsa toplota v notranjo energijo."], ["Pri stalni prostornini plin opravi več dela.", "Pri stalni prostornini plin dela sploh ne opravi."]],
+            s: "Pri stalni prostornini je $A = 0$ in gre vsa toplota v notranjo energijo. Pri stalnem tlaku plin odda še delo $\\frac{m}{M} R \\Delta T$, zato je $c_p - c_v = \\frac{R}{M}$.",
+            f: ["c_p - c_v = \\frac{R}{M}"],
+          },
+          izoterm: {
+            q: "Plin v valju počasi stisnemo, da njegova temperatura ostane enaka. Kaj velja?",
+            ok: "Notranja energija se ne spremeni; plin odda toliko toplote, kolikor dela prejme.",
+            w: [["Notranja energija se poveča za prejeto delo.", "Notranja energija idealnega plina je odvisna le od temperature, ta pa je stalna."], ["Plin ne izmenja toplote z okolico.", "To bi bila adiabatna sprememba; pri izotermni toplota teče, Q = −A."], ["Plin prejme toploto iz okolice.", "Plin pri stiskanju prejme delo, zato mora toploto oddati."]],
+            s: "Pri stalni temperaturi je $\\Delta W_n = 0$, zato iz $A + Q = \\Delta W_n$ sledi $Q = -A$: pri stiskanju je $A > 0$ in $Q < 0$.",
+            f: ["A + Q = \\Delta W_n", "Q = -A"],
+          },
+          dvoatomni: {
+            q: "Zakaj ima dvoatomni plin pri isti temperaturi in enaki količini več notranje energije kot enoatomni plin?",
+            ok: "Ker se dvoatomne molekule poleg premega gibanja še vrtijo.",
+            w: [["Ker so dvoatomne molekule težje.", "Povprečna kinetična energija premega gibanja je pri isti temperaturi enaka ne glede na maso."], ["Ker se dvoatomne molekule med seboj privlačijo.", "V idealnem plinu molekule med seboj ne delujejo."], ["Ker imajo dvoatomne molekule pri isti temperaturi večjo hitrost.", "Pri isti temperaturi imajo težje molekule manjšo hitrost premega gibanja."]],
+            s: "Premo gibanje da vsaki molekuli $\\frac{3}{2} k T$, vrtenje okoli dveh osi še $k T$. Zato je za dvoatomni plin $W_n = \\frac{5}{2}\\,\\frac{m}{M}\\,R T$.",
+            f: ["W_n = \\frac{5}{2}\\,\\frac{m}{M}\\,R T"],
+          },
+          katera: {
+            q: "Pri kateri spremembi idealnega plina se notranja energija ne spremeni, plin pa vseeno izmenja toploto z okolico?",
+            ok: "Pri izotermni spremembi.",
+            w: [["Pri izobarni spremembi.", "Pri stalnem tlaku se temperatura spremeni, zato tudi notranja energija."], ["Pri izohorni spremembi.", "Pri stalni prostornini gre vsa toplota v notranjo energijo, ta se spremeni."], ["Pri adiabatni spremembi.", "Pri adiabatni spremembi plin toplote ne izmenja, notranja energija pa se spremeni za delo."]],
+            s: "Notranja energija idealnega plina je odvisna le od temperature. Pri izotermni spremembi je $\\Delta W_n = 0$ in $Q = -A$.",
+            f: ["\\Delta W_n = 0", "Q = -A"],
+          },
+        }[Q];
+        return T(P.q, choice(r, P.ok, P.w), "Uporabi prvi zakon termodinamike $A + Q = \\Delta W_n$ in dejstvo, da je notranja energija idealnega plina odvisna le od temperature.", giP, ["\\text{pravilna trditev}"], P.f, [`Pravilno: ${P.ok}`, P.s]);
+      });
+    },
+  },
 ];

@@ -12,12 +12,12 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 **Kako je ocenjeno.** Prvi pregledovalec (Opus), 25. 11. 2026: iskanje pojmov po vseh 42 lekcijah FIZ-SS-1 do FIZ-SS-4 (`grep`) in branje ustreznih odlomkov (razlaga, rešeni primeri, »Preveri se«, »Drugače«). Vse lekcije FIZ-SS imajo v glavi `avtor: AI` in `stanje: preverjeno`, kar pomeni strojno preverjeno (oblika, numerični koraki), ne strokovno recenzirano. Ta preglednica je torej strojna ocena, ki sta jo potrdila dva neodvisna pregledovalca (glej »Pregled«); vzorec naj pred objavo preveri še učitelj fizike.
 
-**Ponovna ocena (10. 12. 2026).** Po prvi oceni so bile dodane štiri lekcije: `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` in `FIZ-SS-4/meritve-grafi-in-porocilo` (vse štiri še `stanje: osnutek`, ne `preverjeno`). Ocenjenih je zdaj 46 lekcij FIZ-SS-1 do FIZ-SS-4 (ob prvi oceni 42). Vse točke z oceno »delno«, »manjka« ali »OŠ«, ki bi jih nova lekcija lahko pokrila, je ponovno ocenil Opus z branjem teh lekcij po istih merilih (10. 12. 2026); nova lekcija je dodana kot vir tudi pri točkah »da«, ki jih očitno dopolni. Ocene drugih točk so iz 25. 11. 2026. Vse vsote (tudi z zvezdico) so preštete iz preglednic s skripto, ne ročno.
+**Ponovna ocena (10. 12. 2026).** Po prvi oceni so bile dodane štiri lekcije: `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/stojece-valovanje`, `FIZ-SS-4/jedrske-reakcije-in-reaktor` in `FIZ-SS-4/meritve-grafi-in-porocilo` (od PR #1459 vse štiri `stanje: preverjeno` po treh pregledih Opus). Ocenjenih je zdaj 46 lekcij FIZ-SS-1 do FIZ-SS-4 (ob prvi oceni 42). Vse točke z oceno »delno«, »manjka« ali »OŠ«, ki bi jih nova lekcija lahko pokrila, je ponovno ocenil Opus z branjem teh lekcij po istih merilih (10. 12. 2026); nova lekcija je dodana kot vir tudi pri točkah »da«, ki jih očitno dopolni. Ocene drugih točk so iz 25. 11. 2026. Vse vsote (tudi z zvezdico) so preštete iz preglednic s skripto, ne ročno.
 
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 216 (91,9 %), delno: 14 (6,0 %), manjka: 2 (0,9 %), snov OŠ: 3 (1,3 %). Od tega z zvezdico: 77 točk (da 67, delno 8, manjka 2, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 149, delno 6, manjka 0, OŠ 3). Stanje po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 222 (94,5 %), delno: 9 (3,8 %), manjka: 1 (0,4 %), snov OŠ: 3 (1,3 %). Od tega z zvezdico: 77 točk (da 71, delno 5, manjka 1, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 151, delno 4, manjka 0, OŠ 3). Stanje po novi lekciji F5 `FIZ-SS-2/kineticna-teorija-plinov` (11. 12. 2026; pred njo da 216, delno 14, manjka 2, OŠ 3) in po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 216 (91,9 %), de
 | 4.6 Delo in energija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.7 Tekočine | 3 | 3 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.8 Temperatura | 9 | 9 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| 4.9 Notranja energija in toplota | 19 | 15 | 3 | 1 | 0 | 8 (4 / 3 / 1) |
+| 4.9 Notranja energija in toplota | 19 | 19 | 0 | 0 | 0 | 8 (8 / 0 / 0) |
 | 4.10 Električni naboj in polje | 19 | 13 | 3 | 0 | 3 | 6 (3 / 3 / 0) |
 | 4.11 Električni tok | 15 | 15 | 0 | 0 | 0 | 4 (4 / 0 / 0) |
 | 4.12 Magnetno polje | 14 | 14 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
@@ -37,12 +37,12 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 216 (91,9 %), de
 | 4.14 Nihanje | 15 | 15 | 0 | 0 | 0 | 5 (5 / 0 / 0) |
 | 4.15 Valovanje | 19 | 19 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.16 Svetloba in optika | 13 | 9 | 4 | 0 | 0 | 4 (3 / 1 / 0) |
-| 4.17 Atom | 11 | 9 | 2 | 0 | 0 | 1 (1 / 0 / 0) |
+| 4.17 Atom | 11 | 11 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.18 Atomsko jedro | 16 | 16 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.19 Astronomija | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **216** | **14** | **2** | **3** | **77 (67 / 8 / 2)** |
+| **Skupaj** | **235** | **222** | **9** | **1** | **3** | **77 (71 / 5 / 1)** |
 
-Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 pa sklope 4.13, 4.14 in 4.15. Odprti so le še sklopi 4.5 Izrek o gibalni količini (da 3 od 6), 4.9 Notranja energija in toplota (15 od 19), 4.10 Električni naboj in polje (13 od 19), 4.16 Svetloba in optika (9 od 13) in 4.17 Atom (9 od 11); vse preostale točke pokrivajo nove lekcije F4, F5, F7 in F16. Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 sklope 4.13, 4.14 in 4.15, nova lekcija F5 (11. 12. 2026) pa sklopa 4.9 in 4.17. Odprti so le še sklopi 4.5 Izrek o gibalni količini (da 3 od 6), 4.10 Električni naboj in polje (13 od 19) in 4.16 Svetloba in optika (9 od 13); vse preostale točke pokrivajo nove lekcije F4, F7 in F16. Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
 
 ### Manjka
 
@@ -51,9 +51,8 @@ Brez zvezdice: nobena (od 10. 12. 2026; prej 14.5.2, 15.3.2, 15.4.3, 18.4.5).
 Z zvezdico (samo izpitna pola 2):
 
 - 5.2.4\* Izrek o gibalni količini v dveh dimenzijah.
-- 9.1.7\* Specifična toplota pri stalnem tlaku in stalni prostornini.
 
-(15.7.3\* Machov stožec je od 10. 12. 2026 »da« v `FIZ-SS-3/zvok`.)
+(15.7.3\* Machov stožec je od 10. 12. 2026 »da« v `FIZ-SS-3/zvok`, 9.1.7\* Specifična toplota pri stalnem tlaku in stalni prostornini od 11. 12. 2026 v `FIZ-SS-2/kineticna-teorija-plinov`.)
 
 ### Samo snov OŠ
 
@@ -61,7 +60,7 @@ Z zvezdico (samo izpitna pola 2):
 
 ### Delno (po številkah)
 
-Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3, 9.1.6, 9.4.1, 9.4.2, 10.2.5, 10.3.3, 10.3.4, 16.4.3. (13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«.) Kaj točno manjka, pove opomba v preglednici sklopa.
+Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4. Z zvezdico: 5.2.3, 10.2.5, 10.3.3, 10.3.4, 16.4.3. (13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«; 9.1.6, 9.4.1, 9.4.2, 17.1.1 in 17.1.2 od 11. 12. 2026.) Kaj točno manjka, pove opomba v preglednici sklopa.
 
 
 ## Po sklopih
@@ -191,8 +190,8 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3,
 | 9.1.3 | Energijski zakon | | `FIZ-SS-2/termodinamika` | da – zapis s priloge A + Q = ΔW_n, A = −pΔV (glej 9.2) |
 | 9.1.4 | Specifična toplota | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
 | 9.1.5 | Delo tlaka | * | `FIZ-SS-2/termodinamika` | da |
-| 9.1.6 | Energijski zakon in termodinamične spremembe idealnega plina | * | `FIZ-SS-2/termodinamika` | delno – izobarna in izohorna sprememba da, hitro stiskanje le kvalitativno; izotermna sprememba (ΔW = 0) in zveza ΔW = m c_v ΔT manjkata |
-| 9.1.7 | Specifična toplota pri stalnem tlaku in stalni prostornini | * | – | manjka |
+| 9.1.6 | Energijski zakon in termodinamične spremembe idealnega plina | * | `FIZ-SS-2/termodinamika`, `FIZ-SS-2/kineticna-teorija-plinov` | da – izobarna in izohorna sprememba v `termodinamika`; izotermna sprememba (ΔW_n = 0, Q = −A, izoterma v diagramu p–V), preglednica vseh treh sprememb in ΔW_n = m c_v ΔT v `kineticna-teorija-plinov` (točki 5 in 6, Primera 3 in 4, vprašanje z diagramom p–V; 11. 12. 2026); hitro stiskanje le kvalitativno |
+| 9.1.7 | Specifična toplota pri stalnem tlaku in stalni prostornini | * | `FIZ-SS-2/kineticna-teorija-plinov` | da – c_v = 3R/(2M), c_p − c_v = R/M, enoatomni in dvoatomni plin (zrak), toplota pri stalnem tlaku (točka 6, Primer 3, vprašanji: M iz c_p − c_v in delež dela pri stalnem tlaku; 11. 12. 2026) |
 | 9.1.8 | Agregatna stanja in fazni prehodi | | `FIZ-SS-2/notranja-energija-in-toplota` | da |
 | 9.1.9 | Latentna toplota (talilna, izparilna, sežigna) | * | `FIZ-SS-2/notranja-energija-in-toplota` | da – sežigna toplota Q = qm (točka 8, preglednica goriv), Primer 5 (butan), vprašanje (10. 12. 2026) |
 | 9.2.1 | Toplotni tok | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
@@ -200,8 +199,8 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3,
 | 9.2.3 | Toplotni tok v stacionarnih razmerah | | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | da |
 | 9.3.1 | Moč in gostota svetlobnega toka točkastega svetila | * | `FIZ-SS-4/zvezde-in-vesolje`, `FIZ-SS-3/zvok` | da – j = P/(4πr²) |
 | 9.3.2 | Stefanov zakon | * | `FIZ-SS-2/prevajanje-toplote-in-sevanje`, `FIZ-SS-4/zvezde-in-vesolje` | da |
-| 9.4.1 | Povprečna kinetična energija molekul | * | `FIZ-SS-2/notranja-energija-in-toplota`, `FIZ-SS-2/plinska-enacba` | delno – le stavek »temperatura je povezana s povprečno kinetično energijo delcev« (`notranja-energija-in-toplota`, »Drugače: Bolj natančno«) in pV = Nk_BT (`plinska-enacba`, »Drugače: Bolj natančno«); W̄_k = 3kT/2 (priloga), rešeni primer in vprašanje manjkajo |
-| 9.4.2 | Notranja energija idealnega plina kot posledica gibanja molekul | * | `FIZ-SS-2/notranja-energija-in-toplota`, `FIZ-SS-2/plinska-enacba` | delno – notranja energija kot vsota kinetičnih in potencialnih energij delcev ter idealni plin brez privlačnih sil sta razložena; sklep, da je notranja energija idealnega plina le kinetična energija molekul (W_n = (3/2)NkT za enoatomni plin), manjka (le v tekmovalni `FIZ-TEK-SS/idealni-plin-in-termodinamika`) |
+| 9.4.1 | Povprečna kinetična energija molekul | * | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/plinska-enacba` | da – W̄_k = 3kT/2 kot na prilogi, k = R/N_A, značilna hitrost molekule (točka 3, Primer 2 z ozračjem Marsa, vprašanje helij–dušik; 11. 12. 2026) |
+| 9.4.2 | Notranja energija idealnega plina kot posledica gibanja molekul | * | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/notranja-energija-in-toplota` | da – W_n = (3/2)NkT = (3/2)(m/M)RT za enoatomni idealni plin, odvisna le od temperature; dvoatomni plin 5/2 (točka 4, Primer 3, vprašanje z notranjo energijo helija; 11. 12. 2026) |
 | 9.5.1 | Krožna sprememba | | `FIZ-SS-2/termodinamika` | da |
 | 9.5.2 | Toplotni stroji | | `FIZ-SS-2/termodinamika` | da |
 | 9.5.3 | Izkoristek | | `FIZ-SS-2/termodinamika` | da – tudi Carnotova meja |
@@ -352,8 +351,8 @@ Brez zvezdice: 5.1.1, 16.4.1, 16.4.2, 16.4.4, 17.1.1, 17.1.2. Z zvezdico: 5.2.3,
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 17.1.1 | Velikost atoma | | `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | delno – le polmer vodikovega atoma kot podatek (Primer 2) in »jedro je 100 000-krat manjše«; ocena velikosti atoma iz gostote, molske mase in N_A manjka |
-| 17.1.2 | Število molekul ali atomov v dani masi čiste snovi | | `FIZ-SS-2/plinska-enacba` | delno – N = nN_A le v preglednici količin in »Drugače«; rešenega primera ni |
+| 17.1.1 | Velikost atoma | | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da – ocena iz gostote, molske mase in N_A: V₀ = M/(ρN_A), d ≈ ∛V₀, s skico (točka 2, Primer 1 z železom, »Premisli« z zlatom, vprašanje z aluminijem; 11. 12. 2026) |
+| 17.1.2 | Število molekul ali atomov v dani masi čiste snovi | | `FIZ-SS-2/kineticna-teorija-plinov`, `FIZ-SS-2/plinska-enacba` | da – N = mN_A/M s kilomoli kot na prilogi (točka 1, Primer 1, obratno vprašanje z maso helija; 11. 12. 2026) |
 | 17.1.3 | Sestava atoma s periodnim sistemom | | `FIZ-SS-4/jedro-in-radioaktivnost` | da |
 | 17.1.4 | Naboj in masa elektrona | | `FIZ-SS-2/elektricni-naboj-in-coulombov-zakon` | da |
 | 17.2.1 | Energija fotona | | `FIZ-SS-4/fotoefekt-in-foton` | da |
@@ -478,8 +477,8 @@ Enačbe s priloge, ki jih nobena lekcija ne uporablja ali jih lekcije pišejo dr
 | A + Q = ΔW | `FIZ-SS-2/termodinamika` | Urejeno (10. 12. 2026): lekcija računa z A + Q = ΔW_n, A je delo, ki ga plin prejme (točka 2, Primera 1 in 2, Povzetek, vprašanja); zapis ΔW_n = Q − A′ z delom plina A′ = −A ostane le kot opomba v »Drugače«. Enako miselni vzorec, generator `dod-fiz-ss-prvi-zakon`, rešitev naloge 17 v `MATURA-FIZ-2025-spomladanski` in izpis simulacije »Plin v valju: p–V diagram«. |
 | A = −pΔV | `FIZ-SS-2/termodinamika` | Urejeno (10. 12. 2026): A = −pΔV v točki 1 (pri razpenjanju A < 0), Primer 2, vprašanje s p–V in novo vprašanje o predznaku A. |
 | N_A = 6,02·10²⁶ kmol⁻¹, R = 8,31·10³ J kmol⁻¹ K⁻¹ | `FIZ-SS-2/plinska-enacba` | Urejeno (10. 12. 2026): blok »Kilomoli, kot na prilogi« (n = m/M = N/N_A, isti nRT v mol in kmol), korak 4 v Primeru 3 in vprašanje z jeklenko kisika s konstantami s priloge; primeri v molih ostanejo. |
-| n = m/M = N/N_A | `FIZ-SS-2/plinska-enacba` | n = m/M da; N/N_A le v preglednici in »Drugače«. |
-| W_k = 3kT/2 | – | Nobena lekcija; `FIZ-SS-2/plinska-enacba` ima le pV = Nk_BT v »Drugače« (9.4.1\*). |
+| n = m/M = N/N_A | `FIZ-SS-2/plinska-enacba`, `FIZ-SS-2/kineticna-teorija-plinov` | Urejeno (11. 12. 2026): `FIZ-SS-2/kineticna-teorija-plinov` računa N = mN_A/M s kilomoli (točka 1, Primer 1, vprašanje); `FIZ-SS-2/plinska-enacba` ima n = m/M = N/N_A v bloku »Kilomoli, kot na prilogi«. |
+| W_k = 3kT/2 | `FIZ-SS-2/kineticna-teorija-plinov` | Urejeno (11. 12. 2026): W̄_k = 3kT/2 z Boltzmannovo konstanto k kot na prilogi (točka 3, Primer 2, vprašanje); `FIZ-SS-2/plinska-enacba` ima pV = Nk_BT (oznaka k_B) v »Drugače«. |
 | Q = qm | `FIZ-SS-2/notranja-energija-in-toplota` | Urejeno (10. 12. 2026): sežigna toplota Q = qm (točka 8, Primer 5); talilno in izparilno toploto lekcija piše z q_t in q_i. |
 | G = mv, FΔt = ΔG | `FIZ-SS-1/gibalna-kolicina` | Lekcija piše p; oznako G le omeni. |
 | F = k_t F_n | `FIZ-SS-1/trenje` | Lekcija: F_tr = k_tr F_p. |
@@ -582,18 +581,19 @@ Skupaj 16 dopolnitev, 26 točk; opravljenih vseh 16 (10. 12. 2026: 26 točk, od 
 | Paket | Pot | Naslov | Postavke | Vsebina | Zdaj | V »da« |
 |---|---|---|---|---|---|---|
 | F4 | `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | *Prožni trki in trki v ravnini* | 5.1.1, 5.2.3\*, 5.2.4\* | Vektorski sunek (poševni odboj), prožni trk z ohranitvijo kinetične energije, trk v ravnini. | 2 delno, 1 manjka | 3 (z \* 2) |
-| F5 | `FIZ-SS-2/kineticna-teorija-plinov` | *Molekule, kinetična teorija in specifični toploti plinov* | 9.1.6\*, 9.1.7\*, 9.4.1\*, 9.4.2\*, 17.1.1, 17.1.2 | Število molekul, velikost atoma, povprečna 3kT/2, notranja energija plina, izotermna sprememba, c_p in c_v. | 5 delno, 1 manjka | 6 (z \* 4) |
+| F5 | `FIZ-SS-2/kineticna-teorija-plinov` | *Molekule, kinetična teorija in specifični toploti plinov* | 9.1.6\*, 9.1.7\*, 9.4.1\*, 9.4.2\*, 17.1.1, 17.1.2 | Število molekul, velikost atoma, povprečna 3kT/2, notranja energija plina, izotermna sprememba, c_p in c_v. Opravljeno 11. 12. 2026 (naslov teme v učnem načrtu: »Kinetična teorija plinov«, za »Termodinamika«). | 5 delno, 1 manjka | 6 (z \* 4) |
 | F7 | `FIZ-SS-2/elektricno-polje-in-prevodniki` | *Polje več nabojev, prevodniki in influenca* | 10.1.2, 10.1.3, 10.2.5\*, 10.3.3\*, 10.3.4\*, 10.5.1 | Vektorska vsota polj, polje plošče e/(2ε₀S), ekvipotencialne ploskve, prevodniki, elektroskop, influenca. | 3 delno, 3 OŠ | 6 (z \* 3) |
 | F16 | `FIZ-SS-3/zrcala-in-oko` | *Zrcala, oko in optične naprave* | 16.4.1, 16.4.2, 16.4.3\*, 16.4.4 | Ravno in ukrivljeno zrcalo, f = r/2, konstrukcija za razpršilno lečo, oko, akomodacija, napake vida. | 4 delno | 4 (z \* 1) |
 
-Skupaj 4 nove lekcije, 19 točk.
+Skupaj 4 nove lekcije, 19 točk; opravljena F5 (11. 12. 2026: 6 točk, od tega 4 z zvezdico).
 
 ### Učinek in vrstni red
 
 - Po opravljenih vseh 16 dopolnitvah (F1–F3, F6, F8–F15, F17–F20; 10. 12. 2026) je »da« 216 od 235 (91,9 %; z zvezdico 67 od 77, brez zvezdice 149 od 158).
-- Če so izvedene še štiri nove lekcije (F4, F5, F7, F16; 19 točk), se »da« dvigne z 216 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Po novi lekciji F5 (11. 12. 2026) je »da« 222 od 235 (94,5 %; z zvezdico 71 od 77, brez zvezdice 151 od 158).
+- Če so izvedene še preostale tri nove lekcije (F4, F7, F16; 13 točk), se »da« dvigne z 222 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
 - Samo dopolnitve: 216 (91,9 %), cilj ≥ 90 % je dosežen.
 - Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026.
 - Odvisnosti: odvisnost F5 od odločitve o zapisu prvega zakona termodinamike in o molih ali kilomolih je razrešena (j, 10. 12. 2026: lekcije uporabljajo zapis s priloge). `FIZ-SS-2/termodinamika` računa z A + Q = ΔW_n (A delo, ki ga plin prejme, A = −pΔV), `FIZ-SS-2/plinska-enacba` pokaže kilomole s priloge; F5 naj sledi istemu zapisu.
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
-- Štiri lekcije, dodane po prvi oceni, so še `stanje: osnutek`. Če jih pregled spremeni, je treba ocene točk, ki se nanje sklicujejo, ponovno preveriti.
+- Štiri lekcije, dodane po prvi oceni (PR #1459), in nova lekcija F5 `FIZ-SS-2/kineticna-teorija-plinov` (pisec, pregled 2 in bralec 3, vsi Opus, 11. 12. 2026) so `stanje: preverjeno`; strokovno jih ni pregledal človek.

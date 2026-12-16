@@ -433,6 +433,7 @@ export const SIM_TOPICS = {
   "FIZ-SS-2/plinska-enacba": [["plini", "Plin v posodi: tlak, prostornina, temperatura"], ["lab-boyle", "Laboratorij: Boylov zakon z brizgo in senzorjem tlaka"]],
   "FIZ-SS-2/notranja-energija-in-toplota": [["mesanje", "Toplotna bilanca pri mešanju", { mode: "mesanje" }], ["lab-mesanje", "Laboratorij: toplotna bilanca v kalorimetru"], ["lab-faze", "Laboratorij: taljenje ledu in vrenje vode"]],
   "FIZ-SS-2/termodinamika": ["pv", "Plin v valju: p–V diagram"],
+  "FIZ-SS-2/kineticna-teorija-plinov": [["delci", "Hitrost molekul in temperatura", { mode: "temperatura" }], ["pv", "Izotermna, izobarna in izohorna sprememba v p–V diagramu"]],
   "FIZ-SS-2/elektricni-naboj-in-coulombov-zakon": [["naboji", "Coulombov zakon", { mode: "coulomb" }], ["3d-elektricno-polje", "3D: Polje točkastega naboja", { zacetek: { postavitev: "tocka" }, poskusi: "Premikaj preizkusni naboj in opazuj silo nanj. Kolikokrat se zmanjšata sila in jakost polja, ko podvojiš razdaljo od naboja?" }]],
   "FIZ-SS-2/elektricno-polje": [["naboji", "Električno polje točkastih nabojev", { mode: "polje" }], ["3d-elektricno-polje", "3D: Silnice in ekvipotencialne ploskve", { zacetek: { postavitev: "kondenzator", ekvipotencialne: true }, poskusi: "Kakšne so silnice in ekvipotencialne ploskve med ploščama in kaj to pove o jakosti polja? Kaj se zgodi ob robovih plošč?" }]],
   "FIZ-SS-2/elektricni-tok": [["ohm", "Električni tok in Ohmov zakon"], ["lab-ohm", "Laboratorij: upornik in žarnica"]],
