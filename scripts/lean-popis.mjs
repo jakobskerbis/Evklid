@@ -192,8 +192,10 @@ export async function popis() {
   const obrazci = await obrazciGeneratorjev();
   podrocja.definicijGeneratorjev = 0;
   podrocja.generatorjevBrezObrazca = obrazci.brezObrazca;
-  // razvrstitev obrazcev (scripts/lean-obrazci-vrste.json): v imenovalcu so samo trditve in še nerazvrščeni;
-  // definicije, enačbe naloge in postopki niso trditve za dokaz, »napacno« je napaka v generatorju (seznam za popravek)
+  // razvrstitev obrazcev (scripts/lean-obrazci-vrste.json): v imenovalcu so trditve, še nerazvrščeni in »napacno«;
+  // definicije, enačbe naloge in postopki niso trditve za dokaz. »napacno« = trditev, ki je brez pogoja ob obrazcu
+  // napačna (npr. √(a²) = a): ostane v imenovalcu kot nedokazana (tako zapisana se ne da dokazati) in je na seznamu za popravek
+  // generatorja; pogoj, zapisan v obrazcu (»s = a₁/(1 − q), |q| < 1«), naredi trditev.
   const vrste = vrsteObrazcev();
   podrocja.vrsteObrazcev = {};
   podrocja.napacniObrazci = [];
@@ -203,11 +205,9 @@ export async function popis() {
       continue;
     }
     const vrsta = vrste[normaliziraj(f)];
-    if (vrsta && vrsta !== "trditev") {
-      podrocja.vrsteObrazcev[vrsta] = (podrocja.vrsteObrazcev[vrsta] || 0) + 1;
-      if (vrsta === "napacno") podrocja.napacniObrazci.push(f);
-      continue;
-    }
+    if (vrsta && vrsta !== "trditev") podrocja.vrsteObrazcev[vrsta] = (podrocja.vrsteObrazcev[vrsta] || 0) + 1;
+    if (vrsta === "napacno") podrocja.napacniObrazci.push(f);
+    else if (vrsta && vrsta !== "trditev") continue;
     dodaj(`obrazci generatorjev ${predmet}`, 1, dokazani.has(normaliziraj(f)) ? 1 : 0, false);
   }
   // pravila jedra: izreki, ki jih navajajo sodbe jedra (server/preverjanje/jedro*.js in jedro/*.js), in ali obstajajo
@@ -242,9 +242,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const brez = Object.entries(p.generatorjevBrezObrazca).map(([k, n]) => `${k} ${n}`).join(", ");
     console.log(`(generatorji brez splošnega obrazca, njihove trditve še niso v popisu: ${brez})`);
     console.log(`(obrazcev generatorjev, ki so definicija ali naravni zakon (»iz:«) in niso trditev: ${p.definicijGeneratorjev})`);
-    const vr = Object.entries(p.vrsteObrazcev).map(([k, n]) => `${k} ${n}`).join(", ");
+    const vr = Object.entries(p.vrsteObrazcev).filter(([k]) => k !== "napacno").map(([k, n]) => `${k} ${n}`).join(", ");
     console.log(`(razvrščeni obrazci, ki niso trditev in niso v imenovalcu: ${vr || "0"})`);
-    if (p.napacniObrazci.length) console.log(`(napačni obrazci v generatorjih, za popravek (manjši je boljše, cilj 0): ${p.napacniObrazci.length})\n${p.napacniObrazci.map((f) => `  ${f}`).join("\n")}`);
+    if (p.napacniObrazci.length) console.log(`(napačni obrazci v generatorjih (v imenovalcu kot nedokazani), za popravek (manjši je boljše, cilj 0): ${p.napacniObrazci.length})\n${p.napacniObrazci.map((f) => `  ${f}`).join("\n")}`);
     console.log(`(izrekov v lean/Evklid/Jedro/MaturaVR.lean: ${p.izrekovJedra}; sodba jih navaja ${p["pravila jedra (navedena v sodbi)"].trditev}; pregled zvestobe šolski matematiki je še odprt)`);
   }
 }

@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev, brezPrimera } from "../../scripts/lean-popis.mjs";
+import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev, brezPrimera, vrsteObrazcev, VRSTE_OBRAZCEV } from "../../scripts/lean-popis.mjs";
 
 test("trditve lekcije: vrstice z matematično relacijo, brez glave, podatkov in zgolj približkov", () => {
   const md = [
@@ -41,6 +41,12 @@ test("popis: vsa področja imajo števec, dokazanih ni več kot trditev", async 
   assert.ok(p.izrekovJedra >= p["pravila jedra (navedena v sodbi)"].trditev);
   assert.ok(p.MAT.dokazanih > 0);
   assert.ok(p["obrazci generatorjev MAT"]?.dokazanih > 0);
+  // »napacno« ostane v imenovalcu kot nedokazano (pošten imenovalec), definicije in enačbe nalog ne
+  assert.ok(p.napacniObrazci.length > 0);
+  const vrste = vrsteObrazcev();
+  const vImenovalcu = Object.entries(p).filter(([k]) => k.startsWith("obrazci generatorjev ")).reduce((s, [, v]) => s + v.trditev, 0);
+  assert.ok(vImenovalcu >= p.napacniObrazci.length);
+  for (const f of p.napacniObrazci) assert.equal(vrste[f.replace(/\s+/g, "")], "napacno", f);
 });
 
 test("obrazci generatorjev: splošen obrazec ima relacijo in nima danih števil", () => {
@@ -132,16 +138,13 @@ test("vsak obrazec in vsaka definicija v lean/Evklid/Generatorji je dobesedno ob
 });
 
 test("razvrstitev obrazcev generatorjev: le znane vrste, dokazan obrazec ni »napacno«", async () => {
-  const { vrsteObrazcev, VRSTE_OBRAZCEV } = await import("../../scripts/lean-popis.mjs");
   const vrste = vrsteObrazcev();
   assert.ok(Object.keys(vrste).length > 1000);
   for (const [f, v] of Object.entries(vrste)) {
     assert.ok(VRSTE_OBRAZCEV.includes(v), `${f}: ${v}`);
     assert.ok(!/\s/.test(f), `ključ brez presledkov: ${f}`);
   }
-  const fs = await import("node:fs");
   const mapa = new URL("../../lean/Evklid/Generatorji/", import.meta.url);
   const src = fs.readdirSync(mapa).filter((f) => f.endsWith(".lean")).map((f) => fs.readFileSync(new URL(f, mapa), "utf8")).join("\n");
-  const { citatiIzLeana } = await import("../../scripts/lean-popis.mjs");
   for (const f of citatiIzLeana(src).dokazani) assert.notEqual(vrste[f.replace(/\s+/g, "")], "napacno", f);
 });

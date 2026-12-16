@@ -75,6 +75,14 @@ citat, ki ni obrazec nobenega generatorja, izrek s predpostavkami brez `example`
 izreka (komentarji, nizi in besedilo za `#exit` ne). Omejitev varovala primerov (kot v `lean-lekcije.mjs`): primer šteje za ves izrek, tudi če uporabi
 le en del konjunkcije, zato ima pri izrekih »A ∧ (… → …)« vsak del svoj primer po dogovoru, ne po testu. `--wfail` in aksiomi veljajo kot drugod (`lean.yml`).
 
+Pošten imenovalec (16. 12. 2026): `scripts/lean-obrazci-vrste.json` razvrsti vsak obrazec MAT (ključ = LaTeX brez
+presledkov) v `trditev`, `definicija`, `naloga` (enačba ene naloge), `postopek` ali `napacno`. V imenovalcu so trditve,
+še nerazvrščeni obrazci in `napacno`; definicije, enačbe nalog in postopki niso. `napacno` je trditev, ki je brez pogoja
+ob obrazcu napačna (√(a²) = a, vsota geometrijske vrste brez |q| < 1 …): tako zapisane se ne da dokazati, zato ostane
+v imenovalcu kot nedokazana in je na seznamu za popravek generatorja. Pogoj v obrazcu ali v okviru naloge (n ∈ ℕ)
+naredi trditev. Test zavrne neznano vrsto, ključ s presledki in dokazan obrazec z vrsto `napacno`. FIZ in KEM še
+nista razvrščena (vsi njuni obrazci so v imenovalcu).
+
 ## Lekcije (L2)
 
 Ena datoteka na lekcijo: `lean/Evklid/Lekcije/<PODROCJE>/<ImeVCamelCase>.lean` (npr. `MAT-SS-4/binomski-izrek.md`
