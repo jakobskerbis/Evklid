@@ -157,3 +157,4 @@ import Evklid.Generatorji.Obrazci3
 import Evklid.Generatorji.Obrazci4
 import Evklid.Generatorji.Obrazci5
 import Evklid.Generatorji.Obrazci6
+import Evklid.Generatorji.Obrazci7

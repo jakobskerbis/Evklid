@@ -19,8 +19,9 @@ LR (latus rectum) je tetiva skozi gorišče, pravokotna na os.
 Pri elipsi in hiperboli sta zveza e² = a² ∓ b² predpostavka izreka (gorišči sta na razdalji e od središča); izrek
 pove, da je množica točk z dano vsoto (razliko) razdalj natanko krivulja z enačbo.
 Ni v Leanu: kot med premicama prek tan φ (definicija naklonskega kota), tan α = k (definicija), premik
-(x, y) ↦ (x + p, y + q) (definicija), dve zrcaljenji čez sekajoči se premici (vrtež za 2θ), ploščina trikotnika z
-osema (ploščina trikotnika je v Obrazci7.lean le prek mere), k = −1/k_ST (tangenta na krožnico je v Obrazci7.lean).
+(x, y) ↦ (x + p, y + q) (definicija), dve zrcaljenji čez sekajoči se premici (vrtež za 2θ), ploščina trikotnika,
+ki ga premica oklepa z osema (ploščina lika bi zahtevala lasten model), smerni koeficient tangente na krožnico
+k = −1/k_ST.
 -/
 module
 
