@@ -692,7 +692,7 @@ function guessVerdict(core, { prevTutor = "" } = {}) {
   if (wordProblemResult({ lhs: expr, rhs: c, lv: y, rv: x }) || otherMeaning(expr, c, x)) return { wrong: true, askValue: y, finding, fact: null, quiet: true, note: note("") };
   return { wrong: true, askValue: y, finding, fact: { kind: "calc", wrong: `${tex} = ${said}`, right }, note: note(slipNote(x, y, c)) };
 }
-function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
+function judgeStep(text, { pre = null, prevTutor = "", seen = "" } = {}) {
   const wrong = [];
   const right = [];
   const facts = []; // ugotovitve za opombo brez modela ob meji porabe (AUDIT-060), v istem vrstnem redu kot »wrong«
@@ -744,7 +744,12 @@ function judgeStep(text, { pre = null, prevTutor = "" } = {}) {
     // »INCOMPLETE« bi tedaj zavrnila popoln odgovor, zato le, ko kakšne rešitve ni nikjer med števili v sporočilu.
     const pt = plain(text);
     const nums = [...pt.matchAll(/(?<![\d.,^])([-−]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?/g)].filter((m) => !rejectedAfter(pt, m.index + m[0].length)).map((m) => ({ x: Number(m[1].replace("−", "-").replace(",", ".")) / (m[2] ? Number(m[2]) : 1), tol: m[2] ? 0 : decimalsTol(m[1]) })).concat(stated);
-    const incomplete = partial && sols.some((s) => !nums.some((n) => has([n.x], s.x, n.tol)));
+    const missing = partial ? sols.filter((s) => !nums.some((n) => has([n.x], s.x, n.tol))) : [];
+    // Druga rešitev v svojem sporočilu (»x_1 = 4«, »In x_2?«, »x_2 = 3«; pregled 49 pokritosti): manjkajoča rešitev je
+    // že v pogovoru. »seen« meša učenca in inštruktorja, zato se rešitvi ne štejeta skupaj kot popoln odgovor: brez sodbe.
+    const prej = missing.length ? statedRoots(seen, sols[0].v).concat(String(seen || "").split("\n").filter((l) => /^\s*[-−]?\d+(?:[.,]\d+)?\s*$/.test(l)).map((l) => ({ x: Number(l.trim().replace("−", "-").replace(",", ".")), tol: decimalsTol(l.trim()) }))) : [];
+    if (missing.length && missing.every((s) => prej.some((n) => has([n.x], s.x, n.tol)))) return null;
+    const incomplete = missing.length > 0;
     if (incomplete) {
       const finding = `the student's value is one of the solutions, but the answer is INCOMPLETE: the task has ${sols.length} solutions (exact result of the task: ${/is CORRECT \(exact result of the task: (.+?)\)\.\n/.exec(claim)?.[1] || "several values"})`;
       return { wrong: false, partial, finding, note: `<${NOTE_TAG}>\nAn exact check compared the student's last message with the task: ${finding}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
