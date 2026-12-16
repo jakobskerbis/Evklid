@@ -20,10 +20,10 @@ test("AUDIT-078: enota s predpono v napačni velikosti črk je napačna enota", 
 });
 
 test("AUDIT-078: zapisi, ki niso druga enota, ostanejo sprejeti", () => {
-  for (const [a, b] of [["mm", "MM"], ["mg", "MG"], ["MHz", "mhz"], ["m/s", "M/S"], ["kPa", "kpa"], ["kPa", "KPA"], ["mol", "Mol"], ["min", "Min"], ["ms", "mS"], ["km/h", "Km/h"], ["°C", "°c"], ["l", "L"], ["kg", "Kg"], ["mM", "mm"], ["Ns", "ns"], ["g/cm³", "G/CM3"]]) {
+  for (const [a, b] of [["mm", "MM"], ["mg", "MG"], ["MHz", "mhz"], ["m/s", "M/S"], ["kPa", "kpa"], ["kPa", "KPA"], ["mol", "Mol"], ["min", "Min"], ["ms", "mS"], ["km/h", "Km/h"], ["°C", "°c"], ["l", "L"], ["kg", "Kg"], ["mM", "mm"], ["Ns", "ns"], ["g/cm³", "G/CM3"], ["Pa", "PA"], ["ms", "MS"], ["ps", "PS"]]) {
     assert.ok(sameUnit(a, b), `${a} ← ${b}`);
   }
-  for (const [a, b] of [["mm", "Mm"], ["ms", "Ms"], ["mA", "MA"], ["mJ", "MJ"], ["pF", "PF"], ["Pa", "pA"], ["mL", "ML"], ["ml", "Ml"], ["g/ml", "g/ML"]]) {
+  for (const [a, b] of [["mm", "Mm"], ["ms", "Ms"], ["mA", "MA"], ["mJ", "MJ"], ["pF", "PF"], ["Pa", "pA"], ["mL", "ML"], ["ml", "Ml"], ["g/ml", "g/ML"], ["pJ", "PJ"], ["mg/L", "Mg/L"], ["mW/m²", "MW/M²"]]) {
     assert.ok(!sameUnit(a, b), `${a} ← ${b}`);
   }
 });

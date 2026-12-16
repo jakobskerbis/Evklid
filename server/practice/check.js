@@ -78,6 +78,8 @@ export function sameUnit(a, b) {
     if (xs[i] === ys[i]) continue;
     const u = predponaEnote(ys[i]);
     const p = enotaPomen(xs[i]);
+    // vse velike črke (»PA« za Pa, »MS« za ms) z osnovo v drugi velikosti: zdrs velikih črk kot »MM«, »KPA«
+    if (u && p && ys[i] === ys[i].toUpperCase() && u.u !== p.u) continue;
     if (u && p && (u.e !== p.e || u.u.toLowerCase() !== p.u.toLowerCase())) return false;
   }
   return true;
