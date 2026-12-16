@@ -28,8 +28,8 @@ export function zaGlas(besedilo, jezik = "sl") {
     .replace(/±/g, ` ${b.plusMinus} `)
     // potence: x^2 »na kvadrat«, x^3 »na kub«, x^n »na n«, x² … Kvadrat in kub le za cel eksponent 2 ali 3; sestavljen
     // eksponent v oklepaju z mejama (x^(2+1) »x na oklepaj 2 plus 1 zaklepaj«, ne »x na kvadrat plus 1«: pregled #1498)
-    .replace(/\^\s*\(\s*2\s*\)|\^\s*2(?![\d.,])|²/g, ` ${b.kvadrat} `)
-    .replace(/\^\s*\(\s*3\s*\)|\^\s*3(?![\d.,])|³/g, ` ${b.kub} `)
+    .replace(/\^\s*\(\s*2\s*\)|\^\s*2(?!\d|[.,]\d)|²/g, ` ${b.kvadrat} `)
+    .replace(/\^\s*\(\s*3\s*\)|\^\s*3(?!\d|[.,]\d)|³/g, ` ${b.kub} `)
     .replace(/\^\s*\(((?:[^()]|\([^()]*\))*)\)/g, ` ${b.na} ${b.oklepaj} $1 ${b.zaklepaj} `)
     .replace(/\^\s*/g, ` ${b.na} `)
     .replace(/[*·×]/g, ` ${b.krat} `)

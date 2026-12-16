@@ -41,6 +41,7 @@ test("zaGlas: kvadrat in kub le za cel eksponent; sestavljen eksponent z mejama 
   assert.equal(sl("x^(2) + x^(3)"), "x na kvadrat plus x na kub");
   assert.equal(sl("x^3"), "x na kub");
   assert.equal(sl("x^2,5"), "x na 2,5");
+  assert.equal(sl("Velja x^2."), "Velja x na kvadrat."); // pika na koncu stavka ni decimalka
   assert.equal(zaGlas("x^(2+1)", "en"), "x to the power of open bracket 2 plus 1 close bracket");
   for (const j of ["sl", "en", "de", "hr", "it", "hu"]) assert.doesNotMatch(zaGlas("x^(2+1)", j), /undefined/, j);
 });
