@@ -411,10 +411,16 @@ export function pilotTasksMarkdown(r) {
       `## Preizkus znanja (matura MAT, ${q.total} nalog, obliki A in B)`,
       ``,
       `- potek: povabljeni ${q.invited ?? "–"}, začeli prvi preizkus ${q.started}, končali prvega ${q.nPre}, končali oba ${q.nPaired}, odpadli ${q.dropped} (drugega niso končali v ${q.dropDays} dneh po odprtju), še lahko končajo ${q.waiting}`,
-      `- začetni preizkusi skupaj: ${q.nPre}; povprečje ${pc(q.pre)}`,
-      `- oba preizkusa (isti učenci) skupaj: ${q.nPaired}; prej ${pc(q.pairedPre)}, po 14 dneh ${pc(q.pairedPost)}, razlika ${pp(q.diff)}${q.ci95 ? ` (95 % interval ${pp(q.ci95[0])} do ${pp(q.ci95[1])})` : ""}`,
+      // Končali (vsi) in v prikazani analizi (zaprti paketi, brez samo »Ne vem«) ločeno: povprečja, razlika in interval
+      // veljajo samo za prikazano analizo (AUDIT-201).
+      `- začetni preizkus: končali ${q.nPre}, v prikazani analizi ${q.shownPre ?? "–"}; povprečje (samo prikazana analiza) ${pc(q.pre)}`,
+      `- oba preizkusa (isti učenci): končali ${q.nPaired}, v prikazani analizi ${q.shownPaired ?? "–"}; v tej analizi prej ${pc(q.pairedPre)}, po 14 dneh ${pc(q.pairedPost)}, razlika ${pp(q.diff)}${q.ci95 ? ` (95 % interval ${pp(q.ci95[0])} do ${pp(q.ci95[1])})` : ""}`,
     );
     if (q.diffBalanced != null) lines.push(`- razlika kot povprečje obeh vrstnih redov (izravna razliko med oblikama): ${pp(q.diffBalanced)}`);
+    else if (q.shownPaired) {
+      const miss = Object.keys(q.byOrder || {}).filter((k) => !q.byOrder[k]).map((k) => `${k[0]} nato ${k[1]}`).join(", ");
+      lines.push(`- razlika kot povprečje obeh vrstnih redov (izravna razliko med oblikama): še ni na voljo${miss ? ` (vrstni red ${miss} še nima poročljivega paketa)` : ""}; razlika zgoraj velja samo za prikazano analizo`);
+    }
     lines.push(`- to je napredek udeležencev (vaja v aplikaciji, priprava na maturo, ponovljen preizkus skupaj), brez primerjalne skupine ni učinek samega Evklida; deleži po sklopih so samo opisni`);
     for (const f of Object.keys(q.byForm || {})) if (q.byForm[f]) lines.push(`- začetni preizkus z obliko ${f}: ${q.byForm[f].n}, povprečje ${pc(q.byForm[f].avg)}`);
     for (const k of Object.keys(q.byOrder || {})) if (q.byOrder[k]) lines.push(`- vrstni red ${k[0]} nato ${k[1]}: ${q.byOrder[k].n}, prej ${pc(q.byOrder[k].pre)}, po ${pc(q.byOrder[k].post)}, razlika ${pp(q.byOrder[k].diff)}`);
