@@ -41,6 +41,10 @@ function token(s) {
   const rest = t.slice(m[0].length).trim();
   // Za številom še števka, ulomek, potenca ali množenje (»2 5«, »1/2«, »10^-3«, »2·10³«): to ni eno število.
   if (/^[\d.,/^:·⋅*×⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/.test(rest)) return null;
+  // AUDIT-195: tudi seštevanje, odštevanje, »x« kot krat ali »=« za številom (»−18 + 12«, »48−3«, »48 x 2«,
+  // »2,30 + 1«) ni eno število, prav tako »+« ali » − 3« za enoto (»48 cm + 3«). Enota sme vsebovati minus
+  // le v potenci (»m s-1«), črko x pa le v besedi.
+  if (/^(?:[+\-=]|[xX](?!\p{L}))/u.test(rest) || /\+|\s-\s*[\d.,]/.test(rest)) return null;
   let alt = th && !m[3] ? Number(`${m[1]}${m[2].replace(".", "")}`) : null;
   // »2.000«, »1.000«: decimalke 000 nihče ne piše za 2 ali 1, zato je to skoraj gotovo dva tisoč (branje zamenjamo).
   if (alt != null && /\.000$/.test(m[2])) return { value: alt, decimals: 0, exp: 0, rest, text: m[0].trim().replace(".", ""), mant: `${m[1]}${m[2].replace(".", "")}`, hasExp: false, alt: null };
