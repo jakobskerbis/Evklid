@@ -29,6 +29,22 @@ test("zaGlas: matematika v besede jezika vmesnika, besedilo ostane", () => {
   assert.equal(sl("a ⇒ b"), "a sledi b");
 });
 
+test("zaGlas: kvadrat in kub le za cel eksponent; sestavljen eksponent z mejama (pregled #1498)", () => {
+  const sl = (s) => zaGlas(s, "sl");
+  // pri x = 2: x^(2+1) = 8, »x na kvadrat plus 1« bi pomenilo 5
+  assert.equal(sl("x^(2+1)"), "x na oklepaj 2 plus 1 zaklepaj");
+  assert.equal(sl("x^(3/2)"), "x na oklepaj 3 deljeno z 2 zaklepaj");
+  assert.equal(sl("x^(n-1) = 1"), "x na oklepaj n minus 1 zaklepaj je enako 1");
+  assert.doesNotMatch(sl("x^(2x)"), /kvadrat/);
+  // cel eksponent 2 ali 3 ostane kvadrat in kub, tudi v oklepaju
+  assert.equal(sl("x^2 + 1"), "x na kvadrat plus 1");
+  assert.equal(sl("x^(2) + x^(3)"), "x na kvadrat plus x na kub");
+  assert.equal(sl("x^3"), "x na kub");
+  assert.equal(sl("x^2,5"), "x na 2,5");
+  assert.equal(zaGlas("x^(2+1)", "en"), "x to the power of open bracket 2 plus 1 close bracket");
+  for (const j of ["sl", "en", "de", "hr", "it", "hu"]) assert.doesNotMatch(zaGlas("x^(2+1)", j), /undefined/, j);
+});
+
 test("deliZaBranje: brez praznih delov; velikost pisave v mejah", () => {
   assert.deepEqual(deliZaBranje([{ vir: "rokopis", besedilo: "  a + b  " }, { vir: "racun", besedilo: " " }, { vir: "namig", besedilo: null }]), [{ vir: "rokopis", besedilo: "a + b" }]);
   assert.ok(PISAVA.min < PISAVA.privzeto && PISAVA.privzeto < PISAVA.max);

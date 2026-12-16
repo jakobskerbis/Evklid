@@ -14,7 +14,7 @@
   "public/tipkovnica.js": 1804,
   "public/zvezek/evklid.js": 1751,
   "public/zvezek/stran.js": 1872,
-  "public/zvezek/zvezek.js": 2824,
+  "public/zvezek/zvezek.js": 2825,
   "scripts/meritve/meritev-zmogljivosti.mjs": 2516,
   "scripts/preveri-aplikacijo.cjs": 2648,
   "server/app.js": 2770,
@@ -24,6 +24,6 @@
   "test/accounts/accounts.test.js": 1551,
   "test/placila/stopnje-cene.test.js": 1582,
   "test/preverjanje/live-check.test.js": 1610,
-  "test/zvezek-brskalnik.test.js": 2961,
+  "test/zvezek-brskalnik.test.js": 3033,
   "test/zvezek-evklid.test.js": 2380
 }

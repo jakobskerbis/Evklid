@@ -866,7 +866,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const zTrakom = () => st.poteze.some((s) => s.o === "trak");
     const deli = () =>
       deliZaBranje(besedilaStrani(st, null, prepisi, imenaOznak)).filter(
-        (d) => !(d.vir === "rokopis" && zTrakom()) && (!skritiZapisi || ["jz", "rokopis", "tisk", "oznaka", "povezava"].includes(d.vir)),
+        // zastarel prepis (starejša različica strani) se ne pokaže in ne bere: do novega prepisa le stanje (pregled #1498)
+        (d) => !(d.vir === "rokopis" && (zTrakom() || rokopisZastarel())) && (!skritiZapisi || ["jz", "rokopis", "tisk", "oznaka", "povezava"].includes(d.vir)),
       );
     let velikost = velikostPisave();
     let ustavi = null;
