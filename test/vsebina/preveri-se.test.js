@@ -345,6 +345,8 @@ test("AUDIT-195: izraz, ki se začne s pravilnim številom (»−18 + 12«, »48
     // oklepaji s številom, besede s številom, LaTeX ukaz in nedokončan eksponent.
     [listi, ["48 ÷ 2", "48 ∙ 2", "48 • 2", "48 ✕ 2", "48 ⨯ 2", "48(2)", "48 (−3)", "48 krat 2", "48 plus 3", "48 \\cdot 2", "48 ₋ 3", "48 ˗ 3", "48 ➖ 3"]],
     [listi, ["48 cm · 3", "48 cm × 3", "48 cm*3", "48 cm / 3", "48 cm 3", "48 dm³ − 3", "48;3", "48 in 3", "48 ±3", "48 ~ 3", "48e", "48e+", "48 =", "48 x2", "48 m s -1"]],
+    // Števka kot potenca ne sme skriti odštevanja: le tik za znakom enote, za njo ne črka, ne za % ° € in okrajšavo.
+    [listi, ["30cm-3cm", "48 cm-3 cm", "30%-3%", "30€-3€", "30°-3°", "48 a.e.-3", "48 krat2", "48 plus3", "48 krat-3", "48 %2", "48-3", "48-krat 2"]],
   ];
   for (const [c, inputs] of bad)
     for (const s of inputs) {
@@ -355,6 +357,7 @@ test("AUDIT-195: izraz, ki se začne s pravilnim številom (»−18 + 12«, »48
     [minimum, ["-18", "−18", "–18", "‒18", "−18 cm", "-18 °C", "x = −18", "y=-18", "-1,8·10^1", "-1,8e1", "−18,0"]],
     [listi, ["48", "48 rastlin", "48 cm", "48 m/s", "48 km/h", "48 m²", "48 °C", "48 m s-1", "48 m·s^-1", "48 kg/m³", "48 %", "4,8·10^1", "4,8e1", "4.8e1", "4,8 × 10^1", "4,8 x 10^1", "48 xyz"]],
     [listi, ["48 krat", "48x", "48 x", "48×", "48 x-os", "48 kΩ", "48 µF", "48 mol/(L·s)", "48 J/(kg K)", "48 J kg-1 K-1", "48 m⁻²", "48 m^{-2}", "48 cm-3", "48 kg m s−2", "48 a.e.", "48 sv. let", "48 €", "48 ‰", "48 (štirideset)", "48 $\\mathrm{m^2}$", "48 $\\text{m}^2$", "48 Δt"]],
+    [listi, ["48-krat", "48-kratnik", "48 kmol-1", "48 mol L-1", "48 kg m^2 s^-2", "48 ℃", "48℉"]],
     [ph, ["pH = 2,30", "pH=2,3", "2,30", "2.3", "2,30 mol/L"]],
   ];
   for (const [c, inputs] of good)
