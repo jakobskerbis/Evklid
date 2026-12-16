@@ -115,7 +115,8 @@ export function vSympy(src, opts = {}) {
   // tisočice s presledkom (»50 000«) in decimalna vejica (»0,64«); »1,2,3« je seznam: ne
   if (/\d,\d+,\d/.test(s)) return null;
   // periodično decimalno število (»0,8(3)«) in pika kot ločilo tisočic (»1.000«): dvoumno
-  if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])/.test(s)) return null;
+  // tisočice s piko (»3.000«, tudi »3.000,00«) in angleški zapis (»1,000.00«) sta dvoumna: brez sodbe (49. pregled)
+  if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.])/.test(s) || /(?<![\d.,])\d{1,3}(?:,\d{3})+\.\d/.test(s)) return null;
   s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?!\d|[.,]\d{3}(?!\d))/g, (m) => m.replace(/[  ]/g, ""));
   s = s.replace(/(\d),(\d)/g, "$1.$2");
   if (/,/.test(s)) return null;
@@ -184,6 +185,9 @@ export function deliTrditev(text) {
     .replace(/[−–—]/g, "-")
     // oznaka pogoja (»pogoj: x > 1«, »D: x ≠ 0«, »definicijsko območje: …«): pogoj ni korak reševanja
     .replace(/(^|\n)[ \t]*(?:pogoj\p{L}*|D_?f?|def\p{L}*\.?(?:\s+območje)?|definicijsko\s+območje|domena)\s*:\s*/giu, "$1\u2063")
+    // okrajšave veznikov (»x = -6 oz. x = 4«, »x = 8 tj. x = -2«): pika ni konec stavka (49. pregled)
+    .replace(/(?<!\p{L})(?:oz|ozr|ozir)\.(?=\s)/giu, "oziroma")
+    .replace(/(?<!\p{L})tj\.(?=\s)/giu, "tj")
     .replace(/(?<=\S):\s+(?=\S)/g, "\n") // »najprej delim z 2: x^2 - …« (oznaka), ne »6 : 2«
     .replace(/(?<=[^\d\s])\.\s+|(?<=\d)\.\s+(?=\p{L})/gu, "\n") // konec stavka
     .replace(/[;!?]+/g, "\n")

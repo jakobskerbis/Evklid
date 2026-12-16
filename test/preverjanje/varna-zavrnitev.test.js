@@ -50,3 +50,14 @@ test("48. pregled: dve vrednosti z »ne«/»da«/»ali« nista ena trditev: brez
   // ena vrednost ostane zavrnjena
   assert.equal(vrsta(await kasneje("Izračunaj 12/18 + 1/6.", "Torej je 1.")), "napacno");
 });
+
+test("49. pregled: »oz.«/»tj.« med rešitvama, tisočice s piko, kratka perioda: brez lažne zavrnitve", { skip }, async () => {
+  const p = "Kakšen je tvoj odgovor?";
+  for (const [n, t] of [
+    ["Reši $x^2 + 2x - 24 = 0$.", "x = -6 oz. x = 4"], ["Reši enačbo |x - 3| = 5.", "x = 8 tj. x = -2"],
+    ["Izračunaj 500 · 16.", "8.000,00"], ["Izračunaj 75 · 40.", "3,000.00"],
+    ["Reši enačbo cos(2x) = 0.", "x = π/4 + kπ/2"], ["Reši enačbo sin(3x) = 0.", "x = k·60°"],
+  ]) assert.ok(!["napacno", "nepopolno"].includes(vrsta(await kasneje(n, t, p))), `${n} | ${t}`);
+  // napačna prva vrednost pred »oz.« se ne izgubi
+  assert.equal(vrsta(await kasneje("Reši $x^2 + 2x - 24 = 0$.", "x = 1 oz. x = 4", p)), "napacno");
+});
