@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-202
+**Naslednji prosti ID:** AUDIT-203
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -209,6 +209,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-199 | P2 | Grafični kalkulator, orodna vrstica | Pri privzeti širini plošče 380 px (`graph.css:21`) sta napisa »Primeri«/»Moji grafi« stisnjena na 6/11 px; z dvema drsnikoma vrstica seže 24 px čez ploščo in sredina gumba »Več« pade na graf (tudi pri 400 px še 4 px). Pri 360/370 px način z ikonami deluje (`graph.css:55`, `:62–72`). P2 le za primer z drsniki, sam napis P3. | POTRJENO | `a553e3b` | [ChatGPT](https://github.com/jakobskerbis/Evklid/pull/934#issuecomment-7708926507); Claude preveril 16. 12. na `a553e3b` (= živa različica); lastnik: seja kalkulatorja | – |
 | AUDIT-200 | P2 | NPZ 9, uradni datum | NPZ9 KEM/BIO/FIZ dobijo 24. 3. 2027 z oznako »uradni datum NPZ« (`exam-data-si.js:72–99`, `goal-data.js:44`, `:49`, `vadnica.js:865`), a ministrstvo (gov.si 1. 9. 2026) za 2026/27 KEM in BIO ni izbralo, FIZ velja le na dodeljenih šolah. MAT 1. 4. 2027 je pravilen. `poskusna-pola.test.js:137` zaklepa FIZ. | POTRJENO | `a553e3b` | [ChatGPT](https://github.com/jakobskerbis/Evklid/pull/934#issuecomment-7727875028); Claude preveril 16. 12. na `a553e3b` (= živa različica); lastnik: modul matura/NPZ | – |
 | AUDIT-201 | P2 | Pilot, poročilo o učinku | Ob »oba preizkusa (isti učenci) skupaj: 9« poročilo izpiše razliko +25 o. t. in interval, izračunana le na 5 parih A→B v zaprtem paketu (`pilot-ucinek.js:371–374` števci iz vseh, `:282–286`, `:317–325` povprečja; `pilot-naloge.js:414–415`, tudi `public/pilot-naloge.js:736–739`); uravnotežen izid ni označen kot nedostopen. Na vseh 9 bi bila razlika ≈ +3 o. t. Samo skrbniški pogled. | POTRJENO | `a553e3b` | [ChatGPT](https://github.com/jakobskerbis/Evklid/pull/934#issuecomment-7744605313); Claude preveril 16. 12. na `a553e3b` (= živa različica); lastnik: nit pilota | – |
+| AUDIT-202 | P2 | Račun, plačilo po preizkusu | Račun pri vsakem preizkusu izpiše »Preostanek preizkusa se ohrani: prvo plačilo bo šele po njegovem koncu« (`racun.js:135`, `sl.js:3567`), strežnik pa `trial_end` pošlje v Stripe le, če je do izteka več kot 49 ur (`poti-placila.js:80`, plačilna povezava `billing.js:676`); pri ≤ 49 urah se prvo plačilo zgodi takoj. Zdaj le Stripe v testnem načinu (0 plačnikov). Plačila → kartica j. | POTRJENO | `910a402` | [ChatGPT](https://github.com/jakobskerbis/Evklid/pull/934#issuecomment-7763399968); Claude preveril 16. 12. z branjem kode na `910a402` (pogoj odjemalca in strežnika), brez klica Stripe; lastnik: plačila/računi | – |
 
 ## Zgodovina statusov
 
@@ -379,3 +380,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 12. 12. 2026: AUDIT-189 do AUDIT-192 NOVO iz neodvisne ocene 12. 12. (j: »popravi napake iz poročila«). 189 koordinator B, 190 in 191 seja kalkulatorja, 192 seja UI/UX.
 - 12. 12. 2026: AUDIT-190 NOVO → V IZVEDBI (PR #1489, seja kalkulatorja).
 - 16. 12. 2026: AUDIT-193 do AUDIT-201 NOVO → POTRJENO (ChatGPT 13.–15. 12. na `36f9b99`/`a553e3b`; Claude ponovil vseh 9 na `a553e3b` = živa različica, z dejansko kodo in nadomestki). AUDIT-078 dopolnjen (ponovni pregled 13. 12., še nepopravljen, nova primera ML/Ml in pA). Glava »Naslednji prosti ID« 193 → 202.
+- 16. 12. 2026: AUDIT-202 NOVO → POTRJENO (ChatGPT na `910a402`; obljuba o ohranjenem preizkusu ne upošteva praga 49 ur na strežniku). Glava »Naslednji prosti ID« 202 → 203.
