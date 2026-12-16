@@ -906,6 +906,16 @@ test("43. pregled: inštruktorjevo vprašanje zunaj zaprtega besednjaka (drug je
   assert.equal((await kasneje("Reši enačbo 2x + 3 = 11.", "x = 5", "Prenesi $3$ na desno stran."))?.verdict?.wrong, true);
 });
 
+test("46. pregled: namig ali ukaz za en člen sestavljene naloge, več vmesnih vrednosti: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Izračunaj |3 - 4i| + 2.", "5", "Uporabi obrazec za absolutno vrednost."], ["Izračunaj 12/18 + 1/6.", "2/3", "Okrajšaj ulomek."],
+    ["Poenostavi (x^2 + x)/x + 2x.", "x + 1", "Izpostavi x."], ["Izračunaj 2 tg 45°.", "1", "Koliko je tangens?"], ["Izračunaj 2 log_3 9 - 1.", "2", "Izračunaj vrednost logaritma."],
+    ["Izračunaj ∫ (3x^2 + 2x) dx.", "x^3 + C", "Integriraj potenco."], ["Odvajaj f(x) = x^2 sin x + 3x.", "2x sin x + x^2 cos x", "Uporabi pravilo za odvod produkta."],
+    ["Izračunaj 3/4 + 1/6.", "$\\frac{9}{12}$ in $\\frac{2}{12}$", "Kaj dobiš?"], ["Izračunaj 3/4 + 1/6.", "9/12 oziroma 2/12", "Kaj dobiš?"]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Odvajaj f(x) = 5x^3 - 2x + 7", "f'(x) = 15x^2 - 2 + 7", "Odvajaj člen za členom."))?.verdict?.wrong, true);
+  assert.equal((await kasneje("Izračunaj 12/18 + 1/6.", "1", "Kaj dobiš?"))?.verdict?.wrong, true);
+});
+
 test("45. pregled: matematika inštruktorja zunaj $…$, ukaz za podoperacijo, odvod odvoda: brez sodbe", { skip }, async () => {
   for (const [n, t, p] of [["Izračunaj √64 + 2^3.", "8", "Koliko je \\(\\sqrt{64}\\)?"], ["Reši enačbo x^2 - 5x + 6 = 0.", "x = 3", "Koliko je x₁?"],
     ["Reši enačbo x^2 - 5x + 6 = 0.", "x = 3", "Kaj dobiš z »+«?"], ["Reši enačbo 2x + 6 = 0.", "x = 3", "Reši 2x = 6."],

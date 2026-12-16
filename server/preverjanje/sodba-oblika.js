@@ -420,9 +420,45 @@ const NEVARNE_V_VPRASANJU = /^(?:velja|veljati|mora|moraš|absolutn\p{L}*|konjug
 // ker vprašanja po delu ali drugi enačbi beremo le v $…$ (45. pregled)
 export const matematikaZunaj = (t) => /[0-9=+\-−/^√∛²³¹⁰-⁹₀-₉₊₋½⅓⅔¼¾⅛π°∫∑∏≤≥<>±·×÷\\|]/u.test(String(t || "").replace(/\$\$[^$]*\$\$|\$[^$]*\$/g, " "));
 // Več vrednosti brez enačaja pri nalogi brez enačbe (»9/12 in 2/12« pri »Izračunaj 3/4 + 1/6«): vmesni korak, ne odgovor (45. pregled)
-export const vecVrednosti = (text, naloga) => !/[=<>≤≥]|reši|ničl|rešitv/iu.test(String(naloga || "")) && !/[=<>≤≥]/.test(String(text || "")) &&
-  /\d[^,;]*?(?:\s+(?:in|ter|pa)\s+|,\s+|;\s*)[^,;]*?\d/iu.test(String(text || "")) &&
-  (String(text || "").match(/\p{L}{2,}/gu) || []).every((w) => /^(?:in|ter|pa)$/iu.test(w));
+export const vecVrednosti = (text, naloga) => {
+  const t = izTeX(String(text || "")).replace(/\$/g, " ");
+  return !/[=<>≤≥]|reši|ničl|rešitv/iu.test(String(naloga || "")) && !/[=<>≤≥]/.test(t) &&
+    (/\d[^,;]*?(?:\s+(?:in|ter|pa|oziroma|ozr|ali|nato|potem)\s+|,\s+|;\s*|\s*[→⇒]\s*|\s*\n\s*)[^,;]*?\d/iu.test(t) || /\d\s*\/\s*\d+(?:,|\s+\/\s+)\d+\s*\//.test(t)) &&
+    (t.match(/\p{L}{2,}/gu) || []).every((w) => /^(?:in|ter|pa|oziroma|ozr|ali|nato|potem|prv\p{L}*|drug\p{L}*|dobim|dobimo|je|sta)$/iu.test(w));
+};
+// Sestavljena računska naloga (vsota ali razlika več členov, koeficient pred funkcijo, oklepajem ali |…|: »|3 - 4i| + 2«,
+// »2 tg 45°«, »12/18 + 1/6«, »∫ (3x^2 + 2x) dx«, »f(x) = x^2 sin x + 3x«): namig ali ukaz inštruktorja je lahko za en člen,
+// zato sodimo le po splošnem vprašanju (46. pregled)
+export function sestavljena(besedilo) {
+  let t = izTeX(String(besedilo || "")).replace(/\$/g, " ");
+  const f = /(?:^|[^<>≤≥=])\b[a-z]\s*\(\s*x\s*\)\s*=\s*([^.;]+)/u.exec(t);
+  t = f ? f[1] : t.replace(/^\s*(?:(?!(?:tg|tan|sin|cos|ctg|cot|ln|lg|log)(?!\p{L}))\p{L}{2,}[\s:,]*)+/u, "");
+  t = t.replace(/∫(?:_\S+\s*\^?\S*)?/g, " ").replace(/\bd[x-z]\b/g, " ").replace(/^\s*od\s+\S+\s+do\s+\S+/u, " ").replace(/[.\s]+$/u, "").trim();
+  for (let i = 0, g = 0; t[0] === "(" && i < t.length; i++) {
+    g += t[i] === "(" ? 1 : t[i] === ")" ? -1 : 0;
+    if (g === 0) { if (i === t.length - 1) { t = t.slice(1, -1).trim(); i = -1; } else break; }
+  }
+  if (/^-?\d+(?:[.,]\d+)?\s*(?:\|[^|]*\||(?:tg|tan|sin|cos|ctg|ln|lg|log\S*)\s*\S+|√\s*\S+|\([^()]*\))$/u.test(t)) return true;
+  // vsota ali razlika, dve ali več računskih operacij (»12/18 · 3/4«, »(1+i)/(1-i) · 2«) ali |…| ob čem drugem (»|3-4i| · 2«, »|3-4i|^2«)
+  let g = 0, abs = false, prej = false, ops = 0;
+  for (const c of t) {
+    if (c === "(" || c === "[" || c === "{") g++;
+    else if (c === ")" || c === "]" || c === "}") g--;
+    else if (c === "|") abs = !abs;
+    else if (/[+\-−]/.test(c) && g === 0 && !abs && prej) return true;
+    else if (/[*/·:×÷]/.test(c) && g === 0 && !abs) ops++;
+    if (!/\s/.test(c)) prej = !/[+\-−*/^·:×÷(]/.test(c);
+  }
+  return ops >= 2 || /[*·:×÷]/.test(t.replace(/\([^()]*\)/g, "")) || (/\|/.test(t) && !/^\|[^|]*\|$/.test(t));
+}
+// Splošno vprašanje: le nevtralne besede, besede naloge in imena cele naloge (»Zapiši odvod.«, »Kako zdaj izračunaš določeni
+// integral?«, »Odvajaj člen za členom.«)
+const CELOTA = /^(?:zapiši|zapišeš|odvod|odvoda|integral|določen\p{L}*|nedoločen\p{L}*|izraz|izraza|vrednost)$/iu;
+export const splosenTutor = (t, besediloNaloge) => {
+  const nal = new Set((izTeX(String(besediloNaloge || "")).match(/\p{L}+/gu) || []).map((w) => w.toLowerCase()));
+  const r = String(t || "").replace(/\$[^$]*\$/g, " ").replace(/člen\p{L}*\s+za\s+člen\p{L}*/giu, " ");
+  return !matematikaZunaj(t) && (r.match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || nal.has(w.toLowerCase()) || CELOTA.test(w));
+};
 // Ukaz za podoperacijo (»Zmnoži ulomka.«, »Izračunaj absolutno vrednost.«, »Odvajaj odvod.«): le del računa, razen če je beseda
 // v nalogi (45. pregled)
 const PODOPERACIJA = /^(?:zmnož\p{L}*|množ\p{L}*|pomnož\p{L}*|sešte\p{L}*|seštej|odšte\p{L}*|odštej|prište\p{L}*|prištej|absolutn\p{L}*|konjugiran\p{L}*|vsot\p{L}*|razlik\p{L}*)$/iu;
@@ -434,7 +470,7 @@ export function podoperacija(t, besediloNaloge) {
   const zmnozek = celZmnozek(String(t || ""), besediloNaloge);
   return /odvod\p{L}*\s+odvod|odvaj\p{L}*\s+odvod/iu.test(String(t)) || (String(t || "").replace(/\$[^$]*\$/g, " ").match(/\p{L}+/gu) || [])
     .some((w) => PODOPERACIJA.test(w) && !nal.has(w.toLowerCase()) && !(zmnozek && /^(?:zmnož|množ|pomnož)/iu.test(w)) &&
-      !(/^absolutn/iu.test(w) && /\|/.test(besediloNaloge)) && !(/^konjugiran/iu.test(w) && /[/÷:]/.test(besediloNaloge)));
+      !(/^absolutn/iu.test(w) && /\|/.test(besediloNaloge)) && !(/^konjugiran/iu.test(w) && /[/÷]|[\d)]\s*:\s*[\d(]/.test(besediloNaloge)));
 }
 export function zaprtTutor(t, besediloNaloge) {
   if (matematikaZunaj(t) || /odvod\p{L}*\s+odvod|odvaj\p{L}*\s+odvod/iu.test(String(t))) return false;
