@@ -2867,3 +2867,167 @@ test("več oblik (funkcija 21): zadrži za ravno naredi elipso, mnogokotnik in p
     }
   });
 });
+
+test("bralnik strani (pregled #1498): zastarel prepis rokopisa se ne pokaže in ne bere; nov prepis se prebere", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Branje" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const pz = (x, y) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2, 60, 30, 3] });
+    const predmeti = [{ vrsta: "namig", id: "n1", x: 100, y: 300, vnos: "Tipkano ostane.", c: 1, v: 20, w: 300 }];
+    const r = await a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [pz(30, 30), pz(60, 30), pz(90, 30)], predmeti, pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } });
+    assert.equal(r.status, 200);
+    const razlicica = r.body.razlicica;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      // prepis prejšnje različice (x = 2); nov prepis čaka, dokler ga test ne spusti
+      await p.route(`**/zvezek/${z.id}/prepisi`, (rt) => rt.fulfill({ json: { prepisi: [{ sid: s.id, razlicica: razlicica - 1, besedilo: "x = 2" }] } }));
+      let spusti;
+      const nov = new Promise((ok) => (spusti = ok));
+      await p.route("**/zvezek/prepis", async (rt) => rt.fulfill({ json: await nov }));
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await p.evaluate(() => {
+        window.__izreceno = [];
+        const ss = {
+          getVoices: () => [{ lang: "sl-SI", name: "Test", localService: true }],
+          addEventListener() {},
+          removeEventListener() {},
+          cancel() {},
+          speak(u) {
+            window.__izreceno.push(u.text);
+            setTimeout(() => (u.onstart?.(), u.onend?.()), 10);
+          },
+        };
+        Object.defineProperty(window, "speechSynthesis", { value: ss, configurable: true });
+        window.SpeechSynthesisUtterance = class {
+          constructor(text) {
+            this.text = text;
+          }
+        };
+      });
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForTimeout(450);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator('.zv-moznosti-okence [data-akcija="beri"]').click();
+      const okno = p.locator(".zv-bralnik-okence");
+      await okno.waitFor();
+      const besedilo = okno.locator(".zv-bralnik-besedilo");
+      await p.waitForFunction(() => /Berem rokopis/.test(document.querySelector(".zv-bralnik-stanje")?.textContent || ""), null, { timeout: 5000 });
+      await p.waitForTimeout(300); // seznam prepisov (star) je naložen
+      assert.deepEqual(await besedilo.locator(".zv-bralnik-vir").allTextContents(), ["Namig"], "star prepis ni prikazan");
+      assert.doesNotMatch(await besedilo.textContent(), /x = 2/);
+      await okno.locator('[data-bralnik="glas"]').click();
+      await p.waitForFunction(() => window.__izreceno.length === 1, null, { timeout: 5000 });
+      assert.deepEqual(await p.evaluate(() => window.__izreceno), ["Tipkano ostane."]);
+      await p.waitForFunction(() => document.querySelector('[data-bralnik="glas"]')?.textContent.trim() === "Preberi na glas", null, { timeout: 5000 });
+      // prepis te različice prispe: bralnik ga pokaže in prebere
+      spusti({ besedilo: "x = 3", razlicica });
+      await p.waitForFunction(() => /x = 3/.test(document.querySelector(".zv-bralnik-besedilo")?.textContent || ""), null, { timeout: 5000 });
+      assert.doesNotMatch(await okno.locator(".zv-bralnik-stanje").textContent(), /Berem rokopis/);
+      await okno.locator('[data-bralnik="glas"]').click();
+      await p.waitForFunction(() => window.__izreceno.length >= 3, null, { timeout: 5000 });
+      const drugic = (await p.evaluate(() => window.__izreceno)).slice(1);
+      assert.ok(drugic.includes("x je enako 3"), JSON.stringify(drugic));
+      assert.ok(!drugic.some((x) => /enako 2/.test(x)), JSON.stringify(drugic));
+      await okno.locator('button[value="ok"]').click();
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+test("bralnik strani (ideja 40): možnosti strani → Preberi stran: velika pisava (ostane na napravi), branje na glas z besedami za matematiko", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Branje" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const predmeti = [
+      { vrsta: "racun", id: "r1", x: 100, y: 200, vnos: "x^2 - 4 = 0", c: 1, v: 28 },
+      { vrsta: "namig", id: "n1", x: 100, y: 300, vnos: "Pomisli na razliko kvadratov.", c: 1, v: 20, w: 300 },
+    ];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti, pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // govor brskalnika: zapomni si izgovorjeno (brez zvoka)
+      await p.evaluate(() => {
+        window.__izreceno = [];
+        // kot Chrome: cancel() sproži onerror »interrupted« na izgovoru, ki teče
+        let tece = null;
+        const ss = {
+          getVoices: () => [{ lang: "sl-SI", name: "Test", localService: true }],
+          addEventListener() {},
+          removeEventListener() {},
+          cancel() {
+            const u = tece;
+            tece = null;
+            u?.onerror?.({ error: "interrupted" });
+          },
+          speak(u) {
+            window.__izreceno.push({ besedilo: u.text, jezik: u.lang });
+            tece = u;
+            setTimeout(() => tece === u && (u.onstart?.(), setTimeout(() => tece === u && ((tece = null), u.onend?.()), window.__trajanje || 30)), 10);
+          },
+        };
+        Object.defineProperty(window, "speechSynthesis", { value: ss, configurable: true });
+        window.SpeechSynthesisUtterance = class {
+          constructor(text) {
+            this.text = text;
+          }
+        };
+      });
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.waitForTimeout(450);
+      await p.locator('.zv-slicica[data-i="0"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await p.locator('.zv-moznosti-okence [data-akcija="beri"]').click();
+      const okno = p.locator(".zv-bralnik-okence");
+      await okno.waitFor();
+      const besedilo = okno.locator(".zv-bralnik-besedilo");
+      assert.deepEqual(await besedilo.locator(".zv-bralnik-vir").allTextContents(), ["Račun", "Namig"]);
+      assert.match(await besedilo.locator("p").nth(1).textContent(), /Pomisli na razliko kvadratov\./);
+      // račun kot formula (KaTeX), za bralnik zaslona zapis
+      await besedilo.locator(".katex").first().waitFor({ timeout: 10000 });
+      // KaTeX z MathML (bralnik zaslona prebere formulo)
+      assert.equal(await besedilo.locator('[data-k="0"] .katex-mathml').count(), 1);
+      assert.equal(await besedilo.evaluate((x) => x.style.fontSize), "26px");
+      await okno.locator('[data-bralnik="vec"]').click();
+      await okno.locator('[data-bralnik="vec"]').click();
+      assert.equal(await besedilo.evaluate((x) => x.style.fontSize), "34px");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/71-bralnik.png` });
+      await okno.locator('[data-bralnik="glas"]').click();
+      await p.waitForFunction(() => window.__izreceno.length === 2, null, { timeout: 5000 });
+      assert.deepEqual(await p.evaluate(() => window.__izreceno), [
+        { besedilo: "x na kvadrat minus 4 je enako 0", jezik: "sl-SI" },
+        { besedilo: "Pomisli na razliko kvadratov.", jezik: "sl-SI" },
+      ]);
+      // po koncu je gumb spet »Preberi na glas«
+      await p.waitForFunction(() => document.querySelector('[data-bralnik="glas"]')?.textContent.trim() === "Preberi na glas", null, { timeout: 5000 });
+      // dvojni dotik: drugi ustavi; branje ne teče naprej (tudi ne po zaprtju) in ne začne drugič
+      await p.evaluate(() => (window.__trajanje = 2000));
+      await okno.locator('[data-bralnik="glas"]').click();
+      await okno.locator('[data-bralnik="glas"]').click();
+      await p.waitForTimeout(300);
+      assert.equal(await p.evaluate(() => window.__izreceno.length), 3, "po ustavitvi nič več");
+      assert.equal(await okno.locator('[data-bralnik="glas"]').textContent(), "Preberi na glas");
+      assert.equal(await besedilo.locator("p[aria-current]").count(), 0);
+      // orodja ostanejo na zaslonu, pomika se le besedilo
+      const orodja = await okno.locator(".zv-bralnik-orodja").boundingBox();
+      assert.ok(orodja.y >= 0, "orodja vidna");
+      await okno.locator('button[value="ok"]').click();
+      // velikost pisave ostane na napravi
+      assert.equal(await p.evaluate(() => localStorage.getItem("evklid.zvezek.bralnik")), "34");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
