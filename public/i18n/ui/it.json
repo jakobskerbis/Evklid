@@ -834,7 +834,7 @@
   "pi.ungradedChoice": "Per gli esercizi a scelta valuta solo quelli scelti; quelli non valutati non contano.",
   "pi.choiceRule": "Per gli esercizi a scelta, segna quelli che contano (Conta esercizio). I posti senza segno vengono occupati dai primi valutati nell'ordine della prova, quindi anche uno 0 inserito in un altro esercizio può sostituirne uno.",
   "pi.notCounted": "Questi esercizi a scelta non contano: {tasks}.",
-  "pi.notCountedHow": "Per far contare un altro esercizio, segnalo con Conta esercizio.",
+  "pi.notCountedHow": "Per far contare un altro esercizio, segnalalo con Conta esercizio.",
   "pi.openTasks": "Esercizi a scelta non risolti: {n} (0 punti).",
   "pi.chooseMax": "Hai già segnato il massimo ({n}); togli prima il segno da un altro esercizio.",
   "pi.countTask": "Conta esercizio {task}",
