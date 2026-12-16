@@ -421,6 +421,7 @@ export const SIM_TOPICS = {
   "FIZ-SS-1/newtonovi-zakoni": [["klada", "Sila, masa in pospešek", { mode: "newton" }], ["klanec", "Sile na klancu", { mode: "newton" }], ["lab-newton2", "Laboratorij: drugi Newtonov zakon"]],
   "FIZ-SS-1/trenje": ["klanec", "Trenje na klancu", { mode: "trenje" }],
   "FIZ-SS-1/gibalna-kolicina": ["trki", "Trki in gibalna količina"],
+  "FIZ-SS-1/prozni-trki-in-trki-v-ravnini": ["trki", "Prožni trk: hitrosti in kinetična energija"],
   "FIZ-SS-1/delo-in-moc": ["delo", "Delo in moč", { mode: "moc" }],
   "FIZ-SS-1/energija": ["skejt", "Ohranitev mehanske energije"],
   "FIZ-SS-1/tlak-in-vzgon": [["tlak", "Hidrostatični tlak", { mode: "hidro" }], ["gostota", "Vzgon in Arhimedov zakon", { mode: "vzgon" }], ["lab-tlak", "Laboratorij: hidrostatični tlak in manometer"], ["lab-vzgon", "Laboratorij: Arhimedov zakon s silomerom"]],

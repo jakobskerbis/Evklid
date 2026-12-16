@@ -17,7 +17,7 @@ Vir: *Predmetni izpitni katalog za splošno maturo – fizika* (DIC/RIC, izvirni
 
 ## Povzetek pokritosti
 
-Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 232 (98,7 %), delno: 2 (0,9 %), manjka: 1 (0,4 %), snov OŠ: 0. Od tega z zvezdico: 77 točk (da 75, delno 1, manjka 1, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 157, delno 1, manjka 0, OŠ 0). Stanje po novi lekciji F7 `FIZ-SS-2/elektricno-polje-in-prevodniki` (16. 12. 2026; pred njo da 226, delno 5, manjka 1, OŠ 3), po novi lekciji F16 `FIZ-SS-3/zrcala-in-oko` (16. 12. 2026; pred njo da 222, delno 9, manjka 1, OŠ 3), po novi lekciji F5 `FIZ-SS-2/kineticna-teorija-plinov` (11. 12. 2026; pred njo da 216, delno 14, manjka 2, OŠ 3) in po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
+Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 235 (100 %), delno: 0, manjka: 0, snov OŠ: 0. Od tega z zvezdico: 77 točk (da 77, delno 0, manjka 0, OŠ 0). Brez zvezdice (pola 1 in pola 2): 158 točk (da 158, delno 0, manjka 0, OŠ 0). Stanje po novi lekciji F4 `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` (16. 12. 2026; pred njo da 232, delno 2, manjka 1, OŠ 0), po novi lekciji F7 `FIZ-SS-2/elektricno-polje-in-prevodniki` (16. 12. 2026; pred njo da 226, delno 5, manjka 1, OŠ 3), po novi lekciji F16 `FIZ-SS-3/zrcala-in-oko` (16. 12. 2026; pred njo da 222, delno 9, manjka 1, OŠ 3), po novi lekciji F5 `FIZ-SS-2/kineticna-teorija-plinov` (11. 12. 2026; pred njo da 216, delno 14, manjka 2, OŠ 3) in po vseh 16 dopolnitvah obstoječih lekcij, F1–F3, F6, F8–F15 in F17–F20 (10. 12. 2026; pred njimi da 190, delno 36, manjka 3, OŠ 6). Ob prvi oceni (25. 11. 2026, 42 lekcij): da 170 (72,3 %), delno 48, manjka 11, OŠ 6; z zvezdico 41 / 29 / 7 / 0, brez zvezdice 129 / 19 / 4 / 6.
 
 | Sklop | Točk | da | delno | manjka | OŠ | Z zvezdico (da / delno / manjka) |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 232 (98,7 %), de
 | 4.2 Premo in krivo gibanje | 18 | 18 | 0 | 0 | 0 | 6 (6 / 0 / 0) |
 | 4.3 Sila in navor | 15 | 15 | 0 | 0 | 0 | 3 (3 / 0 / 0) |
 | 4.4 Newtonovi zakoni in gravitacija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| 4.5 Izrek o gibalni količini | 6 | 3 | 2 | 1 | 0 | 2 (0 / 1 / 1) |
+| 4.5 Izrek o gibalni količini | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.6 Delo in energija | 8 | 8 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
 | 4.7 Tekočine | 3 | 3 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.8 Temperatura | 9 | 9 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
@@ -40,19 +40,15 @@ Točk (preverjanih pojmov in konceptov): 235. Pokrito (»da«): 232 (98,7 %), de
 | 4.17 Atom | 11 | 11 | 0 | 0 | 0 | 1 (1 / 0 / 0) |
 | 4.18 Atomsko jedro | 16 | 16 | 0 | 0 | 0 | 7 (7 / 0 / 0) |
 | 4.19 Astronomija | 6 | 6 | 0 | 0 | 0 | 2 (2 / 0 / 0) |
-| **Skupaj** | **235** | **232** | **2** | **1** | **0** | **77 (75 / 1 / 1)** |
+| **Skupaj** | **235** | **235** | **0** | **0** | **0** | **77 (77 / 0 / 0)** |
 
-Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 sklope 4.13, 4.14 in 4.15, nova lekcija F5 (11. 12. 2026) sklopa 4.9 in 4.17, nova lekcija F16 (16. 12. 2026) sklop 4.16, nova lekcija F7 (16. 12. 2026) pa sklop 4.10. Odprt je le še sklop 4.5 Izrek o gibalni količini (da 3 od 6); vse preostale točke pokriva nova lekcija F4. Vse točke brez zvezdice so vsaj delno pokrite (»manjka« 0).
+Nove lekcije so zaprle sklope 4.1 (merjenje), 4.15 (razen Machovega stožca) in večino 4.14 in 4.18; dopolnitve F1, F2, F3, F6, F8 in F9 so zaprle še sklope 4.3, 4.4 in 4.11, dopolnitve F17–F20 sklopa 4.18 in 4.19, dopolnitve F10–F12 sklop 4.12, dopolnitve F13–F15 sklope 4.13, 4.14 in 4.15, nova lekcija F5 (11. 12. 2026) sklopa 4.9 in 4.17, nova lekcija F16 (16. 12. 2026) sklop 4.16, nova lekcija F7 (16. 12. 2026) sklop 4.10, nova lekcija F4 (16. 12. 2026) pa še zadnji odprti sklop 4.5. Vse točke so »da«.
 
 ### Manjka
 
 Brez zvezdice: nobena (od 10. 12. 2026; prej 14.5.2, 15.3.2, 15.4.3, 18.4.5).
 
-Z zvezdico (samo izpitna pola 2):
-
-- 5.2.4\* Izrek o gibalni količini v dveh dimenzijah.
-
-(15.7.3\* Machov stožec je od 10. 12. 2026 »da« v `FIZ-SS-3/zvok`, 9.1.7\* Specifična toplota pri stalnem tlaku in stalni prostornini od 11. 12. 2026 v `FIZ-SS-2/kineticna-teorija-plinov`.)
+Z zvezdico: nobena (od 16. 12. 2026). (5.2.4\* Izrek o gibalni količini v dveh dimenzijah je od 16. 12. 2026 »da« v `FIZ-SS-1/prozni-trki-in-trki-v-ravnini`; 15.7.3\* Machov stožec je od 10. 12. 2026 »da« v `FIZ-SS-3/zvok`, 9.1.7\* Specifična toplota pri stalnem tlaku in stalni prostornini od 11. 12. 2026 v `FIZ-SS-2/kineticna-teorija-plinov`.)
 
 ### Samo snov OŠ
 
@@ -60,7 +56,7 @@ Nobena (od 16. 12. 2026). (10.1.2 Prevodniki in izolatorji, 10.1.3 Elektroskop i
 
 ### Delno (po številkah)
 
-Brez zvezdice: 5.1.1. Z zvezdico: 5.2.3. (10.2.5, 10.3.3 in 10.3.4 so od 16. 12. 2026 »da« v `FIZ-SS-2/elektricno-polje-in-prevodniki`; 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«; 9.1.6, 9.4.1, 9.4.2, 17.1.1 in 17.1.2 od 11. 12. 2026; 16.4.1, 16.4.2, 16.4.3 in 16.4.4 od 16. 12. 2026.) Kaj točno manjka, pove opomba v preglednici sklopa.
+Nobena (od 16. 12. 2026). (5.1.1 in 5.2.3\* sta od 16. 12. 2026 »da« v `FIZ-SS-1/prozni-trki-in-trki-v-ravnini`; 10.2.5, 10.3.3 in 10.3.4 so od 16. 12. 2026 »da« v `FIZ-SS-2/elektricno-polje-in-prevodniki`; 13.1.5, 13.3.1, 13.4.1, 14.1.4, 14.1.5, 14.2.3 in 14.3.2 so od 10. 12. 2026 »da«; 9.1.6, 9.4.1, 9.4.2, 17.1.1 in 17.1.2 od 11. 12. 2026; 16.4.1, 16.4.2, 16.4.3 in 16.4.4 od 16. 12. 2026.)
 
 
 ## Po sklopih
@@ -139,12 +135,12 @@ Brez zvezdice: 5.1.1. Z zvezdico: 5.2.3. (10.2.5, 10.3.3 in 10.3.4 so od 16. 12.
 
 | Točka | Pojem ali koncept (kataloga) | * | Lekcija | Pokritost |
 |---|---|---|---|---|
-| 5.1.1 | Sunek sile v vektorski obliki | | `FIZ-SS-1/gibalna-kolicina` | delno – izrek le v eni dimenziji s predznaki; vektorska sprememba gibalne količine (poševni odboj od stene) ni prikazana |
+| 5.1.1 | Sunek sile v vektorski obliki | | `FIZ-SS-1/gibalna-kolicina`, `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | da – F⃗Δt = Δp⃗, poševni odboj žogice od stene (komponenti, trikotnik Δp⃗ = p⃗′ − p⃗, Primer 1), vprašanje s smerjo Δp⃗ na risbi (16. 12. 2026) |
 | 5.1.2 | Gibalna količina v vektorski obliki | | `FIZ-SS-1/gibalna-kolicina` | da |
 | 5.2.1 | Izrek o gibalni količini v eni dimenziji | | `FIZ-SS-1/gibalna-kolicina` | da |
 | 5.2.2 | Neprožni trki in odrivi dveh teles v eni dimenziji | | `FIZ-SS-1/gibalna-kolicina`, `FIZ-SS-1/newtonovi-zakoni` | da – sokol in grivar, ribič in čoln, drsalca |
-| 5.2.3 | Prožni trki | * | `FIZ-SS-1/gibalna-kolicina` | delno – le opis (enaka hitrost razmikanja); ohranitev kinetične energije in izračun hitrosti po trku manjkata (rešeno le v tekmovalni `FIZ-TEK-SS/gibalna-kolicina-in-trki`) |
-| 5.2.4 | Izrek o gibalni količini v dveh dimenzijah | * | – | manjka |
+| 5.2.3 | Prožni trki | * | `FIZ-SS-1/gibalna-kolicina`, `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | da – ohranitev gibalne količine in kinetične energije, v₁ − v₂ = v₂′ − v₁′ z izpeljavo, posebni primeri (enaki masi, stena, težko v lahko), primerjava z neprožnim trkom, Primer 2 (obe hitrosti po trku), dve vprašanji (16. 12. 2026) |
+| 5.2.4 | Izrek o gibalni količini v dveh dimenzijah | * | `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | da – ohranitev po komponentah x in y, Primer 3 (kovanca, trikotnik gibalnih količin), Primer 4 (trk na križišču, obratna naloga), dve vprašanji (16. 12. 2026) |
 
 ### 4.6 Delo in energija
 
@@ -420,7 +416,7 @@ Povzetek (10. 12. 2026): 62 vaj; da 23, delno 26, ne 13 (ob prvi oceni da 23, de
 | Mehanika | Vodoravni met | `FIZ-SS-1/vektorji-v-kinematiki` | da |
 | Mehanika | ∆ Vrtenje: frekvenca, obodna hitrost, obhodni čas | `FIZ-SS-2/enakomerno-krozenje` | delno – teorija in simulacija |
 | Mehanika | ∆ Gibanje pod vplivom stalne sile | `FIZ-SS-1/newtonovi-zakoni` | da – voziček, graf a(F) |
-| Mehanika | ∆ Neprožni in prožni trk | `FIZ-SS-1/gibalna-kolicina` | delno – prožni trk le kvalitativno |
+| Mehanika | ∆ Neprožni in prožni trk | `FIZ-SS-1/gibalna-kolicina`, `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | delno – prožni trk računsko, tabela izmerjenih hitrosti drsnikov na zračni drči s preverjanjem ohranitve gibalne količine in kinetične energije (16. 12. 2026); metoda merjenja hitrosti ne |
 | Mehanika | ∆ Ohranitev gibalne količine | `FIZ-SS-1/gibalna-kolicina` | da |
 | Termodinamika | Temperaturna razteznost | `FIZ-SS-2/temperatura-in-raztezanje` | da |
 | Termodinamika | Joulov poskus | – | ne |
@@ -480,7 +476,7 @@ Enačbe s priloge, ki jih nobena lekcija ne uporablja ali jih lekcije pišejo dr
 | n = m/M = N/N_A | `FIZ-SS-2/plinska-enacba`, `FIZ-SS-2/kineticna-teorija-plinov` | Urejeno (11. 12. 2026): `FIZ-SS-2/kineticna-teorija-plinov` računa N = mN_A/M s kilomoli (točka 1, Primer 1, vprašanje); `FIZ-SS-2/plinska-enacba` ima n = m/M = N/N_A v bloku »Kilomoli, kot na prilogi«. |
 | W_k = 3kT/2 | `FIZ-SS-2/kineticna-teorija-plinov` | Urejeno (11. 12. 2026): W̄_k = 3kT/2 z Boltzmannovo konstanto k kot na prilogi (točka 3, Primer 2, vprašanje); `FIZ-SS-2/plinska-enacba` ima pV = Nk_BT (oznaka k_B) v »Drugače«. |
 | Q = qm | `FIZ-SS-2/notranja-energija-in-toplota` | Urejeno (10. 12. 2026): sežigna toplota Q = qm (točka 8, Primer 5); talilno in izparilno toploto lekcija piše z q_t in q_i. |
-| G = mv, FΔt = ΔG | `FIZ-SS-1/gibalna-kolicina` | Lekcija piše p; oznako G le omeni. |
+| G = mv, FΔt = ΔG | `FIZ-SS-1/gibalna-kolicina`, `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | Lekciji pišeta p (vektorsko F⃗Δt = Δp⃗ v `FIZ-SS-1/prozni-trki-in-trki-v-ravnini`); oznako G omeni `FIZ-SS-1/gibalna-kolicina`. |
 | F = k_t F_n | `FIZ-SS-1/trenje` | Lekcija: F_tr = k_tr F_p. |
 | R = ζl/S | `FIZ-SS-2/elektricni-tok` | Urejeno (10. 12. 2026): lekcija piše ζ kot priloga (točka 7, Primer 5, »Drugače«). |
 | P = λSΔT/Δl | `FIZ-SS-2/prevajanje-toplote-in-sevanje` | Lekcija označi debelino plasti z d namesto Δl; enakovredno. |
@@ -580,12 +576,12 @@ Skupaj 16 dopolnitev, 26 točk; opravljenih vseh 16 (10. 12. 2026: 26 točk, od 
 
 | Paket | Pot | Naslov | Postavke | Vsebina | Zdaj | V »da« |
 |---|---|---|---|---|---|---|
-| F4 | `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | *Prožni trki in trki v ravnini* | 5.1.1, 5.2.3\*, 5.2.4\* | Vektorski sunek (poševni odboj), prožni trk z ohranitvijo kinetične energije, trk v ravnini. | 2 delno, 1 manjka | 3 (z \* 2) |
+| F4 | `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` | *Prožni trki in trki v ravnini* | 5.1.1, 5.2.3\*, 5.2.4\* | Vektorski sunek (poševni odboj), prožni trk z ohranitvijo kinetične energije, trk v ravnini. Opravljeno 16. 12. 2026 (naslov teme v učnem načrtu: »Prožni trki in trki v ravnini«, za »Gibalna količina«). | 2 delno, 1 manjka | 3 (z \* 2) |
 | F5 | `FIZ-SS-2/kineticna-teorija-plinov` | *Molekule, kinetična teorija in specifični toploti plinov* | 9.1.6\*, 9.1.7\*, 9.4.1\*, 9.4.2\*, 17.1.1, 17.1.2 | Število molekul, velikost atoma, povprečna 3kT/2, notranja energija plina, izotermna sprememba, c_p in c_v. Opravljeno 11. 12. 2026 (naslov teme v učnem načrtu: »Kinetična teorija plinov«, za »Termodinamika«). | 5 delno, 1 manjka | 6 (z \* 4) |
 | F7 | `FIZ-SS-2/elektricno-polje-in-prevodniki` | *Polje več nabojev, prevodniki in influenca* | 10.1.2, 10.1.3, 10.2.5\*, 10.3.3\*, 10.3.4\*, 10.5.1 | Vektorska vsota polj, polje plošče e/(2ε₀S), ekvipotencialne ploskve, prevodniki, elektroskop, influenca. Opravljeno 16. 12. 2026 (naslov teme v učnem načrtu: »Električno polje in prevodniki«, da se ujema z id `elektricno-polje-in-prevodniki`, za »Električno polje«). | 3 delno, 3 OŠ | 6 (z \* 3) |
 | F16 | `FIZ-SS-3/zrcala-in-oko` | *Zrcala, oko in optične naprave* | 16.4.1, 16.4.2, 16.4.3\*, 16.4.4 | Ravno in ukrivljeno zrcalo, f = r/2, konstrukcija za razpršilno lečo, oko, akomodacija, napake vida. Opravljeno 16. 12. 2026 (naslov teme v učnem načrtu: »Zrcala in oko«, da se ujema z id `zrcala-in-oko`, za »Geometrijska optika«). | 4 delno | 4 (z \* 1) |
 
-Skupaj 4 nove lekcije, 19 točk; opravljeni F5 (11. 12. 2026: 6 točk, od tega 4 z zvezdico), F16 (16. 12. 2026: 4 točke, od tega 1 z zvezdico) in F7 (16. 12. 2026: 6 točk, od tega 3 z zvezdico).
+Skupaj 4 nove lekcije, 19 točk; opravljeni F5 (11. 12. 2026: 6 točk, od tega 4 z zvezdico), F16 (16. 12. 2026: 4 točke, od tega 1 z zvezdico), F7 (16. 12. 2026: 6 točk, od tega 3 z zvezdico) in F4 (16. 12. 2026: 3 točke, od tega 2 z zvezdico), torej vse 4.
 
 ### Učinek in vrstni red
 
@@ -593,11 +589,12 @@ Skupaj 4 nove lekcije, 19 točk; opravljeni F5 (11. 12. 2026: 6 točk, od tega 4
 - Po novi lekciji F5 (11. 12. 2026) je »da« 222 od 235 (94,5 %; z zvezdico 71 od 77, brez zvezdice 151 od 158).
 - Po novi lekciji F16 (16. 12. 2026) je »da« 226 od 235 (96,2 %; z zvezdico 72 od 77, brez zvezdice 154 od 158).
 - Po novi lekciji F7 (16. 12. 2026) je »da« 232 od 235 (98,7 %; z zvezdico 75 od 77, brez zvezdice 157 od 158).
-- Če je izvedena še preostala nova lekcija (F4; 3 točke), se »da« dvigne z 232 na 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
+- Po novi lekciji F4 (16. 12. 2026) je »da« 235 od 235 (100 %; z zvezdico 77 od 77, brez zvezdice 158 od 158).
 - Samo dopolnitve: 216 (91,9 %), cilj ≥ 90 % je dosežen.
-- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026, nove lekcije F5 (11. 12. 2026), F16 in F7 (16. 12. 2026) tudi; odprta je le še F4.
+- Prednost: najprej točke brez zvezdice, ker jih preverja tudi pola 1: novi lekciji F16 in F7 (večinoma točke brez zvezdice ali OŠ); nato novi lekciji F4 in F5 (po ena ali dve točki brez zvezdice). Vse dopolnitve (F1–F3, F6, F8–F15, F17–F20) so opravljene 10. 12. 2026, nove lekcije F5 (11. 12. 2026), F16, F7 in F4 (16. 12. 2026) tudi; odprt ni noben paket.
 - Odvisnosti: odvisnost F5 od odločitve o zapisu prvega zakona termodinamike in o molih ali kilomolih je razrešena (j, 10. 12. 2026: lekcije uporabljajo zapis s priloge). `FIZ-SS-2/termodinamika` računa z A + Q = ΔW_n (A delo, ki ga plin prejme, A = −pΔV), `FIZ-SS-2/plinska-enacba` pokaže kilomole s priloge; F5 naj sledi istemu zapisu.
 - Zunaj paketov (niso točke poglavja 4): vadbeni lekciji po tipu pole (predloga 14 in 15 v razdelku »Vrzeli za 4. letnik«) ostajata odprta; podlaga za področje »merjenje« je zdaj `FIZ-SS-4/meritve-grafi-in-porocilo`.
 - Štiri lekcije, dodane po prvi oceni (PR #1459), in nova lekcija F5 `FIZ-SS-2/kineticna-teorija-plinov` (pisec, pregled 2 in bralec 3, vsi Opus, 11. 12. 2026) so `stanje: preverjeno`; strokovno jih ni pregledal človek.
 - Nova lekcija F16 `FIZ-SS-3/zrcala-in-oko` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.
 - Nova lekcija F7 `FIZ-SS-2/elektricno-polje-in-prevodniki` (pisec Opus, 16. 12. 2026) je po drugem (pregledovalec Opus) in tretjem prehodu (bralec Opus) `stanje: preverjeno`; strokovno (človeško) še ni pregledana.
+- Nova lekcija F4 `FIZ-SS-1/prozni-trki-in-trki-v-ravnini` (pisec Opus, 16. 12. 2026) je `stanje: osnutek`; drugi (pregledovalec Opus) in tretji prehod (bralec Opus) še čakata, strokovno (človeško) ni pregledana.

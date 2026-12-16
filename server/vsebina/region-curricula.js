@@ -334,6 +334,7 @@ export const EN = {
   "FIZ-SS-1/newtonovi-zakoni": "Newton's laws | applying them to moving bodies",
   "FIZ-SS-1/trenje": "Friction | static and kinetic friction, inclined plane",
   "FIZ-SS-1/gibalna-kolicina": "Momentum | impulse, collisions",
+  "FIZ-SS-1/prozni-trki-in-trki-v-ravnini": "Elastic collisions and collisions in a plane | impulse as a vector, oblique rebound from a wall, elastic collision, conservation of kinetic energy, relative velocity before and after the collision, momentum theorem in two dimensions, conservation of momentum by components",
   "FIZ-SS-1/delo-in-moc": "Work and power | work done by a force, power",
   "FIZ-SS-1/energija": "Energy | kinetic, potential and elastic energy, conservation of energy",
   "FIZ-SS-1/tlak-in-vzgon": "Pressure and upthrust | hydrostatic pressure, Archimedes' principle",

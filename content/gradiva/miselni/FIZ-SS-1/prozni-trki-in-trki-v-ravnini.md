@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Sunek kot vektor
+  - $\vec F\,\Delta t = \Delta\vec p$
+  - $\Delta\vec p = m\,\vec v' - m\,\vec v$
+- Poševni odboj
+  - vzporedna komponenta ostane, pravokotna se obrne
+  - $\Delta p = 2\,m\,v_\perp$, pravokotno od stene
+  - napaka: $\Delta p = 0$, ker je hitrost enaka
+- Prožni trk
+  - ohranita se gibalna količina in kinetična energija
+  - $W_k = \frac{m v^2}{2}$ pred in po enaka
+- Relativna hitrost
+  - $v_1 - v_2 = v_2' - v_1'$
+  - z ohranitvijo $p$ dve linearni enačbi
+- Posebni primeri
+  - enaki masi si izmenjata hitrosti
+  - lahko od težkega: odboj kot od stene
+  - težko v lahko: lahko odleti z $2\,v_1$
+- Neprožni trk
+  - del $W_k$ postane notranja energija
+  - gibalna količina se vseeno ohrani
+- Trk v ravnini
+  - ohranitev posebej za $x$ in $y$
+  - velikost s Pitagorovim izrekom, smer s tangensom
