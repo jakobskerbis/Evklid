@@ -70,7 +70,7 @@ export function oziviPreveri(root, h) {
       h.fit?.(body);
       continue;
     }
-    if (c.type === "stevilo") numberItem(el, body, c, qi, h, unitOf);
+    if (c.type === "stevilo") numberItem(el, body, c, qi, h, unitOf, inline);
     else if (c.type === "razvrsti") orderItem(el, body, c, qi, h);
   }
 }
@@ -83,9 +83,15 @@ function feedback(el, h, ok, html) {
   why.innerHTML = `<div>${html}</div>`;
   h.fit?.(why);
 }
-const tryAgain = (R, wrongWhy) => (wrongWhy ? `Ni čisto tako. ${R(wrongWhy)} Poskusi še enkrat.` : "Ni čisto tako. Premisli še enkrat ali preberi razlago zgoraj.");
+const tryAgain = (whyHtml) => (whyHtml ? `Ni čisto tako. ${whyHtml} Poskusi še enkrat.` : "Ni čisto tako. Premisli še enkrat ali preberi razlago zgoraj.");
+// Opomba brez sodbe: prava vrednost v nedovoljenem zapisu, neznana enota ali vnos, ki ni število.
+function remarkHtml(r, c, esc, inline) {
+  if (r.remark === "unit") return esc(t("tb.num.unit", { unit: "\u0000" })).replace("\u0000", inline(c.unit || "%"));
+  if (r.remark) return esc(t(`tb.num.form.${r.remark}`));
+  return esc(t("tb.num.empty"));
+}
 
-function numberItem(el, body, c, qi, h, unitOf) {
+function numberItem(el, body, c, qi, h, unitOf, inline) {
   const { R, esc } = h;
   const label = esc(t("tb.num.label"));
   // Brez negativnih vrednosti zadošča številska tipkovnica telefona (nekatere nimajo minusa).
@@ -98,11 +104,13 @@ function numberItem(el, body, c, qi, h, unitOf) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const r = checkNumber(c, input.value);
-    if (r.empty) return feedback(body, h, false, esc(t("tb.num.empty")));
+    // Brez sodbe (ni števila, zapis ali enota, ki je naloga ne dovoli; AUDIT-214, AUDIT-227): nič ne gre med šibke točke.
+    if (r.empty) return feedback(body, h, false, remarkHtml(r, c, esc, inline));
     h.send(qi, { v: input.value });
     input.classList.toggle("ok", r.ok);
     input.classList.toggle("bad", !r.ok);
-    feedback(body, h, r.ok, r.ok ? `Pravilno! ${c.why ? R(c.why) : ""}` : tryAgain(R, c.wrong[r.wrong]?.why));
+    const why = r.note === "pct" ? esc(t("tb.num.pct", { typed: r.typed, is: r.is })) : c.wrong[r.wrong]?.why && R(c.wrong[r.wrong].why);
+    feedback(body, h, r.ok, r.ok ? `Pravilno! ${c.why ? R(c.why) : ""}` : tryAgain(why));
     if (r.ok) form.querySelectorAll("input, button").forEach((x) => (x.disabled = true));
   });
 }

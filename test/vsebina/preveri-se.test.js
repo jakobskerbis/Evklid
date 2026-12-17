@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseNum, parseAnswerLine, checkNumber, orderOk, orderHits, shuffled, moveItem, placeItem } from "../../public/preveri-se.js";
+import { parseNum, parseAnswerLine, checkNumber, demands, orderOk, orderHits, shuffled, moveItem, placeItem } from "../../public/preveri-se.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OHM = "FIZ-OS-9/upor-in-ohmov-zakon";
@@ -355,8 +355,8 @@ test("AUDIT-195: izraz, ki se začne s pravilnim številom (»−18 + 12«, »48
     }
   const good = [
     [minimum, ["-18", "−18", "–18", "‒18", "−18 cm", "-18 °C", "x = −18", "y=-18", "-1,8·10^1", "-1,8e1", "−18,0"]],
-    [listi, ["48", "48 rastlin", "48 cm", "48 m/s", "48 km/h", "48 m²", "48 °C", "48 m s-1", "48 m·s^-1", "48 kg/m³", "48 %", "4,8·10^1", "4,8e1", "4.8e1", "4,8 × 10^1", "4,8 x 10^1", "48 xyz"]],
-    [listi, ["48 krat", "48x", "48 x", "48×", "48 x-os", "48 kΩ", "48 µF", "48 mol/(L·s)", "48 J/(kg K)", "48 J kg-1 K-1", "48 m⁻²", "48 m^{-2}", "48 cm-3", "48 kg m s−2", "48 a.e.", "48 sv. let", "48 €", "48 ‰", "48 (štirideset)", "48 $\\mathrm{m^2}$", "48 $\\text{m}^2$", "48 Δt"]],
+    [listi, ["48", "48 rastlin", "48 cm", "48 m/s", "48 km/h", "48 m²", "48 °C", "48 m s-1", "48 m·s^-1", "48 kg/m³", "4,8·10^1", "4,8e1", "4.8e1", "4,8 × 10^1", "4,8 x 10^1", "48 xyz"]],
+    [listi, ["48 krat", "48x", "48 x", "48×", "48 x-os", "48 kΩ", "48 µF", "48 mol/(L·s)", "48 J/(kg K)", "48 J kg-1 K-1", "48 m⁻²", "48 m^{-2}", "48 cm-3", "48 kg m s−2", "48 a.e.", "48 sv. let", "48 €", "48 (štirideset)", "48 $\\mathrm{m^2}$", "48 $\\text{m}^2$", "48 Δt"]],
     [listi, ["48-krat", "48-kratnik", "48 kmol-1", "48 mol L-1", "48 kg m^2 s^-2", "48 ℃", "48℉"]],
     [ph, ["pH = 2,30", "pH=2,3", "2,30", "2.3", "2,30 mol/L"]],
   ];
@@ -373,4 +373,103 @@ test("AUDIT-195: izraz, ki se začne s pravilnim številom (»−18 + 12«, »48
   assert.equal(parseAnswerLine("2,5 m s-1 | 0,1").unit, "m s-1");
   assert.equal(parseAnswerLine("-18").value, -18);
   assert.equal(parseAnswerLine("48 + 1"), null);
+});
+
+test("AUDIT-214: znak % je število (35 % = 0,35), ulomek 7/20 velja, zahtevani zapis da opombo, ne napačne sodbe", async () => {
+  const { answerOk } = await import("../../server/napredek/weaknesses.js");
+  const q = (line, text = "", wrong = []) => ({ type: "stevilo", q: text, ...parseAnswerLine(line), wrong: wrong.map((v) => ({ ...parseAnswerLine(v), why: "" })) });
+  // Naloga brez zahtevanega zapisa (verjetnost, docs/preverjanje/enotna-semantika.md § 6–7, SEM-077).
+  const p = q("0,35", "Dogodka sta neodvisna, P(A) = 0,7 in P(B) = 0,5. Izračunaj P(A ∩ B).");
+  for (const s of ["0,35", "35 %", "35%", "35 odstotkov", "350 ‰", "7/20", "14/40", "0.35"]) assert.deepEqual(checkNumber(p, s), { ok: true, wrong: -1 }, s);
+  for (const s of ["0,35 %", "3,5", "35", "7/2", "0,035"]) assert.equal(checkNumber(p, s).ok, false, s);
+  assert.deepEqual(checkNumber(p, "0,35 %"), { ok: false, wrong: -1, note: "pct", typed: "0,35 %", is: "0,0035" });
+  assert.equal(answerOk(p, { v: "35 %" }), true);
+  assert.equal(answerOk(p, { v: "0,35 %" }), false);
+  // »Koliko je 20 % od 50?« (SEM-083): »10 %« je 0,1, ne 10.
+  const od = q("10", "Koliko je 20 % od 50?");
+  assert.equal(checkNumber(od, "10 %").ok, false);
+  assert.equal(checkNumber(od, "10").ok, true);
+  // Ulomek: deljenje z 0, izraz in nedokončan zapis niso odgovor.
+  for (const s of ["7/0", "7/20/3", "7/20 + 1", "1/2·3", "7/", "/20"]) assert.equal(checkNumber(p, s).empty, true, s);
+  assert.equal(parseAnswerLine("7/20"), null, "vrstica »=« v lekciji ostane decimalno število");
+
+  // Resnično vprašanje MAT-SS-4/verjetnost (»Vpiši kot decimalno število«): 30 % je prava vrednost v napačnem zapisu.
+  const ver = parseLesson(fs.readFileSync(path.join(here, "..", "..", "content", "lessons", "MAT-SS-4", "verjetnost.md"), "utf8")).checks.find(
+    (c) => c.type === "stevilo" && /Vpiši kot decimalno število/.test(c.q),
+  );
+  assert.equal(ver.value, 0.3);
+  assert.deepEqual(checkNumber(ver, "0,3"), { ok: true, wrong: -1 });
+  for (const s of ["30 %", "3/10"]) {
+    assert.deepEqual(checkNumber(ver, s), { empty: true, ok: false, wrong: -1, remark: "decimal" }, s);
+    assert.equal(answerOk(ver, { v: s }), null, `${s}: ni signala za šibke točke`);
+  }
+  assert.equal(checkNumber(ver, "0,3 %").note, "pct", "0,3 % je 0,003: napačno, z razlago o znaku");
+  assert.equal(answerOk(ver, { v: "0,3 %" }), false);
+  assert.equal(checkNumber(ver, "20 %").wrong, 0, "20 % = 0,2 je tipična napaka P(A)·P(B)");
+
+  // Odgovor v odstotkih (enota % ali »v odstotkih« v vprašanju): vnos brez znaka je v odstotkih, delež dobi opombo.
+  for (const c of [q("35 %", "Koliko odstotkov je uspelo?"), q("35", "Kolikšen je delež v odstotkih?")]) {
+    for (const s of ["35", "35 %", "35 odstotkov"]) assert.deepEqual(checkNumber(c, s), { ok: true, wrong: -1 }, s);
+    for (const s of ["0,35", "7/20"]) assert.equal(checkNumber(c, s).remark, "percent", s);
+    assert.equal(checkNumber(c, "3,5").ok, false);
+  }
+  // Zahtevan ulomek ali zaokrožitev na decimalke.
+  assert.equal(checkNumber(q("0,75", "Rezultat zapiši kot okrajšan ulomek."), "0,75").remark, "fraction");
+  assert.deepEqual(checkNumber(q("0,75", "Rezultat zapiši kot okrajšan ulomek."), "3/4"), { ok: true, wrong: -1 });
+  assert.equal(checkNumber(q("0,67", "Zaokroži na dve decimalki."), "2/3").remark, "decimal");
+  assert.deepEqual(checkNumber(q("0,67", "Izračunaj."), "2/3"), { ok: true, wrong: -1 });
+  for (const s of ["Vpiši kot decimalno število.", "Rezultat vpiši na dve decimalki.", "Vpiši v odstotkih na desetinko."]) assert.equal(demands(s).decimal, true, s);
+  assert.equal(demands("Koliko je 20 % od 50?").percent, false);
+});
+
+test("AUDIT-227: vpisana enota se pretvori v enoto naloge, neznana ali neskladna enota ni »Pravilno«", async () => {
+  const { answerOk } = await import("../../server/napredek/weaknesses.js");
+  const v = { type: "stevilo", q: "Kolikšna je hitrost?", ...parseAnswerLine("2,5 m/s | 0,05"), wrong: [] };
+  for (const s of ["2,5", "2,5 m/s", "2.5 m/s", "9 km/h", "250 cm/s", "2,5 m s-1", "2,5 m·s^-1"]) assert.deepEqual(checkNumber(v, s), { ok: true, wrong: -1 }, s);
+  assert.deepEqual(checkNumber(v, "2,5 km/h"), { ok: false, wrong: -1 }, "2,5 km/h = 0,69 m/s");
+  assert.equal(answerOk(v, { v: "2,5 km/h" }), false);
+  for (const s of ["2,5 kg", "2,5 m/s²", "2,5 rastlin", "2,5 %", "2,5 s"]) {
+    assert.deepEqual(checkNumber(v, s), { empty: true, ok: false, wrong: -1, remark: "unit" }, s);
+    assert.equal(answerOk(v, { v: s }), null, s);
+  }
+  // Druge razsežnosti: čas, temperatura (s premikom), kot, prostornina, denar, enote v LaTeX-u.
+  const one = (line, s) => checkNumber({ ...parseAnswerLine(line), wrong: [] }, s);
+  assert.equal(one("3 dni", "72 ur").ok, true);
+  assert.equal(one("27 °C | 0,5", "300 K").ok, true);
+  assert.equal(one("27 °C | 0,5", "27 K").ok, false);
+  assert.equal(one("4,57 °", "0,0798 rad").ok, true);
+  assert.equal(one("180 L", "180 litrov").ok, true);
+  assert.equal(one("180 L", "0,18 m³").ok, true);
+  assert.equal(one("75 €", "75 evrov").ok, true);
+  assert.equal(one("1,13 $\\text{m}^2$", "1,13 m²").ok, true);
+  assert.equal(one("1,13 $\\text{m}^2$", "11300 cm^2").ok, true);
+  assert.equal(one("2,0 A | 0,1", "2000 mA").ok, true);
+  assert.equal(one("2,0 A | 0,1", "2,0 V").remark, "unit");
+  // Naloga brez enote: enote in besede za številom kot doslej ne štejejo (»48 rastlin«), le % in ‰ spremenita vrednost.
+  assert.equal(one("48", "48 cm").ok, true);
+  assert.equal(one("48", "48 %").ok, false);
+});
+
+test("AUDIT-214/227: pričakovani odgovor vsakega vprašanja z vpisom števila v lekcijah ostane pravilen (z enoto in brez)", () => {
+  const dir = path.join(here, "..", "..", "content", "lessons");
+  let n = 0;
+  const bad = [];
+  for (const f of fs.readdirSync(dir, { recursive: true }).filter((x) => x.endsWith(".md") && !x.endsWith("README.md"))) {
+    const src = fs.readFileSync(path.join(dir, f), "utf8");
+    const eqs = [...(src.split(/^## +Preveri se\b/m)[1] || "").matchAll(/^\s*=\s*(.*)$/gm)].map((m) => m[1].split("|")[0].trim());
+    let k = 0;
+    for (const c of parseLesson(src).checks) {
+      if (c.type !== "stevilo") continue;
+      const raw = eqs[k++];
+      const num = raw.slice(0, raw.length - c.unit.length).trim();
+      const unit = c.unit.replace(/\$/g, "").replace(/\\(?:text|mathrm)\{([^}]*)\}/g, "$1");
+      for (const s of [raw, num, unit && `${num} ${unit}`].filter(Boolean)) {
+        n++;
+        if (!checkNumber(c, s).ok) bad.push(`${f}: »${s}«`);
+      }
+      for (const [i, w] of c.wrong.entries()) if (checkNumber(c, w.answer.replace(/\$/g, "")).ok) bad.push(`${f}: tipična napaka »${w.answer}« (${i}) je pravilna`);
+    }
+  }
+  assert.ok(n > 1000, `vnosov ${n}`);
+  assert.deepEqual(bad, []);
 });
