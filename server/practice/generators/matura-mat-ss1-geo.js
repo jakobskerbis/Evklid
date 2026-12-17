@@ -880,7 +880,7 @@ function heronL3(r) {
   return {
     text: `Stranice trikotnika merijo ${sidesT(tr.sides)}. Izračunaj višino na najdaljšo stranico. Zaokroži na dve decimalki.`,
     answer: lenA(h, [
-      { value: tr.S / L, why: "Iz $S = \\frac{d \\cdot v}{2}$ dobiš $v = \\frac{2S}{d}$: pozabil si na faktor $2$." },
+      { value: tr.S / L, why: "Iz $S = \\frac{d \\cdot v}{2}$ ($d$ je najdaljša stranica) dobiš $v = \\frac{2S}{d}$: pozabil si na faktor $2$." },
       { value: (2 * tr.S) / sorted[0], why: "Višina na najdaljšo stranico: deli z najdaljšo stranico, ne z najkrajšo." },
     ]),
     hint: "Ploščino izračunaj s Heronovo formulo, nato jo izrazi še z najdaljšo stranico in višino nanjo.",
