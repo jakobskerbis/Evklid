@@ -42,6 +42,34 @@ test("AUDIT-190: točna rešitev ob polu, vrednost na pravi strani, zapis brez �
   assert.equal(solutionTex(analyze("1/(x-0,5)=4", { vars: {}, comma: true })), "x = \\frac{3}{4} \\approx 0{,}75");
 });
 
+// neodvisen pregled PR (17. 12.): napačen »=« pri π v koeficientih, sesutje pri 10⁶⁰, oba korena na isti strani, »= 0«
+test("AUDIT-190 pregled: π, velike potence, bližnja korena, drobne rešitve, zapis", () => {
+  const T = (v) => solutionTex(analyze(v, { vars: {}, comma: true }), true);
+  const R = (v) => analyze(v, { vars: {}, comma: true }).roots;
+  // π: ulomek namesto π ne sme dati točne oblike
+  assert.equal(T("x^2=π"), "x_{1} \\approx -1{,}772454,\\quad x_{2} \\approx 1{,}772454");
+  assert.equal(T("π x^2 - x - 1 = 0"), "x_{1} \\approx -0{,}427053,\\quad x_{2} \\approx 0{,}745363");
+  assert.match(T("(x^2-π)(x-1)=0"), /x_\{1\} \\approx -1\{,\}772454/);
+  // celoštevilski koren velikih števil (prej Infinity → napaka)
+  assert.equal(T("1/(x^2-2)=10^60"), "x_{1} = -\\sqrt{2 + 1\\cdot 10^{-60}} \\approx -1{,}414214,\\quad x_{2} = \\sqrt{2 + 1\\cdot 10^{-60}} \\approx 1{,}414214");
+  assert.equal(R("x^2 = 3/7*10^(-100)").length, 2);
+  // korena v razdalji manj kot ulp: predznak iz konstrukcije, vrednosti na pravi strani pola
+  assert.equal(T("x^2-2x+1=2*10^(-40)"), "x_{1} = 1 - \\sqrt{2\\cdot 10^{-40}} \\approx 1,\\quad x_{2} = 1 + \\sqrt{2\\cdot 10^{-40}} \\approx 1");
+  assert.deepEqual(R("1/(x-1)^2=5*10^39"), [0.9999999999999999, 1.0000000000000002]);
+  // brez zapisa točne oblike nikoli »= 0«, drobna vrednost z veljavnimi mesti
+  assert.equal(T("7x = 10^(-30)"), "x \\approx 1{,}428571\\cdot 10^{-31}");
+  assert.equal(T("1/x^2=2*10^40"), "x_{1} = -\\sqrt{5\\cdot 10^{-41}} \\approx -7{,}071068\\cdot 10^{-21},\\quad x_{2} = \\sqrt{5\\cdot 10^{-41}} \\approx 7{,}071068\\cdot 10^{-21}");
+  // zapis: kratek vnos ostane, zrcalni primer 1000 − 10⁻³⁰, cela števila brez presledkov, 0,000001, (1 ± √17)/2
+  assert.equal(T("(x-2,00000000001)^2=0"), "x_{1,2} = 2{,}00000000001\\;(\\text{dvojna rešitev})");
+  assert.equal(T("1/(x-1000)=-10^30"), "x = 1000 - 1\\cdot 10^{-30}");
+  assert.deepEqual(R("1/(x-1000)=-10^30"), [999.9999999999999]);
+  assert.equal(T("1/(x+1000)=10^30"), "x = -1000 + 1\\cdot 10^{-30}");
+  assert.equal(T("(x-2)*(x-2400000)=0"), "x_{1} = 2,\\quad x_{2} = 2400000");
+  assert.equal(T("1/x=1000000"), "x = 0{,}000001");
+  assert.equal(T("x/(x^2-4)=1"), "x_{1} = \\frac{1 - \\sqrt{17}}{2} \\approx -1{,}561553,\\quad x_{2} = \\frac{1 + \\sqrt{17}}{2} \\approx 2{,}561553");
+  assert.equal(T("x^2-10^20x+1=0"), "x_{1} \\approx 1\\cdot 10^{-20},\\quad x_{2} \\approx 1\\cdot 10^{20}");
+});
+
 const require = createRequire(import.meta.url);
 let playwright = null;
 try {

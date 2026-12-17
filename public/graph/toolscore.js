@@ -562,8 +562,7 @@ function solveSquarefree(t, k, found, depth = 0) {
       if (D > 0n) {
         // stabilno: večja po absolutni vrednosti iz vsote, manjša iz produkta c/a
         const big = re + Math.sign(re || 1) * r;
-        const xq = (x) => xfKvadratna(a2, b1, c0, Math.sign(x - re) || 1); // AUDIT-190: h ± √r točno
-        for (const x of [big, Number(c0) / Number(a2) / big]) found.push({ z: [xfNum(xq(x)), 0], m: k, xf: xq(x) });
+        for (const s of [-1, 1]) { const xf = xfKvadratna(a2, b1, c0, s); found.push({ z: [xfNum(xf), 0], m: k, xf }); }
       } else {
         // D < 0 točno: kompleksni; če je |D| popoln kvadrat, sta realni in imaginarni del točna ulomka (1 ± 10⁻¹⁰ i)
         const qex = sq * sq === bAbs(D);
@@ -976,6 +975,7 @@ export function polyRootsSym(factors) {
     for (const r of part) {
       // ničla faktorja s π ni ulomek (ulomek je le ničla vstavitve π ≈ 32 mest): realna, a ne točna
       if (sym && r.exact) found.push({ z: r.z, m: r.m, real: true });
+      else if (sym) { const { xf, ...rest } = r; found.push(rest); }
       else found.push(r);
     }
   }

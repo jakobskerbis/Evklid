@@ -91,12 +91,20 @@ export function naPraviStrani(xf, x, F) {
 }
 
 // ---------- zapis ----------
-const skupine = (s) => (s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : s);
+// cela števila kot doslej: do 15 mest brez presledkov (2400000), večja s presledki (kot pri 2⁶⁰)
+const cela = (n) => (String(n).length > 15 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : String(n));
 const vejica = (s, comma) => (comma ? s.replace(".", "{,}") : s);
 // m·10^e (m: veljavne števke kot niz)
 function potenca(m, e, comma) {
   const t = m.length > 1 ? `${m[0]}.${m.slice(1)}` : m;
   return `${vejica(t, comma)}\\cdot 10^{${e}}`; // kot formatNumber: 1\cdot 10^{-10}
+}
+// decimalke d (niz k mest) → { v: št. vodilnih ničel, sig: veljavne števke } ali null pri 0
+function decimalke(d) {
+  const t = d.replace(/0+$/, "");
+  if (!t) return null;
+  const v = t.match(/^0*/)[0].length;
+  return { t, v, sig: t.slice(v) };
 }
 // pozitiven ulomek a/q s končnim decimalnim zapisom → TeX ali null
 function koncni(a, q, comma) {
@@ -105,18 +113,29 @@ function koncni(a, q, comma) {
   while (t % 10n === 0n) [t, k] = [t / 10n, k + 1];
   while (t % 2n === 0n || t % 5n === 0n) [t, k] = [t % 2n === 0n ? t / 2n : t / 5n, k + 1];
   if (t !== 1n) return null;
-  const N = (a * 10n ** BigInt(k)) / q;
-  const cel = N / 10n ** BigInt(k);
-  const dec = String(N % 10n ** BigInt(k)).padStart(k, "0").replace(/0+$/, "");
-  if (!dec) return skupine(String(cel));
-  const vodilne = dec.match(/^0*/)[0].length;
-  const sig = dec.slice(vodilne);
-  if (cel === 0n) return vodilne >= 4 ? potenca(sig, -(vodilne + 1), comma) : vejica(`0.${dec}`, comma);
-  // 1000 + 10⁻³⁰, 4 + 10⁻¹³: dolga vrsta ničel za celim delom ali več mest, kot jih zapiše double
-  if (vodilne >= 10 || String(cel).length + dec.length > 15) return `${skupine(String(cel))} + ${potenca(sig, -(vodilne + 1), comma)}`;
-  return String(cel).length + dec.length <= 40 ? vejica(`${skupine(String(cel))}.${dec}`, comma) : null;
+  const K = 10n ** BigInt(k);
+  const N = (a * K) / q;
+  const cel = N / K;
+  const frac = N % K;
+  const d = frac ? decimalke(String(frac).padStart(k, "0")) : null;
+  if (!d) {
+    // celo število; ≥ 10¹² z največ 15 veljavnimi mesti kot formatNumber (1·10³⁰)
+    const s = String(cel);
+    const sig = s.replace(/0+$/, "");
+    return s.length > 12 && sig.length <= 15 ? potenca(sig, s.length - 1, comma) : cela(cel);
+  }
+  // pod 10⁻⁶ kot formatNumber z eksponentom (1·10⁻¹⁶), sicer decimalno (0,000001)
+  if (cel === 0n && d.v >= 6) return potenca(d.sig, -(d.v + 1), comma);
+  // dolga vrsta ničel (več mest, kot jih zapiše double, ali vsaj 12 ničel): 1000 + 10⁻³⁰, 4 + 10⁻¹³;
+  // ali devetk: 1000 − 10⁻³⁰ (999,99…9); krajše ostane decimalno kot vpisano (2,00000000001)
+  const dolga = (z, n) => z >= 12 || (z >= 10 && n > 15);
+  if (dolga(d.v, String(cel).length + d.t.length)) return `${cela(cel)} + ${potenca(d.sig, -(d.v + 1), comma)}`;
+  const c = decimalke(String(K - frac).padStart(k, "0"));
+  if (c && dolga(c.v, String(cel + 1n).length + c.t.length)) return `${cela(cel + 1n)} - ${potenca(c.sig, -(c.v + 1), comma)}`;
+  const mest = String(cel).length + d.t.length;
+  return mest <= 40 ? vejica(`${cela(cel)}.${d.t}`, comma) : null;
 }
-// TeX racionalnega števila; plain: brez \frac (sicer \frac{p}{q}) – null, če zapis ne bi bil kratek
+// TeX racionalnega števila – null, če zapis ne bi bil kratek
 export function ratTex(p, q, comma = true) {
   const f = ulomek(p, q);
   const a = abs(f.p);
@@ -125,7 +144,34 @@ export function ratTex(p, q, comma = true) {
   const t = k ?? (String(a).length + String(f.q).length <= 30 ? `\\frac{${a}}{${f.q}}` : null);
   if (t === null) return null;
   if (f.p >= 0n) return t;
-  return / \+ /.test(t) ? `-${t.replace(" + ", " - ")}` : `-${t}`;
+  return `-${t.replace(/ ([+-]) /, (_, z) => (z === "+" ? " - " : " + "))}`;
+}
+// n = k²·m: kvadratni faktorji praštevil do 1000 (√8 = 2√2, √(2·10²⁰) = 10¹⁰√2)
+function kvadratniDel(n) {
+  let k = 1n;
+  for (let p = 2n; p < 1000n && p * p <= n; p++) {
+    while (n % (p * p) === 0n) [n, k] = [n / (p * p), k * p];
+  }
+  return { k, m: n };
+}
+// x = h ± √r kot (H ± k√m)/d, če so vsi deli kratki (do 12 mest): (1 ± √17)/2 namesto 1/2 ± √(17/4)
+function skupniUlomek(xf) {
+  const h = ulomek(...xf.h);
+  const r = ulomek(...xf.r);
+  const rq = isqrt(r.q);
+  const s = rq * rq === r.q ? rq : r.q; // r·s² je celo število
+  let d = (h.q * s) / gcd(h.q, s);
+  const R = (r.p * d * d) / r.q;
+  let H = (h.p * d) / h.q;
+  let { k, m } = kvadratniDel(R);
+  const g = gcd(gcd(H, k), d);
+  [H, k, d] = [H / g, k / g, d / g];
+  if (m === 1n || [H, k, m, d].some((x) => String(abs(x)).length > 12)) return null;
+  const pm = xf.s < 0 ? "-" : "+";
+  const koren = `${k === 1n ? "" : k}\\sqrt{${m}}`;
+  const st = H === 0n ? `${xf.s < 0 ? "-" : ""}${koren}` : `${H} ${pm} ${koren}`;
+  if (d === 1n) return st;
+  return H === 0n ? `${xf.s < 0 ? "-" : ""}\\frac{${koren}}{${d}}` : `\\frac{${st}}{${d}}`;
 }
 // { tex, tocna }: tocna = zapis je sama vrednost brez »≈« (končna decimalka, 10ⁿ, 1000 + 10⁻³⁰)
 export function xfTex(xf, comma = true) {
@@ -133,21 +179,23 @@ export function xfTex(xf, comma = true) {
     const t = ratTex(xf.p, xf.q, comma);
     return t && { tex: t, tocna: !/\\frac/.test(t) };
   }
+  const sk = skupniUlomek(xf);
+  if (sk) return { tex: sk, tocna: false };
   const r = ratTex(...xf.r, comma);
   const h = ulomek(...xf.h);
   const ht = h.p === 0n ? "" : ratTex(h.p, h.q, comma);
-  if (!r || ht === null) return null;
+  // predolg koren (√2 499 999 … 999) ni v pomoč: le »≈«
+  if (!r || ht === null || r.replace(/\D/g, "").length > 30) return null;
   const koren = `\\sqrt{${r}}`;
   return { tex: ht ? `${ht} ${xf.s < 0 ? "-" : "+"} ${koren}` : `${xf.s < 0 ? "-" : ""}${koren}`, tocna: false };
 }
 // številska vrednost točne oblike (kvadratna: √ na ~40 mest z BigInt, brez odštevanja bližnjih doublov)
 function isqrt(n) {
   if (n < 2n) return n;
-  let x = BigInt(Math.floor(Math.sqrt(Number(n))));
+  let x = 1n << BigInt((n.toString(2).length >> 1) + 1); // ≥ √n
   for (;;) {
     const y = (x + n / x) >> 1n;
-    if (y >= x && x * x <= n && (x + 1n) * (x + 1n) > n) return x;
-    if (y === x) return x;
+    if (y >= x) return x;
     x = y;
   }
 }

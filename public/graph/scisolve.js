@@ -887,7 +887,10 @@ function radicalTex(k, p, q, neg) {
 // »= točna oblika ≈ decimalno«, »= decimalno« ali »≈ decimalno« (x³ = 2: x = ∛2 ≈ 1,259921; 2^x = 5: x ≈ 2,321928)
 function rootTex(x, rex, form, comma, mode, dec, noPi = false, xf = null) {
   const xt = !form && xf && xfTex(xf, comma); // AUDIT-190: 10⁻¹⁶, 1000 + 10⁻³⁰, √(4 + 10⁻¹³) namesto »≈ 0«, »≈ 2«
-  if (xt) return xt.tocna ? `= ${xt.tex}` : `= ${xt.tex} \\approx ${decTex(x, comma, mode, dec)}`;
+  // točne oblike ne znamo zapisati: ne »= 0«; zelo majhna vrednost z veljavnimi mesti (1,428571·10⁻³¹), ne »≈ 0«
+  const xd = xf && x !== 0 && Math.abs(x) < 1e-3 ? decTex(x, comma, mode, Math.max(dec, 7)) : xf && decTex(x, comma, mode, dec);
+  if (!form && xf && !xt) return `\\approx ${xd}`;
+  if (xt) return xt.tocna ? `= ${xt.tex}` : `= ${xt.tex} \\approx ${xd}`;
   if (form) {
     const neg = form.neg !== form.p.startsWith("-");
     // √ ima že lepšo obliko v exactTex (2√2 namesto √8), a le, če je x² v njej točno p/q (x² = 2,000000000001 ni √2)
