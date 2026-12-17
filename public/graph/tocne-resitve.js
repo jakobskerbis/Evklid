@@ -140,8 +140,8 @@ export function ratTex(p, q, comma = true) {
   const f = ulomek(p, q);
   const a = abs(f.p);
   // kratek ulomek kot doslej (exactTex: \frac{1}{10} ≈ 0,1); sicer končna decimalka brez izgube (1000,000001, 10⁻¹⁶)
-  const k = f.q > 1n && f.q <= 1000n && a <= 10n ** 12n ? null : koncni(a, f.q, comma);
-  const t = k ?? (String(a).length + String(f.q).length <= 30 ? `\\frac{${a}}{${f.q}}` : null);
+  // dolg ulomek iz vpisanih decimalk (1000000000001/3000000000000) ne: le »≈« (pregled #993)
+  const t = f.q > 1n && f.q <= 1000n && a <= 10n ** 12n ? `\\frac{${a}}{${f.q}}` : koncni(a, f.q, comma);
   if (t === null) return null;
   if (f.p >= 0n) return t;
   return `-${t.replace(/ ([+-]) /, (_, z) => (z === "+" ? " - " : " + "))}`;
@@ -185,7 +185,8 @@ export function xfTex(xf, comma = true) {
   const h = ulomek(...xf.h);
   const ht = h.p === 0n ? "" : ratTex(h.p, h.q, comma);
   // predolg koren (√2 499 999 … 999) ni v pomoč: le »≈«
-  if (!r || ht === null || r.replace(/\D/g, "").length > 30) return null;
+  // dolga decimalka pod korenom (√2,000000000001, vpisana) ni v pomoč, prav tako predolg koren: le »≈« (pregled #993)
+  if (!r || ht === null || r.replace(/\D/g, "").length > 30 || /(\{,\}|\.)\d{7}/.test(r)) return null;
   const koren = `\\sqrt{${r}}`;
   return { tex: ht ? `${ht} ${xf.s < 0 ? "-" : "+"} ${koren}` : `${xf.s < 0 ? "-" : ""}${koren}`, tocna: false };
 }
