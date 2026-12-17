@@ -350,7 +350,9 @@ function equationFindings(text, pre, prevTutor) {
     }
     return out;
   }
-  for (const eq of studentEquations(text, v)) {
+  // »x = \frac{10}{3} \approx 3{,}33«, »3x = 10 \Rightarrow x \approx 3{,}33«: približek ni del enačbe (prej »x = (10/3) 3,33«
+  // in lažno »does not follow«); zaokroženo vrednost sodi claimNote
+  for (const eq of studentEquations(String(text).replace(/(?:(?<![\p{L}\d\\])[a-zA-Z](?:_?\{?\d\}?)?\s*)?(?:\\approx|\\doteq|≈|≐)\s*[-−+]?\d+(?:(?:[.,]|\{,\})\d+)?/gu, " "), v)) {
     if (show(eq) === show(ref.eq)) continue; // učenec prepiše nalogo
     // Končno vrednost (»x = 7«) pri nalogi iz učenčevega sporočila sodi claimNote.
     if (problems.length && new RegExp(`^\\s*${v}(?:_?\\d)?\\s*=\\s*[-+]?[\\d.]+\\s*$`).test(eq)) continue;
