@@ -399,12 +399,6 @@
     },
     {
       "primer": "SEM-132",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 1 + 10^(-12)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
-    },
-    {
-      "primer": "SEM-132",
       "izvedba": "klepet",
       "razlog": "»x = 1« pravilno (pričakovano napačno): lažna potrditev pola v poznejšem sporočilu",
       "vzrok": "server/sodba-koraka.js stepVerdict (:501) → judgeStep (:695) → server/live-check.js:1521 claimNote: nearSolver (live-check.js:303–309, toleranca 10^(−9)·max(1, |x|)) prekliče točen »wrong« iz verifyAi, zato pol velja za rešitev (»x ≈ 0«, »x ≈ 1«); sodbaKlepeta se ne zažene. Lastnik: seja kalkulatorja"
