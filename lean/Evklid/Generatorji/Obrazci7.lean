@@ -81,7 +81,7 @@ krožnici s premerom AB). Izrojeni primer C = A ali C = B je po dogovoru Mathlib
 π/2); šolski izrek je primer C ≠ A, B.
 obrazec: »\angle ACB = 90^\circ«
 obrazec: »R = \dfrac{c}{2}«
-pogoj: »C \text{ na krožnici s premerom } AB,\ C \ne A, B« -/
+pogoj: »C \text{ na krožnici s premerom } AB« -/
 theorem tales (A B C : P) : ∠ A C B = π / 2 ↔ dist C (midpoint ℝ A B) = dist A B / 2 := by
   rw [Sphere.angle_eq_pi_div_two_iff_mem_sphere_ofDiameter, EuclideanGeometry.mem_sphere]
   rfl

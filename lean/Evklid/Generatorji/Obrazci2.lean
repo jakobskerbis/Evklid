@@ -645,7 +645,7 @@ theorem celi_del (u : ℝ) (k : ℤ) : ⌊u⌋ = k ↔ (k : ℝ) ≤ u ∧ u < k
 
 /-! ## Kvadratna in kubična enačba -/
 
-/-- Vieta (dvojno rešitev x₁ = x₂ zajame `vieta_dvojna`): x₁ ≠ x₂ sta rešitvi ax² + bx + c = 0 (a ≠ 0) v poljubnem polju (realni ali kompleksni rešitvi);
+/-- Vieta: x₁ ≠ x₂ sta rešitvi ax² + bx + c = 0 (a ≠ 0) v poljubnem polju (realni ali kompleksni rešitvi);
 pri dvojni rešitvi `vieta_dvojna`.
 obrazec: »x_1 x_2 = \dfrac{c}{a}«
 obrazec: »x_1 + x_2 = -\tfrac{b}{a}, \; x_1 x_2 = \tfrac{c}{a}«
@@ -679,11 +679,20 @@ theorem vieta_dvojna (a b c x₀ : ℝ) (ha : a ≠ 0) (hD : b ^ 2 - 4 * a * c =
 obrazec: »x_1 + x_2 = -p«
 obrazec: »x_1 \cdot x_2 = q«
 obrazec: »x_1 + x_2 = -b«
-obrazec: »x_1 \cdot x_2 = c«
-pogoj: »x_1 \ne x_2« -/
+obrazec: »x_1 \cdot x_2 = c« -/
 theorem vieta_normirana {K : Type*} [Field K] (p q x₁ x₂ : K) (hne : x₁ ≠ x₂)
     (h₁ : x₁ ^ 2 + p * x₁ + q = 0) (h₂ : x₂ ^ 2 + p * x₂ + q = 0) : x₁ + x₂ = -p ∧ x₁ * x₂ = q := by
   have := vieta 1 p q x₁ x₂ one_ne_zero hne (by linear_combination h₁) (by linear_combination h₂)
+  simpa using this
+
+/-- Normirana enačba x² + px + q = 0 z dvojno rešitvijo x₁ = x₂ = x₀ (D = p² − 4q = 0).
+obrazec: »x_1 + x_2 = -p«
+obrazec: »x_1 \cdot x_2 = q«
+obrazec: »x_1 + x_2 = -b«
+obrazec: »x_1 \cdot x_2 = c« -/
+theorem vieta_normirana_dvojna (p q x₀ : ℝ) (hD : p ^ 2 - 4 * q = 0) (h : x₀ ^ 2 + p * x₀ + q = 0) :
+    x₀ + x₀ = -p ∧ x₀ * x₀ = q := by
+  have := vieta_dvojna 1 p q x₀ one_ne_zero (by linear_combination hD) (by linear_combination h)
   simpa using this
 
 /-- Razcep kvadratne funkcije z ničlama x₁ ≠ x₂.
@@ -745,7 +754,8 @@ theorem pozitivna_kvadratna (a b c : ℝ) (ha : 0 < a) (hD : b ^ 2 - 4 * a * c <
 
 /-- Kvadratna neenačba pri a > 0 in ničlah x₁ < x₂.
 obrazec: »a > 0: \ f(x) \le 0 \iff x_1 \le x \le x_2«
-obrazec: »a > 0:\ ax^2 + bx + c < 0 \text{ med ničlama}« -/
+obrazec: »a > 0:\ ax^2 + bx + c < 0 \text{ med ničlama}«
+pogoj: »x_1 < x_2« -/
 theorem kvadratna_neenacba (a b c x₁ x₂ : ℝ) (ha : 0 < a) (h12 : x₁ < x₂)
     (h₁ : a * x₁ ^ 2 + b * x₁ + c = 0) (h₂ : a * x₂ ^ 2 + b * x₂ + c = 0) (x : ℝ) :
     (a * x ^ 2 + b * x + c ≤ 0 ↔ x₁ ≤ x ∧ x ≤ x₂) ∧ (a * x ^ 2 + b * x + c < 0 ↔ x₁ < x ∧ x < x₂) := by
@@ -1316,6 +1326,7 @@ example := vieta (1 : ℝ) (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 
 example := vieta (1 : ℂ) 0 1 Complex.I (-Complex.I) one_ne_zero (by norm_num [Complex.ext_iff])
   (by simp) (by simp)
 example := vieta_dvojna 1 (-2) 1 1 (by norm_num) (by norm_num) (by norm_num)
+example := vieta_normirana_dvojna (-2) 1 1 (by norm_num) (by norm_num)
 example := vieta_normirana (-3 : ℝ) 2 1 2 (by norm_num) (by norm_num) (by norm_num)
 example := vieta_normirana (0 : ℂ) 1 Complex.I (-Complex.I) (by norm_num [Complex.ext_iff]) (by simp) (by simp)
 example := razcep_kvadratne 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 0

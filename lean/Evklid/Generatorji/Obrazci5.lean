@@ -369,7 +369,7 @@ theorem asimptota_racionalne (p q : ℝ[X]) :
 /-- Obrazec y = aₙ/bₙ brez pogoja velja le pri enakih stopnjah števca in imenovalca.
 obrazec: »y = \dfrac{a_n}{b_n}«
 pogoj: »\text{st}(p) = \text{st}(q)« -/
-theorem asimptota_enake_stopnje (p q : ℝ[X]) (hd : p.natDegree = q.natDegree) :
+theorem asimptota_enake_stopnje (p q : ℝ[X]) (_hq : q ≠ 0) (hd : p.natDegree = q.natDegree) :
     Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 (p.leadingCoeff / q.leadingCoeff)) ∧
     Tendsto (fun x => p.eval x / q.eval x) atBot (𝓝 (p.leadingCoeff / q.leadingCoeff)) :=
   (asimptota_racionalne p q).2 hd
@@ -610,7 +610,7 @@ example := kubicni_razcep (X * (X - C 1) * (X - C 2)) 0 1 2
 example := (asimptota_racionalne 1 X).1 (by rw [degree_one, degree_X]; norm_num)
 example := (asimptota_racionalne X (2 * X)).2 (by rw [natDegree_X, natDegree_mul (by norm_num) X_ne_zero]; simp)
 example := posevna_asimptota X 1 X (by rw [degree_one, degree_X]; norm_num)
-example := asimptota_enake_stopnje X (2 * X) (by rw [natDegree_X, natDegree_mul (by norm_num) X_ne_zero]; simp)
+example := asimptota_enake_stopnje X (2 * X) (mul_ne_zero two_ne_zero X_ne_zero) (by rw [natDegree_X, natDegree_mul (by norm_num) X_ne_zero]; simp)
 example := posevna_asimptota_kolicnik (X ^ 2 + 1) X X 1 X_ne_zero (by ring) (by rw [degree_one, degree_X]; norm_num)
 example := simetrija_binoma 5 2 (by norm_num)
 example := geometrijska_konvergenca 1 (1 / 2) one_ne_zero
