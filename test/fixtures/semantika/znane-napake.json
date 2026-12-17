@@ -1,0 +1,413 @@
+{
+  "opis": "Znane napake na main (izhodišče 17. 12. 2026): primer × izvedba, ki se danes ne ujema s specifikacijo. test/preverjanje/semantika.test.js jih teče kot todo in pade, ko kateri začne veljati: takrat ga odstrani s seznama.",
+  "napake": [
+    {
+      "primer": "SEM-003",
+      "izvedba": "sympy",
+      "razlog": "»-2« napačno (pričakovano pravilno); »1 + √3·i« pravilno (pričakovano napačno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-008",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-009",
+      "izvedba": "sympy",
+      "razlog": "»1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-011",
+      "izvedba": "sympy",
+      "razlog": "»4« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-012",
+      "izvedba": "sympy",
+      "razlog": "»-2« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-013",
+      "izvedba": "sympy",
+      "razlog": "»-8« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-016",
+      "izvedba": "sympy",
+      "razlog": "»-2« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-018",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-019",
+      "izvedba": "sympy",
+      "razlog": "»-3« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-020",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-021",
+      "izvedba": "sympy",
+      "razlog": "»1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-022",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-024",
+      "izvedba": "sympy",
+      "razlog": "»-∛2« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-025",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-027",
+      "izvedba": "sympy",
+      "razlog": "»-5« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-030",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-031",
+      "izvedba": "sympy",
+      "razlog": "»-1/2« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-040",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-041",
+      "izvedba": "sympy",
+      "razlog": "»-1« napačno (pričakovano pravilno)",
+      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
+    },
+    {
+      "primer": "SEM-063",
+      "izvedba": "sympy",
+      "razlog": "»3π/4« napačno (pričakovano pravilno); »-π/4« pravilno (pričakovano napačno)",
+      "vzrok": "server/cas/worker.py:93 arccot → sp.acot (zaloga (−π/2, π/2], ne (0, π))"
+    },
+    {
+      "primer": "SEM-066",
+      "izvedba": "sympy",
+      "razlog": "»5π/6« napačno (pričakovano pravilno); »-π/6« pravilno (pričakovano napačno)",
+      "vzrok": "server/cas/worker.py:93 arccot → sp.acot (zaloga (−π/2, π/2], ne (0, π))"
+    },
+    {
+      "primer": "SEM-068",
+      "izvedba": "sympy",
+      "razlog": "»2π/3« napačno (pričakovano pravilno); »-π/3« pravilno (pričakovano napačno)",
+      "vzrok": "server/cas/worker.py:93 arccot → sp.acot (zaloga (−π/2, π/2], ne (0, π))"
+    },
+    {
+      "primer": "SEM-077",
+      "izvedba": "vadnica",
+      "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-077",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-077",
+      "izvedba": "preveri-se",
+      "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-082",
+      "izvedba": "vadnica",
+      "razlog": "»8 %« napačno (pričakovano pravilno); »0,08 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-082",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»8 %« napačno (pričakovano pravilno); »0,08 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-082",
+      "izvedba": "preveri-se",
+      "razlog": "»8 %« napačno (pričakovano pravilno); »0,08 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-083",
+      "izvedba": "vadnica",
+      "razlog": "»10 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-083",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»10 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-083",
+      "izvedba": "preveri-se",
+      "razlog": "»10 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-084",
+      "izvedba": "vadnica",
+      "razlog": "»37,5 %« napačno (pričakovano pravilno); »0,375 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-084",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»37,5 %« napačno (pričakovano pravilno); »0,375 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-084",
+      "izvedba": "preveri-se",
+      "razlog": "»37,5 %« napačno (pričakovano pravilno); »0,375 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-085",
+      "izvedba": "vadnica",
+      "razlog": "»50 %« napačno (pričakovano pravilno); »0,5 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-085",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»50 %« napačno (pričakovano pravilno); »0,5 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-085",
+      "izvedba": "preveri-se",
+      "razlog": "»50 %« napačno (pričakovano pravilno); »0,5 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-086",
+      "izvedba": "vadnica",
+      "razlog": "»12,5 %« napačno (pričakovano pravilno); »0,125 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-086",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»12,5 %« napačno (pričakovano pravilno); »0,125 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-086",
+      "izvedba": "preveri-se",
+      "razlog": "»12,5 %« napačno (pričakovano pravilno); »0,125 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-088",
+      "izvedba": "vadnica",
+      "razlog": "»75 %« napačno (pričakovano pravilno); »0,75 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-088",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»75 %« napačno (pričakovano pravilno); »0,75 %« pravilno (pričakovano napačno)",
+      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
+    },
+    {
+      "primer": "SEM-088",
+      "izvedba": "preveri-se",
+      "razlog": "»75 %« napačno (pričakovano pravilno); »0,75 %« pravilno (pričakovano napačno)",
+      "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
+    },
+    {
+      "primer": "SEM-090",
+      "izvedba": "sympy",
+      "razlog": "»0,7« pravilno (pričakovano napačno)",
+      "vzrok": "server/cas/worker.py:372 decimals_tol (meja pol enote vključena, ×1,0001: 0,7 sprejme za 0,75)"
+    },
+    {
+      "primer": "SEM-102",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 10^(-16): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-103",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = ±√(4 + 10^(-13)): 0 rešitev namesto 2",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-104",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 1000 + 10^(-30): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-105",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 10^(-12): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-105",
+      "izvedba": "klepet",
+      "razlog": "»x = 0« pravilno (pričakovano napačno): lažna potrditev pola v poznejšem sporočilu",
+      "vzrok": "server/sodba-koraka.js stepVerdict (:501) → judgeStep (:695) → server/live-check.js:1521 claimNote: nearSolver (live-check.js:303–309, toleranca 10^(−9)·max(1, |x|)) prekliče točen »wrong« iz verifyAi, zato pol velja za rešitev (»x ≈ 0«, »x ≈ 1«); sodbaKlepeta se ne zažene. Lastnik: seja kalkulatorja"
+    },
+    {
+      "primer": "SEM-106",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = -10^(-20): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-107",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 1 + 10^(-15): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-108",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = -5 + 10^(-14): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-109",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = ±√(1 + 10^(-12)): 0 rešitev namesto 2",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-110",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = ±10^(-10): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-111",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 3 - 10^(-16): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-112",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 2·10^15/(10^15 - 1): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-114",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 1000 + 10^(-18): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-115",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = ±√(9 + 10^(-14)): 0 rešitev namesto 2",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-116",
+      "izvedba": "vadnica",
+      "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+    },
+    {
+      "primer": "SEM-116",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+    },
+    {
+      "primer": "SEM-116",
+      "izvedba": "preveri-se",
+      "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
+      "vzrok": "public/preveri-se.js:110 parseAnswerLine (toleranca pol zadnjega mesta, ne zaokroženi podatki)"
+    },
+    {
+      "primer": "SEM-117",
+      "izvedba": "vadnica",
+      "razlog": "»9,6« napačno (pričakovano pravilno)",
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+    },
+    {
+      "primer": "SEM-117",
+      "izvedba": "vadnica-telefon",
+      "razlog": "»9,6« napačno (pričakovano pravilno)",
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+    },
+    {
+      "primer": "SEM-117",
+      "izvedba": "preveri-se",
+      "razlog": "»9,6« napačno (pričakovano pravilno)",
+      "vzrok": "public/preveri-se.js:110 parseAnswerLine (toleranca pol zadnjega mesta, ne zaokroženi podatki)"
+    },
+    {
+      "primer": "SEM-121",
+      "izvedba": "kalkulator",
+      "razlog": "0.00002 namesto -1: druga vrednost",
+      "vzrok": "public/graph/scisolve.js:1154 plotText (graf dobi 2·10^(−5), vrednost pa bere E kot spremenljivko)"
+    },
+    {
+      "primer": "SEM-132",
+      "izvedba": "kalkulator",
+      "razlog": "∅ namesto x = 1 + 10^(-12): 0 rešitev namesto 1",
+      "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
+    },
+    {
+      "primer": "SEM-132",
+      "izvedba": "skener-sodba",
+      "razlog": "»x = 1 + 10^(-12)« napačno (pričakovano pravilno)",
+      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
+    },
+    {
+      "primer": "SEM-132",
+      "izvedba": "klepet",
+      "razlog": "»x = 1« pravilno (pričakovano napačno): lažna potrditev pola v poznejšem sporočilu",
+      "vzrok": "server/sodba-koraka.js stepVerdict (:501) → judgeStep (:695) → server/live-check.js:1521 claimNote: nearSolver (live-check.js:303–309, toleranca 10^(−9)·max(1, |x|)) prekliče točen »wrong« iz verifyAi, zato pol velja za rešitev (»x ≈ 0«, »x ≈ 1«); sodbaKlepeta se ne zažene. Lastnik: seja kalkulatorja"
+    }
+  ]
+}

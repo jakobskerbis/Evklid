@@ -483,7 +483,7 @@ export function createCalculator(root, opts) {
     if (/e/.test(s)) s = s.replace(/e([+-]?)(\d+)/, (m, sg, d) => `·10^(${sg === "-" ? "-" : ""}${d})`);
     return comma() ? s.replace(".", ",") : s;
   };
-  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg)(?![a-z])/;
+  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg|arcctg)(?![a-z])/;
   function fromSci(names) {
     const sh = (names?.length && opts.shared?.()) || null;
     if (!sh || state.zapis !== 3) return [];

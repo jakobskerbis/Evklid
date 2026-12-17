@@ -10,7 +10,7 @@
 //   decimalna vejica (2,5) zunaj oklepajev, »:« kot deljenje
 
 // ---------- vgrajene funkcije ----------
-
+import { tocnaPotenca } from "./tocni-eksponent.js";
 const DEG = Math.PI / 180;
 const fact = (n) => {
   if (n < 0 || !Number.isFinite(n)) return NaN;
@@ -221,7 +221,7 @@ const LISTF = {
   length: (l) => l.length,
   count: (l) => l.length,
 };
-const ALIASES = { asin: "arcsin", acos: "arccos", atan: "arctan", acot: "arccot", arctg: "arctan", tg: "tan", ctg: "cot", sh: "sinh", ch: "cosh", th: "tanh", lg: "log", sqr: "sqrt", asinh: "arsinh", acosh: "arcosh", atanh: "artanh", avg: "mean", ncr: "nCr", npr: "nPr", binom: "nCr", ceiling: "ceil" }; // ceiling: zapis SymPy (AUDIT-133)
+const ALIASES = { asin: "arcsin", acos: "arccos", atan: "arctan", acot: "arccot", arctg: "arctan", arcctg: "arccot", tg: "tan", ctg: "cot", sh: "sinh", ch: "cosh", th: "tanh", lg: "log", sqr: "sqrt", asinh: "arsinh", acosh: "arcosh", atanh: "artanh", avg: "mean", ncr: "nCr", npr: "nPr", binom: "nCr", ceiling: "ceil" }; // ceiling: zapis SymPy (AUDIT-133)
 const INVERSE = { sin: "arcsin", cos: "arccos", tan: "arctan", cot: "arccot", sinh: "arsinh", cosh: "arcosh", tanh: "artanh" };
 
 /** Funkcija ene same vrednosti (sin, ln, √ …; tudi sopomenke)? Pri njej vejica med števkami ne more ločiti argumentov. */
@@ -1102,7 +1102,7 @@ export function compile(node, ctx = {}) {
       }
       const f = { "+": ADD, "-": SUB, "*": MUL, "/": DIV, "^": POW }[node.k];
       // hitra pot za števila
-      const raw = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "^": pow }[node.k];
+      const raw = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "^": node.k === "^" ? tocnaPotenca(node.b, pow) : pow }[node.k]; // MAT-01: konstanten eksponent točno
       return (s) => {
         const x = a(s);
         const y = b(s);

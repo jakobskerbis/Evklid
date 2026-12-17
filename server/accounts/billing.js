@@ -7,7 +7,7 @@
 // - skrbniške aktivacijske kode (seznam, nova koda, izklop);
 // - dnevna opravila: usklajevanje naročnin s Stripom, opomnik pred koncem kode in pred letno obnovitvijo.
 import { randomToken, sha256, Throttle } from "./auth.js";
-import { passesFor, passByDays, passByKey, passForDaysLeft, paidActive, planFor, planByKey, planOfPrice, isPremiumChild, GRACE_DAYS, currencyDecimals, schoolPlanFor, isSchoolPlan, planLevel, levelPlanFor, familyPlanFor, passCapUsd, planGuarantee, vatRateFor, eurVatFor, aiCapFromNetEur } from "./plans.js";
+import { passesFor, passByDays, passByKey, passForDaysLeft, paidActive, planFor, planByKey, planOfPrice, isPremiumChild, GRACE_DAYS, currencyDecimals, schoolPlanFor, isSchoolPlan, planLevel, levelPlanFor, familyPlanFor, passCapUsd, planGuarantee, vatRateFor, eurVatFor, aiCapFromNetEur, carriesToStripe } from "./plans.js";
 import { BIRTH_MISSING_PAY } from "./age.js";
 import { Schedules, nowParts, cleanDate, TEST_KINDS } from "../orodja/schedule.js";
 import { cleanText } from "./settings.js";
@@ -673,7 +673,7 @@ export function mountBilling(app, ctx) {
         const { prices } = plan.school ? await stripe.ensureSchoolPrices() : await stripe.ensurePrices(plan.currency || "EUR");
         const trialEnd = Math.max(Date.parse(parent.trial_ends_at || 0) || 0, Date.parse(parent.promo_until || 0) || 0);
         const subscription_data = { metadata: { parent_id: parent.id, parent_uid: parent.uid || undefined } };
-        if (trialEnd - Date.now() > 49 * 3600000) subscription_data.trial_end = Math.floor(trialEnd / 1000);
+        if (carriesToStripe(trialEnd)) subscription_data.trial_end = Math.floor(trialEnd / 1000); // AUDIT-202: isti prag kot Račun
         session = await stripe.request("POST", "/checkout/sessions", {
           mode: "subscription",
           customer_email: email,

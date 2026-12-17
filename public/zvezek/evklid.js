@@ -19,7 +19,7 @@
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, FORMATI, MAX_W, MAX_H, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
+import { okvir, FORMATI, mejeVsebine, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
 import { KARO, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
@@ -43,7 +43,8 @@ export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TE
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
 // barva natisnjenega zapisa (funkcija 31): kot barva peresa (server/zvezek.js cistPredmet)
 export const pravaBarvaTiska = (b) => typeof b === "string" && b !== "zelena" && (Object.hasOwn(PERO_BARVE, b) || (LASTNA_BARVA.test(b) && !podobnaZeleni(b)));
-export function predmetIzZapisa(p) {
+// meje: [W, H] vsebine strani (mejeVsebine(format) iz poteza.js; tabla je večja)
+export function predmetIzZapisa(p, [MAX_W, MAX_H] = mejeVsebine()) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
   if (!pravVnos(p.vnos)) return null;
