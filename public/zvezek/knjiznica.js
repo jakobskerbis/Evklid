@@ -55,10 +55,11 @@ export const izbiraPapirja = (predloga, { t, esc }) => {
 // Velikost in lega strani (funkcija 30): pravokotnik v razmerju strani in ime. Predloge strani (Cornell, plan, poročilo)
 // so narisane za A4 pokončno: ob njihovi izbiri je izbran A4 pokončno, druge velikosti niso na voljo (poveziFormat).
 export const izbiraFormata = (format, { t, esc }) => {
-  const najvec = Math.max(...Object.values(FORMATI).flat());
+  // tabla (ideja 44) je mnogo večja: ikona v razmerju 4 : 3 v polni velikosti, druge glede na največjo stran
+  const najvec = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").flatMap(([, v]) => v));
   const izbira = (f) => {
-    const [w, h] = FORMATI[f].map((v) => Math.round((36 * v) / najvec));
-    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}</span></label>`;
+    const [w, h] = f === "tabla" ? [44, 33] : FORMATI[f].map((v) => Math.round((36 * v) / najvec));
+    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}${f === "tabla" ? `<small class="muted zv-format-opis">${esc(t("zv.format.tablaOpis"))}</small>` : ""}</span></label>`;
   };
   return `<fieldset class="zv-predloge zv-formati" aria-describedby="zv-format-opomba"><legend>${esc(t("zv.format"))}</legend>${IMENA_FORMATOV.map(izbira).join("")}<small class="muted zv-format-opomba" id="zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
 };
