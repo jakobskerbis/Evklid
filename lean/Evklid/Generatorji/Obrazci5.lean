@@ -366,9 +366,7 @@ theorem asimptota_racionalne (p q : ℝ[X]) :
     simp only [hd, sub_self, zpow_zero, mul_one] at h
     exact h.tendsto_nhds tendsto_const_nhds
 
-/-- Obrazec y = aₙ/bₙ brez pogoja velja le pri enakih stopnjah števca in imenovalca.
-obrazec: »y = \dfrac{a_n}{b_n}«
-pogoj: »\text{st}(p) = \text{st}(q)« -/
+/-- y = aₙ/bₙ je vodoravna asimptota pri enakih stopnjah števca in imenovalca (q ≠ 0). -/
 theorem asimptota_enake_stopnje (p q : ℝ[X]) (_hq : q ≠ 0) (hd : p.natDegree = q.natDegree) :
     Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 (p.leadingCoeff / q.leadingCoeff)) ∧
     Tendsto (fun x => p.eval x / q.eval x) atBot (𝓝 (p.leadingCoeff / q.leadingCoeff)) :=

@@ -1533,7 +1533,7 @@ const GENS = [
             answer: frAns(a, c),
             hint: "Števec in imenovalec imata enako stopnjo: asimptota je količnik vodilnih koeficientov.",
             data: { given: [`f(x) = ${f}`], find: ["k"] },
-            formula: "y = \\dfrac{a_n}{b_n}",
+            formula: "\\text{st}(p) = \\text{st}(q):\\ y = \\dfrac{a_n}{b_n}",
             solution: `Stopnji števca in imenovalca sta enaki (1).\n$k = \\dfrac{${a}}{${c}} = ${ft(a, c)}$`,
           };
         }
@@ -1619,7 +1619,7 @@ const GENS = [
         answer: frAns(xn, xd),
         hint: "Najprej določi vodoravno asimptoto $y = k$, nato reši enačbo $f(x) = k$.",
         data: { given: [`f(x) = ${f}`], find: ["x"] },
-        formula: ["y = \\dfrac{a_n}{b_n}", "f(x) = k"],
+        formula: ["\\text{st}(p) = \\text{st}(q):\\ y = \\dfrac{a_n}{b_n}", "f(x) = k"],
         solution: `Asimptota: $y = ${a}$.\n$${poly([a, b, c])} = ${a}(${poly([1, d, e])})$\n$${tm(b - a * d, "x", true)} = ${a * e - c}$\n$x = ${ft(xn, xd)}$`,
       };
     },
