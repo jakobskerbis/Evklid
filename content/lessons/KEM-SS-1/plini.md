@@ -30,6 +30,12 @@ Molekula $\mathrm{CO_2}$ je precej večja od molekule $\mathrm{H_2}$. Zakaj pote
 V plinu so delci zelo daleč narazen, medmolekulske sile so zanemarljive. Skoraj vsa prostornina je prazen prostor med delci, njihova lastna velikost pri tem skoraj ne šteje.
 :::
 
+**Kaj pove delčna slika o plinih.** Delci plina so daleč narazen, se ves čas hitro in neurejeno gibljejo ter trkajo med seboj in v stene posode. Iz tega sledijo tri značilne lastnosti plinov:
+
+- **Plin zapolni ves prostor.** Delcev nič ne drži skupaj, zato se razletijo po vsej posodi. Plin nima svoje oblike ne svoje prostornine: vzame obliko in prostornino posode.
+- **Plin je stisljiv.** Med delci je večinoma prazen prostor. Ko potisneš bat brizge, se delci le približajo; njihovo število in velikost ostaneta enaka. Tekočine ali trdne snovi skoraj ne moreš stisniti, ker se delci že dotikajo.
+- **Plini difundirajo.** Zaradi neurejenega gibanja se delci enega plina sami od sebe pomešajo z delci drugega, dokler ni zmes povsod enaka. Zato vonj parfuma kmalu zaznaš na drugem koncu sobe. Pri isti temperaturi se lažji delci gibljejo hitreje, zato lažji plin difundira hitreje.
+
 **Prvi korak posplošitve: molska prostornina.** Prostornino enega mola plina imenujemo **molska prostornina** $V_m$. Dobimo jo, ko prostornino plina delimo z množino:
 
 $$V_m = \frac{V}{n}$$
@@ -161,6 +167,7 @@ $T = 15 + 273 = 288\,\mathrm{K}$, $n = \dfrac{20\,000 \cdot 12}{8{,}314 \cdot 28
 ## Povzetek
 
 - Pri istem tlaku in temperaturi ima en mol katerega koli plina enako prostornino, ker so delci daleč narazen.
+- Plin zapolni ves prostor, je stisljiv in difundira, ker so delci daleč narazen in se neurejeno gibljejo.
 - Molska prostornina: $V_m = \dfrac{V}{n}$, enota $\mathrm{L/mol}$. Pri normalnih pogojih ($0\,^\circ\mathrm{C}$; $101{,}3\,\mathrm{kPa}$) je $22{,}4\,\mathrm{L/mol}$, pri $25\,^\circ\mathrm{C}$ približno $24{,}5\,\mathrm{L/mol}$.
 - Splošna plinska enačba: $pV = nRT$, $R = 8{,}314\,\mathrm{kPa \cdot L/(mol \cdot K)}$ (tlak v kPa, prostornina v L).
 - Temperatura vedno v kelvinih: $T = t + 273$.
@@ -245,6 +252,48 @@ Pozor na dogovore. Starejši »normalni pogoji« so $0\,^\circ\mathrm{C}$ in $10
 = 499 kPa | 1
 ~ 44,9 | Temperatura mora biti v kelvinih: $T = 27 + 273 = 300\,\mathrm{K}$.
 > $p = \dfrac{nRT}{V} = \dfrac{2{,}0\,\mathrm{mol} \cdot 8{,}314\,\mathrm{kPa \cdot L/(mol \cdot K)} \cdot 300\,\mathrm{K}}{10\,\mathrm{L}} \approx 499\,\mathrm{kPa}$, približno petkrat več od zračnega tlaka.
+
+? Risba kaže isti plin v zaprti brizgi pred stiskanjem bata (A) in po njem (B), pri enaki temperaturi. Katera trditev pravilno razloži, kar kaže risba?
+:::risba skica
+opis: Dve posodi z batom na vrhu. V levi posodi A je osem enakih krogcev, delcev plina, razporejenih po vsej posodi. Desna posoda B je enako široka, a pol nižja, ker je bat potisnjen navzdol; črtkano je narisana prejšnja višina. V njej je spet osem enako velikih krogcev, razporejenih po vsej manjši posodi, z manjšimi razmiki.
+območje: 0; -0,8 .. 12; 5,6
+enota: 25
+pravokotnik: 0,5; 0,5 .. 5,5; 4,5
+črta: 0,5; 4,5 -> 5,5; 4,5 | debelo
+črta: 3; 4,5 -> 3; 5,4 | debelo
+krog: 1,2; 1,1 | 0,25 | modra
+krog: 3; 1 | 0,25 | modra
+krog: 4,7; 1,3 | 0,25 | modra
+krog: 2; 2,4 | 0,25 | modra
+krog: 3,9; 2,6 | 0,25 | modra
+krog: 1,1; 3,8 | 0,25 | modra
+krog: 2,9; 3,7 | 0,25 | modra
+krog: 4,8; 3,9 | 0,25 | modra
+pravokotnik: 6,5; 0,5 .. 11,5; 2,5
+črta: 6,5; 2,5 -> 11,5; 2,5 | debelo
+črta: 9; 2,5 -> 9; 5,4 | debelo
+črta: 6,5; 2,5 -> 6,5; 4,5 | črtkano
+črta: 11,5; 2,5 -> 11,5; 4,5 | črtkano
+črta: 6,5; 4,5 -> 11,5; 4,5 | črtkano
+krog: 7,1; 1 | 0,25 | modra
+krog: 8,3; 1,1 | 0,25 | modra
+krog: 9,6; 0,9 | 0,25 | modra
+krog: 10,9; 1,1 | 0,25 | modra
+krog: 7,4; 2 | 0,25 | modra
+krog: 8,7; 1,9 | 0,25 | modra
+krog: 10; 1,9 | 0,25 | modra
+krog: 11; 2 | 0,25 | modra
+napis: 3; -0,4 | A | sredina
+napis: 9; -0,4 | B | sredina
+:::
+- Delci so se pri stiskanju skrčili, zato gre plin v manjšo prostornino.
+~ Krogci v A in B so enako veliki. Delci se ne skrčijo, zmanjša se le prazen prostor med njimi.
+- Del delcev je iz brizge ušel, zato je plina manj.
+~ Preštej krogce: v A in B jih je po osem. Brizga je zaprta, število delcev ostane enako.
+- Delci so se zbrali v enem delu posode, ostali prostor je prazen.
+~ V B so delci spet razporejeni po vsej posodi. Plin vedno zapolni ves prostor, ki ga ima na voljo.
++ Razmiki med delci so se zmanjšali; število in velikost delcev sta ostala enaka.
+> Plin je stisljiv, ker je med delci večinoma prazen prostor. Stiskanje zmanjša le razmike, delci pa še naprej zapolnjujejo ves (manjši) prostor.
 
 :::simboli
 V_m | molska prostornina | V_m = \frac{V}{n} | L/mol | pri normalnih pogojih $22{,}4\,\mathrm{L/mol}$

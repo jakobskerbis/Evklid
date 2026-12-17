@@ -12,7 +12,7 @@ import { LANGUAGE_CODES, langInfo } from "../../public/i18n/languages.js";
 import { SCHOOL_SYSTEMS, SYSTEM_IDS, isRegional, gradesOf } from "../../public/regions.js";
 import { PROFILE_SETTINGS, DEVICE_SETTINGS, SCHEDULE_SETTINGS, EVENT_KINDS, deviceValue } from "../../public/settings-registry.js";
 import { scheduleView } from "../orodja/schedule.js";
-import { goalsFor, validDate, DEFAULT_GOAL } from "../../public/goal-data.js";
+import { goalsFor, validDate, DEFAULT_GOAL, datumCilja } from "../../public/goal-data.js";
 import { Avatars } from "../igre/avatar.js";
 import { ITEMS, SLOTS, MULTI_MAX, isMulti, itemOf, wear } from "../../public/avatar.js";
 import { INTERESTS, cleanInterests } from "../../public/interests.js";
@@ -225,7 +225,7 @@ function profileView(student) {
     detailed: s.detailed ? "on" : "off",
     data_mode: s.data_mode,
     goal: s.goal,
-    goal_date: s.goal_date,
+    goal_date: datumCilja(s),
     goal_reminder: s.goal_reminder ? "on" : "off",
     xp_goal: String(s.xp_goal ?? 50),
     interests: s.interests ?? [],

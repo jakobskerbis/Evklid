@@ -20,14 +20,19 @@ test("matrika: 9 različnih kombinacij, vsi trije pogoni, telefoni, tablici in r
   for (const z of MATRIKA.filter((z) => z.brskalnik === "firefox")) assert.equal(z.mobilno, false, z.id);
 });
 
-test("matrika: pravilo telefon/računalnik je isto kot v public/style.css (760 px, dotik do 1240 px)", () => {
+test("matrika: pravilo telefon/računalnik je isto kot v public/style.css (760 px, dotik do 1240 px pokončno ali nizko)", () => {
   const css = fs.readFileSync(new URL("../../public/style.css", import.meta.url), "utf8");
   assert.match(css, /@media \(max-width: 760px\), \(max-width: 1240px\) and \(hover: none\) and \(pointer: coarse\)/);
   assert.equal(tokZa({ w: 760, dotik: false }), "telefon");
   assert.equal(tokZa({ w: 761, dotik: false }), "racunalnik");
-  assert.equal(tokZa({ w: 1180, dotik: true }), "telefon");
-  assert.equal(tokZa({ w: 1240, dotik: true }), "telefon");
-  assert.equal(tokZa({ w: 1366, dotik: true }), "racunalnik");
+  assert.match(css, /\(max-width: 1240px\) and \(hover: none\) and \(pointer: coarse\) and \(orientation: portrait\), \(max-width: 1240px\) and \(hover: none\) and \(pointer: coarse\) and \(max-height: 600px\)/);
+  assert.equal(tokZa({ w: 820, h: 1180, dotik: true }), "telefon");
+  assert.equal(tokZa({ w: 1024, h: 1366, dotik: true }), "telefon");
+  assert.equal(tokZa({ w: 844, h: 390, dotik: true }), "telefon");
+  // Ležeča tablica: postavitev kot računalnik (j, 10. 12. 2026, kartica »Kot računalnik«).
+  assert.equal(tokZa({ w: 1180, h: 820, dotik: true }), "racunalnik");
+  assert.equal(tokZa({ w: 1240, h: 800, dotik: true }), "racunalnik");
+  assert.equal(tokZa({ w: 1366, h: 1024, dotik: true }), "racunalnik");
 });
 
 test("matrika: vrste napak ustrezajo sporočilom dimnega testa", () => {

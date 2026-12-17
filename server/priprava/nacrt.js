@@ -32,7 +32,7 @@ const razlika = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(
 
 // Ocena teme iz izkazanega znanja (progress.js topicScore, ista lestvica kot pripravljenost na izpit; samo ročna oznaka
 // »obvladano« in zgrešena zadnja ponovitev nista obvladano).
-export const ocenaTeme = (s, zdaj) => topicScore(s, zdaj, { izkazano: true });
+export const ocenaTeme = (s, zdaj) => topicScore(s, zdaj);
 
 export function enoteTeme(t) {
   if (!t.vaja) return t.ocena >= 1 ? [] : ["zapiski"];

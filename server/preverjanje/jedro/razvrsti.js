@@ -12,6 +12,7 @@ import { primerjajParameter } from "./parameter.js";
 import { primerjajKompleksno } from "./kompleksne.js";
 import { primerjajVrednost } from "./vrednosti.js";
 import { razumeNalogo } from "./zaprto.js";
+import { prepoznaFunkcijo, primerjajFunkcijo } from "./funkcije.js";
 import { preoblikuj, prepoznaBesedilno, primerjajBesedilno, verigaOdgovora, neporacunano } from "./predloge.js";
 
 export const jedroBesediloOn = () => process.env.EVKLID_JEDRO_BESEDILO === "1";
@@ -24,10 +25,11 @@ const DELI = [
   ["zaporedja", "4.12", (n) => /zaporedj|geometrijsk\w* vrst/i.test(n), primerjajZaporedje],
   ["geometrija", "4.8–4.9", (n) => /\b[A-Z]\s*\(|\b[a-z]\s*=\s*\(/.test(n) && /razdalj|razpolovi|vektor|smern|naklon|plo[šs][čc]in\w* trikotnik/i.test(n), primerjajGeometrijo],
   ["telesa", "4.7", (n) => /prostornin|povr[šs]in|plo[šs][čc]in|obseg|telesn\w* diagonal/i.test(n) && /krogl|\bkrog|kvadrat|pravokotnik|kock|kvad|valj|sto[žz]|trapez/i.test(n), primerjajTelo],
-  ["parameter", "4.4", (n) => /parametr/i.test(n) || (/\ba\b|\ba[x(]|[x)]a\b/.test(n) && /\bx\b|\dx|x\b/.test(n) && !/[<>≤≥]/.test(n)), primerjajParameter],
+  ["parameter", "4.4", (n) => /parametr/i.test(n) || (/(?<![\p{L}\d_])a(?![\p{L}\d_])|(?<![\p{L}\d_])a[x(]|[x)]a(?![\p{L}\d_])/u.test(n) && /\bx\b|\dx|x\b/.test(n) && !/[<>≤≥]/.test(n)), primerjajParameter],
   ["sistemi", "4.10.1", (n) => (n.match(/=/g) || []).length >= 2 && /[;]|\sin\s/.test(n) && /y/.test(n), primerjajSistem],
   ["kompleksne", "4.3.4", (n, o) => /(?:\d|\b)i\b/.test(o) && /=\s*0/.test(n), primerjajKompleksno],
   ["besedilna", "4.7, 4.15–4.16", (n) => prepoznaBesedilno(n), primerjajBesedilno],
+  ["funkcije", "4.8, 4.13–4.14", (n) => prepoznaFunkcijo(n), primerjajFunkcijo],
   ["vrednost", "4.15–4.16", (n) => /^[\d\s+\-*/^().,!√π·CVPbinomsqrtpi;]+$/.test(n.replace(/[A-Za-z]+/g, (w) => (["C", "V", "P", "binom", "sqrt", "pi"].includes(w) ? w : "§"))), primerjajVrednost],
 ];
 

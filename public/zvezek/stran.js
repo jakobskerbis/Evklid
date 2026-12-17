@@ -10,6 +10,7 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
+import { urediDiagram } from "./diagram.js";
 import { mereStrani, FORMATI, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
 import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
@@ -523,11 +524,22 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     return i;
   };
   const visina = () => oy(strani.length) - RAZMIK;
+  let predstavitev = -1; // predstavitev (ideja 42): stran, prilegana zaslonu (kamera se ne omejuje)
+  let predPredstavitvijo = null; // povečava pred predstavitvijo (glede na prilegaj), vrne se ob koncu
   function omeji() {
+    if (predstavitev >= 0) return void predstavi_(predstavitev);
     kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s));
     const ws = vw / kam.s, hs = vh / kam.s, W = sirinaVseh();
     kam.x = ws >= W ? -(ws - W) / 2 : Math.max(-ws * 0.4, Math.min(W - ws * 0.6, kam.x));
     kam.y = Math.max(-hs * 0.5, Math.min(visina() - hs * 0.5, kam.y));
+  }
+  // cela stran i na zaslonu, na sredini (brez meje povečave: pokončna stran na ležečem zaslonu)
+  function predstavi_(i) {
+    if (i >= strani.length) i = predstavitev = strani.length - 1; // stran izbrisana med predstavitvijo
+    const [W, H] = mere(i);
+    kam.s = Math.min(vw / W, vh / H) * 0.97;
+    kam.x = ox(i) - (vw / kam.s - W) / 2;
+    kam.y = oy(i) - (vh / kam.s - H) / 2;
   }
   function velikost() {
     const r = oder.getBoundingClientRect();
@@ -1553,6 +1565,24 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // ali je pogled na vrhu strani i (dotik sličice tekoče strani: na vrhu odpre možnosti, sicer skoči na vrh)
     naVrhuStrani: (i) => Math.abs(kam.y - (oy(i) - (vw < 600 ? 8 : 24) / kam.s)) * kam.s < 24,
     // y: mesto na strani (oznaka zapisa, funkcija 23), ki naj bo v zgornji tretjini zaslona
+    // predstavitev (ideja 42): i = stran čez cel zaslon; null konča (povečava kot pred predstavitvijo)
+    predstavi(i) {
+      if (i == null) {
+        if (predstavitev < 0) return;
+        predstavitev = -1;
+        velikost();
+        // povečava kot pred predstavitvijo (glede na širino strani na novi velikosti zaslona)
+        if (predPredstavitvijo) kam.s = prilegaj * predPredstavitvijo.s;
+        predPredstavitvijo = null;
+        omeji();
+        narisi();
+        return;
+      }
+      if (!strani[i]) return;
+      if (predstavitev < 0) predPredstavitvijo = { s: kam.s / prilegaj };
+      predstavitev = i;
+      velikost();
+    },
     pojdiNaStran(i, y = null) {
       kam.y = oy(i) - (vw < 600 ? 8 : 24) / kam.s + (Number.isFinite(y) ? Math.max(0, y - vh / 3 / kam.s) : 0);
       omeji();
@@ -1793,6 +1823,32 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       });
       zamenjajIzbor(st, nove);
       return liki.length;
+    },
+    // Uredi diagram (ideja 43): skica v izboru postane urejen diagram (diagram.js). Konice puščic, narisane posebej, se
+    // zlijejo s puščico (izbrišejo); vse je en korak zgodovine. Vrne število spremenjenih potez; 0 brez sprememb, -1
+    // ko so v izboru liki ali puščice, a je diagram že urejen.
+    izborDiagram() {
+      const st = izbor && strani[izbor.i];
+      if (!st) return 0;
+      const { nove, odstrani, spremenjenih, oblik } = urediDiagram(izbor.poteze, { karo: naKaru(izbor.i) });
+      if (!spremenjenih) return oblik ? -1 : 0;
+      const zamenjane = [], odstranjene = [];
+      izbor.poteze.forEach((s, k) => {
+        const j = st.poteze.indexOf(s);
+        if (j < 0) return;
+        if (odstrani.includes(k)) odstranjene.push([j, s]);
+        else if (nove[k] !== s) zamenjane.push([s, nove[k]]);
+      });
+      odstranjene.sort((p, q) => p[0] - q[0]);
+      for (const [s, n] of zamenjane) st.poteze[st.poteze.indexOf(s)] = n;
+      for (const [, s] of [...odstranjene].reverse()) st.poteze.splice(st.poteze.indexOf(s), 1);
+      zapisi({ stran: st, dodane: [], odstranjene, zamenjane });
+      const poteze = nove.filter(Boolean).filter((s) => st.poteze.includes(s));
+      izbor = poteze.length ? { i: izbor.i, poteze, okvir: okvirIzbora(poteze) } : null;
+      narisi();
+      obSpremembi(st);
+      obIzbor(izbor);
+      return spremenjenih;
     },
     izborPobarvaj(barva) {
       const st = izbor && strani[izbor.i];
