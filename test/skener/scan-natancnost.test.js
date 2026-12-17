@@ -32,13 +32,18 @@ test("MAT-04: nepopoln odgovor tik ob polu ni potrjen (manjka −10⁻¹⁰)", a
   }
 });
 
-test("MAT-04: (−1)^(1/10¹³) in lih imenovalec nad 15: skener ne potrdi in ne zavrne", async () => {
+// Po MAT-01–03 (#1528) kalkulator računa negativno osnovo z ulomljenim eksponentom točno: sod imenovalec (1/10¹³,
+// 1/3 + 10⁻¹⁵ = (10¹⁵ + 3)/(3·10¹⁵)) je v ℝ nedefiniran kot (−1)^(1/2), lih (1/17, 2/999999999999) da točno vrednost.
+// Skener zato ne potrdi števila pri sodem imenovalcu; pri lihem imenovalcu nad 15 ne sodi (SymPy da glavno kompleksno vrednost).
+test("MAT-04: (−1)^(1/10¹³) in lih imenovalec nad 15: skener ne potrdi nedefinirane in ne zavrne prave vrednosti", async () => {
   for (const cas of await nacini()) {
     for (const [t, s] of [
       ["(-1)^(1/10^13)", { kind: "arith", value: "1" }],
       ["(-1)^(1/10^13)", { kind: "arith", value: "-1" }],
       ["x=(-1)^(1/10^13)", eq(["1"])],
       ["(-1)^(1/3 + 10^(-15))", { kind: "arith", value: "-1" }],
+    ]) assert.ok(!POTRJENO.has(await status(t, s, cas)), `${t} ${JSON.stringify(s)} cas=${cas}`);
+    for (const [t, s] of [
       ["(-1)^(1/17)", { kind: "arith", value: "-1" }],
       ["(-1)^(2/999999999999)", { kind: "arith", value: "1" }],
     ]) assert.equal(await status(t, s, cas), "unverified", `${t} ${JSON.stringify(s)} cas=${cas}`);
@@ -46,7 +51,7 @@ test("MAT-04: (−1)^(1/10¹³) in lih imenovalec nad 15: skener ne potrdi in ne
   assert.equal(negotovaPotenca("(-8)^(1/3)"), false); // kalkulator: −2, točno
   assert.equal(negotovaPotenca("(-1)^(1/2)"), false); // kalkulator: NaN, kar je prav (v ℝ ni definirano)
   assert.equal(negotovaPotenca("x^(1/2)"), false);
-  assert.equal(negotovaPotenca("(-1)^(1/10^13)"), true);
+  assert.equal(negotovaPotenca("(-1)^(1/10^13)"), false); // kalkulator: NaN (sod imenovalec), točno po #1528
 });
 
 test("MAT-04: dokazane napake ostanejo »Napačno«", async () => {

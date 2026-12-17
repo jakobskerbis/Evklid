@@ -142,6 +142,8 @@ function potencaNezanesljiva(n) {
   const { n: p, d: q } = e.u;
   if (q === 1n) return false;
   if (q % 2n === 0n) return fin(r);
+  // lih imenovalec nad 15: kalkulator je točen (#1528), SymPy pa vzame glavno kompleksno vrednost; brez sodbe kot prej
+  if (q > 15n) return true;
   const prava = (p % 2n === 0n ? 1 : -1) * Math.abs(osnova.num()) ** (Number(p) / Number(q));
   return !fin(r) || Math.abs(r - prava) > 1e-9 * Math.max(1, Math.abs(prava));
 }
