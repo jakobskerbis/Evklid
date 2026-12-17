@@ -1,6 +1,7 @@
 // Računska jedra dodatnih orodij: statistika, enačbe, matrike, kompleksna števila, številski sistemi,
 // molska masa. Brez DOM (preizkusi v test/tools.test.js).
 import { parse, MathError } from "./math.js";
+import { tocenUlomek } from "./tocni-eksponent.js";
 
 // ---------- branje števil ----------
 
@@ -104,6 +105,26 @@ export function stats2(xs, ys) {
 
 // ---------- kompleksna števila ----------
 
+function cpowInt(a, n) {
+  const k = n < 0n ? -n : n;
+  // enota na osi (1, i, −1, −i): točno po ostanku
+  const os = [[1, 0], [0, 1], [-1, 0], [0, -1]].findIndex(([x, y]) => a[0] === x && a[1] === y);
+  if (os >= 0) {
+    const r = [[1, 0], [0, 1], [-1, 0], [0, -1]][Number((BigInt(os) * (n % 4n) % 4n + 4n) % 4n)];
+    return [r[0] + 0, r[1] + 0];
+  }
+  // realna osnova: Math.pow (točno pri 10^300, prelivanje v ∞), predznak po sodosti točnega n
+  if (a[1] === 0) return [(a[0] < 0 && n % 2n !== 0n ? -1 : 1) * Math.abs(a[0]) ** Number(n), 0];
+  if (k > 1n << 64n) return C.exp(C.mul([Number(n), 0], C.ln(a)));
+  let r = [1, 0];
+  let x = a;
+  for (let e = k; e > 0n; e >>= 1n) {
+    if (e & 1n) r = C.mul(r, x);
+    if (e > 1n) x = C.mul(x, x);
+  }
+  return n < 0n ? C.div([1, 0], r) : r;
+}
+
 export const C = {
   add: (a, b) => [a[0] + b[0], a[1] + b[1]],
   sub: (a, b) => [a[0] - b[0], a[1] - b[1]],
@@ -116,14 +137,12 @@ export const C = {
   arg: (a) => Math.atan2(a[1], a[0]),
   exp: (a) => [Math.exp(a[0]) * Math.cos(a[1]), Math.exp(a[0]) * Math.sin(a[1])],
   ln: (a) => [Math.log(Math.hypot(a[0], a[1])), Math.atan2(a[1], a[0])],
-  pow(a, b) {
-    if (a[0] === 0 && a[1] === 0) return b[0] === 0 && b[1] === 0 ? [1, 0] : [0, 0];
-    // celi eksponenti točno (brez šuma ln/exp)
-    if (b[1] === 0 && Number.isInteger(b[0]) && Math.abs(b[0]) <= 64) {
-      let r = [1, 0];
-      for (let i = 0; i < Math.abs(b[0]); i++) r = C.mul(r, a);
-      return b[0] < 0 ? C.div([1, 0], r) : r;
-    }
+  // MAT-02/03: 0^b z Re b ≤ 0 (b ≠ 0) ni definirano; celi eksponenti točno (brez šuma ln/exp) za vsak n: i^n po
+  // ostanku n mod 4, sicer kvadriranje. n = točen cel eksponent (BigInt), ko ga double ne zapiše (i^9007199254740993).
+  pow(a, b, n) {
+    if (a[0] === 0 && a[1] === 0) return b[0] === 0 && b[1] === 0 ? [1, 0] : b[1] === 0 && b[0] > 0 ? [0, 0] : [NaN, NaN];
+    if (n === undefined && b[1] === 0 && Number.isSafeInteger(b[0])) n = BigInt(b[0]);
+    if (typeof n === "bigint") return cpowInt(a, n);
     return C.exp(C.mul(b, C.ln(a)));
   },
   sqrt(a) {
@@ -176,8 +195,10 @@ export function evalComplex(text, { deg = false } = {}) {
         return C.mul(ev(n.a), ev(n.b));
       case "/":
         return C.div(ev(n.a), ev(n.b));
-      case "^":
-        return C.pow(ev(n.a), ev(n.b));
+      case "^": {
+        const e = tocenUlomek(n.b); // MAT-03: cel eksponent točno tudi nad 2^53
+        return C.pow(ev(n.a), ev(n.b), e && e.q === 1n ? e.p : undefined);
+      }
       case "call": {
         const f = CFN[n.f] || (n.f === "abs" ? CFN.abs : null);
         if (f && n.args.length === 1) return f(ev(n.args[0]));
