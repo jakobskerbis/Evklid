@@ -7,11 +7,15 @@
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
 // Velikost in lega strani (funkcija 30; strežnik: server/zvezek.js FORMATI): [širina, višina] v točkah strani.
-// A4 pokončno (privzeto, vse starejše strani), A4 ležeče, A5 (polovica A4 na isti merili, na celih kvadratkih), široka 16 : 10.
-export const FORMATI = Object.freeze({ a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800] });
+// A4 pokončno (privzeto, vse starejše strani), A4 ležeče, A5 (polovica A4 na isti merili, na celih kvadratkih), široka 16 : 10,
+// tabla (ideja 44): velika ležeča ploskev 4 : 3 za miselne vzorce in skice (≈ 8,5 strani A4).
+export const FORMATI = Object.freeze({ a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800], tabla: [3200, 2400] });
+export const jeTabla = (s) => s?.format === "tabla";
 export const IMENA_FORMATOV = Object.keys(FORMATI);
-export const MAX_W = Math.max(...Object.values(FORMATI).map((f) => f[0]));
-export const MAX_H = Math.max(...Object.values(FORMATI).map((f) => f[1]));
+// meje vsebine (kot server/zvezek.js mejeVsebine): največja stran brez table; tabla ima svoje
+export const MAX_W = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").map(([, f]) => f[0]));
+export const MAX_H = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").map(([, f]) => f[1]));
+export const mejeVsebine = (format) => (format === "tabla" ? FORMATI.tabla : [MAX_W, MAX_H]);
 // [W, H] strani (neznan format iz novejše aplikacije ali brez strani: A4 pokončno)
 export const mereStrani = (s) => (Object.hasOwn(FORMATI, s?.format) ? FORMATI[s.format] : FORMATI.a4);
 export const PERO_BARVE = {
@@ -65,7 +69,8 @@ export function razdeli(s, n = MAX_TOCK - 100) {
   return deli;
 }
 
-export function kodiraj(pts) {
+// meje: [W, H] vsebine strani (mejeVsebine; tabla je večja), privzeto največja navadna stran
+export function kodiraj(pts, [MAX_W, MAX_H] = mejeVsebine()) {
   const t = [];
   let px = 0, py = 0, pp = 0;
   pts.forEach(([x, y, p], i) => {
@@ -102,7 +107,8 @@ const vrstaZ = (s) => (cistaVrsta(s.o, s.k) ? { k: s.k } : {});
 export const zapolnljiva = (s) => s.o === "pero" && !!s.r && s.pts?.length >= 4 && Math.hypot(s.pts[0][0] - s.pts.at(-1)[0], s.pts[0][1] - s.pts.at(-1)[1]) <= 1;
 export const POLNILO_ALFA = 0.22;
 const polniloZ = (s) => (s.f === 1 && s.o === "pero" && s.r ? { f: 1 } : {});
-export const vZapis = (s) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), ...polniloZ(s), t: kodiraj(s.pts) });
+// meje (neobvezno, mejeVsebine(format)): ne indeks iz .map(vZapis), zato preverjeno
+export const vZapis = (s, meje) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), ...polniloZ(s), t: kodiraj(s.pts, Array.isArray(meje) ? meje : mejeVsebine()) });
 export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...vrstaZ(z), ...(z.r ? { r: 1 } : {}), ...polniloZ(z), pts: dekodiraj(z.t) });
 
 export function okvir(pts) {
