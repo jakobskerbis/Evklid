@@ -129,7 +129,7 @@ Danes kalkulator (`scisolve.js` 770 `solveOne`, številsko iskanje) teh rešitev
 
 Ko so podatki naloge zaokroženi (povprečja na desetinke, meritve na milimeter), je pravilen vsak rezultat, ki ga
 dobimo iz kakšnih koli pravih vrednosti podatkov, združljivih z zaokrožitvijo, zaokrožen tako, kot naloga zahteva.
-Primer (Vadnica, MAT-SS-4/statistika, raven 2, seme 8): 25 dijakov s povprečjem 3,4 in 23 s povprečjem 4,2; pravo
+Primer (Vadnica, MAT-SS-4/statistika, raven 2, seme 8 na main pred AUDIT-215; zdaj stalna naloga SEM-116): 25 dijakov s povprečjem 3,4 in 23 s povprečjem 4,2; pravo
 skupno povprečje je v [3,7333; 3,8333), zato so 3,73 … 3,83 (npr. 3,75 in 3,81) združljivi odgovori, 3,72 in 3,85 ne.
 Sodnik združljivega odgovora ne sme označiti kot napačnega; potrdi ga ali se vzdrži. Danes Vadnica, njena telefonska
 pot in Preveri se sprejmejo le 3,78.
