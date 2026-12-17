@@ -10,7 +10,7 @@
 //   decimalna vejica (2,5) zunaj oklepajev, »:« kot deljenje
 
 // ---------- vgrajene funkcije ----------
-
+import { tocnaPotenca } from "./tocni-eksponent.js";
 const DEG = Math.PI / 180;
 const fact = (n) => {
   if (n < 0 || !Number.isFinite(n)) return NaN;
@@ -1102,7 +1102,7 @@ export function compile(node, ctx = {}) {
       }
       const f = { "+": ADD, "-": SUB, "*": MUL, "/": DIV, "^": POW }[node.k];
       // hitra pot za števila
-      const raw = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "^": pow }[node.k];
+      const raw = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "^": node.k === "^" ? tocnaPotenca(node.b, pow) : pow }[node.k]; // MAT-01: konstanten eksponent točno
       return (s) => {
         const x = a(s);
         const y = b(s);
