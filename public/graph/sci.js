@@ -8,7 +8,7 @@ import { commandName } from "./cas.js";
 import { chapterProfile, adaptKeys } from "./tipke-poglavja.js";
 import { graphable } from "./v-graf.js";
 import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX, openerLen } from "./sci-vnos.js";
-import { chemSub, chemNumbers } from "./molska.js";
+import { chemSub, chemNumbers } from "./molska.js"; import { stran } from "./tocne-resitve.js"; // prettier-ignore
 import { UNIT_GROUPS, token, unitResultTex, parseUnit, hasUnits, OFFSET_TEMP } from "./enote.js";
 import { pomanjsaj, prilagodiSirini } from "../sirina.js";
 import { izrisi } from "../mat/izris.js";
@@ -161,7 +161,7 @@ export function createScientific(root, opts) {
       history: Array.isArray(s.history) ? s.history.slice(-MAX_HISTORY) : [],
       vars: s.vars && typeof s.vars === "object" ? s.vars : {},
       funcs: s.funcs && typeof s.funcs === "object" ? s.funcs : {},
-      ans: Number.isFinite(s.ans) ? s.ans : 0,
+      ans: Number.isFinite(s.ans) ? s.ans : 0, ansPribl: s.ansPribl === true, // prettier-ignore
       // enota rezultata Ans (5,3 km): Ans v naslednjem računu je 5,3 km, ne 5,3
       ansUnit: typeof s.ansUnit === "string" && (parseUnit(s.ansUnit) || s.ansUnit in OFFSET_TEMP) ? s.ansUnit : null,
       angle: ANGLES.includes(s.angle) ? s.angle : s.deg === false ? "rad" : "deg", // »deg« iz starejših različic
@@ -657,7 +657,7 @@ export function createScientific(root, opts) {
   let writer = null; // okno »Piši« (spodaj, opts.readInk)
   let inkText = null; // vnos, ki ga je postavilo branje pisave (ob spremembi opomba »prebrano« izgine)
   const vars = () => (fromFormula ? Object.fromEntries(Object.entries(st.vars).filter(([n]) => !fromFormula.has(n))) : st.vars);
-  const env = () => ({ vars: vars(), funcs: st.funcs, ans: st.ans, ...(st.ansUnit ? { ansUnit: st.ansUnit } : {}), deg: st.angle === "deg", grad: st.angle === "grad", comma: comma() });
+  const env = () => ({ vars: vars(), funcs: st.funcs, ans: st.ans, ansPribl: !!st.ansPribl, ...(st.ansUnit ? { ansUnit: st.ansUnit } : {}), deg: st.angle === "deg", grad: st.angle === "grad", comma: comma() });
   // M(H2SO4) v vnosu je molska masa (public/graph/molska.js): fn dobi vnos s spremenljivkami namesto M(…)
   // (pot je v sci-vnos.js, da lep zapis vnosa in predogled uporabljata isto)
   const withChem = (text, fn, extra) => withChemEnv(text, fn, env(), extra);
@@ -820,17 +820,17 @@ export function createScientific(root, opts) {
         break;
       case "solve":
         e.res = solutionTex(r, c, st.format, multText);
-        e.r = pick(r, ["v", "roots", "complex", "exact", "all", "none", "deg", "grad", "approx", "searched", "rex", "forms", "noPi", "mult", "cmult", "runc", "cerr", "cex", "vx", "gx", "minDec"]);
+        e.r = pick(r, ["v", "roots", "complex", "exact", "all", "none", "deg", "grad", "approx", "searched", "rex", "forms", "noPi", "mult", "cmult", "runc", "cerr", "cex", "vx", "gx", "minDec", "xf"]);
         if (r.interval) e.note = { key: "sc.onePeriod", tex: r.interval };
-        if (r.searched) e.note = { key: "sc.searchedNone", tex: r.searched };
+        if (r.sampled || r.searched) e.note = r.searched ? { key: "sc.searchMiss", tex: r.searched } : { key: "sc.searchPartial" };
         if (!r.roots.length && r.complex?.length) e.note = { key: "sc.noReal" };
         if (r.all && r.cond) e.note = { key: "sc.cas.cond", tex: r.cond }; // x ∈ ℝ, velja za x ≠ 2 (AUDIT-048)
         e.steps = true;
-        if (r.roots.length) e.first = r.roots[0];
+        if (r.roots.length) [e.first, e.firstPribl] = [r.roots[0], !!(r.xf?.[0] && stran(r.xf[0], r.roots[0]))]; // točna ≠ double
         break;
       case "ineq":
         e.res = intervalsTex(r, c, st.format);
-        e.r = pick(r, ["v", "intervals"]); // ±∞ se v JSON shrani kot null
+        e.r = pick(r, ["v", "intervals", "exactEndpoints"]); // ±∞ se v JSON shrani kot null
         if (r.interval) e.note = { key: "sc.onePeriod", tex: r.interval };
         if (r.cond) e.note = { key: "sc.cas.cond", tex: r.cond };
         e.steps = true;
@@ -1152,10 +1152,10 @@ export function createScientific(root, opts) {
     const ansBefore = st.ans;
     if (r.kind === "value") {
       if (r.assign && !fromFormula?.has(r.assign)) st.vars[r.assign] = r.value;
-      st.ans = r.value;
+      [st.ans, st.ansPribl] = [r.value, !!r.est]; // AUDIT-190: približen Ans → račun z njim »≈«
       st.ansUnit = r.unit?.sym || null;
     } else if (r.kind === "complex" && !r.im) {
-      st.ans = r.re;
+      [st.ans, st.ansPribl] = [r.re, false];
       st.ansUnit = null;
     } else if (r.kind === "func") st.funcs[r.name] = { param: r.param, body: r.body };
     const e = entryOf(text, r);
@@ -1164,9 +1164,9 @@ export function createScientific(root, opts) {
     // vnos v minutah in sekundah (v DEG): tudi rezultat v °′″; f′(2) je odvod, ne minuta
     if (e.kind === "value" && st.angle === "deg" && /\d\s*[′″]/.test(text) && dmsOf(e.value)) e.dms = true;
     if (e.first !== undefined) {
-      st.ans = e.first;
+      [st.ans, st.ansPribl] = [e.first, !!e.firstPribl];
       st.ansUnit = null;
-      delete e.first;
+      delete e.first, delete e.firstPribl;
     }
     fromFormula = null;
     // skupna zgodovina zavihkov: številski izid (Grafični ga ponudi kot vrednost)
@@ -1441,7 +1441,7 @@ export function createScientific(root, opts) {
     if (varsBar.hidden) return (varsBar.innerHTML = "");
     const c = comma();
     varsBar.innerHTML =
-      (ans ? `<button type="button" class="chip sc-var sc-ans" data-ins="Ans" title="${esc(t("sc.insert"))}">${texHtml(`\\mathrm{Ans} = ${formatNumber(st.ans, { mode: "auto", comma: c }).tex}`)}${st.ansUnit ? ` ${esc(st.ansUnit)}` : ""}</button>` : "") +
+      (ans ? `<button type="button" class="chip sc-var sc-ans" data-ins="Ans" title="${esc(t("sc.insert"))}">${texHtml(`\\mathrm{Ans} ${st.ansPribl ? "\\approx" : "="} ${st.ansPribl && Math.abs(st.ans) >= 1e-6 && Math.abs(st.ans) < 1e15 ? String(st.ans).replace(".", c ? "{,}" : ".") : formatNumber(st.ans, { mode: "auto", comma: c }).tex}`)}${st.ansUnit ? ` ${esc(st.ansUnit)}` : ""}</button>` : "") +
       (vs.length || fs.length ? `<span class="sc-vars-l">${esc(t("sc.memory"))}</span>` : "") +
       vs.map(([n, v]) => `<button type="button" class="chip sc-var" data-ins="${esc(n)}" title="${esc(t("sc.insert"))}">${texHtml(`${n} = ${formatNumber(v, { mode: "auto", comma: c }).tex}`)}</button>`).join("") +
       fs.map(([n, f]) => `<button type="button" class="chip sc-var" data-ins="${esc(n)}(" title="${esc(t("sc.insert"))}">${esc(`${n}(${f.param}) = ${f.body}`)}</button>`).join("") +
@@ -1450,7 +1450,7 @@ export function createScientific(root, opts) {
           rec
             .map(
               (r, i) =>
-                `<span class="sc-recent-w"><button type="button" class="chip sc-var sc-recent" data-ins="${esc(r.text)}" title="${esc(t("sc.insert"))}" aria-label="${esc(`${t("sc.insert")}: ${r.text} (${srcName(r.src)})`)}"><span class="sc-recent-src">${esc(srcName(r.src))}</span> ${texHtml(r.text.replace(/E(-?\d+)$/, "\\cdot 10^{$1}").replace(/(\d),(\d)/, "$1{,}$2"))}</button>` +
+                `<span class="sc-recent-w"><button type="button" class="chip sc-var sc-recent" data-ins="${esc(r.text.replace(/^(-?[\d.,]+)E(-?\d+)$/, "($1·10^($2))"))}" title="${esc(t("sc.insert"))}" aria-label="${esc(`${t("sc.insert")}: ${r.text} (${srcName(r.src)})`)}"><span class="sc-recent-src">${esc(srcName(r.src))}</span> ${texHtml(r.text.replace(/E(-?\d+)$/, "\\cdot 10^{$1}").replace(/(\d),(\d)/, "$1{,}$2"))}</button>` +
                 (opts.removeRecent ? `<button type="button" class="ghost sc-recent-x" data-rm="${i}" title="${esc(t("sc.removeRecent", { v: `${r.text} (${srcName(r.src)})` }))}" aria-label="${esc(t("sc.removeRecent", { v: `${r.text} (${srcName(r.src)})` }))}">${icon("x")}</button>` : "") +
                 `</span>`,
             )
@@ -1778,14 +1778,14 @@ export function createScientific(root, opts) {
       input.setSelectionRange(it.text.length, it.text.length);
       update();
     } else if ((it.kind || "value") === "value" && it.big && bigShown(it)?.rel === "=") insert(it.big);
-    else if ((it.kind || "value") === "value" && it.unit) insert(formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(" · 10^", "E").replace("−", "-") + token(it.unit));
-    else if ((it.kind || "value") === "value") insert(it.dms && dmsOf(it.value) ? dmsOf(it.value, { comma: comma() }).text.replace("−", "-") : formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(" · 10^", "E").replace("−", "-"));
+    else if ((it.kind || "value") === "value" && it.unit) insert(formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(/^(.+) · 10\^(\S+)$/, "$1·10^($2)").replace("−", "-") + token(it.unit)); // enota se veže na ·10^(n)
+    else if ((it.kind || "value") === "value") insert(it.dms && dmsOf(it.value) ? dmsOf(it.value, { comma: comma() }).text.replace("−", "-") : formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-"));
     else if (it.kind === "complex") insert(`(${complexText(it)})`);
     if (!touch) input.focus({ preventScroll: true });
   });
   const complexText = (it) => {
     const c = comma();
-    const n = (v) => formatNumber(v, { mode: "auto", comma: c }).text.replace(" · 10^", "E").replace("−", "-");
+    const n = (v) => formatNumber(v, { mode: "auto", comma: c }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-");
     if (!it.im) return n(it.re);
     return `${it.re ? `${n(it.re)}${it.im < 0 ? "-" : "+"}` : it.im < 0 ? "-" : ""}${Math.abs(it.im) === 1 ? "" : n(Math.abs(it.im))}i`;
   };
@@ -1817,7 +1817,7 @@ export function createScientific(root, opts) {
     st.history = [];
     st.vars = {};
     st.funcs = {};
-    st.ans = 0;
+    [st.ans, st.ansPribl] = [0, false];
     st.ansUnit = null;
     save();
     opts.clearRecent?.(); // tudi skupna zgodovina zavihkov (čipi »Nedavno«)
@@ -2008,7 +2008,7 @@ export function createUnits(root, opts) {
   });
   $(".un-ins")?.addEventListener("click", () => {
     const r = calc();
-    if (Number.isFinite(r)) opts.onInsert(show(r).text.replace(" · 10^", "E").replace("−", "-"));
+    if (Number.isFinite(r)) opts.onInsert(show(r).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-"));
   });
   return {
     root,

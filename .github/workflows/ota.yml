@@ -50,6 +50,7 @@ jobs:
         public/lesson-steps.js
         public/nujno.js
         public/preveri-se.js
+        public/preveri-se-enote.js
         public/regions.js
         public/rich.js
         public/mat/izris.js

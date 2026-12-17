@@ -566,13 +566,13 @@ export const IZVEDBE = [
   {
     id: "sympy",
     opis: "SymPy (worker.py)",
-    klic: "server/cas.js casCheck(\"value\", [vhod, odgovor]) ali casCheck(\"solve\", [enačba, \"x\", rešitve])",
+    klic: "server/cas.js casCheck(\"value\", [vhod, odgovor, \"C\" pri domeni ℂ]) ali casCheck(\"solve\", [enačba, \"x\", rešitve])",
     sodnik: true,
     sympy: true,
     async sodi(p, odg) {
       if (!p.vhod) return na("ni zapisa naloge");
       const { casCheck } = await uvozi("server/cas.js");
-      const r = p.vrsta === "enacba" ? await casCheck("solve", [vSympy(p.vhod), "x", trditevSympy(odg)]) : await casCheck("value", [vSympy(p.vhod), vSympy(odg)]);
+      const r = p.vrsta === "enacba" ? await casCheck("solve", [vSympy(p.vhod), "x", trditevSympy(odg)]) : await casCheck("value", [vSympy(p.vhod), vSympy(odg), ...(p.domena === "C" ? ["C"] : [])]);
       return { t: "sodba", v: r.ok === true ? "pravilno" : r.ok === false ? "napačno" : "brez sodbe", tex: r.why || r.how || "" };
     },
   },

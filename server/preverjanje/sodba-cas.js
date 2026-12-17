@@ -641,14 +641,14 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = 
   if (napaka) {
     const finding = napaka.kaj + (ug.some((u) => u.ok === true && u.ref && ug.indexOf(u) > ug.indexOf(napaka)) ? " (the final result is right, but this step is wrong)" : "");
     return { wrong: true, partial: false, finding, fact: null, how: napaka.how || "symbolic", status: "napaka", ugotovitve: ug, ms, vir: "sympy",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
+      note: `<${NOTE_TAG}>\n${(napaka.how || "symbolic") === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
   }
   const delno = ug.find((u) => u.ok === "delno");
   // »nepopolno« le, ko ni neprebranega števila (»f(x) = 0 pri x = 2 ali x = -2«: »x = 2« ni bil prebran)
   if (delno && n && !vsePrebrano(besedilo, deli, n)) return { sodba: null, status: "delno_preverjeno", ugotovitve: ug, ms, vir: "sympy" };
   if (delno) {
     return { wrong: false, partial: true, finding: delno.kaj, fact: null, how: delno.how || "symbolic", status: "delno", ugotovitve: ug, ms, vir: "sympy",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's last message with the task: ${delno.kaj}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
+      note: `<${NOTE_TAG}>\n${(delno.how || "symbolic") === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} compared the student's last message with the task: ${delno.kaj}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
   }
   const ref = ug.filter((u) => u.ok === true && u.ref);
   if (koncni && ref.length && ref.every((u) => u.how === "symbolic" || u.zaokrozeno)) {
@@ -664,10 +664,10 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = 
       // rezultat je preverjen, besedno opisan postopek pa ne: ni potrditve celote
       const korak = opis[0].slice(0, 120);
       return { wrong: false, partial: true, rezultat: true, finding, fact: null, how: h, status: "rezultat", ugotovitve: ug, ms, vir: "sympy",
-        note: `<${NOTE_TAG}>\nAn exact check (computer algebra) confirmed only the student's final result: ${finding}. The method the student described in words (»${korak}«) was NOT checked. Judge that step yourself: if it is not a valid method (for example cancelling digits instead of common factors), say clearly that the result is right only by chance and show the valid method; if it is valid, confirm briefly. Never mention a program, a check or this note.\n</${NOTE_TAG}>` };
+        note: `<${NOTE_TAG}>\n${h === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} confirmed only the student's final result: ${finding}. The method the student described in words (»${korak}«) was NOT checked. Judge that step yourself: if it is not a valid method (for example cancelling digits instead of common factors), say clearly that the result is right only by chance and show the valid method; if it is valid, confirm briefly. Never mention a program, a check or this note.\n</${NOTE_TAG}>` };
     }
     return { wrong: false, partial: false, finding, fact: null, how: h, status: h === "symbolic" ? "izracunano" : "numericno", ugotovitve: ug, ms, vir: "sympy",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's last message with the task: ${finding}.\n${RIGHT_RULES}\n</${NOTE_TAG}>` };
+      note: `<${NOTE_TAG}>\n${h === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} compared the student's last message with the task: ${finding}.\n${RIGHT_RULES}\n</${NOTE_TAG}>` };
   }
   // Brez sodbe; ugotovitve (npr. delno preverjen račun) ostanejo za meritev.
   return ug.length ? { sodba: null, status: ug.some((u) => u.ok === true) ? "delno_preverjeno" : "nepreverjeno", ugotovitve: ug, ms, vir: "sympy" } : null;

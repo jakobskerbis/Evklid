@@ -414,7 +414,8 @@ export function precise(node, scope, { unit = "rad", ms = 40 } = {}) {
     for (const p of [256, 512, 1024]) {
       P = p;
       const x = ev(node, scope, { unit });
-      if (x.ex) return { value: toNumber(x), exact: true, zero: x.n === 0n, ...(x.d === 1n ? { int: x.n } : {}) };
+      // q: točen ulomek n/d (AUDIT-190: 1/20! + 1 v dvojni natančnosti je 1, ulomek pa ne)
+      if (x.ex) return { value: toNumber(x), exact: true, zero: x.n === 0n, ...(x.d === 1n ? { int: x.n } : { q: [x.n, x.d] }) };
       const z = isZero(x);
       // 0 le, če je napaka res majhna (sin π: 2^−250); sicer je vrednost šum (sin(10⁻²⁰⁰) brez dovolj bitov)
       if (z && !(x.E < -P / 2)) {
