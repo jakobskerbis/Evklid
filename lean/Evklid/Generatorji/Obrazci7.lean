@@ -80,7 +80,8 @@ polmer očrtane krožnice R = |SC| = c/2 (S razpolovišče hipotenuze). Obrazec 
 krožnici s premerom AB). Izrojeni primer C = A ali C = B je po dogovoru Mathliba zajet (kot z ničelnim vektorjem je
 π/2); šolski izrek je primer C ≠ A, B.
 obrazec: »\angle ACB = 90^\circ«
-obrazec: »R = \dfrac{c}{2}« -/
+obrazec: »R = \dfrac{c}{2}«
+pogoj: »C \text{ na krožnici s premerom } AB,\ C \ne A, B« -/
 theorem tales (A B C : P) : ∠ A C B = π / 2 ↔ dist C (midpoint ℝ A B) = dist A B / 2 := by
   rw [Sphere.angle_eq_pi_div_two_iff_mem_sphere_ofDiameter, EuclideanGeometry.mem_sphere]
   rfl
@@ -377,15 +378,14 @@ theorem kot_pri_sredriscu_vcrtane (A B C S : P) (hSA : S ≠ A) (hα : ∠ S A B
 
 /-- Izrek o vzporednicah (točke so vektorji): A, B, C nekolinearne, D na premici AB, E na premici AC, DE ∥ BC.
 Tedaj D in E delita premici v istem razmerju s: |AD| = |s||AB|, |AE| = |s||AC|, |DE| = |s||BC|, |DB| = |1 − s||AB|,
-|EC| = |1 − s||AC| (s ≠ 0, 1: D na stranici, za B ali na drugi strani vrha A), zato veljajo enakosti razmerij.
+|EC| = |1 − s||AC| (s ≠ 1: D na stranici, za B ali na drugi strani vrha A; s = 0 je izrojeni primer D = A), zato veljajo enakosti razmerij.
 obrazec: »\dfrac{AD}{AB} = \dfrac{AE}{AC}«
 obrazec: »\dfrac{AD}{DB} = \dfrac{AE}{EC}«
 obrazec: »\dfrac{|A'B'|}{|AB|} = \dfrac{|SA'|}{|SA|}«
 obrazec: »|SA| : |AA'| = |SB| : |BB'|« -/
 theorem izrek_o_vzporednicah (A B C D E : V) (s u t : ℝ)
     (hind : ∀ m n : ℝ, m • (B - A) + n • (C - A) = 0 → m = 0 ∧ n = 0)
-    (hD : D = A + s • (B - A)) (hE : E = A + u • (C - A)) (hDE : E - D = t • (C - B)) (hs0 : s ≠ 0)
-    (hs1 : s ≠ 1) :
+    (hD : D = A + s • (B - A)) (hE : E = A + u • (C - A)) (hDE : E - D = t • (C - B)) (hs1 : s ≠ 1) :
     dist A D / dist A B = dist A E / dist A C ∧ dist A D / dist D B = dist A E / dist E C ∧
     dist D E / dist B C = dist A D / dist A B := by
   have hu : u = s := by
@@ -590,13 +590,13 @@ example := izrek_o_vzporednicah (0 : ℂ) 1 Complex.I (0 + (1 / 2 : ℝ) • (1 
     have h1 := congrArg Complex.re h
     have h2 := congrArg Complex.im h
     simp at h1 h2
-    exact ⟨h1, h2⟩) rfl rfl (by module) (by norm_num) (by norm_num)
+    exact ⟨h1, h2⟩) rfl rfl (by module) (by norm_num)
 example := izrek_o_vzporednicah (0 : ℂ) 1 Complex.I (0 + (2 : ℝ) • (1 - 0)) (0 + (2 : ℝ) • (Complex.I - 0))
   2 2 2 (fun m n h => by
     have h1 := congrArg Complex.re h
     have h2 := congrArg Complex.im h
     simp at h1 h2
-    exact ⟨h1, h2⟩) rfl rfl (by module) (by norm_num) (by norm_num)
+    exact ⟨h1, h2⟩) rfl rfl (by module) (by norm_num)
 example := tezisce (0 : ℂ) 1 Complex.I
 example := enakostranicni (0 : ℂ) 1 (1 / 2 + √3 / 2 * Complex.I) enakostranicni_C.1 enakostranicni_C.2
 example := evklid_visinski (1 : ℂ) Complex.I 0 ((1 / 2 : ℝ) • (1 + Complex.I)) (1 / 2)

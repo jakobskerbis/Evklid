@@ -164,7 +164,8 @@ theorem legendre (p n b : ℕ) (hp : p.Prime) (hb : Nat.log p n < b) :
   multiplicity_factorial hb
 
 /-- Dvig eksponenta za p = 2 pri sodem n (a > 1 lih).
-obrazec: »v_2(a^n - 1) = v_2(a-1) + v_2(a+1) + v_2(n) - 1« -/
+obrazec: »v_2(a^n - 1) = v_2(a-1) + v_2(a+1) + v_2(n) - 1«
+pogoj: »a \text{ lih},\ n \text{ sod}« -/
 theorem dvig_eksponenta (a n : ℕ) (ha : 1 < a) (hodd : ¬2 ∣ a) (hn : n ≠ 0) (he : Even n) :
     multiplicity 2 (a ^ n - 1) = multiplicity 2 (a - 1) + multiplicity 2 (a + 1) + multiplicity 2 n - 1 := by
   have := Nat.multiplicity_pow_two_sub_one ha hodd hn he
@@ -217,7 +218,8 @@ theorem linearna_rekurzija (a : ℕ → ℝ) (m c : ℝ) (hm : m ≠ 1) (h : ∀
 /-! ## Neenakosti -/
 
 /-- AG neenakost za dve nenegativni števili.
-obrazec: »u + v \ge 2\sqrt{uv}« -/
+obrazec: »u + v \ge 2\sqrt{uv}«
+pogoj: »u, v \ge 0« -/
 theorem ag_dve (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) : u + v ≥ 2 * √(u * v) := by
   rw [Real.sqrt_mul hu]
   nlinarith [sq_nonneg (√u - √v), Real.sq_sqrt hu, Real.sq_sqrt hv]
@@ -227,7 +229,8 @@ theorem produkt_le_kvadrat_sredine (u v : ℝ) : u * v ≤ ((u + v) / 2) ^ 2 := 
   nlinarith [sq_nonneg (u - v)]
 
 /-- AG neenakost za tri nenegativna števila (∛ kot potenca 1/3).
-obrazec: »u + v + w \ge 3\sqrt[3]{uvw}« -/
+obrazec: »u + v + w \ge 3\sqrt[3]{uvw}«
+pogoj: »u, v, w \ge 0« -/
 theorem ag_tri (u v w : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w) : u + v + w ≥ 3 * (u * v * w) ^ (1 / 3 : ℝ) := by
   have h := Real.geom_mean_le_arith_mean3_weighted (w₁ := 1 / 3) (w₂ := 1 / 3) (w₃ := 1 / 3) (by norm_num)
     (by norm_num) (by norm_num) hu hv hw (by norm_num)
@@ -241,7 +244,8 @@ theorem cauchy_schwarz_3 (a b c x y z : ℝ) :
   nlinarith [sq_nonneg (a * y - b * x), sq_nonneg (a * z - c * x), sq_nonneg (b * z - c * y)]
 
 /-- Engelova oblika (Titu), x, y > 0.
-obrazec: »\dfrac{u^2}{x} + \dfrac{v^2}{y} \ge \dfrac{(u+v)^2}{x+y}« -/
+obrazec: »\dfrac{u^2}{x} + \dfrac{v^2}{y} \ge \dfrac{(u+v)^2}{x+y}«
+pogoj: »x, y > 0« -/
 theorem titu (u v x y : ℝ) (hx : 0 < x) (hy : 0 < y) : u ^ 2 / x + v ^ 2 / y ≥ (u + v) ^ 2 / (x + y) := by
   rw [ge_iff_le, div_add_div _ _ hx.ne' hy.ne', div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [sq_nonneg (u * y - v * x), mul_pos hx hy]
@@ -323,7 +327,8 @@ theorem stopnja_produkta (p q : ℝ[X]) (hp : p ≠ 0) (hq : q ≠ 0) :
   ⟨natDegree_mul hp hq, leadingCoeff_mul p q⟩
 
 /-- Polinom stopnje 3 s tremi različnimi ničlami je a(x − x₁)(x − x₂)(x − x₃), a vodilni koeficient.
-obrazec: »p(x) = a(x - x_1)(x - x_2)(x - x_3)« -/
+obrazec: »p(x) = a(x - x_1)(x - x_2)(x - x_3)«
+pogoj: »x_1, x_2, x_3 \text{ različne}« -/
 theorem kubicni_razcep (p : ℝ[X]) (x₁ x₂ x₃ : ℝ) (hd : p.natDegree = 3) (h12 : x₁ ≠ x₂) (h13 : x₁ ≠ x₃)
     (h23 : x₂ ≠ x₃) (h1 : p.IsRoot x₁) (h2 : p.IsRoot x₂) (h3 : p.IsRoot x₃) :
     p = C p.leadingCoeff * ((X - C x₁) * (X - C x₂) * (X - C x₃)) := by

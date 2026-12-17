@@ -171,6 +171,7 @@ function citatiObrazcev() {
     c.definicije.forEach((x) => definicije.add(x));
     c.dokazani.forEach((x) => (c.sPogojem.has(x) ? sPogojem : brezPogoja).add(x));
   }
+  // obrazec, ki ga brez pogoja dokaže izrek v kateri koli datoteki, ni »s pogojem« (enako pravilo kot v citatiIzLeana)
   for (const f of brezPogoja) sPogojem.delete(f);
   return { dokazani, definicije, sPogojem };
 }

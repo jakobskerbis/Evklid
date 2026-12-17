@@ -25,7 +25,7 @@ pogoja (u > 0 pri (√u)', x > 0 pri (ln x)', |x| ≤ 1, cos ≠ 0), velja tudi 
 Potenčna pravila so dokazana za cele eksponente (a ≠ 0) in za realne (a > 0), odvod potence za realni eksponent
 (x > 0) in cel eksponent (x ≠ 0); nedoločeni integral pove obe smeri: dana funkcija je primitivna in vsaka
 primitivna funkcija je te oblike (na intervalu, kjer obrazec velja). Ožje od šole: Vieta za realni rešitvi,
-Newton–Leibniz za a ≤ b (za a > b sledi iz ∫_a^b = −∫_b^a), ∫xⁿ za negativni n le na x > 0.
+Newton–Leibniz za a ≤ b (za a > b sledi iz ∫_a^b = −∫_b^a), ∫xⁿ za realni n le na x > 0 (za celi n tudi na x < 0).
 -/
 module
 

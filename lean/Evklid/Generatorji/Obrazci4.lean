@@ -222,15 +222,15 @@ theorem sistem_dveh_enacb' (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₁ : a₁ �
   exact ⟨s.2.1, s.2.2⟩
 
 /-- Sistem dveh linearnih enačb brez pogojev na koeficiente: natanko ena rešitev ⇔ determinanta
-D = a₁b₂ − a₂b₁ ≠ 0. Pri D = 0 in b₁c₂ ≠ b₂c₁ (ali a₁c₂ ≠ a₂c₁) rešitve ni; pri D = 0, b₁c₂ = b₂c₁ in b₁, b₂ ≠ 0 je
+D = a₁b₂ − a₂b₁ ≠ 0. Pri D = 0 in b₁c₂ ≠ b₂c₁ (ali a₁c₂ ≠ a₂c₁) rešitve ni; pri D = 0, b₁c₂ = b₂c₁ in b₁ ≠ 0 je
 rešitev neskončno (navzkrižna oblika razmerij, brez deljenja z 0). -/
 theorem sistem_determinanta (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) :
     (a₁ * b₂ - a₂ * b₁ ≠ 0 ↔ ∃! p : ℝ × ℝ, a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂) ∧
     (a₁ * b₂ = a₂ * b₁ → (b₁ * c₂ ≠ b₂ * c₁ ∨ a₁ * c₂ ≠ a₂ * c₁) →
       {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
-    (b₁ ≠ 0 → b₂ ≠ 0 → a₁ * b₂ = a₂ * b₁ → b₁ * c₂ = b₂ * c₁ →
+    (b₁ ≠ 0 → a₁ * b₂ = a₂ * b₁ → b₁ * c₂ = b₂ * c₁ →
       {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂}.Infinite) := by
-  refine ⟨⟨fun hD => ?_, fun hu => ?_⟩, fun hD hc => ?_, fun hb₁ hb₂ hD hc => ?_⟩
+  refine ⟨⟨fun hD => ?_, fun hu => ?_⟩, fun hD hc => ?_, fun hb₁ hD hc => ?_⟩
   · refine ⟨((c₁ * b₂ - c₂ * b₁) / (a₁ * b₂ - a₂ * b₁), (a₁ * c₂ - a₂ * c₁) / (a₁ * b₂ - a₂ * b₁)),
       ⟨?_, ?_⟩, ?_⟩
     · change a₁ * (_ / _) + b₁ * (_ / _) = c₁
@@ -571,7 +571,8 @@ theorem amplituda_pozitivna (a b e d : ℝ) (hb : b ≠ 0) (ha : 0 < a) :
 
 /-- Osnovna perioda f(x) = a sin(bx + e) + d (a ≠ 0, b > 0) je najmanjša pozitivna perioda T = 2π/b; zato b = 2π/T.
 obrazec: »T = \dfrac{2\pi}{b}«
-obrazec: »b = \dfrac{2\pi}{T}« -/
+obrazec: »b = \dfrac{2\pi}{T}«
+pogoj: »b > 0« -/
 theorem perioda_sinusoide (a b e d : ℝ) (ha : a ≠ 0) (hb : 0 < b) :
     IsLeast {T : ℝ | 0 < T ∧ ∀ x, a * sin (b * (x + T) + e) + d = a * sin (b * x + e) + d} (2 * π / b) ∧
     ∀ T, T = 2 * π / b → b = 2 * π / T := by
@@ -597,7 +598,8 @@ theorem perioda_sinusoide (a b e d : ℝ) (ha : a ≠ 0) (hb : 0 < b) :
     field_simp
 
 /-- Osnovna perioda f(x) = a tan(bx + e) + d (a ≠ 0, b > 0) je T = π/b.
-obrazec: »T = \dfrac{\pi}{b}« -/
+obrazec: »T = \dfrac{\pi}{b}«
+pogoj: »b > 0« -/
 theorem perioda_tangensa (a b e d : ℝ) (ha : a ≠ 0) (hb : 0 < b) :
     IsLeast {T : ℝ | 0 < T ∧ ∀ x, a * tan (b * (x + T) + e) + d = a * tan (b * x + e) + d} (π / b) := by
   refine ⟨⟨by positivity, fun x => ?_⟩, ?_⟩
@@ -794,19 +796,38 @@ theorem integral_korena_vse :
     (fun x hx => (hG x hx).deriv.trans (integral_korena 0 x hx).deriv.symm)
   exact ⟨C, fun x hx => by rw [hC hx]; simp⟩
 
-/-- ∫xⁿ dx za celi n ≠ −1 (tudi negativni, npr. x⁻²) na x ≠ 0, torej tudi za x < 0.
+/-- ∫xⁿ dx za celi n ≠ −1 (tudi negativni, npr. x⁻²) na x ≠ 0, obe smeri: x^{n+1}/(n+1) + C je primitivna funkcija in
+vsaka primitivna funkcija je na x > 0 in na x < 0 (vsak interval posebej) te oblike.
 obrazec: »\int x^n\,dx = \dfrac{x^{n+1}}{n + 1} + C,\ n \ne -1« -/
-theorem integral_xn_celi (m : ℤ) (hm : m ≠ -1) (C x : ℝ) (hx : x ≠ 0) :
-    HasDerivAt (fun x : ℝ => x ^ (m + 1) / ((m : ℝ) + 1) + C) (x ^ m) x := by
+theorem integral_xn_celi (m : ℤ) (hm : m ≠ -1) :
+    (∀ C x : ℝ, x ≠ 0 → HasDerivAt (fun x : ℝ => x ^ (m + 1) / ((m : ℝ) + 1) + C) (x ^ m) x) ∧
+    ∀ G : ℝ → ℝ, (∀ x, x ≠ 0 → HasDerivAt G (x ^ m) x) →
+      (∃ C, ∀ x, 0 < x → G x = x ^ (m + 1) / ((m : ℝ) + 1) + C) ∧
+      (∃ C, ∀ x, x < 0 → G x = x ^ (m + 1) / ((m : ℝ) + 1) + C) := by
   have hm1 : (m : ℝ) + 1 ≠ 0 := by
     intro h
     apply hm
     exact_mod_cast (show (m : ℝ) = -1 by linarith)
-  have h := ((hasDerivAt_zpow (m + 1) x (Or.inl hx)).div_const ((m : ℝ) + 1)).add_const C
-  convert h using 1
-  rw [add_sub_cancel_right]
-  push_cast
-  field_simp
+  have hF : ∀ C x : ℝ, x ≠ 0 → HasDerivAt (fun x : ℝ => x ^ (m + 1) / ((m : ℝ) + 1) + C) (x ^ m) x := by
+    intro C x hx
+    have h := ((hasDerivAt_zpow (m + 1) x (Or.inl hx)).div_const ((m : ℝ) + 1)).add_const C
+    convert h using 1
+    rw [add_sub_cancel_right]
+    push_cast
+    field_simp
+  refine ⟨hF, fun G hG => ⟨?_, ?_⟩⟩
+  · obtain ⟨C, hC⟩ := (isOpen_Ioi (a := (0 : ℝ))).exists_eq_add_of_deriv_eq isPreconnected_Ioi
+      (g := fun x : ℝ => x ^ (m + 1) / ((m : ℝ) + 1) + 0)
+      (fun x hx => (hG x (ne_of_gt hx)).differentiableAt.differentiableWithinAt)
+      (fun x hx => (hF 0 x (ne_of_gt hx)).differentiableAt.differentiableWithinAt)
+      (fun x hx => (hG x (ne_of_gt hx)).deriv.trans (hF 0 x (ne_of_gt hx)).deriv.symm)
+    exact ⟨C, fun x hx => by rw [hC hx]; simp⟩
+  · obtain ⟨C, hC⟩ := (isOpen_Iio (a := (0 : ℝ))).exists_eq_add_of_deriv_eq isPreconnected_Iio
+      (g := fun x : ℝ => x ^ (m + 1) / ((m : ℝ) + 1) + 0)
+      (fun x hx => (hG x (ne_of_lt hx)).differentiableAt.differentiableWithinAt)
+      (fun x hx => (hF 0 x (ne_of_lt hx)).differentiableAt.differentiableWithinAt)
+      (fun x hx => (hG x (ne_of_lt hx)).deriv.trans (hF 0 x (ne_of_lt hx)).deriv.symm)
+    exact ⟨C, fun x hx => by rw [hC hx]; simp⟩
 
 /-- Premik v času od 0 do T je ∫₀ᵀ v dt (s' = v, v integrabilna): s(T) − s(0) = ∫₀ᵀ v dt. Obrazec s = ∫₀ᵀ v dt je
 to pri s(0) = 0; prevožena pot (dolžina) je enaka le pri v ≥ 0, sicer je pot ∫₀ᵀ |v| dt.
@@ -932,7 +953,7 @@ example := (sistem_dveh_enacb' 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_
   (by norm_num) (Or.inl (by norm_num))
 example := (sistem_determinanta 1 1 2 1 2 3).1.1 (by norm_num)
 example := (sistem_determinanta 1 1 2 1 1 3).2.1 (by norm_num) (Or.inl (by norm_num))
-example := (sistem_determinanta 1 2 0 2 4 0).2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := (sistem_determinanta 1 2 0 2 4 0).2.2 (by norm_num) (by norm_num) (by norm_num)
 example := lihi_koren 3 (by decide) (-8)
 example := (koren_potence 2 (-3)).1 (by decide) (by norm_num)
 example := (koren_potence 3 (-2)).2 (by decide)
@@ -976,7 +997,8 @@ example := (integral_xn 2 (-1 / 2) (by norm_num)).2.2.2 (fun x => x ^ ((-1 / 2 :
 example := integral_korena 0 1 one_pos
 example := integral_korena_vse
 example := (integral_korena_vse.2 (fun x => 2 / 3 * x * √x + 4) (fun x hx => integral_korena 4 x hx))
-example := integral_xn_celi (-3) (by norm_num) 0 (-1) (by norm_num)
+example := (integral_xn_celi (-3) (by norm_num)).1 0 (-1) (by norm_num)
+example := (integral_xn_celi (-3) (by norm_num)).2 _ ((integral_xn_celi (-3) (by norm_num)).1 2)
 example := pot_iz_hitrosti id (fun _ => 1) 1 (fun t => hasDerivAt_id t) intervalIntegrable_const
 example := (eksponentna_rast 1).2 (fun x => exp (1 * x)) (eksp_odvod 1) 0
 example := eksponentni_model (fun x => exp (1 * x)) 1 (eksp_odvod 1) 2
