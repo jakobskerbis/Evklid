@@ -136,6 +136,14 @@ Rok se je torej zmotil. V preprostem modelu, kjer je trup klada na nagnjenem vzg
 
 **Ko že drsi.** Če je klanec strmejši od mejnega kota, telo drsi navzdol. Rezultanta vzdolž klanca je $F_\mathrm{r} = F_\parallel - F_\mathrm{tr}$, pospešek pa po 2. Newtonovem zakonu $a = \dfrac{F_\mathrm{r}}{m}$.
 
+**Sila upora sredstva.** Trenje ni edina sila, ki zavira gibanje. Telo, ki se giblje skozi zrak ali vodo, mora sredstvo odrivati s poti, zato sredstvo nanj deluje s **silo upora** $F_\mathrm{u}$. Ta kaže nasprotno od hitrosti telesa glede na sredstvo. Odvisna je od treh stvari:
+
+- **od hitrosti:** pri mirovanju je ni, z večjo hitrostjo hitro raste (drsno trenje pa je od hitrosti skoraj neodvisno); pri hitrem gibanju v zraku približno s kvadratom hitrosti, zato dvojna hitrost da približno štirikrat večji upor;
+- **od oblike in velikosti telesa:** večji ko je presek pravokotno na smer gibanja, večji je upor; podolgovata, zaobljena (aerodinamična) oblika ga zmanjša;
+- **od sredstva:** v vodi je pri isti hitrosti veliko večja kot v zraku, ker ima voda veliko večjo gostoto.
+
+**Končna hitrost.** Padalec skoči iz letala. Na začetku je hitrost majhna in upor zanemarljiv, zato pospešuje skoraj z $g$. Ko hitrost raste, raste tudi upor. Rezultanta $F_\mathrm{g} - F_\mathrm{u}$ se manjša, z njo pa tudi pospešek. Ko upor postane enako velik kot teža, je rezultanta nič. Od tedaj pada s stalno **končno hitrostjo**; pri prostem padu z razprtimi rokami je to okoli $55\,\mathrm{m/s}$ (približno $200\,\mathrm{km/h}$). Ko odpre padalo, se presek močno poveča. Upor je zdaj večji od teže, rezultanta kaže navzgor in padalec se upočasnjuje. Ko se upor spet izenači s težo, pada z novo, majhno končno hitrostjo okoli $5\,\mathrm{m/s}$.
+
 ## Rešeni primeri
 
 ### Primer 1: deska drsi po pultu
@@ -235,6 +243,7 @@ $F_\mathrm{r} \approx 1{,}407\,\mathrm{N} - 0{,}804\,\mathrm{N} \approx 0{,}60\,
 - Na klancu: dinamična komponenta $F_\parallel = m\,g\sin\alpha$, statična $F_\perp = m\,g\cos\alpha$.
 - Telo na klancu zdrsne, ko je $\tan\alpha > k_\mathrm{l}$; mejni kot $\tan\alpha_\mathrm{m} = k_\mathrm{l}$ ni odvisen od mase.
 - Pri drsenju po klancu: $F_\mathrm{r} = F_\parallel - F_\mathrm{tr}$, $a = \dfrac{F_\mathrm{r}}{m}$.
+- **Sila upora sredstva** kaže nasprotno od hitrosti in raste s hitrostjo; ko je pri padanju enaka teži, telo pada s stalno **končno hitrostjo**.
 
 ## Drugače: Korak za korakom s številkami
 
@@ -328,6 +337,16 @@ Kateri korak je napačen?
 6. Iz rezultante izračunaj pospešek $a = \dfrac{F_\mathrm{r}}{m}$.
 > Brez razstavljanja ne poznaš $F_\mathrm{p}$, brez primerjave pa ne veš, ali uporabiti lepenje ali trenje. Pospešek pride na konec, ker potrebuje rezultanto.
 
+? Padalec pada z zaprtim padalom in je že dosegel končno hitrost. Kaj velja zanj v tem trenutku?
+- Sila upora je manjša od teže, sicer bi se padalec ustavil.
+~ Upor ga ne ustavi: če sta sili enako veliki, je rezultanta nič in hitrost se ne spreminja. Za gibanje sila ni potrebna, le za spremembo hitrosti.
+- Pospešek je $g$, ker nanj deluje teža.
+~ Na padalca deluje tudi upor zraka. Pospešek skoraj $g$ ima le na začetku, ko je hitrost še majhna.
++ Sila upora zraka je enako velika kot teža, zato je pospešek nič.
+- Upor je večji od teže, ker je hitrost velika.
+~ Če bi bil upor večji od teže, bi rezultanta kazala navzgor in padalec bi se upočasnjeval. To se zgodi šele, ko odpre padalo.
+> Upor raste s hitrostjo. Pri končni hitrosti je $F_\mathrm{u} = F_\mathrm{g}$, rezultanta in pospešek sta nič, zato pada s stalno hitrostjo. Ko odpre padalo, se presek in z njim upor povečata; padalec se upočasni do nove, manjše končne hitrosti.
+
 :::simboli
 F_\mathrm{p} | pritisna sila | F_\mathrm{p} = m\,g\cos\alpha | N | na vodoravni podlagi $F_\mathrm{p} = m\,g$
 F_\mathrm{l} | sila lepenja | | N | enaka sili, ki hoče telo premakniti
@@ -347,6 +366,7 @@ d | vodoravna razdalja pod desko | | m | v poskusu v cm; v $h/d$ se enote pokraj
 F | sila, s katero vlečeš ali potiskaš | | N
 F_\mathrm{r} | rezultanta vzdolž klanca | F_\mathrm{r} = F_\parallel - F_\mathrm{tr} | N
 a | pospešek | a = \frac{F_\mathrm{r}}{m} | m/s^2
+F_\mathrm{u} | sila upora sredstva (zraka, vode) | | N | raste s hitrostjo; pri končni hitrosti padanja $F_\mathrm{u} = F_\mathrm{g}$
 :::
 
 <<RACUN

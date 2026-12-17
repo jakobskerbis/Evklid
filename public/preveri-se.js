@@ -13,6 +13,42 @@ const SPACES = /[\s   ]+/g;
 // neobvezno »e-3«, »·10^-3«, »×10^{-3}«, »* 10^3«. Kar sledi (enota), se ne upošteva.
 const NUM = /^([+-]?)\s*(\d+(?: \d{3})*(?:[.,]\d*)?|[.,]\d+)(?:\s*(?:[eE]|[·⋅*×xX]\s*10\s*\^)\s*\{?\s*([+-]?\d+)\s*\}?)?/;
 
+// AUDIT-195: kar sme stati za številom: besede in znaki enot (črke s č, š, ž in grškimi, ° % ‰ ′ ″ € ℃ ℉, okrajšava s
+// piko, vezaj med besedama »x-os«), med njimi presledek, »/«, »·«, »*« in oklepaji (»mol/(L·s)«). Potenca le tik za
+// znakom enote z največ tremi črkami ali »…mol« (»m^2«, »m²«, »s-1«, »cm-3«, »kmol-1«, »m⁻²«), za njo ne črka
+// (»cm-3cm« je odštevanje); za znaki ° % € …, okrajšavo s piko in daljšo besedo (»krat2«) potence ni.
+// Števka, računski znak ali oklepaj s številom drugje pomeni izraz. Zapis enote v lekciji je lahko v LaTeX-u
+// ($\mathrm{m^2}$). Brez ugnezdenih ponavljanj (ni počasnega vračanja).
+const W = "A-Za-zÀ-ÖØ-öø-ɏΑ-Ωα-ωµΩ";
+const SYM = "°%‰′″€℃℉";
+const UNIT_PART = new RegExp(
+  `(?:[${W}]{1,3}|[${W}]*mol)(?:(?:\\^\\{?[+-]?\\d+\\}?|\\^\\([+-]?\\d+\\)|-?\\d+)(?![${W}\\d.,])|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)` +
+    `|[${W}]+\\.?(?:-[${W}]+\\.?)*|[${SYM}]|[ /·⋅*()]`,
+  "y",
+);
+function unitLike(rest) {
+  const u = rest
+    .replace(/\\(?:mathrm|text|rm)\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\$|\\[,;: ]/g, " ")
+    .trim();
+  let depth = 0;
+  const words = [];
+  UNIT_PART.lastIndex = 0;
+  while (UNIT_PART.lastIndex < u.length) {
+    const m = UNIT_PART.exec(u);
+    if (!m) return false;
+    depth += m[0] === "(" ? 1 : m[0] === ")" ? -1 : 0;
+    if (depth < 0) return false;
+    words.push(m[0]);
+  }
+  // »48 cm-3 cm« je odštevanje, ne cm⁻³·cm: znak enote z negativno potenco se ne ponovi.
+  const base = words.map((w) => w.replace(/[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+$|\^.*$|-?\d+$/, ""));
+  const seen = new Map();
+  for (const b of base) seen.set(b, (seen.get(b) || 0) + 1);
+  if (words.some((w, i) => /-\d+$/.test(w) && seen.get(base[i]) > 1)) return false;
+  return depth === 0;
+}
+
 function token(s) {
   const t = String(s ?? "")
     .replace(/\{,\}/g, ",")
@@ -40,7 +76,12 @@ function token(s) {
   const decimals = (/[.,](\d*)/.exec(m[2]) || [, ""])[1].length;
   const rest = t.slice(m[0].length).trim();
   // Za številom še števka, ulomek, potenca ali množenje (»2 5«, »1/2«, »10^-3«, »2·10³«): to ni eno število.
-  if (/^[\d.,/^:·⋅*×⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/.test(rest)) return null;
+  if (rest !== "×" && /^[\d.,/^:·⋅*×⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/.test(rest)) return null;
+  // AUDIT-195: za številom sme stati le enota ali kratka beseda (unitLike), ne izraz (»−18 + 12«, »48−3«, »48 x 2«,
+  // »48 cm · 3«, »2,30 + 1«); »48e« (nedokončan eksponent) tudi ni število. Sam »x« ali »×« (»30x«: kolikokrat) sme.
+  // »30-krat«, »5-kratnik«: vezaj tik za številom in beseda (ne števka) je pravilni zapis.
+  const unit = /^-[A-Za-zÀ-ÖØ-öø-ɏ]/.test(t.slice(m[0].length)) ? rest.slice(1) : rest;
+  if (/^[eE](?![A-Za-z])/.test(t.slice(m[0].length)) || /^[xX×]\s*(?:[\d.,(]|[+-]\s*\d)/.test(unit) || (unit !== "×" && !unitLike(unit))) return null;
   let alt = th && !m[3] ? Number(`${m[1]}${m[2].replace(".", "")}`) : null;
   // »2.000«, »1.000«: decimalke 000 nihče ne piše za 2 ali 1, zato je to skoraj gotovo dva tisoč (branje zamenjamo).
   if (alt != null && /\.000$/.test(m[2])) return { value: alt, decimals: 0, exp: 0, rest, text: m[0].trim().replace(".", ""), mant: `${m[1]}${m[2].replace(".", "")}`, hasExp: false, alt: null };

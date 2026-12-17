@@ -94,6 +94,34 @@ Med približevanjem je ton stalen in višji, saj sta $v$ in $c$ stalna. Ko vozil
 
 Enak pojav ima svetloba. Svetloba zvezde, ki se nam približuje, je pomaknjena proti višjim frekvencam, k modri. Svetloba zvezde, ki se oddaljuje, je pomaknjena k rdeči. Če okoli zvezde kroži velik planet, jo s svojim gravitacijskim privlakom rahlo ziblje sem in tja. Njena svetloba se zato izmenično pomika k modri in rdeči. Tako so astronomi našli že veliko planetov okoli drugih zvezd.
 
+**Hitreje od zvoka: Machov stožec.** Ko se $v$ približa $c$, se vrhovi pred izvirom nagnetejo skupaj. Če je izvir hitrejši od zvoka ($v > c$), prehiteva svoje valove. Krogi, ki jih je odposlal prej, so zdaj za njim in se dotikajo skupnega plašča. Ta plašč je **Machov stožec**. Na njem se vrhovi seštejejo v močan udarni val, ki ga na tleh slišiš kot pok. Enako nastane klinasti val za čolnom, ki je hitrejši od valov na vodi.
+
+:::risba skica
+opis: Izvir se giblje v desno z dvakratno hitrostjo zvoka in je zdaj pri x = 4. Krogi s polmeri 2, 1 in 0,5 imajo središča pri x = 0, 2 in 3, kjer je bil izvir prej. Iz izvira gresta nazaj dve premici, ki se dotikata vseh krogov: to je Machov stožec s kotom α = 30° glede na smer gibanja. Polmer ct od središča x = 0 do dotikališča je pravokoten na plašč; razdalja vt od tega središča do izvira je hipotenuza.
+območje: -2,6; -3 .. 5,2; 3
+enota: 30
+krog: 0; 0 | 2 | modra
+krog: 2; 0 | 1 | modra
+krog: 3; 0 | 0,5 | modra
+črta: 4; 0 -> -0,5; 2,598 | oranžna debelo
+črta: 4; 0 -> -0,5; -2,598 | oranžna debelo
+črta: 0; 0 -> 1; 1,732 | zelena
+črta: 0; 0 -> 4; 0 | zelena črtkano
+pravikot: 1; 1,732 | 0; 0 | 4; 0
+napis: 0,4; 1,1 | ct | levo | zelena
+napis: 2; 0 | vt | pod | zelena
+napis: 3,1; 0,3 | α | sredina
+puščica: 4; 0 -> 5; 0 | v | nad | oranžna
+točka: 4; 0 | izvir | pod | oranžna polno
+podnapis: Machov stožec: plašč se dotika vseh valov
+:::
+
+V času $t$ izvir prepotuje pot $vt$, val, ki ga je odposlal na začetku, pa doseže polmer $ct$. Polmer je pravokoten na plašč, zato v pravokotnem trikotniku velja (priloga):
+
+$$\sin\alpha = \frac{c}{v}$$
+
+Tu je $\alpha$ kot med plaščem stožca in smerjo gibanja, torej polovica odprtine stožca. Hitrejši izvir ima ožji stožec. Pok ne nastane le v trenutku, ko letalo »prebije zvočni zid«: stožec letalo vleče s seboj, zato pok sliši vsak opazovalec, čez katerega gre plašč.
+
 ## Rešeni primeri
 
 ### Primer 1: zvočnik na travniku
@@ -173,6 +201,24 @@ Koliko je $v$?
 $v = 340\,\mathrm{m/s} \cdot \left(1 - \dfrac{700}{750}\right) \approx 22{,}7\,\mathrm{m/s}$, kar je okoli $82\,\mathrm{km/h}$.
 :::
 
+### Primer 5: pok nadzvočnega letala
+
+Nadzvočno letalo leti vodoravno na višini $6{,}0\,\mathrm{km}$ s hitrostjo $500\,\mathrm{m/s}$. Hitrost zvoka je $340\,\mathrm{m/s}$. Kolikšen je kot Machovega stožca? Kako daleč za letalom (vodoravno) je opazovalec na tleh, ko zasliši pok?
+
+**Podatki:** $v = 500\,\mathrm{m/s}$, $c = 340\,\mathrm{m/s}$, $h = 6{,}0\,\mathrm{km}$
+**Iščemo:** kot $\alpha$ in vodoravno razdaljo $d$ med letalom in opazovalcem
+
+:::formula
+$\sin\alpha = \dfrac{c}{v}$, nato $\tan\alpha = \dfrac{h}{d}$
+:::
+
+**Rešitev:**
+
+1. $\sin\alpha = \dfrac{340\,\mathrm{m/s}}{500\,\mathrm{m/s}} = 0{,}68$, zato je $\alpha = 42{,}8°$.
+2. Plašč gre od letala nazaj in navzdol pod kotom $\alpha$ glede na smer leta. Višina $h$ in razdalja $d$ sta kateti, zato je $\tan\alpha = \dfrac{h}{d}$.
+3. $d = \dfrac{h}{\tan\alpha}$, to je $d = \dfrac{6{,}0\,\mathrm{km}}{\tan 42{,}8°} = 6{,}5\,\mathrm{km}$.
+4. Odgovor: kot stožca je $42{,}8°$. Ko opazovalec zasliši pok, je že $6{,}5\,\mathrm{km}$ (vodoravno) za letalom: letalo ga je že preletelo.
+
 ## Pogoste napake
 
 - **Decibeli kot navadna števila.** »$60\,\mathrm{dB}$ je dvakrat več kot $30\,\mathrm{dB}$.« Decibeli štejejo množenja z deset: razlika $30\,\mathrm{dB}$ pomeni $1000$-krat večjo jakost. Dvakratna jakost doda le okoli $3\,\mathrm{dB}$.
@@ -187,6 +233,7 @@ $v = 340\,\mathrm{m/s} \cdot \left(1 - \dfrac{700}{750}\right) \approx 22{,}7\,\
 - Jakost zvoka je moč na enoto površine, $j = \dfrac{P}{S}$, enota $\mathrm{W/m^2}$. Za točkast izvir $j = \dfrac{P}{4\pi r^2}$: dvakrat dlje, štirikrat manj.
 - Raven jakosti $L = 10\,\mathrm{dB} \cdot \log \dfrac{j}{j_0}$, $j_0 = 10^{-12}\,\mathrm{W/m^2}$. $+10\,\mathrm{dB}$ pomeni desetkratno jakost, $+3\,\mathrm{dB}$ dvakratno. Bolečina pri okoli $120\,\mathrm{dB}$.
 - Dopplerjev pojav: izvir se približuje, $\nu' = \nu\,\dfrac{c}{c - v}$ (višji ton); oddaljuje, $c + v$ (nižji ton). Gibajoči se opazovalec: $\nu' = \nu\,\dfrac{c \pm u}{c}$.
+- Nadzvočni izvir ($v > c$) vleče za seboj Machov stožec: $\sin\alpha = \dfrac{c}{v}$; udarni val slišimo kot pok.
 - Astronomija: premik svetlobe zvezd k modri ali rdeči pove, ali se približujejo ali oddaljujejo; izmenično nihanje razkrije planete.
 
 ## Drugače: Korak za korakom s številkami
@@ -269,6 +316,13 @@ Danes isto počnejo astronomi z ogromnimi teleskopi. Namesto trobentačev je zve
 ~ 753 | To je enačba za gibajočega se opazovalca. Tu se giblje izvir: $\nu' = \nu\,\dfrac{c}{c + v}$.
 > $\nu' = \nu\,\dfrac{c}{c + v} = 800\,\mathrm{Hz} \cdot \dfrac{340}{360} \approx 756\,\mathrm{Hz}$. Ton je nižji, ker se izvir oddaljuje.
 
+? Izstrelek leti s hitrostjo $850\,\mathrm{m/s}$, hitrost zvoka je $340\,\mathrm{m/s}$. Kolikšen je kot $\alpha$ med plaščem Machovega stožca in smerjo gibanja? (V stopinjah na desetinko.)
+= 23,6 ° | 0,3
+~ 66,4 | To je kot, katerega kosinus je $\dfrac{c}{v}$. Na prilogi je $\sin\alpha = \dfrac{c}{v}$.
+~ 21,8 | Zveza je sinus, ne tangens: $\sin\alpha = \dfrac{c}{v}$.
+~ 47,2 | To je celotna odprtina stožca. Kot $\alpha$ meriš od smeri gibanja do plašča.
+> $\sin\alpha = \dfrac{340}{850} = 0{,}40$, zato je $\alpha = 23{,}6°$. Hitrejši izvir ima ožji stožec.
+
 :::simboli
 j | jakost zvoka | j = \dfrac{P}{S} | W/m^2 | moč na enoto površine
 P | zvočna moč izvira | | W
@@ -292,4 +346,7 @@ v | hitrost izvira | | m/s
 u | hitrost opazovalca | | m/s
 \lambda | valovna dolžina | \lambda = \dfrac{c}{\nu} | m | razmik sosednjih vrhov
 t_0 | nihajni čas | t_0 = \dfrac{1}{\nu} | s | čas med dvema vrhovoma
+\alpha | kot Machovega stožca | \sin\alpha = \dfrac{c}{v} | ^\circ | med plaščem in smerjo gibanja
+h | višina letala | | m
+d | vodoravna razdalja od letala do opazovalca | d = \dfrac{h}{\tan\alpha} | m
 :::

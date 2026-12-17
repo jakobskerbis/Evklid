@@ -4,7 +4,7 @@
 // Mehurčki in plamen so v ločeni plasti (plastMehurckov), da animacija teče gladko, čeprav se risba obnovi 10-krat na sekundo.
 import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label, stage as stageBox, controls as controlsBox, texBlock } from "./kit.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez } from "./lab.js";
-import { gradienti, plastMehurckov, steklo, tekocina, mehurcki, stojalo, prijemalo, ura } from "./lab-elektrokemija.js";
+import { gradienti, plastMehurckov, steklo, tekocina, mehurcki, stojalo, ura } from "./lab-elektrokemija.js";
 import {
   MarmorBench, MagnezijBench, TiosulfatBench, PeroksidBench, MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KONC_HCL, MG_TRAK, TIO, TIO_VOLUMNI, KATALIZATORJI, PEROKSID_V,
   BRIZGA, KalorimeterBench, TRDNE, DH, TERMOMETRI, ekstrapolacija, entalpija,
@@ -943,7 +943,6 @@ export function labEnergija(el, opts = {}) {
       }
     }
     // posoda
-    const body = `M${cx - tw / 2},${top} L${cx - bw / 2},${yB} H${cx + bw / 2} L${cx + tw / 2},${top}`;
     if (sty) {
       // prerez lončka: neprozorne stene iz stiropora (~3 mm), znotraj raztopina
       const t = 3.5;

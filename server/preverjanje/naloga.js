@@ -115,7 +115,8 @@ export function vSympy(src, opts = {}) {
   // tisočice s presledkom (»50 000«) in decimalna vejica (»0,64«); »1,2,3« je seznam: ne
   if (/\d,\d+,\d/.test(s)) return null;
   // periodično decimalno število (»0,8(3)«) in pika kot ločilo tisočic (»1.000«): dvoumno
-  if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,])/.test(s)) return null;
+  // tisočice s piko (»3.000«, tudi »3.000,00«) in angleški zapis (»1,000.00«) sta dvoumna: brez sodbe (49. pregled)
+  if (/\d[.,]\d*\(\d+\)/.test(s) || /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.])/.test(s) || /(?<![\d.,])\d{1,3}(?:,\d{3})+\.\d/.test(s)) return null;
   s = s.replace(/(?<![\d.,])(\d{1,3})(?:[  ](\d{3}))+(?!\d|[.,]\d{3}(?!\d))/g, (m) => m.replace(/[  ]/g, ""));
   s = s.replace(/(\d),(\d)/g, "$1.$2");
   if (/,/.test(s)) return null;
@@ -184,6 +185,9 @@ export function deliTrditev(text) {
     .replace(/[−–—]/g, "-")
     // oznaka pogoja (»pogoj: x > 1«, »D: x ≠ 0«, »definicijsko območje: …«): pogoj ni korak reševanja
     .replace(/(^|\n)[ \t]*(?:pogoj\p{L}*|D_?f?|def\p{L}*\.?(?:\s+območje)?|definicijsko\s+območje|domena)\s*:\s*/giu, "$1\u2063")
+    // okrajšave veznikov (»x = -6 oz. x = 4«, »x = 8 tj. x = -2«): pika ni konec stavka (49. pregled)
+    .replace(/(?<!\p{L})(?:oz|ozr|ozir)\.(?=\s)/giu, "oziroma")
+    .replace(/(?<!\p{L})tj\.(?=\s)/giu, "tj")
     .replace(/(?<=\S):\s+(?=\S)/g, "\n") // »najprej delim z 2: x^2 - …« (oznaka), ne »6 : 2«
     .replace(/(?<=[^\d\s])\.\s+|(?<=\d)\.\s+(?=\p{L})/gu, "\n") // konec stavka
     .replace(/[;!?]+/g, "\n")
@@ -337,6 +341,13 @@ const NALOGA_DVOUMNA = /[→⇒⟹]|=>|\/\s*[-+−·:*×/]|\/\s*\(\s*[-+−]\s*\
 export const presledekMedStevili = (t) => /\d[ \t]+\d/.test(String(t).replace(/(?<![\d.,])\d{1,3}(?:[ \t]\d{3})+(?:,\d+)?(?![\d.,])/g, "N").replace(/(?<!\p{L})od\s+\S+\s+do\s+[-+]?[\d.,]+|_\s*\{?[\d.,]+\}?/giu, "M"));
 // zapis z dvema branjema (»(x + 1)2«, »x 2 − 3x«, »(1,2)·(3,4)«; 30. pregled; »2^3^2«, »e^x^2«, »log_2 8^2«, »6 ÷ 2(1 + 2)«, »12x^2 : 4x«, »sin x^2«, »ln e^2«): brez sodbe (petindvajseti pregled)
 export const dvoumenZapis = (t) => presledekMedStevili(t) || /\^\s*(?:[\w.]+|\([^()]*\))\s*\^|(?<!\p{L})(?:sin|cos|tg|tan|ctg|cot|ln|log|lg)\s*(?:_\s*(?:\{[^{}]*\}|[\d.,]+|[a-z]))?\s*[a-z\d]+\s*\^|\^[a-z][-+]\d|\)[ \t]*\d|(?<![\p{L}\d])[bcdefghjlmnpqrtwxyBCDEFGHJLMNPQRTWXY][ \t]+\d|\(\s*[-+]?\d+,\d+\s*\)|(?:÷|(?:[\d)²³]|(?<!\p{L})[a-z])\s*:)\s*\d+(?:[.,]\d+)?\s*[a-zA-Z(√π]/u.test(String(t));
+// »2^2x«, »e^2x«, »√2x«: eksponent ali koren samo na številu ali na celem produktu? Brez sodbe (35. pregled)
+// »360/2π«, »1/2√2«, »6/2(1 + 2)«, »x/2π«: deljenje s številom ali s celim produktom? (36. pregled)
+export const deljenjeDvoumno = (t) => /\/\s*(?:\d+(?:[.,]\d+)?|[a-zA-Z])\s*[a-zA-Z(√π]/.test(String(t));
+// »x^1/2« (koren ali x/2?), »√x+1«, »1/x+1« (manjka oklepaj?), »log_0,5« (decimalna osnova je v SymPy približek; 40. pregled)
+// »4^x/2«, »1/x^2+1«, »√x/2«, »2^-x+1«, »ln x+1«, »x+1/2« (41. pregled)
+export const dvoumenKoren = (t) => /\^\s*-?\s*[a-z]\s*\/|\/\s*[a-z]\s*\^\s*\d+\s*[+\-−]|√\s*[a-z0-9]+\s*\/|\^\s*[-−]\s*[a-z]\s*[+\-−]|(?<![a-z])(?:ln|log(?:_\S+)?)\s*[a-z]\s*[+\-−]|[a-z]\s*[+\-−]\s*\d+\s*\/\s*\d|\^\s*\d+\s*\/\s*\d|√\s*[a-z0-9]+(?:[.,]\d+)?\s*[+\-−]|\/\s*[a-z]\s*[+\-−]|log_\s*\{?\s*\(?\s*\d+[.,]\d/.test(String(t));
+export const dvoumnaPotenca = (t) => /\^\s*-?\d+(?:[.,]\d+)?[a-zA-Z]|√\s*\d+(?:[.,]\d+)?\s*[a-zA-Z]/.test(String(t));
 // Učenčevo sporočilo PRED nalogo (sodimo le, ko je naloga zadnje sporočilo): pogoj ali navodilo (»Rešujemo v N.«,
 // »Pogoj: x > 0«, »Rezultat v obliki ulomka.«) lahko velja za nalogo. Dovoljeno je le: druga naloga brez pogoja, račun
 // brez neenakosti in besed ali pozdrav iz zaprtega seznama (sedemindvajseti pregled).

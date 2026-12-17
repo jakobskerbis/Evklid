@@ -48,7 +48,11 @@ const readJson = (k, d) => {
 
 export const windowsOn = () => ls.get(ON_KEY) !== "0";
 /** Telefon in tablica na dotik: okno je spodnji list. */
-export const sheetMode = () => matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches;
+// Spodnji list namesto plavajočega okna: telefon in tablica na dotik pokončno ali na nizkem zaslonu. Ležeča tablica (tudi
+// iPad Pro) ima plavajoča okna ob strani kot računalnik (j, 10. 12. 2026, kartica »Kot računalnik«; touch.css).
+// Isto pravilo kot spodnja vrstica v CSS (style.css idr.); kopija je v scripts/preveri-aplikacijo.cjs okna().
+const SHEET_Q = "(max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px)";
+export const sheetMode = () => matchMedia(SHEET_Q).matches;
 
 let ctx = null;
 const wins = new Map(); // ime pogleda → { el, body, view, ph }
@@ -242,6 +246,7 @@ export function openWindow(name, opts = {}) {
   if (sheet) {
     // Kalkulator potrebuje zaslon in vse vrstice tipk: list skoraj čez cel zaslon (CSS ga omeji nad spodnjo vrstico).
     el.style.setProperty("--sheet-h", `${Math.round(window.innerHeight * (name === "graph" ? 0.92 : 0.6))}px`);
+    el.classList.toggle("nad-tipkovnico", !!tkPolje && el.contains(tkPolje)); // obrat z odprto tipkovnico
     wireSheet(win);
   } else {
     let g = layout.geo[name] ? { ...layout.geo[name] } : defaultGeo(opts.side);
@@ -277,7 +282,8 @@ export function openWindow(name, opts = {}) {
   if (wasMain) {
     ctx.leaveMain(name);
     ctx.onResize?.(name);
-  } else ctx.initView(name);
+  } else if (opts.obrat) ctx.onResize?.(name);
+  else ctx.initView(name);
   syncTabs();
   // Okno, ki ga je odprl učenec (mehurček, ukaz inštruktorju, zavihek na stran), dobi na Učni poti zapis v zgodovini kot
   // drugi meniji (app.js overlayOpened): tipka Nazaj ga zapre, ne pokaže »Še enkrat pritisni Nazaj za izhod« (UX-123).
@@ -288,8 +294,9 @@ export function openWindow(name, opts = {}) {
 /**
  * Zapre okno; pogled se vrne na svoje mesto (skrit). keep: pogled ostane živ (prestavljen v glavni del).
  * zamenjava: list se umakne novemu listu (telefon), ki prevzame njegov zapis v zgodovini.
+ * obrat: okno se takoj odpre znova v drugem načinu (preklopiNacin): pogled ostane živ, zapis v zgodovini ostane.
  */
-export function closeWindow(name, { keep = false, zamenjava = false } = {}) {
+export function closeWindow(name, { keep = false, zamenjava = false, obrat = false } = {}) {
   const w = wins.get(name);
   if (!w) return;
   wins.delete(name);
@@ -297,10 +304,10 @@ export function closeWindow(name, { keep = false, zamenjava = false } = {}) {
   w.view.hidden = !keep;
   w.ph.replaceWith(w.view);
   w.el.remove();
-  if (!keep) ctx.leaveView(name);
+  if (!keep && !obrat) ctx.leaveView(name);
   syncTabs();
   // Zadnje okno zaprto z ×, potegom ali Esc: odvečni zapis v zgodovini gre (po tipki Nazaj ga ni več, app.js).
-  if (!keep && !zamenjava && !wins.size) ctx.onOverlay?.(false);
+  if (!keep && !zamenjava && !obrat && !wins.size) ctx.onOverlay?.(false);
 }
 
 /**
@@ -319,6 +326,29 @@ export function closeTopWindow({ naPoti = false } = {}) {
   if (!top) return false;
   closeWindow(top.name);
   return true;
+}
+
+/**
+ * Obrat tablice (j, 10. 12. 2026: ležeč iPad kot računalnik, pokončen s spodnjim listom): odprta okna preidejo v nov
+ * način. Pogled ostane živ (vnos v kalkulatorju, branje, skener), zapis za tipko Nazaj tudi. Spodnji list je lahko le en:
+ * ostane okno v ospredju, ostala se zaprejo kot ob odprtju novega lista (nazaj ležeče se ne vrnejo sama: učenec je
+ * medtem morda zaprl list ali ga odprl čez cel zaslon, pregled 3). Pripeta okna ne puščajo odmika (body.docked).
+ */
+function preklopiNacin() {
+  // Samo na dotik: okno brskalnika na računalniku, zoženo pod 760 px, ostane kot prej (pregled 3).
+  if (!wins.size || !matchMedia("(pointer: coarse)").matches) return;
+  showPreview(null);
+  const sheet = sheetMode();
+  const vrsta = [...wins.values()].sort((a, b) => (a.el.style.zIndex | 0) - (b.el.style.zIndex | 0)).map((w) => w.name);
+  const ostanejo = sheet ? vrsta.slice(-1) : vrsta;
+  const fokus = document.activeElement?.closest?.(".okno") ? document.activeElement : null;
+  for (const name of vrsta) if (!ostanejo.includes(name)) closeWindow(name, { zamenjava: true });
+  for (const name of ostanejo) {
+    closeWindow(name, { obrat: true });
+    openWindow(name, { restore: true, obrat: true });
+  }
+  // Premik pogleda iz okna v list (ali nazaj) vzame fokus: polje z odprto tipkovnico ga dobi nazaj.
+  if (fokus?.isConnected && document.activeElement !== fokus) fokus.focus({ preventScroll: true });
 }
 
 /** »Odpri čez cel zaslon«: pogled iz okna postane glavni pogled. */
@@ -948,6 +978,7 @@ export function initOkna(opts) {
   window.addEventListener("evklid:device-setting", (e) => {
     if (e.detail?.key === "windows") setOn(e.detail.value !== "off");
   });
+  matchMedia(SHEET_Q).addEventListener?.("change", preklopiNacin);
   let raf = 0;
   window.addEventListener("resize", () => {
     cancelAnimationFrame(raf);

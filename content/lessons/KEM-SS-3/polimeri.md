@@ -41,6 +41,25 @@ Ne razbarva. Vse dvojne vezi so se pri polimerizaciji odprle, v verigi so samo e
 
 Skupina $\mathrm{X}$ stoji na vsakem drugem ogljiku verige. Takemu nastanku polimera rečemo **adicijska polimerizacija**: monomeri se le seštejejo, stranskega produkta ni, atomska ekonomičnost je $100\,\%$ (vsi atomi monomerov končajo v polimeru). Ponavljajoča se enota ima isto formulo kot monomer, le dvojne vezi nima več.
 
+Če v etenu vse štiri vodike zamenja fluor, dobimo tetrafluoroeten $\mathrm{CF_2{=}CF_2}$. Iz njega nastane **politetrafluoroeten (PTFE, teflon)** $\mathrm{{-}[CF_2{-}CF_2]_n{-}}$. Vezi $\mathrm{C{-}F}$ so zelo močne, atomi fluora pa ovijejo verigo kot oklep. Zato teflon ne reagira s kislinami in bazami, zdrži do okoli $260\,^\circ\mathrm{C}$ in nanj se skoraj nič ne prime: prevleke ponev, tesnila, membrane nepremočljivih jakn.
+
+**Naravni kavčuk** je tudi adicijski polimer. Njegov monomer **izopren** (2-metilbuta-1,3-dien) ima dve dvojni vezi. Pri polimerizaciji se odpreta obe, med srednjima ogljikoma pa nastane nova dvojna vez, ki ostane v verigi. Vsak ogljik ima še vedno štiri vezi.
+
+:::risba molekula
+opis: Zgoraj izopren: CH₂ = C – CH = CH₂, na drugi ogljik je navzgor vezana skupina CH₃. Puščica navzdol. Spodaj ponavljajoča se enota poliizoprena: – CH₂ – C = CH – CH₂ –, na drugi ogljik je navzgor vezana skupina CH₃; dvojna vez je zdaj med drugim in tretjim ogljikom.
+podnapis: Zgoraj izopren, spodaj ponavljajoča se enota kavčuka.
+---
+      CH3
+      |
+CH2 = C – CH = CH2
+        ↓
+        CH3
+        |
+– CH2 – C = CH – CH2 –
+:::
+
+Kavčuk je torej **poliizopren**; drevo kavčukovec ga izloča v mlečnem soku (lateksu). Surov kavčuk je lepljiv in na toplem mehak. Pri **vulkanizaciji** ga segrevajo z žveplom: kratki mostovi iz atomov žvepla povežejo sosednje verige. Raztegnjene verige se zato vrnejo na svoje mesto in nastane prožna guma za pnevmatike.
+
 **Posplošitev 2: monomer brez dvojne vezi.** Najlon nahrbtnika nastane iz dveh monomerov brez dvojne vezi $\mathrm{C{=}C}$: iz heksan-1,6-diamina $\mathrm{H_2N{-}(CH_2)_6{-}NH_2}$ in heksandiojske kisline $\mathrm{HOOC{-}(CH_2)_4{-}COOH}$. Ker ima vsak od njiju šest atomov ogljika, se imenuje najlon 6,6. Skupina $\mathrm{{-}NH_2}$ reagira s skupino $\mathrm{{-}COOH}$. Nastane amidna vez $\mathrm{{-}CO{-}NH{-}}$, odcepi se voda, tako kot pri nastanku peptidne vezi v beljakovinah.
 
 Ključ je v tem, da ima vsak monomer **dve** funkcionalni skupini, na vsakem koncu eno. Ko se diamin in kislina povežeta, ima nastala molekula na enem koncu še prosto skupino $\mathrm{{-}NH_2}$, na drugem prosto $\mathrm{{-}COOH}$. Veriga lahko raste na obeh straneh. Taki reakciji rečemo **polikondenzacija**: monomeri z dvema funkcionalnima skupinama se povezujejo s kondenzacijo, ob vsaki novi vezi se odcepi majhna molekula, največkrat voda.
@@ -49,6 +68,8 @@ Glede na vez ločimo dve veliki skupini:
 
 - **poliamidi** (amidna vez): najlon; naravni poliamidi so beljakovine;
 - **poliestri** (estrska vez) iz diola in dikarboksilne kisline: PET za plastenke nastane iz etan-1,2-diola in benzen-1,4-dikarboksilne kisline.
+
+Manjša tretja skupina so **polietri** z etrsko vezjo $\mathrm{C{-}O{-}C}$ v verigi. Najpreprostejši je polietilenglikol (PEG) $\mathrm{H{-}[O{-}CH_2{-}CH_2]_n{-}OH}$. Formalno nastane s polikondenzacijo etan-1,2-diola: skupini $\mathrm{{-}OH}$ dveh molekul dasta etrsko vez in vodo, kot pri nastanku etra iz dveh alkoholov. V industriji ga izdelujejo iz oksirana (etilen oksida), kjer voda ne nastane. PEG je v kremah, zobnih pastah in zdravilih, polietri pa tudi v mehkih penah za blazine.
 
 Tudi škrob in celuloza nastaneta s kondenzacijo glukoz, zato sta naravna kondenzacijska polimera.
 
@@ -149,6 +170,7 @@ $n_\mathrm{v} = 2 \cdot 0{,}125\,\mathrm{mol} = 0{,}25\,\mathrm{mol}$ in $m_\mat
 - Polikondenzacija: monomeri z dvema funkcionalnima skupinama, ob vsaki vezi se odcepi voda. Poliamidi (najlon, beljakovine) in poliestri (PET).
 - Pri polikondenzaciji je enota lažja od vsote monomerov za odcepljeno vodo.
 - Polieten in PVC se v naravi skoraj ne razgradita; poliestre in poliamide lahko hidroliziramo nazaj do monomerov.
+- Teflon (PTFE) nastane iz $\mathrm{CF_2{=}CF_2}$. Naravni kavčuk je poliizopren z dvojno vezjo v enoti; vulkanizacija z žveplom poveže verige. Polietri (PEG) imajo v verigi etrsko vez $\mathrm{C{-}O{-}C}$.
 
 ## Drugače: Z analogijo
 
@@ -228,6 +250,26 @@ Torej $84{,}2\,\%$; ostalo je voda.
 ~ 14,3 | To je masni delež vodika.
 ~ 50,0 | Atomov C in H ni enako: na vsak ogljik prideta dva vodika, pa tudi atomi so različno težki. Računaj z masami.
 > Delež ni odvisen od $n$, zato računaš z eno enoto $\mathrm{C_2H_4}$: $w(\mathrm{C}) = \dfrac{2 \cdot 12}{28} = 0{,}857 = 85{,}7\,\%$.
+
+? Ponavljajoča se enota naravnega kavčuka je $\mathrm{{-}CH_2{-}C(CH_3){=}CH{-}CH_2{-}}$. Iz katerega monomera nastane?
+- 2-metilbut-2-en $\mathrm{CH_3{-}C(CH_3){=}CH{-}CH_3}$
+~ Monomer z eno dvojno vezjo da verigo samih enojnih vezi. Enota kavčuka ima dvojno vez, zato je imel monomer dve.
++ izopren (2-metilbuta-1,3-dien) $\mathrm{CH_2{=}C(CH_3){-}CH{=}CH_2}$
+- eten in propen
+~ Iz etena in propena bi nastala veriga samih enojnih vezi. Dvojna vez v enoti pove, da je imel monomer dve dvojni vezi.
+- izopren in žveplo
+~ Žveplo ni monomer. Doda se šele pri vulkanizaciji, ko poveže že nastale verige.
+> Odpreta se obe dvojni vezi izoprena, med drugim in tretjim ogljikom nastane nova. Štirje ogljiki verige in skupina $\mathrm{CH_3}$ ostanejo.
+
+? Kateri par polimer – monomer je pravilen?
+- teflon – fluoroeten $\mathrm{CH_2{=}CHF}$
+~ Iz fluoroetena nastane polimer z enim fluorom na vsakem drugem ogljiku. V teflonu so vsi vodiki zamenjani s fluorom.
+- polieter PEG – eten
+~ Iz etena nastane polieten brez kisika. Polieter ima v verigi vezi $\mathrm{C{-}O{-}C}$, zato monomer vsebuje kisik: etan-1,2-diol ali oksiran.
++ teflon – tetrafluoroeten $\mathrm{CF_2{=}CF_2}$
+- poliester PET – samo etan-1,2-diol
+~ Diol sam da kvečjemu etrske vezi, torej polieter. Za estrsko vez potrebuješ še dikarboksilno kislino.
+> Teflon $\mathrm{{-}[CF_2{-}CF_2]_n{-}}$ nastane z adicijsko polimerizacijo tetrafluoroetena: dvojna vez se odpre, enota ima formulo monomera.
 
 :::simboli
 n | stopnja polimerizacije | n = \frac{M_\mathrm{p}}{M_\mathrm{e}} | – | število ponavljajočih se enot v verigi

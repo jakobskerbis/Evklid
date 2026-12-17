@@ -1,0 +1,32 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Stranska skupina R
+  - ogljik α: $\mathrm{{-}NH_2}$, $\mathrm{{-}COOH}$, H in R
+  - nevtralne, kisle (še COOH), bazične (še N)
+  - alifatske, aromatske, heterociklične
+- D in L
+  - Fischerjeva formula: COOH zgoraj, R spodaj
+  - $\mathrm{{-}NH_2}$ levo L, desno D
+  - beljakovine gradijo L; glicin ni kiralen
+- Izoelektrična točka
+  - pI: skupni naboj nič, dipolarni ion
+  - pH pod pI kation, nad pI anion
+  - nevtralne okoli $6$, kisle $3$, bazične nad $7$
+- Peptidna vez
+  - COOH + $\mathrm{NH_2}$, odcepi se voda
+  - beremo od N- do C-konca
+  - napaka: Gly-Ala ni Ala-Gly
+- Zgradba beljakovin
+  - zaporedje določi zvitje
+  - konjugirane: nebeljakovinski del, hem v hemoglobinu
+- Dokazne reakcije
+  - ninhidrin: proste aminokisline, vijolično
+  - biuret: vsaj dve peptidni vezi
+- Papirna kromatografija
+  - $R_\mathrm{f} = l_\mathrm{a} / l_\mathrm{t}$, med 0 in 1
+  - merimo od startne črte, ne od roba
+- Esencialne aminokisline
+  - devet (s histidinom), telo jih ne naredi
+  - žita malo lizina, stročnice malo metionina

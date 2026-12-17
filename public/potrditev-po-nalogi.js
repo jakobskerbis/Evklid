@@ -3,7 +3,7 @@
 // »Pošlji znova« pošlje novo povezavo (strežnik: 3 na 15 min), »Pozneje« jo skrije za en dan. Ko je e-naslov potrjen
 // (ali račun ni pravi račun z e-naslovom), se ne pokaže nič.
 import { t } from "./i18n.js";
-import { accountStatus, noteAccountStatus } from "./account.js";
+import { accountStatus, noteAccountStatus, MAIL_FAIL_CODES } from "./account.js";
 import { jsonAliNic } from "./odgovor.js";
 
 export const LATER_KEY = "evklid.potrdi_pozneje";
@@ -44,7 +44,11 @@ export async function potrdiPoNalogi(slot) {
       const res = await fetch("/api/auth/resend-verification", { method: "POST", headers: { "Content-Type": "application/json" } });
       const r = await res.json().catch(() => ({}));
       if (r.verified) return (slot.innerHTML = "");
-      if (res.status === 429) note.textContent = t(r.net ? "verify.tooManyNet" : "verify.tooMany", { min: Math.max(1, Math.ceil((Number(r.retry_after) || 900) / 60)) });
+      // AUDIT-196: sporočilo ni bilo poslano (ponudnik ali kvota pošte); prejšnja povezava velja, gumb ostane na voljo.
+      if (MAIL_FAIL_CODES.includes(r.code)) {
+        send.disabled = false;
+        note.textContent = t(r.code, r.params || {});
+      } else if (res.status === 429) note.textContent = t(r.net ? "verify.tooManyNet" : "verify.tooMany", { min: Math.max(1, Math.ceil((Number(r.retry_after) || 900) / 60)) });
       else if (!res.ok) throw new Error(r.error || String(res.status));
       else note.textContent = t("verify.sent");
     } catch (err) {

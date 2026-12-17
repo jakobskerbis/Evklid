@@ -334,6 +334,7 @@ export const EN = {
   "FIZ-SS-1/newtonovi-zakoni": "Newton's laws | applying them to moving bodies",
   "FIZ-SS-1/trenje": "Friction | static and kinetic friction, inclined plane",
   "FIZ-SS-1/gibalna-kolicina": "Momentum | impulse, collisions",
+  "FIZ-SS-1/prozni-trki-in-trki-v-ravnini": "Elastic collisions and collisions in a plane | impulse as a vector, oblique rebound from a wall, elastic collision, conservation of kinetic energy, relative velocity before and after the collision, momentum theorem in two dimensions, conservation of momentum by components",
   "FIZ-SS-1/delo-in-moc": "Work and power | work done by a force, power",
   "FIZ-SS-1/energija": "Energy | kinetic, potential and elastic energy, conservation of energy",
   "FIZ-SS-1/tlak-in-vzgon": "Pressure and upthrust | hydrostatic pressure, Archimedes' principle",
@@ -344,8 +345,10 @@ export const EN = {
   "FIZ-SS-2/plinska-enacba": "Gas laws | ideal gas equation",
   "FIZ-SS-2/notranja-energija-in-toplota": "Internal energy and heat | specific heat capacity, changes of state",
   "FIZ-SS-2/termodinamika": "Thermodynamics | first law, heat engines, efficiency",
+  "FIZ-SS-2/kineticna-teorija-plinov": "Kinetic theory of gases | molecules, size of an atom, number of molecules in a given mass, average kinetic energy of molecules, Boltzmann constant, internal energy of an ideal gas, isothermal change and the first law, specific heats of a gas at constant pressure and constant volume",
   "FIZ-SS-2/elektricni-naboj-in-coulombov-zakon": "Electric charge and Coulomb's law | force between charges",
   "FIZ-SS-2/elektricno-polje": "Electric field | field strength, potential difference, capacitors",
+  "FIZ-SS-2/elektricno-polje-in-prevodniki": "Electric field and conductors | field of several charges, vector sum of field strengths, field of a uniformly charged plate, equipotential surfaces, conductors and insulators, electrostatic induction, field inside a conductor, Faraday cage, electroscope, polarisation of a dielectric",
   "FIZ-SS-2/elektricni-tok": "Electric current | current, resistance, Ohm's law",
   "FIZ-SS-2/elektricna-vezja": "Electric circuits | Kirchhoff's laws, series and parallel, power",
   // FIZ-SS-3
@@ -358,6 +361,7 @@ export const EN = {
   "FIZ-SS-3/stojece-valovanje": "Standing waves | reflection at free and fixed ends, snapshots of waves, standing waves on a string, normal modes, wave speed and string tension",
   "FIZ-SS-3/zvok": "Sound | loudness, Doppler effect",
   "FIZ-SS-3/geometrijska-optika": "Ray optics | reflection, refraction, total internal reflection, lenses",
+  "FIZ-SS-3/zrcala-in-oko": "Mirrors and the eye | plane mirror, concave and convex mirrors, focal point and centre of curvature, f = r/2, ray diagrams for mirrors, mirror equation, sign convention, magnification, ray diagram for a diverging lens, camera, the human eye, accommodation, near point, short and long sight, spectacles, dioptre",
   "FIZ-SS-3/valovna-optika": "Wave optics | diffraction, interference, polarisation",
   // FIZ-SS-4
   "FIZ-SS-4/fotoefekt-in-foton": "Photoelectric effect and photons | photon energy, work function",
@@ -371,6 +375,7 @@ export const EN = {
   "KEM-SS-1/periodni-sistem": "The periodic table | periodic trends, electronegativity",
   "KEM-SS-1/kemijske-vezi": "Chemical bonds | ionic, covalent, metallic, polarity",
   "KEM-SS-1/medmolekulske-sile": "Intermolecular forces | hydrogen bonding, effect on properties",
+  "KEM-SS-1/kristali-in-trdne-snovi": "Crystals and solids | ionic, molecular, covalent network and metallic crystals, amorphous solids, classifying a substance from its formula, properties of crystals, allotropy of diamond and graphite, coordination number, NaCl and CsCl structures",
   "KEM-SS-1/mnozina-snovi": "The mole | molar mass, Avogadro constant",
   "KEM-SS-1/stehiometrija": "Stoichiometry | calculations from equations, limiting reactant",
   "KEM-SS-1/plini": "Gases | molar volume, ideal gas equation",
@@ -396,7 +401,10 @@ export const EN = {
   "KEM-SS-3/karbonilne-spojine": "Carbonyl compounds | aldehydes and ketones",
   "KEM-SS-3/karboksilne-kisline-in-derivati": "Carboxylic acids and derivatives | esters, amides",
   "KEM-SS-3/organske-reakcije": "Organic reactions | addition, substitution, elimination",
+  "KEM-SS-3/mehanizmi-organskih-reakcij": "Mechanisms of organic reactions | electrophiles, nucleophiles and radicals, homolytic and heterolytic bond cleavage, carbocation, carbanion, substrate, reagent, intermediate, product, reaction conditions, reaction schemes, radical substitution, electrophilic addition, electrophilic aromatic substitution, nucleophilic substitution and addition, selectivity of radical halogenation",
   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine": "Carbohydrates, lipids, proteins | structure and properties",
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi": "Lipids and surfactants | saponifiable and non-saponifiable lipids, triglycerides and waxes, fats in nutrition, essential fatty acids, fat-soluble vitamins, rancidity, steroids, soaps and detergents, micelles, hard water, biodegradability",
+  "KEM-SS-3/aminokisline-in-beljakovine": "Amino acids and proteins | classification of amino acids, D- and L-amino acids in Fischer projection, zwitterion, isoelectric point, ninhydrin test, paper chromatography and Rf, formation and hydrolysis of peptides, amino acids from a peptide formula, protein structure, conjugated proteins, biuret test, essential amino acids",
   "KEM-SS-3/polimeri": "Polymers | addition and condensation polymerisation",
   // KEM-SS-4
   "KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine": "Transition elements and coordination compounds | position and properties of transition metals, multiple oxidation states, colours, central ion, ligands, coordination number, naming complexes",
@@ -783,11 +791,11 @@ export const IN_PATHS = {
     label: "Science – Physics, Class 10",
     units: [
       ["Light – Reflection and Refraction", [
-        "Reflection and spherical mirrors | mirror formula, magnification => FIZ-OS-8/odboj-svetlobe, FIZ-SS-3/geometrijska-optika",
+        "Reflection and spherical mirrors | mirror formula, magnification => FIZ-OS-8/odboj-svetlobe, FIZ-SS-3/geometrijska-optika, FIZ-SS-3/zrcala-in-oko",
         "Refraction and lenses | refractive index, lens formula, power => FIZ-OS-8/lom-svetlobe, FIZ-SS-3/geometrijska-optika",
       ]],
       ["The Human Eye and the Colourful World", [
-        "The human eye and defects of vision; dispersion and scattering of light => FIZ-SS-3/geometrijska-optika",
+        "The human eye and defects of vision; dispersion and scattering of light => FIZ-SS-3/geometrijska-optika, FIZ-SS-3/zrcala-in-oko",
       ]],
       ["Electricity", [
         "Electric current and potential difference => FIZ-OS-9/elektricni-tok-in-napetost",
@@ -821,7 +829,7 @@ export const IN_PATHS = {
       ]],
       ["Thermodynamics and Kinetic Theory", [
         "Thermodynamics | first and second law, heat engines => FIZ-SS-2/termodinamika",
-        "Kinetic theory of gases => FIZ-SS-2/plinska-enacba",
+        "Kinetic theory of gases => FIZ-SS-2/plinska-enacba, FIZ-SS-2/kineticna-teorija-plinov",
       ]],
       ["Oscillations and Waves", [
         "Oscillations | simple harmonic motion, pendulum => FIZ-SS-3/nihanje",

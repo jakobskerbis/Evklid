@@ -1,0 +1,35 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Kristal ali amorfno
+  - kristal: urejena mreža, ostro tališče
+  - amorfno: steklo, plastika, bonbon
+  - amorfno se mehča postopoma
+- Osnovna celica
+  - najmanjši del, ki s ponavljanjem zgradi kristal
+  - submikroskopska raven: razpored delcev
+- Štiri vrste kristalov
+  - ionski: ioni, ionska vez
+  - molekulski: molekule, medmolekulske sile
+  - kovalentni: atomi, kovalentne vezi; kovinski: kationi, elektroni
+- Vrsta iz formule
+  - same kovine: kovinski ($\mathrm{Cu}$)
+  - kovina in nekovina: ionski ($\mathrm{NaCl}$)
+  - same nekovine: molekulski, razen $\mathrm{C}$, $\mathrm{Si}$, $\mathrm{SiO_2}$
+- Sile in lastnosti
+  - molekulski nizko tališče, kovalentni zelo visoko
+  - ionski prevaja le kot talina ali raztopina
+  - napaka: pri taljenju ledu molekule ostanejo cele
+- Diamant in grafit
+  - alotropija: isti element, različna mreža
+  - diamant: KŠ $4$, trd, ne prevaja
+  - grafit: KŠ $3$, plasti, mehak, prevaja
+- Koordinacijsko število
+  - $\mathrm{NaCl}$: $6$, $\mathrm{CsCl}$: $8$
+  - kovine: $12$ ali $8$
+  - napaka: KŠ ni število ionov v formuli
+- Razmerje polmerov
+  - $r_+/r_-$ od $0{,}414$ do $0{,}732$: KŠ $6$
+  - nad $0{,}732$: KŠ $8$
+  - $\mathrm{NaCl}$ $0{,}564$, $\mathrm{CsCl}$ $0{,}923$

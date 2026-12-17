@@ -691,7 +691,7 @@ const ELEKTROLIZA = {
 export function galvanski(el) {
   const out = readout();
   const svg = svgBox(340, 260);
-  let mode = "clen", L = 1, R = 4, p = 0, phase = 0, ez = "CuCl2", U = 4, gasK = 0, gasA = 0;
+  let mode = "clen", L = 1, R = 4, p = 0, phase = 0, ez = "CuCl2", U = 4, gasK = 0;
   const draw = () => {
     svg.replaceChildren();
     if (mode === "clen") {

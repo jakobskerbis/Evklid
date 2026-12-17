@@ -34,12 +34,13 @@ export function delci(el, { mode = "temperatura" } = {}) {
     P.forEach((p, i) => dots.push(s("circle", { cx: p.x, cy: p.y, r: 7, class: `particle fill-${i === 0 ? "c" : snovi ? "b" : "a"}` }, svg)));
     if (!snovi) {
       // termometer in porazdelitev hitrosti
-      const tx = 270, ty0 = 30, ty1 = 200, hT = clamp((Tc + 50) / 250, 0, 1) * (ty1 - ty0);
+      const tx = 270, ty0 = 30, ty1 = 200, hT = clamp((Tc + 200) / 400, 0, 1) * (ty1 - ty0);
       s("rect", { x: tx - 7, y: ty0, width: 14, height: ty1 - ty0, rx: 7, class: "box" }, svg);
       s("rect", { x: tx - 4, y: ty1 - hT, width: 8, height: hT, rx: 4, class: "fill-danger" }, svg);
       s("circle", { cx: tx, cy: ty1 + 10, r: 11, class: "fill-danger" }, svg);
-      [-50, 0, 50, 100, 150, 200].forEach((c) => {
-        const y = ty1 - ((c + 50) / 250) * (ty1 - ty0);
+      // Lestvica pokrije ves razpon drsnika (−200 do 200 °C).
+      [-200, -100, 0, 100, 200].forEach((c) => {
+        const y = ty1 - ((c + 200) / 400) * (ty1 - ty0);
         s("line", { x1: tx + 8, y1: y, x2: tx + 14, y2: y, class: "axis thin" }, svg);
         label(svg, tx + 17, y, `${c} °C`, "tick small", "start");
       });
@@ -85,7 +86,7 @@ export function delci(el, { mode = "temperatura" } = {}) {
   if (snovi) ctl.push(segmented({ options: [["trdno", "trdno"], ["tekoce", "kapljevina"], ["plin", "plin"]], value: state, onChange: (v) => ((state = v), place(), draw(), info()) }));
   ctl.push(slider({ label: "temperatura", min: snovi ? -20 : -200, max: snovi ? 120 : 200, step: 10, value: Tc, unit: "°C", onInput: (v) => ((Tc = v), info(), snovi || draw()) }));
   ctl.push(buttons(playButton(anim, { play: "Predvajaj", pause: "Ustavi" })));
-  layout(el, { stage: [svg], controls: ctl, out, tryText: snovi ? "Primerjaj, kako daleč narazen so delci v trdni snovi, kapljevini in plinu." : "Ohladi na −200 °C in segrej na 200 °C. Kolikokrat se poveča povprečna hitrost delcev?" });
+  layout(el, { stage: [svg], controls: ctl, out, tryText: snovi ? "Primerjaj, kako daleč narazen so delci v trdni snovi, kapljevini in plinu." : "Ohladi na −200 °C in segrej na 200 °C. Kolikokrat se poveča značilna hitrost delcev?" });
   place();
   draw();
   info();
@@ -392,9 +393,9 @@ export function pv(el) {
     const Wg = { izoterma: n * R * T0 * Math.log(st.V / V0), izobara: p0 * (st.V - V0), izohora: 0, adiabata: (1.5) * n * R * (T0 - st.T) }[proc];
     const dU = 1.5 * n * R * (st.T - T0), Q = dU + Wg;
     out.innerHTML = texBlock(`pV = nRT:\\quad ${T(st.p, 0)}\\ \\text{kPa}\\cdot ${T(st.V, 2)}\\ \\text{L} = ${T(st.p * st.V, 0)}\\ \\text{J}`) +
-      texBlock(`\\Delta W_n = Q - A_{plin}:\\quad ${T(dU, 0)}\\ \\text{J} = ${T(Q, 0)}\\ \\text{J} - ${T(Wg, 0)}\\ \\text{J}`) +
+      texBlock(`A + Q = \\Delta W_n:\\quad ${T(-Wg || 0, 0)}\\ \\text{J} + ${T(Q, 0)}\\ \\text{J} = ${T(dU, 0)}\\ \\text{J}`) +
       `<p>${{ izoterma: "Izotermna sprememba: temperatura je stalna, notranja energija se ne spremeni; vsa dovedena toplota gre za delo plina.", izobara: "Izobarna sprememba: tlak je stalen; plin se pri segrevanju razteza in opravlja delo p·ΔV.", izohora: "Izohorna sprememba: prostornina je stalna, plin ne opravi dela; vsa toplota poveča notranjo energijo.", adiabata: "Adiabatna sprememba: ni izmenjave toplote; plin opravi delo na račun notranje energije, zato se ohladi." }[proc]}</p>
-       <p class="muted">Delo plina je ploščina pod krivuljo v p–V diagramu (senčeno). Sive krivulje so izoterme. Enoatomni idealni plin, n = 0,04 mol.</p>`;
+       <p class="muted">Delo plina je ploščina pod krivuljo v p–V diagramu (senčeno); delo, ki ga plin prejme, je A = −(ploščina). Sive krivulje so izoterme. Enoatomni idealni plin, n = 0,04 mol.</p>`;
   };
   layout(el, {
     stage: [svg],

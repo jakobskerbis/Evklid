@@ -1,3 +1,5 @@
+// Prvi uvoz: prestar Node ustavi zagon z jasnim sporočilom (REV-SRV-004, server/proces/razlicica-node.js).
+import "./proces/preveri-node.js";
 import "./env.js";
 import path from "node:path";
 import { openDb } from "./db.js";
@@ -118,6 +120,8 @@ const server = app.listen(port, (err) => {
 // naslednjem zagonu (pregled #462 K3-5). Vprašanja, ki še čakajo v vrsti za AI, in nova vprašanja med zaustavljanjem takoj
 // dobijo obvestilo o posodobitvi; odgovore, ki po roku še tečejo, prekinemo z istim obvestilom (vprašanje ne šteje v dnevno
 // mejo, server/app.js zaustaviOdgovore), počakamo največ 2 s, nato zapremo bazo (server/jedro/zaustavitev.js, DATA-002).
+// Opravila (plačila, webhooki, izbris računa, klici Stripa, pošte in shrambe, opravila v ozadju) štejejo posebej, tudi ko
+// odjemalec povezavo prekine; nova se med zaustavitvijo ne začnejo (server/proces/opravila.js, REV-SRV-001).
 const zaustavitev = ustvariZaustavitev({ server, app, store, zdravje, rokMs: rokZaustavitveMs() }); // največ 25 s (Render pošlje SIGKILL po 30 s)
 process.on("SIGTERM", () => zaustavitev.zaustavi("SIGTERM"));
 process.on("SIGINT", () => zaustavitev.zaustavi("SIGINT"));

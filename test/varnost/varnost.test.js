@@ -410,7 +410,8 @@ test("gesla: vrsta za scrypt je omejena, polna vrsta vrne 503 (ne čakanja brez 
   await withServer(async ({ client }) => {
     const call = client();
     const res = await Promise.all(
-      Array.from({ length: 40 }, (_, i) => call("/api/auth/login", { method: "POST", body: { email: `naval${i}@primer.si`, password: "napacno123" } })),
+      // Več kot SCRYPT_QUEUE_MAX hkrati (I-04: vrsta 64), da se vrsta zapolni.
+      Array.from({ length: SCRYPT_QUEUE_MAX + 16 }, (_, i) => call("/api/auth/login", { method: "POST", body: { email: `naval${i}@primer.si`, password: "napacno123" } })),
     );
     assert.ok(res.every((r) => r.status === 401 || r.status === 503), res.map((r) => r.status).join(","));
     const full = res.filter((r) => r.status === 503);

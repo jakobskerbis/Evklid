@@ -216,7 +216,7 @@ test("zdravje: nepričakovan ponovni zagon se šteje, čista zaustavitev ne; vzr
   store.db.close();
 });
 
-test("zdravje: disk z bazo kot df (rezerva ext4 ne šteje), javno brez velikosti baze, opozorilo nad 90 %", async () => {
+test("zdravje: disk z bazo kot df (rezerva ext4 ne šteje), javno brez velikosti baze, opozorilo nad 70 % (I-02)", async () => {
   const dir = tmp();
   const dbFile = path.join(dir, "evklid.db");
   fs.writeFileSync(dbFile, Buffer.alloc(3 * 1024 * 1024));
@@ -226,15 +226,15 @@ test("zdravje: disk z bazo kot df (rezerva ext4 ne šteje), javno brez velikosti
   let bfree = 550;
   const statfs = () => ({ bsize: 1024 * 1024, blocks: 1000, bfree, bavail: bfree - 50 });
   const z = createZdravje(store.db, { dbFile, mailer, env: ENV, log: tiho, statfs });
-  assert.deepEqual(z.disk(), { prostoMb: 500, delez: 47, opozorilo: 90 }, "450 / (450 + 500)");
+  assert.deepEqual(z.disk(), { prostoMb: 500, delez: 47, opozorilo: 70 }, "450 / (450 + 500)");
   assert.equal(z.preveriDisk(), null);
-  bfree = 150; // zasedeno 850, prosto 100 → 89 % (brez popravka za rezervo bi bilo 90 %)
-  assert.equal(z.disk().delez, 89);
+  bfree = 345; // zasedeno 655, prosto 295 → 69 % (brez popravka za rezervo bi bilo 66 %)
+  assert.equal(z.disk().delez, 69);
   assert.equal(z.preveriDisk(), null);
-  bfree = 140;
-  assert.equal(z.disk().delez, 91);
+  bfree = 325;
+  assert.equal(z.disk().delez, 71);
   assert.equal(await z.preveriDisk(), "poslano");
-  assert.match(poslano[0].subject, /disk z bazo je zaseden 91 %/);
+  assert.match(poslano[0].subject, /disk z bazo je zaseden 71 %/);
   assert.match(poslano[0].text, /baza 3 MB/, "velikost baze samo v e-pošti skrbniku");
   assert.equal(await z.preveriDisk(), "prezgodaj");
   const z2 = createZdravje(store.db, { dbFile, mailer, env: { ...ENV, EVKLID_DISK_OPOZORILO: "95" }, log: tiho, statfs });

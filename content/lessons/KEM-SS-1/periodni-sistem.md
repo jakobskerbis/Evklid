@@ -57,6 +57,15 @@ V simulaciji spodaj »Periodne lastnosti elementov« izberi lastnost »atomski p
 | Ionizacijska energija | se veča | se manjša |
 | Elektronegativnost | se veča | se manjša |
 
+**Polmer iona.** Ion ni enako velik kot atom, iz katerega nastane.
+
+- **Kation je manjši od atoma.** Natrij odda edini elektron iz tretje lupine. Ion $\mathrm{Na^+}$ ima le še dve lupini ($2, 8$), jedro z $11$ protoni pa privlači samo še $10$ elektronov. Polmer se zmanjša s približno $166\,\text{pm}$ na $102\,\text{pm}$.
+- **Anion je večji od atoma.** Klor sprejme elektron v zunanjo lupino. Protonov je še vedno $17$, elektronov pa $18$. Elektroni se bolj odbijajo, jedro pa vsakega privlači šibkeje, zato se ovojnica razširi: polmer zraste s približno $102\,\text{pm}$ na $181\,\text{pm}$.
+
+To velja za vse elemente glavnih skupin: kation je manjši od svojega atoma, anion pa večji od svojega atoma.
+
+Polmera atomov sta kovalentna, kot v simulaciji, polmera ionov pa sta izmerjena v ionskih kristalih, zato so števila le približna. Učbeniki za natrij pogosto navedejo kovinski polmer, približno $186\,\text{pm}$. Tudi tedaj je $\mathrm{Na^+}$ ($102\,\text{pm}$) precej manjši od atoma.
+
 **6. Elektronegativnost.** Elektronegativnost ($\mathrm{EN}$) je merilo za to, kako močno atom v kemijski vezi privlači skupni elektronski par. Po Paulingovi lestvici je število brez enote. Najvišjo vrednost ima fluor ($\approx 4{,}0$), najnižje imajo alkalijske kovine in težje zemeljskoalkalijske kovine ($\approx 0{,}7$ do $1{,}0$). Žlahtnim plinom elektronegativnosti navadno ne pripisujemo, ker skoraj ne tvorijo vezi.
 
 Približne vrednosti za nekaj elementov:
@@ -181,6 +190,7 @@ Bolj polarna je vez $\mathrm{O{-}H}$ ($1{,}2 > 0{,}8$). Obe vezi sta polarni kov
 - Periodni sistem je urejen po vrstnem številu $Z$. Periode so vrstice (število lupin), skupine so stolpci (podobne lastnosti, enako število valenčnih elektronov).
 - Po periodi proti desni: atomski polmer se manjša, ionizacijska energija in elektronegativnost se večata.
 - Po skupini navzdol: atomski polmer se veča, ionizacijska energija in elektronegativnost se manjšata.
+- **Kation** je manjši od svojega atoma (odda elektrone, pogosto celo lupino), **anion** je večji (več elektronov ob enakem naboju jedra).
 - Elektronegativnost je sposobnost atoma, da v vezi privlači skupni elektronski par. Najvišja je pri fluoru ($\approx 4{,}0$).
 - Razlika elektronegativnosti $\Delta\mathrm{EN}$ pove, ali je vez nepolarna ($\approx 0$), polarna (srednja) ali ionska (velika, nad približno $1{,}7$).
 
@@ -305,6 +315,16 @@ Paulingova lestvica je zasnovana tako, da elektronegativnost povezuje z energijo
 ~ 12 | To je magnezij, ki je v 3. periodi. V 4. periodi so atomi z eno lupino več.
 ~ 30 | To je cink v 12. skupini. Kalcij je v 2. skupini, torej drugi element 4. periode.
 > Prve tri periode imajo $2 + 8 + 8 = 18$ elementov. V 4. periodi sta kalij ($19$) in kalcij ($20$), zato je element kalcij, $Z = 20$.
+
+? Kateri par primerjav polmerov je pravilen?
+- $r(\mathrm{Na^+}) > r(\mathrm{Na})$ in $r(\mathrm{Cl^-}) < r(\mathrm{Cl})$
+~ Smeri sta obrnjeni. Kation izgubi zunanjo lupino in se skrči, anion dobi elektron in se razširi.
+- $r(\mathrm{Na^+}) < r(\mathrm{Na})$ in $r(\mathrm{Cl^-}) < r(\mathrm{Cl})$
+~ Anion ima enako število protonov in en elektron več. Elektroni se bolj odbijajo, zato je anion večji od atoma.
+- $r(\mathrm{Na^+}) > r(\mathrm{Na})$ in $r(\mathrm{Cl^-}) > r(\mathrm{Cl})$
+~ Ion ni vedno večji. $\mathrm{Na^+}$ je izgubil celo tretjo lupino, zato je manjši od atoma.
++ $r(\mathrm{Na^+}) < r(\mathrm{Na})$ in $r(\mathrm{Cl^-}) > r(\mathrm{Cl})$
+> $\mathrm{Na^+}$ ima eno lupino manj ($2, 8$ namesto $2, 8, 1$), zato je manjši: približno $102\,\text{pm}$ proti $166\,\text{pm}$. $\mathrm{Cl^-}$ ima $18$ elektronov ob $17$ protonih, zato se ovojnica razširi: približno $181\,\text{pm}$ proti $102\,\text{pm}$.
 
 :::simboli
 F | privlačna sila jedra na valenčni elektron | F \propto \frac{Z_\text{ef}\cdot e^2}{r^2} | N | ∝ pomeni »je sorazmerna z« (Coulombov zakon)

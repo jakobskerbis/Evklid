@@ -1,0 +1,1401 @@
+[
+ {
+  "id": "H001",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "večkratniki in delitelji",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-6/veckratniki-in-delitelji"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H002",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "preproste neenačbe",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-6/preproste-neenacbe"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H003",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "krog in krožnica",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-6/krog-in-kroznica"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H004",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "obratno sorazmerje",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-7/obratno-sorazmerje"
+  ],
+  "opomba": "Točno ime teme; premo sorazmerje ni ista snov."
+ },
+ {
+  "id": "H005",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "tortni prikaz",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-7/tortni-prikaz"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H006",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "konstrukcije štirikotnikov",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-7/konstrukcije-stirikotnikov"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H007",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "cela števila",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-8/cela-stevila"
+  ],
+  "opomba": "Točno ime teme; računanje s celimi števili je ločena tema."
+ },
+ {
+  "id": "H008",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "množenje izrazov",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-8/mnozenje-izrazov"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H009",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "krožni lok in izsek",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-8/krozni-lok-in-krozni-izsek"
+  ],
+  "opomba": "Skoraj točno ime teme."
+ },
+ {
+  "id": "H010",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "MAT",
+  "poizvedba": "linearne neenačbe",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-9/linearne-neenacbe"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H011",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "MAT",
+  "poizvedba": "piramide",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-9/piramida"
+  ],
+  "opomba": "Ime teme v množini."
+ },
+ {
+  "id": "H012",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "MAT",
+  "poizvedba": "statistična raziskava",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-OS-9/statisticna-raziskava"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H013",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "MAT",
+  "poizvedba": "ulomljeni izrazi",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-1/ulomljeni-izrazi"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H014",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "MAT",
+  "poizvedba": "osnove logike",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-1/osnove-logike"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H015",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "MAT",
+  "poizvedba": "realna števila in intervali",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-1/realna-stevila-in-intervali"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H016",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "MAT",
+  "poizvedba": "eksponentne funkcije",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-2/eksponentna-funkcija"
+  ],
+  "opomba": "Ime teme v drugem sklonu; eksponentne enačbe niso iskana snov."
+ },
+ {
+  "id": "H017",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "MAT",
+  "poizvedba": "kvadratne neenačbe",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-2/kvadratna-neenacba"
+  ],
+  "opomba": "Ime teme v množini."
+ },
+ {
+  "id": "H018",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "MAT",
+  "poizvedba": "trigonometrijske enačbe",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-3/trigonometrijske-enacbe"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H019",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "MAT",
+  "poizvedba": "geometrijska vrsta",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "MAT-SS-4/geometrijska-vrsta"
+  ],
+  "opomba": "Točno ime teme; geometrijsko zaporedje je druga snov."
+ },
+ {
+  "id": "H020",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "računanje obsega pravokotnika",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata"
+  ],
+  "opomba": "Opis vsebine teme o obsegu in ploščini pravokotnika."
+ },
+ {
+  "id": "H021",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "kateri ulomek je večji",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-OS-7/primerjanje-in-urejanje-ulomkov"
+  ],
+  "opomba": "Opis primerjanja ulomkov."
+ },
+ {
+  "id": "H022",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "potenciranje števil",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-OS-8/potence-z-naravnimi-eksponenti"
+  ],
+  "opomba": "Opis teme o potencah."
+ },
+ {
+  "id": "H023",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "MAT",
+  "poizvedba": "enačba premice skozi dve točki",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-OS-9/premica-v-ravnini"
+  ],
+  "opomba": "Enačba premice je vsebina teme Premica v ravnini."
+ },
+ {
+  "id": "H024",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "MAT",
+  "poizvedba": "reševanje sistema dveh enačb z dvema neznankama",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-SS-1/sistemi-linearnih-enacb"
+  ],
+  "opomba": "Opis sistemov linearnih enačb."
+ },
+ {
+  "id": "H025",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "MAT",
+  "poizvedba": "premikanje in raztegovanje grafov",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-SS-2/transformacije-grafov"
+  ],
+  "opomba": "Opis transformacij grafov."
+ },
+ {
+  "id": "H026",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "MAT",
+  "poizvedba": "računanje stranic poljubnega trikotnika",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-SS-3/sinusni-in-kosinusni-izrek"
+  ],
+  "opomba": "Stranice poljubnega trikotnika računamo s sinusnim in kosinusnim izrekom."
+ },
+ {
+  "id": "H027",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "MAT",
+  "poizvedba": "ploščina pod krivuljo",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "MAT-SS-4/doloceni-integral"
+  ],
+  "opomba": "Ploščina pod grafom je uporaba določenega integrala."
+ },
+ {
+  "id": "H028",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "pretvarjanje dolžinskih enot",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "MAT-OS-6/merske-enote"
+  ],
+  "opomba": "Pretvarjanje enot je del teme Merske enote."
+ },
+ {
+  "id": "H029",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "deljenje v danem razmerju",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "MAT-OS-7/razmerje"
+  ],
+  "opomba": "Deljenje v razmerju je del teme Razmerje."
+ },
+ {
+  "id": "H030",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "razlika kvadratov",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "MAT-OS-8/razstavljanje"
+  ],
+  "opomba": "Razstavljanje razlike kvadratov je del teme Razstavljanje."
+ },
+ {
+  "id": "H031",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "MAT",
+  "poizvedba": "površina tristrane prizme",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "MAT-OS-9/prizma"
+  ],
+  "opomba": "Površina prizme je del teme Prizma."
+ },
+ {
+  "id": "H032",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "MAT",
+  "poizvedba": "racionalizacija imenovalca",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "MAT-SS-2/koreni"
+  ],
+  "opomba": "Racionalizacija imenovalca je del teme Koreni."
+ },
+ {
+  "id": "H033",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "MAT",
+  "poizvedba": "odvod sestavljene funkcije",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "MAT-SS-4/odvod"
+  ],
+  "opomba": "Verižno pravilo je del teme Odvod."
+ },
+ {
+  "id": "H034",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "ulomki in decimalna števila",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "MAT-OS-6/ulomek-kot-del-celote",
+   "MAT-OS-6/desetiski-ulomki-in-decimalna-stevila",
+   "MAT-OS-6/racunanje-z-decimalnimi-stevili"
+  ],
+  "opomba": "Ime poglavja s tremi temami; vse so ustrezne."
+ },
+ {
+  "id": "H035",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "potence",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "MAT-OS-8/potence-z-naravnimi-eksponenti",
+   "MAT-OS-8/zapis-z-desetiskimi-potencami"
+  ],
+  "opomba": "Ime poglavja z dvema temama o potencah."
+ },
+ {
+  "id": "H036",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "MAT",
+  "poizvedba": "premice in linearna funkcija",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "MAT-SS-1/linearna-funkcija",
+   "MAT-SS-1/enacbe-premice-in-kot-med-premicama"
+  ],
+  "opomba": "Poizvedba pokriva dve sosednji temi."
+ },
+ {
+  "id": "H037",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "MAT",
+  "poizvedba": "stožnice",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "MAT-SS-3/kroznica",
+   "MAT-SS-3/elipsa-hiperbola-parabola",
+   "MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente"
+  ],
+  "opomba": "Ime poglavja; ustrezajo vse teme o stožnicah."
+ },
+ {
+  "id": "H038",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "matematika",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Ime predmeta ne določa nobene teme."
+ },
+ {
+  "id": "H039",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "algebra",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Preširok pojem, ni ene ustrezne teme."
+ },
+ {
+  "id": "H040",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "MAT",
+  "poizvedba": "formule",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Splošna beseda brez teme."
+ },
+ {
+  "id": "H041",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "MAT",
+  "poizvedba": "analiza",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Preširok pojem, zajema več poglavij."
+ },
+ {
+  "id": "H042",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "enakomerno gibanje",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema fizike, ne matematike."
+ },
+ {
+  "id": "H043",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "MAT",
+  "poizvedba": "masni delež raztopine",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema kemije, ne matematike."
+ },
+ {
+  "id": "H044",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "MAT",
+  "poizvedba": "zakon o ohranitvi energije",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema fizike, ne matematike."
+ },
+ {
+  "id": "H045",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "MAT",
+  "poizvedba": "celični cikel",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema biologije, ne matematike."
+ },
+ {
+  "id": "H046",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "6. razred",
+  "predmet": "MAT",
+  "poizvedba": "ploščina trikotnika",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Ploščina trikotnika je snov 7. razreda."
+ },
+ {
+  "id": "H047",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "7. razred",
+  "predmet": "MAT",
+  "poizvedba": "linearne enačbe",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Linearne enačbe so snov 8. razreda; 7. razred jih nima."
+ },
+ {
+  "id": "H048",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "MAT",
+  "poizvedba": "verjetnost",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Verjetnost je snov 9. razreda."
+ },
+ {
+  "id": "H049",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "MAT",
+  "poizvedba": "kotne funkcije v pravokotnem trikotniku",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Kotne funkcije so snov 2. letnika."
+ },
+ {
+  "id": "H050",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "MAT",
+  "poizvedba": "prostornina valja in stožca",
+  "vrsta": "drug_razred",
+  "sprejemljive": [
+   "MAT-SS-3/povrsina-in-prostornina-teles"
+  ],
+  "opomba": "Snov 9. razreda OŠ, ki jo 3. letnik ponovi v temi o površini in prostornini teles."
+ },
+ {
+  "id": "H051",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "odboj svetlobe",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-OS-8/odboj-svetlobe"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H052",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "trenje in upor",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-OS-8/trenje-in-upor"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H053",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "teža in masa",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-OS-8/teza-in-masa"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H054",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "FIZ",
+  "poizvedba": "električni krog",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-OS-9/elektricni-krog"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H055",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "FIZ",
+  "poizvedba": "kinetična in potencialna energija",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-OS-9/kineticna-in-potencialna-energija"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H056",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "prožnost",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-SS-1/proznost"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H057",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "gravitacijski zakon",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-SS-2/gravitacijski-zakon"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H058",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "elektromagnetna indukcija",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-SS-3/indukcija"
+  ],
+  "opomba": "Polno ime teme Indukcija."
+ },
+ {
+  "id": "H059",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "zvezde in vesolje",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "FIZ-SS-4/zvezde-in-vesolje"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H060",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "sila na enoto ploskve",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "FIZ-OS-8/tlak"
+  ],
+  "opomba": "Opis definicije tlaka."
+ },
+ {
+  "id": "H061",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "FIZ",
+  "poizvedba": "privlak in odboj nabitih teles",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "FIZ-OS-9/elektricni-naboj"
+  ],
+  "opomba": "Opis vsebine teme Električni naboj."
+ },
+ {
+  "id": "H062",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "delo sile in hitrost opravljanja dela",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "FIZ-SS-1/delo-in-moc"
+  ],
+  "opomba": "Opis dela in moči."
+ },
+ {
+  "id": "H063",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "uklon in interferenca svetlobe",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "FIZ-SS-3/valovna-optika"
+  ],
+  "opomba": "Uklon in interferenca sta vsebina valovne optike."
+ },
+ {
+  "id": "H064",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "FIZ",
+  "poizvedba": "specifična toplota",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "FIZ-OS-9/toplota"
+  ],
+  "opomba": "Specifična toplota je del teme Toplota."
+ },
+ {
+  "id": "H065",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "Kirchhoffova zakona",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "FIZ-SS-2/elektricna-vezja"
+  ],
+  "opomba": "Kirchhoffova zakona sta del teme Električna vezja."
+ },
+ {
+  "id": "H066",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "Bohrov model atoma",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "FIZ-SS-4/atom"
+  ],
+  "opomba": "Bohrov model je del teme Atom."
+ },
+ {
+  "id": "H067",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "svetloba",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "FIZ-OS-8/sirjenje-svetlobe",
+   "FIZ-OS-8/odboj-svetlobe",
+   "FIZ-OS-8/lom-svetlobe"
+  ],
+  "opomba": "Ime poglavja s tremi temami o svetlobi."
+ },
+ {
+  "id": "H068",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "optika",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "FIZ-SS-3/geometrijska-optika",
+   "FIZ-SS-3/valovna-optika"
+  ],
+  "opomba": "Ustrezata obe temi optike."
+ },
+ {
+  "id": "H069",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "FIZ",
+  "poizvedba": "fizika",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Ime predmeta ne določa teme."
+ },
+ {
+  "id": "H070",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "fizikalni pojavi",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Splošna fraza brez teme."
+ },
+ {
+  "id": "H071",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "kemijske spremembe snovi",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema kemije, ne fizike."
+ },
+ {
+  "id": "H072",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "sinusni izrek",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema matematike, ne fizike."
+ },
+ {
+  "id": "H073",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "FIZ",
+  "poizvedba": "električni naboj",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Električni naboj je snov 9. razreda."
+ },
+ {
+  "id": "H074",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "FIZ",
+  "poizvedba": "tlak v tekočinah",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Tlak je snov 8. razreda; 9. razred ga nima."
+ },
+ {
+  "id": "H075",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "FIZ",
+  "poizvedba": "prenos toplote",
+  "vrsta": "drug_razred",
+  "sprejemljive": [
+   "FIZ-SS-2/prevajanje-toplote-in-sevanje"
+  ],
+  "opomba": "Ime teme 9. razreda OŠ, ki jo 2. letnik obravnava kot prevajanje toplote in sevanje."
+ },
+ {
+  "id": "H076",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "KEM",
+  "poizvedba": "kovalentna vez",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-OS-8/kovalentna-vez"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H077",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "KEM",
+  "poizvedba": "nevtralizacija",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-OS-8/nevtralizacija-in-soli"
+  ],
+  "opomba": "Skrajšano ime teme."
+ },
+ {
+  "id": "H078",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "KEM",
+  "poizvedba": "karboksilne kisline in estri",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-OS-9/karboksilne-kisline-in-estri"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H079",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "KEM",
+  "poizvedba": "ogljikovi hidrati",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-OS-9/ogljikovi-hidrati"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H080",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "KEM",
+  "poizvedba": "periodni sistem",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-SS-1/periodni-sistem"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H081",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "KEM",
+  "poizvedba": "titracija",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-SS-2/titracija"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H082",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "KEM",
+  "poizvedba": "karbonilne spojine",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-SS-3/karbonilne-spojine"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H083",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "KEM",
+  "poizvedba": "kemijsko računanje",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "KEM-SS-4/kemijsko-racunanje"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H084",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "KEM",
+  "poizvedba": "elektronska konfiguracija po lupinah",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "KEM-OS-8/razporeditev-elektronov"
+  ],
+  "opomba": "Opis razporeditve elektronov."
+ },
+ {
+  "id": "H085",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "KEM",
+  "poizvedba": "koliko molov je v vzorcu",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "KEM-OS-9/mnozina-snovi",
+   "KEM-OS-9/racunanje-z-mnozino-snovi"
+  ],
+  "opomba": "Opis računanja množine snovi; ustrezata obe temi."
+ },
+ {
+  "id": "H086",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "KEM",
+  "poizvedba": "oddajanje in sprejemanje elektronov",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "KEM-SS-2/redoks-reakcije"
+  ],
+  "opomba": "Opis redoks reakcij."
+ },
+ {
+  "id": "H087",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "KEM",
+  "poizvedba": "reakcije adicije in substitucije",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "KEM-SS-3/organske-reakcije"
+  ],
+  "opomba": "Vrste organskih reakcij."
+ },
+ {
+  "id": "H088",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "KEM",
+  "poizvedba": "eksotermne reakcije",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "KEM-OS-8/energija-pri-reakcijah"
+  ],
+  "opomba": "Eksotermne reakcije so del teme Energija pri reakcijah."
+ },
+ {
+  "id": "H089",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "KEM",
+  "poizvedba": "polarnost molekul",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "KEM-SS-1/kemijske-vezi",
+   "KEM-SS-1/medmolekulske-sile"
+  ],
+  "opomba": "Polarnost izhaja iz vezi in določa medmolekulske sile."
+ },
+ {
+  "id": "H090",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "KEM",
+  "poizvedba": "pufrske raztopine",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "KEM-SS-2/sibke-kisline-in-baze"
+  ],
+  "opomba": "Pufri so del teme o šibkih kislinah in bazah."
+ },
+ {
+  "id": "H091",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "KEM",
+  "poizvedba": "organske spojine s kisikom",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "KEM-OS-9/alkoholi",
+   "KEM-OS-9/karboksilne-kisline-in-estri"
+  ],
+  "opomba": "Poglavje kisikovih organskih spojin z dvema temama."
+ },
+ {
+  "id": "H092",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "KEM",
+  "poizvedba": "biološko pomembne spojine",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine",
+   "KEM-SS-3/polimeri"
+  ],
+  "opomba": "Ime poglavja z dvema temama."
+ },
+ {
+  "id": "H093",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "KEM",
+  "poizvedba": "kemija",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Ime predmeta ne določa teme."
+ },
+ {
+  "id": "H094",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "KEM",
+  "poizvedba": "snovi",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Splošna beseda brez teme."
+ },
+ {
+  "id": "H095",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "KEM",
+  "poizvedba": "prebava hrane",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema biologije, ne kemije."
+ },
+ {
+  "id": "H096",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "KEM",
+  "poizvedba": "električni upor",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema fizike, ne kemije."
+ },
+ {
+  "id": "H097",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "KEM",
+  "poizvedba": "kemijsko ravnotežje",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Kemijsko ravnotežje je snov 2. letnika."
+ },
+ {
+  "id": "H098",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "BIO",
+  "poizvedba": "celična delitev",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-OS-8/celicna-delitev"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H099",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "BIO",
+  "poizvedba": "okostje in mišice",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-OS-8/okostje-in-misice"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H100",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "BIO",
+  "poizvedba": "biotehnologija",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-OS-9/biotehnologija"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H101",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "BIO",
+  "poizvedba": "sistematika",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-OS-9/sistematika"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H102",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "BIO",
+  "poizvedba": "biotska membrana",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-SS-1/biotska-membrana"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H103",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "BIO",
+  "poizvedba": "encimi",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-SS-1/encimi-in-atp"
+  ],
+  "opomba": "Skrajšano ime teme."
+ },
+ {
+  "id": "H104",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "BIO",
+  "poizvedba": "nastanek vrst",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-SS-2/nastanek-vrst"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H105",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "BIO",
+  "poizvedba": "populacije",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-SS-3/populacije"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H106",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "BIO",
+  "poizvedba": "imunost in krvne skupine",
+  "vrsta": "ime",
+  "sprejemljive": [
+   "BIO-SS-4/imunost-in-krvne-skupine"
+  ],
+  "opomba": "Točno ime teme."
+ },
+ {
+  "id": "H107",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "BIO",
+  "poizvedba": "pot hrane skozi prebavno cev",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "BIO-OS-8/prebavila-in-prehrana"
+  ],
+  "opomba": "Opis prebavil."
+ },
+ {
+  "id": "H108",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "BIO",
+  "poizvedba": "kako se lastnosti prenašajo na potomce",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "BIO-OS-9/dedovanje-lastnosti"
+  ],
+  "opomba": "Opis dedovanja lastnosti."
+ },
+ {
+  "id": "H109",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "BIO",
+  "poizvedba": "kalitev semen in cvetenje",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "BIO-SS-2/rast-in-razmnozevanje-rastlin"
+  ],
+  "opomba": "Opis rasti in razmnoževanja rastlin."
+ },
+ {
+  "id": "H110",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "BIO",
+  "poizvedba": "simbioza, plenilstvo in parazitizem",
+  "vrsta": "parafraza",
+  "sprejemljive": [
+   "BIO-SS-3/odnosi-med-vrstami"
+  ],
+  "opomba": "Našteti so odnosi med vrstami."
+ },
+ {
+  "id": "H111",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "BIO",
+  "poizvedba": "mrežnica in leča očesa",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "BIO-OS-8/cutila"
+  ],
+  "opomba": "Zgradba očesa je del teme Čutila."
+ },
+ {
+  "id": "H112",
+  "sola": "SREDNJA_SOLA",
+  "razred": "1. letnik",
+  "predmet": "BIO",
+  "poizvedba": "glikoliza",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "BIO-SS-1/celicno-dihanje-in-vrenje"
+  ],
+  "opomba": "Glikoliza je del celičnega dihanja in vrenja."
+ },
+ {
+  "id": "H113",
+  "sola": "SREDNJA_SOLA",
+  "razred": "4. letnik",
+  "predmet": "BIO",
+  "poizvedba": "inzulin in glukagon",
+  "vrsta": "podtema",
+  "sprejemljive": [
+   "BIO-SS-4/homeostaza"
+  ],
+  "opomba": "Uravnavanje krvnega sladkorja je primer homeostaze."
+ },
+ {
+  "id": "H114",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "BIO",
+  "poizvedba": "biotska pestrost in ekosistemi",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "BIO-OS-9/biotska-pestrost",
+   "BIO-OS-9/ekosistemi-in-biomi"
+  ],
+  "opomba": "Poizvedba pokriva dve temi istega poglavja."
+ },
+ {
+  "id": "H115",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "BIO",
+  "poizvedba": "razmnoževanje in razvoj",
+  "vrsta": "dvoumno",
+  "sprejemljive": [
+   "BIO-SS-3/razmnozevanje-zivali-in-cloveka",
+   "BIO-SS-3/razvoj-zivali-in-cloveka"
+  ],
+  "opomba": "Ime poglavja z dvema temama."
+ },
+ {
+  "id": "H116",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "9. razred",
+  "predmet": "BIO",
+  "poizvedba": "biologija",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Ime predmeta ne določa teme."
+ },
+ {
+  "id": "H117",
+  "sola": "SREDNJA_SOLA",
+  "razred": "2. letnik",
+  "predmet": "BIO",
+  "poizvedba": "živali",
+  "vrsta": "splosno",
+  "sprejemljive": [],
+  "opomba": "Preširok pojem brez ene teme."
+ },
+ {
+  "id": "H118",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "BIO",
+  "poizvedba": "kisline in baze",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema kemije, ne biologije."
+ },
+ {
+  "id": "H119",
+  "sola": "SREDNJA_SOLA",
+  "razred": "3. letnik",
+  "predmet": "BIO",
+  "poizvedba": "hitrost kemijske reakcije",
+  "vrsta": "drug_predmet",
+  "sprejemljive": [],
+  "opomba": "Tema kemije, ne biologije."
+ },
+ {
+  "id": "H120",
+  "sola": "OSNOVNA_SOLA",
+  "razred": "8. razred",
+  "predmet": "BIO",
+  "poizvedba": "zgodovina življenja na Zemlji",
+  "vrsta": "drug_razred",
+  "sprejemljive": [],
+  "opomba": "Zgodovina življenja je snov 9. razreda."
+ }
+]

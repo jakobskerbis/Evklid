@@ -9,6 +9,7 @@ import { BRAND } from "../brand.js";
 import { PLANS, LEGACY_PLANS, storeAmount } from "../accounts/plans.js";
 import { verifyAppleJws, AppleSignatureError } from "./apple-crypto.js";
 import { GooglePlay, googleSubscriptionState, loadServiceAccount } from "./google-play.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 // Besedilo iz zahteve; drugačna vrednost (predmet, število) šteje kot prazna, da ni napake 500.
 const text = (v) => (typeof v === "string" ? v : "");
@@ -200,7 +201,7 @@ export function mountStoreBilling(app, ctx, opts = {}) {
   });
 
   // Play Billing: aplikacija pošlje purchaseToken; stanje preberemo pri Googlu (nikoli ne verjamemo aplikaciji).
-  app.post("/api/billing/google", json, async (req, res) => {
+  app.post("/api/billing/google", json, kotOpravilo("placilo", async (req, res) => {
     const p = req.parent;
     if (p.is_guest) return res.status(403).json({ error: "Najprej ustvari račun." });
     if (!play.enabled) return res.status(503).json({ error: "Plačila prek Google Play še niso nastavljena." });
@@ -222,7 +223,7 @@ export function mountStoreBilling(app, ctx, opts = {}) {
     if (out.error) return res.status(400).json({ error: out.error });
     if (out.conflict === "other_account") return res.status(409).json({ error: "Ta nakup pripada drugemu računu Evklid.", other_account: true });
     res.json({ ok: true, conflict: out.conflict || null, account: accountView(req, getParent(p.id)) });
-  });
+  }));
 
   // --- obvestila trgovin (brez prijave; pristnost iz podpisa oz. skrivnosti) ---
   // App Store Server Notifications V2: https://developer.apple.com/documentation/appstoreservernotifications
@@ -255,7 +256,7 @@ export function mountStoreBilling(app, ctx, opts = {}) {
 
   // Google Play Real-time developer notifications (Pub/Sub push). V naslovu je skrivnost:
   // https://evklid.app/webhooks/google-play?token=<EVKLID_GOOGLE_RTDN_TOKEN>
-  app.post("/webhooks/google-play", json, async (req, res) => {
+  app.post("/webhooks/google-play", json, kotOpravilo("webhook Google Play", async (req, res) => {
     const secret = env.EVKLID_GOOGLE_RTDN_TOKEN;
     const given = text(req.query.token);
     if (!secret || given.length !== secret.length || !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(secret))) return res.status(403).end();
@@ -281,7 +282,7 @@ export function mountStoreBilling(app, ctx, opts = {}) {
       log.error?.("[evklid] Google Play obvestilo:", err.message);
       res.status(500).end(); // Pub/Sub poskusi znova
     }
-  });
+  }));
 
   return { apply, accountToken };
 }

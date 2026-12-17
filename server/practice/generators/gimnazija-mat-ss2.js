@@ -427,7 +427,7 @@ const KOMPLEKSNA = {
         answer: num(askQ ? m * m + an * an : -2 * m, null, askQ ? [M(m * m - an * an, "$(m + ni)(m - ni) = m^2 - n^2i^2 = m^2 + n^2$."), M(m * m + an, "Kvadrirati moraš tudi imaginarni del.")] : [M(2 * m, "Po Vietu je $x_1 + x_2 = -p$: pazi na predznak."), M(-m, "Vsota obeh rešitev je $2m$, ne $m$.")]),
         hint: "Enačba z realnimi koeficienti ima za drugo rešitev konjugirano število prve. Uporabi Vietovi pravili.",
         data: { given: [`x_1 = ${x1}`], find: [askQ ? "q" : "p"] },
-        formula: ["x_2 = \\bar{x}_1", "x_1 + x_2 = -p", "x_1 \\cdot x_2 = q"],
+        formula: ["x_2 = \\bar{x}_1,\\ p, q \\in \\mathbb{R},\\ x_1 \\notin \\mathbb{R}", "x_1 + x_2 = -p", "x_1 \\cdot x_2 = q"],
         solution: askQ ? L(`$x_2 = \\bar{x}_1 = ${zt(m, -n)}$`, `$q = x_1 x_2 = ${pt(m)}^2 + ${an}^2$`, `$q = ${m * m + an * an}$`) : L(`$x_2 = \\bar{x}_1 = ${zt(m, -n)}$`, `$x_1 + x_2 = ${2 * m}$`, `$p = -(x_1 + x_2) = ${-2 * m}$`),
       };
     }
@@ -1017,7 +1017,7 @@ const EKSP = {
           answer: num(k, null, [k > 0 ? M(ab ** k / ab, "Eksponentne enačbe ne rešiš z deljenjem; $a^x \\cdot b^x = (ab)^x$.") : M(-k, "$\\dfrac{1}{c^k} = c^{-k}$: pazi na predznak eksponenta."), M(Math.log(ab ** k) / Math.log(a + b), "$a^x \\cdot b^x = (a \\cdot b)^x$, ne $(a + b)^x$.")]),
           hint: "Potenci z enakim eksponentom združi v eno potenco.",
           data: { given: [E], find: ["x"] },
-          formula: ["a^x \\cdot b^x = (a \\cdot b)^x", "a^m = a^n \\iff m = n"],
+          formula: ["a^x \\cdot b^x = (a \\cdot b)^x", "a^m = a^n \\iff m = n \\quad (a > 0,\\ a \\ne 1)"],
           solution: L(`$${a}^x \\cdot ${b}^x = ${ab}^x$`, `$${ab}^x = ${R} = ${ab}^{${k}}$`, `$x = ${k}$`),
         };
       }
@@ -1031,7 +1031,7 @@ const EKSP = {
         answer: frA(-q, p, [M((1 - q) / p, "$1 = b^0$, ne $b^1$: eksponent izenači z 0."), M(q / p, "Pri prenosu člena na drugo stran spremeni predznak.")]),
         hint: "Število 1 zapiši kot potenco z osnovo $" + b + "$.",
         data: { given: [E], find: ["x"] },
-        formula: ["a^0 = 1", "a^m = a^n \\iff m = n"],
+        formula: ["a^0 = 1", "a^m = a^n \\iff m = n \\quad (a > 0,\\ a \\ne 1)"],
         solution: L(`$${b}^{${lin}} = ${b}^0$`, `$${lin} = 0$`, `$x = ${ft(-q, p)}$`),
       };
     }
@@ -1074,7 +1074,7 @@ const EKSP = {
           answer: num(r2, null, [M(r1, "To je manjša rešitev."), M(-r2, "Pazi na predznake pri razcepu.")]),
           hint: `Desno stran zapiši kot potenco z osnovo $${b}$ in izenači eksponenta.`,
           data: { given: [E], find: ["x"] },
-          formula: ["a^m = a^n \\iff m = n", "\\dfrac{1}{a^n} = a^{-n}"],
+          formula: ["a^m = a^n \\iff m = n \\quad (a > 0,\\ a \\ne 1)", "\\dfrac{1}{a^n} = a^{-n}"],
           solution: L(`$${R} = ${b}^{${k}}$`, `$${ex} = ${k}$`, k ? `$${poly([1, p, -k])} = 0$` : null, `$${fac(r1)}${fac(r2)} = 0$, $x_1 = ${r1}$, $x_2 = ${r2}$`),
         };
       }

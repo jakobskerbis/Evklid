@@ -682,7 +682,7 @@ export const EXAM_GAP_MAT = [
             [(m + q) / p, L("Sign error when moving the constant to the other side.", "अचर पद को दूसरी ओर ले जाते समय चिह्न की त्रुटि।")],
           ]),
           hint: L(`Write ${N} as a power of ${b}, then equate the indices.`, `${N} को ${b} की घात के रूप में लिखिए, फिर घातांकों की तुलना कीजिए।`),
-          formula: R`a^m = a^n \Rightarrow m = n`,
+          formula: R`a^m = a^n \Rightarrow m = n \quad (a > 0,\ a \ne 1)`,
           solution: S(R`$${N} = ${b}^{${m}}$`, R`$${ex} = ${m}$`, R`$x = ${x}$`, L(`So x = ${x}.`, `अतः x = ${x}।`)),
         });
       }

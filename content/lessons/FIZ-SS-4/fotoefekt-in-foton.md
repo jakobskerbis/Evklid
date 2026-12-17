@@ -79,6 +79,16 @@ Zdaj reši uvodno uganko: zakaj UV-svetilka s $5\,\mathrm{W}$ poškoduje DNK, mi
 Za pretrganje vezi v molekuli je potrebnih nekaj eV, in to mora prinesti **en** foton. Foton UV-svetilke ima okoli $4{,}9\,\mathrm{eV}$, mikrovalovni le okoli $0{,}00001\,\mathrm{eV}$. Mikrovalovnih fotonov je ogromno, zato molekule močno stresajo in hrano segrejejo, posamezne vezi pa ne pretrgajo. Isto velja za rdeči reflektor in cinkov pladenj.
 :::
 
+**6. Fotocelica.** Fotoefekt izkoriščamo v **fotocelici**. To je steklena cev brez zraka z dvema elektrodama. **Katoda** je kovinska plošča, na katero pada svetloba. **Anoda** je žica ali mrežica nasproti nje. Fotocelico vežemo v vezje z virom napetosti in ampermetrom: anodo na pozitivni pol, katodo na negativnega.
+
+V temi toka ni, ker vakuum med elektrodama ne prevaja. Ko svetloba izbija elektrone iz katode, jih pozitivna anoda privlači. Elektroni preletijo cev in v vezju teče **fototok** $I$. Pri dovolj veliki napetosti pride do anode vsak izbiti elektron. Večja napetost tedaj toka ne poveča več: to je **nasičeni tok**. Ta je sorazmeren s številom fotonov, torej z jakostjo svetlobe. Dvakrat močnejša svetloba da dvakrat večji nasičeni tok. Pod mejno frekvenco ostane tok nič, ne glede na jakost.
+
+Zdaj vir obrnemo: anoda je negativna in elektrone odbija. Do nje pridejo le dovolj hitri elektroni, zato tok pada. Napetost, pri kateri pade na nič, je **zaporna napetost** $U_z$. Pri njej se ustavi tudi najhitrejši elektron, preden doseže anodo; njegovo kinetično energijo porabi delo električne sile:
+
+$$e_0 U_z = W_k$$
+
+Tu je $e_0 = 1{,}60\cdot10^{-19}\,\mathrm{As}$ osnovni naboj. Zaporna napetost je odvisna od frekvence svetlobe in od kovine katode, od jakosti pa ne. Če je $W_k = 1{,}5\,\mathrm{eV}$, je $U_z = 1{,}5\,\mathrm{V}$.
+
 ## Rešeni primeri
 
 ### Primer 1: foton UV-svetilke
@@ -160,20 +170,13 @@ $W_k = 4{,}89\,\mathrm{eV} - 4{,}3\,\mathrm{eV} = 0{,}59\,\mathrm{eV}$, kar je $
 - En foton izbije največ en elektron: $W_k = h\nu - A_i$ je največja kinetična energija.
 - Mejna frekvenca $\nu_m = A_i/h$, mejna valovna dolžina $\lambda_m = hc/A_i$; pod mejo ni fotoefekta.
 - Jakost svetlobe določa število izbitih elektronov, frekvenca pa njihovo energijo.
+- **Fotocelica**: svetloba izbija elektrone iz katode, anoda jih zbira, teče fototok; nasičeni tok je sorazmeren z jakostjo, zaporna napetost $e_0 U_z = W_k$ pa od nje ni odvisna.
 
 ## Drugače: Na sliki
 
 Nariši energijsko lestev. Spodaj je elektron v kovini, kot frnikola na dnu sklede. Rob sklede je za $A_i$ višje. Nad robom je elektron prost.
 
-```
-  energija
-     ^      prost elektron
-     |      .....  W_k
-     |  ---------------- rob kovine
-     |        ^
-     |        |  A_i
-     |  ---------------- elektron v kovini
-```
+Energija raste navzgor. Spodnja vodoravna črta je elektron v kovini, za $A_i$ višje je druga črta, rob kovine. Še $W_k$ nad robom je prost elektron.
 
 Foton je ena puščica navzgor, njena dolžina je $h\nu$. Če puščica ne seže do roba, frnikola pade nazaj in energija se spremeni v toploto. Če seže čez rob, je del nad robom $W_k$. Več fotonov pomeni več puščic, vsaka pa je enako dolga; puščic ne moreš zložiti eno na drugo.
 
@@ -246,6 +249,16 @@ Za hitro računanje v eV si zapomni $hc \approx 1240\,\mathrm{eV\,nm}$. Tako je 
 ~ 0,002 | Ulomek si obrnil: $\lambda_m = \dfrac{hc}{A_i}$.
 > $\lambda_m = \dfrac{hc}{A_i} = \dfrac{1240\,\mathrm{eV\,nm}}{2{,}48\,\mathrm{eV}} = 500\,\mathrm{nm}$. Svetloba z daljšo valovno dolžino (rumena, rdeča) elektronov ne izbije.
 
+? Katodo fotocelice osvetljuješ z UV-svetlobo. Jakost svetlobe podvojiš, valovna dolžina ostane enaka. Kaj se zgodi z nasičenim fototokom in z zaporno napetostjo?
++ Nasičeni tok se podvoji, zaporna napetost ostane enaka.
+- Oba se podvojita.
+~ Jakost doda fotone, ne energije posameznemu fotonu. Zaporna napetost meri $W_k$, ta pa ostane enaka.
+- Nasičeni tok ostane enak, zaporna napetost se podvoji.
+~ Ravno obratno: več fotonov izbije več elektronov, zato je tok večji; $W_k$ in z njo $U_z$ se ne spremenita.
+- Oba ostaneta enaka, ker se frekvenca ne spremeni.
+~ Frekvenca določa $W_k$ in s tem $U_z$. Število izbitih elektronov in s tem tok pa določa jakost.
+> Dvakrat več fotonov izbije dvakrat več elektronov, zato je nasičeni tok dvakrat večji. Vsak foton ima enako energijo kot prej, zato sta $W_k = h\nu - A_i$ in $U_z = W_k/e_0$ enaki.
+
 :::simboli
 W_f | energija fotona | W_f = h\nu = \frac{hc}{\lambda} | J | pogosto v eV; 1 eV = 1,60 · 10⁻¹⁹ J
 h | Planckova konstanta | | J\,s | h = 6,63 · 10⁻³⁴ J s
@@ -259,4 +272,7 @@ A_i | izstopno delo kovine | | J | lastnost kovine; pogosto v eV
 N | število fotonov | N = \frac{P\,t}{W_f} | – |
 P | moč vira sevanja | | W |
 t | čas | | s
+I | fototok | | A | nasičeni tok je sorazmeren z jakostjo svetlobe
+U_z | zaporna napetost | U_z = \frac{W_k}{e_0} | V | pri njej fototok pade na nič
+e_0 | osnovni naboj | | As | $1{,}60\cdot10^{-19}\,\mathrm{As}$
 :::

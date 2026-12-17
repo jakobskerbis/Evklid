@@ -314,6 +314,27 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       if (cakajo.has(sid) || caka.has(sid) || zavrnjene.has(sid)) throw new NapakaZvezka(0, { code: zavrnjene.get(sid) || null }, !zavrnjene.has(sid));
       return klic(`/${zid}/strani/${sid}/kopiraj`, { method: "POST", body: v == null ? {} : { v } });
     },
+    // zgodovina različic strani (funkcija 35): seznam in vsebina ene; vrnitev najprej shrani čakajoči zapis (trenutna
+    // vsebina postane različica na strežniku), brez shranjene zadnje različice ne vrne (napaka kot pri kopiji)
+    razlicice: (zid, sid) => klic(`/${zid}/strani/${sid}/razlicice`),
+    razlicica: (zid, sid, rid) => klic(`/${zid}/strani/${sid}/razlicice/${rid}`),
+    obnoviRazlicico: async (zid, stran, rid) => {
+      const sid = stran.id;
+      const c = cakajo.get(sid) || (caka.has(sid) || zavrnjene.has(sid) ? zive.get(sid) : null);
+      if (c) await shraniZdaj(c.zid, c.stran);
+      await veriga.get(sid)?.catch(() => {});
+      if (cakajo.has(sid) || caka.has(sid) || zavrnjene.has(sid)) throw new NapakaZvezka(0, { code: zavrnjene.get(sid) || null }, !zavrnjene.has(sid));
+      const r = await klic(`/${zid}/strani/${sid}/razlicice/${rid}/obnovi`, { method: "POST", body: { razlicica: stran.razlicica } });
+      // Stran na napravi zamenja vrnjena: zapis, ki bi čakal na staro stran (zvezek je med vrnitvijo zaklenjen, a za
+      // vsak primer), se zavrže, sicer bi dobil spor in staro stran ponudil kot novo.
+      const c2 = cakajo.get(sid);
+      if (c2) clearTimeout(c2.casovnik);
+      for (const m of [cakajo, zive, caka, zavrnjene]) m.delete(sid);
+      await veriga.get(sid)?.catch(() => {});
+      await vrstaBrisi(kljuc(zid, sid)); // kopija na napravi je zdaj starejša od strežnika
+      stanje();
+      return r;
+    },
     izbrisiStran: async (zid, sid) => {
       // v koš gre zadnja različica strani: čakajoči zapis se najprej shrani (ob napaki stran vseeno gre v koš)
       // (tudi zapis, ki je čakal na povezavo)

@@ -5,7 +5,7 @@ import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
 import { buildModel, rowTex, specialPoints, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis, degreesToCalc } from "./model.js";
 import { niceNumber, parse, compile, arityExample, freeVars, walk } from "./math.js";
 import { GraphView, PALETTE } from "./plot.js";
-import { fitModelView } from "./okno.js";
+import { fitModelView } from "./okno.js"; import { prilagodiVrstico } from "./vrstica-gumbov.js";
 import { EXAMPLES } from "./examples.js";
 import { exampleIcon } from "./ex-ikone.js";
 import { configureKeyboard, initKeyboard, toggleKeyboard, keyboardOpenFor } from "../tipkovnica.js";
@@ -243,7 +243,7 @@ export function createCalculator(root, opts) {
   function updatePlayAll() {
     const btn = $(".gc-playall");
     const sliders = sliderItems();
-    btn.hidden = sliders.length < 2;
+    btn.hidden = sliders.length < 2; prilagodiVrstico(root.querySelector(".gc-bar")); // AUDIT-199: napisi le, ko gredo cela
     const on = sliders.some((it) => it.slider?.play);
     if (btn.dataset.on === String(on) && btn.innerHTML) return;
     btn.dataset.on = String(on);

@@ -127,8 +127,7 @@ test("sim3d: brez napake.js se model vseeno naloži (pregledovalnik ga uvozi še
     const p = await ctx.newPage();
     const napake = [];
     p.on("pageerror", (e) => napake.push(String(e)));
-    let blokiran = 0;
-    await p.route("**/3d/napake.js", (r) => (blokiran++, r.abort("internetdisconnected")));
+    await p.route("**/3d/napake.js", (r) => r.abort("internetdisconnected"));
     await p.goto(`${base}/healthz`);
     await p.evaluate(async () => {
       const el = document.createElement("div");

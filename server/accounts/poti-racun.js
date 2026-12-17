@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { BRAND } from "../brand.js";
 import { isLocalRequest } from "../pilot/feedback.js";
 import express from "express";
-import { verifyPassword, sha256, readCookie, clearSessionCookie, Throttle } from "./auth.js";
+import { verifyPassword, sha256, readCookie, clearSessionCookie } from "./auth.js";
 import { audit, ensureAuditTable } from "../varnost/dnevnik-dostopov.js";
 import { openMessage } from "../db.js";
 import { openReport } from "../pilot/reports.js";
@@ -30,13 +30,14 @@ import { isInviteCode, MIN_CODE, MAX_CODE } from "./vabila.js";
 import { norm as normInvite } from "./vabila-kode.js";
 import { simplePage } from "../jedro/ni-strani.js";
 import { CONSENT_TEXT, PAID } from "./skupno.js";
+import { kotOpravilo } from "../proces/opravila.js";
 
 export function namestiRacun(app, ctx) {
   const {
     db, childIds, claimPilotInvite, getParent, json, guestAllowed, publicParent, children, stripe, mailer, lockable, accountLocks, isMinor,
     noPassword, devLinks, SKRBNIK_KODA_MS, SKRBNIK_POSKUSOV, SKRBNIK_POTRJENO_MS, confirmOwner, accountThrottle, acrossThrottle, ACCT_BLOCKED, env,
     levelOf, specialOf, store, log, accessOf, profileSeats, schools, rightsFor, premiumFor, questionsToday, aiUsage, devices, locks, promo, promoCfg,
-    baseUrl, isAdminEmail, invites, pendInvite, inviteLimiter, throttle, update, reauthHooks, guests, recordPilotDeletion, clearPilotLevels,
+    baseUrl, isAdminEmail, invites, pendInvite, inviteLimiter, throttle, update, reauthHooks, guests, recordPilotDeletion, clearPilotLevels, omejitev,
   } = ctx;
   // Objekti plačil nastanejo šele v poti-placila.js (mountBilling ipd.), ki jih sporoči prek ctx.pozni.
   let billing = null, gifts = null, guarantee = null, podari = null;
@@ -112,7 +113,7 @@ export function namestiRacun(app, ctx) {
     code_hash TEXT NOT NULL,
     expires_at INTEGER NOT NULL
   )`);
-  const codeThrottle = new Throttle(3, 3600000);
+  const codeThrottle = omejitev("koda-lastnika", 3, 3600000);
   app.post("/api/account/owner-code", json, async (req, res) => {
     const p = req.parent;
     if (!p) return res.status(401).json({ error: "Prijavi se.", login: true });
@@ -505,7 +506,7 @@ export function namestiRacun(app, ctx) {
   // Prenos vseh podatkov: s seje računa, ki si jo delijo profili na napravi, zato z geslom računa
   // (sicer bi brat prebral pogovore zaklenjenega sestrinega profila). Gost gesla nima. Račun brez gesla (prijava
   // z Apple) se potrdi z novo prijavo pri Applu (reauthHooks, kot izbris), sicer izvoza nikoli ne bi mogel.
-  app.post("/api/account/export", json, async (req, res) => {
+  app.post("/api/account/export", json, kotOpravilo("izvoz podatkov", async (req, res) => {
     const p = req.parent;
     const key = `export${p.id}|${req.ip}`;
     if (throttle.blocked(key)) return res.status(429).json({ error: "Preveč poskusov. Poskusi čez 15 minut." });
@@ -663,7 +664,7 @@ export function namestiRacun(app, ctx) {
     data.other = exportOtherTables(db, { parentId: p.id, studentIds: data.children.map((c) => c.id), skip: EXPORTED_TABLES });
     res.set("Content-Disposition", 'attachment; filename="evklid-podatki.json"');
     res.json(data);
-  });
+  }));
 
   // Tabele, ki jih izvoz zgoraj zajame posebej (ostale doda exportOtherTables).
   const EXPORTED_TABLES = [
@@ -676,7 +677,7 @@ export function namestiRacun(app, ctx) {
   ];
 
   // Izbris računa z vsemi otroki in pogovori (GDPR čl. 17).
-  app.delete("/api/account", json, async (req, res) => {
+  app.delete("/api/account", json, kotOpravilo("izbris računa", async (req, res) => {
     const p = req.parent;
     // Brez gesla (račun s prijavo z Apple): potrditev z novo prijavo pri Applu (server/mobile).
     const reauth = async () => {
@@ -708,7 +709,7 @@ export function namestiRacun(app, ctx) {
     clearSessionCookie(req, res);
     res.json({ ok: true });
     forgetStripeCustomer(stranka);
-  });
+  }));
 
   // Po izbrisu računa izbrišemo še stranko v Stripu (e-naslov, ime, metapodatki), v ozadju: napaka izbrisa ne ustavi.
   // Plačila, vračila in spori ostanejo v Stripu (vezani na plačilo, ne na stranko), zato ročno vračilo po izbrisu še

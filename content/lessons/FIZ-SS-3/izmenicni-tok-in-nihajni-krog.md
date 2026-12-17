@@ -19,6 +19,16 @@ Največjo vrednost $U_0$ imenujemo **temenska napetost**. Količina $\omega$ je 
 
 *Preizkus:* kolikšen je nihajni čas pri $50\,\mathrm{Hz}$? *($t_0 = 0{,}02\,\mathrm{s} = 20\,\mathrm{ms}$.)*
 
+**Temenska napetost generatorja.** Tuljava z $N$ ovoji in ploskvijo $S$ se vrti s krožno frekvenco $\omega$ v homogenem magnetnem polju $B$. Pretok skozi en ovoj je $\Phi_1 = BS\cos\omega t$. Najhitreje se spreminja, ko je ravnina ovoja vzporedna s silnicami; takrat je napetost največja. Maturitetna priloga zapiše napetost, inducirano v enem ovoju:
+
+$$U_i = \omega S B \sin\omega t$$
+
+Ovoji so vezani zaporedno, zato se njihove napetosti seštejejo. Temenska napetost tuljave z $N$ ovoji je zato:
+
+$$U_0 = NSB\omega$$
+
+To je $U_0$ iz zapisa $U = U_0 \sin(\omega t)$ zgoraj. Napetost je večja, če se tuljava vrti hitreje, ima več ovojev ali večjo ploskev ali če je polje močnejše. Tuljava, ki naredi $50$ obratov v sekundi, da napetost s frekvenco $50\,\mathrm{Hz}$.
+
 **2. Izmenični tok.** Grelec je upornik z uporom $R$. Ohmov zakon velja v vsakem trenutku, zato je tudi tok sinusen in doseže vrh hkrati z napetostjo: $I = I_0 \sin(\omega t)$ s temenskim tokom $I_0 = \dfrac{U_0}{R}$. Ko je napetost negativna, teče tok v drugo smer. Tak tok imenujemo **izmenični tok**.
 
 *Preizkus:* kolikokrat v sekundi zamenja tok pri $50\,\mathrm{Hz}$ smer? *($100$-krat: dvakrat v vsakem nihaju.)*
@@ -77,6 +87,20 @@ Lastna frekvenca se razpolovi. Produkt $LC$ je štirikrat večji, njegov koren p
 :::
 
 Pravi krog ima tudi upor žic. Na njem se v vsakem nihaju del energije pretvori v toploto, zato nihanje počasi zamre. V indukcijski plošči elektronika krogu ves čas dovaja energijo in nihanje vzdržuje.
+
+**8. Induktivnost in energija tuljave.** Tok skozi tuljavo ustvari magnetno polje, to pa magnetni pretok skozi njene ovoje. Pretok je sorazmeren s tokom. Razmerje je **induktivnost** (priloga):
+
+$$L = \frac{\Phi}{I}$$
+
+Tu je $\Phi$ pretok skozi vse ovoje skupaj, $N$-krat pretok skozi en ovoj: $\Phi = N\Phi_1$. Enota: $1\,\mathrm{H} = 1\,\mathrm{Vs/A}$. Induktivnost je lastnost tuljave (ovoji, oblika, železno jedro), od toka ni odvisna.
+
+Ko se tok spreminja, se spreminja tudi pretok $\Phi = LI$. V tuljavi se zato inducira napetost, čeprav je ne vrti nihče in ni zunanjega magneta. Temu pravimo **samoindukcija**. Za inducirano napetost velja $U_i = -L\dfrac{\Delta I}{\Delta t}$; minus pove, da nasprotuje spremembi toka (Lenzovo pravilo). Zato se tuljava »upira spremembi toka« iz točke 5. Ker je $\Phi = LI$ pretok skozi vse ovoje, je to indukcijski zakon s priloge, $U_i = -\dfrac{\Delta\Phi}{\Delta t}$, zapisan s tokom.
+
+Ko tok vklopimo, mora izvir delati proti inducirani napetosti. To delo se shrani v magnetnem polju tuljave kot **magnetna energija** (priloga):
+
+$$W_{\mathrm{m}} = \frac{LI^2}{2}$$
+
+Ob hitrem izklopu se ta energija sprosti naenkrat: samoindukcijska napetost je lahko tako velika, da med kontakti stikala preskoči iskra.
 
 ## Rešeni primeri
 
@@ -157,6 +181,45 @@ Koliko sta $t_0$ in $\nu_0$?
 $t_0 = 2\pi \cdot 1{,}58\cdot10^{-7}\,\mathrm{s} \approx 9{,}9\cdot10^{-7}\,\mathrm{s}$, torej skoraj $1\,\mu\mathrm{s}$. Lastna frekvenca je $\nu_0 = \dfrac{1}{t_0} \approx 1{,}0\cdot10^{6}\,\mathrm{Hz} = 1{,}0\,\mathrm{MHz}$, kar je res na srednjem valu.
 :::
 
+### Primer 5: šolski generator
+
+Tuljava šolskega generatorja ima $200$ ovojev in ploskev $100\,\mathrm{cm^2}$. Vrti se v magnetnem polju z gostoto $0{,}12\,\mathrm{T}$ in naredi $50$ obratov v sekundi. Kolikšni sta temenska in efektivna napetost?
+
+**Podatki:** $N = 200$, $S = 100\,\mathrm{cm^2}$, $B = 0{,}12\,\mathrm{T}$, $\nu = 50\,\mathrm{Hz}$
+**Iščemo:** temensko napetost $U_0$ in efektivno napetost $U_{\mathrm{ef}}$
+
+:::formula
+$\omega = 2\pi\nu$, $U_0 = NSB\omega$ in $U_{\mathrm{ef}} = \dfrac{U_0}{\sqrt{2}}$
+:::
+
+**Rešitev:**
+
+1. Ploskev v kvadratnih metrih: $S = 0{,}01\,\mathrm{m^2}$.
+2. $\omega = 2\pi \cdot 50\,\mathrm{Hz} = 314\,\mathrm{s^{-1}}$.
+3. $NSB = 200 \cdot 0{,}01 \cdot 0{,}12\,\mathrm{Vs}$, to je $0{,}24\,\mathrm{Vs}$.
+4. $U_0 = 0{,}24\,\mathrm{Vs} \cdot 314\,\mathrm{s^{-1}}$, to je $75{,}4\,\mathrm{V}$.
+5. $U_{\mathrm{ef}} = \dfrac{75{,}4\,\mathrm{V}}{\sqrt{2}} = 53{,}3\,\mathrm{V}$.
+6. Odgovor: generator da temensko napetost $75\,\mathrm{V}$ in efektivno $53\,\mathrm{V}$.
+
+### Primer 6: energija tuljave in iskra
+
+Ko skozi tuljavo teče tok $2{,}0\,\mathrm{A}$, je pretok skozi vse njene ovoje $0{,}030\,\mathrm{Vs}$. Kolikšna je induktivnost tuljave in koliko energije je shranjene v njenem magnetnem polju? Kolikšna je povprečna samoindukcijska napetost, če stikalo tok prekine v $1{,}0\,\mathrm{ms}$?
+
+**Podatki:** $I = 2{,}0\,\mathrm{A}$, $\Phi = 0{,}030\,\mathrm{Vs}$, $\Delta t = 1{,}0\,\mathrm{ms}$, tok pade na nič
+**Iščemo:** induktivnost $L$, magnetno energijo $W_{\mathrm{m}}$, samoindukcijsko napetost $U_i$
+
+:::formula
+$L = \dfrac{\Phi}{I}$, $W_{\mathrm{m}} = \dfrac{LI^2}{2}$ in $|U_i| = L\dfrac{\Delta I}{\Delta t}$
+:::
+
+**Rešitev:**
+
+1. $L = \dfrac{0{,}030\,\mathrm{Vs}}{2{,}0\,\mathrm{A}} = 0{,}015\,\mathrm{H}$, to je $15\,\mathrm{mH}$.
+2. $W_{\mathrm{m}} = \dfrac{0{,}015\,\mathrm{H} \cdot (2{,}0\,\mathrm{A})^2}{2}$, to je $0{,}030\,\mathrm{J}$.
+3. Tok pade za $\Delta I = 2{,}0\,\mathrm{A}$ v $\Delta t = 0{,}001\,\mathrm{s}$.
+4. $|U_i| = 0{,}015\,\mathrm{H} \cdot \dfrac{2{,}0\,\mathrm{A}}{0{,}001\,\mathrm{s}}$, to je $30\,\mathrm{V}$.
+5. Odgovor: induktivnost je $15\,\mathrm{mH}$, tuljava hrani $0{,}030\,\mathrm{J}$. Ob izklopu se inducira okoli $30\,\mathrm{V}$, pri hitrejšem izklopu še več.
+
 ## Pogoste napake
 
 - **»V vtičnici je največ $230\,\mathrm{V}$.«** Številka na nalepki je efektivna vrednost. Napetost v vrhu doseže $325\,\mathrm{V}$. To je pomembno pri izbiri kondenzatorjev in izolacije, ki morajo zdržati vrh, ne efektivne vrednosti.
@@ -170,6 +233,8 @@ $t_0 = 2\pi \cdot 1{,}58\cdot10^{-7}\,\mathrm{s} \approx 9{,}9\cdot10^{-7}\,\mat
 - Generator ustvari sinusno napetost $U = U_0 \sin(\omega t)$, $\omega = 2\pi\nu$, $t_0 = \dfrac{1}{\nu}$. Omrežje: $50\,\mathrm{Hz}$, $t_0 = 20\,\mathrm{ms}$.
 - Moč na uporniku niha med $0$ in $P_0$; povprečna moč je $\bar P = \dfrac{P_0}{2}$.
 - Efektivna vrednost je enosmerna vrednost z enako povprečno močjo: $U_{\mathrm{ef}} = \dfrac{U_0}{\sqrt{2}}$, $I_{\mathrm{ef}} = \dfrac{I_0}{\sqrt{2}}$, $\bar P = U_{\mathrm{ef}} I_{\mathrm{ef}}$. Omrežje: $230\,\mathrm{V}$ efektivno, $325\,\mathrm{V}$ temensko.
+- Generator z $N$ ovoji: $U_0 = NSB\omega$ (priloga za en ovoj: $U_i = \omega S B \sin\omega t$).
+- Tuljava: $L = \dfrac{\Phi}{I}$, $W_{\mathrm{m}} = \dfrac{LI^2}{2}$; samoindukcija nasprotuje spremembi toka.
 - Nihajni krog: kondenzator in tuljava; energija se pretaka med električnim in magnetnim poljem.
 - Thomsonova enačba: $t_0 = 2\pi\sqrt{LC}$, lastna frekvenca $\nu_0 = \dfrac{1}{2\pi\sqrt{LC}}$; večja $L$ ali $C$ pomeni nižjo frekvenco, odvisnost je korenska.
 - Upor žic nihanje duši; za trajno nihanje mora krog dobivati energijo.
@@ -266,6 +331,28 @@ in od tod $\omega^2 = \dfrac{1}{LC}$ ter $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 ~ 3,54 | Efektivni tok si delil s $\sqrt{2}$. Temenski tok je večji od efektivnega: $I_0 = \sqrt{2}\, I_{\mathrm{ef}}$.
 > $I_{\mathrm{ef}} = \dfrac{\bar P}{U_{\mathrm{ef}}} = \dfrac{1150\,\mathrm{W}}{230\,\mathrm{V}} = 5{,}0\,\mathrm{A}$, $I_0 = \sqrt{2} \cdot 5{,}0\,\mathrm{A} \approx 7{,}07\,\mathrm{A}$.
 
+? Tuljava generatorja ima $100$ ovojev s ploskvijo $20\,\mathrm{cm^2}$ in se vrti v magnetnem polju z gostoto $0{,}50\,\mathrm{T}$. Naredi $3000$ obratov na minuto. Kolikšna je temenska napetost? (Na desetinko volta.)
+= 31,4 V | 0,3
+~ 5 | Za $\omega$ si vzel frekvenco. Krožna frekvenca je $\omega = 2\pi\nu$.
+~ 1885 | $3000$ obratov je na minuto, ne na sekundo: $\nu = 50\,\mathrm{Hz}$.
+> $\nu = \dfrac{3000}{60\,\mathrm{s}} = 50\,\mathrm{Hz}$, $\omega = 314\,\mathrm{s^{-1}}$, $S = 0{,}0020\,\mathrm{m^2}$. Nato $U_0 = NSB\omega = 100 \cdot 0{,}0020 \cdot 0{,}50 \cdot 314\,\mathrm{V} \approx 31{,}4\,\mathrm{V}$.
+
+? Tok skozi tuljavo brez železnega jedra podvojimo. Kaj se zgodi z njeno induktivnostjo in z energijo njenega magnetnega polja?
+- Induktivnost se podvoji, energija tudi.
+~ Induktivnost je lastnost tuljave. Pretok se podvoji skupaj s tokom, razmerje $\dfrac{\Phi}{I}$ ostane enako.
++ Induktivnost ostane enaka, energija se početveri.
+- Induktivnost ostane enaka, energija se podvoji.
+~ Energija je sorazmerna s kvadratom toka: $W_{\mathrm{m}} = \dfrac{LI^2}{2}$.
+- Induktivnost se razpolovi, energija ostane enaka.
+~ $L = \dfrac{\Phi}{I}$ ne pomeni, da večji tok zmanjša $L$: z večjim tokom zraste tudi pretok.
+> Pretok je sorazmeren s tokom, zato je $L = \dfrac{\Phi}{I}$ stalna. Energija $W_{\mathrm{m}} = \dfrac{LI^2}{2}$ pri dvakrat večjem toku zraste $2^2 = 4$-krat.
+
+? Skozi tuljavo z induktivnostjo $0{,}20\,\mathrm{H}$ teče tok $3{,}0\,\mathrm{A}$. Koliko energije je shranjene v njenem magnetnem polju?
+= 0,90 J | 0,01
+~ 0,3 | Tok moraš kvadrirati: $W_{\mathrm{m}} = \dfrac{LI^2}{2}$.
+~ 1,8 | Pozabil si deliti z $2$.
+> $W_{\mathrm{m}} = \dfrac{LI^2}{2} = \dfrac{0{,}20\,\mathrm{H} \cdot (3{,}0\,\mathrm{A})^2}{2} = 0{,}90\,\mathrm{J}$.
+
 :::simboli
 U | trenutna napetost | U = U_0 \sin(\omega t) | V
 U_0 | temenska napetost | U_0 = \sqrt{2}\, U_{\mathrm{ef}} | V | največja vrednost napetosti
@@ -281,7 +368,14 @@ P_0 | največja moč | P_0 = U_0 I_0 | W
 \bar P | povprečna moč | \bar P = U_{\mathrm{ef}} I_{\mathrm{ef}} | W | moč na nalepki naprave
 U_{\mathrm{ef}} | efektivna napetost | U_{\mathrm{ef}} = \frac{U_0}{\sqrt{2}} | V | v omrežju $230\,\mathrm{V}$
 I_{\mathrm{ef}} | efektivni tok | I_{\mathrm{ef}} = \frac{I_0}{\sqrt{2}} | A
-L | induktivnost tuljave | | H
+L | induktivnost tuljave | L = \frac{\Phi}{I} | H | $1\,\mathrm{H} = 1\,\mathrm{Vs/A}$
+N | število ovojev | | –
+S | ploskev ovoja | | m^2
+B | gostota magnetnega polja | | T
+\Phi | magnetni pretok skozi vse ovoje | \Phi = L I | Vs | $\Phi = N\Phi_1$
+\Phi_1 | pretok skozi en ovoj | \Phi_1 = BS\cos\omega t | Vs | v generatorju
+U_i | inducirana napetost | U_i = \omega S B \sin\omega t | V | v enem ovoju generatorja (priloga); samoindukcija: $U_i = -L\frac{\Delta I}{\Delta t}$
+\Delta I, \Delta t | sprememba toka, čas spremembe | | A, s
 C | kapaciteta kondenzatorja | C = \frac{1}{4\pi^2 \nu_0^2 L} | F
 \nu_0 | lastna frekvenca | \nu_0 = \frac{1}{2\pi\sqrt{LC}} | Hz
 x | poljuben kot | | | spremenljivka v identiteti

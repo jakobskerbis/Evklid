@@ -146,6 +146,14 @@ Zato se je ploščina pravokotnika na prvem grafu pri $600\,\mathrm{K}$ podvojil
 
 Količino plina izračunamo iz mase: $n = \dfrac{m}{M}$, kjer je $M$ molska masa (za helij $4\,\mathrm{g/mol}$, za zrak okoli $29\,\mathrm{g/mol}$).
 
+**Kilomoli, kot na prilogi.** Priloga s formulami računa v kilomolih ($1\,\mathrm{kmol} = 1000\,\mathrm{mol}$). Na njej sta $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$ in $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$, količina plina pa je $n = \dfrac{m}{M} = \dfrac{N}{N_A}$, kjer je $N$ število molekul. Molska masa je v $\mathrm{kg/kmol}$ z isto številko kot v $\mathrm{g/mol}$ (helij $4\,\mathrm{kg/kmol}$). V kilomolih je $n$ tisočkrat manjši, $R$ tisočkrat večji, zato je $nRT$ enak. En mol pri $300\,\mathrm{K}$, v molih in v kilomolih:
+
+$$nRT = 1 \cdot 8{,}31 \cdot 300 = 2493\,\mathrm{J}$$
+
+$$nRT = 0{,}001 \cdot 8310 \cdot 300 = 2493\,\mathrm{J}$$
+
+Pazi le, da so $n$, $M$ in $R$ v istih enotah: vsi z molom ali vsi s kilomolom.
+
 :::premisli
 En mol helija ima maso $4\,\mathrm{g}$, en mol kisika $32\,\mathrm{g}$. Kateri od njiju ima pri enakem tlaku in temperaturi večjo prostornino?
 ---
@@ -213,9 +221,10 @@ $\dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}$
 1. Temperaturi v kelvinih: $T_1 = 288\,\mathrm{K}$, $T_2 = 223\,\mathrm{K}$.
 2. Iz plinske enačbe izrazimo $n = \dfrac{p_1 V_1}{R T_1}$. Vstavimo osnovne enote, tlak v paskalih: $n = \dfrac{100\,000 \cdot 2}{8{,}31 \cdot 288}\,\mathrm{mol} \approx 83{,}6\,\mathrm{mol}$. Ocena na pamet: mol plina pri sobnih pogojih zavzame okoli $24\,\mathrm{L}$, $2000 : 24 \approx 83$.
 3. Masa: $m = 83{,}6\,\mathrm{mol} \cdot 0{,}004\,\mathrm{kg/mol} \approx 0{,}33\,\mathrm{kg}$ (molska masa v kg/mol da maso v kg).
-4. Na višini se spremenita tlak in temperatura, zato vzamemo združeni zakon in izrazimo $V_2 = V_1 \dfrac{p_1}{p_2} \dfrac{T_2}{T_1}$. Vstavimo: $V_2 = 2\,\mathrm{m^3} \cdot \dfrac{100}{26} \cdot \dfrac{223}{288} \approx 5{,}96\,\mathrm{m^3}$.
-5. Preverimo smiselnost: tlak pade skoraj na četrtino (balon se napihne), mraz ga nekoliko skrči, zato je rezultat manjši od štirikratne prostornine.
-6. Odgovor: v balonu je približno $84\,\mathrm{mol}$ oziroma $0{,}33\,\mathrm{kg}$ helija; na višini $10\,\mathrm{km}$ ima prostornino približno $6\,\mathrm{m^3}$.
+4. Isto s prilogo v kilomolih: $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$ da $n \approx 0{,}0836\,\mathrm{kmol}$ (spet $83{,}6\,\mathrm{mol}$), z $M = 4\,\mathrm{kg/kmol}$ pa $m = nM \approx 0{,}33\,\mathrm{kg}$.
+5. Na višini se spremenita tlak in temperatura, zato vzamemo združeni zakon in izrazimo $V_2 = V_1 \dfrac{p_1}{p_2} \dfrac{T_2}{T_1}$. Vstavimo: $V_2 = 2\,\mathrm{m^3} \cdot \dfrac{100}{26} \cdot \dfrac{223}{288} \approx 5{,}96\,\mathrm{m^3}$.
+6. Preverimo smiselnost: tlak pade skoraj na četrtino (balon se napihne), mraz ga nekoliko skrči, zato je rezultat manjši od štirikratne prostornine.
+7. Odgovor: v balonu je približno $84\,\mathrm{mol}$ oziroma $0{,}33\,\mathrm{kg}$ helija; na višini $10\,\mathrm{km}$ ima prostornino približno $6\,\mathrm{m^3}$.
 
 Na sliki sta balona v istem merilu: prostornina se potroji, premer zraste le z $1{,}56\,\mathrm{m}$ na $2{,}25\,\mathrm{m}$.
 
@@ -262,6 +271,7 @@ Trda plastenka zdrži del razlike tlakov, zato je v resnici zmečkana še manj.
 
 - **Temperatura v stopinjah Celzija.** Dijak vstavi $t = 20$ namesto $T = 293\,\mathrm{K}$. Plinski zakoni pa veljajo za absolutno temperaturo; pri $0\,^\circ\mathrm{C}$ bi s Celzijem delil z nič. Vsako temperaturo najprej pretvori v kelvine.
 - **Litri in kilopaskali v $pV = nRT$.** Ker je $R = 8{,}31\,\mathrm{J/(mol\,K)}$, morajo biti tlak v Pa in prostornina v $\mathrm{m^3}$. Kdor vstavi samo kPa ali samo litre, dobi $1000$-krat napačen rezultat. Par kPa in L skupaj se izide, ker je $1\,\mathrm{kPa \cdot L} = 1\,\mathrm{J}$; tako sta narisana grafa zgoraj. V razmerjih ($p_1 V_1 = p_2 V_2$) enote smeš obdržati, ker se pokrajšajo.
+- **Kilomoli z $R$ za mol.** $M$ v kg/kmol skupaj z $R = 8{,}31\,\mathrm{J/(mol\,K)}$ da $1000$-krat napačen rezultat. S prilogo vzemi $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$.
 - **»Večji tlak, večja prostornina.«** Ker pri segrevanju rasteta obe, dijak misli, da tlak in prostornina vedno rasteta skupaj. Pri stalni temperaturi sta obratno sorazmerna: če tlak pade na polovico, se prostornina podvoji.
 - **Nadtlak namesto tlaka.** Merilnik na črpalki pokaže, za koliko je tlak v gumi večji od zunanjega. V plinske zakone vstavi pravi tlak, sicer razmerja niso pravilna: v Primeru 2 bi z nadtlakoma dobil $49\,^\circ\mathrm{C}$ namesto $37\,^\circ\mathrm{C}$.
 
@@ -269,6 +279,7 @@ Trda plastenka zdrži del razlike tlakov, zato je v resnici zmečkana še manj.
 
 - Idealni plin: molekule kot točke, brez privlačnih sil, le trki; zrak in helij pri običajnih pogojih se tako obnašata.
 - Plinska enačba: $pV = nRT$, $R = 8{,}31\,\mathrm{J/(mol\,K)}$, $n = \dfrac{m}{M}$; $p$ v Pa, $V$ v $\mathrm{m^3}$, $T$ v K.
+- Na prilogi v kilomolih: $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$, $N_A = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$, $M$ v kg/kmol; $n$, $M$ in $R$ v istih enotah.
 - Za dano količino plina je $\dfrac{pV}{T}$ stalen: $\dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}$.
 - Posebni primeri: izotermna ($pV$ stalen, Boyle-Mariottov zakon), izobarna ($V/T$ stalen, Gay-Lussacov zakon), izohorna ($p/T$ stalen, Amontonsov zakon).
 - Merilnik na črpalki kaže nadtlak; v zakone sodi pravi tlak (nadtlak plus zunanji tlak).
@@ -287,7 +298,7 @@ Analogija ima mejo: prave žogice se sčasoma ustavijo, molekule pa pri trkih ne
 
 ## Drugače: Bolj natančno
 
-Plinsko enačbo lahko zapišemo s številom molekul $N$: $pV = N k_B T$, kjer je $k_B = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ Boltzmannova konstanta. Ker je v molu $N_A = 6{,}02 \cdot 10^{23}$ molekul, velja $R = N_A k_B$.
+Plinsko enačbo lahko zapišemo s številom molekul $N$: $pV = N k_B T$, kjer je $k_B = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ Boltzmannova konstanta. Ker je v molu $N_A = 6{,}02 \cdot 10^{23}$ molekul (na prilogi $6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$), velja $R = N_A k_B$.
 
 Idealni plin predpostavlja dvoje: molekule nimajo lastne prostornine in se med trki ne privlačijo. Pri visokem tlaku so molekule tako blizu, da njihova lastna prostornina ni več zanemarljiva. Pri nizki temperaturi, blizu utekočinjenja, privlačne sile zmanjšajo tlak na stene.
 
@@ -352,6 +363,13 @@ f: x/15 | modra | 0 .. 600
 ~ 0,07 | Dve napaki: vstavil si nadtlak in temperaturi v stopinjah ($0{,}80 \cdot \tfrac{2}{22}$). V zakon sodita pravi tlak in kelvini.
 > Pravi tlak: $p_1 = 1{,}80\,\mathrm{bar}$. Pri stalni prostornini je $p_2 = 1{,}80\,\mathrm{bar} \cdot \dfrac{275}{295} \approx 1{,}68\,\mathrm{bar}$, merilnik pa pokaže $0{,}68\,\mathrm{bar}$.
 
+? Jeklenka s prostornino $0{,}040\,\mathrm{m^3}$ vsebuje kisik ($M = 32\,\mathrm{kg/kmol}$) pri tlaku $15\,\mathrm{MPa}$ in temperaturi $17\,^\circ\mathrm{C}$. Koliko kilogramov kisika je v jeklenki? Vzemi konstanto s priloge $R = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$.
+= 7,97 kg | 0,05
+~ 7967 | Vzel si $R$ za mol, $M$ pa v kg/kmol. Računaj dosledno v kilomolih.
+~ 0,00797 | $M = 0{,}032\,\mathrm{kg/mol}$ ne sodi k $R$ za kilomol; vzemi $32\,\mathrm{kg/kmol}$.
+~ 136 | Vstavil si stopinje Celzija namesto $T = 290\,\mathrm{K}$.
+> $n = \dfrac{pV}{RT} = \dfrac{15 \cdot 10^6 \cdot 0{,}040}{8{,}31 \cdot 10^3 \cdot 290}\,\mathrm{kmol} \approx 0{,}249\,\mathrm{kmol}$, $m = nM \approx 0{,}249\,\mathrm{kmol} \cdot 32\,\mathrm{kg/kmol} \approx 7{,}97\,\mathrm{kg}$, $N = n N_A \approx 1{,}5 \cdot 10^{26}$ molekul.
+
 ? V štirih posodah je po $1\,\mathrm{mol}$ istega plina. Razvrsti posode od najnižjega do najvišjega tlaka.
 1. $50\,\mathrm{L}$ pri $300\,\mathrm{K}$
 2. $25\,\mathrm{L}$ pri $300\,\mathrm{K}$
@@ -364,16 +382,16 @@ p | tlak | p = \frac{nRT}{V} | Pa
 V | prostornina | V = \frac{nRT}{p} | m^3
 T | absolutna temperatura | T = \frac{pV}{nR} | K
 n | množina snovi (količina plina) | n = \frac{m}{M} | mol
-R | splošna plinska konstanta | R = \frac{pV}{nT} | J/(mol\,K) | $8{,}31\,\mathrm{J/(mol\,K)}$
+R | splošna plinska konstanta | R = \frac{pV}{nT} | J/(mol\,K) | $8{,}31\,\mathrm{J/(mol\,K)} = 8{,}31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$
 m | masa plina | m = nM | kg
-M | molska masa | | kg/mol | v besedilu tudi g/mol: helij $4$, zrak $29$
+M | molska masa | | kg/mol | v besedilu tudi g/mol ali kg/kmol (ista številka): helij $4$, zrak $29$
 p_1, p_2 | tlak v začetnem in končnem stanju | | Pa | v razmerjih sme ostati kPa ali bar
 V_1, V_2 | prostornina v začetnem in končnem stanju | | m^3 | v razmerjih sme ostati L ali $\mathrm{cm^3}$
 t | temperatura v stopinjah Celzija | t = T - 273 | ^\circ\mathrm{C}
 t_1, t_2 | temperatura v začetnem in končnem stanju v stopinjah Celzija | | ^\circ\mathrm{C}
 N | število molekul | N = n N_A | –
 k_B | Boltzmannova konstanta | | J/K | $1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$
-N_A | Avogadrova konstanta | | 1/mol | $6{,}02 \cdot 10^{23}\,\mathrm{mol^{-1}}$
+N_A | Avogadrova konstanta | N_A = \frac{N}{n} | 1/mol | $6{,}02 \cdot 10^{23}\,\mathrm{mol^{-1}} = 6{,}02 \cdot 10^{26}\,\mathrm{kmol^{-1}}$
 V' | vmesna prostornina po prvem koraku | V' = \frac{p_1 V_1}{p_2} | m^3
 T_1, T_2 | absolutna temperatura v začetnem in končnem stanju | | K
 :::
