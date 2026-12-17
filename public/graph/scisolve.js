@@ -1151,8 +1151,8 @@ function solveLinear(Gs, unknowns) {
 // ---------- besedilo za grafični kalkulator ----------
 
 // izraz za graf: decimalna pika, »,« med argumenti, brez Ans in °
-function plotText(s, env) {
-  return prepare(s, { comma: env.comma !== false })
+function plotText(s, env) { // MAT-12: shranjena E ostane E (2E-5 = 2·E − 5 kot v vrednosti), sicer je »2E-5« 2·10⁻⁵
+  return prepare(s, { comma: env.comma !== false, names: env.vars && Object.hasOwn(env.vars, "E") ? env.vars : null }).replace(/(?<![A-Za-z_])(\d)E(?![A-Za-z_])/g, "$1*E")
     .replace(/A_\{ans\}/g, `(${env.ans ?? 0})`)
     .replace(/\*G_\{deg\}/g, "*(π/180)")
     .replace(/\*G_\{min\}/g, "*(π/10800)")

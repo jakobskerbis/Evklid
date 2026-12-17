@@ -1778,14 +1778,14 @@ export function createScientific(root, opts) {
       input.setSelectionRange(it.text.length, it.text.length);
       update();
     } else if ((it.kind || "value") === "value" && it.big && bigShown(it)?.rel === "=") insert(it.big);
-    else if ((it.kind || "value") === "value" && it.unit) insert(formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(" · 10^", "E").replace("−", "-") + token(it.unit));
-    else if ((it.kind || "value") === "value") insert(it.dms && dmsOf(it.value) ? dmsOf(it.value, { comma: comma() }).text.replace("−", "-") : formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(" · 10^", "E").replace("−", "-"));
+    else if ((it.kind || "value") === "value" && it.unit) insert(formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-") + token(it.unit));
+    else if ((it.kind || "value") === "value") insert(it.dms && dmsOf(it.value) ? dmsOf(it.value, { comma: comma() }).text.replace("−", "-") : formatNumber(it.value, { mode: "auto", comma: comma() }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-"));
     else if (it.kind === "complex") insert(`(${complexText(it)})`);
     if (!touch) input.focus({ preventScroll: true });
   });
   const complexText = (it) => {
     const c = comma();
-    const n = (v) => formatNumber(v, { mode: "auto", comma: c }).text.replace(" · 10^", "E").replace("−", "-");
+    const n = (v) => formatNumber(v, { mode: "auto", comma: c }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-");
     if (!it.im) return n(it.re);
     return `${it.re ? `${n(it.re)}${it.im < 0 ? "-" : "+"}` : it.im < 0 ? "-" : ""}${Math.abs(it.im) === 1 ? "" : n(Math.abs(it.im))}i`;
   };
@@ -2008,7 +2008,7 @@ export function createUnits(root, opts) {
   });
   $(".un-ins")?.addEventListener("click", () => {
     const r = calc();
-    if (Number.isFinite(r)) opts.onInsert(show(r).text.replace(" · 10^", "E").replace("−", "-"));
+    if (Number.isFinite(r)) opts.onInsert(show(r).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace("−", "-"));
   });
   return {
     root,

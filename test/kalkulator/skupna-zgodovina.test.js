@@ -93,6 +93,11 @@ test("skupna zgodovina: PSE → Znanstveni (čip), Znanstveni → Grafični (drs
       await row.click();
       const texts = await page.evaluate(() => window.graph.state.items.map((x) => x.text));
       assert.ok(texts.includes("a = 42"), `${where}: ${texts}`);
+      // MAT-12: velik izid gre v Grafični kot ·10^(n), ne »E24« (E je lahko drsnik: 2E-5 = 2·E − 5)
+      await tap('.gc-bar [data-act="add"]');
+      await page.locator('[data-add="recent"]').first().click();
+      const texts2 = await page.evaluate(() => window.graph.state.items.map((x) => x.text));
+      assert.ok(texts2.includes("b = 1,204428152·10^(24)"), `${where}: ${texts2}`);
       // × na čipu »Nedavno« odstrani samo ta izid (površina dotika vsaj 40 × 40 px, opis za bralnik zaslona)
       await page.evaluate(() => (window.dodaj({ text: "3,5", src: "tools" }), window.dodaj({ text: "63,546", src: "pse" }), window.toSci()));
       const recentTexts = () => page.$$eval(".sc-recent", (l) => l.map((b) => b.dataset.ins));
