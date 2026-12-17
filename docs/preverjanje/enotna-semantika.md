@@ -88,8 +88,10 @@ SymPy `acot` ima zalogo (−π/2, π/2] (arccot(−1) = −π/4); `worker.py` od
   »Koliko je 20 % od 50?« je **napačno**.
 - Kjer naloga dovoli odstotek (verjetnost, delež), je »35 %« enakovreden 0,35 (§ 7).
 
-Danes Vadnica (`server/practice/check.js` 101 in 327–328) in Preveri se (`public/preveri-se.js` 124) znak % prebereta
-kot enoto in ga pri nalogi brez enote prezreta: »0,35 %« je »pravilno«, »35 %« »napačno«.
+Danes Vadnica (`server/practice/check.js` 101 in 327–328) znak % prebere kot enoto in ga pri nalogi brez enote
+prezre: »0,35 %« je »pravilno«, »35 %« »napačno«. Preveri se (`public/preveri-se.js` `checkNumber`) od AUDIT-214 sodi
+po tem razdelku: % je število, ulomek »7/20« velja, prava vrednost v zapisu, ki ga vprašanje izrecno prepove
+(»Vpiši kot decimalno število«), dobi opombo brez sodbe; enota se pretvori ali dobi opombo (AUDIT-227).
 
 ## 7. Enakovredni zapisi odgovora
 
