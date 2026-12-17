@@ -31,3 +31,9 @@ test("MAT-12: prenos Znanstveni → graf ohrani pomen E", () => {
   assert.match(b.plot[0], /2\*E-5/);
   assert.equal(graf(analyze("2E5·x", { vars: { E: 2 }, comma: true }).plot[0], { E: 2, x: 1 }), 20);
 });
+
+test("MAT-12 pregled: ·10^(n) pred enoto ostane vezan na enoto (ponovna uporaba izida z enoto in x²)", () => {
+  const r = evaluate("2·10^(-7)⟦m⟧²", { vars: { E: 2 }, comma: true });
+  assert.ok(Math.abs(r.value - 4e-14) < 1e-27, String(r.value));
+  assert.equal(r.unit.sym, "m²");
+});
