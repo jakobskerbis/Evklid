@@ -25,7 +25,11 @@ export const PREDLOGE_STRANI = ["cornell", "plan", "lab"];
 // Cornell in laboratorijsko poročilo pišeta v vrstice kot črte, tedenski plan kot prazno.
 export const vrstaPapirja = (p) => (p === "crte" || p === "cornell" || p === "lab" ? "crte" : p === "prazno" || p === "plan" || !PAPIRJI.includes(p) ? "prazno" : "karo");
 // rdeča delitev za stranske račune (DELITEV_X); dva stolpca imata črto na sredini, milimetrski in koordinatni nič
-export const imaDelitev = (p) => p === "karo" || p === "sirok" || p === "tocke" || p === "crte";
+// tabla (ideja 44, širina 3200) je brez delitve: miselni vzorec in skica nista stolpca nalog in računov
+export const SIRINA_TABLE = 3200;
+export const imaDelitev = (p, W = 800) => W < SIRINA_TABLE && (p === "karo" || p === "sirok" || p === "tocke" || p === "crte");
+// x črte, ki deli stran (dva stolpca: sredina; delitev za stranske račune), ali null
+export const crtaDelitve = (p, W = 800) => (W >= SIRINA_TABLE ? null : p === "stolpca" ? sredinaX(W) : imaDelitev(p, W) ? delitevX(W) : null);
 export const SREDINA_X = 400;
 // Delitev in sredina za stran širine W (funkcija 30: velikost strani); pri A4 pokončno DELITEV_X in SREDINA_X.
 export const delitevX = (W = 800) => Math.round((W * 0.7) / KARO) * KARO;
