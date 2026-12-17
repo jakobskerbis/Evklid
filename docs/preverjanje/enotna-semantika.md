@@ -140,6 +140,10 @@ Vsak sodnik o enem odgovoru odda eno od treh sodb:
 | **napačno** | Odgovor je zavrnjen. | `napaka`; Vadnica `wrong`, `rounding`; klepet `wrong` ali `partial` (nepopolno); SymPy `ok: false`; jedro `manjka`, `odvec`, `oboje`. |
 | **brez sodbe** | Podatkov ni dovolj ali izvedba odgovora ne zna zanesljivo presoditi. | `nepreverjeno`, `delno`, `v_teku`; Vadnica `format`, `unit` (ni poskus); skener `partial`, `unverified`; SymPy `ok: null`; klepet brez verdikta. |
 
+»Pravilno« je tu širše od potrjenega v `docs/preverjanje.md` (`jePotrjeno`: le `dokazano` in `izracunano`): zajame
+tudi `numericno` in vsako izvorno potrditev, ki jo učenec vidi kot »prav«. Lažna potrditev v tem nizu zato ni nujno
+lažno »Preverjeno« v smislu `docs/preverjanje.md`.
+
 Pravila: sodba ni nikoli močnejša od dokaza (»brez sodbe« je vedno dovoljena namesto lažne sodbe). **Lažna potrditev**:
 »pravilno« pri napačnem odgovoru (glavna metrika, mora biti 0). **Lažna zavrnitev**: »napačno« pri pravilnem.
 »Brez sodbe« je pričakovana, ko naloga nima dovolj podatkov (manjka kot, polmer, čas, neodvisnost dogodkov; SEM-126 …
@@ -152,13 +156,14 @@ SEM-131); sodba tam je »sodba brez podlage«.
 | kalkulator | `public/graph/scisolve.js` `analyze(vhod, { vars, comma: true })` (uporablja `scicore.js`, `math.js`; z `i` sam v ℂ prek `toolscore.js evalComplex`); pri prenosu še njegov `plot` v grafu |
 | kalkulator-c | `public/graph/toolscore.js` `evalComplex(vhod)` (samo domena ℂ) |
 | graf | `public/graph/model.js` `buildModel` z vrstico `q = vhod` in vrsticami grafa (npr. `E = 2`), torej `math.js` parse/compile; prenos: `public/graph/v-graf.js` `graphPlan` → `buildModel`, vrednost pri x |
-| skener | `public/scan/resi.js` `solve(vhod)` (zaslon Skeniraj; najprej `solvecore.js solve`, ki ga kličeta tudi inštruktor in kalkulator) |
+| skener | `public/scan/resi.js` `solve(vhod, { complex: true })` (zaslon Skeniraj za dijaka SŠ, kot `public/scan/scan.js` `solveNow`; najprej `solvecore.js solve`, ki ga kličeta tudi inštruktor in kalkulator) |
 | skener-sodba | `public/scan/verify.js` `verifyAi(vhod, { kind: "arith", value } ali { kind: "equation", solutions })` |
 | sympy | `server/cas.js` `casCheck("value", [izraz, odgovor])` oziroma `casCheck("solve", [enačba, "x", rešitve])` → `server/cas/worker.py`; zagon kot v testih (`casAvailable`, `casStop`) |
-| vadnica | `server/practice/check.js` `checkAnswer(answer, vnos, { convert: true, text, math })` kot `server/napredek/progress.js`; naloga iz `generateTask` (`server/practice/index.js`) ali odgovor `{ type: "number", value }` |
+| vadnica | `server/practice/check.js` `checkAnswer(answer, vnos, { convert: true, text, find, math })` kot `server/napredek/progress.js` (~1084); naloga iz `generateTask` (`server/practice/index.js`) ali odgovor `{ type: "number", value }` |
 | vadnica-telefon | isti `checkAnswer` brez `math` (tako ga kliče `mobile/src/lib/offline.ts`) |
 | preveri-se | `public/preveri-se.js` `parseAnswerLine(vrstica)` + `checkNumber(c, vnos)` |
-| klepet | `server/preverjanje/sodba-klepeta.js` `sodbaKlepeta({ text: naloga + »Dobil sem …. Je prav?«, isFirst: true, claimAsked: true, stepVerdict, presolve, looksLikeTask })` (prek `sodba-cas.js` in orodij) |
+| klepet | Kot `server/app.js` (~1583–1612) v dveh sporočilih: učenec pošlje nalogo, inštruktor »Kaj dobiš?«, učenec »Dobil sem …« (»… Je prav?« v poznejšem sporočilu po `isClaim` ni trditev, zato je produkcija ne sodi). `claimAsked` = `!pre && isClaim(…)` (`!isFirst`), `earlier`, `firstPre`/`taskMsg` (`presolve` + `taskCloser`) kot v produkciji; najprej `server/sodba-koraka.js` `stepVerdict`, šele ko ne sodi, `sodbaKlepeta({ isFirst: false, claimAsked: true, … })` |
+| klepet-prvo | `server/preverjanje/sodba-klepeta.js` `sodbaKlepeta({ text: naloga + »Dobil sem …. Je prav?«, isFirst: true, claimAsked: false, … })`: naloga in odgovor v prvem sporočilu (AUDIT-119; v produkciji je `claimAsked` ob prvem sporočilu vedno `false`) |
 | jedro | `server/preverjanje/jedro/vrednosti.js` `primerjajVrednost(izraz, odgovor)`; `server/preverjanje/jedro-vr.js` `sodbaJedra(enačba, odgovor, "x")` (v produkciji za stikalom `EVKLID_JEDRO_VR`, privzeto izklopljeno; preizkus ga kliče neposredno) |
 
 Brez povezave: splet (`public/offline.js`) uvozi isti `check.js` in `math.js` kot strežnik (stolpec vadnica); telefon
@@ -177,18 +182,21 @@ klepet), `vadnica`, `preveri_se`, `ni_za` (izvedbe, za katere primer ne velja), 
 
 Primerjava: računske izvedbe vrnejo število, »nedefinirano« ali množico rešitev; pričakovana vrednost se izračuna
 neodvisno (točni ulomki BigInt, kjer gre, sicer plavajoča vejica z relativno toleranco 10⁻¹²). Izid na primer in
-izvedbo: `da`, `ne`, `vzdrzan` (izvedba ne odgovori ali odda »brez sodbe«), `na` (ne velja). Neskladje: dve izvedbi
+izvedbo: `da`, `ne`, `vzdrzan` (izvedba ne odgovori ali odda »brez sodbe«), `izjema` (adapter ali izvedba vrže
+izjemo; v povzetku posebej, ni vzdržana sodba, test jo zavrne), `na` (ne velja). Neskladje: dve izvedbi
 dasta različen določen rezultat ali različno določeno sodbo o istem odgovoru.
 
 `test/fixtures/semantika/znane-napake.json` našteje vse pare primer × izvedba z izidom `ne` na main (z razlogom in
-verjetnim vzrokom). Test jih teče kot `todo`; pade, ko se pojavi nova napaka ali ko znana začne veljati (takrat jo
-odstrani s seznama). Brez SymPy test izvedbi sympy in klepet izpusti.
+verjetnim vzrokom). Test jih teče kot `todo`; pade, ko se pojavi nova napaka, ko znana začne veljati ali ko se znana
+le še vzdrži (`ne` → `vzdrzan`; takrat jo odstrani s seznama). Brez SymPy test izvedbe sympy, klepet in
+klepet-prvo izpusti.
 
-## 15. Izhodišče na main (17. 12. 2026, 236e2c89)
+## 15. Izhodišče (17. 12. 2026, main 236e2c89 + ta preizkus)
 
-131 primerov, 38 z neskladjem med izvedbami, 58 primerov z vsaj eno napako, 109 parov primer × izvedba z izidom `ne`
-(P0: 24, P1: 34, P2: 49, P3: 2). Lažne potrditve po odgovorih: Vadnica 7, Preveri se 7, SymPy 5, skener 4, klepet 0,
-jedro 0; lažne zavrnitve: SymPy 22, Vadnica 11, Preveri se 11, skener 10. Celotno poročilo:
+132 primerov, 39 z neskladjem med izvedbami, 59 primerov z vsaj eno napako, 113 parov primer × izvedba z izidom `ne`
+(P0: 24, P1: 38, P2: 49, P3: 2), 0 izjem. Lažne potrditve po odgovorih: Vadnica 7, Preveri se 7, SymPy 5, skener 4,
+klepet (dve sporočili) 2 (SEM-105 »x = 0«, SEM-132 »x = 1«: pol, ki ga potrdi `stepVerdict`), klepet-prvo 0,
+jedro 0; lažne zavrnitve: SymPy 22, Vadnica 11, Preveri se 11, skener 11. Celotno poročilo:
 `evklid/matematika-17-12/semantika-izhodisce.md` in `.json` v projektnih datotekah.
 
 ## 16. Odprte odločitve za j
@@ -196,5 +204,5 @@ jedro 0; lažne zavrnitve: SymPy 22, Vadnica 11, Preveri se 11, skener 10. Celot
 1. 0⁰: 1 ali nedefinirano (§ 3).
 2. Znanstveni zapis proti spremenljivki E, kadar je E definirana (§ 11).
 3. Zaokroženi podatki: ali sodnik združljiv odgovor potrdi (»pravilno«) ali se le ne izreče proti (»brez sodbe«) (§ 10;
-   nabor danes pričakuje »pravilno«).
+   nabor danes pričakuje »pravilno« pri SEM-116 in SEM-117; SEM-117 ima polje `odprto`).
 4. Vadnica in zapis »7/20« pri številski nalogi: sprejeti kot pravilno ali ohraniti »izračunaj do konca« (§ 7).
