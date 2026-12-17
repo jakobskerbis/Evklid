@@ -582,6 +582,22 @@ test("calculator page for the app works without login and loads only the calcula
   });
 });
 
+// AUDIT-235: kratka pot nosi isto različico datotek kot /kalkulator.html (service worker po njej loči staro kodo od nove).
+test("AUDIT-235: /kalkulator and /kalkulator.html both send the current X-Evklid-App version", async () => {
+  await withServer(async ({ base }) => {
+    const dolga = await fetch(`${base}/kalkulator.html`);
+    const v = dolga.headers.get("x-evklid-app");
+    assert.match(v || "", /^[0-9a-f]{6,}$/);
+    for (const u of ["/kalkulator", "/kalkulator?mode=graph", "/kalkulator?mode=pse&lang=en"]) {
+      const r = await fetch(base + u);
+      assert.equal(r.status, 200, u);
+      assert.equal(r.headers.get("x-evklid-app"), v, u);
+      assert.equal(r.headers.get("cache-control"), dolga.headers.get("cache-control"), u);
+      assert.equal(await r.text(), await (await fetch(`${base}/kalkulator.html`)).text(), u);
+    }
+  });
+});
+
 // Iz brskalnika v aplikacijo brez ponovne prijave (server/mobile/app-link.js).
 test("app link: signed-in phone browser opens the app signed in, with its open profile, once", async () => {
   await withServer(async ({ base, store, appClient }) => {
