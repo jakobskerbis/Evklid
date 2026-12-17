@@ -4538,6 +4538,8 @@
   "pay.yearPerMonth": "≈ {price} / mese (10 mesi)",
   "pay.secureCancel": "Il pagamento avviene in modo sicuro tramite Stripe. Puoi annullare l'abbonamento in qualsiasi momento.",
   "pay.trialKept": "Il resto della prova resta valido: il primo pagamento avverrà solo alla sua fine.",
+  "pay.trialNotKept": "La prova finisce a breve, quindi non passa all'abbonamento: il primo pagamento avverrà subito. Se vuoi usare tutta la prova, abbonati dopo la sua fine.",
+  "pay.trialChanged": "La prova finisce a breve, quindi non passa più all'abbonamento: il primo pagamento avverrà subito. Se vuoi continuare comunque, clicca di nuovo.",
   "pay.pricesDraft": "I prezzi in valuta locale sono una bozza (versione di sviluppo).",
   "block.daily": "Hai usato le domande al tutor di oggi ({n} al giorno). Domani ne avrai di nuove. Fino ad allora puoi esercitarti senza limiti in Esercitazione.",
   "block.creditOut": "Il tutor non è raggiungibile per qualche minuto (il credito IA è esaurito). Esercitazione e spiegazioni degli argomenti continuano a funzionare.",

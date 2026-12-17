@@ -694,6 +694,20 @@ test("velikost in lega strani (funkcija 30): zvezek in nova stran, dedovanje, pr
     assert.equal((await c(`${pot}/${z.id}/strani/${s.id}/kopiraj`, { method: "POST", body: { v: z0.id } })).body.stran.format, "siroka");
     // nova stran v zvezku brez »za« dobi velikost zvezka
     assert.equal((await c(`${pot}/${z0.id}/strani`, { method: "POST", body: {} })).body.stran.format, "a4");
+    // tabla (ideja 44): 3200 × 2400; vsebina daleč desno in spodaj se shrani le na tabli, le z aplikacijo, ki tablo pozna
+    const zt = (await c(pot, { method: "POST", body: { naslov: "Tabla", format: "tabla" } })).body.zvezek;
+    assert.equal(zt.format, "tabla");
+    const t = (await c(`${pot}/${zt.id}`)).body.strani[0];
+    assert.equal(t.format, "tabla");
+    const naTabli = { ...stran([poteza(3100, 2300)]), predmeti: [{ vrsta: "racun", id: "t1", x: 3000, y: 2300, v: 20, vnos: "1+1", c: 0 }], pr: 1, pj: 1 };
+    const pf1 = await c(`${pot}/${zt.id}/strani/${t.id}`, { method: "PUT", body: { vsebina: { ...naTabli, pf: 1 }, razlicica: 1 } });
+    assert.equal(pf1.status, 400);
+    assert.equal(pf1.body.code, "zvezek_posodobi");
+    assert.equal((await c(`${pot}/${zt.id}/strani/${t.id}`, { method: "PUT", body: { vsebina: { ...naTabli, pf: 2 }, razlicica: 1 } })).status, 200);
+    assert.equal((await c(`${pot}/${zt.id}`)).body.strani[0].vsebina.predmeti[0].x, 3000);
+    assert.equal((await c(`${pot}/${zt.id}/strani/${t.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(3500, 700)]), pf: 2 }, razlicica: 2 } })).status, 400);
+    // druga stran (široka) take vsebine ne sprejme
+    assert.equal((await c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { ...naTabli, pf: 2 }, razlicica: 2 } })).status, 400);
   });
 });
 

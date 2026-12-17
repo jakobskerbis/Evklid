@@ -3,7 +3,7 @@
 import express from "express";
 import { verifyPassword } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
-import { planByKey, planOfPrice, monthlyAmount, paidActive, isoIn, schoolPlanFor, planLevel, opensLevel, planGuarantee, upgradeFromUsd, monthlyOf, REFERRAL_DAYS, GRACE_DAYS } from "./plans.js";
+import { planByKey, planOfPrice, monthlyAmount, paidActive, isoIn, schoolPlanFor, planLevel, opensLevel, planGuarantee, upgradeFromUsd, monthlyOf, carriesToStripe, REFERRAL_DAYS, GRACE_DAYS } from "./plans.js";
 import { isPilotParent } from "./pilot-meja.js";
 import { verifyWebhook } from "./stripe.js";
 import { referralRewardEmail, paymentFailedEmail } from "./email.js";
@@ -65,19 +65,23 @@ export function namestiPlacila(app, ctx) {
     if (req.body?.adult !== true || req.body?.withdrawal !== true) return res.status(400).json({ error: "Pred plačilom so potrebne vse potrditve.", consent: true });
     if (livePayBlocked(stripe)) return res.status(409).json(LIVE_BLOCKED);
     if (!termsAccepted(req.body)) return res.status(400).json(TERMS_ERROR);
+    // Preostanek preizkusa, aktivacijske ali darilne kode se prenese v Stripe (carriesToStripe: več kot 49 ur; Stripe dovoli največ 730 dni).
+    // Darilo stopnje (gift_level) samo, če odpre stopnjo paketa: darilo OŠ ne sme dati brezplačnega faksa do konca darila.
+    const giftCarries = opensLevel(STOPNJE.includes(p.gift_level) ? p.gift_level : null, planLevel(plan) || "FAKS");
+    const trialEnd = Math.min(
+      Date.now() + 729 * 86400000,
+      Math.max(Date.parse(p.trial_ends_at || 0) || 0, Date.parse(p.promo_until || 0) || 0, giftCarries ? Date.parse(p.gift_until || 0) || 0 : 0),
+    );
+    const subscription_data = { metadata: { parent_id: p.id, parent_uid: p.uid || undefined } };
+    if (carriesToStripe(trialEnd)) subscription_data.trial_end = Math.floor(trialEnd / 1000);
+    // AUDIT-202: Račun je obljubil kasnejše prvo plačilo (trial_kept), meja pa je medtem minila: pred blagajno to povemo.
+    if (req.body?.trial_kept === true && !subscription_data.trial_end) {
+      return res.status(409).json({ error: "Preizkus se bo kmalu iztekel, zato se ne prenese več v naročnino: prvo plačilo bo takoj. Če vseeno želiš nadaljevati, klikni še enkrat.", trial_changed: true });
+    }
     try {
       const customer = await ensureCustomer(p);
       const { prices } = school ? await stripe.ensureSchoolPrices() : await stripe.ensurePrices(currency);
       const base = baseUrl(req);
-      // Preostanek preizkusa, aktivacijske ali darilne kode se prenese v Stripe (če sta še vsaj 2 dni; Stripe dovoli največ 730 dni).
-      // Darilo stopnje (gift_level) samo, če odpre stopnjo paketa: darilo OŠ ne sme dati brezplačnega faksa do konca darila.
-      const giftCarries = opensLevel(STOPNJE.includes(p.gift_level) ? p.gift_level : null, planLevel(plan) || "FAKS");
-      const trialEnd = Math.min(
-        Date.now() + 729 * 86400000,
-        Math.max(Date.parse(p.trial_ends_at || 0) || 0, Date.parse(p.promo_until || 0) || 0, giftCarries ? Date.parse(p.gift_until || 0) || 0 : 0),
-      );
-      const subscription_data = { metadata: { parent_id: p.id, parent_uid: p.uid || undefined } };
-      if (trialEnd - Date.now() > 49 * 3600000) subscription_data.trial_end = Math.floor(trialEnd / 1000);
       const session = await stripe.request("POST", "/checkout/sessions", {
         mode: "subscription",
         customer,

@@ -132,7 +132,7 @@ function plansPicker(acc) {
           ? `<p class="muted">${esc(t("birth.payMissing"))}</p>`
           : `${consentFields()}
            <button class="primary" type="submit">${esc(t("pay.continue"))}</button>`}
-      ${acc.parent.minor || acc.parent.birth_missing ? "" : `<p class="muted">${esc(t("pay.secureCancel"))}${acc.access.tier === "trial" ? ` ${esc(t("pay.trialKept"))}` : ""}</p>`}
+      ${acc.parent.minor || acc.parent.birth_missing ? "" : `<p class="muted">${esc(t("pay.secureCancel"))}${acc.access.tier === "trial" && acc.trial_kept != null ? ` <span id="plan-trial">${esc(t(acc.trial_kept ? "pay.trialKept" : "pay.trialNotKept"))}</span>` : ""}</p>`}
       </div>
     </form>`;
 }
@@ -943,11 +943,18 @@ async function renderAccount() {
     btn.disabled = true;
     try {
       if (!consentsOk(e.target)) throw new Error(consentMessage(e.target, "payp.consentMissing"));
-      const r = await api("/api/billing/checkout", { method: "POST", body: { ...planBody(e.target.plan.value), ...consentBody() } });
+      // AUDIT-202: obljubo o kasnejšem prvem plačilu strežnik ob kliku preveri znova (prag je lahko medtem minil).
+      const r = await api("/api/billing/checkout", { method: "POST", body: { ...planBody(e.target.plan.value), ...consentBody(), ...(acc.trial_kept ? { trial_kept: true } : {}) } });
       markCheckout("sub"); // vrnitev v aplikacijo osveži stanje (public/pay-ui.js)
       location.href = r.url;
     } catch (err) {
       btn.disabled = false;
+      if (err.data?.trial_changed) {
+        acc.trial_kept = false;
+        const note = $("#plan-trial");
+        if (note) note.textContent = t("pay.trialNotKept");
+        err.message = t("pay.trialChanged");
+      }
       showError(e.target, err);
     }
   });
