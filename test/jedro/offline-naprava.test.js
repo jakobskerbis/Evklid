@@ -291,6 +291,25 @@ test("AUDIT-229: pozni odgovor starejšega prenosa paketa ne prepiše novejšega
     holdKeys.clear();
     assert.equal((await off.refreshPack(api, 5, "MAT-OS-8")).path, "MAT-OS-8");
     assert.equal(stored(5), "MAT-OS-8");
+    // Nazaj na prejšnjo pot: MAT → FIZ → MAT, vmesni FIZ se shrani, drugi MAT pade, nato pride prvi MAT: ostane MAT
+    // (profil je na MAT), ne FIZ.
+    ls.clear();
+    holdKeys.add("5:MAT-OS-8");
+    const m1 = off.refreshPack(api, 5, "MAT-OS-8");
+    await off.refreshPack(api, 5, "FIZ-OS-8");
+    holdKeys.delete("5:MAT-OS-8");
+    const failing = () => Promise.reject(Object.assign(new Error("x"), { status: 500 }));
+    await off.refreshPack(failing, 5, "MAT-OS-8");
+    held.get("5:MAT-OS-8")();
+    await m1;
+    assert.equal(stored(5), "MAT-OS-8", "zadnja zahtevana pot je MAT");
+    // Svež paket MAT, zadržan prenos FIZ, vrnitev na MAT (brez nove zahteve): pozni FIZ ne prepiše MAT.
+    holdKeys.add("5:FIZ-OS-8");
+    const f1 = off.refreshPack(api, 5, "FIZ-OS-8");
+    assert.equal((await off.refreshPack(api, 5, "MAT-OS-8")).path, "MAT-OS-8");
+    held.get("5:FIZ-OS-8")();
+    await f1;
+    assert.equal(stored(5), "MAT-OS-8", "vrnitev na sveži paket MAT");
   } finally {
     if (nav) Object.defineProperty(globalThis, "navigator", nav);
     else delete globalThis.navigator;

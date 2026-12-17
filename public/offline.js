@@ -86,26 +86,24 @@ export class OfflineError extends Error {
   }
 }
 
-// AUDIT-229: ob menjavi poti med prenosom se prenosa za isti profil prekrivata. Odgovor zahteve, ki se je začela pred
-// že shranjenim novejšim prenosom, ne prepiše novejšega paketa (sicer bi ostale le naloge prejšnje poti).
-let packReq = 0;
-const packSaved = new Map(); // profil → številka zadnjega shranjenega prenosa
+// AUDIT-229: ob menjavi poti med prenosom se prenosa za isti profil prekrivata. Shrani se le odgovor za pot, ki jo profil
+// zadnjo zahteva (tudi če je bila takrat že v svežem paketu); pozni odgovor za prejšnjo pot ne prepiše paketa.
+const packWant = new Map(); // profil → zadnja zahtevana pot
 
 // Prenese nov paket, če je stari starejši od dneva ali za drugo pot.
 export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
+  packWant.set(String(sid), pathKey);
   if (!navigator.onLine) return getPack(sid);
   const old = getPack(sid);
   // Paket iz različice pred PR 786 (enota brez hasUnit) je zastarel tudi, če je mlajši od dneva.
   if (!force && old && old.path === pathKey && Date.now() - Date.parse(old.created) < DAY && !isStalePack(old)) return old;
   const limitAt = Number(read(LIMIT(sid), 0)) || 0;
   if (limitAt && Date.now() - limitAt < LIMIT_MS && Date.now() >= limitAt) return old;
-  const req = ++packReq;
   try {
     const pack = await api(`/api/students/${sid}/offline-pack?path=${encodeURIComponent(pathKey)}`);
-    if (req < (packSaved.get(String(sid)) || 0)) return getPack(sid);
+    if (packWant.get(String(sid)) !== pathKey) return getPack(sid);
     // Če ni prostora (zasebno okno, poln pomnilnik), paket preprosto ni na voljo.
     if (!write(PACK(sid), pack)) return old;
-    packSaved.set(String(sid), req);
     return pack;
   } catch (err) {
     if (err?.status === 429) write(LIMIT(sid), Date.now());
