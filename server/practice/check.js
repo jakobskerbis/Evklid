@@ -225,8 +225,12 @@ function sameValue(ans, v) {
 const PCT_SUFFIX = { "%": 100, "‰": 1000 };
 const ASK_SENTENCE = /\?|^\s*(?:what|how)(?!\p{L})|(?<!\p{L})(?:izračunaj|določi|zapiši|izrazi|podaj|find|calculate|determine|express|give)(?!\p{L})|ज्ञात कीजिए|कितन/iu;
 const PCT_WORD = /odstot|procent|promil|percent|प्रतिशत|%|‰/i;
+// »20 % od 50«, »20 odstotkov«: odstotki v podatkih, ne v tem, po čem se sprašuje (SEM-083)
+const DATA_PCT = /\d(?:[,.]\d+)?(?:\s|\\[,;:! ])*(?:\\?%|‰|(?:odstot|procent|percent|promil)\p{L}*)/giu;
 function asksPercent(text) {
-  const t = String(text || "").replace(/\$[^$]*\$/g, (m) => (/%|‰/.test(m) ? " % " : " "));
+  const t = String(text || "")
+    .replace(/\$[^$]*\$/g, (m) => (/\d(?:\s|\\[,;:! ])*\\?%/.test(m) ? " " : /%|‰/.test(m) ? " % " : " "))
+    .replace(DATA_PCT, " ");
   return t.split(/(?<=[.?!।])\s+/).some((x) => ASK_SENTENCE.test(x) && PCT_WORD.test(x));
 }
 // Naloga izrecno zahteva decimalni zapis (»Vpiši kot decimalno število«).

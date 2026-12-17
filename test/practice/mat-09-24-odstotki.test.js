@@ -73,3 +73,14 @@ test("pregled: vprašanje po odstotkih z ukazom sredi stavka in v hindijščini,
   assert.equal(sodba({ type: "number", value: 0.5 }, dec, "50 %"), "format:chk.decimalForm");
   for (const t of ["Izračunaj $\\dfrac{7}{20}$.", "Izračunaj $7\\,:\\,20$.", "Izračunaj $7 \\mathbin{:} 20$.", "Izračunaj ${7}/{20}$.", "Izračunaj $7 \\div 20$.", "Calculate 0.7 × 0.5."]) assert.equal(sodba({ type: "number", value: 0.35 }, t, "7/20"), "format:chk.quotient", t);
 });
+
+test("SEM-083: odstotek v podatkih ni vprašanje po odstotkih (»20 % od 50« = 10, ne 10 %)", () => {
+  const a = { type: "number", value: 10 };
+  for (const t of ["Izračunaj 20 % od 50.", "Koliko je $20\\,\\%$ od 50?", "Find 20% of 50.", "Izračunaj 20 odstotkov od 50."]) {
+    assert.equal(sodba(a, t, "10"), "correct", t);
+    assert.equal(sodba(a, t, "10 %"), "wrong", t);
+  }
+  // po odstotkih se res sprašuje: »%« ostane oznaka
+  const b = { type: "number", value: 40 };
+  for (const t of ["Koliko odstotkov je 20 od 50?", "Koliko % je 20 od 50?", "Za koliko odstotkov se cena 50 € poveča za 20 €?", "What percent of 50 is 20?"]) assert.equal(sodba(b, t, "40 %"), "correct", t);
+});
