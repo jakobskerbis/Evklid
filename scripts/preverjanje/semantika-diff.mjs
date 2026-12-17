@@ -770,7 +770,7 @@ export async function zazeni({ brezSympy = false, samo = null, primeri = null } 
 // Poročilo v Markdownu
 
 const CELICA = { da: "da", ne: "**NE**", vzdrzan: "vzd.", na: "–" };
-const esc = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+const esc = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " ");
 export function markdown(por) {
   const P = por.povzetek;
   const ids = por.izvedbe.map((i) => i.id);
