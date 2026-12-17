@@ -122,12 +122,6 @@
       "vzrok": "public/preveri-se.js:110 parseAnswerLine (toleranca pol zadnjega mesta, ne zaokroženi podatki)"
     },
     {
-      "primer": "SEM-121",
-      "izvedba": "kalkulator",
-      "razlog": "0.00002 namesto -1: druga vrednost",
-      "vzrok": "public/graph/scisolve.js:1154 plotText (graf dobi 2·10^(−5), vrednost pa bere E kot spremenljivko)"
-    },
-    {
       "primer": "SEM-132",
       "izvedba": "kalkulator",
       "razlog": "∅ namesto x = 1 + 10^(-12): 0 rešitev namesto 1",

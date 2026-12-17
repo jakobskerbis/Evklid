@@ -31,7 +31,8 @@ export function createTools(root, opts) {
   const comma = () => usesComma(opts.locale?.());
   // v orodjih dovolj 8 veljavnih mest (5,0990195 namesto 5,09901951359)
   const num = (v, mode = "auto") => formatNumber(Number.isFinite(v) ? Number(v.toPrecision(8)) : v, { mode, comma: comma() });
-  const insText = (v) => formatNumber(v, { comma: comma() }).text.replace(" · 10^", "E").replace("−", "-");
+  // MAT-12: ×10ⁿ kot »(m·10^(n))«, ne »E«: v Znanstvenem je E lahko shranjena spremenljivka (2E-5 = 2·E − 5)
+  const insText = (v) => formatNumber(v, { comma: comma() }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace(/−/g, "-");
   const subj = () => (TOOL_GROUPS[opts.subject?.()] ? opts.subject() : "MAT");
   // zapomnjeno orodje, če ga ima učenčev predmet; sicer prvo orodje predmeta (izbran je vedno učenčev predmet)
   const mine = (k) => TOOL_GROUPS[subj()].some(([, l]) => l.includes(k));
