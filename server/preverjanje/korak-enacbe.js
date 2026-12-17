@@ -91,7 +91,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
   // »x = 3 in –3«, »x = 3 in (−3)«, »x = 3 in minus 3«, »x = +-3« (42. pregled)
   if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−–]?\s*\(?\s*\d+(?:[.,]\d+)?\s*\)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma|pa)\s+)(?:tudi\s+|še\s+)?(?:\\\(\s*)?\(?\s*(?:[-−–]|minus|plus)?\s*\(?\s*\d|\+\s*\/?\s*[-−–]|[-−–]\s*\/?\s*\+|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga) || dvoumenKoren(t) || dvoumenKoren(naloga)) return null;
   // naloga ali tutor zahteva zaokrožitev (»zaokroži na celo število«): zaokrožen rezultat ni napačen prehod (MAT-15)
-  if (/zaokro|približ|na\s+\d+\s+(?:decimal|mest)|na\s+(?:cel\p{L}*|desetink\p{L}*|stotink\p{L}*)/iu.test(`${naloga} ${tutor}`)) return null;
+  // (tudi v živih jezikih vmesnika: en, de, hr, it, hu)
+  if (/zaokro|približ|≈|cel\p{L}*\s+števil|decimal|mest|enic|desetic|stotic|desetink|stotink|tisočink|round|nearest|approx|rund|ganze?\s*zahl|zaokruž|arrotond|approssim|kerek/iu.test(`${naloga} ${tutor}`)) return null;
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
   const rel = [];
   // ločilo pred zapisom (»,«, »in«, »\n«, »torej« …) ostane v loc

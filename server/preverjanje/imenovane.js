@@ -383,9 +383,22 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
       if (res.st === null || !Number.isFinite(res.st)) return null;
       const izidi = deli.map((d) => primerjajStevilo(d, res.st, res.priblizno));
       // napaka: končni del verige je napačen (vmesni napačni deli: račun ali zapis ostane orodju za račune)
-      if (izidi.at(-1) === false && u.zavrni) return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} = ${fmt(res.st)}`);
       // potrditev le končne oblike (»f(2) = 8 - 4 + 1«, »|a| = √25«, »a5 = 2 · 3^4« niso; 38. pregled)
       const zadnji = deli.at(-1).replace(/\s+/g, "");
+      const zapis = zadnji.replace(/,/g, ".").replace(/√(\d+)/g, "sqrt($1)").replace(/π/g, "pi");
+      if (izidi.at(-1) === false && u.zavrni) {
+        if (!res.priblizno) return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} = ${fmt(res.st)}`);
+        // odvod v točki (MAT-16): zavrnitev le, ko SymPy obe enostranski limiti točno izračuna enako (odvod obstaja) in različno od zapisa;
+        // vrednost v ugotovitvi je SymPy-jeva, ne končna razlika
+        const qs = [];
+        for (const izraz of res.tocno || []) qs.push(await cas("value", [izraz, zapis], { rok }));
+        const pravo = qs[0]?.why;
+        // (»numeric« pri ok: false pomeni le primerjavo s toleranco zapisa; limita sama je točna)
+        if (qs.length === 2 && qs.every((q) => q?.ok === false && q.why === pravo) && /^pravilno je /.test(pravo || "") && !/oo|nan|Limit|AccumBounds|\bI\b/.test(pravo))
+          return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} ${pravo.replace(/^pravilno je /, "= ").replace(/^= (\S+) ≈ \1$/, "= $1")}`);
+        vseCisto = false;
+        continue;
+      }
       const koren = /^-?\d*√(\d+)$/.exec(zadnji);
       const kvFaktor = (n) => { for (let q = 2; q * q <= n; q++) if (n % (q * q) === 0) return true; return false; };
       const gcd = (p, q) => (q ? gcd(q, p % q) : Math.abs(p));
@@ -397,9 +410,8 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
         if (!res.priblizno) return true;
         // le en zapis (»f'(2) = 12«): veriga »12,00001 = 12« bi šla skozi sredinsko toleranco
         if (!res.tocno || deli.length !== 1) return false;
-        const vr = zadnji.replace(/,/g, ".").replace(/√(\d+)/g, "sqrt($1)").replace(/π/g, "pi");
         for (const izraz of res.tocno) {
-          const q = await cas("value", [izraz, vr], { rok });
+          const q = await cas("value", [izraz, zapis], { rok });
           if (!(q?.ok === true && q.how === "symbolic")) return false;
         }
         return true;

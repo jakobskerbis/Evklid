@@ -167,6 +167,14 @@ test("MAT-16: odvod v točki potrdi le točen izračun (limita v SymPy), ne kon�
   assert.equal(await s("x^3", "f'(2) = 12,00001 = 12"), null);
   const ost2 = await imenovane("f''(0) = 2", { naloga: "Dana je funkcija f(x) = x^2 + x*sqrt(x^2)/1000. Izračunaj f''(0).", tutor: "Kaj dobiš?", rok: rok() });
   assert.equal(ost2?.verdict ?? null, null);
+  // zavrnitev le s točno dvostransko limito; brez izmišljene vrednosti, ko odvod ne obstaja (2. pregled MAT)
+  assert.equal(await s("100000000x^3", "f'(0) = 0"), null);
+  assert.equal(await s("x^(1/3)", "f'(0) = 0"), null);
+  const sq = await s("sqrt(x)", "f'(4) = 1");
+  assert.equal(sq?.wrong, true);
+  assert.match(sq.finding, /f'\(4\) = 1\/4/);
+  for (const [f, t] of [["abs(x)", "f''(0) = 0"], ["x^2 + abs(x)", "f''(0) = 2"]])
+    assert.equal((await imenovane(t, { naloga: `Dana je funkcija f(x) = ${f}. Izračunaj f''(0).`, tutor: "Kaj dobiš?", rok: rok() }))?.verdict ?? null, null, f);
   const d2 = await imenovane("f''(1) = 6", { naloga: "Dana je funkcija f(x) = x^3 + 1. Izračunaj f''(1).", tutor: "Kaj dobiš?", rok: rok() });
   assert.equal(d2?.verdict?.wrong, false);
 });

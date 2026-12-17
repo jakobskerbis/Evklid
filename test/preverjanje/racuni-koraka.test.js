@@ -120,3 +120,9 @@ test("MAT-14: zunanji oklepaj okoli kotne funkcije ostane (»(sin 30)^2 = 0,25«
     assert.notEqual(racuniKoraka(t)?.wrong, true, t);
   for (const t of ["(sin 30)^2 = 0,5", "2(sin 30) = 2"]) assert.equal(racuniKoraka(t)?.wrong, true, t);
 });
+
+test("MAT-14: kot kot izraz v oklepaju (»sin(180 - 30)«) brez sodbe, ker branja v stopinjah ne dodamo", () => {
+  for (const t of ["sin(180 - 30) = 0,5", "cos(180 - 60) = -0,5", "sin(90 - 60) = 0,5", "cos(2·60) = -0,5", "tg(180 + 45) = 1", "sin(90/3) = 0,5", "sin(30^2) = 0", "sin((30)) = 0,5"])
+    assert.equal(racuniKoraka(t), null, t);
+  assert.equal(racuniKoraka("sin(180° - 30°) = 0,7")?.wrong, true);
+});

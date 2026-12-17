@@ -132,4 +132,8 @@ test("MAT-15: zaokrožen približek rešitve ni napačen prehod", { skip }, asyn
   // naloga zahteva zaokrožitev na celo število: »x = 3« ni napačen prehod
   assert.equal(await korakEnacbe("3x = 10, x = 3", { naloga: "Reši enačbo 3x + 2 = 12 in rezultat zaokroži na celo število.", tutor: "Kaj dobiš?", rok: rok() }), null);
   assert.equal(await korakEnacbe("3x = 10, x = 3", { naloga: "Reši enačbo 3x + 2 = 12.", tutor: "Zaokroži na celo število. Kaj dobiš?", rok: rok() }), null);
+  for (const [naloga, tutor] of [["Reši enačbo 3x + 2 = 12. Rešitev podaj na najbližje celo število.", "Kaj dobiš?"], ["Reši enačbo 3x + 2 = 12 v celih številih.", "Kaj dobiš?"],
+    ["Reši enačbo 3x + 2 = 12 na enice natančno.", "Kaj dobiš?"], ["Reši enačbo 3x + 2 = 12.", "Zapiši x kot celo število."], ["Solve 3x + 2 = 12 and round to the nearest whole number.", "What do you get?"],
+    ["Löse 3x + 2 = 12 und runde auf ganze Zahlen.", "Was bekommst du?"]])
+    assert.equal(await korakEnacbe("3x = 10, x = 3", { naloga, tutor, rok: rok() }), null, naloga);
 });

@@ -86,6 +86,13 @@ export function racun(del) {
   // presledek med števili (razen tisočic »50 000«): »1 1/2«, »7 8« sta nejasna
   if (/\d\s+\d/.test(s.replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1"))) return null;
   if (/^[*/^·×÷:)]|[+\-−–*/^·×÷:(]$/.test(s.replace(/\s+/g, ""))) return null;
+  // kot kot izraz v oklepaju (»sin(180 - 30)«, »cos(2·60)«, »sin((30))«): branja v stopinjah ne dodamo, brez sodbe,
+  // razen ko je kot izrecno v radianih (π) ali so vsa števila v stopinjah (MAT-14)
+  for (const m of s.matchAll(/(?:sin|cos|tan|tg|ctg|cot)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)) {
+    const plain = /^\s*\d+(?:[.,]\d+)?\s*°?\s*$/.test(m[1]);
+    const brezStopinj = /\d+(?:[.,]\d+)?(?![\d.,])(?!\s*°)/.test(m[1]);
+    if (!plain && !/π|pi/.test(m[1]) && brezStopinj) return null;
+  }
   const vrednosti = branja(s);
   if (!vrednosti.length) return null;
   return { s, u, ut, vrednosti, gol: !OPERACIJA.test(s), dec: /\d[.,]\d/.test(s) };
