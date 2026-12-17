@@ -1,5 +1,5 @@
 import { exactPiecewiseEquation, minDecOf } from "./intervali-enacbe.js";
-import { naPraviStrani, xfTex } from "./tocne-resitve.js";
+import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -791,10 +791,9 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
       const q = quadraticExact(poly, v, comma, pr.ex);
       if (q) return { kind: "solve", v, roots: q.roots, complex: q.complex || [], exact: q.tex, poly };
     }
-    // točne rešitve brez zaokroževanja; približne le na ~ulp (1,0000000001 ni 1)
-    const tight = (x) => (Math.abs(x - Math.round(x)) <= 1e-13 * Math.max(1, Math.abs(x)) ? Math.round(x) : Math.abs(x) < 1e-15 ? 0 : x);
+    const { tight, obPolu } = brezPola(F); // točne rešitve brez zaokroževanja (1,0000000001 ni 1), ne na pol (AUDIT-190)
     const real = pr.filter((r) => r.im === 0);
-    const roots = real.map((r) => (r.xf ? naPraviStrani(r.xf, r.re, F) : r.exact || r.ver ? r.re : tight(r.re))); // preverjeno ne zaokrožamo; xf: ne na pol (AUDIT-190)
+    const roots = real.map((r) => (r.xf ? naPraviStrani(r.xf, r.re, F) : obPolu(r.exact || r.ver ? r.re : tight(r.re)))); // preverjeno ne zaokrožamo
     // imaginarni del iz točne poti ne zaokrožamo na 0 (x² + 10⁻³⁰ = 0: ±10⁻¹⁵ i)
     const complex = pr.filter((r) => r.im !== 0).map((r) => (r.ver ? [r.re, r.im] : [tight(r.re), pr.exactAll ? r.im : tight(r.im)]));
     // rex: točno racionalna; forms: potrjena oblika ±ᵏ√(p/q) (za zapis z »=« namesto »≈«)
@@ -886,8 +885,8 @@ function radicalTex(k, p, q, neg) {
 }
 // »= točna oblika ≈ decimalno«, »= decimalno« ali »≈ decimalno« (x³ = 2: x = ∛2 ≈ 1,259921; 2^x = 5: x ≈ 2,321928)
 function rootTex(x, rex, form, comma, mode, dec, noPi = false, xf = null) {
-  const xt = !form && xf && xfTex(xf, comma); // AUDIT-190: 10⁻¹⁶, 1000 + 10⁻³⁰, √(4 + 10⁻¹³) namesto »≈ 0«, »≈ 2«
-  // točne oblike ne znamo zapisati: ne »= 0«; zelo majhna vrednost z veljavnimi mesti (1,428571·10⁻³¹), ne »≈ 0«
+  // AUDIT-190: 10⁻¹⁶, 1000 + 10⁻³⁰, √(4 + 10⁻¹³) namesto »≈ 0«, »≈ 2«; brez točne oblike ne »= 0«, drobno z veljavnimi mesti
+  const xt = !form && xf && xfTex(xf, comma);
   const xd = xf && x !== 0 && Math.abs(x) < 1e-3 ? decTex(x, comma, mode, Math.max(dec, 7)) : xf && decTex(x, comma, mode, dec);
   if (!form && xf && !xt) return `\\approx ${xd}`;
   if (xt) return xt.tocna ? `= ${xt.tex}` : `= ${xt.tex} \\approx ${xd}`;

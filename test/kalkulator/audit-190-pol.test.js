@@ -57,7 +57,8 @@ test("AUDIT-190 pregled: π, velike potence, bližnja korena, drobne rešitve, z
   assert.equal(T("x^2-2x+1=2*10^(-40)"), "x_{1} = 1 - \\sqrt{2\\cdot 10^{-40}} \\approx 1,\\quad x_{2} = 1 + \\sqrt{2\\cdot 10^{-40}} \\approx 1");
   assert.deepEqual(R("1/(x-1)^2=5*10^39"), [0.9999999999999999, 1.0000000000000002]);
   // brez zapisa točne oblike nikoli »= 0«, drobna vrednost z veljavnimi mesti
-  assert.equal(T("7x = 10^(-30)"), "x \\approx 1{,}428571\\cdot 10^{-31}");
+  assert.equal(T("7x = 10^(-30)"), "x = \\frac{1}{7}\\cdot 10^{-30} \\approx 1{,}428571\\cdot 10^{-31}");
+  assert.equal(T("x^2 = 3/7*10^(-40)"), "x_{1} = -\\sqrt{\\frac{3}{7}\\cdot 10^{-40}} \\approx -6{,}546537\\cdot 10^{-21},\\quad x_{2} = \\sqrt{\\frac{3}{7}\\cdot 10^{-40}} \\approx 6{,}546537\\cdot 10^{-21}");
   assert.equal(T("1/x^2=2*10^40"), "x_{1} = -\\sqrt{5\\cdot 10^{-41}} \\approx -7{,}071068\\cdot 10^{-21},\\quad x_{2} = \\sqrt{5\\cdot 10^{-41}} \\approx 7{,}071068\\cdot 10^{-21}");
   // zapis: kratek vnos ostane, zrcalni primer 1000 − 10⁻³⁰, cela števila brez presledkov, 0,000001, (1 ± √17)/2
   assert.equal(T("(x-2,00000000001)^2=0"), "x_{1,2} = 2{,}00000000001\\;(\\text{dvojna rešitev})");
@@ -68,6 +69,17 @@ test("AUDIT-190 pregled: π, velike potence, bližnja korena, drobne rešitve, z
   assert.equal(T("1/x=1000000"), "x = 0{,}000001");
   assert.equal(T("x/(x^2-4)=1"), "x_{1} = \\frac{1 - \\sqrt{17}}{2} \\approx -1{,}561553,\\quad x_{2} = \\frac{1 + \\sqrt{17}}{2} \\approx 2{,}561553");
   assert.equal(T("x^2-10^20x+1=0"), "x_{1} \\approx 1\\cdot 10^{-20},\\quad x_{2} \\approx 1\\cdot 10^{20}");
+  // drugi pregled: hitro pri 10⁶⁰ (bSqrt), nikoli »≈ pol«, kratka točna oblika odmika
+  const t0 = Date.now();
+  for (const a of [1, 4, 9]) {
+    const x = R(`1/(x^2-${a})=10^60`)[1];
+    assert.ok(x > Math.sqrt(a) && Number.isFinite(1 / (x * x - a)), `x²−${a}: ${x}`);
+  }
+  assert.ok(Date.now() - t0 < 5000, `${Date.now() - t0} ms`);
+  assert.equal(T("1/(x^4-16)=10^20"), "x_{1} \\approx -2{,}0000000000000004,\\quad x_{2} \\approx 2{,}0000000000000004,\\quad x_{3} \\approx -2i,\\quad x_{4} \\approx 2i");
+  assert.equal(T("y/(y-1)=10^16"), "y = 1 + \\frac{1}{9999999999999999} \\approx 1{,}0000000000000002");
+  assert.equal(T("1/(3x-1)=10^20"), "x = \\frac{1}{3} + \\frac{1}{3}\\cdot 10^{-20} \\approx 0{,}333333");
+  assert.equal(T("1/((x-1)(x-2))=10^20"), "x_{1} = \\frac{3}{2} - \\sqrt{0{,}25 + 1\\cdot 10^{-20}} \\approx 0{,}9999999999999999,\\quad x_{2} = \\frac{3}{2} + \\sqrt{0{,}25 + 1\\cdot 10^{-20}} \\approx 2{,}0000000000000004");
 });
 
 const require = createRequire(import.meta.url);
@@ -112,4 +124,16 @@ test("AUDIT-190: zgodovina po ponovnem nalaganju ohrani točen zapis", { skip: p
   await page.reload();
   await page.waitForFunction(() => window.ready);
   assert.deepEqual(await zapisi(), prej);
+  // drugi pregled: Ans po rešitvi ob polu je približek (ne »Ans = 1000«), račun z njim »≈« (tudi po ponovnem nalaganju)
+  const cip = () => page.$eval(".sc-ans annotation", (a) => a.textContent);
+  assert.equal(await cip(), "\\mathrm{Ans} \\approx 1000{,}000001");
+  await page.fill(".sc-input", "1/(x-1000)=10^30");
+  await page.press(".sc-input", "Enter");
+  assert.equal(await cip(), "\\mathrm{Ans} \\approx 1000{,}0000000000001");
+  await page.fill(".sc-input", "1/(Ans-1000)");
+  await page.press(".sc-input", "Enter");
+  assert.match((await zapisi()).at(-1), /^\\approx /);
+  await page.fill(".sc-input", "2+3");
+  await page.press(".sc-input", "Enter");
+  assert.equal(await cip(), "\\mathrm{Ans} = 5");
 });

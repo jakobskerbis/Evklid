@@ -86,12 +86,12 @@ export function exactPiecewiseEquation(terms, v, scope) {
   }
 }
 
-// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana
+// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana (do 16: 2,0000000000000004)
 export function minDecOf(F, roots) {
   let minDec = 0;
   for (const x of roots) {
     let k = 6;
-    while (k < 15 && Math.abs(x) >= 1e-3 && !Number.isFinite(F(Number(x.toFixed(k))))) k++;
+    while (k < 17 && Math.abs(x) >= 1e-3 && !Number.isFinite(F(Number(x.toFixed(k))))) k++;
     if (k > 6) minDec = Math.max(minDec, k);
   }
   return minDec;

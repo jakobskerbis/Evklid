@@ -283,9 +283,9 @@ const primB = (p) => {
 // ⌊√n⌋ za n ≥ 0 (Newton v BigInt)
 const bSqrt = (n) => {
   if (n < 2n) return n;
-  let x = BigInt(Math.floor(Math.sqrt(Number(n))));
-  while (x * x > n) x = (x + n / x) / 2n;
-  while ((x + 1n) * (x + 1n) <= n) x++;
+  // začetek nad √n iz bitne dolžine, nato Newton navzdol (Math.sqrt pri n ~ 10¹²⁰ odstopa za ~10⁴⁴: korakanje po 1)
+  let x = 1n << BigInt((n.toString(2).length >> 1) + 1);
+  for (let y = (x + n / x) >> 1n; y < x; y = (x + n / x) >> 1n) x = y;
   return x;
 };
 const derivB = (p) => (p.length < 2 ? [0n] : p.slice(1).map((x, i) => x * BigInt(i + 1)));

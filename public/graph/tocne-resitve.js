@@ -90,6 +90,22 @@ export function naPraviStrani(xf, x, F) {
   return ok(y) ? y : x;
 }
 
+// zaokrožitev rešitve brez točne oblike (AUDIT-190): na celo število le, če tam F obstaja (1/(x⁴ − 16) = 10²⁰ ni
+// »x = 2«); double na polu → sosednji double z manjšim |F|
+export function brezPola(F) {
+  const ok = (t) => {
+    try {
+      return Number.isFinite(F(t));
+    } catch {
+      return false;
+    }
+  };
+  const tight = (x, t = Math.round(x)) =>
+    Math.abs(x - t) <= 1e-13 * Math.max(1, Math.abs(x)) && ok(t) ? t : Math.abs(x) < 1e-15 && ok(0) ? 0 : x;
+  const obPolu = (x) => (ok(x) ? x : ([sosednji(x, -1), sosednji(x, 1)].filter(ok).sort((a, b) => Math.abs(F(a)) - Math.abs(F(b)))[0] ?? x));
+  return { tight, obPolu };
+}
+
 // ---------- zapis ----------
 // cela števila kot doslej: do 15 mest brez presledkov (2400000), večja s presledki (kot pri 2⁶⁰)
 const cela = (n) => (String(n).length > 15 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : String(n));
@@ -130,10 +146,34 @@ function koncni(a, q, comma) {
   // ali devetk: 1000 − 10⁻³⁰ (999,99…9); krajše ostane decimalno kot vpisano (2,00000000001)
   const dolga = (z, n) => z >= 12 || (z >= 10 && n > 15);
   if (dolga(d.v, String(cel).length + d.t.length)) return `${cela(cel)} + ${potenca(d.sig, -(d.v + 1), comma)}`;
+  // kratek začetek decimalk, nato dolga vrsta ničel: 0,25 + 10⁻²⁰ (namesto 0,25000000000000000001)
+  const g = d.t.match(/^(\d{1,6}?)(0+)([1-9]\d*)$/);
+  if (g && dolga(g[2].length, String(cel).length + d.t.length))
+    return `${vejica(`${cela(cel)}.${g[1]}`, comma)} + ${potenca(g[3].replace(/0+$/, ""), -(g[1].length + g[2].length + 1), comma)}`;
   const c = decimalke(String(K - frac).padStart(k, "0"));
   if (c && dolga(c.v, String(cel + 1n).length + c.t.length)) return `${cela(cel + 1n)} - ${potenca(c.sig, -(c.v + 1), comma)}`;
   const mest = String(cel).length + d.t.length;
   return mest <= 40 ? vejica(`${cela(cel)}.${d.t}`, comma) : null;
+}
+// a/q (a > 0) kot kratek del + odmik, ki ga double ne zapiše (≥ 15 mest): 1/3 + 1/3·10⁻²⁰, 1 + 1/9999999999999999;
+// vpisane decimalke (3x − 1,000000000001: odmik 10⁻¹²) ostanejo »≈« (pregled #993)
+function razcep(a, q) {
+  let k = 0n;
+  let K = 1n;
+  while (q % (K * 10n) === 0n) [k, K] = [k + 1n, K * 10n];
+  const m = q / K;
+  const A = a / K;
+  const B = a % K;
+  if (k >= 15n && m <= 1000n && B && B < 1000000n && A <= 10n ** 12n) {
+    const prvi = A === 0n ? "" : ratTex(A, m, false);
+    const b = ulomek(B, m);
+    const odmik = `${b.q === 1n ? b.p : `\\frac{${b.p}}{${b.q}}`}\\cdot 10^{-${k}}`;
+    return prvi ? `${prvi} + ${odmik}` : odmik;
+  }
+  const cel = a / q;
+  const ost = a % q;
+  if (cel > 0n && ost < 1000000n && q > ost * 10n ** 15n && String(q).length <= 24) return `${cela(cel)} + \\frac{${ost}}{${q}}`;
+  return null;
 }
 // TeX racionalnega števila – null, če zapis ne bi bil kratek
 export function ratTex(p, q, comma = true) {
@@ -141,7 +181,7 @@ export function ratTex(p, q, comma = true) {
   const a = abs(f.p);
   // kratek ulomek kot doslej (exactTex: \frac{1}{10} ≈ 0,1); sicer končna decimalka brez izgube (1000,000001, 10⁻¹⁶)
   // dolg ulomek iz vpisanih decimalk (1000000000001/3000000000000) ne: le »≈« (pregled #993)
-  const t = f.q > 1n && f.q <= 1000n && a <= 10n ** 12n ? `\\frac{${a}}{${f.q}}` : koncni(a, f.q, comma);
+  const t = f.q > 1n && f.q <= 1000n && a <= 10n ** 12n ? `\\frac{${a}}{${f.q}}` : koncni(a, f.q, comma) ?? razcep(a, f.q);
   if (t === null) return null;
   if (f.p >= 0n) return t;
   return `-${t.replace(/ ([+-]) /, (_, z) => (z === "+" ? " - " : " + "))}`;

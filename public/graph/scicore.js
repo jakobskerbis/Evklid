@@ -725,6 +725,8 @@ function evaluatePlain(text, env = {}) {
       const s = exactTex(value) ? (f ? [BigInt(f.p), BigInt(f.q)] : null) : shownRational(value);
       if (!s || s[0] * d !== n * s[1]) est = true;
     }
+    // Ans je približek rešitve (1000 + 10⁻³⁰ kot double 1000,0000000000001): račun z njim ni »=« (AUDIT-190)
+    if (!est && env.ansPribl && ANS_RE.test(String(text ?? ""))) est = true;
     if (est) Object.assign(out, { approx: true, est: true });
     if (precision) out.precision = true;
     // Celo število nad 2⁵³ ima v plavajoči vejici le ~16 mest (AUDIT-050): nCr(100; 50) = 1,0089…·10²⁹ ni »=«.
