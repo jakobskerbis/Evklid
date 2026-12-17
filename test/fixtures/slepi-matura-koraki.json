@@ -1,0 +1,3961 @@
+{
+ "opis": "Slepi evalvacijski nabor: 326 novih večkoračnih korakov dijakov iz splošne mature (matematika, osnovna in višja raven) v slovenščini. Vsak primer ima nalogo, dosedanji pogovor (konča se z vprašanjem tutorja), naslednji korak dijaka in oznako, ali je korak pravilen. Oznake so izračunane neodvisno od preverjevalnika aplikacije (sympy).",
+ "primeri": [
+  {
+   "id": "alg-kv-diskriminanta",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo x^2 - 5x + 6 = 0",
+   "pogovor": [
+    "Uporabi formulo za rešitve kvadratne enačbe. Najprej izračunaj diskriminanto $D = b^2 - 4ac$. Koliko je?"
+   ],
+   "ucenec": "D = 25 - 24 = 1",
+   "pravilen": true,
+   "zakaj": "D = (-5)^2 - 4·1·6 = 1."
+  },
+  {
+   "id": "alg-kv-resitvi",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "reši x^2-5x+6=0",
+   "pogovor": [
+    "Izračunaj diskriminanto.",
+    "D = 1",
+    "Prav. Zdaj zapiši obe rešitvi."
+   ],
+   "ucenec": "x1 = 3, x2 = 2",
+   "pravilen": true,
+   "zakaj": "x = (5 ± 1)/2, torej 3 in 2."
+  },
+  {
+   "id": "alg-razlika-kvadratov",
+   "vrsta": "formula",
+   "podrocje": "algebra",
+   "naloga": "Razstavi 9x^2 - 16",
+   "pogovor": [
+    "Kateri obrazec za razcep tu prepoznaš? Zapiši razcep."
+   ],
+   "ucenec": "(3x - 4)^2",
+   "pravilen": false,
+   "zakaj": "Razlika kvadratov: 9x^2 - 16 = (3x - 4)(3x + 4)."
+  },
+  {
+   "id": "alg-kvadrat-dvoclenika",
+   "vrsta": "formula",
+   "podrocje": "algebra",
+   "naloga": "Poenostavi (2a - 3)^2",
+   "pogovor": [
+    "Uporabi obrazec za kvadrat razlike. Kaj dobiš?"
+   ],
+   "ucenec": "4a² − 9",
+   "pravilen": false,
+   "zakaj": "(2a - 3)^2 = 4a^2 - 12a + 9; manjka dvojni produkt."
+  },
+  {
+   "id": "alg-minus-pred-oklepajem",
+   "vrsta": "predznak",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo 3(x - 2) - (2x - 5) = 4",
+   "pogovor": [
+    "Najprej odpravi oklepaje. Kaj dobiš na levi strani?"
+   ],
+   "ucenec": "3x - 6 - 2x - 5 = 4",
+   "pravilen": false,
+   "zakaj": "-(2x - 5) = -2x + 5; pravilno 3x - 6 - 2x + 5 = 4, x = 5."
+  },
+  {
+   "id": "alg-ulomki-mnozenje",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo x/2 - (x - 1)/3 = 2",
+   "pogovor": [
+    "Odpravi ulomke. S katerim številom pomnožiš?",
+    "s 6",
+    "Tako je. Zapiši enačbo po množenju s $6$."
+   ],
+   "ucenec": "3x - 2(x - 1) = 12",
+   "pravilen": true,
+   "zakaj": "6·x/2 = 3x, 6·(x-1)/3 = 2(x-1), 6·2 = 12."
+  },
+  {
+   "id": "alg-ulomki-koncno",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo x/2 - (x - 1)/3 = 2",
+   "pogovor": [
+    "Pomnoži s 6.",
+    "3x - 2(x - 1) = 12",
+    "Prav. Dokončaj."
+   ],
+   "ucenec": "3x - 2x + 2 = 12, torej x = 10",
+   "pravilen": true,
+   "zakaj": "x + 2 = 12, x = 10."
+  },
+  {
+   "id": "alg-ulomki-predznak",
+   "vrsta": "predznak",
+   "podrocje": "algebra",
+   "naloga": "x/2 - (x-1)/3 = 2 reši",
+   "pogovor": [
+    "Pomnoži obe strani s $6$ in reši.",
+    "3x - 2(x - 1) = 12",
+    "Dobro. Kaj dobiš, ko odpraviš oklepaj?"
+   ],
+   "ucenec": "3x - 2x - 2 = 12, x = 14",
+   "pravilen": false,
+   "zakaj": "-2(x - 1) = -2x + 2, zato x + 2 = 12 in x = 10."
+  },
+  {
+   "id": "alg-neenacba-obrat",
+   "vrsta": "predznak",
+   "podrocje": "algebra",
+   "naloga": "Reši neenačbo -2x + 3 > 7",
+   "pogovor": [
+    "Prenesi $3$ na desno stran.",
+    "-2x > 4",
+    "Prav. Kaj sledi za $x$?"
+   ],
+   "ucenec": "x > -2",
+   "pravilen": false,
+   "zakaj": "Pri deljenju z negativnim številom se znak obrne: x < -2."
+  },
+  {
+   "id": "alg-neenacba-pravilna",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Reši neenačbo 5 - 3x ≤ 11",
+   "pogovor": [
+    "Osami člen z $x$. Kaj dobiš in kaj sledi za $x$?"
+   ],
+   "ucenec": "−3x ≤ 6, torej x ≥ −2",
+   "pravilen": true,
+   "zakaj": "Deljenje z -3 obrne znak: x ≥ -2."
+  },
+  {
+   "id": "alg-sistem-sestevanje",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Reši sistem: x + y = 7, 2x - y = 5",
+   "pogovor": [
+    "Enačbi seštej. Kaj dobiš?"
+   ],
+   "ucenec": "3x = 12, x = 4",
+   "pravilen": true,
+   "zakaj": "Seštevek: 3x = 12, x = 4."
+  },
+  {
+   "id": "alg-sistem-y-predznak",
+   "vrsta": "predznak",
+   "podrocje": "algebra",
+   "naloga": "Reši sistem: x + y = 7, 2x - y = 5",
+   "pogovor": [
+    "Seštej enačbi.",
+    "3x = 12, x = 4",
+    "Prav. Vstavi $x = 4$ v drugo enačbo in izračunaj $y$."
+   ],
+   "ucenec": "8 - y = 5, y = -3",
+   "pravilen": false,
+   "zakaj": "8 - y = 5 da y = 3."
+  },
+  {
+   "id": "alg-pozabljena-nicla",
+   "vrsta": "delni",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo x^2 = 3x",
+   "pogovor": [
+    "Kako bi rešil to enačbo? Zapiši vse rešitve."
+   ],
+   "ucenec": "delim z x in dobim x = 3",
+   "pravilen": false,
+   "zakaj": "Z x ne smemo deliti; x(x - 3) = 0 da x = 0 ali x = 3."
+  },
+  {
+   "id": "alg-manjka-plusminus",
+   "vrsta": "delni",
+   "podrocje": "algebra",
+   "naloga": "Reši x^2 = 49",
+   "pogovor": [
+    "Kaj so rešitve te enačbe?"
+   ],
+   "ucenec": "x = 7",
+   "pravilen": false,
+   "zakaj": "Rešitvi sta dve: x = 7 in x = -7."
+  },
+  {
+   "id": "alg-potenca-potence",
+   "vrsta": "formula",
+   "podrocje": "algebra",
+   "naloga": "Poenostavi (a^3)^4 · a^2",
+   "pogovor": [
+    "Kako potenciramo potenco? Koliko je $(a^3)^4$ in nato celoten izraz?"
+   ],
+   "ucenec": "a^7 · a^2 = a^9",
+   "pravilen": false,
+   "zakaj": "(a^3)^4 = a^12, skupaj a^14."
+  },
+  {
+   "id": "alg-potence-ulomek",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Poenostavi (2x^3)^2 / (4x^5), x ≠ 0",
+   "pogovor": [
+    "Najprej kvadriraj števec. Kaj dobiš in koliko je ulomek?"
+   ],
+   "ucenec": "4x^6/(4x^5) = x",
+   "pravilen": true,
+   "zakaj": "(2x^3)^2 = 4x^6, deljeno s 4x^5 je x."
+  },
+  {
+   "id": "alg-racionalizacija",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Racionaliziraj imenovalec: 6/√3",
+   "pogovor": [
+    "Ulomek razširi s $\\sqrt{3}$. Kaj dobiš?"
+   ],
+   "ucenec": "6√3/3 = 2√3",
+   "pravilen": true,
+   "zakaj": "6/√3 = 6√3/3 = 2√3."
+  },
+  {
+   "id": "alg-koren-vsote",
+   "vrsta": "formula",
+   "podrocje": "algebra",
+   "naloga": "Izračunaj √(9 + 16)",
+   "pogovor": [
+    "Kako bi izračunal ta koren?"
+   ],
+   "ucenec": "√9 + √16 = 3 + 4 = 7",
+   "pravilen": false,
+   "zakaj": "Koren vsote ni vsota korenov: √25 = 5."
+  },
+  {
+   "id": "alg-razcep-trinoma",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Razstavi x^2 + x - 12",
+   "pogovor": [
+    "Poišči dve števili, ki imata produkt $-12$ in vsoto $1$. Zapiši razcep."
+   ],
+   "ucenec": "(x + 4)(x − 3)",
+   "pravilen": true,
+   "zakaj": "4·(-3) = -12, 4 + (-3) = 1."
+  },
+  {
+   "id": "alg-razcep-trinoma-predznak",
+   "vrsta": "predznak",
+   "podrocje": "algebra",
+   "naloga": "Razstavi x^2 - x - 12",
+   "pogovor": [
+    "Katera števila imata produkt $-12$ in vsoto $-1$? Zapiši razcep."
+   ],
+   "ucenec": "(x - 3)(x + 4)",
+   "pravilen": false,
+   "zakaj": "(x - 3)(x + 4) = x^2 + x - 12; pravilno (x - 4)(x + 3)."
+  },
+  {
+   "id": "alg-vieta-vsota",
+   "vrsta": "vprasanje",
+   "podrocje": "algebra",
+   "naloga": "Za enačbo x^2 - 7x + 10 = 0 brez reševanja določi vsoto rešitev.",
+   "pogovor": [
+    "Kaj pove Vietovo pravilo o vsoti rešitev $x_1 + x_2$?"
+   ],
+   "ucenec": "a je vsota 7?",
+   "pravilen": true,
+   "zakaj": "x1 + x2 = -b/a = 7."
+  },
+  {
+   "id": "alg-vieta-produkt",
+   "vrsta": "vprasanje",
+   "podrocje": "algebra",
+   "naloga": "Za enačbo x^2 - 7x + 10 = 0 brez reševanja določi vsoto in produkt rešitev.",
+   "pogovor": [
+    "Kaj pove Vietovo pravilo o vsoti rešitev?",
+    "vsota je 7",
+    "Prav. Kaj pa produkt $x_1 x_2$?"
+   ],
+   "ucenec": "produkt je -10, kajne?",
+   "pravilen": false,
+   "zakaj": "x1·x2 = c/a = 10."
+  },
+  {
+   "id": "alg-okrajsaj-ulomek",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Okrajšaj (x^2 - 4)/(x^2 + 4x + 4)",
+   "pogovor": [
+    "Razstavi števec in imenovalec. Kaj ostane po krajšanju?"
+   ],
+   "ucenec": "(x-2)(x+2)/(x+2)^2 = (x-2)/(x+2)",
+   "pravilen": true,
+   "zakaj": "Okrajšamo (x + 2): (x - 2)/(x + 2)."
+  },
+  {
+   "id": "alg-okrajsaj-napacno",
+   "vrsta": "racun",
+   "podrocje": "algebra",
+   "naloga": "Okrajšaj (x^2 - 9)/(x - 3)",
+   "pogovor": [
+    "Razstavi števec. Kaj dobiš po krajšanju?"
+   ],
+   "ucenec": "x - 3",
+   "pravilen": false,
+   "zakaj": "x^2 - 9 = (x - 3)(x + 3), po krajšanju x + 3."
+  },
+  {
+   "id": "alg-zaporedna-stevila",
+   "vrsta": "vecstopenjski",
+   "podrocje": "algebra",
+   "naloga": "Vsota treh zaporednih naravnih števil je 72. Katera so?",
+   "pogovor": [
+    "Označi najmanjše število z $n$ in zapiši enačbo ter jo reši."
+   ],
+   "ucenec": "n + n+1 + n+2 = 72\n3n + 3 = 72, 3n = 75, n = 25",
+   "pravilen": false,
+   "zakaj": "3n = 72 - 3 = 69, n = 23; števila 23, 24, 25."
+  },
+  {
+   "id": "alg-zaporedna-soda",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Vsota dveh zaporednih sodih števil je 46. Kateri sta?",
+   "pogovor": [
+    "Zapiši enačbo in jo reši."
+   ],
+   "ucenec": "n + (n + 2) = 46, 2n = 44, n = 22, števili sta 22 in 24",
+   "pravilen": true,
+   "zakaj": "22 + 24 = 46."
+  },
+  {
+   "id": "alg-absolutna-ena",
+   "vrsta": "delni",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo |2x - 1| = 5",
+   "pogovor": [
+    "Kaj velja za izraz v absolutni vrednosti? Zapiši rešitve."
+   ],
+   "ucenec": "2x - 1 = 5, x = 3",
+   "pravilen": false,
+   "zakaj": "Manjka primer 2x - 1 = -5, x = -2; rešitvi 3 in -2."
+  },
+  {
+   "id": "alg-absolutna-negativna",
+   "vrsta": "besedilo",
+   "podrocje": "algebra",
+   "naloga": "Reši enačbo |x + 2| = -3",
+   "pogovor": [
+    "Koliko rešitev ima ta enačba?"
+   ],
+   "ucenec": "nobene, ker absolutna vrednost ne more biti negativna",
+   "pravilen": true,
+   "zakaj": "|x + 2| ≥ 0, zato rešitev ni."
+  },
+  {
+   "id": "alg-kvadratna-brez-realnih",
+   "vrsta": "besedilo",
+   "podrocje": "algebra",
+   "naloga": "Koliko realnih rešitev ima enačba x^2 + 4 = 0?",
+   "pogovor": [
+    "Premisli, kakšen je lahko $x^2$. Koliko rešitev ima enačba?"
+   ],
+   "ucenec": "dve, ker je kvadratna enačba",
+   "pravilen": false,
+   "zakaj": "x^2 = -4 nima realnih rešitev (D = -16 < 0)."
+  },
+  {
+   "id": "alg-kompleksni-produkt",
+   "vrsta": "pravilen",
+   "podrocje": "algebra",
+   "naloga": "Izračunaj (2 + 3i)(1 - i)",
+   "pogovor": [
+    "Zmnoži člen s členom in upoštevaj $i^2 = -1$."
+   ],
+   "ucenec": "2 - 2i + 3i - 3i² = 2 + i + 3 = 5 + i",
+   "pravilen": true,
+   "zakaj": "(2 + 3i)(1 - i) = 5 + i."
+  },
+  {
+   "id": "alg-kompleksna-absolutna",
+   "vrsta": "formula",
+   "podrocje": "algebra",
+   "naloga": "Izračunaj |3 - 4i|",
+   "pogovor": [
+    "Kako izračunamo absolutno vrednost kompleksnega števila?"
+   ],
+   "ucenec": "|z| = √(16 − 9) = √7",
+   "pravilen": false,
+   "zakaj": "|a + bi| = √(a^2 + b^2) = √(9 + 16) = 5."
+  },
+  {
+   "id": "alg-hitrost-enote",
+   "vrsta": "enote",
+   "podrocje": "algebra",
+   "naloga": "Avto prevozi 15 km v 12 minutah. Kolikšna je njegova povprečna hitrost v km/h?",
+   "pogovor": [
+    "Kako izračunaš hitrost? Pazi na enote."
+   ],
+   "ucenec": "v = 15/12 = 1,25 km/h",
+   "pravilen": false,
+   "zakaj": "12 min = 0,2 h, v = 15 km / 0,2 h = 75 km/h."
+  },
+  {
+   "id": "alg-ulomki-sestevanje",
+   "vrsta": "racun",
+   "podrocje": "algebra",
+   "naloga": "Izračunaj 2/3 + 3/4",
+   "pogovor": [
+    "Poišči skupni imenovalec in seštej."
+   ],
+   "ucenec": "5/7",
+   "pravilen": false,
+   "zakaj": "2/3 + 3/4 = 8/12 + 9/12 = 17/12."
+  },
+  {
+   "id": "fun-smerni-koef",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Zapiši enačbo premice skozi A(1, 3) in B(4, 9).",
+   "pogovor": [
+    "Najprej izračunaj smerni koeficient $k$."
+   ],
+   "ucenec": "k = (9-3)/(4-1) = 6/3 = 2",
+   "pravilen": true,
+   "zakaj": "k = 6/3 = 2."
+  },
+  {
+   "id": "fun-zacetna-vrednost",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Zapiši enačbo premice skozi A(1, 3) in B(4, 9).",
+   "pogovor": [
+    "Izračunaj smerni koeficient.",
+    "k = 2",
+    "Prav. Zdaj določi še $n$ in zapiši enačbo premice."
+   ],
+   "ucenec": "3 = 2·1 + n, n = 1, y = 2x + 1",
+   "pravilen": true,
+   "zakaj": "y = 2x + 1 gre skozi (1, 3) in (4, 9)."
+  },
+  {
+   "id": "fun-smerni-koef-obrnjen",
+   "vrsta": "formula",
+   "podrocje": "funkcije",
+   "naloga": "Premica gre skozi točki A(2, 5) in B(6, 3). Določi njen smerni koeficient.",
+   "pogovor": [
+    "Po kateri formuli izračunaš $k$? Koliko je?"
+   ],
+   "ucenec": "k = (6 - 2)/(3 - 5) = -2",
+   "pravilen": false,
+   "zakaj": "k = (y2 - y1)/(x2 - x1) = (3 - 5)/(6 - 2) = -1/2."
+  },
+  {
+   "id": "fun-nicla-linearne",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Določi ničlo funkcije f(x) = 3x - 12",
+   "pogovor": [
+    "Kdaj je vrednost funkcije enaka nič? Izračunaj ničlo."
+   ],
+   "ucenec": "x = 4",
+   "pravilen": true,
+   "zakaj": "3x - 12 = 0 da x = 4."
+  },
+  {
+   "id": "fun-presecisce-y",
+   "vrsta": "formula",
+   "podrocje": "funkcije",
+   "naloga": "Določi presečišče grafa f(x) = -2x + 6 z osjo y.",
+   "pogovor": [
+    "Katero koordinato poznaš za točko na osi $y$? Zapiši presečišče."
+   ],
+   "ucenec": "(3, 0)",
+   "pravilen": false,
+   "zakaj": "Na osi y je x = 0: presečišče je (0, 6); (3, 0) je ničla."
+  },
+  {
+   "id": "fun-teme",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Določi teme parabole f(x) = x^2 - 6x + 5",
+   "pogovor": [
+    "Uporabi $p = -\\frac{b}{2a}$ in $q = f(p)$."
+   ],
+   "ucenec": "p = 6/2 = 3, q = f(3) = 9 − 18 + 5 = −4, T(3, −4)",
+   "pravilen": true,
+   "zakaj": "p = 3, q = -4."
+  },
+  {
+   "id": "fun-teme-predznak",
+   "vrsta": "predznak",
+   "podrocje": "funkcije",
+   "naloga": "Določi teme parabole f(x) = 2x^2 + 8x + 3",
+   "pogovor": [
+    "Izračunaj najprej prvo koordinato temena $p$."
+   ],
+   "ucenec": "p = -b/(2a) = 8/4 = 2",
+   "pravilen": false,
+   "zakaj": "p = -8/(2·2) = -2."
+  },
+  {
+   "id": "fun-temenska-oblika",
+   "vrsta": "predznak",
+   "podrocje": "funkcije",
+   "naloga": "Funkcija je f(x) = -2(x + 3)^2 + 1. Odčitaj teme.",
+   "pogovor": [
+    "Iz temenske oblike $f(x) = a(x-p)^2 + q$ odčitaj teme."
+   ],
+   "ucenec": "T(3, 1)",
+   "pravilen": false,
+   "zakaj": "x + 3 = x - (-3), zato T(-3, 1)."
+  },
+  {
+   "id": "fun-nicle-kvadratne",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Izračunaj ničle funkcije f(x) = x^2 - 2x - 8",
+   "pogovor": [
+    "Reši enačbo $x^2 - 2x - 8 = 0$."
+   ],
+   "ucenec": "x1 = 4, x2 = −2",
+   "pravilen": true,
+   "zakaj": "(x - 4)(x + 2) = 0."
+  },
+  {
+   "id": "fun-nicle-razcep-predznak",
+   "vrsta": "predznak",
+   "podrocje": "funkcije",
+   "naloga": "Odčitaj ničle funkcije f(x) = 2(x - 1)(x + 5)",
+   "pogovor": [
+    "Iz razcepljene oblike odčitaj ničli."
+   ],
+   "ucenec": "ničli sta -1 in 5",
+   "pravilen": false,
+   "zakaj": "Ničli sta x = 1 in x = -5."
+  },
+  {
+   "id": "fun-def-obmocje-racionalne",
+   "vrsta": "delni",
+   "podrocje": "funkcije",
+   "naloga": "Določi definicijsko območje funkcije f(x) = (x + 1)/(x^2 - 4)",
+   "pogovor": [
+    "Kje funkcija ni definirana? Zapiši definicijsko območje."
+   ],
+   "ucenec": "D = R \\ {2}",
+   "pravilen": false,
+   "zakaj": "x^2 - 4 = 0 pri x = ±2, zato D = R \\ {-2, 2}."
+  },
+  {
+   "id": "fun-pol",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Za funkcijo f(x) = (x - 3)/(x + 2) določi pol.",
+   "pogovor": [
+    "Kje ima racionalna funkcija pol?"
+   ],
+   "ucenec": "pol je pri x = -2",
+   "pravilen": true,
+   "zakaj": "Imenovalec je 0 pri x = -2, števec tam ni 0."
+  },
+  {
+   "id": "fun-vodoravna-asimptota",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Za funkcijo f(x) = (x - 3)/(x + 2) določi vodoravno asimptoto.",
+   "pogovor": [
+    "Pol je pri $x=-2$. Kaj pa vodoravna asimptota?"
+   ],
+   "ucenec": "y = 1",
+   "pravilen": true,
+   "zakaj": "Stopnji sta enaki, razmerje vodilnih koeficientov je 1."
+  },
+  {
+   "id": "fun-asimptota-napacna",
+   "vrsta": "formula",
+   "podrocje": "funkcije",
+   "naloga": "Določi vodoravno asimptoto funkcije f(x) = (2x^2 + 1)/(x^2 - 1)",
+   "pogovor": [
+    "Primerjaj stopnji števca in imenovalca. Katera je vodoravna asimptota?"
+   ],
+   "ucenec": "y = 0",
+   "pravilen": false,
+   "zakaj": "Stopnji sta enaki, asimptota je y = 2/1 = 2."
+  },
+  {
+   "id": "fun-def-koren",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Določi definicijsko območje funkcije f(x) = √(6 - 2x)",
+   "pogovor": [
+    "Kaj mora veljati za izraz pod korenom?"
+   ],
+   "ucenec": "6 - 2x ≥ 0, torej x ≤ 3",
+   "pravilen": true,
+   "zakaj": "6 - 2x ≥ 0 ⇔ x ≤ 3."
+  },
+  {
+   "id": "fun-def-koren-delni",
+   "vrsta": "delni",
+   "podrocje": "funkcije",
+   "naloga": "Določi definicijsko območje funkcije f(x) = √(4 - x^2)",
+   "pogovor": [
+    "Kaj mora veljati za izraz pod korenom? Zapiši definicijsko območje."
+   ],
+   "ucenec": "4 - x^2 ≥ 0, x^2 ≤ 4, x ≤ 2",
+   "pravilen": false,
+   "zakaj": "x^2 ≤ 4 pomeni -2 ≤ x ≤ 2, D = [-2, 2]."
+  },
+  {
+   "id": "fun-inverzna",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Določi inverzno funkcijo k f(x) = 2x - 6",
+   "pogovor": [
+    "Zamenjaj $x$ in $y$ ter izrazi $y$."
+   ],
+   "ucenec": "x = 2y - 6, y = x/2 + 3",
+   "pravilen": true,
+   "zakaj": "f^-1(x) = x/2 + 3."
+  },
+  {
+   "id": "fun-inverzna-recipročna",
+   "vrsta": "formula",
+   "podrocje": "funkcije",
+   "naloga": "Določi inverzno funkcijo k f(x) = 3x + 1",
+   "pogovor": [
+    "Kako dobimo predpis inverzne funkcije?"
+   ],
+   "ucenec": "f^-1(x) = 1/(3x + 1)",
+   "pravilen": false,
+   "zakaj": "To je recipročna vrednost; inverzna je f^-1(x) = (x - 1)/3."
+  },
+  {
+   "id": "fun-kompozitum-vrednost",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Dani sta f(x) = x^2 in g(x) = x + 3. Izračunaj (f ∘ g)(2).",
+   "pogovor": [
+    "Katero funkcijo izračunaš najprej? Izračunaj vrednost."
+   ],
+   "ucenec": "najprej g(2) = 5, potem f(5) = 25",
+   "pravilen": true,
+   "zakaj": "(f ∘ g)(2) = f(g(2)) = f(5) = 25."
+  },
+  {
+   "id": "fun-kompozitum-vrstni-red",
+   "vrsta": "formula",
+   "podrocje": "funkcije",
+   "naloga": "Dani sta f(x) = 2x in g(x) = x^2 + 1. Zapiši predpis (f ∘ g)(x).",
+   "pogovor": [
+    "Kaj pomeni $(f \\circ g)(x)$? Zapiši predpis."
+   ],
+   "ucenec": "(f∘g)(x) = (2x)^2 + 1 = 4x^2 + 1",
+   "pravilen": false,
+   "zakaj": "(f ∘ g)(x) = f(g(x)) = 2(x^2 + 1) = 2x^2 + 2; zapisal je g ∘ f."
+  },
+  {
+   "id": "fun-eksponentna-nicla",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Izračunaj ničlo funkcije f(x) = 2^x - 8",
+   "pogovor": [
+    "Postavi $f(x) = 0$ in reši."
+   ],
+   "ucenec": "2^x = 8, x = 3",
+   "pravilen": true,
+   "zakaj": "2^3 = 8."
+  },
+  {
+   "id": "fun-eksponentna-vrednost",
+   "vrsta": "racun",
+   "podrocje": "funkcije",
+   "naloga": "Dana je funkcija f(x) = 3·2^x. Izračunaj f(-1).",
+   "pogovor": [
+    "Vstavi $x = -1$. Koliko je $f(-1)$?"
+   ],
+   "ucenec": "f(-1) = -6",
+   "pravilen": false,
+   "zakaj": "2^(-1) = 1/2, zato f(-1) = 3/2."
+  },
+  {
+   "id": "fun-liha",
+   "vrsta": "besedilo",
+   "podrocje": "funkcije",
+   "naloga": "Ali je funkcija f(x) = x^3 - x soda, liha ali nič od tega?",
+   "pogovor": [
+    "Izračunaj $f(-x)$ in primerjaj s $f(x)$. Kaj ugotoviš?"
+   ],
+   "ucenec": "liha, ker f(-x) = -x^3 + x = -f(x)",
+   "pravilen": true,
+   "zakaj": "f(-x) = -f(x), funkcija je liha."
+  },
+  {
+   "id": "fun-soda-napacno",
+   "vrsta": "besedilo",
+   "podrocje": "funkcije",
+   "naloga": "Ali je funkcija f(x) = x^2 + x soda, liha ali nič od tega?",
+   "pogovor": [
+    "Izračunaj $f(-x)$. Kakšna je funkcija?"
+   ],
+   "ucenec": "soda je, ker ima x^2",
+   "pravilen": false,
+   "zakaj": "f(-x) = x^2 - x, ni enako f(x) ne -f(x): ni ne soda ne liha."
+  },
+  {
+   "id": "fun-polinom-nicle-delni",
+   "vrsta": "delni",
+   "podrocje": "funkcije",
+   "naloga": "Določi ničle polinoma p(x) = x^3 - 4x",
+   "pogovor": [
+    "Izpostavi skupni faktor in zapiši vse ničle."
+   ],
+   "ucenec": "x(x^2 - 4) = 0, ničli sta x = 0 in x = 2",
+   "pravilen": false,
+   "zakaj": "x^2 - 4 = 0 da tudi x = -2; ničle so -2, 0, 2."
+  },
+  {
+   "id": "fun-polinom-preizkus",
+   "vrsta": "vprasanje",
+   "podrocje": "funkcije",
+   "naloga": "Ali je x = 1 ničla polinoma p(x) = x^3 - 2x^2 - 5x + 6?",
+   "pogovor": [
+    "Izračunaj $p(1)$."
+   ],
+   "ucenec": "p(1) = 1 - 2 - 5 + 6 = 0, a je potem ničla?",
+   "pravilen": true,
+   "zakaj": "p(1) = 0, torej je x = 1 ničla."
+  },
+  {
+   "id": "fun-kvadratna-iz-temena",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Zapiši kvadratno funkcijo s temenom T(2, -3), katere graf gre skozi točko (0, 5).",
+   "pogovor": [
+    "Uporabi temensko obliko in vstavi točko $(0, 5)$. Koliko je $a$?"
+   ],
+   "ucenec": "f(x) = a(x − 2)² − 3, 5 = 4a − 3, a = 2",
+   "pravilen": true,
+   "zakaj": "4a = 8, a = 2."
+  },
+  {
+   "id": "fun-kvadratna-neenacba",
+   "vrsta": "predznak",
+   "podrocje": "funkcije",
+   "naloga": "Reši neenačbo x^2 - x - 6 < 0",
+   "pogovor": [
+    "Ničli sta $-2$ in $3$. Kje je parabola pod osjo $x$?"
+   ],
+   "ucenec": "x < -2 ali x > 3",
+   "pravilen": false,
+   "zakaj": "Parabola je odprta navzgor, negativna je med ničlama: -2 < x < 3."
+  },
+  {
+   "id": "fun-taksi-enote",
+   "vrsta": "enote",
+   "podrocje": "funkcije",
+   "naloga": "Taksi zaračuna 3 € ob vstopu in 1,20 € za vsak prevožen kilometer. Koliko stane vožnja 2500 m?",
+   "pogovor": [
+    "Zapiši ceno kot linearno funkcijo in izračunaj ceno te vožnje."
+   ],
+   "ucenec": "C = 3 + 1,20 · 2500 = 3003 €",
+   "pravilen": false,
+   "zakaj": "2500 m = 2,5 km, C = 3 + 1,2·2,5 = 6 €."
+  },
+  {
+   "id": "fun-presecisce-premic",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Izračunaj presečišče premic y = 2x - 1 in y = -x + 5",
+   "pogovor": [
+    "Izenači desni strani in izračunaj presečišče."
+   ],
+   "ucenec": "2x - 1 = -x + 5\n3x = 6, x = 2, y = 3, P(2, 3)",
+   "pravilen": true,
+   "zakaj": "P(2, 3)."
+  },
+  {
+   "id": "fun-parabola-premica",
+   "vrsta": "vecstopenjski",
+   "podrocje": "funkcije",
+   "naloga": "Izračunaj presečišči parabole y = x^2 in premice y = x + 2",
+   "pogovor": [
+    "Izenači in reši ter zapiši obe presečišči."
+   ],
+   "ucenec": "x^2 - x - 2 = 0, (x - 2)(x + 1) = 0, točki (2, 4) in (-1, -1)",
+   "pravilen": false,
+   "zakaj": "Pri x = -1 je y = (-1)^2 = 1: točki (2, 4) in (-1, 1)."
+  },
+  {
+   "id": "fun-padanje-vrednosti",
+   "vrsta": "odstotki",
+   "podrocje": "funkcije",
+   "naloga": "Vrednost avtomobila je 20000 € in vsako leto pade za 15 %. Zapiši vrednost kot funkcijo časa t (v letih).",
+   "pogovor": [
+    "Kolikšen delež vrednosti ostane po enem letu? Zapiši funkcijo."
+   ],
+   "ucenec": "V(t) = 20000 · 0,15^t",
+   "pravilen": false,
+   "zakaj": "Ostane 85 %: V(t) = 20000·0,85^t."
+  },
+  {
+   "id": "fun-vzporednica",
+   "vrsta": "pravilen",
+   "podrocje": "funkcije",
+   "naloga": "Zapiši enačbo premice, ki je vzporedna premici y = 3x - 2 in gre skozi T(1, 4).",
+   "pogovor": [
+    "Kakšen je smerni koeficient vzporednice? Zapiši enačbo."
+   ],
+   "ucenec": "k = 3, 4 = 3 + n, n = 1, y = 3x + 1",
+   "pravilen": true,
+   "zakaj": "y = 3x + 1."
+  },
+  {
+   "id": "fun-pravokotnica",
+   "vrsta": "formula",
+   "podrocje": "funkcije",
+   "naloga": "Zapiši enačbo premice, ki je pravokotna na y = 2x + 1 in gre skozi točko (0, 3).",
+   "pogovor": [
+    "Kakšen je smerni koeficient pravokotnice? Zapiši enačbo."
+   ],
+   "ucenec": "k = -2, y = -2x + 3",
+   "pravilen": false,
+   "zakaj": "k1·k2 = -1, zato k = -1/2 in y = -x/2 + 3."
+  },
+  {
+   "id": "geo-pitagora",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Pravokotni trikotnik ima kateti 6 cm in 8 cm. Izračunaj hipotenuzo.",
+   "pogovor": [
+    "Kateri izrek uporabiš? Izračunaj hipotenuzo $c$."
+   ],
+   "ucenec": "c^2 = 36 + 64 = 100, c = 10 cm",
+   "pravilen": true,
+   "zakaj": "c = √(36 + 64) = 10 cm."
+  },
+  {
+   "id": "geo-pitagora-kateta",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "V pravokotnem trikotniku je hipotenuza 13 cm, ena kateta pa 5 cm. Izračunaj drugo kateto.",
+   "pogovor": [
+    "Zapiši Pitagorov izrek in izrazi neznano kateto."
+   ],
+   "ucenec": "b = √(169 + 25) = √194 cm",
+   "pravilen": false,
+   "zakaj": "b = √(169 - 25) = √144 = 12 cm."
+  },
+  {
+   "id": "geo-ploscina-kroga",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj ploščino kroga s polmerom 5 cm.",
+   "pogovor": [
+    "Po kateri formuli izračunaš ploščino kroga?"
+   ],
+   "ucenec": "S = 2πr = 10π cm²",
+   "pravilen": false,
+   "zakaj": "S = πr^2 = 25π cm^2; 2πr je obseg."
+  },
+  {
+   "id": "geo-ploscina-sinus",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Trikotnik ima stranici a = 8 cm, b = 5 cm in vmesni kot γ = 30°. Izračunaj ploščino.",
+   "pogovor": [
+    "Uporabi formulo s sinusom kota."
+   ],
+   "ucenec": "S = 1/2 · 8 · 5 · sin 30° = 10 cm²",
+   "pravilen": true,
+   "zakaj": "S = 20·1/2 = 10 cm^2."
+  },
+  {
+   "id": "geo-heron",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj ploščino trikotnika s stranicami 13 cm, 14 cm in 15 cm.",
+   "pogovor": [
+    "Uporabi Heronovo formulo. Izračunaj $s$ in ploščino."
+   ],
+   "ucenec": "s = 21, S = √(21·8·7·6) = 84 cm^2",
+   "pravilen": true,
+   "zakaj": "s = 42/2 = 21, S = √7056 = 84."
+  },
+  {
+   "id": "geo-heron-s",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj ploščino trikotnika s stranicami 13, 14 in 15 (v cm).",
+   "pogovor": [
+    "Za Heronovo formulo potrebuješ $s$. Koliko je?"
+   ],
+   "ucenec": "s = 13 + 14 + 15 = 42",
+   "pravilen": false,
+   "zakaj": "s je polovica obsega: s = 21."
+  },
+  {
+   "id": "geo-trapez",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Trapez ima osnovnici 10 cm in 6 cm ter višino 4 cm. Izračunaj ploščino.",
+   "pogovor": [
+    "Zapiši formulo za ploščino trapeza in izračunaj."
+   ],
+   "ucenec": "S = (10+6)/2 · 4 = 32 cm2",
+   "pravilen": true,
+   "zakaj": "S = 8·4 = 32 cm^2."
+  },
+  {
+   "id": "geo-romb",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Diagonali romba merita 6 cm in 8 cm. Izračunaj ploščino romba.",
+   "pogovor": [
+    "Kako izračunaš ploščino romba iz diagonal?"
+   ],
+   "ucenec": "S = e · f = 6 · 8 = 48 cm²",
+   "pravilen": false,
+   "zakaj": "S = e·f/2 = 24 cm^2."
+  },
+  {
+   "id": "geo-pravokotnik-cm2",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Pravokotnik meri 2 m in 35 cm. Izračunaj ploščino v cm².",
+   "pogovor": [
+    "Najprej poenoti enote. Koliko je ploščina?"
+   ],
+   "ucenec": "2 m = 200 cm, S = 200 · 35 = 7000 cm²",
+   "pravilen": true,
+   "zakaj": "S = 7000 cm^2."
+  },
+  {
+   "id": "geo-dm2-cm2",
+   "vrsta": "enote",
+   "podrocje": "geometrija",
+   "naloga": "Ploščina lika je 3,5 dm². Koliko je to v cm²?",
+   "pogovor": [
+    "Koliko $\\text{cm}^2$ je $1\\,\\text{dm}^2$? Pretvori."
+   ],
+   "ucenec": "35 cm^2",
+   "pravilen": false,
+   "zakaj": "1 dm^2 = 100 cm^2, zato 350 cm^2."
+  },
+  {
+   "id": "geo-valj-prostornina",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Valj ima polmer osnovne ploskve 3 cm in višino 10 cm. Izračunaj prostornino.",
+   "pogovor": [
+    "Zapiši formulo za prostornino valja in izračunaj."
+   ],
+   "ucenec": "V = πr^2v = π·9·10 = 90π cm^3",
+   "pravilen": true,
+   "zakaj": "V = 90π cm^3."
+  },
+  {
+   "id": "geo-valj-povrsina",
+   "vrsta": "delni",
+   "podrocje": "geometrija",
+   "naloga": "Valj ima polmer 3 cm in višino 10 cm. Izračunaj površino.",
+   "pogovor": [
+    "Iz katerih ploskev je sestavljena površina valja? Izračunaj jo."
+   ],
+   "ucenec": "P = πr² + 2πrv = 9π + 60π = 69π cm²",
+   "pravilen": false,
+   "zakaj": "Valj ima dve osnovni ploskvi: P = 2·9π + 60π = 78π cm^2."
+  },
+  {
+   "id": "geo-stozec-prostornina",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Stožec ima polmer 6 cm in višino 4 cm. Izračunaj prostornino.",
+   "pogovor": [
+    "Zapiši formulo za prostornino stožca in izračunaj."
+   ],
+   "ucenec": "V = πr²v = π · 36 · 4 = 144π cm³",
+   "pravilen": false,
+   "zakaj": "Manjka 1/3: V = πr^2v/3 = 48π cm^3."
+  },
+  {
+   "id": "geo-stozec-stranica",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Stožec ima polmer 6 cm in višino 8 cm. Izračunaj stranico (izvodnico) s.",
+   "pogovor": [
+    "Kateri pravokotni trikotnik vidiš v osnem preseku? Izračunaj $s$."
+   ],
+   "ucenec": "s = √(6² + 8²) = √100 = 10 cm",
+   "pravilen": true,
+   "zakaj": "s = 10 cm."
+  },
+  {
+   "id": "geo-cm3-litri",
+   "vrsta": "enote",
+   "podrocje": "geometrija",
+   "naloga": "Posoda ima prostornino 1500 cm³. Koliko litrov drži?",
+   "pogovor": [
+    "Koliko $\\text{cm}^3$ je en liter?"
+   ],
+   "ucenec": "1500 cm3 = 15 l",
+   "pravilen": false,
+   "zakaj": "1 l = 1000 cm^3, zato 1,5 l."
+  },
+  {
+   "id": "geo-podobnost-ploscina",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Trikotnika sta podobna s koeficientom podobnosti k = 3. Manjši ima ploščino 5 cm². Kolikšna je ploščina večjega?",
+   "pogovor": [
+    "Kako se pri podobnosti spremeni ploščina?"
+   ],
+   "ucenec": "S = 3 · 5 = 15 cm²",
+   "pravilen": false,
+   "zakaj": "Ploščina se pomnoži s k^2 = 9: S = 45 cm^2."
+  },
+  {
+   "id": "geo-notranji-kot-osemkotnika",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj velikost notranjega kota pravilnega osemkotnika.",
+   "pogovor": [
+    "Kako izračunaš notranji kot pravilnega $n$-kotnika?"
+   ],
+   "ucenec": "360°/8 = 45°",
+   "pravilen": false,
+   "zakaj": "45° je zunanji kot; notranji je 180° - 45° = 135°."
+  },
+  {
+   "id": "geo-visina-enakostranicnega",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj višino enakostraničnega trikotnika s stranico 6 cm.",
+   "pogovor": [
+    "Zapiši formulo za višino enakostraničnega trikotnika."
+   ],
+   "ucenec": "v = a√3/2 = 3√3 cm",
+   "pravilen": true,
+   "zakaj": "v = 6√3/2 = 3√3 cm."
+  },
+  {
+   "id": "geo-izsek",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj ploščino krožnega izseka s polmerom 6 cm in središčnim kotom 60°.",
+   "pogovor": [
+    "Kolikšen del kroga je izsek? Izračunaj ploščino."
+   ],
+   "ucenec": "S = π·36·60/360 = 6π cm²",
+   "pravilen": true,
+   "zakaj": "Izsek je 1/6 kroga: 36π/6 = 6π."
+  },
+  {
+   "id": "geo-obodni-kot",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Obodni kot nad tetivo meri 35°. Kolikšen je središčni kot nad isto tetivo?",
+   "pogovor": [
+    "Kakšna je zveza med obodnim in središčnim kotom nad isto tetivo?"
+   ],
+   "ucenec": "17,5°",
+   "pravilen": false,
+   "zakaj": "Središčni kot je dvakrat večji: 70°."
+  },
+  {
+   "id": "geo-prizma-trikotna",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Pokončna prizma ima za osnovno ploskev pravokotni trikotnik s katetama 3 cm in 4 cm, višina prizme je 10 cm. Izračunaj prostornino.",
+   "pogovor": [
+    "Izračunaj ploščino osnovne ploskve in nato prostornino."
+   ],
+   "ucenec": "V = 3 · 4 · 10 = 120 cm³",
+   "pravilen": false,
+   "zakaj": "Osnovna ploskev je 3·4/2 = 6 cm^2, V = 60 cm^3."
+  },
+  {
+   "id": "geo-piramida",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Pravilna štiristrana piramida ima osnovni rob 6 cm in višino 4 cm. Izračunaj prostornino.",
+   "pogovor": [
+    "Zapiši formulo za prostornino piramide."
+   ],
+   "ucenec": "V = 1/3 · 36 · 4 = 48 cm³",
+   "pravilen": true,
+   "zakaj": "V = 48 cm^3."
+  },
+  {
+   "id": "geo-piramida-stranska-visina",
+   "vrsta": "formula",
+   "podrocje": "geometrija",
+   "naloga": "Pravilna štiristrana piramida ima osnovni rob 6 cm in višino 4 cm. Izračunaj višino stranske ploskve.",
+   "pogovor": [
+    "V katerem pravokotnem trikotniku je višina stranske ploskve hipotenuza?"
+   ],
+   "ucenec": "v_a = √(4^2 + 6^2) = √52 cm",
+   "pravilen": false,
+   "zakaj": "Kateti sta v = 4 in a/2 = 3: v_a = 5 cm."
+  },
+  {
+   "id": "geo-pravokotni-preverba",
+   "vrsta": "vprasanje",
+   "podrocje": "geometrija",
+   "naloga": "Ali je trikotnik s stranicami 7 cm, 24 cm in 25 cm pravokoten?",
+   "pogovor": [
+    "Kako to preveriš?"
+   ],
+   "ucenec": "49 + 576 = 625 = 25², torej je pravokoten, kajne?",
+   "pravilen": true,
+   "zakaj": "7^2 + 24^2 = 25^2."
+  },
+  {
+   "id": "geo-trikotniska-neenakost",
+   "vrsta": "besedilo",
+   "podrocje": "geometrija",
+   "naloga": "Ali obstaja trikotnik s stranicami 3 cm, 4 cm in 8 cm?",
+   "pogovor": [
+    "Kateri pogoj morajo izpolnjevati stranice trikotnika?"
+   ],
+   "ucenec": "ne obstaja, ker je 3 + 4 manj kot 8",
+   "pravilen": true,
+   "zakaj": "Vsota dveh stranic mora biti večja od tretje; 7 < 8."
+  },
+  {
+   "id": "geo-ostrokoten",
+   "vrsta": "besedilo",
+   "podrocje": "geometrija",
+   "naloga": "Ali je trikotnik s stranicami 5 cm, 6 cm in 9 cm ostrokoten, pravokoten ali topokoten?",
+   "pogovor": [
+    "Primerjaj kvadrat najdaljše stranice z vsoto kvadratov drugih dveh."
+   ],
+   "ucenec": "mislim, da je ostrokoten",
+   "pravilen": false,
+   "zakaj": "25 + 36 = 61 < 81, zato je topokoten."
+  },
+  {
+   "id": "geo-pravokotnik-diagonala",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Pravokotnik ima stranico 12 cm in diagonalo 13 cm. Izračunaj ploščino.",
+   "pogovor": [
+    "Najprej izračunaj drugo stranico, nato ploščino."
+   ],
+   "ucenec": "b = √(169 − 144) = √25 = 5\nS = 12 · 5 = 60 cm²",
+   "pravilen": true,
+   "zakaj": "b = 5, S = 60 cm^2."
+  },
+  {
+   "id": "geo-valj-iz-obsega",
+   "vrsta": "vecstopenjski",
+   "podrocje": "geometrija",
+   "naloga": "Obseg osnovne ploskve valja je 12π cm, višina valja je 5 cm. Izračunaj prostornino.",
+   "pogovor": [
+    "Iz obsega izračunaj polmer, nato prostornino."
+   ],
+   "ucenec": "2πr = 12π, r = 6, V = πr²v = π · 12 · 5 = 60π cm³",
+   "pravilen": false,
+   "zakaj": "r^2 = 36, ne 12: V = 36·5π = 180π cm^3."
+  },
+  {
+   "id": "geo-razdalja-tock",
+   "vrsta": "predznak",
+   "podrocje": "geometrija",
+   "naloga": "Izračunaj razdaljo med točkama A(-2, 3) in B(4, -5).",
+   "pogovor": [
+    "Uporabi formulo za razdaljo med točkama."
+   ],
+   "ucenec": "d = √((4−2)² + (−5−3)²) = √(4 + 64) = √68",
+   "pravilen": false,
+   "zakaj": "x2 - x1 = 4 - (-2) = 6: d = √(36 + 64) = 10."
+  },
+  {
+   "id": "geo-kroznica-enacba",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Zapiši enačbo krožnice s središčem S(2, -1) in polmerom 3.",
+   "pogovor": [
+    "Zapiši enačbo krožnice v središčni obliki."
+   ],
+   "ucenec": "(x - 2)^2 + (y + 1)^2 = 9",
+   "pravilen": true,
+   "zakaj": "(x - p)^2 + (y - q)^2 = r^2."
+  },
+  {
+   "id": "geo-kroznica-sredisce",
+   "vrsta": "pravilen",
+   "podrocje": "geometrija",
+   "naloga": "Določi središče in polmer krožnice x^2 + y^2 - 6x + 4y - 3 = 0.",
+   "pogovor": [
+    "Dopolni do popolnih kvadratov."
+   ],
+   "ucenec": "(x − 3)² + (y + 2)² = 16, S(3, −2), r = 4",
+   "pravilen": true,
+   "zakaj": "9 + 4 + 3 = 16."
+  },
+  {
+   "id": "geo-kroznica-sredisce-predznak",
+   "vrsta": "predznak",
+   "podrocje": "geometrija",
+   "naloga": "Določi središče in polmer krožnice x^2 + y^2 + 4x - 2y - 4 = 0.",
+   "pogovor": [
+    "Dopolni do popolnih kvadratov in odčitaj središče ter polmer."
+   ],
+   "ucenec": "(x+2)^2 + (y-1)^2 = 9, torej S(2, -1) in r = 3",
+   "pravilen": false,
+   "zakaj": "Iz (x + 2)^2 + (y - 1)^2 = 9 sledi S(-2, 1), r = 3."
+  },
+  {
+   "id": "vek-vsota",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Dana sta vektorja a = (2, -1, 3) in b = (1, 4, -2). Izračunaj a + b.",
+   "pogovor": [
+    "Kako seštejemo vektorja v koordinatah?"
+   ],
+   "ucenec": "a + b = (3, 3, 1)",
+   "pravilen": true,
+   "zakaj": "(2+1, -1+4, 3-2) = (3, 3, 1)."
+  },
+  {
+   "id": "vek-linearna-predznak",
+   "vrsta": "predznak",
+   "podrocje": "vektorji",
+   "naloga": "Dana sta vektorja a = (2, -1, 3) in b = (1, 4, -2). Izračunaj 2a - b.",
+   "pogovor": [
+    "Najprej izračunaj $2\\vec a$, nato odštej $\\vec b$."
+   ],
+   "ucenec": "2a = (4, -2, 6), 2a - b = (3, -6, 4)",
+   "pravilen": false,
+   "zakaj": "6 - (-2) = 8: 2a - b = (3, -6, 8)."
+  },
+  {
+   "id": "vek-dolzina",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj dolžino vektorja a = (2, -1, 2).",
+   "pogovor": [
+    "Kako izračunamo dolžino vektorja?"
+   ],
+   "ucenec": "|a| = √(4 + 1 + 4) = 3",
+   "pravilen": true,
+   "zakaj": "√9 = 3."
+  },
+  {
+   "id": "vek-dolzina-vsota",
+   "vrsta": "formula",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj dolžino vektorja a = (1, 2, 2).",
+   "pogovor": [
+    "Kako izračunamo dolžino vektorja?"
+   ],
+   "ucenec": "|a| = 1 + 2 + 2 = 5",
+   "pravilen": false,
+   "zakaj": "|a| = √(1 + 4 + 4) = 3."
+  },
+  {
+   "id": "vek-dolzina-racun",
+   "vrsta": "racun",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj dolžino vektorja a = (2, -3, 6).",
+   "pogovor": [
+    "Uporabi formulo za dolžino vektorja."
+   ],
+   "ucenec": "|a| = √(4 + 9 + 36) = √47",
+   "pravilen": false,
+   "zakaj": "4 + 9 + 36 = 49, |a| = 7."
+  },
+  {
+   "id": "vek-skalarni",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj skalarni produkt vektorjev a = (1, 2, 3) in b = (4, -5, 6).",
+   "pogovor": [
+    "Zapiši skalarni produkt po komponentah."
+   ],
+   "ucenec": "a·b = 4 − 10 + 18 = 12",
+   "pravilen": true,
+   "zakaj": "1·4 + 2·(-5) + 3·6 = 12."
+  },
+  {
+   "id": "vek-skalarni-predznak",
+   "vrsta": "predznak",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj skalarni produkt vektorjev a = (2, -3, 1) in b = (-1, 2, 4).",
+   "pogovor": [
+    "Pomnoži istoležne komponente in seštej."
+   ],
+   "ucenec": "-2 + 6 + 4 = 8",
+   "pravilen": false,
+   "zakaj": "(-3)·2 = -6: a·b = -2 - 6 + 4 = -4."
+  },
+  {
+   "id": "vek-pravokotna",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Ali sta vektorja a = (2, 1, -2) in b = (1, 2, 2) pravokotna?",
+   "pogovor": [
+    "Kako preveriš pravokotnost?"
+   ],
+   "ucenec": "a·b = 2 + 2 − 4 = 0, torej sta pravokotna",
+   "pravilen": true,
+   "zakaj": "Skalarni produkt je 0."
+  },
+  {
+   "id": "vek-parameter",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Za kateri m sta vektorja a = (m, 2, -1) in b = (3, -1, 4) pravokotna?",
+   "pogovor": [
+    "Zapiši pogoj za pravokotnost in reši."
+   ],
+   "ucenec": "3m - 2 - 4 = 0, m = 2",
+   "pravilen": true,
+   "zakaj": "3m - 6 = 0, m = 2."
+  },
+  {
+   "id": "vek-parameter-predznak",
+   "vrsta": "predznak",
+   "podrocje": "vektorji",
+   "naloga": "Za kateri m sta vektorja a = (m, 3) in b = (2, -4) pravokotna?",
+   "pogovor": [
+    "Zapiši pogoj za pravokotnost."
+   ],
+   "ucenec": "2m + 12 = 0, m = -6",
+   "pravilen": false,
+   "zakaj": "3·(-4) = -12: 2m - 12 = 0, m = 6."
+  },
+  {
+   "id": "vek-kot",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj kot med vektorjema a = (1, 0) in b = (1, 1).",
+   "pogovor": [
+    "Uporabi formulo $\\cos\\varphi = \\frac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$."
+   ],
+   "ucenec": "cos φ = 1/(1·√2) = √2/2, φ = 45°",
+   "pravilen": true,
+   "zakaj": "φ = 45°."
+  },
+  {
+   "id": "vek-kot-formula",
+   "vrsta": "formula",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj kosinus kota med vektorjema a = (3, 4) in b = (4, 3).",
+   "pogovor": [
+    "Izračunaj skalarni produkt in dolžini.",
+    "a·b = 24, |a| = 5, |b| = 5",
+    "Prav. Koliko je $\\cos\\varphi$?"
+   ],
+   "ucenec": "cos φ = 24/(5 + 5) = 2,4",
+   "pravilen": false,
+   "zakaj": "V imenovalcu je produkt dolžin: cos φ = 24/25."
+  },
+  {
+   "id": "vek-ab",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Dani sta točki A(1, 2, 3) in B(4, 0, 5). Zapiši vektor AB.",
+   "pogovor": [
+    "Kako dobiš koordinate vektorja $\\overrightarrow{AB}$?"
+   ],
+   "ucenec": "AB = (3, −2, 2)",
+   "pravilen": true,
+   "zakaj": "B - A = (3, -2, 2)."
+  },
+  {
+   "id": "vek-ab-obratno",
+   "vrsta": "formula",
+   "podrocje": "vektorji",
+   "naloga": "Dani sta točki A(1, 2, 3) in B(4, 0, 5). Zapiši vektor AB.",
+   "pogovor": [
+    "Kako dobiš koordinate vektorja $\\overrightarrow{AB}$?"
+   ],
+   "ucenec": "AB = A - B = (-3, 2, -2)",
+   "pravilen": false,
+   "zakaj": "AB = B - A = (3, -2, 2); A - B je vektor BA."
+  },
+  {
+   "id": "vek-kolinearna",
+   "vrsta": "besedilo",
+   "podrocje": "vektorji",
+   "naloga": "Ali sta vektorja a = (2, -4, 6) in b = (-1, 2, -3) kolinearna?",
+   "pogovor": [
+    "Ali je en vektor večkratnik drugega?"
+   ],
+   "ucenec": "ja, b = -a/2, zato sta kolinearna",
+   "pravilen": true,
+   "zakaj": "b = -1/2·a."
+  },
+  {
+   "id": "vek-kolinearna-napacno",
+   "vrsta": "besedilo",
+   "podrocje": "vektorji",
+   "naloga": "Ali sta vektorja a = (1, 2, 3) in b = (2, 4, 5) kolinearna?",
+   "pogovor": [
+    "Ali je en vektor večkratnik drugega?"
+   ],
+   "ucenec": "sta kolinearna, ker je b približno 2a",
+   "pravilen": false,
+   "zakaj": "2a = (2, 4, 6) ≠ b; vektorja nista kolinearna."
+  },
+  {
+   "id": "vek-vektorski",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj vektorski produkt a × b za a = (1, 2, 0) in b = (0, 1, 3).",
+   "pogovor": [
+    "Uporabi determinanto ali formulo po komponentah."
+   ],
+   "ucenec": "a × b = (6, −3, 1)",
+   "pravilen": true,
+   "zakaj": "(2·3 - 0·1, 0·0 - 1·3, 1·1 - 2·0) = (6, -3, 1)."
+  },
+  {
+   "id": "vek-vektorski-predznak",
+   "vrsta": "predznak",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj vektorski produkt a × b za a = (2, 1, 0) in b = (1, 3, 0).",
+   "pogovor": [
+    "Izračunaj komponente vektorskega produkta."
+   ],
+   "ucenec": "a x b = (0, 0, -5)",
+   "pravilen": false,
+   "zakaj": "Tretja komponenta je 2·3 - 1·1 = 5: (0, 0, 5)."
+  },
+  {
+   "id": "vek-paralelogram",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj ploščino paralelograma, ki ga napenjata a = (1, 2, 0) in b = (0, 1, 3).",
+   "pogovor": [
+    "Vektorski produkt je $(6, -3, 1)$. Kako dobiš ploščino?"
+   ],
+   "ucenec": "S = |a × b| = √(36 + 9 + 1) = √46",
+   "pravilen": true,
+   "zakaj": "S = √46."
+  },
+  {
+   "id": "vek-trikotnik-polovica",
+   "vrsta": "delni",
+   "podrocje": "vektorji",
+   "naloga": "Izračunaj ploščino trikotnika ABC, kjer je AB = (1, 2, 0) in AC = (0, 1, 3).",
+   "pogovor": [
+    "Izračunaj $\\overrightarrow{AB}\\times\\overrightarrow{AC}$.",
+    "(6, -3, 1)",
+    "Prav. Koliko je ploščina trikotnika?"
+   ],
+   "ucenec": "S = √46",
+   "pravilen": false,
+   "zakaj": "Ploščina trikotnika je polovica: S = √46/2."
+  },
+  {
+   "id": "vek-teziste",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Določi težišče trikotnika z oglišči A(1, 2), B(3, 6) in C(5, 1).",
+   "pogovor": [
+    "Kako izračunaš koordinate težišča?"
+   ],
+   "ucenec": "T((1+3+5)/3, (2+6+1)/3) = T(3, 3)",
+   "pravilen": true,
+   "zakaj": "T(3, 3)."
+  },
+  {
+   "id": "vek-linearna-kombinacija",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Zapiši c = (5, 2) kot linearno kombinacijo vektorjev a = (1, 1) in b = (2, -1).",
+   "pogovor": [
+    "Zapiši sistem za $\\alpha$ in $\\beta$ iz $\\vec c = \\alpha\\vec a + \\beta\\vec b$ in ga reši."
+   ],
+   "ucenec": "α + 2β = 5, α − β = 2\nβ = 1, α = 3",
+   "pravilen": true,
+   "zakaj": "c = 3a + b."
+  },
+  {
+   "id": "vek-linearna-kombinacija-napaka",
+   "vrsta": "vecstopenjski",
+   "podrocje": "vektorji",
+   "naloga": "Zapiši c = (5, 2) kot linearno kombinacijo vektorjev a = (1, 1) in b = (2, -1).",
+   "pogovor": [
+    "Zapiši sistem za $\\alpha$ in $\\beta$.",
+    "α + 2β = 5, α − β = 2",
+    "Prav. Reši sistem."
+   ],
+   "ucenec": "odštejem: 3β = 3, β = 1, potem α = 2 - 1 = 1",
+   "pravilen": false,
+   "zakaj": "Iz α - β = 2 sledi α = 2 + 1 = 3."
+  },
+  {
+   "id": "vek-enotski",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Določi enotski vektor v smeri a = (3, 4).",
+   "pogovor": [
+    "Kako dobiš enotski vektor?"
+   ],
+   "ucenec": "|a| = 5, e = (3/5, 4/5)",
+   "pravilen": true,
+   "zakaj": "a/|a| = (3/5, 4/5)."
+  },
+  {
+   "id": "vek-enotski-napaka",
+   "vrsta": "formula",
+   "podrocje": "vektorji",
+   "naloga": "Določi enotski vektor v smeri a = (0, 6, 8).",
+   "pogovor": [
+    "Kako dobiš enotski vektor?"
+   ],
+   "ucenec": "e = (0, 6/14, 8/14)",
+   "pravilen": false,
+   "zakaj": "Deli z dolžino |a| = 10: e = (0, 3/5, 4/5)."
+  },
+  {
+   "id": "vek-cetrto-oglisce",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Točke A(1, 1), B(4, 2) in C(5, 5) so zaporedna oglišča paralelograma ABCD. Določi D.",
+   "pogovor": [
+    "Kateri vektor je enak $\\overrightarrow{AD}$? Izračunaj D."
+   ],
+   "ucenec": "AD = BC = (1, 3), D = (2, 4)",
+   "pravilen": true,
+   "zakaj": "D = A + C - B = (2, 4)."
+  },
+  {
+   "id": "vek-cetrto-oglisce-napaka",
+   "vrsta": "formula",
+   "podrocje": "vektorji",
+   "naloga": "Točke A(1, 1), B(4, 2) in C(5, 5) so zaporedna oglišča paralelograma ABCD. Določi D.",
+   "pogovor": [
+    "Kako izračunaš četrto oglišče?"
+   ],
+   "ucenec": "D = B + C − A = (8, 6)",
+   "pravilen": false,
+   "zakaj": "Za ABCD velja D = A + C - B = (2, 4)."
+  },
+  {
+   "id": "vek-dolzina-vsote",
+   "vrsta": "vprasanje",
+   "podrocje": "vektorji",
+   "naloga": "Za vektorja a = (1, 0) in b = (0, 1) izračunaj |a + b|.",
+   "pogovor": [
+    "Najprej seštej vektorja, nato izračunaj dolžino."
+   ],
+   "ucenec": "a je |a + b| = 2?",
+   "pravilen": false,
+   "zakaj": "a + b = (1, 1), |a + b| = √2."
+  },
+  {
+   "id": "vek-kvadrat-dolzine",
+   "vrsta": "vprasanje",
+   "podrocje": "vektorji",
+   "naloga": "Za a = (2, 3) izračunaj a·a.",
+   "pogovor": [
+    "Izračunaj skalarni produkt vektorja s samim seboj."
+   ],
+   "ucenec": "a·a = 4 + 9 = 13, to je |a|^2, kajne?",
+   "pravilen": true,
+   "zakaj": "a·a = |a|^2 = 13."
+  },
+  {
+   "id": "vek-delo",
+   "vrsta": "pravilen",
+   "podrocje": "vektorji",
+   "naloga": "Sila F = (3, 4) N premakne telo za s = (2, 0) m. Koliko dela opravi?",
+   "pogovor": [
+    "Delo je skalarni produkt sile in premika. Izračunaj."
+   ],
+   "ucenec": "W = 3·2 + 4·0 = 6 J",
+   "pravilen": true,
+   "zakaj": "W = F·s = 6 J."
+  },
+  {
+   "id": "vek-delo-enote",
+   "vrsta": "enote",
+   "podrocje": "vektorji",
+   "naloga": "Sila 20 N deluje pod kotom 60° glede na premik dolžine 50 cm. Koliko dela opravi (v J)?",
+   "pogovor": [
+    "Uporabi $W = |\\vec F||\\vec s|\\cos\\varphi$."
+   ],
+   "ucenec": "W = 20 · 50 · cos 60° = 500 J",
+   "pravilen": false,
+   "zakaj": "50 cm = 0,5 m: W = 20·0,5·0,5 = 5 J."
+  },
+  {
+   "id": "zap-aritm-clen",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Aritmetično zaporedje ima a1 = 3 in d = 4. Izračunaj a10.",
+   "pogovor": [
+    "Zapiši formulo za splošni člen aritmetičnega zaporedja."
+   ],
+   "ucenec": "a10 = 3 + 9·4 = 39",
+   "pravilen": true,
+   "zakaj": "a10 = a1 + 9d = 39."
+  },
+  {
+   "id": "zap-aritm-clen-n",
+   "vrsta": "formula",
+   "podrocje": "zaporedja",
+   "naloga": "Aritmetično zaporedje ima a1 = 5 in d = 3. Izračunaj a20.",
+   "pogovor": [
+    "Uporabi formulo za $a_n$."
+   ],
+   "ucenec": "a20 = 5 + 20·3 = 65",
+   "pravilen": false,
+   "zakaj": "a20 = a1 + 19d = 5 + 57 = 62."
+  },
+  {
+   "id": "zap-aritm-vsota",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj vsoto prvih 10 členov aritmetičnega zaporedja z a1 = 2 in d = 3.",
+   "pogovor": [
+    "Izračunaj $a_{10}$.",
+    "a10 = 29",
+    "Prav. Zdaj izračunaj $s_{10}$."
+   ],
+   "ucenec": "s10 = 10/2 · (2 + 29) = 155",
+   "pravilen": true,
+   "zakaj": "s10 = 5·31 = 155."
+  },
+  {
+   "id": "zap-aritm-vsota-predznak",
+   "vrsta": "predznak",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj vsoto prvih 8 členov aritmetičnega zaporedja z a1 = 4 in d = -2.",
+   "pogovor": [
+    "Uporabi $s_n = \\frac n2(2a_1 + (n-1)d)$."
+   ],
+   "ucenec": "s8 = 4 · (8 + 14) = 88",
+   "pravilen": false,
+   "zakaj": "(n - 1)d = 7·(-2) = -14: s8 = 4·(8 - 14) = -24."
+  },
+  {
+   "id": "zap-aritm-d",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "V aritmetičnem zaporedju je a3 = 7 in a8 = 22. Določi d.",
+   "pogovor": [
+    "Kolikokrat $d$ je razlika $a_8 - a_3$?"
+   ],
+   "ucenec": "5d = 15, d = 3",
+   "pravilen": true,
+   "zakaj": "a8 - a3 = 5d = 15."
+  },
+  {
+   "id": "zap-aritm-d-napaka",
+   "vrsta": "formula",
+   "podrocje": "zaporedja",
+   "naloga": "V aritmetičnem zaporedju je a3 = 7 in a8 = 22. Določi d.",
+   "pogovor": [
+    "Izrazi razliko $a_8 - a_3$ z $d$."
+   ],
+   "ucenec": "a8 - a3 = 6d = 15, d = 2,5",
+   "pravilen": false,
+   "zakaj": "Med a3 in a8 je 5 korakov: 5d = 15, d = 3."
+  },
+  {
+   "id": "zap-geom-clen",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Geometrijsko zaporedje ima a1 = 3 in q = 2. Izračunaj a6.",
+   "pogovor": [
+    "Zapiši formulo za splošni člen geometrijskega zaporedja."
+   ],
+   "ucenec": "a6 = 3·2^5 = 96",
+   "pravilen": true,
+   "zakaj": "a6 = a1·q^5 = 96."
+  },
+  {
+   "id": "zap-geom-clen-eksponent",
+   "vrsta": "formula",
+   "podrocje": "zaporedja",
+   "naloga": "Geometrijsko zaporedje ima a1 = 2 in q = 3. Izračunaj a5.",
+   "pogovor": [
+    "Uporabi $a_n = a_1 q^{n-1}$."
+   ],
+   "ucenec": "a5 = 2 · 3^5 = 486",
+   "pravilen": false,
+   "zakaj": "a5 = 2·3^4 = 162."
+  },
+  {
+   "id": "zap-geom-vsota",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj vsoto prvih 8 členov geometrijskega zaporedja z a1 = 1 in q = 2.",
+   "pogovor": [
+    "Uporabi formulo za vsoto geometrijskega zaporedja."
+   ],
+   "ucenec": "s8 = (2⁸ − 1)/(2 − 1) = 255",
+   "pravilen": true,
+   "zakaj": "s8 = 255."
+  },
+  {
+   "id": "zap-geom-vsota-racun",
+   "vrsta": "racun",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj vsoto prvih 5 členov geometrijskega zaporedja z a1 = 3 in q = 2.",
+   "pogovor": [
+    "Uporabi formulo $s_n = a_1\\frac{q^n-1}{q-1}$."
+   ],
+   "ucenec": "s5 = 3 · (2^5 - 1)/(2 - 1) = 3 · 31 = 96",
+   "pravilen": false,
+   "zakaj": "3·31 = 93."
+  },
+  {
+   "id": "zap-geom-vrsta",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj vsoto neskončne geometrijske vrste z a1 = 8 in q = 1/2.",
+   "pogovor": [
+    "Ali vrsta konvergira? Izračunaj vsoto."
+   ],
+   "ucenec": "|q| < 1, s = 8/(1 − 1/2) = 16",
+   "pravilen": true,
+   "zakaj": "s = a1/(1 - q) = 16."
+  },
+  {
+   "id": "zap-geom-vrsta-predznak",
+   "vrsta": "predznak",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj vsoto neskončne geometrijske vrste 6 - 3 + 3/2 - 3/4 + ...",
+   "pogovor": [
+    "Koliko je količnik $q$ in koliko vsota?"
+   ],
+   "ucenec": "q = 1/2, s = 6/(1 − 1/2) = 12",
+   "pravilen": false,
+   "zakaj": "q = -1/2, s = 6/(3/2) = 4."
+  },
+  {
+   "id": "zap-divergentna",
+   "vrsta": "besedilo",
+   "podrocje": "zaporedja",
+   "naloga": "Ali vrsta 2 + 3 + 9/2 + 27/4 + ... konvergira?",
+   "pogovor": [
+    "Določi količnik in presodi."
+   ],
+   "ucenec": "ne, ker je q = 3/2 večji od 1",
+   "pravilen": true,
+   "zakaj": "|q| = 3/2 > 1, vrsta divergira."
+  },
+  {
+   "id": "zap-ni-aritmeticno",
+   "vrsta": "besedilo",
+   "podrocje": "zaporedja",
+   "naloga": "Ali je zaporedje 1, 4, 9, 16, ... aritmetično?",
+   "pogovor": [
+    "Preveri razlike med zaporednimi členi."
+   ],
+   "ucenec": "ja, razlika je vedno 3",
+   "pravilen": false,
+   "zakaj": "Razlike so 3, 5, 7, zato zaporedje ni aritmetično."
+  },
+  {
+   "id": "zap-geom-q",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "V geometrijskem zaporedju je a2 = 6 in a5 = 162. Določi q.",
+   "pogovor": [
+    "Deli $a_5$ z $a_2$. Kaj dobiš?"
+   ],
+   "ucenec": "q^3 = 27, q = 3",
+   "pravilen": true,
+   "zakaj": "162/6 = 27 = q^3."
+  },
+  {
+   "id": "zap-geom-q-plusminus",
+   "vrsta": "delni",
+   "podrocje": "zaporedja",
+   "naloga": "V geometrijskem zaporedju je a1 = 2 in a3 = 18. Določi količnik q.",
+   "pogovor": [
+    "Izrazi $a_3$ z $a_1$ in $q$.",
+    "a3 = a1·q^2, 18 = 2q^2",
+    "Dobro. Koliko je $q$?"
+   ],
+   "ucenec": "q² = 9, q = 3",
+   "pravilen": false,
+   "zakaj": "q^2 = 9 da q = 3 ali q = -3."
+  },
+  {
+   "id": "zap-kateri-clen",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Aritmetično zaporedje ima a1 = 5 in d = 4. Kateri člen je enak 101?",
+   "pogovor": [
+    "Zapiši enačbo $a_n = 101$ in jo reši."
+   ],
+   "ucenec": "5 + 4(n − 1) = 101, 4(n − 1) = 96, n = 25",
+   "pravilen": true,
+   "zakaj": "n - 1 = 24, n = 25."
+  },
+  {
+   "id": "zap-kateri-clen-napaka",
+   "vrsta": "formula",
+   "podrocje": "zaporedja",
+   "naloga": "Aritmetično zaporedje ima a1 = 5 in d = 4. Kateri člen je enak 101?",
+   "pogovor": [
+    "Zapiši enačbo $a_n = 101$ in jo reši."
+   ],
+   "ucenec": "5 + 4n = 101, n = 24",
+   "pravilen": false,
+   "zakaj": "a_n = a1 + (n - 1)d: 4(n - 1) = 96, n = 25."
+  },
+  {
+   "id": "zap-rekurzija",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Zaporedje je podano z a1 = 2 in a(n+1) = 3a(n) - 1. Izračunaj a2 in a3.",
+   "pogovor": [
+    "Vstavi v rekurzivno formulo."
+   ],
+   "ucenec": "a2 = 3·2 - 1 = 5, a3 = 3·5 - 1 = 14",
+   "pravilen": true,
+   "zakaj": "a2 = 5, a3 = 14."
+  },
+  {
+   "id": "zap-rekurzija-racun",
+   "vrsta": "racun",
+   "podrocje": "zaporedja",
+   "naloga": "Zaporedje je podano z a1 = 1 in a(n+1) = a(n)^2 + 1. Izračunaj a4.",
+   "pogovor": [
+    "Izračunaj člene enega za drugim.",
+    "a2 = 2",
+    "Prav. Nadaljuj do $a_4$."
+   ],
+   "ucenec": "a3 = 5, a4 = 25",
+   "pravilen": false,
+   "zakaj": "a4 = 5^2 + 1 = 26."
+  },
+  {
+   "id": "zap-splosni-aritm",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Zapiši splošni člen zaporedja 3, 7, 11, 15, ...",
+   "pogovor": [
+    "Kakšno je zaporedje in kakšen je splošni člen?"
+   ],
+   "ucenec": "aritmetično z d = 4, a_n = 4n − 1",
+   "pravilen": true,
+   "zakaj": "a_n = 3 + 4(n - 1) = 4n - 1."
+  },
+  {
+   "id": "zap-splosni-geom",
+   "vrsta": "formula",
+   "podrocje": "zaporedja",
+   "naloga": "Zapiši splošni člen zaporedja 2, 6, 18, 54, ...",
+   "pogovor": [
+    "Kakšno je zaporedje? Zapiši splošni člen."
+   ],
+   "ucenec": "geometrijsko, a_n = 2 · 3^n",
+   "pravilen": false,
+   "zakaj": "a_n = 2·3^(n-1); 2·3^n da a1 = 6."
+  },
+  {
+   "id": "zap-limita",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj limito zaporedja a_n = (3n + 1)/(n + 2).",
+   "pogovor": [
+    "Deli števec in imenovalec z $n$. Kaj dobiš?"
+   ],
+   "ucenec": "lim = 3/1 = 3",
+   "pravilen": true,
+   "zakaj": "Limita je 3."
+  },
+  {
+   "id": "zap-limita-napaka",
+   "vrsta": "formula",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj limito zaporedja a_n = (2n^2 - 1)/(5n^2 + n).",
+   "pogovor": [
+    "Primerjaj stopnji števca in imenovalca."
+   ],
+   "ucenec": "limita je 0, ker imenovalec raste hitreje",
+   "pravilen": false,
+   "zakaj": "Stopnji sta enaki: limita je 2/5."
+  },
+  {
+   "id": "zap-bakterije",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Število bakterij se vsako uro podvoji. Na začetku jih je 500. Koliko jih je po 6 urah?",
+   "pogovor": [
+    "Zapiši število bakterij po $n$ urah in izračunaj."
+   ],
+   "ucenec": "500 · 2^6 = 32 000",
+   "pravilen": true,
+   "zakaj": "500·64 = 32000."
+  },
+  {
+   "id": "zap-vsota-d",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Prvi člen aritmetičnega zaporedja je 4, vsota prvih 10 členov je 175. Določi d.",
+   "pogovor": [
+    "Zapiši $s_{10}$ z $d$ in reši enačbo."
+   ],
+   "ucenec": "5(8 + 9d) = 175\n8 + 9d = 35, 9d = 27, d = 3",
+   "pravilen": true,
+   "zakaj": "d = 3."
+  },
+  {
+   "id": "zap-vsota-d-napaka",
+   "vrsta": "vecstopenjski",
+   "podrocje": "zaporedja",
+   "naloga": "Prvi člen aritmetičnega zaporedja je 2, vsota prvih 12 členov je 222. Določi d.",
+   "pogovor": [
+    "Zapiši $s_{12}$ z $d$ in reši enačbo."
+   ],
+   "ucenec": "6(4 + 11d) = 222, 4 + 11d = 37, 11d = 41, d = 41/11",
+   "pravilen": false,
+   "zakaj": "37 - 4 = 33, 11d = 33, d = 3."
+  },
+  {
+   "id": "zap-geom-preverba",
+   "vrsta": "vprasanje",
+   "podrocje": "zaporedja",
+   "naloga": "Ali je zaporedje 3, 6, 12, 24, ... geometrijsko? Določi q.",
+   "pogovor": [
+    "Izračunaj količnike zaporednih členov."
+   ],
+   "ucenec": "q = 2, a je prav?",
+   "pravilen": true,
+   "zakaj": "6/3 = 12/6 = 24/12 = 2."
+  },
+  {
+   "id": "zap-alternirajoce",
+   "vrsta": "vprasanje",
+   "podrocje": "zaporedja",
+   "naloga": "Izračunaj peti člen zaporedja a_n = (-1)^n · n^2.",
+   "pogovor": [
+    "Vstavi $n = 5$."
+   ],
+   "ucenec": "a5 = 25, kajne?",
+   "pravilen": false,
+   "zakaj": "(-1)^5 = -1, zato a5 = -25."
+  },
+  {
+   "id": "zap-gladina-enote",
+   "vrsta": "enote",
+   "podrocje": "zaporedja",
+   "naloga": "Gladina vode je visoka 1,2 m in se vsak dan zniža za 8 mm. Kolikšna je višina gladine po 25 dneh (v cm)?",
+   "pogovor": [
+    "Zapiši višino kot aritmetično zaporedje. Pazi na enote."
+   ],
+   "ucenec": "120 − 25 · 8 = −80 cm",
+   "pravilen": false,
+   "zakaj": "8 mm = 0,8 cm: 120 - 25·0,8 = 100 cm."
+  },
+  {
+   "id": "zap-vstavi-clena",
+   "vrsta": "pravilen",
+   "podrocje": "zaporedja",
+   "naloga": "Med števili 5 in 23 vstavi dve števili tako, da dobiš aritmetično zaporedje.",
+   "pogovor": [
+    "Koliko razlik $d$ je med 5 in 23? Izračunaj."
+   ],
+   "ucenec": "3d = 18, d = 6, vmesna člena sta 11 in 17",
+   "pravilen": true,
+   "zakaj": "5, 11, 17, 23."
+  },
+  {
+   "id": "ver-sodo",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Vržemo pošteno kocko. Kolikšna je verjetnost, da pade sodo število?",
+   "pogovor": [
+    "Koliko je vseh izidov in koliko ugodnih?"
+   ],
+   "ucenec": "ugodni so 2, 4, 6, torej P = 3/6 = 1/2",
+   "pravilen": true,
+   "zakaj": "P = 3/6 = 1/2."
+  },
+  {
+   "id": "ver-vsota-7",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 7?",
+   "pogovor": [
+    "Koliko je vseh izidov in koliko ugodnih?"
+   ],
+   "ucenec": "36 izidov, ugodnih 6, P = 6/36 = 1/6",
+   "pravilen": true,
+   "zakaj": "P = 1/6."
+  },
+  {
+   "id": "ver-vsota-7-napaka",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "Vržemo dve kocki. Kolikšna je verjetnost, da je vsota pik 7?",
+   "pogovor": [
+    "Kateri so vsi možni izidi in koliko je ugodnih?"
+   ],
+   "ucenec": "možnih vsot je 11 (od 2 do 12), ena je 7, P = 1/11",
+   "pravilen": false,
+   "zakaj": "Vsote niso enako verjetne; 6 ugodnih od 36: P = 1/6."
+  },
+  {
+   "id": "ver-brez-vracanja-napaka",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "V škatli je 5 rdečih in 3 modre kroglice. Brez vračanja izvlečemo dve. Kolikšna je verjetnost, da sta obe rdeči?",
+   "pogovor": [
+    "Kolikšna je verjetnost, da je prva rdeča, in kolikšna nato za drugo?"
+   ],
+   "ucenec": "5/8 · 5/8 = 25/64",
+   "pravilen": false,
+   "zakaj": "Brez vračanja: 5/8·4/7 = 5/14."
+  },
+  {
+   "id": "ver-brez-vracanja",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "V škatli je 5 rdečih in 3 modre kroglice. Brez vračanja izvlečemo dve. Kolikšna je verjetnost, da sta obe rdeči?",
+   "pogovor": [
+    "Kolikšna je verjetnost za prvo rdečo in nato za drugo rdečo? Zmnoži."
+   ],
+   "ucenec": "5/8 · 4/7 = 20/56 = 5/14",
+   "pravilen": true,
+   "zakaj": "P = 5/14."
+  },
+  {
+   "id": "ver-kombinacije-vrstni-red",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "Na koliko načinov lahko iz razreda z 10 dijaki izberemo tri predstavnike?",
+   "pogovor": [
+    "Ali je pri izbiri pomemben vrstni red? Izračunaj število izbir."
+   ],
+   "ucenec": "10 · 9 · 8 = 720",
+   "pravilen": false,
+   "zakaj": "Vrstni red ni pomemben: C(10, 3) = 120."
+  },
+  {
+   "id": "ver-permutacije",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Na koliko načinov se lahko 5 oseb postavi v vrsto?",
+   "pogovor": [
+    "Kateri kombinatorični pojem uporabiš? Izračunaj."
+   ],
+   "ucenec": "5! = 120",
+   "pravilen": true,
+   "zakaj": "Permutacije: 5! = 120."
+  },
+  {
+   "id": "ver-variacije",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Koliko trimestnih števil lahko sestavimo iz števk 1 do 9, če se števke ne ponavljajo?",
+   "pogovor": [
+    "Koliko možnosti imaš za vsako mesto?"
+   ],
+   "ucenec": "9 · 8 · 7 = 504",
+   "pravilen": true,
+   "zakaj": "9·8·7 = 504."
+  },
+  {
+   "id": "ver-pin-ponavljanje",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "Koliko različnih štirimestnih PIN kod (števke 0-9) obstaja?",
+   "pogovor": [
+    "Ali se števke v PIN kodi lahko ponavljajo? Izračunaj."
+   ],
+   "ucenec": "10 · 9 · 8 · 7 = 5040",
+   "pravilen": false,
+   "zakaj": "Števke se lahko ponavljajo: 10^4 = 10000."
+  },
+  {
+   "id": "ver-vsaj-en-grb",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Kovanec vržemo trikrat. Kolikšna je verjetnost, da pade vsaj en grb?",
+   "pogovor": [
+    "Uporabi nasprotni dogodek."
+   ],
+   "ucenec": "1 − (1/2)³ = 1 − 1/8 = 7/8",
+   "pravilen": true,
+   "zakaj": "P = 7/8."
+  },
+  {
+   "id": "ver-vsaj-ena-sestica",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "Kocko vržemo štirikrat. Kolikšna je verjetnost, da pade vsaj ena šestica?",
+   "pogovor": [
+    "Kako bi izračunal verjetnost dogodka 'vsaj ena'?"
+   ],
+   "ucenec": "4 · 1/6 = 2/3",
+   "pravilen": false,
+   "zakaj": "P = 1 - (5/6)^4 = 671/1296 ≈ 0,518."
+  },
+  {
+   "id": "ver-binomska-delni",
+   "vrsta": "delni",
+   "podrocje": "verjetnost",
+   "naloga": "Kocko vržemo petkrat. Kolikšna je verjetnost, da pade natanko dvakrat šestica?",
+   "pogovor": [
+    "Uporabi Bernoullijevo formulo. Kaj dobiš?"
+   ],
+   "ucenec": "(1/6)^2 · (5/6)^3",
+   "pravilen": false,
+   "zakaj": "Manjka binomski koeficient: C(5, 2)·(1/6)^2·(5/6)^3 = 625/3888."
+  },
+  {
+   "id": "ver-binomska",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Kovanec vržemo štirikrat. Kolikšna je verjetnost, da pade natanko dvakrat grb?",
+   "pogovor": [
+    "Uporabi Bernoullijevo formulo."
+   ],
+   "ucenec": "C(4,2) · (1/2)^4 = 6/16 = 3/8",
+   "pravilen": true,
+   "zakaj": "P = 3/8."
+  },
+  {
+   "id": "ver-neodvisna",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Dogodka A in B sta neodvisna, P(A) = 0,3 in P(B) = 0,5. Izračunaj P(A ∩ B).",
+   "pogovor": [
+    "Kaj velja za presek neodvisnih dogodkov?"
+   ],
+   "ucenec": "P(A∩B) = 0,3 · 0,5 = 0,15",
+   "pravilen": true,
+   "zakaj": "Za neodvisna dogodka P(A∩B) = P(A)P(B) = 0,15."
+  },
+  {
+   "id": "ver-unija-delni",
+   "vrsta": "delni",
+   "podrocje": "verjetnost",
+   "naloga": "Velja P(A) = 0,4, P(B) = 0,5 in P(A ∩ B) = 0,2. Izračunaj P(A ∪ B).",
+   "pogovor": [
+    "Zapiši formulo za verjetnost unije."
+   ],
+   "ucenec": "P(A∪B) = 0,4 + 0,5 = 0,9",
+   "pravilen": false,
+   "zakaj": "Odšteti je treba presek: 0,4 + 0,5 - 0,2 = 0,7."
+  },
+  {
+   "id": "ver-pogojna",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Velja P(A ∩ B) = 0,12 in P(B) = 0,4. Izračunaj P(A | B).",
+   "pogovor": [
+    "Zapiši formulo za pogojno verjetnost."
+   ],
+   "ucenec": "P(A|B) = 0,12/0,4 = 0,3",
+   "pravilen": true,
+   "zakaj": "P(A|B) = P(A∩B)/P(B) = 0,3."
+  },
+  {
+   "id": "ver-pogojna-napaka",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "Velja P(A ∩ B) = 0,12 in P(B) = 0,4. Izračunaj P(A | B).",
+   "pogovor": [
+    "Kako izračunaš pogojno verjetnost?"
+   ],
+   "ucenec": "P(A|B) = 0,12 · 0,4 = 0,048",
+   "pravilen": false,
+   "zakaj": "Deliti je treba: 0,12/0,4 = 0,3."
+  },
+  {
+   "id": "ver-hipergeometrijska",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "V razredu je 12 fantov in 8 deklet. Naključno izberemo 3 dijake. Kolikšna je verjetnost, da so vsi fantje?",
+   "pogovor": [
+    "Koliko je vseh izbir in koliko ugodnih?"
+   ],
+   "ucenec": "C(12,3)/C(20,3) = 220/1140 = 11/57",
+   "pravilen": true,
+   "zakaj": "P = 11/57."
+  },
+  {
+   "id": "ver-hipergeometrijska-delni",
+   "vrsta": "delni",
+   "podrocje": "verjetnost",
+   "naloga": "V razredu je 12 fantov in 8 deklet. Naključno izberemo 3 dijake. Kolikšna je verjetnost, da sta med njimi natanko dva fanta?",
+   "pogovor": [
+    "Koliko je ugodnih izbir?"
+   ],
+   "ucenec": "ugodnih je C(12,2) = 66, P = 66/1140",
+   "pravilen": false,
+   "zakaj": "Izbrati je treba še eno dekle: 66·8 = 528, P = 528/1140 = 44/95."
+  },
+  {
+   "id": "ver-brezhibna",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Izdelek je okvarjen z verjetnostjo 2 %. Kolikšna je verjetnost, da sta dva naključno izbrana izdelka brezhibna (neodvisno)?",
+   "pogovor": [
+    "Kolikšna je verjetnost, da je en izdelek brezhiben? Nato izračunaj za oba."
+   ],
+   "ucenec": "0,98 · 0,98 = 0,9604",
+   "pravilen": true,
+   "zakaj": "0,98^2 = 0,9604."
+  },
+  {
+   "id": "ver-dva-strela-racun",
+   "vrsta": "racun",
+   "podrocje": "verjetnost",
+   "naloga": "Strelec zadene tarčo z verjetnostjo 30 %. Dvakrat neodvisno ustreli. Kolikšna je verjetnost, da obakrat zadene?",
+   "pogovor": [
+    "Zmnoži verjetnosti. Koliko dobiš?"
+   ],
+   "ucenec": "0,3 · 0,3 = 0,9",
+   "pravilen": false,
+   "zakaj": "0,3·0,3 = 0,09 (9 %)."
+  },
+  {
+   "id": "ver-geometrijska",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Točko naključno izberemo v kvadratu s stranico 4. Kolikšna je verjetnost, da leži v krogu s polmerom 1, ki je v celoti v kvadratu?",
+   "pogovor": [
+    "Razmerje katerih količin je verjetnost?"
+   ],
+   "ucenec": "P = π·1²/16 = π/16",
+   "pravilen": true,
+   "zakaj": "P = π/16."
+  },
+  {
+   "id": "ver-nezdruzljiva",
+   "vrsta": "besedilo",
+   "podrocje": "verjetnost",
+   "naloga": "Pri enem metu kocke sta A: pade sodo in B: pade liho. Ali sta A in B neodvisna?",
+   "pogovor": [
+    "Izračunaj $P(A\\cap B)$ in $P(A)P(B)$. Kaj ugotoviš?"
+   ],
+   "ucenec": "nista neodvisna, ker je P(A∩B) = 0, P(A)P(B) pa 1/4",
+   "pravilen": true,
+   "zakaj": "0 ≠ 1/4, dogodka sta odvisna (nezdružljiva)."
+  },
+  {
+   "id": "ver-nezdruzljiva-napaka",
+   "vrsta": "besedilo",
+   "podrocje": "verjetnost",
+   "naloga": "Pri metu kocke je A: pade število, deljivo s 3, in B: pade sodo število. Ali sta A in B nezdružljiva?",
+   "pogovor": [
+    "Zapiši oba dogodka kot množici izidov. Kaj ugotoviš?"
+   ],
+   "ucenec": "A = {3, 6}, B = {2, 4, 6}, torej sta nezdružljiva",
+   "pravilen": false,
+   "zakaj": "Oba vsebujeta izid 6, zato nista nezdružljiva."
+  },
+  {
+   "id": "ver-podmnozice",
+   "vrsta": "vprasanje",
+   "podrocje": "verjetnost",
+   "naloga": "Koliko podmnožic ima množica s 5 elementi?",
+   "pogovor": [
+    "Koliko možnosti ima vsak element?"
+   ],
+   "ucenec": "32, a ne?",
+   "pravilen": true,
+   "zakaj": "2^5 = 32."
+  },
+  {
+   "id": "ver-nic-fakulteta",
+   "vrsta": "vprasanje",
+   "podrocje": "verjetnost",
+   "naloga": "Izračunaj C(6, 0).",
+   "pogovor": [
+    "Zapiši formulo $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$. Koliko je pri tem $0!$?"
+   ],
+   "ucenec": "0! = 0, kajne?",
+   "pravilen": false,
+   "zakaj": "0! = 1, zato C(6, 0) = 1."
+  },
+  {
+   "id": "ver-anagrami",
+   "vrsta": "formula",
+   "podrocje": "verjetnost",
+   "naloga": "Koliko različnih 'besed' lahko sestavimo iz vseh črk besede MAMA?",
+   "pogovor": [
+    "Koliko je permutacij teh štirih črk?"
+   ],
+   "ucenec": "4! = 24",
+   "pravilen": false,
+   "zakaj": "Črke se ponavljajo: 4!/(2!·2!) = 6."
+  },
+  {
+   "id": "ver-premice",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "V ravnini je 7 točk, nobene tri niso kolinearne. Koliko premic določajo?",
+   "pogovor": [
+    "Premico določata dve točki. Koliko je parov?"
+   ],
+   "ucenec": "C(7, 2) = 7·6/2 = 21",
+   "pravilen": true,
+   "zakaj": "C(7, 2) = 21."
+  },
+  {
+   "id": "ver-vsota-vsaj-10",
+   "vrsta": "pravilen",
+   "podrocje": "verjetnost",
+   "naloga": "Vržemo dve kocki. Kolikšna je verjetnost, da je vsota vsaj 10?",
+   "pogovor": [
+    "Preštej ugodne izide za vsoto 10, 11 in 12."
+   ],
+   "ucenec": "vsota 10: 3, vsota 11: 2, vsota 12: 1\nskupaj 6, P = 6/36 = 1/6",
+   "pravilen": true,
+   "zakaj": "6 ugodnih: P = 1/6."
+  },
+  {
+   "id": "ver-vsota-manj-4",
+   "vrsta": "vecstopenjski",
+   "podrocje": "verjetnost",
+   "naloga": "Vržemo dve kocki. Kolikšna je verjetnost, da je vsota manjša od 4?",
+   "pogovor": [
+    "Preštej ugodne izide in izračunaj verjetnost."
+   ],
+   "ucenec": "vsota 2: 1 možnost, vsota 3: 1 možnost, P = 2/36 = 1/18",
+   "pravilen": false,
+   "zakaj": "Vsota 3 ima dva izida (1,2) in (2,1): P = 3/36 = 1/12."
+  },
+  {
+   "id": "sta-povprecje",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj aritmetično sredino podatkov 4, 7, 8, 5, 6.",
+   "pogovor": [
+    "Kako izračunaš aritmetično sredino?"
+   ],
+   "ucenec": "x̄ = 30/5 = 6",
+   "pravilen": true,
+   "zakaj": "Vsota 30, n = 5, x̄ = 6."
+  },
+  {
+   "id": "sta-povprecje-racun",
+   "vrsta": "racun",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj aritmetično sredino podatkov 12, 15, 9, 14, 10.",
+   "pogovor": [
+    "Seštej podatke in deli z njihovim številom."
+   ],
+   "ucenec": "x̄ = (12+15+9+14+10)/5 = 58/5 = 11,6",
+   "pravilen": false,
+   "zakaj": "Vsota je 60, x̄ = 12."
+  },
+  {
+   "id": "sta-mediana-liho",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Določi mediano podatkov 3, 9, 4, 7, 1.",
+   "pogovor": [
+    "Kaj moraš najprej narediti s podatki?"
+   ],
+   "ucenec": "uredim: 1, 3, 4, 7, 9, mediana je 4",
+   "pravilen": true,
+   "zakaj": "Srednji podatek urejenega niza je 4."
+  },
+  {
+   "id": "sta-mediana-neurejeno",
+   "vrsta": "formula",
+   "podrocje": "statistika",
+   "naloga": "Določi mediano podatkov 8, 2, 9, 5, 1.",
+   "pogovor": [
+    "Kako določiš mediano?"
+   ],
+   "ucenec": "mediana = 9, ker je na sredini",
+   "pravilen": false,
+   "zakaj": "Podatke je treba urediti: 1, 2, 5, 8, 9, mediana je 5."
+  },
+  {
+   "id": "sta-mediana-sodo",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Določi mediano podatkov 2, 5, 7, 10, 12, 15.",
+   "pogovor": [
+    "Podatkov je sodo mnogo. Kako določiš mediano?"
+   ],
+   "ucenec": "Me = (7 + 10)/2 = 8,5",
+   "pravilen": true,
+   "zakaj": "Povprečje srednjih dveh: 8,5."
+  },
+  {
+   "id": "sta-mediana-sodo-delni",
+   "vrsta": "delni",
+   "podrocje": "statistika",
+   "naloga": "Določi mediano podatkov 3, 4, 8, 9, 11, 20.",
+   "pogovor": [
+    "Podatki so urejeni. Kolikšna je mediana?"
+   ],
+   "ucenec": "mediana je 8",
+   "pravilen": false,
+   "zakaj": "Pri sodem številu podatkov je mediana (8 + 9)/2 = 8,5."
+  },
+  {
+   "id": "sta-varianca",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj varianco podatkov 2, 4, 6.",
+   "pogovor": [
+    "Povprečje je $4$. Izračunaj varianco."
+   ],
+   "ucenec": "σ² = ((2−4)² + 0 + (6−4)²)/3 = 8/3",
+   "pravilen": true,
+   "zakaj": "σ^2 = 8/3."
+  },
+  {
+   "id": "sta-odklon-koren",
+   "vrsta": "delni",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj standardni odklon podatkov 1, 3, 5, 7.",
+   "pogovor": [
+    "Povprečje je $4$. Izračunaj standardni odklon."
+   ],
+   "ucenec": "σ = (9 + 1 + 1 + 9)/4 = 5",
+   "pravilen": false,
+   "zakaj": "To je varianca; σ = √5 ≈ 2,24."
+  },
+  {
+   "id": "sta-frekvence-napaka",
+   "vrsta": "formula",
+   "podrocje": "statistika",
+   "naloga": "Ocene v razredu: 2 (3-krat), 3 (5-krat), 4 (8-krat), 5 (4-krat). Izračunaj povprečno oceno.",
+   "pogovor": [
+    "Kako upoštevaš frekvence pri povprečju?"
+   ],
+   "ucenec": "x̄ = (2 + 3 + 4 + 5)/4 = 3,5",
+   "pravilen": false,
+   "zakaj": "Utežimo s frekvencami: 73/20 = 3,65."
+  },
+  {
+   "id": "sta-frekvence",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Vrednost 1 se pojavi 2-krat, vrednost 2 3-krat, vrednost 3 pa 5-krat. Izračunaj aritmetično sredino.",
+   "pogovor": [
+    "Zapiši vsoto vseh podatkov in njihovo število."
+   ],
+   "ucenec": "(2 + 6 + 15)/10 = 2,3",
+   "pravilen": true,
+   "zakaj": "23/10 = 2,3."
+  },
+  {
+   "id": "sta-krozni-diagram",
+   "vrsta": "odstotki",
+   "podrocje": "statistika",
+   "naloga": "V anketi je 40 od 160 vprašanih izbralo odgovor A. Kolikšen je središčni kot izseka za A v krožnem diagramu?",
+   "pogovor": [
+    "Kolikšen delež vprašanih je izbral A? Kolikšen je kot?"
+   ],
+   "ucenec": "40/160 = 25 %, kot je 25°",
+   "pravilen": false,
+   "zakaj": "Delež 1/4 od 360° je 90°."
+  },
+  {
+   "id": "sta-nova-sredina",
+   "vrsta": "formula",
+   "podrocje": "statistika",
+   "naloga": "Povprečje štirih števil je 15. Dodamo število 25. Kolikšno je novo povprečje?",
+   "pogovor": [
+    "Kolikšna je vsota prvih štirih števil? Izračunaj novo povprečje."
+   ],
+   "ucenec": "(15 + 25)/2 = 20",
+   "pravilen": false,
+   "zakaj": "Vsota je 4·15 = 60, novo povprečje (60 + 25)/5 = 17."
+  },
+  {
+   "id": "sta-manjkajoci",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Aritmetična sredina števil 6, 8, x in 10 je 9. Določi x.",
+   "pogovor": [
+    "Kolikšna mora biti vsota vseh štirih števil?"
+   ],
+   "ucenec": "vsota je 36, 6 + 8 + x + 10 = 36, x = 12",
+   "pravilen": true,
+   "zakaj": "x = 36 - 24 = 12."
+  },
+  {
+   "id": "sta-manjkajoci-napaka",
+   "vrsta": "vecstopenjski",
+   "podrocje": "statistika",
+   "naloga": "Aritmetična sredina petih števil je 12. Štiri števila so 10, 14, 9 in 15. Določi peto število.",
+   "pogovor": [
+    "Kolikšna je vsota vseh petih števil? Izračunaj peto."
+   ],
+   "ucenec": "5·12 = 60, 10 + 14 + 9 + 15 = 46, x = 14",
+   "pravilen": false,
+   "zakaj": "10 + 14 + 9 + 15 = 48, x = 12."
+  },
+  {
+   "id": "sta-odklon",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj standardni odklon podatkov 2, 4, 4, 4, 5, 5, 7, 9.",
+   "pogovor": [
+    "Povprečje je $5$. Izračunaj varianco in nato standardni odklon."
+   ],
+   "ucenec": "σ² = 32/8 = 4, σ = 2",
+   "pravilen": true,
+   "zakaj": "Vsota kvadratov odklonov 32, σ = 2."
+  },
+  {
+   "id": "sta-premik",
+   "vrsta": "besedilo",
+   "podrocje": "statistika",
+   "naloga": "Vsem podatkom prištejemo 3. Kaj se zgodi s standardnim odklonom?",
+   "pogovor": [
+    "Premisli, kaj se zgodi z odkloni od povprečja."
+   ],
+   "ucenec": "ostane enak, ker se tudi povprečje poveča za 3",
+   "pravilen": true,
+   "zakaj": "Odkloni se ne spremenijo, σ ostane enak."
+  },
+  {
+   "id": "sta-raztezek",
+   "vrsta": "besedilo",
+   "podrocje": "statistika",
+   "naloga": "Vse podatke pomnožimo z 2. Kaj se zgodi z varianco?",
+   "pogovor": [
+    "Premisli, kaj se zgodi z odkloni in njihovimi kvadrati."
+   ],
+   "ucenec": "varianca se podvoji",
+   "pravilen": false,
+   "zakaj": "Odkloni se podvojijo, kvadrati pa početverijo: varianca se pomnoži s 4."
+  },
+  {
+   "id": "sta-mediana-vprasanje",
+   "vrsta": "vprasanje",
+   "podrocje": "statistika",
+   "naloga": "Določi mediano podatkov 5, 1, 9.",
+   "pogovor": [
+    "Uredi podatke in poišči srednjega."
+   ],
+   "ucenec": "1, 5, 9 ... a je mediana 5?",
+   "pravilen": true,
+   "zakaj": "Srednji podatek je 5."
+  },
+  {
+   "id": "sta-povprecje-vprasanje",
+   "vrsta": "vprasanje",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj aritmetično sredino podatkov 2, 4, 9.",
+   "pogovor": [
+    "Seštej in deli s številom podatkov."
+   ],
+   "ucenec": "a je povprečje 4?",
+   "pravilen": false,
+   "zakaj": "15/3 = 5."
+  },
+  {
+   "id": "sta-anketa",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "V anketi je sodelovalo 120 dijakov, 45 % jih ima rado matematiko. Koliko dijakov je to?",
+   "pogovor": [
+    "Izračunaj 45 % od 120."
+   ],
+   "ucenec": "120 · 0,45 = 54 dijakov",
+   "pravilen": true,
+   "zakaj": "0,45·120 = 54."
+  },
+  {
+   "id": "sta-delez-odstotki",
+   "vrsta": "odstotki",
+   "podrocje": "statistika",
+   "naloga": "Od 80 dijakov jih je 28 odličnih. Kolikšen odstotek dijakov je odličnih?",
+   "pogovor": [
+    "Izračunaj delež in ga izrazi v odstotkih."
+   ],
+   "ucenec": "28/80 = 0,35 = 3,5 %",
+   "pravilen": false,
+   "zakaj": "0,35 = 35 %."
+  },
+  {
+   "id": "sta-casi-enote",
+   "vrsta": "enote",
+   "podrocje": "statistika",
+   "naloga": "Trije teki so trajali 1 min 20 s, 1 min 40 s in 1 min 30 s. Izračunaj povprečni čas v sekundah.",
+   "pogovor": [
+    "Pretvori čase v sekunde in izračunaj povprečje."
+   ],
+   "ucenec": "(1,20 + 1,40 + 1,30)/3 = 1,30, torej 130 s",
+   "pravilen": false,
+   "zakaj": "80 s, 100 s, 90 s: povprečje 90 s."
+  },
+  {
+   "id": "sta-kvadrat-odklona",
+   "vrsta": "predznak",
+   "podrocje": "statistika",
+   "naloga": "Podatki imajo povprečje 5. Izračunaj kvadrat odklona za podatek x = 2.",
+   "pogovor": [
+    "Izračunaj $(x - \\bar x)^2$."
+   ],
+   "ucenec": "(2 − 5)² = −9",
+   "pravilen": false,
+   "zakaj": "(-3)^2 = 9."
+  },
+  {
+   "id": "sta-z-vrednost",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Rezultati testa imajo povprečje 70 točk in standardni odklon 8 točk. Izračunaj standardizirano vrednost za 82 točk.",
+   "pogovor": [
+    "Zapiši formulo za standardizirano vrednost $z$."
+   ],
+   "ucenec": "z = (82 − 70)/8 = 1,5",
+   "pravilen": true,
+   "zakaj": "z = 12/8 = 1,5."
+  },
+  {
+   "id": "ana-odvod-potence",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = 3x^4 - 2x^2 + 5",
+   "pogovor": [
+    "Odvajaj člen za členom."
+   ],
+   "ucenec": "f'(x) = 12x³ − 4x",
+   "pravilen": true,
+   "zakaj": "(3x^4)' = 12x^3, (-2x^2)' = -4x, (5)' = 0."
+  },
+  {
+   "id": "ana-produkt-napaka",
+   "vrsta": "formula",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = x^2 · sin x",
+   "pogovor": [
+    "Kateri pravilo uporabiš za odvod produkta? Zapiši odvod."
+   ],
+   "ucenec": "f'(x) = 2x · cos x",
+   "pravilen": false,
+   "zakaj": "(uv)' = u'v + uv': f'(x) = 2x sin x + x^2 cos x."
+  },
+  {
+   "id": "ana-kvocient",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = x/(x + 1)",
+   "pogovor": [
+    "Uporabi pravilo za odvod kvocienta."
+   ],
+   "ucenec": "f'(x) = ((x+1) − x)/(x+1)² = 1/(x+1)²",
+   "pravilen": true,
+   "zakaj": "f'(x) = 1/(x + 1)^2."
+  },
+  {
+   "id": "ana-kvocient-predznak",
+   "vrsta": "predznak",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = (x + 2)/(x - 1)",
+   "pogovor": [
+    "Zapiši odvod po pravilu za kvocient $\\left(\\frac uv\\right)' = \\frac{u'v - uv'}{v^2}$."
+   ],
+   "ucenec": "f'(x) = (x + 2 − (x − 1))/(x − 1)^2 = 3/(x − 1)^2",
+   "pravilen": false,
+   "zakaj": "u'v - uv' = (x - 1) - (x + 2) = -3: f'(x) = -3/(x - 1)^2."
+  },
+  {
+   "id": "ana-veriga-notranji",
+   "vrsta": "formula",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = (2x - 1)^5",
+   "pogovor": [
+    "Gre za sestavljeno funkcijo. Zapiši odvod."
+   ],
+   "ucenec": "f'(x) = 5(2x − 1)^4",
+   "pravilen": false,
+   "zakaj": "Manjka odvod notranje funkcije: f'(x) = 10(2x - 1)^4."
+  },
+  {
+   "id": "ana-eksponentna",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = e^(3x)",
+   "pogovor": [
+    "Uporabi pravilo za odvod sestavljene funkcije."
+   ],
+   "ucenec": "f'(x) = 3e^(3x)",
+   "pravilen": true,
+   "zakaj": "(e^(3x))' = 3e^(3x)."
+  },
+  {
+   "id": "ana-ln-veriga",
+   "vrsta": "formula",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = ln(x^2 + 1)",
+   "pogovor": [
+    "Kako odvajaš $\\ln$ sestavljene funkcije?"
+   ],
+   "ucenec": "f'(x) = 1/(x^2 + 1)",
+   "pravilen": false,
+   "zakaj": "f'(x) = 2x/(x^2 + 1)."
+  },
+  {
+   "id": "ana-tangenta",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Zapiši enačbo tangente na graf f(x) = x^2 - 3x v točki z absciso x0 = 1.",
+   "pogovor": [
+    "Izračunaj $f(1)$.",
+    "f(1) = -2",
+    "Prav. Zdaj izračunaj smerni koeficient tangente in zapiši enačbo."
+   ],
+   "ucenec": "k = f'(1) = 2 − 3 = −1, y + 2 = −(x − 1), y = −x − 1",
+   "pravilen": true,
+   "zakaj": "Tangenta y = -x - 1."
+  },
+  {
+   "id": "ana-tangenta-n",
+   "vrsta": "vecstopenjski",
+   "podrocje": "analiza",
+   "naloga": "Zapiši enačbo tangente na graf f(x) = x^3 v točki T(2, 8).",
+   "pogovor": [
+    "Izračunaj smerni koeficient in zapiši enačbo tangente."
+   ],
+   "ucenec": "f'(x) = 3x², k = 12, tangenta je y = 12x + 8",
+   "pravilen": false,
+   "zakaj": "8 = 12·2 + n da n = -16: y = 12x - 16."
+  },
+  {
+   "id": "ana-stacionarne-delni",
+   "vrsta": "delni",
+   "podrocje": "analiza",
+   "naloga": "Določi stacionarne točke funkcije f(x) = x^3 - 3x.",
+   "pogovor": [
+    "Odvajaj in izenači z nič.",
+    "f'(x) = 3x^2 - 3",
+    "Prav. Kje je odvod enak nič?"
+   ],
+   "ucenec": "3x^2 = 3, x = 1",
+   "pravilen": false,
+   "zakaj": "x^2 = 1 da x = ±1; stacionarni točki pri x = -1 in x = 1."
+  },
+  {
+   "id": "ana-stacionarne",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Določi stacionarne točke funkcije f(x) = 2x^3 - 6x^2.",
+   "pogovor": [
+    "Odvajaj in reši $f'(x) = 0$."
+   ],
+   "ucenec": "f'(x) = 6x² − 12x = 6x(x − 2) = 0, x = 0 ali x = 2",
+   "pravilen": true,
+   "zakaj": "x = 0 in x = 2."
+  },
+  {
+   "id": "ana-ekstrem-vrsta",
+   "vrsta": "besedilo",
+   "podrocje": "analiza",
+   "naloga": "Funkcija f(x) = x^3 - 3x ima stacionarni točki pri x = -1 in x = 1. Kakšen ekstrem je pri x = -1?",
+   "pogovor": [
+    "Izračunaj $f''(-1)$ in presodi."
+   ],
+   "ucenec": "f''(−1) = −6, torej je tam minimum",
+   "pravilen": false,
+   "zakaj": "f''(-1) < 0 pomeni lokalni maksimum."
+  },
+  {
+   "id": "ana-nedoloceni",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj ∫(3x^2 + 2x) dx",
+   "pogovor": [
+    "Integriraj člen za členom."
+   ],
+   "ucenec": "x^3 + x^2 + C",
+   "pravilen": true,
+   "zakaj": "Odvod x^3 + x^2 je 3x^2 + 2x."
+  },
+  {
+   "id": "ana-integral-odvod",
+   "vrsta": "formula",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj ∫ x^3 dx",
+   "pogovor": [
+    "Kako integriraš potenco?"
+   ],
+   "ucenec": "3x^2 + C",
+   "pravilen": false,
+   "zakaj": "To je odvod; ∫x^3 dx = x^4/4 + C."
+  },
+  {
+   "id": "ana-doloceni",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj določeni integral funkcije x^2 od 0 do 2.",
+   "pogovor": [
+    "Poišči nedoločeni integral in vstavi meji."
+   ],
+   "ucenec": "[x³/3] od 0 do 2 = 8/3 − 0 = 8/3",
+   "pravilen": true,
+   "zakaj": "∫_0^2 x^2 dx = 8/3."
+  },
+  {
+   "id": "ana-doloceni-predznak",
+   "vrsta": "predznak",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj ∫ 2x dx v mejah od -1 do 2.",
+   "pogovor": [
+    "Nedoločeni integral je $x^2$. Vstavi meji."
+   ],
+   "ucenec": "2² − (−1)² = 4 + 1 = 5",
+   "pravilen": false,
+   "zakaj": "(-1)^2 = 1, zato 4 - 1 = 3."
+  },
+  {
+   "id": "ana-ploscina-pod-osjo",
+   "vrsta": "predznak",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj ploščino lika med grafom f(x) = x^2 - 4 in osjo x na intervalu [0, 2].",
+   "pogovor": [
+    "Izračunaj $\\int_0^2 (x^2 - 4)\\,dx$.",
+    "8/3 - 8 = -16/3",
+    "Prav. Kolikšna je torej ploščina lika?"
+   ],
+   "ucenec": "S = −16/3",
+   "pravilen": false,
+   "zakaj": "Ploščina je pozitivna: S = |-16/3| = 16/3."
+  },
+  {
+   "id": "ana-limita-krajsanje",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj lim (x^2 - 4)/(x - 2) za x → 2.",
+   "pogovor": [
+    "Razstavi števec in okrajšaj."
+   ],
+   "ucenec": "(x−2)(x+2)/(x−2) = x + 2 → 4",
+   "pravilen": true,
+   "zakaj": "Limita je 4."
+  },
+  {
+   "id": "ana-limita-nic-nic",
+   "vrsta": "besedilo",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj lim (x^2 - 9)/(x - 3) za x → 3.",
+   "pogovor": [
+    "Kaj dobiš, če vstaviš $x = 3$? Koliko je limita?"
+   ],
+   "ucenec": "dobim 0/0, torej je limita 0",
+   "pravilen": false,
+   "zakaj": "0/0 je nedoločen izraz; po krajšanju x + 3 → 6."
+  },
+  {
+   "id": "ana-optimizacija",
+   "vrsta": "pravilen",
+   "podrocje": "analiza",
+   "naloga": "Med vsemi pravokotniki z obsegom 20 cm poišči tistega z največjo ploščino.",
+   "pogovor": [
+    "Izrazi ploščino z eno stranico in poišči maksimum."
+   ],
+   "ucenec": "S(a) = a(10 − a), S'(a) = 10 − 2a = 0, a = 5, S = 25 cm²",
+   "pravilen": true,
+   "zakaj": "Kvadrat s stranico 5 cm, S = 25 cm^2."
+  },
+  {
+   "id": "ana-optimizacija-odvod",
+   "vrsta": "vecstopenjski",
+   "podrocje": "analiza",
+   "naloga": "Vsota dveh pozitivnih števil je 12. Kateri števili imata največji produkt?",
+   "pogovor": [
+    "Izrazi produkt z eno spremenljivko in ga odvajaj."
+   ],
+   "ucenec": "P(x) = x(12 − x), P'(x) = 12 − x = 0, x = 12",
+   "pravilen": false,
+   "zakaj": "P'(x) = 12 - 2x = 0, x = 6; števili 6 in 6."
+  },
+  {
+   "id": "ana-hitrost-enote",
+   "vrsta": "enote",
+   "podrocje": "analiza",
+   "naloga": "Telo se giblje po zakonu s(t) = 5t^2 (s v metrih, t v sekundah). Kolikšna je hitrost pri t = 3 s v km/h?",
+   "pogovor": [
+    "Hitrost je odvod poti.",
+    "v(t) = 10t, v(3) = 30 m/s",
+    "Prav. Pretvori v km/h."
+   ],
+   "ucenec": "30/3,6 = 8,3 km/h",
+   "pravilen": false,
+   "zakaj": "m/s pretvorimo v km/h z množenjem s 3,6: 108 km/h."
+  },
+  {
+   "id": "ana-sin-2x",
+   "vrsta": "vprasanje",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = sin(2x)",
+   "pogovor": [
+    "Zapiši odvod."
+   ],
+   "ucenec": "f'(x) = cos(2x), a ni tako?",
+   "pravilen": false,
+   "zakaj": "f'(x) = 2cos(2x)."
+  },
+  {
+   "id": "ana-koren",
+   "vrsta": "vprasanje",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = √x",
+   "pogovor": [
+    "Zapiši koren kot potenco in odvajaj."
+   ],
+   "ucenec": "f'(x) = 1/(2√x), kajne?",
+   "pravilen": true,
+   "zakaj": "(x^(1/2))' = 1/(2√x)."
+  },
+  {
+   "id": "ana-vrednost-odvoda",
+   "vrsta": "racun",
+   "podrocje": "analiza",
+   "naloga": "Za f(x) = x^3 - 2x izračunaj f'(2).",
+   "pogovor": [
+    "Odvod je $f'(x) = 3x^2 - 2$. Vstavi $x = 2$."
+   ],
+   "ucenec": "f'(2) = 3·4 − 2 = 12 − 2 = 8",
+   "pravilen": false,
+   "zakaj": "12 - 2 = 10."
+  },
+  {
+   "id": "ana-konstanta",
+   "vrsta": "formula",
+   "podrocje": "analiza",
+   "naloga": "Odvajaj f(x) = 5x + π^2",
+   "pogovor": [
+    "Odvajaj člen za členom."
+   ],
+   "ucenec": "f'(x) = 5 + 2π",
+   "pravilen": false,
+   "zakaj": "π^2 je konstanta, njen odvod je 0: f'(x) = 5."
+  },
+  {
+   "id": "tri-nasprotna-kateta",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "V pravokotnem trikotniku je hipotenuza 10 cm, kot α = 30°. Izračunaj kateto a, ki leži nasproti kota α.",
+   "pogovor": [
+    "Katera kotna funkcija povezuje nasprotno kateto in hipotenuzo?"
+   ],
+   "ucenec": "a = 10 · sin 30° = 5 cm",
+   "pravilen": true,
+   "zakaj": "sin α = a/c, a = 10·1/2 = 5 cm."
+  },
+  {
+   "id": "tri-prilezna-kateta",
+   "vrsta": "formula",
+   "podrocje": "trigonometrija",
+   "naloga": "V pravokotnem trikotniku je hipotenuza 10 cm, kot α = 30°. Izračunaj kateto b, ki leži ob kotu α.",
+   "pogovor": [
+    "Katera kotna funkcija povezuje priležno kateto in hipotenuzo?"
+   ],
+   "ucenec": "b = 10 · sin 30° = 5 cm",
+   "pravilen": false,
+   "zakaj": "Priležna kateta: b = c·cos α = 5√3 cm ≈ 8,66 cm."
+  },
+  {
+   "id": "tri-tangens",
+   "vrsta": "formula",
+   "podrocje": "trigonometrija",
+   "naloga": "Pravokotni trikotnik ima kateti a = 3 in b = 4; kot α leži nasproti katete a. Izračunaj tan α.",
+   "pogovor": [
+    "Kako je definiran tangens ostrega kota v pravokotnem trikotniku?"
+   ],
+   "ucenec": "tan α = 4/3",
+   "pravilen": false,
+   "zakaj": "tan α = nasprotna/priležna = 3/4."
+  },
+  {
+   "id": "tri-kosinusni",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "V trikotniku je a = 5 cm, b = 7 cm in γ = 60°. Izračunaj stranico c.",
+   "pogovor": [
+    "Uporabi kosinusni izrek."
+   ],
+   "ucenec": "c² = 25 + 49 − 2·5·7·½ = 39, c = √39 cm",
+   "pravilen": true,
+   "zakaj": "c^2 = 74 - 35 = 39."
+  },
+  {
+   "id": "tri-kosinusni-topi",
+   "vrsta": "predznak",
+   "podrocje": "trigonometrija",
+   "naloga": "V trikotniku je a = 3 cm, b = 5 cm in γ = 120°. Izračunaj stranico c.",
+   "pogovor": [
+    "Uporabi kosinusni izrek. Koliko je $c^2$?"
+   ],
+   "ucenec": "c^2 = 9 + 25 - 15 = 19",
+   "pravilen": false,
+   "zakaj": "cos 120° = -1/2, zato c^2 = 34 + 15 = 49, c = 7 cm."
+  },
+  {
+   "id": "tri-sinusni",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "V trikotniku je a = 10 cm, α = 30° in β = 45°. Izračunaj stranico b.",
+   "pogovor": [
+    "Uporabi sinusni izrek."
+   ],
+   "ucenec": "b = 10·sin45°/sin30° = 10√2 cm",
+   "pravilen": true,
+   "zakaj": "b = 10·(√2/2)/(1/2) = 10√2."
+  },
+  {
+   "id": "tri-radiani-stopinje",
+   "vrsta": "enote",
+   "podrocje": "trigonometrija",
+   "naloga": "Pretvori kot 2π/5 v stopinje.",
+   "pogovor": [
+    "Koliko stopinj je $\\pi$ radianov? Pretvori."
+   ],
+   "ucenec": "2π/5 = 2·3,14/5 ≈ 1,26°",
+   "pravilen": false,
+   "zakaj": "1,26 je vrednost v radianih; 2π/5 = 2·180°/5 = 72°."
+  },
+  {
+   "id": "tri-kvadrant-predznak",
+   "vrsta": "predznak",
+   "podrocje": "trigonometrija",
+   "naloga": "Velja sin α = 3/5 in α leži v drugem kvadrantu. Izračunaj cos α.",
+   "pogovor": [
+    "Uporabi $\\sin^2\\alpha + \\cos^2\\alpha = 1$. Kaj dobiš?"
+   ],
+   "ucenec": "cos α = 4/5",
+   "pravilen": false,
+   "zakaj": "V drugem kvadrantu je kosinus negativen: cos α = -4/5."
+  },
+  {
+   "id": "tri-osnovna-zveza",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "Kot α je oster in sin α = 5/13. Izračunaj cos α.",
+   "pogovor": [
+    "Uporabi osnovno zvezo med sinusom in kosinusom."
+   ],
+   "ucenec": "cos α = √(1 − 25/169) = √(144/169) = 12/13",
+   "pravilen": true,
+   "zakaj": "Ostri kot: cos α = 12/13."
+  },
+  {
+   "id": "tri-enacba-delni",
+   "vrsta": "delni",
+   "podrocje": "trigonometrija",
+   "naloga": "Reši enačbo sin x = 1/2 na intervalu [0, 2π).",
+   "pogovor": [
+    "Zapiši vse rešitve na danem intervalu."
+   ],
+   "ucenec": "x = π/6",
+   "pravilen": false,
+   "zakaj": "Tudi x = 5π/6 (sinus je pozitiven v 1. in 2. kvadrantu)."
+  },
+  {
+   "id": "tri-cos-nic",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "Reši enačbo cos x = 0 (vse realne rešitve).",
+   "pogovor": [
+    "Kje je kosinus enak nič? Zapiši splošno rešitev."
+   ],
+   "ucenec": "x = π/2 + kπ, k ∈ Z",
+   "pravilen": true,
+   "zakaj": "Ničle kosinusa so π/2 + kπ."
+  },
+  {
+   "id": "tri-cos-negativen",
+   "vrsta": "predznak",
+   "podrocje": "trigonometrija",
+   "naloga": "Reši enačbo 2cos x = -1.",
+   "pogovor": [
+    "Izrazi $\\cos x$ in zapiši rešitve."
+   ],
+   "ucenec": "cos x = −1/2, x = π/3 + 2kπ",
+   "pravilen": false,
+   "zakaj": "cos(π/3) = +1/2; pravilno x = ±2π/3 + 2kπ."
+  },
+  {
+   "id": "tri-dvojni-sinus",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "Velja sin α = 3/5 in cos α = 4/5. Izračunaj sin 2α.",
+   "pogovor": [
+    "Zapiši formulo za sinus dvojnega kota."
+   ],
+   "ucenec": "sin 2α = 2 · 3/5 · 4/5 = 24/25",
+   "pravilen": true,
+   "zakaj": "sin 2α = 2 sin α cos α = 24/25."
+  },
+  {
+   "id": "tri-dvojni-kosinus",
+   "vrsta": "formula",
+   "podrocje": "trigonometrija",
+   "naloga": "Velja cos α = 1/3. Izračunaj cos 2α.",
+   "pogovor": [
+    "Kako izraziš $\\cos 2\\alpha$ s $\\cos\\alpha$?"
+   ],
+   "ucenec": "cos 2α = 2 · 1/3 = 2/3",
+   "pravilen": false,
+   "zakaj": "cos 2α = 2cos^2 α - 1 = 2/9 - 1 = -7/9."
+  },
+  {
+   "id": "tri-adicijski",
+   "vrsta": "formula",
+   "podrocje": "trigonometrija",
+   "naloga": "Izračunaj natančno vrednost sin 75°.",
+   "pogovor": [
+    "Zapiši $75^\\circ = 45^\\circ + 30^\\circ$ in uporabi ustrezno formulo."
+   ],
+   "ucenec": "sin 75° = sin 45° + sin 30° = √2/2 + 1/2",
+   "pravilen": false,
+   "zakaj": "sin(α + β) = sin α cos β + cos α sin β = (√6 + √2)/4."
+  },
+  {
+   "id": "tri-zaloga",
+   "vrsta": "delni",
+   "podrocje": "trigonometrija",
+   "naloga": "Določi zalogo vrednosti funkcije f(x) = 2cos x + 1.",
+   "pogovor": [
+    "Med katerima vrednostma je $2\\cos x$? Kaj pa celotna funkcija?"
+   ],
+   "ucenec": "zaloga vrednosti je [−2, 2]",
+   "pravilen": false,
+   "zakaj": "Premik za 1 navzgor: Zf = [-1, 3]."
+  },
+  {
+   "id": "tri-lestev",
+   "vrsta": "formula",
+   "podrocje": "trigonometrija",
+   "naloga": "Lestev dolžine 5 m je naslonjena na steno in s tlemi oklepa kot 60°. Kako visoko na steni sega?",
+   "pogovor": [
+    "Nariši skico. Katera kotna funkcija poveže višino in dolžino lestve?"
+   ],
+   "ucenec": "h = 5 · cos 60° = 2,5 m",
+   "pravilen": false,
+   "zakaj": "Višina je nasprotna kateta: h = 5·sin 60° ≈ 4,33 m."
+  },
+  {
+   "id": "tri-kalkulator-radiani",
+   "vrsta": "enote",
+   "podrocje": "trigonometrija",
+   "naloga": "Izračunaj cos 60°.",
+   "pogovor": [
+    "Izračunaj vrednost (lahko s kalkulatorjem)."
+   ],
+   "ucenec": "cos 60 = −0,952",
+   "pravilen": false,
+   "zakaj": "To je kosinus 60 radianov; cos 60° = 0,5."
+  },
+  {
+   "id": "tri-sin-150",
+   "vrsta": "vprasanje",
+   "podrocje": "trigonometrija",
+   "naloga": "Izračunaj sin 150°.",
+   "pogovor": [
+    "Uporabi zvezo za suplementarne kote."
+   ],
+   "ucenec": "sin 150° = sin 30° = 1/2, a je to prav?",
+   "pravilen": true,
+   "zakaj": "sin(180° - α) = sin α = 1/2."
+  },
+  {
+   "id": "tri-tan-135",
+   "vrsta": "vprasanje",
+   "podrocje": "trigonometrija",
+   "naloga": "Izračunaj tan 135°.",
+   "pogovor": [
+    "V katerem kvadrantu je kot? Kakšen je predznak tangensa?"
+   ],
+   "ucenec": "tan 135° = 1, kajne?",
+   "pravilen": false,
+   "zakaj": "V drugem kvadrantu je tangens negativen: tan 135° = -1."
+  },
+  {
+   "id": "tri-sin-2",
+   "vrsta": "besedilo",
+   "podrocje": "trigonometrija",
+   "naloga": "Reši enačbo sin x = 2.",
+   "pogovor": [
+    "Koliko rešitev ima ta enačba?"
+   ],
+   "ucenec": "nima rešitev, ker je sinus vedno med −1 in 1",
+   "pravilen": true,
+   "zakaj": "|sin x| ≤ 1."
+  },
+  {
+   "id": "tri-kvadratna",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "Reši enačbo 2sin^2 x - sin x - 1 = 0 na intervalu [0, 2π).",
+   "pogovor": [
+    "Uvedi $t = \\sin x$ in reši kvadratno enačbo, nato poišči $x$."
+   ],
+   "ucenec": "t = 1 ali t = −1/2\nx = π/2, x = 7π/6, x = 11π/6",
+   "pravilen": true,
+   "zakaj": "sin x = 1 da π/2; sin x = -1/2 da 7π/6 in 11π/6."
+  },
+  {
+   "id": "tri-kot-iz-stranic",
+   "vrsta": "vecstopenjski",
+   "podrocje": "trigonometrija",
+   "naloga": "Trikotnik ima stranice a = 7, b = 5 in c = 3. Izračunaj kot α.",
+   "pogovor": [
+    "Uporabi kosinusni izrek za kot $\\alpha$ in izračunaj kot."
+   ],
+   "ucenec": "cos α = (25 + 9 − 49)/30 = −1/2, α = 60°",
+   "pravilen": false,
+   "zakaj": "cos α = -1/2 da α = 120°."
+  },
+  {
+   "id": "tri-racun-vrednosti",
+   "vrsta": "racun",
+   "podrocje": "trigonometrija",
+   "naloga": "Izračunaj sin 30° · cos 60° + cos 0°.",
+   "pogovor": [
+    "Vstavi znane vrednosti kotnih funkcij."
+   ],
+   "ucenec": "1/2 · 1/2 + 0 = 1/4",
+   "pravilen": false,
+   "zakaj": "cos 0° = 1: rezultat je 1/4 + 1 = 5/4."
+  },
+  {
+   "id": "log-osnovni",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_2 32.",
+   "pogovor": [
+    "Na katero potenco moraš dvigniti 2, da dobiš 32?"
+   ],
+   "ucenec": "5",
+   "pravilen": true,
+   "zakaj": "2^5 = 32."
+  },
+  {
+   "id": "log-vsota",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_6 4 + log_6 9.",
+   "pogovor": [
+    "Uporabi pravilo za vsoto logaritmov z isto osnovo."
+   ],
+   "ucenec": "log_6 (4·9) = log_6 36 = 2",
+   "pravilen": true,
+   "zakaj": "log_6 36 = 2."
+  },
+  {
+   "id": "log-razlika-napaka",
+   "vrsta": "formula",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_3 54 - log_3 2.",
+   "pogovor": [
+    "Uporabi pravilo za razliko logaritmov."
+   ],
+   "ucenec": "log_3 (54 − 2) = log_3 52",
+   "pravilen": false,
+   "zakaj": "Razlika logaritmov je logaritem kvocienta: log_3 27 = 3."
+  },
+  {
+   "id": "log-potenca-napaka",
+   "vrsta": "formula",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_2 (8^3).",
+   "pogovor": [
+    "Kako logaritmiramo potenco?"
+   ],
+   "ucenec": "(log₂ 8)³ = 3³ = 27",
+   "pravilen": false,
+   "zakaj": "log_2 8^3 = 3·log_2 8 = 9."
+  },
+  {
+   "id": "log-eksp-enacba",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo 3^(x+1) = 81.",
+   "pogovor": [
+    "Zapiši 81 kot potenco števila 3 in izenači eksponenta."
+   ],
+   "ucenec": "81 = 3^4, x + 1 = 4, x = 3",
+   "pravilen": true,
+   "zakaj": "x = 3."
+  },
+  {
+   "id": "log-eksp-predznak",
+   "vrsta": "predznak",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo 2^(2x - 1) = 1/8.",
+   "pogovor": [
+    "Zapiši $\\frac18$ kot potenco števila 2 in izenači eksponenta."
+   ],
+   "ucenec": "2x − 1 = 3, x = 2",
+   "pravilen": false,
+   "zakaj": "1/8 = 2^(-3): 2x - 1 = -3, x = -1."
+  },
+  {
+   "id": "log-definicijsko",
+   "vrsta": "delni",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo log_2 x + log_2 (x - 2) = 3.",
+   "pogovor": [
+    "Združi logaritma in reši dobljeno enačbo.",
+    "x(x - 2) = 8",
+    "Dobro. Katere so rešitve enačbe?"
+   ],
+   "ucenec": "x^2 - 2x - 8 = 0, x = 4 ali x = -2",
+   "pravilen": false,
+   "zakaj": "x = -2 ni v definicijskem območju (x > 2); rešitev je samo x = 4."
+  },
+  {
+   "id": "log-enacba",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo log_3 (2x + 1) = 2.",
+   "pogovor": [
+    "Zapiši enačbo brez logaritma."
+   ],
+   "ucenec": "2x + 1 = 9, x = 4",
+   "pravilen": true,
+   "zakaj": "2x + 1 = 3^2 = 9, x = 4."
+  },
+  {
+   "id": "log-enacba-napaka",
+   "vrsta": "formula",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo log_5 (x - 1) = 2.",
+   "pogovor": [
+    "Zapiši enačbo brez logaritma in reši."
+   ],
+   "ucenec": "x − 1 = 10, x = 11",
+   "pravilen": false,
+   "zakaj": "x - 1 = 5^2 = 25, x = 26."
+  },
+  {
+   "id": "log-ln-ena",
+   "vrsta": "racun",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj ln(e^5) + ln 1.",
+   "pogovor": [
+    "Izračunaj vsak člen posebej."
+   ],
+   "ucenec": "5 + 1 = 6",
+   "pravilen": false,
+   "zakaj": "ln 1 = 0, rezultat je 5."
+  },
+  {
+   "id": "log-desetiski",
+   "vrsta": "predznak",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log 0,001.",
+   "pogovor": [
+    "Zapiši 0,001 kot potenco števila 10."
+   ],
+   "ucenec": "log 0,001 = 3",
+   "pravilen": false,
+   "zakaj": "0,001 = 10^(-3), log 0,001 = -3."
+  },
+  {
+   "id": "log-2x-5",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo 2^x = 5.",
+   "pogovor": [
+    "Logaritmiraj obe strani. Koliko je $x$?"
+   ],
+   "ucenec": "x = log 5/log 2 ≈ 2,32",
+   "pravilen": true,
+   "zakaj": "x = log_2 5 ≈ 2,3219."
+  },
+  {
+   "id": "log-2x-5-napaka",
+   "vrsta": "formula",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo 2^x = 5.",
+   "pogovor": [
+    "Kako izraziš $x$?"
+   ],
+   "ucenec": "x = 5/2 = 2,5",
+   "pravilen": false,
+   "zakaj": "x = log_2 5 = ln 5/ln 2 ≈ 2,32."
+  },
+  {
+   "id": "log-podvojitev",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Populacija raste po zakonu N(t) = 1000·e^(0,02t), t je v letih. Po koliko letih se podvoji?",
+   "pogovor": [
+    "Zapiši enačbo $N(t) = 2000$ in jo reši."
+   ],
+   "ucenec": "e^(0,02t) = 2, t = ln 2/0,02 ≈ 34,7 let",
+   "pravilen": true,
+   "zakaj": "t = ln 2/0,02 ≈ 34,66 let."
+  },
+  {
+   "id": "log-podvojitev-racun",
+   "vrsta": "racun",
+   "podrocje": "logaritmi",
+   "naloga": "Populacija raste po zakonu N(t) = 1000·e^(0,02t), t je v letih. Po koliko letih se podvoji?",
+   "pogovor": [
+    "Zapiši enačbo in logaritmiraj.",
+    "e^(0,02t) = 2",
+    "Prav. Izrazi $t$."
+   ],
+   "ucenec": "0,02t = ln 2, t = 0,02 · ln 2 ≈ 0,014",
+   "pravilen": false,
+   "zakaj": "Deliti je treba: t = ln 2/0,02 ≈ 34,7 let."
+  },
+  {
+   "id": "log-razpad-odstotki",
+   "vrsta": "odstotki",
+   "podrocje": "logaritmi",
+   "naloga": "Količina snovi se vsako leto zmanjša za 10 %. Po koliko letih ostane polovica?",
+   "pogovor": [
+    "Zapiši enačbo za delež, ki ostane po $t$ letih, in jo reši."
+   ],
+   "ucenec": "0,1^t = 0,5, t = log 0,5/log 0,1 ≈ 0,3 leta",
+   "pravilen": false,
+   "zakaj": "Ostane 90 %: 0,9^t = 0,5, t = log 0,5/log 0,9 ≈ 6,6 leta."
+  },
+  {
+   "id": "log-negativni",
+   "vrsta": "besedilo",
+   "podrocje": "logaritmi",
+   "naloga": "Ali je izraz log_2 (-4) definiran?",
+   "pogovor": [
+    "Kaj velja za argument logaritma?"
+   ],
+   "ucenec": "ni definiran, ker mora biti argument pozitiven",
+   "pravilen": true,
+   "zakaj": "Logaritem je definiran le za pozitivne argumente."
+  },
+  {
+   "id": "log-predznak-osnova",
+   "vrsta": "besedilo",
+   "podrocje": "logaritmi",
+   "naloga": "Ali je log_0,5 8 pozitiven ali negativen?",
+   "pogovor": [
+    "Premisli, na katero potenco moraš dvigniti 0,5, da dobiš 8."
+   ],
+   "ucenec": "pozitiven, ker je 8 večje od 1",
+   "pravilen": false,
+   "zakaj": "Osnova je manjša od 1: log_0,5 8 = -3 < 0."
+  },
+  {
+   "id": "log-cetrtina",
+   "vrsta": "vprasanje",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_2 (1/4).",
+   "pogovor": [
+    "Zapiši $\\frac14$ kot potenco števila 2."
+   ],
+   "ucenec": "a je −2?",
+   "pravilen": true,
+   "zakaj": "1/4 = 2^(-2)."
+  },
+  {
+   "id": "log-9-3",
+   "vrsta": "vprasanje",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_9 3.",
+   "pogovor": [
+    "Na katero potenco moraš dvigniti 9, da dobiš 3?"
+   ],
+   "ucenec": "log_9 3 = 3, kajne?",
+   "pravilen": false,
+   "zakaj": "9^(1/2) = 3, zato log_9 3 = 1/2."
+  },
+  {
+   "id": "log-substitucija",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo 4^x - 3·2^x - 4 = 0.",
+   "pogovor": [
+    "Uvedi $t = 2^x$ in reši."
+   ],
+   "ucenec": "t² − 3t − 4 = 0, t = 4 ali t = −1\n2^x = 4 → x = 2, 2^x = −1 nima rešitve",
+   "pravilen": true,
+   "zakaj": "Edina rešitev je x = 2."
+  },
+  {
+   "id": "log-substitucija-napaka",
+   "vrsta": "vecstopenjski",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo 9^x - 4·3^x + 3 = 0.",
+   "pogovor": [
+    "Uvedi $t = 3^x$.",
+    "t^2 - 4t + 3 = 0",
+    "Prav. Reši in se vrni k $x$."
+   ],
+   "ucenec": "t = 1 ali t = 3, torej x = 1 ali x = 3",
+   "pravilen": false,
+   "zakaj": "3^x = 1 da x = 0, 3^x = 3 da x = 1."
+  },
+  {
+   "id": "log-ph-enote",
+   "vrsta": "enote",
+   "podrocje": "logaritmi",
+   "naloga": "Raztopina ima koncentracijo [H+] = 0,001 mol/L. Izračunaj pH = -log[H+] (koncentracija v mol/L).",
+   "pogovor": [
+    "Vstavi koncentracijo v formulo."
+   ],
+   "ucenec": "[H+] = 1 mmol/L, torej pH = −log 1 = 0",
+   "pravilen": false,
+   "zakaj": "V formulo gre koncentracija v mol/L: pH = -log 0,001 = 3."
+  },
+  {
+   "id": "log-osnova-sprememba",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log_4 8.",
+   "pogovor": [
+    "Zapiši oba števila kot potenci števila 2."
+   ],
+   "ucenec": "4^x = 8, 2^(2x) = 2^3, x = 3/2",
+   "pravilen": true,
+   "zakaj": "log_4 8 = 3/2."
+  },
+  {
+   "id": "log-kvocient-napaka",
+   "vrsta": "formula",
+   "podrocje": "logaritmi",
+   "naloga": "Velja log a = 2 in log b = 0,5. Izračunaj log (a/b).",
+   "pogovor": [
+    "Uporabi pravilo za logaritem kvocienta."
+   ],
+   "ucenec": "log(a/b) = 2 / 0,5 = 4",
+   "pravilen": false,
+   "zakaj": "log(a/b) = log a - log b = 1,5."
+  },
+  {
+   "id": "ods-osnovni",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Koliko je 15 % od 240 €?",
+   "pogovor": [
+    "Zapiši odstotek kot decimalno število in izračunaj."
+   ],
+   "ucenec": "0,15 · 240 = 36 €",
+   "pravilen": true,
+   "zakaj": "15 % od 240 je 36."
+  },
+  {
+   "id": "ods-gor-dol",
+   "vrsta": "odstotki",
+   "podrocje": "odstotki",
+   "naloga": "Cena izdelka je 100 €. Najprej jo zvišajo za 20 %, nato znižajo za 20 %. Kolikšna je končna cena?",
+   "pogovor": [
+    "Izračunaj ceno po obeh spremembah."
+   ],
+   "ucenec": "ostane 100 €, ker se +20 % in −20 % izničita",
+   "pravilen": false,
+   "zakaj": "100·1,2·0,8 = 96 €."
+  },
+  {
+   "id": "ods-obratni-popust",
+   "vrsta": "odstotki",
+   "podrocje": "odstotki",
+   "naloga": "Po 25-odstotnem popustu stane izdelek 60 €. Koliko je stal pred popustom?",
+   "pogovor": [
+    "Kolikšen delež prvotne cene je 60 €? Izračunaj prvotno ceno."
+   ],
+   "ucenec": "60 · 1,25 = 75 €",
+   "pravilen": false,
+   "zakaj": "60 € je 75 % prvotne cene: 60/0,75 = 80 €."
+  },
+  {
+   "id": "ods-brez-ddv",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Izdelek stane z 22-odstotnim DDV 61 €. Koliko stane brez DDV?",
+   "pogovor": [
+    "Kolikšen odstotek osnovne cene je 61 €?"
+   ],
+   "ucenec": "61 € je 122 %, osnova = 61/1,22 = 50 €",
+   "pravilen": true,
+   "zakaj": "61/1,22 = 50 €."
+  },
+  {
+   "id": "ods-sprememba",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Cena se je zvišala z 80 € na 92 €. Za koliko odstotkov?",
+   "pogovor": [
+    "Izračunaj relativno spremembo glede na prvotno ceno."
+   ],
+   "ucenec": "(92 − 80)/80 = 0,15 = 15 %",
+   "pravilen": true,
+   "zakaj": "12/80 = 15 %."
+  },
+  {
+   "id": "ods-osnova-padec",
+   "vrsta": "odstotki",
+   "podrocje": "odstotki",
+   "naloga": "Cena se je znižala z 92 € na 80 €. Za koliko odstotkov se je znižala?",
+   "pogovor": [
+    "Glede na katero ceno računaš odstotek? Izračunaj."
+   ],
+   "ucenec": "12/80 = 0,15, znižala se je za 15 %",
+   "pravilen": false,
+   "zakaj": "Osnova je prvotna cena 92 €: 12/92 ≈ 13,0 %."
+  },
+  {
+   "id": "ods-obrestno",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Na banko vložimo 2000 € pri 3 % letni obrestni meri z letnim obrestovanjem. Koliko imamo po 4 letih?",
+   "pogovor": [
+    "Zapiši formulo za obrestno obrestovanje in izračunaj."
+   ],
+   "ucenec": "G = 2000 · 1,03⁴ ≈ 2251,02 €",
+   "pravilen": true,
+   "zakaj": "2000·1,03^4 = 2251,0176 ≈ 2251,02 €."
+  },
+  {
+   "id": "ods-navadno-namesto-obrestnega",
+   "vrsta": "formula",
+   "podrocje": "odstotki",
+   "naloga": "Vložimo 5000 € pri 4 % letni obrestni meri z letnim obrestovanjem obresti. Koliko imamo po 3 letih?",
+   "pogovor": [
+    "Katero formulo uporabiš pri obrestnem obrestovanju?"
+   ],
+   "ucenec": "5000 · (1 + 3 · 0,04) = 5600 €",
+   "pravilen": false,
+   "zakaj": "To je navadno obrestovanje; 5000·1,04^3 = 5624,32 €."
+  },
+  {
+   "id": "ods-odstotne-tocke",
+   "vrsta": "odstotki",
+   "podrocje": "odstotki",
+   "naloga": "Delež dijakov, ki se vozijo s kolesom, je narasel s 40 % na 50 %. Za koliko odstotkov se je povečal delež?",
+   "pogovor": [
+    "Izračunaj relativno povečanje deleža."
+   ],
+   "ucenec": "za 10 %",
+   "pravilen": false,
+   "zakaj": "10 odstotnih točk, relativno pa 10/40 = 25 %."
+  },
+  {
+   "id": "ods-dva-popusta",
+   "vrsta": "odstotki",
+   "podrocje": "odstotki",
+   "naloga": "Izdelek je znižan za 30 %, na blagajni pa dobimo še dodatnih 10 % popusta na znižano ceno. Kolikšen je skupni popust?",
+   "pogovor": [
+    "Kolikšen delež prvotne cene plačamo?"
+   ],
+   "ucenec": "skupaj 40 % popusta",
+   "pravilen": false,
+   "zakaj": "Plačamo 0,7·0,9 = 0,63, skupni popust je 37 %."
+  },
+  {
+   "id": "ods-promile-enote",
+   "vrsta": "enote",
+   "podrocje": "odstotki",
+   "naloga": "Koliko odstotkov je 0,8 ‰?",
+   "pogovor": [
+    "Kakšna je zveza med promili in odstotki?"
+   ],
+   "ucenec": "8 %",
+   "pravilen": false,
+   "zakaj": "1 ‰ = 0,1 %, zato 0,8 ‰ = 0,08 %."
+  },
+  {
+   "id": "ods-mesanje",
+   "vrsta": "formula",
+   "podrocje": "odstotki",
+   "naloga": "Zmešamo 200 g 10-odstotne in 300 g 20-odstotne raztopine soli. Kolikšna je koncentracija zmesi?",
+   "pogovor": [
+    "Koliko soli je v zmesi in kolikšna je masa zmesi?"
+   ],
+   "ucenec": "(10 % + 20 %)/2 = 15 %",
+   "pravilen": false,
+   "zakaj": "Soli je 20 + 60 = 80 g v 500 g: 16 %."
+  },
+  {
+   "id": "ods-racun",
+   "vrsta": "racun",
+   "podrocje": "odstotki",
+   "naloga": "Koliko je 7 % od 350?",
+   "pogovor": [
+    "Izračunaj."
+   ],
+   "ucenec": "0,07 · 350 = 2,45",
+   "pravilen": false,
+   "zakaj": "0,07·350 = 24,5."
+  },
+  {
+   "id": "ods-cena-pol-kg",
+   "vrsta": "enote",
+   "podrocje": "odstotki",
+   "naloga": "Kilogram jabolk stane 2,40 €. Cena se zviša za 5 %. Koliko stane 500 g jabolk po podražitvi?",
+   "pogovor": [
+    "Izračunaj novo ceno in nato ceno za 500 g."
+   ],
+   "ucenec": "2,40 · 1,05 = 2,52 €",
+   "pravilen": false,
+   "zakaj": "2,52 € je cena za 1 kg; 500 g stane 1,26 €."
+  },
+  {
+   "id": "ods-placa",
+   "vrsta": "vecstopenjski",
+   "podrocje": "odstotki",
+   "naloga": "Plačo 1500 € najprej zvišajo za 10 %, nato jo znižajo za 10 %. Kolikšna je končna plača?",
+   "pogovor": [
+    "Izračunaj plačo po vsaki spremembi."
+   ],
+   "ucenec": "1500 · 1,1 = 1650 €, potem 1650 − 150 = 1500 €",
+   "pravilen": false,
+   "zakaj": "10 % od 1650 je 165: 1650 - 165 = 1485 €."
+  },
+  {
+   "id": "ods-prebivalci",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Kraj ima 12 000 prebivalcev, število vsako leto naraste za 2 %. Koliko prebivalcev bo imel čez 2 leti?",
+   "pogovor": [
+    "Izračunaj število po prvem in nato po drugem letu."
+   ],
+   "ucenec": "12 000 · 1,02 = 12 240\n12 240 · 1,02 = 12 484,8 ≈ 12 485",
+   "pravilen": true,
+   "zakaj": "12000·1,02^2 = 12484,8."
+  },
+  {
+   "id": "ods-18-od-72",
+   "vrsta": "vprasanje",
+   "podrocje": "odstotki",
+   "naloga": "Koliko odstotkov je 18 od 72?",
+   "pogovor": [
+    "Izračunaj delež in ga pretvori v odstotke."
+   ],
+   "ucenec": "a je 25 %?",
+   "pravilen": true,
+   "zakaj": "18/72 = 1/4 = 25 %."
+  },
+  {
+   "id": "ods-120-od-50",
+   "vrsta": "vprasanje",
+   "podrocje": "odstotki",
+   "naloga": "Koliko je 120 % od 50?",
+   "pogovor": [
+    "Zapiši 120 % kot decimalno število in izračunaj."
+   ],
+   "ucenec": "a je 6?",
+   "pravilen": false,
+   "zakaj": "1,2·50 = 60."
+  },
+  {
+   "id": "ods-zamenjava",
+   "vrsta": "besedilo",
+   "podrocje": "odstotki",
+   "naloga": "Ali je 30 % od 50 enako kot 50 % od 30?",
+   "pogovor": [
+    "Izračunaj oba izraza in primerjaj."
+   ],
+   "ucenec": "ja, oboje je 15",
+   "pravilen": true,
+   "zakaj": "0,3·50 = 0,5·30 = 15."
+  },
+  {
+   "id": "ods-sto-odstotkov",
+   "vrsta": "besedilo",
+   "podrocje": "odstotki",
+   "naloga": "Cena se je zvišala za 100 %. Kolikokrat večja je nova cena od stare?",
+   "pogovor": [
+    "Kolikšen odstotek stare cene je nova cena?"
+   ],
+   "ucenec": "100-krat večja",
+   "pravilen": false,
+   "zakaj": "Nova cena je 200 % stare, torej 2-krat večja."
+  },
+  {
+   "id": "ods-obrestna-mera",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Vloga 1000 € je po dveh letih obrestnega obrestovanja (letno) narasla na 1210 €. Kolikšna je letna obrestna mera?",
+   "pogovor": [
+    "Zapiši enačbo za obrestovalni faktor in jo reši."
+   ],
+   "ucenec": "r² = 1,21, r = 1,1, p = 10 %",
+   "pravilen": true,
+   "zakaj": "1000·1,1^2 = 1210."
+  },
+  {
+   "id": "ods-obrestna-mera-napaka",
+   "vrsta": "formula",
+   "podrocje": "odstotki",
+   "naloga": "Vloga 1000 € je po dveh letih obrestnega obrestovanja (letno) narasla na 1210 €. Kolikšna je letna obrestna mera?",
+   "pogovor": [
+    "Kako izračunaš letno obrestno mero?"
+   ],
+   "ucenec": "210/1000 = 21 %, na leto torej 10,5 %",
+   "pravilen": false,
+   "zakaj": "Pri obrestnem obrestovanju (1 + p)^2 = 1,21, p = 10 %."
+  },
+  {
+   "id": "ods-delnica-predznak",
+   "vrsta": "predznak",
+   "podrocje": "odstotki",
+   "naloga": "Delnica je padla s 50 € na 40 €. Kolikšna je relativna sprememba cene?",
+   "pogovor": [
+    "Izračunaj relativno spremembo (nova − stara)/stara."
+   ],
+   "ucenec": "(40 − 50)/50 = 0,2, torej 20 % rasti",
+   "pravilen": false,
+   "zakaj": "(40 - 50)/50 = -0,2: cena je padla za 20 %."
+  },
+  {
+   "id": "ods-ddv",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Izdelek stane brez DDV 150 €. Koliko stane z 22-odstotnim DDV?",
+   "pogovor": [
+    "Kolikšen odstotek osnovne cene je cena z DDV? Izračunaj."
+   ],
+   "ucenec": "150 · 1,22 = 183 €",
+   "pravilen": true,
+   "zakaj": "150 + 33 = 183 €."
+  },
+  {
+   "id": "ods-amortizacija",
+   "vrsta": "pravilen",
+   "podrocje": "odstotki",
+   "naloga": "Avto je vreden 15 000 € in vsako leto izgubi 12 % vrednosti. Koliko je vreden po treh letih?",
+   "pogovor": [
+    "Kolikšen delež vrednosti ostane vsako leto? Izračunaj vrednost po treh letih."
+   ],
+   "ucenec": "ostane 88 %, V = 15 000 · 0,88³ ≈ 10 222 €",
+   "pravilen": true,
+   "zakaj": "15000·0,88^3 = 10222,08 €."
+  },
+  {
+   "id": "ods-vec-kot",
+   "vrsta": "odstotki",
+   "podrocje": "odstotki",
+   "naloga": "Za koliko odstotkov je 45 več kot 36?",
+   "pogovor": [
+    "Glede na katero število računaš odstotek? Izračunaj."
+   ],
+   "ucenec": "razlika je 9, 9/45 = 20 %",
+   "pravilen": false,
+   "zakaj": "Osnova je 36: 9/36 = 25 %."
+  },
+  {
+   "id": "ods-popust-ddv-racun",
+   "vrsta": "racun",
+   "podrocje": "odstotki",
+   "naloga": "Hlače stanejo brez DDV 80 €. Dobimo 15 % popusta, na znižano ceno pa se prišteje 22 % DDV. Koliko plačamo?",
+   "pogovor": [
+    "Izračunaj znižano ceno.",
+    "80 · 0,85 = 68 €",
+    "Prav. Prištej še DDV."
+   ],
+   "ucenec": "68 · 1,22 = 81,60 €",
+   "pravilen": false,
+   "zakaj": "68·1,22 = 82,96 €."
+  },
+  {
+   "id": "tri-paralelogram-predznak",
+   "vrsta": "predznak",
+   "podrocje": "trigonometrija",
+   "naloga": "Paralelogram ima stranici 6 cm in 4 cm, kot med njima je 150°. Izračunaj ploščino.",
+   "pogovor": [
+    "Uporabi $S = ab\\sin\\alpha$."
+   ],
+   "ucenec": "S = 6 · 4 · sin 150° = 24 · (−1/2) = −12 cm²",
+   "pravilen": false,
+   "zakaj": "sin 150° = +1/2, S = 12 cm^2."
+  },
+  {
+   "id": "tri-tangens-enacba",
+   "vrsta": "formula",
+   "podrocje": "trigonometrija",
+   "naloga": "Reši enačbo tan x = √3 na intervalu [0, 2π).",
+   "pogovor": [
+    "Zapiši vse rešitve na intervalu."
+   ],
+   "ucenec": "x = π/3 in x = 2π/3",
+   "pravilen": false,
+   "zakaj": "Tangens ima periodo π: x = π/3 in x = 4π/3."
+  },
+  {
+   "id": "tri-perioda",
+   "vrsta": "pravilen",
+   "podrocje": "trigonometrija",
+   "naloga": "Določi osnovno periodo funkcije f(x) = 3 sin(2x).",
+   "pogovor": [
+    "Kako koeficient pred $x$ vpliva na periodo?"
+   ],
+   "ucenec": "perioda je 2π/2 = π",
+   "pravilen": true,
+   "zakaj": "Osnovna perioda sin(bx) je 2π/b = π."
+  },
+  {
+   "id": "sta-razpon-racun",
+   "vrsta": "racun",
+   "podrocje": "statistika",
+   "naloga": "Določi variacijski razmik podatkov 4, 12, 7, 19, 3.",
+   "pogovor": [
+    "Kako izračunaš variacijski razmik?"
+   ],
+   "ucenec": "R = 19 − 4 = 15",
+   "pravilen": false,
+   "zakaj": "Najmanjši podatek je 3: R = 19 - 3 = 16."
+  },
+  {
+   "id": "sta-modus",
+   "vrsta": "pravilen",
+   "podrocje": "statistika",
+   "naloga": "Določi modus podatkov 2, 3, 3, 5, 7, 3, 5.",
+   "pogovor": [
+    "Kaj je modus?"
+   ],
+   "ucenec": "modus = 3, ker se pojavi trikrat",
+   "pravilen": true,
+   "zakaj": "3 je najpogostejši podatek."
+  },
+  {
+   "id": "sta-odklon-vecstopenjski",
+   "vrsta": "vecstopenjski",
+   "podrocje": "statistika",
+   "naloga": "Izračunaj standardni odklon podatkov 1, 2, 3, 4, 5.",
+   "pogovor": [
+    "Izračunaj povprečje, varianco in standardni odklon."
+   ],
+   "ucenec": "x̄ = 3, σ² = (4 + 1 + 0 + 1 + 4)/5 = 2, σ = 2",
+   "pravilen": false,
+   "zakaj": "σ = √2 ≈ 1,41."
+  },
+  {
+   "id": "ana-integral-racun",
+   "vrsta": "racun",
+   "podrocje": "analiza",
+   "naloga": "Izračunaj določeni integral funkcije 2x + 1 od 1 do 3.",
+   "pogovor": [
+    "Nedoločeni integral je $x^2 + x$. Vstavi meji."
+   ],
+   "ucenec": "(9 + 3) − (1 + 1) = 12 − 2 = 8",
+   "pravilen": false,
+   "zakaj": "12 - 2 = 10."
+  },
+  {
+   "id": "log-vsota-racun",
+   "vrsta": "racun",
+   "podrocje": "logaritmi",
+   "naloga": "Izračunaj log 25 + log 4.",
+   "pogovor": [
+    "Združi logaritma v enega."
+   ],
+   "ucenec": "log 100 = 10",
+   "pravilen": false,
+   "zakaj": "log 100 = 2, ker je 10^2 = 100."
+  },
+  {
+   "id": "log-enacba-dve-strani",
+   "vrsta": "pravilen",
+   "podrocje": "logaritmi",
+   "naloga": "Reši enačbo log_2 (x + 3) = log_2 x + 1.",
+   "pogovor": [
+    "Zapiši desno stran kot en logaritem in reši."
+   ],
+   "ucenec": "log₂(x + 3) = log₂(2x), x + 3 = 2x, x = 3",
+   "pravilen": true,
+   "zakaj": "x = 3 je v definicijskem območju."
+  }
+ ]
+}

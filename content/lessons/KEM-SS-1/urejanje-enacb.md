@@ -14,6 +14,42 @@ Skupno jima je še nekaj, kar ni tako očitno. Atomi železa, magnezija in kisik
 
 ## Razlaga
 
+**Najprej: kaj je kemijska reakcija.** Iz osnovne šole poznaš dve vrsti sprememb. Pri **fizikalni spremembi** snov ostane ista: led se stali v vodo, voda zavre, sladkor se raztopi. Pri **kemijski reakciji**, ki ji rečemo tudi **snovna sprememba**, iz izhodnih snovi nastanejo nove snovi z drugačnimi lastnostmi. Iz sivega kovinskega magnezija nastane bel prah, iz svetlega železa rjava rja.
+
+Na reakcijo te opozorijo **znaki**: sprememba barve, nastanek plina (mehurčki), nastanek oborine, sproščanje ali poraba toplote, svetloba, nov vonj. Znak sam še ni dokaz. Tudi vrela voda dela mehurčke, a ostane voda. Odloča, ali je nastala nova snov.
+
+Na ravni delcev se pri reakciji vezi med atomi pretrgajo, atomi pa se povežejo na nov način, na primer v nove molekule. To pokaže **delčni (submikroskopski) prikaz**: vsak krog je atom, skupaj zlepljeni krogi so molekula.
+
+:::risba skica
+opis: Delčni prikaz reakcije vodika s kisikom. Levo, pred reakcijo: dve molekuli vodika (po dva majhna prazna kroga) in ena molekula kisika (dva večja polna kroga). Desno, po reakciji: dve molekuli vode, vsaka iz enega velikega polnega kroga (kisik) in dveh majhnih praznih krogov (vodik). Na obeh straneh so 4 atomi vodika in 2 atoma kisika.
+območje: 0; 0 .. 20; 9
+enota: 15
+pravokotnik: 0,5; 1,5 .. 8,5; 7,5 | siva
+pravokotnik: 11,5; 1,5 .. 19,5; 7,5 | siva
+puščica: 9; 4,5 -> 11; 4,5
+napis: 4,5; 8,3 | pred reakcijo | sredina
+napis: 15,5; 8,3 | po reakciji | sredina
+krog: 2; 6 | 0,4
+krog: 2,7; 6 | 0,4
+krog: 2,5; 3 | 0,4
+krog: 3,2; 3 | 0,4
+krog: 5,5; 4,8 | 0,6 | modra polno
+krog: 6,6; 4,8 | 0,6 | modra polno
+krog: 14; 5,5 | 0,6 | modra polno
+krog: 13,33; 6,02 | 0,4
+krog: 14,67; 6,02 | 0,4
+krog: 16,8; 3,2 | 0,6 | modra polno
+krog: 16,13; 3,72 | 0,4
+krog: 17,47; 3,72 | 0,4
+krog: 1; 0,7 | 0,5 | modra polno
+napis: 1,7; 0,7 | atom kisika O | desno
+krog: 10; 0,7 | 0,4
+napis: 10,6; 0,7 | atom vodika H | desno
+podnapis: Pred reakcijo 2 H₂ in O₂, po reakciji 2 H₂O. Molekule so nove, atomi isti.
+:::
+
+Preštej atome: levo $4$ atomi H in $2$ atoma O, desno prav tako. Iz istih atomov sta nastali dve novi molekuli. To zapiše enačba $\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$.
+
 **1. Mamljiva bližnjica.** Zapišimo blisk. **Reaktanta** (snovi pred reakcijo) sta $\mathrm{Mg}$ in $\mathrm{O_2}$, **produkt** (nastala snov) je $\mathrm{MgO}$:
 
 $$\mathrm{Mg + O_2 \rightarrow MgO}$$
@@ -49,6 +85,14 @@ Popravek kisika je pokvaril magnezij, zato smo se vrnili k njemu. Tako je pogost
 5. Na koncu preštej vse atome še enkrat.
 
 V simulaciji spodaj (»Urejanje kemijskih enačb«) izberi reakcijo $\mathrm{H_2 + O_2 \rightarrow H_2O}$ in najprej spremeni samo koeficient pred vodo. Opazi, da se kisik uredi, vodik pa pokvari, in da so molekule ves čas iste, spreminja se le njihovo število.
+
+**Formule elementov.** Pri koraku 1 pazi tudi na elemente. Kovine in žlahtne pline zapišeš kar s simbolom ($\mathrm{Mg}$, $\mathrm{Fe}$, $\mathrm{He}$). Nekatere nekovine pa so pri sobnih pogojih iz **večatomnih molekul**:
+
+- dvoatomne: $\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{O_2}$ in vsi halogeni $\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$, $\mathrm{I_2}$;
+- štiriatomne: beli fosfor $\mathrm{P_4}$;
+- osematomne: žveplo $\mathrm{S_8}$ (obroč iz osmih atomov).
+
+Ko tak element nastopa v reakciji, ga piši kot molekulo: natrij reagira s klorom po enačbi $\mathrm{2\,Na + Cl_2 \rightarrow 2\,NaCl}$, ne $\mathrm{Na + Cl \rightarrow NaCl}$. Indeks pri $\mathrm{Cl_2}$ je del formule elementa, zato ga pri urejanju ne spreminjaš. Fosfor in žveplo v enačbah zaradi preprostosti pogosto zapišemo kar kot $\mathrm{P}$ in $\mathrm{S}$, na primer $\mathrm{S + O_2 \rightarrow SO_2}$. Ko te vprašajo po formuli elementa, pa napiši $\mathrm{P_4}$ in $\mathrm{S_8}$.
 
 **5. Vrste reakcij.** Reakcije so si pogosto podobne po obliki. Po tej obliki jih uvrstimo v pet vrst:
 
@@ -153,6 +197,8 @@ $n(\mathrm{O_2}) = 0{,}2\,\mathrm{mol} \cdot \dfrac{3}{4} = 0{,}15\,\mathrm{mol}
 - Urejamo samo s koeficienti, indeksov ne spreminjamo. Koeficient pomnoži vse atome v formuli.
 - Postopek: element v najmanj formulah najprej, samostojni element (npr. $\mathrm{O_2}$) nazadnje, najmanjša cela števila, na koncu preštej vse.
 - Vrste reakcij: spajanje, razpad, zgorevanje, izpodrivanje (element + spojina), dvojna zamenjava (dve spojini). Ena reakcija lahko spada v dve vrsti.
+- **Kemijska reakcija** (snovna sprememba): nastanejo nove snovi. Znaki (plin, oborina, barva, toplota) so namig, ne dokaz.
+- Večatomne molekule elementov: $\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{O_2}$, $\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$, $\mathrm{I_2}$, $\mathrm{P_4}$, $\mathrm{S_8}$.
 - Primera: $\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$, $\mathrm{C_3H_8 + 5\,O_2 \rightarrow 3\,CO_2 + 4\,H_2O}$.
 
 ## Drugače: Kot zgodba
@@ -239,6 +285,60 @@ Rezultat: $\mathrm{4\,Fe + 3\,O_2 \rightarrow 2\,Fe_2O_3}$. Vrsta: spajanje.
 = 3 | 0,1
 ~ 3,5 | Pozabil si na kisik v etanolu. Desno je $7$ atomov kisika, en je že v etanolu, zato iz $\mathrm{O_2}$ pride le $6$.
 > $\mathrm{C_2H_5OH + 3\,O_2 \rightarrow 2\,CO_2 + 3\,H_2O}$: desno $2 \cdot 2 + 3 = 7$ atomov kisika, levo $1 + 3 \cdot 2 = 7$.
+
+? Katera sprememba je kemijska reakcija?
+- Led se na soncu stali v vodo.
+~ Snov ostane voda, spremeni se le agregatno stanje. To je fizikalna sprememba.
+- Voda zavre in v njej nastajajo mehurčki.
+~ Mehurčki so vodna para, torej še vedno $\mathrm{H_2O}$. Plin je le znak, ki ni dokaz reakcije.
++ Na sodo bikarbono naliješ kis in zašumi, ker nastaja ogljikov dioksid.
+- Sladkor se raztopi v čaju.
+~ Molekule sladkorja ostanejo cele, le razporedijo se med molekule vode. Nova snov ne nastane.
+> Nastanejo nove snovi (ogljikov dioksid, voda in natrijev acetat), zato je to snovna sprememba.
+
+? V posodi so pred reakcijo molekule na sliki. Vodik in kisik reagirata v vodo po enačbi $\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}$, dokler se eden od njiju ne porabi. Kaj je v posodi po reakciji?
+:::risba skica
+opis: Delčni prikaz posode pred reakcijo. V posodi so štiri molekule vodika (po dva majhna prazna kroga) in tri molekule kisika (po dva večja polna kroga). Skupaj 8 atomov vodika in 6 atomov kisika.
+območje: 0; 0 .. 14; 8
+enota: 20
+pravokotnik: 0,5; 1,5 .. 13,5; 7,5 | siva
+krog: 2; 6 | 0,4
+krog: 2,7; 6 | 0,4
+krog: 6; 6,3 | 0,4
+krog: 6,7; 6,3 | 0,4
+krog: 2,5; 3 | 0,4
+krog: 3,2; 3 | 0,4
+krog: 10; 3,2 | 0,4
+krog: 10,7; 3,2 | 0,4
+krog: 9,5; 6 | 0,6 | modra polno
+krog: 10,6; 6 | 0,6 | modra polno
+krog: 5,5; 4 | 0,6 | modra polno
+krog: 6,6; 4 | 0,6 | modra polno
+krog: 7,5; 2,4 | 0,6 | modra polno
+krog: 8,6; 2,4 | 0,6 | modra polno
+krog: 1; 0,7 | 0,5 | modra polno
+napis: 1,7; 0,7 | atom kisika O | desno
+krog: 7,5; 0,7 | 0,4
+napis: 8,1; 0,7 | atom vodika H | desno
+:::
+- $4$ molekule $\mathrm{H_2O}$
+~ Štiri molekule vodika porabijo le dve molekuli kisika. Tretja molekula $\mathrm{O_2}$ ostane, atomi ne izginejo.
+- $6$ molekul $\mathrm{H_2O}$
+~ Za $6$ molekul vode bi potreboval $12$ atomov vodika, na sliki jih je le $8$.
++ $4$ molekule $\mathrm{H_2O}$ in $1$ molekula $\mathrm{O_2}$
+- $3$ molekule $\mathrm{H_2O}$ in $1$ molekula $\mathrm{H_2}$
+~ Kisika je dovolj: tri molekule $\mathrm{O_2}$ bi zadoščale za šest molekul vode. Porabi se ves vodik.
+> Na sliki so $4$ molekule $\mathrm{H_2}$ in $3$ molekule $\mathrm{O_2}$. Po enačbi $4$ molekule $\mathrm{H_2}$ porabijo $2$ molekuli $\mathrm{O_2}$ in dajo $4$ molekule $\mathrm{H_2O}$. Ostane $1$ molekula $\mathrm{O_2}$. Preizkus: pred reakcijo $8$ atomov H in $6$ atomov O, po njej $8$ atomov H in $4 + 2 = 6$ atomov O.
+
+? V kateri vrstici so samo elementi, ki so pri sobnih pogojih iz večatomnih molekul?
+- kisik, neon, klor
+~ Neon je žlahtni plin. Njegovi atomi so posamični, zato ga zapišemo kot $\mathrm{Ne}$.
+- dušik, natrij, fluor
+~ Natrij je kovina. Kovine zapišemo s simbolom ($\mathrm{Na}$), molekul ne tvorijo.
++ vodik, jod, žveplo
+- helij, brom, fosfor
+~ Helij je žlahtni plin iz posamičnih atomov ($\mathrm{He}$). Brom ($\mathrm{Br_2}$) in fosfor ($\mathrm{P_4}$) sta res večatomna.
+> Vodik $\mathrm{H_2}$, jod $\mathrm{I_2}$ in žveplo $\mathrm{S_8}$ so iz večatomnih molekul. Na seznamu so še $\mathrm{N_2}$, $\mathrm{O_2}$, $\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$ in $\mathrm{P_4}$.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol

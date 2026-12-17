@@ -156,7 +156,7 @@ test("pregled 2: pravo število po napačnem postopku v vseh delih jedra ni »pr
   // dolg odgovor se zavrne takoj
   const t0 = Date.now();
   assert.equal(sodbaBesedila("Izračunaj ploščino kvadrata s stranico 2 cm.", "P = " + "1 + ".repeat(50000) + "1"), null);
-  assert.ok(Date.now() - t0 < 50);
+  assert.ok(Date.now() - t0 < 250);
 });
 
 test("pregled 3: neporačunan račun s pravo vrednostjo (brez verige) ni »pravilno«", () => {

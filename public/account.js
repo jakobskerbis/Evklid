@@ -1197,6 +1197,16 @@ function renderBirth() {
 // Ponovno pošiljanje: gumb je 60 s po pošiljanju zaklenjen in pove, čez koliko časa bo spet na voljo (ostane
 // zaklenjen tudi ob ponovnem izrisu zaslona). Nova povezava zamenja prejšnjo (strežnik shrani nov žeton).
 const RESEND_WAIT = 60000;
+// »Pošlji znova« brez poslanega sporočila (ponudnik ali kvota pošte, AUDIT-196): prejšnja povezava velja, gumb ostane na voljo; tudi v potrditev-po-nalogi.js.
+export const MAIL_FAIL_CODES = ["verify.mailDown", "verify.mailQuota", "verify.mailQuotaDays"];
+// Besedilo napake »Pošlji znova« na zaslonu za potrditev: neuspelo pošiljanje pred mejami (tudi 429 z retry_after).
+export function resendErrorText(err) {
+  const d = err?.data || {};
+  const min = Math.max(1, Math.ceil((Number(d.retry_after) || 900) / 60));
+  if (err instanceof TypeError) return t("lock.offline");
+  if (MAIL_FAIL_CODES.includes(d.code)) return t(d.code, d.params || {});
+  return d.net ? t("verify.tooManyNet", { min }) : d.retry_after ? t("verify.tooMany", { min }) : err.message;
+}
 let resendAt = 0;
 
 function renderVerify(forChild = false) {
@@ -1271,8 +1281,7 @@ function renderVerify(forChild = false) {
       tick();
     } catch (err) {
       resend.disabled = false;
-      const min = Math.max(1, Math.ceil((Number(err.data?.retry_after) || 900) / 60));
-      say(err instanceof TypeError ? t("lock.offline") : err.data?.net ? t("verify.tooManyNet", { min }) : err.data?.retry_after ? t("verify.tooMany", { min }) : err.message);
+      say(resendErrorText(err));
     }
   });
   $("#verify-logout").addEventListener("click", logout);

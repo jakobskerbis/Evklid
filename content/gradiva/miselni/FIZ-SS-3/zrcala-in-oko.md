@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: preverjeno
+---
+- Ravno zrcalo
+  - slika navidezna, pokončna, enako velika
+  - enako daleč za zrcalom kot predmet
+- Ukrivljeno zrcalo
+  - vbočeno (zbiralno) zbira, izbočeno (razpršilno) razprši
+  - $f = \frac{r}{2}$, gorišče med temenom in središčem $C$ (na maturi S)
+  - napaka: $f = r$
+- Konstrukcija slike
+  - vzporedni žarek po odboju skozi $F$
+  - žarek skozi $F$ po odboju vzporedno
+  - žarek v teme se odbije simetrično, skozi $C$ nazaj vase
+- Enačba zrcala
+  - $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$, kot pri leči
+  - $b > 0$: realna slika pred zrcalom
+  - $f < 0$: izbočeno zrcalo, razpršilna leča
+- Razpršilna leča
+  - vzporedni žarek kot iz $F$ pred lečo
+  - žarek proti $F$ za lečo po leči vzporedno
+  - slika vedno navidezna, pokončna, manjša
+- Oko
+  - fotoaparat premakne objektiv in spremeni $b$
+  - oko: mrežnica stalna, akomodacija spremeni $f$
+  - lomnost $D = \frac{1}{f}$, enota dioptrija
+  - bližnja točka okoli $25\,\mathrm{cm}$
+- Napake vida
+  - kratkovidnost: razpršilna leča, $D < 0$
+  - daljnovidnost: zbiralna leča, $D > 0$

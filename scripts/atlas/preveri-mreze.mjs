@@ -115,7 +115,7 @@ export function analiziraj(p, idx, zrcaljeno = false) {
   // 2. Izrojeni trikotniki.
   const F = new Uint32Array(T * 3);
   const ziv = new Uint8Array(T);
-  let izrojeni = 0, zivih = 0;
+  let izrojeni = 0;
   const minPl = eps * eps * 1e-2;
   for (let f = 0; f < T; f++) {
     const a = v(f * 3), b = v(f * 3 + 1), c = v(f * 3 + 2);
@@ -126,7 +126,7 @@ export function analiziraj(p, idx, zrcaljeno = false) {
     const wx = p[ic] - p[ia], wy = p[ic + 1] - p[ia + 1], wz = p[ic + 2] - p[ia + 2];
     const cx = uy * wz - uz * wy, cy = uz * wx - ux * wz, cz = ux * wy - uy * wx;
     if (Math.hypot(cx, cy, cz) * 0.5 < minPl) izrojeni++;
-    ziv[f] = 1; zivih++; // trikotnik s ploščino ~0 ostane v topologiji (ima robove)
+    ziv[f] = 1; // trikotnik s ploščino ~0 ostane v topologiji (ima robove)
   }
   // Svetovni položaj zvarjenega oglišča.
   const P = new Float64Array(W * 3);

@@ -37,6 +37,14 @@ $$M = \frac{m}{n}, \qquad \text{enota: } \mathrm{g/mol}$$
 
 Številska vrednost molske mase (v $\mathrm{g/mol}$) je enaka relativni atomski masi elementa, ki jo odčitaš iz periodnega sistema, ali relativni molekulski masi spojine, ki jo iz teh vrednosti izračunaš.
 
+**Relativna molekulska masa in molska masa nista isto.** Masa enega atoma je drobna, zato jo primerjamo z dogovorjeno enoto: z $\frac{1}{12}$ mase atoma ogljikovega izotopa $^{12}\mathrm{C}$.
+
+- **Relativna atomska masa** $A_r$ pove, kolikokrat je povprečna masa atoma elementa večja od $\frac{1}{12}$ mase atoma $^{12}\mathrm{C}$.
+- **Relativna molekulska masa** $M_r$ pove isto za molekulo ali formulsko enoto. Je vsota $A_r$ vseh atomov v formuli, na primer $M_r(\mathrm{H_2O}) = 2 \cdot 1 + 16 = 18$.
+- $A_r$ in $M_r$ sta razmerji mas, zato **nimata enote**. Molska masa $M$ je masa enega mola in ima enoto $\mathrm{g/mol}$: $M(\mathrm{H_2O}) = 18\,\mathrm{g/mol}$.
+
+Številki sta enaki, pomen pa ne. $M_r = 18$ opisuje eno molekulo vode, $M = 18\,\mathrm{g/mol}$ pa en mol, torej $6{,}022 \cdot 10^{23}$ molekul. Zato $M_r$ pišeš brez enote, $M$ pa vedno z $\mathrm{g/mol}$.
+
 **6. Kako izračunamo molsko maso spojine.** Seštejemo molske mase vseh atomov v formulski enoti. Za vodo $\mathrm{H_2O}$ (uporabimo $A_r(\mathrm{H}) = 1$, $A_r(\mathrm{O}) = 16$):
 
 $$M(\mathrm{H_2O}) = 2 \cdot 1 + 16 = 18\,\mathrm{g/mol}$$
@@ -159,6 +167,7 @@ $m = n \cdot M = 0{,}5\,\mathrm{mol} \cdot 56\,\mathrm{g/mol} = 28\,\mathrm{g}$.
 - En mol vsebuje $N_A = 6{,}022 \cdot 10^{23}$ delcev.
 - $N = n \cdot N_A$.
 - Molska masa $M = m/n$ ima enoto $\mathrm{g/mol}$ in je številsko enaka relativni atomski ali molekulski masi.
+- **Relativna molekulska masa** $M_r$ (vsota $A_r$ v formuli) je razmerje mas brez enote; $M$ ima isto številko z enoto $\mathrm{g/mol}$.
 - $n = \dfrac{m}{M}$ povezuje maso z množino, $n = \dfrac{N}{N_A}$ pa število delcev z množino.
 - Pri računu molske mase upoštevaj vse atome v formuli.
 
@@ -265,6 +274,16 @@ $$n = \frac{m}{M}: \quad \frac{\mathrm{g}}{\mathrm{g/mol}} = \mathrm{mol}, \qqua
 ~ 0,2 | To je množina atomov kisika v molih. Pomnoži jo še z $N_A$.
 > $n(\mathrm{O}) = 2 \cdot 0{,}10\,\mathrm{mol} = 0{,}20\,\mathrm{mol}$, $N(\mathrm{O}) = 0{,}20\,\mathrm{mol} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \approx 1{,}20 \cdot 10^{23}$.
 
+? Relativna molekulska masa žveplove kisline je $M_r(\mathrm{H_2SO_4}) = 98$. Katera trditev je pravilna?
+- $M_r(\mathrm{H_2SO_4}) = 98\,\mathrm{g/mol}$, ker sta relativna molekulska masa in molska masa isto.
+~ Številki sta enaki, količini pa ne. $M_r$ je razmerje mas in nima enote; enoto $\mathrm{g/mol}$ ima molska masa $M$.
+- Ena molekula $\mathrm{H_2SO_4}$ ima maso $98\,\mathrm{g}$.
+~ $98\,\mathrm{g}$ je masa enega mola, torej $6{,}022 \cdot 10^{23}$ molekul. Ena molekula je neprimerno lažja.
++ Ena molekula $\mathrm{H_2SO_4}$ ima $98$-krat večjo maso od $\frac{1}{12}$ mase atoma $^{12}\mathrm{C}$, en mol pa ima maso $98\,\mathrm{g}$.
+- Ena molekula $\mathrm{H_2SO_4}$ ima $98$-krat večjo maso od atoma $^{12}\mathrm{C}$.
+~ Primerjamo z $\frac{1}{12}$ mase atoma $^{12}\mathrm{C}$, ne s celim atomom. Od celega atoma $^{12}\mathrm{C}$ je molekula težja le približno $8$-krat.
+> $M_r = 2 \cdot 1 + 32 + 4 \cdot 16 = 98$ je razmerje mas brez enote. Molska masa je $M = 98\,\mathrm{g/mol}$: toliko tehta $6{,}022 \cdot 10^{23}$ molekul.
+
 :::simboli
 n | množina snovi | n = \frac{m}{M} | mol | tudi n = N : N_A
 m | masa vzorca | m = n \cdot M | g
@@ -272,4 +291,5 @@ M | molska masa | M = \frac{m}{n} | g/mol | številsko enaka vsoti A_r atomov v 
 N | število delcev | N = n \cdot N_A | – | molekul, atomov ali formulskih enot
 N_A | Avogadrova konstanta | | mol^{-1} | N_A = 6,022 · 10²³ mol⁻¹
 A_r | relativna atomska masa | | – | iz periodnega sistema
+M_r | relativna molekulska masa | | – | vsota $A_r$ vseh atomov v formuli; brez enote
 :::

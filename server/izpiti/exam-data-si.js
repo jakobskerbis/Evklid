@@ -78,7 +78,7 @@ export const EXAMS_SI = {
     forLevel: [7, 9],
     board: true,
     about:
-      "NPZ v 9. razredu je iz slovenščine, matematike in tretjega predmeta, ki ga vsako leto določi minister (med možnimi so fizika, kemija in biologija). Vsak preizkus traja 60 minut, naloge so večinoma odprte in točkovane po korakih. Pri vpisu na srednje šole z omejitvijo lahko rezultat šteje pri izbiri. Poskusni preizkus zajame snov od 6. do 9. razreda.",
+      "NPZ v 9. razredu je iz slovenščine, matematike in tretjega predmeta, ki ga vsako leto s sklepom določi minister za vsako šolo posebej. Vsak preizkus traja 60 minut, naloge so večinoma odprte in točkovane po korakih. Pri vpisu na srednje šole z omejitvijo lahko rezultat šteje pri izbiri. Poskusni preizkus zajame snov od 6. do 9. razreda.",
     subjects: {
       MAT: {
         units: unitsFrom(["MAT-OS-6", "MAT-OS-7", "MAT-OS-8", "MAT-OS-9"], razred),

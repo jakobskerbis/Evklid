@@ -244,7 +244,7 @@ const GENS = [
             answer: num(x, null, [{ value: (p + q) / 2, why: "To je aritmetična sredina; pri geometrijskem zaporedju je srednji člen geometrijska sredina." }, { value: p * q, why: "Iz $x^2 = a_1 a_3$ moraš še koreniti." }]),
             hint: "V geometrijskem zaporedju sta količnika $\\frac{x}{a_1}$ in $\\frac{a_3}{x}$ enaka.",
             data: { given: [`a_1 = ${p}`, `a_3 = ${q}`], find: ["x"] },
-            formula: "a_2 = \\sqrt{a_1 a_3}",
+            formula: "a_2 = \\sqrt{a_1 a_3},\\ a_1, a_2, a_3 > 0",
             solution: `$\\dfrac{x}{${p}} = \\dfrac{${q}}{x}$\n$x^2 = ${p} \\cdot ${q} = ${p * q}$\n$x = \\sqrt{${p * q}} = ${x}$ (pozitivna rešitev)`,
           };
         }
@@ -504,7 +504,7 @@ const GENS = [
               answer: frA(A1 * qd, qd - qn, [{ value: A1 / (1 - q * q), why: "Iz $\\frac{a_3}{a_1} = q^2$ moraš kvocient še koreniti." }, { value: A1 / (1 + q), why: "V imenovalcu formule je $1 - q$." }]),
               hint: "Člena $a_1$ in $a_3$ se razlikujeta za faktor $q^2$.",
               data: { given: [`a_1 = ${A1}`, `a_3 = ${A3}`], find: ["s"] },
-              formula: ["a_3 = a_1 q^2", "s = \\dfrac{a_1}{1 - q}"],
+              formula: ["a_3 = a_1 q^2", "s = \\dfrac{a_1}{1 - q},\\ |q| < 1"],
               solution: `$q^2 = \\dfrac{${A3}}{${A1}} = ${ft(A3, A1)}$, $q = ${ft(qn, qd)}$ (pozitiven)\n$s = \\dfrac{${A1}}{1 - ${ft(qn, qd)}} = \\dfrac{${A1}}{${ft(qd - qn, qd)}}$\n$s = ${ft(A1 * qd, qd - qn)}$`,
             };
           }
@@ -513,7 +513,7 @@ const GENS = [
             answer: frA(A1 * qd, qd - qn, [{ value: A2 / (1 - q), why: "Vrsta se začne s prvim členom $a_1$, ne z $a_2$." }, { value: A1 / (1 + q), why: "V imenovalcu formule je $1 - q$." }]),
             hint: "Iz zaporednih členov dobiš kvocient, nato izračunaj prvi člen.",
             data: { given: [`a_2 = ${A2}`, `a_3 = ${A3}`], find: ["s"] },
-            formula: ["q = \\dfrac{a_3}{a_2}", "s = \\dfrac{a_1}{1 - q}"],
+            formula: ["q = \\dfrac{a_3}{a_2}", "s = \\dfrac{a_1}{1 - q},\\ |q| < 1"],
             solution: `$q = \\dfrac{${A3}}{${A2}} = ${ft(qn, qd)}$\n$a_1 = \\dfrac{a_2}{q} = ${A2} : ${ft(qn, qd)} = ${A1}$\n$s = \\dfrac{${A1}}{1 - ${ft(qn, qd)}} = ${ft(A1 * qd, qd - qn)}$`,
           };
         }
@@ -558,7 +558,7 @@ const GENS = [
             answer: frA(k, k - x0 + c, [{ value: k / (k + x0 - c), why: "V imenovalcu formule je $1 - q$; pazi na predznak." }, { value: (x0 - c) / (k - x0 + c), why: "Prvi člen vrste je 1, ne $q$." }]),
             hint: "Najprej izračunaj kvocient pri danem $x$ in preveri $|q| < 1$.",
             data: { given: [`q = ${qT}`, `x = ${x0}`], find: ["s"] },
-            formula: "s = \\dfrac{a_1}{1 - q}",
+            formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
             solution: `$q = \\dfrac{${x0} ${sg(-c)}}{${k}} = ${ft(x0 - c, k)}$, $|q| < 1$\n$s = \\dfrac{1}{1 - ${x0 - c < 0 ? `\\left(${ft(x0 - c, k)}\\right)` : ft(x0 - c, k)}} = \\dfrac{1}{${ft(k - x0 + c, k)}}$\n$s = ${ft(k, k - x0 + c)}$`,
           };
         }
@@ -572,7 +572,7 @@ const GENS = [
             answer: num(scm / 100, 2, [{ value: L / (1 - p / 100) / 100, why: "Kvocient je delež, ki ostane: $q = 1 - \\frac{p}{100}$." }, { value: scm, why: "Rezultat pretvori v metre." }], "m"),
             hint: "Dolžine lokov tvorijo geometrijsko vrsto. Kolikšen delež prejšnjega loka ostane?",
             data: { given: [`a_1 = ${L}\\ \\mathrm{cm}`, `p = ${p}\\ \\%`], find: ["s"] },
-            formula: ["q = 1 - \\dfrac{p}{100}", "s = \\dfrac{a_1}{1 - q}"],
+            formula: ["q = 1 - \\dfrac{p}{100}", "s = \\dfrac{a_1}{1 - q},\\ |q| < 1"],
             solution: `$q = 1 - ${tx(p / 100)} = ${tx(q)}$\n$s = \\dfrac{${L}}{1 - ${tx(q)}} = \\dfrac{${L}}{${tx(p / 100)}} = ${tx(scm)}\\ \\mathrm{cm}$\n$s ${ap(scm / 100, 2)} ${txr(scm / 100, 2)}\\ \\mathrm{m}$`,
           };
         }
@@ -585,7 +585,7 @@ const GENS = [
           answer: num(H, 1, [{ value: (a * qd) / (qd - qn), why: "Prišteti moraš še začetno višino sadike." }, { value: h0 + (a * qd) / qn, why: "V imenovalcu je $1 - q$, kjer je $q$ delež prejšnjega prirastka." }], "cm"),
           hint: "Prirastki tvorijo geometrijsko vrsto; njeno vsoto prištej začetni višini.",
           data: { given: [`h_0 = ${h0}\\ \\mathrm{cm}`, `a_1 = ${a}\\ \\mathrm{cm}`, `q = ${ft(qn, qd)}`], find: ["h"] },
-          formula: "h = h_0 + \\dfrac{a_1}{1 - q}",
+          formula: "h = h_0 + \\dfrac{a_1}{1 - q} \\quad (|q| < 1)",
           solution: `Vsota prirastkov: $\\dfrac{${a}}{1 - ${ft(qn, qd)}} = \\dfrac{${a}}{${ft(qd - qn, qd)}} = ${tx((a * qd) / (qd - qn))}\\ \\mathrm{cm}$\n$h = ${h0} + ${tx((a * qd) / (qd - qn))}$\n$h ${ap(H, 1)} ${txr(H, 1)}\\ \\mathrm{cm}$`,
         };
       }
@@ -602,7 +602,7 @@ const GENS = [
             : num(a1, null, [{ value: S, why: "To je vsota vrste, ne njen prvi člen." }, { value: S * (1 - qWrong), why: "Kvadrati členov tvorijo vrsto s kvocientom $q^2$, ne $q$." }]),
           hint: "Kvadrati členov tvorijo geometrijsko vrsto s prvim členom $a_1^2$ in kvocientom $q^2$. Zapiši obe vsoti in enačbi deli.",
           data: { given: [`s = ${S}`, `s_2 = ${Tq}`], find: [askQ ? "q" : "a_1"] },
-          formula: ["s = \\dfrac{a_1}{1 - q}", "s_2 = \\dfrac{a_1^2}{1 - q^2}"],
+          formula: ["s = \\dfrac{a_1}{1 - q},\\ |q| < 1", "s_2 = \\dfrac{a_1^2}{1 - q^2},\\ |q| < 1"],
           solution: `$\\dfrac{a_1}{1 - q} = ${S}$, $\\dfrac{a_1^2}{1 - q^2} = ${Tq}$\nPrvo enačbo kvadriramo in delimo z drugo: $\\dfrac{1 - q^2}{(1 - q)^2} = \\dfrac{1 + q}{1 - q} = \\dfrac{${S * S}}{${Tq}}$\n$${Tq}(1 + q) = ${S * S}(1 - q)$, $q = \\dfrac{${S * S} - ${Tq}}{${S * S} + ${Tq}} = ${qT}$${askQ ? "" : `\n$a_1 = ${S}\\left(1 - ${qn < 0 ? `\\left(${qT}\\right)` : qT}\\right) = ${a1}$`}`,
         };
       }
@@ -620,7 +620,7 @@ const GENS = [
           answer: num(val, 1, [{ value: (D / (1 - p / 100)) * (po ? 1 : p / 100), why: "Kvocient je delež, ki v telesu ostane: $q = 1 - \\frac{p}{100}$." }, { value: po ? before : after, why: po ? "To je količina tik pred odmerkom; po zaužitju je v telesu še cel nov odmerek." : "To je količina tik po odmerku; do naslednjega odmerka se del izloči." }, { value: po ? D : D * q, why: "Ostanki prejšnjih odmerkov se seštevajo." }], "mg"),
           hint: "Tik po $n$-tem odmerku je v telesu $D + Dq + Dq^2 + \\ldots + Dq^{n-1}$. Kaj se zgodi, ko gre $n$ proti neskončnosti?",
           data: { given: [`D = ${D}\\ \\mathrm{mg}`, `p = ${p}\\ \\%`], find: ["m"] },
-          formula: ["q = 1 - \\dfrac{p}{100}", "D + Dq + Dq^2 + \\ldots = \\dfrac{D}{1 - q}"],
+          formula: ["q = 1 - \\dfrac{p}{100}", "D + Dq + Dq^2 + \\ldots = \\dfrac{D}{1 - q} \\quad (|q| < 1)"],
           solution: `$q = 1 - ${tx(p / 100)} = ${tx(q)}$\nTik po odmerku na dolgi rok: $\\dfrac{${D}}{1 - ${tx(q)}} ${ap(after, 1)} ${txr(after, 1)}\\ \\mathrm{mg}$${po ? "" : `\nTik pred odmerkom ostane delež $q$: $${txr(after, 1)} \\cdot ${tx(q)} ${ap(before, 1)} ${txr(before, 1)}\\ \\mathrm{mg}$`}`,
         };
       }
@@ -643,7 +643,7 @@ const GENS = [
         answer: num(val, 2, ms, kind === "obsegi" ? "cm" : "cm^2"),
         hint: "Kolikšen je polmer drugega kroga? Diagonala včrtanega kvadrata je premer kroga.",
         data: { given: [`R = ${R}\\ \\mathrm{cm}`], find: [kind === "obsegi" ? "o" : "S"] },
-        formula: ["r_2 = \\dfrac{\\sqrt{2}}{2}R", "s = \\dfrac{a_1}{1 - q}"],
+        formula: ["r_2 = \\dfrac{\\sqrt{2}}{2}R", "s = \\dfrac{a_1}{1 - q},\\ |q| < 1"],
         solution: `Kvadrat, včrtan v krog s polmerom $R$, ima diagonalo $2R$ in stranico $R\\sqrt{2}$; krog v njem ima polmer $\\dfrac{\\sqrt{2}}{2}R$.\nKvocient dolžin je $\\dfrac{\\sqrt{2}}{2}$, kvocient ploščin $\\dfrac{1}{2}$.\n${last}`,
       };
     },

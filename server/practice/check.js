@@ -38,9 +38,23 @@ export function normUnit(u) {
   return unitForm(u).toLowerCase();
 }
 
-// Ista enota? Velikost črke večinoma ne spremeni pomena (l/L, °C/°c, km/h/Km/h, Hz/hz, M/S, Min, Mol),
+// Ista enota? Velikost črke večinoma ne spremeni pomena (l/L, °C/°c, km/h/Km/h, Hz/hz, M/S, Min, Mol, pa),
 // pri m/M kot predponi pa ga: ms ≠ Ms, mA ≠ MA, mJ ≠ MJ, mm ≠ Mm (razlika je milijardo-krat).
 // Predpona je m/M, ki mu sledi črka in ni začetek »min« ali »mol«; sam m (»M/S«, »M2«, »DM3«) je meter.
+// Enako ob drugi predponi ali enoti: pF ≠ PF (piko/peta), mL ≠ ML/Ml, Pa ≠ pA (pikoamper) (AUDIT-078).
+// le pogoste predpone: »as« (atosekunda), »daN«, »ha« bi zavrnili zapis, ki ga učenec ni mislil kot predpono
+const SI_PREDPONA = { p: -12, n: -9, µ: -6, μ: -6, u: -6, m: -3, c: -2, d: -1, k: 3, M: 6, G: 9, T: 12, P: 15 };
+const SI_ENOTA = new Set(["m", "g", "s", "A", "K", "mol", "cd", "N", "Pa", "J", "W", "C", "V", "F", "Ω", "ohm", "H", "T", "Hz", "L", "l", "eV", "Wb", "S", "Gy", "Sv", "Bq", "lx", "lm", "bar", "t", "h", "min", "rad", "sr", "cal", "Wh"]);
+// »pA« → { e: -12, u: "A" }; brez predpone ali neveljavno → null (enota brez predpone se ne primerja)
+function predponaEnote(t) {
+  if (SI_ENOTA.has(t)) return null;
+  const p = t.slice(0, 1);
+  return p in SI_PREDPONA && t.length > 1 && SI_ENOTA.has(t.slice(1)) ? { e: SI_PREDPONA[p], u: t.slice(1).replace(/^L$/, "l") } : null;
+}
+function enotaPomen(t) {
+  if (SI_ENOTA.has(t)) return { e: 0, u: t.replace(/^L$/, "l") };
+  return predponaEnote(t);
+}
 export function sameUnit(a, b) {
   const x = unitForm(a);
   const y = unitForm(b);
@@ -53,6 +67,20 @@ export function sameUnit(a, b) {
     // Razlika m/M šteje le, če se preostanek enote ujema tudi v velikosti črk (mJ/MJ, mm/Mm).
     // »MM«, »MG«, »mhz«: učenec ne pazi na velikost črk, zato zapis sprejmemo.
     if (x.slice(0, i) + x.slice(i + 1) === y.slice(0, i) + y.slice(i + 1)) return false;
+  }
+  // AUDIT-078: učenčev del je enota s predpono, ki pomeni kaj drugega kot pričakovana znana enota (»PF« za pF, »pA«
+  // za Pa, »ML«/»Ml« za mL). Pričakovani del ni znana enota (»mM«, »Ns«): brez te primerjave. Ista predpona, osnova le
+  // v drugi velikosti (»mS« za ms): siemens/sekunda ni zamenjava, ki bi jo učenec mislil.
+  const deli = (u) => u.split(/[^\p{L}Ωµμ]+/u);
+  const xs = deli(x);
+  const ys = deli(y);
+  for (let i = 0; i < xs.length; i++) {
+    if (xs[i] === ys[i]) continue;
+    const u = predponaEnote(ys[i]);
+    const p = enotaPomen(xs[i]);
+    // vse velike črke (»PA« za Pa, »MS« za ms) z osnovo v drugi velikosti: zdrs velikih črk kot »MM«, »KPA«
+    if (u && p && ys[i] === ys[i].toUpperCase() && u.u !== p.u) continue;
+    if (u && p && (u.e !== p.e || u.u.toLowerCase() !== p.u.toLowerCase())) return false;
   }
   return true;
 }
