@@ -85,7 +85,6 @@ theorem heron (t : Triangle ℝ P) :
 obrazec: »p = \dfrac{a \cdot v_a}{2}«
 obrazec: »S = \dfrac{a \cdot v}{2}«
 obrazec: »S = \dfrac{c \cdot v_c}{2}«
-obrazec: »S = \frac{c \cdot v_c}{2}«
 obrazec: »v_a = \dfrac{2S}{a}« -/
 theorem ploscina_visina (t : Triangle ℝ P) :
     t.volume = dist (t.points 1) (t.points 2) * t.height 0 / 2 ∧
@@ -198,7 +197,8 @@ private lemma neodvisna (t : Triangle ℝ V) (m n : ℝ)
 
 /-- Trikotnik ADE z D na premici AB, E na premici AC in DE ∥ BC (D = A + s(B − A), E = A + u(C − A),
 E − D = r(C − B)): ar(ADE)/ar(ABC) = (|AD|/|AB|)². Točke so vektorji prostora V.
-obrazec: »\dfrac{\text{ar}(ADE)}{\text{ar}(ABC)} = \left(\dfrac{AD}{AB}\right)^2« -/
+obrazec: »\dfrac{\text{ar}(ADE)}{\text{ar}(ABC)} = \left(\dfrac{AD}{AB}\right)^2«
+pogoj: »DE \parallel BC« -/
 theorem ploscina_ADE (t t' : Triangle ℝ V) (s u r : ℝ) (h0 : t'.points 0 = t.points 0)
     (h1 : t'.points 1 = t.points 0 + s • (t.points 1 - t.points 0))
     (h2 : t'.points 2 = t.points 0 + u • (t.points 2 - t.points 0))
@@ -439,7 +439,8 @@ theorem geometrijska_sredina (a₁ a₂ a₃ : ℝ) (h1 : 0 < a₁) (h2 : 0 < a�
 /-! ## Polinomi in števila -/
 
 /-- Racionalna ničla x = p/q (okrajšan ulomek, q > 0) polinoma s celimi koeficienti: p | a₀ in q | aₙ.
-obrazec: »x = \dfrac{p}{q},\ p \mid a_0,\ q \mid a_n« -/
+obrazec: »x = \dfrac{p}{q},\ p \mid a_0,\ q \mid a_n«
+pogoj: »a_0, \ldots, a_n \in \mathbb{Z},\ \dfrac{p}{q} \text{ okrajšan}« -/
 theorem racionalne_nicle (p : ℤ[X]) (r : ℚ) (hr : aeval r p = 0) :
     r.num ∣ p.coeff 0 ∧ (r.den : ℤ) ∣ p.leadingCoeff := by
   have hd : (r.den : ℤ) ∈ nonZeroDivisors ℤ := mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast r.den_nz)
@@ -558,7 +559,8 @@ theorem vsaj_eden {ι : Type*} [Countable ι] (A : ι → Set Ω) (hA : ∀ i, M
   ring
 
 /-- Celoštevilska slučajna spremenljivka X: P(X ≥ k) = 1 − P(X ≤ k − 1).
-obrazec: »P(X \ge k) = 1 - P(X \le k - 1)« -/
+obrazec: »P(X \ge k) = 1 - P(X \le k - 1)«
+pogoj: »X \text{ ima celoštevilske vrednosti},\ k \in \mathbb{Z}« -/
 theorem vsaj_k (X : Ω → ℤ) (hX : Measurable X) (k : ℤ) :
     μ.real {ω | k ≤ X ω} = 1 - μ.real {ω | X ω ≤ k - 1} := by
   have hc : {ω | k ≤ X ω} = {ω | X ω ≤ k - 1}ᶜ := by
