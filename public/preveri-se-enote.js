@@ -23,7 +23,7 @@ const PLAIN = {
   ly: [9.4607304725808e15, "m"], pc: [3.0856775814913673e16, "m"], "°": [Math.PI / 180, "rad"], "′": [Math.PI / 10800, "rad"],
   "″": [Math.PI / 648000, "rad"], "€": [1, "EUR"], EUR: [1, "EUR"], eur: [1, "EUR"], ct: [0.01, "EUR"], dB: [1, "dB"],
   As: [1, "A s"], Ah: [3600, "A s"], mAh: [3.6, "A s"], Nm: [1, "kg m2 s-2"], Ws: [1, "kg m2 s-2"], VA: [1, "kg m2 s-3"],
-  "%": [0.01, ""], "‰": [0.001, ""], ppm: [1e-6, ""],
+  "%": [0.01, ""], "‰": [0.001, ""], ppm: [1e-6, ""], M: [1000, "mol m-3"], // M: mol/L (molarnost)
 };
 const TEMP = { "°C": [1, 273.15], "℃": [1, 273.15], "°F": [5 / 9, 459.67 * (5 / 9)], "℉": [5 / 9, 459.67 * (5 / 9)], K: [1, 0] };
 const RATIO = new Set(["%", "‰", "ppm"]);
@@ -38,8 +38,8 @@ const WORDS = [
 ];
 const WHOLE = [
   [/^minut[a-zčšž]*$/, "min"], [/^(?:ura|ure|uri|uro|ur|urah)$/, "h"], [/^(?:dan|dni|dneva|dnevi|dnevov|dnevih)$/, "d"],
-  [/^stopinj[a-zčšž]*$/, "°"], [/^evr(?:o|a|i|ov|ih)$/, "€"], [/^cent(?:a|i|ov)?$/, "ct"], [/^odstot[a-zčšž]*$/, "%"], [/^promil[a-zčšž]*$/, "‰"],
-  [/^(?:teden|tedna|tedni|tednov)$/, [604800, "s"]], [/^(?:leto|leti|leta|let|letih)$/, [31557600, "s"]],
+  [/^stopinj[a-zčšž]*$/, "°"], [/^evr(?:o|a|i|ov|ih)$/, "€"], [/^cent(?:a|i|ov)?$/, "ct"], [/^(?:odstot|procent)[a-zčšž]*$/, "%"], [/^promil[a-zčšž]*$/, "‰"],
+  [/^(?:teden|tedna|tedne|tedni|tednov|tednih)$/, [604800, "s"]], [/^(?:leto|leti|leta|let|letih)$/, [31557600, "s"]],
   [/^tisoč$/, [1e3, ""]], [/^milijon[a-zčšž]*$/, [1e6, ""]], [/^milijard[a-zčšž]*$/, [1e9, ""]],
 ];
 
@@ -58,7 +58,7 @@ function symbol(s) {
   if (PLAIN[s]) return { f: PLAIN[s][0], d: D(PLAIN[s][1]), ratio: RATIO.has(s) };
   if (TEMP[s]) return { f: TEMP[s][0], d: D("K"), o: TEMP[s][1] };
   if (SI[s]) return { f: SI[s][0], d: D(SI[s][1]) };
-  if (s === "Ohm" || s === "ohm") return symbol("Ω");
+  if (/^(?:da|[TGMkhdcmµμunpf])?[oO]hm$/.test(s)) return symbol(s.replace(/[oO]hm$/, "Ω")); // »kohm« = kΩ
   for (const p of ["da", ...Object.keys(PREFIX).filter((x) => x !== "da")]) {
     if (s.startsWith(p) && SI[s.slice(p.length)]) {
       const [f, d] = SI[s.slice(p.length)];
@@ -139,6 +139,7 @@ export function parseUnit(text) {
         u = seq(")");
         if (!u || toks[pos++] !== ")") return null;
       } else if (t === ")") return null;
+      else if (t.sym === "ms" && t.exp < 0) u = mul(symbol("m"), symbol("s"), t.exp); // »ms-1«, »ms^-2«: m·s⁻¹, ne na milisekundo
       else {
         const b = symbol(t.sym);
         if (!b || b.ratio) return null;
@@ -159,6 +160,9 @@ const dimKey = (d) =>
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([k, n]) => `${k}${n}`)
     .join(" ");
+
+/** Temperaturna lestvica s premikom (°C, °F, K): vrednosti dveh lestvic se ne pretvarjata brez sodbe (razlika ali temperatura). */
+export const isTemp = (u) => u?.o != null;
 
 /** Enaka razsežnost (»km/h« in »m/s«; »%« in »« brez enote). */
 export const sameDim = (a, b) => dimKey(a.d) === dimKey(b.d);

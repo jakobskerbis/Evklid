@@ -7,7 +7,7 @@
 //   število:  { type: "stevilo", q, answer, value, tol, unit, wrong: [{ answer, value, tol, why }], why }
 //   razvrsti: { type: "razvrsti", q, items (pravilni vrstni red), shown (premešan vrstni red indeksov), why }
 
-import { parseUnit, convert, sameDim, dimensionless } from "./preveri-se-enote.js";
+import { parseUnit, convert, sameDim, dimensionless, isTemp } from "./preveri-se-enote.js";
 
 const MINUS = /[−‐-―﹣－]/g;
 const SPACES = /[\s   ]+/g;
@@ -134,20 +134,62 @@ export function parseAnswerLine(s) {
 
 const near = (x, v, tol) => Math.abs(x - v) <= tol * (1 + 1e-9) + 1e-12 * Math.max(1, Math.abs(v));
 
-// AUDIT-214: kaj naloga izrecno zahteva (besedilo vprašanja brez risb, skritih računov in HTML): odstotke,
-// decimalno število (tudi »zaokroži na dve decimalki«, »na desetinko«) ali ulomek.
-export function demands(q) {
-  const s = String(q || "")
+// Besedilo vprašanja brez risb, skritih računov, HTML in oblike LaTeX ($6500\,\text{g}$ → »6500 g«, $120\,^\circ\mathrm{C}$ → »120 °C«).
+const plainQ = (q) =>
+  String(q || "")
     .replace(/<<\s*RA[CČ]UN\b[\s\S]*?>>/g, " ")
     .replace(/:::[\s\S]*?:::/g, " ")
     .replace(/<figure[\s\S]*?<\/figure>|<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .toLowerCase();
+    .replace(/\{,\}/g, ",")
+    .replace(/\\(?:mathrm|text|rm)\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\^\s*\{?\s*\\circ\s*\}?|\\circ/g, "°")
+    .replace(/\\(?:cdot|times)/g, "·")
+    .replace(/\\Omega/g, "Ω")
+    .replace(/\\%/g, "%")
+    .replace(/\$|\\[,;: !]/g, " ")
+    .replace(/\s+/g, " ");
+
+// AUDIT-214: kaj naloga izrecno zahteva: odstotke, decimalno število (tudi »zaokroži na dve decimalki«, »na desetinko«)
+// ali ulomek. convert: naloga sprašuje po pretvorbi enote (»Koliko m² je 500 cm²?«, »v osnovni enoti SI«);
+// pct: v besedilu so odstotki ali promili.
+export function demands(q) {
+  const t = plainQ(q);
+  const s = t.toLowerCase();
   return {
     percent: /v odstotkih|koliko odstotkov|kolikšen (?:je )?(?:[a-zčšž]+ )?odstotek|na cele odstotke/.test(s),
     decimal: /decimaln[a-zčšž]* (?:števil|zapis|oblik|mest)|decimalk|na (?:desetink|stotink|tisočink)/.test(s),
     fraction: /(?:kot|z|v obliki) (?:okrajšan[a-zčšž]* )?ulom(?:ek|k)/.test(s),
+    convert: asksConversion(t),
+    pct: /[%‰]|odstot|procent|promil/.test(s),
   };
+}
+
+// Vprašanje sprašuje po pretvorbi ali izrecno po enoti: »v osnovni enoti SI«, »Koliko minut je to?«, »Koliko je to v
+// kilometrih?«, »Pretvori 3 km v metre«, »Izrazi maso v kilogramih« (beseda za »koliko« oziroma »v« mora biti enota, zato
+// »Koliko energije je …« in »… se pretvori v svetlobo« nista pretvorbi enot).
+const isUnitWord = (w) => {
+  const u = w && parseUnit(w.replace(/[.,;:?!]+$/, ""));
+  return !!u && !dimensionless(u);
+};
+function asksConversion(t) {
+  if (/v osnovni enoti|v enotah? SI\b/i.test(t)) return true;
+  for (const m of t.matchAll(/\bkoliko (\S+) je\b|\bkoliko je to v (\S+)/gi)) if (isUnitWord(m[1] ?? m[2])) return true;
+  for (const sentence of t.split(/[.?!](?:\s|$)/))
+    if (/pretvor|\bizrazi|\bizražen/i.test(sentence)) for (const m of sentence.matchAll(/\bv (\S+)/gi)) if (isUnitWord(m[1])) return true;
+  return false;
+}
+
+// Ali vprašanje navaja količino, ki jo je učenec vpisal (isto število v isti enoti): »6500 g« pri »Nahrbtnik ima maso 6500 g«.
+function givenInQuestion(q, value, unit) {
+  const s = plainQ(q).replace(MINUS, "-");
+  for (const m of s.matchAll(/(?<![\d.,])-?\d{1,3}(?: \d{3})+(?:[.,]\d+)?|(?<![\d.,])-?\d+(?:[.,]\d+)?/g)) {
+    const v = Number(m[0].replace(/ /g, "").replace(",", "."));
+    if (!near(v, value, 1e-9 * Math.max(1, Math.abs(value)))) continue;
+    const w = /^\s*([^\s,;:?!()]+)/.exec(s.slice(m.index + m[0].length));
+    const u = w && parseUnit(w[1].replace(/\.$/, ""));
+    if (u && sameDim(u, unit) && near(u.f, unit.f, 1e-9 * unit.f) && (u.o || 0) === (unit.o || 0)) return true;
+  }
+  return false;
 }
 
 const normUnit = (u) =>
@@ -155,15 +197,17 @@ const normUnit = (u) =>
     .replace(/\\(?:mathrm|text|rm)\s*\{([^{}]*)\}/g, "$1")
     .replace(/[\s$·⋅*{}\\^]/g, "");
 const fmt = (x) => String(Number(x.toPrecision(10))).replace(".", ",").replace("-", "−");
-const noVerdict = (remark, extra) => ({ empty: true, ok: false, wrong: -1, remark, ...extra });
+const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ? { remark } : {}) });
 
-/** @typedef {{ ok: boolean, wrong: number, empty?: boolean, remark?: "decimal" | "percent" | "fraction" | "unit", note?: "pct", typed?: string, is?: string }} NumberResult */
+/** @typedef {{ ok: boolean, wrong: number, empty?: boolean, remark?: "decimal" | "percent" | "fraction" | "unit" | "convert", note?: "pct", typed?: string, is?: string }} NumberResult */
 
 /**
  * Odgovor na vprašanje z vpisom števila: { ok: true }, { ok: false, wrong } (wrong = indeks tipične napačne vrednosti
  * »~« ali -1) ali { empty: true } (brez sodbe, vpiše znova; nič ne gre med šibke točke): ni števila ali pa ima
  * remark: prava vrednost v zapisu, ki ga naloga ne dovoli (»decimal«, »percent«, »fraction«), ali enota, ki je ni
- * mogoče pretvoriti v enoto naloge (»unit«; AUDIT-227). note »pct«: napačno, ker »0,3 %« ni 0,3 (typed, is za izpis).
+ * mogoče pretvoriti v enoto naloge (»unit«; AUDIT-227), ali enota, ki je naloga ne dovoli (»convert«: pri pretvorbi enot
+ * vpisana dana količina ali drugačna enota, pri temperaturi druga lestvica, npr. K namesto °C).
+ * note »pct«: napačno, ker »0,3 %« ni 0,3 (typed, is za izpis).
  * Odstotek je število (35 % = 0,35, AUDIT-214), ulomek »7/20« je 0,35; enota se pretvori (9 km/h = 2,5 m/s).
  * @returns {NumberResult}
  */
@@ -174,17 +218,26 @@ export function checkNumber(c, input) {
   const need = demands(c.q);
   const wantText = c.unit || (need.percent ? "%" : "");
   const want = parseUnit(wantText);
+  // Pri temperaturi so »stopinj (Celzija)« in sam »°« stopinje Celzija, ne kot.
+  const unitText = isTemp(want) && /^(?:°|stopinj[a-zčšž]*)(?:\s*(?:C|Celzij[a-zčšž]*))?$/i.test(tk.unit) ? "°C" : tk.unit;
   // Vpisano število pretvorimo v enoto naloge. Brez enote velja enota ob polju (tudi »%«).
   let conv = null; // null: brez pretvorbe
   let typed = null;
   if (tk.unit && wantText === "") {
     // Naloga brez enote: odstotek in promil spremenita vrednost (»35 %« = 0,35); druge besede in enote kot prej ne štejejo.
     typed = parseUnit(tk.unit);
+    // »4800 %« pri »48 rastlin«: odstotek pri številu, večjem od 1, v nalogi brez odstotkov ni odgovor (brez sodbe).
+    if (typed?.ratio && Math.abs(c.value) > 1 && !need.pct) return noVerdict();
     if (typed?.ratio) conv = (n) => n * typed.f;
     else typed = null;
-  } else if (tk.unit && normUnit(tk.unit) !== normUnit(wantText)) {
-    typed = parseUnit(tk.unit);
+  } else if (tk.unit && normUnit(unitText) !== normUnit(wantText)) {
+    typed = parseUnit(unitText);
     if (!typed || !want || !sameDim(typed, want) || (dimensionless(want) && !(typed.ratio && want.ratio))) return noVerdict("unit");
+    const scaled = Math.abs(typed.f - want.f) > 1e-12 * want.f || (typed.o || 0) !== (want.o || 0);
+    // Temperatura v drugi lestvici (K, °F pri °C): razlika ali temperatura? 290 K je razlika 290 °C, a temperatura 16,85 °C.
+    if (scaled && (isTemp(typed) || isTemp(want))) return noVerdict("convert");
+    // Pretvorba enot: dana količina (»6500 g« pri »6500 g … v osnovni enoti SI«) ali druga enota ni odgovor.
+    if (scaled && (need.convert || givenInQuestion(c.q, tk.value, typed))) return noVerdict("convert");
     conv = (n) => convert(n, typed, want);
   }
   const x = conv ? conv(tk.value) : tk.value;
@@ -199,6 +252,9 @@ export function checkNumber(c, input) {
     } else if (tk.frac && need.decimal) return noVerdict("decimal");
     if (near(x, c.value, c.tol)) return { ok: true, wrong: -1 };
   }
+  // Odgovor v odstotkih, vpisan kot delež (»0,35« ali »7/20« pri 35 %): prava vrednost v napačnem zapisu, ne tipična
+  // napaka »~ 0,35« (pravilna vrednost nikoli ni »napačno«).
+  if (ratioField && !tk.unit && near(tk.value / want.f, c.value, c.tol)) return noVerdict("percent");
   // »0,3 %« pri pravilnem 0,3: znak % deli s 100. Napačno, z razlago o znaku (ne s tujo tipično napako).
   if (pctTyped && near(tk.value, c.value, c.tol)) return { ok: false, wrong: -1, note: "pct", typed: `${fmt(tk.value)} ${tk.unit}`, is: fmt(x) };
   // Tipična napačna vrednost »~« ima svojo natančnost (izpisane decimalke), ne tolerance pravilnega odgovora.
@@ -211,8 +267,6 @@ export function checkNumber(c, input) {
     const i = wrong.findIndex((w) => near(xAlt, w.value, w.tol ?? c.tol));
     if (i >= 0) return { ok: false, wrong: i };
   }
-  // Odgovor v odstotkih, vpisan kot delež (»0,35« ali »7/20« pri 35 %): prava vrednost v napačnem zapisu.
-  if (ratioField && !tk.unit && near(tk.value / want.f, c.value, c.tol)) return noVerdict("percent");
   // Učenec napačno vrednost pogosto vpiše zaokroženo (1/64 kot 0,016 ali 0,0156): če ima vnos vsaj eno decimalko in
   // je napačna vrednost na toliko decimalk enaka vnosu, se pokaže razlaga najbližje. Ne, če je vnos le zaokrožen ali
   // odrezan pravilni odgovor (2,5 ali 2,6 pri 2,54; 0,6 pri 0,67) ali 0, in ne pri pretvorjeni enoti.

@@ -435,8 +435,9 @@ test("AUDIT-227: vpisana enota se pretvori v enoto naloge, neznana ali neskladna
   // Druge razsežnosti: čas, temperatura (s premikom), kot, prostornina, denar, enote v LaTeX-u.
   const one = (line, s) => checkNumber({ ...parseAnswerLine(line), wrong: [] }, s);
   assert.equal(one("3 dni", "72 ur").ok, true);
-  assert.equal(one("27 °C | 0,5", "300 K").ok, true);
-  assert.equal(one("27 °C | 0,5", "27 K").ok, false);
+  // Druga temperaturna lestvica: brez sodbe (razlika 290 K je 290 °C, temperatura 290 K pa 16,85 °C).
+  assert.equal(one("27 °C | 0,5", "300 K").remark, "convert");
+  assert.equal(one("27 °C | 0,5", "27 K").remark, "convert");
   assert.equal(one("4,57 °", "0,0798 rad").ok, true);
   assert.equal(one("180 L", "180 litrov").ok, true);
   assert.equal(one("180 L", "0,18 m³").ok, true);
@@ -448,6 +449,72 @@ test("AUDIT-227: vpisana enota se pretvori v enoto naloge, neznana ali neskladna
   // Naloga brez enote: enote in besede za številom kot doslej ne štejejo (»48 rastlin«), le % in ‰ spremenita vrednost.
   assert.equal(one("48", "48 cm").ok, true);
   assert.equal(one("48", "48 %").ok, false);
+});
+
+test("#1534 pregled: pretvorba enot, temperatura, odstotek pred tipično napako, zapisi enot", async () => {
+  const { answerOk } = await import("../../server/napredek/weaknesses.js");
+  const lesson = (f) => parseLesson(fs.readFileSync(path.join(here, "..", "..", "content", "lessons", `${f}.md`), "utf8")).checks.filter((c) => c.type === "stevilo");
+  const pick = (f, re) => {
+    const c = lesson(f).find((x) => re.test(x.q));
+    assert.ok(c, `${f} ${re}`);
+    return c;
+  };
+  const convert = { empty: true, ok: false, wrong: -1, remark: "convert" };
+  // 1. Pretvorba enot: dana količina, prepisana iz vprašanja, ni »Pravilno« (in ne gre med šibke točke).
+  const fk = "FIZ-SS-1/fizikalne-kolicine-in-enote";
+  for (const [re, given, right] of [
+    [/Koliko \$\\text\{m\}\^2\$ je/, ["500 cm^2", "500 cm²", "500 $\\mathrm{cm^2}$"], ["0,05 m²", "0,05"]],
+    [/nahrbtnik/, ["6500 g", "6500 gramov"], ["6,5 kg", "6,5"]],
+    [/2\{,\}25/, ["2,25 h", "2,25 ure", "8100 s"], ["135 min", "135", "135 minut"]],
+    [/54\\,\\text\{km\/h\}/, ["54 km/h"], ["15 m/s", "15", "15 m s-1", "15 ms-1", "15 ms^-1"]],
+  ]) {
+    const c = pick(fk, re);
+    for (const s of given) {
+      assert.deepEqual(checkNumber(c, s), convert, `${c.q.slice(0, 30)}: ${s}`);
+      assert.equal(answerOk(c, { v: s }), null, s);
+    }
+    for (const s of right) assert.deepEqual(checkNumber(c, s), { ok: true, wrong: -1 }, `${c.q.slice(0, 30)}: ${s}`);
+  }
+  // Dana količina iz vprašanja brez besed o pretvorbi; druga enota v nalogi brez pretvorbe še velja (9 km/h = 2,5 m/s).
+  const q = (line, text) => ({ type: "stevilo", q: text, ...parseAnswerLine(line), wrong: [] });
+  assert.deepEqual(checkNumber(q("6,5 kg | 0,01", "Nahrbtnik ima maso $6500\\,\\text{g}$. Kolikšna je masa nahrbtnika?"), "6500 g"), convert);
+  assert.deepEqual(checkNumber(q("2,5 m/s | 0,05", "Kolesar prevozi 90 m v 36 s. Kolikšna je hitrost?"), "9 km/h"), { ok: true, wrong: -1 });
+  for (const s of ["Pretvori 3 km v metre.", "Koliko minut je to?", "Izrazi maso v kilogramih.", "Koliko je to v kilometrih?", "Kolikšna je masa v osnovni enoti SI?"]) assert.equal(demands(s).convert, true, s);
+  assert.equal(demands("Kolikšna je hitrost kolesarja?").convert, false);
+
+  // 2. Temperatura: »stopinj (Celzija)« in »°« so °C; druga lestvica (K) je brez sodbe, ne »napačno«.
+  const luna = pick("NAR-OS-6/toplota-in-temperatura", /Luni/);
+  for (const s of ["290", "290 °C", "290 stopinj", "290 stopinj Celzija", "290 stopinj C", "290°", "290 ℃"]) assert.deepEqual(checkNumber(luna, s), { ok: true, wrong: -1 }, s);
+  assert.deepEqual(checkNumber(luna, "290 K"), convert);
+  assert.equal(answerOk(luna, { v: "290 K" }), null);
+  assert.equal(checkNumber(luna, "60 stopinj").ok, false, "napačna vrednost v stopinjah je napačna, ne neznana enota");
+  assert.equal(checkNumber(luna, "50 stopinj").wrong, 0);
+  assert.equal(checkNumber(q("4,57 °", "Kolikšen je kot?"), "4,57 stopinj").ok, true, "pri kotu so stopinje kot");
+
+  // 3. Prava vrednost v napačnem zapisu dobi opombo, preden jo ujame tipična napaka »~ 0,85« (ni »napačno«, ni šibke točke).
+  for (const [f, re, inputs] of [
+    ["MAT-SS-1/racionalna-stevila", /17\$ od \$20/, ["0,85", "17/20"]],
+    ["BIO-OS-9/biotehnologija", /Dolly/, ["0,0036"]],
+    ["NAR-OS-7/gibanje-in-opora", /mišic/, ["0,4", "2/5"]],
+    ["NAR-OS-7/raztopine", /marmelado/, ["0,6", "3/5"]],
+  ]) {
+    const c = pick(f, re);
+    for (const s of inputs) {
+      assert.equal(checkNumber(c, s).remark, "percent", `${f}: ${s}`);
+      assert.equal(answerOk(c, { v: s }), null, `${f}: ${s}`);
+    }
+  }
+
+  // 4. Zapisi enot: m·s⁻¹ (ne na milisekundo), molarnost M, »procentov«, »tedne«, »kohm«; odstotek pri štetju je brez sodbe.
+  assert.equal(checkNumber(q("9,8 m/s² | 0,1", "Pospešek?"), "9,8 ms^-2").ok, true);
+  assert.equal(checkNumber(q("9,8 m/s² | 0,1", "Pospešek?"), "9,8 ms-2").ok, true);
+  assert.equal(checkNumber(q("0,1 mol/L", "Koncentracija?"), "0,1 M").ok, true);
+  assert.equal(checkNumber(q("50 %", "Koliko odstotkov?"), "50 procentov").ok, true);
+  assert.equal(checkNumber(q("0,5", "Izračunaj P(A)."), "50 procentov").ok, true);
+  assert.equal(checkNumber(q("21 dni", "Koliko dni?"), "3 tedne").ok, true);
+  assert.equal(checkNumber(q("4700 Ω", "Upor?"), "4,7 kohm").ok, true);
+  for (const s of ["4800 %", "48 %", "50 %"]) assert.deepEqual(checkNumber(q("48", "Koliko rastlin je ostalo na gredici?"), s), { empty: true, ok: false, wrong: -1 }, s);
+  assert.equal(checkNumber(q("10", "Koliko je 20 % od 50?"), "10 %").note, "pct", "v nalogi z odstotki »10 %« ostane 0,1");
 });
 
 test("AUDIT-214/227: pričakovani odgovor vsakega vprašanja z vpisom števila v lekcijah ostane pravilen (z enoto in brez)", () => {

@@ -236,10 +236,10 @@ function SolutionButton({ text }: { text: string }) {
   return shown ? <RichText text={text} size={15} /> : <Button title={t("task.solution")} kind="ghost" onPress={() => setShown(true)} style={{ alignSelf: "flex-start", minHeight: 44 }} />;
 }
 
-// Brez sodbe (public/preveri-se.js checkNumber, AUDIT-214/227): ni števila, nedovoljen zapis prave vrednosti ali enota,
-// ki je ni mogoče pretvoriti v enoto naloge. Nič ne gre med šibke točke.
+// Brez sodbe (public/preveri-se.js checkNumber, AUDIT-214/227): ni števila, nedovoljen zapis prave vrednosti, enota,
+// ki je ni mogoče pretvoriti v enoto naloge, ali enota, ki je naloga ne dovoli (pretvorba enot, druga temperaturna lestvica). Nič ne gre med šibke točke.
 function numberRemark(r: ReturnType<typeof checkNumber>, unit: string): string {
-  if (r.remark === "unit") return t("tb.num.unit", { unit: unit || "%" });
+  if (r.remark === "unit" || r.remark === "convert") return t(`tb.num.${r.remark}`, { unit: unit || "%" });
   if (r.remark) return t(`tb.num.form.${r.remark}`);
   return t("tb.num.empty");
 }

@@ -84,9 +84,9 @@ function feedback(el, h, ok, html) {
   h.fit?.(why);
 }
 const tryAgain = (whyHtml) => (whyHtml ? `Ni čisto tako. ${whyHtml} Poskusi še enkrat.` : "Ni čisto tako. Premisli še enkrat ali preberi razlago zgoraj.");
-// Opomba brez sodbe: prava vrednost v nedovoljenem zapisu, neznana enota ali vnos, ki ni število.
+// Opomba brez sodbe: prava vrednost v nedovoljenem zapisu, neznana ali nedovoljena enota ali vnos, ki ni število.
 function remarkHtml(r, c, esc, inline) {
-  if (r.remark === "unit") return esc(t("tb.num.unit", { unit: "\u0000" })).replace("\u0000", inline(c.unit || "%"));
+  if (r.remark === "unit" || r.remark === "convert") return esc(t(`tb.num.${r.remark}`, { unit: "\u0000" })).replace("\u0000", inline(c.unit || "%"));
   if (r.remark) return esc(t(`tb.num.form.${r.remark}`));
   return esc(t("tb.num.empty"));
 }
