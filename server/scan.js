@@ -16,6 +16,7 @@ import { casCheck } from "./cas.js";
 import { STATUSES } from "../public/scan/status.js";
 import { preveriPodatke, cleanRacun, iskanaKolicina } from "../public/scan/podatki.js";
 import { zJedrom } from "./scan-jedro.js";
+import { stopinjeNeznanke } from "../public/scan/natancnost.js";
 
 // AI rešitev preverita dve neodvisni kodi: public/scan/verify.js (točna algebra za polinome, sicer numerika) in
 // SymPy (server/cas.js). SymPy je odločilen, kadar se odloči (true/false); kadar ne zna (null), velja verify.js.
@@ -151,7 +152,8 @@ export async function verifyAiFull(text, sol, opts = {}) {
   return zJedrom(r, mesanaStevila(text), sol, opts.jedro);
 }
 async function verifyAiFull1(text, sol, opts) {
-  text = mesanaStevila(text); // »2 1/2 + 1 1/4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
+  text = mesanaStevila(text);
+  sol = stopinjeNeznanke(text, sol); // »cos(x°) = 0« z »90° + 180°·k«: x = 90 + 180k (MAT-22) // »2 1/2 + 1 1/4«: mešano število v nalogi je vsota, ne zmnožek (AUDIT-105)
   const kind0 = kindOfText(text) ?? sol?.kind;
   // AUDIT-182: enačba ali neenačba brez neznanke (»C_{10}^{3} = 120« po prepisu 120 = 120) je trditev, ne naloga za
   // reševanje: seznam rešitev (prazen, »1«) o njej ne pove ničesar, zato ni ne »Napačno« ne »Preverjeno«.
