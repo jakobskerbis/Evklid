@@ -117,6 +117,26 @@ test("AUDIT-202: Račun in nakup se ujemata pri 24, 49 in 50 urah; prehod praga 
   });
 });
 
+test("AUDIT-202: darilo stopnje pri nakupu: Račun nič ne obljubi, blagajna prenese darilo le za paket, ki ga darilo odpre", async () => {
+  await withServer(async ({ register, setTrial, stripe, store }) => {
+    const { call, id } = await register("darilo@p.si", "1984-02-02");
+    for (const name of ["Ana", "Bor"]) assert.equal((await call("/api/students", { method: "POST", body: { name, birth_year: YEAR - 12, consent: true } })).status, 201);
+    setTrial(id, 24);
+    const giftUntil = inHours(24 * 200);
+    store.db.prepare("UPDATE parents SET gift_level = 'OS', gift_until = ? WHERE id = ?").run(giftUntil, id);
+    const acc = (await call("/api/account")).body;
+    assert.equal(acc.trial_kept, null, "prenos je odvisen od paketa: ne obljube ne opozorila");
+    // En profil OŠ: darilo OŠ odpre paket, zato Stripe dobi trial_end ob koncu darila.
+    const one = await call("/api/billing/checkout", { method: "POST", body: { seats: 1, interval: "month", ...PAY } });
+    assert.equal(one.status, 200, JSON.stringify(one.body));
+    assert.equal(Number(stripe.sessions().at(-1).body["subscription_data[trial_end]"]), Math.floor(Date.parse(giftUntil) / 1000));
+    // Družina (stopnja SŠ): darilo OŠ je ne odpre, preizkus 24 h se ne prenese, zato prvo plačilo takoj.
+    const fam = await call("/api/billing/checkout", { method: "POST", body: { seats: 2, interval: "month", ...PAY } });
+    assert.equal(fam.status, 200, JSON.stringify(fam.body));
+    assert.equal(stripe.sessions().at(-1).body["subscription_data[trial_end]"], undefined);
+  });
+});
+
 test("AUDIT-202: povezava za starše uporablja isti prag (24 h brez trial_end, 50 h s trial_end)", async () => {
   await withServer(async ({ client, register, setTrial, stripe }) => {
     const { call, id } = await register("dijak@p.si", `${YEAR - 16}-01-10`);

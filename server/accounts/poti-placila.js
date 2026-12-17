@@ -76,7 +76,7 @@ export function namestiPlacila(app, ctx) {
     if (carriesToStripe(trialEnd)) subscription_data.trial_end = Math.floor(trialEnd / 1000);
     // AUDIT-202: Račun je obljubil kasnejše prvo plačilo (trial_kept), meja pa je medtem minila: pred blagajno to povemo.
     if (req.body?.trial_kept === true && !subscription_data.trial_end) {
-      return res.status(409).json({ error: "Preizkus se izteka in se ne prenese več v naročnino: prvo plačilo bo takoj. Če vseeno želiš nadaljevati, klikni še enkrat.", trial_changed: true });
+      return res.status(409).json({ error: "Preizkus se bo kmalu iztekel, zato se ne prenese več v naročnino: prvo plačilo bo takoj. Če vseeno želiš nadaljevati, klikni še enkrat.", trial_changed: true });
     }
     try {
       const customer = await ensureCustomer(p);
