@@ -360,7 +360,7 @@ function valueIssue(answer, p) {
   const sols = solverValues(p.answerTex);
   for (const s of stated.values()) {
     const r = verifyAi(p.problem, { kind: "equation", variable: s.v, solutions: [s.val] });
-    if (r.reason === "wrong" && !(sols.length && nearSolver(s, sols))) return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
+    if (r.reason === "wrong" && !(sols.length && !r.zunajObmocja && nearSolver(s, sols))) return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
   }
   return { checked: 1 };
 }
@@ -1519,7 +1519,7 @@ export function claimNote(text, pre) {
       for (const val of vals) {
         const r = verifyAi(p.problem, { kind: "equation", variable: c.v, solutions: [val] });
         if (r.reason === "parse") return null;
-        if (r.reason !== "wrong" || (sols.length && nearSolver({ v: c.v, val, approx: false }, sols))) right = true;
+        if (r.reason !== "wrong" || (sols.length && !r.zunajObmocja && nearSolver({ v: c.v, val, approx: false }, sols))) right = true; // AUDIT-240: pol ni zaokrožitev
       }
       if (!right) {
         if (vals.length > 1) return null;
