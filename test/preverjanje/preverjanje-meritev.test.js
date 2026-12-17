@@ -32,9 +32,11 @@ const IZHODISCE = {
   sympy: {
     potrjene: [],
     previsoki: [],
-    sibke: ["skoraj-002", "skoraj-006", "skoraj-008", "skoraj-010", "skoraj-026"],
+    // skoraj-026 (1.2193263111263526*10^17, napaka za 9 pri polovici enote 5): od AUDIT-212 trditev beremo kot ulomek
+    // svojega zapisa, ne kot okrnjen Float, zato je ujeta napaka
+    sibke: ["skoraj-002", "skoraj-006", "skoraj-008", "skoraj-010"],
     alarmi: [],
-    ujete: 504,
+    ujete: 505,
     potrjena: 484,
   },
   // Ob počasnem SymPy (rok 9 s) skener uporabi lokalno preverjanje; lokalnih alarmov ni več (LOKALNO_ALARMI je prazen).
