@@ -1475,8 +1475,8 @@ test("laso na telefonu s prstom (funkcija 1): izbor, premik s prstom, okence v z
       // Označi (funkcija 23): prav tako le ikona
       assert.ok((await p.locator(".zv-izbor-okence [data-oznaci]").evaluate((b) => b.getBoundingClientRect().width)) <= 48);
       assert.equal(await p.getByRole("button", { name: "Označi" }).count(), 1);
-      // tri barve, polnilo (funkcija 21), kopiraj, izreži, shrani kot element (funkcija 28), izbriši
-      assert.ok(o.g.length === 8 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
+      // tri barve, polnilo (funkcija 21), uredi diagram (ideja 43), kopiraj, izreži, shrani kot element (funkcija 28), izbriši
+      assert.ok(o.g.length === 9 && o.g.every((w) => w >= 44), JSON.stringify(o.g));
       // prst v potezah premakne (tudi blizu desnega kota, ki je ročaj le zunaj potez)
       const y = async () => p.evaluate(() => document.querySelector(".zv-izbor-okence").getBoundingClientRect().y);
       const prej = await y();
@@ -3193,6 +3193,61 @@ test("predstavitev (ideja 42) na tablici: tipke za urejanje ne spremenijo strani
       assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "1");
       await p.waitForTimeout(1200);
       await st(1);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("uredi diagram (ideja 43): skica sile na telo → pravokotnik in navpična puščica iz središča; Razveljavi vrne skico", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Diagram" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const strani = async (pogoj) => {
+        let zadnje = null;
+        for (let k = 0; k < 80; k++) {
+          zadnje = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+          if (pogoj(zadnje)) return zadnje;
+          await p.waitForTimeout(150);
+        }
+        assert.fail(JSON.stringify(zadnje?.map((q) => ({ r: q.r, n: q.t.length / 3 }))));
+      };
+      const pot = (ogl, korak = 8) => ogl.slice(1).flatMap((q, i) => crta(ogl[i], q, Math.max(2, Math.round(Math.hypot(q[0] - ogl[i][0], q[1] - ogl[i][1]) / korak)), 1.2).slice(i ? 1 : 0));
+      await poteza(p, pot([[300, 300], [500, 302], [498, 420], [301, 418], [303, 301]]), { id: 51 }); // telo
+      await poteza(p, pot([[404, 364], [409, 540]]), { id: 52 }); // sila
+      await poteza(p, pot([[394, 522], [409, 541], [424, 521]], 3), { id: 53 }); // konica posebej
+      await strani((q) => q.length === 3);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/73a-skica.png` });
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[270, 270], [540, 270], [540, 580], [270, 580], [270, 272]], { id: 54 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator('[data-uredi="diagram"]').click();
+      await p.locator("#toast", { hasText: SL["zv.sel.diagramDone"] }).waitFor();
+      const q = await strani((q) => q.length === 2 && q.every((s) => s.r === 1));
+      const [telo, sila] = q.map((s) => izZapisa(s).pts.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]));
+      assert.deepEqual(telo[0], [300, 300], "pravokotnik na karu");
+      assert.equal(sila.length, 5, "puščica (daljica in konica v eni potezi)");
+      assert.deepEqual(sila[0], [400, 360], "prijemališče v središču telesa");
+      assert.equal(sila[1][0], 400, "navpično");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/73-diagram.png` });
+      await p.locator("[data-razveljavi]").click();
+      await strani((q) => q.length === 3 && q.every((s) => !s.r));
+      // izbor z le besedilom (brez likov): namig
+      await p.locator('[data-orodje="pero"]').click();
+      await poteza(p, pot([[600, 100], [604, 118], [612, 102]], 3), { id: 55 });
+      await strani((q) => q.length === 4);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[590, 90], [630, 90], [630, 130], [590, 130], [590, 92]], { id: 56 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator('[data-uredi="diagram"]').click();
+      await p.locator("#toast", { hasText: SL["zv.sel.diagramNone"] }).waitFor();
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

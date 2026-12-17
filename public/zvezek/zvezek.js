@@ -2132,6 +2132,15 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (pogon.izborZapolni()) fokusUredi('[data-uredi="zapolni"]');
       else D.toast(t("zv.sel.fillNone"));
     }
+    else if (dejanje === "diagram") {
+      // uredi diagram (ideja 43): skica postane ravne oblike, puščice pripete na like; Razveljavi vrne skico
+      const n = pogon.izborDiagram();
+      if (n > 0) {
+        D.toast(t("zv.sel.diagramDone"));
+        if (pogon.izbor) fokusUredi('[data-uredi="diagram"]');
+        else koren.querySelector('[data-orodje="laso"]')?.focus();
+      } else D.toast(t(n < 0 ? "zv.sel.diagramTidy" : "zv.sel.diagramNone"));
+    }
     else if (dejanje === "element") shraniKotElement().catch((err) => D.toast(napakaBesedilo(err)));
     else if (dejanje === "kopiraj") {
       pogon.izborKopiraj();
