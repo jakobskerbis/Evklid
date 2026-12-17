@@ -12,7 +12,7 @@ import { openReport } from "../pilot/reports.js";
 import { unseal, openFlag, UNREADABLE } from "../varnost/crypto-polje.js";
 import { exportOtherTables } from "../varnost/zasebnost.js";
 import { pilotSummary, pilotWtp } from "../pilot/pilot-naloge.js";
-import { planByKey, planFor, plansFor, currencyForCountry, REGIONAL_DRAFT, paidActive, SCHOOL_PLANS, GIFT_PRICES, planLevel, levelPlanFor, familyPlanFor, freeDailyQuestions, TRIAL_DAYS, REFERRAL_DAYS, PRIVACY_VERSION, GRACE_DAYS } from "./plans.js";
+import { planByKey, planFor, plansFor, currencyForCountry, REGIONAL_DRAFT, paidActive, SCHOOL_PLANS, GIFT_PRICES, planLevel, levelPlanFor, familyPlanFor, freeDailyQuestions, trialKept, TRIAL_DAYS, REFERRAL_DAYS, PRIVACY_VERSION, GRACE_DAYS } from "./plans.js";
 import { predprijavaView, setPredprijava } from "./predprijava.js";
 import { isPilotParent, pilotLastDay } from "./pilot-meja.js";
 import { esc, ownerCodeEmail, skrbnikKodaEmail } from "./email.js";
@@ -298,6 +298,8 @@ export function namestiRacun(app, ctx) {
     return {
       parent: { ...publicParent(p), is_admin: admin },
       access,
+      // AUDIT-202: ali blagajna zdaj prenese preostanek preizkusa (isti prag kot /api/billing/checkout); Račun obljubi le takrat.
+      trial_kept: access.tier === "trial" ? trialKept(p) : null,
       // Vsi profili so »Zame« (dijak ali študent sam): Račun brez besedil za starše (ovire na telefonu 2026-11-18).
       self_only: selfOnly(p.id),
       // Pilot: poln paket brezplačno do zadnjega dne pilota (LLLL-MM-DD); lastnik: brez meje (public/account.js planText).

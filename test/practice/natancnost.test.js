@@ -83,7 +83,7 @@ test("AUDIT-049: hitro tudi pri velikih številih", () => {
 });
 
 // pregled (AUDIT-049): majhen argument ni »zanesljiva« 0, šum ni 0, Ans je double, negativna osnova kot v math.js
-test("AUDIT-049 pregled: sin(10⁻²⁰⁰) ni 0, Ans·3 − 1 je 0, (−2)^(1/17) ni definirano", () => {
+test("AUDIT-049 pregled: sin(10⁻²⁰⁰) ni 0, Ans·3 − 1 je 0, (−2)^(1/17) = −2^(1/17) (MAT-01)", () => {
   for (const [t, want] of [["sin(10^(-200))", 1e-200], ["tan(10^(-200))", 1e-200], ["sin(10^(-200))·10^200", 1], ["ln(1+10^(-200))", 1e-200]]) {
     const v = evaluate(t, { ...ENV }).value;
     assert.ok(rel(v, want) < 1e-14, `${t}: ${v}`);
@@ -91,7 +91,9 @@ test("AUDIT-049 pregled: sin(10⁻²⁰⁰) ni 0, Ans·3 − 1 je 0, (−2)^(1/1
   assert.ok(rel(evaluate("sin(10^(-200))", { ...ENV, deg: true }).value, 1.7453292519943295e-202) < 1e-14);
   assert.equal(evaluate("Ans·3-1", { ...ENV, ans: 1 / 3 }).value, 0);
   assert.equal(evaluate("x·3-2", { ...ENV, vars: { x: 2 / 3 } }).value, 0);
-  assert.ok(Number.isNaN(evaluate("(-2)^(1/17)", { ...ENV }).value));
+  // MAT-01 (17. 12. 2026): lih imenovalec okrajšanega ulomka → realni koren, tudi nad 15
+  assert.ok(rel(evaluate("(-2)^(1/17)", { ...ENV }).value, -(2 ** (1 / 17))) < 1e-14);
+  assert.ok(Number.isNaN(evaluate("(-2)^(1/10^13)", { ...ENV }).value));
   assert.equal(evaluate("(-8)^(1/3)", { ...ENV }).value, -2);
 });
 
