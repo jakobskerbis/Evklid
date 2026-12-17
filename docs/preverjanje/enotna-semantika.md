@@ -20,8 +20,24 @@ Nabor je neodvisen od slepega nabora `test/fixtures/slepi-matura-koraki.json` (t
 | naloga | Vadnica, Preveri se, klepet, besedilne naloge | Domeno in dovoljene zapise določa naloga (npr. verjetnost dovoli 0,35, 35 % in 7/20). |
 
 Ista vrstica ima lahko v ℝ in ℂ različen pravilen rezultat (`(-8)^(1/3)`: v ℝ −2, v ℂ 1 + √3·i; SEM-003 in SEM-060).
-Izvedba, ki sodi v ℝ, ne sme uporabiti glavne kompleksne veje. SymPy (`worker.py op_value`) danes računa v ℂ, zato
-realne lihe korene zavrne (§ 13).
+Izvedba, ki sodi v ℝ, ne sme uporabiti glavne kompleksne veje. SymPy (`worker.py op_value`, `op_equal`) od AUDIT-209
+računa v ℝ; v ℂ le, kadar je v izrazu imaginarna enota ali `casCheck("value", [izraz, odgovor, "C"])`.
+
+### 1.1 Sodnik brez podane domene (SymPy `value`, `equal`)
+
+Imaginarno enoto sodnik išče v razčlenjenem izrazu (`2i`, `3*I`, `(1+i)^2`), ne v besedilu; `√(−4)` je nima.
+
+| Izraz | Trditev | Sodba |
+| --- | --- | --- |
+| ima `i` | katera koli | ℂ, glavna vrednost (`(3i)^2 + √(−4)^2 = −13` pravilno) |
+| definiran v ℝ (tudi lih koren negativnega števila) | katera koli | realna vrednost je odgovor: `(-8)^(1/3) = −2`; glavna kompleksna vrednost (`1 + √3·i`, `(-1)^(1/3) = 1/2 + √3/2·i`) je **napačna**, tudi pri `equal` |
+| v ℝ ni definiran (sod koren negativnega števila) | z `i`, enaka glavni vrednosti | **pravilno** (učenec računa v ℂ: `√(−4) = 2i`, `(4 + √(−36))/2 = 2 + 3i`) |
+| v ℝ ni definiran | brez `i`, enaka glavni vrednosti | **brez sodbe** (`√(−4)·√(−9) = −6`, `(√(−1))^2 = −1`, `(2 + √(−9))(2 − √(−9)) = 13`): v ℂ drži, v ℝ izraz ni definiran |
+| v ℝ ni definiran | različna od glavne vrednosti | **napačno** (»izraz v ℝ ni definiran«; `√(−4) = 2`, `√(−4)·√(−9) = 6`) |
+
+Enako velja, kadar v ℝ ni definirana trditev (`value −6 | √(−4)·√(−9)` je brez sodbe). Z domeno `"R"` je vsak v ℝ
+nedefiniran izraz napačen, z `"C"` velja glavna vrednost. Negativna osnova se prepozna tudi, kadar nastane šele pri
+izračunu (`cos(π)^(1/3) = −1`).
 
 ## 2. Potence z racionalnim eksponentom (ℝ)
 
@@ -62,8 +78,8 @@ npr. 0,99999999 − 0,000135i.
 | arctan | (−π/2, π/2) | arctan(−1) = −π/4 |
 | arccot | **(0, π)** (slovenski šolski dogovor) | arccot(−1) = 3π/4, arccot(−√3) = 5π/6 |
 
-SymPy `acot` ima zalogo (−π/2, π/2] (arccot(−1) = −π/4); `worker.py` (vrstica 93) ga preslika neposredno, zato SymPy
-sprejme −π/4 in zavrne 3π/4.
+SymPy `acot` ima zalogo (−π/2, π/2] (arccot(−1) = −π/4); `worker.py` od AUDIT-210 računa arccot, acot in arcctg kot
+π/2 − arctan x (AUDIT-211: tudi tg, ctg, arctg).
 
 ## 6. Odstotki
 
@@ -80,9 +96,12 @@ kot enoto in ga pri nalogi brez enote prezreta: »0,35 %« je »pravilno«, »35
 Kadar naloga ne zahteva oblike (»zapiši z ulomkom«, »na dve decimalki«), so enakovredni zapisi iste vrednosti vsi
 pravilni: decimalni zapis, okrajšan ali neokrajšan ulomek, odstotek (kjer ima smisel), znanstveni zapis
 (`0,00002 = 2·10^(−5) = 2e-5`). Zaokrožen decimalni zapis je pravilen le, ko naloga zaokroževanje zahteva ali dovoli,
-in le, ko je zaokrožen pravilno (`0,7` ni zaokrožitev 0,75; SymPy `decimals_tol` ga danes sprejme, SEM-090).
+in le, ko je zaokrožen pravilno (`0,7` ni zaokrožitev 0,75, SEM-090; SymPy od AUDIT-212 polovico zaokroži navzgor, stran od 0).
 Vadnica danes »7/20« pri številski nalogi zavrne kot obliko (»izračunaj do konca«, ni poskus): v naboru to šteje kot
 vzdržanje, ne kot napačna sodba.
+Izjema v SymPy `value`: kadar ima izraz decimalne operande, jih `rounded_operands_ok` šteje za zaokrožene vmesne
+rezultate in doda njihovo polovico enote, zato je tam sprejeta tudi napačno zaokrožena polovica (`2.675 | 2.67` je
+pravilno, čeprav bi bilo 2,68). Vedenje ostane (pregled PR #1533, opomba); za točne decimalne podatke je preblago.
 
 ## 8. Periodične družine rešitev
 
@@ -156,7 +175,7 @@ SEM-131); sodba tam je »sodba brez podlage«.
 | graf | `public/graph/model.js` `buildModel` z vrstico `q = vhod` in vrsticami grafa (npr. `E = 2`), torej `math.js` parse/compile; prenos: `public/graph/v-graf.js` `graphPlan` → `buildModel`, vrednost pri x |
 | skener | `public/scan/resi.js` `solve(vhod, { complex: true })` (zaslon Skeniraj za dijaka SŠ, kot `public/scan/scan.js` `solveNow`; najprej `solvecore.js solve`, ki ga kličeta tudi inštruktor in kalkulator) |
 | skener-sodba | `public/scan/verify.js` `verifyAi(vhod, { kind: "arith", value } ali { kind: "equation", solutions })` |
-| sympy | `server/cas.js` `casCheck("value", [izraz, odgovor])` oziroma `casCheck("solve", [enačba, "x", rešitve])` → `server/cas/worker.py`; zagon kot v testih (`casAvailable`, `casStop`) |
+| sympy | `server/cas.js` `casCheck("value", [izraz, odgovor])` (pri domeni ℂ še `"C"`) oziroma `casCheck("solve", [enačba, "x", rešitve])` → `server/cas/worker.py`; zagon kot v testih (`casAvailable`, `casStop`) |
 | vadnica | `server/practice/check.js` `checkAnswer(answer, vnos, { convert: true, text, find, math })` kot `server/napredek/progress.js` (~1084); naloga iz `generateTask` (`server/practice/index.js`) ali odgovor `{ type: "number", value }` |
 | vadnica-telefon | isti `checkAnswer` brez `math` (tako ga kliče `mobile/src/lib/offline.ts`) |
 | preveri-se | `public/preveri-se.js` `parseAnswerLine(vrstica)` + `checkNumber(c, vnos)` |
