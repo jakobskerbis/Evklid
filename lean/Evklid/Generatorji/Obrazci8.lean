@@ -14,9 +14,11 @@ Modeli:
   γ = ∠BCA (v radianih); v_a = t.height 0 je razdalja oglišča A do nožišča višine na premici BC, v_c = t.height 2;
   R = t.circumradius je polmer očrtane krožnice. Trikotnik leži v poljubnem realnem prostoru s skalarnim produktom;
   za koordinate je ravnina ℂ (x = Re, y = Im).
-* Ploščina lika in prostornina telesa sta Lebesguova mera (`volume`) v `EuclideanSpace ℝ (Fin 2)` in
-  `EuclideanSpace ℝ (Fin 3)`; pokončna prizma z osnovno ploskvijo O in višino v je O × [0, v]. Podoben lik je slika
-  središčnega raztega s koeficientom k ≥ 0 in izometrije (skladnost).
+* Ploščina lika in prostornina telesa sta Lebesguova mera (`volume`): pravokotnik [0, a] × [0, b] v ℝ² = Fin 2 → ℝ,
+  lik in telo v `EuclideanSpace ℝ (Fin 2)` in `EuclideanSpace ℝ (Fin 3)`; pokončna prizma z osnovno ploskvijo O in
+  višino v je O × [0, v] v ℝ² × ℝ s produktno mero. Podoben lik je slika središčnega raztega s koeficientom k ≥ 0 in
+  izometrije (skladnost). Za trikotnik v ravnini je `volume` iz Mathliba enaka Lebesguovi meri zaprtega trikotnika
+  (primer na koncu datoteke); v ℂ in drugih prostorih je to dvorazsežna Hausdorffova mera.
 * Pogojna verjetnost P(B | A) je `cond μ A B` iz Mathliba (μ, zožena na A in deljena z μ(A)); enakomerna verjetnost
   na končni množici izidov je `uniformOn univ`; n(A) je število izidov v A.
 * arccot x, arcsec x in arccosec x niso v Mathlibu: kot θ = arccot x je kot iz (0, π) s cot θ = x (izrek dokaže, da
@@ -181,24 +183,52 @@ theorem podobna_trikotnika (t t' : Triangle ℝ P) (k : ℝ) (hk : 0 < k)
       dist (t.points 0) (t.points 1)) by ring]
     field_simp
 
-/-- Trikotnik ADE z DE ∥ BC, D na AB in E na AC (D = A + k(B − A), E = A + k(C − A), k > 0; izrek o vzporednicah,
-Obrazci7): ar(ADE)/ar(ABC) = (|AD|/|AB|)². Točke so vektorji prostora V.
+/-- Oglišča trikotnika so afino neodvisna: m·(B − A) + n·(C − A) = 0 le pri m = n = 0. -/
+private lemma neodvisna (t : Triangle ℝ V) (m n : ℝ)
+    (h : m • (t.points 1 - t.points 0) + n • (t.points 2 - t.points 0) = 0) : m = 0 ∧ n = 0 := by
+  have hli := (affineIndependent_iff_linearIndependent_vsub ℝ t.points 0).1 t.independent
+  rw [Fintype.linearIndependent_iff] at hli
+  let g : {x : Fin 3 // x ≠ 0} → ℝ := fun i => if i.1 = 1 then m else n
+  have hs := hli g (by
+    rw [Fintype.sum_eq_add (⟨1, by decide⟩ : {x : Fin 3 // x ≠ 0}) ⟨2, by decide⟩ (by decide) (fun x hx => by
+      obtain ⟨x, hx0⟩ := x
+      fin_cases x <;> simp_all)]
+    simpa [g] using h)
+  exact ⟨by simpa [g] using hs ⟨1, by decide⟩, by simpa [g] using hs ⟨2, by decide⟩⟩
+
+/-- Trikotnik ADE z D na premici AB, E na premici AC in DE ∥ BC (D = A + s(B − A), E = A + u(C − A),
+E − D = r(C − B)): ar(ADE)/ar(ABC) = (|AD|/|AB|)². Točke so vektorji prostora V.
 obrazec: »\dfrac{\text{ar}(ADE)}{\text{ar}(ABC)} = \left(\dfrac{AD}{AB}\right)^2« -/
-theorem ploscina_ADE (t t' : Triangle ℝ V) (k : ℝ) (hk : 0 < k) (h0 : t'.points 0 = t.points 0)
-    (h1 : t'.points 1 = t.points 0 + k • (t.points 1 - t.points 0))
-    (h2 : t'.points 2 = t.points 0 + k • (t.points 2 - t.points 0)) :
+theorem ploscina_ADE (t t' : Triangle ℝ V) (s u r : ℝ) (h0 : t'.points 0 = t.points 0)
+    (h1 : t'.points 1 = t.points 0 + s • (t.points 1 - t.points 0))
+    (h2 : t'.points 2 = t.points 0 + u • (t.points 2 - t.points 0))
+    (hDE : t'.points 2 - t'.points 1 = r • (t.points 2 - t.points 1)) :
     t'.volume / t.volume = (dist (t.points 0) (t'.points 1) / dist (t.points 0) (t.points 1)) ^ 2 := by
-  have e1 : dist (t'.points 1) (t'.points 2) = k * dist (t.points 1) (t.points 2) := by
-    rw [h1, h2, dist_add_left, dist_eq_norm, ← smul_sub, sub_sub_sub_cancel_right, norm_smul,
-      Real.norm_of_nonneg hk.le, dist_eq_norm]
-  have e2 : dist (t'.points 2) (t'.points 0) = k * dist (t.points 2) (t.points 0) := by
-    rw [h2, h0, dist_eq_norm, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hk.le]
-  have e3 : dist (t'.points 0) (t'.points 1) = k * dist (t.points 0) (t.points 1) := by
-    rw [h1, h0, dist_eq_norm, dist_eq_norm, sub_add_cancel_left, norm_neg, norm_smul, Real.norm_of_nonneg hk.le,
+  have hl : (r - s) • (t.points 1 - t.points 0) + (u - r) • (t.points 2 - t.points 0) = 0 := by
+    rw [h1, h2] at hDE
+    rw [show t.points 2 - t.points 1 = (t.points 2 - t.points 0) - (t.points 1 - t.points 0) by abel] at hDE
+    rw [sub_smul, sub_smul]
+    linear_combination (norm := module) hDE
+  obtain ⟨hrs, hur⟩ := neodvisna t _ _ hl
+  have hu : u = s := by linarith
+  rw [hu] at h2
+  have hs : s ≠ 0 := by
+    rintro rfl
+    have := t'.independent.injective.ne (show (0 : Fin 3) ≠ 1 by decide)
+    rw [h0, h1, zero_smul, add_zero] at this
+    exact this rfl
+  have hk : 0 < |s| := abs_pos.2 hs
+  have e1 : dist (t'.points 1) (t'.points 2) = |s| * dist (t.points 1) (t.points 2) := by
+    rw [h1, h2, dist_add_left, dist_eq_norm, ← smul_sub, sub_sub_sub_cancel_right, norm_smul, Real.norm_eq_abs,
+      dist_eq_norm]
+  have e2 : dist (t'.points 2) (t'.points 0) = |s| * dist (t.points 2) (t.points 0) := by
+    rw [h2, h0, dist_eq_norm, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
+  have e3 : dist (t'.points 0) (t'.points 1) = |s| * dist (t.points 0) (t.points 1) := by
+    rw [h1, h0, dist_eq_norm, dist_eq_norm, sub_add_cancel_left, norm_neg, norm_smul, Real.norm_eq_abs,
       ← norm_neg, neg_sub]
   have hc : dist (t.points 0) (t.points 1) ≠ 0 := dist_ne_zero.2 (t.independent.injective.ne (by decide))
-  have e3' : dist (t.points 0) (t'.points 1) = k * dist (t.points 0) (t.points 1) := by rw [← e3, h0]
-  rw [(podobna_trikotnika t t' k hk e1 e2 e3).2.1, e3']
+  have e3' : dist (t.points 0) (t'.points 1) = |s| * dist (t.points 0) (t.points 1) := by rw [← e3, h0]
+  rw [(podobna_trikotnika t t' |s| hk e1 e2 e3).2.1, e3']
   field_simp
 
 end Trikotnik
@@ -281,14 +311,14 @@ theorem podoben_lik (L : Set (EuclideanSpace ℝ (Fin 2))) (k : ℝ) (hk : 0 ≤
 obrazec: »V_2 = k^3 \cdot V_1«
 obrazec: »\dfrac{V_2}{V_1} = k^3« -/
 theorem podobno_telo (T : Set (EuclideanSpace ℝ (Fin 3))) (k : ℝ) (hk : 0 ≤ k)
-    (f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (hf : Isometry f) (hT : (volume T).toReal ≠ 0) :
+    (f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (hf : Isometry f) :
     (volume (f '' (k • T))).toReal = k ^ 3 * (volume T).toReal ∧
-    (volume (f '' (k • T))).toReal / (volume T).toReal = k ^ 3 := by
+    ((volume T).toReal ≠ 0 → (volume (f '' (k • T))).toReal / (volume T).toReal = k ^ 3) := by
   have h : (volume (f '' (k • T))).toReal = k ^ 3 * (volume T).toReal := by
     rw [← EuclideanSpace.euclideanHausdorffMeasure_eq_volume, Isometry.euclideanHausdorffMeasure_image hf,
       EuclideanSpace.euclideanHausdorffMeasure_eq_volume, Measure.addHaar_smul_of_nonneg _ hk,
       finrank_euclideanSpace_fin, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
-  exact ⟨h, by rw [h]; field_simp⟩
+  exact ⟨h, fun hT => by rw [h]; field_simp⟩
 
 /-- Podoben lik (mnogokotnik z oglišči X₀, …, X_{n−1}): podobnost f podaljša vse razdalje s faktorjem k, zato je
 obseg o' = k·o.
@@ -332,14 +362,25 @@ theorem arctan_arccot (x : ℝ) :
     rw [← ht, arctan_tan (by linarith) (by linarith)]
     ring
 
-/-- arcsec x = θ ∈ [0, π] s cos θ = 1/x, arccosec x = φ ∈ [−π/2, π/2] s sin φ = 1/x: θ + φ = π/2.
+/-- arcsec x = θ ∈ [0, π] s cos θ = 1/x, arccosec x = φ ∈ [−π/2, π/2] s sin φ = 1/x: pri |x| ≥ 1 kota obstajata
+(θ = arccos(1/x), φ = arcsin(1/x)) in za vsaka taka kota je θ + φ = π/2.
 obrazec: »\sec^{-1}x + \operatorname{cosec}^{-1}x = \dfrac{\pi}{2}« -/
-theorem arcsec_arccosec (x θ φ : ℝ) (hθ : θ ∈ Set.Icc 0 π) (hc : cos θ = 1 / x)
-    (hφ : φ ∈ Set.Icc (-(π / 2)) (π / 2)) (hs : sin φ = 1 / x) : θ + φ = π / 2 := by
-  have h1 : θ = arccos (1 / x) := by rw [← hc, arccos_cos hθ.1 hθ.2]
-  have h2 : φ = arcsin (1 / x) := by rw [← hs, arcsin_sin hφ.1 hφ.2]
-  rw [h1, h2, arccos_eq_pi_div_two_sub_arcsin]
-  ring
+theorem arcsec_arccosec (x : ℝ) :
+    (1 ≤ |x| → (arccos (1 / x) ∈ Set.Icc 0 π ∧ cos (arccos (1 / x)) = 1 / x) ∧
+      (arcsin (1 / x) ∈ Set.Icc (-(π / 2)) (π / 2) ∧ sin (arcsin (1 / x)) = 1 / x)) ∧
+    ∀ θ ∈ Set.Icc 0 π, cos θ = 1 / x → ∀ φ ∈ Set.Icc (-(π / 2)) (π / 2), sin φ = 1 / x → θ + φ = π / 2 := by
+  refine ⟨fun hx => ?_, fun θ hθ hc φ hφ hs => ?_⟩
+  · have hx0 : 0 < |x| := by linarith
+    have h1 : |1 / x| ≤ 1 := by
+      rw [abs_div, abs_one, div_le_one hx0]
+      exact hx
+    obtain ⟨hl, hr⟩ := abs_le.1 h1
+    exact ⟨⟨⟨arccos_nonneg _, arccos_le_pi _⟩, cos_arccos hl hr⟩,
+      ⟨⟨neg_pi_div_two_le_arcsin _, arcsin_le_pi_div_two _⟩, sin_arcsin hl hr⟩⟩
+  · have h1 : θ = arccos (1 / x) := by rw [← hc, arccos_cos hθ.1 hθ.2]
+    have h2 : φ = arcsin (1 / x) := by rw [← hs, arcsin_sin hφ.1 hφ.2]
+    rw [h1, h2, arccos_eq_pi_div_two_sub_arcsin]
+    ring
 
 /-! ## Potence in eksponentne enačbe -/
 
@@ -588,6 +629,9 @@ private lemma stranica_E : dist (0 : ℂ) 1 = 1 ∧ dist (1 : ℂ) (1 / 2 + √3
   have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   refine ⟨by simp, ?_, ?_⟩ <;> rw [Complex.dist_eq_re_im, Real.sqrt_eq_one] <;> simp <;> nlinarith
 
+/-- Model: ploščina trikotnika v ravnini je Lebesguova mera zaprtega trikotnika. -/
+example (t : Triangle ℝ (EuclideanSpace ℝ (Fin 2))) : t.volume = volume.real t.closedInterior :=
+  t.volume_eq_volume_real_closedInterior (by simp)
 example := ploscina_sin t₀
 example := sin_iz_ploscine t₀
 example := heron t₀
@@ -601,33 +645,33 @@ example := pravokotni (trikotnik 1 Complex.I 0 (by simp)) (by
   rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]
   simp [Complex.inner])
 example := podobna_trikotnika t₀ t₂ 2 two_pos (raztezek _ _) (raztezek _ _) (raztezek _ _)
-example := ploscina_ADE t₀ (trikotnik 0 (0 + (1 / 2 : ℝ) • (1 - 0)) (0 + (1 / 2 : ℝ) • (Complex.I - 0)) (by simp))
-  (1 / 2) (by norm_num) rfl rfl rfl
+example := ploscina_ADE t₀ (trikotnik 0 (0 + (1 / 4 : ℝ) • (1 - 0)) (0 + (1 / 4 : ℝ) • (Complex.I - 0)) (by simp))
+  (1 / 4) (1 / 4) (1 / 4) rfl rfl rfl (by
+    show (0 + (1 / 4 : ℝ) • (Complex.I - 0)) - (0 + (1 / 4 : ℝ) • (1 - 0)) = (1 / 4 : ℝ) • (Complex.I - 1)
+    module)
 example := ploscina_ob_oseh (trikotnik 0 ((-1 : ℝ) : ℂ) ((1 : ℝ) * Complex.I) (by simp)) 1 1 (-1) one_ne_zero
   (by norm_num) rfl rfl rfl
 example := ploscina_pravokotnika 1 2 (by norm_num) (by norm_num)
 example := ploscina_kolobarja 0 1 2 (by norm_num) (by norm_num)
 example := prostornina_prizme (Metric.ball 0 1) 1 (by norm_num)
 example := podoben_lik (Metric.ball 0 1) 2 (by norm_num) id isometry_id
-example := podobno_telo (Metric.ball 0 1) 2 (by norm_num) id isometry_id (by
-  rw [EuclideanSpace.volume_ball_fin_three]
-  simp [ENNReal.toReal_ofReal (by positivity : (0 : ℝ) ≤ π * 4 / 3), pi_ne_zero])
+example := podobno_telo (Metric.ball 0 1) (3 / 2) (by norm_num) id isometry_id
 private abbrev oglisca : Fin 3 → ℂ := ![0, 1, Complex.I]
 
 private noncomputable abbrev raztezek_2 (z : ℂ) : ℂ := (2 : ℝ) • z
 
 example := obseg_podobnega 2 oglisca raztezek_2 2 raztezek
 example := arctan_arccot 1
-example := arctan_vsote 1 0 (by norm_num)
-example := arctan_razlike 1 1 (by norm_num)
-example := arcsec_arccosec 1 0 (π / 2) ⟨le_rfl, pi_pos.le⟩ (by simp) ⟨by linarith [pi_pos], le_rfl⟩ (by simp)
-example := eksponentna_enacba 2 0 0 (by norm_num) (by norm_num)
+example := arctan_vsote (2 / 7) (3 / 5) (by norm_num)
+example := arctan_razlike (3 / 8) (1 / 5) (by norm_num)
+example := arcsec_arccosec 2
+example := eksponentna_enacba 2 (2 * 3 - 1) 5 (by norm_num) (by norm_num)
 example := geometrijska_vrsta 1 (1 / 2) (by norm_num [abs_of_pos])
 example := vrsta_kvadratov 1 (1 / 2) (by norm_num [abs_of_pos])
 example := geometrijska_sredina 1 2 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := racionalne_nicle (X - C 1) 1 (by simp)
 example := konjugirani_resitvi 0 1 Complex.I (by simp [sq]) (by simp) 0
-example := v2_lihe_potence 3 1 odd_one
+example := v2_lihe_potence 3 65 ⟨32, rfl⟩
 example := verjetnost_produkta (Measure.dirac true) {true} {true} (measurableSet_singleton _)
 example := pogojna_verjetnost (Measure.dirac true) {true} {true} (measurableSet_singleton _) (measurableSet_singleton _)
 example := natanko_eden (Measure.dirac true) {true} {false} (measurableSet_singleton _) (measurableSet_singleton _)
