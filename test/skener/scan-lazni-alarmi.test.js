@@ -108,3 +108,12 @@ test("strežnik: zaokrožen račun SymPy sprejme le numerično, znanstveni zapis
   assert.notEqual(await ar("123456789*987654321", "1.2193263111263526*10^17"), "verified");
   assert.equal(await ar("factorial(14)/factorial(4)", "3632428800"), "verified");
 });
+
+// Pregled PR #1533: »2i« (i takoj za števko) je imaginarna enota; skener pošlje SymPy »equal« in √(−4) = 2i ni napaka.
+test("strežnik: √(−4) = 2i s SymPy ni »Napačno«, napačna kompleksna vrednost je", { skip: !HAVE && "SymPy ni na voljo" }, async () => {
+  const ar = async (naloga, value) => (await verifyAiFull(naloga, { kind: "arith", value }, { cas: true })).status;
+  assert.equal(await ar("√(−4)", "2i"), "verified");
+  assert.equal(await ar("(4+sqrt(-36))/2", "2+3i"), "verified");
+  assert.equal(await ar("√(−4)", "3i"), "wrong");
+  assert.equal(await ar("√(−4)", "2"), "wrong");
+});
