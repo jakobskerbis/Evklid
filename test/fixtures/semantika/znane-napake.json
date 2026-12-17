@@ -36,12 +36,6 @@
       "izvedba": "preveri-se",
       "razlog": "»9,6« napačno (pričakovano pravilno)",
       "vzrok": "public/preveri-se.js:110 parseAnswerLine (toleranca pol zadnjega mesta, ne zaokroženi podatki)"
-    },
-    {
-      "primer": "SEM-132",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 1 + 10^(-12)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
     }
   ]
 }
