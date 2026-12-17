@@ -223,14 +223,14 @@ function sameValue(ans, v) {
 // po odstotkih (»Koliko odstotkov …?«, »efficiency in %«) in generator hrani število odstotkov brez enote; tam »%« ostane
 // oznaka. Vprašanje = stavek z »?« ali z ukazom (Izračunaj, Find …); odstotki v podatkih se ne štejejo.
 const PCT_SUFFIX = { "%": 100, "‰": 1000 };
-const ASK_SENTENCE = /\?|^\s*(?:izračunaj|določi|zapiši|izrazi|podaj|find|calculate|determine|express|give|what|how)/i;
-const PCT_WORD = /odstot|procent|promil|percent|%|‰/i;
+const ASK_SENTENCE = /\?|^\s*(?:what|how)(?!\p{L})|(?<!\p{L})(?:izračunaj|določi|zapiši|izrazi|podaj|find|calculate|determine|express|give)(?!\p{L})|ज्ञात कीजिए|कितन/iu;
+const PCT_WORD = /odstot|procent|promil|percent|प्रतिशत|%|‰/i;
 function asksPercent(text) {
   const t = String(text || "").replace(/\$[^$]*\$/g, (m) => (/%|‰/.test(m) ? " % " : " "));
-  return t.split(/(?<=[.?!])\s+/).some((x) => ASK_SENTENCE.test(x) && PCT_WORD.test(x));
+  return t.split(/(?<=[.?!।])\s+/).some((x) => ASK_SENTENCE.test(x) && PCT_WORD.test(x));
 }
 // Naloga izrecno zahteva decimalni zapis (»Vpiši kot decimalno število«).
-const asksDecimal = (text) => /(?:zapiši|vpiši|podaj|izrazi)\s+(?:\p{L}+\s+){0,3}(?:kot|v)\s+decimaln|\(\s*decimaln|(?:as|in)\s+(?:a\s+)?decimal\s+(?:number|form)/iu.test(String(text || ""));
+const asksDecimal = (text) => /(?:zapiši|vpiši|podaj|izrazi)\s+(?:\p{L}+\s+){0,3}(?:kot|v)\s+decimaln|\(\s*decimaln|(?:as|in)\s+(?:a\s+)?decimal(?:\s+(?:number|form))?(?!\p{L})/iu.test(String(text || ""));
 // Okrajšan ulomek celih števil (»7/20«, ne »14/40«), ki ni prepisan iz besedila naloge (»Izračunaj 5 : 4« → »5/4«).
 function finalFraction(input, text) {
   const m = /^\s*([+-]?\d+)\s*[/:÷]\s*(\d+)\s*$/.exec(westernDigits(String(input)).replace(/−/g, "-"));
@@ -240,9 +240,10 @@ function finalFraction(input, text) {
   if (b < 2 || gcd(Math.abs(a), b) !== 1) return false;
   const t = westernDigits(String(text)).replace(/\s+/g, " ");
   // račun z decimalnimi števili (»Izračunaj 98,12 + 14,13«): vaja iz decimalnega zapisa, ulomek ni končen odgovor
-  if (/\d(?:\{,\}|,)\d+\s*(?:[-+−·×:÷*]|\\cdot|\\times|\\div)\s*\(?\s*\d/.test(t)) return false;
+  if (/\d(?:\{,\}|[,.])\d+\s*(?:[-+−·×:÷*]|\\cdot|\\times|\\div)\s*\(?\s*\d/.test(t)) return false;
   const n = `${Math.abs(a)}`;
-  return !new RegExp(`(?<!\\d|\\d[,.])${n}\\s*(?:[/:÷∶]|\\\\div|\\\\over)\\s*${b}(?!\\d|[,.]\\d)|\\\\[dt]?frac\\s*\\{?\\s*${n}\\s*\\}?\\s*\\{?\\s*${b}(?!\\d)`).test(t);
+  const sp = String.raw`(?:\s|\\[,;:! ]|[{}])*`; // »7\,:\,20«, »{7}/{20}«
+  return !new RegExp(String.raw`(?<!\d|\d[,.])${n}${sp}(?:[/:÷∶]|\\div|\\over|\\mathbin\{:\})${sp}${b}(?!\d|[,.]\d)|\\[dtc]?frac\s*\{?\s*-?\s*${n}\s*\}?\s*\{?\s*${b}(?!\d)`).test(t);
 }
 
 function checkNumber(ans, input, opts = {}) {

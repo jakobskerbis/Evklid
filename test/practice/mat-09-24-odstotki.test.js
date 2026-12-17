@@ -61,3 +61,15 @@ test("MAT-24: naloga v odstotkih, vpisan delež", () => {
   assert.equal(sodba(a, t, "0,35 %"), "wrong");
   assert.equal(sodba({ type: "number", value: 0, unit: "%" }, t, "0"), "unit:chk.addUnit");
 });
+
+test("pregled: vprašanje po odstotkih z ukazom sredi stavka in v hindijščini, »Give it as a decimal«, prepisan ulomek v TeX", () => {
+  assert.equal(sodba({ type: "number", value: 0.2 }, "Taking the least count as the absolute error, find the percentage error of this measurement.", "0,2 %"), "correct");
+  assert.equal(sodba({ type: "number", value: 93.75, decimals: 1 }, "Ignoring friction, find the efficiency, in %.", "93,8 %"), "correct");
+  assert.equal(sodba({ type: "number", value: 10 }, "एक वस्तु का मूल्य 200 से 220 हो गया। कितने प्रतिशत परिवर्तन हुआ?", "10 %"), "correct");
+  // »what« le na začetku stavka: »… 81 % of what is left.« ni vprašanje po odstotkih
+  assert.equal(sodba({ type: "number", value: 0.5 }, "A filter removes 81 % of what is left. What is the probability?", "50 %"), "correct");
+  const dec = "What is the exact value of $\\cos 60^\\circ$? Give it as a decimal.";
+  assert.equal(sodba({ type: "number", value: 0.5 }, dec, "1/2"), "format:chk.quotient");
+  assert.equal(sodba({ type: "number", value: 0.5 }, dec, "50 %"), "format:chk.decimalForm");
+  for (const t of ["Izračunaj $\\dfrac{7}{20}$.", "Izračunaj $7\\,:\\,20$.", "Izračunaj $7 \\mathbin{:} 20$.", "Izračunaj ${7}/{20}$.", "Izračunaj $7 \\div 20$.", "Calculate 0.7 × 0.5."]) assert.equal(sodba({ type: "number", value: 0.35 }, t, "7/20"), "format:chk.quotient", t);
+});
