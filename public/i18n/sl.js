@@ -1473,6 +1473,8 @@ export default {
   "sc.mult.3": "trojna rešitev",
   "sc.mult.n": "{n}-kratna rešitev",
   "sc.noReal": "Realnih rešitev ni, so samo kompleksne.",
+  "sc.searchMiss": "Številsko iskanje ni našlo rešitve na intervalu",
+  "sc.searchPartial": "Najdene rešitve. Obstajajo lahko tudi druge.",
   "sc.searchedNone": "Rešitve ni na intervalu (zunaj njega nisem iskal):",
   "sc.sysNone": "Sistem nima rešitve.",
   "sc.sysMany": "Sistem ima neskončno mnogo rešitev.",

@@ -1169,6 +1169,8 @@
   "sc.mult.3": "triple root",
   "sc.mult.n": "root of multiplicity {n}",
   "sc.noReal": "No real solutions, only complex ones.",
+  "sc.searchMiss": "Numerical search found no solution in the interval",
+  "sc.searchPartial": "Solutions found. There may be others.",
   "sc.searchedNone": "No solution on the interval (I did not search outside it):",
   "sc.sysNone": "The system has no solution.",
   "sc.sysMany": "The system has infinitely many solutions.",
