@@ -4,7 +4,7 @@
 import { NAMES, g } from "../rng.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
-import { tocnaSkupina, naPolovici } from "./povprecje-skupin.js";
+import { tocnaSkupina, naPolovici, neutezenoBlizu } from "./povprecje-skupin.js";
 
 // ---------- pomožne funkcije ----------
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -1995,14 +1995,15 @@ export const DODATNE_MAT_SS12 = [
           });
         }
       }
-      // AUDIT-215: točni povprečji (cela vsota točk), izpisani na dve decimalki
-      const A = tocnaSkupina(r, 12, 30, 55, 85);
-      const B = A && tocnaSkupina(r, 12, 30, 55, 85, (n) => n !== A.n);
-      if (!B || naPolovici(A.S + B.S, A.n + B.n)) return null;
+      // AUDIT-215: točni povprečji (cela vsota točk), izpisani na dve decimalki; različni povprečji in velikosti,
+      // neuteženo povprečje (m1 + m2)/2 se od pravega loči vsaj za 0,05
+      const A = tocnaSkupina(r, 15, 32, 55, 85);
+      const B = A && tocnaSkupina(r, 15, 32, 55, 85, (n, S) => n !== A.n && (100 * S) / n !== Math.round(100 * A.m) && !naPolovici(A.S + S, A.n + n) && !neutezenoBlizu(A, { n, S, m: S / n }));
+      if (!B) return null;
       const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
       const m = S / N;
       return T({
-        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1, 2)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2, 2)}$ točke. Kolikšno je povprečje vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1, 2)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2, 2)}$ točke. Kolikšno je povprečno število točk vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
         answer: num(m, null, 2, [[(m1 + m2) / 2, "Razreda sta različno velika – izračunaj skupno vsoto točk in jo deli s številom vseh dijakov."], [S / 2, "Deliti moraš s številom vseh dijakov."]]),
         hint: "Za vsak razred izračunaj vsoto točk (povprečje krat število dijakov).",
         data: { given: [`n_A = ${n1}`, `\\bar{x}_A = ${tx(m1, 2)}`, `n_B = ${n2}`, `\\bar{x}_B = ${tx(m2, 2)}`], find: ["\\bar{x}"] },

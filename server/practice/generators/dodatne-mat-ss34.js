@@ -4,7 +4,7 @@
 import { NAMES, choices, g } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
-import { tocnaSkupina, naPolovici } from "./povprecje-skupin.js";
+import { tocnaSkupina, naPolovici, neutezenoBlizu } from "./povprecje-skupin.js";
 
 const P = "dod-mat-ss34-";
 const T = (y, s) => `MAT-SS-${y}/${s}`;
@@ -3468,10 +3468,11 @@ const GENS = [
           };
         }
         if (t === 1) {
-          // AUDIT-215: točni povprečji (cela vsota ocen), izpisani na dve decimalki
-          const A = tocnaSkupina(r, 12, 30, 2.5, 4.6);
-          const B = A && tocnaSkupina(r, 10, 32, 2.5, 4.6, (n, S) => n !== A.n && Math.abs(S / n - A.m) >= 0.2);
-          if (!B || naPolovici(A.S + B.S, A.n + B.n)) return null;
+          // AUDIT-215: točni povprečji (cela vsota ocen), izpisani na dve decimalki; neuteženo povprečje (m1 + m2)/2
+          // se od pravega loči vsaj za 0,05
+          const A = tocnaSkupina(r, 15, 32, 2.6, 4.6);
+          const B = A && tocnaSkupina(r, 15, 32, 2.6, 4.6, (n, S) => n !== A.n && Math.abs((100 * S) / n - Math.round(100 * A.m)) >= 20 && !naPolovici(A.S + S, A.n + n) && !neutezenoBlizu(A, { n, S, m: S / n }));
+          if (!B) return null;
           const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
           const M = S / N;
           return {
