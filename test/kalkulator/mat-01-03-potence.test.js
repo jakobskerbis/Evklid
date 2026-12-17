@@ -4,7 +4,7 @@
 // MAT-02: 0^negativno v kompleksnem računu ni 0, ampak ni definirano. MAT-03: i^n točno za vsak cel n.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parse, compile } from "../../public/graph/math.js";
+import { parse, compile, substitute } from "../../public/graph/math.js";
 import { evalComplex } from "../../public/graph/toolscore.js";
 import { tocenUlomek } from "../../public/graph/tocni-eksponent.js";
 
@@ -35,4 +35,21 @@ test("MAT-02, MAT-03: kompleksne potence", () => {
   for (const [t, v] of tocno) assert.deepEqual(evalComplex(t), v, t);
   const z = evalComplex("(1+i)^100");
   assert.ok(Math.abs(z[0] + 2 ** 50) < 1e-3 && Math.abs(z[1]) < 1e-3, `(1+i)^100 = ${z}`);
+});
+
+test("pregled: brez zamrznitve, izračunani eksponenti po stari poti, 0^(1+i) = 0", () => {
+  // ogromen točen ulomek pred potenciranjem → null (prej > 100 s blokade strežnika ob odgovoru učenca)
+  for (const t of ["(-1)^((10^99/7^100)^4000)", "(-1)^((9^2000)^4000)", "(-1)^((10^1999)^4000)"]) {
+    const t0 = performance.now();
+    r(t);
+    evalComplex(t);
+    assert.ok(performance.now() - t0 < 1000, `${t}: ${performance.now() - t0} ms`);
+  }
+  // izračunan double kot eksponent (odvod x^1,2 v simplify, vstavljena spremenljivka A = 1/3 na grafu)
+  assert.ok(Math.abs(compile(parse("d/dx(x^1.2)"))({ x: -1 }) + 1.2) < 1e-9);
+  assert.ok(Math.abs(compile(parse("x^a"))({ x: -8, a: 1 / 3 }) + 2) < 1e-12);
+  assert.equal(compile(substitute(parse("x^A"), { A: { k: "num", v: 1 / 3 } }))({ x: -8 }), -2);
+  assert.equal(tocenUlomek({ k: "num", v: 1 / 3 }), null);
+  assert.deepEqual(evalComplex("0^(1+i)"), [0, 0]);
+  assert.ok(evalComplex("0^i").every(Number.isNaN));
 });

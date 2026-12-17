@@ -140,7 +140,7 @@ export const C = {
   // MAT-02/03: 0^b z Re b ≤ 0 (b ≠ 0) ni definirano; celi eksponenti točno (brez šuma ln/exp) za vsak n: i^n po
   // ostanku n mod 4, sicer kvadriranje. n = točen cel eksponent (BigInt), ko ga double ne zapiše (i^9007199254740993).
   pow(a, b, n) {
-    if (a[0] === 0 && a[1] === 0) return b[0] === 0 && b[1] === 0 ? [1, 0] : b[1] === 0 && b[0] > 0 ? [0, 0] : [NaN, NaN];
+    if (a[0] === 0 && a[1] === 0) return b[0] === 0 && b[1] === 0 ? [1, 0] : b[0] > 0 ? [0, 0] : [NaN, NaN];
     if (n === undefined && b[1] === 0 && Number.isSafeInteger(b[0])) n = BigInt(b[0]);
     if (typeof n === "bigint") return cpowInt(a, n);
     return C.exp(C.mul(b, C.ln(a)));

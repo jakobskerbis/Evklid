@@ -45,6 +45,8 @@ const ops = {
 export function tocenUlomek(n) {
   switch (n?.k) {
     case "num":
+      // izračunan double (npr. N(b.v − 1) v simplify, vstavljena spremenljivka): več kot 15 števk ni vpisano → stara pot
+      if (!n.raw && String(n.v).replace(/e.*$|^-|\./g, "").replace(/^0+/, "").length > 15) return null;
       return Number.isFinite(n.v) ? izBesedila(n.raw ?? String(n.v)) : null;
     case "grp":
       return tocenUlomek(n.a);
@@ -70,6 +72,8 @@ export function tocenUlomek(n) {
       if (!e || e.q !== 1n || abs(e.p) > 4000n) return null;
       if (a.p === 0n && e.p < 0n) return null;
       const k = abs(e.p);
+      const st = (x) => String(abs(x)).length - 1;
+      if (BigInt(Math.max(st(a.p), st(a.q))) * k >= BigInt(MEJA)) return null; // pred potenciranjem: brez ogromnih BigInt
       const r = ulomek(a.p ** k, a.q ** k);
       return r && (e.p < 0n ? ops["/"]({ p: 1n, q: 1n }, r) : r);
     }
