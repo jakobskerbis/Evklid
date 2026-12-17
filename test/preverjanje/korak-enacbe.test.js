@@ -9,7 +9,7 @@ const rok = () => Date.now() + 20000;
 test.after(() => casStop());
 
 test("napačen prehod: napačno; izgubljena rešitev pri čisti enačbi: nepopolno", { skip }, async () => {
-  for (const t of ["32 = 2^5, torej x + 1 = 5 in x = 6", "k^3 = 162/6 = 27, k = 9", "2^(-x) > 2^3, torej -x > 3 in x > -3", "8 - y = 5, y = -3"])
+  for (const t of ["32 = 2^5, torej x + 1 = 5 in x = 6", "k^3 = 162/6 = 27, k = 9", "2^(-x) > 2^3, torej -x > 3 in x > -3", "9 - y = 4, y = -5"])
     assert.equal((await korakEnacbe(t, { rok: rok() }))?.wrong, true, t);
   // »nepopolno« le pri nalogi »Reši …« brez pogoja (34. pregled); pri stacionarnih točkah brez sodbe
   const k = await korakEnacbe("x^2 - 3x = 0, x = 3", { naloga: "Reši enačbo x^2 = 3x.", rok: rok() });
@@ -27,7 +27,7 @@ test("pravilen prehod, seznam rešitev, oznaka operacije, istovetnost, namerna i
     ["2x + 3 = 9 / -3\n2x = 6\nx = 3", ""],
     ["(x + 1)^2 = x^2 + 2x + 1, torej x^2 + 2x + 1 = 2x + 5, x^2 = 4, x = 2 ali x = -2", ""],
     ["x^2 = 9, x = 3", "Reši enačbo log_2(x - 1) + log_2(x + 1) = 3."],
-    ["r² = 1,21, r = 1,1, p = 10 %", "Kapital se v dveh letih poveča s 1000 € na 1210 €. Kolikšna je obrestna mera?"],
+    ["r² = 1,44, r = 1,2, p = 20 %", "Kapital se v dveh letih poveča s 500 € na 720 €. Kolikšna je obrestna mera?"],
     ["q^2 = 9, q = 3", "V geometrijskem zaporedju je a1 = 2 in a3 = 18. Določi q."],
     ["- x = 2\n- x = 3", ""],
     ["log(x + x - 3) = 1, torej 2x - 3 = 10", ""],
@@ -123,4 +123,13 @@ test("43. pregled: pogoj primera pri neenačbi, »//« kot zapis operacije: brez
 test("44. pregled: predpostavka z besedo, pogoj za korakom: brez sodbe", { skip }, async () => {
   for (const t of ["Naj bo x < 3.\n6/(x - 3) > 3\n6 < 3(x - 3)", "1/x < 2\n1 > 2x\nx < 1/2 in x < 0", "Množim z x, ki je < 0. 1/x < 2 → 1 > 2x"])
     assert.equal(await korakEnacbe(t, { rok: rok() }), null, t);
+});
+
+test("MAT-15: zaokrožen približek rešitve ni napačen prehod", { skip }, async () => {
+  assert.equal(await korakEnacbe("3x = 10, x = 3.33", { naloga: "Reši enačbo 3x + 2 = 12 in rezultat zaokroži na dve decimalki.", tutor: "Kaj dobiš?", rok: rok() }), null);
+  assert.equal(await korakEnacbe("7x = 22, x = 3.14", { naloga: "Reši enačbo 7x = 22.", tutor: "Kaj dobiš?", rok: rok() }), null);
+  assert.equal((await korakEnacbe("3x = 10, x = 4", { naloga: "Reši enačbo 3x + 2 = 12.", tutor: "Kaj dobiš?", rok: rok() }))?.wrong, true);
+  // naloga zahteva zaokrožitev na celo število: »x = 3« ni napačen prehod
+  assert.equal(await korakEnacbe("3x = 10, x = 3", { naloga: "Reši enačbo 3x + 2 = 12 in rezultat zaokroži na celo število.", tutor: "Kaj dobiš?", rok: rok() }), null);
+  assert.equal(await korakEnacbe("3x = 10, x = 3", { naloga: "Reši enačbo 3x + 2 = 12.", tutor: "Zaokroži na celo število. Kaj dobiš?", rok: rok() }), null);
 });

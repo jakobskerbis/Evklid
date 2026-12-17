@@ -13,7 +13,7 @@ test("napačen račun, kotna funkcija, enota ali pretvorba: napačno", () => {
     "V = 64 cm^3 = 0,64 litra",
     "8 je 2^3, 4^3 je 2^5, skupaj 2^8, torej 8",
     "tan 135° = 1",
-    "log 100 = 10",
+    "log 1000 = 30",
     "0! = 0",
   ]) assert.equal(racuniKoraka(t)?.wrong, true, t);
 });
@@ -108,4 +108,15 @@ test("41. pregled: tekoča veriga z zaokroženo glavo ali vmesnim členom: brez 
   for (const t of ["√2 = 1,41 · 3 = 4,23", "1,05^10 = 1,63 · 1000 = 1630", "sin 25° = 0,42 · 12 = 5,04", "22 : 7 = 3,14 · 2 = 6,28", "1/3 · 300 = 0,33 · 300 = 100"])
     assert.equal(racuniKoraka(t), null, t);
   for (const t of ["√2 = 1,41 · 3 = 5", "√2 = 1,51 · 3 = 4,53", "1/3 · 300 = 0,33 · 300 = 120"]) assert.equal(racuniKoraka(t)?.wrong, true, t);
+});
+
+test("MAT-14: potenca kotne funkcije pred argumentom (»sin^2(30)«) brez sodbe", () => {
+  for (const t of ["sin^2(30) = 0,25", "cos^2(60) = 0,25", "tg^2(45) = 1", "tan^2(60) = 3", "1 - cos^2(60) = 0,75", "2 sin^2(30) = 0,5", "$\\sin^2(30) = \\frac{1}{4}$", "sin^2(30) = 0,3"])
+    assert.equal(racuniKoraka(t), null, t);
+});
+
+test("MAT-14: zunanji oklepaj okoli kotne funkcije ostane (»(sin 30)^2 = 0,25«) in ni napaka", () => {
+  for (const t of ["(sin 30)^2 = 0,25", "(cos 60)^2 = 0,25", "(sin 30) = 0,5", "2(sin 30) = 1", "(tg 45)^3 = 1", "(sin(30))^2 = 0,25"])
+    assert.notEqual(racuniKoraka(t)?.wrong, true, t);
+  for (const t of ["(sin 30)^2 = 0,5", "2(sin 30) = 2"]) assert.equal(racuniKoraka(t)?.wrong, true, t);
 });

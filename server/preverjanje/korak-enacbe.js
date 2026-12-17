@@ -90,6 +90,8 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
   // »2^2x«: brez sodbe (35. pregled)
   // »x = 3 in –3«, »x = 3 in (−3)«, »x = 3 in minus 3«, »x = +-3« (42. pregled)
   if (/(?<![\p{L}\d])[a-z]\s*=\s*[-−–]?\s*\(?\s*\d+(?:[.,]\d+)?\s*\)?\s*(?:[,;]\s*|\s+(?:in|ter|ali|oz\.?|oziroma|pa)\s+)(?:tudi\s+|še\s+)?(?:\\\(\s*)?\(?\s*(?:[-−–]|minus|plus)?\s*\(?\s*\d|\+\s*\/?\s*[-−–]|[-−–]\s*\/?\s*\+|\d\s+[a-z]\s*=|\s[/|]\s*[a-z]\s*=|\d\.\d{3}(?!\d)/u.test(t) || dvoumnaPotenca(t) || dvoumnaPotenca(naloga) || dvoumenKoren(t) || dvoumenKoren(naloga)) return null;
+  // naloga ali tutor zahteva zaokrožitev (»zaokroži na celo število«): zaokrožen rezultat ni napačen prehod (MAT-15)
+  if (/zaokro|približ|na\s+\d+\s+(?:decimal|mest)|na\s+(?:cel\p{L}*|desetink\p{L}*|stotink\p{L}*)/iu.test(`${naloga} ${tutor}`)) return null;
   if (!t.trim() || t.length > 1200 || /(?<!\p{L})(?:reši|izračunaj|poenostavi|enačb\p{L}*|neenačb\p{L}*|naloga|sistem\p{L}*)(?!\p{L})/iu.test(t)) return null;
   const rel = [];
   // ločilo pred zapisom (»,«, »in«, »\n«, »torej« …) ostane v loc
@@ -179,8 +181,12 @@ export async function korakEnacbe(text, { naloga = "", tutor = "", rok = Date.no
       /[<>≤≥]|primer|pozitiv|negativ|pogoj|obravnav/iu.test(String(tutor)) || (String(naloga).trim() && !relacijaNaloge(naloga)) ||
       !zaprtTutor(tutor, naloga) || (b.prosta && rel.slice(i + 2).some(Boolean)) ||
       [a, ...rel.slice(0, i)].some((q) => q && !q.enacba && /[<>]=?\s*0$/.test(q.z) && imenovalci.has(q.z.split(/[<>]/)[0].replace(/\s+/g, ""))))) continue;
+    // decimalni približek v zapisu (»3x = 10, x = 3.33«, »x = 3,33«): zaokrožitev ni napačen prehod (MAT-15, kot resitev-naloge.js)
+    if (/\d[.,]\d/.test(b.z) && !/\d[.,]\d/.test(a.z)) continue;
     const r = await cas("korak", [a.z, b.z, a.x, ""], { rok });
     if (r?.ok !== false || !["napaka", "izguba"].includes(r.vrsta)) continue;
+    // sodba le ob simbolnem preverjanju (MAT-15, MAT-17)
+    if (r.how && r.how !== "symbolic") continue;
     // b je eden od primerov: skupaj z naslednjimi zapisi (»x² = 1, x² = 4«) ali kot brat prejšnjega primera da isto
     const naslednji = [];
     // rešene oblike vmes (»x − 2 = 0 → x = 2; x + 3 = 0 → x = −3«) preskočimo
