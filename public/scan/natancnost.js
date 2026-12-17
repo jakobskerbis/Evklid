@@ -142,6 +142,8 @@ function potencaNezanesljiva(n) {
   const { n: p, d: q } = e.u;
   if (q === 1n) return false;
   if (q % 2n === 0n) return fin(r);
+  // lih imenovalec nad 15: SymPy vzame glavno kompleksno vrednost ((−1)^(1/17) ≠ −1), zato brez sodbe kot pred #1528
+  if (q > 15n) return true;
   const prava = (p % 2n === 0n ? 1 : -1) * Math.abs(osnova.num()) ** (Number(p) / Number(q));
   return !fin(r) || Math.abs(r - prava) > 1e-9 * Math.max(1, Math.abs(prava));
 }
@@ -176,4 +178,31 @@ export function stopinjeNeznanke(problemText, sol) {
   if (!new RegExp(`(?<![A-Za-z_])${v}\\s*(?:°|\\^\\s*\\{?\\s*\\\\circ\\s*\\}?)`).test(String(problemText ?? ""))) return sol;
   const brez = (s) => String(s).replace(/\s*(?:°|\^\s*\{?\s*\\circ\s*\}?)/g, "");
   return { ...sol, solutions: sol.solutions.map(brez) };
+}
+
+/**
+ * Ali racionalna rešitev raw točno reši enačbo ast (dve strani, racionalne operacije, celi eksponenti do ±16, √)?
+ * true / false; null, kadar strani ne znamo izračunati točno (ln, sin, π, imenovalec 0, prevelik eksponent).
+ * Za zapise, pri katerih plavajoča vejica odpove: 1/(x − 1) = 10¹² z x = 1 + 10⁻¹² (SEM-132).
+ */
+export function tocnoResi(ast, v, raw) {
+  try {
+    if (ast?.k !== "cmp" || ast.terms?.length !== 2 || ast.ops?.[0] !== "=") return null;
+    const s = surdOf(parse(prep(String(raw))));
+    if (!s || !s.w.zero) return null;
+    const vstavi = (n) => {
+      if (!n || typeof n !== "object") return n;
+      if (Array.isArray(n)) return n.map(vstavi);
+      if (n.k === "var" && n.name === v) return { k: "q", q: s.u };
+      const out = {};
+      for (const [k, c] of Object.entries(n)) out[k] = vstavi(c);
+      return out;
+    };
+    const L = surdOf(vstavi(ast.terms[0]));
+    const R = surdOf(vstavi(ast.terms[1]));
+    if (!L || !R) return null;
+    return L.sub(R).sign === 0;
+  } catch {
+    return null;
+  }
 }
