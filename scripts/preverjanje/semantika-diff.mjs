@@ -17,7 +17,10 @@
 //   vadnica         server/practice/check.js checkAnswer(answer, vnos, { convert, text, math }) (strežnik in splet brez povezave)
 //   vadnica-telefon isti checkAnswer brez možnosti math (mobile/src/lib/offline.ts)
 //   preveri-se      public/preveri-se.js parseAnswerLine + checkNumber
-//   klepet          server/preverjanje/sodba-klepeta.js sodbaKlepeta (naloga in odgovor v istem sporočilu)
+//   klepet          kot server/jedro/app (server/app.js): naloga v prvem sporočilu, trditev »Dobil sem …« v poznejšem;
+//                   isClaim, presolve/taskCloser za firstPre, najprej server/sodba-koraka.js stepVerdict, nato
+//                   server/preverjanje/sodba-klepeta.js sodbaKlepeta({ isFirst: false, claimAsked: true, … })
+//   klepet-prvo     sodbaKlepeta({ isFirst: true, claimAsked: false }) (naloga in odgovor v prvem sporočilu, AUDIT-119)
 //   jedro           server/preverjanje/jedro/vrednosti.js primerjajVrednost, server/preverjanje/jedro-vr.js sodbaJedra
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -434,9 +437,46 @@ const izberiFunkcijo = (desna) => (items) => {
   return desna ? f.find((o) => o.src?.style === "dash") || f.at(-1) : f[0];
 };
 
-function sodbaIzKlepeta(k) {
-  if (!k?.verdict) return "brez sodbe";
-  return k.verdict.wrong || k.verdict.partial ? "napačno" : "pravilno";
+function sodbaIzKlepeta(v) {
+  if (!v) return "brez sodbe";
+  return v.wrong || v.partial ? "napačno" : "pravilno";
+}
+
+// Inštruktorjev odgovor na nalogo (prvo sporočilo), preden učenec pošlje rezultat.
+export const KLEPET_TUTOR = "Kaj dobiš?";
+// Klepet kot server/app.js (pot claimAsked, ~1583–1612): naloga je prvo učenčevo sporočilo, trditev poznejše.
+// »… Je prav?« v poznejšem sporočilu ni trditev (isClaim: vprašanje z besedami), zato trditev brez vprašaja.
+export async function klepetDveSporocili(naloga, odg) {
+  const { presolve, looksLikeTask, isClaim } = await uvozi("server/live-check.js");
+  const { stepVerdict, taskCloser } = await uvozi("server/sodba-koraka.js");
+  const { sodbaKlepeta } = await uvozi("server/preverjanje/sodba-klepeta.js");
+  const text = `Dobil sem ${odg}.`;
+  const prevTutorText = KLEPET_TUTOR;
+  const fullHistory = [
+    { role: "user", content: naloga },
+    { role: "assistant", content: prevTutorText },
+    { role: "user", content: text },
+  ];
+  const textOf = (m) => String(m.content);
+  const pre = presolve(text, { first: false });
+  const claimAsked = !pre && isClaim(text, prevTutorText);
+  if (!claimAsked) return { v: null, vir: pre ? "presolve (nova naloga)" : "ni trditev (isClaim)" };
+  const earlier = fullHistory.filter((m) => m.role === "user").slice(0, -1).map(textOf);
+  let firstPre = null;
+  let taskMsg = "";
+  let closer = null;
+  let at = -1;
+  for (let i = earlier.length - 1; i >= 0 && !firstPre; i--) {
+    firstPre = presolve(earlier[i], { first: i === 0, narrow: false });
+    at = i;
+  }
+  if (firstPre) taskMsg = earlier[at];
+  if (firstPre && (earlier.slice(at + 1).some(looksLikeTask) || (closer = taskCloser(earlier.slice(at + 1), firstPre)) !== null)) firstPre = null;
+  const seen = fullHistory.slice(0, -1).map(textOf).join("\n").slice(-4000);
+  const sv = stepVerdict(text, { pre: firstPre, prevTutor: prevTutorText, seen, turns: fullHistory.length - 1 });
+  if (sv) return { v: sv, vir: "stepVerdict" };
+  const k = await sodbaKlepeta({ text, isFirst: false, claimAsked, earlier, zgodovina: fullHistory, textOf, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask: closer === null ? looksLikeTask : (m) => m === closer || looksLikeTask(m) });
+  return { v: k?.verdict || null, vir: "sodbaKlepeta" };
 }
 
 export const IZVEDBE = [
@@ -570,17 +610,30 @@ export const IZVEDBE = [
   },
   {
     id: "klepet",
-    opis: "Klepet, sodba koraka",
-    klic: "server/preverjanje/sodba-klepeta.js sodbaKlepeta({ text: naloga + odgovor, isFirst: true, claimAsked: true, … })",
+    opis: "Klepet, trditev v poznejšem sporočilu",
+    klic: "kot server/app.js: naloga, »Kaj dobiš?«, »Dobil sem …« → isClaim, firstPre, server/sodba-koraka.js stepVerdict, nato sodbaKlepeta({ isFirst: false, claimAsked: true, … })",
     sodnik: true,
     sympy: true,
     async sodi(p, odg) {
+      if (!p.naloga) return na("ni besedila naloge");
+      const r = await klepetDveSporocili(p.naloga, odg);
+      return { t: "sodba", v: sodbaIzKlepeta(r.v), tex: `${r.vir}${r.v?.finding ? `: ${r.v.finding.slice(0, 80)}` : ""}` };
+    },
+  },
+  {
+    id: "klepet-prvo",
+    opis: "Klepet, naloga in odgovor v prvem sporočilu (AUDIT-119)",
+    klic: "server/preverjanje/sodba-klepeta.js sodbaKlepeta({ text: naloga + »Dobil sem …. Je prav?«, isFirst: true, claimAsked: false, … })",
+    sodnik: true,
+    sympy: true,
+    async sodi(p, odg) {
+      if (!p.naloga) return na("ni besedila naloge");
       const { presolve, looksLikeTask } = await uvozi("server/live-check.js");
       const { stepVerdict } = await uvozi("server/sodba-koraka.js");
       const { sodbaKlepeta } = await uvozi("server/preverjanje/sodba-klepeta.js");
       const text = `${p.naloga}\nDobil sem ${odg}. Je prav?`;
-      const k = await sodbaKlepeta({ text, isFirst: true, claimAsked: true, stepVerdict, presolve, looksLikeTask });
-      return { t: "sodba", v: sodbaIzKlepeta(k), tex: k?.verdict?.finding?.slice(0, 80) || "" };
+      const k = await sodbaKlepeta({ text, isFirst: true, claimAsked: false, stepVerdict, presolve, looksLikeTask });
+      return { t: "sodba", v: sodbaIzKlepeta(k?.verdict), tex: k?.verdict?.finding?.slice(0, 80) || "" };
     },
   },
   {
@@ -610,7 +663,8 @@ async function skener(p, enacba) {
   const { solve } = await uvozi("public/scan/resi.js");
   let r;
   try {
-    r = solve(p.vhod);
+    // kot public/scan/scan.js solveNow za dijaka SŠ (complex, ko ni OŠ)
+    r = solve(p.vhod, { complex: true });
   } catch (e) {
     return vzdrzan(`izjema ${e.message}`);
   }
@@ -639,15 +693,18 @@ async function vadnica(p, odg, zMath) {
   const { checkAnswer } = await uvozi("server/practice/check.js");
   let answer = p.vadnica;
   let text = p.naloga;
+  let find;
   if (p.vadnica.generator) {
     const { generateTask } = await uvozi("server/practice/index.js");
     const g = p.vadnica.generator;
     const t = generateTask(g.tema, g.raven, g.seme, "sl");
     answer = t.answer;
     text = t.text;
+    find = t.data?.find;
   }
   const math = zMath ? await uvozi("public/graph/math.js") : null;
-  const r = checkAnswer(answer, odg, { convert: true, text, ...(math ? { math } : {}) });
+  // kot server/napredek/progress.js (~1084): { convert, text, find, math }
+  const r = checkAnswer(answer, odg, { convert: true, text, find, ...(math ? { math } : {}) });
   return { t: "sodba", v: VADNICA_SODBA[r.kind] || "brez sodbe", tex: r.code || r.kind };
 }
 
@@ -669,7 +726,9 @@ async function obdelajPrimer(p, izv) {
       try {
         r = await izv.sodi(p, s.odgovor);
       } catch (e) {
-        r = vzdrzan(`izjema ${e.message}`);
+        // izjema adapterja ali izvedbe ni vzdržana sodba: šteje se posebej (povzetek »izjema«)
+        sodbe.push({ odgovor: s.odgovor, pricakovano: s.sodba, dejansko: "izjema", izid: "izjema", opomba: String(e?.message || e).slice(0, 120) });
+        continue;
       }
       if (r.t === "na") return { izid: "na", dejansko: `n. p.: ${r.zakaj}` };
       const v = r.t === "sodba" ? r.v : "brez sodbe";
@@ -677,7 +736,7 @@ async function obdelajPrimer(p, izv) {
       sodbe.push({ odgovor: s.odgovor, pricakovano: s.sodba, dejansko: v, izid, ...(r.tex ? { opomba: r.tex } : {}), ...(izid === "ne" ? { vrsta_napake: v === "pravilno" ? "lazna_potrditev" : v === "napačno" ? "lazna_zavrnitev" : "sodba_brez_podlage" } : {}) });
     }
     if (!sodbe.length) return { izid: "na", dejansko: "n. p.: ni sodb" };
-    const izid = sodbe.some((s) => s.izid === "ne") ? "ne" : sodbe.every((s) => s.izid === "da") ? "da" : "vzdrzan";
+    const izid = sodbe.some((s) => s.izid === "ne") ? "ne" : sodbe.some((s) => s.izid === "izjema") ? "izjema" : sodbe.every((s) => s.izid === "da") ? "da" : "vzdrzan";
     return { izid, dejansko: sodbe.map((s) => `${s.odgovor} → ${s.dejansko}`).join("; "), sodbe };
   }
   const fn = p.vrsta === "racun" ? izv.racun : p.vrsta === "enacba" ? izv.enacba : p.vrsta === "prenos" ? izv.prenos : null;
@@ -686,7 +745,7 @@ async function obdelajPrimer(p, izv) {
   try {
     r = await fn.call(izv, p);
   } catch (e) {
-    r = vzdrzan(`izjema ${e.message}`);
+    return { izid: "izjema", dejansko: `izjema: ${String(e?.message || e).slice(0, 120)}` };
   }
   const pric = pricakovanRezultat(p);
   const c = r.t === "drugo" ? { izid: "ne", zakaj: r.zakaj } : primerjajRacun(pric, r);
@@ -745,8 +804,8 @@ export async function zazeni({ brezSympy = false, samo = null, primeri = null } 
   if (imaSympy) (await uvozi("server/cas.js")).casStop();
   const povzetek = { primerov: rezultati.length, sympy: imaSympy, po_izvedbah: {}, sodbe: {}, primerov_z_neskladjem: rezultati.filter((r) => r.neskladja.length).length };
   for (const izv of IZVEDBE) {
-    const s = { da: 0, ne: 0, vzdrzan: 0, na: 0 };
-    const sd = { sodb: 0, pravilnih: 0, lazne_potrditve: 0, lazne_zavrnitve: 0, sodbe_brez_podlage: 0, vzdrzanih: 0 };
+    const s = { da: 0, ne: 0, vzdrzan: 0, izjema: 0, na: 0 };
+    const sd = { sodb: 0, pravilnih: 0, lazne_potrditve: 0, lazne_zavrnitve: 0, sodbe_brez_podlage: 0, vzdrzanih: 0, izjem: 0 };
     for (const r of rezultati) {
       const x = r.rezultati[izv.id];
       s[x.izid]++;
@@ -754,6 +813,7 @@ export async function zazeni({ brezSympy = false, samo = null, primeri = null } 
         sd.sodb++;
         if (y.izid === "da") sd.pravilnih++;
         if (y.izid === "vzdrzan") sd.vzdrzanih++;
+        if (y.izid === "izjema") sd.izjem++;
         if (y.vrsta_napake === "lazna_potrditev") sd.lazne_potrditve++;
         if (y.vrsta_napake === "lazna_zavrnitev") sd.lazne_zavrnitve++;
         if (y.vrsta_napake === "sodba_brez_podlage") sd.sodbe_brez_podlage++;
@@ -769,7 +829,7 @@ export async function zazeni({ brezSympy = false, samo = null, primeri = null } 
 // ---------------------------------------------------------------------------------------------------------------------
 // Poročilo v Markdownu
 
-const CELICA = { da: "da", ne: "**NE**", vzdrzan: "vzd.", na: "–" };
+const CELICA = { da: "da", ne: "**NE**", vzdrzan: "vzd.", izjema: "**izj.**", na: "–" };
 const esc = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " ");
 export function markdown(por) {
   const P = por.povzetek;
@@ -778,13 +838,13 @@ export function markdown(por) {
   L.push("# Enotna semantika: diferencialni preizkus", "");
   L.push(`Primerov: ${P.primerov}. SymPy: ${P.sympy ? "da" : "ne"}. Primerov z neskladjem med izvedbami: ${P.primerov_z_neskladjem}. Trajanje: ${(P.trajanje_ms / 1000).toFixed(1).replace(".", ",")} s.`, "");
   L.push("Specifikacija: `docs/preverjanje/enotna-semantika.md`; nabor: `test/fixtures/semantika/primeri.json`.", "");
-  L.push("## Povzetek po izvedbah", "", "| Izvedba | Klic | da | ne | vzdržan | n. p. |", "| --- | --- | --- | --- | --- | --- |");
+  L.push("## Povzetek po izvedbah", "", "Izjema: adapter ali izvedba je vrgla izjemo (ni vzdržana sodba).", "", "| Izvedba | Klic | da | ne | vzdržan | izjema | n. p. |", "| --- | --- | --- | --- | --- | --- | --- |");
   for (const i of por.izvedbe) {
     const s = P.po_izvedbah[i.id];
-    L.push(`| ${i.id} | ${esc(i.klic)} | ${s.da} | ${s.ne} | ${s.vzdrzan} | ${s.na} |`);
+    L.push(`| ${i.id} | ${esc(i.klic)} | ${s.da} | ${s.ne} | ${s.vzdrzan} | ${s.izjema} | ${s.na} |`);
   }
-  L.push("", "## Sodniki: lažne potrditve in zavrnitve (po posameznih odgovorih)", "", "| Izvedba | sodb | pravilnih | lažnih potrditev | lažnih zavrnitev | sodb brez podlage | vzdržanih |", "| --- | --- | --- | --- | --- | --- | --- |");
-  for (const [id, s] of Object.entries(P.sodbe)) L.push(`| ${id} | ${s.sodb} | ${s.pravilnih} | ${s.lazne_potrditve} | ${s.lazne_zavrnitve} | ${s.sodbe_brez_podlage} | ${s.vzdrzanih} |`);
+  L.push("", "## Sodniki: lažne potrditve in zavrnitve (po posameznih odgovorih)", "", "| Izvedba | sodb | pravilnih | lažnih potrditev | lažnih zavrnitev | sodb brez podlage | vzdržanih | izjem |", "| --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const [id, s] of Object.entries(P.sodbe)) L.push(`| ${id} | ${s.sodb} | ${s.pravilnih} | ${s.lazne_potrditve} | ${s.lazne_zavrnitve} | ${s.sodbe_brez_podlage} | ${s.vzdrzanih} | ${s.izjem} |`);
   L.push("", "## Primeri", "", `| Primer | P | Vhod | Pričakovano | ${ids.join(" | ")} |`, `| --- | --- | --- | --- | ${ids.map(() => "---").join(" | ")} |`);
   for (const r of por.primeri) L.push(`| ${r.id} | ${r.prioriteta} | \`${esc(r.vhod ?? "(besedilo)")}\` | ${esc(r.pricakovano)} | ${ids.map((id) => CELICA[r.rezultati[id].izid]).join(" | ")} |`);
   L.push("", "## Neujemanja s specifikacijo", "", "| Primer | Izvedba | Dejansko | Zakaj |", "| --- | --- | --- | --- |");
@@ -825,7 +885,7 @@ async function main(argv) {
   }
   const P = por.povzetek;
   console.log(`primerov ${P.primerov}, SymPy ${P.sympy ? "da" : "ne"}, z neskladjem ${P.primerov_z_neskladjem}, ${(P.trajanje_ms / 1000).toFixed(1)} s`);
-  for (const [id, s] of Object.entries(P.po_izvedbah)) console.log(`${id.padEnd(16)} da ${s.da}  ne ${s.ne}  vzdržan ${s.vzdrzan}  n. p. ${s.na}`);
+  for (const [id, s] of Object.entries(P.po_izvedbah)) console.log(`${id.padEnd(16)} da ${s.da}  ne ${s.ne}  vzdržan ${s.vzdrzan}  izjema ${s.izjema}  n. p. ${s.na}`);
   if (!json && !md) console.log(markdown(por));
 }
 
