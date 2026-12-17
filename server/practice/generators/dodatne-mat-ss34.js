@@ -4,6 +4,7 @@
 import { NAMES, choices, g } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
+import { tocnaSkupina, naPolovici } from "./povprecje-skupin.js";
 
 const P = "dod-mat-ss34-";
 const T = (y, s) => `MAT-SS-${y}/${s}`;
@@ -3467,22 +3468,19 @@ const GENS = [
           };
         }
         if (t === 1) {
-          const n1 = r.int(12, 30);
-          let n2;
-          do n2 = r.int(10, 32);
-          while (n2 === n1);
-          const m1 = r.dec(2.5, 4.6, 1);
-          let m2;
-          do m2 = r.dec(2.5, 4.6, 1);
-          while (Math.abs(m2 - m1) < 0.2);
-          const M = (n1 * m1 + n2 * m2) / (n1 + n2);
+          // AUDIT-215: točni povprečji (cela vsota ocen), izpisani na dve decimalki
+          const A = tocnaSkupina(r, 12, 30, 2.5, 4.6);
+          const B = A && tocnaSkupina(r, 10, 32, 2.5, 4.6, (n, S) => n !== A.n && Math.abs(S / n - A.m) >= 0.2);
+          if (!B || naPolovici(A.S + B.S, A.n + B.n)) return null;
+          const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
+          const M = S / N;
           return {
-            text: `V razredu 4.a je $${n1}$ dijakov s povprečno oceno $${tx(m1)}$, v razredu 4.b pa $${n2}$ dijakov s povprečno oceno $${tx(m2)}$. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+            text: `V razredu 4.a je $${n1}$ dijakov s povprečno oceno $${tx(m1, 2)}$, v razredu 4.b pa $${n2}$ dijakov s povprečno oceno $${tx(m2, 2)}$. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
             answer: num(M, 2, [{ value: (m1 + m2) / 2, why: "Razreda nista enako velika: povprečji moraš utežiti s številom dijakov." }]),
             hint: "Izračunaj vsoto vseh ocen v vsakem razredu (povprečje · število), nato deli s skupnim številom dijakov.",
-            data: { given: [`n_1 = ${n1}`, `\\bar{x}_1 = ${tx(m1)}`, `n_2 = ${n2}`, `\\bar{x}_2 = ${tx(m2)}`], find: ["\\bar{x}"] },
+            data: { given: [`n_1 = ${n1}`, `\\bar{x}_1 = ${tx(m1, 2)}`, `n_2 = ${n2}`, `\\bar{x}_2 = ${tx(m2, 2)}`], find: ["\\bar{x}"] },
             formula: "\\bar{x} = \\dfrac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}",
-            solution: `Vsota ocen: $${n1} \\cdot ${tx(m1)} + ${n2} \\cdot ${tx(m2)} = ${tx(roundHalfUp(n1 * m1 + n2 * m2, 2))}$\n$\\bar{x} = \\dfrac{${tx(roundHalfUp(n1 * m1 + n2 * m2, 2))}}{${n1 + n2}} ${ap(M, 2)} ${tx(M, 2)}$`,
+            solution: `Vsota ocen: $${n1} \\cdot ${tx(m1, 2)} + ${n2} \\cdot ${tx(m2, 2)} = ${A.S} + ${B.S} = ${S}$\n$\\bar{x} = \\dfrac{${S}}{${N}} ${ap(M, 2)} ${tx(M, 2)}$`,
           };
         }
         if (t === 2) {

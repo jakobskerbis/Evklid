@@ -617,13 +617,13 @@
       "primer": "SEM-116",
       "izvedba": "vadnica",
       "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); generator dod-mat-ss34-statistika od AUDIT-215 ne daje več zaokroženih povprečij"
     },
     {
       "primer": "SEM-116",
       "izvedba": "vadnica-telefon",
       "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); generator dod-mat-ss34-statistika od AUDIT-215 ne daje več zaokroženih povprečij"
     },
     {
       "primer": "SEM-116",
@@ -635,13 +635,13 @@
       "primer": "SEM-117",
       "izvedba": "vadnica",
       "razlog": "»9,6« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki)"
     },
     {
       "primer": "SEM-117",
       "izvedba": "vadnica-telefon",
       "razlog": "»9,6« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
+      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki)"
     },
     {
       "primer": "SEM-117",

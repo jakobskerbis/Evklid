@@ -4,6 +4,7 @@
 import { NAMES, g } from "../rng.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
+import { tocnaSkupina, naPolovici } from "./povprecje-skupin.js";
 
 // ---------- pomožne funkcije ----------
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -1994,18 +1995,19 @@ export const DODATNE_MAT_SS12 = [
           });
         }
       }
-      const n1 = r.int(12, 30);
-      const n2 = r.int(12, 30);
-      const m1 = r.dec(55, 85, 1);
-      const m2 = r.dec(55, 85, 1);
-      const m = (n1 * m1 + n2 * m2) / (n1 + n2);
+      // AUDIT-215: točni povprečji (cela vsota točk), izpisani na dve decimalki
+      const A = tocnaSkupina(r, 12, 30, 55, 85);
+      const B = A && tocnaSkupina(r, 12, 30, 55, 85, (n) => n !== A.n);
+      if (!B || naPolovici(A.S + B.S, A.n + B.n)) return null;
+      const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
+      const m = S / N;
       return T({
-        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2)}$ točke. Kolikšno je povprečje vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
-        answer: num(m, null, 2, [[(m1 + m2) / 2, "Razreda sta različno velika – izračunaj skupno vsoto točk in jo deli s številom vseh dijakov."], [(n1 * m1 + n2 * m2) / 2, "Deliti moraš s številom vseh dijakov."]]),
+        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1, 2)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2, 2)}$ točke. Kolikšno je povprečje vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+        answer: num(m, null, 2, [[(m1 + m2) / 2, "Razreda sta različno velika – izračunaj skupno vsoto točk in jo deli s številom vseh dijakov."], [S / 2, "Deliti moraš s številom vseh dijakov."]]),
         hint: "Za vsak razred izračunaj vsoto točk (povprečje krat število dijakov).",
-        data: { given: [`n_A = ${n1}`, `\\bar{x}_A = ${tx(m1)}`, `n_B = ${n2}`, `\\bar{x}_B = ${tx(m2)}`], find: ["\\bar{x}"] },
+        data: { given: [`n_A = ${n1}`, `\\bar{x}_A = ${tx(m1, 2)}`, `n_B = ${n2}`, `\\bar{x}_B = ${tx(m2, 2)}`], find: ["\\bar{x}"] },
         formula: "\\bar{x} = \\dfrac{n_A \\bar{x}_A + n_B \\bar{x}_B}{n_A + n_B}",
-        solution: [`Vsota A: $${n1} \\cdot ${tx(m1)} = ${tx(n1 * m1)}$, vsota B: $${n2} \\cdot ${tx(m2)} = ${tx(n2 * m2)}$`, `Skupaj: $${tx(n1 * m1 + n2 * m2)}$ točk, $${n1 + n2}$ dijakov`, `$\\bar{x} = \\dfrac{${tx(n1 * m1 + n2 * m2)}}{${n1 + n2}} ${eq(m, 2)} ${tx(m, 2)}$`],
+        solution: [`Vsota A: $${n1} \\cdot ${tx(m1, 2)} = ${A.S}$, vsota B: $${n2} \\cdot ${tx(m2, 2)} = ${B.S}$`, `Skupaj: $${S}$ točk, $${N}$ dijakov`, `$\\bar{x} = \\dfrac{${S}}{${N}} ${eq(m, 2)} ${tx(m, 2)}$`],
       });
     },
   },
