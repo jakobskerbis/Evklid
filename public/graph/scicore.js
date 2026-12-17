@@ -716,6 +716,15 @@ function evaluatePlain(text, env = {}) {
     const tex = lineTex(ast, comma);
     const out = name ? { value, tex, assign: name } : { value, tex };
     // est: številski približek, v vmesniku z »≈« namesto »=« (in samo decimalno, ne ulomek)
+    // AUDIT-190: točna vrednost je ulomek, ki ga prikaz ne zapiše (1/20! + 1 bi bilo »= 1«, 1/7 + 1/20! »= 1/7«):
+    // prikazano celo število ali ulomek, ki ni enak točnemu, je le približek
+    if (!est && hp?.exact && hp.q && Number.isFinite(value)) {
+      const [n, d] = hp.q;
+      // prikaz (sci.js valueTex): točna oblika (exactTex) z »=«, sicer decimalni zapis (formatNumber) z »=«
+      const f = exactTex(value) ? toFraction(value, 1000) : null;
+      const s = exactTex(value) ? (f ? [BigInt(f.p), BigInt(f.q)] : null) : shownRational(value);
+      if (!s || s[0] * d !== n * s[1]) est = true;
+    }
     if (est) Object.assign(out, { approx: true, est: true });
     if (precision) out.precision = true;
     // Celo število nad 2⁵³ ima v plavajoči vejici le ~16 mest (AUDIT-050): nCr(100; 50) = 1,0089…·10²⁹ ni »=«.
@@ -737,6 +746,15 @@ function evaluatePlain(text, env = {}) {
     if (e instanceof MathError) return { error: { code: e.code, info: e.info || {} } };
     return { error: { code: "other", info: {} } };
   }
+}
+
+// prikazani decimalni zapis (formatNumber) kot točen ulomek [N, D] (BigInt) ali null
+function shownRational(v) {
+  const m = /^([−-])?(\d+)(?:,(\d+))?(?: · 10\^([−-])?(\d+))?$/.exec(formatNumber(v).text);
+  if (!m) return null;
+  const e = (m[5] ? (m[4] ? -1 : 1) * Number(m[5]) : 0) - (m[3] || "").length;
+  const N = (m[1] ? -1n : 1n) * BigInt(m[2] + (m[3] || ""));
+  return e >= 0 ? [N * 10n ** BigInt(e), 1n] : [N, 10n ** BigInt(-e)];
 }
 
 // ---------- točna oblika: ulomek, koren, večkratnik π ----------
