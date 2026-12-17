@@ -1097,6 +1097,63 @@ test("predstavitev (ideja 42) na tablici: tipke za urejanje ne spremenijo strani
   });
 });
 
+test("zravnaj rokopis (ideja 47): poševna vrstica postane vodoravna na črti; Razveljavi vrne; ravna ostane", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Rokopis", predloga: "crte" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const strani = async (pogoj) => {
+        let zadnje = null;
+        for (let k = 0; k < 80; k++) {
+          zadnje = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+          if (pogoj(zadnje)) return zadnje;
+          await p.waitForTimeout(150);
+        }
+        assert.fail(JSON.stringify(zadnje?.length));
+      };
+      // osem »črk« (u) na poševni vrstici, 7° navzdol desno, osnovnica med črtama
+      const kot = (7 * Math.PI) / 180;
+      for (let i = 0; i < 8; i++) {
+        const x = 100 + i * 28 * Math.cos(kot), y = 250 + i * 28 * Math.sin(kot);
+        const u = Array.from({ length: 9 }, (_, k) => [x + 2.5 * k, y - 18 * Math.abs(Math.cos((Math.PI * k) / 8))]);
+        await poteza(p, u, { id: 60 + i });
+      }
+      const dna = (q) => q.map((s) => Math.max(...izZapisa(s).pts.map(([, y]) => y)));
+      const pred = dna(await strani((q) => q.length === 8));
+      assert.ok(Math.max(...pred) - Math.min(...pred) > 20, "poševno");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/75a-posevno.png` });
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[80, 200], [360, 200], [360, 300], [80, 300], [80, 202]], { id: 70 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator('[data-uredi="zravnaj"]').click();
+      await p.locator("#toast", { hasText: SL["zv.sel.straightenDone"] }).waitFor();
+      const po = dna(await strani((q) => {
+        const d = dna(q);
+        return Math.max(...d) - Math.min(...d) < 2;
+      }));
+      const y = po.reduce((s, v) => s + v, 0) / po.length;
+      assert.ok(Math.abs((y + 2) / 30 - Math.round((y + 2) / 30)) < 0.05, `osnovnica tik nad črto: ${y}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/75-zravnano.png` });
+      // še enkrat: že ravno
+      await p.locator('[data-uredi="zravnaj"]').click();
+      await p.locator("#toast", { hasText: SL["zv.sel.straightenNone"] }).waitFor();
+      await p.locator("[data-razveljavi]").click();
+      await strani((q) => {
+        const d = dna(q);
+        return Math.max(...d) - Math.min(...d) > 20;
+      });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 test("uredi diagram (ideja 43): skica sile na telo → pravokotnik in navpična puščica iz središča; Razveljavi vrne skico", opts, async () => {
   await withServer(async ({ base, signup }) => {
     const a = await signup(A);

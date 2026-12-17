@@ -11,8 +11,9 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
+import { zravnajRokopis } from "./zravnaj.js";
 import { mereStrani, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
-import { KARO, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, crtaDelitve, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
 import { ustvariIzborPogona } from "./stran-izbor.js";
@@ -1360,6 +1361,29 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       obSpremembi(st);
       obIzbor(izbor);
       return spremenjenih;
+    },
+    // Zravnaj rokopis (ideja 47): vrstice izbora vodoravno in na črto papirja; en korak zgodovine. Vrne število
+    // spremenjenih potez (0: izbor je že raven).
+    izborZravnaj() {
+      const st = izbor && strani[izbor.i];
+      if (!st) return 0;
+      const [W, H] = mere(izbor.i);
+      const ostale = st.poteze.filter((s) => !izbor.poteze.includes(s));
+      const { nove, spremenjenih } = zravnajRokopis(izbor.poteze, { predloga: st.predloga, H, delitev: crtaDelitve(st.predloga, W), ostale });
+      if (!spremenjenih) return 0;
+      const zamenjane = [];
+      izbor.poteze.forEach((s, k) => {
+        const j = st.poteze.indexOf(s);
+        if (j >= 0 && nove[k] !== s) (st.poteze[j] = nove[k]), zamenjane.push([s, nove[k]]);
+      });
+      if (!zamenjane.length) return 0;
+      zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane });
+      const poteze = nove.filter((s) => st.poteze.includes(s));
+      izbor = poteze.length ? { i: izbor.i, poteze, okvir: okvirIzbora(poteze) } : null;
+      narisi();
+      obSpremembi(st);
+      obIzbor(izbor);
+      return zamenjane.length;
     },
     izborPobarvaj(barva) {
       const st = izbor && strani[izbor.i];
