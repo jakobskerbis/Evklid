@@ -362,6 +362,8 @@ export default {
   "chk.partOnlyWrong": "Vpisal si celoten zapis, v njem pa je napaka. Naloga sprašuje samo po {sym}: vpiši le to število.",
   "chk.partOnlyForm": "Vrednost je prava, a zapis še ni v zahtevani obliki. Naloga sprašuje samo po {sym}: vpiši le to število.",
   "chk.calcFully": "Vrednost je prava. Izračunaj jo še do konca in vpiši eno samo število.",
+  "chk.decimalForm": "Vrednost je prava. Naloga zahteva decimalno število, zato jo zapiši brez znaka za odstotke.",
+  "chk.percentForm": "Delež je pravilen. Naloga sprašuje v odstotkih, zato ga zapiši v odstotkih.",
   "chk.expression": "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število.",
   "chk.coef": "Vpiši {n} celih števil, ločenih z vejico (koeficient 1 tudi zapiši).",
   "chk.coefMin": "Enačba je urejena, a koeficienti morajo biti najmanjša možna cela števila.",

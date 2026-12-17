@@ -899,6 +899,8 @@
   "chk.partOnlyWrong": "Upisao si cijeli zapis, a u njemu je pogreška. Zadatak traži samo {sym}: upiši samo taj broj.",
   "chk.partOnlyForm": "Vrijednost je točna, ali zapis još nije u traženom obliku. Zadatak traži samo {sym}: upiši samo taj broj.",
   "chk.calcFully": "Vrijednost je točna. Izračunaj je do kraja i upiši samo jedan broj.",
+  "chk.decimalForm": "Vrijednost je točna. Zadatak traži decimalni broj, zato je napiši bez znaka za postotak.",
+  "chk.percentForm": "Udio je točan. Zadatak pita u postocima, zato ga napiši u postocima.",
   "chk.expression": "Zadatak traži jedan broj, a ti si upisao izraz. Provjeri koji se broj traži i upiši samo njega.",
   "chk.coef": "Upiši {n} cijelih brojeva odvojenih zarezom (zapiši i koeficijent 1).",
   "chk.coefMin": "Jednadžba je izjednačena, ali koeficijenti moraju biti najmanji mogući cijeli brojevi.",
