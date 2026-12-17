@@ -5,6 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import SL from "../public/zvezek/sl.js";
 import { chromium, opts, A, POSNETKI, withServer, odpri, vZvezek, poteza, crta, elipsa, napisiRacun, streznik, posnetek } from "./zvezek-pomoc-evklid.js";
 
 test.after(() => chromium?.close());
@@ -343,6 +344,63 @@ test("Zvezek: Elementi (funkcija 28): pripravljeni narisi in shranjen izbor se v
     }
   });
 });
+
+test("Zvezek: besedilo v pisavi (ideja 50): natipkano besedilo postane poteze peresa kot izbor; manjkajoči znaki so našteti", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Pisava", predloga: "crte" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      // izbran je označevalnik: besedilo vseeno dobi pero (ne širine označevalnika)
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      if (!(await p.locator("[data-elementi]").isVisible()) && (await p.locator("[data-prip]").isVisible())) await p.locator("[data-prip]").click();
+      await p.locator("[data-elementi]").click();
+      const okno = p.locator(".zv-okence-elementi");
+      await okno.waitFor({ state: "visible" });
+      // element, nato tipkanje: zadnje izbrano velja (element ni več izbran), dotik sličice ne vstavi takoj
+      await okno.locator('input[name="element"]').first().evaluate((r) => ((r.checked = true), r.dispatchEvent(new Event("change", { bubbles: true }))));
+      await okno.locator('textarea[name="besedilo"]').fill("x");
+      assert.equal(await okno.locator('input[name="element"]:checked').count(), 0, "tipkanje odznači element");
+      await okno.locator(".zv-element-izbira").first().click();
+      assert.equal(await okno.isVisible(), true, "z besedilom dotik sličice ne vstavi");
+      // izbran element ima prednost: besedilo ostane, a je zatemnjeno (vidno, da se ne vstavi)
+      assert.equal(await okno.locator('input[name="element"]:checked').count(), 1);
+      assert.equal(await okno.locator(".zv-elementi-besedilo.zv-neizbrano").count(), 1, "besedilo zatemnjeno");
+      assert.equal(await okno.locator('textarea[name="besedilo"]').inputValue(), "x");
+      await okno.locator('input[name="element"]').first().evaluate((r) => (r.checked = false));
+      await okno.locator('textarea[name="besedilo"]').fill("");
+      const vstavi = okno.locator('button[type="submit"]');
+      assert.equal(await vstavi.isDisabled(), true);
+      await okno.getByText(SL["zv.elements.textNote"]).waitFor();
+      await okno.locator('textarea[name="besedilo"]').fill("Čaša đaka ☃\nTo je moj zapis.");
+      assert.equal(await vstavi.isDisabled(), false, "z besedilom je »Vstavi« na voljo");
+      await vstavi.click();
+      await p.locator("#toast", { hasText: SL["zv.elements.textMissing"].replace("{chars}", "☃") }).waitFor();
+      await p.locator(".zv-izbor-okence").waitFor();
+      let st;
+      for (let k = 0; k < 40 && !(st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze || []).length; k++) await p.waitForTimeout(150);
+      assert.ok(st.length >= 20, `poteze: ${st.length}`);
+      assert.ok(st.every((s) => s.o === "pero" && s.b === "modra"), "pero v izbrani barvi");
+      const sirine = await p.evaluate(() => JSON.parse(localStorage.getItem("evklid.zvezek.orodja") || "{}").sirina || {});
+      assert.ok(st.every((s) => !s.w || s.w === sirine.pero), "širina peresa, ne označevalnika");
+      // prva osnovnica 2 točki nad črto (razmik črt 30), ne glede na debelino peresa
+      const { besediloVPoteze } = await import("../public/zvezek/pisava.js");
+      const { izZapisa } = await import("../public/zvezek/poteza.js");
+      const { osnovnica } = besediloVPoteze("Čaša đaka ☃\nTo je moj zapis.");
+      const vrh = Math.min(...st.flatMap((s) => izZapisa(s).pts.map((q) => q[1])));
+      const crta = vrh + osnovnica + 2;
+      assert.ok(Math.abs(crta - Math.round(crta / 30) * 30) <= 0.6, `osnovnica ${vrh + osnovnica}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/77-besedilo-pisava.png` });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
 
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {

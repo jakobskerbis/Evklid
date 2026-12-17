@@ -382,6 +382,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   return {
     // debelina z drsnika: še najbližji gumb (d), da jo starejša aplikacija nariše podobno
     nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: sir() ? (sir() >= (DEBELINE[st.orodje][0] + DEBELINE[st.orodje][1]) / 2 ? 1 : 0) : deb(), sirina: sir(), vrsta: st.vrsta, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV, radirkaOzn: st.radirkaOzn }),
+    // nastavitve peresa ne glede na izbrano orodje (besedilo v pisavi, ideja 50: označevalnik ali trak nista pero)
+    nastavitvePeresa: () => {
+      const w = st.sirina?.pero || null;
+      return { barva: st.barva, debelina: w ? (w >= (DEBELINE.pero[0] + DEBELINE.pero[1]) / 2 ? 1 : 0) : st.debelina, sirina: w, vrsta: st.vrsta };
+    },
     zgodovina(lahkoR, lahkoP) {
       const r = elZ.querySelector("[data-razveljavi]");
       const p = elZ.querySelector("[data-ponovi]");
