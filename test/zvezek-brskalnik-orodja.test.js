@@ -828,7 +828,7 @@ test("paleta (funkcija 7): 10 barv, lastna barva (ne zelena), kapalka, drsnik de
       await p.locator(".zv-paleta-okence [name=sirina]").evaluate((r) => ((r.value = "6"), r.dispatchEvent(new Event("input", { bubbles: true }))));
       if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/33-paleta.png` });
       // iPad pokonci z dotikom in barvo iz palete (četrta pika): vrstica orodij gre v zaslon brez drsenja vstran
-      for (const w of [800, 820, 834, 899, 900, 1024]) {
+      for (const w of [800, 820, 834, 899, 900, 1024, 1099, 1100, 1180]) {
         await p.setViewportSize({ width: w, height: 1180 });
         const o = await p.evaluate(() => {
           const el = document.querySelector(".zv-orodja");

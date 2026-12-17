@@ -90,7 +90,7 @@ export const RADIRKA_PX = [5, 9, 18];
 let odlozisce = null;
 export const imaOdlozisce = () => !!odlozisce?.poteze.length;
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {}, obKretnjaZgodovine = () => {}, obRadirkaOzn = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {}, obPlast = () => {}, obKretnjaZgodovine = () => {}, obRadirkaOzn = () => {} }) {
   // Deli pogona so v svojih modulih (stran-*.js, razdelitev velikih datotek): stanje pogona dobijo prek ur (getterji in
   // setterji, vedno trenutna vrednost), zato se obnašajo enako kot prej znotraj te funkcije.
   const ur = {
@@ -102,7 +102,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get ravnilo() { return ravnilo; }, get ravniloEl() { return ravniloEl; }, get ravniloVlek() { return ravniloVlek; }, get risiSvezo() { return risiSvezo; },
     get ROB_KOTOMERA() { return ROB_KOTOMERA; }, get sestilo() { return sestilo; }, get sestiloEl() { return sestiloEl; },
     get sredinaKretnje() { return sredinaKretnje; }, get strani() { return strani; }, get stranPri() { return stranPri; }, get vSvet() { return vSvet; },
-    get zapisi() { return zapisi; },
+    get zapisi() { return zapisi; }, get skrita() { return skrita; }, get pokaziSvincnik() { return pokaziSvincnik; },
   };
   const { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor } = ustvariIzborPogona(ur);
   const { premakniRavnilo, koti, postaviRavnilo, pokaziKot } = ustvariPripomocke(ur);
@@ -285,7 +285,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const pol = sir % 2 ? 0.5 : 0;
       const px = (u) => (Math.round((u + x - kam.x) * k - pol) + pol) / k - x + kam.x;
       const py = (v) => (Math.round((v + y - kam.y) * k - pol) + pol) / k - y + kam.y;
-      risiStran(co, strani[i], lw, { x0: x0 - x, x1: x1 - x, y0: y0 - y, y1: y1 - y, px, py, lwMreza: sir / k, dp: 1 / k, pol });
+      risiStran(co, strani[i], lw, { x0: x0 - x, x1: x1 - x, y0: y0 - y, y1: y1 - y, px, py, lwMreza: sir / k, dp: 1 / k, pol, skrij: brezSvincnika ? skrita : null });
     }
     risiSvezo();
     postaviRavnilo();
@@ -428,6 +428,18 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     });
     for (const [p, el] of elementi) if (!videni.has(p)) (el.remove(), elementi.delete(p));
   }
+  // Plasti (ideja 49): pomožne črte s svinčnikom (pero k: 2) skrite: ne vidijo se in jih radirka, čečka, krog in laso
+  // ne zadenejo; nova poteza s svinčnikom jih spet pokaže (učenec ne piše na nevidno plast)
+  let brezSvincnika = false;
+  const skrita = (s) => brezSvincnika && s.o === "pero" && s.k === 2;
+  // Nova ali spremenjena poteza s svinčnikom (pisanje, prilepi, element, okno povečave, razveljavi, ponovi) pokaže
+  // skrito plast, da se nič ne zgodi nevidno (ideja 49). Vrne true, ko je plast pokazala.
+  const pokaziSvincnik = (poteze) => {
+    if (!brezSvincnika || !poteze.some((s) => s?.o === "pero" && s.k === 2)) return false;
+    brezSvincnika = false;
+    obPlast(false);
+    return true;
+  };
   let skrito = false; // Evklidovi zapisi skriti: ne vidijo se in jih radirka ter laso ne zadeneta
   // Ali je točka (x, y) strani v predmetu p (z robom rob točk strani). tesno (radirka): pri računu samo pas znakov
   // (≈ 0,8 velikosti pisave KaTeX), da radirka ob zapisu v vrstici nad ali pod rezultatom tega ne zbriše.
@@ -497,6 +509,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     // skriti Evklidovi zapisi: ob spremembi predmeta (razveljavi, ponovi) se pokažejo, da se nič ne zgodi nevidno
     if (skrito && [...(v.pDodani || []), ...(v.pOdstranjeni || []).map(([, o]) => o)].some((o) => o.vrsta !== "tisk")) obPokaziPredmete();
+    pokaziSvincnik([...v.dodane, ...v.odstranjene.map(([, s]) => s), ...(v.zamenjane || []).flat()]);
     pocistiIzbor();
     narisi();
     obSpremembi(v.stran);
@@ -675,6 +688,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     let spremenjeno = false;
     for (let k = st.poteze.length - 1; k >= 0; k--) {
       const s = st.poteze[k];
+      if (skrita(s)) continue;
       if (a.ozn && s.o !== "oznacevalec") {
         // zadela je le črnilo: ob koncu poteze kratko obvestilo, da radirka briše le označevalnik
         if (!a.crnilo && zadene(s, x, y, r)) a.crnilo = true;
@@ -777,7 +791,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // nenarisana, krog izgine (razveljavi ga vrne).
     if (s.o === "pero" && !s.r && tapPeresa(a)) {
       const z = zankaPri(st.poteze, s.pts[0][0], s.pts[0][1], 10 / kam.s);
-      if (z) {
+      if (z) z.kateri = z.kateri.filter((k) => !skrita(st.poteze[k]));
+      if (z?.kateri.length && !skrita(st.poteze[z.k])) {
         const krog = st.poteze[z.k];
         const poteze = z.kateri.map((k) => st.poteze[k]);
         st.poteze.splice(z.k, 1);
@@ -798,7 +813,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     // Počečkaj za brisanje (samo prostoročno pero): poteze, ki jih čečka prečka, izginejo, čečka tudi.
     if (s.o === "pero" && !s.r && isScratch(s.pts)) {
-      const zrtve = scratchVictims(st.poteze.map((p) => ({ tool: p.o === "pero" ? "pen" : "hl", pts: p.pts })), { pts: s.pts });
+      const zrtve = scratchVictims(st.poteze.map((p) => ({ tool: p.o === "pero" ? "pen" : "hl", pts: p.pts })), { pts: s.pts }).filter((k) => !skrita(st.poteze[k]));
       if (zrtve.length) {
         const odstranjene = zrtve.map((k) => [k, st.poteze[k]]);
         for (const [k] of [...odstranjene].reverse()) st.poteze.splice(k, 1);
@@ -814,6 +829,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       pozabiPot(d);
       st.poteze.push(d);
     }
+    if (pokaziSvincnik([s])) narisi();
     zapisi({ stran: st, dodane: deli, odstranjene: [] });
     risiSvezo();
     // označevalnik pod črnilom; zaprt trak (funkcija 3) ostane nad novim zapisom
@@ -910,7 +926,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const i = stranPri(wx, wy);
       const pot = i >= 0 ? strani[i].poteze : [];
       let b = null;
-      for (let k = pot.length - 1; k >= 0 && !b; k--) if (pot[k].o === "pero" && zadene(pot[k], wx - ox(i), wy - oy(i), 8 / kam.s)) b = pot[k].b;
+      for (let k = pot.length - 1; k >= 0 && !b; k--) if (pot[k].o === "pero" && !skrita(pot[k]) && zadene(pot[k], wx - ox(i), wy - oy(i), 8 / kam.s)) b = pot[k].b;
       return void cb(b);
     }
     if (tip === "pen") {
@@ -1158,6 +1174,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       penOnly = nacin === "samo" || (nacin === "" && (pisaloZnano() || lastPen > -Infinity));
       return penOnly;
     },
+    // Plast »svinčnik« (ideja 49): true skrije pomožne črte s svinčnikom; vrne stanje in število takih potez
+    skrijSvincnik(da) {
+      brezSvincnika = !!da;
+      if (brezSvincnika && izbor?.poteze.some(skrita)) pocistiIzbor();
+      narisi();
+      return { skrito: brezSvincnika, n: strani.reduce((n, st) => n + st.poteze.filter((s) => s.o === "pero" && s.k === 2).length, 0) };
+    },
     skrijPredmete(da) {
       skrito = !!da;
       // natisnjen zapis (funkcija 31) je učenčev, ne Evklidov: ostane viden (zvezek.css .zv-skriti)
@@ -1266,6 +1289,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (st.poteze.length + nove.length > MAX_POTEZ) return false;
       for (const s of nove) pozabiPot(s);
       st.poteze.push(...nove);
+      pokaziSvincnik(nove);
       zapisi({ stran: st, dodane: nove, odstranjene: [] });
       narisi();
       obSpremembi(st);
@@ -1288,6 +1312,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       v.dy = Math.max(0, Math.floor(v.dy / KARO) * KARO);
       return dodajIzbor(i, premakni(nove, v));
     },
+    // skrita plast svinčnika (ideja 49): okno povečave riše enako kot stran
+    skrita: (s) => skrita(s),
     // Okvir na zaslonu (glede na oder) za okvir v točkah strani i.
     naZaslonu(i, b) {
       return { x: (ox(i) + b.x0 - kam.x) * kam.s, y: (oy(i) + b.y0 - kam.y) * kam.s, w: b.w * kam.s, h: b.h * kam.s, vw, vh };
