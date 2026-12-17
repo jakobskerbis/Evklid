@@ -119,20 +119,30 @@ export function vrsteObrazcev() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "lean-obrazci-vrste.json"), "utf8"));
 }
 
-/** Citati »obrazec: »…«« (dokazani) in »iz: »…«« (definicije, zakoni) iz besedila Leana. Šteje samo docstring
+/** Citati »obrazec: »…«« (dokazani) in »iz: »…«« (definicije, zakoni) iz besedila Leana. Obrazec iz docstringa z
+ * vrstico »pogoj: »…«« je dokazan le pod pogojem, ki ga prikazani obrazec ne pove (npr. √(a²) = a pri a ≥ 0): je v
+ * `sPogojem`, razen če ga brez pogoja navaja še drug izrek. Šteje samo docstring
  * javnega izreka (razčlenjevalnik iz scripts/lean-lekcije.mjs: komentarji in nizi so zakriti, zakomentiran izrek ne
  * šteje; besedilo za `#exit` se ne prevede, zato ne šteje); »iz:« šteje samo ob »obrazec:« v istem docstringu (sicer bi
  * osamljen »iz:« skril pravo trditev iz imenovalca). */
 export function citatiIzLeana(src) {
-  const dokazani = new Set(), definicije = new Set();
+  const dokazani = new Set(), definicije = new Set(), sPogojem = new Set(), brezPogoja = new Set();
   const izhod = src.search(/^#exit\b/m);
   for (const d of deklaracije(izhod >= 0 ? src.slice(0, izhod) : src)) {
     if (d.vrsta !== "theorem" || d.privatno || !d.doc) continue;
     const vrstice = [...d.doc.text.matchAll(/^\s*(obrazec|iz):\s*»(.+)«/gm)];
     if (!vrstice.some((m) => m[1] === "obrazec")) continue;
-    for (const m of vrstice) (m[1] === "obrazec" ? dokazani : definicije).add(normaliziraj(m[2]));
+    const pogoj = /^\s*pogoj:\s*».+«/m.test(d.doc.text);
+    for (const m of vrstice) {
+      if (m[1] !== "obrazec") definicije.add(normaliziraj(m[2]));
+      else {
+        dokazani.add(normaliziraj(m[2]));
+        (pogoj ? sPogojem : brezPogoja).add(normaliziraj(m[2]));
+      }
+    }
   }
-  return { dokazani, definicije };
+  for (const f of brezPogoja) sPogojem.delete(f);
+  return { dokazani, definicije, sPogojem };
 }
 
 /** Izreki s predpostavkami (ali »→« v sklepu), ki nimajo primera izpolnljivosti: `example` brez lastnih predpostavk, ki
@@ -154,13 +164,16 @@ export function brezPrimera(src) {
 
 function citatiObrazcev() {
   const dir = path.join(ROOT, "lean", "Evklid", "Generatorji");
-  const dokazani = new Set(), definicije = new Set();
+  const dokazani = new Set(), definicije = new Set(), sPogojem = new Set(), brezPogoja = new Set();
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".lean")) : []) {
     const c = citatiIzLeana(fs.readFileSync(path.join(dir, f), "utf8"));
     c.dokazani.forEach((x) => dokazani.add(x));
     c.definicije.forEach((x) => definicije.add(x));
+    c.dokazani.forEach((x) => (c.sPogojem.has(x) ? sPogojem : brezPogoja).add(x));
   }
-  return { dokazani, definicije };
+  // obrazec, ki ga brez pogoja dokaže izrek v kateri koli datoteki, ni »s pogojem« (enako pravilo kot v citatiIzLeana)
+  for (const f of brezPogoja) sPogojem.delete(f);
+  return { dokazani, definicije, sPogojem };
 }
 
 export async function popis() {
@@ -188,17 +201,18 @@ export async function popis() {
     dodaj(PODROCJE(vir), tr.length, tr.filter((v) => dokazana(v, citati)).length, true);
   }
   // generatorji: različni splošni obrazci; dokazan = naveden kot »obrazec:« v lean/Evklid/Generatorji/*.lean
-  const { dokazani, definicije } = citatiObrazcev();
+  const { dokazani, definicije, sPogojem } = citatiObrazcev();
   const obrazci = await obrazciGeneratorjev();
   podrocja.definicijGeneratorjev = 0;
   podrocja.generatorjevBrezObrazca = obrazci.brezObrazca;
   // razvrstitev obrazcev (scripts/lean-obrazci-vrste.json): v imenovalcu so trditve, še nerazvrščeni in »napacno«;
   // definicije, enačbe naloge in postopki niso trditve za dokaz. »napacno« = trditev, ki je brez pogoja ob obrazcu
-  // napačna (npr. √(a²) = a): ostane v imenovalcu kot nedokazana (tako zapisana se ne da dokazati) in je na seznamu za popravek
+  // napačna (npr. vsota geometrijske vrste brez |q| < 1): ostane v imenovalcu kot nedokazana (tako zapisana se ne da dokazati) in je na seznamu za popravek
   // generatorja; pogoj, zapisan v obrazcu (»s = a₁/(1 − q), |q| < 1«), naredi trditev.
   const vrste = vrsteObrazcev();
   podrocja.vrsteObrazcev = {};
   podrocja.napacniObrazci = [];
+  podrocja.obrazciSPogojem = []; // dokazani le pod pogojem iz okvira naloge, ki ga obrazec ne pove (vrstica »pogoj:«)
   for (const [f, predmet] of obrazci) {
     if (definicije.has(normaliziraj(f))) {
       podrocja.definicijGeneratorjev++;
@@ -209,6 +223,7 @@ export async function popis() {
     if (vrsta === "napacno") podrocja.napacniObrazci.push(f);
     else if (vrsta && vrsta !== "trditev") continue;
     dodaj(`obrazci generatorjev ${predmet}`, 1, dokazani.has(normaliziraj(f)) ? 1 : 0, false);
+    if (sPogojem.has(normaliziraj(f))) podrocja.obrazciSPogojem.push(f);
   }
   // pravila jedra: izreki, ki jih navajajo sodbe jedra (server/preverjanje/jedro*.js in jedro/*.js), in ali obstajajo
   const lean = fs.readFileSync(path.join(ROOT, "lean", "Evklid", "Jedro", "MaturaVR.lean"), "utf8");
@@ -244,6 +259,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`(obrazcev generatorjev, ki so definicija ali naravni zakon (»iz:«) in niso trditev: ${p.definicijGeneratorjev})`);
     const vr = Object.entries(p.vrsteObrazcev).filter(([k]) => k !== "napacno").map(([k, n]) => `${k} ${n}`).join(", ");
     console.log(`(razvrščeni obrazci, ki niso trditev in niso v imenovalcu: ${vr || "0"})`);
+    if (p.obrazciSPogojem.length) console.log(`(od dokazanih obrazcev generatorjev dokazani le pod pogojem, ki ga obrazec ne pove (pogoj iz okvira naloge ali ožji model v Leanu), za popravek obrazca ali dokaza (manjši je boljše, cilj 0): ${p.obrazciSPogojem.length})\n${p.obrazciSPogojem.map((f) => `  ${f}`).join("\n")}`);
     if (p.napacniObrazci.length) console.log(`(napačni obrazci v generatorjih (v imenovalcu kot nedokazani), za popravek (manjši je boljše, cilj 0): ${p.napacniObrazci.length})\n${p.napacniObrazci.map((f) => `  ${f}`).join("\n")}`);
     console.log(`(izrekov v lean/Evklid/Jedro/MaturaVR.lean: ${p.izrekovJedra}; sodba jih navaja ${p["pravila jedra (navedena v sodbi)"].trditev}; pregled zvestobe šolski matematiki je še odprt)`);
   }
