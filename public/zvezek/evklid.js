@@ -20,7 +20,7 @@
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
 import { okvir, FORMATI, mejeVsebine, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
-import { KARO, vrstaPapirja } from "./oblike.js";
+import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
 import { narisiPloskev, ZASUK, ROB_PLOSKVE } from "./ploskev.js";

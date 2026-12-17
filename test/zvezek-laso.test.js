@@ -573,6 +573,9 @@ test("tabela vrednosti: x iz okna grafa (okoli ničel in temena), kotne v stopin
   // kotna preširoka: vsaka druga vrednost, perioda ostane cela (0° … 360°)
   const k = mereTabele({ xs: [0, 45, 90, 135, 180, 225, 270, 315, 360], ys: [0, 0.71, 1, 0.71, 0, -0.71, -1, -0.71, 0], ime: "y", stopinje: true }, { sirina: 496 });
   assert.deepEqual(k.xs, [0, 90, 180, 270, 360]);
+  // tabela na črtah (prej ReferenceError CRTE: tabela se na črtanem papirju ni naredila): vrstica je razmik črt
+  const crte = mereTabele({ xs: [0, 1, 2], ys: [0, 1, 4], ime: "y" }, { predloga: "crte", sirina: 400 });
+  assert.equal(crte.h, 60, JSON.stringify(crte));
 });
 
 test("lastnosti grafa za preveri skico: robovi območja, asimptote, točke zunaj okna, stopinje in π, strežnik jih sprejme", async () => {
