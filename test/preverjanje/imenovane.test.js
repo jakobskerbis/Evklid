@@ -154,3 +154,33 @@ test("45. pregled: inštruktor vpraša po drugem zaporedju, enačbi ali vektorju
 test("44. pregled: inštruktor imenuje količino, vprašanje naloge pa ni čisto: brez zavrnitve", { skip }, async () => {
   assert.equal(await sodi("a5 = 31", "Aritmetično zaporedje ima a1 = 3 in d = 2. Izračunaj a5 zaporedja z razliko 7.", "Koliko je $a_5$?"), null);
 });
+
+test("MAT-16: odvod v točki potrdi le točen izračun (limita v SymPy), ne končna razlika", { skip }, async () => {
+  const s = async (f, t) => (await imenovane(t, { naloga: `Dana je funkcija f(x) = ${f}. Izračunaj ${t.split(" =")[0]}.`, tutor: "Kaj dobiš?", rok: Date.now() + 20000 }))?.verdict ?? null;
+  assert.equal(await s("x^2 + 0.0000001x", "f'(1) = 2"), null);
+  assert.equal(await s("1.0000001x^2", "f'(1) = 2"), null);
+  const ok = await s("x^3 - 2x", "f'(2) = 10");
+  assert.equal(ok?.wrong, false);
+  assert.equal((await s("x^2 + 3x", "f'(1) = 4"))?.wrong, true);
+  // pregled MAT: ost v točki (enostranski limiti se razlikujeta), veriga z zaokroženo vmesno vrednostjo
+  assert.equal(await s("x^2 + sqrt(x^2 - 2x + 1)/1000000", "f'(1) = 2,000001"), null);
+  assert.equal(await s("x^3", "f'(2) = 12,00001 = 12"), null);
+  const ost2 = await imenovane("f''(0) = 2", { naloga: "Dana je funkcija f(x) = x^2 + x*sqrt(x^2)/1000. Izračunaj f''(0).", tutor: "Kaj dobiš?", rok: rok() });
+  assert.equal(ost2?.verdict ?? null, null);
+  // zavrnitev le s točno dvostransko limito; brez izmišljene vrednosti, ko odvod ne obstaja (2. pregled MAT)
+  assert.equal(await s("100000000x^3", "f'(0) = 0"), null);
+  assert.equal(await s("x^(1/3)", "f'(0) = 0"), null);
+  const sq = await s("sqrt(x)", "f'(4) = 1");
+  assert.equal(sq?.wrong, true);
+  assert.match(sq.finding, /f'\(4\) = 1\/4/);
+  for (const [f, t] of [["abs(x)", "f''(0) = 0"], ["x^2 + abs(x)", "f''(0) = 2"]])
+    assert.equal((await imenovane(t, { naloga: `Dana je funkcija f(x) = ${f}. Izračunaj f''(0).`, tutor: "Kaj dobiš?", rok: rok() }))?.verdict ?? null, null, f);
+  const d2 = await imenovane("f''(1) = 6", { naloga: "Dana je funkcija f(x) = x^3 + 1. Izračunaj f''(1).", tutor: "Kaj dobiš?", rok: rok() });
+  assert.equal(d2?.verdict?.wrong, false);
+});
+
+test("MAT-17: potrditev z numerično preverjenim računom ni označena kot točna", { skip }, async () => {
+  const r = (await imenovane("f'(x) = 3x^2; 1/3 = 0,33", { naloga: "Dana je funkcija f(x) = x^3. Odvajaj f.", tutor: "Kaj dobiš?", rok: rok() }))?.verdict;
+  assert.equal(r?.how, "numeric");
+  assert.equal((await imenovane("f'(x) = 3x^2", { naloga: "Dana je funkcija f(x) = x^3. Odvajaj f.", tutor: "Kaj dobiš?", rok: rok() }))?.verdict?.how, "symbolic");
+});

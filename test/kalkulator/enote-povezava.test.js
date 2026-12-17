@@ -81,7 +81,7 @@ test("Pretvori enote: izid fizike v pretvornik in nazaj v kalkulator", { skip },
       // nazaj v kalkulator: pretvorjena vrednost v vnos
       await tap(".un-ins");
       const val = await page.inputValue(".sc-input");
-      assert.ok(/^[\d,]+(E-?\d+)?$/.test(val) && val !== "", `${where}: ${val}`);
+      assert.ok(/^(?:[\d,]+|\([\d,]+·10\^\(-?\d+\)\))$/.test(val) && val !== "", `${where}: ${val}`); // MAT-12: ne »E«
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where);
       assert.deepEqual(errors, [], where);
       await ctx.close();

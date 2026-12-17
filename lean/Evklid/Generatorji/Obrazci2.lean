@@ -347,8 +347,7 @@ obrazec: »\sqrt{ab} = \sqrt{a}\,\sqrt{b}« -/
 theorem koren_produkta (a b : ℝ) (ha : 0 ≤ a) : √(a * b) = √a * √b := sqrt_mul ha b
 
 /-- Za a ≥ 0 (v nalogah a ∈ ℕ); v splošnem √(a²) = |a| (`koren_kvadrata_abs`).
-obrazec: »\sqrt{a^2} = a«
-pogoj: »a \ge 0« -/
+obrazec: »\sqrt{a^2} = a \quad (a \ge 0)« -/
 theorem koren_kvadrata (a : ℝ) (ha : 0 ≤ a) : √(a ^ 2) = a := sqrt_sq ha
 
 /-- Splošno (katalog RIC §4.5): √(a²) = |a| in √(a²b) = |a|√b za vsak realni a (b ≥ 0 v šoli; v Leanu velja za vsak b). -/
@@ -356,9 +355,8 @@ theorem koren_kvadrata_abs (a b : ℝ) : √(a ^ 2) = |a| ∧ √(a ^ 2 * b) = |
   ⟨sqrt_sq_eq_abs a, by rw [sqrt_mul (sq_nonneg a), sqrt_sq_eq_abs]⟩
 
 /-- Delno korenjenje, a ≥ 0 (v nalogah a ∈ ℕ); v splošnem √(a²b) = |a|√b (`koren_kvadrata_abs`).
-obrazec: »\sqrt{a^2 b} = a\sqrt{b}«
-obrazec: »\sqrt{k^2 m} = k\sqrt{m}«
-pogoj: »a \ge 0« -/
+obrazec: »\sqrt{a^2 b} = a\sqrt{b} \quad (a \ge 0)«
+obrazec: »\sqrt{k^2 m} = k\sqrt{m} \quad (k \ge 0)« -/
 theorem delno_korenjenje (a b : ℝ) (ha : 0 ≤ a) : √(a ^ 2 * b) = a * √b := by
   rw [sqrt_mul (sq_nonneg a), sqrt_sq ha]
 
@@ -397,8 +395,7 @@ theorem koren_kolicnika (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) :
     (a / b) ^ (1 / (n : ℝ)) = a ^ (1 / (n : ℝ)) / b ^ (1 / (n : ℝ)) := div_rpow ha hb _
 
 /-- a, b ≥ 0 (v nalogah naravna števila); pri sodem n in a < 0 je ⁿ√(aⁿb) = |a| ⁿ√b.
-obrazec: »\sqrt[n]{a^n b} = a\sqrt[n]{b}«
-pogoj: »a, b \ge 0« -/
+obrazec: »\sqrt[n]{a^n b} = a\sqrt[n]{b} \quad (a, b \ge 0)« -/
 theorem delno_n_korenjenje (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (hn : n ≠ 0) :
     (a ^ n * b) ^ (1 / (n : ℝ)) = a * b ^ (1 / (n : ℝ)) := by
   rw [mul_rpow (pow_nonneg ha n) hb, one_div, pow_rpow_inv_natCast ha hn]
