@@ -54,3 +54,24 @@ test("telesa: axes follow the sliders, the start-size hologram stays visible, th
   assert.ok(t < 5, "the transition ends");
   assert.equal(g.group.scale.x, 1);
 });
+
+// AUDIT-233: Gaussova ploskev v T = (3, 0) ima ∇f = (−6e⁻⁹; 0) ≈ (−7,4·10⁻⁴; 0); izpis je kazal »(0; 0), |∇f| = 0«
+// in hkrati razlagal puščico. Neničelne komponente, ki bi se zaokrožile v 0, so zdaj v znanstvenem zapisu.
+test("graf-ploskev AUDIT-233: tiny nonzero gradient is not printed as (0; 0); a true stationary point keeps its text", { skip: IMA_THREE ? false : "three ni nameščen" }, async () => {
+  await preveriPodrocje("matematika"); // DOM stubs for canvas
+  const THREE = await import("three");
+  const { zgradi } = await import("../../public/3d/modeli/matematika/graf-ploskev.js");
+  const izpis = (zacetek) => {
+    const r = zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek: { gradient: "1", ...zacetek } });
+    const s = r.nadzor.find((c) => c.id === "gradientIzpis").vrednost();
+    r.dispose();
+    return s;
+  };
+  const s = izpis({ fn: "gauss", x0: 3, y0: 0 });
+  assert.doesNotMatch(s, /\(0; 0\)/, s);
+  assert.doesNotMatch(s, /\|∇f\| = 0\b/, s);
+  assert.match(s, /= \(−7,4·10⁻⁴; 0\), \|∇f\| = 7,4·10⁻⁴; puščica kaže/, s);
+  assert.match(izpis({ fn: "gauss", x0: 2.7, y0: 0 }), /\(−3,68·10⁻³; 0\)/, "first component already rounded to 0 from x ≈ 2,7");
+  assert.equal(izpis({ fn: "gauss", x0: 0, y0: 0 }), "∇f = (∂z/∂x; ∂z/∂y) = (0; 0), |∇f| = 0 (vodoravna tangentna ravnina)");
+  assert.match(izpis({ fn: "gauss", x0: 1, y0: -1 }), /= \(−0,27; 0,27\), \|∇f\| = 0,38;/, "ordinary values keep the old format");
+});
