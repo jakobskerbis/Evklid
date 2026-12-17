@@ -1,6 +1,7 @@
 // Računska jedra dodatnih orodij: statistika, enačbe, matrike, kompleksna števila, številski sistemi,
 // molska masa. Brez DOM (preizkusi v test/tools.test.js).
 import { parse, MathError } from "./math.js";
+import { ratNum, xfNum, xfUlomek, xfKvadratna } from "./tocne-resitve.js"; // AUDIT-190: točne ničle linearnih in kvadratnih faktorjev
 
 // ---------- branje števil ----------
 
@@ -508,7 +509,7 @@ function pairUp(found) {
     if (isReal) real.push({ ...r, z: [r.z[0], 0] });
     else (r.z[1] > 0 ? upper : lower).push(r);
   }
-  const out = real.map((r) => ({ re: r.z[0], im: 0, m: r.m, exact: !!r.exact, ...(r.unc ? { unc: true } : {}) }));
+  const out = real.map((r) => ({ re: r.z[0], im: 0, m: r.m, exact: !!r.exact, ...(r.unc ? { unc: true } : {}), ...(r.xf ? { xf: r.xf } : {}) }));
   for (const u of upper) {
     let best = -1;
     lower.forEach((l, i) => {
@@ -541,7 +542,7 @@ function solveSquarefree(t, k, found, depth = 0) {
   if (t.length === 2) {
     const [c0, c1] = t;
     const g = bGcd(c0, c1) || 1n;
-    found.push({ z: [Number(-c0 / g) / Number(c1 / g), 0], m: k, exact: true });
+    found.push({ z: [ratNum(-c0, c1), 0], m: k, exact: true, xf: xfUlomek(-c0, c1) }); // AUDIT-190: točno p/q
     return;
   }
   if (t.length === 3) {
@@ -553,7 +554,7 @@ function solveSquarefree(t, k, found, depth = 0) {
     if (D >= 0n && sq * sq === D) {
       for (const num of [-b1 - sq, -b1 + sq]) {
         const g = bGcd(num, 2n * a2) || 1n;
-        found.push({ z: [Number(num / g) / Number((2n * a2) / g), 0], m: k, exact: true });
+        found.push({ z: [ratNum(num, 2n * a2), 0], m: k, exact: true, xf: xfUlomek(num, 2n * a2) });
       }
     } else {
       const r = Math.sqrt(Number(bAbs(D))) / Math.abs(den);
@@ -561,7 +562,8 @@ function solveSquarefree(t, k, found, depth = 0) {
       if (D > 0n) {
         // stabilno: večja po absolutni vrednosti iz vsote, manjša iz produkta c/a
         const big = re + Math.sign(re || 1) * r;
-        found.push({ z: [big, 0], m: k }, { z: [Number(c0) / Number(a2) / big, 0], m: k });
+        const xq = (x) => xfKvadratna(a2, b1, c0, Math.sign(x - re) || 1); // AUDIT-190: h ± √r točno
+        for (const x of [big, Number(c0) / Number(a2) / big]) found.push({ z: [xfNum(xq(x)), 0], m: k, xf: xq(x) });
       } else {
         // D < 0 točno: kompleksni; če je |D| popoln kvadrat, sta realni in imaginarni del točna ulomka (1 ± 10⁻¹⁰ i)
         const qex = sq * sq === bAbs(D);
@@ -582,7 +584,7 @@ function solveSquarefree(t, k, found, depth = 0) {
       // vsako racionalno ničlo le enkrat (Newton iz gruče bližnjih ničel lahko zdrsne k isti realni ničli)
       if (f && rootB(t, f.p, f.q) && !got.some((g) => g.p * f.q === f.p * g.q)) {
         got.push(f);
-        found.push({ z: [Number(f.p) / Number(f.q), 0], m: k, exact: true });
+        found.push({ z: [Number(f.p) / Number(f.q), 0], m: k, exact: true, xf: xfUlomek(f.p, f.q) });
         q = divB(q, [-f.p, f.q]);
         continue;
       }
@@ -916,7 +918,7 @@ function rationalRoots(P, c) {
         rest = primB(pdivB(rest, [-p, q])[0]);
         m++;
       }
-      if (m) found.push({ re: Number(p) / Number(q), im: 0, m, exact: true });
+      if (m) found.push({ re: ratNum(p, q), im: 0, m, exact: true, xf: xfUlomek(p, q) });
     }
   }
   return { found, rest };

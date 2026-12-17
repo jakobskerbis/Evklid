@@ -1,4 +1,5 @@
 import { exactPiecewiseEquation, minDecOf } from "./intervali-enacbe.js";
+import { naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -264,7 +265,7 @@ function polyRootsOf(L, R, v, scope, run, unit = "rad", { rational = false } = {
     const key = (re, im) => `${re}|${im}`;
     for (const r of list) if (r.exact) taken.add(key(r.re, r.im));
     for (const r of [...list].sort((a, b) => !!b.exact - !!a.exact)) {
-      if (r.im === 0 && r.form) continue;
+      if (r.im === 0 && (r.form || r.xf)) continue; // xf: ničla točnega faktorja (AUDIT-190)
       const c = verifiedForm(A, B, scope, v, r.re, r.im, false, unit);
       if (!c) continue;
       if (!r.exact) {
@@ -793,7 +794,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
     // točne rešitve brez zaokroževanja; približne le na ~ulp (1,0000000001 ni 1)
     const tight = (x) => (Math.abs(x - Math.round(x)) <= 1e-13 * Math.max(1, Math.abs(x)) ? Math.round(x) : Math.abs(x) < 1e-15 ? 0 : x);
     const real = pr.filter((r) => r.im === 0);
-    const roots = real.map((r) => (r.exact || r.ver ? r.re : tight(r.re))); // preverjeno ne zaokrožamo (−1 − 10⁻¹⁵)
+    const roots = real.map((r) => (r.xf ? naPraviStrani(r.xf, r.re, F) : r.exact || r.ver ? r.re : tight(r.re))); // preverjeno ne zaokrožamo; xf: ne na pol (AUDIT-190)
     // imaginarni del iz točne poti ne zaokrožamo na 0 (x² + 10⁻³⁰ = 0: ±10⁻¹⁵ i)
     const complex = pr.filter((r) => r.im !== 0).map((r) => (r.ver ? [r.re, r.im] : [tight(r.re), pr.exactAll ? r.im : tight(r.im)]));
     // rex: točno racionalna; forms: potrjena oblika ±ᵏ√(p/q) (za zapis z »=« namesto »≈«)
@@ -807,7 +808,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
     const out = { kind: "solve", v, roots, complex, poly, mult: real.map((r) => r.m), rex, ...(pr.rational ? { rational: true } : {}) };
     // vx / cex: prikazana oblika je točno preverjena (verifyAll) ali potrjen koren iz točnega faktorja; sicer le »≈«
     // (AUDIT-053: x^15 + 7x − 1 = 0 ni 1/7)
-    out.vx = real.map((r) => !!(r.form || r.ver));
+    out.vx = real.map((r) => !!(r.form || r.ver || r.xf));
     const cxl = pr.filter((r) => r.im !== 0);
     out.cex = cxl.map((r) => !!r.ver);
     const cm = pr.filter((r) => r.im !== 0).map((r) => r.m);
@@ -815,6 +816,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
     // π ni ničla polinoma brez π v koeficientih: 3,14159265358979 iz vnosa ni π
     if (!/π|pi|\\pi/.test(src || "")) out.noPi = true;
     if (forms.some(Boolean)) out.forms = forms;
+    if (real.some((r) => r.xf)) out.xf = real.map((r) => r.xf || null); // AUDIT-190: točna oblika za zapis in zgodovino
     if (runc.some(Boolean)) out.runc = runc;
     if (cerr.some((e) => e > 0)) out.cerr = cerr.map((e) => (Number.isFinite(e) ? e : -1));
     // racionalna enačba: rešitev tik ob polu (1/(x² − 4) = 10⁶: −2,00000025, ne »≈ −2«)
@@ -883,7 +885,9 @@ function radicalTex(k, p, q, neg) {
   return `${neg ? "-" : ""}${coef}${root}`;
 }
 // »= točna oblika ≈ decimalno«, »= decimalno« ali »≈ decimalno« (x³ = 2: x = ∛2 ≈ 1,259921; 2^x = 5: x ≈ 2,321928)
-function rootTex(x, rex, form, comma, mode, dec, noPi = false) {
+function rootTex(x, rex, form, comma, mode, dec, noPi = false, xf = null) {
+  const xt = !form && xf && xfTex(xf, comma); // AUDIT-190: 10⁻¹⁶, 1000 + 10⁻³⁰, √(4 + 10⁻¹³) namesto »≈ 0«, »≈ 2«
+  if (xt) return xt.tocna ? `= ${xt.tex}` : `= ${xt.tex} \\approx ${decTex(x, comma, mode, dec)}`;
   if (form) {
     const neg = form.neg !== form.p.startsWith("-");
     // √ ima že lepšo obliko v exactTex (2√2 namesto √8), a le, če je x² v njej točno p/q (x² = 2,000000000001 ni √2)
@@ -944,7 +948,7 @@ export function solutionTex(r, comma = true, mode = "auto", multText = MULT_SL) 
     r.roots.forEach((x, i) => parts.push(`${name(i)} \\approx ${decTex(x, comma, mode, dec)}`));
   else if (r.deg || r.grad) r.roots.forEach((x, i) => parts.push(`${name(i)} ${Number(clean(x).toFixed(6)) === clean(x) && !(r.gx && !r.gx[i]) ? "=" : "\\approx"} ${decTex(x, comma, mode)}${ANGLE_SUP[r.grad ? "grad" : "deg"]}`));
   else if (r.approx) r.roots.forEach((x, i) => parts.push(`${name(i)} = ${decTex(x, comma, mode, dec)}`)); // approx: izmerjena vrednost (molska masa), brez ulomka
-  else r.roots.forEach((x, i) => parts.push(`${name(i)} ${r.runc?.[i] || (r.vx && !r.vx[i]) || (r.gx && !r.gx[i]) ? `\\approx ${decTex(x, comma, mode, decAll)}` : rootTex(x, r.rex?.[i], r.forms?.[i], comma, mode, decAll, r.noPi)}${tag(i)}`));
+  else r.roots.forEach((x, i) => parts.push(`${name(i)} ${r.runc?.[i] || (r.vx && !r.vx[i]) || (r.gx && !r.gx[i]) ? `\\approx ${decTex(x, comma, mode, decAll)}` : rootTex(x, r.rex?.[i], r.forms?.[i], comma, mode, decAll, r.noPi, r.xf?.[i])}${tag(i)}`));
   if (!r.exact)
     (r.complex || []).forEach(([re, im], i) => {
       // ce: polmer napake (−1: ni potrjena); realni deli v gruči (1,00000000005) z dovolj mesti, da se ločijo

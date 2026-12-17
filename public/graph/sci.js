@@ -820,7 +820,7 @@ export function createScientific(root, opts) {
         break;
       case "solve":
         e.res = solutionTex(r, c, st.format, multText);
-        e.r = pick(r, ["v", "roots", "complex", "exact", "all", "none", "deg", "grad", "approx", "searched", "rex", "forms", "noPi", "mult", "cmult", "runc", "cerr", "cex", "vx", "gx", "minDec"]);
+        e.r = pick(r, ["v", "roots", "complex", "exact", "all", "none", "deg", "grad", "approx", "searched", "rex", "forms", "noPi", "mult", "cmult", "runc", "cerr", "cex", "vx", "gx", "minDec", "xf"]);
         if (r.interval) e.note = { key: "sc.onePeriod", tex: r.interval };
         if (r.sampled || r.searched) e.note = r.searched ? { key: "sc.searchMiss", tex: r.searched } : { key: "sc.searchPartial" };
         if (!r.roots.length && r.complex?.length) e.note = { key: "sc.noReal" };
