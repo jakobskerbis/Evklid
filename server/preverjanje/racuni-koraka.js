@@ -80,10 +80,19 @@ export function racun(del) {
   if (/\^\s*\d+\s*\/\s*\d/.test(s) || /[√∛]\s*\d+(?:[.,]\d+)?\s*[+\-−·*×\/]/.test(s) ||
     /(?:sin|cos|tan|tg|ctg|cot)\s*(?!\()[\dπ.,°\s]*[\/·*×]/.test(s) ||
     // negativen kot brez stopinj (»sin(-30)«, »cos -60«) in »÷« z ulomkom (»6 ÷ 2/3«): brez sodbe (38. pregled)
-    /(?:sin|cos|tan|tg|ctg|cot)\s*\(?\s*[-−]\s*\d+(?:[.,]\d+)?(?!\s*°)(?!\d)/.test(s) || /÷\s*\d+(?:[.,]\d+)?\s*\//.test(s)) return null;
+    /(?:sin|cos|tan|tg|ctg|cot)\s*\(?\s*[-−]\s*\d+(?:[.,]\d+)?(?!\s*°)(?!\d)/.test(s) || /÷\s*\d+(?:[.,]\d+)?\s*\//.test(s) ||
+    // potenca kotne funkcije pred argumentom (»sin^2(30)«, »cos²60«): branja v stopinjah ne znamo zanesljivo dodati (MAT-14)
+    /(?:sin|cos|tan|tg|ctg|cot)\s*(?:\^|[²³⁻¹])/.test(s)) return null;
   // presledek med števili (razen tisočic »50 000«): »1 1/2«, »7 8« sta nejasna
   if (/\d\s+\d/.test(s.replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1"))) return null;
   if (/^[*/^·×÷:)]|[+\-−–*/^·×÷:(]$/.test(s.replace(/\s+/g, ""))) return null;
+  // kot kot izraz v oklepaju (»sin(180 - 30)«, »cos(2·60)«, »sin((30))«): branja v stopinjah ne dodamo, brez sodbe,
+  // razen ko je kot izrecno v radianih (π) ali so vsa števila v stopinjah (MAT-14)
+  for (const m of s.matchAll(/(?:sin|cos|tan|tg|ctg|cot)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)) {
+    const plain = /^\s*\d+(?:[.,]\d+)?\s*°?\s*$/.test(m[1]);
+    const brezStopinj = /\d+(?:[.,]\d+)?(?![\d.,])(?!\s*°)/.test(m[1]);
+    if (!plain && !/π|pi/.test(m[1]) && brezStopinj) return null;
+  }
   const vrednosti = branja(s);
   if (!vrednosti.length) return null;
   return { s, u, ut, vrednosti, gol: !OPERACIJA.test(s), dec: /\d[.,]\d/.test(s) };
@@ -91,10 +100,13 @@ export function racun(del) {
 
 // Vsa smiselna branja: kotne funkcije v stopinjah in radianih, funkcija na naslednjem številu ali na ulomku za njim.
 function branja(s) {
-  const kot = /(sin|cos|tan|tg|ctg|cot)\s*\(?\s*(\d+(?:[.,]\d+)?)(?!\s*[°\d.,])(\s*\))?/g;
+  // zaklepaj pobere le, če je bil odprt (»(sin 30)^2« ohrani zunanji oklepaj, MAT-14)
+  const kotOkl = /(sin|cos|tan|tg|ctg|cot)\s*\(\s*(\d+(?:[.,]\d+)?)(?!\s*[°\d.,])\s*\)/g;
+  const kotPresl = /(sin|cos|tan|tg|ctg|cot)\s*(\d+(?:[.,]\d+)?)(?!\s*[°\d.,])/g;
+  const stopinje = (t) => t.replace(kotOkl, (_, f, n) => `${f}(${n}°)`).replace(kotPresl, (_, f, n) => `${f}(${n}°)`);
   const tesna = /(sqrt|sin|cos|tan|tg|ctg|cot|ln|log(?:_\d+)?)\s*(\d+(?:[.,]\d+)?)(?![\d.,])/g;
   // stopinje najprej (prikaz v ugotovitvi), kot s π je v radianih
-  const variante = new Set(/π/.test(s) || !/sin|cos|tan|tg|ctg|cot/.test(s) ? [s] : [s.replace(kot, (_, f, n) => `${f}(${n}°)`), s]);
+  const variante = new Set(/π/.test(s) || !/sin|cos|tan|tg|ctg|cot/.test(s) ? [s] : [stopinje(s), s]);
   for (const v of [...variante]) variante.add(v.replace(tesna, "$1($2)"));
   // π ≈ 3,14 ali 22/7 (33. pregled): učenec sme računati s približkom
   if (/π/.test(s)) for (const v of [...variante]) for (const p of ["(3.14)", "(22/7)", "(3.1416)"]) variante.add(v.replace(/π/g, p));
@@ -256,7 +268,7 @@ export function racuniKoraka(text) {
       // ista pravila kot sodba SymPy (server/app.js): vprašanje s to sodbo ni trditev, brez zadržanega in ponovnega odgovora
       vir: "sympy",
       izvor: "racun",
-      note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>`,
+      note: `<${NOTE_TAG}>\nA numeric check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>`,
     };
   }
   return null;
