@@ -2027,7 +2027,7 @@ export const DODATNE_MAT_SS12 = [
           } while (n > 600);
           const askA = r.next() < 0.7;
           const part = range(2, s - 1).find((p) => s % p === 0);
-          const ms = askA ? [[s * s, "Iz kvadrata moraš še koreniti: √(a²) = a."], [part, "Razcep ni dokončan – izpostavi največji kvadrat, ki deli število."]] : [[n / s, "Pod korenom ostane število, deljeno s kvadratom a², ne z a."], [s * k, "Pod korenom ostane le faktor, ki ni popoln kvadrat."]];
+          const ms = askA ? [[s * s, "Iz kvadrata moraš še koreniti: √(a²) = a za a ≥ 0."], [part, "Razcep ni dokončan – izpostavi največji kvadrat, ki deli število."]] : [[n / s, "Pod korenom ostane število, deljeno s kvadratom a², ne z a."], [s * k, "Pod korenom ostane le faktor, ki ni popoln kvadrat."]];
           return T({
             text: `Delno koreni $\\sqrt{${n}}$, tako da dobiš obliko $a\\sqrt{b}$, kjer je $b$ čim manjše naravno število. Koliko je $${askA ? "a" : "b"}$?`,
             answer: { ...num(askA ? s : k, null, null, ms), form: { expr: "a√(b)", vals: { a: s, b: k }, ask: askA ? "a" : "b" } },

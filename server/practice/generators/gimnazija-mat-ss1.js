@@ -752,9 +752,9 @@ const GENS = [
             } else {
               [a2, b2] = [m * a1, m * b1];
               c2 = kind === "inf" ? m * c1 : m * c1 + r.nonZero(-4, 4);
-              // obrazec z razmerji c₁/c₂ (»ni rešitve«, »neskončno«) zahteva c₁, c₂ ≠ 0 (pregled LEAN-Z-01)
-              if (c1 === 0 || c2 === 0) continue;
             }
+            // obrazec z razmerji c₁/c₂ zahteva c₁, c₂ ≠ 0 (pregled LEAN-Z-01); pri vseh vrstah, da desna stran 0 ne izda odgovora
+            if (c1 === 0 || c2 === 0) continue;
             if (gcd(Math.abs(a1), gcd(Math.abs(b1), Math.abs(c1))) !== 1) continue;
             break;
           }
