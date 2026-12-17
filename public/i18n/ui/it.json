@@ -893,6 +893,8 @@
   "chk.partOnlyWrong": "Hai inserito l'espressione completa e contiene un errore. Il compito chiede solo {sym}: inserisci solo quel numero.",
   "chk.partOnlyForm": "Il valore è giusto, ma l'espressione non è ancora nella forma richiesta. Il compito chiede solo {sym}: inserisci solo quel numero.",
   "chk.calcFully": "Il valore è giusto. Calcolalo fino in fondo e inserisci un solo numero.",
+  "chk.decimalForm": "Il valore è giusto. Il compito chiede un numero decimale, quindi scrivilo senza il segno di percentuale.",
+  "chk.percentForm": "La quota è giusta. Il compito chiede una percentuale, quindi scrivila in percentuale.",
   "chk.expression": "Il compito chiede un solo numero, ma hai inserito un'espressione. Controlla quale numero si cerca e inserisci solo quello.",
   "chk.coef": "Scrivi {n} numeri interi separati da virgole (scrivi anche il coefficiente 1).",
   "chk.coefMin": "L'equazione è bilanciata, ma i coefficienti devono essere gli interi più piccoli possibili.",

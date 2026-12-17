@@ -218,6 +218,33 @@ function sameValue(ans, v) {
   );
 }
 
+// ---------- odstotki in ulomki pri nalogi brez enote (MAT-09, MAT-24, 17. 12. 2026) ----------
+// Pri nalogi brez enote je »35 %« število 0,35 (kot v kalkulatorju), »0,35 %« pa 0,0035. Izjema: vprašanje samo sprašuje
+// po odstotkih (»Koliko odstotkov …?«, »efficiency in %«) in generator hrani število odstotkov brez enote; tam »%« ostane
+// oznaka. Vprašanje = stavek z »?« ali z ukazom (Izračunaj, Find …); odstotki v podatkih se ne štejejo.
+const PCT_SUFFIX = { "%": 100, "‰": 1000 };
+const ASK_SENTENCE = /\?|^\s*(?:izračunaj|določi|zapiši|izrazi|podaj|find|calculate|determine|express|give|what|how)/i;
+const PCT_WORD = /odstot|procent|promil|percent|%|‰/i;
+function asksPercent(text) {
+  const t = String(text || "").replace(/\$[^$]*\$/g, (m) => (/%|‰/.test(m) ? " % " : " "));
+  return t.split(/(?<=[.?!])\s+/).some((x) => ASK_SENTENCE.test(x) && PCT_WORD.test(x));
+}
+// Naloga izrecno zahteva decimalni zapis (»Vpiši kot decimalno število«).
+const asksDecimal = (text) => /(?:zapiši|vpiši|podaj|izrazi)\s+(?:\p{L}+\s+){0,3}(?:kot|v)\s+decimaln|\(\s*decimaln|(?:as|in)\s+(?:a\s+)?decimal\s+(?:number|form)/iu.test(String(text || ""));
+// Okrajšan ulomek celih števil (»7/20«, ne »14/40«), ki ni prepisan iz besedila naloge (»Izračunaj 5 : 4« → »5/4«).
+function finalFraction(input, text) {
+  const m = /^\s*([+-]?\d+)\s*[/:÷]\s*(\d+)\s*$/.exec(westernDigits(String(input)).replace(/−/g, "-"));
+  if (!m || !text) return false;
+  const a = Number(m[1]);
+  const b = Number(m[2]);
+  if (b < 2 || gcd(Math.abs(a), b) !== 1) return false;
+  const t = westernDigits(String(text)).replace(/\s+/g, " ");
+  // račun z decimalnimi števili (»Izračunaj 98,12 + 14,13«): vaja iz decimalnega zapisa, ulomek ni končen odgovor
+  if (/\d(?:\{,\}|,)\d+\s*(?:[-+−·×:÷*]|\\cdot|\\times|\\div)\s*\(?\s*\d/.test(t)) return false;
+  const n = `${Math.abs(a)}`;
+  return !new RegExp(`(?<!\\d|\\d[,.])${n}\\s*(?:[/:÷∶]|\\\\div|\\\\over)\\s*${b}(?!\\d|[,.]\\d)|\\\\[dt]?frac\\s*\\{?\\s*${n}\\s*\\}?\\s*\\{?\\s*${b}(?!\\d)`).test(t);
+}
+
 function checkNumber(ans, input, opts = {}) {
   const s = westernDigits(String(input).trim());
   // Znanstveni zapis je število (prej je »2,5·10^3« veljal kot 2,5 z namigom »1000-krat premajhen«).
@@ -247,6 +274,8 @@ function checkNumber(ans, input, opts = {}) {
       Math.abs(q.value - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) ||
       (d !== undefined && d !== null && Math.abs(roundHalfUp(q.value, d) - roundHalfUp(e, d)) < 1e-9);
     if (exacts.some(same)) {
+      // MAT-09: okrajšan ulomek (verjetnost »7/20«) je končen odgovor, razen ob zaokroževanju ali zahtevi po decimalnem zapisu.
+      if (!q.unit && (d === undefined || d === null) && !asksDecimal(opts.text) && finalFraction(input, opts.text)) return { kind: "correct" };
       // Brez zgleda s števili: zgled bi lahko bil ravno rešitev naloge.
       return { kind: "format", code: "chk.quotient", message: "Količnik je zapisan pravilno. Izračunaj ga še do konca in rezultat zapiši kot število." };
     }
@@ -270,6 +299,15 @@ function checkNumber(ans, input, opts = {}) {
   if (!p) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   // »2:3:4« pri nalogi brez enote: znak za deljenje ni enota (prej je veljalo kot 2).
   if (!ans.unit && /^[:÷∶/]/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
+  // MAT-09: »35 %« pri nalogi brez enote je 0,35 (»0,35 %« je 0,0035), razen ko vprašanje sprašuje po odstotkih.
+  // Brez besedila naloge (ustno, dnevna uganka) le, ko vrednost/100 velja, sama vrednost pa ne.
+  if (!ans.unit && PCT_SUFFIX[p.unit] && (opts.text ? !asksPercent(opts.text) : !sameValue(ans, p.value) && sameValue(ans, p.value / PCT_SUFFIX[p.unit]))) {
+    const f = PCT_SUFFIX[p.unit];
+    Object.assign(p, { value: p.value / f, decimals: effDecimals(p.value / f), unit: "" });
+    const r = checkParsed(ans, p, opts);
+    if (r.kind === "correct" && asksDecimal(opts.text)) return { kind: "format", code: "chk.decimalForm", message: "Vrednost je prava. Naloga zahteva decimalno število, zato jo zapiši brez znaka za odstotke." };
+    return r;
+  }
   // »2π cm«, »4\pi«: število krat π, enota ostane (pregled PR 786, G).
   const pi = /^(?:π|\\pi)(?![a-zA-Z])\s*/.exec(p.unit);
   if (pi) {
@@ -399,6 +437,10 @@ function checkParsed(ans, p, opts = {}) {
 
   // Enota: pravilno pretvorjen rezultat (druga predpona iste osnove) se pretvori v enoto naloge in preveri naprej.
   let unit = unitIssue(ans, p.unit);
+  // MAT-24: naloga v odstotkih, vpisan delež brez enote (»0,35« za 35 %): zapis, ne napaka in ne poskus.
+  if (unit?.code === "chk.addUnit" && PCT_SUFFIX[ans.unit] && !sameValue(ans, p.value) && sameValue(ans, p.value * PCT_SUFFIX[ans.unit])) {
+    return { kind: "format", code: "chk.percentForm", message: "Delež je pravilen. Naloga sprašuje v odstotkih, zato ga zapiši v odstotkih." };
+  }
   // Naloga za pretvorbo (»Pretvori …«, »Izrazi …«, »Koliko m/s je …«): prepisana dana vrednost ni odgovor (pregled #1253).
   if (unit && unit.code === "chk.unit" && opts.convert && !unitRequired(opts.text, ans.unit) && !CONVERT_TASK.test(String(opts.text || ""))) {
     const f = unitFactor(p.unit, ans.unit);
