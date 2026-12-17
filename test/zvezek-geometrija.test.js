@@ -558,3 +558,44 @@ test("velikost strani (funkcija 30): mere, delitev in izhodišče na kvadratkih,
     assert.ok(svg.includes(`viewBox="0 0 ${W} ${H}"`), svg.slice(0, 120));
   }
 });
+
+test("tabla (ideja 44): poteze daleč desno se ne odrežejo, tabla je brez delitve", async () => {
+  const { kodiraj, dekodiraj, mejeVsebine, FORMATI } = await import("../public/zvezek/poteza.js");
+  const { crtaDelitve, imaDelitev } = await import("../public/zvezek/oblike.js");
+  const pts = [[3000, 2200, 0.5], [3100, 2300, 0.5]];
+  assert.deepEqual(dekodiraj(kodiraj(pts, mejeVsebine("tabla"))).map(([x, y]) => [x, y]), [[3000, 2200], [3100, 2300]]);
+  // navadna stran: kot doslej do roba največje strani (strežnik dlje ne sprejme)
+  assert.deepEqual(dekodiraj(kodiraj(pts)).map(([x, y]) => [x, y]), [[1370, 1210], [1370, 1210]]);
+  assert.deepEqual(FORMATI.tabla, [3200, 2400]);
+  assert.equal(crtaDelitve("karo", 3200), null);
+  assert.equal(crtaDelitve("stolpca", 3200), null);
+  assert.equal(imaDelitev("karo", 3200), false);
+  assert.equal(crtaDelitve("karo", 800), 560);
+  assert.equal(crtaDelitve("stolpca", 800), 400);
+});
+
+test("tabla (ideja 44): izbor s table na A4, element s table in dva stolpca se ne obrežejo", async () => {
+  const { mestoLepljenja, okvirPo, stolpec } = await import("../public/zvezek/laso.js");
+  const { zapisElementa, potezeElementa } = await import("../public/zvezek/elementi.js");
+  // izbor 500 × 300 daleč desno na tabli, prilepljen na A4: gre na stran (prej je ostal na 2000, 1500 in se ob
+  // shranjevanju zdrobil ob rob 1370 × 1210)
+  const b = { x0: 2000, y0: 1500, x1: 2500, y1: 1800, w: 500, h: 300 };
+  const v = mestoLepljenja(b, null, null, { W: 800, H: 1120 });
+  const p = okvirPo(b, v);
+  assert.ok(p.x0 >= 0 && p.x1 <= 800 && p.y0 >= 0 && p.y1 <= 1120, JSON.stringify(p));
+  assert.equal(v.f, 1, "manjši od strani: brez pomanjšave");
+  // večji od strani: pomanjša se, da je ves na strani
+  const velik = { x0: 100, y0: 100, x1: 3100, y1: 2300, w: 3000, h: 2200 };
+  const v2 = mestoLepljenja(velik, null, null, { W: 800, H: 1120 });
+  const p2 = okvirPo(velik, v2);
+  assert.ok(v2.f < 0.3 && p2.x0 >= 0 && p2.x1 <= 800 && p2.y1 <= 1120, JSON.stringify(p2));
+  // na isti strani kot doslej
+  assert.deepEqual([mestoLepljenja({ x0: 100, y0: 100, x1: 200, y1: 150, w: 100, h: 50 }).dx, mestoLepljenja({ x0: 100, y0: 100, x1: 200, y1: 150, w: 100, h: 50 }).dy], [20, 20]);
+  // element s table (2000 × 1500): pomanjšan v meje elementa, ne zdrobljen ob rob
+  const z = zapisElementa([{ o: "pero", b: "modra", d: 2, pts: [[0, 0, 0.5], [2000, 1500, 0.5]] }]);
+  const [[x0, y0], [x1, y1]] = potezeElementa(z)[0].pts;
+  assert.deepEqual([x0, y0], [0, 0]);
+  assert.ok(Math.abs(x1 / y1 - 2000 / 1500) < 0.01 && x1 <= 1280 && y1 <= 1120, `${x1}, ${y1}`);
+  // dva stolpca na tabli: brez delitve, rezultat sme čez vso širino
+  assert.deepEqual(stolpec({ x0: 2000, y0: 100, x1: 2100, y1: 150 }, "stolpca", { W: 3200 }), { x0: 0, x1: 3200 });
+});

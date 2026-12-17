@@ -32,6 +32,8 @@
   "zv.format.a5": "A5 hoch",
   "zv.format.a5l": "A5 quer",
   "zv.format.siroka": "Breit (16:10)",
+  "zv.format.tabla": "Große Tafel",
+  "zv.format.tablaOpis": "≈ 8 A4-Seiten · für Mindmaps und Skizzen",
   "zv.format.tplOnly": "Seitenvorlagen gibt es nur in A4 hoch.",
   "zv.tplL.cornell.vprasanja": "Fragen und Stichwörter",
   "zv.tplL.cornell.zapiski": "Notizen",
