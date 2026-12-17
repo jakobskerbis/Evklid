@@ -169,7 +169,8 @@ export const zmoreIzbor = (poteze) => (poteze.some((s) => s.o === "pero") ? ZIVI
 
 // Slika izbranih potez za branje: črno črnilo na belem, enaka velikost kot pri oknu »Piši« (public/crnilo.js).
 // mreza: velikost kvadratka strani (preveri skico: svetla mreža zvezka kot merilo), 0 = brez mreže
-export function slikaIzbora(poteze, { mreza = 0 } = {}) {
+// besede (preveri črkovanje, ideja 48): okvirji besed [{ x0, y0, x1, y1 }]; vsaka dobi tanek rdeč okvir in številko od 1
+export function slikaIzbora(poteze, { mreza = 0, besede = null } = {}) {
   const pts = poteze.flatMap((s) => s.pts);
   if (!pts.length) return null;
   const b = okvir(pts);
@@ -192,6 +193,23 @@ export function slikaIzbora(poteze, { mreza = 0 } = {}) {
     for (let y = Math.ceil(y0 / mreza) * mreza; y <= y1; y += mreza) (g.moveTo(x0, y), g.lineTo(x1, y));
     g.stroke();
   }
+  // besede (ideja 48): okvirji in belo ozadje številk pod črnilom (ozadje ne prekrije repkov vrstice nad besedo)
+  const oznake = (besede || []).map((b, n) => ({ x: b.x0 - 3, y: b.y0 - 3, w: b.x1 - b.x0 + 6, h: b.y1 - b.y0 + 6, oz: String(n + 1) }));
+  const vOz = Math.round(Math.max(11, Math.min(16, 4 * k)));
+  if (oznake.length) {
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.font = `bold ${vOz}px sans-serif`;
+    g.lineWidth = 1;
+    g.strokeStyle = "rgba(220, 38, 38, 0.55)";
+    for (const o of oznake) {
+      const x = (o.x - x0) * k, y = (o.y - y0) * k;
+      g.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.round(o.w * k), Math.round(o.h * k));
+      g.fillStyle = "#fff";
+      g.fillRect(x, Math.max(vOz + 1, y) - vOz - 1, g.measureText(o.oz).width + 4, vOz + 1);
+    }
+    g.restore();
+  }
   g.strokeStyle = "#000";
   g.fillStyle = "#000";
   g.lineCap = "round";
@@ -203,6 +221,14 @@ export function slikaIzbora(poteze, { mreza = 0 } = {}) {
     s.pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
     if (s.pts.length === 1) g.lineTo(s.pts[0][0] + 0.01, s.pts[0][1]);
     g.stroke();
+  }
+  if (oznake.length) {
+    // številka (rdeča) levo nad okvirjem besede, v točkah slike
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.font = `bold ${vOz}px sans-serif`;
+    g.textBaseline = "bottom";
+    g.fillStyle = "#dc2626";
+    for (const o of oznake) g.fillText(o.oz, (o.x - x0) * k + 2, Math.max(vOz + 1, (o.y - y0) * k));
   }
   return c.toDataURL("image/png");
 }
@@ -239,6 +265,24 @@ export async function zahtevajNamig(studentId, image, { jezik = "sl" } = {}) {
   if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
   const namig = typeof data?.namig === "string" ? data.namig.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS) : "";
   return { namig: namig || null, code: data?.code || null };
+}
+// Preveri črkovanje (ideja 48): besed besed na sliki (oštevilčene od 1) → { popravki: [{ n, popravek }] | null, code }
+// (server/zvezek.js POST …/zvezek/crkovanje). Popravki z neveljavno številko se zavržejo.
+export const MAX_BESED_CRKOVANJA = 80; // kot strežnik (server/zvezek.js)
+export async function zahtevajCrkovanje(studentId, image, { besed }) {
+  let res;
+  try {
+    res = await fetch(`/api/students/${studentId}/zvezek/crkovanje`, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image, besed }) });
+  } catch {
+    throw new NapakaBranja("", { mreza: true });
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
+  if (!Array.isArray(data?.popravki)) return { popravki: null, code: data?.code || null };
+  const popravki = data.popravki
+    .filter((p) => Number.isInteger(p?.n) && p.n >= 1 && p.n <= besed && typeof p.popravek === "string" && p.popravek.trim())
+    .map((p) => ({ n: p.n, popravek: p.popravek.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 40) }));
+  return { popravki, code: null };
 }
 // Podobna naloga za vajo (funkcija 14): telo { vnos } (naloga na strani) ali { tema } (še ena iste teme) →
 // { vaja: { tema, ime, besedilo, resitev, odgovor? } } ali { vaja: null } (naloga nima teme z generatorjem, 404).

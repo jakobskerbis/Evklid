@@ -10,6 +10,7 @@
 // - preveri korak in izpeljavo, namig, vprašaj inštruktorja, kopiraj, pretvori, oznake in povezave.
 import test from "node:test";
 import assert from "node:assert/strict";
+import SL from "../public/zvezek/sl.js";
 import { chromium, opts, A, withServer, odpri, vZvezek, poteza, crta, elipsa, napisiRacun, streznik, zelenihTock, posnetek } from "./zvezek-pomoc-evklid.js";
 
 test.after(() => chromium?.close());
@@ -384,6 +385,61 @@ test("Zvezek: Namig v robu (obkroženo → zelen namig ob zapisu, shrani se)", o
     { namigi: [besedilo] },
   );
 });
+
+test("Zvezek: Preveri črkovanje (ideja 48): napačna beseda rdeče podčrtana s popravkom; ko jo učenec popravi ali zbriše, oznaka izgine", opts, async () => {
+  const odgovor = { popravki: [{ n: 2, popravek: "enačba" }] };
+  const drugi = { popravki: [{ n: 3, popravek: "šola" }] };
+  await withServer(
+    [],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Črkovanje", predloga: "crte" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        // dve »besedi« iz črk (lok na črko), med njima presledek
+        const crka = (x, y) => Array.from({ length: 9 }, (_, k) => [x + k * 1.2, y - 14 * Math.abs(Math.cos((Math.PI * k) / 8))]);
+        // dve vrstici: »bese bese« in »bese«
+        for (const x of [100, 114, 128, 160, 174, 188, 202]) await poteza(p, crka(x, 208));
+        for (const x of [100, 114, 128]) await poteza(p, crka(x, 238));
+        const preveri = async () => {
+          await p.locator('[data-orodje="laso"]').click();
+          await poteza(p, elipsa(155, 222, 90, 45));
+          await p.locator('.zv-izbor-okence [data-namen="crkovanje"]').click();
+        };
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "enačba") }).waitFor({ timeout: 15000 });
+        assert.equal(odgovor.besed, 3, "tri besede na sliki");
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "enačba");
+        // oznaka ni del strani: na strežniku ni predmeta
+        assert.equal((await streznik(p, a.sid, z.id)).strani[0].vsebina.predmeti?.length || 0, 0);
+        await posnetek(p, "78-crkovanje");
+        // učenec besedo popravi z novo potezo (strešica nad besedo): oznaka izgine
+        await p.locator('[data-orodje="pero"]').click();
+        await poteza(p, [[176, 186], [180, 190], [184, 186]], { id: 8 });
+        await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.crkovanje === "");
+        // nova poteza drugje (pod vrsticami) oznake ne pobriše; zbrisana beseda jo
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "šola") }).waitFor({ timeout: 15000 });
+        await p.locator('[data-orodje="pero"]').click();
+        await poteza(p, [[300, 320], [340, 320]], { id: 10 });
+        await p.waitForTimeout(200);
+        assert.equal(drugi.besed, 3, "strešica je del besede, ne svoja beseda");
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "šola");
+        await p.locator('[data-orodje="radirka"]').click();
+        await poteza(p, Array.from({ length: 24 }, (_, k) => [95 + k * 2, 230]), { id: 9 });
+        await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.crkovanje === "");
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    },
+    { crkovanja: [odgovor, drugi] },
+  );
+});
+
 
 test("Zvezek: Vprašaj inštruktorja (funkcija 10): izrez gre v klepet kot slika z vpisanim vprašanjem, »Nazaj« vrne na isto stran", opts, async () => {
   await withServer([], async ({ base, signup }) => {

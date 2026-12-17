@@ -318,6 +318,44 @@ test("namig v robu: Haiku skozi mejo porabe, omejitev na minuto, le odprt Zvezek
   );
 });
 
+test("preveri črkovanje (ideja 48): število besed obvezno, popravki z oštevilčenimi besedami, strošek zapisan, skupna omejitev", async () => {
+  const klici = [];
+  const zvezekCrkovanjeFn = async (o) => {
+    klici.push(o);
+    if (klici.length === 2) return { popravki: null, usage: { input_tokens: 900, output_tokens: 5 }, model: "claude-haiku-5-5" };
+    if (klici.length === 3) return { popravki: [], usage: { input_tokens: 900, output_tokens: 5 }, model: "claude-haiku-5-5" };
+    return { popravki: [{ n: 2, popravek: "enačba" }], usage: { input_tokens: 1500, output_tokens: 20 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const pot = `/api/students/${a.sid}/zvezek/crkovanje`;
+      const slika = "data:image/png;base64,iVBORw0KGgo=";
+      for (const besed of [undefined, 0, 81, 2.5, "3"]) assert.equal((await a.c(pot, { method: "POST", body: { image: slika, besed } })).status, 400, String(besed));
+      assert.equal((await a.c(pot, { method: "POST", body: { image: "ni slika", besed: 3 } })).status, 400);
+      assert.equal(klici.length, 0);
+      let r = await a.c(pot, { method: "POST", body: { image: slika, besed: 3 } });
+      assert.equal(r.status, 200);
+      assert.deepEqual(r.body, { popravki: [{ n: 2, popravek: "enačba" }] });
+      assert.equal(klici[0].besed, 3);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-crkovanje'").get().n, 1, "strošek je zapisan");
+      r = await a.c(pot, { method: "POST", body: { image: slika, besed: 3 } });
+      assert.deepEqual(r.body, { popravki: null, code: "neberljivo" });
+      r = await a.c(pot, { method: "POST", body: { image: slika, besed: 3 } });
+      assert.deepEqual(r.body, { popravki: [] }, "brez napak");
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-crkovanje'").get().n, 3, "vsak klic se šteje");
+      // skupaj z namigi in skicami največ 6 v minuti
+      for (let k = 0; k < 3; k++) assert.equal((await a.c(pot, { method: "POST", body: { image: slika, besed: 1 } })).status, 200);
+      r = await a.c(`/api/students/${a.sid}/zvezek/namig`, { method: "POST", body: { image: slika } });
+      assert.equal(r.status, 429);
+      const b = await signup(B);
+      assert.equal((await b.c(`/api/students/${b.sid}/zvezek/crkovanje`, { method: "POST", body: { image: slika, besed: 1 } })).status, 404);
+    },
+    { zvezekCrkovanjeFn },
+  );
+});
+
 test("preveri skico: funkcija in lastnosti obvezni, ocena prav/narobe, strošek zapisan, skupna omejitev z namigom", async () => {
   const klici = [];
   const zvezekSkicaFn = async (o) => {

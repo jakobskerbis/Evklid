@@ -26,6 +26,7 @@
 //   DELETE /api/students/:id/zvezek/kos/zvezki/:zid | kos/strani/:sid | kos → { ok } (za vedno)
 //   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/skica { image, jezik, vnos, lastnosti }  → { ocena, opis } ali { ocena: null, code }
+//   POST   /api/students/:id/zvezek/crkovanje { image, besed }             → { popravki: [{ n, popravek }] } ali { popravki: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/prepis { zid, sid, razlicica, image }   → { besedilo, razlicica } ali { besedilo: null, code }
 //   GET    /api/students/:id/zvezek/:zid/prepisi                            → { prepisi: [{ sid, razlicica, besedilo }] }
 //   GET    /api/account/zvezek-iskanje                    → { profili: [{ id, ime, pod15, dovoljeno }] } (stikalo starša)
@@ -66,7 +67,7 @@
 import express from "express";
 import { seal, unseal } from "./varnost/crypto-polje.js";
 import { emailList } from "./accounts/pilot-meja.js";
-import { namigZvezka, skicaZvezka, prepisStraniZvezka, OCR_MODEL } from "./instruktor/claude.js";
+import { namigZvezka, skicaZvezka, prepisStraniZvezka, crkovanjeZvezka, OCR_MODEL } from "./instruktor/claude.js";
 import { imageCallReserveUsd } from "./poraba/meje-ai.js";
 import { temaNaloge, podobnaNaloga, TEMA } from "./zvezek-vaja.js";
 import { VOICE_AGE } from "./orodja/ustno-api.js";
@@ -336,9 +337,11 @@ const idTelesa = (v) => (Number.isSafeInteger(v) && v > 0 ? v : typeof v === "st
 
 // Namig v robu (ideja 3): največ NAMIG_MAX namigov v minuti na profil (odjemalec ga sproži le z gumbom).
 const NAMIG_MAX = 6;
+// Preveri črkovanje (ideja 48): največ toliko besed v enem izboru (odjemalec jih oštevilči na sliki)
+export const MAX_BESED_CRKOVANJA = 80;
 // Prepis rokopisa za iskanje (ideja 15): odjemalec ga zahteva sam za spremenjene strani, največ PREPIS_MAX v minuti.
 const PREPIS_MAX = 12;
-export function mountZvezek(app, store, { loadStudent, usage = null, accounts = null, namigFn = namigZvezka, skicaFn = skicaZvezka, prepisFn = prepisStraniZvezka }) {
+export function mountZvezek(app, store, { loadStudent, usage = null, accounts = null, namigFn = namigZvezka, skicaFn = skicaZvezka, prepisFn = prepisStraniZvezka, crkovanjeFn = crkovanjeZvezka }) {
   const db = store.db;
   db.exec(`
     -- Zvezek (server/zvezek.js): naslov in vsebina strani šifrirana (seal), izbris profila pobriše vse (CASCADE).
@@ -637,6 +640,22 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       izvedi: async (slika) => {
         const out = await namigFn(slika);
         return { ...out, odgovor: out.text ? { namig: out.text } : null };
+      },
+    }),
+  );
+  // Preveri črkovanje (ideja 48, j 4. 12. 2026, kartica »Na zahtevo z lasom (AI)«): slika izbora z oštevilčenimi besedami
+  // → napačno črkovane besede s popravkom (Haiku, claude.js crkovanjeZvezka); skupna omejitev z namigom in skico, en klic
+  // na izbor, v meji porabe AI učenca.
+  r.post("/crkovanje", (req, res) =>
+    klicAi(req, res, {
+      kind: "zvezek-crkovanje",
+      prazno: { popravki: null },
+      izhod: 400,
+      napakaAi: "Preverjanje črkovanja trenutno ni na voljo.",
+      preveri: (b) => (Number.isInteger(b.besed) && b.besed >= 1 && b.besed <= MAX_BESED_CRKOVANJA ? null : "Izbor nima besed ali jih ima preveč."),
+      izvedi: async (slika) => {
+        const out = await crkovanjeFn({ ...slika, besed: req.body.besed });
+        return { ...out, odgovor: out.popravki ? { popravki: out.popravki } : null };
       },
     }),
   );

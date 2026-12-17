@@ -17,7 +17,7 @@ export const quiet = { error() {}, warn() {}, info() {}, log() {} };
 export const YEAR = new Date().getFullYear();
 export const A = "zvezek@primer.si";
 export const POSNETKI = process.env.ZVEZEK_POSNETKI || ""; // mapa za posnetke (ročni pregled), prazno = brez
-export async function withServer(prepisi, fn, { namigi = [], skice = [], rokopisi = [] } = {}) {
+export async function withServer(prepisi, fn, { namigi = [], skice = [], rokopisi = [], crkovanja = [] } = {}) {
   const prej = [process.env.EVKLID_ZVEZEK_EMAILS, process.env.EVKLID_DATA_KEY];
   process.env.EVKLID_ZVEZEK_EMAILS = A;
   process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
@@ -42,7 +42,14 @@ export async function withServer(prepisi, fn, { namigi = [], skice = [], rokopis
     strani.push({ dolzina: imageBase64.length, mediaType, slika: imageBase64 });
     return { text: rokopisi.length ? rokopisi.shift() : null, usage: null, model: "ponaredek" };
   };
-  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn, zvezekPrepisFn });
+  // Ponaredek preverjanja črkovanja: naslednji seznam popravkov; zapomni si število besed.
+  const zvezekCrkovanjeFn = async ({ besed, imageBase64 }) => {
+    if (POSNETKI) fs.writeFileSync(`${POSNETKI}/79-crkovanje-slika.png`, Buffer.from(imageBase64, "base64")); // slika za model (ročni pregled)
+    const o = crkovanja.length ? crkovanja.shift() : null;
+    if (o) o.besed = besed;
+    return { popravki: o?.popravki ?? null, usage: null, model: "ponaredek" };
+  };
+  const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn, zvezekPrepisFn, zvezekCrkovanjeFn });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   const signup = async (email) => {

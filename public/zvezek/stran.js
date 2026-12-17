@@ -11,13 +11,13 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
-import { zravnajRokopis } from "./zravnaj.js";
 import { mereStrani, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
-import { KARO, CRTE, crtaDelitve, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
 import { ustvariIzborPogona } from "./stran-izbor.js";
 import { ustvariPripomocke } from "./stran-pripomocki.js";
+import { ustvariCrkovanje } from "./stran-crkovanje.js";
 import { epapir, risiStran, risiPotezo, jePapirTemen, pozabiPot } from "./stran-risanje.js";
 export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez } from "./stran-risanje.js";
 
@@ -103,9 +103,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get ROB_KOTOMERA() { return ROB_KOTOMERA; }, get sestilo() { return sestilo; }, get sestiloEl() { return sestiloEl; },
     get sredinaKretnje() { return sredinaKretnje; }, get strani() { return strani; }, get stranPri() { return stranPri; }, get vSvet() { return vSvet; },
     get zapisi() { return zapisi; }, get skrita() { return skrita; }, get pokaziSvincnik() { return pokaziSvincnik; },
+    get oder() { return oder; }, get mere() { return mere; }, get cs() { return cs; }, get transformacija() { return transformacija; },
   };
-  const { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor } = ustvariIzborPogona(ur);
+  const { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor, izborZravnaj } = ustvariIzborPogona(ur);
   const { premakniRavnilo, koti, postaviRavnilo, pokaziKot } = ustvariPripomocke(ur);
+  const crk = ustvariCrkovanje(ur); // Preveri črkovanje (ideja 48): oznake le na zaslonu
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -311,6 +313,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     cs.setTransform(1, 0, 0, 1, 0, 0);
     cs.clearRect(0, 0, sveze.width, sveze.height);
     if (izbor && strani[izbor.i]) risiIzbor();
+    crk.risiCrkovanje();
     if (aktivna?.radirka && aktivna.zadnjaRadirka) {
       // krog radirke (njena velikost) pod pisalom
       const [x, y] = aktivna.zadnjaRadirka;
@@ -481,12 +484,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   const zgodovina = [];
   const naprej = [];
   function zapisi(v) {
+    crk.spremembaPotez();
     zgodovina.push(v);
     if (zgodovina.length > 200) zgodovina.shift();
     naprej.length = 0;
     obZgodovini();
   }
   function uporabi(v, nazaj) {
+    crk.spremembaPotez();
     prekliciVlek();
     const p = v.stran.poteze;
     const q = v.stran.predmeti;
@@ -1398,29 +1403,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       obIzbor(izbor);
       return spremenjenih;
     },
+    // Preveri črkovanje (ideja 48): oznake [{ poteze, popravek }] na strani i; prazen seznam ali null jih pobriše
+    oznaciCrkovanje: (i, oznake) => crk.oznaciCrkovanje(i, oznake),
     // Zravnaj rokopis (ideja 47): vrstice izbora vodoravno in na črto papirja; en korak zgodovine. Vrne število
     // spremenjenih potez (0: izbor je že raven).
-    izborZravnaj() {
-      const st = izbor && strani[izbor.i];
-      if (!st) return 0;
-      const [W, H] = mere(izbor.i);
-      const ostale = st.poteze.filter((s) => !izbor.poteze.includes(s));
-      const { nove, spremenjenih } = zravnajRokopis(izbor.poteze, { predloga: st.predloga, H, delitev: crtaDelitve(st.predloga, W), ostale });
-      if (!spremenjenih) return 0;
-      const zamenjane = [];
-      izbor.poteze.forEach((s, k) => {
-        const j = st.poteze.indexOf(s);
-        if (j >= 0 && nove[k] !== s) (st.poteze[j] = nove[k]), zamenjane.push([s, nove[k]]);
-      });
-      if (!zamenjane.length) return 0;
-      zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane });
-      const poteze = nove.filter((s) => st.poteze.includes(s));
-      izbor = poteze.length ? { i: izbor.i, poteze, okvir: okvirIzbora(poteze) } : null;
-      narisi();
-      obSpremembi(st);
-      obIzbor(izbor);
-      return zamenjane.length;
-    },
+    izborZravnaj: () => izborZravnaj(),
     izborPobarvaj(barva) {
       const st = izbor && strani[izbor.i];
       if (!st) return false;

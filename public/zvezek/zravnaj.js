@@ -92,9 +92,13 @@ function vrsta(s, b, h) {
 
 // Vrstice izbora. r: [{ s, b }] (b okvir v koordinatah po skupnem naklonu), h višina črke, delitev: x delitve strani
 // (stranski račun desno ni del vrstice levo) ali null. Vrne vrstice od zgoraj navzdol: [{ deli: [{ s, b, v }] }].
-export function vrsticeRokopisa(r, h, { delitev = null } = {}) {
+// pisano: dolga nizka poteza brez ravnila (pisana beseda v eni potezi) je črka, ne skica (preveri črkovanje, ideja 48)
+export function vrsticeRokopisa(r, h, { delitev = null, pisano = false } = {}) {
   // vrsta po izvirnem okvirju (b0): poševna črta skice po skupnem zasuku ni ploska
-  const deli = r.map((x) => ({ ...x, v: vrsta(x.s, x.b0 || x.b, h) }));
+  const deli = r.map((x) => {
+    const b = x.b0 || x.b, v = vrsta(x.s, b, h);
+    return { ...x, v: pisano && v === "skica" && !x.s.r && b.h > ZRAVNAJ.ploska * h && b.h <= 1.6 * h ? "znak" : v };
+  });
   const stran = (b) => (delitev != null && (b.x0 + b.x1) / 2 >= delitev ? 1 : 0);
   // ulomki: ploska črta z zapisom tik nad njo in tik pod njo (podčrtaj ali minus nima obeh)
   const vUlomku = new Set();
@@ -404,4 +408,67 @@ function besede(deli, prag) {
     desno = Math.max(desno, d.b.x1);
   }
   return out;
+}
+
+// Presledek med besedami v vrstici: med urejenimi presledki med deli (po x) največji preskok, ki loči tesne presledke
+// med črkami od širših med besedami (vsaj 1,6-krat večji in vsaj 0,35 višine črke); brez jasnega preskoka 0,55 višine.
+function pragBesed(deli, hv) {
+  const s = [...deli].sort((a, b) => a.b.x0 - b.b.x0);
+  // vrzeli med deli; vrzel med dvema širokima deloma (pisani besedi v eni potezi) ni merilo za razmik med črkami
+  const vrzeli = [];
+  let levi = null;
+  for (const d of s) {
+    if (levi && d.b.x0 > levi.b.x1 && (levi.b.w <= 1.5 * hv || d.b.w <= 1.5 * hv)) vrzeli.push(d.b.x0 - levi.b.x1);
+    if (!levi || d.b.x1 > levi.b.x1) levi = d;
+  }
+  vrzeli.sort((a, b) => a - b);
+  // prvi jasen skok med urejenimi vrzelmi (ne največji: presledek za vejico ali piko je širši od drugih med besedami);
+  // vrzel pod 0,45 višine črk je vedno v besedi (ena širša vrzel med črkami ne razbije besede)
+  for (let i = 0; i + 1 < vrzeli.length; i++) {
+    const [a, b] = [vrzeli[i], vrzeli[i + 1]];
+    if (b >= 0.45 * hv && b >= 1.6 * Math.max(a, 0.05 * hv)) return Math.max(0.4 * hv, Math.min(1.2 * hv, (a + b) / 2));
+  }
+  return 0.55 * hv;
+}
+
+// Besede izbora v bralnem vrstnem redu (ideja 48, preveri črkovanje): vrstice kot pri zravnavi (pisana beseda v eni
+// potezi je beseda, ne skica), v vrstici skupine potez s presledkom vsaj pragBesed. Le besede s črko (pike, črte in
+// skice same niso besede); vrstica s skico se preskoči. Vrne [{ x0, y0, x1, y1, poteze }].
+export function besedeRokopisa(poteze) {
+  const zapis = poteze.filter((s) => s.o === "pero" && s.pts?.length);
+  if (!zapis.length) return [];
+  const visine = zapis.map((s) => okvir(s.pts)).filter((b) => b.h > 2 && Math.max(b.w, b.h) < 120).map((b) => b.h);
+  const h = Math.max(6, kvartil(visine) || 16);
+  const out = [];
+  let vr = 0;
+  for (const v of vrsticeRokopisa(zapis.map((s) => ({ s, b0: okvir(s.pts), b: okvir(s.pts) })), h, { pisano: true })) {
+    vr++;
+    if (v.deli.some((d) => d.v === "skica")) continue;
+    const hv = Math.max(6, kvartil(v.deli.filter((d) => d.v === "znak").map((d) => d.b.h)));
+    for (const b of besede(v.deli, Math.max(4, pragBesed(v.deli, hv)))) {
+      if (!b.some((d) => d.v === "znak")) continue;
+      const o = unija(b.map((d) => d.b));
+      out.push({ x0: o.x0, y0: o.y0, x1: o.x1, y1: o.y1, poteze: b.map((d) => d.s), vr });
+    }
+  }
+  // strešica ali naglas, ki je ploska ali visoko nad črkami, začne svojo vrstico: pripne se besedi tik pod njo
+  // (popravek c → č je najpogostejši), sicer bi bila svoja »beseda« in številke besed bi se premaknile
+  // merilo je višina malih črk besede pod njo (mediana njenih potez), ne zgornji kvartil: enočrkovna beseda »v« ali »a«
+  // v vrstici nad njo ni strešica; strešica je sama v svoji vrstici
+  const vVrstici = (w) => out.filter((t) => t.vr === w.vr).length;
+  const xv = new Map(out.map((t) => [t, mediana(t.poteze.map((s) => okvir(s.pts).h))]));
+  const drobna = (w, x) => w.y1 - w.y0 < 0.5 * x && w.x1 - w.x0 < 1.2 * x;
+  for (const w of out.filter((w) => w.poteze.length <= 2 && vVrstici(w) === 1)) {
+    const sx = (w.x0 + w.x1) / 2;
+    let naj = null;
+    for (const t of out) {
+      const x = xv.get(t);
+      if (t !== w && drobna(w, x) && !drobna(t, x) && sx >= t.x0 - 0.2 * x && sx <= t.x1 + 0.2 * x && w.y1 <= t.y0 + 0.3 * x && t.y0 - w.y1 <= 0.8 * x && (!naj || t.y0 < naj.y0)) naj = t;
+    }
+    if (!naj) continue;
+    naj.poteze.push(...w.poteze);
+    (naj.x0 = Math.min(naj.x0, w.x0)), (naj.y0 = Math.min(naj.y0, w.y0)), (naj.x1 = Math.max(naj.x1, w.x1));
+    out.splice(out.indexOf(w), 1);
+  }
+  return out.map(({ vr, ...w }) => w);
 }

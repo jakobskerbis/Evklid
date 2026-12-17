@@ -3,6 +3,8 @@
 import { okvir } from "./poteza.js";
 import { DOTIK, zEksponenti, izbrane, okvirIzbora, premakni } from "./laso.js";
 import { vIzboru, premakniOznako } from "./oznake.js";
+import { crtaDelitve } from "./oblike.js";
+import { zravnajRokopis } from "./zravnaj.js";
 
 export function ustvariIzborPogona(ur) {
   // Laso: kratka sled je dotik (predmet pod njo se odpre za urejanje), daljša izbere poteze peresa v njej.
@@ -99,5 +101,28 @@ export function ustvariIzborPogona(ur) {
     ur.risiSvezo();
     ur.obIzbor(null);
   }
-  return { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor };
+  // Zravnaj rokopis (ideja 47): vrstice izbora vodoravno in na črto papirja; en korak zgodovine. Vrne število
+  // spremenjenih potez (0: izbor je že raven).
+  function izborZravnaj() {
+    const st = ur.izbor && ur.strani[ur.izbor.i];
+    if (!st) return 0;
+    const [W, H] = ur.mere(ur.izbor.i);
+    const ostale = st.poteze.filter((s) => !ur.izbor.poteze.includes(s));
+    const { nove, spremenjenih } = zravnajRokopis(ur.izbor.poteze, { predloga: st.predloga, H, delitev: crtaDelitve(st.predloga, W), ostale });
+    if (!spremenjenih) return 0;
+    const zamenjane = [];
+    ur.izbor.poteze.forEach((s, k) => {
+      const j = st.poteze.indexOf(s);
+      if (j >= 0 && nove[k] !== s) (st.poteze[j] = nove[k]), zamenjane.push([s, nove[k]]);
+    });
+    if (!zamenjane.length) return 0;
+    ur.zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane });
+    const poteze = nove.filter((s) => st.poteze.includes(s));
+    ur.izbor = poteze.length ? { i: ur.izbor.i, poteze, okvir: okvirIzbora(poteze) } : null;
+    ur.narisi();
+    ur.obSpremembi(st);
+    ur.obIzbor(ur.izbor);
+    return zamenjane.length;
+  }
+  return { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor, izborZravnaj };
 }
