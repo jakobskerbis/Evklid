@@ -81,11 +81,13 @@ theorem heron (t : Triangle ℝ P) :
   congr 1
   ring
 
-/-- Ploščina iz stranice in pripadajoče višine: S = a·v_a/2 = c·v_c/2, v_a = 2S/a (v je višina na osnovnico a).
+/-- Ploščina iz stranice in pripadajoče višine: S = a·v_a/2 = c·v_c/2, v_a = 2S/a (v je višina na osnovnico a; ker
+so oznake stranic poljubne, velja v = 2S/d za višino v na katero koli stranico d, tudi najdaljšo).
 obrazec: »p = \dfrac{a \cdot v_a}{2}«
 obrazec: »S = \dfrac{a \cdot v}{2}«
 obrazec: »S = \dfrac{c \cdot v_c}{2}«
-obrazec: »v_a = \dfrac{2S}{a}« -/
+obrazec: »v_a = \dfrac{2S}{a}«
+obrazec: »v = \frac{2S}{d}\ (d\ \text{najdaljša})« -/
 theorem ploscina_visina (t : Triangle ℝ P) :
     t.volume = dist (t.points 1) (t.points 2) * t.height 0 / 2 ∧
     t.volume = dist (t.points 0) (t.points 1) * t.height 2 / 2 ∧
