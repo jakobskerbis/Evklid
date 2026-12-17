@@ -2030,13 +2030,13 @@ export const DODATNE_MAT_SS12 = [
           } while (n > 600);
           const askA = r.next() < 0.7;
           const part = range(2, s - 1).find((p) => s % p === 0);
-          const ms = askA ? [[s * s, "Iz kvadrata moraš še koreniti: √(a²) = a."], [part, "Razcep ni dokončan – izpostavi največji kvadrat, ki deli število."]] : [[n / s, "Pod korenom ostane število, deljeno s kvadratom a², ne z a."], [s * k, "Pod korenom ostane le faktor, ki ni popoln kvadrat."]];
+          const ms = askA ? [[s * s, "Iz kvadrata moraš še koreniti: √(a²) = a za a ≥ 0."], [part, "Razcep ni dokončan – izpostavi največji kvadrat, ki deli število."]] : [[n / s, "Pod korenom ostane število, deljeno s kvadratom a², ne z a."], [s * k, "Pod korenom ostane le faktor, ki ni popoln kvadrat."]];
           return T({
             text: `Delno koreni $\\sqrt{${n}}$, tako da dobiš obliko $a\\sqrt{b}$, kjer je $b$ čim manjše naravno število. Koliko je $${askA ? "a" : "b"}$?`,
             answer: { ...num(askA ? s : k, null, null, ms), form: { expr: "a√(b)", vals: { a: s, b: k }, ask: askA ? "a" : "b" } },
             hint: `Poišči največji popolni kvadrat, ki deli $${n}$.`,
             data: { given: [`\\sqrt{${n}} = a\\sqrt{b}`], find: [askA ? "a" : "b"] },
-            formula: "\\sqrt{a^2 b} = a\\sqrt{b}",
+            formula: "\\sqrt{a^2 b} = a\\sqrt{b} \\quad (a \\ge 0)",
             solution: [`$${n} = ${s * s} \\cdot ${k}$`, `$\\sqrt{${n}} = \\sqrt{${s * s}} \\cdot \\sqrt{${k}} = ${s}\\sqrt{${k}}$`, `$${askA ? "a" : "b"} = ${askA ? s : k}$`],
           });
         }
@@ -2074,7 +2074,7 @@ export const DODATNE_MAT_SS12 = [
           answer: { ...num(K, null, null, [[sum(cs), "Vsak koren najprej delno koreni – pred koren pride tudi faktor."], [sum(ms.map((m, i) => m * m * cs[i])), "Iz kvadrata pod korenom pride pred koren njegov koren, ne kvadrat."]]), form: { expr: `K√(${k})`, vals: { K }, ask: "K" } },
           hint: `Vsak koren delno koreni, da dobiš $\\sqrt{${k}}$, nato seštej podobne člene.`,
           data: { given: [`${E} = K\\sqrt{${k}}`], find: ["K"] },
-          formula: ["\\sqrt{a^2 b} = a\\sqrt{b}", "m\\sqrt{b} + n\\sqrt{b} = (m + n)\\sqrt{b}"],
+          formula: ["\\sqrt{a^2 b} = a\\sqrt{b} \\quad (a \\ge 0)", "m\\sqrt{b} + n\\sqrt{b} = (m + n)\\sqrt{b}"],
           solution: [ms.map((m) => `$\\sqrt{${k * m * m}} = ${m === 1 ? "" : m}\\sqrt{${k}}$`).join(", "), `$${E} = (${ms.map((m, i) => `${i ? (cs[i] < 0 ? " - " : " + ") : cs[i] < 0 ? "-" : ""}${Math.abs(cs[i]) === 1 ? "" : `${Math.abs(cs[i])} \\cdot `}${m}`).join("")})\\sqrt{${k}}$`, `$= ${K === 1 ? "" : K === -1 ? "-" : K}\\sqrt{${k}}$, torej $K = ${K}$`],
         });
       }

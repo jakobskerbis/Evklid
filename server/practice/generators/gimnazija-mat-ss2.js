@@ -163,7 +163,7 @@ const KORENI = {
           answer: num(v, null, ms.filter(Boolean)),
           hint: `Poišči ${n === 3 ? "največji popolni kub" : "največjo četrto potenco naravnega števila"}, ki deli $${N}$.`,
           data: { given: [`${rt(n, N)} = a${rt(n, "b")}`], find: [askA ? "a" : "b"] },
-          formula: "\\sqrt[n]{a^n b} = a\\sqrt[n]{b}",
+          formula: "\\sqrt[n]{a^n b} = a\\sqrt[n]{b} \\quad (a, b \\ge 0)",
           solution: L(`$${N} = ${a ** n} \\cdot ${b} = ${a}^{${n}} \\cdot ${b}$`, `$${rt(n, N)} = ${rt(n, a ** n)} \\cdot ${rt(n, b)} = ${a}${rt(n, b)}$`, `$${askA ? "a" : "b"} = ${v}$`),
         };
       }
