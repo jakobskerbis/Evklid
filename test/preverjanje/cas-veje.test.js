@@ -30,8 +30,8 @@ test("AUDIT-209: negativna osnova z racionalnim eksponentom je v ℝ realni kore
     assert.equal(r.ok, false, `${izraz} ni ${trditev}`);
     assert.match(r.why, /ni definiran/);
   }
-  // brez območja √(−4) = 2i ni napaka (lahko je ℂ), napačna kompleksna vrednost pa je
-  assert.equal(await ok("value", ["sqrt(-4)", "2i"]), null);
+  // brez območja je √(−4) = 2i glavna vrednost v ℂ (trditev z i), napačna kompleksna vrednost pa je napaka
+  assert.equal(await ok("value", ["sqrt(-4)", "2i"]), true);
   assert.equal(await ok("value", ["sqrt(-4)", "3i"]), false);
   // kompleksno: imaginarna enota v zapisu ali območje C ohrani glavno vejo
   assert.equal(await ok("value", ["(-8)^(1/3)", "1 + sqrt(3)*i", "C"]), true);
@@ -44,6 +44,42 @@ test("AUDIT-209: negativna osnova z racionalnim eksponentom je v ℝ realni kore
   assert.equal(await ok("equal", ["(-8)^(1/3)", "-2"]), true);
   assert.equal(await ok("equal", ["(-4)^(1/2)", "2"]), false);
   assert.equal(await ok("equal", ["sqrt(-4)", "2*i"]), true);
+});
+
+test("AUDIT-209, pregled PR #1533: imaginarna enota na razčlenjenem izrazu, glavna vrednost brez sodbe", { skip }, async () => {
+  // »2i« (i takoj za števko) je imaginarna enota v izrazu in v trditvi
+  assert.equal(await ok("equal", ["sqrt(-4)", "2i"]), true);
+  assert.equal(await ok("equal", ["(4+sqrt(-36))/2", "2+3i"]), true);
+  assert.equal(await ok("equal", ["sqrt(-9)", "3i"]), true);
+  assert.equal(await ok("equal", ["sqrt(-4)", "3i"]), false);
+  assert.equal(await ok("value", ["(3i)^2+sqrt(-4)^2", "-13"]), true);
+  assert.equal(await ok("value", ["(3i)^2+sqrt(-4)^2", "13"]), false);
+  assert.equal(await ok("value", ["2i*sqrt(-1)", "-2"]), true);
+  assert.equal(await ok("value", ["2i", "sqrt(-4)"]), true);
+  assert.equal(await ok("value", ["sqrt(-36)", "6i"]), true);
+  assert.equal(await ok("value", ["(4+sqrt(-36))/2", "2+3i"]), true);
+  // trditev z i, izraz brez i (MAT-SS-2/kompleksna-stevila.md, RACUN)
+  assert.equal(await ok("value", ["(4+sqrt(-36))/2", "2+3*I"]), true);
+  assert.equal(await ok("value", ["(4+sqrt(-36))/2", "2-3*I"]), false);
+  // v ℝ nedefiniran izraz, glavna vrednost enaka trditvi brez i: brez sodbe; drugačna tudi v ℂ: napačno
+  for (const [op, izraz, trditev] of [
+    ["value", "sqrt(-4)*sqrt(-9)", "-6"], ["value", "sqrt(-1)^2", "-1"], ["equal", "sqrt(-4)*sqrt(-9)", "-6"],
+    ["value", "(2+sqrt(-9))*(2-sqrt(-9))", "13"], ["value", "-6", "sqrt(-4)*sqrt(-9)"],
+  ]) assert.equal(await ok(op, [izraz, trditev]), null, `${op} ${izraz} | ${trditev}`);
+  assert.equal(await ok("value", ["sqrt(-4)*sqrt(-9)", "6"]), false);
+  assert.equal(await ok("value", ["sqrt(-1)^2", "1"]), false);
+  assert.equal(await ok("equal", ["sqrt(-4)*sqrt(-9)", "6"]), false);
+  // z območjem ℝ nedefinirano, z območjem ℂ glavna vrednost
+  assert.equal(await ok("value", ["sqrt(-4)*sqrt(-9)", "-6", "R"]), false);
+  assert.equal(await ok("value", ["sqrt(-4)*sqrt(-9)", "-6", "C"]), true);
+  // izraz, definiran v ℝ (lih koren): realna vrednost je odgovor, glavna kompleksna vrednost ni (tudi pri »equal«)
+  assert.equal(await ok("value", ["(-1)^(1/3)", "1/2+sqrt(3)/2*i"]), false);
+  assert.equal(await ok("value", ["(-1)^(1/3)", "1/2+sqrt(3)/2*i", "C"]), true);
+  assert.equal(await ok("equal", ["(-8)^(1/3)", "1+sqrt(3)*i"]), false);
+  // negativna osnova šele po izračunu (v zapisu ni »-«)
+  assert.equal(await ok("value", ["cos(pi)^(1/3)", "-1"]), true);
+  assert.equal(await ok("value", ["cos(pi)^(1/3)", "1/2+sqrt(3)/2*i"]), false);
+  assert.equal((await casCheck("value", ["sqrt(cos(pi))", "1"])).ok, false);
 });
 
 test("AUDIT-210: arccot ima zalogo vrednosti (0, π)", { skip }, async () => {

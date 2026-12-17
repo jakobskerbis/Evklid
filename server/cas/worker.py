@@ -732,19 +732,25 @@ def solve_system(eqs, vs, claim_text, names):
 
 def op_equal(a, b, *rest):
     ea, eb = parse(a), parse(b)
-    if not isinstance(ea, sp.MatrixBase) and not isinstance(eb, sp.MatrixBase) and not _kompleksno("", a, b):
-        # AUDIT-209: (-8)^(1/3) = -2 v ℝ (skener primerja točne račune z »equal«); nedefiniran izraz ni enak definiranemu
-        nedef = []
-        for i, (t, ex) in enumerate(((a, ea), (b, eb))):
+    if not isinstance(ea, sp.MatrixBase) and not isinstance(eb, sp.MatrixBase):
+        # AUDIT-209: (-8)^(1/3) = -2 v ℝ (skener primerja točne račune z »equal«). Stran z imaginarno enoto ostane v ℂ;
+        # stran, ki v ℝ ni definirana, primerjamo z glavno vrednostjo (enotna-semantika.md § 1.1)
+        strani, nedef, kompleks = [], False, False
+        for t, ex in ((a, ea), (b, eb)):
             try:
-                ex = realno(t, ex)
+                ex, c = _v_r(t, ex)
+                kompleks = kompleks or c
             except NiVR:
-                nedef.append(i)
-            ea, eb = (ex, eb) if i == 0 else (ea, ex)
-        if len(nedef) == 2:
-            raise Unsure("izraz v ℝ ni definiran")
+                nedef = True
+            strani.append(ex)
+        ea, eb = strani
         if nedef:
-            return False, "izraz v ℝ ni definiran"
+            r = is_zero(ea - eb)
+            if r is False:
+                return False, "izraz v ℝ ni definiran"
+            if r and kompleks:
+                return True, ""
+            raise Unsure("v ℝ ni definirano; v ℂ je to glavna vrednost")
     r = is_zero(ea - eb)
     if r is None:
         raise Unsure("enakosti ne znam potrditi")
@@ -860,20 +866,38 @@ def rounded_operands_ok(e, expr, claimed):
 # AUDIT-209: potenca z negativno osnovo v ℝ (šolski pomen). SymPy vzame glavno kompleksno vejo ((-8)^(1/3) = 1 + √3·i);
 # v ℝ je pri okrajšanem eksponentu p/q z lihim q to realni koren (−2), pri sodem q ali iracionalnem eksponentu potenca ni
 # definirana. Eksponent beremo točno (decimalka je ulomek svojega zapisa), nikoli s toleranco: (-1)^(1/10^13) in
-# (-1)^(333333333333/10^12) nista definirana. Kompleksno ostane, kadar je v zapisu imaginarna enota ali območje »C«.
+# (-1)^(333333333333/10^12) nista definirana. Kompleksno ostane, kadar je v razčlenjenem izrazu imaginarna enota (»2i«,
+# »3*I«; pregled PR #1533: ne iščemo je v besedilu) ali območje »C«. Pravilo je v docs/preverjanje/enotna-semantika.md § 1.1.
 class NiVR(Exception):
     pass
 
 
 OBMOCJA = {"": None, "R": False, "ℝ": False, "C": True, "ℂ": True}
-IMAG = re.compile(r"(?<![A-Za-z0-9])[iI](?![A-Za-z0-9])")
+POTENCA = re.compile(r"\^|\*\*|sqrt|root|cbrt")
 
 
-def _kompleksno(obmocje, *besedila):
+def _obmocje(obmocje):
     o = obmocje.strip()
     if o not in OBMOCJA:
         raise Unsure("območje je R ali C")
-    return OBMOCJA[o] if OBMOCJA[o] is not None else any(IMAG.search(clean(t)) for t in besedila)
+    return OBMOCJA[o]
+
+
+def _negativna_osnova(e):
+    """Ali ima izračunan izraz imaginarno enoto ali potenco negativnega števila z necelim eksponentom (cos(π)^(1/3))."""
+    try:
+        return e.has(sp.I) or any(p.base.is_number and p.base.is_extended_negative and p.exp.is_integer is not True
+                                  for p in e.atoms(sp.Pow))
+    except Exception:
+        return False
+
+
+def _ima_i(text):
+    """Ali je v razčlenjenem (neizračunanem) zapisu imaginarna enota; √(−4) je nima, »2i« in »2+3*I« jo imata."""
+    try:
+        return parse(text, evaluate=False).has(sp.I)
+    except Exception:
+        return False
 
 
 def _realna_potenca(b, x):
@@ -902,32 +926,54 @@ def _realno(e, zamenjave):
     return e.func(*args)
 
 
-def realno(text, e):
-    """Izraz e (parse(text)) z realnimi potencami negativnih osnov; e, kadar jih ni. NiVR: v ℝ ni definiran."""
+def _v_r(text, e, i_je_c=True):
+    """(vrednost, kompleksno): izraz e (parse(text)) z realnimi potencami negativnih osnov; kompleksno = True in e
+    nespremenjen, kadar je v zapisu imaginarna enota (i_je_c). NiVR: v ℝ ni definiran."""
     t = clean(text)
-    if "-" not in t or not re.search(r"\^|\*\*|sqrt|root|cbrt", t):
-        return e
+    # hitri izhod: brez »-« v zapisu in brez negativne osnove ali i v izračunanem izrazu ni česa popraviti
+    if "-" not in t and not _negativna_osnova(e):
+        return e, False
+    try:
+        u = parse(text, evaluate=False)
+    except Exception:
+        return e, False
+    if i_je_c and u.has(sp.I):
+        return e, True
+    if not POTENCA.search(t):
+        return e, False
     zamenjave = []
     try:
-        r = _realno(parse(text, evaluate=False), zamenjave)
+        r = _realno(u, zamenjave)
     except (NiVR, Unsure):
         raise
     except Exception:
-        return e
-    return r if zamenjave else e
+        return e, False
+    return (r if zamenjave else e), False
+
+
+def realno(text, e):
+    """Izraz e (parse(text)) z realnimi potencami negativnih osnov; e, kadar jih ni ali je v zapisu i. NiVR: ni v ℝ."""
+    return _v_r(text, e)[0]
 
 
 def op_value(expr, claimed, obmocje=""):
     e = parse(expr)
-    realna = not _kompleksno(obmocje, expr)
-    if realna and not isinstance(e, sp.MatrixBase):
+    o = _obmocje(obmocje)
+    kompleks = o is True
+    if not kompleks and not isinstance(e, sp.MatrixBase):
         try:
-            e = realno(expr, e)
+            e, kompleks = _v_r(expr, e, i_je_c=o is None)
         except NiVR:
-            c = parse(claimed)
-            # v ℂ je lahko glavna vrednost (√(−4) = 2i): brez območja ne vemo, v kateri množici računa
-            if c.has(sp.I) and not obmocje.strip() and same_value(e, claimed) is True:
-                raise Unsure("v ℝ ni definirano; v ℂ je to glavna vrednost")
+            # brez območja ne vemo, ali računa v ℂ: glavna vrednost z i v trditvi (√(−4) = 2i) je pravilna, ista
+            # vrednost brez i (√(−4)·√(−9) = −6) ostane brez sodbe, drugačna vrednost je napačna tudi v ℂ
+            if o is None:
+                nacin = _nacin[0]
+                r = same_value(e, claimed)
+                if r is True and _ima_i(claimed):
+                    return True, ""
+                if r is not False:
+                    raise Unsure("v ℝ ni definirano; v ℂ je to glavna vrednost")
+                _nacin[0] = nacin  # sodba »ni definiran« ne sloni na številski primerjavi
             return False, "izraz v ℝ ni definiran"
     if isinstance(e, sp.MatrixBase) or clean(claimed).startswith("Matrix"):
         c = parse(claimed)
@@ -937,11 +983,22 @@ def op_value(expr, claimed, obmocje=""):
         return r, "" if r else f"pravilno je {sp.sstr(e)}"
     if e.free_symbols:
         raise Unsure("izraz ima neznanke")
-    ok = same_value(e, claimed, realna=realna)
+    ok = same_value(e, claimed, realna=not kompleks)
     # Zaokroženi vmesni rezultati samo v mejah SLACK_MAX_REL in EXCESS_MAX_REL; zunaj njih ostane stroga sodba.
     if ok is not True and rounded_operands_ok(e, expr, claimed):
         oslabi("numeric")
         ok = True
+    if ok is False and o is None and not kompleks:
+        # trditev, ki v ℝ ni definirana (−6 | √(−4)·√(−9)): kot pri »equal« glavna vrednost
+        try:
+            _v_r(claimed, parse(claimed))
+        except NiVR:
+            nacin = _nacin[0]
+            if same_value(e, claimed) is not False:
+                raise Unsure("trditev v ℝ ni definirana; v ℂ je to glavna vrednost")
+            _nacin[0] = nacin
+        except Exception:
+            pass  # trditev, ki je ne razčlenimo drugače, ostane pri sodbi same_value
     if ok is None:
         raise Unsure("vrednosti ne znam primerjati")
     return ok, "" if ok else f"pravilno je {sp.sstr(sp.nsimplify(e) if e.is_Float else e)} ≈ {complex(sp.N(e)).real:.6g}"
