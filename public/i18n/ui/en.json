@@ -4539,6 +4539,8 @@
   "pay.yearPerMonth": "≈ {price} / month (10 months)",
   "pay.secureCancel": "Payment is processed securely by Stripe. You can cancel your subscription at any time.",
   "pay.trialKept": "The rest of your trial is kept: the first payment is only taken after it ends.",
+  "pay.trialNotKept": "Your trial ends soon, so it is not carried over to the subscription: the first payment is taken right away. To use the whole trial, subscribe after it ends.",
+  "pay.trialChanged": "Your trial ends soon, so it is no longer carried over to the subscription: the first payment is taken right away. To continue anyway, click again.",
   "pay.pricesDraft": "Prices in local currency are a draft (development version).",
   "block.daily": "Today's tutor questions are used up ({n} per day). You'll get them again tomorrow. Until then, you can practise as much as you like in Practice.",
   "block.creditOut": "The tutor is unavailable for a few minutes (the AI credit has run out). Practice and topic explanations keep working.",

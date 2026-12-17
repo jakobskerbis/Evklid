@@ -3578,6 +3578,8 @@ export default {
   "pay.yearPerMonth": "≈ {price} / mesec (10 mesecev)",
   "pay.secureCancel": "Plačilo poteka varno prek Stripe. Naročnino lahko kadar koli prekličeš.",
   "pay.trialKept": "Preostanek preizkusa se ohrani: prvo plačilo bo šele po njegovem koncu.",
+  "pay.trialNotKept": "Preizkus se kmalu izteče, zato se ne prenese v naročnino: prvo plačilo bo takoj. Če želiš izkoristiti ves preizkus, se naroči po njegovem koncu.",
+  "pay.trialChanged": "Preizkus se bo kmalu iztekel, zato se ne prenese več v naročnino: prvo plačilo bo takoj. Če vseeno želiš nadaljevati, klikni še enkrat.",
   "pay.pricesDraft": "Cene v lokalni valuti so predlog (razvojna različica).",
   // Inštruktor ne odgovori (server/poraba/usage.js BLOCK_TEXT, isto besedilo): odjemalec pokaže ključ iz odgovora 429.
   "block.daily": "Današnja vprašanja za inštruktorja so porabljena ({n} na dan). Jutri jih spet dobiš. Do takrat lahko neomejeno vadiš v Vadnici.",
