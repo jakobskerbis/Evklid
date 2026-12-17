@@ -91,6 +91,20 @@ test("citati Leana: »obrazec:« je dokazan, »iz:« je definicija, presledki ni
   assert.deepEqual([...definicije], ["n=\\dfrac{m}{M}"]);
 });
 
+test("citati Leana: »pogoj:« označi obrazec, dokazan le s pogojem; izrek brez pogoja ga odznači", () => {
+  const src = [
+    "/-- obrazec: »\\sqrt{a^2} = a«",
+    "obrazec: »x = y«",
+    "pogoj: »a \\ge 0« -/",
+    "theorem t1 : True := trivial",
+    "/-- obrazec: »x = y« -/",
+    "theorem t2 : True := trivial",
+  ].join("\n");
+  const { dokazani, sPogojem } = citatiIzLeana(src);
+  assert.deepEqual([...dokazani].sort(), ["\\sqrt{a^2}=a", "x=y"]);
+  assert.deepEqual([...sPogojem], ["\\sqrt{a^2}=a"]);
+});
+
 test("citati Leana: komentar, docstring brez izreka in »iz:« brez »obrazec:« ne štejejo", () => {
   const src = [
     "/-! obrazec: »p = -\\dfrac{b}{2a}« -/",

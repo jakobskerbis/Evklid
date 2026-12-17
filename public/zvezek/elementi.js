@@ -3,7 +3,7 @@
 // Vstavijo se na sredino vidnega dela strani kot izbor (stran.js vstavi), ki ga učenec premakne ali poveča z lasom.
 // Poteze so v točkah strani; levi zgornji kot točk elementa je v (0, 0).
 import { KARO } from "./oblike.js";
-import { vZapis, izZapisa } from "./poteza.js";
+import { vZapis, izZapisa, MAX_W, MAX_H } from "./poteza.js";
 import { okvirIzbora } from "./laso.js";
 
 const K = KARO;
@@ -79,7 +79,15 @@ export function vIzhodisce(poteze) {
   });
 }
 // izbor z lasom → vsebina elementa za strežnik (trakovi niso del risbe)
-export const zapisElementa = (poteze) => ({ v: 1, poteze: vIzhodisce(poteze.filter((s) => s.o !== "trak")).map(vZapis) });
+// Element je največ velikosti največje strani (brez table): večja risba s table (ideja 44) se pomanjša, ne obreže.
+export function zapisElementa(poteze) {
+  let p = vIzhodisce(poteze.filter((s) => s.o !== "trak"));
+  let w = 0, h = 0;
+  for (const s of p) for (const [x, y] of s.pts) (w = Math.max(w, x)), (h = Math.max(h, y));
+  const f = Math.min(1, MAX_W / Math.max(1, w), MAX_H / Math.max(1, h));
+  if (f < 1) p = p.map((s) => ({ ...s, pts: s.pts.map(([x, y, ...r]) => [x * f, y * f, ...r]) }));
+  return { v: 1, poteze: p.map((s) => vZapis(s)) };
+}
 export const potezeElementa = (vsebina) => (vsebina?.poteze || []).map(izZapisa);
 export const potezeVgrajenega = (k) => vIzhodisce(VGRAJENI[k]?.() || []);
 

@@ -1178,7 +1178,7 @@ function fitTex(fit, comma) {
 // Kotne funkcije grafa v stopinjah → zapis, ki v znanstvenem kalkulatorju (integrali in odvodi so tam vedno v
 // radianih) pomeni isto: sin(x) → sin((x)°), arcsin(x) → (arcsin(x)·180/π). Le zapis z oklepaji; »sin x« brez
 // oklepaja, »°« ali sopomenke, ki jih ne poznamo, vrnejo null (gumba »Uporabi v računu« takrat ni).
-const DEG_FN = /(?<![A-Za-z])(arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg|sin|cos|tan|cot|sec|csc|tg|ctg)(?![A-Za-z])/;
+const DEG_FN = /(?<![A-Za-z])(arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg|arcctg|sin|cos|tan|cot|sec|csc|tg|ctg)(?![A-Za-z])/;
 const DEG_INV = /^(?:arc|a)/;
 export function degreesToCalc(text) {
   const s = String(text ?? "");

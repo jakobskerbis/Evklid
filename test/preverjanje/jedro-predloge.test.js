@@ -97,7 +97,7 @@ test("veriga v odgovoru: pravo število po napačnem obrazcu ni »pravilno«", (
   // vmesni račun z drugo vrednostjo: veriga ni dosledna
   assert.equal(sodbaBesedila("Izračunaj prostornino stožca s polmerom osnovne ploskve 3 cm in višino 4 cm.", "V = π · 9 · 4 = 12π cm^3"), null);
   assert.equal(verigaOdgovora("V = 1/3 · π · 9 · 4 = 12π cm^3"), "V = 12π cm^3");
-  assert.equal(verigaOdgovora("5/8 · 4/7 = 20/56 = 5/14"), "5/14");
+  assert.equal(verigaOdgovora("3/8 · 2/7 = 6/56 = 3/28"), "3/28");
   assert.equal(verigaOdgovora("P = 4/3 π r^3 = 36π cm^2"), null);
   // seznam rešitev in en »=« nista veriga
   assert.equal(verigaOdgovora("x = 2 ali x = 3"), "x = 2 ali x = 3");
