@@ -4535,6 +4535,8 @@
   "pay.yearPerMonth": "≈ {price} / hónap (10 hónap)",
   "pay.secureCancel": "A fizetés biztonságosan, a Stripe szolgáltatáson keresztül történik. Az előfizetést bármikor lemondhatod.",
   "pay.trialKept": "A próbaidőszak hátralévő része megmarad: az első fizetés csak annak végén történik.",
+  "pay.trialNotKept": "A próbaidőszak hamarosan lejár, ezért nem kerül át az előfizetésbe: az első fizetés azonnal történik. Ha a teljes próbaidőszakot ki szeretnéd használni, a lejárta után fizess elő.",
+  "pay.trialChanged": "A próbaidőszak közben lejár, ezért már nem kerül át az előfizetésbe: az első fizetés azonnal történik. Ha mégis folytatnád, kattints újra.",
   "pay.pricesDraft": "A helyi pénznemben megadott árak tervezetek (fejlesztői változat).",
   "block.daily": "Elfogytak a mai kérdéseid az oktatóhoz (napi {n}). Holnap újakat kapsz. Addig korlátlanul gyakorolhatsz a Gyakorlásban.",
   "block.creditOut": "Az oktató néhány percig nem érhető el (elfogyott az AI-kredit). A Gyakorlás és a témák magyarázatai továbbra is működnek.",
