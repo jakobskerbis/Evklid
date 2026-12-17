@@ -3032,9 +3032,10 @@
         "9,1",
         "9,8"
       ],
+      "odprto": "Odprta odločitev za j (enotna-semantika.md § 10 in § 16, točka 3): ali sodnik odgovor, združljiv z zaokroženimi podatki (9,6), potrdi (»pravilno«, kot pričakuje nabor) ali se le ne izreče proti (»brez sodbe«).",
       "vir": "razširitev nabora (sosednji primer k točki 3)",
       "prioriteta": "P2",
-      "opomba": "Podatki na mm: ploščina v [9,11; 9,75); 9,4 in 9,6 sta združljiva s podatki."
+      "opomba": "Podatki na mm: stranici v [2,25; 2,35) in [4,05; 4,15), ploščina v [9,1125; 9,7525); 9,4 in 9,6 sta združljiva s podatki."
     },
     {
       "id": "SEM-118",
@@ -3261,7 +3262,8 @@
         "graf",
         "sympy",
         "jedro",
-        "klepet"
+        "klepet",
+        "klepet-prvo"
       ],
       "kalkulator_okolje": {
         "vars": {
@@ -3394,6 +3396,35 @@
       "vir": "spec: besednjak sodb (brez sodbe)",
       "prioriteta": "P2",
       "opomba": "Čas vožnje ni podan."
+    },
+    {
+      "id": "SEM-132",
+      "podrocje": "pol",
+      "vrsta": "enacba",
+      "vhod": "1/(x - 1) = 10^12",
+      "domena": "R",
+      "spremenljivka": "x",
+      "pricakovano": "x = 1 + 10^(-12)",
+      "enakovredni": [],
+      "resitve": [
+        "1 + 10^(-12)"
+      ],
+      "izkljuceno": [
+        "1"
+      ],
+      "pricakovana_sodba": [
+        {
+          "odgovor": "x = 1 + 10^(-12)",
+          "sodba": "pravilno"
+        },
+        {
+          "odgovor": "x = 1",
+          "sodba": "napačno"
+        }
+      ],
+      "naloga": "Reši enačbo 1/(x - 1) = 10^12.",
+      "vir": "pregled PR #1532 (klepet, dve sporočili: stepVerdict potrdi pol x = 1 kot »x ≈ 1«)",
+      "prioriteta": "P1"
     }
   ]
 }

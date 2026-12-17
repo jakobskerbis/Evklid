@@ -2,7 +2,8 @@
 // test/fixtures/semantika/primeri.json skozi vse izvedbe (scripts/preverjanje/semantika-diff.mjs).
 // Vsak par primer × izvedba, ki ni na seznamu znanih napak (znane-napake.json), se mora ujemati s specifikacijo ali se
 // vzdržati (»ne« ni dovoljen). Znane napake tečejo kot todo; test pade, ko katera začne veljati (»da«), da se seznam
-// krči s popravki. Brez SymPy (worker ni na voljo) izvedbi sympy in klepet izpustimo, kot drugi testi.
+// krči s popravki; pade tudi, ko se znana napaka le še vzdrži (seznam posodobi). Izjema adapterja ni vzdržana sodba.
+// Brez SymPy (worker ni na voljo) izvedbe sympy, klepet in klepet-prvo izpustimo, kot drugi testi.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -65,6 +66,29 @@ test("izvedbe, ki niso na seznamu znanih napak, se ne motijo", () => {
     }
   }
   assert.deepEqual(nove, [], "nove napake (ali dopolni specifikacijo, ali popravi izvedbo)");
+});
+
+test("znana napaka, ki se zdaj vzdrži (»ne« → »vzdrzan«), mora s seznama ali dobi nov razlog", () => {
+  const vzdrzane = [];
+  for (const r of por.primeri) {
+    for (const [id, x] of Object.entries(r.rezultati)) if (x.izid === "vzdrzan" && znane.has(kljuc(r.id, id))) vzdrzane.push(`${r.id} ${id}: ${x.dejansko}`);
+  }
+  assert.deepEqual(vzdrzane, [], "izvedba se zdaj vzdrži: posodobi test/fixtures/semantika/znane-napake.json (odstrani vnos)");
+});
+
+test("adapterji in izvedbe ne vržejo izjeme (izjema ni vzdržana sodba)", () => {
+  const izjeme = [];
+  for (const r of por.primeri) for (const [id, x] of Object.entries(r.rezultati)) if (x.izid === "izjema") izjeme.push(`${r.id} ${id}: ${x.dejansko}${x.sodbe ? ` ${JSON.stringify(x.sodbe.filter((s) => s.izid === "izjema"))}` : ""}`);
+  assert.deepEqual(izjeme, []);
+  for (const s of Object.values(por.povzetek.po_izvedbah)) assert.equal(s.izjema, 0);
+});
+
+test("klepet sodi kot produkcija v dveh sporočilih: trditev o polu najprej sodi stepVerdict (SEM-105, SEM-132)", { skip: por.povzetek.sympy ? false : "SymPy ni na voljo" }, () => {
+  for (const id of ["SEM-105", "SEM-132"]) {
+    const pol = por.primeri.find((p) => p.id === id).rezultati.klepet.sodbe.find((s) => s.pricakovano === "napačno");
+    assert.notEqual(pol.dejansko, "brez sodbe", `${id}: ${JSON.stringify(pol)}`);
+    assert.match(pol.opomba, /^stepVerdict/, `${id}: ${JSON.stringify(pol)}`);
+  }
 });
 
 test("znana napaka, ki zdaj velja, mora s seznama", () => {
