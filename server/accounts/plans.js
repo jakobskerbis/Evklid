@@ -526,4 +526,15 @@ export function isPremiumChild(access, childIds, studentId) {
   return [...childIds].sort((a, b) => a - b).slice(0, access.seats).includes(studentId);
 }
 
+// Preostanek preizkusa, kode ali darila se ob nakupu prenese v Stripe (trial_end) le, če je do konca še več kot 49 ur
+// (Stripe zahteva vsaj 48). AUDIT-202: isti pogoj odloča o besedilu v Računu, zato obljuba o kasnejšem prvem plačilu
+// velja samo, ko jo blagajna res izpolni.
+export const CARRY_MIN_MS = 49 * 3600000;
+export const carriesToStripe = (endMs, now = Date.now()) => endMs - now > CARRY_MIN_MS;
+// Za Račun med preizkusom: true = prenese se, false = prvo plačilo takoj, null = odvisno od paketa (darilo stopnje).
+export function trialKept(parent, now = Date.now()) {
+  if (carriesToStripe(Date.parse(parent?.trial_ends_at || 0) || 0, now)) return true;
+  return later(parent?.gift_until, now) ? null : false;
+}
+
 export const isoIn = (days, from = Date.now()) => new Date(from + days * 86400000).toISOString();
