@@ -135,33 +135,9 @@
     },
     {
       "primer": "SEM-077",
-      "izvedba": "vadnica",
-      "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-077",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-077",
       "izvedba": "preveri-se",
       "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
       "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
-    },
-    {
-      "primer": "SEM-082",
-      "izvedba": "vadnica",
-      "razlog": "»8 %« napačno (pričakovano pravilno); »0,08 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-082",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»8 %« napačno (pričakovano pravilno); »0,08 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
     },
     {
       "primer": "SEM-082",
@@ -171,33 +147,9 @@
     },
     {
       "primer": "SEM-083",
-      "izvedba": "vadnica",
-      "razlog": "»10 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-083",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»10 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-083",
       "izvedba": "preveri-se",
       "razlog": "»10 %« pravilno (pričakovano napačno)",
       "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
-    },
-    {
-      "primer": "SEM-084",
-      "izvedba": "vadnica",
-      "razlog": "»37,5 %« napačno (pričakovano pravilno); »0,375 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-084",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»37,5 %« napačno (pričakovano pravilno); »0,375 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
     },
     {
       "primer": "SEM-084",
@@ -207,51 +159,15 @@
     },
     {
       "primer": "SEM-085",
-      "izvedba": "vadnica",
-      "razlog": "»50 %« napačno (pričakovano pravilno); »0,5 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-085",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»50 %« napačno (pričakovano pravilno); »0,5 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-085",
       "izvedba": "preveri-se",
       "razlog": "»50 %« napačno (pričakovano pravilno); »0,5 %« pravilno (pričakovano napačno)",
       "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
     },
     {
       "primer": "SEM-086",
-      "izvedba": "vadnica",
-      "razlog": "»12,5 %« napačno (pričakovano pravilno); »0,125 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-086",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»12,5 %« napačno (pričakovano pravilno); »0,125 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-086",
       "izvedba": "preveri-se",
       "razlog": "»12,5 %« napačno (pričakovano pravilno); »0,125 %« pravilno (pričakovano napačno)",
       "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
-    },
-    {
-      "primer": "SEM-088",
-      "izvedba": "vadnica",
-      "razlog": "»75 %« napačno (pričakovano pravilno); »0,75 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
-    },
-    {
-      "primer": "SEM-088",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»75 %« napačno (pričakovano pravilno); »0,75 %« pravilno (pričakovano napačno)",
-      "vzrok": "server/practice/check.js:327–328 unitIssue (naloga brez enote: »%« prezre) in check.js:101 parseNumberWithUnit"
     },
     {
       "primer": "SEM-088",
