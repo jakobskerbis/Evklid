@@ -121,7 +121,8 @@ theorem kongruenca_polinoma (n n' m : ℤ) (h : n ≡ n' [ZMOD m]) : n ^ 2 + n +
   ((h.pow 2).add h).add_right 1
 
 /-- Mali Fermatov izrek (p praštevilo, p ∤ a); k je red a po modulu p.
-obrazec: »a^{p-1} \equiv 1 \pmod p, \quad k \mid p - 1« -/
+obrazec: »a^{p-1} \equiv 1 \pmod p, \quad k \mid p - 1«
+pogoj: »p \text{ praštevilo},\ p \nmid a« -/
 theorem mali_fermat (p : ℕ) (hp : p.Prime) (a : ℤ) (ha : ¬ (p : ℤ) ∣ a) :
     a ^ (p - 1) ≡ 1 [ZMOD p] ∧ orderOf (a : ZMod p) ∣ p - 1 := by
   have := Fact.mk hp
@@ -153,7 +154,8 @@ theorem eulerjeva_funkcija (n : ℕ) : (Nat.totient n : ℚ) = n * ∏ p ∈ n.p
   Nat.totient_eq_mul_prod_factors n
 
 /-- Vse celoštevilske rešitve ax + by = c, če je (x₀, y₀) ena rešitev, a in b tuji, b ≠ 0.
-obrazec: »x = x_0 + b t, \; y = y_0 - a t« -/
+obrazec: »x = x_0 + b t, \; y = y_0 - a t«
+pogoj: »D(a, b) = 1« -/
 theorem diofantska (a b c x₀ y₀ : ℤ) (hab : IsCoprime a b) (hb : b ≠ 0) (h₀ : a * x₀ + b * y₀ = c) (x y : ℤ) :
     a * x + b * y = c ↔ ∃ t : ℤ, x = x₀ + b * t ∧ y = y₀ - a * t := by
   constructor
@@ -543,7 +545,8 @@ theorem konkavna (f : ℝ → ℝ) (I : Set ℝ) (hI : Convex ℝ I) (hf : Conti
 
 /-- Bolzanov izrek: zvezna f na [a, b] z f(a)·f(b) < 0 ima ničlo na (a, b).
 obrazec: »f(a) \cdot f(b) < 0 \Rightarrow f(\xi) = 0 \text{ za neki } \xi \in (a, b)«
-obrazec: »f(k) \cdot f(k + 1) < 0 \Rightarrow \text{ničla na } (k, k + 1)« -/
+obrazec: »f(k) \cdot f(k + 1) < 0 \Rightarrow \text{ničla na } (k, k + 1)«
+pogoj: »f \text{ zvezna na } [a, b]« -/
 theorem nicla_na_intervalu (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b))
     (h : f a * f b < 0) : ∃ ξ ∈ Set.Ioo a b, f ξ = 0 := by
   rcases mul_neg_iff.1 h with ⟨ha, hb⟩ | ⟨ha, hb⟩
@@ -551,7 +554,8 @@ theorem nicla_na_intervalu (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : C
   · exact intermediate_value_Ioo hab hf ⟨ha, hb⟩
 
 /-- Izrek o vmesni vrednosti.
-obrazec: »y \text{ med } f(a) \text{ in } f(b) \Rightarrow f(\xi) = y \text{ za neki } \xi \in [a, b]« -/
+obrazec: »y \text{ med } f(a) \text{ in } f(b) \Rightarrow f(\xi) = y \text{ za neki } \xi \in [a, b]«
+pogoj: »f \text{ zvezna na } [a, b]« -/
 theorem vmesna_vrednost (f : ℝ → ℝ) (a b y : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b))
     (hy : y ∈ Set.uIcc (f a) (f b)) : ∃ ξ ∈ Set.Icc a b, f ξ = y := by
   rw [← Set.uIcc_of_le hab] at hf ⊢
