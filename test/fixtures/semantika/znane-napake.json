@@ -2,82 +2,10 @@
   "opis": "Znane napake na main (izhodišče 17. 12. 2026): primer × izvedba, ki se danes ne ujema s specifikacijo. test/preverjanje/semantika.test.js jih teče kot todo in pade, ko kateri začne veljati: takrat ga odstrani s seznama.",
   "napake": [
     {
-      "primer": "SEM-001",
-      "izvedba": "kalkulator",
-      "razlog": "1 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-001",
-      "izvedba": "graf",
-      "razlog": "1 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-001",
-      "izvedba": "skener-sodba",
-      "razlog": "»1« pravilno (pričakovano napačno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-002",
-      "izvedba": "kalkulator",
-      "razlog": "-1 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-002",
-      "izvedba": "graf",
-      "razlog": "-1 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-002",
-      "izvedba": "skener-sodba",
-      "razlog": "»-1« pravilno (pričakovano napačno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
       "primer": "SEM-003",
       "izvedba": "sympy",
       "razlog": "»-2« napačno (pričakovano pravilno); »1 + √3·i« pravilno (pričakovano napačno)",
       "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-004",
-      "izvedba": "kalkulator",
-      "razlog": "0 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/toolscore.js:120 C.pow (0^n z n < 0 vrne 0)"
-    },
-    {
-      "primer": "SEM-004",
-      "izvedba": "kalkulator-c",
-      "razlog": "0 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/toolscore.js:120 C.pow (0^n z n < 0 vrne 0)"
-    },
-    {
-      "primer": "SEM-006",
-      "izvedba": "kalkulator",
-      "razlog": "0.999999990907−0.000134856321283i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln) in math.js:474 Number(txt) (eksponent nad 2^53)"
-    },
-    {
-      "primer": "SEM-006",
-      "izvedba": "kalkulator-c",
-      "razlog": "0.999999990907−0.000134856321283i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
-    },
-    {
-      "primer": "SEM-007",
-      "izvedba": "kalkulator",
-      "razlog": "-0.830906869309−0.556411515458i namesto -i: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln) in math.js:474 Number(txt) (eksponent nad 2^53)"
-    },
-    {
-      "primer": "SEM-007",
-      "izvedba": "kalkulator-c",
-      "razlog": "-0.830906869309−0.556411515458i namesto -i: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
     },
     {
       "primer": "SEM-008",
@@ -129,69 +57,15 @@
     },
     {
       "primer": "SEM-020",
-      "izvedba": "kalkulator",
-      "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-020",
-      "izvedba": "graf",
-      "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-020",
-      "izvedba": "skener-sodba",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-020",
       "izvedba": "sympy",
       "razlog": "»-1« napačno (pričakovano pravilno)",
       "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
     },
     {
       "primer": "SEM-021",
-      "izvedba": "kalkulator",
-      "razlog": "nedefinirano namesto 1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-021",
-      "izvedba": "graf",
-      "razlog": "nedefinirano namesto 1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-021",
-      "izvedba": "skener-sodba",
-      "razlog": "»1« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-021",
       "izvedba": "sympy",
       "razlog": "»1« napačno (pričakovano pravilno)",
       "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-022",
-      "izvedba": "kalkulator",
-      "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-022",
-      "izvedba": "graf",
-      "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-022",
-      "izvedba": "skener-sodba",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
     },
     {
       "primer": "SEM-022",
@@ -210,24 +84,6 @@
       "izvedba": "sympy",
       "razlog": "»-1« napačno (pričakovano pravilno)",
       "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-026",
-      "izvedba": "kalkulator",
-      "razlog": "-1 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-026",
-      "izvedba": "graf",
-      "razlog": "-1 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-026",
-      "izvedba": "skener-sodba",
-      "razlog": "»-1« pravilno (pričakovano napačno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
     },
     {
       "primer": "SEM-027",
@@ -255,93 +111,9 @@
     },
     {
       "primer": "SEM-041",
-      "izvedba": "kalkulator",
-      "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-041",
-      "izvedba": "graf",
-      "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
-      "vzrok": "public/graph/math.js:119–127 pow (eksponent ugiba iz plavajoče vejice: lih imenovalec ≤ 15, toleranca 10^(−12))"
-    },
-    {
-      "primer": "SEM-041",
-      "izvedba": "skener-sodba",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-041",
       "izvedba": "sympy",
       "razlog": "»-1« napačno (pričakovano pravilno)",
       "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-049",
-      "izvedba": "kalkulator-c",
-      "razlog": "1−1.11595609068e-10i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
-    },
-    {
-      "primer": "SEM-050",
-      "izvedba": "kalkulator",
-      "razlog": "-0.999999992069+0.000125947411152i namesto -1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln) in math.js:474 Number(txt) (eksponent nad 2^53)"
-    },
-    {
-      "primer": "SEM-050",
-      "izvedba": "kalkulator-c",
-      "razlog": "-0.999999992069+0.000125947411152i namesto -1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
-    },
-    {
-      "primer": "SEM-052",
-      "izvedba": "kalkulator",
-      "razlog": "0.999999990907+0.000134856321283i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln) in math.js:474 Number(txt) (eksponent nad 2^53)"
-    },
-    {
-      "primer": "SEM-052",
-      "izvedba": "kalkulator-c",
-      "razlog": "0.999999990907+0.000134856321283i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
-    },
-    {
-      "primer": "SEM-053",
-      "izvedba": "kalkulator",
-      "razlog": "0.851722824391−0.523992586219i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln) in math.js:474 Number(txt) (eksponent nad 2^53)"
-    },
-    {
-      "primer": "SEM-053",
-      "izvedba": "kalkulator-c",
-      "razlog": "0.851722824391−0.523992586219i namesto 1: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
-    },
-    {
-      "primer": "SEM-054",
-      "izvedba": "kalkulator",
-      "razlog": "0.851722824391−0.523992586219i namesto i: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln) in math.js:474 Number(txt) (eksponent nad 2^53)"
-    },
-    {
-      "primer": "SEM-054",
-      "izvedba": "kalkulator-c",
-      "razlog": "0.851722824391−0.523992586219i namesto i: druga vrednost",
-      "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
-    },
-    {
-      "primer": "SEM-057",
-      "izvedba": "kalkulator",
-      "razlog": "0 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/toolscore.js:120 C.pow (0^n z n < 0 vrne 0)"
-    },
-    {
-      "primer": "SEM-057",
-      "izvedba": "kalkulator-c",
-      "razlog": "0 namesto nedefinirano: vrne vrednost, ki ne obstaja",
-      "vzrok": "public/graph/toolscore.js:120 C.pow (0^n z n < 0 vrne 0)"
     },
     {
       "primer": "SEM-063",
@@ -470,12 +242,6 @@
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
     },
     {
-      "primer": "SEM-104",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 1000 + 10^(-30)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
-    },
-    {
       "primer": "SEM-105",
       "izvedba": "kalkulator",
       "razlog": "∅ namesto x = 10^(-12): 0 rešitev namesto 1",
@@ -500,22 +266,10 @@
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
     },
     {
-      "primer": "SEM-107",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 1 + 10^(-15)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
-    },
-    {
       "primer": "SEM-108",
       "izvedba": "kalkulator",
       "razlog": "∅ namesto x = -5 + 10^(-14): 0 rešitev namesto 1",
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
-    },
-    {
-      "primer": "SEM-108",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = -5 + 10^(-14)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
     },
     {
       "primer": "SEM-109",
@@ -530,22 +284,10 @@
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
     },
     {
-      "primer": "SEM-110",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 10^(-10)« pravilno (pričakovano napačno)",
-      "vzrok": "public/scan/verify.js:765 scanRoots (manjkajoče rešitve išče na mreži, −10^(−10) zgreši)"
-    },
-    {
       "primer": "SEM-111",
       "izvedba": "kalkulator",
       "razlog": "∅ namesto x = 3 - 10^(-16): 0 rešitev namesto 1",
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
-    },
-    {
-      "primer": "SEM-111",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 3 - 10^(-16)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
     },
     {
       "primer": "SEM-112",
@@ -554,22 +296,10 @@
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
     },
     {
-      "primer": "SEM-112",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 2·10^15/(10^15 - 1)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
-    },
-    {
       "primer": "SEM-114",
       "izvedba": "kalkulator",
       "razlog": "∅ namesto x = 1000 + 10^(-18): 0 rešitev namesto 1",
       "vzrok": "public/graph/scisolve.js:770 solveOne (številsko iskanje na [−10^12; 10^12], scisolve.js:15–17, ničle ob polu zgreši)"
-    },
-    {
-      "primer": "SEM-114",
-      "izvedba": "skener-sodba",
-      "razlog": "»x = 1000 + 10^(-18)« napačno (pričakovano pravilno)",
-      "vzrok": "public/scan/verify.js:761 satisfies v plavajoči vejici (rešitev tik ob polu ne zadosti)"
     },
     {
       "primer": "SEM-115",

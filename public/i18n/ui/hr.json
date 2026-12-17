@@ -4576,6 +4576,8 @@
   "pay.yearPerMonth": "≈ {price} / mjesec (10 mjeseci)",
   "pay.secureCancel": "Plaćanje se odvija sigurno putem servisa Stripe. Pretplatu možeš otkazati u bilo kojem trenutku.",
   "pay.trialKept": "Ostatak probnog razdoblja ostaje: prvo plaćanje bit će tek nakon njegova završetka.",
+  "pay.trialNotKept": "Probno razdoblje uskoro završava, pa se ne prenosi u pretplatu: prvo plaćanje bit će odmah. Ako želiš iskoristiti cijelo probno razdoblje, pretplati se nakon njegova završetka.",
+  "pay.trialChanged": "Probno razdoblje uskoro završava, pa se više ne prenosi u pretplatu: prvo plaćanje bit će odmah. Ako ipak želiš nastaviti, klikni još jednom.",
   "pay.pricesDraft": "Cijene u lokalnoj valuti su prijedlog (razvojna verzija).",
   "block.daily": "Za danas su potrošena sva tvoja pitanja za instruktora ({n}). Sutra ih opet dobivaš. Do tada možeš neograničeno vježbati u Vježbanju.",
   "block.creditOut": "Instruktor je nekoliko minuta nedostupan (kredit za AI je potrošen). Vježbanje i objašnjenja tema i dalje rade.",

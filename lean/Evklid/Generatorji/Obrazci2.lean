@@ -201,10 +201,12 @@ theorem razsirjanje (a b k : ℝ) (hk : k ≠ 0) : a / b = a * k / (b * k) := (m
 /-- obrazec: »a : \dfrac{n}{d} = a \cdot \dfrac{d}{n}« -/
 theorem deljenje_z_ulomkom (a n d : ℝ) : a / (n / d) = a * (d / n) := by rw [div_div_eq_mul_div, mul_div_assoc]
 
-/-- obrazec: »\dfrac{a}{d} < \dfrac{b}{d} \iff a < b« -/
+/-- obrazec: »\dfrac{a}{d} < \dfrac{b}{d} \iff a < b«
+pogoj: »d > 0« -/
 theorem primerjava_istoimenskih (a b d : ℝ) (hd : 0 < d) : a / d < b / d ↔ a < b := div_lt_div_iff_of_pos_right hd
 
-/-- obrazec: »\dfrac{a}{b} > \dfrac{a}{c} \iff b < c« -/
+/-- obrazec: »\dfrac{a}{b} > \dfrac{a}{c} \iff b < c«
+pogoj: »a, b, c > 0« -/
 theorem primerjava_istostevnih (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) : a / b > a / c ↔ b < c :=
   div_lt_div_iff_of_pos_left ha hc hb
 
@@ -344,12 +346,19 @@ theorem negativni_ulomljeni_eksponent (a : ℝ) (ha : 0 < a) (m n : ℕ) :
 obrazec: »\sqrt{ab} = \sqrt{a}\,\sqrt{b}« -/
 theorem koren_produkta (a b : ℝ) (ha : 0 ≤ a) : √(a * b) = √a * √b := sqrt_mul ha b
 
-/-- obrazec: »\sqrt{a^2} = a« -/
+/-- Za a ≥ 0 (v nalogah a ∈ ℕ); v splošnem √(a²) = |a| (`koren_kvadrata_abs`).
+obrazec: »\sqrt{a^2} = a«
+pogoj: »a \ge 0« -/
 theorem koren_kvadrata (a : ℝ) (ha : 0 ≤ a) : √(a ^ 2) = a := sqrt_sq ha
 
-/-- Delno korenjenje, a ≥ 0.
+/-- Splošno (katalog RIC §4.5): √(a²) = |a| in √(a²b) = |a|√b za vsak realni a (b ≥ 0 v šoli; v Leanu velja za vsak b). -/
+theorem koren_kvadrata_abs (a b : ℝ) : √(a ^ 2) = |a| ∧ √(a ^ 2 * b) = |a| * √b :=
+  ⟨sqrt_sq_eq_abs a, by rw [sqrt_mul (sq_nonneg a), sqrt_sq_eq_abs]⟩
+
+/-- Delno korenjenje, a ≥ 0 (v nalogah a ∈ ℕ); v splošnem √(a²b) = |a|√b (`koren_kvadrata_abs`).
 obrazec: »\sqrt{a^2 b} = a\sqrt{b}«
-obrazec: »\sqrt{k^2 m} = k\sqrt{m}« -/
+obrazec: »\sqrt{k^2 m} = k\sqrt{m}«
+pogoj: »a \ge 0« -/
 theorem delno_korenjenje (a b : ℝ) (ha : 0 ≤ a) : √(a ^ 2 * b) = a * √b := by
   rw [sqrt_mul (sq_nonneg a), sqrt_sq ha]
 
@@ -376,16 +385,20 @@ theorem kvadrat_vsote_korenov (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : (√a 
   linear_combination sq_sqrt ha + sq_sqrt hb
 
 /-- n-ti koren nenegativnega števila je a^(1/n).
-obrazec: »\sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}« -/
+obrazec: »\sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}«
+pogoj: »a, b \ge 0« -/
 theorem produkt_n_korenov (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) :
     a ^ (1 / (n : ℝ)) * b ^ (1 / (n : ℝ)) = (a * b) ^ (1 / (n : ℝ)) := (mul_rpow ha hb).symm
 
 /-- obrazec: »\sqrt[n]{\dfrac{a}{b}} = \dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}«
-obrazec: »\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}« -/
+obrazec: »\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\dfrac{a}{b}}«
+pogoj: »a, b \ge 0« -/
 theorem koren_kolicnika (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) :
     (a / b) ^ (1 / (n : ℝ)) = a ^ (1 / (n : ℝ)) / b ^ (1 / (n : ℝ)) := div_rpow ha hb _
 
-/-- obrazec: »\sqrt[n]{a^n b} = a\sqrt[n]{b}« -/
+/-- a, b ≥ 0 (v nalogah naravna števila); pri sodem n in a < 0 je ⁿ√(aⁿb) = |a| ⁿ√b.
+obrazec: »\sqrt[n]{a^n b} = a\sqrt[n]{b}«
+pogoj: »a, b \ge 0« -/
 theorem delno_n_korenjenje (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (n : ℕ) (hn : n ≠ 0) :
     (a ^ n * b) ^ (1 / (n : ℝ)) = a * b ^ (1 / (n : ℝ)) := by
   rw [mul_rpow (pow_nonneg ha n) hb, one_div, pow_rpow_inv_natCast ha hn]
@@ -672,8 +685,19 @@ theorem vieta_normirana {K : Type*} [Field K] (p q x₁ x₂ : K) (hne : x₁ �
   have := vieta 1 p q x₁ x₂ one_ne_zero hne (by linear_combination h₁) (by linear_combination h₂)
   simpa using this
 
+/-- Normirana enačba x² + px + q = 0 z dvojno rešitvijo x₁ = x₂ = x₀ (D = p² − 4q = 0).
+obrazec: »x_1 + x_2 = -p«
+obrazec: »x_1 \cdot x_2 = q«
+obrazec: »x_1 + x_2 = -b«
+obrazec: »x_1 \cdot x_2 = c« -/
+theorem vieta_normirana_dvojna (p q x₀ : ℝ) (hD : p ^ 2 - 4 * q = 0) (h : x₀ ^ 2 + p * x₀ + q = 0) :
+    x₀ + x₀ = -p ∧ x₀ * x₀ = q := by
+  have := vieta_dvojna 1 p q x₀ one_ne_zero (by linear_combination hD) (by linear_combination h)
+  simpa using this
+
 /-- Razcep kvadratne funkcije z ničlama x₁ ≠ x₂.
-obrazec: »f(x) = a(x - x_1)(x - x_2)« -/
+obrazec: »f(x) = a(x - x_1)(x - x_2)«
+pogoj: »x_1 \ne x_2« -/
 theorem razcep_kvadratne (a b c x₁ x₂ : ℝ) (hne : x₁ ≠ x₂)
     (h₁ : a * x₁ ^ 2 + b * x₁ + c = 0) (h₂ : a * x₂ ^ 2 + b * x₂ + c = 0) (x : ℝ) :
     a * x ^ 2 + b * x + c = a * (x - x₁) * (x - x₂) := by
@@ -682,7 +706,8 @@ theorem razcep_kvadratne (a b c x₁ x₂ : ℝ) (hne : x₁ ≠ x₂)
   have hc : a * x₁ * x₂ - c = 0 := by linear_combination -h₁ + x₁ * hs
   linear_combination x * hs - hc
 
-/-- obrazec: »x^2 + bx + c = (x - x_1)(x - x_2)« -/
+/-- obrazec: »x^2 + bx + c = (x - x_1)(x - x_2)«
+pogoj: »x_1 \ne x_2« -/
 theorem razcep_normirane (b c x₁ x₂ : ℝ) (hne : x₁ ≠ x₂)
     (h₁ : x₁ ^ 2 + b * x₁ + c = 0) (h₂ : x₂ ^ 2 + b * x₂ + c = 0) (x : ℝ) :
     x ^ 2 + b * x + c = (x - x₁) * (x - x₂) := by
@@ -715,7 +740,8 @@ theorem teme_vrednost (a b c : ℝ) (ha : a ≠ 0) :
   ring
 
 /-- Abscisa temena je razpolovišče ničel x₁ ≠ x₂.
-obrazec: »p = \dfrac{x_1 + x_2}{2}« -/
+obrazec: »p = \dfrac{x_1 + x_2}{2}«
+pogoj: »x_1 \ne x_2« -/
 theorem teme_med_niclama (a b c x₁ x₂ : ℝ) (ha : a ≠ 0) (hne : x₁ ≠ x₂)
     (h₁ : a * x₁ ^ 2 + b * x₁ + c = 0) (h₂ : a * x₂ ^ 2 + b * x₂ + c = 0) : -b / (2 * a) = (x₁ + x₂) / 2 := by
   rw [(vieta a b c x₁ x₂ ha hne h₁ h₂).1]
@@ -728,7 +754,8 @@ theorem pozitivna_kvadratna (a b c : ℝ) (ha : 0 < a) (hD : b ^ 2 - 4 * a * c <
 
 /-- Kvadratna neenačba pri a > 0 in ničlah x₁ < x₂.
 obrazec: »a > 0: \ f(x) \le 0 \iff x_1 \le x \le x_2«
-obrazec: »a > 0:\ ax^2 + bx + c < 0 \text{ med ničlama}« -/
+obrazec: »a > 0:\ ax^2 + bx + c < 0 \text{ med ničlama}«
+pogoj: »x_1 < x_2« -/
 theorem kvadratna_neenacba (a b c x₁ x₂ : ℝ) (ha : 0 < a) (h12 : x₁ < x₂)
     (h₁ : a * x₁ ^ 2 + b * x₁ + c = 0) (h₂ : a * x₂ ^ 2 + b * x₂ + c = 0) (x : ℝ) :
     (a * x ^ 2 + b * x + c ≤ 0 ↔ x₁ ≤ x ∧ x ≤ x₂) ∧ (a * x ^ 2 + b * x + c < 0 ↔ x₁ < x ∧ x < x₂) := by
@@ -1030,12 +1057,16 @@ theorem limita_1_n : Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0) :=
   tendsto_one_div_atTop_nhds_zero_nat
 
 /-- Realni k > 0.
-obrazec: »\lim_{x \to \infty} \dfrac{1}{x^k} = 0«
 obrazec: »\lim_{x \to \infty} \dfrac{1}{x^k} = 0\quad (k > 0)« -/
 theorem limita_1_xk (k : ℝ) (hk : 0 < k) : Tendsto (fun x : ℝ => 1 / x ^ k) atTop (𝓝 0) :=
   (tendsto_rpow_neg_atTop hk).congr' ((eventually_gt_atTop 0).mono fun x hx => by
     show x ^ (-k) = 1 / x ^ k
     rw [rpow_neg hx.le, one_div])
+
+/-- Isto brez pogoja v obrazcu (pri k ≤ 0 limita ni 0).
+obrazec: »\lim_{x \to \infty} \dfrac{1}{x^k} = 0«
+pogoj: »k > 0« -/
+theorem limita_1_xk_pogoj (k : ℝ) (hk : 0 < k) : Tendsto (fun x : ℝ => 1 / x ^ k) atTop (𝓝 0) := limita_1_xk k hk
 
 /-- obrazec: »\lim_{t \to 0} \dfrac{e^t - 1}{t} = 1« -/
 theorem limita_eksponentna : Tendsto (fun t : ℝ => (exp t - 1) / t) (𝓝[≠] 0) (𝓝 1) := by
@@ -1156,18 +1187,21 @@ theorem narascajoce (a : ℕ → ℝ) (h : ∀ n, a (n + 1) - a n > 0) : StrictM
   strictMono_nat_of_lt_succ fun n => by linarith [h n]
 
 /-- Bernoullijeva neenakost (velja že za x ≥ −2).
-obrazec: »(1 + x)^n \ge 1 + nx« -/
+obrazec: »(1 + x)^n \ge 1 + nx«
+pogoj: »x \ge -2« -/
 theorem bernoulli (x : ℝ) (hx : -2 ≤ x) (n : ℕ) : (1 + x) ^ n ≥ 1 + n * x := one_add_mul_le_pow hx n
 
 /-- Velja za n ≥ 3 (n₀ = 3).
-obrazec: »2^n > 2n + 1« -/
+obrazec: »2^n > 2n + 1«
+pogoj: »n \ge 3« -/
 theorem neenakost_2n (n : ℕ) (hn : 3 ≤ n) : 2 ^ n > 2 * n + 1 := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
   | succ n hn ih => rw [pow_succ]; omega
 
 /-- Velja za n ≥ 5 (n₀ = 5).
-obrazec: »2^n > n^2« -/
+obrazec: »2^n > n^2«
+pogoj: »n \ge 5« -/
 theorem neenakost_2n_n2 (n : ℕ) (hn : 5 ≤ n) : 2 ^ n > n ^ 2 := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
@@ -1176,7 +1210,8 @@ theorem neenakost_2n_n2 (n : ℕ) (hn : 5 ≤ n) : 2 ^ n > n ^ 2 := by
     nlinarith [Nat.mul_le_mul_right n hn]
 
 /-- Velja za n ≥ 10 (n₀ = 10).
-obrazec: »2^n > n^3« -/
+obrazec: »2^n > n^3«
+pogoj: »n \ge 10« -/
 theorem neenakost_2n_n3 (n : ℕ) (hn : 10 ≤ n) : 2 ^ n > n ^ 3 := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
@@ -1185,7 +1220,8 @@ theorem neenakost_2n_n3 (n : ℕ) (hn : 10 ≤ n) : 2 ^ n > n ^ 3 := by
     nlinarith [Nat.mul_le_mul_right (n ^ 2) hn, Nat.mul_le_mul_right n hn]
 
 /-- Velja za n ≥ 4 (n₀ = 4).
-obrazec: »3^n > n^3« -/
+obrazec: »3^n > n^3«
+pogoj: »n \ge 4« -/
 theorem neenakost_3n_n3 (n : ℕ) (hn : 4 ≤ n) : 3 ^ n > n ^ 3 := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
@@ -1194,7 +1230,8 @@ theorem neenakost_3n_n3 (n : ℕ) (hn : 4 ≤ n) : 3 ^ n > n ^ 3 := by
     nlinarith [Nat.mul_le_mul_right (n ^ 2) hn, Nat.mul_le_mul_right n hn]
 
 /-- Velja za n ≥ 2 (n₀ = 2).
-obrazec: »3^n > 2^n + n^2« -/
+obrazec: »3^n > 2^n + n^2«
+pogoj: »n \ge 2« -/
 theorem neenakost_3n_2n (n : ℕ) (hn : 2 ≤ n) : 3 ^ n > 2 ^ n + n ^ 2 := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
@@ -1203,7 +1240,8 @@ theorem neenakost_3n_2n (n : ℕ) (hn : 2 ≤ n) : 3 ^ n > 2 ^ n + n ^ 2 := by
     nlinarith [Nat.one_le_two_pow (n := n), Nat.mul_le_mul_right n hn]
 
 /-- Velja za n ≥ 4 (n₀ = 4).
-obrazec: »n! > 2^n« -/
+obrazec: »n! > 2^n«
+pogoj: »n \ge 4« -/
 theorem neenakost_fakulteta_2n (n : ℕ) (hn : 4 ≤ n) : n.factorial > 2 ^ n := by
   induction n, hn using Nat.le_induction with
   | base => decide
@@ -1212,7 +1250,8 @@ theorem neenakost_fakulteta_2n (n : ℕ) (hn : 4 ≤ n) : n.factorial > 2 ^ n :=
     nlinarith
 
 /-- Velja za n ≥ 7 (n₀ = 7).
-obrazec: »n! > 3^n« -/
+obrazec: »n! > 3^n«
+pogoj: »n \ge 7« -/
 theorem neenakost_fakulteta_3n (n : ℕ) (hn : 7 ≤ n) : n.factorial > 3 ^ n := by
   induction n, hn using Nat.le_induction with
   | base => decide
@@ -1287,6 +1326,7 @@ example := vieta (1 : ℝ) (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 
 example := vieta (1 : ℂ) 0 1 Complex.I (-Complex.I) one_ne_zero (by norm_num [Complex.ext_iff])
   (by simp) (by simp)
 example := vieta_dvojna 1 (-2) 1 1 (by norm_num) (by norm_num) (by norm_num)
+example := vieta_normirana_dvojna (-2) 1 1 (by norm_num) (by norm_num)
 example := vieta_normirana (-3 : ℝ) 2 1 2 (by norm_num) (by norm_num) (by norm_num)
 example := vieta_normirana (0 : ℂ) 1 Complex.I (-Complex.I) (by norm_num [Complex.ext_iff]) (by simp) (by simp)
 example := razcep_kvadratne 1 (-3) 2 1 2 (by norm_num) (by norm_num) (by norm_num) 0
@@ -1308,6 +1348,7 @@ example := kosinusna_enacba_arccos 0 1 (by norm_num) le_rfl
 example := sinusna_enacba_arcsin 0 0 (by norm_num) (by norm_num)
 example := tangensna_enacba 0 π (by simp) (by simp)
 example := limita_1_xk 2 (by norm_num)
+example := limita_1_xk_pogoj 2 (by norm_num)
 example := geometrijsko_zaporedje (fun n => (2 : ℝ) ^ n) 2 (fun n _ => by ring) 3 (by norm_num)
 example := rast_s_faktorjem (fun n => (2 : ℝ) ^ n) 2 (fun n => by ring) 3
 example := obrestno_obrestovanje (fun n => (2 : ℝ) ^ n) 1 (fun n => by ring) 3

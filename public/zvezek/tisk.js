@@ -4,7 +4,7 @@
 // na ležeč list, A5 na A5 (funkcija 30: velikost in lega strani, zvezek.css .zv-tisk-stran[data-format]).
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
 import { mereStrani, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva } from "./poteza.js";
-import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
+import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, crtaDelitve, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
 const f = (x) => String(Math.round(x * 100) / 100);
@@ -94,7 +94,7 @@ export function svgStrani(stran) {
     papir += `<g fill="#2b4a75" font-family="'Times New Roman', serif"><text x="${W - k - 10}" y="${oy + 18}" font-size="16" font-style="italic">x</text><text x="${ox + 7}" y="${k + 12}" font-size="16" font-style="italic">y</text><text x="${ox - 12}" y="${oy + 15}" font-size="14">0</text></g>`;
   }
   if (PREDLOGE_STRANI.includes(p)) papir += svgPredloge(p, modra);
-  const xd = p === "stolpca" ? sredinaX(W) : imaDelitev(p) ? delitevX(W) : null;
+  const xd = crtaDelitve(p, W);
   const delitev = xd != null ? `<path d="M${xd} 0V${H}" stroke="rgba(210, 55, 55, 0.38)" stroke-width="0.8"/>` : "";
   const poteze = stran.poteze || [];
   const ozn = poteze.filter((s) => s.o === "oznacevalec").map(potezaSvg).join("");

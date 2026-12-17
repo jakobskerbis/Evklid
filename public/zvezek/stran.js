@@ -10,8 +10,9 @@
 // - brez pisala piše en prst, dva prsta premikata in povečujeta (drugi prst v prvih 250 ms potezo prekliče);
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
+import { urediDiagram } from "./diagram.js";
 import { mereStrani, FORMATI, barvaHex, OZN_BARVA, TRAK_BARVA, obris, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, POLNILO_ALFA } from "./poteza.js";
-import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, crtaDelitve, vrstaPapirja, PREDLOGE_STRANI, delePredloge, napisPredloge, ravnaOblika, daljica, obRavnilu, naRavnilu, pripniKotRavnila, RAVNILO, pripniTocko, MM, SESTILO, KOTOMER, pripniRazpon, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { izbrane, zEksponenti, okvirIzbora, zankaPri, DOTIK, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru, premakniOznako } from "./oznake.js";
 
@@ -231,16 +232,18 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
   c.lineWidth = okno.lwMreza || lw;
   const modra = (a) => (epapir ? `rgba(0, 0, 0, ${Math.min(0.85, a * 1.5)})` : temen ? `rgba(150, 180, 230, ${Math.min(0.7, a * 0.85)})` : `rgba(70, 110, 170, ${a})`);
   // mreža s korakom k (navpične in vodoravne črte); pregosta pri majhni povečavi se ne riše
-  const mreza = (k, a) => {
+  // Na zaslonu (okno.px) gost kar (3–6 slikovnih točk, od daleč na tabli, ideja 44) da moiré: riše se le vsaka 5. črta.
+  const mreza = (k, a, redci = false) => {
     if (k / lw < 3) return;
+    if (redci && okno.px && k / lw < 6) k *= 5;
     c.strokeStyle = modra(a);
     c.beginPath();
     for (let x = Math.ceil(x0 / k) * k; x <= x1; x += k) (c.moveTo(px(x), y0), c.lineTo(px(x), y1));
     for (let y = Math.ceil(y0 / k) * k; y <= y1; y += k) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   };
-  if (predloga === "karo" || predloga === "koord" || predloga === "stolpca") mreza(KARO, 0.28);
-  if (predloga === "sirok") mreza(2 * KARO, 0.3);
+  if (predloga === "karo" || predloga === "koord" || predloga === "stolpca") mreza(KARO, 0.28, true);
+  if (predloga === "sirok") mreza(2 * KARO, 0.3, true);
   if (predloga === "mm") (mreza(KARO / 5, 0.12), mreza(KARO, 0.26), mreza(2 * KARO, 0.42));
   if (predloga === "tocke" && KARO / lw >= 6) {
     // pika na vsakem presečišču kara: 2 × 2 slikovni točki zaslona, poravnana na točke naprave (ostra); od daleč
@@ -251,7 +254,8 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
     for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO)
       for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
-  if (predloga === "crte") {
+  // črte na zaslonu: pregoste (manj kot 4 slikovne točke narazen) od daleč niso več črte, ampak modra ploskev
+  if (predloga === "crte" && (!okno.px || CRTE / lw >= 4)) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
     c.beginPath();
     for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
@@ -261,7 +265,7 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
   if (PREDLOGE_STRANI.includes(predloga)) risiPredlogo(c, predloga, lw, { x0, y0, x1, y1, px, py, modra, lwMreza: okno.lwMreza || lw, temen });
   // delitev strani: stolpec za račune in stranske zapiske (tanka rdeča črta, kot natisnjena; levega roba ni, j 3. 12.);
   // dva stolpca: črta na sredini
-  const xd = predloga === "stolpca" ? sredinaX(W) : imaDelitev(predloga) ? delitevX(W) : null;
+  const xd = crtaDelitve(predloga, W);
   if (xd != null && xd >= x0 && xd <= x1) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.7)" : temen ? "rgba(240, 110, 110, 0.55)" : "rgba(210, 55, 55, 0.38)";
     c.lineWidth = lw;
@@ -497,6 +501,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     return true;
   }
   const sirinaVseh = () => razpored().W;
+  // širina, ki ji se prilega povečava: najširša stran brez table (ideja 44: tabla v zvezku A4 strani ne pomanjša na
+  // četrtino; na tabli se piše s povečavo strani A4); zvezek samih tabel kot A4
+  const sirinaPrileganja = () => {
+    const r = razpored();
+    return Math.max(0, ...r.w.filter((w, i) => strani[i]?.format !== "tabla")) || FORMATI.a4[0];
+  };
+  // najmanjša povečava: pol prileganja, a vsaj toliko, da se vidi vsa najširša stran (cela tabla)
+  const najmanjPovecava = () => Math.min(prilegaj * 0.5, (0.95 * vw) / sirinaVseh(), strani.some((st) => st.format === "tabla") ? (0.95 * vh) / FORMATI.tabla[1] : Infinity);
   const oy = (i) => razpored().y[Math.max(0, Math.min(i, strani.length))];
   const ox = (i) => {
     const r = razpored();
@@ -527,7 +539,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let predPredstavitvijo = null; // povečava pred predstavitvijo (glede na prilegaj), vrne se ob koncu
   function omeji() {
     if (predstavitev >= 0) return void predstavi_(predstavitev);
-    kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s));
+    kam.s = Math.max(najmanjPovecava(), Math.min(6, kam.s));
     const ws = vw / kam.s, hs = vh / kam.s, W = sirinaVseh();
     kam.x = ws >= W ? -(ws - W) / 2 : Math.max(-ws * 0.4, Math.min(W - ws * 0.6, kam.x));
     kam.y = Math.max(-hs * 0.5, Math.min(visina() - hs * 0.5, kam.y));
@@ -552,8 +564,14 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     const rob = vw < 600 ? 8 : 24;
     const prej = prilegaj;
-    prilegaj = Math.min(1.5, (vw - 2 * rob) / sirinaVseh());
-    if (!sredina) {
+    prilegaj = Math.min(1.5, (vw - 2 * rob) / sirinaPrileganja());
+    if (!sredina && strani[0]?.format === "tabla") {
+      // tabla (ideja 44): odpre se na sredini s povečavo strani A4 na tem zaslonu (pisava enako velika), ne cela
+      const [W, H] = mere(0);
+      kam.s = prilegaj;
+      kam.x = ox(0) + (W - vw / kam.s) / 2;
+      kam.y = oy(0) + (H - vh / kam.s) / 2;
+    } else if (!sredina) {
       kam.s = prilegaj;
       kam.x = -(vw / kam.s - sirinaVseh()) / 2;
       kam.y = -rob / kam.s;
@@ -1282,7 +1300,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     kretnja.prej = z;
     narisiKmalu();
   }
-  const omejiPovecavo = () => (kam.s = Math.max(prilegaj * 0.5, Math.min(6, kam.s)));
+  const omejiPovecavo = () => (kam.s = Math.max(najmanjPovecava(), Math.min(6, kam.s)));
 
   // Ravnilo in kotomer s prsti: en prst premika, dva vrtita (pripne na 15°). Šestilo: prst na središču ga premakne
   // (na karu na presečišče), prst na ročaju spremeni razpon (na cel milimeter).
@@ -1822,6 +1840,32 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       });
       zamenjajIzbor(st, nove);
       return liki.length;
+    },
+    // Uredi diagram (ideja 43): skica v izboru postane urejen diagram (diagram.js). Konice puščic, narisane posebej, se
+    // zlijejo s puščico (izbrišejo); vse je en korak zgodovine. Vrne število spremenjenih potez; 0 brez sprememb, -1
+    // ko so v izboru liki ali puščice, a je diagram že urejen.
+    izborDiagram() {
+      const st = izbor && strani[izbor.i];
+      if (!st) return 0;
+      const { nove, odstrani, spremenjenih, oblik } = urediDiagram(izbor.poteze, { karo: naKaru(izbor.i) });
+      if (!spremenjenih) return oblik ? -1 : 0;
+      const zamenjane = [], odstranjene = [];
+      izbor.poteze.forEach((s, k) => {
+        const j = st.poteze.indexOf(s);
+        if (j < 0) return;
+        if (odstrani.includes(k)) odstranjene.push([j, s]);
+        else if (nove[k] !== s) zamenjane.push([s, nove[k]]);
+      });
+      odstranjene.sort((p, q) => p[0] - q[0]);
+      for (const [s, n] of zamenjane) st.poteze[st.poteze.indexOf(s)] = n;
+      for (const [, s] of [...odstranjene].reverse()) st.poteze.splice(st.poteze.indexOf(s), 1);
+      zapisi({ stran: st, dodane: [], odstranjene, zamenjane });
+      const poteze = nove.filter(Boolean).filter((s) => st.poteze.includes(s));
+      izbor = poteze.length ? { i: izbor.i, poteze, okvir: okvirIzbora(poteze) } : null;
+      narisi();
+      obSpremembi(st);
+      obIzbor(izbor);
+      return spremenjenih;
     },
     izborPobarvaj(barva) {
       const st = izbor && strani[izbor.i];
