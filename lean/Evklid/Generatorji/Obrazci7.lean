@@ -76,7 +76,9 @@ theorem sokota (A B C O : P) (h : ∠ A O C = π) : ∠ B O A + ∠ B O C = π �
   exact ⟨this, by linarith⟩
 
 /-- Talesov izrek in obrat: kot pri C je pravi natanko tedaj, ko je C na krožnici s premerom AB, torej ko je
-polmer očrtane krožnice R = |SC| = c/2 (S razpolovišče hipotenuze).
+polmer očrtane krožnice R = |SC| = c/2 (S razpolovišče hipotenuze). Obrazec »∠ACB = 90°« je sklep izreka (C na
+krožnici s premerom AB). Izrojeni primer C = A ali C = B je po dogovoru Mathliba zajet (kot z ničelnim vektorjem je
+π/2); šolski izrek je primer C ≠ A, B.
 obrazec: »\angle ACB = 90^\circ«
 obrazec: »R = \dfrac{c}{2}« -/
 theorem tales (A B C : P) : ∠ A C B = π / 2 ↔ dist C (midpoint ℝ A B) = dist A B / 2 := by
@@ -152,7 +154,8 @@ theorem diagonali_romba (A B C D : V) (a : ℝ) (h : C = B + D - A) (hAB : dist 
     show B - D = (B - A) - (D - A) by abel]
   linear_combination hp / 4
 
-/-- Koti paralelograma ABCD (C − B = D − A, nedegeneriran): α + β = 180°, γ = α, β = δ.
+/-- Koti paralelograma ABCD (C − B = D − A): α + β = 180°, γ = α, β = δ. Izrek ne potrebuje pogoja, da A, B, D niso
+na premici: velja tudi za izrojeni paralelogram (šolski je poseben primer).
 obrazec: »\alpha + \beta = 180^\circ«
 obrazec: »\gamma = \alpha«
 obrazec: »\beta = \delta« -/
@@ -373,16 +376,16 @@ theorem kot_pri_sredriscu_vcrtane (A B C S : P) (hSA : S ≠ A) (hα : ∠ S A B
   constructor <;> linarith
 
 /-- Izrek o vzporednicah (točke so vektorji): A, B, C nekolinearne, D na premici AB, E na premici AC, DE ∥ BC.
-Tedaj D in E delita stranici v istem razmerju s: |AD| = s|AB|, |AE| = s|AC|, |DE| = s|BC|, |DB| = (1 − s)|AB|,
-|EC| = (1 − s)|AC| (0 < s < 1), zato veljajo enakosti razmerij.
+Tedaj D in E delita premici v istem razmerju s: |AD| = |s||AB|, |AE| = |s||AC|, |DE| = |s||BC|, |DB| = |1 − s||AB|,
+|EC| = |1 − s||AC| (s ≠ 0, 1: D na stranici, za B ali na drugi strani vrha A), zato veljajo enakosti razmerij.
 obrazec: »\dfrac{AD}{AB} = \dfrac{AE}{AC}«
 obrazec: »\dfrac{AD}{DB} = \dfrac{AE}{EC}«
 obrazec: »\dfrac{|A'B'|}{|AB|} = \dfrac{|SA'|}{|SA|}«
 obrazec: »|SA| : |AA'| = |SB| : |BB'|« -/
 theorem izrek_o_vzporednicah (A B C D E : V) (s u t : ℝ)
     (hind : ∀ m n : ℝ, m • (B - A) + n • (C - A) = 0 → m = 0 ∧ n = 0)
-    (hD : D = A + s • (B - A)) (hE : E = A + u • (C - A)) (hDE : E - D = t • (C - B)) (hs0 : 0 < s)
-    (hs1 : s < 1) :
+    (hD : D = A + s • (B - A)) (hE : E = A + u • (C - A)) (hDE : E - D = t • (C - B)) (hs0 : s ≠ 0)
+    (hs1 : s ≠ 1) :
     dist A D / dist A B = dist A E / dist A C ∧ dist A D / dist D B = dist A E / dist E C ∧
     dist D E / dist B C = dist A D / dist A B := by
   have hu : u = s := by
@@ -395,20 +398,20 @@ theorem izrek_o_vzporednicah (A B C D E : V) (s u t : ℝ)
     have := hind (t - u) (u - t) (by rw [hD, hE] at hDE; rw [← sub_eq_zero] at hDE; rw [← hDE]; module)
     linarith [this.1]
   subst ht
-  have d1 : dist A D = t * dist A B := by
+  have d1 : dist A D = |t| * dist A B := by
     rw [hD, dist_eq_norm, dist_eq_norm, show A - (A + t • (B - A)) = -(t • (B - A)) by abel, norm_neg,
-      norm_smul, Real.norm_of_nonneg hs0.le, ← norm_neg (A - B), neg_sub]
-  have d2 : dist A E = t * dist A C := by
+      norm_smul, Real.norm_eq_abs, ← norm_neg (A - B), neg_sub]
+  have d2 : dist A E = |t| * dist A C := by
     rw [hE, dist_eq_norm, dist_eq_norm, show A - (A + t • (C - A)) = -(t • (C - A)) by abel, norm_neg,
-      norm_smul, Real.norm_of_nonneg hs0.le, ← norm_neg (A - C), neg_sub]
-  have d3 : dist D B = (1 - t) * dist A B := by
+      norm_smul, Real.norm_eq_abs, ← norm_neg (A - C), neg_sub]
+  have d3 : dist D B = |1 - t| * dist A B := by
     rw [hD, dist_eq_norm, dist_eq_norm, show A + t • (B - A) - B = -((1 - t) • (B - A)) by module, norm_neg,
-      norm_smul, Real.norm_of_nonneg (by linarith), ← norm_neg (A - B), neg_sub]
-  have d4 : dist E C = (1 - t) * dist A C := by
+      norm_smul, Real.norm_eq_abs, ← norm_neg (A - B), neg_sub]
+  have d4 : dist E C = |1 - t| * dist A C := by
     rw [hE, dist_eq_norm, dist_eq_norm, show A + t • (C - A) - C = -((1 - t) • (C - A)) by module, norm_neg,
-      norm_smul, Real.norm_of_nonneg (by linarith), ← norm_neg (A - C), neg_sub]
-  have d5 : dist D E = t * dist B C := by
-    rw [dist_comm, dist_eq_norm, hDE, norm_smul, Real.norm_of_nonneg hs0.le, dist_comm, dist_eq_norm]
+      norm_smul, Real.norm_eq_abs, ← norm_neg (A - C), neg_sub]
+  have d5 : dist D E = |t| * dist B C := by
+    rw [dist_comm, dist_eq_norm, hDE, norm_smul, Real.norm_eq_abs, dist_comm, dist_eq_norm]
   have hAB : dist A B ≠ 0 := by rw [dist_comm, dist_eq_norm]; exact norm_ne_zero_iff.2 hBA
   have hAC : dist A C ≠ 0 := by rw [dist_comm, dist_eq_norm]; exact norm_ne_zero_iff.2 hCA
   have hBC : dist B C ≠ 0 := by
@@ -417,7 +420,7 @@ theorem izrek_o_vzporednicah (A B C D E : V) (s u t : ℝ)
     have := (hind (-1) 1 (by rw [show (-1 : ℝ) • (B - A) + (1 : ℝ) • (C - A) = C - B by module,
       norm_eq_zero.1 h])).2
     norm_num at this
-  have h1t : (1 - t) ≠ 0 := by linarith
+  have h1t : |1 - t| ≠ 0 := abs_ne_zero.2 (sub_ne_zero.2 (Ne.symm hs1))
   rw [d1, d2, d3, d4, d5]
   refine ⟨?_, ?_, ?_⟩ <;> field_simp
 
@@ -584,6 +587,12 @@ example := kot_pri_sredriscu_vcrtane (0 : ℂ) 1 (1 / 2 + √3 / 2 * Complex.I) 
   (fun h => by simpa using congrArg Complex.re h) vcrtana_A vcrtana_B
 example := izrek_o_vzporednicah (0 : ℂ) 1 Complex.I (0 + (1 / 2 : ℝ) • (1 - 0)) (0 + (1 / 2 : ℝ) • (Complex.I - 0))
   (1 / 2) (1 / 2) (1 / 2) (fun m n h => by
+    have h1 := congrArg Complex.re h
+    have h2 := congrArg Complex.im h
+    simp at h1 h2
+    exact ⟨h1, h2⟩) rfl rfl (by module) (by norm_num) (by norm_num)
+example := izrek_o_vzporednicah (0 : ℂ) 1 Complex.I (0 + (2 : ℝ) • (1 - 0)) (0 + (2 : ℝ) • (Complex.I - 0))
+  2 2 2 (fun m n h => by
     have h1 := congrArg Complex.re h
     have h2 := congrArg Complex.im h
     simp at h1 h2

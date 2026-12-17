@@ -28,7 +28,8 @@ open Real Filter Topology MeasureTheory ProbabilityTheory Polynomial
 
 /-! ## Algebra in ulomki -/
 
-/-- Razmerje se ne spremeni, če oba člena delimo z istim k ≠ 0.
+/-- Razmerje se ne spremeni, če oba člena delimo z istim k ≠ 0. Razmerje a : b je količnik a/b (v šoli b ≠ 0; pri b = 0
+sta v Leanu obe strani 0, ker je x/0 = 0).
 obrazec: »a : b = (a : k) : (b : k)« -/
 theorem krajsanje_razmerja (a b k : ℝ) (hk : k ≠ 0) : a / b = (a / k) / (b / k) := by
   rw [div_div_div_cancel_right₀ hk]
@@ -220,6 +221,66 @@ theorem sistem_dveh_enacb' (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (ha₁ : a₁ �
   have s := sistem_dveh_enacb a₂ b₂ c₂ a₁ b₁ c₁ ha₁ hb₂ hb₁
   exact ⟨s.2.1, s.2.2⟩
 
+/-- Sistem dveh linearnih enačb brez pogojev na koeficiente: natanko ena rešitev ⇔ determinanta
+D = a₁b₂ − a₂b₁ ≠ 0. Pri D = 0 in b₁c₂ ≠ b₂c₁ (ali a₁c₂ ≠ a₂c₁) rešitve ni; pri D = 0, b₁c₂ = b₂c₁ in b₁, b₂ ≠ 0 je
+rešitev neskončno (navzkrižna oblika razmerij, brez deljenja z 0). -/
+theorem sistem_determinanta (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) :
+    (a₁ * b₂ - a₂ * b₁ ≠ 0 ↔ ∃! p : ℝ × ℝ, a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂) ∧
+    (a₁ * b₂ = a₂ * b₁ → (b₁ * c₂ ≠ b₂ * c₁ ∨ a₁ * c₂ ≠ a₂ * c₁) →
+      {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂} = ∅) ∧
+    (b₁ ≠ 0 → b₂ ≠ 0 → a₁ * b₂ = a₂ * b₁ → b₁ * c₂ = b₂ * c₁ →
+      {p : ℝ × ℝ | a₁ * p.1 + b₁ * p.2 = c₁ ∧ a₂ * p.1 + b₂ * p.2 = c₂}.Infinite) := by
+  refine ⟨⟨fun hD => ?_, fun hu => ?_⟩, fun hD hc => ?_, fun hb₁ hb₂ hD hc => ?_⟩
+  · refine ⟨((c₁ * b₂ - c₂ * b₁) / (a₁ * b₂ - a₂ * b₁), (a₁ * c₂ - a₂ * c₁) / (a₁ * b₂ - a₂ * b₁)),
+      ⟨?_, ?_⟩, ?_⟩
+    · change a₁ * (_ / _) + b₁ * (_ / _) = c₁
+      rw [mul_div_assoc', mul_div_assoc', ← add_div, div_eq_iff hD]
+      ring
+    · change a₂ * (_ / _) + b₂ * (_ / _) = c₂
+      rw [mul_div_assoc', mul_div_assoc', ← add_div, div_eq_iff hD]
+      ring
+    · rintro ⟨x, y⟩ ⟨h1, h2⟩
+      refine Prod.ext ?_ ?_
+      · change x = _
+        rw [eq_div_iff hD]
+        linear_combination b₂ * h1 - b₁ * h2
+      · change y = _
+        rw [eq_div_iff hD]
+        linear_combination a₁ * h2 - a₂ * h1
+  · intro hD
+    obtain ⟨⟨x, y⟩, ⟨h1, h2⟩, huniq⟩ := hu
+    -- neničeln vektor jedra (u, w): a₁u + b₁w = 0, a₂u + b₂w = 0
+    obtain ⟨u, w, hne, k1, k2⟩ : ∃ u w : ℝ, (u, w) ≠ (0, 0) ∧ a₁ * u + b₁ * w = 0 ∧ a₂ * u + b₂ * w = 0 := by
+      by_cases h₁ : a₁ = 0 ∧ b₁ = 0
+      · by_cases h₂ : a₂ = 0 ∧ b₂ = 0
+        · exact ⟨1, 0, by simp, by simp [h₁.1, h₁.2], by simp [h₂.1, h₂.2]⟩
+        · refine ⟨-b₂, a₂, fun h => h₂ ?_, by simp [h₁.1, h₁.2], by ring⟩
+          simp only [Prod.mk.injEq, neg_eq_zero] at h
+          exact ⟨h.2, h.1⟩
+      · refine ⟨-b₁, a₁, fun h => h₁ ?_, by ring, by linear_combination hD⟩
+        simp only [Prod.mk.injEq, neg_eq_zero] at h
+        exact ⟨h.2, h.1⟩
+    have e := huniq (x + u, y + w) ⟨by simp only; linear_combination h1 + k1, by simp only; linear_combination h2 + k2⟩
+    apply hne
+    have := congrArg Prod.fst e
+    have := congrArg Prod.snd e
+    simp only at *
+    exact Prod.ext (by simp; linarith) (by simp; linarith)
+  · refine Set.eq_empty_iff_forall_notMem.2 fun ⟨x, y⟩ ⟨h1, h2⟩ => ?_
+    simp only at h1 h2
+    rcases hc with hc | hc
+    · exact hc (by linear_combination b₂ * h1 - b₁ * h2 - x * hD)
+    · exact hc (by linear_combination a₂ * h1 - a₁ * h2 + y * hD)
+  · refine Set.infinite_of_injective_forall_mem (f := fun x : ℝ => (x, (c₁ - a₁ * x) / b₁)) ?_ ?_
+    · intro x y hxy
+      exact (Prod.mk.inj hxy).1
+    · intro x
+      have e : b₁ * ((c₁ - a₁ * x) / b₁) = c₁ - a₁ * x := by field_simp
+      refine ⟨by simp only; linear_combination e, ?_⟩
+      simp only
+      apply mul_left_cancel₀ hb₁
+      linear_combination b₂ * e + (-x) * hD - hc
+
 /-! ## Koreni -/
 
 /-- Pri lihem n ima xⁿ = a natanko eno realno rešitev (to je ⁿ√a); ⁿ√(aⁿ) = a.
@@ -245,13 +306,14 @@ theorem koren_potence (n : ℕ) (a : ℝ) :
   refine ⟨fun hn hn0 => ?_, fun hn => (lihi_koren n hn a).2⟩
   rw [← hn.pow_abs, one_div, Real.pow_rpow_inv_natCast (abs_nonneg a) hn0]
 
-/-- Pri sodem n ≠ 0: za a > 0 sta rešitvi xⁿ = a natanko ±a^(1/n), za a < 0 rešitve ni.
+/-- Pri sodem n ≠ 0: za a > 0 sta rešitvi xⁿ = a natanko ±a^(1/n), za a < 0 rešitve ni, za a = 0 je edina rešitev 0.
 obrazec: »n \text{ sod},\ a > 0: x = \pm\sqrt[n]{a}«
 obrazec: »n \text{ sod},\ a > 0: x^n = a \Rightarrow x = \pm\sqrt[n]{a}«
 obrazec: »n \text{ sod},\ a < 0: \text{ni rešitev}« -/
 theorem sodi_koren (n : ℕ) (hn : Even n) (hn0 : n ≠ 0) (a x : ℝ) :
-    (0 < a → (x ^ n = a ↔ x = a ^ (1 / (n : ℝ)) ∨ x = -a ^ (1 / (n : ℝ)))) ∧ (a < 0 → x ^ n ≠ a) := by
-  refine ⟨fun ha => ?_, fun ha h => ?_⟩
+    (0 < a → (x ^ n = a ↔ x = a ^ (1 / (n : ℝ)) ∨ x = -a ^ (1 / (n : ℝ)))) ∧ (a < 0 → x ^ n ≠ a) ∧
+    (a = 0 → (x ^ n = a ↔ x = 0)) := by
+  refine ⟨fun ha => ?_, fun ha h => ?_, fun ha => by rw [ha, pow_eq_zero_iff hn0]⟩
   · have hr : 0 ≤ a ^ (1 / (n : ℝ)) := Real.rpow_nonneg ha.le _
     have hrn : (a ^ (1 / (n : ℝ))) ^ n = a := by rw [one_div, Real.rpow_inv_natCast_pow ha.le hn0]
     rw [← abs_eq hr, ← hn.pow_abs, ← pow_left_inj₀ (abs_nonneg x) hr hn0, hrn]
@@ -291,16 +353,18 @@ theorem koren_med_kvadratoma (a n : ℝ) (ha : 0 ≤ a) (h1 : a ^ 2 < n) (h2 : n
     a < √n ∧ √n < a + 1 :=
   ⟨(Real.lt_sqrt ha).2 h1, (Real.sqrt_lt' (by linarith)).2 h2⟩
 
-/-- Potence korenov (a, b ≥ 0).
-obrazec: »\left(\sqrt[3]{a}\right)^6 = a^2, \quad \left(\sqrt{b}\right)^6 = b^3« -/
+/-- Potence korenov (a, b ≥ 0; ∛ je a^(1/3), kar je v Leanu realni kubični koren le za a ≥ 0).
+obrazec: »\left(\sqrt[3]{a}\right)^6 = a^2, \quad \left(\sqrt{b}\right)^6 = b^3«
+pogoj: »a \ge 0« -/
 theorem potenci_korenov (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : (a ^ (1 / 3 : ℝ)) ^ 6 = a ^ 2 ∧ (√b) ^ 6 = b ^ 3 := by
   constructor
   · rw [← Real.rpow_natCast, ← Real.rpow_mul ha]
     norm_num
   · rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, Real.sq_sqrt hb]
 
-/-- Produkt kubičnih korenov (b ≥ 0).
-obrazec: »\sqrt[3]{b} \cdot \sqrt[3]{b^2} = \sqrt[3]{b^3} = b« -/
+/-- Produkt kubičnih korenov (b ≥ 0; ∛ je b^(1/3), kar je v Leanu realni kubični koren le za b ≥ 0).
+obrazec: »\sqrt[3]{b} \cdot \sqrt[3]{b^2} = \sqrt[3]{b^3} = b«
+pogoj: »b \ge 0« -/
 theorem produkt_kubicnih (b : ℝ) (hb : 0 ≤ b) :
     b ^ (1 / 3 : ℝ) * (b ^ 2) ^ (1 / 3 : ℝ) = (b ^ 3) ^ (1 / 3 : ℝ) ∧ (b ^ 3) ^ (1 / 3 : ℝ) = b := by
   have e : (b ^ 3) ^ (1 / 3 : ℝ) = b := by
@@ -469,7 +533,6 @@ srednja črta (v drugih nalogah označena s c) povprečje obeh.
 obrazec: »f_{\max} = |a| + d«
 obrazec: »f_{\min} = d - |a|«
 obrazec: »A = |a|«
-obrazec: »a = \dfrac{f_{\max} - f_{\min}}{2}«
 obrazec: »c = \dfrac{f_{\max} + f_{\min}}{2}« -/
 theorem amplituda_sinusoide (a b e d : ℝ) (hb : b ≠ 0) :
     IsGreatest (Set.range fun x => a * sin (b * x + e) + d) (|a| + d) ∧
@@ -495,6 +558,16 @@ theorem amplituda_sinusoide (a b e d : ℝ) (hb : b ≠ 0) :
     have := (abs_le.1 (hle x)).1
     simp only
     linarith
+
+/-- Pri a > 0 je amplituda a sama: a = (f_max − f_min)/2 (pri a < 0 je to |a|, glej `amplituda_sinusoide`).
+obrazec: »a = \dfrac{f_{\max} - f_{\min}}{2}«
+pogoj: »a > 0« -/
+theorem amplituda_pozitivna (a b e d : ℝ) (hb : b ≠ 0) (ha : 0 < a) :
+    IsGreatest (Set.range fun x => a * sin (b * x + e) + d) (a + d) ∧
+    IsLeast (Set.range fun x => a * sin (b * x + e) + d) (d - a) ∧ ((a + d) - (d - a)) / 2 = a := by
+  have h := amplituda_sinusoide a b e d hb
+  rw [abs_of_pos ha] at h
+  exact ⟨h.1, h.2.1, by ring⟩
 
 /-- Osnovna perioda f(x) = a sin(bx + e) + d (a ≠ 0, b > 0) je najmanjša pozitivna perioda T = 2π/b; zato b = 2π/T.
 obrazec: »T = \dfrac{2\pi}{b}«
@@ -695,8 +768,7 @@ theorem integral_xn (n : ℕ) (r : ℝ) (hr : r ≠ -1) :
       (fun x hx => (hG x hx).deriv.trans (hR 0 x hx).deriv.symm)
     exact ⟨C, fun x hx => by rw [hC hx]; simp⟩
 
-/-- ∫√x dx = (2/3) x√x + C na x > 0.
-obrazec: »\int \sqrt{x}\,dx = \dfrac{2}{3}x\sqrt{x} + C« -/
+/-- ∫√x dx = (2/3) x√x + C na x > 0: (2/3)x√x + C je primitivna funkcija (obe smeri v `integral_korena_vse`). -/
 theorem integral_korena (C x : ℝ) (hx : 0 < x) : HasDerivAt (fun x => 2 / 3 * x * √x + C) (√x) x := by
   have hs : 0 < √x := Real.sqrt_pos.2 hx
   have h : HasDerivAt (fun x => 2 / 3 * x * √x + C) _ x :=
@@ -708,8 +780,38 @@ theorem integral_korena (C x : ℝ) (hx : 0 < x) : HasDerivAt (fun x => 2 / 3 * 
   field_simp
   ring
 
-/-- Pot v času od 0 do T je ∫₀ᵀ v dt (s' = v, v integrabilna).
-obrazec: »s = \int_0^T v(t)\,dt« -/
+/-- ∫√x dx = (2/3) x√x + C na x > 0, obe smeri: vsak (2/3)x√x + C je primitivna funkcija √x in vsaka primitivna
+funkcija √x na x > 0 je te oblike.
+obrazec: »\int \sqrt{x}\,dx = \dfrac{2}{3}x\sqrt{x} + C« -/
+theorem integral_korena_vse :
+    (∀ C x : ℝ, 0 < x → HasDerivAt (fun x => 2 / 3 * x * √x + C) (√x) x) ∧
+    ∀ G : ℝ → ℝ, (∀ x, 0 < x → HasDerivAt G (√x) x) → ∃ C, ∀ x, 0 < x → G x = 2 / 3 * x * √x + C := by
+  refine ⟨fun C x hx => integral_korena C x hx, fun G hG => ?_⟩
+  obtain ⟨C, hC⟩ := (isOpen_Ioi (a := (0 : ℝ))).exists_eq_add_of_deriv_eq isPreconnected_Ioi
+    (g := fun x : ℝ => 2 / 3 * x * √x + 0)
+    (fun x hx => (hG x hx).differentiableAt.differentiableWithinAt)
+    (fun x hx => (integral_korena 0 x hx).differentiableAt.differentiableWithinAt)
+    (fun x hx => (hG x hx).deriv.trans (integral_korena 0 x hx).deriv.symm)
+  exact ⟨C, fun x hx => by rw [hC hx]; simp⟩
+
+/-- ∫xⁿ dx za celi n ≠ −1 (tudi negativni, npr. x⁻²) na x ≠ 0, torej tudi za x < 0.
+obrazec: »\int x^n\,dx = \dfrac{x^{n+1}}{n + 1} + C,\ n \ne -1« -/
+theorem integral_xn_celi (m : ℤ) (hm : m ≠ -1) (C x : ℝ) (hx : x ≠ 0) :
+    HasDerivAt (fun x : ℝ => x ^ (m + 1) / ((m : ℝ) + 1) + C) (x ^ m) x := by
+  have hm1 : (m : ℝ) + 1 ≠ 0 := by
+    intro h
+    apply hm
+    exact_mod_cast (show (m : ℝ) = -1 by linarith)
+  have h := ((hasDerivAt_zpow (m + 1) x (Or.inl hx)).div_const ((m : ℝ) + 1)).add_const C
+  convert h using 1
+  rw [add_sub_cancel_right]
+  push_cast
+  field_simp
+
+/-- Premik v času od 0 do T je ∫₀ᵀ v dt (s' = v, v integrabilna): s(T) − s(0) = ∫₀ᵀ v dt. Obrazec s = ∫₀ᵀ v dt je
+to pri s(0) = 0; prevožena pot (dolžina) je enaka le pri v ≥ 0, sicer je pot ∫₀ᵀ |v| dt.
+obrazec: »s = \int_0^T v(t)\,dt«
+pogoj: »s(0) = 0,\ v \ge 0« -/
 theorem pot_iz_hitrosti (s v : ℝ → ℝ) (T : ℝ) (hs : ∀ t, HasDerivAt s (v t) t)
     (hv : IntervalIntegrable v volume 0 T) : s T - s 0 = ∫ t in (0 : ℝ)..T, v t :=
   (intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hs t) hv).symm
@@ -828,11 +930,15 @@ example := (sistem_dveh_enacb' 1 1 1 2 2 3 (by norm_num) (by norm_num) (by norm_
   (Or.inl (by norm_num)) (by norm_num) (by norm_num)
 example := (sistem_dveh_enacb' 1 1 1 2 2 2 (by norm_num) (by norm_num) (by norm_num)).2
   (by norm_num) (Or.inl (by norm_num))
+example := (sistem_determinanta 1 1 2 1 2 3).1.1 (by norm_num)
+example := (sistem_determinanta 1 1 2 1 1 3).2.1 (by norm_num) (Or.inl (by norm_num))
+example := (sistem_determinanta 1 2 0 2 4 0).2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := lihi_koren 3 (by decide) (-8)
 example := (koren_potence 2 (-3)).1 (by decide) (by norm_num)
 example := (koren_potence 3 (-2)).2 (by decide)
 example := (sodi_koren 2 (by decide) (by norm_num) 4 2).1 (by norm_num)
-example := (sodi_koren 2 (by decide) (by norm_num) (-1) 0).2 (by norm_num)
+example := (sodi_koren 2 (by decide) (by norm_num) (-1) 0).2.1 (by norm_num)
+example := (sodi_koren 2 (by decide) (by norm_num) 0 0).2.2 rfl
 example := (kubicni_koren 8 2).1 fun x hx => (lihi_koren 3 (by decide) 2).2 x (by rw [hx]; norm_num)
 example := (kubicni_koren 8 2).2 (by norm_num) (by
   rw [show (8 : ℝ) = 2 ^ (3 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]; norm_num)
@@ -852,6 +958,7 @@ example := asimptoti_hiperbole 1 0 0 one_ne_zero
 example := (asimptota_eksponentne 1 2 0).1 (by norm_num)
 example := (asimptota_eksponentne 1 (1 / 2) 0).2 (by norm_num) (by norm_num)
 example := amplituda_sinusoide 1 1 0 0 one_ne_zero
+example := amplituda_pozitivna 2 1 0 0 one_ne_zero two_pos
 example := perioda_sinusoide 1 1 0 0 one_ne_zero one_pos
 example := (perioda_sinusoide 1 1 0 0 one_ne_zero one_pos).2 (2 * π / 1) rfl
 example := perioda_tangensa 1 1 0 0 one_ne_zero one_pos
@@ -867,6 +974,9 @@ example := (integral_xn 2 (1 / 2) (by norm_num)).2.2.1 0 1 one_pos
 example := (integral_xn 2 (-1 / 2) (by norm_num)).2.2.2 (fun x => x ^ ((-1 / 2 : ℝ) + 1) / ((-1 / 2 : ℝ) + 1) + 7)
   ((integral_xn 2 (-1 / 2) (by norm_num)).2.2.1 7)
 example := integral_korena 0 1 one_pos
+example := integral_korena_vse
+example := (integral_korena_vse.2 (fun x => 2 / 3 * x * √x + 4) (fun x hx => integral_korena 4 x hx))
+example := integral_xn_celi (-3) (by norm_num) 0 (-1) (by norm_num)
 example := pot_iz_hitrosti id (fun _ => 1) 1 (fun t => hasDerivAt_id t) intervalIntegrable_const
 example := (eksponentna_rast 1).2 (fun x => exp (1 * x)) (eksp_odvod 1) 0
 example := eksponentni_model (fun x => exp (1 * x)) 1 (eksp_odvod 1) 2

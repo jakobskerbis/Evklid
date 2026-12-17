@@ -343,10 +343,9 @@ theorem kubicni_razcep (p : ℝ[X]) (x₁ x₂ x₃ : ℝ) (hd : p.natDegree = 3
   simp [mul_assoc]
 
 /-- Vodoravna asimptota racionalne funkcije p/q (v +∞ in v −∞): pri st(p) < st(q) je y = 0, pri st(p) = st(q) je y = aₙ/bₙ
-(količnik vodilnih koeficientov).
+(količnik vodilnih koeficientov). Pri q = 0 (ni racionalna funkcija) velja trivialno, ker je x/0 = 0.
 obrazec: »\text{st}(p) < \text{st}(q):\ y = 0«
-obrazec: »\text{st}(p) = \text{st}(q):\ y = \dfrac{a_n}{b_n}«
-obrazec: »y = \dfrac{a_n}{b_n}« -/
+obrazec: »\text{st}(p) = \text{st}(q):\ y = \dfrac{a_n}{b_n}« -/
 theorem asimptota_racionalne (p q : ℝ[X]) :
     (p.degree < q.degree → Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 0) ∧
       Tendsto (fun x => p.eval x / q.eval x) atBot (𝓝 0)) ∧
@@ -362,12 +361,54 @@ theorem asimptota_racionalne (p q : ℝ[X]) :
     simp only [hd, sub_self, zpow_zero, mul_one] at h
     exact h.tendsto_nhds tendsto_const_nhds
 
-/-- Poševna asimptota: pri f = k + o/q s st(o) < st(q) gre f − k proti 0 v +∞ in v −∞.
+/-- Obrazec y = aₙ/bₙ brez pogoja velja le pri enakih stopnjah števca in imenovalca.
+obrazec: »y = \dfrac{a_n}{b_n}«
+pogoj: »\text{st}(p) = \text{st}(q)« -/
+theorem asimptota_enake_stopnje (p q : ℝ[X]) (hd : p.natDegree = q.natDegree) :
+    Tendsto (fun x => p.eval x / q.eval x) atTop (𝓝 (p.leadingCoeff / q.leadingCoeff)) ∧
+    Tendsto (fun x => p.eval x / q.eval x) atBot (𝓝 (p.leadingCoeff / q.leadingCoeff)) :=
+  (asimptota_racionalne p q).2 hd
+
+/-- Poševna asimptota, zadnji korak: pri f = k + o/q s st(o) < st(q) gre f − k proti 0 v +∞ in v −∞. Povezavo s
+količnikom deljenja p : q in st(k) = 1 dokaže `posevna_asimptota_kolicnik`.
 obrazec: »f(x) = k(x) + \dfrac{o}{q(x)}\ \Rightarrow\ y = k(x)« -/
 theorem posevna_asimptota (k o q : ℝ[X]) (h : o.degree < q.degree) :
     Tendsto (fun x => (k.eval x + o.eval x / q.eval x) - k.eval x) atTop (𝓝 0) ∧
     Tendsto (fun x => (k.eval x + o.eval x / q.eval x) - k.eval x) atBot (𝓝 0) := by
   simpa using (asimptota_racionalne o q).1 h
+
+/-- Racionalna funkcija p/q (q ≠ 0) z deljenjem p = q·k + o, st(o) < st(q): graf se v ±∞ približuje grafu količnika
+k; pri st(p) = st(q) + 1 je st(k) = 1, torej je asimptota premica (poševna asimptota).
+obrazec: »f(x) = k(x) + \dfrac{o}{q(x)}\ \Rightarrow\ y = k(x)« -/
+theorem posevna_asimptota_kolicnik (p q k o : ℝ[X]) (hq : q ≠ 0) (hp : p = q * k + o) (ho : o.degree < q.degree) :
+    Tendsto (fun x => p.eval x / q.eval x - k.eval x) atTop (𝓝 0) ∧
+    Tendsto (fun x => p.eval x / q.eval x - k.eval x) atBot (𝓝 0) ∧
+    (p.natDegree = q.natDegree + 1 → k.natDegree = 1) := by
+  have hf : ∀ x, q.eval x ≠ 0 → p.eval x / q.eval x - k.eval x = o.eval x / q.eval x := fun x hx => by
+    rw [hp, eval_add, eval_mul]
+    field_simp
+    ring
+  have h := (asimptota_racionalne o q).1 ho
+  refine ⟨h.1.congr' ?_, h.2.congr' ?_, fun hd => ?_⟩
+  · filter_upwards [eventually_atTop_not_isRoot hq] with x hx
+    exact (hf x hx).symm
+  · filter_upwards [eventually_atBot_not_isRoot hq] with x hx
+    exact (hf x hx).symm
+  · have hk : k ≠ 0 := by
+      rintro rfl
+      rw [mul_zero, zero_add] at hp
+      rw [hp] at hd
+      have := natDegree_lt_natDegree (p := o) (by rintro rfl; simp at hd) ho
+      omega
+    have hdeg : (q * k).degree = q.degree + k.degree := degree_mul
+    have hlt : o.degree < (q * k).degree := by
+      rw [hdeg]
+      calc o.degree < q.degree := ho
+        _ ≤ q.degree + k.degree := by
+          rw [degree_eq_natDegree hq, degree_eq_natDegree hk]
+          exact_mod_cast Nat.le_add_right _ _
+    rw [hp, natDegree_add_eq_left_of_degree_lt hlt, natDegree_mul hq hk] at hd
+    omega
 
 /-! ## Binomski izrek in vrste -/
 
@@ -564,6 +605,8 @@ example := kubicni_razcep (X * (X - C 1) * (X - C 2)) 0 1 2
 example := (asimptota_racionalne 1 X).1 (by rw [degree_one, degree_X]; norm_num)
 example := (asimptota_racionalne X (2 * X)).2 (by rw [natDegree_X, natDegree_mul (by norm_num) X_ne_zero]; simp)
 example := posevna_asimptota X 1 X (by rw [degree_one, degree_X]; norm_num)
+example := asimptota_enake_stopnje X (2 * X) (by rw [natDegree_X, natDegree_mul (by norm_num) X_ne_zero]; simp)
+example := posevna_asimptota_kolicnik (X ^ 2 + 1) X X 1 X_ne_zero (by ring) (by rw [degree_one, degree_X]; norm_num)
 example := simetrija_binoma 5 2 (by norm_num)
 example := geometrijska_konvergenca 1 (1 / 2) one_ne_zero
 example := varcevanje 100 1.02 3 (by norm_num)

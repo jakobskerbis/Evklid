@@ -7,12 +7,21 @@ Zapis v docstringu (bere ga scripts/lean-popis.mjs):
   * obrazec: »<dobesedni niz iz polja formula>«   trditev, ki jo izrek dokaže
   * iz: »<definicija ali naravni zakon>«          izhodišče, ki ni matematična trditev (definicija količine ali
                                                   zakon narave); izrek dokaže le, da obrazec iz njega sledi
+  * pogoj: »<pogoj>«                              izrek je dokazan le pod pogojem, ki ga prikazani obrazec ne pove
+                                                  in pri katerem je obrazec brez njega napačen ali ni zajet (npr.
+                                                  √(a²) = a le za a ≥ 0); pogoj da okvir naloge (a ∈ ℕ …); popis te
+                                                  obrazce šteje ločeno (scripts/lean-popis.mjs)
 Model: realna števila (ℝ); količine iz fizike in kemije so pozitivna realna števila, enote niso del izreka.
 Dvoumni zapisi so prebrani šolsko: »\int f\,dx = F + C« pomeni F' = f (na področju, kjer je F odvedljiva),
 »\log_a« zahteva a > 0, a ≠ 1 in pozitivne argumente.
 Ni v Leanu: definicije (D = b² − 4ac, ρ = m/V …) in naravni zakoni (pV = nRT, U = RI …) kot taki.
 Šolski pogoji (imenovalec ≠ 0, a ≠ 0 pri a⁰ in a⁻ⁿ, osnova logaritma a > 0, a ≠ 1) so izpuščeni tam, kjer enakost v
 Leanu velja tudi brez njih (deljenje z 0 je v Leanu 0): izrek je tako le močnejši, pri šolskih pogojih pove isto.
+Enako za druge razširitve Mathliba zunaj šolskega definicijskega območja: √x = 0 za x < 0, log x = log |x| in log 0 = 0,
+arcsin in arccos zunaj [−1, 1], tan pri cos = 0 je 0, kot z ničelnim vektorjem je π/2. Izrek, ki ne zahteva šolskega
+pogoja (u > 0 pri (√u)', x > 0 pri (ln x)', |x| ≤ 1, cos ≠ 0), velja tudi tam, kjer je šolska stran nedefinirana; v
+šolskem območju nikjer ne da druge vrednosti. Izrojeni liki (paralelogram z A, B, D na premici, »krožnica« z r = 0,
+»parabola« s p = 0) so zajeti, kjer izrek drži tudi zanje.
 Potenčna pravila so dokazana za cele eksponente (a ≠ 0) in za realne (a > 0), odvod potence za realni eksponent
 (x > 0) in cel eksponent (x ≠ 0); nedoločeni integral pove obe smeri: dana funkcija je primitivna in vsaka
 primitivna funkcija je te oblike (na intervalu, kjer obrazec velja). Ožje od šole: Vieta za realni rešitvi,
