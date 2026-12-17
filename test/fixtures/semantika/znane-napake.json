@@ -38,12 +38,6 @@
       "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
     },
     {
-      "primer": "SEM-003",
-      "izvedba": "sympy",
-      "razlog": "»-2« napačno (pričakovano pravilno); »1 + √3·i« pravilno (pričakovano napačno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
       "primer": "SEM-004",
       "izvedba": "kalkulator",
       "razlog": "0 namesto nedefinirano: vrne vrednost, ki ne obstaja",
@@ -80,54 +74,6 @@
       "vzrok": "public/graph/toolscore.js:122–127 C.pow (točno le |n| ≤ 64, sicer exp/ln)"
     },
     {
-      "primer": "SEM-008",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-009",
-      "izvedba": "sympy",
-      "razlog": "»1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-011",
-      "izvedba": "sympy",
-      "razlog": "»4« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-012",
-      "izvedba": "sympy",
-      "razlog": "»-2« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-013",
-      "izvedba": "sympy",
-      "razlog": "»-8« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-016",
-      "izvedba": "sympy",
-      "razlog": "»-2« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-018",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-019",
-      "izvedba": "sympy",
-      "razlog": "»-3« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
       "primer": "SEM-020",
       "izvedba": "kalkulator",
       "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
@@ -144,12 +90,6 @@
       "izvedba": "skener-sodba",
       "razlog": "»-1« napačno (pričakovano pravilno)",
       "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-020",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
     },
     {
       "primer": "SEM-021",
@@ -170,12 +110,6 @@
       "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
     },
     {
-      "primer": "SEM-021",
-      "izvedba": "sympy",
-      "razlog": "»1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
       "primer": "SEM-022",
       "izvedba": "kalkulator",
       "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
@@ -192,24 +126,6 @@
       "izvedba": "skener-sodba",
       "razlog": "»-1« napačno (pričakovano pravilno)",
       "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-022",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-024",
-      "izvedba": "sympy",
-      "razlog": "»-∛2« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-025",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
     },
     {
       "primer": "SEM-026",
@@ -230,30 +146,6 @@
       "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
     },
     {
-      "primer": "SEM-027",
-      "izvedba": "sympy",
-      "razlog": "»-5« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-030",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-031",
-      "izvedba": "sympy",
-      "razlog": "»-1/2« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
-      "primer": "SEM-040",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
-    },
-    {
       "primer": "SEM-041",
       "izvedba": "kalkulator",
       "razlog": "nedefinirano namesto -1: pravi, da ni definirano",
@@ -270,12 +162,6 @@
       "izvedba": "skener-sodba",
       "razlog": "»-1« napačno (pričakovano pravilno)",
       "vzrok": "public/scan/verify.js:800 equalNumerically → public/graph/math.js:119–127 pow"
-    },
-    {
-      "primer": "SEM-041",
-      "izvedba": "sympy",
-      "razlog": "»-1« napačno (pričakovano pravilno)",
-      "vzrok": "server/cas/worker.py:806 op_value (parse: glavna kompleksna veja; realni lihi koren ni podprt)"
     },
     {
       "primer": "SEM-049",
@@ -344,24 +230,6 @@
       "vzrok": "public/graph/toolscore.js:120 C.pow (0^n z n < 0 vrne 0)"
     },
     {
-      "primer": "SEM-063",
-      "izvedba": "sympy",
-      "razlog": "»3π/4« napačno (pričakovano pravilno); »-π/4« pravilno (pričakovano napačno)",
-      "vzrok": "server/cas/worker.py:93 arccot → sp.acot (zaloga (−π/2, π/2], ne (0, π))"
-    },
-    {
-      "primer": "SEM-066",
-      "izvedba": "sympy",
-      "razlog": "»5π/6« napačno (pričakovano pravilno); »-π/6« pravilno (pričakovano napačno)",
-      "vzrok": "server/cas/worker.py:93 arccot → sp.acot (zaloga (−π/2, π/2], ne (0, π))"
-    },
-    {
-      "primer": "SEM-068",
-      "izvedba": "sympy",
-      "razlog": "»2π/3« napačno (pričakovano pravilno); »-π/3« pravilno (pričakovano napačno)",
-      "vzrok": "server/cas/worker.py:93 arccot → sp.acot (zaloga (−π/2, π/2], ne (0, π))"
-    },
-    {
       "primer": "SEM-077",
       "izvedba": "vadnica",
       "razlog": "»35 %« napačno (pričakovano pravilno); »0,35 %« pravilno (pričakovano napačno)",
@@ -486,12 +354,6 @@
       "izvedba": "preveri-se",
       "razlog": "»75 %« napačno (pričakovano pravilno); »0,75 %« pravilno (pričakovano napačno)",
       "vzrok": "public/preveri-se.js:124 checkNumber (enota za številom, tudi »%«, se ne upošteva)"
-    },
-    {
-      "primer": "SEM-090",
-      "izvedba": "sympy",
-      "razlog": "»0,7« pravilno (pričakovano napačno)",
-      "vzrok": "server/cas/worker.py:372 decimals_tol (meja pol enote vključena, ×1,0001: 0,7 sprejme za 0,75)"
     },
     {
       "primer": "SEM-102",
