@@ -13,7 +13,7 @@ const fin = Number.isFinite;
 export function tocnoVPlavajoci(raw, x) {
   try {
     const s = surdOf(parse(prep(String(raw))));
-    if (!s) return false; // zapisa ne znamo točno (prevelik eksponent, π …): točnosti ne moremo potrditi
+    if (!s) return null; // zapisa ne znamo točno (π, e, prevelik eksponent): ne vemo
     if (!s.w.zero) return null;
     return qFromFloat(x).eq(s.u);
   } catch {

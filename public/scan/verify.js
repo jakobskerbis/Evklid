@@ -721,7 +721,8 @@ function check(problemText, ai) {
         // točno, kjer znamo (polinomski imenovalec, racionalna vrednost); sicer v plavajoči vejici le, ko je x tam točno
         // zapisano število (»1000 + 10^(-30)« je tam 1000: MAT-04)
         const tocno = imenovalecTocnoNic(problemText, v, raw);
-        if (tocno === true || (tocno === null && fin(x) && ims.some((d) => d({ [v]: x }) === 0) && tocnoVPlavajoci(raw, x) !== false)) return { verified: false, reason: "wrong", zunajObmocja: true, evidence: { holds: false, how: "exact" } };
+        const izgubljeno = mesaneVelikosti(raw) || tocnoVPlavajoci(raw, x) === false;
+        if (tocno === true || (tocno === null && fin(x) && ims.some((d) => d({ [v]: x }) === 0) && !izgubljeno)) return { verified: false, reason: "wrong", zunajObmocja: true, evidence: { holds: false, how: "exact" } };
       }
       // »2kπ« (k ob števki) je periodična rešitev kot »2*k*pi«; isti vzorec kot periodicClaim v server/scan.js. Zapis s k,
       // ki ne da periode (»30 + 0k«), gre po neperiodični poti (iskanje do ±10⁶ in Sturm).
@@ -776,12 +777,12 @@ function check(problemText, ai) {
       for (let i = 0; i < sols.length; i++) {
         if (satisfies(problemText, { [v]: sols[i] }) === true) continue;
         if (tolOf(i) > 1e-12 && rootNear(ast, v, sols[i], tolOf(i))) continue;
-        if (razlika && surovi.length === sols.length && mesaneVelikosti(surovi[i]) && negotovoBlizu(razlika, sols[i])) return { verified: false, reason: "unknown" };
+        if (razlika && surovi.length === sols.length && mesaneVelikosti(surovi[i]) && negotovoBlizu(razlika, sols[i])) return { verified: false, reason: "unknown", negotovo: true };
         return { verified: false, reason: "wrong" };
       }
       if (!periodic) {
         // nasprotna predznaka (−10⁻¹⁰ in 10⁻¹⁰) nista ista rešitev, tudi kadar sta po absolutni meri blizu (MAT-04)
-        const ista = (s, r, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001) && !(s * r < 0 && Math.min(Math.abs(s), Math.abs(r)) > 1e-14);
+        const ista = (s, r, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001) && !(s * r < 0 && Math.min(Math.abs(s), Math.abs(r)) > 1e-200);
         const missing = scanRoots(problemText, v).filter((r) => !sols.some((s, i) => ista(s, r, i)));
         if (missing.length) return { verified: false, reason: "missing", missing };
       }

@@ -75,6 +75,27 @@ test("MAT-04: dokazane napake ostanejo »Napačno«", async () => {
   assert.equal(mesaneVelikosti("-2+sqrt(5)"), false);
 });
 
+test("pregled MAT-04/22: brez novih lažnih potrditev s SymPy", async () => {
+  for (const cas of await nacini()) {
+    for (const [t, s] of [
+      // nepopolne rešitve v stopinjah (SymPy popolnost preveri le na [−20, 20])
+      ["sin(x°)=1/2", eq(["30°+360°*k"])],
+      ["sin(x°)=1/2", eq(["30°", "150°"])],
+      ["cos(x°)=0", eq(["90°+360°*k"])],
+      ["tan(x°)=1", eq(["45°"])],
+      ["sin(2*x°)=0", eq(["180°*k"])],
+      // odpravljiva luknja v iracionalni točki: imenovalec je 0
+      ["(x-pi)^2/(x-pi)=0", eq(["pi"])],
+      ["x+sin(x)/sin(x)=pi+1", eq(["pi"])],
+      ["x*(x-e)/(x-e)=e", eq(["e"])],
+      // napačen odgovor na drugi strani pola (SymPy ga sprejme le številsko)
+      ["1/x+1/(x-1)=10^16", eq(["(10^16-2+sqrt(10^32+4))/(2*10^16)", "(10^16-2-sqrt(10^32+4))/(2*10^16)"])],
+      ["1/x^2=10^28", eq(["10^(-14)"])],
+      ["1/(x-1000)=10^30", eq(["1000-10^(-30)"])],
+    ]) assert.ok(!POTRJENO.has(await status(t, s, cas)), `${t} ${JSON.stringify(s.solutions)} cas=${cas}`);
+  }
+});
+
 test("MAT-22: neznanka v stopinjah se ne pretvori dvakrat", async () => {
   for (const cas of await nacini()) {
     for (const [t, s] of [
