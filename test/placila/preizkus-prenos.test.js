@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { carriesToStripe, trialKept, CARRY_MIN_MS } from "../../server/accounts/plans.js";
+import { promoEndingEmail } from "../../server/accounts/email.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 
 const YEAR = new Date().getFullYear();
@@ -167,4 +168,31 @@ test("AUDIT-202: Račun obljubo pokaže le po trial_kept s strežnika; besedila 
     const ui = JSON.parse(readFileSync(new URL(`../../public/i18n/ui/${lang}.json`, import.meta.url), "utf8"));
     for (const key of ["pay.trialNotKept", "pay.trialChanged"]) assert.ok(ui[key]?.length > 20, `${lang} ${key}`);
   }
+});
+
+// AUDIT-204: opomnik 7 dni pred koncem aktivacijske kode je brezpogojno obljubil »Prvo plačilo bo šele po koncu kode.«,
+// blagajna pa preostanek kode prenese v Stripe le pri več kot 49 urah. Obljuba zdaj velja le za izbiro vsaj tri dni prej.
+test("AUDIT-204: opomnik o koncu kode obljubi kasnejše prvo plačilo le pogojno, pogoj se ujema z blagajno", async () => {
+  const mail = promoEndingEmail("20. 12. 2026", "https://evklid.app/");
+  const sentence = "Če jo izberete vsaj tri dni pred koncem kode, bo prvo plačilo šele po njenem koncu.";
+  for (const part of [mail.html, mail.text]) {
+    assert.ok(!part.includes("Prvo plačilo bo šele po koncu kode."), "brez brezpogojne obljube");
+    assert.ok(part.includes(sentence), "pogojna obljuba v HTML in besedilnem delu");
+  }
+  // Tri dni je nad pragom prenosa (49 ur), zato obljuba vedno drži.
+  assert.ok(72 * HOUR > CARRY_MIN_MS);
+  await withServer(async ({ register, setTrial, stripe, store }) => {
+    const { call, id } = await register("koda@p.si", "1983-03-03");
+    assert.equal((await call("/api/students", { method: "POST", body: { name: "Eva", birth_year: YEAR - 13, consent: true } })).status, 201);
+    setTrial(id, -1);
+    for (const [hours, kept] of [[72, true], [48, false]]) {
+      const until = inHours(hours);
+      store.db.prepare("UPDATE parents SET promo_until = ? WHERE id = ?").run(until, id);
+      const co = await call("/api/billing/checkout", { method: "POST", body: { seats: 1, interval: "month", ...PAY } });
+      assert.equal(co.status, 200, JSON.stringify(co.body));
+      const trialEnd = stripe.sessions().at(-1).body["subscription_data[trial_end]"];
+      if (kept) assert.equal(Number(trialEnd), Math.floor(Date.parse(until) / 1000), `${hours} h: prvo plačilo po koncu kode`);
+      else assert.equal(trialEnd, undefined, `${hours} h: prvo plačilo takoj`);
+    }
+  });
 });
