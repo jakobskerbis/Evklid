@@ -174,7 +174,7 @@ test("AUDIT-202: Račun obljubo pokaže le po trial_kept s strežnika; besedila 
 // blagajna pa preostanek kode prenese v Stripe le pri več kot 49 urah. Obljuba zdaj velja le za izbiro vsaj tri dni prej.
 test("AUDIT-204: opomnik o koncu kode obljubi kasnejše prvo plačilo le pogojno, pogoj se ujema z blagajno", async () => {
   const mail = promoEndingEmail("20. 12. 2026", "https://evklid.app/");
-  const sentence = "Če jo izberete vsaj tri dni pred koncem kode, bo prvo plačilo šele po njenem koncu.";
+  const sentence = "Če jo izberete vsaj tri dni pred koncem kode, bo prvo plačilo šele, ko se koda izteče.";
   for (const part of [mail.html, mail.text]) {
     assert.ok(!part.includes("Prvo plačilo bo šele po koncu kode."), "brez brezpogojne obljube");
     assert.ok(part.includes(sentence), "pogojna obljuba v HTML in besedilnem delu");

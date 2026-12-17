@@ -177,7 +177,7 @@ export function paymentFailedEmail(appUrl, graceDays) {
 // 7 dni pred koncem aktivacijske kode.
 // AUDIT-204: blagajna prenese preostanek kode v Stripe le pri več kot 49 urah (plans.js carriesToStripe), zato
 // obljuba o kasnejšem prvem plačilu velja le za izbiro vsaj tri dni pred koncem; e-pošta gre lahko tudi pozneje.
-const PROMO_FIRST_CHARGE = "Če jo izberete vsaj tri dni pred koncem kode, bo prvo plačilo šele po njenem koncu.";
+const PROMO_FIRST_CHARGE = "Če jo izberete vsaj tri dni pred koncem kode, bo prvo plačilo šele, ko se koda izteče.";
 export function promoEndingEmail(untilText, appUrl) {
   return {
     subject: "Evklid: brezplačni dostop se kmalu konča",
