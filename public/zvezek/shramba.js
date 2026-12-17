@@ -3,7 +3,7 @@
 // public/offline.js clearPrivate bazo izbriše ob odjavi; pred tem jo odjava pošlje na strežnik (posljiPredOdjavo).
 // Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
 import { cistJezicek } from "./kazalo.js";
-import { vZapis, MAX_POTEZ, STRAN_B } from "./poteza.js";
+import { vZapis, MAX_POTEZ, STRAN_B, mejeVsebine } from "./poteza.js";
 import { predmetIzZapisa } from "./evklid.js";
 
 const ZAMIK = 1200; // ms po zadnji spremembi
@@ -145,7 +145,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   let vTeku = 0;
   const stanje = () => obStanju(zavrnjene.size ? "error" : caka.size ? "offline" : cakajo.size || vTeku ? "saving" : "saved", [...zavrnjene.values()][0] || null);
   const kljuc = (zid, sid) => `${studentId}:${zid}:${sid}`;
-  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: 1, pt: 1 });
+  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map((s) => vZapis(s, mejeVsebine(stran.format))), predmeti: (stran.predmeti || []).map((p) => predmetIzZapisa(p, mejeVsebine(stran.format))).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: 2, pt: 1 });
   const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
 
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik

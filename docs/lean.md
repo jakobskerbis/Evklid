@@ -86,6 +86,12 @@ ki ni natanko trditve + `napacno` + nerazvrščeni. Pri FIZ in KEM
 idealnem plinu, Hessov zakon …), ki je v Leanu aksiom; vsaka preureditev (m = ρ·V), kombinacija in posledica (t = √(2h/g),
 razmerja množin iz urejene enačbe) je `trditev`. Ob dvomu velja `trditev` (imenovalec se ne zmanjša).
 
+Skriti pogoji (17. 12. 2026, pregled zvestobe LEAN-Z-17): kadar izrek obrazec dokaže le pod pogojem, ki ga prikazani
+obrazec ne pove, in je obrazec brez pogoja napačen ali ni zajet (√(a²) = a le za a ≥ 0, ∛ le za a ≥ 0), ima docstring
+vrstico `pogoj: »…«`. Tak obrazec šteje med dokazane (pogoj da okvir naloge), popis pa ga izpiše ločeno kot »dokazan le
+pod pogojem« (manjši je boljše, cilj 0): popravek je pogoj v obrazcu generatorja (vsebina, kartica j) ali širši dokaz.
+Pogoji definicijskega območja (imenovalec ≠ 0, x > 0 pri log) niso skriti pogoji (glej glavo `Obrazci.lean`).
+
 ## Lekcije (L2)
 
 Ena datoteka na lekcijo: `lean/Evklid/Lekcije/<PODROCJE>/<ImeVCamelCase>.lean` (npr. `MAT-SS-4/binomski-izrek.md`
