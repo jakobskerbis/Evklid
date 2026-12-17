@@ -86,8 +86,13 @@ export class OfflineError extends Error {
   }
 }
 
+// AUDIT-229: ob menjavi poti med prenosom se prenosa za isti profil prekrivata. Shrani se le odgovor za pot, ki jo profil
+// zadnjo zahteva (tudi če je bila takrat že v svežem paketu); pozni odgovor za prejšnjo pot ne prepiše paketa.
+const packWant = new Map(); // profil → zadnja zahtevana pot
+
 // Prenese nov paket, če je stari starejši od dneva ali za drugo pot.
 export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
+  packWant.set(String(sid), pathKey);
   if (!navigator.onLine) return getPack(sid);
   const old = getPack(sid);
   // Paket iz različice pred PR 786 (enota brez hasUnit) je zastarel tudi, če je mlajši od dneva.
@@ -96,6 +101,7 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
   if (limitAt && Date.now() - limitAt < LIMIT_MS && Date.now() >= limitAt) return old;
   try {
     const pack = await api(`/api/students/${sid}/offline-pack?path=${encodeURIComponent(pathKey)}`);
+    if (packWant.get(String(sid)) !== pathKey) return getPack(sid);
     // Če ni prostora (zasebno okno, poln pomnilnik), paket preprosto ni na voljo.
     if (!write(PACK(sid), pack)) return old;
     return pack;
