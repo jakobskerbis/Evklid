@@ -36,3 +36,16 @@ test("približek za »\\approx« ni del enačbe", () => {
   assert.equal(sodba("Reši 3x + 2 = 12", "$x = \\frac{11}{3} \\approx 3{,}67$"), "napaka");
   assert.equal(sodba("Reši 3x + 2 = 12", "$3x = 11 \\Rightarrow x \\approx 3{,}67$"), "napaka");
 });
+
+test("pregled: napačen približek ni potrjen, ostanek za »≈« ni del enačbe", () => {
+  // korak drži, zaokrožitev ne → brez potrditve (prej lažno »prav«, ki bi utišal inštruktorja)
+  for (const k of ["$3x = 10 \\Rightarrow x \\approx 4$", "$3x = 10 \\Rightarrow x \\approx -3{,}33$", "$3x = 10 \\Rightarrow x \\approx 3{,}33 \\cdot 1$", "$3x = 10 \\approx 9 + 1$"]) assert.equal(sodba("Reši 3x + 2 = 12", k), null, k);
+  for (const k of ["$x = \\frac{5}{2} \\approx 4$", "$x = \\frac{5}{2} ≈ 4$"]) assert.equal(sodba("Reši 2x = 5", k), null, k);
+  assert.equal(sodba("Reši 3x + 2 = 12", "$x = \\frac{10}{3} \\approx 3{,}3$"), "prav");
+});
+
+test("MAT-07: arcctg v stopinjah in pri preverjanju enot kota", async () => {
+  const { degreesToCalc } = await import("../../public/graph/model.js");
+  assert.equal(degreesToCalc("arcctg(x)"), "(arcctg(x)·180/π)");
+  assert.equal(degreesToCalc("arctg(x)"), "(arctg(x)·180/π)");
+});

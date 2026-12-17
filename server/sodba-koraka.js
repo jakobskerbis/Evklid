@@ -352,7 +352,15 @@ function equationFindings(text, pre, prevTutor) {
   }
   // »x = \frac{10}{3} \approx 3{,}33«, »3x = 10 \Rightarrow x \approx 3{,}33«: približek ni del enačbe (prej »x = (10/3) 3,33«
   // in lažno »does not follow«); zaokroženo vrednost sodi claimNote
-  for (const eq of studentEquations(String(text).replace(/(?:(?<![\p{L}\d\\])[a-zA-Z](?:_?\{?\d\}?)?\s*)?(?:\\approx|\\doteq|≈|≐)\s*[-−+]?\d+(?:(?:[.,]|\{,\})\d+)?/gu, " "), v)) {
+  const APPROX = /(?:(?<![\p{L}\d\\])([a-zA-Z])(?:_?\{?\d\}?)?\s*)?(?:\\approx|\\doteq|≈|≐)\s*([-−+]?\d+(?:(?:[.,]|\{,\})\d+)?)?[^$\n]*?(?=\\Rightarrow|\\implies|\\Leftrightarrow|⇒|⇔|→|\\to(?![a-z])|\\quad|\\qquad|\\text|\$|\n|[,;]\s|$)/gu;
+  const badApprox = [...String(text).matchAll(APPROX)].some((m) => {
+    if (m[1] && m[1] !== v) return false;
+    // približek brez števila (»≈ \\frac{10}{3}«, »≈ \\pm 1{,}41«) ali z računom za njim (»≈ 2{,}5 + 1«): ne znamo preveriti
+    if (!m[2] || /[-+−*/^·×÷:=]|\\(?:cdot|times|frac|pm)/.test(m[0].slice(m[0].indexOf(m[2]) + m[2].length))) return true;
+    const d = /(?:[.,]|\{,\})(\d+)$/.exec(m[2])?.[1].length || 0;
+    return !has(ref.sols, Number(m[2].replace("−", "-").replace("{,}", ".").replace(",", ".")), 1.01 * (d ? 10 ** -d : 0.5));
+  });
+  for (const eq of studentEquations(String(text).replace(APPROX, " "), v)) {
     if (show(eq) === show(ref.eq)) continue; // učenec prepiše nalogo
     // Končno vrednost (»x = 7«) pri nalogi iz učenčevega sporočila sodi claimNote.
     if (problems.length && new RegExp(`^\\s*${v}(?:_?\\d)?\\s*=\\s*[-+]?[\\d.]+\\s*$`).test(eq)) continue;
@@ -362,6 +370,7 @@ function equationFindings(text, pre, prevTutor) {
     const refTex = `$${show(ref.eq)}$`;
     const tol = decimalsTol(eq);
     if (sameSet(mine, sols, tol)) {
+      if (badApprox) continue; // »3x = 10 ⇒ x ≈ 4«: korak drži, zaokrožitev ne; brez potrditve
       out.right.push(`the student's equation $${show(eq)}$ has exactly the same solutions as ${refTex} (${setTex(v, sols)}), so this step is correct`);
       out.rightFacts.push({ kind: "rightStep", stmt: plainToTex(show(eq)), eq: plainToTex(show(ref.eq)), right: sols.length ? plainToTex(setTex(v, sols)) : null });
       continue;
