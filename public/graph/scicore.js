@@ -954,9 +954,9 @@ export const CONSTANTS = [
   { id: "p0", sym: "p_0", value: 101325, unit: "Pa" },
 ];
 
-/** Konstanta kot besedilo za vnos (npr. »6,62607015E-34«). */
+/** Konstanta kot besedilo za vnos (npr. »6,62607015·10^(-34)«; MAT-12: ne »E-34«, ker je E lahko shranjena spremenljivka). */
 export function constantText(c, comma = true) {
-  const s = Math.abs(c.value) >= 1e6 || Math.abs(c.value) < 1e-3 ? c.value.toExponential().replace("e+", "E").replace("e", "E") : String(c.value);
+  const s = Math.abs(c.value) >= 1e6 || Math.abs(c.value) < 1e-3 ? c.value.toExponential().replace(/e\+?(-?\d+)$/, "·10^($1)") : String(c.value);
   return comma ? s.replace(".", ",") : s;
 }
 

@@ -2971,11 +2971,9 @@
       ],
       "naloga": "V razredu 4.a je 25 dijakov s povprečno oceno 3,4, v razredu 4.b pa 23 dijakov s povprečno oceno 4,2. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.",
       "vadnica": {
-        "generator": {
-          "tema": "MAT-SS-4/statistika",
-          "raven": 2,
-          "seme": 8
-        }
+        "type": "number",
+        "value": 3.7833333333333337,
+        "decimals": 2
       },
       "preveri_se": "= 3,78",
       "ni_za": [
@@ -2987,7 +2985,7 @@
         "3,73",
         "3,83"
       ],
-      "vir": "brief j 17. 12. 2026, točka 3 (MAT-SS-4/statistika, raven 2, seme 8)",
+      "vir": "brief j 17. 12. 2026, točka 3 (MAT-SS-4/statistika, raven 2, seme 8; generator od AUDIT-215 daje točni povprečji, zato je naloga tu stalna)",
       "prioriteta": "P0",
       "opomba": "Povprečji sta zaokroženi na desetinke: pravi povprečji sta v [3,35; 3,45) in [4,15; 4,25), skupno povprečje v [3,7333; 3,8333). Vsak odgovor iz tega intervala, zaokrožen na dve decimalki, je združljiv s podatki."
     },

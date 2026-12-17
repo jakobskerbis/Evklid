@@ -142,7 +142,12 @@ function resnica(ime, ctx) {
     const levo = m[2].length === 1 ? (fa - v(a - h)) / h : (fa - 2 * v(a - h) + v(a - 2 * h)) / (h * h);
     const desno = m[2].length === 1 ? (v(a + h) - fa) / h : (v(a + 2 * h) - 2 * v(a + h) + fa) / (h * h);
     if (![levo, desno].every(Number.isFinite) || Math.abs(levo - desno) > 1e-2 * Math.max(1, Math.abs(st))) return null;
-    return Number.isFinite(st) ? { st, priblizno: true } : null;
+    // potrditev odvoda v točki le s točnim preverjanjem (MAT-16): obe enostranski limiti v SymPy (limit je privzeto desna)
+    const F = (t) => vstavi(f, `${a} + ${t}`);
+    const F0 = vstavi(f, String(a));
+    const tocno = m[2].length === 1 ? [`limit((${F("t")} - (${F0}))/t, t, 0)`, `limit((${F("(-t)")} - (${F0}))/(-t), t, 0)`]
+      : [`limit(diff(${F("t")}, t, 2), t, 0)`, `limit(diff(${F("(-t)")}, t, 2), t, 0)`];
+    return Number.isFinite(st) ? { st, priblizno: true, tocno } : null;
   }
   if ((m = /^([fgh])('{0,2})\((-?)x\)$/.exec(ime))) {
     const f = ctx.fun[m[1]];
@@ -357,6 +362,7 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
   const ctx = { naloga: n, fun: funkcije(n), kv: zaprta ? kvadratna(n) : null, zap: zaprta ? zaporedje(n) : null, vek: zaprta ? vektorji(n) : { vek: {}, tocke: {} }, preoblikuje };
   const odseki = t.split(/\n|;|,\s+|\s+(?:in|torej|zato|nato|oziroma)\s+/u).map((s) => s.trim()).filter(Boolean);
   let preverjenih = 0;
+  let numericno = false;
   let vseCisto = true;
   const potrjeno = [];
   for (const odsek of odseki) {
@@ -368,6 +374,8 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
       const besede = odsek.match(/\p{L}{2,}/gu) || [];
       const racunCist = /=/.test(odsek) && odsek.split(/\s*=\s*/).every((d) => racun(d)) && odsek.split(/\s*=\s*/).every((d, i, a) => i === 0 || primerjajStevilo(d, racun(a[0]).vrednosti[0]) === true);
       if (!(racunCist || besede.every((b) => VEZNE.test(b)) && !/\d/.test(odsek))) vseCisto = false;
+      // račun potrdi koda numerično (»1/3 = 0,33«): potrditev ni simbolna (MAT-17)
+      if (racunCist) numericno = true;
       continue;
     }
     const deli = m[2].split(/\s*=\s*/).map((d) => d.trim()).filter(Boolean);
@@ -375,17 +383,43 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
       if (res.st === null || !Number.isFinite(res.st)) return null;
       const izidi = deli.map((d) => primerjajStevilo(d, res.st, res.priblizno));
       // napaka: končni del verige je napačen (vmesni napačni deli: račun ali zapis ostane orodju za račune)
-      if (izidi.at(-1) === false && u.zavrni) return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} = ${fmt(res.st)}`);
       // potrditev le končne oblike (»f(2) = 8 - 4 + 1«, »|a| = √25«, »a5 = 2 · 3^4« niso; 38. pregled)
       const zadnji = deli.at(-1).replace(/\s+/g, "");
+      const zapis = zadnji.replace(/,/g, ".").replace(/√(\d+)/g, "sqrt($1)").replace(/π/g, "pi");
+      if (izidi.at(-1) === false && u.zavrni) {
+        if (!res.priblizno) return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} = ${fmt(res.st)}`);
+        // odvod v točki (MAT-16): zavrnitev le, ko SymPy obe enostranski limiti točno izračuna enako (odvod obstaja) in različno od zapisa;
+        // vrednost v ugotovitvi je SymPy-jeva, ne končna razlika
+        const qs = [];
+        for (const izraz of res.tocno || []) qs.push(await cas("value", [izraz, zapis], { rok }));
+        const pravo = qs[0]?.why;
+        // (»numeric« pri ok: false pomeni le primerjavo s toleranco zapisa; limita sama je točna)
+        if (qs.length === 2 && qs.every((q) => q?.ok === false && q.why === pravo) && /^pravilno je /.test(pravo || "") && !/oo|nan|Limit|AccumBounds|\bI\b/.test(pravo))
+          return napaka(`the student's »${m[1].trim()} = ${deli.at(-1)}« is wrong: ${m[1].trim()} ${pravo.replace(/^pravilno je /, "= ").replace(/^= (\S+) ≈ \1$/, "= $1")}`);
+        vseCisto = false;
+        continue;
+      }
       const koren = /^-?\d*√(\d+)$/.exec(zadnji);
       const kvFaktor = (n) => { for (let q = 2; q * q <= n; q++) if (n % (q * q) === 0) return true; return false; };
       const gcd = (p, q) => (q ? gcd(q, p % q) : Math.abs(p));
       const ulomek = /^-?(\d+)\/(\d+)$/.exec(zadnji);
       const koncna = /^-?\d+(?:[.,]\d+)?$|^-?\d*π(?:\/\d+)?$/.test(zadnji) || (ulomek && +ulomek[2] > 1 && gcd(+ulomek[1], +ulomek[2]) === 1) ||
         (koren && +koren[1] > 1 && !kvFaktor(+koren[1]));
-      if (u.potrdi && koncna && izidi.every((x) => x === true) && !(res.priblizno && Math.abs(res.st - Math.round(res.st * 1000) / 1000) > 1e-6)) {
+      // približna vrednost (odvod v točki) se potrdi le, ko jo SymPy točno izračuna in je enaka zapisani (MAT-16)
+      const tocnoOk = async () => {
+        if (!res.priblizno) return true;
+        // le en zapis (»f'(2) = 12«): veriga »12,00001 = 12« bi šla skozi sredinsko toleranco
+        if (!res.tocno || deli.length !== 1) return false;
+        for (const izraz of res.tocno) {
+          const q = await cas("value", [izraz, zapis], { rok });
+          if (!(q?.ok === true && q.how === "symbolic")) return false;
+        }
+        return true;
+      };
+      if (u.potrdi && koncna && izidi.every((x) => x === true) && !(res.priblizno && Math.abs(res.st - Math.round(res.st * 1000) / 1000) > 1e-6) && (await tocnoOk())) {
         preverjenih++;
+        // vrednost iz računa v kodi (ne SymPy): sodba je numerična (MAT-17)
+        if (!res.priblizno) numericno = true;
         potrjeno.push(`${m[1].trim()} = ${deli.at(-1)}`);
       } else vseCisto = false;
       continue;
@@ -425,14 +459,14 @@ export async function imenovane(text, { naloga = "", tutor = "", rok = Date.now(
   if (!preverjenih || !vseCisto) return null;
   const finding = `the student's statements ${potrjeno.map((p) => `»${p}«`).join(", ")} are correct`;
   return {
-    verdict: { wrong: false, finding, fact: null, how: "symbolic", status: "pravilno", vir: "sympy", izvor: "imenovane",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) confirmed every calculation in the student's last message: ${finding}. Whether this is what you asked for was not checked.\n${RIGHT_RULES}\n</${NOTE_TAG}>` },
+    verdict: { wrong: false, finding, fact: null, how: numericno ? "numeric" : "symbolic", status: "pravilno", vir: "sympy", izvor: "imenovane",
+      note: `<${NOTE_TAG}>\n${numericno ? "A numeric check" : "An exact check (computer algebra)"} confirmed every calculation in the student's last message: ${finding}. Whether this is what you asked for was not checked.\n${RIGHT_RULES}\n</${NOTE_TAG}>` },
   };
 }
 
 function napaka(finding, how = "numeric") {
   return {
     verdict: { wrong: true, finding, fact: null, how, status: "napaka", vir: "sympy", izvor: "imenovane",
-      note: `<${NOTE_TAG}>\nAn exact check found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` },
+      note: `<${NOTE_TAG}>\n${how === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` },
   };
 }
