@@ -1714,7 +1714,7 @@ async function selectStudent(id) {
     showGames();
   }
   sendOffline();
-  state.conversationId = null;
+  state.conversationId = null; openConversation.zeton = (openConversation.zeton || 0) + 1; // AUDIT-236: odprtje prejšnjega profila ne velja
   // Učna pot novega profila takoj, hkrati s seznamom pogovorov (prej šele za njim: dva čakanja strežnika zapored).
   state.pathKey = null;
   state.modes = null; // »Nadaljuj z učenjem« in goNew ne smeta pokazati naslednje teme prejšnjega profila
@@ -2077,16 +2077,16 @@ function freshChatIfStale() {
 }
 
 async function openConversation(id, { mark = true } = {}) {
+  const zeton = (openConversation.zeton = (openConversation.zeton || 0) + 1), prej = state.conversationId;
   const conv = await api(`/api/conversations/${id}`);
-  state.conversationId = conv.id;
-  state.convTopic = conv.topic?.id || null;
+  if (zeton !== openConversation.zeton || state.conversationId !== prej) return false; // AUDIT-236: medtem drug ali nov pogovor (klicatelj ne pošlje)
+  state.conversationId = conv.id; state.convTopic = conv.topic?.id || null;
   syncChatReturn(); // »Nazaj na: …« le v pogovoru, kjer je bilo vprašanje
   if (mark) markChat();
   await setChatFx(conv);
-  if (state.conversationId !== conv.id) return; // medtem odprt drug pogovor
+  if (state.conversationId !== conv.id) return false; // medtem odprt drug pogovor
   $("#chat-title").textContent = conv.title;
-  const box = $("#messages");
-  box.innerHTML = "";
+  const box = $("#messages"); box.innerHTML = "";
   if (!conv.messages.length) renderEmptyChat();
   izrisiZgodovino(conv.id, conv.messages);
   renderState(conv.state);
@@ -2282,7 +2282,7 @@ $("#chat-hitri").addEventListener("click", hitriZapisek);
 $("#new-chat").addEventListener("click", () => {
   setSidebar(false);
   if (state.conversationId) chatDraftSave(state.conversationId, ""); // besedilo v polju gre k novemu pogovoru
-  state.conversationId = null;
+  state.conversationId = null; openConversation.zeton = (openConversation.zeton || 0) + 1; // AUDIT-236: čakajoče odprtje ne velja več
   state.chatFx = null;
   syncChatReturn();
   renderConversationList();

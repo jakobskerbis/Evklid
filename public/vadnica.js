@@ -138,7 +138,7 @@ async function learnWithTutor(topic, firstMessage = t("topic.startMsg", { name: 
   const conv = await api(`/api/students/${state.student.id}/conversations`, { method: "POST", body: { topic_id: topic.id } });
   await loadConversations();
   showView("chat");
-  await openConversation(conv.id);
+  if ((await openConversation(conv.id)) === false) return; // AUDIT-236: učenec je medtem odprl drug pogovor
   send(firstMessage);
 }
 
@@ -510,7 +510,7 @@ async function askTutorAbout(taskId, kind) {
     const h = await api(`/api/students/${state.student.id}/tasks/${taskId}/help`, { method: "POST", body: { kind, work: workOf(taskId) } });
     await loadConversations();
     showView("chat");
-    await openConversation(h.conversation.id);
+    if ((await openConversation(h.conversation.id)) === false) return; // AUDIT-236
     send(h.text);
   } catch (err) {
     toast(err.message);
@@ -694,7 +694,7 @@ async function checkTask(task, ctx, value) {
     const h = await api(`/api/students/${state.student.id}/tasks/${task.id}/help`, { method: "POST", body: { work: workOf(task.id) } });
     await loadConversations();
     showView("chat");
-    await openConversation(h.conversation.id);
+    if ((await openConversation(h.conversation.id)) === false) return; // AUDIT-236
     send(h.text);
   });
   $("#fb-back")?.addEventListener("click", () => showView(state.backTo || "path"));
@@ -1235,7 +1235,7 @@ async function newTutorChat() {
   await loadConversations();
   const kam = currentView === zaslon || currentView === "chat" ? "chat" : "ozadje";
   if (kam === "chat") showView("chat");
-  await openConversation(conv.id);
+  if ((await openConversation(conv.id)) === false) return null; // AUDIT-236: medtem drug pogovor, pola ne pošlje
   return kam;
 }
 // Dejanje pole, ki ga zadrži čakanje na prejšnji odgovor (newTutorChat): kratko obvestilo namesto tihega neuspeha.
