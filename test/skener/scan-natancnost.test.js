@@ -32,21 +32,24 @@ test("MAT-04: nepopoln odgovor tik ob polu ni potrjen (manjka −10⁻¹⁰)", a
   }
 });
 
-test("MAT-04: (−1)^(1/10¹³) in lih imenovalec nad 15: skener ne potrdi in ne zavrne", async () => {
+test("MAT-04: (−1)^(1/10¹³) v ℝ ni definirano: skener odgovora ne potrdi (od #1528 kalkulator potence računa točno)", async () => {
   for (const cas of await nacini()) {
     for (const [t, s] of [
       ["(-1)^(1/10^13)", { kind: "arith", value: "1" }],
       ["(-1)^(1/10^13)", { kind: "arith", value: "-1" }],
       ["x=(-1)^(1/10^13)", eq(["1"])],
       ["(-1)^(1/3 + 10^(-15))", { kind: "arith", value: "-1" }],
-      ["(-1)^(1/17)", { kind: "arith", value: "-1" }],
-      ["(-1)^(2/999999999999)", { kind: "arith", value: "1" }],
-    ]) assert.equal(await status(t, s, cas), "unverified", `${t} ${JSON.stringify(s)} cas=${cas}`);
+    ]) assert.ok(!POTRJENO.has(await status(t, s, cas)), `${t} ${JSON.stringify(s)} cas=${cas}`);
   }
+  // lih imenovalec nad 15: realni koren, brez SymPy ni »Napačno« (s SymPy glavna veja v ℂ, MAT-05, ločeno)
+  for (const [t, s] of [
+    ["(-1)^(1/17)", { kind: "arith", value: "-1" }],
+    ["(-1)^(2/999999999999)", { kind: "arith", value: "1" }],
+  ]) assert.notEqual(await status(t, s, false), "wrong", `${t} ${JSON.stringify(s)}`);
   assert.equal(negotovaPotenca("(-8)^(1/3)"), false); // kalkulator: −2, točno
   assert.equal(negotovaPotenca("(-1)^(1/2)"), false); // kalkulator: NaN, kar je prav (v ℝ ni definirano)
   assert.equal(negotovaPotenca("x^(1/2)"), false);
-  assert.equal(negotovaPotenca("(-1)^(1/10^13)"), true);
+  assert.equal(negotovaPotenca("(-1)^(1/10^13)"), false); // kalkulator: NaN (sod imenovalec), točno
 });
 
 test("MAT-04: dokazane napake ostanejo »Napačno«", async () => {
