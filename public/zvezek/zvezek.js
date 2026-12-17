@@ -14,7 +14,7 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, FORMATI, IMENA_FORMATOV, MAX_POTEZ, barvaHex } from "./poteza.js";
+import { izZapisa, mereStrani, FORMATI, IMENA_FORMATOV, MAX_POTEZ, barvaHex, mejeVsebine } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, narisiIzrez, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA, risiPotezo, crniloNaTemnem } from "./stran.js";
 import { VGRAJENI, zapisElementa, potezeElementa, potezeVgrajenega, narisiSlicico as slicicaElementa } from "./elementi.js";
 import { ustvariOrodja } from "./orodja.js";
@@ -168,8 +168,8 @@ async function knjiznica() {
   D.box().querySelector("h1")?.focus({ preventScroll: true });
 }
 
-const predmetiIz = (v) => (Array.isArray(v?.predmeti) ? v.predmeti.map(predmetIzZapisa).filter(Boolean) : []);
-const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
+const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format))).filter(Boolean) : []);
+const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
 // Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
 const vejica = () => {
   try {
@@ -370,9 +370,12 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const l = lokalno[st.id];
     if (!l) continue;
     // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
-    if (l.razlicica === st.razlicica) {
+    // Kopija starejše aplikacije, ki formata strani ne pozna (pf: tabla 2, druge velikosti 1), je obrezana na A4 meje:
+    // ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer obrezala tablo).
+    const pozna = (l.vsebina?.pf || 0) >= (st.format === "tabla" ? 2 : st.format && st.format !== "a4" ? 1 : 0);
+    if (l.razlicica === st.razlicica && pozna) {
       st.poteze = l.vsebina.poteze.map(izZapisa);
-      st.predmeti = predmetiIz(l.vsebina);
+      st.predmeti = predmetiIz(l.vsebina, st.format);
       // jeziček s kopije na napravi (zapis s pj: 1 pozna jezičke: brez jz pomeni odstranjen)
       const lj = cistJezicek(l.vsebina.jz);
       if (lj) st.jz = lj;
@@ -804,7 +807,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
               if (cv.dataset.rid !== rid) return; // medtem izbrana druga
               narisiSlicico(cv, { predloga: st.predloga, format: st.format, poteze: (vs?.poteze || []).map(izZapisa), predmeti: [] });
               // sličica riše le poteze: predmeti (izračuni, grafi, slike, tiskano) se le preštejejo
-              const np = predmetiIz(vs).length;
+              const np = predmetiIz(vs, st.format).length;
               opomba.hidden = !np;
               opomba.textContent = np ? t("zv.versions.objects", { n: np }) : "";
               cv.dataset.nalozeno = "1";
@@ -1379,7 +1382,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   // slika samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec
   function slikaRokopisa(st) {
     const cv = document.createElement("canvas");
-    [cv.width, cv.height] = mereStrani(st);
+    // tabla (ideja 44): pomanjšana na 1600 točk po daljši stranici (model sliko tako ali tako pomanjša; manj kot 2 MB)
+    const [W, H] = mereStrani(st);
+    const m = Math.min(1, 1600 / Math.max(W, H));
+    [cv.width, cv.height] = [Math.round(W * m), Math.round(H * m)];
     // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
     // in na svetlem papirju (temni papir je le prikaz na tej napravi, prepis bere svetlo stran)
     const ep = jeEpapir();
@@ -1388,7 +1394,9 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     nastaviPapir("bel");
     try {
       // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
-      risiStran(cv.getContext("2d"), { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
+      const g = cv.getContext("2d");
+      g.scale(m, m);
+      risiStran(g, { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);
       nastaviPapir(pp);
@@ -2794,7 +2802,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       const i = strani.indexOf(st);
       if (i < 0) return false;
       // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
-      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina), strani[i]?.predloga); // isti papir kot zapis
+      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina, strani[i]?.format), strani[i]?.predloga); // isti papir kot zapis
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
       if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));
