@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-244
+**Naslednji prosti ID:** AUDIT-245
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -251,6 +251,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-241 | P2 | Preveri se, prikaz opombe | »Preveri se« opombo brez sodbe (»Vrednost je pravilna, a naloga zahteva …«) prikaže v rdečem okvirju napačnega odgovora (`public/preveri-se-ziv.js` ~108). | NOVO | `e833013` | nit »Odpravi matematične napake in uskladi jedro« 17. 12.; lastnik: seja UI/UX (vpis UX-1xx v `docs/NACRT-UX-UI.md` §3 je na main, zato zaenkrat tu) | – |
 | AUDIT-242 | P2 | Preveri se, tipkovnica na iPhonu | Vnosno polje »Preveri se« ima `inputmode="decimal"`, zato iPhone nima tipk % in /, čeprav naloge sprejmejo odstotke in ulomke. | NOVO | `e833013` | nit »Odpravi matematične napake in uskladi jedro« 17. 12.; lastnik: seja UI/UX (UX-1xx še ni vpisan) | – |
 | AUDIT-243 | P3 | Kalkulator, zgodovina | V zgodovini kalkulatorja v nezadnji vrstici gumb »Pokaži na grafu« prekrije oznako x₂. | NOVO | `e833013` | nit »Odpravi matematične napake in uskladi jedro« 17. 12.; lastnik: seja kalkulatorja (datoteke kalkulatorja) oz. UI/UX za postavitev | – |
+| AUDIT-244 | P3 | Vadnica, opomba o zaokroževanju | Točen rezultat 9 (zahtevani 2 decimalki), učenec vpiše 9,01 → »Zaokrožil si v napačno smer«, čeprav ni zaokroževal, ampak je zgrešil za en korak. Vzrok: `server/practice/check.js:427-441`, pri `own === d` je `closeToExact = diff < step`, kar ujame tudi odgovore, točne na d mest, a za en korak napačne (pri 9,01 − 9 je zaradi plavajoče vejice diff < 0,01). Pričakovano: navadno »napačno« brez opombe o smeri. | POTRJENO | `f0c0f575` | nit »Priklopi ChatGPT-jevo jedro k sodbi SymPy« (pregled PR #1548) prek niti »Odpravi matematične napake in uskladi jedro« 17. 12.; seja kalkulatorja ponovila z branjem kode in `Math.abs(9.01-9) < 10**-2` = true; lastnik: seja kalkulatorja; popravek le na kartico j | – |
 
 ## Zgodovina statusov
 
@@ -435,3 +436,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 17. 12. 2026: AUDIT-205 do AUDIT-228 POTRJENO → V IZVEDBI (brief j 17. 12. je odobritev popravkov; PR-ji #1524–#1536, vsak z regresijskimi testi in neodvisnim pregledom, združitev le na kartici j); AUDIT-190 PR #1536 nadomesti #1489; nit »Odpravi matematične napake in uskladi jedro«.
 - 17. 12. 2026: AUDIT-202 V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (#1521 `50751f8`, j kartica »Združi« 16:55 UTC; v živo ob nočni objavi). AUDIT-204, 229, 230, 231, 233, 234, 235 POTRJENO/NOVO → ODOBRENO (j kartica »Popravi vse razen mobilnih« 17. 12. 16:55 UTC); AUDIT-232 (mobilni opomniki) ostane POTRJENO, mobilna aplikacija zamrznjena; AUDIT-236 že V IZVEDBI (#1523).
 - 17. 12. 2026: AUDIT-204 (#1544), 229 (#1541), 230 (#1545), 233 (#1542), 234 (#1543) in 235 (#1538, nit »Izboljšaj Evklid na telefonu in tablici«) ODOBRENO → V IZVEDBI; vsak s testom in neodvisnim pregledom, združitev le na kartico j. AUDIT-231 pri niti Zvezka (PR še ni).
+- 17. 12. 2026: AUDIT-244 NOVO → POTRJENO (P3, Vadnica: 9,01 pri točnem 9 dobi »Zaokrožil si v napačno smer«; najdeno v pregledu PR #1548, seja kalkulatorja potrdila na `f0c0f575`). Glava »Naslednji prosti ID« 244 → 245.
