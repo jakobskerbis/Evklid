@@ -121,3 +121,63 @@ test("AUDIT-203: drugi preizkus, odprt pred popravkom (practiced NULL), dobi vad
     assert.equal(quizRow(db, sid, "pre").practiced, null);
   });
 });
+
+// Meja iste sekunde s fiksno uro (AUDIT-203, ponovni pregled #1519): sprožilec postavi čas odprtja drugega preizkusa na
+// OPEN, prvi preizkus je končan 31 dni prej. Po en zapis vsakega vira (vadnica, inštruktor, vaja drugje).
+const PRE_END = "2026-01-01 10:00:00";
+const OPEN = "2026-02-01 10:00:00";
+const fixClock = (db) =>
+  db.exec(`CREATE TEMP TRIGGER IF NOT EXISTS ura_odprtja AFTER INSERT ON main.pilot_quiz WHEN NEW.phase = 'post'
+    BEGIN UPDATE pilot_quiz SET created_at = '${OPEN}' WHERE rowid = NEW.rowid; END`);
+async function withFixedPre(call, db, name) {
+  const sid = (await call("/api/students", { name, settings: { curriculum_level: "4. letnik" } })).body.id;
+  db.prepare("INSERT INTO pilot_quiz (student_id, phase, topic_id, items, answers, score, created_at, finished_at, form, help, aided) VALUES (?, 'pre', ?, '[]', ?, 0, ?, ?, 'A', 'no', 0)").run(
+    sid,
+    QUIZ.version,
+    JSON.stringify(Array(QUIZ.slots.length).fill(0)),
+    PRE_END,
+    PRE_END,
+  );
+  return sid;
+}
+const SOURCES = {
+  tasks: (db, sid, slot, at) => db.prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, answered_at) VALUES (?, ?, 'practice', 1, '{}', ?)").run(sid, topic(slot), at),
+  events: (db, sid, slot, at) => db.prepare("INSERT INTO events (student_id, topic_id, created_at) VALUES (?, ?, ?)").run(sid, topic(slot), at),
+  skill_results: (db, sid, slot, at) =>
+    db.prepare("INSERT INTO skill_results (student_id, day, source, key, topic_id, n, last_at) VALUES (?, substr(?, 1, 10), 'kviz', ?, ?, 1, ?)").run(sid, at, `k${slot}`, topic(slot), at),
+};
+
+test("AUDIT-203: zapis iz iste sekunde kot odprtje, ki je že v bazi, šteje (vsi trije viri); po odprtju dodan ne", async () => {
+  await withServer(async ({ call, db }) => {
+    fixClock(db);
+    for (const [name, add] of Object.entries(SOURCES)) {
+      const sid = await withFixedPre(call, db, `Fiks ${name}`);
+      add(db, sid, 0, OPEN); // že v bazi, ista sekunda kot odprtje
+      assert.equal((await open(call, sid)).status, 200);
+      assert.equal(quizRow(db, sid, "post").created_at, OPEN);
+      add(db, sid, 1, OPEN); // dodan po odprtju v isti sekundi
+      await open(call, sid); // nadaljevanje
+      assert.deepEqual(JSON.parse(quizRow(db, sid, "post").practiced), [0], `${name}: ob odprtju`);
+      assert.deepEqual(await finish(call, db, sid), [0], `${name}: ob koncu`);
+    }
+  });
+});
+
+test("AUDIT-203: stara vrstica (practiced NULL) ob koncu ostane stroga: zapis iz sekunde odprtja ne šteje, sekundo prej šteje", async () => {
+  await withServer(async ({ call, db }) => {
+    for (const [name, add] of Object.entries(SOURCES)) {
+      const sid = await withFixedPre(call, db, `Stara ${name}`);
+      db.prepare("INSERT INTO pilot_quiz (student_id, phase, topic_id, items, answers, created_at, form) VALUES (?, 'post', ?, ?, ?, ?, 'B')").run(
+        sid,
+        QUIZ.version,
+        JSON.stringify(QUIZ.slots.map((_, i) => i)),
+        JSON.stringify(Array(QUIZ.slots.length).fill(1)),
+        OPEN,
+      );
+      add(db, sid, 0, OPEN);
+      add(db, sid, 1, "2026-02-01 09:59:59");
+      assert.equal((await call(`/api/students/${sid}/pilot/quiz/help`, { phase: "post", help: "no" })).status, 200);
+      assert.deepEqual(JSON.parse(quizRow(db, sid, "post").practiced), [1], name);
+    }
+  });
+});

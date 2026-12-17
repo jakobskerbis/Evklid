@@ -226,25 +226,27 @@ const slotTopics = (i) => [...new Set([QUIZ.slots[i].topic, ...QUIZ_FORMS.map((f
 
 // Ali je učenec temo mesta vadil med `from` in `to`: odgovor na nalogo vadnice te teme (tasks.answered_at), korak pri
 // inštruktorju s to temo (events.topic_id) ali vaja drugje (skill_results, po dnevih). Mesto ima samo svojo temo
-// (sosednja tema, npr. uporaba odvoda pri mestu »odvod«, ne šteje).
-export function practicedTopics(db, sid, from, to) {
+// (sosednja tema, npr. uporaba odvoda pri mestu »odvod«, ne šteje). inclusive: zgornja meja vključena (samo posnetek ob
+// odprtju v isti transakciji kot vrstica, AUDIT-203: zapis iz iste sekunde je že tu, poznejši ga ne doseže).
+export function practicedTopics(db, sid, from, to, { inclusive = false } = {}) {
   const out = new Set();
+  const lt = inclusive ? "<=" : "<";
   const q = (sql, args = [sid, from, to]) => {
     try {
       for (const r of db.prepare(sql).all(...args)) out.add(r.t);
     } catch {}
   };
-  q("SELECT DISTINCT topic_id AS t FROM tasks WHERE student_id = ? AND mode IN ('practice', 'review', 'list') AND answered_at >= ? AND answered_at < ?");
-  q("SELECT DISTINCT topic_id AS t FROM events WHERE student_id = ? AND topic_id IS NOT NULL AND created_at >= ? AND created_at < ?");
+  q(`SELECT DISTINCT topic_id AS t FROM tasks WHERE student_id = ? AND mode IN ('practice', 'review', 'list') AND answered_at >= ? AND answered_at ${lt} ?`);
+  q(`SELECT DISTINCT topic_id AS t FROM events WHERE student_id = ? AND topic_id IS NOT NULL AND created_at >= ? AND created_at ${lt} ?`);
   // Pole mature in NPZ, poskusne pole, »Preveri se« v lekcijah, kviz, kartice, igre, ustno (po dnevih, UTC).
   // Vmesni dnevi v celoti; na mejnih dnevih (konec prvega, začetek drugega preizkusa) samo po last_at (pregled 3).
-  q("SELECT DISTINCT topic_id AS t FROM skill_results WHERE student_id = ? AND topic_id IS NOT NULL AND ((day > substr(?, 1, 10) AND day < substr(?, 1, 10)) OR (last_at >= ? AND last_at < ?))", [sid, from, to, from, to]);
+  q(`SELECT DISTINCT topic_id AS t FROM skill_results WHERE student_id = ? AND topic_id IS NOT NULL AND ((day > substr(?, 1, 10) AND day < substr(?, 1, 10)) OR (last_at >= ? AND last_at ${lt} ?))`, [sid, from, to, from, to]);
   return out;
 }
 
 // Mesta, katerih temo je učenec vadil med `from` in `to` (zapiše se ob prvem odprtju drugega preizkusa, AUDIT-203).
-export const practicedSlots = (db, sid, from, to) => {
-  const done = practicedTopics(db, sid, from, to);
+export const practicedSlots = (db, sid, from, to, opts) => {
+  const done = practicedTopics(db, sid, from, to, opts);
   return QUIZ.slots.map((_, i) => i).filter((i) => slotTopics(i).some((t) => done.has(t)));
 };
 
@@ -442,23 +444,32 @@ export function mountPilotImpact(app, db, { member, reward, reply, accounts, isM
         form = otherForm(pre.form); // vzporedna oblika
       } else form = firstForm(db);
       const items = QUIZ.slots.map((_, i) => i);
-      const added = db.prepare("INSERT OR IGNORE INTO pilot_quiz (student_id, phase, topic_id, items, answers, form) VALUES (?, ?, ?, ?, ?, ?)").run(
-        s.id,
-        phase,
-        QUIZ.version,
-        JSON.stringify(items),
-        JSON.stringify(items.map(() => null)),
-        form,
-      ).changes;
-      // AUDIT-203: vadena mesta [konec prvega, odprtje drugega) zapišemo enkrat, zdaj. Ob koncu bi ponovna vaja iste teme
-      // isti dan prestavila skill_results.last_at čez odprtje in vajo pred odprtjem izbrisala. Viri imajo čas strežnika
-      // ob zapisu, zato zapis po odprtju ne more pasti v okno; kar bi vanj prišlo pozneje (ročno vstavljeno), ne šteje.
-      if (added && pre?.finished_at) {
-        const created = rowOf(db, s.id, phase).created_at;
-        db.prepare("UPDATE pilot_quiz SET practiced = ? WHERE student_id = ? AND phase = 'post' AND practiced IS NULL AND finished_at IS NULL").run(
-          JSON.stringify(practicedSlots(db, s.id, pre.finished_at, created)),
+      // AUDIT-203: vrstica in posnetek vadenih mest v eni transakciji (vmes ne pride noben zapis).
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        const added = db.prepare("INSERT OR IGNORE INTO pilot_quiz (student_id, phase, topic_id, items, answers, form) VALUES (?, ?, ?, ?, ?, ?)").run(
           s.id,
-        );
+          phase,
+          QUIZ.version,
+          JSON.stringify(items),
+          JSON.stringify(items.map(() => null)),
+          form,
+        ).changes;
+        // AUDIT-203: vadena mesta [konec prvega, odprtje drugega) zapišemo enkrat, zdaj. Ob koncu bi ponovna vaja iste teme
+        // isti dan prestavila skill_results.last_at čez odprtje in vajo pred odprtjem izbrisala. Viri imajo čas strežnika
+        // ob zapisu, zato zapis po odprtju ne more pasti v okno; kar bi vanj prišlo pozneje (ročno vstavljeno), ne šteje.
+        // Meja je vključena: zapis z istim časom (do sekunde) je bil v bazi pred odprtjem, poznejšega posnetek ne vidi.
+        if (added && pre?.finished_at) {
+          const created = rowOf(db, s.id, phase).created_at;
+          db.prepare("UPDATE pilot_quiz SET practiced = ? WHERE student_id = ? AND phase = 'post' AND practiced IS NULL AND finished_at IS NULL").run(
+            JSON.stringify(practicedSlots(db, s.id, pre.finished_at, created, { inclusive: true })),
+            s.id,
+          );
+        }
+        db.exec("COMMIT");
+      } catch (e) {
+        db.exec("ROLLBACK");
+        throw e;
       }
       row = rowOf(db, s.id, phase);
     }
