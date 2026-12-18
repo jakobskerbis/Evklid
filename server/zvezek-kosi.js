@@ -3,10 +3,11 @@
 // tabla nima praktične meje velikosti; meja 512 KB (meje().stranB) velja za vsak kos posebej.
 //
 //   GET /api/students/:id/zvezek/:zid/strani/:sid/kosi?k=kx,ky;kx,ky…  (do MAX_KOSOV_BRANJE)
-//       → { razlicica, kosi: [{ kx, ky, razlicica, vsebina | null }] } (kos, ki ga ni: razlicica 0, vsebina null)
+//       → { razlicica, kosi: [{ kx, ky, razlicica, vsebina | null, neberljiv? }] } (kos, ki ga ni: razlicica 0, vsebina null)
 //   PUT /api/students/:id/zvezek/:zid/strani/:sid/kosi
 //       { pf: 4, glava?: { ob?, jz? }, kosi: [{ kx, ky, razlicica, vsebina | null }], pretvori?: razlicica strani }
 //       → { razlicica, kosi: [{ kx, ky, razlicica }] } ali 409 { code: "zvezek_razlicica", razlicica, kosi: [zastareli] }
+//       ali 423 { code: "zvezek_kos_neberljiv", kosi: [neberljivi] }
 //
 // Stran (zvezek_strani) table iz kosov ima kosi = 1, njena vsebina je glava { v: 1, ob, poteze: [], predmeti: [], jz?,
 // kosi: 1 } (prazni seznami: starejši odjemalec tablo odpre prazno in je ne more prepisati, glej zvezek_posodobi v
@@ -17,16 +18,20 @@
 // preverjena kot stran neskončne table (cistaVsebina z obsegom glave); prva točka vsake poteze in lega vsakega predmeta
 // morata biti v kosu. Različica kosa je različica table ob zapisu (tabla dobi +1 na zapis), zato kos, ki je bil izbrisan
 // in znova narejen, nikoli ne dobi stare različice. Kos, ki ga ni, ima različico 0. Prazen kos se izbriše.
+// Neberljiv kos (manjka ključ, pokvarjen zapis): GET ga vrne praznega z neberljiv: 1, PUT ga ne prepiše in ne izbriše
+// (423 zvezek_kos_neberljiv s seznamom kosov), da se vsebina ne izgubi, ko se ključ vrne.
+// Telo PUT omejuje express.json na 1 MB (server/app.js zvezekJson): večje telo dobi 413 brez code (»Zahteva je
+// prevelika.«), kar ni zvezek_kos_velik ne zvezek_poln; odjemalec zato pošilja kose v paketih pod 1 MB.
 // Zapis je ena transakcija: zastarel kos → 409 s seznamom zastarelih kosov, nič se ne zapiše. Obseg ob je unija (se ne
 // krči). pretvori: tabla v enem zapisu (stran neskončne table) se razdeli na kose brez izgube; prej se stara vsebina
 // shrani kot različica (kot pred vrnitvijo). Različice tabel iz kosov (zive = 0) pridejo v PR 2.
 import { seal, unseal } from "./varnost/crypto-polje.js";
-import { PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
+import { KOS, OB_MAX, PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
 
 export const MAX_KOSOV_BRANJE = 32;
 export const MAX_KOSOV_ZAPIS = 64;
-// |kx|, |ky|: obseg je največ ±OB_MAX (16000), vsebina sega do 100 točk čez rob
-export const KOS_MAX = 14;
+// |kx|, |ky|: obseg je največ ±OB_MAX (16000), vsebina sega do 100 točk čez rob (z OB_MAX 16000 in KOS 1200: 14)
+export const KOS_MAX = Math.max(-Math.floor(-(OB_MAX + 100) / KOS), Math.floor((OB_MAX + 100) / KOS));
 
 const celo = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 const kljuc = (kx, ky) => `${kx},${ky}`;
@@ -102,6 +107,8 @@ export function mountKosi(r, ctx) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_zvezek_kosi_zivi ON zvezek_kosi(stran_id, kx, ky) WHERE zive = 1;
     CREATE INDEX IF NOT EXISTS idx_zvezek_kosi_student ON zvezek_kosi(student_id);
+    -- delni indeks zgoraj (WHERE zive = 1) ne služi CASCADE ob izbrisu strani (ta išče vse kose strani)
+    CREATE INDEX IF NOT EXISTS idx_zvezek_kosi_stran ON zvezek_kosi(stran_id);
   `);
 
   const zivi = (stranId) => db.prepare("SELECT kx, ky, razlicica, velikost, bx0, by0, bx1, by1, n FROM zvezek_kosi WHERE stran_id = ? AND zive = 1 ORDER BY ky, kx").all(stranId);
@@ -109,6 +116,15 @@ export function mountKosi(r, ctx) {
     try {
       const g = JSON.parse(unseal(st.vsebina, null) || "null");
       return g && typeof g === "object" ? g : null;
+    } catch {
+      return null;
+    }
+  };
+  // vsebina kosa ali null (neberljiv: manjka ključ ali pokvarjen zapis)
+  const odpriKos = (sealed) => {
+    try {
+      const v = JSON.parse(unseal(sealed, null) || "null");
+      return v && typeof v === "object" ? v : null;
     } catch {
       return null;
     }
@@ -149,17 +165,10 @@ export function mountKosi(r, ctx) {
       if (videni.has(kljuc(kx, ky))) continue;
       videni.add(kljuc(kx, ky));
       const v = vrstica.get(o.st.id, kx, ky);
-      let vsebina = null;
-      if (v) {
-        try {
-          vsebina = JSON.parse(unseal(v.vsebina, null) || "null");
-        } catch {
-          vsebina = null;
-        }
-        // neberljiv kos (manjka ključ): prazen, kot neberljiva stran
-        if (!vsebina) vsebina = { v: 1, poteze: [], predmeti: [] };
-      }
-      kosi.push({ kx: kx || 0, ky: ky || 0, razlicica: v ? v.razlicica : 0, vsebina });
+      const vsebina = v ? odpriKos(v.vsebina) : null;
+      // neberljiv kos (manjka ključ): prazen kot neberljiva stran, a označen (PUT ga ne prepiše)
+      if (v && !vsebina) kosi.push({ kx: kx || 0, ky: ky || 0, razlicica: v.razlicica, vsebina: { v: 1, poteze: [], predmeti: [] }, neberljiv: 1 });
+      else kosi.push({ kx: kx || 0, ky: ky || 0, razlicica: v ? v.razlicica : 0, vsebina });
     }
     res.json({ razlicica: o.st.razlicica, kosi });
   });
@@ -227,6 +236,10 @@ export function mountKosi(r, ctx) {
         const zdaj = new Map((st.kosi ? zivi(st.id) : []).map((x) => [kljuc(x.kx, x.ky), x]));
         const zastareli = zapisi.filter((z) => (zdaj.get(kljuc(z.kx, z.ky))?.razlicica || 0) !== z.pricakovana).map((z) => ({ kx: z.kx, ky: z.ky, razlicica: zdaj.get(kljuc(z.kx, z.ky))?.razlicica || 0 }));
         if (narobeTabla || zastareli.length) return { status: 409, body: { error: "Tabla je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: st.razlicica, kosi: zastareli } };
+        // neberljivega kosa ni mogoče prepisati ne izbrisati (vsebina se vrne s ključem)
+        const vsebinaKosa = db.prepare("SELECT vsebina FROM zvezek_kosi WHERE stran_id = ? AND kx = ? AND ky = ? AND zive = 1");
+        const neberljivi = zapisi.filter((z) => zdaj.has(kljuc(z.kx, z.ky)) && !odpriKos(vsebinaKosa.get(st.id, z.kx, z.ky).vsebina)).map((z) => ({ kx: z.kx, ky: z.ky }));
+        if (neberljivi.length) return { status: 423, body: { error: "Dela table zdaj ni mogoče prebrati, zato ga ni mogoče spremeniti.", code: "zvezek_kos_neberljiv", kosi: neberljivi } };
 
         const razlicica = st.razlicica + 1;
         // pretvorba: kosi iz cele table (brez izgube), nato zapisani kosi čeznje

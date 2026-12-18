@@ -1,14 +1,16 @@
 // Tabla iz kosov (korak 9, PR 1: strežnik; server/zvezek-kosi.js): ključ kosa, pretvorba brez izgube z različico,
 // zapis kosov v eni transakciji (409 samo z zastarelimi kosi), prva točka v kosu, 413 za kos in kvoto, obseg kot unija,
-// zapis cele strani 400, vrnitev različice zavrnjena, kopija in izbris, šifrirano v bazi, izvoz.
+// zapis cele strani 400, vrnitev različice zavrnjena, kopija in izbris, šifrirano v bazi, izvoz, neberljiv kos (423),
+// tuja stran (404), indeks za CASCADE, meja KOS_MAX.
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { openDb } from "../server/db.js";
 import { createApp } from "../server/app.js";
 import { encryptionStats } from "../server/varnost/crypto-polje.js";
-import { razdeliNaKose, okvirKosa } from "../server/zvezek-kosi.js";
-import { KOS, PF, PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
+import { razdeliNaKose, okvirKosa, KOS_MAX } from "../server/zvezek-kosi.js";
+import { OB_MAX as OB_MAX_STREZNIK } from "../server/zvezek.js";
+import { KOS, OB_MAX, PF, PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
 
 const YEAR = new Date().getFullYear();
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
@@ -25,31 +27,39 @@ async function withServer(env, fn) {
   const app = createApp(store, { accounts: true, scheduler: false, log: quiet });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
-  const jar = {};
-  const c = async (path, o = {}) => {
-    const res = await fetch(base + path, { method: o.method || "GET", redirect: "manual", headers: { "Content-Type": "application/json", cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ") }, body: o.body ? JSON.stringify(o.body) : undefined });
-    for (const x of res.headers.getSetCookie()) {
-      const [kv] = x.split(";");
-      jar[kv.slice(0, kv.indexOf("="))] = kv.slice(kv.indexOf("=") + 1);
-    }
-    const type = res.headers.get("content-type") || "";
-    return { status: res.status, body: type.includes("json") ? await res.json() : await res.text() };
+  const klient = () => {
+    const jar = {};
+    return async (path, o = {}) => {
+      const res = await fetch(base + path, { method: o.method || "GET", redirect: "manual", headers: { "Content-Type": "application/json", cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ") }, body: o.body ? JSON.stringify(o.body) : undefined });
+      for (const x of res.headers.getSetCookie()) {
+        const [kv] = x.split(";");
+        jar[kv.slice(0, kv.indexOf("="))] = kv.slice(kv.indexOf("=") + 1);
+      }
+      const type = res.headers.get("content-type") || "";
+      return { status: res.status, body: type.includes("json") ? await res.json() : await res.text() };
+    };
   };
-  try {
-    const r = await c("/api/auth/register", { method: "POST", body: { email: A, password: "geslo1234", accept_privacy: true, birth_date: "1985-04-12" } });
+  // nov račun s profilom: { c, sid }
+  const prijava = async (email) => {
+    const c = klient();
+    const r = await c("/api/auth/register", { method: "POST", body: { email, password: "geslo1234", accept_privacy: true, birth_date: "1985-04-12" } });
     assert.equal(r.status, 201, JSON.stringify(r.body));
     const u = new URL(r.body.dev_verify_url);
     await c(u.pathname + u.search);
     const s = await c("/api/students", { method: "POST", body: { name: "Ana", birth_year: YEAR - 17, consent: true } });
     assert.equal(s.status, 201, JSON.stringify(s.body));
-    const pot = `/api/students/${s.body.id}/zvezek`;
+    return { c, sid: s.body.id };
+  };
+  try {
+    const { c, sid } = await prijava(A);
+    const pot = `/api/students/${sid}/zvezek`;
     // nova neskončna tabla (v enem zapisu, kot doslej)
     const tabla = async (naslov = "Tabla") => {
       const z = (await c(pot, { method: "POST", body: { naslov, format: "neskoncna" } })).body.zvezek;
       const st = (await c(`${pot}/${z.id}`)).body.strani[0];
       return { z, st, sp: `${pot}/${z.id}/strani/${st.id}` };
     };
-    await fn({ c, db: store.db, sid: s.body.id, pot, tabla });
+    await fn({ c, db: store.db, sid, pot, tabla, prijava });
   } finally {
     server.close();
     store.db.close();
@@ -79,6 +89,18 @@ test("ključ kosa, razdelitev in okvir črnila", () => {
   assert.deepEqual(okvirKosa({ poteze: [poteza(10, 10)] }), [10, 10, 14, 11]);
   assert.deepEqual(okvirKosa({ predmeti: [{ x: 5.5, y: 6, w: 100, h: 50 }] }), [5, 6, 106, 56]);
   assert.equal(okvirKosa({}), null);
+  // lega predmeta se zaokroži na desetinko kot na strežniku (z1): 1199,96 → 1200 je že kos 1, -0,04 → 0 kos 0
+  assert.deepEqual(kljucKosa(1199.96, -0.04), [1, 0]);
+  assert.deepEqual(kljucKosa(1199.94, -0.06), [0, -1]);
+  assert.deepEqual(kljucKosa(1199.75, 0), [0, 0], "prva točka poteze (četrtine) ostane v kosu");
+});
+
+test("KOS_MAX pokrije največji obseg (±OB_MAX) z robom 100 točk", () => {
+  assert.equal(OB_MAX, OB_MAX_STREZNIK);
+  for (const v of [-(OB_MAX + 100), OB_MAX + 100])
+    for (const k of kljucKosa(v, v)) assert.ok(Math.abs(k) <= KOS_MAX, `${v} → kos ${k}, KOS_MAX ${KOS_MAX}`);
+  // in ni večji, kot je treba (meja branja in zapisa)
+  assert.equal(KOS_MAX, Math.max(Math.abs(Math.floor(-(OB_MAX + 100) / KOS)), Math.floor((OB_MAX + 100) / KOS)));
 });
 
 test("pretvorba: brez izgube, prej različica, glava in kazalo; zapis cele strani in vrnitev različice zavrnjena", async () => {
@@ -269,5 +291,85 @@ test("kopiraj (isti in drug zvezek) kopira žive kose, izbris strani in zvezka p
     // izbris profila: nič ne ostane
     assert.equal((await c(`/api/students/${sid}`, { method: "DELETE", body: { password: "geslo1234" } })).status, 200);
     assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_kosi").get().n, 0);
+  });
+});
+
+test("indeks za CASCADE, predmet na robu kosa (1199,96), telo čez 1 MB: 413 brez code", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, tabla, db }) => {
+    // izbris strani poišče vse njene kose (CASCADE): z indeksom, ne s pregledom cele tabele
+    const plan = db.prepare("EXPLAIN QUERY PLAN SELECT rowid FROM zvezek_kosi WHERE stran_id = ?").all(1).map((x) => x.detail).join("; ");
+    assert.match(plan, /USING (COVERING )?INDEX/, plan);
+    const { sp } = await tabla();
+    assert.equal((await zapisi(c, sp, { kosi: [], pretvori: 1 })).status, 200);
+    // odjemalec da predmet pri 1199,96 v kos 1 (kljucKosa), strežnik ga zaokroži na 1200: isti kos, brez zvezek_kos_kljuc
+    const predmet = (id, x) => ({ vrsta: "racun", id, x, y: 5, v: 20, vnos: "1", c: 0 });
+    const [kx, ky] = kljucKosa(1199.96, 5);
+    let r = await zapisi(c, sp, { kosi: [kos(kx, ky, 0, [], [predmet("r1", 1199.96)]), kos(0, 0, 0, [], [predmet("r2", 1199.94)])] });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const g = (await c(`${sp}/kosi?k=1,0;0,0`)).body.kosi;
+    assert.deepEqual(g.map((k) => k.vsebina.predmeti.map((p) => p.x)), [[1200], [1199.9]]);
+    // pretvorba table s predmetom na robu: isti kos
+    const t2 = await tabla("Druga");
+    assert.equal((await c(t2.sp, { method: "PUT", body: { vsebina: { v: 1, ob: [0, 0, 3200, 2400], poteze: [], predmeti: [predmet("r3", 1199.96)], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: 1 } })).status, 200);
+    r = await zapisi(c, t2.sp, { kosi: [], pretvori: 2 });
+    assert.deepEqual(r.body.kosi, [{ kx: 1, ky: 0, razlicica: 3 }]);
+    // telo čez mejo express.json (1 MB): 413 brez code (ni zvezek_kos_velik ne zvezek_poln)
+    r = await zapisi(c, sp, { kosi: [], polnilo: "a".repeat(1100000) });
+    assert.deepEqual([r.status, r.body.code], [413, undefined]);
+  });
+});
+
+test("neberljiv kos: GET ga označi (neberljiv: 1), PUT ga ne prepiše in ne izbriše (423 zvezek_kos_neberljiv)", async () => {
+  const kljuc = crypto.randomBytes(32).toString("base64");
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_DATA_KEY: kljuc }, async ({ c, tabla, db }) => {
+    const { st, sp } = await tabla();
+    assert.equal((await zapisi(c, sp, { kosi: [], pretvori: 1 })).status, 200);
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 0, 0, [poteza(10, 10)]), kos(1, 0, 0, [poteza(1300, 10)])] })).status, 200);
+    // pokvarjen šifrirani zapis kosa 0,0 (kot neberljiva stran v test/zvezek-streznik.test.js)
+    const v = db.prepare("SELECT id, vsebina FROM zvezek_kosi WHERE stran_id = ? AND kx = 0 AND ky = 0").get(st.id);
+    assert.match(v.vsebina, /^enc1:/);
+    const pokvarjen = v.vsebina.slice(0, -4) + (v.vsebina.endsWith("AAAA") ? "BBBB" : "AAAA");
+    db.prepare("UPDATE zvezek_kosi SET vsebina = ? WHERE id = ?").run(pokvarjen, v.id);
+    const g = (await c(`${sp}/kosi?k=0,0;1,0`)).body.kosi;
+    assert.deepEqual(g[0], { kx: 0, ky: 0, razlicica: 3, vsebina: { v: 1, poteze: [], predmeti: [] }, neberljiv: 1 });
+    assert.equal(g[1].neberljiv, undefined);
+    assert.equal(g[1].vsebina.poteze.length, 1);
+    // prepis, izbris (null) ali skupaj z berljivim kosom: 423, nič zapisano
+    const razlicica = db.prepare("SELECT razlicica FROM zvezek_strani WHERE id = ?").get(st.id).razlicica;
+    for (const kosi of [[kos(0, 0, 3, [poteza(20, 20)])], [kos(0, 0, 3, null)], [kos(1, 0, 3, [poteza(1300, 10), poteza(1310, 10)]), kos(0, 0, 3, [])]]) {
+      const r = await zapisi(c, sp, { kosi });
+      assert.deepEqual([r.status, r.body.code, r.body.kosi], [423, "zvezek_kos_neberljiv", [{ kx: 0, ky: 0 }]]);
+    }
+    assert.equal(db.prepare("SELECT vsebina FROM zvezek_kosi WHERE id = ?").get(v.id).vsebina, pokvarjen, "neberljiv kos ostane, kot je");
+    assert.equal(db.prepare("SELECT razlicica FROM zvezek_strani WHERE id = ?").get(st.id).razlicica, razlicica);
+    assert.equal((await c(`${sp}/kosi?k=1,0`)).body.kosi[0].vsebina.poteze.length, 1);
+    // zastarela različica neberljivega kosa: 409 (najprej spor), drugi kosi se zapišejo
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 0, 1, [])] })).status, 409);
+    assert.equal((await zapisi(c, sp, { kosi: [kos(1, 0, 3, [poteza(1300, 10), poteza(1310, 10)])] })).status, 200);
+  });
+});
+
+test("tuja stran: drug račun in stran pod napačnim zvezkom dobita 404 kot pri strani", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},drugi@primer.si` }, async ({ c, pot, tabla, prijava }) => {
+    const { z, st, sp } = await tabla();
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 0, 0, [poteza(10, 10)])], pretvori: 1 })).status, 200);
+    const b = await prijava("drugi@primer.si");
+    const potB = `/api/students/${b.sid}/zvezek/${z.id}/strani/${st.id}`;
+    // po svoji poti s tujim zvezkom in stranjo: 404 (kot PUT strani); po tuji poti: isto kot PUT strani (ne 200)
+    for (const p of [potB, sp]) {
+      const stran = await b.c(p, { method: "PUT", body: { vsebina: { v: 1, poteze: [], predmeti: [] }, razlicica: 2 } });
+      assert.notEqual(stran.status, 200);
+      const branje = await b.c(`${p}/kosi?k=0,0`);
+      const zapis = await zapisi(b.c, p, { kosi: [kos(0, 0, 2, [])] });
+      assert.deepEqual([branje.status, zapis.status], [stran.status, stran.status], p);
+    }
+    assert.equal((await b.c(`${potB}/kosi?k=0,0`)).status, 404);
+    // stran zvezka X pod zvezkom Y istega profila: 404
+    const z2 = (await c(pot, { method: "POST", body: { naslov: "Drugi" } })).body.zvezek;
+    const napacna = `${pot}/${z2.id}/strani/${st.id}`;
+    assert.equal((await c(`${napacna}/kosi?k=0,0`)).status, 404);
+    assert.equal((await zapisi(c, napacna, { kosi: [kos(0, 0, 2, [])] })).status, 404);
+    // nič se ni spremenilo
+    assert.equal((await c(`${sp}/kosi?k=0,0`)).body.kosi[0].vsebina.poteze.length, 1);
   });
 });

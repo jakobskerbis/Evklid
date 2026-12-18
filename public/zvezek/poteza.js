@@ -47,10 +47,12 @@ export const PF = 3;
 export const potrebenPf = (format) => (format === "neskoncna" ? 3 : format === "tabla" ? 2 : format && format !== "a4" ? 1 : 0);
 // Tabla iz kosov (korak 9, načrt tabla-iz-kosov-nacrt.md; strežnik server/zvezek-kosi.js): neskončna tabla se shrani v
 // stalnih kosih KOS × KOS točk strani. Kos poteze določi njena prva točka, kos živega predmeta njegova lega (x, y);
-// poteza sme segati čez rob kosa. Zapis kosov (PUT …/kosi) ima pf: PF_KOSI.
+// poteza sme segati čez rob kosa. Zapis kosov (PUT …/kosi) ima pf: PF_KOSI. Lega se prej zaokroži na desetinko kot na
+// strežniku (server/zvezek.js z1 v cistPredmet), da odjemalec in strežnik predmet pri x = 1199,96 dasta v isti kos.
 export const KOS = 1200;
 export const PF_KOSI = 4;
-export const kljucKosa = (x, y) => [Math.floor(x / KOS) || 0, Math.floor(y / KOS) || 0];
+const kosOs = (v) => Math.floor(Math.round(v * 10) / 10 / KOS) || 0; // || 0: brez -0
+export const kljucKosa = (x, y) => [kosOs(x), kosOs(y)];
 // Rast neskončne table (načrt, priloga E): ko je okvir { x0, y0, x1, y1 } (poteza, izbor, predmet) bližje robu obsega
 // kot rob, se ta stran obsega razširi za korak (vsaj do okvirja z robom), na mreži KARO in največ do ±max. Obseg se
 // nikoli ne skrči; brez spremembe vrne isti ob.
