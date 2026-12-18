@@ -185,8 +185,7 @@ test("AUDIT-095: poročilo: potek pilota (povabljeni, odpadli), izločeni s pomo
   for (let i = 13; i < 18; i++) row(ids[i], "pre", "B", [0], "2026-11-20 09:00:00", `2026-11-20 11:00:0${i - 13}`);
 
   const q = impactReport(db, PRAG, { invited: 20, now }).quiz;
-  assert.deepEqual([q.invited, q.started, q.nPre, q.nPaired, q.dropped, q.waiting, q.cutByEnd, q.dropDays], [20, "15+", 17, 7, "≥ 5", "≥ 5", "< 5", ODPAD_DAYS]);
-  // AUDIT-246: vsota treh je natančna (17 − 7 = 10), zato je cutByEnd = 0 prikazan »< 5«, druga dva le »≥ 5« (sicer 5 + 5 + 0).
+  assert.deepEqual([q.invited, q.started, q.nPre, q.nPaired, q.dropped, q.waiting, q.dropDays], [20, "15+", 17, 7, "5+", "5+", ODPAD_DAYS]);
   // Pomoč pri 5 in 6 je zunaj zaprtega paketa parov (0–4), zato se še ne šteje (štetja samo v paketih, pregled 3).
   assert.deepEqual([q.helped, q.helpedAuto, q.helpedSelf, q.helpedPre], [0, 0, 0, 0]);
   // 5 parov brez pomoči tvori en paket: 9 napačnih na kandidata (mesta 3–11), pravilno drugič mesta 3–5.
@@ -200,9 +199,8 @@ test("AUDIT-095: poročilo: potek pilota (povabljeni, odpadli), izločeni s pomo
   // Pod pragom: števila kot »< 5«, pred iztekom roka nihče ni odpadel.
   const early = impactReport(db, PRAG, { invited: 3, now: new Date("2026-11-21T00:00:00Z") }).quiz;
   assert.equal(early.invited, "< 5");
-  // AUDIT-246: vsota odpadli + čakajo + cutByEnd je natančna, zato 0 ni natančna (»< 5«) in čakajo le »≥ 5« (prej 0 in »10+«).
-  assert.equal(early.dropped, "< 5");
-  assert.equal(early.waiting, "≥ 5", "začeli, odpadli in čakajo samo v korakih po 5");
+  assert.equal(early.dropped, 0);
+  assert.equal(early.waiting, "10+", "začeli, odpadli in čakajo samo v korakih po 5");
   assert.equal(impactReport(db, PRAG, { now }).quiz.invited, null, "brez podatka o povabljenih");
 });
 

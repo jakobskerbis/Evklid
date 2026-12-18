@@ -94,14 +94,14 @@ test("AUDIT-246: cutByEnd v korakih po pragu; skupina pod pragom skrije tudi dru
     for (let i = 0; i < 7; i++) row(student(), "pre", `2027-01-20 10:00:0${i}`); // okno zaprto s koncem pilota
     for (let i = 0; i < 5; i++) row(student(), "pre", `2026-12-01 10:00:0${i}`); // celo okno, odpadli
     let q = impactReport(db, PRAG, { now: later }).quiz;
-    assert.deepEqual([q.started, q.dropped, q.waiting, q.cutByEnd], ["10+", "≥ 5", "< 5", "≥ 5"]);
+    assert.deepEqual([q.started, q.dropped, q.waiting, q.cutByEnd], ["10+", "5+", 0, "5+"]);
     // Pred koncem pilota so ti še v »še lahko končajo«.
     q = impactReport(db, PRAG, { now: new Date("2027-01-25T12:00:00Z") }).quiz;
-    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["≥ 5", "≥ 5", "< 5"]);
+    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", "5+", 0]);
     // Še 3 z zaprtim oknom (skupaj 10): korak se spremeni le s celim paketom.
     for (let i = 0; i < 3; i++) row(student(), "pre", `2027-01-21 10:00:0${i}`);
     q = impactReport(db, PRAG, { now: later }).quiz;
-    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["≥ 5", "< 5", "≥ 5"]);
+    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", 0, "10+"]);
     // En sam, ki še čaka (šolska licenca, pod pragom): skrita je tudi velikost drugih dveh.
     row(schoolPupil(), "pre", "2027-02-05 10:00:00");
     q = impactReport(db, PRAG, { now: later }).quiz;
@@ -137,38 +137,6 @@ test("AUDIT-246: iz začetih in dveh prikazanih skupin se tretja ne da izračuna
       if (shown[i] !== 0) assert.ok(v[k].size >= 2, `${k} se da izračunati iz ${key}`);
     });
   }
-  assert.deepEqual(U.flowShown?.({ dropped: 7, waiting: 3, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "< 5", cutByEnd: "< 5" });
-  assert.deepEqual(U.flowShown?.({ dropped: 12, waiting: 5, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "≥ 5", cutByEnd: "< 5" });
-  assert.deepEqual(U.flowShown?.({ dropped: 12, waiting: 5, cutByEnd: 10 }, PRAG), { dropped: "10+", waiting: "5+", cutByEnd: "10+" });
-  assert.deepEqual(U.flowShown?.({ dropped: 0, waiting: 0, cutByEnd: 0 }, PRAG), { dropped: 0, waiting: 0, cutByEnd: 0 });
-});
-
-// AUDIT-246 (nit pilota): vsota odpadli + čakajo + cutByEnd = »končali prvega« − »končali oba« je natančna (AUDIT-095).
-// Natančna 0 v eni ali dveh kategorijah bi izdala tretjo (npr. 0, 0, 2 → cutByEnd = 2). Z znano vsoto ne sme biti natančno
-// določena nobena majhna skupina (1 do prag − 1 ljudi); skupina vsaj praga velikosti je lahko (kot pri drugih štetjih).
-test("AUDIT-246: ob znani vsoti trojice nobena kategorija ni natančno izračunljiva", async () => {
-  const U = await import("../../server/pilot/pilot-ucinek.js");
-  assert.deepEqual(U.flowShown({ dropped: 0, waiting: 0, cutByEnd: 2 }, PRAG), { dropped: "< 5", waiting: "< 5", cutByEnd: "< 5" });
-  const seen = new Map();
-  for (let d = 0; d <= 14; d++)
-    for (let w = 0; w <= 14; w++)
-      for (let c = 0; c <= 14; c++) {
-        const s = U.flowShown({ dropped: d, waiting: w, cutByEnd: c }, PRAG);
-        const key = JSON.stringify([d + w + c, s.dropped, s.waiting, s.cutByEnd]);
-        if (!seen.has(key)) seen.set(key, { dropped: new Set(), waiting: new Set(), cutByEnd: new Set() });
-        const v = seen.get(key);
-        v.dropped.add(d);
-        v.waiting.add(w);
-        v.cutByEnd.add(c);
-      }
-  for (const [key, v] of seen) {
-    if (JSON.parse(key)[0] > 14) continue; // vse delitve vsote so naštete le do 14
-    for (const k of ["dropped", "waiting", "cutByEnd"]) {
-      const [only] = v[k];
-      // Edina izjema: vse tri pod pragom in vsota 3·(prag − 1) (npr. 4, 4, 4) – vsaka iskrena oznaka »< prag« z natančno
-      // vsoto da isto; zapre jo le korak pri »končali prvega«/»končali oba« (AUDIT-095), kar ostane natančno.
-      if (key === JSON.stringify([3 * (PRAG - 1), `< ${PRAG}`, `< ${PRAG}`, `< ${PRAG}`])) continue;
-      if (v[k].size === 1) assert.ok(only === 0 || only >= PRAG, `${k} = ${only} se da izračunati iz ${key}`);
-    }
-  }
+  assert.deepEqual(U.flowShown?.({ dropped: 7, waiting: 3, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "< 5", cutByEnd: 0 });
+  assert.deepEqual(U.flowShown?.({ dropped: 12, waiting: 5, cutByEnd: 0 }, PRAG), { dropped: "10+", waiting: "5+", cutByEnd: 0 });
 });

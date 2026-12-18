@@ -266,12 +266,11 @@ const accessEndMs = (db, sid, at) => {
 };
 
 // Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom
-// (»< prag«), so tudi druge samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita. Vsota trojice
-// je natančna (»končali prvega« − »končali oba«, AUDIT-095), zato 0 izpišemo kot »< prag«, razen ko je vsota 0.
+// (»< prag«), so tudi druge neprazne samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita.
+// Natančni »končali prvega«/»končali oba« (AUDIT-095) dajo natančno vsoto trojice: to je ločena ugotovitev AUDIT-247.
 export function flowShown(counts, minGroup) {
-  const skrijNic = minGroup > 1 && Object.values(counts).some((n) => n > 0);
-  const step = (n) => (n === 0 && !skrijNic ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
-  const few = Object.values(counts).some((n) => (n > 0 || skrijNic) && n < minGroup);
+  const step = (n) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
+  const few = Object.values(counts).some((n) => n > 0 && n < minGroup);
   return Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, few && n >= minGroup ? `≥ ${minGroup}` : step(n)]));
 }
 
