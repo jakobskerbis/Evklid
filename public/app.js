@@ -2004,13 +2004,13 @@ async function wireStatePicks(head, subject, levels, ravni = []) {
 
 // Formule v odgovorih inštruktorja: črke s pomenom iz predmeta pogovora in, pri pogovoru o temi
 // učne poti, iz lekcije te teme (:::simboli). Nov pogovor: predmet iz nastavitev.
-async function setChatFx(conv) {
+async function setChatFx(conv, velja = () => state.conversationId === conv.id) {
   state.chatFx = { subject: conv?.state?.subject || state.student?.settings?.subject || "MAT", symbols: null };
   const id = conv?.topic?.id;
   if (!id) return;
   try {
     if (!topicCache.has(id)) topicCache.set(id, await api(`/api/topic?id=${encodeURIComponent(id)}`));
-    if (state.conversationId !== conv.id) return; // medtem odprt drug pogovor
+    if (!velja()) return; // medtem odprt drug pogovor ali novejše odprtje istega (AUDIT-236)
     const tp = topicCache.get(id);
     state.chatFx = { subject: topicSubject(tp) || state.chatFx.subject, symbols: tp?.symbols || null, topic: tp?.id ? { id: tp.id, unit: tp.unit, name: tp.name, subject: tp.subject } : null };
   } catch { /* brez oznak lekcije */ }
@@ -2077,14 +2077,14 @@ function freshChatIfStale() {
 }
 
 async function openConversation(id, { mark = true } = {}) {
-  const zeton = (openConversation.zeton = (openConversation.zeton || 0) + 1), prej = state.conversationId;
+  const zeton = (openConversation.zeton = (openConversation.zeton || 0) + 1), prej = state.conversationId, velja = (cid) => zeton === openConversation.zeton && state.conversationId === cid;
   const conv = await api(`/api/conversations/${id}`);
-  if (zeton !== openConversation.zeton || state.conversationId !== prej) return false; // AUDIT-236: medtem drug ali nov pogovor (klicatelj ne pošlje)
+  if (!velja(prej)) return false; // AUDIT-236: medtem drug ali nov pogovor (klicatelj ne pošlje)
   state.conversationId = conv.id; state.convTopic = conv.topic?.id || null;
   syncChatReturn(); // »Nazaj na: …« le v pogovoru, kjer je bilo vprašanje
   if (mark) markChat();
-  await setChatFx(conv);
-  if (state.conversationId !== conv.id) return false; // medtem odprt drug pogovor
+  await setChatFx(conv, () => velja(conv.id));
+  if (!velja(conv.id)) return false; // AUDIT-236: medtem drug pogovor ali novejše odprtje istega (A → B → A)
   $("#chat-title").textContent = conv.title;
   const box = $("#messages"); box.innerHTML = "";
   if (!conv.messages.length) renderEmptyChat();
