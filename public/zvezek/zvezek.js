@@ -961,6 +961,11 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         else koren.querySelector('[data-orodje="laso"]')?.focus();
       } else D.toast(t(n < 0 ? "zv.sel.diagramTidy" : "zv.sel.diagramNone"));
     }
+    else if (dejanje === "zravnaj") {
+      // zravnaj rokopis (ideja 47): vrstice vodoravno in na črto; črke ostanejo učenčeve; Razveljavi vrne prejšnje
+      if (pogon.izborZravnaj()) (D.toast(t("zv.sel.straightenDone")), fokusUredi('[data-uredi="zravnaj"]'));
+      else D.toast(t("zv.sel.straightenNone"));
+    }
     else if (dejanje === "element") shraniKotElement().catch((err) => D.toast(napakaBesedilo(err)));
     else if (dejanje === "kopiraj") {
       pogon.izborKopiraj();
