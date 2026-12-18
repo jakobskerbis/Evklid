@@ -2,7 +2,8 @@
 // preveri korak, namig, skica, vprašaj) in urejanje živega predmeta. Stanje urejevalnika pride prek ur (getterji v zvezek.js).
 import { currentLang } from "../i18n.js";
 import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
-import { zmoreIzbor, MAX_PREDMETOV, preberi, slikaIzbora, spremenljivkeNa, visinaPisave, noviId, celiceIzTex, imaUlomek, najdaljsiDel, mereCelic, sirinaCelic, pravaBarvaTiska, tabelaVrednosti, mereTabeleNaStrani, MAX_VRSTIC_IZPELJAVE, zahtevajNamig, lastnostiGrafa, zahtevajSkico } from "./evklid.js";
+import { zmoreIzbor, MAX_PREDMETOV, preberi, slikaIzbora, spremenljivkeNa, visinaPisave, noviId, celiceIzTex, imaUlomek, najdaljsiDel, mereCelic, sirinaCelic, pravaBarvaTiska, tabelaVrednosti, mereTabeleNaStrani, MAX_VRSTIC_IZPELJAVE, zahtevajNamig, lastnostiGrafa, zahtevajSkico, zahtevajCrkovanje, MAX_BESED_CRKOVANJA } from "./evklid.js";
+import { besedeRokopisa } from "./zravnaj.js";
 import { grafNaKaro, mestoGrafa, visinaVrstice, rezultatNaCrto, mestoRezultata, okvirIzbora, vrsticeIzbora } from "./laso.js";
 import { vrstaPapirja, KARO, CRTE } from "./oblike.js";
 
@@ -15,8 +16,9 @@ export function ustvariIzbor(ur) {
     if (!namen || !iz || !ur.plosca) return;
     const stran = ur.strani[iz.i]; // med branjem se lahko strani premaknejo (nova stran, spor): predmet gre na to stran
     if (!zmoreIzbor(iz.poteze).length) return;
-    if ((namen === "vprasaj" || namen === "namig" || namen === "latex") && ur.polaTece()) return ur.D.toast(ur.t("zv.exam.noHelp")); // kot na izpitu
+    if ((namen === "vprasaj" || namen === "namig" || namen === "latex" || namen === "crkovanje") && ur.polaTece()) return ur.D.toast(ur.t("zv.exam.noHelp")); // kot na izpitu
     if (namen === "vprasaj") return vprasaj(iz, stran); // na stran ne doda ničesar: meja predmetov ne velja
+    if (namen === "crkovanje") return preveriCrkovanje(iz, stran); // oznake niso predmeti strani
     if (namen !== "latex" && stran.predmeti.length >= MAX_PREDMETOV) return ur.D.toast(ur.t("zv.err.predmeti")); // kopiranje ne doda predmeta
     const sid = ur.D.getStudent()?.id;
     if (!sid) return;
@@ -206,6 +208,38 @@ export function ustvariIzbor(ur) {
     const i = ur.strani.indexOf(stran);
     if (i < 0 || stran.predmeti.length >= MAX_PREDMETOV) return;
     ur.pogon.dodajPredmet(i, { vrsta: "namig", id: noviId(), vnos: r.namig, c: ur.comma ? 1 : 0, ...mestoNamiga(iz.okvir, stran, r.namig) });
+  }
+  // Preveri črkovanje (ideja 48, j 4. 12. 2026, kartica »Na zahtevo z lasom (AI)«): besede izbora se oštevilčijo na
+  // sliki (zravnaj.js besedeRokopisa), en klic Haiku vrne napačne besede s popravkom; Evklid jih rdeče podčrta in
+  // popravek zapiše pod njih (le na zaslonu, stran-crkovanje.js). Šteje v mejo porabe AI učenca. Oznake in obvestilo
+  // spremeni le zadnje poslano preverjanje (crkovanjeRod): odgovor ali napaka starejšega se prezre.
+  let crkovanjeRod = 0;
+  async function preveriCrkovanje(iz, stran) {
+    const sid = ur.D.getStudent()?.id;
+    if (!sid) return;
+    const besede = besedeRokopisa(iz.poteze.filter((s) => !ur.pogon.skrita?.(s)));
+    if (!besede.length) return ur.D.toast(ur.t("zv.spell.none"));
+    if (besede.length > MAX_BESED_CRKOVANJA) return ur.D.toast(ur.t("zv.spell.tooLong"));
+    const image = slikaIzbora(besede.flatMap((b) => b.poteze), { besede });
+    if (!image) return;
+    ur.D.toast(ur.t("zv.spell.wait"));
+    const rod = ++crkovanjeRod;
+    let r;
+    try {
+      r = await zahtevajCrkovanje(sid, image, { besed: besede.length });
+    } catch (e) {
+      if (!ur.koren.isConnected || rod !== crkovanjeRod) return;
+      return ur.D.toast(e?.mreza ? ur.t("off.noConnection") : e?.code === "prevec" ? ur.t("zv.spell.tooMany") : currentLang() === "sl" && e?.message ? e.message : ur.t("zv.spell.off"));
+    }
+    if (!ur.koren.isConnected || ur.polaTece() || rod !== crkovanjeRod) return; // zvezek zaprt, pola ali novejše preverjanje
+    if (!r.popravki) return ur.D.toast(ur.t(r.code === "mock" ? "zv.spell.off" : "zv.spell.unreadable"));
+    const i = ur.strani.indexOf(stran);
+    if (i < 0) return;
+    ur.pogon.oznaciCrkovanje(i, r.popravki.map((p) => ({ poteze: besede[p.n - 1].poteze, popravek: p.popravek })));
+    // »brez napak« le ob popolnem odgovoru; nepopoln (zavržen ali prekinjen) pove, da vse besede niso preverjene
+    const seznam = r.popravki.map((p) => p.popravek).join(", ");
+    if (r.popravki.length) ur.D.toast(ur.t("zv.spell.found", { seznam }) + (r.popolno ? "" : ` ${ur.t("zv.spell.partial")}`));
+    else ur.D.toast(ur.t(r.popolno ? "zv.spell.ok" : "zv.spell.unchecked"));
   }
   // Preveri mojo skico (ideja 9, j 3. 12. 2026): učenec obkroži skico grafa z zapisom funkcije; Evklid prebere funkcijo
   // (učenec jo potrdi), kalkulator izračuna lastnosti pravega grafa (ničle, teme …), model presodi, ali se skica ujema.
