@@ -923,7 +923,7 @@ test("samo pisalo: brez izbire se vklopi samodejno, ko naprava zazna pisalo; ra�
       await p.locator("dialog.zv-okence").waitFor();
       assert.equal(await p.locator(".zv-orodja.zv-slog-odprt").count(), 0);
       const vrstice = await p.locator("dialog.zv-okence .zv-izbira").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
-      assert.equal(vrstice.length, 3);
+      assert.equal(vrstice.length, 4, "tri načini pisanja in stikalo neskončne table");
       assert.ok(vrstice.every((h) => h >= 44), `vrstice ${vrstice}`);
       await p.locator("dialog.zv-okence [data-zv-preklici]").click();
       await p.locator("dialog.zv-okence").waitFor({ state: "detached" });

@@ -15,11 +15,11 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, IMENA_FORMATOV, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, potrebenPf } from "./poteza.js";
+import { izZapisa, mereStrani, imenaFormatov, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, potrebenPf } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
-import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat } from "./knjiznica.js";
+import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat, neskoncnaVklopljena } from "./knjiznica.js";
 import { podpisPrirejanj, noviId, predmetIzZapisa, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
 import { stolpec } from "./laso.js";
 // stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
@@ -385,7 +385,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     get uporabiPapir() { return uporabiPapir; }, get urejenePole() { return urejenePole; }, get ustvariPredmet() { return ustvariPredmet; },
     get velikostGrafa() { return velikostGrafa; }, get vMerilu() { return vMerilu; }, get vrniNa() { return vrniNa; }, set vrniNa(v) { vrniNa = v; },
     get zapiram() { return zapiram; }, get zapriPovecavo() { return zapriPovecavo; }, get zavrnjena() { return zavrnjena; }, get zid() { return zid; },
-    get zivoEl() { return zivoEl; },
+    get zivoEl() { return zivoEl; }, get naDotik() { return naDotik; },
   };
   const { izberiElement, shraniKotElement, izberiPapir, nastavitveZvezka } = ustvariIzbire(ur);
   const { moznostiStrani } = ustvariMoznostiStrani(ur);
@@ -572,9 +572,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         return da;
       },
     },
-    // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
-    // (miška na računalniku tega ne potrebuje).
-    nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
+    // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18), le na napravi na dotik
+    // (miška na računalniku tega ne potrebuje); stikalo neskončne table (načrt neskoncna-tabla-nacrt.md) na vsaki
+    // napravi, ki piše (tudi računalnik z znanim pisalom). Računalnik z miško samo gleda: brez nastavitev.
+    nastavitve: lahkoPise() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
     papir: { odpri: () => izberiPapir().catch((err) => c.napaka(err)) },
     elementi: { odpri: () => izberiElement().catch((err) => c.napaka(err)) },
   });
@@ -1207,7 +1208,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
           ob: (d) => (poveziFormat(d), d.querySelector("input[name=predloga]:checked")?.focus()),
         });
         if (!v) return b.focus();
-        await novaStranZa(pogon.tekoca, [], [], v.predloga, IMENA_FORMATOV.includes(v.format) ? v.format : undefined);
+        await novaStranZa(pogon.tekoca, [], [], v.predloga, imenaFormatov(neskoncnaVklopljena()).includes(v.format) ? v.format : undefined);
         return pogon.pojdiNaStran(pogon.tekoca + 1);
       }
       if (b.hasAttribute("data-zv-brisi-stran")) {

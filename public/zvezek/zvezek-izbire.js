@@ -3,7 +3,7 @@
 import { icon } from "../icons.js";
 import { risiPotezo } from "./stran.js";
 import { VGRAJENI, potezeVgrajenega, potezeElementa, narisiSlicico as slicicaElementa, zapisElementa } from "./elementi.js";
-import { okence } from "./knjiznica.js";
+import { okence, neskoncnaVklopljena, nastaviNeskoncno } from "./knjiznica.js";
 import { mereStrani } from "./poteza.js";
 import { vrstaPapirja, KARO, CRTE } from "./oblike.js";
 
@@ -173,16 +173,28 @@ export function ustvariIzbire(ur) {
   async function nastavitveZvezka() {
     if (!ur.pogon) return;
     const nacin = ur.pogon.nacinPisanja;
+    const dotik = ur.naDotik();
     const moznost = (v, kljuc) =>
       `<label class="zv-izbira"><input type="radio" name="pisanje" value="${v}"${v === nacin ? " checked" : ""}><span>${ur.esc(ur.t(kljuc))}</span></label>`;
     const zdaj = ur.t(ur.pogon.samoPisalo ? "zv.write.nowPen" : "zv.write.nowFinger");
-    const r = await okence(
-      `<h2>${ur.esc(ur.t("zv.settings"))}</h2><fieldset class="zv-izbire" aria-describedby="zv-pisanje-zdaj"><legend>${ur.esc(ur.t("zv.write.legend"))}</legend>${moznost("samo", "zv.write.pen")}${moznost("prst", "zv.write.finger")}${moznost("", "zv.write.auto")}</fieldset><p class="muted" id="zv-pisanje-zdaj" data-zv-pisanje-zdaj>${ur.esc(zdaj)}</p>`,
-      { t: ur.t, esc: ur.esc, potrdi: ur.t("zv.save") },
-    );
-    if (!r || r.pisanje === nacin || !ur.koren.isConnected) return;
-    const je = ur.pogon.nastaviNacinPisanja(r.pisanje);
-    ur.D.toast(ur.t(r.pisanje === "" ? (je ? "zv.write.autoPen" : "zv.write.autoFinger") : je ? "zv.penOnly.on" : "zv.penOnly.off"));
+    const nesk = neskoncnaVklopljena();
+    const pisanjeHtml = dotik
+      ? `<fieldset class="zv-izbire" aria-describedby="zv-pisanje-zdaj"><legend>${ur.esc(ur.t("zv.write.legend"))}</legend>${moznost("samo", "zv.write.pen")}${moznost("prst", "zv.write.finger")}${moznost("", "zv.write.auto")}</fieldset><p class="muted" id="zv-pisanje-zdaj" data-zv-pisanje-zdaj>${ur.esc(zdaj)}</p>`
+      : "";
+    // neskončna tabla: stikalo na tej napravi (knjiznica.js), privzeto izklopljeno
+    const neskHtml = `<label class="zv-izbira"><input type="checkbox" name="neskoncna" value="1" aria-describedby="zv-neskoncna-opis"${nesk ? " checked" : ""}><span>${ur.esc(ur.t("zv.infinite.label"))}</span></label><p class="muted" id="zv-neskoncna-opis">${ur.esc(ur.t("zv.infinite.hint"))}</p>`;
+    const r = await okence(`<h2>${ur.esc(ur.t("zv.settings"))}</h2>${pisanjeHtml}${neskHtml}`, { t: ur.t, esc: ur.esc, potrdi: ur.t("zv.save") });
+    if (!r || !ur.koren.isConnected) return;
+    const sporocila = [];
+    if ((r.neskoncna === "1") !== nesk) {
+      nastaviNeskoncno(!nesk);
+      sporocila.push(ur.t(nesk ? "zv.infinite.off" : "zv.infinite.on"));
+    }
+    if (dotik && r.pisanje !== nacin) {
+      const je = ur.pogon.nastaviNacinPisanja(r.pisanje);
+      sporocila.push(ur.t(r.pisanje === "" ? (je ? "zv.write.autoPen" : "zv.write.autoFinger") : je ? "zv.penOnly.on" : "zv.penOnly.off"));
+    }
+    if (sporocila.length) ur.D.toast(sporocila.join(" "));
   }
   return { izberiElement, shraniKotElement, izberiPapir, nastavitveZvezka };
 }

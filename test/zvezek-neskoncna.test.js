@@ -2,14 +2,17 @@
 // izhodiščem, zapis potez in predmetov v njem, rast ob robu (čista funkcija), pf za kopijo na napravi, isto na strežniku.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FORMATI, IMENA_FORMATOV, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, pokrijVsebino, potrebenPf, PF } from "../public/zvezek/poteza.js";
+import { FORMATI, IMENA_FORMATOV, imenaFormatov, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, pokrijVsebino, potrebenPf, PF } from "../public/zvezek/poteza.js";
 import { predmetIzZapisa } from "../public/zvezek/evklid.js";
 import { FORMATI as FORMATI_STREZNIK, KARO as KARO_STREZNIK, OB_MAX as OB_MAX_STREZNIK, OB_MIN as OB_MIN_STREZNIK, cistOb as cistObStreznik, cistPredmet, mejeVsebine as mejeStreznik } from "../server/zvezek.js";
 
-test("format neskoncna: začetni obseg 3200 × 2400, ni še v izbiri velikosti, navadne meje nespremenjene, isto na strežniku", () => {
+test("format neskoncna: začetni obseg 3200 × 2400, v izbiri velikosti le s stikalom, navadne meje nespremenjene, isto na strežniku", () => {
   assert.deepEqual(FORMATI.neskoncna, [3200, 2400]);
   assert.deepEqual(FORMATI, FORMATI_STREZNIK);
-  assert.ok(!IMENA_FORMATOV.includes("neskoncna"), "stikalo pride v naslednjem koraku");
+  assert.ok(!IMENA_FORMATOV.includes("neskoncna"), "le s stikalom (imenaFormatov)");
+  assert.equal(imenaFormatov(), IMENA_FORMATOV);
+  assert.equal(imenaFormatov(false), IMENA_FORMATOV);
+  assert.deepEqual(imenaFormatov(true), [...IMENA_FORMATOV, "neskoncna"]);
   assert.ok(IMENA_FORMATOV.includes("tabla"));
   assert.deepEqual([MAX_W, MAX_H], [1280, 1120]);
   assert.deepEqual(mejeVsebine("neskoncna"), [3200, 2400]);

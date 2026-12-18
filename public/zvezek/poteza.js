@@ -14,8 +14,10 @@ export const STRAN_H = 1120;
 export const FORMATI = Object.freeze({ a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800], tabla: [3200, 2400], neskoncna: [3200, 2400] });
 export const jeTabla = (s) => s?.format === "tabla";
 export const jeNeskoncna = (s) => s?.format === "neskoncna";
-// Velikosti v izbiri; neskončne table še ni (pride s stikalom v naslednjem koraku načrta).
+// Velikosti v izbiri. Neskončna tabla je v izbiri le, ko jo učenec vklopi v nastavitvah zvezka (stikalo na napravi,
+// knjiznica.js neskoncnaVklopljena); obstoječe neskončne table se odprejo in delujejo tudi brez stikala.
 export const IMENA_FORMATOV = Object.keys(FORMATI).filter((f) => f !== "neskoncna");
+export const imenaFormatov = (neskoncna = false) => (neskoncna ? [...IMENA_FORMATOV, "neskoncna"] : IMENA_FORMATOV);
 // meje vsebine (kot server/zvezek.js mejeVsebine): največja stran brez obeh tabel; tabla ima svoje, neskončna tabla
 // enake kot tabla za velikost predmetov (lega je v obsegu ob, glej obsegVsebine)
 const VELIKI = ["tabla", "neskoncna"];
