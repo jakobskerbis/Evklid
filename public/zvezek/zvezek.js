@@ -50,6 +50,7 @@ import { ustvariOgled } from "./zvezek-ogled.js";
 import { ustvariPolo } from "./zvezek-pola.js";
 import { ustvariDrsnike } from "./zvezek-drsniki.js";
 import { ustvariIzbor } from "./zvezek-izbor.js";
+import { ustvariKoseZvezka, skupnoStanje, zapriShramboKosov } from "./zvezek-kosi.js";
 
 let D = null; // { box, getStudent, back, toast, escapeHtml }
 let dicts = [SL];
@@ -132,8 +133,9 @@ export async function showZvezek(deps) {
   if (!sid) return D.back();
   if (shrambaZa !== sid) {
     shramba?.zapri();
+    zapriShramboKosov(); // tabla iz kosov (zvezek-kosi.js): shramba kosov prejšnjega profila
     shramba = ustvariShrambo(sid, {
-      obStanju: (s, koda) => urejevalnik?.stanje(s, koda),
+      obStanju: (s, koda) => urejevalnik?.stanje(...skupnoStanje("cela", s, koda)),
       obSporu: async (...a) => (urejevalnik ? urejevalnik.spor(...a) : false),
       obNapaki: (e) => D.toast(napakaBesedilo(e)),
       obPolno: (...a) => urejevalnik?.polno(...a),
@@ -179,7 +181,8 @@ async function knjiznica() {
 
 // v: vsebina s strežnika ali naprave (neskončna tabla ima v njej obseg ob, predmeti so lahko pri negativnih koordinatah)
 const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format), obsegVsebine({ format, ob: v.ob }))).filter(Boolean) : []);
-const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), ...(s.format === "neskoncna" ? { ob: obseg({ format: s.format, ob: s.vsebina?.ob }) } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
+const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), ...(s.format === "neskoncna" ? { ob: obseg({ format: s.format, ob: s.vsebina?.ob }) } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}), ...(Array.isArray(s.kosi) ? { kosi: 1, kazalo: s.kosi } : {}) });
+const shrambaStrani = () => shramba; // urejevalnik ima svoj ovoj (zvezek-kosi.js)
 // Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
 const vejica = () => {
   try {
@@ -392,6 +395,9 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     get zapiram() { return zapiram; }, get zapriPovecavo() { return zapriPovecavo; }, get zavrnjena() { return zavrnjena; }, get zid() { return zid; },
     get zivoEl() { return zivoEl; }, get naDotik() { return naDotik; },
   };
+  // tabla iz kosov (zvezek-kosi.js): shranjevanje po kosih in nalaganje po vidnem delu; urejevalnik shranjuje prek ovoja
+  const kosi = ustvariKoseZvezka(ur, { cela: shrambaStrani(), studentId: shrambaZa, stanje: (s, koda) => urejevalnik?.stanje(s, koda), polno: (...a) => urejevalnik?.polno(...a) });
+  const shramba = kosi.shramba;
   const { izberiElement, shraniKotElement, izberiPapir, nastavitveZvezka } = ustvariIzbire(ur);
   const { moznostiStrani } = ustvariMoznostiStrani(ur);
   const { bralnikStrani } = ustvariBralnikStrani(ur);
@@ -850,6 +856,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       okenceIzbora?.postavi(iz ? pogon.naZaslonu(iz.i, iz.okvir) : null);
     },
     obKamera: () => {
+      kosi.poKameri();
       const iz = pogon?.izbor;
       if (iz) okenceIzbora?.postavi(pogon.naZaslonu(iz.i, iz.okvir));
       else if (prilepiNa) okenceIzbora?.postavi(pogon.naZaslonu(prilepiNa.i, prilepiNa.okvir), { prilepi: true });
@@ -1281,7 +1288,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     else if (k === "v" && pogon.imaOdlozisce()) (e.preventDefault(), urediIzbor("prilepi"));
   };
   document.addEventListener("keydown", tipke);
-  const odhod = () => shramba.izprazni();
+  const odhod = () => shramba.izprazni({ odhod: true });
   const ponujeno = new WeakSet();
   addEventListener("pagehide", odhod);
 
@@ -1344,7 +1351,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       clearInterval(pregledPrepisov);
       uporabiEpapir(false);
       await shramba.izprazni();
-      shramba.pozabiOdprte();
+      await shramba.pozabiOdprte();
     },
   };
   urejevalnik.stanje("saved");

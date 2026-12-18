@@ -1443,6 +1443,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     lahkoRazveljavi: () => zgodovina.length > 0,
     lahkoPonovi: () => naprej.length > 0,
+    // koraki zgodovine strani st (zvezek-kosi.js: kos z njihovo potezo ostane v pomnilniku, da razveljavi deluje)
+    zgodovinaStrani: (st) => [...zgodovina, ...naprej].filter((v) => v.stran === st),
     preklopiRavnilo() {
       if (ravnilo) ravnilo = null;
       else {

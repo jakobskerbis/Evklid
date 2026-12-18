@@ -1,0 +1,320 @@
+// Tabla iz kosov v urejevalniku (korak 9 neskončne table, načrt tabla-iz-kosov-nacrt.md §3, PR 5): stran s kosi: 1
+// (server/zvezek-kosi.js; odprtje zvezka vrne glavo in kazalo kosov, zvezek.js stranIzStreznika: kazalo) se ne shrani
+// cela (shramba.js), ampak po kosih (shramba-kosi.js). Druge strani ostanejo, kot so bile.
+//
+// - shramba: ovoj shrambe strani za urejevalnik (zvezek.js ur.shramba): shraniKasneje, shraniZdaj, shranjena, izprazni,
+//   poskusiZnova, izbrisiStran, kopirajStran in obnoviRazlicico na tabli iz kosov gredo prek shrambe kosov, vse drugo
+//   (in vse na drugih straneh) ostane shramba.js. Shramba kosov je ena na profil (kot shramba.js), nastane ob prvi
+//   tabli iz kosov in se zapre ob menjavi profila (zapriShramboKosov).
+// - Nalaganje po vidnem delu: poKameri (pogon obKamera, ob vsakem izrisu) enkrat na sliko (requestAnimationFrame)
+//   odpre tablo vsake strani s kosi (kopije kosov z naprave se vrnejo) in naloži manjkajoče vidne kose in en obroč
+//   (kosi.js vidniKosi iz kazala in okna kamere v točkah strani).
+// - Meja pomnilnika: naloženih kosov je največ MAX_CISTIH; nad njo se odložijo (shramba-kosi.js odlozi) najdlje
+//   nerabljeni, a nikoli potreben kos (vidni del z obročem), umazan kos (odlozi ga ne vzame, zato le, ko je tabla
+//   shranjena), kos s potezo ali predmetom iz zgodovine (razveljavi in ponovi bi sicer delala na potezah, ki jih ni) in
+//   kos z izbranimi potezami. Odložen kos ostane v kazalu z okvirjem črnila, da se ob vrnitvi naloži znova.
+// - Od daleč (raven podrobnosti, stran-risanje.js LOD) se zaenkrat naložijo vsi vidni kosi kot blizu (meja tedaj velja
+//   le za kose zunaj vidnega dela); tisk, sličica, prepis in predogled različice so PR 6 (naloziVse).
+// - Stanje v glavi združi obe shrambi (skupnoStanje: napaka > ni povezave > shranjujem > shranjeno). Po sporu (409)
+//   se tabla nariše znova in obvestilo pove, da so spremembe združene.
+import { ustvariShramboKosov } from "./shramba-kosi.js";
+import { vidniKosi, kosPoteze, kljuc, izKljuca, razdeli } from "./kosi.js";
+import { KOS, kljucKosa, okvir, obseg } from "./poteza.js";
+import { NapakaZvezka } from "./shramba.js";
+
+export const MAX_CISTIH = 24;
+const RED = ["saved", "saving", "offline", "error"];
+const stanja = { cela: ["saved", null], kosi: ["saved", null] };
+// Stanje obeh shramb (vir "cela" ali "kosi"): vrne [stanje, koda] tiste, ki je slabša.
+export function skupnoStanje(vir, s, koda = null) {
+  stanja[vir] = [s, koda ?? null];
+  return RED.indexOf(stanja.kosi[0]) > RED.indexOf(stanja.cela[0]) ? stanja.kosi : stanja.cela;
+}
+
+let skupna = null; // { sid, s: shramba kosov, cilj: urejevalnik, ki dobi obStanju, obZdruzeno, obPolno }
+function shrambaZa(studentId) {
+  if (skupna?.sid === studentId) return skupna;
+  zapriShramboKosov();
+  const g = { sid: studentId, cilj: null };
+  g.s = ustvariShramboKosov(studentId, {
+    obStanju: (s, koda) => {
+      const z = skupnoStanje("kosi", s, koda);
+      g.cilj?.stanje(...z);
+    },
+    obZdruzeno: (...a) => g.cilj?.obZdruzeno(...a),
+    obPolno: (...a) => g.cilj?.obPolno(...a),
+  });
+  return (skupna = g);
+}
+// Menjava profila (zvezek.js showZvezek): shramba kosov prejšnjega profila se zapre.
+export function zapriShramboKosov() {
+  skupna?.s.zapri();
+  skupna = null;
+  stanja.kosi = ["saved", null];
+}
+
+// Okno kamere v točkah strani i [x0, y0, x1, y1] ali null, ko strani ni na zaslonu.
+function oknoStrani(pogon, i, st) {
+  const z = pogon.naZaslonu(i, { x0: 0, y0: 0, w: 1, h: 1 });
+  const s = z.w;
+  if (!(s > 0)) return null;
+  const x0 = -z.x / s, y0 = -z.y / s, x1 = x0 + z.vw / s, y1 = y0 + z.vh / s;
+  const [X0, Y0, X1, Y1] = obseg(st);
+  return x1 < X0 || x0 > X1 || y1 < Y0 || y0 > Y1 ? null : [x0, y0, x1, y1];
+}
+// Vnos kazala [kx, ky, razlicica, velikost, bx0, by0, bx1, by1, n] iz kosa v pomnilniku (razdeli) ali null (prazen).
+function vnosKazala(k, kos, prej) {
+  if (!kos || (!kos.poteze.length && !kos.predmeti.length)) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const dodaj = (a, b, c, d) => ((x0 = Math.min(x0, a)), (y0 = Math.min(y0, b)), (x1 = Math.max(x1, c)), (y1 = Math.max(y1, d)));
+  for (const s of kos.poteze) {
+    const o = s.okvir || okvir(s.pts);
+    dodaj(o.x0, o.y0, o.x1, o.y1);
+  }
+  for (const p of kos.predmeti) dodaj(p.x, p.y, p.x + (p.w || 0), p.y + (p.h || 0));
+  const [kx, ky] = izKljuca(k);
+  return [kx, ky, prej?.[2] ?? 0, prej?.[3] ?? 0, Math.floor(x0), Math.floor(y0), Math.ceil(x1), Math.ceil(y1), kos.poteze.length];
+}
+
+// ur: urejevalnik (zvezek.js: pogon, strani, zid, koren, D, t, napakaBesedilo, izrisiSlicice, steviloPotez).
+// cela: shramba strani (shramba.js); stanje(s, koda): stanje v glavi; polno(zid, stran): stran je polna.
+export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, polno = () => {} }) {
+  const tabele = new Map(); // stran → { sid, kazalo: Map ključ → vnos, rabljen: Map ključ → tik, nalaga: Set, odpiranje }
+  const koncane = new WeakSet(); // strani, katerih tabla je zaprta za vedno (izbrisana, vrnjena različica)
+  const polniKosi = new Set(); // "sid:k": obvestilo o polnem kosu enkrat
+  let g = null; // skupna shramba kosov (shrambaZa), ob prvi tabli iz kosov
+  let tik = 0, raf = 0, nalaganje = 0, konec = false;
+  const jeKosi = (st) => st?.kosi === 1;
+  const stranZ = (sid) => ur.strani.find((s) => s.id === sid);
+  const cilj = {
+    stanje: (s, koda) => stanje(s, koda),
+    obZdruzeno(zid, st, kljuci, { spor = false } = {}) {
+      const t = tabele.get(st);
+      if (zid !== ur.zid || !t) return;
+      for (const k of kljuci) t.rabljen.set(k, tik);
+      osvezi(st, spor);
+      if (spor) ur.D.toast(ur.t("zv.chunks.merged"));
+    },
+    obPolno(zid, st, k) {
+      if (zid !== ur.zid) return;
+      if (k == null) return st && polno(zid, st);
+      const id = `${st?.id}:${k}`;
+      if (polniKosi.has(id)) return;
+      polniKosi.add(id);
+      ur.D.toast(ur.t("zv.err.zvezek_kos_velik"));
+    },
+  };
+  const sk = () => {
+    if (!g) {
+      g = shrambaZa(studentId);
+      g.cilj = cilj;
+    }
+    return g.s;
+  };
+  // za preizkuse: koliko kosov je naloženih in koliko nalaganj teče
+  function oznaci() {
+    const koren = ur.koren;
+    if (!koren || !g) return;
+    let n = 0;
+    for (const t of tabele.values()) for (const k of t.rabljen.keys()) if (g.s.nalozen(t.sid, k)) n++;
+    koren.dataset.kosiNalozeni = String(n);
+    koren.dataset.kosiNalaganje = String(nalaganje);
+  }
+  // nove poteze v strani (naloženi ali združeni kosi): okvir, izris, število potez; sličice le po sporu
+  function osvezi(st, slicice = false) {
+    for (const s of st.poteze) s.okvir ||= okvir(s.pts);
+    ur.pogon?.narisi();
+    ur.steviloPotez?.();
+    if (slicice) ur.izrisiSlicice?.();
+    oznaci();
+  }
+
+  function odpriTablo(st) {
+    const t = { sid: st.id, kazalo: new Map((st.kazalo || []).map((v) => [kljuc(v[0], v[1]), v])), rabljen: new Map(), nalaga: new Set() };
+    tabele.set(st, t);
+    t.odpiranje = sk()
+      .odpriTablo(ur.zid, st, { kazalo: st.kazalo || [] })
+      .then((r) => {
+        if (r?.obnovljeni?.length) osvezi(st);
+      })
+      .catch(() => {});
+    return t;
+  }
+  const tablaZa = (st) => tabele.get(st) || (koncane.has(st) ? null : odpriTablo(st));
+
+  // Kosi, ki ostanejo v pomnilniku, četudi niso potrebni: poteze in predmeti iz zgodovine strani in izbor.
+  function drzani(st) {
+    const out = new Set();
+    const dodaj = (x) => {
+      if (x?.pts) out.add(kljuc(...kosPoteze(x)));
+      else if (Number.isFinite(x?.x) && Number.isFinite(x?.y)) out.add(kljuc(...kljucKosa(x.x, x.y)));
+    };
+    for (const v of ur.pogon.zgodovinaStrani?.(st) || []) {
+      for (const x of v.dodane || []) dodaj(x);
+      for (const [, x] of v.odstranjene || []) dodaj(x);
+      for (const par of v.zamenjane || []) par.forEach(dodaj);
+      for (const x of v.pDodani || []) dodaj(x);
+      for (const [, x] of v.pOdstranjeni || []) dodaj(x);
+    }
+    const iz = ur.pogon.izbor;
+    if (iz && ur.strani[iz.i] === st) for (const x of iz.poteze || []) dodaj(x);
+    return out;
+  }
+
+  // Nad mejo odloži najdlje nerabljene kose (ne potrebnih v tem tiku, ne držanih), med enako starimi najprej
+  // najbolj oddaljene od okna; le shranjena tabla (umazanih ne).
+  function odlozi(st, t, okno) {
+    const s = g.s;
+    const nalozeni = [...t.rabljen.keys()].filter((k) => s.nalozen(t.sid, k));
+    if (nalozeni.length <= MAX_CISTIH || !s.shranjena(t.sid)) return;
+    const drzi = drzani(st);
+    const cx = (okno[0] + okno[2]) / 2 / KOS - 0.5, cy = (okno[1] + okno[3]) / 2 / KOS - 0.5;
+    const dalec = (k) => {
+      const [kx, ky] = izKljuca(k);
+      return Math.max(Math.abs(kx - cx), Math.abs(ky - cy));
+    };
+    const kandidati = nalozeni.filter((k) => t.rabljen.get(k) < tik && !drzi.has(k)).sort((a, b) => t.rabljen.get(a) - t.rabljen.get(b) || dalec(b) - dalec(a));
+    if (!kandidati.length) return;
+    const kosi = razdeli(st.poteze, st.predmeti || []);
+    const ven = s.odlozi(t.sid, kandidati.slice(0, nalozeni.length - MAX_CISTIH));
+    for (const k of ven) {
+      const v = vnosKazala(k, kosi.get(k), t.kazalo.get(k));
+      v ? t.kazalo.set(k, v) : t.kazalo.delete(k);
+      t.rabljen.delete(k);
+    }
+    if (ven.length) osvezi(st);
+  }
+
+  function nalozi(st, t, okno) {
+    const s = g.s;
+    const kljuci = vidniKosi([...t.kazalo.values()], okno);
+    // potrebni: vidni in obroč; tudi kosi v celicah ob oknu, ki jih v kazalu ni (nov kos te naprave, ko je shranjen)
+    const [cx0, cy0, cx1, cy1] = okno.map((v) => Math.floor(v / KOS));
+    for (const k of kljuci) t.rabljen.set(k, tik);
+    if ((cx1 - cx0 + 3) * (cy1 - cy0 + 3) <= 1024)
+      for (let kx = cx0 - 1; kx <= cx1 + 1; kx++) for (let ky = cy0 - 1; ky <= cy1 + 1; ky++) if (s.nalozen(t.sid, kljuc(kx, ky))) t.rabljen.set(kljuc(kx, ky), tik);
+    const manjkajo = kljuci.filter((k) => !s.nalozen(t.sid, k) && !t.nalaga.has(k));
+    if (manjkajo.length) {
+      for (const k of manjkajo) t.nalaga.add(k);
+      nalaganje++;
+      oznaci();
+      t.odpiranje
+        .then(() => (tabele.get(st) === t ? s.nalozi(t.sid, manjkajo) : []))
+        .then(
+          (nove) => {
+            t.napaka = false;
+            if (!nove.length || tabele.get(st) !== t) return;
+            for (const k of nove) t.rabljen.set(k, tik);
+            osvezi(st);
+          },
+          (e) => {
+            // brez povezave: nov poskus ob naslednjem premiku; obvestilo enkrat
+            if (!t.napaka && !konec) ur.D.toast(ur.napakaBesedilo(e));
+            t.napaka = true;
+          },
+        )
+        .finally(() => {
+          for (const k of manjkajo) t.nalaga.delete(k);
+          nalaganje--;
+          oznaci();
+        });
+    }
+    odlozi(st, t, okno);
+  }
+
+  function korak() {
+    raf = 0;
+    const pogon = ur.pogon;
+    if (!pogon || konec) return;
+    tik++;
+    // strani, ki jih ni več (zamenjane z drugo različico, spor): tabla se zapre (kopije ostanejo na napravi)
+    for (const [st, t] of [...tabele]) {
+      if (ur.strani.includes(st)) continue;
+      tabele.delete(st);
+      koncane.add(st);
+      g?.s.zapriTablo(t.sid);
+    }
+    ur.strani.forEach((st, i) => {
+      if (!jeKosi(st)) return;
+      const t = tablaZa(st);
+      const okno = t && oknoStrani(pogon, i, st);
+      if (okno) nalozi(st, t, okno);
+    });
+  }
+  // pogon obKamera: ob vsakem izrisu (premik, povečava, nova stran); delo enkrat na sliko
+  function poKameri() {
+    if (!raf && !konec && ur.strani.some(jeKosi)) raf = requestAnimationFrame(korak);
+  }
+
+  // Zadnje stanje table iz kosov na strežniku (kopija, različica): najprej shrani, sicer napaka kot shramba.js.
+  async function shraniPred(zid, st) {
+    const s = sk();
+    const t = tablaZa(st);
+    await t?.odpiranje;
+    await s.shraniZdaj(zid, st).catch(() => {});
+    if (!s.shranjena(st.id)) {
+      const koda = stanja.kosi[1];
+      throw new NapakaZvezka(0, { code: koda }, !koda);
+    }
+  }
+  function zapriTablo(st) {
+    const t = tabele.get(st);
+    tabele.delete(st);
+    koncane.add(st);
+    return t && g ? g.s.zapriTablo(t.sid) : Promise.resolve();
+  }
+
+  const shramba = Object.create(cela);
+  Object.assign(shramba, {
+    shraniKasneje(zid, st) {
+      if (!jeKosi(st)) return cela.shraniKasneje(zid, st);
+      if (tablaZa(st)) sk().shraniKasneje(zid, st);
+    },
+    async shraniZdaj(zid, st) {
+      if (!jeKosi(st)) return cela.shraniZdaj(zid, st);
+      const t = tablaZa(st);
+      if (!t) return;
+      await t.odpiranje;
+      return sk().shraniZdaj(zid, st);
+    },
+    shranjena: (sid) => (jeKosi(stranZ(sid)) ? !g || g.s.shranjena(sid) : cela.shranjena(sid)),
+    // odhod (pagehide): kosi s keepalive (shramba-kosi.js posljiObOdhodu)
+    izprazni: ({ odhod = false } = {}) => Promise.all([cela.izprazni(), g && (odhod ? g.s.posljiObOdhodu() : g.s.izprazni())]),
+    poskusiZnova() {
+      cela.poskusiZnova();
+      g?.s.poskusiZnova();
+    },
+    async izbrisiStran(zid, sid) {
+      const st = stranZ(sid);
+      if (!jeKosi(st)) return cela.izbrisiStran(zid, sid);
+      await sk().shraniZdaj(zid, st).catch(() => {});
+      const r = await cela.izbrisiStran(zid, sid);
+      tabele.delete(st);
+      koncane.add(st);
+      await g.s.pozabiTablo(zid, sid); // kopije kosov na napravi šele, ko je stran v košu
+      return r;
+    },
+    async kopirajStran(zid, sid, v = null) {
+      const st = stranZ(sid);
+      if (jeKosi(st)) await shraniPred(zid, st);
+      return cela.kopirajStran(zid, sid, v);
+    },
+    async obnoviRazlicico(zid, st, rid) {
+      if (!jeKosi(st)) return cela.obnoviRazlicico(zid, st, rid);
+      await shraniPred(zid, st);
+      const r = await cela.obnoviRazlicico(zid, st, rid);
+      await zapriTablo(st); // vrnjena stran (urejevalnik jo zamenja) dobi novo tablo
+      return r;
+    },
+    // zapiranje urejevalnika: table se zaprejo (zadnje stanje gre na strežnik ali ostane na napravi)
+    async pozabiOdprte() {
+      cela.pozabiOdprte();
+      konec = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (g?.cilj === cilj) g.cilj = null;
+      await Promise.all([...tabele.keys()].map(zapriTablo));
+    },
+  });
+  return { shramba, poKameri };
+}

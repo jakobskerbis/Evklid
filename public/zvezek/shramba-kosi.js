@@ -13,7 +13,8 @@
 //   paket zavrnjen), kosi z izgubo počakajo in ostanejo umazani: premik z lasom tako izvora nikoli ne zbriše, preden je
 //   shranjen cilj (kvečjemu za hip podvoji).
 // - 409 zvezek_razlicica (zastareli kosi): kosi s strežnika, trismerno združevanje z osnovo (zdruzi), nov poskus, največ
-//   KROGI krogov (nato velja zadnji vzrok); obZdruzeno(zid, stran, ključi) naj tablo nariše znova in pokaže obvestilo.
+//   KROGI krogov (nato velja zadnji vzrok); obZdruzeno(zid, stran, ključi, { spor: true }) naj tablo nariše znova in
+//   pokaže obvestilo (brez spor: kos, v katerega je naprava pisala, se je pred zapisom naložil; le izris).
 //   423 (neberljiv kos): kos se nikoli ne prepiše, ostane na napravi. 413 zvezek_kos_velik, poln kos že na napravi ali
 //   en sam kos čez mejo telesa: obPolno(zid, stran, k) (zaprta tabla: stran null, 4. argument id strani).
 // - Kopija na napravi: en vnos na umazan kos, ključ »profil:zvezek:stran:kx,ky« (kos, razlicica, osnova, nalozen,
@@ -465,7 +466,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       return true;
     };
     if (e.status === 409 && e.code === "zvezek_razlicica" && kosi.length) {
-      obZdruzeno(t.zid, t.stran, vstavi(t, await beri(t.pot, kosi), true));
+      obZdruzeno(t.zid, t.stran, vstavi(t, await beri(t.pot, kosi), true), { spor: true });
       return true;
     }
     if (e.status === 423 && e.code === "zvezek_kos_neberljiv" && kosi.length) {
