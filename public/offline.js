@@ -87,12 +87,18 @@ export class OfflineError extends Error {
 }
 
 // AUDIT-229: ob menjavi poti med prenosom se prenosa za isti profil prekrivata. Shrani se le odgovor za pot, ki jo profil
-// zadnjo zahteva (tudi če je bila takrat že v svežem paketu); pozni odgovor za prejšnjo pot ne prepiše paketa.
+// zadnjo zahteva (tudi če je bila takrat že v svežem paketu); pozni odgovor za prejšnjo pot ne prepiše paketa. Starejši
+// odgovor za to pot se shrani (bolje kot paket druge poti), razen če je že shranjen odgovor novejše zahteve iste poti.
+// Izbris profila in odjava pozabita profil: pozni odgovor ne zapiše ničesar.
 const packWant = new Map(); // profil → zadnja zahtevana pot
+const packSaved = new Map(); // profil → { path, n } zadnji shranjeni odgovor
+let packN = 0;
 
 // Prenese nov paket, če je stari starejši od dneva ali za drugo pot.
 export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
-  packWant.set(String(sid), pathKey);
+  const id = String(sid);
+  const n = ++packN;
+  packWant.set(id, pathKey);
   if (!navigator.onLine) return getPack(sid);
   const old = getPack(sid);
   // Paket iz različice pred PR 786 (enota brez hasUnit) je zastarel tudi, če je mlajši od dneva.
@@ -101,12 +107,14 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
   if (limitAt && Date.now() - limitAt < LIMIT_MS && Date.now() >= limitAt) return old;
   try {
     const pack = await api(`/api/students/${sid}/offline-pack?path=${encodeURIComponent(pathKey)}`);
-    if (packWant.get(String(sid)) !== pathKey) return getPack(sid);
+    const last = packSaved.get(id);
+    if (packWant.get(id) !== pathKey || (last?.path === pathKey && last.n > n)) return getPack(sid);
     // Če ni prostora (zasebno okno, poln pomnilnik), paket preprosto ni na voljo.
     if (!write(PACK(sid), pack)) return old;
+    packSaved.set(id, { path: pathKey, n });
     return pack;
   } catch (err) {
-    if (err?.status === 429) write(LIMIT(sid), Date.now());
+    if (err?.status === 429 && packWant.has(id)) write(LIMIT(sid), Date.now());
     return old;
   }
 }
@@ -256,6 +264,8 @@ export async function clearPrivate() {
   try {
     globalThis.evklidZacetek?.pozabi?.();
   } catch {}
+  packWant.clear(); // AUDIT-229: prenos paketa, ki še teče, po odjavi ne zapiše ničesar
+  packSaved.clear();
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
@@ -290,6 +300,8 @@ function dropDrafts(re) {
 // Izbris enega profila: pobrišejo se njegovi podatki na napravi (paket, vrsta, skener, kalkulator, cilji, meritve v laboratoriju …).
 export function clearProfile(sid) {
   const id = String(sid);
+  packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
+  packSaved.delete(id);
   const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
