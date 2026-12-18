@@ -21,8 +21,9 @@
 // in znova narejen, nikoli ne dobi stare različice. Kos, ki ga ni, ima različico 0. Prazen kos se izbriše.
 // Neberljiv kos (manjka ključ, pokvarjen zapis): GET ga vrne praznega z neberljiv: 1, PUT ga ne prepiše in ne izbriše
 // (423 zvezek_kos_neberljiv s seznamom kosov), da se vsebina ne izgubi, ko se ključ vrne.
-// Telo PUT omejuje express.json na 1 MB (server/app.js zvezekJson): večje telo dobi 413 brez code (»Zahteva je
-// prevelika.«), kar ni zvezek_kos_velik ne zvezek_poln; odjemalec zato pošilja kose v paketih pod 1 MB.
+// Telo PUT omejuje express.json na 2 MB (server/app.js VELIKA_TELESA): večje telo dobi 413 brez code (»Zahteva je
+// prevelika.«), kar ni zvezek_kos_velik ne zvezek_poln; odjemalec zato pošilja kose v paketih pod 2 MB (premik med
+// dvema polnima kosoma gre v en paket).
 // Zapis je ena transakcija: zastarel kos → 409 s seznamom zastarelih kosov, nič se ne zapiše. Obseg ob je unija (se ne
 // krči). pretvori: tabla v enem zapisu (stran neskončne table) se razdeli na kose brez izgube; prej se stara vsebina
 // shrani kot različica (kot pred vrnitvijo). Pred zapisom se po pravilih različic (15 min, pred brisanjem) trenutno

@@ -1,5 +1,5 @@
 // Tabla iz kosov, shramba odjemalca (public/zvezek/shramba-kosi.js, PR 4) z lažnim strežnikom kosov (GET in PUT
-// …/kosi kot server/zvezek-kosi.js: različice, 409 z zastarelimi kosi, 423 neberljiv, 413 telo čez 1 MB). Brez
+// …/kosi kot server/zvezek-kosi.js: različice, 409 z zastarelimi kosi, 423 neberljiv, 413 telo čez 2 MB). Brez
 // IndexedDB (Node) shramba uporabi vrsto v pomnilniku (public/zvezek/shramba.js), kot test/zvezek-shramba.test.js.
 // Vsak test na koncu zapre svoje shrambe (brez poslušalcev »online« in intervalov iz drugih testov).
 import test, { afterEach } from "node:test";
@@ -58,7 +58,7 @@ function streznik() {
         return { kx, ky, razlicica: v ? v.razlicica : 0, vsebina: v ? structuredClone(v.vsebina) : null };
       }) });
     }
-    if (o.body.length > 1_000_000) return odgovor(413, { error: "Zahteva je prevelika." });
+    if (o.body.length > MEJA_TELESA) return odgovor(413, { error: "Zahteva je prevelika." });
     const b = JSON.parse(o.body);
     assert.equal(b.pf, PF_KOSI);
     for (const x of b.kosi) for (const [kk] of x.vsebina ? razdeliNaKose(x.vsebina) : []) assert.equal(kk, kljuc(x.kx, x.ky), "poteza v svojem kosu");
@@ -91,6 +91,7 @@ function streznik() {
   return s;
 }
 const puti = (s) => s.klici.filter((k) => k.method === "PUT");
+const MEJA_TELESA = 2 * 1024 * 1024; // server/app.js VELIKA_TELESA za …/kosi: "2mb"
 
 const odprte = [];
 afterEach(() => {
@@ -236,15 +237,16 @@ test("423: neberljiv kos se nikoli ne prepiše; kopija ostane, drugi kosi se shr
   assert.deepEqual(await sh.naNapravi(1, 5), []);
 });
 
-test("paketi pod 1 MB, dodani pred izbrisanimi; 413 brez code razdeli paket", async () => {
-  // čisti del: vrstni red in meja
+test("paketi pod 2 MB, dodani pred izbrisanimi; 413 brez code razdeli paket", async () => {
+  // čisti del: vrstni red in meja (b in c skupaj čez PAKET_B)
   const z = (n) => ({ niz: "x".repeat(n), vsebina: {} });
-  const p = vPakete([{ k: "a", z: null }, { k: "b", z: z(500_000) }, { k: "c", z: z(500_000) }, { k: "d", z: z(10) }]);
+  assert.ok(2 * 1_000_000 > PAKET_B && PAKET_B < MEJA_TELESA);
+  const p = vPakete([{ k: "a", z: null }, { k: "b", z: z(1_000_000) }, { k: "c", z: z(1_000_000) }, { k: "d", z: z(10) }]);
   assert.deepEqual(p.map((x) => x.map((y) => y.k)), [["b"], ["c", "d", "a"]]);
   // kosi, ki izgubijo črnilo (spremenjeni z manj potezami), za tistimi, ki ga dobijo, pred izbrisanimi
   const q = vPakete([{ k: "a", z: null }, { k: "b", z: z(10), izgubi: true }, { k: "c", z: z(10) }], 200);
   assert.deepEqual(q.map((x) => x.map((y) => y.k)), [["c", "b"], ["a"]]);
-  // pravi kosi s ~300 KB: več paketov, vsako telo pod 1 MB, izbris v zadnjem
+  // pravi kosi s ~360 KB (8 kosov, skupaj čez PAKET_B): več paketov, vsako telo pod 2 MB, izbris v zadnjem
   const s = streznik();
   s.daj("5,5", [poteza(6100, 6100)]);
   const { sh } = shramba();
@@ -255,19 +257,27 @@ test("paketi pod 1 MB, dodani pred izbrisanimi; 413 brez code razdeli paket", as
   let seme = 1;
   const nakljucno = () => ((seme = (seme * 16807) % 2147483647) / 2147483647);
   const gosta = (x0, y0) => ({ o: "pero", b: "modra", d: 0, pts: Array.from({ length: 3900 }, () => [x0 + nakljucno() * 1000, y0 + nakljucno() * 1000, 0.3 + nakljucno() * 0.5]) });
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) st.poteze.push(gosta(i * 1200 + 50, 50));
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 7; j++) st.poteze.push(gosta(i * 1200 + 50, 50));
   await sh.shraniZdaj(1, st);
   const pp = puti(s);
   assert.ok(pp.length >= 2, `${pp.length} paketov`);
-  for (const x of pp) assert.ok(x.bajti < PAKET_B + 5000 && x.bajti < 1_000_000, `${x.bajti} B`);
+  for (const x of pp) assert.ok(x.bajti < PAKET_B + 5000 && x.bajti < MEJA_TELESA, `${x.bajti} B`);
+  assert.ok(pp[0].bajti > 1_100_000, `prvi paket ${pp[0].bajti} B: več kot stara meja 1 MB`);
   assert.deepEqual(pp.at(-1).body.kosi.at(-1), { kx: 5, ky: 5, razlicica: 2, vsebina: null }, "izbris zadnji");
-  assert.deepEqual([...s.kosi.keys()].sort(), ["0,0", "1,0", "2,0", "3,0"]);
+  assert.deepEqual([...s.kosi.keys()].sort(), ["0,0", "1,0", "2,0", "3,0", "4,0", "5,0", "6,0", "7,0"]);
   assert.ok(sh.shranjena(7));
-  // 413 brez code (telo čez mejo strežnika): manjši paketi, nič izgubljeno
-  for (const poteze of st.poteze.slice(0, 2)) poteze.pts.push([poteze.pts[0][0] + 1, 60, 0.5]);
+  // 413 brez code (telo čez mejo strežnika): spremenjeni kosi 0,0–3,0 (~1,4 MB) bi šli v en paket; po 413 polovična
+  // meja (PAKET_B / 2) → več manjših paketov, nič izgubljeno
+  for (let i = 0; i < 4; i++) st.poteze[i * 7].pts.push([i * 1200 + 51, 60, 0.5]);
   st.poteze.push(poteza(1300, 100));
   s.prisili.push([413, { error: "Zahteva je prevelika." }]);
+  const pred = puti(s).length;
   await sh.shraniZdaj(1, st);
+  const po = puti(s).slice(pred);
+  assert.equal(po[0].body.kosi.length, 4, "prvi poskus: vsi štirje kosi v enem paketu");
+  assert.ok(po.length >= 3, `413, nato vsaj dva paketa (${po.length - 1})`);
+  for (const x of po.slice(1)) assert.ok(x.bajti < PAKET_B / 2 + 5000, `${x.bajti} B`);
+  assert.deepEqual(po.slice(1).flatMap((x) => x.body.kosi.map((y) => `${y.kx},${y.ky}`)).sort(), ["0,0", "1,0", "2,0", "3,0"]);
   assert.equal(s.kosi.get("1,0").vsebina.poteze.length, 8);
   assert.ok(sh.shranjena(7));
 });
@@ -276,12 +286,41 @@ test("premik predmeta med kosi: izvor in cilj v istem paketu (skupina), zadržan
   const z = (n, predmeti = []) => ({ niz: "x".repeat(n), vsebina: { v: 1, poteze: [], predmeti } });
   const osnove = { a: JSON.stringify({ v: 1, poteze: [], predmeti: [{ id: "p1" }] }) };
   // a izgubi p1 (izbris), c ga dobi; b in d nista povezana
-  const seznam = poveziPremike([{ k: "a", z: null }, { k: "b", z: z(500_000) }, { k: "c", z: z(500_000, [{ id: "p1" }]) }, { k: "d", z: z(10) }], (x) => osnove[x.k] ?? null);
+  const seznam = poveziPremike([{ k: "a", z: null }, { k: "b", z: z(1_000_000) }, { k: "c", z: z(1_000_000, [{ id: "p1" }]) }, { k: "d", z: z(10) }], (x) => osnove[x.k] ?? null);
   assert.deepEqual(seznam.map((x) => x.skupina), ["a", undefined, "a", undefined]);
   assert.deepEqual(vPakete(seznam).map((x) => x.map((y) => y.k)), [["b"], ["c", "a", "d"]]);
   // zadržan kos: izvor (izguba) počaka, z njim tudi cilj; drugi kosi gredo
   seznam[0].izgubi = true;
   assert.deepEqual(brezIzgube(seznam).map((x) => x.k), ["b", "d"]);
+});
+
+test("premik predmeta med dvema skoraj polnima kosoma (~500 KB vsak): en paket, shranjeno", async () => {
+  const s = streznik();
+  const racun = (x) => ({ vrsta: "racun", id: "p1", x, y: 100, v: 20, vnos: "1+1", c: 0 });
+  const gosta = gostePoteze();
+  // ~51 KB na gosto potezo: 9 celih in ena krajša → ~508 KB na kos (tik pod STRAN_B 512 000)
+  const poln = (x0) => [...Array.from({ length: 9 }, () => gosta(x0, 50)), { ...gosta(x0, 50), pts: gosta(x0, 50).pts.slice(0, 3500) }];
+  s.razlicica = 2;
+  s.kosi.set("0,0", { razlicica: 2, vsebina: zapisKosa({ poteze: poln(50), predmeti: [racun(1100)] }).vsebina });
+  s.kosi.set("1,0", { razlicica: 2, vsebina: zapisKosa({ poteze: poln(1250), predmeti: [] }).vsebina });
+  for (const v of s.kosi.values()) {
+    const b = JSON.stringify(v.vsebina).length;
+    assert.ok(b > 500_000 && b < 512_000, `kos ${b} B`);
+  }
+  const { sh, zadnje } = shramba(33);
+  const st = stran(33);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(33, ["0,0", "1,0"]);
+  st.predmeti[0].x = 1300; // v kos 1,0
+  await sh.shraniZdaj(1, st);
+  const pp = puti(s);
+  assert.equal(pp.length, 1, "en paket");
+  assert.deepEqual(pp[0].body.kosi.map((x) => `${x.kx},${x.ky}`).sort(), ["0,0", "1,0"]);
+  assert.ok(pp[0].bajti > 1_000_000 && pp[0].bajti < PAKET_B, `${pp[0].bajti} B: nad staro mejo (paket 900 000, telo 1 MB), pod PAKET_B`);
+  assert.deepEqual([...s.kosi].flatMap(([k, v]) => v.vsebina.predmeti.map((p) => [k, p.id, p.x])), [["1,0", "p1", 1300]]);
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 10, "izvor obdrži poteze");
+  assert.deepEqual(zadnje(), ["saved", null]);
+  assert.ok(sh.shranjena(33));
 });
 
 test("dve napravi premakneta isti predmet v različna kosa: en predmet (zadnji zapis), tudi po ponovnem odprtju in na celi tabli", async () => {
@@ -629,20 +668,24 @@ test("po KROGI krogih velja zadnji vzrok; meja paketov se po uspehu ponastavi", 
   assert.equal(puti(s).length, 4);
   assert.deepEqual(zadnje(), ["error", "zvezek_kos_velik"], "zadnji vzrok, ne 409");
   assert.deepEqual(polni, ["1,0"]);
-  // meja: 413 brez code razpolovi pakete; po uspehu spet ena velika meja
+  // meja: 413 brez code razpolovi pakete; po uspehu spet ena velika meja. Štirje kosi s ~260 KB (skupaj nad PAKET_B / 2,
+  // pod PAKET_B): s polovično mejo dva paketa, s celo eden
   const s2 = streznik();
   const B = shramba(32);
   const st2 = stran(32);
   await B.sh.odpriTablo(1, st2, { kazalo: [] });
   const gosta = gostePoteze();
-  for (let j = 0; j < 6; j++) st2.poteze.push(gosta(50, 50), gosta(1250, 50));
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) st2.poteze.push(gosta(i * 1200 + 50, 50));
   s2.prisiliPut.push([413, { error: "Zahteva je prevelika." }]);
   await B.sh.shraniZdaj(1, st2);
   assert.equal(puti(s2).length, 3, "413, nato dva paketa");
-  assert.deepEqual([...s2.kosi.keys()].sort(), ["0,0", "1,0"]);
-  st2.poteze.push(poteza(100, 100), poteza(1300, 100));
+  assert.equal(puti(s2)[0].body.kosi.length, 4, "prvi poskus: en paket");
+  assert.ok(puti(s2)[0].bajti > PAKET_B / 2 && puti(s2)[0].bajti < PAKET_B, `${puti(s2)[0].bajti} B`);
+  assert.deepEqual([...s2.kosi.keys()].sort(), ["0,0", "1,0", "2,0", "3,0"]);
+  for (let i = 0; i < 4; i++) st2.poteze.push(poteza(i * 1200 + 100, 100));
   await B.sh.shraniZdaj(1, st2);
   assert.equal(puti(s2).length, 4, "en paket");
+  assert.equal(puti(s2)[3].body.kosi.length, 4, "vsi štirje kosi v enem paketu (meja ponastavljena)");
   assert.ok(B.sh.shranjena(32));
 });
 

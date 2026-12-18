@@ -297,7 +297,7 @@ test("kopiraj (isti in drug zvezek) kopira žive kose, izbris strani in zvezka p
   });
 });
 
-test("indeks za CASCADE, predmet na robu kosa (1199,96), telo čez 1 MB: 413 brez code", async () => {
+test("indeks za CASCADE, predmet na robu kosa (1199,96), telo do 2 MB, čez 2 MB: 413 brez code", async () => {
   await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, tabla, db }) => {
     // izbris strani poišče vse njene kose (CASCADE): z indeksom, ne s pregledom cele tabele
     const plan = db.prepare("EXPLAIN QUERY PLAN SELECT rowid FROM zvezek_kosi WHERE stran_id = ?").all(1).map((x) => x.detail).join("; ");
@@ -316,8 +316,10 @@ test("indeks za CASCADE, predmet na robu kosa (1199,96), telo čez 1 MB: 413 bre
     assert.equal((await c(t2.sp, { method: "PUT", body: { vsebina: { v: 1, ob: [0, 0, 3200, 2400], poteze: [], predmeti: [predmet("r3", 1199.96)], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: 1 } })).status, 200);
     r = await zapisi(c, t2.sp, { kosi: [], pretvori: 2 });
     assert.deepEqual(r.body.kosi, [{ kx: 1, ky: 0, razlicica: 3 }]);
-    // telo čez mejo express.json (1 MB): 413 brez code (ni zvezek_kos_velik ne zvezek_poln)
+    // telo do 2 MB gre skozi (premik med dvema polnima kosoma v enem paketu); čez 2 MB: 413 brez code
     r = await zapisi(c, sp, { kosi: [], polnilo: "a".repeat(1100000) });
+    assert.notEqual(r.status, 413, "1,1 MB je pod mejo 2 MB");
+    r = await zapisi(c, sp, { kosi: [], polnilo: "a".repeat(2_100_000) });
     assert.deepEqual([r.status, r.body.code], [413, undefined]);
   });
 });

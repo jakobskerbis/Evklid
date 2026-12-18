@@ -7,8 +7,8 @@
 //   shranjevanju (osnova). Shrani se le kos, ki je naložen in se razlikuje od osnove (razlika); nov kos, ki ga v kazalu
 //   ni, ima različico 0. V kos iz kazala, ki ni naložen, se NIKOLI ne piše: najprej se naloži (GET, unija s tem, kar je
 //   na napravi), sicer počaka (ni povezave).
-// - Zamik 1,2 s kot shramba.js; zapisi ene table gredo po vrsti. Paketi do PAKET_B bajtov (telo PUT ima mejo 1 MB,
-//   server/app.js zvezekJson) in do 64 kosov; najprej kosi, ki črnilo dobijo ali ohranijo, nato kosi, ki ga izgubijo
+// - Zamik 1,2 s kot shramba.js; zapisi ene table gredo po vrsti. Paketi do PAKET_B bajtov (telo PUT ima mejo 2 MB,
+//   server/app.js VELIKA_TELESA) in do 64 kosov; najprej kosi, ki črnilo dobijo ali ohranijo, nato kosi, ki ga izgubijo
 //   (spremenjeni z manj potezami ali predmeti in izbrisani). Če je kakšen umazan kos zadržan (423, 413, še ni naložen,
 //   paket zavrnjen), kosi z izgubo počakajo in ostanejo umazani: premik z lasom tako izvora nikoli ne zbriše, preden je
 //   shranjen cilj (kvečjemu za hip podvoji).
@@ -44,7 +44,7 @@ import { predmetIzZapisa } from "./evklid.js";
 import { cistJezicek } from "./kazalo.js";
 
 const ZAMIK = 1200; // ms po zadnji spremembi (kot shramba.js)
-export const PAKET_B = 900_000; // telo PUT pod 1 MB (express.json), z rezervo za glavo
+export const PAKET_B = 1_900_000; // telo PUT pod 2 MB (server/app.js VELIKA_TELESA za …/kosi), z rezervo za glavo; premik med dvema polnima kosoma (2 × 512 KB) gre v en paket
 const MAX_V_PAKETU = 64; // server/zvezek-kosi.js MAX_KOSOV_ZAPIS
 export const MAX_BRANJE = 32; // server/zvezek-kosi.js MAX_KOSOV_BRANJE
 const KEEPALIVE_B = 60_000; // brskalnik dovoli keepalive do 64 KB teles hkrati
