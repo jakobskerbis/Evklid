@@ -75,3 +75,35 @@ test("graf-ploskev AUDIT-233: tiny nonzero gradient is not printed as (0; 0); a 
   assert.equal(izpis({ fn: "gauss", x0: 0, y0: 0 }), "∇f = (∂z/∂x; ∂z/∂y) = (0; 0), |∇f| = 0 (vodoravna tangentna ravnina)");
   assert.match(izpis({ fn: "gauss", x0: 1, y0: -1 }), /= \(−0,27; 0,27\), \|∇f\| = 0,38;/, "ordinary values keep the old format");
 });
+
+// AUDIT-233 (ponovni pregled 18. 12.): Gaussova ploskev a = b = 1, L = 6, T = (5, 0) ima ∇f = (−10e⁻²⁵; 0) ≈ (−1,39·10⁻¹⁰; 0),
+// izpis pa je kazal »(0; 0), |∇f| = 0 (vodoravna tangentna ravnina)« brez puščice (prag 1e-9; stGrad pa je pod 1e-12 pisal 0).
+// Pri |∇f| = 1e-9 točno je besedilo govorilo o puščici, ki je ni bilo (< 1e-9 in > 1e-9). Zdaj: »vodoravna« in brez puščice
+// natanko takrat, ko je izračunani gradient točno 0.
+test("graf-ploskev AUDIT-233: tiny gradients are not called horizontal; text and arrow agree at every magnitude", { skip: IMA_THREE ? false : "three ni nameščen" }, async () => {
+  await preveriPodrocje("matematika"); // DOM stubs for canvas
+  const THREE = await import("three");
+  const { zgradi } = await import("../../public/3d/modeli/matematika/graf-ploskev.js");
+  const stanje = (zacetek) => {
+    const r = zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek: { gradient: "1", ...zacetek } });
+    const izpis = r.nadzor.find((c) => c.id === "gradientIzpis").vrednost();
+    const puscic = r.group.children.find((o) => o.isInstancedMesh && o.instanceMatrix.count === 4).count;
+    r.dispose();
+    return { izpis, puscic };
+  };
+  const t5 = stanje({ fn: "gauss", a: 1, b: 1, L: 6, x0: 5, y0: 0 });
+  assert.match(t5.izpis, /= \(−1,39·10⁻¹⁰; 0\), \|∇f\| = 1,39·10⁻¹⁰; puščica kaže/, t5.izpis);
+  assert.equal(t5.puscic, 2, "gradient arrows on the floor and on the surface");
+  const t6 = stanje({ fn: "gauss", a: 1, b: 1, L: 6, x0: 6, y0: 0 }); // −12e⁻³⁶ ≈ −2,78·10⁻¹⁵ (pod nekdanjim pragom 1e-12)
+  assert.match(t6.izpis, /= \(−2,78·10⁻¹⁵; 0\)/, t6.izpis);
+  const kot = stanje({ fn: "gauss", a: 1, b: 2, L: 6, x0: 6, y0: 6 }); // ≈ 9,8·10⁻⁶² (vogal pri a = 1, b = 2)
+  assert.match(kot.izpis, /\|∇f\| = 9,82·10⁻⁶²; puščica kaže/, kot.izpis);
+  const meja = stanje({ fn: "ravnina", a: 1e-9, b: 0, L: 3, x0: 1, y0: 1 }); // |∇f| = 1e-9 točno
+  assert.match(meja.izpis, /\|∇f\| = 1·10⁻⁹; puščica kaže/, meja.izpis);
+  assert.equal(meja.puscic, 2, "the text promises an arrow, so it is drawn");
+  for (const z of [{ fn: "gauss", x0: 0, y0: 0 }, { fn: "sedlo", x0: 0, y0: 0 }, { fn: "ravnina", a: 0, b: 0 }, { fn: "sincos", b: 0 }]) {
+    const s = stanje(z);
+    assert.match(s.izpis, /= \(0; 0\), \|∇f\| = 0 \(vodoravna tangentna ravnina\)$/, JSON.stringify(z));
+    assert.equal(s.puscic, 0, JSON.stringify(z));
+  }
+});
