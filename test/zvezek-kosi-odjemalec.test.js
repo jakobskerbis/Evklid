@@ -114,6 +114,38 @@ test("združi: črnilo obeh naprav, lokalni izbris ostane, istovetnost lokalnih 
   assert.equal(r5.osnova, osnova);
 });
 
+test("združi poteze kot trismerno večkratno množico: lokalni dvojnik, izgubljen odgovor, izbris ene od dveh enakih", () => {
+  const [a, c, d] = [poteza(10, 10), poteza(300, 300), poteza(500, 500)];
+  const niz = (r) => r.poteze.map((s) => zapisPoteze(s).niz).sort();
+  // osnova [a], lokalno [a, a′] (isti zapis), strežnik [a, c]: obe a in c (prej le 2 potezi, a′ izgubljena)
+  const a2 = { ...a, pts: a.pts.map((t) => t.slice()) };
+  const r = zdruzi(vsebinaS({ poteze: [a, c] }), zapisKosa({ poteze: [a] }).niz, { poteze: [a, a2] });
+  assert.deepEqual(niz(r), [a, a, c].map((s) => zapisPoteze(s).niz).sort());
+  assert.ok(r.poteze.includes(a) && r.poteze.includes(a2), "obe lokalni potezi obdržita istovetnost");
+  // izgubljen odgovor z dvojnikom: prejšnji PUT [a, a′] je uspel, strežnik ima [a, a, d]: a le dvakrat, d zraven
+  const r2 = zdruzi(vsebinaS({ poteze: [a, a2, d] }), zapisKosa({ poteze: [a] }).niz, { poteze: [a, a2] });
+  assert.deepEqual(niz(r2), [a, a, d].map((s) => zapisPoteze(s).niz).sort());
+  // izgubljen odgovor: strežnik že ima obe lokalno dodani (c, d) in nič drugega: brez podvajanja
+  const r3 = zdruzi(vsebinaS({ poteze: [a, c, d] }), zapisKosa({ poteze: [a] }).niz, { poteze: [a, c, d] });
+  assert.deepEqual(r3.poteze, [a, c, d]);
+  // lokalno zbrisana ena od dveh enakih (osnova [a, a′], lokalno [a]), strežnik [a, a′, c]: ena a in c
+  const r4 = zdruzi(vsebinaS({ poteze: [a, a2, c] }), zapisKosa({ poteze: [a, a2] }).niz, { poteze: [a] });
+  assert.deepEqual(niz(r4), [a, c].map((s) => zapisPoteze(s).niz).sort());
+  assert.ok(r4.poteze[0] === a);
+  // druga naprava je dodala še eno a, ta eno zbrisala (osnova [a, a′], lokalno [a], strežnik [a, a′, a″]): dve a
+  const r5 = zdruzi(vsebinaS({ poteze: [a, a2, a2] }), zapisKosa({ poteze: [a, a2] }).niz, { poteze: [a] });
+  assert.equal(r5.poteze.length, 2);
+});
+
+test("poteze se ne spreminjajo na mestu: ključ predpomnilnika je istovetnost pts (sprememba točke ostane neopažena)", () => {
+  const s = poteza(5, 5);
+  const prej = zapisPoteze(s).niz;
+  s.pts[0][0] = 900; // prepovedano: zapis ostane star (zato premik naredi novo potezo z novo tabelo točk)
+  assert.equal(zapisPoteze(s).niz, prej);
+  const nova = { ...s, pts: s.pts.map((t) => t.slice()) };
+  assert.notEqual(zapisPoteze(nova).niz, prej, "nova poteza (nova tabela točk): nov zapis");
+});
+
 test("združi predmete po id: lokalna sprememba in istovetnost, nov s strežnika, izbris proti spremembi", () => {
   const p1 = racun("p1", 10, 10), p2 = racun("p2", 20, 20), p3 = racun("p3", 30, 30);
   const osnova = zapisKosa({ predmeti: [p1, p2] }).niz;

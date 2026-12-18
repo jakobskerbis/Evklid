@@ -8,13 +8,16 @@
 //   živi predmet v kos svoje lege (x, y, zaokrožene na desetinko).
 // - Poteze so nespremenljive: premik, povečava in barva naredijo nov predmet (public/zvezek/stran.js zamenjane), zato
 //   se kodiran zapis vsake poteze hrani v WeakMap (ob novi tabeli točk ali drugem številu točk se izračuna znova).
+//   Poteze in njenih točk ne spreminjaj na mestu (s.pts[i][0] = …, s.b = …): ključ predpomnilnika je istovetnost
+//   s.pts in njena dolžina, zato bi zapis (razlika, združi) ostal star. Dodajanje točk med risanjem je dovoljeno.
 //   Živi predmeti se lahko spremenijo na mestu, zato se njihov zapis izračuna vsakič (jih je malo).
 // - Niz kosa (zapisKosa().niz) je kanoničen: JSON.stringify({ v: 1, poteze, predmeti }) iz zapisov potez (vZapis) in
 //   predmetov (predmetIzZapisa, kot shramba.js zapis). Shramba hrani niz vsakega kosa ob zadnjem shranjevanju
 //   (osnova); razlika primerja z njim.
-// - Trismerno združevanje kosa (zdruzi): rezultat = strežnik − (osnova − lokalno) ∪ (lokalno − osnova), na kanoničnih
-//   nizih potez (večkratna množica: enaka poteza dvakrat šteje dvakrat) in predmetov. Lokalne poteze in predmeti, ki
-//   ostanejo, obdržijo istovetnost (razveljavi in ponovi delata naprej); nove s strežnika so novi predmeti.
+// - Trismerno združevanje kosa (zdruzi): rezultat = strežnik − (osnova − lokalno) + ((lokalno − osnova) − (strežnik −
+//   osnova)), na kanoničnih nizih potez (večkratna množica: enaka poteza dvakrat šteje dvakrat) in predmetov. Lokalne
+//   poteze in predmeti, ki ostanejo, obdržijo istovetnost (razveljavi in ponovi delata naprej); nove s strežnika so
+//   novi predmeti.
 // - Razveljavi po združitvi: poteze, ki jo je zbrisala druga naprava, v seznamu ni več; zato stran.js uporabi
 //   odstranjuje z odstrani (poteza.js), ne s splice(indexOf(x), 1), ki bi pri -1 zbrisal zadnjo potezo.
 import { KOS, OB_MAX, mejeVsebine, vZapis, izZapisa, kljucKosa, razdeliNaKose, okvir } from "./poteza.js";
@@ -112,35 +115,42 @@ export function zdruzi(streznik, osnova, lokalno, { meje = CELA_TABLA } = {}) {
   const b = osnova ? JSON.parse(osnova) : { poteze: [], predmeti: [] };
   const v = streznik?.vsebina || { poteze: [], predmeti: [] };
 
-  // poteze: večkratna množica nizov; število v rezultatu = max(strežnik − (osnova − lokalno), lokalno − osnova)
+  // poteze: trismerno na večkratni množici nizov. Za vsak niz: rezultat = (S − (B − L)⁺) + max(0, (L − B)⁺ − (S − B)⁺)
+  // (S strežnik, B osnova, L lokalno). Drugi člen doda lokalno dodane, ki jih strežnik še nima: lokalni dvojnik poteze iz
+  // osnove ostane, poteza iz izgubljenega odgovora (prejšnji PUT je uspel, strežnik jo že ima) pa se ne podvoji.
   const lok = (lokalno?.poteze || []).map((s) => [zapisPoteze(s, meje).niz, s]);
+  const sZapisi = (v.poteze || []).map((z) => {
+    const nova = izZapisa(z);
+    return [zapisPoteze(nova, meje).niz, nova];
+  });
   const nB = stej(b.poteze.map((z) => JSON.stringify(z)));
   const nL = stej(lok.map(([n]) => n));
-  const izbrisane = new Map(), dodane = new Map();
+  const nS = stej(sZapisi.map(([n]) => n));
+  const izbrisane = new Map(), dodatne = new Map();
   for (const [n, c] of nB) if (c > (nL.get(n) || 0)) izbrisane.set(n, c - (nL.get(n) || 0));
-  for (const [n, c] of nL) if (c > (nB.get(n) || 0)) dodane.set(n, c - (nB.get(n) || 0));
+  for (const [n, c] of nL) {
+    const k = Math.max(0, c - (nB.get(n) || 0)) - Math.max(0, (nS.get(n) || 0) - (nB.get(n) || 0));
+    if (k > 0) dodatne.set(n, k);
+  }
   const prosti = new Map(); // niz → lokalne poteze tega niza, ki še niso v rezultatu (po vrsti)
   for (const [n, s] of lok) prosti.has(n) ? prosti.get(n).push(s) : prosti.set(n, [s]);
-  const poteze = [], vRezultatu = new Map(), sNizi = [];
-  for (const z of v.poteze || []) {
-    const nova = izZapisa(z);
-    const n = zapisPoteze(nova, meje).niz;
+  const poteze = [], sNizi = [];
+  for (const [n, nova] of sZapisi) {
     sNizi.push(n);
     if (izbrisane.get(n) > 0) {
       izbrisane.set(n, izbrisane.get(n) - 1); // ta naprava jo je zbrisala
       continue;
     }
     poteze.push(prosti.get(n)?.shift() || nova); // lokalna poteza z istim zapisom obdrži istovetnost
-    vRezultatu.set(n, (vRezultatu.get(n) || 0) + 1);
   }
-  // lokalno dodane, ki jih strežnik še nima (unija: poteza, ki je že prišla s strežnika, se ne podvoji)
+  // lokalno dodane, ki jih strežnik še nima (po lokalnem vrstnem redu)
   for (const [n, s] of lok) {
     const ostanek = prosti.get(n);
     const k = ostanek.indexOf(s);
-    if (k < 0 || (vRezultatu.get(n) || 0) >= (dodane.get(n) || 0)) continue;
+    if (k < 0 || !(dodatne.get(n) > 0)) continue;
     ostanek.splice(k, 1);
     poteze.push(s);
-    vRezultatu.set(n, (vRezultatu.get(n) || 0) + 1);
+    dodatne.set(n, dodatne.get(n) - 1);
   }
 
   // predmeti: množica nizov; lokalno neveljaven predmet (brez zapisa) ostane le na napravi
