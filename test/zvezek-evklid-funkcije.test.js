@@ -366,26 +366,6 @@ test("Zvezek: besedilo v pisavi (ideja 50): natipkano besedilo postane poteze pe
       };
       const okno = p.locator(".zv-okence-elementi");
       const opozorilo = okno.locator('[role="alert"]');
-      // zvezek se zapre, preden se pisava naloži (nalaganje nato spodleti): nič se ne vstavi, okence se ne odpre nad knjižnico
-      let spustiZapri;
-      const zadrzanoZapri = new Promise((r) => (spustiZapri = r));
-      await p.route("**/zvezek/pisava.js", async (rt) => (await zadrzanoZapri, rt.abort()));
-      await odpriElemente();
-      await okno.locator('textarea[name="besedilo"]').fill("Čaša");
-      await okno.locator('button[type="submit"]').click();
-      await okno.waitFor({ state: "detached" });
-      await p.locator("[data-zv-nazaj]").click();
-      await p.locator(".zv-urejevalnik").waitFor({ state: "detached" });
-      spustiZapri();
-      await p.waitForTimeout(1500); // shranjevanje čaka 1,2 s
-      assert.equal(await okno.count(), 0, "okence se ne odpre nad knjižnico");
-      const zaprt = await p.evaluate(async ([sid, zid]) => (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json(), [a.sid, z.id]);
-      assert.equal(zaprt.strani.reduce((n, s) => n + (s.vsebina.poteze || []).length, 0), 0, "nič v zaprt zvezek");
-      await p.unroute("**/zvezek/pisava.js");
-      // napaka nalaganja je namerna (prekinjena zahteva zgoraj)
-      for (let k = napake.length - 1; k >= 0; k--) if (/ERR_FAILED/.test(napake[k])) napake.splice(k, 1);
-      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
-      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
       // strani A in B; pisava se naloži počasi (nadzorovano)
       await p.locator("[data-zv-nova]").click();
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
@@ -464,6 +444,34 @@ test("Zvezek: besedilo v pisavi (ideja 50): natipkano besedilo postane poteze pe
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
+    }
+    // zvezek se zapre, preden se pisava naloži (svež brskalnik: pisava še ni naložena): nič se ne vstavi, okence se ne
+    // odpre nad knjižnico
+    const b = await odpri(base, a);
+    try {
+      await vZvezek(b.p);
+      await b.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await b.p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      let spusti;
+      const zadrzano = new Promise((r) => (spusti = r));
+      await b.p.route("**/zvezek/pisava.js", async (rt) => (await zadrzano, rt.continue()));
+      if (!(await b.p.locator("[data-elementi]").isVisible()) && (await b.p.locator("[data-prip]").isVisible())) await b.p.locator("[data-prip]").click();
+      await b.p.locator("[data-elementi]").click();
+      const okno = b.p.locator(".zv-okence-elementi");
+      await okno.locator('textarea[name="besedilo"]').fill("Čaša");
+      await okno.locator('button[type="submit"]').click();
+      await okno.waitFor({ state: "detached" });
+      await b.p.locator("[data-zv-nazaj]").click();
+      await b.p.locator(".zv-urejevalnik").waitFor({ state: "detached" });
+      spusti();
+      await b.p.waitForResponse("**/zvezek/pisava.js");
+      await b.p.waitForTimeout(1500); // shranjevanje čaka 1,2 s
+      assert.equal(await okno.count(), 0, "okence se ne odpre nad knjižnico");
+      const zaprt = await b.p.evaluate(async ([sid, zid]) => (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json(), [a.sid, z.id]);
+      assert.equal(zaprt.strani.reduce((n, s) => n + (s.vsebina.poteze || []).length, 0), 0, "nič v zaprt zvezek");
+      assert.deepEqual(b.napake, []);
+    } finally {
+      await b.ctx.close();
     }
   });
 });
