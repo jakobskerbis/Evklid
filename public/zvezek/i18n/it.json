@@ -297,6 +297,7 @@
   "zv.infinite.hint": "Quando scegli il formato di una nuova pagina o di un nuovo quaderno, puoi scegliere anche una lavagna infinita che si allarga quando scrivi vicino al bordo. Vale per questo dispositivo.",
   "zv.infinite.on": "La lavagna infinita è ora disponibile nella scelta del formato pagina.",
   "zv.infinite.off": "La lavagna infinita non viene più proposta. Le lavagne esistenti restano.",
+  "zv.infinite.edge": "La lavagna ha raggiunto la dimensione massima: il tratto oltre il bordo non è stato salvato.",
   "zv.paper": "Colore della carta",
   "zv.paper.title": "Colore della carta",
   "zv.paper.note": "Vale su questo dispositivo. Stampa e PDF restano bianchi.",

@@ -193,7 +193,8 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4, ob 
   // mreža s korakom k (navpične in vodoravne črte); pregosta pri majhni povečavi se ne riše
   // Na zaslonu (okno.px) gost kar (3–6 slikovnih točk, od daleč na tabli, ideja 44) da moiré: riše se le vsaka 5. črta.
   const mreza = (k, a, redci = false) => {
-    if (k / lw < 3) return;
+    // neskončna tabla od daleč (kar pod 3 slikovne točke): ostane vsaka 5. črta, da se na veliki tabli vidi, kje si
+    if (k / lw < 3 && !(redci && nesk && okno.px && (5 * k) / lw >= 3)) return;
     if (redci && okno.px && k / lw < 6) k *= 5;
     c.strokeStyle = modra(a);
     c.beginPath();

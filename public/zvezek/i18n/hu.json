@@ -297,6 +297,7 @@
   "zv.infinite.hint": "Új oldal vagy új füzet méretének kiválasztásakor végtelen táblát is választhatsz, amely nő, ha a széle közelében írsz. Erre az eszközre vonatkozik.",
   "zv.infinite.on": "A végtelen tábla mostantól választható az oldalméretnél.",
   "zv.infinite.off": "A végtelen tábla már nem választható. A meglévő táblák megmaradnak.",
+  "zv.infinite.edge": "A tábla elérte a legnagyobb méretét: a szélen túli vonalat nem lehetett menteni.",
   "zv.paper": "Papír színe",
   "zv.paper.title": "Papír színe",
   "zv.paper.note": "Ezen az eszközön érvényes. A nyomtatás és a PDF fehér marad.",

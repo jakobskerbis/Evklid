@@ -855,6 +855,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       } catch {}
     },
     // radirka samo za označevalnik (funkcija 29): poteza radirke je zadela le črnilo; obvestilo enkrat ob odprtju zvezka
+    // neskončna tabla: poteza čez največji obseg ni sprejeta (stran.js zunajTable)
+    obMejaTable: () => D.toast(t("zv.infinite.edge")),
     obRadirkaOzn: () => {
       if (radirkaOznPovedano) return;
       radirkaOznPovedano = true;

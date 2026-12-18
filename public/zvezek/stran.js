@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
-import { mereStrani, obseg, jeNeskoncna, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
+import { mereStrani, obseg, jeNeskoncna, okvirPredmeta, zunajTable, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
 import { KARO, CRTE, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
@@ -90,7 +90,7 @@ export const RADIRKA_PX = [5, 9, 18];
 let odlozisce = null;
 export const imaOdlozisce = () => !!odlozisce?.poteze.length;
 
-export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {}, obPlast = () => {}, obKretnjaZgodovine = () => {}, obRadirkaOzn = () => {} }) {
+export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obSpremembi = () => {}, obStrani = () => {}, obZgodovini = () => {}, obDvojniDotik = () => {}, ustvariPredmet = null, obIzbor = () => {}, obPredmet = () => {}, obDotikGrafa = () => false, obKamera = () => {}, obPokaziPredmete = () => {}, obPrazenDotik = () => {}, obTrak = () => {}, obPlast = () => {}, obKretnjaZgodovine = () => {}, obRadirkaOzn = () => {}, obMejaTable = () => {} }) {
   // Deli pogona so v svojih modulih (stran-*.js, razdelitev velikih datotek): stanje pogona dobijo prek ur (getterji in
   // setterji, vedno trenutna vrednost), zato se obnašajo enako kot prej znotraj te funkcije.
   const ur = {
@@ -103,13 +103,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get ROB_KOTOMERA() { return ROB_KOTOMERA; }, get sestilo() { return sestilo; }, get sestiloEl() { return sestiloEl; },
     get sredinaKretnje() { return sredinaKretnje; }, get strani() { return strani; }, get stranPri() { return stranPri; }, get vSvet() { return vSvet; },
     get zapisi() { return zapisi; }, get skrita() { return skrita; }, get pokaziSvincnik() { return pokaziSvincnik; },
-    get oder() { return oder; }, get mere() { return mere; }, get prilegaj() { return prilegaj; }, get vw() { return vw; }, get vh() { return vh; }, get cs() { return cs; }, get transformacija() { return transformacija; },
+    get oder() { return oder; }, get mere() { return mere; }, get prilegaj() { return prilegaj; }, get omeji() { return omeji; }, get zrasti() { return zrasti; }, get vw() { return vw; }, get vh() { return vh; }, get cs() { return cs; }, get transformacija() { return transformacija; },
   };
   const { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor, izborZravnaj } = ustvariIzborPogona(ur);
   const { premakniRavnilo, koti, postaviRavnilo, pokaziKot } = ustvariPripomocke(ur);
   const crk = ustvariCrkovanje(ur); // Preveri črkovanje (ideja 48): oznake le na zaslonu
   // razpored strani (funkcija 30) in neskončna tabla: obseg strani v svetu
-  const { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina } = ustvariRazpored(ur);
+  const { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov } = ustvariRazpored(ur);
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -215,6 +215,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   };
   const transformacija = (c, i = 0) => c.setTransform(dpr * kam.s, 0, 0, dpr * kam.s, (ox(i) - kam.x) * kam.s * dpr, (oy(i) - kam.y) * kam.s * dpr);
   function narisi() {
+    // obseg neskončne table je spremenil kdo drug (shramba.js pokrijVsebino): pogled ostane na tekoči strani
+    const zdaj = razpored().nesk.find(([i, o]) => strani[i]?.ob !== o);
+    if (zdaj) poSpremembiObsega(Math.max(0, Math.min(strani.length - 1, tekoca)));
     co.setTransform(1, 0, 0, 1, 0, 0);
     co.clearRect(0, 0, osnova.width, osnova.height);
     const [x0, y0] = vSvet(0, 0);
@@ -567,9 +570,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (a.vlek) {
         if (!izbor) continue; // izbor je med vlekom izginil (vlek se prekliče)
         const b = izbor.okvir, g = a.vlek;
-        const [W, H] = mere(a.i);
-        const v = g.nacin === "povecaj" ? { ...g.v, f: faktor(b, x, y, { W, H }) } : { ...g.v, dx: x - g.zacetek[0], dy: y - g.zacetek[1] };
-        g.v = omejiPremik(b, v, { W, H });
+        const m = mejePremika(a.i);
+        const v = g.nacin === "povecaj" ? { ...g.v, f: faktor(b, x, y, m) } : { ...g.v, dx: x - g.zacetek[0], dy: y - g.zacetek[1] };
+        g.v = omejiPremik(b, v, m);
         continue;
       }
       if (a.laso) {
@@ -784,6 +787,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         return;
       }
     }
+    // Neskončna tabla: poteza čez največji obseg (±OB_MAX) se ne sprejme (strežnik bi zapis zavrnil); učenec izve zakaj.
+    const ok = okvir(s.pts);
+    if (jeNeskoncna(st) && zunajTable(ok)) {
+      obMejaTable();
+      return risiSvezo();
+    }
     // Zelo dolga poteza (več kot ~4000 točk) gre na strežnik kot več zaporednih potez (meja strežnika).
     const deli = razdeli(s);
     for (const d of deli) {
@@ -792,10 +801,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     }
     if (pokaziSvincnik([s])) narisi();
     zapisi({ stran: st, dodane: deli, odstranjene: [] });
+    // ob robu neskončne table: tabla zraste (isti korak zgodovine), izris celote
+    const zrasla = zrasti(a.i, ok);
     risiSvezo();
     // označevalnik pod črnilom; zaprt trak (funkcija 3) ostane nad novim zapisom
     if (s.o === "trak") obTrak("nov");
-    if (s.o === "oznacevalec" || st.poteze.some((t) => t.o === "trak" && !t._odkrit)) narisi();
+    if (zrasla || s.o === "oznacevalec" || st.poteze.some((t) => t.o === "trak" && !t._odkrit)) narisi();
     else for (const d of deli) dorisi(a.i, d);
     obSpremembi(st);
   }
@@ -1155,6 +1166,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (skrito && p.vrsta !== "oznaka" && p.vrsta !== "povezava" && p.vrsta !== "tisk") obPokaziPredmete(); // oznaka in povezava ne razkrijeta skritih Evklidovih zapisov
       st.predmeti.push(p);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [p], pOdstranjeni: [] });
+      zrasti(i, okvirPredmeta(p)); // živi predmet ob robu neskončne table
       narisi();
       obSpremembi(st);
     },
@@ -1165,6 +1177,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (skrito) obPokaziPredmete();
       st.predmeti.push(...ps);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [...ps], pOdstranjeni: [] });
+      zrasti(i, okvirPredmetov(ps));
       narisi();
       obSpremembi(st);
     },
@@ -1176,6 +1189,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       st.predmeti.splice(k, 1);
       st.predmeti.push(nov);
       zapisi({ stran: st, dodane: [], odstranjene: [], pDodani: [nov], pOdstranjeni: [[k, star]] });
+      zrasti(strani.indexOf(st), okvirPredmeta(nov));
       narisi();
       obSpremembi(st);
     },
@@ -1190,6 +1204,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       st.predmeti.push(...ps);
       zapisi({ stran: st, dodane: [], odstranjene, pDodani: [...ps], pOdstranjeni: [] });
       if (izbor?.i === i && izbor.poteze.some((s) => stare.includes(s))) pocistiIzbor();
+      zrasti(i, okvirPredmetov(ps));
       narisi();
       obSpremembi(st);
       return odstranjene.length;
@@ -1250,10 +1265,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const st = strani[i];
       if (!st || !nove.length || samoBranje) return false;
       if (st.poteze.length + nove.length > MAX_POTEZ) return false;
+      const ok = okvirPotez(nove);
+      if (jeNeskoncna(st) && zunajTable(ok)) {
+        obMejaTable();
+        return false;
+      }
       for (const s of nove) pozabiPot(s);
       st.poteze.push(...nove);
       pokaziSvincnik(nove);
       zapisi({ stran: st, dodane: nove, odstranjene: [] });
+      zrasti(i, ok);
       narisi();
       obSpremembi(st);
       return true;
@@ -1268,20 +1289,21 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const b = okvirIzbora(nove);
       const [cx, cy] = vSvet(vw / 2, vh / 2);
       // sredina vidnega dela na strani i (med stranema: na njen rob)
-      const [W, H] = mere(i);
-      const sx = cx - ox(i), sy = Math.max(0, Math.min(H, cy - oy(i)));
-      const v = omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx: Math.round((sx - b.w / 2) / KARO) * KARO, dy: Math.round((sy - b.h / 2) / KARO) * KARO }, { W, H });
-      // ob robu strani premik omeji rob črte: navzdol na kvadratek, da točke ostanejo na mreži
-      v.dx = Math.max(0, Math.floor(v.dx / KARO) * KARO);
-      v.dy = Math.max(0, Math.floor(v.dy / KARO) * KARO);
+      const [, Y0, , Y1] = ob(i), m = mejePremika(i), najmanj = m.X0 ?? 0;
+      const sx = cx - ox(i), sy = Math.max(Y0, Math.min(Y1, cy - oy(i)));
+      const v = omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, dx: Math.round((sx - b.w / 2) / KARO) * KARO, dy: Math.round((sy - b.h / 2) / KARO) * KARO }, m);
+      // ob robu strani premik omeji rob črte: navzdol na kvadratek, da točke ostanejo na mreži (neskončna tabla: do
+      // -OB_MAX, ki je na kvadratku)
+      v.dx = Math.max(najmanj, Math.floor(v.dx / KARO) * KARO);
+      v.dy = Math.max(najmanj, Math.floor(v.dy / KARO) * KARO);
       const vp = vrstaPapirja(st.predloga), korak = osnovnica == null ? 0 : vp === "crte" ? CRTE : vp === "karo" ? KARO : 0;
       if (korak) {
         // osnovnica tik nad črto (kot pri zravnavi, ideja 47); na papirju s črtami ne nad prvo črto (glava)
         // osnovnica je merjena od točk (y 0), okvir b pa vključuje debelino peresa
         let crta = Math.max(vp === "crte" ? 3 * CRTE : korak, Math.round((v.dy + osnovnica + 2) / korak) * korak);
-        while (crta > korak && b.y1 + crta - 2 - osnovnica > H) crta -= korak;
+        while (crta > korak && b.y1 + crta - 2 - osnovnica > Y1) crta -= korak;
         const dy = crta - 2 - osnovnica;
-        if (b.y0 + dy >= 0) v.dy = dy;
+        if (b.y0 + dy >= Y0) v.dy = dy;
       }
       return dodajIzbor(i, premakni(nove, v));
     },
@@ -1382,8 +1404,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Prilepi na stran i: na (x, y) (levi zgornji kot) ali zamaknjeno ob izvirniku. Vrne false, ko ni kaj prilepiti.
     prilepi(i, x = null, y = null) {
       if (!odlozisce?.poteze.length || !strani[i]) return false;
-      const [W, H] = mere(i);
-      const v = mestoLepljenja(odlozisce.okvir, x, y, { W, H });
+      const v = mestoLepljenja(odlozisce.okvir, x, y, mejePremika(i));
       return dodajIzbor(i, premakni(odlozisce.poteze, v));
     },
     razveljavi,

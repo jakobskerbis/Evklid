@@ -354,6 +354,7 @@ export default {
   "zv.infinite.hint": "Pri izbiri velikosti nove strani ali zvezka lahko izbereš tudi neskončno tablo, ki se razširi, ko pišeš ob robu. Velja na tej napravi.",
   "zv.infinite.on": "Neskončna tabla je zdaj na voljo pri izbiri velikosti strani.",
   "zv.infinite.off": "Neskončne table ni več med velikostmi. Obstoječe table ostanejo.",
+  "zv.infinite.edge": "Tabla je dosegla največjo velikost: poteze čez rob ni bilo mogoče shraniti.",
   "zv.paper": "Barva papirja",
   "zv.paper.title": "Barva papirja",
   "zv.paper.note": "Velja na tej napravi. Tisk in PDF ostaneta bela.",

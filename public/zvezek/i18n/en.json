@@ -297,6 +297,7 @@
   "zv.infinite.hint": "When choosing the size of a new page or notebook, you can also pick an infinite canvas that grows as you write near the edge. Applies to this device.",
   "zv.infinite.on": "The infinite canvas is now available when choosing a page size.",
   "zv.infinite.off": "The infinite canvas is no longer offered. Existing canvases stay.",
+  "zv.infinite.edge": "The canvas has reached its maximum size: the stroke beyond the edge could not be saved.",
   "zv.paper": "Paper colour",
   "zv.paper.title": "Paper colour",
   "zv.paper.note": "Applies on this device. Print and PDF stay white.",

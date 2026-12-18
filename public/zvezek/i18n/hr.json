@@ -297,6 +297,7 @@
   "zv.infinite.hint": "Pri odabiru veličine nove stranice ili bilježnice možeš odabrati i beskonačnu ploču koja raste kad pišeš uz rub. Vrijedi na ovom uređaju.",
   "zv.infinite.on": "Beskonačna ploča sada je dostupna pri odabiru veličine stranice.",
   "zv.infinite.off": "Beskonačna ploča više se ne nudi. Postojeće ploče ostaju.",
+  "zv.infinite.edge": "Ploča je dosegla najveću veličinu: potez preko ruba nije bilo moguće spremiti.",
   "zv.paper": "Boja papira",
   "zv.paper.title": "Boja papira",
   "zv.paper.note": "Vrijedi na ovom uređaju. Ispis i PDF ostaju bijeli.",

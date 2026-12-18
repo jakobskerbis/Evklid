@@ -1,6 +1,6 @@
 // Zvezek, del risalnega pogona (iz stran.js ustvariPogon): razpored strani in neskončna tabla (obseg strani v svetu,
-// najmanjša povečava). Stanje pogona pride prek ur (getterji v stran.js).
-import { mereStrani, obseg, jeNeskoncna, FORMATI } from "./poteza.js";
+// najmanjša povečava, rast ob robu). Stanje pogona pride prek ur (getterji v stran.js).
+import { mereStrani, obseg, jeNeskoncna, rast, okvir, okvirPredmeta, OB_MAX, FORMATI } from "./poteza.js";
 
 const RAZMIK = 28; // med stranmi (točke)
 
@@ -13,13 +13,14 @@ export function ustvariRazpored(ur) {
   // premaknejo ali zamenjajo ali obseg ne zraste (pozabiRazpored); oy, ox in stranNaY so tedaj O(1) oziroma O(log n)
   // tudi pri 150 straneh.
   const mere = (i) => mereStrani(ur.strani[i]);
-  let raz = null; // { n, y: [vrh strani …, konec], w: [širina …], h: [višina …], ob: [obseg …], W: najširša }
+  let raz = null; // { n, y: [vrh strani …, konec], w: [širina …], h: [višina …], ob: [obseg …], nesk: [[i, st.ob] …], W: najširša }
   const razpored = () => {
     if (raz && raz.n === ur.strani.length) return raz;
-    const y = [], w = [], h = [], obs = [];
+    const y = [], w = [], h = [], obs = [], nesk = [];
     let vrh = 0, W = 0;
     for (const st of ur.strani) {
       const o = obseg(st);
+      if (jeNeskoncna(st)) nesk.push([y.length, st.ob]);
       y.push(vrh);
       w.push(o[2] - o[0]);
       h.push(o[3] - o[1]);
@@ -28,7 +29,7 @@ export function ustvariRazpored(ur) {
       W = Math.max(W, o[2] - o[0]);
     }
     y.push(vrh);
-    return (raz = { n: ur.strani.length, y, w, h, ob: obs, W: W || FORMATI.a4[0] });
+    return (raz = { n: ur.strani.length, y, w, h, ob: obs, nesk, W: W || FORMATI.a4[0] });
   };
   // obseg strani i v točkah strani ([0, 0, W, H], na neskončni tabli ob)
   const ob = (i) => razpored().ob[i] || [0, 0, ...FORMATI.a4];
@@ -85,5 +86,48 @@ export function ustvariRazpored(ur) {
     return i;
   };
   const visina = () => vrh(ur.strani.length) - RAZMIK;
-  return { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina };
+  // Meje premika izbora in lepljenja (laso.js omejiPremik, faktor, mestoLepljenja): stran [0, 0, W, H], neskončna tabla
+  // ±OB_MAX (izbor sme čez rob obsega, tabla nato zraste; načrt, priloga E).
+  const mejePremika = (i) => {
+    if (jeNeskoncna(ur.strani[i])) return { X0: -OB_MAX, Y0: -OB_MAX, W: OB_MAX, H: OB_MAX };
+    const [W, H] = mere(i);
+    return { W, H };
+  };
+  // Obseg neskončne table se je spremenil (rast, shramba.js pokrijVsebino): razpored se preračuna, pogled ostane na
+  // istem mestu strani i (ob rasti levo ali gor se izhodišče strani v svetu premakne, kamera in pripomočki gredo z njim;
+  // zgodovina ostane, ker se točke strani ne spremenijo).
+  function poSpremembiObsega(i) {
+    const x0 = ox(i), y0 = oy(i);
+    pozabiRazpored();
+    const dx = ox(i) - x0, dy = oy(i) - y0;
+    if (dx || dy) {
+      ur.kam.x += dx;
+      ur.kam.y += dy;
+      for (const o of [ur.ravnilo, ur.sestilo, ur.kotomer]) if (o) (o.x += dx, o.y += dy);
+    }
+    ur.omeji();
+  }
+  // Rast neskončne table (načrt, priloga E): okvir (poteza, izbor po vleku, prilepljeno, predmet) bližje robu kot 10
+  // kvadratkov razširi obseg za širino A4 (poteza.js rast, do ±OB_MAX). Tabla se nikoli ne skrči: razveljavitev potezo
+  // odstrani, obseg ostane (odločitev 7A), zato rast ni poseben korak zgodovine. Vrne, ali je zrasla.
+  function zrasti(i, okv) {
+    const st = ur.strani[i];
+    if (!jeNeskoncna(st) || !okv) return false;
+    const prej = obseg(st), nov = rast(prej, okv);
+    if (nov === prej) return false;
+    st.ob = nov;
+    poSpremembiObsega(i);
+    return true;
+  }
+  // okvir več potez (točke, brez debeline: rob rasti je dovolj velik)
+  const okvirPotez = (ps) => {
+    let b = null;
+    for (const s of ps) {
+      const o = s.okvir || okvir(s.pts);
+      b = b ? { x0: Math.min(b.x0, o.x0), y0: Math.min(b.y0, o.y0), x1: Math.max(b.x1, o.x1), y1: Math.max(b.y1, o.y1) } : o;
+    }
+    return b;
+  };
+  const okvirPredmetov = (ps) => okvirPotez(ps.map(okvirPredmeta).filter(Boolean).map((o) => ({ okvir: o })));
+  return { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov };
 }

@@ -293,12 +293,14 @@ export const okvirPo = (b, { ox = b.x0, oy = b.y0, f = 1, dx = 0, dy = 0 }) => {
 };
 // Premik ostane na strani (W × H): okvir po premiku ne gre čez rob. Izbor,
 // ki že sega čez rob (poteze smejo do 90 točk čez), ne skoči: premik ven ni dovoljen, ostati na mestu ali proti strani je.
-export function omejiPremik(b, v, { W = 800, H = 1120 } = {}) {
+// X0, Y0: levi zgornji rob (privzeto 0); neskončna tabla (stran.js mejePremika) ima meje ±OB_MAX, W in H sta tedaj
+// desni in spodnji rob (ne širina), tabla pa zraste do izbora.
+export function omejiPremik(b, v, { W = 800, H = 1120, X0 = 0, Y0 = 0 } = {}) {
   const p = okvirPo(b, { ...v, dx: 0, dy: 0 });
-  const dx = Math.max(Math.min(0, -p.x0), Math.min(Math.max(0, W - p.x1), v.dx || 0));
-  const dy = Math.max(Math.min(0, -p.y0), Math.min(Math.max(0, H - p.y1), v.dy || 0));
+  const dx = Math.max(Math.min(0, X0 - p.x0), Math.min(Math.max(0, W - p.x1), v.dx || 0));
+  const dy = Math.max(Math.min(0, Y0 - p.y0), Math.min(Math.max(0, H - p.y1), v.dy || 0));
   // širši ali višji od strani (poteze smejo čez rob): v tej smeri ostane na mestu
-  return { ...v, dx: p.w > W ? 0 : dx, dy: p.h > H ? 0 : dy };
+  return { ...v, dx: p.w > W - X0 ? 0 : dx, dy: p.h > H - Y0 ? 0 : dy };
 }
 // Povečava ob vleku ročaja do (x, y): razmerje diagonale, levi zgornji kot ostane; meje MIN_F–MAX_F in rob strani.
 export function faktor(b, x, y, { W = 800, H = 1120 } = {}) {
@@ -316,12 +318,13 @@ export const vOkvirju = (b, x, y, r = 0) => x >= b.x0 - ROB_IZBORA - r && x <= b
 // Kam prilepiti: na (x, y) (levi zgornji kot, dotik z lasom) ali 20 točk desno in nižje od izvirnika, vedno na strani.
 // Izbor s table (ideja 44, 3200 × 2400) na manjši strani: večji od strani se pomanjša, da je ves na njej (rob 20), in
 // izbor, ki bi bil zunaj strani (več kot 90 točk čez rob, kolikor smejo poteze), gre na stran; sicer kot prej.
+// X0, Y0: kot pri omejiPremik (neskončna tabla).
 export function mestoLepljenja(b, x, y, opt = {}) {
-  const { W = 800, H = 1120 } = opt, rob = 20, cez = 90;
+  const { W = 800, H = 1120, X0 = 0, Y0 = 0 } = opt, rob = 20, cez = 90;
   const v = x == null ? { dx: 20, dy: 20 } : { dx: x - b.x0, dy: y - b.y0 };
-  const f = Math.min(1, (W - 2 * rob) / Math.max(1, b.w), (H - 2 * rob) / Math.max(1, b.h));
+  const f = Math.min(1, (W - X0 - 2 * rob) / Math.max(1, b.w), (H - Y0 - 2 * rob) / Math.max(1, b.h));
   const p = okvirPo(b, { ox: b.x0, oy: b.y0, f, ...v });
-  if (f === 1 && p.x0 >= -cez && p.y0 >= -cez && p.x1 <= W + cez && p.y1 <= H + cez) return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
-  const x0 = Math.max(rob, Math.min(p.x0, W - rob - p.w)), y0 = Math.max(rob, Math.min(p.y0, H - rob - p.h));
+  if (f === 1 && p.x0 >= X0 - cez && p.y0 >= Y0 - cez && p.x1 <= W + cez && p.y1 <= H + cez) return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
+  const x0 = Math.max(X0 + rob, Math.min(p.x0, W - rob - p.w)), y0 = Math.max(Y0 + rob, Math.min(p.y0, H - rob - p.h));
   return { ox: b.x0, oy: b.y0, f, dx: v.dx + x0 - p.x0, dy: v.dy + y0 - p.y0 };
 }

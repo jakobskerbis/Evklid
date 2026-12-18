@@ -60,6 +60,25 @@ export function rast(ob, okvir, { rob = 200, korak = 800, max = OB_MAX } = {}) {
   ];
   return n.every((v, i) => v === ob[i]) ? ob : n;
 }
+// Okvir predmeta { x0, y0, x1, y1 } v točkah strani za rast neskončne table (kot ga upošteva pokrijVsebino: lega x, y,
+// ob oznake in povezave, desni spodnji kot x + w, y + h); brez veljavne lege null.
+export function okvirPredmeta(p) {
+  if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return null;
+  const b = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+  const dodaj = (x, y) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    b.x0 = Math.min(b.x0, x);
+    b.y0 = Math.min(b.y0, y);
+    b.x1 = Math.max(b.x1, x);
+    b.y1 = Math.max(b.y1, y);
+  };
+  if (Array.isArray(p.ob) && p.ob.length === 4) (dodaj(p.ob[0], p.ob[1]), dodaj(p.ob[2], p.ob[3]));
+  if (Number.isFinite(p.w)) dodaj(p.x + p.w, p.y + (Number.isFinite(p.h) ? p.h : 0));
+  return b;
+}
+// Ali okvir { x0, y0, x1, y1 } sega čez največji obseg neskončne table (±OB_MAX z robom 90, kot vpne kodiraj): take
+// poteze tabla ne more pokriti (strežnik bi zapis zavrnil, vpenjanje bi jo premaknilo), zato je pogon ne sprejme.
+export const zunajTable = (b) => !!b && (b.x0 < -OB_MAX - 90 || b.y0 < -OB_MAX - 90 || b.x1 > OB_MAX + 90 || b.y1 > OB_MAX + 90);
 // Obseg neskončne table za zapis (nikoli ne krči): ob, razširjen na okvir vseh potez (točke) in predmetov (x, y, ob
 // oznake in povezave, desni spodnji kot x + w, y + h), navzven na mrežo KARO in vpet na ±OB_MAX. Tako kodiraj nobene
 // točke ne premakne in predmetIzZapisa nobenega predmeta ne izpusti (brez tihega vpenjanja).

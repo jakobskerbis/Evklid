@@ -201,3 +201,93 @@ test("neskončna tabla, korak 3: obseg z negativnim izhodiščem, odpre se na sr
     }
   });
 });
+
+test("neskončna tabla, korak 4: poteza ob robu poveča obseg za širino A4, pogled ne skoči; razveljavi obseg ohrani; čez OB_MAX se ne sprejme", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Raste", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const vZvezek = async (id) => {
+      await p.locator(`[data-zv-odpri="${id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    // obseg na strežniku, ko je shranjeno n potez
+    const obseg = async (zid, n) => {
+      await p.waitForFunction(async ([sid, zid, n]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0].vsebina.poteze.length === n, [a.sid, zid, n]);
+      return (await streznik(p, a.sid, zid)).strani[0].vsebina.ob;
+    };
+    const naZaslonu = async ([x, y]) => {
+      const [[kx, ky, ks], [ix, iy]] = [await kameraTable(p), await izhodisceTable(p)];
+      return [(x + ix - kx) * ks, (y + iy - ky) * ks];
+    };
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await vZvezek(z.id);
+      // desno spodaj: rob se odmakne, izhodišče in kamera ostaneta (pogled ne skoči)
+      await premakniPogled(p, 1300, 1000);
+      const k0 = await kameraTable(p);
+      await potezaNaTabli(p, crta([2950, 2250], [3120, 2280], 24, 1), { id: 51 });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "1");
+      assert.deepEqual(await izhodisceTable(p), [0, 0]);
+      const k1 = await kameraTable(p);
+      assert.ok(k1.every((v, j) => Math.abs(v - k0[j]) < 0.02), `kamera ${k0} → ${k1}`);
+      assert.ok((await crniloPri(p, 3035, 2265)) < 140, "črnilo ob desnem robu");
+      assert.deepEqual(await obseg(z.id, 1), [0, 0, 4000, 3200]);
+      // laso: premik izbora čez rob obsega (prej omejen na začetno tablo) in tabla zraste še za korak
+      await p.locator('[data-orodje="laso"]').click();
+      await potezaNaTabli(p, [[2920, 2220], [3150, 2220], [3150, 2310], [2920, 2310], [2920, 2222]], { id: 55 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await potezaNaTabli(p, crta([3030, 2265], [3730, 2265], 10), { id: 56 });
+      await p.waitForFunction(async ([sid, zid]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0].vsebina.ob[2] === 4800, [a.sid, z.id]);
+      assert.deepEqual(await obseg(z.id, 1), [0, 0, 4800, 3200]);
+      const xs = izZapisa((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze[0]).pts.map((t) => t[0]);
+      assert.ok(Math.min(...xs) > 3600 && Math.max(...xs) < 3840, JSON.stringify([Math.min(...xs), Math.max(...xs)]));
+      await p.locator('[data-orodje="pero"]').click();
+      // levo zgoraj: tabla zraste v negativne koordinate, izhodišče in kamera se premakneta za isto razliko, poteza
+      // ostane na istem mestu zaslona
+      await premakniPogled(p, -6000, -6000);
+      const zaslon0 = await naZaslonu([130, 70]);
+      await potezaNaTabli(p, crta([60, 60], [200, 80], 24, 1), { id: 52 });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "2");
+      assert.deepEqual(await izhodisceTable(p), [800, 800]);
+      const zaslon1 = await naZaslonu([130, 70]);
+      assert.ok(Math.abs(zaslon1[0] - zaslon0[0]) < 0.5 && Math.abs(zaslon1[1] - zaslon0[1]) < 0.5, `pogled ${zaslon0} → ${zaslon1}`);
+      assert.ok((await crniloPri(p, 130, 70)) < 140, "črnilo ob levem zgornjem robu");
+      assert.deepEqual(await obseg(z.id, 2), [-800, -800, 4800, 3200]);
+      // razveljavi odstrani potezo, obseg ostane (tabla se ne krči)
+      await p.locator("[data-razveljavi]").click();
+      assert.equal(await poteze(p), 1);
+      assert.deepEqual(await izhodisceTable(p), [800, 800]);
+      assert.deepEqual(await obseg(z.id, 1), [-800, -800, 4800, 3200]);
+      // po ponovnem nalaganju ostane zrasla tabla
+      await p.reload();
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await vZvezek(z.id);
+      assert.deepEqual(await izhodisceTable(p), [800, 800]);
+      await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 4000, ctrlKey: true, clientX: 410, clientY: 500 })));
+      await p.waitForTimeout(150);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/70-neskoncna-tabla.png` });
+      // na največjem obsegu (±OB_MAX): poteza čez rob se ne sprejme (sporočilo), ob robu znotraj pa da, brez rasti
+      const z2 = (await a.c(pot, { method: "POST", body: { naslov: "Velika", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+      const s2 = (await a.c(`${pot}/${z2.id}`)).body.strani[0];
+      const najvec = [-16000, -16000, 16000, 16000];
+      assert.equal((await a.c(`${pot}/${z2.id}/strani/${s2.id}`, { method: "PUT", body: { vsebina: { v: 1, ob: najvec, poteze: [], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s2.razlicica } })).status, 200);
+      await p.locator(".zv-nazaj").click();
+      await vZvezek(z2.id);
+      await premakniPogled(p, 40000, 0);
+      // začne se na tabli (do 40 točk čez rob), konča daleč čez
+      await potezaNaTabli(p, crta([16020, 0], [16260, 20]), { id: 53 });
+      await p.locator("#toast", { hasText: SL["zv.infinite.edge"] }).waitFor();
+      assert.equal(await poteze(p), 0, "poteza čez OB_MAX ni sprejeta");
+      await potezaNaTabli(p, crta([15800, 0], [15960, 20]), { id: 54 });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "1");
+      assert.deepEqual(await obseg(z2.id, 1), najvec);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

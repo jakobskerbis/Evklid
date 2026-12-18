@@ -297,6 +297,7 @@
   "zv.infinite.hint": "Bei der Wahl der Größe einer neuen Seite oder eines neuen Hefts kannst du auch eine unendliche Tafel wählen, die wächst, wenn du am Rand schreibst. Gilt für dieses Gerät.",
   "zv.infinite.on": "Die unendliche Tafel ist jetzt bei der Seitengröße verfügbar.",
   "zv.infinite.off": "Die unendliche Tafel wird nicht mehr angeboten. Bestehende Tafeln bleiben erhalten.",
+  "zv.infinite.edge": "Die Tafel hat ihre maximale Größe erreicht: Der Strich über den Rand konnte nicht gespeichert werden.",
   "zv.paper": "Papierfarbe",
   "zv.paper.title": "Papierfarbe",
   "zv.paper.note": "Gilt auf diesem Gerät. Druck und PDF bleiben weiß.",

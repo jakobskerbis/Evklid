@@ -2,7 +2,8 @@
 // izhodiščem, zapis potez in predmetov v njem, rast ob robu (čista funkcija), pf za kopijo na napravi, isto na strežniku.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FORMATI, IMENA_FORMATOV, imenaFormatov, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, pokrijVsebino, potrebenPf, PF } from "../public/zvezek/poteza.js";
+import { FORMATI, IMENA_FORMATOV, imenaFormatov, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, pokrijVsebino, potrebenPf, PF, okvirPredmeta, zunajTable } from "../public/zvezek/poteza.js";
+import { omejiPremik, mestoLepljenja, faktor } from "../public/zvezek/laso.js";
 import { predmetIzZapisa } from "../public/zvezek/evklid.js";
 import { FORMATI as FORMATI_STREZNIK, KARO as KARO_STREZNIK, OB_MAX as OB_MAX_STREZNIK, OB_MIN as OB_MIN_STREZNIK, cistOb as cistObStreznik, cistPredmet, mejeVsebine as mejeStreznik } from "../server/zvezek.js";
 
@@ -151,4 +152,42 @@ test("pokrijVsebino: obseg pokrije vse poteze in predmete (mreža 20, navzven), 
   assert.deepEqual(c.ob, [0, 0, 16000, 2400]);
   assert.deepEqual(c.meje, [0, 0, 16200, 2400]);
   assert.deepEqual(dekodiraj(kodiraj([[16200, 0, 0.5]], c.meje))[0].slice(0, 2), [16200, 0]);
+});
+
+test("korak 4: okvirPredmeta (lega, ob, x + w, y + h) kot pokrijVsebino; zunajTable pri ±OB_MAX z robom 90", () => {
+  assert.equal(okvirPredmeta(null), null);
+  assert.equal(okvirPredmeta({ x: "1", y: 2 }), null);
+  assert.deepEqual(okvirPredmeta({ vrsta: "racun", x: -500, y: 40, v: 20 }), { x0: -500, y0: 40, x1: -500, y1: 40 });
+  assert.deepEqual(okvirPredmeta({ vrsta: "graf", x: 100, y: 200, w: 300, h: 240 }), { x0: 100, y0: 200, x1: 400, y1: 440 });
+  assert.deepEqual(okvirPredmeta({ vrsta: "oznaka", x: 10, y: 10, w: 80, ob: [-40, -30, 20, 20] }), { x0: -40, y0: -30, x1: 90, y1: 20 });
+  // isti okvir, kot ga obseg pokrije ob zapisu (shramba.js): rast do njega ne premakne ničesar
+  const p = { vrsta: "graf", x: 3100, y: 2300, w: 300, h: 240 };
+  const ob = rast([0, 0, 3200, 2400], okvirPredmeta(p));
+  assert.equal(pokrijVsebino(ob, [], [p]).ob, ob, "predmet je že pokrit");
+  assert.equal(zunajTable(null), false);
+  assert.equal(zunajTable({ x0: -OB_MAX - 90, y0: -OB_MAX - 90, x1: OB_MAX + 90, y1: OB_MAX + 90 }), false);
+  for (const b of [{ x0: -OB_MAX - 91, y0: 0, x1: 0, y1: 0 }, { x0: 0, y0: -OB_MAX - 91, x1: 0, y1: 0 }, { x0: 0, y0: 0, x1: OB_MAX + 91, y1: 0 }, { x0: 0, y0: 0, x1: 0, y1: OB_MAX + 91 }]) assert.equal(zunajTable(b), true, JSON.stringify(b));
+  // kar zunajTable sprejme, pokrijVsebino pokrije brez »cez«
+  assert.equal(pokrijVsebino([0, 0, 3200, 2400], [{ pts: [[OB_MAX + 90, -OB_MAX - 90, 0.5]] }]).cez, false);
+  assert.equal(pokrijVsebino([0, 0, 3200, 2400], [{ pts: [[OB_MAX + 91, 0, 0.5]] }]).cez, true);
+});
+
+test("korak 4: premik in lepljenje izbora na neskončni tabli do ±OB_MAX (X0, Y0), stran kot prej", () => {
+  const m = { X0: -OB_MAX, Y0: -OB_MAX, W: OB_MAX, H: OB_MAX };
+  const b = { x0: 100, y0: 100, x1: 200, y1: 150, w: 100, h: 50 };
+  // stran: kot prej (levo do 0)
+  assert.deepEqual(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: -500, dy: 0 }), { ox: 100, oy: 100, f: 1, dx: -100, dy: 0 });
+  // neskončna tabla: v negativne koordinate, ustavi se pri -OB_MAX in OB_MAX
+  assert.equal(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: -500, dy: -800 }, m).dx, -500);
+  assert.equal(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: -500, dy: -800 }, m).dy, -800);
+  assert.equal(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: -99999, dy: 0 }, m).dx, -OB_MAX - 100);
+  assert.equal(omejiPremik(b, { ox: 100, oy: 100, f: 1, dx: 99999, dy: 0 }, m).dx, OB_MAX - 200);
+  // povečava ročaja: do OB_MAX, ne do roba začetne table
+  assert.ok(faktor({ x0: 3000, y0: 100, x1: 3100, y1: 150, w: 100, h: 50 }, 5000, 1100, m) > 2);
+  // lepljenje: ob izvirniku tudi pri negativnih koordinatah (prej bi šlo na stran pri 20, 20)
+  const neg = { x0: -900, y0: -700, x1: -800, y1: -650, w: 100, h: 50 };
+  assert.deepEqual([mestoLepljenja(neg, null, null, m).dx, mestoLepljenja(neg, null, null, m).dy], [20, 20]);
+  assert.deepEqual([mestoLepljenja(neg, -1500, -1200, m).dx, mestoLepljenja(neg, -1500, -1200, m).dy], [-600, -500]);
+  const naStran = mestoLepljenja(neg);
+  assert.deepEqual([neg.x0 + naStran.dx, neg.y0 + naStran.dy], [20, 20], "stran: kot prej");
 });

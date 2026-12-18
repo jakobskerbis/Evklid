@@ -69,6 +69,7 @@ export function ustvariIzborPogona(ur) {
     }
     ur.zapisi({ stran: st, dodane: [], odstranjene: [], zamenjane, ...(pDodani.length ? { pOdstranjeni, pDodani } : {}) });
     ur.izbor = { i: ur.izbor.i, poteze, okvir: okvirIzbora(poteze) };
+    ur.zrasti(ur.izbor.i, ur.izbor.okvir); // premik ali povečava do roba neskončne table
     ur.narisi();
     ur.obSpremembi(st);
     ur.obIzbor(ur.izbor);
@@ -81,6 +82,7 @@ export function ustvariIzborPogona(ur) {
     ur.pokaziSvincnik(nove);
     ur.zapisi({ stran: st, dodane: nove, odstranjene: [] });
     ur.izbor = { i, poteze: nove, okvir: okvirIzbora(nove) };
+    ur.zrasti(i, ur.izbor.okvir); // prilepljeno ali vstavljeno ob robu neskončne table
     ur.narisi();
     ur.obSpremembi(st);
     ur.obIzbor(ur.izbor);
