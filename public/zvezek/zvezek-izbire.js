@@ -113,9 +113,12 @@ export function ustvariIzbire(ur) {
     try {
       ({ besediloVPoteze } = await import("./pisava.js"));
     } catch {
+      if (ur.zapiram) return;
       return znova("zv.elements.textOffline"); // pisava se naloži ob prvi uporabi (brez povezave je še ni)
     }
-    // med nalaganjem se je stran (ali zvezek) zamenjala: ne vstavi na drugo stran
+    // zvezek se je med nalaganjem zaprl: nič (okence bi se odprlo nad knjižnico, poteze bi šle v zaprt zvezek)
+    if (ur.zapiram) return;
+    // med nalaganjem se je stran zamenjala: ne vstavi na drugo stran
     if (!stran || ur.pogon.tekoca !== i || ur.strani[i] !== stran) return znova("zv.elements.textMoved");
     // vedno nastavitve peresa (ne označevalnika ali traku, ki sta morda izbrana)
     const n = ur.orodja.nastavitvePeresa();
