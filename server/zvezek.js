@@ -18,6 +18,7 @@
 //   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za?, format? } → 201 { stran } (za = id strani, za katero)
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (v koš; zadnje strani ni mogoče izbrisati)
+//   GET|PUT /api/students/:id/zvezek/:zid/strani/:sid/kosi                   tabla iz kosov (korak 9): server/zvezek-kosi.js
 //   POST   /api/students/:id/zvezek/:zid/strani/:sid/premakni { na }        → { strani: [id, …] } (funkcija 9)
 //   POST   /api/students/:id/zvezek/:zid/strani/:sid/kopiraj { v? }         → 201 { stran, meje } (v = id zvezka; brez: podvoji)
 //   GET    /api/students/:id/zvezek/kos                                     → { zvezki, strani: [{ …, vsebina }], dni }
@@ -74,6 +75,7 @@ import { imageCallReserveUsd } from "./poraba/meje-ai.js";
 import { temaNaloge, podobnaNaloga, TEMA } from "./zvezek-vaja.js";
 import { VOICE_AGE } from "./orodja/ustno-api.js";
 import { audit } from "./varnost/dnevnik-dostopov.js";
+import { mountKosi } from "./zvezek-kosi.js";
 
 // matematični papirji (funkcija 8): isti seznam kot PAPIRJI v public/zvezek/oblike.js
 export const PREDLOGE = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno", "cornell", "plan", "lab"]; // public/zvezek/oblike.js PAPIRJI (predloge strani: funkcija 25)
@@ -519,6 +521,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     posodobljen: s.updated_at,
     // neberljiva vsebina: prazna stran svojega formata (neskončna tabla z začetnim obsegom, sicer je odjemalec ne sprejme)
     ...(zVsebino ? { vsebina: JSON.parse(unseal(s.vsebina, prazna(s.format)) || prazna(s.format)) } : {}),
+    // tabla iz kosov (server/zvezek-kosi.js): vsebina je glava, kosi kazalo kosov
+    ...(zVsebino && s.kosi ? kosi.kazalo(s) : {}),
   });
   const novaStran = (zid, sid, polozaj, predloga, format = "a4") =>
     db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, format, seal(prazna(format)), prazna(format).length).lastInsertRowid;
@@ -565,6 +569,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   // najpolnejše stanje, ponavljanje izbriši–razveljavi pa ne izrine zgodovine). nujno: vedno (vrnitev). Prazna stran ne.
   const zadnjaRazlicica = (sid) => db.prepare("SELECT razlicica, velikost, (julianday('now') - julianday(created_at)) * 1440 AS min FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT 1").get(sid);
   const shraniRazlicico = (st, { nova = null, nujno = false } = {}) => {
+    // tabla iz kosov: vsebina strani je le glava (različice kosov: PR 2)
+    if (st.kosi) return;
     if (!st.velikost || st.velikost <= prazna(st.format).length) return;
     const z = zadnjaRazlicica(st.id);
     if (z && z.razlicica === st.razlicica) return;
@@ -602,6 +608,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       b -= r.velikost;
     }
   };
+  // Tabla iz kosov (korak 9): GET in PUT …/strani/:sid/kosi, kazalo ob odprtju, kopija kosov
+  const kosi = mountKosi(r, { db, transakcija, svojaStran, poraba, meje, cistaVsebina, cistOb, cistJezicek, shraniRazlicico, dotakni });
   const pobrisano = (s, ids) => {
     if (!brisanja.has(s)) brisanja.set(s, new Map());
     const m = brisanja.get(s);
@@ -1022,6 +1030,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   r.put("/:zid/strani/:sid", (req, res) => {
     const o = svojaStran(req, res);
     if (!o) return;
+    // tabla iz kosov: zapis cele strani (katera koli aplikacija) bi jo prepisal; kosi: 1 pove novejši, da jo naloži znova
+    if (o.st.kosi) return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi", kosi: 1 });
     // neskončna tabla: starejša aplikacija (pf < 3) ne pozna obsega ob in bi tablo obrezala; zavrne se pred preverjanjem
     // vsebine (brez ob vsebina ni veljavna), da dobi isto sporočilo kot pri tabli in drugih velikostih
     if (o.st.format === "neskoncna" && pfZapisa(req.body?.vsebina) < 3) return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
@@ -1083,6 +1093,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   r.post("/:zid/strani/:sid/razlicice/:rid/obnovi", (req, res) => {
     const o = svojaRazlicica(req, res);
     if (!o) return;
+    // tabla iz kosov: različica je cela tabla v enem zapisu, vrnitev pride s PR 2
+    if (o.st.kosi) return res.status(400).json({ error: "Te različice table zdaj ni mogoče vrniti.", code: "zvezek_kosi_obnova" });
     if (req.body?.razlicica !== o.st.razlicica) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: o.st.razlicica });
     if (poraba(o.s.id).bajti - o.st.velikost + o.v.velikost > meje().skupajB) return res.status(413).json({ error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" });
     const nova = transakcija(() => {
@@ -1144,6 +1156,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
         }
       }
       const nova = db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?, ?)").run(cilj.id, o.s.id, polozaj, o.st.predloga, cistFormat(o.st.format), vsebina, velikost).lastInsertRowid;
+      if (o.st.kosi) kosi.kopiraj(o.st.id, nova);
       // prepis za iskanje gre zraven (brez novega klica AI), če je bil narejen za to različico strani in je prepis dovoljen
       if (prepisDovoljen(o.s.id)) db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) SELECT ?, student_id, 1, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ? AND razlicica = ?").run(nova, o.st.id, o.s.id, o.st.razlicica);
       return nova;
