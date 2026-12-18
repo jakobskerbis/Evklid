@@ -365,3 +365,101 @@ test("neskončna tabla, pregled: obnova različice z drugim obsegom ne premakne 
     }
   });
 });
+
+test("neskončna tabla, korak 5: kolesce, Shift + kolesce, desni gumb vleče, tipke (puščice, + in −, ne v okencu), »Pokaži celo tablo« v možnostih strani", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Tipke", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 4800, 3200];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: [], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } })).status, 200);
+    const z2 = (await a.c(pot, { method: "POST", body: { naslov: "A4" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true });
+    const kolo = (o) => p.evaluate((o) => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, clientX: 400, clientY: 400, ...o })), o);
+    const blizu = (a, b, eps = 0.05) => Math.abs(a - b) < eps;
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // kolesce: navpično; Shift + kolesce brez deltaX: vodoravno; z deltaX kot doslej
+      let [x0, y0, s] = await kameraTable(p);
+      await kolo({ deltaY: 100 });
+      await p.waitForTimeout(60);
+      let [x1, y1] = await kameraTable(p);
+      assert.ok(blizu(x1, x0) && blizu(y1 - y0, 100 / s), `kolesce ${[x0, y0]} → ${[x1, y1]}`);
+      await kolo({ deltaY: 100, shiftKey: true });
+      await p.waitForTimeout(60);
+      let [x2, y2] = await kameraTable(p);
+      assert.ok(blizu(x2 - x1, 100 / s) && blizu(y2, y1), `Shift + kolesce ${[x1, y1]} → ${[x2, y2]}`);
+      await kolo({ deltaX: 50, deltaY: 0, shiftKey: true });
+      await p.waitForTimeout(60);
+      assert.ok(blizu((await kameraTable(p))[0] - x2, 50 / s), "Shift + kolesce z deltaX");
+      // desni gumb miške vleče in ne piše
+      [x0, y0] = await kameraTable(p);
+      await p.evaluate(async () => {
+        const oder = document.querySelector(".zv-oder"), r = oder.getBoundingClientRect();
+        const ev = (type, x, y) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 71, pointerType: "mouse", isPrimary: true, button: type === "pointermove" ? -1 : 2, buttons: type === "pointerup" ? 0 : 2, clientX: r.left + x, clientY: r.top + y }));
+        ev("pointerdown", 600, 400);
+        for (let k = 1; k <= 10; k++) (ev("pointermove", 600 - 20 * k, 400 - 10 * k), await new Promise((ok) => setTimeout(ok, 16)));
+        ev("pointerup", 400, 300);
+      });
+      await p.waitForTimeout(60);
+      [x1, y1] = await kameraTable(p);
+      assert.ok(blizu(x1 - x0, 200 / s, 1) && blizu(y1 - y0, 100 / s, 1), `desni gumb ${[x0, y0]} → ${[x1, y1]}`);
+      assert.equal(await poteze(p), 0, "desni gumb ne piše");
+      // tipke, ko fokus ni v polju: puščice (s Shift dlje), + in −
+      await p.evaluate(() => document.activeElement?.blur());
+      await p.keyboard.press("ArrowRight");
+      await p.waitForTimeout(40);
+      [x2, y2] = await kameraTable(p);
+      assert.ok(blizu(x2 - x1, 80 / s) && blizu(y2, y1), `→ ${[x1, y1]} → ${[x2, y2]}`);
+      await p.keyboard.press("Shift+ArrowDown");
+      await p.waitForTimeout(40);
+      assert.ok(blizu((await kameraTable(p))[1] - y2, 400 / s), "Shift + ↓");
+      await p.keyboard.press("ArrowUp");
+      await p.keyboard.press("ArrowLeft");
+      await p.waitForTimeout(40);
+      const sredina = async () => {
+        const [kx, ky, ks] = await kameraTable(p);
+        const r = await p.evaluate(() => document.querySelector(".zv-oder").getBoundingClientRect().toJSON());
+        return [kx + r.width / 2 / ks, ky + r.height / 2 / ks, ks];
+      };
+      const c0 = await sredina();
+      await p.keyboard.press("+");
+      await p.waitForTimeout(40);
+      const c1 = await sredina();
+      assert.ok(blizu(c1[2], c0[2] * 1.25, 0.002) && blizu(c1[0], c0[0], 0.5) && blizu(c1[1], c0[1], 0.5), `+ ${c0} → ${c1}`);
+      await p.keyboard.press("-");
+      await p.waitForTimeout(40);
+      assert.ok(blizu((await sredina())[2], c0[2], 0.002), "−");
+      // možnosti strani (okence): tipke so okenca, pogled ostane
+      await p.locator('.zv-slicica[data-i="0"]').dispatchEvent("contextmenu");
+      await p.locator(".zv-moznosti-okence").waitFor();
+      const k0 = await kameraTable(p);
+      await p.keyboard.press("ArrowRight");
+      await p.keyboard.press("+");
+      await p.waitForTimeout(40);
+      assert.deepEqual(await kameraTable(p), k0, "tipke v okencu ne premikajo pogleda");
+      // »Pokaži celo tablo«: ves obseg na sredini zaslona
+      await p.locator('.zv-moznosti-okence [data-akcija="celo"]').click();
+      await p.waitForTimeout(60);
+      const r = await p.evaluate(() => document.querySelector(".zv-oder").getBoundingClientRect().toJSON());
+      const [kx, ky, ks] = await kameraTable(p), [ix, iy] = await izhodisceTable(p);
+      assert.ok(blizu(ks, Math.min((0.95 * r.width) / 6400, (0.95 * r.height) / 4000), 0.001), `povečava ${ks}`);
+      assert.ok(blizu(kx + r.width / 2 / ks - ix, 1600, 2) && blizu(ky + r.height / 2 / ks - iy, 1200, 2), `sredina ${[kx, ky]}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/71-cela-tabla.png` });
+      // na navadni strani tega ukaza ni
+      await p.locator(".zv-nazaj").click();
+      await p.locator(`[data-zv-odpri="${z2.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      await p.locator('.zv-slicica[data-i="0"]').dispatchEvent("contextmenu");
+      await p.locator(".zv-moznosti-okence").waitFor();
+      assert.equal(await p.locator('.zv-moznosti-okence [data-akcija="celo"]').count(), 0);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

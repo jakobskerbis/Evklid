@@ -527,6 +527,7 @@
   "zv.typeset.changed": "Die Handschrift hat sich inzwischen geändert. Wähle sie erneut aus.",
   "zv.pageMenu.versions": "Frühere Versionen",
   "zv.pageMenu.read": "Seite vorlesen",
+  "zv.pageMenu.fit": "Ganze Tafel zeigen",
   "zv.reader.title": "Seite {i} vorlesen",
   "zv.reader.smaller": "Kleinere Schrift",
   "zv.reader.larger": "Größere Schrift",

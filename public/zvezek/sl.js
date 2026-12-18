@@ -100,6 +100,7 @@ export default {
   "zv.pageMenu.copyTo": "Kopiraj v drug zvezek",
   "zv.pageMenu.versions": "Prejšnje različice",
   "zv.pageMenu.read": "Preberi stran",
+  "zv.pageMenu.fit": "Pokaži celo tablo",
   "zv.reader.title": "Preberi stran {i}",
   "zv.reader.smaller": "Manjša pisava",
   "zv.reader.larger": "Večja pisava",

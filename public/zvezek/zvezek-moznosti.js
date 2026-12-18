@@ -2,7 +2,7 @@
 // bralnik, različice) in različice strani. Stanje urejevalnika pride prek ur (getterji v zvezek.js).
 import { locale } from "../i18n-osnova.js";
 import { icon } from "../icons.js";
-import { izZapisa } from "./poteza.js";
+import { izZapisa, jeNeskoncna } from "./poteza.js";
 import { narisiSlicico } from "./stran.js";
 import { okence } from "./knjiznica.js";
 
@@ -27,6 +27,8 @@ export function ustvariMoznostiStrani(ur) {
         gumb("kopiraj", "notebook-pen", "zv.pageMenu.copyTo"),
         gumb("razlicice", "rotate-ccw", "zv.pageMenu.versions"),
         gumb("beri", "volume-2", "zv.pageMenu.read"),
+        // neskončna tabla: ves obseg na zaslonu (brez nove ikone v glavi; načrt, priloga D)
+        jeNeskoncna(st) ? gumb("celo", "maximize", "zv.pageMenu.fit") : "",
       ].join("")}</div>`,
       {
         t: ur.t,
@@ -55,6 +57,7 @@ export function ustvariMoznostiStrani(ur) {
       return;
     }
     if (akcija === "beri") return ur.bralnikStrani(st).finally(() => nazaj());
+    if (akcija === "celo") return void (ur.strani.indexOf(st) >= 0 && ur.pogon.pokaziCelo(ur.strani.indexOf(st)), nazaj());
     if (akcija === "razlicice") return razliciceStrani(st).then((nova) => nazaj(nova || st), (e) => (nazaj(), Promise.reject(e)));
     if (akcija === "kopiraj") {
       const drugi = (await ur.shramba.seznam()).zvezki.filter((z) => z.id !== ur.zid);

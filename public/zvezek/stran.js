@@ -103,13 +103,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get ROB_KOTOMERA() { return ROB_KOTOMERA; }, get sestilo() { return sestilo; }, get sestiloEl() { return sestiloEl; },
     get sredinaKretnje() { return sredinaKretnje; }, get strani() { return strani; }, get stranPri() { return stranPri; }, get vSvet() { return vSvet; },
     get zapisi() { return zapisi; }, get skrita() { return skrita; }, get pokaziSvincnik() { return pokaziSvincnik; },
-    get oder() { return oder; }, get mere() { return mere; }, get prilegaj() { return prilegaj; }, get omeji() { return omeji; }, get zrasti() { return zrasti; }, get vw() { return vw; }, get vh() { return vh; }, get cs() { return cs; }, get transformacija() { return transformacija; },
+    get oder() { return oder; }, get mere() { return mere; }, get prilegaj() { return prilegaj; }, get omeji() { return omeji; }, get zrasti() { return zrasti; }, get narisiKmalu() { return narisiKmalu; }, get vw() { return vw; }, get vh() { return vh; }, get cs() { return cs; }, get transformacija() { return transformacija; },
   };
   const { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor, izborZravnaj } = ustvariIzborPogona(ur);
   const { premakniRavnilo, koti, postaviRavnilo, pokaziKot } = ustvariPripomocke(ur);
   const crk = ustvariCrkovanje(ur); // Preveri črkovanje (ideja 48): oznake le na zaslonu
   // razpored strani (funkcija 30) in neskončna tabla: obseg strani v svetu
-  const { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov } = ustvariRazpored(ur);
+  const { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov, omejiPovecavo, premakniPogled, povecaj, pokaziCelo } = ustvariRazpored(ur);
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -877,7 +877,6 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     kretnja.prej = z;
     narisiKmalu();
   }
-  const omejiPovecavo = () => (kam.s = Math.max(najmanjPovecava(), Math.min(6, kam.s)));
 
 
   const decVejica = (() => {
@@ -1043,8 +1042,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       kam.y = wy - y / kam.s;
     } else {
       const f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1;
-      kam.x += (e.deltaX * f) / kam.s;
-      kam.y += (e.deltaY * f) / kam.s;
+      // Shift + kolesce brez vodoravnega premika (miška z enim kolescem) premakne vodoravno
+      const [dx, dy] = e.shiftKey && !e.deltaX ? [e.deltaY, 0] : [e.deltaX, e.deltaY];
+      kam.x += (dx * f) / kam.s;
+      kam.y += (dy * f) / kam.s;
     }
     omeji();
     narisiKmalu();
@@ -1088,6 +1089,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       predstavitev = i;
       velikost();
     },
+    // pogled s tipkovnico in »Pokaži celo tablo« (stran-neskoncna.js)
+    premakniPogled,
+    povecaj,
+    pokaziCelo,
     pojdiNaStran(i, y = null) {
       // y: točka strani (na neskončni tabli od zgornjega roba obsega)
       kam.y = vrh(i) - (vw < 600 ? 8 : 24) / kam.s + (Number.isFinite(y) ? Math.max(0, y - ob(i)[1] - vh / 3 / kam.s) : 0);

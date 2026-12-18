@@ -1,5 +1,5 @@
 // Zvezek, del risalnega pogona (iz stran.js ustvariPogon): razpored strani in neskončna tabla (obseg strani v svetu,
-// najmanjša povečava, rast ob robu). Stanje pogona pride prek ur (getterji v stran.js).
+// najmanjša povečava, rast ob robu, pogled s tipkovnico). Stanje pogona pride prek ur (getterji v stran.js).
 import { mereStrani, obseg, jeNeskoncna, rast, okvir, okvirPredmeta, OB_MAX, FORMATI } from "./poteza.js";
 
 const RAZMIK = 28; // med stranmi (točke)
@@ -129,5 +129,38 @@ export function ustvariRazpored(ur) {
     return b;
   };
   const okvirPredmetov = (ps) => okvirPotez(ps.map(okvirPredmeta).filter(Boolean).map((o) => ({ okvir: o })));
-  return { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov };
+  const omejiPovecavo = () => (ur.kam.s = Math.max(najmanjPovecava(), Math.min(6, ur.kam.s)));
+  // Pogled s tipkovnico (načrt neskončne table, priloga D): premik za (dx, dy) točk zaslona, povečava f okoli
+  // sredine zaslona (v mejah povečave).
+  function premakniPogled(dx, dy) {
+    const kam = ur.kam;
+    kam.x += dx / kam.s;
+    kam.y += dy / kam.s;
+    ur.omeji();
+    ur.narisiKmalu();
+  }
+  function povecaj(f) {
+    const kam = ur.kam, vw = ur.vw, vh = ur.vh;
+    const [wx, wy] = ur.vSvet(vw / 2, vh / 2);
+    kam.s *= f;
+    omejiPovecavo();
+    kam.x = wx - vw / 2 / kam.s;
+    kam.y = wy - vh / 2 / kam.s;
+    ur.omeji();
+    ur.narisiKmalu();
+  }
+  // »Pokaži celo tablo« (možnosti strani): ves obseg strani i na sredini zaslona (na veliki neskončni tabli ne manj
+  // kot najmanjša povečava)
+  function pokaziCelo(i) {
+    if (!ur.strani[i]) return;
+    const kam = ur.kam, vw = ur.vw, vh = ur.vh;
+    const [X0, Y0, X1, Y1] = ob(i);
+    kam.s = Math.min((0.95 * vw) / (X1 - X0), (0.95 * vh) / (Y1 - Y0));
+    omejiPovecavo();
+    kam.x = ox(i) + (X0 + X1) / 2 - vw / 2 / kam.s;
+    kam.y = oy(i) + (Y0 + Y1) / 2 - vh / 2 / kam.s;
+    ur.omeji();
+    ur.narisi();
+  }
+  return { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov, omejiPovecavo, premakniPogled, povecaj, pokaziCelo };
 }

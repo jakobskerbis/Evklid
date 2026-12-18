@@ -527,6 +527,7 @@
   "zv.typeset.changed": "The handwriting changed in the meantime. Select it again.",
   "zv.pageMenu.versions": "Earlier versions",
   "zv.pageMenu.read": "Read page",
+  "zv.pageMenu.fit": "Show the whole canvas",
   "zv.reader.title": "Read page {i}",
   "zv.reader.smaller": "Smaller text",
   "zv.reader.larger": "Larger text",

@@ -1238,7 +1238,21 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   });
   // Tipkovnica (računalnik, tablica s tipkovnico): Ctrl/⌘+Z, Ctrl/⌘+Shift+Z ali Ctrl+Y.
   // Izbor z lasom: Delete ali Backspace izbriše, Ctrl/⌘+C kopira, Ctrl/⌘+X izreže, Ctrl/⌘+V prilepi (na tekočo stran).
+  // Pogled s tipkovnico (načrt neskončne table, priloga D; tudi v ogledu): puščice premikajo (s Shift dlje), + in −
+  // povečujeta. Ne v polju, okencu ali lekciji ob zvezku in ne na elementu z lastnimi puščicami (drsnik, seznam).
+  const tipkePogleda = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || e.isComposing) return false;
+    if (e.target.closest?.("input, textarea, select, dialog, [contenteditable], [role=slider], [role=listbox], [role=menu], [role=radiogroup], [role=tablist], .zv-lekcija")) return false;
+    const k = e.shiftKey ? 400 : 80;
+    const premik = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key];
+    if (premik) pogon.premakniPogled(...premik);
+    else if (e.key === "+" || e.key === "=") pogon.povecaj(1.25);
+    else if (e.key === "-" || e.key === "_") pogon.povecaj(1 / 1.25);
+    else return false;
+    return true;
+  };
   const tipke = (e) => {
+    if (tipkePogleda(e)) return void e.preventDefault();
     if (samoBranje || e.target.closest?.("input, textarea, dialog, [contenteditable]")) return;
     if ((e.key === "Delete" || e.key === "Backspace") && !e.ctrlKey && !e.metaKey && !e.altKey && pogon.izbor) return void (e.preventDefault(), urediIzbor("izbrisi"));
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;

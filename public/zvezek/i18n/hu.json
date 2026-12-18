@@ -527,6 +527,7 @@
   "zv.typeset.changed": "A kézírás közben megváltozott. Jelöld ki újra.",
   "zv.pageMenu.versions": "Korábbi változatok",
   "zv.pageMenu.read": "Oldal felolvasása",
+  "zv.pageMenu.fit": "Az egész tábla megjelenítése",
   "zv.reader.title": "A(z) {i}. oldal felolvasása",
   "zv.reader.smaller": "Kisebb betű",
   "zv.reader.larger": "Nagyobb betű",
