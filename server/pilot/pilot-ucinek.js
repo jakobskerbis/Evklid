@@ -256,19 +256,22 @@ export const practicedSlots = (db, sid, from, to, opts) => {
 };
 
 // Konec članstva v pilotu (ms) za okno drugega preizkusa (AUDIT-246): konec pilota; učenec šole s pilotno licenco je
-// član do konca licence (pilot-naloge.js pilotMember → schoolAccess), zato zanj meje ni (null, staro pravilo).
-const accessEndMs = (db, sid, now) => {
+// član do konca licence (pilot-naloge.js pilotMember → schoolAccess), zato zanj meje ni (null, staro pravilo). Licenca
+// se preveri ob zaprtju okna (at), da se pravi osip ne prestavi, ko licenca pozneje poteče.
+const accessEndMs = (db, sid, at) => {
   try {
-    if (schoolAccess(db, sid, now)?.plan === "pilot") return null;
+    if (schoolAccess(db, sid, at)?.plan === "pilot") return null;
   } catch {}
   return pilotEndMs();
 };
 
 // Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom
-// (»< prag«), so tudi druge neprazne samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita.
+// (»< prag«), so tudi druge samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita. Vsota trojice
+// je natančna (»končali prvega« − »končali oba«, AUDIT-095), zato 0 izpišemo kot »< prag«, razen ko je vsota 0.
 export function flowShown(counts, minGroup) {
-  const step = (n) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
-  const few = Object.values(counts).some((n) => n > 0 && n < minGroup);
+  const skrijNic = minGroup > 1 && Object.values(counts).some((n) => n > 0);
+  const step = (n) => (n === 0 && !skrijNic ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
+  const few = Object.values(counts).some((n) => (n > 0 || skrijNic) && n < minGroup);
   return Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, few && n >= minGroup ? `≥ ${minGroup}` : step(n)]));
 }
 
@@ -385,7 +388,7 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
   for (const r of preAll) {
     if (postDone.has(r.student_id)) continue;
     const closes = addDays(r.finished_at, QUIZ_GAP_DAYS + ODPAD_DAYS);
-    const end = accessEndMs(db, r.student_id, now);
+    const end = accessEndMs(db, r.student_id, closes);
     // AUDIT-246: celo okno ni bilo pred koncem članstva → ni odpadel; po koncu je okno skrajšano ali zaprto.
     if (end != null && closes.getTime() > end) flow[now.getTime() >= end ? "cutByEnd" : "waiting"]++;
     else flow[now >= closes ? "dropped" : "waiting"]++;
