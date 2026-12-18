@@ -12,6 +12,7 @@ import { encryptionStats } from "../server/varnost/crypto-polje.js";
 import { razdeliNaKose, okvirKosa, KOS_MAX } from "../server/zvezek-kosi.js";
 import { OB_MAX as OB_MAX_STREZNIK } from "../server/zvezek.js";
 import { KOS, OB_MAX, PF, PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
+import SL from "../public/zvezek/sl.js";
 
 const YEAR = new Date().getFullYear();
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
@@ -229,6 +230,7 @@ test("413: kos čez mejo strani (zvezek_kos_velik) in polni zvezki (zvezek_poln)
     const n = (k) => Array.from({ length: k }, (_, i) => poteza(10 + i, 10));
     let r = await zapisi(c, sp, { kosi: [kos(0, 0, 0, n(2)), kos(1, 0, 0, n(10).map((p) => ({ ...p, t: [p.t[0] + 4800, ...p.t.slice(1)] })))] });
     assert.deepEqual([r.status, r.body.code, r.body.kx, r.body.ky], [413, "zvezek_kos_velik", 1, 0]);
+    assert.equal(r.body.error, SL["zv.err.zvezek_kos_velik"], "besedilo strežnika kot besedilo odjemalca");
     assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_kosi").get().n, 0);
     // vsak kos pod mejo, skupaj čez kvoto
     const kosi = [0, 1, 2].map((kx) => kos(kx, 0, 0, n(4).map((p) => ({ ...p, t: [p.t[0] + kx * 4800, ...p.t.slice(1)] }))));
@@ -317,6 +319,34 @@ test("indeks za CASCADE, predmet na robu kosa (1199,96), telo čez 1 MB: 413 bre
     // telo čez mejo express.json (1 MB): 413 brez code (ni zvezek_kos_velik ne zvezek_poln)
     r = await zapisi(c, sp, { kosi: [], polnilo: "a".repeat(1100000) });
     assert.deepEqual([r.status, r.body.code], [413, undefined]);
+  });
+});
+
+test("neberljiva tabla v enem zapisu: pretvori se kot prazna (kot prej zapis cele strani), šifrirani zapis ostane kot različica", async () => {
+  const kljuc = crypto.randomBytes(32).toString("base64");
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_DATA_KEY: kljuc }, async ({ c, pot, tabla, db }) => {
+    const { z, st, sp } = await tabla();
+    const cela = { v: 1, ob: OB, poteze: [poteza(10, 10), poteza(1300, 10)], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 };
+    assert.equal((await c(sp, { method: "PUT", body: { vsebina: cela, razlicica: 1 } })).status, 200);
+    // pokvarjen šifrirani zapis strani (kot neberljiva stran v test/zvezek-streznik.test.js)
+    const v = db.prepare("SELECT vsebina FROM zvezek_strani WHERE id = ?").get(st.id).vsebina;
+    const pokvarjen = v.slice(0, -4) + (v.endsWith("AAAA") ? "BBBB" : "AAAA");
+    db.prepare("UPDATE zvezek_strani SET vsebina = ? WHERE id = ?").run(pokvarjen, st.id);
+    const s = (await c(`${pot}/${z.id}`)).body.strani[0];
+    assert.deepEqual(s.vsebina.poteze, [], "odjemalec dobi prazno tablo");
+    const r = await zapisi(c, sp, { glava: { ob: [0, 0, 3200, 2400] }, kosi: [kos(0, 0, 0, [poteza(40, 40)])], pretvori: s.razlicica });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.deepEqual(r.body.kosi.map((k) => [k.kx, k.ky, k.razlicica]), [[0, 0, 3]]);
+    assert.equal(db.prepare("SELECT kosi FROM zvezek_strani WHERE id = ?").get(st.id).kosi, 1);
+    // stari zapis je različica, šifriran natanko tak, kot je bil (vrne se s ključem)
+    const rz = db.prepare("SELECT razlicica, vsebina FROM zvezek_razlicice WHERE stran_id = ?").all(st.id).map((x) => ({ ...x }));
+    assert.deepEqual(rz, [{ razlicica: 2, vsebina: pokvarjen }]);
+    // naprej običajni zapisi kosov
+    assert.equal((await zapisi(c, sp, { kosi: [kos(1, 0, 0, [poteza(1300, 40)])] })).status, 200);
+    // tabla iz kosov z neberljivo glavo pa ostane nespremenjena (400 zvezek_neberljiva)
+    db.prepare("UPDATE zvezek_strani SET vsebina = ? WHERE id = ?").run(pokvarjen, st.id);
+    const n = await zapisi(c, sp, { kosi: [kos(2, 0, 0, [poteza(2500, 40)])] });
+    assert.deepEqual([n.status, n.body.code], [400, "zvezek_neberljiva"]);
   });
 });
 

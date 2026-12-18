@@ -119,6 +119,9 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   let g = null; // skupna shramba kosov (shrambaZa), ob prvi tabli iz kosov
   let tik = 0, raf = 0, nalaganje = 0, konec = false;
   const jeKosi = (st) => st?.kosi === 1;
+  // shranjuje se prek shrambe kosov: tabla iz kosov ali tabla, katere pretvorba je bila zavrnjena (nepretvorjena) in jo
+  // tabla kosov poskusi znova
+  const poKosih = (st) => jeKosi(st) || (!!st?.osnovaTable && tabele.has(st));
   const stranZ = (sid) => ur.strani.find((s) => s.id === sid);
   const cilj = {
     // shramba kosov je spet shranjena: meja pomnilnika velja takoj (preden glava pokaže »shranjeno«)
@@ -146,13 +149,26 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
       vSporu.delete(st);
       if (!ok) g?.s.koncajSpor(st.id);
       // nova stran je nastala, strežnikove pa ni bilo mogoče naložiti: tabla te strani se odpre znova (spremembe se ne
-      // izgubijo; ob naslednjem zapisu se združijo ali gredo znova na novo stran)
-      else if (ur.strani.includes(st)) koncane.delete(st);
+      // izgubijo; ob naslednjem zapisu se združijo ali gredo znova na novo stran). Spor pretvorbe: osnova je zastarela
+      // (z njo bi vsak naslednji zapis znova dal spor in novo kopijo cele table), zato se tabla odpre brez pretvorbe;
+      // če strežnik table še ni pretvoril, zapis zavrne (zvezek_ni_kosi: odpri zvezek znova)
+      else if (ur.strani.includes(st)) {
+        if (st.osnovaTable) {
+          delete st.osnovaTable;
+          st.kosi = 1;
+          st.kazalo ||= [];
+        }
+        koncane.delete(st);
+      }
     },
-    obPolno(zid, st, k) {
-      if (zid !== ur.zid) return;
+    // poln kos (k), polna stran (k null) ali (kopije zaprte table, st null) koda: zvezki polni ali strani ni več; vsako
+    // obvestilo enkrat na stran. Kopije zaprtih tabel so lahko iz drugega zvezka (koda velja za vse) in imajo id zvezka
+    // iz ključa na napravi (niz).
+    obPolno(zid, st, k, sid = st?.id, koda = null) {
+      const id = `${sid}:${koda || k}`;
+      if (koda) return void (!polniKosi.has(id) && (polniKosi.add(id), ur.D.toast(ur.napakaBesedilo({ code: koda }))));
+      if (String(zid) !== String(ur.zid)) return;
       if (k == null) return st && polno(zid, st);
-      const id = `${st?.id}:${k}`;
       if (polniKosi.has(id)) return;
       polniKosi.add(id);
       ur.D.toast(ur.t("zv.err.zvezek_kos_velik"));
@@ -190,7 +206,7 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     const t = { sid: st.id, kazalo: new Map((st.kazalo || []).map((v) => [kljuc(v[0], v[1]), v])), rabljen: new Map(), nalaga: new Set() };
     tabele.set(st, t);
     t.odpiranje = sk()
-      .odpriTablo(ur.zid, st, { kazalo: st.kazalo || [], pretvori: st.osnovaTable ? { ...osnovaPretvorbe(st), obPretvorjeno: pretvorjena } : null })
+      .odpriTablo(ur.zid, st, { kazalo: st.kazalo || [], pretvori: st.osnovaTable ? { ...osnovaPretvorbe(st), obPretvorjeno: pretvorjena, obZavrnjeno: nepretvorjena } : null })
       .then(() => osvezi(st))
       .catch(() => {});
     return t;
@@ -408,7 +424,8 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   // Pretvorba (načrt §4): neskončna tabla v enem zapisu (z osnovo, zvezek.js stranIzStreznika) se ob prvem zapisu
   // shrani kot tabla iz kosov; prvi PUT …/kosi ima pretvori (strežnik prej shrani različico). Do uspeha ostane kopija
   // cele strani na napravi (shramba.js naNapravo; kopij kosov še ni), potem jo zamenjajo kopije kosov (obPretvorjeno).
-  // Zavrnjena pretvorba (npr. 413 zvezek_poln) pusti tablo v enem zapisu in jo poskusi znova ob naslednji spremembi.
+  // Zavrnjena pretvorba (npr. 413 zvezek_poln) pusti tablo v enem zapisu (nepretvorjena: st spet brez kosi, tabla kosov
+  // ostane odprta) in jo poskusi znova ob naslednji spremembi.
   function vKose(st) {
     if (jeKosi(st)) return true;
     if (st?.format !== "neskoncna" || !st.osnovaTable) return false;
@@ -416,10 +433,17 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     st.kazalo = [];
     return true;
   }
+  function nepretvorjena(zid, st) {
+    if (!st.osnovaTable) return;
+    delete st.kosi;
+    delete st.kazalo;
+  }
   // tabla v enem zapisu je pretvorjena: kopija cele strani na napravi ni več potrebna (kosi imajo svoje kopije); tudi
   // ko se urejevalnik zapira (zadnji zapis ob zapiranju table)
   async function pretvorjena(zid, st) {
     delete st.osnovaTable;
+    st.kosi = 1; // tudi po zavrnjeni pretvorbi (nepretvorjena), ki je uspela ob shraniPred ali izbrisiStran
+    st.kazalo ||= [];
     await pisanjeCele.get(st);
     pisanjeCele.delete(st);
     await cela.pozabiNaNapravi(zid, st.id).catch(() => {});
@@ -445,7 +469,7 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
       await t.odpiranje;
       return sk().shraniZdaj(zid, st);
     },
-    shranjena: (sid) => (jeKosi(stranZ(sid)) ? !g || g.s.shranjena(sid) : cela.shranjena(sid)),
+    shranjena: (sid) => (poKosih(stranZ(sid)) ? !g || g.s.shranjena(sid) : cela.shranjena(sid)),
     // odhod (pagehide): kosi s keepalive (shramba-kosi.js posljiObOdhodu)
     izprazni: ({ odhod = false } = {}) => Promise.all([cela.izprazni(), g && (odhod ? g.s.posljiObOdhodu() : g.s.izprazni())]),
     poskusiZnova() {
@@ -465,7 +489,7 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     },
     async izbrisiStran(zid, sid) {
       const st = stranZ(sid);
-      if (!jeKosi(st)) return cela.izbrisiStran(zid, sid);
+      if (!poKosih(st)) return cela.izbrisiStran(zid, sid);
       await sk().shraniZdaj(zid, st).catch(() => {});
       const r = await cela.izbrisiStran(zid, sid);
       tabele.delete(st);
@@ -475,11 +499,11 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     },
     async kopirajStran(zid, sid, v = null) {
       const st = stranZ(sid);
-      if (jeKosi(st)) await shraniPred(zid, st);
+      if (poKosih(st)) await shraniPred(zid, st);
       return cela.kopirajStran(zid, sid, v);
     },
     async obnoviRazlicico(zid, st, rid) {
-      if (!jeKosi(st)) return cela.obnoviRazlicico(zid, st, rid);
+      if (!poKosih(st)) return cela.obnoviRazlicico(zid, st, rid);
       await shraniPred(zid, st);
       const r = await cela.obnoviRazlicico(zid, st, rid);
       await zapriTablo(st); // vrnjena stran (urejevalnik jo zamenja) dobi novo tablo

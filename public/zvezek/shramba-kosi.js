@@ -28,7 +28,10 @@
 // - Pretvorba (PR 7): odpriTablo s pretvori { razlicica, osnova, obPretvorjeno? } odpre tablo v enem zapisu; kosi
 //   osnove (vsebina strežnika) so naloženi z različico 0, prvi PUT ima pretvori in cele kose, ki se razlikujejo od
 //   osnove (strežnik ostale razdeli sam). Do uspeha ni kopij kosov na napravi in nič se ne odloži; po uspehu
-//   obPretvorjeno(zid, stran) (iz pretvori, sicer iz možnosti shrambe; tudi ko se tabla zapira).
+//   obPretvorjeno(zid, stran) (iz pretvori, sicer iz možnosti shrambe; tudi ko se tabla zapira). Zavrnjena pretvorba
+//   (npr. 413 zvezek_poln, ne spor): pretvori.obZavrnjeno(zid, stran), tabla ostane odprta in pretvorbo poskusi znova
+//   ob naslednji spremembi. Paket ima različice kosov ob pošiljanju (po pretvorbi v prvem paketu imajo kosi osnove v
+//   naslednjih paketih že novo različico).
 // - Brez združevanja (zdruzi: false) in ob 409 pretvorbe: tabla neha pošiljati (spor) in obSporu(zid, stran) naj
 //   različico shrani kot novo stran; koncajSpor, ko to ne uspe.
 import { vrstaZapisi, vrstaBrisi, vrstaVse, prijaviOdprto, NapakaZvezka } from "./shramba.js";
@@ -150,8 +153,9 @@ function zamenjaj(stran, zamenjave, lokalni) {
 
 // Kopije kosov zaprtih tabel (vrsta na napravi, vseh profilov) na strežnik: ob »online« in pred odjavo (shramba.js
 // posljiPredOdjavo). Kos brez znane osnove (ni bil naložen) ali zastarel (409) se najprej prebere in združi; neberljiv
-// (423) ali prevelik kos ostane na napravi (prevelik: obPolno(zid, null, k, sid)). Tabla, ki je odprta ali pozabljena,
-// se preskoči ali ustavi. Vrne { mreza: ključi, ki niso šli zaradi povezave }.
+// (423) ali prevelik kos ostane na napravi (prevelik: obPolno(zid, null, k, sid)). 413 zvezek_poln in 404 (strani ni,
+// zvezek ali stran v košu): obPolno(zid, null, null, sid, koda), kopije ostanejo na napravi. Tabla, ki je odprta ali
+// pozabljena, se preskoči ali ustavi. Vrne { mreza: ključi, ki niso šli zaradi povezave }.
 export async function posljiKose(vnosi, { konec = Infinity, odhod = false, obPolno = () => {} } = {}) {
   const mreza = new Set();
   const table = new Map();
@@ -175,6 +179,8 @@ export async function posljiKose(vnosi, { konec = Infinity, odhod = false, obPol
       await tece;
     } catch (e) {
       if (zaPonovno(e)) for (const v of vs) mreza.add(v.kljuc);
+      // zvezki polni ali strani (zvezka) ni več ali je v košu: učenec izve (obPolno s kodo), kopije ostanejo na napravi
+      else if ((e.status === 413 && e.code === "zvezek_poln") || e.status === 404) obPolno(zid, null, null, sid, e.code || "zvezek_ni_strani");
     } finally {
       zaprtaVTeku.delete(p);
     }
@@ -302,7 +308,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       return odpriTablo(zid, stran, { kazalo, pretvori });
     }
     const p = kljucTable(zid, stran.id);
-    const t = { zid, sid: stran.id, p, stran, pot: `${pot}/${zid}/strani/${stran.id}/kosi`, kazalo: new Map(), nalozeni: new Map(), zadrzani: new Map(), vNapravi: new Map(), umazani: new Map(), nalaganje: new Map(), casovnik: 0, veriga: Promise.resolve(), pisanje: Promise.resolve(), jz: JSON.stringify(cistJezicek(stran.jz) || null), meja: PAKET_B, pretvori: pretvori?.razlicica || 0, obPretvorjeno: pretvori?.obPretvorjeno || obPretvorjeno };
+    const t = { zid, sid: stran.id, p, stran, pot: `${pot}/${zid}/strani/${stran.id}/kosi`, kazalo: new Map(), nalozeni: new Map(), zadrzani: new Map(), vNapravi: new Map(), umazani: new Map(), nalaganje: new Map(), casovnik: 0, veriga: Promise.resolve(), pisanje: Promise.resolve(), jz: JSON.stringify(cistJezicek(stran.jz) || null), meja: PAKET_B, pretvori: pretvori?.razlicica || 0, obPretvorjeno: pretvori?.obPretvorjeno || obPretvorjeno, obZavrnjeno: pretvori?.obZavrnjeno || (() => {}) };
     for (const v of kazalo || []) t.kazalo.set(kljuc(v[0], v[1]), v[2]);
     // pretvorba: kosi osnove (vsebina strežnika v enem zapisu) so naloženi z različico 0 (na strežniku jih še ni)
     for (const [k, niz] of pretvori?.osnova || []) t.nalozeni.set(k, { razlicica: 0, niz });
@@ -528,6 +534,9 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
         if (t.spor) throw new NapakaZvezka(409, { code: "zvezek_razlicica" });
         // prvi paket table v enem zapisu jo pretvori (strežnik prej shrani različico); kosi v njem so celi
         const pretvori = t.pretvori;
+        // različica kosa ob pošiljanju paketa (ne ob pripravi): po pretvorbi v prvem paketu imajo kosi osnove v
+        // naslednjih paketih že različico pretvorbe (sicer lažen spor)
+        for (const x of paket) x.razlicica = t.nalozeni.get(x.k)?.razlicica ?? 0;
         try {
           uspeh(t, paket, await zahteva(t.pot, { method: "PUT", body: { pf: PF_KOSI, glava: pr.glava, kosi: teloKosov(paket), ...(pretvori ? { pretvori } : {}) }, odhod }), pr.glava);
           if (pretvori) {
@@ -559,12 +568,15 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
         caka.delete(t.sid);
         if (koda) (zavrnjene.set(t.sid, koda), obPolno(t.zid, t.stran, null));
         else zavrnjene.delete(t.sid);
+        if (koda && t.pretvori) t.obZavrnjeno(t.zid, t.stran);
       }
     } catch (e) {
       // pozabljena ali na novo odprta tabla: izid tega zapisa ne velja več
       if (lastna(t)) {
         if (zaPonovno(e)) caka.add(t.sid);
         else (caka.delete(t.sid), zavrnjene.set(t.sid, kodaNapake(e)));
+        // zavrnjena pretvorba (npr. 413 zvezek_poln; spor ima svojo pot, obSporu): tabla ostane v enem zapisu
+        if (!zaPonovno(e) && t.pretvori && !t.spor) t.obZavrnjeno(t.zid, t.stran);
       }
     } finally {
       t.tece = false;

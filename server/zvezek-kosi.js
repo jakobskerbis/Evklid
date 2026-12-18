@@ -28,7 +28,7 @@
 // stanje shrani kot različica table iz kosov; vrstica kosa, na katero kaže različica, se ne prepiše (zive = 0, glej
 // server/zvezek-kosi-razlicice.js: različice, predogled in vrnitev).
 import { seal, unseal } from "./varnost/crypto-polje.js";
-import { KOS, OB_MAX, PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
+import { KOS, OB_MAX, PF_KOSI, ZACETNI_OB, kljucKosa } from "../public/zvezek/poteza.js";
 import { razliciceKosov } from "./zvezek-kosi-razlicice.js";
 
 export const MAX_KOSOV_BRANJE = 32;
@@ -191,10 +191,14 @@ export function mountKosi(r, ctx) {
     if (!Array.isArray(b.kosi) || b.kosi.length > MAX_KOSOV_ZAPIS) return slabo(res);
     if (b.glava !== undefined && (!b.glava || typeof b.glava !== "object" || Array.isArray(b.glava))) return slabo(res);
 
-    // stara vsebina: glava table iz kosov ali (pretvori) cela tabla v enem zapisu
-    const prej = glavaStrani(o.st);
-    if (!prej || !cistOb(prej.ob)) return res.status(400).json({ error: "Strani ni mogoče prebrati.", code: "zvezek_neberljiva" });
-    let ob = cistOb(prej.ob);
+    // stara vsebina: glava table iz kosov ali (pretvori) cela tabla v enem zapisu. Neberljiva tabla v enem zapisu (manjka
+    // ključ, pokvarjen zapis) se pretvori kot prazna, kot jo je odjemalec dobil (server/zvezek.js stranJson) in kot jo je
+    // prej prepisal zapis cele strani; njen šifrirani zapis ostane nespremenjen kot različica (pretvorba jo shrani vedno,
+    // nujno), da se vrne s ključem. Brez tega bi tabla dobivala 400 in je ne bi bilo mogoče nikoli shraniti.
+    const enZapis = pretvori !== undefined && !o.st.kosi;
+    const prej = glavaStrani(o.st) || (enZapis ? {} : null);
+    let ob = prej && (cistOb(prej.ob) || (enZapis ? ZACETNI_OB.slice() : null));
+    if (!ob) return res.status(400).json({ error: "Strani ni mogoče prebrati.", code: "zvezek_neberljiva" });
     if (b.glava?.ob !== undefined) {
       const novi = cistOb(b.glava.ob);
       if (!novi) return slabo(res);
@@ -227,7 +231,7 @@ export function mountKosi(r, ctx) {
       if (poteze.some((p) => zunaj(...kosPoteze(p))) || predmeti.some((p) => zunaj(...kosPredmeta(p))))
         return res.status(400).json({ error: "Poteza ali predmet ni v svojem kosu.", code: "zvezek_kos_kljuc" });
       const json = poteze.length || predmeti.length ? JSON.stringify({ v: 1, poteze, predmeti }) : null;
-      if (json && json.length > stranB) return res.status(413).json({ error: "Ta del table je poln. Nadaljuj ob strani.", code: "zvezek_kos_velik", kx: k.kx, ky: k.ky });
+      if (json && json.length > stranB) return res.status(413).json({ error: "Ta del table je poln. Piši zraven, kjer je še prostor.", code: "zvezek_kos_velik", kx: k.kx, ky: k.ky });
       zapisi.push({ kx: k.kx, ky: k.ky, pricakovana: k.razlicica, json, okvir: json && okvirKosa({ poteze, predmeti }), n: poteze.length });
     }
 
@@ -251,7 +255,7 @@ export function mountKosi(r, ctx) {
         // pretvorba: kosi iz cele table (brez izgube), nato zapisani kosi čeznje
         const novi = new Map();
         if (pretvorba) {
-          const cela = glavaStrani(st);
+          const cela = glavaStrani(st) || {}; // neberljiva: prazna (zapis ostane kot različica)
           for (const [kk, x] of razdeliNaKose(cela)) novi.set(kk, { kx: x.kx, ky: x.ky, json: JSON.stringify({ v: 1, poteze: x.poteze, predmeti: x.predmeti }), okvir: okvirKosa(x), n: x.poteze.length });
         }
         for (const z of zapisi) novi.set(kljuc(z.kx, z.ky), z);

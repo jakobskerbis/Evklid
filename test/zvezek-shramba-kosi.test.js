@@ -9,6 +9,7 @@ const poslusalci = {};
 globalThis.addEventListener ||= (t, f) => ((poslusalci[t] ||= []).push(f));
 globalThis.removeEventListener ||= (t, f) => (poslusalci[t] = (poslusalci[t] || []).filter((x) => x !== f));
 const { ustvariShramboKosov, vPakete, PAKET_B } = await import("../public/zvezek/shramba-kosi.js");
+const { ustvariKoseZvezka, zapriShramboKosov } = await import("../public/zvezek/zvezek-kosi.js");
 const { posljiPredOdjavo } = await import("../public/zvezek/shramba.js");
 const { zapisKosa, kljuc, razdeli } = await import("../public/zvezek/kosi.js");
 const { razdeliNaKose, potrebenPf, PF_KOSI, vZapis, izZapisa } = await import("../public/zvezek/poteza.js");
@@ -62,6 +63,7 @@ function streznik() {
     for (const x of b.kosi) for (const [kk] of x.vsebina ? razdeliNaKose(x.vsebina) : []) assert.equal(kk, kljuc(x.kx, x.ky), "poteza v svojem kosu");
     // tabla v enem zapisu (s.enZapis: { poteze, predmeti } zapisi): pretvori iz iste različice jo razdeli na kose, nato
     // zapiše poslane kose čeznje (kot server/zvezek-kosi.js); odgovor ima vse kose
+    if (s.enZapis && b.pretvori === undefined) return odgovor(400, { error: "Tabla še ni v kosih.", code: "zvezek_ni_kosi" });
     if (s.enZapis || b.pretvori !== undefined) {
       if (!s.enZapis || b.pretvori !== s.razlicica || b.kosi.some((x) => x.razlicica)) return odgovor(409, { code: "zvezek_razlicica", razlicica: s.razlicica, kosi: [] });
       s.razlicica++;
@@ -693,6 +695,27 @@ test("pretvorba (PR 7): prvi zapis pretvori tablo v enem zapisu; pošlje le cele
   assert.ok(sh.shranjena(40));
 });
 
+test("pretvorba v več paketih: kosi osnove v drugem paketu gredo z različico pretvorbe (brez lažnega spora)", async () => {
+  const s = streznik();
+  // 70 kosov osnove (več kot 64 v paketu), vsak dobi novo potezo: dva paketa
+  const mesta = Array.from({ length: 70 }, (_, i) => [(i % 10) * 1200 + 10, Math.floor(i / 10) * 1200 + 10]);
+  s.enZapis = { poteze: mesta.map(([x, y]) => vZapis(poteza(x, y), [-16000, -16000, 16000, 16000])), predmeti: [] };
+  const { sh, zdruzeni, zadnje } = shramba(45);
+  const st = { ...stran(45), razlicica: s.razlicica, poteze: s.enZapis.poteze.map(izZapisa) };
+  await sh.odpriTablo(1, st, { kazalo: [], pretvori: { razlicica: s.razlicica, osnova: osnova(st.poteze) } });
+  for (const [x, y] of mesta) st.poteze.push(poteza(x + 300, y + 300));
+  await sh.shraniZdaj(1, st);
+  const [p1, p2, ...vec] = puti(s);
+  assert.deepEqual(vec, [], "brez 409 in ponovnega poskusa");
+  assert.equal(p1.body.pretvori, 1);
+  assert.equal(p2.body.pretvori, undefined);
+  assert.equal(p1.body.kosi.length + p2.body.kosi.length, 70);
+  assert.deepEqual([...new Set(p2.body.kosi.map((x) => x.razlicica))], [2], "različica pretvorbe");
+  assert.deepEqual(zdruzeni, []);
+  assert.deepEqual(zadnje(), ["saved", null]);
+  assert.ok([...s.kosi.values()].every((k) => k.vsebina.poteze.length === 2));
+});
+
 test("pretvorba (PR 7): 413 zvezek_poln pusti tablo v enem zapisu, nov poskus ob naslednji spremembi", async () => {
   const s = streznik();
   s.enZapis = { poteze: [vZapis(poteza(10, 10), [-16000, -16000, 16000, 16000])], predmeti: [] };
@@ -752,4 +775,101 @@ test("spor brez združevanja (zdruzi: false) in spor pretvorbe: obSporu, tabla n
   await cakaj(() => spori2.length === 1);
   assert.ok(s2.enZapis, "brez pretvorbe");
   assert.deepEqual(C.zdruzeni, []);
+});
+
+// Urejevalnik (zvezek-kosi.js ustvariKoseZvezka) s tablo v enem zapisu (osnova kot zvezek.js stranIzStreznika) in
+// shrambo cele strani, ki ničesar ne pošilja (kopija cele strani na napravi).
+function urejevalnikTable(s, id, { spor } = {}) {
+  const st = { ...stran(id), razlicica: s.razlicica, poteze: s.enZapis.poteze.map(izZapisa) };
+  Object.defineProperty(st, "osnovaTable", { value: { razlicica: st.razlicica, poteze: st.poteze.slice(), predmeti: [] }, configurable: true, writable: true });
+  const stanja = [], toasti = [];
+  const ur = { strani: [st], zid: 1, D: { toast: (x) => toasti.push(x) }, t: (k) => k, napakaBesedilo: (e) => e.code };
+  const cela = { naNapravo: async () => {}, pozabiNaNapravi: async () => {}, shranjena: () => true, kopirajStran: async () => ({ kopija: 1 }) };
+  const k = ustvariKoseZvezka(ur, { cela, studentId: id, stanje: (x, koda) => stanja.push([x, koda]), spor: (...a) => spor(k.shramba, ...a) });
+  return { st, ur, sh: k.shramba, stanja, toasti };
+}
+const umiri = async () => {
+  for (let i = 0; i < 50; i++) await new Promise((ok) => setImmediate(ok));
+};
+
+test("zavrnjena pretvorba (413 zvezek_poln) v urejevalniku: stran ostane v enem zapisu (brez kosi), ni shranjena, nov poskus ob spremembi", async () => {
+  const s = streznik();
+  s.enZapis = { poteze: [vZapis(poteza(10, 10), [-16000, -16000, 16000, 16000])], predmeti: [] };
+  const { st, sh } = urejevalnikTable(s, 46);
+  try {
+    st.poteze.push(poteza(30, 30));
+    s.prisiliPut.push([413, { error: "Zvezki so polni.", code: "zvezek_poln" }]);
+    await sh.shraniZdaj(1, st);
+    assert.equal(st.kosi, undefined, "ni tabla iz kosov");
+    assert.ok(st.osnovaTable);
+    assert.equal(sh.shranjena(46), false, "zadnje stanje ni na strežniku");
+    // kopija bi bila starejša: najprej shrani (znova zavrnjeno), kopije ni
+    s.prisiliPut.push([413, { error: "Zvezki so polni.", code: "zvezek_poln" }]);
+    await assert.rejects(sh.kopirajStran(1, 46));
+    assert.equal(st.kosi, undefined);
+    st.poteze.push(poteza(60, 60));
+    await sh.shraniZdaj(1, st);
+    assert.equal(puti(s).at(-1).body.pretvori, 1);
+    assert.equal(s.enZapis, null);
+    assert.equal(st.kosi, 1);
+    assert.equal(st.osnovaTable, undefined);
+    assert.ok(sh.shranjena(46));
+  } finally {
+    zapriShramboKosov();
+  }
+});
+
+test("spor pretvorbe, strežnikove strani ni mogoče naložiti: zastarela osnova se pozabi, naslednji zapis ne naredi nove kopije", async () => {
+  const s = streznik();
+  s.enZapis = { poteze: [vZapis(poteza(10, 10), [-16000, -16000, 16000, 16000])], predmeti: [] };
+  const spori = [];
+  // nova stran nastane, strežnikove strani pa ni bilo mogoče naložiti (zvezek.js spor: stran ostane, kot je)
+  const { st, sh, stanja } = urejevalnikTable(s, 47, {
+    spor: async (shr, zid, x, vsebina) => {
+      spori.push(vsebina);
+      await shr.pozabiNaNapravi(zid, x.id);
+      return true;
+    },
+  });
+  try {
+    s.razlicica++; // druga naprava je shranila celo stran
+    st.poteze.push(poteza(30, 30));
+    await sh.shraniZdaj(1, st);
+    await cakaj(() => spori.length === 1);
+    await umiri();
+    st.poteze.push(poteza(60, 60));
+    await sh.shraniZdaj(1, st);
+    await umiri();
+    assert.equal(spori.length, 1, "brez nove kopije cele table");
+    assert.equal(puti(s).at(-1).body.pretvori, undefined, "brez zastarele pretvorbe");
+    assert.deepEqual(stanja.at(-1), ["error", "zvezek_ni_kosi"]);
+    assert.ok(s.enZapis, "tabla na strežniku ostane");
+  } finally {
+    zapriShramboKosov();
+  }
+});
+
+test("kopije zaprte table: 413 zvezek_poln in 404 gresta v obPolno s kodo, kopije ostanejo na napravi", async () => {
+  const s = streznik();
+  const A = shramba(61);
+  const st = stran(61);
+  await A.sh.odpriTablo(1, st, { kazalo: [] });
+  s.brezPovezave = true;
+  st.poteze.push(poteza(10, 10));
+  await A.sh.shraniZdaj(1, st);
+  A.sh.zapri();
+  s.brezPovezave = false;
+  const klici = [];
+  const B = shramba(61, { obPolno: (...a) => klici.push(a) });
+  s.prisiliPut.push([413, { error: "Zvezki so polni.", code: "zvezek_poln" }]);
+  await naOnline();
+  assert.deepEqual(klici, [["1", null, null, "61", "zvezek_poln"]]);
+  assert.equal((await B.sh.naNapravi(1, 61)).length, 1, "kopija ostane");
+  s.prisiliPut.push([404, { error: "Stran ne obstaja." }]);
+  await naOnline();
+  assert.deepEqual(klici.at(-1), ["1", null, null, "61", "zvezek_ni_strani"]);
+  s.prisiliPut.push([404, { error: "Ta stran je v košu.", code: "zvezek_stran_v_kosu" }]);
+  await naOnline();
+  assert.deepEqual(klici.at(-1), ["1", null, null, "61", "zvezek_stran_v_kosu"]);
+  assert.equal((await B.sh.naNapravi(1, 61)).length, 1, "kopija ostane");
 });
