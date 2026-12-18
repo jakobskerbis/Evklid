@@ -448,6 +448,7 @@ export function createApp(store, opts = {}) {
     [/^\/api\/students\/[^/]+\/(scan\/read(?:-task)?|zapiski\/preberi|schedule\/photo|tasks\/[^/]+\/read|pilot\/scan)$/i, "10mb"],
     [/^\/api\/students\/[^/]+\/calc\/read$/i, "3mb"], // okno »Piši« kalkulatorja (slika do 2 MB base64)
     [/^\/api\/students\/[^/]+\/zvezek\/(namig|skica|crkovanje)$/i, "3mb"], // Namig v robu, Preveri skico in Preveri črkovanje v Zvezku (slika do 2 MB base64)
+    [/^\/api\/students\/[^/]+\/zvezek\/[^/]+\/strani\/[^/]+\/kosi$/i, "2mb"], // tabla iz kosov: premik med dvema polnima kosoma (2 × 512 KB) v enem paketu
     [/^\/api\/students\/[^/]+\/zvezek\/prepis$/i, "9mb"], // prepis strani v Zvezku: neskončna tabla do 4 izrezi (server/zvezek.js PREPIS_IZREZOV), vsak do 2 MB base64
     [/^\/api\/students\/[^/]+\/schedule\/ics$/i, "4mb"], // vsebina datoteke .ics (do 3 MB)
     [/^\/api\/students\/[^/]+\/graphs(\/[^/]+)?$/i, "1mb"], // graf s sličico (MAX_DATA + MAX_THUMB)

@@ -33,6 +33,16 @@ test("Zvezek: vsak ključ, ki ga modul uporabi, obstaja (v sl.js ali v skupnem k
   for (const k of ["zvezek.title", "zvezek.meSub"]) assert.ok(k in SL0, k);
 });
 
+test("Zvezek: vsaka koda napake table iz kosov (strežnik in shramba kosov) ima besedilo zv.err.*, brez žargona", () => {
+  const src = ["../server/zvezek-kosi.js", "../server/zvezek-kosi-razlicice.js", "../public/zvezek/shramba-kosi.js"].map((f) => fs.readFileSync(new URL(f, import.meta.url), "utf8")).join("\n");
+  const kode = new Set([...src.matchAll(/(?:code: |\|\| )"(zvezek_\w+)"/g)].map((m) => m[1]));
+  for (const k of ["zvezek_kos_kljuc", "zvezek_ni_kosi", "zvezek_neberljiva", "zvezek_ni_strani"]) assert.ok(kode.has(k), k);
+  for (const k of kode) {
+    assert.ok(`zv.err.${k}` in SL, `zv.err.${k}`);
+    assert.doesNotMatch(SL[`zv.err.${k}`], /strežnik|\bAPI\b|\bmodel|žeton/i, k);
+  }
+});
+
 test("Zvezek: noben ključ ni zapisan dvakrat (kasnejši bi tiho prepisal prejšnjega)", () => {
   const datoteke = [new URL("../public/zvezek/sl.js", import.meta.url), ...LIVE_UI_LANGUAGES.filter((l) => l !== "sl").map((l) => new URL(`${l}.json`, DIR))];
   for (const f of datoteke) {

@@ -79,6 +79,10 @@ Blueprinta, ki doda spremenljivko, lahko glavni strežnik takoj znova objavi, za
 (03:00–05:00, scripts/render-objava.js). Preverjanje:
 v Render Shell glavnega strežnika `curl -s http://$EVKLID_GLAS_URL/healthz` vrne `ok`.
 
+## Vrnitev na starejšo objavo (Rollback)
+
+- **Tabla iz kosov (korak 9 neskončne table):** ko je objavljena (nove neskončne table so takoj v kosih, stare se pretvorijo ob prvem zapisu), se strežnika ne vrača na objavo pred njo. Napako popravi nova objava (naprej), ne vrnitev. Starejši strežnik kosov ne pozna: v vrstici strani (`zvezek_strani`) vidi le glavo s praznimi seznami, zato se tabla iz kosov pokaže prazna, kosi pa ostanejo v `zvezek_kosi`. Zapis cele strani prepiše le glavo (kosi ostanejo, a jih ne vidi). Menjava ključa na starejšem strežniku kosov v `zvezek_kosi` ne šifrira znova (po odstranitvi starega ključa bi bili neberljivi), podvoji in kopiraj strani pa kopirata le glavo (kopija je prazna). Vrnitev med objavami s korakom 9 je varna.
+
 ## Varnostna kopija
 
 Render → Disks naredi dnevni posnetek diska samodejno (hrani se 7 dni).

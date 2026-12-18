@@ -107,9 +107,31 @@ export async function poteza(p, tocke, { tip = "pen", id = 7, zadrzi = 0, gumb =
 export const crta = (a, b, n = 24, amp = 0) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n + amp * Math.sin(i * 1.7), a[1] + ((b[1] - a[1]) * i) / n + amp * Math.cos(i * 2.3)]);
 export const poteze = (p) => p.evaluate(() => Number(document.querySelector(".zv-urejevalnik")?.dataset.poteze ?? -1));
 // Shranjeno na strežniku (po samodejnem shranjevanju).
+// Zvezek s strežnika; tabla iz kosov (korak 9) ima v vsebina.poteze in .predmeti črnilo vseh kosov (po kosih, kot
+// kazalo: vrstica za vrstico), kot bi bila v enem zapisu.
 export async function streznik(p, sid, zid) {
   await p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
-  return p.evaluate(async ([sid, zid]) => (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json(), [sid, zid]);
+  return zvezekSStreznika(p, sid, zid);
+}
+export const zvezekSStreznika = (p, sid, zid) =>
+  p.evaluate(async ([sid, zid]) => {
+    const r = await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json();
+    for (const st of r.strani || []) {
+      if (!Array.isArray(st.kosi)) continue;
+      const pot = `/api/students/${sid}/zvezek/${zid}/strani/${st.id}/kosi`;
+      const kosi = [];
+      for (let i = 0; i < st.kosi.length; i += 32) kosi.push(...(await (await fetch(`${pot}?k=${encodeURIComponent(st.kosi.slice(i, i + 32).map((v) => `${v[0]},${v[1]}`).join(";"))}`)).json()).kosi);
+      st.vsebina = { ...st.vsebina, poteze: kosi.flatMap((k) => k.vsebina?.poteze || []), predmeti: kosi.flatMap((k) => k.vsebina?.predmeti || []) };
+    }
+    return r;
+  }, [sid, zid]);
+// počaka, da ima stran i na strežniku n potez (tudi tabla iz kosov)
+export async function potezNaStrezniku(p, sid, zid, n, i = 0) {
+  for (let k = 0; k < 300; k++) {
+    if ((await zvezekSStreznika(p, sid, zid)).strani[i]?.vsebina?.poteze?.length === n) return;
+    await new Promise((ok) => setTimeout(ok, 50));
+  }
+  assert.fail(`stran ${i} nima ${n} potez`);
 }
 // Pregled PR #1280 (točke 1, 2, 4): stran, ki je strežnik ne sprejme, ne izgine; poteza čez mejo točk se razdeli;
 // brisanje baze ni blokirano, izbris profila pobriše njegove strani z naprave.

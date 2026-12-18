@@ -8,16 +8,18 @@
 // viden. /api/account/status pove le { zvezek: true|false } (server/accounts/index.js).
 //
 //   GET    /api/students/:id/zvezek                         → { zvezki, meje }
-//   POST   /api/students/:id/zvezek            { naslov, predloga, rezultat?, format? } → 201 { zvezek } (z eno prazno stranjo)
+//   POST   /api/students/:id/zvezek            { naslov, predloga, rezultat?, format?, kosi? } → 201 { zvezek } (z eno prazno stranjo)
 //   zvezek.format, stran.format (funkcija 30): velikost in lega strani (FORMATI); nova stran dobi format strani, za
 //   katero pride, sicer format zvezka
 //   PATCH  /api/students/:id/zvezek/:zid       { naslov?, rezultat? }       → { zvezek }
 //   zvezek.rezultat (funkcija 5): »vstavi« (privzeto), »predlagaj« (rezultat skrit, dotik ga pokaže) ali »izklop«
 //   DELETE /api/students/:id/zvezek/:zid                                    → { ok } (s stranmi v koš)
 //   GET    /api/students/:id/zvezek/:zid                                    → { zvezek, strani: [{ …, vsebina }] }
-//   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za?, format? } → 201 { stran } (za = id strani, za katero)
+//   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za?, format?, kosi? } → 201 { stran } (za = id strani, za katero;
+//          kosi: 1 = neskončna tabla takoj iz kosov, novaStran)
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (v koš; zadnje strani ni mogoče izbrisati)
+//   GET|PUT /api/students/:id/zvezek/:zid/strani/:sid/kosi                   tabla iz kosov (korak 9): server/zvezek-kosi.js
 //   POST   /api/students/:id/zvezek/:zid/strani/:sid/premakni { na }        → { strani: [id, …] } (funkcija 9)
 //   POST   /api/students/:id/zvezek/:zid/strani/:sid/kopiraj { v? }         → 201 { stran, meje } (v = id zvezka; brez: podvoji)
 //   GET    /api/students/:id/zvezek/kos                                     → { zvezki, strani: [{ …, vsebina }], dni }
@@ -74,6 +76,7 @@ import { imageCallReserveUsd } from "./poraba/meje-ai.js";
 import { temaNaloge, podobnaNaloga, TEMA } from "./zvezek-vaja.js";
 import { VOICE_AGE } from "./orodja/ustno-api.js";
 import { audit } from "./varnost/dnevnik-dostopov.js";
+import { mountKosi } from "./zvezek-kosi.js";
 
 // matematični papirji (funkcija 8): isti seznam kot PAPIRJI v public/zvezek/oblike.js
 export const PREDLOGE = ["karo", "sirok", "mm", "tocke", "koord", "stolpca", "crte", "prazno", "cornell", "plan", "lab"]; // public/zvezek/oblike.js PAPIRJI (predloge strani: funkcija 25)
@@ -519,9 +522,17 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     posodobljen: s.updated_at,
     // neberljiva vsebina: prazna stran svojega formata (neskončna tabla z začetnim obsegom, sicer je odjemalec ne sprejme)
     ...(zVsebino ? { vsebina: JSON.parse(unseal(s.vsebina, prazna(s.format)) || prazna(s.format)) } : {}),
+    // tabla iz kosov (server/zvezek-kosi.js): vsebina je glava, kosi kazalo kosov
+    ...(zVsebino && s.kosi ? kosi.kazalo(s) : {}),
   });
-  const novaStran = (zid, sid, polozaj, predloga, format = "a4") =>
-    db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, format, seal(prazna(format)), prazna(format).length).lastInsertRowid;
+  // kosi: odjemalec zna shraniti tablo iz kosov (zahteva kosi: 1, korak 9): nova neskončna tabla je takoj tabla iz kosov
+  // (glava brez kosov, server/zvezek-kosi.js); starejši odjemalec dobi tablo v enem zapisu, novejši jo pretvori ob
+  // prvem zapisu
+  const novaStran = (zid, sid, polozaj, predloga, format = "a4", vKosih = false) => {
+    const zKosi = vKosih && format === "neskoncna";
+    const vsebina = zKosi ? JSON.stringify({ ...JSON.parse(prazna(format)), kosi: 1 }) : prazna(format);
+    return db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost, kosi) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, format, seal(vsebina), vsebina.length, zKosi ? 1 : 0).lastInsertRowid;
+  };
   const dotakni = (zid) => db.prepare("UPDATE zvezki SET updated_at = datetime('now') WHERE id = ?").run(zid);
 
   // Vse poti so v svojem usmerjevalniku; brez dovoljenja (vrata) gre zahteva mimo njih kot neznana pot.
@@ -563,17 +574,24 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   // ko je zadnja starejša od RAZLICICE.minut; brisanje (nova vsebina manjša) shrani stanje pred njim, če je stran od zadnje
   // različice zrasla: večji izbris takoj, manjši po RAZLICICE.brisMinut (tako tudi brisanje v več majhnih zapisih ohrani
   // najpolnejše stanje, ponavljanje izbriši–razveljavi pa ne izrine zgodovine). nujno: vedno (vrnitev). Prazna stran ne.
+  // Tabla iz kosov: glava in kazalci na žive kose (server/zvezek-kosi-razlicice.js). redci: false (vrnitev in zapis
+  // table iz kosov) redčenje prepusti klicatelju (urediRazlicice). → true, če je različica shranjena.
   const zadnjaRazlicica = (sid) => db.prepare("SELECT razlicica, velikost, (julianday('now') - julianday(created_at)) * 1440 AS min FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT 1").get(sid);
-  const shraniRazlicico = (st, { nova = null, nujno = false } = {}) => {
-    if (!st.velikost || st.velikost <= prazna(st.format).length) return;
+  const shraniRazlicico = (st, { nova = null, nujno = false, redci = true } = {}) => {
+    if (st.kosi ? !kosi.imaKose(st.id) : !st.velikost || st.velikost <= prazna(st.format).length) return false;
     const z = zadnjaRazlicica(st.id);
-    if (z && z.razlicica === st.razlicica) return;
+    if (z && z.razlicica === st.razlicica) return false;
     if (z && !nujno && z.min < RAZLICICE.minut) {
       const brise = nova != null && nova < st.velikost && z.velikost < st.velikost;
       const velik = brise && st.velikost >= RAZLICICE.velikBrisB && nova < st.velikost / 2;
-      if (!velik && !(brise && z.min >= RAZLICICE.brisMinut)) return;
+      if (!velik && !(brise && z.min >= RAZLICICE.brisMinut)) return false;
     }
-    db.prepare("INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost) VALUES (?, ?, ?, ?, ?)").run(st.id, st.student_id, st.razlicica, st.vsebina, st.velikost);
+    if (st.kosi) kosi.posnemi(st);
+    else db.prepare("INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost) VALUES (?, ?, ?, ?, ?)").run(st.id, st.student_id, st.razlicica, st.vsebina, st.velikost);
+    if (redci) urediRazlicice(st);
+    return true;
+  };
+  const urediRazlicice = (st) => {
     redciRazlicice(st.id);
     omejiRazlicice(st.student_id);
   };
@@ -589,19 +607,23 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       brisi.run(v[x].id);
       v.splice(x, 1);
     }
+    kosi.pocistiArhiv({ stran: sid });
   };
-  // prostor različic učenca: najstarejše gredo, dokler niso pod deležem prostora zvezkov
+  // prostor različic učenca (z glavami in arhiviranimi kosi tabel iz kosov): najstarejše gredo, dokler niso pod deležem
+  // prostora zvezkov. Prostor se sešteje enkrat; vsak izbris odšteje svojo velikost (glava ali vsa) in sproščen arhiv.
   const omejiRazlicice = (sid) => {
     const meja = Math.floor(meje().skupajB * RAZLICICE.delez);
-    let { b } = db.prepare("SELECT COALESCE(SUM(velikost), 0) AS b FROM zvezek_razlicice WHERE student_id = ?").get(sid);
-    if (b <= meja) return;
+    let prostor = kosi.prostorRazlicic(sid);
+    if (prostor <= meja) return;
     const brisi = db.prepare("DELETE FROM zvezek_razlicice WHERE id = ?");
-    for (const r of db.prepare("SELECT id, velikost FROM zvezek_razlicice WHERE student_id = ? ORDER BY id").all(sid)) {
-      if (b <= meja) break;
+    for (const r of db.prepare("SELECT id, stran_id, COALESCE(glava, velikost) AS b FROM zvezek_razlicice WHERE student_id = ? ORDER BY id").all(sid)) {
       brisi.run(r.id);
-      b -= r.velikost;
+      prostor -= r.b + kosi.pocistiArhiv({ stran: r.stran_id });
+      if (prostor <= meja) break;
     }
   };
+  // Tabla iz kosov (korak 9): GET in PUT …/strani/:sid/kosi, kazalo ob odprtju, kopija kosov
+  const kosi = mountKosi(r, { db, transakcija, svojaStran, poraba, meje, cistaVsebina, cistOb, cistJezicek, shraniRazlicico, urediRazlicice, dotakni });
   const pobrisano = (s, ids) => {
     if (!brisanja.has(s)) brisanja.set(s, new Map());
     const m = brisanja.get(s);
@@ -812,6 +834,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     for (const st of db.prepare(`SELECT id, student_id FROM zvezek_strani WHERE izbrisan IS NOT NULL AND izbrisan < ${KOS_STAREJSI}${kdo}`).all(...arg)) zaVednoStran(st.student_id, st.id);
     // različice strani (funkcija 35): hramba kot koš
     db.prepare(`DELETE FROM zvezek_razlicice WHERE created_at < datetime('now', '-${RAZLICICE.dni} days')${kdo}`).run(...arg);
+    kosi.pocistiArhiv({ student: sid });
   };
   // Koš ima enake meje kot zvezki (število zvezkov, strani, prostor): čez mejo se najstarejše v košu izbriše za vedno.
   const omejiKos = (sid) => {
@@ -963,7 +986,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     if (poraba(s.id).strani >= m.strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
     const zid = transakcija(() => {
       const z = db.prepare("INSERT INTO zvezki (student_id, naslov, predloga, rezultat, format) VALUES (?, ?, ?, ?, ?)").run(s.id, seal(naslov), predloga, rezultat, format).lastInsertRowid;
-      novaStran(z, s.id, 1, predloga, format);
+      novaStran(z, s.id, 1, predloga, format, req.body?.kosi === 1);
       return z;
     })();
     res.status(201).json({ zvezek: zvezekJson(db.prepare("SELECT * FROM zvezki WHERE id = ?").get(zid)) });
@@ -1015,13 +1038,15 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
         polozaj = za.polozaj + 1;
       } else polozaj = (db.prepare("SELECT MAX(polozaj) AS m FROM zvezek_strani WHERE zvezek_id = ?").get(o.z.id).m || 0) + 1;
       dotakni(o.z.id);
-      return novaStran(o.z.id, o.s.id, polozaj, predloga, format);
+      return novaStran(o.z.id, o.s.id, polozaj, predloga, format, req.body?.kosi === 1);
     })();
     res.status(201).json({ stran: stranJson(db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(sid)), meje: mejeZa(o.s.id) });
   });
   r.put("/:zid/strani/:sid", (req, res) => {
     const o = svojaStran(req, res);
     if (!o) return;
+    // tabla iz kosov: zapis cele strani (katera koli aplikacija) bi jo prepisal; kosi: 1 pove novejši, da jo naloži znova
+    if (o.st.kosi) return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi", kosi: 1 });
     // neskončna tabla: starejša aplikacija (pf < 3) ne pozna obsega ob in bi tablo obrezala; zavrne se pred preverjanjem
     // vsebine (brez ob vsebina ni veljavna), da dobi isto sporočilo kot pri tabli in drugih velikostih
     if (o.st.format === "neskoncna" && pfZapisa(req.body?.vsebina) < 3) return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
@@ -1078,11 +1103,25 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   r.get("/:zid/strani/:sid/razlicice/:rid", (req, res) => {
     const o = svojaRazlicica(req, res);
     if (!o) return;
-    res.json({ id: o.v.id, razlicica: o.v.razlicica, cas: `${o.v.created_at.replace(" ", "T")}Z`, vsebina: JSON.parse(unseal(o.v.vsebina, PRAZNA) || PRAZNA) });
+    // različica table iz kosov: vsebina je glava, kosi vsi kosi različice
+    res.json({ id: o.v.id, razlicica: o.v.razlicica, cas: `${o.v.created_at.replace(" ", "T")}Z`, vsebina: JSON.parse(unseal(o.v.vsebina, PRAZNA) || PRAZNA), ...(o.v.glava != null ? { kosi: kosi.kosiRazlicice(o.v.id) } : {}) });
   });
   r.post("/:zid/strani/:sid/razlicice/:rid/obnovi", (req, res) => {
     const o = svojaRazlicica(req, res);
     if (!o) return;
+    // tabla iz kosov: server/zvezek-kosi-razlicice.js (tudi različica pred pretvorbo, razdeljena na kose)
+    if (o.st.kosi || o.v.glava != null) {
+      let k;
+      try {
+        k = kosi.obnovi(o, req.body?.razlicica);
+      } catch (e) {
+        console.error("[evklid] vrnitev table iz kosov:", e?.message || e);
+        return res.status(500).json({ error: "Različice ni bilo mogoče vrniti." });
+      }
+      if (!k.st) return res.status(k.status).json(k.body);
+      dotakni(o.z.id);
+      return res.json({ stran: stranJson(k.st) });
+    }
     if (req.body?.razlicica !== o.st.razlicica) return res.status(409).json({ error: "Stran je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: o.st.razlicica });
     if (poraba(o.s.id).bajti - o.st.velikost + o.v.velikost > meje().skupajB) return res.status(413).json({ error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" });
     const nova = transakcija(() => {
@@ -1144,6 +1183,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
         }
       }
       const nova = db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?, ?)").run(cilj.id, o.s.id, polozaj, o.st.predloga, cistFormat(o.st.format), vsebina, velikost).lastInsertRowid;
+      if (o.st.kosi) kosi.kopiraj(o.st.id, nova);
       // prepis za iskanje gre zraven (brez novega klica AI), če je bil narejen za to različico strani in je prepis dovoljen
       if (prepisDovoljen(o.s.id)) db.prepare("INSERT INTO zvezek_prepisi (stran_id, student_id, razlicica, besedilo) SELECT ?, student_id, 1, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ? AND razlicica = ?").run(nova, o.st.id, o.s.id, o.st.razlicica);
       return nova;

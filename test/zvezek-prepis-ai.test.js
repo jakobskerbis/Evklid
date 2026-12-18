@@ -115,3 +115,25 @@ test("pregled slike rokopisa: izrez vsaj 400 × 300 točk (ena kratka poteza ni 
   const shr = readFileSync(new URL("../public/zvezek/shramba.js", import.meta.url), "utf8");
   assert.ok(shr.includes("slike.length > 1 ? { slike } : { image: slike[0] }"));
 });
+
+test("tabla iz kosov (PR 6): prepis rokopisa iz vseh kosov (naloziVse), še vedno do NAJVEC_IZREZOV izrezov, ki pokrijejo vse črnilo", async () => {
+  const { izreziRokopisa, NAJVEC_IZREZOV, okvirCrnila } = await import("../public/zvezek/poteza.js");
+  const { naloziVse } = await import("../public/zvezek/kosi-vse.js");
+  const { tablaKosov, okvirVsega } = await import("./zvezek-kosi-pomoc.js");
+  const f = tablaKosov();
+  const { stran } = await naloziVse(f.st, { kazalo: f.kazalo, nalozen: f.nalozen, preberi: f.preberi });
+  const izrezi = izreziRokopisa(stran);
+  assert.ok(izrezi.length >= 1 && izrezi.length <= NAJVEC_IZREZOV, `izrezov ${izrezi.length} (klicev AI ni več kot doslej)`);
+  const unija = [Math.min(...izrezi.map((b) => b[0])), Math.min(...izrezi.map((b) => b[1])), Math.max(...izrezi.map((b) => b[2])), Math.max(...izrezi.map((b) => b[3]))];
+  const vse = okvirVsega(f);
+  assert.ok(unija[0] <= vse[0] && unija[1] <= vse[1] && unija[2] >= vse[2] && unija[3] >= vse[3], `${unija} ⊇ ${vse}`);
+  assert.deepEqual(okvirCrnila({ ...stran, predmeti: [] }).map(Math.round), okvirCrnila({ format: "neskoncna", ob: stran.ob, poteze: stran.poteze }).map(Math.round));
+  // stran v urejevalniku (le naloženi kosi) bi zajela le del table
+  const delni = izreziRokopisa(f.st);
+  assert.ok(Math.max(...delni.map((b) => b[2])) < vse[2] || Math.max(...delni.map((b) => b[3])) < vse[3]);
+  // zvezek.js: prepis pošlje slike kopije z vsemi kosi; z neberljivim kosom se ta različica ne prepiše (ne velja za celo)
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../public/zvezek/zvezek.js", import.meta.url), "utf8");
+  assert.ok(src.includes("const cela = await kosi.naloziVse(st);") && src.includes("slikeRokopisa(cela.stran)"));
+  assert.match(src, /if \(cela\.neberljivih\) \{\s*zavrnjena\.set\(st, razlicica\);\s*return false;/);
+});

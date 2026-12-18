@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import SL from "../public/zvezek/sl.js";
 import { izZapisa, vZapis, obmocjeCrnila } from "../public/zvezek/poteza.js";
-import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek } from "./zvezek-pomoc-brskalnik.js";
+import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek, potezNaStrezniku } from "./zvezek-pomoc-brskalnik.js";
 
 test.after(() => chromium?.close());
 
@@ -83,7 +83,7 @@ test("neskončna tabla, korak 2: stikalo v nastavitvah; izklopljeno brez možnos
       await p.locator(`[data-zv-odpri="${z2.id}"]`).click();
       await p.locator(".zv-urejevalnik .zv-oder").waitFor();
       await poteza(p, crta([1500, 1150], [1700, 1200]), { id: 21 });
-      await p.waitForFunction(async ([sid, zid]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0].vsebina.poteze.length === 1, [a.sid, z2.id]);
+      await potezNaStrezniku(p, a.sid, z2.id, 1);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -160,7 +160,8 @@ test("neskončna tabla, korak 3: obseg z negativnim izhodiščem, odpre se na sr
       // po ponovnem nalaganju: poteza in obseg ostaneta, črnilo je na istem mestu strani
       await p.reload();
       await vZvezek();
-      assert.equal(await poteze(p), 1);
+      // tabla je ob prvem zapisu postala tabla iz kosov (korak 9): kosi se naložijo po odprtju
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "1");
       assert.deepEqual(await izhodisceTable(p), [1600, 800]);
       await premakniPogled(p, -1800, -1300);
       assert.ok((await crniloPri(p, -1050, -475)) < 140, "črnilo po ponovnem nalaganju");
@@ -214,7 +215,7 @@ test("neskončna tabla, korak 4: poteza ob robu poveča obseg za širino A4, pog
     };
     // obseg na strežniku, ko je shranjeno n potez
     const obseg = async (zid, n) => {
-      await p.waitForFunction(async ([sid, zid, n]) => (await (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json()).strani[0].vsebina.poteze.length === n, [a.sid, zid, n]);
+      await potezNaStrezniku(p, a.sid, zid, n);
       return (await streznik(p, a.sid, zid)).strani[0].vsebina.ob;
     };
     const naZaslonu = async ([x, y]) => {
@@ -349,7 +350,9 @@ test("neskončna tabla, pregled: obnova različice z drugim obsegom ne premakne 
       await p.keyboard.press("Control+v");
       await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "2");
       const sv = (await streznik(p, a.sid, z.id)).strani[0].vsebina;
-      const t = izZapisa(sv.poteze[1]).pts, xs = t.map((q) => q[0]), ys = t.map((q) => q[1]);
+      // tabla se je ob prvem zapisu pretvorila v kose (korak 9): poteze so po kosih, izvirnik je pri (200, 200)
+      const izvirnik = (pts) => Math.abs(pts[0][0] - 200) < 2 && Math.abs(pts[0][1] - 200) < 2;
+      const t = sv.poteze.map((x) => izZapisa(x).pts).find((pts) => !izvirnik(pts)), xs = t.map((q) => q[0]), ys = t.map((q) => q[1]);
       const c = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
       assert.ok(Math.abs(c[0] - sredina[0]) < 8 && Math.abs(c[1] - sredina[1]) < 8, `prilepljeno ${c}, sredina ${sredina}`);
       assert.deepEqual(sv.ob, ob0);
@@ -357,8 +360,8 @@ test("neskončna tabla, pregled: obnova različice z drugim obsegom ne premakne 
       await premakniPogled(p, -2200, -1500);
       await p.keyboard.press("Control+v");
       await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "3");
-      const t2 = izZapisa((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze[2]).pts;
-      assert.ok(Math.abs(t2[0][0] - 220) < 2 && Math.abs(t2[0][1] - 220) < 2, `ob izvirniku ${t2[0]}`);
+      const t2 = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.map((x) => izZapisa(x).pts).filter((pts) => pts !== t && !izvirnik(pts));
+      assert.ok(t2.some((pts) => Math.abs(pts[0][0] - 220) < 2 && Math.abs(pts[0][1] - 220) < 2), `ob izvirniku ${t2.map((pts) => pts[0])}`);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

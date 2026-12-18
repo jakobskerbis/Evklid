@@ -42,9 +42,39 @@ export const obseg = (s) => (jeNeskoncna(s) ? cistOb(s.ob) || ZACETNI_OB.slice()
 // s: stran ali { format, ob } (vsebina s strežnika ali naprave).
 export const obsegVsebine = (s) => (jeNeskoncna(s) ? obseg(s) : [0, 0, ...mejeVsebine(s?.format)]);
 // pf, ki ga mora imeti zapis strani (kopija na napravi, strežnik: PUT), da ga stran sprejme: 1 velikost strani
-// (funkcija 30), 2 tabla (ideja 44), 3 neskončna tabla. Novejši pf pozna vse starejše.
+// (funkcija 30), 2 tabla (ideja 44), 3 neskončna tabla. Novejši pf pozna vse starejše. Tabla iz kosov (kosi: kazalo s
+// strežnika) potrebuje PF_KOSI: kopija cele strani (pf 3) je ne prepiše, ampak gre med spore (zvezek.js).
 export const PF = 3;
-export const potrebenPf = (format) => (format === "neskoncna" ? 3 : format === "tabla" ? 2 : format && format !== "a4" ? 1 : 0);
+export const potrebenPf = (format, kosi) => (kosi ? PF_KOSI : format === "neskoncna" ? 3 : format === "tabla" ? 2 : format && format !== "a4" ? 1 : 0);
+// Tabla iz kosov (korak 9, načrt tabla-iz-kosov-nacrt.md; strežnik server/zvezek-kosi.js): neskončna tabla se shrani v
+// stalnih kosih KOS × KOS točk strani. Kos poteze določi njena prva točka, kos živega predmeta njegova lega (x, y);
+// poteza sme segati čez rob kosa. Zapis kosov (PUT …/kosi) ima pf: PF_KOSI. Lega se prej zaokroži na desetinko kot na
+// strežniku (server/zvezek.js z1 v cistPredmet), da odjemalec in strežnik predmet pri x = 1199,96 dasta v isti kos.
+export const KOS = 1200;
+export const PF_KOSI = 4;
+const kosOs = (v) => Math.floor(Math.round(v * 10) / 10 / KOS) || 0; // || 0: brez -0
+export const kljucKosa = (x, y) => [kosOs(x), kosOs(y)];
+// Razdeli kodirano vsebino table ({ poteze: [{ t }], predmeti }) na kose: Map "kx,ky" → { kx, ky, poteze, predmeti };
+// vrstni red v kosu ostane. Ista razdelitev kot server/zvezek-kosi.js razdeliNaKose (strežnik jo lahko uvozi od tu).
+// kosPoteze: kos poteze v drugi obliki (public/zvezek/kosi.js razdeli: poteza v pomnilniku po svojem kodiranem zapisu).
+export function razdeliNaKose({ poteze = [], predmeti = [] }, kosPoteze = (p) => kljucKosa(p.t[0] / 4, p.t[1] / 4)) {
+  const kosi = new Map();
+  const kos = ([kx, ky]) => {
+    const k = `${kx},${ky}`;
+    if (!kosi.has(k)) kosi.set(k, { kx, ky, poteze: [], predmeti: [] });
+    return kosi.get(k);
+  };
+  for (const p of poteze) kos(kosPoteze(p)).poteze.push(p);
+  for (const p of predmeti) kos(kljucKosa(p.x, p.y)).predmeti.push(p);
+  return kosi;
+}
+// Odstrani x iz seznama, le če je v njem; vrne mesto ali -1. splice(indexOf(x), 1) bi pri -1 odstranil zadnji element
+// (razveljavi po združitvi kosov: poteze, ki jo je druga naprava zbrisala, ni več; public/zvezek/stran.js uporabi).
+export function odstrani(seznam, x) {
+  const k = seznam.indexOf(x);
+  if (k >= 0) seznam.splice(k, 1);
+  return k;
+}
 // Rast neskončne table (načrt, priloga E): ko je okvir { x0, y0, x1, y1 } (poteza, izbor, predmet) bližje robu obsega
 // kot rob, se ta stran obsega razširi za korak (vsaj do okvirja z robom), na mreži KARO in največ do ±max. Obseg se
 // nikoli ne skrči; brez spremembe vrne isti ob.

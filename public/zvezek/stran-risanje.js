@@ -404,6 +404,18 @@ export function narisiSlikoCrnila(c, L, okno) {
   if (x1 > a && y1 > b) c.drawImage(L.cv, a, b, x1 - a, y1 - b, A0 + a / L.k, B0 + b / L.k, (x1 - a) / L.k, (y1 - b) / L.k);
 }
 
+// Tabla iz kosov od daleč (zvezek-kosi.js, kosi-vse.js obrisiKosov): okvirji črnila nenaloženih kosov iz kazala, rahlo
+// osenčeni čez papir (stran → [[x0, y0, x1, y1] …]; le stran v urejevalniku, ne kopije za tisk ali sličico).
+export const obrisiKosov = new WeakMap();
+export function risiObriseKosov(c, st, okno) {
+  const obrisi = obrisiKosov.get(st);
+  if (!obrisi?.length) return;
+  c.save();
+  c.fillStyle = epapir ? "rgba(0, 0, 0, 0.12)" : jePapirTemen() ? "rgba(226, 232, 240, 0.14)" : "rgba(15, 23, 42, 0.08)";
+  for (const [x0, y0, x1, y1] of obrisi) if (!okno || !(x1 < okno.x0 || x0 > okno.x1 || y1 < okno.y0 || y0 > okno.y1)) c.fillRect(x0, y0, x1 - x0, y1 - y0);
+  c.restore();
+}
+
 // Sličica strani (traku strani). Stran druge velikosti ali lege (funkcija 30) je v okvirju sličice pomanjšana na
 // sredino, s tankim robom (okvir sličice tedaj nima ozadja papirja, zvezek.css canvas[data-format]).
 // Neskončna tabla: okvir črnila (z robom, vsaj kot stran A4 ležeče; poteza.js obmocjeCrnila), ne ves obseg (načrt,
