@@ -6557,8 +6557,8 @@ export const DODATNE_FIZ_SS = [
         const fk = kV ? 1000 : 1;
         return T(
           `${uvodS} ima enakomerno razporejen naboj $${qGiven}$. ${prib} Kolikšna je jakost električnega polja ${tocka}? ${vpis(u, dv)}`,
-          numX(v, u, dv, [M(2 * v, "To je polje med ploščama kondenzatorja. Ena plošča pošilja silnice na obe strani, zato deli še z 2."), folija ? null : M((qn * 1e-9) / (2 * EPS0 * ScmV) / fk, CM2), x ? M((KC * qn * 1e-9) / (x / 1000) ** 2 / fk, "Polje velike plošče ni odvisno od razdalje, ker so silnice vzporedne; formula za točkasti naboj tu ne velja.") : null], kV ? UE_kV : UE_V),
-          "Polje razsežne enakomerno nabite plošče je homogeno; ena plošča pošilja silnice na obe strani. Naboj zapiši v As, ploščino v m².",
+          numX(v, u, dv, [M(2 * v, "To je polje med ploščama kondenzatorja. Ena plošča pošilja silnice na obe strani, zato deli še z 2."), folija ? null : M((qn * 1e-9) / (2 * EPS0 * ScmV) / fk, CM2), x ? M((KC * qn * 1e-9) / (x / 1000) ** 2 / fk, "V približku neskončne plošče polje ni odvisno od razdalje, ker so silnice vzporedne; formula za točkasti naboj tu ne velja.") : null], kV ? UE_kV : UE_V),
+          "V približku neskončne plošče je polje homogeno; ena plošča pošilja silnice na obe strani. Naboj zapiši v As, ploščino v m².",
           [...gS, gQ, ...(x ? [dat("x", x, "mm")] : []), cE],
           ["E"],
           ["E = \\frac{e}{2\\varepsilon_0 S}"],
@@ -6587,7 +6587,7 @@ export const DODATNE_FIZ_SS = [
           return T(
             `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen, med njima je zrak.`)} Napetost med njima je $${U}\\ \\mathrm{V}$. ${prib} Kolikšen naboj je na pozitivni plošči? ${vpis("nAs", dq)}`,
             numX(q, "nAs", dq, [M(2 * q, "Formula z 2 v imenovalcu velja za eno samo ploščo. Med ploščama se polji obeh plošč seštejeta: E = e/(ε₀S)."), M(q / 1000, MM), M(q * 1e4, CM2)], { ...UQ, ...alt(q, EPS0 * S * rsig(U / (dmm / 1000)) * 1e9, dq) }),
-            "Iz napetosti in razmika izračunaj jakost homogenega polja med ploščama, nato iz nje naboj.",
+            "Polje med ploščama je v približku neskončnih plošč homogeno. Iz napetosti in razmika izračunaj njegovo jakost, nato naboj.",
             [dat("S", Scm, "cm^2"), dat("d", dmm, "mm"), dat("U", U, "V"), cE],
             ["e"],
             ["U = E d", "E = \\frac{e}{\\varepsilon_0 S}"],
@@ -6607,7 +6607,7 @@ export const DODATNE_FIZ_SS = [
             choice(r, "Nič.", [
               [`Približno ${plain(E1, dec(E1))} kV/m, kot ob eni sami plošči.`, "Ena plošča res da tolikšno polje, a zunaj kaže polje druge plošče v nasprotno smer in ga izniči."],
               [`Približno ${plain(Ek, dec(Ek))} kV/m, enako kot med ploščama.`, "Prispevka plošč kažeta v isto smer le med ploščama; zunaj sta nasprotna in se izničita."],
-              ["Ni nič, ampak pada s kvadratom razdalje od plošč.", "Veliki plošči ustvarjata homogeno polje, ki z razdaljo ne slabi; zunaj se prispevka izničita na vsaki razdalji."],
+              ["Ni nič, ampak pada s kvadratom razdalje od plošč.", "V približku neskončnih plošč je polje vsake plošče homogeno in z razdaljo ne slabi, zato se zunaj prispevka izničita na vsaki razdalji."],
             ]),
             "Nariši polje vsake plošče posebej: pozitivna ga pošilja stran od sebe na obe strani, negativna proti sebi z obeh strani.",
             [...gi, cE],
@@ -6634,7 +6634,7 @@ export const DODATNE_FIZ_SS = [
         return T(
           `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen in imata naboja ${naboja}.`)} ${prib} Kolikšna je napetost med ploščama? ${vpis("V", dU)}`,
           numX(U, "V", dU, [M(U / 2, "Med ploščama je jakost e/(ε₀S), ne polje ene same plošče; polje druge plošče kaže v isto smer."), M(U * 1000, MM), M(U * 1e-4, CM2)], alt(U, rsig(Ev) * (dmm / 1000), dU)),
-          "Najprej izračunaj jakost homogenega polja med ploščama, nato napetost.",
+          "Polje med ploščama je v približku neskončnih plošč homogeno. Najprej izračunaj njegovo jakost, nato napetost.",
           [...gi, dat("d", dmm, "mm"), cE],
           ["U"],
           ["E = \\frac{e}{\\varepsilon_0 S}", "U = E d"],
