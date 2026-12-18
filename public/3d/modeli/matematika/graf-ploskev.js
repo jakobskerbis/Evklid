@@ -23,11 +23,12 @@ function st(x, d = 2) {
   return (x < 0 ? "−" : "") + s.replace(".", ",");
 }
 // gradient (AUDIT-233): neničelno število, ki bi ga st izpisal kot 0, zapišemo znanstveno (−7,4·10⁻⁴),
-// da izpis ne kaže (0; 0) ob puščici; pod 1e-12 je le zaokrožitveni šum
+// da izpis ne kaže (0; 0) ob puščici; 0 izpišemo le, ko je vrednost točno 0 (vhodi drsnikov so racionalni, zato
+// analitični gradienti dajo točno 0 le v pravi stacionarni točki; Gaussova ploskev ima tudi |∇f| ≈ 1e-62, ni šum)
 const POTENCA = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
 function stGrad(x) {
   const s = st(x);
-  if (s !== "0" || !(Math.abs(x) >= 1e-12)) return s;
+  if (s !== "0" || !(Math.abs(x) > 0)) return s;
   const [m, e] = x.toExponential(2).split("e");
   return `${st(Number(m))}·10${String(Number(e)).replace(/./g, (c) => POTENCA[c])}`;
 }
@@ -562,7 +563,7 @@ export function zgradi(THREE, ctx) {
     let np = 0;
     if (S.gradient && fn.g(x0, y0, a, b, gr)) {
       const gx = gr[0], gy = gr[1], gl = Math.hypot(gx, gy);
-      if (gl > 1e-9) {
+      if (gl > 0) { // AUDIT-233: puščica (najmanj 0,05 dolga) natanko takrat, ko izpis ne reče »vodoravna«
         const OR = "#FFA94D";
         // na tleh: vektor ∇f v ravnini xy (dolžina sorazmerna z |∇f|)
         const len = Math.max(0.05, (0.26 * gl) / Math.max(gl, gradMax));
@@ -606,8 +607,8 @@ export function zgradi(THREE, ctx) {
     if (!S.gradient) return "vklopi »Gradient«";
     const fn = F(), [x0, y0] = tockaXY();
     if (!fn.g(x0, y0, S.a, bEf(), gr)) return "v tej točki (konica v izhodišču) gradient ne obstaja";
-    const gl = Math.hypot(gr[0], gr[1]), f = gl < 1e-9 ? st : stGrad;
-    return `∇f = (∂z/∂x; ∂z/∂y) = (${f(gr[0])}; ${f(gr[1])}), |∇f| = ${f(gl)}${gl < 1e-9 ? " (vodoravna tangentna ravnina)" : "; puščica kaže smer najhitrejšega naraščanja"}`;
+    const gl = Math.hypot(gr[0], gr[1]);
+    return `∇f = (∂z/∂x; ∂z/∂y) = (${stGrad(gr[0])}; ${stGrad(gr[1])}), |∇f| = ${stGrad(gl)}${gl > 0 ? "; puščica kaže smer najhitrejšega naraščanja" : " (vodoravna tangentna ravnina)"}`;
   }
   function izpisPlastnic() {
     if (!S.plastnice) return "vklopi »Plastnice«";
