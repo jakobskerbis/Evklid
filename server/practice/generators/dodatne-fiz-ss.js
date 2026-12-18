@@ -6587,7 +6587,7 @@ export const DODATNE_FIZ_SS = [
           return T(
             `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen, med njima je zrak.`)} Napetost med njima je $${U}\\ \\mathrm{V}$. ${prib} Kolikšen naboj je na pozitivni plošči? ${vpis("nAs", dq)}`,
             numX(q, "nAs", dq, [M(2 * q, "Formula z 2 v imenovalcu velja za eno samo ploščo. Med ploščama se polji obeh plošč seštejeta: E = e/(ε₀S)."), M(q / 1000, MM), M(q * 1e4, CM2)], { ...UQ, ...alt(q, EPS0 * S * rsig(U / (dmm / 1000)) * 1e9, dq) }),
-            "Iz napetosti in razmika izračunaj jakost polja med ploščama (v približku neskončnih plošč je homogeno), nato iz nje naboj.",
+            "Polje med ploščama je v približku neskončnih plošč homogeno. Iz napetosti in razmika izračunaj njegovo jakost, nato naboj.",
             [dat("S", Scm, "cm^2"), dat("d", dmm, "mm"), dat("U", U, "V"), cE],
             ["e"],
             ["U = E d", "E = \\frac{e}{\\varepsilon_0 S}"],
@@ -6634,7 +6634,7 @@ export const DODATNE_FIZ_SS = [
         return T(
           `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen in imata naboja ${naboja}.`)} ${prib} Kolikšna je napetost med ploščama? ${vpis("V", dU)}`,
           numX(U, "V", dU, [M(U / 2, "Med ploščama je jakost e/(ε₀S), ne polje ene same plošče; polje druge plošče kaže v isto smer."), M(U * 1000, MM), M(U * 1e-4, CM2)], alt(U, rsig(Ev) * (dmm / 1000), dU)),
-          "Najprej izračunaj jakost polja med ploščama (v približku neskončnih plošč je homogeno), nato napetost.",
+          "Polje med ploščama je v približku neskončnih plošč homogeno. Najprej izračunaj njegovo jakost, nato napetost.",
           [...gi, dat("d", dmm, "mm"), cE],
           ["U"],
           ["E = \\frac{e}{\\varepsilon_0 S}", "U = E d"],
