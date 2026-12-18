@@ -53,6 +53,27 @@ export const KOS = 1200;
 export const PF_KOSI = 4;
 const kosOs = (v) => Math.floor(Math.round(v * 10) / 10 / KOS) || 0; // || 0: brez -0
 export const kljucKosa = (x, y) => [kosOs(x), kosOs(y)];
+// Razdeli kodirano vsebino table ({ poteze: [{ t }], predmeti }) na kose: Map "kx,ky" → { kx, ky, poteze, predmeti };
+// vrstni red v kosu ostane. Ista razdelitev kot server/zvezek-kosi.js razdeliNaKose (strežnik jo lahko uvozi od tu).
+// kosPoteze: kos poteze v drugi obliki (public/zvezek/kosi.js razdeli: poteza v pomnilniku po svojem kodiranem zapisu).
+export function razdeliNaKose({ poteze = [], predmeti = [] }, kosPoteze = (p) => kljucKosa(p.t[0] / 4, p.t[1] / 4)) {
+  const kosi = new Map();
+  const kos = ([kx, ky]) => {
+    const k = `${kx},${ky}`;
+    if (!kosi.has(k)) kosi.set(k, { kx, ky, poteze: [], predmeti: [] });
+    return kosi.get(k);
+  };
+  for (const p of poteze) kos(kosPoteze(p)).poteze.push(p);
+  for (const p of predmeti) kos(kljucKosa(p.x, p.y)).predmeti.push(p);
+  return kosi;
+}
+// Odstrani x iz seznama, le če je v njem; vrne mesto ali -1. splice(indexOf(x), 1) bi pri -1 odstranil zadnji element
+// (razveljavi po združitvi kosov: poteze, ki jo je druga naprava zbrisala, ni več; public/zvezek/stran.js uporabi).
+export function odstrani(seznam, x) {
+  const k = seznam.indexOf(x);
+  if (k >= 0) seznam.splice(k, 1);
+  return k;
+}
 // Rast neskončne table (načrt, priloga E): ko je okvir { x0, y0, x1, y1 } (poteza, izbor, predmet) bližje robu obsega
 // kot rob, se ta stran obsega razširi za korak (vsaj do okvirja z robom), na mreži KARO in največ do ±max. Obseg se
 // nikoli ne skrči; brez spremembe vrne isti ob.

@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
-import { mereStrani, obseg, obmocjeCrnila, jeNeskoncna, okvirPredmeta, zunajTable, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
+import { mereStrani, obseg, obmocjeCrnila, jeNeskoncna, okvirPredmeta, zunajTable, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva, odstrani } from "./poteza.js";
 import { KARO, CRTE, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
@@ -460,15 +460,15 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (k >= 0) p[k] = nazaj ? stara : nova;
     }
     if (nazaj) {
-      for (const s of v.dodane) p.splice(p.indexOf(s), 1);
+      for (const s of v.dodane) odstrani(p, s); // po združitvi kosov je poteza lahko že zbrisana (ne splice(-1, 1))
       for (const [k, s] of v.odstranjene) p.splice(k, 0, s);
-      for (const o of v.pDodani || []) q.splice(q.indexOf(o), 1);
+      for (const o of v.pDodani || []) odstrani(q, o);
       for (const [k, o] of v.pOdstranjeni || []) q.splice(k, 0, o);
     } else {
-      for (const [, s] of [...v.odstranjene].reverse()) p.splice(p.indexOf(s), 1);
+      for (const [, s] of [...v.odstranjene].reverse()) odstrani(p, s);
       if (v.dodaneNa) v.dodane.forEach((s, j) => p.splice(v.dodaneNa[j], 0, s)); // naraščajoča mesta: isti vrstni red
       else for (const s of v.dodane) p.push(s);
-      for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) q.splice(q.indexOf(o), 1);
+      for (const [, o] of [...(v.pOdstranjeni || [])].reverse()) odstrani(q, o);
       for (const o of v.pDodani || []) q.push(o);
     }
     // skriti Evklidovi zapisi: ob spremembi predmeta (razveljavi, ponovi) se pokažejo, da se nič ne zgodi nevidno
