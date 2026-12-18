@@ -729,12 +729,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     zavrnjena.get(st) !== st.razlicica &&
     shramba.shranjena(st.id) &&
     Date.now() - (spremenjena.get(st) || 0) >= MIRUJE_MS;
-  // slika samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec
-  function slikaRokopisa(st) {
+  // slike samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec: ena na stran, na
+  // neskončni tabli ena na izrez (poteza.js izreziRokopisa, do NAJVEC_IZREZOV; vsak izrez je en klic AI)
+  const slikeRokopisa = (st) => izreziRokopisa(st).map((izrez) => slikaRokopisa(st, izrez));
+  function slikaRokopisa(st, [X0, Y0, X1, Y1]) {
     const cv = document.createElement("canvas");
     // tabla (ideja 44): pomanjšana na 1600 točk po daljši stranici (model sliko tako ali tako pomanjša; manj kot 2 MB)
-    // neskončna tabla: okvir rokopisa, ne ves obseg (poteza.js izreziRokopisa: zdaj en izrez, NAJVEC_IZREZOV)
-    const [X0, Y0, X1, Y1] = izreziRokopisa(st)[0], W = X1 - X0, H = Y1 - Y0;
+    // neskončna tabla: izrez okvirja rokopisa, ne ves obseg
+    const W = X1 - X0, H = Y1 - Y0;
     const m = Math.min(1, ROKOPIS_PX / Math.max(W, H));
     [cv.width, cv.height] = [Math.max(1, Math.round(W * m)), Math.max(1, Math.round(H * m))];
     // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
@@ -767,7 +769,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const razlicica = st.razlicica;
     const pr = (async () => {
       try {
-        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikaRokopisa(st));
+        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikeRokopisa(st));
         if (r?.code === "mock") {
           prepisStop = true;
           return false;

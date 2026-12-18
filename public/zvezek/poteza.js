@@ -166,12 +166,14 @@ export function listiTable(st, { rob = 20 } = {}) {
 }
 // Iskanje po rokopisu (zvezek.js slikaRokopisa, načrt, priloga F, odločitev 6): slika rokopisa je pomanjšana na
 // ROKOPIS_PX slikovnih točk po daljši stranici. Na neskončni tabli zajame okvir črnila (ne vsega obsega); razdeli ga na
-// največ `najvec` izrezov (stolpci × vrstice), da je merilo čim večje. Vsak izrez je en klic AI v mesečni meji, zato je
-// NAJVEC_IZREZOV zdaj 1 (ena slika na tablo, kot na strani): več izrezov (načrt priporoča do 4 z merilom vsaj 0,5)
-// potrebuje odločitev j o ceni AI. Druge strani: [[0, 0, W, H]]. Izrez je vsaj min (točke strani, okoli sredine črnila,
-// v obsegu): ena kratka poteza ne gre modelu kot slika 40 slikovnih točk.
+// največ `najvec` izrezov (stolpci × vrstice). Vsak izrez je en klic AI v mesečni meji (odločitev 6, j 18. 12. 2026: do
+// NAJVEC_IZREZOV = 4; strežnik server/zvezek.js PREPIS_IZREZOV), zato jih je čim manj: najmanj izrezov, pri katerih je
+// merilo vsaj ROKOPIS_MERILO (med enako številčnimi največje merilo); če ga ne doseže niti najvec izrezov, mreža z
+// največjim merilom. Druge strani: [[0, 0, W, H]]. Izrez je vsaj min (točke strani, okoli sredine črnila, v obsegu):
+// ena kratka poteza ne gre modelu kot slika 40 slikovnih točk.
 export const ROKOPIS_PX = 1600;
-export const NAJVEC_IZREZOV = 1;
+export const NAJVEC_IZREZOV = 4;
+export const ROKOPIS_MERILO = 0.5;
 export const ROKOPIS_MIN = Object.freeze([400, 300]);
 export function izreziRokopisa(st, { najvec = NAJVEC_IZREZOV, rob = 20, min = ROKOPIS_MIN } = {}) {
   if (!jeNeskoncna(st)) return [obseg(st)];
@@ -191,9 +193,18 @@ export function izreziRokopisa(st, { najvec = NAJVEC_IZREZOV, rob = 20, min = RO
   [x0, x1] = os(x0, x1, ob[0], ob[2], min[0]);
   [y0, y1] = os(y0, y1, ob[1], ob[3], min[1]);
   const W = x1 - x0, H = y1 - y0;
+  // stranica izreza (daljša) za mrežo c × r; merilo = ROKOPIS_PX / stranica
+  const stranica = ([c, r]) => Math.max(W / c, H / r);
+  const dovolj = (m) => stranica(m) <= ROKOPIS_PX / ROKOPIS_MERILO + 1e-9;
   let naj = [1, 1];
   for (let c = 1; c <= najvec; c++)
-    for (let r = 1; c * r <= najvec; r++) if (Math.max(W / c, H / r) < Math.max(W / naj[0], H / naj[1]) - 1e-9) naj = [c, r];
+    for (let r = 1; c * r <= najvec; r++) {
+      const m = [c, r];
+      const boljsa = dovolj(naj)
+        ? dovolj(m) && (c * r < naj[0] * naj[1] || (c * r === naj[0] * naj[1] && stranica(m) < stranica(naj) - 1e-9))
+        : dovolj(m) || stranica(m) < stranica(naj) - 1e-9;
+      if (boljsa) naj = m;
+    }
   const [c, r] = naj, out = [];
   for (let j = 0; j < r; j++) for (let k = 0; k < c; k++) out.push([x0 + (k * W) / c, y0 + (j * H) / r, x0 + ((k + 1) * W) / c, y0 + ((j + 1) * H) / r]);
   return out;

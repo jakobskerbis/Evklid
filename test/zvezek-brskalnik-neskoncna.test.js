@@ -777,3 +777,63 @@ test("neskončna tabla, korak 8: sličica po okvirju črnila, tisk v naravni vel
     }
   });
 });
+
+// Odločitev 6 (j 18. 12. 2026): rokopis velike table gre v prepis v do 4 izrezih (vsak en klic AI), besedila se
+// staknejo v en prepis strani; stran A4 pošlje eno sliko kot doslej.
+test("neskončna tabla, odločitev 6: prepis rokopisa v 4 izrezih (slike), A4 ena slika (image); bralnik pokaže združen prepis", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Prepis", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const t = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 4800, 3200];
+    const zapis = (x, y) => vZapis({ o: "pero", b: "modra", d: 1, w: 6, pts: crta([x, y], [x + 200, y + 20], 20, 8).map(([px, py]) => [px, py, 0.5]) }, ob);
+    // črnilo v štirih kotih: 6000 × 3600 točk, merilo 0,5 doseže šele 2 × 2
+    const poteze = [zapis(-1400, -600), zapis(4400, -600), zapis(-1400, 2900), zapis(4400, 2900)];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${t.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze, predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: t.razlicica } })).status, 200);
+    const a4 = (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "a4" } })).body.stran;
+    const pz = (x, y) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2, 60, 30, 3] });
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [pz(30, 30), pz(60, 30), pz(90, 30)], predmeti: [], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: a4.razlicica } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    try {
+      const zahteve = [];
+      await p.route(`**/zvezek/${z.id}/prepisi`, (rt) => rt.fulfill({ json: { prepisi: [] } }));
+      await p.route("**/zvezek/prepis", async (rt) => {
+        const b = rt.request().postDataJSON();
+        // velikost vsake slike (dekodirana na platnu) za preverbo merila
+        const mere = await p.evaluate(
+          (urls) => Promise.all(urls.map((u) => new Promise((ok) => Object.assign(new Image(), { onload: (e) => ok([e.target.naturalWidth, e.target.naturalHeight]), src: u })))),
+          b.slike || [b.image],
+        );
+        zahteve.push({ sid: b.sid, image: typeof b.image, slike: b.slike?.length ?? 0, mere });
+        const st = (await streznik(p, a.sid, z.id)).strani.find((s) => s.id === b.sid);
+        rt.fulfill({ json: { besedilo: b.slike ? "levo zgoraj desno zgoraj levo spodaj desno spodaj" : "stran A4", razlicica: st.razlicica } });
+      });
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const beri = async (i, besedilo) => {
+        await p.locator(`.zv-slicica[data-i="${i}"]`).click();
+        await p.waitForTimeout(450);
+        await p.locator(`.zv-slicica[data-i="${i}"]`).click();
+        await p.locator('.zv-moznosti-okence [data-akcija="beri"]').click();
+        const okno = p.locator(".zv-bralnik-okence");
+        await okno.waitFor();
+        await p.waitForFunction((b) => document.querySelector(".zv-bralnik-besedilo")?.textContent.includes(b), besedilo, { timeout: 10000 });
+        await okno.locator('button[value="ok"]').click();
+        await okno.waitFor({ state: "detached" });
+      };
+      await beri(0, "levo zgoraj desno zgoraj");
+      assert.equal(zahteve.length, 1, JSON.stringify(zahteve));
+      assert.deepEqual([zahteve[0].sid, zahteve[0].image, zahteve[0].slike], [t.id, "undefined", 4], "tabla: 4 izrezi v slike, brez image");
+      // izrezi 3000 × 1800 točk (z robom 20): merilo 1600 / 3020 > 0,5, vsaka slika do 1600 točk
+      for (const [w, h] of zahteve[0].mere) assert.ok(w === 1600 && h > 900 && h < 1000, JSON.stringify(zahteve[0].mere));
+      await beri(1, "stran A4");
+      assert.deepEqual([zahteve[1].sid, zahteve[1].image, zahteve[1].slike, zahteve[1].mere], [a4.id, "string", 0, [[800, 1120]]], "A4: ena slika kot doslej");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

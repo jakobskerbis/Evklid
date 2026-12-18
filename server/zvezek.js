@@ -368,6 +368,9 @@ const NAMIG_MAX = 6;
 export const MAX_BESED_CRKOVANJA = 80;
 // Prepis rokopisa za iskanje (ideja 15): odjemalec ga zahteva sam za spremenjene strani, največ PREPIS_MAX v minuti.
 const PREPIS_MAX = 12;
+// Neskončna tabla (odločitev 6, j 18. 12. 2026): rokopis gre v največ PREPIS_IZREZOV izrezih (public/zvezek/poteza.js
+// NAJVEC_IZREZOV), vsak izrez je en klic AI (v omejitvi PREPIS_MAX in v mesečni meji porabe). Druge strani: ena slika.
+export const PREPIS_IZREZOV = 4;
 export function mountZvezek(app, store, { loadStudent, usage = null, accounts = null, namigFn = namigZvezka, skicaFn = skicaZvezka, prepisFn = prepisStraniZvezka, crkovanjeFn = crkovanjeZvezka }) {
   const db = store.db;
   db.exec(`
@@ -606,7 +609,9 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   };
   // skupna pot namiga, preverjanja skice in prepisa strani: profil, slika, meja porabe AI, največ max klicev v minuti
   // (namig in skica skupaj NAMIG_MAX, prepis posebej). pred(s): odgovor brez AI (napaka ali shranjen prepis) ali null.
-  async function klicAi(req, res, { kind, izvedi, prazno, preveri, pred = null, omejitev = { klici: namigi, max: NAMIG_MAX }, izhod = 300, napakaAi = "Evklid trenutno ne more pogledati zapisa." }) {
+  // slik > 1 (prepis neskončne table): telo ima lahko slike (seznam do slik slik) namesto image; vsaka slika je svoj
+  // klic AI (izvedi), ki se šteje v omejitev in v mejo porabe posebej; zdruzi(izhodi) iz njih naredi en odgovor.
+  async function klicAi(req, res, { kind, izvedi, prazno, preveri, pred = null, omejitev = { klici: namigi, max: NAMIG_MAX }, izhod = 300, napakaAi = "Evklid trenutno ne more pogledati zapisa.", slik = 1, zdruzi = (izhodi) => izhodi[0] }) {
     const s = profil(req, res);
     if (!s) return;
     const napaka = preveri?.(req.body || {});
@@ -614,24 +619,31 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     const takoj = pred?.(s);
     if (takoj) return res.status(takoj.status || 200).json(takoj.body);
     if (!usage) return res.status(503).json({ error: napakaAi, code: "mock" });
-    const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(String(req.body?.image || ""));
-    if (!m || m[2].length > 2 * 1024 * 1024) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
+    const vir = slik > 1 && Array.isArray(req.body?.slike) ? req.body.slike : [req.body?.image];
+    const slike = vir.length <= slik ? vir.map((v) => /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(String(v || ""))) : [null];
+    if (!slike.length || slike.some((m) => !m || m[2].length > 2 * 1024 * 1024)) return res.status(400).json({ error: "Slika zapisa manjka ali je prevelika." });
     const blocked = usage.blockInfo(s.id);
     if (blocked) return res.status(429).json(blocked);
     const zdaj = Date.now();
     const { klici, max } = omejitev;
     for (const [k, ts] of klici) if (zdaj - ts[ts.length - 1] >= 60_000) klici.delete(k);
     const nedavni = (klici.get(s.id) || []).filter((x) => zdaj - x < 60_000);
-    if (nedavni.length >= max) return res.status(429).json({ error: "Preveč prošenj v kratkem času. Počakaj minuto.", code: "prevec" });
-    nedavni.push(zdaj);
+    if (nedavni.length + slike.length > max) return res.status(429).json({ error: "Preveč prošenj v kratkem času. Počakaj minuto.", code: "prevec" });
+    nedavni.push(...slike.map(() => zdaj));
     klici.set(s.id, nedavni);
-    const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, izhod, 1, 2000));
+    // rezervacija za vse klice zahteve (vsaka slika en klic)
+    const hold = usage.guard(s.id, imageCallReserveUsd(OCR_MODEL, izhod, 1, 2000) * slike.length);
     if (!hold) return res.status(429).json(usage.guardBlock(s.id));
     try {
       const jezik = /^[a-z]{2}$/.test(String(req.body?.jezik || "")) ? req.body.jezik : "sl";
-      const out = await izvedi({ imageBase64: m[2], mediaType: m[1], jezik }, s);
-      if (out.mock) return res.json({ ...prazno, code: "mock" });
-      if (out.usage) usage.log(s.id, out.model, out.usage, kind);
+      const izhodi = [];
+      for (const m of slike) {
+        const out = await izvedi({ imageBase64: m[2], mediaType: m[1], jezik }, s);
+        if (out.mock) return res.json({ ...prazno, code: "mock" });
+        if (out.usage) usage.log(s.id, out.model, out.usage, kind);
+        izhodi.push(out);
+      }
+      const out = zdruzi(izhodi, s);
       // zapis rezultata šele po zapisu porabe (plačan klic AI se šteje v mejo tudi, če zapis ne uspe)
       const odgovor = out.poLogu ? out.poLogu() : out.odgovor;
       if (odgovor?.zavrni) return void res.status(odgovor.zavrni.status).json(odgovor.zavrni.body);
@@ -716,7 +728,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   // različica se vrne brez AI. Stran brez berljivega besedila dobi prazen prepis (ne pošlje se znova).
   const stranZaPrepis = (s, b) => {
     const z = db.prepare("SELECT id FROM zvezki WHERE id = ? AND student_id = ? AND izbrisan IS NULL").get(id(b.zid), s.id);
-    const st = z && db.prepare("SELECT id, razlicica FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ? AND izbrisan IS NULL").get(id(b.sid), z.id, s.id);
+    const st = z && db.prepare("SELECT id, razlicica, format FROM zvezek_strani WHERE id = ? AND zvezek_id = ? AND student_id = ? AND izbrisan IS NULL").get(id(b.sid), z.id, s.id);
     return st && { ...st, brisanja: stBrisanj(s.id, st.id) };
   };
   // Zapis prepisa le, če je stran še učenčeva (id izbrisane strani lahko dobi nova stran, tudi drugega učenca), ista ali
@@ -741,26 +753,31 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       omejitev: { klici: prepisi, max: PREPIS_MAX },
       izhod: 900,
       napakaAi: "Prepis strani trenutno ni na voljo.",
+      slik: PREPIS_IZREZOV,
       preveri: (b) => (Number.isInteger(b.razlicica) && b.razlicica > 0 ? null : "Manjka stran ali njena različica."),
       pred: (s) => {
         if (!prepisDovoljen(s.id)) return IZKLOPLJEN;
         st = stranZaPrepis(s, req.body);
         if (!st) return { status: 404, body: { error: "Stran ne obstaja." } };
+        // več izrezov le na neskončni tabli (druge strani so ena slika, en klic)
+        if (Array.isArray(req.body.slike) && req.body.slike.length > 1 && st.format !== "neskoncna") return { status: 400, body: { error: "Slika zapisa manjka ali je prevelika." } };
         if (req.body.razlicica !== st.razlicica) return { status: 409, body: { error: "Stran je bila medtem spremenjena.", code: "zvezek_razlicica", razlicica: st.razlicica } };
         const prej = db.prepare("SELECT razlicica, besedilo FROM zvezek_prepisi WHERE stran_id = ? AND student_id = ?").get(st.id, s.id);
         return prej?.razlicica === st.razlicica ? { body: { besedilo: unseal(prej.besedilo, ""), razlicica: prej.razlicica } } : null;
       },
-      izvedi: async (slika, s) => {
-        const out = await prepisFn(slika);
+      izvedi: (slika) => prepisFn(slika),
+      // izrezi neskončne table: besedila po vrsti izrezov v en prepis strani (brez spremembe sheme); neberljivo, ko ni
+      // prebran noben izrez. Ena slika: kot doslej.
+      zdruzi: (izhodi, s) => {
         // stran se je med prepisom morda spremenila: prepis velja za poslano različico (odjemalec pošlje novo, ko stran miruje)
-        const besedilo = out.text ?? "";
+        const besedila = izhodi.map((o) => o.text).filter((t) => t != null);
+        const besedilo = besedila.filter(Boolean).join(" ");
         return {
-          ...out,
           poLogu: () => {
             // starš je morda izklopil prepis, medtem ko je tekel klic AI: ne zapiši (pregled #1401)
             if (!prepisDovoljen(s.id)) return { zavrni: IZKLOPLJEN };
             shraniPrepis(s, st, req.body.razlicica, besedilo);
-            return { besedilo, razlicica: req.body.razlicica, ...(out.text == null ? { code: "neberljivo" } : {}) };
+            return { besedilo, razlicica: req.body.razlicica, ...(besedila.length ? {} : { code: "neberljivo" }) };
           },
         };
       },

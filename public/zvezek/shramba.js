@@ -387,7 +387,9 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     shranjena: (sid) => !cakajo.has(sid) && !veriga.has(sid) && !caka.has(sid) && !zavrnjene.has(sid),
     // iskanje po rokopisu (ideja 15): prepisi strani zvezka in prepis ene strani (slika rokopisa)
     prepisi: (zid) => klic(`/${zid}/prepisi`),
-    prepisStrani: (zid, sid, razlicica, image) => klic("/prepis", { method: "POST", body: { zid, sid, razlicica, image } }),
+    // slike: ena slika strani (image, kot doslej) ali izrezi neskončne table (slike, vsak izrez en klic AI)
+    prepisStrani: (zid, sid, razlicica, slike) =>
+      klic("/prepis", { method: "POST", body: { zid, sid, razlicica, ...(slike.length > 1 ? { slike } : { image: slike[0] }) } }),
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.

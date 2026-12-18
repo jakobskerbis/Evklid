@@ -516,6 +516,59 @@ test("prepis strani: največ 12 v minuti, namig ima svojo omejitev", async () =>
   );
 });
 
+// Neskončna tabla (odločitev 6, j 18. 12. 2026): do 4 izrezi rokopisa v eni zahtevi (slike); vsak izrez je en klic AI,
+// zapisan v porabo (mesečna meja) in štet v omejitev PREPIS_MAX; besedila po vrsti izrezov v en prepis strani.
+test("prepis neskončne table: do 4 izrezi, vsak en klic AI v porabi in omejitvi, besedila po vrsti; druge strani ena slika", async () => {
+  const klici = [];
+  const zvezekPrepisFn = async ({ imageBase64 }) => {
+    const oznaka = imageBase64.slice(0, imageBase64.indexOf("A"));
+    klici.push(oznaka);
+    return { text: oznaka.startsWith("N") ? null : `izrez ${oznaka}`, usage: { input_tokens: 1600, output_tokens: 40 }, model: "claude-haiku-5-5" };
+  };
+  await withServer(
+    { EVKLID_ZVEZEK_EMAILS: A },
+    async ({ signup, store }) => {
+      const a = await signup(A);
+      const pot = `/api/students/${a.sid}/zvezek`;
+      const z = (await a.c(pot, { method: "POST", body: { naslov: "Tabla", format: "neskoncna" } })).body.zvezek;
+      const nova = async (format) => (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: { format } })).body.stran;
+      const [t1] = (await a.c(`${pot}/${z.id}`)).body.strani;
+      const [t2, t3, a4] = [await nova("neskoncna"), await nova("neskoncna"), await nova("a4")];
+      assert.deepEqual([t1.format, t2.format, a4.format], ["neskoncna", "neskoncna", "a4"]);
+      // izrez okoli 1 MB (štirje skupaj čez nekdanjo mejo telesa 3 MB)
+      const slika = (oznaka, n = 1_000_000) => `data:image/jpeg;base64,${oznaka}${"A".repeat(n)}`;
+      const prepis = (st, body) => a.c(`${pot}/prepis`, { method: "POST", body: { zid: z.id, sid: st.id, razlicica: st.razlicica, ...body } });
+      const porabe = () => store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-prepis'").get().n;
+      // 4 izrezi: 4 klici po vrsti, neberljiv izrez (N) izpade, 4 zapisi porabe
+      let r = await prepis(t1, { slike: ["1", "2", "N3", "4"].map((o) => slika(o)) });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      assert.deepEqual(r.body, { besedilo: "izrez 1 izrez 2 izrez 4", razlicica: t1.razlicica });
+      assert.deepEqual(klici, ["1", "2", "N3", "4"]);
+      assert.equal(porabe(), 4, "vsak izrez je en klic v meji porabe");
+      // ista različica: shranjen (združen) prepis brez AI
+      assert.deepEqual((await prepis(t1, { slike: ["1", "2"].map((o) => slika(o, 10)) })).body, { besedilo: "izrez 1 izrez 2 izrez 4", razlicica: t1.razlicica });
+      assert.equal(klici.length, 4);
+      // več kot 4 izrezi, več izrezov na strani A4, prazen seznam: 400 brez AI; A4 z eno sliko kot doslej
+      assert.equal((await prepis(t2, { slike: ["1", "2", "3", "4", "5"].map((o) => slika(o, 10)) })).status, 400);
+      assert.equal((await prepis(a4, { slike: ["1", "2"].map((o) => slika(o, 10)) })).status, 400);
+      assert.equal((await prepis(t2, { slike: [] })).status, 400);
+      assert.equal(klici.length, 4);
+      r = await prepis(a4, { image: slika("S4", 10) });
+      assert.deepEqual([r.status, r.body.besedilo, klici.length, porabe()], [200, "izrez S4", 5, 5]);
+      // omejitev PREPIS_MAX (12 v minuti) šteje izreze: 5 + 4 = 9, nato 4 ne gre več (429 prevec, brez AI), 3 še gredo
+      assert.equal((await prepis(t2, { slike: ["5", "6", "7", "8"].map((o) => slika(o, 10)) })).status, 200);
+      r = await prepis(t3, { slike: ["N1", "N2", "N3", "N4"].map((o) => slika(o, 10)) });
+      assert.deepEqual([r.status, r.body.code, klici.length], [429, "prevec", 9]);
+      // noben izrez ni berljiv: prazen prepis (shrani se) z oznako neberljivo
+      r = await prepis(t3, { slike: ["N1", "N2", "N3"].map((o) => slika(o, 10)) });
+      assert.deepEqual(r.body, { besedilo: "", razlicica: t3.razlicica, code: "neberljivo" });
+      assert.deepEqual([klici.length, porabe()], [12, 12]);
+      assert.equal(store.db.prepare("SELECT COUNT(*) n FROM zvezek_prepisi").get().n, 4);
+    },
+    { zvezekPrepisFn },
+  );
+});
+
 test("prepis strani: tuj zvezek in stran nista dosegljiva, prepis med brisanjem strani ne pride k drugemu učencu ne na učenčevo novo stran z istim id, poraba se šteje", async () => {
   let spusti;
   let zadrzi = true;
