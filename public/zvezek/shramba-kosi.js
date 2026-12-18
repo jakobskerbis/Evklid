@@ -15,6 +15,9 @@
 // - 409 zvezek_razlicica (zastareli kosi): kosi s strežnika, trismerno združevanje z osnovo (zdruzi), nov poskus, največ
 //   KROGI krogov (nato velja zadnji vzrok); obZdruzeno(zid, stran, ključi, { spor: true }) naj tablo nariše znova in
 //   pokaže obvestilo (brez spor: kos, v katerega je naprava pisala, se je pred zapisom naložil; le izris).
+//   409 lahko našteje tudi kos, ki ni zastarel: v njem je še predmet z id-jem iz zapisa (id je edinstven na tabli); po
+//   vsakem nalaganju in združitvi ostane en predmet na id (kosi.js dvojniki), kos z odstranjeno kopijo se shrani, predmet
+//   iz kosa v kos (poveziPremike) pa gre z izvorom v istem PUT.
 //   423 (neberljiv kos): kos se nikoli ne prepiše, ostane na napravi. 413 zvezek_kos_velik, poln kos že na napravi ali
 //   en sam kos čez mejo telesa: obPolno(zid, stran, k) (zaprta tabla: stran null, 4. argument id strani).
 // - Kopija na napravi: en vnos na umazan kos, ključ »profil:zvezek:stran:kx,ky« (kos, razlicica, osnova, nalozen,
@@ -35,8 +38,8 @@
 // - Brez združevanja (zdruzi: false) in ob 409 pretvorbe: tabla neha pošiljati (spor) in obSporu(zid, stran) naj
 //   različico shrani kot novo stran; koncajSpor, ko to ne uspe.
 import { vrstaZapisi, vrstaBrisi, vrstaVse, prijaviOdprto, NapakaZvezka } from "./shramba.js";
-import { razdeli, razlika, zapisKosa, zapisPredmeta, zdruzi, kljuc, izKljuca } from "./kosi.js";
-import { izZapisa, obseg, pokrijVsebino, cistOb, mejeVsebine, MAX_POTEZ, STRAN_B, PF_KOSI, OB_MAX } from "./poteza.js";
+import { razdeli, razlika, zapisKosa, zapisPredmeta, zdruzi, dvojniki, kljuc, izKljuca } from "./kosi.js";
+import { izZapisa, obseg, pokrijVsebino, cistOb, mejeVsebine, kljucKosa, MAX_POTEZ, STRAN_B, PF_KOSI, OB_MAX } from "./poteza.js";
 import { predmetIzZapisa } from "./evklid.js";
 import { cistJezicek } from "./kazalo.js";
 
@@ -110,20 +113,51 @@ export function izgubi(osnova, vsebina) {
   return false;
 }
 
-// Paketi za PUT: seznam [{ k, kx, ky, razlicica, z (zapisKosa ali null), izgubi? }] → paketi pod meja bajtov in do 64
-// kosov; najprej kosi, ki črnila ne izgubijo, nato spremenjeni z izgubo, na koncu izbrisani (z: null).
+// Premiki predmetov med kosi: predmet (id), ki ga v osnovi enega kosa seznama ni več, v drugem pa je na novo, poveže kosa
+// v skupino (x.skupina = ključ prvega kosa skupine); skupina gre v isti PUT (vPakete), sicer bi strežnik id v novem kosu
+// zavrnil (409: še je v starem), stari kos pa bi brez novega izgubil predmet. osnova(x) → niz kosa ob zadnjem shranjevanju.
+export function poveziPremike(seznam, osnova) {
+  const ids = (v) => new Set((v?.predmeti || []).map((p) => p?.id).filter((id) => typeof id === "string"));
+  const odvzeti = new Map(), dodani = new Map(); // id → kosi
+  for (const x of seznam) {
+    const prej = osnova(x), b = ids(prej && JSON.parse(prej)), z = ids(x.z?.vsebina);
+    for (const id of b) if (!z.has(id)) odvzeti.has(id) ? odvzeti.get(id).push(x) : odvzeti.set(id, [x]);
+    for (const id of z) if (!b.has(id)) dodani.has(id) ? dodani.get(id).push(x) : dodani.set(id, [x]);
+  }
+  const koren = new Map(seznam.map((x) => [x, x]));
+  const najdi = (x) => (koren.get(x) === x ? x : najdi(koren.get(x)));
+  for (const [id, iz] of odvzeti) for (const a of iz) for (const d of dodani.get(id) || []) koren.set(najdi(d), najdi(a));
+  const n = new Map();
+  for (const x of seznam) n.set(najdi(x), (n.get(najdi(x)) || 0) + 1);
+  for (const x of seznam) if (n.get(najdi(x)) > 1) x.skupina = najdi(x).k;
+  return seznam;
+}
+
+// Paketi za PUT: seznam [{ k, kx, ky, razlicica, z (zapisKosa ali null), izgubi?, skupina? }] → paketi pod meja bajtov in
+// do 64 kosov; najprej kosi, ki črnila ne izgubijo, nato spremenjeni z izgubo, na koncu izbrisani (z: null). Kosi iste
+// skupine (poveziPremike) gredo skupaj, na mesto prvega izmed njih.
 export function vPakete(seznam, meja = PAKET_B) {
-  const out = [];
-  let p = [], b = 0;
+  const out = [], enote = [], skupine = new Map();
   for (const x of [...seznam.filter((x) => x.z && !x.izgubi), ...seznam.filter((x) => x.z && x.izgubi), ...seznam.filter((x) => !x.z)]) {
-    const n = (x.z ? bajti(x.z.niz) : 4) + 80;
-    if (p.length && (b + n > meja || p.length >= MAX_V_PAKETU)) (out.push(p), (p = []), (b = 0));
-    p.push(x);
+    if (x.skupina === undefined) enote.push([x]);
+    else if (skupine.has(x.skupina)) skupine.get(x.skupina).push(x);
+    else (skupine.set(x.skupina, [x]), enote.push(skupine.get(x.skupina)));
+  }
+  let p = [], b = 0;
+  for (const e of enote) {
+    const n = e.reduce((v, x) => v + (x.z ? bajti(x.z.niz) : 4) + 80, 0);
+    if (p.length && (b + n > meja || p.length + e.length > MAX_V_PAKETU)) (out.push(p), (p = []), (b = 0));
+    p.push(...e);
     b += n;
   }
   if (p.length) out.push(p);
   return out;
 }
+// Zadržan kos (kosi z izgubo počakajo): skupaj z izgubo počaka vsa njena skupina (premik predmeta ostane cel).
+export const brezIzgube = (seznam) => {
+  const cakajo = new Set(seznam.filter((x) => x.izgubi && x.skupina !== undefined).map((x) => x.skupina));
+  return seznam.filter((x) => !x.izgubi && !cakajo.has(x.skupina));
+};
 const teloKosov = (paket) => paket.map((x) => ({ kx: x.kx, ky: x.ky, razlicica: x.razlicica, vsebina: x.z ? x.z.vsebina : null }));
 const kodaNapake = (e) => (e.body?.taken ? "taken" : e.code || "other");
 
@@ -226,8 +260,10 @@ async function posljiZaprto(pot, vnosi, odhod, p, polno) {
         ostali.delete(v.kos);
       } else seznam.push({ k: v.kos, kx: v.kx, ky: v.ky, razlicica: v.razlicica, z: niz && { vsebina: v.vsebina, niz }, izgubi: izgubi(v.osnova ?? null, v.vsebina) });
     }
-    for (const x of seznam) if (zadrzan && x.izgubi) ostali.delete(x.k); // ostane na napravi
-    for (const paket of vPakete(zadrzan ? seznam.filter((x) => !x.izgubi) : seznam, meja)) {
+    poveziPremike(seznam, (x) => ostali.get(x.k).osnova ?? null);
+    const gredo = zadrzan ? brezIzgube(seznam) : seznam;
+    for (const x of seznam) if (!gredo.includes(x)) ostali.delete(x.k); // ostane na napravi (kosov je malo)
+    for (const paket of vPakete(gredo, meja)) {
       if (!prosta(p)) return;
       try {
         const r = await zahteva(pot, { method: "PUT", body: { pf: PF_KOSI, ...(ob ? { glava: { ob } } : {}), kosi: teloKosov(paket) }, odhod });
@@ -337,8 +373,9 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   }
 
   // Strežnikovi kosi (beri) v pomnilnik: trismerno z osnovo (zOsnovo, po 409) ali unija s tem, kar je že na napravi
-  // (nalaganje: kosa ni bilo v pomnilniku). Sinhrono: razdeli, zdruzi in zamenjaj brez vmesnega čakanja.
-  function vstavi(t, kosi, zOsnovo) {
+  // (nalaganje: kosa ni bilo v pomnilniku). Sinhrono: razdeli, zdruzi in zamenjaj brez vmesnega čakanja. shrani: klic
+  // zunaj shranjevanja (nalozi), odstranjen dvojnik se shrani z zamikom (med shranjevanjem ga pobere naslednji krog).
+  function vstavi(t, kosi, zOsnovo, shrani = false) {
     const lokalni = razdeli(t.stran.poteze, t.stran.predmeti || []);
     const zamenjave = new Map();
     for (const [k, s] of kosi) {
@@ -350,7 +387,16 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       else t.kazalo.delete(k);
     }
     zamenjaj(t.stran, zamenjave, lokalni);
-    return [...kosi.keys()];
+    // dvojniki predmetov (isti predmet, ki sta ga dve napravi premaknili v različna kosa): ostane eden (kosi.js dvojniki),
+    // kos, ki je kopijo izgubil, je umazan in se shrani (izbris na strežniku); lokalni predmeti obdržijo istovetnost
+    const ven = dvojniki(t.stran.predmeti, (k) => t.nalozeni.get(k));
+    if (!ven.size) return [...kosi.keys()];
+    const izgubili = [...ven].map((p) => kljuc(...kljucKosa(p.x, p.y)));
+    const ostanejo = t.stran.predmeti.filter((p) => !ven.has(p));
+    t.stran.predmeti.length = 0;
+    t.stran.predmeti.push(...ostanejo);
+    if (shrani) shraniKasneje(t.zid, t.stran);
+    return [...new Set([...kosi.keys(), ...izgubili])];
   }
 
   // Naloži kose (vidni del, PR 5): kos, ki je že naložen, ostane. Poteze kosa pridejo v stran.poteze (unija s potezami,
@@ -360,7 +406,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     const nove = [...new Set(kljuci)].filter((k) => !t.nalozeni.has(k) && !t.nalaganje.has(k));
     const cakam = kljuci.map((k) => t.nalaganje.get(k)).filter(Boolean);
     if (nove.length) {
-      const p = beri(t.pot, nove).then((kosi) => (lastna(t) ? vstavi(t, kosi, false) : []));
+      const p = beri(t.pot, nove).then((kosi) => (lastna(t) ? vstavi(t, kosi, false, true) : []));
       for (const k of nove) t.nalaganje.set(k, p);
       try {
         await p;
@@ -459,7 +505,8 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     const glava = { ob: cistOb(stran.ob) };
     const jz = cistJezicek(stran.jz) || null;
     if (JSON.stringify(jz) !== t.jz) glava.jz = jz;
-    return { seznam: zadrzan ? seznam.filter((x) => !x.izgubi) : seznam, glava };
+    poveziPremike(seznam, (x) => t.nalozeni.get(x.k)?.niz ?? null);
+    return { seznam: zadrzan ? brezIzgube(seznam) : seznam, glava };
   }
 
   function uspeh(t, paket, r, glava) {

@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { razdeliNaKose as razdeliStreznik } from "../server/zvezek-kosi.js";
 import { odstrani, razdeliNaKose } from "../public/zvezek/poteza.js";
-import { razdeli, zapisPoteze, zapisKosa, razlika, zdruzi, vidniKosi, kljuc, izKljuca } from "../public/zvezek/kosi.js";
+import { razdeli, zapisPoteze, zapisKosa, razlika, zdruzi, dvojniki, vidniKosi, kljuc, izKljuca } from "../public/zvezek/kosi.js";
 
 const poteza = (x, y, o = {}) => ({ o: "pero", b: "modra", d: 0, pts: [[x, y, 0.5], [x + 30, y + 5, 0.6], [x + 60, y - 4, 0.4]], ...o });
 const racun = (id, x, y, vnos = "1+1") => ({ vrsta: "racun", id, x, y, v: 20, vnos, c: 0 });
@@ -191,4 +191,22 @@ test("razveljavi po združitvi: odstrani ne zbriše zadnje poteze, ko poteze ni 
   assert.deepEqual(p, [a, b, c]);
   assert.equal(odstrani(p, b), 1);
   assert.deepEqual(p, [a, c]);
+});
+
+test("dvojniki: en predmet na id; lokalno spremenjen ali samo na napravi zmaga, sicer kopija iz kosa z najvišjo različico", () => {
+  // naprava B je predmet premaknila v 2,0 (kos samo na napravi), A v 1,0 (naložen s strežnika, enak osnovi)
+  const b = racun("p1", 2500, 100), a = racun("p1", 1300, 100), drug = racun("p2", 50, 60);
+  const osnove = new Map([["1,0", { razlicica: 4, niz: zapisKosa({ poteze: [], predmeti: [a] }).niz }], ["0,0", { razlicica: 3, niz: zapisKosa({ poteze: [], predmeti: [drug] }).niz }]]);
+  const osnova = (k) => osnove.get(k);
+  assert.deepEqual([...dvojniki([a, drug, b], osnova)], [a]);
+  // lokalno spremenjen v naloženem kosu (lega ni v osnovi) proti kopiji strežnika
+  osnove.set("2,0", { razlicica: 5, niz: null });
+  assert.deepEqual([...dvojniki([b, a], osnova)], [a]);
+  // obe kopiji enaki osnovi svojega kosa (stanje strežnika z dvojnikom): ostane kopija iz kosa z višjo različico
+  osnove.set("2,0", { razlicica: 5, niz: zapisKosa({ poteze: [], predmeti: [b] }).niz });
+  assert.deepEqual([...dvojniki([b, a], osnova)], [a]);
+  osnove.set("1,0", { razlicica: 6, niz: zapisKosa({ poteze: [], predmeti: [a] }).niz });
+  assert.deepEqual([...dvojniki([b, a], osnova)], [b]);
+  // brez dvojnikov nič
+  assert.equal(dvojniki([a, drug], osnova).size, 0);
 });

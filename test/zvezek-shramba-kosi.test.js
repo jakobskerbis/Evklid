@@ -8,7 +8,8 @@ import assert from "node:assert/strict";
 const poslusalci = {};
 globalThis.addEventListener ||= (t, f) => ((poslusalci[t] ||= []).push(f));
 globalThis.removeEventListener ||= (t, f) => (poslusalci[t] = (poslusalci[t] || []).filter((x) => x !== f));
-const { ustvariShramboKosov, vPakete, PAKET_B } = await import("../public/zvezek/shramba-kosi.js");
+const { ustvariShramboKosov, vPakete, poveziPremike, brezIzgube, beri, PAKET_B } = await import("../public/zvezek/shramba-kosi.js");
+const { naloziVse, poKljucu } = await import("../public/zvezek/kosi-vse.js");
 const { ustvariKoseZvezka, zapriShramboKosov } = await import("../public/zvezek/zvezek-kosi.js");
 const { posljiPredOdjavo } = await import("../public/zvezek/shramba.js");
 const { zapisKosa, kljuc, razdeli } = await import("../public/zvezek/kosi.js");
@@ -77,6 +78,12 @@ function streznik() {
     if (zastareli.length) return odgovor(409, { code: "zvezek_razlicica", razlicica: s.razlicica, kosi: zastareli.map((x) => ({ kx: x.kx, ky: x.ky, razlicica: s.kosi.get(kljuc(x.kx, x.ky))?.razlicica || 0 })) });
     const neb = b.kosi.filter((x) => s.neberljivi.has(kljuc(x.kx, x.ky)));
     if (neb.length) return odgovor(423, { code: "zvezek_kos_neberljiv", kosi: neb.map(({ kx, ky }) => ({ kx, ky })) });
+    // id predmeta je edinstven na tabli (server/zvezek-kosi.js): id iz zapisanega kosa v drugem kosu po zapisu → 409
+    const po = new Map([...s.kosi].map(([k, v]) => [k, v.vsebina]));
+    for (const x of b.kosi) x.vsebina ? po.set(kljuc(x.kx, x.ky), x.vsebina) : po.delete(kljuc(x.kx, x.ky));
+    const drugi = new Set();
+    for (const x of b.kosi) for (const p of x.vsebina?.predmeti || []) for (const [k, v] of po) if (k !== kljuc(x.kx, x.ky) && v.predmeti?.some((q) => q.id === p.id)) drugi.add(k);
+    if (drugi.size) return odgovor(409, { code: "zvezek_razlicica", razlicica: s.razlicica, kosi: [...drugi].map((k) => ({ kx: Number(k.split(",")[0]), ky: Number(k.split(",")[1]), razlicica: s.kosi.get(k)?.razlicica || 0 })) });
     s.razlicica++;
     for (const x of b.kosi) x.vsebina ? s.kosi.set(kljuc(x.kx, x.ky), { razlicica: s.razlicica, vsebina: x.vsebina }) : s.kosi.delete(kljuc(x.kx, x.ky));
     return odgovor(200, { razlicica: s.razlicica, kosi: b.kosi.map((x) => ({ kx: x.kx, ky: x.ky, razlicica: x.vsebina ? s.razlicica : 0 })) });
@@ -263,6 +270,89 @@ test("paketi pod 1 MB, dodani pred izbrisanimi; 413 brez code razdeli paket", as
   await sh.shraniZdaj(1, st);
   assert.equal(s.kosi.get("1,0").vsebina.poteze.length, 8);
   assert.ok(sh.shranjena(7));
+});
+
+test("premik predmeta med kosi: izvor in cilj v istem paketu (skupina), zadržan kos zadrži celo skupino", () => {
+  const z = (n, predmeti = []) => ({ niz: "x".repeat(n), vsebina: { v: 1, poteze: [], predmeti } });
+  const osnove = { a: JSON.stringify({ v: 1, poteze: [], predmeti: [{ id: "p1" }] }) };
+  // a izgubi p1 (izbris), c ga dobi; b in d nista povezana
+  const seznam = poveziPremike([{ k: "a", z: null }, { k: "b", z: z(500_000) }, { k: "c", z: z(500_000, [{ id: "p1" }]) }, { k: "d", z: z(10) }], (x) => osnove[x.k] ?? null);
+  assert.deepEqual(seznam.map((x) => x.skupina), ["a", undefined, "a", undefined]);
+  assert.deepEqual(vPakete(seznam).map((x) => x.map((y) => y.k)), [["b"], ["c", "a", "d"]]);
+  // zadržan kos: izvor (izguba) počaka, z njim tudi cilj; drugi kosi gredo
+  seznam[0].izgubi = true;
+  assert.deepEqual(brezIzgube(seznam).map((x) => x.k), ["b", "d"]);
+});
+
+test("dve napravi premakneta isti predmet v različna kosa: en predmet (zadnji zapis), tudi po ponovnem odprtju in na celi tabli", async () => {
+  const s = streznik();
+  const racun = (x, y = 100, id = "p1") => ({ vrsta: "racun", id, x, y, v: 20, vnos: "1+1", c: 0 });
+  s.razlicica = 2;
+  s.kosi.set("0,0", { razlicica: 2, vsebina: zapisKosa({ poteze: [], predmeti: [racun(1100)] }).vsebina });
+  const naStrezniku = () => [...s.kosi].flatMap(([k, v]) => v.vsebina.predmeti.map((p) => [k, p.id, p.x]));
+  const A = shramba(7), B = shramba(8);
+  const stA = stran(1), stB = stran(1);
+  for (const [n, st] of [[A, stA], [B, stB]]) (await n.sh.odpriTablo(1, st, { kazalo: s.kazalo() }), await n.sh.nalozi(1, ["0,0"]));
+  const pB = stB.predmeti[0];
+  stA.predmeti[0].x = 1300; // A: v kos 1,0
+  await A.sh.shraniZdaj(1, stA);
+  assert.deepEqual(naStrezniku(), [["1,0", "p1", 1300]]);
+  pB.x = 2500; // B: v kos 2,0 (409 za 0,0, nato 409 za 1,0: naloži, odstrani kopijo A, zapiše 2,0 in izbris 1,0)
+  await B.sh.shraniZdaj(1, stB);
+  assert.deepEqual(B.zadnje(), ["saved", null]);
+  assert.deepEqual(stB.predmeti, [pB], "B obdrži svoj predmet (istovetnost)");
+  assert.deepEqual(naStrezniku(), [["2,0", "p1", 2500]]);
+  // ponovno odprtje (nova naprava) in cela tabla (tisk, izvoz): en p1 pri B
+  const C = shramba(9), stC = stran(1);
+  const kljuci = s.kazalo().map(([kx, ky]) => kljuc(kx, ky));
+  await C.sh.odpriTablo(1, stC, { kazalo: s.kazalo() });
+  await C.sh.nalozi(1, kljuci);
+  assert.deepEqual(stC.predmeti.map((p) => [p.id, p.x]), [["p1", 2500]]);
+  const pot = "/api/students/9/zvezek/1/strani/1/kosi";
+  const vse = await naloziVse(stran(1), { kazalo: poKljucu(s.kazalo()), preberi: (k) => beri(pot, k) });
+  assert.deepEqual(vse.stran.predmeti.map((p) => [p.id, p.x]), [["p1", 2500]]);
+  // A (zastarel pomnilnik: p1 v 1,0) naloži kos 2,0: dvojnik se odstrani (zadnji zapis zmaga), strežnik ostane
+  await A.sh.nalozi(1, ["2,0"]);
+  await A.sh.izprazni();
+  assert.deepEqual(stA.predmeti.map((p) => [p.id, p.x]), [["p1", 2500]]);
+  assert.deepEqual(naStrezniku(), [["2,0", "p1", 2500]]);
+  assert.ok(A.sh.shranjena(1));
+});
+
+test("kontrola: isti predmet premaknjen znotraj kosa na obeh napravah ostane en (velja zadnji zapis)", async () => {
+  const s = streznik();
+  s.razlicica = 2;
+  s.kosi.set("0,0", { razlicica: 2, vsebina: zapisKosa({ poteze: [], predmeti: [{ vrsta: "racun", id: "p1", x: 100, y: 100, v: 20, vnos: "1+1", c: 0 }] }).vsebina });
+  const A = shramba(7), B = shramba(8);
+  const stA = stran(1), stB = stran(1);
+  for (const [n, st] of [[A, stA], [B, stB]]) (await n.sh.odpriTablo(1, st, { kazalo: s.kazalo() }), await n.sh.nalozi(1, ["0,0"]));
+  stA.predmeti[0].x = 200;
+  await A.sh.shraniZdaj(1, stA);
+  const pB = stB.predmeti[0];
+  pB.x = 300;
+  await B.sh.shraniZdaj(1, stB);
+  assert.deepEqual(stB.predmeti, [pB]);
+  assert.deepEqual([...s.kosi].flatMap(([k, v]) => v.vsebina.predmeti.map((p) => [k, p.id, p.x])), [["0,0", "p1", 300]]);
+});
+
+test("kontrola: dva različna predmeta, hkrati premaknjena v različna kosa, ostaneta oba", async () => {
+  const s = streznik();
+  const racun = (id, x) => ({ vrsta: "racun", id, x, y: 100, v: 20, vnos: "1+1", c: 0 });
+  s.razlicica = 2;
+  s.kosi.set("0,0", { razlicica: 2, vsebina: zapisKosa({ poteze: [], predmeti: [racun("p1", 1000), racun("p2", 1100)] }).vsebina });
+  const A = shramba(7), B = shramba(8);
+  const stA = stran(1), stB = stran(1);
+  for (const [n, st] of [[A, stA], [B, stB]]) (await n.sh.odpriTablo(1, st, { kazalo: s.kazalo() }), await n.sh.nalozi(1, ["0,0"]));
+  stA.predmeti.find((p) => p.id === "p1").x = 1300;
+  await A.sh.shraniZdaj(1, stA);
+  stB.predmeti.find((p) => p.id === "p2").x = 2500;
+  await B.sh.shraniZdaj(1, stB);
+  assert.deepEqual(B.zadnje(), ["saved", null]);
+  assert.deepEqual([...s.kosi].flatMap(([k, v]) => v.vsebina.predmeti.map((p) => [k, p.id, p.x])).sort(), [["1,0", "p1", 1300], ["2,0", "p2", 2500]]);
+  const C = shramba(9), stC = stran(1);
+  await C.sh.odpriTablo(1, stC, { kazalo: s.kazalo() });
+  await C.sh.nalozi(1, s.kazalo().map(([kx, ky]) => kljuc(kx, ky)));
+  assert.deepEqual(stC.predmeti.map((p) => [p.id, p.x]).sort(), [["p1", 1300], ["p2", 2500]]);
 });
 
 test("kopija na napravi: en vnos na umazan kos z različico; ob »online« gre na strežnik, tudi kopija zaprte table", async () => {

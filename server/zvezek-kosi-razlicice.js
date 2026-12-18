@@ -16,9 +16,9 @@
 // Predogled različice table iz kosov: vsebina = glava, kosi = [{ kx, ky, vsebina, neberljiv? }] (vsi kosi različice).
 
 // ctx: db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice (server/zvezek.js) ter
-// zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa (server/zvezek-kosi.js).
+// zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa, pidKosa (server/zvezek-kosi.js).
 export function razliciceKosov(ctx) {
-  const { db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice, zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa } = ctx;
+  const { db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice, zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa, pidKosa } = ctx;
   if (!db.prepare("PRAGMA table_info(zvezek_razlicice)").all().some((c) => c.name === "glava")) db.exec("ALTER TABLE zvezek_razlicice ADD COLUMN glava INTEGER");
   db.exec(`
     -- Vrstice kosov različice table iz kosov (server/zvezek-kosi-razlicice.js): le kazalci, brez vsebine (vsebina je
@@ -114,7 +114,7 @@ export function razliciceKosov(ctx) {
       const razlicica = zdaj.razlicica + 1;
       if (novi) {
         for (const z of db.prepare("SELECT kx, ky FROM zvezek_kosi WHERE stran_id = ? AND zive = 1").all(zdaj.id)) umakniZiv(zdaj.id, z.kx, z.ky);
-        for (const x of novi) vstaviKos.run(zdaj.id, s.id, x.kx, x.ky, razlicica, seal(x.json), x.json.length, ...(okvirKosa(x) || [null, null, null, null]), x.poteze.length);
+        for (const x of novi) vstaviKos.run(zdaj.id, s.id, x.kx, x.ky, razlicica, seal(x.json), x.json.length, ...(okvirKosa(x) || [null, null, null, null]), x.poteze.length, pidKosa(x.predmeti));
       } else {
         // vrstice različice, ki so še žive, ostanejo (ista vrstica, nova različica kosa); druge žive gredo
         db.prepare("UPDATE zvezek_kosi SET razlicica = ? WHERE stran_id = ? AND zive = 1 AND id IN (SELECT kos_id FROM zvezek_razlicice_kosi WHERE razlicica_id = ?)").run(razlicica, zdaj.id, v.id);

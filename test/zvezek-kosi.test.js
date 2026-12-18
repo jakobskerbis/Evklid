@@ -322,6 +322,50 @@ test("indeks za CASCADE, predmet na robu kosa (1199,96), telo čez 1 MB: 413 bre
   });
 });
 
+test("id predmeta je edinstven na tabli: zapis, po katerem bi bil v dveh kosih, dobi 409 z drugimi kosi; nič zapisano", async () => {
+  // dve napravi premakneta isti predmet v različna kosa (zunanji pregled): brez preverjanja bi bil na tabli dvakrat
+  const kljuc = crypto.randomBytes(32).toString("base64");
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_DATA_KEY: kljuc }, async ({ c, tabla, db }) => {
+    const { st, sp } = await tabla();
+    const racun = (x, y = 100, id = "racunpremik1") => ({ vrsta: "racun", id, x, y, v: 20, vnos: "1+1", c: 0 });
+    const zivi = () => db.prepare("SELECT kx, ky, razlicica, vsebina, pid FROM zvezek_kosi WHERE stran_id = ? AND zive = 1 ORDER BY ky, kx").all(st.id);
+    assert.equal((await zapisi(c, sp, { kosi: [], pretvori: 1 })).status, 200);
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 0, 0, [], [racun(1100)])] })).status, 200);
+    // naprava A: premik v kos 1,0, stari kos v istem zapisu: dovoljeno
+    let r = await zapisi(c, sp, { kosi: [kos(1, 0, 0, [], [racun(1300)]), kos(0, 0, 3, null)] });
+    assert.deepEqual([r.status, r.body.razlicica], [200, 4], JSON.stringify(r.body));
+    const prej = zivi();
+    // naprava B (kos 0,0 je že združila): isti predmet v kos 2,0 → 409 s kosom 1,0, nič zapisano
+    r = await zapisi(c, sp, { kosi: [kos(2, 0, 0, [], [racun(2500)])] });
+    assert.deepEqual([r.status, r.body.code, r.body.razlicica, r.body.kosi], [409, "zvezek_razlicica", 4, [{ kx: 1, ky: 0, razlicica: 4 }]]);
+    // kos 1,0 je v zapisu, a predmet ostane v njem: 409 z obema kosoma
+    r = await zapisi(c, sp, { kosi: [kos(2, 0, 0, [], [racun(2500)]), kos(1, 0, 4, [poteza(1250, 10)], [racun(1300)])] });
+    assert.deepEqual([r.status, r.body.kosi], [409, [{ kx: 1, ky: 0, razlicica: 4 }, { kx: 2, ky: 0, razlicica: 0 }]]);
+    assert.deepEqual(zivi(), prej, "nič zapisano");
+    // pid: oznaka ključa in zgoščen id (id je le v šifrirani vsebini)
+    assert.equal(prej.length, 1);
+    assert.match(prej[0].vsebina, /^enc1:/);
+    assert.match(prej[0].pid, /^[^:]+:[\w-]{16}$/);
+    assert.ok(!prej[0].pid.includes("racunpremik1"));
+    // kos brez pid (zapisan pred tem stolpcem) ali z oznako drugega ključa: odpre se in pid se zapiše znova
+    for (const star of [null, "drug:xxxxxxxxxxxxxxxx"]) {
+      db.prepare("UPDATE zvezek_kosi SET pid = ? WHERE stran_id = ?").run(star, st.id);
+      r = await zapisi(c, sp, { kosi: [kos(2, 0, 0, [], [racun(2500)])] });
+      assert.deepEqual([r.status, r.body.kosi], [409, [{ kx: 1, ky: 0, razlicica: 4 }]]);
+      assert.equal(zivi()[0].pid, prej[0].pid);
+    }
+    // podvojena stran ima iste oznake (kopiraj kopira pid)
+    const d = (await c(`${sp}/kopiraj`, { method: "POST", body: {} })).body.stran;
+    assert.equal(db.prepare("SELECT pid FROM zvezek_kosi WHERE stran_id = ? AND zive = 1").get(d.id).pid, prej[0].pid);
+    // drug predmet z drugim id-jem in premik z izbrisom kopije v istem zapisu: dovoljeno, na tabli en predmet z id-jem
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 1, 0, [], [racun(100, 1300, "drugracun2")])] })).status, 200);
+    r = await zapisi(c, sp, { kosi: [kos(2, 0, 0, [], [racun(2500)]), kos(1, 0, 4, null)] });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const vsi = (await c(`${sp}/kosi?k=0,0;1,0;2,0;0,1`)).body.kosi.flatMap((k) => k.vsebina?.predmeti || []);
+    assert.deepEqual(vsi.map((p) => [p.id, p.x]), [["racunpremik1", 2500], ["drugracun2", 100]]);
+  });
+});
+
 test("neberljiva tabla v enem zapisu: pretvori se kot prazna (kot prej zapis cele strani), šifrirani zapis ostane kot različica", async () => {
   const kljuc = crypto.randomBytes(32).toString("base64");
   await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_DATA_KEY: kljuc }, async ({ c, pot, tabla, db }) => {

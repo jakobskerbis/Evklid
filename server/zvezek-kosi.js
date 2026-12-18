@@ -6,7 +6,8 @@
 //       → { razlicica, kosi: [{ kx, ky, razlicica, vsebina | null, neberljiv? }] } (kos, ki ga ni: razlicica 0, vsebina null)
 //   PUT /api/students/:id/zvezek/:zid/strani/:sid/kosi
 //       { pf: 4, glava?: { ob?, jz? }, kosi: [{ kx, ky, razlicica, vsebina | null }], pretvori?: razlicica strani }
-//       → { razlicica, kosi: [{ kx, ky, razlicica }] } ali 409 { code: "zvezek_razlicica", razlicica, kosi: [zastareli] }
+//       → { razlicica, kosi: [{ kx, ky, razlicica }] } ali 409 { code: "zvezek_razlicica", razlicica, kosi: [zastareli ali
+//       drugi kosi z id-jem predmeta iz zapisa] }
 //       ali 423 { code: "zvezek_kos_neberljiv", kosi: [neberljivi] }
 //
 // Stran (zvezek_strani) table iz kosov ima kosi = 1, njena vsebina je glava { v: 1, ob, poteze: [], predmeti: [], jz?,
@@ -27,7 +28,14 @@
 // shrani kot različica (kot pred vrnitvijo). Pred zapisom se po pravilih različic (15 min, pred brisanjem) trenutno
 // stanje shrani kot različica table iz kosov; vrstica kosa, na katero kaže različica, se ne prepiše (zive = 0, glej
 // server/zvezek-kosi-razlicice.js: različice, predogled in vrnitev).
-import { seal, unseal } from "./varnost/crypto-polje.js";
+// Id živega predmeta je edinstven na tabli (med živimi kosi): zapis, po katerem bi bil isti id v dveh kosih (predmet, ki
+// sta ga dve napravi premaknili v različna kosa), dobi 409 zvezek_razlicica z drugimi kosi s tem id-jem (odjemalec jih
+// naloži in združi; shramba-kosi.js odstrani dvojnik). Da zapisu ni treba odpirati vseh kosov table, ima vrstica kosa
+// stolpec pid: »<id ključa>:<oznake>«, oznaka je zgoščen id predmeta (sha256 slepega indeksa, HMAC s ključem podatkov;
+// id ni v bazi kot besedilo). NULL ali oznaka drugega ključa (menjava ključa): kos se ob prvem preverjanju odpre in pid
+// izračuna znova.
+import crypto from "node:crypto";
+import { seal, unseal, blindIndex, currentKeyId } from "./varnost/crypto-polje.js";
 import { KOS, OB_MAX, PF_KOSI, ZACETNI_OB, kljucKosa } from "../public/zvezek/poteza.js";
 import { razliciceKosov } from "./zvezek-kosi-razlicice.js";
 
@@ -83,6 +91,11 @@ export function razdeliNaKose({ poteze = [], predmeti = [] }) {
   return kosi;
 }
 
+// pid kosa (glej zgoraj): oznake id-jev predmetov z oznako trenutnega ključa ("" brez predmetov)
+const oznakaKljuca = () => `${currentKeyId() ?? "-"}:`;
+export const oznakaPredmeta = (id) => crypto.createHash("sha256").update(blindIndex(`evklid-zvezek-predmet|${id}`)).digest("base64url").slice(0, 16);
+export const pidKosa = (predmeti = []) => oznakaKljuca() + predmeti.filter((p) => typeof p?.id === "string").map((p) => oznakaPredmeta(p.id)).join(",");
+
 // ctx: pomočniki iz server/zvezek.js (brez krožnega uvoza): db, transakcija, svojaStran, poraba, meje, cistaVsebina,
 // cistOb, cistJezicek, shraniRazlicico, urediRazlicice, dotakni.
 export function mountKosi(r, ctx) {
@@ -107,13 +120,16 @@ export function mountKosi(r, ctx) {
       by1 INTEGER,
       n INTEGER NOT NULL DEFAULT 0,
       zive INTEGER NOT NULL DEFAULT 1,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      pid TEXT
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_zvezek_kosi_zivi ON zvezek_kosi(stran_id, kx, ky) WHERE zive = 1;
     CREATE INDEX IF NOT EXISTS idx_zvezek_kosi_student ON zvezek_kosi(student_id);
     -- delni indeks zgoraj (WHERE zive = 1) ne služi CASCADE ob izbrisu strani (ta išče vse kose strani)
     CREATE INDEX IF NOT EXISTS idx_zvezek_kosi_stran ON zvezek_kosi(stran_id);
   `);
+  // pid (oznake id-jev predmetov) je prišel pozneje: stari kosi imajo NULL (izračuna se ob prvem preverjanju)
+  if (!db.prepare("PRAGMA table_info(zvezek_kosi)").all().some((c) => c.name === "pid")) db.exec("ALTER TABLE zvezek_kosi ADD COLUMN pid TEXT");
 
   const zivi = (stranId) => db.prepare("SELECT kx, ky, razlicica, velikost, bx0, by0, bx1, by1, n FROM zvezek_kosi WHERE stran_id = ? AND zive = 1 ORDER BY ky, kx").all(stranId);
   const glavaStrani = (st) => {
@@ -135,11 +151,34 @@ export function mountKosi(r, ctx) {
   };
   const zapisGlave = (ob, jz) => JSON.stringify({ v: 1, ob, poteze: [], predmeti: [], ...(jz ? { jz } : {}), kosi: 1 });
   const vsotaKosov = (stranId) => db.prepare("SELECT COALESCE(SUM(velikost), 0) AS b FROM zvezek_kosi WHERE stran_id = ? AND zive = 1").get(stranId).b;
-  const vstaviKos = db.prepare("INSERT INTO zvezek_kosi (stran_id, student_id, kx, ky, razlicica, vsebina, velikost, bx0, by0, bx1, by1, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+  // zadnji parameter: pid (pidKosa)
+  const vstaviKos = db.prepare("INSERT INTO zvezek_kosi (stran_id, student_id, kx, ky, razlicica, vsebina, velikost, bx0, by0, bx1, by1, n, pid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
   const posodobi = (res, napaka) => res.status(400).json({ error: napaka || "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
   const slabo = (res, code) => res.status(400).json({ error: "Stran ni v pravilni obliki.", ...(code ? { code } : {}) });
   // različice table iz kosov (posnetek, arhiv, predogled, vrnitev)
-  const rk = razliciceKosov({ db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice, zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa });
+  const rk = razliciceKosov({ db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice, zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa, pidKosa });
+
+  // Živi kosi strani s predmetom z eno od oznak (Set oznakePredmeta), razen kosov v izpusti (Set ključev): Map oznaka →
+  // ključi kosov. Bere le stolpec pid; kos brez pid ali s pid drugega ključa se odpre (in pid zapiše), neberljiv preskoči.
+  const kosiZOznakami = (stranId, oznake, izpusti) => {
+    const out = new Map();
+    if (!oznake.size) return out;
+    const zKljucem = oznakaKljuca();
+    const vrstice = db.prepare("SELECT id, kx, ky, pid FROM zvezek_kosi WHERE stran_id = ? AND zive = 1 AND (pid IS NULL OR pid <> ?)").all(stranId, zKljucem);
+    for (const v of vrstice) {
+      const k = kljuc(v.kx, v.ky);
+      if (izpusti.has(k)) continue;
+      let pid = v.pid;
+      if (!pid || !pid.startsWith(zKljucem)) {
+        const vs = odpriKos(db.prepare("SELECT vsebina FROM zvezek_kosi WHERE id = ?").get(v.id).vsebina);
+        if (!vs) continue;
+        pid = pidKosa(vs.predmeti);
+        db.prepare("UPDATE zvezek_kosi SET pid = ? WHERE id = ?").run(pid, v.id);
+      }
+      for (const o of pid.slice(zKljucem.length).split(",")) if (oznake.has(o)) out.has(o) ? out.get(o).push(k) : out.set(o, [k]);
+    }
+    return out;
+  };
 
   // Kazalo kosov strani za odprtje zvezka (server/zvezek.js stranJson): { kosi: [[kx, ky, razlicica, velikost, bx0, by0, bx1, by1, n]] }
   const kazalo = (st) => ({ kosi: zivi(st.id).map((k) => [k.kx, k.ky, k.razlicica, k.velikost, k.bx0, k.by0, k.bx1, k.by1, k.n]) });
@@ -148,8 +187,8 @@ export function mountKosi(r, ctx) {
   // (nova stran ima različico 1); velikost = glava nove strani + kosi.
   const kopiraj = (stariId, noviId) => {
     db.prepare(
-      `INSERT INTO zvezek_kosi (stran_id, student_id, kx, ky, razlicica, vsebina, velikost, bx0, by0, bx1, by1, n)
-       SELECT ?, student_id, kx, ky, 1, vsebina, velikost, bx0, by0, bx1, by1, n FROM zvezek_kosi WHERE stran_id = ? AND zive = 1`,
+      `INSERT INTO zvezek_kosi (stran_id, student_id, kx, ky, razlicica, vsebina, velikost, bx0, by0, bx1, by1, n, pid)
+       SELECT ?, student_id, kx, ky, 1, vsebina, velikost, bx0, by0, bx1, by1, n, pid FROM zvezek_kosi WHERE stran_id = ? AND zive = 1`,
     ).run(noviId, stariId);
     const nova = db.prepare("SELECT vsebina FROM zvezek_strani WHERE id = ?").get(noviId);
     const glava = unseal(nova.vsebina, "") || "";
@@ -232,7 +271,7 @@ export function mountKosi(r, ctx) {
         return res.status(400).json({ error: "Poteza ali predmet ni v svojem kosu.", code: "zvezek_kos_kljuc" });
       const json = poteze.length || predmeti.length ? JSON.stringify({ v: 1, poteze, predmeti }) : null;
       if (json && json.length > stranB) return res.status(413).json({ error: "Ta del table je poln. Piši zraven, kjer je še prostor.", code: "zvezek_kos_velik", kx: k.kx, ky: k.ky });
-      zapisi.push({ kx: k.kx, ky: k.ky, pricakovana: k.razlicica, json, okvir: json && okvirKosa({ poteze, predmeti }), n: poteze.length });
+      zapisi.push({ kx: k.kx, ky: k.ky, pricakovana: k.razlicica, json, okvir: json && okvirKosa({ poteze, predmeti }), n: poteze.length, predmeti });
     }
 
     let rezultat;
@@ -256,9 +295,28 @@ export function mountKosi(r, ctx) {
         const novi = new Map();
         if (pretvorba) {
           const cela = glavaStrani(st) || {}; // neberljiva: prazna (zapis ostane kot različica)
-          for (const [kk, x] of razdeliNaKose(cela)) novi.set(kk, { kx: x.kx, ky: x.ky, json: JSON.stringify({ v: 1, poteze: x.poteze, predmeti: x.predmeti }), okvir: okvirKosa(x), n: x.poteze.length });
+          for (const [kk, x] of razdeliNaKose(cela)) novi.set(kk, { kx: x.kx, ky: x.ky, json: JSON.stringify({ v: 1, poteze: x.poteze, predmeti: x.predmeti }), okvir: okvirKosa(x), n: x.poteze.length, predmeti: x.predmeti });
         }
         for (const z of zapisi) novi.set(kljuc(z.kx, z.ky), z);
+
+        // id predmeta v zapisanem kosu ne sme ostati v drugem kosu table (živem zunaj zapisa ali zapisanem z njim):
+        // 409 z drugimi kosi (odjemalec jih naloži in odstrani dvojnik), nič se ne zapiše
+        const kjeId = new Map(); // id → ključi kosov po zapisu (novi)
+        for (const [kk, x] of novi) for (const p of x.predmeti || []) kjeId.has(p.id) ? kjeId.get(p.id).push(kk) : kjeId.set(p.id, [kk]);
+        const oznake = new Map(zapisi.flatMap((z) => (z.predmeti || []).map((p) => [p.id, oznakaPredmeta(p.id)])));
+        const zunaj = kosiZOznakami(st.id, new Set(oznake.values()), new Set(novi.keys()));
+        const drugi = new Set();
+        for (const z of zapisi) {
+          const kk = kljuc(z.kx, z.ky);
+          for (const p of z.predmeti || []) for (const d of [...kjeId.get(p.id), ...(zunaj.get(oznake.get(p.id)) || [])]) if (d !== kk) drugi.add(d);
+        }
+        if (drugi.size) {
+          const kosi = [...drugi].map((kk) => {
+            const [kx, ky] = kk.split(",").map(Number);
+            return { kx, ky, razlicica: zdaj.get(kk)?.razlicica || 0 };
+          });
+          return { status: 409, body: { error: "Tabla je bila medtem spremenjena drugje.", code: "zvezek_razlicica", razlicica: st.razlicica, kosi } };
+        }
 
         // velikost table: glava + živi kosi (nespremenjeni + novi)
         const glava = zapisGlave(ob, jz);
@@ -279,7 +337,7 @@ export function mountKosi(r, ctx) {
         for (const x of novi.values()) {
           // stari živi kos: v arhiv, če nanj kaže različica, sicer izbrisan
           if (rk.umakniZiv(st.id, x.kx, x.ky)) arhiv = true;
-          if (x.json) vstaviKos.run(st.id, o.s.id, x.kx, x.ky, razlicica, seal(x.json), x.json.length, ...(x.okvir || [null, null, null, null]), x.n);
+          if (x.json) vstaviKos.run(st.id, o.s.id, x.kx, x.ky, razlicica, seal(x.json), x.json.length, ...(x.okvir || [null, null, null, null]), x.n, pidKosa(x.predmeti));
           if (zapisi.some((z) => z.kx === x.kx && z.ky === x.ky) || pretvorba) odgovor.push({ kx: x.kx, ky: x.ky, razlicica: x.json ? razlicica : 0 });
         }
         // arhiv šteje v prostor različic (⅓): meja šele zdaj, ko so stari kosi v arhivu

@@ -176,6 +176,38 @@ export function zdruzi(streznik, osnova, lokalno, { meje = CELA_TABLA } = {}) {
   return { poteze, predmeti, osnova: osnovaS };
 }
 
+// --- dvojniki predmetov na tabli ---
+// Id živega predmeta je edinstven na tabli (strežnik zavrne zapis, po katerem bi bil v dveh kosih: 409 z drugim kosom).
+// Dvojnik nastane, ko sta dve napravi isti predmet premaknili v različna kosa: po nalaganju ali združitvi je v pomnilniku
+// dvakrat. Vrne Set predmetov, ki naj gredo iz strani (en predmet na id ostane): ostane kopija, ki je na tej napravi
+// spremenjena glede na osnovo svojega kosa ali je samo na napravi (lokalno zmaga, kot v zdruzi; med več takimi prva);
+// sicer kopija strežnika iz kosa z najvišjo različico (zadnji zapis). osnova(k) → { razlicica, niz } naloženega kosa ali
+// undefined (kos ni naložen: predmet je samo na napravi). Kos, ki kopijo izgubi, je s tem umazan (izbris gre na strežnik).
+export function dvojniki(predmeti, osnova, { meje = CELA_TABLA } = {}) {
+  const poId = new Map();
+  for (const p of predmeti || []) if (typeof p?.id === "string") poId.has(p.id) ? poId.get(p.id).push(p) : poId.set(p.id, [p]);
+  const ven = new Set();
+  const nizi = new Map(); // ključ kosa → Set nizov predmetov osnove
+  const vOsnovi = (k) => {
+    if (!nizi.has(k)) {
+      const n = osnova(k)?.niz;
+      nizi.set(k, new Set(n ? JSON.parse(n).predmeti.map((x) => JSON.stringify(x)) : []));
+    }
+    return nizi.get(k);
+  };
+  for (const kopije of poId.values()) {
+    if (kopije.length < 2) continue;
+    const o = kopije.map((p) => {
+      const k = kljuc(...kljucKosa(p.x, p.y));
+      const niz = zapisPredmeta(p, meje)?.niz;
+      return { p, lokalna: !osnova(k) || !niz || !vOsnovi(k).has(niz), razlicica: osnova(k)?.razlicica || 0 };
+    });
+    const obdrzi = o.find((x) => x.lokalna) || o.reduce((a, b) => (b.razlicica > a.razlicica ? b : a));
+    for (const x of o) if (x !== obdrzi) ven.add(x.p);
+  }
+  return ven;
+}
+
 // --- vidni kosi ---
 // Kosi za nalaganje: kazalo [[kx, ky, razlicica, velikost, bx0, by0, bx1, by1, n]] (server/zvezek-kosi.js kazalo),
 // okno [x0, y0, x1, y1] v točkah strani. Najprej vidni (okvir črnila seka okno, razširjeno za rob; tako pride zraven

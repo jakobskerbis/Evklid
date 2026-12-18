@@ -3,7 +3,7 @@
 // test/zvezek-tisk.test.js, test/zvezek-prepis-ai.test.js; v brskalniku test/zvezek-kosi-vse-brskalnik.test.js.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { izberiKose, naloziVse, sestavi, vsebinaRazlicice, okvirjiNenalozenih, steviloVidnih, NAJ_SLICICA, poKljucu } from "../public/zvezek/kosi-vse.js";
+import { izberiKose, naloziVse, sestavi, enPoId, vsebinaRazlicice, okvirjiNenalozenih, steviloVidnih, NAJ_SLICICA, poKljucu } from "../public/zvezek/kosi-vse.js";
 import { razdeli, kljuc, zdruzi } from "../public/zvezek/kosi.js";
 import { izZapisa, okvirCrnila, KOS } from "../public/zvezek/poteza.js";
 import { tablaKosov, gostota, SIR, VIS, NALOZENI } from "./zvezek-kosi-pomoc.js";
@@ -120,4 +120,20 @@ test("naloziVse: neberljivi kosi (prebrani in naloženi) se preštejejo; brez lo
   const hitro = sestavi({ ...f.st, poteze: [], predmeti: [] }, ["3,3"], { prebrani: new Map([["3,3", s]]) });
   assert.deepEqual(hitro.poteze, zdruzi(s, null, undefined).poteze);
   assert.deepEqual(vsebinaRazlicice({ vsebina: { v: 1 }, kosi: [{ kx: 0, ky: 0, vsebina: { v: 1, poteze: [], predmeti: [] }, neberljiv: 1 }] }).neberljivih, 1);
+});
+
+test("cela tabla: predmet z istim id-jem v kosu iz pomnilnika in v prebranem kosu se natisne enkrat (kopija iz pomnilnika)", () => {
+  // zastarel strežnik: predmet p1 je v pomnilniku v kosu 0,0 (premaknjen tu), v prebranem kosu 3,0 pa še star
+  const f = tablaKosov();
+  const tu = { vrsta: "racun", id: "p1", x: 300, y: 300, v: 20, vnos: "1+1", c: 0 };
+  f.st.predmeti.push(tu);
+  const k3 = f.streznik.get("3,0");
+  const prebrani = new Map([["3,0", { ...k3, vsebina: { ...k3.vsebina, predmeti: [{ ...tu, x: 3700 }] } }]]);
+  const st = sestavi(f.st, ["0,0", "3,0"], { nalozen: f.nalozen, prebrani });
+  assert.deepEqual(st.predmeti, [tu]);
+  assert.equal(st.predmeti[0], tu, "istovetnost predmeta iz pomnilnika");
+  // predogled različice z dvojnikom: enkrat
+  const r = vsebinaRazlicice({ vsebina: { v: 1, poteze: [], predmeti: [] }, kosi: [{ kx: 0, ky: 0, vsebina: { predmeti: [tu] } }, { kx: 3, ky: 0, vsebina: { predmeti: [{ ...tu, x: 3700 }] } }] });
+  assert.deepEqual(r.predmeti, [tu]);
+  assert.deepEqual(enPoId([{ id: "a", n: 1 }, { n: 2 }, { id: "a", n: 3 }]), [{ id: "a", n: 1 }, { n: 2 }]);
 });

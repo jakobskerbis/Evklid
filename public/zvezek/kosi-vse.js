@@ -77,7 +77,15 @@ export function sestavi(st, izbrani, { nalozen = () => false, prebrani = new Map
   for (const s of st.poteze) if (vzemi.has(s)) poteze.push(s);
   for (const p of st.predmeti || []) if (vzemi.has(p)) predmeti.push(p);
   for (const d of dodatne) (poteze.push(...d.poteze), predmeti.push(...d.predmeti));
-  return { ...st, poteze, predmeti };
+  return { ...st, poteze, predmeti: enPoId(predmeti, new Set(st.predmeti || [])) };
+}
+
+// En predmet na id (strežnik z zastarelim stanjem ali kopija kosa iz posnetka ne natisne predmeta dvakrat): ostane
+// predmet iz zivi (stran v urejevalniku), sicer prvi.
+export function enPoId(predmeti, zivi = new Set()) {
+  const izbran = new Map();
+  for (const p of predmeti) if (typeof p?.id === "string" && (!izbran.has(p.id) || (!zivi.has(izbran.get(p.id)) && zivi.has(p)))) izbran.set(p.id, p);
+  return predmeti.filter((p) => typeof p?.id !== "string" || izbran.get(p.id) === p);
 }
 
 // Cela tabla (ali budget najgostejših kosov). o: kazalo (Map), nalozen(k), neberljiv(k) (naložen kos, ki ga strežnik ni
@@ -120,5 +128,5 @@ export function vsebinaRazlicice(r) {
   const vs = r?.vsebina;
   if (!Array.isArray(r?.kosi)) return vs;
   const neberljivih = r.kosi.filter((k) => k.neberljiv).length;
-  return { ...vs, ...(neberljivih ? { neberljivih } : {}), poteze: [...(vs?.poteze || []), ...r.kosi.flatMap((k) => k.vsebina?.poteze || [])], predmeti: [...(vs?.predmeti || []), ...r.kosi.flatMap((k) => k.vsebina?.predmeti || [])] };
+  return { ...vs, ...(neberljivih ? { neberljivih } : {}), poteze: [...(vs?.poteze || []), ...r.kosi.flatMap((k) => k.vsebina?.poteze || [])], predmeti: enPoId([...(vs?.predmeti || []), ...r.kosi.flatMap((k) => k.vsebina?.predmeti || [])]) };
 }
