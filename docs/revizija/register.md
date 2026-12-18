@@ -460,5 +460,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 18. 12. 2026: AUDIT-231 dopolnitev V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (#1559 squash `682ac338`, nit Zvezka, j kartica; v živo ob nočni objavi).
 - 18. 12. 2026: AUDIT-246 NOVO → POTRJENO (P2, ChatGPT na #934: poročilo pilota šteje med odpadle tudi člane brez polnega okna za drugi preizkus zaradi konca pilota 31. 1. 2027; preverjeno na `c13e5353`). Glava »Naslednji prosti ID« 246 → 247.
 - 18. 12. 2026: AUDIT-246 POTRJENO → ODOBRENO (j kartica »Popravi« 18.48 UTC) → V IZVEDBI (#1564: kategorija »okno skrajšano ali zaprto zaradi konca pilota«, skupno prikrivanje; nit pilota soglaša).
-
 - 18. 12. 2026: AUDIT-247 POTRJENO (P3, natančni »končali prvega«/»končali oba« izdajo vsoto trojice osipa; iz pregleda zasebnosti PR #1564; lastnik nit pilota). #1564 vrnil pravilo za ničlo na prvo različico (dogovor z nitjo pilota). Glava »Naslednji prosti ID« 247 → 248.
