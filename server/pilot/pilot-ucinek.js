@@ -27,8 +27,8 @@
 // začetkom drugega preizkusa), in tiste, ki jih ni; skupina šele od praga kandidatov. Poročilo šteje še povabljene (člane
 // pilota), začete, končane, pare in odpadle (prvi končan, drugega ni končal v ODPAD_DAYS dneh po odprtju). Kdor celega
 // okna (odprtje + ODPAD_DAYS) ni imel pred koncem članstva (konec pilota, accounts/pilot-meja.js pilotEndMs), ni odpadel:
-// do konca še lahko konča, potem je v »okno skrajšano ali zaprto zaradi konca pilota« (cutByEnd, AUDIT-246). Učenec šole
-// s pilotno licenco je član do konca licence, ne pilota (pilot-naloge.js pilotMember), zato zanj velja staro pravilo.
+// do konca še lahko konča, potem je v »okno skrajšano ali zaprto zaradi konca članstva« (cutByEnd, AUDIT-246). Učenec, ki
+// je član samo prek šole s pilotno licenco (pilot-naloge.js pilotMember), je član do konca licence, ne pilota (accessEndMs).
 //
 // Plačilo: enkrat, 14 dni po začetku pilota; »Ali bi plačal?« (Da / Mogoče / Ne / Raje ne povem) in pri Da ali Mogoče
 // še »Koliko na mesec?« (razponi v evrih ali Raje ne povem). Brez XP.
@@ -257,10 +257,11 @@ export const practicedSlots = (db, sid, from, to, opts) => {
 
 // Konec članstva v pilotu (ms) za okno drugega preizkusa (AUDIT-246). null = brez meje: šolska pilotna licenca učenca
 // velja še ob zaprtju okna (staro pravilo). Član prek računa (pilot-naloge.js pilotMember) ob koncu prvega preizkusa:
-// konec pilota. Član samo prek šole: konec licence (zadnji dan vključno, UTC, kot activeLicence). Če je licenca ob
-// zaprtju še veljala, učenec pa ni več na mestu, čas izstopa ni znan: zaprtja ne pripišemo osipu (meja = konec prvega
-// preizkusa). Dopolnitev ChatGPT na #1564 (iztek šolske licence pred ali med oknom). Meja: izbrisa iz razreda baza ne
-// hrani (class_members), zato tak učenec šteje po koncu pilota.
+// konec pilota. Član samo prek šole: konec licence (zadnji dan vključno, UTC, kot activeLicence), ki je veljala ob koncu
+// prvega preizkusa (podaljšanje z novo licenco pred zaprtjem okna se ne sešteje: meja je lahko prezgodnja, osip ne). Če je
+// licenca ob zaprtju še veljala, učenec pa ni več pilotni član (npr. šola ima zdaj drugo licenco), čas izstopa ni znan: do
+// zaprtja čaka, potem ni osip. Dopolnitev ChatGPT na #1564 (iztek šolske licence pred ali med oknom). Meja: izbrisa iz
+// razreda in izgube mesta baza ne hrani (class_members), zato tak učenec šteje po koncu pilota.
 const pilotSchool = (db, sid, at) => {
   try {
     const a = schoolAccess(db, sid, at);
@@ -278,11 +279,11 @@ const pilotAccountAt = (db, sid, at) => {
 };
 const accessEndMs = (db, sid, finished, closes) => {
   if (pilotSchool(db, sid, closes)) return null;
-  const pilot = pilotEndMs();
   const start = pilotSchool(db, sid, finished);
-  if (!start || pilotAccountAt(db, sid, finished)) return pilot;
+  if (!start || pilotAccountAt(db, sid, finished)) return pilotEndMs();
   const lic = Date.parse(`${start.validUntil}T00:00:00Z`) + 86400000;
-  return Math.min(pilot, lic < closes.getTime() ? lic : finished.getTime());
+  // Šolska pot pilotMember nima konca pilota, zato samo licenca. Neznan izstop: do zaprtja »čaka«, nato ni osip.
+  return lic <= closes.getTime() ? lic : closes.getTime() - 1;
 };
 
 // Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom

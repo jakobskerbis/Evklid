@@ -2,7 +2,7 @@
 // člana, ki zaradi konca pilota (EVKLID_PILOT_DO, server/accounts/pilot-meja.js pilotEndMs) ni imel celega okna za
 // drugi preizkus (odprtje + ODPAD_DAYS). Takšen je do konca pilota »še lahko konča«, po koncu »okno skrajšano ali zaprto
 // zaradi konca članstva« (cutByEnd). Učenec šole s pilotno licenco ima dostop do konca licence, ne do konca pilota
-// (server/pilot/pilot-naloge.js pilotMember → schoolAccess), zato zanj velja staro pravilo. Vse tri skupine so v korakih
+// (server/pilot/pilot-naloge.js pilotMember → schoolAccess): meja okna je konec licence. Vse tri skupine so v korakih
 // po minGroup; če je katera pod pragom, sta skriti tudi drugi (»≥ prag«).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -185,5 +185,48 @@ test("AUDIT-246: iztek šolske licence pred ali med oknom ni osip; licenca do za
     );
     db.prepare("UPDATE students SET parent_id = ? WHERE id = ?").run(par, both.id);
     assert.deepEqual(one(at("2027-01-26T09:00:00Z")), ["2+", 0, "2+"]);
+  });
+});
+
+// Pregled dopolnitve: licenca, ki se izteče točno ob zaprtju okna, je celo okno (odpadel); šolska pot nima konca pilota;
+// neznan izstop (pilotna licenca velja, članstva ob zaprtju ni) do zaprtja čaka, potem ni osip.
+test("AUDIT-246: meja licence točno ob zaprtju, licenca po koncu pilota, neznan izstop", () => {
+  withDb(({ db, student, row }) => {
+    const school = (code, validUntil, seats = 30) => {
+      const sch = Number(db.prepare("INSERT INTO schools (name, invite_code) VALUES (?, ?)").run(`Šola ${code}`, code).lastInsertRowid);
+      db.prepare("INSERT INTO school_licences (school_id, plan, seats, valid_from, valid_until) VALUES (?, 'pilot', ?, '2026-01-01', ?)").run(sch, seats, validUntil);
+      return { sch, cls: Number(db.prepare("INSERT INTO classes (code, name, kind, school_id) VALUES (?, '4.a', 'class', ?)").run(`K${code}`, sch).lastInsertRowid) };
+    };
+    const join = (cls, id) => db.prepare("INSERT INTO class_members (class_id, student_id) VALUES (?, ?)").run(cls, id);
+    const one = (now) => {
+      const q = impactReport(db, 1, { now: new Date(now) }).quiz;
+      return [q.dropped, q.waiting, q.cutByEnd];
+    };
+    // Prvi 5. 1. ob 00.00 UTC → zaprtje 26. 1. ob 00.00; licenca do vključno 25. 1. pokrije celo okno.
+    const a = school("T25", "2027-01-25");
+    const s1 = student();
+    join(a.cls, s1);
+    row(s1, "pre", "2027-01-05 00:00:00");
+    assert.deepEqual(one("2027-01-25T12:00:00Z"), [0, "1+", 0], "med oknom čaka");
+    assert.deepEqual(one("2027-01-26T00:00:00Z"), ["1+", 0, 0], "po celem oknu odpadel");
+    db.prepare("DELETE FROM pilot_quiz WHERE student_id = ?").run(s1);
+    // Šolska licenca do vključno 5. 2., prvi 20. 1. → okno do 10. 2.: meja 6. 2. ob 00.00 UTC, ne konec pilota (1. 2.).
+    const b = school("T05", "2027-02-05");
+    const s2 = student();
+    join(b.cls, s2);
+    row(s2, "pre", "2027-01-20 09:00:00");
+    assert.deepEqual(one("2027-02-05T23:59:59Z"), [0, "1+", 0]);
+    assert.deepEqual(one("2027-02-06T00:00:00Z"), [0, 0, "1+"]);
+    db.prepare("DELETE FROM pilot_quiz WHERE student_id = ?").run(s2);
+    // Neznan izstop: pilotna licenca velja do 2028, od 20. 1. pa šola dobi navadno licenco z daljšim rokom (activeLicence
+    // izbere njo) → ob zaprtju ni več pilotni član, licenca pilota pa bi še veljala. Izbris iz razreda ali izguba mesta
+    // se v bazi ne hranita (ob koncu prvega ga ni več v šoli → konec pilota): omejitev, zapisana pri accessEndMs.
+    const c = school("TSE", "2028-12-31");
+    db.prepare("INSERT INTO school_licences (school_id, plan, seats, valid_from, valid_until) VALUES (?, 'school', 30, '2027-01-20', '2029-12-31')").run(c.sch);
+    const s3 = student();
+    join(c.cls, s3);
+    row(s3, "pre", "2027-01-05 09:00:00");
+    assert.deepEqual(one("2027-01-10T00:00:00Z"), [0, "1+", 0], "pred zaprtjem čaka, ne cutByEnd");
+    assert.deepEqual(one("2027-01-26T09:00:00Z"), [0, 0, "1+"], "po zaprtju ni osip");
   });
 });
