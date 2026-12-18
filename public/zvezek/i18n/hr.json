@@ -275,6 +275,7 @@
   "zv.print.canvas": "Beskonačna ploča",
   "zv.print.sheets": "U prirodnoj veličini na više listova",
   "zv.print.fit": "Smanjena na jedan list",
+  "zv.print.tooMany": "Ploča kojoj bi trebalo više od {n} listova ispisuje se smanjena na jedan list.",
   "zv.print.page": "Ovu stranicu (stranica {i})",
   "zv.print.all": "Cijelu bilježnicu ({n} str.)",
   "zv.print.hint": "Otvara se prozor za ispis. Odaberi pisač ili »Spremi kao PDF«. Evklidove bilješke se ispisuju ako nisu skrivene.",

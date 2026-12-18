@@ -275,6 +275,7 @@
   "zv.print.canvas": "Végtelen tábla",
   "zv.print.sheets": "Eredeti méretben több lapon",
   "zv.print.fit": "Egy lapra kicsinyítve",
+  "zv.print.tooMany": "A több mint {n} lapot igénylő tábla egy lapra kicsinyítve nyomtatódik.",
   "zv.print.page": "Ezt az oldalt ({i}. oldal)",
   "zv.print.all": "Az egész füzetet ({n} o.)",
   "zv.print.hint": "Megnyílik a nyomtatási ablak. Válassz nyomtatót vagy a »Mentés PDF-ként« lehetőséget. Evklid jegyzetei kinyomtatódnak, ha nincsenek elrejtve.",

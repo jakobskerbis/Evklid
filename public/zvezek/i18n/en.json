@@ -275,6 +275,7 @@
   "zv.print.canvas": "Infinite canvas",
   "zv.print.sheets": "Actual size on several sheets",
   "zv.print.fit": "Scaled down to one sheet",
+  "zv.print.tooMany": "A board that would need more than {n} sheets is printed scaled down to one sheet.",
   "zv.print.page": "This page (page {i})",
   "zv.print.all": "Whole notebook ({n} p.)",
   "zv.print.hint": "The print window opens. Choose a printer or »Save as PDF«. Evklid's notes are printed unless they are hidden.",

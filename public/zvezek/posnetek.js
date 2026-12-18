@@ -61,6 +61,12 @@ export function stanjeOb(cas, t) {
   return { cele, tock, f: tock ? (t - del.od) / del.d : 0 };
 }
 
+// Območje posnetka [x0, y0, x1, y1]: neskončna tabla okvir črnila vseh potez (lahko negativne koordinate), ne cel
+// obseg (načrt, priloga F); druge strani vsa stran. Razmerje stranic platna je razmerje tega območja.
+export const obmocjePosnetka = (stran) => (jeNeskoncna(stran) ? obmocjeCrnila({ ...stran, predmeti: [] }) : [0, 0, ...mereStrani(stran)]);
+// Največ slikovnih točk platna (in vsake od treh plasti): dolga ozka tabla (npr. 800 × 32000) bi sicer zasedla več sto
+// MB; merilo se tedaj zmanjša (platno je na zaslonu raztegnjeno na svojo širino).
+export const POSNETEK_TOCK = 4_000_000;
 // Predvajalnik na platnu (širina v točkah CSS). Vrne { igraj, ustavi, znova, hitrost, unici }; obStanju(igra, konec).
 // celePoteze (e-papir): poteza se pokaže šele cela in platno se nariše le, ko pride nova (e-papir ob vsakem izrisu utripa).
 export function ustvariPredvajalnik(
@@ -69,16 +75,18 @@ export function ustvariPredvajalnik(
   { sirina, obStanju = () => {}, celePoteze = false },
 ) {
   const dpr = Math.min(2, devicePixelRatio || 1);
-  const [W, H] = mereStrani(stran); // funkcija 30: velikost in lega strani
-  // neskončna tabla: okvir črnila vseh potez (lahko negativne koordinate), ne cel obseg (načrt, priloga F)
-  const nesk = jeNeskoncna(stran);
-  const [X0, Y0, X1, Y1] = nesk ? obmocjeCrnila({ ...stran, predmeti: [] }) : [0, 0, W, H], RW = X1 - X0, RH = Y1 - Y0;
+  // funkcija 30: velikost in lega strani; neskončna tabla: okvir črnila (obmocjePosnetka)
+  const [W, H] = mereStrani(stran), nesk = jeNeskoncna(stran);
+  const [X0, Y0, X1, Y1] = obmocjePosnetka(stran), RW = X1 - X0, RH = Y1 - Y0;
   const k = sirina / RW;
+  // slikovne točke platna na točko strani: širina × dpr, a največ POSNETEK_TOCK točk platna (zmanjšano merilo)
+  const kMax = Math.sqrt(POSNETEK_TOCK / (RW * RH)), manjse = k * dpr > kMax;
+  const kp = manjse ? kMax : k * dpr;
   platno.style.width = `${sirina}px`;
   platno.style.height = ""; // višina po razmerju strani, tudi ko se okno pozneje zoži
   platno.style.aspectRatio = `${RW} / ${RH}`;
-  platno.width = Math.round(sirina * dpr);
-  platno.height = Math.round(RH * k * dpr);
+  platno.width = manjse ? Math.max(1, Math.floor(RW * kp)) : Math.round(sirina * dpr);
+  platno.height = manjse ? Math.max(1, Math.floor(RH * kp)) : Math.round(RH * k * dpr);
   const c = platno.getContext("2d");
   // narisane cele poteze v dveh plasteh (označevalnik pod črnilom, kot na strani), da vsaka slika ne riše vseh znova
   const plast = () => {
@@ -89,7 +97,7 @@ export function ustvariPredvajalnik(
   };
   // trak (funkcija 3) nad črnilom kot v urejevalniku, vedno zaprt
   const plasti = { ozn: plast(), crn: plast(), trak: plast() };
-  const lw = 1 / (k * dpr);
+  const lw = 1 / kp;
   const cas = casovnica(stran.poteze);
   let hitrost = privzetaHitrost(cas.skupaj);
   let t = 0;
@@ -100,7 +108,7 @@ export function ustvariPredvajalnik(
   let zadnjeCele = -1;
   const vPlast = (s) => plasti[s.o === "oznacevalec" ? "ozn" : s.o === "trak" ? "trak" : "crn"];
   const naStran = (x) => {
-    x.setTransform(k * dpr, 0, 0, k * dpr, -X0 * k * dpr, -Y0 * k * dpr);
+    x.setTransform(kp, 0, 0, kp, -X0 * kp, -Y0 * kp);
     x.beginPath();
     x.rect(X0, Y0, RW, RH);
     x.clip();
@@ -135,7 +143,7 @@ export function ustvariPredvajalnik(
           }
         : null; // brez shranjene poti cele
     c.save();
-    c.setTransform(k * dpr, 0, 0, k * dpr, -X0 * k * dpr, -Y0 * k * dpr);
+    c.setTransform(kp, 0, 0, kp, -X0 * kp, -Y0 * kp);
     risiPapir(c, stran.predloga, lw, null, [W, H], nesk ? [X0, Y0, X1, Y1] : null);
     c.setTransform(1, 0, 0, 1, 0, 0);
     for (const ime of ["ozn", "crn", "trak"]) {

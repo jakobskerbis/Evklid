@@ -333,6 +333,7 @@ export default {
   "zv.print.canvas": "Neskončna tabla",
   "zv.print.sheets": "V naravni velikosti na več listih",
   "zv.print.fit": "Pomanjšana na en list",
+  "zv.print.tooMany": "Tabla, ki bi potrebovala več kot {n} listov, se natisne pomanjšana na en list.",
   "zv.print.page": "To stran (stran {i})",
   "zv.print.all": "Cel zvezek ({n} str.)",
   "zv.print.hint": "Odpre se okno za tisk. Izberi tiskalnik ali »Shrani kot PDF«. Evklidovi zapisi se natisnejo, če niso skriti.",

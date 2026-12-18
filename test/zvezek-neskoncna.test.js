@@ -272,3 +272,89 @@ test("korak 7: živi predmeti, elementi in okvir črnila pri negativnih koordina
   assert.deepEqual(o, [-1600, -800, -800, -200], "najmanj 800 × 600, premaknjeno v obseg");
   assert.deepEqual(obmocjeCrnila({ format: "a4", poteze: tabla.poteze }), [0, 0, 800, 1120], "stran: vsa stran");
 });
+
+test("pregled ravni podrobnosti: slika črnila čez okvir potez (ne ves obseg), le dovolj ostra, nova poteza zunaj okvirja jo izriše na novo, sprostitev", async () => {
+  const { slikaCrnila, sprostiSlike, LOD } = await import("../public/zvezek/stran.js");
+  const g = globalThis;
+  const prej = { document: g.document, Path2D: g.Path2D };
+  const ctx = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
+  let platen = 0;
+  g.document = { createElement: () => (platen++, { width: 0, height: 0, getContext: ctx }) };
+  g.Path2D = class {
+    constructor() {
+      return new Proxy({}, { get: () => () => {} });
+    }
+  };
+  try {
+    assert.equal(LOD.ostrina, 1.5);
+    const M = OB_MAX;
+    const crta = (x, y) => ({ o: "pero", b: "modra", d: 1, pts: [[x, y, 0.5], [x + 60, y + 20, 0.5]], okvir: { x0: x, y0: y, x1: x + 60, y1: y + 20 } });
+    // 250 potez v pasu 2000 × 1000 na tabli 32000 × 32000
+    const st = { format: "neskoncna", ob: [-M, -M, M, M], predloga: "karo", poteze: Array.from({ length: 250 }, (_, k) => crta((k % 25) * 80, Math.floor(k / 25) * 100)), predmeti: [] };
+    const slike = new Map();
+    // prenizko merilo (povečava zaslona 0,3 · dpr 3 = 0,9 > 1,5 · 0,064 pri vsem obsegu): s sliko čez okvir potez gre
+    const L = slikaCrnila(slike, st, 0.9);
+    assert.ok(L, "slika čez okvir potez je dovolj ostra");
+    const [X0, Y0, X1, Y1] = L.ob;
+    assert.ok(X0 >= -LOD.rob - 10 && X1 <= 2000 + LOD.rob && Y0 >= -LOD.rob - 10 && Y1 <= 1000 + LOD.rob, JSON.stringify(L.ob));
+    assert.ok(L.k > 0.8 && Math.max(L.cv.width, L.cv.height) <= LOD.px, `merilo ${L.k}`);
+    // premalo ostra (povečava zaslona nad 1,5 × merilo slike): null, poteza za potezo
+    assert.equal(slikaCrnila(slike, st, 1.5 * L.k + 0.01), null);
+    const k0 = L.k;
+    // nova poteza v okvirju: dopolni (isto območje); zunaj: na novo čez večji okvir (manjše merilo)
+    st.poteze.push(crta(500, 500));
+    assert.equal(slikaCrnila(slike, st, 0.5), L);
+    assert.deepEqual(L.ob, [X0, Y0, X1, Y1]);
+    st.poteze.push(crta(9000, 9000));
+    assert.equal(slikaCrnila(slike, st, 0.1), L);
+    assert.ok(L.ob[2] > 9000 && L.k < k0, JSON.stringify(L.ob));
+    // brez slike, ko bi bila tudi nova premalo ostra: nobenega novega platna
+    const n = platen;
+    const druga = { ...st, poteze: [crta(-M + 100, -M + 100), ...st.poteze] };
+    assert.equal(slikaCrnila(slike, druga, 0.5), null);
+    assert.equal(platen, n);
+    // sprostitev ene strani in vseh
+    sprostiSlike(slike, druga);
+    assert.equal(slike.size, 1);
+    sprostiSlike(slike);
+    assert.deepEqual([slike.size, L.cv.width, L.cv.height], [0, 0, 0]);
+  } finally {
+    for (const [k, v] of Object.entries(prej))
+      if (v === undefined) delete g[k];
+      else g[k] = v;
+  }
+});
+
+test("pregled sličice: predpomnjena sličica velike strani se ob drugem jeziku napisov predloge izriše na novo", async () => {
+  const { narisiSlicico, SLICICA_POTEZ } = await import("../public/zvezek/stran.js");
+  const { nastaviNapisePredlog } = await import("../public/zvezek/oblike.js");
+  const g = globalThis;
+  const prej = { document: g.document, Path2D: g.Path2D, devicePixelRatio: g.devicePixelRatio };
+  const ctx = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
+  const platno = () => ({ width: 0, height: 0, clientWidth: 72, clientHeight: 100, dataset: {}, getContext: ctx });
+  g.document = { createElement: platno };
+  g.devicePixelRatio = 1;
+  g.Path2D = class {
+    constructor() {
+      return new Proxy({}, { get: () => () => {} });
+    }
+  };
+  try {
+    const stran = { predloga: "cornell", poteze: Array.from({ length: SLICICA_POTEZ + 1 }, (_, k) => ({ o: "pero", b: "modra", d: 0, pts: [[k % 700, k % 1000, 0.5]] })), predmeti: [] };
+    const cv = platno();
+    nastaviNapisePredlog((k) => `sl:${k}`);
+    narisiSlicico(cv, stran);
+    narisiSlicico(cv, stran);
+    assert.equal(cv.dataset.predpomnjena, "1", "isti jezik: iz predpomnilnika");
+    nastaviNapisePredlog((k) => `en:${k}`);
+    narisiSlicico(cv, stran);
+    assert.equal(cv.dataset.predpomnjena, undefined, "drug jezik napisov: na novo");
+    narisiSlicico(cv, stran);
+    assert.equal(cv.dataset.predpomnjena, "1");
+  } finally {
+    nastaviNapisePredlog(null);
+    for (const [k, v] of Object.entries(prej))
+      if (v === undefined) delete g[k];
+      else g[k] = v;
+  }
+});

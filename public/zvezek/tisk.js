@@ -3,7 +3,7 @@
 // tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4; ležeča stran gre
 // na ležeč list, A5 na A5 (funkcija 30: velikost in lega strani, zvezek.css .zv-tisk-stran[data-format]).
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
-import { mereStrani, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva, jeNeskoncna, obmocjeCrnila, listiTable, LIST, okvir } from "./poteza.js";
+import { mereStrani, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva, jeNeskoncna, obmocjeCrnila, listiTable, LIST, okvir, okvirPredmeta } from "./poteza.js";
 import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, crtaDelitve, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
@@ -65,13 +65,19 @@ function svgPredloge(p, modra) {
 // Papir s predlogo (bel list, da tisk ne porabi barve za ozadje) in poteze: označevalnik pod črnilom.
 // obmocje [x0, y0, x1, y1]: le ta del strani (neskončna tabla: list ali okvir črnila; viewBox, poteze v njem), velikost
 // [širina, višina] SVG (privzeto kot območje). Brez: cela stran [0, 0, W, H] kot doslej.
+export const NAJMANJ_RAZMIK = 3;
 export function svgStrani(stran, obmocje = null, velikost = null) {
   const p = stran.predloga;
   const [W, H] = mereStrani(stran);
   const [X0, Y0, X1, Y1] = obmocje || [0, 0, W, H], SW = X1 - X0, SH = Y1 - Y0;
   const modra = (d, a, w = 0.6) => (d ? `<path d="${d}" stroke="rgba(70, 110, 170, ${a})" stroke-width="${w}" fill="none"/>` : "");
   const zacetek = (a, k) => Math.ceil(a / k) * k;
+  // pomanjšana tabla (en list): vzorec papirja z razmikom pod NAJMANJ_RAZMIK točk lista se izpusti (kot na zaslonu;
+  // pike na veliki tabli bi bile milijon poti). Cela stran in list v naravni velikosti: merilo 1, kot doslej.
+  const merilo = velikost ? velikost[0] / SW : 1;
+  const gosto = (k) => k * merilo < NAJMANJ_RAZMIK;
   const mreza = (k) => {
+    if (gosto(k)) return "";
     let d = "";
     for (let x = zacetek(X0, k); x <= X1; x += k) d += `M${x} ${Y0}V${Y1}`;
     for (let y = zacetek(Y0, k); y <= Y1; y += k) d += `M${X0} ${y}H${X1}`;
@@ -81,13 +87,13 @@ export function svgStrani(stran, obmocje = null, velikost = null) {
   if (p === "karo" || p === "koord" || p === "stolpca") papir = modra(mreza(KARO), 0.28);
   if (p === "sirok") papir = modra(mreza(2 * KARO), 0.3);
   if (p === "mm") papir = modra(mreza(KARO / 5), 0.2, 0.3) + modra(mreza(KARO), 0.26, 0.5) + modra(mreza(2 * KARO), 0.42, 0.7);
-  if (p === "tocke") {
+  if (p === "tocke" && !gosto(KARO)) {
     // pika = ničelna daljica z okroglim koncem
     let d = "";
     for (let x = zacetek(X0, KARO); x <= X1; x += KARO) for (let y = zacetek(Y0, KARO); y <= Y1; y += KARO) d += `M${x} ${y}h0`;
     papir = `<path d="${d}" stroke="rgba(70, 110, 170, 0.6)" stroke-width="2" stroke-linecap="round" fill="none"/>`;
   }
-  if (p === "crte") {
+  if (p === "crte" && !gosto(CRTE)) {
     let d = "";
     // neskončna tabla brez zgornjega roba (kot na zaslonu)
     for (let y = obmocje ? zacetek(Y0, CRTE) : 3 * CRTE; y <= Y1; y += CRTE) d += `M${X0} ${y}H${X1}`;
@@ -117,16 +123,28 @@ export function svgStrani(stran, obmocje = null, velikost = null) {
 }
 
 // Listi neskončne table za tisk (načrt, odločitev 5, možnost C): »listi« (privzeto, B) v naravni velikosti na listih A4
-// ležeče (poteza.js listiTable, prazni izpuščeni); »en« (A) okvir črnila pomanjšan na en list A4 ležeče. Vrne
-// [{ ob: [x0, y0, x1, y1] (del table na listu, razmerje lista), f (merilo: točke lista na točko table) }].
+// ležeče (poteza.js listiTable, prazni izpuščeni); »en« (A) okvir črnila pomanjšan na en list A4 ležeče. Tabla, ki bi
+// v naravni velikosti potrebovala več kot MAX_LISTOV listov, se natisne pomanjšana na en list (okence izvoza to pove).
+// Vrne [{ ob: [x0, y0, x1, y1] (del table na listu, razmerje lista), f (merilo: točke lista na točko table) }].
 export const NACINI_TABLE = Object.freeze(["listi", "en"]);
+export const MAX_LISTOV = 40;
+export const prevecListov = (st) => jeNeskoncna(st) && listiTable(st).length > MAX_LISTOV;
 export function listiZaTisk(st, nacin = "listi") {
   const [LW, LH] = LIST;
-  if (nacin !== "en") return listiTable(st).map((ob) => ({ ob, f: 1 }));
+  if (nacin !== "en") {
+    const l = listiTable(st);
+    if (l.length <= MAX_LISTOV) return l.map((ob) => ({ ob, f: 1 }));
+  }
   const [x0, y0, x1, y1] = obmocjeCrnila(st, { rob: 40, min: [LW, LH] });
   // območje v razmerju lista, na sredini (cel okvir črnila na listu)
   const f = Math.min(LW / (x1 - x0), LH / (y1 - y0)), w = LW / f, h = LH / f, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   return [{ ob: [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], f }];
+}
+
+// Ali okvir predmeta p (okvirPredmeta) seka list ob = [x0, y0, x1, y1] (desni in spodnji rob lista že pripadata naslednjemu).
+export function predmetNaListu(p, [x0, y0, x1, y1]) {
+  const b = okvirPredmeta(p);
+  return !!b && b.x1 >= x0 && b.x0 < x1 && b.y1 >= y0 && b.y0 < y1;
 }
 
 // Pripravi strani za tisk in odpre brskalnikov tisk. ustvariPredmet(p) → element Evklidovega zapisa (brez, ko so
@@ -183,8 +201,8 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
   pospravi = pospraviTa;
   const zapisi = [];
   for (const st of strani) {
-    // neskončna tabla: več listov A4 ležeče (ali en pomanjšan); predmet gre na list, na katerem je njegov levi zgornji
-    // kot (plast predmetov je premaknjena in pomanjšana kot list)
+    // neskončna tabla: več listov A4 ležeče (ali en pomanjšan); predmet gre na vsak list, ki ga seka njegov okvir
+    // (okvirPredmeta; plast predmetov je premaknjena in pomanjšana kot list, list ga obreže)
     const listi = jeNeskoncna(st) ? listiZaTisk(st, tabla) : [null];
     for (const L of listi) {
       const list = document.createElement("section");
@@ -201,7 +219,7 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
         plast.style.cssText = `position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(${L.f}) translate(${-L.ob[0]}px, ${-L.ob[1]}px)`;
         v.append(plast);
       }
-      const naListu = (p) => !L || listi.length === 1 || (p.x >= L.ob[0] && p.x < L.ob[2] && p.y >= L.ob[1] && p.y < L.ob[3]);
+      const naListu = (p) => !L || listi.length === 1 || predmetNaListu(p, L.ob);
       if (ustvariPredmet) for (const p of st.predmeti || []) if ((!vkljuci || vkljuci(p)) && naListu(p)) zapisi.push({ p, v: plast });
       list.append(v);
       box.append(list);
@@ -248,10 +266,11 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
 
 // Okence »PDF in tisk«: tekoča stran ali cel zvezek; z neskončno tablo v zvezku (tabla) še način tiska table
 // (privzeto v naravni velikosti na več listih).
-export function htmlIzvoza(tekoca, n, { esc, t, tabla = false }) {
+// prevec: tabla v zvezku bi potrebovala več kot MAX_LISTOV listov (opomba, da se natisne pomanjšana).
+export function htmlIzvoza(tekoca, n, { esc, t, tabla = false, prevec = false }) {
   const izbira = (v, besedilo, da, ime = "obseg") => `<label class="zv-izvoz-izbira"><input type="radio" name="${ime}" value="${v}"${da ? " checked" : ""}><span>${esc(besedilo)}</span></label>`;
   return `<h2>${esc(t("zv.print.title"))}</h2>
     ${n > 1 ? `<fieldset class="zv-izvoz-obseg"><legend>${esc(t("zv.print.range"))}</legend>${izbira("stran", t("zv.print.page", { i: tekoca + 1 }), true)}${izbira("vse", t("zv.print.all", { n }), false)}</fieldset>` : ""}
-    ${tabla ? `<fieldset class="zv-izvoz-obseg"><legend>${esc(t("zv.print.canvas"))}</legend>${izbira("listi", t("zv.print.sheets"), true, "tabla")}${izbira("en", t("zv.print.fit"), false, "tabla")}</fieldset>` : ""}
+    ${tabla ? `<fieldset class="zv-izvoz-obseg"><legend>${esc(t("zv.print.canvas"))}</legend>${izbira("listi", t("zv.print.sheets"), true, "tabla")}${izbira("en", t("zv.print.fit"), false, "tabla")}${prevec ? `<p class="muted">${esc(t("zv.print.tooMany", { n: MAX_LISTOV }))}</p>` : ""}</fieldset>` : ""}
     <p class="muted">${esc(t("zv.print.hint"))}</p>`;
 }

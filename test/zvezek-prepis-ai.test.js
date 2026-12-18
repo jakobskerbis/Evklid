@@ -73,3 +73,24 @@ test("neskončna tabla, korak 8: slika rokopisa zajame okvir črnila; NAJVEC_IZR
   assert.deepEqual(izreziRokopisa({ format: "a4", poteze: [crta(10, 10)] }), [[0, 0, 800, 1120]]);
   assert.deepEqual(izreziRokopisa({ ...st, poteze: [] }), [st.ob]);
 });
+
+test("pregled slike rokopisa: izrez vsaj 400 × 300 točk (ena kratka poteza ni slika 40 točk); slikaRokopisa uporabi vse izreze", async () => {
+  const { izreziRokopisa, NAJVEC_IZREZOV, ROKOPIS_MIN } = await import("../public/zvezek/poteza.js");
+  const { readFileSync } = await import("node:fs");
+  assert.deepEqual(ROKOPIS_MIN, [400, 300]);
+  const crta = (x, y) => ({ o: "pero", b: "modra", d: 0, pts: [[x, y, 0.5], [x + 10, y, 0.5]] });
+  const st = { format: "neskoncna", ob: [-8000, -4000, 8000, 4000], poteze: [crta(0, 0)], predmeti: [] };
+  const [[x0, y0, x1, y1]] = izreziRokopisa(st);
+  assert.deepEqual([x1 - x0, y1 - y0], [400, 300], "okoli sredine poteze");
+  assert.ok(x0 < 0 && x1 > 10 && y0 < 0 && y1 > 0);
+  // ob robu obsega: v obsegu, še vedno najmanjša velikost
+  assert.deepEqual(izreziRokopisa({ ...st, poteze: [crta(-7995, -3998)] }), [[-8000, -4000, -7600, -3700]]);
+  // večje črnilo: kot doslej (okvir z robom 20)
+  const [vecje] = izreziRokopisa({ ...st, poteze: [crta(0, 0), crta(1000, 800)] });
+  assert.ok(vecje[2] - vecje[0] > 1000 && vecje[3] - vecje[1] > 800 && vecje[3] - vecje[1] < 900, JSON.stringify(vecje));
+  // zvezek.js slikaRokopisa zdaj pošlje le prvi izrez: to je pravilno le, dokler je NAJVEC_IZREZOV 1. Ko j odobri več
+  // izrezov (cena AI), mora slikaRokopisa poslati vse in ta preizkus se posodobi.
+  const src = readFileSync(new URL("../public/zvezek/zvezek.js", import.meta.url), "utf8");
+  assert.ok(src.includes("izreziRokopisa(st)[0]"), "slikaRokopisa bere izreze");
+  assert.equal(NAJVEC_IZREZOV, 1, "več izrezov: slikaRokopisa mora uporabiti vse, ne le [0]");
+});

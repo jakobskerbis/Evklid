@@ -3,8 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import SL from "../public/zvezek/sl.js";
-import { izZapisa, vZapis, polmer, obmocjeCrnila } from "../public/zvezek/poteza.js";
-import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek, dotikPrstov } from "./zvezek-pomoc-brskalnik.js";
+import { izZapisa, vZapis, obmocjeCrnila } from "../public/zvezek/poteza.js";
+import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek } from "./zvezek-pomoc-brskalnik.js";
 
 test.after(() => chromium?.close());
 
@@ -434,6 +434,24 @@ test("neskončna tabla, korak 5: kolesce, Shift + kolesce, desni gumb vleče, ti
       await p.keyboard.press("-");
       await p.waitForTimeout(40);
       assert.ok(blizu((await sredina())[2], c0[2], 0.002), "−");
+      // fokus v plošči (trak sličic, plošča prepisa): tipke niso pogledove
+      const kp = await kameraTable(p);
+      await p.locator('.zv-slicica[data-i="0"]').focus();
+      await p.keyboard.press("ArrowDown");
+      await p.keyboard.press("+");
+      await p.evaluate(() => {
+        const s = document.createElement("section");
+        s.className = "zv-prepis";
+        s.tabIndex = -1;
+        s.id = "preizkus-plosca";
+        document.querySelector(".zv-urejevalnik").append(s);
+        s.focus();
+      });
+      await p.keyboard.press("ArrowRight");
+      await p.keyboard.press("-");
+      await p.evaluate(() => document.getElementById("preizkus-plosca").remove());
+      await p.waitForTimeout(40);
+      assert.deepEqual(await kameraTable(p), kp, "fokus v plošči: pogled ostane");
       // možnosti strani (okence): tipke so okenca, pogled ostane
       await p.locator('.zv-slicica[data-i="0"]').dispatchEvent("contextmenu");
       await p.locator(".zv-moznosti-okence").waitFor();
@@ -457,6 +475,18 @@ test("neskončna tabla, korak 5: kolesce, Shift + kolesce, desni gumb vleče, ti
       await p.locator('.zv-slicica[data-i="0"]').dispatchEvent("contextmenu");
       await p.locator(".zv-moznosti-okence").waitFor();
       assert.equal(await p.locator('.zv-moznosti-okence [data-akcija="celo"]').count(), 0);
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-moznosti-okence").waitFor({ state: "detached" });
+      // navadna stran kot prej: tipke ne premikajo pogleda, Shift + kolesce premika navpično
+      await p.evaluate(() => document.activeElement?.blur());
+      const a0 = await kameraTable(p);
+      for (const k of ["ArrowRight", "ArrowDown", "Shift+ArrowLeft", "+", "-"]) await p.keyboard.press(k);
+      await p.waitForTimeout(40);
+      assert.deepEqual(await kameraTable(p), a0, "stran A4: tipke ne spremenijo pogleda");
+      await kolo({ deltaY: 100, shiftKey: true });
+      await p.waitForTimeout(60);
+      const a1 = await kameraTable(p);
+      assert.ok(blizu(a1[0], a0[0]) && a1[1] > a0[1], `stran A4: Shift + kolesce navpično ${a0} → ${a1}`);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -510,6 +540,7 @@ test("neskončna tabla, korak 6: od daleč črnilo iz predizrisane slike (raven 
       await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "301");
       await premakniPogled(p, 5, 0);
       assert.equal(await lod(), true);
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-oder").dataset.lodSlik), "1");
       const t1 = await temnostPri(p, prazno);
       assert.ok(t1 > t0 + 800, `nova poteza v sliki ${t0} → ${t1}`);
       // razveljavi: slika se izriše na novo brez nje
@@ -525,6 +556,8 @@ test("neskončna tabla, korak 6: od daleč črnilo iz predizrisane slike (raven 
       await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.lod !== "1", null, { timeout: 3000 });
       const [, , ks] = await kameraTable(p);
       assert.ok(ks > 0.35, `povečava ${ks}`);
+      // spet blizu: slika črnila je sproščena (pomnilnik)
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-oder").dataset.lodSlik), "0");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
@@ -616,10 +649,12 @@ test("neskončna tabla, korak 7: graf pri negativnem x (daleč stran ga ni), okn
       const modrih = await p.evaluate(() => {
         const cv = document.querySelector(".zv-posnetek-platno"), d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
         let n = 0;
-        for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 100 && d[i] < 80 && d[i + 1] < 100) n++;
+        // platno je ozko kot okvir črnila (visok pas, približno 220 točk široko): tanka poteza je svetlejša, mreža karo
+        // pa ni nikjer tako temna (rdeča nad 150)
+        for (let i = 0; i < d.length; i += 4) if (d[i] < 140 && d[i + 2] > d[i] + 40) n++;
         return n;
       });
-      assert.ok(modrih > 30, `črnilo v posnetku: ${modrih}`);
+      assert.ok(modrih > 20, `črnilo v posnetku: ${modrih}`);
       await p.keyboard.press("Escape");
       await p.locator(".zv-okence-posnetek").waitFor({ state: "detached" });
       // predstavitev: kamera se prilega okvirju črnila (poteze in grafa), ne vsemu obsegu
@@ -712,6 +747,30 @@ test("neskončna tabla, korak 8: sličica po okvirju črnila, tisk v naravni vel
       assert.deepEqual([l[0].format, l[0].poteze, l[0].grafov], ["a4l", 3, 1]);
       const [, , vw, vh] = l[0].viewBox.split(" ").map(Number);
       assert.ok(Math.abs(vw / vh - 1120 / 800) < 0.01 && vw > 4900, l[0].viewBox);
+      // predmet čez rob dveh listov je na obeh; diagonala čez veliko tablo (več kot 40 listov): en pomanjšan list
+      const r = await p.evaluate(async () => {
+        const { natisni, pospraviTisk } = await import("/zvezek/tisk.js");
+        const { OB_MAX: M } = await import("/zvezek/poteza.js");
+        const crta = (x0, y0, x1, y1) => ({ o: "pero", b: "modra", d: 0, pts: [[x0, y0, 0.5], [x1, y1, 0.5]] });
+        const ustvariPredmet = (pr) => Object.assign(document.createElement("div"), { className: "preizkus" });
+        const listi = async (st) => {
+          const r = await natisni([st], { ustvariPredmet, tiskaj: () => {} });
+          const out = [...r.box.querySelectorAll(".zv-tisk-stran")].map((el) => [el.dataset.format, el.querySelectorAll(".preizkus").length, el.querySelector("svg").outerHTML.length]);
+          pospraviTisk();
+          return out;
+        };
+        const cez = await listi({ format: "neskoncna", ob: [-3200, -1600, 6400, 4800], predloga: "karo", poteze: [crta(-3000, -1400, -2900, -1390), crta(-1800, -1400, -1700, -1390)], predmeti: [{ vrsta: "graf", id: "g", x: -2000, y: -1300, w: 300, h: 200 }] });
+        const velika = await listi({ format: "neskoncna", ob: [-M, -M, M, M], predloga: "tocke", poteze: [crta(-M + 100, -M + 100, M - 100, M - 100)], predmeti: [] });
+        return { cez, velika };
+      });
+      assert.deepEqual(r.cez.map((x) => x.slice(0, 2)), [["a4l", 1], ["a4l", 1]], "graf čez rob na obeh listih");
+      assert.equal(r.velika.length, 1, JSON.stringify(r.velika));
+      assert.ok(r.velika[0][0] === "a4l" && r.velika[0][2] < 5000, `pomanjšan list brez pregostih pik: ${r.velika[0][2]}`);
+      // okence izvoza pove, da se prevelika tabla natisne pomanjšana (le z neskončno tablo nad mejo)
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator(".zv-okence-izvoz").waitFor();
+      assert.equal(await p.locator(".zv-okence-izvoz").getByText("več kot 40 listov").count(), 0);
+      await p.keyboard.press("Escape");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

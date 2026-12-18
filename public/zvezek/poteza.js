@@ -97,9 +97,21 @@ export function obmocjeCrnila(st, { rob = 40, min = [800, 600], okv = undefined 
   return [x0, y0, x1, y1];
 }
 // Tisk neskončne table v naravni velikosti (načrt, priloga F, način B): mreža listov LIST (A4 ležeče, točke strani) od
-// levega zgornjega kota okvirja črnila; listi brez potez in predmetov se izpustijo. Vrne [[x0, y0, x1, y1] …] po vrsticah;
-// brez črnila en prazen list v levem zgornjem kotu obsega.
+// levega zgornjega kota okvirja črnila; listi brez potez in predmetov se izpustijo (poteza označi liste, ki jih sekajo
+// njeni odseki, ne vseh v svojem okvirju: diagonala čez veliko tablo ni tisoč listov). Vrne [[x0, y0, x1, y1] …] po
+// vrsticah; brez črnila en prazen list v levem zgornjem kotu obsega.
 export const LIST = Object.freeze([1120, 800]);
+// Ovojno število sklenjene lomljenke pts okoli točke (x, y) ni nič: točka je v zapolnjenem liku (pravilo nonzero).
+function ovojno(pts, x, y) {
+  let w = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+    const v = (bx - ax) * (y - ay) - (x - ax) * (by - ay);
+    if (ay <= y) w += by > y && v > 0 ? 1 : 0;
+    else w -= by <= y && v < 0 ? 1 : 0;
+  }
+  return w !== 0;
+}
 export function listiTable(st, { rob = 20 } = {}) {
   const [LW, LH] = LIST;
   const ob = obseg(st), b = okvirCrnila(st);
@@ -112,7 +124,43 @@ export function listiTable(st, { rob = 20 } = {}) {
     for (let j = Math.max(0, Math.floor((o.y0 - r - gy) / LH)); j <= Math.min(ny - 1, Math.floor((o.y1 + r - gy) / LH)); j++)
       for (let k = Math.max(0, Math.floor((o.x0 - r - gx) / LW)); k <= Math.min(nx - 1, Math.floor((o.x1 + r - gx) / LW)); k++) poln.add(j * nx + k);
   };
-  for (const s of st.poteze || []) if (s.pts?.length && s.o !== "trak") oznaci(s.okvir || okvir(s.pts), polmer(s, 1));
+  // odsek poteze po kosih največ četrt lista: okvir kosa z debelino (nikoli ne izpusti lista, ki ga poteza seka).
+  // Pero brez r se riše z obrisom iz krivulj skozi razpolovišča (stran.js potZaPotezo): ob oglišču med odsekoma s
+  // polovicama a in b pod kotom φ krivulja odstopi od lomljenke za največ sin φ · ab / (√a + √b)² (pri dolgih odsekih
+  // pod kotom precej), zato kosa obeh odsekov ob oglišču dobita še ta rob. Zapolnjen lik označi še liste v njem.
+  const korak = Math.min(LW, LH) / 4;
+  const oznaciPotezo = (s) => {
+    const pts = s.pts, r = polmer(s, 1) + 1;
+    if (pts.length === 1) return oznaci({ x0: pts[0][0], y0: pts[0][1], x1: pts[0][0], y1: pts[0][1] }, r);
+    const dol = pts.map((p, i) => (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0));
+    const krivulja = s.o === "pero" && !s.r;
+    const odmik = (i) => {
+      if (!krivulja) return 0;
+      if (i === 0 || i === pts.length - 1) return r; // okrogel konec
+      const a = dol[i] / 2 + r, b = dol[i + 1] / 2 + r;
+      const [ux, uy, vx, vy] = [pts[i - 1][0] - pts[i][0], pts[i - 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]];
+      const sin = Math.abs(ux * vy - uy * vx) / (dol[i] * dol[i + 1] || 1); // ravno naprej: brez odmika
+      return (sin * a * b) / (Math.sqrt(a) + Math.sqrt(b)) ** 2 + r / 2; // r / 2: obris s pritiskom ni povsem vzporeden
+    };
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+      if (![ax, ay, bx, by].every(Number.isFinite)) continue;
+      const n = Math.max(1, Math.ceil(dol[i] / korak)), ri = r + Math.max(odmik(i - 1), odmik(i));
+      for (let j = 0; j < n; j++) {
+        const [px, py, qx, qy] = [ax + ((bx - ax) * j) / n, ay + ((by - ay) * j) / n, ax + ((bx - ax) * (j + 1)) / n, ay + ((by - ay) * (j + 1)) / n];
+        oznaci({ x0: Math.min(px, qx), y0: Math.min(py, qy), x1: Math.max(px, qx), y1: Math.max(py, qy) }, ri);
+      }
+    }
+    // zapolnjen lik (funkcija 21): list, ki ga rob ne seka, je ves v liku ali ves zunaj; odloči sredina lista
+    // (pravilo neničelnega ovojnega števila, kot polnilo na platnu in v SVG)
+    if (s.f === 1 && zapolnljiva(s)) {
+      const o = okvir(pts);
+      for (let j = Math.max(0, Math.floor((o.y0 - gy) / LH)); j <= Math.min(ny - 1, Math.floor((o.y1 - gy) / LH)); j++)
+        for (let k = Math.max(0, Math.floor((o.x0 - gx) / LW)); k <= Math.min(nx - 1, Math.floor((o.x1 - gx) / LW)); k++)
+          if (!poln.has(j * nx + k) && ovojno(pts, gx + (k + 0.5) * LW, gy + (j + 0.5) * LH)) poln.add(j * nx + k);
+    }
+  };
+  for (const s of st.poteze || []) if (s.pts?.length && s.o !== "trak") oznaciPotezo(s);
   for (const p of st.predmeti || []) oznaci(okvirPredmeta(p));
   return [...poln].sort((a, c) => a - c).map((n) => [gx + (n % nx) * LW, gy + Math.floor(n / nx) * LH, gx + ((n % nx) + 1) * LW, gy + (Math.floor(n / nx) + 1) * LH]);
 }
@@ -120,15 +168,28 @@ export function listiTable(st, { rob = 20 } = {}) {
 // ROKOPIS_PX slikovnih točk po daljši stranici. Na neskončni tabli zajame okvir črnila (ne vsega obsega); razdeli ga na
 // največ `najvec` izrezov (stolpci × vrstice), da je merilo čim večje. Vsak izrez je en klic AI v mesečni meji, zato je
 // NAJVEC_IZREZOV zdaj 1 (ena slika na tablo, kot na strani): več izrezov (načrt priporoča do 4 z merilom vsaj 0,5)
-// potrebuje odločitev j o ceni AI. Druge strani: [[0, 0, W, H]].
+// potrebuje odločitev j o ceni AI. Druge strani: [[0, 0, W, H]]. Izrez je vsaj min (točke strani, okoli sredine črnila,
+// v obsegu): ena kratka poteza ne gre modelu kot slika 40 slikovnih točk.
 export const ROKOPIS_PX = 1600;
 export const NAJVEC_IZREZOV = 1;
-export function izreziRokopisa(st, { najvec = NAJVEC_IZREZOV, rob = 20 } = {}) {
+export const ROKOPIS_MIN = Object.freeze([400, 300]);
+export function izreziRokopisa(st, { najvec = NAJVEC_IZREZOV, rob = 20, min = ROKOPIS_MIN } = {}) {
   if (!jeNeskoncna(st)) return [obseg(st)];
   const b = okvirCrnila({ ...st, poteze: (st.poteze || []).filter((s) => s.o !== "trak"), predmeti: [] });
   if (!b) return [obseg(st)];
   const ob = obseg(st);
-  const [x0, y0, x1, y1] = [Math.max(ob[0], b[0] - rob), Math.max(ob[1], b[1] - rob), Math.min(ob[2], b[2] + rob), Math.min(ob[3], b[3] + rob)];
+  let [x0, y0, x1, y1] = [Math.max(ob[0], b[0] - rob), Math.max(ob[1], b[1] - rob), Math.min(ob[2], b[2] + rob), Math.min(ob[3], b[3] + rob)];
+  // najmanjša velikost: razširi okoli sredine, premakni v obseg
+  const os = (a, z, A, Z, m) => {
+    if (z - a >= m) return [a, z];
+    const c = (a + z) / 2;
+    [a, z] = [c - m / 2, c + m / 2];
+    if (a < A) [a, z] = [A, Math.min(Z, A + m)];
+    if (z > Z) [a, z] = [Math.max(A, Z - m), Z];
+    return [a, z];
+  };
+  [x0, x1] = os(x0, x1, ob[0], ob[2], min[0]);
+  [y0, y1] = os(y0, y1, ob[1], ob[3], min[1]);
   const W = x1 - x0, H = y1 - y0;
   let naj = [1, 1];
   for (let c = 1; c <= najvec; c++)

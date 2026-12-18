@@ -275,6 +275,7 @@
   "zv.print.canvas": "Unendliche Tafel",
   "zv.print.sheets": "In Originalgröße auf mehreren Blättern",
   "zv.print.fit": "Verkleinert auf ein Blatt",
+  "zv.print.tooMany": "Eine Tafel, die mehr als {n} Blätter bräuchte, wird verkleinert auf ein Blatt gedruckt.",
   "zv.print.page": "Diese Seite (Seite {i})",
   "zv.print.all": "Ganzes Heft ({n} S.)",
   "zv.print.hint": "Das Druckfenster öffnet sich. Wähle einen Drucker oder »Als PDF speichern«. Evklids Notizen werden gedruckt, wenn sie nicht ausgeblendet sind.",

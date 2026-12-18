@@ -1245,10 +1245,17 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   // Tipkovnica (računalnik, tablica s tipkovnico): Ctrl/⌘+Z, Ctrl/⌘+Shift+Z ali Ctrl+Y.
   // Izbor z lasom: Delete ali Backspace izbriše, Ctrl/⌘+C kopira, Ctrl/⌘+X izreže, Ctrl/⌘+V prilepi (na tekočo stran).
   // Pogled s tipkovnico (načrt neskončne table, priloga D; tudi v ogledu): puščice premikajo (s Shift dlje), + in −
-  // povečujeta. Ne v polju, okencu ali lekciji ob zvezku in ne na elementu z lastnimi puščicami (drsnik, seznam).
+  // povečujeta. Le na neskončni tabli (navadna stran ostane kot prej: puščice drsijo kot v brskalniku) in le, ko je
+  // fokus na telesu strani ali na odru zvezka; ne v polju, okencu, plošči prepisa ali izpeljave, traku sličic, oknu za
+  // povečavo, plavajočem oknu, lekciji, kalkulatorju in ne na elementu z lastnimi puščicami (drsnik, seznam).
   const tipkePogleda = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || e.isComposing) return false;
-    if (e.target.closest?.("input, textarea, select, dialog, [contenteditable], [role=slider], [role=listbox], [role=menu], [role=radiogroup], [role=tablist], .zv-lekcija")) return false;
+    if (!jeNeskoncna(strani[pogon.tekoca]) || !koren.isConnected || koren.closest("[hidden]")) return false;
+    const cilj = e.target;
+    if (cilj !== document.body && cilj !== document.documentElement && !cilj?.closest?.(".zv-platno, .zv-platno-ovoj")) return false;
+    if (cilj?.closest?.("input, textarea, select, dialog, [contenteditable], [role=slider], [role=listbox], [role=menu], [role=radiogroup], [role=tablist], .zv-lekcija, .zv-prepis, .zv-izpeljava, .zv-slicice, .zv-trak, .zv-povecava, .in-okno")) return false;
+    // odprto okno za povečavo, okence, plavajoče okno z zvezkom ali kalkulator: tipke so njihove
+    if (koren.querySelector(".zv-povecava") || document.querySelector("dialog[open], #graph-overlay:not([hidden])") || koren.closest(".in-okno")) return false;
     const k = e.shiftKey ? 400 : 80;
     const premik = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key];
     if (premik) pogon.premakniPogled(...premik);

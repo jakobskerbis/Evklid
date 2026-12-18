@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
-import { mereStrani, obseg, obmocjeCrnila, jeNeskoncna, okvirPredmeta, zunajTable, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
+import { mereStrani, obseg, obmocjeCrnila, jeNeskoncna, okvirPredmeta, zunajTable, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
 import { KARO, CRTE, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
@@ -19,8 +19,8 @@ import { ustvariIzborPogona } from "./stran-izbor.js";
 import { ustvariPripomocke } from "./stran-pripomocki.js";
 import { ustvariCrkovanje } from "./stran-crkovanje.js";
 import { ustvariRazpored } from "./stran-neskoncna.js";
-import { epapir, risiStran, risiPapir, risiPotezo, jePapirTemen, pozabiPot, LOD, slikaCrnila, narisiSlikoCrnila } from "./stran-risanje.js";
-export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez, LOD, slikaCrnila, SLICICA_POTEZ } from "./stran-risanje.js";
+import { epapir, risiStran, risiPapir, risiPotezo, jePapirTemen, pozabiPot, LOD, slikaCrnila, narisiSlikoCrnila, sprostiSlike } from "./stran-risanje.js";
+export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez, LOD, slikaCrnila, sprostiSlike, SLICICA_POTEZ } from "./stran-risanje.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -222,10 +222,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       // neskončna tabla od daleč: črnilo iz predizrisane slike (raven podrobnosti, LOD; s skrito plastjo svinčnika,
       // ideja 49, poteza za potezo, ker slika riše vse črnilo)
       const st = strani[i];
-      const L = jeNeskoncna(st) && !brezSvincnika && kam.s < LOD.povecava && st.poteze.length >= LOD.potez ? slikaCrnila(slikeLod, st) : null;
+      // (le dovolj ostra slika: povečava zaslona k največ LOD.ostrina × merilo slike)
+      const L = jeNeskoncna(st) && !brezSvincnika && kam.s < LOD.povecava && st.poteze.length >= LOD.potez ? slikaCrnila(slikeLod, st, k) : null;
       if (L) {
         risiPapir(co, st.predloga, lw, okno, mereStrani(st), [X0, Y0, X1, Y1]);
-        narisiSlikoCrnila(co, L, okno, X0, Y0);
+        // le vidni del slike; slika pokriva območje črnila L.ob
+        narisiSlikoCrnila(co, L, okno);
         lod = true;
       } else risiStran(co, st, lw, okno);
       // neskončna tabla: viden rob na vseh štirih straneh (raste s tablo; načrt, odločitev 4A)
@@ -242,6 +244,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     oder.dataset.kamera = `${kam.x.toFixed(2)},${kam.y.toFixed(2)},${kam.s.toFixed(4)}`; // za preizkuse in iskanje napak
     if (lod) oder.dataset.lod = "1";
     else delete oder.dataset.lod;
+    // spet blizu: slike črnila niso več potrebne (pomnilnik)
+    if (kam.s >= LOD.povecava && slikeLod.size) sprostiSlike(slikeLod);
+    oder.dataset.lodSlik = String(slikeLod.size); // za preizkuse
     const t = Math.max(0, Math.min(strani.length - 1, stranNaY(vSvet(vw / 2, vh / 2)[1])));
     // izhodišče (točka 0, 0) tekoče strani v svetu: na neskončni tabli zamaknjeno za obseg (za preizkuse)
     oder.dataset.izhodisce = `${ox(t)},${oy(t)}`;
@@ -1031,8 +1036,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       kam.y = wy - y / kam.s;
     } else {
       const f = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1;
-      // Shift + kolesce brez vodoravnega premika (miška z enim kolescem) premakne vodoravno
-      const [dx, dy] = e.shiftKey && !e.deltaX ? [e.deltaY, 0] : [e.deltaX, e.deltaY];
+      // Shift + kolesce brez vodoravnega premika (miška z enim kolescem) premakne vodoravno, le na neskončni tabli
+      // (navadna stran kot prej)
+      const nesk = jeNeskoncna(strani[Math.max(0, Math.min(strani.length - 1, tekoca))]);
+      const [dx, dy] = nesk && e.shiftKey && !e.deltaX ? [e.deltaY, 0] : [e.deltaX, e.deltaY];
       kam.x += (dx * f) / kam.s;
       kam.y += (dy * f) / kam.s;
     }
@@ -1112,6 +1119,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       if (izbor) pocistiIzbor();
       const w0 = sirinaVseh();
       const [st] = strani.splice(i, 1);
+      sprostiSlike(slikeLod, st);
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       obZgodovini();
       if (poSpremembiStrani(w0)) return;
@@ -1123,6 +1131,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       stran.predmeti ||= [];
       if (izbor?.i === i || aktivna?.vlek) pocistiIzbor();
       const st = strani[i];
+      sprostiSlike(slikeLod, st);
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       const w0 = sirinaVseh();
       // neskončna tabla (stara ali nova): pogled ostane na istem mestu tekoče strani, tudi ko ima zamenjana drug obseg
@@ -1470,8 +1479,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return kotomer;
     },
     unici() {
-      for (const l of slikeLod.values()) l.cv.width = l.cv.height = 0; // sprosti pomnilnik slik (iOS)
-      slikeLod.clear();
+      sprostiSlike(slikeLod); // sprosti pomnilnik slik (iOS)
       ro.disconnect();
       cancelAnimationFrame(rafId);
       if (aktivna) clearTimeout(aktivna.drzi);

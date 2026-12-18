@@ -76,3 +76,117 @@ test("neskončna tabla, korak 8: listi A4 ležeče čez okvir črnila (prazni iz
   // navadna stran kot prej
   assert.match(svgStrani({ predloga: "karo", poteze: [] }), /viewBox="0 0 800 1120" width="800" height="1120" aria-hidden="true"><rect width="800" height="1120" fill="#fff"\/>/);
 });
+
+test("pregled tiska table: diagonala čez veliko tablo le listi, ki jih seka; nad MAX_LISTOV en pomanjšan list; predmet čez rob na obeh listih", async () => {
+  const { listiTable, OB_MAX, LIST } = await import("../public/zvezek/poteza.js");
+  const { listiZaTisk, MAX_LISTOV, prevecListov, predmetNaListu } = await import("../public/zvezek/tisk.js");
+  const M = OB_MAX;
+  // diagonala čez tablo 32000 × 32000 (pero z vmesnimi točkami in ravna črta z dvema): okvir bi bil 29 × 40 listov
+  const pts = Array.from({ length: 101 }, (_, i) => [-M + (2 * M * i) / 100, -M + (2 * M * i) / 100, 0.5]);
+  const velika = { format: "neskoncna", ob: [-M, -M, M, M], predloga: "tocke", poteze: [{ o: "pero", b: "modra", d: 0, pts }], predmeti: [] };
+  const l = listiTable(velika);
+  assert.ok(l.length >= (2 * M) / LIST[1] && l.length < 100, `diagonala: ${l.length} listov`);
+  assert.equal(listiTable({ ...velika, poteze: [{ o: "pero", b: "modra", d: 0, r: 1, pts: [pts[0], pts[100]] }] }).length, l.length, "ravna črta enako");
+  // vsak označen list res seka diagonalo (x = y) z debelino poteze
+  for (const [x0, y0, x1, y1] of l) assert.ok(Math.max(x0, y0) <= Math.min(x1, y1) + 10, JSON.stringify([x0, y0, x1, y1]));
+  // več kot MAX_LISTOV: v naravni velikosti ni mogoče, natisne se pomanjšana na en list
+  assert.equal(MAX_LISTOV, 40);
+  assert.ok(l.length > MAX_LISTOV && prevecListov(velika));
+  const [en] = listiZaTisk(velika);
+  assert.equal(listiZaTisk(velika).length, 1);
+  assert.deepEqual(listiZaTisk(velika), listiZaTisk(velika, "en"));
+  assert.ok(en.f < 0.05, JSON.stringify(en));
+  // pod mejo kot doslej
+  const mala = { format: "neskoncna", ob: [-3200, -1600, 6400, 4800], predloga: "karo", poteze: [{ o: "pero", b: "modra", d: 0, pts: [[-3000, -1400, 0.5], [3000, 3000, 0.5]] }], predmeti: [] };
+  assert.ok(!prevecListov(mala) && listiZaTisk(mala).length === listiTable(mala).length && listiZaTisk(mala).every((x) => x.f === 1));
+  assert.ok(!prevecListov({ predloga: "karo", poteze: pts.map((p) => ({ o: "pero", b: "modra", d: 0, pts: [p] })) }), "navadna stran nikoli");
+  // predmet: na vsakem listu, ki ga seka njegov okvir (ne le na listu levega zgornjega kota)
+  const levi = [0, 0, 1120, 800], desni = [1120, 0, 2240, 800], spodnji = [0, 800, 1120, 1600];
+  const graf = { vrsta: "graf", x: 1000, y: 700, w: 300, h: 200 };
+  assert.deepEqual([levi, desni, spodnji, [1120, 800, 2240, 1600]].map((ob) => predmetNaListu(graf, ob)), [true, true, true, true]);
+  const racun = { vrsta: "racun", x: 1120, y: 100, v: 30 }; // brez širine: le točka, na robu pripada desnemu listu
+  assert.deepEqual([predmetNaListu(racun, levi), predmetNaListu(racun, desni)], [false, true]);
+  assert.equal(predmetNaListu({ vrsta: "graf", x: NaN, y: 0 }, levi), false);
+});
+
+test("pregled tiska table: zapolnjen lik označi tudi notranje liste; obris peresa (krivulje) je ves na označenih listih", async () => {
+  const { listiTable, obris } = await import("../public/zvezek/poteza.js");
+  const st = (poteze) => ({ format: "neskoncna", ob: [-16000, -16000, 16000, 16000], predloga: "karo", poteze, predmeti: [] });
+  // pravokotnik čez 4 × 4 liste: rob seka 12 listov, polnilo še notranje 4
+  const lik = [[0, 0], [3360, 0], [3360, 2400], [0, 2400], [0, 0]].map(([x, y]) => [x, y, 0.5]);
+  assert.equal(listiTable(st([{ o: "pero", b: "modra", d: 0, r: 1, pts: lik }])).length, 12);
+  const poln = listiTable(st([{ o: "pero", b: "modra", d: 0, r: 1, f: 1, pts: lik }]));
+  assert.equal(poln.length, 16);
+  assert.ok(poln.some(([x0, y0, x1, y1]) => x0 < 1680 && x1 > 1680 && y0 < 1200 && y1 > 1200), "sredina lika");
+  // pero brez r z dolgimi odseki: vsaka točka narisanega obrisa (krivulje skozi razpolovišča) je na nekem listu
+  let seme = 7;
+  const nakljucno = () => ((seme = (seme * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (let n = 0; n < 60; n++) {
+    const pts = Array.from({ length: 2 + Math.floor(nakljucno() * 6) }, () => [Math.round(-6000 + nakljucno() * 12000), Math.round(-6000 + nakljucno() * 12000), nakljucno()]);
+    const s = { o: "pero", b: "modra", d: Math.floor(nakljucno() * 3), pts };
+    const l = listiTable(st([s]));
+    const o = obris(s), k = o.length, sr = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    for (let i = 0; i < k; i++) {
+      const [A, C, B] = [sr(o[(i - 1 + k) % k], o[i]), o[i], sr(o[i], o[(i + 1) % k])];
+      for (let t = 0; t <= 1; t += 0.05) {
+        const x = (1 - t) ** 2 * A[0] + 2 * t * (1 - t) * C[0] + t * t * B[0], y = (1 - t) ** 2 * A[1] + 2 * t * (1 - t) * C[1] + t * t * B[1];
+        assert.ok(l.some(([x0, y0, x1, y1]) => x >= x0 - 1e-6 && x <= x1 + 1e-6 && y >= y0 - 1e-6 && y <= y1 + 1e-6), `poteza ${n}: točka ${x}, ${y} na nobenem listu`);
+      }
+    }
+  }
+});
+
+test("pregled tiska table: pomanjšan list brez pregostega papirja (razmik pod 3 točke), list v naravni velikosti kot doslej", async () => {
+  const { OB_MAX, LIST } = await import("../public/zvezek/poteza.js");
+  const { listiZaTisk, NAJMANJ_RAZMIK } = await import("../public/zvezek/tisk.js");
+  const M = OB_MAX;
+  assert.equal(NAJMANJ_RAZMIK, 3);
+  const st = (predloga) => ({ format: "neskoncna", ob: [-M, -M, M, M], predloga, poteze: [{ o: "pero", b: "modra", d: 0, r: 1, pts: [[-M + 100, -M + 100, 0.5], [M - 100, M - 100, 0.5]] }], predmeti: [] });
+  // pike na tabli 32000 × 32000 pomanjšani na en list: brez vzorca (sicer 640 000 pik), črta je
+  for (const p of ["tocke", "karo", "sirok", "mm", "crte", "koord"]) {
+    const [en] = listiZaTisk(st(p), "en");
+    const svg = svgStrani(st(p), en.ob, LIST);
+    assert.ok(svg.length < 3000, `${p}: ${svg.length} znakov`);
+    assert.ok(svg.includes('stroke="#23408E"'), `${p}: poteza`);
+  }
+  // en list z redkejšim vzorcem: mreža ostane (KARO × merilo ≥ 3)
+  const majhna = { format: "neskoncna", ob: [-1600, -800, 3200, 2400], predloga: "karo", poteze: [{ o: "pero", b: "modra", d: 0, r: 1, pts: [[-1500, -700, 0.5], [3000, 2300, 0.5]] }], predmeti: [] };
+  const [m] = listiZaTisk(majhna, "en");
+  assert.ok(svgStrani(majhna, m.ob, LIST).includes("rgba(70, 110, 170, 0.28)"), "karo na pomanjšanem listu z dovolj razmika");
+  // milimetrski papir: najgostejša mreža (8 točk) izpade, 40 in 80 ostaneta
+  const mm = svgStrani({ ...majhna, predloga: "mm" }, m.ob, LIST);
+  assert.ok(!mm.includes("rgba(70, 110, 170, 0.2)\"") && mm.includes("rgba(70, 110, 170, 0.26)") && mm.includes("rgba(70, 110, 170, 0.42)"), "mm");
+  // list v naravni velikosti: vzorec kot doslej
+  const listi = listiZaTisk({ ...majhna, predloga: "tocke" });
+  assert.ok(svgStrani({ ...majhna, predloga: "tocke" }, listi[0].ob, LIST).match(/h0/g).length > 500);
+});
+
+// Navadne strani (vse velikosti, papirji in predloge, s potezami in brez) se natisnejo natanko kot pred neskončno tablo
+// (odtis SVG-ja iz različice pred koraki 5–8; ob namerni spremembi tiska strani se odtis posodobi).
+test("pregled tiska table: navadne strani natisnjene natanko kot prej (odtis SVG)", async () => {
+  const { createHash } = await import("node:crypto");
+  const { PREDLOGE_STRANI } = await import("../public/zvezek/oblike.js");
+  const crta = (a, b, n = 8) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n, 0.6]);
+  const poteze = [
+    { o: "pero", b: "rdeca", d: 0, pts: crta([100, 100], [300, 140]) },
+    { o: "oznacevalec", b: "rumena", d: 1, pts: crta([90, 120], [310, 120]) },
+    { o: "pero", b: "modra", d: 1, r: 1, pts: [[100, 300], [500, 300]] },
+    { o: "pero", b: "crna", d: 2, k: 2, pts: crta([100, 400], [700, 1000], 30) },
+    { o: "pero", b: "zelena", d: 1, r: 1, f: 1, pts: [[100, 600], [300, 600], [200, 800], [100, 600]] },
+    { o: "trak", b: "trak", d: 1, r: 1, pts: [[90, 300], [510, 300]] },
+  ];
+  const predloge = ["prazno", "karo", "sirok", "mm", "tocke", "crte", "koord", "stolpca", ...PREDLOGE_STRANI];
+  const h = createHash("sha256");
+  let n = 0;
+  for (const format of ["a4", "a4l", "a5", "a5l", "siroka", "tabla"]) for (const predloga of predloge) for (const pt of [[], poteze]) (h.update(svgStrani({ format, predloga, poteze: pt })), n++);
+  assert.equal(n, 132);
+  assert.equal(h.digest("hex"), "56b89b693161b81de529baa131832d9fe444fbb0b89bc9b6170858304266f0b3");
+});
+
+test("okence izvoza: opomba o pomanjšani tabli le, ko bi tabla potrebovala več kot MAX_LISTOV listov", () => {
+  const t = (k, v) => (v ? `${k}(${Object.values(v).join("/")})` : k);
+  const esc = (s) => String(s);
+  assert.ok(htmlIzvoza(0, 1, { esc, t, tabla: true, prevec: true }).includes("zv.print.tooMany(40)"));
+  assert.ok(!htmlIzvoza(0, 1, { esc, t, tabla: true }).includes("zv.print.tooMany"));
+  assert.ok(!htmlIzvoza(0, 1, { esc, t }).includes("zv.print.tooMany"));
+});
