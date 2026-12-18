@@ -299,6 +299,7 @@ export function risiStran(c, stran, lw, okno) {
   c.rect(0, 0, W, H);
   c.clip();
   const vidna = (s) => {
+    if (okno?.skrij?.(s)) return false; // plast »svinčnik« skrita (ideja 49): le na zaslonu
     if (!okno) return true;
     const b = s.okvir || (s.okvir = okvir(s.pts));
     const r = polmer(s, 1) + 1;

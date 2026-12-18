@@ -541,6 +541,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       if (o !== "pero" && povecava) (preklopiPovecavo(false), orodja.osvezi());
       if (o !== "laso") pogon?.pocistiIzbor();
     },
+    // plasti (ideja 49): pomožne črte s svinčnikom skrij ali pokaži; obvestilo pove, koliko jih je in kako se vrnejo
+    obSvincnik: (da) => {
+      let r = pogon?.skrijSvincnik(da) ?? { skrito: false, n: 0 };
+      if (r.skrito && !r.n) r = pogon.skrijSvincnik(false); // ni česa skriti: gumb ne ostane vklopljen
+      povecava?.osvezi(); // okno za povečavo pokaže isto kot stran
+      D.toast(t(r.skrito ? "zv.pencilHidden" : r.n ? "zv.pencilShown" : "zv.pencilNone", { paleta: t("zv.palette"), svincnik: t("zv.pen.svincnik") }));
+      return r.skrito;
+    },
     obEvklid: (da) => {
       pogon?.pocistiIzbor();
       skritiZapisi = pogon?.skrijPredmete(da) ?? false;
@@ -888,6 +896,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     },
     obDvojniDotik: () => orodja.preklopiRadirko(),
     obPokaziPredmete: () => orodja.pokaziEvklida(),
+    obPlast: () => (orodja.pokaziSvincnik(), D.toast(t("zv.pencilShown"))),
   });
   for (const st of strani) podpisi.set(st, podpisPrirejanj(st.predmeti));
   // Okno za povečavo (funkcija 17): spodaj na platnu; zapis gre v okvir na strani (povecava.js).

@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import SL from "../public/zvezek/sl.js";
 import { izZapisa, polmer } from "../public/zvezek/poteza.js";
-import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik } from "./zvezek-pomoc-brskalnik.js";
+import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek } from "./zvezek-pomoc-brskalnik.js";
 
 test.after(() => chromium?.close());
 
@@ -1090,6 +1090,91 @@ test("predstavitev (ideja 42) na tablici: tipke za urejanje ne spremenijo strani
       assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "1");
       await p.waitForTimeout(1200);
       await st(1);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("plasti (ideja 49): pomožne črte s svinčnikom se skrijejo in pokažejo; skritih radirka ne zbriše", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Konstrukcija", predloga: "prazno" } })).body.zvezek;
+    const s = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    // pero: vodoravna črta y = 200; svinčnik (k: 2): navpična črta x = 300 (od y 300 do 500)
+    const crtaZ = (o, x0, y0, x1, y1) => ({ o: "pero", b: "modra", d: 1, ...o, t: [x0 * 4, y0 * 4, 60, (x1 - x0) * 4, (y1 - y0) * 4, 0] });
+    const poteze = [crtaZ({}, 100, 200, 500, 200), crtaZ({ k: 2, b: "crna" }, 300, 300, 300, 500)];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze, predmeti: [], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: 1 } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      const barva = (x, y) =>
+        p.evaluate(
+          ([x, y]) => {
+            const oder = document.querySelector(".zv-oder");
+            const cv = oder.querySelector("canvas");
+            const r = cv.getBoundingClientRect(), or = oder.getBoundingClientRect();
+            const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+            const k = cv.width / r.width;
+            let naj = 255;
+            for (let d = -2; d <= 2; d++) {
+              const px = Math.round((or.left - r.left + (x - kx) * ks) * k) + d, py = Math.round((or.top - r.top + (y - ky) * ks) * k);
+              naj = Math.min(naj, cv.getContext("2d").getImageData(px, py, 1, 1).data[0]);
+            }
+            return naj;
+          },
+          [x, y],
+        );
+      assert.ok((await barva(300, 400)) < 200, "svinčnik viden");
+      // okence pripomočkov (sedem gumbov) ostane na telefonu v zaslonu
+      await p.locator("[data-prip]").click();
+      const prip = await p.locator(".zv-prip").evaluate((el) => [el.getBoundingClientRect().left, Math.max(...[...el.querySelectorAll("button")].map((b) => b.getBoundingClientRect().right))]);
+      assert.ok(prip[0] >= 0 && prip[1] <= 390, `okence pripomočkov v zaslonu: ${prip}`);
+      await p.locator("[data-prip]").click();
+      await pripomocek(p, "plast-svincnik");
+      await p.locator("#toast", { hasText: SL["zv.pencilHidden"].replace("{n}", "1") }).waitFor();
+      assert.equal(await p.locator("[data-plast-svincnik]").getAttribute("aria-pressed"), "true");
+      assert.ok((await barva(300, 400)) > 230, "svinčnik skrit");
+      assert.ok((await barva(200, 200)) < 200, "pero ostane");
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/76-plast-skrita.png` });
+      // radirka čez skrito črto je ne zbriše
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, [[250, 400], [300, 400], [350, 400]], { id: 81 });
+      await p.waitForTimeout(400);
+      assert.equal((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length, 2);
+      // spet pokaži
+      await pripomocek(p, "plast-svincnik");
+      await p.locator("#toast", { hasText: SL["zv.pencilShown"] }).waitFor();
+      assert.ok((await barva(300, 400)) < 200, "svinčnik spet viden");
+      // vidno črto ista radirka zbriše (preizkus zgoraj je res preizkusil skrito plast)
+      await p.locator('[data-orodje="radirka"]').click();
+      await poteza(p, [[250, 400], [300, 400], [350, 400]], { id: 82 });
+      for (let k = 0; k < 40 && (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length !== 1; k++) await p.waitForTimeout(150);
+      assert.equal((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length, 1);
+      // razveljavi vrne črto s svinčnikom; skrij; ponovi jo zbriše in pri tem pokaže plast (nič se ne zgodi nevidno)
+      await p.locator("[data-razveljavi]").click();
+      await pripomocek(p, "plast-svincnik");
+      assert.equal(await p.locator("[data-plast-svincnik]").getAttribute("aria-pressed"), "true");
+      assert.equal(await p.locator("[data-plast-svincnik]").getAttribute("title"), SL["zv.showPencil"]);
+      await p.locator("[data-ponovi]").click();
+      assert.equal(await p.locator("[data-plast-svincnik]").getAttribute("aria-pressed"), "false", "ponovi pokaže plast");
+      await p.locator("#toast", { hasText: SL["zv.pencilShown"] }).waitFor();
+      // 900–1023 px (mali prenosnik, tablica ležeče): okence pripomočkov se odpre pod vrstico orodij, v zaslonu in dosegljivo
+      for (const w of [960, 1010]) {
+        await p.setViewportSize({ width: w, height: 800 });
+        await p.locator("[data-prip]").click();
+        const g = await p.locator("[data-plast-svincnik]").evaluate((b) => {
+          const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          return { y: r.bottom, zadene: b.contains(document.elementFromPoint(x, y)) };
+        });
+        assert.ok(g.y <= 800 && g.zadene, `${w} px: ${JSON.stringify(g)}`);
+        await p.locator("[data-prip]").click();
+      }
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

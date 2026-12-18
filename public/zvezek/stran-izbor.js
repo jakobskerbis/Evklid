@@ -17,7 +17,7 @@ export function ustvariIzborPogona(ur) {
       return;
     }
     const st = ur.strani[a.i];
-    const kateri = zEksponenti(st.poteze, izbrane(st.poteze, a.pts));
+    const kateri = zEksponenti(st.poteze, izbrane(st.poteze, a.pts)).filter((k) => !ur.skrita(st.poteze[k]));
     if (!kateri.length) {
       const p = ur.predmetPri(a.i, (ob.x0 + ob.x1) / 2, (ob.y0 + ob.y1) / 2);
       ur.risiSvezo();
@@ -76,6 +76,7 @@ export function ustvariIzborPogona(ur) {
     const st = ur.strani[i];
     if (!st || !nove.length) return false;
     st.poteze.push(...nove);
+    ur.pokaziSvincnik(nove);
     ur.zapisi({ stran: st, dodane: nove, odstranjene: [] });
     ur.izbor = { i, poteze: nove, okvir: okvirIzbora(nove) };
     ur.narisi();
