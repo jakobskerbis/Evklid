@@ -167,6 +167,8 @@
   "zv.spell.none": "U odabiru nema riječi. Zaokruži napisani tekst.",
   "zv.spell.tooLong": "Odabir je predug za jednu provjeru. Zaokruži manje teksta.",
   "zv.spell.off": "Provjera pravopisa trenutno nije dostupna.",
+  "zv.spell.partial": "Evklid nije provjerio sve riječi.",
+  "zv.spell.unchecked": "Evklid nije mogao pouzdano provjeriti pravopis. Pokušaj ponovno ili zaokruži manje teksta.",
   "zv.spell.unreadable": "Evklid nije mogao pročitati zapis. Piši većim slovima ili zaokruži samo tekst.",
   "zv.spell.tooMany": "Previše provjera u kratkom vremenu. Pričekaj minutu.",
   "zv.step.short.unknown": "ne mogu pouzdano provjeriti",

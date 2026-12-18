@@ -167,6 +167,8 @@
   "zv.spell.none": "In der Auswahl sind keine Wörter. Kreise geschriebenen Text ein.",
   "zv.spell.tooLong": "Die Auswahl ist für eine Prüfung zu lang. Kreise weniger Text ein.",
   "zv.spell.off": "Die Rechtschreibprüfung ist gerade nicht verfügbar.",
+  "zv.spell.partial": "Evklid konnte nicht alle Wörter prüfen.",
+  "zv.spell.unchecked": "Evklid konnte die Rechtschreibung nicht zuverlässig prüfen. Versuche es noch einmal oder kreise weniger Text ein.",
   "zv.spell.unreadable": "Evklid konnte die Schrift nicht lesen. Schreib größer oder kreise nur den Text ein.",
   "zv.spell.tooMany": "Zu viele Prüfungen in kurzer Zeit. Warte eine Minute.",
   "zv.step.short.unknown": "nicht zuverlässig prüfbar",

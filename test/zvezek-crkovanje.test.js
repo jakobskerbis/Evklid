@@ -63,21 +63,68 @@ test("enočrkovna beseda »v« na koncu vrstice ostane svoja beseda, ne strešic
   }
 });
 
-test("odgovor modela: veljavne številke, brez podvojenih in predolgih; »?« pomeni neberljivo, <brez/> brez napak", () => {
-  assert.deepEqual(razberiPopravke('<p n="2">enačba</p>\n<p n="5">ploščina</p>', 5), [{ n: 2, popravek: "enačba" }, { n: 5, popravek: "ploščina" }]);
-  assert.deepEqual(razberiPopravke('<p n="6">x</p><p n="2">a</p><p n="2">b</p><p n="3"> </p>', 5), [{ n: 2, popravek: "a" }]);
-  assert.deepEqual(razberiPopravke(`<p n="1">${"a".repeat(41)}</p><brez/>`, 3), []);
-  assert.equal(razberiPopravke('<p n="0">?</p>', 3), null);
+test("odgovor modela: veljavne številke, brez podvojenih; »?« pomeni neberljivo, <brez/> brez napak", () => {
+  const ok = (popravki) => ({ popravki, popolno: true });
+  assert.deepEqual(razberiPopravke('<p n="2">enačba</p>\n<p n="5">ploščina</p>', 5), ok([{ n: 2, popravek: "enačba" }, { n: 5, popravek: "ploščina" }]));
+  assert.deepEqual(razberiPopravke('<p n="2">a</p><p n="2">b</p>', 5), ok([{ n: 2, popravek: "a" }]), "podvojena številka se prezre");
+  assert.deepEqual(razberiPopravke('<p n="0">?</p>', 3), { popravki: null });
   // atributa v obratnem vrstnem redu, b v enojnih narekovajih ali z narekovajem v besedi
-  assert.deepEqual(razberiPopravke(`<p b="enacba" n="2">enačba</p><p n='3' b='sola'>šola</p><p b='"x" n=1' n="1">y</p>`, 3), [{ n: 2, popravek: "enačba" }, { n: 3, popravek: "šola" }, { n: 1, popravek: "y" }]);
-  assert.deepEqual(razberiPopravke("<brez/>", 3), []);
-  assert.equal(razberiPopravke("Ne vem.", 3), null, "odgovor brez oblike ni »brez napak«");
-  // prebrana beseda (b): »popravek«, enak napisanemu, ni napaka; ohlapnejši zapis številke
-  assert.deepEqual(razberiPopravke('<p n="1" b="enacba">enačba</p><p n="2" b="graf">graf</p><p n=\'3\'>ploščina</p>', 3), [{ n: 1, popravek: "enačba" }, { n: 3, popravek: "ploščina" }]);
-  // odgovor v pravi obliki, a brez veljavnega popravka (številka zunaj, »?«): brez napak, ne »neberljivo«
-  assert.deepEqual(razberiPopravke('<p n="9">x</p><p n="1">?</p>', 3), []);
+  assert.deepEqual(razberiPopravke(`<p b="enacba" n="2">enačba</p><p n='3' b='sola'>šola</p><p b='"x" n=1' n="1">y</p>`, 3), ok([{ n: 2, popravek: "enačba" }, { n: 3, popravek: "šola" }, { n: 1, popravek: "y" }]));
+  assert.deepEqual(razberiPopravke("<brez/>", 3), ok([]));
+  assert.deepEqual(razberiPopravke('<p n="1" b="enacba">enačba</p><p n=\'3\'>ploščina</p>', 3), ok([{ n: 1, popravek: "enačba" }, { n: 3, popravek: "ploščina" }]));
   // nadzorni znaki in oznake ne pridejo v popravek
-  assert.deepEqual(razberiPopravke('<p n="1">ena\u0007čba<b></p>', 3), [{ n: 1, popravek: "ena čba b" }]);
+  assert.deepEqual(razberiPopravke('<p n="1">ena\u0007čba<b></p>', 3), ok([{ n: 1, popravek: "ena čba b" }]));
+});
+
+test("nepopoln odgovor ni »brez napak«: zavržen popravek, odgovor brez oblike ali prekinjen pri max_tokens", () => {
+  const delno = (popravki) => ({ popravki, popolno: false });
+  // popravek, enak napisani besedi, je zavržen: beseda ni preverjena, ne »brez napak«
+  assert.deepEqual(razberiPopravke('<p n="2" b="caj">caj</p>', 3), delno([]));
+  assert.deepEqual(razberiPopravke('<p n="1" b="enacba">enačba</p><p n="2" b="graf">graf</p>', 3), delno([{ n: 1, popravek: "enačba" }]));
+  // številka zunaj izbora, prazen, »?«, predolg popravek ali <p> brez številke
+  assert.deepEqual(razberiPopravke('<p n="9">x</p><p n="1">?</p>', 3), delno([]));
+  assert.deepEqual(razberiPopravke('<p n="6">x</p><p n="2">a</p><p n="3"> </p>', 5), delno([{ n: 2, popravek: "a" }]));
+  assert.deepEqual(razberiPopravke(`<p n="1">${"a".repeat(41)}</p><brez/>`, 3), delno([]));
+  assert.deepEqual(razberiPopravke('<p b="sola">šola</p>', 3), delno([]));
+  // odgovor brez pričakovane oblike: ni preverjeno (ne »neberljivo« in ne »brez napak«)
+  assert.deepEqual(razberiPopravke("Ne vem.", 3), delno([]));
+  assert.deepEqual(razberiPopravke("", 3), delno([]));
+  // prekinjen odgovor (stop_reason max_tokens): prebrani popravki ostanejo, a seznam ni popoln, tudi z <brez/>
+  assert.deepEqual(razberiPopravke('<p n="1">enačba</p><p n="2">plo', 3, { prekinjeno: true }), delno([{ n: 1, popravek: "enačba" }]));
+  assert.deepEqual(razberiPopravke("<brez/>", 3, { prekinjeno: true }), delno([]));
+  // več kot MAX_POPRAVKOV popravkov: prvih MAX_POPRAVKOV, seznam ni popoln
   const veliko = Array.from({ length: 30 }, (_, i) => `<p n="${i + 1}">b${i}</p>`).join("");
-  assert.equal(razberiPopravke(veliko, 80).length, MAX_POPRAVKOV);
+  const r = razberiPopravke(veliko, 80);
+  assert.equal(r.popravki.length, MAX_POPRAVKOV);
+  assert.equal(r.popolno, false);
+  assert.equal(razberiPopravke(Array.from({ length: MAX_POPRAVKOV }, (_, i) => `<p n="${i + 1}">b${i}</p>`).join(""), 80).popolno, true);
+});
+
+test("crkovanjeZvezka: odgovor, prekinjen pri max_tokens, ni popoln; en sam klic (brez ponovitve)", async () => {
+  const { crkovanjeZvezka, setClient } = await import("../server/instruktor/claude.js");
+  const prej = [process.env.ANTHROPIC_API_KEY, process.env.EVKLID_MOCK];
+  process.env.ANTHROPIC_API_KEY = "test";
+  delete process.env.EVKLID_MOCK;
+  const odgovori = [
+    { stop_reason: "max_tokens", content: [{ type: "text", text: '<p n="1">enačba</p><p n="2">plo' }] },
+    { stop_reason: "max_tokens", content: [{ type: "text", text: "<brez/>" }] },
+    { stop_reason: "end_turn", content: [{ type: "text", text: "<brez/>" }] },
+    { stop_reason: "end_turn", content: [{ type: "text", text: '<p n="0">?</p>' }] },
+  ];
+  let klici = 0;
+  setClient({ messages: { create: async () => (klici++, { ...odgovori.shift(), usage: { input_tokens: 1, output_tokens: 1 }, model: "claude-haiku-5-5" }) } });
+  try {
+    const slika = { imageBase64: "iVBORw0KGgo=", besed: 3 };
+    let r = await crkovanjeZvezka(slika);
+    assert.deepEqual([r.popravki, r.popolno, klici], [[{ n: 1, popravek: "enačba" }], false, 1]);
+    r = await crkovanjeZvezka(slika);
+    assert.deepEqual([r.popravki, r.popolno, klici], [[], false, 2]);
+    r = await crkovanjeZvezka(slika);
+    assert.deepEqual([r.popravki, r.popolno], [[], true], "izrecno <brez/> v celem odgovoru");
+    r = await crkovanjeZvezka(slika);
+    assert.equal(r.popravki, null, "neberljivo");
+  } finally {
+    setClient(null);
+    for (const [k, v] of [["ANTHROPIC_API_KEY", prej[0]], ["EVKLID_MOCK", prej[1]]]) v === undefined ? delete process.env[k] : (process.env[k] = v);
+  }
 });

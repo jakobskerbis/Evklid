@@ -167,6 +167,8 @@
   "zv.spell.none": "There are no words in the selection. Circle written text.",
   "zv.spell.tooLong": "The selection is too long for one check. Circle less text.",
   "zv.spell.off": "Spell check is not available right now.",
+  "zv.spell.partial": "Evklid could not check every word.",
+  "zv.spell.unchecked": "Evklid could not reliably check the spelling. Try again or circle less text.",
   "zv.spell.unreadable": "Evklid could not read the writing. Write larger or circle only the text.",
   "zv.spell.tooMany": "Too many checks in a short time. Wait a minute.",
   "zv.step.short.unknown": "can't check reliably",

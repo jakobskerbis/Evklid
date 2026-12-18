@@ -26,7 +26,7 @@
 //   DELETE /api/students/:id/zvezek/kos/zvezki/:zid | kos/strani/:sid | kos → { ok } (za vedno)
 //   POST   /api/students/:id/zvezek/namig { image, jezik }                   → { namig } ali { namig: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/skica { image, jezik, vnos, lastnosti }  → { ocena, opis } ali { ocena: null, code }
-//   POST   /api/students/:id/zvezek/crkovanje { image, besed }             → { popravki: [{ n, popravek }] } ali { popravki: null, code } (Haiku)
+//   POST   /api/students/:id/zvezek/crkovanje { image, besed }             → { popravki: [{ n, popravek }], popolno } ali { popravki: null, code } (Haiku)
 //   POST   /api/students/:id/zvezek/prepis { zid, sid, razlicica, image }   → { besedilo, razlicica } ali { besedilo: null, code }
 //   GET    /api/students/:id/zvezek/:zid/prepisi                            → { prepisi: [{ sid, razlicica, besedilo }] }
 //   GET    /api/account/zvezek-iskanje                    → { profili: [{ id, ime, pod15, dovoljeno }] } (stikalo starša)
@@ -655,7 +655,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
       preveri: (b) => (Number.isInteger(b.besed) && b.besed >= 1 && b.besed <= MAX_BESED_CRKOVANJA ? null : "Izbor nima besed ali jih ima preveč."),
       izvedi: async (slika) => {
         const out = await crkovanjeFn({ ...slika, besed: req.body.besed });
-        return { ...out, odgovor: out.popravki ? { popravki: out.popravki } : null };
+        // popolno: false (zavržen ali prekinjen odgovor) ni »brez napak«; odjemalec to pove učencu, brez ponovnega klica
+        return { ...out, odgovor: out.popravki ? { popravki: out.popravki, popolno: out.popolno === true } : null };
       },
     }),
   );

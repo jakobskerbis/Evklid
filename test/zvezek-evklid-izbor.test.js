@@ -441,6 +441,75 @@ test("Zvezek: Preveri črkovanje (ideja 48): napačna beseda rdeče podčrtana s
 });
 
 
+test("Zvezek: Preveri črkovanje: le zadnje preverjanje spremeni oznake in obvestilo; nepopoln odgovor ni »brez napak«", opts, async () => {
+  const A1 = { popravki: [], zamik: 1500 }; // starejše preverjanje, odgovor pride zadnji
+  const B1 = { popravki: [{ n: 3, popravek: "šola" }] };
+  const D1 = { popravki: [{ n: 2, popravek: "enačba" }] };
+  await withServer(
+    [],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Črkovanje", predloga: "crte" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        const crka = (x, y) => Array.from({ length: 9 }, (_, k) => [x + k * 1.2, y - 14 * Math.abs(Math.cos((Math.PI * k) / 8))]);
+        for (const x of [100, 114, 128, 160, 174, 188, 202]) await poteza(p, crka(x, 208));
+        for (const x of [100, 114, 128]) await poteza(p, crka(x, 238));
+        const preveri = async () => {
+          await p.locator('[data-orodje="laso"]').click();
+          await poteza(p, elipsa(155, 222, 90, 45));
+          await p.locator('.zv-izbor-okence [data-namen="crkovanje"]').click();
+        };
+        const toast = () => p.locator("#toast").textContent();
+        let odgovori = 0, padli = 0;
+        p.on("response", (r) => r.url().endsWith("/zvezek/crkovanje") && odgovori++);
+        p.on("requestfailed", (r) => r.url().endsWith("/zvezek/crkovanje") && padli++);
+        // A (počasen, prazen) in nato B (hiter, »šola«): B pride prvi, A pozneje ne pobriše oznake in ne javi »brez napak«
+        await preveri();
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "šola") }).waitFor({ timeout: 15000 });
+        await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.crkovanje === "šola");
+        while (odgovori < 2) await p.waitForTimeout(50);
+        await p.waitForTimeout(300);
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "šola");
+        assert.equal(await toast(), SL["zv.spell.found"].replace("{seznam}", "šola"));
+        // C (omrežje pade pozneje) in nato D (»enačba«): zastarela napaka omrežja ne prepiše obvestila
+        let prva = true;
+        await p.route("**/zvezek/crkovanje", async (route) => {
+          if (!prva) return route.continue();
+          prva = false;
+          await new Promise((r) => setTimeout(r, 1500));
+          await route.abort();
+        });
+        await preveri();
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "enačba") }).waitFor({ timeout: 15000 });
+        while (padli < 1) await p.waitForTimeout(50);
+        await p.waitForTimeout(300);
+        assert.equal(await toast(), SL["zv.spell.found"].replace("{seznam}", "enačba"));
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "enačba");
+        await p.unroute("**/zvezek/crkovanje");
+        // nepopoln odgovor: prazen → »ni preverjeno«, s popravki → popravki in »ne vseh besed«; le popoln prazen → »brez napak«
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.unchecked"] }).waitFor({ timeout: 15000 });
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "");
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.partial"] }).waitFor({ timeout: 15000 });
+        assert.ok((await toast()).startsWith(SL["zv.spell.found"].replace("{seznam}", "ura")));
+        await preveri();
+        await p.locator("#toast", { hasText: SL["zv.spell.ok"] }).waitFor({ timeout: 15000 });
+        assert.deepEqual(napake.filter((m) => !/net::ERR_FAILED/.test(m)), [], "le namerno prekinjena zahteva C");
+      } finally {
+        await ctx.close();
+      }
+    },
+    { crkovanja: [A1, B1, D1, { popravki: [], popolno: false }, { popravki: [{ n: 1, popravek: "ura" }], popolno: false }, { popravki: [] }] },
+  );
+});
+
 test("Zvezek: Vprašaj inštruktorja (funkcija 10): izrez gre v klepet kot slika z vpisanim vprašanjem, »Nazaj« vrne na isto stran", opts, async () => {
   await withServer([], async ({ base, signup }) => {
     const a = await signup(A);

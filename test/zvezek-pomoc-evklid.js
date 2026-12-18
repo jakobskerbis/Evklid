@@ -42,12 +42,13 @@ export async function withServer(prepisi, fn, { namigi = [], skice = [], rokopis
     strani.push({ dolzina: imageBase64.length, mediaType, slika: imageBase64 });
     return { text: rokopisi.length ? rokopisi.shift() : null, usage: null, model: "ponaredek" };
   };
-  // Ponaredek preverjanja črkovanja: naslednji seznam popravkov; zapomni si število besed.
+  // Ponaredek preverjanja črkovanja: naslednji seznam popravkov (popolno privzeto da, zamik v ms); zapomni si število besed.
   const zvezekCrkovanjeFn = async ({ besed, imageBase64 }) => {
     if (POSNETKI) fs.writeFileSync(`${POSNETKI}/79-crkovanje-slika.png`, Buffer.from(imageBase64, "base64")); // slika za model (ročni pregled)
     const o = crkovanja.length ? crkovanja.shift() : null;
     if (o) o.besed = besed;
-    return { popravki: o?.popravki ?? null, usage: null, model: "ponaredek" };
+    if (o?.zamik) await new Promise((r) => setTimeout(r, o.zamik));
+    return { popravki: o?.popravki ?? null, popolno: o?.popolno ?? true, usage: null, model: "ponaredek" };
   };
   const app = createApp(store, { accounts: true, scheduler: false, log: quiet, readCalcFn, zvezekNamigFn, zvezekSkicaFn, zvezekPrepisFn, zvezekCrkovanjeFn });
   const server = app.listen(0);

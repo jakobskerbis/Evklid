@@ -266,8 +266,9 @@ export async function zahtevajNamig(studentId, image, { jezik = "sl" } = {}) {
   const namig = typeof data?.namig === "string" ? data.namig.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, MAX_VNOS) : "";
   return { namig: namig || null, code: data?.code || null };
 }
-// Preveri črkovanje (ideja 48): besed besed na sliki (oštevilčene od 1) → { popravki: [{ n, popravek }] | null, code }
-// (server/zvezek.js POST …/zvezek/crkovanje). Popravki z neveljavno številko se zavržejo.
+// Preveri črkovanje (ideja 48): besed besed na sliki (oštevilčene od 1) → { popravki: [{ n, popravek }] | null, popolno, code }
+// (server/zvezek.js POST …/zvezek/crkovanje). Popravki z neveljavno številko se zavržejo; popolno le, ko ga strežnik
+// izrecno potrdi in ni zavržen noben popravek (le tak prazen seznam pomeni »brez napak«).
 export const MAX_BESED_CRKOVANJA = 80; // kot strežnik (server/zvezek.js)
 export async function zahtevajCrkovanje(studentId, image, { besed }) {
   let res;
@@ -278,11 +279,11 @@ export async function zahtevajCrkovanje(studentId, image, { besed }) {
   }
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new NapakaBranja(data?.error || data?.message || "", { code: data?.code || null, mreza: res.status === 503 && !!res.headers.get("X-Offline") });
-  if (!Array.isArray(data?.popravki)) return { popravki: null, code: data?.code || null };
+  if (!Array.isArray(data?.popravki)) return { popravki: null, popolno: false, code: data?.code || null };
   const popravki = data.popravki
     .filter((p) => Number.isInteger(p?.n) && p.n >= 1 && p.n <= besed && typeof p.popravek === "string" && p.popravek.trim())
     .map((p) => ({ n: p.n, popravek: p.popravek.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 40) }));
-  return { popravki, code: null };
+  return { popravki, popolno: data.popolno === true && popravki.length === data.popravki.length, code: null };
 }
 // Podobna naloga za vajo (funkcija 14): telo { vnos } (naloga na strani) ali { tema } (še ena iste teme) →
 // { vaja: { tema, ime, besedilo, resitev, odgovor? } } ali { vaja: null } (naloga nima teme z generatorjem, 404).

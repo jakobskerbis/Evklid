@@ -211,7 +211,9 @@ export function ustvariIzbor(ur) {
   }
   // Preveri črkovanje (ideja 48, j 4. 12. 2026, kartica »Na zahtevo z lasom (AI)«): besede izbora se oštevilčijo na
   // sliki (zravnaj.js besedeRokopisa), en klic Haiku vrne napačne besede s popravkom; Evklid jih rdeče podčrta in
-  // popravek zapiše pod njih (le na zaslonu, stran-crkovanje.js). Šteje v mejo porabe AI učenca.
+  // popravek zapiše pod njih (le na zaslonu, stran-crkovanje.js). Šteje v mejo porabe AI učenca. Oznake in obvestilo
+  // spremeni le zadnje poslano preverjanje (crkovanjeRod): odgovor ali napaka starejšega se prezre.
+  let crkovanjeRod = 0;
   async function preveriCrkovanje(iz, stran) {
     const sid = ur.D.getStudent()?.id;
     if (!sid) return;
@@ -221,19 +223,23 @@ export function ustvariIzbor(ur) {
     const image = slikaIzbora(besede.flatMap((b) => b.poteze), { besede });
     if (!image) return;
     ur.D.toast(ur.t("zv.spell.wait"));
+    const rod = ++crkovanjeRod;
     let r;
     try {
       r = await zahtevajCrkovanje(sid, image, { besed: besede.length });
     } catch (e) {
-      if (!ur.koren.isConnected) return;
+      if (!ur.koren.isConnected || rod !== crkovanjeRod) return;
       return ur.D.toast(e?.mreza ? ur.t("off.noConnection") : e?.code === "prevec" ? ur.t("zv.spell.tooMany") : currentLang() === "sl" && e?.message ? e.message : ur.t("zv.spell.off"));
     }
-    if (!ur.koren.isConnected || ur.polaTece()) return; // zvezek se je medtem zaprl ali se je začela pola
+    if (!ur.koren.isConnected || ur.polaTece() || rod !== crkovanjeRod) return; // zvezek zaprt, pola ali novejše preverjanje
     if (!r.popravki) return ur.D.toast(ur.t(r.code === "mock" ? "zv.spell.off" : "zv.spell.unreadable"));
     const i = ur.strani.indexOf(stran);
     if (i < 0) return;
     ur.pogon.oznaciCrkovanje(i, r.popravki.map((p) => ({ poteze: besede[p.n - 1].poteze, popravek: p.popravek })));
-    ur.D.toast(r.popravki.length ? ur.t("zv.spell.found", { seznam: r.popravki.map((p) => p.popravek).join(", ") }) : ur.t("zv.spell.ok"));
+    // »brez napak« le ob popolnem odgovoru; nepopoln (zavržen ali prekinjen) pove, da vse besede niso preverjene
+    const seznam = r.popravki.map((p) => p.popravek).join(", ");
+    if (r.popravki.length) ur.D.toast(ur.t("zv.spell.found", { seznam }) + (r.popolno ? "" : ` ${ur.t("zv.spell.partial")}`));
+    else ur.D.toast(ur.t(r.popolno ? "zv.spell.ok" : "zv.spell.unchecked"));
   }
   // Preveri mojo skico (ideja 9, j 3. 12. 2026): učenec obkroži skico grafa z zapisom funkcije; Evklid prebere funkcijo
   // (učenec jo potrdi), kalkulator izračuna lastnosti pravega grafa (ničle, teme …), model presodi, ali se skica ujema.

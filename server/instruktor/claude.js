@@ -711,7 +711,8 @@ export async function skicaZvezka({ imageBase64, mediaType = "image/png", jezik 
 // Preveri črkovanje (ideja 48, j 4. 12. 2026, kartica »Na zahtevo z lasom (AI)«): slika izbora, v kateri je vsaka beseda
 // v okvirju s številko (besede razdeli odjemalec, public/zvezek/zravnaj.js besedeRokopisa) → napačno črkovane besede s
 // popravkom. Jezik zapisa (ne vmesnika); formule, števila, enote in oznake se ne preverjajo. Haiku, brez razmišljanja.
-// Vrne { popravki: [{ n, popravek }] (lahko prazen) | null (zapisa ni mogel prebrati), usage, model }.
+// Vrne { popravki: [{ n, popravek }] (lahko prazen) | null (zapisa ni mogel prebrati), popolno, usage, model }; popolno le,
+// ko je odgovor cel in veljaven (razberiPopravke): samo popoln prazen seznam pomeni »brez napak«. Brez ponovnega klica.
 export const MAX_POPRAVEK = 40;
 export const MAX_POPRAVKOV = 20;
 export async function crkovanjeZvezka({ imageBase64, mediaType = "image/png", besed }) {
@@ -743,31 +744,36 @@ export async function crkovanjeZvezka({ imageBase64, mediaType = "image/png", be
     ],
   });
   const raw = final.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  return { popravki: razberiPopravke(raw, besed), usage: final.usage, model: final.model || OCR_MODEL };
+  return { ...razberiPopravke(raw, besed, { prekinjeno: final.stop_reason === "max_tokens" }), usage: final.usage, model: final.model || OCR_MODEL };
 }
-// Odgovor modela → [{ n, popravek }] ali null (neberljivo ali odgovor brez pričakovane oblike). Številke zunaj 1..besed,
-// podvojene, prazne, predolge in »popravki«, enaki prebrani besedi (b), se zavržejo; odgovor v pričakovani obliki brez
-// veljavnega popravka pomeni »brez napak«.
-export function razberiPopravke(raw, besed) {
+// Odgovor modela → { popravki: [{ n, popravek }], popolno } ali { popravki: null } (neberljivo, <p n="0">). Zavrže se
+// vrstica brez številke, številka zunaj 1..besed, prazen, »?« ali predolg popravek, »popravek«, enak prebrani besedi (b),
+// in vse nad MAX_POPRAVKOV; podvojena številka se prezre. popolno: odgovor ni prekinjen (max_tokens), ima pričakovano
+// obliko (vrstice <p> ali <brez/>) in nobena vrstica ni zavržena; le tak prazen seznam pomeni »brez napak«.
+export function razberiPopravke(raw, besed, { prekinjeno = false } = {}) {
   const popravki = [];
   const cisto = (v) => v.replace(/[\u0000-\u001f\u007f<>]+/g, " ").replace(/\s+/g, " ").trim();
-  let oblika = false;
+  let oblika = false, zavrzeno = false;
   // atributa n in b v poljubnem vrstnem redu; b sme biti v enojnih ali dvojnih narekovajih
   for (const m of String(raw).matchAll(/<p\s+([^>]*)>([\s\S]*?)<\/p>/g)) {
     const bm = /(?:^|\s)b\s*=\s*(?:"([^"]*)"|'([^']*)')/.exec(m[1]);
     const napisano = bm ? (bm[1] ?? bm[2]) : null;
     const nm = /(?:^|\s)n\s*=\s*["']?(\d+)/.exec(bm ? m[1].replace(bm[0], " ") : m[1]);
-    if (!nm) continue;
+    if (!nm) {
+      zavrzeno = true;
+      continue;
+    }
     const n = Number(nm[1]);
-    if (n === 0) return null;
+    if (n === 0) return { popravki: null };
     oblika = true;
+    if (popravki.some((p) => p.n === n)) continue;
     const popravek = cisto(m[2]);
-    if (n > besed || !popravek || popravek === "?" || popravek.length > MAX_POPRAVEK || popravki.some((p) => p.n === n)) continue;
-    if (napisano != null && cisto(napisano) === popravek) continue; // »popravek« je enak napisani besedi
-    popravki.push({ n, popravek });
-    if (popravki.length >= MAX_POPRAVKOV) break;
+    // »popravek«, enak napisani besedi, je neveljaven: beseda ni preverjena
+    const neveljaven = n > besed || !popravek || popravek === "?" || popravek.length > MAX_POPRAVEK || (napisano != null && cisto(napisano) === popravek);
+    if (neveljaven || popravki.length >= MAX_POPRAVKOV) zavrzeno = true;
+    else popravki.push({ n, popravek });
   }
-  return popravki.length || oblika || /<brez\s*\/>/.test(raw) ? popravki : null;
+  return { popravki, popolno: !prekinjeno && !zavrzeno && (oblika || /<brez\s*\/>/.test(raw)) };
 }
 
 export async function readCalcInk({ imageBase64, mediaType = "image/png", comma = true }) {

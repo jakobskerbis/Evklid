@@ -224,6 +224,8 @@ export default {
   "zv.spell.none": "V izboru ni besed. Obkroži napisano besedilo.",
   "zv.spell.tooLong": "Izbor je predolg za eno preverjanje. Obkroži manj besedila.",
   "zv.spell.off": "Preverjanje črkovanja trenutno ni na voljo.",
+  "zv.spell.partial": "Evklid ni preveril vseh besed.",
+  "zv.spell.unchecked": "Evklid črkovanja ni mogel zanesljivo preveriti. Poskusi znova ali obkroži manj besedila.",
   "zv.spell.unreadable": "Evklid zapisa ni mogel prebrati. Piši z večjimi črkami ali obkroži le besedilo.",
   "zv.spell.tooMany": "Preveč preverjanj v kratkem času. Počakaj minuto.",
   "zv.step.short.unknown": "ne znam zanesljivo preveriti",
