@@ -421,7 +421,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     // Kopija starejše aplikacije, ki formata strani ne pozna (pf: neskončna tabla 3, tabla 2, druge velikosti 1), je
     // obrezana na A4 meje: ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer
     // obrezala tablo).
-    const pozna = (l.vsebina?.pf || 0) >= potrebenPf(st.format);
+    const pozna = (l.vsebina?.pf || 0) >= potrebenPf(st.format, data.strani.find((s) => s.id === st.id)?.kosi);
     if (l.razlicica === st.razlicica && pozna) {
       // neskončna tabla: obseg s kopije (ista različica: kopija je novejša; neveljaven ostane strežnikov)
       if (st.format === "neskoncna" && cistOb(l.vsebina.ob)) st.ob = cistOb(l.vsebina.ob);

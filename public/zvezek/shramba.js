@@ -49,9 +49,10 @@ async function idb(nacin, fn) {
     }
   });
 }
-const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : void spomin.set(kljuc, v)));
-const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : void spomin.delete(kljuc)));
-async function vrstaVse(predpona) {
+// Tabla iz kosov (shramba-kosi.js) uporablja isto vrsto: en vnos na kos, ključ »profil:zvezek:stran:kx,ky«, polje kos.
+export const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : void spomin.set(kljuc, v)));
+export const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : void spomin.delete(kljuc)));
+export async function vrstaVse(predpona) {
   const db = await baza();
   if (!db) return [...spomin].filter(([k]) => k.startsWith(predpona)).map(([kljuc, v]) => ({ kljuc, ...v }));
   return new Promise((ok) => {
@@ -78,6 +79,7 @@ async function vrstaVse(predpona) {
 // na napravi (vseh profilov, ključ »profil:zvezek:stran«). Vrne { ostale: strani, ki jih strežnik ni sprejel (odjava
 // bi jih z napravo izbrisala), mreza: vse neuspele zaradi povezave }. Največ »rok« ms, polovica za odprte strani.
 const odprte = new Set(); // { predOdjavo, kljuci, mreza(kljuc) } vsake odprte shrambe
+export const prijaviOdprto = (o) => (odprte.add(o), () => odprte.delete(o)); // tudi shramba-kosi.js
 export async function posljiPredOdjavo(rok = 8000) {
   const konec = Date.now() + rok;
   const ostane = () => Math.max(1, konec - Date.now());
@@ -87,8 +89,13 @@ export async function posljiPredOdjavo(rok = 8000) {
   const odprtiKljuci = new Set(shrambe.flatMap((o) => o.kljuci()));
   const mreza = new Set(); // ključi, ki niso šli zaradi povezave
   const poslani = new Set(); // ključi, ki jih je poslala ta zanka (njen izid velja, ne stanje shrambe)
+  const kosi = []; // kosi zaprtih tabel iz kosov gredo po svoji poti (shramba-kosi.js posljiKose)
   for (const v of (await pocakaj(vrstaVse(""), ostane())) || []) {
     if (odprtiKljuci.has(v.kljuc) || Date.now() >= konec) continue;
+    if (v.kos) {
+      kosi.push(v);
+      continue;
+    }
     const [profil, zid, sid] = String(v.kljuc).split(":");
     poslani.add(v.kljuc);
     try {
@@ -100,6 +107,11 @@ export async function posljiPredOdjavo(rok = 8000) {
       mreza.add(v.kljuc);
     }
   }
+  if (kosi.length && Date.now() < konec) {
+    for (const v of kosi) poslani.add(v.kljuc);
+    const r = await pocakaj(import("./shramba-kosi.js").then((m) => m.posljiKose(kosi, { konec, odhod: true })).catch(() => null), ostane());
+    for (const v of kosi) if (!r || r.mreza.has(v.kljuc)) mreza.add(v.kljuc);
+  }
   const ostale = (await pocakaj(vrstaVse(""), 2000)) || [];
   const zaradiMreze = (k) => (poslani.has(k) ? mreza.has(k) : shrambe.some((o) => o.mreza(k)));
   return { ostale: ostale.length, mreza: ostale.length > 0 && ostale.every((v) => zaradiMreze(v.kljuc)) };
@@ -107,7 +119,7 @@ export async function posljiPredOdjavo(rok = 8000) {
 globalThis.evklidZvezekPredOdjavo = posljiPredOdjavo;
 
 // Napaka API z oznako (code) iz strežnika; mreza = ni povezave.
-class NapakaZvezka extends Error {
+export class NapakaZvezka extends Error {
   constructor(status, body, mreza = false) {
     super(body?.error || `HTTP ${status}`);
     this.status = status;
@@ -249,7 +261,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   // Strani tega zvezka, ki so ostale na napravi (zaprt zavihek, brez povezave): { id strani: { vsebina, razlicica } }.
   async function naNapravi(zid) {
     const out = {};
-    for (const v of await vrstaVse(`${studentId}:${zid}:`)) out[v.sid] = v;
+    for (const v of await vrstaVse(`${studentId}:${zid}:`)) if (!v.kos) out[v.sid] = v; // kosi: shramba-kosi.js
     return out;
   }
   // Ponovni poskus, ko se povezava vrne (in vsakih 15 s): samo strani, ki čakajo na povezavo.
@@ -259,7 +271,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     if (!caka.size || poskusTece) return;
     poskusTece = true;
     try {
-      const naprava = new Map((await vrstaVse(`${studentId}:`)).map((v) => [v.sid, v]));
+      const naprava = new Map((await vrstaVse(`${studentId}:`)).filter((v) => !v.kos).map((v) => [v.sid, v]));
       for (const [sid, zid] of [...caka]) {
         if (cakajo.has(sid)) continue;
         // Odprta stran: zapis z njeno trenutno vsebino in različico (sicer bi naslednji zapis veljal za spor).

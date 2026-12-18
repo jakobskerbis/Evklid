@@ -42,9 +42,10 @@ export const obseg = (s) => (jeNeskoncna(s) ? cistOb(s.ob) || ZACETNI_OB.slice()
 // s: stran ali { format, ob } (vsebina s strežnika ali naprave).
 export const obsegVsebine = (s) => (jeNeskoncna(s) ? obseg(s) : [0, 0, ...mejeVsebine(s?.format)]);
 // pf, ki ga mora imeti zapis strani (kopija na napravi, strežnik: PUT), da ga stran sprejme: 1 velikost strani
-// (funkcija 30), 2 tabla (ideja 44), 3 neskončna tabla. Novejši pf pozna vse starejše.
+// (funkcija 30), 2 tabla (ideja 44), 3 neskončna tabla. Novejši pf pozna vse starejše. Tabla iz kosov (kosi: kazalo s
+// strežnika) potrebuje PF_KOSI: kopija cele strani (pf 3) je ne prepiše, ampak gre med spore (zvezek.js).
 export const PF = 3;
-export const potrebenPf = (format) => (format === "neskoncna" ? 3 : format === "tabla" ? 2 : format && format !== "a4" ? 1 : 0);
+export const potrebenPf = (format, kosi) => (kosi ? PF_KOSI : format === "neskoncna" ? 3 : format === "tabla" ? 2 : format && format !== "a4" ? 1 : 0);
 // Tabla iz kosov (korak 9, načrt tabla-iz-kosov-nacrt.md; strežnik server/zvezek-kosi.js): neskončna tabla se shrani v
 // stalnih kosih KOS × KOS točk strani. Kos poteze določi njena prva točka, kos živega predmeta njegova lega (x, y);
 // poteza sme segati čez rob kosa. Zapis kosov (PUT …/kosi) ima pf: PF_KOSI. Lega se prej zaokroži na desetinko kot na
