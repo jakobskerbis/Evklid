@@ -4,6 +4,7 @@ import { locale } from "../i18n-osnova.js";
 import { icon } from "../icons.js";
 import { izZapisa, jeNeskoncna } from "./poteza.js";
 import { narisiSlicico } from "./stran.js";
+import { vsebinaRazlicice } from "./kosi-vse.js"; // tabla iz kosov: glava in vsi kosi različice
 import { okence } from "./knjiznica.js";
 
 export function ustvariMoznostiStrani(ur) {
@@ -141,10 +142,10 @@ export function ustvariMoznostiStrani(ur) {
             cv.getContext("2d")?.clearRect(0, 0, cv.width, cv.height);
             opomba.hidden = true;
             try {
-              if (!vsebine.has(rid)) vsebine.set(rid, ur.shramba.razlicica(ur.zid, st.id, rid).then((r) => r.vsebina));
+              if (!vsebine.has(rid)) vsebine.set(rid, ur.shramba.razlicica(ur.zid, st.id, rid).then(vsebinaRazlicice));
               const vs = await vsebine.get(rid);
               if (cv.dataset.rid !== rid) return; // medtem izbrana druga
-              narisiSlicico(cv, { predloga: st.predloga, format: st.format, poteze: (vs?.poteze || []).map(izZapisa), predmeti: [] });
+              narisiSlicico(cv, { predloga: st.predloga, format: st.format, ...(vs?.ob ? { ob: vs.ob } : {}), poteze: (vs?.poteze || []).map(izZapisa), predmeti: [] });
               // sličica riše le poteze: predmeti (izračuni, grafi, slike, tiskano) se le preštejejo
               const np = ur.predmetiIz(vs, st.format).length;
               opomba.hidden = !np;

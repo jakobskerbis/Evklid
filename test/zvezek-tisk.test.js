@@ -206,3 +206,37 @@ test("pregled tiska table: le trak (na papirju neviden) je kot prazna tabla, v n
   }
   assert.deepEqual(listiTable(sTrakom), [[0, 0, 1120, 800]]);
 });
+
+test("tabla iz kosov (PR 6): tisk zajame črnilo vseh kosov, tudi nenaloženih (naloziVse po 32 kosov z napredkom); stran v urejevalniku ostane nespremenjena", async () => {
+  const { listiTable, okvir } = await import("../public/zvezek/poteza.js");
+  const { listiZaTisk } = await import("../public/zvezek/tisk.js");
+  const { naloziVse } = await import("../public/zvezek/kosi-vse.js");
+  const { tablaKosov, gostota, SIR, VIS, NALOZENI } = await import("./zvezek-kosi-pomoc.js");
+  const f = tablaKosov();
+  const prej = f.st.poteze.slice();
+  const napredek = [];
+  const { stran, kosov, vseh } = await naloziVse(f.st, { kazalo: f.kazalo, nalozen: f.nalozen, preberi: f.preberi, obNapredku: (n, v) => napredek.push([n, v]) });
+  // 40 kosov, 4 naloženi: 36 prebranih v dveh zahtevah (32 + 4), naloženi se ne berejo znova
+  assert.deepEqual([kosov, vseh], [SIR * VIS, SIR * VIS]);
+  assert.deepEqual(f.zahteve.map((z) => z.length), [32, 4]);
+  assert.ok(!f.zahteve.flat().some((k) => NALOZENI.includes(k)));
+  assert.deepEqual(napredek, [[32, 36], [36, 36]]);
+  // kopija: vse poteze strežnika + poteza samo na napravi (v nenaloženem kosu) natanko enkrat; naložene ohranijo istovetnost
+  let vsota = 0;
+  for (let ky = 0; ky < VIS; ky++) for (let kx = 0; kx < SIR; kx++) vsota += gostota(kx, ky);
+  assert.equal(stran.poteze.length, vsota + 1);
+  assert.equal(stran.poteze.filter((s) => s === f.lokalna).length, 1);
+  assert.ok(prej.every((s) => stran.poteze.includes(s)));
+  assert.equal(f.st.poteze.length, prej.length, "stran v urejevalniku: brez novih potez (meja pomnilnika)");
+  assert.ok(f.st.poteze.every((s, i) => s === prej[i]));
+  // listi tiska kopije pokrijejo vsako potezo (tudi v kosih, ki niso bili naloženi); stran v urejevalniku ne
+  const pokrito = (listi, s) => {
+    const o = okvir(s.pts);
+    return listi.some((l) => o.x0 >= l[0] && o.x1 <= l[2] && o.y0 >= l[1] && o.y1 <= l[3]) || listi.filter((l) => o.x1 >= l[0] && o.x0 <= l[2] && o.y1 >= l[1] && o.y0 <= l[3]).length > 1;
+  };
+  const listi = listiTable(stran);
+  assert.ok(stran.poteze.every((s) => pokrito(listi, s)));
+  assert.ok(!stran.poteze.every((s) => pokrito(listiTable(f.st), s)), "brez naloziVse bi tisk izpustil nenaložene kose");
+  const [en] = listiZaTisk(stran, "en");
+  assert.ok(stran.poteze.every((s) => pokrito([en.ob], s)), "pomanjšan list: ves okvir črnila");
+});

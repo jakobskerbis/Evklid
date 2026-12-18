@@ -393,7 +393,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     get uporabiPapir() { return uporabiPapir; }, get urejenePole() { return urejenePole; }, get ustvariPredmet() { return ustvariPredmet; },
     get velikostGrafa() { return velikostGrafa; }, get vMerilu() { return vMerilu; }, get vrniNa() { return vrniNa; }, set vrniNa(v) { vrniNa = v; },
     get zapiram() { return zapiram; }, get zapriPovecavo() { return zapriPovecavo; }, get zavrnjena() { return zavrnjena; }, get zid() { return zid; },
-    get zivoEl() { return zivoEl; }, get naDotik() { return naDotik; },
+    get zivoEl() { return zivoEl; }, get naDotik() { return naDotik; }, get naloziVse() { return kosi.naloziVse; }, get osveziSlicico() { return osveziSlicico; },
   };
   // tabla iz kosov (zvezek-kosi.js): shranjevanje po kosih in nalaganje po vidnem delu; urejevalnik shranjuje prek ovoja
   const kosi = ustvariKoseZvezka(ur, { cela: shrambaStrani(), studentId: shrambaZa, stanje: (s, koda) => urejevalnik?.stanje(s, koda), polno: (...a) => urejevalnik?.polno(...a) });
@@ -601,7 +601,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         return `<li><button type="button" class="zv-slicica" data-i="${i}" aria-label="${esc(ime)}"${jz ? ` title="${esc(jz.ime)}" data-jz="${esc(jz.ime)}"` : ""}><canvas aria-hidden="true"></canvas>${jz ? `<span class="zv-jez-trak" style="background:${BARVE_JEZICKOV[jz.b]}" aria-hidden="true"></span>` : ""}<span>${i + 1}</span></button></li>`;
       })
       .join("");
-    slicice.querySelectorAll("canvas").forEach((cv, i) => narisiSlicico(cv, strani[i]));
+    slicice.querySelectorAll("canvas").forEach((cv, i) => narisiSlicico(cv, kosi.zaSlicico(strani[i])));
     izrisiJezicke();
     // povezave na strani (funkcija 24): zaporedna številka ali jeziček strani se je morda spremenil
     for (const b of koren.querySelectorAll("[data-zv-povezava]")) {
@@ -679,7 +679,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       setTimeout(() => {
         const i = strani.indexOf(st);
         const cv = slicice.querySelector(`[data-i="${i}"] canvas`);
-        if (cv) narisiSlicico(cv, st);
+        if (cv) narisiSlicico(cv, kosi.zaSlicico(st));
       }, 500),
     );
   };
@@ -775,7 +775,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const razlicica = st.razlicica;
     const pr = (async () => {
       try {
-        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikeRokopisa(st));
+        // tabla iz kosov: vsi kosi (zvezek-kosi.js naloziVse; izrezov ostane do NAJVEC_IZREZOV)
+        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikeRokopisa(await kosi.naloziVse(st)));
         if (r?.code === "mock") {
           prepisStop = true;
           return false;

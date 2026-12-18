@@ -20,7 +20,7 @@ import { prvaCrta } from "./zravnaj.js";
 import { ustvariPripomocke } from "./stran-pripomocki.js";
 import { ustvariCrkovanje } from "./stran-crkovanje.js";
 import { ustvariRazpored } from "./stran-neskoncna.js";
-import { epapir, risiStran, risiPapir, risiPotezo, jePapirTemen, pozabiPot, LOD, slikaCrnila, narisiSlikoCrnila, sprostiSlike } from "./stran-risanje.js";
+import { epapir, risiStran, risiPapir, risiPotezo, jePapirTemen, pozabiPot, LOD, slikaCrnila, narisiSlikoCrnila, sprostiSlike, risiObriseKosov } from "./stran-risanje.js";
 export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez, LOD, slikaCrnila, sprostiSlike, SLICICA_POTEZ } from "./stran-risanje.js";
 
 const PEN_KEY = "evklid.pisalo";
@@ -231,6 +231,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         narisiSlikoCrnila(co, L, okno);
         lod = true;
       } else risiStran(co, st, lw, okno);
+      risiObriseKosov(co, st, okno); // tabla iz kosov: nenaloženi kosi (zvezek-kosi.js)
       // neskončna tabla: viden rob na vseh štirih straneh (raste s tablo; načrt, odločitev 4A)
       if (!epapir && jeNeskoncna(strani[i])) {
         co.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.45)" : "rgba(15, 23, 42, 0.28)";

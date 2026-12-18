@@ -13,6 +13,8 @@ import { htmlPosnetka, privzetaHitrost, casovnica, ustvariPredvajalnik, obmocjeP
 import { najdiNalogo, imeNaloge, povzetek } from "./naloga.js";
 
 export function ustvariOgled(ur) {
+  // Tabla iz kosov (zvezek-kosi.js naloziVse): kopija strani z vsemi kosi; napredek v obvestilu (le, ko se kaj bere).
+  const celaStran = (st) => ur.naloziVse(st, { obNapredku: (n, vseh) => ur.D.toast(ur.t("zv.chunks.loading", { p: Math.round((100 * n) / vseh) })) });
   // Kazalo (ideja 16): skok na stran z jezičkom in jeziček tekoče strani (ime, barva; prazno ime ga odstrani).
   async function odpriKazalo() {
     const i = ur.pogon.tekoca;
@@ -128,7 +130,12 @@ export function ustvariOgled(ur) {
   // Posnetek pisanja (ideja 20): tekoča stran se predvaja potezo za potezo; ob zaprtju se predvajanje ustavi.
   async function odpriPosnetek() {
     const i = Math.max(0, ur.pogon.tekoca);
-    const st = ur.strani[i];
+    let st = ur.strani[i];
+    try {
+      st = st && (await celaStran(st));
+    } catch (e) {
+      return ur.D.toast(ur.napakaBesedilo(e));
+    }
     if (!st?.poteze.length) return ur.D.toast(ur.t("zv.replay.empty"));
     let pred = null;
     await okence(htmlPosnetka(i, { esc: ur.esc, t: ur.t, icon, hitrost: privzetaHitrost(casovnica(st.poteze).skupaj) }), {
@@ -208,7 +215,16 @@ export function ustvariOgled(ur) {
     if (gumb) gumb.disabled = true;
     ur.D.toast(ur.t("zv.print.preparing"));
     try {
-      const r = await natisni(v.obseg === "vse" ? ur.strani : [ur.strani[i]], { naslov: ur.data.zvezek.naslov, ustvariPredmet: ur.ustvariPredmet, ...(ur.skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi: ur.izrisi, aktivno: () => ur.koren.isConnected, tabla: v.tabla === "en" ? "en" : "listi" });
+      let strani = v.obseg === "vse" ? ur.strani : [ur.strani[i]];
+      try {
+        const cele = [];
+        for (const st of strani) cele.push(await celaStran(st)); // po vrsti (en napredek naenkrat)
+        strani = cele;
+      } catch (e) {
+        return ur.D.toast(ur.napakaBesedilo(e));
+      }
+      if (!ur.koren.isConnected) return;
+      const r = await natisni(strani, { naslov: ur.data.zvezek.naslov, ustvariPredmet: ur.ustvariPredmet, ...(ur.skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi: ur.izrisi, aktivno: () => ur.koren.isConnected, tabla: v.tabla === "en" ? "en" : "listi" });
       if (r?.nedokoncani) ur.D.toast(ur.t("zv.print.incomplete", { n: r.nedokoncani }));
     } finally {
       tiskam = false;

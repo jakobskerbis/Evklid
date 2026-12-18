@@ -34,7 +34,7 @@ import { cistJezicek } from "./kazalo.js";
 const ZAMIK = 1200; // ms po zadnji spremembi (kot shramba.js)
 export const PAKET_B = 900_000; // telo PUT pod 1 MB (express.json), z rezervo za glavo
 const MAX_V_PAKETU = 64; // server/zvezek-kosi.js MAX_KOSOV_ZAPIS
-const MAX_BRANJE = 32; // server/zvezek-kosi.js MAX_KOSOV_BRANJE
+export const MAX_BRANJE = 32; // server/zvezek-kosi.js MAX_KOSOV_BRANJE
 const KEEPALIVE_B = 60_000; // brskalnik dovoli keepalive do 64 KB teles hkrati
 const KROGI = 4; // največ krogov (409, 423, 413) na eno shranjevanje
 
@@ -74,7 +74,7 @@ async function zahteva(url, { method = "GET", body, odhod = false } = {}) {
   return data;
 }
 // GET …/kosi?k=… po MAX_BRANJE: Map ključ → { kx, ky, razlicica, vsebina | null, neberljiv? }
-async function beri(pot, kljuci) {
+export async function beri(pot, kljuci) {
   const out = new Map();
   for (let i = 0; i < kljuci.length; i += MAX_BRANJE) {
     const r = await zahteva(`${pot}?k=${encodeURIComponent(kljuci.slice(i, i + MAX_BRANJE).join(";"))}`);

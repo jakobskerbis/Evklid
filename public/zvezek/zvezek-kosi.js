@@ -14,16 +14,22 @@
 //   shranjena), kos s potezo ali predmetom iz zgodovine (razveljavi in ponovi bi sicer delala na potezah, ki jih ni) in
 //   kos z izbranimi potezami. Odložen kos ostane v kazalu z okvirjem črnila, da se ob vrnitvi naloži znova. Meja se
 //   preveri ob vsakem tiku, ko se konča zadnje nalaganje in ko je shramba kosov spet shranjena (pospravi).
-// - Od daleč (raven podrobnosti, stran-risanje.js LOD) se zaenkrat naložijo vsi vidni kosi kot blizu (meja tedaj velja
-//   le za kose zunaj vidnega dela); tisk, sličica, prepis in predogled različice so PR 6 (naloziVse).
+// - Od daleč (več kot MAX_CISTIH kosov z vidnim črnilom, npr. »Pokaži celo tablo«) se ne naloži nič novega: naloženi
+//   kosi ostanejo, nenaloženi se pokažejo kot okvirji črnila iz kazala (stran-risanje.js risiObriseKosov, PR 6).
+// - Cela tabla (PR 6, kosi-vse.js): naloziVse(st, { budget, obNapredku }) vrne kopijo strani s črnilom vseh kosov (tisk
+//   in PDF, posnetek, prepis rokopisa); stran v urejevalniku ostane pod mejo pomnilnika. zaSlicico(st): kopija s
+//   NAJ_SLICICA najgostejšimi kosi za sličico (manjkajoči se naložijo v ozadju, nato ur.osveziSlicico).
 // - Stanje v glavi združi obe shrambi (skupnoStanje: napaka > ni povezave > shranjujem > shranjeno). Po sporu (409)
 //   se tabla nariše znova in obvestilo pove, da so spremembe združene.
-import { ustvariShramboKosov } from "./shramba-kosi.js";
+import { ustvariShramboKosov, beri } from "./shramba-kosi.js";
 import { vidniKosi, kosPoteze, kljuc, izKljuca, razdeli } from "./kosi.js";
 import { KOS, kljucKosa, okvir, obseg } from "./poteza.js";
 import { NapakaZvezka } from "./shramba.js";
+import { naloziVse, izberiKose, preberiKose, sestavi, okvirjiNenalozenih, steviloVidnih, NAJ_SLICICA } from "./kosi-vse.js";
+import { obrisiKosov } from "./stran-risanje.js";
 
 export const MAX_CISTIH = 24;
+const ZAMIK_SLICICE = 1000; // ms po nalaganju vidnih kosov, preden sličica prebere svoje kose
 const RED = ["saved", "saving", "offline", "error"];
 const stanja = { cela: ["saved", null], kosi: ["saved", null] };
 // Stanje obeh shramb (vir "cela" ali "kosi"): vrne [stanje, koda] tiste, ki je slabša.
@@ -125,9 +131,12 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     koren.dataset.kosiNalozeni = String(n);
     koren.dataset.kosiNalaganje = String(nalaganje);
   }
-  // nove poteze v strani (naloženi ali združeni kosi): okvir, izris, število potez; sličice le po sporu
+  // nove poteze v strani (naloženi ali združeni kosi): okvir, okvirji nenaloženih kosov, izris, število potez; sličice
+  // le po sporu
   function osvezi(st, slicice = false) {
     for (const s of st.poteze) s.okvir ||= okvir(s.pts);
+    const t = tabele.get(st);
+    if (t && g) obrisiKosov.set(st, okvirjiNenalozenih(t.kazalo, (k) => g.s.nalozen(t.sid, k)));
     ur.pogon?.narisi();
     ur.steviloPotez?.();
     if (slicice) ur.izrisiSlicice?.();
@@ -139,9 +148,7 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     tabele.set(st, t);
     t.odpiranje = sk()
       .odpriTablo(ur.zid, st, { kazalo: st.kazalo || [] })
-      .then((r) => {
-        if (r?.obnovljeni?.length) osvezi(st);
-      })
+      .then(() => osvezi(st))
       .catch(() => {});
     return t;
   }
@@ -220,7 +227,9 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   function nalozi(st, t, okno) {
     const s = g.s;
     t.okno = okno;
-    const kljuci = vidniKosi([...t.kazalo.values()], okno);
+    // od daleč (pregled cele table): nič novega, naloženi vidni kosi ostanejo
+    const dalec = steviloVidnih(t.kazalo, okno) > MAX_CISTIH;
+    const kljuci = vidniKosi([...t.kazalo.values()], okno).filter((k) => !dalec || s.nalozen(t.sid, k));
     // potrebni: vidni in obroč; tudi kosi v celicah ob oknu, ki jih v kazalu ni (nov kos te naprave, ko je shranjen)
     const [cx0, cy0, cx1, cy1] = okno.map((v) => Math.floor(v / KOS));
     for (const k of kljuci) t.rabljen.set(k, tik);
@@ -281,6 +290,51 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   // pogon obKamera: ob vsakem izrisu (premik, povečava, nova stran); delo enkrat na sliko
   function poKameri() {
     if (!raf && !konec && ur.strani.some(jeKosi)) raf = requestAnimationFrame(korak);
+  }
+
+  // Cela tabla (kosi-vse.js naloziVse): kopija strani s črnilom vseh kosov (ali budget najgostejših); druge strani: st.
+  const preberi = (st) => (kljuci) => beri(`/api/students/${studentId}/zvezek/${ur.zid}/strani/${st.id}/kosi`, kljuci);
+  async function naloziVseStrani(st, { budget = Infinity, obNapredku = () => {} } = {}) {
+    const t = jeKosi(st) && !konec ? tablaZa(st) : null;
+    if (!t) return st;
+    await t.odpiranje;
+    const s = sk();
+    return (await naloziVse(st, { kazalo: t.kazalo, nalozen: (k) => s.nalozen(t.sid, k), preberi: preberi(st), budget, obNapredku })).stran;
+  }
+  // Sličica table iz kosov: NAJ_SLICICA najgostejših kosov (sinhrono, iz pomnilnika in prebranih); manjkajoči se
+  // preberejo v ozadju (enkrat, po napaki čez 15 s), nato ur.osveziSlicico(st). Prebrani kosi sličic so skupaj največ
+  // MAX_CISTIH (najdlje nerabljene sličice jih izgubijo; njihova slika ostane narisana).
+  const slicice = new Map(); // stran → { kopija, prebrani: Map ključ → kos, tece, napakaOb }
+  // sličica ne zavira odprtja: bere šele, ko se vidni kosi naložijo (ZAMIK_SLICICE brez nalaganja, največ ~10 s)
+  const pocakajVidne = async () => {
+    for (let i = 0; i < 10 && !konec && (!i || nalaganje); i++) await new Promise((ok) => setTimeout(ok, ZAMIK_SLICICE));
+    if (konec) throw new Error("zaprto");
+  };
+  function zaSlicico(st) {
+    const t = jeKosi(st) && !konec ? tablaZa(st) : null;
+    if (!t) return st;
+    const s = sk(), nalozen = (k) => s.nalozen(t.sid, k);
+    const c = slicice.get(st) || { kopija: null, prebrani: new Map(), tece: null, napakaOb: 0 };
+    slicice.delete(st);
+    slicice.set(st, c);
+    const izbrani = izberiKose(t.kazalo, razdeli(st.poteze, st.predmeti || []), NAJ_SLICICA);
+    for (const k of [...c.prebrani.keys()]) if (!izbrani.includes(k) || nalozen(k)) c.prebrani.delete(k);
+    const manjka = izbrani.filter((k) => t.kazalo.has(k) && !nalozen(k) && !c.prebrani.has(k));
+    if (manjka.length && !c.tece && Date.now() - c.napakaOb > 15_000)
+      c.tece = t.odpiranje
+        .then(pocakajVidne)
+        .then(() => preberiKose(manjka.filter((k) => !nalozen(k)), preberi(st), { out: c.prebrani }))
+        .then(
+          () => !konec && ur.strani.includes(st) && ur.osveziSlicico?.(st),
+          () => (c.napakaOb = Date.now()),
+        )
+        .finally(() => (c.tece = null));
+    let n = 0;
+    for (const x of [...slicice.values()].reverse()) if ((n += x.prebrani.size) > MAX_CISTIH && x !== c) (x.prebrani.clear(), (x.kopija = null));
+    const nova = sestavi(st, izbrani, { nalozen, prebrani: c.prebrani });
+    // ista kopija: sličica predpomni izris po istovetnosti strani (stran-risanje.js narisiSlicico)
+    c.kopija = c.kopija ? Object.assign(c.kopija, nova) : nova;
+    return c.kopija;
   }
 
   // Zadnje stanje table iz kosov na strežniku (kopija, različica): najprej shrani, sicer napaka kot shramba.js.
@@ -347,11 +401,12 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     async pozabiOdprte() {
       cela.pozabiOdprte();
       konec = true;
+      slicice.clear();
       cancelAnimationFrame(raf);
       raf = 0;
       if (g?.cilj === cilj) g.cilj = null;
       await Promise.all([...tabele.keys()].map(zapriTablo));
     },
   });
-  return { shramba, poKameri };
+  return { shramba, poKameri, naloziVse: naloziVseStrani, zaSlicico };
 }

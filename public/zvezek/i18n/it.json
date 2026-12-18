@@ -107,6 +107,7 @@
   "zv.offline": "Sul dispositivo",
   "zv.loading": "Apro il quaderno …",
   "zv.conflict": "Questa pagina è stata modificata nel frattempo su un altro dispositivo. La tua versione ora è una nuova pagina dopo di essa.",
+  "zv.chunks.loading": "Carico l'intera lavagna … {p}%",
   "zv.chunks.merged": "Nel frattempo la lavagna è stata modificata su un altro dispositivo. Le modifiche sono state unite.",
   "zv.err.zvezek_kos_velik": "Questa parte della lavagna è piena. Scrivi accanto, dove c'è ancora spazio.",
   "zv.err.zvezek_kos_neberljiv": "Questa parte della lavagna ora non si può leggere, quindi non si può modificare.",
