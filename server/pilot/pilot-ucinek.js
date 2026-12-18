@@ -25,7 +25,10 @@
 // ali z »Ne vem«, in delež tistih, ki jih je čez 14 dni brez pomoči rešil pravilno (vzporedna naloga istega koncepta),
 // ločeno za koncepte, ki jih je vmes vadil v Evklidu (vadnica, inštruktor ali vaja drugje s to temo med koncem prvega in
 // začetkom drugega preizkusa), in tiste, ki jih ni; skupina šele od praga kandidatov. Poročilo šteje še povabljene (člane
-// pilota), začete, končane, pare in odpadle (prvi končan, drugega ni končal v ODPAD_DAYS dneh po odprtju).
+// pilota), začete, končane, pare in odpadle (prvi končan, drugega ni končal v ODPAD_DAYS dneh po odprtju). Kdor celega
+// okna (odprtje + ODPAD_DAYS) ni imel pred koncem članstva (konec pilota, accounts/pilot-meja.js pilotEndMs), ni odpadel:
+// do konca še lahko konča, potem je v »okno skrajšano ali zaprto zaradi konca pilota« (cutByEnd, AUDIT-246). Učenec šole
+// s pilotno licenco je član do konca licence, ne pilota (pilot-naloge.js pilotMember), zato zanj velja staro pravilo.
 //
 // Plačilo: enkrat, 14 dni po začetku pilota; »Ali bi plačal?« (Da / Mogoče / Ne / Raje ne povem) in pri Da ali Mogoče
 // še »Koliko na mesec?« (razponi v evrih ali Raje ne povem). Brez XP.
@@ -38,6 +41,8 @@ import { publicTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import * as MATH from "../../public/graph/math.js";
 import { ageOn, ADULT_AGE } from "../accounts/age.js";
+import { pilotEndMs } from "../accounts/pilot-meja.js";
+import { schoolAccess } from "../accounts/schools.js";
 
 export const QUIZ = JSON.parse(fs.readFileSync(new URL("../../content/pilot-preizkus/matura-mat.json", import.meta.url), "utf8"));
 export const QUIZ_FORMS = ["A", "B"];
@@ -250,6 +255,23 @@ export const practicedSlots = (db, sid, from, to, opts) => {
   return QUIZ.slots.map((_, i) => i).filter((i) => slotTopics(i).some((t) => done.has(t)));
 };
 
+// Konec članstva v pilotu (ms) za okno drugega preizkusa (AUDIT-246): konec pilota; učenec šole s pilotno licenco je
+// član do konca licence (pilot-naloge.js pilotMember → schoolAccess), zato zanj meje ni (null, staro pravilo).
+const accessEndMs = (db, sid, now) => {
+  try {
+    if (schoolAccess(db, sid, now)?.plan === "pilot") return null;
+  } catch {}
+  return pilotEndMs();
+};
+
+// Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom
+// (»< prag«), so tudi druge neprazne samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita.
+export function flowShown(counts, minGroup) {
+  const step = (n) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
+  const few = Object.values(counts).some((n) => n > 0 && n < minGroup);
+  return Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, few && n >= minGroup ? `≥ ${minGroup}` : step(n)]));
+}
+
 // opts.invited: število članov pilota (profilov), ki lahko rešujejo preizkus; opts.now: za odpadle.
 export function impactReport(db, minGroup, { invited = null, now = new Date() } = {}) {
   migratePilotImpact(db);
@@ -359,12 +381,14 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
   const stepN = (n) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
   const started = db.prepare("SELECT COUNT(*) AS n FROM pilot_quiz WHERE phase = 'pre' AND form IS NOT NULL").get().n;
   const postDone = new Set(rows.filter((r) => r.phase === "post").map((r) => r.student_id));
-  let dropped = 0;
-  let waiting = 0;
+  const flow = { dropped: 0, waiting: 0, cutByEnd: 0 };
   for (const r of preAll) {
     if (postDone.has(r.student_id)) continue;
-    if (now >= addDays(r.finished_at, QUIZ_GAP_DAYS + ODPAD_DAYS)) dropped++;
-    else waiting++;
+    const closes = addDays(r.finished_at, QUIZ_GAP_DAYS + ODPAD_DAYS);
+    const end = accessEndMs(db, r.student_id, now);
+    // AUDIT-246: celo okno ni bilo pred koncem članstva → ni odpadel; po koncu je okno skrajšano ali zaprto.
+    if (end != null && closes.getTime() > end) flow[now.getTime() >= end ? "cutByEnd" : "waiting"]++;
+    else flow[now >= closes ? "dropped" : "waiting"]++;
   }
   const blocked = QUIZ_FORMS.flatMap((f) => pairBlocks[f]);
   const orders = Object.values(byOrder);
@@ -388,8 +412,7 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
     slots,
     invited: invited == null ? null : shownN(invited, minGroup),
     started: stepN(started),
-    dropped: stepN(dropped),
-    waiting: stepN(waiting),
+    ...flowShown(flow, minGroup),
     dropDays: ODPAD_DAYS,
     // Pari v ZAPRTIH paketih, kjer je bil drugi preizkus s pomočjo (niso v glavnem izidu). Šteje se samo v paketih, da se
     // število spremeni le s celim paketom (pregled 3, PR #1188); pod pragom »< prag«.

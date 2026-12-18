@@ -410,7 +410,7 @@ export function pilotTasksMarkdown(r) {
       ``,
       `## Preizkus znanja (matura MAT, ${q.total} nalog, obliki A in B)`,
       ``,
-      `- potek: povabljeni ${q.invited ?? "–"}, začeli prvi preizkus ${q.started}, končali prvega ${q.nPre}, končali oba ${q.nPaired}, odpadli ${q.dropped} (drugega niso končali v ${q.dropDays} dneh po odprtju), še lahko končajo ${q.waiting}`,
+      `- potek: povabljeni ${q.invited ?? "–"}, začeli prvi preizkus ${q.started}, končali prvega ${q.nPre}, končali oba ${q.nPaired}, odpadli ${q.dropped} (drugega niso končali v ${q.dropDays} dneh po odprtju), še lahko končajo ${q.waiting}, okno skrajšano ali zaprto zaradi konca pilota ${q.cutByEnd ?? "–"} (niso odpadli)`,
       // Končali (vsi) in v prikazani analizi (zaprti paketi, brez samo »Ne vem«) ločeno: povprečja, razlika in interval
       // veljajo samo za prikazano analizo (AUDIT-201). Razlika in interval sta skupna za vse pare (brez uteži po vrstnem
       // redu); povprečje obeh vrstnih redov je v svoji vrstici. »Ob drugem preizkusu«, ne »po 14 dneh«: 14 dni je samo
