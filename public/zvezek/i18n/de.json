@@ -111,6 +111,7 @@
   "zv.chunks.merged": "Die Tafel wurde inzwischen auf einem anderen Gerät geändert. Die Änderungen wurden zusammengeführt.",
   "zv.chunks.unreadable": "Einige Teile der Tafel ({n}) können gerade nicht gelesen werden und fehlen deshalb hier.",
   "zv.err.zvezek_kos_velik": "Dieser Teil der Tafel ist voll. Schreib daneben, wo noch Platz ist.",
+  "zv.err.zvezek_premik_velik": "Diese Verschiebung ist zu groß zum Speichern. Mach sie rückgängig oder verschiebe kleinere Teile.",
   "zv.err.zvezek_kos_neberljiv": "Dieser Teil der Tafel kann gerade nicht gelesen und deshalb nicht geändert werden.",
   "zv.err.zvezek_kos_kljuc": "Dieser Teil der Tafel konnte nicht gespeichert werden. Lade die Seite neu und versuche es erneut.",
   "zv.err.zvezek_ni_kosi": "Die Tafel wurde inzwischen auf einem anderen Gerät geändert. Schließe das Heft und öffne es erneut.",

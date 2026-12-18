@@ -111,6 +111,7 @@
   "zv.chunks.merged": "A táblát közben egy másik eszközön módosították. A változtatások össze lettek vonva.",
   "zv.chunks.unreadable": "A tábla néhány része ({n}) most nem olvasható, ezért itt hiányzik.",
   "zv.err.zvezek_kos_velik": "A tábla ezen része megtelt. Írj mellé, ahol még van hely.",
+  "zv.err.zvezek_premik_velik": "Ez az áthelyezés túl nagy a mentéshez. Vond vissza, vagy helyezz át kisebb részeket.",
   "zv.err.zvezek_kos_neberljiv": "A tábla ezen része most nem olvasható, ezért nem is módosítható.",
   "zv.err.zvezek_kos_kljuc": "A tábla ezen részét nem sikerült menteni. Töltsd újra az oldalt, és próbáld újra.",
   "zv.err.zvezek_ni_kosi": "A táblát közben egy másik eszközön módosították. Zárd be a füzetet, és nyisd meg újra.",

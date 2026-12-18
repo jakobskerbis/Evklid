@@ -142,6 +142,7 @@ export default {
   "zv.chunks.merged": "Tabla je bila medtem spremenjena na drugi napravi. Spremembe so združene.",
   "zv.chunks.unreadable": "Nekaj delov table ({n}) zdaj ni mogoče prebrati, zato jih tu ni.",
   "zv.err.zvezek_kos_velik": "Ta del table je poln. Piši zraven, kjer je še prostor.",
+  "zv.err.zvezek_premik_velik": "Premik je prevelik za shranjevanje. Razveljavi ga ali premikaj manjše dele.",
   "zv.err.zvezek_kos_neberljiv": "Dela table zdaj ni mogoče prebrati, zato ga ni mogoče spremeniti.",
   "zv.err.zvezek_kos_kljuc": "Tega dela table ni bilo mogoče shraniti. Osveži stran in poskusi znova.",
   "zv.err.zvezek_ni_kosi": "Tabla je bila medtem spremenjena na drugi napravi. Zapri zvezek in ga odpri znova.",

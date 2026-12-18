@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 const poslusalci = {};
 globalThis.addEventListener ||= (t, f) => ((poslusalci[t] ||= []).push(f));
 globalThis.removeEventListener ||= (t, f) => (poslusalci[t] = (poslusalci[t] || []).filter((x) => x !== f));
-const { ustvariShramboKosov, vPakete, poveziPremike, brezIzgube, beri, PAKET_B } = await import("../public/zvezek/shramba-kosi.js");
+const { ustvariShramboKosov, vPakete, poveziPremike, brezIzgube, prevelikeSkupine, beri, PAKET_B } = await import("../public/zvezek/shramba-kosi.js");
 const { naloziVse, poKljucu } = await import("../public/zvezek/kosi-vse.js");
 const { ustvariKoseZvezka, zapriShramboKosov } = await import("../public/zvezek/zvezek-kosi.js");
 const { posljiPredOdjavo } = await import("../public/zvezek/shramba.js");
@@ -294,6 +294,14 @@ test("premik predmeta med kosi: izvor in cilj v istem paketu (skupina), zadržan
   assert.deepEqual(brezIzgube(seznam).map((x) => x.k), ["b", "d"]);
 });
 
+test("prevelikeSkupine: skupina nad mejo bajtov ali nad 64 kosi", () => {
+  const z = (n) => ({ niz: "x".repeat(n), vsebina: {} });
+  const sez = [...Array.from({ length: 5 }, (_, i) => ({ k: `${i},0`, z: z(510_000), skupina: "0,0" })), { k: "0,5", z: z(510_000), skupina: "0,5" }, { k: "1,5", z: z(510_000), skupina: "0,5" }, { k: "9,9", z: z(1_950_000) }];
+  assert.deepEqual([...prevelikeSkupine(sez)], ["0,0"], "pet polnih kosov da, dva ne, sam kos ni skupina");
+  const mnogo = Array.from({ length: 65 }, (_, i) => ({ k: `${i},2`, z: null, skupina: "x" }));
+  assert.deepEqual([...prevelikeSkupine(mnogo)], ["x"]);
+});
+
 test("premik predmeta med dvema skoraj polnima kosoma (~500 KB vsak): en paket, shranjeno", async () => {
   const s = streznik();
   const racun = (x) => ({ vrsta: "racun", id: "p1", x, y: 100, v: 20, vnos: "1+1", c: 0 });
@@ -321,6 +329,74 @@ test("premik predmeta med dvema skoraj polnima kosoma (~500 KB vsak): en paket, 
   assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 10, "izvor obdrži poteze");
   assert.deepEqual(zadnje(), ["saved", null]);
   assert.ok(sh.shranjena(33));
+});
+
+test("prevelik premik čez pet polnih kosov: ne pošlje se, strežnik obdrži stanje, kopije ostanejo, razveljavitev ga sprosti", async () => {
+  const s = streznik();
+  const racun = (id, x) => ({ vrsta: "racun", id, x, y: 100, v: 20, vnos: "1+1", c: 0 });
+  const gosta = gostePoteze();
+  const poln = (x0) => [...Array.from({ length: 9 }, () => gosta(x0, 50)), { ...gosta(x0, 50), pts: gosta(x0, 50).pts.slice(0, 3500) }];
+  s.razlicica = 2;
+  for (let i = 0; i < 5; i++) s.kosi.set(`${i},0`, { razlicica: 2, vsebina: zapisKosa({ poteze: poln(50 + i * 1200), predmeti: i < 4 ? [racun(`p${i}`, 1100 + i * 1200)] : [] }).vsebina });
+  s.kosi.set("0,1", { razlicica: 2, vsebina: zapisKosa({ poteze: [poteza(100, 1300)], predmeti: [] }).vsebina });
+  const prej = JSON.stringify([...s.kosi]);
+  const kode = [];
+  const { sh, zadnje, stanja } = shramba(34, { obPolno: (zid, st, k, sid, koda) => kode.push(koda) });
+  const st = stran(34);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(34, [...s.kosi.keys()]);
+  // štirje računi z enim izborom za +200: vsak v sosednji kos, premiki povežejo vseh pet kosov (~2,5 MB)
+  for (const p of st.predmeti) p.x += 200;
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 0, "nedeljive skupine nad PAKET_B ni v nobenem PUT");
+  assert.equal(JSON.stringify([...s.kosi]), prej, "strežnik obdrži zadnje stanje");
+  assert.deepEqual(zadnje(), ["error", "zvezek_premik_velik"]);
+  assert.deepEqual(kode, ["zvezek_premik_velik"]);
+  assert.ok(!sh.shranjena(34), "kopije na napravi ostanejo");
+  // »Poskusi znova«: premik se znova preveri (brez PUT) in napaka ostane, ne lažno »shranjeno«
+  const n = stanja.length;
+  sh.poskusiZnova();
+  await cakaj(() => stanja.length > n && zadnje()[0] !== "saving");
+  assert.equal(puti(s).length, 0);
+  assert.deepEqual(zadnje(), ["error", "zvezek_premik_velik"]);
+  // nova poteza v nepovezanem kosu gre, premik še vedno čaka (brez ponavljanja)
+  st.poteze.push(poteza(200, 1400));
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 1);
+  assert.deepEqual(puti(s)[0].body.kosi.map((x) => `${x.kx},${x.ky}`), ["0,1"]);
+  assert.deepEqual(zadnje(), ["error", "zvezek_premik_velik"]);
+  // razveljavitev premika: nič več za shraniti
+  for (const p of st.predmeti) p.x -= 200;
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 1);
+  assert.deepEqual(zadnje(), ["saved", null]);
+  assert.ok(sh.shranjena(34));
+});
+
+test("413 za en sam nedeljiv premik: brez ponavljanja enakega telesa, po spremembi nov poskus", async () => {
+  const s = streznik();
+  const racun = (x) => ({ vrsta: "racun", id: "p1", x, y: 100, v: 20, vnos: "1+1", c: 0 });
+  s.razlicica = 2;
+  s.kosi.set("0,0", { razlicica: 2, vsebina: zapisKosa({ poteze: [poteza(100, 100)], predmeti: [racun(1100)] }).vsebina });
+  s.kosi.set("1,0", { razlicica: 2, vsebina: zapisKosa({ poteze: [poteza(1300, 100)], predmeti: [] }).vsebina });
+  const { sh, zadnje } = shramba(35);
+  const st = stran(35);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(35, ["0,0", "1,0"]);
+  st.predmeti[0].x = 1300;
+  s.prisiliPut.push([413, { error: "Zahteva je prevelika." }]);
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 1, "en zavrnjen PUT, brez štirih enakih ponovitev");
+  assert.deepEqual(zadnje(), ["error", "zvezek_premik_velik"]);
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 1, "nespremenjen premik ostane zadržan");
+  // sprememba v kosu premika sprosti celo skupino: izvor in cilj spet skupaj
+  st.poteze.push(poteza(1350, 200));
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 2);
+  assert.deepEqual(puti(s)[1].body.kosi.map((x) => `${x.kx},${x.ky}`).sort(), ["0,0", "1,0"]);
+  assert.deepEqual([...s.kosi].flatMap(([k, v]) => v.vsebina.predmeti.map((p) => [k, p.x])), [["1,0", 1300]]);
+  assert.deepEqual(zadnje(), ["saved", null]);
 });
 
 test("dve napravi premakneta isti predmet v različna kosa: en predmet (zadnji zapis), tudi po ponovnem odprtju in na celi tabli", async () => {

@@ -20,6 +20,8 @@
 //   iz kosa v kos (poveziPremike) pa gre z izvorom v istem PUT.
 //   423 (neberljiv kos): kos se nikoli ne prepiše, ostane na napravi. 413 zvezek_kos_velik, poln kos že na napravi ali
 //   en sam kos čez mejo telesa: obPolno(zid, stran, k) (zaprta tabla: stran null, 4. argument id strani).
+//   Premik čez več kosov, ki ne gre v en paket (prevelikeSkupine) ali ga strežnik zavrne s 413: kosi skupine počakajo
+//   (stanje napaka zvezek_premik_velik, obPolno s kodo), dokler se kateri ne spremeni; nikoli se ne razdeli.
 // - Kopija na napravi: en vnos na umazan kos, ključ »profil:zvezek:stran:kx,ky« (kos, razlicica, osnova, nalozen,
 //   vsebina); izbriše se, ko je kos shranjen. Ob odprtju table se kopije vrnejo v pomnilnik (kot ob zapisu), kopije
 //   zaprtih tabel gredo na strežnik ob »online« in pred odjavo (posljiKose, keepalive za majhna telesa). Pošiljanje
@@ -136,6 +138,7 @@ export function poveziPremike(seznam, osnova) {
 // Paketi za PUT: seznam [{ k, kx, ky, razlicica, z (zapisKosa ali null), izgubi?, skupina? }] → paketi pod meja bajtov in
 // do 64 kosov; najprej kosi, ki črnila ne izgubijo, nato spremenjeni z izgubo, na koncu izbrisani (z: null). Kosi iste
 // skupine (poveziPremike) gredo skupaj, na mesto prvega izmed njih.
+const velikostEnote = (x) => (x.z ? bajti(x.z.niz) : 4) + 80;
 export function vPakete(seznam, meja = PAKET_B) {
   const out = [], enote = [], skupine = new Map();
   for (const x of [...seznam.filter((x) => x.z && !x.izgubi), ...seznam.filter((x) => x.z && x.izgubi), ...seznam.filter((x) => !x.z)]) {
@@ -145,7 +148,7 @@ export function vPakete(seznam, meja = PAKET_B) {
   }
   let p = [], b = 0;
   for (const e of enote) {
-    const n = e.reduce((v, x) => v + (x.z ? bajti(x.z.niz) : 4) + 80, 0);
+    const n = e.reduce((v, x) => v + velikostEnote(x), 0);
     if (p.length && (b + n > meja || p.length + e.length > MAX_V_PAKETU)) (out.push(p), (p = []), (b = 0));
     p.push(...e);
     b += n;
@@ -153,6 +156,20 @@ export function vPakete(seznam, meja = PAKET_B) {
   if (p.length) out.push(p);
   return out;
 }
+// Skupine premikov (poveziPremike), ki ne gredo v en paket (nad meja bajtov ali nad MAX_V_PAKETU kosov), npr. en premik
+// čez več polnih kosov: skupine se ne deli (izbris v izvoru in vpis v cilju gresta v isti PUT), zato se ne pošlje; kosi
+// ostanejo na napravi in strežnik obdrži zadnje shranjeno stanje (zvezek_premik_velik: razveljavi ali premikaj po delih).
+export function prevelikeSkupine(seznam, meja = PAKET_B) {
+  const s = new Map();
+  for (const x of seznam) {
+    if (x.skupina === undefined) continue;
+    const v = s.get(x.skupina) || { b: 0, n: 0 };
+    s.set(x.skupina, { b: v.b + velikostEnote(x), n: v.n + 1 });
+  }
+  return new Set([...s].filter(([, v]) => v.b > meja || v.n > MAX_V_PAKETU).map(([k]) => k));
+}
+// paket, ki ga strežnik zavrne s 413, je ena sama nedeljiva skupina (manjši paketi ne pomagajo)
+const enaSkupina = (paket) => paket.length > 1 && paket[0].skupina !== undefined && paket.every((x) => x.skupina === paket[0].skupina);
 // Zadržan kos (kosi z izgubo počakajo): skupaj z izgubo počaka vsa njena skupina (premik predmeta ostane cel).
 export const brezIzgube = (seznam) => {
   const cakajo = new Set(seznam.filter((x) => x.izgubi && x.skupina !== undefined).map((x) => x.skupina));
@@ -261,7 +278,9 @@ async function posljiZaprto(pot, vnosi, odhod, p, polno) {
       } else seznam.push({ k: v.kos, kx: v.kx, ky: v.ky, razlicica: v.razlicica, z: niz && { vsebina: v.vsebina, niz }, izgubi: izgubi(v.osnova ?? null, v.vsebina) });
     }
     poveziPremike(seznam, (x) => ostali.get(x.k).osnova ?? null);
-    const gredo = zadrzan ? brezIzgube(seznam) : seznam;
+    const velike = prevelikeSkupine(seznam);
+    for (const x of seznam) if (velike.has(x.skupina)) zadrzi(x.k); // prevelik premik ostane na napravi (odprta tabla ga pokaže)
+    const gredo = (zadrzan ? brezIzgube(seznam) : seznam).filter((x) => !velike.has(x.skupina));
     for (const x of seznam) if (!gredo.includes(x)) ostali.delete(x.k); // ostane na napravi (kosov je malo)
     for (const paket of vPakete(gredo, meja)) {
       if (!prosta(p)) return;
@@ -281,7 +300,8 @@ async function posljiZaprto(pot, vnosi, odhod, p, polno) {
           const k = kljuc(e.body.kx, e.body.ky);
           zadrzi(k);
           polno(k);
-        } else if (e.status === 413 && !e.code && paket.length > 1) meja = Math.floor(meja / 2); // telo čez mejo: manjši paketi
+        } else if (e.status === 413 && !e.code && enaSkupina(paket)) for (const x of paket) zadrzi(x.k); // nedeljiv premik
+        else if (e.status === 413 && !e.code && paket.length > 1) meja = Math.floor(meja / 2); // telo čez mejo: manjši paketi
         else if (e.status === 413 && !e.code) (zadrzi(paket[0].k), polno(paket[0].k));
         else throw e;
         break;
@@ -482,6 +502,10 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     const u = umazani(t);
     const seznam = [];
     let zadrzan = false;
+    // zadržan prevelik premik: ko se kateri od njegovih kosov spremeni (razveljavitev, nova poteza), se vsi sprostijo in
+    // skupina se izračuna znova (sicer bi šel del premika brez para)
+    const premik = [...t.zadrzani].filter(([, h]) => h.code === "zvezek_premik_velik");
+    if (premik.some(([k, h]) => (u.get(k)?.niz ?? null) !== h.niz)) for (const [k] of premik) t.zadrzani.delete(k);
     for (const [k, z] of u) {
       if (t.kazalo.has(k) && !t.nalozeni.has(k)) {
         zadrzan = true; // naložil se bo v naslednjem krogu (sprememba med branjem)
@@ -506,7 +530,13 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     const jz = cistJezicek(stran.jz) || null;
     if (JSON.stringify(jz) !== t.jz) glava.jz = jz;
     poveziPremike(seznam, (x) => t.nalozeni.get(x.k)?.niz ?? null);
-    return { seznam: zadrzan ? brezIzgube(seznam) : seznam, glava };
+    const velike = prevelikeSkupine(seznam);
+    if (velike.size) {
+      drziPremik(t, seznam.filter((x) => velike.has(x.skupina)));
+      zadrzan = true;
+    }
+    const gredo = seznam.filter((x) => !velike.has(x.skupina));
+    return { seznam: zadrzan ? brezIzgube(gredo) : gredo, glava };
   }
 
   function uspeh(t, paket, r, glava) {
@@ -528,6 +558,14 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       else t.kazalo.delete(k);
     }
     if ("jz" in glava) t.jz = JSON.stringify(glava.jz);
+  }
+
+  // Prevelik premik (prevelikeSkupine ali 413 za eno skupino): kosi skupine počakajo, dokler se kateri ne spremeni; stanje
+  // »napaka« s kodo zvezek_premik_velik (umazanoZadrzano), obvestilo enkrat na stran. Kopije na napravi ostanejo (naNapravo).
+  function drziPremik(t, kosi) {
+    for (const x of kosi) t.zadrzani.set(x.k, { code: "zvezek_premik_velik", niz: x.z ? x.z.niz : null });
+    obPolno(t.zid, t.stran, null, t.sid, "zvezek_premik_velik");
+    return true;
   }
 
   // Zavrnitev enega paketa: true = nov krog (409 združi, 423 in 413 kos zadrži), false = napaka velja.
@@ -557,7 +595,9 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       const k = kljuc(e.body.kx, e.body.ky);
       return velik(k, paket.find((x) => x.k === k)?.z?.niz ?? null);
     }
-    // telo čez mejo strežnika (413 brez code): manjši paketi; en sam kos čez mejo je prevelik kos
+    // telo čez mejo strežnika (413 brez code): manjši paketi; ena nedeljiva skupina je prevelik premik; en sam kos čez
+    // mejo je prevelik kos
+    if (e.status === 413 && !e.code && enaSkupina(paket)) return drziPremik(t, paket);
     if (e.status === 413 && !e.code && paket.length > 1) {
       t.meja = Math.floor(t.meja / 2);
       return true;
@@ -780,8 +820,10 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     poskusiZnova() {
       for (const t of table.values()) {
         if (t.zapira) continue;
-        for (const [k, h] of [...t.zadrzani]) if (h.code !== "zvezek_kos_neberljiv") t.zadrzani.delete(k);
-        if ((zavrnjene.has(t.sid) || caka.has(t.sid)) && !t.casovnik) (zavrnjene.delete(t.sid), zacni(t, false));
+        let sprosceni = false;
+        for (const [k, h] of [...t.zadrzani]) if (h.code !== "zvezek_kos_neberljiv") (t.zadrzani.delete(k), (sprosceni = true));
+        // sproščen zadržan kos (prevelik kos ali premik) gre takoj znova: sicer bi stanje kazalo »shranjeno« brez zapisa
+        if ((sprosceni || zavrnjene.has(t.sid) || caka.has(t.sid)) && !t.casovnik) (zavrnjene.delete(t.sid), zacni(t, false));
       }
       zaprte = true;
       poskusi();

@@ -111,6 +111,7 @@
   "zv.chunks.merged": "The board was changed on another device in the meantime. The changes have been merged.",
   "zv.chunks.unreadable": "Some parts of the board ({n}) can't be read right now, so they are missing here.",
   "zv.err.zvezek_kos_velik": "This part of the board is full. Write next to it, where there is still space.",
+  "zv.err.zvezek_premik_velik": "This move is too large to save. Undo it or move smaller parts.",
   "zv.err.zvezek_kos_neberljiv": "This part of the board can't be read right now, so it can't be changed.",
   "zv.err.zvezek_kos_kljuc": "This part of the board couldn't be saved. Reload the page and try again.",
   "zv.err.zvezek_ni_kosi": "The board was changed on another device in the meantime. Close the notebook and open it again.",

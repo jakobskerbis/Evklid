@@ -111,6 +111,7 @@
   "zv.chunks.merged": "Ploča je u međuvremenu promijenjena na drugom uređaju. Promjene su spojene.",
   "zv.chunks.unreadable": "Neke dijelove ploče ({n}) trenutno nije moguće pročitati pa ovdje nedostaju.",
   "zv.err.zvezek_kos_velik": "Ovaj dio ploče je pun. Piši pokraj njega, gdje još ima mjesta.",
+  "zv.err.zvezek_premik_velik": "Ovaj pomak je prevelik za spremanje. Poništi ga ili pomiči manje dijelove.",
   "zv.err.zvezek_kos_neberljiv": "Ovaj dio ploče trenutno se ne može pročitati pa se ne može ni promijeniti.",
   "zv.err.zvezek_kos_kljuc": "Ovaj dio ploče nije bilo moguće spremiti. Osvježi stranicu i pokušaj ponovno.",
   "zv.err.zvezek_ni_kosi": "Ploča je u međuvremenu promijenjena na drugom uređaju. Zatvori bilježnicu i ponovno je otvori.",

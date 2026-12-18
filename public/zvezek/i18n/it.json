@@ -111,6 +111,7 @@
   "zv.chunks.merged": "Nel frattempo la lavagna è stata modificata su un altro dispositivo. Le modifiche sono state unite.",
   "zv.chunks.unreadable": "Alcune parti della lavagna ({n}) ora non si possono leggere, quindi qui mancano.",
   "zv.err.zvezek_kos_velik": "Questa parte della lavagna è piena. Scrivi accanto, dove c'è ancora spazio.",
+  "zv.err.zvezek_premik_velik": "Questo spostamento è troppo grande da salvare. Annullalo o sposta parti più piccole.",
   "zv.err.zvezek_kos_neberljiv": "Questa parte della lavagna ora non si può leggere, quindi non si può modificare.",
   "zv.err.zvezek_kos_kljuc": "Non è stato possibile salvare questa parte della lavagna. Ricarica la pagina e riprova.",
   "zv.err.zvezek_ni_kosi": "Nel frattempo la lavagna è stata modificata su un altro dispositivo. Chiudi il quaderno e riaprilo.",
