@@ -37,6 +37,33 @@ export function ustvariRazpored(ur) {
   const vrh = (i) => razpored().y[Math.max(0, Math.min(i, ur.strani.length))];
   const pozabiRazpored = () => (raz = null);
   const sirinaVseh = () => razpored().W;
+  // Po dodani, odstranjeni ali zamenjani strani (strani so se že spremenile): ko se spremeni najširša stran, se vse
+  // strani premaknejo za pol razlike; pogled in pripomočki (ravnilo, šestilo, kotomer) gredo z njimi, prileganje
+  // širini se preračuna, lastna povečava učenca ostane.
+  // sidro [t, x, y]: izhodišče strani t (ox, oy) pred spremembo; pogled gre za razliko izhodišča (zamenjana neskončna
+  // tabla z drugim obsegom: obnova različice, spor), da ostane na istem mestu strani. Na navadni strani je razlika
+  // enaka pol razlike najširše strani.
+  function poSpremembiStrani(w0, sidro = null) {
+    pozabiRazpored();
+    let dx = (sirinaVseh() - w0) / 2, dy = 0;
+    if (sidro) [dx, dy] = [ox(sidro[0]) - sidro[1], oy(sidro[0]) - sidro[2]];
+    if (!dx && !dy) return false;
+    ur.kam.x += dx;
+    ur.kam.y += dy;
+    for (const o of [ur.ravnilo, ur.sestilo, ur.kotomer]) if (o) (o.x += dx, o.y += dy);
+    const s0 = ur.kam.s, prilegan = Math.abs(s0 - ur.prilegaj) <= ur.prilegaj * 0.01;
+    const sredina = ur.vSvet(ur.vw / 2, ur.vh / 2);
+    ur.velikost();
+    if (!prilegan) {
+      ur.kam.s = s0;
+      ur.kam.x = sredina[0] - ur.vw / 2 / ur.kam.s;
+      ur.kam.y = sredina[1] - ur.vh / 2 / ur.kam.s;
+      ur.omeji();
+      ur.narisi();
+    }
+    ur.postaviRavnilo();
+    return true;
+  }
   // širina, ki ji se prilega povečava: najširša stran brez table (ideja 44: tabla v zvezku A4 strani ne pomanjša na
   // četrtino; na tabli se piše s povečavo strani A4); zvezek samih tabel kot A4
   // Neskončna tabla kot tabla (piše se s povečavo strani A4).
@@ -162,5 +189,5 @@ export function ustvariRazpored(ur) {
     ur.omeji();
     ur.narisi();
   }
-  return { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov, omejiPovecavo, premakniPogled, povecaj, pokaziCelo };
+  return { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov, poSpremembiStrani, omejiPovecavo, premakniPogled, povecaj, pokaziCelo };
 }

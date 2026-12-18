@@ -301,8 +301,12 @@ function risiOsi(c, lw, W, H) {
 // Cela stran v lokalnih točkah (transformacija je že nastavljena): papir, označevalnik pod črnilom, črnilo.
 // Neskončna tabla: papir in črnilo v njenem obsegu (obseg, lahko negativne koordinate).
 export function risiStran(c, stran, lw, okno) {
+  risiPapir(c, stran.predloga, lw, okno, mereStrani(stran), jeNeskoncna(stran) ? obseg(stran) : null);
+  risiCrnilo(c, stran, okno);
+}
+// Črnilo strani (brez papirja), izrezano na obseg; okno: le poteze v njem (brez: vse).
+function risiCrnilo(c, stran, okno) {
   const [X0, Y0, X1, Y1] = obseg(stran);
-  risiPapir(c, stran.predloga, lw, okno, mereStrani(stran), jeNeskoncna(stran) ? [X0, Y0, X1, Y1] : null);
   c.save();
   c.beginPath();
   c.rect(X0, Y0, X1 - X0, Y1 - Y0);
@@ -321,6 +325,67 @@ export function risiStran(c, stran, lw, okno) {
   for (const s of stran.poteze) if (s.o === "trak" && vidna(s)) risiPotezo(c, s);
   c.restore();
 }
+// Raven podrobnosti (načrt neskoncna-tabla-nacrt.md, korak 6): neskončna tabla z vsaj `potez` potezami se pri povečavi
+// pod `povecava` ne riše več poteza za potezo (Path2D vsake poteze v vsakem okvirju), ampak iz predizrisane slike vsega
+// črnila v obsegu: največ `px` slikovnih točk po daljši stranici (na telefonu `pxTelefon`; 2048 × 2048 je 16 MB, pod
+// mejo platna na iOS). Slika se ob novi potezi dopolni, ob vsaki drugi spremembi (razveljavi, laso, radirka, barva,
+// trak, papir, obseg) pa izriše na novo. Meritev: test/zvezek-meritev-izrisa.mjs.
+export const LOD = Object.freeze({ povecava: 0.35, potez: 200, px: 2048, pxTelefon: 1024, slik: 2 });
+const naTelefonu = () => {
+  try {
+    return Math.min(screen.width, screen.height) < 600;
+  } catch {
+    return false;
+  }
+};
+// Slika črnila strani st za raven podrobnosti (ali null, ko je ni mogoče uporabiti: izbor med vlekom se riše posebej).
+// slike: Map stran → { cv, ob, k, risane, trak, kljuc } (največ LOD.slik, najstarejša se sprosti).
+export function slikaCrnila(slike, st) {
+  const p = st.poteze;
+  let odkritih = 0;
+  for (const s of p) {
+    if (s._vlek) return null;
+    if (s._odkrit) odkritih++;
+  }
+  const ob = obseg(st), kljuc = `${papir}|${epapir}|${odkritih}|${ob.join(",")}`;
+  let L = slike.get(st);
+  if (L) {
+    slike.delete(st);
+    slike.set(st, L); // nazadnje uporabljena na konec
+    let enake = L.kljuc === kljuc && p.length >= L.risane.length;
+    for (let j = 0; enake && j < L.risane.length; j++) enake = p[j] === L.risane[j];
+    const nove = enake ? p.slice(L.risane.length) : null;
+    // nova poteza peresa gre na vrh (označevalnik je pod črnilom, trak nad njim: tedaj na novo)
+    if (nove && !L.trak && nove.every((s) => s.o === "pero")) {
+      for (const s of nove) risiPotezo(L.c, s);
+      L.risane = p.slice();
+      return L;
+    }
+  }
+  const [X0, Y0, X1, Y1] = ob, W = X1 - X0, H = Y1 - Y0;
+  const naj = naTelefonu() ? LOD.pxTelefon : LOD.px, k = Math.min(naj / W, naj / H);
+  if (!L) {
+    const cv = document.createElement("canvas");
+    L = { cv, c: cv.getContext("2d") };
+    slike.set(st, L);
+    for (const [s, l] of slike) if (slike.size > LOD.slik && s !== st) (slike.delete(s), (l.cv.width = l.cv.height = 0));
+  }
+  const w = Math.max(1, Math.ceil(W * k)), h = Math.max(1, Math.ceil(H * k));
+  if (L.cv.width !== w || L.cv.height !== h) (L.cv.width = w), (L.cv.height = h);
+  L.c.setTransform(1, 0, 0, 1, 0, 0);
+  L.c.clearRect(0, 0, w, h);
+  L.c.setTransform(k, 0, 0, k, -X0 * k, -Y0 * k);
+  risiCrnilo(L.c, st, null);
+  Object.assign(L, { kljuc, risane: p.slice(), trak: p.some((s) => s.o === "trak"), k });
+  return L;
+}
+// Slika črnila L (slikaCrnila) na kontekst c strani z obsegom od (X0, Y0): le vidni del okna (cele slikovne točke slike).
+export function narisiSlikoCrnila(c, L, okno, X0, Y0) {
+  const a = Math.max(0, Math.floor((okno.x0 - X0) * L.k)), b = Math.max(0, Math.floor((okno.y0 - Y0) * L.k));
+  const x1 = Math.min(L.cv.width, Math.ceil((okno.x1 - X0) * L.k)), y1 = Math.min(L.cv.height, Math.ceil((okno.y1 - Y0) * L.k));
+  if (x1 > a && y1 > b) c.drawImage(L.cv, a, b, x1 - a, y1 - b, X0 + a / L.k, Y0 + b / L.k, (x1 - a) / L.k, (y1 - b) / L.k);
+}
+
 // Sličica strani (traku strani). Stran druge velikosti ali lege (funkcija 30) je v okvirju sličice pomanjšana na
 // sredino, s tankim robom (okvir sličice tedaj nima ozadja papirja, zvezek.css canvas[data-format]).
 // Neskončna tabla: ves njen obseg (okvir črnila pride v koraku 8 načrta).

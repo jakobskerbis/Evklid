@@ -463,3 +463,71 @@ test("neskončna tabla, korak 5: kolesce, Shift + kolesce, desni gumb vleče, ti
     }
   });
 });
+
+// Temnost (vsota 255 − rdeča) osnove v pravokotniku točk strani [x0, y0, x1, y1] tekoče strani.
+const temnostPri = (p, [x0, y0, x1, y1]) =>
+  p.evaluate(([x0, y0, x1, y1]) => {
+    const oder = document.querySelector(".zv-oder"), cv = oder.querySelector("canvas");
+    const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number), [ix, iy] = oder.dataset.izhodisce.split(",").map(Number);
+    const dpr = cv.width / cv.clientWidth, sx = (x) => Math.round((x + ix - kx) * ks * dpr), sy = (y) => Math.round((y + iy - ky) * ks * dpr);
+    const d = cv.getContext("2d").getImageData(sx(x0), sy(y0), Math.max(1, sx(x1) - sx(x0)), Math.max(1, sy(y1) - sy(y0))).data;
+    let n = 0;
+    for (let k = 0; k < d.length; k += 4) n += 255 - d[k];
+    return n;
+  }, [x0, y0, x1, y1]);
+
+test("neskončna tabla, korak 6: od daleč črnilo iz predizrisane slike (raven podrobnosti), nova poteza se doda, razveljavi jo odstrani; blizu kot prej", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Od daleč", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 4800, 3200];
+    // 300 potez v vrsticah zgoraj (y < 1200), spodnja polovica prazna
+    const vrste = Array.from({ length: 300 }, (_, k) => vZapis({ o: "pero", b: "crna", d: 1, w: 6, pts: crta([-1500 + (k % 30) * 200, -700 + Math.floor(k / 30) * 180], [-1400 + (k % 30) * 200, -640 + Math.floor(k / 30) * 180], 12).map(([x, y]) => [x, y, 0.5]) }, ob));
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: vrste, predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const lod = () => p.evaluate(() => document.querySelector(".zv-oder").dataset.lod === "1");
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await lod(), false, "blizu: poteza za potezo");
+      // povečava 0,2 (Ctrl + kolesce okoli sredine)
+      await p.evaluate(() => {
+        const o = document.querySelector(".zv-oder"), r = o.getBoundingClientRect(), s = Number(o.dataset.kamera.split(",")[2]);
+        o.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -100 * Math.log(0.2 / s), clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+      });
+      await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.lod === "1", null, { timeout: 3000 });
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/72-tabla-od-dalec.png` });
+      // obstoječe črnilo je vidno (iz slike)
+      assert.ok((await temnostPri(p, [-1500, -720, -1100, -380])) > 2000, "črnilo iz slike");
+      // nova poteza v prazen del: slika se dopolni (tudi po naslednjem izrisu ob premiku)
+      const prazno = [800, 2200, 1600, 2600];
+      const t0 = await temnostPri(p, prazno);
+      await potezaNaTabli(p, crta([850, 2400], [1550, 2420], 30, 60), { id: 81 });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "301");
+      await premakniPogled(p, 5, 0);
+      assert.equal(await lod(), true);
+      const t1 = await temnostPri(p, prazno);
+      assert.ok(t1 > t0 + 800, `nova poteza v sliki ${t0} → ${t1}`);
+      // razveljavi: slika se izriše na novo brez nje
+      await p.locator("[data-razveljavi]").click();
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "300");
+      const t2 = await temnostPri(p, prazno);
+      assert.ok(Math.abs(t2 - t0) < 200, `razveljavljeno ${t0} → ${t2}`);
+      // spet blizu: brez slike (poteza za potezo)
+      await p.evaluate(() => {
+        const o = document.querySelector(".zv-oder"), r = o.getBoundingClientRect();
+        o.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, ctrlKey: true, deltaY: 100 * Math.log(0.2 / 0.9658), clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+      });
+      await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.lod !== "1", null, { timeout: 3000 });
+      const [, , ks] = await kameraTable(p);
+      assert.ok(ks > 0.35, `povečava ${ks}`);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

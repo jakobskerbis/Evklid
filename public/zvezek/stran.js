@@ -19,8 +19,8 @@ import { ustvariIzborPogona } from "./stran-izbor.js";
 import { ustvariPripomocke } from "./stran-pripomocki.js";
 import { ustvariCrkovanje } from "./stran-crkovanje.js";
 import { ustvariRazpored } from "./stran-neskoncna.js";
-import { epapir, risiStran, risiPotezo, jePapirTemen, pozabiPot } from "./stran-risanje.js";
-export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez } from "./stran-risanje.js";
+import { epapir, risiStran, risiPapir, risiPotezo, jePapirTemen, pozabiPot, LOD, slikaCrnila, narisiSlikoCrnila } from "./stran-risanje.js";
+export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez, LOD, slikaCrnila } from "./stran-risanje.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;
@@ -103,13 +103,13 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     get ROB_KOTOMERA() { return ROB_KOTOMERA; }, get sestilo() { return sestilo; }, get sestiloEl() { return sestiloEl; },
     get sredinaKretnje() { return sredinaKretnje; }, get strani() { return strani; }, get stranPri() { return stranPri; }, get vSvet() { return vSvet; },
     get zapisi() { return zapisi; }, get skrita() { return skrita; }, get pokaziSvincnik() { return pokaziSvincnik; },
-    get oder() { return oder; }, get mere() { return mere; }, get prilegaj() { return prilegaj; }, get omeji() { return omeji; }, get zrasti() { return zrasti; }, get narisiKmalu() { return narisiKmalu; }, get vw() { return vw; }, get vh() { return vh; }, get cs() { return cs; }, get transformacija() { return transformacija; },
+    get oder() { return oder; }, get mere() { return mere; }, get prilegaj() { return prilegaj; }, get omeji() { return omeji; }, get zrasti() { return zrasti; }, get narisiKmalu() { return narisiKmalu; }, get velikost() { return velikost; }, get postaviRavnilo() { return postaviRavnilo; }, get vw() { return vw; }, get vh() { return vh; }, get cs() { return cs; }, get transformacija() { return transformacija; },
   };
   const { koncajLaso, koncajVlek, zamenjajIzbor, dodajIzbor, prekliciVlek, pocistiIzbor, izborZravnaj } = ustvariIzborPogona(ur);
   const { premakniRavnilo, koti, postaviRavnilo, pokaziKot } = ustvariPripomocke(ur);
   const crk = ustvariCrkovanje(ur); // Preveri črkovanje (ideja 48): oznake le na zaslonu
   // razpored strani (funkcija 30) in neskončna tabla: obseg strani v svetu
-  const { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov, omejiPovecavo, premakniPogled, povecaj, pokaziCelo } = ustvariRazpored(ur);
+  const { mere, razpored, ob, vrh, pozabiRazpored, sirinaVseh, veliki, sirinaPrileganja, najmanjPovecava, oy, ox, stranNaY, stranPri, visina, mejePremika, poSpremembiObsega, zrasti, okvirPotez, okvirPredmetov, poSpremembiStrani, omejiPovecavo, premakniPogled, povecaj, pokaziCelo } = ustvariRazpored(ur);
   oder.classList.add("zv-oder");
   oder.innerHTML = `<canvas class="zv-osnova" aria-hidden="true"></canvas><div class="zv-predmeti"></div><canvas class="zv-sveze" aria-hidden="true"></canvas><div class="zv-ravnilo" hidden></div><div class="zv-sestilo" hidden></div><div class="zv-kotomer" hidden></div>`;
   const [osnova, sveze] = oder.querySelectorAll("canvas");
@@ -126,6 +126,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   let vw = 0, vh = 0;
   const kam = { x: 0, y: 0, s: 1 };
   let prilegaj = 1; // povečava »cela širina strani«
+  const slikeLod = new Map(); // raven podrobnosti: stran → slika črnila (slikaCrnila)
   let tekoca = -1;
   for (const s of strani) {
     for (const p of s.poteze) p.okvir ||= okvir(p.pts);
@@ -138,33 +139,6 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const r = oder.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   };
-  // Po dodani, odstranjeni ali zamenjani strani (strani so se že spremenile): ko se spremeni najširša stran, se vse
-  // strani premaknejo za pol razlike; pogled in pripomočki (ravnilo, šestilo, kotomer) gredo z njimi, prileganje
-  // širini se preračuna, lastna povečava učenca ostane.
-  // sidro [t, x, y]: izhodišče strani t (ox, oy) pred spremembo; pogled gre za razliko izhodišča (zamenjana neskončna
-  // tabla z drugim obsegom: obnova različice, spor), da ostane na istem mestu strani. Na navadni strani je razlika
-  // enaka pol razlike najširše strani.
-  function poSpremembiStrani(w0, sidro = null) {
-    pozabiRazpored();
-    let dx = (sirinaVseh() - w0) / 2, dy = 0;
-    if (sidro) [dx, dy] = [ox(sidro[0]) - sidro[1], oy(sidro[0]) - sidro[2]];
-    if (!dx && !dy) return false;
-    kam.x += dx;
-    kam.y += dy;
-    for (const o of [ravnilo, sestilo, kotomer]) if (o) (o.x += dx, o.y += dy);
-    const s0 = kam.s, prilegan = Math.abs(s0 - prilegaj) <= prilegaj * 0.01;
-    const sredina = vSvet(vw / 2, vh / 2);
-    velikost();
-    if (!prilegan) {
-      kam.s = s0;
-      kam.x = sredina[0] - vw / 2 / kam.s;
-      kam.y = sredina[1] - vh / 2 / kam.s;
-      omeji();
-      narisi();
-    }
-    postaviRavnilo();
-    return true;
-  }
   let predstavitev = -1; // predstavitev (ideja 42): stran, prilegana zaslonu (kamera se ne omejuje)
   let predPredstavitvijo = null; // povečava pred predstavitvijo (glede na prilegaj), vrne se ob koncu
   function omeji() {
@@ -228,6 +202,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     const [x0, y0] = vSvet(0, 0);
     const [x1, y1] = vSvet(vw, vh);
     const lw = 1 / kam.s;
+    let lod = false;
     for (let i = Math.max(0, stranNaY(y0)); i < strani.length && vrh(i) <= y1; i++) {
       const [X0, Y0, X1, Y1] = ob(i), W = X1 - X0, H = Y1 - Y0, x = ox(i), y = oy(i);
       transformacija(co, i);
@@ -242,7 +217,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const pol = sir % 2 ? 0.5 : 0;
       const px = (u) => (Math.round((u + x - kam.x) * k - pol) + pol) / k - x + kam.x;
       const py = (v) => (Math.round((v + y - kam.y) * k - pol) + pol) / k - y + kam.y;
-      risiStran(co, strani[i], lw, { x0: x0 - x, x1: x1 - x, y0: y0 - y, y1: y1 - y, px, py, lwMreza: sir / k, dp: 1 / k, pol, skrij: brezSvincnika ? skrita : null });
+      const okno = { x0: x0 - x, x1: x1 - x, y0: y0 - y, y1: y1 - y, px, py, lwMreza: sir / k, dp: 1 / k, pol, skrij: brezSvincnika ? skrita : null };
+      // neskončna tabla od daleč: črnilo iz predizrisane slike (raven podrobnosti, LOD; s skrito plastjo svinčnika,
+      // ideja 49, poteza za potezo, ker slika riše vse črnilo)
+      const st = strani[i];
+      const L = jeNeskoncna(st) && !brezSvincnika && kam.s < LOD.povecava && st.poteze.length >= LOD.potez ? slikaCrnila(slikeLod, st) : null;
+      if (L) {
+        risiPapir(co, st.predloga, lw, okno, mereStrani(st), [X0, Y0, X1, Y1]);
+        narisiSlikoCrnila(co, L, okno, X0, Y0);
+        lod = true;
+      } else risiStran(co, st, lw, okno);
       // neskončna tabla: viden rob na vseh štirih straneh (raste s tablo; načrt, odločitev 4A)
       if (!epapir && jeNeskoncna(strani[i])) {
         co.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.45)" : "rgba(15, 23, 42, 0.28)";
@@ -255,6 +239,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     postaviPredmete();
     obKamera();
     oder.dataset.kamera = `${kam.x.toFixed(2)},${kam.y.toFixed(2)},${kam.s.toFixed(4)}`; // za preizkuse in iskanje napak
+    if (lod) oder.dataset.lod = "1";
+    else delete oder.dataset.lod;
     const t = Math.max(0, Math.min(strani.length - 1, stranNaY(vSvet(vw / 2, vh / 2)[1])));
     // izhodišče (točka 0, 0) tekoče strani v svetu: na neskončni tabli zamaknjeno za obseg (za preizkuse)
     oder.dataset.izhodisce = `${ox(t)},${oy(t)}`;
@@ -1477,6 +1463,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       return kotomer;
     },
     unici() {
+      for (const l of slikeLod.values()) l.cv.width = l.cv.height = 0; // sprosti pomnilnik slik (iOS)
+      slikeLod.clear();
       ro.disconnect();
       cancelAnimationFrame(rafId);
       if (aktivna) clearTimeout(aktivna.drzi);
