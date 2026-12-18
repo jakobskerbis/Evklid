@@ -1,7 +1,8 @@
 // Tabla iz kosov, shramba odjemalca (public/zvezek/shramba-kosi.js, PR 4) z lažnim strežnikom kosov (GET in PUT
 // …/kosi kot server/zvezek-kosi.js: različice, 409 z zastarelimi kosi, 423 neberljiv, 413 telo čez 1 MB). Brez
 // IndexedDB (Node) shramba uporabi vrsto v pomnilniku (public/zvezek/shramba.js), kot test/zvezek-shramba.test.js.
-import test from "node:test";
+// Vsak test na koncu zapre svoje shrambe (brez poslušalcev »online« in intervalov iz drugih testov).
+import test, { afterEach } from "node:test";
 import assert from "node:assert/strict";
 
 const poslusalci = {};
@@ -17,9 +18,15 @@ const stran = (id) => ({ id, format: "neskoncna", ob: [0, 0, 3200, 2400], razlic
 const nizi = (v) => (v?.poteze || []).map((p) => JSON.stringify(p.t)).sort();
 
 // Lažen strežnik kosov (ena tabla, profil v poti se ne preverja: dve »napravi« sta dva profila na isti tabli).
-// prisili: odgovori, ki imajo prednost (status, telo; 0 = ni povezave).
+// prisili: odgovori, ki imajo prednost (status, telo; 0 = ni povezave); prisiliPut le za PUT. zadrzi(): naslednji PUT
+// počaka, da test pokliče vrnjeno funkcijo (shranjevanje teče).
 function streznik() {
-  const s = { kosi: new Map(), razlicica: 1, neberljivi: new Set(), klici: [], prisili: [], brezPovezave: false };
+  const s = { kosi: new Map(), razlicica: 1, neberljivi: new Set(), klici: [], prisili: [], prisiliPut: [], ovire: [], brezPovezave: false };
+  s.zadrzi = () => {
+    let spusti;
+    s.ovire.push(new Promise((ok) => (spusti = ok)));
+    return spusti;
+  };
   s.kazalo = () => [...s.kosi].map(([k, v]) => [...k.split(",").map(Number), v.razlicica]);
   s.daj = (k, poteze) => {
     s.razlicica++;
@@ -30,6 +37,12 @@ function streznik() {
     const method = o.method || "GET";
     s.klici.push({ url, method, body: o.body ? JSON.parse(o.body) : null, bajti: o.body?.length || 0, keepalive: !!o.keepalive });
     if (s.brezPovezave) throw new TypeError("Failed to fetch");
+    if (method === "PUT" && s.ovire.length) await s.ovire.shift();
+    if (method === "PUT" && s.prisiliPut.length) {
+      const [status, body] = s.prisiliPut.shift();
+      if (status === 0) throw new TypeError("Failed to fetch");
+      return odgovor(status, body);
+    }
     if (s.prisili.length) {
       const [status, body] = s.prisili.shift();
       if (status === 0) throw new TypeError("Failed to fetch");
@@ -60,7 +73,15 @@ function streznik() {
 const puti = (s) => s.klici.filter((k) => k.method === "PUT");
 
 const odprte = [];
-test.after(() => odprte.forEach((x) => x.zapri()));
+afterEach(() => {
+  while (odprte.length) odprte.pop().zapri();
+});
+// počaka (po korakih zanke dogodkov), da pogoj velja
+async function cakaj(pogoj) {
+  for (let i = 0; i < 2000 && !pogoj(); i++) await new Promise((ok) => setImmediate(ok));
+  assert.ok(pogoj(), "pogoj ne velja");
+}
+const naOnline = () => Promise.all((poslusalci.online || []).map((f) => f()));
 function shramba(profil = 7, dodatno = {}) {
   const stanja = [], zdruzeni = [], polni = [];
   const sh = ustvariShramboKosov(profil, { obStanju: (x, k) => stanja.push([x, k]), obZdruzeno: (zid, st, k) => zdruzeni.push(k), obPolno: (zid, st, k) => polni.push(k), ...dodatno });
@@ -200,6 +221,9 @@ test("paketi pod 1 MB, dodani pred izbrisanimi; 413 brez code razdeli paket", as
   const z = (n) => ({ niz: "x".repeat(n), vsebina: {} });
   const p = vPakete([{ k: "a", z: null }, { k: "b", z: z(500_000) }, { k: "c", z: z(500_000) }, { k: "d", z: z(10) }]);
   assert.deepEqual(p.map((x) => x.map((y) => y.k)), [["b"], ["c", "d", "a"]]);
+  // kosi, ki izgubijo črnilo (spremenjeni z manj potezami), za tistimi, ki ga dobijo, pred izbrisanimi
+  const q = vPakete([{ k: "a", z: null }, { k: "b", z: z(10), izgubi: true }, { k: "c", z: z(10) }], 200);
+  assert.deepEqual(q.map((x) => x.map((y) => y.k)), [["c", "b"], ["a"]]);
   // pravi kosi s ~300 KB: več paketov, vsako telo pod 1 MB, izbris v zadnjem
   const s = streznik();
   s.daj("5,5", [poteza(6100, 6100)]);
@@ -244,7 +268,7 @@ test("kopija na napravi: en vnos na umazan kos z različico; ob »online« gre n
   assert.deepEqual(kopije.map((v) => [v.kljuc, v.razlicica, v.vsebina.poteze.length]).sort(), [["9:3:8:-1,-1", 0, 1], ["9:3:8:0,0", 2, 2], ["9:3:8:1,0", 0, 1]]);
   // povezava je spet tu: odprta tabla se shrani
   s.brezPovezave = false;
-  for (const f of poslusalci.online || []) await f();
+  await naOnline();
   await sh.izprazni();
   assert.deepEqual(zadnje(), ["saved", null]);
   assert.deepEqual(await sh.naNapravi(3, 8), []);
@@ -257,7 +281,7 @@ test("kopija na napravi: en vnos na umazan kos z različico; ob »online« gre n
   assert.equal((await sh.naNapravi(3, 8)).length, 1);
   s.brezPovezave = false;
   s.daj("0,0", [poteza(10, 10), poteza(20, 20), poteza(700, 700)]);
-  for (const f of poslusalci.online || []) await f();
+  await naOnline();
   assert.deepEqual(await sh.naNapravi(3, 8), []);
   assert.deepEqual(nizi(s.kosi.get("0,0").vsebina), nizi(zapisKosa({ poteze: [poteza(10, 10), poteza(20, 20), poteza(700, 700), poteza(30, 30)] }).vsebina));
 });
@@ -317,4 +341,264 @@ test("odhod in odjava: keepalive za majhna telesa; posljiPredOdjavo pošlje kose
   assert.deepEqual(await posljiPredOdjavo(2000), { ostale: 0, mreza: false });
   assert.deepEqual(s.klici.map((k) => [k.method, k.url, k.keepalive]), [["PUT", "/api/students/12/zvezek/2/strani/11/kosi", true]]);
   assert.equal(s.kosi.get("1,1").vsebina.poteze.length, 1);
+});
+
+// gosta poteza (~3900 točk, ~43 KB) v kvadratu 1000 × 1000 od (x0, y0); ponovljiva
+function gostePoteze() {
+  let seme = 7;
+  const nakljucno = () => ((seme = (seme * 16807) % 2147483647) / 2147483647);
+  return (x0, y0) => ({ o: "pero", b: "modra", d: 0, pts: Array.from({ length: 3900 }, () => [x0 + nakljucno() * 1000, y0 + nakljucno() * 1000, 0.3 + nakljucno() * 0.5]) });
+}
+
+test("pozabiTablo med shranjevanjem: izid zapisa ne velja, kopije se izbrišejo in ne vrnejo", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(10, 10)]);
+  const { sh, zadnje } = shramba(20);
+  const st = stran(20);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(20, ["0,0"]);
+  st.poteze.push(poteza(50, 50));
+  const spusti = s.zadrzi();
+  s.prisiliPut.push([0]); // zapis, ki teče, ne uspe (ni povezave)
+  const shr = sh.shraniZdaj(1, st);
+  await cakaj(() => puti(s).length === 1);
+  assert.equal((await sh.naNapravi(1, 20)).length, 1);
+  const poz = sh.pozabiTablo(1, 20);
+  st.poteze.push(poteza(60, 60)); // sprememba med zapisom: ne sme ustvariti nove kopije
+  spusti();
+  await shr;
+  await poz;
+  assert.deepEqual(await sh.naNapravi(1, 20), []);
+  assert.deepEqual(zadnje(), ["saved", null], "pozabljena tabla ne čaka na povezavo");
+  assert.ok(sh.shranjena(20));
+  await naOnline();
+  assert.equal(puti(s).length, 1, "brez novega poskusa");
+  assert.deepEqual(await sh.naNapravi(1, 20), []);
+});
+
+test("zapriTablo med shranjevanjem: shraniKasneje ne pusti časovnika, zadnje stanje ostane na napravi", async (t) => {
+  const s = streznik();
+  const { sh, zadnje } = shramba(21);
+  const st = stran(21);
+  await sh.odpriTablo(1, st, { kazalo: [] });
+  st.poteze.push(poteza(10, 10));
+  const spusti = s.zadrzi();
+  const shr = sh.shraniZdaj(1, st);
+  await cakaj(() => puti(s).length === 1);
+  const zap = sh.zapriTablo(21);
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  st.poteze.push(poteza(1300, 10));
+  sh.shraniKasneje(1, st); // med zapiranjem: nič
+  spusti();
+  await shr;
+  await zap;
+  assert.doesNotThrow(() => t.mock.timers.tick(5000), "brez časovnika zaprte table");
+  assert.doesNotThrow(() => sh.shraniKasneje(1, st), "zaprta tabla: nič");
+  assert.equal(puti(s).length, 1);
+  assert.deepEqual((await sh.naNapravi(1, 21)).map((v) => v.kos), ["1,0"], "sprememba med zapiranjem gre kot kopija zaprte table");
+  assert.deepEqual(zadnje(), ["saved", null]);
+});
+
+test("odpriTablo na že odprti strani vrne obstoječe stanje: kopije se ne dodajo znova; zapri() ustavi zamik", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(10, 10)]);
+  const prva = shramba(22);
+  const st = stran(22);
+  await prva.sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await prva.sh.nalozi(22, ["0,0"]);
+  s.brezPovezave = true;
+  st.poteze.push(poteza(40, 40));
+  await prva.sh.shraniZdaj(1, st);
+  prva.sh.zapri();
+  s.brezPovezave = false;
+  const druga = shramba(22);
+  const st2 = stran(22);
+  const [a, b] = await Promise.all([druga.sh.odpriTablo(1, st2, { kazalo: s.kazalo() }), druga.sh.odpriTablo(1, st2, { kazalo: s.kazalo() })]);
+  assert.deepEqual([a.obnovljeni, b.obnovljeni], [["0,0"], []]);
+  const c = await druga.sh.odpriTablo(1, stran(22), { kazalo: s.kazalo() });
+  assert.deepEqual(c.obnovljeni, []);
+  assert.equal(c.stran, st2, "obstoječa stran");
+  assert.equal(st2.poteze.length, 2, "brez podvojenih potez");
+  await druga.sh.izprazni();
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 2);
+  // zapri(): zamik ne velja več (shranjena ne poroča »shranjujem«)
+  const tretja = shramba(23);
+  const st3 = stran(23);
+  await tretja.sh.odpriTablo(1, st3, { kazalo: [] });
+  tretja.sh.shraniKasneje(1, st3);
+  assert.equal(tretja.sh.shranjena(23), false);
+  tretja.sh.zapri();
+  assert.ok(tretja.sh.shranjena(23));
+});
+
+test("pošiljanje kopij zaprte table ne izbriše kopije table, ki se medtem odpre", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(10, 10)]);
+  const A = shramba(24);
+  const st = stran(24);
+  await A.sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await A.sh.nalozi(24, ["0,0"]);
+  s.brezPovezave = true;
+  st.poteze.push(poteza(40, 40));
+  await A.sh.shraniZdaj(1, st);
+  A.sh.zapri();
+  s.brezPovezave = false;
+  const B = shramba(24);
+  const spusti = s.zadrzi();
+  const pos = naOnline(); // pošiljanje kopij zaprte table
+  await cakaj(() => puti(s).length === 1);
+  const st2 = stran(24);
+  const odp = B.sh.odpriTablo(1, st2, { kazalo: s.kazalo() });
+  for (let i = 0; i < 20; i++) await new Promise((ok) => setImmediate(ok));
+  spusti();
+  await odp;
+  await pos;
+  // neshranjena vsebina table ima kopijo na napravi
+  assert.ok(B.sh.shranjena(24) || (await B.sh.naNapravi(1, 24)).length > 0, "neshranjeno brez kopije");
+  await B.sh.nalozi(24, ["0,0"]);
+  await B.sh.izprazni();
+  assert.equal(st2.poteze.length, 2, "brez podvojenih potez");
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 2);
+  assert.ok(B.sh.shranjena(24));
+  assert.deepEqual(await B.sh.naNapravi(1, 24), []);
+});
+
+test("413 zvezek_kos_velik za cilj premika z lasom: izvor se ne pošlje, obPolno", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(1100, 10)]);
+  const { sh, polni, zadnje } = shramba(25);
+  const st = stran(25);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(25, ["0,0"]);
+  const [p] = st.poteze;
+  st.poteze.splice(0, 1, { ...p, pts: p.pts.map(([x, y, t]) => [x + 200, y, t]) });
+  s.prisiliPut.push([413, { error: "Ta del table je poln.", code: "zvezek_kos_velik", kx: 1, ky: 0 }]);
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 1, "izvor brez cilja ne gre");
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 1, "črnilo ostane na strežniku");
+  assert.deepEqual(polni, ["1,0"]);
+  assert.deepEqual((await sh.naNapravi(1, 25)).map((v) => v.kos).sort(), ["0,0", "1,0"]);
+  assert.deepEqual(zadnje(), ["error", "zvezek_kos_velik"]);
+  assert.equal(sh.shranjena(25), false);
+});
+
+test("zadržan kos (neberljiv ali prevelik na odjemalcu): kosi, ki izgubijo črnilo, počakajo", async () => {
+  // neberljiv cilj
+  const s = streznik();
+  s.daj("0,0", [poteza(1100, 10)]);
+  s.daj("1,0", [poteza(1300, 300)]);
+  s.neberljivi.add("1,0");
+  const { sh } = shramba(26);
+  const st = stran(26);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(26, ["0,0", "1,0"]);
+  const i = st.poteze.findIndex((x) => x.pts[0][0] === 1100);
+  st.poteze.splice(i, 1, { ...st.poteze[i], pts: st.poteze[i].pts.map(([x, y, t]) => [x + 200, y, t]) });
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 0);
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 1);
+  // prevelik kos na odjemalcu (čez MAX_POTEZ): obPolno, izbris v drugem kosu počaka
+  const s2 = streznik();
+  const B = shramba(27);
+  const st2 = stran(27);
+  await B.sh.odpriTablo(1, st2, { kazalo: [] });
+  st2.poteze.push(poteza(10, 10));
+  await B.sh.shraniZdaj(1, st2);
+  assert.deepEqual([...s2.kosi.keys()], ["0,0"]);
+  st2.poteze.length = 0;
+  for (let j = 0; j < 6001; j++) st2.poteze.push(poteza(1210 + (j % 100) * 9, 10 + Math.floor(j / 100) * 9, 2));
+  await B.sh.shraniZdaj(1, st2);
+  assert.deepEqual(B.polni, ["1,0"]);
+  assert.equal(puti(s2).length, 1, "izbris ne gre");
+  assert.deepEqual([...s2.kosi.keys()], ["0,0"]);
+  assert.deepEqual(B.zadnje(), ["error", "zvezek_kos_velik"]);
+});
+
+test("po KROGI krogih velja zadnji vzrok; meja paketov se po uspehu ponastavi", async () => {
+  const s = streznik();
+  const { sh, polni, zadnje } = shramba(31);
+  const st = stran(31);
+  await sh.odpriTablo(1, st, { kazalo: [] });
+  st.poteze.push(poteza(10, 10), poteza(1300, 10));
+  const r409 = [409, { code: "zvezek_razlicica", kosi: [{ kx: 0, ky: 0, razlicica: 0 }] }];
+  s.prisiliPut.push(r409, r409, r409, [413, { error: "Ta del table je poln.", code: "zvezek_kos_velik", kx: 1, ky: 0 }]);
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 4);
+  assert.deepEqual(zadnje(), ["error", "zvezek_kos_velik"], "zadnji vzrok, ne 409");
+  assert.deepEqual(polni, ["1,0"]);
+  // meja: 413 brez code razpolovi pakete; po uspehu spet ena velika meja
+  const s2 = streznik();
+  const B = shramba(32);
+  const st2 = stran(32);
+  await B.sh.odpriTablo(1, st2, { kazalo: [] });
+  const gosta = gostePoteze();
+  for (let j = 0; j < 6; j++) st2.poteze.push(gosta(50, 50), gosta(1250, 50));
+  s2.prisiliPut.push([413, { error: "Zahteva je prevelika." }]);
+  await B.sh.shraniZdaj(1, st2);
+  assert.equal(puti(s2).length, 3, "413, nato dva paketa");
+  assert.deepEqual([...s2.kosi.keys()].sort(), ["0,0", "1,0"]);
+  st2.poteze.push(poteza(100, 100), poteza(1300, 100));
+  await B.sh.shraniZdaj(1, st2);
+  assert.equal(puti(s2).length, 4, "en paket");
+  assert.ok(B.sh.shranjena(32));
+});
+
+test("kopije zaprte table: 413 brez code razdeli paket, zvezek_kos_velik gre v obPolno", async () => {
+  const s = streznik();
+  // kopija zaprte table (profil 28): zapis brez povezave, zavihek zaprt
+  const zaprta = async (sid, poteze) => {
+    const A = shramba(28);
+    const st = stran(sid);
+    await A.sh.odpriTablo(1, st, { kazalo: [] });
+    s.brezPovezave = true;
+    st.poteze.push(...poteze);
+    await A.sh.shraniZdaj(1, st);
+    A.sh.zapri();
+    s.brezPovezave = false;
+  };
+  await zaprta(28, [poteza(10, 10), poteza(1300, 10)]);
+  const B = shramba(28);
+  s.prisiliPut.push([413, { error: "Zahteva je prevelika." }]);
+  await naOnline();
+  assert.equal(puti(s).length, 3, "413, nato dva paketa");
+  assert.deepEqual([...s.kosi.keys()].sort(), ["0,0", "1,0"]);
+  assert.deepEqual(await B.sh.naNapravi(1, 28), []);
+  await zaprta(29, [poteza(30, 30)]);
+  s.prisiliPut.push([413, { error: "Ta del table je poln.", code: "zvezek_kos_velik", kx: 0, ky: 0 }]);
+  await naOnline();
+  assert.deepEqual(B.polni, ["0,0"]);
+  assert.equal((await B.sh.naNapravi(1, 29)).length, 1, "kopija ostane");
+});
+
+test("odlozi (PR 5): čist kos gre iz pomnilnika z osnovo in se nikoli ne izbriše; umazanih ne odloži", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(10, 10)]);
+  s.daj("1,0", [poteza(1300, 10)]);
+  const { sh } = shramba(33);
+  const st = stran(33);
+  await sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+  await sh.nalozi(33, ["0,0", "1,0"]);
+  st.poteze.push(poteza(1400, 20)); // 1,0 umazan
+  assert.deepEqual(sh.odlozi(33, ["0,0", "1,0", "5,5"]), ["0,0"]);
+  assert.equal(sh.nalozen(33, "0,0"), false);
+  assert.ok(sh.nalozen(33, "1,0"));
+  assert.equal(st.poteze.length, 2);
+  await sh.shraniZdaj(1, st);
+  assert.deepEqual(puti(s).map((x) => x.body.kosi.map((k) => [k.kx, k.ky])), [[[1, 0]]], "brez izbrisa odloženega kosa");
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 1);
+  assert.ok(sh.shranjena(33));
+  assert.deepEqual(await sh.nalozi(33, ["0,0"]), ["0,0"]);
+  assert.equal(st.poteze.length, 3);
+  // med shranjevanjem se nič ne odloži
+  const spusti = s.zadrzi();
+  st.poteze.push(poteza(1500, 30));
+  const shr = sh.shraniZdaj(1, st);
+  await cakaj(() => puti(s).length === 2);
+  assert.deepEqual(sh.odlozi(33, ["0,0"]), []);
+  spusti();
+  await shr;
+  assert.deepEqual(sh.odlozi(33, ["0,0", "1,0"]), ["0,0", "1,0"]);
+  assert.deepEqual(st.poteze, []);
+  await sh.shraniZdaj(1, st);
+  assert.equal(puti(s).length, 2);
 });

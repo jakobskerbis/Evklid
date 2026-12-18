@@ -8,17 +8,24 @@
 //   ni, ima različico 0. V kos iz kazala, ki ni naložen, se NIKOLI ne piše: najprej se naloži (GET, unija s tem, kar je
 //   na napravi), sicer počaka (ni povezave).
 // - Zamik 1,2 s kot shramba.js; zapisi ene table gredo po vrsti. Paketi do PAKET_B bajtov (telo PUT ima mejo 1 MB,
-//   server/app.js zvezekJson) in do 64 kosov; dodani in spremenjeni kosi pred izbrisanimi (premik z lasom čez rob
-//   paketov tako kvečjemu za hip podvoji, nikoli ne izgubi).
+//   server/app.js zvezekJson) in do 64 kosov; najprej kosi, ki črnilo dobijo ali ohranijo, nato kosi, ki ga izgubijo
+//   (spremenjeni z manj potezami ali predmeti in izbrisani). Če je kakšen umazan kos zadržan (423, 413, še ni naložen,
+//   paket zavrnjen), kosi z izgubo počakajo in ostanejo umazani: premik z lasom tako izvora nikoli ne zbriše, preden je
+//   shranjen cilj (kvečjemu za hip podvoji).
 // - 409 zvezek_razlicica (zastareli kosi): kosi s strežnika, trismerno združevanje z osnovo (zdruzi), nov poskus, največ
-//   KROGI krogov; obZdruzeno(zid, stran, ključi) naj tablo nariše znova in pokaže obvestilo. 423 (neberljiv kos):
-//   kos se nikoli ne prepiše, ostane na napravi. 413 zvezek_kos_velik ali poln kos že na napravi: obPolno(zid, stran, k).
+//   KROGI krogov (nato velja zadnji vzrok); obZdruzeno(zid, stran, ključi) naj tablo nariše znova in pokaže obvestilo.
+//   423 (neberljiv kos): kos se nikoli ne prepiše, ostane na napravi. 413 zvezek_kos_velik, poln kos že na napravi ali
+//   en sam kos čez mejo telesa: obPolno(zid, stran, k) (zaprta tabla: stran null, 4. argument id strani).
 // - Kopija na napravi: en vnos na umazan kos, ključ »profil:zvezek:stran:kx,ky« (kos, razlicica, osnova, nalozen,
 //   vsebina); izbriše se, ko je kos shranjen. Ob odprtju table se kopije vrnejo v pomnilnik (kot ob zapisu), kopije
-//   zaprtih tabel gredo na strežnik ob »online« in pred odjavo (posljiKose, keepalive za majhna telesa).
+//   zaprtih tabel gredo na strežnik ob »online« in pred odjavo (posljiKose, keepalive za majhna telesa). Pošiljanje
+//   kopij zaprte table se ustavi, ko se tabla odpre ali pozabi; odpriTablo počaka, da se konča.
+// - Odprta tabla: ponovni odpriTablo iste strani vrne obstoječe stanje ({ obnovljeni: [], stran }); zapriTablo in
+//   pozabiTablo počakata tekoče shranjevanje, po njiju shraniKasneje ne naredi nič. odlozi (PR 5) vzame čist kos iz
+//   pomnilnika skupaj z osnovo.
 // - Kopija cele strani (pf 3) table iz kosov ne prepiše table, ampak gre med spore (zvezek.js, potrebenPf s kosi).
 import { vrstaZapisi, vrstaBrisi, vrstaVse, prijaviOdprto, NapakaZvezka } from "./shramba.js";
-import { razdeli, razlika, zapisKosa, zdruzi, kljuc, izKljuca } from "./kosi.js";
+import { razdeli, razlika, zapisKosa, zapisPredmeta, zdruzi, kljuc, izKljuca } from "./kosi.js";
 import { izZapisa, obseg, pokrijVsebino, cistOb, mejeVsebine, MAX_POTEZ, STRAN_B, PF_KOSI, OB_MAX } from "./poteza.js";
 import { predmetIzZapisa } from "./evklid.js";
 import { cistJezicek } from "./kazalo.js";
@@ -29,6 +36,13 @@ const MAX_V_PAKETU = 64; // server/zvezek-kosi.js MAX_KOSOV_ZAPIS
 const MAX_BRANJE = 32; // server/zvezek-kosi.js MAX_KOSOV_BRANJE
 const KEEPALIVE_B = 60_000; // brskalnik dovoli keepalive do 64 KB teles hkrati
 const KROGI = 4; // največ krogov (409, 423, 413) na eno shranjevanje
+
+// Table vseh shramb v tem zavihku, ključ »profil:zvezek:stran«: odprte (število odprtij), pozabljene (stran izbrisana)
+// in tekoča pošiljanja kopij zaprtih tabel. Pošiljanje zaprte table se ustavi, ko je tabla odprta ali pozabljena.
+const odprteTable = new Map();
+const pozabljene = new Set();
+const zaprtaVTeku = new Map();
+const prosta = (p) => !odprteTable.get(p) && !pozabljene.has(p);
 
 const enc = new TextEncoder();
 const bajti = (s) => enc.encode(s).length;
@@ -68,12 +82,30 @@ async function beri(pot, kljuci) {
   return out;
 }
 
-// Paketi za PUT: seznam [{ k, kx, ky, razlicica, z (zapisKosa ali null) }] → paketi pod meja bajtov in do 64 kosov,
-// dodani in spremenjeni kosi pred izbrisanimi (z: null).
+// Kos izgubi črnilo: v osnovi (niz ob zadnjem shranjevanju) je poteza ali predmet, ki ga v novi vsebini (zapisKosa
+// vsebina ali null) ni; večkratna množica zapisov.
+export function izgubi(osnova, vsebina) {
+  if (!osnova) return false;
+  const b = JSON.parse(osnova);
+  const n = new Map();
+  for (const x of [...(vsebina?.poteze || []), ...(vsebina?.predmeti || [])]) {
+    const s = JSON.stringify(x);
+    n.set(s, (n.get(s) || 0) + 1);
+  }
+  for (const x of [...(b.poteze || []), ...(b.predmeti || [])]) {
+    const s = JSON.stringify(x), c = n.get(s) || 0;
+    if (!c) return true;
+    n.set(s, c - 1);
+  }
+  return false;
+}
+
+// Paketi za PUT: seznam [{ k, kx, ky, razlicica, z (zapisKosa ali null), izgubi? }] → paketi pod meja bajtov in do 64
+// kosov; najprej kosi, ki črnila ne izgubijo, nato spremenjeni z izgubo, na koncu izbrisani (z: null).
 export function vPakete(seznam, meja = PAKET_B) {
   const out = [];
   let p = [], b = 0;
-  for (const x of [...seznam.filter((x) => x.z), ...seznam.filter((x) => !x.z)]) {
+  for (const x of [...seznam.filter((x) => x.z && !x.izgubi), ...seznam.filter((x) => x.z && x.izgubi), ...seznam.filter((x) => !x.z)]) {
     const n = (x.z ? bajti(x.z.niz) : 4) + 80;
     if (p.length && (b + n > meja || p.length >= MAX_V_PAKETU)) (out.push(p), (p = []), (b = 0));
     p.push(x);
@@ -111,8 +143,9 @@ function zamenjaj(stran, zamenjave, lokalni) {
 
 // Kopije kosov zaprtih tabel (vrsta na napravi, vseh profilov) na strežnik: ob »online« in pred odjavo (shramba.js
 // posljiPredOdjavo). Kos brez znane osnove (ni bil naložen) ali zastarel (409) se najprej prebere in združi; neberljiv
-// (423) ali prevelik kos ostane na napravi. Vrne { mreza: ključi, ki niso šli zaradi povezave }.
-export async function posljiKose(vnosi, { konec = Infinity, odhod = false } = {}) {
+// (423) ali prevelik kos ostane na napravi (prevelik: obPolno(zid, null, k, sid)). Tabla, ki je odprta ali pozabljena,
+// se preskoči ali ustavi. Vrne { mreza: ključi, ki niso šli zaradi povezave }.
+export async function posljiKose(vnosi, { konec = Infinity, odhod = false, obPolno = () => {} } = {}) {
   const mreza = new Set();
   const table = new Map();
   for (const v of vnosi) {
@@ -120,24 +153,40 @@ export async function posljiKose(vnosi, { konec = Infinity, odhod = false } = {}
     const p = String(v.kljuc).split(":").slice(0, 3).join(":");
     table.has(p) ? table.get(p).push(v) : table.set(p, [v]);
   }
-  for (const [p, vs] of table) {
+  for (let [p, vs] of table) {
     if (Date.now() >= konec) break;
+    // ta tabla se že pošilja (druga shramba, odjava): počakaj in vzemi kopije, kot so zdaj
+    if (zaprtaVTeku.has(p)) {
+      while (zaprtaVTeku.has(p)) await zaprtaVTeku.get(p).catch(() => {});
+      vs = (await vrstaVse(`${p}:`)).filter((v) => v.kos);
+    }
+    if (!prosta(p) || !vs.length) continue;
     const [profil, zid, sid] = p.split(":");
+    const tece = posljiZaprto(`/api/students/${profil}/zvezek/${zid}/strani/${sid}/kosi`, vs, odhod, p, (k) => obPolno(zid, null, k, sid));
+    zaprtaVTeku.set(p, tece);
     try {
-      await posljiZaprto(`/api/students/${profil}/zvezek/${zid}/strani/${sid}/kosi`, vs, odhod);
+      await tece;
     } catch (e) {
       if (zaPonovno(e)) for (const v of vs) mreza.add(v.kljuc);
+    } finally {
+      zaprtaVTeku.delete(p);
     }
   }
   return { mreza };
 }
-async function posljiZaprto(pot, vnosi, odhod) {
+async function posljiZaprto(pot, vnosi, odhod, p, polno) {
   const ostali = new Map(vnosi.map((v) => [v.kos, { ...v }]));
   const ob = vnosi.map((v) => cistOb(v.ob)).reduce(unija, null);
+  // kopija se piše ali briše le, dokler tabla ni odprta ali pozabljena (sicer je kopija njena)
   const zapisi = (v) => {
+    if (!prosta(p)) return false;
     const { kljuc: k, zastarel, ...brez } = v;
-    return vrstaZapisi(k, brez);
+    return vrstaZapisi(k, brez).then(() => true);
   };
+  const brisi = (v) => (prosta(p) ? vrstaBrisi(v.kljuc).then(() => true) : false);
+  let meja = PAKET_B;
+  let zadrzan = false; // kakšen kos ostane na napravi: kosi z izgubo črnila počakajo
+  const zadrzi = (k) => ((zadrzan = true), ostali.delete(k));
   for (let krog = 0; krog < KROGI && ostali.size; krog++) {
     const zaBranje = [...ostali.values()].filter((v) => !v.nalozen || v.zastarel).map((v) => v.kos);
     if (zaBranje.length) {
@@ -145,14 +194,14 @@ async function posljiZaprto(pot, vnosi, odhod) {
       for (const k of zaBranje) {
         const v = ostali.get(k), sk = s.get(k);
         if (!sk || sk.neberljiv) {
-          ostali.delete(k); // ostane na napravi
+          zadrzi(k); // ostane na napravi
           continue;
         }
         const rez = zdruzi(sk, v.nalozen ? (v.osnova ?? null) : null, izVsebine(v.vsebina));
         const z = zapisKosa(rez);
         const nov = { ...v, razlicica: sk.razlicica, nalozen: true, zastarel: false, osnova: rez.osnova, vsebina: z ? z.vsebina : null };
         ostali.set(k, nov);
-        await zapisi(nov);
+        if (!(await zapisi(nov))) return;
       }
     }
     const seznam = [];
@@ -160,24 +209,31 @@ async function posljiZaprto(pot, vnosi, odhod) {
       const niz = v.vsebina ? JSON.stringify(v.vsebina) : null;
       // brez sprememb glede na osnovo: kopija ni več potrebna
       if (niz === (v.osnova ?? null)) {
-        await vrstaBrisi(v.kljuc);
+        if (!(await brisi(v))) return;
         ostali.delete(v.kos);
-      } else seznam.push({ k: v.kos, kx: v.kx, ky: v.ky, razlicica: v.razlicica, z: niz && { vsebina: v.vsebina, niz } });
+      } else seznam.push({ k: v.kos, kx: v.kx, ky: v.ky, razlicica: v.razlicica, z: niz && { vsebina: v.vsebina, niz }, izgubi: izgubi(v.osnova ?? null, v.vsebina) });
     }
-    for (const paket of vPakete(seznam)) {
+    for (const x of seznam) if (zadrzan && x.izgubi) ostali.delete(x.k); // ostane na napravi
+    for (const paket of vPakete(zadrzan ? seznam.filter((x) => !x.izgubi) : seznam, meja)) {
+      if (!prosta(p)) return;
       try {
         const r = await zahteva(pot, { method: "PUT", body: { pf: PF_KOSI, ...(ob ? { glava: { ob } } : {}), kosi: teloKosov(paket) }, odhod });
         for (const x of r?.kosi || []) {
           const v = ostali.get(kljuc(x.kx, x.ky));
           if (!v) continue;
-          await vrstaBrisi(v.kljuc);
+          if (!(await brisi(v))) return;
           ostali.delete(v.kos);
         }
       } catch (e) {
         const kosi = (Array.isArray(e.body?.kosi) ? e.body.kosi : []).map((x) => kljuc(x.kx, x.ky));
         if (e.status === 409 && e.code === "zvezek_razlicica" && kosi.length) for (const k of kosi) ostali.has(k) && (ostali.get(k).zastarel = true);
-        else if (e.status === 423 && kosi.length) for (const k of kosi) ostali.delete(k);
-        else if (e.status === 413 && e.code === "zvezek_kos_velik") ostali.delete(kljuc(e.body.kx, e.body.ky));
+        else if (e.status === 423 && kosi.length) for (const k of kosi) zadrzi(k);
+        else if (e.status === 413 && e.code === "zvezek_kos_velik") {
+          const k = kljuc(e.body.kx, e.body.ky);
+          zadrzi(k);
+          polno(k);
+        } else if (e.status === 413 && !e.code && paket.length > 1) meja = Math.floor(meja / 2); // telo čez mejo: manjši paketi
+        else if (e.status === 413 && !e.code) (zadrzi(paket[0].k), polno(paket[0].k));
         else throw e;
         break;
       }
@@ -204,29 +260,61 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     return t;
   };
   const kljucNaNapravi = (t, k) => `${studentId}:${t.zid}:${t.sid}:${k}`;
+  const kljucTable = (zid, sid) => `${studentId}:${zid}:${sid}`;
   const shranjeni = (t) => new Map([...t.nalozeni].map(([k, v]) => [k, v.niz]));
   const umazani = (t) => (t.umazani = razlika(razdeli(t.stran.poteze, t.stran.predmeti || []), shranjeni(t)));
+  const lastna = (t) => table.get(t.sid) === t; // tabla je še odprta (ni zaprta, pozabljena ali odprta znova)
+  // tabla ni več odprta za pošiljanje kopij zaprtih tabel (enkrat na tablo)
+  function odjaviTablo(t) {
+    if (t.odjavljena) return;
+    t.odjavljena = true;
+    const n = (odprteTable.get(t.p) || 1) - 1;
+    n ? odprteTable.set(t.p, n) : odprteTable.delete(t.p);
+  }
+  function odstrani(t) {
+    if (lastna(t)) table.delete(t.sid);
+    odjaviTablo(t);
+  }
 
   // Odpre tablo iz kosov: kazalo [[kx, ky, razlicica, …]] s strežnika (odprtje zvezka). Kopije kosov z naprave se vrnejo
   // v pomnilnik (v stran) s svojo različico in osnovo, kot ob zapisu; klic pred prvim nalozi. Vrne { obnovljeni }.
+  // Že odprta stran (isti id): nič se ne spremeni, vrne { obnovljeni: [], stran } z obstoječo stranjo (druga stran z
+  // istim id: najprej zapriTablo). Tabla, ki se zapira, se najprej zapre. Tekoče pošiljanje kopij te table kot zaprte
+  // se najprej konča (sicer bi izbrisalo ali prepisalo kopijo odprte table).
   async function odpriTablo(zid, stran, { kazalo = [] } = {}) {
-    const t = { zid, sid: stran.id, stran, pot: `${pot}/${zid}/strani/${stran.id}/kosi`, kazalo: new Map(), nalozeni: new Map(), zadrzani: new Map(), vNapravi: new Map(), umazani: new Map(), nalaganje: new Map(), casovnik: 0, veriga: Promise.resolve(), jz: JSON.stringify(cistJezicek(stran.jz) || null), meja: PAKET_B };
+    const prej = table.get(stran.id);
+    if (prej && !prej.zapira) {
+      await prej.odpiranje.catch(() => {});
+      return { obnovljeni: [], stran: prej.stran };
+    }
+    if (prej) {
+      await prej.zapiranje;
+      return odpriTablo(zid, stran, { kazalo });
+    }
+    const p = kljucTable(zid, stran.id);
+    const t = { zid, sid: stran.id, p, stran, pot: `${pot}/${zid}/strani/${stran.id}/kosi`, kazalo: new Map(), nalozeni: new Map(), zadrzani: new Map(), vNapravi: new Map(), umazani: new Map(), nalaganje: new Map(), casovnik: 0, veriga: Promise.resolve(), pisanje: Promise.resolve(), jz: JSON.stringify(cistJezicek(stran.jz) || null), meja: PAKET_B };
     for (const v of kazalo || []) t.kazalo.set(kljuc(v[0], v[1]), v[2]);
     table.set(stran.id, t);
+    odprteTable.set(p, (odprteTable.get(p) || 0) + 1);
+    pozabljene.delete(p); // stran spet odprta (npr. obnovljena iz koša)
     stran.predmeti ||= [];
-    const obnovljeni = [];
-    for (const v of await vrstaVse(`${studentId}:${zid}:${stran.id}:`)) {
-      if (!v.kos || table.get(stran.id) !== t) continue;
-      const d = izVsebine(v.vsebina);
-      for (const s of d.poteze) stran.poteze.push(s);
-      for (const p of d.predmeti) stran.predmeti.push(p);
-      if (v.nalozen) t.nalozeni.set(v.kos, { razlicica: v.razlicica, niz: v.osnova ?? null });
-      if (cistOb(v.ob)) stran.ob = unija(cistOb(stran.ob), cistOb(v.ob));
-      t.vNapravi.set(v.kos, {});
-      obnovljeni.push(v.kos);
-    }
-    if (obnovljeni.length) shraniKasneje(zid, stran);
-    return { obnovljeni };
+    t.odpiranje = (async () => {
+      await zaprtaVTeku.get(p)?.catch(() => {});
+      const obnovljeni = [];
+      for (const v of await vrstaVse(`${p}:`)) {
+        if (!v.kos || !lastna(t) || t.pozabljena) continue;
+        const d = izVsebine(v.vsebina);
+        for (const s of d.poteze) stran.poteze.push(s);
+        for (const x of d.predmeti) stran.predmeti.push(x);
+        if (v.nalozen) t.nalozeni.set(v.kos, { razlicica: v.razlicica, niz: v.osnova ?? null });
+        if (cistOb(v.ob)) stran.ob = unija(cistOb(stran.ob), cistOb(v.ob));
+        t.vNapravi.set(v.kos, {});
+        obnovljeni.push(v.kos);
+      }
+      if (obnovljeni.length) shraniKasneje(zid, stran);
+      return { obnovljeni };
+    })();
+    return t.odpiranje;
   }
 
   // Strežnikovi kosi (beri) v pomnilnik: trismerno z osnovo (zOsnovo, po 409) ali unija s tem, kar je že na napravi
@@ -253,7 +341,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     const nove = [...new Set(kljuci)].filter((k) => !t.nalozeni.has(k) && !t.nalaganje.has(k));
     const cakam = kljuci.map((k) => t.nalaganje.get(k)).filter(Boolean);
     if (nove.length) {
-      const p = beri(t.pot, nove).then((kosi) => (table.get(sid) === t ? vstavi(t, kosi, false) : []));
+      const p = beri(t.pot, nove).then((kosi) => (lastna(t) ? vstavi(t, kosi, false) : []));
       for (const k of nove) t.nalaganje.set(k, p);
       try {
         await p;
@@ -265,8 +353,31 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     return nove.filter((k) => t.nalozeni.has(k));
   }
 
-  // Kopija na napravi: vsak umazan kos en vnos (le, ko se je spremenil), čisti kosi se pozabijo.
+  // Odloži naložene kose iz pomnilnika (PR 5: kosi daleč od vidnega dela). Kos gre iz strani skupaj s svojo osnovo,
+  // zato se nikoli ne spremeni v izbris; ob naslednjem nalozi se prebere znova. Ne odloži: umazanega kosa (ali kosa s
+  // kopijo na napravi), kosa med nalaganjem, kosa s predmetom brez zapisa in nobenega kosa, dokler se tabla shranjuje
+  // ali zapira. Vrne ključe odloženih kosov.
+  function odlozi(sid, kljuci) {
+    const t = tabla(sid);
+    if (t.tece || t.zapira) return [];
+    const u = umazani(t);
+    const kosi = razdeli(t.stran.poteze, t.stran.predmeti || []);
+    const odlozeni = [...new Set(kljuci)].filter((k) => t.nalozeni.has(k) && !u.has(k) && !t.vNapravi.has(k) && !t.nalaganje.has(k) && (kosi.get(k)?.predmeti || []).every((x) => zapisPredmeta(x)));
+    const ven = new Set();
+    for (const k of odlozeni) for (const x of [...(kosi.get(k)?.poteze || []), ...(kosi.get(k)?.predmeti || [])]) ven.add(x);
+    const pocisti = (seznam) => {
+      let j = 0;
+      for (const x of seznam) if (!ven.has(x)) seznam[j++] = x;
+      seznam.length = j;
+    };
+    if (ven.size) (pocisti(t.stran.poteze), pocisti(t.stran.predmeti));
+    for (const k of odlozeni) (t.nalozeni.delete(k), t.zadrzani.delete(k));
+    return odlozeni;
+  }
+
+  // Kopija na napravi: vsak umazan kos en vnos (le, ko se je spremenil), čisti kosi se pozabijo. Pozabljena tabla nič.
   async function naNapravo(t) {
+    if (t.pozabljena) return;
     const u = umazani(t);
     const dela = [];
     for (const [k, z] of u) {
@@ -283,10 +394,13 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
         t.vNapravi.delete(k);
         dela.push(vrstaBrisi(kljucNaNapravi(t, k)));
       }
-    await Promise.all(dela);
+    const p = Promise.all(dela);
+    t.pisanje = Promise.all([t.pisanje, p]).then(() => {}, () => {});
+    await p;
   }
 
   // Kosi za zapis: le naloženi (ali novi, ki jih v kazalu ni); kos iz kazala, ki ni naložen, se najprej naloži.
+  // Če je kakšen umazan kos zadržan, kosi z izgubo črnila počakajo (ostanejo umazani).
   // Vrne { seznam, glava } ali { koda } (cela tabla ne gre: vsebina čez ±OB_MAX).
   async function pripravi(t) {
     const { stran } = t;
@@ -295,26 +409,38 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     if (!stran.ob || p.ob.some((v, i) => v !== stran.ob[i])) stran.ob = p.ob.slice();
     const nenalozeni = (u) => [...u.keys()].filter((k) => t.kazalo.has(k) && !t.nalozeni.has(k));
     const prej = nenalozeni(umazani(t));
-    if (prej.length) obZdruzeno(t.zid, stran, vstavi(t, await beri(t.pot, prej), false));
+    if (prej.length) {
+      const kosi = await beri(t.pot, prej);
+      if (t.pozabljena) return { seznam: [], glava: {} };
+      obZdruzeno(t.zid, stran, vstavi(t, kosi, false));
+    }
     const u = umazani(t);
     const seznam = [];
+    let zadrzan = false;
     for (const [k, z] of u) {
-      if (t.kazalo.has(k) && !t.nalozeni.has(k)) continue; // naložil se bo v naslednjem krogu (sprememba med branjem)
+      if (t.kazalo.has(k) && !t.nalozeni.has(k)) {
+        zadrzan = true; // naložil se bo v naslednjem krogu (sprememba med branjem)
+        continue;
+      }
       const h = t.zadrzani.get(k);
-      if (h && (h.code === "zvezek_kos_neberljiv" || h.niz === (z ? z.niz : null))) continue;
+      if (h && (h.code === "zvezek_kos_neberljiv" || h.niz === (z ? z.niz : null))) {
+        zadrzan = true;
+        continue;
+      }
       t.zadrzani.delete(k);
       if (z && (z.vsebina.poteze.length > MAX_POTEZ || bajti(z.niz) > STRAN_B)) {
         t.zadrzani.set(k, { code: "zvezek_kos_velik", niz: z.niz });
         obPolno(t.zid, stran, k);
+        zadrzan = true;
         continue;
       }
       const [kx, ky] = izKljuca(k);
-      seznam.push({ k, kx, ky, razlicica: t.nalozeni.get(k)?.razlicica ?? 0, z });
+      seznam.push({ k, kx, ky, razlicica: t.nalozeni.get(k)?.razlicica ?? 0, z, izgubi: izgubi(t.nalozeni.get(k)?.niz ?? null, z?.vsebina) });
     }
     const glava = { ob: cistOb(stran.ob) };
     const jz = cistJezicek(stran.jz) || null;
     if (JSON.stringify(jz) !== t.jz) glava.jz = jz;
-    return { seznam, glava };
+    return { seznam: zadrzan ? seznam.filter((x) => !x.izgubi) : seznam, glava };
   }
 
   function uspeh(t, paket, r, glava) {
@@ -333,6 +459,11 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   // Zavrnitev enega paketa: true = nov krog (409 združi, 423 in 413 kos zadrži), false = napaka velja.
   async function obZavrnitvi(t, e, paket) {
     const kosi = (Array.isArray(e.body?.kosi) ? e.body.kosi : []).map((x) => kljuc(x.kx, x.ky));
+    const velik = (k, niz) => {
+      t.zadrzani.set(k, { code: "zvezek_kos_velik", niz });
+      obPolno(t.zid, t.stran, k);
+      return true;
+    };
     if (e.status === 409 && e.code === "zvezek_razlicica" && kosi.length) {
       obZdruzeno(t.zid, t.stran, vstavi(t, await beri(t.pot, kosi), true));
       return true;
@@ -343,75 +474,101 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     }
     if (e.status === 413 && e.code === "zvezek_kos_velik" && Number.isInteger(e.body.kx)) {
       const k = kljuc(e.body.kx, e.body.ky);
-      t.zadrzani.set(k, { code: e.code, niz: paket.find((x) => x.k === k)?.z?.niz ?? null });
-      obPolno(t.zid, t.stran, k);
-      return true;
+      return velik(k, paket.find((x) => x.k === k)?.z?.niz ?? null);
     }
-    // telo čez mejo strežnika (413 brez code): manjši paketi
+    // telo čez mejo strežnika (413 brez code): manjši paketi; en sam kos čez mejo je prevelik kos
     if (e.status === 413 && !e.code && paket.length > 1) {
       t.meja = Math.floor(t.meja / 2);
       return true;
     }
+    if (e.status === 413 && !e.code && paket.length === 1) return velik(paket[0].k, paket[0].z?.niz ?? null);
     return false;
   }
 
-  // Zapis table: vrne kodo, če je tabla zavrnjena v celoti (cez), sicer null; napaka (povezava, 4xx) se vrže.
+  // Zapis table: vrne kodo, če je tabla zavrnjena v celoti (cez), sicer null; napaka (povezava, 4xx) se vrže. Po KROGI
+  // krogih se vrže zadnji vzrok (409, 423 ali 413). Pozabljena tabla se ne pošilja več.
   async function posljiTablo(t, odhod) {
+    let zadnja = null;
     for (let krog = 0; krog < KROGI; krog++) {
+      if (t.pozabljena) return null;
       const pr = await pripravi(t);
       if (pr.koda) return pr.koda;
-      if (!pr.seznam.length && !("jz" in pr.glava)) return null;
+      if (!pr.seznam.length && !("jz" in pr.glava)) return ((t.meja = PAKET_B), null);
       let znova = false;
       for (const paket of pr.seznam.length ? vPakete(pr.seznam, t.meja) : [[]]) {
+        if (t.pozabljena) return null;
         try {
           uspeh(t, paket, await zahteva(t.pot, { method: "PUT", body: { pf: PF_KOSI, glava: pr.glava, kosi: teloKosov(paket) }, odhod }), pr.glava);
         } catch (e) {
+          if (t.pozabljena) return null;
           if (!(e instanceof NapakaZvezka) || !(await obZavrnitvi(t, e, paket))) throw e;
+          zadnja = e;
           znova = true;
           break;
         }
       }
-      if (!znova) return null;
+      if (!znova) return ((t.meja = PAKET_B), null);
     }
-    throw new NapakaZvezka(409, { code: "zvezek_razlicica" });
+    throw zadnja;
   }
 
   async function izvedi(t, odhod) {
+    if (t.pozabljena) return;
     vTeku++;
+    t.tece = true;
     try {
       await naNapravo(t); // najprej na napravo: ob zaprtju zavihka ali izpadu povezave kos ne izgine
       stanje();
       const koda = await posljiTablo(t, odhod);
-      caka.delete(t.sid);
-      if (koda) (zavrnjene.set(t.sid, koda), obPolno(t.zid, t.stran, null));
-      else zavrnjene.delete(t.sid);
+      if (lastna(t)) {
+        caka.delete(t.sid);
+        if (koda) (zavrnjene.set(t.sid, koda), obPolno(t.zid, t.stran, null));
+        else zavrnjene.delete(t.sid);
+      }
     } catch (e) {
-      if (zaPonovno(e)) caka.add(t.sid);
-      else (caka.delete(t.sid), zavrnjene.set(t.sid, kodaNapake(e)));
+      // pozabljena ali na novo odprta tabla: izid tega zapisa ne velja več
+      if (lastna(t)) {
+        if (zaPonovno(e)) caka.add(t.sid);
+        else (caka.delete(t.sid), zavrnjene.set(t.sid, kodaNapake(e)));
+      }
     } finally {
+      t.tece = false;
       await naNapravo(t).catch(() => {});
       vTeku--;
       stanje();
     }
   }
-  function shraniZdaj(zid, stran, { odhod = false } = {}) {
-    const t = tabla(stran.id);
+  function zacni(t, odhod) {
     clearTimeout(t.casovnik);
     t.casovnik = 0;
     const p = t.veriga.then(() => izvedi(t, odhod));
     t.veriga = p.catch(() => {});
     return p;
   }
+  // Zaprta ali pozabljena tabla: nič.
+  function shraniZdaj(zid, stran, { odhod = false } = {}) {
+    const t = table.get(stran.id);
+    return t && !t.pozabljena ? zacni(t, odhod) : Promise.resolve();
+  }
+  // Tabla, ki se zapira (zapriTablo), ali zaprta tabla: nič (zapriTablo zadnje stanje zapiše na napravo).
   function shraniKasneje(zid, stran) {
-    const t = tabla(stran.id);
+    const t = table.get(stran.id);
+    if (!t || t.zapira) return;
     zavrnjene.delete(t.sid); // nova vsebina: nov poskus
     clearTimeout(t.casovnik);
-    t.casovnik = setTimeout(() => shraniZdaj(zid, stran), ZAMIK);
+    t.casovnik = setTimeout(() => {
+      t.casovnik = 0;
+      if (lastna(t) && !t.zapira) zacni(t, false);
+    }, ZAMIK);
     naNapravo(t); // na napravo takoj (brez čakanja na zamik)
     stanje();
   }
+  // počaka vse zapise table, tudi tiste, ki se začnejo med čakanjem
+  async function pocakaj(t) {
+    for (let v = null; v !== t.veriga; ) await (v = t.veriga);
+  }
   async function izprazni({ odhod = false } = {}) {
-    await Promise.all([...table.values()].filter((t) => t.casovnik).map((t) => shraniZdaj(t.zid, t.stran, { odhod })));
+    await Promise.all([...table.values()].filter((t) => t.casovnik).map((t) => zacni(t, odhod)));
     await Promise.all([...table.values()].map((t) => t.veriga));
   }
 
@@ -423,11 +580,11 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     if (poskusTece) return;
     poskusTece = true;
     try {
-      for (const t of [...table.values()]) if (caka.has(t.sid) && !t.casovnik) await shraniZdaj(t.zid, t.stran);
+      for (const t of [...table.values()]) if (caka.has(t.sid) && !t.casovnik && !t.zapira) await zacni(t, false);
       if (zaprte) {
-        const odprte = new Set([...table.values()].map((t) => `${studentId}:${t.zid}:${t.sid}`));
+        const odprte = new Set([...table.values()].map((t) => t.p));
         const vnosi = (await vrstaVse(`${studentId}:`)).filter((v) => v.kos && !odprte.has(String(v.kljuc).split(":").slice(0, 3).join(":")));
-        zaprte = vnosi.length > 0 && (await posljiKose(vnosi)).mreza.size > 0;
+        zaprte = vnosi.length > 0 && (await posljiKose(vnosi, { obPolno })).mreza.size > 0;
       }
     } finally {
       poskusTece = false;
@@ -443,19 +600,20 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   async function predOdjavo() {
     for (const sid of new Set([...caka, ...zavrnjene.keys()])) {
       const t = table.get(sid);
-      if (t && !t.casovnik) (zavrnjene.delete(sid), shraniZdaj(t.zid, t.stran, { odhod: true }));
+      if (t && !t.casovnik && !t.zapira) (zavrnjene.delete(sid), zacni(t, true));
     }
     await izprazni({ odhod: true });
   }
   const odjavi = prijaviOdprto({
     predOdjavo,
     kljuci: () => [...table.values()].flatMap((t) => [...t.vNapravi.keys()].map((k) => kljucNaNapravi(t, k))),
-    mreza: (k) => [...table.values()].some((t) => caka.has(t.sid) && String(k).startsWith(`${studentId}:${t.zid}:${t.sid}:`)),
+    mreza: (k) => [...table.values()].some((t) => caka.has(t.sid) && String(k).startsWith(`${t.p}:`)),
   });
 
   return {
     odpriTablo,
     nalozi,
+    odlozi,
     shraniKasneje,
     shraniZdaj,
     izprazni,
@@ -468,41 +626,72 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       return !t || (!t.casovnik && !vTeku && !caka.has(sid) && !zavrnjene.has(sid) && !umazani(t).size);
     },
     // kopije kosov table na napravi (vnosi vrste)
-    naNapravi: async (zid, sid) => (await vrstaVse(`${studentId}:${zid}:${sid}:`)).filter((v) => v.kos),
-    // stran izbrisana (koš): kopije njenih kosov se pozabijo
+    naNapravi: async (zid, sid) => (await vrstaVse(`${kljucTable(zid, sid)}:`)).filter((v) => v.kos),
+    // stran izbrisana (koš): tabla se pozabi takoj (tekoči zapis se ustavi, njegov izid ne velja), kopije njenih kosov
+    // se izbrišejo, ko se končajo tekoči zapisi (tudi pošiljanje kopij zaprte table)
     async pozabiTablo(zid, sid) {
+      const p = kljucTable(zid, sid);
+      pozabljene.add(p);
       const t = table.get(sid);
-      if (t) (clearTimeout(t.casovnik), table.delete(sid));
+      if (t) {
+        t.pozabljena = true;
+        clearTimeout(t.casovnik);
+        t.casovnik = 0;
+        odstrani(t);
+      }
       caka.delete(sid);
       zavrnjene.delete(sid);
-      for (const v of await vrstaVse(`${studentId}:${zid}:${sid}:`)) if (v.kos) await vrstaBrisi(v.kljuc);
+      stanje();
+      if (t) {
+        await pocakaj(t);
+        await t.odpiranje.catch(() => {});
+        await t.pisanje;
+      }
+      await zaprtaVTeku.get(p)?.catch(() => {});
+      for (const v of await vrstaVse(`${p}:`)) if (v.kos && pozabljene.has(p)) await vrstaBrisi(v.kljuc);
       stanje();
     },
-    // zapri tablo (nova stran ali zvezek): najprej shrani; kopije, ki ostanejo, gredo kot kopije zaprte table
-    async zapriTablo(sid) {
+    // zapri tablo (nova stran ali zvezek): najprej shrani; kopije, ki ostanejo, gredo kot kopije zaprte table. Med
+    // zapiranjem shraniKasneje ne naredi nič; zadnje stanje gre na napravo.
+    zapriTablo(sid) {
       const t = table.get(sid);
-      if (!t) return;
-      if (t.casovnik) shraniZdaj(t.zid, t.stran);
-      await t.veriga;
-      if (table.get(sid) === t) table.delete(sid);
-      if (t.vNapravi.size) zaprte = true;
-      caka.delete(sid);
-      zavrnjene.delete(sid);
-      stanje();
+      if (!t) return Promise.resolve();
+      if (t.zapira) return t.zapiranje;
+      t.zapira = true;
+      t.zapiranje = (async () => {
+        await t.odpiranje.catch(() => {});
+        if (t.casovnik) zacni(t, false);
+        await pocakaj(t);
+        clearTimeout(t.casovnik);
+        t.casovnik = 0;
+        await naNapravo(t).catch(() => {});
+        odstrani(t);
+        if (t.vNapravi.size) zaprte = true;
+        caka.delete(sid);
+        zavrnjene.delete(sid);
+        stanje();
+      })();
+      return t.zapiranje;
     },
     // »Poskusi znova«: zavrnjene in čakajoče table takoj znova; zadržani kosi (razen neberljivih) gredo znova
     poskusiZnova() {
       for (const t of table.values()) {
+        if (t.zapira) continue;
         for (const [k, h] of [...t.zadrzani]) if (h.code !== "zvezek_kos_neberljiv") t.zadrzani.delete(k);
-        if ((zavrnjene.has(t.sid) || caka.has(t.sid)) && !t.casovnik) (zavrnjene.delete(t.sid), shraniZdaj(t.zid, t.stran));
+        if ((zavrnjene.has(t.sid) || caka.has(t.sid)) && !t.casovnik) (zavrnjene.delete(t.sid), zacni(t, false));
       }
       zaprte = true;
       poskusi();
     },
+    // zapri shrambo (zaprt zavihek, odjava): brez zamikov; table se odjavijo, ko se končajo tekoči zapisi
     zapri() {
       removeEventListener("online", obPovezavi);
       clearInterval(ponovno);
-      for (const t of table.values()) clearTimeout(t.casovnik);
+      for (const t of table.values()) {
+        clearTimeout(t.casovnik);
+        t.casovnik = 0;
+        t.veriga.then(() => odjaviTablo(t));
+      }
       odjavi();
     },
   };
