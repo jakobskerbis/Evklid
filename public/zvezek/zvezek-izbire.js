@@ -8,7 +8,8 @@ import { mereStrani } from "./poteza.js";
 import { vrstaPapirja, KARO, CRTE } from "./oblike.js";
 
 export function ustvariIzbire(ur) {
-  async function izberiElement() {
+  // zacetno, opozorilo: ponovno odprto okence po neuspelem vstavljanju besedila (ideja 50): besedilo ostane, razlog je v okencu
+  async function izberiElement({ zacetno = "", opozorilo = "" } = {}) {
     // okence se odpre takoj s pripravljenimi; »Moji elementi« pridejo s strežnika, ko so naloženi
     let moji = [];
     const seznam = ur.shramba.elementi().then((r) => r.elementi || []);
@@ -23,7 +24,7 @@ export function ustvariIzbire(ur) {
       <p class="muted zv-elementi-prazno" role="status">${ur.esc(ur.t("common.loading"))}</p></fieldset>
       <fieldset class="zv-elementi zv-elementi-besedilo"><legend>${ur.esc(ur.t("zv.elements.text"))}</legend>
       <label class="zv-polje"><span class="sr-only">${ur.esc(ur.t("zv.elements.text"))}</span><textarea name="besedilo" rows="2" maxlength="200" aria-describedby="zv-besedilo-opomba" placeholder="${ur.esc(ur.t("zv.elements.textPh"))}" autocomplete="off" spellcheck="false"></textarea></label>
-      <p class="muted zv-elementi-opomba" id="zv-besedilo-opomba">${ur.esc(ur.t("zv.elements.textNote"))}</p></fieldset>`;
+      ${opozorilo ? `<p class="zv-elementi-opomba" role="alert">${ur.esc(opozorilo)}</p>` : ""}<p class="muted zv-elementi-opomba" id="zv-besedilo-opomba">${ur.esc(ur.t("zv.elements.textNote"))}</p></fieldset>`;
     const poteze = (v) => (v.startsWith("v:") ? potezeVgrajenega(v.slice(2)) : potezeElementa(moji.find((e) => `m:${e.id}` === v)?.vsebina));
     const slicice = (koren) => {
       for (const cv of koren.querySelectorAll("canvas[data-slicica]")) slicicaElementa(cv, poteze(cv.dataset.slicica), { risiPotezo, ozadje: ur.ozadjeSlicic() });
@@ -59,6 +60,11 @@ export function ustvariIzbire(ur) {
           polje.classList.toggle("zv-neizbrano", element && !!besedilo.value.trim());
         };
         d.addEventListener("change", omogoci);
+        if (zacetno) {
+          besedilo.value = zacetno;
+          omogoci();
+          besedilo.focus();
+        }
         // zadnje izbrano velja: tipkanje odznači element, da natipkano ne izgine
         besedilo.addEventListener("input", () => {
           if (besedilo.value.trim()) for (const r of d.querySelectorAll('input[name="element"]:checked')) r.checked = false;
@@ -98,28 +104,34 @@ export function ustvariIzbire(ur) {
   }
   // Besedilo v pisavi (ideja 50): natipkano besedilo → poteze peresa v pripravljeni rokopisni pisavi, z barvo in
   // debelino izbranega peresa; vstavi se kot izbor (premakni, pobarvaj, zbriši). Pisava se naloži šele ob prvi uporabi.
+  // Ob neuspehu se okence odpre znova z istim besedilom in razlogom (nič se ne vstavi napol ali na drugo stran).
   async function vstaviBesedilo(besedilo) {
+    const znova = (kljuc, v) => izberiElement({ zacetno: besedilo, opozorilo: ur.t(kljuc, v) });
+    // cilj je stran, na kateri je bilo besedilo potrjeno: preberi jo pred nalaganjem pisave
+    const i = ur.pogon.tekoca, stran = ur.strani[i];
     let besediloVPoteze;
     try {
       ({ besediloVPoteze } = await import("./pisava.js"));
     } catch {
-      return ur.D.toast(ur.t("zv.elements.textOffline")); // pisava se naloži ob prvi uporabi (brez povezave je še ni)
+      return znova("zv.elements.textOffline"); // pisava se naloži ob prvi uporabi (brez povezave je še ni)
     }
+    // med nalaganjem se je stran (ali zvezek) zamenjala: ne vstavi na drugo stran
+    if (!stran || ur.pogon.tekoca !== i || ur.strani[i] !== stran) return znova("zv.elements.textMoved");
     // vedno nastavitve peresa (ne označevalnika ali traku, ki sta morda izbrana)
     const n = ur.orodja.nastavitvePeresa();
-    const st = ur.strani[ur.pogon.tekoca] || {};
-    const [W, H] = mereStrani(st);
+    const [W, H] = mereStrani(stran);
     // razmik vrstic po papirju: na karu dva kvadratka (vsaka osnovnica na črti mreže), sicer razmik črt
-    const razmik = vrstaPapirja(st.predloga) === "karo" ? 2 * KARO : CRTE;
+    const razmik = vrstaPapirja(stran.predloga) === "karo" ? 2 * KARO : CRTE;
     const { poteze: p, manjka, osnovnica } = besediloVPoteze(besedilo, { b: n.barva, d: n.debelina, w: n.sirina, sirina: Math.min(640, W - 120), razmik });
+    // znak, ki ga pisava nima, bi spremenil zapis (2π → 2, x≠2 → x 2): ne vstavi, besedilo ostane za popravek
+    if (manjka.length) return znova("zv.elements.textMissing", { chars: manjka.join(" ") });
     if (n.vrsta) for (const s of p) s.k = n.vrsta;
-    if (!p.length) return manjka.length && ur.D.toast(ur.t("zv.elements.textMissing", { chars: manjka.join(" ") }));
+    if (!p.length) return;
     // višje od strani (pod glavo): ne vstavi se (stisnjene poteze ob robu strani bi se ob shranjevanju pokvarile)
     let visina = 0;
     for (const s of p) for (const [, y] of s.pts) visina = Math.max(visina, y);
-    if (visina > H - 3 * CRTE - 20) return ur.D.toast(ur.t("zv.elements.textTooLong"));
-    if (manjka.length) ur.D.toast(ur.t("zv.elements.textMissing", { chars: manjka.join(" ") }));
-    if (!ur.pogon.vstavi(ur.pogon.tekoca, p, { osnovnica })) return ur.D.toast(ur.t("zv.elements.textFull"));
+    if (visina > H - 3 * CRTE - 20) return znova("zv.elements.textTooLong");
+    if (!ur.pogon.vstavi(i, p, { osnovnica })) return znova("zv.elements.textFull");
     ur.fokusUredi();
   }
   // Izbor z lasom → »Shrani kot element« (funkcija 28): ime, nato na strežnik (vsi zvezki, vse naprave).
