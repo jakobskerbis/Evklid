@@ -92,7 +92,9 @@ export class OfflineError extends Error {
 // Izbris profila in odjava pozabita profil: pozni odgovor ne zapiše ničesar.
 const packWant = new Map(); // profil → zadnja zahtevana pot
 const packSaved = new Map(); // profil → { path, n } zadnji shranjeni odgovor
-let packN = 0;
+let packN = 0, packFloor = 0; // odjava: zahteve do packFloor ne zapišejo ničesar
+const packWipe = new Map(); // profil → zadnja zahteva pred izbrisom profila
+const pozno = (id, n) => n <= Math.max(packFloor, packWipe.get(id) || 0);
 
 // Prenese nov paket, če je stari starejši od dneva ali za drugo pot.
 export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
@@ -108,13 +110,13 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
   try {
     const pack = await api(`/api/students/${sid}/offline-pack?path=${encodeURIComponent(pathKey)}`);
     const last = packSaved.get(id);
-    if (packWant.get(id) !== pathKey || (last?.path === pathKey && last.n > n)) return getPack(sid);
+    if (pozno(id, n) || packWant.get(id) !== pathKey || (last?.path === pathKey && last.n > n)) return getPack(sid);
     // Če ni prostora (zasebno okno, poln pomnilnik), paket preprosto ni na voljo.
     if (!write(PACK(sid), pack)) return old;
     packSaved.set(id, { path: pathKey, n });
     return pack;
   } catch (err) {
-    if (err?.status === 429 && packWant.has(id)) write(LIMIT(sid), Date.now());
+    if (err?.status === 429 && packWant.has(id) && !pozno(id, n)) write(LIMIT(sid), Date.now());
     return old;
   }
 }
@@ -264,7 +266,8 @@ export async function clearPrivate() {
   try {
     globalThis.evklidZacetek?.pozabi?.();
   } catch {}
-  packWant.clear(); // AUDIT-229: prenos paketa, ki še teče, po odjavi ne zapiše ničesar
+  packWant.clear(); // AUDIT-229: prenos paketa, ki še teče, po odjavi ne zapiše ničesar (tudi po ponovni prijavi)
+  packFloor = packN;
   packSaved.clear();
   try {
     const keys = [];
@@ -301,6 +304,7 @@ function dropDrafts(re) {
 export function clearProfile(sid) {
   const id = String(sid);
   packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
+  packWipe.set(id, packN);
   packSaved.delete(id);
   const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
   try {

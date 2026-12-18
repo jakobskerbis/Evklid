@@ -391,4 +391,21 @@ test("AUDIT-229: izbris profila ali odjava med prenosom paketa ne ustvari znova 
     calls[3].ok();
     assert.equal((await d).path, "MAT-OS-8");
     assert.equal(shranjen(15).path, "MAT-OS-8");
+    // Ponovna zahteva istega profila po odjavi ali izbrisu: prenos, začet pred brisanjem, še vedno ne zapiše ničesar.
+    const e = off.refreshPack(api, 16, "MAT-OS-8");
+    await off.clearPrivate();
+    const f = off.refreshPack(api, 16, "MAT-OS-8");
+    calls[4].ok();
+    await e;
+    assert.equal(ls.getItem("evklid.offline.pack.16"), null, "paket zahteve pred odjavo");
+    calls[5].ok();
+    assert.equal((await f).path, "MAT-OS-8", "nova zahteva po ponovni prijavi");
+    const g = off.refreshPack(api, 17, "MAT-OS-8");
+    off.clearProfile(17);
+    const h = off.refreshPack(api, 17, "FIZ-OS-8");
+    calls[6].fail(429);
+    await g;
+    assert.equal(ls.getItem("evklid.offline.limit.17"), null, "oznaka 429 zahteve pred izbrisom");
+    calls[7].ok();
+    await h;
   }));
