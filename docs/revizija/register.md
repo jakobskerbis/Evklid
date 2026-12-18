@@ -454,3 +454,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 18. 12. 2026: AUDIT-245 NOVO (P2, priprava na test ne upošteva skupne zgrešene ponovitve izpitne in osnovne teme; iz pregleda #1490).
 - 18. 12. 2026: dopolnitve V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (j kartica »Združi vse« 08.30 UTC): AUDIT-233 #1554 `4e474990`, AUDIT-229 #1555 `dff324d4`, AUDIT-230 #1556 `1aa33b1c`, AUDIT-236 #1557 `0dbba371`; v živo ob nočni objavi.
 - 18. 12. 2026: AUDIT-231 dopolnitev ODOBRENO → V IZVEDBI (#1559, nit Zvezka: dlan pred pisalom se odstrani, dotik 1,5 s po dvigu pisala ne riše).
+- 18. 12. 2026: AUDIT-245 PRIPRAVLJENO ZA PONOVNI PREGLED (#1562 združen na kartici j; priprava na test in pripravljenost za izpit z istim pravilom za povezane teme). AUDIT-189 dopolnjen z #1490 (združen na kartici j).
