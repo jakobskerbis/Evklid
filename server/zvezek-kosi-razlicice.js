@@ -10,9 +10,9 @@
 // vrstica, na katero ne kaže več nobena različica, se izbriše po vsakem izbrisu različic (redčenje, ⅓ prostora,
 // 30 dni); izbris strani, zvezka ali profila pobriše vse (CASCADE).
 // Vrnitev (obnovi, ena transakcija): trenutno stanje gre med različice, nato žive vrstice različice ostanejo žive,
-// druge žive gredo v arhiv (ali se izbrišejo, če nanje ne kaže nobena različica), arhivirane vrstice različice se
-// kopirajo nazaj kot žive (šifrirane, kot so); vsi živi kosi dobijo različico table + 1, glava (ob, jz) je glava
-// različice. Različico table v enem zapisu (pred pretvorbo) strežnik razdeli na kose kot ob pretvorbi.
+// druge žive gredo v arhiv (ali se izbrišejo, če nanje ne kaže nobena različica), arhivirane vrstice različice znova
+// oživijo (zive = 1, ista vrstica, brez kopije: prostor se ne podvoji); vsi živi kosi dobijo različico table + 1, glava
+// (ob, jz) je glava različice. Različico table v enem zapisu (pred pretvorbo) strežnik razdeli na kose kot ob pretvorbi.
 // Predogled različice table iz kosov: vsebina = glava, kosi = [{ kx, ky, vsebina, neberljiv? }] (vsi kosi različice).
 
 // ctx: db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice (server/zvezek.js) ter
@@ -33,6 +33,8 @@ export function razliciceKosov(ctx) {
     CREATE INDEX IF NOT EXISTS idx_zvezek_razlicice_kosi_student ON zvezek_razlicice_kosi(student_id);
     -- arhivirane vrstice kosov (čiščenje po izbrisu različic)
     CREATE INDEX IF NOT EXISTS idx_zvezek_kosi_arhiv ON zvezek_kosi(stran_id) WHERE zive = 0;
+    -- prostor arhiva učenca (prostor, meja ⅓) brez branja živih kosov
+    CREATE INDEX IF NOT EXISTS idx_zvezek_kosi_arhiv_student ON zvezek_kosi(student_id, velikost) WHERE zive = 0;
   `);
 
   const VRAZLICICI = "SELECT 1 FROM zvezek_razlicice_kosi rk WHERE rk.kos_id = zvezek_kosi.id";
@@ -58,9 +60,10 @@ export function razliciceKosov(ctx) {
   };
 
   // Izbriši arhivirane vrstice, na katere ne kaže nobena različica: ene strani ({ stran }), učenca ({ student }) ali vse.
+  // → sproščeni bajti (server/zvezek.js omejiRazlicice jih odšteje, ne sešteva prostora znova).
   const pocistiArhiv = ({ stran = null, student = null } = {}) => {
     const [pogoj, arg] = stran != null ? [" AND stran_id = ?", [stran]] : student != null ? [" AND student_id = ?", [student]] : ["", []];
-    db.prepare(`DELETE FROM zvezek_kosi WHERE zive = 0${pogoj} AND NOT EXISTS (${VRAZLICICI})`).run(...arg);
+    return db.prepare(`DELETE FROM zvezek_kosi WHERE zive = 0${pogoj} AND NOT EXISTS (${VRAZLICICI}) RETURNING velikost`).all(...arg).reduce((b, k) => b + k.velikost, 0);
   };
 
   // Prostor različic učenca (meja RAZLICICE.delez): različice v enem zapisu, glave različic tabel iz kosov in arhiv.
@@ -106,7 +109,7 @@ export function razliciceKosov(ctx) {
     return transakcija(() => {
       const zdaj = db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(st.id);
       if (zdaj.razlicica !== st.razlicica) return spor(zdaj.razlicica);
-      // trenutno stanje kot različica (vrnitev se da preklicati); redčenje šele na koncu, ko so kosi različice kopirani
+      // trenutno stanje kot različica (vrnitev se da preklicati); redčenje šele na koncu, ko so kosi različice znova živi
       shraniRazlicico(zdaj, { nujno: true, redci: false });
       const razlicica = zdaj.razlicica + 1;
       if (novi) {
@@ -116,11 +119,10 @@ export function razliciceKosov(ctx) {
         // vrstice različice, ki so še žive, ostanejo (ista vrstica, nova različica kosa); druge žive gredo
         db.prepare("UPDATE zvezek_kosi SET razlicica = ? WHERE stran_id = ? AND zive = 1 AND id IN (SELECT kos_id FROM zvezek_razlicice_kosi WHERE razlicica_id = ?)").run(razlicica, zdaj.id, v.id);
         for (const z of db.prepare("SELECT kx, ky FROM zvezek_kosi WHERE stran_id = ? AND zive = 1 AND razlicica <> ?").all(zdaj.id, razlicica)) umakniZiv(zdaj.id, z.kx, z.ky);
-        db.prepare(
-          `INSERT INTO zvezek_kosi (stran_id, student_id, kx, ky, razlicica, vsebina, velikost, bx0, by0, bx1, by1, n)
-           SELECT k.stran_id, k.student_id, k.kx, k.ky, ?, k.vsebina, k.velikost, k.bx0, k.by0, k.bx1, k.by1, k.n
-           FROM zvezek_razlicice_kosi rk JOIN zvezek_kosi k ON k.id = rk.kos_id WHERE rk.razlicica_id = ? AND k.zive = 0`,
-        ).run(razlicica, v.id);
+        // arhivirane vrstice različice znova oživijo (ista vrstica, brez kopije); njihova mesta so prosta, ker je bil vsak
+        // živ kos zunaj različice zgoraj umaknjen (različica ima en kos na mesto; edinstveni indeks živih kosov bi sicer
+        // vrgel napako in transakcija bi se preklicala)
+        db.prepare("UPDATE zvezek_kosi SET zive = 1, razlicica = ? WHERE stran_id = ? AND zive = 0 AND id IN (SELECT kos_id FROM zvezek_razlicice_kosi WHERE razlicica_id = ?)").run(razlicica, zdaj.id, v.id);
       }
       const n = db.prepare("UPDATE zvezek_strani SET vsebina = ?, velikost = ?, razlicica = ?, kosi = 1, updated_at = datetime('now') WHERE id = ? AND razlicica = ?").run(glava, glavaB + vsotaKosov(zdaj.id), razlicica, zdaj.id, zdaj.razlicica).changes;
       if (!n) throw new Error("različica table");

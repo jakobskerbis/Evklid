@@ -266,7 +266,8 @@ export function mountKosi(r, ctx) {
 
         // pred pretvorbo stara vsebina kot različica (kot pred vrnitvijo); sicer trenutno stanje table iz kosov po pravilih
         // različic (15 min, pred brisanjem), preden se kosi zamenjajo
-        shraniRazlicico(st, pretvorba ? { nujno: true } : { nova: velikost });
+        // redčenje (in meja ⅓) enkrat, na koncu, ko so stari kosi v arhivu
+        const posneto = shraniRazlicico(st, pretvorba ? { nujno: true, redci: false } : { nova: velikost, redci: false });
         const n = db.prepare("UPDATE zvezek_strani SET vsebina = ?, velikost = ?, razlicica = ?, kosi = 1, updated_at = datetime('now') WHERE id = ? AND razlicica = ?").run(seal(glava), velikost, razlicica, st.id, st.razlicica).changes;
         if (!n) throw new Error("različica table");
         const odgovor = [];
@@ -278,7 +279,7 @@ export function mountKosi(r, ctx) {
           if (zapisi.some((z) => z.kx === x.kx && z.ky === x.ky) || pretvorba) odgovor.push({ kx: x.kx, ky: x.ky, razlicica: x.json ? razlicica : 0 });
         }
         // arhiv šteje v prostor različic (⅓): meja šele zdaj, ko so stari kosi v arhivu
-        if (arhiv) urediRazlicice(st);
+        if (arhiv || posneto) urediRazlicice(st);
         return { status: 200, body: { razlicica, kosi: odgovor } };
       })();
     } catch (e) {

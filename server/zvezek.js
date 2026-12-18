@@ -567,21 +567,22 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   // ko je zadnja starejša od RAZLICICE.minut; brisanje (nova vsebina manjša) shrani stanje pred njim, če je stran od zadnje
   // različice zrasla: večji izbris takoj, manjši po RAZLICICE.brisMinut (tako tudi brisanje v več majhnih zapisih ohrani
   // najpolnejše stanje, ponavljanje izbriši–razveljavi pa ne izrine zgodovine). nujno: vedno (vrnitev). Prazna stran ne.
-  // Tabla iz kosov: glava in kazalci na žive kose (server/zvezek-kosi-razlicice.js). redci: false (vrnitev table iz
-  // kosov) redčenje prepusti klicatelju (urediRazlicice).
+  // Tabla iz kosov: glava in kazalci na žive kose (server/zvezek-kosi-razlicice.js). redci: false (vrnitev in zapis
+  // table iz kosov) redčenje prepusti klicatelju (urediRazlicice). → true, če je različica shranjena.
   const zadnjaRazlicica = (sid) => db.prepare("SELECT razlicica, velikost, (julianday('now') - julianday(created_at)) * 1440 AS min FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT 1").get(sid);
   const shraniRazlicico = (st, { nova = null, nujno = false, redci = true } = {}) => {
-    if (st.kosi ? !kosi.imaKose(st.id) : !st.velikost || st.velikost <= prazna(st.format).length) return;
+    if (st.kosi ? !kosi.imaKose(st.id) : !st.velikost || st.velikost <= prazna(st.format).length) return false;
     const z = zadnjaRazlicica(st.id);
-    if (z && z.razlicica === st.razlicica) return;
+    if (z && z.razlicica === st.razlicica) return false;
     if (z && !nujno && z.min < RAZLICICE.minut) {
       const brise = nova != null && nova < st.velikost && z.velikost < st.velikost;
       const velik = brise && st.velikost >= RAZLICICE.velikBrisB && nova < st.velikost / 2;
-      if (!velik && !(brise && z.min >= RAZLICICE.brisMinut)) return;
+      if (!velik && !(brise && z.min >= RAZLICICE.brisMinut)) return false;
     }
     if (st.kosi) kosi.posnemi(st);
     else db.prepare("INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost) VALUES (?, ?, ?, ?, ?)").run(st.id, st.student_id, st.razlicica, st.vsebina, st.velikost);
     if (redci) urediRazlicice(st);
+    return true;
   };
   const urediRazlicice = (st) => {
     redciRazlicice(st.id);
@@ -602,15 +603,16 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     kosi.pocistiArhiv({ stran: sid });
   };
   // prostor različic učenca (z glavami in arhiviranimi kosi tabel iz kosov): najstarejše gredo, dokler niso pod deležem
-  // prostora zvezkov
+  // prostora zvezkov. Prostor se sešteje enkrat; vsak izbris odšteje svojo velikost (glava ali vsa) in sproščen arhiv.
   const omejiRazlicice = (sid) => {
     const meja = Math.floor(meje().skupajB * RAZLICICE.delez);
-    if (kosi.prostorRazlicic(sid) <= meja) return;
+    let prostor = kosi.prostorRazlicic(sid);
+    if (prostor <= meja) return;
     const brisi = db.prepare("DELETE FROM zvezek_razlicice WHERE id = ?");
-    for (const r of db.prepare("SELECT id, stran_id FROM zvezek_razlicice WHERE student_id = ? ORDER BY id").all(sid)) {
+    for (const r of db.prepare("SELECT id, stran_id, COALESCE(glava, velikost) AS b FROM zvezek_razlicice WHERE student_id = ? ORDER BY id").all(sid)) {
       brisi.run(r.id);
-      kosi.pocistiArhiv({ stran: r.stran_id });
-      if (kosi.prostorRazlicic(sid) <= meja) break;
+      prostor -= r.b + kosi.pocistiArhiv({ stran: r.stran_id });
+      if (prostor <= meja) break;
     }
   };
   // Tabla iz kosov (korak 9): GET in PUT …/strani/:sid/kosi, kazalo ob odprtju, kopija kosov
@@ -1102,7 +1104,13 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     if (!o) return;
     // tabla iz kosov: server/zvezek-kosi-razlicice.js (tudi različica pred pretvorbo, razdeljena na kose)
     if (o.st.kosi || o.v.glava != null) {
-      const k = kosi.obnovi(o, req.body?.razlicica);
+      let k;
+      try {
+        k = kosi.obnovi(o, req.body?.razlicica);
+      } catch (e) {
+        console.error("[evklid] vrnitev table iz kosov:", e?.message || e);
+        return res.status(500).json({ error: "Različice ni bilo mogoče vrniti." });
+      }
       if (!k.st) return res.status(k.status).json(k.body);
       dotakni(o.z.id);
       return res.json({ stran: stranJson(k.st) });

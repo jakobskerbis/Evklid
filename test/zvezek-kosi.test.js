@@ -430,6 +430,9 @@ test("različice table iz kosov: posnetek kaže na kose, zapis ali brisanje kosa
     const vr409 = await c(`${sp}/razlicice/${v4.id}/obnovi`, { method: "POST", body: { razlicica: 4 } });
     assert.deepEqual([vr409.status, vr409.body.code, vr409.body.razlicica], [409, "zvezek_razlicica", 5]);
     assert.equal(stevilo(db, "zvezek_razlicice"), 2);
+    // shranjeni kosi strani (žive in arhivirane vrstice): vrnitev arhiva ne kopira, prostor se ne podvoji
+    const shranjeno = () => ({ ...db.prepare("SELECT COUNT(*) AS n, SUM(velikost) AS b FROM zvezek_kosi WHERE stran_id = ?").get(st.id) });
+    const shranjenoPrej = shranjeno();
     const vr = await c(`${sp}/razlicice/${v4.id}/obnovi`, { method: "POST", body: { razlicica: 5 } });
     assert.equal(vr.status, 200, JSON.stringify(vr.body));
     assert.equal(vr.body.stran.razlicica, 6);
@@ -441,8 +444,9 @@ test("različice table iz kosov: posnetek kaže na kose, zapis ali brisanje kosa
     assert.deepEqual(l.map((v) => v.razlicica), [5, 4, 2], "različice ostanejo, stanje pred vrnitvijo je nova");
     assert.deepEqual(kazalci(db, v4.id), [id00, id10].sort((a, b) => a - b), "različica 4 nespremenjena");
     assert.equal(id(1, 0), id10, "kos, ki je že v različici, ostane ista vrstica");
-    assert.notEqual(id(0, 0), id00, "arhiviran kos se kopira kot živ, arhiv ostane");
-    assert.equal(vrstice().find((x) => x.id === id00).zive, 0);
+    assert.equal(id(0, 0), id00, "arhiviran kos različice znova oživi (ista vrstica, brez kopije)");
+    assert.deepEqual(shranjeno(), shranjenoPrej, "vrnitev ne podvoji shranjenih kosov");
+    assert.equal(kazalci(db, l[0].id).length, 3, "različica 5 kaže na svoje kose (zdaj v arhivu)");
     assert.equal(sirote(db), 0);
     // vrnitev nazaj (krog): stanje 5 enako kot prej
     const v5 = l[0];
@@ -470,6 +474,64 @@ test("različice table iz kosov: posnetek kaže na kose, zapis ali brisanje kosa
     assert.equal(stevilo(db, "zvezek_razlicice"), n + 1, "stanje pred vrnitvijo je različica");
     assert.equal(velikost(), JSON.stringify(vp.body.stran.vsebina).length + db.prepare("SELECT SUM(velikost) AS b FROM zvezek_kosi WHERE stran_id = ? AND zive = 1").get(st.id).b);
     assert.equal(sirote(db), 0);
+  });
+});
+
+test("po vrnitvi: druga naprava zapiše kos na prazno mesto s pričakovano različico 0 (dovoljeno), jeziček zadnji zapis zmaga", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, pot, tabla, db }) => {
+    const { z, sp } = await tabla();
+    let r = (await zapisi(c, sp, { kosi: [kos(0, 0, 0, [poteza(10, 10)])], pretvori: 1 })).body.razlicica;
+    postaraj(db, 16);
+    r = (await zapisi(c, sp, { kosi: [kos(0, 0, r, [poteza(20, 20)])] })).body.razlicica;
+    const v = (await c(`${sp}/razlicice`)).body.razlicice[0];
+    const vr = await c(`${sp}/razlicice/${v.id}/obnovi`, { method: "POST", body: { razlicica: r } });
+    assert.equal(vr.status, 200, JSON.stringify(vr.body));
+    r = vr.body.stran.razlicica;
+    // Trenutno vedenje: različice so po kosih, zato kos na mestu, ki ga ni ne pred vrnitvijo ne po njej (različica 0),
+    // druga naprava zapiše brez 409, čeprav ne ve za vrnitev. Kos, ki ga je vrnitev spremenila, dobi 409 (zgornji test).
+    const drugi = await zapisi(c, sp, { kosi: [kos(2, 0, 0, [poteza(2410, 10)])] });
+    assert.equal(drugi.status, 200, JSON.stringify(drugi.body));
+    assert.deepEqual(drugi.body, { razlicica: r + 1, kosi: [{ kx: 2, ky: 0, razlicica: r + 1 }] });
+    // jeziček (glava) nima različice: zadnji zapis zmaga, brez 409
+    assert.equal((await zapisi(c, sp, { glava: { jz: { ime: "Naprava A", b: 1 } }, kosi: [] })).status, 200);
+    assert.equal((await zapisi(c, sp, { glava: { jz: { ime: "Naprava B", b: 2 } }, kosi: [] })).status, 200);
+    assert.deepEqual((await c(`${pot}/${z.id}`)).body.strani[0].vsebina.jz, { ime: "Naprava B", b: 2 });
+  });
+});
+
+test("vrnitev table iz kosov: napaka med vrnitvijo → 500 z JSON { error }, nič se ne spremeni (ena transakcija)", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, tabla, db }) => {
+    const { st, sp } = await tabla();
+    let r = (await zapisi(c, sp, { kosi: [kos(0, 0, 0, [poteza(10, 10)])], pretvori: 1 })).body.razlicica;
+    postaraj(db, 16);
+    r = (await zapisi(c, sp, { kosi: [kos(0, 0, r, [poteza(20, 20)])] })).body.razlicica;
+    const v = (await c(`${sp}/razlicice`)).body.razlicice[0];
+    const stanje = () => [stevilo(db, "zvezek_razlicice"), stevilo(db, "zvezek_razlicice_kosi"), ...db.prepare("SELECT id, zive, razlicica FROM zvezek_kosi ORDER BY id").all().map((x) => ({ ...x })), { ...db.prepare("SELECT razlicica, velikost FROM zvezek_strani WHERE id = ?").get(st.id) }];
+    const prej = stanje();
+    db.exec("CREATE TRIGGER test_napaka BEFORE UPDATE OF vsebina ON zvezek_strani BEGIN SELECT RAISE(ABORT, 'test'); END");
+    const napake = [];
+    const izpis = console.error;
+    console.error = (...a) => napake.push(a.join(" "));
+    let vr;
+    try {
+      vr = await c(`${sp}/razlicice/${v.id}/obnovi`, { method: "POST", body: { razlicica: r } });
+    } finally {
+      console.error = izpis;
+      db.exec("DROP TRIGGER test_napaka");
+    }
+    assert.equal(vr.status, 500);
+    assert.deepEqual(Object.keys(vr.body), ["error"]);
+    assert.equal(typeof vr.body.error, "string");
+    assert.ok(napake.some((x) => x.includes("test")), napake.join("\n"));
+    assert.deepEqual(stanje(), prej);
+    assert.equal((await c(`${sp}/razlicice/${v.id}/obnovi`, { method: "POST", body: { razlicica: r } })).status, 200);
+  });
+});
+
+test("prostor arhiva učenca bere delni indeks arhiva (ne živih kosov)", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ db }) => {
+    const nacrt = db.prepare("EXPLAIN QUERY PLAN SELECT COALESCE(SUM(velikost), 0) AS b FROM zvezek_kosi WHERE student_id = ? AND zive = 0").all(1).map((x) => x.detail).join("; ");
+    assert.match(nacrt, /COVERING INDEX idx_zvezek_kosi_arhiv_student/, nacrt);
   });
 });
 
