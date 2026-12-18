@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-245
+**Naslednji prosti ID:** AUDIT-246
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -252,6 +252,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-242 | P2 | Preveri se, tipkovnica na iPhonu | Vnosno polje »Preveri se« ima `inputmode="decimal"`, zato iPhone nima tipk % in /, čeprav naloge sprejmejo odstotke in ulomke. | NOVO | `e833013` | nit »Odpravi matematične napake in uskladi jedro« 17. 12.; lastnik: seja UI/UX (UX-1xx še ni vpisan) | – |
 | AUDIT-243 | P3 | Kalkulator, zgodovina | V zgodovini kalkulatorja v nezadnji vrstici gumb »Pokaži na grafu« prekrije oznako x₂. | NOVO | `e833013` | nit »Odpravi matematične napake in uskladi jedro« 17. 12.; lastnik: seja kalkulatorja (datoteke kalkulatorja) oz. UI/UX za postavitev | – |
 | AUDIT-244 | P3 | Vadnica, opomba o zaokroževanju | Točen rezultat 9 (zahtevani 2 decimalki), učenec vpiše 9,01 → »Zaokrožil si v napačno smer«, čeprav ni zaokroževal, ampak je zgrešil za en korak. Vzrok: `server/practice/check.js:427-441`, pri `own === d` je `closeToExact = diff < step`, kar ujame tudi odgovore, točne na d mest, a za en korak napačne (pri 9,01 − 9 je zaradi plavajoče vejice diff < 0,01). Pričakovano: navadno »napačno« brez opombe o smeri. | POTRJENO | `f0c0f575` | nit »Priklopi ChatGPT-jevo jedro k sodbi SymPy« (pregled PR #1548) prek niti »Odpravi matematične napake in uskladi jedro« 17. 12.; seja kalkulatorja ponovila z branjem kode in `Math.abs(9.01-9) < 10**-2` = true; lastnik: seja kalkulatorja; popravek le na kartico j | – |
+| AUDIT-245 | P2 | Priprava na test, ocena teme | `server/priprava/poti.js:684-690`: načrt priprave na test združi izpitno in osnovno temo z `max` po `ocenaTeme` vsake poti, brez skupnega `review_failed` iz #1490. Starejša osvojitev na eni poti tam še skrije novejšo zgrešeno ponovitev na drugi, zato pripravljenost za izpit in načrt priprave za isto znanje pokažeta različno oceno. Predlog: združevanje v skupno funkcijo v `progress.js`, uporabljeno tudi v `poti.js`. | NOVO | #1490 | Pregled #1490 (koordinator B, Opus), 18. 12. 2026; lastnik: koordinator B | |
 
 ## Zgodovina statusov
 
@@ -450,3 +451,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 17. 12. 2026: AUDIT-231 V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (#1549 squash `63ec8847`, nit Zvezka, j kartica; v živo ob nočni objavi).
 - 18. 12. 2026: ponovni pregled ChatGPT 18. 12. (j prilepil 06.37 UTC), Claude preveril na main `e1c6e926`, produkcija `63ec8847`; dokazi /mnt/project-files/evklid/revizija/ponovni-pregled-2026-12-18/. AUDIT-204, 234, 235 → ZAKLJUČENO; AUDIT-202 ostane PRIPRAVLJENO (preizkus Stripe test); AUDIT-229, 230, 231, 233, 236 → ČAKA NA MOJO ODOBRITEV (dopolnitve, ločene kartice j); AUDIT-232 ostane POTRJENO.
 - 18. 12. 2026: j kartice »Popravi« (07.48 UTC) za dopolnitve 229, 230, 231, 233, 236 → ODOBRENO; PR-ji #1554 (233), #1555 (229), #1556 (230), #1557 (236) → V IZVEDBI; 231 predan niti Zvezka.
+- 18. 12. 2026: AUDIT-245 NOVO (P2, priprava na test ne upošteva skupne zgrešene ponovitve izpitne in osnovne teme; iz pregleda #1490).
