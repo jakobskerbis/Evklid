@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-246
+**Naslednji prosti ID:** AUDIT-247
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -253,6 +253,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-243 | P3 | Kalkulator, zgodovina | V zgodovini kalkulatorja v nezadnji vrstici gumb »Pokaži na grafu« prekrije oznako x₂. | NOVO | `e833013` | nit »Odpravi matematične napake in uskladi jedro« 17. 12.; lastnik: seja kalkulatorja (datoteke kalkulatorja) oz. UI/UX za postavitev | – |
 | AUDIT-244 | P3 | Vadnica, opomba o zaokroževanju | Točen rezultat 9 (zahtevani 2 decimalki), učenec vpiše 9,01 → »Zaokrožil si v napačno smer«, čeprav ni zaokroževal, ampak je zgrešil za en korak. Vzrok: `server/practice/check.js:427-441`, pri `own === d` je `closeToExact = diff < step`, kar ujame tudi odgovore, točne na d mest, a za en korak napačne (pri 9,01 − 9 je zaradi plavajoče vejice diff < 0,01). Pričakovano: navadno »napačno« brez opombe o smeri. | POTRJENO | `f0c0f575` | nit »Priklopi ChatGPT-jevo jedro k sodbi SymPy« (pregled PR #1548) prek niti »Odpravi matematične napake in uskladi jedro« 17. 12.; seja kalkulatorja ponovila z branjem kode in `Math.abs(9.01-9) < 10**-2` = true; lastnik: seja kalkulatorja; popravek le na kartico j | – |
 | AUDIT-245 | P2 | Priprava na test, ocena teme | `server/priprava/poti.js:684-690`: načrt priprave na test združi izpitno in osnovno temo z `max` po `ocenaTeme` vsake poti, brez skupnega `review_failed` iz #1490. Starejša osvojitev na eni poti tam še skrije novejšo zgrešeno ponovitev na drugi, zato pripravljenost za izpit in načrt priprave za isto znanje pokažeta različno oceno. Predlog: združevanje v skupno funkcijo v `progress.js`, uporabljeno tudi v `poti.js`. | NOVO | #1490 | Pregled #1490 (koordinator B, Opus), 18. 12. 2026; lastnik: koordinator B | |
+| AUDIT-246 | P2 | Pilot, poročilo o učinku (osip) | Poročilo šteje med »odpadle« (`server/pilot/pilot-ucinek.js:362-368`: `now >= finished_at + 14 + 7 dni`) tudi člane, ki jim je članstvo poteklo pred ali med oknom drugega preizkusa (`isPilotParent` ob `now >= pilotEndMs`, zadnji dan 31. 1. 2027 → konec 1. 2. 00.00 Ljubljana). Prvi preizkus po 11. 1. pomeni skrajšano okno, po 18. 1. nič okna. Ločiti »okno skrajšano/zaprto zaradi konca pilota« od osipa po polni priložnosti; ohraniti pravila prikrivanja (stepN, minGroup) in zaključene pare; šolske licence posebej. | POTRJENO | `63ec8847` (main `c13e5353`) | [ChatGPT](https://github.com/jakobskerbis/Evklid/pull/934#issuecomment-7847750301) 18. 12.; Claude preveril na `c13e5353`: `dropped`/`waiting` ne upoštevata `pilotEndMs`; `quizState` odpre drugi preizkus po 14 dneh brez meje članstva, a `isPilotParent` po koncu vrne false. Ker se pilot začne šele januarja (API), bi bil prizadet velik del udeležencev. Lastnik: nit tehnike pilota (#771). Brez spremembe vpisa, razmika ali samodejnega podaljšanja. |  |
 
 ## Zgodovina statusov
 
@@ -456,3 +457,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 18. 12. 2026: AUDIT-231 dopolnitev ODOBRENO → V IZVEDBI (#1559, nit Zvezka: dlan pred pisalom se odstrani, dotik 1,5 s po dvigu pisala ne riše).
 - 18. 12. 2026: AUDIT-245 PRIPRAVLJENO ZA PONOVNI PREGLED (#1562 združen na kartici j; priprava na test in pripravljenost za izpit z istim pravilom za povezane teme). AUDIT-189 dopolnjen z #1490 (združen na kartici j).
 - 18. 12. 2026: AUDIT-231 dopolnitev V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (#1559 squash `682ac338`, nit Zvezka, j kartica; v živo ob nočni objavi).
+- 18. 12. 2026: AUDIT-246 NOVO → POTRJENO (P2, ChatGPT na #934: poročilo pilota šteje med odpadle tudi člane brez polnega okna za drugi preizkus zaradi konca pilota 31. 1. 2027; preverjeno na `c13e5353`). Glava »Naslednji prosti ID« 246 → 247.
