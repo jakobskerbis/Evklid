@@ -15,7 +15,9 @@
 // inštruktorja, skenerja in drugih ljudi; računalo sme). Po zadnji nalogi ga vprašamo »Si pri kateri nalogi uporabil
 // pomoč?« (help: yes | no); preizkus je končan (finished_at, rezultat, XP) šele z odgovorom. Takrat zapišemo še, ali je
 // med reševanjem uporabil inštruktorja ali skener ali vadil (aided; okna do 30 min pred vsakim odgovorom, times, glej
-// aidedDuring), pri drugem preizkusu pa tudi, katera mesta je med preizkusoma vadil (practiced). Vse to se ob koncu zapiše enkrat in se ne spreminja več, zato
+// aidedDuring). Katera mesta je med preizkusoma vadil (practiced), zapišemo enkrat že ob prvem odprtju drugega preizkusa
+// (AUDIT-203: vaja iste teme po odprtju prestavi skill_results.last_at čez mejo in bi vajo pred odprtjem izbrisala); ob
+// koncu se ne računa znova. Vse to se zapiše enkrat in se ne spreminja več, zato
 // se paketi po 5 (zasebnost) ne spremenijo, ko kdo pozneje odgovori ali izbriše pogovor (pregled 2). Drugi preizkus s
 // pomočjo ni v glavnem izidu.
 //
@@ -72,7 +74,8 @@ export function migratePilotImpact(db) {
   if (!cols.includes("help")) db.exec("ALTER TABLE pilot_quiz ADD COLUMN help TEXT");
   // times: JSON časov odgovorov (za pomoč samo v času reševanja, ne med premorom).
   if (!cols.includes("times")) db.exec("ALTER TABLE pilot_quiz ADD COLUMN times TEXT");
-  // practiced (samo drugi preizkus): JSON mest [0..11], katerih temo je vadil med preizkusoma (zapiše se ob koncu).
+  // practiced (samo drugi preizkus): JSON mest [0..11], katerih temo je vadil med preizkusoma (zapiše se ob odprtju,
+  // AUDIT-203; pri vrsticah, odprtih pred tem popravkom, ob koncu).
   if (!cols.includes("practiced")) db.exec("ALTER TABLE pilot_quiz ADD COLUMN practiced TEXT");
   // Prejšnji preizkus (pred N-10) se umakne pod pre-v1/post-v1: ostane v izvozu, nov preizkus začne znova. OR IGNORE:
   // vrstica brez oblike, ki bi jo ob vrnitvi na staro različico napisala stara koda ob obstoječi pre-v1, ne ustavi
@@ -223,25 +226,27 @@ const slotTopics = (i) => [...new Set([QUIZ.slots[i].topic, ...QUIZ_FORMS.map((f
 
 // Ali je učenec temo mesta vadil med `from` in `to`: odgovor na nalogo vadnice te teme (tasks.answered_at), korak pri
 // inštruktorju s to temo (events.topic_id) ali vaja drugje (skill_results, po dnevih). Mesto ima samo svojo temo
-// (sosednja tema, npr. uporaba odvoda pri mestu »odvod«, ne šteje).
-export function practicedTopics(db, sid, from, to) {
+// (sosednja tema, npr. uporaba odvoda pri mestu »odvod«, ne šteje). inclusive: zgornja meja vključena (samo posnetek ob
+// odprtju v isti transakciji kot vrstica, AUDIT-203: zapis iz iste sekunde je že tu, poznejši ga ne doseže).
+export function practicedTopics(db, sid, from, to, { inclusive = false } = {}) {
   const out = new Set();
+  const lt = inclusive ? "<=" : "<";
   const q = (sql, args = [sid, from, to]) => {
     try {
       for (const r of db.prepare(sql).all(...args)) out.add(r.t);
     } catch {}
   };
-  q("SELECT DISTINCT topic_id AS t FROM tasks WHERE student_id = ? AND mode IN ('practice', 'review', 'list') AND answered_at >= ? AND answered_at < ?");
-  q("SELECT DISTINCT topic_id AS t FROM events WHERE student_id = ? AND topic_id IS NOT NULL AND created_at >= ? AND created_at < ?");
+  q(`SELECT DISTINCT topic_id AS t FROM tasks WHERE student_id = ? AND mode IN ('practice', 'review', 'list') AND answered_at >= ? AND answered_at ${lt} ?`);
+  q(`SELECT DISTINCT topic_id AS t FROM events WHERE student_id = ? AND topic_id IS NOT NULL AND created_at >= ? AND created_at ${lt} ?`);
   // Pole mature in NPZ, poskusne pole, »Preveri se« v lekcijah, kviz, kartice, igre, ustno (po dnevih, UTC).
   // Vmesni dnevi v celoti; na mejnih dnevih (konec prvega, začetek drugega preizkusa) samo po last_at (pregled 3).
-  q("SELECT DISTINCT topic_id AS t FROM skill_results WHERE student_id = ? AND topic_id IS NOT NULL AND ((day > substr(?, 1, 10) AND day < substr(?, 1, 10)) OR (last_at >= ? AND last_at < ?))", [sid, from, to, from, to]);
+  q(`SELECT DISTINCT topic_id AS t FROM skill_results WHERE student_id = ? AND topic_id IS NOT NULL AND ((day > substr(?, 1, 10) AND day < substr(?, 1, 10)) OR (last_at >= ? AND last_at ${lt} ?))`, [sid, from, to, from, to]);
   return out;
 }
 
-// Mesta, katerih temo je učenec vadil med `from` in `to` (zapiše se ob koncu drugega preizkusa).
-export const practicedSlots = (db, sid, from, to) => {
-  const done = practicedTopics(db, sid, from, to);
+// Mesta, katerih temo je učenec vadil med `from` in `to` (zapiše se ob prvem odprtju drugega preizkusa, AUDIT-203).
+export const practicedSlots = (db, sid, from, to, opts) => {
+  const done = practicedTopics(db, sid, from, to, opts);
   return QUIZ.slots.map((_, i) => i).filter((i) => slotTopics(i).some((t) => done.has(t)));
 };
 
@@ -431,21 +436,41 @@ export function mountPilotImpact(app, db, { member, reward, reply, accounts, isM
     if (!PHASES.includes(phase)) return res.status(400).json({ error: "Napačna zahteva." });
     let row = rowOf(db, s.id, phase);
     if (!row) {
-      let form;
+      let form, pre;
       if (phase === "post") {
         const st = quizState(db, s.id);
         if (!st.postOpen) return res.status(409).json({ error: "Drugi preizkus še ni odprt." });
-        form = otherForm(rowOf(db, s.id, "pre").form); // vzporedna oblika
+        pre = rowOf(db, s.id, "pre");
+        form = otherForm(pre.form); // vzporedna oblika
       } else form = firstForm(db);
       const items = QUIZ.slots.map((_, i) => i);
-      db.prepare("INSERT OR IGNORE INTO pilot_quiz (student_id, phase, topic_id, items, answers, form) VALUES (?, ?, ?, ?, ?, ?)").run(
-        s.id,
-        phase,
-        QUIZ.version,
-        JSON.stringify(items),
-        JSON.stringify(items.map(() => null)),
-        form,
-      );
+      // AUDIT-203: vrstica in posnetek vadenih mest v eni transakciji (vmes ne pride noben zapis).
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        const added = db.prepare("INSERT OR IGNORE INTO pilot_quiz (student_id, phase, topic_id, items, answers, form) VALUES (?, ?, ?, ?, ?, ?)").run(
+          s.id,
+          phase,
+          QUIZ.version,
+          JSON.stringify(items),
+          JSON.stringify(items.map(() => null)),
+          form,
+        ).changes;
+        // AUDIT-203: vadena mesta [konec prvega, odprtje drugega) zapišemo enkrat, zdaj. Ob koncu bi ponovna vaja iste teme
+        // isti dan prestavila skill_results.last_at čez odprtje in vajo pred odprtjem izbrisala. Viri imajo čas strežnika
+        // ob zapisu, zato zapis po odprtju ne more pasti v okno; kar bi vanj prišlo pozneje (ročno vstavljeno), ne šteje.
+        // Meja je vključena: zapis z istim časom (do sekunde) je bil v bazi pred odprtjem, poznejšega posnetek ne vidi.
+        if (added && pre?.finished_at) {
+          const created = rowOf(db, s.id, phase).created_at;
+          db.prepare("UPDATE pilot_quiz SET practiced = ? WHERE student_id = ? AND phase = 'post' AND practiced IS NULL AND finished_at IS NULL").run(
+            JSON.stringify(practicedSlots(db, s.id, pre.finished_at, created, { inclusive: true })),
+            s.id,
+          );
+        }
+        db.exec("COMMIT");
+      } catch (e) {
+        db.exec("ROLLBACK");
+        throw e;
+      }
       row = rowOf(db, s.id, phase);
     }
     res.json({ run: publicQuiz(row) });
@@ -487,7 +512,8 @@ export function mountPilotImpact(app, db, { member, reward, reply, accounts, isM
   });
 
   // Konec preizkusa: »Si pri kateri nalogi uporabil pomoč?« { phase, help: "yes" | "no" }, ko so odgovorjene vse naloge.
-  // Šele zdaj: rezultat, čas konca, zapis pomoči (aided), pri drugem preizkusu vadena mesta, XP (enkrat na fazo).
+  // Šele zdaj: rezultat, čas konca, zapis pomoči (aided), XP (enkrat na fazo). Vadena mesta so zapisana ob odprtju
+  // (AUDIT-203); samo drugi preizkus, odprt pred tem popravkom (practiced še NULL), jih dobi zdaj kot prej.
   app.post("/api/students/:id/pilot/quiz/help", (req, res) => {
     const s = member(req, res);
     if (!s) return;
@@ -500,10 +526,10 @@ export function mountPilotImpact(app, db, { member, reward, reply, accounts, isM
     if (!answers.length || answers.some((a) => a == null)) return res.status(409).json({ error: "Najprej odgovori na vse naloge." });
     const score = answers.filter((a) => a === 1).length;
     const aided = aidedDuring(db, s.id, helpWindows(row.created_at, parse(row.times, null) || [])) ? 1 : 0;
-    const pre = b.phase === "post" ? rowOf(db, s.id, "pre") : null;
+    const pre = b.phase === "post" && row.practiced == null ? rowOf(db, s.id, "pre") : null;
     const practiced = pre?.finished_at ? JSON.stringify(practicedSlots(db, s.id, pre.finished_at, row.created_at)) : null;
     const n = db
-      .prepare("UPDATE pilot_quiz SET help = ?, score = ?, aided = ?, practiced = ?, finished_at = datetime('now') WHERE student_id = ? AND phase = ? AND finished_at IS NULL AND answers = ?")
+      .prepare("UPDATE pilot_quiz SET help = ?, score = ?, aided = ?, practiced = COALESCE(practiced, ?), finished_at = datetime('now') WHERE student_id = ? AND phase = ? AND finished_at IS NULL AND answers = ?")
       .run(b.help, score, aided, practiced, s.id, b.phase, row.answers).changes;
     if (!n) return res.status(409).json({ error: "Ta preizkus je že končan." });
     // XP samo za opravljen preizkus, enkrat na fazo (ne za rezultat).

@@ -5,7 +5,7 @@ import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
 import { buildModel, rowTex, specialPoints, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis, degreesToCalc } from "./model.js";
 import { niceNumber, parse, compile, arityExample, freeVars, walk } from "./math.js";
 import { GraphView, PALETTE } from "./plot.js";
-import { fitModelView } from "./okno.js";
+import { fitModelView } from "./okno.js"; import { prilagodiVrstico } from "./vrstica-gumbov.js";
 import { EXAMPLES } from "./examples.js";
 import { exampleIcon } from "./ex-ikone.js";
 import { configureKeyboard, initKeyboard, toggleKeyboard, keyboardOpenFor } from "../tipkovnica.js";
@@ -243,7 +243,7 @@ export function createCalculator(root, opts) {
   function updatePlayAll() {
     const btn = $(".gc-playall");
     const sliders = sliderItems();
-    btn.hidden = sliders.length < 2;
+    btn.hidden = sliders.length < 2; prilagodiVrstico(root.querySelector(".gc-bar")); // AUDIT-199: napisi le, ko gredo cela
     const on = sliders.some((it) => it.slider?.play);
     if (btn.dataset.on === String(on) && btn.innerHTML) return;
     btn.dataset.on = String(on);
@@ -483,7 +483,7 @@ export function createCalculator(root, opts) {
     if (/e/.test(s)) s = s.replace(/e([+-]?)(\d+)/, (m, sg, d) => `·10^(${sg === "-" ? "-" : ""}${d})`);
     return comma() ? s.replace(".", ",") : s;
   };
-  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg)(?![a-z])/;
+  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg|arcctg)(?![a-z])/;
   function fromSci(names) {
     const sh = (names?.length && opts.shared?.()) || null;
     if (!sh || state.zapis !== 3) return [];
@@ -1377,7 +1377,7 @@ export function createCalculator(root, opts) {
         const used = new Set(state.items.map((x) => /^\s*([a-wz])\s*=/.exec(x.text || "")?.[1]));
         const name = "abcdkmnpqsuvw".split("").find((c) => !used.has(c)) || "a";
         // izid iz drugega zavihka (skupna zgodovina): drsnik z vrednostjo izida
-        insertAfter(idx, { text: `${name} = ${kind === "recent" ? b.dataset.v : 1}` });
+        insertAfter(idx, { text: `${name} = ${kind === "recent" ? b.dataset.v.replace(/E(-?\d+)$/, "·10^($1)") : 1}` }); // MAT-12: ne »2E-5« (E je lahko drsnik)
       }
       if (kind === "table") {
         const n = state.items.filter((x) => x.type === "table").length + 1;

@@ -19,17 +19,19 @@
 //   vnos = prepis v zapisu kalkulatorja (do 200 znakov), c = 1, če je zapisan z decimalno vejico (2,5), 0 s piko.
 //   k = 1: koti v radianih (izbira na plošči); brez k stopinje (privzeto v kalkulatorju). Integrali in odvodi so vedno
 //   v radianih (calculusEnv kot v kalkulatorju).
-import { okvir, FORMATI, MAX_W, MAX_H, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
-import { KARO, vrstaPapirja } from "./oblike.js";
+import { okvir, FORMATI, mejeVsebine, PERO_BARVE, LASTNA_BARVA, podobnaZeleni } from "./poteza.js";
+import { KARO, CRTE, vrstaPapirja } from "./oblike.js";
 import { merilo, ROB_SLIKE, oknoNaKaro, stolpec } from "./laso.js";
 import { NALOGA_VNOS, MAX_BESEDILA } from "./naloga.js";
+import { narisiPloskev, ZASUK } from "./ploskev.js";
+import { MAX_VNOS, MAX_PARAMETROV, PARAMETER, presodiKorak, izracunaj, stevilka, ploskevIz } from "./evklid-racun.js";
+export { MAX_VNOS, PROSTE_SPREMENLJIVKE, MAX_PARAMETROV, spremenljivkeNa, podpisPrirejanj, vEnote, ploskevIz, izracunaj, presodiKorak } from "./evklid-racun.js";
 
 // Register »kaj Evklid zna«: vrsta predmeta → kar ga sproži.
 // cilj povezave (funkcija 24, public/zvezek/povezave.js CILJ; server/zvezek.js CILJ_POVEZAVE)
 export const CILJ_POVEZAVE = /^(s:[1-9]\d{0,11}|l:[A-Z]{2,6}-[A-Z0-9-]{1,20}\/[a-z0-9-]{1,120})$/;
 export const ZIVI_PREDMETI = Object.freeze(["racun", "graf", "korak", "namig", "tabela", "naloga", "foto", "vaja", "oznaka", "povezava", "tisk"]);
 export const MAX_VRSTIC_IZPELJAVE = 6; // Preveri izpeljavo (ideja 2): plošča ostane pregledna tudi na telefonu
-export const MAX_VNOS = 200; // kot prepis kalkulatorja (server/claude.js readCalcInk)
 export const MAX_PREDMETOV = 60; // na stran (server/zvezek.js)
 export const GRAF_W = 360;
 export const GRAF_H = 260;
@@ -42,7 +44,8 @@ export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TE
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
 // barva natisnjenega zapisa (funkcija 31): kot barva peresa (server/zvezek.js cistPredmet)
 export const pravaBarvaTiska = (b) => typeof b === "string" && b !== "zelena" && (Object.hasOwn(PERO_BARVE, b) || (LASTNA_BARVA.test(b) && !podobnaZeleni(b)));
-export function predmetIzZapisa(p) {
+// meje: [W, H] vsebine strani (mejeVsebine(format) iz poteza.js; tabla je večja)
+export function predmetIzZapisa(p, [MAX_W, MAX_H] = mejeVsebine()) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
   if (!pravVnos(p.vnos)) return null;
@@ -107,13 +110,15 @@ export function predmetIzZapisa(p) {
   // oz: označene posebne točke (ideja 7), ključi kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
-  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
+  // r3: pogled 3D grafa ploskve (ideja 39) [zasuk, nagib] v celih stopinjah
+  const r3 = p.r3 === undefined ? undefined : cistPogled(p.r3);
+  if (r3 === null) return null;
+  const g = { ...o, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}), ...(r3 ? { r3 } : {}) };
   if (p.par === undefined) return g;
   const par = cistiParametri(p.par);
   return par ? { ...g, par } : null;
 }
-// ena črka, ne x, y (osi) in ne r (polarna koordinata v kalkulatorju grafov)
-const PARAMETER = /^(?!r$)[a-wzA-WZ]$/;
+export const cistPogled = (r3) => (Array.isArray(r3) && r3.length === 2 && Number.isInteger(r3[0]) && Number.isInteger(r3[1]) && r3[0] >= ZASUK.aMin && r3[0] <= ZASUK.aMax && r3[1] >= ZASUK.eMin && r3[1] <= ZASUK.eMax ? [r3[0], r3[1]] : null);
 export function cistiParametri(par) {
   if (!par || typeof par !== "object" || Array.isArray(par)) return null;
   const e = Object.entries(par);
@@ -273,386 +278,6 @@ export function izrisiNamig(el, p, { vrstica = 0 } = {}) {
   el.textContent = p.vnos;
 }
 
-// --- spremenljivke na strani (ideja 5, j 3. 12. 2026) ---
-// Učenec zgoraj zapiše »a = 5« (Izračunaj): vsi računi in grafi nižje na isti strani uporabijo a = 5 in se ob
-// spremembi sami osvežijo. x in y ostaneta neznanki (rezultat »x = 3« ne spremeni naslednje enačbe).
-export const PROSTE_SPREMENLJIVKE = Object.freeze(["x", "y"]);
-export const MAX_PARAMETROV = 3; // drsniki na enem grafu (ideja 6)
-// ista vrstica: sredini bližje od pol velikosti pisave (rezultat 1 in 2 kvadratka v isti vrstici ima različno sredino)
-const pred = (q, cilj) => {
-  const tol = 0.5 * Math.max(q.v || 24, cilj.v || 24);
-  return q.y < cilj.y - tol || (Math.abs(q.y - cilj.y) <= tol && q.x < cilj.x);
-};
-// Spremenljivke, ki veljajo na mestu cilj ({ x, y } točke strani): prirejanja računov nad njim, po vrsti branja
-// (od zgoraj navzdol, v vrstici od leve); kasnejše prirejanje iste črke velja nižje. Vrne { ime: vrednost }.
-export async function spremenljivkeNa(predmeti, cilj) {
-  const prirejanja = (predmeti || []).filter((q) => q.vrsta === "racun" && q !== cilj && pred(q, cilj) && /^\s*[a-zA-Z]\w*\s*=(?!=)/.test(q.vnos));
-  if (!prirejanja.length) return {};
-  const [S] = await naloziRacunalo();
-  const vars = {};
-  for (const q of prirejanja.sort((a, b) => (pred(a, b) ? -1 : pred(b, a) ? 1 : 0))) {
-    let r;
-    try {
-      r = S.analyze(q.vnos.trim().slice(0, MAX_VNOS), { comma: q.c !== 0, deg: q.k !== 1, grad: false, vars: { ...vars }, funcs: {} });
-    } catch {
-      continue;
-    }
-    if (r?.kind === "value" && r.assign && !PROSTE_SPREMENLJIVKE.includes(r.assign) && Number.isFinite(r.value)) vars[r.assign] = r.value;
-  }
-  return vars;
-}
-// Podpis prirejanj na strani: ko se spremeni (novo, popravljeno, zbrisano, razveljavljeno »a = …«), se predmeti strani
-// izrišejo znova.
-export const podpisPrirejanj = (predmeti) =>
-  JSON.stringify((predmeti || []).filter((q) => q.vrsta === "racun" && /^\s*[a-zA-Z]\w*\s*=(?!=)/.test(q.vnos)).map((q) => [q.vnos, q.x, q.y, q.c, q.k || 0]));
-// Vrednost spremenljivke kot besedilo za kalkulator (vejica ali pika, brez eksponentnega zapisa)
-const stevilka = (v, comma) => {
-  const s = Math.abs(v) >= 1e15 || (v !== 0 && Math.abs(v) < 1e-6) ? v.toPrecision(15).replace(/e\+?/, "*10^(") + ")" : String(Number(v.toPrecision(15)));
-  return comma ? s.replace(".", ",") : s;
-};
-
-// --- računanje (javne funkcije kalkulatorja) ---
-let racunalo = null;
-const naloziRacunalo = () =>
-  (racunalo ||= Promise.all([import("../graph/scisolve.js"), import("../graph/scicore.js"), import("../graph/enote.js")]).catch((e) => {
-    racunalo = null;
-    throw e;
-  }));
-
-// --- računi z enotami (ideja 14, j 3. 12. 2026) ---
-// Kalkulator računa z enotami, ko je enota svoj žeton ⟦km⟧ (public/graph/enote.js, vstavi ga tipka). V zvezku je
-// zapis roke »5 km + 300 m« ali »72 km/h → m/s« (tudi »->« ali »v«): enota je simbol takoj za številom. Ker je
-// »m« lahko tudi spremenljivka, se zapis prevede le, ko je račun brez enačaja in brez drugih črk (2x + 3 m ostane
-// kot je), črka ni spremenljivka s strani (m = 3) in ni a ali d (pogosti spremenljivki, ar in dan sta redka).
-const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
-// število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)); ne sredi števila
-const STEVILO = "(?<![\\d.,])\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
-const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
-// kos enote: l → L (ml, dl, cl, hl, kl), u → μ (um, ug)
-const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");
-const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").split("/").map(kosEnote).join("/");
-export function vEnote(besedilo, znana, spremenljivke = []) {
-  const s = String(besedilo ?? "").replace(/\s*\^\s*/g, "^");
-  if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
-  const deli = s.split(/\s*(?:→|->|=>|\s+v\s+)\s*/);
-  if (deli.length > 2) return null;
-  const sprem = new Set(spremenljivke);
-  // kos enote, ki je spremenljivka s strani (m = 3: 4 m² je 4·m²) ali iz samih spremenljivk (k = 2, m = 3: 5 km)
-  const izSpremenljivk = (e) => e.split("/").some((k) => {
-    const c = k.replace(/[²³]/g, "");
-    return sprem.has(c) || [...c].every((z) => sprem.has(z));
-  });
-  const dovoljena = (e) => !BREZ_ENOTE.has(e) && !izSpremenljivk(e) && znana(e);
-  let n = 0;
-  let levo = deli[0].replace(new RegExp(`(${STEVILO})(\\s*)(${ENOTA})(?![A-Za-z0-9(])`, "gu"), (m, st, presledek, e) => {
-    const c = cistaEnota(e);
-    // enočrkovna enota (m, s, t, h, g …) le s presledkom za številom: 2t + 3t ostane račun s spremenljivko
-    if (!dovoljena(c) || (/^[A-Za-zμΩ][²³]?$/u.test(c) && !presledek)) return m;
-    n++;
-    return `${st.includes("/") ? `(${st})` : st}⟦${c}⟧`;
-  });
-  // ostale črke (spremenljivke, funkcije) zunaj žetonov: ni račun z enotami
-  if (!n || /[A-Za-zμΩ°]/u.test(levo.replace(/⟦[^⟧]*⟧/g, ""))) return null;
-  // 2 h 30 min, 5 m 20 cm: količine druga ob drugi se seštejejo (ne zmnožijo)
-  levo = levo.replace(/⟧\s+(?=\(?\d[\d.,]*(?:\s*\/\s*\d[\d.,]*\))?⟦)/g, "⟧ + ");
-  if (deli.length === 1) return levo;
-  const cilj = cistaEnota(deli[1].trim());
-  return dovoljena(cilj) || cilj === "°C" || cilj === "°F" ? `${levo}→⟦${cilj}⟧` : null;
-}
-// Napake enot v besedilih kalkulatorja (sci.js errorText).
-const NAPAKE_ENOT = { unitMismatch: "sc.errUnitMismatch", unitTemp: "sc.errUnitTemp", unitCalcOnly: "sc.errUnitCalcOnly", unitPower: "sc.errUnitPower", unitFunc: "sc.errUnitFunc", unitTarget: "sc.errUnitTarget" };
-function napakaEnot(e) {
-  if (e.code === "unitConvert") return e.info?.from ? { kljuc: "sc.errUnitConvert", vars: { from: e.info.from, to: e.info.to } } : { kljuc: "sc.errUnitConvertNone", vars: { to: e.info?.to } };
-  if (e.code === "unitUnknown") return { kljuc: "sc.errUnitUnknown", vars: { u: e.info?.u } };
-  return NAPAKE_ENOT[e.code] ? { kljuc: NAPAKE_ENOT[e.code] } : { kljuc: "zv.calc.error" };
-}
-
-// Vrednost kot v kalkulatorju (sci.js valueTex, oblika »samodejno«): numberTex da točno obliko in približek
-// (1/3 ≈ 0,333333) ali samo decimalni zapis; ocena (integral, vsota) in približek samo decimalno z »≈«.
-// Celo število nad 2⁵³ (r.big): točne števke, pri zelo dolgem le približek.
-const BIG_STEVK = 30;
-function vrednostTex(S, C, r, comma) {
-  if (r.big && /^-?\d+$/.test(r.big)) {
-    const neg = r.big.startsWith("-");
-    const d = r.big.replace("-", "");
-    if (d.length <= BIG_STEVK) return `= ${neg ? "-" : ""}${d.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,")}`;
-    return `\\approx ${C.formatNumber(r.value, { comma }).tex}`;
-  }
-  if (r.approx || r.est || r.bigApprox) return `\\approx ${C.formatNumber(r.value, { comma }).tex}`;
-  return `= ${S.numberTex(r.value, comma)}`;
-}
-// Pogoj veljavnosti (x ≠ 1) in perioda (rešitve na [0°; 360°)) gresta v zapis, ker spremenita pomen rezultata.
-// Prazna množica perioda nima (cos x = 2 → x ∈ ∅).
-const prazno = (r) => (r.kind === "ineq" ? !r.intervals?.length : !r.roots?.length && !r.all);
-const dodatek = (r) => `${r.cond ? `,\\quad ${r.cond}` : ""}${r.interval && r.v && !prazno(r) ? `,\\quad ${r.v} \\in ${r.interval}` : ""}`;
-
-// Izračun prepisa. Vrne { tex, rez, graf, napaka, opomba, koti }:
-//   tex   zapis vnosa (TeX), rez = rezultat (TeX) ali null, graf = izrazi za graf (zapis grafičnega kalkulatorja) ali null,
-//   napaka / opomba = { kljuc, vars } ali null (ključ besedila v public/zvezek/sl.js ali v besedilih kalkulatorja),
-//   koti = vnos uporablja kote (plošča pokaže izbiro stopinje / radiani).
-// rad: koti v radianih (privzeto stopinje, kot v kalkulatorju); integrali in odvodi vedno v radianih (calculusEnv).
-// par (graf, ideja 6): vrednosti parametrov grafa (drsnik); {} = parametri dovoljeni, privzeto 1; null = brez.
-// zaTex (Kopiraj zapis, funkcija 22): ob manjkajoči vrednosti (A = πr²) vrne vsaj zapis; vrednosti izmišljene črke ne
-// vplivajo na zapis, rezultat ostane prazen.
-export async function izracunaj(vnos, { comma = true, rad = false, multText, vars = {}, par = null, zaTex = false } = {}) {
-  const besedilo = String(vnos ?? "").trim().slice(0, MAX_VNOS);
-  const prazno = { tex: "", rez: null, graf: null, opomba: null, koti: false };
-  if (!besedilo) return { ...prazno, napaka: { kljuc: "zv.calc.empty" } };
-  const [S, C, E] = await naloziRacunalo();
-  // račun z enotami (ideja 14): 5 km + 300 m = 5,3 km
-  const zEnotami = vEnote(besedilo, E.knownUnit, Object.keys(vars));
-  if (zEnotami) {
-    let u;
-    try {
-      u = S.analyze(zEnotami, { comma, deg: !rad, grad: false, vars: {}, funcs: {} });
-    } catch {
-      u = null;
-    }
-    if (!u) return { ...prazno, napaka: { kljuc: "zv.calc.error" } };
-    if (u.error) return { ...prazno, tex: "", napaka: napakaEnot(u.error) };
-    if (u.kind === "value" && Number.isFinite(u.value)) {
-      // točna vrednost z »=«, zaokrožena (10 m / 3 s) z »≈« na 6 mest kot v kalkulatorju; brez enote (2 m / 4 m) samo število
-      const tocno = !u.est && Number(u.value.toPrecision(10)) === u.value;
-      const st = C.formatNumber(u.value, { comma, ...(tocno ? {} : { mode: "sig6" }) }).tex.replace(/(\{,\}\d*?)0+$/, "$1").replace(/\{,\}$/, "");
-      return { ...prazno, tex: u.tex || "", rez: `${tocno ? "=" : "\\approx"} ${st}${E.unitResultTex(u.unit?.sym)}`, napaka: null, enote: true };
-    }
-    return { ...prazno, napaka: { kljuc: "zv.calc.undefined" } };
-  }
-  let r;
-  let koti = false;
-  let rabi = false; // izračun uporablja spremenljivke s strani
-  const analiziraj = (v) => {
-    let env = { comma, deg: !rad, grad: false, vars: v, funcs: {} };
-    const prej = env;
-    env = S.calculusEnv(besedilo, env);
-    // izbira kotov samo, ko nanje vpliva (cel ∫ ali d/dx je vedno v radianih)
-    koti = env === prej && C.usesAngles(besedilo);
-    return S.analyze(besedilo, env);
-  };
-  try {
-    r = analiziraj({});
-    // spremenljivke s strani (a = 5) samo, ko zapis brez njih ostane s prosto črko (2a + 1, a·x = 10, y = a·x²);
-    // enačba v tej črki (3a − 1 = 8) se še vedno reši
-    if (Object.keys(vars).length && (!r || r.error || r.kind === "expr" || r.kind === "symeq")) {
-      const z = analiziraj({ ...vars });
-      if (z && !z.error) (r = z), (rabi = true);
-    }
-  } catch {
-    r = null;
-  }
-  // drsnik na grafu (ideja 6): y = a·x², y = a·sin x, y = x^a brez a na strani so grafi s parametrom a (privzeto 1),
-  // ki ga učenec premika. Le ko z vrednostmi nastane graf funkcije (a·x + 3 = 0 ostane enačba brez rešitve).
-  let parametri = null;
-  if (par && r && (r.kind === "symeq" || r.error?.code === "missing")) {
-    // črke, ki so na strani (b = 2), vzamemo s strani; ostale so parametri
-    const vse = (r.kind === "symeq" ? r.solveFor || [] : r.error.info?.names || []).filter((l) => l !== "x" && l !== "y");
-    const crke = vse.filter((l) => !(l in vars));
-    if (crke.length >= 1 && crke.length <= MAX_PARAMETROV && crke.every((l) => PARAMETER.test(l))) {
-      const pv = Object.fromEntries(crke.map((l) => [l, Number.isFinite(par[l]) ? par[l] : 1]));
-      const sStrani = rabi || crke.length < vse.length;
-      try {
-        const z = analiziraj({ ...(sStrani ? vars : {}), ...pv });
-        if (z && !z.error && (z.kind === "plot" || z.kind === "func") && Array.isArray(z.plot) && z.plot.length) (r = z), (parametri = pv), (rabi = sStrani);
-      } catch {}
-    }
-  }
-  if (!r) return { ...prazno, koti, napaka: { kljuc: "zv.calc.error" } };
-  if (r.error) {
-    const names = (r.error.info?.names || []).join(", ");
-    let tex = "";
-    if (zaTex && r.error.code === "missing" && names) {
-      try {
-        const z = analiziraj({ ...vars, ...Object.fromEntries(r.error.info.names.map((l) => [l, 2])) });
-        if (z && !z.error) tex = z.tex || "";
-      } catch {}
-    }
-    // matrike (ideja 38): singularna in nekvadratna matrika imata svoje besedilo kalkulatorja
-    const kljuc = r.error.code === "casSingular" ? "sc.cas.singular" : r.error.code === "casMatrix" ? "sc.cas.matrix" : "zv.calc.error";
-    return { ...prazno, tex, koti, napaka: r.error.code === "missing" && names ? { kljuc: "gc.errMissing", vars: { names } } : { kljuc } };
-  }
-  if (r.rad) koti = false; // integriraj, limita, taylor: kalkulator računa v radianih ne glede na izbiro
-  const graf = Array.isArray(r.plot) && r.plot.length ? r.plot.slice(0, 4) : null;
-  // tabela vrednosti (ideja 8): le funkcija y = f(x) brez privzetih parametrov (a = 1 bi bil tiho izmišljen)
-  const tabela = !!graf && !parametri && /^\s*y\s*=[^=<>≤≥≠]+$/.test(graf[0]) && !/(^|[^a-zA-Z])y([^a-zA-Z]|$)/.test(graf[0].replace(/^\s*y\s*=/, ""));
-  let rez = null;
-  let opomba = null;
-  try {
-    switch (r.kind) {
-      case "value":
-        rez = Number.isFinite(r.value) ? vrednostTex(S, C, r, comma) : null;
-        break;
-      case "solve":
-        rez = `\\Rightarrow\\ ${S.solutionTex(r, comma, "auto", multText)}${dodatek(r)}`;
-        if (!r.roots?.length && r.complex?.length) opomba = { kljuc: "sc.noReal" };
-        break;
-      case "ineq":
-        rez = `\\Rightarrow\\ ${S.intervalsTex(r, comma)}${dodatek(r)}`;
-        break;
-      case "system":
-        if (r.values) rez = `\\Rightarrow\\ ${S.systemTex(r, comma)}`;
-        else opomba = { kljuc: r.none ? "sc.sysNone" : "sc.sysMany" };
-        break;
-      case "deriv":
-        rez = r.resTex ? `= ${r.resTex}` : null;
-        break;
-      case "cas":
-        if (r.none && r.op === "limit") opomba = { kljuc: "sc.cas.limitNone" };
-        else if (r.resTex) rez = `${r.approx ? "\\approx" : "="} ${r.resTex}${r.cond ? `,\\quad ${r.cond}` : ""}`;
-        break;
-    }
-  } catch {
-    rez = null;
-  }
-  // matrika sama ali račun z matrikami (množenje, vsota) nima vrednosti: pove, kaj zna (det, inverz), ne »deljenje z 0«
-  const matrika = r.kind === "value" && rez == null && /\[\s*\[/.test(besedilo);
-  const napaka = rez || graf || opomba ? null : { kljuc: matrika ? "zv.calc.matrix" : r.kind === "value" ? "zv.calc.undefined" : "zv.calc.none" };
-  return { tex: r.tex || "", rez, graf, ...(tabela ? { tabela } : {}), napaka, opomba, koti, ...(rabi ? { spremenljivke: true } : {}), ...(parametri ? { parametri } : {}) };
-}
-
-// --- izris predmetov ---
-
-// --- preveri korak (ideja 1, j 3. 12. 2026): ali je druga vrstica pravilen korak iz prve ---
-// Načelo »pravilno ali nič«: sodba samo, ko jo kalkulator zanesljivo da (iste rešitve enačbe ali neenačbe, isti izraz
-// v več točkah, ista vrednost); drugače null (Evklid ne zapiše ničesar). Sodbe:
-//   prav       ekvivalenten korak
-//   dodatne    dovoljen korak, a z dodatnimi rešitvami (npr. kvadriranje): preveri rešitve
-//   izgubljene izgubljena rešitev (npr. deljenje z x)
-//   narobe     korak ni pravilen
-// Točke za primerjavo izrazov: blizu ničle in nekaj širših (|x+3| in x+3 se ločita šele pri x < −3).
-const TOCKE_IZRAZA = [-23.7, -11.3, -2.3, -0.7, 0.4, 1.9, 3.1, 7.3, 12.9, 31.1];
-// Enakost do šuma računanja s plavajočo vejico (ne skrije računske napake pri velikih ali majhnih številih).
-const enako = (a, b) => Math.abs(a - b) <= 1e-13 + 1e-11 * Math.max(Math.abs(a), Math.abs(b));
-// Zaokrožen končni rezultat (x = 1,41 za √2): toliko decimalk, kot jih je zapisanih, a vsaj ena.
-function decimalke(besedilo) {
-  const m = /^\s*(?:[a-zA-Z]\s*=\s*)?[-−]?\d+[.,](\d+)\s*$/.exec(besedilo);
-  return m ? m[1].length : 0;
-}
-// Velja le, ko ima točna vrednost več decimalk, kot jih je zapisanih, zaokroženo navzgor pri 5 (1,55 → 1,6, ne 1,5)
-// in ne na 0 (x = ±0,01 ni x = 0,0). Vrne 2 (zaokrožena dolga ali neskončna decimalka, npr. √2 → 1,41),
-// 1 (zaokrožena kratka decimalka, 3,75 → 3,8: ali je zaokroževanje dovoljeno, ve le naloga, zato ni sodbe) ali 0.
-function zaokrozeno(tocno, zapisano, d) {
-  if (!(d > 0) || !Number.isFinite(tocno)) return 0;
-  const decimalnoTocno = (dd) => {
-    const t = Math.abs(tocno) * 10 ** dd;
-    return Math.abs(t - Math.round(t)) <= 1e-9 * Math.max(1, t);
-  };
-  if (decimalnoTocno(d)) return 0;
-  const k = 10 ** d;
-  const z = Math.sign(tocno) * Math.round(Math.abs(tocno) * k * (1 + 1e-12));
-  if (z === 0 || !enako(z / k, zapisano)) return 0;
-  return decimalnoTocno(6) ? 1 : 2;
-}
-// Zapis → množica rešitev ali izraz v obliki za primerjavo; null, ko zanesljive oblike ni.
-function oblikaKoraka(S, besedilo, env) {
-  let r;
-  try {
-    r = S.analyze(besedilo, env);
-  } catch {
-    return null;
-  }
-  if (!r || r.error) return null;
-  const d = decimalke(besedilo);
-  if (r.kind === "value" && r.assign && Number.isFinite(r.value)) return { tip: "tocke", v: r.assign, tocke: [r.value], obmocje: "", koncno: true, d };
-  if (r.kind === "value") return Number.isFinite(r.value) ? { tip: "vrednost", vrednost: r.value, d } : null;
-  if (r.kind === "bool") return { tip: r.value ? "vse" : "prazno" };
-  if (r.kind === "solve") {
-    // pogoj (x/x = 1 velja za x ≠ 0) in numerično iskanje brez dokaza praznosti (AUDIT-015): ni zanesljive sodbe
-    if (r.cond || r.searched) return null;
-    if (r.all) return { tip: "vse", v: r.v };
-    if (!Array.isArray(r.roots) || r.roots.some((x) => !Number.isFinite(x))) return null;
-    // periodične rešitve samo na istem intervalu (sin x = 1/2 na [0°; 360°)); pri veliko ničlah kalkulator vrne le del
-    if ((r.periodic && !r.interval) || r.roots.length >= 12) return null;
-    const tocke = [...r.roots].sort((a, b) => a - b);
-    return tocke.length ? { tip: "tocke", v: r.v, tocke, obmocje: r.interval || "" } : { tip: "prazno", v: r.v };
-  }
-  if (r.kind === "ineq") {
-    if (r.periodic || r.searched || !Array.isArray(r.intervals)) return null;
-    return { tip: "intervali", v: r.v, intervali: r.intervals };
-  }
-  if (r.kind === "expr" && r.v) return { tip: "izraz", v: r.v, besedilo };
-  return null;
-}
-const istiIntervali = (a, b) =>
-  a.length === b.length &&
-  a.every((x, i) => {
-    const y = b[i];
-    // meja je število, ±Infinity ali null
-    const m = (p, q) => p === q || (p == null && q == null) || (Number.isFinite(p) && Number.isFinite(q) && enako(p, q));
-    return m(x.lo, y.lo) && m(x.hi, y.hi) && !!x.loIn === !!y.loIn && !!x.hiIn === !!y.hiIn;
-  });
-export async function presodiKorak(prej, potem, { comma = true, rad = false } = {}) {
-  const a = String(prej ?? "").trim().slice(0, MAX_VNOS);
-  const b = String(potem ?? "").trim().slice(0, MAX_VNOS);
-  if (!a || !b) return null;
-  const [S] = await naloziRacunalo();
-  const env = { comma, deg: !rad, grad: false, vars: {}, funcs: {} };
-  const A = oblikaKoraka(S, a, env);
-  const B = oblikaKoraka(S, b, env);
-  if (!A || !B) return null;
-  const mnozica = (X) => ["tocke", "vse", "prazno"].includes(X.tip);
-  if (mnozica(A) && mnozica(B)) {
-    if (A.v && B.v && A.v !== B.v) return null;
-    if (A.tip === "vse" || B.tip === "vse") {
-      if (A.tip === B.tip) return "prav";
-      // iz identitete do točk: izgubljene rešitve; iz končno mnogo (ali nič) rešitev do identitete (2x = 4 → 0 = 0): narobe
-      return A.tip === "vse" ? "izgubljene" : "narobe";
-    }
-    if (A.tip === "tocke" && B.tip === "tocke" && A.obmocje !== B.obmocje) return null;
-    // enačba brez rešitev: končni odgovor x = … je napačen; korak z rešitvami (npr. množenje z x − 1) ni zanesljiv
-    if (A.tip === "prazno" && B.tip === "tocke") return B.koncno ? "narobe" : null;
-    const ta = A.tocke || [];
-    const tb = B.tocke || [];
-    let kratka = false;
-    const ista = (x, y) => {
-      if (enako(x, y)) return true;
-      const z = zaokrozeno(x, y, B.d || 0);
-      if (z === 1) kratka = true;
-      return z > 0;
-    };
-    // dve rešitvi, zaokroženi v isto zapisano vrednost: ni zanesljive sodbe
-    if (tb.some((y) => ta.filter((x) => ista(x, y)).length > 1)) return null;
-    const vB = (x) => tb.some((y) => ista(x, y));
-    const vA = (y) => ta.some((x) => ista(x, y));
-    const aVb = ta.every(vB);
-    const bVa = tb.every(vA);
-    if (kratka) return null;
-    return aVb && bVa ? "prav" : aVb ? "dodatne" : bVa ? "izgubljene" : "narobe";
-  }
-  if (A.tip === "intervali" && B.tip === "intervali") return A.v === B.v ? (istiIntervali(A.intervali, B.intervali) ? "prav" : "narobe") : null;
-  if (A.tip === "vrednost" && B.tip === "vrednost") {
-    if (enako(A.vrednost, B.vrednost)) return "prav";
-    const z = zaokrozeno(A.vrednost, B.vrednost, B.d);
-    return z === 2 ? "prav" : z === 1 ? null : "narobe";
-  }
-  // izraz in izraz (ali izraz in število): iste vrednosti v več točkah
-  const izraz = (X) => X.tip === "izraz" || X.tip === "vrednost";
-  if (izraz(A) && izraz(B) && (A.tip === "izraz" || B.tip === "izraz")) {
-    const v = A.v || B.v;
-    if (A.v && B.v && A.v !== B.v) return null;
-    const vrednost = (X, x) => {
-      if (X.tip === "vrednost") return X.vrednost;
-      try {
-        const r = S.analyze(X.besedilo, { ...env, vars: { [v]: x } });
-        return r?.kind === "value" && Number.isFinite(r.value) ? r.value : null;
-      } catch {
-        return null;
-      }
-    };
-    let primerjanih = 0;
-    for (const x of TOCKE_IZRAZA) {
-      const p = vrednost(A, x);
-      const q = vrednost(B, x);
-      if (p == null && q == null) continue;
-      // definiran le na eni strani: korak spremeni definicijsko območje (ln x² → 2 ln x), ni zanesljive sodbe
-      if (p == null || q == null) return null;
-      if (enako(p, q)) primerjanih++;
-      // majhna razlika je lahko izguba natančnosti (razviti (x − 31)⁶ blizu ničle): točka ne šteje
-      else if (Math.abs(p - q) > 1e-4 * Math.max(1, Math.abs(p), Math.abs(q))) return "narobe";
-    }
-    return primerjanih >= 4 ? "prav" : null;
-  }
-  return null;
-}
 
 // Sodba koraka na strani: kljukica ali križec v pisavi roke, ob dodatnih ali izgubljenih rešitvah kratka opomba.
 // Ko sodbe ni več (npr. drugačen kalkulator), ostane »?«.
@@ -1612,7 +1237,41 @@ export async function izrisiTabelo(el, p, { q = 2, vars = {}, mreza = 0 } = {}) 
 // osi temnejše zelene, krivulja zelena (prozorna barva papirja: mešanice barv kalkulatorja ostanejo svetle). Okno grafa izbere okno.js (ničle, ekstremi, presečišča), kot pri grafu v odgovoru inštruktorja
 // (public/odpri.js); mreza > 0 (karo strani, točke) ga poravna na kvadratke (laso.js oknoNaKaro).
 // okno: med vlečenjem drsnika ostane okno grafa, kot je bilo (osi ne skačejo); vrne ga v r.okno.
-export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null }) {
+const SPODAJ_PLOSKVE = 64; // prostor za drsnika zasuka in nagiba (le, ko sta na grafu)
+async function izrisiPloskev(el, p, pl, { q, drsniki }) {
+  await naloziPisavoRoke();
+  const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");
+  const k = Math.max(1, Math.min(4, q));
+  const W = Math.round(p.w * k), H = Math.round(p.h * k);
+  const cv = star?.tagName === "CANVAS" && star.width === W && star.height === H ? star : document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const g = cv.getContext("2d");
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const [a, e] = p.r3 || [ZASUK.a, ZASUK.e];
+  const fmt = (v) => String(v).replace(".", p.c !== 0 ? "," : ".").replace(/^-/, "−");
+  // spodaj prostor za drsnika zasuka in nagiba (ne v PDF in samo za branje, kjer ju ni)
+  const r = narisiPloskev(g, p.w, p.h, { f: pl.f, rob: pl.rob, stopinje: pl.rob === 360, a, e, osi: OSI, pisava: PISAVA_ROKE, fmt, spodaj: drsniki ? SPODAJ_PLOSKVE : 0 });
+  if (!r) {
+    const n = document.createElement("span");
+    n.className = "zv-predmet-napaka";
+    n.textContent = "?";
+    star ? star.replaceWith(n) : el.prepend(n);
+    el.dataset.ok = "0";
+    return { ploskev: true };
+  }
+  if (star !== cv) {
+    for (const x of ["role", "aria-label"]) if (star?.hasAttribute?.(x)) cv.setAttribute(x, star.getAttribute(x));
+    star ? star.replaceWith(cv) : el.prepend(cv);
+  }
+  el.dataset.ok = "1";
+  el.dataset.ploskev = "1";
+  return { ploskev: true, tocke: [], r3: [a, e] };
+}
+export async function izrisiGraf(el, p, { label, q = 2, mreza = 0, vars = {}, okno = null, drsniki = false }) {
+  // ploskev z = f(x, y) (ideja 39): 3D graf v pogledu p.r3 = [zasuk, nagib] v stopinjah
+  const pl = await ploskevIz(p.vnos, vars, { comma: p.c !== 0, rad: p.k === 1 });
+  if (pl) return izrisiPloskev(el, p, pl, { q, drsniki });
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, vars, par: p.par || {} });
   // zamenja se le slika grafa (drsniki pod njim ostanejo)
   const star = el.querySelector(":scope > canvas, :scope > .zv-predmet-napaka");

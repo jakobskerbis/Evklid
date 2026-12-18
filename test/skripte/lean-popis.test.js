@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev, brezPrimera } from "../../scripts/lean-popis.mjs";
+import { trditveLekcije, dokazana, popis, splosenObrazec, citatiIzLeana, obrazciGeneratorjev, brezPrimera, vrsteObrazcev, VRSTE_OBRAZCEV } from "../../scripts/lean-popis.mjs";
 
 test("trditve lekcije: vrstice z matematično relacijo, brez glave, podatkov in zgolj približkov", () => {
   const md = [
@@ -41,6 +41,25 @@ test("popis: vsa področja imajo števec, dokazanih ni več kot trditev", async 
   assert.ok(p.izrekovJedra >= p["pravila jedra (navedena v sodbi)"].trditev);
   assert.ok(p.MAT.dokazanih > 0);
   assert.ok(p["obrazci generatorjev MAT"]?.dokazanih > 0);
+  // »napacno« ostane v imenovalcu kot nedokazano (pošten imenovalec), definicije in enačbe nalog ne;
+  // seznam napačnih je lahko prazen (cilj 0), natančen imenovalec spodaj pa ga vedno šteje
+  assert.ok(Array.isArray(p.napacniObrazci));
+  const vrste = vrsteObrazcev();
+  // natančen imenovalec MAT: trditve + napacno + nerazvrščeni, brez »iz:« definicij iz Leana
+  const mapa = new URL("../../lean/Evklid/Generatorji/", import.meta.url);
+  const src = fs.readdirSync(mapa).filter((f) => f.endsWith(".lean")).map((f) => fs.readFileSync(new URL(f, mapa), "utf8")).join("\n");
+  const iz = new Set(citatiIzLeana(src).definicije);
+  let pricakovano = 0;
+  for (const [f, predmet] of await obrazciGeneratorjev()) {
+    if (predmet !== "MAT" || iz.has(f)) continue;
+    if ([undefined, "trditev", "napacno"].includes(vrste[f])) pricakovano++;
+  }
+  assert.equal(p["obrazci generatorjev MAT"].trditev, pricakovano);
+  assert.ok(pricakovano >= p.napacniObrazci.length);
+  // vsak ključ razvrstitve je še obrazec generatorja (ni zastarel)
+  const vsi = new Set([...(await obrazciGeneratorjev()).keys()]);
+  for (const f of Object.keys(vrste)) assert.ok(vsi.has(f), `zastarel ključ: ${f}`);
+  for (const f of p.napacniObrazci) assert.equal(vrste[f.replace(/\s+/g, "")], "napacno", f);
 });
 
 test("obrazci generatorjev: splošen obrazec ima relacijo in nima danih števil", () => {
@@ -70,6 +89,20 @@ test("citati Leana: »obrazec:« je dokazan, »iz:« je definicija, presledki ni
   const { dokazani, definicije } = citatiIzLeana(src);
   assert.deepEqual([...dokazani], ["a+b=b+a", "m=n\\cdotM"]);
   assert.deepEqual([...definicije], ["n=\\dfrac{m}{M}"]);
+});
+
+test("citati Leana: »pogoj:« označi obrazec, dokazan le s pogojem; izrek brez pogoja ga odznači", () => {
+  const src = [
+    "/-- obrazec: »\\sqrt{a^2} = a«",
+    "obrazec: »x = y«",
+    "pogoj: »a \\ge 0« -/",
+    "theorem t1 : True := trivial",
+    "/-- obrazec: »x = y« -/",
+    "theorem t2 : True := trivial",
+  ].join("\n");
+  const { dokazani, sPogojem } = citatiIzLeana(src);
+  assert.deepEqual([...dokazani].sort(), ["\\sqrt{a^2}=a", "x=y"]);
+  assert.deepEqual([...sPogojem], ["\\sqrt{a^2}=a"]);
 });
 
 test("citati Leana: komentar, docstring brez izreka in »iz:« brez »obrazec:« ne štejejo", () => {
@@ -129,4 +162,16 @@ test("vsak obrazec in vsaka definicija v lean/Evklid/Generatorji je dobesedno ob
     }
   }
   assert.ok(n > 0);
+});
+
+test("razvrstitev obrazcev generatorjev: le znane vrste, dokazan obrazec ni »napacno«", async () => {
+  const vrste = vrsteObrazcev();
+  assert.ok(Object.keys(vrste).length > 1000);
+  for (const [f, v] of Object.entries(vrste)) {
+    assert.ok(VRSTE_OBRAZCEV.includes(v), `${f}: ${v}`);
+    assert.ok(!/\s/.test(f), `ključ brez presledkov: ${f}`);
+  }
+  const mapa = new URL("../../lean/Evklid/Generatorji/", import.meta.url);
+  const src = fs.readdirSync(mapa).filter((f) => f.endsWith(".lean")).map((f) => fs.readFileSync(new URL(f, mapa), "utf8")).join("\n");
+  for (const f of citatiIzLeana(src).dokazani) assert.notEqual(vrste[f.replace(/\s+/g, "")], "napacno", f);
 });

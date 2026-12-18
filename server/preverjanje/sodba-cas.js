@@ -17,7 +17,7 @@ import { OTHER_SYSTEM, SKIP_LINE } from "./besedilo-trditev.js";
 import { parse as mparse, compile as mcompile } from "../../public/graph/math.js";
 import { zJedrom } from "./jedro-vr.js";
 import { izTeX, vSympy, neznanke, deliTrditev, relacija, prepoznajNalogo, razdeliSporocilo, ZAVRNE, decimalke, ARG_DVOUMEN, dvoumenZapis, predNalogoCisto, tutorPredNalogo, tutorPozdrav } from "./naloga.js";
-import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona } from "./sodba-oblika.js";
+import { arctanSkok, steviloKoncno, polinom, polnoRazstavljeno, poenostavljeno, oblikaIzraza, vrednostKoncna, koncnaOblika, dovoliZaokrozitev, dvoumnoDeljenje, razstavljeno, TUTOR_NEVTRALNE, neutralnaPredpona, zaprtTutor, matematikaZunaj, podoperacija, vecVrednosti, sestavljena, splosenTutor } from "./sodba-oblika.js";
 
 export const sodbaCasOn = () => process.env.EVKLID_SODBA_CAS !== "0";
 const PRORACUN_MS = () => Number(process.env.EVKLID_SODBA_CAS_MS) || 2500;
@@ -78,11 +78,11 @@ function kvadratna(sym, x = "x") {
 // Inštruktorjevo zadnje sporočilo
 
 // Inštruktor sprašuje po delu naloge (števec, faktor, notranja funkcija …): učenčev izraz ni rezultat vse naloge.
-const DEL_NALOGE = /(?<!\p{L})(?:števec|števc\p{L}*|imenovalec|imenovalc\p{L}*|faktor\p{L}*|člen\p{L}*|oklepaj\p{L}*|kvadrat binoma|notranj\p{L}*|zunanj\p{L}*|skupn\p{L}*|koeficient\p{L}*|osnov\p{L}*|eksponent\p{L}*|potenc\p{L}*|prv\p{L}*|drug\p{L}*|najprej|vmesn\p{L}*|del\p{L}*|zamenjav\p{L}*|substituc\p{L}*|nov\p{L}* spremenljiv\p{L}*|kandidat\p{L}*|vstavi\p{L}*|preizkus\p{L}*|preveri\p{L}*|diskriminant\p{L}*|teme\p{L}*|primer\p{L}*)(?!\p{L})/iu;
+const DEL_NALOGE = /(?<!\p{L})(?:razširi\p{L}*|pretvori\p{L}*|uredi\s+ulom\p{L}*|števec|števc\p{L}*|imenovalec|imenovalc\p{L}*|faktor\p{L}*|člen\p{L}*|oklepaj\p{L}*|kvadrat binoma|notranj\p{L}*|zunanj\p{L}*|skupn\p{L}*|koeficient\p{L}*|osnov\p{L}*|eksponent\p{L}*|potenc\p{L}*|prv\p{L}*|drug\p{L}*|najprej|vmesn\p{L}*|del\p{L}*|zamenjav\p{L}*|substituc\p{L}*|nov\p{L}* spremenljiv\p{L}*|kandidat\p{L}*|vstavi\p{L}*|preizkus\p{L}*|preveri\p{L}*|diskriminant\p{L}*|teme\p{L}*|primer\p{L}*)(?!\p{L})/iu;
 // Hipoteza ali nova naloga v inštruktorjevem sporočilu: sodba proti nalogi ne velja.
 // vprašanje po enem členu (»integral prvega člena«, »Odvajaj najprej prvi člen.«; enajsti pregled)
 const DEL_PO_VRSTI = /(?<!\p{L})(?:prv\p{L}*|drug\p{L}*|tretj\p{L}*|zadnj\p{L}*|najprej|posamezn\p{L}*)(?!\p{L})/iu;
-const DRUGA_NALOGA = /(?<!\p{L})(?:če je|reši še|zdaj reši|naslednj\p{L}*|recimo|denimo|kaj,?\s+če|kaj pa|namesto|predstavljaj si|na primer|npr|podobn\p{L}*|vaja|dodatna|zdaj pa|še ena|nova naloga|let's try|what if)(?!\p{L})|(?:^|\n)[ \t>*_]*(?:dodatna vaja|vaja|za vajo)[*_ \t]*[:：]/iu;
+const DRUGA_NALOGA = /(?<!\p{L})(?:če je|reši še|zdaj reši|naslednj\p{L}*|recimo|denimo|kaj,?\s+če|kaj pa|namesto|predstavljaj si|na primer|npr|podobn\p{L}*|vaja|dodatna|zdaj pa|še ena|nova naloga|let's try|what if|če bi|bi dobil\p{L}*|bi bil[aoi]?|na mestu|if|were|would|instead|try|ponovi\p{L}*|povečaš|zmanjšaš|podvojiš|prišteješ|odšteješ|odvzameš|zamenjaš|spremeniš|(?:dvojk|trojk|štirk|štiric|petk|petic|šestk|šestic|sedmic|osmic|devetk|devetic|desetk|desetic)\p{L}*|\p{L}*najst\p{L}*|\p{L}*deset\p{L}*|\p{L}*ajset\p{L}*|sto|tisoč|\p{L}*teen|twenty|thirty|forty|fifty|hundred|en[aeo]?|dv[aeo]|tri|štiri|pet|šest|sedem|osem|devet|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?!\p{L})|(?:^|\n)[ \t>*_]*(?:dodatna vaja|vaja|za vajo)[*_ \t]*[:：]/iu;
 // »Koliko je $(2a - 3)^2$?«, »Kaj dobiš za $\sin 150^\circ$?«: vprašanje po vrednosti enega zapisa.
 const DODATNO = /[∈∊]\s*[NZQRCℕℤℚℝℂ]|(?<!\p{L})(?:celoštevil\p{L}*|racionaln\p{L}*|iracionaln\p{L}*|realn\p{L}*|kompleksn\p{L}*|množic\p{L}*|drug\p{L}*|tretj\p{L}*|inverz\p{L}*|višj\p{L}*|ploščin\p{L}*|pol(?:e|i|ov|ih)|kjer|pri čemer|pozitiv\p{L}*|negativ\p{L}*|naravn\p{L}*|cel\p{L}* števil\p{L}*|vsot\p{L}*|produkt\p{L}*|razlik\p{L}*|nato|potem|še|v točk\p{L}*|največj\p{L}*|najmanjš\p{L}*|manjš\p{L}*|večj\p{L}*|samo|edin\p{L}*|nariši|skiciraj|utemelji|pojasni|preveri|ki)(?!\p{L})|[,\s](?:in|ter)\s+(?:izračunaj|zapiši|določi|odvajaj|reši|poišči|nariši|preveri|[a-z]\s*\()/iu;
 const DRUGA_OSEBA = /(?<!\p{L})(?:sošol\p{L}*|učitelj\p{L}*|profesor\p{L}*|prijatelj\p{L}*|brat\p{L}*|sestr\p{L}*|mami|mama|oči|ata|knjig\p{L}*|rešitv\p{L}* (?:pravi|piše)|v rešitvah|piše|rekel|rekla|chatgpt|internet\p{L}*)(?!\p{L})/iu;
@@ -453,7 +453,7 @@ export async function sodbaCas(text, opts = {}) {
   // povedi pred vprašanjem iz zaprtega seznama tudi ob namigu o metodi; neznan pogoj pred vprašanjem (»Iščemo nenegativne
   // rešitve.«, »Rezultat podaj v procentih.«): brez sodbe, tudi brez napake (osemindvajseti pregled)
   const predOk = splosnoVprasanje(String(prevTutor).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).slice(0, -1).filter((x) => !/^začni\s+s\s+kvadratom\s+binoma\.$/iu.test(x)).concat("Kaj dobiš?").join(" "), n);
-  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS))) return null;
+  if (!opts.prvo && (!predOk || !neutralnaPredpona(prevTutor, VPRASA_ZAPIS) || (!METODA.test(zadnja) ? !zaprtTutor(zadnja, n.besedilo) : matematikaZunaj(zadnja) || podoperacija(zadnja, n.besedilo)) || (/^(?:izraz|vrednost|integral|odvod|dolocen)$/.test(n.vrsta) && vprasanje === "splosno" && sestavljena(n.besedilo) && !splosenTutor(prevTutor, n.besedilo)) || (/^(?:izraz|vrednost|odvod|integral|dolocen)$/.test(n.vrsta) && METODA.test(zadnja) && GOLO_STEVILO.test(izTeX(text))))) return null;
   const metoda = vprasanje === "splosno" && METODA.test(zadnja);
   const potrdi = !!opts.prvo || metoda || splosnoVprasanje(prevTutor, n);
   const delNaloge = !opts.prvo && (DEL_NALOGE.test(prevTutor) || vprasanje === "del");
@@ -641,14 +641,14 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = 
   if (napaka) {
     const finding = napaka.kaj + (ug.some((u) => u.ok === true && u.ref && ug.indexOf(u) > ug.indexOf(napaka)) ? " (the final result is right, but this step is wrong)" : "");
     return { wrong: true, partial: false, finding, fact: null, how: napaka.how || "symbolic", status: "napaka", ugotovitve: ug, ms, vir: "sympy",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
+      note: `<${NOTE_TAG}>\n${(napaka.how || "symbolic") === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` };
   }
   const delno = ug.find((u) => u.ok === "delno");
   // »nepopolno« le, ko ni neprebranega števila (»f(x) = 0 pri x = 2 ali x = -2«: »x = 2« ni bil prebran)
   if (delno && n && !vsePrebrano(besedilo, deli, n)) return { sodba: null, status: "delno_preverjeno", ugotovitve: ug, ms, vir: "sympy" };
   if (delno) {
     return { wrong: false, partial: true, finding: delno.kaj, fact: null, how: delno.how || "symbolic", status: "delno", ugotovitve: ug, ms, vir: "sympy",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's last message with the task: ${delno.kaj}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
+      note: `<${NOTE_TAG}>\n${(delno.how || "symbolic") === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} compared the student's last message with the task: ${delno.kaj}.\n${PARTIAL_RULES}\n</${NOTE_TAG}>` };
   }
   const ref = ug.filter((u) => u.ok === true && u.ref);
   if (koncni && ref.length && ref.every((u) => u.how === "symbolic" || u.zaokrozeno)) {
@@ -664,10 +664,10 @@ function sklep(ug, deli, { koncni, besedilo = "", nepreverjenoPravilo = "", n = 
       // rezultat je preverjen, besedno opisan postopek pa ne: ni potrditve celote
       const korak = opis[0].slice(0, 120);
       return { wrong: false, partial: true, rezultat: true, finding, fact: null, how: h, status: "rezultat", ugotovitve: ug, ms, vir: "sympy",
-        note: `<${NOTE_TAG}>\nAn exact check (computer algebra) confirmed only the student's final result: ${finding}. The method the student described in words (»${korak}«) was NOT checked. Judge that step yourself: if it is not a valid method (for example cancelling digits instead of common factors), say clearly that the result is right only by chance and show the valid method; if it is valid, confirm briefly. Never mention a program, a check or this note.\n</${NOTE_TAG}>` };
+        note: `<${NOTE_TAG}>\n${h === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} confirmed only the student's final result: ${finding}. The method the student described in words (»${korak}«) was NOT checked. Judge that step yourself: if it is not a valid method (for example cancelling digits instead of common factors), say clearly that the result is right only by chance and show the valid method; if it is valid, confirm briefly. Never mention a program, a check or this note.\n</${NOTE_TAG}>` };
     }
     return { wrong: false, partial: false, finding, fact: null, how: h, status: h === "symbolic" ? "izracunano" : "numericno", ugotovitve: ug, ms, vir: "sympy",
-      note: `<${NOTE_TAG}>\nAn exact check (computer algebra) compared the student's last message with the task: ${finding}.\n${RIGHT_RULES}\n</${NOTE_TAG}>` };
+      note: `<${NOTE_TAG}>\n${h === "symbolic" ? "An exact check (computer algebra)" : "A numeric check"} compared the student's last message with the task: ${finding}.\n${RIGHT_RULES}\n</${NOTE_TAG}>` };
   }
   // Brez sodbe; ugotovitve (npr. delno preverjen račun) ostanejo za meritev.
   return ug.length ? { sodba: null, status: ug.some((u) => u.ok === true) ? "delno_preverjeno" : "nepreverjeno", ugotovitve: ug, ms, vir: "sympy" } : null;
@@ -1484,7 +1484,7 @@ export async function sodbaKlepeta({ text, isFirst, claimAsked, earlier = [], zg
     return izid(sv || vs, v);
   }
   if (!claimAsked) return null;
-  if (GOLO_STEVILO.test(izTeX(text)) && /\$[^$\n]*[-+*/^\\·×:][^$\n]*\$/.test(String(prevTutorText).slice(-400))) return null;
+  if ((GOLO_STEVILO.test(izTeX(text)) && /\$[^$\n]*[-+*/^\\·×:][^$\n]*\$/.test(String(prevTutorText).slice(-400))) || matematikaZunaj(prevTutorText) || vecVrednosti(text, taskMsg)) return null;
   // taskMsg velja le skupaj s firstPre: app.js počisti firstPre, ko je za nalogo nova naloga (pregled 2)
   let naloga = firstPre ? taskMsg : "";
   // vsako učenčevo sporočilo za nalogo (popravek, različica, pogoj »x > 0«, »na 2 decimalki«, »drugi odvod«) lahko nalogo

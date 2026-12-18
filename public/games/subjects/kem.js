@@ -565,7 +565,6 @@ function pickNM(list, ns) {
   }
 }
 def("k_mol", "km_kol", 9, "Množina snovi n = m/M", "Amount of substance n = m/M", (t, ctx) => {
-  const sl = ctx.lang === "sl";
   if (t === 1) {
     const [f, M, n, m] = pickNM(MM1, NN);
     return numU(ctx, `${ctx.num(m)} g ${F(f)} → n = ?`, n, [M / m, m, n * 10, 1 / n, n * 2], "mol");
@@ -624,7 +623,6 @@ def("k_avog", "km_kol", 10, "Število delcev N = n · Nₐ", "Number of particle
 const GAS = ["O2", "N2", "H2", "CO2", "CH4", "He", "Cl2", "NH3", "Ar", "SO2"];
 const AR2 = { ...AR, He: 4, Ar: 40 };
 def("k_vm", "km_kol", 10, "Molska prostornina plina", "Molar volume of a gas", (t, ctx) => {
-  const sl = ctx.lang === "sl";
   const cond = `(0 °C, ${ctx.num(101.3)} kPa)`;
   const g = pick(GAS);
   if (t === 1) {
@@ -718,7 +716,6 @@ const EQS = [
   ["NaOH + HCl -> NaCl + H2O", [1, 1, 1, 1], ["NaOH", "HCl", "NaCl", "H2O"]],
 ];
 def("k_stoich", "km_kol", 10, "Računanje po enačbi", "Reaction stoichiometry", (t, ctx) => {
-  const sl = ctx.lang === "sl";
   for (;;) {
     const [eq, co, sp] = pick(EQS);
     const i = R(0, eq.split(" -> ")[0].split(" + ").length - 1); // izhodna snov je reaktant

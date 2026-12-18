@@ -22,6 +22,15 @@ function st(x, d = 2) {
   if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
   return (x < 0 ? "−" : "") + s.replace(".", ",");
 }
+// gradient (AUDIT-233): neničelno število, ki bi ga st izpisal kot 0, zapišemo znanstveno (−7,4·10⁻⁴),
+// da izpis ne kaže (0; 0) ob puščici; pod 1e-12 je le zaokrožitveni šum
+const POTENCA = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+function stGrad(x) {
+  const s = st(x);
+  if (s !== "0" || !(Math.abs(x) >= 1e-12)) return s;
+  const [m, e] = x.toExponential(2).split("e");
+  return `${st(Number(m))}·10${String(Number(e)).replace(/./g, (c) => POTENCA[c])}`;
+}
 // člen s koeficientom: k·s (1·s → s, −1·s → −s)
 function clen(k, s, prvi) {
   if (Math.abs(k) < 1e-12) return "";
@@ -597,8 +606,8 @@ export function zgradi(THREE, ctx) {
     if (!S.gradient) return "vklopi »Gradient«";
     const fn = F(), [x0, y0] = tockaXY();
     if (!fn.g(x0, y0, S.a, bEf(), gr)) return "v tej točki (konica v izhodišču) gradient ne obstaja";
-    const gl = Math.hypot(gr[0], gr[1]);
-    return `∇f = (∂z/∂x; ∂z/∂y) = (${st(gr[0])}; ${st(gr[1])}), |∇f| = ${st(gl)}${gl < 1e-9 ? " (vodoravna tangentna ravnina)" : "; puščica kaže smer najhitrejšega naraščanja"}`;
+    const gl = Math.hypot(gr[0], gr[1]), f = gl < 1e-9 ? st : stGrad;
+    return `∇f = (∂z/∂x; ∂z/∂y) = (${f(gr[0])}; ${f(gr[1])}), |∇f| = ${f(gl)}${gl < 1e-9 ? " (vodoravna tangentna ravnina)" : "; puščica kaže smer najhitrejšega naraščanja"}`;
   }
   function izpisPlastnic() {
     if (!S.plastnice) return "vklopi »Plastnice«";

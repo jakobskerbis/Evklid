@@ -75,6 +75,23 @@ citat, ki ni obrazec nobenega generatorja, izrek s predpostavkami brez `example`
 izreka (komentarji, nizi in besedilo za `#exit` ne). Omejitev varovala primerov (kot v `lean-lekcije.mjs`): primer šteje za ves izrek, tudi če uporabi
 le en del konjunkcije, zato ima pri izrekih »A ∧ (… → …)« vsak del svoj primer po dogovoru, ne po testu. `--wfail` in aksiomi veljajo kot drugod (`lean.yml`).
 
+Pošten imenovalec (16. 12. 2026): `scripts/lean-obrazci-vrste.json` razvrsti vsak obrazec MAT (ključ = LaTeX brez
+presledkov) v `trditev`, `definicija`, `naloga` (enačba ene naloge), `postopek` ali `napacno`. V imenovalcu so trditve,
+še nerazvrščeni obrazci in `napacno`; definicije, enačbe nalog in postopki niso. `napacno` je trditev, ki je brez pogoja
+ob obrazcu napačna (a^m = a^n ⇒ m = n brez a ≠ 1, vsota geometrijske vrste brez |q| < 1 …): tako zapisane se ne da dokazati, zato ostane
+v imenovalcu kot nedokazana in je na seznamu za popravek generatorja. Pogoj v obrazcu, v besedilu
+naloge ali v njenem okviru (a, n ∈ ℕ; »pozitivna realna«; »graf brez trikotnika«) naredi trditev. Test zavrne neznano vrsto, ključ s presledki, zastarel ključ, dokazan obrazec z vrsto `napacno` in imenovalec MAT,
+ki ni natanko trditve + `napacno` + nerazvrščeni. Pri FIZ in KEM
+(razvrščena 16. 12.) je `definicija` samo kanonična oblika definicije ali naravnega zakona (ρ = m/V, U = R·I, zakon o
+idealnem plinu, Hessov zakon …), ki je v Leanu aksiom; vsaka preureditev (m = ρ·V), kombinacija in posledica (t = √(2h/g),
+razmerja množin iz urejene enačbe) je `trditev`. Ob dvomu velja `trditev` (imenovalec se ne zmanjša).
+
+Skriti pogoji (17. 12. 2026, pregled zvestobe LEAN-Z-17): kadar izrek obrazec dokaže le pod pogojem, ki ga prikazani
+obrazec ne pove, in je obrazec brez pogoja napačen ali ni zajet (√(a²) = a le za a ≥ 0, ∛ le za a ≥ 0), ima docstring
+vrstico `pogoj: »…«`. Tak obrazec šteje med dokazane (pogoj da okvir naloge), popis pa ga izpiše ločeno kot »dokazan le
+pod pogojem« (manjši je boljše, cilj 0): popravek je pogoj v obrazcu generatorja (vsebina, kartica j) ali širši dokaz.
+Pogoji definicijskega območja (imenovalec ≠ 0, x > 0 pri log) niso skriti pogoji (glej glavo `Obrazci.lean`).
+
 ## Lekcije (L2)
 
 Ena datoteka na lekcijo: `lean/Evklid/Lekcije/<PODROCJE>/<ImeVCamelCase>.lean` (npr. `MAT-SS-4/binomski-izrek.md`

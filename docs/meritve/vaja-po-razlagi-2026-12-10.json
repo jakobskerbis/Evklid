@@ -1,0 +1,2357 @@
+[
+ {
+  "id": "H001",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "ime",
+  "poizvedba": "večkratniki in delitelji",
+  "sprejemljive": [
+   "MAT-OS-6/veckratniki-in-delitelji"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-6/veckratniki-in-delitelji",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 481715564,
+    "generator": "dod-mat-os-veckratniki-delitelji",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1583528620,
+    "generator": "dod-mat-os-veckratniki-delitelji",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 282301705,
+    "generator": "dod-mat-os-veckratniki-delitelji",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H002",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "ime",
+  "poizvedba": "preproste neenačbe",
+  "sprejemljive": [
+   "MAT-OS-6/preproste-neenacbe"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-6/preproste-neenacbe",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1336603304,
+    "generator": "neenacbe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 930201465,
+    "generator": "neenacbe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 250653944,
+    "generator": "neenacbe",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H003",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "ime",
+  "poizvedba": "krog in krožnica",
+  "sprejemljive": [
+   "MAT-OS-6/krog-in-kroznica"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-6/krog-in-kroznica",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 2010394834,
+    "generator": "dod-mat-os-krog-kroznica",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1120501853,
+    "generator": "dod-mat-os-krog-kroznica",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 856219136,
+    "generator": "dod-mat-os-krog-kroznica",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H004",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "ime",
+  "poizvedba": "obratno sorazmerje",
+  "sprejemljive": [
+   "MAT-OS-7/obratno-sorazmerje"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-7/obratno-sorazmerje",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 454925974,
+    "generator": "premo-sorazmerje",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1094683725,
+    "generator": "premo-sorazmerje",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 6496357,
+    "generator": "premo-sorazmerje",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H005",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "ime",
+  "poizvedba": "tortni prikaz",
+  "sprejemljive": [
+   "MAT-OS-7/tortni-prikaz"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-7/tortni-prikaz",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 2034595994,
+    "generator": "dod-mat-os-tortni-prikaz",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 905953345,
+    "generator": "dod-mat-os-tortni-prikaz",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 368253449,
+    "generator": "dod-mat-os-tortni-prikaz",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H006",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "ime",
+  "poizvedba": "konstrukcije štirikotnikov",
+  "sprejemljive": [
+   "MAT-OS-7/konstrukcije-stirikotnikov"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-7/konstrukcije-stirikotnikov",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 178320106,
+    "generator": "dod-mat-os-konstrukcije-stirikotnikov",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 768443025,
+    "generator": "dod-mat-os-konstrukcije-stirikotnikov",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 714797137,
+    "generator": "dod-mat-os-konstrukcije-stirikotnikov",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H007",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "cela števila",
+  "sprejemljive": [
+   "MAT-OS-8/cela-stevila"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-8/cela-stevila",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 300199778,
+    "generator": "cela-stevila",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 2018735080,
+    "generator": "cela-stevila",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1341011696,
+    "generator": "cela-stevila",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H008",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "množenje izrazov",
+  "sprejemljive": [
+   "MAT-OS-8/mnozenje-izrazov"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-8/mnozenje-izrazov",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1645439601,
+    "generator": "izrazi",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1856628545,
+    "generator": "izrazi",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 922731173,
+    "generator": "izrazi",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H009",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "krožni lok in izsek",
+  "sprejemljive": [
+   "MAT-OS-8/krozni-lok-in-krozni-izsek"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-8/krozni-lok-in-krozni-izsek",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 2141909424,
+    "generator": "krog",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1132635095,
+    "generator": "krog",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 444232747,
+    "generator": "krog",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H010",
+  "predmet": "MAT",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "linearne neenačbe",
+  "sprejemljive": [
+   "MAT-OS-9/linearne-neenacbe"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-9/linearne-neenacbe",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1167813871,
+    "generator": "neenacbe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 412697827,
+    "generator": "neenacbe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1768437699,
+    "generator": "neenacbe",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H011",
+  "predmet": "MAT",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "piramide",
+  "sprejemljive": [
+   "MAT-OS-9/piramida"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-9/piramida",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1054574779,
+    "generator": "telesa",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1023633290,
+    "generator": "telesa",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1230508444,
+    "generator": "telesa",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H012",
+  "predmet": "MAT",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "statistična raziskava",
+  "sprejemljive": [
+   "MAT-OS-9/statisticna-raziskava"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-9/statisticna-raziskava",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 2079143737,
+    "generator": "dod-mat-os-statisticna-raziskava",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 887916152,
+    "generator": "dod-mat-os-statisticna-raziskava",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 421399087,
+    "generator": "dod-mat-os-statisticna-raziskava",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H013",
+  "predmet": "MAT",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "ulomljeni izrazi",
+  "sprejemljive": [
+   "MAT-SS-1/ulomljeni-izrazi"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-1/ulomljeni-izrazi",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1928265379,
+    "generator": "dod-mat-ss12-ulomljeni",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 823666688,
+    "generator": "dod-mat-ss12-ulomljeni",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1079062260,
+    "generator": "gim-ulomljeni-dop",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H014",
+  "predmet": "MAT",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "osnove logike",
+  "sprejemljive": [
+   "MAT-SS-1/osnove-logike"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-1/osnove-logike",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 188846536,
+    "generator": "vrz-logika",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 586270295,
+    "generator": "vrz-logika",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1502664482,
+    "generator": "vrz-logika",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H015",
+  "predmet": "MAT",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "realna števila in intervali",
+  "sprejemljive": [
+   "MAT-SS-1/realna-stevila-in-intervali"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-1/realna-stevila-in-intervali",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 2137813208,
+    "generator": "dod-mat-ss12-intervali",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 2101763940,
+    "generator": "dod-mat-ss12-intervali",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 515341410,
+    "generator": "dod-mat-ss12-intervali",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H016",
+  "predmet": "MAT",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "ime",
+  "poizvedba": "eksponentne funkcije",
+  "sprejemljive": [
+   "MAT-SS-2/eksponentna-funkcija"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-2/eksponentna-funkcija",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 438170504,
+    "generator": "dod-mat-ss12-eksponentna-funkcija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 81933759,
+    "generator": "dod-mat-ss12-eksponentna-funkcija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 2019052606,
+    "generator": "dod-mat-ss12-eksponentna-funkcija",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H017",
+  "predmet": "MAT",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "ime",
+  "poizvedba": "kvadratne neenačbe",
+  "sprejemljive": [
+   "MAT-SS-2/kvadratna-neenacba"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-2/kvadratna-neenacba",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1157866374,
+    "generator": "dod-mat-ss12-kvadratna-neenacba",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1167590396,
+    "generator": "dod-mat-ss12-kvadratna-neenacba",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 2021080474,
+    "generator": "dod-mat-ss12-kvadratna-neenacba",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H018",
+  "predmet": "MAT",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "ime",
+  "poizvedba": "trigonometrijske enačbe",
+  "sprejemljive": [
+   "MAT-SS-3/trigonometrijske-enacbe"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-3/trigonometrijske-enacbe",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1949966966,
+    "generator": "dod-mat-ss34-trigonometrijske-enacbe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1927403411,
+    "generator": "gim-trig-enacbe-dop",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 190859458,
+    "generator": "gim-trig-enacbe-dop",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H019",
+  "predmet": "MAT",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "ime",
+  "poizvedba": "geometrijska vrsta",
+  "sprejemljive": [
+   "MAT-SS-4/geometrijska-vrsta"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-SS-4/geometrijska-vrsta",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1492925099,
+    "generator": "dod-mat-ss34-geometrijska-vrsta",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1712052902,
+    "generator": "gim-geometrijska-vrsta-dop",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 214703302,
+    "generator": "gim-geometrijska-vrsta-dop",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H020",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "računanje obsega pravokotnika",
+  "sprejemljive": [
+   "MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H021",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "kateri ulomek je večji",
+  "sprejemljive": [
+   "MAT-OS-7/primerjanje-in-urejanje-ulomkov"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H022",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "potenciranje števil",
+  "sprejemljive": [
+   "MAT-OS-8/potence-z-naravnimi-eksponenti"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H023",
+  "predmet": "MAT",
+  "razred": "OŠ 9. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "enačba premice skozi dve točki",
+  "sprejemljive": [
+   "MAT-OS-9/premica-v-ravnini"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H024",
+  "predmet": "MAT",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "reševanje sistema dveh enačb z dvema neznankama",
+  "sprejemljive": [
+   "MAT-SS-1/sistemi-linearnih-enacb"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H025",
+  "predmet": "MAT",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "premikanje in raztegovanje grafov",
+  "sprejemljive": [
+   "MAT-SS-2/transformacije-grafov"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H026",
+  "predmet": "MAT",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "računanje stranic poljubnega trikotnika",
+  "sprejemljive": [
+   "MAT-SS-3/sinusni-in-kosinusni-izrek"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H027",
+  "predmet": "MAT",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "ploščina pod krivuljo",
+  "sprejemljive": [
+   "MAT-SS-4/doloceni-integral"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H028",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "podtema",
+  "poizvedba": "pretvarjanje dolžinskih enot",
+  "sprejemljive": [
+   "MAT-OS-6/merske-enote"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H029",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "podtema",
+  "poizvedba": "deljenje v danem razmerju",
+  "sprejemljive": [
+   "MAT-OS-7/razmerje"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H030",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "podtema",
+  "poizvedba": "razlika kvadratov",
+  "sprejemljive": [
+   "MAT-OS-8/razstavljanje"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H031",
+  "predmet": "MAT",
+  "razred": "OŠ 9. razred",
+  "vrsta": "podtema",
+  "poizvedba": "površina tristrane prizme",
+  "sprejemljive": [
+   "MAT-OS-9/prizma"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H032",
+  "predmet": "MAT",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "racionalizacija imenovalca",
+  "sprejemljive": [
+   "MAT-SS-2/koreni"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H033",
+  "predmet": "MAT",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "odvod sestavljene funkcije",
+  "sprejemljive": [
+   "MAT-SS-4/odvod"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H034",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "dvoumno",
+  "poizvedba": "ulomki in decimalna števila",
+  "sprejemljive": [
+   "MAT-OS-6/ulomek-kot-del-celote",
+   "MAT-OS-6/desetiski-ulomki-in-decimalna-stevila",
+   "MAT-OS-6/racunanje-z-decimalnimi-stevili"
+  ],
+  "izid": "pravilno",
+  "tema": "MAT-OS-6/desetiski-ulomki-in-decimalna-stevila",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 96881574,
+    "generator": "decimalna-racunanje",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1011946505,
+    "generator": "decimalna-racunanje",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1220895912,
+    "generator": "decimalna-racunanje",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H035",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "dvoumno",
+  "poizvedba": "potence",
+  "sprejemljive": [
+   "MAT-OS-8/potence-z-naravnimi-eksponenti",
+   "MAT-OS-8/zapis-z-desetiskimi-potencami"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H036",
+  "predmet": "MAT",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "dvoumno",
+  "poizvedba": "premice in linearna funkcija",
+  "sprejemljive": [
+   "MAT-SS-1/linearna-funkcija",
+   "MAT-SS-1/enacbe-premice-in-kot-med-premicama"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H037",
+  "predmet": "MAT",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "dvoumno",
+  "poizvedba": "stožnice",
+  "sprejemljive": [
+   "MAT-SS-3/kroznica",
+   "MAT-SS-3/elipsa-hiperbola-parabola",
+   "MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H038",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "splosno",
+  "poizvedba": "matematika",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H039",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "splosno",
+  "poizvedba": "algebra",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H040",
+  "predmet": "MAT",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "splosno",
+  "poizvedba": "formule",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H041",
+  "predmet": "MAT",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "splosno",
+  "poizvedba": "analiza",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H042",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "drug_predmet",
+  "poizvedba": "enakomerno gibanje",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H043",
+  "predmet": "MAT",
+  "razred": "OŠ 9. razred",
+  "vrsta": "drug_predmet",
+  "poizvedba": "masni delež raztopine",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H044",
+  "predmet": "MAT",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "drug_predmet",
+  "poizvedba": "zakon o ohranitvi energije",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H045",
+  "predmet": "MAT",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "drug_predmet",
+  "poizvedba": "celični cikel",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H046",
+  "predmet": "MAT",
+  "razred": "OŠ 6. razred",
+  "vrsta": "drug_razred",
+  "poizvedba": "ploščina trikotnika",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H047",
+  "predmet": "MAT",
+  "razred": "OŠ 7. razred",
+  "vrsta": "drug_razred",
+  "poizvedba": "linearne enačbe",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H048",
+  "predmet": "MAT",
+  "razred": "OŠ 8. razred",
+  "vrsta": "drug_razred",
+  "poizvedba": "verjetnost",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H049",
+  "predmet": "MAT",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "drug_razred",
+  "poizvedba": "kotne funkcije v pravokotnem trikotniku",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H050",
+  "predmet": "MAT",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "drug_razred",
+  "poizvedba": "prostornina valja in stožca",
+  "sprejemljive": [
+   "MAT-SS-3/povrsina-in-prostornina-teles"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H051",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "odboj svetlobe",
+  "sprejemljive": [
+   "FIZ-OS-8/odboj-svetlobe"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-OS-8/odboj-svetlobe",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 964117979,
+    "generator": "dod-os-odboj-svetlobe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 359587538,
+    "generator": "dod-os-odboj-svetlobe",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 436657977,
+    "generator": "dod-os-odboj-svetlobe",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H052",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "trenje in upor",
+  "sprejemljive": [
+   "FIZ-OS-8/trenje-in-upor"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-OS-8/trenje-in-upor",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 538612454,
+    "generator": "dod-os-trenje-in-upor",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 914187071,
+    "generator": "dod-os-trenje-in-upor",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 766974400,
+    "generator": "dod-os-trenje-in-upor",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H053",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "teža in masa",
+  "sprejemljive": [
+   "FIZ-OS-8/teza-in-masa"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-OS-8/teza-in-masa",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1534005859,
+    "generator": "teza",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1137442968,
+    "generator": "teza",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 2035385043,
+    "generator": "teza",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H054",
+  "predmet": "FIZ",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "električni krog",
+  "sprejemljive": [
+   "FIZ-OS-9/elektricni-krog"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-OS-9/elektricni-krog",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1051154680,
+    "generator": "ohm",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1122500426,
+    "generator": "ohm",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1174928720,
+    "generator": "ohm",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H055",
+  "predmet": "FIZ",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "kinetična in potencialna energija",
+  "sprejemljive": [
+   "FIZ-OS-9/kineticna-in-potencialna-energija"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-OS-9/kineticna-in-potencialna-energija",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 256802688,
+    "generator": "energija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1182849482,
+    "generator": "energija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 2125253859,
+    "generator": "energija",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H056",
+  "predmet": "FIZ",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "prožnost",
+  "sprejemljive": [
+   "FIZ-SS-1/proznost"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-SS-1/proznost",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 44670089,
+    "generator": "vrz-proznost",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 345116129,
+    "generator": "vrz-proznost",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 339390407,
+    "generator": "vrz-proznost",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H057",
+  "predmet": "FIZ",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "ime",
+  "poizvedba": "gravitacijski zakon",
+  "sprejemljive": [
+   "FIZ-SS-2/gravitacijski-zakon"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-SS-2/gravitacijski-zakon",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1086156718,
+    "generator": "dod-fiz-ss-gravitacija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1185626018,
+    "generator": "dod-fiz-ss-gravitacija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1276013616,
+    "generator": "dod-fiz-ss-gravitacija",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H058",
+  "predmet": "FIZ",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "ime",
+  "poizvedba": "elektromagnetna indukcija",
+  "sprejemljive": [
+   "FIZ-SS-3/indukcija"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H059",
+  "predmet": "FIZ",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "ime",
+  "poizvedba": "zvezde in vesolje",
+  "sprejemljive": [
+   "FIZ-SS-4/zvezde-in-vesolje"
+  ],
+  "izid": "pravilno",
+  "tema": "FIZ-SS-4/zvezde-in-vesolje",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1641700610,
+    "generator": "vrz-zvezde",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 141013804,
+    "generator": "vrz-zvezde",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 13409199,
+    "generator": "vrz-zvezde",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H060",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "sila na enoto ploskve",
+  "sprejemljive": [
+   "FIZ-OS-8/tlak"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H061",
+  "predmet": "FIZ",
+  "razred": "OŠ 9. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "privlak in odboj nabitih teles",
+  "sprejemljive": [
+   "FIZ-OS-9/elektricni-naboj"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H062",
+  "predmet": "FIZ",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "delo sile in hitrost opravljanja dela",
+  "sprejemljive": [
+   "FIZ-SS-1/delo-in-moc"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H063",
+  "predmet": "FIZ",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "uklon in interferenca svetlobe",
+  "sprejemljive": [
+   "FIZ-SS-3/valovna-optika"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H064",
+  "predmet": "FIZ",
+  "razred": "OŠ 9. razred",
+  "vrsta": "podtema",
+  "poizvedba": "specifična toplota",
+  "sprejemljive": [
+   "FIZ-OS-9/toplota"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H065",
+  "predmet": "FIZ",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "Kirchhoffova zakona",
+  "sprejemljive": [
+   "FIZ-SS-2/elektricna-vezja"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H066",
+  "predmet": "FIZ",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "Bohrov model atoma",
+  "sprejemljive": [
+   "FIZ-SS-4/atom"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H067",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "dvoumno",
+  "poizvedba": "svetloba",
+  "sprejemljive": [
+   "FIZ-OS-8/sirjenje-svetlobe",
+   "FIZ-OS-8/odboj-svetlobe",
+   "FIZ-OS-8/lom-svetlobe"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H068",
+  "predmet": "FIZ",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "dvoumno",
+  "poizvedba": "optika",
+  "sprejemljive": [
+   "FIZ-SS-3/geometrijska-optika",
+   "FIZ-SS-3/valovna-optika"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H069",
+  "predmet": "FIZ",
+  "razred": "OŠ 9. razred",
+  "vrsta": "splosno",
+  "poizvedba": "fizika",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H070",
+  "predmet": "FIZ",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "splosno",
+  "poizvedba": "fizikalni pojavi",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H071",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "drug_predmet",
+  "poizvedba": "kemijske spremembe snovi",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H072",
+  "predmet": "FIZ",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "drug_predmet",
+  "poizvedba": "sinusni izrek",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H073",
+  "predmet": "FIZ",
+  "razred": "OŠ 8. razred",
+  "vrsta": "drug_razred",
+  "poizvedba": "električni naboj",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H074",
+  "predmet": "FIZ",
+  "razred": "OŠ 9. razred",
+  "vrsta": "drug_razred",
+  "poizvedba": "tlak v tekočinah",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H075",
+  "predmet": "FIZ",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "drug_razred",
+  "poizvedba": "prenos toplote",
+  "sprejemljive": [
+   "FIZ-SS-2/prevajanje-toplote-in-sevanje"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H076",
+  "predmet": "KEM",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "kovalentna vez",
+  "sprejemljive": [
+   "KEM-OS-8/kovalentna-vez"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-OS-8/kovalentna-vez",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 2143061358,
+    "generator": "dod-os-kovalentna-vez",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 820730169,
+    "generator": "dod-os-kovalentna-vez",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 961541331,
+    "generator": "dod-os-kovalentna-vez",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H077",
+  "predmet": "KEM",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "nevtralizacija",
+  "sprejemljive": [
+   "KEM-OS-8/nevtralizacija-in-soli"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-OS-8/nevtralizacija-in-soli",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1101181559,
+    "generator": "dod-os-nevtralizacija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 610087886,
+    "generator": "dod-os-nevtralizacija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1180351707,
+    "generator": "dod-os-nevtralizacija",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H078",
+  "predmet": "KEM",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "karboksilne kisline in estri",
+  "sprejemljive": [
+   "KEM-OS-9/karboksilne-kisline-in-estri"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-OS-9/karboksilne-kisline-in-estri",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 391856875,
+    "generator": "dod-os-karboksilne-kisline-estri",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1066172054,
+    "generator": "dod-os-karboksilne-kisline-estri",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1964754673,
+    "generator": "dod-os-karboksilne-kisline-estri",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H079",
+  "predmet": "KEM",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "ogljikovi hidrati",
+  "sprejemljive": [
+   "KEM-OS-9/ogljikovi-hidrati"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-OS-9/ogljikovi-hidrati",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 766920668,
+    "generator": "dod-os-ogljikovi-hidrati",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 892009244,
+    "generator": "dod-os-ogljikovi-hidrati",
+    "samopreverba": null
+   },
+   {
+    "raven": 3,
+    "seme": 42880366,
+    "generator": "dod-os-ogljikovi-hidrati",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H080",
+  "predmet": "KEM",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "periodni sistem",
+  "sprejemljive": [
+   "KEM-SS-1/periodni-sistem"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-SS-1/periodni-sistem",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1257203881,
+    "generator": "periodni-sistem",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1887713528,
+    "generator": "periodni-sistem",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 632513275,
+    "generator": "periodni-sistem",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H081",
+  "predmet": "KEM",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "ime",
+  "poizvedba": "titracija",
+  "sprejemljive": [
+   "KEM-SS-2/titracija"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-SS-2/titracija",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 993832521,
+    "generator": "dod-kem-ss-titracija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1943349558,
+    "generator": "dod-kem-ss-titracija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1050878129,
+    "generator": "dod-kem-ss-titracija",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H082",
+  "predmet": "KEM",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "ime",
+  "poizvedba": "karbonilne spojine",
+  "sprejemljive": [
+   "KEM-SS-3/karbonilne-spojine"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-SS-3/karbonilne-spojine",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 977082944,
+    "generator": "dod-kem-ss-karbonilne-spojine",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 860438294,
+    "generator": "dod-kem-ss-karbonilne-spojine",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 185734557,
+    "generator": "dod-kem-ss-karbonilne-spojine",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H083",
+  "predmet": "KEM",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "ime",
+  "poizvedba": "kemijsko računanje",
+  "sprejemljive": [
+   "KEM-SS-4/kemijsko-racunanje"
+  ],
+  "izid": "pravilno",
+  "tema": "KEM-SS-4/kemijsko-racunanje",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 717522906,
+    "generator": "dod-kem-ss-4-kemijsko-racunanje",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1021877997,
+    "generator": "dod-kem-ss-4-kemijsko-racunanje",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1518981816,
+    "generator": "dod-kem-ss-4-kemijsko-racunanje",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H084",
+  "predmet": "KEM",
+  "razred": "OŠ 8. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "elektronska konfiguracija po lupinah",
+  "sprejemljive": [
+   "KEM-OS-8/razporeditev-elektronov"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H085",
+  "predmet": "KEM",
+  "razred": "OŠ 9. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "koliko molov je v vzorcu",
+  "sprejemljive": [
+   "KEM-OS-9/mnozina-snovi",
+   "KEM-OS-9/racunanje-z-mnozino-snovi"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H086",
+  "predmet": "KEM",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "oddajanje in sprejemanje elektronov",
+  "sprejemljive": [
+   "KEM-SS-2/redoks-reakcije"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H087",
+  "predmet": "KEM",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "reakcije adicije in substitucije",
+  "sprejemljive": [
+   "KEM-SS-3/organske-reakcije"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H088",
+  "predmet": "KEM",
+  "razred": "OŠ 8. razred",
+  "vrsta": "podtema",
+  "poizvedba": "eksotermne reakcije",
+  "sprejemljive": [
+   "KEM-OS-8/energija-pri-reakcijah"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H089",
+  "predmet": "KEM",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "polarnost molekul",
+  "sprejemljive": [
+   "KEM-SS-1/kemijske-vezi",
+   "KEM-SS-1/medmolekulske-sile"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H090",
+  "predmet": "KEM",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "pufrske raztopine",
+  "sprejemljive": [
+   "KEM-SS-2/sibke-kisline-in-baze"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H091",
+  "predmet": "KEM",
+  "razred": "OŠ 9. razred",
+  "vrsta": "dvoumno",
+  "poizvedba": "organske spojine s kisikom",
+  "sprejemljive": [
+   "KEM-OS-9/alkoholi",
+   "KEM-OS-9/karboksilne-kisline-in-estri"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H092",
+  "predmet": "KEM",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "dvoumno",
+  "poizvedba": "biološko pomembne spojine",
+  "sprejemljive": [
+   "KEM-SS-3/ogljikovi-hidrati-lipidi-beljakovine",
+   "KEM-SS-3/polimeri"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H093",
+  "predmet": "KEM",
+  "razred": "OŠ 8. razred",
+  "vrsta": "splosno",
+  "poizvedba": "kemija",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H094",
+  "predmet": "KEM",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "splosno",
+  "poizvedba": "snovi",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H095",
+  "predmet": "KEM",
+  "razred": "OŠ 9. razred",
+  "vrsta": "drug_predmet",
+  "poizvedba": "prebava hrane",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H096",
+  "predmet": "KEM",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "drug_predmet",
+  "poizvedba": "električni upor",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H097",
+  "predmet": "KEM",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "drug_razred",
+  "poizvedba": "kemijsko ravnotežje",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H098",
+  "predmet": "BIO",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "celična delitev",
+  "sprejemljive": [
+   "BIO-OS-8/celicna-delitev"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-OS-8/celicna-delitev",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1145942326,
+    "generator": "bio-os-8-celicna-delitev",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 582801778,
+    "generator": "bio-os-8-celicna-delitev",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 704167873,
+    "generator": "bio-os-8-celicna-delitev",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H099",
+  "predmet": "BIO",
+  "razred": "OŠ 8. razred",
+  "vrsta": "ime",
+  "poizvedba": "okostje in mišice",
+  "sprejemljive": [
+   "BIO-OS-8/okostje-in-misice"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-OS-8/okostje-in-misice",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1039866270,
+    "generator": "bio-os-8-okostje-in-misice",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 462897451,
+    "generator": "bio-os-8-okostje-in-misice",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1986335840,
+    "generator": "bio-os-8-okostje-in-misice",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H100",
+  "predmet": "BIO",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "biotehnologija",
+  "sprejemljive": [
+   "BIO-OS-9/biotehnologija"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-OS-9/biotehnologija",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 457775601,
+    "generator": "bio-os-9-biotehnologija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 116184637,
+    "generator": "bio-os-9-biotehnologija",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1387108742,
+    "generator": "bio-os-9-biotehnologija",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H101",
+  "predmet": "BIO",
+  "razred": "OŠ 9. razred",
+  "vrsta": "ime",
+  "poizvedba": "sistematika",
+  "sprejemljive": [
+   "BIO-OS-9/sistematika"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-OS-9/sistematika",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 32979452,
+    "generator": "bio-os-9-sistematika",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 1611887214,
+    "generator": "bio-os-9-sistematika",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 518563538,
+    "generator": "bio-os-9-sistematika",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H102",
+  "predmet": "BIO",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "biotska membrana",
+  "sprejemljive": [
+   "BIO-SS-1/biotska-membrana"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-SS-1/biotska-membrana",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 829375891,
+    "generator": "bio-povrsina",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 937989350,
+    "generator": "bio-povrsina",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1361711471,
+    "generator": "bio-ss-1-biotska-membrana",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H103",
+  "predmet": "BIO",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "ime",
+  "poizvedba": "encimi",
+  "sprejemljive": [
+   "BIO-SS-1/encimi-in-atp"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H104",
+  "predmet": "BIO",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "ime",
+  "poizvedba": "nastanek vrst",
+  "sprejemljive": [
+   "BIO-SS-2/nastanek-vrst"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-SS-2/nastanek-vrst",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 537654474,
+    "generator": "bio-ss-2-nastanek-vrst",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 453335972,
+    "generator": "bio-ss-2-nastanek-vrst",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1738996699,
+    "generator": "bio-ss-2-nastanek-vrst",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H105",
+  "predmet": "BIO",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "ime",
+  "poizvedba": "populacije",
+  "sprejemljive": [
+   "BIO-SS-3/populacije"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-SS-3/populacije",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 629024265,
+    "generator": "bio-populacije",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 124155468,
+    "generator": "bio-populacije",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 1854107617,
+    "generator": "bio-populacije",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H106",
+  "predmet": "BIO",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "ime",
+  "poizvedba": "imunost in krvne skupine",
+  "sprejemljive": [
+   "BIO-SS-4/imunost-in-krvne-skupine"
+  ],
+  "izid": "pravilno",
+  "tema": "BIO-SS-4/imunost-in-krvne-skupine",
+  "naloge": [
+   {
+    "raven": 1,
+    "seme": 1203408459,
+    "generator": "bio-krvne-skupine",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 2,
+    "seme": 308327570,
+    "generator": "bio-krvne-skupine",
+    "samopreverba": "correct"
+   },
+   {
+    "raven": 3,
+    "seme": 2011089794,
+    "generator": "bio-krvne-skupine",
+    "samopreverba": "correct"
+   }
+  ]
+ },
+ {
+  "id": "H107",
+  "predmet": "BIO",
+  "razred": "OŠ 8. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "pot hrane skozi prebavno cev",
+  "sprejemljive": [
+   "BIO-OS-8/prebavila-in-prehrana"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H108",
+  "predmet": "BIO",
+  "razred": "OŠ 9. razred",
+  "vrsta": "parafraza",
+  "poizvedba": "kako se lastnosti prenašajo na potomce",
+  "sprejemljive": [
+   "BIO-OS-9/dedovanje-lastnosti"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H109",
+  "predmet": "BIO",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "kalitev semen in cvetenje",
+  "sprejemljive": [
+   "BIO-SS-2/rast-in-razmnozevanje-rastlin"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H110",
+  "predmet": "BIO",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "parafraza",
+  "poizvedba": "simbioza, plenilstvo in parazitizem",
+  "sprejemljive": [
+   "BIO-SS-3/odnosi-med-vrstami"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H111",
+  "predmet": "BIO",
+  "razred": "OŠ 8. razred",
+  "vrsta": "podtema",
+  "poizvedba": "mrežnica in leča očesa",
+  "sprejemljive": [
+   "BIO-OS-8/cutila"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H112",
+  "predmet": "BIO",
+  "razred": "SŠ 1. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "glikoliza",
+  "sprejemljive": [
+   "BIO-SS-1/celicno-dihanje-in-vrenje"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H113",
+  "predmet": "BIO",
+  "razred": "SŠ 4. letnik",
+  "vrsta": "podtema",
+  "poizvedba": "inzulin in glukagon",
+  "sprejemljive": [
+   "BIO-SS-4/homeostaza"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H114",
+  "predmet": "BIO",
+  "razred": "OŠ 9. razred",
+  "vrsta": "dvoumno",
+  "poizvedba": "biotska pestrost in ekosistemi",
+  "sprejemljive": [
+   "BIO-OS-9/biotska-pestrost",
+   "BIO-OS-9/ekosistemi-in-biomi"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H115",
+  "predmet": "BIO",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "dvoumno",
+  "poizvedba": "razmnoževanje in razvoj",
+  "sprejemljive": [
+   "BIO-SS-3/razmnozevanje-zivali-in-cloveka",
+   "BIO-SS-3/razvoj-zivali-in-cloveka"
+  ],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H116",
+  "predmet": "BIO",
+  "razred": "OŠ 9. razred",
+  "vrsta": "splosno",
+  "poizvedba": "biologija",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H117",
+  "predmet": "BIO",
+  "razred": "SŠ 2. letnik",
+  "vrsta": "splosno",
+  "poizvedba": "živali",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H118",
+  "predmet": "BIO",
+  "razred": "OŠ 8. razred",
+  "vrsta": "drug_predmet",
+  "poizvedba": "kisline in baze",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H119",
+  "predmet": "BIO",
+  "razred": "SŠ 3. letnik",
+  "vrsta": "drug_predmet",
+  "poizvedba": "hitrost kemijske reakcije",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ },
+ {
+  "id": "H120",
+  "predmet": "BIO",
+  "razred": "OŠ 8. razred",
+  "vrsta": "drug_razred",
+  "poizvedba": "zgodovina življenja na Zemlji",
+  "sprejemljive": [],
+  "izid": "brez gumba",
+  "tema": null,
+  "naloge": []
+ }
+]

@@ -65,7 +65,7 @@ const GENS = [
             answer: num(e, null, e > 0 ? [M(P / b, "Potenca ni zmnožek osnove in eksponenta: $a^n$ pomeni $n$ enakih faktorjev."), M(e - 1, "Preštej faktorje, ne množenj med njimi.")] : [M(-e, "Ulomek z 1 v števcu je potenca z negativnim eksponentom."), M(P / b, "Najprej imenovalec zapiši kot potenco, nato upoštevaj obratno vrednost.")]),
             hint: e > 0 ? `Število $${P}$ zapiši kot zmnožek samih faktorjev $${b}$.` : `Imenovalec zapiši kot potenco osnove $${b}$, nato uporabi $\\dfrac{1}{a^k} = a^{-k}$.`,
             data: { given: [eq], find: ["n"] },
-            formula: ["a^{-k} = \\dfrac{1}{a^{k}}", "a^{m} = a^{n} \\Rightarrow m = n"],
+            formula: ["a^{-k} = \\dfrac{1}{a^{k}}", "a^{m} = a^{n} \\Rightarrow m = n \\quad (a > 0,\\ a \\ne 1)"],
             solution:
               e > 0
                 ? [`$${P} = ${Array(e).fill(b).join(" \\cdot ")} = ${b}^{${e}}$`, `$${b}^{n} = ${b}^{${e}}$`, `$n = ${e}$`]
@@ -213,7 +213,7 @@ const GENS = [
             answer: num(n, null, [M(wrong, "Eksponent osnove pomnoži s celim eksponentom v oklepaju, ne le z $n$."), M(-n, "Pri prenašanju členov čez enačaj pazi na predznak.")]),
             hint: `Obe strani zapiši kot potenco z osnovo $${b}$ in izenači eksponenta.`,
             data: { given: [eq], find: ["n"] },
-            formula: ["\\left(a^{m}\\right)^{n} = a^{m \\cdot n}", "a^{x} = a^{y} \\Rightarrow x = y"],
+            formula: ["\\left(a^{m}\\right)^{n} = a^{m \\cdot n}", "a^{x} = a^{y} \\Rightarrow x = y \\quad (a > 0,\\ a \\ne 1)"],
             solution: [
               `$${P} = ${b}^{${p}}$, $${Q} = ${b}^{${q}}$`,
               `$${b}^{${p}(n ${sg(u)})} = ${b}^{${q}(n ${sg(v)})}$`,
@@ -753,6 +753,8 @@ const GENS = [
               [a2, b2] = [m * a1, m * b1];
               c2 = kind === "inf" ? m * c1 : m * c1 + r.nonZero(-4, 4);
             }
+            // obrazec z razmerji c₁/c₂ zahteva c₁, c₂ ≠ 0 (pregled LEAN-Z-01); pri vseh vrstah, da desna stran 0 ne izda odgovora
+            if (c1 === 0 || c2 === 0) continue;
             if (gcd(Math.abs(a1), gcd(Math.abs(b1), Math.abs(c1))) !== 1) continue;
             break;
           }

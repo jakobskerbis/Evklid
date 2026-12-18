@@ -1,5 +1,5 @@
 // Simulacije: enačbe (tehtnica), neenačbe in intervali, algebrske ploščice, ploščinski model, sistemi.
-import { h, s, svgBox, slider, segmented, toggle, button, buttons, readout, stage, layout, tex, texBlock, fmt, tfmt, gcd, clamp, label, axes } from "./kit.js";
+import { h, s, svgBox, slider, segmented, toggle, button, buttons, readout, layout, tex, texBlock, fmt, tfmt, gcd, clamp, label, axes } from "./kit.js";
 
 // Racionalna števila kot [števec, imenovalec].
 const R = (n, d = 1) => {
@@ -82,7 +82,6 @@ export function tehtnica(el, { preset = "osnovne" } = {}) {
       ${solved ? `<p class="fb ok">Rešeno: x = ${fmt(sol, 3)}. Preveri z drsnikom.</p>` : ""}`;
     ops.forEach((b) => (b.disabled = !b.ok()));
   };
-  const cInt = () => (val(L.c) && val(L.c) === val(Rr.c) ? val(L.c) : Math.min(Math.abs(val(L.c)) || Infinity, Math.abs(val(Rr.c)) || Infinity));
   const mk = (txt, fn, ok) => {
     const b = button(txt, fn);
     b.ok = ok;

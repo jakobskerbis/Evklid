@@ -115,7 +115,7 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     const st = strani[b?.i];
     if (!st) return;
     c.setTransform(dpr * b.f, 0, 0, dpr * b.f, -b.x * b.f * dpr, -b.y * b.f * dpr);
-    risiStran(c, st, 1 / b.f, { x0: b.x - 2, x1: b.x + b.w + 2, y0: b.y - 2, y1: b.y + b.h + 2 });
+    risiStran(c, st, 1 / b.f, { x0: b.x - 2, x1: b.x + b.w + 2, y0: b.y - 2, y1: b.y + b.h + 2, skrij: pogon.skrita });
     // meja »desno naprej«: tanka navpična črta
     c.save();
     c.strokeStyle = "rgba(37, 99, 235, 0.35)";

@@ -78,7 +78,7 @@ import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
 import { heatmapHtml, weeksHtml } from "./aktivnost.js";
 import { goalFieldsHtml, wireGoalFields, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
-import { goalTabbarView } from "./goal-data.js";
+import { goalTabbarView, datumCilja } from "./goal-data.js";
 import { loadPapers, paperLabel, fileText, examName as siExamName, SI_EXAMS } from "./exam-papers.js";
 // Zasloni, ki niso Učna pot (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2): skener z
 // reševalnikom (scan/, ~65 KB stisnjeno) ter zbirke, avatar in lige (~55 KB) niso več del zagona. Naložijo se takoj po
@@ -1714,7 +1714,7 @@ async function selectStudent(id) {
     showGames();
   }
   sendOffline();
-  state.conversationId = null;
+  state.conversationId = null; openConversation.zeton = (openConversation.zeton || 0) + 1; // AUDIT-236: odprtje prejšnjega profila ne velja
   // Učna pot novega profila takoj, hkrati s seznamom pogovorov (prej šele za njim: dva čakanja strežnika zapored).
   state.pathKey = null;
   state.modes = null; // »Nadaljuj z učenjem« in goNew ne smeta pokazati naslednje teme prejšnjega profila
@@ -2077,16 +2077,16 @@ function freshChatIfStale() {
 }
 
 async function openConversation(id, { mark = true } = {}) {
+  const zeton = (openConversation.zeton = (openConversation.zeton || 0) + 1), prej = state.conversationId;
   const conv = await api(`/api/conversations/${id}`);
-  state.conversationId = conv.id;
-  state.convTopic = conv.topic?.id || null;
+  if (zeton !== openConversation.zeton || state.conversationId !== prej) return false; // AUDIT-236: medtem drug ali nov pogovor (klicatelj ne pošlje)
+  state.conversationId = conv.id; state.convTopic = conv.topic?.id || null;
   syncChatReturn(); // »Nazaj na: …« le v pogovoru, kjer je bilo vprašanje
   if (mark) markChat();
   await setChatFx(conv);
-  if (state.conversationId !== conv.id) return; // medtem odprt drug pogovor
+  if (state.conversationId !== conv.id) return false; // medtem odprt drug pogovor
   $("#chat-title").textContent = conv.title;
-  const box = $("#messages");
-  box.innerHTML = "";
+  const box = $("#messages"); box.innerHTML = "";
   if (!conv.messages.length) renderEmptyChat();
   izrisiZgodovino(conv.id, conv.messages);
   renderState(conv.state);
@@ -2282,7 +2282,7 @@ $("#chat-hitri").addEventListener("click", hitriZapisek);
 $("#new-chat").addEventListener("click", () => {
   setSidebar(false);
   if (state.conversationId) chatDraftSave(state.conversationId, ""); // besedilo v polju gre k novemu pogovoru
-  state.conversationId = null;
+  state.conversationId = null; openConversation.zeton = (openConversation.zeton || 0) + 1; // AUDIT-236: čakajoče odprtje ne velja več
   state.chatFx = null;
   syncChatReturn();
   renderConversationList();
@@ -3615,7 +3615,7 @@ function renderGoalChip() {
   const chip = $("#goal-chip");
   if (!s || !hasGoal(s)) return void (chip.hidden = true);
   const zavihek = tabbarFourth() === "exams";
-  const dni = countdown(s.goal_date);
+  const dni = countdown(datumCilja(s));
   chip.hidden = zavihek && !dni;
   chip.querySelector("b").textContent = zavihek ? dni : zdruzi([goalName(s.goal), dni]);
   chip.title = zdruzi([goalName(s.goal), dni, t("goal.change")]);
@@ -4136,7 +4136,7 @@ async function loadPath(key = state.pathKey) {
   const done = state.modes?.daily?.done;
   // Izris skupen s strežnikom (public/zacetna.js, server/jedro/pot-takoj.js): Učna pot v prvem odgovoru strani je enaka;
   // pri cilju matura kartica »Danes« (p.danes).
-  $("#xp-card").innerHTML = izris.xpCardHtml(t, { p, done, scan: !!document.getElementById("view-scan"), games: gamesOn(state.student.settings), goalDate: state.student.settings.goal_date });
+  $("#xp-card").innerHTML = izris.xpCardHtml(t, { p, done, scan: !!document.getElementById("view-scan"), games: gamesOn(state.student.settings), goalDate: datumCilja(state.student.settings) });
   // Dnevna uganka (public/games/daily.js): stanje v ozadju; rešena danes → niz dni.
   if (gamesOn(state.student.settings)) {
     const sid = state.student.id;

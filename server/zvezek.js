@@ -48,7 +48,7 @@
 //   predmeti: živi predmeti Evklida (2. različica, public/zvezek/evklid.js), zapis brez slike, največ MAX_PREDMETOV:
 //     { vrsta: "racun", id, x, y, v, vnos, c, sk? } rezultat ob zapisu (x, y levi rob in sredina vrstice, v višina pisave;
 //                                                  sk: 1 = skrit, dokler se ga učenec ne dotakne, funkcija 5)
-//     { vrsta: "graf",  id, x, y, w, h, vnos, c, par?, oz? } graf v okvirju (levi zgornji kot, širina, višina); par: parametri
+//     { vrsta: "graf",  id, x, y, w, h, vnos, c, par?, oz?, r3? } graf v okvirju (r3: pogled 3D ploskve) (levi zgornji kot, širina, višina); par: parametri
 //                                                  za drsnik (y = a·x²: { a: 1 }), do 3 črke, ne x in y; oz: označene
 //                                                  posebne točke (»0ext0«), do 12
 //     { vrsta: "korak", id, x, y, v, vnos, pred, c } ocena koraka (pred → vnos), sodba se ob odprtju izračuna znova
@@ -101,16 +101,18 @@ const OZN_BARVE = ["rumena"];
 export const STRAN_W = 800;
 export const STRAN_H = 1120;
 // Velikost in lega strani (funkcija 30; public/zvezek/poteza.js FORMATI): [širina, višina] v točkah strani. A4 je
-// 800 × 1120 (karo 5 mm), A5 je polovica A4 na isti merili (na celih kvadratkih), široka 16 : 10.
-export const FORMATI = { a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800] };
-// vsebina se preveri v mejah največje strani (vsebina ne ve, na kateri strani je)
-export const MAX_W = Math.max(...Object.values(FORMATI).map((f) => f[0]));
-export const MAX_H = Math.max(...Object.values(FORMATI).map((f) => f[1]));
+// 800 × 1120 (karo 5 mm), A5 je polovica A4 na isti merili (na celih kvadratkih), široka 16 : 10. Tabla (ideja 44):
+// velika ležeča ploskev 4 : 3 brez delitve na strani (za miselne vzorce in skice), ≈ 8,5 strani A4.
+export const FORMATI = { a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800], tabla: [3200, 2400] };
+// vsebina se preveri v mejah največje strani (vsebina ne ve, na kateri strani je); tabla ima svoje meje (cistaVsebina
+// z obliko strani), da druge strani ne sprejmejo potez daleč čez rob
+export const MAX_W = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").map(([, f]) => f[0]));
+export const MAX_H = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").map(([, f]) => f[1]));
+export const mejeVsebine = (format) => (format === "tabla" ? FORMATI.tabla : [MAX_W, MAX_H]);
 const cistFormat = (f, privzeto = "a4") => (Object.hasOwn(FORMATI, f) ? f : privzeto);
 const MAX_NASLOV = 80;
 export const MAX_POTEZ = 6000; // na stran (odjemalec: public/zvezek/poteza.js MAX_POTEZ)
 export const MAX_TOCK = 4000; // na potezo (odjemalec daljše poteze razdeli: poteza.js razdeli)
-const X_MAX = MAX_W * 4 + 800, Y_MAX = MAX_H * 4 + 800;
 const env = (k, d) => {
   const n = Number(process.env[k]);
   return Number.isFinite(n) && n > 0 ? n : d;
@@ -147,7 +149,7 @@ export const MAX_VNOS = 200;
 // Preveri skico: lastnosti grafa so le vrstice, ki jih sestavi public/zvezek/evklid.js lastnostiGrafa.
 export const VRSTICE_LASTNOSTI = /^(funkcija: |definirana za |ničle: |ničel na x |presečišče z osjo y: |os y: |minimum: |maksimum: |navpična asimptota: |levo \(x = )[^\u0000-\u001f\u007f]*$/;
 // Očisti en predmet: samo znana polja v mejah strani; drugače null (stran se zavrne).
-export function cistPredmet(p) {
+export function cistPredmet(p, [MAX_W, MAX_H] = mejeVsebine()) {
   if (!p || typeof p !== "object" || Array.isArray(p) || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
   if (typeof p.vnos !== "string" || !p.vnos.trim() || p.vnos.length > MAX_VNOS || /[\u0000-\u001f\u007f]/.test(p.vnos)) return null;
@@ -217,7 +219,10 @@ export function cistPredmet(p) {
   // oz: označene posebne točke grafa (točke na grafu, ideja 7), do 12 ključev kot »0ext0«
   const oz = p.oz === undefined ? undefined : cistiOznake(p.oz);
   if (oz === null) return null;
-  const graf = { ...osnova, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}) };
+  // r3: pogled 3D grafa ploskve (ideja 39) [zasuk −180–180, nagib 0–85] v celih stopinjah
+  const r3 = p.r3 === undefined ? undefined : Array.isArray(p.r3) && p.r3.length === 2 && Number.isInteger(p.r3[0]) && Number.isInteger(p.r3[1]) && p.r3[0] >= -180 && p.r3[0] <= 180 && p.r3[1] >= 0 && p.r3[1] <= 85 ? [p.r3[0], p.r3[1]] : null;
+  if (r3 === null) return null;
+  const graf = { ...osnova, w: z1(p.w), h: z1(p.h), ...(oz ? { oz } : {}), ...(r3 ? { r3 } : {}) };
   if (p.par === undefined) return graf;
   const par = cistiParametri(p.par);
   return par ? { ...graf, par } : null;
@@ -249,13 +254,15 @@ function cistiParametri(par) {
 }
 
 // Preveri in očisti vsebino strani; vrne { json } ali { napaka }.
-export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
+export function cistaVsebina(raw, { stranB = meje().stranB, format = "a4" } = {}) {
+  const [MAX_W, MAX_H] = mejeVsebine(format);
+  const X_MAX = MAX_W * 4 + 800, Y_MAX = MAX_H * 4 + 800;
   if (!raw || typeof raw !== "object" || raw.v !== 1 || !Array.isArray(raw.poteze)) return { napaka: "Stran ni v pravilni obliki." };
   if (raw.poteze.length > MAX_POTEZ) return { napaka: "Na strani je preveč potez." };
   if (raw.predmeti !== undefined && !(Array.isArray(raw.predmeti) && raw.predmeti.length <= MAX_PREDMETOV)) return { napaka: "Stran ni v pravilni obliki." };
   const predmeti = [];
   for (const p of raw.predmeti || []) {
-    const c = cistPredmet(p);
+    const c = cistPredmet(p, [MAX_W, MAX_H]);
     if (!c) return { napaka: "Stran ni v pravilni obliki." };
     predmeti.push(c);
   }
@@ -293,8 +300,9 @@ export function cistaVsebina(raw, { stranB = meje().stranB } = {}) {
   if (json.length > stranB) return { napaka: "Stran je prevelika. Nadaljuj na novi strani.", koda: "zvezek_stran_velika" };
   // pr: 1 = odjemalec pozna predmete (2. različica). Starejši odjemalec (odprt zavihek, vrsta na napravi) vedno pošlje
   // predmeti: [] in bi jih ob vsaki potezi izbrisal; zato PUT njegovemu zapisu pusti shranjene predmete.
-  // pf: 1 = odjemalec pozna velikost strani (funkcija 30); starejši bi poteze ležeče ali široke strani stisnil na A4
-  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1, poznaFormat: raw.pf === 1, poznaTisk: raw.pt === 1 };
+  // pf: 1 = odjemalec pozna velikost strani (funkcija 30); starejši bi poteze ležeče ali široke strani stisnil na A4.
+  // pf: 2 = pozna tudi tablo (ideja 44)
+  return { json, poznaPredmete: raw.pr === 1, poznaJezicek: raw.pj === 1, poznaFormat: raw.pf === 1 || raw.pf === 2, poznaTablo: raw.pf === 2, poznaTisk: raw.pt === 1 };
 }
 // Jeziček strani (public/zvezek/kazalo.js cistJezicek): ime brez krmilnih znakov, barva 0–5.
 export const MAX_JEZICEK = 40;
@@ -949,10 +957,10 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
   r.put("/:zid/strani/:sid", (req, res) => {
     const o = svojaStran(req, res);
     if (!o) return;
-    const c = cistaVsebina(req.body?.vsebina);
+    const c = cistaVsebina(req.body?.vsebina, { format: o.st.format });
     if (c.napaka) return res.status(c.koda ? 413 : 400).json({ error: c.napaka, ...(c.koda ? { code: c.koda } : {}) });
     // starejša aplikacija (pred funkcijo 30) strani druge velikosti ne shrani: zapis bi odrezal vse desno ali spodaj
-    if (!c.poznaFormat && cistFormat(o.st.format) !== "a4") return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
+    if ((!c.poznaFormat && cistFormat(o.st.format) !== "a4") || (!c.poznaTablo && o.st.format === "tabla")) return res.status(400).json({ error: "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
     if (!c.poznaPredmete || !c.poznaJezicek || !c.poznaTisk) {
       const prej = JSON.parse(unseal(o.st.vsebina, PRAZNA) || PRAZNA);
       if (!c.poznaPredmete && prej.predmeti?.length) c.json = JSON.stringify({ ...JSON.parse(c.json), predmeti: prej.predmeti });
