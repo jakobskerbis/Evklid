@@ -60,6 +60,42 @@ export function rast(ob, okvir, { rob = 200, korak = 800, max = OB_MAX } = {}) {
   ];
   return n.every((v, i) => v === ob[i]) ? ob : n;
 }
+// Okvir črnila strani [x0, y0, x1, y1] (načrt neskoncna-tabla-nacrt.md, priloga F): poteze z debelino in živi predmeti
+// (okvirPredmeta: račun brez širine le njegova točka), izrezano na obseg; brez vsega null.
+export function okvirCrnila(st) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const dodaj = (b, r = 0) => {
+    if (!b || !Number.isFinite(b.x0)) return;
+    x0 = Math.min(x0, b.x0 - r);
+    y0 = Math.min(y0, b.y0 - r);
+    x1 = Math.max(x1, b.x1 + r);
+    y1 = Math.max(y1, b.y1 + r);
+  };
+  for (const s of st?.poteze || []) if (s.pts?.length) dodaj(s.okvir || okvir(s.pts), polmer(s, 1));
+  for (const p of st?.predmeti || []) dodaj(okvirPredmeta(p));
+  if (x0 === Infinity) return null;
+  const [X0, Y0, X1, Y1] = obseg(st);
+  const b = [Math.max(X0, x0), Math.max(Y0, y0), Math.min(X1, x1), Math.min(Y1, y1)];
+  return b[2] >= b[0] && b[3] >= b[1] ? b : null;
+}
+// Območje, ki ga pokažejo sličica, predstavitev, posnetek in tisk neskončne table: okvir črnila z robom, vsaj
+// min[0] × min[1] (okoli sredine črnila), v obsegu; brez črnila ves obseg. Druge strani [0, 0, W, H].
+export function obmocjeCrnila(st, { rob = 40, min = [800, 600], okv = undefined } = {}) {
+  const ob = obseg(st);
+  if (!jeNeskoncna(st)) return ob;
+  const b = okv === undefined ? okvirCrnila(st) : okv;
+  if (!b) return ob;
+  const os = (a, z, A, Z, m) => {
+    a -= rob;
+    z += rob;
+    if (z - a < m) (a -= (m - (z - a)) / 2), (z = a + m);
+    if (a < A) (z = Math.min(Z, z + (A - a))), (a = A);
+    if (z > Z) (a = Math.max(A, a - (z - Z))), (z = Z);
+    return [a, z];
+  };
+  const [x0, x1] = os(b[0], b[2], ob[0], ob[2], min[0]), [y0, y1] = os(b[1], b[3], ob[1], ob[3], min[1]);
+  return [x0, y0, x1, y1];
+}
 // Okvir predmeta { x0, y0, x1, y1 } v točkah strani za rast neskončne table (kot ga upošteva pokrijVsebino: lega x, y,
 // ob oznake in povezave, desni spodnji kot x + w, y + h); brez veljavne lege null.
 export function okvirPredmeta(p) {

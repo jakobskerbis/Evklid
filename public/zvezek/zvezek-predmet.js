@@ -3,7 +3,7 @@
 import { currentLang } from "../i18n.js";
 import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
-import { barvaHex, mereStrani } from "./poteza.js";
+import { barvaHex, mereStrani, obseg, jeNeskoncna } from "./poteza.js";
 import { crniloNaTemnem } from "./stran.js";
 import { okence } from "./knjiznica.js";
 import { izrisiKorak, izrisiNamig, spremenljivkeNa, izrisiTabelo, izrisiGraf, izrisiTisk, izrisiRacun, zahtevajPodobno, MAX_VNOS, noviId } from "./evklid.js";
@@ -11,6 +11,9 @@ import { vrstaPapirja, KARO, CRTE } from "./oblike.js";
 import { izrisiPovezavo } from "./povezave.js";
 import { izrisiOznako } from "./oznake.js";
 import { htmlVaje, htmlFotoNaloge, najdiNalogo, htmlNaloge, htmlResitveVaje, poravnajVrstice, htmlTockovnika, kljucDela, stejDel, vsotaTock } from "./naloga.js";
+
+// mere za izris živih predmetov (desni in spodnji rob, zgornji rob y0): neskončna tabla svoj obseg
+const mereZaPredmete = (stran) => (jeNeskoncna(stran) ? { mere: obseg(stran).slice(2), y0: obseg(stran)[1] } : { mere: mereStrani(stran), y0: 0 });
 
 export function ustvariPredmete(ur) {
   // za.tisk: izvoz v PDF (ostrina 2 tudi na zaslonu z dpr 1)
@@ -131,7 +134,7 @@ export function ustvariPredmete(ur) {
       el.style.setProperty("--zv-tisk", hex);
       el.style.setProperty("--zv-tisk-temen", crniloNaTemnem(hex));
       const st = ur.strani.find((s) => s.predmeti?.includes(p));
-      gotovo = ur.katex.then(() => izrisiTisk(el, p, { izrisiTex: ur.izrisiTex, mere: mereStrani(st), predloga: st?.predloga })).catch(() => (el.dataset.ok = "0"));
+      gotovo = ur.katex.then(() => izrisiTisk(el, p, { izrisiTex: ur.izrisiTex, ...mereZaPredmete(st), predloga: st?.predloga })).catch(() => (el.dataset.ok = "0"));
     } else if (p.sk === 1 && !ur.odkritiVBranju.has(p.id)) {
       // skrit rezultat (funkcija 5): bled »= ?« v velikosti rezultata, dotik ga pokaže
       el.style.fontSize = `${p.v}px`;
@@ -143,7 +146,7 @@ export function ustvariPredmete(ur) {
       const st = ur.strani.find((s) => s.predmeti?.includes(p));
       const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       gotovo = Promise.all([ur.katex, spremenljivkeNa(st?.predmeti, p)])
-        .then(([, vars]) => izrisiRacun(el, p, { izrisiTex: ur.izrisiTex, multText: ur.multText, mreza, vars, predloga: st?.predloga, mere: mereStrani(st) }))
+        .then(([, vars]) => izrisiRacun(el, p, { izrisiTex: ur.izrisiTex, multText: ur.multText, mreza, vars, predloga: st?.predloga, ...mereZaPredmete(st) }))
         .catch(() => (el.dataset.ok = "0"));
     }
     ur.izrisi.set(el, Promise.resolve(gotovo).catch(() => {}));

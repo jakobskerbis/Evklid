@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import SL from "../public/zvezek/sl.js";
-import { izZapisa, vZapis, polmer } from "../public/zvezek/poteza.js";
+import { izZapisa, vZapis, polmer, obmocjeCrnila } from "../public/zvezek/poteza.js";
 import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek, dotikPrstov } from "./zvezek-pomoc-brskalnik.js";
 
 test.after(() => chromium?.close());
@@ -525,6 +525,115 @@ test("neskončna tabla, korak 6: od daleč črnilo iz predizrisane slike (raven 
       await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.lod !== "1", null, { timeout: 3000 });
       const [, , ks] = await kameraTable(p);
       assert.ok(ks > 0.35, `povečava ${ks}`);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("neskončna tabla, korak 7: graf pri negativnem x (daleč stran ga ni), okno za povečavo levo od 0 in pod obsegom (tabla zraste), posnetek in predstavitev po okvirju črnila", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Predmeti", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 3200, 2400];
+    const pts = crta([-1300, -500], [-1000, -480], 20).map(([x, y]) => [x, y, 0.5]);
+    const predmeti = [
+      { vrsta: "graf", id: "g1", x: -1500, y: -400, w: 360, h: 260, vnos: "x^2", c: 0 },
+      { vrsta: "graf", id: "g2", x: 2700, y: -400, w: 360, h: 260, vnos: "x^3", c: 0 },
+    ];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: [vZapis({ o: "pero", b: "modra", d: 0, pts }, ob)], predmeti, pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const naZaslonu = async ([x, y]) => {
+      const [[kx, ky, ks], [ix, iy]] = [await kameraTable(p), await izhodisceTable(p)];
+      const r = await p.evaluate(() => document.querySelector(".zv-oder").getBoundingClientRect().toJSON());
+      return [r.left + (x + ix - kx) * ks, r.top + (y + iy - ky) * ks];
+    };
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // pogled levo zgoraj (sredina pri −1300, −300): graf pri negativnem x je na svojem mestu, oddaljeni ni ustvarjen
+      await premakniPogled(p, -2100, -1100);
+      const graf = p.locator('.zv-predmet[data-vrsta="graf"]:not([hidden])');
+      await graf.first().waitFor();
+      assert.equal(await graf.count(), 1, "graf daleč desno ni viden");
+      const bb = await graf.first().boundingBox(), [gx, gy] = await naZaslonu([-1500, -400]);
+      assert.ok(Math.abs(bb.x - gx) < 3 && Math.abs(bb.y - gy) < 3, `graf ${bb.x},${bb.y} ≠ ${gx},${gy}`);
+      // okno za povečavo: okvir levo od 0, pisanje v oknu gre na negativne koordinate
+      await pripomocek(p, "povecava");
+      const okno = p.locator(".zv-povecava");
+      await okno.waitFor();
+      const okvir = async () => (await okno.getAttribute("data-okvir")).split(",").map(Number);
+      const [, ox0, oy0, ow] = await okvir();
+      assert.ok(ox0 < -1000 && oy0 < 0, `okvir ${await okvir()}`);
+      await p.locator(".zv-povecava-platno").evaluate(async (c) => {
+        const r = c.getBoundingClientRect();
+        const ev = (type, [x, y]) => c.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 3, pointerType: "pen", isPrimary: true, pressure: 0.5, button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1, clientX: r.left + x * r.width, clientY: r.top + y * r.height }));
+        const t = [[0.1, 0.3], [0.2, 0.7], [0.3, 0.3], [0.4, 0.6]];
+        ev("pointerdown", t[0]);
+        for (const q of t.slice(1)) (ev("pointermove", q), await new Promise((ok) => setTimeout(ok, 4)));
+        ev("pointerup", t[t.length - 1]);
+      });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "2");
+      const q = izZapisa((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze[1]).pts;
+      assert.ok(q.every(([x, y]) => x >= ox0 && x <= ox0 + ow && y >= oy0 && y <= oy0 + 60), JSON.stringify(q[0]));
+      // dotik ob spodnjem robu obsega postavi okvir tja; tabla zraste, »Nova vrstica« gre pod obseg, ne na novo stran
+      // (poteza v oknu ob levem zgornjem robu je tablo razširila levo in gor, kot poteza na strani)
+      const izh = await izhodisceTable(p);
+      await premakniPogled(p, 0, 2500);
+      await potezaNaTabli(p, [[-1300, 2330], [-1299.6, 2330.4]], { id: 91, pauza: 0 });
+      await p.waitForFunction(() => Number(document.querySelector(".zv-povecava").dataset.okvir.split(",")[2]) > 2200);
+      for (let k = 0; k < 4; k++) await p.locator("[data-pv-vrsta]").click();
+      const [i1, , oy1] = await okvir();
+      assert.ok(i1 === 0 && oy1 > 2400, `okvir pod obsegom ${await okvir()}`);
+      assert.deepEqual(await izhodisceTable(p), izh, "tabla zraste le navzdol");
+      assert.equal(await p.locator("#toast", { hasText: SL["zv.zoomWin.pageEnd"] }).count(), 0);
+      await p.locator(".zv-povecava-platno").evaluate(async (c) => {
+        const r = c.getBoundingClientRect();
+        const ev = (type, [x, y]) => c.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 4, pointerType: "pen", isPrimary: true, pressure: 0.5, button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1, clientX: r.left + x * r.width, clientY: r.top + y * r.height }));
+        ev("pointerdown", [0.1, 0.5]);
+        for (let k = 1; k <= 8; k++) (ev("pointermove", [0.1 + k * 0.03, 0.5 + (k % 2) * 0.1]), await new Promise((ok) => setTimeout(ok, 4)));
+        ev("pointerup", [0.34, 0.5]);
+      });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "3");
+      for (let k = 0; k < 60; k++) {
+        if ((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.length === 3) break;
+        await p.waitForTimeout(100);
+      }
+      const sv = (await streznik(p, a.sid, z.id)).strani[0].vsebina;
+      assert.ok(sv.ob[3] >= oy1 + 60, `obseg ${sv.ob}`);
+      assert.deepEqual(sv.ob.slice(0, 2), [ob[0] - (izh[0] - 1600), ob[1] - (izh[1] - 800)]);
+      await p.locator("[data-pv-zapri]").click();
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/73-tabla-povecava.png` });
+      // posnetek: platno okvirja črnila (poteze levo zgoraj in spodaj so vidne)
+      await p.locator("[data-zv-posnetek]").click();
+      await p.locator(".zv-okence-posnetek canvas").waitFor();
+      await p.locator("[data-pn-konec]").click();
+      const modrih = await p.evaluate(() => {
+        const cv = document.querySelector(".zv-posnetek-platno"), d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 100 && d[i] < 80 && d[i + 1] < 100) n++;
+        return n;
+      });
+      assert.ok(modrih > 30, `črnilo v posnetku: ${modrih}`);
+      await p.keyboard.press("Escape");
+      await p.locator(".zv-okence-posnetek").waitFor({ state: "detached" });
+      // predstavitev: kamera se prilega okvirju črnila (poteze in grafa), ne vsemu obsegu
+      const st = { format: "neskoncna", ob: sv.ob, poteze: sv.poteze.map(izZapisa), predmeti };
+      const [X0, Y0, X1, Y1] = obmocjeCrnila(st, { rob: 60, min: [1120, 800] });
+      await p.locator("[data-zv-predstavi]").click();
+      await p.locator(".zv-urejevalnik.zv-predstavitev").waitFor();
+      await p.waitForTimeout(300);
+      const r = await p.evaluate(() => document.querySelector(".zv-oder").getBoundingClientRect().toJSON());
+      const [kx, ky, ks] = await kameraTable(p), [ix, iy] = await izhodisceTable(p);
+      assert.ok(Math.abs(ks - Math.min(r.width / (X1 - X0), r.height / (Y1 - Y0)) * 0.97) < 0.002, `povečava ${ks}`);
+      assert.ok(Math.abs(kx + r.width / 2 / ks - ix - (X0 + X1) / 2) < 3 && Math.abs(ky + r.height / 2 / ks - iy - (Y0 + Y1) / 2) < 3, `sredina ${kx},${ky}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/74-tabla-predstavitev.png` });
+      await p.keyboard.press("Escape");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

@@ -11,7 +11,7 @@
 // - dvojni dotik s prstom (ko piše pisalo) zamenja pero in radirko (Safari dvojnega tapa Apple Pencila ne sporoči).
 import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
-import { mereStrani, obseg, jeNeskoncna, okvirPredmeta, zunajTable, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
+import { mereStrani, obseg, obmocjeCrnila, jeNeskoncna, okvirPredmeta, zunajTable, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
 import { KARO, CRTE, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
@@ -148,10 +148,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     kam.x = ws >= W ? -(ws - W) / 2 : Math.max(-ws * 0.4, Math.min(W - ws * 0.6, kam.x));
     kam.y = Math.max(-hs * 0.5, Math.min(visina() - hs * 0.5, kam.y));
   }
-  // cela stran i na zaslonu, na sredini (brez meje povečave: pokončna stran na ležečem zaslonu)
+  // cela stran i na zaslonu, na sredini (brez meje povečave: pokončna stran na ležečem zaslonu); neskončna tabla:
+  // okvir črnila (vsaj kot ležeča stran A4, načrt, priloga F), ne ves obseg
   function predstavi_(i) {
     if (i >= strani.length) i = predstavitev = strani.length - 1; // stran izbrisana med predstavitvijo
-    const [X0, Y0, X1, Y1] = ob(i), W = X1 - X0, H = Y1 - Y0;
+    const [X0, Y0, X1, Y1] = jeNeskoncna(strani[i]) ? obmocjeCrnila(strani[i], { rob: 60, min: [1120, 800] }) : ob(i), W = X1 - X0, H = Y1 - Y0;
     kam.s = Math.min(vw / W, vh / H) * 0.97;
     kam.x = ox(i) + X0 - (vw / kam.s - W) / 2;
     kam.y = oy(i) + Y0 - (vh / kam.s - H) / 2;
@@ -348,11 +349,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   // --- živi predmeti (plast elementov nad osnovo) ---
   function postaviPredmete() {
     if (!ustvariPredmet) return;
-    const [, y0] = vSvet(0, 0);
-    const [, y1] = vSvet(vw, vh);
+    const [x0, y0] = vSvet(0, 0);
+    const [x1, y1] = vSvet(vw, vh);
     const videni = new Set();
     strani.forEach((st, i) => {
-      const vrh = oy(i), levo = ox(i);
+      const vrh = oy(i), levo = ox(i), nesk = jeNeskoncna(st);
       for (const p of st.predmeti || []) {
         videni.add(p);
         let el = elementi.get(p);
@@ -362,7 +363,9 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
         // natisnjen zapis (funkcija 31): višina izrisa (sistem v več vrsticah), sicer ena vrstica KaTeX
         const h = p.vrsta === "graf" || p.vrsta === "tabela" || p.vrsta === "naloga" || p.vrsta === "foto" || p.vrsta === "vaja" ? p.h : p.vrsta === "namig" ? el?.offsetHeight || (p.v || 24) * 10 : p.vrsta === "tisk" ? el?.offsetHeight || p.v * 1.3 : vis || (p.v || 24) * 2.1;
         const top = vrh + (okvirni(p) ? p.y : vis ? Number(el.dataset.vrh) : p.y - h / 2);
-        const vidno = top + h >= y0 - 50 && top <= y1 + 50;
+        // neskončna tabla je tudi široka: predmet daleč levo ali desno od pogleda ni viden (širina: p.w, izris ali ocena)
+        const w = nesk ? p.w || el?.offsetWidth || 800 : 0;
+        const vidno = top + h >= y0 - 50 && top <= y1 + 50 && (!nesk || (levo + p.x + w >= x0 - 50 && levo + p.x - (okvirni(p) ? 0 : 50) <= x1 + 50));
         // Element (in izris grafa) nastane šele, ko je predmet blizu vidnega dela (pomnilnik platen na iPadu).
         if (!el && !vidno) continue;
         if (!el) {
@@ -1245,6 +1248,10 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const j = i >= 0 ? i : Math.max(0, Math.min(strani.length - 1, tekoca));
       const [X0, Y0, , Y1] = ob(j);
       return { i: j, x: Math.max(X0, wx - ox(j)), y: Math.max(Y0, Math.min(Y1, wy - oy(j))) };
+    },
+    // Neskončna tabla: okvir (okno za povečavo) ob robu razširi tablo kot poteza (povecava.js).
+    zrastiDo(i, okv) {
+      if (zrasti(i, okv)) narisi();
     },
     // Kamera pokaže okvir b strani i nad spodnjim robom (spodaj: višina okna povečave na zaslonu).
     pokazi(i, b, spodaj = 0) {

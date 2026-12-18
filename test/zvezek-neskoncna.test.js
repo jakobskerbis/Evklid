@@ -236,3 +236,39 @@ test("pregled: značka oznake na neskončni tabli tudi pri negativnih koordinata
   assert.deepEqual([s.x, s.y], [2, 300 - 13]);
   assert.deepEqual(mestoOznake({ x0: -20, y0: 300, x1: 200, y1: 360 }, { w: 100, obseg: [0, 0, 800, 1120] }), s);
 });
+
+test("korak 7: živi predmeti, elementi in okvir črnila pri negativnih koordinatah; stran kot prej", async () => {
+  const { mestoGrafa, rezultatNaCrto, grafNaKaro, mestoRezultata } = await import("../public/zvezek/laso.js");
+  const { zapisElementa, potezeElementa } = await import("../public/zvezek/elementi.js");
+  const { okvirCrnila, obmocjeCrnila } = await import("../public/zvezek/poteza.js");
+  const ob = [-1600, -800, 3200, 2400], st = { x0: ob[0], x1: ob[2], H: ob[3], Y0: ob[1] };
+  // graf nad izborom ob zgornjem robu obsega: do zgornjega roba obsega, ne do 0
+  const ok = { x0: -1500, y0: -700, x1: -1300, y1: 2380, w: 200, h: 3080 };
+  assert.equal(mestoGrafa(ok, { w: 360, h: 260, W: st.x1, H: st.H, x0: st.x0, Y0: st.Y0 }).y, -800 + 12);
+  assert.equal(mestoGrafa(ok, { w: 360, h: 260 }).y, 12, "stran kot prej");
+  // levo od 0: graf in rezultat ostaneta ob izboru
+  const levo = { x0: -1500, y0: -600, x1: -1300, y1: -560, w: 200, h: 40 };
+  const g = grafNaKaro(mestoGrafa(levo, { w: 360, h: 260, W: st.x1, H: st.H, x0: st.x0, Y0: st.Y0 }), "karo", { W: st.x1, H: st.H, x0: st.x0, Y0: st.Y0 });
+  assert.deepEqual([g.x, g.y], [-1500, -540]);
+  const m = mestoRezultata(levo, 80, { W: st.x1, H: st.H, x0: st.x0 });
+  assert.deepEqual([m.x, m.y], [-1300 + 12, -580]);
+  const r = rezultatNaCrto({ x: m.x, y: m.y, v: 30 }, "karo", { W: st.x1, H: st.H, x0: st.x0, Y0: st.Y0, sirina: 80 });
+  assert.ok(r.x >= -1300 && r.x <= -1260 && r.y < -540 && r.y > -620, JSON.stringify(r));
+  // na vrhu obsega: črta kara ne pod 0 (kot na strani), ampak pod zgornjim robom obsega
+  const vrh = rezultatNaCrto({ x: -1000, y: -790, v: 20 }, "karo", { W: st.x1, H: st.H, x0: st.x0, Y0: st.Y0 });
+  assert.ok(vrh.y < -740, JSON.stringify(vrh));
+  assert.ok(rezultatNaCrto({ x: 100, y: 0, v: 20 }, "karo").y > 0, "stran kot prej");
+  assert.ok(rezultatNaCrto({ x: -1000, y: -790, v: 20 }, "crte", { W: st.x1, H: st.H, x0: st.x0, Y0: st.Y0 }).y < -740);
+  // element iz izbora pri negativnih koordinatah: v izhodišče (strežnik ga sprejme v mejah A4)
+  const el = potezeElementa(zapisElementa([{ o: "pero", b: "modra", d: 0, pts: [[-1500, -700, 0.5], [-1400, -650, 0.5]] }]));
+  assert.deepEqual(el[0].pts.map(([x, y]) => [x, y]), [[0, 0], [100, 50]]);
+  // okvir črnila: poteze z debelino in predmeti, v obsegu; območje z robom in najmanjšo velikostjo, v obsegu
+  const tabla = { format: "neskoncna", ob, poteze: [{ o: "pero", b: "modra", d: 0, pts: [[-1500, -700, 0.5], [-1400, -650, 0.5]] }], predmeti: [{ vrsta: "graf", x: 900, y: 1000, w: 360, h: 260 }] };
+  const b = okvirCrnila(tabla);
+  assert.ok(b[0] < -1500 && b[0] > -1505 && b[1] < -700 && b[2] === 1260 && b[3] === 1260, JSON.stringify(b));
+  assert.equal(okvirCrnila({ ...tabla, poteze: [], predmeti: [] }), null);
+  assert.deepEqual(obmocjeCrnila({ ...tabla, poteze: [], predmeti: [] }), ob, "brez črnila ves obseg");
+  const o = obmocjeCrnila({ ...tabla, predmeti: [] }, { rob: 40, min: [800, 600] });
+  assert.deepEqual(o, [-1600, -800, -800, -200], "najmanj 800 × 600, premaknjeno v obseg");
+  assert.deepEqual(obmocjeCrnila({ format: "a4", poteze: tabla.poteze }), [0, 0, 800, 1120], "stran: vsa stran");
+});

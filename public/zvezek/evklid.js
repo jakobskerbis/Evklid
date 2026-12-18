@@ -572,8 +572,8 @@ export const robRacuna = (x, predloga, W = FORMATI.a4[0]) => stolpec({ x0: x + 1
 
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 // mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
-// mere: [W, H] strani, na kateri je zapis (funkcija 30)
-export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo", mere: [STRAN_W, STRAN_H] = FORMATI.a4 }) {
+// mere: [W, H] strani, na kateri je zapis (funkcija 30); y0: zgornji rob (neskončna tabla: obseg [x0, y0, W, H])
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo", mere: [STRAN_W, STRAN_H] = FORMATI.a4, y0 = 0 }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText, vars });
   naloziPisavoRoke();
   let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
@@ -610,7 +610,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
       dno = zgoraj + h;
     }
     // prelomljen zapis ostane na strani: pri dnu strani se ves dvigne za cele kvadratke
-    const gor = Math.min(vrh, Math.max(0, Math.ceil((dno - STRAN_H) / mreza) * mreza));
+    const gor = Math.min(vrh - y0, Math.max(0, Math.ceil((dno - STRAN_H) / mreza) * mreza));
     for (const r of vrste) r.zgoraj -= gor;
     const vrh0 = vrh - gor;
     // element je visok kot vse vrstice; stran.js ga sredini na p.y (translateY(−50 %)), zato so vrstice postavljene

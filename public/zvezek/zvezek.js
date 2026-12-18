@@ -15,17 +15,22 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, imenaFormatov, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, potrebenPf } from "./poteza.js";
+import { izZapisa, mereStrani, imenaFormatov, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, jeNeskoncna, potrebenPf } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
 import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat, neskoncnaVklopljena } from "./knjiznica.js";
 import { podpisPrirejanj, noviId, predmetIzZapisa, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
 import { stolpec } from "./laso.js";
-// stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
+// stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani); y0 zgornji rob. Neskončna tabla: ves
+// obseg (lahko negativno izhodišče), brez stolpcev (načrt neskoncna-tabla-nacrt.md, priloga F).
 const stolpecStrani = (ok, stran) => {
+  if (jeNeskoncna(stran)) {
+    const [X0, Y0, X1, Y1] = obseg(stran);
+    return { x0: X0, x1: X1, y0: Y0, H: Y1 };
+  }
   const [W, H] = mereStrani(stran);
-  return { ...stolpec(ok, stran?.predloga, { W }), H };
+  return { ...stolpec(ok, stran?.predloga, { W }), H, y0: 0 };
 };
 import { KARO, nastaviNapisePredlog, naslednjiPapir } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
