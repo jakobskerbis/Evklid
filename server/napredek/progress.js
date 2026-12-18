@@ -127,6 +127,44 @@ export const STANJE_OCENE = `SELECT ts.status, ts.level, ts.review_due, ts.sourc
     FROM tasks u WHERE ${PO_OBVLADANJU} AND u.first_try_correct = 1) END AS manual_proven
   FROM topic_state ts WHERE ts.student_id = ? AND ts.topic_id = ?`;
 
+// Ocena povezanih tem (izpitna tema in njene osnovne teme na Učni poti, ids[0] je izpitna ali tema načrta), ena za
+// pripravljenost na izpit (examReadiness) in načrt priprave na test (priprava/poti.js), AUDIT-189/AUDIT-245: povezane teme
+// predstavljajo isto znanje, zato velja najboljša ocena, a z enim skupnim review_failed. Zgrešena ponovitev na kateri koli
+// povezani temi ostane vidna, dokler je ne počisti novejša samostojna rešitev (prvi poskus pravilen, brez namiga) na kateri
+// koli povezani temi; starejša osvojitev druge poti je ne skrije. Vrne score (0–1), teme ({ id, state, score } po vrsti ids,
+// state je vrstica STANJE_OCENE ali null), tried in wrong (odgovorjene naloge vseh načinov in napačni prvi poskusi).
+const POVEZANE = new WeakMap();
+export function ocenaPovezanihTem(db, studentId, ids, now) {
+  let q = POVEZANE.get(db);
+  if (!q) {
+    q = {
+      state: db.prepare(STANJE_OCENE),
+      tries: db.prepare(`SELECT COUNT(*) AS n, SUM(first_try_correct = 0) AS wrong,
+        MAX(CASE WHEN mode = 'review' AND first_try_correct = 0 THEN ${answerKey("tasks")} END) AS failed,
+        MAX(CASE WHEN mode IN ('practice','review','list') AND first_try_correct = 1 AND hint_used = 0 THEN ${answerKey("tasks")} END) AS passed
+        FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL`),
+    };
+    POVEZANE.set(db, q);
+  }
+  const teme = [];
+  let lastFailure = "";
+  let lastSuccess = "";
+  let tried = 0;
+  let wrong = 0;
+  for (const id of ids) {
+    const state = q.state.get(studentId, id) || null;
+    const r = q.tries.get(studentId, id);
+    teme.push({ id, state });
+    if (state?.review_failed && r.failed > lastFailure) lastFailure = r.failed;
+    if (r.passed > lastSuccess) lastSuccess = r.passed;
+    tried += r.n || 0;
+    wrong += r.wrong || 0;
+  }
+  const reviewFailed = lastFailure > lastSuccess;
+  for (const t of teme) t.score = t.state ? topicScore({ ...t.state, review_failed: reviewFailed }, now) : 0;
+  return { score: Math.max(0, ...teme.map((t) => t.score)), teme, tried, wrong };
+}
+
 export class Progress {
   constructor(store) {
     this.store = store;
@@ -764,35 +802,13 @@ export class Progress {
     const path = getPath(pathKey);
     const forRaven = ravenKeeps(raven);
     const now = nowSql();
-    const stateOf = this.db.prepare(STANJE_OCENE);
-    const tries = this.db.prepare(`SELECT COUNT(*) AS n, SUM(first_try_correct = 0) AS wrong,
-      MAX(CASE WHEN mode = 'review' AND first_try_correct = 0 THEN ${answerKey("tasks")} END) AS failed,
-      MAX(CASE WHEN mode IN ('practice','review','list') AND first_try_correct = 1 AND hint_used = 0 THEN ${answerKey("tasks")} END) AS passed
-      FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL`);
     const ui = this.uiLang(studentId);
     const topics = [];
     path.units.forEach((u, ui0) =>
       u.topics.forEach((t0, ti) => {
         if (!forRaven(t0) || !hasGenerator(t0.id)) return;
         const ids = [t0.id, ...(t0.base || [])];
-        const states = [];
-        let lastFailure = "";
-        let lastSuccess = "";
-        let n = 0;
-        let wrong = 0;
-        for (const id of ids) {
-          const state = stateOf.get(studentId, id);
-          const r = tries.get(studentId, id);
-          if (state) states.push(state);
-          if (state?.review_failed && r.failed > lastFailure) lastFailure = r.failed;
-          if (r.passed > lastSuccess) lastSuccess = r.passed;
-          n += r.n || 0;
-          wrong += r.wrong || 0;
-        }
-        // Izpitna in povezana osnovna tema predstavljata isto znanje. Starejša osvojitev na eni
-        // ne sme skriti novejše napake na drugi. Samostojen prvi poskus na obeh poteh šteje.
-        const reviewFailed = lastFailure > lastSuccess;
-        const score = Math.max(0, ...states.map((s) => topicScore({ ...s, review_failed: reviewFailed }, now)));
+        const { score, tried: n, wrong } = ocenaPovezanihTem(this.db, studentId, ids, now);
         const t = localTopic(t0, ui);
         topics.push({ id: t0.id, ids, name: t.name, unit: localUnitTitle(u, ui), score, tried: n, wrongRate: n ? wrong / n : 0, order: ui0 * 1000 + ti });
       }),
@@ -1118,6 +1134,10 @@ export class Progress {
            1 + COALESCE((SELECT MAX(answer_order) FROM tasks WHERE answer_order IS NOT NULL), 0)) ELSE answer_order END WHERE id = ?`,
       )
       // Čas prvega odgovora (N-09) samo ob prvem odgovoru: naloga, začeta pred to različico, ga ne dobi ob drugem.
+      // answer_order (red prvih odgovorov, ključ answerKey pri review_failed) je ≥ MAX(id): naloge brez answer_order
+      // (odgovorjene pred to različico) se razvrščajo po id, zato mora biti nova rešitev za vsemi, tudi če je bila naloga
+      // izdana prej (nižji id) kot katera od starih; sicer bi se lahko uvrstila pred starejšo zgrešeno ponovitev in je ne
+      // bi počistila. +1 nad MAX(answer_order) ohrani red med novimi odgovori (dve nalogi, odprti hkrati).
       .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, firstTry ? 1 : 0, taskId);
 
     const topic = getTopic(row.topic_id);
