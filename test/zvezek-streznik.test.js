@@ -759,6 +759,88 @@ test("velikost in lega strani (funkcija 30): zvezek in nova stran, dedovanje, pr
   });
 });
 
+test("neskončna tabla (načrt, korak 1): obseg ob, negativne koordinate, pf: 3, meja 512 KB; kopija, koš in različica ohranijo ob", async () => {
+  // cistaVsebina: ob le na neskončni tabli in tam obvezen
+  const ob = [-1600, -800, 4000, 2400];
+  assert.ok(cistaVsebina({ ...stran([poteza()]), ob }, { format: "neskoncna" }).json.includes('"ob":[-1600,-800,4000,2400]'));
+  assert.ok(cistaVsebina(stran([poteza()]), { format: "neskoncna" }).napaka, "brez ob");
+  for (const format of ["a4", "tabla", "siroka"]) assert.ok(cistaVsebina({ ...stran([poteza()]), ob: [0, 0, 3200, 2400] }, { format }).napaka, format);
+  assert.equal(cistaVsebina({ ...stran([]), pf: 3 }).poznaTablo, true, "pf: 3 pozna tudi tablo in velikosti");
+  assert.equal(cistaVsebina({ ...stran([]), pf: 3 }).poznaFormat, true);
+  assert.equal(cistaVsebina({ ...stran([]), pf: 2 }).poznaNeskoncno, false);
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ signup }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Neskončna", format: "neskoncna" } })).body.zvezek;
+    assert.equal(z.format, "neskoncna");
+    const s = (await c(`${pot}/${z.id}`)).body.strani[0];
+    assert.equal(s.format, "neskoncna");
+    assert.deepEqual(s.vsebina.ob, [0, 0, 3200, 2400], "nova stran z začetnim obsegom");
+    const sp = `${pot}/${z.id}/strani/${s.id}`;
+    const pisi = (vsebina, razlicica = 1) => c(sp, { method: "PUT", body: { vsebina, razlicica } });
+    const nova = (poteze, o = {}) => ({ ...stran(poteze), ob, pr: 1, pj: 1, pf: 3, pt: 1, ...o });
+    // starejša aplikacija (pf 2, 1 ali brez, z ob ali brez): zvezek_posodobi, tabla ostane cela
+    for (const o of [{ pf: 2 }, { pf: 1 }, { pf: undefined }, { pf: 2, ob: undefined }, { pf: "3" }]) {
+      const r = await pisi(nova([poteza()], o));
+      assert.equal(r.status, 400, JSON.stringify(o));
+      assert.equal(r.body.code, "zvezek_posodobi", JSON.stringify(o));
+    }
+    // neveljaven obseg: 400 (ne zvezek_posodobi)
+    const slabi = [undefined, null, [0, 0, 3200], [0, 0, 3210, 2400], [0, 0, 3200, 2400.5], ["0", 0, 3200, 2400], [-16020, 0, 3200, 2400], [0, 0, 16020, 2400], [0, -16020, 3200, 2400], [0, 0, 3200, 16020], [0, 0, 780, 2400], [0, 0, 3200, 780], [3200, 0, 0, 2400]];
+    for (const slab of slabi) {
+      const r = await pisi(nova([poteza()], { ob: slab }));
+      assert.equal(r.status, 400, JSON.stringify(slab));
+      assert.notEqual(r.body.code, "zvezek_posodobi", JSON.stringify(slab));
+    }
+    // na meji OB_MAX še gre
+    assert.ok(cistaVsebina({ ...stran([poteza(-15990, 15990)]), ob: [-16000, -16000, 16000, 16000] }, { format: "neskoncna" }).json);
+    // negativne koordinate znotraj obsega: shranijo se in vrnejo enake
+    const poteze = [poteza(-1500, -700), poteza(3900, 2300), poteza(-1690, -890)];
+    const predmeti = [{ vrsta: "racun", id: "r1", x: -1500, y: -700, v: 20, vnos: "1+1", c: 0 }, { vrsta: "oznaka", id: "o1", x: -1400, y: -600, v: 20, vnos: "ponovi", c: 0, ob: [-1550, -750, -1450, -650] }];
+    const r1 = await pisi(nova(poteze, { predmeti }));
+    assert.equal(r1.status, 200, JSON.stringify(r1.body));
+    let v = (await c(`${pot}/${z.id}`)).body.strani[0].vsebina;
+    assert.deepEqual(v.ob, ob);
+    assert.deepEqual(v.poteze.map((p) => p.t), poteze.map((p) => p.t));
+    assert.deepEqual(v.predmeti.map((p) => [p.x, p.y, p.ob]), [[-1500, -700, undefined], [-1400, -600, [-1550, -750, -1450, -650]]]);
+    // zunaj obsega (več kot 100 točk čez rob): 400
+    for (const [x, y] of [[-1720, 0], [0, -920], [4120, 0], [0, 2520]]) assert.equal((await pisi(nova([poteza(x, y)]), 2)).status, 400, `${x}, ${y}`);
+    for (const [x, y] of [[-1720, 0], [4120, 0]]) assert.equal((await pisi(nova([], { predmeti: [{ ...predmeti[0], x, y }] }), 2)).status, 400, `predmet ${x}, ${y}`);
+    // druge strani še vedno brez negativnih koordinat čez rob in brez ob
+    const a4 = (await c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "a4" } })).body.stran;
+    assert.equal((await c(`${pot}/${z.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(-200, 40)]), pf: 3 }, razlicica: 1 } })).status, 400);
+    assert.equal((await c(`${pot}/${z.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza()]), ob: [0, 0, 800, 1120], pf: 3 }, razlicica: 1 } })).status, 400);
+    assert.equal((await c(`${pot}/${z.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza()]), pf: 3 }, razlicica: 1 } })).status, 200, "pf: 3 na A4");
+    // meja 512 KB ostane: 413
+    const prevelika = nova(Array.from({ length: 220 }, () => ({ ...poteza(), t: [4, 4, 50, ...Array.from({ length: 3 * 500 }, (_, k) => (k % 3 === 2 ? 0 : (k / 3) % 2 < 1 ? 7 : -7))] })));
+    const r413 = await pisi(prevelika, 2);
+    assert.equal(r413.status, 413);
+    assert.equal(r413.body.code, "zvezek_stran_velika");
+    // podvoji in kopiraj v drug zvezek: format in obseg ostaneta
+    const d = (await c(`${sp}/kopiraj`, { method: "POST", body: {} })).body.stran;
+    assert.deepEqual([d.format, d.vsebina.ob, d.vsebina.poteze.length], ["neskoncna", ob, 3]);
+    const z2 = (await c(pot, { method: "POST", body: { naslov: "Drugi" } })).body.zvezek;
+    const k = (await c(`${sp}/kopiraj`, { method: "POST", body: { v: z2.id } })).body.stran;
+    assert.deepEqual([k.format, k.vsebina.ob], ["neskoncna", ob]);
+    // različica: večji obseg in nova vsebina, vrnitev vrne stari obseg
+    const ob2 = [-3200, -800, 4000, 4000];
+    assert.equal((await pisi(nova([...poteze, poteza(3900, 3900)], { ob: ob2 }), 2)).status, 200);
+    assert.deepEqual((await c(`${pot}/${z.id}`)).body.strani[0].vsebina.ob, ob2);
+    const l = (await c(`${sp}/razlicice`)).body.razlicice;
+    assert.deepEqual(l.map((x) => x.razlicica), [2]);
+    assert.deepEqual((await c(`${sp}/razlicice/${l[0].id}`)).body.vsebina.ob, ob);
+    const vr = await c(`${sp}/razlicice/${l[0].id}/obnovi`, { method: "POST", body: { razlicica: 3 } });
+    assert.equal(vr.status, 200, JSON.stringify(vr.body));
+    assert.deepEqual([vr.body.stran.format, vr.body.stran.vsebina.ob, vr.body.stran.vsebina.poteze.length], ["neskoncna", ob, 3]);
+    // koš: stran se vrne z obsegom
+    assert.equal((await c(sp, { method: "DELETE" })).status, 200);
+    assert.deepEqual((await c(`${pot}/kos`)).body.strani.find((x) => x.id === s.id)?.vsebina.ob, ob);
+    assert.equal((await c(`${pot}/kos/strani/${s.id}/obnovi`, { method: "POST" })).status, 200);
+    v = (await c(`${pot}/${z.id}`)).body.strani.find((x) => x.id === s.id);
+    assert.deepEqual([v.format, v.vsebina.ob], ["neskoncna", ob]);
+  });
+});
+
 test("prerazporedi, podvoji in kopiraj strani (funkcija 9): vrstni red, vsebina, meje, tuji zvezek ne", async () => {
   await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}`, EVKLID_ZVEZEK_STRANI: "6" }, async ({ signup }) => {
     const { c, sid } = await signup(A);

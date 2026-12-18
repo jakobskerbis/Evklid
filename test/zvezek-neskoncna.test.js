@@ -1,0 +1,126 @@
+// Zvezek, neskončna tabla (načrt neskoncna-tabla-nacrt.md, korak 1 »Zapis in strežnik«): obseg ob z negativnim
+// izhodiščem, zapis potez in predmetov v njem, rast ob robu (čista funkcija), pf za kopijo na napravi, isto na strežniku.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { FORMATI, IMENA_FORMATOV, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, potrebenPf, PF } from "../public/zvezek/poteza.js";
+import { predmetIzZapisa } from "../public/zvezek/evklid.js";
+import { FORMATI as FORMATI_STREZNIK, OB_MAX as OB_MAX_STREZNIK, OB_MIN as OB_MIN_STREZNIK, cistOb as cistObStreznik, cistPredmet, mejeVsebine as mejeStreznik } from "../server/zvezek.js";
+
+test("format neskoncna: začetni obseg 3200 × 2400, ni še v izbiri velikosti, navadne meje nespremenjene, isto na strežniku", () => {
+  assert.deepEqual(FORMATI.neskoncna, [3200, 2400]);
+  assert.deepEqual(FORMATI, FORMATI_STREZNIK);
+  assert.ok(!IMENA_FORMATOV.includes("neskoncna"), "stikalo pride v naslednjem koraku");
+  assert.ok(IMENA_FORMATOV.includes("tabla"));
+  assert.deepEqual([MAX_W, MAX_H], [1280, 1120]);
+  assert.deepEqual(mejeVsebine("neskoncna"), [3200, 2400]);
+  assert.deepEqual(mejeStreznik("neskoncna"), [3200, 2400]);
+  assert.deepEqual([OB_MAX, OB_MIN], [OB_MAX_STREZNIK, OB_MIN_STREZNIK]);
+  assert.deepEqual(ZACETNI_OB, [0, 0, 3200, 2400]);
+});
+
+test("cistOb: cela števila na mreži 20, v OB_MAX, vsaj 800 × 800; enako na strežniku", () => {
+  const dobri = [[0, 0, 3200, 2400], [-1600, -800, 4000, 2400], [-16000, -16000, 16000, 16000], [0, 0, 800, 800], [-800, -800, 0, 0]];
+  const slabi = [undefined, null, "0,0,800,800", [0, 0, 800], [0, 0, 800, 800, 0], [0, 0, 810, 800], [0, 0, 800, 800.5], ["0", 0, 800, 800], [-16020, 0, 800, 800], [0, 0, 16020, 800], [0, 0, 780, 800], [0, 0, 800, 780], [800, 0, 0, 800], [0, 0, NaN, 800]];
+  for (const ob of dobri) {
+    assert.deepEqual(cistOb(ob), ob, JSON.stringify(ob));
+    assert.deepEqual(cistObStreznik(ob), ob, JSON.stringify(ob));
+    assert.notEqual(cistOb(ob), ob, "kopija, ne isti seznam");
+  }
+  for (const ob of slabi) {
+    assert.equal(cistOb(ob), null, JSON.stringify(ob));
+    assert.equal(cistObStreznik(ob), null, JSON.stringify(ob));
+  }
+});
+
+test("obseg in obsegVsebine: ob za neskončno tablo (brez veljavnega začetni), sicer [0, 0, W, H]", () => {
+  assert.deepEqual(obseg({ format: "neskoncna", ob: [-800, -400, 4000, 2400] }), [-800, -400, 4000, 2400]);
+  assert.deepEqual(obseg({ format: "neskoncna" }), [0, 0, 3200, 2400]);
+  assert.deepEqual(obseg({ format: "neskoncna", ob: [0, 0, 10, 10] }), [0, 0, 3200, 2400]);
+  assert.deepEqual(obseg({ format: "a5l" }), [0, 0, 800, 560]);
+  assert.deepEqual(obseg({ format: "tabla", ob: [-800, -400, 4000, 2400] }), [0, 0, 3200, 2400], "ob le na neskončni tabli");
+  assert.deepEqual(obseg({}), [0, 0, 800, 1120]);
+  assert.deepEqual(obseg(null), [0, 0, 800, 1120]);
+  // lega vsebine: navadne strani kot doslej do največje strani, tabla svoja, neskončna tabla ob
+  assert.deepEqual(obsegVsebine({ format: "a4" }), [0, 0, 1280, 1120]);
+  assert.deepEqual(obsegVsebine({ format: "tabla" }), [0, 0, 3200, 2400]);
+  assert.deepEqual(obsegVsebine({ format: "neskoncna", ob: [-800, -400, 4000, 2400] }), [-800, -400, 4000, 2400]);
+});
+
+test("kodiraj in dekodiraj z negativnim obsegom: točke v obsegu ostanejo, čez rob se vpnejo na rob + 90", () => {
+  const ob = [-1600, -800, 4000, 2400];
+  const pts = [[-1500, -700, 0.5], [-1500.25, -699.75, 0.6], [3900, 2300, 0.4]];
+  assert.deepEqual(dekodiraj(kodiraj(pts, ob)), pts);
+  // čez rob: vpeto na [x0 - 90, x1 + 90] (strežnik sprejme do 100 čez)
+  assert.deepEqual(dekodiraj(kodiraj([[-5000, -5000, 0.5], [9000, 9000, 0.5]], ob)).map(([x, y]) => [x, y]), [[-1690, -890], [4090, 2490]]);
+  // [W, H] kot doslej (izhodišče 0)
+  assert.deepEqual(dekodiraj(kodiraj([[-500, -500, 0.5]], [800, 1120])).map(([x, y]) => [x, y]), [[-90, -90]]);
+  assert.deepEqual(kodiraj(pts.slice(0, 1), [0, 0, 800, 1120]), kodiraj(pts.slice(0, 1), [800, 1120]));
+  // vZapis in izZapisa s stranjo neskončne table
+  const s = { o: "pero", b: "modra", d: 0, pts };
+  assert.deepEqual(izZapisa(vZapis(s, obsegVsebine({ format: "neskoncna", ob }))).pts, pts);
+});
+
+test("predmet pri negativnih koordinatah: v obsegu ostane (odjemalec in strežnik), sicer ne", () => {
+  const ob = [-1600, -800, 4000, 2400];
+  const racun = { vrsta: "racun", id: "r1", x: -1500, y: -700, v: 20, vnos: "1+1", c: 0 };
+  const oznaka = { vrsta: "oznaka", id: "o1", x: -1500, y: -700, v: 20, vnos: "ponovi", c: 0, ob: [-1550, -750, -1450, -650] };
+  for (const p of [racun, oznaka]) {
+    assert.deepEqual(predmetIzZapisa(p, mejeVsebine("neskoncna"), ob), p);
+    assert.deepEqual(cistPredmet(p, mejeStreznik("neskoncna"), ob), p);
+    // brez obsega (navadna stran) ne
+    assert.equal(predmetIzZapisa(p, mejeVsebine("a4")), null);
+    assert.equal(cistPredmet(p, mejeStreznik("a4")), null);
+  }
+  assert.equal(predmetIzZapisa({ ...racun, x: -1710 }, mejeVsebine("neskoncna"), ob), null);
+  assert.equal(cistPredmet({ ...racun, x: -1710 }, mejeStreznik("neskoncna"), ob), null);
+  // velikost predmeta kot na tabli (ne čez ves obseg)
+  const graf = { vrsta: "graf", id: "g1", x: 0, y: 0, vnos: "x^2", c: 0, w: 3300, h: 400 };
+  assert.equal(predmetIzZapisa(graf, mejeVsebine("neskoncna"), [-16000, -16000, 16000, 16000]), null);
+  assert.equal(cistPredmet(graf, mejeStreznik("neskoncna"), [-16000, -16000, 16000, 16000]), null);
+});
+
+test("rast: ob robu zraste za korak na mreži 20, nikoli se ne skrči, največ do OB_MAX", () => {
+  const ob = [0, 0, 3200, 2400];
+  // daleč od robov: isti ob
+  assert.equal(rast(ob, { x0: 1000, y0: 1000, x1: 1200, y1: 1200 }), ob);
+  // desno in spodaj
+  assert.deepEqual(rast(ob, { x0: 2900, y0: 1000, x1: 3050, y1: 1100 }), [0, 0, 4000, 2400]);
+  assert.deepEqual(rast(ob, { x0: 1000, y0: 2210, x1: 1100, y1: 2250 }), [0, 0, 3200, 3200]);
+  // levo in zgoraj (negativno)
+  assert.deepEqual(rast(ob, { x0: 150, y0: 199, x1: 300, y1: 300 }), [-800, -800, 3200, 2400]);
+  // meja rob: točno 200 od roba ne raste
+  assert.equal(rast(ob, { x0: 200, y0: 200, x1: 3000, y1: 2200 }), ob);
+  // okvir daleč čez rob (prilepljeno): do okvirja z robom, na mreži 20
+  assert.deepEqual(rast(ob, { x0: 1000, y0: 1000, x1: 5010, y1: 1200 }), [0, 0, 5220, 2400]);
+  assert.deepEqual(rast(ob, { x0: -3005, y0: 1000, x1: 1000, y1: 1200 }), [-3220, 0, 3200, 2400]);
+  // svoj korak in rob
+  assert.deepEqual(rast(ob, { x0: 1000, y0: 1000, x1: 3150, y1: 1200 }, { rob: 100, korak: 400 }), [0, 0, 3600, 2400]);
+  // vse na mreži 20 in v OB_MAX
+  for (const r of [rast(ob, { x0: -7.5, y0: -13, x1: 3199.9, y1: 2391 }), rast([-15600, -15600, 15600, 15600], { x0: -15590, y0: -15590, x1: 15590, y1: 15590 })]) {
+    assert.ok(r.every((v) => Number.isInteger(v) && v % 20 === 0 && Math.abs(v) <= OB_MAX), JSON.stringify(r));
+    assert.deepEqual(cistOb(r), r);
+  }
+  assert.deepEqual(rast([-15600, -15600, 15600, 15600], { x0: -15590, y0: -15590, x1: 15590, y1: 15590 }), [-16000, -16000, 16000, 16000]);
+  // na meji: ne raste več (isti ob), drug rob pa še
+  const naMeji = [-16000, 0, 16000, 2400];
+  assert.deepEqual(rast(naMeji, { x0: -15999, y0: 1000, x1: 15999, y1: 2300 }), [-16000, 0, 16000, 3200]);
+  assert.equal(rast(naMeji, { x0: -15999, y0: 1000, x1: 15999, y1: 1100 }), naMeji);
+  assert.deepEqual(rast(ob, { x0: 1000, y0: 1000, x1: 3150, y1: 1200 }, { max: 3600 }), [0, 0, 3600, 2400]);
+  // nikoli manjši: okvir znotraj večjega obsega ga ne skrči
+  const velik = [-4000, -4000, 8000, 8000];
+  assert.equal(rast(velik, { x0: 0, y0: 0, x1: 100, y1: 100 }), velik);
+  const r = rast(velik, { x0: 7900, y0: 0, x1: 7950, y1: 100 });
+  assert.ok(r.every((v, i) => (i < 2 ? v <= velik[i] : v >= velik[i])), JSON.stringify(r));
+});
+
+test("pf kopije na napravi: neskončna tabla zahteva 3, tabla 2, druge velikosti 1, A4 nič", () => {
+  assert.equal(PF, 3);
+  assert.equal(potrebenPf("neskoncna"), 3);
+  assert.equal(potrebenPf("tabla"), 2);
+  assert.equal(potrebenPf("a5l"), 1);
+  assert.equal(potrebenPf("a4"), 0);
+  assert.equal(potrebenPf(undefined), 0);
+  // kopija starejše aplikacije (pf 2) na neskončni tabli gre v spor, na tabli in drugih ne
+  assert.ok(2 < potrebenPf("neskoncna"));
+  assert.ok(2 >= potrebenPf("tabla") && 2 >= potrebenPf("siroka"));
+});

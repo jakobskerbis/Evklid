@@ -256,3 +256,28 @@ test("pred odjavo (AUDIT-179): sprememba v zamiku in stran brez povezave gresta 
   streznik([[200, { razlicica: 2 }]]);
   assert.equal((await posljiPredOdjavo(2000)).ostale, 0);
 });
+
+test("neskončna tabla (načrt, korak 1): zapis pošlje pf: 3 in obseg ob, negativne koordinate ostanejo; drugje brez ob", async () => {
+  const klici = streznik([[200, { razlicica: 2 }]]);
+  const { s, zadnje } = shramba();
+  const ob = [-1600, -800, 4000, 2400];
+  const st = { id: 300, format: "neskoncna", ob, razlicica: 1, poteze: [{ o: "pero", b: "modra", d: 0, pts: [[-1500, -700, 0.5], [-1490, -690, 0.5]] }], predmeti: [{ vrsta: "racun", id: "r1", x: -1500, y: -700, v: 20, vnos: "1+1", c: 0 }] };
+  await s.shraniZdaj(1, st);
+  assert.equal(zadnje(), "saved");
+  const v = klici.at(-1).body.vsebina;
+  assert.equal(v.pf, 3);
+  assert.deepEqual(v.ob, ob);
+  assert.deepEqual(v.poteze[0].t.slice(0, 2), [-6000, -2800]);
+  assert.deepEqual([v.predmeti[0].x, v.predmeti[0].y], [-1500, -700]);
+  // brez ob na strani: začetni obseg
+  await s.shraniZdaj(1, { ...st, id: 301, ob: undefined, poteze: [], predmeti: [] });
+  assert.deepEqual(klici.at(-1).body.vsebina.ob, [0, 0, 3200, 2400]);
+  // druge strani: pf 3, brez ob, meje kot doslej (vpeto na rob največje strani)
+  await s.shraniZdaj(1, { ...st, id: 302, format: undefined });
+  const a4 = klici.at(-1).body.vsebina;
+  assert.equal(a4.pf, 3);
+  assert.equal(a4.ob, undefined);
+  assert.deepEqual(a4.poteze[0].t.slice(0, 2), [-360, -360]);
+  assert.deepEqual(a4.predmeti, [], "predmet čez rob navadne strani se ne pošlje");
+  s.zapri();
+});

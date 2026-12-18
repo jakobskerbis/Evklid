@@ -9,15 +9,55 @@ export const STRAN_H = 1120;
 // Velikost in lega strani (funkcija 30; strežnik: server/zvezek.js FORMATI): [širina, višina] v točkah strani.
 // A4 pokončno (privzeto, vse starejše strani), A4 ležeče, A5 (polovica A4 na isti merili, na celih kvadratkih), široka 16 : 10,
 // tabla (ideja 44): velika ležeča ploskev 4 : 3 za miselne vzorce in skice (≈ 8,5 strani A4).
-export const FORMATI = Object.freeze({ a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800], tabla: [3200, 2400] });
+// neskončna tabla (načrt neskoncna-tabla-nacrt.md): [W, H] je le začetni obseg (stara koda, ki pokliče mereStrani, dobi
+// smiselno vrednost); pravi obseg je v vsebini strani (ob, glej obseg).
+export const FORMATI = Object.freeze({ a4: [800, 1120], a4l: [1120, 800], a5: [560, 800], a5l: [800, 560], siroka: [1280, 800], tabla: [3200, 2400], neskoncna: [3200, 2400] });
 export const jeTabla = (s) => s?.format === "tabla";
-export const IMENA_FORMATOV = Object.keys(FORMATI);
-// meje vsebine (kot server/zvezek.js mejeVsebine): največja stran brez table; tabla ima svoje
-export const MAX_W = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").map(([, f]) => f[0]));
-export const MAX_H = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").map(([, f]) => f[1]));
-export const mejeVsebine = (format) => (format === "tabla" ? FORMATI.tabla : [MAX_W, MAX_H]);
+export const jeNeskoncna = (s) => s?.format === "neskoncna";
+// Velikosti v izbiri; neskončne table še ni (pride s stikalom v naslednjem koraku načrta).
+export const IMENA_FORMATOV = Object.keys(FORMATI).filter((f) => f !== "neskoncna");
+// meje vsebine (kot server/zvezek.js mejeVsebine): največja stran brez obeh tabel; tabla ima svoje, neskončna tabla
+// enake kot tabla za velikost predmetov (lega je v obsegu ob, glej obsegVsebine)
+const VELIKI = ["tabla", "neskoncna"];
+export const MAX_W = Math.max(...Object.entries(FORMATI).filter(([f]) => !VELIKI.includes(f)).map(([, f]) => f[0]));
+export const MAX_H = Math.max(...Object.entries(FORMATI).filter(([f]) => !VELIKI.includes(f)).map(([, f]) => f[1]));
+export const mejeVsebine = (format) => (VELIKI.includes(format) ? FORMATI[format] : [MAX_W, MAX_H]);
 // [W, H] strani (neznan format iz novejše aplikacije ali brez strani: A4 pokončno)
 export const mereStrani = (s) => (Object.hasOwn(FORMATI, s?.format) ? FORMATI[s.format] : FORMATI.a4);
+
+// Obseg neskončne table (kot server/zvezek.js cistOb): ob = [x0, y0, x1, y1] v točkah strani, cela števila na mreži
+// KARO (20), |koordinata| ≤ OB_MAX, vsaj OB_MIN × OB_MIN (800 × 800: manj kot A4 ležeče ni smiselno, tabla se tako ali
+// tako ne krči in začne pri 3200 × 2400). Negativne koordinate so dovoljene (mreža je pripeta na 0).
+export const KARO = 20;
+export const OB_MAX = 16000;
+export const OB_MIN = 800;
+export const ZACETNI_OB = Object.freeze([0, 0, ...FORMATI.neskoncna]);
+export const cistOb = (ob) =>
+  Array.isArray(ob) && ob.length === 4 && ob.every((v) => Number.isInteger(v) && Math.abs(v) <= OB_MAX && v % KARO === 0) && ob[2] - ob[0] >= OB_MIN && ob[3] - ob[1] >= OB_MIN ? ob.slice() : null;
+// Obseg strani [x0, y0, x1, y1]: neskončna tabla ima svoj ob (brez veljavnega začetnega), druge [0, 0, W, H].
+export const obseg = (s) => (jeNeskoncna(s) ? cistOb(s.ob) || ZACETNI_OB.slice() : [0, 0, ...mereStrani(s)]);
+// Meje lege vsebine (poteze, predmeti) za zapis: neskončna tabla obseg, druge [0, 0, mejeVsebine] (kot strežnik).
+// s: stran ali { format, ob } (vsebina s strežnika ali naprave).
+export const obsegVsebine = (s) => (jeNeskoncna(s) ? obseg(s) : [0, 0, ...mejeVsebine(s?.format)]);
+// pf, ki ga mora imeti zapis strani (kopija na napravi, strežnik: PUT), da ga stran sprejme: 1 velikost strani
+// (funkcija 30), 2 tabla (ideja 44), 3 neskončna tabla. Novejši pf pozna vse starejše.
+export const PF = 3;
+export const potrebenPf = (format) => (format === "neskoncna" ? 3 : format === "tabla" ? 2 : format && format !== "a4" ? 1 : 0);
+// Rast neskončne table (načrt, priloga E): ko je okvir { x0, y0, x1, y1 } (poteza, izbor, predmet) bližje robu obsega
+// kot rob, se ta stran obsega razširi za korak (vsaj do okvirja z robom), na mreži KARO in največ do ±max. Obseg se
+// nikoli ne skrči; brez spremembe vrne isti ob.
+export function rast(ob, okvir, { rob = 200, korak = 800, max = OB_MAX } = {}) {
+  const [x0, y0, x1, y1] = ob;
+  const dol = (v) => Math.max(-max, Math.floor(v / KARO) * KARO || 0); // || 0: brez -0
+  const gor = (v) => Math.min(max, Math.ceil(v / KARO) * KARO || 0);
+  const n = [
+    okvir.x0 < x0 + rob ? Math.min(x0, dol(Math.min(x0 - korak, okvir.x0 - rob))) : x0,
+    okvir.y0 < y0 + rob ? Math.min(y0, dol(Math.min(y0 - korak, okvir.y0 - rob))) : y0,
+    okvir.x1 > x1 - rob ? Math.max(x1, gor(Math.max(x1 + korak, okvir.x1 + rob))) : x1,
+    okvir.y1 > y1 - rob ? Math.max(y1, gor(Math.max(y1 + korak, okvir.y1 + rob))) : y1,
+  ];
+  return n.every((v, i) => v === ob[i]) ? ob : n;
+}
 export const PERO_BARVE = {
   modra: "#23408E",
   grafit: "#3A3D42",
@@ -69,14 +109,17 @@ export function razdeli(s, n = MAX_TOCK - 100) {
   return deli;
 }
 
-// meje: [W, H] vsebine strani (mejeVsebine; tabla je večja), privzeto največja navadna stran
-export function kodiraj(pts, [MAX_W, MAX_H] = mejeVsebine()) {
+// meje: [W, H] vsebine strani (mejeVsebine; tabla je večja) ali [x0, y0, x1, y1] (obsegVsebine; neskončna tabla ima
+// lahko negativno izhodišče), privzeto največja navadna stran
+const kotObseg = (m) => (m.length === 4 ? m : [0, 0, m[0], m[1]]);
+export function kodiraj(pts, meje = mejeVsebine()) {
+  const [X0, Y0, X1, Y1] = kotObseg(meje);
   const t = [];
   let px = 0, py = 0, pp = 0;
   pts.forEach(([x, y, p], i) => {
     // Na strani z robom (strežnik zavrne prvo točko daleč zunaj strani).
-    x = Math.max(-90, Math.min(MAX_W + 90, x));
-    y = Math.max(-90, Math.min(MAX_H + 90, y));
+    x = Math.max(X0 - 90, Math.min(X1 + 90, x));
+    y = Math.max(Y0 - 90, Math.min(Y1 + 90, y));
     const X = Math.round(x * 4), Y = Math.round(y * 4), P = Math.round(Math.max(0, Math.min(1, p ?? 0.5)) * 100);
     if (i === 0) t.push(X, Y, P);
     else t.push(X - px, Y - py, P - pp);
@@ -107,7 +150,7 @@ const vrstaZ = (s) => (cistaVrsta(s.o, s.k) ? { k: s.k } : {});
 export const zapolnljiva = (s) => s.o === "pero" && !!s.r && s.pts?.length >= 4 && Math.hypot(s.pts[0][0] - s.pts.at(-1)[0], s.pts[0][1] - s.pts.at(-1)[1]) <= 1;
 export const POLNILO_ALFA = 0.22;
 const polniloZ = (s) => (s.f === 1 && s.o === "pero" && s.r ? { f: 1 } : {});
-// meje (neobvezno, mejeVsebine(format)): ne indeks iz .map(vZapis), zato preverjeno
+// meje (neobvezno, mejeVsebine(format) ali obsegVsebine(stran)): ne indeks iz .map(vZapis), zato preverjeno
 export const vZapis = (s, meje) => ({ o: s.o, b: s.b, d: s.d, ...sirinaZ(s), ...vrstaZ(s), ...(s.r ? { r: 1 } : {}), ...polniloZ(s), t: kodiraj(s.pts, Array.isArray(meje) ? meje : mejeVsebine()) });
 export const izZapisa = (z) => ({ o: z.o, b: z.b, d: z.d, ...sirinaZ(z), ...vrstaZ(z), ...(z.r ? { r: 1 } : {}), ...polniloZ(z), pts: dekodiraj(z.t) });
 

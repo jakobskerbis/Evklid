@@ -15,7 +15,7 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, IMENA_FORMATOV, MAX_POTEZ, mejeVsebine } from "./poteza.js";
+import { izZapisa, mereStrani, IMENA_FORMATOV, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, potrebenPf } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
@@ -172,8 +172,9 @@ async function knjiznica() {
   D.box().querySelector("h1")?.focus({ preventScroll: true });
 }
 
-const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format))).filter(Boolean) : []);
-const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
+// v: vsebina s strežnika ali naprave (neskončna tabla ima v njej obseg ob, predmeti so lahko pri negativnih koordinatah)
+const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format), obsegVsebine({ format, ob: v.ob }))).filter(Boolean) : []);
+const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), ...(s.format === "neskoncna" ? { ob: obseg({ format: s.format, ob: s.vsebina?.ob }) } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
 // Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
 const vejica = () => {
   try {
@@ -412,10 +413,13 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const l = lokalno[st.id];
     if (!l) continue;
     // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
-    // Kopija starejše aplikacije, ki formata strani ne pozna (pf: tabla 2, druge velikosti 1), je obrezana na A4 meje:
-    // ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer obrezala tablo).
-    const pozna = (l.vsebina?.pf || 0) >= (st.format === "tabla" ? 2 : st.format && st.format !== "a4" ? 1 : 0);
+    // Kopija starejše aplikacije, ki formata strani ne pozna (pf: neskončna tabla 3, tabla 2, druge velikosti 1), je
+    // obrezana na A4 meje: ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer
+    // obrezala tablo).
+    const pozna = (l.vsebina?.pf || 0) >= potrebenPf(st.format);
     if (l.razlicica === st.razlicica && pozna) {
+      // neskončna tabla: obseg s kopije (ista različica: kopija je novejša; neveljaven ostane strežnikov)
+      if (st.format === "neskoncna" && cistOb(l.vsebina.ob)) st.ob = cistOb(l.vsebina.ob);
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.predmeti = predmetiIz(l.vsebina, st.format);
       // jeziček s kopije na napravi (zapis s pj: 1 pozna jezičke: brez jz pomeni odstranjen)
@@ -1141,10 +1145,12 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).
   // format: velikost nove strani (funkcija 30); brez: kot stran i
-  async function novaStranZa(i, poteze = [], predmeti = [], predloga = naslednjiPapir(strani[i]?.predloga), format) {
+  // ob: obseg neskončne table (spor: kopija obdrži svojega, sicer bi strežnik vsebino zunaj začetnega zavrnil)
+  async function novaStranZa(i, poteze = [], predmeti = [], predloga = naslednjiPapir(strani[i]?.predloga), format, ob) {
     const za = strani[i];
     const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga, format });
     const st = { ...stranIzStreznika(stran), poteze, predmeti };
+    if (st.format === "neskoncna" && cistOb(ob)) st.ob = cistOb(ob);
     pogon.dodajStran(st, i + 1);
     izrisiSlicice();
     steviloPotez();
@@ -1267,7 +1273,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       const i = strani.indexOf(st);
       if (i < 0) return false;
       // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
-      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina, strani[i]?.format), strani[i]?.predloga); // isti papir kot zapis
+      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina, strani[i]?.format), strani[i]?.predloga, undefined, vsebina.ob); // isti papir kot zapis
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
       if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));
