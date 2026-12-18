@@ -34,7 +34,7 @@ test("47. pregled: prave napake ostanejo (splošno vprašanje, napačen korak, v
   assert.equal(vrsta(await kasneje("Izračunaj (2 + 3i)(1 - i)", "2 - 2i + 3i - 3i^2 = 2 + i - 3 = -1 + i", "Zmnoži vsak člen z vsakim.")), "napacno");
   assert.equal(vrsta(await kasneje("Poenostavi (2a - 3)^2 - (a + 1)(a - 1)", "4a^2 - 9", "Začni s kvadratom binoma. Koliko je $(2a - 3)^2$?")), "napacno");
   assert.equal(vrsta(await kasneje("Odvajaj f(x) = (3x^2 - 1)^4", "f'(x) = 4(3x^2 - 1)^3", "Uporabi pravilo za odvod sestavljene funkcije. Kaj dobiš?")), "napacno");
-  assert.equal(vrsta(await kasneje("Izračunaj ∫ x^3 dx", "3x^2 + C", "Katero pravilo za integral potence poznaš?")), "napacno");
+  assert.equal(vrsta(await kasneje("Izračunaj ∫ x^4 dx", "4x^3 + C", "Katero pravilo za integral potence poznaš?")), "napacno");
   assert.equal(vrsta(await kasneje("Izračunaj 3/4 + 1/6.", "3/4 + 1/6 = 4/10")), "napacno");
 });
 

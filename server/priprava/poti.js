@@ -10,8 +10,8 @@ import { danIzbrisa } from "./ciscenje.js";
 import { uvoziVNiti, preberiVir, NapakaUvoza } from "./uvoz.js";
 import { shraniIzseke, razrezi, VRSTE, izbrisiPostavkeVira } from "./izseki.js";
 import { zemljevid } from "./teme.js";
-import { sestaviNacrt, ocenaTeme, OPRAVLJENO_NALOG } from "./nacrt.js";
-import { STANJE_OCENE, LIST } from "../napredek/progress.js";
+import { sestaviNacrt, OPRAVLJENO_NALOG } from "./nacrt.js";
+import { ocenaPovezanihTem, LIST } from "../napredek/progress.js";
 import { rateLimiter } from "../napredek/vaja-iz-lista.js";
 import { razloziTemo, preveriRazlago, izberiIzseke, rezervaRazlage, odtisIzsekov, sporociloRazlage } from "./postavke.js";
 import { lokalnaVrsta } from "../instruktor/nujno.js";
@@ -672,7 +672,6 @@ export function mountPriprave(app, store, { loadStudent, now = () => Date.now(),
     const ids = z.obseg ? z.obseg.map((t) => t.id) : z.teme.map((t) => t.id);
     const danes = nowParts(new Date(now())).date;
     const zdaj = sqlCas(now());
-    const stanje = db.prepare(STANJE_OCENE);
     const naloge = db.prepare(
       "SELECT created_at FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL AND mode IN ('practice','review','list') ORDER BY id DESC LIMIT 20",
     );
@@ -684,10 +683,13 @@ export function mountPriprave(app, store, { loadStudent, now = () => Date.now(),
       let ponovitev = null;
       let zadnjic = null;
       let danesNalog = 0;
-      for (const x of vse) {
-        const st = stanje.get(s.id, x);
-        const o = ocenaTeme(st, zdaj);
+      // Tema in njene osnovne teme (NAR-OS-6/… ↔ FIZ-OS-8/…, izpitne in regijske teme) skupaj kot pri pripravljenosti na
+      // izpit (AUDIT-245): zgrešena ponovitev na eni ostane vidna, dokler je ne počisti novejša samostojna rešitev na kateri
+      // koli od njih.
+      for (const { state: st, score: o } of ocenaPovezanihTem(db, s.id, vse, zdaj).teme) {
         if (o > ocena || (o === ocena && o >= 1 && !ponovitev)) (ocena = o), (ponovitev = o >= 1 ? danLj(st?.review_due) : null);
+      }
+      for (const x of vse) {
         for (const r of naloge.all(s.id, x)) {
           const d = danLj(r.created_at);
           if (!zadnjic || d > zadnjic) zadnjic = d;

@@ -1,6 +1,7 @@
 // Računska jedra dodatnih orodij: statistika, enačbe, matrike, kompleksna števila, številski sistemi,
 // molska masa. Brez DOM (preizkusi v test/tools.test.js).
 import { parse, MathError } from "./math.js";
+import { ratNum, xfNum, xfUlomek, xfKvadratna } from "./tocne-resitve.js"; // AUDIT-190: točne ničle linearnih in kvadratnih faktorjev
 import { tocenUlomek } from "./tocni-eksponent.js";
 
 // ---------- branje števil ----------
@@ -303,9 +304,9 @@ const primB = (p) => {
 // ⌊√n⌋ za n ≥ 0 (Newton v BigInt)
 const bSqrt = (n) => {
   if (n < 2n) return n;
-  let x = BigInt(Math.floor(Math.sqrt(Number(n))));
-  while (x * x > n) x = (x + n / x) / 2n;
-  while ((x + 1n) * (x + 1n) <= n) x++;
+  // začetek nad √n iz bitne dolžine, nato Newton navzdol (Math.sqrt pri n ~ 10¹²⁰ odstopa za ~10⁴⁴: korakanje po 1)
+  let x = 1n << BigInt((n.toString(2).length >> 1) + 1);
+  for (let y = (x + n / x) >> 1n; y < x; y = (x + n / x) >> 1n) x = y;
   return x;
 };
 const derivB = (p) => (p.length < 2 ? [0n] : p.slice(1).map((x, i) => x * BigInt(i + 1)));
@@ -529,7 +530,7 @@ function pairUp(found) {
     if (isReal) real.push({ ...r, z: [r.z[0], 0] });
     else (r.z[1] > 0 ? upper : lower).push(r);
   }
-  const out = real.map((r) => ({ re: r.z[0], im: 0, m: r.m, exact: !!r.exact, ...(r.unc ? { unc: true } : {}) }));
+  const out = real.map((r) => ({ re: r.z[0], im: 0, m: r.m, exact: !!r.exact, ...(r.unc ? { unc: true } : {}), ...(r.xf ? { xf: r.xf } : {}) }));
   for (const u of upper) {
     let best = -1;
     lower.forEach((l, i) => {
@@ -562,7 +563,7 @@ function solveSquarefree(t, k, found, depth = 0) {
   if (t.length === 2) {
     const [c0, c1] = t;
     const g = bGcd(c0, c1) || 1n;
-    found.push({ z: [Number(-c0 / g) / Number(c1 / g), 0], m: k, exact: true });
+    found.push({ z: [ratNum(-c0, c1), 0], m: k, exact: true, xf: xfUlomek(-c0, c1) }); // AUDIT-190: točno p/q
     return;
   }
   if (t.length === 3) {
@@ -574,7 +575,7 @@ function solveSquarefree(t, k, found, depth = 0) {
     if (D >= 0n && sq * sq === D) {
       for (const num of [-b1 - sq, -b1 + sq]) {
         const g = bGcd(num, 2n * a2) || 1n;
-        found.push({ z: [Number(num / g) / Number((2n * a2) / g), 0], m: k, exact: true });
+        found.push({ z: [ratNum(num, 2n * a2), 0], m: k, exact: true, xf: xfUlomek(num, 2n * a2) });
       }
     } else {
       const r = Math.sqrt(Number(bAbs(D))) / Math.abs(den);
@@ -582,7 +583,7 @@ function solveSquarefree(t, k, found, depth = 0) {
       if (D > 0n) {
         // stabilno: večja po absolutni vrednosti iz vsote, manjša iz produkta c/a
         const big = re + Math.sign(re || 1) * r;
-        found.push({ z: [big, 0], m: k }, { z: [Number(c0) / Number(a2) / big, 0], m: k });
+        for (const s of [-1, 1]) { const xf = xfKvadratna(a2, b1, c0, s); found.push({ z: [xfNum(xf), 0], m: k, xf }); }
       } else {
         // D < 0 točno: kompleksni; če je |D| popoln kvadrat, sta realni in imaginarni del točna ulomka (1 ± 10⁻¹⁰ i)
         const qex = sq * sq === bAbs(D);
@@ -603,7 +604,7 @@ function solveSquarefree(t, k, found, depth = 0) {
       // vsako racionalno ničlo le enkrat (Newton iz gruče bližnjih ničel lahko zdrsne k isti realni ničli)
       if (f && rootB(t, f.p, f.q) && !got.some((g) => g.p * f.q === f.p * g.q)) {
         got.push(f);
-        found.push({ z: [Number(f.p) / Number(f.q), 0], m: k, exact: true });
+        found.push({ z: [Number(f.p) / Number(f.q), 0], m: k, exact: true, xf: xfUlomek(f.p, f.q) });
         q = divB(q, [-f.p, f.q]);
         continue;
       }
@@ -937,7 +938,7 @@ function rationalRoots(P, c) {
         rest = primB(pdivB(rest, [-p, q])[0]);
         m++;
       }
-      if (m) found.push({ re: Number(p) / Number(q), im: 0, m, exact: true });
+      if (m) found.push({ re: ratNum(p, q), im: 0, m, exact: true, xf: xfUlomek(p, q) });
     }
   }
   return { found, rest };
@@ -995,6 +996,7 @@ export function polyRootsSym(factors) {
     for (const r of part) {
       // ničla faktorja s π ni ulomek (ulomek je le ničla vstavitve π ≈ 32 mest): realna, a ne točna
       if (sym && r.exact) found.push({ z: r.z, m: r.m, real: true });
+      else if (sym) { const { xf, ...rest } = r; found.push(rest); }
       else found.push(r);
     }
   }

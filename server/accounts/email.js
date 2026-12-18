@@ -175,14 +175,17 @@ export function paymentFailedEmail(appUrl, graceDays) {
 }
 
 // 7 dni pred koncem aktivacijske kode.
+// AUDIT-204: blagajna prenese preostanek kode v Stripe le pri več kot 49 urah (plans.js carriesToStripe), zato
+// obljuba o kasnejšem prvem plačilu velja le za izbiro vsaj tri dni pred koncem; e-pošta gre lahko tudi pozneje.
+const PROMO_FIRST_CHARGE = "Če jo izberete vsaj tri dni pred koncem kode, bo prvo plačilo šele, ko se koda izteče.";
 export function promoEndingEmail(untilText, appUrl) {
   return {
     subject: "Evklid: brezplačni dostop se kmalu konča",
     html: layout(
       "Brezplačni dostop se kmalu konča",
-      `<p>Poln dostop z aktivacijsko kodo velja do ${esc(untilText)}. Potem profili preidejo na brezplačni paket, napredek pa ostane.</p><p>Če želite nadaljevati brez omejitev, izberite naročnino v zavihku Račun. Prvo plačilo bo šele po koncu kode.</p>${button(appUrl, "Odpri Evklid")}`,
+      `<p>Poln dostop z aktivacijsko kodo velja do ${esc(untilText)}. Potem profili preidejo na brezplačni paket, napredek pa ostane.</p><p>Če želite nadaljevati brez omejitev, izberite naročnino v zavihku Račun. ${PROMO_FIRST_CHARGE}</p>${button(appUrl, "Odpri Evklid")}`,
     ),
-    text: `Poln dostop z aktivacijsko kodo za Evklid velja do ${untilText}. Naročnino lahko izberete v zavihku Račun: ${appUrl}`,
+    text: `Poln dostop z aktivacijsko kodo za Evklid velja do ${untilText}. Naročnino lahko izberete v zavihku Račun. ${PROMO_FIRST_CHARGE} ${appUrl}`,
   };
 }
 

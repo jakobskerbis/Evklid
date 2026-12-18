@@ -92,7 +92,7 @@ function shuffle(a) {
   return b;
 }
 
-// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness), načrt priprave na test (priprava/nacrt.js) in
+// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness), načrt priprave na test (priprava/poti.js prek ocenaPovezanihTem) in
 // pregled znanja (znanje.js): obvladana 1 (za ponovitev 0,8), v učenju 0,2–0,6 po stopnji, nova 0. Šteje izkazano znanje
 // (»pripravljenost mora temeljiti na dejansko izkazanem znanju«): tema, ki jo je učenec samo označil kot obvladano (»To
 // temo že znam«, source manual), šteje 0,4, dokler je ne potrdi z nalogami po oznaki (manual_proven); obvladana tema, ki
@@ -113,16 +113,57 @@ export function topicScore(s, now) {
 // - review_failed: obstaja zgrešena ponovitev po obvladanju, po kateri ni nobene samostojne rešitve teme (pravilno v
 //   prvem poskusu brez namiga in brez pomoči inštruktorja, AUDIT-189);
 // - manual_proven: po ročni oznaki vsaj reviewPerTopic pravilnih ponovitev ali masteryCorrect pravilnih nalog.
-const PO_OBVLADANJU = "u.student_id = ts.student_id AND u.topic_id = ts.topic_id AND u.created_at >= ts.mastered_at AND u.mode IN ('practice','review','list')";
+// Pri starejših nalogah sta na voljo čas prvega odgovora oziroma le čas izdaje.
+const answerTime = (alias) => `COALESCE(${alias}.answered_at, ${alias}.created_at)`;
+const answerKey = (alias) => `(${answerTime(alias)} || printf('|%019d', COALESCE(${alias}.answer_order, ${alias}.id)))`;
+const PO_OBVLADANJU = `u.student_id = ts.student_id AND u.topic_id = ts.topic_id AND ${answerTime('u')} >= ts.mastered_at AND u.mode IN ('practice','review','list')`;
 export const STANJE_OCENE = `SELECT ts.status, ts.level, ts.review_due, ts.source, ts.mastered_at,
   CASE WHEN ts.status = 'mastered' AND ts.mastered_at IS NOT NULL THEN EXISTS (
     SELECT 1 FROM tasks u WHERE ${PO_OBVLADANJU} AND u.mode = 'review' AND u.first_try_correct = 0
-      AND NOT EXISTS (SELECT 1 FROM tasks v WHERE v.student_id = u.student_id AND v.topic_id = u.topic_id AND v.id > u.id
+      AND NOT EXISTS (SELECT 1 FROM tasks v WHERE v.student_id = u.student_id AND v.topic_id = u.topic_id AND ${answerKey("v")} > ${answerKey("u")}
         AND v.mode IN ('practice','review','list') AND v.first_try_correct = 1 AND v.hint_used = 0)) END AS review_failed,
   CASE WHEN ts.status = 'mastered' AND ts.source = 'manual' AND ts.mastered_at IS NOT NULL THEN (
     SELECT SUM(u.mode = 'review') >= ${RULES.reviewPerTopic} OR COUNT(*) >= ${RULES.masteryCorrect}
     FROM tasks u WHERE ${PO_OBVLADANJU} AND u.first_try_correct = 1) END AS manual_proven
   FROM topic_state ts WHERE ts.student_id = ? AND ts.topic_id = ?`;
+
+// Ocena povezanih tem (izpitna tema in njene osnovne teme na Učni poti, ids[0] je izpitna ali tema načrta), ena za
+// pripravljenost na izpit (examReadiness) in načrt priprave na test (priprava/poti.js), AUDIT-189/AUDIT-245: povezane teme
+// predstavljajo isto znanje, zato velja najboljša ocena, a z enim skupnim review_failed. Zgrešena ponovitev na kateri koli
+// povezani temi ostane vidna, dokler je ne počisti novejša samostojna rešitev (prvi poskus pravilen, brez namiga) na kateri
+// koli povezani temi; starejša osvojitev druge poti je ne skrije. Vrne score (0–1), teme ({ id, state, score } po vrsti ids,
+// state je vrstica STANJE_OCENE ali null), tried in wrong (odgovorjene naloge vseh načinov in napačni prvi poskusi).
+const POVEZANE = new WeakMap();
+export function ocenaPovezanihTem(db, studentId, ids, now) {
+  let q = POVEZANE.get(db);
+  if (!q) {
+    q = {
+      state: db.prepare(STANJE_OCENE),
+      tries: db.prepare(`SELECT COUNT(*) AS n, SUM(first_try_correct = 0) AS wrong,
+        MAX(CASE WHEN mode = 'review' AND first_try_correct = 0 THEN ${answerKey("tasks")} END) AS failed,
+        MAX(CASE WHEN mode IN ('practice','review','list') AND first_try_correct = 1 AND hint_used = 0 THEN ${answerKey("tasks")} END) AS passed
+        FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL`),
+    };
+    POVEZANE.set(db, q);
+  }
+  const teme = [];
+  let lastFailure = "";
+  let lastSuccess = "";
+  let tried = 0;
+  let wrong = 0;
+  for (const id of ids) {
+    const state = q.state.get(studentId, id) || null;
+    const r = q.tries.get(studentId, id);
+    teme.push({ id, state });
+    if (state?.review_failed && r.failed > lastFailure) lastFailure = r.failed;
+    if (r.passed > lastSuccess) lastSuccess = r.passed;
+    tried += r.n || 0;
+    wrong += r.wrong || 0;
+  }
+  const reviewFailed = lastFailure > lastSuccess;
+  for (const t of teme) t.score = t.state ? topicScore({ ...t.state, review_failed: reviewFailed }, now) : 0;
+  return { score: Math.max(0, ...teme.map((t) => t.score)), teme, tried, wrong };
+}
 
 export class Progress {
   constructor(store) {
@@ -761,24 +802,13 @@ export class Progress {
     const path = getPath(pathKey);
     const forRaven = ravenKeeps(raven);
     const now = nowSql();
-    const stateOf = this.db.prepare(STANJE_OCENE);
-    const tries = this.db.prepare("SELECT COUNT(*) AS n, SUM(CASE WHEN first_try_correct = 0 THEN 1 ELSE 0 END) AS wrong FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL");
     const ui = this.uiLang(studentId);
-    const scoreOf = (s) => topicScore(s, now);
     const topics = [];
     path.units.forEach((u, ui0) =>
       u.topics.forEach((t0, ti) => {
         if (!forRaven(t0) || !hasGenerator(t0.id)) return;
         const ids = [t0.id, ...(t0.base || [])];
-        let score = 0;
-        let n = 0;
-        let wrong = 0;
-        for (const id of ids) {
-          score = Math.max(score, scoreOf(stateOf.get(studentId, id)));
-          const r = tries.get(studentId, id);
-          n += r.n || 0;
-          wrong += r.wrong || 0;
-        }
+        const { score, tried: n, wrong } = ocenaPovezanihTem(this.db, studentId, ids, now);
         const t = localTopic(t0, ui);
         topics.push({ id: t0.id, ids, name: t.name, unit: localUnitTitle(u, ui), score, tried: n, wrongRate: n ? wrong / n : 0, order: ui0 * 1000 + ti });
       }),
@@ -1099,10 +1129,16 @@ export class Progress {
     this.db
       .prepare(
         `UPDATE tasks SET attempts = ?, solved = ?, last_answer = ?, first_try_correct = COALESCE(first_try_correct, ?),
-         answered_at = CASE WHEN ? THEN COALESCE(answered_at, datetime('now')) ELSE answered_at END WHERE id = ?`,
+         answered_at = CASE WHEN ? THEN COALESCE(answered_at, datetime('now')) ELSE answered_at END,
+         answer_order = CASE WHEN ? THEN MAX((SELECT MAX(id) FROM tasks),
+           1 + COALESCE((SELECT MAX(answer_order) FROM tasks WHERE answer_order IS NOT NULL), 0)) ELSE answer_order END WHERE id = ?`,
       )
       // Čas prvega odgovora (N-09) samo ob prvem odgovoru: naloga, začeta pred to različico, ga ne dobi ob drugem.
-      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, taskId);
+      // answer_order (red prvih odgovorov, ključ answerKey pri review_failed) je ≥ MAX(id): naloge brez answer_order
+      // (odgovorjene pred to različico) se razvrščajo po id, zato mora biti nova rešitev za vsemi, tudi če je bila naloga
+      // izdana prej (nižji id) kot katera od starih; sicer bi se lahko uvrstila pred starejšo zgrešeno ponovitev in je ne
+      // bi počistila. +1 nad MAX(answer_order) ohrani red med novimi odgovori (dve nalogi, odprti hkrati).
+      .run(attempts, correct ? 1 : 0, String(input).slice(0, 200), firstTry ? (correct ? 1 : 0) : null, firstTry ? 1 : 0, firstTry ? 1 : 0, taskId);
 
     const topic = getTopic(row.topic_id);
     // Analitika za šibke točke (enako kot META iz klepeta); test predznanja ne šteje,

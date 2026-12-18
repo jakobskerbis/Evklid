@@ -100,7 +100,7 @@ function izidi() {
   }
 }
 function dodajIzid({ text, src }) {
-  text = String(text ?? "").trim();
+  text = String(text ?? "").trim().replace(/^\((-?[\d.,]+)·10\^\((-?\d+)\)\)$/, "$1E$2"); // MAT-12: Orodja pišejo (m·10^(n)), shranjeno ostane mEn
   if (!NUM_TEXT.test(text)) return;
   shraniIzide([{ text, src }, ...izidi().filter((x) => !(x.text === text && x.src === src))].slice(0, 12));
 }

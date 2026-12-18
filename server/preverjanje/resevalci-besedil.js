@@ -429,9 +429,9 @@ export async function besedilnaNaloga(text, { naloga = "", tutor = "", rok = Dat
   if (enako) {
     const finding = `the student's result »${konec}« is the answer of the task (${r.opis}: ${pravilno})`;
     return { verdict: { wrong: false, finding, fact: null, how: "numeric", status: "pravilno", vir: "sympy", izvor: "besedilo",
-      note: `<${NOTE_TAG}>\nAn exact check computed the task's answer independently and compared it with the student's final result: ${finding}. Only the final result was checked, not every line before it.\n${RIGHT_RULES}\n</${NOTE_TAG}>` } };
+      note: `<${NOTE_TAG}>\nA numeric check (confirmed with computer algebra) computed the task's answer independently and compared it with the student's final result: ${finding}. Only the final result was checked, not every line before it.\n${RIGHT_RULES}\n</${NOTE_TAG}>` } };
   }
   const finding = `the student's result »${r.sprememba ? zadnji : konec}« is not the answer of the task: ${r.opis} is ${pravilno}`;
   return { verdict: { wrong: true, finding, fact: null, how: "numeric", status: "napaka", vir: "sympy", izvor: "besedilo",
-    note: `<${NOTE_TAG}>\nAn exact check computed the task's answer independently and found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` } };
+    note: `<${NOTE_TAG}>\nA numeric check (confirmed with computer algebra) computed the task's answer independently and found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` } };
 }

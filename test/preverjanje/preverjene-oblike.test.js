@@ -30,7 +30,8 @@ test("expandiran polinom s π: bližnji ulomek ni ničla (SymPy: (x − π)(x + 
   ];
   for (const [t, wrong, root] of CASES) {
     const s = tex(t);
-    assert.ok(!s.includes(wrong), `${wrong}: ${s}`);
+    // bližnji ulomek sam ni ničla; točna ničla r + δ (AUDIT-190: 58/3 + 10⁻¹⁵) je dovoljena
+    assert.ok(!new RegExp(`= ${wrong.replace(/[\\{}]/g, "\\$&")}(?! [+-] )`).test(s), `${wrong}: ${s}`);
     assert.ok(s.includes("= -2") && s.includes("= \\pi \\approx 3{,}141593"), s); // −2 in π sta točni ničli
     assert.ok(analyze(t, ENV).roots.some((x) => Math.abs(x - root) < 1e-9), t);
   }

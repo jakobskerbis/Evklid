@@ -1059,7 +1059,7 @@ export const MAT_GENERATORS = [
           answer: withMistakes({ type: "number", value: sq ? n * n : n }, sq ? [[2 * n, "Kvadrat ni podvojitev: število pomnoži samo s sabo."]] : [[(n * n) / 2, "Koren ni polovica števila: iščeš število, ki pomnoženo samo s sabo da to število."]]),
           hint: sq ? "Število pomnoži samo s sabo." : "Katero število, pomnoženo samo s sabo, da to število?",
           data: false,
-          formula: sq ? "a^2 = a \\cdot a" : "\\sqrt{a^2} = a",
+          formula: sq ? "a^2 = a \\cdot a" : "\\sqrt{a^2} = a \\quad (a \\ge 0)",
           solution: sq ? `$${n}^2 = ${n} \\cdot ${n}$\n$${n}^2 = ${n * n}$` : `$${n} \\cdot ${n} = ${n * n}$, torej je $${n * n} = ${n}^2$.\n$\\sqrt{${n * n}} = \\sqrt{${n}^2} = ${n}$`,
         };
       }

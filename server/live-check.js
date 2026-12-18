@@ -360,7 +360,7 @@ function valueIssue(answer, p) {
   const sols = solverValues(p.answerTex);
   for (const s of stated.values()) {
     const r = verifyAi(p.problem, { kind: "equation", variable: s.v, solutions: [s.val] });
-    if (r.reason === "wrong" && !(sols.length && nearSolver(s, sols))) return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
+    if (r.reason === "wrong" && !(sols.length && !r.zunajObmocja && nearSolver(s, sols))) return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
   }
   return { checked: 1 };
 }
@@ -1408,7 +1408,7 @@ function claimValues(text, vars) {
   // »\frac{5}{2} x«, »\frac{5}{2}\,x«, »\left(\frac{5}{2}\right) x«, »$\frac{5}{2}$ x«, »(2+1) x« (presledek za ulomkom ali
   // številskim oklepajem) je še vedno koeficient: presledek odpade. »a) x = 4« in »(po deljenju) x = 4« ostaneta (pregled).
   const COEF_GAP = /(\\[dt]?frac\{[^{}]*\}\{[^{}]*\}(?:\\right\))?\$?|\([\d\s+\-−*·/.,^]*\d[\d\s+\-−*·/.,^]*\)\$?)(?:\\[,;: ]|~|[ \t])+(?=[a-zA-Z](?![a-zA-Z]))/g;
-  const t = joinThousands(String(text).replace(COEF_GAP, "$1").replace(/\$/g, "").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
+  const t = joinThousands(String(text).replace(COEF_GAP, "$1").replace(/\$/g, "").replace(/(\d)\{,\}(?=\d)/g, "$1,").replace(/(\d)(?:\\[,;: ]|~|\{\\,\})(?=\d{3}(?!\d))/g, "$1 "))
     .replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=,\d)/g, (m) => m.replace(/\./g, ""))
     .replace(/\s*=\s*/g, "=");
   // Vrednost, ki ji sledi operator ali črka (»x = 6 - 3«, »x = 2x - 1«, »x = 12 : 4«), je vmesni korak, ne rezultat:
@@ -1519,7 +1519,7 @@ export function claimNote(text, pre) {
       for (const val of vals) {
         const r = verifyAi(p.problem, { kind: "equation", variable: c.v, solutions: [val] });
         if (r.reason === "parse") return null;
-        if (r.reason !== "wrong" || (sols.length && nearSolver({ v: c.v, val, approx: false }, sols))) right = true;
+        if (r.reason !== "wrong" || (sols.length && !r.zunajObmocja && nearSolver({ v: c.v, val, approx: false }, sols))) right = true; // AUDIT-240: pol ni zaokrožitev
       }
       if (!right) {
         if (vals.length > 1) return null;

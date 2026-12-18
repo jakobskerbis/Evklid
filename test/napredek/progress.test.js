@@ -688,3 +688,53 @@ test("exam readiness (AUDIT-189): »I already know this topic« does not count f
   assert.equal(r2.percent - r0.percent, Math.round(100 / n));
   assert.ok(!r2.weakest.some((w) => w.id === T));
 });
+
+test("AUDIT-189: starejše znanje na povezani poti ne skrije zgrešene ponovitve", () => {
+  const store = openDb(":memory:");
+  try {
+    const p = new Progress(store);
+    const sid = store.createStudent("Eva", SS4).id;
+    const topic = "MAT-EX-MATURA/matematicna-indukcija";
+    const base = baseOf(topic);
+    const ready = () => p.examReadiness(sid, "MAT-EX-MATURA", "VR");
+    masterAll(store, sid, [topic, base]);
+    const full = ready().percent;
+    failReview(store, p, sid, base);
+    assert.equal(ready().weakestTried?.id, base);
+    assert.ok(ready().percent <= full);
+    const win = store.db.prepare("INSERT INTO tasks (student_id, topic_id, mode, level, payload, first_try_correct, hint_used) VALUES (?, ?, 'practice', 1, '{}', 1, ?)");
+    win.run(store.createStudent("Jan", SS4).id, topic, 0);
+    win.run(sid, topic, 1);
+    assert.ok(ready().weakestTried);
+    win.run(sid, topic, 0);
+    assert.equal(ready().weakestTried, null);
+    assert.equal(ready().percent, full);
+  } finally { store.db.close(); }
+});
+
+test("AUDIT-189: pri odprtih nalogah šteje vrstni red odgovorov na obeh poteh", () => {
+  const store = openDb(":memory:");
+  try {
+    const p = new Progress(store);
+    const topic = "MAT-EX-MATURA/matematicna-indukcija";
+    const base = baseOf(topic);
+    for (const practice of [topic, base]) {
+      for (const reviewFirst of [true, false]) {
+        const sid = store.createStudent("Eva", SS4).id;
+        masterAll(store, sid, [topic, base]);
+        const openPractice = () => p.nextPractice(sid, practice).task;
+        const openReview = () => {
+          store.db.prepare("UPDATE topic_state SET review_due = datetime('now', '-1 hour') WHERE student_id = ? AND topic_id = ?").run(sid, base);
+          return p.startReview(sid, { subject: "MAT" }).task;
+        };
+        const first = reviewFirst ? openReview() : openPractice() || openPractice();
+        const second = reviewFirst ? openPractice() || openPractice() : openReview();
+        const win = (task) => assert.equal(p.answer(sid, task.id, correctInput(p.getTask(task.id).payload.answer)).correct, true);
+        const lose = (task) => assert.equal(p.answer(sid, task.id, task.answerType === "choice" ? "Z" : "987654321").correct, false);
+        if (reviewFirst) { win(second); lose(first); }
+        else { lose(second); win(first); }
+        assert.equal(Boolean(p.examReadiness(sid, "MAT-EX-MATURA", "VR").weakestTried), reviewFirst);
+      }
+    }
+  } finally { store.db.close(); }
+});

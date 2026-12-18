@@ -747,7 +747,7 @@ export const EXAM_GAP_MAT = [
               [k1 * k1 + k2 * k2 - k3 * k3, L("Take the square root of each square factor.", "प्रत्येक वर्ग गुणनखंड का वर्गमूल लीजिए।")],
             ]),
             hint: L(`Write each surd as a multiple of $\\sqrt{${m}}$, then add like surds.`, `प्रत्येक करणी को $\\sqrt{${m}}$ के गुणज के रूप में लिखिए, फिर समान करणियाँ जोड़िए।`),
-            formula: R`\sqrt{k^2 m} = k\sqrt{m}`,
+            formula: R`\sqrt{k^2 m} = k\sqrt{m} \quad (k \ge 0)`,
             solution: S(
               R`$\sqrt{${k1 * k1 * m}} = ${k1}\sqrt{${m}}$, $\sqrt{${k2 * k2 * m}} = ${k2}\sqrt{${m}}$, $\sqrt{${k3 * k3 * m}} = ${k3}\sqrt{${m}}$`,
               R`$${k1}\sqrt{${m}} + ${k2}\sqrt{${m}} - ${k3}\sqrt{${m}} = ${K}\sqrt{${m}}$`,
