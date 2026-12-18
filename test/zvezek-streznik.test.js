@@ -841,6 +841,64 @@ test("neskončna tabla (načrt, korak 1): obseg ob, negativne koordinate, pf: 3,
   });
 });
 
+test("neskončna tabla (pregled koraka 1): stari odjemalec dobi zvezek_posodobi pred sporom, nova stran z začetnim obsegom, krčenje obsega 400, pf: 3 povsod, neberljiva vsebina", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_DATA_KEY: crypto.randomBytes(32).toString("base64") }, async ({ signup, store }) => {
+    const { c, sid } = await signup(A);
+    const pot = `/api/students/${sid}/zvezek`;
+    const z = (await c(pot, { method: "POST", body: { naslov: "Neskončna", format: "neskoncna" } })).body.zvezek;
+    const s = (await c(`${pot}/${z.id}`)).body.strani[0];
+    const sp = `${pot}/${z.id}/strani/${s.id}`;
+    const ob = [-800, -800, 4000, 2400];
+    const nova = (poteze, o = {}) => ({ ...stran(poteze), ob, pr: 1, pj: 1, pf: 3, pt: 1, ...o });
+    const poteze = [poteza(-700, -700), poteza(3900, 2300)];
+    assert.equal((await c(sp, { method: "PUT", body: { vsebina: nova(poteze), razlicica: 1 } })).status, 200);
+    const shranjena = async () => (await c(`${pot}/${z.id}`)).body.strani.find((x) => x.id === s.id);
+    const prej = await shranjena();
+    assert.equal(prej.razlicica, 2);
+    // (a) stari odjemalec (pf: 2) z zastarelo različico: 400 zvezek_posodobi (ne 409, sicer bi šel v spor), stran ostane
+    for (const o of [{ pf: 2 }, { pf: 2, ob: undefined }]) {
+      const r = await c(sp, { method: "PUT", body: { vsebina: nova([poteza()], o), razlicica: 1 } });
+      assert.equal(r.status, 400, JSON.stringify(o));
+      assert.equal(r.body.code, "zvezek_posodobi", JSON.stringify(o));
+    }
+    assert.deepEqual(await shranjena(), prej, "stran nespremenjena");
+    // (c) zapis, ki obseg skrči, da poteze ali predmeti padejo ven: 400, stran ostane
+    for (const [manjsi, o] of [[[0, 0, 4000, 2400], {}], [[-800, -800, 3200, 2400], {}], [[0, 0, 3200, 2400], { predmeti: [{ vrsta: "racun", id: "r1", x: -700, y: -700, v: 20, vnos: "1+1", c: 0 }] }]]) {
+      const r = await c(sp, { method: "PUT", body: { vsebina: nova(o.predmeti ? [] : poteze, { ob: manjsi, ...o }), razlicica: 2 } });
+      assert.equal(r.status, 400, JSON.stringify(manjsi));
+      assert.notEqual(r.body.code, "zvezek_posodobi");
+    }
+    assert.deepEqual(await shranjena(), prej, "stran nespremenjena po krčenju");
+    // (b) nova stran brez formata za neskončno tablo (za) ali v zvezku neskončne table: neskončna z začetnim obsegom
+    for (const telo of [{ za: s.id }, {}]) {
+      const r = await c(`${pot}/${z.id}/strani`, { method: "POST", body: telo });
+      assert.equal(r.status, 201, JSON.stringify(r.body));
+      assert.deepEqual([r.body.stran.format, r.body.stran.vsebina], ["neskoncna", { v: 1, ob: [0, 0, 3200, 2400], poteze: [], predmeti: [] }], JSON.stringify(telo));
+    }
+    // za neskončno tablo v zvezku A4 (dedovanje po strani, za katero pride)
+    const z2 = (await c(pot, { method: "POST", body: { naslov: "A4" } })).body.zvezek;
+    const za = (await c(`${pot}/${z2.id}/strani`, { method: "POST", body: { format: "neskoncna" } })).body.stran;
+    const n2 = (await c(`${pot}/${z2.id}/strani`, { method: "POST", body: { za: za.id } })).body.stran;
+    assert.deepEqual([n2.format, n2.vsebina.ob], ["neskoncna", [0, 0, 3200, 2400]]);
+    // (d) pf: 3 (in pf: 2 kot doslej) na tabli in A4 ležeče
+    for (const format of ["tabla", "a4l"]) {
+      const st = (await c(`${pot}/${z2.id}/strani`, { method: "POST", body: { format } })).body.stran;
+      assert.equal(st.format, format);
+      let razlicica = 1;
+      for (const pf of [3, 2]) {
+        const r = await c(`${pot}/${z2.id}/strani/${st.id}`, { method: "PUT", body: { vsebina: { ...stran([poteza(1000, 700)]), pr: 1, pj: 1, pf, pt: 1 }, razlicica } });
+        assert.equal(r.status, 200, `${format} pf ${pf}: ${JSON.stringify(r.body)}`);
+        razlicica = r.body.razlicica;
+      }
+    }
+    // neberljiva vsebina (pokvarjen šifrirani zapis): prazna stran svojega formata, neskončna z začetnim obsegom
+    const vrstica = store.db.prepare("SELECT vsebina FROM zvezek_strani WHERE id = ?").get(s.id);
+    assert.match(vrstica.vsebina, /^enc1:/);
+    store.db.prepare("UPDATE zvezek_strani SET vsebina = ? WHERE id = ?").run(vrstica.vsebina.slice(0, -4) + (vrstica.vsebina.endsWith("AAAA") ? "BBBB" : "AAAA"), s.id);
+    assert.deepEqual((await shranjena()).vsebina, { v: 1, ob: [0, 0, 3200, 2400], poteze: [], predmeti: [] });
+  });
+});
+
 test("prerazporedi, podvoji in kopiraj strani (funkcija 9): vrstni red, vsebina, meje, tuji zvezek ne", async () => {
   await withServer({ EVKLID_ZVEZEK_EMAILS: `${A},${B}`, EVKLID_ZVEZEK_STRANI: "6" }, async ({ signup }) => {
     const { c, sid } = await signup(A);

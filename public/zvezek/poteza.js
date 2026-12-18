@@ -58,6 +58,37 @@ export function rast(ob, okvir, { rob = 200, korak = 800, max = OB_MAX } = {}) {
   ];
   return n.every((v, i) => v === ob[i]) ? ob : n;
 }
+// Obseg neskončne table za zapis (nikoli ne krči): ob, razširjen na okvir vseh potez (točke) in predmetov (x, y, ob
+// oznake in povezave, desni spodnji kot x + w, y + h), navzven na mrežo KARO in vpet na ±OB_MAX. Tako kodiraj nobene
+// točke ne premakne in predmetIzZapisa nobenega predmeta ne izpusti (brez tihega vpenjanja).
+// cez: točka ali lega predmeta je dlje od ±OB_MAX (z robom 90, kot vpne kodiraj); obseg je ne more pokriti in strežnik
+// bi zapis zavrnil. Ne bi se smelo zgoditi (rast se ustavi pri OB_MAX); shramba takega zapisa ne pošlje (kot polna
+// stran, obPolno). meje: obseg za kodiraj in predmetIzZapisa; pri cez okvir vsebine, da kopija na napravi ostane
+// nespremenjena (ob v njej je vpet, zato bi ob ponovnem odprtju predmet čez mejo izpadel: vsebina ostane do tedaj).
+export function pokrijVsebino(ob, poteze = [], predmeti = []) {
+  // l: lega (točke, x, y, ob), ki jo preveri strežnik; r: le še desni spodnji kot predmeta
+  const l = [Infinity, Infinity, -Infinity, -Infinity], r = l.slice();
+  const dodaj = (b, x, y) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    b[0] = Math.min(b[0], x);
+    b[1] = Math.min(b[1], y);
+    b[2] = Math.max(b[2], x);
+    b[3] = Math.max(b[3], y);
+  };
+  for (const s of poteze) for (const [x, y] of s.pts || []) dodaj(l, x, y);
+  for (const p of predmeti) {
+    if (!p || typeof p !== "object") continue;
+    dodaj(l, p.x, p.y);
+    if (Array.isArray(p.ob) && p.ob.length === 4) (dodaj(l, p.ob[0], p.ob[1]), dodaj(l, p.ob[2], p.ob[3]));
+    if (Number.isFinite(p.w)) dodaj(r, p.x + p.w, p.y + (Number.isFinite(p.h) ? p.h : 0));
+  }
+  const dol = (v) => Math.max(-OB_MAX, Math.floor(v / KARO) * KARO || 0); // || 0: brez -0
+  const gor = (v) => Math.min(OB_MAX, Math.ceil(v / KARO) * KARO || 0);
+  const n = [dol(Math.min(ob[0], l[0], r[0])), dol(Math.min(ob[1], l[1], r[1])), gor(Math.max(ob[2], l[2], r[2])), gor(Math.max(ob[3], l[3], r[3]))];
+  const cez = l[0] < -OB_MAX - 90 || l[1] < -OB_MAX - 90 || l[2] > OB_MAX + 90 || l[3] > OB_MAX + 90;
+  const meje = cez ? [Math.min(n[0], l[0]), Math.min(n[1], l[1]), Math.max(n[2], l[2]), Math.max(n[3], l[3])] : n;
+  return { ob: n.every((v, i) => v === ob[i]) ? ob : n, meje, cez };
+}
 export const PERO_BARVE = {
   modra: "#23408E",
   grafit: "#3A3D42",

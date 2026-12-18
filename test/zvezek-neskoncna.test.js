@@ -2,9 +2,9 @@
 // izhodiščem, zapis potez in predmetov v njem, rast ob robu (čista funkcija), pf za kopijo na napravi, isto na strežniku.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FORMATI, IMENA_FORMATOV, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, potrebenPf, PF } from "../public/zvezek/poteza.js";
+import { FORMATI, IMENA_FORMATOV, MAX_W, MAX_H, OB_MAX, OB_MIN, ZACETNI_OB, cistOb, obseg, obsegVsebine, mejeVsebine, kodiraj, dekodiraj, vZapis, izZapisa, rast, pokrijVsebino, potrebenPf, PF } from "../public/zvezek/poteza.js";
 import { predmetIzZapisa } from "../public/zvezek/evklid.js";
-import { FORMATI as FORMATI_STREZNIK, OB_MAX as OB_MAX_STREZNIK, OB_MIN as OB_MIN_STREZNIK, cistOb as cistObStreznik, cistPredmet, mejeVsebine as mejeStreznik } from "../server/zvezek.js";
+import { FORMATI as FORMATI_STREZNIK, KARO as KARO_STREZNIK, OB_MAX as OB_MAX_STREZNIK, OB_MIN as OB_MIN_STREZNIK, cistOb as cistObStreznik, cistPredmet, mejeVsebine as mejeStreznik } from "../server/zvezek.js";
 
 test("format neskoncna: začetni obseg 3200 × 2400, ni še v izbiri velikosti, navadne meje nespremenjene, isto na strežniku", () => {
   assert.deepEqual(FORMATI.neskoncna, [3200, 2400]);
@@ -123,4 +123,29 @@ test("pf kopije na napravi: neskončna tabla zahteva 3, tabla 2, druge velikosti
   // kopija starejše aplikacije (pf 2) na neskončni tabli gre v spor, na tabli in drugih ne
   assert.ok(2 < potrebenPf("neskoncna"));
   assert.ok(2 >= potrebenPf("tabla") && 2 >= potrebenPf("siroka"));
+});
+
+test("pokrijVsebino: obseg pokrije vse poteze in predmete (mreža 20, navzven), nikoli ne krči, vpet na ±OB_MAX; cez le čez mejo", () => {
+  assert.equal(KARO_STREZNIK, 20);
+  const ob = [0, 0, 3200, 2400];
+  // brez vsebine ali vsebina znotraj: isti ob (ista tabela)
+  assert.equal(pokrijVsebino(ob).ob, ob);
+  assert.equal(pokrijVsebino(ob, [{ pts: [[10, 10, 0.5]] }], [{ x: 3000, y: 2000, w: 100, h: 100 }]).ob, ob);
+  const p = pokrijVsebino(ob, [{ pts: [[-1.5, 5, 0.5], [3201, 2401, 0.5]] }], [{ x: -41, y: 10 }, { x: 3000, y: 100, w: 800, h: 60 }, { x: 0, y: 0, ob: [10, -399, 20, 30] }]);
+  assert.deepEqual(p.ob, [-60, -400, 3800, 2420]);
+  assert.equal(p.cez, false);
+  assert.equal(p.meje, p.ob);
+  assert.deepEqual(ob, [0, 0, 3200, 2400], "vhod ni spremenjen");
+  assert.ok(cistOb(p.ob));
+  // brez -0
+  assert.ok(Object.is(pokrijVsebino([0, 0, 3200, 2400], [{ pts: [[-0.5, 1, 0.5]] }]).ob[0], -20));
+  // do meje: vpeto, še ne cez (kodiraj ima rob 90)
+  const m = pokrijVsebino(ob, [{ pts: [[16080, -16080, 0.5]] }], [{ x: 15000, y: 0, w: 3000 }]);
+  assert.deepEqual([m.ob, m.cez], [[0, -16000, 16000, 2400], false]);
+  // čez mejo: cez, meje obsegajo vsebino (kopija na napravi ostane cela), ob ostane veljaven
+  const c = pokrijVsebino(ob, [{ pts: [[16200, 0, 0.5]] }]);
+  assert.equal(c.cez, true);
+  assert.deepEqual(c.ob, [0, 0, 16000, 2400]);
+  assert.deepEqual(c.meje, [0, 0, 16200, 2400]);
+  assert.deepEqual(dekodiraj(kodiraj([[16200, 0, 0.5]], c.meje))[0].slice(0, 2), [16200, 0]);
 });

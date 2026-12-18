@@ -116,12 +116,13 @@ export const MAX_W = Math.max(...Object.entries(FORMATI).filter(([f]) => !VELIKI
 export const MAX_H = Math.max(...Object.entries(FORMATI).filter(([f]) => !VELIKI.includes(f)).map(([, f]) => f[1]));
 export const mejeVsebine = (format) => (VELIKI.includes(format) ? FORMATI[format] : [MAX_W, MAX_H]);
 // Obseg neskončne table (public/zvezek/poteza.js cistOb): ob = [x0, y0, x1, y1] v točkah strani, cela števila na mreži
-// 20, |koordinata| ≤ OB_MAX, vsaj OB_MIN × OB_MIN (800 × 800). Meja le prepreči nesmiselne vrednosti; vsebino omeji
-// velikost strani (meje().stranB).
+// KARO (20), |koordinata| ≤ OB_MAX, vsaj OB_MIN × OB_MIN (800 × 800). Meja le prepreči nesmiselne vrednosti; vsebino
+// omeji velikost strani (meje().stranB).
+export const KARO = 20;
 export const OB_MAX = 16000;
 export const OB_MIN = 800;
 export const cistOb = (ob) =>
-  Array.isArray(ob) && ob.length === 4 && ob.every((v) => Number.isInteger(v) && Math.abs(v) <= OB_MAX && v % 20 === 0) && ob[2] - ob[0] >= OB_MIN && ob[3] - ob[1] >= OB_MIN ? ob.slice() : null;
+  Array.isArray(ob) && ob.length === 4 && ob.every((v) => Number.isInteger(v) && Math.abs(v) <= OB_MAX && v % KARO === 0) && ob[2] - ob[0] >= OB_MIN && ob[3] - ob[1] >= OB_MIN ? ob.slice() : null;
 // pf zapisa (celo število, starejši odjemalci 1 ali 2, brez = 0); novejši pf pozna vse starejše
 const pfZapisa = (raw) => (Number.isInteger(raw?.pf) && raw.pf > 0 ? raw.pf : 0);
 const cistFormat = (f, privzeto = "a4") => (Object.hasOwn(FORMATI, f) ? f : privzeto);
@@ -513,7 +514,8 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     format: cistFormat(s.format),
     razlicica: s.razlicica,
     posodobljen: s.updated_at,
-    ...(zVsebino ? { vsebina: JSON.parse(unseal(s.vsebina, PRAZNA) || PRAZNA) } : {}),
+    // neberljiva vsebina: prazna stran svojega formata (neskončna tabla z začetnim obsegom, sicer je odjemalec ne sprejme)
+    ...(zVsebino ? { vsebina: JSON.parse(unseal(s.vsebina, prazna(s.format)) || prazna(s.format)) } : {}),
   });
   const novaStran = (zid, sid, polozaj, predloga, format = "a4") =>
     db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, format, seal(prazna(format)), prazna(format).length).lastInsertRowid;
