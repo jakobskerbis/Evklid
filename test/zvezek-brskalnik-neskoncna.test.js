@@ -90,3 +90,114 @@ test("neskončna tabla, korak 2: stikalo v nastavitvah; izklopljeno brez možnos
     }
   });
 });
+
+// Neskončna tabla: točke strani (lahko negativne) v točke sveta z izhodiščem tekoče strani (data-izhodisce).
+async function potezaNaTabli(p, tocke, o) {
+  const [ix, iy] = await p.evaluate(() => document.querySelector(".zv-oder").dataset.izhodisce.split(",").map(Number));
+  await poteza(p, tocke.map(([x, y]) => [x + ix, y + iy]), o);
+}
+// Najtemnejša rdeča komponenta okoli točke strani (x, y) na osnovi (črnilo je temno, papir in mreža svetla).
+const crniloPri = (p, x, y) =>
+  p.evaluate(([x, y]) => {
+    const oder = document.querySelector(".zv-oder"), cv = oder.querySelector("canvas");
+    const [kx, ky, ks] = oder.dataset.kamera.split(",").map(Number);
+    const [ix, iy] = oder.dataset.izhodisce.split(",").map(Number);
+    const dpr = cv.width / cv.clientWidth;
+    const sx = Math.round((x + ix - kx) * ks * dpr), sy = Math.round((y + iy - ky) * ks * dpr);
+    const d = cv.getContext("2d").getImageData(sx - 3, sy - 3, 7, 7).data;
+    let naj = 255;
+    for (let k = 0; k < d.length; k += 4) naj = Math.min(naj, d[k]);
+    return naj;
+  }, [x, y]);
+const kameraTable = (p) => p.evaluate(() => document.querySelector(".zv-oder").dataset.kamera.split(",").map(Number));
+const izhodisceTable = (p) => p.evaluate(() => document.querySelector(".zv-oder").dataset.izhodisce.split(",").map(Number));
+// Premik pogleda s kolescem (brez Ctrl) za (dx, dy) točk strani.
+async function premakniPogled(p, dx, dy) {
+  const [, , ks] = await kameraTable(p);
+  await p.evaluate(([dx, dy]) => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaX: dx, deltaY: dy, clientX: 400, clientY: 500 })), [dx * ks, dy * ks]);
+  await p.waitForTimeout(60);
+}
+
+test("neskončna tabla, korak 3: obseg z negativnim izhodiščem, odpre se na sredini, pisanje pri negativnih koordinatah ostane po ponovnem nalaganju, dva prsta in Ctrl + kolesce", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Neskončna", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 3200, 2400];
+    const r = await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: [], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const vZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    try {
+      await vZvezek();
+      // izhodišče strani je zamaknjeno za obseg; odpre se na sredini obsega s povečavo strani A4 (kot tabla)
+      assert.deepEqual(await izhodisceTable(p), [1600, 800]);
+      const [kx, ky, ks] = await kameraTable(p);
+      assert.ok(Math.abs(ks - Math.min(1, (820 - 48) / 800)) < 0.01, `povečava ${ks}`);
+      const sredina = await p.evaluate(() => {
+        const r = document.querySelector(".zv-oder").getBoundingClientRect();
+        return [r.width / 2, r.height / 2];
+      });
+      assert.ok(Math.abs(kx + sredina[0] / ks - 1600 - 800) < 2 && Math.abs(ky + sredina[1] / ks - 800 - 800) < 2, `sredina obsega ${kx},${ky}`);
+      // pisanje pri negativnih koordinatah (levo zgoraj od začetne table)
+      await premakniPogled(p, -1800, -1300);
+      await potezaNaTabli(p, crta([-1200, -500], [-900, -450], 24, 1), { id: 31 });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "1");
+      assert.ok((await crniloPri(p, -1050, -475)) < 140, "črnilo pri negativnih koordinatah");
+      let q = null;
+      for (let k = 0; k < 60 && !q?.length; k++) {
+        q = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze;
+        if (!q.length) await p.waitForTimeout(150);
+      }
+      const t = izZapisa(q[0]).pts;
+      assert.ok(Math.abs(t[0][0] + 1200) < 3 && Math.abs(t[0][1] + 500) < 3, `poteza ${t[0]}`);
+      // po ponovnem nalaganju: poteza in obseg ostaneta, črnilo je na istem mestu strani
+      await p.reload();
+      await vZvezek();
+      assert.equal(await poteze(p), 1);
+      assert.deepEqual(await izhodisceTable(p), [1600, 800]);
+      await premakniPogled(p, -1800, -1300);
+      assert.ok((await crniloPri(p, -1050, -475)) < 140, "črnilo po ponovnem nalaganju");
+      assert.deepEqual((await streznik(p, a.sid, z.id)).strani[0].vsebina.ob, ob);
+      // Ctrl + kolesce poveča okoli kazalca
+      const [, , s1] = await kameraTable(p);
+      await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: -60, ctrlKey: true, clientX: 400, clientY: 500 })));
+      await p.waitForTimeout(60);
+      const [, , s2] = await kameraTable(p);
+      assert.ok(s2 > s1 * 1.5, `Ctrl + kolesce ${s1} → ${s2}`);
+      // dva prsta pomanjšata (in ne pišeta)
+      await p.evaluate(async () => {
+        const oder = document.querySelector(".zv-oder"), r = oder.getBoundingClientRect();
+        const ev = (type, id, x) => oder.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, pointerType: "touch", isPrimary: id === 41, buttons: type === "pointerup" ? 0 : 1, clientX: r.left + x, clientY: r.top + 500 }));
+        ev("pointerdown", 41, 200);
+        ev("pointerdown", 42, 600);
+        for (let k = 1; k <= 10; k++) {
+          ev("pointermove", 41, 200 + 15 * k);
+          ev("pointermove", 42, 600 - 15 * k);
+          await new Promise((ok) => setTimeout(ok, 16));
+        }
+        ev("pointerup", 41, 350);
+        ev("pointerup", 42, 450);
+      });
+      await p.waitForTimeout(100);
+      const [, , s3] = await kameraTable(p);
+      assert.ok(s3 < s2 * 0.6, `dva prsta ${s2} → ${s3}`);
+      assert.equal(await poteze(p), 1, "dva prsta ne pišeta");
+      // pomanjšano do najmanjše povečave: cel obseg na zaslonu
+      await p.evaluate(() => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 4000, ctrlKey: true, clientX: 410, clientY: 500 })));
+      await p.waitForFunction(() => {
+        const o = document.querySelector(".zv-oder"), r = o.getBoundingClientRect();
+        return Number(o.dataset.kamera.split(",")[2]) <= 0.95 * Math.min(r.width / 4800, r.height / 3200) + 0.002;
+      }, null, { timeout: 3000 });
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

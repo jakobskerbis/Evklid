@@ -1,7 +1,7 @@
 // Zvezek: izris strani in potez (iz stran.js, razdelitev velikih datotek): pot poteze, E-papir in barva papirja,
 // črnilo na temnem papirju, svinčnik, papir s predlogo in osmi, cela stran, sličica in izrez. Risalni pogon
 // (stran.js ustvariPogon) in drugi moduli to uvažajo prek stran.js (ponovni izvoz), zato se uvozi niso spremenili.
-import { obris, okvir, barvaHex, polmer, TRAK_BARVA, OZN_BARVA, zapolnljiva, POLNILO_ALFA, FORMATI, mereStrani } from "./poteza.js";
+import { obris, okvir, barvaHex, polmer, TRAK_BARVA, OZN_BARVA, zapolnljiva, POLNILO_ALFA, FORMATI, mereStrani, obseg, jeNeskoncna } from "./poteza.js";
 import { KARO, CRTE, PREDLOGE_STRANI, crtaDelitve, delePredloge, napisPredloge, izhodisce } from "./oblike.js";
 
 // --- izris ---
@@ -175,12 +175,17 @@ export function risiPotezo(c, s) {
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
 // mere: [W, H] strani (funkcija 30: velikost in lega strani; privzeto A4 pokončno)
-export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
-  okno ||= { x0: 0, y0: 0, x1: W, y1: H };
+// ob: obseg neskončne table [x0, y0, x1, y1] (lahko z negativnim izhodiščem; brez: [0, 0, W, H]). Papir in mreža se
+// rišeta le v preseku obsega in okna (tabla je lahko 32000 × 32000 točk: nič sorazmernega z obsegom); mreža je pripeta
+// na točko 0 strani, zato se ob rasti ne premakne. Osi (koord) in delitev ostanejo v začetnem [W, H].
+export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4, ob = null) {
+  const nesk = !!ob;
+  const [X0, Y0, X1, Y1] = ob || [0, 0, W, H];
+  okno ||= { x0: X0, y0: Y0, x1: X1, y1: Y1 };
   const temen = jePapirTemen();
+  const x0 = Math.max(X0, okno.x0), x1 = Math.min(X1, okno.x1), y0 = Math.max(Y0, okno.y0), y1 = Math.min(Y1, okno.y1);
   c.fillStyle = epapir ? "#fff" : BARVE_PAPIRJA[papir];
-  c.fillRect(0, 0, W, H);
-  const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
+  if (x1 > x0 && y1 > y0) c.fillRect(x0, y0, x1 - x0, y1 - y0);
   // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
   const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
   c.lineWidth = okno.lwMreza || lw;
@@ -212,7 +217,8 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
   if (predloga === "crte" && (!okno.px || CRTE / lw >= 4)) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
     c.beginPath();
-    for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
+    // neskončna tabla brez zgornjega roba (tabla raste tudi navzgor)
+    for (let y = Math.max(nesk ? -Infinity : 3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga === "koord") risiOsi(c, lw, W, H);
@@ -291,12 +297,13 @@ function risiOsi(c, lw, W, H) {
   c.restore();
 }
 // Cela stran v lokalnih točkah (transformacija je že nastavljena): papir, označevalnik pod črnilom, črnilo.
+// Neskončna tabla: papir in črnilo v njenem obsegu (obseg, lahko negativne koordinate).
 export function risiStran(c, stran, lw, okno) {
-  const [W, H] = mereStrani(stran);
-  risiPapir(c, stran.predloga, lw, okno, [W, H]);
+  const [X0, Y0, X1, Y1] = obseg(stran);
+  risiPapir(c, stran.predloga, lw, okno, mereStrani(stran), jeNeskoncna(stran) ? [X0, Y0, X1, Y1] : null);
   c.save();
   c.beginPath();
-  c.rect(0, 0, W, H);
+  c.rect(X0, Y0, X1 - X0, Y1 - Y0);
   c.clip();
   const vidna = (s) => {
     if (okno?.skrij?.(s)) return false; // plast »svinčnik« skrita (ideja 49): le na zaslonu
@@ -314,9 +321,10 @@ export function risiStran(c, stran, lw, okno) {
 }
 // Sličica strani (traku strani). Stran druge velikosti ali lege (funkcija 30) je v okvirju sličice pomanjšana na
 // sredino, s tankim robom (okvir sličice tedaj nima ozadja papirja, zvezek.css canvas[data-format]).
+// Neskončna tabla: ves njen obseg (okvir črnila pride v koraku 8 načrta).
 export function narisiSlicico(platno, stran) {
   const dpr = Math.min(2, devicePixelRatio || 1);
-  const [W, H] = mereStrani(stran);
+  const [X0, Y0, X1, Y1] = obseg(stran), W = X1 - X0, H = Y1 - Y0;
   const w = platno.clientWidth || 72, h = platno.clientHeight || Math.round((w * H) / W);
   const k = Math.min(w / W, h / H);
   platno.width = Math.round(w * dpr);
@@ -325,12 +333,12 @@ export function narisiSlicico(platno, stran) {
   else delete platno.dataset.format;
   const c = platno.getContext("2d");
   const x = (w - W * k) / 2, y = (h - H * k) / 2;
-  c.setTransform(k * dpr, 0, 0, k * dpr, x * dpr, y * dpr);
+  c.setTransform(k * dpr, 0, 0, k * dpr, (x - X0 * k) * dpr, (y - Y0 * k) * dpr);
   risiStran(c, stran, 1 / (k * dpr));
   if (platno.dataset.format) {
     c.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.5)" : "rgba(15, 23, 42, 0.3)";
     c.lineWidth = 1 / (k * dpr);
-    c.strokeRect(0, 0, W, H);
+    c.strokeRect(X0, Y0, W, H);
   }
 }
 
