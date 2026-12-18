@@ -92,7 +92,7 @@ function shuffle(a) {
   return b;
 }
 
-// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness), načrt priprave na test (priprava/nacrt.js) in
+// Ocena teme (0–1), ena za pripravljenost na izpit (examReadiness), načrt priprave na test (priprava/poti.js prek ocenaPovezanihTem) in
 // pregled znanja (znanje.js): obvladana 1 (za ponovitev 0,8), v učenju 0,2–0,6 po stopnji, nova 0. Šteje izkazano znanje
 // (»pripravljenost mora temeljiti na dejansko izkazanem znanju«): tema, ki jo je učenec samo označil kot obvladano (»To
 // temo že znam«, source manual), šteje 0,4, dokler je ne potrdi z nalogami po oznaki (manual_proven); obvladana tema, ki
