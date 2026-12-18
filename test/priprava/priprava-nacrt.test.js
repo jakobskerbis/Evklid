@@ -211,3 +211,46 @@ test("API: načrt iz obsega testa in rešenih nalog (vaja, ne test); označeno n
     store.db.close();
   }
 });
+
+// Tema s povezano osnovno temo (izpitna ali regijska tema, NAR-OS-6/merjenje ↔ FIZ-OS-8/…): kot pripravljenost na izpit
+// (progress.js ocenaPovezanihTem) starejša osvojitev ene ne skrije novejše zgrešene ponovitve druge.
+test("AUDIT-245: načrt priprave združi povezane teme kot pripravljenost na izpit (zgrešena ponovitev ostane vidna)", async () => {
+  const store = openDb(":memory:");
+  const app = createApp(store, { scheduler: false, log: { log() {}, info() {}, warn() {}, error() {} } });
+  const server = app.listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const req = async (method, p, body) => {
+    const r = await fetch(base + p, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    return { status: r.status, body: await r.json() };
+  };
+  try {
+    const s = (await req("POST", "/api/students", { name: "Eva", settings: { curriculum_level: "6. razred", educational_track: "OSNOVNA_SOLA", subject: "NAR" } })).body;
+    const datum = new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10);
+    const p = (await req("POST", `/api/students/${s.id}/priprave`, { naslov: "Merjenje", predmet: "NAR", datum_testa: datum })).body.priprava;
+    store.db.prepare("UPDATE priprave SET pot = 'NAR-OS-6', sklopi = '[0]' WHERE id = ?").run(p.id);
+    const T = "NAR-OS-6/merjenje";
+    const B = "FIZ-OS-8/fizikalne-kolicine-in-enote";
+    const vpis = store.db.prepare(
+      "INSERT INTO topic_state (student_id, topic_id, level, streak, status, source, mastered_at, review_due) VALUES (?, ?, 3, 3, 'mastered', 'practice', datetime('now', '-10 days'), datetime('now', '+30 days'))",
+    );
+    vpis.run(s.id, T);
+    vpis.run(s.id, B);
+    const naloga = store.db.prepare(
+      "INSERT INTO tasks (student_id, topic_id, level, payload, solved, mode, first_try_correct, hint_used, created_at, answered_at) VALUES (?, ?, 1, '{}', 1, ?, ?, 0, datetime('now', ?), datetime('now', ?))",
+    );
+    // Tema načrta: starejša samostojna rešitev; osnovna: novejša zgrešena ponovitev.
+    naloga.run(s.id, T, "practice", 1, "-5 days", "-5 days");
+    naloga.run(s.id, B, "review", 0, "-1 days", "-1 days");
+    const tema = async () => (await req("GET", `/api/students/${s.id}/priprave/${p.id}/napredek`)).body.teme.find((t) => t.id === T);
+    assert.ok(await tema(), "tema je v obsegu načrta");
+    assert.equal((await tema()).ocena, 0.6);
+    assert.equal((await tema()).stanje, "ucim");
+    // Novejša samostojna rešitev na kateri koli povezani temi počisti zgrešeno ponovitev.
+    naloga.run(s.id, T, "practice", 1, "-1 hours", "-1 hours");
+    assert.equal((await tema()).ocena, 1);
+    assert.equal((await tema()).stanje, "obvladana");
+  } finally {
+    await new Promise((r) => server.close(r));
+    store.db.close();
+  }
+});
