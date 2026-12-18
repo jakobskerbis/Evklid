@@ -117,8 +117,10 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
   }
   // vsak prst ali pisalo svoja poteza (dlan ob pisalu ne prekine sledi); dotiki prstov se med pisalom ne štejejo
   const aktivni = new Map(); // pointerId → številka poteze
+  const prsti = new Set(); // pointerId pritisnjenih prstov (dlan pred pisalom, AUDIT-231)
   let poteza = 0;
   let pisalo = 0;
+  let penGor = -Infinity; // zadnji dvig pisala: dotik tik za njim (1,5 s) je dlan (urejevalnik, stran.js, šteje od pritiska)
   const tocka = (e, k) => {
     const r = cv.getBoundingClientRect();
     tocke.push({ x: e.clientX - r.left, y: e.clientY - r.top, cas: performance.now(), poteza: k });
@@ -126,8 +128,17 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
   };
   cv.addEventListener("pointerdown", (e) => {
     e.preventDefault();
-    if (e.pointerType === "touch" && pisalo) return;
-    if (e.pointerType === "pen") pisalo++;
+    if (e.pointerType === "touch" && (pisalo || performance.now() - penGor < 1500)) return;
+    if (e.pointerType === "pen") {
+      pisalo++;
+      // dlan je pristala pred pisalom: njena sled se zavrže in ne riše naprej (kot v urejevalniku, stran.js)
+      for (const id of prsti) {
+        tocke = tocke.filter((t) => t.poteza !== aktivni.get(id));
+        aktivni.delete(id);
+      }
+      prsti.clear();
+    }
+    if (e.pointerType === "touch") prsti.add(e.pointerId);
     cv.setPointerCapture?.(e.pointerId);
     aktivni.set(e.pointerId, ++poteza);
     tocka(e, poteza);
@@ -143,7 +154,8 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
   for (const d of ["pointerup", "pointercancel", "pointerleave"])
     cv.addEventListener(d, (e) => {
       if (d === "pointerleave" && e.pointerType !== "mouse") return;
-      if (aktivni.delete(e.pointerId) && e.pointerType === "pen") pisalo = Math.max(0, pisalo - 1);
+      prsti.delete(e.pointerId);
+      if (aktivni.delete(e.pointerId) && e.pointerType === "pen") (pisalo = Math.max(0, pisalo - 1)), (penGor = performance.now());
       if (e.pointerType === "mouse") miska = 0;
     });
   // brez pomika strani in povečave s prsti med predstavitvijo
