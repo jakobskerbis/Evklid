@@ -8,14 +8,15 @@
 // viden. /api/account/status pove le { zvezek: true|false } (server/accounts/index.js).
 //
 //   GET    /api/students/:id/zvezek                         → { zvezki, meje }
-//   POST   /api/students/:id/zvezek            { naslov, predloga, rezultat?, format? } → 201 { zvezek } (z eno prazno stranjo)
+//   POST   /api/students/:id/zvezek            { naslov, predloga, rezultat?, format?, kosi? } → 201 { zvezek } (z eno prazno stranjo)
 //   zvezek.format, stran.format (funkcija 30): velikost in lega strani (FORMATI); nova stran dobi format strani, za
 //   katero pride, sicer format zvezka
 //   PATCH  /api/students/:id/zvezek/:zid       { naslov?, rezultat? }       → { zvezek }
 //   zvezek.rezultat (funkcija 5): »vstavi« (privzeto), »predlagaj« (rezultat skrit, dotik ga pokaže) ali »izklop«
 //   DELETE /api/students/:id/zvezek/:zid                                    → { ok } (s stranmi v koš)
 //   GET    /api/students/:id/zvezek/:zid                                    → { zvezek, strani: [{ …, vsebina }] }
-//   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za?, format? } → 201 { stran } (za = id strani, za katero)
+//   POST   /api/students/:id/zvezek/:zid/strani { predloga?, za?, format?, kosi? } → 201 { stran } (za = id strani, za katero;
+//          kosi: 1 = neskončna tabla takoj iz kosov, novaStran)
 //   PUT    /api/students/:id/zvezek/:zid/strani/:sid { vsebina, razlicica } → { razlicica } ali 409 { razlicica }
 //   DELETE /api/students/:id/zvezek/:zid/strani/:sid                        → { ok } (v koš; zadnje strani ni mogoče izbrisati)
 //   GET|PUT /api/students/:id/zvezek/:zid/strani/:sid/kosi                   tabla iz kosov (korak 9): server/zvezek-kosi.js
@@ -524,8 +525,14 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     // tabla iz kosov (server/zvezek-kosi.js): vsebina je glava, kosi kazalo kosov
     ...(zVsebino && s.kosi ? kosi.kazalo(s) : {}),
   });
-  const novaStran = (zid, sid, polozaj, predloga, format = "a4") =>
-    db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost) VALUES (?, ?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, format, seal(prazna(format)), prazna(format).length).lastInsertRowid;
+  // kosi: odjemalec zna shraniti tablo iz kosov (zahteva kosi: 1, korak 9): nova neskončna tabla je takoj tabla iz kosov
+  // (glava brez kosov, server/zvezek-kosi.js); starejši odjemalec dobi tablo v enem zapisu, novejši jo pretvori ob
+  // prvem zapisu
+  const novaStran = (zid, sid, polozaj, predloga, format = "a4", vKosih = false) => {
+    const zKosi = vKosih && format === "neskoncna";
+    const vsebina = zKosi ? JSON.stringify({ ...JSON.parse(prazna(format)), kosi: 1 }) : prazna(format);
+    return db.prepare("INSERT INTO zvezek_strani (zvezek_id, student_id, polozaj, predloga, format, vsebina, velikost, kosi) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(zid, sid, polozaj, predloga, format, seal(vsebina), vsebina.length, zKosi ? 1 : 0).lastInsertRowid;
+  };
   const dotakni = (zid) => db.prepare("UPDATE zvezki SET updated_at = datetime('now') WHERE id = ?").run(zid);
 
   // Vse poti so v svojem usmerjevalniku; brez dovoljenja (vrata) gre zahteva mimo njih kot neznana pot.
@@ -979,7 +986,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
     if (poraba(s.id).strani >= m.strani) return res.status(400).json({ error: "Imaš že največ strani.", code: "zvezek_strani" });
     const zid = transakcija(() => {
       const z = db.prepare("INSERT INTO zvezki (student_id, naslov, predloga, rezultat, format) VALUES (?, ?, ?, ?, ?)").run(s.id, seal(naslov), predloga, rezultat, format).lastInsertRowid;
-      novaStran(z, s.id, 1, predloga, format);
+      novaStran(z, s.id, 1, predloga, format, req.body?.kosi === 1);
       return z;
     })();
     res.status(201).json({ zvezek: zvezekJson(db.prepare("SELECT * FROM zvezki WHERE id = ?").get(zid)) });
@@ -1031,7 +1038,7 @@ export function mountZvezek(app, store, { loadStudent, usage = null, accounts = 
         polozaj = za.polozaj + 1;
       } else polozaj = (db.prepare("SELECT MAX(polozaj) AS m FROM zvezek_strani WHERE zvezek_id = ?").get(o.z.id).m || 0) + 1;
       dotakni(o.z.id);
-      return novaStran(o.z.id, o.s.id, polozaj, predloga, format);
+      return novaStran(o.z.id, o.s.id, polozaj, predloga, format, req.body?.kosi === 1);
     })();
     res.status(201).json({ stran: stranJson(db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(sid)), meje: mejeZa(o.s.id) });
   });

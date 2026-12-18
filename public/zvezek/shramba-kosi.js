@@ -25,6 +25,12 @@
 //   pozabiTablo počakata tekoče shranjevanje, po njiju shraniKasneje ne naredi nič. odlozi (PR 5) vzame čist kos iz
 //   pomnilnika skupaj z osnovo.
 // - Kopija cele strani (pf 3) table iz kosov ne prepiše table, ampak gre med spore (zvezek.js, potrebenPf s kosi).
+// - Pretvorba (PR 7): odpriTablo s pretvori { razlicica, osnova, obPretvorjeno? } odpre tablo v enem zapisu; kosi
+//   osnove (vsebina strežnika) so naloženi z različico 0, prvi PUT ima pretvori in cele kose, ki se razlikujejo od
+//   osnove (strežnik ostale razdeli sam). Do uspeha ni kopij kosov na napravi in nič se ne odloži; po uspehu
+//   obPretvorjeno(zid, stran) (iz pretvori, sicer iz možnosti shrambe; tudi ko se tabla zapira).
+// - Brez združevanja (zdruzi: false) in ob 409 pretvorbe: tabla neha pošiljati (spor) in obSporu(zid, stran) naj
+//   različico shrani kot novo stran; koncajSpor, ko to ne uspe.
 import { vrstaZapisi, vrstaBrisi, vrstaVse, prijaviOdprto, NapakaZvezka } from "./shramba.js";
 import { razdeli, razlika, zapisKosa, zapisPredmeta, zdruzi, kljuc, izKljuca } from "./kosi.js";
 import { izZapisa, obseg, pokrijVsebino, cistOb, mejeVsebine, MAX_POTEZ, STRAN_B, PF_KOSI, OB_MAX } from "./poteza.js";
@@ -242,7 +248,7 @@ async function posljiZaprto(pot, vnosi, odhod, p, polno) {
   }
 }
 
-export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno = () => {}, obPolno = () => {} } = {}) {
+export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno = () => {}, obPolno = () => {}, zdruzi: zdruziSpor = true, obSporu = null, obPretvorjeno = () => {} } = {}) {
   const pot = `/api/students/${studentId}/zvezek`;
   const table = new Map(); // id strani → tabla (odpriTablo)
   const caka = new Set(); // id strani: brez povezave ali 5xx → nov poskus ob »online« in vsakih 15 s
@@ -284,7 +290,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   // nove strani, da se shranjujejo njene spremembe. Tabla, ki se zapira, se najprej zapre. Tekoče pošiljanje kopij te
   // table kot zaprte se najprej konča (sicer bi izbrisalo ali prepisalo kopijo odprte table). Ima nova stran ob odprtju
   // že spremembe (shraniKasneje med zapiranjem stare ne naredi nič), se shranijo z zamikom.
-  async function odpriTablo(zid, stran, { kazalo = [] } = {}) {
+  async function odpriTablo(zid, stran, { kazalo = [], pretvori = null } = {}) {
     const prej = table.get(stran.id);
     if (prej && !prej.zapira && prej.stran !== stran) zapriTablo(stran.id);
     if (prej && !prej.zapira) {
@@ -293,11 +299,13 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     }
     if (prej) {
       await prej.zapiranje;
-      return odpriTablo(zid, stran, { kazalo });
+      return odpriTablo(zid, stran, { kazalo, pretvori });
     }
     const p = kljucTable(zid, stran.id);
-    const t = { zid, sid: stran.id, p, stran, pot: `${pot}/${zid}/strani/${stran.id}/kosi`, kazalo: new Map(), nalozeni: new Map(), zadrzani: new Map(), vNapravi: new Map(), umazani: new Map(), nalaganje: new Map(), casovnik: 0, veriga: Promise.resolve(), pisanje: Promise.resolve(), jz: JSON.stringify(cistJezicek(stran.jz) || null), meja: PAKET_B };
+    const t = { zid, sid: stran.id, p, stran, pot: `${pot}/${zid}/strani/${stran.id}/kosi`, kazalo: new Map(), nalozeni: new Map(), zadrzani: new Map(), vNapravi: new Map(), umazani: new Map(), nalaganje: new Map(), casovnik: 0, veriga: Promise.resolve(), pisanje: Promise.resolve(), jz: JSON.stringify(cistJezicek(stran.jz) || null), meja: PAKET_B, pretvori: pretvori?.razlicica || 0, obPretvorjeno: pretvori?.obPretvorjeno || obPretvorjeno };
     for (const v of kazalo || []) t.kazalo.set(kljuc(v[0], v[1]), v[2]);
+    // pretvorba: kosi osnove (vsebina strežnika v enem zapisu) so naloženi z različico 0 (na strežniku jih še ni)
+    for (const [k, niz] of pretvori?.osnova || []) t.nalozeni.set(k, { razlicica: 0, niz });
     table.set(stran.id, t);
     odprteTable.set(p, (odprteTable.get(p) || 0) + 1);
     pozabljene.delete(p); // stran spet odprta (npr. obnovljena iz koša)
@@ -305,7 +313,8 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     t.odpiranje = (async () => {
       await zaprtaVTeku.get(p)?.catch(() => {});
       const obnovljeni = [];
-      for (const v of await vrstaVse(`${p}:`)) {
+      // tabla v enem zapisu ima kopijo cele strani (shramba.js), kopij kosov pred pretvorbo ni
+      for (const v of t.pretvori ? [] : await vrstaVse(`${p}:`)) {
         if (!v.kos || !lastna(t) || t.pozabljena) continue;
         const d = izVsebine(v.vsebina);
         for (const s of d.poteze) stran.poteze.push(s);
@@ -363,7 +372,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   // ali zapira. Vrne ključe odloženih kosov.
   function odlozi(sid, kljuci) {
     const t = tabla(sid);
-    if (t.tece || t.zapira) return [];
+    if (t.tece || t.zapira || t.pretvori) return [];
     const u = umazani(t);
     const kosi = razdeli(t.stran.poteze, t.stran.predmeti || []);
     const odlozeni = [...new Set(kljuci)].filter((k) => t.nalozeni.has(k) && !u.has(k) && !t.vNapravi.has(k) && !t.nalaganje.has(k) && (kosi.get(k)?.predmeti || []).every((x) => zapisPredmeta(x)));
@@ -381,7 +390,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
 
   // Kopija na napravi: vsak umazan kos en vnos (le, ko se je spremenil), čisti kosi se pozabijo. Pozabljena tabla nič.
   async function naNapravo(t) {
-    if (t.pozabljena) return;
+    if (t.pozabljena || t.pretvori) return;
     const u = umazani(t);
     const dela = [];
     for (const [k, z] of u) {
@@ -450,8 +459,16 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   function uspeh(t, paket, r, glava) {
     if (Number.isInteger(r?.razlicica)) t.stran.razlicica = r.razlicica;
     const poslani = new Map(paket.map((x) => [x.k, x]));
+    const pretvorba = !!t.pretvori;
+    t.pretvori = 0;
     for (const x of r?.kosi || []) {
       const k = kljuc(x.kx, x.ky), p = poslani.get(k);
+      // pretvorba: odgovor ima vse kose table; neposlani so kosi osnove (vsebina enaka osnovi), z novo različico
+      if (!p && pretvorba) {
+        t.nalozeni.set(k, { razlicica: x.razlicica, niz: t.nalozeni.get(k)?.niz ?? null });
+        if (x.razlicica) t.kazalo.set(k, x.razlicica);
+        continue;
+      }
       if (!p) continue;
       t.nalozeni.set(k, { razlicica: x.razlicica, niz: p.z ? p.z.niz : null });
       if (x.razlicica) t.kazalo.set(k, x.razlicica);
@@ -468,6 +485,13 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       obPolno(t.zid, t.stran, k);
       return true;
     };
+    // spor ob pretvorbi (tabla se je medtem spremenila drugje) ali brez združevanja: tvoja različica gre na novo stran
+    // (obSporu, kot spor cele strani); tabla do takrat ne pošilja (t.spor)
+    if (e.status === 409 && e.code === "zvezek_razlicica" && obSporu && (t.pretvori || !zdruziSpor)) {
+      t.spor = true;
+      setTimeout(() => lastna(t) && obSporu(t.zid, t.stran));
+      return false;
+    }
     if (e.status === 409 && e.code === "zvezek_razlicica" && kosi.length) {
       obZdruzeno(t.zid, t.stran, vstavi(t, await beri(t.pot, kosi), true), { spor: true });
       return true;
@@ -501,8 +525,15 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       let znova = false;
       for (const paket of pr.seznam.length ? vPakete(pr.seznam, t.meja) : [[]]) {
         if (t.pozabljena) return null;
+        if (t.spor) throw new NapakaZvezka(409, { code: "zvezek_razlicica" });
+        // prvi paket table v enem zapisu jo pretvori (strežnik prej shrani različico); kosi v njem so celi
+        const pretvori = t.pretvori;
         try {
-          uspeh(t, paket, await zahteva(t.pot, { method: "PUT", body: { pf: PF_KOSI, glava: pr.glava, kosi: teloKosov(paket) }, odhod }), pr.glava);
+          uspeh(t, paket, await zahteva(t.pot, { method: "PUT", body: { pf: PF_KOSI, glava: pr.glava, kosi: teloKosov(paket), ...(pretvori ? { pretvori } : {}) }, odhod }), pr.glava);
+          if (pretvori) {
+            await naNapravo(t); // kopije kosov, ki še niso shranjeni, preden se pozabi kopija cele strani
+            await t.obPretvorjeno(t.zid, t.stran);
+          }
         } catch (e) {
           if (t.pozabljena) return null;
           if (!(e instanceof NapakaZvezka) || !(await obZavrnitvi(t, e, paket))) throw e;
@@ -632,8 +663,9 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
   }
   const odjavi = prijaviOdprto({
     predOdjavo,
-    kljuci: () => [...table.values()].flatMap((t) => [...t.vNapravi.keys()].map((k) => kljucNaNapravi(t, k))),
-    mreza: (k) => [...table.values()].some((t) => caka.has(t.sid) && String(k).startsWith(`${t.p}:`)),
+    // tabla med pretvorbo: tudi kopija cele strani (shramba.js) je njena (ne gre kot zapis cele strani)
+    kljuci: () => [...table.values()].flatMap((t) => [...(t.pretvori ? [t.p] : []), ...[...t.vNapravi.keys()].map((k) => kljucNaNapravi(t, k))]),
+    mreza: (k) => [...table.values()].some((t) => caka.has(t.sid) && (String(k).startsWith(`${t.p}:`) || (t.pretvori && k === t.p))),
   });
 
   return {
@@ -680,6 +712,11 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       stanje();
     },
     zapriTablo,
+    // spor (obSporu) ni rešen (nova stran ni nastala): tabla spet pošilja, ob naslednjem zapisu znova 409 in obSporu
+    koncajSpor(sid) {
+      const t = table.get(sid);
+      if (t) t.spor = false;
+    },
     // »Poskusi znova«: zavrnjene in čakajoče table takoj znova; zadržani kosi (razen neberljivih) gredo znova
     poskusiZnova() {
       for (const t of table.values()) {

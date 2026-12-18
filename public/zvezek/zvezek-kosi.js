@@ -20,15 +20,23 @@
 //   črnilom vseh kosov (tisk in PDF, posnetek, prepis rokopisa) in število neberljivih kosov; stran v urejevalniku ostane pod mejo pomnilnika. zaSlicico(st): kopija s
 //   NAJ_SLICICA najgostejšimi kosi za sličico (manjkajoči se naložijo v ozadju, nato ur.osveziSlicico).
 // - Stanje v glavi združi obe shrambi (skupnoStanje: napaka > ni povezave > shranjujem > shranjeno). Po sporu (409)
-//   se tabla nariše znova in obvestilo pove, da so spremembe združene.
+//   se tabla nariše znova in obvestilo pove, da so spremembe združene (SPOR_ZDRUZI; false: tvoja različica gre na
+//   novo stran kot pri celi strani).
+// - Vklop (PR 7, načrt §4): nova neskončna tabla je takoj tabla iz kosov (shramba.js novaStran in ustvari s kosi: 1);
+//   tabla v enem zapisu se pretvori ob prvem zapisu (vKose, shramba-kosi.js pretvori), spor ob pretvorbi gre na novo
+//   stran.
 import { ustvariShramboKosov, beri } from "./shramba-kosi.js";
-import { vidniKosi, kosPoteze, kljuc, izKljuca, razdeli } from "./kosi.js";
+import { vidniKosi, kosPoteze, kljuc, izKljuca, razdeli, zapisKosa, zapisPoteze, zapisPredmeta } from "./kosi.js";
 import { KOS, kljucKosa, okvir, obseg } from "./poteza.js";
 import { NapakaZvezka } from "./shramba.js";
 import { naloziVse, izberiKose, preberiKose, sestavi, okvirjiNenalozenih, steviloVidnih, NAJ_SLICICA } from "./kosi-vse.js";
 import { obrisiKosov } from "./stran-risanje.js";
 
 export const MAX_CISTIH = 24;
+// Spor na tabli iz kosov (409: druga naprava je medtem spremenila iste kose): true = spremembe obeh naprav se združijo v
+// isto tablo (obvestilo zv.chunks.merged); false = kot spor cele strani, tvoja različica (naloženi del table) postane
+// nova stran za njo (zv.conflict). Odločitev j (kartica): priporočeno združevanje.
+export const SPOR_ZDRUZI = true;
 const ZAMIK_SLICICE = 1000; // ms po nalaganju vidnih kosov, preden sličica prebere svoje kose
 const RED = ["saved", "saving", "offline", "error"];
 const stanja = { cela: ["saved", null], kosi: ["saved", null] };
@@ -50,6 +58,8 @@ function shrambaZa(studentId) {
     },
     obZdruzeno: (...a) => g.cilj?.obZdruzeno(...a),
     obPolno: (...a) => g.cilj?.obPolno(...a),
+    zdruzi: SPOR_ZDRUZI,
+    obSporu: (...a) => g.cilj?.obSporu(...a),
   });
   return (skupna = g);
 }
@@ -83,12 +93,29 @@ function vnosKazala(k, kos, prej) {
   return [kx, ky, prej?.[2] ?? 0, prej?.[3] ?? 0, Math.floor(x0), Math.floor(y0), Math.ceil(x1), Math.ceil(y1), kos.poteze.length];
 }
 
+// Kosi osnove za pretvorbo (shramba-kosi.js odpriTablo pretvori): vsebina strežnika ob nalaganju table v enem zapisu
+// (zvezek.js stranIzStreznika: osnovaTable), razdeljena na kose kot vsebina v pomnilniku.
+function osnovaPretvorbe(st) {
+  const o = st.osnovaTable;
+  const osnova = new Map();
+  for (const [k, kos] of razdeli(o.poteze, o.predmeti)) {
+    const z = zapisKosa(kos);
+    if (z) osnova.set(k, z.niz);
+  }
+  return { razlicica: o.razlicica, osnova };
+}
+// Vsebina strani v pomnilniku kot zapis cele strani (za spor: zvezek.js spor naredi iz nje novo stran).
+const zapisCele = (st) => ({ v: 1, ob: obseg(st), poteze: st.poteze.map((s) => zapisPoteze(s).z), predmeti: (st.predmeti || []).map((p) => zapisPredmeta(p)?.z).filter(Boolean) });
+
 // ur: urejevalnik (zvezek.js: pogon, strani, zid, koren, D, t, napakaBesedilo, izrisiSlicice, steviloPotez).
-// cela: shramba strani (shramba.js); stanje(s, koda): stanje v glavi; polno(zid, stran): stran je polna.
-export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, polno = () => {} }) {
+// cela: shramba strani (shramba.js); stanje(s, koda): stanje v glavi; polno(zid, stran): stran je polna;
+// spor(zid, stran, vsebina): tvoja različica kot nova stran za stranjo (zvezek.js spor), vrne true, ko je nastala.
+export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, polno = () => {}, spor = async () => false }) {
   const tabele = new Map(); // stran → { sid, kazalo: Map ključ → vnos, rabljen: Map ključ → tik, nalaga: Set, odpiranje }
   const koncane = new WeakSet(); // strani, katerih tabla je zaprta za vedno (izbrisana, vrnjena različica)
   const polniKosi = new Set(); // "sid:k": obvestilo o polnem kosu enkrat
+  const vSporu = new Set(); // strani, katerih različica gre na novo stran (obSporu)
+  const pisanjeCele = new Map(); // stran med pretvorbo → zadnji zapis kopije cele strani na napravo
   let g = null; // skupna shramba kosov (shrambaZa), ob prvi tabli iz kosov
   let tik = 0, raf = 0, nalaganje = 0, konec = false;
   const jeKosi = (st) => st?.kosi === 1;
@@ -105,6 +132,22 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
       for (const k of kljuci) t.rabljen.set(k, tik);
       osvezi(st, spor);
       if (spor) ur.D.toast(ur.t("zv.chunks.merged"));
+    },
+    // spor brez združevanja (pretvorba ali SPOR_ZDRUZI false): tvoja različica postane nova stran (zvezek.js spor;
+    // ta pokliče pozabiNaNapravi, ki tablo te strani pozabi, nato stran zamenja s strežnikovo). Ne uspe: tabla spet
+    // pošilja (nov 409 in nov poskus ob naslednji spremembi).
+    async obSporu(zid, st) {
+      if (zid !== ur.zid || !tabele.has(st) || vSporu.has(st)) return;
+      vSporu.add(st);
+      let ok = false;
+      try {
+        ok = await spor(zid, st, zapisCele(st));
+      } catch {}
+      vSporu.delete(st);
+      if (!ok) g?.s.koncajSpor(st.id);
+      // nova stran je nastala, strežnikove pa ni bilo mogoče naložiti: tabla te strani se odpre znova (spremembe se ne
+      // izgubijo; ob naslednjem zapisu se združijo ali gredo znova na novo stran)
+      else if (ur.strani.includes(st)) koncane.delete(st);
     },
     obPolno(zid, st, k) {
       if (zid !== ur.zid) return;
@@ -147,7 +190,7 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     const t = { sid: st.id, kazalo: new Map((st.kazalo || []).map((v) => [kljuc(v[0], v[1]), v])), rabljen: new Map(), nalaga: new Set() };
     tabele.set(st, t);
     t.odpiranje = sk()
-      .odpriTablo(ur.zid, st, { kazalo: st.kazalo || [] })
+      .odpriTablo(ur.zid, st, { kazalo: st.kazalo || [], pretvori: st.osnovaTable ? { ...osnovaPretvorbe(st), obPretvorjeno: pretvorjena } : null })
       .then(() => osvezi(st))
       .catch(() => {});
     return t;
@@ -191,6 +234,7 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   // in ko je shramba spet shranjena (pospravi), zato je meja dosežena, ko je tabla shranjena in nič se ne nalaga.
   // Dragi shranjena (razdeli vse poteze) šele, ko so kandidati.
   function odlozi(st, t, okno) {
+    if (st.osnovaTable) return; // med pretvorbo ostanejo vsi kosi (na strežniku jih še ni)
     const s = g.s;
     const nalozeni = [...t.rabljen.keys()].filter((k) => s.nalozen(t.sid, k));
     if (nalozeni.length <= MAX_CISTIH) return;
@@ -361,14 +405,41 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     return t && g ? g.s.zapriTablo(t.sid) : Promise.resolve();
   }
 
+  // Pretvorba (načrt §4): neskončna tabla v enem zapisu (z osnovo, zvezek.js stranIzStreznika) se ob prvem zapisu
+  // shrani kot tabla iz kosov; prvi PUT …/kosi ima pretvori (strežnik prej shrani različico). Do uspeha ostane kopija
+  // cele strani na napravi (shramba.js naNapravo; kopij kosov še ni), potem jo zamenjajo kopije kosov (obPretvorjeno).
+  // Zavrnjena pretvorba (npr. 413 zvezek_poln) pusti tablo v enem zapisu in jo poskusi znova ob naslednji spremembi.
+  function vKose(st) {
+    if (jeKosi(st)) return true;
+    if (st?.format !== "neskoncna" || !st.osnovaTable) return false;
+    st.kosi = 1;
+    st.kazalo = [];
+    return true;
+  }
+  // tabla v enem zapisu je pretvorjena: kopija cele strani na napravi ni več potrebna (kosi imajo svoje kopije); tudi
+  // ko se urejevalnik zapira (zadnji zapis ob zapiranju table)
+  async function pretvorjena(zid, st) {
+    delete st.osnovaTable;
+    await pisanjeCele.get(st);
+    pisanjeCele.delete(st);
+    await cela.pozabiNaNapravi(zid, st.id).catch(() => {});
+  }
+  function kopijaCele(zid, st) {
+    if (!st.osnovaTable) return;
+    const p = (pisanjeCele.get(st) || Promise.resolve()).then(() => cela.naNapravo(zid, st)).catch(() => {});
+    pisanjeCele.set(st, p);
+  }
+
   const shramba = Object.create(cela);
   Object.assign(shramba, {
     shraniKasneje(zid, st) {
-      if (!jeKosi(st)) return cela.shraniKasneje(zid, st);
+      if (!vKose(st)) return cela.shraniKasneje(zid, st);
+      kopijaCele(zid, st);
       if (tablaZa(st)) sk().shraniKasneje(zid, st);
     },
     async shraniZdaj(zid, st) {
-      if (!jeKosi(st)) return cela.shraniZdaj(zid, st);
+      if (!vKose(st)) return cela.shraniZdaj(zid, st);
+      kopijaCele(zid, st);
       const t = tablaZa(st);
       if (!t) return;
       await t.odpiranje;
@@ -380,6 +451,17 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     poskusiZnova() {
       cela.poskusiZnova();
       g?.s.poskusiZnova();
+    },
+    // spor (obSporu): tvoja različica je na novi strani, tabla te strani se pozabi (s kopijami kosov), preden jo
+    // urejevalnik zamenja s strežnikovo
+    async pozabiNaNapravi(zid, sid) {
+      const st = stranZ(sid);
+      if (vSporu.has(st)) {
+        tabele.delete(st);
+        koncane.add(st);
+        await g?.s.pozabiTablo(zid, sid);
+      }
+      return cela.pozabiNaNapravi(zid, sid);
     },
     async izbrisiStran(zid, sid) {
       const st = stranZ(sid);

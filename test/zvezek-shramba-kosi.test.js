@@ -10,8 +10,8 @@ globalThis.addEventListener ||= (t, f) => ((poslusalci[t] ||= []).push(f));
 globalThis.removeEventListener ||= (t, f) => (poslusalci[t] = (poslusalci[t] || []).filter((x) => x !== f));
 const { ustvariShramboKosov, vPakete, PAKET_B } = await import("../public/zvezek/shramba-kosi.js");
 const { posljiPredOdjavo } = await import("../public/zvezek/shramba.js");
-const { zapisKosa, kljuc } = await import("../public/zvezek/kosi.js");
-const { razdeliNaKose, potrebenPf, PF_KOSI } = await import("../public/zvezek/poteza.js");
+const { zapisKosa, kljuc, razdeli } = await import("../public/zvezek/kosi.js");
+const { razdeliNaKose, potrebenPf, PF_KOSI, vZapis, izZapisa } = await import("../public/zvezek/poteza.js");
 
 const poteza = (x, y, n = 3) => ({ o: "pero", b: "modra", d: 0, pts: Array.from({ length: n }, (_, i) => [x + i * 7, y + ((i * 13) % 50), 0.5]) });
 const stran = (id) => ({ id, format: "neskoncna", ob: [0, 0, 3200, 2400], razlicica: 1, poteze: [], predmeti: [] });
@@ -60,6 +60,17 @@ function streznik() {
     const b = JSON.parse(o.body);
     assert.equal(b.pf, PF_KOSI);
     for (const x of b.kosi) for (const [kk] of x.vsebina ? razdeliNaKose(x.vsebina) : []) assert.equal(kk, kljuc(x.kx, x.ky), "poteza v svojem kosu");
+    // tabla v enem zapisu (s.enZapis: { poteze, predmeti } zapisi): pretvori iz iste različice jo razdeli na kose, nato
+    // zapiše poslane kose čeznje (kot server/zvezek-kosi.js); odgovor ima vse kose
+    if (s.enZapis || b.pretvori !== undefined) {
+      if (!s.enZapis || b.pretvori !== s.razlicica || b.kosi.some((x) => x.razlicica)) return odgovor(409, { code: "zvezek_razlicica", razlicica: s.razlicica, kosi: [] });
+      s.razlicica++;
+      const vsi = new Set();
+      for (const [k, x] of razdeliNaKose(s.enZapis)) (s.kosi.set(k, { razlicica: s.razlicica, vsebina: { v: 1, poteze: x.poteze, predmeti: x.predmeti } }), vsi.add(k));
+      for (const x of b.kosi) (x.vsebina ? s.kosi.set(kljuc(x.kx, x.ky), { razlicica: s.razlicica, vsebina: x.vsebina }) : s.kosi.delete(kljuc(x.kx, x.ky)), vsi.add(kljuc(x.kx, x.ky)));
+      s.enZapis = null;
+      return odgovor(200, { razlicica: s.razlicica, kosi: [...vsi].map((k) => ({ kx: Number(k.split(",")[0]), ky: Number(k.split(",")[1]), razlicica: s.kosi.has(k) ? s.razlicica : 0 })) });
+    }
     const zastareli = b.kosi.filter((x) => (s.kosi.get(kljuc(x.kx, x.ky))?.razlicica || 0) !== x.razlicica);
     if (zastareli.length) return odgovor(409, { code: "zvezek_razlicica", razlicica: s.razlicica, kosi: zastareli.map((x) => ({ kx: x.kx, ky: x.ky, razlicica: s.kosi.get(kljuc(x.kx, x.ky))?.razlicica || 0 })) });
     const neb = b.kosi.filter((x) => s.neberljivi.has(kljuc(x.kx, x.ky)));
@@ -639,4 +650,106 @@ test("odpriTablo z novo stranjo z istim id (zamenjana stran): stara tabla se zap
   await sh.izprazni();
   assert.equal(s.kosi.get("2,0").vsebina.poteze.length, 1);
   assert.ok(sh.shranjena(34));
+});
+
+// Osnova pretvorbe (kot zvezek-kosi.js osnovaPretvorbe): kosi vsebine strežnika v enem zapisu.
+function osnova(poteze) {
+  const out = new Map();
+  for (const [k, kos] of razdeli(poteze, [])) out.set(k, zapisKosa(kos).niz);
+  return out;
+}
+
+test("pretvorba (PR 7): prvi zapis pretvori tablo v enem zapisu; pošlje le cele spremenjene kose, nato običajno", async () => {
+  const s = streznik();
+  const zacetne = [poteza(10, 10), poteza(1300, 10), poteza(2500, 1300)];
+  s.enZapis = { poteze: zacetne.map((x) => vZapis(x, [-16000, -16000, 16000, 16000])), predmeti: [] };
+  const pretvorjene = [];
+  const { sh, zadnje } = shramba(40, { obPretvorjeno: (zid, st) => pretvorjene.push(st.id) });
+  const st = { ...stran(40), razlicica: s.razlicica, poteze: s.enZapis.poteze.map(izZapisa) };
+  await sh.odpriTablo(1, st, { kazalo: [], pretvori: { razlicica: s.razlicica, osnova: osnova(st.poteze) } });
+  assert.ok(sh.nalozen(40, "0,0") && sh.nalozen(40, "1,0") && sh.nalozen(40, "2,1"), "kosi osnove so naloženi");
+  assert.deepEqual(sh.odlozi(40, ["0,0", "1,0"]), [], "med pretvorbo se nič ne odloži");
+  st.poteze.splice(1, 1); // zbriše potezo v 1,0
+  st.poteze.push(poteza(40, 40)); // doda v 0,0
+  sh.shraniKasneje(1, st);
+  assert.deepEqual(await sh.naNapravi(1, 40), [], "pred pretvorbo brez kopij kosov");
+  await sh.izprazni();
+  const [put] = puti(s);
+  assert.equal(put.body.pretvori, 1);
+  assert.deepEqual(put.body.kosi.map((x) => [x.kx, x.ky, x.razlicica, x.vsebina?.poteze.length ?? null]).sort(), [[0, 0, 0, 2], [1, 0, 0, null]], "cela spremenjena kosa, nespremenjen 2,1 ne");
+  assert.deepEqual([...s.kosi.keys()].sort(), ["0,0", "2,1"]);
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 2);
+  assert.deepEqual(pretvorjene, [40]);
+  assert.deepEqual(zadnje(), ["saved", null]);
+  assert.equal(st.razlicica, s.razlicica);
+  // naslednji zapis v neposlan kos osnove: z različico pretvorbe, brez spora in brez pretvori
+  st.poteze.push(poteza(2600, 1400));
+  await sh.shraniZdaj(1, st);
+  const drugi = puti(s)[1].body;
+  assert.equal(drugi.pretvori, undefined);
+  assert.deepEqual(drugi.kosi.map((x) => [x.kx, x.ky, x.razlicica]), [[2, 1, 2]]);
+  assert.equal(s.kosi.get("2,1").vsebina.poteze.length, 2);
+  assert.equal(puti(s).length, 2, "brez 409");
+  assert.ok(sh.shranjena(40));
+});
+
+test("pretvorba (PR 7): 413 zvezek_poln pusti tablo v enem zapisu, nov poskus ob naslednji spremembi", async () => {
+  const s = streznik();
+  s.enZapis = { poteze: [vZapis(poteza(10, 10), [-16000, -16000, 16000, 16000])], predmeti: [] };
+  const { sh, zadnje } = shramba(41);
+  const st = { ...stran(41), razlicica: s.razlicica, poteze: s.enZapis.poteze.map(izZapisa) };
+  await sh.odpriTablo(1, st, { kazalo: [], pretvori: { razlicica: s.razlicica, osnova: osnova(st.poteze) } });
+  st.poteze.push(poteza(30, 30));
+  s.prisiliPut.push([413, { error: "Zvezki so polni.", code: "zvezek_poln" }]);
+  await sh.shraniZdaj(1, st);
+  assert.deepEqual(zadnje(), ["error", "zvezek_poln"]);
+  assert.ok(s.enZapis, "tabla ostane v enem zapisu");
+  st.poteze.push(poteza(60, 60));
+  sh.shraniKasneje(1, st);
+  await sh.izprazni();
+  assert.equal(puti(s).at(-1).body.pretvori, 1);
+  assert.equal(s.enZapis, null);
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 3);
+  assert.deepEqual(zadnje(), ["saved", null]);
+});
+
+test("spor brez združevanja (zdruzi: false) in spor pretvorbe: obSporu, tabla ne pošilja, dokler koncajSpor", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(10, 10)]);
+  const spori = [];
+  const A = shramba(42), B = shramba(43, { zdruzi: false, obSporu: (zid, st) => spori.push(st) });
+  const sa = stran(5), sb = stran(5);
+  for (const [x, st] of [[A, sa], [B, sb]]) {
+    await x.sh.odpriTablo(1, st, { kazalo: s.kazalo() });
+    await x.sh.nalozi(5, ["0,0"]);
+  }
+  sa.poteze.push(poteza(100, 100));
+  await A.sh.shraniZdaj(1, sa);
+  sb.poteze.push(poteza(200, 200));
+  await B.sh.shraniZdaj(1, sb);
+  await cakaj(() => spori.length === 1);
+  assert.equal(spori[0], sb);
+  assert.equal(sb.poteze.length, 2, "brez združevanja");
+  assert.deepEqual(B.zadnje(), ["error", "zvezek_razlicica"]);
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 2, "na strežniku le A");
+  const n = puti(s).length;
+  sb.poteze.push(poteza(300, 300));
+  await B.sh.shraniZdaj(1, sb);
+  assert.equal(puti(s).length, n, "med sporom ne pošilja");
+  B.sh.koncajSpor(5);
+  await B.sh.shraniZdaj(1, sb);
+  await cakaj(() => spori.length === 2);
+  // pretvorba, ko je bila tabla medtem spremenjena drugje: obSporu tudi z združevanjem
+  const s2 = streznik();
+  s2.enZapis = { poteze: [vZapis(poteza(10, 10), [-16000, -16000, 16000, 16000])], predmeti: [] };
+  const spori2 = [];
+  const C = shramba(44, { obSporu: (zid, st) => spori2.push(st) });
+  const sc = { ...stran(6), razlicica: s2.razlicica, poteze: s2.enZapis.poteze.map(izZapisa) };
+  await C.sh.odpriTablo(1, sc, { kazalo: [], pretvori: { razlicica: s2.razlicica, osnova: osnova(sc.poteze) } });
+  s2.razlicica++; // druga naprava je shranila celo stran
+  sc.poteze.push(poteza(50, 50));
+  await C.sh.shraniZdaj(1, sc);
+  await cakaj(() => spori2.length === 1);
+  assert.ok(s2.enZapis, "brez pretvorbe");
+  assert.deepEqual(C.zdruzeni, []);
 });

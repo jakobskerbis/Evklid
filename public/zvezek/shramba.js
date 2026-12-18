@@ -318,7 +318,8 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
 
   return {
     seznam: () => klic(""),
-    ustvari: (naslov, predloga, rezultat, format) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}), ...(format ? { format } : {}) } }),
+    // kosi: 1: nova neskončna tabla je takoj tabla iz kosov (strežnik velja le za neskončno tablo; zvezek-kosi.js)
+    ustvari: (naslov, predloga, rezultat, format) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}), ...(format ? { format } : {}), kosi: 1 } }),
     preimenuj: (zid, naslov, rezultat) => klic(`/${zid}`, { method: "PATCH", body: { naslov, ...(rezultat ? { rezultat } : {}) } }),
     izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
     odpri: (zid) => klic(`/${zid}`),
@@ -334,7 +335,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     shraniElement: (ime, vsebina) => klic("/elementi", { method: "POST", body: { ime, vsebina } }),
     izbrisiElement: (eid) => klic(`/elementi/${eid}`, { method: "DELETE" }),
     // format (funkcija 30): velikost in lega strani; brez: kot stran za, sicer kot zvezek (strežnik)
-    novaStran: (zid, { za = null, predloga, format } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}), ...(format ? { format } : {}) } }),
+    novaStran: (zid, { za = null, predloga, format } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}), ...(format ? { format } : {}), kosi: 1 } }),
     // funkcija 9: prerazporedi; podvoji ali kopiraj (najprej se shrani čakajoči zapis, da kopija dobi zadnjo različico)
     premakniStran: (zid, sid, na) => klic(`/${zid}/strani/${sid}/premakni`, { method: "POST", body: { na } }),
     kopirajStran: async (zid, sid, v = null) => {
@@ -404,6 +405,8 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
       klic("/prepis", { method: "POST", body: { zid, sid, razlicica, ...(slike.length > 1 ? { slike } : { image: slike[0] }) } }),
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
+    // le kopija na napravi, brez zapisa na strežnik (tabla v enem zapisu med pretvorbo v kose, zvezek-kosi.js)
+    naNapravo: (zid, stran) => vrstaZapisi(kljuc(zid, stran.id), { vsebina: zapis(stran), razlicica: stran.razlicica, zid, sid: stran.id }),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.
     poskusiZnova() {
       for (const sid of [...zavrnjene.keys(), ...caka.keys()]) {

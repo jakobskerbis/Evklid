@@ -181,7 +181,14 @@ async function knjiznica() {
 
 // v: vsebina s strežnika ali naprave (neskončna tabla ima v njej obseg ob, predmeti so lahko pri negativnih koordinatah)
 const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format), obsegVsebine({ format, ob: v.ob }))).filter(Boolean) : []);
-const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), ...(s.format === "neskoncna" ? { ob: obseg({ format: s.format, ob: s.vsebina?.ob }) } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}), ...(Array.isArray(s.kosi) ? { kosi: 1, kazalo: s.kosi } : {}) });
+// Neskončna tabla v enem zapisu dobi osnovo za pretvorbo v kose (zvezek-kosi.js osnovaPretvorbe): vsebino strežnika,
+// kot je bila ob nalaganju (poteze se ne spreminjajo na mestu, zato zadošča kopija seznama; predmeti se lahko, zato
+// svoji).
+const stranIzStreznika = (s) => {
+  const st = { id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), ...(s.format === "neskoncna" ? { ob: obseg({ format: s.format, ob: s.vsebina?.ob }) } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}), ...(Array.isArray(s.kosi) ? { kosi: 1, kazalo: s.kosi } : {}) };
+  if (s.format === "neskoncna" && !st.kosi) Object.defineProperty(st, "osnovaTable", { value: { razlicica: st.razlicica, poteze: st.poteze.slice(), predmeti: predmetiIz(structuredClone({ ob: s.vsebina?.ob, predmeti: s.vsebina?.predmeti }), s.format) }, configurable: true, writable: true });
+  return st;
+};
 const shrambaStrani = () => shramba; // urejevalnik ima svoj ovoj (zvezek-kosi.js)
 // Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
 const vejica = () => {
@@ -396,7 +403,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     get zivoEl() { return zivoEl; }, get naDotik() { return naDotik; }, get naloziVse() { return kosi.naloziVse; }, get osveziSlicico() { return osveziSlicico; },
   };
   // tabla iz kosov (zvezek-kosi.js): shranjevanje po kosih in nalaganje po vidnem delu; urejevalnik shranjuje prek ovoja
-  const kosi = ustvariKoseZvezka(ur, { cela: shrambaStrani(), studentId: shrambaZa, stanje: (s, koda) => urejevalnik?.stanje(s, koda), polno: (...a) => urejevalnik?.polno(...a) });
+  const kosi = ustvariKoseZvezka(ur, { cela: shrambaStrani(), studentId: shrambaZa, stanje: (s, koda) => urejevalnik?.stanje(s, koda), polno: (...a) => urejevalnik?.polno(...a), spor: async (...a) => (urejevalnik ? urejevalnik.spor(...a) : false) });
   const shramba = kosi.shramba;
   const { izberiElement, shraniKotElement, izberiPapir, nastavitveZvezka } = ustvariIzbire(ur);
   const { moznostiStrani } = ustvariMoznostiStrani(ur);
