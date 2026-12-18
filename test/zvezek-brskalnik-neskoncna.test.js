@@ -837,3 +837,83 @@ test("neskončna tabla, odločitev 6: prepis rokopisa v 4 izrezih (slike), A4 en
     }
   });
 });
+
+// Zravnava (ideja 47) in besedilo v pisavi (ideja 50) po obsegu table: črte so čez ves obseg (tudi pri negativnem y,
+// brez glave strani), besedilo se vstavi kamorkoli na tabli, predolgo je šele čez višino obsega (ne strani A4).
+test("neskončna tabla: zravnava na črto pri negativnem y; besedilo v pisavi na črti pri negativnem y, daljše od strani A4", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Črte", format: "neskoncna", predloga: "crte" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 3200, 2400];
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: [], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const potezeStrani = async (pogoj) => {
+      let zadnje = null;
+      for (let k = 0; k < 80; k++) {
+        zadnje = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze.map((s) => izZapisa(s).pts);
+        if (pogoj(zadnje)) return zadnje;
+        await p.waitForTimeout(150);
+      }
+      assert.fail(JSON.stringify(zadnje?.length));
+    };
+    const dna = (q) => q.map((pts) => Math.max(...pts.map(([, y]) => y)));
+    const razpon = (d) => Math.max(...d) - Math.min(...d);
+    const naCrti = (y) => Math.abs((y + 2) / 30 - Math.round((y + 2) / 30)) < 0.05;
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      // pogled levo zgoraj od začetne table (sredina pri -1000, -500)
+      await premakniPogled(p, -1800, -1300);
+      // osem »črk« (u) na poševni vrstici, 7° navzdol desno, osnovnica med črtama (nad tablo A4: y < 0)
+      const kot = (7 * Math.PI) / 180;
+      for (let i = 0; i < 8; i++) {
+        const x = -1200 + i * 28 * Math.cos(kot), y = -588 + i * 28 * Math.sin(kot);
+        await potezaNaTabli(p, Array.from({ length: 9 }, (_, k) => [x + 2.5 * k, y - 18 * Math.abs(Math.cos((Math.PI * k) / 8))]), { id: 60 + i });
+      }
+      assert.ok(razpon(dna(await potezeStrani((q) => q.length === 8))) > 20, "poševno");
+      await p.locator('[data-orodje="laso"]').click();
+      await potezaNaTabli(p, [[-1220, -640], [-940, -640], [-940, -540], [-1220, -540], [-1220, -638]], { id: 70 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.locator('[data-uredi="zravnaj"]').click();
+      await p.locator("#toast", { hasText: SL["zv.sel.straightenDone"] }).waitFor();
+      const po = dna(await potezeStrani((q) => q.length === 8 && razpon(dna(q)) < 2));
+      const y = po.reduce((s, v) => s + v, 0) / po.length;
+      assert.ok(naCrti(y) && y < -540 && y > -640, `osnovnica tik nad črto obsega: ${y}`);
+      // besedilo v pisavi: na sredini pogleda (y < 0), prva osnovnica na črti; 40 vrstic (1200 točk) je več kot stran A4
+      // brez glave (1010), a manj kot obseg table
+      await p.keyboard.press("Escape");
+      await p.locator('[data-orodje="pero"]').click();
+      const vstavi = async (besedilo) => {
+        if (!(await p.locator("[data-elementi]").isVisible()) && (await p.locator("[data-prip]").isVisible())) await p.locator("[data-prip]").click();
+        await p.locator("[data-elementi]").click();
+        const okno = p.locator(".zv-okence-elementi");
+        await okno.waitFor({ state: "visible" });
+        await okno.locator('textarea[name="besedilo"]').fill(besedilo);
+        await okno.locator('button[type="submit"]').click();
+        await okno.waitFor({ state: "detached" });
+      };
+      await vstavi("To je moj zapis.");
+      await p.locator(".zv-izbor-okence").waitFor();
+      const { besediloVPoteze } = await import("../public/zvezek/pisava.js");
+      const q1 = await potezeStrani((q) => q.length > 20);
+      const nove = q1.slice(8);
+      const vrh = Math.min(...nove.flatMap((pts) => pts.map(([, y]) => y)));
+      assert.ok(vrh < -300 && vrh > -800, `besedilo pri sredini pogleda: ${vrh}`);
+      assert.ok(naCrti(vrh + besediloVPoteze("To je moj zapis.").osnovnica), `prva osnovnica na črti: ${vrh}`);
+      await p.keyboard.press("Escape");
+      const n1 = q1.length;
+      await vstavi(Array.from({ length: 40 }, () => "a").join("\n"));
+      const q2 = await potezeStrani((q) => q.length >= n1 + 40);
+      const visina = Math.max(...q2.slice(n1).flatMap((pts) => pts.map(([, y]) => y))) - Math.min(...q2.slice(n1).flatMap((pts) => pts.map(([, y]) => y)));
+      assert.ok(visina > 1100, `40 vrstic: ${visina}`);
+      assert.equal(await p.locator("#toast", { hasText: SL["zv.elements.textTooLong"] }).count(), 0);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

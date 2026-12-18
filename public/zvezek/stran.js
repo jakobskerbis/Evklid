@@ -16,6 +16,7 @@ import { KARO, CRTE, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, S
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
 import { ustvariIzborPogona } from "./stran-izbor.js";
+import { prvaCrta } from "./zravnaj.js";
 import { ustvariPripomocke } from "./stran-pripomocki.js";
 import { ustvariCrkovanje } from "./stran-crkovanje.js";
 import { ustvariRazpored } from "./stran-neskoncna.js";
@@ -1313,10 +1314,11 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       v.dy = Math.max(najmanj, Math.floor(v.dy / KARO) * KARO);
       const vp = vrstaPapirja(st.predloga), korak = osnovnica == null ? 0 : vp === "crte" ? CRTE : vp === "karo" ? KARO : 0;
       if (korak) {
-        // osnovnica tik nad črto (kot pri zravnavi, ideja 47); na papirju s črtami ne nad prvo črto (glava)
-        // osnovnica je merjena od točk (y 0), okvir b pa vključuje debelino peresa
-        let crta = Math.max(vp === "crte" ? 3 * CRTE : korak, Math.round((v.dy + osnovnica + 2) / korak) * korak);
-        while (crta > korak && b.y1 + crta - 2 - osnovnica > Y1) crta -= korak;
+        // osnovnica tik nad črto (kot pri zravnavi, ideja 47); na papirju s črtami ne nad prvo črto (glava), na neskončni
+        // tabli ne nad prvo črto obsega. Osnovnica je merjena od točk (y 0), okvir b pa vključuje debelino peresa.
+        const nesk = jeNeskoncna(st), prva = prvaCrta(st.predloga, korak, nesk ? Y0 : null);
+        let crta = Math.max(prva, Math.round((v.dy + osnovnica + 2) / korak) * korak);
+        while (crta > (nesk ? prva : korak) && b.y1 + crta - 2 - osnovnica > Y1) crta -= korak;
         const dy = crta - 2 - osnovnica;
         if (b.y0 + dy >= Y0) v.dy = dy;
       }

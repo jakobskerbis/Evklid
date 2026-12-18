@@ -1,6 +1,6 @@
 // Zvezek, del risalnega pogona (iz stran.js ustvariPogon): konec lasa in vleka, zamenjava, dodajanje in čiščenje izbora
 // (funkcija 1). Stanje pogona pride prek ur (getterji in setterji v stran.js).
-import { okvir } from "./poteza.js";
+import { okvir, obseg, jeNeskoncna } from "./poteza.js";
 import { DOTIK, zEksponenti, izbrane, okvirIzbora, premakni } from "./laso.js";
 import { vIzboru, premakniOznako } from "./oznake.js";
 import { crtaDelitve } from "./oblike.js";
@@ -108,9 +108,10 @@ export function ustvariIzborPogona(ur) {
   function izborZravnaj() {
     const st = ur.izbor && ur.strani[ur.izbor.i];
     if (!st) return 0;
-    const [W, H] = ur.mere(ur.izbor.i);
+    // črte čez ves obseg (neskončna tabla: od zgornjega do spodnjega roba obsega, brez glave; stran: [0, 0, W, H])
+    const [W] = ur.mere(ur.izbor.i), [, Y0, , Y1] = obseg(st);
     const ostale = st.poteze.filter((s) => !ur.izbor.poteze.includes(s));
-    const { nove, spremenjenih } = zravnajRokopis(ur.izbor.poteze, { predloga: st.predloga, H, delitev: crtaDelitve(st.predloga, W), ostale });
+    const { nove, spremenjenih } = zravnajRokopis(ur.izbor.poteze, { predloga: st.predloga, H: Y1, Y0: jeNeskoncna(st) ? Y0 : null, delitev: crtaDelitve(st.predloga, W), ostale });
     if (!spremenjenih) return 0;
     const zamenjane = [];
     ur.izbor.poteze.forEach((s, k) => {

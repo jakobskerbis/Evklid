@@ -4,7 +4,7 @@ import { icon } from "../icons.js";
 import { risiPotezo } from "./stran.js";
 import { VGRAJENI, potezeVgrajenega, potezeElementa, narisiSlicico as slicicaElementa, zapisElementa } from "./elementi.js";
 import { okence, neskoncnaVklopljena, nastaviNeskoncno } from "./knjiznica.js";
-import { mereStrani } from "./poteza.js";
+import { obseg, jeNeskoncna } from "./poteza.js";
 import { vrstaPapirja, KARO, CRTE } from "./oblike.js";
 
 export function ustvariIzbire(ur) {
@@ -122,7 +122,8 @@ export function ustvariIzbire(ur) {
     if (!stran || ur.pogon.tekoca !== i || ur.strani[i] !== stran) return znova("zv.elements.textMoved");
     // vedno nastavitve peresa (ne označevalnika ali traku, ki sta morda izbrana)
     const n = ur.orodja.nastavitvePeresa();
-    const [W, H] = mereStrani(stran);
+    // velikost po obsegu (neskončna tabla: trenutni obseg, kamorkoli na tabli; stran: [0, 0, W, H] kot doslej)
+    const [X0, Y0, X1, Y1] = obseg(stran), W = X1 - X0, H = Y1 - Y0;
     // razmik vrstic po papirju: na karu dva kvadratka (vsaka osnovnica na črti mreže), sicer razmik črt
     const razmik = vrstaPapirja(stran.predloga) === "karo" ? 2 * KARO : CRTE;
     const { poteze: p, manjka, osnovnica } = besediloVPoteze(besedilo, { b: n.barva, d: n.debelina, w: n.sirina, sirina: Math.min(640, W - 120), razmik });
@@ -130,10 +131,11 @@ export function ustvariIzbire(ur) {
     if (manjka.length) return znova("zv.elements.textMissing", { chars: manjka.join(" ") });
     if (n.vrsta) for (const s of p) s.k = n.vrsta;
     if (!p.length) return;
-    // višje od strani (pod glavo): ne vstavi se (stisnjene poteze ob robu strani bi se ob shranjevanju pokvarile)
+    // višje od strani (pod glavo) ali od obsega table (brez glave): ne vstavi se (stisnjene poteze ob robu strani bi se
+    // ob shranjevanju pokvarile)
     let visina = 0;
     for (const s of p) for (const [, y] of s.pts) visina = Math.max(visina, y);
-    if (visina > H - 3 * CRTE - 20) return znova("zv.elements.textTooLong");
+    if (visina > H - (jeNeskoncna(stran) ? 0 : 3 * CRTE) - 20) return znova("zv.elements.textTooLong");
     if (!ur.pogon.vstavi(i, p, { osnovnica })) return znova("zv.elements.textFull");
     ur.fokusUredi();
   }

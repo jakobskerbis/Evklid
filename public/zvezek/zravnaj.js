@@ -45,7 +45,9 @@ export function korakCrt(predloga) {
   const v = vrstaPapirja(predloga);
   return v === "crte" ? CRTE : v === "karo" ? KARO : 0;
 }
-const prvaCrta = (predloga, korak) => (vrstaPapirja(predloga) === "crte" ? 3 * CRTE : korak);
+// Prva črta za pisanje: na strani pod glavo (papir s črtami) oziroma prva črta mreže pod robom; na neskončni tabli
+// (Y0: zgornji rob obsega, stran-risanje.js risiPapir riše črte čez ves obseg brez glave) prva črta pod robom obsega.
+export const prvaCrta = (predloga, korak, Y0 = null) => (Y0 != null ? (Math.floor(Y0 / korak) + 1) * korak : vrstaPapirja(predloga) === "crte" ? 3 * CRTE : korak);
 
 // Naklon (stopinje) robustne premice skozi točke [x, y]: mediana naklonov parov, vsaj dx narazen (Theil–Sen).
 export function naklonTock(t, dx = 1) {
@@ -207,10 +209,11 @@ export function vrsticeRokopisa(r, h, { delitev = null, pisano = false } = {}) {
   return vrstice.map((v) => ({ deli: v.deli.map((d) => ({ ...d, u: vUlomku.has(d) })), stran: v.stran })).sort((p, q) => ok(p).y0 - ok(q).y0);
 }
 
-// poteze: izbor (s.pts [x, y, ...]); predloga strani; H višina strani; delitev: x delitve strani ali null;
+// poteze: izbor (s.pts [x, y, ...]); predloga strani; H višina strani (spodnji rob); Y0: zgornji rob obsega neskončne
+// table (null: stran, prva črta po predlogi); delitev: x delitve strani ali null;
 // ostale: druge poteze strani (črte z njihovim zapisom so zasedene, trak nad vrstico jo pusti, kot je).
 // Vrne { nove (poravnan z vhodom; nespremenjena poteza je isti predmet), spremenjenih, vrstic, skic }.
-export function zravnajRokopis(poteze, { predloga = "prazno", H = 1120, delitev = null, ostale = [] } = {}) {
+export function zravnajRokopis(poteze, { predloga = "prazno", H = 1120, Y0 = null, delitev = null, ostale = [] } = {}) {
   const nove = [...poteze];
   const idx = new Map(poteze.map((s, i) => [s, i]));
   const korak = korakCrt(predloga);
@@ -347,9 +350,9 @@ export function zravnajRokopis(poteze, { predloga = "prazno", H = 1120, delitev 
   for (const { st, hv, deli, dna, cilj } of pripravljene) {
     // 5. osnovnica (mediana dna črk brez repkov in indeksov) na najbližjo prosto črto pod prejšnjo vrstico v stolpcu
     const visina = unija(deli.map((d) => d.b)).h;
-    if (korak && !gosto && dna.length && hv <= 2.5 * korak && visina <= 4 * korak && cilj >= prvaCrta(predloga, korak) - 0.5 * korak) {
+    if (korak && !gosto && dna.length && hv <= 2.5 * korak && visina <= 4 * korak && cilj >= prvaCrta(predloga, korak, Y0) - 0.5 * korak) {
       const zadnjaCrta = Math.floor(H / korak) * korak;
-      let crta = Math.max(prvaCrta(predloga, korak), Math.min(zadnjaCrta, Math.round(cilj / korak) * korak));
+      let crta = Math.max(prvaCrta(predloga, korak, Y0), Math.min(zadnjaCrta, Math.round(cilj / korak) * korak));
       // vrstica pod prejšnjo vsaj za višino svojih črk (na karu dve vrstici ne prideta druga na drugo)
       const nad = Math.min(cilj - unija(deli.map((d) => d.b)).y0, 2 * hv);
       const najblizja = crta;
@@ -363,7 +366,7 @@ export function zravnajRokopis(poteze, { predloga = "prazno", H = 1120, delitev 
       let ok2 = crta <= zadnjaCrta && Math.abs(crta - cilj) <= (crta !== najblizja ? korak : ZRAVNAJ.okno * korak) + 2;
       if (!ok2 && premikPrej) {
         // ni proste črte blizu: črta, kamor jo prinese premik prejšnje vrstice (prvi pritisk da končno stanje)
-        crta = Math.max(prvaCrta(predloga, korak), Math.round((cilj + premikPrej + ZRAVNAJ.nadCrto) / korak) * korak);
+        crta = Math.max(prvaCrta(predloga, korak, Y0), Math.round((cilj + premikPrej + ZRAVNAJ.nadCrto) / korak) * korak);
         while (crta <= zadnjaCrta && !prosta(crta)) crta += korak;
         ok2 = crta <= zadnjaCrta && Math.abs(crta - (cilj + premikPrej + ZRAVNAJ.nadCrto)) <= ZRAVNAJ.okno * korak + 2;
       }
