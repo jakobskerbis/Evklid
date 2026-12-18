@@ -20,7 +20,7 @@ import { ustvariPripomocke } from "./stran-pripomocki.js";
 import { ustvariCrkovanje } from "./stran-crkovanje.js";
 import { ustvariRazpored } from "./stran-neskoncna.js";
 import { epapir, risiStran, risiPapir, risiPotezo, jePapirTemen, pozabiPot, LOD, slikaCrnila, narisiSlikoCrnila } from "./stran-risanje.js";
-export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez, LOD, slikaCrnila } from "./stran-risanje.js";
+export { pozabiPot, nastaviEpapir, jeEpapir, BARVE_PAPIRJA, nastaviPapir, jePapirTemen, papirZdaj, crniloNaTemnem, risiPotezo, risiPapir, risiStran, narisiSlicico, narisiIzrez, LOD, slikaCrnila, SLICICA_POTEZ } from "./stran-risanje.js";
 
 const PEN_KEY = "evklid.pisalo";
 const PEN_DAYS = 3;

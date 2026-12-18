@@ -1,7 +1,7 @@
 // Zvezek: izris strani in potez (iz stran.js, razdelitev velikih datotek): pot poteze, E-papir in barva papirja,
 // črnilo na temnem papirju, svinčnik, papir s predlogo in osmi, cela stran, sličica in izrez. Risalni pogon
 // (stran.js ustvariPogon) in drugi moduli to uvažajo prek stran.js (ponovni izvoz), zato se uvozi niso spremenili.
-import { obris, okvir, barvaHex, polmer, TRAK_BARVA, OZN_BARVA, zapolnljiva, POLNILO_ALFA, FORMATI, mereStrani, obseg, jeNeskoncna } from "./poteza.js";
+import { obris, okvir, barvaHex, polmer, TRAK_BARVA, OZN_BARVA, zapolnljiva, POLNILO_ALFA, FORMATI, mereStrani, obseg, jeNeskoncna, obmocjeCrnila } from "./poteza.js";
 import { KARO, CRTE, PREDLOGE_STRANI, crtaDelitve, delePredloge, napisPredloge, izhodisce } from "./oblike.js";
 
 // --- izris ---
@@ -388,10 +388,13 @@ export function narisiSlikoCrnila(c, L, okno, X0, Y0) {
 
 // Sličica strani (traku strani). Stran druge velikosti ali lege (funkcija 30) je v okvirju sličice pomanjšana na
 // sredino, s tankim robom (okvir sličice tedaj nima ozadja papirja, zvezek.css canvas[data-format]).
-// Neskončna tabla: ves njen obseg (okvir črnila pride v koraku 8 načrta).
+// Neskončna tabla: okvir črnila (z robom, vsaj kot stran A4 ležeče; poteza.js obmocjeCrnila), ne ves obseg (načrt,
+// priloga F). Pri več kot SLICICA_POTEZ potezah se izris predpomni do naslednje spremembe (iste poteze, isto platno).
+export const SLICICA_POTEZ = 1500;
+const slicice = new WeakMap(); // stran → { kljuc, risane, cv }
 export function narisiSlicico(platno, stran) {
   const dpr = Math.min(2, devicePixelRatio || 1);
-  const [X0, Y0, X1, Y1] = obseg(stran), W = X1 - X0, H = Y1 - Y0;
+  const [X0, Y0, X1, Y1] = jeNeskoncna(stran) ? obmocjeCrnila(stran, { rob: 40, min: [800, 600] }) : obseg(stran), W = X1 - X0, H = Y1 - Y0;
   const w = platno.clientWidth || 72, h = platno.clientHeight || Math.round((w * H) / W);
   const k = Math.min(w / W, h / H);
   platno.width = Math.round(w * dpr);
@@ -399,6 +402,17 @@ export function narisiSlicico(platno, stran) {
   if (stran?.format && stran.format !== "a4") platno.dataset.format = stran.format;
   else delete platno.dataset.format;
   const c = platno.getContext("2d");
+  const p = stran?.poteze || [];
+  const kljuc = `${platno.width}x${platno.height}|${stran?.predloga}|${papir}|${epapir}|${X0},${Y0},${X1},${Y1}|${(stran?.predmeti || []).length}`;
+  const prej = p.length > SLICICA_POTEZ ? slicice.get(stran) : null;
+  if (prej && prej.kljuc === kljuc && prej.risane.length === p.length && prej.risane.every((s, j) => s === p[j] && !s._odkrit === prej.zaprti[j])) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, platno.width, platno.height);
+    c.drawImage(prej.cv, 0, 0);
+    platno.dataset.predpomnjena = "1";
+    return;
+  }
+  delete platno.dataset.predpomnjena;
   const x = (w - W * k) / 2, y = (h - H * k) / 2;
   c.setTransform(k * dpr, 0, 0, k * dpr, (x - X0 * k) * dpr, (y - Y0 * k) * dpr);
   risiStran(c, stran, 1 / (k * dpr));
@@ -407,6 +421,12 @@ export function narisiSlicico(platno, stran) {
     c.lineWidth = 1 / (k * dpr);
     c.strokeRect(X0, Y0, W, H);
   }
+  if (p.length > SLICICA_POTEZ) {
+    const cv = slicice.get(stran)?.cv || document.createElement("canvas");
+    [cv.width, cv.height] = [platno.width, platno.height];
+    cv.getContext("2d").drawImage(platno, 0, 0);
+    slicice.set(stran, { kljuc, risane: p.slice(), zaprti: p.map((s) => !s._odkrit), cv });
+  } else slicice.delete(stran);
 }
 
 // Izrez dela strani ob = [x0, y0, x1, y1] (oznake zapisov v kazalu, funkcija 23): do sirina × visina točk zaslona.

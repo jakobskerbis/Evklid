@@ -640,3 +640,81 @@ test("neskončna tabla, korak 7: graf pri negativnem x (daleč stran ga ni), okn
     }
   });
 });
+
+test("neskončna tabla, korak 8: sličica po okvirju črnila, tisk v naravni velikosti na listih A4 ležeče (prazni izpuščeni) ali pomanjšan na en list", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Tisk", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [-1600, -800, 4800, 3200];
+    const zapis = (pts) => vZapis({ o: "pero", b: "modra", d: 1, w: 6, pts: pts.map(([x, y]) => [x, y, 0.5]) }, ob);
+    // zapis levo zgoraj (graf ob njem) in en daleč desno spodaj
+    const poteze = [zapis(crta([-1400, -600], [-1000, -560], 20, 8)), zapis(crta([-1400, -500], [-1000, -470], 20, 8))];
+    const predmeti = [{ vrsta: "graf", id: "g1", x: -1400, y: -400, w: 360, h: 260, vnos: "x^2", c: 0 }];
+    const put = (vs, r) => a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: vs, predmeti, pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: r } });
+    assert.equal((await put(poteze, s0.razlicica)).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const odpriZvezek = async () => {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+    };
+    // temne točke črnila na sličici
+    const crniloSlicice = () =>
+      p.evaluate(() => {
+        const cv = document.querySelector(".zv-slicica canvas"), d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+        let n = 0;
+        for (let k = 0; k < d.length; k += 4) if (d[k + 3] > 200 && d[k + 2] - d[k] > 40) n++;
+        return n;
+      });
+    const natisni = async (nacin) => {
+      await p.evaluate(() => {
+        window.__listi = null;
+        window.print = () => {
+          const mm = (px) => Math.round((px * 25.4) / 96);
+          window.__listi = [...document.querySelectorAll(".zv-tisk .zv-tisk-stran")].map((el) => ({ format: el.dataset.format, mere: [mm(el.offsetWidth), mm(el.offsetHeight)], viewBox: el.querySelector("svg").getAttribute("viewBox"), poteze: el.querySelectorAll('svg path[fill="#23408E"]').length, grafov: el.querySelectorAll('.zv-predmet[data-vrsta="graf"]').length }));
+        };
+      });
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator(".zv-okence-izvoz").waitFor();
+      assert.equal(await p.locator('.zv-okence-izvoz input[name="tabla"][value="listi"]').isChecked(), true, "privzeto v naravni velikosti");
+      if (nacin) await p.locator(`.zv-okence-izvoz input[name="tabla"][value="${nacin}"]`).check();
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__listi, null, { timeout: 20000 });
+      const l = await p.evaluate(() => window.__listi);
+      await p.mouse.click(5, 5);
+      await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
+      return l;
+    };
+    try {
+      await odpriZvezek();
+      // sličica: okvir črnila (zapis je na njej velik), ne ves obseg 6400 × 4000
+      const blizu = await crniloSlicice();
+      assert.ok(blizu > 30, `črnilo na sličici ${blizu}`);
+      // tisk »v naravni velikosti«: en list (vse je levo zgoraj), graf na njem
+      let l = await natisni(null);
+      assert.equal(l.length, 1, JSON.stringify(l));
+      assert.deepEqual([l[0].format, l[0].mere, l[0].poteze, l[0].grafov], ["a4l", [252, 180], 2, 1]);
+      assert.match(l[0].viewBox, /^-1\d{3} -6\d{2} 1120 800$/);
+      // zapis daleč desno spodaj: listi po vrsticah, prazni vmes izpuščeni; pomanjšano: en list
+      await put([...poteze, zapis(crta([3200, 2800], [3500, 2830], 20, 8))], (await streznik(p, a.sid, z.id)).strani[0].razlicica);
+      await p.reload();
+      await odpriZvezek();
+      const dalec = await crniloSlicice();
+      assert.ok(dalec < blizu, `sličica čez ves okvir črnila: ${dalec} < ${blizu}`);
+      l = await natisni(null);
+      assert.equal(l.length, 2, JSON.stringify(l));
+      assert.deepEqual(l.map((x) => [x.poteze, x.grafov]), [[2, 1], [1, 0]]);
+      l = await natisni("en");
+      assert.equal(l.length, 1);
+      assert.deepEqual([l[0].format, l[0].poteze, l[0].grafov], ["a4l", 3, 1]);
+      const [, , vw, vh] = l[0].viewBox.split(" ").map(Number);
+      assert.ok(Math.abs(vw / vh - 1120 / 800) < 0.01 && vw > 4900, l[0].viewBox);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});

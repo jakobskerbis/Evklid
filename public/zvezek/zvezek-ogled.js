@@ -1,7 +1,7 @@
 // Zvezek, del urejevalnika (iz zvezek.js odpriZvezek): kazalo in iskanje, predstavitev, posnetek pisanja ter izvoz v
 // PDF in tisk. Stanje urejevalnika pride prek ur (getterji in setterji v zvezek.js).
 import { icon } from "../icons.js";
-import { mereStrani } from "./poteza.js";
+import { mereStrani, jeNeskoncna } from "./poteza.js";
 import { narisiIzrez, jeEpapir } from "./stran.js";
 import { okence } from "./knjiznica.js";
 import { zacniPredstavitev } from "./predstavitev.js";
@@ -197,7 +197,7 @@ export function ustvariOgled(ur) {
   async function izvozi() {
     if (tiskam) return;
     const i = Math.max(0, ur.pogon.tekoca);
-    const v = await okence(htmlIzvoza(i, ur.strani.length, { esc: ur.esc, t: ur.t }), { t: ur.t, esc: ur.esc, potrdi: ur.t("zv.print.go"), razred: "zv-okence-izvoz" });
+    const v = await okence(htmlIzvoza(i, ur.strani.length, { esc: ur.esc, t: ur.t, tabla: ur.strani.some(jeNeskoncna) }), { t: ur.t, esc: ur.esc, potrdi: ur.t("zv.print.go"), razred: "zv-okence-izvoz" });
     if (!v || !ur.koren.isConnected) return;
     if (!globalThis.neZnaTiskati) await import("../ucbenik-priprava.js").catch(() => {});
     if (globalThis.neZnaTiskati?.(navigator.userAgent, typeof window.print === "function")) return ur.D.toast(ur.t("zv.print.unsupported"));
@@ -206,7 +206,7 @@ export function ustvariOgled(ur) {
     if (gumb) gumb.disabled = true;
     ur.D.toast(ur.t("zv.print.preparing"));
     try {
-      const r = await natisni(v.obseg === "vse" ? ur.strani : [ur.strani[i]], { naslov: ur.data.zvezek.naslov, ustvariPredmet: ur.ustvariPredmet, ...(ur.skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi: ur.izrisi, aktivno: () => ur.koren.isConnected });
+      const r = await natisni(v.obseg === "vse" ? ur.strani : [ur.strani[i]], { naslov: ur.data.zvezek.naslov, ustvariPredmet: ur.ustvariPredmet, ...(ur.skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi: ur.izrisi, aktivno: () => ur.koren.isConnected, tabla: v.tabla === "en" ? "en" : "listi" });
       if (r?.nedokoncani) ur.D.toast(ur.t("zv.print.incomplete", { n: r.nedokoncani }));
     } finally {
       tiskam = false;

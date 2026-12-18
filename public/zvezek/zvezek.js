@@ -15,7 +15,7 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, imenaFormatov, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, jeNeskoncna, potrebenPf } from "./poteza.js";
+import { izZapisa, mereStrani, imenaFormatov, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, jeNeskoncna, potrebenPf, izreziRokopisa, ROKOPIS_PX } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
@@ -733,9 +733,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   function slikaRokopisa(st) {
     const cv = document.createElement("canvas");
     // tabla (ideja 44): pomanjšana na 1600 točk po daljši stranici (model sliko tako ali tako pomanjša; manj kot 2 MB)
-    const [W, H] = mereStrani(st);
-    const m = Math.min(1, 1600 / Math.max(W, H));
-    [cv.width, cv.height] = [Math.round(W * m), Math.round(H * m)];
+    // neskončna tabla: okvir rokopisa, ne ves obseg (poteza.js izreziRokopisa: zdaj en izrez, NAJVEC_IZREZOV)
+    const [X0, Y0, X1, Y1] = izreziRokopisa(st)[0], W = X1 - X0, H = Y1 - Y0;
+    const m = Math.min(1, ROKOPIS_PX / Math.max(W, H));
+    [cv.width, cv.height] = [Math.max(1, Math.round(W * m)), Math.max(1, Math.round(H * m))];
     // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
     // in na svetlem papirju (temni papir je le prikaz na tej napravi, prepis bere svetlo stran)
     const ep = jeEpapir();
@@ -745,7 +746,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     try {
       // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
       const g = cv.getContext("2d");
-      g.scale(m, m);
+      g.setTransform(m, 0, 0, m, -X0 * m, -Y0 * m);
       risiStran(g, { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);

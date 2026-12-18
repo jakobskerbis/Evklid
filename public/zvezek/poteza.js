@@ -96,6 +96,47 @@ export function obmocjeCrnila(st, { rob = 40, min = [800, 600], okv = undefined 
   const [x0, x1] = os(b[0], b[2], ob[0], ob[2], min[0]), [y0, y1] = os(b[1], b[3], ob[1], ob[3], min[1]);
   return [x0, y0, x1, y1];
 }
+// Tisk neskončne table v naravni velikosti (načrt, priloga F, način B): mreža listov LIST (A4 ležeče, točke strani) od
+// levega zgornjega kota okvirja črnila; listi brez potez in predmetov se izpustijo. Vrne [[x0, y0, x1, y1] …] po vrsticah;
+// brez črnila en prazen list v levem zgornjem kotu obsega.
+export const LIST = Object.freeze([1120, 800]);
+export function listiTable(st, { rob = 20 } = {}) {
+  const [LW, LH] = LIST;
+  const ob = obseg(st), b = okvirCrnila(st);
+  if (!b) return [[ob[0], ob[1], ob[0] + LW, ob[1] + LH]];
+  const gx = Math.floor((b[0] - rob) / KARO) * KARO, gy = Math.floor((b[1] - rob) / KARO) * KARO;
+  const nx = Math.max(1, Math.ceil((b[2] + rob - gx) / LW)), ny = Math.max(1, Math.ceil((b[3] + rob - gy) / LH));
+  const poln = new Set();
+  const oznaci = (o, r = 0) => {
+    if (!o || !Number.isFinite(o.x0)) return;
+    for (let j = Math.max(0, Math.floor((o.y0 - r - gy) / LH)); j <= Math.min(ny - 1, Math.floor((o.y1 + r - gy) / LH)); j++)
+      for (let k = Math.max(0, Math.floor((o.x0 - r - gx) / LW)); k <= Math.min(nx - 1, Math.floor((o.x1 + r - gx) / LW)); k++) poln.add(j * nx + k);
+  };
+  for (const s of st.poteze || []) if (s.pts?.length && s.o !== "trak") oznaci(s.okvir || okvir(s.pts), polmer(s, 1));
+  for (const p of st.predmeti || []) oznaci(okvirPredmeta(p));
+  return [...poln].sort((a, c) => a - c).map((n) => [gx + (n % nx) * LW, gy + Math.floor(n / nx) * LH, gx + ((n % nx) + 1) * LW, gy + (Math.floor(n / nx) + 1) * LH]);
+}
+// Iskanje po rokopisu (zvezek.js slikaRokopisa, načrt, priloga F, odločitev 6): slika rokopisa je pomanjšana na
+// ROKOPIS_PX slikovnih točk po daljši stranici. Na neskončni tabli zajame okvir črnila (ne vsega obsega); razdeli ga na
+// največ `najvec` izrezov (stolpci × vrstice), da je merilo čim večje. Vsak izrez je en klic AI v mesečni meji, zato je
+// NAJVEC_IZREZOV zdaj 1 (ena slika na tablo, kot na strani): več izrezov (načrt priporoča do 4 z merilom vsaj 0,5)
+// potrebuje odločitev j o ceni AI. Druge strani: [[0, 0, W, H]].
+export const ROKOPIS_PX = 1600;
+export const NAJVEC_IZREZOV = 1;
+export function izreziRokopisa(st, { najvec = NAJVEC_IZREZOV, rob = 20 } = {}) {
+  if (!jeNeskoncna(st)) return [obseg(st)];
+  const b = okvirCrnila({ ...st, poteze: (st.poteze || []).filter((s) => s.o !== "trak"), predmeti: [] });
+  if (!b) return [obseg(st)];
+  const ob = obseg(st);
+  const [x0, y0, x1, y1] = [Math.max(ob[0], b[0] - rob), Math.max(ob[1], b[1] - rob), Math.min(ob[2], b[2] + rob), Math.min(ob[3], b[3] + rob)];
+  const W = x1 - x0, H = y1 - y0;
+  let naj = [1, 1];
+  for (let c = 1; c <= najvec; c++)
+    for (let r = 1; c * r <= najvec; r++) if (Math.max(W / c, H / r) < Math.max(W / naj[0], H / naj[1]) - 1e-9) naj = [c, r];
+  const [c, r] = naj, out = [];
+  for (let j = 0; j < r; j++) for (let k = 0; k < c; k++) out.push([x0 + (k * W) / c, y0 + (j * H) / r, x0 + ((k + 1) * W) / c, y0 + ((j + 1) * H) / r]);
+  return out;
+}
 // Okvir predmeta { x0, y0, x1, y1 } v točkah strani za rast neskončne table (kot ga upošteva pokrijVsebino: lega x, y,
 // ob oznake in povezave, desni spodnji kot x + w, y + h); brez veljavne lege null.
 export function okvirPredmeta(p) {

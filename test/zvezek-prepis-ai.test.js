@@ -54,3 +54,22 @@ test("prepisStraniZvezka: besedilo v eni vrstici, prazna stran, manjkajoča ozna
   const { text } = await klic();
   assert.ok(text.length <= MAX_PREPIS_STRANI && text.startsWith("beseda"));
 });
+
+test("neskončna tabla, korak 8: slika rokopisa zajame okvir črnila; NAJVEC_IZREZOV = 1 (več izrezov čaka na odločitev j o ceni AI)", async () => {
+  const { izreziRokopisa, NAJVEC_IZREZOV, ROKOPIS_PX } = await import("../public/zvezek/poteza.js");
+  assert.equal(NAJVEC_IZREZOV, 1);
+  assert.equal(ROKOPIS_PX, 1600);
+  const crta = (x, y) => ({ o: "pero", b: "modra", d: 0, pts: [[x, y, 0.5], [x + 100, y, 0.5]] });
+  const st = { format: "neskoncna", ob: [-8000, -4000, 8000, 4000], poteze: [crta(-3000, -3000), crta(1900, 1000), { ...crta(-7900, 3900), o: "trak" }], predmeti: [] };
+  // en izrez: okvir črnila (brez trakov) z robom 20, ne ves obseg
+  const [b] = izreziRokopisa(st);
+  assert.equal(izreziRokopisa(st).length, 1);
+  assert.ok(b[0] < -3000 && b[0] >= -3022 && b[2] > 2000 && b[2] <= 2022 && b[1] >= -3022 && b[3] <= 1022, JSON.stringify(b));
+  // do 4 izrezi (le za preizkus funkcije): črnilo 5000 × 4000 v 2 × 2 izreza z merilom vsaj 0,5
+  const vec = izreziRokopisa(st, { najvec: 4 });
+  assert.ok(vec.length > 1 && vec.length <= 4, JSON.stringify(vec));
+  for (const [x0, y0, x1, y1] of vec) assert.ok(ROKOPIS_PX / Math.max(x1 - x0, y1 - y0) >= 0.5, JSON.stringify([x0, y0, x1, y1]));
+  // druge strani: vsa stran kot doslej; prazna tabla: obseg
+  assert.deepEqual(izreziRokopisa({ format: "a4", poteze: [crta(10, 10)] }), [[0, 0, 800, 1120]]);
+  assert.deepEqual(izreziRokopisa({ ...st, poteze: [] }), [st.ob]);
+});
