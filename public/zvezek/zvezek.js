@@ -775,8 +775,14 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const razlicica = st.razlicica;
     const pr = (async () => {
       try {
-        // tabla iz kosov: vsi kosi (zvezek-kosi.js naloziVse; izrezov ostane do NAJVEC_IZREZOV)
-        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikeRokopisa(await kosi.naloziVse(st)));
+        // tabla iz kosov: vsi kosi (zvezek-kosi.js naloziVse; izrezov ostane do NAJVEC_IZREZOV). Neberljiv kos: prepis bi
+        // veljal za celo različico, a brez tega kosa; ta različica se ne prepiše (znova ob naslednjem odprtju zvezka).
+        const cela = await kosi.naloziVse(st);
+        if (cela.neberljivih) {
+          zavrnjena.set(st, razlicica);
+          return false;
+        }
+        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikeRokopisa(cela.stran));
         if (r?.code === "mock") {
           prepisStop = true;
           return false;
@@ -795,6 +801,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
           return false;
         }
         if (e.status === 429 && e.code === "prevec") throw e;
+        if (e.code === "zvezek_tabla_zaprta") return false; // stran zamenjana ali zvezek se zapira (zvezek-kosi.js)
         if ((e.status === 409 || e.status === 404) && !e.body?.taken) zavrnjena.set(st, razlicica); // ta različica ne gre znova
         else prepisStop = true; // zvezek prevzela druga naprava, meja AI, brez povezave, napaka strežnika
         return false;

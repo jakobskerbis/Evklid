@@ -16,8 +16,8 @@
 //   preveri ob vsakem tiku, ko se konča zadnje nalaganje in ko je shramba kosov spet shranjena (pospravi).
 // - Od daleč (več kot MAX_CISTIH kosov z vidnim črnilom, npr. »Pokaži celo tablo«) se ne naloži nič novega: naloženi
 //   kosi ostanejo, nenaloženi se pokažejo kot okvirji črnila iz kazala (stran-risanje.js risiObriseKosov, PR 6).
-// - Cela tabla (PR 6, kosi-vse.js): naloziVse(st, { budget, obNapredku }) vrne kopijo strani s črnilom vseh kosov (tisk
-//   in PDF, posnetek, prepis rokopisa); stran v urejevalniku ostane pod mejo pomnilnika. zaSlicico(st): kopija s
+// - Cela tabla (PR 6, kosi-vse.js): naloziVse(st, { budget, obNapredku }) vrne { stran, neberljivih }: kopijo strani s
+//   črnilom vseh kosov (tisk in PDF, posnetek, prepis rokopisa) in število neberljivih kosov; stran v urejevalniku ostane pod mejo pomnilnika. zaSlicico(st): kopija s
 //   NAJ_SLICICA najgostejšimi kosi za sličico (manjkajoči se naložijo v ozadju, nato ur.osveziSlicico).
 // - Stanje v glavi združi obe shrambi (skupnoStanje: napaka > ni povezave > shranjujem > shranjeno). Po sporu (409)
 //   se tabla nariše znova in obvestilo pove, da so spremembe združene.
@@ -292,14 +292,20 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     if (!raf && !konec && ur.strani.some(jeKosi)) raf = requestAnimationFrame(korak);
   }
 
-  // Cela tabla (kosi-vse.js naloziVse): kopija strani s črnilom vseh kosov (ali budget najgostejših); druge strani: st.
+  // Cela tabla (kosi-vse.js naloziVse): { stran, neberljivih }; stran je kopija s črnilom vseh kosov (ali budget
+  // najgostejših), druge strani: st. Zaprta tabla (urejevalnik se zapira, stran zamenjana ali izbrisana) vrže: kopija bi
+  // imela le naložene kose.
   const preberi = (st) => (kljuci) => beri(`/api/students/${studentId}/zvezek/${ur.zid}/strani/${st.id}/kosi`, kljuci);
+  const zaprta = () => new NapakaZvezka(0, { code: "zvezek_tabla_zaprta" });
   async function naloziVseStrani(st, { budget = Infinity, obNapredku = () => {} } = {}) {
-    const t = jeKosi(st) && !konec ? tablaZa(st) : null;
-    if (!t) return st;
+    if (!jeKosi(st)) return { stran: st, neberljivih: 0 };
+    const t = konec ? null : tablaZa(st);
+    if (!t) throw zaprta();
     await t.odpiranje;
+    if (konec || tabele.get(st) !== t) throw zaprta();
     const s = sk();
-    return (await naloziVse(st, { kazalo: t.kazalo, nalozen: (k) => s.nalozen(t.sid, k), preberi: preberi(st), budget, obNapredku })).stran;
+    const r = await naloziVse(st, { kazalo: t.kazalo, nalozen: (k) => s.nalozen(t.sid, k), neberljiv: (k) => s.neberljiv(t.sid, k), preberi: preberi(st), budget, obNapredku });
+    return { stran: r.stran, neberljivih: r.neberljivih };
   }
   // Sličica table iz kosov: NAJ_SLICICA najgostejših kosov (sinhrono, iz pomnilnika in prebranih); manjkajoči se
   // preberejo v ozadju (enkrat, po napaki čez 15 s), nato ur.osveziSlicico(st). Prebrani kosi sličic so skupaj največ

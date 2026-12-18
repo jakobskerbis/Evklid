@@ -145,6 +145,7 @@ export function ustvariMoznostiStrani(ur) {
               if (!vsebine.has(rid)) vsebine.set(rid, ur.shramba.razlicica(ur.zid, st.id, rid).then(vsebinaRazlicice));
               const vs = await vsebine.get(rid);
               if (cv.dataset.rid !== rid) return; // medtem izbrana druga
+              if (vs?.neberljivih) ur.D.toast(ur.t("zv.chunks.unreadable", { n: vs.neberljivih })); // kosi različice, ki jih ni
               narisiSlicico(cv, { predloga: st.predloga, format: st.format, ...(vs?.ob ? { ob: vs.ob } : {}), poteze: (vs?.poteze || []).map(izZapisa), predmeti: [] });
               // sličica riše le poteze: predmeti (izračuni, grafi, slike, tiskano) se le preštejejo
               const np = ur.predmetiIz(vs, st.format).length;

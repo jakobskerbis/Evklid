@@ -109,6 +109,7 @@
   "zv.conflict": "Diese Seite wurde inzwischen auf einem anderen Gerät geändert. Deine Version ist jetzt eine neue Seite dahinter.",
   "zv.chunks.loading": "Die ganze Tafel wird geladen … {p} %",
   "zv.chunks.merged": "Die Tafel wurde inzwischen auf einem anderen Gerät geändert. Die Änderungen wurden zusammengeführt.",
+  "zv.chunks.unreadable": "Einige Teile der Tafel ({n}) können gerade nicht gelesen werden und fehlen deshalb hier.",
   "zv.err.zvezek_kos_velik": "Dieser Teil der Tafel ist voll. Schreib daneben, wo noch Platz ist.",
   "zv.err.zvezek_kos_neberljiv": "Dieser Teil der Tafel kann gerade nicht gelesen und deshalb nicht geändert werden.",
   "zv.err.load": "Das Heft konnte nicht geöffnet werden. Prüfe die Verbindung und versuche es erneut.",

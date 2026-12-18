@@ -13,8 +13,10 @@ import { htmlPosnetka, privzetaHitrost, casovnica, ustvariPredvajalnik, obmocjeP
 import { najdiNalogo, imeNaloge, povzetek } from "./naloga.js";
 
 export function ustvariOgled(ur) {
-  // Tabla iz kosov (zvezek-kosi.js naloziVse): kopija strani z vsemi kosi; napredek v obvestilu (le, ko se kaj bere).
+  // Tabla iz kosov (zvezek-kosi.js naloziVse): { stran, neberljivih }, stran je kopija z vsemi kosi; napredek v obvestilu
+  // (le, ko se kaj bere). Neberljivi kosi v kopiji manjkajo: obvestilo z njihovim številom.
   const celaStran = (st) => ur.naloziVse(st, { obNapredku: (n, vseh) => ur.D.toast(ur.t("zv.chunks.loading", { p: Math.round((100 * n) / vseh) })) });
+  const neberljivi = (n) => n && ur.D.toast(ur.t("zv.chunks.unreadable", { n }));
   // Kazalo (ideja 16): skok na stran z jezičkom in jeziček tekoče strani (ime, barva; prazno ime ga odstrani).
   async function odpriKazalo() {
     const i = ur.pogon.tekoca;
@@ -132,7 +134,9 @@ export function ustvariOgled(ur) {
     const i = Math.max(0, ur.pogon.tekoca);
     let st = ur.strani[i];
     try {
-      st = st && (await celaStran(st));
+      const r = st && (await celaStran(st));
+      st = r?.stran;
+      neberljivi(r?.neberljivih);
     } catch (e) {
       return ur.D.toast(ur.napakaBesedilo(e));
     }
@@ -218,8 +222,14 @@ export function ustvariOgled(ur) {
       let strani = v.obseg === "vse" ? ur.strani : [ur.strani[i]];
       try {
         const cele = [];
-        for (const st of strani) cele.push(await celaStran(st)); // po vrsti (en napredek naenkrat)
+        let n = 0;
+        for (const st of strani) {
+          const r = await celaStran(st); // po vrsti (en napredek naenkrat)
+          cele.push(r.stran);
+          n += r.neberljivih;
+        }
         strani = cele;
+        neberljivi(n);
       } catch (e) {
         return ur.D.toast(ur.napakaBesedilo(e));
       }

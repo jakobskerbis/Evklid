@@ -646,6 +646,8 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     posljiObOdhodu: predOdjavo,
     // kos je naložen (različica in osnova znani)
     nalozen: (sid, k) => !!table.get(sid)?.nalozeni.has(k),
+    // naložen kos, ki ga strežnik ni mogel prebrati (prazen, PUT ga ne prepiše)
+    neberljiv: (sid, k) => table.get(sid)?.zadrzani.get(k)?.code === "zvezek_kos_neberljiv",
     // tabla je na strežniku taka, kot je na napravi
     shranjena: (sid) => {
       const t = table.get(sid);

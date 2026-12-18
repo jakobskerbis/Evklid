@@ -109,6 +109,7 @@
   "zv.conflict": "Ezt az oldalt közben egy másik eszközön módosították. A te változatod most egy új oldal utána.",
   "zv.chunks.loading": "A teljes tábla betöltése … {p}%",
   "zv.chunks.merged": "A táblát közben egy másik eszközön módosították. A változtatások össze lettek vonva.",
+  "zv.chunks.unreadable": "A tábla néhány része ({n}) most nem olvasható, ezért itt hiányzik.",
   "zv.err.zvezek_kos_velik": "A tábla ezen része megtelt. Írj mellé, ahol még van hely.",
   "zv.err.zvezek_kos_neberljiv": "A tábla ezen része most nem olvasható, ezért nem is módosítható.",
   "zv.err.load": "A füzetet nem sikerült megnyitni. Ellenőrizd a kapcsolatot, és próbáld újra.",

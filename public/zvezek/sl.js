@@ -140,6 +140,7 @@ export default {
   "zv.conflict": "Stran je bila medtem spremenjena na drugi napravi. Tvoja različica je zdaj nova stran za njo.",
   "zv.chunks.loading": "Nalagam celo tablo … {p} %",
   "zv.chunks.merged": "Tabla je bila medtem spremenjena na drugi napravi. Spremembe so združene.",
+  "zv.chunks.unreadable": "Nekaj delov table ({n}) zdaj ni mogoče prebrati, zato jih tu ni.",
   "zv.err.zvezek_kos_velik": "Ta del table je poln. Piši zraven, kjer je še prostor.",
   "zv.err.zvezek_kos_neberljiv": "Dela table zdaj ni mogoče prebrati, zato ga ni mogoče spremeniti.",
   "zv.err.load": "Zvezka ni bilo mogoče odpreti. Preveri povezavo in poskusi znova.",

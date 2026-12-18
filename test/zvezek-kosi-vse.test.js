@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { izberiKose, naloziVse, sestavi, vsebinaRazlicice, okvirjiNenalozenih, steviloVidnih, NAJ_SLICICA, poKljucu } from "../public/zvezek/kosi-vse.js";
-import { razdeli, kljuc } from "../public/zvezek/kosi.js";
+import { razdeli, kljuc, zdruzi } from "../public/zvezek/kosi.js";
 import { izZapisa, okvirCrnila, KOS } from "../public/zvezek/poteza.js";
 import { tablaKosov, gostota, SIR, VIS, NALOZENI } from "./zvezek-kosi-pomoc.js";
 
@@ -69,4 +69,55 @@ test("pregled od daleč: okvirji črnila nenaloženih kosov iz kazala, število 
   assert.equal(steviloVidnih(f.kazalo, [0, 0, 1000, 1000]), 1);
   assert.equal(steviloVidnih(f.kazalo, [-500, -500, -10, -10]), 0);
   assert.equal(poKljucu(f.st.kazalo).size, SIR * VIS);
+});
+
+// urejevalnik med branjem odloži naložen kos (shramba-kosi.js odlozi: poteze gredo iz strani, kos ni več naložen)
+const odlozi = (f, nalozeni, k) => {
+  const ven = new Set(razdeli(f.st.poteze, f.st.predmeti).get(k)?.poteze || []);
+  f.st.poteze = f.st.poteze.filter((s) => !ven.has(s));
+  nalozeni.delete(k);
+};
+
+test("naloziVse: kos, ki ga urejevalnik odloži med branjem, ostane v kopiji (prebran znova, sicer iz posnetka)", async () => {
+  const f = tablaKosov();
+  const nalozeni = new Set(NALOZENI);
+  const nalozen = (k) => nalozeni.has(k);
+  const preberi = async (kljuci) => {
+    if (f.zahteve.length === 0) odlozi(f, nalozeni, "0,0");
+    return f.preberi(kljuci);
+  };
+  const vse = f.st.poteze.length + [...f.streznik.values()].reduce((n, k) => n + k.vsebina.poteze.length, 0) - NALOZENI.reduce((n, k) => n + f.streznik.get(k).vsebina.poteze.length, 0);
+  const { stran, neberljivih } = await naloziVse(f.st, { kazalo: f.kazalo, nalozen, preberi });
+  assert.equal(stran.poteze.length, vse, "vse črnilo table, tudi odloženega kosa 0,0");
+  assert.equal(razdeli(stran.poteze, []).get("0,0").poteze.length, gostota(0, 0));
+  assert.deepEqual(f.zahteve.at(-1), ["0,0"], "odložen kos se prebere znova");
+  assert.equal(neberljivih, 0);
+  // ponovno branje ne uspe (strežnik ga ne vrne): kos pride iz posnetka pred prvim čakanjem
+  const g = tablaKosov();
+  const nal = new Set(NALOZENI);
+  const prej = razdeli(g.st.poteze, []).get("1,1").poteze;
+  const brez = async (kljuci) => {
+    if (g.zahteve.length === 0) odlozi(g, nal, "1,1");
+    const m = await g.preberi(kljuci);
+    m.delete("1,1");
+    return m;
+  };
+  const r = await naloziVse(g.st, { kazalo: g.kazalo, nalozen: (k) => nal.has(k), preberi: brez });
+  const kos = razdeli(r.stran.poteze, []).get("1,1").poteze;
+  assert.equal(kos.length, gostota(1, 1));
+  assert.ok(kos.every((s, i) => s === prej[i]), "iste poteze kot v pomnilniku ob začetku");
+  assert.ok(g.zahteve.length <= 5, "omejeno število ponovnih branj");
+});
+
+test("naloziVse: neberljivi kosi (prebrani in naloženi) se preštejejo; brez lokalnega dela isto kot zdruzi", async () => {
+  const f = tablaKosov();
+  f.streznik.set("5,2", { kx: 5, ky: 2, razlicica: 1, vsebina: { v: 1, poteze: [], predmeti: [] }, neberljiv: 1 });
+  const r = await naloziVse(f.st, { kazalo: f.kazalo, nalozen: f.nalozen, neberljiv: (k) => k === "1,0", preberi: f.preberi });
+  assert.equal(r.neberljivih, 2);
+  assert.equal(razdeli(r.stran.poteze, []).get("5,2"), undefined);
+  // hitra pot (kos brez lokalnega dela) da iste poteze kot zdruzi
+  const s = f.streznik.get("3,3");
+  const hitro = sestavi({ ...f.st, poteze: [], predmeti: [] }, ["3,3"], { prebrani: new Map([["3,3", s]]) });
+  assert.deepEqual(hitro.poteze, zdruzi(s, null, undefined).poteze);
+  assert.deepEqual(vsebinaRazlicice({ vsebina: { v: 1 }, kosi: [{ kx: 0, ky: 0, vsebina: { v: 1, poteze: [], predmeti: [] }, neberljiv: 1 }] }).neberljivih, 1);
 });

@@ -109,6 +109,7 @@
   "zv.conflict": "This page was changed on another device in the meantime. Your version is now a new page after it.",
   "zv.chunks.loading": "Loading the whole board … {p}%",
   "zv.chunks.merged": "The board was changed on another device in the meantime. The changes have been merged.",
+  "zv.chunks.unreadable": "Some parts of the board ({n}) can't be read right now, so they are missing here.",
   "zv.err.zvezek_kos_velik": "This part of the board is full. Write next to it, where there is still space.",
   "zv.err.zvezek_kos_neberljiv": "This part of the board can't be read right now, so it can't be changed.",
   "zv.err.load": "The notebook couldn't be opened. Check your connection and try again.",

@@ -131,7 +131,9 @@ test("tabla iz kosov (PR 6): prepis rokopisa iz vseh kosov (naloziVse), še vedn
   // stran v urejevalniku (le naloženi kosi) bi zajela le del table
   const delni = izreziRokopisa(f.st);
   assert.ok(Math.max(...delni.map((b) => b[2])) < vse[2] || Math.max(...delni.map((b) => b[3])) < vse[3]);
-  // zvezek.js: prepis pošlje slike kopije z vsemi kosi
+  // zvezek.js: prepis pošlje slike kopije z vsemi kosi; z neberljivim kosom se ta različica ne prepiše (ne velja za celo)
   const { readFileSync } = await import("node:fs");
-  assert.ok(readFileSync(new URL("../public/zvezek/zvezek.js", import.meta.url), "utf8").includes("slikeRokopisa(await kosi.naloziVse(st))"));
+  const src = readFileSync(new URL("../public/zvezek/zvezek.js", import.meta.url), "utf8");
+  assert.ok(src.includes("const cela = await kosi.naloziVse(st);") && src.includes("slikeRokopisa(cela.stran)"));
+  assert.match(src, /if \(cela\.neberljivih\) \{\s*zavrnjena\.set\(st, razlicica\);\s*return false;/);
 });

@@ -11,7 +11,8 @@
 //   poteze), med enakimi po vrsti ky, kx. Sličica table: NAJ_SLICICA = 4 kosi.
 // - Pregled od daleč (»Pokaži celo tablo«): kosi se ne nalagajo, nenaloženi se pokažejo kot okvirji črnila iz kazala
 //   (okvirjiNenalozenih, stran-risanje.js risiObriseKosov).
-import { razdeli, zdruzi, kljuc } from "./kosi.js";
+import { razdeli, zdruzi, kljuc, zapisPredmeta } from "./kosi.js";
+import { izZapisa } from "./poteza.js";
 import { MAX_BRANJE } from "./shramba-kosi.js";
 
 export const NAJ_SLICICA = 4;
@@ -46,15 +47,30 @@ export async function preberiKose(kljuci, preberi, { obNapredku = () => {}, out 
   return out;
 }
 
+// Prebran kos, združen z lokalnim delom (zdruzi brez osnove). Brez lokalnega dela (večina kosov pri tisku): poteze in
+// predmeti strežnika naravnost, brez nizov za primerjavo (zdruzi da isto: S − 0 + 0).
+function izPrebranega(s, lokalno) {
+  if (lokalno || s?.neberljiv) return zdruzi(s, null, lokalno);
+  const v = s?.vsebina || {};
+  return { poteze: (v.poteze || []).map(izZapisa), predmeti: (v.predmeti || []).map((z) => zapisPredmeta(z)?.z).filter(Boolean) };
+}
+
 // Kopija strani st s črnilom izbranih kosov (sinhrono, iz stanja v tem trenutku): naložen kos (nalozen(k)) ali kos brez
-// prebranega iz pomnilnika (v vrstnem redu strani), prebran kos združen z lokalnim delom (zdruzi brez osnove).
-export function sestavi(st, izbrani, { nalozen = () => false, prebrani = new Map() } = {}) {
+// prebranega iz pomnilnika (v vrstnem redu strani), prebran kos združen z lokalnim delom. posnetek (Map ključ → kos):
+// črnilo kosa, ki je bil naložen ob začetku naloziVse, a ga je urejevalnik medtem odložil in ga ni bilo mogoče prebrati
+// znova (skupaj s tem, kar je naprava v kos medtem narisala).
+export function sestavi(st, izbrani, { nalozen = () => false, prebrani = new Map(), posnetek = new Map() } = {}) {
   const lokalni = razdeli(st.poteze, st.predmeti || []);
   const zIzPomnilnika = new Set(), poteze = [], predmeti = [];
   const dodatne = [];
   for (const k of izbrani) {
-    if (nalozen(k) || !prebrani.has(k)) zIzPomnilnika.add(k);
-    else dodatne.push(zdruzi(prebrani.get(k), null, lokalni.get(k)));
+    if (nalozen(k) || (!prebrani.has(k) && !posnetek.has(k))) zIzPomnilnika.add(k);
+    else if (prebrani.has(k)) dodatne.push(izPrebranega(prebrani.get(k), lokalni.get(k)));
+    else {
+      const p = posnetek.get(k), l = lokalni.get(k);
+      const unija = (a = [], b = []) => [...new Set([...a, ...b])];
+      dodatne.push({ poteze: unija(p.poteze, l?.poteze), predmeti: unija(p.predmeti, l?.predmeti) });
+    }
   }
   const vzemi = new Set();
   for (const k of zIzPomnilnika) for (const x of [...(lokalni.get(k)?.poteze || []), ...(lokalni.get(k)?.predmeti || [])]) vzemi.add(x);
@@ -64,15 +80,27 @@ export function sestavi(st, izbrani, { nalozen = () => false, prebrani = new Map
   return { ...st, poteze, predmeti };
 }
 
-// Cela tabla (ali budget najgostejših kosov). o: kazalo (Map), nalozen(k), preberi(ključi), budget, obNapredku(n, vseh),
-// prebrani (Map, predpomnilnik: kos v njem se ne bere znova). Vrne { stran, kosov, vseh }.
-export async function naloziVse(st, { kazalo, nalozen = () => false, preberi, budget = Infinity, obNapredku = () => {}, prebrani = new Map() }) {
+// Cela tabla (ali budget najgostejših kosov). o: kazalo (Map), nalozen(k), neberljiv(k) (naložen kos, ki ga strežnik ni
+// mogel prebrati), preberi(ključi), budget, obNapredku(n, vseh), prebrani (Map, predpomnilnik: kos v njem se ne bere
+// znova). Urejevalnik med branjem nalaga in odlaga kose (shramba-kosi.js odlozi): črnilo kosov, naloženih ob začetku, se
+// zato zapomni pred prvim čakanjem (reference, brez kopiranja), po branju pa se kos, ki ni več naložen in ni prebran,
+// prebere še enkrat (največ PONOVNO_BRANJE krogov, potem posnetek). Vrne { stran, kosov, vseh, neberljivih } (neberljivih:
+// izbranih kosov, ki jih ni bilo mogoče prebrati in jih v kopiji ni).
+const PONOVNO_BRANJE = 3;
+export async function naloziVse(st, { kazalo, nalozen = () => false, neberljiv = () => false, preberi, budget = Infinity, obNapredku = () => {}, prebrani = new Map() }) {
   const lokalni = razdeli(st.poteze, st.predmeti || []);
   const izbrani = izberiKose(kazalo, lokalni, budget);
-  const zaBranje = izbrani.filter((k) => kazalo.has(k) && !nalozen(k) && !prebrani.has(k));
-  if (zaBranje.length) await preberiKose(zaBranje, preberi, { obNapredku, out: prebrani });
+  const posnetek = new Map(), neberljiviPrej = new Set();
+  for (const k of izbrani)
+    if (nalozen(k)) {
+      posnetek.set(k, { poteze: lokalni.get(k)?.poteze || [], predmeti: lokalni.get(k)?.predmeti || [] });
+      if (neberljiv(k)) neberljiviPrej.add(k);
+    }
+  const manjkajo = () => izbrani.filter((k) => (kazalo.has(k) || posnetek.has(k)) && !nalozen(k) && !prebrani.has(k));
+  for (let i = 0, del; i <= PONOVNO_BRANJE && (del = manjkajo()).length; i++) await preberiKose(del, preberi, { obNapredku, out: prebrani });
   const vseh = new Set([...kazalo.keys(), ...[...lokalni].filter(([, x]) => x.poteze.length || x.predmeti.length).map(([k]) => k)]).size;
-  return { stran: sestavi(st, izbrani, { nalozen, prebrani }), kosov: izbrani.length, vseh };
+  const neberljivih = izbrani.filter((k) => (nalozen(k) ? neberljiv(k) : prebrani.has(k) ? !!prebrani.get(k)?.neberljiv : neberljiviPrej.has(k))).length;
+  return { stran: sestavi(st, izbrani, { nalozen, prebrani, posnetek }), kosov: izbrani.length, vseh, neberljivih };
 }
 
 // Okvirji črnila nenaloženih kosov kazala (vnosi z okvirjem) za pregled od daleč.
@@ -86,9 +114,11 @@ export function steviloVidnih(kazalo, [x0, y0, x1, y1]) {
 }
 
 // Predogled različice (server/zvezek.js GET …/razlicice/:rid): različica table iz kosov ima vsebino = glavo in kosi =
-// [{ kx, ky, vsebina }] (vsi kosi različice); vrne vsebino cele table (poteze in predmeti vseh kosov).
+// [{ kx, ky, vsebina, neberljiv? }] (vsi kosi različice); vrne vsebino cele table (poteze in predmeti vseh kosov),
+// z neberljivih: kosov, ki jih ni bilo mogoče prebrati (prazni, v predogledu jih ni).
 export function vsebinaRazlicice(r) {
   const vs = r?.vsebina;
   if (!Array.isArray(r?.kosi)) return vs;
-  return { ...vs, poteze: [...(vs?.poteze || []), ...r.kosi.flatMap((k) => k.vsebina?.poteze || [])], predmeti: [...(vs?.predmeti || []), ...r.kosi.flatMap((k) => k.vsebina?.predmeti || [])] };
+  const neberljivih = r.kosi.filter((k) => k.neberljiv).length;
+  return { ...vs, ...(neberljivih ? { neberljivih } : {}), poteze: [...(vs?.poteze || []), ...r.kosi.flatMap((k) => k.vsebina?.poteze || [])], predmeti: [...(vs?.predmeti || []), ...r.kosi.flatMap((k) => k.vsebina?.predmeti || [])] };
 }

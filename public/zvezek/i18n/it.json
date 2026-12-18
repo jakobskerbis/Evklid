@@ -109,6 +109,7 @@
   "zv.conflict": "Questa pagina è stata modificata nel frattempo su un altro dispositivo. La tua versione ora è una nuova pagina dopo di essa.",
   "zv.chunks.loading": "Carico l'intera lavagna … {p}%",
   "zv.chunks.merged": "Nel frattempo la lavagna è stata modificata su un altro dispositivo. Le modifiche sono state unite.",
+  "zv.chunks.unreadable": "Alcune parti della lavagna ({n}) ora non si possono leggere, quindi qui mancano.",
   "zv.err.zvezek_kos_velik": "Questa parte della lavagna è piena. Scrivi accanto, dove c'è ancora spazio.",
   "zv.err.zvezek_kos_neberljiv": "Questa parte della lavagna ora non si può leggere, quindi non si può modificare.",
   "zv.err.load": "Non è stato possibile aprire il quaderno. Controlla la connessione e riprova.",
