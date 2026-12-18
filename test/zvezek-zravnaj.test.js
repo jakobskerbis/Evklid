@@ -210,3 +210,23 @@ test("1800 potez v 30 vrsticah je hitro", () => {
   assert.ok(vrstic >= 25, `vrstic ${vrstic}`);
   assert.ok(ms < 400, `${ms} ms (manjše je boljše)`);
 });
+
+test("neskončna tabla: zravnava pripne na črte čez ves obseg (negativni y, brez glave, pod višino A4); stran kot doslej", async () => {
+  const { prvaCrta } = await import("../public/zvezek/zravnaj.js");
+  // prva črta: stran pod glavo (črte) ali prva črta mreže; tabla prva črta pod zgornjim robom obsega
+  assert.deepEqual([prvaCrta("crte", 30), prvaCrta("karo", 20), prvaCrta("crte", 30, -800), prvaCrta("karo", 20, -800), prvaCrta("crte", 30, 0)], [90, 20, -780, -780, 30]);
+  const tabla = { Y0: -800, H: 2400 };
+  // osnovnica tik nad črto (nadCrto 2): črte na večkratnikih razmika čez ves obseg, kot jih nariše risiPapir
+  const pricakovano = { crte: { [-605]: -602, 47: 58, 1997: 2008 }, karo: { [-605]: -602, 47: 58, 1997: 1998 } };
+  for (const predloga of ["crte", "karo"])
+    for (const y of [-605, 47, 1997]) {
+      const v = zasukaj(beseda(100, y, 12), 100, y, 6);
+      const r = zravnajRokopis(v, { predloga, ...tabla });
+      assert.ok(razpon(dno(r.nove)) < 1.5, `${predloga} ${y}: vodoravno`);
+      assert.equal(Math.round(dno(r.nove)[0]), pricakovano[predloga][y], `${predloga} ${y}: na črti`);
+      assert.equal(zravnajRokopis(r.nove, { predloga, ...tabla }).spremenjenih, 0, `${predloga} ${y}: ponovljen ukaz`);
+      // stran (brez Y0, H 1120): nad glavo, nad stranjo in pod dnom se ne pripne (le zravna), kot doslej
+      const s = zravnajRokopis(v, { predloga, H: 1120 });
+      if (predloga === "crte" || y !== 47) assert.notEqual(Math.round(dno(s.nove)[0]), pricakovano[predloga][y], `stran ${predloga} ${y}`);
+    }
+});

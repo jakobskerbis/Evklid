@@ -1,7 +1,7 @@
 // Zvezek: izris strani in potez (iz stran.js, razdelitev velikih datotek): pot poteze, E-papir in barva papirja,
 // črnilo na temnem papirju, svinčnik, papir s predlogo in osmi, cela stran, sličica in izrez. Risalni pogon
 // (stran.js ustvariPogon) in drugi moduli to uvažajo prek stran.js (ponovni izvoz), zato se uvozi niso spremenili.
-import { obris, okvir, barvaHex, polmer, TRAK_BARVA, OZN_BARVA, zapolnljiva, POLNILO_ALFA, FORMATI, mereStrani } from "./poteza.js";
+import { obris, okvir, barvaHex, polmer, TRAK_BARVA, OZN_BARVA, zapolnljiva, POLNILO_ALFA, FORMATI, mereStrani, obseg, jeNeskoncna, obmocjeCrnila, okvirCrnila } from "./poteza.js";
 import { KARO, CRTE, PREDLOGE_STRANI, crtaDelitve, delePredloge, napisPredloge, izhodisce } from "./oblike.js";
 
 // --- izris ---
@@ -175,12 +175,17 @@ export function risiPotezo(c, s) {
 }
 // Papir s predlogo; tanke črte imajo 1 slikovno točko zaslona (lw = 1 / povečava).
 // mere: [W, H] strani (funkcija 30: velikost in lega strani; privzeto A4 pokončno)
-export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
-  okno ||= { x0: 0, y0: 0, x1: W, y1: H };
+// ob: obseg neskončne table [x0, y0, x1, y1] (lahko z negativnim izhodiščem; brez: [0, 0, W, H]). Papir in mreža se
+// rišeta le v preseku obsega in okna (tabla je lahko 32000 × 32000 točk: nič sorazmernega z obsegom); mreža je pripeta
+// na točko 0 strani, zato se ob rasti ne premakne. Osi (koord) in delitev ostanejo v začetnem [W, H].
+export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4, ob = null) {
+  const nesk = !!ob;
+  const [X0, Y0, X1, Y1] = ob || [0, 0, W, H];
+  okno ||= { x0: X0, y0: Y0, x1: X1, y1: Y1 };
   const temen = jePapirTemen();
+  const x0 = Math.max(X0, okno.x0), x1 = Math.min(X1, okno.x1), y0 = Math.max(Y0, okno.y0), y1 = Math.min(Y1, okno.y1);
   c.fillStyle = epapir ? "#fff" : BARVE_PAPIRJA[papir];
-  c.fillRect(0, 0, W, H);
-  const x0 = Math.max(0, okno.x0), x1 = Math.min(W, okno.x1), y0 = Math.max(0, okno.y0), y1 = Math.min(H, okno.y1);
+  if (x1 > x0 && y1 > y0) c.fillRect(x0, y0, x1 - x0, y1 - y0);
   // Črte predloge na cele slikovne točke zaslona (ostre); brez okna (sličica) brez pripenjanja.
   const px = okno.px || ((x) => x), py = okno.py || ((y) => y);
   c.lineWidth = okno.lwMreza || lw;
@@ -188,7 +193,8 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
   // mreža s korakom k (navpične in vodoravne črte); pregosta pri majhni povečavi se ne riše
   // Na zaslonu (okno.px) gost kar (3–6 slikovnih točk, od daleč na tabli, ideja 44) da moiré: riše se le vsaka 5. črta.
   const mreza = (k, a, redci = false) => {
-    if (k / lw < 3) return;
+    // neskončna tabla od daleč (kar pod 3 slikovne točke): ostane vsaka 5. črta, da se na veliki tabli vidi, kje si
+    if (k / lw < 3 && !(redci && nesk && okno.px && (5 * k) / lw >= 3)) return;
     if (redci && okno.px && k / lw < 6) k *= 5;
     c.strokeStyle = modra(a);
     c.beginPath();
@@ -208,11 +214,13 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4) {
     for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO)
       for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
-  // črte na zaslonu: pregoste (manj kot 4 slikovne točke narazen) od daleč niso več črte, ampak modra ploskev
-  if (predloga === "crte" && (!okno.px || CRTE / lw >= 4)) {
+  // črte na zaslonu: pregoste (manj kot 4 slikovne točke narazen) od daleč niso več črte, ampak modra ploskev; enako
+  // na neskončni tabli brez okna (sličica: obseg ima lahko več kot 1000 vrstic)
+  if (predloga === "crte" && ((!okno.px && !nesk) || CRTE / lw >= 4)) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
     c.beginPath();
-    for (let y = Math.max(3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
+    // neskončna tabla brez zgornjega roba (tabla raste tudi navzgor)
+    for (let y = Math.max(nesk ? -Infinity : 3 * CRTE, Math.ceil(y0 / CRTE) * CRTE); y <= y1; y += CRTE) (c.moveTo(x0, py(y)), c.lineTo(x1, py(y)));
     c.stroke();
   }
   if (predloga === "koord") risiOsi(c, lw, W, H);
@@ -291,12 +299,17 @@ function risiOsi(c, lw, W, H) {
   c.restore();
 }
 // Cela stran v lokalnih točkah (transformacija je že nastavljena): papir, označevalnik pod črnilom, črnilo.
+// Neskončna tabla: papir in črnilo v njenem obsegu (obseg, lahko negativne koordinate).
 export function risiStran(c, stran, lw, okno) {
-  const [W, H] = mereStrani(stran);
-  risiPapir(c, stran.predloga, lw, okno, [W, H]);
+  risiPapir(c, stran.predloga, lw, okno, mereStrani(stran), jeNeskoncna(stran) ? obseg(stran) : null);
+  risiCrnilo(c, stran, okno);
+}
+// Črnilo strani (brez papirja), izrezano na obseg; okno: le poteze v njem (brez: vse).
+function risiCrnilo(c, stran, okno) {
+  const [X0, Y0, X1, Y1] = obseg(stran);
   c.save();
   c.beginPath();
-  c.rect(0, 0, W, H);
+  c.rect(X0, Y0, X1 - X0, Y1 - Y0);
   c.clip();
   const vidna = (s) => {
     if (okno?.skrij?.(s)) return false; // plast »svinčnik« skrita (ideja 49): le na zaslonu
@@ -312,11 +325,94 @@ export function risiStran(c, stran, lw, okno) {
   for (const s of stran.poteze) if (s.o === "trak" && vidna(s)) risiPotezo(c, s);
   c.restore();
 }
+// Raven podrobnosti (načrt neskoncna-tabla-nacrt.md, korak 6): neskončna tabla z vsaj `potez` potezami se pri povečavi
+// pod `povecava` ne riše več poteza za potezo (Path2D vsake poteze v vsakem okvirju), ampak iz predizrisane slike črnila:
+// območje je okvir potez z robom `rob` (v obsegu), ne ves obseg, da je slika čim ostrejša; največ `px` slikovnih točk po
+// daljši stranici (na telefonu `pxTelefon`; 2048 × 2048 je 16 MB, pod mejo platna na iOS). Slika se uporabi le, ko je
+// dovolj ostra (`ostrina`: slikovne točke zaslona na slikovno točko slike, sicer poteza za potezo). Slika se ob novi
+// potezi v območju dopolni, ob vsaki drugi spremembi (razveljavi, laso, radirka, barva, trak, papir, obseg, poteza
+// zunaj območja) pa izriše na novo. Meritev: test/zvezek-meritev-izrisa.mjs.
+export const LOD = Object.freeze({ povecava: 0.35, potez: 200, px: 2048, pxTelefon: 1024, slik: 2, ostrina: 1.5, rob: 200 });
+const naTelefonu = () => {
+  try {
+    return Math.min(screen.width, screen.height) < 600;
+  } catch {
+    return false;
+  }
+};
+// Slika črnila strani st za raven podrobnosti (ali null, ko je ni mogoče uporabiti: izbor med vlekom se riše posebej;
+// slika bi bila pri povečavi zaslona kz (slikovne točke zaslona na točko strani) premalo ostra: kz > LOD.ostrina · k).
+// slike: Map stran → { cv, ob (območje slike), k, risane, trak, kljuc } (največ LOD.slik, najstarejša se sprosti).
+export function slikaCrnila(slike, st, kz = 0) {
+  const p = st.poteze;
+  let odkritih = 0;
+  for (const s of p) {
+    if (s._vlek) return null;
+    if (s._odkrit) odkritih++;
+  }
+  const ob = obseg(st), kljuc = `${papir}|${epapir}|${odkritih}|${ob.join(",")}`;
+  let L = slike.get(st);
+  if (L) {
+    slike.delete(st);
+    slike.set(st, L); // nazadnje uporabljena na konec
+    let enake = L.kljuc === kljuc && p.length >= L.risane.length;
+    for (let j = 0; enake && j < L.risane.length; j++) enake = p[j] === L.risane[j];
+    const nove = enake ? p.slice(L.risane.length) : null;
+    // nova poteza peresa v območju slike gre na vrh (označevalnik je pod črnilom, trak nad njim: tedaj na novo)
+    const vSliki = (s) => {
+      const b = s.okvir || okvir(s.pts || []), r = polmer(s, 1) + 1;
+      return b.x0 - r >= L.ob[0] && b.y0 - r >= L.ob[1] && b.x1 + r <= L.ob[2] && b.y1 + r <= L.ob[3];
+    };
+    if (nove && !L.trak && nove.every((s) => s.o === "pero" && vSliki(s))) {
+      if (kz > LOD.ostrina * L.k) return null;
+      for (const s of nove) risiPotezo(L.c, s);
+      L.risane = p.slice();
+      return L;
+    }
+  }
+  const b = okvirCrnila({ ...st, predmeti: [] }) || ob;
+  const [X0, Y0, X1, Y1] = [Math.max(ob[0], b[0] - LOD.rob), Math.max(ob[1], b[1] - LOD.rob), Math.min(ob[2], b[2] + LOD.rob), Math.min(ob[3], b[3] + LOD.rob)];
+  const W = Math.max(1, X1 - X0), H = Math.max(1, Y1 - Y0);
+  const naj = naTelefonu() ? LOD.pxTelefon : LOD.px, k = Math.min(naj / W, naj / H);
+  // premalo ostra: poteza za potezo (prejšnja slika te strani se ne izriše na novo)
+  if (kz > LOD.ostrina * k) return null;
+  if (!L) {
+    const cv = document.createElement("canvas");
+    L = { cv, c: cv.getContext("2d") };
+    slike.set(st, L);
+    for (const [s, l] of slike) if (slike.size > LOD.slik && s !== st) (slike.delete(s), (l.cv.width = l.cv.height = 0));
+  }
+  const w = Math.max(1, Math.ceil(W * k)), h = Math.max(1, Math.ceil(H * k));
+  if (L.cv.width !== w || L.cv.height !== h) (L.cv.width = w), (L.cv.height = h);
+  L.c.setTransform(1, 0, 0, 1, 0, 0);
+  L.c.clearRect(0, 0, w, h);
+  L.c.setTransform(k, 0, 0, k, -X0 * k, -Y0 * k);
+  risiCrnilo(L.c, st, null);
+  Object.assign(L, { kljuc, risane: p.slice(), trak: p.some((s) => s.o === "trak"), k, ob: [X0, Y0, X1, Y1] });
+  return L;
+}
+// Sprosti sliko črnila strani st (brez: vse) in njen pomnilnik (iOS).
+export function sprostiSlike(slike, st = undefined) {
+  for (const [s, l] of slike) if (st === undefined || s === st) (slike.delete(s), (l.cv.width = l.cv.height = 0));
+}
+// Slika črnila L (slikaCrnila) na kontekst c strani: le vidni del okna (cele slikovne točke slike); slika pokriva
+// območje črnila L.ob.
+export function narisiSlikoCrnila(c, L, okno) {
+  const [A0, B0] = L.ob;
+  const a = Math.max(0, Math.floor((okno.x0 - A0) * L.k)), b = Math.max(0, Math.floor((okno.y0 - B0) * L.k));
+  const x1 = Math.min(L.cv.width, Math.ceil((okno.x1 - A0) * L.k)), y1 = Math.min(L.cv.height, Math.ceil((okno.y1 - B0) * L.k));
+  if (x1 > a && y1 > b) c.drawImage(L.cv, a, b, x1 - a, y1 - b, A0 + a / L.k, B0 + b / L.k, (x1 - a) / L.k, (y1 - b) / L.k);
+}
+
 // Sličica strani (traku strani). Stran druge velikosti ali lege (funkcija 30) je v okvirju sličice pomanjšana na
 // sredino, s tankim robom (okvir sličice tedaj nima ozadja papirja, zvezek.css canvas[data-format]).
+// Neskončna tabla: okvir črnila (z robom, vsaj kot stran A4 ležeče; poteza.js obmocjeCrnila), ne ves obseg (načrt,
+// priloga F). Pri več kot SLICICA_POTEZ potezah se izris predpomni do naslednje spremembe (iste poteze, isto platno).
+export const SLICICA_POTEZ = 1500;
+const slicice = new WeakMap(); // stran → { kljuc, risane, cv }
 export function narisiSlicico(platno, stran) {
   const dpr = Math.min(2, devicePixelRatio || 1);
-  const [W, H] = mereStrani(stran);
+  const [X0, Y0, X1, Y1] = jeNeskoncna(stran) ? obmocjeCrnila(stran, { rob: 40, min: [800, 600] }) : obseg(stran), W = X1 - X0, H = Y1 - Y0;
   const w = platno.clientWidth || 72, h = platno.clientHeight || Math.round((w * H) / W);
   const k = Math.min(w / W, h / H);
   platno.width = Math.round(w * dpr);
@@ -324,14 +420,33 @@ export function narisiSlicico(platno, stran) {
   if (stran?.format && stran.format !== "a4") platno.dataset.format = stran.format;
   else delete platno.dataset.format;
   const c = platno.getContext("2d");
+  const p = stran?.poteze || [];
+  // napisi predloge so v jeziku vmesnika (oblike.js nastaviNapisePredlog): drug jezik, nova sličica
+  const napisi = PREDLOGE_STRANI.includes(stran?.predloga) ? delePredloge(stran.predloga).napisi.map((n) => napisPredloge(n.k)).join("|") : "";
+  const kljuc = `${platno.width}x${platno.height}|${stran?.predloga}|${papir}|${epapir}|${X0},${Y0},${X1},${Y1}|${(stran?.predmeti || []).length}|${napisi}`;
+  const prej = p.length > SLICICA_POTEZ ? slicice.get(stran) : null;
+  if (prej && prej.kljuc === kljuc && prej.risane.length === p.length && prej.risane.every((s, j) => s === p[j] && !s._odkrit === prej.zaprti[j])) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, platno.width, platno.height);
+    c.drawImage(prej.cv, 0, 0);
+    platno.dataset.predpomnjena = "1";
+    return;
+  }
+  delete platno.dataset.predpomnjena;
   const x = (w - W * k) / 2, y = (h - H * k) / 2;
-  c.setTransform(k * dpr, 0, 0, k * dpr, x * dpr, y * dpr);
+  c.setTransform(k * dpr, 0, 0, k * dpr, (x - X0 * k) * dpr, (y - Y0 * k) * dpr);
   risiStran(c, stran, 1 / (k * dpr));
   if (platno.dataset.format) {
     c.strokeStyle = jePapirTemen() ? "rgba(226, 232, 240, 0.5)" : "rgba(15, 23, 42, 0.3)";
     c.lineWidth = 1 / (k * dpr);
-    c.strokeRect(0, 0, W, H);
+    c.strokeRect(X0, Y0, W, H);
   }
+  if (p.length > SLICICA_POTEZ) {
+    const cv = slicice.get(stran)?.cv || document.createElement("canvas");
+    [cv.width, cv.height] = [platno.width, platno.height];
+    cv.getContext("2d").drawImage(platno, 0, 0);
+    slicice.set(stran, { kljuc, risane: p.slice(), zaprti: p.map((s) => !s._odkrit), cv });
+  } else slicice.delete(stran);
 }
 
 // Izrez dela strani ob = [x0, y0, x1, y1] (oznake zapisov v kazalu, funkcija 23): do sirina × visina točk zaslona.

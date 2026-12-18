@@ -1,15 +1,15 @@
 // Zvezek, del urejevalnika (iz zvezek.js odpriZvezek): kazalo in iskanje, predstavitev, posnetek pisanja ter izvoz v
 // PDF in tisk. Stanje urejevalnika pride prek ur (getterji in setterji v zvezek.js).
 import { icon } from "../icons.js";
-import { mereStrani } from "./poteza.js";
+import { jeNeskoncna } from "./poteza.js";
 import { narisiIzrez, jeEpapir } from "./stran.js";
 import { okence } from "./knjiznica.js";
 import { zacniPredstavitev } from "./predstavitev.js";
 import { htmlKazala, cistJezicek } from "./kazalo.js";
 import { seznamOznak, htmlSeznamaOznak } from "./oznake.js";
-import { htmlIzvoza, natisni } from "./tisk.js";
+import { htmlIzvoza, natisni, prevecListov } from "./tisk.js";
 import { kazaloIskanja, isci, htmlZadetkov } from "./iskanje.js";
-import { htmlPosnetka, privzetaHitrost, casovnica, ustvariPredvajalnik } from "./posnetek.js";
+import { htmlPosnetka, privzetaHitrost, casovnica, ustvariPredvajalnik, obmocjePosnetka } from "./posnetek.js";
 import { najdiNalogo, imeNaloge, povzetek } from "./naloga.js";
 
 export function ustvariOgled(ur) {
@@ -154,7 +154,9 @@ export function ustvariOgled(ur) {
           const ostalo = obStrani ? okvir + oderV : d.scrollHeight + d.offsetHeight - d.clientHeight;
           // ob strani: stolpec gumbov je najmanj 220 točk + razmik 12 (zvezek.css)
           const sirinaMax = obStrani ? d.clientWidth - parseFloat(sd.paddingLeft) - parseFloat(sd.paddingRight) - oderV - 232 : oder.clientWidth - oderV;
-          const sirina = Math.floor(Math.max(120, Math.min(720, sirinaMax, ((visina - ostalo) * mereStrani(st)[0]) / mereStrani(st)[1])));
+          // razmerje območja posnetka (neskončna tabla: okvir črnila; druge strani kot doslej vsa stran)
+          const [X0, Y0, X1, Y1] = obmocjePosnetka(st);
+          const sirina = Math.floor(Math.max(120, Math.min(720, sirinaMax, ((visina - ostalo) * (X1 - X0)) / (Y1 - Y0))));
           cv.style.height = "";
           return sirina;
         };
@@ -197,7 +199,7 @@ export function ustvariOgled(ur) {
   async function izvozi() {
     if (tiskam) return;
     const i = Math.max(0, ur.pogon.tekoca);
-    const v = await okence(htmlIzvoza(i, ur.strani.length, { esc: ur.esc, t: ur.t }), { t: ur.t, esc: ur.esc, potrdi: ur.t("zv.print.go"), razred: "zv-okence-izvoz" });
+    const v = await okence(htmlIzvoza(i, ur.strani.length, { esc: ur.esc, t: ur.t, tabla: ur.strani.some(jeNeskoncna), prevec: ur.strani.some(prevecListov) }), { t: ur.t, esc: ur.esc, potrdi: ur.t("zv.print.go"), razred: "zv-okence-izvoz" });
     if (!v || !ur.koren.isConnected) return;
     if (!globalThis.neZnaTiskati) await import("../ucbenik-priprava.js").catch(() => {});
     if (globalThis.neZnaTiskati?.(navigator.userAgent, typeof window.print === "function")) return ur.D.toast(ur.t("zv.print.unsupported"));
@@ -206,7 +208,7 @@ export function ustvariOgled(ur) {
     if (gumb) gumb.disabled = true;
     ur.D.toast(ur.t("zv.print.preparing"));
     try {
-      const r = await natisni(v.obseg === "vse" ? ur.strani : [ur.strani[i]], { naslov: ur.data.zvezek.naslov, ustvariPredmet: ur.ustvariPredmet, ...(ur.skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi: ur.izrisi, aktivno: () => ur.koren.isConnected });
+      const r = await natisni(v.obseg === "vse" ? ur.strani : [ur.strani[i]], { naslov: ur.data.zvezek.naslov, ustvariPredmet: ur.ustvariPredmet, ...(ur.skritiZapisi ? { vkljuci: (p) => p.vrsta === "tisk" } : {}), izrisi: ur.izrisi, aktivno: () => ur.koren.isConnected, tabla: v.tabla === "en" ? "en" : "listi" });
       if (r?.nedokoncani) ur.D.toast(ur.t("zv.print.incomplete", { n: r.nedokoncani }));
     } finally {
       tiskam = false;

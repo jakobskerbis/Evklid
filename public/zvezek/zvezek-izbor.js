@@ -55,7 +55,7 @@ export function ustvariIzbor(ur) {
     } else if (dejanje === "graf") {
       // graf ostane v delu strani, kjer je zapis; v ožjem stolpcu (stranski računi) je manjši, na celih kvadratkih
       const { w, h } = ur.velikostGrafa(st);
-      const m = grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, H: st.H, x0: st.x0 }), stran.predloga, { W: st.x1, H: st.H, x0: st.x0 });
+      const m = grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 }), stran.predloga, { W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 });
       // parametri grafa (y = a·x²): drsnik na grafu, začetna vrednost iz predogleda
       ur.pogon.dodajPredmet(i, { vrsta: "graf", ...osnova, ...m, ...(izracun?.parametri ? { par: izracun.parametri } : {}) });
     } else {
@@ -93,9 +93,9 @@ export function ustvariIzbor(ur) {
         const znakov = String(izracun?.rez || vnos).replace(/\\[a-z]+|[{}^_]/gi, "").length;
         sirina = Math.min(prostor, fs * 0.66 * Math.max(3, znakov));
       }
-      const m = mestoRezultata(ok, sirina, { W: st.x1, H: st.H, x0: st.x0, vrstica: hv });
+      const m = mestoRezultata(ok, sirina, { W: st.x1, H: st.H, x0: st.x0, Y0: st.y0, vrstica: hv });
       // črta kara iz učenčevega zapisa (v0); nižji kvadratki za dolg rezultat spremenijo le velikost
-      const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina, W: st.x1, H: st.H, x0: st.x0 });
+      const r = rezultatNaCrto({ x: m.x, y: m.y, v: v0 }, stran.predloga, { sirina, W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 });
       const fs = rezultatNaCrto({ x: 0, y: 0, v }, stran.predloga).v;
       if (fs !== r.v) Object.assign(r, { y: r.y + 0.32 * (r.v - fs), v: fs });
       ur.pogon.dodajPredmet(i, { vrsta: "racun", ...osnova, ...r, ...(ur.nacinRezultata === "predlagaj" ? { sk: 1 } : {}) });
@@ -140,7 +140,7 @@ export function ustvariIzbor(ur) {
     const vr = await tabelaVrednosti(vnos, { comma: c !== 0, rad, vars }).catch(() => null);
     if (!vr) return null;
     const m = await mereTabeleNaStrani(vr, { predloga: stran.predloga, sirina: st.x1 - st.x0 - 24, c });
-    const mesto = grafNaKaro(mestoGrafa(ok, { w: m.w, h: m.h, W: st.x1, H: st.H, x0: st.x0 }), stran.predloga, { W: st.x1, H: st.H, x0: st.x0 });
+    const mesto = grafNaKaro(mestoGrafa(ok, { w: m.w, h: m.h, W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 }), stran.predloga, { W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 });
     return { ...mesto, xs: m.xs, s0: m.s0 };
   }
   // »Preveri korak« (ideja 1) in »Preveri izpeljavo« (ideja 2): izbor sta dve ali več vrstic; vse se preberejo, učenec
@@ -283,7 +283,7 @@ export function ustvariIzbor(ur) {
       y = ok.y0;
     } else {
       w = Math.min(st.x1 - st.x0 - 24, 340);
-      ({ x, y } = mestoGrafa(ok, { w, h: visina(w), W: st.x1, H: st.H, x0: st.x0 }));
+      ({ x, y } = mestoGrafa(ok, { w, h: visina(w), W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 }));
       x = Math.max(naMrezo(x), naMrezo(st.x0 + 12));
     }
     // vrh na črti predloge, ves namig na strani
@@ -318,12 +318,12 @@ export function ustvariIzbor(ur) {
     const sirina = sirinaPri(fs2);
     let mesto;
     if (zadnja) {
-      const opt = { W: st.x1, H: st.H, x0: st.x0, vrstica: ok.h };
+      const opt = { W: st.x1, H: st.H, x0: st.x0, Y0: st.y0, vrstica: ok.h };
       mesto = mestoRezultata(ok, sirina, opt);
       // desno od vrstice samo, ko gre tja tudi poravnano na kvadratek (sicer bi se zamaknil v zapis): drugače pod njo
       if (mesto.x > ok.x1 && xDesno + sirina > st.x1 - 12) mesto = mestoRezultata({ ...ok, x1: st.x1 }, sirina, opt);
     } else mesto = { x: xDesno, y: (ok.y0 + ok.y1) / 2 };
-    const m = rezultatNaCrto({ x: mesto.x, y: mesto.y, v }, stran.predloga, { sirina, W: st.x1, H: st.H, x0: st.x0 });
+    const m = rezultatNaCrto({ x: mesto.x, y: mesto.y, v }, stran.predloga, { sirina, W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 });
     if (fs2 !== m.v && fs2 < m.v) Object.assign(m, { y: m.y + 0.32 * (m.v - fs2), v: fs2 });
     return m;
   }
@@ -399,8 +399,8 @@ export function ustvariIzbor(ur) {
     const st = ur.stolpecStrani(ok, stran);
     if (dejanje === "graf") {
       const { w, h } = ur.velikostGrafa(st);
-      ur.pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, H: st.H, x0: st.x0 }), predloga, { W: st.x1, H: st.H, x0: st.x0 }), ...parZa(null) });
-    } else ur.pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...skrij, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, H: st.H, x0: st.x0 }) });
+      ur.pogon.zamenjajPredmet(p, { vrsta: "graf", ...osnova, ...grafNaKaro(mestoGrafa(ok, { w, h, W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 }), predloga, { W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 }), ...parZa(null) });
+    } else ur.pogon.zamenjajPredmet(p, { vrsta: "racun", ...osnova, ...skrij, ...rezultatNaCrto({ x: p.x, y: p.y, v: visinaPisave(40) }, predloga, { W: st.x1, H: st.H, x0: st.x0, Y0: st.y0 }) });
   }
   return { izberi, urediPredmet };
 }

@@ -5,7 +5,7 @@
 // premakneta okvir, »Nova vrstica« gre na začetek naslednje; dotik strani postavi okvir tja.
 // Vsaka poteza je en korak zgodovine (Razveljavi jo odstrani). Pero piše z izbrano barvo in debelino; označevalnik
 // in trak ne (okno je za pisanje), radirka v oknu ni na voljo (na strani dela kot prej).
-import { FORMATI, mereStrani, zgladi, razdeli } from "./poteza.js";
+import { FORMATI, mereStrani, zgladi, razdeli, jeNeskoncna, obseg, OB_MAX } from "./poteza.js";
 import { KARO } from "./oblike.js";
 import { risiStran, risiPotezo } from "./stran.js";
 
@@ -14,30 +14,48 @@ export const ROB = KARO; // levi in desni rob vrstice na strani
 export const DESNO = 0.75; // pisanje desno od tega dela okna premakne okvir naprej
 
 // Mere strani i ([W, H], funkcija 30: velikost strani); pomožne funkcije spodaj privzeto vzamejo A4 pokončno.
+// Neskončna tabla (načrt neskoncna-tabla-nacrt.md, priloga E): mere(i) vrne obseg [x0, y0, x1, y1] (lahko negativno
+// izhodišče). Okvir tam piše v stolpcu širine A4 (STOLPEC) od mesta, kamor je bil postavljen (b.s0 levi rob stolpca);
+// pod zadnjo vrsto obsega gre naprej navzdol (tabla zraste), ne na naslednjo stran.
 const A4 = () => FORMATI.a4;
+export const STOLPEC = FORMATI.a4[0];
+const jeOb = (m) => m.length === 4;
 // Najnižja vrsta na strani (višine H): okvir ostane na kvadratkih in na strani.
 export const zadnjaVrsta = (h = VISINA, H = FORMATI.a4[1]) => Math.floor((H - h) / KARO) * KARO;
 // Naslednji okvir (čisto, za preizkuse): naprej za pol širine (zadnji korak do desnega roba), čez desni rob na začetek
 // naslednje vrstice; null, ko je stran polna (novaVrsta).
 export function naprej(b, korak = b.w / 2, steviloStrani = Infinity, mere = A4) {
-  const konec = mere(b.i)[0] - ROB - b.w;
+  const konec = (b.s0 != null ? b.s0 + STOLPEC : mere(b.i)[0]) - ROB - b.w;
   if (b.x < konec - 0.5) return { ...b, x: Math.min(konec, b.x + korak) };
   return novaVrsta(b, steviloStrani, mere);
 }
 export function nazaj(b, korak = b.w / 2) {
-  return { ...b, x: Math.max(ROB, b.x - korak) };
+  return { ...b, x: Math.max(b.s0 != null ? b.s0 + ROB : ROB, b.x - korak) };
 }
 // Nova vrstica pod to; pod zadnjo vrsto na vrh naslednje strani (če obstaja), sicer null (stran je polna).
 export function novaVrsta(b, steviloStrani = Infinity, mere = A4) {
   const y = b.y + b.h;
+  // neskončna tabla: na začetek stolpca, pod obsegom naprej (tabla zraste) do OB_MAX
+  if (b.s0 != null) return y + b.h <= OB_MAX ? { ...b, x: b.s0 + ROB, y } : null;
   if (y <= zadnjaVrsta(b.h, mere(b.i)[1])) return { ...b, x: ROB, y };
-  // naslednja stran je lahko ožja (funkcija 30): okvir ostane na njej
-  return b.i + 1 < steviloStrani ? { ...b, i: b.i + 1, x: ROB, y: KARO, w: Math.min(b.w, mere(b.i + 1)[0] - 2 * ROB) } : null;
+  if (b.i + 1 >= steviloStrani) return null;
+  // naslednja stran je lahko ožja (funkcija 30): okvir ostane na njej; neskončna tabla: stolpec od levega roba obsega
+  const m = mere(b.i + 1);
+  if (jeOb(m)) return { ...b, i: b.i + 1, x: m[0] + ROB, y: m[1] + KARO, w: Math.min(b.w, STOLPEC - 2 * ROB), s0: m[0] };
+  const { s0, ...brez } = b;
+  return { ...brez, i: b.i + 1, x: ROB, y: KARO, w: Math.min(b.w, m[0] - 2 * ROB) };
 }
 // Okvir za okno velikosti (sirina × visina zaslonskih točk): višina VISINA, širina po razmerju okna (največ vrstica).
 export function okvirZa(i, x, y, sirina, visina, mere = A4) {
-  const [W, H] = mere(i);
+  const m = mere(i);
   const f = visina / VISINA;
+  if (jeOb(m)) {
+    const w = Math.min(STOLPEC - 2 * ROB, sirina / f);
+    const nx = Math.max(-OB_MAX + ROB, Math.min(OB_MAX - ROB - w, Math.round(x / KARO) * KARO));
+    const ny = Math.max(-OB_MAX, Math.min(OB_MAX - VISINA, Math.round(y / KARO) * KARO));
+    return { i, x: nx, y: ny, w, h: VISINA, f, s0: nx - ROB };
+  }
+  const [W, H] = m;
   const w = Math.min(W - 2 * ROB, sirina / f);
   const nx = Math.max(ROB, Math.min(W - ROB - w, Math.round(x / KARO) * KARO));
   const ny = Math.max(0, Math.min(zadnjaVrsta(VISINA, H), Math.round(y / KARO) * KARO));
@@ -45,7 +63,7 @@ export function okvirZa(i, x, y, sirina, visina, mere = A4) {
 }
 
 export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon, obZapri = () => {}, obSporocilo = () => {} }) {
-  const mere = (i) => mereStrani(strani[i]);
+  const mere = (i) => (jeNeskoncna(strani[i]) ? obseg(strani[i]) : mereStrani(strani[i]));
   const el = document.createElement("div");
   el.className = "zv-povecava";
   el.setAttribute("role", "region");
@@ -92,6 +110,12 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     prekliciPremik();
     b = nov;
     stran = strani[b.i] || null;
+    // neskončna tabla: okvir, ki sega čez obseg (nova vrsta pod spodnjim robom), razširi tablo (načrt, priloga E);
+    // okvir v obsegu je ne (pisanje ob robu jo razširi kot poteza na strani)
+    if (b.s0 != null) {
+      const [X0, Y0, X1, Y1] = mere(b.i);
+      if (b.x < X0 || b.y < Y0 || b.x + b.w > X1 || b.y + b.h > Y1) pogon.zrastiDo?.(b.i, { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h });
+    }
     el.dataset.okvir = `${b.i},${b.x},${b.y},${Math.round(b.w)},${b.h}`; // za preizkuse
     pogon.nastaviPovecavo(b, (i, x, y) => postavi(okvirZa(i, x - b.w / 2, y - b.h / 2, cw, ch, mere)));
     pogon.pokazi(b.i, b, el.offsetHeight);
@@ -197,9 +221,10 @@ export function ustvariPovecavo(ovoj, { pogon, strani, nastavitve, t, esc, icon,
     if (!uskladi()) return;
     velikost();
     const f = ch / VISINA;
-    const W = mere(b.i)[0];
-    const w = Math.min(W - 2 * ROB, cw / f);
-    postavi({ ...b, f, w, x: Math.max(ROB, Math.min(W - ROB - w, b.x)) });
+    // stran: do desnega roba strani; neskončna tabla: v stolpcu okvirja
+    const [levo, W] = b.s0 != null ? [b.s0, b.s0 + STOLPEC] : [0, mere(b.i)[0]];
+    const w = Math.min(W - levo - 2 * ROB, cw / f);
+    postavi({ ...b, f, w, x: Math.max(levo + ROB, Math.min(W - ROB - w, b.x)) });
   }
   const ro = new ResizeObserver(() => {
     if (!b) return;

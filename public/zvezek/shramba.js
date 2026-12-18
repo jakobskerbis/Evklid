@@ -3,7 +3,7 @@
 // public/offline.js clearPrivate bazo izbriše ob odjavi; pred tem jo odjava pošlje na strežnik (posljiPredOdjavo).
 // Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
 import { cistJezicek } from "./kazalo.js";
-import { vZapis, MAX_POTEZ, STRAN_B, mejeVsebine } from "./poteza.js";
+import { vZapis, MAX_POTEZ, STRAN_B, mejeVsebine, obsegVsebine, jeNeskoncna, obseg, pokrijVsebino, PF } from "./poteza.js";
 import { predmetIzZapisa } from "./evklid.js";
 
 const ZAMIK = 1200; // ms po zadnji spremembi
@@ -145,7 +145,24 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   let vTeku = 0;
   const stanje = () => obStanju(zavrnjene.size ? "error" : caka.size ? "offline" : cakajo.size || vTeku ? "saving" : "saved", [...zavrnjene.values()][0] || null);
   const kljuc = (zid, sid) => `${studentId}:${zid}:${sid}`;
-  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map((s) => vZapis(s, mejeVsebine(stran.format))), predmeti: (stran.predmeti || []).map((p) => predmetIzZapisa(p, mejeVsebine(stran.format))).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: 2, pt: 1 });
+  // pf: neskončna tabla PF (3: pozna velikost strani, tablo in neskončno tablo) in obseg ob (server/zvezek.js), druge
+  // strani pf: 2 kot doslej: starejši strežnik (vrnitev na prejšnjo različico) pf preveri z ===, pf: 3 bi zavrnil.
+  // Neskončna tabla: obseg se pred kodiranjem razširi na vso vsebino (pokrijVsebino; tudi obseg strani v pomnilniku),
+  // zato kodiraj nobene točke ne premakne in noben predmet ne izpade. cez: vsebina sega čez ±OB_MAX (ne bi se smelo
+  // zgoditi): kopija na napravi ostane nespremenjena, strežniku se ne pošlje (izvedi: kot polna stran, obPolno).
+  const zapisZ = (stran) => {
+    const nesk = jeNeskoncna(stran);
+    let meje = obsegVsebine(stran), cez = false;
+    if (nesk) {
+      const p = pokrijVsebino(obseg(stran), stran.poteze, stran.predmeti || []);
+      if (!stran.ob || p.ob.some((v, i) => v !== stran.ob[i])) stran.ob = p.ob.slice();
+      meje = p.meje;
+      cez = p.cez;
+    }
+    const vsebina = { v: 1, ...(nesk ? { ob: obseg(stran) } : {}), poteze: stran.poteze.map((s) => vZapis(s, meje)), predmeti: (stran.predmeti || []).map((p) => predmetIzZapisa(p, mejeVsebine(stran.format), meje)).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: nesk ? PF : 2, pt: 1 };
+    return { vsebina, cez };
+  };
+  const zapis = (stran) => zapisZ(stran).vsebina;
   const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
 
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
@@ -169,13 +186,15 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     return p;
   }
   async function izvedi(zid, stran) {
-    const vsebina = zapis(stran);
+    const { vsebina, cez } = zapisZ(stran);
     const k = kljuc(zid, stran.id);
     try {
       // Najprej na napravo: ob zaprtju zavihka ali izpadu povezave stran ne izgine.
       await vrstaZapisi(k, { vsebina, razlicica: stran.razlicica, zid, sid: stran.id });
       // Polna stran (meja strežnika): ne pošljemo, ponudimo novo stran; kopija ostane na napravi.
-      if (vsebina.poteze.length > MAX_POTEZ || JSON.stringify(vsebina).length > STRAN_B) {
+      // Neskončna tabla z vsebino čez ±OB_MAX (cez) je prav tako polna: strežnik bi jo zavrnil (400), tiho vpenjanje
+      // pa bi vsebino premaknilo.
+      if (cez || vsebina.poteze.length > MAX_POTEZ || JSON.stringify(vsebina).length > STRAN_B) {
         zavrnjene.set(stran.id, "zvezek_stran_velika");
         caka.delete(stran.id);
         obPolno(zid, stran);
@@ -368,7 +387,9 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     shranjena: (sid) => !cakajo.has(sid) && !veriga.has(sid) && !caka.has(sid) && !zavrnjene.has(sid),
     // iskanje po rokopisu (ideja 15): prepisi strani zvezka in prepis ene strani (slika rokopisa)
     prepisi: (zid) => klic(`/${zid}/prepisi`),
-    prepisStrani: (zid, sid, razlicica, image) => klic("/prepis", { method: "POST", body: { zid, sid, razlicica, image } }),
+    // slike: ena slika strani (image, kot doslej) ali izrezi neskončne table (slike, vsak izrez en klic AI)
+    prepisStrani: (zid, sid, razlicica, slike) =>
+      klic("/prepis", { method: "POST", body: { zid, sid, razlicica, ...(slike.length > 1 ? { slike } : { image: slike[0] }) } }),
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.

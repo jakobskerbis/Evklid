@@ -15,17 +15,22 @@ import { uiChain, LIVE_UI_LANGUAGES } from "../i18n/languages.js";
 import { icon } from "../icons.js";
 import { zavrzi, jsonAliNic } from "../odgovor.js";
 import SL from "./sl.js";
-import { izZapisa, mereStrani, IMENA_FORMATOV, MAX_POTEZ, mejeVsebine } from "./poteza.js";
+import { izZapisa, mereStrani, imenaFormatov, MAX_POTEZ, mejeVsebine, obsegVsebine, cistOb, obseg, jeNeskoncna, potrebenPf, izreziRokopisa, ROKOPIS_PX } from "./poteza.js";
 import { ustvariPogon, narisiSlicico, pisaloZnano, risiStran, nastaviEpapir, jeEpapir, nastaviPapir, jePapirTemen, papirZdaj, BARVE_PAPIRJA } from "./stran.js";
 import { ustvariOrodja } from "./orodja.js";
 import { ustvariShrambo } from "./shramba.js";
-import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat } from "./knjiznica.js";
+import { prikaziKnjiznico, okence, izbiraPapirja, izbiraFormata, poveziFormat, neskoncnaVklopljena } from "./knjiznica.js";
 import { podpisPrirejanj, noviId, predmetIzZapisa, MAX_VNOS, GRAF_W, GRAF_H, MAX_PREDMETOV } from "./evklid.js";
 import { stolpec } from "./laso.js";
-// stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani)
+// stolpec strani (delitev) z višino strani H (funkcija 30: velikost strani); y0 zgornji rob. Neskončna tabla: ves
+// obseg (lahko negativno izhodišče), brez stolpcev (načrt neskoncna-tabla-nacrt.md, priloga F).
 const stolpecStrani = (ok, stran) => {
+  if (jeNeskoncna(stran)) {
+    const [X0, Y0, X1, Y1] = obseg(stran);
+    return { x0: X0, x1: X1, y0: Y0, H: Y1 };
+  }
   const [W, H] = mereStrani(stran);
-  return { ...stolpec(ok, stran?.predloga, { W }), H };
+  return { ...stolpec(ok, stran?.predloga, { W }), H, y0: 0 };
 };
 import { KARO, nastaviNapisePredlog, naslednjiPapir } from "./oblike.js";
 import { ustvariOkenceIzbora, ustvariPloscoPrepisa } from "./prepis.js";
@@ -172,8 +177,9 @@ async function knjiznica() {
   D.box().querySelector("h1")?.focus({ preventScroll: true });
 }
 
-const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format))).filter(Boolean) : []);
-const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
+// v: vsebina s strežnika ali naprave (neskončna tabla ima v njej obseg ob, predmeti so lahko pri negativnih koordinatah)
+const predmetiIz = (v, format) => (Array.isArray(v?.predmeti) ? v.predmeti.map((p) => predmetIzZapisa(p, mejeVsebine(format), obsegVsebine({ format, ob: v.ob }))).filter(Boolean) : []);
+const stranIzStreznika = (s) => ({ id: s.id, predloga: s.predloga, ...(s.format && s.format !== "a4" ? { format: s.format } : {}), ...(s.format === "neskoncna" ? { ob: obseg({ format: s.format, ob: s.vsebina?.ob }) } : {}), razlicica: s.razlicica, poteze: (s.vsebina?.poteze || []).map(izZapisa), predmeti: predmetiIz(s.vsebina, s.format), ...(cistJezicek(s.vsebina?.jz) ? { jz: cistJezicek(s.vsebina.jz) } : {}) });
 // Decimalni ločilnik kot v kalkulatorju (graph/tools-kit.js usesComma): v slovenščini vejica.
 const vejica = () => {
   try {
@@ -384,7 +390,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     get uporabiPapir() { return uporabiPapir; }, get urejenePole() { return urejenePole; }, get ustvariPredmet() { return ustvariPredmet; },
     get velikostGrafa() { return velikostGrafa; }, get vMerilu() { return vMerilu; }, get vrniNa() { return vrniNa; }, set vrniNa(v) { vrniNa = v; },
     get zapiram() { return zapiram; }, get zapriPovecavo() { return zapriPovecavo; }, get zavrnjena() { return zavrnjena; }, get zid() { return zid; },
-    get zivoEl() { return zivoEl; },
+    get zivoEl() { return zivoEl; }, get naDotik() { return naDotik; },
   };
   const { izberiElement, shraniKotElement, izberiPapir, nastavitveZvezka } = ustvariIzbire(ur);
   const { moznostiStrani } = ustvariMoznostiStrani(ur);
@@ -412,10 +418,13 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const l = lokalno[st.id];
     if (!l) continue;
     // Kopija na napravi ostane, dokler je strežnik ne sprejme (shraniKasneje jo prepiše z isto vsebino).
-    // Kopija starejše aplikacije, ki formata strani ne pozna (pf: tabla 2, druge velikosti 1), je obrezana na A4 meje:
-    // ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer obrezala tablo).
-    const pozna = (l.vsebina?.pf || 0) >= (st.format === "tabla" ? 2 : st.format && st.format !== "a4" ? 1 : 0);
+    // Kopija starejše aplikacije, ki formata strani ne pozna (pf: neskončna tabla 3, tabla 2, druge velikosti 1), je
+    // obrezana na A4 meje: ne prepiše strani, ampak gre kot spor na novo stran (ideja 44: stara aplikacija bi sicer
+    // obrezala tablo).
+    const pozna = (l.vsebina?.pf || 0) >= potrebenPf(st.format);
     if (l.razlicica === st.razlicica && pozna) {
+      // neskončna tabla: obseg s kopije (ista različica: kopija je novejša; neveljaven ostane strežnikov)
+      if (st.format === "neskoncna" && cistOb(l.vsebina.ob)) st.ob = cistOb(l.vsebina.ob);
       st.poteze = l.vsebina.poteze.map(izZapisa);
       st.predmeti = predmetiIz(l.vsebina, st.format);
       // jeziček s kopije na napravi (zapis s pj: 1 pozna jezičke: brez jz pomeni odstranjen)
@@ -568,9 +577,10 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
         return da;
       },
     },
-    // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18). Le na napravi na dotik
-    // (miška na računalniku tega ne potrebuje).
-    nastavitve: naDotik() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
+    // Nastavitve zvezka (j 5. 12. 2026): pisanje s pisalom, s prstom ali samodejno (ideja 18), le na napravi na dotik
+    // (miška na računalniku tega ne potrebuje); stikalo neskončne table (načrt neskoncna-tabla-nacrt.md) na vsaki
+    // napravi, ki piše (tudi računalnik z znanim pisalom). Računalnik z miško samo gleda: brez nastavitev.
+    nastavitve: lahkoPise() ? { odpri: () => nastavitveZvezka().catch((err) => c.napaka(err)) } : null,
     papir: { odpri: () => izberiPapir().catch((err) => c.napaka(err)) },
     elementi: { odpri: () => izberiElement().catch((err) => c.napaka(err)) },
   });
@@ -719,13 +729,16 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     zavrnjena.get(st) !== st.razlicica &&
     shramba.shranjena(st.id) &&
     Date.now() - (spremenjena.get(st) || 0) >= MIRUJE_MS;
-  // slika samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec
-  function slikaRokopisa(st) {
+  // slike samo rokopisa (bel list brez kvadratkov, označevalnik pod črnilom), kot jo vidi učenec: ena na stran, na
+  // neskončni tabli ena na izrez (poteza.js izreziRokopisa, do NAJVEC_IZREZOV; vsak izrez je en klic AI)
+  const slikeRokopisa = (st) => izreziRokopisa(st).map((izrez) => slikaRokopisa(st, izrez));
+  function slikaRokopisa(st, [X0, Y0, X1, Y1]) {
     const cv = document.createElement("canvas");
     // tabla (ideja 44): pomanjšana na 1600 točk po daljši stranici (model sliko tako ali tako pomanjša; manj kot 2 MB)
-    const [W, H] = mereStrani(st);
-    const m = Math.min(1, 1600 / Math.max(W, H));
-    [cv.width, cv.height] = [Math.round(W * m), Math.round(H * m)];
+    // neskončna tabla: izrez okvirja rokopisa, ne ves obseg
+    const W = X1 - X0, H = Y1 - Y0;
+    const m = Math.min(1, ROKOPIS_PX / Math.max(W, H));
+    [cv.width, cv.height] = [Math.max(1, Math.round(W * m)), Math.max(1, Math.round(H * m))];
     // vedno v barvah, kot je zapisano (način E-papir je le prikaz na tej napravi)
     // in na svetlem papirju (temni papir je le prikaz na tej napravi, prepis bere svetlo stran)
     const ep = jeEpapir();
@@ -735,7 +748,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     try {
       // trakovi bi prekrili rokopis (iskanje bere tudi skrito rešitev)
       const g = cv.getContext("2d");
-      g.scale(m, m);
+      g.setTransform(m, 0, 0, m, -X0 * m, -Y0 * m);
       risiStran(g, { ...st, predloga: "prazno", poteze: st.poteze.filter((s) => s.o !== "trak") }, 1);
     } finally {
       nastaviEpapir(ep);
@@ -756,7 +769,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     const razlicica = st.razlicica;
     const pr = (async () => {
       try {
-        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikaRokopisa(st));
+        const r = await shramba.prepisStrani(zid, st.id, razlicica, slikeRokopisa(st));
         if (r?.code === "mock") {
           prepisStop = true;
           return false;
@@ -850,6 +863,8 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       } catch {}
     },
     // radirka samo za označevalnik (funkcija 29): poteza radirke je zadela le črnilo; obvestilo enkrat ob odprtju zvezka
+    // neskončna tabla: poteza čez največji obseg ni sprejeta (stran.js zunajTable)
+    obMejaTable: () => D.toast(t("zv.infinite.edge")),
     obRadirkaOzn: () => {
       if (radirkaOznPovedano) return;
       radirkaOznPovedano = true;
@@ -1022,7 +1037,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (stran.predmeti.some((p) => p.vrsta === "oznaka" && p.vnos === oz && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.tag.already", { ime: imeOznake(oz, t) }));
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     // značka na prosto mesto ob izboru (ne čez zapis nad njim ali čez druge značke)
-    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran), sirina: mereStrani(stran)[0], visina: mereStrani(stran)[1] });
+    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran), obseg: obseg(stran) });
     pogon.dodajPredmet(iz.i, { vrsta: "oznaka", id: noviId(), vnos: oz, c: comma ? 1 : 0, ...mesto });
     D.toast(t("zv.tag.done", { ime: imeOznake(oz, t) }));
   }
@@ -1084,7 +1099,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (stran.predmeti.some((p) => p.vrsta === "povezava" && p.cilj === izbran.cilj && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.link.already"));
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const p = { vrsta: "povezava", id: noviId(), vnos: izbran.ime.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, MAX_VNOS) || "→", c: comma ? 1 : 0, cilj: izbran.cilj };
-    const mesto = mestoOznake(iz.okvir, { w: Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), ovire: ovireNaStrani(stran), sirina: mereStrani(stran)[0], visina: mereStrani(stran)[1] });
+    const mesto = mestoOznake(iz.okvir, { w: Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), ovire: ovireNaStrani(stran), obseg: obseg(stran) });
     pogon.dodajPredmet(i, { ...p, ...mesto });
     D.toast(t("zv.link.done"));
   }
@@ -1141,10 +1156,12 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
 
   // Nova stran z dano vsebino za stranjo i (gumb »Nova stran« ali spor različic).
   // format: velikost nove strani (funkcija 30); brez: kot stran i
-  async function novaStranZa(i, poteze = [], predmeti = [], predloga = naslednjiPapir(strani[i]?.predloga), format) {
+  // ob: obseg neskončne table (spor: kopija obdrži svojega, sicer bi strežnik vsebino zunaj začetnega zavrnil)
+  async function novaStranZa(i, poteze = [], predmeti = [], predloga = naslednjiPapir(strani[i]?.predloga), format, ob) {
     const za = strani[i];
     const { stran } = await shramba.novaStran(zid, { za: za?.id, predloga, format });
     const st = { ...stranIzStreznika(stran), poteze, predmeti };
+    if (st.format === "neskoncna" && cistOb(ob)) st.ob = cistOb(ob);
     pogon.dodajStran(st, i + 1);
     izrisiSlicice();
     steviloPotez();
@@ -1201,7 +1218,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
           ob: (d) => (poveziFormat(d), d.querySelector("input[name=predloga]:checked")?.focus()),
         });
         if (!v) return b.focus();
-        await novaStranZa(pogon.tekoca, [], [], v.predloga, IMENA_FORMATOV.includes(v.format) ? v.format : undefined);
+        await novaStranZa(pogon.tekoca, [], [], v.predloga, imenaFormatov(neskoncnaVklopljena()).includes(v.format) ? v.format : undefined);
         return pogon.pojdiNaStran(pogon.tekoca + 1);
       }
       if (b.hasAttribute("data-zv-brisi-stran")) {
@@ -1229,7 +1246,28 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
   });
   // Tipkovnica (računalnik, tablica s tipkovnico): Ctrl/⌘+Z, Ctrl/⌘+Shift+Z ali Ctrl+Y.
   // Izbor z lasom: Delete ali Backspace izbriše, Ctrl/⌘+C kopira, Ctrl/⌘+X izreže, Ctrl/⌘+V prilepi (na tekočo stran).
+  // Pogled s tipkovnico (načrt neskončne table, priloga D; tudi v ogledu): puščice premikajo (s Shift dlje), + in −
+  // povečujeta. Le na neskončni tabli (navadna stran ostane kot prej: puščice drsijo kot v brskalniku) in le, ko je
+  // fokus na telesu strani ali na odru zvezka; ne v polju, okencu, plošči prepisa ali izpeljave, traku sličic, oknu za
+  // povečavo, plavajočem oknu, lekciji, kalkulatorju in ne na elementu z lastnimi puščicami (drsnik, seznam).
+  const tipkePogleda = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || e.isComposing) return false;
+    if (!jeNeskoncna(strani[pogon.tekoca]) || !koren.isConnected || koren.closest("[hidden]")) return false;
+    const cilj = e.target;
+    if (cilj !== document.body && cilj !== document.documentElement && !cilj?.closest?.(".zv-platno, .zv-platno-ovoj")) return false;
+    if (cilj?.closest?.("input, textarea, select, dialog, [contenteditable], [role=slider], [role=listbox], [role=menu], [role=radiogroup], [role=tablist], .zv-lekcija, .zv-prepis, .zv-izpeljava, .zv-slicice, .zv-trak, .zv-povecava, .in-okno")) return false;
+    // odprto okno za povečavo, okence, plavajoče okno z zvezkom ali kalkulator: tipke so njihove
+    if (koren.querySelector(".zv-povecava") || document.querySelector("dialog[open], #graph-overlay:not([hidden])") || koren.closest(".in-okno")) return false;
+    const k = e.shiftKey ? 400 : 80;
+    const premik = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key];
+    if (premik) pogon.premakniPogled(...premik);
+    else if (e.key === "+" || e.key === "=") pogon.povecaj(1.25);
+    else if (e.key === "-" || e.key === "_") pogon.povecaj(1 / 1.25);
+    else return false;
+    return true;
+  };
   const tipke = (e) => {
+    if (tipkePogleda(e)) return void e.preventDefault();
     if (samoBranje || e.target.closest?.("input, textarea, dialog, [contenteditable]")) return;
     if ((e.key === "Delete" || e.key === "Backspace") && !e.ctrlKey && !e.metaKey && !e.altKey && pogon.izbor) return void (e.preventDefault(), urediIzbor("izbrisi"));
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
@@ -1267,7 +1305,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
       const i = strani.indexOf(st);
       if (i < 0) return false;
       // kopija brez jezička: jeziček ostane na strežnikovi strani (dva enaka jezička bi zmedla kazalo)
-      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina, strani[i]?.format), strani[i]?.predloga); // isti papir kot zapis
+      await novaStranZa(i, vsebina.poteze.map(izZapisa), predmetiIz(vsebina, strani[i]?.format), strani[i]?.predloga, undefined, vsebina.ob); // isti papir kot zapis
       await shramba.pozabiNaNapravi(zid, st.id);
       const sveze = (await shramba.odpri(zid).catch(() => null))?.strani.find((s) => s.id === st.id);
       if (sveze && strani.indexOf(st) >= 0) pogon.zamenjajStran(strani.indexOf(st), stranIzStreznika(sveze));

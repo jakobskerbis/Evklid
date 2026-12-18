@@ -44,12 +44,13 @@ export const TEMA_VAJE = /^[A-Za-z0-9._/-]{3,120}$/; // server/zvezek-vaja.js TE
 const pravVnos = (v) => typeof v === "string" && !!v.trim() && v.length <= MAX_VNOS && !/[\u0000-\u001f\u007f]/.test(v);
 // barva natisnjenega zapisa (funkcija 31): kot barva peresa (server/zvezek.js cistPredmet)
 export const pravaBarvaTiska = (b) => typeof b === "string" && b !== "zelena" && (Object.hasOwn(PERO_BARVE, b) || (LASTNA_BARVA.test(b) && !podobnaZeleni(b)));
-// meje: [W, H] vsebine strani (mejeVsebine(format) iz poteza.js; tabla je večja)
-export function predmetIzZapisa(p, [MAX_W, MAX_H] = mejeVsebine()) {
+// meje: [W, H] vsebine strani (mejeVsebine(format) iz poteza.js; tabla je večja) za velikost predmeta; ob: lega
+// [x0, y0, x1, y1] (obsegVsebine iz poteza.js; neskončna tabla ima lahko negativno izhodišče), privzeto [0, 0, W, H]
+export function predmetIzZapisa(p, [MAX_W, MAX_H] = mejeVsebine(), [X0, Y0, X1, Y1] = [0, 0, MAX_W, MAX_H]) {
   if (!p || typeof p !== "object" || !ZIVI_PREDMETI.includes(p.vrsta)) return null;
   if (typeof p.id !== "string" || !/^[a-z0-9]{1,24}$/i.test(p.id)) return null;
   if (!pravVnos(p.vnos)) return null;
-  if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, -100, MAX_W + 100) || !stevilo(p.y, -100, MAX_H + 100)) return null;
+  if (!(p.c === 0 || p.c === 1) || !stevilo(p.x, X0 - 100, X1 + 100) || !stevilo(p.y, Y0 - 100, Y1 + 100)) return null;
   const z1 = (v) => Math.round(v * 10) / 10;
   if (p.k !== undefined && p.k !== 0 && p.k !== 1) return null;
   const o = { vrsta: p.vrsta, id: p.id, x: z1(p.x), y: z1(p.y), vnos: p.vnos, c: p.c, ...(p.k === 1 ? { k: 1 } : {}) };
@@ -87,12 +88,12 @@ export function predmetIzZapisa(p, [MAX_W, MAX_H] = mejeVsebine()) {
   }
   // povezava (funkcija 24, public/zvezek/povezave.js): cilj = »s:<id strani>« ali »l:<id teme>«, ob kot pri oznaki
   if (p.vrsta === "povezava") {
-    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, MAX_W + 100) && stevilo(p.ob[2], -100, MAX_W + 100) && stevilo(p.ob[1], -100, MAX_H + 100) && stevilo(p.ob[3], -100, MAX_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], X0 - 100, X1 + 100) && stevilo(p.ob[2], X0 - 100, X1 + 100) && stevilo(p.ob[1], Y0 - 100, Y1 + 100) && stevilo(p.ob[3], Y0 - 100, Y1 + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
     return typeof p.cilj === "string" && CILJ_POVEZAVE.test(p.cilj) && stevilo(p.v, 8, 120) && ob !== null ? { ...o, v: z1(p.v), cilj: p.cilj, ...(ob ? { ob } : {}) } : null;
   }
   // oznaka zapisa (funkcija 23, public/zvezek/oznake.js): vnos = vrsta oznake, ob = označeni del strani [x0, y0, x1, y1]
   if (p.vrsta === "oznaka") {
-    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], -100, MAX_W + 100) && stevilo(p.ob[2], -100, MAX_W + 100) && stevilo(p.ob[1], -100, MAX_H + 100) && stevilo(p.ob[3], -100, MAX_H + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
+    const ob = p.ob === undefined ? undefined : Array.isArray(p.ob) && p.ob.length === 4 && stevilo(p.ob[0], X0 - 100, X1 + 100) && stevilo(p.ob[2], X0 - 100, X1 + 100) && stevilo(p.ob[1], Y0 - 100, Y1 + 100) && stevilo(p.ob[3], Y0 - 100, Y1 + 100) && p.ob[2] > p.ob[0] && p.ob[3] > p.ob[1] ? p.ob.map(z1) : null;
     return ["ponovi", "vprasaj", "pomembno"].includes(p.vnos) && stevilo(p.v, 8, 120) && ob !== null ? { ...o, v: z1(p.v), ...(ob ? { ob } : {}) } : null;
   }
   // namig (ideja 3): vnos je besedilo namiga v vrsticah širine w, levi zgornji kot (x, y)
@@ -571,8 +572,8 @@ export const robRacuna = (x, predloga, W = FORMATI.a4[0]) => stolpec({ x0: x + 1
 
 // Rezultat računa v element (KaTeX, zelena barva iz CSS .zv-predmet).
 // mreza > 0 (karo strani): zapis po kvadratkih (celiceIzTex); drugače ali za zapis zunaj podmnožice KaTeX v pisavi roke.
-// mere: [W, H] strani, na kateri je zapis (funkcija 30)
-export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo", mere: [STRAN_W, STRAN_H] = FORMATI.a4 }) {
+// mere: [W, H] strani, na kateri je zapis (funkcija 30); y0: zgornji rob (neskončna tabla: obseg [x0, y0, W, H])
+export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars = {}, predloga = "karo", mere: [STRAN_W, STRAN_H] = FORMATI.a4, y0 = 0 }) {
   const r = await izracunaj(p.vnos, { comma: p.c !== 0, rad: p.k === 1, multText, vars });
   naloziPisavoRoke();
   let celice = mreza > 0 && r.rez ? celiceIzTex(r.rez) : null;
@@ -609,7 +610,7 @@ export async function izrisiRacun(el, p, { izrisiTex, multText, mreza = 0, vars 
       dno = zgoraj + h;
     }
     // prelomljen zapis ostane na strani: pri dnu strani se ves dvigne za cele kvadratke
-    const gor = Math.min(vrh, Math.max(0, Math.ceil((dno - STRAN_H) / mreza) * mreza));
+    const gor = Math.min(vrh - y0, Math.max(0, Math.ceil((dno - STRAN_H) / mreza) * mreza));
     for (const r of vrste) r.zgoraj -= gor;
     const vrh0 = vrh - gor;
     // element je visok kot vse vrstice; stran.js ga sredini na p.y (translateY(−50 %)), zato so vrstice postavljene

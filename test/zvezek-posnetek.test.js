@@ -156,3 +156,46 @@ test("predvajalnik, cele poteze (E-papir): izris le ob novi celi potezi, brez de
       else g[k] = v;
   }
 });
+
+// Pregled (neskončna tabla): platno posnetka ostane omejeno tudi pri dolgi ozki tabli; navadna stran kot prej.
+test("predvajalnik: platno največ 4 MP (okvir črnila 800 × 32000), razmerje po okvirju črnila; stran A4 kot prej", async () => {
+  const { ustvariPredvajalnik, obmocjePosnetka, POSNETEK_TOCK } = await import("../public/zvezek/posnetek.js");
+  const { OB_MAX } = await import("../public/zvezek/poteza.js");
+  const g = globalThis;
+  const prej = { document: g.document, devicePixelRatio: g.devicePixelRatio, Path2D: g.Path2D };
+  const ctx = () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
+  const platno = () => ({ width: 0, height: 0, style: {}, getContext: ctx });
+  const plasti = [];
+  g.document = { createElement: () => (plasti.push(platno()), plasti.at(-1)) };
+  g.devicePixelRatio = 2;
+  g.Path2D = class {
+    constructor() {
+      return new Proxy({}, { get: () => () => {} });
+    }
+  };
+  try {
+    assert.equal(POSNETEK_TOCK, 4_000_000);
+    const M = OB_MAX;
+    const crta = (x0, y0, x1, y1) => ({ o: "pero", b: "modra", d: 0, r: 1, pts: [[x0, y0, 0.5], [x1, y1, 0.5]] });
+    const ozka = { format: "neskoncna", ob: [-M, -M, M, M], predloga: "karo", poteze: [crta(-380, -M + 60, 380, M - 60)], predmeti: [] };
+    const [X0, Y0, X1, Y1] = obmocjePosnetka(ozka);
+    assert.ok(X1 - X0 >= 800 && Y1 - Y0 >= 31900, JSON.stringify([X0, Y0, X1, Y1]));
+    for (const sirina of [120, 400, 720]) {
+      plasti.length = 0;
+      const cv = platno();
+      ustvariPredvajalnik(cv, ozka, { sirina });
+      for (const c of [cv, ...plasti]) assert.ok(c.width * c.height <= 4.2e6, `${sirina}: ${c.width} × ${c.height}`);
+      assert.ok(Math.abs(cv.width / cv.height - (X1 - X0) / (Y1 - Y0)) < 0.01, "razmerje okvirja črnila");
+      assert.equal(cv.style.width, `${sirina}px`);
+    }
+    // stran A4: velikost platna kot doslej (širina × dpr)
+    const cv = platno();
+    ustvariPredvajalnik(cv, { predloga: "karo", poteze: [crta(10, 10, 100, 100)] }, { sirina: 720 });
+    assert.deepEqual([cv.width, cv.height], [1440, Math.round(1120 * (720 / 800) * 2)]);
+    assert.deepEqual(obmocjePosnetka({ format: "a4l", poteze: [] }), [0, 0, 1120, 800]);
+  } finally {
+    for (const [k, v] of Object.entries(prej))
+      if (v === undefined) delete g[k];
+      else g[k] = v;
+  }
+});

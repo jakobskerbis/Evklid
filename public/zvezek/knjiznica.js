@@ -5,7 +5,7 @@ import { dateText } from "../datum.js";
 import { currentLang } from "../i18n.js";
 import { narisiSlicico } from "./stran.js";
 import { PAPIRJI, PREDLOGE_STRANI } from "./oblike.js";
-import { FORMATI, IMENA_FORMATOV } from "./poteza.js";
+import { FORMATI, imenaFormatov } from "./poteza.js";
 import { zvezekNaVrsti } from "../kartice-sklopi.js";
 
 const kdaj = (s) => String(s).replace(" ", "T") + (String(s).endsWith("Z") ? "" : "Z");
@@ -52,16 +52,39 @@ export const izbiraPapirja = (predloga, { t, esc }) => {
   return `<fieldset class="zv-predloge"><legend>${esc(t("zv.template"))}</legend>${PAPIRJI.filter((p) => !PREDLOGE_STRANI.includes(p)).map(izbira).join("")}</fieldset><fieldset class="zv-predloge"><legend>${esc(t("zv.templates"))}</legend>${PREDLOGE_STRANI.map(izbira).join("")}</fieldset>`;
 };
 
+// Neskončna tabla (načrt neskoncna-tabla-nacrt.md, odločitev 2A): stikalo v nastavitvah zvezka velja na tej napravi
+// (kot E-papir in barva papirja), privzeto izklopljeno. Vklopljeno ponudi neskončno tablo pri izbiri velikosti nove
+// strani in zvezka; izklopljeno jo le skrije (obstoječe table se odprejo in delujejo naprej).
+const NESKONCNA_KEY = "evklid.zvezek.neskoncna";
+export function neskoncnaVklopljena() {
+  try {
+    return localStorage.getItem(NESKONCNA_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+export function nastaviNeskoncno(da) {
+  try {
+    if (da) localStorage.setItem(NESKONCNA_KEY, "1");
+    else localStorage.removeItem(NESKONCNA_KEY);
+  } catch {}
+}
+
 // Velikost in lega strani (funkcija 30): pravokotnik v razmerju strani in ime. Predloge strani (Cornell, plan, poročilo)
 // so narisane za A4 pokončno: ob njihovi izbiri je izbran A4 pokončno, druge velikosti niso na voljo (poveziFormat).
-export const izbiraFormata = (format, { t, esc }) => {
-  // tabla (ideja 44) je mnogo večja: ikona v razmerju 4 : 3 v polni velikosti, druge glede na največjo stran
-  const najvec = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla").flatMap(([, v]) => v));
+// neskoncna: neskončna tabla je med možnostmi (stikalo); izbrana velikost, ki je ni med možnostmi, izbere A4 pokončno.
+export const izbiraFormata = (format, { t, esc, neskoncna = neskoncnaVklopljena() }) => {
+  // obe tabli (ideja 44, neskončna) sta mnogo večji: ikona v razmerju 4 : 3 v polni velikosti (neskončna s črtkanim
+  // robom, ker raste), druge glede na največjo stran (brez obeh tabel)
+  const najvec = Math.max(...Object.entries(FORMATI).filter(([f]) => f !== "tabla" && f !== "neskoncna").flatMap(([, v]) => v));
+  const imena = imenaFormatov(neskoncna);
+  if (!imena.includes(format)) format = "a4";
+  const opis = { tabla: "zv.format.tablaOpis", neskoncna: "zv.format.neskoncnaOpis" };
   const izbira = (f) => {
-    const [w, h] = f === "tabla" ? [44, 33] : FORMATI[f].map((v) => Math.round((36 * v) / najvec));
-    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}${f === "tabla" ? `<small class="muted zv-format-opis">${esc(t("zv.format.tablaOpis"))}</small>` : ""}</span></label>`;
+    const [w, h] = f === "tabla" || f === "neskoncna" ? [44, 33] : FORMATI[f].map((v) => Math.round((36 * v) / najvec));
+    return `<label class="zv-predloga zv-format"><input type="radio" name="format" value="${f}" ${f === format ? "checked" : ""}><span class="zv-format-ikona" style="width:${w}px;height:${h}px${f === "neskoncna" ? ";border-style:dashed" : ""}" aria-hidden="true"></span><span>${esc(t(`zv.format.${f}`))}${opis[f] ? `<small class="muted zv-format-opis">${esc(t(opis[f]))}</small>` : ""}</span></label>`;
   };
-  return `<fieldset class="zv-predloge zv-formati" aria-describedby="zv-format-opomba"><legend>${esc(t("zv.format"))}</legend>${IMENA_FORMATOV.map(izbira).join("")}<small class="muted zv-format-opomba" id="zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
+  return `<fieldset class="zv-predloge zv-formati" aria-describedby="zv-format-opomba"><legend>${esc(t("zv.format"))}</legend>${imena.map(izbira).join("")}<small class="muted zv-format-opomba" id="zv-format-opomba" hidden>${esc(t("zv.format.tplOnly"))}</small></fieldset>`;
 };
 export function poveziFormat(d) {
   // zadnja velikost, ki jo je učenec izbral sam: vrne se, ko spet izbere navaden papir

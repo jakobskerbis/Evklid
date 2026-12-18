@@ -184,9 +184,10 @@ export function visinaVrstice(poteze, { rob = 6 } = {}) {
 }
 
 // Kam gre graf: pod zapisom (širina w, višina h), na strani; če pod zapisom ni prostora, nad njim.
-export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12, x0 = 0 } = {}) {
+// Y0: zgornji rob (neskončna tabla z negativnim izhodiščem; stran 0)
+export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12, x0 = 0, Y0 = 0 } = {}) {
   const x = Math.max(x0 + rob, Math.min(ok.x0, W - rob - w));
-  const y = ok.y1 + rob + h <= H - rob ? ok.y1 + rob : Math.max(rob, ok.y0 - rob - h);
+  const y = ok.y1 + rob + h <= H - rob ? ok.y1 + rob : Math.max(Y0 + rob, ok.y0 - rob - h);
   return { x, y, w, h };
 }
 
@@ -196,7 +197,7 @@ export function mestoGrafa(ok, { w = 360, h = 260, W = 800, H = 1120, rob = 12, 
 // osnovnica tik nad črto kara pod zapisom, levi rob na navpični črti kara. Črte: ena vrstica, osnovnica tik nad črto
 // pod sredino zapisa. Prazna stran ostane, kot je. sirina: ocenjena širina rezultata (točke strani), da ostane na strani.
 // Vrne { x, y (sredina elementa), v (velikost pisave) }.
-export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12, x0 = 0 } = {}) {
+export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirina = 0, rob = 12, x0 = 0, Y0 = 0 } = {}) {
   // element KaTeX (line-height 1,25, translateY(−50 %)): osnovnica je ≈ 0,32 velikosti pod sredino; 2 točki nad črto
   const nadCrto = (crta, fs) => crta - 2 - 0.32 * fs;
   predloga = vrstaPapirja(predloga);
@@ -204,28 +205,29 @@ export function rezultatNaCrto({ x, y, v }, predloga, { W = 800, H = 1120, sirin
     const n = Math.max(1, Math.min(3, Math.round(v / (0.8 * KARO))));
     const fs = Math.round(n * KARO * 0.9);
     // črta kara najbližje spodnjemu robu zapisa (v = 0,8 · višina zapisa): osnovnica kot pri učenčevem zapisu
-    const crta = Math.max(n * KARO, Math.min(Math.floor(H / KARO) * KARO, Math.round((y + v / 1.6) / KARO) * KARO));
+    const crta = Math.max(Math.ceil(Y0 / KARO) * KARO + n * KARO, Math.min(Math.floor(H / KARO) * KARO, Math.round((y + v / 1.6) / KARO) * KARO));
     const desno = Math.floor((W - rob - sirina) / KARO) * KARO;
     return { x: Math.max(Math.ceil(x0 / KARO) * KARO, Math.min(Math.ceil(x / KARO) * KARO, desno)), y: nadCrto(crta, fs), v: fs };
   }
   if (predloga === "crte") {
     const fs = Math.round(0.7 * CRTE);
-    const crta = Math.min(Math.floor(H / CRTE) * CRTE, Math.max(3 * CRTE, Math.ceil(y / CRTE) * CRTE));
+    // neskončna tabla z negativnim zgornjim robom: črte brez zgornjega roba strani (stran.js risiPapir)
+    const crta = Math.min(Math.floor(H / CRTE) * CRTE, Math.max(Y0 < 0 ? Math.ceil(Y0 / CRTE) * CRTE + CRTE : 3 * CRTE, Math.ceil(y / CRTE) * CRTE));
     return { x: Math.max(x0, Math.min(x, W - rob - sirina)), y: nadCrto(crta, fs), v: fs };
   }
   return { x, y, v };
 }
 
 // Graf leži na karu strani: levi zgornji kot na presečišču kara (na črtah: zgornji rob na črti), ves na strani.
-export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120, x0 = 0 } = {}) {
+export function grafNaKaro({ x, y, w, h }, predloga, { W = 800, H = 1120, x0 = 0, Y0 = 0 } = {}) {
   predloga = vrstaPapirja(predloga);
   const g = predloga === "karo" ? KARO : predloga === "crte" ? CRTE : 0;
   if (!g) return { x, y, w, h };
   const gx = predloga === "karo" ? KARO : 1;
   return {
     // en kvadratek od levega roba strani (ROB_X), da številke osi ne sedijo na robu
-    x: Math.max(Math.ceil(Math.max(ROB_X, x0) / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
-    y: Math.max(0, Math.min(Math.floor((H - h) / g) * g, Math.round(y / g) * g)),
+    x: Math.max(Math.ceil((x0 < 0 ? x0 + ROB_X : Math.max(ROB_X, x0)) / gx) * gx, Math.min(Math.floor((W - w) / gx) * gx, Math.round(x / gx) * gx)),
+    y: Math.max(Math.ceil(Y0 / g) * g, Math.min(Math.floor((H - h) / g) * g, Math.round(y / g) * g)),
     w,
     h,
   };
@@ -293,12 +295,14 @@ export const okvirPo = (b, { ox = b.x0, oy = b.y0, f = 1, dx = 0, dy = 0 }) => {
 };
 // Premik ostane na strani (W × H): okvir po premiku ne gre čez rob. Izbor,
 // ki že sega čez rob (poteze smejo do 90 točk čez), ne skoči: premik ven ni dovoljen, ostati na mestu ali proti strani je.
-export function omejiPremik(b, v, { W = 800, H = 1120 } = {}) {
+// X0, Y0: levi zgornji rob (privzeto 0); neskončna tabla (stran.js mejePremika) ima meje ±OB_MAX, W in H sta tedaj
+// desni in spodnji rob (ne širina), tabla pa zraste do izbora.
+export function omejiPremik(b, v, { W = 800, H = 1120, X0 = 0, Y0 = 0 } = {}) {
   const p = okvirPo(b, { ...v, dx: 0, dy: 0 });
-  const dx = Math.max(Math.min(0, -p.x0), Math.min(Math.max(0, W - p.x1), v.dx || 0));
-  const dy = Math.max(Math.min(0, -p.y0), Math.min(Math.max(0, H - p.y1), v.dy || 0));
+  const dx = Math.max(Math.min(0, X0 - p.x0), Math.min(Math.max(0, W - p.x1), v.dx || 0));
+  const dy = Math.max(Math.min(0, Y0 - p.y0), Math.min(Math.max(0, H - p.y1), v.dy || 0));
   // širši ali višji od strani (poteze smejo čez rob): v tej smeri ostane na mestu
-  return { ...v, dx: p.w > W ? 0 : dx, dy: p.h > H ? 0 : dy };
+  return { ...v, dx: p.w > W - X0 ? 0 : dx, dy: p.h > H - Y0 ? 0 : dy };
 }
 // Povečava ob vleku ročaja do (x, y): razmerje diagonale, levi zgornji kot ostane; meje MIN_F–MAX_F in rob strani.
 export function faktor(b, x, y, { W = 800, H = 1120 } = {}) {
@@ -316,12 +320,13 @@ export const vOkvirju = (b, x, y, r = 0) => x >= b.x0 - ROB_IZBORA - r && x <= b
 // Kam prilepiti: na (x, y) (levi zgornji kot, dotik z lasom) ali 20 točk desno in nižje od izvirnika, vedno na strani.
 // Izbor s table (ideja 44, 3200 × 2400) na manjši strani: večji od strani se pomanjša, da je ves na njej (rob 20), in
 // izbor, ki bi bil zunaj strani (več kot 90 točk čez rob, kolikor smejo poteze), gre na stran; sicer kot prej.
+// X0, Y0: kot pri omejiPremik (neskončna tabla).
 export function mestoLepljenja(b, x, y, opt = {}) {
-  const { W = 800, H = 1120 } = opt, rob = 20, cez = 90;
+  const { W = 800, H = 1120, X0 = 0, Y0 = 0 } = opt, rob = 20, cez = 90;
   const v = x == null ? { dx: 20, dy: 20 } : { dx: x - b.x0, dy: y - b.y0 };
-  const f = Math.min(1, (W - 2 * rob) / Math.max(1, b.w), (H - 2 * rob) / Math.max(1, b.h));
+  const f = Math.min(1, (W - X0 - 2 * rob) / Math.max(1, b.w), (H - Y0 - 2 * rob) / Math.max(1, b.h));
   const p = okvirPo(b, { ox: b.x0, oy: b.y0, f, ...v });
-  if (f === 1 && p.x0 >= -cez && p.y0 >= -cez && p.x1 <= W + cez && p.y1 <= H + cez) return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
-  const x0 = Math.max(rob, Math.min(p.x0, W - rob - p.w)), y0 = Math.max(rob, Math.min(p.y0, H - rob - p.h));
+  if (f === 1 && p.x0 >= X0 - cez && p.y0 >= Y0 - cez && p.x1 <= W + cez && p.y1 <= H + cez) return omejiPremik(b, { ox: b.x0, oy: b.y0, f: 1, ...v }, opt);
+  const x0 = Math.max(X0 + rob, Math.min(p.x0, W - rob - p.w)), y0 = Math.max(Y0 + rob, Math.min(p.y0, H - rob - p.h));
   return { ox: b.x0, oy: b.y0, f, dx: v.dx + x0 - p.x0, dy: v.dy + y0 - p.y0 };
 }
