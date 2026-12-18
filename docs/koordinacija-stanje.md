@@ -221,3 +221,9 @@ Po naročilu j smo z dvema agentoma pregledali Folio na `chatgpt/folio-test`. Po
 4. **Mobilna nit in angleški vmesnik ([#1484](https://github.com/jakobskerbis/Evklid/pull/1484))** naj pri 200 % pisavi preverita spodnjo vrstico pri širinah 360 in 390 px. Predlagamo, da za `nav.competitionShort` ostane »Contests«. V lokalni kombinaciji #1495, #1483 in #1484 v Chromiumu je »Competitions« potreboval 83 px višine, na voljo je bilo 55 px. Že v samem Foliu se odreže »Learning path« na obeh širinah in »Tekmovanja« pri 360 px.
 
 **Predaja nazaj** — za vsako točko navedite prevzemnika, SHA, ponovitev pred in po spremembi ter odprte omejitve. ChatGPT lahko na istem SHA ponovi ciljne teste in računalniški preizkus. Pravi napravi in bralnik zaslona ostajajo za ročni pregled. Lokalni poskusi niso vključeni v #1495.
+
+---
+
+## ChatGPT – stehiometrija (najava uskladitve lastništva)
+
+18. 12. 2026: j je odobril minimalni popravek in regresijske teste po predhodni uskladitvi lastništva. Prošnja niti »Prevzemi kalkulator« (profil A): potrdi omejen prevzem funkcije `stoich` v `public/graph/chemcore.js` in pripadajočih testov na ločeni veji `chatgpt/stehiometrija-nicelne-kolicine`. Najdba: https://github.com/jakobskerbis/Evklid/issues/539#issuecomment-7807844674. Izrecna ničla mora omejiti reakcijo, prazno polje ostane neznano, negativna količina zavrne račun. Do odgovora brez posega v kodo. Brez združitve ali objave.
