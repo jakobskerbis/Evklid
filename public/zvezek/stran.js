@@ -13,7 +13,7 @@ import { isScratch, scratchVictims } from "../crnilo.js";
 import { urediDiagram } from "./diagram.js";
 import { zravnajRokopis } from "./zravnaj.js";
 import { mereStrani, FORMATI, zadene, okvir, zgladi, polmer, razdeli, razrezi, MAX_POTEZ, zapolnljiva } from "./poteza.js";
-import { KARO, crtaDelitve, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
+import { KARO, CRTE, crtaDelitve, vrstaPapirja, ravnaOblika, daljica, obRavnilu, naRavnilu, SESTILO, KOTOMER, obSestilu, rocajSestila, naKotomeru, obKotomeru } from "./oblike.js";
 import { okvirIzbora, zankaPri, ROB_IZBORA, premakni, okvirPo, omejiPremik, faktor, naRocaju, vOkvirju, mestoLepljenja } from "./laso.js";
 import { vIzboru } from "./oznake.js";
 import { ustvariIzborPogona } from "./stran-izbor.js";
@@ -1297,7 +1297,8 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // Elementi (funkcija 28): poteze (levi zgornji kot točk v 0, 0) na sredino vidnega dela strani i, na kvadratek in
     // na strani; en korak zgodovine, vstavljene so izbrane (premik in povečava z lasom). false: ni prostora.
-    vstavi(i, poteze) {
+    // osnovnica: y prve osnovnice v potezah (besedilo v pisavi, ideja 50): na papirju s črtami ali karom sede na črto
+    vstavi(i, poteze, { osnovnica = null } = {}) {
       const st = strani[i];
       if (!st || !poteze.length || samoBranje || st.poteze.length + poteze.length > MAX_POTEZ) return false;
       const nove = poteze.map((s) => ({ ...s, pts: s.pts.map((p) => [...p]) }));
@@ -1310,6 +1311,15 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       // ob robu strani premik omeji rob črte: navzdol na kvadratek, da točke ostanejo na mreži
       v.dx = Math.max(0, Math.floor(v.dx / KARO) * KARO);
       v.dy = Math.max(0, Math.floor(v.dy / KARO) * KARO);
+      const vp = vrstaPapirja(st.predloga), korak = osnovnica == null ? 0 : vp === "crte" ? CRTE : vp === "karo" ? KARO : 0;
+      if (korak) {
+        // osnovnica tik nad črto (kot pri zravnavi, ideja 47); na papirju s črtami ne nad prvo črto (glava)
+        // osnovnica je merjena od točk (y 0), okvir b pa vključuje debelino peresa
+        let crta = Math.max(vp === "crte" ? 3 * CRTE : korak, Math.round((v.dy + osnovnica + 2) / korak) * korak);
+        while (crta > korak && b.y1 + crta - 2 - osnovnica > H) crta -= korak;
+        const dy = crta - 2 - osnovnica;
+        if (b.y0 + dy >= 0) v.dy = dy;
+      }
       return dodajIzbor(i, premakni(nove, v));
     },
     // skrita plast svinčnika (ideja 49): okno povečave riše enako kot stran

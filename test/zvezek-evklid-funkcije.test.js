@@ -5,6 +5,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import SL from "../public/zvezek/sl.js";
 import { chromium, opts, A, POSNETKI, withServer, odpri, vZvezek, poteza, crta, elipsa, napisiRacun, streznik, posnetek } from "./zvezek-pomoc-evklid.js";
 
 test.after(() => chromium?.close());
@@ -343,6 +344,138 @@ test("Zvezek: Elementi (funkcija 28): pripravljeni narisi in shranjen izbor se v
     }
   });
 });
+
+test("Zvezek: besedilo v pisavi (ideja 50): natipkano besedilo postane poteze peresa kot izbor; manjkajoči znaki in zamenjana stran ne vstavijo nič, besedilo ostane", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Pisava", predloga: "crte" } })).body.zvezek;
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      const tekoca = () => p.evaluate(() => Number(document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i ?? -1));
+      const vsehPotez = async () => (await streznik(p, a.sid, z.id)).strani.reduce((n, s) => n + (s.vsebina.poteze || []).length, 0);
+      const naStran = async (i) => {
+        await p.locator(`.zv-slicica[data-i="${i}"]`).click();
+        await p.waitForFunction((i) => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === String(i), i);
+      };
+      const odpriElemente = async () => {
+        if (!(await p.locator("[data-elementi]").isVisible()) && (await p.locator("[data-prip]").isVisible())) await p.locator("[data-prip]").click();
+        await p.locator("[data-elementi]").click();
+      };
+      const okno = p.locator(".zv-okence-elementi");
+      const opozorilo = okno.locator('[role="alert"]');
+      // strani A in B; pisava se naloži počasi (nadzorovano)
+      await p.locator("[data-zv-nova]").click();
+      await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 2);
+      await naStran(0);
+      let spusti;
+      const zadrzano = new Promise((r) => (spusti = r));
+      await p.route("**/zvezek/pisava.js", async (rt) => (await zadrzano, rt.continue()));
+      // izbran je označevalnik: besedilo vseeno dobi pero (ne širine označevalnika)
+      await p.locator('[data-orodje="oznacevalec"]').click();
+      // potrjeno na A, med nalaganjem pisave preklop na B: nič ne pristane na B (ne na A), okence se odpre z istim besedilom
+      await odpriElemente();
+      await okno.waitFor({ state: "visible" });
+      await okno.locator('textarea[name="besedilo"]').fill("Čaša");
+      await okno.locator('button[type="submit"]').click();
+      await okno.waitFor({ state: "detached" });
+      await naStran(1);
+      spusti();
+      await okno.waitFor({ state: "visible" });
+      assert.equal(await opozorilo.textContent(), SL["zv.elements.textMoved"]);
+      assert.equal(await okno.locator('textarea[name="besedilo"]').inputValue(), "Čaša", "besedilo ostane za ponovni poskus");
+      assert.equal(await okno.locator('button[type="submit"]').isDisabled(), false);
+      await p.waitForTimeout(1500); // shranjevanje čaka 1,2 s
+      assert.equal(await vsehPotez(), 0, "ne na B ne na A");
+      await p.keyboard.press("Escape");
+      await okno.waitFor({ state: "detached" });
+      await p.unroute("**/zvezek/pisava.js");
+      await naStran(0);
+      await odpriElemente();
+      await okno.waitFor({ state: "visible" });
+      // element, nato tipkanje: zadnje izbrano velja (element ni več izbran), dotik sličice ne vstavi takoj
+      await okno.locator('input[name="element"]').first().evaluate((r) => ((r.checked = true), r.dispatchEvent(new Event("change", { bubbles: true }))));
+      await okno.locator('textarea[name="besedilo"]').fill("x");
+      assert.equal(await okno.locator('input[name="element"]:checked').count(), 0, "tipkanje odznači element");
+      await okno.locator(".zv-element-izbira").first().click();
+      assert.equal(await okno.isVisible(), true, "z besedilom dotik sličice ne vstavi");
+      // izbran element ima prednost: besedilo ostane, a je zatemnjeno (vidno, da se ne vstavi)
+      assert.equal(await okno.locator('input[name="element"]:checked').count(), 1);
+      assert.equal(await okno.locator(".zv-elementi-besedilo.zv-neizbrano").count(), 1, "besedilo zatemnjeno");
+      assert.equal(await okno.locator('textarea[name="besedilo"]').inputValue(), "x");
+      await okno.locator('input[name="element"]').first().evaluate((r) => (r.checked = false));
+      await okno.locator('textarea[name="besedilo"]').fill("");
+      const vstavi = okno.locator('button[type="submit"]');
+      assert.equal(await vstavi.isDisabled(), true);
+      await okno.getByText(SL["zv.elements.textNote"]).waitFor();
+      // znak brez oblike (2π bi postal 2): nič se ne vstavi, okence se odpre znova z razlogom in istim besedilom
+      await okno.locator('textarea[name="besedilo"]').fill("2π ☃");
+      assert.equal(await vstavi.isDisabled(), false, "z besedilom je »Vstavi« na voljo");
+      await vstavi.click();
+      await okno.locator('[role="alert"]').waitFor();
+      assert.equal(await opozorilo.textContent(), SL["zv.elements.textMissing"].replace("{chars}", "π ☃"));
+      assert.equal(await okno.locator('textarea[name="besedilo"]').inputValue(), "2π ☃");
+      assert.equal(await vsehPotez(), 0, "spremenjen izraz se ne vstavi");
+      // kontrola: šumniki in ≤ se pretvorijo
+      await okno.locator('textarea[name="besedilo"]').fill("Čaša đaka a ≤ b\nTo je moj zapis.");
+      await okno.locator('button[type="submit"]').click();
+      await p.locator(".zv-izbor-okence").waitFor();
+      assert.equal(await tekoca(), 0);
+      let st;
+      for (let k = 0; k < 40 && !(st = (await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze || []).length; k++) await p.waitForTimeout(150);
+      assert.ok(st.length >= 20, `poteze: ${st.length}`);
+      assert.ok(st.every((s) => s.o === "pero" && s.b === "modra"), "pero v izbrani barvi");
+      const sirine = await p.evaluate(() => JSON.parse(localStorage.getItem("evklid.zvezek.orodja") || "{}").sirina || {});
+      assert.ok(st.every((s) => !s.w || s.w === sirine.pero), "širina peresa, ne označevalnika");
+      // prva osnovnica 2 točki nad črto (razmik črt 30), ne glede na debelino peresa
+      const { besediloVPoteze } = await import("../public/zvezek/pisava.js");
+      const { izZapisa } = await import("../public/zvezek/poteza.js");
+      const { osnovnica } = besediloVPoteze("Čaša đaka a ≤ b\nTo je moj zapis.");
+      const vrh = Math.min(...st.flatMap((s) => izZapisa(s).pts.map((q) => q[1])));
+      const crta = vrh + osnovnica + 2;
+      assert.ok(Math.abs(crta - Math.round(crta / 30) * 30) <= 0.6, `osnovnica ${vrh + osnovnica}`);
+      if (process.env.ZVEZEK_POSNETKI) await p.screenshot({ path: `${process.env.ZVEZEK_POSNETKI}/77-besedilo-pisava.png` });
+      // vstavljanje je en korak: en »Razveljavi« odstrani vse besedilo
+      await p.locator("[data-razveljavi]").click();
+      for (let k = 0; k < 40 && (await vsehPotez()); k++) await p.waitForTimeout(150);
+      assert.equal(await vsehPotez(), 0, "en korak Razveljavi");
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+    // zvezek se zapre, preden se pisava naloži (svež brskalnik: pisava še ni naložena): nič se ne vstavi, okence se ne
+    // odpre nad knjižnico
+    const b = await odpri(base, a);
+    try {
+      await vZvezek(b.p);
+      await b.p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await b.p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+      let spusti;
+      const zadrzano = new Promise((r) => (spusti = r));
+      await b.p.route("**/zvezek/pisava.js", async (rt) => (await zadrzano, rt.continue()));
+      if (!(await b.p.locator("[data-elementi]").isVisible()) && (await b.p.locator("[data-prip]").isVisible())) await b.p.locator("[data-prip]").click();
+      await b.p.locator("[data-elementi]").click();
+      const okno = b.p.locator(".zv-okence-elementi");
+      await okno.locator('textarea[name="besedilo"]').fill("Čaša");
+      await okno.locator('button[type="submit"]').click();
+      await okno.waitFor({ state: "detached" });
+      await b.p.locator("[data-zv-nazaj]").click();
+      await b.p.locator(".zv-urejevalnik").waitFor({ state: "detached" });
+      spusti();
+      await b.p.waitForResponse("**/zvezek/pisava.js");
+      await b.p.waitForTimeout(1500); // shranjevanje čaka 1,2 s
+      assert.equal(await okno.count(), 0, "okence se ne odpre nad knjižnico");
+      const zaprt = await b.p.evaluate(async ([sid, zid]) => (await fetch(`/api/students/${sid}/zvezek/${zid}`)).json(), [a.sid, z.id]);
+      assert.equal(zaprt.strani.reduce((n, s) => n + (s.vsebina.poteze || []).length, 0), 0, "nič v zaprt zvezek");
+      assert.deepEqual(b.napake, []);
+    } finally {
+      await b.ctx.close();
+    }
+  });
+});
+
 
 test("Zvezek: Danes ponovi (funkcija 11): sklopi kartic iz napak na vrsti v knjižnici, dotik začne ponavljanje", opts, async () => {
   await withServer([], async ({ base, signup }) => {
