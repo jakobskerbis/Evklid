@@ -41,7 +41,7 @@ import { publicTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import * as MATH from "../../public/graph/math.js";
 import { ageOn, ADULT_AGE } from "../accounts/age.js";
-import { pilotEndMs } from "../accounts/pilot-meja.js";
+import { pilotEndMs, isPilotAccount } from "../accounts/pilot-meja.js";
 import { schoolAccess } from "../accounts/schools.js";
 
 export const QUIZ = JSON.parse(fs.readFileSync(new URL("../../content/pilot-preizkus/matura-mat.json", import.meta.url), "utf8"));
@@ -255,14 +255,34 @@ export const practicedSlots = (db, sid, from, to, opts) => {
   return QUIZ.slots.map((_, i) => i).filter((i) => slotTopics(i).some((t) => done.has(t)));
 };
 
-// Konec članstva v pilotu (ms) za okno drugega preizkusa (AUDIT-246): konec pilota; učenec šole s pilotno licenco je
-// član do konca licence (pilot-naloge.js pilotMember → schoolAccess), zato zanj meje ni (null, staro pravilo). Licenca
-// se preveri ob zaprtju okna (at), da se pravi osip ne prestavi, ko licenca pozneje poteče.
-const accessEndMs = (db, sid, at) => {
+// Konec članstva v pilotu (ms) za okno drugega preizkusa (AUDIT-246). null = brez meje: šolska pilotna licenca učenca
+// velja še ob zaprtju okna (staro pravilo). Član prek računa (pilot-naloge.js pilotMember) ob koncu prvega preizkusa:
+// konec pilota. Član samo prek šole: konec licence (zadnji dan vključno, UTC, kot activeLicence). Če je licenca ob
+// zaprtju še veljala, učenec pa ni več na mestu, čas izstopa ni znan: zaprtja ne pripišemo osipu (meja = konec prvega
+// preizkusa). Dopolnitev ChatGPT na #1564 (iztek šolske licence pred ali med oknom). Meja: izbrisa iz razreda baza ne
+// hrani (class_members), zato tak učenec šteje po koncu pilota.
+const pilotSchool = (db, sid, at) => {
   try {
-    if (schoolAccess(db, sid, at)?.plan === "pilot") return null;
-  } catch {}
-  return pilotEndMs();
+    const a = schoolAccess(db, sid, at);
+    return a?.plan === "pilot" ? a : null;
+  } catch {
+    return null;
+  }
+};
+const pilotAccountAt = (db, sid, at) => {
+  try {
+    return isPilotAccount(db.prepare("SELECT p.* FROM students s JOIN parents p ON p.id = s.parent_id WHERE s.id = ?").get(sid), at.getTime());
+  } catch {
+    return false;
+  }
+};
+const accessEndMs = (db, sid, finished, closes) => {
+  if (pilotSchool(db, sid, closes)) return null;
+  const pilot = pilotEndMs();
+  const start = pilotSchool(db, sid, finished);
+  if (!start || pilotAccountAt(db, sid, finished)) return pilot;
+  const lic = Date.parse(`${start.validUntil}T00:00:00Z`) + 86400000;
+  return Math.min(pilot, lic < closes.getTime() ? lic : finished.getTime());
 };
 
 // Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom
@@ -387,7 +407,7 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
   for (const r of preAll) {
     if (postDone.has(r.student_id)) continue;
     const closes = addDays(r.finished_at, QUIZ_GAP_DAYS + ODPAD_DAYS);
-    const end = accessEndMs(db, r.student_id, closes);
+    const end = accessEndMs(db, r.student_id, sqlDate(r.finished_at), closes);
     // AUDIT-246: celo okno ni bilo pred koncem članstva → ni odpadel; po koncu je okno skrajšano ali zaprto.
     if (end != null && closes.getTime() > end) flow[now.getTime() >= end ? "cutByEnd" : "waiting"]++;
     else flow[now >= closes ? "dropped" : "waiting"]++;

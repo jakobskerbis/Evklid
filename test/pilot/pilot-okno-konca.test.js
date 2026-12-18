@@ -1,7 +1,7 @@
 // AUDIT-246: poročilo o poteku preizkusa znanja (server/pilot/pilot-ucinek.js impactReport) ne sme šteti kot »odpadel«
 // člana, ki zaradi konca pilota (EVKLID_PILOT_DO, server/accounts/pilot-meja.js pilotEndMs) ni imel celega okna za
 // drugi preizkus (odprtje + ODPAD_DAYS). Takšen je do konca pilota »še lahko konča«, po koncu »okno skrajšano ali zaprto
-// zaradi konca pilota« (cutByEnd). Učenec šole s pilotno licenco ima dostop do konca licence, ne do konca pilota
+// zaradi konca članstva« (cutByEnd). Učenec šole s pilotno licenco ima dostop do konca licence, ne do konca pilota
 // (server/pilot/pilot-naloge.js pilotMember → schoolAccess), zato zanj velja staro pravilo. Vse tri skupine so v korakih
 // po minGroup; če je katera pod pragom, sta skriti tudi drugi (»≥ prag«).
 import test from "node:test";
@@ -11,6 +11,7 @@ import { createApp } from "../../server/app.js";
 import * as U from "../../server/pilot/pilot-ucinek.js";
 import { PRAG } from "../../server/pilot/pilot-meritve.js";
 import { pilotEndMs } from "../../server/accounts/pilot-meja.js";
+import { migrateAccounts } from "../../server/accounts/schema.js";
 
 const { QUIZ, impactReport } = U;
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
@@ -139,4 +140,50 @@ test("AUDIT-246: iz začetih in dveh prikazanih skupin se tretja ne da izračuna
   }
   assert.deepEqual(U.flowShown?.({ dropped: 7, waiting: 3, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "< 5", cutByEnd: 0 });
   assert.deepEqual(U.flowShown?.({ dropped: 12, waiting: 5, cutByEnd: 0 }, PRAG), { dropped: "10+", waiting: "5+", cutByEnd: 0 });
+});
+
+// AUDIT-246, dopolnitev ChatGPT na #1564: član samo prek šole, ki mu šolska licenca poteče pred ali med oknom drugega
+// preizkusa, ni odpadel. Prvi preizkus 5. 1. ob 09.00 UTC → odprtje 19. 1. ob 09.00, polno okno do 26. 1. ob 09.00.
+test("AUDIT-246: iztek šolske licence pred ali med oknom ni osip; licenca do zaprtja in član prek računa po starem", () => {
+  withDb(({ db, student, row }) => {
+    const pupil = (validUntil, code) => {
+      const sch = Number(db.prepare("INSERT INTO schools (name, invite_code) VALUES (?, ?)").run(`Šola ${code}`, code).lastInsertRowid);
+      db.prepare("INSERT INTO school_licences (school_id, plan, seats, valid_from, valid_until) VALUES (?, 'pilot', 30, '2026-01-01', ?)").run(sch, validUntil);
+      const cls = Number(db.prepare("INSERT INTO classes (code, name, kind, school_id) VALUES (?, '4.a', 'class', ?)").run(`K${code}`, sch).lastInsertRowid);
+      const id = student();
+      db.prepare("INSERT INTO class_members (class_id, student_id) VALUES (?, ?)").run(cls, id);
+      row(id, "pre", "2027-01-05 09:00:00");
+      return { id, cls };
+    };
+    const one = (now) => {
+      const q = impactReport(db, 1, { now }).quiz;
+      return [q.dropped, q.waiting, q.cutByEnd];
+    };
+    const at = (s) => new Date(s);
+
+    // Licenca do vključno 17. 1.: nič ur okna. Do 18. 1. 00.00 UTC čaka, potem okno zaprto (ne odpadel).
+    pupil("2027-01-17", "L17");
+    assert.deepEqual(one(at("2027-01-17T23:59:59Z")), [0, "1+", 0]);
+    assert.deepEqual(one(at("2027-01-18T00:00:00Z")), [0, 0, "1+"]);
+    assert.deepEqual(one(at("2027-01-26T09:00:00Z")), [0, 0, "1+"], "ob nominalnem zaprtju okna ni odpadel");
+
+    // Licenca do vključno 20. 1.: 39 ur okna → skrajšano okno, ne odpad.
+    pupil("2027-01-20", "L20");
+    assert.deepEqual(one(at("2027-01-20T23:59:59Z")), [0, "1+", "1+"]);
+    assert.deepEqual(one(at("2027-01-26T09:00:00Z")), [0, 0, "2+"]);
+
+    // Kontrola: licenca do vključno 26. 1. pokrije celo okno → po zaprtju okna odpadel (staro pravilo).
+    pupil("2027-01-26", "L26");
+    assert.deepEqual(one(at("2027-01-26T08:59:59Z")), [0, "1+", "2+"]);
+    assert.deepEqual(one(at("2027-01-26T09:00:00Z")), ["1+", 0, "2+"]);
+
+    // Kontrola: član tudi prek računa (skrbnik ga je dodal, pilot_at) → konec pilota (31. 1.), ne konec licence: odpadel 26. 1.
+    const both = pupil("2027-01-17", "L17B");
+    migrateAccounts(db);
+    const par = Number(
+      db.prepare("INSERT INTO parents (email, password_hash, privacy_version, unsubscribe_token, referral_code, pilot_at) VALUES ('clan@x.si', 'x', '1', 'u', 'r', '2026-12-01 00:00:00')").run().lastInsertRowid,
+    );
+    db.prepare("UPDATE students SET parent_id = ? WHERE id = ?").run(par, both.id);
+    assert.deepEqual(one(at("2027-01-26T09:00:00Z")), ["2+", 0, "2+"]);
+  });
 });

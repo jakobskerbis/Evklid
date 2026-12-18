@@ -4885,7 +4885,7 @@
   "pilot.n.quizBalancedNA": "A két sorrend átlagaként számolt különbség még nem érhető el: az egyik sorrendnek még nincs közölhető csomagja. A fenti különbség csak a bemutatott elemzésre vonatkozik.",
   "pilot.n.quizNote": "Ez a résztvevők fejlődése (gyakorlás az alkalmazásban, felkészülés az érettségire és az ismételt felmérő együtt). Összehasonlító csoport nélkül ez nem az Evklid önálló hatása. A témakörönkénti arányok csak leíró jellegűek.",
   "pilot.n.quizFunnel": "Meghívottak: {invited}. Elkezdték az első felmérőt: {started}. Befejezték az elsőt: {pre}. Befejezték mindkettőt: {paired}. Lemorzsolódtak (a másodikat nem fejezték be a megnyílása után {days} napon belül): {dropped}. Még befejezhetik: {waiting}.",
-  "pilot.n.quizCutByEnd": "A második felmérő időablakát a pilot vége lerövidítette vagy lezárta (nem számítanak lemorzsolódottnak): {n}.",
+  "pilot.n.quizCutByEnd": "A második felmérő időablakát a tagság vége (a pilot vagy az iskolai licenc vége) lerövidítette vagy lezárta (nem számítanak lemorzsolódottnak): {n}.",
   "pilot.n.quizMain": "Fő eredmény: az első felmérőben rosszul vagy „Ezt még nem tudom” válasszal megoldott feladatok, és közülük hányat oldottak meg másodszor helyesen, segítség nélkül (párhuzamos feladat ugyanarról a fogalomról). Jelöltek: {n}; a felmérők közti idő mediánja: {gap} nap.",
   "pilot.n.quizHelped": "Kizárva, mert a második felmérőnél segítségük volt: {n} (az Evklidben észlelt segítség {auto}, maguk mondták {self}). Segítséggel az első felmérőnél (az eredményben maradnak): {pre}.",
   "pilot.n.quizCandidates": "Jelöltek",

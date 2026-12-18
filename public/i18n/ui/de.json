@@ -4887,7 +4887,7 @@
   "pilot.n.quizBalancedNA": "Der Unterschied als Mittel beider Reihenfolgen ist noch nicht verfügbar: Für eine Reihenfolge gibt es noch kein auswertbares Paket. Der Unterschied oben gilt nur für die gezeigte Auswertung.",
   "pilot.n.quizNote": "Das ist der Fortschritt der Teilnehmenden (Übung in der App, Vorbereitung auf die Matura und der wiederholte Test zusammen). Ohne Vergleichsgruppe ist das nicht die Wirkung von Evklid allein. Die Anteile nach Abschnitten sind nur beschreibend.",
   "pilot.n.quizFunnel": "Eingeladen: {invited}. Ersten Test begonnen: {started}. Ersten beendet: {pre}. Beide beendet: {paired}. Abgebrochen (zweiten nicht innerhalb von {days} Tagen nach der Freigabe beendet): {dropped}. Können noch beenden: {waiting}.",
-  "pilot.n.quizCutByEnd": "Zeitfenster für den zweiten Test durch das Ende des Pilots verkürzt oder geschlossen (nicht als Abbruch gezählt): {n}.",
+  "pilot.n.quizCutByEnd": "Zeitfenster für den zweiten Test durch das Ende der Mitgliedschaft (Ende des Pilots oder der Schullizenz) verkürzt oder geschlossen (nicht als Abbruch gezählt): {n}.",
   "pilot.n.quizMain": "Hauptergebnis: Aufgaben, die im ersten Test falsch oder mit „Das kann ich noch nicht“ beantwortet wurden, und wie viele davon beim zweiten Mal ohne Hilfe richtig gelöst wurden (parallele Aufgabe zum selben Konzept). Personen: {n}; Median der Zeit zwischen den Tests: {gap} Tage.",
   "pilot.n.quizHelped": "Ausgeschlossen, weil sie beim zweiten Test Hilfe hatten: {n} (Hilfe in Evklid erkannt {auto}, selbst angegeben {self}). Mit Hilfe beim ersten Test (bleiben im Ergebnis): {pre}.",
   "pilot.n.quizCandidates": "Personen",
