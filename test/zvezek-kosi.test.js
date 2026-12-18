@@ -1,7 +1,8 @@
 // Tabla iz kosov (korak 9, PR 1: strežnik; server/zvezek-kosi.js): ključ kosa, pretvorba brez izgube z različico,
 // zapis kosov v eni transakciji (409 samo z zastarelimi kosi), prva točka v kosu, 413 za kos in kvoto, obseg kot unija,
-// zapis cele strani 400, vrnitev različice zavrnjena, kopija in izbris, šifrirano v bazi, izvoz, neberljiv kos (423),
-// tuja stran (404), indeks za CASCADE, meja KOS_MAX.
+// zapis cele strani 400, kopija in izbris, šifrirano v bazi, izvoz, neberljiv kos (423),
+// tuja stran (404), indeks za CASCADE, meja KOS_MAX. PR 2 (server/zvezek-kosi-razlicice.js): različice s kazalci na kose,
+// arhiv namesto prepisa, predogled, vrnitev (tudi različice pred kosi), redčenje, 30 dni, ⅓ prostora, 413 ob vrnitvi.
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
@@ -103,7 +104,7 @@ test("KOS_MAX pokrije največji obseg (±OB_MAX) z robom 100 točk", () => {
   assert.equal(KOS_MAX, Math.max(Math.abs(Math.floor(-(OB_MAX + 100) / KOS)), Math.floor((OB_MAX + 100) / KOS)));
 });
 
-test("pretvorba: brez izgube, prej različica, glava in kazalo; zapis cele strani in vrnitev različice zavrnjena", async () => {
+test("pretvorba: brez izgube, prej različica, glava in kazalo; zapis cele strani zavrnjen", async () => {
   await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, pot, tabla, db }) => {
     const { z, st, sp } = await tabla();
     const poteze = [poteza(10, 10), poteza(1300, 10), poteza(-1500, -700), poteza(20, 20, { o: "oznacevalec", b: "rumena", d: 1 }), poteza(3900, 2300, { w: 3 })];
@@ -153,9 +154,6 @@ test("pretvorba: brez izgube, prej različica, glava in kazalo; zapis cele stran
       const w = await c(sp, { method: "PUT", body: { vsebina: { ...cela, poteze: [], pf }, razlicica } });
       assert.deepEqual([w.status, w.body.code], [400, "zvezek_posodobi"], `pf ${pf}`);
     }
-    // vrnitev stare različice bi pokvarila tablo: zavrnjena
-    const vr = await c(`${sp}/razlicice/${l[0].id}/obnovi`, { method: "POST", body: { razlicica: 3 } });
-    assert.deepEqual([vr.status, vr.body.code], [400, "zvezek_kosi_obnova"]);
     // druga pretvorba: 409, nič se ne spremeni
     assert.equal((await zapisi(c, sp, { kosi: [], pretvori: 3 })).status, 409);
     assert.deepEqual((await c(`${pot}/${z.id}`)).body.strani[0], s);
@@ -276,7 +274,10 @@ test("kopiraj (isti in drug zvezek) kopira žive kose, izbris strani in zvezka p
     // izvoz računa: kosi odšifrirani
     const exp = await c("/api/account/export", { method: "POST", body: { password: "geslo1234" } });
     assert.equal(exp.status, 200);
-    assert.equal(exp.body.other.zvezek_kosi.length, 9);
+    // 3 kosi izvirnika, 3 + 3 kopij in 2 arhivirana (zapis v kopijo je prej shranil različico, na katero kaže kos 0,0)
+    assert.equal(exp.body.other.zvezek_kosi.length, 11);
+    assert.equal(exp.body.other.zvezek_kosi.filter((x) => x.zive === 0).length, 2);
+    assert.equal(exp.body.other.zvezek_razlicice_kosi.length, 6, "kazalci različic v izvozu");
     assert.ok(exp.body.other.zvezek_kosi.every((x) => JSON.parse(x.vsebina).v === 1));
     // stran v koš: kosi ostanejo (vrnitev); za vedno: kosi gredo (CASCADE)
     const n = (stranId) => db.prepare("SELECT COUNT(*) AS n FROM zvezek_kosi WHERE stran_id = ?").get(stranId).n;
@@ -371,5 +372,169 @@ test("tuja stran: drug račun in stran pod napačnim zvezkom dobita 404 kot pri 
     assert.equal((await zapisi(c, napacna, { kosi: [kos(0, 0, 2, [])] })).status, 404);
     // nič se ni spremenilo
     assert.equal((await c(`${sp}/kosi?k=0,0`)).body.kosi[0].vsebina.poteze.length, 1);
+  });
+});
+
+// --- Različice table iz kosov (PR 2; server/zvezek-kosi-razlicice.js) ---
+const postaraj = (db, min) => db.prepare(`UPDATE zvezek_razlicice SET created_at = datetime(created_at, '-${min} minutes')`).run();
+const kazalci = (db, rid) => db.prepare("SELECT kos_id FROM zvezek_razlicice_kosi WHERE razlicica_id = ? ORDER BY kos_id").all(rid).map((x) => x.kos_id);
+// arhivirane vrstice, na katere ne kaže nobena različica (morajo biti izbrisane)
+const sirote = (db) => db.prepare("SELECT COUNT(*) AS n FROM zvezek_kosi WHERE zive = 0 AND id NOT IN (SELECT kos_id FROM zvezek_razlicice_kosi)").get().n;
+const stevilo = (db, tabela, stranId) => db.prepare(`SELECT COUNT(*) AS n FROM ${tabela}${stranId ? " WHERE stran_id = ?" : ""}`).get(...(stranId ? [stranId] : [])).n;
+
+test("različice table iz kosov: posnetek kaže na kose, zapis ali brisanje kosa v različici ga arhivira, predogled, vrnitev in vrnitev različice pred kosi", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, pot, tabla, db }) => {
+    const { z, st, sp } = await tabla();
+    const cela = { v: 1, ob: OB, poteze: [poteza(10, 10), poteza(1300, 10)], predmeti: [], jz: { ime: "Prej", b: 1 }, pr: 1, pj: 1, pf: 3, pt: 1 };
+    assert.equal((await c(sp, { method: "PUT", body: { vsebina: cela, razlicica: 1 } })).status, 200);
+    assert.equal((await zapisi(c, sp, { kosi: [], pretvori: 2 })).status, 200); // različica 2 (v enem zapisu), tabla 3
+    const seznam = async () => (await c(`${sp}/razlicice`)).body.razlicice;
+    const vrstice = () => db.prepare("SELECT id, kx, ky, zive, razlicica FROM zvezek_kosi WHERE stran_id = ? ORDER BY id").all(st.id);
+    const id = (kx, ky, zive = 1) => vrstice().find((x) => x.kx === kx && x.ky === ky && x.zive === zive)?.id;
+    const vsebina = async () => (await c(`${sp}/kosi?k=0,0;1,0;0,1`)).body.kosi.map((k) => k.vsebina);
+    const stanje = async () => (await c(`${pot}/${z.id}`)).body.strani[0];
+    const velikost = () => db.prepare("SELECT velikost FROM zvezek_strani WHERE id = ?").get(st.id).velikost;
+
+    // v 15 minutah po različici brez posnetka: živ kos brez različice se zamenja (brez arhiva)
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 0, 3, [poteza(10, 10), poteza(20, 20)])] })).body.razlicica, 4);
+    assert.deepEqual((await seznam()).map((v) => v.razlicica), [2]);
+    assert.deepEqual(vrstice().map((x) => x.zive), [1, 1]);
+    const prej4 = await vsebina();
+    const glava4 = (await stanje()).vsebina;
+    const velikost4 = velikost();
+    const [id00, id10] = [id(0, 0), id(1, 0)];
+
+    // po 15 minutah: posnetek stanja 4 (glava + kazalca na oba živa kosa); zapisani kos 0,0 gre v arhiv, 1,0 ostane živ
+    postaraj(db, 16);
+    let r = await zapisi(c, sp, { glava: { jz: { ime: "Potem", b: 2 } }, kosi: [kos(0, 0, 4, [poteza(30, 30)]), kos(0, 1, 0, [poteza(10, 1300)])] });
+    assert.equal(r.body.razlicica, 5);
+    let l = await seznam();
+    assert.deepEqual(l.map((v) => v.razlicica), [4, 2]);
+    const v4 = db.prepare("SELECT * FROM zvezek_razlicice WHERE id = ?").get(l[0].id);
+    assert.deepEqual(kazalci(db, v4.id), [id00, id10].sort((a, b) => a - b));
+    assert.deepEqual([v4.velikost, v4.glava, l[0].velikost], [velikost4, JSON.stringify(glava4).length, velikost4]);
+    assert.deepEqual({ ...vrstice().find((x) => x.id === id00) }, { id: id00, kx: 0, ky: 0, zive: 0, razlicica: 4 }, "vrstica v različici se ne prepiše");
+    assert.equal(id(1, 0), id10, "nespremenjen kos: ista vrstica (različica stane le spremenjene kose)");
+    assert.equal(velikost(), JSON.stringify((await stanje()).vsebina).length + db.prepare("SELECT SUM(velikost) AS b FROM zvezek_kosi WHERE stran_id = ? AND zive = 1").get(st.id).b, "arhiv ni v velikosti strani");
+    const prej5 = await vsebina();
+
+    // predogled: glava in vsi kosi različice; različica pred kosi brez kosov (cela tabla)
+    const p = (await c(`${sp}/razlicice/${v4.id}`)).body;
+    assert.deepEqual(p.vsebina, glava4);
+    assert.deepEqual(p.kosi, [{ kx: 0, ky: 0, vsebina: prej4[0] }, { kx: 1, ky: 0, vsebina: prej4[1] }]);
+    const p2 = (await c(`${sp}/razlicice/${l[1].id}`)).body;
+    assert.equal(p2.kosi, undefined);
+    assert.equal(p2.vsebina.poteze.length, 2);
+
+    // vrnitev: zastarela različica 409 (nič se ne spremeni); nato stanje 4 nazaj, trenutno (5) gre med različice
+    const vr409 = await c(`${sp}/razlicice/${v4.id}/obnovi`, { method: "POST", body: { razlicica: 4 } });
+    assert.deepEqual([vr409.status, vr409.body.code, vr409.body.razlicica], [409, "zvezek_razlicica", 5]);
+    assert.equal(stevilo(db, "zvezek_razlicice"), 2);
+    const vr = await c(`${sp}/razlicice/${v4.id}/obnovi`, { method: "POST", body: { razlicica: 5 } });
+    assert.equal(vr.status, 200, JSON.stringify(vr.body));
+    assert.equal(vr.body.stran.razlicica, 6);
+    assert.deepEqual(vr.body.stran.vsebina, glava4, "glava (ob, jz) iz različice");
+    assert.deepEqual(vr.body.stran.kosi.map((k) => [k[0], k[1], k[2]]), [[0, 0, 6], [1, 0, 6]], "vsi živi kosi z novo različico table");
+    assert.deepEqual(await vsebina(), prej4);
+    assert.equal(velikost(), velikost4);
+    l = await seznam();
+    assert.deepEqual(l.map((v) => v.razlicica), [5, 4, 2], "različice ostanejo, stanje pred vrnitvijo je nova");
+    assert.deepEqual(kazalci(db, v4.id), [id00, id10].sort((a, b) => a - b), "različica 4 nespremenjena");
+    assert.equal(id(1, 0), id10, "kos, ki je že v različici, ostane ista vrstica");
+    assert.notEqual(id(0, 0), id00, "arhiviran kos se kopira kot živ, arhiv ostane");
+    assert.equal(vrstice().find((x) => x.id === id00).zive, 0);
+    assert.equal(sirote(db), 0);
+    // vrnitev nazaj (krog): stanje 5 enako kot prej
+    const v5 = l[0];
+    assert.equal((await c(`${sp}/razlicice/${v5.id}/obnovi`, { method: "POST", body: { razlicica: 6 } })).status, 200);
+    assert.deepEqual(await vsebina(), prej5);
+    assert.deepEqual((await stanje()).vsebina.jz, { ime: "Potem", b: 2 });
+    // druga naprava s kosom pred vrnitvijo: 409
+    r = await zapisi(c, sp, { kosi: [kos(0, 0, 5, [poteza(40, 40)])] });
+    assert.deepEqual([r.status, r.body.kosi], [409, [{ kx: 0, ky: 0, razlicica: 7 }]]);
+
+    // brisanje kosa, na katerega kaže različica: v arhiv, ne izbris
+    assert.equal((await zapisi(c, sp, { kosi: [kos(1, 0, 7, null)] })).status, 200);
+    assert.equal(id(1, 0), undefined);
+    assert.equal(vrstice().find((x) => x.id === id10).zive, 0);
+
+    // vrnitev različice pred kosi: strežnik jo razdeli na kose kot ob pretvorbi
+    const v2 = l.at(-1);
+    const n = stevilo(db, "zvezek_razlicice");
+    const vp = await c(`${sp}/razlicice/${v2.id}/obnovi`, { method: "POST", body: { razlicica: 8 } });
+    assert.equal(vp.status, 200, JSON.stringify(vp.body));
+    assert.deepEqual(vp.body.stran.vsebina, { v: 1, ob: OB, poteze: [], predmeti: [], jz: { ime: "Prej", b: 1 }, kosi: 1 });
+    assert.deepEqual(vp.body.stran.kosi.map((k) => [k[0], k[1], k[2]]), [[0, 0, 9], [1, 0, 9]]);
+    const g = await vsebina();
+    assert.deepEqual([g[0].poteze, g[1].poteze, g[2]], [[cela.poteze[0]], [cela.poteze[1]], null]);
+    assert.equal(stevilo(db, "zvezek_razlicice"), n + 1, "stanje pred vrnitvijo je različica");
+    assert.equal(velikost(), JSON.stringify(vp.body.stran.vsebina).length + db.prepare("SELECT SUM(velikost) AS b FROM zvezek_kosi WHERE stran_id = ? AND zive = 1").get(st.id).b);
+    assert.equal(sirote(db), 0);
+  });
+});
+
+test("različice table iz kosov: 20 na stran in 30 dni pobrišeta arhiv brez različice, izbris strani pobriše vse", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A }, async ({ c, pot, tabla, db }) => {
+    const { z, st, sp } = await tabla();
+    let r = (await zapisi(c, sp, { kosi: [kos(0, 0, 0, [poteza(10, 10)]), kos(1, 0, 0, [poteza(1300, 10)])], pretvori: 1 })).body.razlicica;
+    for (let k = 0; k < 25; k++) {
+      postaraj(db, 16);
+      const o = await zapisi(c, sp, { kosi: [kos(0, 0, r, [poteza(10 + k, 10)])] });
+      assert.equal(o.status, 200, JSON.stringify(o.body));
+      r = o.body.razlicica;
+    }
+    assert.equal(stevilo(db, "zvezek_razlicice", st.id), 20);
+    // vsaka različica kaže na svoj kos 0,0 in skupni živi kos 1,0; arhiv redčenih različic je izbrisan
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM zvezek_kosi WHERE stran_id = ? AND zive = 0").get(st.id).n, 20);
+    assert.equal(stevilo(db, "zvezek_razlicice_kosi"), 40);
+    assert.equal(sirote(db), 0);
+    // po 30 dneh (čiščenje ob odprtju koša): različice, kazalci in arhiv gredo, živi kosi ostanejo
+    postaraj(db, 31 * 24 * 60);
+    await c(`${pot}/kos`);
+    assert.deepEqual([stevilo(db, "zvezek_razlicice"), stevilo(db, "zvezek_razlicice_kosi"), stevilo(db, "zvezek_kosi")], [0, 0, 2]);
+    assert.equal((await c(`${sp}/kosi?k=0,0`)).body.kosi[0].vsebina.poteze.length, 1);
+    // nova različica in arhiv; izbris strani za vedno pobriše vse (CASCADE)
+    r = (await zapisi(c, sp, { kosi: [kos(0, 0, r, [poteza(50, 50)])] })).body.razlicica;
+    assert.deepEqual([stevilo(db, "zvezek_razlicice"), stevilo(db, "zvezek_razlicice_kosi"), stevilo(db, "zvezek_kosi")], [1, 2, 3]);
+    await c(`${pot}/${z.id}/strani`, { method: "POST", body: {} }); // zadnje strani zvezka ni mogoče izbrisati
+    assert.equal((await c(sp, { method: "DELETE" })).status, 200);
+    assert.equal((await c(`${pot}/kos/strani/${st.id}`, { method: "DELETE" })).status, 200);
+    assert.deepEqual([stevilo(db, "zvezek_razlicice"), stevilo(db, "zvezek_razlicice_kosi"), stevilo(db, "zvezek_kosi")], [0, 0, 0]);
+  });
+});
+
+test("različice table iz kosov: ⅓ prostora šteje glave in arhiv; vrnitev čez kvoto 413, nič se ne spremeni", async () => {
+  await withServer({ EVKLID_ZVEZEK_EMAILS: A, EVKLID_ZVEZEK_SKUPAJ_B: "3000" }, async ({ c, sid, tabla, db }) => {
+    const { st, sp } = await tabla();
+    const meja = 1000; // ⅓ od 3000
+    const prostor = () =>
+      db.prepare("SELECT COALESCE(SUM(COALESCE(glava, velikost)), 0) AS b FROM zvezek_razlicice WHERE student_id = ?").get(sid).b +
+      db.prepare("SELECT COALESCE(SUM(velikost), 0) AS b FROM zvezek_kosi WHERE student_id = ? AND zive = 0").get(sid).b;
+    const pet = (k) => Array.from({ length: 5 }, (_, i) => poteza(10 + i, 10 + k));
+    let r = (await zapisi(c, sp, { kosi: [kos(0, 0, 0, pet(0))], pretvori: 1 })).body.razlicica;
+    for (let k = 1; k <= 8; k++) {
+      postaraj(db, 16);
+      const o = await zapisi(c, sp, { kosi: [kos(0, 0, r, pet(k))] });
+      assert.equal(o.status, 200, JSON.stringify(o.body));
+      r = o.body.razlicica;
+      assert.ok(prostor() <= meja, `prostor ${prostor()}`);
+    }
+    // glave osmih različic bi bile pod mejo, arhivirani kosi pa ne: najstarejše so šle (z arhivom)
+    const v = db.prepare("SELECT id, glava FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id").all(st.id);
+    assert.ok(v.length > 0 && v.length < 8, String(v.length));
+    assert.ok(v[0].glava * 8 < meja);
+    assert.equal(sirote(db), 0);
+    // vrnitev, ki bi presegla prostor zvezkov: 413 zvezek_poln, nič se ne spremeni
+    assert.equal((await zapisi(c, sp, { kosi: [kos(0, 0, r, null)] })).status, 200);
+    r += 1;
+    const zadnja = db.prepare("SELECT id, velikost FROM zvezek_razlicice WHERE stran_id = ? ORDER BY id DESC LIMIT 1").get(st.id);
+    const vel = db.prepare("SELECT velikost FROM zvezek_strani WHERE id = ?").get(st.id).velikost;
+    process.env.EVKLID_ZVEZEK_SKUPAJ_B = String(zadnja.velikost - 1);
+    const prej = [stevilo(db, "zvezek_razlicice"), stevilo(db, "zvezek_kosi")];
+    const vr = await c(`${sp}/razlicice/${zadnja.id}/obnovi`, { method: "POST", body: { razlicica: r } });
+    assert.deepEqual([vr.status, vr.body.code], [413, "zvezek_poln"]);
+    assert.deepEqual([stevilo(db, "zvezek_razlicice"), stevilo(db, "zvezek_kosi"), db.prepare("SELECT velikost FROM zvezek_strani WHERE id = ?").get(st.id).velikost], [...prej, vel]);
+    process.env.EVKLID_ZVEZEK_SKUPAJ_B = "3000";
+    assert.equal((await c(`${sp}/razlicice/${zadnja.id}/obnovi`, { method: "POST", body: { razlicica: r } })).status, 200);
   });
 });

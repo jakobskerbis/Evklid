@@ -24,9 +24,12 @@
 // prevelika.«), kar ni zvezek_kos_velik ne zvezek_poln; odjemalec zato pošilja kose v paketih pod 1 MB.
 // Zapis je ena transakcija: zastarel kos → 409 s seznamom zastarelih kosov, nič se ne zapiše. Obseg ob je unija (se ne
 // krči). pretvori: tabla v enem zapisu (stran neskončne table) se razdeli na kose brez izgube; prej se stara vsebina
-// shrani kot različica (kot pred vrnitvijo). Različice tabel iz kosov (zive = 0) pridejo v PR 2.
+// shrani kot različica (kot pred vrnitvijo). Pred zapisom se po pravilih različic (15 min, pred brisanjem) trenutno
+// stanje shrani kot različica table iz kosov; vrstica kosa, na katero kaže različica, se ne prepiše (zive = 0, glej
+// server/zvezek-kosi-razlicice.js: različice, predogled in vrnitev).
 import { seal, unseal } from "./varnost/crypto-polje.js";
 import { KOS, OB_MAX, PF_KOSI, kljucKosa } from "../public/zvezek/poteza.js";
+import { razliciceKosov } from "./zvezek-kosi-razlicice.js";
 
 export const MAX_KOSOV_BRANJE = 32;
 export const MAX_KOSOV_ZAPIS = 64;
@@ -81,13 +84,14 @@ export function razdeliNaKose({ poteze = [], predmeti = [] }) {
 }
 
 // ctx: pomočniki iz server/zvezek.js (brez krožnega uvoza): db, transakcija, svojaStran, poraba, meje, cistaVsebina,
-// cistOb, cistJezicek, shraniRazlicico, dotakni.
+// cistOb, cistJezicek, shraniRazlicico, urediRazlicice, dotakni.
 export function mountKosi(r, ctx) {
-  const { db, transakcija, svojaStran, poraba, meje, cistaVsebina, cistOb, cistJezicek, shraniRazlicico, dotakni } = ctx;
+  const { db, transakcija, svojaStran, poraba, meje, cistaVsebina, cistOb, cistJezicek, shraniRazlicico, urediRazlicice, dotakni } = ctx;
   if (!db.prepare("PRAGMA table_info(zvezek_strani)").all().some((c) => c.name === "kosi")) db.exec("ALTER TABLE zvezek_strani ADD COLUMN kosi INTEGER NOT NULL DEFAULT 0");
   db.exec(`
     -- Tabla iz kosov (server/zvezek-kosi.js): vsebina kosa šifrirana (seal); izbris strani, zvezka ali profila pobriše
-    -- kose (CASCADE). zive = 1: živ kos (en na stran in mesto); zive = 0 ostane za različice (PR 2).
+    -- kose (CASCADE). zive = 1: živ kos (en na stran in mesto); zive = 0: arhiviran, nanj kaže različica
+    -- (server/zvezek-kosi-razlicice.js).
     CREATE TABLE IF NOT EXISTS zvezek_kosi (
       id INTEGER PRIMARY KEY,
       stran_id INTEGER NOT NULL REFERENCES zvezek_strani(id) ON DELETE CASCADE,
@@ -134,6 +138,8 @@ export function mountKosi(r, ctx) {
   const vstaviKos = db.prepare("INSERT INTO zvezek_kosi (stran_id, student_id, kx, ky, razlicica, vsebina, velikost, bx0, by0, bx1, by1, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
   const posodobi = (res, napaka) => res.status(400).json({ error: napaka || "Za to stran posodobi aplikacijo (osveži stran).", code: "zvezek_posodobi" });
   const slabo = (res, code) => res.status(400).json({ error: "Stran ni v pravilni obliki.", ...(code ? { code } : {}) });
+  // različice table iz kosov (posnetek, arhiv, predogled, vrnitev)
+  const rk = razliciceKosov({ db, transakcija, poraba, meje, cistOb, seal, unseal, shraniRazlicico, urediRazlicice, zapisGlave, vstaviKos, odpriKos, vsotaKosov, razdeliNaKose, okvirKosa });
 
   // Kazalo kosov strani za odprtje zvezka (server/zvezek.js stranJson): { kosi: [[kx, ky, razlicica, velikost, bx0, by0, bx1, by1, n]] }
   const kazalo = (st) => ({ kosi: zivi(st.id).map((k) => [k.kx, k.ky, k.razlicica, k.velikost, k.bx0, k.by0, k.bx1, k.by1, k.n]) });
@@ -258,17 +264,21 @@ export function mountKosi(r, ctx) {
         if (velikost > st.velikost && poraba(o.s.id).bajti - st.velikost + velikost > meje().skupajB)
           return { status: 413, body: { error: "Zvezki so polni. Izbriši kakšno staro stran.", code: "zvezek_poln" } };
 
-        // pred pretvorbo stara vsebina kot različica (kot pred vrnitvijo)
-        if (pretvorba) shraniRazlicico(st, { nujno: true });
+        // pred pretvorbo stara vsebina kot različica (kot pred vrnitvijo); sicer trenutno stanje table iz kosov po pravilih
+        // različic (15 min, pred brisanjem), preden se kosi zamenjajo
+        shraniRazlicico(st, pretvorba ? { nujno: true } : { nova: velikost });
         const n = db.prepare("UPDATE zvezek_strani SET vsebina = ?, velikost = ?, razlicica = ?, kosi = 1, updated_at = datetime('now') WHERE id = ? AND razlicica = ?").run(seal(glava), velikost, razlicica, st.id, st.razlicica).changes;
         if (!n) throw new Error("različica table");
-        const brisi = db.prepare("DELETE FROM zvezek_kosi WHERE stran_id = ? AND kx = ? AND ky = ? AND zive = 1");
         const odgovor = [];
+        let arhiv = false;
         for (const x of novi.values()) {
-          brisi.run(st.id, x.kx, x.ky);
+          // stari živi kos: v arhiv, če nanj kaže različica, sicer izbrisan
+          if (rk.umakniZiv(st.id, x.kx, x.ky)) arhiv = true;
           if (x.json) vstaviKos.run(st.id, o.s.id, x.kx, x.ky, razlicica, seal(x.json), x.json.length, ...(x.okvir || [null, null, null, null]), x.n);
           if (zapisi.some((z) => z.kx === x.kx && z.ky === x.ky) || pretvorba) odgovor.push({ kx: x.kx, ky: x.ky, razlicica: x.json ? razlicica : 0 });
         }
+        // arhiv šteje v prostor različic (⅓): meja šele zdaj, ko so stari kosi v arhivu
+        if (arhiv) urediRazlicice(st);
         return { status: 200, body: { razlicica, kosi: odgovor } };
       })();
     } catch (e) {
@@ -279,5 +289,5 @@ export function mountKosi(r, ctx) {
     res.status(rezultat.status).json(rezultat.body);
   });
 
-  return { kazalo, kopiraj };
+  return { kazalo, kopiraj, imaKose: rk.imaKose, posnemi: rk.posnemi, pocistiArhiv: rk.pocistiArhiv, prostorRazlicic: rk.prostor, kosiRazlicice: rk.kosiRazlicice, obnovi: rk.obnovi };
 }
