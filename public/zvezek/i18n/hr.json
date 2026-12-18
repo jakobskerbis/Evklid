@@ -108,7 +108,7 @@
   "zv.loading": "Otvaram bilježnicu …",
   "zv.conflict": "Ova je stranica u međuvremenu promijenjena na drugom uređaju. Tvoja je verzija sada nova stranica iza nje.",
   "zv.chunks.merged": "Ploča je u međuvremenu promijenjena na drugom uređaju. Promjene su spojene.",
-  "zv.err.zvezek_kos_velik": "Ovaj dio ploče je pun. Nastavi pokraj njega.",
+  "zv.err.zvezek_kos_velik": "Ovaj dio ploče je pun. Piši pokraj njega, gdje još ima mjesta.",
   "zv.err.zvezek_kos_neberljiv": "Ovaj dio ploče trenutno se ne može pročitati pa se ne može ni promijeniti.",
   "zv.err.load": "Bilježnicu nije bilo moguće otvoriti. Provjeri vezu i pokušaj ponovno.",
   "zv.err.zvezek_ime": "Upiši naziv bilježnice.",

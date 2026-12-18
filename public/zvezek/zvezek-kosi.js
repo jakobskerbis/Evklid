@@ -12,7 +12,8 @@
 // - Meja pomnilnika: naloženih kosov je največ MAX_CISTIH; nad njo se odložijo (shramba-kosi.js odlozi) najdlje
 //   nerabljeni, a nikoli potreben kos (vidni del z obročem), umazan kos (odlozi ga ne vzame, zato le, ko je tabla
 //   shranjena), kos s potezo ali predmetom iz zgodovine (razveljavi in ponovi bi sicer delala na potezah, ki jih ni) in
-//   kos z izbranimi potezami. Odložen kos ostane v kazalu z okvirjem črnila, da se ob vrnitvi naloži znova.
+//   kos z izbranimi potezami. Odložen kos ostane v kazalu z okvirjem črnila, da se ob vrnitvi naloži znova. Meja se
+//   preveri ob vsakem tiku, ko se konča zadnje nalaganje in ko je shramba kosov spet shranjena (pospravi).
 // - Od daleč (raven podrobnosti, stran-risanje.js LOD) se zaenkrat naložijo vsi vidni kosi kot blizu (meja tedaj velja
 //   le za kose zunaj vidnega dela); tisk, sličica, prepis in predogled različice so PR 6 (naloziVse).
 // - Stanje v glavi združi obe shrambi (skupnoStanje: napaka > ni povezave > shranjujem > shranjeno). Po sporu (409)
@@ -87,7 +88,11 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   const jeKosi = (st) => st?.kosi === 1;
   const stranZ = (sid) => ur.strani.find((s) => s.id === sid);
   const cilj = {
-    stanje: (s, koda) => stanje(s, koda),
+    // shramba kosov je spet shranjena: meja pomnilnika velja takoj (preden glava pokaže »shranjeno«)
+    stanje: (s, koda) => {
+      if (s === "saved") pospravi();
+      stanje(s, koda);
+    },
     obZdruzeno(zid, st, kljuci, { spor = false } = {}) {
       const t = tabele.get(st);
       if (zid !== ur.zid || !t) return;
@@ -140,7 +145,20 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
       .catch(() => {});
     return t;
   }
-  const tablaZa = (st) => tabele.get(st) || (koncane.has(st) ? null : odpriTablo(st));
+  // Nova stran z istim id (urejevalnik jo zamenja: različica, spor): stara tabla gre iz tabel (shramba-kosi.js
+  // odpriTablo jo zapre in shrani, nato odpre tablo nove strani), sicer bi se shranjevala stara stran. Stara stran, ki
+  // je ni več v urejevalniku, ne prevzame table nove.
+  function tablaZa(st) {
+    const t = tabele.get(st);
+    if (t || koncane.has(st)) return t || null;
+    const iste = [...tabele].filter(([, x]) => x.sid === st.id);
+    if (iste.length && !ur.strani.includes(st)) return null;
+    for (const [s] of iste) {
+      tabele.delete(s);
+      koncane.add(s);
+    }
+    return odpriTablo(st);
+  }
 
   // Kosi, ki ostanejo v pomnilniku, četudi niso potrebni: poteze in predmeti iz zgodovine strani in izbor.
   function drzani(st) {
@@ -162,19 +180,24 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
   }
 
   // Nad mejo odloži najdlje nerabljene kose (ne potrebnih v tem tiku, ne držanih), med enako starimi najprej
-  // najbolj oddaljene od okna; le shranjena tabla (umazanih ne).
+  // najbolj oddaljene od okna; le shranjena tabla (umazanih ne). Kliče se ob vsakem tiku, ko se konča zadnje nalaganje
+  // in ko je shramba spet shranjena (pospravi), zato je meja dosežena, ko je tabla shranjena in nič se ne nalaga.
+  // Dragi shranjena (razdeli vse poteze) šele, ko so kandidati.
   function odlozi(st, t, okno) {
     const s = g.s;
     const nalozeni = [...t.rabljen.keys()].filter((k) => s.nalozen(t.sid, k));
-    if (nalozeni.length <= MAX_CISTIH || !s.shranjena(t.sid)) return;
+    if (nalozeni.length <= MAX_CISTIH) return;
+    let kandidati = nalozeni.filter((k) => t.rabljen.get(k) < tik);
+    if (!kandidati.length) return;
     const drzi = drzani(st);
+    kandidati = kandidati.filter((k) => !drzi.has(k));
+    if (!kandidati.length || !s.shranjena(t.sid)) return;
     const cx = (okno[0] + okno[2]) / 2 / KOS - 0.5, cy = (okno[1] + okno[3]) / 2 / KOS - 0.5;
     const dalec = (k) => {
       const [kx, ky] = izKljuca(k);
       return Math.max(Math.abs(kx - cx), Math.abs(ky - cy));
     };
-    const kandidati = nalozeni.filter((k) => t.rabljen.get(k) < tik && !drzi.has(k)).sort((a, b) => t.rabljen.get(a) - t.rabljen.get(b) || dalec(b) - dalec(a));
-    if (!kandidati.length) return;
+    kandidati.sort((a, b) => t.rabljen.get(a) - t.rabljen.get(b) || dalec(b) - dalec(a));
     const kosi = razdeli(st.poteze, st.predmeti || []);
     const ven = s.odlozi(t.sid, kandidati.slice(0, nalozeni.length - MAX_CISTIH));
     for (const k of ven) {
@@ -184,9 +207,19 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
     }
     if (ven.length) osvezi(st);
   }
+  // meja na vseh odprtih tablah z zadnjim oknom (ko se nič ne nalaga; sicer jo uveljavi konec nalaganja); kliče se tudi
+  // iz obStanju shrambe kosov, zato napaka (tabla se je medtem zaprla) ne sme ven
+  function pospravi() {
+    if (konec || !g || nalaganje) return;
+    for (const [st, t] of tabele)
+      try {
+        if (t.okno) odlozi(st, t, t.okno);
+      } catch {}
+  }
 
   function nalozi(st, t, okno) {
     const s = g.s;
+    t.okno = okno;
     const kljuci = vidniKosi([...t.kazalo.values()], okno);
     // potrebni: vidni in obroč; tudi kosi v celicah ob oknu, ki jih v kazalu ni (nov kos te naprave, ko je shranjen)
     const [cx0, cy0, cx1, cy1] = okno.map((v) => Math.floor(v / KOS));
@@ -198,13 +231,15 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
       for (const k of manjkajo) t.nalaga.add(k);
       nalaganje++;
       oznaci();
+      const tik0 = tik;
       t.odpiranje
         .then(() => (tabele.get(st) === t ? s.nalozi(t.sid, manjkajo) : []))
         .then(
           (nove) => {
             t.napaka = false;
             if (!nove.length || tabele.get(st) !== t) return;
-            for (const k of nove) t.rabljen.set(k, tik);
+            // kos, ki ga zadnji tik ni več potreboval, ostane star (meja ob koncu nalaganja ga lahko odloži)
+            for (const k of nove) t.rabljen.set(k, Math.max(t.rabljen.get(k) ?? 0, tik0));
             osvezi(st);
           },
           (e) => {
@@ -216,6 +251,8 @@ export function ustvariKoseZvezka(ur, { cela, studentId, stanje = () => {}, poln
         .finally(() => {
           for (const k of manjkajo) t.nalaga.delete(k);
           nalaganje--;
+          // meja takoj ob koncu nalaganja (ne šele ob naslednjem tiku): preizkusi in pomnilnik vidijo stanje po meji
+          if (!nalaganje) pospravi();
           oznaci();
         });
     }

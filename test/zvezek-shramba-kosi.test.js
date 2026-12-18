@@ -415,7 +415,7 @@ test("odpriTablo na 탑e odprti strani vrne obstoje훾e stanje: kopije se ne dodaj
   const st2 = stran(22);
   const [a, b] = await Promise.all([druga.sh.odpriTablo(1, st2, { kazalo: s.kazalo() }), druga.sh.odpriTablo(1, st2, { kazalo: s.kazalo() })]);
   assert.deepEqual([a.obnovljeni, b.obnovljeni], [["0,0"], []]);
-  const c = await druga.sh.odpriTablo(1, stran(22), { kazalo: s.kazalo() });
+  const c = await druga.sh.odpriTablo(1, st2, { kazalo: s.kazalo() });
   assert.deepEqual(c.obnovljeni, []);
   assert.equal(c.stran, st2, "obstoje훾a stran");
   assert.equal(st2.poteze.length, 2, "brez podvojenih potez");
@@ -601,4 +601,42 @@ test("odlozi (PR 5): 훾ist kos gre iz pomnilnika z osnovo in se nikoli ne izbri�
   assert.deepEqual(st.poteze, []);
   await sh.shraniZdaj(1, st);
   assert.equal(puti(s).length, 2);
+});
+
+test("odpriTablo z novo stranjo z istim id (zamenjana stran): stara tabla se zapre in shrani, shranjujejo se spremembe nove", async () => {
+  const s = streznik();
+  s.daj("0,0", [poteza(10, 10)]);
+  const { sh, zadnje } = shramba(34);
+  const stara = stran(34);
+  await sh.odpriTablo(1, stara, { kazalo: s.kazalo() });
+  await sh.nalozi(34, ["0,0"]);
+  stara.poteze.push(poteza(60, 60)); // neshranjena sprememba stare strani
+  sh.shraniKasneje(1, stara);
+  const nova = stran(34);
+  const r = await sh.odpriTablo(1, nova, { kazalo: s.kazalo() });
+  assert.notEqual(r.stran, stara, "ne vrne stare strani");
+  assert.equal(s.kosi.get("0,0").vsebina.poteze.length, 2, "stara tabla se je ob zaprtju shranila");
+  // spremembe nove strani gredo na stre탑nik (tudi tiste med zapiranjem stare: shraniKasneje ob odprtju)
+  assert.deepEqual(await sh.nalozi(34, ["0,0"]), ["0,0"]);
+  assert.equal(nova.poteze.length, 2);
+  nova.poteze.push(poteza(1300, 10));
+  sh.shraniKasneje(1, nova);
+  await sh.izprazni();
+  assert.equal(s.kosi.get("1,0").vsebina.poteze.length, 1);
+  assert.ok(sh.shranjena(34));
+  assert.deepEqual(zadnje(), ["saved", null]);
+  stara.poteze.push(poteza(1400, 900)); // stara stran se ne shranjuje ve훾
+  sh.shraniKasneje(1, stara);
+  await sh.izprazni();
+  assert.equal(s.kosi.get("1,0").vsebina.poteze.length, 1);
+  // sprememba nove strani med zapiranjem stare (shraniKasneje tedaj ne naredi ni훾) se shrani ob odprtju
+  const tretja = stran(34);
+  const odpiranje = sh.odpriTablo(1, tretja, { kazalo: s.kazalo() });
+  tretja.poteze.push(poteza(2500, 10));
+  sh.shraniKasneje(1, tretja);
+  await odpiranje;
+  assert.equal(sh.shranjena(34), false, "훾aka na zamik");
+  await sh.izprazni();
+  assert.equal(s.kosi.get("2,0").vsebina.poteze.length, 1);
+  assert.ok(sh.shranjena(34));
 });

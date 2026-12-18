@@ -139,7 +139,7 @@ export default {
   "zv.loading": "Odpiram zvezek …",
   "zv.conflict": "Stran je bila medtem spremenjena na drugi napravi. Tvoja različica je zdaj nova stran za njo.",
   "zv.chunks.merged": "Tabla je bila medtem spremenjena na drugi napravi. Spremembe so združene.",
-  "zv.err.zvezek_kos_velik": "Ta del table je poln. Nadaljuj ob strani.",
+  "zv.err.zvezek_kos_velik": "Ta del table je poln. Piši zraven, kjer je še prostor.",
   "zv.err.zvezek_kos_neberljiv": "Dela table zdaj ni mogoče prebrati, zato ga ni mogoče spremeniti.",
   "zv.err.load": "Zvezka ni bilo mogoče odpreti. Preveri povezavo in poskusi znova.",
   "zv.err.zvezek_ime": "Vpiši ime zvezka.",

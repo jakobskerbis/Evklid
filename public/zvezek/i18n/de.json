@@ -108,7 +108,7 @@
   "zv.loading": "Heft wird geöffnet …",
   "zv.conflict": "Diese Seite wurde inzwischen auf einem anderen Gerät geändert. Deine Version ist jetzt eine neue Seite dahinter.",
   "zv.chunks.merged": "Die Tafel wurde inzwischen auf einem anderen Gerät geändert. Die Änderungen wurden zusammengeführt.",
-  "zv.err.zvezek_kos_velik": "Dieser Teil der Tafel ist voll. Schreib daneben weiter.",
+  "zv.err.zvezek_kos_velik": "Dieser Teil der Tafel ist voll. Schreib daneben, wo noch Platz ist.",
   "zv.err.zvezek_kos_neberljiv": "Dieser Teil der Tafel kann gerade nicht gelesen und deshalb nicht geändert werden.",
   "zv.err.load": "Das Heft konnte nicht geöffnet werden. Prüfe die Verbindung und versuche es erneut.",
   "zv.err.zvezek_ime": "Gib einen Namen für das Heft ein.",

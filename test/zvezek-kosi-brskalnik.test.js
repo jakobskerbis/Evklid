@@ -43,10 +43,12 @@ const kosStreznika = async (a, t, kx, ky) => (await a.c(`${t.sp}/kosi?k=${kx},${
 const potezeKosaNaStrezniku = async (a, t, kx, ky) => ((await kosStreznika(a, t, kx, ky)).vsebina?.poteze || []).map(izZapisa);
 // ključi kosov iz zahtev GET …/kosi?k=…
 const zahtevaniKosi = (zahtevki) => zahtevki.filter((u) => /\/kosi\?k=/.test(u)).flatMap((u) => new URL(u).searchParams.get("k").split(";"));
-const naloženo = (p) => p.waitForFunction(() => {
+// Nalaganje po zadnjem premiku je končano (premakniPogled počaka, da ga zvezek-kosi.js obdela); s shranjeno: tudi
+// tabla je shranjena, zato je meja pomnilnika že uveljavljena (zvezek-kosi.js odlozi ob koncu nalaganja in ob shranitvi).
+const naloženo = (p, { shranjena = true } = {}) => p.waitForFunction((shranjena) => {
   const d = document.querySelector(".zv-urejevalnik")?.dataset;
-  return d?.kosiNalaganje === "0" && Number(d.kosiNalozeni) > 0;
-}, null, { timeout: 20000 });
+  return d?.kosiNalaganje === "0" && Number(d.kosiNalozeni) > 0 && (!shranjena || document.querySelector(".zv-stanje")?.dataset.stanje === "saved");
+}, shranjena, { timeout: 20000 });
 const nalozenih = (p) => p.evaluate(() => Number(document.querySelector(".zv-urejevalnik").dataset.kosiNalozeni));
 // okno kamere v točkah strani (izhodišče table je 0, 0: obseg se začne v 0, 0)
 const okno = (p) =>
@@ -56,15 +58,28 @@ const okno = (p) =>
     const [ix, iy] = oder.dataset.izhodisce.split(",").map(Number);
     return [kx - ix, ky - iy, kx - ix + oder.clientWidth / ks, ky - iy + oder.clientHeight / ks];
   });
+// Kolesce: izris v naslednji sliki (stran.js narisiKmalu), tam obKamera zahteva korak zvezek-kosi.js za sliko pozneje;
+// povratni klici requestAnimationFrame se izvedejo po vrsti, zato je po dveh slikah korak gotovo obdelal novo kamero
+// (brez čakanja na čas).
 async function premakniPogled(p, dx, dy) {
   const ks = await p.evaluate(() => Number(document.querySelector(".zv-oder").dataset.kamera.split(",")[2]));
-  await p.evaluate(([dx, dy]) => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaX: dx, deltaY: dy, clientX: 400, clientY: 500 })), [dx * ks, dy * ks]);
-  await p.waitForTimeout(60);
+  await p.evaluate(async ([dx, dy]) => {
+    document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaX: dx, deltaY: dy, clientX: 400, clientY: 500 }));
+    for (let i = 0; i < 2; i++) await new Promise((ok) => requestAnimationFrame(ok));
+  }, [dx * ks, dy * ks]);
 }
 const vZvezek = async (p, zid) => {
   await p.locator(`[data-zv-odpri="${zid}"]`).click();
   await p.locator(".zv-urejevalnik .zv-oder").waitFor();
 };
+// počaka, da pogoj velja (stanje, ne čas: vsak poskus po kratkem premoru, največ 15 s)
+async function cakajNa(pogoj) {
+  for (let i = 0; i < 300; i++) {
+    if (await pogoj()) return;
+    await new Promise((ok) => setTimeout(ok, 50));
+  }
+  assert.fail("pogoj ne velja");
+}
 const shranjeno = (p) => p.waitForFunction(() => document.querySelector(".zv-stanje")?.dataset.stanje === "saved", null, { timeout: 15000 });
 
 test("tabla iz kosov (PR 5): ob odprtju vidni kosi in obroč, premik naloži več, meja pomnilnika, brez podvojenih potez", opts, async () => {
@@ -199,6 +214,83 @@ test("tabla iz kosov (PR 5): poteza shrani le svoj kos, razveljavi po premiku da
       // po ponovnem nalaganju jih ima tudi stran v pomnilniku (vsak kos enkrat)
       const vPomnilniku = await p.evaluate(() => Number(document.querySelector(".zv-urejevalnik").dataset.poteze));
       assert.equal(vPomnilniku, (await nalozenih(p)) * NA_KOS + 7);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+// Meja pomnilnika ne odloži kosa z izbranimi potezami in nobenega kosa, dokler tabla ni shranjena (zapis na strežnik
+// zadržimo); ko se shrani, je meja takoj spet dosežena. Zaprtje urejevalnika takoj po potezi jo shrani.
+test("tabla iz kosov (PR 5): brez odlaganja ob izboru in neshranjeni spremembi, meja po shranitvi, zaprtje shrani", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const t = await tabla(a, "Kosi", true);
+    const { ctx, p, napake, zahtevki } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const zadrzani = [];
+    let zadrzi = false;
+    await p.route((u) => /\/kosi$/.test(u.pathname), (r) => (zadrzi && r.request().method() === "PUT" ? zadrzani.push(r) : r.continue()));
+    const dalec = async () => {
+      for (let i = 0; i < 8; i++) {
+        await premakniPogled(p, 1.5 * KOS, i % 2 ? -KOS : KOS);
+        await naloženo(p, { shranjena: !zadrzi });
+        if (!zadrzi) assert.ok((await nalozenih(p)) <= MAX_CISTIH, `naloženih ${await nalozenih(p)}`);
+      }
+      assert.ok((await okno(p))[2] > SIR * KOS - 600, "desni rob");
+    };
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await vZvezek(p, t.z.id);
+      await naloženo(p);
+      const zacetek = await okno(p);
+      const vrni = async (na) => {
+        const zdaj = await okno(p);
+        await premakniPogled(p, na[0] - zdaj[0], na[1] - zdaj[1]);
+        await naloženo(p);
+      };
+      // dva kosa levo (okno v kosih 2–3), izbor z lasom v kosu (3, 2) (poteze kosa so od x 3800, y 2600), nato daleč
+      // desno in nazaj: sosednja kosa (3, 1) in (3, 3) sta bila odložena, kos z izborom ne
+      await premakniPogled(p, -2 * KOS, 0);
+      await naloženo(p);
+      const levo = await okno(p);
+      await p.locator('[data-orodje="laso"]').click();
+      await poteza(p, [[3780, 2580], [4020, 2580], [4020, 2760], [3780, 2760], [3780, 2582]], { id: 70 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await dalec();
+      assert.ok(await p.evaluate(() => !!document.querySelector(".zv-izbor-okence")), "izbor ostane");
+      const n = zahtevki.length;
+      await vrni(levo);
+      const znova = zahtevaniKosi(zahtevki.slice(n));
+      assert.ok(znova.includes("3,1") && znova.includes("3,3") && !znova.includes("3,2"), JSON.stringify(znova));
+      await vrni(zacetek);
+      await p.locator('[data-orodje="pero"]').click();
+      // neshranjena sprememba (zapis zadržan): med vožnjo se nič ne odloži
+      zadrzi = true;
+      await poteza(p, crta([6050, 2450], [6150, 2480]), { id: 71 });
+      await dalec();
+      const brez = await nalozenih(p);
+      assert.ok(brez > MAX_CISTIH, `naloženih ${brez}`);
+      assert.equal(await poteze(p), brez * NA_KOS + 1);
+      assert.notEqual(await p.evaluate(() => document.querySelector(".zv-stanje")?.dataset.stanje), "saved");
+      // zapis gre naprej: ko je tabla shranjena, je meja dosežena brez novega premika
+      await cakajNa(() => zadrzani.length > 0);
+      zadrzi = false;
+      for (const r of zadrzani.splice(0)) await r.continue();
+      await naloženo(p);
+      assert.ok((await nalozenih(p)) <= MAX_CISTIH, `naloženih ${await nalozenih(p)}`);
+      assert.equal(await poteze(p), (await nalozenih(p)) * NA_KOS + 1);
+      assert.equal((await potezeKosaNaStrezniku(a, t, 5, 2)).length, NA_KOS + 1);
+      // poteza in takoj zaprtje urejevalnika (pred zamikom shranjevanja): poteza je na strežniku
+      const [x0, y0, x1, y1] = await okno(p);
+      const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+      const [kx, ky] = [Math.floor(cx / KOS), Math.floor(cy / KOS)];
+      const prej = (await potezeKosaNaStrezniku(a, t, kx, ky)).length;
+      await poteza(p, crta([cx, cy], [cx + 80, cy + 30]), { id: 72 });
+      await p.locator(".zv-nazaj").click();
+      await p.locator(`[data-zv-odpri="${t.z.id}"]`).waitFor();
+      await cakajNa(async () => (await potezeKosaNaStrezniku(a, t, kx, ky)).length === prej + 1);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

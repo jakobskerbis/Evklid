@@ -279,11 +279,14 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
 
   // Odpre tablo iz kosov: kazalo [[kx, ky, razlicica, …]] s strežnika (odprtje zvezka). Kopije kosov z naprave se vrnejo
   // v pomnilnik (v stran) s svojo različico in osnovo, kot ob zapisu; klic pred prvim nalozi. Vrne { obnovljeni }.
-  // Že odprta stran (isti id): nič se ne spremeni, vrne { obnovljeni: [], stran } z obstoječo stranjo (druga stran z
-  // istim id: najprej zapriTablo). Tabla, ki se zapira, se najprej zapre. Tekoče pošiljanje kopij te table kot zaprte
-  // se najprej konča (sicer bi izbrisalo ali prepisalo kopijo odprte table).
+  // Že odprta stran (isti id, ista stran): nič se ne spremeni, vrne { obnovljeni: [], stran }. Druga stran z istim id
+  // (urejevalnik jo je zamenjal): stara tabla se zapre (zapriTablo: shrani, ostanek na napravo), nato se odpre tabla
+  // nove strani, da se shranjujejo njene spremembe. Tabla, ki se zapira, se najprej zapre. Tekoče pošiljanje kopij te
+  // table kot zaprte se najprej konča (sicer bi izbrisalo ali prepisalo kopijo odprte table). Ima nova stran ob odprtju
+  // že spremembe (shraniKasneje med zapiranjem stare ne naredi nič), se shranijo z zamikom.
   async function odpriTablo(zid, stran, { kazalo = [] } = {}) {
     const prej = table.get(stran.id);
+    if (prej && !prej.zapira && prej.stran !== stran) zapriTablo(stran.id);
     if (prej && !prej.zapira) {
       await prej.odpiranje.catch(() => {});
       return { obnovljeni: [], stran: prej.stran };
@@ -312,7 +315,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
         t.vNapravi.set(v.kos, {});
         obnovljeni.push(v.kos);
       }
-      if (obnovljeni.length) shraniKasneje(zid, stran);
+      if (obnovljeni.length || (lastna(t) && umazani(t).size)) shraniKasneje(zid, stran);
       return { obnovljeni };
     })();
     return t.odpiranje;
@@ -564,6 +567,28 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
     naNapravo(t); // na napravo takoj (brez čakanja na zamik)
     stanje();
   }
+  // zapri tablo (nova stran ali zvezek): najprej shrani; kopije, ki ostanejo, gredo kot kopije zaprte table. Med
+  // zapiranjem shraniKasneje ne naredi nič; zadnje stanje gre na napravo.
+  function zapriTablo(sid) {
+    const t = table.get(sid);
+    if (!t) return Promise.resolve();
+    if (t.zapira) return t.zapiranje;
+    t.zapira = true;
+    t.zapiranje = (async () => {
+      await t.odpiranje.catch(() => {});
+      if (t.casovnik) zacni(t, false);
+      await pocakaj(t);
+      clearTimeout(t.casovnik);
+      t.casovnik = 0;
+      await naNapravo(t).catch(() => {});
+      odstrani(t);
+      if (t.vNapravi.size) zaprte = true;
+      caka.delete(sid);
+      zavrnjene.delete(sid);
+      stanje();
+    })();
+    return t.zapiranje;
+  }
   // počaka vse zapise table, tudi tiste, ki se začnejo med čakanjem
   async function pocakaj(t) {
     for (let v = null; v !== t.veriga; ) await (v = t.veriga);
@@ -652,28 +677,7 @@ export function ustvariShramboKosov(studentId, { obStanju = () => {}, obZdruzeno
       for (const v of await vrstaVse(`${p}:`)) if (v.kos && pozabljene.has(p)) await vrstaBrisi(v.kljuc);
       stanje();
     },
-    // zapri tablo (nova stran ali zvezek): najprej shrani; kopije, ki ostanejo, gredo kot kopije zaprte table. Med
-    // zapiranjem shraniKasneje ne naredi nič; zadnje stanje gre na napravo.
-    zapriTablo(sid) {
-      const t = table.get(sid);
-      if (!t) return Promise.resolve();
-      if (t.zapira) return t.zapiranje;
-      t.zapira = true;
-      t.zapiranje = (async () => {
-        await t.odpiranje.catch(() => {});
-        if (t.casovnik) zacni(t, false);
-        await pocakaj(t);
-        clearTimeout(t.casovnik);
-        t.casovnik = 0;
-        await naNapravo(t).catch(() => {});
-        odstrani(t);
-        if (t.vNapravi.size) zaprte = true;
-        caka.delete(sid);
-        zavrnjene.delete(sid);
-        stanje();
-      })();
-      return t.zapiranje;
-    },
+    zapriTablo,
     // »Poskusi znova«: zavrnjene in čakajoče table takoj znova; zadržani kosi (razen neberljivih) gredo znova
     poskusiZnova() {
       for (const t of table.values()) {
