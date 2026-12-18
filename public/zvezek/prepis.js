@@ -13,6 +13,8 @@ const POLNILO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="cu
 const ELEMENT_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><path d="M12 7v6M9 10h6"/></svg>`;
 // uredi diagram (ideja 43): lucide »workflow«
 const DIAGRAM_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>`;
+// zravnaj rokopis (ideja 47): lucide »baseline«
+const ZRAVNAJ_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="m6 16 6-12 6 12"/><path d="M8 12h8"/></svg>`;
 const PRILEPI_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10"/><path d="m17 10 4 4-4 4"/></svg>`;
 
 // Okence ob izboru: postavi se nad izbor (ali pod njega, če zgoraj ni prostora), vedno na zaslonu. Spodnja vrsta ureja
@@ -29,6 +31,7 @@ export function ustvariOkenceIzbora(oder, { t, esc, icon, obIzberi, obUredi = ()
       ${UCENCEVE_BARVE.map((b) => `<button type="button" class="zv-gumb" data-uredi="barva" data-barva-izbora="${b}" aria-label="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}" title="${esc(t("zv.sel.color", { barva: t(`zv.ink.${b}`) }))}"><span class="zv-pika" style="background:${PERO_BARVE[b]}"></span></button>`).join("")}
       <button type="button" class="zv-gumb" data-uredi="zapolni" aria-label="${esc(t("zv.sel.fill"))}" title="${esc(t("zv.sel.fill"))}">${POLNILO_IKONA}</button>
       <button type="button" class="zv-gumb" data-uredi="diagram" aria-label="${esc(t("zv.sel.diagram"))}" title="${esc(t("zv.sel.diagram"))}">${DIAGRAM_IKONA}</button>
+      <button type="button" class="zv-gumb" data-uredi="zravnaj" aria-label="${esc(t("zv.sel.straighten"))}" title="${esc(t("zv.sel.straighten"))}">${ZRAVNAJ_IKONA}</button>
       <button type="button" class="zv-gumb" data-uredi="kopiraj" aria-label="${esc(t("zv.sel.copy"))}" title="${esc(t("zv.sel.copy"))}">${icon("copy")}</button>
       <button type="button" class="zv-gumb" data-uredi="izrezi" aria-label="${esc(t("zv.sel.cut"))}" title="${esc(t("zv.sel.cut"))}">${icon("scissors")}</button>
       <button type="button" class="zv-gumb" data-uredi="element" aria-haspopup="dialog" aria-label="${esc(t("zv.sel.element"))}" title="${esc(t("zv.sel.element"))}">${ELEMENT_IKONA}</button>

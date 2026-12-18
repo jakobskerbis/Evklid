@@ -11,6 +11,19 @@ export function vidnaSled(tocke, zdaj, zbledi = LASER.zbledi) {
   return tocke.filter((t) => zdaj - t.cas < zbledi).map((t) => ({ ...t, alfa: 1 - (zdaj - t.cas) / zbledi }));
 }
 
+// Daljice sledi: vsaka točka se poveže s prejšnjo točko ISTE poteze (dva prsta hkrati: točke se v seznamu izmenjujejo,
+// AUDIT-231), ne s sosedom v seznamu; po premoru več kot 80 ms brez črte. Vrne [[a, b], …] in zadnjo točko vsake poteze.
+export function daljiceSledi(vidne, premor = 80) {
+  const zadnja = new Map();
+  const daljice = [];
+  for (const b of vidne) {
+    const a = zadnja.get(b.poteza);
+    if (a && b.cas - a.cas <= premor) daljice.push([a, b]);
+    zadnja.set(b.poteza, b);
+  }
+  return { daljice, zadnja };
+}
+
 /**
  * koren: .zv-urejevalnik; pogon: stran.js (predstavi, tekoca, pojdiNaStran); n(): število strani; t, icon, esc.
  * Vrne { konec() }.
@@ -69,9 +82,8 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     const barva = ep ? "#000" : LASER.barva;
     g.shadowColor = barva;
     g.shadowBlur = ep ? 0 : 12;
-    for (let k = 1; k < vidne.length; k++) {
-      const a = vidne[k - 1], b = vidne[k];
-      if (b.cas - a.cas > 80 || b.poteza !== a.poteza) continue; // nova poteza: brez črte čez zaslon
+    const { daljice, zadnja } = daljiceSledi(vidne);
+    for (const [a, b] of daljice) {
       g.globalAlpha = ep ? 1 : b.alfa;
       g.strokeStyle = barva;
       g.lineWidth = 6;
@@ -80,12 +92,14 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
       g.lineTo(b.x, b.y);
       g.stroke();
     }
-    const zadnja = vidne[vidne.length - 1];
-    if (zadnja && kazem) {
-      g.globalAlpha = 1;
-      g.fillStyle = barva;
+    // pika na koncu vsake pritisnjene poteze (vsak prst svojo; miška brez pritiska je brez pike)
+    g.globalAlpha = 1;
+    g.fillStyle = barva;
+    for (const k of aktivni.values()) {
+      const z = zadnja.get(k);
+      if (!z) continue;
       g.beginPath();
-      g.arc(zadnja.x, zadnja.y, 7, 0, Math.PI * 2);
+      g.arc(z.x, z.y, 7, 0, Math.PI * 2);
       g.fill();
     }
     g.globalAlpha = 1;
@@ -103,7 +117,6 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
   }
   // vsak prst ali pisalo svoja poteza (dlan ob pisalu ne prekine sledi); dotiki prstov se med pisalom ne štejejo
   const aktivni = new Map(); // pointerId → številka poteze
-  let kazem = false;
   let poteza = 0;
   let pisalo = 0;
   const tocka = (e, k) => {
@@ -117,7 +130,6 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
     if (e.pointerType === "pen") pisalo++;
     cv.setPointerCapture?.(e.pointerId);
     aktivni.set(e.pointerId, ++poteza);
-    kazem = true;
     tocka(e, poteza);
   });
   let miska = 0;
@@ -133,7 +145,6 @@ export function zacniPredstavitev(koren, { pogon, n, t, icon, esc, obKoncu = () 
       if (d === "pointerleave" && e.pointerType !== "mouse") return;
       if (aktivni.delete(e.pointerId) && e.pointerType === "pen") pisalo = Math.max(0, pisalo - 1);
       if (e.pointerType === "mouse") miska = 0;
-      kazem = aktivni.size > 0;
     });
   // brez pomika strani in povečave s prsti med predstavitvijo
   cv.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });

@@ -137,6 +137,7 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-format-ikona { box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 2px; background: var(--zv-papir, #fffefb); }
 .zv-format:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
 .zv-format-opomba { grid-column: 1 / -1; }
+.zv-format-opis { display: block; font-size: 0.8em; line-height: 1.2; }
 
 /* --- urejevalnik --- */
 .zv-urejevalnik { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -172,19 +173,24 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-slog { display: flex; gap: 6px; }
 .zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: none; gap: 3px; flex-direction: column; }
 .zv-slog-gumb .zv-crta { width: 18px; }
-/* pripomočki pod enim gumbom do 1023 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
-   povečavo, funkcija 17, so štirje in vrstica pri 800–1023 px, iPad pokonci, ne gre več v zaslon: pri 900 px 918 px) */
-@media (max-width: 1023px) {
+/* pripomočki pod enim gumbom do 1099 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
+   povečavo, funkcija 17, so štirje in vrstica pri 800–1023 px, iPad pokonci, ne gre več v zaslon: pri 900 px 918 px;
+   s plastjo svinčnika, ideja 49, in gumbom nastavitev zvezka je pri 1024 px, iPad ležeče, 1056 px) */
+@media (max-width: 1099px) {
+  /* okence pripomočkov se odpre pod vrstico orodij (ne pod celim urejevalnikom, kjer bi bilo pod zaslonom) */
+  .zv-orodja { position: relative; overflow: visible; }
   .zv-gumb.zv-prip-gumb { display: inline-flex; }
   .zv-prip {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
+    /* sedem pripomočkov (ideja 49) na telefonu v dveh vrsticah, levi rob ostane v zaslonu (desni je 56 px od roba) */
+    flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 72px); box-sizing: border-box;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
   }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
-/* 800–1023 px: okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
-@media (min-width: 800px) and (max-width: 1023px) {
+/* 800–1099 px: okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
+@media (min-width: 800px) and (max-width: 1099px) {
   .zv-orodja { position: relative; overflow: visible; }
 }
 /* 800–899 px (iPad pokonci): z gumbom »Paleta« (funkcija 7) gre vrstica v zaslon le z ožjimi presledki med skupinami */
@@ -521,12 +527,17 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-tisk-stran[data-format="a5l"] .zv-tisk-list { width: 800px; height: 560px; }
 .zv-tisk-stran[data-format="siroka"] { page: zvezek-a4l; width: 252mm; height: 157.5mm; }
 .zv-tisk-stran[data-format="siroka"] .zv-tisk-list { width: 1280px; height: 800px; transform: scale(0.74409); }
+/* tabla (ideja 44): 3200 × 2400 pomanjšana na A4 ležeče (240 × 180 mm) */
+.zv-tisk-stran[data-format="tabla"] { page: zvezek-a4l; width: 240mm; height: 180mm; }
+.zv-tisk-stran[data-format="tabla"] .zv-tisk-list { width: 3200px; height: 2400px; transform: scale(0.283465); }
 /* brskalnik brez listov z imenom (Safari: lastnost page ne deluje, vsi listi so A4 pokončno): ležeča in široka stran
    pomanjšani na širino 180 mm, da nič ni odrezano (tisk.js natisni doda razred) */
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="a4l"] { width: 180mm; height: 128.57mm; }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="a4l"] .zv-tisk-list { transform: scale(0.60742); }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="siroka"] { width: 180mm; height: 112.5mm; }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="siroka"] .zv-tisk-list { transform: scale(0.53149); }
+.zv-tisk-brez-listov .zv-tisk-stran[data-format="tabla"] { width: 180mm; height: 135mm; }
+.zv-tisk-brez-listov .zv-tisk-stran[data-format="tabla"] .zv-tisk-list { transform: scale(0.212598); }
 .zv-tisk .zv-predmet { --zv-evklid: #1E7F4F; }
 .zv-tisk :is(.zv-n-gumb, .zv-drsniki) { display: none; }
 @media print {

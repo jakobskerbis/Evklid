@@ -255,3 +255,157 @@ test("paket vaj: po 429 6 ur ne vpraša znova; clearProfile pobriše oznako", as
   if (nav) Object.defineProperty(globalThis, "navigator", nav);
   else delete globalThis.navigator;
 });
+
+// AUDIT-229: menjava poti med prenosom paketa. Prenos MAT-OS-8 se začne in čaka, medtem se prenese in shrani FIZ-OS-8;
+// pozni odgovor prvega prenosa ne sme prepisati novejšega paketa (prej je ostal le MAT, naloge FIZ so izginile).
+// Drug profil ni prizadet, zaporedni prenosi delajo kot prej.
+test("AUDIT-229: pozni odgovor starejšega prenosa paketa ne prepiše novejšega shranjenega paketa", async () => {
+  ls.clear();
+  const nav = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", { configurable: true, get: () => ({ onLine: true }) });
+  const held = new Map();
+  const pack = (p) => ({ path: p, created: new Date().toISOString(), view: {}, topics: {}, tasks: { [p]: [{ seed: 1 }] } });
+  const holdKeys = new Set(["5:MAT-OS-8", "6:MAT-OS-9"]);
+  // Pot v URL-ju: zahteve za poti v holdKeys čakajo, dokler jih test ne sprosti.
+  const api = (url) => {
+    const p = decodeURIComponent(/path=([^&]+)/.exec(url)[1]);
+    const sid = /students\/(\d+)\//.exec(url)[1];
+    const key = `${sid}:${p}`;
+    if (!holdKeys.has(key)) return Promise.resolve(pack(p));
+    return new Promise((resolve) => held.set(key, () => resolve(pack(p))));
+  };
+  const stored = (sid) => JSON.parse(ls.getItem(`evklid.offline.pack.${sid}`))?.path ?? null;
+  try {
+    const a = off.refreshPack(api, 5, "MAT-OS-8"); // zadržan
+    const c = off.refreshPack(api, 6, "MAT-OS-9"); // drug profil, zadržan
+    const b = await off.refreshPack(api, 5, "FIZ-OS-8"); // novejši, shranjen
+    assert.equal(b.path, "FIZ-OS-8");
+    assert.equal(stored(5), "FIZ-OS-8");
+    held.get("5:MAT-OS-8")();
+    held.get("6:MAT-OS-9")();
+    await a;
+    await c;
+    assert.equal(stored(5), "FIZ-OS-8", "novejši paket FIZ ostane");
+    assert.equal(stored(6), "MAT-OS-9", "drug profil dobi svoj paket");
+    // Zaporedni prenos (nova pot po končanem prenosu) se shrani kot prej.
+    holdKeys.clear();
+    assert.equal((await off.refreshPack(api, 5, "MAT-OS-8")).path, "MAT-OS-8");
+    assert.equal(stored(5), "MAT-OS-8");
+    // Nazaj na prejšnjo pot: MAT → FIZ → MAT, vmesni FIZ se shrani, drugi MAT pade, nato pride prvi MAT: ostane MAT
+    // (profil je na MAT), ne FIZ.
+    ls.clear();
+    holdKeys.add("5:MAT-OS-8");
+    const m1 = off.refreshPack(api, 5, "MAT-OS-8");
+    await off.refreshPack(api, 5, "FIZ-OS-8");
+    holdKeys.delete("5:MAT-OS-8");
+    const failing = () => Promise.reject(Object.assign(new Error("x"), { status: 500 }));
+    await off.refreshPack(failing, 5, "MAT-OS-8");
+    held.get("5:MAT-OS-8")();
+    await m1;
+    assert.equal(stored(5), "MAT-OS-8", "zadnja zahtevana pot je MAT");
+    // Svež paket MAT, zadržan prenos FIZ, vrnitev na MAT (brez nove zahteve): pozni FIZ ne prepiše MAT.
+    holdKeys.add("5:FIZ-OS-8");
+    const f1 = off.refreshPack(api, 5, "FIZ-OS-8");
+    assert.equal((await off.refreshPack(api, 5, "MAT-OS-8")).path, "MAT-OS-8");
+    held.get("5:FIZ-OS-8")();
+    await f1;
+    assert.equal(stored(5), "MAT-OS-8", "vrnitev na sveži paket MAT");
+  } finally {
+    if (nav) Object.defineProperty(globalThis, "navigator", nav);
+    else delete globalThis.navigator;
+  }
+});
+
+// AUDIT-229 (ponovni pregled 18. 12. 2026): odgovore zahtev sprošča test v izbranem vrstnem redu.
+const zadrzanApi = () => {
+  const calls = [];
+  let n = 0;
+  const api = (url) => {
+    const p = decodeURIComponent(/path=([^&]+)/.exec(url)[1]);
+    const tag = ++n;
+    return new Promise((resolve, reject) => {
+      calls.push({ tag, ok: () => resolve({ path: p, tag, created: new Date().toISOString(), view: {}, topics: {}, tasks: { [p]: [{ seed: tag }] } }), fail: (status) => reject(Object.assign(new Error("x"), { status })) });
+    });
+  };
+  return { api, calls };
+};
+const naSpletu = async (fn) => {
+  const nav = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", { configurable: true, get: () => ({ onLine: true }) });
+  try {
+    await fn();
+  } finally {
+    if (nav) Object.defineProperty(globalThis, "navigator", nav);
+    else delete globalThis.navigator;
+  }
+};
+const shranjen = (sid) => JSON.parse(ls.getItem(`evklid.offline.pack.${sid}`));
+
+test("AUDIT-229: starejši odgovor iste poti ne prepiše novejšega (obrnjen vrstni red odgovorov)", () =>
+  naSpletu(async () => {
+    ls.clear();
+    // Dve prisilni zahtevi za isto pot; druga odgovori prva, prva zadnja.
+    const { api, calls } = zadrzanApi();
+    const a = off.refreshPack(api, 11, "MAT-OS-8", { force: true });
+    const b = off.refreshPack(api, 11, "MAT-OS-8", { force: true });
+    calls[1].ok();
+    assert.equal((await b).tag, 2);
+    calls[0].ok();
+    await a;
+    assert.equal(shranjen(11).tag, 2, "ostane odgovor novejše zahteve");
+    // Enako brez force: profil še nima paketa, pot se izriše dvakrat zapored.
+    ls.clear();
+    const z = zadrzanApi();
+    const c = off.refreshPack(z.api, 11, "MAT-OS-8");
+    const d = off.refreshPack(z.api, 11, "MAT-OS-8");
+    z.calls[1].ok();
+    await d;
+    z.calls[0].ok();
+    await c;
+    assert.equal(shranjen(11).tag, 2, "ostane odgovor novejše zahteve (brez force)");
+  }));
+
+test("AUDIT-229: izbris profila ali odjava med prenosom paketa ne ustvari znova podatkov profila", () =>
+  naSpletu(async () => {
+    ls.clear();
+    const { api, calls } = zadrzanApi();
+    const a = off.refreshPack(api, 12, "MAT-OS-8");
+    off.clearProfile(12);
+    calls[0].ok();
+    await a;
+    assert.equal(ls.getItem("evklid.offline.pack.12"), null, "paket izbrisanega profila");
+    // Pozni 429 izbrisanega profila ne zapiše oznake omejitve.
+    const b = off.refreshPack(api, 13, "MAT-OS-8");
+    off.clearProfile(13);
+    calls[1].fail(429);
+    await b;
+    assert.equal(ls.getItem("evklid.offline.limit.13"), null, "oznaka 429 izbrisanega profila");
+    // Odjava (clearPrivate) med prenosom: paket se ne zapiše po brisanju.
+    const c = off.refreshPack(api, 14, "MAT-OS-8");
+    await off.clearPrivate();
+    calls[2].ok();
+    await c;
+    assert.equal(ls.getItem("evklid.offline.pack.14"), null, "paket po odjavi");
+    // Profil, ki ni izbrisan, dobi paket kot prej.
+    const d = off.refreshPack(api, 15, "MAT-OS-8");
+    calls[3].ok();
+    assert.equal((await d).path, "MAT-OS-8");
+    assert.equal(shranjen(15).path, "MAT-OS-8");
+    // Ponovna zahteva istega profila po odjavi ali izbrisu: prenos, začet pred brisanjem, še vedno ne zapiše ničesar.
+    const e = off.refreshPack(api, 16, "MAT-OS-8");
+    await off.clearPrivate();
+    const f = off.refreshPack(api, 16, "MAT-OS-8");
+    calls[4].ok();
+    await e;
+    assert.equal(ls.getItem("evklid.offline.pack.16"), null, "paket zahteve pred odjavo");
+    calls[5].ok();
+    assert.equal((await f).path, "MAT-OS-8", "nova zahteva po ponovni prijavi");
+    const g = off.refreshPack(api, 17, "MAT-OS-8");
+    off.clearProfile(17);
+    const h = off.refreshPack(api, 17, "FIZ-OS-8");
+    calls[6].fail(429);
+    await g;
+    assert.equal(ls.getItem("evklid.offline.limit.17"), null, "oznaka 429 zahteve pred izbrisom");
+    calls[7].ok();
+    await h;
+  }));

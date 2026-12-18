@@ -483,7 +483,7 @@ export function createCalculator(root, opts) {
     if (/e/.test(s)) s = s.replace(/e([+-]?)(\d+)/, (m, sg, d) => `·10^(${sg === "-" ? "-" : ""}${d})`);
     return comma() ? s.replace(".", ",") : s;
   };
-  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg)(?![a-z])/;
+  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg|arcctg)(?![a-z])/;
   function fromSci(names) {
     const sh = (names?.length && opts.shared?.()) || null;
     if (!sh || state.zapis !== 3) return [];
@@ -1377,7 +1377,7 @@ export function createCalculator(root, opts) {
         const used = new Set(state.items.map((x) => /^\s*([a-wz])\s*=/.exec(x.text || "")?.[1]));
         const name = "abcdkmnpqsuvw".split("").find((c) => !used.has(c)) || "a";
         // izid iz drugega zavihka (skupna zgodovina): drsnik z vrednostjo izida
-        insertAfter(idx, { text: `${name} = ${kind === "recent" ? b.dataset.v : 1}` });
+        insertAfter(idx, { text: `${name} = ${kind === "recent" ? b.dataset.v.replace(/E(-?\d+)$/, "·10^($1)") : 1}` }); // MAT-12: ne »2E-5« (E je lahko drsnik)
       }
       if (kind === "table") {
         const n = state.items.filter((x) => x.type === "table").length + 1;
