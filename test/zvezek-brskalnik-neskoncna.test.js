@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import SL from "../public/zvezek/sl.js";
-import { izZapisa, polmer } from "../public/zvezek/poteza.js";
+import { izZapisa, vZapis, polmer } from "../public/zvezek/poteza.js";
 import { chromium, opts, A, withServer, odpri, naJaz, poteza, crta, poteze, streznik, pripomocek, dotikPrstov } from "./zvezek-pomoc-brskalnik.js";
 
 test.after(() => chromium?.close());
@@ -285,6 +285,80 @@ test("neskončna tabla, korak 4: poteza ob robu poveča obseg za širino A4, pog
       await potezaNaTabli(p, crta([15800, 0], [15960, 20]), { id: 54 });
       await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "1");
       assert.deepEqual(await obseg(z2.id, 1), najvec);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("neskončna tabla, pregled: obnova različice z drugim obsegom ne premakne pogleda; Prilepi brez mesta daleč od izvirnika na sredino pogleda", opts, async () => {
+  await withServer(async ({ base, signup, store }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Različice", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob0 = [0, 0, 3200, 2400], ob1 = [-1600, -800, 3200, 2400];
+    const zapis = (ob) => ({ v: 1, ob, poteze: [vZapis({ o: "pero", b: "modra", d: 0, pts: crta([200, 200], [400, 210]).map(([x, y]) => [x, y, 0.5]) }, ob)], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 });
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: zapis(ob0), razlicica: s0.razlicica } })).status, 200);
+    // različica z začetnim obsegom (strežnik jo shrani šele po 15 minutah: vstavljena neposredno)
+    const vrsta = store.db.prepare("SELECT * FROM zvezek_strani WHERE id = ?").get(s0.id);
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: zapis(ob1), razlicica: vrsta.razlicica } })).status, 200);
+    store.db.prepare("INSERT INTO zvezek_razlicice (stran_id, student_id, razlicica, vsebina, velikost, created_at) VALUES (?, ?, ?, ?, ?, datetime('now', '-50 minutes'))").run(vrsta.id, vrsta.student_id, vrsta.razlicica, vrsta.vsebina, vrsta.velikost);
+    const rid = (await a.c(`${pot}/${z.id}/strani/${s0.id}/razlicice`)).body.razlicice.find((r) => r.razlicica === vrsta.razlicica).id;
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const naZaslonu = async ([x, y]) => {
+      const [[kx, ky, ks], [ix, iy]] = [await kameraTable(p), await izhodisceTable(p)];
+      return [(x + ix - kx) * ks, (y + iy - ky) * ks];
+    };
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.deepEqual(await izhodisceTable(p), [1600, 800]);
+      // sredina pogleda pri (300, 200) strani
+      await premakniPogled(p, -500, -600);
+      assert.ok((await crniloPri(p, 300, 205)) < 140, "črnilo pred obnovo");
+      // možnosti strani skočijo na vrh obsega; pogled nato nazaj dol, da je v obeh obsegih (omeji ga ne premakne)
+      await p.locator('.zv-slicica[data-i="0"]').dispatchEvent("contextmenu");
+      await p.locator(".zv-moznosti-okence").waitFor();
+      await premakniPogled(p, 0, 700);
+      const zaslon0 = await naZaslonu([300, 205]);
+      await p.locator('.zv-moznosti-okence [data-akcija="razlicice"]').click();
+      await p.locator(`.zv-razlicice-okence input[name=v][value="${rid}"]`).check();
+      await p.locator('.zv-razlicice-okence button[value="ok"]').click();
+      await p.waitForFunction(() => document.querySelector(".zv-oder").dataset.izhodisce === "0,0", null, { timeout: 10000 });
+      // izhodišče se je premaknilo za (−1600, −800), pogled ostane na istem mestu strani
+      const zaslon1 = await naZaslonu([300, 205]);
+      assert.ok(Math.abs(zaslon1[0] - zaslon0[0]) < 0.5 && Math.abs(zaslon1[1] - zaslon0[1]) < 0.5, `pogled ${zaslon0} → ${zaslon1}`);
+      if (zaslon1[1] > 20 && zaslon1[1] < 1100) assert.ok((await crniloPri(p, 300, 205)) < 140, "črnilo po obnovi na istem mestu zaslona");
+      assert.deepEqual((await streznik(p, a.sid, z.id)).strani[0].vsebina.ob, ob0);
+      // Prilepi brez mesta (Ctrl+V): izvirnik je daleč zunaj pogleda, zato gre na sredino pogleda, tabla ne zraste
+      await p.locator('[data-orodje="laso"]').click();
+      await potezaNaTabli(p, [[160, 160], [440, 160], [440, 260], [160, 260], [160, 162]], { id: 61 });
+      await p.locator(".zv-izbor-okence").waitFor();
+      await p.keyboard.press("Control+c");
+      await p.locator("#toast", { hasText: SL["zv.sel.copied"] }).waitFor();
+      await premakniPogled(p, 2200, 1500);
+      const sredina = await p.evaluate(() => {
+        const o = document.querySelector(".zv-oder"), r = o.getBoundingClientRect();
+        const [kx, ky, ks] = o.dataset.kamera.split(",").map(Number), [ix, iy] = o.dataset.izhodisce.split(",").map(Number);
+        return [kx + r.width / 2 / ks - ix, ky + r.height / 2 / ks - iy];
+      });
+      await p.keyboard.press("Control+v");
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "2");
+      const sv = (await streznik(p, a.sid, z.id)).strani[0].vsebina;
+      const t = izZapisa(sv.poteze[1]).pts, xs = t.map((q) => q[0]), ys = t.map((q) => q[1]);
+      const c = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
+      assert.ok(Math.abs(c[0] - sredina[0]) < 8 && Math.abs(c[1] - sredina[1]) < 8, `prilepljeno ${c}, sredina ${sredina}`);
+      assert.deepEqual(sv.ob, ob0);
+      // izvirnik v pogledu: kot doslej 20 točk ob izvirniku
+      await premakniPogled(p, -2200, -1500);
+      await p.keyboard.press("Control+v");
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "3");
+      const t2 = izZapisa((await streznik(p, a.sid, z.id)).strani[0].vsebina.poteze[2]).pts;
+      assert.ok(Math.abs(t2[0][0] - 220) < 2 && Math.abs(t2[0][1] - 220) < 2, `ob izvirniku ${t2[0]}`);
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

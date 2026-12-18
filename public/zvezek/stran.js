@@ -141,12 +141,17 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
   // Po dodani, odstranjeni ali zamenjani strani (strani so se že spremenile): ko se spremeni najširša stran, se vse
   // strani premaknejo za pol razlike; pogled in pripomočki (ravnilo, šestilo, kotomer) gredo z njimi, prileganje
   // širini se preračuna, lastna povečava učenca ostane.
-  function poSpremembiStrani(w0) {
+  // sidro [t, x, y]: izhodišče strani t (ox, oy) pred spremembo; pogled gre za razliko izhodišča (zamenjana neskončna
+  // tabla z drugim obsegom: obnova različice, spor), da ostane na istem mestu strani. Na navadni strani je razlika
+  // enaka pol razlike najširše strani.
+  function poSpremembiStrani(w0, sidro = null) {
     pozabiRazpored();
-    const d = (sirinaVseh() - w0) / 2;
-    if (!d) return false;
-    kam.x += d;
-    for (const o of [ravnilo, sestilo, kotomer]) if (o) o.x += d;
+    let dx = (sirinaVseh() - w0) / 2, dy = 0;
+    if (sidro) [dx, dy] = [ox(sidro[0]) - sidro[1], oy(sidro[0]) - sidro[2]];
+    if (!dx && !dy) return false;
+    kam.x += dx;
+    kam.y += dy;
+    for (const o of [ravnilo, sestilo, kotomer]) if (o) (o.x += dx, o.y += dy);
     const s0 = kam.s, prilegan = Math.abs(s0 - prilegaj) <= prilegaj * 0.01;
     const sredina = vSvet(vw / 2, vh / 2);
     velikost();
@@ -1126,9 +1131,12 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
       const st = strani[i];
       for (const seznam of [zgodovina, naprej]) for (let k = seznam.length - 1; k >= 0; k--) if (seznam[k].stran === st) seznam.splice(k, 1);
       const w0 = sirinaVseh();
+      // neskončna tabla (stara ali nova): pogled ostane na istem mestu tekoče strani, tudi ko ima zamenjana drug obseg
+      const t = Math.max(0, Math.min(strani.length - 1, tekoca));
+      const sidro = jeNeskoncna(st) || jeNeskoncna(stran) ? [t, ox(t), oy(t)] : null;
       strani[i] = stran;
       obZgodovini();
-      if (!poSpremembiStrani(w0)) narisi();
+      if (!poSpremembiStrani(w0, sidro)) narisi();
     },
     // Živi predmeti: dodaj, zamenjaj (urejen prepis), odstrani; vse gre v zgodovino (Razveljavi in Ponovi).
     get samoPisalo() {
@@ -1402,9 +1410,16 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     imaOdlozisce,
     steviloOdlozisca: () => odlozisce?.poteze.length || 0,
     // Prilepi na stran i: na (x, y) (levi zgornji kot) ali zamaknjeno ob izvirniku. Vrne false, ko ni kaj prilepiti.
+    // Neskončna tabla: privzeto mesto (20 točk ob izvirniku) je lahko daleč zunaj pogleda (tabla bi zrasla tja); ko ni
+    // celo v pogledu, se prilepi na sredino pogleda.
     prilepi(i, x = null, y = null) {
       if (!odlozisce?.poteze.length || !strani[i]) return false;
-      const v = mestoLepljenja(odlozisce.okvir, x, y, mejePremika(i));
+      const b = odlozisce.okvir;
+      if (x == null && jeNeskoncna(strani[i])) {
+        const [ax, ay] = vSvet(0, 0), [bx, by] = vSvet(vw, vh), X = ox(i), Y = oy(i);
+        if (b.x0 + 20 < ax - X || b.y0 + 20 < ay - Y || b.x1 + 20 > bx - X || b.y1 + 20 > by - Y) [x, y] = [(ax + bx) / 2 - X - b.w / 2, (ay + by) / 2 - Y - b.h / 2];
+      }
+      const v = mestoLepljenja(b, x, y, mejePremika(i));
       return dodajIzbor(i, premakni(odlozisce.poteze, v));
     },
     razveljavi,

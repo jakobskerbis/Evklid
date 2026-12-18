@@ -191,3 +191,48 @@ test("korak 4: premik in lepljenje izbora na neskončni tabli do ±OB_MAX (X0, Y
   const naStran = mestoLepljenja(neg);
   assert.deepEqual([neg.x0 + naStran.dx, neg.y0 + naStran.dy], [20, 20], "stran: kot prej");
 });
+
+// Platno, ki le šteje črte (moveTo) in pravokotnike; drugo ne naredi nič.
+const stetjePlatna = () => {
+  const n = { crte: 0, polja: 0 };
+  const c = new Proxy({}, { get: (_, k) => (k === "n" ? n : k === "moveTo" ? () => n.crte++ : k === "fillRect" ? () => n.polja++ : () => {}), set: () => true });
+  return c;
+};
+
+test("pregled: sličica neskončne table brez okna ne riše pregostih vrstic (črte manj kot 4 točke narazen), stran kot prej", async () => {
+  const { risiPapir } = await import("../public/zvezek/stran.js");
+  const { CRTE } = await import("../public/zvezek/oblike.js");
+  // tabla 32000 × 32000 na sličici 72 točk (dpr 2): vrstice bi bile 0,14 točke narazen, nobena se ne nariše
+  const ob = [-OB_MAX, -OB_MAX, OB_MAX, OB_MAX];
+  let c = stetjePlatna();
+  risiPapir(c, "crte", (ob[2] - ob[0]) / 72 / 2, null, [3200, 2400], ob);
+  assert.equal(c.n.crte, 0);
+  assert.equal(c.n.polja, 1, "papir");
+  // dovolj velika sličica (vrstice vsaj 4 točke narazen): vse vrstice obsega
+  c = stetjePlatna();
+  risiPapir(c, "crte", CRTE / 4, null, [3200, 2400], [0, 0, 3200, 2400]);
+  assert.equal(c.n.crte, 2400 / CRTE + 1);
+  // navadna stran brez okna: kot doslej vse vrstice, tudi pregoste
+  c = stetjePlatna();
+  risiPapir(c, "crte", 20, null, [800, 1120]);
+  assert.ok(c.n.crte >= Math.floor(1120 / CRTE) - 2, String(c.n.crte));
+  // karo na tabli brez okna: mreža pod 3 točke se že doslej ne riše
+  c = stetjePlatna();
+  risiPapir(c, "karo", (ob[2] - ob[0]) / 72 / 2, null, [3200, 2400], ob);
+  assert.equal(c.n.crte, 0);
+});
+
+test("pregled: značka oznake na neskončni tabli tudi pri negativnih koordinatah (v obsegu), stran kot prej", async () => {
+  const { mestoOznake } = await import("../public/zvezek/oznake.js");
+  const ok = { x0: -1500, y0: -700, x1: -1300, y1: -620 };
+  const m = mestoOznake(ok, { w: 100, obseg: [-1600, -800, 3200, 2400] });
+  assert.deepEqual([m.x, m.y], [-1500, -700 - 10 - 3]);
+  assert.deepEqual(m.ob, [-1500, -700, -1300, -620]);
+  // ob levem robu obsega: ne čez rob
+  const ob2 = mestoOznake({ x0: -1640, y0: -700, x1: -1500, y1: -620 }, { w: 100, obseg: [-1600, -800, 3200, 2400] });
+  assert.ok(ob2.x >= -1598, JSON.stringify(ob2));
+  // navadna stran (sirina, visina): kot doslej od x = 2
+  const s = mestoOznake({ x0: -20, y0: 300, x1: 200, y1: 360 }, { w: 100, sirina: 800, visina: 1120 });
+  assert.deepEqual([s.x, s.y], [2, 300 - 13]);
+  assert.deepEqual(mestoOznake({ x0: -20, y0: 300, x1: 200, y1: 360 }, { w: 100, obseg: [0, 0, 800, 1120] }), s);
+});

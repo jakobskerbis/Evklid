@@ -214,8 +214,9 @@ export function risiPapir(c, predloga, lw, okno = null, [W, H] = FORMATI.a4, ob 
     for (let x = Math.ceil(x0 / KARO) * KARO; x <= x1; x += KARO)
       for (let y = Math.ceil(y0 / KARO) * KARO; y <= y1; y += KARO) c.fillRect(px(x) - zamik - levo, py(y) - zamik - levo, s, s);
   }
-  // črte na zaslonu: pregoste (manj kot 4 slikovne točke narazen) od daleč niso več črte, ampak modra ploskev
-  if (predloga === "crte" && (!okno.px || CRTE / lw >= 4)) {
+  // črte na zaslonu: pregoste (manj kot 4 slikovne točke narazen) od daleč niso več črte, ampak modra ploskev; enako
+  // na neskončni tabli brez okna (sličica: obseg ima lahko več kot 1000 vrstic)
+  if (predloga === "crte" && ((!okno.px && !nesk) || CRTE / lw >= 4)) {
     c.strokeStyle = epapir ? "rgba(0, 0, 0, 0.5)" : modra(0.38);
     c.beginPath();
     // neskončna tabla brez zgornjega roba (tabla raste tudi navzgor)

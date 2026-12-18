@@ -1029,7 +1029,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (stran.predmeti.some((p) => p.vrsta === "oznaka" && p.vnos === oz && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.tag.already", { ime: imeOznake(oz, t) }));
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     // značka na prosto mesto ob izboru (ne čez zapis nad njim ali čez druge značke)
-    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran), sirina: mereStrani(stran)[0], visina: mereStrani(stran)[1] });
+    const mesto = mestoOznake(iz.okvir, { w: sirinaOznake(oz), ovire: ovireNaStrani(stran), obseg: obseg(stran) });
     pogon.dodajPredmet(iz.i, { vrsta: "oznaka", id: noviId(), vnos: oz, c: comma ? 1 : 0, ...mesto });
     D.toast(t("zv.tag.done", { ime: imeOznake(oz, t) }));
   }
@@ -1091,7 +1091,7 @@ async function odpriZvezek(zid, { stran: naStran = null, pola = null, hitri = nu
     if (stran.predmeti.some((p) => p.vrsta === "povezava" && p.cilj === izbran.cilj && p.ob?.every((v, k) => Math.abs(v - ob[k]) < 12))) return D.toast(t("zv.link.already"));
     if (stran.predmeti.length >= MAX_PREDMETOV) return D.toast(t("zv.err.predmeti"));
     const p = { vrsta: "povezava", id: noviId(), vnos: izbran.ime.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, MAX_VNOS) || "→", c: comma ? 1 : 0, cilj: izbran.cilj };
-    const mesto = mestoOznake(iz.okvir, { w: Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), ovire: ovireNaStrani(stran), sirina: mereStrani(stran)[0], visina: mereStrani(stran)[1] });
+    const mesto = mestoOznake(iz.okvir, { w: Math.min(MAX_W_POVEZAVE, sirinaBesedila(imePovezave(p, strani, { t }))), ovire: ovireNaStrani(stran), obseg: obseg(stran) });
     pogon.dodajPredmet(i, { ...p, ...mesto });
     D.toast(t("zv.link.done"));
   }
