@@ -47,3 +47,32 @@ test("AUDIT-230: raven 1, seme 287 pove približek in še vedno pričakuje pribl
   assert.ok(Math.abs(t.answer.value - 7110.19) < 0.05, `pričakovano ≈ 7110 V/m, dobljeno ${t.answer.value}`);
   assert.doesNotMatch(t.solution, /je polje homogeno\./, "rešitev ne trdi, da je polje končne plošče točno homogeno");
 });
+
+test("AUDIT-230: namigi, rešitve in povratne informacije homogenost vežejo na približek neskončne plošče", () => {
+  // Vsaka poved zunaj besedila naloge, ki trdi homogenost ali neodvisnost od razdalje, mora omeniti približek:
+  // pri končni plošči polje z razdaljo pada (seme 287: 7110 V/m v približku, 7001 V/m točno pri 14 mm).
+  const trditev = /homogen|ni odvisn\w* od razdalje|z razdaljo ne slabi|na vsaki razdalji/i;
+  const nizi = (o, out = []) => {
+    if (typeof o === "string") out.push(o);
+    else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (k !== "text") nizi(v, out);
+    return out;
+  };
+  const brez = new Set();
+  let stTrditev = 0;
+  for (const level of [1, 2, 3]) {
+    for (let seed = 0; seed < 600; seed++) {
+      const t = generateTask(TEMA, level, seed, "sl", null, "dod-fiz-ss-polje-prevodniki");
+      for (const s of nizi(t)) {
+        for (const poved of s.split(/(?<=\.)\s+|\n/)) {
+          if (!trditev.test(poved)) continue;
+          stTrditev++;
+          if (!/približ/i.test(poved)) brez.add(`raven ${level}, seme ${seed}: ${poved.trim()}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual([...brez], []);
+  assert.ok(stTrditev > 100, `premalo povedi o homogenosti: ${stTrditev}`);
+  const t = generateTask(TEMA, 1, 287, "sl");
+  assert.match(t.hint, /^V približku neskončne plošče je polje homogeno/);
+});
