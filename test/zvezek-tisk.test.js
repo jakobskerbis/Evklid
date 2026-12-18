@@ -190,3 +190,19 @@ test("okence izvoza: opomba o pomanjšani tabli le, ko bi tabla potrebovala več
   assert.ok(!htmlIzvoza(0, 1, { esc, t, tabla: true }).includes("zv.print.tooMany"));
   assert.ok(!htmlIzvoza(0, 1, { esc, t }).includes("zv.print.tooMany"));
 });
+
+test("pregled tiska table: le trak (na papirju neviden) je kot prazna tabla, v naravni velikosti in pomanjšano; trak ob zapisu ne spremeni listov", async () => {
+  const { listiTable } = await import("../public/zvezek/poteza.js");
+  const { listiZaTisk } = await import("../public/zvezek/tisk.js");
+  const ob = [0, 0, 3200, 2400];
+  const prazna = { format: "neskoncna", ob, predloga: "karo", poteze: [], predmeti: [] };
+  const trak = { o: "trak", b: "trak", d: 1, r: 1, pts: [[100, 100, 0.5], [200, 100, 0.5]] };
+  const pero = { o: "pero", b: "modra", d: 0, pts: [[1500, 1200, 0.5], [1700, 1210, 0.5]] };
+  const sTrakom = { ...prazna, poteze: [trak] };
+  for (const nacin of ["listi", "en"]) {
+    assert.deepEqual(listiZaTisk(sTrakom, nacin), listiZaTisk(prazna, nacin), `le trak, ${nacin}`);
+    assert.equal(listiZaTisk(sTrakom, nacin).length, 1, nacin);
+    assert.deepEqual(listiZaTisk({ ...prazna, poteze: [pero, trak] }, nacin), listiZaTisk({ ...prazna, poteze: [pero] }, nacin), `zapis s trakom, ${nacin}`);
+  }
+  assert.deepEqual(listiTable(sTrakom), [[0, 0, 1120, 800]]);
+});

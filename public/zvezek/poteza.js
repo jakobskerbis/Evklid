@@ -99,8 +99,10 @@ export function obmocjeCrnila(st, { rob = 40, min = [800, 600], okv = undefined 
 // Tisk neskončne table v naravni velikosti (načrt, priloga F, način B): mreža listov LIST (A4 ležeče, točke strani) od
 // levega zgornjega kota okvirja črnila; listi brez potez in predmetov se izpustijo (poteza označi liste, ki jih sekajo
 // njeni odseki, ne vseh v svojem okvirju: diagonala čez veliko tablo ni tisoč listov). Vrne [[x0, y0, x1, y1] …] po
-// vrsticah; brez črnila en prazen list v levem zgornjem kotu obsega.
+// vrsticah; brez črnila (trak se ne natisne, zato ne šteje) en prazen list v levem zgornjem kotu obsega.
 export const LIST = Object.freeze([1120, 800]);
+// Stran brez trakov (funkcija 3: trak je le na zaslonu, na papirju ga ni): tisk in okvir zanj.
+export const brezTraku = (st) => ({ ...st, poteze: (st.poteze || []).filter((s) => s.o !== "trak") });
 // Ovojno število sklenjene lomljenke pts okoli točke (x, y) ni nič: točka je v zapolnjenem liku (pravilo nonzero).
 function ovojno(pts, x, y) {
   let w = 0;
@@ -114,6 +116,7 @@ function ovojno(pts, x, y) {
 }
 export function listiTable(st, { rob = 20 } = {}) {
   const [LW, LH] = LIST;
+  st = brezTraku(st);
   const ob = obseg(st), b = okvirCrnila(st);
   if (!b) return [[ob[0], ob[1], ob[0] + LW, ob[1] + LH]];
   const gx = Math.floor((b[0] - rob) / KARO) * KARO, gy = Math.floor((b[1] - rob) / KARO) * KARO;
@@ -160,7 +163,7 @@ export function listiTable(st, { rob = 20 } = {}) {
           if (!poln.has(j * nx + k) && ovojno(pts, gx + (k + 0.5) * LW, gy + (j + 0.5) * LH)) poln.add(j * nx + k);
     }
   };
-  for (const s of st.poteze || []) if (s.pts?.length && s.o !== "trak") oznaciPotezo(s);
+  for (const s of st.poteze) if (s.pts?.length) oznaciPotezo(s);
   for (const p of st.predmeti || []) oznaci(okvirPredmeta(p));
   return [...poln].sort((a, c) => a - c).map((n) => [gx + (n % nx) * LW, gy + Math.floor(n / nx) * LH, gx + ((n % nx) + 1) * LW, gy + (Math.floor(n / nx) + 1) * LH]);
 }
@@ -177,7 +180,7 @@ export const ROKOPIS_MERILO = 0.5;
 export const ROKOPIS_MIN = Object.freeze([400, 300]);
 export function izreziRokopisa(st, { najvec = NAJVEC_IZREZOV, rob = 20, min = ROKOPIS_MIN } = {}) {
   if (!jeNeskoncna(st)) return [obseg(st)];
-  const b = okvirCrnila({ ...st, poteze: (st.poteze || []).filter((s) => s.o !== "trak"), predmeti: [] });
+  const b = okvirCrnila({ ...brezTraku(st), predmeti: [] });
   if (!b) return [obseg(st)];
   const ob = obseg(st);
   let [x0, y0, x1, y1] = [Math.max(ob[0], b[0] - rob), Math.max(ob[1], b[1] - rob), Math.min(ob[2], b[2] + rob), Math.min(ob[3], b[3] + rob)];

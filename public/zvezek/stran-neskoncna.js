@@ -73,8 +73,16 @@ export function ustvariRazpored(ur) {
     return Math.max(0, ...r.w.filter((w, i) => !veliki(ur.strani[i]))) || FORMATI.a4[0];
   };
   // najmanjša povečava: pol prileganja, a vsaj toliko, da se vidi vsa najširša stran (cela tabla); na neskončni tabli
-  // vsaj 0,1 (cel velik obseg bi bil le še pika; načrt, priloga C)
+  // vsaj 0,1 (cel velik obseg bi bil le še pika; načrt, priloga C). Izjema je pregled »Pokaži celo tablo« (pokaziCelo):
+  // tabla, ki pri 0,1 ne gre na zaslon (ozek telefon), se pokaže cela s povečavo pregled; meja je tedaj pregled, dokler
+  // se pogled ne poveča čez pregled (naslednja povečava gre v meje urejanja, premik in pisanje pregled ohranita).
+  let pregled = 0;
   const najmanjPovecava = () => {
+    const m = najmanjZaUrejanje();
+    if (pregled && (ur.kam.s > pregled * 1.000001 || pregled >= m)) pregled = 0;
+    return pregled || m;
+  };
+  const najmanjZaUrejanje = () => {
     const r = razpored();
     let m = Math.min(ur.prilegaj * 0.5, (0.95 * ur.vw) / sirinaVseh()), nesk = false;
     for (let i = 0; i < r.n; i++) {
@@ -176,13 +184,14 @@ export function ustvariRazpored(ur) {
     ur.omeji();
     ur.narisiKmalu();
   }
-  // »Pokaži celo tablo« (možnosti strani): ves obseg strani i na sredini zaslona (na veliki neskončni tabli ne manj
-  // kot najmanjša povečava)
+  // »Pokaži celo tablo« (možnosti strani): ves obseg strani i na sredini zaslona, tudi pod najmanjšo povečavo urejanja
+  // (pregled, najmanjPovecava)
   function pokaziCelo(i) {
     if (!ur.strani[i]) return;
     const kam = ur.kam, vw = ur.vw, vh = ur.vh;
     const [X0, Y0, X1, Y1] = ob(i);
-    kam.s = Math.min((0.95 * vw) / (X1 - X0), (0.95 * vh) / (Y1 - Y0));
+    kam.s = Math.min(6, (0.95 * vw) / (X1 - X0), (0.95 * vh) / (Y1 - Y0));
+    pregled = kam.s < najmanjZaUrejanje() ? kam.s : 0;
     omejiPovecavo();
     kam.x = ox(i) + (X0 + X1) / 2 - vw / 2 / kam.s;
     kam.y = oy(i) + (Y0 + Y1) / 2 - vh / 2 / kam.s;

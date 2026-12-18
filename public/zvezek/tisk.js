@@ -3,7 +3,7 @@
 // tisk, kjer učenec izbere tiskalnik ali »Shrani kot PDF«. Stran 800 × 1120 točk zapolni širino lista A4; ležeča stran gre
 // na ležeč list, A5 na A5 (funkcija 30: velikost in lega strani, zvezek.css .zv-tisk-stran[data-format]).
 // Poteze riše enako kot platno (public/zvezek/stran.js potZaPotezo, risiPotezo, risiPapir).
-import { mereStrani, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva, jeNeskoncna, obmocjeCrnila, listiTable, LIST, okvir, okvirPredmeta } from "./poteza.js";
+import { mereStrani, barvaHex, OZN_BARVA, obris, polmer, POLNILO_ALFA, zapolnljiva, jeNeskoncna, obmocjeCrnila, listiTable, brezTraku, LIST, okvir, okvirPredmeta } from "./poteza.js";
 import { KARO, CRTE, delitevX, sredinaX, izhodisce, imaDelitev, crtaDelitve, PREDLOGE_STRANI, delePredloge, napisPredloge } from "./oblike.js";
 import { okvirni } from "./stran.js";
 
@@ -135,7 +135,8 @@ export function listiZaTisk(st, nacin = "listi") {
     const l = listiTable(st);
     if (l.length <= MAX_LISTOV) return l.map((ob) => ({ ob, f: 1 }));
   }
-  const [x0, y0, x1, y1] = obmocjeCrnila(st, { rob: 40, min: [LW, LH] });
+  // trak se ne natisne: le trak je kot prazna tabla (ves obseg), ob zapisu ne razširi lista
+  const [x0, y0, x1, y1] = obmocjeCrnila(brezTraku(st), { rob: 40, min: [LW, LH] });
   // območje v razmerju lista, na sredini (cel okvir črnila na listu)
   const f = Math.min(LW / (x1 - x0), LH / (y1 - y0)), w = LW / f, h = LH / f, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   return [{ ob: [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], f }];

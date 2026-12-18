@@ -917,3 +917,133 @@ test("neskončna tabla: zravnava na črto pri negativnem y; besedilo v pisavi na
     }
   });
 });
+
+// »Pokaži celo tablo« na ozkem zaslonu: tabla, širša od 10-kratnika zaslona (4000 točk na 360 točkah), se pokaže cela
+// v pregledu pod najmanjšo povečavo 0,1; naslednja povečava se vrne v meje urejanja, pisanje deluje. Na 820 kot doslej.
+test("neskončna tabla, pregled: »Pokaži celo tablo« na ozkem zaslonu pokaže oba roba (pod 0,1), nato urejanje v mejah; 820 kot doslej", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Ozka", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    // tabla po eni rasti desno (4000 × 2400), debeli oznaki ob levem in desnem robu
+    const ob = [0, 0, 4000, 2400];
+    const oznaka = (x) => vZapis({ o: "pero", b: "crna", d: 1, w: 40, pts: crta([x, 1000], [x, 1400], 12).map(([px, py]) => [px, py, 0.5]) }, ob);
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: [oznaka(100), oznaka(3900)], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 360, height: 884 }, isMobile: true, hasTouch: true });
+    const oder = () => p.evaluate(() => document.querySelector(".zv-oder").getBoundingClientRect().toJSON());
+    // točka strani (x, y) na zaslonu (v točkah risalne ploskve)
+    const naZaslonu = async (x, y) => {
+      const [kx, ky, ks] = await kameraTable(p), [ix, iy] = await izhodisceTable(p);
+      return [(x + ix - kx) * ks, (y + iy - ky) * ks];
+    };
+    const vidni = async (r) => {
+      for (const x of [100, 3900]) {
+        const [sx, sy] = await naZaslonu(x, 1200);
+        assert.ok(sx > 0 && sx < r.width && sy > 0 && sy < r.height, `oznaka ${x} na zaslonu ${[sx, sy]} (${r.width} × ${r.height})`);
+        assert.ok((await crniloPri(p, x, 1200)) < 160, `črnilo oznake ${x}`);
+      }
+    };
+    const celo = async () => {
+      await p.locator('.zv-slicica[data-i="0"]').dispatchEvent("contextmenu");
+      await p.locator('.zv-moznosti-okence [data-akcija="celo"]').click();
+      await p.locator(".zv-moznosti-okence").waitFor({ state: "detached" });
+      await p.waitForTimeout(80);
+    };
+    const ctrlKolo = async (deltaY) => {
+      await p.evaluate((d) => document.querySelector(".zv-oder").dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: d, ctrlKey: true, clientX: 180, clientY: 300 })), deltaY);
+      await p.waitForTimeout(60);
+    };
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      let r = await oder();
+      assert.ok(Math.abs(r.width - 360) < 1 && r.height >= 560 && r.height <= 640, `risalna ploskev ${r.width} × ${r.height}`);
+      await celo();
+      const [, , ks] = await kameraTable(p);
+      assert.ok(Math.abs(ks - (0.95 * r.width) / 4000) < 0.001 && ks < 0.1, `pregled ${ks}`);
+      await vidni(r);
+      // naslednja povečava: v mejah urejanja (najmanj 0,1), pomanjšanje ne gre več pod 0,1
+      await ctrlKolo(-5);
+      assert.ok((await kameraTable(p))[2] >= 0.1 - 1e-9, `po povečavi ${(await kameraTable(p))[2]}`);
+      await ctrlKolo(4000);
+      assert.ok(Math.abs((await kameraTable(p))[2] - 0.1) < 1e-9, `najmanjša povečava ${(await kameraTable(p))[2]}`);
+      // pisanje deluje
+      await ctrlKolo(-200);
+      const [kx, ky, k2] = await kameraTable(p), [ix, iy] = await izhodisceTable(p);
+      const [cx, cy] = [kx + r.width / 2 / k2 - ix, ky + r.height / 2 / k2 - iy];
+      await potezaNaTabli(p, crta([cx - 40 / k2, cy], [cx + 40 / k2, cy + 10 / k2], 16, 0), { id: 51 });
+      await p.waitForFunction(() => document.querySelector(".zv-urejevalnik")?.dataset.poteze === "3");
+      // nadzor: 820 točk, tabla gre na zaslon nad 0,1 kot doslej
+      await p.setViewportSize({ width: 820, height: 1180 });
+      await p.waitForTimeout(150);
+      r = await oder();
+      await celo();
+      const [, , k3] = await kameraTable(p);
+      assert.ok(Math.abs(k3 - Math.min((0.95 * r.width) / 4000, (0.95 * r.height) / 2400)) < 0.001 && k3 >= 0.1, `820: ${k3}`);
+      await vidni(r);
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+// Tisk (privzeto v naravni velikosti na listih A4): tabla le s trakom (na papirju neviden) je kot prazna tabla, en list;
+// v zvezku s popisano sosednjo stranjo »Ves zvezek« dva lista. »En list« enako.
+test("neskončna tabla, pregled: tisk table le s trakom kot prazna tabla (en list), tudi v zvezku s popisano sosednjo stranjo", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    const pot = `/api/students/${a.sid}/zvezek`;
+    const z = (await a.c(pot, { method: "POST", body: { naslov: "Trak", format: "neskoncna", predloga: "karo" } })).body.zvezek;
+    const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
+    const ob = [0, 0, 3200, 2400];
+    const trak = vZapis({ o: "trak", b: "trak", d: 1, r: 1, pts: [[100, 100, 0.5], [200, 100, 0.5]] }, ob);
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${s0.id}`, { method: "PUT", body: { vsebina: { v: 1, ob, poteze: [trak], predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } })).status, 200);
+    const a4 = (await a.c(`${pot}/${z.id}/strani`, { method: "POST", body: { format: "a4" } })).body.stran;
+    const pz = (x, y) => ({ o: "pero", b: "modra", d: 0, t: [x * 4, y * 4, 50, 8, 0, 0, 8, 4, 2, 60, 30, 3] });
+    assert.equal((await a.c(`${pot}/${z.id}/strani/${a4.id}`, { method: "PUT", body: { vsebina: { v: 1, poteze: [pz(30, 30), pz(60, 30)], predmeti: [], pr: 1, pj: 1, pf: 1, pt: 1 }, razlicica: a4.razlicica } })).status, 200);
+    const { ctx, p, napake } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    const natisni = async (obseg, nacin) => {
+      await p.evaluate(() => {
+        window.__listi = null;
+        window.print = () => (window.__listi = [...document.querySelectorAll(".zv-tisk .zv-tisk-stran")].map((el) => [el.dataset.format || "a4", el.querySelector("svg").getAttribute("viewBox"), el.querySelectorAll('svg path[fill="#23408E"]').length]));
+      });
+      await p.locator("[data-zv-tisk]").click();
+      await p.locator(".zv-okence-izvoz").waitFor();
+      await p.locator(`.zv-okence-izvoz input[name="obseg"][value="${obseg}"]`).check();
+      await p.locator(`.zv-okence-izvoz input[name="tabla"][value="${nacin}"]`).check();
+      await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+      await p.waitForFunction(() => window.__listi, null, { timeout: 20000 });
+      const l = await p.evaluate(() => window.__listi);
+      await p.mouse.click(5, 5);
+      await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
+      return l;
+    };
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await p.locator(".zv-urejevalnik .zv-oder").waitFor();
+      assert.equal(await p.evaluate(() => document.querySelector(".zv-urejevalnik").dataset.poteze), "3");
+      // le ta tabla: en prazen list levo zgoraj (kot prazna tabla); pomanjšano: ves obseg
+      assert.deepEqual(await natisni("stran", "listi"), [["a4l", "0 0 1120 800", 0]]);
+      const [en] = await natisni("stran", "en");
+      assert.equal(en[0], "a4l");
+      assert.deepEqual(en[1].split(" ").map(Number).map(Math.round), [-80, 0, 3360, 2400], "pomanjšano: ves obseg kot prazna tabla");
+      // ves zvezek: list table in popisana stran A4
+      for (const nacin of ["listi", "en"]) {
+        const l = await natisni("vse", nacin);
+        assert.equal(l.length, 2, `${nacin}: ${JSON.stringify(l)}`);
+        assert.equal(l[0][0], "a4l");
+        assert.deepEqual([l[1][0], l[1][1]], ["a4", "0 0 800 1120"]);
+        assert.ok(l[1][2] >= 2, `zapis na strani A4: ${l[1][2]}`);
+      }
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
