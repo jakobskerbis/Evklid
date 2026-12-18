@@ -345,8 +345,10 @@ test("preveri črkovanje (ideja 48): število besed obvezno, popravki z oštevil
       r = await a.c(pot, { method: "POST", body: { image: slika, besed: 3 } });
       assert.deepEqual(r.body, { popravki: [] }, "brez napak");
       assert.equal(store.db.prepare("SELECT COUNT(*) n FROM usage WHERE kind = 'zvezek-crkovanje'").get().n, 3, "vsak klic se šteje");
+      // slika večje vrstice (nad 100 kB, privzeta meja telesa) gre skozi kot pri namigu in skici
+      const velika = `data:image/png;base64,${"A".repeat(300_000)}`;
       // skupaj z namigi in skicami največ 6 v minuti
-      for (let k = 0; k < 3; k++) assert.equal((await a.c(pot, { method: "POST", body: { image: slika, besed: 1 } })).status, 200);
+      for (let k = 0; k < 3; k++) assert.equal((await a.c(pot, { method: "POST", body: { image: k ? slika : velika, besed: 1 } })).status, 200, `klic ${k}`);
       r = await a.c(`/api/students/${a.sid}/zvezek/namig`, { method: "POST", body: { image: slika } });
       assert.equal(r.status, 429);
       const b = await signup(B);
