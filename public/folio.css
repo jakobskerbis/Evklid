@@ -1,0 +1,1322 @@
+/* Folio: experimental presentation layer for the complete Evklid app.
+   cist remains the saved style id; its default visual system is Folio in this branch.
+   Existing routes, hidden states, math and input handling remain authoritative.
+   Standalone public pages share the same tokens; the 3D renderer retains its own stage. */
+@media screen {
+  :root:is([data-style="cist"], :not([data-style])) {
+    --radius: 6px;
+    --radius-sm: 4px;
+    --folio-head: Georgia, "Iowan Old Style", "DejaVu Serif", serif;
+    --folio-revision: 6;
+    --folio-detail: #92372c;
+    --folio-ink: var(--text);
+    --shadow: none;
+  }
+  :root.dark:is([data-style="cist"], :not([data-style])) {
+    --folio-detail: #f4a27e;
+    --shadow: none;
+  }
+
+  /* Shared editorial hierarchy. Do not change mathematical fonts or label sizes. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.tb-book h2, .tb-part-head h2, .tb-title, .unit-title h2, .hero h2, .lab-title, .path-level) {
+    font-family: var(--folio-head);
+    font-weight: 850;
+    letter-spacing: -0.035em;
+  }
+  /* Preserve the original heading metrics of quizzes and compact dialogs. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.eyebrow, .tb-book .eyebrow, .pm-label, .qs-title) {
+    font-family: var(--font);
+    font-weight: 600;
+    letter-spacing: 0.045em;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .brand-name { font-size: 1.25rem; font-weight: 800; }
+  :root:is([data-style="cist"], :not([data-style])) .logo {
+    border-radius: 5px;
+    background: var(--hero-a);
+    box-shadow: none;
+  }
+
+  /* Navigation: existing tab buttons and accessibility semantics; no duplicate menus. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.topbar, .tabbar) .tab {
+    border-radius: 4px;
+    font-weight: 650;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabs .tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabbar .tab {
+    border-block-start: 2px solid transparent;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabbar .tab.active {
+    border-block-start-color: var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tabbar .tab svg.i { border-radius: 4px; }
+  :root:is([data-style="cist"], :not([data-style])) .topbar .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .profile-btn { border-radius: 5px; }
+
+  /* Keep the native horizontal tabs: dragging them into floating windows
+     and table breakpoints depend on the full viewport width. */
+
+  /* Ritem: real daily training, learning modes and path, without sample data. */
+  :root:is([data-style="cist"], :not([data-style])) .path-head .field-label {
+    font-family: var(--font);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    color: var(--muted);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero h2 { font-size: 1.55rem; }
+  :root:is([data-style="cist"], :not([data-style])) .hero p { color: var(--muted); }
+  :root:is([data-style="cist"], :not([data-style])) .hero-icon {
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero-icon svg.i { color: var(--accent); }
+  :root:is([data-style="cist"], :not([data-style])) .hero button.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    box-shadow: none;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .hero :focus-visible { outline-color: var(--accent); }
+  :root:is([data-style="cist"], :not([data-style])) :is(.modes .ic, .list-row .ic, .lab-card-head .ic) {
+    border-radius: 4px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .unit { border-top: 2px solid var(--border); }
+  :root:is([data-style="cist"], :not([data-style])) .node { border-radius: 5px; }
+
+  /* Atlas: textbook, practice, exam papers, lab, flashcards and other lists. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.tb-part-head, .lab-group > h2, .uci-3d-area > h2) {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: 12px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.tb-search input, .tb-topic, .lab-card, .uci-3d-card) {
+    border-radius: var(--radius);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tb-topic { border-radius: 4px !important; }
+  :root:is([data-style="cist"], :not([data-style])) .tb-list > li + li {
+    border-block-start: 1px solid var(--border);
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tb-book {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 14px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .tb-section .explanation { line-height: 1.7; }
+  :root:is([data-style="cist"], :not([data-style])) .uci-head > .seg { box-shadow: var(--shadow); }
+
+  /* Studio: original graphing/scientific calculator, tutor, notebook, scanner
+     and floating windows retain their functional layouts and data colors. */
+  :root:is([data-style="cist"], :not([data-style])) :is(.seg, .seg > button) {
+    border-radius: 5px !important;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.msg.assistant, .msg.user) { border-radius: 6px; }
+  :root:is([data-style="cist"], :not([data-style])) .msg.assistant {
+    border-inline-start: 2px solid var(--border);
+    box-shadow: none;
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.chat-head, .go-head, .gc-bar, .sc-bar) {
+    box-shadow: inset 0 -1px var(--border);
+  }
+  :root:is([data-style="cist"], :not([data-style])) :is(.sc-key, .gc .gc-btn, .sc-format) { border-radius: 4px; }
+  :root:is([data-style="cist"], :not([data-style])) .sc-h-row { border-bottom-style: solid; }
+  :root:is([data-style="cist"], :not([data-style])) .sc-preview { font-variant-numeric: tabular-nums; }
+
+  /* 3D atlas and microscope: dark Folio chrome; keep the calibrated model
+     stage, material colors, labels, camera and pointer handling intact. */
+  :root:is([data-style="cist"], :not([data-style])) .k3 {
+    --k3-bg: #25211f;
+    --k3-povrsina: #302925;
+    --k3-povrsina-2: #382f29;
+    --k3-steklo: rgb(48 41 37 / 0.9);
+    --k3-rob: #69594d;
+    --k3-besedilo: #f6ecd8;
+    --k3-muted: #d4c2aa;
+    --k3-accent: #f4a27e;
+    --k3-accent-soft: #4d342d;
+  }
+  :root.k3-stran, :root.k3-stran body {
+    background: #25211f;
+  }
+  :root.k3-stran {
+    --bg: #25211f;
+    --surface: #302925;
+    --surface-2: #382f29;
+    --text: #f6ecd8;
+    --muted: #d4c2aa;
+    --border: #69594d;
+    --accent: #f4a27e;
+    --accent-soft: #4d342d;
+    --accent-text: #25211f;
+    --menu-accent: #f4a27e;
+    --menu-accent-text: #25211f;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 :is(.k3-hub-vrh h1, .k3-model-vrh h1, .k3-podrocje h2) {
+    font-family: var(--folio-head);
+    font-weight: 800;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 :is(.k3-kartica, .k3-info, .k3-pill, .a3-pill, .mk-sekcija) {
+    border-radius: 6px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 .k3-zvezda-ic {
+    background: var(--k3-accent);
+    border-radius: 6px;
+  }
+  :root:is([data-style="cist"], :not([data-style])) .k3 .a3-pill.a3-glavni:hover {
+    background: var(--k3-accent);
+    filter: brightness(1.06);
+  }
+
+  /* Folio 2: a functional study index rather than a dashboard of containers.
+     State, progress and current lesson come from the original path renderer. */
+  :root[data-style="cist"] #view-path .path-level {
+    font-family: var(--folio-head);
+    font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+    font-weight: 850;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+    margin-block: 6px 2px;
+  }
+  :root[data-style="cist"] #view-path .path-lower { font-weight: 500; text-underline-offset: 3px; }
+  :root[data-style="cist"] #view-path .path-side { min-width: 0; }
+  :root[data-style="cist"] #view-path .modes {
+    gap: 0 12px;
+    border-block-start: 1px solid var(--border);
+  }
+  :root[data-style="cist"] #view-path .modes button {
+    background: transparent;
+    border: 0;
+    border-block-end: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 52px;
+    padding: 9px 5px;
+  }
+  :root[data-style="cist"] #view-path .modes button:hover:not(:disabled),
+  :root[data-style="cist"] #view-path .modes button.active { background: var(--accent-soft); }
+  :root[data-style="cist"] #view-path .modes .ic {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    color: var(--accent);
+  }
+  :root[data-style="cist"] #view-path .modes .m-name { font-weight: 650; flex-shrink: 1; }
+  :root[data-style="cist"] #view-path .modes .m-sub { font-weight: 500; }
+  :root[data-style="cist"] #path-content {
+    gap: 8px 26px;
+    min-width: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+  :root[data-style="cist"] #path-content .legend {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--border);
+  }
+  :root[data-style="cist"] #path-content .legend svg.i {
+    border-radius: 4px;
+  }
+  :root[data-style="cist"] #path-content .unit {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    border-block-start: 2px solid var(--border);
+    border-radius: 0;
+    padding: 18px 0 12px;
+    min-width: 0;
+    margin-block-end: 12px;
+  }
+  :root[data-style="cist"] #path-content .unit:has(.node.current) {
+    border-block-start-color: var(--accent);
+  }
+  :root[data-style="cist"] #path-content .unit-head {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  :root[data-style="cist"] #path-content .unit-title {
+    order: -1;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  :root[data-style="cist"] #path-content .unit-title h2 {
+    font-family: var(--folio-head);
+    font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+    font-weight: 850;
+    line-height: 1.2;
+    margin-block: 3px 4px;
+  }
+  :root[data-style="cist"] #path-content .unit .ring {
+    width: 50px;
+    height: 36px;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    background: none;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    gap: 3px;
+  }
+  :root[data-style="cist"] #path-content .unit .ring::before {
+    position: static;
+    order: 2;
+    width: 100%;
+    height: 4px;
+    flex: none;
+    border-radius: 1px;
+    background: linear-gradient(to right, var(--ok) calc(var(--p) * 1%), var(--border) 0);
+  }
+  :root[dir="rtl"][data-style="cist"] #path-content .unit .ring::before {
+    background: linear-gradient(to left, var(--ok) calc(var(--p) * 1%), var(--border) 0);
+  }
+  :root[data-style="cist"] #path-content .path { margin: 14px 0 6px; }
+  :root[data-style="cist"] #path-content .path::before { content: none; }
+  :root[data-style="cist"] #path-content .path li + li { border-block-start: 1px solid var(--border); }
+  :root[data-style="cist"] #path-content .node {
+    gap: 9px;
+    min-height: 48px;
+    padding: 7px 8px;
+    border-inline-start: 3px solid transparent;
+    border-radius: 2px;
+  }
+  :root[data-style="cist"] #path-content .node-dot {
+    width: 27px;
+    height: 27px;
+    border-radius: 3px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    animation: none;
+    color: var(--muted);
+  }
+  :root[data-style="cist"] #path-content .node-dot svg.i { width: 18px; height: 18px; }
+  :root[data-style="cist"] #path-content .node.mastered .node-dot { color: var(--ok); }
+  :root[data-style="cist"] #path-content .node.learning .node-dot,
+  :root[data-style="cist"] #path-content .node.current .node-dot { color: var(--accent); }
+  :root[data-style="cist"] #path-content .node.due .node-dot { color: var(--gold-text); }
+  :root[data-style="cist"] #path-content .node.current {
+    background: var(--accent-soft);
+    border-inline-start-color: var(--accent);
+  }
+  :root[data-style="cist"] #path-content .node.current::before { content: none; }
+  :root[data-style="cist"] #path-content .node:hover:not(:disabled) .node-dot { transform: none; }
+  :root[data-style="cist"] #path-content .node-name { font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+  :root[data-style="cist"] #path-content .node.current .node-name { font-weight: 800; }
+  :root[data-style="cist"] #path-content .node-sub { font-weight: 500; }
+  :root[data-style="cist"] #path-content .unit-actions { padding-top: 8px; }
+  :root[data-style="cist"] #path-content .unit-actions button { min-height: 40px; }
+  /* A pilot test remains the single primary action, even on the light training surface. */
+  :root[data-style="cist"] #view-path.pilot-prvi .hero button.primary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Reference index and science workspace: only real experiments or chapters get a surface. */
+  :root[data-style="cist"] .uci-head > .seg { box-shadow: none; border: 1px solid var(--border); }
+  :root[data-style="cist"] .uci-head::after { background: none; height: 0; }
+  :root[data-style="cist"] .tb-unit.card,
+  :root[data-style="cist"] .lab-card:not(.locked) {
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+  :root[data-style="cist"] .lab-card-head .ic,
+  :root[data-style="cist"] .set-grp-head .ic,
+  :root[data-style="cist"] .list-row .ic { background: transparent; }
+  :root[data-style="cist"] .tb-topic { min-height: 44px; }
+  :root[data-style="cist"] .lab-start { min-height: 44px; }
+  :root[data-style="cist"] .topbar .stat:not(.goal-chip, .usage-meter) {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    :root[data-style="cist"] body:not(.docked, .pad-open, .tk-open) > #view-path {
+      grid-template-columns: var(--split-path, minmax(280px, 320px)) minmax(0, 1fr);
+      gap: 0 24px;
+    }
+  }
+  @media (max-width: 760px) {
+    :root[data-style="cist"] #view-path .modes button { min-height: 52px; }
+    :root[data-style="cist"] #path-content { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    :root[data-style="cist"] #path-content .unit { padding-block-start: 14px; }
+  }
+  @media (max-width: 390px) {
+    /* Keep the pre-test instruction visible with both test banners present.
+       Reduce whitespace, never the text or the focus target. */
+    :root[data-style="cist"] #pn-quiz > p { margin-block: 8px; }
+    :root[data-style="cist"] #pn-quiz .pn-actions { margin-top: 8px; }
+  }
+  @media (forced-colors: active) {
+    :root[data-style="cist"] #path-content .node.current {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+      border-inline-start-color: Highlight;
+    }
+    :root[data-style="cist"] #path-content .unit .ring::before { background: none; border-block-end: 1px solid CanvasText; }
+  }
+
+
+  /* FOLIO / INKWELL: original 1930s-inspired cartoon lettering and ink.
+     The illustrated signs describe real actions, not placeholder features.
+     No noise overlay or animation across the reading/working surface. */
+  .folio-index-intro { display: none; }
+  :root[data-style="cist"] #path-content > .folio-index-intro {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) clamp(88px, 13vw, 152px);
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    min-width: 0;
+    padding: 18px 22px;
+    margin: 0 0 6px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: 2% 1.5% 2.5% 1% / 5% 6% 4% 5%;
+    box-shadow: 3px 4px 0 var(--text);
+  }
+  :root[data-style="cist"] .folio-index-copy { min-width: 0; }
+  :root[data-style="cist"] .folio-index-copy h2 {
+    font-family: var(--folio-head);
+    font-size: clamp(1.7rem, 3.2vw, 3rem);
+    line-height: 1.06;
+    font-weight: 950;
+    font-style: italic;
+    margin: 0 0 8px;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+  :root[data-style="cist"] .folio-index-copy p {
+    margin: 0 0 8px;
+    font-size: .92rem;
+    color: var(--muted);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  :root[data-style="cist"] .folio-index-art {
+    display: block;
+    width: 100%;
+    max-height: 136px;
+    object-fit: contain;
+    background: #f4e3bf;
+    border-radius: 49% 53% 46% 52% / 53% 47% 54% 46%;
+    border: 1.5px solid #34261e;
+  }
+  :root[data-style="cist"] .folio-index-progress {
+    width: min(100%, 290px);
+    height: 12px;
+    accent-color: var(--accent);
+    vertical-align: middle;
+  }
+  :root[data-style="cist"] #path-content .legend { padding-block-start: 10px; }
+  :root[data-style="cist"] #path-content .unit {
+    border-block-start: 0;
+    padding-block-start: 8px;
+  }
+  :root[data-style="cist"] #path-content .unit-head {
+    border-block-end: 2px solid var(--text);
+    padding-block-end: 10px;
+  }
+  :root[data-style="cist"] #path-content .unit:has(.node.current) .unit-head {
+    border-block-end-color: var(--accent);
+  }
+  :root[data-style="cist"] #path-content .unit-title .eyebrow {
+    color: var(--accent);
+    font-weight: 850;
+    letter-spacing: .06em;
+  }
+  :root[data-style="cist"] #path-content .unit-title h2 {
+    font-style: italic;
+    letter-spacing: -.035em;
+  }
+  :root[data-style="cist"] #path-content .node.current {
+    border: 2px solid var(--accent);
+    border-radius: 4px 8px 3px 7px / 7px 3px 6px 4px;
+    box-shadow: 2px 2px 0 var(--accent);
+    padding: 8px;
+  }
+  :root[data-style="cist"] #path-content .node.current .node-dot {
+    color: var(--accent);
+    background: transparent;
+  }
+  :root[data-style="cist"] #path-content .node.current .node-dot::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid currentColor;
+    border-radius: 52% 46% 50% 48% / 47% 52% 47% 53%;
+    pointer-events: none;
+  }
+  :root[data-style="cist"] #path-content .node.current .node-name {
+    font-weight: 800;
+  }
+  :root[data-style="cist"] .topbar,
+  :root[data-style="cist"] .tabbar {
+    box-shadow: 0 1px 0 var(--text);
+  }
+  :root[data-style="cist"] .topbar .brand-name {
+    font-family: var(--folio-head);
+    font-weight: 950;
+    font-style: italic;
+    letter-spacing: -.06em;
+    font-size: 1.35rem;
+  }
+  :root[data-style="cist"] .topbar .logo {
+    border-radius: 48% 52% 47% 51% / 53% 47% 52% 46%;
+    background: var(--hero-a);
+    box-shadow: 1px 2px 0 var(--text);
+  }
+  :root[data-style="cist"] .topbar .tabs .tab {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  :root[data-style="cist"] .topbar .tabs .tab:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+  :root[data-style="cist"] .topbar .tabs .tab.active {
+    background: var(--accent-soft);
+    box-shadow: inset 0 -2px var(--accent);
+    font-weight: 800;
+  }
+  :root[data-style="cist"] .tabbar .tab.active {
+    font-weight: 800;
+  }
+  :root[data-style="cist"] #view-path .path-level {
+    font-style: italic;
+    letter-spacing: -.04em;
+  }
+  :root[data-style="cist"] #view-path .modes .ic {
+    width: 36px;
+    height: 36px;
+    color: var(--text);
+    background: none;
+  }
+  :root[data-style="cist"] #view-path .modes .ic svg.i { stroke-width: 2.4; }
+  :root[data-style="cist"] #view-path #modebar [data-mode="new"] .ic,
+  :root[data-style="cist"] #view-path #modebar [data-mode="review"] .ic,
+  :root[data-style="cist"] #view-path #modebar [data-mode="test"] .ic,
+  :root[data-style="cist"] #view-path #modebar [data-mode="cards"] .ic {
+    background-color: #f4e3bf;
+    background-position: center;
+    background-size: 90% 90%;
+    background-repeat: no-repeat;
+    border: 1px solid #34261e;
+    border-radius: 45% 51% 47% 53% / 53% 47% 51% 46%;
+  }
+  :root[data-style="cist"] #view-path #modebar [data-mode="new"] .ic { background-image: url("/folio/pencil.svg"); }
+  :root[data-style="cist"] #view-path #modebar [data-mode="review"] .ic { background-image: url("/folio/review.svg"); }
+  :root[data-style="cist"] #view-path #modebar [data-mode="test"] .ic { background-image: url("/folio/notebook.svg"); }
+  :root[data-style="cist"] #view-path #modebar [data-mode="cards"] .ic { background-image: url("/folio/cards.svg"); }
+  :root[data-style="cist"] #view-path #modebar :is([data-mode="new"],[data-mode="review"],[data-mode="test"],[data-mode="cards"]) .ic > svg.i { opacity: 0; }
+  /* Functional buttons, not badges everywhere. Ink shadows only on real primary actions. */
+  :root[data-style="cist"] #view-path .hero {
+    border: 2px solid var(--text);
+    border-radius: 3px 7px 4px 6px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  :root[data-style="cist"] #view-path .hero h2 {
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.2;
+  }
+  :root[data-style="cist"] #view-path .hero .hero-icon {
+    border-radius: 48% 51% 45% 53%;
+    border: 1.5px solid var(--text);
+    background: var(--surface);
+  }
+  :root[data-style="cist"] #view-path:not(.pilot-prvi) .hero button.primary {
+    border: 1.5px solid var(--text);
+    border-radius: 5px 8px 4px 7px;
+    box-shadow: 2px 3px 0 var(--text);
+  }
+  :root[data-style="cist"] #view-path:not(.pilot-prvi) .hero button.primary:active {
+    box-shadow: 0 0 0 var(--text);
+    transform: translateY(2px);
+  }
+  :root[data-style="cist"] #view-path .xp-card {
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  :root[data-style="cist"] .tb-book h2,
+  :root[data-style="cist"] .tb-part-head h2,
+  :root[data-style="cist"] .tb-title,
+  :root[data-style="cist"] .lab-title,
+  :root[data-style="cist"] .lab-group > h2 {
+    font-family: var(--folio-head);
+    font-weight: 850;
+    font-style: italic;
+    letter-spacing: -.025em;
+  }
+  :root[data-style="cist"] .tb-num {
+    border-radius: 46% 54% 45% 52%;
+    font-weight: 850;
+  }
+  :root[data-style="cist"] .tb-unit.card,
+  :root[data-style="cist"] .lab-card:not(.locked) { border-block-start-color: var(--text); }
+  :root[data-style="cist"] .lab-card-head h3 {
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  :root[data-style="cist"] .lab-card-head .ic {
+    color: var(--accent);
+  }
+  :root[data-style="cist"] .uci-head > .seg {
+    border: 1.5px solid var(--text);
+    box-shadow: 2px 2px 0 var(--text);
+  }
+  :root[data-style="cist"] .gc-bar,
+  :root[data-style="cist"] .sc-bar,
+  :root[data-style="cist"] .chat-head {
+    box-shadow: inset 0 -1px var(--text);
+  }
+  :root[data-style="cist"] .sc-key:not(:disabled) { font-weight: 750; }
+  :root[data-style="cist"] .gc-row.editing { box-shadow: inset 3px 0 0 var(--accent); }
+  @media (max-width: 760px) {
+    :root[data-style="cist"] #path-content > .folio-index-intro {
+      grid-template-columns: minmax(0, 1fr) 80px;
+      padding: 12px;
+      gap: 10px;
+      box-shadow: 2px 3px 0 var(--text);
+    }
+    :root[data-style="cist"] .folio-index-copy h2 { font-size: 1.65rem; }
+    :root[data-style="cist"] #view-path .modes .ic { width: 32px; height: 32px; }
+  }
+  @media (forced-colors: active) {
+    :root[data-style="cist"] #path-content > .folio-index-intro { border-color: CanvasText; box-shadow: none; }
+    :root[data-style="cist"] #path-content .node.current { border-color: Highlight; box-shadow: none; }
+    :root[data-style="cist"] #view-path #modebar .ic { background-image: none; background-color: Canvas; border-color: CanvasText; }
+    :root[data-style="cist"] #view-path #modebar :is([data-mode="new"],[data-mode="review"],[data-mode="test"],[data-mode="cards"]) .ic > svg.i { opacity: 1; }
+  }
+
+  /* Typewriter chassis, real controls, and a paper calculation sheet.
+     Never place a decorative layer over interactive input or the keys. */
+  :root:is([data-style="cist"], :not([data-style])) .sc {
+    --folio-key-bed: #2b2420;
+    --folio-key-face: #fff2d6;
+    --folio-key-ink: #33251b;
+    --folio-key-rim: #917247;
+    --folio-paper: #fff8e9;
+    --folio-paper-ink: #31251d;
+    --folio-paper-muted: #705440;
+    --folio-paper-border: #b7a187;
+  }
+  :root.dark:is([data-style="cist"], :not([data-style])) .sc {
+    --folio-paper: #29231f;
+    --folio-paper-ink: #fff0d6;
+    --folio-paper-muted: #d3bfa8;
+    --folio-paper-border: #725d4b;
+  }
+  @media (forced-colors: none) {
+    :root:is([data-style="cist"], :not([data-style])) .sc-screen {
+      --surface: var(--folio-paper);
+      --text: var(--folio-paper-ink);
+      --muted: var(--folio-paper-muted);
+      --border: var(--folio-paper-border);
+      color: var(--text);
+      background: var(--surface);
+      box-shadow: inset 5px 0 0 color-mix(in srgb, var(--text) 10%, transparent);
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-bar {
+      border-block-end: 2px solid var(--folio-paper-border);
+      box-shadow: none;
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-history {
+      background-image: repeating-linear-gradient(0deg, transparent 0 30px, color-mix(in srgb, var(--text) 5%, transparent) 30px 31px);
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-h-row { border-block-end-style: dashed; }
+    :root:is([data-style="cist"], :not([data-style])) .sc-keys {
+      background-color: var(--folio-key-bed);
+      background-image: repeating-linear-gradient(110deg, transparent 0 8px, rgb(255 235 198 / 0.025) 8px 9px);
+      border: 1px solid #6c543a;
+      box-shadow: inset 0 0 0 2px #16120e;
+      color: #fff2d6;
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-key {
+      background: var(--folio-key-face);
+      color: var(--folio-key-ink);
+      border: 1px solid var(--folio-key-rim);
+      border-radius: 45% 45% 42% 42% / 25% 25% 30% 30%;
+      box-shadow: inset 0 0 0 1px #fffaed, 0 2px 0 #120e0b;
+      font-weight: 800;
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-key.digit { background: #fffaf0; }
+    :root:is([data-style="cist"], :not([data-style])) .sc-key.warn { color: #932a20; }
+    :root:is([data-style="cist"], :not([data-style])) .sc-key.eq,
+    :root:is([data-style="cist"], :not([data-style])) .sc-key.second[aria-pressed="true"] {
+      background: #8c3428; color: #fff8e9; box-shadow: inset 0 0 0 1px #b96849, 0 2px 0 #120e0b;
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-2nd .sc-key[data-ins2] {
+      background: #d7e2c6; color: #253e2e;
+    }
+    :root:is([data-style="cist"], :not([data-style])) .sc-key:is(:active, .down) { box-shadow: inset 0 1px 3px #897356; }
+    :root:is([data-style="cist"], :not([data-style])) .sc-key:focus-visible { outline: 2px solid #e8ab57; outline-offset: 1px; }
+    :root:is([data-style="cist"], :not([data-style])) .gc-graph {
+      --surface: #fff8e9;
+      --text: #31251d;
+      --muted: #705440;
+      --g-red: #963b2b;
+      --g-blue: #315e86;
+      --g-green: #316447;
+      --g-orange: #96510e;
+      --g-black: #30221a;
+      --g-teal: #226b65;
+      --g-purple: #694669;
+      --g-pink: #91466c;
+    }
+    :root.dark:is([data-style="cist"], :not([data-style])) .gc-graph {
+      --surface: #29231f;
+      --text: #fff0d6;
+      --muted: #d3bfa8;
+      --g-red: #f79b83;
+      --g-blue: #a4caef;
+      --g-green: #9cce9a;
+      --g-orange: #f0bf80;
+      --g-black: #fff0d6;
+      --g-teal: #83d2ca;
+      --g-purple: #dbb8e3;
+      --g-pink: #f2adce;
+    }
+  }
+  .folio-solids-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px;
+    padding-block-end: 8px; border-block-end: 1px solid var(--border);
+  }
+  .folio-solids-title { font-family: var(--folio-head, Georgia, serif); font-size: clamp(1.25rem, 3vw, 1.8rem); margin: 0; overflow-wrap: anywhere; }
+  .folio-solids-full { color: var(--accent); min-height: 40px; display: inline-flex; align-items: center; }
+  .folio-solids-host { min-width: 0; max-width: 100%; }
+  .folio-solids-host > .k3 { border-radius: 4px; }
+  .folio-solids-host > .k3 .k3-oder-ovoj { height: clamp(300px, 52vh, 570px); }
+  @media (min-width: 1050px) and (hover: hover) and (pointer: fine) {
+    .tl-telesa .folio-solids-host > .k3 {
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+      align-items: start;
+    }
+    .tl-telesa .folio-solids-host > .k3 > .k3-oder-ovoj { position: sticky; top: 0; }
+    .tl-telesa .folio-solids-host > .k3 > .k3-spodaj { min-width: 0; }
+  }
+
+}
+
+/* Folio 5. The same paper and pen for the shell, lazy views and standalone pages.
+   All new paint stays off the print surface and out of forced-colour mode.
+   Nine-slice borders use the existing border box, even around a moving window. */
+@media screen and (forced-colors: none) {
+  :root:is([data-style="cist"], :not([data-style])) {
+    --folio-rule: color-mix(in srgb, var(--text) 52%, var(--border));
+    --folio-edge: url("/folio/edge.svg");
+    --folio-grain: url("/folio/paper.svg");
+    --folio-stroke: url("/folio/line.svg");
+    --folio-corners: 4px 9px 5px 8px / 8px 4px 9px 5px;
+    --folio-oval: 48% 52% 46% 54% / 54% 46% 52% 48%;
+    --folio-hatch: repeating-linear-gradient(123deg, transparent 0 3px, color-mix(in srgb, var(--text) 8%, transparent) 3px 4px);
+    --folio-type: "Courier New", "Liberation Mono", ui-monospace, monospace;
+    --shadow-lg: 3px 4px 0 color-mix(in srgb, var(--text) 28%, transparent);
+  }
+  :root.dark:is([data-style="cist"], :not([data-style])) {
+    --folio-edge: url("/folio/edge-dark.svg");
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-style]) body:not(.calc-page) { --folio-edge: url("/folio/edge-dark.svg"); }
+  }
+  :root.lite:is([data-style="cist"], :not([data-style])) {
+    --folio-grain: none;
+    --folio-edge: none;
+    --folio-stroke: none;
+  }
+
+  /* Keep these rules together so switching to another saved style undoes them
+     immediately, including in dialogs attached directly to body. */
+  :root:is([data-style="cist"], :not([data-style])) {
+    & body, & .sidebar, & .messages, & .gc-panel, & .zv-knjiznica, & .k3-hub {
+      background-image: var(--folio-grain);
+    }
+    & :is(h1, .view h2, .doc h2, .land h2, .land h3, .empty p.big, .set-grp-head b,
+           .me-name, .gm-title, .okno-title, .mkt-name, .zv-naslov, .k3-kartica b) {
+      font-family: var(--folio-head);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -.025em;
+    }
+    & :is(.view.narrow, .doc, .auth-box, .zv-knj-glava, .land-sec, .k3-hub-vrh) > :is(h1, h2):not(.sr-only) {
+      background: var(--folio-stroke) left bottom / min(145px, 42%) 6px no-repeat;
+      padding-block-end: 10px;
+      overflow-wrap: anywhere;
+    }
+    &:dir(rtl) :is(.view.narrow, .doc, .auth-box, .zv-knj-glava, .land-sec, .k3-hub-vrh) > :is(h1, h2) {
+      background-position: right bottom;
+    }
+    & :is(.eyebrow, .land-eyebrow, .scan-label, .qs-title, .pm-label, .k3-nadnaslov, .fc-side) {
+      font-family: var(--folio-type);
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    & :is(.topbar, .tabbar, .mkt-top, .chat-head, .calc-top, .go-head, .sc-bar, .gc-bar,
+           .okno-head, .pad-head, .pv-bar, .kv-head, .zv-glava, .zv-orodja, .zv-n-glava,
+           .zv-prepis-glava, .k3-model-vrh, .mk-vrh, .a3-list-vrh) {
+      background-image: var(--folio-grain), var(--folio-hatch);
+      background-size: auto, 100% 5px;
+      background-repeat: repeat, no-repeat;
+      background-position: 0 0, bottom;
+      border-block-end-color: currentColor;
+    }
+    & .tabbar { background-position: 0 0, top; border-block-start-color: var(--text); }
+    & .topbar .tabs .tab.active, & .tabbar .tab.active {
+      background: var(--folio-stroke) center bottom / 92% 5px no-repeat, var(--accent-soft);
+      border-radius: var(--folio-corners);
+      box-shadow: none;
+    }
+    & .tabbar .tab.active { border-block-start-color: transparent; }
+    & :is(.pm-avatar, .me-avatar, .land-ic, .land-gar-ic, .lc-ic, .stat-ic, .session-icon, .gm-card-ic, .scan-shutter, .scan-shutter span) {
+      border-radius: var(--folio-oval);
+      box-shadow: inset 0 0 0 1.4px var(--folio-rule), 1px 2px 0 var(--folio-rule);
+    }
+    & .tabbar .tab.active svg.i { background-color: transparent; }
+    & :is(.tab, .list-row, .pm-item, .dd-opt, .seg button, .idea, .tb-topic, .lr-text, .btn-secondary,
+           .zv-gumb, .gm-btn, .icon-only, .icon-btn, .ghost, .fc-set, .gc-btn, .k3-izbor, .k3-iskalnik,
+           .k3-pill, .a3-pill, .k3-stikalo, .a3-meni-vrsta, .sch-lesson, .sch-day, .zb-tile, .zb-card) {
+      border-radius: var(--folio-corners);
+    }
+    & :is(.card, .land-trust, .land-cta, .land-gar, .form fieldset, .list-card, .dd-list, .overlay-card,
+           .contest-card, .news-card, .sch-weekbox, .kv-card, .lab-bench, .lab-vod, .uci-3d-card,
+           .gm-card, .fc-face, .tl-card, .un-card, .zv-zvezek, .zv-okence, .gc-pop, .fx-pop, .tour-card) {
+      border-radius: var(--folio-corners);
+      border-color: color-mix(in srgb, var(--text) 24%, var(--border));
+    }
+    /* Full ink contour for the outer sheet. Inner cards and live feedback keep
+       their own semantic fills, progress values and correct/incorrect colours. */
+    & :is(.land-demo, .mkt-chat, .land-level, .land-proof, .land-feat, .auth-box > .card, .doc > .card, .auth-brand, .lock-card, .me-head,
+           .set-grp, .list-card, .pilot-card, .contest-card, .news-card, .sch-weekbox, .league-hero,
+           .gm-card, .fc-face, .scan-cam, .kv-lobby, .lab-vod, .tl-card, .un-card, .zv-zvezek,
+           .overlay-card, .quick-pop, .profile-pop, .usage-pop, .dd-list, .tour-card, .fx-pop,
+           .okno, .gc-pop, .sc-panel, .zv-okence, .pad, .mn-okno, .toast),
+    & #path-content > .folio-index-intro, & #view-path .hero {
+      border-image: var(--folio-edge) 9 / 9px / 0 stretch;
+      box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 22%, transparent);
+    }
+    & :is(.list-card, .me-head, .auth-box > .card, .doc > .card, .auth-brand, .land-demo, .news-card, .set-grp, .fc-face, .sch-weekbox, .zv-zvezek, .tl-card, .un-card) {
+      background-image: var(--folio-grain);
+    }
+    & :is(.set-grp-head, .list-row, .dd-opt, .pm-item, .sch-h, .tc-h, .kv-foot, .fc-bar, .task-top,
+           .tb-part-head, .lab-group > h2, .uci-3d-area > h2, .zv-knj-gumbi, .zv-trak, .sc-h-row) {
+      border-block-end-style: dashed;
+      border-block-end-width: 1px;
+      border-block-end-color: var(--border);
+    }
+    & :is(.list-row, .dd-opt, .pm-item):last-child { border-block-end-width: 0; }
+    & :is(.dd-opt.active, .pm-item[aria-checked="true"], .list-row[aria-current="page"], .side-active, #conversation-list li.active) {
+      background-color: var(--accent-soft);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    & :is(.primary, .btn-primary, .mkt-cta, .secondary, button.danger, .choice-btn, button.idea,
+           .lp-opt, .fc-set, .tb-step-btn, .lab-start, .open-btn, .scan-side, .gc-q, .gc-chip, .sc-ex,
+           .fm-item, .tl-pick, .sk-step-btn, .pad-tabs button, .zv-izbira, .zv-prip-gumb, .a3-pill.a3-glavni) {
+      border-radius: var(--folio-corners);
+      box-shadow: inset 0 0 0 1px var(--folio-rule), 1px 2px 0 var(--folio-rule);
+    }
+    & :is(button.primary, .btn-primary, .mkt-cta, button.danger):not(:disabled) {
+      box-shadow: inset 0 0 0 1.4px var(--text), inset 0 0 0 3px rgb(255 246 209 / .21), 2px 3px 0 var(--text);
+    }
+    & :is(button.primary, button.secondary, .btn-primary, .btn-secondary, .mkt-cta, button.danger, .idea, .lp-opt,
+           .choice-btn, .lab-start, .sc-ex, .gc-q, .scan-side, .fc-set, .zv-izbira):active:not(:disabled) {
+      box-shadow: inset 0 0 0 2px currentColor;
+    }
+    & :is(.seg, .seg > button, .chip-row > button, .chip-row > a) { border-radius: var(--folio-corners) !important; }
+    & .seg { box-shadow: inset 0 0 0 1px var(--folio-rule); }
+    & .seg > button:is(.active, .on, [aria-selected="true"], [aria-pressed="true"]) {
+      background-image: var(--folio-stroke) !important;
+      background-position: bottom !important;
+      background-size: 87% 4px !important;
+      background-repeat: no-repeat !important;
+      font-weight: 800;
+    }
+    & :is(.form, .inline, .tb-search, .answer-row, .scan-input-row, .report-box, .fb-form, .fc-form,
+           .dd-search, .tl-field, .tl-search, .fm-search, .zv-iskanje, .auth-box, .doc) :is(input:not([type]), input[type="text"],
+           input[type="search"], input[type="number"], input[type="email"], input[type="password"], input[type="date"], textarea, select),
+    & :is(.dd-btn, #path-select, .sc-format, .zv-kazalo-vnos, .zv-prepis-vnos, .zv-oznaka-vnos, .work-text) {
+      border-radius: 7px 3px 6px 4px / 4px 8px 3px 6px;
+      box-shadow: inset 0 -1.5px 0 var(--folio-rule);
+    }
+    & :is(.form, .inline, .auth-box, .answer-row, .tb-search, .scan-input-row, .fc-form, .fb-form, .doc)
+      :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"], [type="color"]):focus-visible,
+    & :is(.dd-btn, .sc-format, .work-text):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    & :is(.switch, .okno-btn) { border-radius: var(--folio-corners); }
+    & :is(.k3-krog, .a3-krog) { border-radius: var(--folio-oval); }
+    & :is(.form, .inline, .check-row, .check, .form-actions) input:is([type="checkbox"], [type="radio"]) { accent-color: var(--accent); }
+
+    & :is(.pm-item, .dd-opt):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -3px;
+    }
+    & :is(.banner, .chat-off, .scan-warn, .wait-note) {
+      background-image: var(--folio-grain);
+      box-shadow: inset 0 -1px 0 currentColor;
+    }
+    & :is(.form-error, .fc-err, .tl-err, .rep-err, .sch-err):not(:empty) {
+      border-inline-start: 3px double currentColor;
+      padding-inline-start: 8px;
+    }
+    & :is(.goal-chip, .pill, .goal-line, .level-card, .chip-btn, .plan, .credit-pack, .order-row, .order-ctl input,
+           .tc-table, .tc-add, .tc-warn, .scan-step-n, .chat-off, .lp-opt, .tk-pop, .fx-sheet, .boot-down .card) {
+      border-radius: var(--folio-corners);
+    }
+    & .okno.front .okno-head { box-shadow: inset 0 -2px 0 var(--accent); }
+    & .set-grp > .card, & .list-card > .card { border-image: none; box-shadow: none; }
+
+    /* Frontispiece and landing example. Leave the registration links first. */
+    & .auth-brand {
+      color: var(--text);
+      background: var(--folio-grain), var(--surface);
+    }
+    & .auth-brand .brand-name { font-family: var(--folio-head); color: var(--text); font-style: italic; }
+    & .auth-brand .brand-name span { color: var(--accent); }
+    & .auth-brand .logo { background: var(--hero-a); border-radius: var(--folio-oval); }
+    &:not(.lite) .auth-brand::after {
+      content: "";
+      width: 100%;
+      aspect-ratio: 490 / 131;
+      background: url("/folio/alps.svg") center bottom / contain no-repeat;
+    }
+    & .land-hero {
+      background: var(--folio-grain), var(--surface);
+      color: var(--text);
+      border: 2px solid var(--folio-rule);
+      border-radius: var(--folio-corners);
+      border-image: var(--folio-edge) 9 / 9px;
+      box-shadow: 3px 4px 0 var(--folio-rule);
+    }
+    & .land-hero h1 { color: var(--text); letter-spacing: -.04em; }
+    & .land-hero :is(.land-eyebrow, .land-login a, .land-price a) { color: var(--accent); opacity: 1; }
+    & .land-hero .land-actions a.btn-primary { background: var(--accent); color: var(--accent-text); }
+    & .land-hero .land-actions a.btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--text); }
+    & .land-hero a:focus-visible { outline-color: var(--accent); }
+    & .land-demo { background-color: var(--bg); }
+    & .land-demo figcaption { border-color: var(--folio-rule); }
+    &:not(.lite) .land-demo::before, &:not(.lite) .doc > h1:first-child::before {
+      content: "";
+      display: block;
+      width: min(100%, 490px);
+      aspect-ratio: 490 / 131;
+      margin: 0 auto 12px;
+      background: url("/folio/alps.svg") center bottom / contain no-repeat;
+    }
+    & :is(.mkt-foot, .land-foot, .odstop-foot) { border-block-start: 3px double var(--folio-rule); padding-block-start: 10px; }
+    & :is(.doc, .about, .tc-table) :is(th, summary), & .form legend { font-weight: 800; }
+
+    /* Study desk, exercises, flashcards and notebook library. Do not select
+       the notebook sheet or canvas, answer status colours or selectable inks. */
+    & #path-content > .folio-index-intro {
+      background-image: var(--folio-grain), var(--folio-hatch);
+      background-size: auto, 100% 8px;
+      background-position: 0 0, bottom;
+      background-repeat: repeat, no-repeat;
+    }
+    & .folio-index-art { height: auto; }
+    @media (min-width: 1000px) and (hover: hover) {
+      /* A real grid cell keeps the drawing clear of long chapter names. */
+      &:not(.lite) body:not(.docked, .pad-open, .tk-open) > #view-path:not(.in-okno) #path-content > .folio-index-intro {
+        grid-template-columns: minmax(0, 1fr) min(32%, 390px) clamp(88px, 12vw, 140px);
+      }
+      &:not(.lite) body:not(.docked, .pad-open, .tk-open) > #view-path:not(.in-okno) #path-content > .folio-index-intro::before {
+        content: "";
+        grid-column: 2;
+        grid-row: 1;
+        aspect-ratio: 490 / 131;
+        width: 100%;
+        background: url("/folio/alps.svg") center / contain no-repeat;
+      }
+    }
+    & .folio-index-progress { border-radius: var(--folio-corners); overflow: hidden; }
+    & .folio-index-progress::-webkit-progress-bar { background-color: var(--surface-2); box-shadow: inset 0 0 0 1px var(--folio-rule); }
+    & .folio-index-progress::-webkit-progress-value { background: var(--folio-hatch), var(--accent); }
+    & :is(.tp-bar, .lvl-bar, .pn-bar, .zb-bar, .kv-bar, .score-bar, .fc-progress, .check-bar, .lab-vod-proga) {
+      border-radius: 2px 5px 3px 4px;
+      background-image: var(--folio-hatch);
+    }
+    & :is(.task, .fc-face, .fc-start, .scan-answer, .solution, .feedback, .kv-opt, .choice, .tb-opt,
+           .sch-g-cell, .zb-slot, .gm-item, .gm-item-btn, .style-card, .task-data, .report-box, .hint-box, .fb-card) {
+      border-radius: var(--folio-corners);
+    }
+    & :is(.tb-topic, .lab-card-head, .uci-3d-card, .uci-3d-veja, .gm-item, .fc-row-btns, .sch-card-head, .kv-qn, .tc-body, .zv-knj-glava) {
+      text-underline-offset: .22em;
+    }
+    & :is(.tb-num, .gm-card-ic, .zv-vrsta-ikona, .uci-3d-veja-ikona, .k3-veja-ikona, .unit .node-dot, .zb-thumb) {
+      border-radius: var(--folio-oval);
+    }
+    & :is(.uci-3d-veja-ikona, .k3-veja-ikona, .k3-zvezda-ic) {
+      box-shadow: inset 0 0 0 2px currentColor, inset 0 0 0 5px var(--folio-rule);
+    }
+    & :is(.zv-gumb, .zv-n-gumb, .zv-slog-gumb, .zv-izbor-gumb, .zv-izbira, .zv-prip-gumb, .zv-element-izbira) {
+      border-radius: var(--folio-corners);
+    }
+    & :is(.zv-gumb, .zv-n-gumb, .zv-slog-gumb, .zv-prip-gumb, .icon-btn, .gc-btn, .okno-btn)[aria-pressed="true"] {
+      box-shadow: inset 0 -3px 0 currentColor;
+    }
+    /* The conversation remains an open writing surface. */
+    & .messages {
+      background-image: var(--folio-grain), repeating-linear-gradient(transparent 0 30px, color-mix(in srgb, var(--muted) 9%, transparent) 30px 31px);
+    }
+    & :is(.msg.assistant, .land-msg.tutor) {
+      border: 1px solid var(--folio-rule);
+      border-image: var(--folio-edge) 9 / 8px;
+      border-radius: var(--folio-corners);
+      box-shadow: 1px 2px 0 var(--border);
+    }
+    & :is(.msg.user, .land-msg.me) {
+      border-radius: 11px 5px 4px 9px / 5px 10px 4px 9px;
+      box-shadow: inset 0 0 0 1px var(--text), 2px 2px 0 var(--text);
+    }
+    &:not(.lite) .empty .tutor-avatar.big, &:not(.lite) .msg.assistant::before {
+      background: #f4e3bf url("/folio/compass.svg") center / contain no-repeat;
+      border-radius: var(--folio-oval);
+      box-shadow: inset 0 0 0 1.5px #432e22, 1px 2px 0 var(--folio-rule);
+    }
+    &:not(.lite) .empty .tutor-avatar.big svg.i { opacity: 0; }
+    &:not(.lite) .msg.assistant::after { content: none; }
+    & .composer-row { border-color: var(--folio-rule); border-block-start-style: dashed; }
+    & .composer-row:focus-within { border-block-start: 2px solid var(--accent); }
+    & .composer textarea, & .sc-input, & .sc-h-note { font-family: var(--folio-type); }
+    & :is(.sc-screen, .sc-entry, .sc-h-row, .gc-list, .gc-pop, .sc-panel, .sc-consts, .gc-use, .tl-body, .fm-body) {
+      background-image: var(--folio-grain);
+    }
+    & .sc-history {
+      background-image: linear-gradient(90deg, transparent 16px, rgb(192 88 60 / .35) 16px 17px, transparent 17px),
+        repeating-linear-gradient(transparent 0 30px, color-mix(in srgb, var(--text) 8%, transparent) 30px 31px);
+    }
+    & .sc-entry { border-top: 3px double var(--folio-paper-border); }
+    & .sc-empty { font-family: var(--folio-type); }
+    & .sc-keys, & .tk {
+      background-color: #2b2420;
+      background-image: repeating-linear-gradient(124deg, transparent 0 4px, rgb(236 198 139 / .06) 4px 5px);
+      box-shadow: inset 0 2px 0 #af8d56, inset 0 4px 0 #17110e;
+    }
+    & .tk {
+      --tk-key: #fff2d6;
+      --tk-fn: #e3c893;
+      --tk-board: #2b2420;
+      --tk-ink: #322319;
+      --tk-dim: #f6e5c4;
+      color: var(--tk-dim);
+      border-top-color: #17110e;
+    }
+    & .tk :is(.tk-tab, .tk-hide, .tk-moje-hint) { color: var(--tk-dim); }
+    & .tk :is(.tk-chip, .tk-subtab) { border-radius: var(--folio-corners); background: #f9eacf; color: #38291e; border-color: #ae884d; }
+    & .tk .tk-chip.unit { color: #842d20; }
+    & .tk .tk-tab.on, & .tk .tk-subtab.on { background: #ffedc7; color: #842d20; box-shadow: inset 0 -3px 0 #c1613e; }
+    & .tk .tk-k:not(.letter), & .sc .sc-key, & .sc .sc-mk {
+      border-radius: 46% 49% 45% 48% / 33% 34% 39% 37%;
+      box-shadow: inset 0 0 0 1px #805d31, inset 0 0 0 2px #fff9e6, inset 0 -3px 0 #bc9a65, 0 2px 0 #100e0b;
+      font-weight: 700;
+    }
+    & .tk .tk-k:not(.letter) { color: var(--tk-ink); background: var(--tk-key); }
+    & .tk .tk-k.fn { background: var(--tk-fn); }
+    & .tk .tk-k.dig { background: #fffaf0; }
+    & .tk .tk-k .tk-v { color: #64503a; }
+    & .tk .tk-k.moje.del { color: #92281e; }
+    & .tk .tk-k.letter { color: var(--tk-dim); border-color: #dfc798; }
+    & .tk .tk-k.letter.on { color: var(--tk-ink); background: var(--tk-fn); }
+    & .tk .tk-k:is(.go, .shift.on), & .sc .sc-key:is(.eq, [aria-expanded="true"], .second[aria-pressed="true"]) {
+      background: #8c3428; color: #fff8e9;
+      box-shadow: inset 0 0 0 1px #dca765, inset 0 -3px 0 #561d15, 0 2px 0 #130d09;
+    }
+    & .tk .tk-k.shift.lock { box-shadow: inset 0 0 0 1px #ffedc7, inset 0 -5px 0 #ffedc7; }
+    & .tk-rows[data-layer="abc"] .tk-k:not(.fn, .go, .space), & .sc .sc-key.digit, & .tk .tk-prev {
+      font-family: var(--folio-type);
+      border-radius: var(--folio-oval);
+    }
+    & .tk .tk-k:is(.word, .space, .dej, .txt), & .sc .sc-mk { border-radius: 8px 11px 7px 10px; }
+    & .sc .sc-mk { background: #fff2d6; color: #33251b; }
+    & .tk .tk-k:is(.down, :active), & .sc :is(.sc-key, .sc-mk):is(.down, :active) {
+      box-shadow: inset 0 2px 4px #735327, inset 0 0 0 2px #af8b53;
+    }
+    & .tk :is(.tk-k, .tk-tab, .tk-hide, .tk-chip, .tk-subtab):focus-visible,
+    & .sc .sc-key:focus-visible {
+      outline: 2px solid #ffc867;
+      outline-offset: 1px;
+    }
+    & .sc .sc-mk:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    /* The 3D stage keeps its own camera, scientific textures and native labels. */
+    & .k3 {
+      --folio-edge: url("/folio/edge-dark.svg");
+      --folio-rule: #bca27b;
+    }
+    & .k3 :is(.k3-kartica, .k3-info, .k3-zvezda, .k3-list, .k3-izbor-seznam, .a3-kartica, .a3-list, .a3-meni, .mk-sekcija, .mk-izb-okno) {
+      border-image: var(--folio-edge) 9 / 9px;
+      border-radius: var(--folio-corners);
+      box-shadow: 2px 3px 0 rgb(0 0 0 / .48);
+    }
+    & .k3 :is(.k3-spodaj, .k3-kartica-besedilo, .a3-list-telo, .mk-sekcija, .k3-list-vsebina) {
+      background-image: var(--folio-grain);
+    }
+    & .k3 :is(.k3-pill, .a3-pill, .k3-izbor, .k3-iskalnik, .a3-iskanje, .mk-iskanje, .mk-obj, .mk-izb-gumb) {
+      border-radius: var(--folio-corners);
+      border-color: var(--folio-rule);
+    }
+    & .k3 :is(.k3-iskalnik, .a3-iskanje):focus-within { outline: 2px solid var(--k3-accent); outline-offset: 2px; }
+    & .k3 :is(.k3-pill, .a3-pill, .a3-krog, .k3-krog)[aria-pressed="true"] { box-shadow: inset 0 -3px 0 currentColor; }
+  }
+
+  /* The 24 drawings share one request. The original SVG remains in place and
+     is restored by the cascade on load failure, style change or high contrast. */
+  :root[data-folio-stamps]:is([data-style="cist"], :not([data-style])) {
+    & [data-i="map"] { --stamp: 0% 0%; }
+    & [data-i="book-open"], & [data-i="graduation-cap"] { --stamp: 20% 0%; }
+    & [data-i="message-circle"] { --stamp: 40% 0%; }
+    & [data-i="scan-line"], & [data-i="camera"] { --stamp: 60% 0%; }
+    & [data-i="calculator"] { --stamp: 80% 0%; }
+    & [data-i="medal"], & [data-i="award"] { --stamp: 100% 0%; }
+    & [data-i="user"] { --stamp: 0% 33.333333%; }
+    & [data-i="clipboard-check"] { --stamp: 20% 33.333333%; }
+    & [data-i="gamepad-2"] { --stamp: 40% 33.333333%; }
+    & [data-i="calendar"], & [data-i="calendar-days"] { --stamp: 60% 33.333333%; }
+    & [data-i="newspaper"] { --stamp: 80% 33.333333%; }
+    & [data-i="chart-column"] { --stamp: 100% 33.333333%; }
+    & [data-i="settings"] { --stamp: 0% 66.666667%; }
+    & [data-i="trophy"] { --stamp: 20% 66.666667%; }
+    & [data-i="message-square-heart"] { --stamp: 40% 66.666667%; }
+    & [data-i="notebook-pen"] { --stamp: 60% 66.666667%; }
+    & [data-i="flask-conical"] { --stamp: 80% 66.666667%; }
+    & [data-i="box"] { --stamp: 100% 66.666667%; }
+    & [data-i="chart-spline"] { --stamp: 0% 100%; }
+    & [data-i="ruler"] { --stamp: 20% 100%; }
+    & [data-i="atom"] { --stamp: 40% 100%; }
+    & [data-i="timer"] { --stamp: 60% 100%; }
+    & [data-i="smartphone"] { --stamp: 80% 100%; }
+    & [data-i="pencil"] { --stamp: 100% 100%; }
+
+    & :is(.tab, .ic, .uci-tabs, .calc-modes, .land-ic, .land-gar-ic, .with-icon, .chat-head,
+           .pm-item, .okno-ic, .scan-cam-ic, .scan-side, .composer-row, .topic-top, .k3-zvezda-ic)
+      svg.i:is(
+        [data-i="map"], [data-i="book-open"], [data-i="graduation-cap"], [data-i="message-circle"],
+        [data-i="scan-line"], [data-i="camera"], [data-i="calculator"], [data-i="medal"], [data-i="award"],
+        [data-i="user"], [data-i="clipboard-check"], [data-i="gamepad-2"],
+        [data-i="calendar"], [data-i="calendar-days"], [data-i="newspaper"], [data-i="chart-column"],
+        [data-i="settings"], [data-i="trophy"], [data-i="message-square-heart"],
+        [data-i="notebook-pen"], [data-i="flask-conical"], [data-i="box"],
+        [data-i="chart-spline"], [data-i="ruler"], [data-i="atom"],
+        [data-i="timer"], [data-i="smartphone"], [data-i="pencil"]
+      ) {
+      background-image: url("/folio/stamps.svg");
+      background-size: 600% 400%;
+      background-position: var(--stamp);
+      background-repeat: no-repeat;
+      stroke: transparent;
+      fill: none;
+      padding: 0;
+      border-radius: 0;
+      transition: none;
+    }
+  }
+  /* Reserve the same boxes before and after the sheet arrives. */
+  :root:is([data-style="cist"], :not([data-style])) {
+    & .tabbar .tab svg.i { padding: 2px; width: 30px; height: 30px; }
+    & .topbar .tab svg.i { width: 1.48em; height: 1.48em; }
+    & :is(.list-row .ic, .set-grp-head .ic, h1.with-icon) > svg.i {
+      width: 32px;
+      height: 32px;
+    }
+    & .land-ic { background: none; box-shadow: none; }
+    & .land-ic svg.i { width: 42px; height: 42px; }
+  }
+}
+
+/* Folio 6. Rokopis samo na učnem listu. Pisava iz istega lokalnega paketa
+   kot v Zvezku se prenese šele ob vidnem besedilu. Latin-ext vključuje ČŠŽ. */
+@font-face {
+  font-family: "Folio Roka";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/vendor/caveat/files/caveat-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+0300-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "Folio Roka";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/vendor/caveat/files/caveat-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.folio-study, .folio-mark { display: none; }
+@media screen and (forced-colors: none) {
+  :root:is([data-style="cist"], :not([data-style])) {
+    --folio-roka: "Folio Roka", "Bradley Hand", "Segoe Print", var(--folio-head);
+    --folio-mrezica: color-mix(in srgb, var(--text) 6%, transparent);
+    --folio-skica: var(--folio-grain), linear-gradient(var(--folio-mrezica) 1px, transparent 1px),
+      linear-gradient(90deg, var(--folio-mrezica) 1px, transparent 1px);
+    --folio-medenina: url("#mat-folio-medenina") #dca453;
+    --folio-les: url("#mat-folio-les") #d8ae74;
+    &.lite { --folio-roka: var(--folio-head); }
+    & .tb-lesson-grid, & .tb-lesson-grid > * { min-width: 0; }
+
+    /* Enote, zapisi kod, vnosi, formule in oznake pri oseh imajo svojo tipografijo. */
+    & :is(.tb-main .tb-title, .tb-unit h2, .tb-part-head h2, .tb-book h2, .tb-lesson-grid h2,
+      .tb-lesson-grid :is(h3, h4, .sub-head), .lab-stage h2.lab-title, .lab-card-head h3, .lab-group > h2) {
+      font-family: var(--folio-roka);
+      font-weight: 700;
+      font-synthesis: none;
+      font-style: normal;
+      letter-spacing: normal;
+      line-height: 1.14;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+    & .tb-main h1.tb-title, & .lab-stage h2.lab-title {
+      font-size: clamp(2.15rem, 1.85rem + 1.2vw, 3.15rem);
+      margin-block: .14em .26em;
+      padding-bottom: .18em;
+      background: var(--folio-stroke) left bottom / min(170px, 52%) .13em no-repeat;
+    }
+    & :is(.tb-unit h2, .tb-part-head h2, .tb-book h2, .tb-lesson-grid h2, .lab-group > h2) {
+      font-size: clamp(1.7rem, 1.57rem + .55vw, 2.05rem);
+      color: var(--accent);
+    }
+    & .tb-lesson-grid :is(h3, h4, .sub-head), & .lab-card-head h3 { font-size: 1.55rem; }
+    & .tb-lesson-grid :is(.explanation, .tb-goals, .tb-q, .tb-why, .tb-opt, .tb-alt-body, .tb-pretest p, .tb-ans,
+      .tb-checks > ol, .tb-checks > p, .tb-locked p, .tb-step > p),
+    & :is(.lab-desc, .lab-intro, .demo-try, .demo-readout > p, .lab-hint, .lab-notes, .sk-hint, .risba figcaption) {
+      font-family: var(--folio-roka);
+      font-size: clamp(1.33rem, 1.26rem + .35vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+    & .tb-lesson-grid :is(.tb-crumb, .tb-sel-hint), & .tb-topic .tb-name {
+      font: 600 1.35rem/1.26 var(--folio-roka);
+    }
+    & .tb-section .explanation :is(p, li, blockquote, summary, td, th), & .tb-alt-body p {
+      font-family: var(--folio-roka);
+      font-size: inherit;
+      line-height: inherit;
+    }
+    & .tb-lesson-grid :is(b, strong) { font-weight: 700; }
+    & .tb-lesson-grid :is(code, pre, kbd, samp) { font: 1rem/1.55 var(--font-mono); }
+    & .tb-lesson-grid :is(.explanation, .tb-opt, .tb-why, .tb-q, .tb-goals, .tb-alt-body) .katex {
+      font-size: max(1.08rem, .91em);
+    }
+    & :is(.tb-section, .tb-checks, .tb-demo, .lab-stage > .lab-bench) {
+      border-radius: var(--folio-corners);
+      background-image: var(--folio-grain);
+      border-image: var(--folio-edge) 9 / 8px;
+      box-shadow: 2px 3px 0 color-mix(in srgb, var(--text) 18%, transparent);
+    }
+    & .tb-section > h2 { border-block-end: 1px solid var(--border); padding-block-end: 5px; }
+    & :is(.tb-tools, .lab-stage > .lab-bench, .lab-stage > .lab-locked) { clear: both; }
+    &:not(.lite) .folio-study {
+      display: block;
+      float: inline-end;
+      width: min(29%, 160px);
+      aspect-ratio: 5 / 4;
+      margin: 0 0 .4rem .65rem;
+      pointer-events: none;
+      user-select: none;
+    }
+    & .folio-study > svg:not(.i) { width: 100%; height: auto; margin: 0; display: block; }
+    &.dark .folio-study { background-color: #efdbb5; border-radius: var(--folio-corners); }
+    &.lite .folio-study:empty { display: none; }
+    & .lab-stage .lab-title > span { min-width: 0; }
+    & .lab-stage .lab-title > svg.i { width: .72em; height: .72em; }
+    & .tb-lesson-grid .tb-main .risba .rs { font-family: var(--font); }
+
+    /* Risanje v izvornih koordinatah SVG. Stikala plasti ter barve vzorcev,
+       pH, svetlobnih žarkov, atomov, kazalnikov in uporov ostanejo pri modelu. */
+    & :is(.textbook, .gr-video, .lab-view, .demo) {
+      --demo-a: #b85927;
+      --demo-b: #207d72;
+      --demo-c: #805399;
+    }
+    &.dark :is(.textbook, .gr-video, .lab-view, .demo) {
+      --demo-a: #ffb978;
+      --demo-b: #73cfb4;
+      --demo-c: #d3a8ee;
+    }
+    & .demo.lab {
+      --mat-st-rob: var(--text);
+      --mat-st-crta: var(--text);
+      --mat-stena: var(--folio-grain), var(--surface);
+      --mat-ozadje: var(--surface);
+      --mat-miza-0: #efd1a0;
+      --mat-miza-1: #cd9c64;
+      --mat-miza-2: #996336;
+      --mat-mer-0: var(--surface);
+      --mat-mer-1: var(--surface-2);
+      --mat-mer-2: var(--border);
+    }
+    & :is(.demo-svg:not(.lab-foto-on, .sk-svg), .risba > svg.rs, .demo-stage > canvas) {
+      background-image: var(--folio-skica);
+      background-size: auto, 21px 21px, 21px 21px;
+      border-radius: var(--folio-corners);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    & :is(.demo-svg.tg-graph, .demo-svg.lab-graph, .risba .rs:has(.rs-grid)) { background-image: var(--folio-grain); }
+    & :is(.demo-svg, .rs) :is(.axis, .graph-line, .guide, .grid, .shape, .vec, .string, .wire, .beaker, .ground, .spring, .rs-l, .rs-axis) {
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    & .demo-svg .folio-mark { display: inline; pointer-events: none; }
+    & .demo-svg .folio-standard { display: none; }
+    & .demo-svg .folio-arc { fill: none; stroke: var(--accent); stroke-width: 1.15; stroke-dasharray: 4 3; }
+    & .demo-svg .folio-glint { fill: none; stroke: #fff7de; stroke-width: 2; stroke-linecap: round; opacity: .8; }
+    & .demo-svg .folio-wheel { fill: none; stroke: #f8d699; stroke-width: 1.6; stroke-linecap: round; }
+    & .demo-svg .folio-oak { fill: var(--folio-les); stroke: var(--text); stroke-width: 1.25; }
+    & .demo-svg :is(.folio-brass, .ball, .lab-sil-mass) { fill: var(--folio-medenina); stroke: var(--text); stroke-width: 1.4; }
+    & .demo-svg .box { fill: var(--surface-2); stroke-width: 1.7; }
+    & .demo-svg :is(.ground, .string, .wire, .beaker) { stroke: var(--text); }
+    & .demo-svg .shape:not(.dashed) { stroke-width: 1.7; stroke-linejoin: round; }
+    & .demo-svg :is(.meter, .lab-meter-body, .lab-glass, .lab-ek-glass) { stroke: var(--text); stroke-linejoin: round; }
+    & .demo-svg :is(.lab-gib-miza, .mat-miza, .lab-sil-les, .mat-les) { fill: var(--folio-les); }
+    & .demo-svg :is(.mat-kovina, .mat-naprava, .mat-valj-x, .mat-valj-y) { fill: url("#mat-folio-pero") transparent; }
+    & .demo-svg .mat-tek { fill: url("#mat-folio-voda") transparent; opacity: .5; }
+    & .demo-svg .mat-senca { fill: url("#mat-folio-pero") transparent; opacity: .55; }
+    & .demo-svg :is(.lab-gib-skripec, .lab-gib-kolo) { fill: #a0432c; stroke: #422c1f; stroke-width: .8; }
+    & .demo-svg .lab-gib-os { fill: #ebba67; stroke: #452c1d; stroke-width: .4; }
+    & .demo-svg .lab-gib-telo { fill: #427769; stroke: var(--text); }
+    & .demo-svg :is(.lab-gib-nit, .lab-gib-vrvica, .lab-gib-nosilec) { stroke: var(--text); }
+    & .demo-svg :is(.lab-bubble, .lab-top-bubble, .lab-tit-air) { stroke: var(--mat-st-crta); stroke-width: .6; }
+    & .demo-svg .lab-smoke { animation-timing-function: steps(19, end); }
+    & .demo-svg .lab-rise { animation-timing-function: steps(17, end); }
+    & .demo-svg .lab-ek-spin { animation-timing-function: steps(5, end); }
+    & .demo-svg .lab-rk-flame { animation-timing-function: steps(2, end); }
+    & :is(.demo-try, .demo-val, .lab-lcd, .lab-grp, .lab-step, .demo-table, .lab-table, .sk-chip, .sk-frame) {
+      border-radius: var(--folio-corners);
+      box-shadow: inset 0 0 0 1px var(--folio-rule), 1px 2px 0 var(--border);
+    }
+    & :is(.demo-slider, .rs-drsnik) input[type="range"] { accent-color: var(--accent); }
+    & :is(.demo-controls, .lab-meters, .demo-layers, .lab-tit-top) { min-width: 0; }
+    & .demo-try { border-inline-start: 3px double var(--accent); }
+    & .demo-val b, & .lab-lcd b, & .demo-slider output { font-variant-numeric: tabular-nums; }
+    & :is(.sk-frame, .lab-table, .demo-table) { background-image: var(--folio-grain); }
+    & .lab-card { border-image: var(--folio-edge) 9 / 8px; background-image: var(--folio-grain); }
+    & .k3-oder:not(.k3-ink *)::after {
+      background-image: var(--folio-grain), repeating-linear-gradient(124deg, transparent 0 5px, rgb(55 36 21 / .075) 5px 6px);
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-style="cist"] .demo-svg :is(.lab-smoke, .lab-rise, .lab-ek-spin, .lab-rk-flame) { animation: none; }
+  }
+}

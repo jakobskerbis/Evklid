@@ -16,7 +16,7 @@ const PARTS = [
 ];
 // Slogi: vzorec barv (ozadje, okno, poudarek) in pisava, v kateri je napisano ime.
 const STYLES = [
-  ["cist", t("ap.styleCist"), t("ap.styleCistText"), ["#f6f7f9", "#ffffff", "#2353d1"], "Instrument Sans Variable"],
+  ["cist", "Folio", t("ap.styleCistText"), ["#f6ecd7", "#eee0c7", "#92372c"], "Nunito Variable"],
   ["igriv", t("ap.styleIgriv"), t("ap.styleIgrivText"), ["#fff6ea", "#ffc56b", "#6a3bd6"], "Nunito Variable"],
 ];
 // Zgodovinski slogi iz tabele v theme.js (ERAS): ime ap.style<Slog>, vzorec iz svetlih barv (ozadje, pas, poudarek), pisava naslovov.

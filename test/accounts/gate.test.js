@@ -23,7 +23,11 @@ test("brez gesla: stran za prijavo namesto okna brskalnika, API vrne 401", () =>
   const r = await fetch(base + "/", { headers: html });
   assert.equal(r.status, 401);
   assert.equal(r.headers.get("www-authenticate"), null);
-  assert.match(await r.text(), /name="geslo"/);
+  const stran = await r.text();
+  assert.match(stran, /name="geslo"/);
+  assert.match(stran, /class="alpe" src="data:image\/svg\+xml;base64,/);
+  assert.match(stran, /aria-label="Geslo"/);
+  assert.doesNotMatch(stran, /<script\b|<link rel="stylesheet"/);
   const a = await fetch(base + "/api/x");
   assert.equal(a.status, 401);
   assert.match((await a.json()).error, /prijava/);

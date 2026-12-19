@@ -722,3 +722,18 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-lekcije-vrstica { display: grid; gap: 2px; text-align: start; min-height: 44px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .k3-lekcije-vrstica:hover, .k3-lekcije-vrstica:focus-visible { background: var(--k3-povrsina-2); }
 .k3-lekcije-vrstica small { opacity: 0.75; }
+
+/* Folio mathematical engraving: an explicit model presentation, not an atlas-wide filter. */
+.k3.k3-ink .k3-oder {
+  background-image: repeating-linear-gradient(0deg, transparent 0 29px, rgb(91 64 37 / 0.045) 29px 30px);
+}
+.k3.k3-ink .k3-oder::after { background: none; }
+.k3.k3-ink .k3-merilo { --k3-muted: #493829; font-weight: 650; }
+.k3.k3-ink .k3-povzetek {
+  background: #fff3da; color: #30221a; border-color: #775c42; border-radius: 2px;
+  box-shadow: 2px 2px 0 rgb(48 34 26 / 0.16);
+}
+.k3.k3-ink .k3-platno:focus-visible { box-shadow: inset 0 0 0 3px #92372c; }
+@media (forced-colors: active) {
+  .k3.k3-ink .k3-povzetek { box-shadow: none; border-color: CanvasText; background: Canvas; color: CanvasText; }
+}

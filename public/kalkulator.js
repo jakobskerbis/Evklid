@@ -68,4 +68,7 @@ document.querySelector(".calc-modes").addEventListener("click", (e) => {
   const b = e.target.closest("[data-calc-mode]");
   if (b) setMode(b.dataset.calcMode);
 });
-setMode(q.get("mode"));
+setMode(q.get("mode")).then((tl) => {
+  // Direct preview link for the real calculator tool, not a second application.
+  if (mode === "tools" && q.get("mode") === "tools" && q.get("tool") === "telesa") tl?.show?.("telesa");
+});

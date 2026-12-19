@@ -4,6 +4,7 @@
 // hkrati (ne raven za ravnijo uvozov), pogovor s seznama prenesen že ob dotiku.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -330,8 +331,9 @@ test("Vnaprej prenesen pogovor zastari s sporočilom inštruktorju: po pošiljan
   assert.deepEqual(napake, []);
 });
 
-test("Učna pot: utrip trenutne teme teče na GPU (samo transform/opacity), ob »manj gibanja« ostane senca pritiska", opts, async (t) => {
+test("Učna pot (Igriv): utrip trenutne teme teče na GPU (samo transform/opacity), ob »manj gibanja« ostane senca pritiska", opts, async (t) => {
   const { p } = await pripravi(t);
+  await p.evaluate(() => localStorage.setItem("evklid.theme", JSON.stringify({ style: "igriv", mode: "light" })));
   await p.goto(p.url().replace("/healthz", "/"));
   await p.waitForSelector("#view-path .node.current");
   const tece = await p.evaluate(() =>
@@ -358,6 +360,25 @@ test("Učna pot: utrip trenutne teme teče na GPU (samo transform/opacity), ob �
   assert.equal(senca.anim, 0);
   assert.equal(senca.krog, "none");
   assert.notEqual(senca.senca, "none");
+});
+
+test("Učna pot (Folio): vidno označena naslednja tema brez stalnega utripa, dejanski napredek", opts, async (t) => {
+  const { p } = await pripravi(t);
+  await p.goto(p.url().replace("/healthz", "/"));
+  await p.waitForSelector("#view-path .node.current");
+  await p.waitForSelector("#view-path .folio-index-intro");
+  const m = await p.evaluate(() => {
+    const node = document.querySelector("#view-path .node.current");
+    const progress = document.querySelector(".folio-index-progress");
+    return { theme: getComputedStyle(document.documentElement).getPropertyValue("--folio-revision").trim(), border: getComputedStyle(node).borderInlineStartWidth, data: node.dataset.open, value: progress?.value, max: progress?.max, continuous: document.getAnimations().filter(a => a.effect?.getComputedTiming().iterations === Infinity && a.effect.target?.closest?.("#view-path .node.current")).length };
+  });
+  // Točno različico preveri folio.test.js. Tu preverimo, ali je brskalnik dobil isti slog.
+  const rev = readFileSync(path.join(PUBLIC, "folio.css"), "utf8").match(/--folio-revision:\s*(\d+);/);
+  assert.ok(rev);
+  assert.equal(m.theme, rev[1]);
+  assert.ok(parseFloat(m.border) >= 2 && m.data);
+  assert.ok(m.max > 0 && m.value >= 0 && m.value <= m.max);
+  assert.equal(m.continuous, 0);
 });
 
 test("Menjava pogleda: vrstica zavihkov se ne meri sredi tapa (--tabbar-h in zgornji zavihki v naslednjem okvirju)", opts, async (t) => {

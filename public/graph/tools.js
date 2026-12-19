@@ -14,6 +14,7 @@ import { formulaToCalc, vRadianih, formulaPlot } from "./formula-calc.js";
 import { chemText, chemTex } from "./molska.js";
 import { probTool } from "./tools-prob.js";
 import { anaTools } from "./tools-ana.js";
+import { createSolids, solidTitle } from "./folio-telesa.js";
 import { testsTool, tvmTool, tableTool } from "./tools-test.js";
 import { statsTool } from "./tools-stats.js";
 import { sheetTool } from "./tools-sheet.js";
@@ -28,6 +29,7 @@ const TOOLS = [...new Set(Object.values(TOOL_GROUPS).flatMap((g) => g.flatMap(([
  */
 export function createTools(root, opts) {
   const { t, icon } = opts;
+  const toolName = (k) => k === "telesa" ? solidTitle(t, opts.locale?.()) : t(`sc.tool.${k}`);
   const comma = () => usesComma(opts.locale?.());
   // v orodjih dovolj 8 veljavnih mest (5,0990195 namesto 5,09901951359)
   const num = (v, mode = "auto") => formatNumber(Number.isFinite(v) ? Number(v.toPrecision(8)) : v, { mode, comma: comma() });
@@ -66,7 +68,7 @@ export function createTools(root, opts) {
     for (const k of TOOLS)
       for (const s of subjects) {
         const g = TOOL_GROUPS[s].find(([, l]) => l.includes(k));
-        const hay = g && fold(`${t(`sc.tool.${k}`)} ${t(`subj.${s}`)} ${t(`sc.tg.${g[0]}`)}`);
+        const hay = g && fold(`${toolName(k)} ${t(`subj.${s}`)} ${t(`sc.tg.${g[0]}`)}`);
         if (hay && words.every((w) => hay.includes(w))) {
           out.push({ k, subj: s, topic: g[0] });
           break;
@@ -86,7 +88,7 @@ export function createTools(root, opts) {
     nav.topics.hidden = searching;
     nav.topics.innerHTML = groups.map(([id]) => chip("data-topic", id, t(`sc.tg.${id}`), id === place.topic)).join("");
     const list = searching ? matches(query) : (groups.find(([id]) => id === place.topic) || groups[0])[1].map((k) => ({ k, ...place }));
-    nav.pick.innerHTML = list.map(({ k, subj: s, topic }) => chip("data-tool", k, t(`sc.tool.${k}`), k === tool).replace("<button ", `<button data-subj="${s}" data-topic="${topic}" `)).join("");
+    nav.pick.innerHTML = list.map(({ k, subj: s, topic }) => chip("data-tool", k, toolName(k), k === tool).replace("<button ", `<button data-subj="${s}" data-topic="${topic}" `)).join("");
     nav.pick.hidden = !list.length;
     nav.none.hidden = !!list.length;
   }
@@ -454,6 +456,7 @@ export function createTools(root, opts) {
     ode: ana.ode,
     err: ana.err,
     plot3: ana.plot3,
+    telesa: (el) => createSolids(el, opts),
     units: (el) => createUnits(el, { t, icon, locale: opts.locale, onInsert: opts.onInsert }),
     stats: (el) => statsTool(el, ctx),
     sheet: (el) => sheetTool(el, ctx),

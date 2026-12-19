@@ -181,6 +181,7 @@ function renderExperiment() {
   const showOffer = !isStoreApp() && (!offers || (offers.show && offers.prices));
   box().innerHTML = `<div class="lab-stage">
     <button type="button" class="ghost back lab-back" data-lab-back>${icon("arrow-left")}<span>${esc(t("nav.lab"))}</span></button>
+    <span class="folio-study" aria-hidden="true"></span>
     <h2 class="lab-title" dir="auto">${icon("flask-conical")}<span>${esc(x.title)}</span></h2>
     <p class="lab-desc" dir="auto">${esc(x.desc)}</p>
     ${x.locked || !D.askTutor ? "" : `<button type="button" class="secondary lab-ask" data-lab-ask>${icon("message-circle")}<span>${esc(t("task.askTutor"))}</span></button>`}
@@ -196,6 +197,9 @@ function renderExperiment() {
       .join("")}</div></section>`}
     <div class="lab-foot">${topicsHtml(x)}</div>
   </div>`;
+  const study = box().querySelector(".folio-study");
+  if (study && !document.documentElement.classList.contains("lite"))
+    import("./folio/studije.js").then(({ ozivi }) => ozivi(study, x.subject)).catch(() => study.remove());
   const m = box().querySelector(".lab-mount");
   if (m) m.dataset.labKey = x.key; // app.js odprtiPoskus: »Nastavi v poskusu« le v istem poskusu
   if (m) zazeni(x, m);

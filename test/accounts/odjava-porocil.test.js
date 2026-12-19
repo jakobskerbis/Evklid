@@ -36,8 +36,8 @@ test("GET: stran s potrditvijo (POST gumb), brez odjave; oblikovana kot stran 40
     // Pritrdilno vprašanje (pregled 3, S4: »Ali res ne želite …?« + »Ne, …« je dvoumno); e‑pošta z nedeljivim vezajem.
     assert.match(html, /<p>Se želite odjaviti od tedenskega poročila o učenju, ki vam ga pošiljamo po e\u2011pošti\?<\/p>/);
     assert.doesNotMatch(html, /ne želite/);
-    assert.match(html, /\.link\{[^}]*min-height:44px/, "povezava ≥ 40 px za dotik");
-    assert.match(html, /prefers-color-scheme:dark/, "temni način kot stran 404");
+    assert.match(html, /\.link\s*\{[^}]*\bmin-height:\s*44px\b/, "povezava ≥ 40 px za dotik");
+    assert.match(html, /prefers-color-scheme:\s*dark\b/, "temni način kot stran 404");
     assert.match(html, /<meta name="robots" content="noindex">/);
     assert.equal(weekly(), 1, "odpiranje povezave ne odjavi");
   });

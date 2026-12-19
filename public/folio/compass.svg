@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" fill="none">
+<!-- Original Evklid drawing: a lively drafting compass marks the learning index. -->
+<g stroke="#36251c" stroke-linecap="round" stroke-linejoin="round">
+<path d="M37 139q35 9 99 0M48 143q40 4 77 0" stroke-width="1.7" opacity=".58"/>
+<path d="M65 107q-8 18-21 26m56-25q8 17 20 24" stroke-width="5.3"/>
+<path d="M45 129q-5-3-10 2l-7 7q-1 5 7 6l14-1q8-2 6-7l-4-7zM120 129q7-4 12 1l10 8q2 5-6 7l-16-2q-7-2-7-7z" fill="#36251c" stroke-width="2.4"/>
+<path d="M80 45Q70 76 56 113l10 7q18-30 29-63M97 55q10 27 22 58l-9 6q-18-32-26-61" fill="#c69d59" stroke-width="3.1"/>
+<path d="M61 113l-5 17 12-10M114 113l5 17-11-11" fill="#36251c" stroke-width="2.4"/>
+<path d="M73 69Q51 72 43 90l-9 1M105 69q18 5 24-11l7-7" stroke-width="4.3"/>
+<path d="M34 89q-6-4-10-1l-6 7q-3 5 2 7l9-2 2 6q4 4 7 0l2-11-6-6z" fill="#fff3d4" stroke-width="2.6"/>
+<path d="M132 54q-5-7 0-13l9-3 16-9q4-1 5 2l-13 12 15 0q5 1 4 4l-20 5-7 8-7-1z" fill="#fff3d4" stroke-width="2.5"/>
+<path d="M77 21q-5-7-1-12 8-7 20-2 5 5 0 13" fill="#b54a34" stroke-width="3"/>
+<path d="M65 22q20-13 37 2 14 12 12 31-2 21-23 25-23 3-32-14-10-22 6-44z" fill="#e1ae61" stroke-width="3.4"/>
+<path d="M68 29q18-11 34 1 10 10 9 25-4 18-22 20-20 0-25-16-5-17 4-30z" fill="#fff1d3" stroke-width="1.8"/>
+<path d="M78 40q-4 0-4 9t4 10q5 0 5-10t-5-9zM93 39q-4 0-4 10t4 10q5 0 5-10t-5-10z" fill="#36251c" stroke-width="1.4"/>
+<path d="M73 45l7 3-7 3M89 44l7 3-7 3" fill="#fff1d3" stroke="none"/>
+<path d="M78 63q12 11 20-1-10 5-20 1z" fill="#36251c" stroke-width="1.4"/>
+<path d="M66 31q2-6 8-7M68 67l4 4M83 11l8-1M59 109l4-8M115 108l-3-8" stroke="#fff1d3" stroke-width="2" opacity=".8"/>
+<path d="M13 68l8-4m-5-5 3 12M151 15l4-7m-1 8 8 1" stroke-width="2.1"/>
+<path d="M9 115l7-3m1 9 7-5M153 117l6-3" stroke-width="1.5" opacity=".55"/>
+</g></svg>

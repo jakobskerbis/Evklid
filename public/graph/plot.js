@@ -144,7 +144,7 @@ export class GraphView {
 
   colors() {
     const root = document.documentElement;
-    const key = `${root.className}|${root.getAttribute("style") || ""}`;
+    const key = `${root.className}|${root.dataset.style || ""}|${root.getAttribute("style") || ""}`;
     if (this.cKey === key && this.cCache) return this.cCache;
     // Sonda zunaj strani nima slogov (prazna barva → črna mreža): takih barv ne shranimo.
     const live = this.host.isConnected;

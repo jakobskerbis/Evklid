@@ -7,6 +7,14 @@ import type { SFSymbol } from "sf-symbols-typescript";
 import { font, radius, useTheme } from "@/lib/theme";
 import { tap } from "@/lib/haptics";
 
+// Folio uporablja iste komponente tudi v načinu brez povezave. Robovi so
+// del pogleda, brez dodatnega sloja nad gumbi, polji in drsnimi seznami.
+const ink = StyleSheet.create({
+  paper: { borderRadius: radius.card, borderTopRightRadius: 10, borderBottomLeftRadius: 9, borderWidth: 1.5 },
+  key: { borderRadius: radius.button, borderTopRightRadius: 9, borderBottomLeftRadius: 8 },
+  title: { fontFamily: Platform.OS === "ios" ? "Georgia" : "serif", fontWeight: "700", fontStyle: "italic", letterSpacing: -0.4 },
+});
+
 export type IconName = { ios: SFSymbol; android: AndroidSymbol };
 
 // Puščice »naprej« se v jezikih od desne proti levi (arabščina, perzijščina, urdujščina) obrnejo.
@@ -57,8 +65,8 @@ export function TabScreen({ title, right, children, ...rest }: ScrollViewProps &
   const insets = useSafeAreaInsets();
   return (
     <Screen {...rest} contentContainerStyle={{ paddingTop: Platform.OS === "android" ? insets.top + 12 : 12 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-        <Text style={{ color: th.text, fontSize: 32, ...font(700), flexShrink: 1 }} accessibilityRole="header" numberOfLines={1}>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 4, paddingBottom: 6, borderBottomWidth: 2, borderBottomColor: th.text }}>
+        <Text style={{ color: th.text, fontSize: 32, ...ink.title, flexShrink: 1 }} accessibilityRole="header" numberOfLines={1}>
           {title}
         </Text>
         {right}
@@ -71,12 +79,12 @@ export function TabScreen({ title, right, children, ...rest }: ScrollViewProps &
 export function Card({ children, style, tone }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; tone?: "accent" | "ok" | "danger" | "gold" }) {
   const th = useTheme();
   const bg = tone === "accent" ? th.accentSoft : tone === "ok" ? th.okSoft : tone === "danger" ? th.dangerSoft : tone === "gold" ? th.goldSoft : th.surface;
-  return <View style={[{ backgroundColor: bg, borderRadius: radius.card, borderWidth: StyleSheet.hairlineWidth, borderColor: th.border, padding: 16, gap: 10 }, style]}>{children}</View>;
+  return <View style={[ink.paper, { backgroundColor: bg, borderColor: th.muted, boxShadow: [{ offsetX: 2, offsetY: 3, color: th.border }], padding: 16, gap: 10 }, style]}>{children}</View>;
 }
 
 export function Title({ children, size = 22 }: { children: React.ReactNode; size?: number }) {
   const th = useTheme();
-  return <Text style={{ color: th.text, fontSize: size, ...font(700) }} accessibilityRole="header">{children}</Text>;
+  return <Text style={{ color: th.text, fontSize: size, ...ink.title }} accessibilityRole="header">{children}</Text>;
 }
 
 export function Body({ children, muted, small, style, center }: { children: React.ReactNode; muted?: boolean; small?: boolean; center?: boolean; style?: object }) {
@@ -103,10 +111,11 @@ export function Button({ title, onPress, kind = "primary", icon, loading, disabl
       style={({ pressed }) => [
         {
           minHeight: 50,
-          borderRadius: radius.button,
+          ...ink.key,
           backgroundColor: bg,
-          borderWidth: kind === "secondary" ? 1.5 : 0,
-          borderColor: th.accent,
+          borderWidth: kind === "ghost" ? 0 : 1.5,
+          borderColor: kind === "secondary" ? th.accent : th.text,
+          boxShadow: kind === "ghost" || pressed || disabled || loading ? undefined : [{ offsetX: 1, offsetY: 2, color: th.text }],
           paddingHorizontal: iconOnly ? 14 : 18,
           flexDirection: "row",
           alignItems: "center",
@@ -119,7 +128,7 @@ export function Button({ title, onPress, kind = "primary", icon, loading, disabl
       ]}
     >
       {loading ? <ActivityIndicator color={fg} /> : icon ? <Icon name={icon} size={iconOnly ? 22 : 18} color={fg} /> : null}
-      {iconOnly ? null : <Text style={{ color: fg, fontSize: 17, ...font(700) }}>{title}</Text>}
+      {iconOnly ? null : <Text style={{ color: fg, fontSize: 17, flexShrink: 1, textAlign: "center", ...font(700) }}>{title}</Text>}
     </Pressable>
   );
 }
@@ -131,7 +140,7 @@ export function Field({ label, error, ...props }: TextInputProps & { label: stri
       <Text style={{ color: th.muted, fontSize: 14, ...font(600) }}>{label}</Text>
       <TextInput
         placeholderTextColor={th.muted}
-        style={{ minHeight: 50, borderRadius: radius.button, borderWidth: 1.5, borderColor: error ? th.danger : th.border, backgroundColor: th.surface, color: th.text, paddingHorizontal: 14, fontSize: 17, ...font() }}
+        style={{ ...ink.key, minHeight: 50, borderWidth: 1.5, borderBottomWidth: 2.5, borderColor: error ? th.danger : th.muted, backgroundColor: th.surface, color: th.text, paddingHorizontal: 14, fontSize: 17, ...font() }}
         accessibilityLabel={label}
         {...props}
       />
@@ -149,7 +158,7 @@ export function Row({ title, subtitle, icon, onPress, right, danger }: { title: 
       style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, opacity: pressed ? 0.6 : 1 })}
     >
       {icon ? (
-        <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: danger ? th.dangerSoft : th.accentSoft, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 36, height: 36, borderRadius: 18, borderTopLeftRadius: 13, borderWidth: 1.5, borderColor: th.muted, backgroundColor: danger ? th.dangerSoft : th.accentSoft, alignItems: "center", justifyContent: "center" }}>
           <Icon name={icon} size={18} color={danger ? th.danger : th.accent} />
         </View>
       ) : null}
@@ -209,18 +218,18 @@ export function Chip({ label, active, onPress }: { label: string; active?: boole
       accessibilityRole="button"
       accessibilityState={{ selected: !!active }}
       onPress={onPress}
-      style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 8, borderRadius: radius.pill, backgroundColor: active ? th.accent : th.surface, borderWidth: 1, borderColor: active ? th.accent : th.border }}
+      style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 8, ...ink.key, backgroundColor: active ? th.accent : th.surface, borderWidth: 1, borderColor: active ? th.text : th.muted }}
     >
       <Text style={{ color: active ? th.accentText : th.text, ...font(600) }}>{label}</Text>
     </Pressable>
   );
 }
 
-// Preklopnik (spletni .seg, docs/oblikovanje.md): 2–4 možnosti, izbrana je bela s poudarkom na sivo-modri podlagi.
+// Preklopnik (spletni .seg, docs/oblikovanje.md): 2–4 možnosti, izbrana možnost je podčrtana.
 export function Seg<T extends string>({ items, value, onChange, label }: { items: { key: T; label: string; icon?: IconName }[]; value: T; onChange: (key: T) => void; label?: string }) {
   const th = useTheme();
   return (
-    <View accessibilityRole="tablist" accessibilityLabel={label} style={{ flexDirection: "row", backgroundColor: th.surface2, borderRadius: radius.pill, padding: 4, gap: 2 }}>
+    <View accessibilityRole="tablist" accessibilityLabel={label} style={{ flexDirection: "row", backgroundColor: th.surface2, ...ink.key, borderWidth: 1, borderColor: th.muted, padding: 3, gap: 2 }}>
       {items.map((it) => {
         const on = it.key === value;
         return (
@@ -233,7 +242,7 @@ export function Seg<T extends string>({ items, value, onChange, label }: { items
               tap();
               onChange(it.key);
             }}
-            style={{ flex: 1, minHeight: 40, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 8, borderRadius: radius.pill, backgroundColor: on ? th.surface : "transparent" }}
+            style={{ flex: 1, minHeight: 40, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 8, ...ink.key, borderBottomWidth: 2, borderBottomColor: on ? th.accent : "transparent", backgroundColor: on ? th.surface : "transparent" }}
           >
             {it.icon ? <Icon name={it.icon} size={16} color={on ? th.accent : th.muted} /> : null}
             <Text numberOfLines={1} style={{ color: on ? th.accent : th.muted, ...font(700), fontSize: 14, flexShrink: 1 }}>

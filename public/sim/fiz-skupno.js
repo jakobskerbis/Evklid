@@ -27,12 +27,26 @@ export function force(svg, x, y, fx, fy, col, name, { width = 3, off = 12, cls =
 }
 
 // Avto, ki stoji na cesti v točki (x, y) (y = cesta).
-export function car(svg, x, y, col = "a", flip = false) {
+export function car(svg, x, y, col = "a", flip = false, pot = 0) {
   const g = s("g", { transform: `translate(${x},${y})${flip ? " scale(-1,1)" : ""}` }, svg);
-  s("rect", { x: -20, y: -17, width: 40, height: 12, rx: 4, class: `fill-${col}` }, g);
-  s("path", { d: "M-11,-17 L-6,-26 L8,-26 L13,-17 Z", class: `fill-${col}`, opacity: 0.75 }, g);
-  s("circle", { cx: -11, cy: -4, r: 4.5, class: "fill-text" }, g);
-  s("circle", { cx: 11, cy: -4, r: 4.5, class: "fill-text" }, g);
+  const stari = s("g", { class: "folio-standard" }, g);
+  s("rect", { x: -20, y: -17, width: 40, height: 12, rx: 4, class: `fill-${col}` }, stari);
+  s("path", { d: "M-11,-17 L-6,-26 L8,-26 L13,-17 Z", class: `fill-${col}`, opacity: 0.75 }, stari);
+  for (const cx of [-11, 11]) s("circle", { cx, cy: -4, r: 4.5, class: "fill-text" }, stari);
+  // Enaka kontaktna točka na cesti, neodvisna od premika kamere.
+  const avto = s("g", { class: "folio-mark", stroke: "#382b21", "stroke-width": 1.25, "stroke-linejoin": "round",
+    "pointer-events": "none", "aria-hidden": "true" }, g);
+  s("path", { d: "M-19-6V-14Q-19-17-13-17L-11-24Q-7-27 4-25L9-17Q19-17 19-12V-5Z", class: `fill-${col}` }, avto);
+  s("path", { d: "M-9-23H-4V-17H-10ZM-2-23H3L7-17H-2Z", fill: "#f8eaca" }, avto);
+  s("path", { d: "M-18-14H15M-3-15V-6M6-16V-6M-1-12H2M-17-23H-14", fill: "none", "stroke-width": .85 }, avto);
+  s("circle", { cx: 18, cy: -12, r: 2, fill: "#ffe394" }, avto);
+  for (const cx of [-11, 11]) {
+    const kot = pot / 4.5 * (flip ? -1 : 1) * 180 / Math.PI;
+    const kolo = s("g", { transform: `translate(${cx} -4.5) rotate(${kot.toFixed(2)})` }, avto);
+    s("circle", { r: 4.5, fill: "#3d3027" }, kolo);
+    s("circle", { r: 3, fill: "#efce88" }, kolo);
+    s("path", { d: "M0-3V3M-3 0H3", "stroke-width": 1 }, kolo);
+  }
   return g;
 }
 

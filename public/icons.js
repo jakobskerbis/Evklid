@@ -205,4 +205,18 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
   useEra(document.documentElement.dataset.era || "").finally(ikone);
   setTimeout(ikone, 1500); // počasno omrežje: ikone obdobja zamenjajo privzete, ko pridejo
   window.addEventListener("evklid:era", (e) => useEra(e.detail || ""));
+
+  // Folio: privzeti znaki ostanejo tudi ob izpadu omrežja. Šele naložena
+  // pola lahko nadomesti njihove poteze. Izbiro sloga še vedno vodi CSS.
+  let stamps;
+  function loadStamps() {
+    const root = document.documentElement;
+    if (stamps || typeof Image === "undefined" || !root.matches?.(':root:not(.lite):is([data-style="cist"], :not([data-style]))')) return;
+    stamps = new Image();
+    stamps.onload = () => root.setAttribute("data-folio-stamps", "");
+    stamps.onerror = () => { stamps = null; };
+    stamps.src = "/folio/stamps.svg";
+  }
+  loadStamps();
+  window.addEventListener("evklid:theme", loadStamps);
 }
