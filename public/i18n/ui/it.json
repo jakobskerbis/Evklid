@@ -1382,6 +1382,7 @@
   "sc.errUnitPower": "L'unità del risultato non ha senso (per esempio la radice di un metro).",
   "sc.errUnitFunc": "Questa funzione o questo esponente funziona solo con un numero senza unità (per esempio sin, log, round).",
   "sc.errUnitTarget": "Dopo la freccia → scegli un'unità in cui convertire.",
+  "sc.errUnitTyped": "Non riconosco questa conversione. Scegli entrambe le unità nel menu Unità.",
   "sc.errUnitUnknown": "La calcolatrice non conosce l'unità «{u}».",
   "sc.c.g": "Accelerazione di gravità",
   "sc.c.c": "Velocità della luce",

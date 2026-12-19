@@ -1388,6 +1388,7 @@
   "sc.errUnitPower": "Jedinica rezultata nema smisla (na primjer korijen iz metra).",
   "sc.errUnitFunc": "Ova funkcija ili eksponent radi samo s brojem bez jedinice (na primjer sin, log, round).",
   "sc.errUnitTarget": "Nakon strelice → odaberi jednu jedinicu u koju pretvaraš.",
+  "sc.errUnitTyped": "Ovo ne prepoznajem kao pretvorbu. Odaberi obje jedinice u izborniku Jedinice.",
   "sc.errUnitUnknown": "Kalkulator ne poznaje jedinicu „{u}”.",
   "sc.c.g": "Akceleracija slobodnog pada",
   "sc.c.c": "Brzina svjetlosti",

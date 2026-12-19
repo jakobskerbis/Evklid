@@ -1686,6 +1686,7 @@ export default {
   "sc.errUnitPower": "Enota rezultata ni smiselna (na primer koren iz metra).",
   "sc.errUnitFunc": "Ta funkcija ali eksponent deluje le na številu brez enote (na primer sin, log, round).",
   "sc.errUnitTarget": "Za puščico → izberi eno enoto, v katero pretvarjaš.",
+  "sc.errUnitTyped": "Tega zapisa ne prepoznam kot pretvorbo. Izberi enoti v meniju Enote.",
   "sc.errUnitUnknown": "Enote »{u}« kalkulator ne pozna.",
   "sc.c.g": "Težni pospešek",
   "sc.c.c": "Hitrost svetlobe",

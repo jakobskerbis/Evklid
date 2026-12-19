@@ -1382,6 +1382,7 @@
   "sc.errUnitPower": "Az eredmény mértékegysége nem értelmes (például egy méter négyzetgyöke).",
   "sc.errUnitFunc": "Ez a függvény vagy kitevő csak mértékegység nélküli számmal működik (például sin, log, round).",
   "sc.errUnitTarget": "A nyíl → után válassz egy mértékegységet, amire átváltasz.",
+  "sc.errUnitTyped": "Ezt nem ismerem fel átváltásként. Válaszd ki mindkét mértékegységet a Mértékegységek menüben.",
   "sc.errUnitUnknown": "A számológép nem ismeri ezt a mértékegységet: „{u}”.",
   "sc.c.g": "Nehézségi gyorsulás",
   "sc.c.c": "Fénysebesség",
