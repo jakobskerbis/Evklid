@@ -30,6 +30,7 @@ test("AUDIT-248: natipkana pretvorba je ista kot iz menija Enote", () => {
     ["20 °C → K", MENI(20, "°C", "K"), 293.15, "K"],
     ["1 000 m → km", MENI("1 000", "m", "km"), 1, "km"],
     ["3·10^8 m/s → km/h", MENI("3·10^8", "m/s", "km/h"), 1.08e9, "km/h"],
+    ["1e3 m → km", MENI("1e3", "m", "km"), 1, "km"],
   ];
   for (const [vnos, meni, v, u] of primeri) {
     const menijski = vrednost(analyze(meni, {}));
@@ -48,6 +49,12 @@ test("AUDIT-248: nejasen zapis pretvorbe da navodilo, ne »Ne poznam »→««",
     // (sproten predogled napak ne kaže: navodilo pride ob Izračunaj)
     for (const f of [analyze, evaluate]) assert.deepEqual(f(vnos, {})?.error, { code: "unitTarget", info: { typed: true } }, `${f.name}: ${vnos}`);
   }
+  // z žetonom iz menija in brez (ali z neznano) ciljne enote ostane dosedanje sporočilo (pregled)
+  for (const vnos of [`72 ${token("km/h")} → `, `72 ${token("km/h")} → foo`]) assert.deepEqual(analyze(vnos, {}).error, { code: "unitTarget", info: {} }, vnos);
+  // dolg prilepljen vnos: hitro (brez vračanja regularnega izraza)
+  const t0 = Date.now();
+  for (const vnos of [`1 a${" ".repeat(20000)}! → m`, `1 m → a${" ".repeat(20000)}!`]) tipkanaPretvorba(vnos), analyze(vnos, {});
+  assert.ok(Date.now() - t0 < 1000, `${Date.now() - t0} ms`);
   // tri strani ali drugo besedilo s puščico: kot prej (to ni pretvorba)
   for (const vnos of ["72 km/h → m/s → km/h", "x -> 0", "2 NaCl → 2 Na + Cl2"]) assert.equal(tipkanaPretvorba(vnos), null, vnos);
 });

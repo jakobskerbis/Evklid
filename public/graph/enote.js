@@ -206,8 +206,8 @@ export const UNIT_GROUPS = [
 // »72 km/h → m/s« ali »72 km/h -> m/s«, natipkano ali prilepljeno (brez žetonov ⟦…⟧ iz menija Enote): zapis
 // pretvorbe z enim številom in eno enoto na vsaki strani puščice postane »72 ⟦km/h⟧ → ⟦m/s⟧«. Brez puščice
 // ostane vse kot prej (»72 km/h« je 72·k·m/h), limita lim_(x→a) ni pretvorba (AUDIT-051).
-const NUM_T = String.raw`[-−+]?(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)?(?:E[+\-−]?\d+|[×·*]10\^\(?[+\-−]?\d+\)?)?`;
-const UNIT_T = String.raw`[A-Za-zμµΩ°º][A-Za-zμµΩ°º0-9²³⁴⁵⁶^·*/ ]*`;
+const NUM_T = String.raw`[-−+]?(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)?(?:[Ee][+\-−]?\d+|[×·*]10\^\(?[+\-−]?\d+\)?)?`;
+const UNIT_T = String.raw`[A-Za-zμµΩ°º](?: *[A-Za-zμµΩ°º0-9²³⁴⁵⁶^·*/])*`; // brez presledka na koncu (hitro tudi pri dolgem vnosu)
 const LEFT_T = new RegExp(`^\\s*(${NUM_T})\\s*(${UNIT_T})\\s*$`, "u");
 const RIGHT_T = new RegExp(`^\\s*(${UNIT_T})?\\s*$`, "u");
 const SUP_T = { 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" };
@@ -236,7 +236,7 @@ function typedUnit(u) {
  */
 export function tipkanaPretvorba(text) {
   const s = String(text ?? "");
-  if (!/→|->/.test(s) || /lim/i.test(s)) return null;
+  if (s.length > 200 || !/→|->/.test(s) || /lim/i.test(s)) return null;
   const sides = s.split(/→|->/);
   if (sides.length !== 2) return null;
   const [l, r] = sides;
@@ -247,6 +247,8 @@ export function tipkanaPretvorba(text) {
   if (left === l.trim() && right === r.trim()) return null; // obe strani iz menija (ali Ans): kot prej
   if (left && right) return { text: `${left} → ${right}` };
   // videti kot pretvorba (levo se začne s številom, desno je ena enota), enot pa ne poznamo ali levo ni samo število
-  // z enoto (72 → m/s, 5 m + 3 m → cm): navodilo namesto »Ne poznam »→««
-  return (/^\s*[-−+(]?\s*\d/.test(l) || l.includes(OPEN)) && (rm || r.includes(OPEN)) ? { hint: true } : null;
+  // z enoto (72 → m/s, 5 m + 3 m → cm): navodilo namesto »Ne poznam »→««. Z žetonom iz menija (72 ⟦km/h⟧ →) ostane
+  // dosedanje sporočilo »izberi enoto, v katero pretvarjaš«.
+  if (s.includes(OPEN)) return null;
+  return /^\s*[-−+(]?\s*\d/.test(l) && rm ? { hint: true } : null;
 }
