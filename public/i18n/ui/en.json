@@ -1382,6 +1382,7 @@
   "sc.errUnitPower": "The unit of the result makes no sense (for example, the square root of a metre).",
   "sc.errUnitFunc": "This function or exponent only works on a number without a unit (for example sin, log, round).",
   "sc.errUnitTarget": "After the arrow → choose one unit to convert to.",
+  "sc.errUnitTyped": "I can't read this as a unit conversion. Choose both units in the Units menu.",
   "sc.errUnitUnknown": "The calculator does not know the unit “{u}”.",
   "sc.c.g": "Gravitational acceleration",
   "sc.c.c": "Speed of light",

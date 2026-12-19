@@ -1382,6 +1382,7 @@
   "sc.errUnitPower": "Die Einheit des Ergebnisses ist nicht sinnvoll (zum Beispiel die Wurzel aus einem Meter).",
   "sc.errUnitFunc": "Diese Funktion oder dieser Exponent funktioniert nur mit einer Zahl ohne Einheit (zum Beispiel sin, log, round).",
   "sc.errUnitTarget": "Wähle nach dem Pfeil → eine Einheit, in die du umrechnest.",
+  "sc.errUnitTyped": "Das kann ich nicht als Umrechnung lesen. Wähle beide Einheiten im Menü Einheiten.",
   "sc.errUnitUnknown": "Die Einheit „{u}“ kennt der Rechner nicht.",
   "sc.c.g": "Fallbeschleunigung",
   "sc.c.c": "Lichtgeschwindigkeit",

@@ -5,7 +5,7 @@ import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
 import { simplify, diff, toTex, MathError, freeVars } from "./math.js";
 import { vectorLine } from "./vektor.js";
-import { hasUnits } from "./enote.js";
+import { hasUnits, tipkanaPretvorba } from "./enote.js";
 import { evaluate, compileLine, unknownsOf, functionDef, lineTex, splitTop, prepare, exactTex, toFraction, formatNumber, exactForm } from "./scicore.js";
 import { antiderivativeAst } from "./calculus.js";
 import { evalComplex, polyRoots } from "./toolscore.js";
@@ -1177,7 +1177,7 @@ function splitCmp(text) {
 export function previewTex(text, env = {}) {
   const comma = env.comma !== false;
   // pretvorba enot »72 km/h → m/s« (public/graph/enote.js): obe strani posebej, med njima puščica
-  const arrow = String(text ?? "").split("→");
+  const arrow = String((text = tipkanaPretvorba(text)?.text ?? text) ?? "").split("→"); // tudi natipkana (AUDIT-248)
   if (arrow.length === 2 && hasUnits(text)) {
     const a = previewTex(arrow[0], env);
     const b = previewTex(arrow[1], env);
@@ -1511,7 +1511,7 @@ export function analyze(text, env = {}) {
 
   // z enotami (⟦km⟧ ali Ans z enoto) le račun in pretvorba: enačbe, ukazi CAS, Pol/Rec in kompleksna števila ne
   // (rešitev bi bila število brez enote); scicore.js evaluate pove, kaj je narobe
-  if (hasUnits(raw) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(raw))) {
+  if (hasUnits(raw) || tipkanaPretvorba(raw) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(raw))) {
     if (functionDef(raw) || parseCommand(raw)) return { error: { code: "unitCalcOnly", info: {} } };
     const r = evaluate(raw, env);
     return r && !r.error ? { kind: "value", ...r } : r;

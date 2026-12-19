@@ -201,3 +201,52 @@ export const UNIT_GROUPS = [
   ["concentration", ["mol/L", "mmol/L", "mol/m³"]],
   ["molarMass", ["g/mol", "kg/mol"]],
 ];
+
+// ---------- natipkana pretvorba (AUDIT-248) ----------
+// »72 km/h → m/s« ali »72 km/h -> m/s«, natipkano ali prilepljeno (brez žetonov ⟦…⟧ iz menija Enote): zapis
+// pretvorbe z enim številom in eno enoto na vsaki strani puščice postane »72 ⟦km/h⟧ → ⟦m/s⟧«. Brez puščice
+// ostane vse kot prej (»72 km/h« je 72·k·m/h), limita lim_(x→a) ni pretvorba (AUDIT-051).
+const NUM_T = String.raw`[-−+]?(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)?(?:E[+\-−]?\d+|[×·*]10\^\(?[+\-−]?\d+\)?)?`;
+const UNIT_T = String.raw`[A-Za-zμµΩ°º][A-Za-zμµΩ°º0-9²³⁴⁵⁶^·*/ ]*`;
+const LEFT_T = new RegExp(`^\\s*(${NUM_T})\\s*(${UNIT_T})\\s*$`, "u");
+const RIGHT_T = new RegExp(`^\\s*(${UNIT_T})?\\s*$`, "u");
+const SUP_T = { 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" };
+const L_PIECE = /^(da|[hkdcmμ])?l([²³]?)$/u; // liter: »2 l → ml« (šola piše l, kalkulator pozna L)
+
+/** Natipkan simbol enote (»km / h«, »m/s^2«, »µm«, »ml«) → simbol, ki ga kalkulator pozna, ali null. */
+function typedUnit(u) {
+  const s = String(u)
+    .trim()
+    .replace(/\s*([/·*])\s*/g, "$1")
+    .replace(/\*/g, "·")
+    .replace(/µ/g, "μ")
+    .replace(/º/g, "°")
+    .replace(/\^([2-6])/g, (_, n) => SUP_T[n]);
+  if (!s || /\s/.test(s)) return null;
+  const sym = s
+    .split("/")
+    .map((part) => part.split("·").map((p) => p.replace(L_PIECE, "$1L$2")).join("·"))
+    .join("/");
+  return knownUnit(sym) ? sym : null;
+}
+
+/**
+ * Natipkana pretvorba enot: null (ni pretvorba ali je že iz menija), { text } (zapis z žetoni) ali { hint: true }
+ * (zapis je videti kot pretvorba, enot pa ne prepoznamo: kalkulator pokaže »Izberi enoti v meniju Enote«).
+ */
+export function tipkanaPretvorba(text) {
+  const s = String(text ?? "");
+  if (!/→|->/.test(s) || /lim/i.test(s)) return null;
+  const sides = s.split(/→|->/);
+  if (sides.length !== 2) return null;
+  const [l, r] = sides;
+  const lm = LEFT_T.exec(l);
+  const rm = RIGHT_T.exec(r);
+  const left = l.includes(OPEN) || /^\s*Ans\s*$/.test(l) ? l.trim() : lm && typedUnit(lm[2]) && `${lm[1]} ${token(typedUnit(lm[2]))}`;
+  const right = r.includes(OPEN) ? r.trim() : rm?.[1] && typedUnit(rm[1]) && token(typedUnit(rm[1]));
+  if (left === l.trim() && right === r.trim()) return null; // obe strani iz menija (ali Ans): kot prej
+  if (left && right) return { text: `${left} → ${right}` };
+  // videti kot pretvorba (levo se začne s številom, desno je ena enota), enot pa ne poznamo ali levo ni samo število
+  // z enoto (72 → m/s, 5 m + 3 m → cm): navodilo namesto »Ne poznam »→««
+  return (/^\s*[-−+(]?\s*\d/.test(l) || l.includes(OPEN)) && (rm || r.includes(OPEN)) ? { hint: true } : null;
+}

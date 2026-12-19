@@ -1,7 +1,7 @@
 // Jedro znanstvenega kalkulatorja in pretvornika enot: brez DOM, zato ga lahko preizkusimo v Node.
 // Izraze razčleni in izračuna isti razčlenjevalnik kot grafični kalkulator (math.js).
 import { precise } from "./natancnost.js";
-import { hasUnits, unitTokens, parseUnit, knownUnit, unitParts, unitPieces, composeUnit, siUnit, sameDims, dimless, unitTex, OFFSET_TEMP, DIMS, OPEN, CLOSE } from "./enote.js";
+import { hasUnits, tipkanaPretvorba, unitTokens, parseUnit, knownUnit, unitParts, unitPieces, composeUnit, siUnit, sameDims, dimless, unitTex, OFFSET_TEMP, DIMS, OPEN, CLOSE } from "./enote.js";
 import { parse, compile, toTex, freeVars, diff, simplify, substitute, BUILTINS, MathError, calcText, calcRewrite, splitTop, integrateInfo, walk, withIntegralBudget, integralTrace, withIntegralValues } from "./math.js";
 
 const ANS = "A_{ans}"; // »Ans« v izrazu; razčlenjevalnik bi »ans« razbil v a·n·s
@@ -317,6 +317,10 @@ export function unknownsOf(node, vars = {}) {
  * @returns {{ value:number, tex:string, assign?:string } | { error:{code, info} } | null}
  */
 export function evaluate(text, env = {}) {
+  // »72 km/h → m/s« natipkano ali prilepljeno (AUDIT-248): kot iz menija Enote, ob nejasnem zapisu navodilo
+  const tp = tipkanaPretvorba(text);
+  if (tp?.hint) return unitErr("unitTarget", { typed: true });
+  if (tp) text = tp.text;
   if (hasUnits(text) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(String(text ?? "")))) return evaluateUnits(String(text ?? ""), env);
   return evaluatePlain(text, env);
 }

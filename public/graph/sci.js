@@ -693,7 +693,7 @@ export function createScientific(root, opts) {
       case "unitFunc":
         return t("sc.errUnitFunc");
       case "unitTarget":
-        return t("sc.errUnitTarget");
+        return t(e.info?.typed ? "sc.errUnitTyped" : "sc.errUnitTarget"); // natipkana pretvorba (AUDIT-248)
       case "unitUnknown":
         return t("sc.errUnitUnknown", { u: e.info.u });
       case "char":
