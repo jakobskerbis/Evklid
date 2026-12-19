@@ -3973,6 +3973,7 @@ export default {
   "pilot.n.quizBalancedNA": "Razlika kot povprečje obeh vrstnih redov še ni na voljo: en vrstni red še nima poročljivega paketa. Razlika zgoraj velja samo za prikazano analizo.",
   "pilot.n.quizNote": "To je napredek udeležencev (vaja v aplikaciji, priprava na maturo in ponovljen preizkus skupaj). Brez primerjalne skupine to ni učinek samega Evklida. Deleži po sklopih so samo opisni.",
   "pilot.n.quizFunnel": "Povabljeni: {invited}. Začeli prvi preizkus: {started}. Končali prvega: {pre}. Končali oba: {paired}. Odpadli (drugega niso končali v {days} dneh po odprtju): {dropped}. Še lahko končajo: {waiting}.",
+  "pilot.n.quizCutByEnd": "Drugega preizkusa zaradi konca članstva (konec pilota ali šolske licence) niso mogli opraviti v celem oknu (niso šteti med odpadle): {n}.",
   "pilot.n.quizMain": "Glavni izid: naloge, ki jih je kandidat v prvem preizkusu rešil napačno ali z »Tega še ne znam«, in koliko jih je drugič brez pomoči rešil pravilno (vzporedna naloga istega koncepta). Kandidatov: {n}; mediana časa med preizkusoma: {gap} dni.",
   "pilot.n.quizHiddenRow": "premalo kandidatov ({n})",
   "pilot.n.quizCandidates": "Kandidatov",
