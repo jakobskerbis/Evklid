@@ -23,7 +23,7 @@ import { ensureKnowledgeTables } from "../igre/zbirke.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { ageOn, ADULT_AGE, SELF_CONSENT_PREFIX, minAgeFromYear } from "../accounts/age.js";
 import { quizState, wtpState, impactReport, mountPilotImpact, block, shownN } from "./pilot-ucinek.js";
-import { pilotMetricsWeekly, pilotCohortSize, PRAG } from "./pilot-meritve.js";
+import { pilotMetricsWeekly, pilotCohortIds, PRAG } from "./pilot-meritve.js";
 import { isPilotAccount } from "../accounts/pilot-meja.js";
 
 export const SCAN_CONDITIONS = ["light", "dark", "tilted", "handwritten", "printed", "board", "screen", "crumpled", "many", "notation"];
@@ -323,6 +323,17 @@ const note = (v, name) => {
 // Proti razlikovanju (pregled B3, j 6. 11.): vsote se računajo samo iz prvih ⌊n/3⌋·3 odgovorov po vrsti vnosa, zato se
 // spremenijo šele, ko pridejo vsaj 3 novi (iz dveh zaporednih poročil se odgovor enega ne da izračunati); število pod
 // pragom je »< 3«. E-naslovi članov niso na isti strani kot vsote (/api/admin/pilot-naloge/clani).
+// Povabljeni: trenutni člani pilota in vsi, ki so začeli preizkus znanja (tudi če zdaj niso več člani, npr. po izteku
+// šolske licence). Tako je število vedno zgornja meja začetih, kar predpostavlja preverba prikrivanja (AUDIT-247):
+// samo trenutni člani bi bili lahko manj kot začeti in preverba bi spregledala pravo stanje.
+function invitedCount(db) {
+  const ids = new Set(pilotCohortIds(db, (id) => !!pilotMember(db, id)));
+  try {
+    for (const r of db.prepare("SELECT student_id AS id FROM pilot_quiz WHERE phase = 'pre' AND form IS NOT NULL").all()) ids.add(r.id);
+  } catch {}
+  return ids.size;
+}
+
 export function pilotTasksReport(db) {
   migratePilotTasks(db);
   const few = (n) => n < MIN_GROUP;
@@ -379,7 +390,7 @@ export function pilotTasksReport(db) {
     members,
     minGroup: MIN_GROUP,
     // Preizkus znanja in meritve pilota (N-09, N-10): šele od PRAG (5) učencev naprej.
-    impact: impactReport(db, PRAG, { invited: pilotCohortSize(db, (id) => !!pilotMember(db, id)) }),
+    impact: impactReport(db, PRAG, { invited: invitedCount(db) }),
     meritve: pilotMetricsWeekly(db, { isMember: (id) => !!pilotMember(db, id) }),
     scans,
     features,

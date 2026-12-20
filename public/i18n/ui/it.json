@@ -4890,7 +4890,7 @@
   "pilot.n.quizNote": "Questo è il progresso dei partecipanti (esercizio nell’app, preparazione alla maturità e verifica ripetuta, insieme). Senza un gruppo di confronto non è l’effetto del solo Evklid. Le quote per sezione sono solo descrittive.",
   "pilot.n.quizFunnel": "Invitati: {invited}. Hanno iniziato la prima verifica: {started}. Hanno finito la prima: {pre}. Hanno finito entrambe: {paired}. Ritirati (non hanno finito la seconda entro {days} giorni dall’apertura): {dropped}. Possono ancora finire: {waiting}.",
   "pilot.n.quizCutByEnd": "Finestra per la seconda verifica accorciata o chiusa dalla fine dell’adesione (fine del pilota o della licenza scolastica; non contati tra i ritirati): {n}.",
-  "pilot.n.quizFlowHidden": "Alcuni numeri sull'andamento sono nascosti («–») perché da essi si potrebbe ricavare un gruppo con meno di 5 partecipanti.",
+  "pilot.n.quizFlowHidden": "Alcuni numeri sull’andamento sono nascosti («–») perché da essi si potrebbe ricavare un gruppo con meno di 5 partecipanti.",
   "pilot.n.quizMain": "Risultato principale: esercizi sbagliati o con «Non lo so ancora» nella prima verifica e quanti di essi sono stati risolti correttamente la seconda volta senza aiuto (esercizio parallelo sullo stesso concetto). Candidati: {n}; mediana del tempo tra le verifiche: {gap} giorni.",
   "pilot.n.quizHelped": "Esclusi perché hanno avuto aiuto nella seconda verifica: {n} (aiuto rilevato in Evklid {auto}, dichiarato da loro {self}). Con aiuto nella prima verifica (restano nel risultato): {pre}.",
   "pilot.n.quizCandidates": "Candidati",

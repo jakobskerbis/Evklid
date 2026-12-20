@@ -433,7 +433,8 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
     // pilota skrajšanih 0, po njem čakajočih 0, kar skrbnik lahko ve: preverba to upošteva.
     ...flowPublic({ started, pre: preAll.length, paired: pairAll.length, ...flow }, {
       minGroup,
-      invited,
+      // Povabljeni so zgornja meja začetih (pilot-naloge.js invitedCount); manjše število (samo klic iz testa) ni meja.
+      invited: invited != null && invited >= started ? invited : null,
       blocks: { preA: preBlocks.A.length, preB: preBlocks.B.length, pairA: pairBlocks.A.length, pairB: pairBlocks.B.length },
       cutZero: !school && now.getTime() < pilotEndMs(),
       waitZero: !school && now.getTime() >= pilotEndMs(),

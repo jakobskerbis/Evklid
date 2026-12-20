@@ -62,7 +62,9 @@ Sama vsota napake ne odpravi. Zato so števila v korakih, potek pa ima še varno
 6. **Izbira stopnje ne izda ničesar.** Odločitev med stopnjama 0 in 1 je odvisna samo od tega, kar pokaže stopnja 1. Odločitev med 1 in 2 je odvisna samo od stopnje 2. Stopnja 3 je odvisna samo od povabljenih in paketov. Podrobnejša stopnja se izbere le, če je varna v vseh svetovih s tem prikazom.
 7. **Statistika se ne spremeni.** Povprečja, razlika, 95-% interval, delitve po obliki, vrstnem redu in sklopih ter izid po konceptu so kot prej samo iz zaprtih paketov po 5 (`shownPre`, `shownPaired`, `byForm`, `byOrder`, `concept`). Imenovalci se niso spremenili.
 
-Čas: pri 100 udeležencih približno 0,1 s, pri 400 približno 1 s. Ponovni klic z istim prikazom je takoj (predpomnilnik).
+**Povabljeni** so trenutni člani pilota in vsi, ki so začeli preizkus, tudi če niso več člani (npr. po izteku šolske licence; `pilot-naloge.js` `invitedCount`). Tako je število vedno zgornja meja začetih. Samo trenutni člani bi bili lahko manj kot začeti in preverba bi spregledala pravo stanje (drugi neodvisni pregled).
+
+Čas prvega klica: do 60 udeležencev 0,02–0,1 s. Pri 400 je od 0,5 do 5 s, ker čas raste s številom nedokončanih. Ponovni klic z istim prikazom je takoj (predpomnilnik). Pilot ima do 50 udeležencev; za večje skupine je treba preverbo pospešiti.
 
 ## Preverjanje
 
@@ -70,7 +72,7 @@ Sama vsota napake ne odpravi. Zato so števila v korakih, potek pa ima še varno
 
 - pare;
 - vsako delitev osipa;
-- povabljene: neznani ali 3, 6, 11, 16;
+- povabljene: neznani ali 3, 6, 11, 16 (vedno vsaj toliko kot začetih, kot v poročilu);
 - začete: od končanih do povabljenih;
 - čas: pred koncem pilota ali po njem, z šolskimi licencami ali brez.
 

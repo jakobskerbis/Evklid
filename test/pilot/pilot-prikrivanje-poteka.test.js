@@ -46,6 +46,8 @@ test("AUDIT-247: primer ChatGPT (6 končali prvega, 5 oba, 1 odpadel) v JSON in 
     // Isto vidi skrbnik v Računu (API vrne pilotTasksReport) in v izvozu Markdown.
     const r = pilotTasksReport(db);
     assert.equal(r.impact.quiz.nPre, "5+");
+    // Povabljeni vključujejo vse, ki so začeli (tu niso člani): zgornja meja začetih za preverbo.
+    assert.equal(r.impact.quiz.invited, 6);
     assert.equal(r.impact.quiz.nPaired, "5+");
     const md = pilotTasksMarkdown(r);
     assert.match(md, /končali prvega 5\+, končali oba 5\+, odpadli < 5/);
@@ -102,7 +104,7 @@ export function sweep(M, INVS = [null, 3, 6, 11, 16]) {
                     const c = rest - d - w;
                     // Brez šolskih licenc je pred koncem pilota skrajšanih 0, po njem čakajočih 0 (skrbnik to ve).
                     if (!school && (after ? w : c) > 0) continue;
-                    const ctx = { minGroup: PRAG, invited, blocks, cutZero: !after && c === 0, waitZero: after && w === 0 };
+                    const ctx = { minGroup: PRAG, invited, blocks, cutZero: !after && !school, waitZero: after && !school }; // kot impactReport
                     const s = U.flowPublic({ started, pre, paired, dropped: d, waiting: w, cutByEnd: c }, ctx);
                     worlds++;
                     const key = JSON.stringify([s, invited, blocks, after, school]);
