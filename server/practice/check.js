@@ -289,7 +289,7 @@ function checkNumber(ans, input, opts = {}) {
     const same = (e) =>
       Math.abs(q.value - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) ||
       (d !== undefined && d !== null && Math.abs(roundHalfUp(q.value, d) - roundHalfUp(e, d)) < 1e-9);
-    if (exacts.some(same)) {
+    if (exacts.some(same) || inInterval(ans, q.value)) {
       // MAT-09: okrajšan ulomek (verjetnost »7/20«) je končen odgovor, razen ob zaokroževanju ali zahtevi po decimalnem zapisu.
       if (!q.unit && (d === undefined || d === null) && !asksDecimal(opts.text) && finalFraction(input, opts.text)) return { kind: "correct" };
       // Brez zgleda s števili: zgled bi lahko bil ravno rešitev naloge.
@@ -468,10 +468,12 @@ function checkParsed(ans, p, opts = {}) {
   const exacts = [ans.value, ...(ans.alsoAccept || [])];
   const d = ans.decimals;
   // združljiv z zaokroženimi podatki (razpon avtorja naloge); z več decimalkami, kot jih zahteva naloga, je to kot pri
-  // točni vrednosti napaka zaokroževanja (3,775 pri dveh decimalkah: »zaokroži na dve decimalki«)
-  if (inInterval(ans, p.value)) {
-    if (d === undefined || d === null || p.decimals <= d) return { kind: "correct" };
-    const right = fmt(roundHalfUp(p.value, d), d) + (ans.unit ? ` ${ans.unit}` : "");
+  // točni vrednosti napaka zaokroževanja, tudi ko je v razponu šele zaokrožena vrednost (3,775 in 3,8333 pri [3,73; 3,83])
+  const preveč = d !== undefined && d !== null && p.decimals > d;
+  if (inInterval(ans, p.value) || (preveč && inInterval(ans, roundHalfUp(p.value, d)))) {
+    if (!preveč) return { kind: "correct" };
+    const r = roundHalfUp(p.value, d);
+    const right = (ans.dot ? r.toFixed(d) : fmt(r, d)) + (ans.unit ? ` ${ans.unit}` : "");
     return {
       kind: "rounding",
       code: "chk.rounding",

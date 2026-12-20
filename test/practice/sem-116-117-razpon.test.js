@@ -67,3 +67,25 @@ test("razpon ne spremeni preverjanja oblike in diagnoze napačnih odgovorov", ()
   // znana napačna pot (neuteženo povprečje 3,8 je v razponu SEM-116 → pravilno, ker ga dajo združljivi podatki)
   assert.equal(sodba("vadnica", A116, T116, "3,80"), "correct");
 });
+
+test("pregled: ulomek v razponu je »izračunaj do konca«, ne napačno", () => {
+  assert.equal(sodba("vadnica", A116, T116, "181/48"), "format:chk.quotient"); // 3,7708
+  assert.equal(sodba("vadnica", A116, T116, "227/60"), "format:chk.quotient"); // točna vrednost, kot prej
+  assert.equal(sodba("vadnica", A116, T116, "200/48"), "wrong"); // 4,17 zunaj razpona
+});
+
+test("pregled: nezaokrožena vrednost, ki se zaokroži v razpon, je napaka zaokroževanja", () => {
+  for (const [v, right] of [["3,8333", "3,83"], ["3,8349", "3,83"], ["3,7251", "3,73"]]) {
+    const r = checkAnswer(A116, v, POTI.vadnica(T116));
+    assert.equal(r.kind, "rounding", v);
+    assert.equal(r.params.right, right, v);
+  }
+  assert.equal(sodba("vadnica", A116, T116, "3,8351"), "wrong"); // zaokroženo 3,84: zunaj
+  assert.equal(sodba("vadnica", A116, T116, "3,7249"), "wrong"); // zaokroženo 3,72: zunaj
+});
+
+test("pregled: pri nalogi s piko (dot) je pravilno zaokroženo zapisano s piko", () => {
+  const r = checkAnswer({ ...A116, dot: true }, "3.775", POTI.vadnica(T116));
+  assert.equal(r.kind, "rounding");
+  assert.equal(r.params.right, "3.78");
+});
