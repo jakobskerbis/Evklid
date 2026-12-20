@@ -17,6 +17,7 @@ navadne datoteke Markdown. Kako ga odpreš na računalniku ali iPadu: [Obsidian]
 | [Preizkusi](Preizkusi.md) | testno območje: s Claudom preizkusiš več pristopov, preden kaj pride v Evklid |
 | [Procesi](Procesi.md) | načrtovanje in izpeljava: življenjski cikel, predloga za načrt, knjižnica procesov |
 | [Stanje](Stanje.md) | kje je **živo** stanje dela (wiki ga ne prepisuje, ker bi zastarelo) |
+| [Zgodovina](Zgodovina.md) | kako je Evklid nastajal: številke in mejniki od prvega PR |
 | [Slovar](Slovar.md) | izrazi, ki jih uporabljamo: nit, kartica, AUDIT, P1, jedro, SymPy, Lean … |
 | [Recepti](Recepti.md) | ukazi za pogosta opravila (zagon, testi, lekcije, premik datotek) |
 

@@ -52,7 +52,30 @@ export function zberi() {
 }
 
 // Vrstni red ročnih strani v meniju (kot na strani Domov).
-const RED = ["Domov", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Slovar", "Recepti", "Obsidian"];
+const RED = ["Domov", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Zgodovina", "Slovar", "Recepti", "Obsidian"];
+
+// Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
+// najprej. Upoštevane so relativne povezave Markdown na .md; samodejni seznami niso vir (povezujejo se na vse).
+export function povratne(strani) {
+  const poRel = new Map(strani.map((s) => [s.rel, s]));
+  const nazaj = new Map();
+  for (const s of strani) {
+    if (s.skupina === "samodejno") continue;
+    const ze = new Set();
+    for (const [, h] of s.md.matchAll(/\]\(([^)\s]+?\.md)(?:#[^)\s]*)?\)/g)) {
+      if (/^[a-z]+:/i.test(h)) continue;
+      const cilj = path.posix.normalize(path.posix.join(path.posix.dirname(s.rel), decodeURIComponent(h)));
+      const t = poRel.get(cilj);
+      if (!t || t === s || ze.has(t.rel)) continue;
+      ze.add(t.rel);
+      if (!nazaj.has(t.rel)) nazaj.set(t.rel, []);
+      nazaj.get(t.rel).push(s);
+    }
+  }
+  const red = (x) => (x.skupina === "wiki" ? 0 : x.skupina === "predloge" ? 1 : 2);
+  for (const s of strani) s.nazaj = (nazaj.get(s.rel) || []).sort((a, b) => red(a) - red(b) || a.rel.localeCompare(b.rel, "sl")).map((x) => x.id);
+  return strani;
+}
 
 export function sestavi(datum) {
   const { strani, platno } = zberi();
@@ -60,6 +83,7 @@ export function sestavi(datum) {
     const i = RED.indexOf(path.basename(s.rel, ".md"));
     s.red = i < 0 ? 99 : i;
   }
+  povratne(strani);
   const podatki = JSON.stringify({ datum, strani, platno }).replace(/</g, "\\u003c");
   return PREDLOGA.replace("__PODATKI__", () => podatki).replace(/__DATUM__/g, datum);
 }
@@ -112,6 +136,7 @@ th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-alig
 th{background:var(--side)}
 .pot{color:var(--mut);font-size:13px;margin-bottom:6px}
 .pot a{margin-left:8px}
+.nazaj{margin-top:32px;padding-top:12px;border-top:1px solid var(--line)}.nazaj h2{font-size:15px}.nazaj small{color:var(--mut)}
 .mermaid{background:#fff;border-radius:10px;padding:10px;overflow-x:auto}
 .zadetek{margin:0 0 16px}
 .zadetek p{margin:2px 0;color:var(--mut);font-size:14px}
@@ -188,6 +213,7 @@ function oznaci() {
 
 function popraviPovezave(stran) {
   for (const a of vsebina.querySelectorAll("a[href]")) {
+    if (a.closest(".nazaj")) continue; // povratne povezave že kažejo na stran (#id)
     const h = a.getAttribute("href");
     if (/^(https?:|mailto:)/.test(h)) { a.target = "_blank"; a.rel = "noopener"; continue; }
     if (h.startsWith("#")) { const id = decodeURIComponent(h.slice(1)); a.removeAttribute("href"); a.setAttribute("role", "link"); a.tabIndex = 0; a.dataset.sidro = id; continue; }
@@ -214,11 +240,19 @@ function mermaid() {
   return mermaidNalaganje;
 }
 
+// »Povezave sem«: strani, ki se povezujejo na to (sestavi jih povratne() ob gradnji).
+function nazajHtml(s) {
+  const l = (s.nazaj || []).map(id => poId.get(id)).filter(Boolean);
+  if (!l.length) return "";
+  return '<section class="nazaj"><h2>Povezave sem (' + l.length + ')</h2><ul>' +
+    l.map(x => '<li><a href="#' + x.id + '">' + esc(x.naslov) + '</a> <small>' + esc(x.rel) + '</small></li>').join("") + '</ul></section>';
+}
+
 function pokaziStran(s) {
   // Brez obeh knjižnic (CDN ni dosegljiv) pokažemo surovo besedilo, nikoli neprečiščenega HTML.
   const html = window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(s.md)) : "<pre>" + esc(s.md) + "</pre>";
   vsebina.innerHTML = '<div class="pot">' + esc(s.rel) + '<a href="' + GH + encodeURI(s.rel) + '" target="_blank" rel="noopener">na GitHubu</a></div>' +
-    html;
+    html + nazajHtml(s);
   popraviPovezave(s);
   const m = [...vsebina.querySelectorAll("pre code.language-mermaid")];
   if (m.length) {

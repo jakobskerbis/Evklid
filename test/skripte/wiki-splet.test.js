@@ -2,7 +2,7 @@
 // zemljevidom in podatki v veljavnem JSON. Brskalnika test ne zažene (izris preveri nit s posnetki ob objavi).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sestavi, zberi, oznaka } from "../../scripts/wiki-splet.mjs";
+import { sestavi, zberi, oznaka, povratne } from "../../scripts/wiki-splet.mjs";
 
 test("wiki-splet: stran vsebuje vse dokumente, zemljevid in veljaven JSON", () => {
   const html = sestavi("2000-01-01");
@@ -26,4 +26,21 @@ test("wiki-splet: stran vsebuje vse dokumente, zemljevid in veljaven JSON", () =
 test("wiki-splet: ime pogleda iz poti brez šumnikov", () => {
   assert.equal(oznaka("wiki/Odločitve.md"), "wiki-odlocitve");
   assert.equal(oznaka("NACRT-UX-UI.md"), "nacrt-ux-ui");
+});
+
+test("wiki-splet: povratne povezave (wiki najprej, brez samodejnih virov, brez podvojitev)", () => {
+  const s = (rel, skupina, md) => ({ rel, id: oznaka(rel), skupina, md });
+  const strani = povratne([
+    s("wiki/Domov.md", "wiki", "[A](../a.md) in še enkrat [A](../a.md#x)"),
+    s("a.md", "docs", "[Domov](wiki/Domov.md)"),
+    s("b.md", "docs", "[A](a.md) [splet](https://x.test/a.md)"),
+    s("wiki/samodejno/dokumenti.md", "samodejno", "[A](../../a.md)"),
+  ]);
+  const po = Object.fromEntries(strani.map((x) => [x.rel, x.nazaj]));
+  assert.deepEqual(po["a.md"], ["wiki-domov", "b"]);
+  assert.deepEqual(po["wiki/Domov.md"], ["a"]);
+  assert.deepEqual(po["b.md"], []);
+  const html = sestavi("2000-01-01");
+  const p = JSON.parse(html.match(/<script id="podatki" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(p.strani.find((x) => x.rel === "wiki/Domov.md").nazaj.length >= 5, "na Domov kaže več strani wikija");
 });

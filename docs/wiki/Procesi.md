@@ -76,3 +76,18 @@ workflow s poljem »vrni_na« (SHA zadnje dobre različice). Podrobno: [Posodobi
 ### Preizkus pred odločitvijo
 
 [Preizkusi](Preizkusi.md): vprašanje, pristopi, merilo, način in cena; izid v seznam preizkusov; odločitev na kartici.
+
+## Samodejna pomoč pri razvoju
+
+Kar teče samo, brez j (od 20. 12. 2026):
+
+| Kaj | Kdaj | Kaj naredi |
+|---|---|---|
+| Tedenski pregled izboljšav | vsak ponedeljek zjutraj | Claude pregleda delo tedna (niti, PR, zapiske) in predlaga največ 3 izboljšave delovnega toka (spretnost, orodje, povezava); vsako potrdi j na kartici |
+| Nočni preizkus z navideznimi datumi | vsako noč, 23.47 UTC | ves `npm test` na koncu februarja, na silvestrovo, ob novem letu in ob premiku ure; rdeč samo ob pravi napaki zaradi datuma ([Recepti](Recepti.md)) |
+| Nočna matrika | vsako noč | kalkulator v treh brskalnikih, vse lekcije, klik skozi aplikacijo |
+| Stanje CI | na zahtevo | `node scripts/ci-stanje.mjs <PR>` loči padec od preklica in pokaže nestabilne teste |
+
+**Spretnosti (skills)** so navodila, ki jih Claude naloži sam, ko delo ustreza opisu. V repozitoriju je
+[Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md); druge
+(npr. usklajevanje vej, pot od kartice do združitve) shrani j v svoj račun s kartice v niti.

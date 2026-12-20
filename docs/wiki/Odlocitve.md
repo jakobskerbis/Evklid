@@ -7,6 +7,10 @@ Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Ev
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 20. 12. 2026 | Nočni preizkus vseh testov z navideznimi datumi (konec februarja, silvestrovo, novo leto, premik ure) | #1576, [Procesi](Procesi.md) |
+| 20. 12. 2026 | Tedenski pregled izboljšav delovnega toka (ponedeljek zjutraj), vsak predlog na kartici | [Procesi](Procesi.md) |
+| 20. 12. 2026 | Wiki za razvoj v Obsidianu in na iPadu; orodje za stanje CI | #1573 |
+| 10. 12. 2026 | Ležeč iPad in večji zasloni na dotik dobijo postavitev kot računalnik | #1483 |
 | 9. 12. 2026 | Repozitorij razdeljen v mape po področjih; nova datoteka kode največ 1500 vrstic, velike ne smejo rasti | CLAUDE.md, `test/skripte/velikost-datotek.test.js` |
 | 8. 12. 2026 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod pregleda. Matematično jedro (`lean/`) prevzamejo naše niti (zvestoba in povezava z aplikacijo ter Lean) | B34, B37a |
 | 7. 12. 2026 | Lean odmrznjen | B30 |
