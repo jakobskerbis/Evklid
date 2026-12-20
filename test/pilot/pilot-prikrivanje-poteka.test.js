@@ -70,15 +70,19 @@ test("AUDIT-247: povprečja, interval in imenovalci so po popravku enaki (zaprti
   });
 });
 
-// Vse kombinacije: na vsako obliko do 14 končanih prvega (preA, preB), od tega pari (pairA, pairB), u začetih brez konca,
-// ostanek razdeljen na odpadle, čakajoče in skrajšano okno. Javno je: flowPublic (začeli, končali prvega, končali oba,
-// trojica osipa) in velikosti zaprtih paketov po obliki (byForm, shownPre, shownPaired, byOrder: block po PRAG). Za vsak
-// javni podpis mora imeti vsaka neničelna vrednost poteka vsaj dve možni pravi vrednosti. Preverjamo podpise s
-// »končali prvega« in »začeli« pod 15 (meje zanke jih ne obrežejo).
-test("AUDIT-247: iz vseh javnih števil poteka in paketov se nobena neničelna skupina ne da izračunati", () => {
-  const M = 14;
+// Vse kombinacije: na vsako obliko do M končanih prvega (preA, preB), od tega pari (pairA, pairB), ostanek razdeljen na
+// odpadle, čakajoče in skrajšano okno; povabljeni neznani (začeli do 2M + 2·prag − 1) ali eno od INVS (začeli od
+// končanih do povabljenih, vse možnosti); pred koncem pilota (skrbnik ve, ali je skrajšano okno prazno) ali po njem (ve,
+// ali kdo čaka). Javno je: ves izhod flowPublic (tudi stopnja prikaza, da se iz izbire stopnje ne da sklepati),
+// velikosti zaprtih paketov po obliki, povabljeni in to znanje. Za vsak tak podpis mora imeti vsaka majhna skupina
+// (1 do 4) vsaj dve možni vrednosti, razen če je to cela skupina povabljenih ali začetih (kot 0 pri drugih). Pri neznanih
+// povabljenih je število začetih neomejeno, zato tam začetih in začetih brez konca ne preverjamo (zanka jih obreže),
+// prav tako ne podpisov s paketom, ki ga meja M obreže.
+const QS = ["pre", "paired", "sum", "started", "unfinished", "notStarted", "dropped", "waiting", "cutByEnd"];
+export function sweep(M, INVS = [null, 3, 6, 11, 16]) {
   const blk = (n) => U.block(Array(n).fill(0), PRAG).length;
   const seen = new Map();
+  let worlds = 0;
   for (let preA = 0; preA <= M; preA++)
     for (let preB = 0; preB <= M; preB++)
       for (let pairA = 0; pairA <= preA; pairA++)
@@ -86,33 +90,83 @@ test("AUDIT-247: iz vseh javnih števil poteka in paketov se nobena neničelna s
           const pre = preA + preB;
           const paired = pairA + pairB;
           const rest = pre - paired;
-          const blocks = [blk(preA), blk(preB), blk(pairA), blk(pairB)].join(",");
-          // Začeli brez konca (u) so neomejeni; začeli so v podpisu le kot korak, zato je dovolj en u na korak (do 14).
-          const us = [...new Map(Array.from({ length: M + 1 }, (_, u) => [U.stepN(pre + u, PRAG), u])).values()];
-          for (const u of us)
-            for (let d = 0; d <= rest; d++)
-              for (let w = 0; w <= rest - d; w++) {
-                const c = rest - d - w;
-                const s = U.flowPublic({ started: pre + u, pre, paired, dropped: d, waiting: w, cutByEnd: c }, PRAG);
-                const key = `${s.started}|${s.nPre}|${s.nPaired}|${s.dropped}|${s.waiting}|${s.cutByEnd}|${blocks}`;
-                let v = seen.get(key);
-                if (!v) seen.set(key, (v = { shown: s, nPre: new Set(), nPaired: new Set(), dropped: new Set(), waiting: new Set(), cutByEnd: new Set() }));
-                v.nPre.add(pre);
-                v.nPaired.add(paired);
-                v.dropped.add(d);
-                v.waiting.add(w);
-                v.cutByEnd.add(c);
-              }
+          const blocks = { preA: blk(preA), preB: blk(preB), pairA: blk(pairA), pairB: blk(pairB) };
+          const cut = Math.max(blocks.preA, blocks.preB) > M - PRAG + 1; // paket, ki ga zanka obreže: ne preverjamo
+          for (const invited of INVS) {
+            if (invited != null && invited < pre) continue;
+            const cap = invited ?? 2 * M + 2 * PRAG - 1; // brez povabljenih: začeli do cap, podpisi nad njim obrezani
+            for (let started = pre; started <= cap; started++)
+              for (const [after, school] of [[false, false], [false, true], [true, false], [true, true]])
+                for (let d = 0; d <= rest; d++)
+                  for (let w = 0; w <= rest - d; w++) {
+                    const c = rest - d - w;
+                    // Brez šolskih licenc je pred koncem pilota skrajšanih 0, po njem čakajočih 0 (skrbnik to ve).
+                    if (!school && (after ? w : c) > 0) continue;
+                    const ctx = { minGroup: PRAG, invited, blocks, cutZero: !after && c === 0, waitZero: after && w === 0 };
+                    const s = U.flowPublic({ started, pre, paired, dropped: d, waiting: w, cutByEnd: c }, ctx);
+                    worlds++;
+                    const key = JSON.stringify([s, invited, blocks, after, school]);
+                    const truth = { pre, paired, sum: rest, started, unfinished: started - pre, notStarted: invited == null ? 0 : invited - started, dropped: d, waiting: w, cutByEnd: c };
+                    let v = seen.get(key);
+                    if (!v) seen.set(key, (v = { invited, cut, ...Object.fromEntries(QS.map((q) => [q, new Set()])) }));
+                    if (invited == null && Math.floor(started / PRAG) * PRAG + PRAG - 1 > cap) v.cut = true;
+                    for (const q of QS) v[q].add(truth[q]);
+                  }
+          }
         }
-  let checked = 0;
-  for (const [key, v] of seen) {
-    if (![0, "< 5", "5+", "10+"].includes(v.shown.nPre) || ![0, "< 5", "5+", "10+"].includes(v.shown.started)) continue;
-    checked++;
-    for (const k of ["nPre", "nPaired", "dropped", "waiting", "cutByEnd"])
-      if (v.shown[k] !== 0) assert.ok(v[k].size >= 2, `${k} se da izračunati iz ${key}: ${[...v[k]]}`);
-  }
-  assert.ok(checked > 300, `preverjenih podpisov ${checked}`);
-  // Primer ChatGPT in robni primeri iz pregleda #1564.
-  assert.deepEqual(U.flowPublic({ started: 6, pre: 6, paired: 5, dropped: 1, waiting: 0, cutByEnd: 0 }, PRAG), { started: "5+", nPre: "5+", nPaired: "5+", dropped: "< 5", waiting: "< 5", cutByEnd: "< 5" });
-  assert.deepEqual(U.flowPublic({ started: 8, pre: 8, paired: 0, dropped: 4, waiting: 4, cutByEnd: 0 }, PRAG), { started: "5+", nPre: "5+", nPaired: 0, dropped: "< 5", waiting: "< 5", cutByEnd: "< 5" });
+  const bad = [];
+  for (const [key, v] of seen)
+    for (const q of QS) {
+      if (v.cut || v[q].size !== 1) continue;
+      const x = [...v[q]][0];
+      if (x <= 0 || x >= PRAG) continue;
+      if (v.invited == null && (q === "started" || q === "unfinished")) continue;
+      if (q === "notStarted" && x === v.invited) continue; // nihče ni začel: cela skupina povabljenih
+      if (q === "unfinished" && v.started.size === 1 && x === [...v.started][0]) continue; // nihče ni končal prvega
+      if (q === "started" && v.invited === x) continue; // začeli so vsi povabljeni
+      bad.push(`${q}=${x} iz ${key}`);
+    }
+  return { worlds, signatures: seen.size, bad };
+}
+
+test("AUDIT-247: iz vseh javnih števil (potek, paketi, povabljeni, znane ničle) se nobena majhna skupina ne da izračunati", () => {
+  const r = sweep(9);
+  assert.deepEqual(r.bad.slice(0, 5), [], `izračunljive majhne skupine: ${r.bad.length}`);
+  assert.ok(r.worlds > 100000 && r.signatures > 1000, JSON.stringify([r.worlds, r.signatures]));
+});
+
+test("AUDIT-247: primeri iz pregleda (20 končanih, povabljeni 6 in 11) so prikriti", () => {
+  const ctx = (blocks, invited = null, extra = {}) => ({ minGroup: PRAG, invited, blocks, cutZero: false, waitZero: false, ...extra });
+  const none = { preA: 0, preB: 0, pairA: 0, pairB: 0 };
+  // 10 + 10 končanih prvega, 4 + 4 pari, odpadli = čakajo = skrajšano = 4: prej natanko 4 v vsaki skupini (paketa parov
+  // sta prazna, zato je parov največ 8 in osipa vsaj 12 = 3 · 4). Zdaj brez delitve osipa.
+  assert.deepEqual(U.flowPublic({ started: 20, pre: 20, paired: 8, dropped: 4, waiting: 4, cutByEnd: 4 }, ctx({ preA: 10, preB: 10, pairA: 0, pairB: 0 })), {
+    started: "20+", nPre: "20+", nPaired: "5+", dropped: "–", waiting: "–", cutByEnd: "–", flowLevel: 1,
+  });
+  // Povabljeni 6, vsi začeli, 5 parov, 1 skrajšano okno: »< 5« vključuje 0, zato je lahko končalo tudi vseh 6.
+  assert.deepEqual(U.flowPublic({ started: 6, pre: 6, paired: 5, dropped: 0, waiting: 0, cutByEnd: 1 }, ctx(none, 6)), {
+    started: "5+", nPre: "5+", nPaired: "5+", dropped: "< 5", waiting: "< 5", cutByEnd: "< 5", flowLevel: 0,
+  });
+  // Povabljeni 11, 1 odpadel, 5 čakajo, 5 skrajšano, brez parov: odpadlih je 0 ali 1 (10 ali 11 končanih prvega).
+  assert.deepEqual(U.flowPublic({ started: 11, pre: 11, paired: 0, dropped: 1, waiting: 5, cutByEnd: 5 }, ctx({ preA: 5, preB: 5, pairA: 0, pairB: 0 }, 11)), {
+    started: "10+", nPre: "10+", nPaired: 0, dropped: "< 5", waiting: "5+", cutByEnd: "5+", flowLevel: 0,
+  });
+  // Primer ChatGPT brez povabljenih ostane v korakih z deljenim osipom.
+  assert.deepEqual(U.flowPublic({ started: 6, pre: 6, paired: 5, dropped: 1, waiting: 0, cutByEnd: 0 }, ctx(none)), { started: "5+", nPre: "5+", nPaired: "5+", dropped: "< 5", waiting: "< 5", cutByEnd: "< 5", flowLevel: 0 });
+  // Večji pilot ostane podroben.
+  assert.deepEqual(U.flowPublic({ started: 40, pre: 38, paired: 25, dropped: 8, waiting: 3, cutByEnd: 2 }, ctx({ preA: 15, preB: 15, pairA: 10, pairB: 10 }, 45)), {
+    started: "40+", nPre: "35+", nPaired: "25+", dropped: "5+", waiting: "< 5", cutByEnd: "< 5", flowLevel: 0,
+  });
+});
+
+test("AUDIT-247: skrite vrednosti poteka imajo v izvozu Markdown in v pogledu pojasnilo", () => {
+  withDb(({ db }) => {
+    const r = pilotTasksReport(db);
+    Object.assign(r.impact.quiz, { started: "20+", nPre: "20+", nPaired: "5+", dropped: "–", waiting: "–", cutByEnd: "–", flowLevel: 1 });
+    const md = pilotTasksMarkdown(r);
+    assert.match(md, /odpadli – \(drugega niso končali/);
+    assert.match(md, /»–« je skrito, ker bi se iz tega dala izračunati skupina z manj kot 5 udeleženci \(AUDIT-247\)/);
+    r.impact.quiz.flowLevel = 0;
+    assert.doesNotMatch(pilotTasksMarkdown(r), /je skrito, ker/);
+  });
 });

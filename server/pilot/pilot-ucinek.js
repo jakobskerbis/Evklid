@@ -43,6 +43,9 @@ import * as MATH from "../../public/graph/math.js";
 import { ageOn, ADULT_AGE } from "../accounts/age.js";
 import { pilotEndMs, isPilotAccount } from "../accounts/pilot-meja.js";
 import { schoolAccess } from "../accounts/schools.js";
+import { stepN, flowPublic } from "./pilot-prikrivanje.js";
+
+export { stepN, flowPublic };
 
 export const QUIZ = JSON.parse(fs.readFileSync(new URL("../../content/pilot-preizkus/matura-mat.json", import.meta.url), "utf8"));
 export const QUIZ_FORMS = ["A", "B"];
@@ -286,30 +289,6 @@ const accessEndMs = (db, sid, finished, closes) => {
   return lic <= closes.getTime() ? lic : closes.getTime() - 1;
 };
 
-// Število v korakih po minGroup (»10+«); pod pragom »< prag«, 0 ostane 0.
-export const stepN = (n, minGroup) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
-
-// Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom
-// (»< prag«), so tudi druge neprazne samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita.
-// Vsota trojice je »končali prvega« − »končali oba«, zato sta tudi ti dve samo v korakih (AUDIT-247, impactReport).
-// AUDIT-247: v tem primeru je tudi prazna skupina »< prag«, sicer bi število neničelnih skupin dalo spodnjo mejo vsote, ki
-// se z zgornjo mejo iz »končali prvega« in paketov po obliki lahko ujame (npr. 1 + 1 + 5 + 1 par = 8 pri največ 8).
-export function flowShown(counts, minGroup) {
-  const few = Object.values(counts).some((n) => n > 0 && n < minGroup);
-  return Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, !few ? stepN(n, minGroup) : n >= minGroup ? `≥ ${minGroup}` : `< ${minGroup}`]));
-}
-
-// Javni potek preizkusa (AUDIT-247): začeli, končali prvega (pre), končali oba (paired) v korakih po minGroup, trojica
-// osipa po flowShown. Natančni pre in paired bi dali natančno vsoto trojice (pre − paired) in iz nje skrito skupino
-// (npr. 6 − 5 = 1 in odpadli »< 5« → natanko en odpadel). Dokler je končalo prvega manj kot minGroup, so pari in trojica
-// vsi »< prag« (tudi ničle): sicer bi iz tega, katere so neničelne, sledile natančne vrednosti (npr. pri vseh štirih
-// neničelnih in »< 5« končanih je vsaka natanko 1). Kaj ostane mogoče, piše v docs/pilot-prikrivanje.md.
-export function flowPublic({ started, pre, paired, dropped, waiting, cutByEnd }, minGroup) {
-  const out = { started: stepN(started, minGroup), nPre: stepN(pre, minGroup), nPaired: stepN(paired, minGroup), ...flowShown({ dropped, waiting, cutByEnd }, minGroup) };
-  if (pre > 0 && pre < minGroup) for (const k of ["nPaired", "dropped", "waiting", "cutByEnd"]) out[k] = `< ${minGroup}`;
-  return out;
-}
-
 // opts.invited: število članov pilota (profilov), ki lahko rešujejo preizkus; opts.now: za odpadle.
 export function impactReport(db, minGroup, { invited = null, now = new Date() } = {}) {
   migratePilotImpact(db);
@@ -419,10 +398,12 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
   const started = db.prepare("SELECT COUNT(*) AS n FROM pilot_quiz WHERE phase = 'pre' AND form IS NOT NULL").get().n;
   const postDone = new Set(rows.filter((r) => r.phase === "post").map((r) => r.student_id));
   const flow = { dropped: 0, waiting: 0, cutByEnd: 0 };
+  let school = false; // kdo od nedokončanih ima mejo okna s šolsko licenco (sicer je meja konec pilota)
   for (const r of preAll) {
     if (postDone.has(r.student_id)) continue;
     const closes = addDays(r.finished_at, QUIZ_GAP_DAYS + ODPAD_DAYS);
     const end = accessEndMs(db, r.student_id, sqlDate(r.finished_at), closes);
+    if (end !== pilotEndMs()) school = true;
     // AUDIT-246: celo okno ni bilo pred koncem članstva → ni odpadel; po koncu je okno skrajšano ali zaprto.
     if (end != null && closes.getTime() > end) flow[now.getTime() >= end ? "cutByEnd" : "waiting"]++;
     else flow[now >= closes ? "dropped" : "waiting"]++;
@@ -447,7 +428,16 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
     byOrder,
     slots,
     invited: invited == null ? null : shownN(invited, minGroup),
-    ...flowPublic({ started, pre: preAll.length, paired: pairAll.length, ...flow }, minGroup),
+    // AUDIT-247: potek v korakih in s preverbo, da iz vseh prikazanih števil (tudi povabljenih in paketov po obliki) ne
+    // sledi natančna majhna skupina; sicer manj podrobno (flowLevel 1–3, »–«). Brez šolskih licenc je pred koncem
+    // pilota skrajšanih 0, po njem čakajočih 0, kar skrbnik lahko ve: preverba to upošteva.
+    ...flowPublic({ started, pre: preAll.length, paired: pairAll.length, ...flow }, {
+      minGroup,
+      invited,
+      blocks: { preA: preBlocks.A.length, preB: preBlocks.B.length, pairA: pairBlocks.A.length, pairB: pairBlocks.B.length },
+      cutZero: !school && now.getTime() < pilotEndMs(),
+      waitZero: !school && now.getTime() >= pilotEndMs(),
+    }),
     dropDays: ODPAD_DAYS,
     // Pari v ZAPRTIH paketih, kjer je bil drugi preizkus s pomočjo (niso v glavnem izidu). Šteje se samo v paketih, da se
     // število spremeni le s celim paketom (pregled 3, PR #1188); pod pragom »< prag«.

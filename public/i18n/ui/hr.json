@@ -4924,6 +4924,7 @@
   "pilot.n.quizNote": "Ovo je napredak sudionika (vježba u aplikaciji, priprema za maturu i ponovljena provjera zajedno). Bez usporedne skupine to nije učinak same aplikacije Evklid. Udjeli po cjelinama samo su opisni.",
   "pilot.n.quizFunnel": "Pozvani: {invited}. Započeli prvu provjeru: {started}. Završili prvu: {pre}. Završili obje: {paired}. Odustali (drugu nisu završili u {days} dana nakon otvaranja): {dropped}. Još mogu završiti: {waiting}.",
   "pilot.n.quizCutByEnd": "Rok za drugu provjeru skraćen ili zatvoren zbog kraja članstva (kraj pilota ili školske licence; ne broje se kao odustali): {n}.",
+  "pilot.n.quizFlowHidden": "Neki brojevi tijeka su skriveni (»–«) jer bi se iz njih mogla izračunati skupina s manje od 5 sudionika.",
   "pilot.n.quizMain": "Glavni ishod: zadaci koje je kandidat u prvoj provjeri riješio netočno ili s „Ovo još ne znam” i koliko ih je drugi put bez pomoći riješio točno (usporedni zadatak istog pojma). Kandidata: {n}; medijan vremena između provjera: {gap} dana.",
   "pilot.n.quizHelped": "Isključeni jer su u drugoj provjeri imali pomoć: {n} (pomoć zabilježena u Evklidu {auto}, sami rekli {self}). S pomoći u prvoj provjeri (ostaju u ishodu): {pre}.",
   "pilot.n.quizCandidates": "Kandidata",

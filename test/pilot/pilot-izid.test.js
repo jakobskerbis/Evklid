@@ -199,7 +199,7 @@ test("AUDIT-095: poročilo: potek pilota (povabljeni, odpadli), izločeni s pomo
   // Pod pragom: števila kot »< 5«, pred iztekom roka nihče ni odpadel.
   const early = impactReport(db, PRAG, { invited: 3, now: new Date("2026-11-21T00:00:00Z") }).quiz;
   assert.equal(early.invited, "< 5");
-  assert.equal(early.dropped, 0);
+  assert.equal(early.dropped, "< 5", "AUDIT-247: skupina osipa pod pragom je »< 5« tudi pri 0");
   assert.equal(early.waiting, "10+", "začeli, odpadli in čakajo samo v korakih po 5");
   assert.equal(impactReport(db, PRAG, { now }).quiz.invited, null, "brez podatka o povabljenih");
 });
@@ -269,7 +269,7 @@ test("poročilo skrbnika in jutranji povzetek pokažeta potek in izid po koncept
     const r = pilotTasksReport(db);
     assert.equal(r.impact.quiz.invited, 30, "povabljeni = člani pilota");
     const md = pilotTasksMarkdown(r);
-    assert.match(md, /potek: povabljeni 30, začeli prvi preizkus 5\+, končali prvega 5\+, končali oba 5\+, odpadli 0 \(drugega niso končali v 7 dneh po odprtju\), še lahko končajo 0/);
+    assert.match(md, /potek: povabljeni 30, začeli prvi preizkus 5\+, končali prvega 5\+, končali oba 5\+, odpadli < 5 \(drugega niso končali v 7 dneh po odprtju\), še lahko končajo < 5/);
     assert.match(md, /Glavni izid: .*kandidatov: 5, mediana časa med preizkusoma: 15 dni\./);
     assert.match(md, /Izločeni, ker so imeli pri drugem preizkusu pomoč: 0/);
     assert.match(md, /\| vmes vadil v Evklidu \| 0 \| premalo kandidatov \|/);
