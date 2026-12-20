@@ -5,31 +5,33 @@
 // (»m1 s-1«; € in kot sta svoji razsežnosti, %, ‰ in ppm brez razsežnosti z oznako ratio); neznana enota → null.
 // Nikoli ne ugiba: kar ne prepozna v celoti, ni enota (»48 rastlin«, »kN/Xs«).
 
-const PREFIX = { __proto__: null, T: 1e12, G: 1e9, M: 1e6, k: 1e3, h: 1e2, da: 1e1, d: 1e-1, c: 1e-2, m: 1e-3, µ: 1e-6, μ: 1e-6, u: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15 };
+// Tabele brez prototipa: »constructor«, »toString« ipd. iz besedila niso enote (AUDIT-253).
+const bezPrototipa = (o) => Object.assign(Object.create(null), o);
+const PREFIX = bezPrototipa({ T: 1e12, G: 1e9, M: 1e6, k: 1e3, h: 1e2, da: 1e1, d: 1e-1, c: 1e-2, m: 1e-3, µ: 1e-6, μ: 1e-6, u: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15 });
 const D = (s) => Object.fromEntries(s.split(" ").filter(Boolean).map((p) => [p.replace(/-?\d+$/, ""), Number(/-?\d+$/.exec(p)?.[0] ?? 1)]));
 // Osnovne enote s predponami (k, m, µ …): faktor v SI in razsežnost.
-const SI = { __proto__: null,
+const SI = bezPrototipa({
   m: [1, "m"], g: [1e-3, "kg"], s: [1, "s"], A: [1, "A"], K: [1, "K"], mol: [1, "mol"], cd: [1, "cd"],
   N: [1, "kg m s-2"], J: [1, "kg m2 s-2"], W: [1, "kg m2 s-3"], Pa: [1, "kg m-1 s-2"], Hz: [1, "s-1"],
   C: [1, "A s"], V: [1, "kg m2 s-3 A-1"], Ω: [1, "kg m2 s-3 A-2"], F: [1, "kg-1 m-2 s4 A2"], S: [1, "kg-1 m-2 s3 A2"],
   T: [1, "kg s-2 A-1"], Wb: [1, "kg m2 s-2 A-1"], H: [1, "kg m2 s-2 A-2"], Bq: [1, "s-1"], Gy: [1, "m2 s-2"], Sv: [1, "m2 s-2"],
   L: [1e-3, "m3"], l: [1e-3, "m3"], eV: [1.602176634e-19, "kg m2 s-2"], Wh: [3600, "kg m2 s-2"], cal: [4.184, "kg m2 s-2"],
   bar: [1e5, "kg m-1 s-2"], rad: [1, "rad"], lm: [1, "cd"], lx: [1, "cd m-2"],
-};
+});
 // Enote brez predpon (in sestavljene okrajšave, ki jih dijaki pišejo skupaj).
-const PLAIN = { __proto__: null,
+const PLAIN = bezPrototipa({
   min: [60, "s"], h: [3600, "s"], d: [86400, "s"], t: [1000, "kg"], u: [1.6605390666e-27, "kg"], Da: [1.6605390666e-27, "kg"],
   atm: [101325, "kg m-1 s-2"], mmHg: [133.322387415, "kg m-1 s-2"], Å: [1e-10, "m"], AU: [1.495978707e11, "m"],
   ly: [9.4607304725808e15, "m"], pc: [3.0856775814913673e16, "m"], "°": [Math.PI / 180, "rad"], "′": [Math.PI / 10800, "rad"],
   "″": [Math.PI / 648000, "rad"], "€": [1, "EUR"], EUR: [1, "EUR"], eur: [1, "EUR"], ct: [0.01, "EUR"], dB: [1, "dB"],
   As: [1, "A s"], Ah: [3600, "A s"], mAh: [3.6, "A s"], Nm: [1, "kg m2 s-2"], Ws: [1, "kg m2 s-2"], VA: [1, "kg m2 s-3"],
   "%": [0.01, ""], "‰": [0.001, ""], ppm: [1e-6, ""], M: [1000, "mol m-3"], // M: mol/L (molarnost)
-};
-const TEMP = { __proto__: null, "°C": [1, 273.15], "℃": [1, 273.15], "°F": [5 / 9, 459.67 * (5 / 9)], "℉": [5 / 9, 459.67 * (5 / 9)], K: [1, 0] };
+});
+const TEMP = bezPrototipa({ "°C": [1, 273.15], "℃": [1, 273.15], "°F": [5 / 9, 459.67 * (5 / 9)], "℉": [5 / 9, 459.67 * (5 / 9)], K: [1, 0] });
 const RATIO = new Set(["%", "‰", "ppm"]);
 
 // Slovenske besede za enote (»180 litrov«, »2 minuti«); predpone kot besede (kilo-, centi- …).
-const WPRE = { __proto__: null, kilo: "k", centi: "c", mili: "m", deci: "d", mikro: "µ", nano: "n", mega: "M", giga: "G" };
+const WPRE = bezPrototipa({ kilo: "k", centi: "c", mili: "m", deci: "d", mikro: "µ", nano: "n", mega: "M", giga: "G" });
 const WORDS = [
   [/^met(?:er|r[a-zčšž]*)$/, "m"], [/^gram[a-zčšž]*$/, "g"], [/^lit(?:er|r[a-zčšž]*)$/, "L"], [/^sekund[a-zčšž]*$/, "s"],
   [/^amper[a-zčšž]*$/, "A"], [/^volt[a-zčšž]*$/, "V"], [/^vat(?:a|i|ov|e|om)?$/, "W"], [/^(?:džul|joul)[a-zčšž]*$/, "J"],
@@ -68,7 +70,7 @@ function symbol(s) {
   return /^[A-Za-zčšžČŠŽ]{2,}$/.test(s) ? word(s) : null;
 }
 
-const SUP = { __proto__: null, "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "" };
+const SUP = bezPrototipa({ "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "" });
 
 function clean(s) {
   return String(s ?? "")
