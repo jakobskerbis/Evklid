@@ -120,19 +120,32 @@ export function parseAnswerLine(s) {
   if (!tk || /^[\d.,]/.test(tk.rest)) return null;
   const tolText = rest.join("|").trim();
   let tol;
+  // »= 3,78 | 3,73 do 3,83«: podatki naloge so zaokroženi, zato je pravilen vsak odgovor v tem razponu (enotna-semantika.md § 10).
+  const od = /^(.+?)\s+do\s+(.+)$/.exec(tolText);
+  if (od) {
+    const lo = token(od[1]);
+    const hi = token(od[2]);
+    if (!lo || !hi || (lo.rest && lo.rest !== tk.rest) || (hi.rest && hi.rest !== tk.rest) || !(lo.value <= tk.value && tk.value <= hi.value)) return null;
+    return { ...answerOf(tk), value: tk.value, unit: tk.rest, tol: 0.5 * 10 ** (tk.exp - tk.decimals), range: [lo.value, hi.value] };
+  }
   if (tolText) {
     const tt = token(tolText);
     if (!tt || tt.value < 0 || tt.rest) return null;
     tol = tt.value;
   } else tol = 0.5 * 10 ** (tk.exp - tk.decimals);
-  // S potenco kot formula ($1{,}5\cdot 10^{-3}$), da se v rešitvi, tisku in aplikaciji izpiše kot potenca.
-  const answer = tk.hasExp
-    ? `$${tk.mant.replace(/^\+/, "").replace(" ", "\\,").replace(/[.,]/, "{,}")}\\cdot 10^{${tk.exp}}$`
-    : tk.text.replace(/^\+/, "").replace(/-/g, "−").replace(".", ",");
-  return { answer, value: tk.value, unit: tk.rest, tol };
+  return { ...answerOf(tk), value: tk.value, unit: tk.rest, tol };
 }
 
+// S potenco kot formula ($1{,}5\cdot 10^{-3}$), da se v rešitvi, tisku in aplikaciji izpiše kot potenca.
+const answerOf = (tk) => ({
+  answer: tk.hasExp
+    ? `$${tk.mant.replace(/^\+/, "").replace(" ", "\\,").replace(/[.,]/, "{,}")}\\cdot 10^{${tk.exp}}$`
+    : tk.text.replace(/^\+/, "").replace(/-/g, "−").replace(".", ","),
+});
+
 const near = (x, v, tol) => Math.abs(x - v) <= tol * (1 + 1e-9) + 1e-12 * Math.max(1, Math.abs(v));
+// Pravilen odgovor: blizu vrednosti ali, pri zaokroženih podatkih, v razponu »od … do« (c.range).
+const hit = (x, c) => near(x, c.value, c.tol) || (!!c.range && x >= c.range[0] - 1e-12 * Math.max(1, Math.abs(c.range[0])) && x <= c.range[1] + 1e-12 * Math.max(1, Math.abs(c.range[1])));
 
 // Besedilo vprašanja brez risb, skritih računov, HTML in oblike LaTeX ($6500\,\text{g}$ → »6500 g«, $120\,^\circ\mathrm{C}$ → »120 °C«).
 const plainQ = (q) =>
@@ -244,13 +257,13 @@ export function checkNumber(c, input) {
   const xAlt = tk.alt == null ? null : conv ? conv(tk.alt) : tk.alt;
   const ratioField = !!want?.ratio; // odgovor v % (ali ‰): vnos brez enote je v odstotkih
   const pctTyped = !!typed?.ratio && !ratioField;
-  if (near(x, c.value, c.tol) || (xAlt != null && near(xAlt, c.value, c.tol))) {
+  if (hit(x, c) || (xAlt != null && hit(xAlt, c))) {
     if (!ratioField) {
       if (pctTyped && (need.decimal || need.fraction)) return noVerdict(need.decimal ? "decimal" : "fraction");
       if (tk.frac && need.decimal) return noVerdict("decimal");
       if (!tk.frac && !pctTyped && need.fraction && !need.decimal) return noVerdict("fraction");
     } else if (tk.frac && need.decimal) return noVerdict("decimal");
-    if (near(x, c.value, c.tol)) return { ok: true, wrong: -1 };
+    if (hit(x, c)) return { ok: true, wrong: -1 };
   }
   // Odgovor v odstotkih, vpisan kot delež (»0,35« ali »7/20« pri 35 %): prava vrednost v napačnem zapisu, ne tipična
   // napaka »~ 0,35« (pravilna vrednost nikoli ni »napačno«).
@@ -263,7 +276,7 @@ export function checkNumber(c, input) {
   // »12.345« je lahko 12,345 ali dvanajst tisoč: branje s tisočicami velja le, če prvo branje ni tipična napaka
   // (»2.345« pri pretvorbi kg v g je napaka »~ 2,345«, ne pravilni odgovor 2345).
   if (xAlt != null) {
-    if (near(xAlt, c.value, c.tol)) return { ok: true, wrong: -1 };
+    if (hit(xAlt, c)) return { ok: true, wrong: -1 };
     const i = wrong.findIndex((w) => near(xAlt, w.value, w.tol ?? c.tol));
     if (i >= 0) return { ok: false, wrong: i };
   }

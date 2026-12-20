@@ -131,8 +131,12 @@ Ko so podatki naloge zaokroženi (povprečja na desetinke, meritve na milimeter)
 dobimo iz kakšnih koli pravih vrednosti podatkov, združljivih z zaokrožitvijo, zaokrožen tako, kot naloga zahteva.
 Primer (Vadnica, MAT-SS-4/statistika, raven 2, seme 8 na main pred AUDIT-215; zdaj stalna naloga SEM-116): 25 dijakov s povprečjem 3,4 in 23 s povprečjem 4,2; pravo
 skupno povprečje je v [3,7333; 3,8333), zato so 3,73 … 3,83 (npr. 3,75 in 3,81) združljivi odgovori, 3,72 in 3,85 ne.
-Sodnik združljivega odgovora ne sme označiti kot napačnega; potrdi ga ali se vzdrži. Danes Vadnica, njena telefonska
-pot in Preveri se sprejmejo le 3,78.
+Odločitev j (20. 12. 2026, kartica »Sprejmi vse združljive«): sodnik združljiv odgovor **potrdi** (»pravilno«).
+Sodnik sam ne ve, kateri podatki so zaokroženi, zato razpon združljivih odgovorov zapiše avtor naloge:
+- Preveri se: `= 3,78 | 3,73 do 3,83` (`public/preveri-se.js` `parseAnswerLine` → `range`);
+- Vadnica: polje odgovora `interval: [3.73, 3.83]` (`server/practice/check.js`, seja kalkulatorja).
+Razpon je zaprt in vsebuje vrednost; zapisan je zaokrožen tako, kot zahteva naloga. Brez razpona velja le vrednost s
+toleranco (prej edino vedenje).
 
 Sodnik, ki dobi le izraz (SymPy, skener, jedro), ne ve, da so števila zaokrožena podatki: zanj so točna. Pri
 besedilnih nalogah z zaokroženimi podatki zato ni v naboru.
@@ -222,6 +226,5 @@ jedro 0; lažne zavrnitve: SymPy 22, Vadnica 11, Preveri se 11, skener 11. Celot
 
 1. 0⁰: 1 ali nedefinirano (§ 3).
 2. Znanstveni zapis proti spremenljivki E, kadar je E definirana (§ 11).
-3. Zaokroženi podatki: ali sodnik združljiv odgovor potrdi (»pravilno«) ali se le ne izreče proti (»brez sodbe«) (§ 10;
-   nabor danes pričakuje »pravilno« pri SEM-116 in SEM-117; SEM-117 ima polje `odprto`).
+3. ~~Zaokroženi podatki~~: odločeno 20. 12. 2026, združljiv odgovor je »pravilno« (§ 10).
 4. Vadnica in zapis »7/20« pri številski nalogi: sprejeti kot pravilno ali ohraniti »izračunaj do konca« (§ 7).

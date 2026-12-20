@@ -180,7 +180,7 @@ function finishCheck(c) {
         return x ? { answer: x.answer, value: x.value, tol: x.tol, why: why.join("|").trim() } : null;
       })
       .filter(Boolean);
-    return { type: "stevilo", q: c.qText, answer: a.answer, value: a.value, tol: a.tol, unit: a.unit, wrong, why: c.why };
+    return { type: "stevilo", q: c.qText, answer: a.answer, value: a.value, tol: a.tol, unit: a.unit, ...(a.range ? { range: a.range } : {}), wrong, why: c.why };
   }
   if (c.items.length >= 2) return { type: "razvrsti", q: c.qText, items: c.items, shown: shuffled(c.items.length, `${c.qText}\n${c.items.join("\n")}`), why: c.why };
   return null;

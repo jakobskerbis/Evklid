@@ -2973,9 +2973,13 @@
       "vadnica": {
         "type": "number",
         "value": 3.7833333333333337,
-        "decimals": 2
+        "decimals": 2,
+        "interval": [
+          3.73,
+          3.83
+        ]
       },
-      "preveri_se": "= 3,78",
+      "preveri_se": "= 3,78 | 3,73 do 3,83",
       "ni_za": [
         "sympy",
         "skener-sodba",
@@ -3020,9 +3024,13 @@
       "vadnica": {
         "type": "number",
         "value": 9.43,
-        "decimals": 1
+        "decimals": 1,
+        "interval": [
+          9.1,
+          9.8
+        ]
       },
-      "preveri_se": "= 9,4",
+      "preveri_se": "= 9,4 | 9,1 do 9,8",
       "ni_za": [
         "sympy",
         "skener-sodba",
@@ -3032,7 +3040,6 @@
         "9,1",
         "9,8"
       ],
-      "odprto": "Odprta odločitev za j (enotna-semantika.md § 10 in § 16, točka 3): ali sodnik odgovor, združljiv z zaokroženimi podatki (9,6), potrdi (»pravilno«, kot pričakuje nabor) ali se le ne izreče proti (»brez sodbe«).",
       "vir": "razširitev nabora (sosednji primer k točki 3)",
       "prioriteta": "P2",
       "opomba": "Podatki na mm: stranici v [2,25; 2,35) in [4,05; 4,15), ploščina v [9,1125; 9,7525); 9,4 in 9,6 sta združljiva s podatki."
@@ -3173,7 +3180,7 @@
       "naloga": "Izračunaj 2E-5.",
       "vadnica": {
         "type": "number",
-        "value": 0.00002
+        "value": 2e-05
       },
       "preveri_se": "= 0,00002",
       "ni_za": [
