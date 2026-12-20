@@ -1,7 +1,17 @@
+---
+razdelek: Kako delamo
+opis: Načrtovanje in izpeljava večjih stvari, knjižnica procesov, samodejna pomoč
+aliases: [Procesi, Načrtovanje, Razvojni procesi]
+tags: [wiki/kako-delamo]
+---
 # Načrtovanje in izpeljava razvojnih procesov
 
-Kako večjo stvar načrtujemo, razdelimo na korake in izpeljemo do konca. Spodaj je življenjski cikel, predloga za
-načrt in knjižnica procesov, ki jih že uporabljamo. Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Kako delamo
+
+> [!summary] Na kratko
+> - Večja stvar gre skozi faze: ideja → (preizkus) → načrt → **kartica** → izvedba → preverjanje → **kartica** →
+>   objava → zaključek.
+> - Spodaj so življenjski cikel, pravila načrtovanja, knjižnica procesov, ki jih že uporabljamo, in kar teče samo.
 
 ## Življenjski cikel
 
@@ -76,3 +86,26 @@ workflow s poljem »vrni_na« (SHA zadnje dobre različice). Podrobno: [Posodobi
 ### Preizkus pred odločitvijo
 
 [Preizkusi](Preizkusi.md): vprašanje, pristopi, merilo, način in cena; izid v seznam preizkusov; odločitev na kartici.
+
+## Samodejna pomoč pri razvoju
+
+Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumov od združitve #1576):
+
+- **Tedenski pregled izboljšav** (vsak ponedeljek zjutraj): Claude pregleda delo tedna (niti, PR, zapiske) in
+  predlaga največ 3 izboljšave delovnega toka (spretnost, orodje, povezava). Vsako potrdi j na kartici.
+- **Nočni preizkus z navideznimi datumi** (vsako noč ob 23.47 UTC): vsi testi brez brskalnika (strežnik, baza,
+  pravila) na koncu februarja, na silvestrovo, ob novem letu in ob premiku ure. Rdeč je samo ob pravi napaki zaradi datuma ([Recepti](Recepti.md)).
+- **Nočna matrika** (vsako noč): kalkulator v treh brskalnikih, vse lekcije, klik skozi aplikacijo.
+- **Stanje CI** (na zahtevo): `node scripts/ci-stanje.mjs <PR>` loči padec od preklica in pokaže nestabilne teste.
+- **Wiki na telefonu** (vsako uro): repozitorij `evklid-wiki` prevzame mapo `docs/` iz Evklida ([Obsidian](Obsidian.md)).
+
+**Spretnosti (skills)** so navodila, ki jih Claude naloži sam, ko delo ustreza opisu. V repozitoriju je
+[Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md); druge
+(npr. usklajevanje vej, pot od kartice do združitve) shrani j v svoj račun s kartice v niti.
+
+## Glej tudi
+
+- [Pot spremembe](Pot-spremembe.md)
+- [Preizkusi](Preizkusi.md)
+- [Predloga Načrt](predloge/Nacrt.md)
+- [Stanje](Stanje.md)

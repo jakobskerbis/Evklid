@@ -1,12 +1,28 @@
+---
+razdelek: Zgodovina
+opis: Kronika večjih odločitev j o razvoju
+aliases: [Odločitve, Kronika odločitev]
+tags: [wiki/zgodovina]
+---
 # Odločitve
 
-Kronika večjih odločitev j o razvoju, od najnovejše. Vsaka ima datum in vir; podrobnosti so v viru. Nova odločitev:
-predloga [Odločitev](predloge/Odlocitev.md). Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Zgodovina
+
+> [!summary] Na kratko
+> - Kronika večjih odločitev j o razvoju, **od najnovejše**. Vsaka ima datum in vir; podrobnosti so v viru.
+> - Kar od tega velja zdaj kot stalno navodilo, je zbrano v [Tvojih veljavnih navodilih](Navodila.md).
 
 Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).
+Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
+
+## Kronika
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 20. 12. 2026 | Nočni preizkus z navideznimi datumi (testi brez brskalnika) (konec februarja, silvestrovo, novo leto, premik ure) | #1576, [Procesi](Procesi.md) |
+| 20. 12. 2026 | Tedenski pregled izboljšav delovnega toka (ponedeljek zjutraj), vsak predlog na kartici | [Procesi](Procesi.md) |
+| 20. 12. 2026 | Wiki za razvoj v Obsidianu in na iPadu; orodje za stanje CI | #1573 |
+| 10. 12. 2026 | Ležeč iPad in večji zasloni na dotik dobijo postavitev kot računalnik | #1483 |
 | 9. 12. 2026 | Repozitorij razdeljen v mape po področjih; nova datoteka kode največ 1500 vrstic, velike ne smejo rasti | CLAUDE.md, `test/skripte/velikost-datotek.test.js` |
 | 8. 12. 2026 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod pregleda. Matematično jedro (`lean/`) prevzamejo naše niti (zvestoba in povezava z aplikacijo ter Lean) | B34, B37a |
 | 7. 12. 2026 | Lean odmrznjen | B30 |
@@ -32,5 +48,13 @@ Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Ev
 ## Kako dodam odločitev
 
 1. V Obsidianu ustvari stran iz predloge **Odločitev** (v `wiki/zapiski/`).
-2. Ko je odločitev dokončna, naj jo nit vpiše v to tabelo s PR (vrstica na vrh) in, če je stalno pravilo, v
-   [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).
+2. Ko je odločitev dokončna, jo nit vpiše v to tabelo s PR (vrstica na vrh).
+3. Če je stalno navodilo, ga nit vpiše še v [Tvoja veljavna navodila](Navodila.md) in v
+   [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md);
+   zamenjano navodilo premakne pod »Ne velja več«.
+
+## Glej tudi
+
+- [Tvoja veljavna navodila](Navodila.md)
+- [Zgodovina](Zgodovina.md)
+- [Pravila razvoja](Pravila.md)

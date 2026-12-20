@@ -1,0 +1,175 @@
+# Nočni preizkus z navideznimi datumi (j, 20. 12. 2026: »Da, pred 31. decembrom«). Testi brez brskalnika (okoli 630
+# datotek: strežnik, baza, pravila) tečejo še z libfaketime ob trenutkih, ko pridejo na dan napake z datumi: zadnji dan
+# februarja, silvestrovo 23.30, 1. 1. 0.30 (v Ljubljani novo leto, v UTC še staro) in noči premika ure
+# (scripts/preverjanje/navidezni-datumi.mjs; tam tudi, zakaj ne brskalniški testi in katere datoteke so izpuščene).
+# Razlog: rdeč main 27. 11. (#1204) in 30. 11. (#1236) zaradi testov, ki padejo samo na določen dan, 32 PR-jev z datumi.
+# libfaketime premakne uro za Node in SQLite (datetime('now'); oboje preveri varovalka pred testi). Zamik od prave ure je
+# stalen (FAKETIME="+<sekunde>"), zato imajo vsi procesi (test, strežnik) isto uro, ki teče naprej; monotona ura ostane
+# prava, zato časovniki delajo kot sicer.
+# Padel test se najprej ponovi z istim navideznim datumom, ena datoteka za drugo (padci ob polnem CPU so bili nestabilni,
+# ne datumski). Datoteke, ki padejo še vedno, tečejo še s pravo uro: kar s pravo uro uspe → NAPAKA ZARADI DATUMA
+# (posel rdeč, vrstica v povzetku); kar pade tudi s pravo uro, ni datumsko (to ujame testi.yml), samo opozorilo.
+# Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku); stanje: node scripts/ci-stanje.mjs <SHA>.
+# Ročni zagon: Actions > Nočni datumi > Run workflow (neobvezno en datum, npr. »2027-02-28 21:30:00«, v UTC).
+# Repozitorij je javen: brez skrivnosti, samo branje, akcije pripete na SHA (iste kot v testi.yml).
+name: Nočni datumi
+on:
+  # Na PR samo, ko se spremeni ta preizkus (prvi zagon pred združitvijo in vsaka sprememba).
+  pull_request:
+    paths:
+      - ".github/workflows/datumi-nocni.yml"
+      - "scripts/preverjanje/navidezni-datumi.mjs"
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+    inputs:
+      cas:
+        description: "En navidezni čas v UTC (YYYY-MM-DD hh:mm:ss); prazno = vsi"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: datumi-nocni-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: bash
+env:
+  EVKLID_MOCK: "1"
+  ANTHROPIC_API_KEY: ""
+  STRIPE_SECRET_KEY: ""
+  RESEND_API_KEY: ""
+  TEST_ZASTAVICE: "--test-timeout=600000 --test-force-exit"
+  DELOV: "2"
+jobs:
+  datumi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrika: ${{ steps.m.outputs.matrika }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - id: m
+        env:
+          CAS: ${{ github.event.inputs.cas }}
+        run: |
+          if [ -n "$CAS" ]; then
+            [[ "$CAS" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}$ ]] || { echo "::error::Čas mora biti YYYY-MM-DD hh:mm:ss"; exit 1; }
+            echo "matrika=[{\"ime\":\"ročno\",\"cas\":\"$CAS\"}]" >> "$GITHUB_OUTPUT"
+          else
+            echo "matrika=$(node scripts/preverjanje/navidezni-datumi.mjs --matrika)" >> "$GITHUB_OUTPUT"
+          fi
+          node scripts/preverjanje/navidezni-datumi.mjs >> "$GITHUB_STEP_SUMMARY"
+
+  testi:
+    name: ${{ matrix.datum.ime }} (${{ matrix.del }}/2)
+    needs: datumi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        datum: ${{ fromJSON(needs.datumi.outputs.matrika) }}
+        del: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        timeout-minutes: 5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        timeout-minutes: 10
+      # libfaketime, 3 poskusi po 5 min (apt se včasih zatakne na ogledalu; testi.yml ima podrobnejšo razlago).
+      - name: Namestitev libfaketime
+        timeout-minutes: 20
+        run: |
+          sudo tee /etc/apt/apt.conf.d/99ci >/dev/null <<'APT'
+          Acquire::Retries "3";
+          Acquire::http::Timeout "30";
+          Acquire::https::Timeout "30";
+          APT
+          for poskus in 1 2 3; do
+            if sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime \
+              || { sudo timeout -k 10 3m apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime; }; then
+              exit 0
+            fi
+            echo "::warning::Namestitev: poskus $poskus ni uspel ali je potekel"
+            sudo pkill -9 -f '[a]pt-get|[a]pt |[d]pkg' || true
+            sleep 2
+            sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock
+            sudo DEBIAN_FRONTEND=noninteractive timeout 3m dpkg --configure -a --force-confdef --force-confold || true
+            sleep 5
+          done
+          echo "::error::Namestitev ni uspela v 3 poskusih"
+          exit 1
+      - name: Testi z navideznim datumom
+        id: testi
+        timeout-minutes: 50
+        env:
+          CAS: ${{ matrix.datum.cas }}
+          IME: ${{ matrix.datum.ime }}
+          DEL: ${{ matrix.del }}
+          ARTEFAKT: datumi-${{ strategy.job-index }}-del${{ matrix.del }}
+        run: |
+          set +e
+          LIB=$(ls /usr/lib/x86_64-linux-gnu/faketime/libfaketimeMT.so.1 2>/dev/null) || { echo "::error::libfaketime ni nameščen"; exit 1; }
+          # Stalen zamik od prave ure, izračunan ob vsakem klicu: vsak klic začne pri $CAS, vsi otroški procesi pa imajo isto uro
+          # (»@čas« bi vsakemu novemu procesu uro postavil znova na začetek in ga pustil za staršem). date -ud zavrne nemogoč čas.
+          date -ud "$CAS" +%s >/dev/null || { echo "::error::Neveljaven čas: $CAS"; exit 1; }
+          navidezno() { local z=$(( $(date -ud "$CAS" +%s) - $(date -u +%s) )); FAKETIME="$(printf '%+d' "$z")" FAKETIME_DONT_FAKE_MONOTONIC=1 LD_PRELOAD="$LIB" "$@"; }
+          nt() { node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE "$@"; }
+          padle() { grep -v -E '^\s*not ok .*# TODO' "$1" | grep -A8 -E '^\s*not ok' | sed -n -E "s#.*location: '.*/(test/[^:']+\.test\.js):.*#\1#p" | sort -u; }
+          # Varovalka: ura mora res kazati navidezni dan (sicer bi bil posel zelen brez preizkusa). Primerja se cel datum,
+          # ne samo leto (silvestrovo je v istem letu kot nočni zagon decembra).
+          dan=$(navidezno node -e 'process.stdout.write(new Date().toISOString().slice(0, 10))')
+          [ "$dan" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela (Node kaže $dan, pričakovano ${CAS:0:10})"; exit 1; }
+          # SQLite (datetime('now')) mora videti isti navidezni dan kot Node.
+          ds=$(navidezno node -e 'const { DatabaseSync } = require("node:sqlite"); process.stdout.write(new DatabaseSync(":memory:").prepare("SELECT date(\x27now\x27) AS d").get().d)')
+          [ "$ds" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela v SQLite (kaže »$ds«, pričakovano ${CAS:0:10})"; exit 1; }
+          echo "Navidezni čas: $(navidezno date -u '+%F %T') UTC ($IME), Node in SQLite ga vidita"
+          # Samo testi brez brskalnika (glej scripts/preverjanje/navidezni-datumi.mjs, IZPUSTI in razlog).
+          datoteke=$(node scripts/preverjanje/navidezni-datumi.mjs --datoteke "$DEL" "$DELOV") || exit 1
+          [ -n "$datoteke" ] || { echo "::error::Del $DEL/$DELOV je prazen"; exit 1; }
+          echo "Del $DEL/$DELOV: $(echo $datoteke | wc -w) datotek"
+          navidezno nt $datoteke 2>&1 | tee test.log
+          [ "${PIPESTATUS[0]}" -eq 0 ] && exit 0
+          files=$(padle test.log)
+          [ -n "$files" ] || { echo "::error::Testi so padli, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
+          echo "Ponovitev z istim navideznim časom, ena za drugo: $(echo $files)"
+          navidezno nt --test-concurrency=1 $files 2>&1 | tee ponovitev.log
+          [ "${PIPESTATUS[0]}" -eq 0 ] && { echo "::warning::Nestabilno ob polnem CPU, ne zaradi datuma ($IME): $(echo $files)"; exit 0; }
+          files=$(padle ponovitev.log)
+          [ -n "$files" ] || { echo "::error::Ponovitev je padla, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
+          echo "Preizkus s pravo uro: $(echo $files)"
+          nt --test-concurrency=1 $files 2>&1 | tee prava-ura.log
+          if [ "${PIPESTATUS[0]}" -eq 0 ]; then
+            datumske=$files
+          else
+            prave=$(padle prava-ura.log)
+            [ -n "$prave" ] || { echo "::error::Tek s pravo uro je padel, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
+            echo "::warning::Pade tudi s pravo uro, torej ni datumska napaka (to ujame testi.yml): $(echo $prave)"
+            # Samo datoteke, ki s pravo uro uspejo, so datumske (ena nedatumska napaka ne sme skriti druge, datumske).
+            datumske=$(comm -23 <(printf '%s\n' $files | sort) <(printf '%s\n' $prave | sort))
+          fi
+          if [ -n "$datumske" ]; then
+            echo "::error::NAPAKA ZARADI DATUMA ($IME, $CAS UTC): $(echo $datumske)"
+            echo "**Napaka zaradi datuma** ($IME, \`$CAS\` UTC): $(echo $datumske). S pravo uro uspejo. Dnevnik: artefakt $ARTEFAKT." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          exit 0
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 5
+        with:
+          name: datumi-${{ strategy.job-index }}-del${{ matrix.del }}
+          path: "*.log"
+          retention-days: 7

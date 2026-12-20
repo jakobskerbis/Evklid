@@ -37,6 +37,21 @@ const naslov = (besedilo, rel) => {
   return (h && !h.includes("{{") ? h : path.basename(rel, ".md")).replace(/[`*_]/g, "");
 };
 
+// Lastnosti (YAML na vrhu ročnih strani wikija): preprosti pari »ključ: vrednost« in seznami »[a, b]«.
+// Predloge jih obdržijo v besedilu, ker so del predloge.
+export function lastnosti(besedilo) {
+  const m = besedilo.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!m) return { meta: {}, md: besedilo };
+  const meta = {};
+  for (const vrsta of m[1].split("\n")) {
+    const k = vrsta.match(/^([A-Za-z_]+):\s*(.*)$/);
+    if (!k) continue;
+    const v = k[2].trim();
+    meta[k[1]] = /^\[.*\]$/.test(v) ? v.slice(1, -1).split(",").map((x) => x.trim()).filter(Boolean) : v;
+  }
+  return { meta, md: besedilo.slice(m[0].length) };
+}
+
 export function zberi() {
   const zapiski = path.join(DOCS, "wiki/zapiski/README.md");
   const strani = [...md(DOCS), ...(fs.existsSync(zapiski) ? [zapiski] : [])]
@@ -44,15 +59,43 @@ export function zberi() {
       const rel = path.relative(DOCS, abs).split(path.sep).join("/");
       const besedilo = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
       const skupina = rel.startsWith("wiki/samodejno/") ? "samodejno" : rel.startsWith("wiki/predloge/") ? "predloge" : rel.startsWith("wiki/") ? "wiki" : "docs";
-      return { rel, id: oznaka(rel), naslov: naslov(besedilo, rel), skupina, md: besedilo };
+      const { meta, md: telo } = skupina === "wiki" ? lastnosti(besedilo) : { meta: {}, md: besedilo };
+      return { rel, id: oznaka(rel), naslov: naslov(telo, rel), skupina, razdelek: meta.razdelek || "", md: telo };
     })
     .sort((a, b) => a.rel.localeCompare(b.rel, "sl"));
   const platno = JSON.parse(fs.readFileSync(path.join(DOCS, "wiki/Zemljevid.canvas"), "utf8"));
   return { strani, platno };
 }
 
-// Vrstni red ročnih strani v meniju (kot na strani Domov).
-const RED = ["Domov", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Slovar", "Recepti", "Obsidian"];
+// Razdelki menija (polje »razdelek« na vrhu strani) in vrstni red strani v njih, kot na strani Domov.
+export const RAZDELKI = ["Začetek", "Kako delamo", "Evklid", "Zgodovina", "Tvoj prostor"];
+const RED = ["Domov", "Navodila", "Slovar", "Obsidian", "Pot-spremembe", "Pravila", "Procesi", "Preizkusi", "Recepti", "Zgradba", "Stanje", "Odlocitve", "Zgodovina", "README"];
+
+// Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
+// najprej. Upoštevane so relativne povezave Markdown na .md (tudi v blokih kode, kar ni škodljivo); samodejni seznami
+// niso vir (povezujejo se na vse). Pokvarjena povezava (npr. »%zz«) se preskoči in ne podre gradnje.
+export function povratne(strani) {
+  const poRel = new Map(strani.map((s) => [s.rel, s]));
+  const nazaj = new Map();
+  for (const s of strani) {
+    if (s.skupina === "samodejno") continue;
+    const ze = new Set();
+    for (const [, h] of s.md.matchAll(/\]\(([^)\s]+?\.md)(?:#[^)\s]*)?\)/g)) {
+      if (/^[a-z]+:/i.test(h) || h.startsWith("/")) continue;
+      let pot;
+      try { pot = decodeURIComponent(h); } catch { continue; }
+      const cilj = path.posix.normalize(path.posix.join(path.posix.dirname(s.rel), pot));
+      const t = poRel.get(cilj);
+      if (!t || t === s || ze.has(t.rel)) continue;
+      ze.add(t.rel);
+      if (!nazaj.has(t.rel)) nazaj.set(t.rel, []);
+      nazaj.get(t.rel).push(s);
+    }
+  }
+  const red = (x) => (x.skupina === "wiki" ? 0 : x.skupina === "predloge" ? 1 : 2);
+  for (const s of strani) s.nazaj = (nazaj.get(s.rel) || []).sort((a, b) => red(a) - red(b) || a.rel.localeCompare(b.rel, "sl")).map((x) => x.id);
+  return strani;
+}
 
 export function sestavi(datum) {
   const { strani, platno } = zberi();
@@ -60,7 +103,8 @@ export function sestavi(datum) {
     const i = RED.indexOf(path.basename(s.rel, ".md"));
     s.red = i < 0 ? 99 : i;
   }
-  const podatki = JSON.stringify({ datum, strani, platno }).replace(/</g, "\\u003c");
+  povratne(strani);
+  const podatki = JSON.stringify({ datum, strani, platno, razdelki: RAZDELKI }).replace(/</g, "\\u003c");
   return PREDLOGA.replace("__PODATKI__", () => podatki).replace(/__DATUM__/g, datum);
 }
 
@@ -106,12 +150,18 @@ article code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:
 article pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow-x:auto}
 article pre code{padding:0;overflow-wrap:normal}
 article blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid var(--acc);color:var(--mut)}
+article blockquote.opomba{color:var(--ink);background:light-dark(#eef4ff,#172238);border-radius:0 10px 10px 0;padding:10px 16px}
+article blockquote.opomba .on{font-weight:700;margin-bottom:2px}
+article blockquote.op-tip{border-color:#16a34a;background:light-dark(#ecfbf1,#13261b)}
+article blockquote.op-warning,article blockquote.op-important{border-color:#d97706;background:light-dark(#fff7e8,#2a2112)}
+article blockquote.opomba p{margin:4px 0}article blockquote.opomba ul{margin:4px 0;padding-left:20px}
 .scroll{overflow-x:auto;margin:12px 0}
 table{border-collapse:collapse;font-size:14px;line-height:1.45}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
 th{background:var(--side)}
 .pot{color:var(--mut);font-size:13px;margin-bottom:6px}
 .pot a{margin-left:8px}
+.nazaj{margin-top:32px;padding-top:12px;border-top:1px solid var(--line)}.nazaj h2{font-size:15px}.nazaj small{color:var(--mut)}
 .mermaid{background:#fff;border-radius:10px;padding:10px;overflow-x:auto}
 .zadetek{margin:0 0 16px}
 .zadetek p{margin:2px 0;color:var(--mut);font-size:14px}
@@ -173,7 +223,8 @@ function zgradiMeni(filter) {
   const docs = s.filter(x => x.skupina === "docs");
   const mape = {};
   for (const d of docs) { const m = d.rel.includes("/") ? d.rel.split("/")[0] + "/" : "docs/"; (mape[m] = mape[m] || []).push(d); }
-  meni.innerHTML = '<h2>Wiki</h2>' + wiki.map(x => vrsta(x)).join("") + '<a href="#zemljevid">Zemljevid Evklida</a>' +
+  const raz = [...P.razdelki, ""].map(r => [r, wiki.filter(x => (P.razdelki.includes(x.razdelek) ? x.razdelek : "") === r)]).filter(([r, l]) => l.length || r === "Evklid");
+  meni.innerHTML = raz.map(([r, l]) => '<h2>' + esc(r || "Wiki") + '</h2>' + l.map(x => vrsta(x)).join("") + (r === "Evklid" ? '<a href="#zemljevid">Zemljevid Evklida</a>' : "")).join("") +
     '<h2>Samodejni seznami</h2>' + sam.map(x => vrsta(x)).join("") +
     '<h2>Predloge</h2>' + pred.map(x => vrsta(x)).join("") +
     '<h2>Vsi dokumenti (' + docs.length + ')</h2>' +
@@ -188,6 +239,7 @@ function oznaci() {
 
 function popraviPovezave(stran) {
   for (const a of vsebina.querySelectorAll("a[href]")) {
+    if (a.closest(".nazaj")) continue; // povratne povezave že kažejo na stran (#id)
     const h = a.getAttribute("href");
     if (/^(https?:|mailto:)/.test(h)) { a.target = "_blank"; a.rel = "noopener"; continue; }
     if (h.startsWith("#")) { const id = decodeURIComponent(h.slice(1)); a.removeAttribute("href"); a.setAttribute("role", "link"); a.tabIndex = 0; a.dataset.sidro = id; continue; }
@@ -202,6 +254,18 @@ function popraviPovezave(stran) {
     const a = document.createElement("a"); a.textContent = "Slika: " + (img.alt || img.getAttribute("src"));
     a.href = GH + pot(stran.rel, img.getAttribute("src") || ""); a.target = "_blank"; img.replaceWith(a);
   }
+  // Opombe (callout) v obliki Obsidiana: »> [!vrsta] Naslov« na začetku citata.
+  for (const bq of vsebina.querySelectorAll("blockquote")) {
+    const p = bq.firstElementChild;
+    const m = p && p.tagName === "P" && p.firstChild && p.firstChild.nodeType === 3 && p.firstChild.nodeValue.match(/^\[!([a-z]+)\][+-]?[ \t]*([^\n]*)\n?/i);
+    if (!m) continue;
+    const vrsta = m[1].toLowerCase();
+    p.firstChild.nodeValue = p.firstChild.nodeValue.slice(m[0].length);
+    const n = document.createElement("div"); n.className = "on";
+    n.textContent = m[2] || ({ tip: "Namig", warning: "Pozor", important: "Pomembno", summary: "Na kratko" })[vrsta] || "Opomba";
+    bq.classList.add("opomba", "op-" + vrsta); bq.prepend(n);
+    if (!p.textContent.trim() && !p.children.length) p.remove();
+  }
   for (const t of vsebina.querySelectorAll("table")) { const d = document.createElement("div"); d.className = "scroll"; t.replaceWith(d); d.append(t); }
 }
 
@@ -214,11 +278,19 @@ function mermaid() {
   return mermaidNalaganje;
 }
 
+// »Povezave sem«: strani, ki se povezujejo na to (sestavi jih povratne() ob gradnji).
+function nazajHtml(s) {
+  const l = (s.nazaj || []).map(id => poId.get(id)).filter(Boolean);
+  if (!l.length) return "";
+  return '<section class="nazaj"><h2>Povezave sem (' + l.length + ')</h2><ul>' +
+    l.map(x => '<li><a href="#' + x.id + '">' + esc(x.naslov) + '</a> <small>' + esc(x.rel) + '</small></li>').join("") + '</ul></section>';
+}
+
 function pokaziStran(s) {
   // Brez obeh knjižnic (CDN ni dosegljiv) pokažemo surovo besedilo, nikoli neprečiščenega HTML.
   const html = window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(s.md)) : "<pre>" + esc(s.md) + "</pre>";
   vsebina.innerHTML = '<div class="pot">' + esc(s.rel) + '<a href="' + GH + encodeURI(s.rel) + '" target="_blank" rel="noopener">na GitHubu</a></div>' +
-    html;
+    html + nazajHtml(s);
   popraviPovezave(s);
   const m = [...vsebina.querySelectorAll("pre code.language-mermaid")];
   if (m.length) {

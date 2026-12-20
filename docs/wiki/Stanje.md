@@ -1,6 +1,17 @@
+---
+razdelek: Evklid
+opis: Kje je živo stanje dela (wiki ga ne prepisuje)
+aliases: [Stanje, Trenutno stanje, Kje je stanje]
+tags: [wiki/evklid]
+---
 # Kje je trenutno stanje
 
-Wiki **ne prepisuje** stanja dela, ker zastari v nekaj urah. Ta stran pove, kje je živo. Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Evklid
+
+> [!warning] Wiki ne prepisuje stanja
+> Stanje dela zastari v nekaj urah, zato ga ta stran ne hrani. Pove samo, **kje** je živo.
+
+## Kje je kaj
 
 | Kaj | Kje |
 |---|---|
@@ -18,3 +29,9 @@ Wiki **ne prepisuje** stanja dela, ker zastari v nekaj urah. Ta stran pove, kje 
 
 Pred delom preberi [Koordinacijo](../koordinacija.md) in živi del (CLAUDE.md). Stanja PR in CI ne prepisuj
 ročno: ukazi za sveže stanje so v živem delu.
+
+## Glej tudi
+
+- [Pot spremembe](Pot-spremembe.md)
+- [Procesi](Procesi.md)
+- [Recepti](Recepti.md): stanje CI z ukazom
