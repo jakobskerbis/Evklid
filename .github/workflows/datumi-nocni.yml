@@ -1,12 +1,13 @@
 # Nočni preizkus z navideznimi datumi (j, 20. 12. 2026: »Da, pred 31. decembrom«). Ves npm test teče še z
 # libfaketime ob trenutkih, ko pridejo na dan napake z datumi: zadnji dan februarja, silvestrovo 23.30, 1. 1. 0.30
-# (v Ljubljani novo leto, v UTC še staro) in obe noči premika ure (scripts/preverjanje/navidezni-datumi.mjs).
+# (v Ljubljani novo leto, v UTC še staro) in noči premika ure (scripts/preverjanje/navidezni-datumi.mjs).
 # Razlog: rdeč main 27. 11. (#1204) in 30. 11. (#1236) zaradi testov, ki padejo samo na določen dan, 32 PR-jev z datumi.
-# libfaketime premakne uro za Node, SQLite (datetime('now')) in brskalnike, ura nato teče naprej; monotona ura ostane
-# prava, zato časovniki delajo kot sicer.
+# libfaketime premakne uro za Node, SQLite (datetime('now')) in brskalnike (oboje preveri varovalka pred testi). Zamik od
+# prave ure je stalen (FAKETIME="+<sekunde>"), zato imajo vsi procesi (test, strežnik, brskalnik) isto uro, ki teče naprej;
+# monotona ura ostane prava, zato časovniki delajo kot sicer.
 # Padel test se najprej ponovi z istim navideznim datumom, ena datoteka za drugo (padci ob polnem CPU so bili nestabilni,
-# ne datumski). Če pade še vedno, teče še s pravo uro: uspe → NAPAKA ZARADI DATUMA (posel rdeč, vrstica v povzetku);
-# pade tudi s pravo uro → ni datumska (to ujame testi.yml), samo opozorilo.
+# ne datumski). Datoteke, ki padejo še vedno, tečejo še s pravo uro: kar s pravo uro uspe → NAPAKA ZARADI DATUMA
+# (posel rdeč, vrstica v povzetku); kar pade tudi s pravo uro, ni datumsko (to ujame testi.yml), samo opozorilo.
 # Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku); stanje: node scripts/ci-stanje.mjs <SHA>.
 # Ročni zagon: Actions > Nočni datumi > Run workflow (neobvezno en datum, npr. »2027-02-28 21:30:00«, v UTC).
 # Repozitorij je javen: brez skrivnosti, samo branje, akcije pripete na SHA (iste kot v testi.yml).
@@ -28,7 +29,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: datumi-nocni-${{ github.event.pull_request.number || 'main' }}
+  group: datumi-nocni-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
@@ -99,6 +100,11 @@ jobs:
       - name: Namestitev brskalnikov in libfaketime
         timeout-minutes: 42
         run: |
+          sudo tee /etc/apt/apt.conf.d/99ci >/dev/null <<'APT'
+          Acquire::Retries "3";
+          Acquire::http::Timeout "30";
+          Acquire::https::Timeout "30";
+          APT
           for poskus in 1 2 3; do
             if timeout -k 10 13m npx playwright install --with-deps chromium webkit \
               && sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime; then
@@ -109,6 +115,7 @@ jobs:
             sleep 2
             sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock
             sudo DEBIAN_FRONTEND=noninteractive timeout 3m dpkg --configure -a --force-confdef --force-confold || true
+            sudo DEBIAN_FRONTEND=noninteractive timeout 3m apt-get -f install -y || true
             sleep 5
           done
           echo "::error::Namestitev ni uspela v 3 poskusih"
@@ -120,17 +127,26 @@ jobs:
           CAS: ${{ matrix.datum.cas }}
           IME: ${{ matrix.datum.ime }}
           DEL: ${{ matrix.del }}
-          ARTEFAKT: datumi-${{ strategy.job-index }}
+          ARTEFAKT: datumi-${{ strategy.job-index }}-del${{ matrix.del }}
         run: |
           set +e
           LIB=$(ls /usr/lib/x86_64-linux-gnu/faketime/libfaketimeMT.so.1 2>/dev/null) || { echo "::error::libfaketime ni nameščen"; exit 1; }
-          navidezno() { FAKETIME="@$CAS" FAKETIME_DONT_FAKE_MONOTONIC=1 LD_PRELOAD="$LIB" "$@"; }
+          # Stalen zamik od prave ure, izračunan ob vsakem klicu: vsak klic začne pri $CAS, vsi otroški procesi pa imajo isto uro
+          # (»@čas« bi vsakemu novemu procesu uro postavil znova na začetek in ga pustil za staršem). date -ud zavrne nemogoč čas.
+          date -ud "$CAS" +%s >/dev/null || { echo "::error::Neveljaven čas: $CAS"; exit 1; }
+          navidezno() { local z=$(( $(date -ud "$CAS" +%s) - $(date -u +%s) )); FAKETIME="$(printf '%+d' "$z")" FAKETIME_DONT_FAKE_MONOTONIC=1 LD_PRELOAD="$LIB" "$@"; }
           nt() { node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE "$@"; }
           padle() { grep -v -E '^\s*not ok .*# TODO' "$1" | grep -A8 -E '^\s*not ok' | sed -n -E "s#.*location: '.*/(test/[^:']+\.test\.js):.*#\1#p" | sort -u; }
-          # Varovalka: ura mora res kazati navidezni čas (sicer bi bil posel zelen brez preizkusa).
-          leto=$(navidezno node -e 'process.stdout.write(String(new Date().getUTCFullYear()))')
-          [ "$leto" = "${CAS:0:4}" ] || { echo "::error::Navidezna ura ne dela (Node kaže leto $leto, pričakovano ${CAS:0:4})"; exit 1; }
-          echo "Navidezni čas: $(navidezno date -u '+%F %T') UTC ($IME)"
+          # Varovalka: ura mora res kazati navidezni dan (sicer bi bil posel zelen brez preizkusa). Primerja se cel datum,
+          # ne samo leto (silvestrovo je v istem letu kot nočni zagon decembra).
+          dan=$(navidezno node -e 'process.stdout.write(new Date().toISOString().slice(0, 10))')
+          [ "$dan" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela (Node kaže $dan, pričakovano ${CAS:0:10})"; exit 1; }
+          # Tudi brskalnika (Chromium, WebKit) morata videti navidezni čas, sicer bi bil del testov brez preizkusa.
+          for b in chromium webkit; do
+            db=$(navidezno node -e 'require("playwright")[process.argv[1]].launch().then(async (b) => { const p = await b.newPage(); process.stdout.write(await p.evaluate(() => new Date().toISOString().slice(0, 10))); await b.close(); })' "$b")
+            [ "$db" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela v brskalniku $b (kaže »$db«, pričakovano ${CAS:0:10})"; exit 1; }
+          done
+          echo "Navidezni čas: $(navidezno date -u '+%F %T') UTC ($IME), Node, Chromium in WebKit ga vidijo"
           datoteke=$(node scripts/razdeli-teste.mjs "$DEL" "$DELOV") || exit 1
           [ -n "$datoteke" ] || { echo "::error::Del $DEL/$DELOV je prazen"; exit 1; }
           echo "Del $DEL/$DELOV: $(echo $datoteke | wc -w) datotek"
@@ -146,16 +162,24 @@ jobs:
           echo "Preizkus s pravo uro: $(echo $files)"
           nt --test-concurrency=1 $files 2>&1 | tee prava-ura.log
           if [ "${PIPESTATUS[0]}" -eq 0 ]; then
-            echo "::error::NAPAKA ZARADI DATUMA ($IME, $CAS UTC): $(echo $files)"
-            echo "**Napaka zaradi datuma** ($IME, \`$CAS\` UTC): $(echo $files). S pravo uro uspejo. Dnevnik: artefakt $ARTEFAKT." >> "$GITHUB_STEP_SUMMARY"
+            datumske=$files
+          else
+            prave=$(padle prava-ura.log)
+            [ -n "$prave" ] || { echo "::error::Tek s pravo uro je padel, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
+            echo "::warning::Pade tudi s pravo uro, torej ni datumska napaka (to ujame testi.yml): $(echo $prave)"
+            # Samo datoteke, ki s pravo uro uspejo, so datumske (ena nedatumska napaka ne sme skriti druge, datumske).
+            datumske=$(comm -23 <(printf '%s\n' $files | sort) <(printf '%s\n' $prave | sort))
+          fi
+          if [ -n "$datumske" ]; then
+            echo "::error::NAPAKA ZARADI DATUMA ($IME, $CAS UTC): $(echo $datumske)"
+            echo "**Napaka zaradi datuma** ($IME, \`$CAS\` UTC): $(echo $datumske). S pravo uro uspejo. Dnevnik: artefakt $ARTEFAKT." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          echo "::warning::Pade tudi s pravo uro, torej ni datumska napaka (to ujame testi.yml): $(echo $files)"
           exit 0
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         timeout-minutes: 5
         with:
-          name: datumi-${{ strategy.job-index }}
+          name: datumi-${{ strategy.job-index }}-del${{ matrix.del }}
           path: "*.log"
           retention-days: 7

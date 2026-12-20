@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Navidezni datumi za nočni preizkus (j, 20. 12. 2026: »Da, pred 31. decembrom«; .github/workflows/datumi-nocni.yml).
 // Vsi testi tečejo še enkrat z libfaketime ob trenutkih, ko se napake z datumi pokažejo: konec februarja, silvestrovo
-// tik pred polnočjo, prva ura novega leta in obe noči premika ure. Časi so v UTC (tako teče CI in Render), izbrani
+// tik pred polnočjo, prva ura novega leta in noči premika ure (oktobra oba prehoda ponovljene ure). Časi so v UTC (tako teče CI in Render), izbrani
 // po uri v Ljubljani (Evklid šteje »danes« po Ljubljani), vsakič naslednji tak trenutek od danes naprej.
 //
 // Zagon: node scripts/preverjanje/navidezni-datumi.mjs [--matrika]   (--matrika: JSON za strategy.matrix v GitHub Actions)
@@ -30,9 +30,12 @@ export function navidezniDatumi(zdaj = new Date()) {
     { ime: "silvestrovo 23.30", cas: zapis(naslednji((l) => new Date(Date.UTC(l, 11, 31, 22, 30)))) },
     // 1. 1. 0.30 v Ljubljani = 31. 12. 23.30 UTC: v Ljubljani je že novo leto, v UTC še staro (zamik dneva).
     { ime: "novo leto 0.30", cas: zapis(naslednji((l) => new Date(Date.UTC(l, 11, 31, 23, 30)))) },
-    // Premik ure: zadnja nedelja marca ob 1.00 UTC (2.00 → 3.00) in oktobra ob 1.00 UTC (3.00 → 2.00); začnemo 20 min prej.
-    { ime: "premik ure (marec)", cas: zapis(naslednji((l) => zadnjaNedelja(l, 2, 0, 40))) },
-    { ime: "premik ure (oktober)", cas: zapis(naslednji((l) => zadnjaNedelja(l, 9, 0, 40))) },
+    // Premik ure: zadnja nedelja marca in oktobra ob 1.00 UTC. Posamezni trenutki, ne prehod čez premik (del testov
+    // traja nekaj minut): marec 3.10 poletnega časa tik po skoku 2.00 → 3.00 (dan ima 23 ur); oktober 2.40 poletnega
+    // časa (prvi prehod ponovljene ure) in 2.10 zimskega časa (drugi prehod, ista ura v Ljubljani drugič).
+    { ime: "premik ure (marec, po skoku)", cas: zapis(naslednji((l) => zadnjaNedelja(l, 2, 1, 10))) },
+    { ime: "premik ure (oktober, 1. prehod)", cas: zapis(naslednji((l) => zadnjaNedelja(l, 9, 0, 40))) },
+    { ime: "premik ure (oktober, 2. prehod)", cas: zapis(naslednji((l) => zadnjaNedelja(l, 9, 1, 10))) },
   ];
 }
 
