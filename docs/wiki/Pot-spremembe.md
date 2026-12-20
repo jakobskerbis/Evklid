@@ -1,7 +1,20 @@
+---
+razdelek: Kako delamo
+opis: Pot vsake spremembe od ideje do evklid.app
+aliases: [Pot spremembe, Od ideje do objave, Združitev]
+tags: [wiki/kako-delamo]
+---
 # Pot spremembe: od ideje do evklid.app
 
-Vsaka sprememba gre po isti poti. Nazaj na [Domov](Domov.md). Podrobnosti: [Koordinacija](../koordinacija.md) in
-[Pregled](../pregled.md).
+[Domov](Domov.md) › Kako delamo
+
+> [!summary] Na kratko
+> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica** → združitev v `main` →
+> objava ponoči → preverjanje v živo.
+
+Vsaka sprememba gre po isti poti. Podrobnosti: [Koordinacija](../koordinacija.md) in [Pregled](../pregled.md).
+
+## Shema
 
 ```mermaid
 flowchart TD
@@ -41,3 +54,9 @@ flowchart TD
 
 PR in commit z opisom, dokaz delovanja (meritev, posnetek, izpis ukaza), testi, pregledi, zapisane znane omejitve in
 stanje objave (združeno, objavljeno, preverjeno v živo). Vir: razdelek 8 [Koordinacije](../koordinacija.md).
+
+## Glej tudi
+
+- [Pravila razvoja](Pravila.md)
+- [Procesi](Procesi.md): večje stvari v več korakih
+- [Recepti](Recepti.md): ukazi za teste in stanje CI

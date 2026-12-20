@@ -253,10 +253,19 @@
 			"type": "text",
 			"x": 1360,
 			"y": 1400,
-			"width": 760,
+			"width": 380,
 			"height": 400,
 			"text": "## Od ideje do evklid.app\n1. Ideja ([predloga](wiki/predloge/Ideja.md))\n2. Preizkus po želji ([Preizkusi](wiki/Preizkusi.md))\n3. Načrt ([predloga](wiki/predloge/Nacrt.md)) in kartica j\n4. Izvedba: veja in PR na korak\n5. Preverjanje: CI, dva pregleda, meritve\n6. Kartica j: združi, objava ponoči\n7. Zaključek: kaj smo se naučili",
 			"color": "1"
+		},
+		{
+			"id": "f-zgodovina",
+			"type": "file",
+			"file": "wiki/Zgodovina.md",
+			"x": 1780,
+			"y": 1400,
+			"width": 340,
+			"height": 400
 		}
 	],
 	"edges": [

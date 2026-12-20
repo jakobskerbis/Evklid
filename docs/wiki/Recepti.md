@@ -1,7 +1,15 @@
+---
+razdelek: Kako delamo
+opis: Ukazi za pogosta opravila pri razvoju
+aliases: [Recepti, Ukazi]
+tags: [wiki/kako-delamo]
+---
 # Recepti: ukazi za pogosta opravila
 
-Ukazi se poženejo v mapi Evklida (ukazna vrstica). Večino jih poganja Claude; j jih ne potrebuje. Nazaj na
-[Domov](Domov.md).
+[Domov](Domov.md) › Kako delamo
+
+Ukazi se poženejo v mapi Evklida (ukazna vrstica). Večino jih poganja Claude; ti jih ne potrebuješ, razen
+dvoklikov pri zagonu.
 
 ## Zagon
 
@@ -23,6 +31,7 @@ Nastavitve okolja: [README](https://github.com/jakobskerbis/Evklid/blob/main/REA
 | vsi testi (dolgo; navadno samo v CI) | `npm test` |
 | klik čez vso aplikacijo | `node scripts/preveri-aplikacijo.cjs` |
 | iskanje hroščev (podvojeni ključi) | `node scripts/preverjanje/najdi-hrosce.mjs` |
+| testi brez brskalnika z navideznim datumom (vsako noč v CI: konec februarja, silvestrovo, novo leto, premik ure) | `node scripts/preverjanje/navidezni-datumi.mjs`; ročno: Actions → Nočni datumi → Run workflow |
 | stanje CI za PR ali commit (loči padec od preklica, pokaže nestabilne teste) | `node scripts/ci-stanje.mjs <PR \| SHA>` ([Pregled](../pregled.md)) |
 
 ## Lekcije
@@ -49,3 +58,9 @@ Nastavitve okolja: [README](https://github.com/jakobskerbis/Evklid/blob/main/REA
   datoteke.
 - Samodejne strani (`docs/wiki/samodejno/`) se ne urejajo ročno: osveži jih `node scripts/wiki.mjs`, najbolje ob
   mesečnem zemljevidu kode.
+
+## Glej tudi
+
+- [Pot spremembe](Pot-spremembe.md)
+- [Zgradba](Zgradba.md)
+- [Nastavitve in stikala](samodejno/stikala.md)

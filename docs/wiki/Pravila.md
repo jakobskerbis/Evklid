@@ -1,7 +1,17 @@
+---
+razdelek: Kako delamo
+opis: Stalna pravila razvoja – odločanje, kakovost, lastništvo, koda
+aliases: [Pravila razvoja, Pravila, Lastništvo]
+tags: [wiki/kako-delamo]
+---
 # Pravila razvoja
 
-Povzetek stalnih pravil, s povezavo na vir. **Vir ima vedno prednost**: če se ta stran in vir razlikujeta, velja vir
-in to stran popravi. Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Kako delamo
+
+> [!summary] Na kratko
+> - Povzetek stalnih pravil za delo na kodi, s povezavo na vir. **Vir ima vedno prednost**: če se razlikujeta, velja
+>   vir in to stran popravi.
+> - Kaj od j-jevih navodil velja zdaj (in kaj je zamenjano): [Tvoja veljavna navodila](Navodila.md).
 
 ## Odločanje
 
@@ -30,12 +40,13 @@ in to stran popravi. Nazaj na [Domov](Domov.md).
 
 Eno področje, en lastnik. Lastnik datoteke jo spreminja sam; druga nit pošlje najdbo lastniku.
 
-| Področje | Kam z najdbo |
-|---|---|
-| Kalkulator in preverjanje odgovorov (`public/graph/*`, `server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js` …) | register revizije (naslednji prosti AUDIT) |
-| UI/UX (`public/*.css` razen `graph.css`, `public/index.html`, `public/okna.js`, navigacija, dostopnost) | [Načrt UX/UI](../NACRT-UX-UI.md) §3 (UX-1xx) |
-| Zvezek, skener, inštruktor (`server/racun.js`) | lastniška nit iz [Koordinacije](../koordinacija.md) §3 |
-| Matematično jedro (`lean/`) | zvestoba in povezava z aplikacijo: koordinator; Lean: profil A ([Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) B34) |
+- **Kalkulator in preverjanje odgovorov** (`public/graph/*`, `server/practice/check.js`, `server/live-check.js`,
+  `server/sodba-koraka.js`, `server/lesson-math.js` …): najdba v register revizije (naslednji prosti AUDIT).
+- **UI/UX** (`public/*.css` razen `graph.css`, `public/index.html`, `public/okna.js`, navigacija, dostopnost): vrstica
+  UX-1xx v [Načrtu UX/UI](../NACRT-UX-UI.md) §3.
+- **Zvezek, skener, inštruktor** (`server/racun.js`): lastniška nit iz [Koordinacije](../koordinacija.md) §3.
+- **Matematično jedro** (`lean/`): zvestoba in povezava z aplikacijo: koordinator; Lean: profil A
+  ([Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) B34).
 
 Skupne datoteke (`server/app.js`, `server/db.js`, `public/i18n/sl.js` …): pred spremembo najava v živem delu
 koordinacije. Celotna tabela: [Koordinacija](../koordinacija.md) §3.
@@ -57,3 +68,9 @@ koordinacije. Celotna tabela: [Koordinacija](../koordinacija.md) §3.
 Kakovost, zanesljivost in vrednost obstoječega pred novimi funkcijami. Zamrznjeno razen popravkov (dokler j ne
 odloči drugače): mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre.
 Vir: [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) B29–B31.
+
+## Glej tudi
+
+- [Tvoja veljavna navodila](Navodila.md)
+- [Pot spremembe](Pot-spremembe.md)
+- [Koordinacija](../koordinacija.md)
