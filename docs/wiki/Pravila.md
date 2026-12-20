@@ -23,7 +23,8 @@ in to stran popravi. Nazaj na [Domov](Domov.md).
   [content/lessons/README.md](https://github.com/jakobskerbis/Evklid/blob/main/content/lessons/README.md).
 - **En pomen »preverjeno«** in skupni statusi preverjanja. Delno preverjanje ni dokaz celote. Vir:
   [Preverjanje](../preverjanje.md).
-- **Meritve** povedo, ali je večje ali manjše boljše in kakšen je cilj; navedejo število primerov (n).
+- **Meritve** povedo, ali je večje ali manjše boljše in kakšen je cilj; navedejo število primerov (n), imenovalec in
+  95-% interval (B41).
 
 ## Lastništvo
 
@@ -33,7 +34,8 @@ Eno področje, en lastnik. Lastnik datoteke jo spreminja sam; druga nit pošlje 
 |---|---|
 | Kalkulator in preverjanje odgovorov (`public/graph/*`, `server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js` …) | register revizije (naslednji prosti AUDIT) |
 | UI/UX (`public/*.css` razen `graph.css`, `public/index.html`, `public/okna.js`, navigacija, dostopnost) | [Načrt UX/UI](../NACRT-UX-UI.md) §3 (UX-1xx) |
-| Zvezek, skener, inštruktor (`server/racun.js`), jedro | lastniška nit iz [Koordinacije](../koordinacija.md) §2 |
+| Zvezek, skener, inštruktor (`server/racun.js`) | lastniška nit iz [Koordinacije](../koordinacija.md) §3 |
+| Matematično jedro (`lean/`) | zvestoba in povezava z aplikacijo: koordinator; Lean: profil A ([Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) B34) |
 
 Skupne datoteke (`server/app.js`, `server/db.js`, `public/i18n/sl.js` …): pred spremembo najava v živem delu
 koordinacije. Celotna tabela: [Koordinacija](../koordinacija.md) §3.

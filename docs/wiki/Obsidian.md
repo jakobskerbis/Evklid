@@ -25,7 +25,8 @@ zapis prenese v repozitorij.
 
 ## Kaj je nastavljeno vnaprej
 
-Mapa `docs/.obsidian/` ima dve nastavitvi (drugo si Obsidian ustvari sam in ne gre v repozitorij):
+Mapa `docs/.obsidian/` ima dve datoteki z nastavitvami, `app.json` in `templates.json` (drugo si Obsidian ustvari sam
+in ne gre v repozitorij):
 
 - **nove strani** gredo v `wiki/zapiski/`, priloge (slike) v `wiki/zapiski/priloge/`;
 - **povezave** so v obliki Markdown (`[besedilo](pot.md)`), da delujejo tudi na GitHubu;

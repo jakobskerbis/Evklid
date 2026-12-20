@@ -20,7 +20,8 @@ flowchart LR
   S --> ST["Stripe, testni način"]
 ```
 
-- **Gostovanje:** Render (Frankfurt), domena evklid.app (Cloudflare samo DNS). Objava: [Posodobitve](../posodobitve.md).
+- **Gostovanje:** Render (Frankfurt), domena evklid.app. Cloudflare: DNS in šifrirane dnevne kopije baze zunaj Renderja
+  (R2, [Obnova](../obnova.md)). Objava: [Posodobitve](../posodobitve.md).
 - **Baza:** ena datoteka SQLite (`node:sqlite`); osebna polja so šifrirana ([Varnost podatkov](../varnost-podatkov.md)).
   Vsaka sprememba sheme potrebuje selitev v `server/db.js`, ker se baza ohrani.
 - **Brez ključa API** teče v preizkusnem načinu (pripravljeni odgovori), zato testi ne stanejo nič.
@@ -47,7 +48,7 @@ flowchart LR
 | Mapa | Področje |
 |---|---|
 | `accounts/` | računi, prijava, profili, starost in soglasje staršev, šole, tedensko poročilo |
-| `instruktor/` | klic modela, poziv, varnost učencev (stiska), odpri orodja iz klepeta |
+| `instruktor/` | klic modela, poziv, varnost učencev (stiska), odpiranje orodij iz klepeta |
 | `preverjanje/` | sodba SymPy v klepetu, jedro, statusi preverjanja |
 | `practice/` | Vadnica: generatorji nalog in preverjanje odgovorov (`check.js`, kalkulatorska nit) |
 | `priprava/` | priprava na test in načrt učenja |
@@ -71,7 +72,7 @@ Ostanejo na vrhu (namerno): `app.js`, `index.js`, `db.js`, `env.js`, `brand.js` 
 
 | Mapa ali datoteka | Kaj |
 |---|---|
-| `index.html`, `app.js` | glavna stran in zagon vmesnika (lastnik UI/UX) |
+| `index.html`, `app.js` | glavna stran (`index.html` ima lastnika UI/UX) in zagon vmesnika |
 | `graph/` | kalkulator: grafični, znanstveni, orodja, PSE (lastnik: kalkulatorska nit) |
 | `scan/` | skener nalog s fotografije (lastnik: nit skenerja) |
 | `zvezek/` | zvezek za pisanje s pisalom (lastnik: nit Zvezka) |

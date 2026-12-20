@@ -8,12 +8,12 @@ Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Ev
 | Datum | Odločitev | Vir |
 |---|---|---|
 | 9. 12. 2026 | Repozitorij razdeljen v mape po področjih; nova datoteka kode največ 1500 vrstic, velike ne smejo rasti | CLAUDE.md, `test/skripte/velikost-datotek.test.js` |
-| 8. 12. 2026 | Matematično jedro (`lean/`) je del Evklida; zunanji AI je samo recenzent, ne avtor | B34, B37a |
+| 8. 12. 2026 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod pregleda. Matematično jedro (`lean/`) prevzamejo naše niti (zvestoba in povezava z aplikacijo ter Lean) | B34, B37a |
 | 7. 12. 2026 | Lean odmrznjen | B30 |
 | 1. 12. 2026 | Pospešitve brez spremembe vedenja ne potrebujejo kartice (B1a); kartica ostane za vse drugo | [Koordinacija](../koordinacija.md) §4 |
 | 1. 12. 2026 | Koordinacijska plošča: lastniške niti, živi del na veji `review/chatgpt-audit` | [Koordinacija](../koordinacija.md) |
 | 1. 12. 2026 | Ena nit za UI/UX | CLAUDE.md |
-| 1. 12. 2026 | Zamrznjeno razen popravkov: mednarodni izpiti, 26 jezikov, aplikacija Expo, 3D, laboratorij, igre | B30 |
+| 1. 12. 2026 | Zamrznjeno razen popravkov: mednarodni izpiti, 26 jezikov, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre | B30 |
 | 1. 12. 2026 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na vseh napravah | B31 |
 | 26. 11. 2026 | Od 10. 12. objava samo ponoči med 3. in 5. uro, `[nujno]` takoj, vrnitev z enim klikom | [Posodobitve](../posodobitve.md), B10 |
 | 26. 11. 2026 | Pilot se ne začne, dokler je odprta napaka P0 ali P1 | B27, [Pilot](../pilot-pripravljenost.md) |

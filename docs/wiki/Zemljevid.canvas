@@ -60,7 +60,7 @@
 			"id": "baza",
 			"type": "text",
 			"x": 1380,
-			"y": 170,
+			"y": 340,
 			"width": 320,
 			"height": 130,
 			"text": "## Baza SQLite\n`data/evklid.db`, šifrirana osebna polja",
@@ -69,9 +69,9 @@
 		{
 			"id": "sympy",
 			"type": "text",
-			"x": 1780,
-			"y": 0,
-			"width": 330,
+			"x": 1380,
+			"y": 170,
+			"width": 320,
 			"height": 130,
 			"text": "## SymPy\n`server/cas/worker.py`: preveri račune in korake",
 			"color": "4"
@@ -98,10 +98,10 @@
 		{
 			"id": "f-preverjanje",
 			"type": "file",
-			"x": 1380,
-			"y": 400,
+			"x": 1780,
+			"y": 340,
 			"width": 360,
-			"height": 300,
+			"height": 380,
 			"file": "preverjanje.md",
 			"color": "4"
 		},
@@ -260,8 +260,8 @@
 			"toSide": "left"
 		},
 		{
-			"id": "ai-sympy",
-			"fromNode": "ai",
+			"id": "streznik-sympy",
+			"fromNode": "streznik",
 			"fromSide": "right",
 			"toNode": "sympy",
 			"toSide": "left",
@@ -270,9 +270,10 @@
 		{
 			"id": "sympy-lean",
 			"fromNode": "sympy",
-			"fromSide": "bottom",
+			"fromSide": "right",
 			"toNode": "lean",
-			"toSide": "top"
+			"toSide": "left",
+			"label": "dokazi"
 		},
 		{
 			"id": "vsebina-streznik",

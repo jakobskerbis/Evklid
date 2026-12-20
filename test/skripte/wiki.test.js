@@ -32,8 +32,9 @@ function povezave(besedilo) {
     .map((c) => decodeURIComponent(c.split("#")[0]));
 }
 
-test("wiki: vsaka relativna povezava v docs/wiki vodi na obstoječo datoteko", () => {
-  const strani = vse(WIKI, ".md");
+test("wiki: vsaka relativna povezava v ročnih straneh docs/wiki vodi na obstoječo datoteko", () => {
+  // Samodejne strani (docs/wiki/samodejno/) izpustimo: izbrisan dokument ne sme podreti PR druge niti.
+  const strani = vse(WIKI, ".md").filter((f) => !f.includes(`${path.sep}samodejno${path.sep}`));
   assert.ok(strani.length >= 10, `premalo strani wikija: ${strani.length}`);
   const manjka = [];
   for (const stran of strani) {
@@ -78,7 +79,11 @@ test("wiki.mjs: opisi stikal iz README in iz komentarja v kodi", () => {
   assert.equal(o.get("EVKLID_B").opis, "Kaj dela.");
   assert.equal(o.get("EVKLID_A").privzeto, "`1`");
   assert.equal(opisIzKode("// Meja klicev na minuto.\nconst m = Number(process.env.EVKLID_M || 5);", "EVKLID_M"), "Meja klicev na minuto.");
-  assert.equal(opisIzKode("x = process.env.EVKLID_N; // število poskusov", "EVKLID_N"), "število poskusov");
+  assert.equal(opisIzKode("x = process.env.EVKLID_N; // Število poskusov.", "EVKLID_N"), "Število poskusov.");
+  // Ne začne sredi stavka: komentar v isti vrstici z malo začetnico in blok nad vrstico od prve vrstice naprej.
+  assert.equal(opisIzKode("x = process.env.EVKLID_N; // enkrat); nato", "EVKLID_N"), "");
+  assert.equal(opisIzKode("// Prva vrstica\n// in druga.\nconst m = process.env.EVKLID_M;", "EVKLID_M"), "Prva vrstica in druga.");
+  assert.equal(povzetekDokumenta("---\r\na: b\r\n---\r\n# N\r\n\r\nBesedilo.\r\n").opis, "Besedilo.");
 });
 
 test("wiki.mjs: samodejne strani zajamejo vse dokumente in stikala", () => {

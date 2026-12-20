@@ -31,7 +31,7 @@ flowchart TD
 4. **Prehod 1: CI.** Testi (8 delov), klik čez vso aplikacijo na računalniku in telefonu (`preveri`), iskanje hroščev,
    tipi, lekcije. Vse zeleno; ponovni poskus testa ni »čisto zeleno«.
 5. **Prehoda 2 in 3.** Dva ločena pregledovalca (agenta), ki nista pisala spremembe. Majhen popravek (do ~50 vrstic,
-   nič o denarju, računih, osebnih podatkih, pozivu ali vsebini): en pregledovalec.
+   nič o denarju, stroških AI, računih, osebnih podatkih, pozivu ali vsebini): en pregledovalec.
 6. **Kartica j.** Združitev potrdi j na kartici. Izjema: čista pospešitev brez spremembe vedenja (pravilo B1a).
 7. **Objava.** Od 10. 12. 2026 se `main` objavi ponoči med 3. in 5. uro; nujni popravki (`[nujno]`) takoj. Vrnitev na
    prejšnjo različico je en klik ([Posodobitve](../posodobitve.md)).

@@ -39,7 +39,7 @@ const skrajsaj = (s, n = 160) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\
 
 // Naslov (prvi # ) in prvi odstavek besedila dokumenta, brez oblikovanja Markdown.
 export function povzetekDokumenta(besedilo) {
-  const vrstice = besedilo.replace(/^---\n[\s\S]*?\n---\n/, "").split("\n");
+  const vrstice = besedilo.replace(/\r\n/g, "\n").replace(/^---\n[\s\S]*?\n---\n/, "").split("\n");
   let naslov = "";
   let opis = "";
   let vKodi = false;
@@ -102,19 +102,23 @@ export function opisiIzReadme(readme) {
   return opisi;
 }
 
-// Kratek opis iz kode: komentar v isti vrstici ali komentar tik nad prvo vrstico, ki ime omenja.
+// Kratek opis iz kode: komentar v isti vrstici ali začetek bloka komentarjev tik nad prvo vrstico, ki ime omenja.
+// Vzame samo besedilo, ki se začne kot stavek (velika črka, številka ali »), da opis ne začne sredi stavka.
+const STAVEK = /^[A-ZČŠŽ0-9»„"]/;
 export function opisIzKode(besedilo, ime) {
-  const vrstice = besedilo.split("\n");
+  const vrstice = besedilo.replace(/\r\n/g, "\n").split("\n");
   const i = vrstice.findIndex((v) => v.includes(ime));
   if (i < 0) return "";
   const vVrstici = vrstice[i].match(/\/\/\s*(.{8,})$/);
-  if (vVrstici && !vVrstici[1].includes("://")) return skrajsaj(vVrstici[1].trim(), 120);
-  for (let j = i - 1; j >= Math.max(0, i - 3); j--) {
-    const m = vrstice[j].match(/^\s*(?:\/\/|\*|#)\s*(.{8,})$/);
-    if (m) return skrajsaj(m[1].trim(), 120);
-    if (vrstice[j].trim() && !/^\s*(const|let|import|export)\b/.test(vrstice[j])) break;
-  }
-  return "";
+  if (vVrstici && !vVrstici[1].includes("://") && STAVEK.test(vVrstici[1].trim())) return skrajsaj(vVrstici[1].trim(), 120);
+  const komentar = (v) => v.match(/^\s*(?:\/\/|\*|\/\*\*?|#)\s?(.*)$/);
+  let j = i - 1;
+  if (j < 0 || !komentar(vrstice[j])) return "";
+  while (j > 0 && komentar(vrstice[j - 1]) && i - j < 12) j--;
+  const blok = [];
+  for (let k = j; k < i && komentar(vrstice[k]); k++) blok.push(komentar(vrstice[k])[1].trim());
+  const opis = blok.join(" ").replace(/\s+/g, " ").trim();
+  return opis.length >= 8 && STAVEK.test(opis) ? skrajsaj(opis, 120) : "";
 }
 
 export function stranStikala(datum) {
@@ -135,7 +139,8 @@ export function stranStikala(datum) {
       "ključev in gesel ta stran nikoli ne vsebuje. Stikalo, ki je izdelano, a izklopljeno, je vklopljeno šele, ko ga nastavi j.",
     "",
     `Imen: **${imena.length}**, od tega opisanih v [README](${GITHUB}README.md#nastavitve-okolja): **${opisanih}**. ` +
-      "Kjer README molči, je opis komentar iz kode (lahko je skop); prazno polje pomeni, da poglej datoteko.",
+      "Kjer README molči, je opis komentar iz kode (lahko je skop); prazno polje pomeni, da poglej datoteko. " +
+      "**skript** pomeni, da ime bere samo orodje v `scripts/` (meritve, izdelava), ne strežnik na Renderju.",
     "",
     "| Ime | Privzeto | Kaj | Kje v kodi |",
     "|---|---|---|---|",
@@ -146,8 +151,11 @@ export function stranStikala(datum) {
     const pokazi = mesta.slice(0, 3).map((r) => `[${r}](${GITHUB}${r})`).join(", ");
     const vec = mesta.length > 3 ? ` +${mesta.length - 3}` : "";
     const prvi = mesta.find((r) => r.startsWith("server/")) || mesta[0];
-    const opis = d?.opis || (opisIzKode(beri(prvi), ime) ? `${opisIzKode(beri(prvi), ime)} *(komentar v kodi)*` : "");
-    out.push(`| \`${ime}\` | ${celica(d?.privzeto || "")} | ${celica(opis)} | ${pokazi}${vec} |`);
+    const izKode = d ? "" : opisIzKode(beri(prvi), ime);
+    const opis = d?.opis || (izKode ? `${izKode} *(komentar v kodi)*` : "");
+    // Ime samo v skriptih (meritve, orodja) ni nastavitev strežnika na Renderju.
+    const samoSkript = mesta.every((r) => r.startsWith("scripts/")) ? "**skript** " : "";
+    out.push(`| \`${ime}\` | ${celica(d?.privzeto || "")} | ${samoSkript}${celica(opis)} | ${pokazi}${vec} |`);
   }
   return out.join("\n") + "\n";
 }
@@ -184,7 +192,10 @@ export function stranTesti(datum) {
 const PREDMETI = { MAT: "Matematika", FIZ: "Fizika", KEM: "Kemija", BIO: "Biologija", NAR: "Naravoslovje", UNI: "Fakultete" };
 
 export function stranLekcije(datum) {
-  const poti = fs.readdirSync(path.join(ROOT, "content/lessons"), { withFileTypes: true }).filter((e) => e.isDirectory());
+  const poti = fs
+    .readdirSync(path.join(ROOT, "content/lessons"), { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name, "sl"));
   const vrstice = [];
   const vsote = new Map();
   for (const e of poti) {
@@ -233,7 +244,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const samoIzpis = process.argv.includes("--izpis");
   if (!samoIzpis) fs.mkdirSync(path.join(ROOT, IZHOD), { recursive: true });
   for (const [ime, vsebina] of Object.entries(strani)) {
-    if (!samoIzpis) fs.writeFileSync(path.join(ROOT, IZHOD, ime), vsebina);
-    console.log(`${IZHOD}/${ime}: ${vsebina.split("\n").length} vrstic`);
+    const cilj = path.join(ROOT, IZHOD, ime);
+    // Stran, ki se je spremenil samo datum, ostane nespremenjena (manj šuma v git).
+    const brezDatuma = (t) => t.replace(/\(\d{4}-\d{2}-\d{2}\)/, "");
+    const prej = fs.existsSync(cilj) ? fs.readFileSync(cilj, "utf8") : null;
+    const enako = prej !== null && brezDatuma(prej) === brezDatuma(vsebina);
+    if (!samoIzpis && !enako) fs.writeFileSync(cilj, vsebina);
+    console.log(`${IZHOD}/${ime}: ${vsebina.split("\n").length} vrstic${enako ? " (brez sprememb)" : ""}`);
   }
 }
