@@ -11,3 +11,6 @@ __pycache__/
 preizkus3-naloge*.json
 glas/model/
 /posnetki-naprave/
+
+# Wiki v Obsidianu (docs/wiki/Obsidian.md): nastavitve trezorja so osebne in ne gredo v repozitorij.
+docs/.obsidian/
