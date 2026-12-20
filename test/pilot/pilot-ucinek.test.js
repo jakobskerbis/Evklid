@@ -2,6 +2,7 @@
 // mature MAT v dveh vzporednih oblikah A/B, izmenično, ocena s kodo, XP samo za opravljeno), vprašanje o plačilu (enkrat, samo polnoleten imetnik, 14 dni po
 // začetku, »Raje ne povem«), vsote za skrbnika šele od 3 odgovorov, izvoz in izbris GDPR. Še obvestilo o novi
 // različici politike zasebnosti (PRIVACY_VERSION).
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";

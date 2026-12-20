@@ -1,5 +1,6 @@
 // Mnenja članov pilota (server/pilot/pilot-mnenja.js): samo člani, vprašanje po smiselni uporabi in največ enkrat na teden,
 // objava samo z izrecnim dovoljenjem in ne za mlajše od 15 let, skrbnik vidi seznam brez imen, izvoz in izbris (GDPR).
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
