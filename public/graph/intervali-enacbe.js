@@ -44,7 +44,7 @@ function absolutePieces(terms, v, scope, op = "=") {
     return n;
   };
   const boundaries = [-Infinity, ...[...ends].sort((a, b) => a - b), Infinity];
-  const holds = (c) => (op === "=" ? c === 0 : op === "<" ? c < 0 : op === "<=" ? c <= 0 : op === ">" ? c > 0 : c >= 0);
+  const holds = (c) => ({ "=": c === 0, "<": c < 0, "<=": c <= 0, ">": c > 0, ">=": c >= 0 })[op];
   const solutions = [];
   for (let i = 1; i < boundaries.length; i++) {
     const [lo, hi] = [boundaries[i - 1], boundaries[i]];
@@ -110,7 +110,7 @@ export const ulomekTex = (q) => `${q.p.startsWith("-") ? "-" : ""}\\frac{${q.p.r
 
 export function exactPiecewiseEquation(terms, v, scope, op = "=") {
   try {
-    if (op !== "=") return absolutePieces(terms, v, scope, op); // neenačba z |…| (AUDIT-254): ista točna pot
+    if (op !== "=") return ["<", "<=", ">", ">="].includes(op) ? absolutePieces(terms, v, scope, op) : null; // neenačba z |…| (AUDIT-254); ≠ in drugo: splošna pot
     for (const [left, right] of [terms, [terms[1], terms[0]]]) {
       const a = unwrap(left);
       const b = unwrap(right);

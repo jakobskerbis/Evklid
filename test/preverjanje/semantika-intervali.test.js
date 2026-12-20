@@ -104,6 +104,9 @@ test("AUDIT-254: kalkulator: neenačbe z |…| po isti točni poti (pregled #157
   assert.deepEqual(ex("abs(x-1)+abs(x+1)<2"), []);
   assert.deepEqual(ex("x^2-abs(x)<0"), [{ ...iv(-1, 0), loIn: false, hiIn: false }, { ...iv(0, 1), loIn: false, hiIn: false }]);
   assert.deepEqual(analyze("abs(3*x-1)+abs(3*x+1)<2").intervals, []);
+  // »≠« ne gre po točni poti (pregled lastnika kalkulatorja): vse razen 0 in 1 oziroma razen 1
+  assert.deepEqual(ex("abs(2*x-1)!=1"), [{ ...iv(-Infinity, 0), hiIn: false }, { ...iv(0, 1), loIn: false, hiIn: false }, { ...iv(1, Infinity), loIn: false }]);
+  assert.deepEqual(ex("abs(x-1)!=0"), [{ ...iv(-Infinity, 1), hiIn: false }, { ...iv(1, Infinity), loIn: false }]);
   assert.ok(intervalsTex(analyze("abs(3*x-1)+abs(3*x+1)<=2"), true).includes("[-\\frac{1}{3};\\,\\frac{1}{3}]"));
   // Zvezek: prehod enačba → neenačba ni več lažno »narobe«, približna krajišča niso »prav«
   const { presodiKorak } = await import("../../public/zvezek/evklid-racun.js");
