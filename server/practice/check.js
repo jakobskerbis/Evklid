@@ -210,9 +210,20 @@ function exprValue(input, math, { own = true, dot = false } = {}) {
   }
 }
 
-// Je vrednost enaka pravemu rezultatu (točno ali, pri zahtevanem zaokroževanju, zaokroženo enako)?
+// Razpon združljivih odgovorov pri zaokroženih podatkih (docs/preverjanje/enotna-semantika.md § 10, j 20. 12. 2026
+// »Sprejmi vse združljive«): avtor naloge zapiše answer.interval = [lo, hi] (zaprt, zaokrožen kot zahteva naloga, vsebuje
+// value). Vsak odgovor lo ≤ x ≤ hi je pravilen (SEM-116: 25 dijakov s povprečjem 3,4 in 23 s 4,2 → 3,73 … 3,83).
+function inInterval(ans, v) {
+  const iv = ans.interval;
+  if (!Array.isArray(iv) || iv.length !== 2 || !iv.every(Number.isFinite) || iv[0] > iv[1] || !Number.isFinite(v)) return false;
+  const eps = 1e-9 * Math.max(1, Math.abs(iv[0]), Math.abs(iv[1]));
+  return v >= iv[0] - eps && v <= iv[1] + eps;
+}
+
+// Je vrednost enaka pravemu rezultatu (točno ali, pri zahtevanem zaokroževanju, zaokroženo enako) ali v razponu?
 function sameValue(ans, v) {
   const d = ans.decimals;
+  if (inInterval(ans, v)) return true;
   return [ans.value, ...(ans.alsoAccept || [])].some(
     (e) => Math.abs(v - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) || (d !== undefined && d !== null && Math.abs(roundHalfUp(v, d) - roundHalfUp(e, d)) < 1e-9),
   );
@@ -456,6 +467,19 @@ function checkParsed(ans, p, opts = {}) {
 
   const exacts = [ans.value, ...(ans.alsoAccept || [])];
   const d = ans.decimals;
+  // združljiv z zaokroženimi podatki (razpon avtorja naloge); z več decimalkami, kot jih zahteva naloga, je to kot pri
+  // točni vrednosti napaka zaokroževanja (3,775 pri dveh decimalkah: »zaokroži na dve decimalki«)
+  if (inInterval(ans, p.value)) {
+    if (d === undefined || d === null || p.decimals <= d) return { kind: "correct" };
+    const right = fmt(roundHalfUp(p.value, d), d) + (ans.unit ? ` ${ans.unit}` : "");
+    return {
+      kind: "rounding",
+      code: "chk.rounding",
+      params: { right },
+      message: `Izračun je pravilen, popraviti je treba le zaokroževanje. Rezultat je treba zaokrožiti ${decimalsWord(d)}. ${ROUNDING_RULE} Pravilno zaokroženo je ${right}.`,
+      reveal: right,
+    };
+  }
 
   // Brez zahtevanega zaokroževanja: točen rezultat (z drobno toleranco).
   if (d === undefined || d === null) {

@@ -1,29 +1,4 @@
 {
   "opis": "Znane napake na main (izhodišče 17. 12. 2026): primer × izvedba, ki se danes ne ujema s specifikacijo. test/preverjanje/semantika.test.js jih teče kot todo in pade, ko kateri začne veljati: takrat ga odstrani s seznama.",
-  "napake": [
-    {
-      "primer": "SEM-116",
-      "izvedba": "vadnica",
-      "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
-    },
-    {
-      "primer": "SEM-116",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
-    },
-    {
-      "primer": "SEM-117",
-      "izvedba": "vadnica",
-      "razlog": "»9,6« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
-    },
-    {
-      "primer": "SEM-117",
-      "izvedba": "vadnica-telefon",
-      "razlog": "»9,6« napačno (pričakovano pravilno)",
-      "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
-    }
-  ]
+  "napake": []
 }
