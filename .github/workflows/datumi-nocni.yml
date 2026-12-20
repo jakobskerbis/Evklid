@@ -1,0 +1,161 @@
+# Nočni preizkus z navideznimi datumi (j, 20. 12. 2026: »Da, pred 31. decembrom«). Ves npm test teče še z
+# libfaketime ob trenutkih, ko pridejo na dan napake z datumi: zadnji dan februarja, silvestrovo 23.30, 1. 1. 0.30
+# (v Ljubljani novo leto, v UTC še staro) in obe noči premika ure (scripts/preverjanje/navidezni-datumi.mjs).
+# Razlog: rdeč main 27. 11. (#1204) in 30. 11. (#1236) zaradi testov, ki padejo samo na določen dan, 32 PR-jev z datumi.
+# libfaketime premakne uro za Node, SQLite (datetime('now')) in brskalnike, ura nato teče naprej; monotona ura ostane
+# prava, zato časovniki delajo kot sicer.
+# Padel test se najprej ponovi z istim navideznim datumom, ena datoteka za drugo (padci ob polnem CPU so bili nestabilni,
+# ne datumski). Če pade še vedno, teče še s pravo uro: uspe → NAPAKA ZARADI DATUMA (posel rdeč, vrstica v povzetku);
+# pade tudi s pravo uro → ni datumska (to ujame testi.yml), samo opozorilo.
+# Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku); stanje: node scripts/ci-stanje.mjs <SHA>.
+# Ročni zagon: Actions > Nočni datumi > Run workflow (neobvezno en datum, npr. »2027-02-28 21:30:00«, v UTC).
+# Repozitorij je javen: brez skrivnosti, samo branje, akcije pripete na SHA (iste kot v testi.yml).
+name: Nočni datumi
+on:
+  # Na PR samo, ko se spremeni ta preizkus (prvi zagon pred združitvijo in vsaka sprememba).
+  pull_request:
+    paths:
+      - ".github/workflows/datumi-nocni.yml"
+      - "scripts/preverjanje/navidezni-datumi.mjs"
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+    inputs:
+      cas:
+        description: "En navidezni čas v UTC (YYYY-MM-DD hh:mm:ss); prazno = vsi"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: datumi-nocni-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: bash
+env:
+  EVKLID_MOCK: "1"
+  ANTHROPIC_API_KEY: ""
+  STRIPE_SECRET_KEY: ""
+  RESEND_API_KEY: ""
+  PLAYWRIGHT_VERSION: "1.63.0"
+  TEST_ZASTAVICE: "--test-timeout=600000 --test-force-exit"
+  DELOV: "4"
+jobs:
+  datumi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrika: ${{ steps.m.outputs.matrika }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - id: m
+        env:
+          CAS: ${{ github.event.inputs.cas }}
+        run: |
+          if [ -n "$CAS" ]; then
+            [[ "$CAS" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}$ ]] || { echo "::error::Čas mora biti YYYY-MM-DD hh:mm:ss"; exit 1; }
+            echo "matrika=[{\"ime\":\"ročno\",\"cas\":\"$CAS\"}]" >> "$GITHUB_OUTPUT"
+          else
+            echo "matrika=$(node scripts/preverjanje/navidezni-datumi.mjs --matrika)" >> "$GITHUB_OUTPUT"
+          fi
+          node scripts/preverjanje/navidezni-datumi.mjs >> "$GITHUB_STEP_SUMMARY"
+
+  testi:
+    name: ${{ matrix.datum.ime }} (${{ matrix.del }}/4)
+    needs: datumi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        datum: ${{ fromJSON(needs.datumi.outputs.matrika) }}
+        del: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        timeout-minutes: 5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        timeout-minutes: 10
+      - name: Playwright (Chromium in WebKit)
+        timeout-minutes: 5
+        run: npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
+      # Brskalniki in libfaketime, 3 poskusi po 13 min (apt se včasih zatakne na ogledalu; testi.yml ima podrobnejšo razlago).
+      - name: Namestitev brskalnikov in libfaketime
+        timeout-minutes: 42
+        run: |
+          for poskus in 1 2 3; do
+            if timeout -k 10 13m npx playwright install --with-deps chromium webkit \
+              && sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime; then
+              exit 0
+            fi
+            echo "::warning::Namestitev: poskus $poskus ni uspel ali je potekel"
+            sudo pkill -9 -f '[a]pt-get|[a]pt |[d]pkg' || true
+            sleep 2
+            sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock
+            sudo DEBIAN_FRONTEND=noninteractive timeout 3m dpkg --configure -a --force-confdef --force-confold || true
+            sleep 5
+          done
+          echo "::error::Namestitev ni uspela v 3 poskusih"
+          exit 1
+      - name: Testi z navideznim datumom
+        id: testi
+        timeout-minutes: 50
+        env:
+          CAS: ${{ matrix.datum.cas }}
+          IME: ${{ matrix.datum.ime }}
+          DEL: ${{ matrix.del }}
+          ARTEFAKT: datumi-${{ strategy.job-index }}
+        run: |
+          set +e
+          LIB=$(ls /usr/lib/x86_64-linux-gnu/faketime/libfaketimeMT.so.1 2>/dev/null) || { echo "::error::libfaketime ni nameščen"; exit 1; }
+          navidezno() { FAKETIME="@$CAS" FAKETIME_DONT_FAKE_MONOTONIC=1 LD_PRELOAD="$LIB" "$@"; }
+          nt() { node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE "$@"; }
+          padle() { grep -v -E '^\s*not ok .*# TODO' "$1" | grep -A8 -E '^\s*not ok' | sed -n -E "s#.*location: '.*/(test/[^:']+\.test\.js):.*#\1#p" | sort -u; }
+          # Varovalka: ura mora res kazati navidezni čas (sicer bi bil posel zelen brez preizkusa).
+          leto=$(navidezno node -e 'process.stdout.write(String(new Date().getUTCFullYear()))')
+          [ "$leto" = "${CAS:0:4}" ] || { echo "::error::Navidezna ura ne dela (Node kaže leto $leto, pričakovano ${CAS:0:4})"; exit 1; }
+          echo "Navidezni čas: $(navidezno date -u '+%F %T') UTC ($IME)"
+          datoteke=$(node scripts/razdeli-teste.mjs "$DEL" "$DELOV") || exit 1
+          [ -n "$datoteke" ] || { echo "::error::Del $DEL/$DELOV je prazen"; exit 1; }
+          echo "Del $DEL/$DELOV: $(echo $datoteke | wc -w) datotek"
+          navidezno nt $datoteke 2>&1 | tee test.log
+          [ "${PIPESTATUS[0]}" -eq 0 ] && exit 0
+          files=$(padle test.log)
+          [ -n "$files" ] || { echo "::error::Testi so padli, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
+          echo "Ponovitev z istim navideznim časom, ena za drugo: $(echo $files)"
+          navidezno nt --test-concurrency=1 $files 2>&1 | tee ponovitev.log
+          [ "${PIPESTATUS[0]}" -eq 0 ] && { echo "::warning::Nestabilno ob polnem CPU, ne zaradi datuma ($IME): $(echo $files)"; exit 0; }
+          files=$(padle ponovitev.log)
+          [ -n "$files" ] || { echo "::error::Ponovitev je padla, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
+          echo "Preizkus s pravo uro: $(echo $files)"
+          nt --test-concurrency=1 $files 2>&1 | tee prava-ura.log
+          if [ "${PIPESTATUS[0]}" -eq 0 ]; then
+            echo "::error::NAPAKA ZARADI DATUMA ($IME, $CAS UTC): $(echo $files)"
+            echo "**Napaka zaradi datuma** ($IME, \`$CAS\` UTC): $(echo $files). S pravo uro uspejo. Dnevnik: artefakt $ARTEFAKT." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "::warning::Pade tudi s pravo uro, torej ni datumska napaka (to ujame testi.yml): $(echo $files)"
+          exit 0
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 5
+        with:
+          name: datumi-${{ strategy.job-index }}
+          path: "*.log"
+          retention-days: 7
