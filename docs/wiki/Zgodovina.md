@@ -27,12 +27,12 @@ nastale, so v [Odločitvah](Odlocitve.md). Nazaj na [Domov](Domov.md).
 | 6. 11. 2026 | CI ob vsakem PR | [Pregled](../pregled.md) |
 | 23.–25. 11. 2026 | Neodvisna revizija (register `AUDIT`), enoten sistem matematičnega preverjanja, skener s petimi statusi | #934, #1089 |
 | 25. 11. 2026 | 3D modeli stisnjeni (88 → 59 MB) | #1068 |
-| 1. 12. 2026 | Test pred objavo ~5-krat hitrejši; koordinacijska plošča niti | #1247, [Koordinacija](../koordinacija.md) |
+| 1. 12. 2026 | Test pred objavo 70–90 % krajši; koordinacijska plošča niti | #1247, [Koordinacija](../koordinacija.md) |
 | 2. 12. 2026 | Zvezek: beležnica s pisalom (najprej samo za j) | #1280 |
-| 9. 12. 2026 | Koda razdeljena v mape po področjih, meja velikosti datotek | #1409 |
-| 10. 12. 2026 | Objave samo ponoči; načrt »celoten Evklid na 9,5« | [Posodobitve](../posodobitve.md) |
+| 9. 12. 2026 | Koda razdeljena v mape po področjih (prvi del: orodje za premik in varovalo uvozov), nato meja velikosti datotek | #1409 in naslednji |
+| 10. 12. 2026 | Objave samo ponoči | [Posodobitve](../posodobitve.md) |
 | 16. 12. 2026 | Ležeč iPad dobi postavitev kot računalnik | #1483 |
-| 17. 12. 2026 | Enotna matematična semantika in popravki napak v kalkulatorju | #1532 |
+| 17. 12. 2026 | Enotna matematična semantika: skupna pravila in preizkus, ki primerja vse dele aplikacije (131 primerov) | #1532 |
 | 20. 12. 2026 | Wiki za razvoj (Obsidian in iPad), orodje za stanje CI, nočni preizkus z navideznimi datumi | #1573, #1576 |
 
 ## Kaj se je ponavljalo
@@ -42,7 +42,7 @@ Iz pregleda vse zgodovine 20. 12. 2026 (odslej ga vsak ponedeljek ponovi tedensk
 - **Popravki revizije** so največja vrsta dela (178 PR). Postopek je v `docs/revizija/README.md` na veji
   `review/chatgpt-audit`.
 - **Napake z datumi:** main je bil dvakrat rdeč zaradi testov, ki padejo samo na določen dan (27. in 30. 11.). Od
-  20. 12. jih lovi nočni preizkus z navideznimi datumi ([Recepti](Recepti.md)).
+  združitve #1576 (načrtovano pred 31. 12.) jih lovi nočni preizkus z navideznimi datumi ([Recepti](Recepti.md)).
 - **Usklajevanje vej** po združitvi in ob premiku main: zanj je bila 20. 12. predlagana spretnost »evklid-uskladi-vejo«.
 - **Predelano delo:** 59 zaprtih PR, večinoma stari PR drugega profila, ki so bili predelani. Zdaj to ureja
   [Koordinacija](../koordinacija.md).

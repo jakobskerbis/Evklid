@@ -55,7 +55,8 @@ export function zberi() {
 const RED = ["Domov", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Zgodovina", "Slovar", "Recepti", "Obsidian"];
 
 // Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
-// najprej. Upoštevane so relativne povezave Markdown na .md; samodejni seznami niso vir (povezujejo se na vse).
+// najprej. Upoštevane so relativne povezave Markdown na .md (tudi v blokih kode, kar ni škodljivo); samodejni seznami
+// niso vir (povezujejo se na vse). Pokvarjena povezava (npr. »%zz«) se preskoči in ne podre gradnje.
 export function povratne(strani) {
   const poRel = new Map(strani.map((s) => [s.rel, s]));
   const nazaj = new Map();
@@ -63,8 +64,10 @@ export function povratne(strani) {
     if (s.skupina === "samodejno") continue;
     const ze = new Set();
     for (const [, h] of s.md.matchAll(/\]\(([^)\s]+?\.md)(?:#[^)\s]*)?\)/g)) {
-      if (/^[a-z]+:/i.test(h)) continue;
-      const cilj = path.posix.normalize(path.posix.join(path.posix.dirname(s.rel), decodeURIComponent(h)));
+      if (/^[a-z]+:/i.test(h) || h.startsWith("/")) continue;
+      let pot;
+      try { pot = decodeURIComponent(h); } catch { continue; }
+      const cilj = path.posix.normalize(path.posix.join(path.posix.dirname(s.rel), pot));
       const t = poRel.get(cilj);
       if (!t || t === s || ze.has(t.rel)) continue;
       ze.add(t.rel);

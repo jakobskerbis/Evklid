@@ -79,7 +79,7 @@ workflow s poljem »vrni_na« (SHA zadnje dobre različice). Podrobno: [Posodobi
 
 ## Samodejna pomoč pri razvoju
 
-Kar teče samo, brez j (od 20. 12. 2026):
+Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumov od združitve #1576):
 
 | Kaj | Kdaj | Kaj naredi |
 |---|---|---|

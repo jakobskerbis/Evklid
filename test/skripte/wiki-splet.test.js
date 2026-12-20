@@ -33,11 +33,14 @@ test("wiki-splet: povratne povezave (wiki najprej, brez samodejnih virov, brez p
   const strani = povratne([
     s("wiki/Domov.md", "wiki", "[A](../a.md) in še enkrat [A](../a.md#x)"),
     s("a.md", "docs", "[Domov](wiki/Domov.md)"),
-    s("b.md", "docs", "[A](a.md) [splet](https://x.test/a.md)"),
+    s("b.md", "docs", "[A](a.md) [splet](https://x.test/a.md) [pokvarjena](a%zz.md) [absolutna](/a.md) [ven](../../a.md)"),
+    s("wiki/Odločitve.md", "wiki", "[A](../a.md)"),
+    s("c.md", "docs", "[O](wiki/Odlo%C4%8Ditve.md)"),
     s("wiki/samodejno/dokumenti.md", "samodejno", "[A](../../a.md)"),
   ]);
   const po = Object.fromEntries(strani.map((x) => [x.rel, x.nazaj]));
-  assert.deepEqual(po["a.md"], ["wiki-domov", "b"]);
+  assert.deepEqual(po["a.md"], ["wiki-domov", "wiki-odlocitve", "b"]);
+  assert.deepEqual(po["wiki/Odločitve.md"], ["c"], "povezava s kodiranimi šumniki");
   assert.deepEqual(po["wiki/Domov.md"], ["a"]);
   assert.deepEqual(po["b.md"], []);
   const html = sestavi("2000-01-01");
