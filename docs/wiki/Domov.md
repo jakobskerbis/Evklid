@@ -13,6 +13,7 @@ navadne datoteke Markdown. Kako ga odpreš na računalniku ali iPadu: [Obsidian]
 | [Zgradba](Zgradba.md) | iz katerih delov je Evklid in kje v kodi je kaj |
 | [Pot spremembe](Pot-spremembe.md) | kako gre ideja do evklid.app: veja, PR, testi, pregledi, kartica, objava |
 | [Pravila](Pravila.md) | stalna pravila razvoja in kdo je lastnik česa |
+| [Tvoja veljavna navodila](Navodila.md) | kaj od tega, kar je j naročil, velja **zdaj** (zamenjano posebej) |
 | [Odločitve](Odlocitve.md) | kronika večjih odločitev j z datumi |
 | [Preizkusi](Preizkusi.md) | testno območje: s Claudom preizkusiš več pristopov, preden kaj pride v Evklid |
 | [Procesi](Procesi.md) | načrtovanje in izpeljava: življenjski cikel, predloga za načrt, knjižnica procesov |

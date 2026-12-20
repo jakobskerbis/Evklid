@@ -1,7 +1,8 @@
 # Pravila razvoja
 
 Povzetek stalnih pravil, s povezavo na vir. **Vir ima vedno prednost**: če se ta stran in vir razlikujeta, velja vir
-in to stran popravi. Nazaj na [Domov](Domov.md).
+in to stran popravi. Pregled vseh j-jevih navodil, ki veljajo zdaj (in kaj je zamenjano), je na strani
+[Tvoja veljavna navodila](Navodila.md). Nazaj na [Domov](Domov.md).
 
 ## Odločanje
 

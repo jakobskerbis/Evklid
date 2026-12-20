@@ -13,7 +13,7 @@ test("wiki-splet: stran vsebuje vse dokumente, zemljevid in veljaven JSON", () =
   const p = JSON.parse(json);
   const { strani } = zberi();
   assert.equal(p.strani.length, strani.length);
-  for (const rel of ["wiki/Domov.md", "wiki/Preizkusi.md", "wiki/Procesi.md", "koordinacija.md"]) {
+  for (const rel of ["wiki/Domov.md", "wiki/Navodila.md", "wiki/Zgodovina.md", "wiki/Preizkusi.md", "wiki/Procesi.md", "koordinacija.md"]) {
     assert.ok(p.strani.some((s) => s.rel === rel), rel);
   }
   assert.ok(p.platno.nodes.length > 10);

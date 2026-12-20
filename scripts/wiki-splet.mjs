@@ -52,7 +52,7 @@ export function zberi() {
 }
 
 // Vrstni red ročnih strani v meniju (kot na strani Domov).
-const RED = ["Domov", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Zgodovina", "Slovar", "Recepti", "Obsidian"];
+const RED = ["Domov", "Navodila", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Zgodovina", "Slovar", "Recepti", "Obsidian"];
 
 // Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
 // najprej. Upoštevane so relativne povezave Markdown na .md (tudi v blokih kode, kar ni škodljivo); samodejni seznami
