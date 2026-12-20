@@ -179,7 +179,11 @@ test("AUDIT-250: zapisovanje zgodovine (odstrani, ponovno dodaj, seznam e-naslov
     const b = parent(null, "lista@x.si");
     uskladiClanstvo(db, Date.parse("2027-01-02T00:00:00Z"));
     assert.equal(rows(b).length, 1);
+    // endAccountPilot presodi članstvo ob pravi uri: pilot naj takrat še teče (sicer test po 31. 1. 2027 pade, nočni
+    // preizkus z navideznimi datumi, #1576, AUDIT-258).
+    process.env.EVKLID_PILOT_DO = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
     endAccountPilot(db, b);
+    process.env.EVKLID_PILOT_DO = "2027-01-31";
     assert.equal(rows(b)[0].do, null, "še na seznamu");
     delete process.env.EVKLID_PILOT_EMAILS;
     assert.deepEqual(uskladiClanstvo(db, Date.parse("2027-01-02T00:00:00Z")), { odprti: 0, zaprti: 1 });
