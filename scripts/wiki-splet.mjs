@@ -51,7 +51,7 @@ export function zberi() {
   return { strani, platno };
 }
 
-// Vrstni red ročnih strani v meniju (kot na strani Domov).
+// Vrstni red ročnih strani v meniju (Domov, nato Tvoja veljavna navodila, nato kot na strani Domov).
 const RED = ["Domov", "Navodila", "Zgradba", "Pot-spremembe", "Pravila", "Odlocitve", "Preizkusi", "Procesi", "Stanje", "Zgodovina", "Slovar", "Recepti", "Obsidian"];
 
 // Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
