@@ -8,23 +8,28 @@ const ZERO = { k: "num", v: 0 };
 const unwrap = (n) => n.k === "grp" ? unwrap(n.a) : n;
 const interval = (lo, hi) => ({ lo, loIn: Number.isFinite(lo), hi, hiIn: Number.isFinite(hi) });
 
-// Format intervalsTex prikaže cela krajišča točno. Pri večjih ali neracionalnih
-// mejah prepustimo odločitev splošnemu reševalniku.
-function integerRoot(q) {
-  return q.int && Number.isSafeInteger(q.num()) ? q.num() : null;
+// Oba operanda deljenja morata biti točno predstavljiva kot Number. Različni
+// ulomki se ne smejo zliti v isto število; sicer te točne poti ne uporabimo.
+function rationalEndpoint(q, byNum) {
+  if (!Number.isSafeInteger(Number(q.n)) || !Number.isSafeInteger(Number(q.d))) throw new RangeError();
+  const x = q.num();
+  const prev = byNum.get(x);
+  if (prev && !prev.eq(q)) throw new RangeError();
+  byNum.set(x, q);
+  return x;
 }
 
 function absolutePieces(terms, v, scope) {
   const signs = new Map();
   const ends = new Set();
+  const byNum = new Map();
   for (const term of terms) walk(term, (node) => {
     if (node.k !== "call" || node.f !== "abs") return;
     if (signs.size >= 12) throw new RangeError();
     const cs = exactPolyIn(node.args[0], ZERO, scope, v);
     if (cs?.length !== 2) throw new RangeError();
     const [slope, intercept] = cs.map((c) => new Q(c.n, c.d));
-    const at = integerRoot(intercept.neg().div(slope));
-    if (at === null) throw new RangeError();
+    const at = rationalEndpoint(intercept.neg().div(slope), byNum);
     signs.set(node, { at, sign: slope.sign });
     ends.add(at);
   });
@@ -50,7 +55,7 @@ function absolutePieces(terms, v, scope) {
       const roots = exactRoots(cs.map((c) => new Q(c.n, c.d)).reverse());
       if (!roots) return null;
       for (const root of roots) {
-        const x = root.rational ? integerRoot(root.u) : null;
+        const x = root.rational ? rationalEndpoint(root.u, byNum) : null;
         if (x === null) return null;
         if (lo <= x && x <= hi) solutions.push(interval(x, x));
       }
@@ -62,9 +67,24 @@ function absolutePieces(terms, v, scope) {
     if (prev && prev.hi === piece.lo) Object.assign(prev, { hi: piece.hi, hiIn: piece.hiIn });
     else joined.push(piece);
   }
-  if (joined.every((p) => p.lo === p.hi)) return { kind: "solve", v, roots: joined.map((p) => p.lo), rex: joined.map(() => true), complex: [] };
-  return { kind: "ineq", v, exactEndpoints: true, intervals: joined };
+  // Nizi ohranijo točen ulomek tudi v JSON. Number je le številska koordinata.
+  const exact = (x) => {
+    const q = byNum.get(x);
+    return q && !q.int ? { p: String(q.n), q: String(q.d) } : null;
+  };
+  if (joined.every((p) => p.lo === p.hi)) {
+    const xf = joined.map((p) => exact(p.lo));
+    return { kind: "solve", v, roots: joined.map((p) => p.lo), rex: joined.map(() => true), complex: [], ...(xf.some(Boolean) ? { xf } : {}) };
+  }
+  const intervals = joined.map((p) => {
+    const loQ = exact(p.lo), hiQ = exact(p.hi);
+    return { ...p, ...(loQ ? { loQ } : {}), ...(hiQ ? { hiQ } : {}) };
+  });
+  return { kind: "ineq", v, exactEndpoints: true, intervals };
 }
+
+// točno krajišče { p, q } (nizi) kot ulomek: -\frac{1}{3}
+export const ulomekTex = (q) => `${q.p.startsWith("-") ? "-" : ""}\\frac{${q.p.replace(/^-/, "")}}{${q.q}}`;
 
 export function exactPiecewiseEquation(terms, v, scope) {
   try {
