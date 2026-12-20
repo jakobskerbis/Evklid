@@ -38,6 +38,13 @@ posodobitvi bi se tvoja sprememba izgubila ali pa bi posodobitev obstala. Kaj na
 Tvoji zapiski so samo na tvojem računalniku. Če želiš, da jih vidi Claude, kopiraj besedilo v nit ali ga prosi, naj
 zapis prenese v repozitorij.
 
+## Na iPadu
+
+Za iPad je ista vsebina kot **spletna stran**: meni z vsemi stranmi, iskanje, diagrami in zemljevid, ki ga tapneš.
+Odpre se v aplikaciji Claude ali v brskalniku, brez namestitve. Stran ustvari `node scripts/wiki-splet.mjs <datoteka.html>`
+iz repozitorija, Claude jo objavi in ob spremembi wikija znova objavi na isti povezavi. Na iPadu wiki bereš; zapiske
+in ideje napiši Claudu v projekt.
+
 ## Uporabno v Obsidianu
 
 | Kaj | Kako |
