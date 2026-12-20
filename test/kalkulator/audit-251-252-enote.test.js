@@ -127,8 +127,11 @@ test("AUDIT-251/252: obvezne regresije (vejica in pika, negativno, znanstveni za
   assert.deepEqual(R(`1 ${token("Hz")} → 1/s`), { v: 1, u: "1/s" });
   assert.equal(analyze("lim_(x→0)(sin(x)/x)", {}).value, 1);
   assert.equal(analyze("72/3", {}).value, 24);
+  // varovalo pred ReDoS v regularnih izrazih enot. Število ima 1.000 števk (prej 5.000): že nad mejo 200 znakov,
+  // a branje dolgega števila je samo po sebi približno kvadratno (5.000 števk ~1 s na vseh vhodih), kar je v CI
+  // pod obremenitvijo preseglo 2 s (PR #1573, testi 1/8, dvakrat) in ni povezano z enotami.
   const t0 = Date.now();
-  for (const s of [`1 a${" ".repeat(20000)}! → m`, `1 m → 1/${" ".repeat(20000)}!`, `${"1".repeat(5000)} constructor → m`]) brezIzjeme(s);
+  for (const s of [`1 a${" ".repeat(20000)}! → m`, `1 m → 1/${" ".repeat(20000)}!`, `${"1".repeat(1000)} constructor → m`]) brezIzjeme(s);
   assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 });
 
