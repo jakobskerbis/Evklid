@@ -20,7 +20,8 @@ function md(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name.startsWith(".")) continue;
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...md(p));
+    // Osebni zapiski v Obsidianu (wiki/zapiski/) niso v repozitoriju in ne sodijo na objavljeno stran.
+    if (e.isDirectory()) { if (path.relative(DOCS, p).split(path.sep).join("/") !== "wiki/zapiski") out.push(...md(p)); }
     else if (e.name.endsWith(".md")) out.push(p);
   }
   return out;
@@ -37,7 +38,8 @@ const naslov = (besedilo, rel) => {
 };
 
 export function zberi() {
-  const strani = md(DOCS)
+  const zapiski = path.join(DOCS, "wiki/zapiski/README.md");
+  const strani = [...md(DOCS), ...(fs.existsSync(zapiski) ? [zapiski] : [])]
     .map((abs) => {
       const rel = path.relative(DOCS, abs).split(path.sep).join("/");
       const besedilo = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
@@ -144,8 +146,8 @@ button.kr span.opis{color:var(--mut);font-size:14px}
 </main>
 </div>
 <script id="podatki" type="application/json">__PODATKI__</script>
-<script src="https://cdn.jsdelivr.net/npm/marked@15.0.6/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.3/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.6/marked.min.js" integrity="sha384-b5hg04N6F0rvyz1a/GVoPPY0JcqGTARCmEuFCqwQKX3zq7LsxhV+n+6Ykh2pQOCH" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.3/dist/purify.min.js" integrity="sha384-osZDKVu4ipZP703HmPOhWdyBajcFyjX2Psjk//TG1Rc0AdwEtuToaylrmcK3LdAl" crossorigin="anonymous"></script>
 <script>
 {
 const P = JSON.parse(document.getElementById("podatki").textContent);
@@ -193,7 +195,7 @@ function popraviPovezave(stran) {
     const cilj = pot(stran.rel, decodeURIComponent(datoteka));
     if (cilj === "wiki/Zemljevid.canvas") { a.href = "#zemljevid"; continue; }
     const s = poRel.get(cilj);
-    if (s) { a.href = "#" + s.id; if (sidro) a.dataset.sidro = sidro; }
+    if (s) { a.href = "#" + s.id; if (sidro) a.dataset.cakaSidro = sidro; }
     else { a.href = "https://github.com/jakobskerbis/Evklid/tree/main/docs/" + cilj; a.target = "_blank"; a.rel = "noopener"; }
   }
   for (const img of vsebina.querySelectorAll("img")) {
@@ -206,16 +208,17 @@ function popraviPovezave(stran) {
 let mermaidNalaganje = null;
 function mermaid() {
   if (!mermaidNalaganje) mermaidNalaganje = new Promise((ok, ne) => {
-    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js";
+    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"; s.integrity = "sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I"; s.crossOrigin = "anonymous";
     s.onload = () => { window.mermaid.initialize({ startOnLoad: false, theme: "default" }); ok(window.mermaid); }; s.onerror = ne; document.body.append(s);
   });
   return mermaidNalaganje;
 }
 
 function pokaziStran(s) {
-  const html = window.marked ? marked.parse(s.md) : "<pre>" + esc(s.md) + "</pre>";
+  // Brez obeh knjižnic (CDN ni dosegljiv) pokažemo surovo besedilo, nikoli neprečiščenega HTML.
+  const html = window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(s.md)) : "<pre>" + esc(s.md) + "</pre>";
   vsebina.innerHTML = '<div class="pot">' + esc(s.rel) + '<a href="' + GH + encodeURI(s.rel) + '" target="_blank" rel="noopener">na GitHubu</a></div>' +
-    (window.DOMPurify ? DOMPurify.sanitize(html) : html);
+    html;
   popraviPovezave(s);
   const m = [...vsebina.querySelectorAll("pre code.language-mermaid")];
   if (m.length) {
@@ -235,7 +238,7 @@ function pokaziPlatno() {
   for (const n of c.nodes) {
     const b = barve[n.color] || "";
     if (n.type === "group") h += '<div class="sk" style="' + st(n) + ';border-color:' + (b || "#888") + ';background:' + (b || "#888") + '14"><b style="color:' + (b || "#888") + '">' + esc(n.label) + '</b></div>';
-    else if (n.type === "text") h += '<div class="kr" style="' + st(n) + (b ? ';border-color:' + b : '') + '">' + DOMPurify.sanitize(marked.parse(n.text)) + '</div>';
+    else if (n.type === "text") h += '<div class="kr" style="' + st(n) + (b ? ';border-color:' + b : '') + '">' + (window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(n.text)) : "<pre>" + esc(n.text) + "</pre>") + '</div>';
     else { const s = poRel.get(n.file); const opis = s ? s.md.replace(/\x60\x60\x60[\s\S]*?\x60\x60\x60/g, "").replace(/^#.*$/m, "").replace(/[#>*_|\x60\[\]()-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 170) + " …" : ""; h += '<button class="kr" data-cilj="' + (s ? s.id : "") + '" style="' + st(n) + (b ? ';border-color:' + b : '') + '"><span class="dat">' + esc(n.file) + '</span><strong>' + esc(s ? s.naslov : n.file) + '</strong><span class="opis">' + esc(opis) + '</span></button>'; }
   }
   const stran = (n, s) => s === "right" ? [n.x + n.width, n.y + n.height / 2] : s === "left" ? [n.x, n.y + n.height / 2] : s === "top" ? [n.x + n.width / 2, n.y] : [n.x + n.width / 2, n.y + n.height];
@@ -246,7 +249,7 @@ function pokaziPlatno() {
     if (e.label) h += '<text x="' + ((x1 + x2) / 2 - minX) + '" y="' + ((y1 + y2) / 2 - minY - 8) + '" fill="#8a97ab" font-size="15" text-anchor="middle">' + esc(e.label) + '</text>';
   }
   h += "</svg>";
-  vsebina.innerHTML = '<h1>Zemljevid Evklida</h1><p>Tapni kartico z dokumentom, da ga odpreš. Povečavo spremeniš z gumboma ali s prsti.</p>' +
+  vsebina.innerHTML = '<h1>Zemljevid Evklida</h1><p>Tapni kartico z dokumentom, da ga odpreš. Povečavo spremeniš z gumboma, premikaš pa s prstom.</p>' +
     '<div id="zoom"><button id="manj" aria-label="Pomanjšaj">−</button><button id="vec" aria-label="Povečaj">+</button><button id="cel" aria-label="Prilagodi zaslonu">Cel zemljevid</button></div>' +
     '<div id="platno"><div class="notr" style="width:' + W + 'px;height:' + H + 'px">' + h + '</div></div>';
   const pl = $("platno"), notr = pl.firstElementChild;
@@ -280,12 +283,27 @@ function prikazi() {
   if (h === "zemljevid") { pokaziPlatno(); $("vrhnaslov").textContent = "Zemljevid"; }
   else { const s = poId.get(h) || poId.get("wiki-domov"); pokaziStran(s); $("vrhnaslov").textContent = s.naslov; document.title = s.naslov + " · Evklid wiki"; }
   glavno.scrollTop = 0; oznaci();
+  if (cakaSidro) { pojdiNaSidro(cakaSidro); cakaSidro = null; }
+}
+
+let cakaSidro = null;
+function pojdiNaSidro(id) {
+  id = decodeURIComponent(id).toLowerCase();
+  const naslovi = [...vsebina.querySelectorAll("h1,h2,h3,h4")];
+  const ime = x => x.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const cilj = naslovi.find(x => x.id === id || ime(x) === id.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+  if (cilj) cilj.scrollIntoView();
 }
 
 vsebina.addEventListener("click", e => {
-  const a = e.target.closest("[data-sidro]");
-  if (a && !a.getAttribute("href")) { e.preventDefault(); const id = a.dataset.sidro.toLowerCase(); const cilj = [...vsebina.querySelectorAll("h1,h2,h3,h4")].find(x => x.id === id || x.textContent.toLowerCase().replace(/[^a-z0-9čšž]+/g, "-").replace(/^-|-$/g, "") === id); if (cilj) cilj.scrollIntoView(); }
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.dataset.cakaSidro) cakaSidro = a.dataset.cakaSidro;
+  if (a.dataset.sidro && !a.getAttribute("href")) { e.preventDefault(); pojdiNaSidro(a.dataset.sidro); }
 });
+vsebina.addEventListener("keydown", e => { const a = e.target.closest("[data-sidro]"); if (a && e.key === "Enter") pojdiNaSidro(a.dataset.sidro); });
+meni.addEventListener("click", e => { if (e.target.closest("a")) app.classList.remove("odprt"); });
+glavno.addEventListener("click", e => { if (app.classList.contains("odprt") && !e.target.closest("#odpri")) app.classList.remove("odprt"); });
+addEventListener("keydown", e => { if (e.key === "Escape") app.classList.remove("odprt"); });
 let zamik;
 $("isci").addEventListener("input", e => { clearTimeout(zamik); const q = e.target.value.trim(); zamik = setTimeout(() => { if (q.length >= 2) { isci(q); app.classList.remove("odprt"); } else prikazi(); }, 200); });
 $("odpri").addEventListener("click", () => app.classList.toggle("odprt"));

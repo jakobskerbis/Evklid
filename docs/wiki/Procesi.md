@@ -60,7 +60,7 @@ objava ponoči, preverjanje v živo.
 
 Pisec (Opus ali Fable) → pregledovalec → bralec »z očmi učenca«, vsaka lekcija trikrat. Navodila za vsako vlogo da
 `node scripts/vsebina/lesson-brief.js`, oblika in številski koraki se preverijo s
-`node scripts/vsebina/check-lesson.js`. Podrobno: [Token rules](../token-rules.md) §2–3.
+`node scripts/vsebina/check-lesson.js`. Podrobno: [Token rules](../token-rules.md) §2–3b.
 
 ### Sprememba poziva inštruktorja
 
