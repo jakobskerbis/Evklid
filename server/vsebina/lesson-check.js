@@ -217,13 +217,13 @@ export function checkLessonSource(src, topicId) {
     if (q.eq.length) {
       if (q.eq.length !== 1) err(`vprašanje ${n}: natanko ena vrstica »= vrednost | toleranca« (zdaj ${q.eq.length})`);
       const a = parseAnswerLine(q.eq[0]);
-      if (!a) err(`vprašanje ${n}: »= ${q.eq[0]}« ni število (zapis: »= 2,30« ali »= 2,5 m/s | 0,1«; decimalna vejica, brez $)`);
+      if (!a) err(`vprašanje ${n}: »= ${q.eq[0]}« ni število (zapis: »= 2,30«, »= 2,5 m/s | 0,1« ali pri zaokroženih podatkih »= 3,78 | 3,73 do 3,83«; decimalna vejica, brez $)`);
       for (const w of q.tilde) {
         const [v, ...why] = w.split("|");
         const x = parseAnswerLine(v);
         if (!x) err(`vprašanje ${n}: »~ ${w}« potrebuje obliko »~ napačna vrednost | zakaj« (vrednost kot število)`);
         else if (!why.join("|").trim()) err(`vprašanje ${n}: »~ ${v.trim()}« nima razlage za »|«`);
-        else if (a && Math.abs(x.value - a.value) <= a.tol) err(`vprašanje ${n}: napačna vrednost »~ ${v.trim()}« je znotraj tolerance pravilnega odgovora`);
+        else if (a && (Math.abs(x.value - a.value) <= a.tol || (a.range && x.value >= a.range[0] && x.value <= a.range[1]))) err(`vprašanje ${n}: napačna vrednost »~ ${v.trim()}« je znotraj tolerance ali razpona pravilnega odgovora`);
       }
       return;
     }

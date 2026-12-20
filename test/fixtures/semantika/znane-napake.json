@@ -14,12 +14,6 @@
       "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
     },
     {
-      "primer": "SEM-116",
-      "izvedba": "preveri-se",
-      "razlog": "»3,75« napačno (pričakovano pravilno); »3,81« napačno (pričakovano pravilno); »3,73« napačno (pričakovano pravilno); »3,83« napačno (pričakovano pravilno)",
-      "vzrok": "public/preveri-se.js:110 parseAnswerLine (toleranca pol zadnjega mesta, ne zaokroženi podatki)"
-    },
-    {
       "primer": "SEM-117",
       "izvedba": "vadnica",
       "razlog": "»9,6« napačno (pričakovano pravilno)",
@@ -30,12 +24,6 @@
       "izvedba": "vadnica-telefon",
       "razlog": "»9,6« napačno (pričakovano pravilno)",
       "vzrok": "server/practice/check.js:214 sameValue/checkParsed (le zaokrožitev pravega rezultata, ne zaokroženi podatki); dodatne-mat-ss34.js:3481"
-    },
-    {
-      "primer": "SEM-117",
-      "izvedba": "preveri-se",
-      "razlog": "»9,6« napačno (pričakovano pravilno)",
-      "vzrok": "public/preveri-se.js:110 parseAnswerLine (toleranca pol zadnjega mesta, ne zaokroženi podatki)"
     }
   ]
 }
