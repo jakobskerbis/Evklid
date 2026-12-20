@@ -112,6 +112,15 @@ Rešitev enačbe je **množica**. Dve zapisani družini sta enaki, ko opišeta i
 veja ali predolga perioda je napaka (`x = π/4 + kπ` pri tan²x = 1). Primerjava: obe množici na eni periodi [0, 2π).
 Kalkulator rešitve periodične enačbe izpiše na [0, 2π) z oznako periode; to je enak zapis iste množice.
 
+### 8.1 Intervali rešitev (AUDIT-254)
+
+Enačba `abs(2*x-1)+abs(2*x+1)=2` in neenačba z `<=2` imata isto množico `[−1/2; 1/2]`.
+Končno število pravilnih točk ne opiše intervala; odprtost krajišč je del množice.
+Točnih racionalnih krajišč ne ugibamo iz zaokroženih koordinat. Nerazrešena množica (`ConditionSet`,
+tudi kot del unije ali razlike) ni dokaz ne enakosti ne različnosti: brez zanesljive primerjave je sodba `ok: null`.
+Namenjeni regresijski preizkus: `node --test test/preverjanje/semantika-intervali.test.js`.
+Ta preverja intervale ločeno od glavnega diferencialnega nabora, ki za zdaj zna primerjati le izolirane rešitve.
+
 ## 9. Rešitve blizu pola
 
 Rešitev racionalne enačbe tik ob izključeni točki je rešitev, izključena točka pa ne:
