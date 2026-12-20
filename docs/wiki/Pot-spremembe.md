@@ -9,7 +9,7 @@ tags: [wiki/kako-delamo]
 [Domov](Domov.md) › Kako delamo
 
 > [!summary] Na kratko
-> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda → **tvoja kartica** → združitev v `main` →
+> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica** → združitev v `main` →
 > objava ponoči → preverjanje v živo.
 
 Vsaka sprememba gre po isti poti. Podrobnosti: [Koordinacija](../koordinacija.md) in [Pregled](../pregled.md).

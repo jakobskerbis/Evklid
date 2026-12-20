@@ -1,6 +1,6 @@
 ---
 razdelek: Kako delamo
-opis: Stalna pravila razvoja: odločanje, kakovost, lastništvo, koda
+opis: Stalna pravila razvoja – odločanje, kakovost, lastništvo, koda
 aliases: [Pravila razvoja, Pravila, Lastništvo]
 tags: [wiki/kako-delamo]
 ---
@@ -45,7 +45,7 @@ Eno področje, en lastnik. Lastnik datoteke jo spreminja sam; druga nit pošlje 
 - **UI/UX** (`public/*.css` razen `graph.css`, `public/index.html`, `public/okna.js`, navigacija, dostopnost): vrstica
   UX-1xx v [Načrtu UX/UI](../NACRT-UX-UI.md) §3.
 - **Zvezek, skener, inštruktor** (`server/racun.js`): lastniška nit iz [Koordinacije](../koordinacija.md) §3.
-- **Matematično jedro** (`lean/`): zvestoba in povezava z aplikacijo koordinator, Lean profil A
+- **Matematično jedro** (`lean/`): zvestoba in povezava z aplikacijo: koordinator; Lean: profil A
   ([Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) B34).
 
 Skupne datoteke (`server/app.js`, `server/db.js`, `public/i18n/sl.js` …): pred spremembo najava v živem delu

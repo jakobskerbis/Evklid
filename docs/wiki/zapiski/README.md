@@ -2,7 +2,7 @@
 razdelek: Tvoj prostor
 opis: Mapa za j-jeve lastne zapiske v Obsidianu
 aliases: [Moji zapiski, Zapiski]
-tags: [wiki/zacetek]
+tags: [wiki/tvoj-prostor]
 ---
 # Moji zapiski
 

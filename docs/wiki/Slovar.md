@@ -8,7 +8,7 @@ tags: [wiki/zacetek]
 
 [Domov](Domov.md) › Začetek
 
-Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: v Obsidianu `Ctrl` + `F`.
+Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: v Obsidianu `Ctrl` + `F`, na telefonu meni strani → Find.
 
 ## Delo in sodelovanje
 

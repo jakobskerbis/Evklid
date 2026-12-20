@@ -257,7 +257,7 @@ function popraviPovezave(stran) {
   // Opombe (callout) v obliki Obsidiana: »> [!vrsta] Naslov« na začetku citata.
   for (const bq of vsebina.querySelectorAll("blockquote")) {
     const p = bq.firstElementChild;
-    const m = p && p.tagName === "P" && p.firstChild && p.firstChild.nodeType === 3 && p.firstChild.nodeValue.match(/^\[!([a-z]+)\][ \t]*([^\n]*)\n?/i);
+    const m = p && p.tagName === "P" && p.firstChild && p.firstChild.nodeType === 3 && p.firstChild.nodeValue.match(/^\[!([a-z]+)\][+-]?[ \t]*([^\n]*)\n?/i);
     if (!m) continue;
     const vrsta = m[1].toLowerCase();
     p.firstChild.nodeValue = p.firstChild.nodeValue.slice(m[0].length);

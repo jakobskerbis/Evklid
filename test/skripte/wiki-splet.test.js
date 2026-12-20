@@ -66,6 +66,8 @@ test("wiki: vsaka ročna stran ima razdelek, pot do Domov in »Glej tudi« (enot
   for (const ime of fs.readdirSync(dir).filter((f) => f.endsWith(".md"))) {
     const { meta, md } = lastnosti(fs.readFileSync(path.join(dir, ime), "utf8").replace(/\r\n/g, "\n"));
     assert.ok(RAZDELKI.includes(meta.razdelek), `${ime}: razdelek »${meta.razdelek}« ni v RAZDELKI`);
+    // Obsidian zavrne YAML, če je v nenavedeni vrednosti »: « ali # (pokvarjene lastnosti, aliases ne delujejo).
+    for (const [k, v] of Object.entries(meta)) if (typeof v === "string") assert.ok(!/: |#/.test(v), `${ime}: vrednost ${k} vsebuje »: « ali #`);
     if (ime === "Domov.md") continue;
     assert.match(md, /^# .+\n\n\[Domov\]\(Domov\.md\) › /, `${ime}: pod naslovom manjka pot »[Domov](Domov.md) › …«`);
     assert.match(md, /\n## Glej tudi\n/, `${ime}: manjka razdelek »Glej tudi«`);

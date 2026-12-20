@@ -10,7 +10,8 @@ tags: [wiki/zacetek]
 
 > [!summary] Na kratko
 > - **Računalnik:** v Obsidianu odpri mapo `docs` kot trezor. Posodobi se z `posodobi-windows.bat`.
-> - **Telefon (Android):** trezor iz repozitorija `evklid-wiki`, ki se osveži ob vsakem odprtju Obsidiana.
+> - **Telefon (Android):** trezor iz repozitorija `evklid-wiki`, ki se osveži ob odprtju Obsidiana; novosti iz Evklida
+>   pridejo v največ eni uri.
 > - **iPad:** spletna stran wikija, brez namestitve.
 > - Svoje zapiske piši samo v `wiki/zapiski`.
 
@@ -64,17 +65,25 @@ odprtju.
 1. Iz Trgovine Play namesti **Obsidian** in ustvari nov, prazen trezor (Create new vault), na primer »Evklid«.
 2. Settings → **Community plugins** → Turn on community plugins → **Browse** → poišči **Git** (avtor Vinzent) →
    Install → **Enable**.
-3. Odpri ukaze (ikona menija) in izberi **Git: Clone an existing remote repo**.
+3. Odpri **Command palette** (s prstom potegni po strani navzdol ali jo izberi v meniju) in izberi
+   **Git: Clone an existing remote repo**.
 4. V okno »Clone repository« vpiši pod **Remote URL** naslov `https://github.com/jakobskerbis/evklid-wiki.git` in
    obkljukaj **Clone into the vault root**.
 5. Na vprašanje »Does the remote repository contain .obsidian at its root?« izberi **No**. Pod **Clone depth** lahko
    vpišeš `1` (hitreje). Tapni **Clone**.
 6. Ko se pokaže »Please restart Obsidian«, Obsidian zapri in znova odpri.
-7. Settings → Git: vklopi **Pull on startup**, po želji še **Auto pull interval (minutes)** na `60`. »Auto
-   commit-and-sync interval« pusti na `0` (izklopljeno).
-8. Nastavi še tri nastavitve iz razdelka »Na računalniku« (vključno s Templates).
+7. Settings → Git:
+   - vklopi **Pull on startup**, po želji še **Auto pull interval (minutes)** na `60`;
+   - »Auto commit-and-sync interval (minutes)« pusti na `0` (izklopljeno);
+   - pod **Repository author name** vpiši `telefon`, pod **Repository author email** `telefon@example.com` (brez tega
+     se osvežitev ustavi);
+   - **Merge strategy on conflicts** nastavi na **Their changes**, da te nehotena sprememba ne ustavi.
+8. Nastavi še tri nastavitve iz razdelka »Na računalniku« (vključno s Templates), po želji še Settings → Editor →
+   Properties in document → **Hidden**, da lastnosti na vrhu strani ne zasedejo zaslona.
+9. Odpri `wiki` → `Domov`, dolg pritisk → **Bookmark**, da je začetna stran vedno pri roki.
 
-Kasneje ni treba nič: ob vsakem odprtju Obsidiana dobiš zadnjo različico. Ročno: ukaz **Git: Pull**.
+Kasneje ni treba nič: ob vsakem odprtju Obsidiana dobiš zadnjo različico (novosti iz Evklida pridejo v repozitorij
+v največ eni uri). Ročno: ukaz **Git: Pull**.
 
 > [!warning] Zapiski na telefonu
 > Piši samo v `wiki/zapiski/`. Ta mapa se ne osvežuje in ostane samo na telefonu. Ostalih strani ne spreminjaj: ob
@@ -84,7 +93,7 @@ Kasneje ni treba nič: ob vsakem odprtju Obsidiana dobiš zadnjo različico. Ro�
 
 Za iPad je ista vsebina kot **spletna stran**: meni z vsemi stranmi, iskanje, diagrami in zemljevid, ki ga tapneš.
 Odpre se v aplikaciji Claude ali v brskalniku, brez namestitve. Stran ustvari `node scripts/wiki-splet.mjs <datoteka.html>`
-iz repozitorija, Claude jo ob spremembi wikija znova ustvari na isti povezavi. Na iPadu wiki bereš; zapiske in ideje
+iz repozitorija, Claude jo ob spremembi wikija znova objavi na isti povezavi. Na iPadu wiki bereš; zapiske in ideje
 napiši Claudu v projekt.
 
 ## Uporabno v Obsidianu

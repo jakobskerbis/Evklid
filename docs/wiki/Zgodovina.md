@@ -1,6 +1,6 @@
 ---
 razdelek: Zgodovina
-opis: Kako je Evklid nastajal: številke in mejniki
+opis: Kako je Evklid nastajal – številke in mejniki
 aliases: [Zgodovina, Mejniki, Zgodovina Evklida]
 tags: [wiki/zgodovina]
 ---
