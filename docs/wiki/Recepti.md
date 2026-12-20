@@ -23,7 +23,7 @@ Nastavitve okolja: [README](https://github.com/jakobskerbis/Evklid/blob/main/REA
 | vsi testi (dolgo; navadno samo v CI) | `npm test` |
 | klik čez vso aplikacijo | `node scripts/preveri-aplikacijo.cjs` |
 | iskanje hroščev (podvojeni ključi) | `node scripts/preverjanje/najdi-hrosce.mjs` |
-| stanje CI za commit | `gh api repos/jakobskerbis/evklid/commits/<sha>/check-runs` ([Pregled](../pregled.md)) |
+| stanje CI za PR ali commit (loči padec od preklica, pokaže nestabilne teste) | `node scripts/ci-stanje.mjs <PR \| SHA>` ([Pregled](../pregled.md)) |
 
 ## Lekcije
 
