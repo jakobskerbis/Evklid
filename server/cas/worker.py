@@ -1019,7 +1019,7 @@ def op_ineq(text, var, claimed):
         # Le racionalne afine kombinacije afinih absolutnih vrednosti na R.
         # Splošni reduce_inequalities ni varen nadomestek (npr. periodičnost).
         atoms = sorted(ineq.atoms(sp.Abs), key=sp.default_sort_key)
-        if not x.is_real or not atoms or len(atoms) > 12 or ineq.free_symbols - {x}:
+        if not x.is_real or not atoms or len(atoms) > 6 or ineq.free_symbols - {x}:  # več |…| je eksponentno počasno (pregled #1574)
             raise Unsure("reševalnik ne najde vseh rešitev")
         if set(IDENT.findall(s)) - {str(x), "abs", "Abs"} or "^" in s or "**" in s:
             raise Unsure("reševalnik ne najde vseh rešitev")

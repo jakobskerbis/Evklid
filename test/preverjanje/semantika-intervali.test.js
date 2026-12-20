@@ -92,3 +92,22 @@ test("AUDIT-254: enotna semantika: enakost in neenačba imata isto množico, to�
   assert.equal((await check("[-1/2, 1/2]")).status,"verified");
   assert.equal((await check("(-1/2, 1/2)")).status,"wrong");
 });
+
+test("AUDIT-254: kalkulator: neenačbe z |…| po isti točni poti (pregled #1574)", async () => {
+  // main: [−33/100; 33/100] in [1/10; 19/100]; pri > celo napačna unija
+  const ex = (s) => analyze(s).intervals.map(({ lo, loIn, hi, hiIn }) => ({ lo, loIn, hi, hiIn }));
+  assert.deepEqual(ex("abs(3*x-1)+abs(3*x+1)<=2"), [iv(-1/3, 1/3)]);
+  assert.deepEqual(ex("abs(x-0.1)+abs(x-0.2)<=0.1"), [iv(0.1, 0.2)]);
+  assert.deepEqual(ex("1/2*abs(2*x-4)+1/2*abs(-2*x-7/3)>19/6"), [{ ...iv(-Infinity, -7/6), hiIn: false }, { ...iv(2, Infinity), loIn: false }]);
+  assert.deepEqual(ex("abs(x)>0"), [{ ...iv(-Infinity, 0), hiIn: false }, { ...iv(0, Infinity), loIn: false }]);
+  assert.deepEqual(ex("abs(x)<=0"), [iv(0, 0)]);
+  assert.deepEqual(ex("abs(x-1)+abs(x+1)<2"), []);
+  assert.deepEqual(ex("x^2-abs(x)<0"), [{ ...iv(-1, 0), loIn: false, hiIn: false }, { ...iv(0, 1), loIn: false, hiIn: false }]);
+  assert.deepEqual(analyze("abs(3*x-1)+abs(3*x+1)<2").intervals, []);
+  assert.ok(intervalsTex(analyze("abs(3*x-1)+abs(3*x+1)<=2"), true).includes("[-\\frac{1}{3};\\,\\frac{1}{3}]"));
+  // Zvezek: prehod enačba → neenačba ni več lažno »narobe«, približna krajišča niso »prav«
+  const { presodiKorak } = await import("../../public/zvezek/evklid-racun.js");
+  assert.equal(await presodiKorak("abs(3*x-1)+abs(3*x+1)=2", "abs(3*x-1)+abs(3*x+1)<=2"), "prav");
+  assert.equal(await presodiKorak("abs(3*x-1)+abs(3*x+1)<=2", "-1/3<=x<=1/3"), "prav");
+  assert.equal(await presodiKorak("abs(3*x-1)+abs(3*x+1)<=2", "-0.33<=x<=0.33"), "narobe");
+});
