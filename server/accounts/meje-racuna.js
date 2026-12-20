@@ -6,6 +6,7 @@ import { sha256 } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { auditSecret } from "../varnost/crypto-polje.js";
 import { endAccountPilot, adultParent } from "../pilot/pilot-naloge.js";
+import { uskladiClanstvo } from "../pilot/pilot-clanstvo.js";
 import { aiCapFromNetEur, vatRateFor, eurVatFor, planByKey, monthlyAmount, accessFor, isPremiumChild, isSchoolPlan, planLevel, guaranteeUsd, planGuarantee, giftGuarantee, subscriptionCeiling, MIN_CEILING_USD, upgradeMonthUsd, familyPlanFor, passLevel, freeDailyQuestions, freeMonthlyPoolUsd, freeStudentMonthlyUsd, unverifiedDayUsd, passCapUsd, TRIAL_DAYS, REFERRAL_DAYS, MAX_CHILDREN } from "./plans.js";
 import { isPilotParent, isOwnerParent, pilotEndMs, PILOT_PROFILES, PILOT_LOCK_PROFILES } from "./pilot-meja.js";
 import { BLOCK_TEXT } from "../poraba/usage.js";
@@ -131,6 +132,12 @@ export function pripraviMeje(ctx) {
   // Brisanje zapisov pilota: preteklih mesecev vedno, po koncu pilota vseh (tudi porabljenih kod vabila in kod na
   // računih, #751/#819: po koncu pilota nimajo več namena). Med pilotom konča članstvo iz umaknjenih kod.
   function purgePilotKv(now = Date.now()) {
+    // Zgodovina članstva (AUDIT-250): spremembe brez dogodka (seznam EVKLID_PILOT_EMAILS, konec pilota), na 30 min.
+    try {
+      uskladiClanstvo(db, now);
+    } catch (e) {
+      log.error?.("[evklid] usklajevanje članstva pilota:", e.message);
+    }
     const like = "(key LIKE 'pilot\\_prej\\_%' ESCAPE '\\' OR key LIKE 'pilot\\_stopnja\\_%' ESCAPE '\\')";
     if (now >= pilotEndMs()) {
       inTx(() => {
