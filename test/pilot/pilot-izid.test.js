@@ -185,7 +185,7 @@ test("AUDIT-095: poročilo: potek pilota (povabljeni, odpadli), izločeni s pomo
   for (let i = 13; i < 18; i++) row(ids[i], "pre", "B", [0], "2026-11-20 09:00:00", `2026-11-20 11:00:0${i - 13}`);
 
   const q = impactReport(db, PRAG, { invited: 20, now }).quiz;
-  assert.deepEqual([q.invited, q.started, q.nPre, q.nPaired, q.dropped, q.waiting, q.dropDays], [20, "15+", 17, 7, "5+", "5+", ODPAD_DAYS]);
+  assert.deepEqual([q.invited, q.started, q.nPre, q.nPaired, q.dropped, q.waiting, q.dropDays], [20, "15+", "15+", "5+", "5+", "5+", ODPAD_DAYS]); // AUDIT-247: končani v korakih
   // Pomoč pri 5 in 6 je zunaj zaprtega paketa parov (0–4), zato se še ne šteje (štetja samo v paketih, pregled 3).
   assert.deepEqual([q.helped, q.helpedAuto, q.helpedSelf, q.helpedPre], [0, 0, 0, 0]);
   // 5 parov brez pomoči tvori en paket: 9 napačnih na kandidata (mesta 3–11), pravilno drugič mesta 3–5.
@@ -251,7 +251,7 @@ test("zasebnost: štetja pomoči samo v zaprtih paketih (razlika dveh poročil n
   for (let i = 5; i < 9; i++) {
     pair(i);
     const q = impactReport(db, PRAG, { now }).quiz;
-    assert.equal(q.nPaired, i + 1);
+    assert.equal(q.nPaired, "5+", "AUDIT-247: končali oba v korakih po 5");
     assert.equal(q.helpedSelf, 5, "nov par s pomočjo se pokaže šele s celim paketom");
   }
   pair(9);
@@ -269,7 +269,7 @@ test("poročilo skrbnika in jutranji povzetek pokažeta potek in izid po koncept
     const r = pilotTasksReport(db);
     assert.equal(r.impact.quiz.invited, 30, "povabljeni = člani pilota");
     const md = pilotTasksMarkdown(r);
-    assert.match(md, /potek: povabljeni 30, začeli prvi preizkus 5\+, končali prvega 5, končali oba 5, odpadli 0 \(drugega niso končali v 7 dneh po odprtju\), še lahko končajo 0/);
+    assert.match(md, /potek: povabljeni 30, začeli prvi preizkus 5\+, končali prvega 5\+, končali oba 5\+, odpadli 0 \(drugega niso končali v 7 dneh po odprtju\), še lahko končajo 0/);
     assert.match(md, /Glavni izid: .*kandidatov: 5, mediana časa med preizkusoma: 15 dni\./);
     assert.match(md, /Izločeni, ker so imeli pri drugem preizkusu pomoč: 0/);
     assert.match(md, /\| vmes vadil v Evklidu \| 0 \| premalo kandidatov \|/);

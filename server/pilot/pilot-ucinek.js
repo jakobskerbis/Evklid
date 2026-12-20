@@ -286,13 +286,28 @@ const accessEndMs = (db, sid, finished, closes) => {
   return lic <= closes.getTime() ? lic : closes.getTime() - 1;
 };
 
+// Število v korakih po minGroup (»10+«); pod pragom »< prag«, 0 ostane 0.
+export const stepN = (n, minGroup) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
+
 // Odpadli, čakajo in okno skrajšano s koncem pilota samo v korakih po minGroup (»10+«). Če je katera skupina pod pragom
 // (»< prag«), so tudi druge neprazne samo »≥ prag«: sicer bi iz natančnejšega koraka druge (in začetih) sledila skrita.
-// Natančni »končali prvega«/»končali oba« (AUDIT-095) dajo natančno vsoto trojice: to je ločena ugotovitev AUDIT-247.
+// Vsota trojice je »končali prvega« − »končali oba«, zato sta tudi ti dve samo v korakih (AUDIT-247, impactReport).
+// AUDIT-247: v tem primeru je tudi prazna skupina »< prag«, sicer bi število neničelnih skupin dalo spodnjo mejo vsote, ki
+// se z zgornjo mejo iz »končali prvega« in paketov po obliki lahko ujame (npr. 1 + 1 + 5 + 1 par = 8 pri največ 8).
 export function flowShown(counts, minGroup) {
-  const step = (n) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
   const few = Object.values(counts).some((n) => n > 0 && n < minGroup);
-  return Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, few && n >= minGroup ? `≥ ${minGroup}` : step(n)]));
+  return Object.fromEntries(Object.entries(counts).map(([k, n]) => [k, !few ? stepN(n, minGroup) : n >= minGroup ? `≥ ${minGroup}` : `< ${minGroup}`]));
+}
+
+// Javni potek preizkusa (AUDIT-247): začeli, končali prvega (pre), končali oba (paired) v korakih po minGroup, trojica
+// osipa po flowShown. Natančni pre in paired bi dali natančno vsoto trojice (pre − paired) in iz nje skrito skupino
+// (npr. 6 − 5 = 1 in odpadli »< 5« → natanko en odpadel). Dokler je končalo prvega manj kot minGroup, so pari in trojica
+// vsi »< prag« (tudi ničle): sicer bi iz tega, katere so neničelne, sledile natančne vrednosti (npr. pri vseh štirih
+// neničelnih in »< 5« končanih je vsaka natanko 1). Kaj ostane mogoče, piše v docs/pilot-prikrivanje.md.
+export function flowPublic({ started, pre, paired, dropped, waiting, cutByEnd }, minGroup) {
+  const out = { started: stepN(started, minGroup), nPre: stepN(pre, minGroup), nPaired: stepN(paired, minGroup), ...flowShown({ dropped, waiting, cutByEnd }, minGroup) };
+  if (pre > 0 && pre < minGroup) for (const k of ["nPaired", "dropped", "waiting", "cutByEnd"]) out[k] = `< ${minGroup}`;
+  return out;
 }
 
 // opts.invited: število članov pilota (profilov), ki lahko rešujejo preizkus; opts.now: za odpadle.
@@ -401,7 +416,6 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
   // Potek: začeli (prvi preizkus odprt), končali prvega, oba, odpadli (drugega niso končali ODPAD_DAYS dni po odprtju) in
   // tisti, ki še lahko končajo. Začeli, odpadli in še čakajo samo v korakih po minGroup (»10+«), da razlika dveh poročil
   // ne pove, kdo je odpadel ali odprl preizkus (pregled 3, PR #1188); pod pragom »< prag«.
-  const stepN = (n) => (n === 0 ? 0 : n < minGroup ? `< ${minGroup}` : `${Math.floor(n / minGroup) * minGroup}+`);
   const started = db.prepare("SELECT COUNT(*) AS n FROM pilot_quiz WHERE phase = 'pre' AND form IS NOT NULL").get().n;
   const postDone = new Set(rows.filter((r) => r.phase === "post").map((r) => r.student_id));
   const flow = { dropped: 0, waiting: 0, cutByEnd: 0 };
@@ -416,12 +430,11 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
   const blocked = QUIZ_FORMS.flatMap((f) => pairBlocks[f]);
   const orders = Object.values(byOrder);
   const diffBalanced = orders.every(Boolean) ? Math.round(((orders[0].diff + orders[1].diff) / 2) * 1000) / 1000 : null;
-  // Natančno je samo skupno število; štetja po skupinah so samo znotraj paketov.
+  // AUDIT-247: »končali prvega« in »končali oba« samo v korakih (flowPublic). Povprečja, interval in imenovalci so iz
+  // zaprtih paketov (shownPre, shownPaired), zato se ne spremenijo. Štetja po skupinah so samo znotraj paketov.
   const quiz = {
     version: QUIZ.version,
     total: QUIZ_LEN,
-    nPre: shownN(preAll.length, minGroup),
-    nPaired: shownN(pairAll.length, minGroup),
     shownPre: pre.length,
     shownPaired: pairs.length,
     pre: avg(pre.map(pct)),
@@ -434,8 +447,7 @@ export function impactReport(db, minGroup, { invited = null, now = new Date() } 
     byOrder,
     slots,
     invited: invited == null ? null : shownN(invited, minGroup),
-    started: stepN(started),
-    ...flowShown(flow, minGroup),
+    ...flowPublic({ started, pre: preAll.length, paired: pairAll.length, ...flow }, minGroup),
     dropDays: ODPAD_DAYS,
     // Pari v ZAPRTIH paketih, kjer je bil drugi preizkus s pomočjo (niso v glavnem izidu). Šteje se samo v paketih, da se
     // število spremeni le s celim paketom (pregled 3, PR #1188); pod pragom »< prag«.

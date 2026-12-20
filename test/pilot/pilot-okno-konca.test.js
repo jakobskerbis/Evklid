@@ -70,13 +70,13 @@ test("AUDIT-246: ničelno in skrajšano okno nista odpad; celo okno in šolska l
     row(schoolPupil(), "pre", "2027-01-17 23:00:00"); // šolska licenca do 2028: okno do 7. 2. 23.00 UTC ostane
 
     // Pred koncem pilota: vsi brez drugega preizkusa še lahko končajo (kot prej).
-    assert.deepEqual(flow(db, new Date("2027-01-25T12:00:00Z")), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: 1 });
+    assert.deepEqual(flow(db, new Date("2027-01-25T12:00:00Z")), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: "1+" });
     // Ob koncu pilota: ničelno in skrajšano okno → cutByEnd; celo okno se je izteklo → odpadel; šola še čaka.
-    assert.deepEqual(flow(db, END), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: 1 });
-    assert.deepEqual(flow(db, new Date(END.getTime() - 1000)), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: 1 }, "sekundo pred koncem");
+    assert.deepEqual(flow(db, END), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: "1+" });
+    assert.deepEqual(flow(db, new Date(END.getTime() - 1000)), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: "1+" }, "sekundo pred koncem");
     // Po izteku šolskega okna (7. 2. ob 23.00 UTC) je šolski učenec odpadel po starem pravilu.
-    assert.deepEqual(flow(db, new Date("2027-02-07T23:00:00Z")), { dropped: "2+", waiting: 0, cutByEnd: "2+", nPaired: 1 });
-    assert.deepEqual(flow(db, new Date("2027-02-07T22:59:59Z")), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: 1 });
+    assert.deepEqual(flow(db, new Date("2027-02-07T23:00:00Z")), { dropped: "2+", waiting: 0, cutByEnd: "2+", nPaired: "1+" });
+    assert.deepEqual(flow(db, new Date("2027-02-07T22:59:59Z")), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: "1+" });
   });
 });
 
@@ -113,8 +113,7 @@ test("AUDIT-246: cutByEnd v korakih po pragu; skupina pod pragom skrije tudi dru
 test("AUDIT-246: iz začetih in dveh prikazanih skupin se tretja ne da izračunati", () => {
   // Vse kombinacije do 14 začetih (u začeli in niso končali prvega, p parov, d odpadli, w čakajo, c zaprto okno; prag 5).
   // Vsaka od d, w, c sama doseže 14, zato meje zanke ne zožijo možnosti; u in p sta omejena (strožji preizkus).
-  // Opomba: vsota d + w + c je enaka »končali prvega« − »končali oba« (nPre − nPaired), ki sta nad pragom natančni
-  // (AUDIT-095); ta pot ni del tega preizkusa (enako je veljalo za odpadle in čakajoče že pred AUDIT-246).
+  // Vsota d + w + c je »končali prvega« − »končali oba«: ta pot je v test/pilot/pilot-prikrivanje-poteka.test.js (AUDIT-247).
   const R = 15;
   const seen = new Map();
   const stepN = (n) => (n === 0 ? 0 : n < PRAG ? `< ${PRAG}` : `${Math.floor(n / PRAG) * PRAG}+`);
@@ -138,7 +137,8 @@ test("AUDIT-246: iz začetih in dveh prikazanih skupin se tretja ne da izračuna
       if (shown[i] !== 0) assert.ok(v[k].size >= 2, `${k} se da izračunati iz ${key}`);
     });
   }
-  assert.deepEqual(U.flowShown?.({ dropped: 7, waiting: 3, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "< 5", cutByEnd: 0 });
+  // AUDIT-247: ob skupini pod pragom je tudi prazna »< prag« (število neničelnih bi sicer dalo spodnjo mejo vsote).
+  assert.deepEqual(U.flowShown?.({ dropped: 7, waiting: 3, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "< 5", cutByEnd: "< 5" });
   assert.deepEqual(U.flowShown?.({ dropped: 12, waiting: 5, cutByEnd: 0 }, PRAG), { dropped: "10+", waiting: "5+", cutByEnd: 0 });
 });
 
