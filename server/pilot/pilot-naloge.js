@@ -25,7 +25,7 @@ import { ageOn, ADULT_AGE, SELF_CONSENT_PREFIX, minAgeFromYear } from "../accoun
 import { quizState, wtpState, impactReport, mountPilotImpact, block, shownN } from "./pilot-ucinek.js";
 import { pilotMetricsWeekly, pilotCohortSize, PRAG } from "./pilot-meritve.js";
 import { isPilotAccount } from "../accounts/pilot-meja.js";
-import { clanstvoZacetek, clanstvoKonec } from "./pilot-clanstvo.js";
+import { clanstvoZacetek, clanstvoKonec, clanMeritve } from "./pilot-clanstvo.js";
 
 export const SCAN_CONDITIONS = ["light", "dark", "tilted", "handwritten", "printed", "board", "screen", "crumpled", "many", "notation"];
 // Pet delov aplikacije za preizkus; »exams« (NPZ in matura) ima, kdor ima ta zavihek, drugi »3d«.
@@ -206,8 +206,9 @@ export function photoAllowed(db, studentId, now = new Date()) {
 export function endAccountPilot(db, parentId) {
   const run = () => {
     db.prepare("UPDATE parents SET pilot_at = NULL WHERE id = ?").run(parentId);
-    // Zgodovina članstva za poročilo o učinku (AUDIT-250): konec, razen če je račun še član s seznama EVKLID_PILOT_EMAILS.
-    if (!isPilotAccount(db.prepare("SELECT * FROM parents WHERE id = ?").get(parentId))) clanstvoKonec(db, parentId);
+    // Zgodovina članstva za poročilo o učinku (AUDIT-250): konec, razen če je račun še član s seznama EVKLID_PILOT_EMAILS
+    // (mladoletni s seznama ni član meritve, pilot-clanstvo.js clanMeritve).
+    if (!clanMeritve(db.prepare("SELECT * FROM parents WHERE id = ?").get(parentId))) clanstvoKonec(db, parentId);
     if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'pilot_photos'").get()) return 0;
     return Number(db.prepare("DELETE FROM pilot_photos WHERE student_id IN (SELECT id FROM students WHERE parent_id = ?)").run(parentId).changes);
   };
@@ -690,8 +691,16 @@ export function mountPilotTasks(app, store, { loadStudent, progress = null, acco
       return res.status(400).json({ error: p.birth_date ? "Imetnik računa je mlajši od 18 let. Pilot je samo za polnoletne." : "Račun nima datuma rojstva. Pilot je samo za polnoletne: imetnik naj datum vpiše v zavihku Račun.", minor: true });
     }
     if (on) {
-      db.prepare("UPDATE parents SET pilot_at = COALESCE(pilot_at, datetime('now')) WHERE id = ?").run(p.id);
-      clanstvoZacetek(db, p.id); // AUDIT-250
+      // Oznaka in začetek zgodovine članstva (AUDIT-250) skupaj ali nič.
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        db.prepare("UPDATE parents SET pilot_at = COALESCE(pilot_at, datetime('now')) WHERE id = ?").run(p.id);
+        clanstvoZacetek(db, p.id);
+        db.exec("COMMIT");
+      } catch (err) {
+        db.exec("ROLLBACK");
+        throw err;
+      }
     } else endAccountPilot(db, p.id); // tudi član iz kode vabila izgubi mejo pilota (pilot-meja.js isPilotParent, #819)
     audit(db, { req, parentId: req.parent?.id ?? null, actor: "admin", action: on ? "pilot_add" : "pilot_remove", target: `parent:${p.id}` });
     res.json({ ok: true });

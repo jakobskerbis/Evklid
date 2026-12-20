@@ -10,11 +10,24 @@
 // koda, mladoletni). Ob zagonu in vsakih 30 min (accounts/meje-racuna.js purgePilotKv) uskladiClanstvo popravi tudi
 // spremembe brez dogodka (seznam EVKLID_PILOT_EMAILS, konec pilota); natančnost je tam 30 min.
 import { isPilotAccount, pilotEndMs, emailList } from "../accounts/pilot-meja.js";
-import { schoolAccess } from "../accounts/schools.js";
+import { activeLicence, schoolStudents } from "../accounts/schools.js";
+import { ageOn, ADULT_AGE } from "../accounts/age.js";
 
 const DAY = 864e5;
 const has = (db, name) => !!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name);
-const ms = (s) => Date.parse(`${String(s).replace(" ", "T")}Z`);
+// Časi v tabeli: »LLLL-MM-DD HH:MM:SS« (UTC). Branje sprejme tudi ISO (email_verified_at).
+const ms = (s) => {
+  const t = String(s).replace(" ", "T");
+  return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(t) ? t : `${t}Z`);
+};
+const sqlTs = (t) => new Date(t).toISOString().slice(0, 19).replace("T", " ");
+
+// Član pilota za meritev (zgodovina članstva, poročilo o učinku): isPilotAccount brez mladoletnih z znanim datumom
+// rojstva (pilot samo s polnoletnimi, N-11; pilotMember jim naloge in preizkuse zapre, endMinorPilots konča oznako).
+export function clanMeritve(p, now = Date.now(), env = process.env) {
+  if (!isPilotAccount(p, now, env)) return false;
+  return !(p.birth_date && !(ageOn(p.birth_date, new Date(now)) >= ADULT_AGE));
+}
 
 // Ustvari tabelo, ko obstajajo računi (parents). Vrne true, ko je tabela na voljo.
 export function migratePilotClanstvo(db) {
@@ -26,25 +39,28 @@ export function migratePilotClanstvo(db) {
       od TEXT NOT NULL,
       do TEXT
     );
-    CREATE INDEX IF NOT EXISTS idx_pilot_clanstvo ON pilot_clanstvo(parent_id, od);`);
+    CREATE INDEX IF NOT EXISTS idx_pilot_clanstvo ON pilot_clanstvo(parent_id, od);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_pilot_clanstvo_odprt ON pilot_clanstvo(parent_id) WHERE do IS NULL;`);
   return true;
 }
 
-// Začetek članstva (odprt interval), če račun še nima odprtega. at: »LLLL-MM-DD HH:MM:SS« (privzeto zdaj).
+// Začetek članstva (odprt interval), če račun še nima odprtega (en sam odprt na račun: delni enolični indeks).
+// at: »LLLL-MM-DD HH:MM:SS« (privzeto zdaj).
 export function clanstvoZacetek(db, parentId, at = null) {
   if (!migratePilotClanstvo(db) || parentId == null) return;
-  if (db.prepare("SELECT 1 FROM pilot_clanstvo WHERE parent_id = ? AND do IS NULL").get(parentId)) return;
-  db.prepare("INSERT INTO pilot_clanstvo (parent_id, od) VALUES (?, COALESCE(?, datetime('now')))").run(parentId, at);
+  db.prepare("INSERT OR IGNORE INTO pilot_clanstvo (parent_id, od) VALUES (?, COALESCE(?, datetime('now')))").run(parentId, at);
 }
 
-// Konec članstva: zapre odprti interval (zdaj).
-export function clanstvoKonec(db, parentId) {
+// Konec članstva: zapre odprti interval (ob at, privzeto zdaj).
+export function clanstvoKonec(db, parentId, at = null) {
   if (!migratePilotClanstvo(db) || parentId == null) return;
-  db.prepare("UPDATE pilot_clanstvo SET do = datetime('now') WHERE parent_id = ? AND do IS NULL").run(parentId);
+  db.prepare("UPDATE pilot_clanstvo SET do = COALESCE(?, datetime('now')) WHERE parent_id = ? AND do IS NULL").run(at, parentId);
 }
 
-// Uskladitev s stanjem (isPilotAccount zdaj): odpre manjkajoče (prvič od pilot_at, sicer zdaj) in zapre interval računa,
-// ki ni več član (odstranjen s seznama, konec pilota). Vrne { odprti, zaprti }.
+// Uskladitev s stanjem (clanMeritve ob now): odpre manjkajoče in zapre interval računa, ki ni več član (odstranjen s
+// seznama, konec pilota, mladoleten). Prvi zapis računa, ki je bil član že pred to tabelo, začne ob oznaki pilota
+// (pilot_at) ali, za člana samo s seznama, ob potrditvi e-naslova (prej član s seznama ni mogel biti), da se okna, ki so
+// se odprla pred uvedbo tabele, ne skrajšajo. Vrne { odprti, zaprti }.
 export function uskladiClanstvo(db, now = Date.now(), env = process.env) {
   if (!migratePilotClanstvo(db)) return { odprti: 0, zaprti: 0 };
   const emails = emailList(env.EVKLID_PILOT_EMAILS);
@@ -60,13 +76,13 @@ export function uskladiClanstvo(db, now = Date.now(), env = process.env) {
   let odprti = 0;
   let zaprti = 0;
   for (const p of rows) {
-    const clan = isPilotAccount(p, now, env);
+    const clan = clanMeritve(p, now, env);
     if (clan && !p.odprt) {
-      // Prvi zapis računa, ki je član že od prej (pred to tabelo): od oznake pilota, če je; sicer od zdaj.
-      clanstvoZacetek(db, p.id, !p.zapis && p.pilot_at ? p.pilot_at : null);
+      const prej = p.zapis ? NaN : ms(p.pilot_at || p.email_verified_at);
+      clanstvoZacetek(db, p.id, sqlTs(Number.isFinite(prej) ? Math.min(prej, now) : now));
       odprti++;
     } else if (!clan && p.odprt) {
-      clanstvoKonec(db, p.id);
+      clanstvoKonec(db, p.id, sqlTs(now));
       zaprti++;
     }
   }
@@ -98,6 +114,7 @@ export function pokritostOkna(db, studentIds, env = process.env) {
     }
   }
   const inSchool = new Set();
+  const schoolsOf = new Map(); // učenec → šole (po id, kot schoolAccess)
   if (has(db, "school_licences") && has(db, "class_members")) {
     for (const r of db
       .prepare(
@@ -107,7 +124,35 @@ export function pokritostOkna(db, studentIds, env = process.env) {
       )
       .all(ids))
       inSchool.add(r.sid);
+    for (const r of db
+      .prepare(
+        `SELECT DISTINCT m.student_id AS sid, c.school_id AS sch FROM class_members m JOIN classes c ON c.id = m.class_id
+         WHERE c.kind = 'class' AND m.student_id IN (SELECT value FROM json_each(?)) ORDER BY m.student_id, c.school_id`,
+      )
+      .all(JSON.stringify([...inSchool]))) {
+      if (!schoolsOf.has(r.sid)) schoolsOf.set(r.sid, []);
+      schoolsOf.get(r.sid).push(r.sch);
+    }
   }
+  // Paket šolskega dostopa učenca na dan (UTC) po pravilu schoolAccess (accounts/schools.js: prva šola po id z veljavno
+  // licenco, učenec med prvimi `seats` po pridružitvi), z licencami in vrstnim redom učencev, prebranimi enkrat na šolo
+  // oz. šolo in dan (prej schoolAccess za vsak dan vsakega učenca: kvadratno s številom učencev šole).
+  const licDay = new Map();
+  const ranks = new Map();
+  const solskiPaket = (sid, d) => {
+    const today = new Date(d).toISOString().slice(0, 10);
+    for (const sch of schoolsOf.get(sid) || []) {
+      const key = `${sch}|${today}`;
+      if (!licDay.has(key)) licDay.set(key, activeLicence(db, sch, today));
+      const lic = licDay.get(key);
+      if (!lic) continue;
+      if (!ranks.has(sch)) ranks.set(sch, new Map(schoolStudents(db, sch).map((id, i) => [id, i])));
+      const rank = ranks.get(sch).get(sid);
+      if (rank === undefined || !(rank < lic.seats)) continue;
+      return lic.plan;
+    }
+    return null;
+  };
   const allOn = env.EVKLID_PILOT_VSI === "1" && env.NODE_ENV !== "production";
   return (sid, finished, opens, closes) => {
     const f = finished.getTime();
@@ -118,18 +163,23 @@ export function pokritostOkna(db, studentIds, env = process.env) {
       iv.push([-Infinity, end]);
     } else if (pid != null) {
       const own = spans.get(pid);
-      if (own) for (const [a, b] of own) iv.push([a, Math.min(b, end)]);
+      if (own) {
+        for (const [a, b0] of own) {
+          const b = Math.min(b0, end);
+          if (b > a) iv.push([a, b]); // prazen ali obrnjen (dodan po koncu pilota, od = do) ni vrnitev dostopa
+        }
+      }
       // Račun brez zapisa (pred tabelo): član ob koncu prvega preizkusa → do konca pilota.
-      else if (isPilotAccount(parents.get(pid), f, env)) iv.push([-Infinity, end]);
+      else if (clanMeritve(parents.get(pid), f, env)) iv.push([-Infinity, end]);
     }
     if (inSchool.has(sid)) {
       // Licence veljajo po dnevih (UTC, activeLicence); po dnevih tudi menjava tipa licence in mesta (schoolAccess).
       for (let d = Math.floor(f / DAY) * DAY; d < closes.getTime(); d += DAY) {
-        let a = null;
+        let plan = null;
         try {
-          a = schoolAccess(db, sid, new Date(d));
+          plan = solskiPaket(sid, d);
         } catch {}
-        if (a?.plan === "pilot") iv.push([d, d + DAY]);
+        if (plan === "pilot") iv.push([d, d + DAY]);
       }
     }
     if (!iv.length) return { unknown: true };
@@ -142,8 +192,9 @@ export function pokritostOkna(db, studentIds, env = process.env) {
     // Dostop se je pred zaprtjem vrnil (prekinjena licenca, ponovna vključitev): okno ni celo, a do zaprtja »čaka«.
     if (iv.some(([a, b]) => a < close && b > cur)) return { cut: close };
     if (cur > opens.getTime()) return { cut: cur };
-    // Okno se je začelo brez članstva: meja je konec zadnjega članstva pred odprtjem (prej ni bil, a je preizkus rešil).
+    // Okno se je začelo brez članstva: meja je konec zadnjega članstva pred odprtjem. Brez takšnega konca je izstop
+    // neznan (časov ne izmišljamo): okno skrajšano šele ob zaprtju.
     const before = iv.filter(([, b]) => b <= opens.getTime()).map(([, b]) => b);
-    return { cut: before.length ? Math.max(...before) : opens.getTime() };
+    return { cut: before.length ? Math.max(...before) : close };
   };
 }

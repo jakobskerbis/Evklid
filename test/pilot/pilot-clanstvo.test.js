@@ -230,3 +230,66 @@ test("AUDIT-249: tabela robnih primerov ChatGPT (licence, račun, konec pilota)"
     assert.deepEqual(one("2027-02-10T09:00:00Z"), CUT, "šola nadomesti račun šele po prekinitvi");
   });
 });
+
+// Pregled pravilnosti #1567 (20. 12.): član samo s seznama, prazni in obrnjeni intervali, izstop brez članstva pred
+// odprtjem, mladoletni s seznama.
+test("AUDIT-250: član samo s seznama brez zapisa: prvi zapis od potrditve e-naslova, konec ob času uskladitve", () => {
+  withDb(({ db, parent, student, pre, one }) => {
+    const rows = (p) => db.prepare("SELECT od, do FROM pilot_clanstvo WHERE parent_id = ? ORDER BY id").all(p).map((r) => ({ ...r }));
+    process.env.EVKLID_PILOT_EMAILS = "lista@x.si";
+    const p = parent(null, "lista@x.si"); // e-naslov potrjen 1. 11. 2026
+    pre(student(p), "2026-11-20 09:00:00"); // okno 4. 12.–11. 12., pred uvedbo tabele
+    uskladiClanstvo(db, Date.parse("2026-12-20T00:00:00Z"));
+    assert.deepEqual(rows(p), [{ od: "2026-11-01 00:00:00", do: null }], "ne od uvedbe tabele (20. 12.)");
+    assert.deepEqual(one("2026-12-20T00:00:00Z"), DROP, "pravi osip ostane osip");
+    delete process.env.EVKLID_PILOT_EMAILS;
+    uskladiClanstvo(db, Date.parse("2027-01-10T12:00:00Z"));
+    assert.deepEqual(rows(p), [{ od: "2026-11-01 00:00:00", do: "2027-01-10 12:00:00" }], "konec ob času uskladitve");
+  });
+});
+
+test("AUDIT-250: prazen (od = do) ali po koncu pilota dodan interval ni vrnitev dostopa", () => {
+  withDb(({ parent, student, pre, span, one, reset }) => {
+    for (const [od, d] of [
+      ["2027-01-22 10:00:00", "2027-01-22 10:00:00"], // dodan in odstranjen v isti sekundi
+      ["2027-02-02 10:00:00", "2027-02-03 10:00:00"], // »Dodaj« po koncu pilota (31. 1. ob 23.00 UTC)
+    ]) {
+      const p = parent(null);
+      span(p, "2026-12-01 00:00:00", "2027-01-20 10:00:00");
+      span(p, od, d);
+      pre(student(p));
+      assert.deepEqual(one("2027-01-21T00:00:00Z"), CUT, `${od}–${d}`);
+      reset();
+    }
+  });
+});
+
+test("AUDIT-250: brez članstva pred odprtjem okna je izstop neznan (okno skrajšano šele ob zaprtju)", () => {
+  withDb(({ parent, student, pre, span, one }) => {
+    const p = parent(null);
+    span(p, "2027-01-27 00:00:00"); // član šele po zaprtju okna
+    pre(student(p));
+    assert.deepEqual(one("2027-01-20T00:00:00Z"), WAIT);
+    assert.deepEqual(one(CLOSE), CUT);
+  });
+});
+
+test("AUDIT-250: mladoleten imetnik s seznama ni član meritve (uskladitev ne odpre, zapre odprtega; »Odstrani« zapre)", () => {
+  withDb(({ db, parent, span }) => {
+    const open = (p) => db.prepare("SELECT COUNT(*) AS n FROM pilot_clanstvo WHERE parent_id = ? AND do IS NULL").get(p).n;
+    process.env.EVKLID_PILOT_EMAILS = "mlad@x.si mlad2@x.si";
+    const a = parent(null, "mlad@x.si");
+    const b = parent(null, "mlad2@x.si");
+    db.prepare("UPDATE parents SET birth_date = '2012-05-01' WHERE id IN (?, ?)").run(a, b);
+    span(b, "2026-12-01 00:00:00");
+    uskladiClanstvo(db, Date.parse("2027-01-02T00:00:00Z"));
+    assert.equal(open(a), 0);
+    assert.equal(open(b), 0);
+    span(b, "2027-01-03 00:00:00");
+    endAccountPilot(db, b);
+    assert.equal(open(b), 0);
+    // En sam odprt interval na račun tudi brez preverjanja v kodi (delni enolični indeks).
+    span(a, "2027-01-03 00:00:00");
+    assert.throws(() => span(a, "2027-01-04 00:00:00"), /UNIQUE/);
+  });
+});
