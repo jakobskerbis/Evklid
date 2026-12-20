@@ -9,7 +9,7 @@ import { chapterProfile, adaptKeys } from "./tipke-poglavja.js";
 import { graphable } from "./v-graf.js";
 import { entryBase, caretTex, stopsTex, withChem as withChemEnv, analyzeLive as analyzeLiveEnv, liveTex, TRUST, backspace, deleteForward, stepCaret, openGroup, selectionSpan, deleteSpan, texSpeech, SAY_WORDS, SAY_GREEK, pressKey, insertKey, glyphBoxes, mapX, openerLen } from "./sci-vnos.js";
 import { chemSub, chemNumbers } from "./molska.js"; import { stran } from "./tocne-resitve.js"; // prettier-ignore
-import { UNIT_GROUPS, token, unitResultTex, parseUnit, hasUnits, OFFSET_TEMP } from "./enote.js";
+import { UNIT_GROUPS, token, unitResultTex, parseUnit, hasUnits, isOffsetTemp } from "./enote.js";
 import { pomanjsaj, prilagodiSirini } from "../sirina.js";
 import { izrisi } from "../mat/izris.js";
 import { createWriter, writerDefaultOpen } from "./pisi.js";
@@ -163,7 +163,7 @@ export function createScientific(root, opts) {
       funcs: s.funcs && typeof s.funcs === "object" ? s.funcs : {},
       ans: Number.isFinite(s.ans) ? s.ans : 0, ansPribl: s.ansPribl === true, // prettier-ignore
       // enota rezultata Ans (5,3 km): Ans v naslednjem računu je 5,3 km, ne 5,3
-      ansUnit: typeof s.ansUnit === "string" && (parseUnit(s.ansUnit) || s.ansUnit in OFFSET_TEMP) ? s.ansUnit : null,
+      ansUnit: typeof s.ansUnit === "string" && (parseUnit(s.ansUnit) || isOffsetTemp(s.ansUnit)) ? s.ansUnit : null,
       angle: ANGLES.includes(s.angle) ? s.angle : s.deg === false ? "rad" : "deg", // »deg« iz starejših različic
       format: FORMATS.includes(s.format) ? s.format : "auto",
     };
