@@ -14,23 +14,29 @@ navadne datoteke na tvojem disku. Nazaj na [Domov](Domov.md).
 Trezor je mapa `docs`, ne cela mapa Evklida: v celi mapi so tudi knjižnice (`node_modules`) s tisoči datotek, ki
 bi Obsidian upočasnile.
 
+## Tri nastavitve (enkrat, 1 minuta)
+
+Odpri **Settings** (zobnik spodaj levo) in nastavi:
+
+| Kje | Nastavitev | Vrednost |
+|---|---|---|
+| Editor | Default view for new tabs | **Reading view** (strani se odprejo za branje, ne za urejanje) |
+| Files and links | Default location for new notes → In the folder specified below | **`wiki/zapiski`** |
+| Core plugins → Templates (vklopi) → zobnik | Template folder location | **`wiki/predloge`** |
+
+Po želji še Files and links → *Use [[Wikilinks]]* izklopi, da so tvoje povezave enake kot v wikiju.
+
 ## Kako ostane svež
 
-Mapa Evklida na računalniku se posodobi z najnovejšo različico z GitHuba, ko dvakrat klikneš `posodobi-windows.bat` (ali sama,
-kadar Evklid teče na računalniku). Posodobitev zamenja samo datoteke iz repozitorija; **tvoji zapiski v
+Mapa Evklida na računalniku se posodobi z najnovejšo različico z GitHuba, ko dvakrat klikneš `posodobi-windows.bat`
+(ali sama, kadar Evklid teče na računalniku). Posodobitev zamenja samo datoteke iz repozitorija; **tvoji zapiski v
 `wiki/zapiski/` ostanejo**, ker jih repozitorij ne pozna.
+
+**Piši samo v `wiki/zapiski/`.** Drugih strani wikija in dokumentov ne spreminjaj, ne preimenuj in ne premikaj: ob
+posodobitvi bi se tvoja sprememba izgubila ali pa bi posodobitev obstala. Kaj naj se v wikiju spremeni, povej Claudu.
 
 Tvoji zapiski so samo na tvojem računalniku. Če želiš, da jih vidi Claude, kopiraj besedilo v nit ali ga prosi, naj
 zapis prenese v repozitorij.
-
-## Kaj je nastavljeno vnaprej
-
-Mapa `docs/.obsidian/` ima dve datoteki z nastavitvami, `app.json` in `templates.json` (drugo si Obsidian ustvari sam
-in ne gre v repozitorij):
-
-- **nove strani** gredo v `wiki/zapiski/`, priloge (slike) v `wiki/zapiski/priloge/`;
-- **povezave** so v obliki Markdown (`[besedilo](pot.md)`), da delujejo tudi na GitHubu;
-- **predloge** so v `wiki/predloge/`.
 
 ## Uporabno v Obsidianu
 

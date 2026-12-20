@@ -97,7 +97,10 @@ export function opisiIzReadme(readme) {
     const stolpci = v.split(/(?<!\\)\|/).map((s) => s.trim());
     const imena = stolpci[1].match(/[A-Z][A-Z0-9_]{2,}/g) || [];
     const opis = skrajsaj(stolpci[3] || "", 140);
-    for (const ime of imena) if (!opisi.has(ime)) opisi.set(ime, { privzeto: stolpci[2] || "", opis });
+    // Vrstica za več imen ima privzete vrednosti vseh skupaj (»low / low / high«): pokaži jih pri prvem imenu.
+    imena.forEach((ime, k) => {
+      if (!opisi.has(ime)) opisi.set(ime, { privzeto: k === 0 ? stolpci[2] || "" : `kot \`${imena[0]}\``, opis });
+    });
   }
   return opisi;
 }
@@ -109,12 +112,19 @@ export function opisIzKode(besedilo, ime) {
   const vrstice = besedilo.replace(/\r\n/g, "\n").split("\n");
   const i = vrstice.findIndex((v) => v.includes(ime));
   if (i < 0) return "";
+  const komentar = (v) => v.match(/^\s*(?:\/\/|\*|\/\*\*?|#)\s?(.*)$/);
+  // Ime je v komentarju (npr. v glavi datoteke): stavek iz te vrstice, ki ime vsebuje, ne opis datoteke nad njo.
+  if (komentar(vrstice[i])) {
+    const stavki = komentar(vrstice[i])[1].split(/(?<=[.;])\s+/);
+    const s = (stavki.find((t) => t.includes(ime)) || "").replace(/^[-–*]\s*/, "").trim();
+    return s.length >= 8 ? skrajsaj(s, 120) : "";
+  }
   const vVrstici = vrstice[i].match(/\/\/\s*(.{8,})$/);
   if (vVrstici && !vVrstici[1].includes("://") && STAVEK.test(vVrstici[1].trim())) return skrajsaj(vVrstici[1].trim(), 120);
-  const komentar = (v) => v.match(/^\s*(?:\/\/|\*|\/\*\*?|#)\s?(.*)$/);
   let j = i - 1;
   if (j < 0 || !komentar(vrstice[j])) return "";
-  while (j > 0 && komentar(vrstice[j - 1]) && i - j < 12) j--;
+  // Največ dve vrstici komentarja tik nad vrstico: daljši blok navadno opisuje cel odsek, ne te nastavitve.
+  if (j > 0 && komentar(vrstice[j - 1]) && STAVEK.test(komentar(vrstice[j - 1])[1].trim())) j--;
   const blok = [];
   for (let k = j; k < i && komentar(vrstice[k]); k++) blok.push(komentar(vrstice[k])[1].trim());
   const opis = blok.join(" ").replace(/\s+/g, " ").trim();
@@ -122,7 +132,7 @@ export function opisIzKode(besedilo, ime) {
 }
 
 export function stranStikala(datum) {
-  const viri = [...datoteke("server", /\.(m|c)?js$/), ...datoteke("scripts", /\.(m|c)?js$/)];
+  const viri = [...datoteke("server", /\.(m|c)?js$/), ...datoteke("scripts", /\.(m|c)?js$/)].filter((r) => r !== "scripts/wiki.mjs");
   const kje = new Map();
   for (const rel of viri) {
     for (const ime of new Set(beri(rel).match(/\bEVKLID_[A-Z0-9_]*[A-Z0-9]\b/g) || [])) {
@@ -131,6 +141,8 @@ export function stranStikala(datum) {
     }
   }
   const opisi = opisiIzReadme(obstaja("README.md") ? beri("README.md") : "");
+  // Zagon in gostovanje berejo nastavitve tudi zunaj server/ (npm start: EVKLID_KOPICA_MB).
+  const zagon = ["package.json", "render.yaml", "Dockerfile"].filter(obstaja).map(beri).join("\n");
   const imena = [...kje.keys()].sort();
   const opisanih = imena.filter((i) => opisi.has(i)).length;
   const out = glava("Nastavitve in stikala EVKLID_*", "node scripts/wiki.mjs", datum);
@@ -154,7 +166,7 @@ export function stranStikala(datum) {
     const izKode = d ? "" : opisIzKode(beri(prvi), ime);
     const opis = d?.opis || (izKode ? `${izKode} *(komentar v kodi)*` : "");
     // Ime samo v skriptih (meritve, orodja) ni nastavitev strežnika na Renderju.
-    const samoSkript = mesta.every((r) => r.startsWith("scripts/")) ? "**skript** " : "";
+    const samoSkript = mesta.every((r) => r.startsWith("scripts/")) && !zagon.includes(ime) ? "**skript** " : "";
     out.push(`| \`${ime}\` | ${celica(d?.privzeto || "")} | ${samoSkript}${celica(opis)} | ${pokazi}${vec} |`);
   }
   return out.join("\n") + "\n";

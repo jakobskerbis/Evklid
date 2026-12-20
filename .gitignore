@@ -12,7 +12,5 @@ preizkus3-naloge*.json
 glas/model/
 /posnetki-naprave/
 
-# Wiki v Obsidianu (docs/wiki/Obsidian.md): v repozitoriju sta samo skupni nastavitvi, ostalo je osebno.
-docs/.obsidian/*
-!docs/.obsidian/app.json
-!docs/.obsidian/templates.json
+# Wiki v Obsidianu (docs/wiki/Obsidian.md): nastavitve trezorja so osebne in ne gredo v repozitorij.
+docs/.obsidian/

@@ -53,19 +53,19 @@ test("wiki: zemljevid (.canvas) kaže na obstoječe strani in vozlišča", () =>
     assert.equal(ids.size, nodes.length, "id-ji vozlišč so enkratni");
     for (const n of nodes) {
       // Poti v platnu so od korena trezorja (docs/).
-      if (n.type === "file") assert.ok(fs.existsSync(path.join(DOCS, n.file)), `${n.id}: ${n.file}`);
-      if (n.type === "text") for (const c of povezave(n.text)) assert.ok(fs.existsSync(path.join(DOCS, c)), `${n.id}: ${c}`);
+      const sporocilo = (pot) => `${n.id}: ${pot} ne obstaja; posodobi pot v docs/wiki/Zemljevid.canvas (poti so od docs/)`;
+      if (n.type === "file") assert.ok(fs.existsSync(path.join(DOCS, n.file)), sporocilo(n.file));
+      if (n.type === "text") for (const c of povezave(n.text)) assert.ok(fs.existsSync(path.join(DOCS, c)), sporocilo(c));
     }
     for (const e of edges) assert.ok(ids.has(e.fromNode) && ids.has(e.toNode), `povezava ${e.id}`);
   }
 });
 
-test("wiki: nastavitve Obsidiana so veljaven JSON in kažejo na mape wikija", () => {
-  const app = JSON.parse(fs.readFileSync(path.join(DOCS, ".obsidian/app.json"), "utf8"));
-  const predloge = JSON.parse(fs.readFileSync(path.join(DOCS, ".obsidian/templates.json"), "utf8"));
-  assert.ok(fs.existsSync(path.join(DOCS, app.newFileFolderPath)), app.newFileFolderPath);
-  assert.ok(fs.existsSync(path.join(DOCS, predloge.folder)), predloge.folder);
-  assert.equal(app.useMarkdownLinks, true, "povezave Markdown delujejo tudi na GitHubu");
+test("wiki: mapi za zapiske in predloge obstajata, nastavitve Obsidiana niso v repozitoriju", () => {
+  // Obsidian piše v docs/.obsidian ob vsaki spremembi nastavitev: sledena datoteka bi ustavila posodobitev (git).
+  assert.ok(fs.existsSync(path.join(WIKI, "zapiski/README.md")));
+  assert.ok(vse(path.join(WIKI, "predloge"), ".md").length >= 3);
+  assert.ok(!fs.existsSync(path.join(DOCS, ".obsidian")), "docs/.obsidian ne sodi v repozitorij (.gitignore)");
 });
 
 test("wiki.mjs: povzetek dokumenta vzame naslov in prvi odstavek brez oblikovanja", () => {
@@ -78,6 +78,9 @@ test("wiki.mjs: opisi stikal iz README in iz komentarja v kodi", () => {
   const o = opisiIzReadme("| `EVKLID_A` / `EVKLID_B` | `1` | Kaj dela. |\n| Ime | x | y |");
   assert.equal(o.get("EVKLID_B").opis, "Kaj dela.");
   assert.equal(o.get("EVKLID_A").privzeto, "`1`");
+  assert.equal(o.get("EVKLID_B").privzeto, "kot `EVKLID_A`");
+  // Ime v glavi datoteke: stavek z imenom, ne opis datoteke nad njim.
+  assert.equal(opisIzKode("// Prijave napak.\n//\n// Prvi stavek. EVKLID_X=1 izklopi klepet za vse. Drugo.\nimport a;", "EVKLID_X"), "EVKLID_X=1 izklopi klepet za vse.");
   assert.equal(opisIzKode("// Meja klicev na minuto.\nconst m = Number(process.env.EVKLID_M || 5);", "EVKLID_M"), "Meja klicev na minuto.");
   assert.equal(opisIzKode("x = process.env.EVKLID_N; // Število poskusov.", "EVKLID_N"), "Število poskusov.");
   // Ne začne sredi stavka: komentar v isti vrstici z malo začetnico in blok nad vrstico od prve vrstice naprej.
