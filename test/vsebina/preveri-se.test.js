@@ -540,3 +540,11 @@ test("AUDIT-214/227: pričakovani odgovor vsakega vprašanja z vpisom števila v
   assert.ok(n > 1000, `vnosov ${n}`);
   assert.deepEqual(bad, []);
 });
+
+test("AUDIT-253: podedovane lastnosti objekta niso enote (»5 constructor« brez izjeme)", async () => {
+  const { parseUnit } = await import("../../public/preveri-se-enote.js");
+  for (const u of ["constructor", "kconstructor", "toString", "mtoString", "hasOwnProperty", "__proto__", "valueOf"]) assert.equal(parseUnit(u), null, u);
+  const c = { value: 5, tol: 0.005, unit: "m", q: "Koliko je dolga palica?", wrong: [] };
+  for (const v of ["5 constructor", "5 toString", "5 kconstructor", "5 __proto__"]) assert.equal(checkNumber(c, v).ok, false, v);
+  assert.equal(checkNumber(c, "500 cm").ok, true);
+});
