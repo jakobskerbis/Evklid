@@ -27,10 +27,14 @@ const PREFIXED = new Set(["m", "g", "s", "A", "mol", "N", "J", "W", "Wh", "Pa", 
 const PREFIXES = { da: 10, h: 100, k: 1e3, M: 1e6, G: 1e9, d: 0.1, c: 0.01, m: 1e-3, "μ": 1e-6, n: 1e-9 };
 // Temperatura: K je navadna enota, °C in °F imata zamik in sta le za pretvorbo (20 °C → K).
 export const OFFSET_TEMP = { "°C": { a: 1, b: 273.15 }, "°F": { a: 5 / 9, b: 273.15 - (32 * 5) / 9 } };
+// Slovarji enot so navadni objekti: »constructor«, »toString«, »__proto__« niso enote (AUDIT-251), zato le lastni ključi.
+const own = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
+/** Je simbol enota temperature z zamikom (°C, °F)? */
+export const isOffsetTemp = (sym) => own(OFFSET_TEMP, sym);
 
 const SUP_N = { "²": 2, "³": 3, "⁴": 4, "⁵": 5, "⁶": 6 };
 function atom(sym) {
-  if (ATOMS[sym]) return ATOMS[sym];
+  if (own(ATOMS, sym)) return ATOMS[sym];
   for (const p of Object.keys(PREFIXES).sort((x, y) => y.length - x.length)) {
     const rest = sym.slice(p.length);
     if (sym.startsWith(p) && rest && PREFIXED.has(rest)) return { f: PREFIXES[p] * ATOMS[rest].f, d: ATOMS[rest].d };
@@ -73,7 +77,7 @@ export function parseUnit(sym) {
 }
 
 /** Je simbol enota, ki jo kalkulator pozna (tudi °C, °F)? */
-export const knownUnit = (sym) => !!parseUnit(sym) || sym in OFFSET_TEMP;
+export const knownUnit = (sym) => !!parseUnit(sym) || isOffsetTemp(sym);
 export const sameDims = (a, b) => a.every((x, i) => x === b[i]);
 export const dimless = (d) => d.every((x) => x === 0);
 
@@ -206,10 +210,12 @@ export const UNIT_GROUPS = [
 // »72 km/h → m/s« ali »72 km/h -> m/s«, natipkano ali prilepljeno (brez žetonov ⟦…⟧ iz menija Enote): zapis
 // pretvorbe z enim številom in eno enoto na vsaki strani puščice postane »72 ⟦km/h⟧ → ⟦m/s⟧«. Brez puščice
 // ostane vse kot prej (»72 km/h« je 72·k·m/h), limita lim_(x→a) ni pretvorba (AUDIT-051).
-const NUM_T = String.raw`[-−+]?(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)?(?:[Ee][+\-−]?\d+|[×·*]10\^\(?[+\-−]?\d+\)?)?`;
+const NUM_T = String.raw`[-−+]?(?:(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)?|\.\d+)(?:[Ee][+\-−]?\d+|[×·*]10\^\(?[+\-−]?\d+\)?)?`;
 const UNIT_T = String.raw`[A-Za-zμµΩ°º](?: *[A-Za-zμµΩ°º0-9²³⁴⁵⁶^·*/])*`; // brez presledka na koncu (hitro tudi pri dolgem vnosu)
-const LEFT_T = new RegExp(`^\\s*(${NUM_T})\\s*(${UNIT_T})\\s*$`, "u");
-const RIGHT_T = new RegExp(`^\\s*(${UNIT_T})?\\s*$`, "u");
+// obratna enota »1/s«, »1/min« (AUDIT-252): za številom le s presledkom (11/s ni 1 ⟦1/s⟧), »1/2 h« ni enota
+const INV_T = String.raw`1 *\/ *${UNIT_T}`;
+const LEFT_T = new RegExp(`^\\s*(${NUM_T})(?:\\s*(${UNIT_T})|\\s+(${INV_T}))\\s*$`, "u");
+const RIGHT_T = new RegExp(`^\\s*(${UNIT_T}|${INV_T})?\\s*$`, "u");
 const SUP_T = { 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" };
 const L_PIECE = /^(da|[hkdcmμ])?l([²³]?)$/u; // liter: »2 l → ml« (šola piše l, kalkulator pozna L)
 
@@ -242,7 +248,8 @@ export function tipkanaPretvorba(text) {
   const [l, r] = sides;
   const lm = LEFT_T.exec(l);
   const rm = RIGHT_T.exec(r);
-  const left = l.includes(OPEN) || /^\s*Ans\s*$/.test(l) ? l.trim() : lm && typedUnit(lm[2]) && `${lm[1]} ${token(typedUnit(lm[2]))}`;
+  const lu = lm && (lm[2] ?? lm[3]);
+  const left = l.includes(OPEN) || /^\s*Ans\s*$/.test(l) ? l.trim() : lu && typedUnit(lu) && `${lm[1]} ${token(typedUnit(lu))}`;
   const right = r.includes(OPEN) ? r.trim() : rm?.[1] && typedUnit(rm[1]) && token(typedUnit(rm[1]));
   if (left === l.trim() && right === r.trim()) return null; // obe strani iz menija (ali Ans): kot prej
   if (left && right) return { text: `${left} → ${right}` };
@@ -250,5 +257,5 @@ export function tipkanaPretvorba(text) {
   // z enoto (72 → m/s, 5 m + 3 m → cm): navodilo namesto »Ne poznam »→««. Z žetonom iz menija (72 ⟦km/h⟧ →) ostane
   // dosedanje sporočilo »izberi enoto, v katero pretvarjaš«.
   if (s.includes(OPEN)) return null;
-  return /^\s*[-−+(]?\s*\d/.test(l) && rm ? { hint: true } : null;
+  return /^\s*[-−+(]?\s*\.?\d/.test(l) && rm ? { hint: true } : null;
 }

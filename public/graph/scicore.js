@@ -1,7 +1,7 @@
 // Jedro znanstvenega kalkulatorja in pretvornika enot: brez DOM, zato ga lahko preizkusimo v Node.
 // Izraze razčleni in izračuna isti razčlenjevalnik kot grafični kalkulator (math.js).
 import { precise } from "./natancnost.js";
-import { hasUnits, tipkanaPretvorba, unitTokens, parseUnit, knownUnit, unitParts, unitPieces, composeUnit, siUnit, sameDims, dimless, unitTex, OFFSET_TEMP, DIMS, OPEN, CLOSE } from "./enote.js";
+import { hasUnits, isOffsetTemp, tipkanaPretvorba, unitTokens, parseUnit, knownUnit, unitParts, unitPieces, composeUnit, siUnit, sameDims, dimless, unitTex, OFFSET_TEMP, DIMS, OPEN, CLOSE } from "./enote.js";
 import { parse, compile, toTex, freeVars, diff, simplify, substitute, BUILTINS, MathError, calcText, calcRewrite, splitTop, integrateInfo, walk, withIntegralBudget, integralTrace, withIntegralValues } from "./math.js";
 
 const ANS = "A_{ans}"; // »Ans« v izrazu; razčlenjevalnik bi »ans« razbil v a·n·s
@@ -495,7 +495,7 @@ function evaluateUnits(text, env) {
     target = m[1];
   }
   const usesAns = !!env.ansUnit && ANS_RE.test(left);
-  const temp = toks.some((t) => t.sym in OFFSET_TEMP) || target in OFFSET_TEMP || (usesAns && env.ansUnit in OFFSET_TEMP);
+  const temp = toks.some((t) => isOffsetTemp(t.sym)) || isOffsetTemp(target) || (usesAns && isOffsetTemp(env.ansUnit));
   if (temp) return temperature(left, target, env);
   const ansU = usesAns ? parseUnit(env.ansUnit) : null;
   if (usesAns && !ansU) return unitErr("unitTemp");
@@ -600,7 +600,7 @@ function cleanValue(x) {
 // 20 °C → K, 68 °F → °C, 300 K → °C: le število (ali račun brez enot) z eno enoto temperature in pretvorba.
 // Tudi Ans → °F, ko je bil prejšnji rezultat temperatura.
 function temperature(left, target, env) {
-  const tempOk = (u) => u === "K" || u in OFFSET_TEMP;
+  const tempOk = (u) => u === "K" || isOffsetTemp(u);
   let r;
   let from;
   let inner;
@@ -991,7 +991,7 @@ const fromKelvin = { "°C": (v) => v - 273.15, K: (v) => v, "°F": (v) => ((v - 
 export function convert(value, quantity, from, to) {
   const q = QUANTITIES.find((x) => x.id === quantity);
   if (!q || !Number.isFinite(value)) return NaN;
-  if (quantity === "temperature") return toKelvin[from] && fromKelvin[to] ? fromKelvin[to](toKelvin[from](value)) : NaN;
+  if (quantity === "temperature") return Object.hasOwn(toKelvin, from) && Object.hasOwn(fromKelvin, to) ? fromKelvin[to](toKelvin[from](value)) : NaN;
   const a = q.units.find((u) => u[0] === from);
   const b = q.units.find((u) => u[0] === to);
   if (!a || !b) return NaN;
