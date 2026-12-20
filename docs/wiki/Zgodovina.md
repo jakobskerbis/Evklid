@@ -1,7 +1,18 @@
+---
+razdelek: Zgodovina
+opis: Kako je Evklid nastajal: številke in mejniki
+aliases: [Zgodovina, Mejniki, Zgodovina Evklida]
+tags: [wiki/zgodovina]
+---
 # Zgodovina
 
-Kako je Evklid nastajal, od prvega PR naprej. Številke so iz GitHuba (stanje 20. 12. 2026). Odločitve, ki so iz tega
-nastale, so v [Odločitvah](Odlocitve.md). Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Zgodovina
+
+> [!summary] Na kratko
+> - V 55 dneh (27. 10.–20. 12. 2026) **1.560 PR**, od tega 1.473 združenih.
+> - Spodaj so številke iz GitHuba, mejniki in kaj se je pri delu ponavljalo.
+
+Odločitve, ki so iz tega nastale, so v [Odločitvah](Odlocitve.md).
 
 ## V številkah
 
@@ -46,3 +57,9 @@ Iz pregleda vse zgodovine 20. 12. 2026 (odslej ga vsak ponedeljek ponovi tedensk
 - **Usklajevanje vej** po združitvi in ob premiku main: zanj je bila 20. 12. predlagana spretnost »evklid-uskladi-vejo«.
 - **Predelano delo:** 59 zaprtih PR, večinoma stari PR drugega profila, ki so bili predelani. Zdaj to ureja
   [Koordinacija](../koordinacija.md).
+
+## Glej tudi
+
+- [Odločitve](Odlocitve.md)
+- [Procesi](Procesi.md): tedenski pregled izboljšav
+- [Zgradba](Zgradba.md)

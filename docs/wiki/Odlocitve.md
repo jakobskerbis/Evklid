@@ -1,9 +1,21 @@
+---
+razdelek: Zgodovina
+opis: Kronika večjih odločitev j o razvoju
+aliases: [Odločitve, Kronika odločitev]
+tags: [wiki/zgodovina]
+---
 # Odločitve
 
-Kronika večjih odločitev j o razvoju, od najnovejše. Vsaka ima datum in vir; podrobnosti so v viru. Nova odločitev:
-predloga [Odločitev](predloge/Odlocitev.md). Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Zgodovina
+
+> [!summary] Na kratko
+> - Kronika večjih odločitev j o razvoju, **od najnovejše**. Vsaka ima datum in vir; podrobnosti so v viru.
+> - Kar od tega velja zdaj kot stalno navodilo, je zbrano v [Tvojih veljavnih navodilih](Navodila.md).
 
 Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).
+Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
+
+## Kronika
 
 | Datum | Odločitev | Vir |
 |---|---|---|
@@ -36,5 +48,13 @@ Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Ev
 ## Kako dodam odločitev
 
 1. V Obsidianu ustvari stran iz predloge **Odločitev** (v `wiki/zapiski/`).
-2. Ko je odločitev dokončna, naj jo nit vpiše v to tabelo s PR (vrstica na vrh) in, če je stalno pravilo, v
-   [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).
+2. Ko je odločitev dokončna, jo nit vpiše v to tabelo s PR (vrstica na vrh).
+3. Če je stalno navodilo, ga nit vpiše še v [Tvoja veljavna navodila](Navodila.md) in v
+   [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md);
+   zamenjano navodilo premakne pod »Ne velja več«.
+
+## Glej tudi
+
+- [Tvoja veljavna navodila](Navodila.md)
+- [Zgodovina](Zgodovina.md)
+- [Pravila razvoja](Pravila.md)

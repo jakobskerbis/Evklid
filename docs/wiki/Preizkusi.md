@@ -1,7 +1,17 @@
+---
+razdelek: Kako delamo
+opis: Testno območje za preizkušanje pristopov s Claudom
+aliases: [Preizkusi, Testno območje, Eksperimenti]
+tags: [wiki/kako-delamo]
+---
 # Preizkusi: testno območje
 
-Tukaj s Claudom preizkušaš različne pristope, **preden** kaj pride v Evklid. Preizkus nikoli ne spremeni aplikacije
-na evklid.app: teče na ločeni veji, v preizkusnem načinu ali kot prototip. Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Kako delamo
+
+> [!summary] Na kratko
+> - Tukaj s Claudom preizkušaš različne pristope, **preden** kaj pride v Evklid.
+> - Preizkus nikoli ne spremeni aplikacije na evklid.app: teče na ločeni veji, v preizkusnem načinu ali kot prototip.
+> - Začneš z besedami **»Preizkusi …«** v projektu.
 
 ## Kako začneš preizkus
 
@@ -15,17 +25,40 @@ na evklid.app: teče na ločeni veji, v preizkusnem načinu ali kot prototip. Na
 
 ## Načini preizkušanja
 
-| Način | Kaj | Cena | Kdaj ga izbereš |
-|---|---|---|---|
-| **Prototip** | samostojna stran (Artifact), ki jo odpreš na iPadu ali računalniku in klikaš | 0 $ | videz, nov zaslon, nov potek (primer: prototip platna) |
-| **Testna veja** | sprememba kode na ločeni veji z osnutkom PR (CI teče ob PR), posnetki zaslonov; nikoli se ne združi brez kartice | 0 $ | delovanje, hitrost, nova funkcija v pravi kodi |
-| **Preizkusni način** | Evklid brez ključa API (`npm run dev`): vse razen pravega AI | 0 $ | vmesnik, Vadnica, kalkulator, poti brez inštruktorja |
-| **Meritev brez API** | prava pot aplikacije z nadomestnim inštruktorjem (`scripts/meritve/meri-brez-api.mjs`) | 0 $ | preverjanje odgovorov, varovala, sodba koraka |
-| **Primerjava A/B na naborih** | isti nabor nalog skozi dva pristopa, ista merila (`scripts/meritve/`, [Zlati nabor](../zlati-nabor.md)) | plačljivo (API) | poziv, model, način razlage |
-| **Digitalni razred** | simulirani učenci se pogovarjajo z inštruktorjem, ocenjevalec oceni ([sim/](https://github.com/jakobskerbis/Evklid/tree/main/sim)) | naročnina Claude in malo API (okoli 0,03 $ na razred) | pedagogika, ton, potek pogovora |
+### Prototip · 0 $
 
-Plačljiv preizkus ima vedno trdo zgornjo mejo cene in tvojo kartico (B14 v
-[Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md)).
+Samostojna stran (Artifact), ki jo odpreš na iPadu ali računalniku in klikaš.
+**Kdaj:** videz, nov zaslon, nov potek (primer: prototip platna).
+
+### Testna veja · 0 $
+
+Sprememba kode na ločeni veji z osnutkom PR (CI teče ob PR) in posnetki zaslonov; nikoli se ne združi brez kartice.
+**Kdaj:** delovanje, hitrost, nova funkcija v pravi kodi.
+
+### Preizkusni način · 0 $
+
+Evklid brez ključa API (`npm run dev`): vse razen pravega AI.
+**Kdaj:** vmesnik, Vadnica, kalkulator, poti brez inštruktorja.
+
+### Meritev brez API · 0 $
+
+Prava pot aplikacije z nadomestnim inštruktorjem (`scripts/meritve/meri-brez-api.mjs`).
+**Kdaj:** preverjanje odgovorov, varovala, sodba koraka.
+
+### Primerjava A/B na naborih · plačljivo (API)
+
+Isti nabor nalog skozi dva pristopa, ista merila (`scripts/meritve/`, [Zlati nabor](../zlati-nabor.md)).
+**Kdaj:** poziv, model, način razlage.
+
+### Digitalni razred · naročnina Claude in malo API (okoli 0,03 $ na razred)
+
+Simulirani učenci se pogovarjajo z inštruktorjem, ocenjevalec oceni pogovor
+([sim/](https://github.com/jakobskerbis/Evklid/tree/main/sim)).
+**Kdaj:** pedagogika, ton, potek pogovora.
+
+> [!important] Plačljiv preizkus
+> Plačljiv preizkus ima vedno trdo zgornjo mejo cene in tvojo kartico (B14 v
+> [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md)).
 
 ## Pravila testnega območja
 
@@ -46,3 +79,9 @@ Od najnovejšega. Nov preizkus doda Claude s PR (vrstica na vrh).
 | 10. 12. 2026 | Meritev inštruktorja brez kredita API | meritev brez API | uvedeno: ponovljiva meritev za 0 $ ([izid](../meritve/instruktor-brez-api-2026-12-10.md)) |
 | 27. 11. 2026 | Priprava na test: Evklid ob drugem AI-orodju na 10 kompletih zapiskov, slepo | A/B na naboru | zapisano v [meritvi K-10](../meritve/k10-astra-2026-11-27.md) |
 | 4. 11. 2026 | Haiku, Sonnet in Haiku z razmislekom za inštruktorja | A/B na naboru | uvedeno: za srednjo šolo Haiku z več razmisleka ([Stroški AI](../stroski-ai.md)) |
+
+## Glej tudi
+
+- [Procesi](Procesi.md)
+- [Predloga Preizkus](predloge/Preizkus.md)
+- [Zlati nabor](../zlati-nabor.md)

@@ -1,12 +1,21 @@
+---
+razdelek: Začetek
+opis: Katera navodila j veljajo zdaj in katera so zamenjana
+aliases: [Tvoja veljavna navodila, Veljavna navodila, Navodila j]
+tags: [wiki/zacetek]
+---
 # Tvoja veljavna navodila
 
-Kaj trenutno velja od tega, kar je j naročil, na enem mestu. Velja novejše; kar je zamenjano, je spodaj pod »Ne velja
-več«. Oznake **B…** kažejo na podrobnosti in vire v
-[Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b). Kronika
-vseh odločitev je v [Odločitvah](Odlocitve.md). Neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md).
-Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Začetek
 
-Repozitorij je javen, zato tu ni navodil o osebnih stvareh, cenah posameznih paketov in Claudovih omejitvah porabe.
+> [!summary] Na kratko
+> - Vse, kar je j naročil in **velja zdaj**, razvrščeno po temah, z datumom in virom.
+> - Zamenjana navodila so na dnu pod »Ne velja več«; pri vsakem piše, s čim so zamenjana.
+> - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
+
+Velja novejše. Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v
+[Slovarju](Slovar.md). Repozitorij je javen, zato tu ni navodil o osebnih stvareh, cenah posameznih paketov in
+Claudovih omejitvah porabe.
 
 ## Odločanje in združevanje
 
@@ -118,3 +127,9 @@ Repozitorij je javen, zato tu ni navodil o osebnih stvareh, cenah posameznih pak
 
 Ko j da novo stalno navodilo, ga nit v istem PR vpiše sem (in v Kako odloča j), zamenjano premakne v »Ne velja več«,
 odločitev pa doda v [Odločitve](Odlocitve.md).
+
+## Glej tudi
+
+- [Pravila razvoja](Pravila.md): kako se navodila uporabljajo pri kodi in pregledih
+- [Odločitve](Odlocitve.md): kdaj je bilo kaj odločeno
+- [Pot spremembe](Pot-spremembe.md): kje v poti spremembe pride tvoja kartica

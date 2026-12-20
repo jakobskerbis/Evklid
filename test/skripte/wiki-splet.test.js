@@ -2,7 +2,9 @@
 // zemljevidom in podatki v veljavnem JSON. Brskalnika test ne zažene (izris preveri nit s posnetki ob objavi).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sestavi, zberi, oznaka, povratne } from "../../scripts/wiki-splet.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { sestavi, zberi, oznaka, povratne, lastnosti, RAZDELKI } from "../../scripts/wiki-splet.mjs";
 
 test("wiki-splet: stran vsebuje vse dokumente, zemljevid in veljaven JSON", () => {
   const html = sestavi("2000-01-01");
@@ -46,4 +48,26 @@ test("wiki-splet: povratne povezave (wiki najprej, brez samodejnih virov, brez p
   const html = sestavi("2000-01-01");
   const p = JSON.parse(html.match(/<script id="podatki" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(p.strani.find((x) => x.rel === "wiki/Domov.md").nazaj.length >= 5, "na Domov kaže več strani wikija");
+});
+
+test("wiki-splet: lastnosti na vrhu strani se preberejo in ne pridejo v besedilo", () => {
+  const { meta, md } = lastnosti("---\nrazdelek: Kako delamo\naliases: [Pot, Od ideje do objave]\n---\n# Naslov\n");
+  assert.equal(meta.razdelek, "Kako delamo");
+  assert.deepEqual(meta.aliases, ["Pot", "Od ideje do objave"]);
+  assert.equal(md, "# Naslov\n");
+  assert.deepEqual(lastnosti("# Brez\n"), { meta: {}, md: "# Brez\n" });
+  const p = zberi().strani.find((s) => s.rel === "wiki/Pravila.md");
+  assert.equal(p.razdelek, "Kako delamo");
+  assert.ok(p.md.startsWith("# Pravila razvoja"));
+});
+
+test("wiki: vsaka ročna stran ima razdelek, pot do Domov in »Glej tudi« (enotna oblika, j 20. 12. 2026)", () => {
+  const dir = path.join(import.meta.dirname, "../../docs/wiki");
+  for (const ime of fs.readdirSync(dir).filter((f) => f.endsWith(".md"))) {
+    const { meta, md } = lastnosti(fs.readFileSync(path.join(dir, ime), "utf8").replace(/\r\n/g, "\n"));
+    assert.ok(RAZDELKI.includes(meta.razdelek), `${ime}: razdelek »${meta.razdelek}« ni v RAZDELKI`);
+    if (ime === "Domov.md") continue;
+    assert.match(md, /^# .+\n\n\[Domov\]\(Domov\.md\) › /, `${ime}: pod naslovom manjka pot »[Domov](Domov.md) › …«`);
+    assert.match(md, /\n## Glej tudi\n/, `${ime}: manjka razdelek »Glej tudi«`);
+  }
 });

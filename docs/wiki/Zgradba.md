@@ -1,8 +1,20 @@
+---
+razdelek: Evklid
+opis: Iz katerih delov je Evklid in kje v kodi je kaj
+aliases: [Zgradba, Zgradba Evklida, Arhitektura, Mape]
+tags: [wiki/evklid]
+---
 # Zgradba Evklida
 
-Evklid je slovenski AI-inštruktor za matematiko, fiziko, kemijo in biologijo (OŠ, SŠ, matura, fakultete). Je
-**spletna aplikacija** (PWA): isti vmesnik teče v brskalniku, na začetnem zaslonu telefona in v aplikaciji za Android.
-Nazaj na [Domov](Domov.md). Podroben seznam datotek: [Zemljevid kode](../zemljevid-kode.md).
+[Domov](Domov.md) › Evklid
+
+> [!summary] Na kratko
+> - Evklid je slovenski AI-inštruktor za matematiko, fiziko, kemijo in biologijo (OŠ, SŠ, matura, fakultete).
+> - Je **spletna aplikacija** (PWA): isti vmesnik teče v brskalniku, na začetnem zaslonu telefona in v aplikaciji za
+>   Android.
+> - Strežnik Node 22, ena datoteka SQLite, gostovanje na Renderju (evklid.app).
+
+Podroben seznam vseh datotek: [Zemljevid kode](../zemljevid-kode.md). Slikovni pregled: [Zemljevid](Zemljevid.canvas).
 
 ## Kako deli sodelujejo
 
@@ -103,3 +115,10 @@ Ostanejo na vrhu (namerno): `app.js`, `index.js`, `db.js`, `env.js`, `brand.js` 
 | zasebnost in otroci | [Varnost podatkov](../varnost-podatkov.md), [Mladoletni](../mladoletni.md), [Izbris in izvoz](../izbris-izvoz.md) |
 | hitrost | [Zmogljivost](../zmogljivost.md) |
 | stikala, ki so izdelana in izklopljena | [Nastavitve in stikala](samodejno/stikala.md) |
+
+## Glej tudi
+
+- [Zemljevid](Zemljevid.canvas)
+- [Zemljevid kode](../zemljevid-kode.md)
+- [Slovar](Slovar.md): deli aplikacije
+- [Stanje](Stanje.md)

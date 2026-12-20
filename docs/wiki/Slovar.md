@@ -1,6 +1,14 @@
+---
+razdelek: Začetek
+opis: Izrazi, ki jih uporabljamo pri razvoju Evklida
+aliases: [Slovar, Izrazi, Pojmi]
+tags: [wiki/zacetek]
+---
 # Slovar
 
-Izrazi, ki jih uporabljamo pri razvoju Evklida. Nazaj na [Domov](Domov.md).
+[Domov](Domov.md) › Začetek
+
+Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: v Obsidianu `Ctrl` + `F`.
 
 ## Delo in sodelovanje
 
@@ -59,3 +67,9 @@ Izrazi, ki jih uporabljamo pri razvoju Evklida. Nazaj na [Domov](Domov.md).
 | **pilot** | zaprt preizkus s pravimi uporabniki ([Pilot](../pilot-pripravljenost.md)) |
 | **PWA** | spletna aplikacija, ki se namesti na začetni zaslon ([Aplikacija](../aplikacija.md)) |
 | **Render** | storitev, na kateri teče evklid.app |
+
+## Glej tudi
+
+- [Tvoja veljavna navodila](Navodila.md)
+- [Pot spremembe](Pot-spremembe.md)
+- [Zgradba](Zgradba.md)
