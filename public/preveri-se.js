@@ -4,7 +4,7 @@
 //
 // Vrste vprašanj (content/lessons/README.md, »Preveri se«):
 //   izbira (brez polja type): { q, options, correct, why, optionWhy }
-//   število:  { type: "stevilo", q, answer, value, tol, unit, wrong: [{ answer, value, tol, why }], why }
+//   število:  { type: "stevilo", q, answer, value, tol, unit, range? ([lo, hi] pri zaokroženih podatkih), wrong: [{ answer, value, tol, why }], why }
 //   razvrsti: { type: "razvrsti", q, items (pravilni vrstni red), shown (premešan vrstni red indeksov), why }
 
 import { parseUnit, convert, sameDim, dimensionless, isTemp } from "./preveri-se-enote.js";
@@ -144,8 +144,9 @@ const answerOf = (tk) => ({
 });
 
 const near = (x, v, tol) => Math.abs(x - v) <= tol * (1 + 1e-9) + 1e-12 * Math.max(1, Math.abs(v));
-// Pravilen odgovor: blizu vrednosti ali, pri zaokroženih podatkih, v razponu »od … do« (c.range).
-const hit = (x, c) => near(x, c.value, c.tol) || (!!c.range && x >= c.range[0] - 1e-12 * Math.max(1, Math.abs(c.range[0])) && x <= c.range[1] + 1e-12 * Math.max(1, Math.abs(c.range[1])));
+// Pravilen odgovor: blizu vrednosti ali, pri zaokroženih podatkih, samo v razponu »od … do« (c.range, vsebuje vrednost).
+const eps = (v) => 1e-12 * Math.max(1, Math.abs(v));
+const hit = (x, c) => (c.range ? x >= c.range[0] - eps(c.range[0]) && x <= c.range[1] + eps(c.range[1]) : near(x, c.value, c.tol));
 
 // Besedilo vprašanja brez risb, skritih računov, HTML in oblike LaTeX ($6500\,\text{g}$ → »6500 g«, $120\,^\circ\mathrm{C}$ → »120 °C«).
 const plainQ = (q) =>
@@ -267,9 +268,9 @@ export function checkNumber(c, input) {
   }
   // Odgovor v odstotkih, vpisan kot delež (»0,35« ali »7/20« pri 35 %): prava vrednost v napačnem zapisu, ne tipična
   // napaka »~ 0,35« (pravilna vrednost nikoli ni »napačno«).
-  if (ratioField && !tk.unit && near(tk.value / want.f, c.value, c.tol)) return noVerdict("percent");
+  if (ratioField && !tk.unit && hit(tk.value / want.f, c)) return noVerdict("percent");
   // »0,3 %« pri pravilnem 0,3: znak % deli s 100. Napačno, z razlago o znaku (ne s tujo tipično napako).
-  if (pctTyped && near(tk.value, c.value, c.tol)) return { ok: false, wrong: -1, note: "pct", typed: `${fmt(tk.value)} ${tk.unit}`, is: fmt(x) };
+  if (pctTyped && hit(tk.value, c)) return { ok: false, wrong: -1, note: "pct", typed: `${fmt(tk.value)} ${tk.unit}`, is: fmt(x) };
   // Tipična napačna vrednost »~« ima svojo natančnost (izpisane decimalke), ne tolerance pravilnega odgovora.
   const exact = wrong.findIndex((w) => near(x, w.value, w.tol ?? c.tol));
   if (exact >= 0) return { ok: false, wrong: exact };

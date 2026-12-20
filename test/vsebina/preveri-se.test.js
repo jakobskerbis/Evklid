@@ -556,6 +556,11 @@ test("zaokroženi podatki: razpon »od … do« sprejme vsak združljiv odgovor 
   assert.equal(parseAnswerLine("3,78 | 3,80 do 3,83"), null);
   assert.equal(parseAnswerLine("3,78 | 3,73 do 3,83 m"), null);
   assert.equal(parseAnswerLine("3,78 | a do b"), null);
+  // pri razponu velja samo razpon (ne še toleranca vrednosti); prava vrednost v napačnem zapisu dobi opombo
+  assert.equal(checkNumber({ ...parseAnswerLine("3,8 | 3,78 do 3,83"), q, wrong: [] }, "3,75").ok, false);
+  const pct = parseAnswerLine("35 % | 33 do 37 %");
+  assert.equal(checkNumber({ ...pct, q: "Koliko odstotkov?", wrong: [] }, "0,34").remark, "percent");
+  assert.equal(checkNumber({ ...pct, q: "Koliko odstotkov?", wrong: [] }, "34").ok, true);
   // brez razpona ostane prejšnje vedenje
   assert.equal(checkNumber({ ...parseAnswerLine("3,78"), q, wrong: [] }, "3,75").ok, false);
 });
