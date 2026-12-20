@@ -8,23 +8,28 @@ const ZERO = { k: "num", v: 0 };
 const unwrap = (n) => n.k === "grp" ? unwrap(n.a) : n;
 const interval = (lo, hi) => ({ lo, loIn: Number.isFinite(lo), hi, hiIn: Number.isFinite(hi) });
 
-// Format intervalsTex prikaže cela krajišča točno. Pri večjih ali neracionalnih
-// mejah prepustimo odločitev splošnemu reševalniku.
-function integerRoot(q) {
-  return q.int && Number.isSafeInteger(q.num()) ? q.num() : null;
+// Oba operanda deljenja morata biti točno predstavljiva kot Number. Različni
+// ulomki se ne smejo zliti v isto število; sicer te točne poti ne uporabimo.
+function rationalEndpoint(q, byNum) {
+  if (!Number.isSafeInteger(Number(q.n)) || !Number.isSafeInteger(Number(q.d))) throw new RangeError();
+  const x = q.num();
+  const prev = byNum.get(x);
+  if (prev && !prev.eq(q)) throw new RangeError();
+  byNum.set(x, q);
+  return x;
 }
 
-function absolutePieces(terms, v, scope) {
+function absolutePieces(terms, v, scope, op = "=") {
   const signs = new Map();
   const ends = new Set();
+  const byNum = new Map();
   for (const term of terms) walk(term, (node) => {
     if (node.k !== "call" || node.f !== "abs") return;
     if (signs.size >= 12) throw new RangeError();
     const cs = exactPolyIn(node.args[0], ZERO, scope, v);
     if (cs?.length !== 2) throw new RangeError();
     const [slope, intercept] = cs.map((c) => new Q(c.n, c.d));
-    const at = integerRoot(intercept.neg().div(slope));
-    if (at === null) throw new RangeError();
+    const at = rationalEndpoint(intercept.neg().div(slope), byNum);
     signs.set(node, { at, sign: slope.sign });
     ends.add(at);
   });
@@ -39,35 +44,73 @@ function absolutePieces(terms, v, scope) {
     return n;
   };
   const boundaries = [-Infinity, ...[...ends].sort((a, b) => a - b), Infinity];
+  const holds = (c) => ({ "=": c === 0, "<": c < 0, "<=": c <= 0, ">": c > 0, ">=": c >= 0 })[op];
   const solutions = [];
   for (let i = 1; i < boundaries.length; i++) {
     const [lo, hi] = [boundaries[i - 1], boundaries[i]];
     const [l, r] = terms.map((n) => branch(n, lo));
     const cs = exactPolyIn(l, r, scope, v);
     if (!cs) return null;
-    if (cs.length === 1 && cs[0].n === 0n) solutions.push(interval(lo, hi));
-    else {
-      const roots = exactRoots(cs.map((c) => new Q(c.n, c.d)).reverse());
-      if (!roots) return null;
-      for (const root of roots) {
-        const x = root.rational ? integerRoot(root.u) : null;
-        if (x === null) return null;
-        if (lo <= x && x <= hi) solutions.push(interval(x, x));
-      }
+    const p = cs.map((c) => new Q(c.n, c.d));
+    const at = (x) => p.reduce((s, c) => s.mul(x).add(c), new Q(0n)).sign; // p padajoče, Horner
+    if (p.every((c) => c.n === 0n)) {
+      if (holds(0)) solutions.push(interval(lo, hi));
+      continue;
     }
+    const roots = exactRoots([...p].reverse());
+    if (!roots) return null;
+    const inside = [];
+    for (const root of roots) {
+      const x = root.rational ? rationalEndpoint(root.u, byNum) : null;
+      if (x === null) return null;
+      if (lo <= x && x <= hi) inside.push(x);
+    }
+    if (op === "=") {
+      for (const x of inside) solutions.push(interval(x, x));
+      continue;
+    }
+    // neenačba: predznak p je stalen med zaporednimi ničlami; preizkusimo ga v točni vmesni točki
+    const cuts = [lo, ...inside.filter((x) => lo < x && x < hi), hi];
+    const qOf = (x) => byNum.get(x) ?? new Q(BigInt(x));
+    for (let k = 1; k < cuts.length; k++) {
+      const [a, b] = [cuts[k - 1], cuts[k]];
+      const mid = a === -Infinity && b === Infinity ? new Q(0n) : a === -Infinity ? qOf(b).sub(new Q(1n)) : b === Infinity ? qOf(a).add(new Q(1n)) : qOf(a).add(qOf(b)).div(new Q(2n));
+      if (holds(at(mid))) solutions.push({ lo: a, loIn: false, hi: b, hiIn: false });
+      if (b !== hi && holds(at(qOf(b)))) solutions.push(interval(b, b));
+    }
+    if (Number.isFinite(hi) && holds(at(qOf(hi)))) solutions.push(interval(hi, hi)); // prelom: p je zvezna, vrednost iz tega kosa
   }
+  // po levem krajišču, točka pred intervalom z istim začetkom; zlijemo, kar se prekriva ali dotika v vključeni točki
+  solutions.sort((x, y) => x.lo - y.lo || (y.lo === y.hi) - (x.lo === x.hi));
   const joined = [];
   for (const piece of solutions) {
     const prev = joined.at(-1);
-    if (prev && prev.hi === piece.lo) Object.assign(prev, { hi: piece.hi, hiIn: piece.hiIn });
-    else joined.push(piece);
+    if (!prev || piece.lo > prev.hi || (piece.lo === prev.hi && !prev.hiIn && !piece.loIn)) joined.push({ ...piece });
+    else if (piece.hi > prev.hi) Object.assign(prev, { hi: piece.hi, hiIn: piece.hiIn });
+    else if (piece.hi === prev.hi) prev.hiIn ||= piece.hiIn;
   }
-  if (joined.every((p) => p.lo === p.hi)) return { kind: "solve", v, roots: joined.map((p) => p.lo), rex: joined.map(() => true), complex: [] };
-  return { kind: "ineq", v, exactEndpoints: true, intervals: joined };
+  // Nizi ohranijo točen ulomek tudi v JSON. Number je le številska koordinata.
+  const exact = (x) => {
+    const q = byNum.get(x);
+    return q && !q.int ? { p: String(q.n), q: String(q.d) } : null;
+  };
+  if (op === "=" && joined.every((p) => p.lo === p.hi)) {
+    const xf = joined.map((p) => exact(p.lo));
+    return { kind: "solve", v, roots: joined.map((p) => p.lo), rex: joined.map(() => true), complex: [], ...(xf.some(Boolean) ? { xf } : {}) };
+  }
+  const intervals = joined.map((p) => {
+    const loQ = exact(p.lo), hiQ = exact(p.hi);
+    return { ...p, ...(loQ ? { loQ } : {}), ...(hiQ ? { hiQ } : {}) };
+  });
+  return { kind: "ineq", v, exactEndpoints: true, intervals };
 }
 
-export function exactPiecewiseEquation(terms, v, scope) {
+// točno krajišče { p, q } (nizi) kot ulomek: -\frac{1}{3}
+export const ulomekTex = (q) => `${q.p.startsWith("-") ? "-" : ""}\\frac{${q.p.replace(/^-/, "")}}{${q.q}}`;
+
+export function exactPiecewiseEquation(terms, v, scope, op = "=") {
   try {
+    if (op !== "=") return ["<", "<=", ">", ">="].includes(op) ? absolutePieces(terms, v, scope, op) : null; // neenačba z |…| (AUDIT-254); ≠ in drugo: splošna pot
     for (const [left, right] of [terms, [terms[1], terms[0]]]) {
       const a = unwrap(left);
       const b = unwrap(right);

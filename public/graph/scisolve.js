@@ -1,4 +1,4 @@
-import { exactPiecewiseEquation, minDecOf } from "./intervali-enacbe.js";
+import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
@@ -1085,14 +1085,14 @@ export function intervalsTex(r, comma = true, mode = "auto") {
   const I = r.intervals;
   if (!I.length) return `${v} \\in \\varnothing`;
   if (I.length === 1 && I[0].lo === -Infinity && I[0].hi === Infinity) return `${v} \\in \\mathbb{R}`;
-  const end = (x) => (x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
-  const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo)}${comma ? ";\\," : ",\\,"}${end(i.hi)}${i.hiIn ? "]" : ")"}`);
+  const end = (x, q) => (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
+  const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo, i.loQ)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo, i.loQ)}${comma ? ";\\," : ",\\,"}${end(i.hi, i.hiQ)}${i.hiIn ? "]" : ")"}`);
   // en sam interval zapišemo tudi kot neenačbo (−2 < x < 2)
   let ineq = "";
   if (I.length === 1 && I[0].lo !== I[0].hi) {
     const i = I[0];
-    const l = i.lo === -Infinity ? "" : `${end(i.lo)} ${i.loIn ? "\\le" : "<"} `;
-    const h = i.hi === Infinity ? "" : ` ${i.hiIn ? "\\le" : "<"} ${end(i.hi)}`;
+    const l = i.lo === -Infinity ? "" : `${end(i.lo, i.loQ)} ${i.loIn ? "\\le" : "<"} `;
+    const h = i.hi === Infinity ? "" : ` ${i.hiIn ? "\\le" : "<"} ${end(i.hi, i.hiQ)}`;
     ineq = l || h ? `${l}${v}${h} \\quad\\Leftrightarrow\\quad ` : "";
   }
   return `${ineq}${v} \\in ${I.map(one).join(" \\cup ")}`;
@@ -1641,7 +1641,7 @@ export function analyze(text, env = {}) {
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
         const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
+        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }
