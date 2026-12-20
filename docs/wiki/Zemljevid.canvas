@@ -1,0 +1,352 @@
+{
+	"nodes": [
+		{
+			"id": "naslov",
+			"type": "text",
+			"x": 0,
+			"y": -260,
+			"width": 760,
+			"height": 140,
+			"text": "# Evklid: zemljevid\nKlikni kartico z dokumentom, da ga odpreš. Začni na [Domov](wiki/Domov.md).\nPodrobno: [Zgradba](wiki/Zgradba.md)."
+		},
+		{
+			"id": "g-app",
+			"type": "group",
+			"x": -40,
+			"y": -60,
+			"width": 2200,
+			"height": 860,
+			"label": "Aplikacija",
+			"color": "5"
+		},
+		{
+			"id": "ucenec",
+			"type": "text",
+			"x": 0,
+			"y": 0,
+			"width": 300,
+			"height": 160,
+			"text": "## Učenec\nbrskalnik, PWA na začetnem zaslonu, Android\n\nevklid.app (Render, Frankfurt)"
+		},
+		{
+			"id": "vmesnik",
+			"type": "text",
+			"x": 400,
+			"y": 0,
+			"width": 380,
+			"height": 300,
+			"text": "## Vmesnik `public/`\n- klepet z inštruktorjem\n- Vadnica, Učna pot, priprava, matura\n- kalkulator `graph/`\n- skener `scan/`, Zvezek `zvezek/`\n- simulacije, 3D, mikroskop, igre\n- prevodi `i18n/` (6 živih jezikov)"
+		},
+		{
+			"id": "streznik",
+			"type": "text",
+			"x": 880,
+			"y": 0,
+			"width": 380,
+			"height": 300,
+			"text": "## Strežnik `server/` (Node 22)\n- `instruktor/` klic modela, varnost učencev\n- `practice/` generatorji in preverjanje\n- `preverjanje/` sodba SymPy, jedro\n- `accounts/`, `placila/` računi, Stripe\n- `izpiti/`, `vsebina/`, `napredek/`\n- `varnost/`, `poraba/`"
+		},
+		{
+			"id": "ai",
+			"type": "text",
+			"x": 1380,
+			"y": 0,
+			"width": 320,
+			"height": 130,
+			"text": "## Claude API\ninštruktor; poziv v `prompts/system_prompt.md`",
+			"color": "6"
+		},
+		{
+			"id": "baza",
+			"type": "text",
+			"x": 1380,
+			"y": 340,
+			"width": 320,
+			"height": 130,
+			"text": "## Baza SQLite\n`data/evklid.db`, šifrirana osebna polja",
+			"color": "6"
+		},
+		{
+			"id": "sympy",
+			"type": "text",
+			"x": 1380,
+			"y": 170,
+			"width": 320,
+			"height": 130,
+			"text": "## SymPy\n`server/cas/worker.py`: preveri račune in korake",
+			"color": "4"
+		},
+		{
+			"id": "lean",
+			"type": "text",
+			"x": 1780,
+			"y": 170,
+			"width": 330,
+			"height": 130,
+			"text": "## Lean `lean/`\ndokazane trditve, jedro",
+			"color": "4"
+		},
+		{
+			"id": "vsebina",
+			"type": "text",
+			"x": 880,
+			"y": 400,
+			"width": 380,
+			"height": 160,
+			"text": "## Vsebina `content/`\nlekcije, formule, gradiva, izpitne pole\n[Lekcije po poteh](wiki/samodejno/lekcije.md)"
+		},
+		{
+			"id": "f-preverjanje",
+			"type": "file",
+			"x": 1780,
+			"y": 340,
+			"width": 360,
+			"height": 380,
+			"file": "preverjanje.md",
+			"color": "4"
+		},
+		{
+			"id": "f-zemljevid",
+			"type": "file",
+			"x": 400,
+			"y": 400,
+			"width": 380,
+			"height": 300,
+			"file": "zemljevid-kode.md"
+		},
+		{
+			"id": "g-razvoj",
+			"type": "group",
+			"x": -40,
+			"y": 860,
+			"width": 2200,
+			"height": 1040,
+			"label": "Razvoj",
+			"color": "3"
+		},
+		{
+			"id": "f-pot",
+			"type": "file",
+			"x": 0,
+			"y": 920,
+			"width": 400,
+			"height": 440,
+			"file": "wiki/Pot-spremembe.md",
+			"color": "3"
+		},
+		{
+			"id": "f-pravila",
+			"type": "file",
+			"x": 440,
+			"y": 920,
+			"width": 400,
+			"height": 440,
+			"file": "wiki/Pravila.md",
+			"color": "3"
+		},
+		{
+			"id": "f-koord",
+			"type": "file",
+			"x": 880,
+			"y": 920,
+			"width": 400,
+			"height": 440,
+			"file": "koordinacija.md"
+		},
+		{
+			"id": "f-pregled",
+			"type": "file",
+			"x": 1320,
+			"y": 920,
+			"width": 400,
+			"height": 440,
+			"file": "pregled.md"
+		},
+		{
+			"id": "f-odl",
+			"type": "file",
+			"x": 1760,
+			"y": 920,
+			"width": 360,
+			"height": 210,
+			"file": "wiki/Odlocitve.md",
+			"color": "3"
+		},
+		{
+			"id": "f-stanje",
+			"type": "file",
+			"x": 1760,
+			"y": 1150,
+			"width": 360,
+			"height": 210,
+			"file": "wiki/Stanje.md",
+			"color": "3"
+		},
+		{
+			"id": "g-pomoc",
+			"type": "group",
+			"x": -40,
+			"y": 1960,
+			"width": 2200,
+			"height": 300,
+			"label": "Pomoč",
+			"color": "2"
+		},
+		{
+			"id": "f-slovar",
+			"type": "file",
+			"x": 0,
+			"y": 2020,
+			"width": 500,
+			"height": 200,
+			"file": "wiki/Slovar.md"
+		},
+		{
+			"id": "f-recepti",
+			"type": "file",
+			"x": 540,
+			"y": 2020,
+			"width": 500,
+			"height": 200,
+			"file": "wiki/Recepti.md"
+		},
+		{
+			"id": "f-stikala",
+			"type": "file",
+			"x": 1080,
+			"y": 2020,
+			"width": 500,
+			"height": 200,
+			"file": "wiki/samodejno/stikala.md"
+		},
+		{
+			"id": "f-dokumenti",
+			"type": "file",
+			"x": 1620,
+			"y": 2020,
+			"width": 500,
+			"height": 200,
+			"file": "wiki/samodejno/dokumenti.md"
+		},
+		{
+			"id": "f-preizkusi",
+			"type": "file",
+			"x": 0,
+			"y": 1400,
+			"width": 620,
+			"height": 400,
+			"file": "wiki/Preizkusi.md",
+			"color": "1"
+		},
+		{
+			"id": "f-procesi",
+			"type": "file",
+			"x": 680,
+			"y": 1400,
+			"width": 620,
+			"height": 400,
+			"file": "wiki/Procesi.md",
+			"color": "1"
+		},
+		{
+			"id": "t-cikel",
+			"type": "text",
+			"x": 1360,
+			"y": 1400,
+			"width": 760,
+			"height": 400,
+			"text": "## Od ideje do evklid.app\n1. Ideja ([predloga](wiki/predloge/Ideja.md))\n2. Preizkus po želji ([Preizkusi](wiki/Preizkusi.md))\n3. Načrt ([predloga](wiki/predloge/Nacrt.md)) in kartica j\n4. Izvedba: veja in PR na korak\n5. Preverjanje: CI, dva pregleda, meritve\n6. Kartica j: združi, objava ponoči\n7. Zaključek: kaj smo se naučili",
+			"color": "1"
+		}
+	],
+	"edges": [
+		{
+			"id": "ucenec-vmesnik",
+			"fromNode": "ucenec",
+			"fromSide": "right",
+			"toNode": "vmesnik",
+			"toSide": "left"
+		},
+		{
+			"id": "vmesnik-streznik",
+			"fromNode": "vmesnik",
+			"fromSide": "right",
+			"toNode": "streznik",
+			"toSide": "left",
+			"label": "API"
+		},
+		{
+			"id": "streznik-ai",
+			"fromNode": "streznik",
+			"fromSide": "right",
+			"toNode": "ai",
+			"toSide": "left"
+		},
+		{
+			"id": "streznik-baza",
+			"fromNode": "streznik",
+			"fromSide": "right",
+			"toNode": "baza",
+			"toSide": "left"
+		},
+		{
+			"id": "streznik-sympy",
+			"fromNode": "streznik",
+			"fromSide": "right",
+			"toNode": "sympy",
+			"toSide": "left",
+			"label": "preveri"
+		},
+		{
+			"id": "sympy-lean",
+			"fromNode": "sympy",
+			"fromSide": "right",
+			"toNode": "lean",
+			"toSide": "left",
+			"label": "dokazi"
+		},
+		{
+			"id": "vsebina-streznik",
+			"fromNode": "vsebina",
+			"fromSide": "top",
+			"toNode": "streznik",
+			"toSide": "bottom"
+		},
+		{
+			"id": "f-pot-f-pravila",
+			"fromNode": "f-pot",
+			"fromSide": "right",
+			"toNode": "f-pravila",
+			"toSide": "left"
+		},
+		{
+			"id": "f-pravila-f-koord",
+			"fromNode": "f-pravila",
+			"fromSide": "right",
+			"toNode": "f-koord",
+			"toSide": "left"
+		},
+		{
+			"id": "f-koord-f-pregled",
+			"fromNode": "f-koord",
+			"fromSide": "right",
+			"toNode": "f-pregled",
+			"toSide": "left"
+		},
+		{
+			"id": "f-preizkusi-f-procesi",
+			"fromNode": "f-preizkusi",
+			"fromSide": "right",
+			"toNode": "f-procesi",
+			"toSide": "left",
+			"label": "izid"
+		},
+		{
+			"id": "f-procesi-t-cikel",
+			"fromNode": "f-procesi",
+			"fromSide": "right",
+			"toNode": "t-cikel",
+			"toSide": "left"
+		}
+	]
+}
