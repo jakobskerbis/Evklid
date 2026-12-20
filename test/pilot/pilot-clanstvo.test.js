@@ -242,6 +242,11 @@ test("AUDIT-250: član samo s seznama brez zapisa: prvi zapis od potrditve e-nas
     uskladiClanstvo(db, Date.parse("2026-12-20T00:00:00Z"));
     assert.deepEqual(rows(p), [{ od: "2026-11-01 00:00:00", do: null }], "ne od uvedbe tabele (20. 12.)");
     assert.deepEqual(one("2026-12-20T00:00:00Z"), DROP, "pravi osip ostane osip");
+    // Član s seznama, ki je oznako pilota dobil pozneje (6. 12.): prav tako od potrditve e-naslova.
+    process.env.EVKLID_PILOT_EMAILS = "lista@x.si lista2@x.si";
+    const q = parent("2026-12-06 00:00:00", "lista2@x.si");
+    uskladiClanstvo(db, Date.parse("2026-12-20T00:00:00Z"));
+    assert.deepEqual(rows(q), [{ od: "2026-11-01 00:00:00", do: null }], "ne od kasnejše oznake pilota");
     delete process.env.EVKLID_PILOT_EMAILS;
     uskladiClanstvo(db, Date.parse("2027-01-10T12:00:00Z"));
     assert.deepEqual(rows(p), [{ od: "2026-11-01 00:00:00", do: "2027-01-10 12:00:00" }], "konec ob času uskladitve");

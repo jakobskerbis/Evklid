@@ -78,7 +78,10 @@ export function uskladiClanstvo(db, now = Date.now(), env = process.env) {
   for (const p of rows) {
     const clan = clanMeritve(p, now, env);
     if (clan && !p.odprt) {
-      const prej = p.zapis ? NaN : ms(p.pilot_at || p.email_verified_at);
+      // Na seznamu je bil član od potrditve e-naslova, tudi če je oznako pilota dobil pozneje (»Dodaj«, koda vabila).
+      const naSeznamu = emails.includes(String(p.email || "").trim().toLowerCase());
+      const kandidati = [ms(p.pilot_at), naSeznamu ? ms(p.email_verified_at) : NaN].filter(Number.isFinite);
+      const prej = p.zapis || !kandidati.length ? NaN : Math.min(...kandidati);
       clanstvoZacetek(db, p.id, sqlTs(Number.isFinite(prej) ? Math.min(prej, now) : now));
       odprti++;
     } else if (!clan && p.odprt) {
