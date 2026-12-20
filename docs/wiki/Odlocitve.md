@@ -1,0 +1,36 @@
+# Odločitve
+
+Kronika večjih odločitev j o razvoju, od najnovejše. Vsaka ima datum in vir; podrobnosti so v viru. Nova odločitev:
+predloga [Odločitev](predloge/Odlocitev.md). Nazaj na [Domov](Domov.md).
+
+Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).
+
+| Datum | Odločitev | Vir |
+|---|---|---|
+| 9. 12. 2026 | Repozitorij razdeljen v mape po področjih; nova datoteka kode največ 1500 vrstic, velike ne smejo rasti | CLAUDE.md, `test/skripte/velikost-datotek.test.js` |
+| 8. 12. 2026 | Matematično jedro (`lean/`) je del Evklida; zunanji AI je samo recenzent, ne avtor | B34, B37a |
+| 7. 12. 2026 | Lean odmrznjen | B30 |
+| 1. 12. 2026 | Pospešitve brez spremembe vedenja ne potrebujejo kartice (B1a); kartica ostane za vse drugo | [Koordinacija](../koordinacija.md) §4 |
+| 1. 12. 2026 | Koordinacijska plošča: lastniške niti, živi del na veji `review/chatgpt-audit` | [Koordinacija](../koordinacija.md) |
+| 1. 12. 2026 | Ena nit za UI/UX | CLAUDE.md |
+| 1. 12. 2026 | Zamrznjeno razen popravkov: mednarodni izpiti, 26 jezikov, aplikacija Expo, 3D, laboratorij, igre | B30 |
+| 1. 12. 2026 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na vseh napravah | B31 |
+| 26. 11. 2026 | Od 10. 12. objava samo ponoči med 3. in 5. uro, `[nujno]` takoj, vrnitev z enim klikom | [Posodobitve](../posodobitve.md), B10 |
+| 26. 11. 2026 | Pilot se ne začne, dokler je odprta napaka P0 ali P1 | B27, [Pilot](../pilot-pripravljenost.md) |
+| 25. 11. 2026 | Zaprt pilot samo s polnoletnimi kandidati za maturo | B25 |
+| 25. 11. 2026 | Enoten sistem matematičnega preverjanja (statusi, SymPy, Lean) | [Preverjanje](../preverjanje.md), [Lean](../lean.md) |
+| 24. 11. 2026 | Ena nit za kalkulator; od 25. 11. združitev kalkulatorja samo na kartici j | CLAUDE.md |
+| 24. 11. 2026 | Prevodi samo v 6 živih jezikih | CLAUDE.md |
+| 19. 11. 2026 | PR z novim modulom pove, kaj nadomesti; mesečni zemljevid kode | [Pregled](../pregled.md), B12 |
+| 6. 11. 2026 | CI ob vsakem PR, zelen CI je prvi prehod pregleda | [Pregled](../pregled.md) |
+| 4. 11. 2026 | Majhen popravek: avtomatski prehod in en pregledovalec | [Pregled](../pregled.md) §1 |
+| 30. 10. 2026 | Besedila v aplikaciji brez nerodnih izrazov | [Besedila](../besedila.md) |
+| 29. 10. 2026 | Vsaka sprememba trikrat pregledana | [Pregled](../pregled.md) |
+| 29. 10. 2026 | Kakovost pred porabo žetonov; lekcije samo Opus ali Fable | [Token rules](../token-rules.md) |
+| 29. 10. 2026 | Aplikacija se imenuje Evklid (ime v `brand.json`) | CLAUDE.md |
+
+## Kako dodam odločitev
+
+1. V Obsidianu ustvari stran iz predloge **Odločitev** (v `wiki/zapiski/`).
+2. Ko je odločitev dokončna, naj jo nit vpiše v to tabelo s PR (vrstica na vrh) in, če je stalno pravilo, v
+   [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).

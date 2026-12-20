@@ -1,0 +1,43 @@
+# Pot spremembe: od ideje do evklid.app
+
+Vsaka sprememba gre po isti poti. Nazaj na [Domov](Domov.md). Podrobnosti: [Koordinacija](../koordinacija.md) in
+[Pregled](../pregled.md).
+
+```mermaid
+flowchart TD
+  A["Ideja ali naročilo j"] --> B{"Lastnik področja?"}
+  B -->|da| C["Lastniška nit ali zapis v register"]
+  B -->|ne| D["Nova nit"]
+  C --> E["Svoja veja claude/…"]
+  D --> E
+  E --> F["PR: kaj, zakaj, kako preizkušeno"]
+  F --> G["Prehod 1: zelen CI"]
+  G --> H["Prehoda 2 in 3: neodvisna pregledovalca"]
+  H --> I{"Kartica j: združi?"}
+  I -->|da| J["Združitev v main"]
+  I -->|ne| E
+  J --> K["Objava na Render ponoči 3–5 h"]
+  K --> L["Preverjanje v živo na evklid.app"]
+```
+
+## Koraki
+
+1. **Kdo dela.** Najprej preveri, ali področje že ima lastnika (razdelek 3 v [Koordinaciji](../koordinacija.md)).
+   Kalkulator, UI/UX, Zvezek, skener in inštruktor imajo vsak svojo nit. Najdbo za tuje področje zapiši v register
+   ali lastniku, ne popravljaj sam.
+2. **Veja.** Vsaka sprememba ima svojo vejo in majhen PR. Pred začetkom sveža različica `main`.
+3. **PR.** Opis pove, kaj se spremeni, zakaj in kako je preizkušeno. Nov modul pove, kaj nadomesti. Popravek ima
+   regresijski test (z oznako, npr. `AUDIT-123`).
+4. **Prehod 1: CI.** Testi (8 delov), klik čez vso aplikacijo na računalniku in telefonu (`preveri`), iskanje hroščev,
+   tipi, lekcije. Vse zeleno; ponovni poskus testa ni »čisto zeleno«.
+5. **Prehoda 2 in 3.** Dva ločena pregledovalca (agenta), ki nista pisala spremembe. Majhen popravek (do ~50 vrstic,
+   nič o denarju, računih, osebnih podatkih, pozivu ali vsebini): en pregledovalec.
+6. **Kartica j.** Združitev potrdi j na kartici. Izjema: čista pospešitev brez spremembe vedenja (pravilo B1a).
+7. **Objava.** Od 10. 12. 2026 se `main` objavi ponoči med 3. in 5. uro; nujni popravki (`[nujno]`) takoj. Vrnitev na
+   prejšnjo različico je en klik ([Posodobitve](../posodobitve.md)).
+8. **Preverjeno v živo.** Zelen CI ni dokaz za produkcijo; pri resnih napakah (P1) je potreben preizkus na evklid.app.
+
+## Ko je naloga res končana
+
+PR in commit z opisom, dokaz delovanja (meritev, posnetek, izpis ukaza), testi, pregledi, zapisane znane omejitve in
+stanje objave (združeno, objavljeno, preverjeno v živo). Vir: razdelek 8 [Koordinacije](../koordinacija.md).

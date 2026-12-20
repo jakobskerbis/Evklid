@@ -1,0 +1,51 @@
+# Recepti: ukazi za pogosta opravila
+
+Ukazi se poženejo v mapi Evklida (ukazna vrstica). Večino jih poganja Claude; j jih ne potrebuje. Nazaj na
+[Domov](Domov.md).
+
+## Zagon
+
+| Kaj | Ukaz |
+|---|---|
+| zagon brez ukazne vrstice (Windows) | dvakrat klikni `zagon-windows.bat` |
+| posodobi na najnovejšo različico | dvakrat klikni `posodobi-windows.bat` |
+| razvojni zagon brez ključa API | `npm run dev` (preizkusni način) |
+| navaden zagon | `npm start` → http://localhost:3000 |
+
+Nastavitve okolja: [README](https://github.com/jakobskerbis/Evklid/blob/main/README.md#nastavitve-okolja) in
+[Nastavitve in stikala](samodejno/stikala.md).
+
+## Testi in preverjanje
+
+| Kaj | Ukaz |
+|---|---|
+| en test | `node --test test/<področje>/<ime>.test.js` |
+| vsi testi (dolgo; navadno samo v CI) | `npm test` |
+| klik čez vso aplikacijo | `node scripts/preveri-aplikacijo.cjs` |
+| iskanje hroščev (podvojeni ključi) | `node scripts/preverjanje/najdi-hrosce.mjs` |
+| stanje CI za commit | `gh api repos/jakobskerbis/evklid/commits/<sha>/check-runs` ([Pregled](../pregled.md)) |
+
+## Lekcije
+
+| Kaj | Ukaz |
+|---|---|
+| preveri lekcije (tudi preračuna številske korake) | `node scripts/vsebina/check-lesson.js -q <datoteke>` |
+| navodila za pisca, pregledovalca, bralca | `node scripts/vsebina/lesson-brief.js [--review\|--read] <id>` |
+| tema lekcije brez branja velikih datotek | `node scripts/vsebina/lesson-topic.js <id>` |
+
+## Datoteke in koda
+
+| Kaj | Ukaz |
+|---|---|
+| premakni datoteko (popravi vse poti) | `node scripts/premakni.mjs <od> <do>` |
+| preimenuj aplikacijo | `node scripts/preimenuj.js <Ime>` |
+| zemljevid kode (vsak 1. v mesecu) | `node scripts/zemljevid-kode.mjs` |
+| osveži samodejne strani wikija | `node scripts/wiki.mjs` |
+
+## Wiki
+
+- Nova ročna stran gre v `docs/wiki/`, povezave v obliki `[besedilo](pot.md)`, z relativno potjo (delujejo v
+  Obsidianu in na GitHubu). Test `test/skripte/wiki.test.js` preveri, da vse povezave wikija vodijo na obstoječe
+  datoteke.
+- Samodejne strani (`docs/wiki/samodejno/`) se ne urejajo ročno: osveži jih `node scripts/wiki.mjs`, najbolje ob
+  mesečnem zemljevidu kode.
