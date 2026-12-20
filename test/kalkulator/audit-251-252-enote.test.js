@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { analyze, previewTex } from "../../public/graph/scisolve.js";
-import { evaluate } from "../../public/graph/scicore.js";
+import { evaluate, convert } from "../../public/graph/scicore.js";
 import { analyzeLive } from "../../public/graph/sci-vnos.js";
 import { tipkanaPretvorba, parseUnit, knownUnit, token } from "../../public/graph/enote.js";
 
@@ -46,6 +46,9 @@ test("AUDIT-251: podedovane lastnosti objekta niso enote in ne vržejo izjeme", 
     assert.doesNotThrow(() => analyzeLive(s, {}), s);
     assert.doesNotThrow(() => previewTex(s, {}), s);
   }
+  // pretvornik količin (scicore convert): le lastni ključi
+  assert.ok(Number.isNaN(convert(5, "temperature", "constructor", "toString")));
+  assert.equal(convert(20, "temperature", "°C", "K"), 293.15);
   // po neveljavnem vnosu kalkulator normalno računa naprej
   assert.deepEqual(v(analyze("72 km/h → m/s", {})), { v: 20, u: "m/s" });
 });
@@ -116,7 +119,7 @@ test("AUDIT-251/252: obvezne regresije (vejica in pika, negativno, znanstveni za
   assert.deepEqual(R("2 Hz → 1/s"), { v: 2, u: "1/s" });
   assert.deepEqual(R(".5 m → cm"), { v: 50, u: "cm" });
   assert.deepEqual(R(".5 m → cm", { comma: false }), { v: 50, u: "cm" });
-  assert.deepEqual(analyze(",5 m → cm", {}).error, NAVODILO); // vejica na začetku ni število (kot ,5 + 1): navodilo
+  assert.notDeepEqual(analyze(",5 m → cm", {}).error, NAVODILO); // vejica na začetku ni število (kot ,5 + 1): ne navodilo za enote
   assert.equal(analyze("5 km → kg", {}).error.code, "unitConvert");
   assert.equal(analyze("1 Hz → m", {}).error.code, "unitConvert");
   assert.deepEqual(R(`72 ${token("km/h")} → m/s`), { v: 20, u: "m/s" });
@@ -140,6 +143,8 @@ const PAGE = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="
 <script type="module">
 import { createScientific } from "/graph/sci.js";
 localStorage.clear();
+// enota Ans iz shrambe (starejša ali ponarejena): »constructor« ni enota, Ans ostane število (AUDIT-251)
+if (location.search.includes("ans")) localStorage.setItem("t-sci", JSON.stringify({ ans: 5, ansUnit: "constructor" }));
 window.sci = createScientific(document.getElementById("s"), { t: (k) => k, icon: () => "", locale: () => "sl", storageKey: () => "t-sci", toast() {}, canSteps: () => false });
 window.ready = true;
 </script>`;
@@ -183,6 +188,12 @@ test("AUDIT-251/252: v kalkulatorju neveljavna enota da navodilo, nato veljaven 
   assert.match(r[0], /20.*m\/s/);
   assert.match(r[1], /1.*1\/s|1.*\\frac\{1\}\{\s*\\mathrm\{s\}|s\^\{-1\}/, r[1]);
   assert.match(r[2], /1.*Hz/);
-  assert.deepEqual(napake, []);
   assert.deepEqual(zahteve.filter((u) => !/\/vendor\/katex\/fonts\//.test(u)), []);
+  // shramba z neveljavno enoto Ans: Ans je 5 brez enote, brez izjeme
+  await page.goto(`http://127.0.0.1:${server.address().port}/stran.html?ans`);
+  await page.waitForFunction(() => window.ready);
+  await vnesi("Ans*2");
+  const a = await page.$$eval(".sc-h-row .sc-h-res annotation", (l) => l.map((x) => x.textContent));
+  assert.match(a.at(-1), /^= ?10$/, JSON.stringify(a));
+  assert.deepEqual(napake, []);
 });

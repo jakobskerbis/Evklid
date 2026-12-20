@@ -257,5 +257,5 @@ export function tipkanaPretvorba(text) {
   // z enoto (72 → m/s, 5 m + 3 m → cm): navodilo namesto »Ne poznam »→««. Z žetonom iz menija (72 ⟦km/h⟧ →) ostane
   // dosedanje sporočilo »izberi enoto, v katero pretvarjaš«.
   if (s.includes(OPEN)) return null;
-  return /^\s*[-−+(]?\s*[.,]?\d/.test(l) && rm ? { hint: true } : null;
+  return /^\s*[-−+(]?\s*\.?\d/.test(l) && rm ? { hint: true } : null;
 }

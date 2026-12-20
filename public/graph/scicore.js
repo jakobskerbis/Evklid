@@ -991,7 +991,7 @@ const fromKelvin = { "°C": (v) => v - 273.15, K: (v) => v, "°F": (v) => ((v - 
 export function convert(value, quantity, from, to) {
   const q = QUANTITIES.find((x) => x.id === quantity);
   if (!q || !Number.isFinite(value)) return NaN;
-  if (quantity === "temperature") return toKelvin[from] && fromKelvin[to] ? fromKelvin[to](toKelvin[from](value)) : NaN;
+  if (quantity === "temperature") return Object.hasOwn(toKelvin, from) && Object.hasOwn(fromKelvin, to) ? fromKelvin[to](toKelvin[from](value)) : NaN;
   const a = q.units.find((u) => u[0] === from);
   const b = q.units.find((u) => u[0] === to);
   if (!a || !b) return NaN;
