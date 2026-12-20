@@ -34,7 +34,7 @@ function datoteke(dir, ujema, { brez = [] } = {}) {
 
 // Povezava, ki deluje v Obsidianu in na GitHubu: relativna pot, presledki kot %20.
 const povezava = (od, cilj) => path.posix.relative(path.posix.dirname(od), cilj).split("/").map(encodeURIComponent).join("/");
-const celica = (s) => String(s).replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+const celica = (s) => String(s).replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 const skrajsaj = (s, n = 160) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + " …" : s);
 
 // Naslov (prvi # ) in prvi odstavek besedila dokumenta, brez oblikovanja Markdown.
@@ -259,7 +259,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const cilj = path.join(ROOT, IZHOD, ime);
     // Stran, ki se je spremenil samo datum, ostane nespremenjena (manj šuma v git).
     const brezDatuma = (t) => t.replace(/\(\d{4}-\d{2}-\d{2}\)/, "");
-    const prej = fs.existsSync(cilj) ? fs.readFileSync(cilj, "utf8") : null;
+    let prej = null;
+    try { prej = fs.readFileSync(cilj, "utf8"); } catch { /* stran še ne obstaja */ }
     const enako = prej !== null && brezDatuma(prej) === brezDatuma(vsebina);
     if (!samoIzpis && !enako) fs.writeFileSync(cilj, vsebina);
     console.log(`${IZHOD}/${ime}: ${vsebina.split("\n").length} vrstic${enako ? " (brez sprememb)" : ""}`);
