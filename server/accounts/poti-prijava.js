@@ -3,6 +3,7 @@ import { isLocalRequest } from "../pilot/feedback.js";
 import { hashPassword, verifyPassword, needsRehash, rehashPassword, fakeVerify, unusablePasswordHash, randomToken, sha256, readCookie, setSessionCookie, clearSessionCookie } from "./auth.js";
 import { audit, detachAudit } from "../varnost/dnevnik-dostopov.js";
 import { adultParent } from "../pilot/pilot-naloge.js";
+import { clanstvoZacetek } from "../pilot/pilot-clanstvo.js";
 import { isoIn, TRIAL_DAYS, PRIVACY_VERSION } from "./plans.js";
 import { pilotEndMs, pilotLastDay } from "./pilot-meja.js";
 import { resetEmail, parentInviteEmail } from "./email.js";
@@ -458,6 +459,7 @@ export function namestiPrijavo(app, ctx) {
     const claimed = inTx(() => {
       if (!claimInvite(db, p.pilot_invite_hash, parentId)) return false;
       db.prepare("UPDATE parents SET pilot_invite_at = datetime('now'), pilot_at = COALESCE(pilot_at, datetime('now')) WHERE id = ?").run(parentId);
+      clanstvoZacetek(db, parentId); // AUDIT-250
       return true;
     });
     if (!claimed) return drop("pilot_invite_taken");

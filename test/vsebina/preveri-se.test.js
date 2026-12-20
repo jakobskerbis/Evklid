@@ -540,3 +540,27 @@ test("AUDIT-214/227: pričakovani odgovor vsakega vprašanja z vpisom števila v
   assert.ok(n > 1000, `vnosov ${n}`);
   assert.deepEqual(bad, []);
 });
+
+test("zaokroženi podatki: razpon »od … do« sprejme vsak združljiv odgovor (j 20. 12. 2026, SEM-116, SEM-117)", () => {
+  const c = parseAnswerLine("3,78 | 3,73 do 3,83");
+  assert.deepEqual([c.answer, c.value, c.range], ["3,78", 3.78, [3.73, 3.83]]);
+  assert.ok(Math.abs(c.tol - 0.005) < 1e-12);
+  const q = "V razredu 4.a je 25 dijakov s povprečno oceno 3,4, v razredu 4.b pa 23 dijakov s povprečno oceno 4,2. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.";
+  for (const v of ["3,78", "3,75", "3,81", "3,73", "3,83", "3.7333"]) assert.equal(checkNumber({ ...c, q, wrong: [] }, v).ok, true, v);
+  for (const v of ["3,72", "3,85", "3,7", "4"]) assert.equal(checkNumber({ ...c, q, wrong: [] }, v).ok, false, v);
+  const p = parseAnswerLine("9,4 cm^2 | 9,1 do 9,8 cm^2");
+  assert.deepEqual([p.value, p.unit, p.range], [9.4, "cm^2", [9.1, 9.8]]);
+  assert.equal(checkNumber({ ...p, q: "Ploščina pravokotnika?", wrong: [] }, "9,6").ok, true);
+  assert.equal(checkNumber({ ...p, q: "Ploščina pravokotnika?", wrong: [] }, "9,9").ok, false);
+  // razpon mora vsebovati vrednost, meji sta števili v isti enoti
+  assert.equal(parseAnswerLine("3,78 | 3,80 do 3,83"), null);
+  assert.equal(parseAnswerLine("3,78 | 3,73 do 3,83 m"), null);
+  assert.equal(parseAnswerLine("3,78 | a do b"), null);
+  // pri razponu velja samo razpon (ne še toleranca vrednosti); prava vrednost v napačnem zapisu dobi opombo
+  assert.equal(checkNumber({ ...parseAnswerLine("3,8 | 3,78 do 3,83"), q, wrong: [] }, "3,75").ok, false);
+  const pct = parseAnswerLine("35 % | 33 do 37 %");
+  assert.equal(checkNumber({ ...pct, q: "Koliko odstotkov?", wrong: [] }, "0,34").remark, "percent");
+  assert.equal(checkNumber({ ...pct, q: "Koliko odstotkov?", wrong: [] }, "34").ok, true);
+  // brez razpona ostane prejšnje vedenje
+  assert.equal(checkNumber({ ...parseAnswerLine("3,78"), q, wrong: [] }, "3,75").ok, false);
+});
