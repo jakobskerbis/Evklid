@@ -40,6 +40,12 @@ test("AUDIT-251: podedovane lastnosti objekta niso enote in ne vržejo izjeme", 
       assert.deepEqual(analyze(s, {}).error, { code: "unitUnknown", info: { u } }, s);
     }
   }
+  // primeri iz drugega pregleda ChatGPT (19. 12.)
+  for (const s of ["2 constructor → m", "2 m → constructor", "2 toString → m", "2 m → toString", "2 valueOf → m", "2 m → hasOwnProperty"]) {
+    for (const f of [analyze, evaluate]) assert.deepEqual(f(s, {}).error, NAVODILO, s);
+    assert.doesNotThrow(() => analyzeLive(s, {}), s);
+    assert.doesNotThrow(() => previewTex(s, {}), s);
+  }
   // po neveljavnem vnosu kalkulator normalno računa naprej
   assert.deepEqual(v(analyze("72 km/h → m/s", {})), { v: 20, u: "m/s" });
 });
@@ -107,6 +113,10 @@ test("AUDIT-251/252: obvezne regresije (vejica in pika, negativno, znanstveni za
   assert.deepEqual(R("-3 m → cm"), { v: -300, u: "cm" });
   assert.deepEqual(R("3·10^8 m/s → km/h"), { v: 1.08e9, u: "km/h" });
   assert.deepEqual(R("2E-3 kg → g"), { v: 2, u: "g" });
+  assert.deepEqual(R("2 Hz → 1/s"), { v: 2, u: "1/s" });
+  assert.deepEqual(R(".5 m → cm"), { v: 50, u: "cm" });
+  assert.deepEqual(R(".5 m → cm", { comma: false }), { v: 50, u: "cm" });
+  assert.deepEqual(analyze(",5 m → cm", {}).error, NAVODILO); // vejica na začetku ni število (kot ,5 + 1): navodilo
   assert.equal(analyze("5 km → kg", {}).error.code, "unitConvert");
   assert.equal(analyze("1 Hz → m", {}).error.code, "unitConvert");
   assert.deepEqual(R(`72 ${token("km/h")} → m/s`), { v: 20, u: "m/s" });
