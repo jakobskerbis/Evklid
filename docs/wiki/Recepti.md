@@ -31,7 +31,7 @@ Nastavitve okolja: [README](https://github.com/jakobskerbis/Evklid/blob/main/REA
 | vsi testi (dolgo; navadno samo v CI) | `npm test` |
 | klik čez vso aplikacijo | `node scripts/preveri-aplikacijo.cjs` |
 | iskanje hroščev (podvojeni ključi) | `node scripts/preverjanje/najdi-hrosce.mjs` |
-| testi z navideznim datumom (vsako noč v CI: konec februarja, silvestrovo, novo leto, premik ure) | `node scripts/preverjanje/navidezni-datumi.mjs`; ročno: Actions → Nočni datumi → Run workflow |
+| testi brez brskalnika z navideznim datumom (vsako noč v CI: konec februarja, silvestrovo, novo leto, premik ure) | `node scripts/preverjanje/navidezni-datumi.mjs`; ročno: Actions → Nočni datumi → Run workflow |
 | stanje CI za PR ali commit (loči padec od preklica, pokaže nestabilne teste) | `node scripts/ci-stanje.mjs <PR \| SHA>` ([Pregled](../pregled.md)) |
 
 ## Lekcije

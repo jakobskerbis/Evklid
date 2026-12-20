@@ -1,6 +1,7 @@
 // scripts/preverjanje/navidezni-datumi.mjs: kritični trenutki za nočni preizkus z navideznim datumom.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { navidezniDatumi } from "../../scripts/preverjanje/navidezni-datumi.mjs";
 
 const po = (seznam) => Object.fromEntries(seznam.map((x) => [x.ime, x.cas]));
@@ -49,4 +50,14 @@ test("vsi časi so v obliki za libfaketime in različni", () => {
   const d = navidezniDatumi(new Date("2026-06-01T00:00:00Z"));
   for (const x of d) assert.match(x.cas, /^\d{4}-\d\d-\d\d \d\d:\d\d:00$/);
   assert.equal(new Set(d.map((x) => x.cas)).size, d.length);
+});
+
+test("navidezni datumi: deli zajamejo vsak test brez brskalnika natanko enkrat, brez izpuščenih", async () => {
+  const { datotekeDela, IZPUSTI } = await import("../../scripts/preverjanje/navidezni-datumi.mjs");
+  const vse = ["test/a.test.js", "test/b.test.js", "test/c.test.js", "test/brskalnik.test.js", Object.keys(IZPUSTI)[0]];
+  const brskalnik = (f) => f.includes("brskalnik");
+  const d1 = datotekeDela(1, 2, vse, brskalnik), d2 = datotekeDela(2, 2, vse, brskalnik);
+  assert.deepEqual([...d1, ...d2].sort(), ["test/a.test.js", "test/b.test.js", "test/c.test.js"]);
+  assert.throws(() => datotekeDela(3, 2, vse, brskalnik));
+  for (const f of Object.keys(IZPUSTI)) assert.ok(fs.existsSync(f), `izpuščena datoteka ${f} ne obstaja več`);
 });

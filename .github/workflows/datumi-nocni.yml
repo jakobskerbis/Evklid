@@ -1,10 +1,11 @@
-# Nočni preizkus z navideznimi datumi (j, 20. 12. 2026: »Da, pred 31. decembrom«). Ves npm test teče še z
-# libfaketime ob trenutkih, ko pridejo na dan napake z datumi: zadnji dan februarja, silvestrovo 23.30, 1. 1. 0.30
-# (v Ljubljani novo leto, v UTC še staro) in noči premika ure (scripts/preverjanje/navidezni-datumi.mjs).
+# Nočni preizkus z navideznimi datumi (j, 20. 12. 2026: »Da, pred 31. decembrom«). Testi brez brskalnika (okoli 630
+# datotek: strežnik, baza, pravila) tečejo še z libfaketime ob trenutkih, ko pridejo na dan napake z datumi: zadnji dan
+# februarja, silvestrovo 23.30, 1. 1. 0.30 (v Ljubljani novo leto, v UTC še staro) in noči premika ure
+# (scripts/preverjanje/navidezni-datumi.mjs; tam tudi, zakaj ne brskalniški testi in katere datoteke so izpuščene).
 # Razlog: rdeč main 27. 11. (#1204) in 30. 11. (#1236) zaradi testov, ki padejo samo na določen dan, 32 PR-jev z datumi.
-# libfaketime premakne uro za Node, SQLite (datetime('now')) in brskalnike (oboje preveri varovalka pred testi). Zamik od
-# prave ure je stalen (FAKETIME="+<sekunde>"), zato imajo vsi procesi (test, strežnik, brskalnik) isto uro, ki teče naprej;
-# monotona ura ostane prava, zato časovniki delajo kot sicer.
+# libfaketime premakne uro za Node in SQLite (datetime('now'); oboje preveri varovalka pred testi). Zamik od prave ure je
+# stalen (FAKETIME="+<sekunde>"), zato imajo vsi procesi (test, strežnik) isto uro, ki teče naprej; monotona ura ostane
+# prava, zato časovniki delajo kot sicer.
 # Padel test se najprej ponovi z istim navideznim datumom, ena datoteka za drugo (padci ob polnem CPU so bili nestabilni,
 # ne datumski). Datoteke, ki padejo še vedno, tečejo še s pravo uro: kar s pravo uro uspe → NAPAKA ZARADI DATUMA
 # (posel rdeč, vrstica v povzetku); kar pade tudi s pravo uro, ni datumsko (to ujame testi.yml), samo opozorilo.
@@ -39,9 +40,8 @@ env:
   ANTHROPIC_API_KEY: ""
   STRIPE_SECRET_KEY: ""
   RESEND_API_KEY: ""
-  PLAYWRIGHT_VERSION: "1.63.0"
   TEST_ZASTAVICE: "--test-timeout=600000 --test-force-exit"
-  DELOV: "4"
+  DELOV: "2"
 jobs:
   datumi:
     runs-on: ubuntu-24.04
@@ -66,16 +66,16 @@ jobs:
           node scripts/preverjanje/navidezni-datumi.mjs >> "$GITHUB_STEP_SUMMARY"
 
   testi:
-    name: ${{ matrix.datum.ime }} (${{ matrix.del }}/4)
+    name: ${{ matrix.datum.ime }} (${{ matrix.del }}/2)
     needs: datumi
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 10
       matrix:
         datum: ${{ fromJSON(needs.datumi.outputs.matrika) }}
-        del: [1, 2, 3, 4]
+        del: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5
@@ -88,17 +88,9 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
         timeout-minutes: 10
-      - name: Playwright (Chromium in WebKit)
-        timeout-minutes: 5
-        run: npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        timeout-minutes: 5
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
-      # Brskalniki in libfaketime, 3 poskusi po 13 min (apt se včasih zatakne na ogledalu; testi.yml ima podrobnejšo razlago).
-      - name: Namestitev brskalnikov in libfaketime
-        timeout-minutes: 42
+      # libfaketime, 3 poskusi po 5 min (apt se včasih zatakne na ogledalu; testi.yml ima podrobnejšo razlago).
+      - name: Namestitev libfaketime
+        timeout-minutes: 20
         run: |
           sudo tee /etc/apt/apt.conf.d/99ci >/dev/null <<'APT'
           Acquire::Retries "3";
@@ -106,8 +98,8 @@ jobs:
           Acquire::https::Timeout "30";
           APT
           for poskus in 1 2 3; do
-            if timeout -k 10 13m npx playwright install --with-deps chromium webkit \
-              && sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime; then
+            if sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime \
+              || { sudo timeout -k 10 3m apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 5m apt-get install -y -q libfaketime; }; then
               exit 0
             fi
             echo "::warning::Namestitev: poskus $poskus ni uspel ali je potekel"
@@ -115,7 +107,6 @@ jobs:
             sleep 2
             sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock
             sudo DEBIAN_FRONTEND=noninteractive timeout 3m dpkg --configure -a --force-confdef --force-confold || true
-            sudo DEBIAN_FRONTEND=noninteractive timeout 3m apt-get -f install -y || true
             sleep 5
           done
           echo "::error::Namestitev ni uspela v 3 poskusih"
@@ -141,13 +132,12 @@ jobs:
           # ne samo leto (silvestrovo je v istem letu kot nočni zagon decembra).
           dan=$(navidezno node -e 'process.stdout.write(new Date().toISOString().slice(0, 10))')
           [ "$dan" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela (Node kaže $dan, pričakovano ${CAS:0:10})"; exit 1; }
-          # Tudi brskalnika (Chromium, WebKit) morata videti navidezni čas, sicer bi bil del testov brez preizkusa.
-          for b in chromium webkit; do
-            db=$(navidezno node -e 'require("playwright")[process.argv[1]].launch().then(async (b) => { const p = await b.newPage(); process.stdout.write(await p.evaluate(() => new Date().toISOString().slice(0, 10))); await b.close(); })' "$b")
-            [ "$db" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela v brskalniku $b (kaže »$db«, pričakovano ${CAS:0:10})"; exit 1; }
-          done
-          echo "Navidezni čas: $(navidezno date -u '+%F %T') UTC ($IME), Node, Chromium in WebKit ga vidijo"
-          datoteke=$(node scripts/razdeli-teste.mjs "$DEL" "$DELOV") || exit 1
+          # SQLite (datetime('now')) mora videti isti navidezni dan kot Node.
+          ds=$(navidezno node -e 'const { DatabaseSync } = require("node:sqlite"); process.stdout.write(new DatabaseSync(":memory:").prepare("SELECT date(\x27now\x27) AS d").get().d)')
+          [ "$ds" = "${CAS:0:10}" ] || { echo "::error::Navidezna ura ne dela v SQLite (kaže »$ds«, pričakovano ${CAS:0:10})"; exit 1; }
+          echo "Navidezni čas: $(navidezno date -u '+%F %T') UTC ($IME), Node in SQLite ga vidita"
+          # Samo testi brez brskalnika (glej scripts/preverjanje/navidezni-datumi.mjs, IZPUSTI in razlog).
+          datoteke=$(node scripts/preverjanje/navidezni-datumi.mjs --datoteke "$DEL" "$DELOV") || exit 1
           [ -n "$datoteke" ] || { echo "::error::Del $DEL/$DELOV je prazen"; exit 1; }
           echo "Del $DEL/$DELOV: $(echo $datoteke | wc -w) datotek"
           navidezno nt $datoteke 2>&1 | tee test.log

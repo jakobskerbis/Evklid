@@ -93,8 +93,8 @@ Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumo
 
 - **Tedenski pregled izboljšav** (vsak ponedeljek zjutraj): Claude pregleda delo tedna (niti, PR, zapiske) in
   predlaga največ 3 izboljšave delovnega toka (spretnost, orodje, povezava). Vsako potrdi j na kartici.
-- **Nočni preizkus z navideznimi datumi** (vsako noč ob 23.47 UTC): ves `npm test` na koncu februarja, na silvestrovo,
-  ob novem letu in ob premiku ure. Rdeč je samo ob pravi napaki zaradi datuma ([Recepti](Recepti.md)).
+- **Nočni preizkus z navideznimi datumi** (vsako noč ob 23.47 UTC): vsi testi brez brskalnika (strežnik, baza,
+  pravila) na koncu februarja, na silvestrovo, ob novem letu in ob premiku ure. Rdeč je samo ob pravi napaki zaradi datuma ([Recepti](Recepti.md)).
 - **Nočna matrika** (vsako noč): kalkulator v treh brskalnikih, vse lekcije, klik skozi aplikacijo.
 - **Stanje CI** (na zahtevo): `node scripts/ci-stanje.mjs <PR>` loči padec od preklica in pokaže nestabilne teste.
 - **Wiki na telefonu** (vsako uro): repozitorij `evklid-wiki` prevzame mapo `docs/` iz Evklida ([Obsidian](Obsidian.md)).

@@ -4,8 +4,30 @@
 // tik pred polnočjo, prva ura novega leta in noči premika ure (oktobra oba prehoda ponovljene ure). Časi so v UTC (tako teče CI in Render), izbrani
 // po uri v Ljubljani (Evklid šteje »danes« po Ljubljani), vsakič naslednji tak trenutek od danes naprej.
 //
+// Teče del testov brez brskalnika (strežnik, baza, pravila): Chromium pod libfaketime v CI dela prepočasi in pade zaradi
+// časovnih omejitev, ne zaradi datuma (prvi zagon 20. 12. 2026: test atlasa 240 s, tipkovnice …). Brskalnik bi potreboval
+// Playwrightovo uro (page.clock) v vsakem testu; to je naslednji korak.
+//
 // Zagon: node scripts/preverjanje/navidezni-datumi.mjs [--matrika]   (--matrika: JSON za strategy.matrix v GitHub Actions)
+//        node scripts/preverjanje/navidezni-datumi.mjs --datoteke <del> <delov>   (testne datoteke enega dela)
 import { pathToFileURL } from "node:url";
+import { vseDatoteke, zBrskalnikom } from "../razdeli-teste.mjs";
+
+// Datoteke, ki jih navidezna ura ne more pošteno preizkusiti. Node bere čas datotek (mtime) s klicem statx mimo
+// libfaketime, Date.now() pa je navidezen: sveža datoteka je tako videti stara mesece in testi obnove padejo, čeprav
+// v pravem teku (oba časa prava) napake ni.
+export const IZPUSTI = {
+  "test/varnost/kopije.test.js": "čas datoteke (mtime) proti Date.now()",
+  "test/varnost/obnova-trajnost.test.js": "čas datoteke (mtime) proti Date.now()",
+  "test/varnost/obnova-izbris.test.js": "čas datoteke (mtime) proti Date.now()",
+  "test/varnost/obnova-prekinitev.test.js": "čas datoteke (mtime) proti Date.now()",
+};
+
+// Datoteke dela `del` (1..delov): testi brez brskalnika in brez IZPUSTI, razdeljeni po vrsti (vsaka v natanko enem delu).
+export function datotekeDela(del, delov, vse = vseDatoteke(), brskalnik = zBrskalnikom) {
+  if (!(Number.isInteger(del) && Number.isInteger(delov) && del >= 1 && del <= delov)) throw new Error(`Neveljaven del ${del}/${delov}`);
+  return vse.filter((f) => !brskalnik(f) && !(f in IZPUSTI)).filter((_, i) => i % delov === del - 1);
+}
 
 const p2 = (n) => String(n).padStart(2, "0");
 const zapis = (d) => `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:00`;
@@ -40,6 +62,11 @@ export function navidezniDatumi(zdaj = new Date()) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+  const i = process.argv.indexOf("--datoteke");
+  if (i > 0) {
+    console.log(datotekeDela(Number(process.argv[i + 1]), Number(process.argv[i + 2])).join(" "));
+    process.exit(0);
+  }
   const d = navidezniDatumi();
   console.log(process.argv.includes("--matrika") ? JSON.stringify(d) : d.map((x) => `${x.cas} UTC  ${x.ime}`).join("\n"));
 }
