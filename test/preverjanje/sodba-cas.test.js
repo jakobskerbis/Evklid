@@ -6,7 +6,7 @@ import { casAvailable, casStop, casCheck, casIzpadi } from "../../server/cas.js"
 import { presolve, looksLikeTask } from "../../server/live-check.js";
 import { stepVerdict } from "../../server/sodba-koraka.js";
 import { vSympy, deliTrditev, razdeliSporocilo, prepoznajNalogo } from "../../server/preverjanje/naloga.js";
-import { sodbaCas, sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV, _oblika } from "../../server/preverjanje/sodba-cas.js";
+import { sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV, _oblika } from "../../server/preverjanje/sodba-cas.js";
 import { generiraj } from "../../scripts/meritve/generiraj-sodbe.mjs";
 import { nabori, izmeriCas, povzemiCas } from "../../scripts/meritve/pokritost-sodbe.mjs";
 
