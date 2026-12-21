@@ -5067,7 +5067,7 @@
   "oz.pregledalAi": "MI által átnézve",
   "oz.pregledalAiTip": "A tartalmat MI-modellek nézték át. Nincs benne olyan számítás, amelyet a program maga újra tudna számolni.",
   "oz.strojno": "Részben ellenőrizve",
-  "oz.strojnoTip": "A program maga újraszámolta a számításokat és azonosságokat ({n} ellenőrzött lépés), és nem talált hibát. A többit nem tudja ellenőrizni, ezért csak részben ellenőrzött. A tartalmat MI nézte át.",
+  "oz.strojnoTip": "A program maga újraszámolta a számításokat és azonosságokat ({n} ellenőrzött lépés), és nem talált hibát. A többit nem tudja ellenőrizni, ezért csak részben van ellenőrizve. A tartalmat MI nézte át.",
   "oz.strokovno": "Szakmailag lektorálva",
   "oz.strokovnoTip": "Egy tanár lektorálta a tartalmat (dátum: {datum}).",
   "oz.formalnoTip": "A Lean bizonyítóprogram a lecke néhány állítását bizonyította ({n} bizonyított állítás). Ez nem az egész lecke bizonyítása.",

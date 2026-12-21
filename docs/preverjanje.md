@@ -11,16 +11,16 @@ SymPy: `docs/preverjanje-s-kodo.md`.
 
 ## Štiri stopnje: to vidi učenec (`stopnja()` v `public/preverjanje/statusi.js`)
 
-j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«. Prej je bilo 11 imen v treh sistemih
+j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«. Prej so bili trije sistemi z 10 različnimi imeni
 (sedem statusov, pet v skenerju, dve oznaki lekcij), podobne stvari pa so imele različna imena (»Računsko
 preverjeno«, »Preverjeno«, »Strojno preverjeno«). Zdaj učenec v skenerju in lekcijah vidi samo štiri stopnje in poročila za ljudi uporabljajo
 ista štiri imena. Kako je bilo preverjeno (Lean, točen račun, števila), pove samo razlaga ob oznaki.
 
 | Stopnja | Ključ | Pomen | Statusi spodaj |
 | --- | --- | --- | --- |
-| **Preverjeno** | `preverjeno` | Program je dokazal, da drži (vsa trditev, pri enačbah tudi, da nobena rešitev ne manjka). | `dokazano`, `izracunano` |
+| **Preverjeno** | `preverjeno` | Program je dokazal, da drži (cela trditev, pri enačbah tudi, da nobena rešitev ne manjka). | `dokazano`, `izracunano` |
 | **Delno preverjeno** | `delno` | Preverjen je samo del ali samo s števili; ni dokaz celote. Lekcija, v kateri je program preračunal račune, je vedno največ to. | `delno`, `numericno` |
-| **Ni preverjeno** | `ni_preverjeno` | Program tega ne zna preveriti, motorja se ne strinjata ali preverjanje še teče. | `nepreverjeno`, `v_teku` |
+| **Ni preverjeno** | `ni_preverjeno` | Program tega ne zna preveriti, dva načina preverjanja se ne strinjata ali preverjanje še teče. | `nepreverjeno`, `v_teku` |
 | **Napačno** | `napaka` | Program je pokazal, da ne drži. (Ne »Napaka«: to v aplikaciji pomeni, da je nekaj odpovedalo.) | `napaka` |
 
 Oznake lekcij »Osnutek«, »Pregledal AI« in »Strokovno pregledano« ter »Pregledal AI« v zapiskih niso stopnje
@@ -64,9 +64,10 @@ Pravila:
 - **Potrjeno** (`jePotrjeno`) pomeni `dokazano` ali `izracunano`. Napačna trditev s takim statusom je
   »napačno potrjena«; ta delež mora biti 0.
 
-Skener ima na zaslonu svojih pet statusov (`public/scan/status.js`), ki so od PV-01 samo prevod skupnih:
+Skener ima v kodi svojih pet statusov (`public/scan/status.js`), ki so od PV-01 samo prevod skupnih:
 `izracunano` in `dokazano` → »Preverjeno« (`verified`), `delno` → `partial`, `numericno` → `numeric`,
-`napaka` → `wrong`, `nepreverjeno` in `v_teku` → `unverified`. Besedila na zaslonu se niso spremenila.
+`napaka` → `wrong`, `nepreverjeno` in `v_teku` → `unverified`. Na zaslonu so od 21. 12. 2026 samo štiri imena: `partial` in `numeric`
+sta oba »Delno preverjeno«, razlikuje ju le razlaga.
 
 ## Zapis trditve (`public/preverjanje/trditev.js`)
 
@@ -361,7 +362,7 @@ Ugotovitve:
   z napačno mantiso (`2*10^6` namesto 2,4·10⁶, `1e6` namesto 1,4·10⁶): `decimals_tol` da toleranco pol enote zadnjega
   mesta mantise (5·10⁵). Pri treh od štirih je lokalna točna algebra pravilno rekla »napaka«, a `verifyAiFull` je
   dal prednost SymPy. **Popravljeno:** točen lokalni protiprimer (`verifyAi` vrne `exact: true`) SymPy ne preglasi,
-  skener pokaže »Nepreverjeno«; odvod polinoma `verify.js` preveri točno (ulomki); zapis `1.4e6` se lokalno prebere kot
+  skener pokaže »Ni preverjeno«; odvod polinoma `verify.js` preveri točno (ulomki); zapis `1.4e6` se lokalno prebere kot
   1,4·10⁶ (prej kot 1,4·e·6). **Ostane odprto:** popravek velja le za polinome. Napačen odgovor z velikimi koeficienti
   v nepolinomskem izrazu (npr. `(x+1000000)^2 + sin(x)` ali `e*(x+1000000)^3` za odvod) še dobi »Preverjeno«, ker
   vzroka v `is_zero` (relativna toleranca glede na največji člen) ni popravil. **PV-03:** worker zdaj pove, da je

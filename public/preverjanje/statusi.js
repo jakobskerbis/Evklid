@@ -57,7 +57,7 @@ export function statusOdgovora(statusi = []) {
 }
 
 // Štiri stopnje (j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«). Samo ta štiri imena
-// vidi učenec (skener, lekcije) in samo te stojijo v poročilih za ljudi; sedem statusov zgoraj ostane v kodi in
+// vidi učenec (skener, lekcije) in samo ta so v poročilih za ljudi; sedem statusov zgoraj ostane v kodi in
 // meritvah, ker merilo »napačno potrjene« loči točen dokaz od preizkusa s števili. Meja »preverjeno« je točno
 // jePotrjeno: stopnja ne obljubi več kot status.
 //   preverjeno     Preverjeno       program je dokazal, da drži (dokazano, izracunano)
