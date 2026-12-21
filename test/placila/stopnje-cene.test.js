@@ -1257,8 +1257,8 @@ test("meja po obdobju naročnine, ne po koledarskem mesecu; past_due ne odpre no
     spendAt(1, 0.2);
     assert.ok(Math.abs(spent() - 0.5) < 1e-9, `poraba v obdobju: ${spent()}`);
     // Obnovitev ni uspela: Stripe je premaknil konec obdobja (+1 mesec), a nova meja se ne odpre do plačila.
-    const newEnd = new Date(oldEnd);
-    newEnd.setUTCMonth(newEnd.getUTCMonth() + 1);
+    const newEnd = new Date(oldEnd); // + 1 mesec kot Stripe: 31. 10. → 30. 11., ne 1. 12. (AUDIT-257)
+    newEnd.setUTCDate(Math.min(newEnd.getUTCDate(), new Date(Date.UTC(newEnd.getUTCFullYear(), newEnd.getUTCMonth() + 2, 0)).getUTCDate())), newEnd.setUTCMonth(newEnd.getUTCMonth() + 1);
     db.prepare("UPDATE parents SET sub_status = 'past_due', past_due_since = ?, sub_period_end = ? WHERE id = ?").run(new Date(Date.now() - 1800000).toISOString(), newEnd.toISOString(), pid);
     spendAt(0, 0.1);
     assert.ok(Math.abs(spent() - 0.6) < 1e-9, `past_due: staro okno (${spent()})`);
