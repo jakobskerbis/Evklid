@@ -943,12 +943,19 @@ export function mountBilling(app, ctx) {
   const APPLY_BEFORE_MS = 3 * 86400000;
   const changeOf = (parentId) => db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(parentId) || null;
   // Dan sidra (AUDIT-256): konec obdobja na zadnji dan meseca (28. 2.) ne pove sidra 31.; pove ga začetek plačanega
-  // obdobja (invoice.paid), ki se konča ob tem koncu. Brez zapisa ali sredi meseca: dan konca (undefined).
+  // obdobja (invoice.paid), ki se konča ob tem koncu, brez njega (obnovitev še ni plačana) konec zadnjega plačanega
+  // obdobja mesec prej. Šteje samo čas ob isti uri kot konec: Stripe uro sidra ohrani, začetek preizkusa ali proracije
+  // pa ne (pregled 2). Brez tega ali sredi meseca: dan konca (undefined).
   const sidroNarocnine = (p) => {
     const end = Date.parse(p.sub_period_end);
-    const s0 = Number.isFinite(end) && p.sub_id && paidPeriods?.periodStart ? paidPeriods.periodStart(p.id, p.sub_id, end) : 0;
+    if (!Number.isFinite(end) || !p.sub_id || !paidPeriods?.periodStart) return undefined;
     const d = new Date(end);
-    return s0 && d.getUTCDate() === new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate() ? Math.max(d.getUTCDate(), new Date(s0).getUTCDate()) : undefined;
+    if (d.getUTCDate() !== new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()) return undefined;
+    const ura = (t) => t > 0 && (t - end) % 86400000 === 0;
+    const s0 = paidPeriods.periodStart(p.id, p.sub_id, end);
+    const le = paidPeriods.lastEnd?.(p.id, p.sub_id) || 0;
+    const t = ura(s0) ? s0 : le < end && end - le <= 32 * 86400000 && ura(le) ? le : 0;
+    return t ? Math.max(d.getUTCDate(), new Date(t).getUTCDate()) : undefined;
   };
   // Stopnje profilov računa: najprej profil s sedežem (najstarejši), kot isPremiumChild.
   const levelsOf = (parentId) => childIds(parentId).sort((a, b) => a - b).map((id) => levelOf(id));

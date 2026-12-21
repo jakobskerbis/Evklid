@@ -29,15 +29,13 @@ test("AUDIT-256 (pregled): podaljšanje pri sidru 31. od konca 28. 2. je 31. 3.,
   assert.equal(firstRenewalAfter(feb, "month", min, 30), "2027-03-30T10:00:00.000Z");
 });
 
-test("AUDIT-256 (pregled): prehod stopnje navzgor pri sidru 31. velja ob pravem podaljšanju (31. 3.), da se cena v Stripu zamenja", async (t) => {
+// Prehod stopnje navzgor (OŠ paket, profil SŠ) z navidezno uro 10. 2. 2027: vrne effective_at iz plan_changes.
+// vrstice: zapisane vrstice računov naročnine sub_a [začetek, konec, znesek]; status in konec obdobja kot v Stripu.
+async function prehodCene(t, { end, vrstice, status = "active" }) {
   const NOW = Date.parse("2027-02-10T09:00:00Z");
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const store = openDb(":memory:");
-  const mails = [];
-  const fetchFn = async (url, init = {}) => {
-    if (new URL(url).host === "api.resend.com") mails.push(JSON.parse(init.body));
-    return { ok: true, status: 200, json: async () => ({ id: "x", data: [] }) };
-  };
+  const fetchFn = async () => ({ ok: true, status: 200, json: async () => ({ id: "x", data: [] }) });
   const app = express();
   const api = mountAccounts(app, store, { accounts: true, scheduler: false, stripeKey: "sk_test_x", resendKey: "re_x", fetchFn, log: { error() {} } });
   const db = store.db;
@@ -49,15 +47,29 @@ test("AUDIT-256 (pregled): prehod stopnje navzgor pri sidru 31. velja ob pravem 
   db.prepare("UPDATE parents SET email_verified_at = '2026-01-01T00:00:00Z' WHERE id = ?").run(pid);
   const sid = store.createStudent("Ana", { educational_track: "SREDNJA_SOLA", curriculum_level: "2. letnik VR" }).id;
   db.prepare("UPDATE students SET parent_id = ?, birth_year = ? WHERE id = ?").run(pid, 2010, sid);
-  const end = "2027-02-28T10:00:00.000Z"; // obdobje 31. 1. – 28. 2. (sidro 31.)
-  db.prepare("UPDATE parents SET sub_status = 'active', sub_plan = 'evklid_1_month', sub_seats = 1, sub_period_end = ?, sub_id = 'sub_a', stripe_customer_id = 'cus_a', trial_ends_at = '2020-01-01T00:00:00Z' WHERE id = ?").run(end, pid);
+  db.prepare("UPDATE parents SET sub_status = ?, sub_plan = 'evklid_1_month', sub_seats = 1, sub_period_end = ?, sub_id = 'sub_a', stripe_customer_id = 'cus_a', trial_ends_at = '2020-01-01T00:00:00Z' WHERE id = ?").run(status, end, pid);
   const s = (iso) => Date.parse(iso) / 1000;
-  api.paidPeriods.record(pid, { id: "in_a", subscription: "sub_a", currency: "eur", customer_address: { country: "SI" }, lines: { data: [{ amount: 999, period: { start: s("2027-01-31T10:00:00Z"), end: s(end) } }] } });
+  vrstice.forEach(([a, b, amount], i) => api.paidPeriods.record(pid, { id: `in_${i}`, subscription: "sub_a", currency: "eur", customer_address: { country: "SI" }, lines: { data: [{ amount, period: { start: s(a), end: s(b) } }] } }));
   const out = await api.billing.billingDaily(new Date(NOW), { force: true });
   assert.equal(out.plan_notified, 1, JSON.stringify(out));
   const row = db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(pid);
   assert.equal(row.to_key, "evklid_ss_month");
-  // Najmanj 30 dni po e-pošti (12. 3.): Stripe podaljša 28. 2. in 31. 3.; na f3e9f637 28. 3., ki ga ni, zato se cena ne
-  // bi zamenjala (|konec − effective_at| > 1 dan) in bi sledila druga e-pošta in poznejša nova cena.
-  assert.equal(row.effective_at, "2027-03-31T10:00:00.000Z");
+  return row.effective_at;
+}
+
+// Najmanj 30 dni po e-pošti (12. 3.). Napačen datum se v Stripu ne izvede (|konec − effective_at| > 1 dan): druga
+// e-pošta in nova cena šele mesec pozneje.
+test("AUDIT-256 (pregled): prehod stopnje navzgor pri sidru 31. velja ob pravem podaljšanju (31. 3., ne 28. 3.)", async (t) => {
+  const end = "2027-02-28T10:00:00.000Z";
+  assert.equal(await prehodCene(t, { end, vrstice: [["2027-01-31T10:00:00Z", end, 999]] }), "2027-03-31T10:00:00.000Z");
+});
+
+test("AUDIT-256 (pregled 2): začetek preizkusa ob drugi uri ne določi sidra (sidro 28. → 28. 3., ne 30. 3.)", async (t) => {
+  const end = "2027-02-28T10:00:00.000Z"; // preizkus 30. 1. 09.00 – 28. 2. 10.00, Stripe sidro 28. 2. 10.00
+  assert.equal(await prehodCene(t, { end, vrstice: [["2027-01-30T09:00:00Z", end, 0]] }), "2027-03-28T10:00:00.000Z");
+});
+
+test("AUDIT-256 (pregled 2): obnovitev 28. 2. še ni plačana (past_due) → sidro iz konca prejšnjega obdobja 31. 1.", async (t) => {
+  const end = "2027-02-28T10:00:00.000Z";
+  assert.equal(await prehodCene(t, { end, status: "past_due", vrstice: [["2026-12-31T10:00:00Z", "2027-01-31T10:00:00Z", 999]] }), "2027-03-31T10:00:00.000Z");
 });
