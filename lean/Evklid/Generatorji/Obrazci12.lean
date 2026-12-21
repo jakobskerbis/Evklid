@@ -66,7 +66,7 @@ theorem ploscina_vcrtana (t : Affine.Triangle ℝ P) :
   simp only [s]
   field_simp
 
-/-- S = r·s, r = S/s, s = S/r (r > 0 je polmer včrtane krožnice, s polobseg).
+/-- S = r·s, r = S/s, s = S/r (r > 0 je polmer včrtane krožnice, s polobseg, S = p ploščina).
 obrazec: »S = r \cdot s«
 obrazec: »r = \frac{S}{s}«
 obrazec: »s = \frac{S}{r}«
@@ -332,7 +332,7 @@ private lemma enaki (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 = y ^ 2
   (pow_left_inj₀ hx hy two_ne_zero).1 h
 
 /-- Pitotov izrek: štirikotnik ABCD z včrtano krožnico (središče O, polmer r; dotikališča T₁ ∈ AB, T₂ ∈ BC,
-T₃ ∈ CD, T₄ ∈ DA, polmer OTᵢ je pravokoten na stranico): a + c = b + d.
+T₃ ∈ CD, T₄ ∈ DA, polmer OTᵢ je pravokoten na stranico): a + c = b + d (a = AB, b = BC, c = CD, d = DA).
 obrazec: »a + c = b + d« -/
 theorem pitot (A B C D O T₁ T₂ T₃ T₄ : V) (r : ℝ)
     (h₁ : T₁ ∈ segment ℝ A B) (h₂ : T₂ ∈ segment ℝ B C) (h₃ : T₃ ∈ segment ℝ C D) (h₄ : T₄ ∈ segment ℝ D A)
@@ -385,8 +385,7 @@ private lemma korena (p s D c : ℝ) (hs2 : s ^ 2 = D) : (c - p) ^ 2 = D ↔ c =
 
 /-- Število trikotnikov pri SSA, α ostri (0 < α < 90°), h = b·sin α: a < h → 0, a = h → 1, h < a < b → 2,
 a ≥ b → 1.
-obrazec: »\alpha < 90^\circ:\ a < h \to 0,\ a = h \to 1,\ h < a < b \to 2,\ a \ge b \to 1«
-obrazec: »h < a < b \to 2 \text{ rešitvi},\ a = h \to 1« -/
+obrazec: »\alpha < 90^\circ:\ a < h \to 0,\ a = h \to 1,\ h < a < b \to 2,\ a \ge b \to 1« -/
 theorem ssa_ostri (a b α : ℝ) (ha : 0 < a) (hb : 0 < b) (hα0 : 0 < α) (hα : α < π / 2) :
     (a < b * sin α → (resitve a b α).ncard = 0) ∧ (a = b * sin α → (resitve a b α).ncard = 1) ∧
     (b * sin α < a → a < b → (resitve a b α).ncard = 2) ∧ (b ≤ a → (resitve a b α).ncard = 1) := by
@@ -436,6 +435,13 @@ theorem ssa_ostri (a b α : ℝ) (ha : 0 < a) (hb : 0 < b) (hα0 : 0 < α) (hα 
       · linarith
       · exact h
     · rintro rfl; exact ⟨by linarith, Or.inr rfl⟩
+
+/-- Pri ostrem kotu α (0 < α < 90°) in h = b·sin α: h < a < b → 2 trikotnika, a = h → 1 (iz `ssa_ostri`).
+obrazec: »h < a < b \to 2 \text{ rešitvi},\ a = h \to 1«
+pogoj: »\alpha < 90^\circ,\ h = b \sin\alpha« -/
+theorem ssa_ostri_dve (a b α : ℝ) (ha : 0 < a) (hb : 0 < b) (hα0 : 0 < α) (hα : α < π / 2) :
+    (b * sin α < a → a < b → (resitve a b α).ncard = 2) ∧ (a = b * sin α → (resitve a b α).ncard = 1) :=
+  ⟨(ssa_ostri a b α ha hb hα0 hα).2.2.1, (ssa_ostri a b α ha hb hα0 hα).2.1⟩
 
 /-- Število trikotnikov pri SSA, α topi ali pravi (90° ≤ α < 180°): a > b → 1, a ≤ b → 0.
 obrazec: »\alpha \ge 90^\circ:\ a > b \to 1,\ a \le b \to 0« -/
@@ -682,8 +688,24 @@ example := pitot (-1 - Complex.I) (1 - Complex.I) (1 + Complex.I) (-1 + Complex.
   (by simp) (by simp) (by simp) (by simp)
   (by simp [Complex.inner]) (by simp [Complex.inner]) (by simp [Complex.inner]) (by simp [Complex.inner])
 
-example := ssa_ostri 3 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])
-example := ssa_topi 5 4 (2 * π / 3) (by norm_num) (by norm_num) (by linarith [pi_pos]) (by linarith [pi_pos])
+private lemma sin_pi_sest : 4 * Real.sin (π / 6) = 2 := by rw [Real.sin_pi_div_six]; norm_num
+
+example := (ssa_ostri 1 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])).1
+  (by rw [sin_pi_sest]; norm_num)
+example := (ssa_ostri 2 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])).2.1
+  sin_pi_sest.symm
+example := (ssa_ostri 3 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])).2.2.1
+  (by rw [sin_pi_sest]; norm_num) (by norm_num)
+example := (ssa_ostri 5 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])).2.2.2
+  (by norm_num)
+example := (ssa_ostri_dve 3 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])).1
+  (by rw [sin_pi_sest]; norm_num) (by norm_num)
+example := (ssa_ostri_dve 2 4 (π / 6) (by norm_num) (by norm_num) (by positivity) (by linarith [pi_pos])).2
+  sin_pi_sest.symm
+example := (ssa_topi 5 4 (2 * π / 3) (by norm_num) (by norm_num) (by linarith [pi_pos]) (by linarith [pi_pos])).1
+  (by norm_num)
+example := (ssa_topi 3 4 (2 * π / 3) (by norm_num) (by norm_num) (by linarith [pi_pos]) (by linarith [pi_pos])).2
+  (by norm_num)
 
 /-- −w, 0, w: 0 je strogo med −w in w (w ≠ 0). -/
 private lemma sredina (w : ℂ) (hw : w ≠ 0) : Sbtw ℝ (-w) 0 w :=
