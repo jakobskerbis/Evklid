@@ -109,7 +109,8 @@ theorem regresija (hn : 0 < n) (x y : Fin n → ℝ) (hS : S x x ≠ 0) (a' b' :
   have : 0 ≤ ∑ i, ((a' - a) + (b' - b) * x i) ^ 2 := sum_nonneg fun i _ => sq_nonneg _
   linarith
 
-/-- Napoved z regresijsko premico: a + b·x z a = ȳ − b x̄, b = S_xy/S_xx je ȳ + S_xy/S_xx · (x − x̄).
+/-- Napoved z regresijsko premico: premica a + b·x z a = ȳ − b x̄, b = S_xy/S_xx (po izreku `regresija` je to premica
+najmanjših kvadratov, S_xx ≠ 0) ima v točki x vrednost ŷ = ȳ + S_xy/S_xx · (x − x̄).
 obrazec: »\hat{y} = \bar{y} + \frac{S_{xy}}{S_{xx}}(x - \bar{x})« -/
 theorem napoved (x y : Fin n → ℝ) (t : ℝ) :
     (sr y - S x y / S x x * sr x) + S x y / S x x * t = sr y + S x y / S x x * (t - sr x) := by ring
@@ -136,14 +137,15 @@ theorem presecisce (x y : Fin n → ℝ) (u v : ℝ) :
   refine ⟨hu', ?_⟩
   rw [h1, hu']; ring
 
-/-- Korelacijski koeficient r = S_xy/√(S_xx S_yy) (S_xx, S_yy > 0): r² = b_yx b_xy, |r| = √(b_yx b_xy) (predznak r je
-predznak S_xy, enak predznaku obeh regresijskih koeficientov) in −1 ≤ r ≤ 1.
+/-- Korelacijski koeficient r = S_xy/√(S_xx S_yy) (S_xx, S_yy > 0): r² = b_yx b_xy, |r| = √(b_yx b_xy), r je pozitiven
+natanko tedaj, ko sta pozitivna regresijska koeficienta b_yx in b_xy (zato r = ±√(b_yx b_xy) s predznakom
+koeficientov), in −1 ≤ r ≤ 1.
 obrazec: »r = \pm\sqrt{b_{yx} b_{xy}}«
 obrazec: »-1 \le r \le 1« -/
 theorem korelacija (x y : Fin n → ℝ) (hx : 0 < S x x) (hy : 0 < S y y) :
     let r := S x y / √(S x x * S y y)
     r ^ 2 = (S x y / S x x) * (S y x / S y y) ∧ |r| = √((S x y / S x x) * (S y x / S y y)) ∧
-    -1 ≤ r ∧ r ≤ 1 := by
+    -1 ≤ r ∧ r ≤ 1 ∧ (0 < r ↔ 0 < S x y / S x x) ∧ (0 < r ↔ 0 < S y x / S y y) := by
   intro r
   have hyx : S y x = S x y := by unfold S; apply sum_congr rfl; intro i _; ring
   have hp : 0 < S x x * S y y := mul_pos hx hy
@@ -157,7 +159,10 @@ theorem korelacija (x y : Fin n → ℝ) (hx : 0 < S x x) (hy : 0 < S y y) :
     simpa [sq] using hs
   have h3 : r ^ 2 ≤ 1 := by
     simp only [r]; rw [div_pow, Real.sq_sqrt hp.le, div_le_one hp]; exact cs
-  exact ⟨h1, h2, abs_le.1 (sq_le_one_iff_abs_le_one r |>.1 h3)⟩
+  have hsq : 0 < √(S x x * S y y) := Real.sqrt_pos.2 hp
+  exact ⟨h1, h2, (abs_le.1 (sq_le_one_iff_abs_le_one r |>.1 h3)).1, (abs_le.1 (sq_le_one_iff_abs_le_one r |>.1 h3)).2,
+    by simp only [r]; rw [div_pos_iff_of_pos_right hsq, div_pos_iff_of_pos_right hx],
+    by simp only [r]; rw [div_pos_iff_of_pos_right hsq, hyx, div_pos_iff_of_pos_right hy]⟩
 
 /-- Aritmetična sredina frekvenčne porazdelitve po metodi korakov: u_i = (x_i − a)/h (h ≠ 0, Σ fᵢ ≠ 0),
 x̄ = (Σ fᵢxᵢ)/Σ fᵢ = a + h·Σ fᵢuᵢ/Σ fᵢ.
@@ -206,13 +211,6 @@ theorem bernoulli (n : ℕ) (p : ℝ) :
     rw [r1, sum_insert (by simp), sum_insert (by simp)] at h
     linarith
 
-/-- Pot po mreži iz (0,0) v (x, y) s koraki desno in gor je zaporedje x + y korakov; določa jo množica mest korakov
-gor (y mest). Število poti je C(x + y, y).
-obrazec: »N = \dbinom{a + b}{b}«
-obrazec: »\text{poti do } (x, y) = \binom{x + y}{y}« -/
-theorem poti (x y : ℕ) : #((univ : Finset (Finset (Fin (x + y)))).filter (fun s => #s = y)) = (x + y).choose y := by
-  rw [← Finset.powerset_univ, ← powersetCard_eq_filter, card_powersetCard, card_univ, Fintype.card_fin]
-
 /-- k-elementne podmnožice množice a + b elementov z natanko j elementi iz prvega dela: C(a, j)·C(b, k − j). -/
 theorem izbor (a b j k : ℕ) (hj : j ≤ k) :
     #((univ : Finset (Finset (Fin a ⊕ Fin b))).filter (fun s => #s = k ∧ #s.toLeft = j)) =
@@ -245,14 +243,119 @@ theorem hipergeometricna (a b j k : ℕ) (hj : j ≤ k) :
   rw [izbor a b j k hj, ← Finset.powerset_univ, ← powersetCard_eq_filter, card_powersetCard, card_univ,
     Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]
 
-/-- Poti skozi točko C: pot iz A(0, 0) v B(c₁ + d₁, c₂ + d₂) ima najprej c₁ + c₂ korakov (Fin (c₁ + c₂)), nato
-d₁ + d₂ korakov; gre skozi C(c₁, c₂) natanko tedaj, ko je med prvimi c₁ + c₂ koraki natanko c₂ korakov gor. Takih
-poti je (A → C)·(C → B) = C(c₁ + c₂, c₂)·C(d₁ + d₂, d₂).
+/-- Pot po mreži z N koraki: w i = true je korak gor, false korak desno. Po prvih m korakih je na
+(število korakov desno, število korakov gor) med koraki z indeksom < m. -/
+def polozaj {N : ℕ} (w : Fin N → Bool) (m : ℕ) : ℕ × ℕ :=
+  (#{i | i.val < m ∧ w i = false}, #{i | i.val < m ∧ w i = true})
+
+private lemma vsota {N : ℕ} (w : Fin N → Bool) {m : ℕ} (hm : m ≤ N) :
+    (polozaj w m).1 + (polozaj w m).2 = m := by
+  have h := card_filter_add_card_filter_not (s := (univ : Finset (Fin N)).filter (fun i => i.val < m))
+    (fun i => w i = false)
+  rw [Fin.card_filter_val_lt, min_eq_right hm] at h
+  simp only [filter_filter, Bool.not_eq_false] at h
+  simpa [polozaj] using h
+
+private lemma vse {N : ℕ} (w : Fin N → Bool) : polozaj w N = (#{i | w i = false}, #{i | w i = true}) := by
+  simp [polozaj]
+
+private lemma stevilo (N : ℕ) (P : Finset (Fin N) → Prop) [DecidablePred P] :
+    #((univ : Finset (Fin N → Bool)).filter (fun w => P (univ.filter (fun i => w i = true)))) =
+      #((univ : Finset (Finset (Fin N))).filter P) := by
+  refine card_nbij' (fun w => univ.filter (fun i => w i = true)) (fun s i => decide (i ∈ s)) ?_ ?_ ?_ ?_
+  · intro w hw; simpa using hw
+  · intro s hs
+    simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hs ⊢
+    convert hs using 2; ext i; simp
+  · intro w _; funext i; simp
+  · intro s _; ext i; simp
+
+/-- Vsaka pot iz (0, 0) v (x, y) ima x + y korakov. -/
+theorem poti {N : ℕ} (w : Fin N → Bool) (x y : ℕ) (h : polozaj w N = (x, y)) : N = x + y := by
+  have := vsota w (le_refl N); rw [h] at this; omega
+
+/-- Poti iz (0, 0) v (x, y) s koraki desno in gor je C(x + y, y) (to so poti z x + y koraki, ki končajo v (x, y)).
+obrazec: »N = \dbinom{a + b}{b}«
+obrazec: »\text{poti do } (x, y) = \binom{x + y}{y}« -/
+theorem stevilo_poti (x y : ℕ) :
+    #((univ : Finset (Fin (x + y) → Bool)).filter (fun w => polozaj w (x + y) = (x, y))) = (x + y).choose y := by
+  have e : ∀ w : Fin (x + y) → Bool, polozaj w (x + y) = (x, y) ↔ #(univ.filter (fun i => w i = true)) = y := by
+    intro w
+    have := vsota w (le_refl (x + y))
+    constructor
+    · intro h; rw [vse] at h; exact (Prod.mk.inj h).2
+    · intro h; rw [vse] at this ⊢; simp only at this; ext <;> simp <;> omega
+  simp_rw [e]
+  rw [stevilo (x + y) (fun s => #s = y), ← powerset_univ, ← powersetCard_eq_filter, card_powersetCard,
+    card_univ, Fintype.card_fin]
+
+private lemma levo {m n : ℕ} (t : Finset (Fin m ⊕ Fin n)) :
+    #t.toLeft = #((t.map finSumFinEquiv.toEmbedding).filter (fun j => j.val < m)) := by
+  refine card_bij (fun i _ => Fin.castAdd n i) ?_ ?_ ?_
+  · intro i hi
+    simp only [mem_filter, mem_map_equiv, Fin.val_castAdd, Fin.is_lt, and_true]
+    simpa using mem_toLeft.1 hi
+  · intro i _ j _ h; exact Fin.castAdd_injective _ _ h
+  · intro j hj
+    simp only [mem_filter, mem_map_equiv] at hj
+    refine ⟨⟨j.val, hj.2⟩, ?_, by ext; simp⟩
+    rw [mem_toLeft]
+    have : finSumFinEquiv.symm j = Sum.inl ⟨j.val, hj.2⟩ := by
+      rw [Equiv.symm_apply_eq]; ext; simp
+    rw [← this]; exact hj.1
+
+/-- Poti iz A(0, 0) v B(c₁ + d₁, c₂ + d₂), ki gredo skozi C(c₁, c₂) (po nekem številu korakov so v C):
+(A → C)·(C → B) = C(c₁ + c₂, c₂)·C(d₁ + d₂, d₂).
 obrazec: »\text{skozi } C = (A \to C) \cdot (C \to B)« -/
 theorem skozi_tocko (c₁ c₂ d₁ d₂ : ℕ) :
-    #((univ : Finset (Finset (Fin (c₁ + c₂) ⊕ Fin (d₁ + d₂)))).filter
-        (fun s => #s = c₂ + d₂ ∧ #s.toLeft = c₂)) = (c₁ + c₂).choose c₂ * (d₁ + d₂).choose d₂ := by
-  rw [izbor _ _ _ _ (Nat.le_add_right c₂ d₂), Nat.add_sub_cancel_left]
+    #((univ : Finset (Fin ((c₁ + c₂) + (d₁ + d₂)) → Bool)).filter (fun w =>
+        polozaj w ((c₁ + c₂) + (d₁ + d₂)) = (c₁ + d₁, c₂ + d₂) ∧
+        ∃ k ≤ (c₁ + c₂) + (d₁ + d₂), polozaj w k = (c₁, c₂))) =
+      (c₁ + c₂).choose c₂ * (d₁ + d₂).choose d₂ := by
+  set m := c₁ + c₂
+  set n := d₁ + d₂
+  have e : ∀ w : Fin (m + n) → Bool, (polozaj w (m + n) = (c₁ + d₁, c₂ + d₂) ∧
+      ∃ k ≤ m + n, polozaj w k = (c₁, c₂)) ↔
+      (#(univ.filter (fun i => w i = true)) = c₂ + d₂ ∧
+        #((univ.filter (fun i => w i = true)).filter (fun i => i.val < m)) = c₂) := by
+    intro w
+    have hN := vsota w (le_refl (m + n))
+    have hm := vsota w (Nat.le_add_right m n)
+    have h2 : #((univ.filter (fun i => w i = true)).filter (fun i : Fin (m + n) => i.val < m)) =
+        (polozaj w m).2 := by
+      simp only [polozaj, filter_filter]; congr 1; ext i; simp [and_comm]
+    rw [h2]
+    constructor
+    · rintro ⟨h1, k, hk, h3⟩
+      have hk' := vsota w hk
+      rw [h3] at hk'
+      simp only at hk'
+      rw [vse] at h1
+      refine ⟨(Prod.mk.inj h1).2, ?_⟩
+      have : k = m := by simp only [m]; omega
+      subst this; rw [h3]
+    · rintro ⟨h1, h3⟩
+      refine ⟨?_, m, Nat.le_add_right m n, ?_⟩
+      · rw [vse] at hN ⊢; simp only at hN; ext <;> simp <;> omega
+      · ext
+        · simp only; omega
+        · exact h3
+  simp_rw [e]
+  rw [stevilo (m + n) (fun s => #s = c₂ + d₂ ∧ #(s.filter (fun i => i.val < m)) = c₂)]
+  have hi := izbor m n c₂ (c₂ + d₂) (Nat.le_add_right _ _)
+  rw [Nat.add_sub_cancel_left] at hi
+  rw [← hi]
+  refine card_nbij' (fun s => s.map finSumFinEquiv.symm.toEmbedding) (fun t => t.map finSumFinEquiv.toEmbedding)
+    ?_ ?_ ?_ ?_
+  · intro s hs
+    simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hs ⊢
+    rw [card_map, levo, map_map]
+    simpa using hs
+  · intro t ht
+    simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at ht ⊢
+    rw [card_map, ← levo]; exact ht
+  · intro s _; simp [map_map]
+  · intro t _; simp [map_map]
 
 end Verjetnost
 
@@ -262,21 +365,53 @@ section Ravnina
 
 open Complex
 
-/-- Naklonski kot premice y = kx + n: smerni vektor (1, k) = 1 + ki, α = arg(1 + ki) ∈ (−π/2, π/2), tan α = k.
+/-- Naklonski kot α ∈ [0, π) premice y = kx + n: smer premice e^{iα} je vzporedna smernemu vektorju 1 + ki natanko
+tedaj, ko je α ≠ π/2 in tan α = k (pri k < 0 je α top kot).
 obrazec: »\tan\alpha = k« -/
-theorem naklon (k : ℝ) : Real.tan (arg (1 + k * I)) = k ∧ |arg (1 + k * I)| < π / 2 := by
-  refine ⟨by rw [Complex.tan_arg]; simp, ?_⟩
-  rw [Complex.abs_arg_lt_pi_div_two_iff]; left; simp
+theorem naklon (k α : ℝ) (h0 : 0 ≤ α) (hπ : α < π) :
+    (∃ c : ℝ, c ≠ 0 ∧ Complex.exp (α * I) = c * (1 + k * I)) ↔ α ≠ π / 2 ∧ Real.tan α = k := by
+  have hexp : Complex.exp (α * I) = ⟨Real.cos α, Real.sin α⟩ := by
+    apply Complex.ext <;> simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+  rw [hexp]
+  constructor
+  · rintro ⟨c, hc, h⟩
+    have h1 := congrArg Complex.re h
+    have h2 := congrArg Complex.im h
+    simp at h1 h2
+    have hcos : Real.cos α ≠ 0 := by rw [h1]; exact hc
+    refine ⟨fun h => hcos (by rw [h, Real.cos_pi_div_two]), ?_⟩
+    rw [Real.tan_eq_sin_div_cos, h1, h2]; field_simp
+  · rintro ⟨hne, ht⟩
+    have hcos : Real.cos α ≠ 0 := by
+      intro h
+      obtain ⟨n, hn⟩ := Real.cos_eq_zero_iff.1 h
+      have : n = 0 := by
+        have a1 : (0 : ℝ) ≤ (2 * n + 1) * π / 2 := hn ▸ h0
+        have a2 : (2 * n + 1) * π / 2 < π := hn ▸ hπ
+        have b1 : (-1 : ℝ) < n := by nlinarith [Real.pi_pos]
+        have b2 : (n : ℝ) < 1 / 2 := by nlinarith [Real.pi_pos]
+        have : (-1 : ℤ) < n := by exact_mod_cast b1
+        have : n < 1 := by
+          have : (n : ℝ) < 1 := by linarith
+          exact_mod_cast this
+        omega
+      subst this; apply hne; rw [hn]; ring
+    refine ⟨Real.cos α, hcos, ?_⟩
+    rw [← ht, Real.tan_eq_sin_div_cos]
+    generalize Real.cos α = c at hcos ⊢
+    generalize Real.sin α = s
+    apply Complex.ext <;> simp; field_simp
 
-/-- Tangenta na graf f v x₀ ima smerni vektor (1, f'(x₀)); njen naklonski kot φ ima tan φ = f'(x₀).
+/-- Tangenta na graf f v x₀ ima smerni koeficient f'(x₀); njen naklonski kot φ ∈ [0, π) (smer e^{iφ} vzporedna
+1 + f'(x₀)i) ima tan φ = f'(x₀).
 obrazec: »\tan\varphi = f'(x_0)« -/
-theorem naklon_tangente (f : ℝ → ℝ) (x₀ d : ℝ) (hf : HasDerivAt f d x₀) :
-    Real.tan (arg (1 + deriv f x₀ * I)) = d := by
-  rw [hf.deriv, (naklon d).1]
+theorem naklon_tangente (f : ℝ → ℝ) (x₀ d φ : ℝ) (hf : HasDerivAt f d x₀) (h0 : 0 ≤ φ) (hπ : φ < π) :
+    (∃ c : ℝ, c ≠ 0 ∧ Complex.exp (φ * I) = c * (1 + deriv f x₀ * I)) ↔ φ ≠ π / 2 ∧ Real.tan φ = d := by
+  rw [hf.deriv]; exact naklon d φ h0 hπ
 
 /-- Zrcaljenje čez premico skozi izhodišče s smerjo e^{ia} je z ↦ e^{2ia}·z̄; zrcaljenje čez p (kot a) in nato čez q
-(kot b) je vrtež za 2(b − a) = 2θ, θ = b − a je kot med premicama (premici skozi drugo presečišče S dobimo s
-premikom).
+(kot b) je vrtež za 2(b − a) = 2θ, θ = b − a je kot med premicama. Presečišče S je brez škode za splošnost
+izhodišče (premik z ↦ z − S zrcaljenji in vrteže okoli S prenese v zrcaljenja in vrteže okoli 0).
 obrazec: »\text{dve zrcaljenji čez sekajoči se premici} = \text{vrtež za } 2\theta« -/
 theorem dve_zrcaljenji (a b : ℝ) (z : ℂ) :
     (ℝ ∙ Complex.exp (b * I)).reflection ((ℝ ∙ Complex.exp (a * I)).reflection z) =
@@ -394,6 +529,13 @@ theorem cos_kotPremic (u v : V) : cos (kotPremic u v) = |⟪u, v⟫| / (‖u‖ 
   · rw [min_eq_right (by linarith), Real.cos_pi_sub,
       abs_of_nonpos (Real.cos_nonpos_of_pi_div_two_le_of_le h (by linarith))]
 
+/-- Premici sta pravokotni (kot π/2) natanko tedaj, ko je skalarni produkt smernih vektorjev 0. -/
+theorem kotPremic_pravi (u v : V) : kotPremic u v = π / 2 ↔ ⟪u, v⟫ = 0 := by
+  rw [inner_eq_zero_iff_angle_eq_pi_div_two]; unfold kotPremic
+  constructor
+  · intro h; rcases min_choice (angle u v) (π - angle u v) with h' | h' <;> rw [h'] at h <;> linarith
+  · intro h; rw [h, show π - π / 2 = π / 2 by ring, min_self]
+
 theorem sin_kotPremic (u v : V) : sin (kotPremic u v) = sin (angle u v) := by
   unfold kotPremic
   rcases le_total (angle u v) (π - angle u v) with h | h
@@ -435,33 +577,49 @@ theorem kot_premica_ravnina (b n p : V) (t : ℝ) (hb : b ≠ 0) (hn : n ≠ 0) 
     field_simp at key ⊢
     nlinarith [key]
 
-/-- Hessejeva normalna oblika: ravnina ⟪n, x⟫ = q (n ≠ 0, q > 0) ima enakovredno enačbo ⟪e, x⟫ = p z
-enotsko normalo e = n/|n| (z zapisom v koordinatah l = a/√(a² + b² + c²), … po izreku `dolzina`), p = q/|n| > 0 pa
-je razdalja ravnine od izhodišča (najmanjša |x|, dosežena v točki p·e ravnine): e kaže od izhodišča proti ravnini.
-Pri q < 0 enačbo najprej pomnožimo z −1.
+/-- Hessejeva normalna oblika: ravnina ⟪n, x⟫ = q (n ≠ 0, q ≠ 0) ima enakovredno enačbo ⟪e, x⟫ = p z enotsko normalo
+e = (q/|q|)·n/|n|, ki kaže od izhodišča proti ravnini, in p = |q|/|n| > 0, razdaljo ravnine od izhodišča (najmanjša |x|,
+dosežena v točki p·e ravnine). V koordinatah (izrek `hesse_3d`) je pri q > 0 l = a/√(a² + b² + c²), …; pri q < 0
+enačbo najprej pomnožimo z −1 (predznaki l, m, n se obrnejo).
 obrazec: »lx + my + nz = p,\quad l = \dfrac{a}{\sqrt{a^2 + b^2 + c^2}}« -/
-theorem hesse (n : V) (q : ℝ) (hn : n ≠ 0) (hq : 0 < q) :
-    (∀ x : V, ⟪n, x⟫ = q ↔ ⟪‖n‖⁻¹ • n, x⟫ = q / ‖n‖) ∧ ‖‖n‖⁻¹ • n‖ = 1 ∧ 0 < q / ‖n‖ ∧
-      IsLeast ((‖·‖) '' {x : V | ⟪n, x⟫ = q}) (q / ‖n‖) ∧
-      ⟪n, (q / ‖n‖) • (‖n‖⁻¹ • n)⟫ = q := by
+theorem hesse (n : V) (q : ℝ) (hn : n ≠ 0) (hq : q ≠ 0) :
+    (∀ x : V, ⟪n, x⟫ = q ↔ ⟪(q / (|q| * ‖n‖)) • n, x⟫ = |q| / ‖n‖) ∧ ‖(q / (|q| * ‖n‖)) • n‖ = 1 ∧
+      0 < |q| / ‖n‖ ∧ IsLeast ((‖·‖) '' {x : V | ⟪n, x⟫ = q}) (|q| / ‖n‖) ∧
+      ⟪n, (|q| / ‖n‖) • ((q / (|q| * ‖n‖)) • n)⟫ = q := by
   have hnn : 0 < ‖n‖ := norm_pos_iff.2 hn
-  have hin : ⟪n, (q / ‖n‖) • (‖n‖⁻¹ • n)⟫ = q := by
+  have hqa : 0 < |q| := abs_pos.2 hq
+  have hsq : |q| * |q| = q * q := by rw [← sq, ← sq, sq_abs]
+  have hin : ⟪n, (|q| / ‖n‖) • ((q / (|q| * ‖n‖)) • n)⟫ = q := by
     rw [inner_smul_right, inner_smul_right, real_inner_self_eq_norm_sq]; field_simp
   refine ⟨fun x => ?_, ?_, by positivity, ⟨⟨_, hin, ?_⟩, ?_⟩, hin⟩
   · rw [inner_smul_left]; simp only [conj_trivial]
     constructor
-    · intro h; rw [h]; field_simp
-    · intro h; field_simp at h; linarith
-  · rw [norm_smul, norm_inv, norm_norm]; field_simp
-  · show ‖(q / ‖n‖) • (‖n‖⁻¹ • n)‖ = q / ‖n‖
-    rw [norm_smul, norm_smul, norm_inv, norm_norm, Real.norm_eq_abs, abs_of_pos (by positivity)]; field_simp
+    · intro h; rw [h]; field_simp; linarith
+    · intro h
+      field_simp at h
+      have : q * (inner ℝ n x - q) = 0 := by linarith
+      rcases mul_eq_zero.1 this with h1 | h1
+      · exact absurd h1 hq
+      · linarith
+  · rw [norm_smul, Real.norm_eq_abs, abs_div, abs_mul, abs_abs, abs_norm]; field_simp
+  · show ‖(|q| / ‖n‖) • ((q / (|q| * ‖n‖)) • n)‖ = |q| / ‖n‖
+    rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_div, abs_mul, abs_abs, abs_norm]
+    field_simp
   · rintro _ ⟨x, hx, rfl⟩
-    have := real_inner_le_norm n x
+    have := abs_real_inner_le_norm n x
     rw [Set.mem_ofPred_eq] at hx
     rw [hx] at this
     rw [div_le_iff₀ hnn]; linarith
 
 end splosno
+
+/-- Enotska normala iz izreka `hesse` za n = (a, b, c) v koordinatah: (s·a/r, s·b/r, s·c/r), r = √(a² + b² + c²),
+s = q/|q| = ±1. -/
+theorem hesse_3d (a b c q : ℝ) :
+    (q / (|q| * ‖vek a b c‖)) • vek a b c =
+      vek (q / |q| * a / √(a ^ 2 + b ^ 2 + c ^ 2)) (q / |q| * b / √(a ^ 2 + b ^ 2 + c ^ 2))
+        (q / |q| * c / √(a ^ 2 + b ^ 2 + c ^ 2)) := by
+  rw [dolzina]; ext i; fin_cases i <;> simp [vek] <;> ring
 
 /-- Kot med premicama v prostoru (ostri kot θ med smernima vektorjema (a₁, b₁, c₁), (a₂, b₂, c₂)) in kot med ravninama
 (ostri kot med normalama n₁, n₂).
@@ -518,12 +676,14 @@ theorem premica_v_ravnini {P : AffineSubspace ℝ (EuclideanSpace ℝ (Fin 3))} 
   affineSpan_pair_le_of_mem_of_mem hA hB
 
 /-- Premica ℓ, vzporedna s premico m v ravnini R, je vzporedna z ravnino: njena smer je v smeri ravnine, in ℓ
-leži v R ali je z njo disjunktna.
+leži v R ali je z njo disjunktna; če ima ℓ točko zunaj R, ℓ in R nimata skupne točke.
 obrazec: »\text{vzporedna s premico v ravnini} \Rightarrow \text{vzporedna z ravnino}« -/
 theorem vzporedna_z_ravnino {ℓ m R : AffineSubspace ℝ (EuclideanSpace ℝ (Fin 3))} (h : ℓ ∥ m) (hm : m ≤ R) :
-    ℓ.direction ≤ R.direction ∧ (ℓ ≤ R ∨ Disjoint (ℓ : Set (EuclideanSpace ℝ (Fin 3))) R) := by
+    ℓ.direction ≤ R.direction ∧ (ℓ ≤ R ∨ Disjoint (ℓ : Set (EuclideanSpace ℝ (Fin 3))) R) ∧
+      ((∃ x ∈ ℓ, x ∉ R) → Disjoint (ℓ : Set (EuclideanSpace ℝ (Fin 3))) R) := by
   have hd : ℓ.direction ≤ R.direction := h.direction_eq ▸ AffineSubspace.direction_le hm
-  refine ⟨hd, ?_⟩
+  suffices hdis : ℓ ≤ R ∨ Disjoint (ℓ : Set (EuclideanSpace ℝ (Fin 3))) R from
+    ⟨hd, hdis, fun ⟨x, hx, hxR⟩ => hdis.resolve_left (fun hle => hxR (hle hx))⟩
   by_cases hx : ∃ x, x ∈ ℓ ∧ x ∈ R
   · obtain ⟨x, hxℓ, hxR⟩ := hx
     left; intro y hy
@@ -533,13 +693,15 @@ theorem vzporedna_z_ravnino {ℓ m R : AffineSubspace ℝ (EuclideanSpace ℝ (F
 
 /-- Kot med premicama y = k₁x + n₁ in y = k₂x + n₂ v ravnini (smerna vektorja 1 + k₁i, 1 + k₂i):
 tan φ = |(k₂ − k₁)/(1 + k₁k₂)| (φ je ostri kot; pri 1 + k₁k₂ = 0 sta pravokotni, φ = π/2, obe strani po dogovoru
-deljenja z 0 enaki 0).
+deljenja z 0 enaki 0, zato je pravi kot posebej: φ = π/2 natanko tedaj, ko je 1 + k₁k₂ = 0).
 obrazec: »\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|« -/
 theorem kot_premic_ravnina (k₁ k₂ : ℝ) :
-    tan (kotPremic ((1 : ℂ) + k₁ * Complex.I) (1 + k₂ * Complex.I)) = |(k₂ - k₁) / (1 + k₁ * k₂)| := by
+    tan (kotPremic ((1 : ℂ) + k₁ * Complex.I) (1 + k₂ * Complex.I)) = |(k₂ - k₁) / (1 + k₁ * k₂)| ∧
+      (kotPremic ((1 : ℂ) + k₁ * Complex.I) (1 + k₂ * Complex.I) = π / 2 ↔ 1 + k₁ * k₂ = 0) := by
   set u : ℂ := 1 + k₁ * Complex.I
   set v : ℂ := 1 + k₂ * Complex.I
   have huv : ⟪u, v⟫ = 1 + k₁ * k₂ := by simp [u, v, Complex.inner]; ring
+  refine ⟨?_, by rw [kotPremic_pravi, huv]⟩
   have huu : ⟪u, u⟫ = 1 + k₁ ^ 2 := by
     rw [real_inner_self_eq_norm_sq, ← Complex.normSq_eq_norm_sq]; simp [u, Complex.normSq_apply]; ring
   have hvv : ⟪v, v⟫ = 1 + k₂ ^ 2 := by
@@ -564,9 +726,10 @@ section Integral
 
 open MeasureTheory Set
 
-/-- Ploščina lika med grafoma zveznih f ≤ g na [a, b] (Lebesguova mera množice med grafoma) je ∫ₐᵇ (g − f).
+/-- Ploščina lika med grafoma na [a, b] zveznih f ≤ g (Lebesguova mera množice med grafoma) je ∫ₐᵇ (g − f).
 obrazec: »S = \int_{x_1}^{x_2} \big(g(x) - f(x)\big)\,dx« -/
-theorem ploscina_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) (hg : Continuous g)
+theorem ploscina_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
+    (hg : ContinuousOn g (Icc a b))
     (hfg : ∀ x ∈ Icc a b, f x ≤ g x) :
     volume (regionBetween f g (Icc a b)) = ENNReal.ofReal (∫ x in a..b, (g x - f x)) := by
   rw [Measure.volume_eq_prod, volume_regionBetween_eq_integral hf.integrableOn_Icc hg.integrableOn_Icc
@@ -576,29 +739,30 @@ theorem ploscina_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Conti
 /-- Isto z zamenjanima imenoma: zgornji graf je f, spodnji g (g ≤ f na [a, b]); ploščina je ∫ₐᵇ (f − g).
 obrazec: »S = \int_{x_1}^{x_2} \big(f(x) - g(x)\big)\,dx«
 obrazec: »A = \int_a^b (f(x) - g(x))\,dx« -/
-theorem ploscina_med' (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) (hg : Continuous g)
+theorem ploscina_med' (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
+    (hg : ContinuousOn g (Icc a b))
     (hgf : ∀ x ∈ Icc a b, g x ≤ f x) :
     volume (regionBetween g f (Icc a b)) = ENNReal.ofReal (∫ x in a..b, (f x - g x)) :=
   ploscina_med g f a b hab hg hf hgf
 
-/-- Ploščina lika pod grafom zvezne f ≥ 0 na [a, b] (med grafom in osjo x) je ∫ₐᵇ f.
+/-- Ploščina lika pod grafom na [a, b] zvezne f ≥ 0 (med grafom in osjo x) je ∫ₐᵇ f.
 obrazec: »S = \int_a^b f(x)\,dx«
 obrazec: »S = \int_{x_1}^{x_2} f(x)\,dx«
 obrazec: »A = \int_a^b f(x)\,dx« -/
-theorem ploscina_pod (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) (h0 : ∀ x ∈ Icc a b, 0 ≤ f x) :
+theorem ploscina_pod (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) (h0 : ∀ x ∈ Icc a b, 0 ≤ f x) :
     volume (regionBetween 0 f (Icc a b)) = ENNReal.ofReal (∫ x in a..b, f x) := by
-  simpa using ploscina_med 0 f a b hab continuous_const hf h0
+  simpa using ploscina_med 0 f a b hab continuousOn_const hf h0
 
-/-- Lik med grafom zvezne f in osjo x na [a, b] (med min(f, 0) in max(f, 0)) ima ploščino ∫ₐᵇ |f|; če f na [a, b]
+/-- Lik med grafom na [a, b] zvezne f in osjo x (med min(f, 0) in max(f, 0)) ima ploščino ∫ₐᵇ |f|; če f na [a, b]
 ne menja predznaka, je to |∫ₐᵇ f|.
 obrazec: »S = \left|\int_{x_1}^{x_2} f(x)\,dx\right|« -/
-theorem ploscina_abs (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) :
+theorem ploscina_abs (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) :
     volume (regionBetween (fun x => min (f x) 0) (fun x => max (f x) 0) (Icc a b)) =
         ENNReal.ofReal (∫ x in a..b, |f x|) ∧
       ((∀ x ∈ Icc a b, 0 ≤ f x) ∨ (∀ x ∈ Icc a b, f x ≤ 0) →
         ∫ x in a..b, |f x| = |∫ x in a..b, f x|) := by
   refine ⟨?_, ?_⟩
-  · rw [ploscina_med _ _ a b hab (hf.min continuous_const) (hf.max continuous_const)
+  · rw [ploscina_med _ _ a b hab (ContinuousOn.inf hf continuousOn_const) (ContinuousOn.sup hf continuousOn_const)
       (fun x _ => min_le_max)]
     simp_rw [max_sub_min_eq_abs, zero_sub, abs_neg]
   · rintro (h | h)
@@ -671,13 +835,22 @@ example := korelacija (n := 3) (fun i => ((i : ℕ) : ℝ)) (fun i => ((i : ℕ)
 example := sredina_odmiki 2 (fun _ => 1) (fun i => 10 + 5 * ((i : ℕ) : ℝ)) 10 5 (by norm_num)
   (by simp)
 
+example := presecisce (n := 3) (fun i => ((i : ℕ) : ℝ)) (fun i => ((i : ℕ) : ℝ) ^ 2) 1 1
+example := (presecisce (n := 3) (fun i => ((i : ℕ) : ℝ)) (fun i => ((i : ℕ) : ℝ) ^ 2) 1 (5 / 3)).2
+  (by simp only [show S (fun i : Fin 3 => ((i : ℕ) : ℝ) ^ 2) (fun i : Fin 3 => ((i : ℕ) : ℝ)) = 4 by
+        simp [S, sr, Fin.sum_univ_three]; norm_num,
+      show S (fun i : Fin 3 => ((i : ℕ) : ℝ)) (fun i : Fin 3 => ((i : ℕ) : ℝ) ^ 2) = 4 by
+        simp [S, sr, Fin.sum_univ_three]; norm_num, Sxx, Syy]; norm_num)
+
 example := izbor 5 6 1 3 (by norm_num)
+example := poti (N := 3) (fun i => decide ((i : ℕ) = 1)) 2 1 (by decide)
 example := hipergeometricna 5 6 1 3 (by norm_num)
 
-example := naklon_tangente (fun x => x ^ 2 + 3 * x - 2) 2 7
+example := naklon (-1) (3 * π / 4) (by positivity) (by linarith [pi_pos])
+example := naklon_tangente (fun x => x ^ 2 + 3 * x - 2) 2 7 (π / 3)
   (by convert ((hasDerivAt_pow 2 (2 : ℝ)).add ((hasDerivAt_id (2 : ℝ)).const_mul 3)).sub_const 2 using 1
-      simp; norm_num)
-example := tangenta_krozne ⟨⟨1, 2⟩, 5⟩ ⟨-3, 5⟩ (3 / 4)
+      simp; norm_num) (by positivity) (by linarith [pi_pos])
+example := tangenta_krozne ⟨⟨1, 2⟩, 5⟩ ⟨-3, 5⟩ (4 / 3)
   (by rw [EuclideanGeometry.mem_sphere, Complex.dist_eq]
       have : (⟨-3, 5⟩ - ⟨1, 2⟩ : ℂ) = ⟨-4, 3⟩ := by apply Complex.ext <;> simp <;> norm_num
       rw [this, Complex.norm_eq_sqrt_sq_add_sq]
@@ -687,8 +860,9 @@ example := tangenta_krozne ⟨⟨1, 2⟩, 5⟩ ⟨-3, 5⟩ (3 / 4)
 example := vsota_kvadratov 3 (-4) (-12) (by simp)
 example := kot_premica_ravnina (1 + Complex.I) Complex.I 1 1 (by simp [Complex.ext_iff]) Complex.I_ne_zero
   (by simp [Complex.inner]) (by simp)
-example := hesse (⟨3, 4⟩ : ℂ) 5 (by simp [Complex.ext_iff]) (by norm_num)
-example := vzporedni_3d 0 0 (-11) 10 (-2) (-22) 20 (-4) (by norm_num) (by norm_num) (by norm_num) (by simp)
+example := hesse (vek (-7) (-4) 4) (-12) (by
+    intro h; have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v 0) h; simp [vek] at this) (by norm_num)
+example := vzporedni_3d 0 (vek 1 0 0) (-11) 10 (-2) (-22) 20 (-4) (by norm_num) (by norm_num) (by norm_num) (by simp)
 example := premica_v_ravnini (P := affineSpan ℝ {vek 0 0 0, vek 1 0 0, vek 0 1 0}) (A := vek 1 0 0)
   (B := vek 0 1 0) (subset_affineSpan ℝ _ (by simp)) (subset_affineSpan ℝ _ (by simp))
 example := vzporedna_z_ravnino (ℓ := line[ℝ, vek 0 0 1, vek 1 0 1]) (m := line[ℝ, vek 0 0 0, vek 1 0 0])
@@ -710,6 +884,11 @@ example := ploscina_med' (fun x => 3 * √x) (fun x => 3 * x) 0 1 (by norm_num) 
 example := ploscina_pod (fun x => 4 - x ^ 2) (-2) 2 (by norm_num) (by fun_prop)
   (fun x hx => by nlinarith [hx.1, hx.2])
 example := ploscina_abs (fun x => -2 * x ^ 2 - 8 * x) (-4) 0 (by norm_num) (by fun_prop)
+example := (ploscina_abs (fun x => -2 * x ^ 2 - 8 * x) (-4) 0 (by norm_num) (by fun_prop)).2
+  (Or.inl (fun x hx => by nlinarith [hx.1, hx.2]))
+example := ploscina_pod (fun x => 3 / x) 1 4 (by norm_num)
+  (ContinuousOn.div continuousOn_const continuousOn_id (fun x hx => by simp; linarith [hx.1]))
+  (fun x hx => div_nonneg (by norm_num) (by linarith [hx.1]))
 example := odsekoma (fun x => -x ^ 2 + 1) (fun x => 6 * x + 9) (-2) 4 6
   (by convert (hasDerivAt_pow 2 (-2 : ℝ)).neg.add_const 1 using 1; norm_num)
   (by simpa using ((hasDerivAt_id (-2 : ℝ)).const_mul 6).add_const 9)
