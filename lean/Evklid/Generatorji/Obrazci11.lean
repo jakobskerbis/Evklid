@@ -212,10 +212,7 @@ theorem ploscina_pravokotnika (x₀ y₀ a b : ℝ) (ha : 0 ≤ a) :
 os, leži v vrtenini, ko je x ∈ [a, b] in |p| ≤ |f(x)|. -/
 def vrtenina (f : ℝ → ℝ) (a b : ℝ) : Set (ℝ × ℂ) := {q | q.1 ∈ Icc a b ∧ ‖q.2‖ ≤ |f q.1|}
 
-/-- Prostornina vrtenine, ki nastane z vrtenjem lika pod grafom zvezne f na [a, b] okoli osi x:
-V = π∫ₐᵇ f²(x) dx (f zvezna na ℝ; sme menjati predznak: vrtenje lika nad osjo in pod njo da isto telo).
-obrazec: »V = \pi \int_a^b f^2(x)\,dx« -/
-theorem prostornina_vrtenine (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) :
+private theorem prostornina_vrtenine_zv (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) :
     volume (vrtenina f a b) = ENNReal.ofReal (π * ∫ x in a..b, f x ^ 2) := by
   have hK : MeasurableSet (vrtenina f a b) :=
     (measurable_fst measurableSet_Icc).inter
@@ -244,11 +241,7 @@ theorem prostornina_vrtenine (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf :
 /-- Vrtenina lika med grafoma 0 ≤ f ≤ g nad [a, b] okoli osi x (kolobarji f(x) ≤ |p| ≤ g(x)). -/
 def vrtenina_med (f g : ℝ → ℝ) (a b : ℝ) : Set (ℝ × ℂ) := {q | q.1 ∈ Icc a b ∧ f q.1 ≤ ‖q.2‖ ∧ ‖q.2‖ ≤ g q.1}
 
-/-- Prostornina vrtenine lika med grafoma (na ℝ) zveznih f in g, 0 ≤ f ≤ g na [a, b] (vrtenje okoli osi x):
-V = π∫ₐᵇ (g²(x) − f²(x)) dx.
-obrazec: »V = \pi\int_{x_1}^{x_2} \big(g^2(x) - f^2(x)\big)\,dx«
-pogoj: »0 \le f(x) \le g(x) \text{ na } [x_1, x_2] \text{ in } f, g \text{ zvezni}« -/
-theorem prostornina_vrtenine_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) (hg : Continuous g)
+private theorem prostornina_vrtenine_med_zv (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) (hg : Continuous g)
     (h0 : ∀ x ∈ Icc a b, 0 ≤ f x) (hfg : ∀ x ∈ Icc a b, f x ≤ g x) :
     volume (vrtenina_med f g a b) = ENNReal.ofReal (π * ∫ x in a..b, (g x ^ 2 - f x ^ 2)) := by
   have hK : MeasurableSet (vrtenina_med f g a b) :=
@@ -290,6 +283,50 @@ theorem prostornina_krogle (r : ℝ) (hr : 0 ≤ r) :
     volume (ball (0 : E3) r) = ENNReal.ofReal (4 * π * r ^ 3 / 3) := by
   rw [EuclideanSpace.volume_ball_fin_three, ← ENNReal.ofReal_pow hr, ← ENNReal.ofReal_mul (by positivity)]
   congr 1; ring
+
+/-- Omejitev na [a, b]: x ↦ max a (min x b) je zvezna in leži v [a, b]. -/
+private lemma omejitev (a b : ℝ) (hab : a ≤ b) :
+    Continuous (fun x : ℝ => max a (min x b)) ∧ ∀ x, max a (min x b) ∈ Icc a b ∧
+      (x ∈ Icc a b → max a (min x b) = x) :=
+  ⟨continuous_const.max (continuous_id.min continuous_const), fun x =>
+    ⟨⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩, fun hx => by rw [min_eq_left hx.2, max_eq_right hx.1]⟩⟩
+
+/-- Prostornina vrtenine, ki nastane z vrtenjem lika pod grafom f na [a, b] okoli osi x:
+V = π∫ₐᵇ f²(x) dx (f zvezna na [a, b]; sme menjati predznak: vrtenje lika nad osjo in pod njo da isto telo).
+obrazec: »V = \pi \int_a^b f^2(x)\,dx« -/
+theorem prostornina_vrtenine (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) :
+    volume (vrtenina f a b) = ENNReal.ofReal (π * ∫ x in a..b, f x ^ 2) := by
+  obtain ⟨hp, hI⟩ := omejitev a b hab
+  have hF : Continuous (fun x => f (max a (min x b))) := hf.comp_continuous hp fun x => (hI x).1
+  have he : ∀ x ∈ Icc a b, f (max a (min x b)) = f x := fun x hx => by rw [(hI x).2 hx]
+  have hs : vrtenina f a b = vrtenina (fun x => f (max a (min x b))) a b := by
+    ext q; simp only [vrtenina, mem_ofPred_eq]; exact and_congr_right fun h => by rw [he _ h]
+  rw [hs, prostornina_vrtenine_zv _ a b hab hF]
+  congr 2
+  apply intervalIntegral.integral_congr
+  intro x hx; rw [uIcc_of_le hab] at hx; simp only [he x hx]
+
+/-- Prostornina vrtenine lika med grafoma na [a, b] zveznih f in g, 0 ≤ f ≤ g na [a, b] (vrtenje okoli osi x):
+V = π∫ₐᵇ (g²(x) − f²(x)) dx.
+obrazec: »V = \pi\int_{x_1}^{x_2} \big(g^2(x) - f^2(x)\big)\,dx«
+pogoj: »0 \le f(x) \le g(x) \text{ na } [x_1, x_2] \text{ in } f, g \text{ zvezni na } [x_1, x_2]« -/
+theorem prostornina_vrtenine_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
+    (hg : ContinuousOn g (Icc a b)) (h0 : ∀ x ∈ Icc a b, 0 ≤ f x) (hfg : ∀ x ∈ Icc a b, f x ≤ g x) :
+    volume (vrtenina_med f g a b) = ENNReal.ofReal (π * ∫ x in a..b, (g x ^ 2 - f x ^ 2)) := by
+  obtain ⟨hp, hI⟩ := omejitev a b hab
+  have hF : Continuous (fun x => f (max a (min x b))) := hf.comp_continuous hp fun x => (hI x).1
+  have hG : Continuous (fun x => g (max a (min x b))) := hg.comp_continuous hp fun x => (hI x).1
+  have he : ∀ x ∈ Icc a b, f (max a (min x b)) = f x ∧ g (max a (min x b)) = g x := fun x hx => by
+    rw [(hI x).2 hx]; exact ⟨rfl, rfl⟩
+  have hs : vrtenina_med f g a b = vrtenina_med (fun x => f (max a (min x b))) (fun x => g (max a (min x b))) a b := by
+    ext q; simp only [vrtenina_med, mem_ofPred_eq]
+    exact and_congr_right fun h => by rw [(he _ h).1, (he _ h).2]
+  rw [hs, prostornina_vrtenine_med_zv _ _ a b hab hF hG (fun x hx => by rw [(he x hx).1]; exact h0 x hx)
+    (fun x hx => by rw [(he x hx).1, (he x hx).2]; exact hfg x hx)]
+  congr 2
+  apply intervalIntegral.integral_congr
+  intro x hx; rw [uIcc_of_le hab] at hx; simp only [(he x hx).1, (he x hx).2]
+
 
 /-- Površina krogle kot odvod prostornine po polmeru: S(r) = V'(r) = 4πr² (r > 0).
 obrazec: »P = 4\pi r^2«
@@ -541,20 +578,21 @@ section Mreze
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
 
 /-- Površina pravilne štiristrane piramide z mrežo: kvadrat z robom a in štirje trikotniki z osnovnico a in višino
-v_a (ploščina trikotnika je Mathlibova `Triangle.volume`): P = a² + 4·(a·v_a/2) = a² + 2a·v_a.
+v_a (ploščina trikotnika je Mathlibova `Triangle.volume`): P = a² + 4·(a·v_a/2) = a² + 2a·v_a. Izrek sešteje ploščine
+likov mreže (štirje trikotniki z osnovnico a in višino v_a; kako so zloženi v piramido, ne dokazuje).
 obrazec: »P = a^2 + 4 \cdot \dfrac{a v_a}{2} = a^2 + 2 a v_a« -/
-theorem povrsina_piramide (a v : ℝ) (ha : 0 ≤ a) (t : Fin 4 → Affine.Triangle ℝ P)
-    (h1 : ∀ i, dist ((t i).points 1) ((t i).points 2) = a) (h2 : ∀ i, (t i).height 0 = v) :
-    (volume (pravokotnik 0 0 a a)).toReal + ∑ i, (t i).volume = a ^ 2 + 4 * (a * v / 2) ∧
-    (volume (pravokotnik 0 0 a a)).toReal + ∑ i, (t i).volume = a ^ 2 + 2 * a * v := by
-  have ht : ∀ i, (t i).volume = a * v / 2 := fun i => by
+theorem povrsina_piramide (a va : ℝ) (ha : 0 ≤ a) (t : Fin 4 → Affine.Triangle ℝ P)
+    (h1 : ∀ i, dist ((t i).points 1) ((t i).points 2) = a) (h2 : ∀ i, (t i).height 0 = va) :
+    (volume (pravokotnik 0 0 a a)).toReal + ∑ i, (t i).volume = a ^ 2 + 4 * (a * va / 2) ∧
+    (volume (pravokotnik 0 0 a a)).toReal + ∑ i, (t i).volume = a ^ 2 + 2 * a * va := by
+  have ht : ∀ i, (t i).volume = a * va / 2 := fun i => by
     rw [(Evklid.Generatorji.Obrazci8.ploscina_visina (t i)).1, h1, h2]
   simp only [ht, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [ploscina_pravokotnika 0 0 a a ha, ENNReal.toReal_ofReal (by positivity)]
   constructor <;> push_cast <;> ring
 
 /-- Pravilni šestkotnik z robom a razrežemo na šest enakostraničnih trikotnikov z robom a: ploščina je
-6·a²√3/4.
+6·a²√3/4 (izrek sešteje ploščine šestih trikotnikov; razreza šestkotnika ne dokazuje).
 obrazec: »O = 6 \cdot \dfrac{a^2\sqrt{3}}{4}« -/
 theorem sestkotnik (a : ℝ) (t : Fin 6 → Affine.Triangle ℝ P)
     (h1 : ∀ i, dist ((t i).points 1) ((t i).points 2) = a) (h2 : ∀ i, dist ((t i).points 2) ((t i).points 0) = a)
@@ -598,8 +636,8 @@ private lemma normalna (m σ : ℝ) (v : ℝ≥0) (hv : (v : ℝ) = σ ^ 2) :
     _ = ((gaussianReal 0 1).map (σ * ·)).map (m + ·) := by rw [h1]
     _ = (gaussianReal 0 1).map (fun z => m + σ * z) := Measure.map_map (by fun_prop) (by fun_prop)
 
-/-- X ∼ N(μ, σ²), σ > 0, zᵢ = (xᵢ − μ)/σ: P(x₁ < X < x₂) = Φ(z₂) − Φ(z₁).
-obrazec: »P(x_1 < X < x_2) = \Phi(z_2) - \Phi(z_1)« -/
+/-- X ∼ N(μ, σ²), σ > 0, zᵢ = (xᵢ − μ)/σ: P(x₁ < X < x₂) = Φ(z₂) − Φ(z₁) (Φ je porazdelitvena funkcija; za Φ₀ iz
+slovenskih tabel glej `verjetnost_intervala_obe`). -/
 theorem verjetnost_intervala (m σ x₁ x₂ : ℝ) (v : ℝ≥0) (hσ : 0 < σ) (hv : (v : ℝ) = σ ^ 2) (h : x₁ ≤ x₂) :
     (gaussianReal m v).real (Ioo x₁ x₂) = Φ ((x₂ - m) / σ) - Φ ((x₁ - m) / σ) := by
   rw [normalna m σ v hv, measureReal_def, Measure.map_apply (by fun_prop) measurableSet_Ioo]
@@ -618,7 +656,7 @@ private lemma N01_Iio (t : ℝ) : (gaussianReal 0 1).real (Iio t) = Φ t := by
   have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
   rw [Φ_def, measureReal_def, measureReal_def, measure_congr Iio_ae_eq_Iic]
 
-/-- Simetrija: P(Z < −z) = 1 − Φ(z).
+/-- Simetrija: P(Z < −z) = 1 − Φ(z) (zgornji rep P(Z > z) = 1 − Φ(z) je izrek `zgornji_rep`).
 obrazec: »P(Z < -z) = 1 - \Phi(z)« -/
 theorem simetrija (z : ℝ) : (gaussianReal 0 1).real (Iio (-z)) = 1 - Φ z := by
   have hm : (gaussianReal 0 1).map (fun x => -x) = gaussianReal 0 1 := by
@@ -626,6 +664,35 @@ theorem simetrija (z : ℝ) : (gaussianReal 0 1).real (Iio (-z)) = 1 - Φ z := b
   rw [← hm, measureReal_def, Measure.map_apply (by fun_prop) measurableSet_Iio, ← measureReal_def]
   have : (fun x : ℝ => -x) ⁻¹' Iio (-z) = (Iic z)ᶜ := by ext x; simp
   rw [this, probReal_compl_eq_one_sub measurableSet_Iic, Φ_def]
+
+/-- Φ₀ iz slovenskih tabel: Φ₀(z) = Φ(z) − ½ (pri z ≥ 0 je to P(0 ≤ Z ≤ z), izrek `Φ₀_lastnosti`). -/
+noncomputable def Φ₀ (z : ℝ) : ℝ := Φ z - 1 / 2
+
+theorem Φ_nic : Φ 0 = 1 / 2 := by
+  have h := simetrija 0
+  rw [neg_zero, N01_Iio] at h
+  linarith
+
+/-- Φ₀ je liha in pri z ≥ 0 je Φ₀(z) = P(0 ≤ Z ≤ z). -/
+theorem Φ₀_lastnosti (z : ℝ) : Φ₀ (-z) = -Φ₀ z ∧ (0 ≤ z → Φ₀ z = (gaussianReal 0 1).real (Icc 0 z)) := by
+  refine ⟨?_, fun hz => ?_⟩
+  · have h := simetrija z
+    rw [N01_Iio] at h
+    unfold Φ₀; linarith
+  · have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
+    rw [measureReal_def, ← measure_congr (Ioo_ae_eq_Icc (μ := gaussianReal 0 1) (a := 0) (b := z)),
+      ← measureReal_def, N01_Ioo 0 z hz, Φ_nic]
+    unfold Φ₀; ring
+
+/-- X ∼ N(μ, σ²), σ > 0, zᵢ = (xᵢ − μ)/σ: P(x₁ < X < x₂) = Φ(z₂) − Φ(z₁) velja v obeh dogovorih: s porazdelitveno
+funkcijo Φ(z) = P(Z ≤ z) in s Φ₀(z) = P(0 ≤ Z ≤ z) iz slovenskih tabel (Φ₀(−z) = −Φ₀(z)).
+obrazec: »P(x_1 < X < x_2) = \Phi(z_2) - \Phi(z_1)« -/
+theorem verjetnost_intervala_obe (m σ x₁ x₂ : ℝ) (v : ℝ≥0) (hσ : 0 < σ) (hv : (v : ℝ) = σ ^ 2) (h : x₁ ≤ x₂) :
+    (gaussianReal m v).real (Ioo x₁ x₂) = Φ ((x₂ - m) / σ) - Φ ((x₁ - m) / σ) ∧
+    (gaussianReal m v).real (Ioo x₁ x₂) = Φ₀ ((x₂ - m) / σ) - Φ₀ ((x₁ - m) / σ) := by
+  have h1 := verjetnost_intervala m σ x₁ x₂ v hσ hv h
+  refine ⟨h1, ?_⟩
+  rw [h1]; unfold Φ₀; ring
 
 /-- Φ je strogo naraščajoča: z s Φ(z) = p je en sam. -/
 theorem Φ_narasca : StrictMono Φ := by
@@ -671,6 +738,10 @@ theorem kvantil (m σ z : ℝ) (v : ℝ≥0) (hσ : 0 < σ) (hv : (v : ℝ) = σ
   · rw [hx x, h2] at h
     have h' : Φ ((x - m) / σ) = Φ z := by linarith
     rw [hx x, Φ_narasca.injective h']
+
+/-- Zgornji rep: P(Z > z) = 1 − Φ(z). -/
+theorem zgornji_rep (z : ℝ) : (gaussianReal 0 1).real (Ioi z) = 1 - Φ z := by
+  simpa using (kvantil 0 1 z 1 one_pos (by norm_num)).1.2
 
 end Normalna
 
@@ -819,7 +890,8 @@ example := ploscina_izseka 1 π (by norm_num) (by linarith [pi_pos])
 example := prostornina_stozca (closedBall 0 1) measurableSet_closedBall 0 1 one_pos
 example := prostornina_prizme (closedBall 0 1) measurableSet_closedBall 1 2
 example := ploscina_pravokotnika 0 0 1 2 (by norm_num)
-example := prostornina_vrtenine (fun x => x) 0 1 (by norm_num) continuous_id
+example := prostornina_vrtenine (fun x => 1 / x) 1 2 (by norm_num)
+  (continuousOn_const.div continuousOn_id fun x hx => (show (0 : ℝ) < x by linarith [hx.1]).ne')
 example := prostornina_vrtenine_med (fun x => x ^ 2) (fun x => 2 * x) 0 2 (by norm_num) (by fun_prop) (by fun_prop)
   (fun x _ => sq_nonneg x) (fun x hx => by nlinarith [hx.1, hx.2])
 example := prostornina_krogle 1 (by norm_num)
@@ -844,6 +916,8 @@ example := stranica_stozca 1 2 one_pos (by norm_num) (by norm_num)
 example := povrsina_piramide 1 1 (by norm_num) (fun _ => tP) (fun _ => visina_P.1) (fun _ => visina_P.2)
 example := sestkotnik 1 (fun _ => tE) (fun _ => stranica_E.1) (fun _ => stranica_E.2.1) (fun _ => stranica_E.2.2)
 example := verjetnost_intervala 0 1 (-1) 1 1 one_pos (by norm_num) (by norm_num)
+example := verjetnost_intervala_obe 0 1 (-1) 1 1 one_pos (by norm_num) (by norm_num)
+example := (Φ₀_lastnosti 1).2 (by norm_num)
 example := standardna_interval (-1) 1 (by norm_num)
 example := kvantil 0 1 1 1 one_pos (by norm_num)
 private def Eb : Fin 2 → Set Bool := ![{true}, {false}]
