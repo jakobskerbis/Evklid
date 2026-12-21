@@ -18,11 +18,14 @@ Modeli (dopolnijo »Ni v Leanu (lasten model)« iz Obrazci8.lean):
   ki nastane z vrtenjem lika pod grafom f na [a, b] okoli osi x (prva koordinata je x, druga točka ravnine,
   pravokotne na os).
 * Krogla in polkrogla sta v `EuclideanSpace ℝ (Fin 3)`. Površina krogle (in ukrivljenega dela polkrogle) je odvod
-  prostornine po polmeru; preverba: Mathlibova mera na enotski sferi ima maso 4π (`sfera_mathlib`).
+  prostornine po polmeru; to je skladno z Mathlibovo mero na enotski sferi z maso 4π (`sfera_mathlib`; tudi ta je
+  definirana prek prostornine, zato ni neodvisna preverba).
 * Površina telesa je vsota ploščin likov njegove mreže: osnovni krogi, plašč valja (pravokotnik 2πr × v), plašč
   stožca (krožni izsek s polmerom s in lokom 2πr), stranske ploskve piramide (trikotniki, `Triangle.volume`).
 * Podobnost s faktorjem k > 0 je x ↦ f(H(x)) + t (H središčni razteg, f linearna izometrija, t premik); površina
-  ploskve v prostoru je dvorazsežna Hausdorffova mera μH[2].
+  ploskve v prostoru je sorazmerna dvorazsežni Hausdorffovi meri μH[2] (Mathlibova μH[2] ni normirana na ploščino;
+  za razmerje površin P₂/P₁ konstanta ne šteje). Površina krogle zgoraj je zato podana z odvodom prostornine.
+* Pravilni šestkotnik z robom a razrežemo na šest enakostraničnih trikotnikov z robom a (ploščina je vsota).
 * Normalna porazdelitev N(μ, σ²) je `gaussianReal μ v` z v = σ²; Φ je porazdelitvena funkcija N(0, 1);
   verjetnost dogodka je `μ.real`. Pogojna verjetnost P(A | E) je `cond μ E A` (μ[A|E]).
 * Permutacije s ponavljanjem: beseda dolžine n je w : Fin n → α; štejemo besede, v katerih se vsaka črka pojavi
@@ -43,7 +46,8 @@ open Real MeasureTheory Set Metric Pointwise
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-/-- Dolžina loka krožnice s polmerom r ≥ 0 pri središčnem kotu θ ≥ 0 (krožnica circleMap c r, dolžina = ∫ |γ'|). -/
+/-- Dolžina loka krožnice s polmerom r ≥ 0 od kota 0 do kota θ (krožnica circleMap c r, dolžina = ∫₀^θ |γ'|; pri
+θ ≥ 0 je to dolžina loka s središčnim kotom θ). -/
 theorem dolzina_loka (c : ℂ) (r θ : ℝ) (hr : 0 ≤ r) :
     ∫ t in (0 : ℝ)..θ, ‖deriv (circleMap c r) t‖ = r * θ := by
   simp only [deriv_circleMap, norm_mul, norm_circleMap_zero, Complex.norm_I, mul_one, abs_of_nonneg hr]
@@ -209,7 +213,7 @@ os, leži v vrtenini, ko je x ∈ [a, b] in |p| ≤ |f(x)|. -/
 def vrtenina (f : ℝ → ℝ) (a b : ℝ) : Set (ℝ × ℂ) := {q | q.1 ∈ Icc a b ∧ ‖q.2‖ ≤ |f q.1|}
 
 /-- Prostornina vrtenine, ki nastane z vrtenjem lika pod grafom zvezne f na [a, b] okoli osi x:
-V = π∫ₐᵇ f²(x) dx (f sme menjati predznak: vrtenje lika nad osjo in pod njo da isto telo).
+V = π∫ₐᵇ f²(x) dx (f zvezna na ℝ; sme menjati predznak: vrtenje lika nad osjo in pod njo da isto telo).
 obrazec: »V = \pi \int_a^b f^2(x)\,dx« -/
 theorem prostornina_vrtenine (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) :
     volume (vrtenina f a b) = ENNReal.ofReal (π * ∫ x in a..b, f x ^ 2) := by
@@ -240,10 +244,10 @@ theorem prostornina_vrtenine (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf :
 /-- Vrtenina lika med grafoma 0 ≤ f ≤ g nad [a, b] okoli osi x (kolobarji f(x) ≤ |p| ≤ g(x)). -/
 def vrtenina_med (f g : ℝ → ℝ) (a b : ℝ) : Set (ℝ × ℂ) := {q | q.1 ∈ Icc a b ∧ f q.1 ≤ ‖q.2‖ ∧ ‖q.2‖ ≤ g q.1}
 
-/-- Prostornina vrtenine lika med grafoma zveznih f in g, 0 ≤ f ≤ g na [a, b] (vrtenje okoli osi x):
+/-- Prostornina vrtenine lika med grafoma (na ℝ) zveznih f in g, 0 ≤ f ≤ g na [a, b] (vrtenje okoli osi x):
 V = π∫ₐᵇ (g²(x) − f²(x)) dx.
 obrazec: »V = \pi\int_{x_1}^{x_2} \big(g^2(x) - f^2(x)\big)\,dx«
-pogoj: »0 \le f(x) \le g(x) \text{ in } f, g \text{ zvezni na } [x_1, x_2]« -/
+pogoj: »0 \le f(x) \le g(x) \text{ na } [x_1, x_2] \text{ in } f, g \text{ zvezni}« -/
 theorem prostornina_vrtenine_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Continuous f) (hg : Continuous g)
     (h0 : ∀ x ∈ Icc a b, 0 ≤ f x) (hfg : ∀ x ∈ Icc a b, f x ≤ g x) :
     volume (vrtenina_med f g a b) = ENNReal.ofReal (π * ∫ x in a..b, (g x ^ 2 - f x ^ 2)) := by
@@ -300,7 +304,8 @@ theorem povrsina_krogle (r : ℝ) (hr : 0 < r) :
     simpa using ((hasDerivAt_pow 3 r).const_mul (4 * π)).div_const 3
   rw [this.deriv]; ring
 
-/-- Preverba modela: Mathlibova mera na enotski sferi (`Measure.toSphere`) ima skupno maso 4π. -/
+/-- Skladnost z Mathlibom: mera na enotski sferi (`Measure.toSphere`, definirana prek prostornine stožcev) ima
+skupno maso 4π. -/
 theorem sfera_mathlib : (volume : Measure E3).toSphere univ = ENNReal.ofReal (4 * π) := by
   rw [Measure.toSphere_apply_univ, EuclideanSpace.volume_ball_fin_three]
   simp only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat, ENNReal.ofReal_one, one_pow, one_mul]
@@ -355,8 +360,9 @@ lok je obseg osnovne ploskve 2πr (središčni kot θ = 2πr/s); ploščina pla�
 obrazec: »pl = \pi r s«
 obrazec: »S = \pi r l« -/
 theorem plasc_stozca (r s : ℝ) (hs : 0 < s) (hrs : r ≤ s) :
-    s * (2 * π * r / s) = 2 * π * r ∧ volume (izsek s (2 * π * r / s)) = ENNReal.ofReal (π * r * s) := by
-  refine ⟨by field_simp, ?_⟩
+    ∫ t in (0 : ℝ)..2 * π * r / s, ‖deriv (circleMap 0 s) t‖ = 2 * π * r ∧
+    volume (izsek s (2 * π * r / s)) = ENNReal.ofReal (π * r * s) := by
+  refine ⟨by rw [dolzina_loka 0 s _ hs.le]; field_simp, ?_⟩
   rw [ploscina_izseka s _ hs.le ?_]
   · congr 1; field_simp
   · rw [div_le_iff₀ hs]; nlinarith [pi_pos]
@@ -374,7 +380,7 @@ theorem ploscina_kroga (c : ℂ) (r : ℝ) (hr : 0 ≤ r) : volume (closedBall c
 
 /-- Podobnost s faktorjem k > 0 v prostoru: x ↦ f(H(x)) + t, H = središčni razteg s središčem c in faktorjem k,
 f linearna izometrija (vrtež ali zrcaljenje), t premik. Razdalje se pomnožijo s k (b' = k·b), prostornine s k³,
-površine (dvorazsežna Hausdorffova mera ploskve) s k².
+površine (dvorazsežna Hausdorffova mera μH[2] ploskve, sorazmerna ploščini) s k².
 obrazec: »b' = k \cdot b«
 obrazec: »\dfrac{P_2}{P_1} = k^2« -/
 theorem podobnost (f : E3 ≃ₗᵢ[ℝ] E3) (c t : E3) (k : ℝ) (hk : 0 < k) (K S : Set E3) :
@@ -413,7 +419,8 @@ theorem obseg_kroga (c : ℂ) (r : ℝ) (hr : 0 ≤ r) :
   refine ⟨by rw [h]; ring, by rw [h]; ring, ?_⟩
   rw [h]; field_simp
 
-/-- Dolžina krožnega loka pri središčnem kotu α, podanem v stopinjah (α° = α·π/180 radianov): l = 2πrα/360°.
+/-- Dolžina krožnega loka pri središčnem kotu α, podanem v stopinjah (α° = α·π/180 radianov, 0 ≤ α ≤ 360°):
+l = 2πrα/360° (enakost velja za vsak α).
 obrazec: »l = \dfrac{2\pi r \alpha}{360^\circ}« -/
 theorem lok_stopinje (c : ℂ) (r α : ℝ) (hr : 0 ≤ r) :
     ∫ t in (0 : ℝ)..α * π / 180, ‖deriv (circleMap c r) t‖ = 2 * π * r * α / 360 := by
@@ -434,7 +441,7 @@ private lemma krog (c : ℂ) (r : ℝ) (hr : 0 ≤ r) : volume (closedBall c r) 
   ploscina_kroga c r hr
 
 /-- Stožec z osnovno ploskvijo krog s polmerom r in višino v > 0 (vrh nad poljubno točko c'): V = πr²v/3 = ⅓πr²v,
-in obratno v = 3V/(πr²) (r > 0).
+obratno v = 3V/(πr²) je izrek `visina_stozca`.
 obrazec: »V = \dfrac{\pi r^2 v}{3}«
 obrazec: »V = \dfrac{1}{3}\pi r^2 h«
 obrazec: »V_{\text{cone}} = \dfrac{1}{3}\pi r^2 h« -/
@@ -516,7 +523,7 @@ theorem povrsina_valja (r v : ℝ) (hr : 0 ≤ r) (hv : 0 ≤ v) :
   constructor <;> ring
 
 /-- Površina stožca z mrežo: osnovni krog in plašč (krožni izsek s polmerom s in lokom 2πr), 0 ≤ r ≤ s, s > 0:
-P = πr² + πrs; iz plašča S = πrs je s = S/(πr) (r > 0).
+P = πr² + πrs (obratno s = S/(πr) je izrek `stranica_stozca`).
 obrazec: »P = \pi r^2 + \pi r s« -/
 theorem povrsina_stozca (r s : ℝ) (hr : 0 ≤ r) (hs : 0 < s) (hrs : r ≤ s) :
     (volume (closedBall (0 : ℂ) r)).toReal + (volume (izsek s (2 * π * r / s))).toReal = π * r ^ 2 + π * r * s := by
@@ -620,25 +627,6 @@ theorem simetrija (z : ℝ) : (gaussianReal 0 1).real (Iio (-z)) = 1 - Φ z := b
   have : (fun x : ℝ => -x) ⁻¹' Iio (-z) = (Iic z)ᶜ := by ext x; simp
   rw [this, probReal_compl_eq_one_sub measurableSet_Iic, Φ_def]
 
-/-- X ∼ N(μ, σ²): P(X < x) = Φ((x − μ)/σ); vrednost k = μ + zσ ima P(X < k) = Φ(z) in P(X > k) = 1 − Φ(z).
-obrazec: »k = \mu + z\sigma«
-obrazec: »x = \mu + z\sigma« -/
-theorem kvantil (m σ z : ℝ) (v : ℝ≥0) (hσ : 0 < σ) (hv : (v : ℝ) = σ ^ 2) :
-    (gaussianReal m v).real (Iio (m + z * σ)) = Φ z ∧ (gaussianReal m v).real (Ioi (m + z * σ)) = 1 - Φ z := by
-  have hpre : ∀ t, (fun y => m + σ * y) ⁻¹' Iio t = Iio ((t - m) / σ) := by
-    intro t; ext y; simp only [mem_preimage, mem_Iio, lt_div_iff₀ hσ]; constructor <;> intro h <;> linarith
-  have h1 : (gaussianReal m v).real (Iio (m + z * σ)) = Φ z := by
-    rw [normalna m σ v hv, measureReal_def, Measure.map_apply (by fun_prop) measurableSet_Iio, hpre,
-      ← measureReal_def, N01_Iio]
-    congr 1; field_simp; ring
-  refine ⟨h1, ?_⟩
-  have hv0 : v ≠ 0 := by
-    intro h0; rw [h0, NNReal.coe_zero] at hv; nlinarith
-  have := nullSingletonClass_gaussianReal (μ := m) hv0
-  have hI : Ioi (m + z * σ) = (Iic (m + z * σ))ᶜ := by ext; simp
-  rw [hI, probReal_compl_eq_one_sub measurableSet_Iic, ← h1, measureReal_def, measureReal_def,
-    measure_congr Iio_ae_eq_Iic]
-
 /-- Φ je strogo naraščajoča: z s Φ(z) = p je en sam. -/
 theorem Φ_narasca : StrictMono Φ := by
   intro a b hab
@@ -652,6 +640,37 @@ theorem Φ_narasca : StrictMono Φ := by
     simpa using hab
   have : 0 < (gaussianReal 0 1).real (Ioo a b) := ENNReal.toReal_pos hpos.ne' (measure_ne_top _ _)
   linarith
+
+/-- X ∼ N(μ, σ²), σ > 0: vrednost k = μ + zσ ima P(X < k) = Φ(z) in P(X > k) = 1 − Φ(z); obratno je x s
+P(X < x) = Φ(z) (ali P(X > x) = 1 − Φ(z)) natanko x = μ + zσ (Φ je strogo naraščajoča).
+obrazec: »k = \mu + z\sigma«
+obrazec: »x = \mu + z\sigma« -/
+theorem kvantil (m σ z : ℝ) (v : ℝ≥0) (hσ : 0 < σ) (hv : (v : ℝ) = σ ^ 2) :
+    ((gaussianReal m v).real (Iio (m + z * σ)) = Φ z ∧ (gaussianReal m v).real (Ioi (m + z * σ)) = 1 - Φ z) ∧
+    (∀ x, (gaussianReal m v).real (Iio x) = Φ z → x = m + z * σ) ∧
+    (∀ x, (gaussianReal m v).real (Ioi x) = 1 - Φ z → x = m + z * σ) := by
+  have hpre : ∀ t, (fun y => m + σ * y) ⁻¹' Iio t = Iio ((t - m) / σ) := by
+    intro t; ext y; simp only [mem_preimage, mem_Iio, lt_div_iff₀ hσ]; constructor <;> intro h <;> linarith
+  have h1 : ∀ z', (gaussianReal m v).real (Iio (m + z' * σ)) = Φ z' := by
+    intro z'
+    rw [normalna m σ v hv, measureReal_def, Measure.map_apply (by fun_prop) measurableSet_Iio, hpre,
+      ← measureReal_def, N01_Iio]
+    congr 1; field_simp; ring
+  have hv0 : v ≠ 0 := by
+    intro h0; rw [h0, NNReal.coe_zero] at hv; nlinarith
+  have := nullSingletonClass_gaussianReal (μ := m) hv0
+  have h2 : ∀ z', (gaussianReal m v).real (Ioi (m + z' * σ)) = 1 - Φ z' := by
+    intro z'
+    have hI : Ioi (m + z' * σ) = (Iic (m + z' * σ))ᶜ := by ext; simp
+    rw [hI, probReal_compl_eq_one_sub measurableSet_Iic, ← h1, measureReal_def, measureReal_def,
+      measure_congr Iio_ae_eq_Iic]
+  have hx : ∀ x, x = m + (x - m) / σ * σ := fun x => by field_simp; ring
+  refine ⟨⟨h1 z, h2 z⟩, fun x h => ?_, fun x h => ?_⟩
+  · rw [hx x, h1] at h
+    rw [hx x, Φ_narasca.injective h]
+  · rw [hx x, h2] at h
+    have h' : Φ ((x - m) / σ) = Φ z := by linarith
+    rw [hx x, Φ_narasca.injective h']
 
 end Normalna
 
@@ -809,7 +828,7 @@ example := prostornina_polkrogle 1 (by norm_num)
 example := plasc_stozca 1 2 (by norm_num) (by norm_num)
 example := plasc_valja 1 2 (by norm_num)
 example := ploscina_kroga 0 1 (by norm_num)
-example := podobnost (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))) 0 0 2 two_pos univ univ
+example := podobnost (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))) 0 0 2 two_pos (ball 0 1) (ball 0 1)
 example := obseg_kroga 0 1 (by norm_num)
 example := lok_stopinje 0 1 90 (by norm_num)
 example := izsek_stopinje 1 90 (by norm_num) (by norm_num)
@@ -834,7 +853,7 @@ private lemma Eb_disjunktni : Pairwise (Function.onFun Disjoint Eb) := fun i j h
   fin_cases i <;> fin_cases j <;> simp_all [Function.onFun, Eb]
 private lemma Eb_unija : ⋃ j, Eb j = univ := by ext b; cases b <;> simp [Fin.exists_fin_two, Eb]
 
-example := bayes (Measure.dirac true) Eb Eb_merljivi Eb_disjunktni Eb_unija Ab (measurableSet_singleton _) 0
+example := bayes (Measure.count : Measure Bool) Eb Eb_merljivi Eb_disjunktni Eb_unija Ab (measurableSet_singleton _) 0
 
 end Primeri
 
