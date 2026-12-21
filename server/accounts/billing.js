@@ -144,13 +144,14 @@ export function migrateBilling(db) {
 
 // Prvo podaljšanje naročnine (konec obdobja periodEnd, nato vsak mesec ali leto), ki je vsaj minMs po zdaj:
 // nova cena velja šele tedaj, da je e-pošta poslana vsaj 30 dni prej.
-// Vsako podaljšanje od konca obdobja (sidro), brez prelivanja dneva (AUDIT-256: 31. 1. + 1 mesec = 28. 2., ne 3. 3.).
-export function firstRenewalAfter(periodEnd, interval, minMs) {
+// Vsako podaljšanje od konca obdobja, brez prelivanja dneva (AUDIT-256: 31. 1. + 1 mesec = 28. 2., ne 3. 3.).
+// sidro: dan sidra naročnine, kadar ga konec obdobja ne pove (konec 28. 2. pri sidru 31. → naslednje 31. 3.).
+export function firstRenewalAfter(periodEnd, interval, minMs, sidro) {
   const t0 = Date.parse(periodEnd);
   if (!Number.isFinite(t0)) return null;
   const korak = interval === "year" ? 12 : 1;
   let t = t0;
-  for (let i = 1; i <= 40 && t < minMs; i++) t = dodajMeseceUtc(t0, i * korak);
+  for (let i = 1; i <= 40 && t < minMs; i++) t = dodajMeseceUtc(t0, i * korak, sidro);
   return new Date(t).toISOString();
 }
 
@@ -941,6 +942,14 @@ export function mountBilling(app, ctx) {
   // Tik pred podaljšanjem (3 dni prej) se cena v Stripu zamenja brez proracije, da je naslednji račun po novi ceni.
   const APPLY_BEFORE_MS = 3 * 86400000;
   const changeOf = (parentId) => db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(parentId) || null;
+  // Dan sidra (AUDIT-256): konec obdobja na zadnji dan meseca (28. 2.) ne pove sidra 31.; pove ga začetek plačanega
+  // obdobja (invoice.paid), ki se konča ob tem koncu. Brez zapisa ali sredi meseca: dan konca (undefined).
+  const sidroNarocnine = (p) => {
+    const end = Date.parse(p.sub_period_end);
+    const s0 = Number.isFinite(end) && p.sub_id && paidPeriods?.periodStart ? paidPeriods.periodStart(p.id, p.sub_id, end) : 0;
+    const d = new Date(end);
+    return s0 && d.getUTCDate() === new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate() ? Math.max(d.getUTCDate(), new Date(s0).getUTCDate()) : undefined;
+  };
   // Stopnje profilov računa: najprej profil s sedežem (najstarejši), kot isPremiumChild.
   const levelsOf = (parentId) => childIds(parentId).sort((a, b) => a - b).map((id) => levelOf(id));
   async function levelChanges(now, out, appUrl) {
@@ -966,7 +975,7 @@ export function mountBilling(app, ctx) {
           // Dražje: podaljšanje vsaj 30 dni po e-pošti. Ceneje (prehod navzdol): že naslednje podaljšanje, da
           // naročnik nižje stopnje ne plača še enega obdobja po višji ceni.
           const up = to.amount > plan.amount;
-          const effective = firstRenewalAfter(p.sub_period_end, plan.interval, now.getTime() + (up ? 30 * 86400000 : 0));
+          const effective = firstRenewalAfter(p.sub_period_end, plan.interval, now.getTime() + (up ? 30 * 86400000 : 0), sidroNarocnine(p));
           if (!effective) continue;
           db.prepare(
             "INSERT INTO plan_changes (parent_id, sub_id, from_key, to_key, effective_at, notified_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(parent_id) DO UPDATE SET sub_id = excluded.sub_id, from_key = excluded.from_key, to_key = excluded.to_key, effective_at = excluded.effective_at, notified_at = excluded.notified_at, applied_at = NULL",
