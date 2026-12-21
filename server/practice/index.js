@@ -30,6 +30,7 @@ import { GIMNAZIJA_FIZ_SS23 } from "./generators/gimnazija-fiz-ss23.js";
 import { GIMNAZIJA_KEM_SS } from "./generators/gimnazija-kem-ss.js";
 import { NAR_GENERATORS } from "./generators/nar.js";
 import { BIO_GENERATORS } from "./generators/bio.js";
+import { RAZVRSCANJE_OBLIKE } from "./generators/razvrscanje-oblike.js";
 import { TEK_MAT_OS } from "./generators/tek-mat-os.js";
 import { TEK_MAT_SS } from "./generators/tek-mat-ss.js";
 import { TEK_FIZ } from "./generators/tek-fiz.js";
@@ -78,6 +79,8 @@ export const GENERATORS = [
   // naravoslovje OŠ 6. in 7. razred
   ...NAR_GENERATORS,
   ...BIO_GENERATORS,
+  // Dodatne oblike vprašanj za nabore za razvrščanje (NAR in BIO): manj ponovitev iste naloge.
+  ...RAZVRSCANJE_OBLIKE,
   // Tekmovanja (razdelek »Tekmovanja«): samo težje naloge v slogu tekmovanj.
   ...TEK_MAT_OS,
   ...TEK_MAT_SS,

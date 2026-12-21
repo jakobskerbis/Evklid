@@ -8,7 +8,7 @@ import { SETS as BIO } from "../../../public/sim/bio-data.js";
 
 const SETS = { ...NAR, ...BIO };
 
-const TOPIC_SETS = {
+export const NAR_TOPIC_SETS = {
   "NAR-OS-6/naravoslovni-postopki": ["postopki"],
   "NAR-OS-6/mikroskop-in-celica": ["celica"],
   "NAR-OS-6/agregatna-stanja": ["agregatna"],
@@ -86,7 +86,7 @@ export function sortTask(set, level, r) {
   };
 }
 
-export const NAR_GENERATORS = Object.entries(TOPIC_SETS).map(([topic, sets]) => ({
+export const NAR_GENERATORS = Object.entries(NAR_TOPIC_SETS).map(([topic, sets]) => ({
   id: `nar-${topic.split("/")[1]}`,
   topics: [topic],
   gen(level, r) {
