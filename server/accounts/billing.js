@@ -21,6 +21,7 @@ import { CREDIT_PACKS, packById, creditUsdFor, conversationsFor } from "../placi
 import { migrateTerms, insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, subItem, firstChargeText, consentText, livePayBlocked, LIVE_BLOCKED, TERMS_VERSION } from "./potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
 import { kotOpravilo, opravila } from "../proces/opravila.js";
+import { dodajMeseceUtc } from "./meseci.js";
 
 // Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/vmesnik/pogoji-potrditev.test.js primerja vsa besedila.
 export const ADULT_TEXT = "Sem polnoletna oseba in plačujem za svoj profil ali kot starš oziroma skrbnik.";
@@ -143,14 +144,14 @@ export function migrateBilling(db) {
 
 // Prvo podaljšanje naročnine (konec obdobja periodEnd, nato vsak mesec ali leto), ki je vsaj minMs po zdaj:
 // nova cena velja šele tedaj, da je e-pošta poslana vsaj 30 dni prej.
+// Vsako podaljšanje od konca obdobja (sidro), brez prelivanja dneva (AUDIT-256: 31. 1. + 1 mesec = 28. 2., ne 3. 3.).
 export function firstRenewalAfter(periodEnd, interval, minMs) {
-  const d = new Date(periodEnd);
-  if (!Number.isFinite(d.getTime())) return null;
-  for (let i = 0; i < 40 && d.getTime() < minMs; i++) {
-    if (interval === "year") d.setUTCFullYear(d.getUTCFullYear() + 1);
-    else d.setUTCMonth(d.getUTCMonth() + 1);
-  }
-  return d.toISOString();
+  const t0 = Date.parse(periodEnd);
+  if (!Number.isFinite(t0)) return null;
+  const korak = interval === "year" ? 12 : 1;
+  let t = t0;
+  for (let i = 1; i <= 40 && t < minMs; i++) t = dodajMeseceUtc(t0, i * korak);
+  return new Date(t).toISOString();
 }
 
 // Paket, ki naj velja ob naslednjem podaljšanju (prehod stopnje, j 2026-11-01), ali null (ni spremembe).
@@ -778,11 +779,9 @@ export function mountBilling(app, ctx) {
       const months = plan.interval === "year" ? 12 : 1;
       const real0 = p.sub_id && paidPeriods?.periodStart ? paidPeriods.periodStart(p.id, p.sub_id, end) : 0;
       let start = real0;
-      if (!start) {
-        const startD = new Date(end);
-        startD.setUTCMonth(startD.getUTCMonth() - months);
-        start = startD.getTime();
-      }
+      // Ocena brez zapisa plačila: konec − 1 mesec (leto) brez prelivanja dneva (AUDIT-256: 31. 3. → 28. 2., ne 3. 3.;
+      // prelit začetek je bil lahko v prihodnosti in možnost odstopa je izginila).
+      if (!start) start = dodajMeseceUtc(end, -months);
       const g = planGuarantee(plan, p.country ? (!plan.currency || plan.currency === "EUR" ? eurVatFor(p.country) : vatRateFor(p.country)) : undefined);
       const since = sqlTime(start);
       const spent = [...childIds(p.id)].reduce((t, id) => t + (aiUsage?.spentSince?.(id, since) || 0), 0) + (aiUsage?.orphanSpent?.(p.id, since) || 0);
