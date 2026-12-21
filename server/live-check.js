@@ -14,8 +14,8 @@
 // Vse izklopi EVKLID_LIVE_CHECK=0. Stroški: docs/stroski-ai.md, kakovost: docs/kakovost.md.
 import "./env.js";
 import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
-import { joinThousands, digitGap } from "../public/graph/math.js";
-import { parse, compile, calcText } from "../public/graph/math.js";
+import { joinThousands, digitGap, parse, compile, calcText } from "../public/graph/math.js";
+import { zaokrozitev, zaokrozitevResitve } from "./preverjanje/zaokrozitev.js";
 import { verifyAi } from "../public/scan/verify.js";
 import { checkArithmetic } from "./lesson-math.js";
 import { diagnose } from "./practice/check.js";
@@ -1507,22 +1507,22 @@ export function claimNote(text, pre) {
       const y = num(texToText(String(p.answerTex)));
       if (y === null) return null;
       const hit = vals.some((val) => {
-        const x = num(val);
-        const dec = /[.,](\d+)$/.exec(val)?.[1].length ?? 0;
-        return x !== null && Math.abs(x - y) <= (dec ? 1.01 * 10 ** -dec : 1e-9) * Math.max(1, Math.abs(y));
+        const x = num(val); // AUDIT-237: zaokrožena ali odrezana vrednost, ne katera koli v eni enoti zadnjega mesta
+        return x !== null && zaokrozitev(x, val, y) === "da";
       });
       // Drugačno število je lahko vmesni rezultat (»56« za 7 · 8 pri 7 · 8 + 2): o napaki sodi model, ne koda.
       if (!hit) return null;
     } else {
       const sols = solverValues(p.answerTex);
-      let right = false;
+      let [right, unsure] = [false, false];
       for (const val of vals) {
         const r = verifyAi(p.problem, { kind: "equation", variable: c.v, solutions: [val] });
         if (r.reason === "parse") return null;
-        if (r.reason !== "wrong" || (sols.length && !r.zunajObmocja && nearSolver({ v: c.v, val, approx: false }, sols))) right = true; // AUDIT-240: pol ni zaokrožitev
+        const k = r.reason !== "wrong" ? "da" : sols.length && !r.zunajObmocja ? zaokrozitevResitve(c.v, num(val), val, sols) : "ne"; // AUDIT-240: pol ni zaokrožitev
+        [right, unsure] = [right || k === "da", unsure || k === "nejasno"]; // AUDIT-237: »2,4« za 2,5 ni zaokrožitev; »1,42« za √2 brez sodbe kode
       }
       if (!right) {
-        if (vals.length > 1) return null;
+        if (vals.length > 1 || unsure) return null;
         wrong = `${c.v} = ${c.shown || c.val}`;
         if (sols.length === 1) slip = slipNote(num(vals[0]), sols[0].x, c.shown || c.val);
       }

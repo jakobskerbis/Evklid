@@ -1,0 +1,39 @@
+// Ali je učenčeva decimalna vrednost zaokrožitev točne vrednosti? (AUDIT-237, j 21. 12. 2026)
+// Prej je sodba končne vrednosti v klepetu (claimNote v server/live-check.js) dopuščala eno enoto zadnjega zapisanega
+// mesta, zato je bil »x = 2,4« pri 4x = 10 (točno 2,5) »pravilno«. Zdaj:
+//   "da"       vrednost je točna, pravilno zaokrožena (pol enote zadnjega mesta) ali odrezana proti ničli (»0,66« za 2/3);
+//   "ne"       točna vrednost ima končen zapis s toliko decimalkami (2,5), zapisana pa je druga (2,4), ali pa je
+//              razlika večja od ene enote zadnjega mesta;
+//   "nejasno"  do ene enote zadnjega mesta, a ne zaokroženo ne odrezano (»1,42« za √2), ali zapis brez veljavne števke
+//              (»0,0« za 0,04): koda ne sodi, presodi model.
+// Vrednost brez decimalk (»3« za 10/3) je "da" samo, če je točna.
+// Nov modul, ker server/live-check.js ne sme rasti (test/skripte/velikost-meje.json); ne nadomesti nobenega modula.
+
+const decimalke = (zapis) => /[.,](\d+)\s*$/.exec(String(zapis))?.[1].length ?? 0;
+
+/** x: prebrana vrednost, zapis: kot jo je učenec napisal (»2,4«), y: točna vrednost. */
+export function zaokrozitev(x, zapis, y) {
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return "ne";
+  const tocno = 1e-9 * Math.max(1, Math.abs(y));
+  if (Math.abs(x - y) <= tocno) return "da";
+  const dec = decimalke(zapis);
+  if (!dec) return "ne";
+  const enota = 10 ** -dec;
+  const rob = 1e-9 * enota + 4 * Number.EPSILON * Math.max(1, Math.abs(y));
+  const razlika = Math.abs(x - y);
+  if (razlika > 1.01 * enota) return "ne";
+  // točna vrednost ima končen zapis s toliko decimalkami: druga vrednost ni zaokrožitev
+  // (odstopanje merjeno v enotah zadnjega mesta, ne relativno: »46,6666666« za 140/3 je odrezano, ne končen zapis)
+  const q = Math.abs(y / enota);
+  if (Math.abs(q - Math.round(q)) <= 1e-9 + 4 * Number.EPSILON * q) return "ne";
+  if (x === 0) return "nejasno";
+  if (razlika <= 0.5 * enota + rob) return "da";
+  const odrezano = Math.sign(x) === Math.sign(y) && Math.abs(x) <= Math.abs(y) && Math.abs(y) - Math.abs(x) < enota - rob;
+  return odrezano ? "da" : "nejasno";
+}
+
+/** Najboljši izid proti rešitvam reševalnika za neznanko v (sols: [{ v, x }]). */
+export function zaokrozitevResitve(v, x, zapis, sols) {
+  const izidi = sols.filter((r) => r.v === v).map((r) => zaokrozitev(x, zapis, r.x));
+  return izidi.includes("da") ? "da" : izidi.includes("nejasno") ? "nejasno" : "ne";
+}
