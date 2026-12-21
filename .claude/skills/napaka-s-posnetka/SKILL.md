@@ -97,7 +97,7 @@ j-jev posnetek. Možnosti:
 
 ZAKLJUČENO nastavi **samo j** (README registra §6): Claude ga vpiše šele, ko j na kartici združi, z virom
 »j, kartica <datum>«. P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
-različico) in potrditev ChatGPT, kot pri drugih P1 v registru; do takrat ostane PRIPRAVLJENO ZA PONOVNI PREGLED.
+različico) in potrditev ChatGPT (razen varnostnih, §3), kot pri drugih P1 v registru; do takrat ostane PRIPRAVLJENO ZA PONOVNI PREGLED.
 
 ## 9. Učenje iz napak
 
