@@ -10,23 +10,34 @@ Dogovori zapisa so v Obrazci.lean (koti v radianih: 180° = π, 360° = 2π).
 Zapis v docstringu (bere ga scripts/lean-popis.mjs): `obrazec: »<dobesedni niz iz polja formula>«`.
 Modeli:
 * Lik ABCD je zaporedje oglišč v realnem prostoru s skalarnim produktom; paralelogram: D − A = C − B; romb še
-  |BC| = |AB|. Obseg je vsota dolžin stranic, a = |AB|, b = |BC|, c = |CD|.
+  |BC| = |AB|; deltoid: |AB| = |DA| in |BC| = |CD|. Obseg je vsota dolžin stranic. Katera dolžina je a, b, c, pove
+  docstring vsakega izreka (npr. pri enakokrakem trikotniku je c = |AB| osnovnica, b = |BC| = |CA| krak).
 * Ploščina lika in prostornina telesa sta Lebesguova mera (`volume`): pravokotnik [0, a] × [0, b] v ℝ² = Fin 2 → ℝ,
   kvader [0, a] × [0, b] × [0, c] v ℝ³; paralelogram z ogliščem A in stranicama u = AB, w = AD je A + {s·u + t·w :
   s, t ∈ [0, 1]} v `EuclideanSpace ℝ (Fin 2)`; v_a je dolžina pravokotnice w − t·u na u; trapez je lik med premicama
-  nad [0, v] (osnovnici a in c sta navpični daljici pri x = 0 in x = v). Površina kvadra je vsota ploščin šestih ploskev.
-* Enakokraki trapez je v ℂ (x = Re, y = Im): A(−a/2, 0), B(a/2, 0), C(c/2, v), D(−c/2, v); vsak enakokraki trapez je
-  tak po premiku in vrtežu. D' je nožišče višine iz D na AB.
+  nad [0, v] (osnovnici a in c sta navpični daljici pri x = 0 in x = v). Diagonali romba sta e = ‖u + w‖ in
+  f = ‖w − u‖. Štirikotnik ABCD s pravokotnima diagonalama (deltoid, romb, kvadrat) je po premiku in vrtežu lik
+  A(0, 0), B(t, f₁), C(e, 0), D(t, −f₂) z 0 < t < e: lik med lomljenkama −f₂·g in f₁·g, g(x) = min(x/t, (e − x)/(e − t));
+  e = |AC|, f = |BD| = f₁ + f₂. Površina kvadra je vsota ploščin njegovih šestih ploskev: seznam ploskev
+  (dve a × b, dve a × c, dve b × c) je del modela.
+* Trapez je v ℂ (x = Re, y = Im) po premiku in vrtežu postavljen tako, da je A = 0, B = a na realni osi,
+  D = (p, v), C = (p + c, v) z osnovnicama a = |AB| > c = |CD| (AB ∥ CD, ni paralelogram); enakokrak pomeni enaka
+  kraka |BC| = |AD| = b. Simetrija (p = (a − c)/2, α = β, γ = δ) je dokazana, ne privzeta. D' = (p, 0) je nožišče
+  višine iz D na AB.
 * Razdalja točke T do premice (podprostora) s je |T T₀|, T₀ = pravokotna projekcija; T' je zrcalna slika (`reflection`).
 * Statistika: x̄ = (Σ xᵢ)/n, σ² = (Σ (xᵢ − x̄)²)/n; pri frekvencah fᵢ x̄ = (Σ fᵢxᵢ)/Σ fᵢ in σ² = Σ fᵢ(xᵢ − x̄)²/Σ fᵢ.
-* Krožnici se dotikata od zunaj, ko dotikališče T leži na daljici O₁O₂ (|O₁T| = r₁, |O₂T| = r₂), in od znotraj, ko O₁
-  leži na daljici O₂T.
+* Krožnici se dotikata od zunaj (`Sphere.IsExtTangent`: skupna točka T leži na daljici O₁O₂) ali od znotraj
+  (`Sphere.IsIntTangent`: skupna točka T, O₁ leži na daljici O₂T), kot v Mathlibu.
 * N-kotnik (N = n + 3) ima oglišča 0, 1, …, N − 1 po vrsti; diagonala je par nesosednjih oglišč.
 * Koti štirikotnika, krožnice in tangent so v ravnini (`finrank ℝ V = 2`, izbrana orientacija). Konveksen štirikotnik
   ABCD v pozitivni smeri: vsi štirje usmerjeni notranji koti (npr. ∡ B A D) imajo predznak +. Točki na istem loku
   tetive AB: usmerjena kota ∡ A C B in ∡ A D B imata enak predznak. Obodni kot ACB na večjem loku ima 2·∠ACB ≤ π.
-  Krožnica je `Sphere` s središčem O = s.center; premica AT je tangenta v A (`IsTangentAt`).
-* Pravilni n-kotnik: oglišča ω^j = exp(2πij/n) na enotski krožnici v ℂ; vrtež okoli središča za φ je z ↦ e^{iφ}·z.
+  Krožnica je `Sphere` s središčem O = s.center; premica AT je tangenta v A (`IsTangentAt`). Kot med tangento AT in
+  tetivo AB je enak obodnemu kotu ACB, kadar C leži na loku na drugi strani tetive kot T (enak predznak ∡TAB in
+  ∡ACB). Simetrala kota AVB: točka T v notranjosti kota (∡AVT in ∡TVB imata predznak ∡AVB) z ∠AVT = ∠TVB;
+  razdalja do kraka je razdalja do njegove nosilke (pravokotna projekcija na premico VA oz. VB).
+* Pravilni n-kotnik: oglišča ω^j = exp(2πij/n) na enotski krožnici v ℂ; vrtež okoli središča za φ je z ↦ e^{iφ}·z;
+  zunanji kot je α' = π − α.
 * Graf je enostaven končen graf (`SimpleGraph`); »brez trikotnika« je `CliqueFree 3`.
 -/
 module
@@ -60,6 +71,12 @@ theorem obseg_paralelograma (A B C D : P) (h : D -ᵥ A = C -ᵥ B) :
   have h2 : dist D A = dist B C := by
     rw [dist_eq_norm_vsub V D A, h, ← dist_eq_norm_vsub V, dist_comm]
   refine ⟨?_, ?_, ?_⟩ <;> rw [h1, h2] <;> ring
+
+/-- Obseg deltoida ABCD z a = |AB| = |DA| in b = |BC| = |CD|: o = 2a + 2b.
+obrazec: »o = 2a + 2b« -/
+theorem obseg_deltoida (A B C D : P) (h₁ : dist D A = dist A B) (h₂ : dist C D = dist B C) :
+    dist A B + dist B C + dist C D + dist D A = 2 * dist A B + 2 * dist B C := by
+  rw [h₁, h₂]; ring
 
 /-- Obseg romba (in kvadrata): o = 4a.
 obrazec: »o = 4a« -/
@@ -129,6 +146,14 @@ theorem diagonala_paralelograma (A B C D : P) (h : D -ᵥ A = C -ᵥ B) :
       InnerProductGeometry.angle_neg_right, InnerProductGeometry.angle_comm]
     ring
   rw [← hang, sq, sq, sq, law_cos A B C, dist_comm C B]
+
+/-- Dotik krožnic s središčema O₁, O₂ in polmeroma r₁, r₂: od zunaj |O₁O₂| = r₁ + r₂, od znotraj |O₁O₂| = r₂ − r₁.
+obrazec: »|O_1O_2| = r_1 + r_2«
+obrazec: »|O_1O_2| = r_2 - r_1« -/
+theorem dotik_kroznic (s₁ s₂ : Sphere P) :
+    (s₁.IsExtTangent s₂ → dist s₁.center s₂.center = s₁.radius + s₂.radius) ∧
+    (s₁.IsIntTangent s₂ → dist s₁.center s₂.center = s₂.radius - s₁.radius) :=
+  ⟨fun h => h.dist_center, fun h => h.dist_center⟩
 
 end Liki
 
@@ -238,6 +263,49 @@ theorem ploscina_trapeza (l₀ l₁ a c v : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c) (
       field_simp; ring
     nlinarith [mul_nonneg ha (sub_nonneg.2 h2), mul_nonneg hc h1]
 
+/-- Štirikotnik s pravokotnima diagonalama e = |AC| in f = |BD| = f₁ + f₂ (deltoid, romb, kvadrat): S = e·f/2.
+obrazec: »S = \dfrac{e \cdot f}{2}« -/
+theorem ploscina_pravokotni_diagonali (e t f₁ f₂ : ℝ) (ht : 0 < t) (hte : t < e) (hf₁ : 0 ≤ f₁) (hf₂ : 0 ≤ f₂) :
+    volume.real (regionBetween (fun x => -f₂ * min (x / t) ((e - x) / (e - t)))
+      (fun x => f₁ * min (x / t) ((e - x) / (e - t))) (Set.Icc 0 e)) = e * (f₁ + f₂) / 2 := by
+  have he : 0 < e - t := by linarith
+  have hg : ∀ x ∈ Set.Icc (0:ℝ) e, 0 ≤ min (x / t) ((e - x) / (e - t)) := fun x hx =>
+    le_min (div_nonneg hx.1 ht.le) (div_nonneg (by linarith [hx.2]) he.le)
+  rw [Measure.real, Measure.volume_eq_prod, volume_regionBetween_eq_integral
+    (Continuous.integrableOn_Icc (by fun_prop)) (Continuous.integrableOn_Icc (by fun_prop)) measurableSet_Icc]
+  · rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by linarith)]
+    have hfun : (fun x => f₁ * min (x / t) ((e - x) / (e - t))) - (fun x => -f₂ * min (x / t) ((e - x) / (e - t)))
+        = fun x => (f₁ + f₂) * min (x / t) ((e - x) / (e - t)) := by
+      funext x; simp only [Pi.sub_apply]; ring
+    rw [hfun, intervalIntegral.integral_const_mul]
+    have hc : Continuous fun x : ℝ => min (x / t) ((e - x) / (e - t)) := by fun_prop
+    rw [← intervalIntegral.integral_add_adjacent_intervals (b := t) (hc.intervalIntegrable _ _)
+      (hc.intervalIntegrable _ _)]
+    have h1 : (∫ x in (0:ℝ)..t, min (x / t) ((e - x) / (e - t))) = ∫ x in (0:ℝ)..t, x / t := by
+      apply intervalIntegral.integral_congr
+      intro x hx
+      rw [Set.uIcc_of_le ht.le] at hx
+      apply min_eq_left
+      rw [div_le_div_iff₀ ht he]
+      nlinarith [hx.1, hx.2]
+    have h2 : (∫ x in t..e, min (x / t) ((e - x) / (e - t))) = ∫ x in t..e, (e - x) / (e - t) := by
+      apply intervalIntegral.integral_congr
+      intro x hx
+      rw [Set.uIcc_of_le hte.le] at hx
+      apply min_eq_right
+      rw [div_le_div_iff₀ he ht]
+      nlinarith [hx.1, hx.2]
+    have hval : (∫ x in (0:ℝ)..t, x / t) + (∫ x in t..e, (e - x) / (e - t)) = e / 2 := by
+      rw [intervalIntegral.integral_div, intervalIntegral.integral_div, integral_id,
+        intervalIntegral.integral_sub intervalIntegrable_const intervalIntegral.intervalIntegrable_id,
+        integral_id, intervalIntegral.integral_const, smul_eq_mul]
+      field_simp; ring
+    rw [h1, h2, hval, ENNReal.toReal_ofReal (mul_nonneg (by linarith) (by linarith))]
+    ring
+  · intro x hx
+    have := hg x hx
+    nlinarith
+
 end Ploscine
 
 /-! ## Enakokraki trapez -/
@@ -248,36 +316,46 @@ open Complex
 
 local notation "cj" => starRingEnd ℂ
 
-private lemma kot_zrcalno (x y z : ℂ) : ∠ (-cj x) (-cj y) (-cj z) = ∠ x y z := by
+private lemma kot_zrcalno (a : ℝ) (x y z : ℂ) : ∠ ((a : ℂ) - cj x) (a - cj y) (a - cj z) = ∠ x y z := by
   let f : ℂ ≃ₗᵢ[ℝ] ℂ := Complex.conjLIE.trans (LinearIsometryEquiv.neg ℝ)
   have h := f.toLinearIsometry.angle_map (x - y) (z - y)
   simp only [EuclideanGeometry.angle, vsub_eq_sub]
-  convert h using 2 <;> simp [f, map_sub]
+  convert h using 2 <;> simp [f, map_sub] <;> ring
 
-/-- Enakokraki trapez A(−a/2, 0), B(a/2, 0), C(c/2, v), D(−c/2, v) s krakom b = |BC| in nožiščem D'(−c/2, 0):
-v² = b² − ((a − c)/2)², |AD'| = (a − c)/2, α = β in γ = δ.
+/-- Enakokraki trapez ABCD (A = 0, B = a, C = (p + c, v), D = (p, v), c < a, kraka |BC| = |AD| = b) z nožiščem
+D' = (p, 0): v² = b² − ((a − c)/2)², |AD'| = (a − c)/2, α = β in γ = δ.
 obrazec: »v^2 = b^2 - \left(\dfrac{a - c}{2}\right)^2«
 obrazec: »|AD'| = \dfrac{a - c}{2}«
 obrazec: »\alpha = \beta,\quad \gamma = \delta« -/
-theorem enakokraki_trapez (a c v : ℝ) (hca : c ≤ a) :
-    let A : ℂ := ⟨-a / 2, 0⟩
-    let B : ℂ := ⟨a / 2, 0⟩
-    let C : ℂ := ⟨c / 2, v⟩
-    let D : ℂ := ⟨-c / 2, v⟩
-    v ^ 2 = dist B C ^ 2 - ((a - c) / 2) ^ 2 ∧ dist A ⟨-c / 2, 0⟩ = (a - c) / 2 ∧
+theorem enakokraki_trapez (a c p h : ℝ) (hca : c < a)
+    (hkrak : dist (a : ℂ) ⟨p + c, h⟩ = dist (0 : ℂ) ⟨p, h⟩) :
+    let A : ℂ := 0
+    let B : ℂ := a
+    let C : ℂ := ⟨p + c, h⟩
+    let D : ℂ := ⟨p, h⟩
+    h ^ 2 = dist B C ^ 2 - ((a - c) / 2) ^ 2 ∧ dist A ⟨p, 0⟩ = (a - c) / 2 ∧
     ∠ D A B = ∠ C B A ∧ ∠ A D C = ∠ B C D := by
   intro A B C D
+  have hp : p = (a - c) / 2 := by
+    have e := congrArg (· ^ 2) hkrak
+    simp only [Complex.dist_eq, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply] at e
+    simp at e
+    have : (c - a) * (2 * p + c - a) = 0 := by nlinarith [e]
+    rcases mul_eq_zero.1 this with h1 | h1
+    · exact absurd h1 (by linarith)
+    · linarith
+  have hσD : (a : ℂ) - cj D = C := by (apply Complex.ext <;> simp [C, D, hp]); ring
+  have hσC : (a : ℂ) - cj C = D := by (apply Complex.ext <;> simp [C, D, hp]); ring
+  have hσA : (a : ℂ) - cj A = B := by simp [A, B]
+  have hσB : (a : ℂ) - cj B = A := by simp [A, B]
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [Complex.dist_eq, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
-    simp [B, C]
+    simp [B, C, hp]
     ring
-  · rw [Complex.dist_eq, show A - ⟨-c / 2, 0⟩ = (((c - a) / 2 : ℝ) : ℂ) by
-      (apply Complex.ext <;> simp [A]); ring, Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (by linarith)]
-    ring
-  · rw [← kot_zrcalno D A B]
-    congr 1 <;> apply Complex.ext <;> simp [A, B, C, D] <;> ring
-  · rw [← kot_zrcalno A D C]
-    congr 1 <;> apply Complex.ext <;> simp [A, B, C, D] <;> ring
+  · rw [Complex.dist_eq, show A - ⟨p, 0⟩ = ((-p : ℝ) : ℂ) by apply Complex.ext <;> simp [A],
+      Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_of_nonneg (by rw [hp]; linarith), hp]
+  · rw [← kot_zrcalno a D A B, hσD, hσA, hσB]
+  · rw [← kot_zrcalno a A D C, hσA, hσD, hσC]
 
 end Trapez
 
@@ -348,21 +426,6 @@ theorem razprsenost_linearna (n : ℕ) (hn : 0 < n) (x : Fin n → ℝ) (a b : �
     simp_rw [hk, ← mul_sum, mul_div_assoc]
   refine ⟨h, ?_⟩
   rw [h, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq_eq_abs]
-
-/-- Dotik krožnic s središčema O₁, O₂ v dotikališču T (r₁ = |O₁T|, r₂ = |O₂T|): od zunaj |O₁O₂| = r₁ + r₂,
-od znotraj |O₁O₂| = r₂ − r₁.
-obrazec: »|O_1O_2| = r_1 + r_2«
-obrazec: »|O_1O_2| = r_2 - r_1« -/
-theorem dotik_kroznic {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P]
-    [NormedAddTorsor V P] (O₁ O₂ T : P) :
-    (Wbtw ℝ O₁ T O₂ → dist O₁ O₂ = dist O₁ T + dist O₂ T) ∧
-    (Wbtw ℝ O₂ O₁ T → dist O₁ O₂ = dist O₂ T - dist O₁ T) := by
-  constructor
-  · intro h
-    rw [← h.dist_add_dist, dist_comm T O₂]
-  · intro h
-    rw [← h.dist_add_dist, dist_comm O₂ O₁]
-    ring
 
 end Stevila
 
@@ -538,6 +601,8 @@ theorem vsota_kotov_stirikotnika [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ
   simp
 
 /-- Tetivni štirikotnik ABCD (oglišča na krožnici v pozitivni smeri): nasprotna kota merita skupaj π = 180°.
+Izrek je zapisan za kota pri B in D (β + δ); za kota pri A in C (α + γ) ga uporabimo na ciklično preimenovanih
+ogliščih (A, B, C, D) ↦ (D, A, B, C), ki so prav tako v pozitivni smeri.
 obrazec: »\alpha + \gamma = 180^\circ«
 obrazec: »\beta + \delta = 180^\circ«
 obrazec: »\angle ABC + \angle ADC = 180^\circ«
@@ -581,7 +646,8 @@ theorem tetivni_stirikotnik [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (F
     simp at hk
     linarith
 
-/-- Obodna kota nad isto tetivo AB na istem loku (C in D na isti strani AB) sta enaka.
+/-- Obodna kota nad isto tetivo AB na istem loku (C in D na isti strani AB) sta enaka; za ∠DBC = ∠DAC je
+tetiva DC, vrha obodnih kotov pa B in A.
 obrazec: »\angle ACB = \angle ADB«
 obrazec: »\angle DBC = \angle DAC« -/
 theorem obodna_kota [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)] (s : Sphere P) (A B C D : P)
@@ -640,14 +706,25 @@ theorem tangenta_tetiva [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2
   have hBA : B ≠ A := right_ne_of_oangle_sign_ne_zero hne
   rw [angle_eq_abs_oangle_toReal hTA hBA, angle_eq_abs_oangle_toReal hCA.symm hCB.symm, h]
 
-/-- Točka T je enako oddaljena od nosilk krakov VA in VB kota natanko tedaj, ko leži na simetrali kota med
-premicama (2·∡AVT = 2·∡TVB: kota sta enaka do π natančno).
+/-- Točka T v notranjosti kota AVB je enako oddaljena od krakov VA in VB (od njunih nosilk) natanko tedaj, ko leži
+na simetrali kota: ∠AVT = ∠TVB.
 obrazec: »T \in s_{\alpha} \iff \text{razdalji do krakov sta enaki}« -/
 theorem simetrala_kota [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)] (V' A B T : P)
-    (ha : AffineIndependent ℝ ![V', A, B]) :
+    (h0 : (∡ A V' B).sign ≠ 0) (hA : (∡ A V' T).sign = (∡ A V' B).sign)
+    (hB : (∡ T V' B).sign = (∡ A V' B).sign) :
     dist T (orthogonalProjection line[ℝ, V', A] T) = dist T (orthogonalProjection line[ℝ, V', B] T) ↔
-      (2 : ℤ) • ∡ A V' T = (2 : ℤ) • ∡ T V' B :=
-  dist_orthogonalProjection_line_eq_iff_two_zsmul_oangle_eq ha
+      ∠ A V' T = ∠ T V' B := by
+  have hi : AffineIndependent ℝ ![A, V', B] :=
+    oangle_ne_zero_and_ne_pi_iff_affineIndependent.1 (Real.Angle.sign_ne_zero_iff.1 h0)
+  have ha : AffineIndependent ℝ ![V', A, B] := by
+    rw [affineIndependent_iff_not_collinear_set] at hi ⊢
+    rwa [Set.insert_comm]
+  have hT : (∡ A V' T).sign ≠ 0 := by rw [hA]; exact h0
+  have hT' : (∡ T V' B).sign ≠ 0 := by rw [hB]; exact h0
+  rw [dist_orthogonalProjection_line_eq_iff_two_zsmul_oangle_eq ha,
+    Real.Angle.two_zsmul_eq_iff_eq hT (hA.trans hB.symm),
+    angle_eq_iff_oangle_eq_of_sign_eq (left_ne_of_oangle_sign_ne_zero hT) (right_ne_of_oangle_sign_ne_zero hT)
+      (left_ne_of_oangle_sign_ne_zero hT') (right_ne_of_oangle_sign_ne_zero hT') (hA.trans hB.symm)]
 
 end Krog
 
@@ -821,8 +898,11 @@ private noncomputable abbrev e₂ : EuclideanSpace ℝ (Fin 2) := EuclideanSpace
 
 -- kvadrat 0, 1, 1 + i, i
 example := obseg_paralelograma (0 : ℂ) 1 (1 + I) I (by simp)
-example := obseg_romba (0 : ℂ) 1 (1 + I) I (by simp) (by simp [Complex.dist_eq])
-example := diagonala_paralelograma (0 : ℂ) 1 (1 + I) I (by simp)
+example := obseg_romba (0 : ℂ) 5 (8 + 4 * I) (3 + 4 * I) (by rw [vsub_eq_sub, vsub_eq_sub]; ring) (by
+  simp [Complex.dist_eq, Complex.norm_def, Complex.normSq_apply]; norm_num)
+example := obseg_deltoida (0 : ℂ) 1 (2 + 2 * I) I (by simp) (by
+  simp [Complex.dist_eq, Complex.norm_def, Complex.normSq_apply]; norm_num)
+example := diagonala_paralelograma (0 : ℂ) 2 (3 + I) (1 + I) (by simp; ring)
 -- enakokraki trikotnik 0, 2, 1 + i in enakokraki trapez 0, 3, 2 + i, 1 + i
 example := obseg_enakokrakega (0 : ℂ) 2 (1 + I) (by
   rw [Complex.dist_eq, Complex.dist_eq, show (2 : ℂ) - (1 + I) = starRingEnd ℂ (1 + I - 0) by
@@ -838,17 +918,25 @@ example := stranica_pravokotnika 2 3 (by norm_num) (by norm_num)
 example := rob_kvadra 2 3 4 (by norm_num) (by norm_num) (by norm_num)
 example := povrsina_kvadra 2 3 4 (by norm_num) (by norm_num) (by norm_num)
 example := ploscina_paralelograma 0 e₁ (e₂ + e₁) 1 (by simp [EuclideanSpace.inner_single_left])
-example := ploscina_romba 0 e₁ e₂ (by simp)
+example := ploscina_romba 0 ((3 : ℝ) • e₁ + (4 : ℝ) • e₂) ((5 : ℝ) • e₁) (by
+  rw [norma2, norma2]; simp; norm_num)
+example := ploscina_pravokotni_diagonali 4 1 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 example := ploscina_trapeza 0 1 3 1 2 (by norm_num) (by norm_num) (by norm_num)
-example := enakokraki_trapez 4 2 1 (by norm_num)
+example := enakokraki_trapez 4 2 1 1 (by norm_num) (by
+  simp [Complex.dist_eq, Complex.norm_def, Complex.normSq_apply]; norm_num)
 example := nsd_prafaktorji 12 18 (by norm_num) (by norm_num)
 example := razprsenost 3 (by norm_num) (fun i => (i : ℝ))
-example := razprsenost_frekvence 2 (fun _ => 1) (fun i => (i : ℝ)) (by simp)
+example := razprsenost_frekvence 2 (fun i => (i : ℝ) + 1) (fun i => (i : ℝ)) (by simp [Fin.sum_univ_two]; norm_num)
 example := razprsenost_linearna 3 (by norm_num) (fun i => (i : ℝ)) 2 1
-example : dist (0 : ℝ) 3 = dist (0 : ℝ) 1 + dist (3 : ℝ) 1 :=
-  (dotik_kroznic (0 : ℝ) 3 1).1 ⟨1 / 3, ⟨by norm_num, by norm_num⟩, by simp [AffineMap.lineMap_apply]⟩
-example : dist (1 : ℝ) 0 = dist (0 : ℝ) 3 - dist (1 : ℝ) 3 :=
-  (dotik_kroznic (1 : ℝ) 0 3).2 ⟨1 / 3, ⟨by norm_num, by norm_num⟩, by simp [AffineMap.lineMap_apply]⟩
+-- krožnici s polmeroma 1 in 2 se dotikata od zunaj v 1, s polmeroma 2 in 3 od znotraj v 3
+example := (dotik_kroznic (⟨0, 1⟩ : EuclideanGeometry.Sphere ℝ) ⟨3, 2⟩).1
+  ⟨1, ⟨by rw [EuclideanGeometry.mem_sphere]; norm_num [Real.dist_eq],
+    by rw [EuclideanGeometry.mem_sphere]; norm_num [Real.dist_eq],
+    ⟨1 / 3, ⟨by norm_num, by norm_num⟩, by simp [AffineMap.lineMap_apply]⟩⟩⟩
+example := (dotik_kroznic (⟨1, 2⟩ : EuclideanGeometry.Sphere ℝ) ⟨0, 3⟩).2
+  ⟨3, ⟨by rw [EuclideanGeometry.mem_sphere]; norm_num [Real.dist_eq],
+    by rw [EuclideanGeometry.mem_sphere]; norm_num [Real.dist_eq],
+    ⟨1 / 3, ⟨by norm_num, by norm_num⟩, by simp [AffineMap.lineMap_apply]⟩⟩⟩
 -- kvadrat 1, i, −1, −i na enotski krožnici (v pozitivni smeri)
 example := vsota_kotov_stirikotnika (1 : ℂ) I (-1) (-I)
   (by rw [znak]; norm_num) (by rw [znak]; norm_num) (by rw [znak]; norm_num) (by rw [znak]; norm_num)
@@ -858,13 +946,24 @@ example := obodna_kota krog (1 : ℂ) I (-1) (-I) (na_krogu _ (by simp)) (na_kro
   (na_krogu _ (by simp)) (na_krogu _ (by simp)) (razlicni _ _ (by simp; norm_num)) (razlicni _ _ (by simp))
   (razlicni _ _ (by simp)) (razlicni _ _ (by simp; norm_num)) (by rw [znak, znak]; norm_num)
   (by rw [znak]; norm_num)
--- premer 1, −1: obodni kot pri i je pravi
-example := obodni_srediscni krog (1 : ℂ) (-1) I (na_krogu _ (by simp)) (na_krogu _ (by simp))
-  (na_krogu _ (by simp)) (razlicni _ _ (by simp)) (razlicni _ _ (by simp))
-  (by rw [pravi_kot _ _ _ (by simp)]; linarith)
-example := obodni_izbocen krog (1 : ℂ) (-1) I (na_krogu _ (by simp)) (na_krogu _ (by simp))
-  (na_krogu _ (by simp)) (razlicni _ _ (by simp)) (razlicni _ _ (by simp))
-  (by rw [pravi_kot _ _ _ (by simp)]; linarith)
+-- C = −1 na večjem loku tetive 1, i; C = (3 + 4i)/5 na manjšem loku
+example := obodni_srediscni krog (1 : ℂ) I (-1) (na_krogu _ (by simp)) (na_krogu _ (by simp))
+  (na_krogu _ (by simp)) (razlicni _ _ (by simp; norm_num)) (razlicni _ _ (by simp))
+  (by
+    have : ∠ (1 : ℂ) (-1) I ≤ π / 2 := by
+      refine le_of_not_gt fun h => ?_
+      rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_neg_iff_pi_div_two_lt_angle] at h
+      simp [Complex.inner] at h; norm_num at h
+    linarith)
+example := obodni_izbocen krog (1 : ℂ) I ⟨3 / 5, 4 / 5⟩
+  (na_krogu _ (by simp)) (na_krogu _ (by simp))
+  (na_krogu _ (by simp [Complex.norm_def, Complex.normSq_apply]; norm_num))
+  (razlicni _ _ (by simp)) (razlicni _ _ (by simp))
+  (by
+    have : π / 2 ≤ ∠ (1 : ℂ) ⟨3 / 5, 4 / 5⟩ I := by
+      rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_nonpos_iff_pi_div_two_le_angle]
+      simp [Complex.inner]; norm_num
+    linarith)
 -- tangenti iz 1 + i se dotikata v 1 in i
 example := tangenti_iz_tocke krog (1 : ℂ) I (1 + I)
   (Sphere.IsTangentAt_of_angle_eq_pi_div_two (pravi_kot _ _ _ (by simp)) (na_krogu _ (by simp)))
@@ -875,13 +974,13 @@ example := tangenta_tetiva krog (1 : ℂ) I (-1) (1 + I) (na_krogu _ (by simp)) 
   (Sphere.IsTangentAt_of_angle_eq_pi_div_two (pravi_kot _ _ _ (by simp)) (na_krogu _ (by simp)))
   (razlicni _ _ (by simp)) (razlicni _ _ (by simp; norm_num)) (razlicni _ _ (by simp))
   (by rw [znak, znak]; norm_num) (by rw [znak]; norm_num)
-example := simetrala_kota (0 : ℂ) 1 I (1 + I)
-  (oangle_ne_zero_and_ne_pi_iff_affineIndependent.1 (Real.Angle.sign_ne_zero_iff.1 (by rw [znak]; norm_num)))
+example := simetrala_kota (0 : ℂ) 1 I (2 + I) (by rw [znak]; norm_num) (by rw [znak, znak]; norm_num)
+  (by rw [znak, znak]; norm_num)
 example := notranji_kot 5 (by norm_num) 0
 example := zunanji_kot 9 (by norm_num) 0
 example := vrtez_simetrija 5 (by norm_num) (2 * π / 5)
--- prazen graf na 4 točkah nima trikotnika
-example := mantel (⊥ : SimpleGraph (Fin 4)) (SimpleGraph.cliqueFree_bot (by norm_num))
+-- Turánov graf na 5 točkah (6 povezav)
+example := mantel (SimpleGraph.turanGraph 5 2) (mantel_dosezena 5).1
 
 end Primeri
 
