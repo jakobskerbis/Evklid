@@ -33,17 +33,20 @@ test("AUDIT-237: točna, zaokrožena in odrezana vrednost ostanejo pravilne", ()
     ["Reši 3x = 2", "x = 0,67"], ["Reši 3x = 2", "x = 0,66"], ["Reši 3x = 2", "x = 0,667"], ["Reši 3x = 2", "x = 0,7"],
     ["Reši 7x = 1", "x = 0,14"], ["Reši 7x = 1", "x = 0,143"], ["Reši 3x = -2", "x = -0,67"], ["Reši 3x = -2", "x = -0,66"],
     ["Reši 3x + 2 = 12", "x = 3,33"], ["Reši 3x + 2 = 12", "x = 3,3"],
+    // dolga odrezana vrednost (pregled PR: relativna toleranca jo je štela za končen zapis)
+    ["Reši 3x = 20", "x = 6,66666666"], ["Reši 3x = 140", "x = 46,6666666"], ["Reši 3x = 140", "x = 46,6666667"], ["Reši 7x = 3801,8", "x = 543,114285"],
+    ["Reši 4x = 10", "x = 5/2"], ["Reši 4x = 10", "x = 2,5 cm"], ["Reši x^2 = 4", "x = ±2"],
   ]) {
     assert.equal(sodba(naloga, korak), "pravilno", `${naloga} | ${korak}`);
   }
 });
 
-test("AUDIT-237: napačna smer zaokrožitve je brez sodbe kode, večja razlika je napačna", () => {
-  for (const [naloga, korak] of [["Reši 7x = 1", "x = 0,15"], ["Reši 3x = 1", "x = 0,34"], ["Reši 3x = -1", "x = -0,34"], ["Reši 3x = 1", "x = 0,4"]]) {
+test("AUDIT-237: do ene enote zadnjega mesta, a ne zaokroženo ne odrezano, je brez sodbe kode; več kot ena enota je napačno", () => {
+  for (const [naloga, korak] of [["Reši 7x = 1", "x = 0,15"], ["Reši 3x = 1", "x = 0,34"], ["Reši 3x = -1", "x = -0,34"], ["Reši 3x = 1", "x = 0,4"], ["Reši 25x = 1", "x = 0,0"], ["Reši 3x = 3754", "x = 1251,34"]]) {
     assert.equal(opomba(naloga, korak), null, `${naloga} | ${korak}`);
     assert.notEqual(sodba(naloga, korak), "pravilno", `${naloga} | ${korak}`);
   }
-  for (const [naloga, korak] of [["Reši 3x = 2", "x = 0,65"], ["Reši 3x = 2", "x = 0,68"], ["Reši 3x = 2", "x = 0,668"], ["Reši 3x = 2", "x = 0,5"]]) {
+  for (const [naloga, korak] of [["Reši 3x = 2", "x = 0,65"], ["Reši 3x = 2", "x = 0,68"], ["Reši 3x = 2", "x = 0,668"], ["Reši 3x = 2", "x = 0,5"], ["Reši x^2 = 4", "x = ±2,1"], ["Reši x^2 - 5x + 6 = 0", "x = 2,1"], ["Reši 4x = 10", "x = 2,4 cm"], ["Reši 4x = 10", "x = 2,49"]]) {
     assert.equal(opomba(naloga, korak), "napačno", `${naloga} | ${korak}`);
   }
 });
@@ -60,14 +63,16 @@ test("AUDIT-237: račun (»Izračunaj«) potrdi le točno, zaokroženo ali odrez
   for (const k of ["2,4", "2,6"]) assert.equal(opomba(A, k), null, k);
   for (const k of ["240,5", "262,5", "249,9"]) assert.equal(opomba(B, k), null, k);
   for (const k of ["0,68", "0,65"]) assert.equal(opomba(C, k), null, k);
+  for (const [n, k] of [["Izračunaj 1000 · 3 + 700", "3400,0"], ["Izračunaj 48 · 52 − 96", "2600,0"], ["Izračunaj 3 · 0,7 + 1", "3,2"]]) assert.notEqual(opomba(n, k), "pravilno", `${n} | ${k}`);
+  assert.equal(opomba("Izračunaj 140 : 3 + 0 · 2", "46,6666666"), "pravilno");
   assert.equal(opomba("Izračunaj 1 : 7 + 0 · 2", "0,15"), null);
 });
 
 test("zaokrozitev: pravilo", () => {
   const z = (zapis, y) => zaokrozitev(Number(zapis.replace(",", ".")), zapis, y);
-  for (const [zapis, y] of [["2,5", 2.5], ["0,67", 2 / 3], ["0,66", 2 / 3], ["1,41", Math.SQRT2], ["1,414", Math.SQRT2], ["3,14", Math.PI], ["0,13", 0.125], ["0,12", 0.125], ["0,0", 0.04], ["-1,41", -Math.SQRT2], ["3", 3], ["0,3", 0.3], ["1234,57", 1234.5678]]) assert.equal(z(zapis, y), "da", `${zapis} za ${y}`);
+  for (const [zapis, y] of [["2,5", 2.5], ["0,67", 2 / 3], ["0,66", 2 / 3], ["1,41", Math.SQRT2], ["1,414", Math.SQRT2], ["3,14", Math.PI], ["0,13", 0.125], ["0,12", 0.125], ["543,114285", 3801.8 / 7], ["6,66666666", 20 / 3], ["-1,41", -Math.SQRT2], ["3", 3], ["0,3", 0.3], ["1234,57", 1234.5678]]) assert.equal(z(zapis, y), "da", `${zapis} za ${y}`);
   for (const [zapis, y] of [["2,4", 2.5], ["2,6", 2.5], ["0,2", 0.3], ["0,4", 0.3], ["2,9", 3], ["3,1", 3], ["0,65", 2 / 3], ["4", 3], ["3", 10 / 3], ["1,41", -Math.SQRT2], ["0,24", 0.25]]) assert.equal(z(zapis, y), "ne", `${zapis} za ${y}`);
-  for (const [zapis, y] of [["1,42", Math.SQRT2], ["0,34", 1 / 3], ["3,15", Math.PI], ["0,1", 0.04], ["-1,42", -Math.SQRT2]]) assert.equal(z(zapis, y), "nejasno", `${zapis} za ${y}`);
+  for (const [zapis, y] of [["1,42", Math.SQRT2], ["0,34", 1 / 3], ["3,15", Math.PI], ["0,1", 0.04], ["0,0", 0.04], ["0,00", 0.004], ["-1,42", -Math.SQRT2]]) assert.equal(z(zapis, y), "nejasno", `${zapis} za ${y}`);
   assert.equal(zaokrozitev(NaN, "1,5", 1.5), "ne");
   const sols = [{ v: "x", x: -Math.SQRT2 }, { v: "x", x: Math.SQRT2 }, { v: "y", x: 2.5 }];
   assert.equal(zaokrozitevResitve("x", 1.41, "1,41", sols), "da");

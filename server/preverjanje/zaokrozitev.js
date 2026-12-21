@@ -1,10 +1,12 @@
 // Ali je učenčeva decimalna vrednost zaokrožitev točne vrednosti? (AUDIT-237, j 21. 12. 2026)
 // Prej je sodba končne vrednosti v klepetu (claimNote v server/live-check.js) dopuščala eno enoto zadnjega zapisanega
 // mesta, zato je bil »x = 2,4« pri 4x = 10 (točno 2,5) »pravilno«. Zdaj:
-//   "da"       vrednost je točna, pravilno zaokrožena (pol enote zadnjega mesta) ali odrezana (»0,66« za 2/3);
+//   "da"       vrednost je točna, pravilno zaokrožena (pol enote zadnjega mesta) ali odrezana proti ničli (»0,66« za 2/3);
 //   "ne"       točna vrednost ima končen zapis s toliko decimalkami (2,5), zapisana pa je druga (2,4), ali pa je
 //              razlika večja od ene enote zadnjega mesta;
-//   "nejasno"  do ene enote zadnjega mesta, a ne zaokroženo ne odrezano (»1,42« za √2): koda ne sodi, presodi model.
+//   "nejasno"  do ene enote zadnjega mesta, a ne zaokroženo ne odrezano (»1,42« za √2), ali zapis brez veljavne števke
+//              (»0,0« za 0,04): koda ne sodi, presodi model.
+// Vrednost brez decimalk (»3« za 10/3) je "da" samo, če je točna.
 // Nov modul, ker server/live-check.js ne sme rasti (test/skripte/velikost-meje.json); ne nadomesti nobenega modula.
 
 const decimalke = (zapis) => /[.,](\d+)\s*$/.exec(String(zapis))?.[1].length ?? 0;
@@ -21,9 +23,12 @@ export function zaokrozitev(x, zapis, y) {
   const razlika = Math.abs(x - y);
   if (razlika > 1.01 * enota) return "ne";
   // točna vrednost ima končen zapis s toliko decimalkami: druga vrednost ni zaokrožitev
-  if (Math.abs(y / enota - Math.round(y / enota)) <= 1e-9 * Math.max(1, Math.abs(y / enota))) return "ne";
+  // (odstopanje merjeno v enotah zadnjega mesta, ne relativno: »46,6666666« za 140/3 je odrezano, ne končen zapis)
+  const q = Math.abs(y / enota);
+  if (Math.abs(q - Math.round(q)) <= 1e-9 + 4 * Number.EPSILON * q) return "ne";
+  if (x === 0) return "nejasno";
   if (razlika <= 0.5 * enota + rob) return "da";
-  const odrezano = (x === 0 || Math.sign(x) === Math.sign(y)) && Math.abs(x) <= Math.abs(y) && Math.abs(y) - Math.abs(x) < enota - rob;
+  const odrezano = Math.sign(x) === Math.sign(y) && Math.abs(x) <= Math.abs(y) && Math.abs(y) - Math.abs(x) < enota - rob;
   return odrezano ? "da" : "nejasno";
 }
 
