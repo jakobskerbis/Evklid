@@ -77,7 +77,8 @@ const line = (amount, startMs, endMs, extra = {}) => ({ amount, period: { start:
 test("A2: dejansko plačilo obdobja – vrstice brez DDV in popustov, proracije po času, vračilo", async () => {
   const { invoiceRows, createPaidPeriods } = await import("../../server/placila/placano.js");
   const DAYMS = 86400000;
-  const t0 = Date.UTC(2026, 10, 1);
+  // Začetek tega meseca, ne stalni datum: zapis vrstice starejše od 400 dni pobriše (AUDIT-260, od 5. 1. 2028 je padel).
+  const t0 = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1);
   // 9,99 € z DDV v Sloveniji, brez Stripe Tax: brez DDV 8,19 €.
   const [r] = invoiceRows(invoice("in_1", [line(999, t0, t0 + 30 * DAYMS)]), { country: "SI" });
   assert.ok(Math.abs(r.eur - 9.99 / 1.22) < 1e-9);

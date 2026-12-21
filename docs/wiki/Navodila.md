@@ -36,6 +36,7 @@ Claudovih omejitvah porabe.
 |---|---|---|
 | Vsaka sprememba trikrat pregledana; majhen popravek avtomatski prehod in en pregledovalec; denar, stroški AI, računi, osebni podatki, poziv inštruktorja in vsebina vedno dva pregledovalca | 29. 10. in 4. 11. 2026 | B6, [Pregled](../pregled.md) |
 | Vsak popravek ima regresijski test; zelen CI ni dokaz pravilnosti | 1. 12. 2026 | B8 |
+| Napaka s posnetka: posnetek zaslona pomeni naročilo popravka do odprtega PR (ne velja za varnost, tuje področje, poziv, vsebino, denar in osebne podatke); vedno najprej ponovitev; preizkus na telefonu in računalniku; P0/P1 v živo in potrditev ChatGPT; napaka inštruktorja gre niti inštruktorja za zlati nabor | 21. 12. 2026 | [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md) |
 | Kakovost in zanesljivost obstoječega pred novimi funkcijami | 26. 11. 2026 | B29 |
 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu | 1. 12. 2026 | B31 |
 | Zamrznjeno razen popravkov: mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre; Lean je odmrznjen | 1. in 7. 12. 2026 | B30 |

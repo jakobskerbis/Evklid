@@ -2,7 +2,11 @@
 
 > Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-21). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
+<<<<<<< HEAD
 Testnih datotek: **806**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+=======
+Testnih datotek: **808**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+>>>>>>> origin/main
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
@@ -19,7 +23,7 @@ Testnih datotek: **806**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | napredek | 24 | 42 | [test/napredek/](https://github.com/jakobskerbis/Evklid/tree/main/test/napredek/) |
 | orodja | 11 | 36 | [test/orodja/](https://github.com/jakobskerbis/Evklid/tree/main/test/orodja/) |
 | pilot | 43 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
-| placila | 21 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
+| placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
 | poraba | 18 | 55 | [test/poraba/](https://github.com/jakobskerbis/Evklid/tree/main/test/poraba/) |
 | practice | 46 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
 | preverjanje | 51 | 113 | [test/preverjanje/](https://github.com/jakobskerbis/Evklid/tree/main/test/preverjanje/) |
