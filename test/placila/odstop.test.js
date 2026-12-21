@@ -291,8 +291,8 @@ test("pravi ključ Stripa: brez objavljenih pogojev so plačila zaprta, odstop s
       assert.equal(co.status, 409);
       assert.equal(co.body.terms_draft, true);
       assert.equal(stripe.calls.filter((c) => c.path === "/v1/checkout/sessions").length, 0);
-      // Naročnina iz časa pred tem (vpisana neposredno): funkcija za odstop deluje, vračilo čaka skrbnika.
-      store.db.prepare("UPDATE parents SET sub_id = 'sub_1', sub_status = 'active', sub_plan = 'evklid_2_month', sub_period_end = ? WHERE id = ?").run(new Date(Date.now() + 29 * DAY * 1000).toISOString(), acct.parent.id);
+      // Naročnina iz časa pred tem (vpisana neposredno): funkcija za odstop deluje, vračilo čaka skrbnika. Konec čez 27 dni: obdobje se je začelo pred zdaj tudi čez februar (31. 1. + 29 dni − 1 mesec = 1. 2.).
+      store.db.prepare("UPDATE parents SET sub_id = 'sub_1', sub_status = 'active', sub_plan = 'evklid_2_month', sub_period_end = ? WHERE id = ?").run(new Date(Date.now() + 27 * DAY * 1000).toISOString(), acct.parent.id);
       assert.ok((await acct.a("/api/withdrawal")).body.options.some((o) => o.id === "sub"));
       const r = await acct.a("/api/withdrawal", { method: "POST", body: { name: "Ana", email: "live@primer.si", contract: "sub" } });
       assert.equal(r.status, 201);
