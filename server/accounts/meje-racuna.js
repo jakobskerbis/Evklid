@@ -390,16 +390,18 @@ export function pripraviMeje(ctx) {
     return { start, end: after(start) };
   }
   // Dan sidra mesečnih oken naročnine (AUDIT-257): Stripe konec obdobja omeji na zadnji dan meseca (sidro 31. → 30. 11.),
-  // zato tak konec ne pove pravega dne. Velja dan konca; kadar je ta zadnji dan meseca, največji od: dneva konca,
-  // zapomnjenega dne za isto naročnino in dneva začetka plačanega obdobja (invoice.paid), ki se konča ob tem koncu.
+  // zato tak konec ne pove pravega dne. Velja dan konca; kadar je ta zadnji dan meseca, večji od dneva konca in dneva
+  // začetka plačanega obdobja (invoice.paid), ki se konča ob tem koncu, brez takega zapisa pa zapomnjenega dne naročnine.
   function anchorDay(p, end, known) {
     const d = new Date(end);
     let dan = d.getUTCDate();
     const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
     if (dan !== last) return dan;
-    if (Number.isInteger(known) && known >= 1 && known <= 31) dan = Math.max(dan, known);
+    // Plačano obdobje odloči, kadar je (po preklopu paketa Stripe sidro ponastavi, zapomnjeni dan bi bil prevelik);
+    // zapomnjeni dan samo brez zapisa plačila.
     const s0 = p.sub_id ? paidPeriods?.periodStart?.(p.id, p.sub_id, end) : 0;
     if (s0) dan = Math.max(dan, new Date(s0).getUTCDate());
+    else if (Number.isInteger(known) && known >= 1 && known <= 31) dan = Math.max(dan, known);
     return dan;
   }
   // t − k mesecev na dan `dan` (omejen na zadnji dan meseca), ura od t.
