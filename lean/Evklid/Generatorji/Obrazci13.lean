@@ -9,7 +9,10 @@ Modeli:
   pozitivni smeri); ploščina trikotnika je |ori|/2.
 * n-kotnik so oglišča p 0, …, p (n − 1) (p : ℕ → ℂ); konveksen v pozitivni smeri pomeni, da je vsaka trojica oglišč
   v tem vrstnem redu pozitivno usmerjena. Notranji kot pri oglišču i je nesmerni kot med sosedoma
-  (`EuclideanGeometry.angle`). Negativni obhod se prevede z zrcaljenjem, ki kotov ne spremeni.
+  (`EuclideanGeometry.angle`). Model predpostavi strogo konveksen n-kotnik z oglišči v pozitivni smeri; negativni
+  obhod in nekonveksni n-kotniki v Leanu niso zajeti (zato `pogoj`).
+* Ploščina |ori A B C|/2 je ista kot Mathlibova ploščina trikotnika `volume` (`ori_ploscina`, prek
+  Obrazci8.ploscina_koordinate, ki jo poveže s Heronovim obrazcem).
 * Fermatova točka: F je najmanjša vrednost vsote razdalj |XA| + |XB| + |XC| po vseh točkah X ravnine (`IsLeast`).
 -/
 module
@@ -99,9 +102,10 @@ private lemma trikotnik {x y z : ℂ} (h : 0 < ori x y z) :
 
 /-- Vsota notranjih kotov konveksnega n-kotnika (n ≥ 3) je (n − 2)·π = (n − 2)·180°. Dokaz: indukcija po n; zadnje
 oglišče odreže trikotnik p 0, p (n − 2), p (n − 1), ki doda π (kota pri p 0 in p (n − 2) se seštejeta po
-`sestej`). Model je ožji od šolskega (vsak enostaven n-kotnik), zato `pogoj`.
+`sestej`). Model: strogo konveksen n-kotnik, oglišča v pozitivni smeri; šolski obrazec velja za vsak enostaven
+n-kotnik, zato `pogoj`.
 obrazec: »S = (n - 2) \cdot 180^\circ«
-pogoj: »\text{konveksen } n\text{-kotnik}« -/
+pogoj: »\text{strogo konveksen } n\text{-kotnik}« -/
 theorem vsota_kotov (n : ℕ) (hn : 3 ≤ n) (p : ℕ → ℂ) (hp : konveksen p n) :
     ∑ i ∈ range n, notranji p n i = (n - 2) * π := by
   induction n, hn using Nat.le_induction with
@@ -149,6 +153,11 @@ theorem vsota_kotov (n : ℕ) (hn : 3 ≤ n) (p : ℕ → ℂ) (hp : konveksen p
     linarith [EuclideanGeometry.angle_comm (p (k + 3)) (p (k + 2)) (p 0)]
 
 /-! ## Fermatova točka -/
+
+/-- Ploščina |ori A B C|/2 je Mathlibova ploščina trikotnika (`volume`). -/
+theorem ori_ploscina (t : Affine.Triangle ℝ ℂ) :
+    |ori (t.points 0) (t.points 1) (t.points 2)| / 2 = t.volume := by
+  rw [Obrazci8.ploscina_koordinate t, ori]; ring
 /-- |v + w| ≤ |v| + ⟨v, w⟩/|v| + |w|²/(2|v|) (zgornja meja, s katero premik zmanjša vsoto razdalj). -/
 private lemma meja (v w : ℂ) (hv : v ≠ 0) : ‖v + w‖ ≤ ‖v‖ + ⟪v, w⟫ / ‖v‖ + ‖w‖ ^ 2 / (2 * ‖v‖) := by
   have hq : 0 < ‖v‖ := norm_pos_iff.2 hv
@@ -261,7 +270,6 @@ private lemma ni_oglisce (V P Q : ℂ) (hP : P ≠ V) (hQ : Q ≠ V) (hk : Eucli
   simp only [dist_self, zero_add] at hm
   nlinarith
 
-
 private lemma enotski (M A : ℂ) (h : M ≠ A) : (‖M - A‖⁻¹ • (M - A)).re ^ 2 + (‖M - A‖⁻¹ • (M - A)).im ^ 2 = 1 := by
   have h0 : 0 < ‖M - A‖ := norm_pos_iff.2 (sub_ne_zero.2 h)
   have : ‖‖M - A‖⁻¹ • (M - A)‖ = 1 := by rw [norm_smul, norm_inv, norm_norm]; field_simp
@@ -273,7 +281,7 @@ private lemma razstavi (M A : ℂ) (h : M ≠ A) : A = M - ‖M - A‖ • (‖M
   rw [smul_inv_smul₀ (norm_ne_zero_iff.2 (sub_ne_zero.2 h))]; ring
 
 /-- Fermatova točka: pri trikotniku ABC z vsemi koti manjšimi od 120° najmanjša vsota razdalj F točke X do oglišč
-obstaja in velja F² = (a² + b² + c²)/2 + 2√3·p (a = BC, b = CA, c = AB, p = |ori A B C|/2 ploščina). Najmanjša
+obstaja in velja F² = (a² + b² + c²)/2 + 2√3·p (a = BC, b = CA, c = AB, p = |ori A B C|/2 ploščina, ista kot `volume` po `ori_ploscina`). Najmanjša
 točka obstaja (kompaktnost), ni oglišče (`ni_oglisce`), zato so enotski vektorji proti njej v ravnovesju in med seboj
 oklepajo 120°; od tod a² = y² + z² + yz … in p = (√3/4)(xy + yz + zx) (x, y, z razdalje do oglišč).
 obrazec: »F^2 = \dfrac{a^2 + b^2 + c^2}{2} + 2\sqrt{3}\, p«
@@ -385,10 +393,50 @@ private lemma ostri {V P Q : ℂ} (h : 0 ≤ ⟪P - V, Q - V⟫) : EuclideanGeom
     exact not_lt.1 fun h' => absurd (inner_neg_iff_pi_div_two_lt_angle.2 h') (not_lt.2 h)
   linarith [pi_pos]
 
-/-- Trikotnik 3-4-5 iz generatorja tek-geo-ekstremi (A = 0, B = 4, C = 3i). -/
+private lemma nekolinearne (A B C : ℂ) (h : (B.re - A.re) * (C.im - A.im) - (C.re - A.re) * (B.im - A.im) ≠ 0) :
+    ¬Collinear ℝ ({A, B, C} : Set ℂ) := by
+  rw [collinear_iff_of_mem (p₀ := A) (by simp)]
+  rintro ⟨v, hv⟩
+  obtain ⟨r, hr⟩ := hv B (by simp)
+  obtain ⟨s, hs⟩ := hv C (by simp)
+  apply h
+  have h1 := congrArg Complex.re hr
+  have h2 := congrArg Complex.im hr
+  have h3 := congrArg Complex.re hs
+  have h4 := congrArg Complex.im hs
+  simp only [vadd_eq_add, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im, smul_eq_mul] at h1 h2 h3 h4
+  rw [h1, h2, h3, h4]
+  ring
+
+/-- Pravokotni trikotnik z oglišči 0, 1, i. -/
+private noncomputable def t₀ : Affine.Triangle ℝ ℂ :=
+  ⟨![0, 1, I], affineIndependent_iff_not_collinear_set.2 (nekolinearne 0 1 I (by simp))⟩
+
+example := ori_ploscina t₀
+
+/-- Kot je manjši od 120°, ko je 4⟨x, y⟩² < |x|²|y|² (|cos| < 1/2). -/
+private lemma pod120 {V P Q : ℂ} (hP : P ≠ V) (hQ : Q ≠ V)
+    (h : 4 * ⟪P - V, Q - V⟫ ^ 2 < ‖P - V‖ ^ 2 * ‖Q - V‖ ^ 2) : EuclideanGeometry.angle P V Q < 2 * π / 3 := by
+  have n1 : 0 < ‖P - V‖ := norm_pos_iff.2 (sub_ne_zero.2 hP)
+  have n2 : 0 < ‖Q - V‖ := norm_pos_iff.2 (sub_ne_zero.2 hQ)
+  have hc : -1 / 2 < Real.cos (EuclideanGeometry.angle P V Q) := by
+    rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, cos_angle, lt_div_iff₀ (by positivity)]
+    nlinarith [sq_nonneg (⟪P - V, Q - V⟫ + ‖P - V‖ * ‖Q - V‖ / 2), mul_pos n1 n2]
+  by_contra h2
+  have := Real.cos_le_cos_of_nonneg_of_le_pi (by positivity) (EuclideanGeometry.angle_le_pi _ _ _) (not_lt.1 h2)
+  rw [show 2 * π / 3 = π - π / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three] at this
+  linarith
+
+/-- Pravokotni trikotnik 3-4-5 (A = 0, B = 4, C = 3i; generator tek-geo-ekstremi ima iste stranice). -/
 example := fermat 0 4 (3 * I) (by norm_num) (by simp [Complex.ext_iff]) (by simp [Complex.ext_iff])
   (ostri (by simp [Complex.inner])) (ostri (by simp [Complex.inner]))
   (ostri (by simp [Complex.inner]))
+
+/-- Topokotni trikotnik 5-5-8 iz generatorja (kot pri C ≈ 106°): A = −4, B = 4, C = 3i. -/
+example := fermat (-4) 4 (3 * I) (by norm_num) (by simp [Complex.ext_iff]) (by simp [Complex.ext_iff])
+  (ostri (by simp [Complex.inner])) (ostri (by simp [Complex.inner]; norm_num))
+  (pod120 (by simp [Complex.ext_iff]) (by simp [Complex.ext_iff])
+    (by simp [Complex.inner, Complex.sq_norm, Complex.normSq_apply]; norm_num))
 
 end Primeri
 
