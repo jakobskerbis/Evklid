@@ -322,8 +322,8 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
       v.push(`- ${x.mesto}: ${trditev(a.napaka)}, kjer preračun ne izide${a.primeri.length ? ` (${a.primeri.join("; ")})` : ""}`);
     }
   }
-  if (nic) v.push("- Nobena trditev s statusom »Zaznana napaka«.");
-  if (m.izpadi_cas) v.push(`- SymPy ni odgovoril na ${m.izpadi_cas} zahtev: te trditve RACUN so »Nepreverjeno«, meritev RACUN ni veljavna.`);
+  if (nic) v.push("- Nobena trditev s stopnjo »Napaka«.");
+  if (m.izpadi_cas) v.push(`- SymPy ni odgovoril na ${m.izpadi_cas} zahtev: te trditve RACUN so »Ni preverjeno«, meritev RACUN ni veljavna.`);
   if (dodatek) v.push("", dodatek.trim());
   v.push("", "## Omejitve");
   v.push("- Trditev je formula z relacijo: besedne trditve (»funkcija je naraščajoča«) in formule brez relacije niso štete, zato je pravo število trditev večje.");

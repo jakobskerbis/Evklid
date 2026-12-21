@@ -9,7 +9,27 @@ Načrt (22 PR-jev PV-01 do PV-22, faze A–J, delitev s profilom B): Claude Doc
 <https://claude.ai/artifact/4MDrdZGAMias5kvAmNc1Ci>; predlogi za profil B na #539. Lean: `docs/lean.md` (L1–L6).
 SymPy: `docs/preverjanje-s-kodo.md`.
 
-## Sedem statusov (`public/preverjanje/statusi.js`)
+## Štiri stopnje: to vidi učenec (`stopnja()` v `public/preverjanje/statusi.js`)
+
+j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«. Prej je bilo 11 imen v treh sistemih
+(sedem statusov, pet v skenerju, dve oznaki lekcij), isto stvar pa smo imenovali »Računsko preverjeno«, »Preverjeno«
+in »Strojno preverjeno«. Zdaj učenec v skenerju in lekcijah vidi samo štiri stopnje in poročila za ljudi uporabljajo
+ista štiri imena. Kako je bilo preverjeno (Lean, točen račun, števila), pove samo razlaga ob oznaki.
+
+| Stopnja | Ključ | Pomen | Statusi spodaj |
+| --- | --- | --- | --- |
+| **Preverjeno** | `preverjeno` | Program je dokazal, da drži (vsa trditev, pri enačbah tudi, da nobena rešitev ne manjka). | `dokazano`, `izracunano` |
+| **Delno preverjeno** | `delno` | Preverjen je samo del ali samo s števili; ni dokaz celote. Lekcija, v kateri je program preračunal račune, je vedno največ to. | `delno`, `numericno` |
+| **Ni preverjeno** | `ni_preverjeno` | Program tega ne zna preveriti, motorja se ne strinjata ali preverjanje še teče. | `nepreverjeno`, `v_teku` |
+| **Napaka** | `napaka` | Program je pokazal, da ne drži. | `napaka` |
+
+Meja »Preverjeno« je točno `jePotrjeno`, zato glavna metrika (napačno potrjene trditve, cilj 0) ostane ista.
+Dokazi Lean v lekciji nimajo svoje oznake: posamezne dokazane trditve ne naredijo lekcije dokazane; razlaga pove
+število. Varuje `test/preverjanje/stopnje.test.js` (v vsakem živem jeziku samo štiri imena).
+
+## Sedem podrobnih statusov (samo koda in meritve, `public/preverjanje/statusi.js`)
+
+Meritve potrebujejo podrobnejšo delitev, ker ločijo točen dokaz od preizkusa s števili. Ta imena niso za učenca.
 
 | Status | Ključ | Kdaj velja |
 | --- | --- | --- |

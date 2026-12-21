@@ -50,7 +50,8 @@ Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: 
 | **SymPy** | knjižnica za simbolno računanje; preveri, ali je korak ali odgovor res pravilen |
 | **Lean** | dokazovalnik: trditev velja, ker je dokazana ([Lean](../lean.md)) |
 | **jedro** | skupna plast z Lean dokazanih matematičnih resnic, ki jo uporablja preverjanje |
-| **statusi preverjanja** | skupne oznake, kako zanesljivo je nekaj preverjeno ([Preverjanje](../preverjanje.md)) |
+| **stopnje preverjanja** | štiri imena, ki jih vidi učenec: Preverjeno (program je dokazal), Delno preverjeno (samo del ali samo s števili), Ni preverjeno, Napaka ([Preverjanje](../preverjanje.md)) |
+| **statusi preverjanja** | sedem podrobnejših statusov za kodo in meritve; vsak spada v eno od štirih stopenj ([Preverjanje](../preverjanje.md)) |
 | **sodba koraka** | odločitev strežnika, ali je učenčev korak pravilen, preden inštruktor reče »Prav« |
 | **CAS** | računalniški algebrski sistem (pri nas SymPy) |
 

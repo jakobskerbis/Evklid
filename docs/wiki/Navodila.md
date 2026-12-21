@@ -42,7 +42,7 @@ Claudovih omejitvah porabe.
 | Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega koraka | 1. 11. 2026 | B20 |
 | Inštruktor: največ 50 besed (izjemoma 150, skrajno 300, daljše le s »Podrobno razlago«); predlaga pot, izbere učenec; vedno sme dobiti neposreden odgovor | 26. in 27. 11. 2026 | B18 |
 | Besedila za stisko in nujno pomoč napišeš ali potrdiš ti | | B17 |
-| »Preverjeno« ima en pomen; štirje statusi preverjanja | 25. 11. 2026 | B19 |
+| »Preverjeno« ima en pomen; učenec in poročila poznajo samo štiri stopnje: Preverjeno, Delno preverjeno, Ni preverjeno, Napaka | 21. 12. 2026 | B19, [Preverjanje](../preverjanje.md) |
 | Lekcije pišeta in pregledujeta samo Opus ali Fable | 29. 10. 2026 | B21, CLAUDE.md |
 | Sprememba poziva inštruktorja: dva pregleda, meritev z zlatim naborom (3 zagoni prej in 3 potem) in tvoja kartica | 1. 12. 2026 | B16 |
 
@@ -122,6 +122,7 @@ Claudovih omejitvah porabe.
 | Sprememba poziva: en zagon meritve (21. 11.) | B16: trije zagoni prej in trije potem (1. 12.) |
 | Vse zadržano delo odmrznjeno (25. 11.) | B30: zamrznitev (1. 12.), Lean odmrznjen 7. 12. |
 | Konec pilota 15. 12. 2026 | 31. 1. 2027 |
+| Štirje statusi formalno dokazano, računsko preverjeno, nepreverjeno, preverjanje ni uspelo (25. 11.) | štiri stopnje Preverjeno, Delno preverjeno, Ni preverjeno, Napaka (21. 12.) |
 
 ## Kako se ta stran posodablja
 

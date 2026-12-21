@@ -1,4 +1,5 @@
 // Poštene oznake vsebine v učbeniku in na naših polah (N-03; pravila so v server/vsebina/oznake-vsebine.js, tu je samo izris).
+// Matematika ima ista imena kot povsod (štiri stopnje, public/preverjanje/statusi.js): »strojno« je »Delno preverjeno«.
 // Strežnik pošlje seznam { id, ... }; neznane oznake se ne izrišejo, da stara stran nikoli ne pokaže več, kot je dokazano.
 import { t, locale } from "./i18n.js";
 import { dateText } from "./datum.js";
@@ -24,7 +25,8 @@ export function oznakeHtml(oznake, { ikona = () => "", vrsta = "lekcija" } = {})
       vrstica.push(`<span class="oz oz-strokovno">${ikona("badge-check")}${esc(t("oz.strokovno"))}</span>`);
       razlage.push(t("oz.strokovnoTip", { datum: dateText(o.datum, locale()) }));
     } else if (o?.id === "formalno" && Number.isInteger(o.izreki) && o.izreki > 0) {
-      vrstica.push(`<span class="oz oz-formalno">${ikona("sigma")}${esc(t("oz.formalno", { n: o.izreki }))}</span>`);
+      // Dokazi Lean nimajo svoje oznake (štiri stopnje, public/preverjanje/statusi.js): posamezne dokazane trditve ne
+      // naredijo lekcije dokazane, zato jih pove samo razlaga »Kaj to pomeni?«.
       razlage.push(t("oz.formalnoTip", { n: o.izreki }));
     }
   }
