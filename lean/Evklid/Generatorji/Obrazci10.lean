@@ -437,7 +437,8 @@ theorem dve_zrcaljenji (a b : ℝ) (z : ℂ) :
   ring
 
 /-- Tangenta na krožnico s središčem S v točki T: premica skozi T s smernim vektorjem (1, k) je tangenta natanko
-tedaj, ko je k = −1/k_ST (k_ST = smerni koeficient premice ST, ST ni vodoravna).
+tedaj, ko je k = −1/k_ST (k_ST = smerni koeficient premice ST, ST ni vodoravna; če je ST navpična, je izrek
+resničen le po dogovoru deljenja z 0, generator takih nalog nima).
 obrazec: »k = -\dfrac{1}{k_{ST}}« -/
 theorem tangenta_krozne (s : EuclideanGeometry.Sphere ℂ) (T : ℂ) (k : ℝ) (hT : T ∈ s)
     (hy : (T - s.center).im ≠ 0) :
@@ -580,8 +581,9 @@ theorem kot_premica_ravnina (b n p : V) (t : ℝ) (hb : b ≠ 0) (hn : n ≠ 0) 
 /-- Hessejeva normalna oblika: ravnina ⟪n, x⟫ = q (n ≠ 0, q ≠ 0) ima enakovredno enačbo ⟪e, x⟫ = p z enotsko normalo
 e = (q/|q|)·n/|n|, ki kaže od izhodišča proti ravnini, in p = |q|/|n| > 0, razdaljo ravnine od izhodišča (najmanjša |x|,
 dosežena v točki p·e ravnine). V koordinatah (izrek `hesse_3d`) je pri q > 0 l = a/√(a² + b² + c²), …; pri q < 0
-enačbo najprej pomnožimo z −1 (predznaki l, m, n se obrnejo).
-obrazec: »lx + my + nz = p,\quad l = \dfrac{a}{\sqrt{a^2 + b^2 + c^2}}« -/
+enačbo najprej pomnožimo z −1 (predznaki l, m, n se obrnejo); obrazec z l = a/√… velja le pri p > 0.
+obrazec: »lx + my + nz = p,\quad l = \dfrac{a}{\sqrt{a^2 + b^2 + c^2}}«
+pogoj: »p > 0« -/
 theorem hesse (n : V) (q : ℝ) (hn : n ≠ 0) (hq : q ≠ 0) :
     (∀ x : V, ⟪n, x⟫ = q ↔ ⟪(q / (|q| * ‖n‖)) • n, x⟫ = |q| / ‖n‖) ∧ ‖(q / (|q| * ‖n‖)) • n‖ = 1 ∧
       0 < |q| / ‖n‖ ∧ IsLeast ((‖·‖) '' {x : V | ⟪n, x⟫ = q}) (|q| / ‖n‖) ∧
@@ -620,6 +622,12 @@ theorem hesse_3d (a b c q : ℝ) :
       vek (q / |q| * a / √(a ^ 2 + b ^ 2 + c ^ 2)) (q / |q| * b / √(a ^ 2 + b ^ 2 + c ^ 2))
         (q / |q| * c / √(a ^ 2 + b ^ 2 + c ^ 2)) := by
   rw [dolzina]; ext i; fin_cases i <;> simp [vek] <;> ring
+
+/-- Pri desni strani q > 0 (p = q/|n| > 0) je enotska normala iz izreka `hesse` (l, m, n) = (a, b, c)/√(a² + b² + c²). -/
+theorem hesse_3d_pozitivno (a b c q : ℝ) (hq : 0 < q) :
+    (q / (|q| * ‖vek a b c‖)) • vek a b c =
+      vek (a / √(a ^ 2 + b ^ 2 + c ^ 2)) (b / √(a ^ 2 + b ^ 2 + c ^ 2)) (c / √(a ^ 2 + b ^ 2 + c ^ 2)) := by
+  rw [hesse_3d, abs_of_pos hq, div_self hq.ne', one_mul, one_mul, one_mul]
 
 /-- Kot med premicama v prostoru (ostri kot θ med smernima vektorjema (a₁, b₁, c₁), (a₂, b₂, c₂)) in kot med ravninama
 (ostri kot med normalama n₁, n₂).
@@ -677,7 +685,8 @@ theorem premica_v_ravnini {P : AffineSubspace ℝ (EuclideanSpace ℝ (Fin 3))} 
 
 /-- Premica ℓ, vzporedna s premico m v ravnini R, je vzporedna z ravnino: njena smer je v smeri ravnine, in ℓ
 leži v R ali je z njo disjunktna; če ima ℓ točko zunaj R, ℓ in R nimata skupne točke.
-obrazec: »\text{vzporedna s premico v ravnini} \Rightarrow \text{vzporedna z ravnino}« -/
+obrazec: »\text{vzporedna s premico v ravnini} \Rightarrow \text{vzporedna z ravnino}«
+pogoj: »\text{premica ni v ravnini}« -/
 theorem vzporedna_z_ravnino {ℓ m R : AffineSubspace ℝ (EuclideanSpace ℝ (Fin 3))} (h : ℓ ∥ m) (hm : m ≤ R) :
     ℓ.direction ≤ R.direction ∧ (ℓ ≤ R ∨ Disjoint (ℓ : Set (EuclideanSpace ℝ (Fin 3))) R) ∧
       ((∃ x ∈ ℓ, x ∉ R) → Disjoint (ℓ : Set (EuclideanSpace ℝ (Fin 3))) R) := by
@@ -727,7 +736,8 @@ section Integral
 open MeasureTheory Set
 
 /-- Ploščina lika med grafoma na [a, b] zveznih f ≤ g (Lebesguova mera množice med grafoma) je ∫ₐᵇ (g − f).
-obrazec: »S = \int_{x_1}^{x_2} \big(g(x) - f(x)\big)\,dx« -/
+obrazec: »S = \int_{x_1}^{x_2} \big(g(x) - f(x)\big)\,dx«
+pogoj: »g(x) \ge f(x) \text{ in } f, g \text{ zvezni na } [x_1, x_2]« -/
 theorem ploscina_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hg : ContinuousOn g (Icc a b))
     (hfg : ∀ x ∈ Icc a b, f x ≤ g x) :
@@ -738,7 +748,8 @@ theorem ploscina_med (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Conti
 
 /-- Isto z zamenjanima imenoma: zgornji graf je f, spodnji g (g ≤ f na [a, b]); ploščina je ∫ₐᵇ (f − g).
 obrazec: »S = \int_{x_1}^{x_2} \big(f(x) - g(x)\big)\,dx«
-obrazec: »A = \int_a^b (f(x) - g(x))\,dx« -/
+obrazec: »A = \int_a^b (f(x) - g(x))\,dx«
+pogoj: »f(x) \ge g(x) \text{ in } f, g \text{ zvezni na intervalu}« -/
 theorem ploscina_med' (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hg : ContinuousOn g (Icc a b))
     (hgf : ∀ x ∈ Icc a b, g x ≤ f x) :
@@ -748,14 +759,16 @@ theorem ploscina_med' (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : Cont
 /-- Ploščina lika pod grafom na [a, b] zvezne f ≥ 0 (med grafom in osjo x) je ∫ₐᵇ f.
 obrazec: »S = \int_a^b f(x)\,dx«
 obrazec: »S = \int_{x_1}^{x_2} f(x)\,dx«
-obrazec: »A = \int_a^b f(x)\,dx« -/
+obrazec: »A = \int_a^b f(x)\,dx«
+pogoj: »f(x) \ge 0 \text{ in } f \text{ zvezna na intervalu}« -/
 theorem ploscina_pod (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) (h0 : ∀ x ∈ Icc a b, 0 ≤ f x) :
     volume (regionBetween 0 f (Icc a b)) = ENNReal.ofReal (∫ x in a..b, f x) := by
   simpa using ploscina_med 0 f a b hab continuousOn_const hf h0
 
 /-- Lik med grafom na [a, b] zvezne f in osjo x (med min(f, 0) in max(f, 0)) ima ploščino ∫ₐᵇ |f|; če f na [a, b]
 ne menja predznaka, je to |∫ₐᵇ f|.
-obrazec: »S = \left|\int_{x_1}^{x_2} f(x)\,dx\right|« -/
+obrazec: »S = \left|\int_{x_1}^{x_2} f(x)\,dx\right|«
+pogoj: »f \text{ na } [x_1, x_2] \text{ zvezna in ne menja predznaka}« -/
 theorem ploscina_abs (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) :
     volume (regionBetween (fun x => min (f x) 0) (fun x => max (f x) 0) (Icc a b)) =
         ENNReal.ofReal (∫ x in a..b, |f x|) ∧
@@ -847,9 +860,9 @@ example := poti (N := 3) (fun i => decide ((i : ℕ) = 1)) 2 1 (by decide)
 example := hipergeometricna 5 6 1 3 (by norm_num)
 
 example := naklon (-1) (3 * π / 4) (by positivity) (by linarith [pi_pos])
-example := naklon_tangente (fun x => x ^ 2 + 3 * x - 2) 2 7 (π / 3)
+example := naklon_tangente (fun x => x ^ 2 + 3 * x - 2) 2 7 (arctan 7)
   (by convert ((hasDerivAt_pow 2 (2 : ℝ)).add ((hasDerivAt_id (2 : ℝ)).const_mul 3)).sub_const 2 using 1
-      simp; norm_num) (by positivity) (by linarith [pi_pos])
+      simp; norm_num) (arctan_nonneg.2 (by norm_num)) (by linarith [arctan_lt_pi_div_two 7, pi_pos])
 example := tangenta_krozne ⟨⟨1, 2⟩, 5⟩ ⟨-3, 5⟩ (4 / 3)
   (by rw [EuclideanGeometry.mem_sphere, Complex.dist_eq]
       have : (⟨-3, 5⟩ - ⟨1, 2⟩ : ℂ) = ⟨-4, 3⟩ := by apply Complex.ext <;> simp <;> norm_num
@@ -862,6 +875,7 @@ example := kot_premica_ravnina (1 + Complex.I) Complex.I 1 1 (by simp [Complex.e
   (by simp [Complex.inner]) (by simp)
 example := hesse (vek (-7) (-4) 4) (-12) (by
     intro h; have := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v 0) h; simp [vek] at this) (by norm_num)
+example := hesse_3d_pozitivno 7 4 (-4) 12 (by norm_num)
 example := vzporedni_3d 0 (vek 1 0 0) (-11) 10 (-2) (-22) 20 (-4) (by norm_num) (by norm_num) (by norm_num) (by simp)
 example := premica_v_ravnini (P := affineSpan ℝ {vek 0 0 0, vek 1 0 0, vek 0 1 0}) (A := vek 1 0 0)
   (B := vek 0 1 0) (subset_affineSpan ℝ _ (by simp)) (subset_affineSpan ℝ _ (by simp))
