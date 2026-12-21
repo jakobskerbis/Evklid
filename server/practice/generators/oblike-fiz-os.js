@@ -31,7 +31,7 @@ const TEZA = {
       });
     },
     (r) => {
-      const m = r.int(2, 90);
+      const m = r.int(50, 110);
       const gl = 1.62;
       const W = m * gl;
       return stevilo({
@@ -54,7 +54,7 @@ const TEZA = {
   ],
   2: [
     (r) => {
-      const m = r.int(2, 80);
+      const m = r.int(10, 90) * 10;
       const gm = 3.71;
       const W = m * gm;
       return stevilo({
@@ -163,7 +163,7 @@ const HITROST = {
       });
     },
     (r) => {
-      const v = r.pick([20, 40, 60, 80]);
+      const v = r.pick([12, 16, 20, 24, 30]);
       const tmin = r.pick([15, 30, 45]);
       const s = (v * tmin) / 60;
       return stevilo({
@@ -195,7 +195,7 @@ const HITROST = {
         unit: "h",
         mistakes: [
           [d / v1, "Kolesarja se bližata drug drugemu: razdalja se zmanjšuje z vsoto hitrosti."],
-          [d / Math.abs(v1 - v2 || 1), "Ko se peljeta drug proti drugemu, hitrosti seštej, ne odštej."],
+          ...(v1 !== v2 ? [[d / Math.abs(v1 - v2), "Ko se peljeta drug proti drugemu, hitrosti seštej, ne odštej."]] : []),
         ],
         hint: "Razdalja med njima se zmanjšuje z vsoto hitrosti: $t = \\dfrac{d}{v_1 + v_2}$.",
         given: [dat("d", d, "km"), dat("v_1", v1, "km/h"), dat("v_2", v2, "km/h")],
@@ -229,7 +229,7 @@ const HITROST = {
       const [v1, v2] = r.pick([[40, 60], [30, 60], [20, 30], [60, 90], [10, 15], [30, 45], [40, 80]]);
       const s = r.pick([60, 120, 180, 240]);
       return stevilo({
-        text: `Prvo polovico poti $${s}\\ \\mathrm{km}$ avto vozi s hitrostjo $${v1}\\ \\mathrm{km/h}$, drugo polovico pa s hitrostjo $${v2}\\ \\mathrm{km/h}$. Kolikšna je povprečna hitrost na celotni poti? Zaokroži na eno decimalko.`,
+        text: `Avto prevozi pot $${s}\\ \\mathrm{km}$. Prvo polovico poti vozi s hitrostjo $${v1}\\ \\mathrm{km/h}$, drugo polovico pa s hitrostjo $${v2}\\ \\mathrm{km/h}$. Kolikšna je povprečna hitrost na celotni poti? Zaokroži na eno decimalko.`,
         value: (2 * v1 * v2) / (v1 + v2),
         unit: "km/h",
         decimals: 1,
@@ -250,7 +250,7 @@ const HITROST = {
       const t = r.int(1, 4);
       const d = dv * t;
       return stevilo({
-        text: `Tovornjak vozi s hitrostjo $${v2}\\ \\mathrm{km/h}$. Za njim je $${d}\\ \\mathrm{km}$ zadaj avto, ki vozi s hitrostjo $${v2 + dv}\\ \\mathrm{km/h}$. Čez koliko ur avto dohiti tovornjak?`,
+        text: `Tovornjak vozi s hitrostjo $${v2}\\ \\mathrm{km/h}$. Za njim, $${d}\\ \\mathrm{km}$ zadaj, vozi avto, ki vozi s hitrostjo $${v2 + dv}\\ \\mathrm{km/h}$. Čez koliko ur avto dohiti tovornjak?`,
         value: t,
         unit: "h",
         mistakes: [
@@ -271,8 +271,8 @@ const HITROST = {
 const POSPESEK = {
   1: [
     (r) => {
-      const a = r.int(1, 6);
-      const t = r.int(2, 10);
+      const a = r.int(1, 4);
+      const t = r.int(2, 8);
       return stevilo({
         text: `Avto spelje iz mirovanja in v $${t}\\ \\mathrm{s}$ doseže hitrost $${a * t}\\ \\mathrm{m/s}$. Kolikšen je njegov pospešek?`,
         value: a,
@@ -317,7 +317,7 @@ const POSPESEK = {
         unit: "s",
         mistakes: [
           [a * t * a, "Čas dobiš tako, da začetno hitrost deliš z zaviranjem."],
-          [(a * t) / (a + 1), "Čas je količnik $\\dfrac{v_0}{a}$."],
+          [a / (a * t), "Količnik je obrnjen: začetno hitrost deliš z zaviranjem, ne obratno."],
         ],
         hint: "Hitrost pade na 0: $t = \\dfrac{v_0}{a}$.",
         given: [dat("v_0", a * t, "m/s"), dat("a", a, "m/s^2")],
@@ -328,7 +328,7 @@ const POSPESEK = {
     },
     (r) => {
       const kmh = r.pick([36, 54, 72, 90, 108]);
-      const t = r.int(4, 15);
+      const t = r.pick([20, 25, 30, 40, 50, 60]);
       const a = kmh / 3.6 / t;
       return stevilo({
         text: `Vlak spelje iz mirovanja in v $${t}\\ \\mathrm{s}$ doseže hitrost $${kmh}\\ \\mathrm{km/h}$. Kolikšen je njegov povprečni pospešek? Zaokroži na dve decimalki.`,
@@ -374,7 +374,7 @@ const POSPESEK = {
       const s = r.int(10, 200);
       const v = Math.sqrt(2 * a * s);
       return stevilo({
-        text: `Telo spelje iz mirovanja s stalnim pospeškom $${a}\\ \\mathrm{m/s^2}$. S kolikšno hitrostjo se giblje, ko prevozi $${s}\\ \\mathrm{m}$? Zaokroži na eno decimalko.`,
+        text: `Telo spelje iz mirovanja s stalnim pospeškom $${a}\\ \\mathrm{m/s^2}$. S kolikšno hitrostjo se giblje, ko opravi pot $${s}\\ \\mathrm{m}$? Zaokroži na eno decimalko.`,
         value: v,
         unit: "m/s",
         decimals: 1,
@@ -572,7 +572,7 @@ const DELO = {
       const s = r.int(2, 20);
       const Ak = (F * s) / 1000;
       return stevilo({
-        text: `Pri delu $${tx(Ak)}\\ \\mathrm{kJ}$ deluje stalna sila $${F}\\ \\mathrm{N}$ v smeri gibanja. Koliko metrov je pot?`,
+        text: `Stalna sila $${F}\\ \\mathrm{N}$ v smeri gibanja opravi delo $${tx(Ak)}\\ \\mathrm{kJ}$. Koliko metrov je pot?`,
         value: s,
         unit: "m",
         mistakes: [

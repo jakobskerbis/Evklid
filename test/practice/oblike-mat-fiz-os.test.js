@@ -32,7 +32,7 @@ test("oblike MAT/FIZ OŠ: vsaka naloga je veljavna, z enim pravilnim odgovorom, 
               assert.ok(Number.isFinite(m.value) && Math.abs(m.value - a.value) > 1e-9, `${kje}: napačni odgovor ${m.value}`);
               assert.ok(m.why && m.why.length > 5, kje);
             }
-            if (a.decimals == null) assert.ok(!/zaokroži na eno decimalko/i.test(t.text), `${kje}: navodilo za zaokroževanje pri natančnem rezultatu`);
+            if (a.decimals == null) assert.ok(!/zaokroži na (eno|dve) decimalk|zaokroži na cent|zaokroži na celo/i.test(t.text), `${kje}: navodilo za zaokroževanje pri natančnem rezultatu`);
           } else {
             assert.equal(a.type, "choice", kje);
             assert.ok(a.options.length >= 2 && a.index >= 0 && a.index < a.options.length, kje);

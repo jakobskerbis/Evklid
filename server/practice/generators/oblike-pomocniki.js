@@ -29,7 +29,7 @@ const UNIT_ALT = { "°": ["stopinj", "stopinje"], "€": ["eur", "evrov"], "%": 
 export function stevilo({ text, value, unit, decimals, extra = {}, mistakes = [], hint, given, find, formula, solution }) {
   // Celo število ne potrebuje navodila za zaokroževanje (rezultat je natančen).
   if (decimals != null && Number.isInteger(value)) {
-    text = text.replace(/ in zaokroži na eno decimalko\./, ".").replace(/ Zaokroži na eno decimalko\./, "");
+    text = text.replace(/ in zaokroži na [^.$]*\./, ".").replace(/ (?:Rezultat )?[Zz]aokroži na [^.$]*\./, "");
     decimals = undefined;
   }
   const answer = { type: "number", value, ...(unit ? { unit } : {}), ...(decimals != null ? { decimals } : {}), ...(UNIT_ALT[unit] ? { unitAlternatives: UNIT_ALT[unit] } : {}), ...extra };

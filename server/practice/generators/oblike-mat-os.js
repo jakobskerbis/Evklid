@@ -260,7 +260,7 @@ const KOTI = {
         mistakes: [
           [a, "To je kot $\\alpha$; kot $\\beta$ je dvakrat večji."],
           [k, "To je razlika med $\\gamma$ in $\\alpha$, ne kot $\\beta$."],
-          [(180 - k) / 2, "Kot $\\alpha$ nastopa v vsoti štirikrat: $\\alpha + 2\\alpha + (\\alpha + k) = 180^\\circ$."],
+          [180 - k, "To je vsota $4\\alpha$; kot $\\beta$ je $2\\alpha$, torej polovica te vsote."],
         ],
         hint: "Vse kote zapiši z $\\alpha$: $\\alpha + 2\\alpha + (\\alpha + k) = 180^\\circ$.",
         given: [`\\beta = 2 \\cdot \\alpha`, `\\gamma = \\alpha + ${deg(k)}`],
@@ -304,7 +304,7 @@ const POTENCE = {
         mistakes: [
           [(a + b) ** 2, "Potenci imata različni eksponent in osnovi: vsako izračunaj posebej, nato seštej."],
           [a * 2 + b * 3, "Potenca ni množenje z eksponentom: $a^2 = a \\cdot a$."],
-          [a ** 3 + b ** 2, "Eksponenta nista zamenjana: prvi člen je kvadrat, drugi kub."],
+          [a ** 3 + b ** 2, "Ne zamenjaj eksponentov: prvi člen je kvadrat, drugi kub."],
         ],
         hint: "Vsako potenco izračunaj posebej, nato jih seštej.",
         given: [`a = ${a}`, `b = ${b}`],
@@ -378,7 +378,7 @@ const POTENCE = {
       const n2 = r.int(2, 6);
       const p = a1 * a2;
       return stevilo({
-        text: `Izračunaj produkt $(${a1} \\cdot 10^{${n1}}) \\cdot (${a2} \\cdot 10^{${n2}})$ in ga zapiši v obliki $a \\cdot 10^n$, kjer je $1 \\le a < 10$. Koliko je $n$?`,
+        text: `Izračunaj zmnožek $(${a1} \\cdot 10^{${n1}}) \\cdot (${a2} \\cdot 10^{${n2}})$ in ga zapiši v obliki $a \\cdot 10^n$, kjer je $1 \\le a < 10$. Koliko je $n$?`,
         value: n1 + n2,
         mistakes: [
           [n1 * n2, "Pri množenju potenc z enako osnovo eksponente seštevaš."],
@@ -615,7 +615,6 @@ function telo(level, r, topicId = "") {
         unit: "cm²",
         mistakes: [
           [4 * PI * d * d, "V formulo vstavi polmer, ne premera: $r = d : 2$."],
-          [PI * d * d, "To ni površina krogle: $P = 4 \\pi r^2$ s polmerom $r = d : 2$."],
         ],
         hint: "Najprej izračunaj polmer: $r = d : 2$, nato $P = 4 \\pi r^2$.",
         given: [dat("d", `${d}`, "cm")],
@@ -626,7 +625,7 @@ function telo(level, r, topicId = "") {
     }
     const S = Math.round(4 * PI * rad * rad * 100) / 100; // površina, kot je zapisana v besedilu
     return V({
-      text: `Površina krogle je $${tx(S, 2)}\\ \\mathrm{${u2}}$. Koliko meri njen polmer? Zaokroži na eno decimalko. Uporabi tipko $\\pi$.`,
+      text: `Površina krogle je $${tx(S, 2)}\\ \\mathrm{${u2.replace("²", "^2")}}$. Koliko meri njen polmer? Zaokroži na eno decimalko. Uporabi tipko $\\pi$.`,
       value: Math.sqrt(S / (4 * PI)),
       unit: u,
       decimals: 1,
@@ -656,7 +655,7 @@ function telo(level, r, topicId = "") {
         given: [dat("r", `${rad}`, u), dat("v", `${h}`, u)],
         find: ["s"],
         formula: "s = \\sqrt{r^2 + v^2}",
-        solution: eqs("s", "\\sqrt{r^2 + v^2}", `\\sqrt{(${qty(rad, u)})^2 + (${qty(h, u)})^2}`, `\\sqrt{${rad * rad + h * h}\\ \\mathrm{${u2}}}`.replace("\\ \\mathrm", "\\ \\mathrm"), res(s, 0, u)),
+        solution: eqs("s", "\\sqrt{r^2 + v^2}", `\\sqrt{(${qty(rad, u)})^2 + (${qty(h, u)})^2}`, `\\sqrt{${rad * rad + h * h}\\ \\mathrm{${u2.replace("²", "^2")}}}`, res(s, 0, u)),
       });
     }
     if (level === 2) {
@@ -765,7 +764,7 @@ function telo(level, r, topicId = "") {
       given: [dat("a", `${a}`, u), dat("b", `${b}`, u), dat("c", `${c}`, u)],
       find: ["P"],
       formula: "P = 2(ab + ac + bc)",
-      solution: eqs("P", "2(ab + ac + bc)", `2 \\cdot (${a} \\cdot ${b} + ${a} \\cdot ${c} + ${b} \\cdot ${c})\\ \\mathrm{${u2}}`, res(P, 0, u2)),
+      solution: eqs("P", "2(ab + ac + bc)", `2 \\cdot (${a} \\cdot ${b} + ${a} \\cdot ${c} + ${b} \\cdot ${c})\\ \\mathrm{${u2.replace("²", "^2")}}`, res(P, 0, u2)),
     });
   }
   if (level === 2) {
