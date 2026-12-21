@@ -291,8 +291,8 @@ test("pravi ključ Stripa: brez objavljenih pogojev so plačila zaprta, odstop s
       assert.equal(co.status, 409);
       assert.equal(co.body.terms_draft, true);
       assert.equal(stripe.calls.filter((c) => c.path === "/v1/checkout/sessions").length, 0);
-      // Naročnina iz časa pred tem (vpisana neposredno): funkcija za odstop deluje, vračilo čaka skrbnika.
-      store.db.prepare("UPDATE parents SET sub_id = 'sub_1', sub_status = 'active', sub_plan = 'evklid_2_month', sub_period_end = ? WHERE id = ?").run(new Date(Date.now() + 29 * DAY * 1000).toISOString(), acct.parent.id);
+      // Naročnina iz časa pred tem (vpisana neposredno): funkcija za odstop deluje, vračilo čaka skrbnika. Konec čez 27 dni: obdobje se je začelo pred zdaj tudi čez februar (31. 1. + 29 dni − 1 mesec = 1. 2.).
+      store.db.prepare("UPDATE parents SET sub_id = 'sub_1', sub_status = 'active', sub_plan = 'evklid_2_month', sub_period_end = ? WHERE id = ?").run(new Date(Date.now() + 27 * DAY * 1000).toISOString(), acct.parent.id);
       assert.ok((await acct.a("/api/withdrawal")).body.options.some((o) => o.id === "sub"));
       const r = await acct.a("/api/withdrawal", { method: "POST", body: { name: "Ana", email: "live@primer.si", contract: "sub" } });
       assert.equal(r.status, 201);
@@ -581,4 +581,23 @@ test("preklic: druga napaka Stripa (naročnina ni preklicana) ni »že preklican
 test("brez povezav v e-pošti, a »dr.Novak« ostane; do 1000 znakov", () => {
   assert.equal(stripLinks("dr.Novak, glej zlo.com/x"), "dr.Novak, glej [povezava]");
   assert.equal(stripLinks("a".repeat(1500)).length, 1000);
+});
+
+// AUDIT-256 (nočni preizkus #1576): ocena začetka obdobja brez zapisa plačila je bila konec − 1 mesec s prelitim dnem
+// (29. 3. → 1. 3., 31. 3. → 3. 3.). Začetek je bil v prihodnosti in možnost odstopa »sub« je izginila.
+test("AUDIT-256: na zadnji dan februarja je odstop od naročnine na voljo, začetek obdobja ni prelit v marec", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-02-28T21:30:00Z") });
+  await withServer(async (ctx) => {
+    const { store } = ctx;
+    const acct = await account(ctx, "feb@primer.si");
+    for (const [end, start] of [
+      ["2027-03-29T21:30:00.000Z", "2027-02-28T21:30:00.000Z"], // na b9d38d1f: 2027-03-01, odstopa ni
+      ["2027-03-31T08:00:00.000Z", "2027-02-28T08:00:00.000Z"], // na b9d38d1f: 2027-03-03
+    ]) {
+      store.db.prepare("UPDATE parents SET sub_id = 'sub_1', sub_status = 'active', sub_plan = 'evklid_2_month', sub_period_end = ? WHERE id = ?").run(end, acct.parent.id);
+      const o = (await acct.a("/api/withdrawal")).body.options.find((x) => x.id === "sub");
+      assert.ok(o, `odstop na voljo (konec ${end})`);
+      assert.equal(o.from, start);
+    }
+  });
 });
