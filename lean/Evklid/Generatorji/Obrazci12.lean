@@ -150,13 +150,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 
 /-- Izrek o simetrali notranjega kota: D na stranici BC (D = B + λ(C − B), 0 ≤ λ ≤ 1) z ∠BAD = ∠DAC, A, B, C niso
-na isti premici: BD/DC = AB/AC in BD = a·c/(b + c) (a = BC, b = CA, c = AB).
-obrazec: »\dfrac{BD}{DC} = \dfrac{AB}{AC} \Rightarrow BD = \dfrac{a c}{b + c}« -/
+na isti premici: BD/DC = AB/AC in BD = a·c/(b + c) (a = BC, b = CA, c = AB). Tretji del dokaže še implikacijo iz
+obrazca: vsaka točka D' na BC z BD'/D'C = AB/AC ima BD' = a·c/(b + c).
+obrazec: »\dfrac{BD}{DC} = \dfrac{AB}{AC} \Rightarrow BD = \dfrac{a c}{b + c}«
+pogoj: »AD \text{ je simetrala kota pri } A« -/
 theorem simetrala (A B C : V) (l : ℝ) (hl0 : 0 ≤ l) (hl1 : l ≤ 1)
     (hlin : LinearIndependent ℝ ![B - A, C - A])
     (hk : angle (B - A) (B + l • (C - B) - A) = angle (B + l • (C - B) - A) (C - A)) :
     ‖B + l • (C - B) - B‖ / ‖C - (B + l • (C - B))‖ = ‖B - A‖ / ‖C - A‖ ∧
-    ‖B + l • (C - B) - B‖ = ‖C - B‖ * ‖B - A‖ / (‖C - A‖ + ‖B - A‖) := by
+    ‖B + l • (C - B) - B‖ = ‖C - B‖ * ‖B - A‖ / (‖C - A‖ + ‖B - A‖) ∧
+    ∀ m : ℝ, 0 ≤ m → m ≤ 1 → ‖B + m • (C - B) - B‖ / ‖C - (B + m • (C - B))‖ = ‖B - A‖ / ‖C - A‖ →
+      ‖B + m • (C - B) - B‖ = ‖C - B‖ * ‖B - A‖ / (‖C - A‖ + ‖B - A‖) := by
   set u := B - A
   set v := C - A
   have hd : B + l • (C - B) - A = (1 - l) • u + l • v := by
@@ -201,10 +205,24 @@ theorem simetrala (A B C : V) (l : ℝ) (hl0 : 0 ≤ l) (hl1 : l ≤ 1)
     have huv : u = v := by simp only [u, v, hCB]
     have := LinearIndependent.pair_iff.1 hlin 1 (-1) (by rw [huv, neg_smul, one_smul, add_neg_cancel])
     linarith [this.1]
+  have tretji : ∀ m : ℝ, 0 ≤ m → m ≤ 1 → ‖B + m • (C - B) - B‖ / ‖C - (B + m • (C - B))‖ = ‖u‖ / ‖v‖ →
+      ‖B + m • (C - B) - B‖ = ‖C - B‖ * ‖u‖ / (‖v‖ + ‖u‖) := by
+    intro m hm0 hm1 hr
+    have hB : B + m • (C - B) - B = m • (C - B) := by abel
+    have hC : C - (B + m • (C - B)) = (1 - m) • (C - B) := by simp only [sub_smul, one_smul]; abel
+    rw [hB, hC, norm_smul, norm_smul, Real.norm_of_nonneg hm0, Real.norm_of_nonneg (by linarith)] at hr
+    rw [hB, norm_smul, Real.norm_of_nonneg hm0]
+    rcases (eq_or_lt_of_le hm1) with rfl | hm
+    · simp only [sub_self, zero_mul, div_zero] at hr
+      exact absurd hr.symm (by positivity)
+    · have h1m : 0 < 1 - m := by linarith
+      field_simp at hr
+      rw [eq_div_iff (by positivity)]
+      linear_combination ‖C - B‖ * hr
   rw [hBD, hDC, norm_smul, norm_smul, Real.norm_of_nonneg hl0, Real.norm_of_nonneg (by linarith)]
   have hl : l = ‖u‖ / (‖u‖ + ‖v‖) := by
     rw [eq_div_iff (by positivity)]; linarith
-  refine ⟨?_, ?_⟩
+  refine ⟨?_, ?_, tretji⟩
   · have h1l : 0 < 1 - l := by
       rw [hl]; rw [sub_pos, div_lt_one (by positivity)]; linarith
     field_simp
@@ -220,7 +238,8 @@ private lemma koef {u v : V} (h : LinearIndependent ℝ ![u, v]) {p q r s : ℝ}
 
 /-- Cevov izrek: F = A + f(B − A) na AB, D = B + d(C − B) na BC, E = C + e(A − C) na CA (0 < f, d, e < 1), A, B, C
 niso na premici; če se AD, BE in CF sekajo v točki P, je (AF/FB)·(BD/DC)·(CE/EA) = 1.
-obrazec: »\dfrac{AF}{FB} \cdot \dfrac{BD}{DC} \cdot \dfrac{CE}{EA} = 1« -/
+obrazec: »\dfrac{AF}{FB} \cdot \dfrac{BD}{DC} \cdot \dfrac{CE}{EA} = 1«
+pogoj: »AD, BE, CF \text{ se sekajo v eni točki}« -/
 theorem ceva (A B C P : V) (f d e x y z : ℝ) (hlin : LinearIndependent ℝ ![B - A, C - A])
     (hf0 : 0 < f) (hf1 : f < 1) (hd0 : 0 < d) (hd1 : d < 1) (he0 : 0 < e) (he1 : e < 1)
     (hx : P = A + x • ((B + d • (C - B)) - A)) (hy : P = B + y • ((C + e • (A - C)) - B))
@@ -270,7 +289,8 @@ theorem ceva (A B C P : V) (f d e x y z : ℝ) (hlin : LinearIndependent ℝ ![B
 
 /-- Menelajev izrek za trikotnik ADC in premico skozi B, P, E: D = B + d(C − B) na BC (D med B in C), E = C + e(A − C)
 na CA (0 < d, e < 1), A, B, C niso na premici, P je presečišče AD in BE; tedaj (AP/PD)·(DB/BC)·(CE/EA) = 1.
-obrazec: »\dfrac{AP}{PD} \cdot \dfrac{DB}{BC} \cdot \dfrac{CE}{EA} = 1 \text{ (Menelaj za } \triangle ADC\text{)}« -/
+obrazec: »\dfrac{AP}{PD} \cdot \dfrac{DB}{BC} \cdot \dfrac{CE}{EA} = 1 \text{ (Menelaj za } \triangle ADC\text{)}«
+pogoj: »D \in BC,\ E \in CA,\ P = AD \cap BE« -/
 theorem menelaj (A B C P : V) (d e x y : ℝ) (hlin : LinearIndependent ℝ ![B - A, C - A])
     (hd0 : 0 < d) (hd1 : d < 1) (he0 : 0 < e) (he1 : e < 1)
     (hx : P = A + x • ((B + d • (C - B)) - A)) (hy : P = B + y • ((C + e • (A - C)) - B)) :
@@ -333,7 +353,8 @@ private lemma enaki (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 = y ^ 2
 
 /-- Pitotov izrek: štirikotnik ABCD z včrtano krožnico (središče O, polmer r; dotikališča T₁ ∈ AB, T₂ ∈ BC,
 T₃ ∈ CD, T₄ ∈ DA, polmer OTᵢ je pravokoten na stranico): a + c = b + d (a = AB, b = BC, c = CD, d = DA).
-obrazec: »a + c = b + d« -/
+obrazec: »a + c = b + d«
+pogoj: »\text{štirikotnik ima včrtano krožnico}« -/
 theorem pitot (A B C D O T₁ T₂ T₃ T₄ : V) (r : ℝ)
     (h₁ : T₁ ∈ segment ℝ A B) (h₂ : T₂ ∈ segment ℝ B C) (h₃ : T₃ ∈ segment ℝ C D) (h₄ : T₄ ∈ segment ℝ D A)
     (r₁ : dist T₁ O = r) (r₂ : dist T₂ O = r) (r₃ : dist T₃ O = r) (r₄ : dist T₄ O = r)
@@ -385,7 +406,8 @@ private lemma korena (p s D c : ℝ) (hs2 : s ^ 2 = D) : (c - p) ^ 2 = D ↔ c =
 
 /-- Število trikotnikov pri SSA, α ostri (0 < α < 90°), h = b·sin α: a < h → 0, a = h → 1, h < a < b → 2,
 a ≥ b → 1.
-obrazec: »\alpha < 90^\circ:\ a < h \to 0,\ a = h \to 1,\ h < a < b \to 2,\ a \ge b \to 1« -/
+obrazec: »\alpha < 90^\circ:\ a < h \to 0,\ a = h \to 1,\ h < a < b \to 2,\ a \ge b \to 1«
+pogoj: »h = b \sin\alpha« -/
 theorem ssa_ostri (a b α : ℝ) (ha : 0 < a) (hb : 0 < b) (hα0 : 0 < α) (hα : α < π / 2) :
     (a < b * sin α → (resitve a b α).ncard = 0) ∧ (a = b * sin α → (resitve a b α).ncard = 1) ∧
     (b * sin α < a → a < b → (resitve a b α).ncard = 2) ∧ (b ≤ a → (resitve a b α).ncard = 1) := by
@@ -502,8 +524,11 @@ private lemma tetiva (α γ : ℝ) :
 
 /-- Kot med tetivama: točke A_k = e^{iθ_k} na enotski krožnici v tem vrstnem redu (θ₁ < θ₂ < θ₃ < θ₄ < θ₁ + 2π),
 tetivi A₁A₃ in A₂A₄ se sekata v P (P strogo med krajišči obeh). Lok A₁A₂ (brez A₃, A₄) ima središčni kot θ₂ − θ₁,
-lok A₃A₄ pa θ₄ − θ₃; ∠A₁PA₂ = ½(lok A₁A₂ + lok A₃A₄).
-obrazec: »\angle A_1 P A_2 = \tfrac{1}{2}(\text{lok } A_1A_2 + \text{lok } A_3A_4)« -/
+lok A₃A₄ pa θ₄ − θ₃; ∠A₁PA₂ = ½(lok A₁A₂ + lok A₃A₄). Dokaz je za enotsko krožnico in pozitivni obhod; poljubna
+krožnica (podobnost) in negativni obhod (zrcaljenje) kot ohranita, zato velja splošno. Če se tetivi sekata zunaj
+kroga, je kot polovica razlike lokov (ni zajeto).
+obrazec: »\angle A_1 P A_2 = \tfrac{1}{2}(\text{lok } A_1A_2 + \text{lok } A_3A_4)«
+pogoj: »\text{tetivi } A_1A_3 \text{ in } A_2A_4 \text{ se sekata v } P \text{ znotraj kroga}« -/
 theorem kot_tetiv (θ₁ θ₂ θ₃ θ₄ : ℝ) (h12 : θ₁ < θ₂) (h23 : θ₂ < θ₃) (h34 : θ₃ < θ₄) (h41 : θ₄ < θ₁ + 2 * π)
     (P : ℂ) (h13 : Sbtw ℝ (exp (θ₃ * I)) P (exp (θ₁ * I))) (h24 : Sbtw ℝ (exp (θ₄ * I)) P (exp (θ₂ * I))) :
     EuclideanGeometry.angle (exp (θ₁ * I)) P (exp (θ₂ * I)) = ((θ₂ - θ₁) + (θ₄ - θ₃)) / 2 := by
@@ -666,10 +691,54 @@ example := simetrala (0 : ℂ) 1 Complex.I (1 / 2) (by norm_num) (by norm_num) n
   simp [Complex.norm_I]
   ring_nf)
 
+private lemma neodvisna₂ : LinearIndependent ℝ ![(4 : ℂ) - 0, 3 * Complex.I - 0] := by
+  rw [LinearIndependent.pair_iff]
+  intro s t h
+  have h1 := congrArg Complex.re h
+  have h2 := congrArg Complex.im h
+  simp at h1 h2
+  exact ⟨h1, h2⟩
+
+/-- Raznostranični trikotnik 3-4-5 (A = 0, B = 4, C = 3i): simetrala seka BC pri λ = c/(b + c) = 4/7. -/
+private lemma simetrala₂ : InnerProductGeometry.angle ((4 : ℂ) - 0) (4 + (4 / 7 : ℝ) • (3 * Complex.I - 4) - 0) =
+    InnerProductGeometry.angle (4 + (4 / 7 : ℝ) • (3 * Complex.I - 4) - 0) (3 * Complex.I - 0) := by
+  have hD : (4 : ℂ) + (4 / 7 : ℝ) • (3 * Complex.I - 4) - 0 = (12 / 7 : ℝ) • (1 + Complex.I) := by
+    apply Complex.ext <;> simp <;> norm_num
+  rw [hD, InnerProductGeometry.angle_smul_right_of_pos _ _ (by norm_num),
+    InnerProductGeometry.angle_smul_left_of_pos _ _ (by norm_num)]
+  simp only [InnerProductGeometry.angle, Complex.inner]
+  congr 1
+  simp [Complex.norm_I]
+  ring_nf
+
+/-- V trikotniku 3-4-5 ima D' = B + (4/7)(C − B) razmerje BD'/D'C = 4/3 = AB/AC. -/
+private lemma razmerje₂ : ‖(4 : ℂ) + (4 / 7 : ℝ) • (3 * Complex.I - 4) - 4‖ /
+    ‖3 * Complex.I - (4 + (4 / 7 : ℝ) • (3 * Complex.I - 4))‖ = ‖(4 : ℂ) - 0‖ / ‖3 * Complex.I - 0‖ := by
+  have h1 : (4 : ℂ) + (4 / 7 : ℝ) • (3 * Complex.I - 4) - 4 = (4 / 7 : ℝ) • (3 * Complex.I - 4) := by abel
+  have h2 : 3 * Complex.I - (4 + (4 / 7 : ℝ) • (3 * Complex.I - 4)) = (3 / 7 : ℝ) • (3 * Complex.I - 4) := by
+    apply Complex.ext <;> simp <;> norm_num
+  have hn : 0 < ‖3 * Complex.I - 4‖ := norm_pos_iff.2 (by simp [Complex.ext_iff])
+  rw [h1, h2, norm_smul, norm_smul]
+  simp [Complex.norm_I]
+  field_simp
+
+example := (simetrala (0 : ℂ) 4 (3 * Complex.I) (4 / 7) (by norm_num) (by norm_num) neodvisna₂ simetrala₂).2.2
+  (4 / 7) (by norm_num) (by norm_num) razmerje₂
+
+/-- Raznostranični primer: P = (A + 2B + 3C)/6, f = 2/3, d = 3/5, e = 1/4. -/
+example := ceva (0 : ℂ) 1 Complex.I ((2 + 3 * Complex.I) / 6) (2 / 3) (3 / 5) (1 / 4) (5 / 6) (2 / 3) (1 / 2)
+  neodvisna (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by apply Complex.ext <;> norm_num) (by apply Complex.ext <;> simp <;> norm_num)
+  (by apply Complex.ext <;> simp <;> norm_num)
+
 example := ceva (0 : ℂ) 1 Complex.I ((1 + Complex.I) / 3) (1 / 2) (1 / 2) (1 / 2) (2 / 3) (2 / 3) (2 / 3) neodvisna
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by apply Complex.ext <;> simp <;> norm_num) (by apply Complex.ext <;> simp <;> norm_num)
   (by apply Complex.ext <;> simp <;> norm_num)
+
+example := menelaj (0 : ℂ) 1 Complex.I ((2 + 3 * Complex.I) / 6) (3 / 5) (1 / 4) (5 / 6) (2 / 3) neodvisna
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by apply Complex.ext <;> norm_num) (by apply Complex.ext <;> simp <;> norm_num)
 
 example := menelaj (0 : ℂ) 1 Complex.I ((1 + Complex.I) / 3) (1 / 2) (1 / 2) (2 / 3) (2 / 3) neodvisna
   (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -718,6 +787,42 @@ private lemma nasprotna (θ : ℝ) : exp (((θ + π : ℝ) : ℂ) * I) = -exp ((
 example := kot_tetiv 0 1 (0 + π) (1 + π) (by norm_num) (by linarith [pi_gt_three]) (by linarith)
   (by linarith [pi_gt_three]) 0 (by rw [nasprotna]; exact sredina _ (Complex.exp_ne_zero _))
   (by rw [nasprotna]; exact sredina _ (Complex.exp_ne_zero _))
+
+private lemma tocke : exp (((π / 2 : ℝ) : ℂ) * I) = I ∧ exp (((0 : ℝ) : ℂ) * I) = 1 ∧
+    exp (((π : ℝ) : ℂ) * I) = -1 ∧ exp (((π / 4 : ℝ) : ℂ) * I) = ((√2 / 2 : ℝ) : ℂ) + ((√2 / 2 : ℝ) : ℂ) * I := by
+  refine ⟨?_, by simp, by simp [Complex.exp_pi_mul_I], ?_⟩ <;>
+    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+  · simp [Real.cos_pi_div_two, Real.sin_pi_div_two]
+  · rw [Real.cos_pi_div_four, Real.sin_pi_div_four]
+
+private lemma koren : 1 < √2 ∧ √2 < 3 / 2 ∧ √2 ^ 2 = 2 := by
+  have h := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have h0 := Real.sqrt_nonneg 2
+  refine ⟨?_, ?_, h⟩ <;> nlinarith
+
+/-- Presečišče P₀ tetiv i–1 in (−1)–e^{iπ/4} (ni središče kroga). -/
+private noncomputable def P₀ : ℂ := AffineMap.lineMap I (1 : ℂ) (√2 - 1)
+
+private lemma presek : P₀ =
+    AffineMap.lineMap (-1 : ℂ) (((√2 / 2 : ℝ) : ℂ) + ((√2 / 2 : ℝ) : ℂ) * I) (2 * (√2 - 1)) := by
+  obtain ⟨_, _, h⟩ := koren
+  simp only [P₀, AffineMap.lineMap_apply_module]
+  apply Complex.ext <;> simp <;> nlinarith
+
+private lemma tetiva₁ : Sbtw ℝ (exp (((π / 2 : ℝ) : ℂ) * I)) P₀ (exp (((0 : ℝ) : ℂ) * I)) := by
+  obtain ⟨k1, k2, _⟩ := koren
+  rw [tocke.1, tocke.2.1]
+  exact (sbtw_lineMap_iff (R := ℝ)).2 ⟨by simp [Complex.ext_iff], by constructor <;> linarith⟩
+
+private lemma tetiva₂ : Sbtw ℝ (exp (((π : ℝ) : ℂ) * I)) P₀ (exp (((π / 4 : ℝ) : ℂ) * I)) := by
+  obtain ⟨k1, k2, _⟩ := koren
+  rw [tocke.2.2.1, tocke.2.2.2, presek]
+  exact (sbtw_lineMap_iff (R := ℝ)).2 ⟨by intro h; have := congrArg Complex.re h; simp at this; linarith,
+    by constructor <;> linarith⟩
+
+/-- Tetivi se ne sekata v središču: A₁ = 1, A₂ = e^{iπ/4}, A₃ = i, A₄ = −1. -/
+example := kot_tetiv 0 (π / 4) (π / 2) π (by positivity) (by linarith [pi_pos]) (by linarith [pi_pos])
+  (by linarith [pi_pos]) P₀ tetiva₁ tetiva₂
 
 private def e₁ : Fin 3 → ℝ := ![1, 0, 0]
 private def e₂ : Fin 3 → ℝ := ![0, 1, 0]
