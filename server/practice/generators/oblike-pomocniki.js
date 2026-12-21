@@ -19,7 +19,7 @@ export const EUR = "\\text{€}";
 export const G = 9.81;
 export const G_TEX = "9{,}81";
 
-const UNIT_ALT = { "°": ["stopinj", "stopinje"], "€": ["eur", "evrov"], "%": ["odstotkov"] };
+const UNIT_ALT = { "°": ["stopinj", "stopinje"], "€": ["eur", "evrov", "evra"], "%": ["odstotkov", "odstotka", "odstotke"], h: ["ur", "ure", "uri", "ura"] };
 
 /**
  * Naloga s številskim odgovorom.

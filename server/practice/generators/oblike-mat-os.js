@@ -718,7 +718,8 @@ function telo(level, r, topicId = "") {
         value: vs,
         unit: u,
         mistakes: [
-          [Math.sqrt(h * h + a * a), "V pravokotnem trikotniku je ena kateta $v$, druga polovica osnovnega roba $\\dfrac{a}{2}$."],
+          // enaki ali si preblizu, da bi diagnoza ločila razlago: ostane samo vsota
+          ...(Math.abs(Math.sqrt(h * h + a * a) - (h + a / 2)) / (h + a / 2) > 0.1 ? [[Math.sqrt(h * h + a * a), "V pravokotnem trikotniku je ena kateta $v$, druga polovica osnovnega roba $\\dfrac{a}{2}$."]] : []),
           [h + a / 2, "Višina stranske ploskve je hipotenuza: uporabi Pitagorov izrek."],
         ],
         hint: "Višina piramide, polovica osnovnega roba in višina stranske ploskve tvorijo pravokotni trikotnik.",
