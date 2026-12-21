@@ -6,13 +6,18 @@
 //   3. stopnja: kateri par je napačen; kaj NE sodi v skupino; koliko od štirih sodi
 // Vsaka tema dobi poleg obstoječega generatorja še generator »…-oblike« z istim naborom; podatki se ne spreminjajo,
 // pravilnost vsake naloge izhaja iz ključa skupine v naboru (item[1]).
+import { readFileSync } from "node:fs";
 import { SETS as NAR } from "../../../public/sim/nar-data.js";
 import { SETS as BIO } from "../../../public/sim/bio-data.js";
 import { SIM_TOPICS } from "../../../public/sim/katalog.js";
 import { NAR_TOPIC_SETS } from "./nar.js";
 
 const SETS = { ...NAR, ...BIO };
-const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+// Velika začetnica, razen pri zapisu, ki se začne z malo črko in nadaljuje z veliko (tRNA, pH).
+export const cap = (t) => (/^[a-zčšž][A-ZČŠŽ]/.test(t) ? t : t.charAt(0).toUpperCase() + t.slice(1));
+// Primeri, ki jih učitelj lahko uvrsti tudi v drugo skupino istega nabora, in neuporabni nabori (razvrscanje-sporni.json):
+// nove oblike trdijo tudi, da primer NE sodi v drugo skupino, zato jih izpustijo.
+const SPORNI = JSON.parse(readFileSync(new URL("./razvrscanje-sporni.json", import.meta.url), "utf8"));
 const lvl = (level) => Math.min(3, Math.max(1, level || 1));
 const catName = (def, k) => def.cats.find((c) => c[0] === k)[1];
 
@@ -22,10 +27,19 @@ const navedi = (item) => `»${cap(item[0]).replace(/\.$/, "")}«`;
 const jeTrditve = (def) => def.cats.length === 2 && def.cats.every(([, ime]) => ime === "drži" || ime === "ne drži");
 // Skupina »oboje«/»obe«/»oba« pomeni, da primer sodi v obe drugi skupini: v novih oblikah bi bil pri vsaki skupini
 // hkrati znotraj in zunaj (dva pravilna odgovora), zato jih izpustimo.
-const PREKRIVANJE = new Set(["oboje", "obe", "oba"]);
+const PREKRIVANJE = new Set(["oboje", "obe", "oba", "vse tri"]);
 function brezPrekrivanja(def) {
   const k = def.cats.filter(([, ime]) => PREKRIVANJE.has(ime)).map(([x]) => x);
   return k.length ? { ...def, cats: def.cats.filter(([x]) => !k.includes(x)), items: def.items.filter((i) => !k.includes(i[1])) } : def;
+}
+const sporni = (set) => new Set((SPORNI.primeri[set] || []).map((c) => c.toLowerCase()));
+/** Nabor, pripravljen za nove oblike: brez prekrivajočih skupin in spornih primerov; null, če ostane premalo. */
+export function pripraviNabor(set) {
+  if (SPORNI.nabori.includes(set)) return null;
+  const izlocen = sporni(set);
+  const def = brezPrekrivanja({ ...SETS[set], items: SETS[set].items.filter((i) => !izlocen.has(i[0].toLowerCase())) });
+  const skupine = def.cats.filter(([k]) => def.items.some((i) => i[1] === k));
+  return def.items.length >= 5 && skupine.length >= 2 ? def : null;
 }
 const zakajNe = (def, o, ime) =>
   jeTrditve(def)
@@ -122,7 +136,7 @@ function neSodi(def, r, n = 4) {
     `Kateri primer **ne sodi** v skupino »${ime}«?`,
     opts.map((o) => cap(o[0])),
     opts.indexOf(tuj),
-    opts.map((o) => (o === tuj ? null : `»${cap(o[0])}« sodi v skupino »${ime}«: ${o[2]}`)),
+    opts.map((o) => (o === tuj ? null : `${navedi(o)} sodi v skupino »${ime}«. ${o[2]}`)),
     `${navedi(tuj)} ne sodi v skupino »${ime}«, ampak v skupino »${catName(def, tuj[1])}«.\n${tuj[2]}`,
   );
 }
@@ -150,7 +164,7 @@ function stevilo(def, r) {
 
 /** Naloga iz nabora `set` v eni od dodatnih oblik za stopnjo `level` (1–3). */
 export function oblikaNaloge(set, level, r) {
-  const def = brezPrekrivanja(SETS[set]);
+  const def = pripraviNabor(set);
   const l = lvl(level);
   const oblike = jeTrditve(def)
     ? l === 1
@@ -172,15 +186,20 @@ const BIO_SETS = Object.entries(SIM_TOPICS)
   .map(([id, v]) => [id, (Array.isArray(v[0]) ? v : [v]).filter((x) => x[0] === "uvrsti").map((x) => x[2].set)])
   .filter(([, sets]) => sets.length);
 
-const gen = (id, topic, sets) => ({
-  id,
-  topics: [topic],
-  gen(level, r) {
-    return oblikaNaloge(r.pick(sets), level, r);
-  },
-});
+const gen = (id, topic, sets) => {
+  const uporabni = sets.filter((x) => pripraviNabor(x));
+  return uporabni.length
+    ? {
+        id,
+        topics: [topic],
+        gen(level, r) {
+          return oblikaNaloge(r.pick(uporabni), level, r);
+        },
+      }
+    : null;
+};
 
 export const RAZVRSCANJE_OBLIKE = [
   ...Object.entries(NAR_TOPIC_SETS).map(([topic, sets]) => gen(`nar-${topic.split("/")[1]}-oblike`, topic, sets)),
   ...BIO_SETS.map(([topic, sets]) => gen(`bio-${topic.split("/")[0].slice(4).toLowerCase()}-${topic.split("/")[1]}-oblike`, topic, sets)),
-];
+].filter(Boolean);

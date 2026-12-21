@@ -1,16 +1,18 @@
 // Dodatne oblike vprašanj za nabore za razvrščanje (NAR, BIO): pravilnost vsake naloge se preveri neodvisno
 // iz ključa skupine v naboru, ne iz kode generatorja.
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { GENERATORS, generateTask } from "../../server/practice/index.js";
 import { SETS as NAR } from "../../public/sim/nar-data.js";
 import { SETS as BIO } from "../../public/sim/bio-data.js";
 import { SIM_TOPICS } from "../../public/sim/katalog.js";
+import { cap, pripraviNabor } from "../../server/practice/generators/razvrscanje-oblike.js";
 import { NAR_TOPIC_SETS } from "../../server/practice/generators/nar.js";
 
 const SETS = { ...NAR, ...BIO };
 const OBLIKE = GENERATORS.filter((g) => g.id.endsWith("-oblike"));
-const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
 
 // Nabori teme (kot jih določata nar.js in katalog simulacij): primer (z veliko začetnico) → napis skupine.
 function nabori(topic) {
@@ -105,9 +107,9 @@ test("generatorji oblike: pravilen odgovor ustreza naboru", () => {
 
 test("generatorji oblik: primeri v skupini »oboje« (sodijo v obe skupini) so izpuščeni", () => {
   let n = 0;
-  for (const set of ["fotosinteza", "s1-mejoza", "s4-energetika"]) {
+  for (const set of ["fotosinteza", "s1-mejoza", "s4-energetika", "b8-celice"]) {
     const def = SETS[set];
-    const obe = def.cats.find(([, ime]) => ["oboje", "obe", "oba"].includes(ime))[0];
+    const obe = def.cats.find(([, ime]) => ["oboje", "obe", "oba", "vse tri"].includes(ime))[0];
     const prekriva = def.items.filter((i) => i[1] === obe).map((i) => cap(i[0]));
     assert.ok(prekriva.length > 0, set);
     const g = OBLIKE.find((x) => (NAR_TOPIC_SETS[x.topics[0]] || []).includes(set) || JSON.stringify(SIM_TOPICS[x.topics[0]] || "").includes(`"set":"${set}"`));
@@ -122,6 +124,32 @@ test("generatorji oblik: primeri v skupini »oboje« (sodijo v obe skupini) so i
       }
   }
   assert.ok(n > 50, `premalo nalog: ${n}`);
+});
+
+test("generatorji oblik: sporni primeri in nabori z nezanesljivimi skupinami so izpuščeni", () => {
+  const sporni = JSON.parse(readFileSync(new URL("../../server/practice/generators/razvrscanje-sporni.json", import.meta.url), "utf8"));
+  assert.ok(Object.keys(sporni.primeri).length >= 20 && sporni.nabori.length >= 2);
+  for (const n of sporni.nabori) assert.equal(pripraviNabor(n), null, n);
+  const imenaNaborov = (topic) => NAR_TOPIC_SETS[topic] || (Array.isArray(SIM_TOPICS[topic]?.[0]) ? SIM_TOPICS[topic] : [SIM_TOPICS[topic]]).filter((x) => x?.[0] === "uvrsti").map((x) => x[2].set);
+  let preverjeno = 0;
+  for (const g of OBLIKE) {
+    const imena = imenaNaborov(g.topics[0]);
+    const izlocene = new Set();
+    for (const n of imena) for (const c of sporni.primeri[n] || []) izlocene.add(cap(c));
+    // primer, ki je v drugem naboru iste teme brez izločitve, sme ostati
+    for (const n of imena) if (!sporni.nabori.includes(n)) for (const i of SETS[n].items) if (!(sporni.primeri[n] || []).map((c) => c.toLowerCase()).includes(i[0].toLowerCase())) izlocene.delete(cap(i[0]));
+    if (!izlocene.size) continue;
+    for (let level = 1; level <= 3; level++)
+      for (let seed = 1; seed <= 60; seed++) {
+        const t = generateTask(g.topics[0], level, seed * 71, "sl", null, g.id);
+        const vse = `${t.text}\n${t.answer.options.join("\n")}`;
+        for (const c of izlocene) assert.ok(!vse.includes(c), `${g.id} L${level} seme ${seed}: sporni primer ${c}`);
+        preverjeno++;
+      }
+  }
+  assert.ok(preverjeno > 500, `premalo nalog: ${preverjeno}`);
+  // sporni primeri iz datoteke obstajajo v naborih (tipkarska napaka bi tiho pustila primer v igri)
+  for (const [n, cards] of Object.entries(sporni.primeri)) for (const c of cards) assert.ok(SETS[n].items.some((i) => i[0].toLowerCase() === c.toLowerCase()), `${n}: ${c}`);
 });
 
 test("generatorji oblik: isto seme da isto nalogo", () => {
