@@ -1,7 +1,7 @@
 // Enotni statusi preverjanja za ves Evklid (docs/preverjanje.md, PV-01; j, 25. 11. 2026: »Vzpostavi enoten sistem
 // statusov v celotnem Evklidu« in »Nikoli ne označi celotnega odgovora kot formalno dokazanega, če je dokazan samo
 // končni rezultat ali posamezen korak«). Brez DOM in brez uvozov: teče v brskalniku, v Node in v mobilni aplikaciji.
-// Je edina definicija statusov; skener (public/scan/status.js) jo kliče in jo prevede v svojih pet statusov.
+// Je edina definicija statusov in štirih stopenj, ki jih vidi učenec (spodaj); skener (public/scan/status.js) jo kliče in jo prevede v svojih pet statusov.
 //
 //   dokazano      Formalno dokazano     Lean je sprejel izrek trditve, vključno s popolnostjo (cela množica rešitev)
 //   izracunano    Računsko preverjeno   točna aritmetika, točna algebra ali SymPy brez naključnih točk, v celoti
@@ -55,6 +55,20 @@ export function statusOdgovora(statusi = []) {
   if (s.includes("nepreverjeno")) return "delno";
   return s.reduce((a, b) => (MOC[b] < MOC[a] ? b : a));
 }
+
+// Štiri stopnje (j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«). Samo ta štiri imena
+// vidi učenec (skener, lekcije) in samo ta so v poročilih za ljudi; sedem statusov zgoraj ostane v kodi in
+// meritvah, ker merilo »napačno potrjene« loči točen dokaz od preizkusa s števili. Meja »preverjeno« je točno
+// jePotrjeno: stopnja ne obljubi več kot status.
+//   preverjeno     Preverjeno       program je dokazal, da drži (dokazano, izracunano)
+//   delno          Delno preverjeno preverjen je samo del ali samo s števili (delno, numericno)
+//   ni_preverjeno  Ni preverjeno    program tega ne zna preveriti ali še preverja (nepreverjeno, v_teku)
+//   napaka         Napačno          program je pokazal, da ne drži (napaka)
+export const STOPNJE = ["preverjeno", "delno", "ni_preverjeno", "napaka"];
+const STOPNJA = { dokazano: "preverjeno", izracunano: "preverjeno", numericno: "delno", delno: "delno", v_teku: "ni_preverjeno", napaka: "napaka", nepreverjeno: "ni_preverjeno" };
+
+// Status (eden od sedmih) → stopnja (ena od štirih). Neznan status je »ni_preverjeno«.
+export const stopnja = (s) => (typeof s === "string" && Object.hasOwn(STOPNJA, s) ? STOPNJA[s] : "ni_preverjeno");
 
 // Skener ima svojih pet statusov (public/scan/status.js) in njihova besedila na zaslonu; skupna definicija jih ne
 // spremeni. »dokazano« je za skener »verified« (najvišje, kar pozna); »v_teku« ni odgovor, zato »unverified«.

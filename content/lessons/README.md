@@ -91,12 +91,12 @@ t | čas | | s
 | `stanje:` | Kdaj | Kaj vidi učenec (oznaka, `server/vsebina/oznake-vsebine.js`) |
 |---|---|---|
 | `osnutek` | lekcija je napisana, pregledi še niso končani | »Osnutek« |
-| `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | »Strojno preverjeno«, če program ob prikazu preračuna vsaj en račun ali identiteto brez napake; »Pregledal AI«, če nima česa preračunati; »Osnutek«, če najde napako |
+| `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | »Delno preverjeno«, če program ob prikazu preračuna vsaj en račun ali identiteto brez napake; »Pregledal AI«, če nima česa preračunati; »Osnutek«, če najde napako |
 | `pregledano` | lekcijo je pregledal učitelj (človek) | poleg tega »Strokovno pregledano« |
 
 Oznake so poštene (N-03): vsaka ima dokaz v podatkih. Program lekcijo preveri na besedilu, ki ga učenec vidi, zato
-lekcija z napako v računu nikoli ne dobi »Strojno preverjeno«. Dokler lekcija nima »Strokovno pregledano«, učenec vidi,
-da je učitelj še ni pregledal. »Formalno dokazano: N« pokaže, ko ima lekcija dokaze Lean (`lean/Evklid/Lekcije/…`,
+lekcija z napako v računu nikoli ne dobi »Delno preverjeno«. Dokler lekcija nima »Strokovno pregledano«, učenec vidi,
+da je učitelj še ni pregledal. Razlaga »Kaj to pomeni?« pove število dokazov Lean, ko jih lekcija ima (`lean/Evklid/Lekcije/…`,
 `docs/lean.md`) in se po dokazu ni spremenila (sha256 v glavi dokaza); vedno s številom trditev, nikoli za celo lekcijo.
 
 `pregledano` je samo za lekcije, ki jih je pregledal človek: v glavi morata biti `pregledal: <ime učitelja>` (učencu
