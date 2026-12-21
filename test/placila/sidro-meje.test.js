@@ -82,3 +82,20 @@ test("AUDIT-257 (pregled): po ponastavitvi sidra (preklop paketa) odloči plača
     assert.ok(Math.abs(spent() - 0.3) < 1e-9, `okno od 30. 10.: ${spent()} (z zapomnjenim dnem 31. 0,1)`);
   });
 });
+
+test("AUDIT-257 (pregled 2): past_due brez zapomnjenega dne (prvi klic po neuspeli obnovitvi) obdrži staro okno", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    const ago = (h) => new Date(NOW - h * 3600000).toISOString().slice(0, 19).replace("T", " ");
+    const spend = (h, usd) => db.prepare("INSERT INTO usage (student_id, model, kind, cost_usd, created_at) VALUES (?, 'claude-haiku-5-5', 'chat', ?, ?)").run(sid, usd, ago(h));
+    const s = (iso) => Date.parse(iso) / 1000;
+    api.paidPeriods.record(pid, { id: "in_a", subscription: "sub_a", currency: "eur", customer_address: { country: "SI" }, lines: { data: [{ amount: 999, period: { start: s("2027-09-30T00:10:00Z"), end: s("2027-10-31T00:10:00Z") } }] } });
+    // Prvi izračun okna šele po neuspeli obnovitvi (npr. takoj po objavi): v kv ni zapomnjenega dne.
+    db.prepare("UPDATE parents SET sub_status = 'past_due', past_due_since = ?, sub_plan = 'evklid_1_month', sub_seats = 1, sub_period_end = '2027-11-30T00:10:00.000Z', sub_id = 'sub_a', stripe_customer_id = 'cus_a', trial_ends_at = '2020-01-01T00:00:00Z' WHERE id = ?").run(new Date(NOW - 1800000).toISOString(), pid);
+    spend(25 * 24, 0.3); // 6. 10.
+    spend(24, 0.2); // 30. 10. 01.10
+    spend(0, 0.1);
+    const spent = api.aiUsage.capsFor(sid)[0].spent;
+    assert.ok(Math.abs(spent - 0.6) < 1e-9, `staro okno od 30. 9.: ${spent} (brez dneva iz zadnjega plačila 0,3)`);
+  });
+});

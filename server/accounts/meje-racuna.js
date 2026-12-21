@@ -391,16 +391,20 @@ export function pripraviMeje(ctx) {
   }
   // Dan sidra mesečnih oken naročnine (AUDIT-257): Stripe konec obdobja omeji na zadnji dan meseca (sidro 31. → 30. 11.),
   // zato tak konec ne pove pravega dne. Velja dan konca; kadar je ta zadnji dan meseca, večji od dneva konca in dneva
-  // začetka plačanega obdobja (invoice.paid), ki se konča ob tem koncu, brez takega zapisa pa zapomnjenega dne naročnine.
+  // iz zapisa plačil (začetek obdobja s tem koncem ali konec prejšnjega), brez zapisa pa zapomnjenega dne naročnine.
   function anchorDay(p, end, known) {
     const d = new Date(end);
     let dan = d.getUTCDate();
     const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
     if (dan !== last) return dan;
-    // Plačano obdobje odloči, kadar je (po preklopu paketa Stripe sidro ponastavi, zapomnjeni dan bi bil prevelik);
-    // zapomnjeni dan samo brez zapisa plačila.
-    const s0 = p.sub_id ? paidPeriods?.periodStart?.(p.id, p.sub_id, end) : 0;
-    if (s0) dan = Math.max(dan, new Date(s0).getUTCDate());
+    // Plačano obdobje odloči, kadar je (po preklopu paketa Stripe sidro ponastavi, zapomnjeni dan bi bil prevelik); brez
+    // njega (obnovitev še ni plačana, past_due) konec zadnjega plačanega obdobja mesec prej; zapomnjeni dan samo brez
+    // obojega. Šteje samo čas ob isti uri kot konec: Stripe uro sidra ohrani, začetek preizkusa ali proracije pa ne.
+    const ura = (t) => t > 0 && (t - end) % 86400000 === 0;
+    const s0 = p.sub_id ? paidPeriods?.periodStart?.(p.id, p.sub_id, end) || 0 : 0;
+    const le = p.sub_id ? paidPeriods?.lastEnd?.(p.id, p.sub_id) || 0 : 0;
+    const t = ura(s0) ? s0 : le < end && end - le <= 32 * 86400000 && ura(le) ? le : 0;
+    if (t) dan = Math.max(dan, new Date(t).getUTCDate());
     else if (Number.isInteger(known) && known >= 1 && known <= 31) dan = Math.max(dan, known);
     return dan;
   }
