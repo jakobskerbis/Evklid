@@ -47,7 +47,7 @@ test("generatorji oblik: veljavna izbirna naloga z razlago napačnih možnosti",
 });
 
 test("generatorji oblike: pravilen odgovor ustreza naboru", () => {
-  let preverjeno = { drzi: 0, izbira: 0, ne: 0, par: 0, stevilo: 0 };
+  let preverjeno = { drzi: 0, izbira: 0, ne: 0, par: 0, stevilo: 0, trditev: 0 };
   for (const g of OBLIKE)
     for (let level = 1; level <= 3; level++)
       for (let seed = 1; seed <= 30; seed++) {
@@ -87,9 +87,41 @@ test("generatorji oblike: pravilen odgovor ustreza naboru", () => {
           assert.ok(map, where);
           assert.equal(String(cards.filter((c) => map.get(c) === m[1]).length), options[index], where);
           preverjeno.stevilo++;
+        } else if ((m = t.text.match(/^Katera trditev (drži|ne drži)\?$/))) {
+          const map = najdi(g.topics[0], options, [m[1]]);
+          assert.ok(map, where);
+          options.forEach((o, i) => assert.equal(map.get(o) === m[1], i === index, `${where}: ${o}`));
+          preverjeno.trditev++;
+        } else if ((m = t.text.match(/^Koliko od naštetih trditev (drži|ne drži)\?\n\n([\s\S]+)$/))) {
+          const cards = m[2].split("\n").map((l) => l.replace(/^- /, ""));
+          const map = najdi(g.topics[0], cards, [m[1]]);
+          assert.ok(map, where);
+          assert.equal(String(cards.filter((c) => map.get(c) === m[1]).length), options[index], where);
+          preverjeno.trditev++;
         } else assert.fail(`neznana oblika: ${t.text}`);
       }
   for (const [k, n] of Object.entries(preverjeno)) assert.ok(n > 50, `oblika ${k} premalo preverjena: ${n}`);
+});
+
+test("generatorji oblik: primeri v skupini »oboje« (sodijo v obe skupini) so izpuščeni", () => {
+  let n = 0;
+  for (const set of ["fotosinteza", "s1-mejoza", "s4-energetika"]) {
+    const def = SETS[set];
+    const obe = def.cats.find(([, ime]) => ["oboje", "obe", "oba"].includes(ime))[0];
+    const prekriva = def.items.filter((i) => i[1] === obe).map((i) => cap(i[0]));
+    assert.ok(prekriva.length > 0, set);
+    const g = OBLIKE.find((x) => (NAR_TOPIC_SETS[x.topics[0]] || []).includes(set) || JSON.stringify(SIM_TOPICS[x.topics[0]] || "").includes(`"set":"${set}"`));
+    assert.ok(g, set);
+    for (let level = 1; level <= 3; level++)
+      for (let seed = 1; seed <= 400; seed++) {
+        const t = generateTask(g.topics[0], level, seed * 53, "sl", null, g.id);
+        const vse = [t.text, ...t.answer.options].join("\n");
+        if (!def.items.some((i) => vse.includes(cap(i[0])))) continue; // tema ima lahko več naborov
+        n++;
+        for (const p of prekriva) assert.ok(!vse.includes(p), `${g.id} L${level} seme ${seed}: ${p}`);
+      }
+  }
+  assert.ok(n > 50, `premalo nalog: ${n}`);
 });
 
 test("generatorji oblik: isto seme da isto nalogo", () => {

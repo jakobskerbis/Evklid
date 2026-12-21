@@ -16,6 +16,22 @@ const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const lvl = (level) => Math.min(3, Math.max(1, level || 1));
 const catName = (def, k) => def.cats.find((c) => c[0] === k)[1];
 
+// Predmet stavka v razlagi: v »…« in brez končne pike (sicer »…​.«.« ali .: ne drži).
+const navedi = (item) => `»${cap(item[0]).replace(/\.$/, "")}«`;
+// Nabor trditev (skupini »drži« in »ne drži«): besedilo vprašanja in razlaga govorita o trditvah, ne o skupinah.
+const jeTrditve = (def) => def.cats.length === 2 && def.cats.every(([, ime]) => ime === "drži" || ime === "ne drži");
+// Skupina »oboje«/»obe«/»oba« pomeni, da primer sodi v obe drugi skupini: v novih oblikah bi bil pri vsaki skupini
+// hkrati znotraj in zunaj (dva pravilna odgovora), zato jih izpustimo.
+const PREKRIVANJE = new Set(["oboje", "obe", "oba"]);
+function brezPrekrivanja(def) {
+  const k = def.cats.filter(([, ime]) => PREKRIVANJE.has(ime)).map(([x]) => x);
+  return k.length ? { ...def, cats: def.cats.filter(([x]) => !k.includes(x)), items: def.items.filter((i) => !k.includes(i[1])) } : def;
+}
+const zakajNe = (def, o, ime) =>
+  jeTrditve(def)
+    ? `Trditev ${navedi(o)} ${o[1] === def.cats[0][0] ? def.cats[0][1] : def.cats[1][1]}. ${o[2]}`
+    : `${navedi(o)} ne sodi v skupino »${ime}«, ampak v skupino »${catName(def, o[1])}«. ${o[2]}`;
+
 const base = (def, text, options, index, why, solution) => ({
   text,
   answer: { type: "choice", options, index, why },
@@ -56,11 +72,11 @@ function izbira(def, r, n) {
   const opts = r.shuffle([pravi, ...tuji]);
   return base(
     def,
-    `Kateri primer sodi v skupino »${ime}«?`,
+    jeTrditve(def) ? `Katera trditev ${ime}?` : `Kateri primer sodi v skupino »${ime}«?`,
     opts.map((o) => cap(o[0])),
     opts.indexOf(pravi),
-    opts.map((o) => (o === pravi ? null : `»${cap(o[0])}« ne sodi v skupino »${ime}«, ampak v skupino »${catName(def, o[1])}«. ${o[2]}`)),
-    `${cap(pravi[0])} sodi v skupino »${ime}«.\n${pravi[2]}`,
+    opts.map((o) => (o === pravi ? null : zakajNe(def, o, ime))),
+    `${navedi(pravi)} ${jeTrditve(def) ? ime : `sodi v skupino »${ime}«`}.\n${pravi[2]}`,
   );
 }
 
@@ -107,7 +123,7 @@ function neSodi(def, r, n = 4) {
     opts.map((o) => cap(o[0])),
     opts.indexOf(tuj),
     opts.map((o) => (o === tuj ? null : `»${cap(o[0])}« sodi v skupino »${ime}«: ${o[2]}`)),
-    `${cap(tuj[0])} ne sodi v skupino »${ime}«, ampak v skupino »${catName(def, tuj[1])}«.\n${tuj[2]}`,
+    `${navedi(tuj)} ne sodi v skupino »${ime}«, ampak v skupino »${catName(def, tuj[1])}«.\n${tuj[2]}`,
   );
 }
 
@@ -117,24 +133,32 @@ function stevilo(def, r) {
   const items = r.shuffle(def.items).slice(0, 4);
   const sodi = items.filter((i) => i[1] === k);
   const options = ["0", "1", "2", "3", "4"];
-  const imena = (a) => (a.length ? a.map((i) => `»${cap(i[0])}«`).join(", ") : "noben");
-  const razlaga = `V skupino »${ime}« sodi: ${imena(sodi)}.`;
+  const trd = jeTrditve(def);
+  const mn = ime === "drži" ? "držijo" : "ne držijo"; // množina za razlago pri nizih trditev
+  const razlaga = sodi.length
+    ? `${trd ? `Trditve, ki ${mn}` : `V skupino »${ime}« sodi`}: ${sodi.map(navedi).join(", ")}.`
+    : trd ? `Trditve, ki ${mn}: ni nobene.` : `V skupino »${ime}« ne sodi noben od naštetih primerov.`;
   return base(
     def,
-    `Koliko od naštetih primerov sodi v skupino »${ime}«?\n\n${items.map((i) => `- ${cap(i[0])}`).join("\n")}`,
+    `${trd ? `Koliko od naštetih trditev ${ime}?` : `Koliko od naštetih primerov sodi v skupino »${ime}«?`}\n\n${items.map((i) => `- ${cap(i[0])}`).join("\n")}`,
     options,
     sodi.length,
     options.map((o, i) => (i === sodi.length ? null : `Točno ${sodi.length} (ne ${o}): ${razlaga}`)),
-    `${sodi.length}. ${razlaga}\n${items.map((i) => `${cap(i[0])}: ${catName(def, i[1])}.`).join(" ")}`,
+    `${sodi.length}. ${razlaga}\n${items.map((i) => `${navedi(i)}: ${catName(def, i[1])}.`).join(" ")}`,
   );
 }
 
 /** Naloga iz nabora `set` v eni od dodatnih oblik za stopnjo `level` (1–3). */
 export function oblikaNaloge(set, level, r) {
-  const def = SETS[set];
+  const def = brezPrekrivanja(SETS[set]);
   const l = lvl(level);
-  const oblike =
-    l === 1 ? [(d, q) => drziNeDrzi(d, q), (d, q) => izbira(d, q, 2), (d, q) => neSodi(d, q, 2)] : l === 2 ? [(d, q) => pari(d, q, false), (d, q) => izbira(d, q, 3), stevilo] : [(d, q) => pari(d, q, true), (d, q) => neSodi(d, q), stevilo];
+  const oblike = jeTrditve(def)
+    ? l === 1
+      ? [(d, q) => izbira(d, q, 2), stevilo]
+      : l === 2
+        ? [(d, q) => izbira(d, q, 3), stevilo]
+        : [(d, q) => izbira(d, q, 4), stevilo]
+    : l === 1 ? [(d, q) => drziNeDrzi(d, q), (d, q) => izbira(d, q, 2), (d, q) => neSodi(d, q, 2)] : l === 2 ? [(d, q) => pari(d, q, false), (d, q) => izbira(d, q, 3), stevilo] : [(d, q) => pari(d, q, true), (d, q) => neSodi(d, q), stevilo];
   const prva = r.int(0, oblike.length - 1);
   for (let i = 0; i < oblike.length; i++) {
     const t = oblike[(prva + i) % oblike.length](def, r);
