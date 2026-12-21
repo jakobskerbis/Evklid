@@ -60,6 +60,8 @@ objava ponoči, preverjanje v živo.
 
 ### Popravek napake
 
+Iz posnetka zaslona v projektu Evklid: spretnost [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md) izpelje spodnje korake.
+
 1. Napaka dobi oznako v registru (AUDIT-…) in resnost P0–P3 ([Slovar](Slovar.md)).
 2. Najprej **regresijski test**, ki napako pokaže, nato popravek.
 3. PR z oznako v opisu, pregledi, kartica.
@@ -100,7 +102,9 @@ Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumo
 - **Wiki na telefonu** (vsako uro): repozitorij `evklid-wiki` prevzame mapo `docs/` iz Evklida ([Obsidian](Obsidian.md)).
 
 **Spretnosti (skills)** so navodila, ki jih Claude naloži sam, ko delo ustreza opisu. V repozitoriju je
-[Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md); druge
+[Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) in
+[Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md)
+(posnetek zaslona z napako ali sporočilo »Napaka: …« → popravek in kartica); druge
 (npr. usklajevanje vej, pot od kartice do združitve) shrani j v svoj račun s kartice v niti.
 
 ## Glej tudi
