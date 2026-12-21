@@ -1402,14 +1402,14 @@ test("odstop v 14 dneh: vračilo = delež preostalega časa, poraba AI ga ne zni
   assert.ok(consentRecordText("pay_link_pass", "sl").includes(WITHDRAWAL_TEXT));
   await withAccounts(async ({ db, api, kid, subscribe, pid, call }) => {
     const ana = kid("Ana", "OS", YEAR - 12);
-    subscribe("evklid_1_month", new Date(Date.now() + 28 * day).toISOString());
+    subscribe("evklid_1_month", new Date(Date.now() + 26 * day).toISOString()); // 26: obdobje se začne vsaj dan pred zdaj, tudi februarja
     const g = planGuarantee(planByKey("evklid_1_month"));
     db.prepare("INSERT INTO usage (student_id, model, kind, cost_usd) VALUES (?, 'claude-opus-5-5', 'chat', ?)").run(ana, g.total / 2);
     assert.equal((await call(`/api/admin/withdrawal/${pid}`)).status, 403, "samo skrbnik");
     db.prepare("UPDATE parents SET is_admin = 1 WHERE id = ?").run(pid);
     const r = (await call(`/api/admin/withdrawal/${pid}`)).body.subscription;
     assert.ok(Math.abs(r.ai_left - 0.5) < 0.01, JSON.stringify(r));
-    // Polovica AI porabljena, vračilo vseeno po deležu časa (~28 od ~30 dni), ne ~500; navzgor na cent.
+    // Polovica AI porabljena, vračilo vseeno po deležu časa (~26 od ~30 dni), ne ~500; navzgor na cent.
     assert.equal(r.refund_cents, Math.ceil(999 * r.time_left - 1e-9));
     assert.ok(r.refund_cents > 800, JSON.stringify(r));
     // Brez plačanega računa: cenik in ocenjen začetek obdobja; brez soglasja rok od začetka obdobja (#815 L2/L3/L6).
