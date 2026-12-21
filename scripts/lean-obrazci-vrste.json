@@ -1094,7 +1094,7 @@
  "\\DeltaP=P_1-P_2": "naloga",
  "\\DeltaQ=\\DeltaP\\cdott": "trditev",
  "\\DeltaS=S\\cdot\\deltaS": "definicija",
- "\\DeltaS=\\delta_S\\cdotS": "trditev",
+ "\\DeltaS=\\delta_S\\cdotS": "definicija",
  "\\DeltaT=T_2-T_1": "definicija",
  "\\DeltaT=\\Deltat=t_2-t_1": "trditev",
  "\\DeltaT=\\dfrac{Q}{m\\cdotc}": "trditev",

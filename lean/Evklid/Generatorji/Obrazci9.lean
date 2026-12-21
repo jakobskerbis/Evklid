@@ -31,7 +31,8 @@ Modeli:
 * N-kotnik (N = n + 3) ima oglišča 0, 1, …, N − 1 po vrsti; diagonala je par nesosednjih oglišč.
 * Koti štirikotnika, krožnice in tangent so v ravnini (`finrank ℝ V = 2`, izbrana orientacija). Konveksen štirikotnik
   ABCD v pozitivni smeri: vsi štirje usmerjeni notranji koti (npr. ∡ B A D) imajo predznak +. Točki na istem loku
-  tetive AB: usmerjena kota ∡ A C B in ∡ A D B imata enak predznak. Obodni kot ACB na večjem loku ima 2·∠ACB ≤ π.
+  tetive AB: usmerjena kota ∡ A C B in ∡ A D B imata enak predznak. C leži na večjem loku tetive AB, ko sta C in
+  središče O na isti strani AB (enak predznak ∡ACB in ∡AOB), na manjšem, ko sta na nasprotnih.
   Krožnica je `Sphere` s središčem O = s.center; premica AT je tangenta v A (`IsTangentAt`). Kot med tangento AT in
   tetivo AB je enak obodnemu kotu ACB, kadar C leži na loku na drugi strani tetive kot T (enak predznak ∡TAB in
   ∡ACB). Simetrala kota AVB: točka T v notranjosti kota (∡AVT in ∡TVB imata predznak ∡AVB) z ∠AVT = ∠TVB;
@@ -659,22 +660,49 @@ theorem obodna_kota [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)] (
   rw [Real.Angle.two_zsmul_eq_iff_eq hne hstr] at h
   rw [angle_eq_abs_oangle_toReal hCA.symm hCB.symm, angle_eq_abs_oangle_toReal hDA.symm hDB.symm, h]
 
-/-- Obodni kot ACB (C na večjem loku, 2·∠ACB ≤ π) je pol središčnega kota AOB.
+/-- Obodni kot ACB, C na večjem loku tetive AB (C in središče O na isti strani AB: enak predznak ∡ACB in ∡AOB),
+je pol središčnega kota AOB.
 obrazec: »\text{obodni kot} = \tfrac{1}{2}\, \text{središčni kot}«
 obrazec: »\angle ACB = \tfrac{1}{2} \angle AOB«
 obrazec: »\angle AOB = 2\angle ACB« -/
-theorem obodni_srediscni [Fact (finrank ℝ V = 2)] (s : Sphere P) (A B C : P) (hA : A ∈ s) (hB : B ∈ s)
-    (hC : C ∈ s) (hCA : C ≠ A) (hCB : C ≠ B) (h : 2 * ∠ A C B ≤ π) :
+theorem obodni_vecji [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)] (s : Sphere P) (A B C : P)
+    (hA : A ∈ s) (hB : B ∈ s) (hC : C ∈ s) (hCA : C ≠ A) (hCB : C ≠ B)
+    (hne : (∡ A C B).sign ≠ 0) (hstr : (∡ A C B).sign = (∡ A s.center B).sign) :
     ∠ A s.center B = 2 * ∠ A C B ∧ ∠ A C B = 1 / 2 * ∠ A s.center B := by
-  have := Sphere.angle_center_eq_two_mul_angle_of_two_mul_angle_le_pi hA hC hB hCA hCB h
-  exact ⟨this, by rw [this]; ring⟩
+  suffices hs : ∠ A s.center B = 2 * ∠ A C B from ⟨hs, by rw [hs]; ring⟩
+  have h := Sphere.oangle_center_eq_two_zsmul_oangle hA hC hB hCA hCB
+  have hO : (∡ A s.center B).sign ≠ 0 := hstr ▸ hne
+  rw [h] at hstr
+  rcases Real.Angle.sign_two_zsmul_eq_sign_iff.1 hstr.symm with hπ | hlt
+  · exact absurd (by rw [hπ]; simp) hne
+  · have hAO := left_ne_of_oangle_sign_ne_zero hO
+    have hBO := right_ne_of_oangle_sign_ne_zero hO
+    rw [angle_eq_abs_oangle_toReal hAO hBO, angle_eq_abs_oangle_toReal hCA.symm hCB.symm, h,
+      Real.Angle.two_zsmul_toReal_eq_two_mul.2 ⟨by linarith [neg_abs_le (∡ A C B).toReal], by
+        linarith [le_abs_self (∡ A C B).toReal]⟩, abs_mul, abs_two]
 
-/-- Obodni kot ACB na manjšem loku (2·∠ACB ≥ π) je pol izbočenega središčnega kota 2π − ∠AOB.
+/-- Obodni kot ACB, C na manjšem loku tetive AB (C in O na nasprotnih straneh AB), je pol izbočenega središčnega kota
+2π − ∠AOB.
 obrazec: »\angle ACB = \frac{1}{2}\,\text{reflex}\,\angle AOB« -/
-theorem obodni_izbocen [Fact (finrank ℝ V = 2)] (s : Sphere P) (A B C : P) (hA : A ∈ s) (hB : B ∈ s)
-    (hC : C ∈ s) (hCA : C ≠ A) (hCB : C ≠ B) (h : π ≤ 2 * ∠ A C B) :
+theorem obodni_manjsi [Fact (finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)] (s : Sphere P) (A B C : P)
+    (hA : A ∈ s) (hB : B ∈ s) (hC : C ∈ s) (hCA : C ≠ A) (hCB : C ≠ B)
+    (hne : (∡ A C B).sign ≠ 0) (hstr : (∡ A C B).sign = -(∡ A s.center B).sign) :
     ∠ A C B = 1 / 2 * (2 * π - ∠ A s.center B) := by
-  rw [Sphere.angle_center_eq_two_pi_sub_two_mul_angle_of_pi_le_two_mul_angle hA hC hB hCA hCB h]
+  have h := Sphere.oangle_center_eq_two_zsmul_oangle hA hC hB hCA hCB
+  have hO : (∡ A s.center B).sign ≠ 0 := by intro h0; rw [h0] at hstr; exact hne (by simpa using hstr)
+  have key : π ≤ 2 * ∠ A C B := by
+    by_contra hlt
+    push Not at hlt
+    rw [h] at hstr
+    have hθ : |(∡ A C B).toReal| < π / 2 := by
+      rw [← angle_eq_abs_oangle_toReal hCA.symm hCB.symm]; linarith
+    have e := Real.Angle.sign_two_zsmul_eq_sign_iff.2 (Or.inr hθ)
+    rw [e] at hstr
+    revert hstr hne
+    generalize (∡ A C B).sign = t
+    intro hne hstr
+    cases t <;> simp_all
+  rw [Sphere.angle_center_eq_two_pi_sub_two_mul_angle_of_pi_le_two_mul_angle hA hC hB hCA hCB key]
   ring
 
 /-- Tangenti iz točke T se krožnice dotikata v A in B (konveksen štirikotnik OATB v pozitivni smeri):
@@ -947,23 +975,14 @@ example := obodna_kota krog (1 : ℂ) I (-1) (-I) (na_krogu _ (by simp)) (na_kro
   (razlicni _ _ (by simp)) (razlicni _ _ (by simp; norm_num)) (by rw [znak, znak]; norm_num)
   (by rw [znak]; norm_num)
 -- C = −1 na večjem loku tetive 1, i; C = (3 + 4i)/5 na manjšem loku
-example := obodni_srediscni krog (1 : ℂ) I (-1) (na_krogu _ (by simp)) (na_krogu _ (by simp))
+example := obodni_vecji krog (1 : ℂ) I (-1) (na_krogu _ (by simp)) (na_krogu _ (by simp))
   (na_krogu _ (by simp)) (razlicni _ _ (by simp; norm_num)) (razlicni _ _ (by simp))
-  (by
-    have : ∠ (1 : ℂ) (-1) I ≤ π / 2 := by
-      refine le_of_not_gt fun h => ?_
-      rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_neg_iff_pi_div_two_lt_angle] at h
-      simp [Complex.inner] at h; norm_num at h
-    linarith)
-example := obodni_izbocen krog (1 : ℂ) I ⟨3 / 5, 4 / 5⟩
+  (by rw [znak]; norm_num) (by rw [znak, znak]; norm_num)
+example := obodni_manjsi krog (1 : ℂ) I ⟨3 / 5, 4 / 5⟩
   (na_krogu _ (by simp)) (na_krogu _ (by simp))
   (na_krogu _ (by simp [Complex.norm_def, Complex.normSq_apply]; norm_num))
   (razlicni _ _ (by simp)) (razlicni _ _ (by simp))
-  (by
-    have : π / 2 ≤ ∠ (1 : ℂ) ⟨3 / 5, 4 / 5⟩ I := by
-      rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_nonpos_iff_pi_div_two_le_angle]
-      simp [Complex.inner]; norm_num
-    linarith)
+  (by rw [znak]; norm_num) (by rw [znak, znak]; norm_num)
 -- tangenti iz 1 + i se dotikata v 1 in i
 example := tangenti_iz_tocke krog (1 : ℂ) I (1 + I)
   (Sphere.IsTangentAt_of_angle_eq_pi_div_two (pravi_kot _ _ _ (by simp)) (na_krogu _ (by simp)))
