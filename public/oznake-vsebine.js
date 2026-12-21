@@ -32,7 +32,7 @@ export function oznakeHtml(oznake, { ikona = () => "", vrsta = "lekcija" } = {})
   }
   if (!vrstica.length) return "";
   // Brez strokovnega pregleda to vedno piše na vidnem mestu, ne samo v razlagi.
-  if (!oznake.some((o) => o?.id === "strokovno")) {
+  if (!oznake.some((o) => o?.id === "strokovno" && o.datum)) {
     vrstica.push(`<span class="oz oz-ni">${esc(t("oz.niStrokovnoCip"))}</span>`);
     razlage.push(t(vrsta === "pola" ? "oz.niStrokovnoPola" : "oz.niStrokovno"));
   }

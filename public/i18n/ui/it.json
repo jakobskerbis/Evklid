@@ -5073,7 +5073,7 @@
   "oz.strojnoTip": "Il programma ha ricalcolato da solo i calcoli e le identità ({n} passaggi verificati) e non ha trovato errori. Il resto non sa verificarlo, quindi è verificato solo in parte. Il contenuto è stato rivisto dall'IA.",
   "oz.strokovno": "Revisionato da esperti",
   "oz.strokovnoTip": "Un insegnante ha revisionato il contenuto il {datum}.",
-  "oz.formalnoTip": "Il dimostratore Lean ha dimostrato anche alcune affermazioni di questa lezione ({n} dimostrate). Non è una dimostrazione dell'intera lezione.",
+  "oz.formalnoTip": "Il dimostratore Lean ha dimostrato alcune affermazioni di questa lezione ({n} dimostrate). Non è una dimostrazione dell'intera lezione.",
   "oz.niStrokovno": "Nessun insegnante ha ancora revisionato questa lezione. Se noti un errore, premi «Segnala un errore».",
   "oz.niStrokovnoPola": "Nessun insegnante ha ancora revisionato questa prova.",
   "oz.niStrokovnoCip": "Non revisionato da un insegnante",

@@ -40,10 +40,22 @@ test("skener in lekcije: v vsakem živem jeziku samo štiri imena, isto ime za i
     pripni("delno", "oz.strojno"); // lekcija: program preračuna račune, ki jih zna; drugega ne
     assert.equal(new Set(ime.values()).size, 4, `${code}: ${[...ime.values()].join(", ")}`);
   }
-  assert.deepEqual(
-    STOPNJE.map((st) => slovar("sl")[{ preverjeno: "scan.st.verified", delno: "scan.st.partial", ni_preverjeno: "scan.st.unverified", napaka: "scan.st.wrong" }[st]]),
-    ["Preverjeno", "Delno preverjeno", "Ni preverjeno", "Napačno"],
-  );
+  // Ista imena v vsakem jeziku pripeta: zamenjana imena (npr. »Verified« pri delnem) bi sicer prestala zgornje preverjanje.
+  const IMENA = {
+    sl: ["Preverjeno", "Delno preverjeno", "Ni preverjeno", "Napačno"],
+    en: ["Verified", "Partly verified", "Not verified", "Wrong"],
+    de: ["Überprüft", "Teilweise überprüft", "Nicht überprüft", "Falsch"],
+    hr: ["Provjereno", "Djelomično provjereno", "Nije provjereno", "Netočno"],
+    it: ["Verificato", "Verificato in parte", "Non verificato", "Sbagliato"],
+    hu: ["Ellenőrizve", "Részben ellenőrizve", "Nincs ellenőrizve", "Hibás"],
+  };
+  assert.deepEqual(Object.keys(IMENA).sort(), [...LIVE_UI_LANGUAGES].sort());
+  const KLJUC = { preverjeno: "scan.st.verified", delno: "scan.st.partial", ni_preverjeno: "scan.st.unverified", napaka: "scan.st.wrong" };
+  for (const code of LIVE_UI_LANGUAGES) {
+    const d = slovar(code);
+    assert.deepEqual(STOPNJE.map((st) => d[KLJUC[st]]), IMENA[code], code);
+    assert.equal(d["scan.verified"], IMENA[code][0], `${code}: zapiski (scan.verified)`);
+  }
 });
 
 test("lekcija: dokazi Lean so v razlagi, ne v svoji oznaki", async () => {
@@ -60,5 +72,7 @@ test("lekcija: dokazi Lean so v razlagi, ne v svoji oznaki", async () => {
   // pola: razlaga ne govori o »lekciji«
   const pola = oznakeHtml([{ id: "strojno", koraki: 3 }], { vrsta: "pola" });
   assert.match(pola, /Delno preverjeno/);
+  // strokovni pregled brez datuma ni pregled: obvestilo »Brez pregleda učitelja« ostane
+  assert.match(oznakeHtml([{ id: "strojno", koraki: 3 }, { id: "strokovno" }]), /Brez pregleda učitelja/);
   assert.doesNotMatch(pola.replace(/lekcij[a-z]* še ni pregledal/g, ""), /lekcij/);
 });

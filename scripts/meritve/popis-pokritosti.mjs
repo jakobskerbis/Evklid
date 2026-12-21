@@ -288,7 +288,7 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
   const vse = sum((s) => s.vse), s = sum(sStatusom), p = sum(polno), d = sum((s) => s.delno), n = sum((s) => s.nepreverjeno), e = sum((s) => s.napaka);
   const r = m.racun;
   const v = [`# Pokritost matematičnih trditev po delih aplikacije (${datum})`, "", "## Povzetek"];
-  v.push(`- Glavna številka: ${trditev(p)} od ${st(vse)} v vsebini, ki jo učenec vidi (${odst(p, vse)}), je program v celoti preračunal (izračunano ali numerično). Delno (le del verige): ${st(d)} (${odst(d, vse)}). Brez statusa (»Nepreverjeno«): ${st(n)} (${odst(n, vse)}). Cilj: višje je bolje. Štetje celote, ne vzorec, zato brez intervala.`);
+  v.push(`- Glavna številka: ${trditev(p)} od ${st(vse)} v vsebini, ki jo učenec vidi (${odst(p, vse)}), je program v celoti preračunal (izračunano ali numerično; numerično je za učenca »Delno preverjeno«). Delno (le del verige): ${st(d)} (${odst(d, vse)}). Brez statusa (»Ni preverjeno«): ${st(n)} (${odst(n, vse)}). Cilj: višje je bolje. Štetje celote, ne vzorec, zato brez intervala.`);
   v.push(r.neizmerjeno ? `- Strojni bloki RACUN (${trditev(r.vse)}) niso izmerjeni (brez SymPy).` : `- Strojni bloki RACUN, ločeno: ${trditev(polno(r))} od ${st(r.vse)} (${odst(polno(r), r.vse)}) v celoti preveri SymPy ali kemijski preizkus. Ponovijo rezultate vidne vsebine, zato niso v glavni številki.`);
   v.push(`- Pomeni: koliko formul z relacijo v lekcijah, rešenih primerih, polah in rešitvah generatorjev dobi status, ko obstoječe preverjevalnike (lesson-math, preizkus identitet, SymPy) uporabimo na vsaki formuli posebej. Zaznanih napak: ${e}.`);
   v.push("- Ne pomeni: da so formule brez statusa napačne, niti da je »numerično« dokaz. Tudi ne, da vse te statuse danes izračuna CI ali vidi učenec: stolpec »Preverjanje danes« pove, kaj se preračuna ob vsaki spremembi (koraki rešitev generatorjev in računi v »Preveri se« se ne). Oznaka lekcije »Delno preverjeno« pomeni, da program preračuna vsaj en račun brez napake, ne da ima vsaka trditev status.");
@@ -300,7 +300,7 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
   v.push(`- Commit: \`${commit}\` (veja PR; vsebina je enaka kot na \`main\` po združitvi); skripta ne kliče modela AI${okolje ? `; ${okolje}` : ""}${m.izpadi_cas ? `; zahtev SymPy brez odgovora: ${m.izpadi_cas}` : ""}`);
   v.push("- Trditev = formula $…$ ali $$…$$ z relacijo (=, ≈, <, >, ≤, ≥, ≠, ∈, ⇒ …); vrstica RACUN = ena trditev. Status: preračun server/lesson-math.js (numerično, delno, napaka); simbolna enakost, ki jo potrdi preizkus z naključnimi števili server/preverjanje/lesson-identity.js, je numerično (neujemanje brez okolice lekcije ne šteje kot napaka, ker je lahko enačba); RACUN: SymPy z načinom (izračunano ali numerično), uravnotežena enačba izračunano, molska masa z dopustom numerično.");
   v.push("- Izločeno in našteto posebej: namerno napačne (»Pogoste napake« v celoti, napačne možnosti v »Preveri se« in njihova pojasnila ~, »mistake« in napačne izbire na polah) in vprašanja (? v »Preveri se«: podatek naloge, ne trditev).");
-  v.push("", "## Izidi", "", "| # | Mesto | Enota trditve | Trditev | V celoti | Delno | Napaka | Nepreverjeno | Izračunano / numerično | Izločene: namerno napačne / vprašanja | Preverjanje danes | Obseg |", "|---|---|---|---|---|---|---|---|---|---|---|---|");
+  v.push("", "## Izidi", "", "| # | Mesto | Enota trditve | Trditev | V celoti | Delno | Napačno | Ni preverjeno | Izračunano / numerično | Izločene: namerno napačne / vprašanja | Preverjanje danes | Obseg |", "|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const x of MESTA) {
     if (!x.staticno) {
       v.push(`| ${x.st} | ${x.mesto} | ${x.enota} | ob uporabi | – | – | – | – | – | – | ${x.poTrditvi} | lastnik ${x.lastnik} |`);
@@ -322,7 +322,7 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
       v.push(`- ${x.mesto}: ${trditev(a.napaka)}, kjer preračun ne izide${a.primeri.length ? ` (${a.primeri.join("; ")})` : ""}`);
     }
   }
-  if (nic) v.push("- Nobena trditev s stopnjo »Napaka«.");
+  if (nic) v.push("- Nobena trditev s stopnjo »Napačno«.");
   if (m.izpadi_cas) v.push(`- SymPy ni odgovoril na ${m.izpadi_cas} zahtev: te trditve RACUN so »Ni preverjeno«, meritev RACUN ni veljavna.`);
   if (dodatek) v.push("", dodatek.trim());
   v.push("", "## Omejitve");

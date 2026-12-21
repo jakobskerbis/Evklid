@@ -23,6 +23,9 @@ ista štiri imena. Kako je bilo preverjeno (Lean, točen račun, števila), pove
 | **Ni preverjeno** | `ni_preverjeno` | Program tega ne zna preveriti, motorja se ne strinjata ali preverjanje še teče. | `nepreverjeno`, `v_teku` |
 | **Napačno** | `napaka` | Program je pokazal, da ne drži. (Ne »Napaka«: to v aplikaciji pomeni, da je nekaj odpovedalo.) | `napaka` |
 
+Oznake lekcij »Osnutek«, »Pregledal AI« in »Strokovno pregledano« ter »Pregledal AI« v zapiskih niso stopnje
+preverjanja: povedo, kdo je vsebino pregledal (AI, učitelj), ne kaj je program preveril.
+
 Meja »Preverjeno« je točno `jePotrjeno`, zato glavna metrika (napačno potrjene trditve, cilj 0) ostane ista.
 Dokazi Lean v lekciji nimajo svoje oznake: posamezne dokazane trditve ne naredijo lekcije dokazane; razlaga pove
 število. Lekcija samo z dokazi Lean in brez preračunanih računov ostane »Pregledal AI« (manj, kot bi smela, nikoli več).
