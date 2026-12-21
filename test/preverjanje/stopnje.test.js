@@ -23,7 +23,7 @@ test("vsak status ima eno od štirih stopenj; »preverjeno« je točno jePotrjen
   assert.deepEqual(new Set(STATUSI.map(stopnja)), new Set(STOPNJE), "vsaka stopnja se uporablja");
   assert.equal(stopnja("numericno"), "delno", "preizkus s števili ni nikoli »preverjeno«");
   assert.equal(stopnja("v_teku"), "ni_preverjeno");
-  for (const x of [undefined, null, "", "verified", "dokazan"]) assert.equal(stopnja(x), "ni_preverjeno", String(x));
+  for (const x of [undefined, null, "", "verified", "dokazan", "constructor", "toString"]) assert.equal(stopnja(x), "ni_preverjeno", String(x));
 });
 
 test("skener in lekcije: v vsakem živem jeziku samo štiri imena, isto ime za isto stopnjo", () => {
@@ -42,7 +42,7 @@ test("skener in lekcije: v vsakem živem jeziku samo štiri imena, isto ime za i
   }
   assert.deepEqual(
     STOPNJE.map((st) => slovar("sl")[{ preverjeno: "scan.st.verified", delno: "scan.st.partial", ni_preverjeno: "scan.st.unverified", napaka: "scan.st.wrong" }[st]]),
-    ["Preverjeno", "Delno preverjeno", "Ni preverjeno", "Napaka"],
+    ["Preverjeno", "Delno preverjeno", "Ni preverjeno", "Napačno"],
   );
 });
 
@@ -57,4 +57,8 @@ test("lekcija: dokazi Lean so v razlagi, ne v svoji oznaki", async () => {
   assert.match(h, /Lean/);
   assert.match(h, /dokazanih trditev: 7/);
   assert.match(h, /To ni dokaz cele lekcije/);
+  // pola: razlaga ne govori o »lekciji«
+  const pola = oznakeHtml([{ id: "strojno", koraki: 3 }], { vrsta: "pola" });
+  assert.match(pola, /Delno preverjeno/);
+  assert.doesNotMatch(pola.replace(/lekcij[a-z]* še ni pregledal/g, ""), /lekcij/);
 });

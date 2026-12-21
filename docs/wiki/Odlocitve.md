@@ -19,7 +19,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
-| 21. 12. 2026 | Preverjanje matematike ima povsod samo štiri stopnje: Preverjeno, Delno preverjeno, Ni preverjeno, Napaka (prej 11 imen v treh sistemih) | [Preverjanje](../preverjanje.md) |
+| 21. 12. 2026 | Preverjanje matematike ima povsod samo štiri stopnje: Preverjeno, Delno preverjeno, Ni preverjeno, Napačno (prej 11 imen v treh sistemih) | #1582, [Preverjanje](../preverjanje.md) |
 | 20. 12. 2026 | Nočni preizkus z navideznimi datumi (testi brez brskalnika) (konec februarja, silvestrovo, novo leto, premik ure) | #1576, [Procesi](Procesi.md) |
 | 20. 12. 2026 | Tedenski pregled izboljšav delovnega toka (ponedeljek zjutraj), vsak predlog na kartici | [Procesi](Procesi.md) |
 | 20. 12. 2026 | Wiki za razvoj v Obsidianu in na iPadu; orodje za stanje CI | #1573 |

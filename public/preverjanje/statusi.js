@@ -56,19 +56,19 @@ export function statusOdgovora(statusi = []) {
   return s.reduce((a, b) => (MOC[b] < MOC[a] ? b : a));
 }
 
-// Štiri stopnje (j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«). Samo te štiri imena
+// Štiri stopnje (j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«). Samo ta štiri imena
 // vidi učenec (skener, lekcije) in samo te stojijo v poročilih za ljudi; sedem statusov zgoraj ostane v kodi in
 // meritvah, ker merilo »napačno potrjene« loči točen dokaz od preizkusa s števili. Meja »preverjeno« je točno
 // jePotrjeno: stopnja ne obljubi več kot status.
 //   preverjeno     Preverjeno       program je dokazal, da drži (dokazano, izracunano)
 //   delno          Delno preverjeno preverjen je samo del ali samo s števili (delno, numericno)
 //   ni_preverjeno  Ni preverjeno    program tega ne zna preveriti ali še preverja (nepreverjeno, v_teku)
-//   napaka         Napaka           program je pokazal, da ne drži (napaka)
+//   napaka         Napačno          program je pokazal, da ne drži (napaka)
 export const STOPNJE = ["preverjeno", "delno", "ni_preverjeno", "napaka"];
 const STOPNJA = { dokazano: "preverjeno", izracunano: "preverjeno", numericno: "delno", delno: "delno", v_teku: "ni_preverjeno", napaka: "napaka", nepreverjeno: "ni_preverjeno" };
 
 // Status (eden od sedmih) → stopnja (ena od štirih). Neznan status je »ni_preverjeno«.
-export const stopnja = (s) => STOPNJA[s] || "ni_preverjeno";
+export const stopnja = (s) => (typeof s === "string" && Object.hasOwn(STOPNJA, s) ? STOPNJA[s] : "ni_preverjeno");
 
 // Skener ima svojih pet statusov (public/scan/status.js) in njihova besedila na zaslonu; skupna definicija jih ne
 // spremeni. »dokazano« je za skener »verified« (najvišje, kar pozna); »v_teku« ni odgovor, zato »unverified«.
