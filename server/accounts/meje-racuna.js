@@ -351,29 +351,65 @@ export function pripraviMeje(ctx) {
   // mesec (ai_window_<račun>); takrat se začne novo okno ob preteku meseca.
   function paidWindow(p, now = Date.now()) {
     if (!p) return null;
+    const end = Date.parse(p.sub_period_end || "");
+    if (!Number.isFinite(end)) return null;
     const failed = p.sub_status === "past_due" && Date.parse(p.past_due_since || "");
-    const iso = monthWindowStart(p.sub_period_end, failed ? failed - DAY : now);
-    if (!iso) return null;
-    let start = Date.parse(iso);
+    const key = `ai_window_${p.id}`;
+    const prev = p.sub_id ? JSON.parse(kv.get(key) || "null") : null;
+    const same = !!(prev && prev.sub === p.sub_id);
+    // Meje oken: konec obdobja − k mesecev na dan sidra (AUDIT-257, sidro 31. → 30. 9., 31. 10., 30. 11.).
+    const dan = anchorDay(p, end, same ? prev.dan : null);
+    const meja = (k) => monthsBackOnDay(end, k, dan);
+    // Mesec naprej in nazaj od začetka okna na njegov dan; začetek na zadnji dan meseca (omejen) na dan sidra.
+    const danOd = (t) => {
+      const d = new Date(t);
+      const zadnji = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+      return d.getUTCDate() === zadnji ? Math.max(zadnji, dan) : d.getUTCDate();
+    };
+    const after = (t) => monthsBackOnDay(t, -1, danOd(t));
+    const ref = failed ? failed - DAY : now;
+    let start = null;
+    for (let k = 1; k <= 240 && start == null; k++) if (meja(k) <= ref) start = meja(k);
+    if (start == null) return null;
     if (p.sub_id) {
-      const key = `ai_window_${p.id}`;
-      const prev = JSON.parse(kv.get(key) || "null");
-      if (prev && prev.sub === p.sub_id && start !== prev.start) {
-        const next = addMonthsUtc(prev.start, 1);
+      if (same && start !== prev.start) {
+        const next = after(prev.start);
         if (start < next) start = now < next ? prev.start : next;
       }
-      if (!prev || prev.sub !== p.sub_id || prev.start !== start) kv.set(key, JSON.stringify({ sub: p.sub_id, start }));
+      if (!same || prev.start !== start || prev.dan !== dan) kv.set(key, JSON.stringify({ sub: p.sub_id, start, dan }));
       // Obnovitev (ali konec preizkusa) pred invoice.paid: Stripe premakne konec obdobja takoj, račun pa je plačan šele
       // čez uro (SEPA dneve, ali nikoli). Dokler za novo okno ni plačila, velja zadnje plačano okno (pregled #462
       // H1/K3-1); naročnine brez kakršnega koli zapisa (pred to spremembo) ostanejo na ceniku.
-      if (paidPeriods.has(p.id, p.sub_id) && !paidPeriods.eurIn(p.id, p.sub_id, start, addMonthsUtc(start, 1)).rows) {
+      if (paidPeriods.has(p.id, p.sub_id) && !paidPeriods.eurIn(p.id, p.sub_id, start, after(start)).rows) {
         const last = paidPeriods.lastEnd(p.id, p.sub_id);
         if (last > 0 && last <= start) {
-          for (let k = 0; k < 24 && start >= last; k++) start = addMonthsUtc(start, -1);
+          for (let k = 0; k < 24 && start >= last; k++) start = monthsBackOnDay(start, 1, danOd(start));
         }
       }
     }
-    return { start, end: addMonthsUtc(start, 1) };
+    return { start, end: after(start) };
+  }
+  // Dan sidra mesečnih oken naročnine (AUDIT-257): Stripe konec obdobja omeji na zadnji dan meseca (sidro 31. → 30. 11.),
+  // zato tak konec ne pove pravega dne. Velja dan konca; kadar je ta zadnji dan meseca, največji od: dneva konca,
+  // zapomnjenega dne za isto naročnino in dneva začetka plačanega obdobja (invoice.paid), ki se konča ob tem koncu.
+  function anchorDay(p, end, known) {
+    const d = new Date(end);
+    let dan = d.getUTCDate();
+    const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    if (dan !== last) return dan;
+    if (Number.isInteger(known) && known >= 1 && known <= 31) dan = Math.max(dan, known);
+    const s0 = p.sub_id ? paidPeriods?.periodStart?.(p.id, p.sub_id, end) : 0;
+    if (s0) dan = Math.max(dan, new Date(s0).getUTCDate());
+    return dan;
+  }
+  // t − k mesecev na dan `dan` (omejen na zadnji dan meseca), ura od t.
+  function monthsBackOnDay(t, k, dan) {
+    const d = new Date(t);
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth() - k);
+    const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(dan, last));
+    return d.getTime();
   }
   // Meja iz dejanskega plačila obdobja (j 2026-11-06 12:53, pregled #462 A2): promocijske kode Stripa, proracije in
   // vračila znižajo plačilo, zato meja ni nikoli nad 25 % tega, kar je kupec za to okno res plačal brez DDV
