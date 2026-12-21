@@ -9,6 +9,11 @@ j najde napake tako, da uporablja Evklid (največkrat na telefonu), in jih sporo
 besedami. Ta spretnost to spremeni v popravek z najmanj koraki za j: **j pošlje posnetek, naslednje, kar vidi, je
 kartica »Združi?« s posnetkom pred in po.**
 
+**Odobritev:** j je 21. 12. 2026 odločil, da posnetek napake pomeni naročilo popravka do odprtega PR. Zato v
+registru po ponovitvi velja ODOBRENO z virom »j, posnetek <datum>« in kartica za načrt ni potrebna. To ne velja za
+varnostne napake (§3), tuje področje (§5), poziv in vsebino (§4) ter denar, račune in osebne podatke: tam najprej
+kartica.
+
 Pred začetkom: `CLAUDE.md`, [Koordinacija](../../../docs/koordinacija.md) §1 in §3, `kako-odloca-j`. Ta spretnost
 ničesar ne dovoljuje mimo njih: združitev, objava, poziv inštruktorja, denar, računi in osebni podatki še vedno
 potrebujejo j-jevo kartico.
@@ -24,7 +29,7 @@ posodablja. Nič drugega do kartice, razen vprašanja s tapkanjem.
 ## 1. Razberi napako (brez vprašanj, če gre)
 
 Iz posnetka in besedila razberi: zaslon ali zavihek, napravo (telefon, iPad, računalnik; širina posnetka),
-vnos, kaj se je zgodilo in kaj bi se moralo. j **vpraša le tisto, česar posnetek in besedilo ne povesta**, in to s
+vnos, kaj se je zgodilo in kaj bi se moralo. j-ja **vprašaj le tisto, česar posnetek in besedilo ne povesta**, in to s
 kartico s tapkanjem (največ 4 možnosti), nikoli s prostim besedilom, če gre drugače.
 
 ## 2. Ali je že znana?
@@ -40,29 +45,34 @@ Določi P0–P3 po [registru](https://github.com/jakobskerbis/Evklid/blob/review
 potrditev.
 
 **Varnost:** repozitorij je javen. Varnostna napaka P0 ali P1 gre v register samo kot
-`AUDIT-NNN · P1 · Varnost · ZAUPNO`, podrobnosti j-ju neposredno ali v osnutek varnostnega obvestila; nič v PR,
-commit ali komentar.
+`AUDIT-NNN · P1 · Varnost · ZAUPNO`, podrobnosti j-ju neposredno ali v osnutek varnostnega obvestila
+(Security → Advisories). **Javnega PR, veje, testa ali `[nujno]` ne odpri**: po ponovitvi se ustavi in j-ju pošlji
+kartico (popravek v zasebni veji varnostnega obvestila ali drugače, kot odloči j).
 
 ## 4. Ponovi, preden popravljaš
 
 **Brez ponovitve ni popravka.** Napako ponovi v testu ali v brskalniku (preizkusni način `npm run dev`,
-Playwright, prava širina naprave). Ko je ne moreš ponoviti, j vprašaj **eno** vprašanje s tapkanjem, ki bi
+Playwright, prava širina naprave). Ko je ne moreš ponoviti, j-ja vprašaj **eno** vprašanje s tapkanjem, ki bi
 najbolj pomagalo (npr. »Ali si bil prijavljen?«, »Ali se zgodi tudi po osvežitvi?«), in poskusi znova. Po dveh
 neuspešnih poskusih jo vpiši kot »NI PONOVLJENO« in povej j.
 
-**Napaka v odgovoru AI-inštruktorja** (ne v kodi): poziva ne spreminjaj. Primer dodaj v zlati nabor
-([Zlati nabor](../../../docs/zlati-nabor.md)), da ga preveri vsaka prihodnja sprememba poziva, vpiši vrstico v
-register in povej j. Sprememba poziva gre po svoji poti (trije zagoni pred in po, kartica, strošek).
+**Napaka v odgovoru AI-inštruktorja** (ne v kodi): poziva in naborov ne spreminjaj sam. Vpiši vrstico v register
+in primer (vnos, odgovor, kaj je narobe) predaj niti, ki ima inštruktor in [zlati nabor](../../../docs/zlati-nabor.md),
+s predlogom, naj ga doda med primere (nabor v1 ostane nespremenjen; nov primer je vsebina, zato dva pregleda).
+Povej j, komu si ga predal. Sprememba poziva gre po svoji poti (trije zagoni pred in po, kartica, strošek).
 
 ## 5. Lastnik področja
 
 Preveri [Koordinacijo](../../../docs/koordinacija.md) §3. Če ima datoteka lastniško nit, **ne popravljaj sam**:
-vpiši vrstico v register, lastniški niti pošlji posnetek, ponovitev in predlog popravka, j-ju pa povej, kdo jo
+vpiši vrstico v register (napaka v vmesniku na datotekah niti UI/UX: vrstica UX-1xx v
+[Načrtu UX/UI](../../../docs/NACRT-UX-UI.md) §3), lastniški niti pošlji posnetek, ponovitev in predlog popravka, j-ju pa povej, kdo jo
 popravlja. Skupne datoteke: najava v živem delu po §3.
 
 ## 6. Vpis, test, popravek, PR
 
-1. Vrstica v registru (naslednji prosti ID; commit `[skip ci]` v `review/chatgpt-audit`).
+1. Vrstica v registru (naslednji prosti ID; commit `[skip ci]` v `review/chatgpt-audit`). Statusi po
+   [README registra](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/revizija/README.md) §6:
+   POTRJENO (ponovljeno) → ODOBRENO (j, posnetek) → V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (PR pripravljen).
 2. Veja `claude/…` iz sveže `main`.
 3. **Najprej regresijski test** z oznako `AUDIT-NNN`, ki pade; nato popravek, da je zelen.
 4. **Sorodne napake:** poišči isti vzorec drugje (`grep`, isti klic, ista predloga). Majhne enake napake popravi
@@ -85,8 +95,9 @@ j-jev posnetek. Možnosti:
 
 ## 8. Po združitvi
 
-P0 in P1: po objavi preveri v živo na evklid.app (`/healthz/stanje` pove različico) in šele nato nastavi status
-ZAKLJUČENO, ko popravek potrdi še ChatGPT (kot pri drugih P1 v registru). P2 in P3: zaključi ob združitvi z zelenim testom z oznako.
+ZAKLJUČENO nastavi **samo j** (README registra §6): Claude ga vpiše šele, ko j na kartici združi, z virom
+»j, kartica <datum>«. P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
+različico) in potrditev ChatGPT, kot pri drugih P1 v registru; do takrat ostane PRIPRAVLJENO ZA PONOVNI PREGLED.
 
 ## 9. Učenje iz napak
 
