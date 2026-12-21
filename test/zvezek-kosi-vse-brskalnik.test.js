@@ -4,6 +4,7 @@
 // pomnilnika ostane), predogled različice table iz kosov nariše njene kose, prepis pošlje do 4 izrezov cele table.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { beriPdf } from "../server/priprava/uvoz.js";
 import SL from "../public/zvezek/sl.js";
 import { vZapis, KOS, PF_KOSI, PERO_BARVE } from "../public/zvezek/poteza.js";
 import { MAX_CISTIH } from "../public/zvezek/zvezek-kosi.js";
@@ -20,16 +21,21 @@ const potezaV = (x, y) => vZapis({ o: "pero", b: "crna", d: 1, w: 3, pts: crta([
 const potezeKosa = (kx, ky) => Array.from({ length: steviloPotez(kx, ky) }, (_, j) => potezaV(kx * KOS + 200 + (j % 8) * 70, ky * KOS + 200 + Math.floor(j / 8) * 70));
 const VSEH = Array.from({ length: SIR * VIS }, (_, i) => steviloPotez(i % SIR, Math.floor(i / SIR))).reduce((a, b) => a + b, 0);
 
-async function tabla(a, store) {
+async function tabla(a, poteze, predmeti = []) {
   const pot = `/api/students/${a.sid}/zvezek`;
   const z = (await a.c(pot, { method: "POST", body: { naslov: "Cela", format: "neskoncna", predloga: "karo" } })).body.zvezek;
   const s0 = (await a.c(`${pot}/${z.id}`)).body.strani[0];
-  const poteze = Array.from({ length: SIR * VIS }, (_, i) => potezeKosa(i % SIR, Math.floor(i / SIR))).flat();
   const sp = `${pot}/${z.id}/strani/${s0.id}`;
-  const r = await a.c(sp, { method: "PUT", body: { vsebina: { v: 1, ob: OB, poteze, predmeti: [], pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } });
+  const r = await a.c(sp, { method: "PUT", body: { vsebina: { v: 1, ob: OB, poteze, predmeti, pr: 1, pj: 1, pf: 3, pt: 1 }, razlicica: s0.razlicica } });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   const k = await a.c(`${sp}/kosi`, { method: "PUT", body: { pf: PF_KOSI, kosi: [], pretvori: r.body.razlicica } });
   assert.equal(k.status, 200, JSON.stringify(k.body));
+  return { z, sp };
+}
+
+async function tablaZRazlicico(a, store) {
+  const poteze = Array.from({ length: SIR * VIS }, (_, i) => potezeKosa(i % SIR, Math.floor(i / SIR))).flat();
+  const { z, sp } = await tabla(a, poteze);
   // različica table iz kosov: po 15 minutah zapis kosa 0,0 posname stanje (glava + kazalci na kose)
   store.db.prepare("UPDATE zvezek_razlicice SET created_at = datetime(created_at, '-16 minutes')").run();
   const k00 = (await a.c(`${sp}/kosi?k=0,0`)).body.kosi[0];
@@ -57,7 +63,7 @@ const crnilo = (p, sel) => p.evaluate((sel) => {
 test("tabla iz kosov (PR 6): sličica iz 4 najgostejših kosov, »Pokaži celo tablo« brez branja kosov, tisk vseh kosov, predogled različice, prepis do 4 izrezov", opts, async () => {
   await withServer(async ({ base, signup, store }) => {
     const a = await signup(A);
-    const t = await tabla(a, store);
+    const t = await tablaZRazlicico(a, store);
     const { ctx, p, napake, zahtevki } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
     const prepisi = [];
     await p.route("**/zvezek/prepis", async (r) => {
@@ -155,6 +161,65 @@ test("tabla iz kosov (PR 6): sličica iz 4 najgostejših kosov, »Pokaži celo t
       assert.equal(prepisi.length, 1);
       assert.ok(prepisi[0].length >= 1 && prepisi[0].length <= 4, `izrezov ${prepisi[0].length}`);
       assert.equal(new Set(branja(zahtevki.slice(predPrepisom)).flat()).size, SIR * VIS - Number(nalozeniPrej));
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("#539: PDF table iz kosov upošteva a=5 tudi pred obiskom kosa z računom 2*a+1", opts, async () => {
+  await withServer(async ({ base, signup }) => {
+    const a = await signup(A);
+    // Prirejanje in račun sta v kosu 7,0. V naravni velikosti sta na različnih listih A4.
+    const racun = (id, y, vnos) => ({ vrsta: "racun", id, x: 8500, y, v: 18, vnos, c: 1 });
+    const predmeti = [racun("a", 200, "a=5"), racun("odvisni", 1040, "2*a+1"), racun("kontrola", 1120, "2*5+1")];
+    const { z } = await tabla(a, [potezaV(6000, 2400), potezaV(8800, 1100)], predmeti);
+    const { ctx, p, napake, zahtevki } = await odpri(base, a, { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true });
+    try {
+      await naJaz(p);
+      await p.locator("#me-zvezek").click();
+      await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+      await naloženo(p);
+      const izvozi = async (nacin) => {
+        const prej = await dataset(p);
+        await p.evaluate(() => {
+          window.__tisk = false;
+          window.print = () => (window.__tisk = true);
+        });
+        await p.locator("[data-zv-tisk]").click();
+        await p.locator(`.zv-okence-izvoz input[name="tabla"][value="${nacin}"]`).check();
+        await p.locator('.zv-okence-izvoz button[value="ok"]').click();
+        await p.waitForFunction(() => window.__tisk);
+        const pdf = await beriPdf(await p.pdf({ preferCSSPageSize: true, printBackground: true }));
+        await p.mouse.click(5, 5);
+        await p.waitForFunction(() => !document.querySelector(".zv-tisk"));
+        const po = await dataset(p);
+        assert.deepEqual([po.kosiNalozeni, po.poteze], [prej.kosiNalozeni, prej.poteze], "izvoz ne naloži kosov v urejevalnik");
+        assert.ok(Number(po.kosiNalozeni) <= MAX_CISTIH);
+        return pdf.strani.map((s) => s.vrstice.map((v) => v.besedilo).join("").replace(/\s/g, ""));
+      };
+
+      const od = zahtevki.length;
+      const en = await izvozi("en");
+      assert.ok(branja(zahtevki.slice(od)).flat().includes("7,0"), "tisk prebere manjkajoči kos");
+      assert.equal(await p.locator('.zv-predmeti [data-pid="odvisni"]').count(), 0);
+      assert.deepEqual(en, ["=5=11=11"]);
+      const listi = await izvozi("listi");
+      assert.deepEqual(listi.filter(Boolean), ["=5", "=11=11"]);
+
+      await p.locator(".zv-oder").evaluate((o) => {
+        const [x, y, s] = o.dataset.kamera.split(",").map(Number);
+        const [ix, iy] = o.dataset.izhodisce.split(",").map(Number);
+        const deltaX = (8500 + ix - x) * s - o.clientWidth / 2, deltaY = (1040 + iy - y) * s - o.clientHeight / 2;
+        o.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaX, deltaY }));
+      });
+      await p.locator('.zv-predmeti [data-pid="odvisni"][data-ok="1"]').waitFor();
+      await naloženo(p);
+      const poObisku = zahtevki.length;
+      assert.deepEqual(await izvozi("en"), en);
+      assert.deepEqual(await izvozi("listi"), listi);
+      assert.ok(!branja(zahtevki.slice(poObisku)).flat().includes("7,0"), "po obisku tisk uporabi že naloženi kos");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();

@@ -148,7 +148,7 @@ export function predmetNaListu(p, [x0, y0, x1, y1]) {
   return !!b && b.x1 >= x0 && b.x0 < x1 && b.y1 >= y0 && b.y0 < y1;
 }
 
-// Pripravi strani za tisk in odpre brskalnikov tisk. ustvariPredmet(p) → element Evklidovega zapisa (brez, ko so
+// Pripravi strani za tisk in odpre brskalnikov tisk. ustvariPredmet(p, { tisk: true, stran }) → element zapisa (brez, ko so
 // zapisi skriti); izrisi: WeakMap element → obljuba konca izrisa (grafi, tabele, KaTeX). Zapisi se izrišejo po NAHKRAT
 // hkrati, vsak čaka največ cakaj ms; platno grafa ali tabele nato postane slika (pomnilnik platen na iPadu: sto strani
 // z grafi bi sicer naenkrat zasedlo več sto MB). aktivno(): zvezek je še odprt (sicer se tisk ne odpre).
@@ -202,6 +202,8 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
   pospravi = pospraviTa;
   const zapisi = [];
   for (const st of strani) {
+    // Vsi listi strani si delijo predmete. Za izris ni treba zadržati še vseh potez table.
+    const stran = { predmeti: st.predmeti, predloga: st.predloga, format: st.format, ob: st.ob };
     // neskončna tabla: več listov A4 ležeče (ali en pomanjšan); predmet gre na vsak list, ki ga seka njegov okvir
     // (okvirPredmeta; plast predmetov je premaknjena in pomanjšana kot list, list ga obreže)
     const listi = jeNeskoncna(st) ? listiZaTisk(st, tabla) : [null];
@@ -221,7 +223,7 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
         v.append(plast);
       }
       const naListu = (p) => !L || listi.length === 1 || predmetNaListu(p, L.ob);
-      if (ustvariPredmet) for (const p of st.predmeti || []) if ((!vkljuci || vkljuci(p)) && naListu(p)) zapisi.push({ p, v: plast });
+      if (ustvariPredmet) for (const p of st.predmeti || []) if ((!vkljuci || vkljuci(p)) && naListu(p)) zapisi.push({ p, v: plast, stran });
       list.append(v);
       box.append(list);
     }
@@ -231,8 +233,8 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
   let k = 0;
   const delavec = async () => {
     while (k < zapisi.length && ziv) {
-      const { p, v } = zapisi[k++];
-      const el = ustvariPredmet(p, { tisk: true });
+      const { p, v, stran } = zapisi[k++];
+      const el = ustvariPredmet(p, { tisk: true, stran });
       el.classList.add("zv-predmet");
       el.dataset.vrsta = p.vrsta;
       el.style.transform = `translate(${p.x}px, ${p.y}px)${okvirni(p) ? "" : " translateY(-50%)"}`;
