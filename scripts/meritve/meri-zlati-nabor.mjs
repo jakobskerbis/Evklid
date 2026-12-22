@@ -308,7 +308,6 @@ const zapisi = (koncano) => {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   // Preizkus 3: naloge in odgovori niso javni (j 18. 11.), zato je izid šifriran z istim ključem kot naloge.
   fs.writeFileSync(OUT, S_ZAUPNO && KLJUC ? sifriraj(vsebina, KLJUC) : vsebina);
-  console.log(`Klici aplikacije po modelu: ${JSON.stringify(klicevPoModelu())}`);
 };
 const vrsta = [...primeri];
 async function delavec() {
@@ -346,6 +345,7 @@ const pov = povzetek(izid);
 const md = `### Zlati nabor${KANDIDAT ? " (kandidat)" : ""}${DEL ? `, del ${DEL}` : ""}\n\n${tabela(pov)}\n\nOcenjenih ${izid.filter((r) => r.koncna).length}/${primeri.length}; strošek aplikacija ${aplikacijaUsd().toFixed(3)} $, ocenjevalci ${ocenjevalciUsd.toFixed(3)} $${ustavljeno ? ` (ustavljeno pred mejo ${MAX_USD} $)` : ""}.`;
 console.log(`\n${md}`);
 if (Object.keys(neveljavne).length) console.log(`Neveljavne ocene ocenjevalcev: ${Object.entries(neveljavne).map(([k, n]) => `${k} ${n}`).join(", ")}`);
+console.log(`Klici aplikacije po modelu: ${JSON.stringify(klicevPoModelu())}`);
 console.log(`Izid: ${OUT}${S_ZAUPNO && KLJUC ? " (šifriran)" : ""}`);
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(izid.some((r) => r.koncna) ? 0 : 1);
