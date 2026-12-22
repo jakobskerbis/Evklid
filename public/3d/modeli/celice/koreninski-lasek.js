@@ -361,21 +361,22 @@ export function zgradi(THREE, ctx = {}) {
   const D_ST = 0.014, D_MEM = 0.019, D_CIT = 0.021, D_VAK = 0.04;
   const LV = L - 0.26; // vakuola sega daleč v lasek, konica je polna citoplazme
 
-  const { skatla, zlij, grad, naPloskev, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
+  const { skatla, zlij, grad, naPloskev, zapomni, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
   // ---------- oblika celice kot polje razdalj: telo in lasek sta ena sama sklenjena ploskev (znotraj < 0) ----------
   const osLaska = (konec) => { const out = []; for (let i = 0; i <= 36; i++) { const q0 = krivulja.getPointAt((i / 36) * (konec / L)); out.push([q0.x, q0.y]); } return out; };
-  function razdaljaOsi(x, y, z, os) {
-    let m = 1e9;
-    for (let i = 0; i < os.length - 1; i++) {
+  const razdaljaOsi = (os) => zapomni((x, y) => { // kvadrat razdalje do osi laska v ravnini
+    let m = 1e9, bl = 0;
+    for (let i = 0; i < os.length; i++) { const d = (x - os[i][0]) ** 2 + (y - os[i][1]) ** 2; if (d < m) { m = d; bl = i; } } // najbližje oglišče, nato le sosednja odseka
+    for (let i = Math.max(0, bl - 1); i < Math.min(os.length - 1, bl + 1); i++) {
       const [ax, ay] = os[i], [bx, by] = os[i + 1], ux = bx - ax, uy = by - ay, t = Math.min(1, Math.max(0, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy)));
       m = Math.min(m, (x - ax - ux * t) ** 2 + (y - ay - uy * t) ** 2);
     }
-    return Math.sqrt(m + z * z);
-  }
-  const val = (x, y) => 0.005 * fbm(x * 7, y * 7, 1);
-  const OS_L = osLaska(L - RL), OS_V = osLaska(LV - (RL - D_VAK));
-  const fCel = (x, y, z) => zlij(skatla(x, y, z, B, AX, AY, AZ, 0.11), razdaljaOsi(x, y, z, OS_L) - RL, 0.17) + val(x, y);
-  const fVak = (x, y, z) => zlij(skatla(x, y, z, B, AX, AY, AZ, 0.11), razdaljaOsi(x, y, z, OS_V) - RL, 0.17) + val(x, y) + D_VAK;
+    return m;
+  });
+  const val = zapomni((x, y) => 0.005 * fbm(x * 7, y * 7, 1));
+  const OS_L = osLaska(L - RL), OS_V = osLaska(LV - (RL - D_VAK)), dLas = razdaljaOsi(OS_L), dVak = razdaljaOsi(OS_V);
+  const fCel = (x, y, z) => zlij(skatla(x, y, z, B, AX, AY, AZ, 0.11), Math.sqrt(dLas(x, y) + z * z) - RL, 0.17) + val(x, y);
+  const fVak = (x, y, z) => zlij(skatla(x, y, z, B, AX, AY, AZ, 0.11), Math.sqrt(dVak(x, y) + z * z) - RL, 0.17) + val(x, y) + D_VAK;
   // točko organela potisne vsaj d pod površino celice
   const vtisni = (p, d) => (fCel(p.x, p.y, p.z) > -d ? naPloskev(fCel, p, -d) : p);
   const Z1 = new THREE.Vector3(0, 0, 1);
@@ -522,7 +523,7 @@ export function zgradi(THREE, ctx = {}) {
   function preprosteCelice(sez, barvaStene, jedraKot) {
     const zad = [], spr = [], notri = [], rez = [], jed = [];
     sez.forEach(([cx, cy, ax, ay, az], i) => {
-      const c = new THREE.Vector3(cx, cy, 0), f = (x, y, z) => skatla(x, y, z, c, ax, ay, az, Math.min(ax, ay) * 0.72) + 0.006 * fbm(x * 6 + i * 9, y * 6, 2);
+      const c = new THREE.Vector3(cx, cy, 0), v2 = zapomni((x, y) => 0.006 * fbm(x * 6 + i * 9, y * 6, 2)), f = (x, y, z) => skatla(x, y, z, c, ax, ay, az, Math.min(ax, ay) * 0.72) + v2(x, y);
       const M = [cx - ax - 0.06, cx + ax + 0.06, cy - ay - 0.06, cy + ay + 0.06, az + 0.05], h = hi ? 0.028 : 0.05, O = obris(f, M, hi ? 0.016 : 0.032);
       const g = lupinaPolja(f, M, h); zad.push(g.zadaj); spr.push(g.spredaj);
       notri.push(lupinaPolja((x, y, z) => f(x, y, z) + 0.034, M, h, true).zadaj);
@@ -565,7 +566,7 @@ export function zgradi(THREE, ctx = {}) {
     }
   }
   // polmer oglatega zrna v smeri (dx, dy, dz): presek polprostorov z mehkimi robovi, nikoli večji od r
-  const polmerZrna = (g, dx, dy, dz) => { let e = 1; for (const [a, b, c, h] of g.ravn) { const k = dx * a + dy * b + dz * c; if (k > 0.05) e += Math.pow(k / h, 12); } return g.r * Math.pow(e, -1 / 12); };
+  const polmerZrna = (g, dx, dy, dz) => { let e = 1; for (const [a, b, c, h] of g.ravn) { const k = dx * a + dy * b + dz * c; if (k > 0.05) { const t = (k / h) ** 2, t2 = t * t; e += t2 * t2 * t2; } } return g.r * Math.pow(e, -1 / 12); };
   const zrnaG = [], zrnaR = [];
   zrna.forEach((g, i) => {
     const nk = hi ? Math.max(14, Math.round(g.r * 220)) : 11, nb = hi ? 7 : 3, cc = new THREE.Color(), lo = new THREE.Vector3();
@@ -591,7 +592,7 @@ export function zgradi(THREE, ctx = {}) {
   const prstRez = new THREE.Mesh(zdruzi(zrnaR, zrnaR.map(() => null)), mat(0xffffff, { vertexColors: true, roughness: 0.8, clearcoat: 0.1, sheen: 0.15, side: THREE.DoubleSide }));
   prstRez.material.userData.rez = true;
   // Vodni film okoli zrnc in laska: v ozkih porah se zlije (menisk), v širših ostane zrak.
-  const razdZrna = (g, x, y) => { const dx = x - g.x, dy = y - g.y, l = Math.hypot(dx, dy) || 1e-6; return l > g.r + 0.09 ? l - g.r : l - polmerZrna(g, dx / l, dy / l, 0); };
+  const razdZrna = (g, x, y) => { const dx = x - g.x, dy = y - g.y, l = Math.sqrt(dx * dx + dy * dy) || 1e-6; return l > g.r + 0.055 ? l - g.r : l - polmerZrna(g, dx / l, dy / l, 0); };
   function voda2(x, y) { // [polje vode (< 0 = voda ali snov), razdalja do snovi]
     let a = fKorenina(x, y), m = a;
     for (const g of zrna) { const d = razdZrna(g, x, y); m = Math.min(m, d); a = zlij(a, d, 0.045); }

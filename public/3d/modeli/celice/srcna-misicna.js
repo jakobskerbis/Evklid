@@ -22,7 +22,7 @@ export function zgradi(THREE, ctx = {}) {
   const odpad = [];
   let deli = [];
   const V = videzCelic(THREE, { hi, odpad });
-  const { zlij, naPloskev, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
+  const { zlij, naPloskev, zapomni, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
 
   // ---------- orodja (kot v zivalska.js) ----------
   let seme = 7;
@@ -166,19 +166,22 @@ export function zgradi(THREE, ctx = {}) {
   const os = (k, t, out, nor) => { const a = PR[k], u = Math.min(a.n - 1e-6, Math.max(0, ((t - X0) / a.L) * a.n)), i = Math.floor(u), f = u - i; out.copy(a.P[i]).lerp(a.P[i + 1], f); if (nor) nor.copy(a.N[i]).lerp(a.N[i + 1], f).normalize(); return out; };
   const polmer = (t) => mesano(RD / 2, RV, gladko(-0.02, 0.3, t));
   // najbližja točka na osi pramena k: [razdalja v ravnini, t]
-  function blizu(k, x, y) {
-    const a = PR[k].P; let m = 1e9, tm = 0;
-    for (let i = 0; i < a.length - 1; i++) {
+  const blizu = (k, x, y) => BLIZU[k](x, y), BLIZU = [0, 1].map((k) => zapomni((x, y) => najblizja(k, x, y)));
+  function najblizja(k, x, y) {
+    const a = PR[k].P; let m = 1e9, tm = 0, bl = 0;
+    for (let i = 0; i < a.length; i++) { const p = a[i], d = (x - p.x) * (x - p.x) + (y - p.y) * (y - p.y); if (d < m) { m = d; bl = tm = i; } } // najbližje oglišče, nato le sosednja odseka
+    for (let i = Math.max(0, bl - 1); i < Math.min(a.length - 1, bl + 1); i++) {
       const p = a[i], r = a[i + 1], ux = r.x - p.x, uy = r.y - p.y, f = Math.min(1, Math.max(0, ((x - p.x) * ux + (y - p.y) * uy) / (ux * ux + uy * uy))), d = (x - p.x - ux * f) ** 2 + (y - p.y - uy * f) ** 2;
       if (d < m) { m = d; tm = i + f; }
     }
     return [Math.sqrt(m), X0 + (tm / PR[k].n) * PR[k].L];
   }
   const X_VEJ = -0.1; // od tu naprej štejeta veji
+  const NERAVNO = zapomni((x, y) => 0.008 * fbm(x * 5 + 11, y * 5, 0) + 0.007 * sum(x * 2.1, y * 2.1 + 3, 0));
   function fMreza(x, y, z) { // vse prerezane celice skupaj
-    const neravno = 0.008 * fbm(x * 5 + 11, y * 5, 0) + 0.007 * sum(x * 2.1, y * 2.1 + 3, 0), dx = Math.max(0, x - 0.02);
-    let f = Math.hypot(y, z, dx) - RD;
-    if (x > -0.42) for (let k = 0; k < 2; k++) { const [d, t] = blizu(k, x, y); f = zlij(f, Math.hypot(d, z) - polmer(t) * mesano(0.18, 1, gladko(-0.38, 0.06, t)), 0.07); }
+    const neravno = NERAVNO(x, y), dx = Math.max(0, x - 0.02);
+    let f = Math.sqrt(y * y + z * z + dx * dx) - RD;
+    if (x > -0.42) for (let k = 0; k < 2; k++) { const [d, t] = blizu(k, x, y); f = zlij(f, Math.sqrt(d * d + z * z) - polmer(t) * mesano(0.18, 1, gladko(-0.38, 0.06, t)), 0.07); }
     return f + neravno;
   }
 
