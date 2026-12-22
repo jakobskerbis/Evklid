@@ -1,5 +1,6 @@
 // Celica koreninskega laska: celica povrhnjice korenine z dolgim cevastim izrastkom med delci prsti.
 // Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
+import { poljeCelic } from "../../celice-polje.js";
 import { videzCelic, BARVE as BV } from "../../celice-videz.js";
 
 export const info = {
@@ -360,8 +361,8 @@ export function zgradi(THREE, ctx = {}) {
   const D_ST = 0.014, D_MEM = 0.019, D_CIT = 0.021, D_VAK = 0.04;
   const LV = L - 0.26; // vakuola sega daleč v lasek, konica je polna citoplazme
 
+  const { skatla, zlij, grad, naPloskev, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
   // ---------- oblika celice kot polje razdalj: telo in lasek sta ena sama sklenjena ploskev (znotraj < 0) ----------
-  const skatla = (x, y, z, c, ax, ay, az, R) => { const a = Math.abs(x - c.x) - ax + R, b = Math.abs(y - c.y) - ay + R, d = Math.abs(z - c.z) - az + R; return Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(d, 0)) + Math.min(Math.max(a, b, d), 0) - R; };
   const osLaska = (konec) => { const out = []; for (let i = 0; i <= 36; i++) { const q0 = krivulja.getPointAt((i / 36) * (konec / L)); out.push([q0.x, q0.y]); } return out; };
   function razdaljaOsi(x, y, z, os) {
     let m = 1e9;
@@ -371,70 +372,13 @@ export function zgradi(THREE, ctx = {}) {
     }
     return Math.sqrt(m + z * z);
   }
-  const zlij = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
   const val = (x, y) => 0.005 * fbm(x * 7, y * 7, 1);
   const OS_L = osLaska(L - RL), OS_V = osLaska(LV - (RL - D_VAK));
   const fCel = (x, y, z) => zlij(skatla(x, y, z, B, AX, AY, AZ, 0.11), razdaljaOsi(x, y, z, OS_L) - RL, 0.17) + val(x, y);
   const fVak = (x, y, z) => zlij(skatla(x, y, z, B, AX, AY, AZ, 0.11), razdaljaOsi(x, y, z, OS_V) - RL, 0.17) + val(x, y) + D_VAK;
-  const grad = (f, x, y, z, n) => { const e = 1e-3; return n.set(f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)).multiplyScalar(0.5 / e); };
-  const _g = new THREE.Vector3();
-  // premakne točko na ploskev f = nivo (Newton); vRavnini: ostane pri istem z
-  function naPloskev(f, p, nivo = 0, vRavnini = false, n = 3) {
-    for (let i = 0; i < n; i++) { grad(f, p.x, p.y, p.z, _g); if (vRavnini) _g.z = 0; const l = _g.lengthSq(); if (l < 1e-6) break; p.addScaledVector(_g, -(f(p.x, p.y, p.z) - nivo) / l); }
-    return p;
-  }
   // točko organela potisne vsaj d pod površino celice
   const vtisni = (p, d) => (fCel(p.x, p.y, p.z) > -d ? naPloskev(fCel, p, -d) : p);
-  // Mreža ploskve f = 0 (surface nets), razdeljena na zadnjo (z ≤ 0) in sprednjo polovico; noter: gleda v notranjost.
-  function lupinaPolja(f, [x0, x1, y0, y1, zm], h, noter = false) {
-    const nx = Math.ceil((x1 - x0) / h) + 1, ny = Math.ceil((y1 - y0) / h) + 1, nz = 2 * Math.ceil(zm / h) + 2, Z0 = -(nz / 2 - 0.5) * h;
-    const F0 = new Float32Array(nx * ny * nz), id = (i, j, k) => i + nx * (j + ny * k), P0 = (i, j, k) => [x0 + i * h, y0 + j * h, Z0 + k * h];
-    for (let k = 0; k < nz / 2; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = f(...P0(i, j, k)); F0[id(i, j, k)] = v; F0[id(i, j, nz - 1 - k)] = v; } // polje je simetrično v z
-    const ogl = new Int32Array(nx * ny * nz).fill(-1), T = [];
-    const R12 = []; for (let a = 0; a < 8; a++) for (const b of [1, 2, 4]) if (!(a & b)) R12.push([a, a | b]);
-    for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-      const v = []; for (let a = 0; a < 8; a++) v.push(F0[id(i + (a & 1), j + ((a >> 1) & 1), k + (a >> 2))]);
-      const sx = [0, 0, 0]; let n = 0;
-      for (const [a, b] of R12) if ((v[a] < 0) !== (v[b] < 0)) { const t = v[a] / (v[a] - v[b]); for (let m = 0; m < 3; m++) { const pa = (a >> m) & 1, pb = (b >> m) & 1; sx[m] += pa + (pb - pa) * t; } n++; }
-      if (!n) continue;
-      const p = new THREE.Vector3(x0 + (i + sx[0] / n) * h, y0 + (j + sx[1] / n) * h, Z0 + (k + sx[2] / n) * h), sred = k === nz / 2 - 1;
-      if (sred) p.z = 0;
-      naPloskev(f, p, 0, sred, 2);
-      ogl[id(i, j, k)] = T.length; T.push(p);
-    }
-    const Q = [], c = (i, j, k) => ogl[id(i, j, k)];
-    for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-      const a = F0[id(i, j, k)] < 0;
-      if (a !== F0[id(i + 1, j, k)] < 0) Q.push(a ? [c(i, j - 1, k - 1), c(i, j, k - 1), c(i, j, k), c(i, j - 1, k)] : [c(i, j - 1, k), c(i, j, k), c(i, j, k - 1), c(i, j - 1, k - 1)]);
-      if (a !== F0[id(i, j + 1, k)] < 0) Q.push(a ? [c(i - 1, j, k), c(i, j, k), c(i, j, k - 1), c(i - 1, j, k - 1)] : [c(i - 1, j, k - 1), c(i, j, k - 1), c(i, j, k), c(i - 1, j, k)]);
-      if (a !== F0[id(i, j, k + 1)] < 0) Q.push(a ? [c(i - 1, j - 1, k), c(i, j - 1, k), c(i, j, k), c(i - 1, j, k)] : [c(i - 1, j, k), c(i, j, k), c(i, j - 1, k), c(i - 1, j - 1, k)]);
-    }
-    const N = T.map((p) => grad(f, p.x, p.y, p.z, new THREE.Vector3()).normalize().multiplyScalar(noter ? -1 : 1));
-    const del1 = (sg) => {
-      const nov = new Int32Array(T.length).fill(-1), pos = [], nor = [], uv = [], idx = [];
-      const o1 = (a) => { if (nov[a] < 0) { nov[a] = pos.length / 3; pos.push(T[a].x, T[a].y, T[a].z); nor.push(N[a].x, N[a].y, N[a].z); uv.push(T[a].x, T[a].y); } return nov[a]; };
-      for (const q4 of Q) { if (q4.some((a) => a < 0 || T[a].z * sg < -1e-6)) continue; const [a, b, d, e] = q4.map(o1); if (noter) idx.push(a, d, b, a, e, d); else idx.push(a, b, d, a, d, e); }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-      g.setIndex(idx);
-      return g;
-    };
-    return { zadaj: del1(-1), spredaj: del1(1) };
-  }
-  // Sklenjen obris f = 0 v ravnini reza z = 0 (urejene točke).
-  function obris(f, [x0, x1, y0, y1], h) {
-    const nx = Math.ceil((x1 - x0) / h) + 1, ny = Math.ceil((y1 - y0) / h) + 1, F0 = [], C = new Map(), kl = (i, j) => i * 10000 + j, v = (i, j) => F0[i * ny + j] < 0;
-    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) F0.push(f(x0 + i * h, y0 + j * h, 0));
-    const povezi = (a, b) => { for (const [m, n] of [[a, b], [b, a]]) { if (!C.has(m)) C.set(m, []); C.get(m).push(n); } };
-    for (let i = 1; i < nx - 1; i++) for (let j = 1; j < ny - 1; j++) { if (v(i, j) !== v(i + 1, j)) povezi(kl(i, j - 1), kl(i, j)); if (v(i, j) !== v(i, j + 1)) povezi(kl(i - 1, j), kl(i, j)); }
-    const prvi = C.keys().next().value, pot = [prvi]; let prej = null, zdaj = prvi;
-    for (;;) { const n = C.get(zdaj).find((x) => x !== prej); if (n === undefined || n === prvi) break; pot.push(n); prej = zdaj; zdaj = n; if (pot.length > 5000) break; }
-    let T = pot.map((k) => naPloskev(f, new THREE.Vector3(x0 + (Math.floor(k / 10000) + 0.5) * h, y0 + ((k % 10000) + 0.5) * h, 0), 0, true, 4));
-    for (let t = 0; t < 2; t++) T = T.map((p, i) => naPloskev(f, p.clone().multiplyScalar(2).add(T[(i + 1) % T.length]).add(T[(i + T.length - 1) % T.length]).multiplyScalar(0.25), 0, true, 2));
-    return T;
-  }
   const Z1 = new THREE.Vector3(0, 0, 1);
-  const naGlobino = (f, O, d) => { const T = O.map((p) => naPloskev(f, p.clone(), -d, true, 3)); T.push(T[0].clone()); return T; };
   const pasReza = (f, O, d1, d2, plasti, z = 0.0012) => { const g = (T) => T.map((p) => p.setZ(z)); return trakPlasti(g(naGlobino(f, O, d2)), g(naGlobino(f, O, d1)), Z1, plasti); };
   const MEJE = [-0.8, 0.86, -0.74, 0.76, 0.24], H3 = hi ? 0.021 : 0.036, H2 = hi ? 0.013 : 0.03;
   const O_CEL = obris(fCel, MEJE, H2), O_VAK = obris(fVak, MEJE, H2);

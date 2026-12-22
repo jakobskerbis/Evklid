@@ -1,16 +1,17 @@
-// Srčna mišična celica: razvejana, prečno progasta celica z osrednjim jedrom, povezana s sosednjimi celicami
-// prek stopničastih interkalarnih diskov. Okno v celici pokaže miofibrile, mitohondrije in jedri. Pogodba graditelja: docs/3d.md.
-// Skupni videz celic iz public/3d/celice-videz.js (paleta kot Bc, ker je B točka v postavitvi).
+// Srčna mišična celica v tkivu: razvejane, prečno progaste celice z osrednjimi jedri, povezane s stopničastimi
+// interkalarnimi diski; med njimi vezivo (endomizij) in kapilare. Vodoravna vrsta celic je prerezana z ravnino z = 0,
+// celici nad in pod njo sta celi. Celica nastane iz polja razdalj (celice-polje.js). Pogodba graditelja: docs/3d.md.
 import { videzCelic, BARVE as Bc } from "../../celice-videz.js";
+import { poljeCelic } from "../../celice-polje.js";
 
 export const info = {
   id: "celica-srcna-misicna",
   naslov: "Srčna mišična celica",
   podrocje: "celice",
   predmet: "BIO",
-  opis: "Razvejana prečno progasta celica z enim ali dvema jedroma v sredini, polna miofibril in mitohondrijev. S sosedami je povezana z interkalarnimi diski, zato se srce krči kot celota. Sosednje celice so prikazane le delno.",
+  opis: "Razvejana prečno progasta celica z enim ali dvema jedroma v sredini, polna miofibril in mitohondrijev. S sosedami je povezana z interkalarnimi diski, zato se srce krči kot celota. Srednja vrsta celic je prerezana, sosednji celici sta celi; med njimi tečejo kapilare.",
   poskusi: "Poišči interkalarni disk in preberi, kako se utrip prenese na sosednjo celico.",
-  merilo: { m: 120e-6, oznaka: "120 µm" },
+  merilo: { m: 128e-6, oznaka: "128 µm" },
 };
 
 export function zgradi(THREE, ctx = {}) {
@@ -21,6 +22,7 @@ export function zgradi(THREE, ctx = {}) {
   const odpad = [];
   let deli = [];
   const V = videzCelic(THREE, { hi, odpad });
+  const { zlij, naPloskev, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
 
   // ---------- orodja (kot v zivalska.js) ----------
   let seme = 7;
@@ -75,125 +77,6 @@ export function zgradi(THREE, ctx = {}) {
     meshes.forEach((m) => { m.userData.del = id; });
     seznam.push({ id, ime, opis, barva, meshes, tocka: tocka.map((x) => Math.round(x * 1000) / 1000) });
   }
-  // Odrezan osmi del: x < 0, y > 0, z > 0 (proti gledalcu levo zgoraj).
-  const vIzrezu = (v, c = { x: 0, y: 0, z: 0 }) => v.x < c.x && v.y > c.y && v.z > c.z;
-  // Lupina z odrezanim osmim delom; f(smer) vrne polmer v tej smeri.
-  function lupina(f, ws, hs) {
-    const zg = new THREE.SphereGeometry(1, ws, hs / 2, Math.PI / 2, Math.PI * 1.5, 0, Math.PI / 2);
-    const sp = new THREE.SphereGeometry(1, ws, hs / 2, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-    const pokr = new THREE.SphereGeometry(1, Math.round(ws / 4), hs / 2, 0, Math.PI / 2, 0, Math.PI / 2);
-    const v = new THREE.Vector3();
-    for (const g of [zg, sp, pokr]) {
-      const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) {
-        v.fromBufferAttribute(p, i).normalize();
-        v.multiplyScalar(f(v));
-        p.setXYZ(i, v.x, v.y, v.z);
-      }
-      g.computeVertexNormals();
-    }
-    return { odprta: zdruzi([zg, sp]), pokrov: pokr };
-  }
-  // Rob prereza: tri loki na meji odrezanega osmega dela.
-  function rob(f, debelina, seg) {
-    const loki = [
-      (t) => new THREE.Vector3(0, Math.cos(t * Math.PI / 2), Math.sin(t * Math.PI / 2)),
-      (t) => new THREE.Vector3(-Math.sin(t * Math.PI / 2), Math.cos(t * Math.PI / 2), 0),
-      (t) => new THREE.Vector3(-Math.cos(t * Math.PI / 2), 0, Math.sin(t * Math.PI / 2)),
-    ];
-    return zdruzi(loki.map((L) => {
-      const pts = [];
-      for (let i = 0; i <= seg; i++) { const d = L(i / seg).normalize(); pts.push(d.multiplyScalar(f(d) * 0.99)); }
-      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), seg, debelina, q(8), false);
-    }));
-  }
-  // Cev s spremenljivim polmerom rF(t) vzdolž krivulje; zaobljena konca.
-  function cev(krivulja, nSeg, rF, nRad, kape = true) {
-    const fr = krivulja.computeFrenetFrames(nSeg, false);
-    const pos = [], idx = [], P = new THREE.Vector3();
-    for (let i = 0; i <= nSeg; i++) {
-      krivulja.getPointAt(i / nSeg, P);
-      const r = rF(i / nSeg), N = fr.normals[i], B = fr.binormals[i];
-      for (let j = 0; j < nRad; j++) {
-        const a = (j / nRad) * Math.PI * 2, c = Math.cos(a) * r, s = Math.sin(a) * r;
-        pos.push(P.x + c * N.x + s * B.x, P.y + c * N.y + s * B.y, P.z + c * N.z + s * B.z);
-      }
-    }
-    for (let i = 0; i < nSeg; i++) for (let j = 0; j < nRad; j++) {
-      const a = i * nRad + j, b = i * nRad + ((j + 1) % nRad), c = a + nRad, d = b + nRad;
-      idx.push(a, b, c, b, d, c);
-    }
-    if (kape) {
-      for (const [i, sg] of [[0, -1], [nSeg, 1]]) {
-        krivulja.getPointAt(i / nSeg, P);
-        const T = fr.tangents[i], r = rF(i / nSeg), c = pos.length / 3;
-        pos.push(P.x + T.x * r * 0.6 * sg, P.y + T.y * r * 0.6 * sg, P.z + T.z * r * 0.6 * sg);
-        for (let j = 0; j < nRad; j++) {
-          const a = i * nRad + j, b = i * nRad + ((j + 1) % nRad);
-          if (sg < 0) idx.push(c, b, a); else idx.push(c, a, b);
-        }
-      }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    return g;
-  }
-  // Vrtenina okoli osi y iz profila [[y, r], …] (y narašča); odprta = brez četrtine x < 0, z > 0.
-  function vrtenina(prof, n, odprto = true) {
-    const pts = prof.map(([y, r]) => new THREE.Vector2(Math.max(r, 1e-4), y));
-    if (!odprto) return { cela: new THREE.LatheGeometry(pts, n, 0, Math.PI * 2) };
-    return {
-      odprta: new THREE.LatheGeometry(pts, Math.round(n * 0.75), 0, Math.PI * 1.5),
-      pokrov: new THREE.LatheGeometry(pts, Math.max(3, Math.round(n * 0.25)), Math.PI * 1.5, Math.PI * 0.5),
-    };
-  }
-  // Rob prereza vrtenine: cevki po profilu pri kotih 0 in 1,5π.
-  function robVrtenine(prof, debelina) {
-    return zdruzi([0, Math.PI * 1.5].map((f) => {
-      const pts = prof.map(([y, r]) => new THREE.Vector3(r * Math.sin(f), y, r * Math.cos(f)));
-      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, debelina, q(6), false);
-    }));
-  }
-  // Ploskvi prereza vrtenine (kota 0 in 1,5π) med polmeroma rNot(y) in rZun(y); uv.x teče od notranjega do zunanjega roba.
-  function ploskviPrereza(prof, rNot, nPrecno) {
-    const geos = [];
-    for (const f of [0, Math.PI * 1.5]) {
-      const pos = [], uv = [], idx = [];
-      prof.forEach(([y, r], i) => {
-        const r0 = Math.min(rNot(y), r);
-        for (let j = 0; j <= nPrecno; j++) {
-          const rr = r0 + (r - r0) * (j / nPrecno);
-          pos.push(rr * Math.sin(f), y, rr * Math.cos(f));
-          uv.push(j / nPrecno, i / (prof.length - 1));
-        }
-      });
-      const w = nPrecno + 1;
-      for (let i = 0; i < prof.length - 1; i++) for (let j = 0; j < nPrecno; j++) {
-        const a = i * w + j;
-        idx.push(a, a + w, a + 1, a + 1, a + w, a + w + 1);
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-      g.setIndex(idx);
-      g.computeVertexNormals();
-      geos.push(g);
-    }
-    return zdruzi(geos);
-  }
-  // Odstrani trikotnike, katerih težišče (v koordinatah skupine) izpolni pogoj.
-  function odrezi(g, pogoj, premik = new THREE.Vector3()) {
-    const p = g.attributes.position, ix = g.index.array, ost = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
-    for (let i = 0; i < ix.length; i += 3) {
-      a.fromBufferAttribute(p, ix[i]); b.fromBufferAttribute(p, ix[i + 1]); c.fromBufferAttribute(p, ix[i + 2]);
-      a.add(b).add(c).multiplyScalar(1 / 3).add(premik);
-      if (!pogoj(a)) ost.push(ix[i], ix[i + 1], ix[i + 2]);
-    }
-    g.setIndex(ost);
-    return g;
-  }
   // Tekstura iz funkcije f(u, v) → [r, g, b, a] (0 … 255).
   function tekstura(w, h, f, barvna = true) {
     const d = new Uint8Array(w * h * 4);
@@ -211,419 +94,452 @@ export function zgradi(THREE, ctx = {}) {
     odpad.push(t);
     return t;
   }
-  // valj med točkama a in b
-  function palica(a, b, r, n) {
-    const d = b.clone().sub(a), L = d.length();
-    const g = new THREE.CylinderGeometry(r, r, L, n, 1, true);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), d.normalize()));
-    g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
-    return g;
-  }
-  // 3/4 krog prereza na koncu izseka (brez četrtine y > 0, z > 0), normala ±x
-  function kapa(x, R, sg, nKot, nR) {
-    const pos = [], uv = [], idx = [];
-    for (let i = 0; i <= nR; i++) for (let j = 0; j <= nKot; j++) {
-      const r = (R * i) / nR, a = Math.PI / 2 + (j / nKot) * Math.PI * 1.5, y = r * Math.cos(a), z = r * Math.sin(a);
-      pos.push(x, y, z); uv.push(0.5 + y / (2 * R), 0.5 + z / (2 * R));
-    }
-    const w = nKot + 1;
-    for (let i = 0; i < nR; i++) for (let j = 0; j < nKot; j++) {
-      const a = i * w + j;
-      if (sg > 0) idx.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); else idx.push(a, a + w, a + 1, a + 1, a + w, a + w + 1);
+  const o = new THREE.Object3D(), cc = new THREE.Color();
+  const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const gladko = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const hex = (a) => { const c = new THREE.Color(a); return [c.r * 255, c.g * 255, c.b * 255]; };
+  const mesano = (a, b, t) => a + (b - a) * t;
+  function geom(pos, nor, idx, { uv, col } = {}) {
+    for (let i = 0; i < idx.length; i += 3) { // zavoj vsakega trikotnika se ravna po normali
+      const [a, b, c] = [idx[i] * 3, idx[i + 1] * 3, idx[i + 2] * 3], u = [0, 1, 2].map((k) => pos[b + k] - pos[a + k]), w = [0, 1, 2].map((k) => pos[c + k] - pos[a + k]);
+      const n = [0, 1, 2].map((k) => nor[a + k] + nor[b + k] + nor[c + k]);
+      if ((u[1] * w[2] - u[2] * w[1]) * n[0] + (u[2] * w[0] - u[0] * w[2]) * n[1] + (u[0] * w[1] - u[1] * w[0]) * n[2] < 0) { idx[i + 1] = c / 3; idx[i + 2] = b / 3; }
     }
     const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    if (uv) g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    if (col) g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
     g.setIndex(idx);
-    g.computeVertexNormals();
     return g;
   }
-  const o = new THREE.Object3D(), smer = new THREE.Vector3();
-  const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
-  const nakljucna = (s = 1) => v3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(s * 2);
 
   const SAR = 2.1 / 60; // dolžina sarkomere v enotah (1 enota = 60 µm)
-  const R = 0.165; // polmer celice (≈ 20 µm premera)
-  const Y0 = -0.2;
-  const telo = new THREE.Group(); // vse, kar utripa
-  group.add(telo);
-  const Yos = v3(0, 1, 0), Zos = v3(0, 0, 1);
-  const hex = (a) => { const c = new THREE.Color(a); return [c.r * 255, c.g * 255, c.b * 255]; };
+  const telo = new THREE.Group(), KOS = new THREE.Vector3(-0.02, -0.05, 0.06), MER = 0.94; // telo: vse, kar utripa; kos tkiva pomanjšamo in poravnamo na sredino
+  const kos = new THREE.Group(); kos.scale.setScalar(MER); kos.position.copy(KOS); kos.add(telo);
+  group.add(kos);
 
   // ---------- teksture ----------
   const pas = (v) => { // ena sarkomera, v od Z do Z
     const x = v * 2.1, dc = Math.abs(x - 1.05);
-    if (x < 0.06 || x > 2.04) return "z";
-    if (dc < 0.8) return dc < 0.035 ? "m" : dc < 0.05 ? "h" : "a";
+    if (x < 0.07 || x > 2.03) return "z";
+    if (dc < 0.8) return dc < 0.04 ? "m" : dc < 0.1 ? "h" : "a";
     return "i";
   };
   // barve, ki jih skupna paleta nima (pas A = miozin magenta, pas I = aktin mentol; enako kot pri skeletnem vlaknu)
-  const DISK = "#f1ecff", STIK = "#41e0e8", DEZ = "#6a2fd0", SOS = "#c25866", TC = "#f4f6ff";
-  const BP = { z: hex(0x2a1a6e), m: hex(0x6e1a48), h: hex(0xe872a8), a: hex(0xc2306e), i: hex(0xc9f4e2) };
+  const DISK = "#f1ecff", STIK = "#41e0e8", DEZ = "#6a2fd0", SOS = "#c25866", TC = "#f4f6ff", KAP = "#f2a3ab", ERI = "#c8202c", VEZ = "#e9d9c0";
+  const BP = { z: hex(0x2a1a6e), m: hex(0x6e1a48), h: hex(0xe872a8), a: hex(0xc2306e), i: hex(0xf4b9c4) };
   const mfTex = tekstura(4, 128, (u, v) => BP[pas(v)]);
-  const sosTex = tekstura(32, 64, (u, v) => {
-    const p = pas(v), k = p === "z" ? 0.72 : p === "a" || p === "m" ? 0.86 : 1, n = 0.94 + 0.06 * sum(u * 20, v * 2, 4);
-    return [194 * k * n, 88 * k * n, 102 * k * n]; // sosednje celice so enako rdeče kot srčna mišica
+  const progeTex = tekstura(32, 64, (u, v) => { // zunanjost celice: progavost rahlo proseva skozi sarkolemo
+    const k = { z: 0.7, a: 0.86, m: 0.9, h: 0.9, i: 1.04 }[pas(v)], n = 0.95 + 0.05 * sum(u * 20, v * 2, 4), b = Math.min(255, 238 * k * n);
+    return [b, b, b];
   });
-  // SR okoli miofibril: vzdolžne cevke, ob Z-liniji končne cisterne (diade s T-cevko); T-cevka na Z-liniji
+  // SR okoli miofibril: vzdolžne cevke, ob Z-liniji končne cisterne (diade s T-cevko)
   const srTex = tekstura(64, 128, (u, v) => {
     const d = Math.min(v, 1 - v);
     if (d < 0.035) return [0, 0, 0, 0];
-    if (d < 0.08) return [255, 255, 255, 255];
-    return Math.abs(Math.sin(u * Math.PI * 7)) > 0.74 || (Math.abs(v - 0.5) < 0.05 && hash(Math.floor(u * 28), 3, 1) > 0.4) ? [255, 255, 255, 255] : [0, 0, 0, 0];
+    if (d < 0.09) return [255, 255, 255, 255];
+    return Math.abs(Math.sin(u * Math.PI * 4 + 0.5 * Math.sin(v * 19))) > 0.8 || (Math.abs(v - 0.5) < 0.05 && hash(Math.floor(u * 14), 3, 1) > 0.4) ? [255, 255, 255, 255] : [0, 0, 0, 0];
   }, false);
-  const tTex = tekstura(4, 128, (u, v) => (Math.min(v, 1 - v) < 0.035 ? [255, 255, 255, 255] : [0, 0, 0, 0]), false);
-  for (const t of [srTex, tTex]) { t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; }
-  const pikeTex = tekstura(128, 128, (u, v) => {
-    const fu = (u * 26) % 1 - 0.5, fv = (v * 26 + (Math.floor(u * 26) % 2) * 0.5) % 1 - 0.5;
-    if (fu * fu + fv * fv < 0.1) return hex(0xc2306e);
-    const gu = (u * 26 + 0.5) % 1 - 0.5, gv = (v * 26 + 0.5 + (Math.floor(u * 26 + 0.5) % 2) * 0.5) % 1 - 0.5;
-    if (gu * gu + gv * gv < 0.02 && hash(Math.floor(u * 26 + 0.5), Math.floor(v * 26), 2) > 0.35) return hex(0xe29424);
+  srTex.minFilter = THREE.LinearFilter; srTex.generateMipmaps = false;
+  const pikeTex = tekstura(128, 128, (u, v) => { // prečni prerez: miofibrile in med njimi mitohondriji
+    const fu = (u * 13) % 1 - 0.5, fv = (v * 13 + (Math.floor(u * 13) % 2) * 0.5) % 1 - 0.5;
+    if (fu * fu + fv * fv < 0.12) return hex(0xc2306e);
+    const gu = (u * 13 + 0.5) % 1 - 0.5, gv = (v * 13 + 0.5 + (Math.floor(u * 13 + 0.5) % 2) * 0.5) % 1 - 0.5;
+    if (gu * gu + gv * gv < 0.03) return hex(0xe29424);
     return hex(0x3d3180);
   });
 
-  // ---------- interkalarni disk: stopničasta meja ----------
-  const stopnica = (s) => 0.022 * Math.tanh(5 * Math.sin((Math.PI * s) / 0.075));
-  function disk(C, n) { const e1 = n.clone().cross(Zos).normalize(); if (e1.lengthSq() < 0.5) e1.set(0, 1, 0); return { C, n: n.clone(), e1, e2: n.clone().cross(e1).normalize() }; }
-  function zamakniKonec(g, dk, pogoj) { // premakne oglišča na koncu valja na stopničasto ploskev diska
-    const p = g.attributes.position, v = v3(0, 0, 0);
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i);
-      if (!pogoj(v)) continue;
-      const d = v.clone().sub(dk.C), ax = d.dot(dk.n);
-      v.addScaledVector(dk.n, -ax + stopnica(d.dot(dk.e1)));
-      p.setXYZ(i, v.x, v.y, v.z);
+  // ---------- potek celic: dva pramena, v deblu skupaj, nato vsak v svojo vejo ----------
+  // t = dolžina vzdolž osi (v deblu t = x), zato so Z-linije vseh miofibril poravnane.
+  const X0 = -0.98, RD = 0.2, RV = 0.142, ROB = 0.017; // začetek kosa, polmera debla in vej, pas pod membrano brez miofibril
+  const TOC = [
+    [[X0, -0.1], [-0.6, -0.1], [-0.2, -0.1], [0.04, -0.104], [0.24, -0.135], [0.5, -0.19], [0.76, -0.225], [1.02, -0.24]],
+    [[X0, 0.1], [-0.6, 0.1], [-0.2, 0.1], [0.04, 0.106], [0.22, 0.16], [0.39, 0.29], [0.53, 0.47], [0.66, 0.68]],
+  ];
+  const PR = TOC.map((T) => {
+    const k = new THREE.CatmullRomCurve3(T.map(([x, y]) => v3(x, y, 0)), false, "centripetal"), n = 72;
+    k.arcLengthDivisions = 400;
+    const L = k.getLength(), P = [], N = [];
+    for (let i = 0; i <= n; i++) { const p = k.getPointAt(i / n), t = k.getTangentAt(i / n); P.push(p); N.push(v3(-t.y, t.x, 0).normalize()); }
+    return { L, P, N, n, t1: X0 + L };
+  });
+  const os = (k, t, out, nor) => { const a = PR[k], u = Math.min(a.n - 1e-6, Math.max(0, ((t - X0) / a.L) * a.n)), i = Math.floor(u), f = u - i; out.copy(a.P[i]).lerp(a.P[i + 1], f); if (nor) nor.copy(a.N[i]).lerp(a.N[i + 1], f).normalize(); return out; };
+  const polmer = (t) => mesano(RD / 2, RV, gladko(-0.02, 0.3, t));
+  // najbližja točka na osi pramena k: [razdalja v ravnini, t]
+  function blizu(k, x, y) {
+    const a = PR[k].P; let m = 1e9, tm = 0;
+    for (let i = 0; i < a.length - 1; i++) {
+      const p = a[i], r = a[i + 1], ux = r.x - p.x, uy = r.y - p.y, f = Math.min(1, Math.max(0, ((x - p.x) * ux + (y - p.y) * uy) / (ux * ux + uy * uy))), d = (x - p.x - ux * f) ** 2 + (y - p.y - uy * f) ** 2;
+      if (d < m) { m = d; tm = i + f; }
     }
-    g.computeVertexNormals();
+    return [Math.sqrt(m), X0 + (tm / PR[k].n) * PR[k].L];
   }
-  // organska neravnost površine: premik v smeri stran od osi (enak za vse celice, zato se na diskih ujemajo)
-  const izboklina = (p) => R * (0.045 * fbm(p.x * 5 + 11, p.y * 5, p.z * 5) + 0.06 * sum(p.x * 1.7, p.y * 1.7 + 3, p.z * 1.7));
-  function nagubaj(g, a, u, merilo = 1) {
-    const p = g.attributes.position, v = v3(0, 0, 0), r = v3(0, 0, 0);
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i);
-      r.copy(v).sub(a); r.addScaledVector(u, -r.dot(u));
-      const rl = r.length();
-      if (rl < 1e-6) continue;
-      v.addScaledVector(r, (izboklina(a.clone().addScaledVector(u, v.clone().sub(a).dot(u)).addScaledVector(r, R / rl)) * merilo) / R);
-      p.setXYZ(i, v.x, v.y, v.z);
+  const X_VEJ = -0.1; // od tu naprej štejeta veji
+  function fMreza(x, y, z) { // vse prerezane celice skupaj
+    const neravno = 0.008 * fbm(x * 5 + 11, y * 5, 0) + 0.007 * sum(x * 2.1, y * 2.1 + 3, 0), dx = Math.max(0, x - 0.02);
+    let f = Math.hypot(y, z, dx) - RD;
+    if (x > -0.42) for (let k = 0; k < 2; k++) { const [d, t] = blizu(k, x, y); f = zlij(f, Math.hypot(d, z) - polmer(t) * mesano(0.18, 1, gladko(-0.38, 0.06, t)), 0.07); }
+    return f + neravno;
+  }
+
+  // ---------- interkalarni diski: stopničasta meja (stopnica = dve sarkomeri) ----------
+  const KOR = 0.074, stopnica = (s) => SAR * Math.tanh(6 * Math.sin((Math.PI * s) / KOR));
+  const diskNa = (k, t) => { const C = v3(0, 0, 0), e1 = v3(0, 0, 0); os(k, t, C, e1); if (t < -0.2) C.y = 0; return { k, t, C, e1, n: v3(e1.y, -e1.x, 0) }; };
+  const dkA = diskNa(0, -0.63), dkB = diskNa(0, 0.665), dkD = diskNa(1, 0.61), DISKI = [dkA, dkB, dkD];
+  const stran = (dk, x, y) => { const a = x - dk.C.x, b = y - dk.C.y; return a * dk.n.x + b * dk.n.y - stopnica(a * dk.e1.x + b * dk.e1.y); };
+  const veja = (x, y) => (blizu(0, x, y)[0] < blizu(1, x, y)[0] ? dkB : dkD);
+  const KON = [v3(0, 0, 0), v3(0, 0, 0)], KN = [v3(0, 0, 0), v3(0, 0, 0)];
+  for (const k of [0, 1]) os(k, PR[k].t1 - 0.03, KON[k], KN[k]);
+  const zaKoncem = (k, x, y) => (x - KON[k].x) * KN[k].y - (y - KON[k].y) * KN[k].x;
+  // celice: srednja, leva soseda, soseda v spodnji in v zgornji veji
+  const fSred = (x, y, z) => Math.max(fMreza(x, y, z), x < 0 ? -stran(dkA, x, y) : stran(veja(x, y), x, y));
+  const fLeva = (x, y, z) => Math.max(fMreza(x, y, z), stran(dkA, x, y), X0 + 0.02 - x);
+  const fVeja = (dk) => (x, y, z) => Math.max(fMreza(x, y, z), veja(x, y) === dk ? -stran(dk, x, y) : 0.2, zaKoncem(dk.k, x, y));
+  const CEL = [
+    { f: fSred, M: [-0.74, 0.8, -0.44, 0.66, 0.27] },
+    { f: fLeva, M: [-1.06, -0.52, -0.29, 0.29, 0.27] },
+    { f: fVeja(dkB), M: [0.5, 1.1, -0.48, 0.02, 0.22] },
+    { f: fVeja(dkD), M: [0.26, 0.92, 0.26, 0.82, 0.22] },
+  ];
+  const H3 = hi ? 0.02 : 0.037, H2 = hi ? 0.0105 : 0.021;
+  // uv površine: v = dolžina v sarkomerah, u = obseg
+  function uvPovrsine(g, tNa) { const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const [t, a] = tNa(p.getX(i), p.getY(i), p.getZ(i)); u.setXY(i, a * 2, t / SAR); } return g; }
+  const tMreze = (x, y, z) => { if (x < X_VEJ) return [x, Math.atan2(z, y) / Math.PI]; const a = blizu(0, x, y), b = blizu(1, x, y), m = a[0] < b[0] ? a : b; return [m[1], Math.atan2(z, m[0]) / Math.PI]; };
+  for (const c of CEL) { const g = lupinaPolja(c.f, c.M, H3); c.zadaj = uvPovrsine(g.zadaj, tMreze); c.spredaj = uvPovrsine(g.spredaj, tMreze); c.O = obris(c.f, c.M, H2); }
+
+  // ---------- sarkolema ----------
+  const slMat = mat("#c8404e", { map: progeTex, roughness: 0.48 }), sosMat = mat("#d08a90", { map: progeTex, roughness: 0.48 });
+  const memZadaj = new THREE.Mesh(CEL[0].zadaj, slMat), memPokrov = new THREE.Mesh(CEL[0].spredaj, slMat);
+  const sosZadaj = new THREE.Mesh(zdruzi(CEL.slice(1).map((c) => c.zadaj)), sosMat), sosPokrov = new THREE.Mesh(zdruzi(CEL.slice(1).map((c) => c.spredaj)), sosMat);
+  // plasti na ploskvi reza: [globina od, do, barva]; dvosloj: temni glavi, svetla sredica
+  const D_MEM = 0.0085;
+  function plasti(c, pasovi, z) {
+    const pos = [], nor = [], col = [], idx = [];
+    for (const [d0, d1, barva] of pasovi) {
+      const A = naGlobino(c.f, c.O, d0), B = naGlobino(c.f, c.O, d1), off = pos.length / 3;
+      cc.set(barva);
+      A.forEach((a, i) => { for (const t of [a, B[i]]) { pos.push(t.x, t.y, z); nor.push(0, 0, 1); col.push(cc.r, cc.g, cc.b); } });
+      for (let i = 0; i < A.length - 1; i++) { const a = off + i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
     }
-    g.computeVertexNormals();
-    return g;
+    return geom(pos, nor, idx, { col });
   }
-  // valjast odsek celice od a do b (os y vrtenine → smer a→b); vrne geometrije v koordinatah skupine
-  function odsek(a, b, r0, r1, { rez = null, dA = null, dB = null, nKot = 48 } = {}) {
-    const smerAB = b.clone().sub(a), L = smerAB.length(), u = smerAB.clone().normalize();
-    const prof = (y0, y1) => {
-      const p = [];
-      const n = Math.max(2, Math.ceil((y1 - y0) / 0.025));
-      for (let i = 0; i <= n; i++) {
-        let y = y0 + ((y1 - y0) * i) / n;
-        if (i === 1 && dA && y0 === 0) y = Math.max(y, 0.05);
-        if (i === n - 1 && dB && y1 === L) y = Math.min(y, L - 0.05);
-        const t = y / L;
-        p.push([y, (r0 + (r1 - r0) * t) * (1 + 0.03 * sum(y * 7 + a.x * 3, a.y * 5, 1))]);
-      }
-      return p;
-    };
-    const kv = new THREE.Quaternion().setFromUnitVectors(Yos, u);
-    const vSvet = (g) => { g.applyQuaternion(kv); g.translate(a.x, a.y, a.z); return g; };
-    const uvPoY = (g) => { // uv.y = dolžina v sarkomerah
-      const p = g.attributes.position, t = g.attributes.uv;
-      for (let i = 0; i < p.count; i++) t.setY(i, p.getY(i) / SAR);
-      return g;
-    };
-    const konci = (g) => {
-      if (dA) zamakniKonec(g, dA, (v) => Math.abs(v.clone().sub(a).dot(u)) < 1e-4);
-      if (dB) zamakniKonec(g, dB, (v) => Math.abs(v.clone().sub(a).dot(u) - L) < 1e-4);
-      return nagubaj(g, a, u);
-    };
-    const out = { L, u, kv };
-    if (rez) {
-      const pr = prof(0, rez), pc = prof(rez, L);
-      const v1 = vrtenina(pr, q(nKot)), v2 = vrtenina(pc, q(nKot), false);
-      out.odprta = konci(vSvet(uvPoY(v1.odprta)));
-      out.pokrov = konci(vSvet(uvPoY(v1.pokrov)));
-      out.cela = konci(vSvet(uvPoY(v2.cela)));
-      out.notranja = konci(vSvet(vrtenina(pr.map(([y, r]) => [y, r * 0.972]), q(nKot)).odprta));
-      out.rob = nagubaj(vSvet(prerezVrtenine(pr, (y, r) => r * 0.972, [[0, 0.08, 0xc8d2ff], [0.08, 0.32, 0x6a4fd0], [0.32, 0.68, 0xe6e0ff], [0.68, 0.92, 0x6a4fd0], [0.92, 1, 0x4a33a8]])), a, u);
-      out.prof = pr;
-    } else out.cela = konci(vSvet(uvPoY(vrtenina(prof(0, L), q(nKot), false).cela)));
+  const DVO = [[0, 0.0028, 0x7a4fd6], [0.0028, 0.0058, 0xefeaff], [0.0058, D_MEM, 0x7a4fd6]];
+  const rezMat = mat(0xffffff, { vertexColors: true, roughness: 0.5, clearcoat: 0.4, side: THREE.DoubleSide }); rezMat.userData.rez = true;
+  const zdruziB = (geos) => { const col = []; geos.forEach((g) => col.push(...g.attributes.color.array)); const g = zdruzi(geos); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); return g; };
+  const memRob = new THREE.Mesh(plasti(CEL[0], DVO, 0.0012), rezMat);
+  const sosRob = new THREE.Mesh(zdruziB(CEL.slice(1).map((c) => plasti(c, DVO, 0.0012))), rezMat);
+  telo.add(memZadaj, memPokrov, sosZadaj, sosPokrov, memRob, sosRob);
+
+  // ---------- jedri v sredini debla ----------
+  const jedra = [[-0.43, 0.098], [-0.17, 0.09], [-0.86, 0.085]], RJ = 0.047; // x, polovica dolžine; tretje je v levi sosedi
+  const vJ = (x, y, z, m = 0) => jedra.some(([cx, h]) => ((x - cx) / (h + m)) ** 2 + (y / (RJ + m)) ** 2 + (z / (RJ + m)) ** 2 < 1);
+  const ELIPSA = (h, r, n) => { const T = []; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2, k = 1 + 0.03 * sum(Math.cos(a) * 2 + h * 40, Math.sin(a) * 2, 1); T.push([Math.cos(a) * h * k, Math.sin(a) * r * k]); } return T; };
+  const jGeo = [], jIn = [], jRob = [], jPok = [], jcGeo = [], krG = [];
+  for (const [cx, h] of jedra) {
+    const lup = (k, a0, notri) => { const g = new THREE.SphereGeometry(1, q(40), q(22), a0, Math.PI).scale(h * k, RJ * k, RJ * k); if (notri) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const a = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = a; } const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); } return g.translate(cx, 0, 0); };
+    jGeo.push(lup(1, Math.PI, false)); jPok.push(lup(1, 0, false)); jIn.push(lup(0.93, Math.PI, true));
+    const Z = ELIPSA(h, RJ, q(80)), pos = [], nor = [], col = [], idx = [];
+    for (const [k0, k1, b] of [[1.02, 0.985, 0x6b2fd0], [0.985, 0.955, 0xe2d4ff], [0.955, 0.915, 0x6b2fd0]]) {
+      const off = pos.length / 3; cc.set(b);
+      Z.forEach(([x, y]) => { for (const k of [k0, k1]) { pos.push(cx + x * k, y * k, 0.0025); nor.push(0, 0, 1); col.push(cc.r, cc.g, cc.b); } });
+      for (let i = 0; i < Z.length - 1; i++) { const a = off + i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    }
+    jRob.push(geom(pos, nor, idx, { col }));
+    jcGeo.push(new THREE.SphereGeometry(0.013, q(14), q(10)).translate(cx + 0.02, 0.006, -0.012));
+    for (let i = 0; i < 6; i++) { // kromatin: zvite niti ob ovojnici
+      const pts = []; let a = rnd() * 6.28, b = -0.2 - rnd() * 1.1;
+      for (let j = 0; j < 7; j++) { a += (rnd() - 0.35) * 1.1; b = Math.min(-0.15, Math.max(-1.4, b + (rnd() - 0.5) * 0.7)); const r = 0.62 + rnd() * 0.2; pts.push(v3(cx + Math.cos(a) * Math.cos(b) * h * r, Math.sin(a) * Math.cos(b) * RJ * r, Math.sin(b) * RJ * r)); }
+      krG.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), q(24), 0.0026, q(6), false));
+    }
+  }
+  const jMat = mat(Bc.jedro, { roughness: 0.3 });
+  const jedroM = new THREE.Mesh(zdruzi(jGeo), jMat), jedroPok = new THREE.Mesh(zdruzi(jPok), jMat), jedroRob = new THREE.Mesh(zdruziB(jRob), rezMat);
+  const nukM = new THREE.Mesh(zdruzi(jIn), mat(0xa565f0, { roughness: 0.6, clearcoat: 0.3 }));
+  const nitM = new THREE.Mesh(zdruzi([...jcGeo, ...krG]), mat(0x5a1fb4, { roughness: 0.45, clearcoat: 0.5 }));
+  jedroPok.visible = false;
+  telo.add(jedroM, jedroPok, jedroRob, nukM, nitM);
+
+  // ---------- sarkoplazma: ploskev reza ----------
+  const spG = CEL.map((c, i) => {
+    const s = new THREE.Shape(naGlobino(c.f, c.O, D_MEM - 0.0005).map((p) => new THREE.Vector2(p.x, p.y)));
+    if (i < 2) for (const [cx, h] of i ? jedra.slice(2) : jedra.slice(0, 2)) s.holes.push(new THREE.Path(ELIPSA(h, RJ, q(80)).slice(0, -1).map(([x, y]) => new THREE.Vector2(cx + x * 0.99, y * 0.99))));
+    return new THREE.ShapeGeometry(s).translate(0, 0, 0.0006);
+  });
+  const prerez = new THREE.Mesh(zdruzi(spG), mat(0x4a3a9c, { roughness: 0.85, clearcoat: 0.04, sheen: 0.35, sheenColor: new THREE.Color(0x8d7ee0) }));
+  telo.add(prerez);
+
+  // ---------- miofibrile: gosto druga ob drugi, ob jedrih se razmaknejo, v razvejitvi gredo v obe veji ----------
+  // sled(k, s, t): točka pramena k na prečni legi s ∈ (−1, 1); nor = prečna smer
+  const _n = v3(0, 0, 0);
+  function sled(k, s, t, out, nor) {
+    os(k, t, out, _n);
+    out.addScaledVector(_n, s * (polmer(t) - ROB * mesano(0.5, 1, gladko(-0.02, 0.3, t))) + (k ? -1 : 1) * ROB * 0.5 * (1 - gladko(-0.02, 0.3, t)));
+    for (const [cx, h] of jedra) { // odmik okoli jedra in ob njegovih polih
+      const u = Math.abs(t - cx) / (h * 1.55); if (u >= 1) continue;
+      const r = (RJ + 0.009) * Math.pow(1 - u * u, 1.2), W = RD - ROB, y = Math.min(W, Math.abs(out.y)), r2 = Math.min(r, W * 0.6);
+      out.y = Math.sign(out.y || 1) * (r2 + (y * (W - r2)) / W);
+    }
+    if (nor) nor.copy(_n);
     return out;
   }
-
-  // ---------- postavitev ----------
-  const A = v3(-0.6, Y0, 0), B = v3(0.5, Y0, 0), P = v3(0.15, Y0, 0);
-  const smerVeje = v3(0.6, 0.8, 0).normalize();
-  const Dv = P.clone().addScaledVector(smerVeje, 0.58);
-  const X = v3(1, 0, 0);
-  const dkA = disk(A, X), dkB = disk(B, X), dkD = disk(Dv, smerVeje);
-  const REZ = 0.68; // dolžina okna od diska A
-  const glavna = odsek(A, B, R, R * 0.97, { rez: REZ, dA: dkA, dB: dkB, nKot: 64 });
-  const veja = odsek(P.clone().addScaledVector(smerVeje, 0.05), Dv, R * 0.88, R * 0.8, { dB: dkD, nKot: 40 });
-  const n1 = odsek(v3(-0.93, Y0, 0), A, R * 0.92, R, { dB: dkA, nKot: 40 });
-  const n2 = odsek(B, v3(0.9, Y0, 0), R * 0.97, R * 0.93, { dA: dkB, nKot: 40 });
-  const n3 = odsek(Dv, Dv.clone().addScaledVector(smerVeje, 0.27), R * 0.8, R * 0.85, { dA: dkD, nKot: 40 });
-
-  const slMat = mat("#b8424f", { side: THREE.DoubleSide, roughness: 0.5 });
-  const memOdprta = new THREE.Mesh(glavna.odprta, slMat);
-  const memCela = new THREE.Mesh(zdruzi([glavna.cela, veja.cela]), slMat);
-  const memPokrov = new THREE.Mesh(glavna.pokrov, slMat);
-  memPokrov.visible = false;
-  const memRob = new THREE.Mesh(glavna.rob, mat(0xffffff, { vertexColors: true, roughness: 0.5, clearcoat: 0.4, side: THREE.DoubleSide }));
-  // lok roba na koncu okna in četrtinska ploskev prereza
-  const lok = [];
-  for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI / 2; lok.push(v3(A.x + REZ, Y0 + Math.sin(a) * R * 0.99, Math.cos(a) * R * 0.99)); }
-  const lokRob = new THREE.Mesh(nagubaj(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lok), 24, 0.005, q(6), false), v3(0, Y0, 0), X), memRob.material);
-  const cetrt = (() => {
-    const pos = [], uv = [], idx = [], nk = q(48), nr = 8;
-    for (let i = 0; i <= nr; i++) for (let j = 0; j <= nk; j++) {
-      const r = (R * 0.975 * i) / nr, a = (j / nk) * Math.PI * 2, y = Math.sin(a) * r, z = Math.cos(a) * r;
-      pos.push(A.x + REZ, Y0 + y, z); uv.push(0.5 + y / (2 * R), 0.5 + z / (2 * R));
+  const NL = 5, LEGE = []; // pet miofibril na pramen, med njimi vrste mitohondrijev
+  for (let k = 0; k < 2; k++) for (let i = 0; i < NL; i++) LEGE.push([k, -1 + (2 * i + 1) / NL]);
+  const _p = v3(0, 0, 0), _a = v3(0, 0, 0), _b = v3(0, 0, 0);
+  const odDiska = (k, s, t) => { sled(k, s, t, _p); return Math.min(...DISKI.map((d) => (d === dkA || d.k === k ? Math.abs(stran(d, _p.x, _p.y)) : 9))); };
+  // odseki t brez diskov
+  function odseki(k, s, rob) {
+    const t0 = X0 + 0.022, t1 = PR[k].t1 - 0.032, d = SAR / 8, out = []; let z = null;
+    for (let t = t0; t <= t1 + d / 2; t += d) { const ok = odDiska(k, s, t) > rob; if (ok && z === null) z = t; if ((!ok || t + d > t1 + d / 2) && z !== null) { if (t - z > d * 3) out.push([z, t - (ok ? 0 : d)]); z = null; } }
+    return out;
+  }
+  // vzdolžni trak z izbočenim prerezom; sirina(t) = polovica širine, vis = izboklina iz ploskve reza
+  function vlakno(k, s, ta, tb, sirina, vis, nA, dz = 0) {
+    const n = Math.max(2, Math.ceil((tb - ta) / (hi ? 0.021 : 0.05))), pos = [], nor = [], uv = [], idx = [], N = v3(0, 0, 0);
+    for (let i = 0; i <= n; i++) {
+      const t = mesano(ta, tb, i / n), e = 0.004;
+      sled(k, s, t - e, _a); sled(k, s, t + e, _b); sled(k, s, t, _p);
+      N.set(-(_b.y - _a.y), _b.x - _a.x, 0).normalize();
+      const w = sirina(t);
+      for (let j = 0; j <= nA; j++) { const a = (j / nA) * Math.PI, c = Math.cos(a), h = Math.sin(a); pos.push(_p.x + N.x * w * c, _p.y + N.y * w * c, dz + vis * h); _a.set(N.x * c * vis, N.y * c * vis, h * w).normalize(); nor.push(_a.x, _a.y, _a.z); uv.push(j / nA, t / SAR); }
     }
-    const w = nk + 1;
-    for (let i = 0; i < nr; i++) for (let j = 0; j < nk; j++) { const a = i * w + j; idx.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    g.setIndex(idx); g.computeVertexNormals();
-    return nagubaj(g, v3(0, Y0, 0), X);
-  })();
-  const spMat = mat(0x3d3180, { roughness: 0.62, clearcoat: 0.25, sheen: 0.35, sheenColor: new THREE.Color(0x8d7ee0), side: THREE.BackSide });
-  const spIn = new THREE.Mesh(glavna.notranja, spMat);
-  const spCela = new THREE.Mesh(memCela.geometry, spMat); // notranja stena zaprtega dela celice in veje (zadnje ploskve)
-  const prerez = new THREE.Mesh(cetrt, mat(0xffffff, { map: pikeTex, roughness: 0.7, clearcoat: 0.15, side: THREE.DoubleSide }));
-  telo.add(memOdprta, memCela, memPokrov, memRob, lokRob, spIn, spCela, prerez);
-  // beljakovine v sarkolemi
-  const nadS = (t) => ({ p: t.p.addScaledVector(t.n, 0.0015), n: t.n });
-  const beljS = V.beljakovine([...V.posej(memOdprta, hi ? 320 : 90), ...V.posej(memCela, hi ? 560 : 150)].map(nadS), Bc.beljakovine, 0.0042, { visina: 1.5 });
-  telo.add(beljS);
-
-  // sosednje celice (prerezani zunanji konci)
-  const sosMat = mat(0xffffff, { map: sosTex, roughness: 0.42, clearcoat: 0.7, sheen: 0.4 });
-  const konecSos = (o1, dir, r) => {
-    const g = new THREE.CircleGeometry(r, q(32));
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Zos, dir));
-    g.translate(o1.x, o1.y, o1.z);
-    return g;
-  };
-  const sosedje = new THREE.Mesh(zdruzi([n1.cela, n2.cela, n3.cela]), sosMat);
-  const sosKonci = new THREE.Mesh(zdruzi([
-    konecSos(v3(-0.93, Y0, 0), v3(-1, 0, 0), R * 0.92), konecSos(v3(0.9, Y0, 0), X, R * 0.93),
-    konecSos(Dv.clone().addScaledVector(smerVeje, 0.27), smerVeje, R * 0.85),
-  ]), mat(0xffffff, { map: pikeTex, roughness: 0.7, clearcoat: 0.15 }));
-  telo.add(sosedje, sosKonci);
-
-  // interkalarni diski: stopničasta plošča, rob okoli celice; na disku A presledkovni stiki in dezmosomi
-  const dMat = mat(DISK, { roughness: 0.3, clearcoat: 0.9, side: THREE.DoubleSide });
-  const diskGeo = [];
-  for (const [dk, r] of [[dkA, R * 1.005], [dkB, R * 0.975], [dkD, R * 0.81]]) {
-    const n = q(40), g = new THREE.PlaneGeometry(2 * r, 2 * r, n, n), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const s = p.getX(i), t = p.getY(i);
-      const w = dk.C.clone().addScaledVector(dk.e1, s).addScaledVector(dk.e2, t).addScaledVector(dk.n, stopnica(s));
-      p.setXYZ(i, w.x, w.y, w.z);
-    }
-    g.computeVertexNormals();
-    odrezi(g, (c) => c.clone().sub(dk.C).projectOnPlane(dk.n).length() > r * 0.99);
-    diskGeo.push(nagubaj(g, dk.C, dk.n));
-    const pts = [];
-    for (let i = 0; i <= 200; i++) { const a = (i / 200) * Math.PI * 2, s = Math.cos(a) * r * 1.035, t = Math.sin(a) * r * 1.035; pts.push(dk.C.clone().addScaledVector(dk.e1, s).addScaledVector(dk.e2, t).addScaledVector(dk.n, stopnica(s))); }
-    diskGeo.push(nagubaj(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 200, 0.006, q(5), true), dk.C, dk.n));
+    for (let i = 0; i < n; i++) for (let j = 0; j < nA; j++) { const a = i * (nA + 1) + j, b = a + nA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    return geom(pos, nor, idx, { uv });
   }
-  const diski = new THREE.Mesh(zdruzi(diskGeo), dMat);
-  const stiki = [], dezm = [];
-  for (let k = -3; k <= 3; k++) for (let j = -6; j <= 6; j++) {
-    const t = j * 0.026, sStik = k * 0.075, sDez = (k + 0.5) * 0.075;
-    if (Math.hypot(sStik, t) < R * 0.9) stiki.push(dkA.C.clone().addScaledVector(dkA.e1, sStik).addScaledVector(dkA.e2, t));
-    if (Math.hypot(sDez, t) < R * 0.9 && j % 2 === 0) dezm.push(dkA.C.clone().addScaledVector(dkA.e1, sDez).addScaledVector(dkA.e2, t).addScaledVector(dkA.n, stopnica(sDez)));
-  }
-  const stikM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0055, q(8), q(6)), mat(STIK, { roughness: 0.25, clearcoat: 1, emissive: new THREE.Color(STIK).multiplyScalar(0.25) }), stiki.length);
-  stiki.forEach((p, i) => { o.position.copy(p); o.rotation.set(0, 0, 0); o.scale.set(1.6, 1, 1); o.updateMatrix(); stikM.setMatrixAt(i, o.matrix); });
-  const dezG = new THREE.CylinderGeometry(0.009, 0.009, 0.026, q(8)).rotateZ(Math.PI / 2);
-  const dezM = new THREE.InstancedMesh(dezG, mat(DEZ, { roughness: 0.35, clearcoat: 0.8 }), dezm.length);
-  dezm.forEach((p, i) => { o.position.copy(p); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); dezM.setMatrixAt(i, o.matrix); });
-  telo.add(diski, stikM, dezM);
+  const razmak = (t) => ((2 * (polmer(t) - ROB)) / NL); // razdalja med osmi miofibril
+  const stisk = (t) => { let k = 1; for (const [cx, h] of jedra) { const u = Math.abs(t - cx) / (h * 1.55); if (u < 1) k = Math.min(k, 1 - 0.33 * Math.pow(1 - u * u, 1.2)); } return k; };
+  const sirF = (t) => razmak(t) * 0.33 * stisk(t);
+  const mfG = [], srG = [];
+  for (const [k, s] of LEGE) for (const [a, b] of odseki(k, s, 0.0085)) mfG.push(vlakno(k, s, a, b, sirF, 0.0095, hi ? 6 : 3));
+  const mfM = new THREE.Mesh(zdruzi(mfG), mat(0xffffff, { map: mfTex, roughness: 0.45, clearcoat: 0.5, sheen: 0.3 }));
+  // sarkoplazemski retikulum: prikazan le okoli nekaj miofibril, da so druge vidne
+  const SRL = [[1, LEGE[8][1], -0.585, 0.02], [0, LEGE[1][1], -0.3, 0.33], [1, LEGE[6][1], 0.2, 0.52]];
+  for (const [k, s, a, b] of SRL) srG.push(vlakno(k, s, Math.ceil(a / SAR) * SAR, Math.floor(b / SAR) * SAR, (t) => sirF(t) * 1.2, 0.0128, hi ? 8 : 5));
+  const srM = new THREE.Mesh(zdruzi(srG), mat(Bc.ger, { alphaMap: srTex, alphaTest: 0.5, roughness: 0.35, clearcoat: 0.7, side: THREE.DoubleSide }));
+  telo.add(mfM, srM);
 
-  // ---------- notranjost okna: miofibrile, mitohondriji, jedri ----------
-  const vRezu = (y, z) => y > 0.002 && z > 0.002;
-  const RF = 0.0125, SPF = 0.038;
-  const mfPos = [];
-  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
-    const y = i * SPF + (j % 2) * SPF * 0.5 + (rnd() - 0.5) * 0.006, z = j * SPF * 0.92 + (rnd() - 0.5) * 0.006;
-    if (Math.hypot(y, z) > R * 0.76 || vRezu(y, z)) continue;
-    mfPos.push([y, z]);
+  // ---------- T-cevke: ob vsaki Z-liniji od sarkoleme navznoter ----------
+  const tcG = [], tUst = [];
+  for (const [k, smer] of [[0, -1], [1, 1], [0, 1], [1, -1]]) for (let i = Math.ceil((X0 + 0.04) / SAR); i * SAR < PR[k].t1 - 0.05; i++) {
+    const t = i * SAR, notranja = (k ? -1 : 1) === smer;
+    if (notranja && t < 0.3) continue; // v deblu ima vsak pramen le en zunanji rob
+    if (odDiska(k, smer * 0.9, t) < 0.03 || odDiska(k, smer * 0.3, t) < 0.03) continue;
+    const gl = notranja ? 0.5 : 1.1 + 0.5 * hash(i, k, 4), pts = [];
+    sled(k, smer, t, _p, _n); naPloskev(fMreza, _p.addScaledVector(_n, smer * 0.01), -0.001, true, 4); pts.push(_p.clone().setZ(0.006)); tUst.push(_p.clone());
+    for (let j = 0; j <= 3; j++) pts.push(sled(k, smer * (0.97 - (gl * j) / 3), t, v3(0, 0, 0)).setZ(0.0112));
+    tcG.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), hi ? 9 : 4, 0.0017, hi ? 5 : 3, false));
   }
-  const jedra = [[-0.33, 0.085], [-0.13, 0.08]]; // x, polovica dolžine
-  const vJedru = (x, y, z, rob = 0) => jedra.some(([cx, h]) => Math.abs(x - cx) < h + rob + 0.03 && Math.hypot(y, z) < 0.042 + rob);
-  const LF = REZ + 0.025;
-  const mfGeo = new THREE.CylinderGeometry(RF, RF, LF, q(10), 1, true).rotateZ(-Math.PI / 2).translate(A.x + 0.025 + LF / 2, 0, 0);
-  { const t = mfGeo.attributes.uv; for (let i = 0; i < t.count; i++) t.setY(i, t.getY(i) * (LF / SAR)); }
-  const mfOsn = mfPos.filter(([y, z]) => Math.hypot(y, z) > 0.055);
-  // ob jedrih se miofibrile umaknejo (jedri ležita v svetlem pasu sredi celice)
-  const mfM = new THREE.InstancedMesh(mfGeo, mat(0xffffff, { map: mfTex, roughness: 0.45, clearcoat: 0.5, sheen: 0.3 }), mfOsn.length);
-  const cc = new THREE.Color();
-  mfOsn.forEach(([y, z], i) => {
-    o.position.set(0, Y0 + y, z); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); mfM.setMatrixAt(i, o.matrix);
-    // globlje ležeče miofibrile temnejše (namesto senčenja), rahle razlike med njimi
-    const k = (0.62 + 0.38 * Math.min(1, Math.hypot(y, z) / (R * 0.7))) * (0.9 + 0.2 * hash(y * 71, z * 53, 3));
-    mfM.setColorAt(i, cc.setRGB(k, k, k));
-  });
-  telo.add(mfM);
-  // mitohondriji v vrstah med miofibrilami (≈ tretjina prostornine) in ob polih jeder
+  const tCev = new THREE.Mesh(zdruzi(tcG), mat(TC, { roughness: 0.3, clearcoat: 0.7 }));
+  telo.add(tCev);
+
+  // ---------- mitohondriji: v vrstah med miofibrilami in ob polih jeder ----------
   const mitKos = [];
-  const blizuPloskve = (y, z) => (Math.abs(z) < 0.03 && y > -0.02) || (Math.abs(y) < 0.03 && z > -0.02) || (y < 0.02 && z < 0.02 && y > -0.06 && z > -0.06);
-  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
-    const y = (i + 0.5) * SPF * 0.98, z = (j + 0.5) * SPF * 0.92;
-    if (Math.hypot(y, z) > R * 0.74 || vRezu(y, z) || !blizuPloskve(y, z)) continue;
-    for (let x = A.x + 0.03; x < A.x + REZ + 0.02; x += SAR * 1.02) {
-      if (vJedru(x, y, z, 0.01)) continue;
-      mitKos.push([x + (rnd() - 0.5) * 0.004, Y0 + y, z, 1]);
+  for (let k = 0; k < 2; k++) for (let i = 0; i <= NL; i++) {
+    const s = -1 + (2 * i) / NL, rob = i === 0 || i === NL;
+    for (let j = Math.ceil((X0 + 0.04) / SAR); (j + 1) * SAR < PR[k].t1 - 0.04; j++) {
+      const t = (j + 0.5) * SAR;
+      if ((k ? i === 0 : i === NL) && t < 0.08) { if (k) continue; } // sredinska vrsta debla šteje enkrat
+      const ss = k === 0 && i === NL && t < 0.08 ? 1 : s * (rob ? 0.985 : 1);
+      if (odDiska(k, ss, t) < 0.021) continue;
+      sled(k, ss, t - 0.006, _a); sled(k, ss, t + 0.006, _b); sled(k, ss, t, _p);
+      if (vJ(_p.x, _p.y, 0, 0.012) || fMreza(_p.x, _p.y, 0) > -0.015) continue;
+      const sir = Math.min(1.25, (razmak(t) * stisk(t)) / 0.0365);
+      mitKos.push({ p: v3(_p.x, _p.y, 0.001), a: Math.atan2(_b.y - _a.y, _b.x - _a.x) + (hash(j, i, k) - 0.5) * 0.16, l: 0.92 + 0.3 * hash(j, i, k + 5), w: sir * (0.88 + 0.22 * hash(j, k, i)) });
     }
   }
-  for (const [cx, h] of jedra) for (const sg of [-1, 1]) for (let k = 0; k < 7; k++) {
-    const a = rnd() * Math.PI * 1.5 + Math.PI / 2, rr = 0.02 + rnd() * 0.025;
-    const x = cx + sg * (h + 0.02 + rnd() * 0.03);
-    if (jedra.some(([c2, h2]) => Math.abs(x - c2) < h2 + 0.01)) continue;
-    mitKos.push([x, Y0 + Math.cos(a) * rr, Math.sin(a) * rr, 0.8]);
+  for (const [cx, h] of jedra) for (const sg of [-1, 1]) for (let n = 0; n < 9; n++) { // sarkoplazma ob polih jedra
+    const x = cx + sg * (h + 0.012 + rnd() * h * 0.42), u = Math.abs(x - cx) / (h * 1.55), ym = (RJ + 0.009) * Math.pow(Math.max(0, 1 - u * u), 1.2) - 0.008, y = (rnd() * 2 - 1) * ym;
+    if (ym < 0.006 || x < X0 + 0.04 || vJ(x, y, 0, 0.012) || mitKos.some((m) => Math.hypot((m.p.x - x) * 0.6, m.p.y - y) < 0.0135)) continue;
+    mitKos.push({ p: v3(x, y, 0.001), a: (rnd() - 0.5) * 0.9, l: 0.7 + rnd() * 0.3, w: 0.95 });
   }
-  const mitM = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.0095, 0.016, 2, q(8)), mat(Bc.mitohondrij, { roughness: 0.36 }), mitKos.length);
-  mitKos.forEach(([x, y, z, s], i) => {
-    o.position.set(x, y, z); o.rotation.set(rnd() * 0.3, 0, Math.PI / 2); o.scale.set(s, 1, s); o.updateMatrix(); mitM.setMatrixAt(i, o.matrix);
-    const k = 0.84 + 0.26 * hash(x * 41, y * 37, z * 29); mitM.setColorAt(i, cc.setRGB(k, k * 0.96, k * 0.92));
+  const mitM = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.0082, 0.0135, hi ? 3 : 1, hi ? 10 : 5), mat(Bc.mitohondrij, { roughness: 0.36 }), mitKos.length);
+  mitKos.forEach((m, i) => {
+    o.position.copy(m.p); o.rotation.set(0, 0, m.a - Math.PI / 2); o.scale.set(m.w, m.l, 1.1); o.updateMatrix(); mitM.setMatrixAt(i, o.matrix);
+    const k = 0.84 + 0.26 * hash(m.p.x * 41, m.p.y * 37, 2); mitM.setColorAt(i, cc.setRGB(k, k * 0.96, k * 0.92));
   });
   telo.add(mitM);
-  // jedri: podolgovati, v sredini celice (prerezani kot celica)
-  const jGeo = [], jIn = [], jPok = [];
-  for (const [cx, h] of jedra) {
-    const pr = [];
-    for (let i = 0; i <= 30; i++) { const t = -1 + (2 * i) / 30; pr.push([cx + t * h, 0.04 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(t), 2.2))) + 0.0005]); }
-    const v = vrtenina(pr, q(36));
-    const k = (g) => g.rotateZ(-Math.PI / 2).translate(0, Y0, 0);
-    // vrtenina okoli y z osjo x: y → x zahteva zamenjavo; vrtenino zgradimo ob osi y, nato zavrtimo
-    jGeo.push(k(v.odprta)); jPok.push(k(v.pokrov));
-    jIn.push(k(vrtenina(pr.map(([y, r]) => [y, r * 0.93]), q(36)).odprta));
-  }
-  // vrtenina je bila zgrajena ob y z vrednostmi cx ± h, po zasuku ležita jedri ob osi x
-  const jMat = mat(Bc.jedro, { roughness: 0.3 });
-  const jedroM = new THREE.Mesh(zdruzi(jGeo), jMat), jedroPok = new THREE.Mesh(zdruzi(jPok), jMat);
-  jedroPok.visible = false;
-  const nukM = new THREE.Mesh(zdruzi(jIn), mat(0xa565f0, { roughness: 0.6, clearcoat: 0.3, side: THREE.BackSide }));
-  telo.add(jedroM, jedroPok, nukM);
 
-  // miofibrile tudi v zaprtem delu celice in v veji (vidne skozi stekleno sarkolemo)
-  const mfVal = (L) => { const g = new THREE.CylinderGeometry(RF, RF, L, q(10), 1, true), t = g.attributes.uv; for (let i = 0; i < t.count; i++) t.setY(i, t.getY(i) * (L / SAR)); return g; };
-  const mfVse = [];
-  for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
-    const y = i * SPF + (j % 2) * SPF * 0.5, z = j * SPF * 0.92;
-    if (Math.hypot(y, z) < R * 0.76) mfVse.push([y, z]);
-  }
-  const x0Z = A.x + REZ + 0.03, LZ = B.x - 0.035 - x0Z;
-  const mfZap = new THREE.InstancedMesh(mfVal(LZ).rotateZ(-Math.PI / 2), mfM.material, mfVse.length);
-  mfVse.forEach(([y, z], i) => { o.position.set(x0Z + LZ / 2, Y0 + y, z); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); mfZap.setMatrixAt(i, o.matrix); });
-  const vZ = P.clone().addScaledVector(smerVeje, 0.2), vK = Dv.clone().addScaledVector(smerVeje, -0.035), LV = vK.distanceTo(vZ), e1V = Zos.clone(), e2V = smerVeje.clone().cross(e1V);
-  const mfVej = mfVse.filter(([y, z]) => Math.hypot(y, z) < R * 0.6);
-  const mfV = new THREE.InstancedMesh(mfVal(LV), mfM.material, mfVej.length);
-  mfVej.forEach(([y, z], i) => { o.position.copy(vZ).lerp(vK, 0.5).addScaledVector(e2V, y).addScaledVector(e1V, z); o.quaternion.setFromUnitVectors(Yos, smerVeje); o.scale.setScalar(1); o.updateMatrix(); mfV.setMatrixAt(i, o.matrix); });
-  telo.add(mfZap, mfV);
-  // sarkoplazemski retikulum in T-cevke okoli miofibril ob ploskvah prereza
-  const mfRob = mfOsn.filter(([y, z]) => blizuPloskve(y, z) && Math.hypot(y, z) > 0.06);
-  const ovoj = (r) => { const g = new THREE.CylinderGeometry(r, r, LF, q(14), 1, true).rotateZ(-Math.PI / 2).translate(A.x + 0.025 + LF / 2, 0, 0), t = g.attributes.uv; for (let i = 0; i < t.count; i++) t.setY(i, t.getY(i) * (LF / SAR)); return g; };
-  const srM = new THREE.InstancedMesh(ovoj(RF * 1.14), mat(Bc.ger, { alphaMap: srTex, alphaTest: 0.5, roughness: 0.35, clearcoat: 0.7, side: THREE.DoubleSide }), mfRob.length);
-  const tM = new THREE.InstancedMesh(ovoj(RF * 1.24), mat(TC, { alphaMap: tTex, alphaTest: 0.5, roughness: 0.3, clearcoat: 0.7, side: THREE.DoubleSide }), mfRob.length);
-  mfRob.forEach(([y, z], i) => { o.position.set(0, Y0 + y, z); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); srM.setMatrixAt(i, o.matrix); tM.setMatrixAt(i, o.matrix); });
-  // T-cevke na ploskvah prereza: od sarkoleme navznoter ob vsaki Z-liniji
-  const tcG = [];
-  for (let x = A.x + 0.025 + SAR; x < A.x + REZ; x += SAR) {
-    tcG.push(palica(v3(x, Y0 + R * 0.95, 0.002), v3(x, Y0 + 0.03, 0.002), 0.0022, q(5)));
-    tcG.push(palica(v3(x, Y0 + 0.002, R * 0.95), v3(x, Y0 + 0.002, 0.03), 0.0022, q(5)));
-  }
-  const tCev = new THREE.Mesh(zdruzi(tcG), tM.material);
-  telo.add(srM, tM, tCev);
-  // glikogen: zrnca med miofibrilami v oknu
+  // ---------- glikogen: zrnca v sarkoplazmi med miofibrilami ----------
   const glT = [];
-  for (let t = 0; glT.length < (hi ? 1800 : 600) && t < 30000; t++) {
-    const y = (rnd() - 0.5) * 2 * R * 0.8, z = (rnd() - 0.5) * 2 * R * 0.8, x = A.x + 0.03 + rnd() * (REZ - 0.01);
-    if (Math.hypot(y, z) > R * 0.8 || vRezu(y + 0.004, z + 0.004) || vJedru(x, y, z) || mfOsn.some(([a, b]) => Math.hypot(a - y, b - z) < RF * 1.25)) continue;
-    glT.push(v3(x, Y0 + y, z));
+  for (let n = 0; glT.length < (hi ? 1500 : 450) && n < 20000; n++) {
+    const k = rnd() < 0.5 ? 0 : 1, t = X0 + 0.03 + rnd() * (PR[k].L - 0.07), i = Math.floor(rnd() * (NL + 1)), s = -1 + (2 * i) / NL + (rnd() - 0.5) * 0.12;
+    sled(k, s, t, _p);
+    if (fMreza(_p.x, _p.y, 0) > -0.011 || vJ(_p.x, _p.y, 0, 0.004) || odDiska(k, s, t) < 0.012) continue;
+    glT.push(v3(_p.x, _p.y, 0.0035 + rnd() * 0.003));
   }
-  const glikogen = V.pike(glT, Bc.glikogen, 0.0055, 0.35, { lovi: true });
+  const glikogen = V.pike(glT, Bc.glikogen, 0.0045, 0.35, { lovi: true });
   telo.add(glikogen);
 
+  // ---------- interkalarni disk na ploskvi reza in obroč na površini ----------
+  const diskG = [], stiki = [], dezm = [];
+  for (const dk of DISKI) {
+    const na = (s, z = 0) => v3(dk.C.x, dk.C.y, z).addScaledVector(dk.e1, s).addScaledVector(dk.n, stopnica(s));
+    const meja = (sg) => { let a = 0, b = 0.26; for (let i = 0; i < 22; i++) { const m = (a + b) / 2, p = na(m * sg); if (fMreza(p.x, p.y, 0) < 0) a = m; else b = m; } return a * sg; };
+    const s0 = meja(-1), s1 = meja(1), nS = hi ? 150 : 64, pts = [];
+    for (let i = 0; i <= nS; i++) pts.push(na(mesano(s0, s1, i / nS), 0.0035));
+    // stopnice so strme: točke enakomerno po dolžini, da ima trak povsod enako debelino
+    const kr = new THREE.CatmullRomCurve3(pts), T = kr.getSpacedPoints(nS);
+    const trak = (w, vis, z) => {
+      const pos = [], nor = [], idx = [], nA = hi ? 6 : 3;
+      T.forEach((p, i) => { _a.subVectors(T[Math.min(nS, i + 1)], T[Math.max(0, i - 1)]).normalize(); const nx = -_a.y, ny = _a.x; for (let j = 0; j <= nA; j++) { const a = (j / nA) * Math.PI, c = Math.cos(a), h = Math.sin(a); pos.push(p.x + nx * w * c, p.y + ny * w * c, z + vis * h); _b.set(nx * c * vis, ny * c * vis, h * w).normalize(); nor.push(_b.x, _b.y, _b.z); } });
+      for (let i = 0; i < nS; i++) for (let j = 0; j < nA; j++) { const a = i * (nA + 1) + j, b = a + nA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+      return geom(pos, nor, idx, { uv: new Array((pos.length / 3) * 2).fill(0) });
+    };
+    diskG.push(trak(0.0062, 0.0115, 0));
+    // obroč okoli celice: iz ravnine reza v globino in naprej na sprednjo stran
+    const ob = [], nO = hi ? 170 : 72;
+    for (let i = 0; i < nO; i++) { const a = (i / nO) * Math.PI * 2, c = Math.cos(a), h = Math.sin(a); let l = 0, m = 0.28; for (let j = 0; j < 18; j++) { const r = (l + m) / 2, p = na(c * r); if (fMreza(p.x, p.y, h * r) < 0) l = r; else m = r; } ob.push(na(c * l, h * l)); }
+    dk.obroc = ob;
+    // presledkovni stiki na vzdolžnih, dezmosomi na prečnih delih stopnic
+    for (let j = -4; j <= 4; j++) {
+      const sS = j * KOR, sD = (j + 0.5) * KOR;
+      if (sS > s0 + 0.012 && sS < s1 - 0.012) for (const f of [-0.62, 0, 0.62]) stiki.push({ p: na(sS, 0.0118).addScaledVector(dk.n, SAR * f), a: Math.atan2(dk.n.y, dk.n.x) });
+      for (const f of [-0.42, 0.42]) { const x = sD + f * KOR * 0.62; if (x > s0 + 0.01 && x < s1 - 0.01) dezm.push({ p: na(x, 0.0075), a: Math.atan2(dk.n.y, dk.n.x) }); }
+    }
+  }
+  const obrG = (od, doK) => DISKI.map((dk) => { const n = dk.obroc.length, T = []; for (let i = od * n; i <= doK * n; i++) T.push(dk.obroc[((i % n) + n) % n]); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T), T.length * 2, 0.0065, q(6), false); });
+  const dMat = mat(DISK, { roughness: 0.3, clearcoat: 0.9 });
+  const diski = new THREE.Mesh(zdruzi(diskG), dMat), obroci = new THREE.Mesh(zdruzi(obrG(0.5, 1)), dMat), obrociPok = new THREE.Mesh(zdruzi(obrG(0, 0.5)), dMat);
+  const primerki = (g, m, sez) => { const im = new THREE.InstancedMesh(g, m, sez.length); sez.forEach((x, i) => { o.position.copy(x.p); o.rotation.set(0, 0, x.a); o.scale.setScalar(1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); return im; };
+  const stikM = primerki(new THREE.CapsuleGeometry(0.0036, 0.011, 2, q(8)).rotateZ(Math.PI / 2), mat(STIK, { roughness: 0.25, clearcoat: 1, emissive: new THREE.Color(STIK).multiplyScalar(0.25) }), stiki);
+  const dezM = primerki(new THREE.CylinderGeometry(0.0046, 0.0046, 0.017, q(12)).rotateZ(Math.PI / 2), mat(DEZ, { roughness: 0.35, clearcoat: 0.8 }), dezm);
+  telo.add(diski, obroci, obrociPok, stikM, dezM);
+
+  // ---------- celi sosednji celici nad in pod prerezano vrsto ----------
+  const CELE = [
+    { T: [[-0.93, 0.46], [-0.6, 0.475], [-0.3, 0.485], [-0.02, 0.53], [0.16, 0.66], [0.28, 0.88]], R: 0.165, d: [0.56] },
+    { T: [[-0.84, -0.475], [-0.5, -0.485], [-0.1, -0.505], [0.3, -0.565], [0.62, -0.64]], R: 0.172, d: [0.33] },
+  ];
+  const celG = [], celKap = [];
+  for (const c of CELE) {
+    const kr = new THREE.CatmullRomCurve3(c.T.map(([x, y]) => v3(x, y, 0))), L = kr.getLength(), nS = hi ? 60 : 26, nR = hi ? 36 : 18, pos = [], nor = [], uv = [], idx = [], P = [], N = [];
+    c.kr = kr; c.L = L;
+    const na = (u, a, out) => { kr.getPointAt(Math.min(1, Math.max(0, u)), _a); const t = kr.getTangentAt(Math.min(1, Math.max(0, u)), _b), r = c.R * (1 + 0.05 * fbm(u * 6 + c.R * 90, Math.cos(a) * 1.4, Math.sin(a) * 1.4)); return out.set(_a.x - t.y * Math.cos(a) * r, _a.y + t.x * Math.cos(a) * r, Math.sin(a) * r); };
+    c.na = na;
+    for (let i = 0; i <= nS; i++) for (let j = 0; j <= nR; j++) {
+      const u = i / nS, a = (j / nR) * Math.PI * 2, p = na(u, a, v3(0, 0, 0)), d1 = na(u + 0.004, a, v3(0, 0, 0)).sub(na(u - 0.004, a, v3(0, 0, 0))), d2 = na(u, a + 0.02, v3(0, 0, 0)).sub(na(u, a - 0.02, v3(0, 0, 0)));
+      const n = d2.cross(d1).normalize(); if (n.dot(v3(0, 0, 0).subVectors(p, kr.getPointAt(u))) < 0) n.negate();
+      pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); uv.push((j / nR) * 4, (u * L) / SAR);
+    }
+    for (let i = 0; i < nS; i++) for (let j = 0; j < nR; j++) { const a = i * (nR + 1) + j, b = a + nR + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    celG.push(geom(pos, nor, idx, { uv }));
+    for (const u of [0, 1]) { // prečno prerezana konca
+      const po = [], no = [], u2 = [], ix = [], t = kr.getTangentAt(u).multiplyScalar(u ? 1 : -1), s = kr.getPointAt(u);
+      po.push(s.x, s.y, 0); no.push(t.x, t.y, 0); u2.push(0.5, 0.5);
+      for (let j = 0; j <= nR; j++) { const a = (j / nR) * Math.PI * 2, p = na(u, a, v3(0, 0, 0)); po.push(p.x, p.y, p.z); no.push(t.x, t.y, 0); u2.push(0.5 + Math.cos(a) * 0.5, 0.5 + Math.sin(a) * 0.5); if (j) { ix.push(0, j, j + 1); } }
+      celKap.push(geom(po, no, ix, { uv: u2 }));
+    }
+    for (const u of c.d) { const T = [], t = kr.getTangentAt(u); for (let j = 0; j < 120; j++) { const a = (j / 120) * Math.PI * 2, du = stopnica(Math.cos(a) * c.R) / L; T.push(na(u + du, a, v3(0, 0, 0))); } void t; diskG.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T, true), hi ? 170 : 80, 0.0065, q(6), true)); }
+  }
+  const obrociCelih = new THREE.Mesh(zdruzi(diskG.slice(DISKI.length)), dMat);
+  const celeM = new THREE.Mesh(zdruzi(celG), sosMat);
+  // prečna konca prerezanih sosed (polkrog za ploskvijo reza, spredaj pokrov)
+  const polKap = (sp) => [[v3(X0 + 0.019, 0, 0), v3(-1, 0, 0), RD], [KON[0], v3(KN[0].y, -KN[0].x, 0), RV], [KON[1], v3(KN[1].y, -KN[1].x, 0), RV]].map(([c, n, r]) => {
+    const e = v3(-n.y, n.x, 0), nk = q(28), pos = [c.x + n.x * 0.001, c.y + n.y * 0.001, 0], nor = [n.x, n.y, 0], uv = [0.5, 0.5], idx = [];
+    for (let j = 0; j <= nk; j++) { const a = (j / nk) * Math.PI * (sp ? 1 : -1), k = Math.cos(a), h = Math.sin(a); let l = 0, m = r * 1.4; for (let i = 0; i < 16; i++) { const x = (l + m) / 2; if (fMreza(c.x + e.x * k * x - n.x * 0.004, c.y + e.y * k * x - n.y * 0.004, h * x) < 0) l = x; else m = x; } pos.push(c.x + e.x * k * l + n.x * 0.001, c.y + e.y * k * l + n.y * 0.001, h * l); nor.push(n.x, n.y, 0); uv.push(0.5 + k * 0.5, 0.5 + h * 0.5); if (j) { idx.push(0, j, j + 1); } }
+    return geom(pos, nor, idx, { uv });
+  });
+  const kapMat = mat(0xffffff, { map: pikeTex, roughness: 0.7, clearcoat: 0.15, side: THREE.DoubleSide });
+  const sosKonci = new THREE.Mesh(zdruzi([...celKap, ...polKap(false)]), kapMat), kapPokrov = new THREE.Mesh(zdruzi(polKap(true)), kapMat);
+  telo.add(obrociCelih, celeM, sosKonci, kapPokrov);
+
+  // ---------- kapilari med celicami, prerezani po dolžini, z rdečimi krvničkami drugo za drugo ----------
+  const KAPS = [
+    { T: [[-0.95, 0.258], [-0.6, 0.26], [-0.25, 0.262], [0.02, 0.29], [0.2, 0.42], [0.36, 0.62], [0.46, 0.84]], R: 0.048 },
+    { T: [[-0.95, -0.262], [-0.55, -0.262], [-0.15, -0.27], [0.15, -0.325], [0.45, -0.405], [0.75, -0.45], [0.92, -0.47]], R: 0.052 },
+  ];
+  const kapZ = [], kapN = [], kapR = [], kapS = [], endJ = [], eri = [];
+  KAPS.forEach((c, m) => {
+    const kr = new THREE.CatmullRomCurve3(c.T.map(([x, y]) => v3(x, y, 0))), L = kr.getLength(), n = hi ? 70 : 30, nA = hi ? 12 : 7;
+    const pol = (u) => c.R * (1 + 0.07 * sum(u * 9 + m * 7, 1, 2));
+    const zleb = (kf, a0, a1, noter) => { const pos = [], nor = [], idx = []; for (let i = 0; i <= n; i++) { const u = i / n, p = kr.getPointAt(u), t = kr.getTangentAt(u), r = pol(u) * kf; for (let j = 0; j <= nA; j++) { const a = mesano(a0, a1, j / nA), k = Math.cos(a), h = Math.sin(a), g = noter ? -1 : 1; pos.push(p.x - t.y * k * r, p.y + t.x * k * r, h * r); nor.push(-t.y * k * g, t.x * k * g, h * g); } } for (let i = 0; i < n; i++) for (let j = 0; j < nA; j++) { const a = i * (nA + 1) + j, b = a + nA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); } return geom(pos, nor, idx, { uv: new Array((pos.length / 3) * 2).fill(0) }); };
+    kapZ.push(zleb(1, Math.PI, Math.PI * 2, false)); kapN.push(zleb(0.86, Math.PI, Math.PI * 2, true)); kapS.push(zleb(1, 0, Math.PI, false));
+    for (const sg of [-1, 1]) { const pos = [], nor = [], idx = []; for (let i = 0; i <= n; i++) { const u = i / n, p = kr.getPointAt(u), t = kr.getTangentAt(u), r = pol(u); for (const k of [1, 0.86]) { pos.push(p.x - t.y * sg * r * k, p.y + t.x * sg * r * k, 0.0008); nor.push(0, 0, 1); } } for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } kapR.push(geom(pos, nor, idx, { uv: new Array((pos.length / 3) * 2).fill(0) })); }
+    for (const [u, sg] of m ? [[0.2, -1], [0.58, 1], [0.87, -1]] : [[0.12, 1], [0.44, -1], [0.79, 1]]) { const p = kr.getPointAt(u), t = kr.getTangentAt(u); endJ.push({ p: v3(p.x - t.y * sg * c.R * 0.86, p.y + t.x * sg * c.R * 0.86, 0), a: Math.atan2(t.y, t.x) }); }
+    for (let d = 0.05; d < L - 0.05; d += 0.082 + 0.05 * rnd()) { const p = kr.getPointAt(d / L), t = kr.getTangentAt(d / L); eri.push({ p: v3(p.x, p.y, -0.004), a: Math.atan2(t.y, t.x) + (rnd() - 0.5) * 0.5, r: Math.min(0.056, c.R * 0.8) }); }
+  });
+  const kapZid = new THREE.Mesh(zdruzi(kapZ), mat(KAP, { roughness: 0.45, clearcoat: 0.6 })), kapNot = new THREE.Mesh(zdruzi(kapN), mat(0xb8505c, { roughness: 0.5, clearcoat: 0.5 }));
+  const kapRob = new THREE.Mesh(zdruzi(kapR), mat(0xffd3d6, { roughness: 0.5 })), kapPok = new THREE.Mesh(zdruzi(kapS), kapZid.material);
+  const endM = primerki(new THREE.SphereGeometry(1, q(18), q(12)).scale(0.05, 0.0125, 0.03), mat(Bc.jedro, { roughness: 0.35 }), endJ);
+  // eritrocit: vbokla ploščica, v kapilari rahlo upognjena
+  const eG = new THREE.LatheGeometry([[0, -0.32], [0.3, -0.36], [0.6, -0.52], [0.84, -0.5], [0.97, -0.28], [1, 0], [0.97, 0.28], [0.84, 0.5], [0.6, 0.52], [0.3, 0.36], [0, 0.32]].map(([r, y]) => new THREE.Vector2(Math.max(1e-4, r), y * 0.62)), hi ? 28 : 12);
+  { const p = eG.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + 0.32 * p.getX(i) * p.getX(i)); eG.computeVertexNormals(); }
+  const eriM = new THREE.InstancedMesh(eG, mat(ERI, { roughness: 0.3, clearcoat: 0.8 }), eri.length);
+  eri.forEach((e, i) => { o.position.copy(e.p); o.rotation.set(0, 0, e.a - Math.PI / 2); o.scale.setScalar(e.r * 0.92); o.updateMatrix(); eriM.setMatrixAt(i, o.matrix); });
+  telo.add(kapZid, kapNot, kapRob, kapPok, endM, eriM);
+
+  // ---------- endomizij: tanka kolagenska vlakna med celicami in kapilarama ----------
+  const vez = [];
+  for (let i = 0; i < (hi ? 120 : 40); i++) {
+    const c = CELE[i % 2], u = 0.03 + rnd() * 0.9, a0 = (i % 2 ? 1 : -1) > 0 ? 0 : Math.PI, a = a0 + (rnd() - 0.5) * 2.2, pts = [];
+    const du = (0.05 + rnd() * 0.12) * (rnd() < 0.5 ? -1 : 1), da = (rnd() - 0.5) * 1.6;
+    for (let j = 0; j < 5; j++) { const p = c.na(Math.min(1, Math.max(0, u + (du * j) / 4)), a + (da * j) / 4, v3(0, 0, 0)), s = c.kr.getPointAt(Math.min(1, Math.max(0, u + (du * j) / 4))); p.sub(s).multiplyScalar(1.02 + 0.03 * rnd()).add(s); pts.push(p); }
+    vez.push(new THREE.CatmullRomCurve3(pts));
+  }
+  const vezM = V.vlakna(vez, () => 0.0012 + rnd() * 0.0014, VEZ, { seg: hi ? 14 : 6, rad: hi ? 4 : 3, sij: 0.12 });
+  telo.add(vezM);
+
+  // beljakovine v sarkolemi
+  const nadS = (t) => ({ p: t.p.addScaledVector(t.n, 0.001), n: t.n });
+  const beljS = V.beljakovine(V.posej(memZadaj, hi ? 420 : 90, (p) => p.z < -0.02).map(nadS), Bc.beljakovine, 0.0042, { visina: 1.4 });
+  telo.add(beljS);
+
   // ---------- deli ----------
-  del("sarkolema", "Sarkolema", "Celična membrana srčne mišične celice (v prerezu dvosloj, debelina povečana); skozi njo vstopajo kalcijevi ioni, ki sprožijo vsak utrip.", "#b8424f", [memOdprta, memCela, memPokrov, memRob, lokRob, beljS], [0.25, Y0 - 0.02, R * 1.02]);
-  del("sarkoplazma", "Sarkoplazma", "Citoplazma celice z glikogenom in mioglobinom; v prerezu se vidijo konci miofibril in mitohondriji.", "#5b4bb0", [spIn, spCela, prerez], [A.x + REZ + 0.002, Y0 + 0.06, 0.08]);
-  del("jedro", "Jedro", "Eno ali dve jedri ležita v sredini celice (pri skeletni mišici so ob robu); celice srca se po rojstvu skoraj ne delijo več.", Bc.jedro, [jedroM, jedroPok], [jedra[0][0], Y0 + 0.03, 0.03]);
-  del("nukleoplazma", "Nukleoplazma", "Notranjost jedra z dednim zapisom (DNK).", "#a565f0", [nukM], [jedra[1][0], Y0 + 0.015, 0.012]);
-  del("miofibrile", "Miofibrile", "Niti iz zaporedja sarkomer s temnimi in svetlimi pasovi; zato je celica prečno progasta kot skeletna mišica.", "#c2306e", [mfM, mfZap, mfV], [A.x + 0.4, Y0 + 0.1, 0.006]);
-  del("sarkoplazemski-retikulum", "Sarkoplazemski retikulum", "Mreža cevk okoli miofibril, ki hrani kalcijeve ione; ob vsakem utripu jih sprosti in sproži krčenje, nato jih načrpa nazaj.", Bc.ger, [srM], [A.x + 0.3, Y0 + (mfRob[0] ? mfRob[0][0] : 0.05), (mfRob[0] ? mfRob[0][1] : 0) + RF * 1.2]);
-  del("t-cevke", "T-cevke (prečne cevke)", "Vdolbine sarkoleme ob Z-linijah, ki električni signal hitro prenesejo v notranjost celice do sarkoplazemskega retikuluma.", TC, [tM, tCev], [A.x + 0.025 + SAR * 8, Y0 + R * 0.6, 0.004]);
-  del("glikogen", "Glikogen", "Zrnca shranjenega sladkorja med miofibrilami; srce ga porabi, ko mu za trenutek zmanjka kisika ali glukoze iz krvi.", Bc.glikogen, [glikogen], (glT.find((p) => Math.abs(p.z) < 0.01 && p.y > Y0 + 0.05) || glT[0]).toArray());
-  del("mitohondriji", "Mitohondriji", "Zavzemajo okoli tretjino celice, ker srce dela vse življenje brez počitka in potrebuje veliko ATP.", Bc.mitohondrij, [mitM], (mitKos.find((m) => m[2] > -0.005 && m[2] < 0.01 && m[1] > Y0 + 0.08 && m[0] > A.x + 0.45) || mitKos[0]).slice(0, 3));
-  del("presledkovni-stiki", "Presledkovni stiki", "Kanalčki v interkalarnem disku, skozi katere ioni neposredno prehajajo v sosednjo celico; zato se električni signal takoj razširi naprej.", STIK, [stikM], stiki[Math.floor(stiki.length * 0.6)].toArray());
-  del("dezmosomi", "Dezmosomi", "Gumbasti stiki v interkalarnem disku, ki sosednji celici trdno spnejo, da se pri močnem krčenju ne razmakneta.", DEZ, [dezM], dezm[Math.floor(dezm.length * 0.6)].toArray());
-  del("interkalarni-disk", "Interkalarni disk", "Stopničasta meja med sosednjima celicama; v njej so dezmosomi in presledkovni stiki, ki celice povežejo v mrežo, ki se krči kot celota.", DISK, [diski], dkA.C.clone().addScaledVector(dkA.e1, 0.07).addScaledVector(dkA.e2, 0.07).addScaledVector(dkA.n, stopnica(0.07) + 0.004).toArray());
-  del("sosednje-celice", "Sosednje celice", "Srčne mišične celice so razvejane in povezane v mrežo; ko se vzburi ena, se signal razširi na vse.", SOS, [sosedje, sosKonci], Dv.clone().addScaledVector(smerVeje, 0.15).add(v3(0, 0, R * 0.86)).toArray());
+  const ob = (k, s, t, z = 0.01) => { sled(k, s, t, _p); return [_p.x, _p.y, z]; };
+  del("sarkolema", "Sarkolema", "Celična membrana srčne mišične celice (v prerezu dvosloj, debelina povečana); skozi njo vstopajo kalcijevi ioni, ki sprožijo vsak utrip.", "#b8424f", [memZadaj, memPokrov, memRob, beljS], naPloskev(fMreza, v3(-0.3, -0.2, 0), -0.004, true, 4).setZ(0.0012).toArray());
+  del("sarkoplazma", "Sarkoplazma", "Citoplazma celice z glikogenom in mioglobinom; zapolnjuje prostor med miofibrilami in ob polih jeder.", "#5b4bb0", [prerez], [jedra[1][0] + jedra[1][1] + 0.014, 0, 0.001]);
+  del("jedro", "Jedro", "Eno ali dve jedri ležita v sredini celice (pri skeletni mišici so ob robu); celice srca se po rojstvu skoraj ne delijo več.", Bc.jedro, [jedroM, jedroPok, jedroRob], [jedra[0][0], RJ * 0.97, 0.0025]);
+  del("nukleoplazma", "Nukleoplazma", "Notranjost jedra z dednim zapisom (DNK).", "#a565f0", [nukM, nitM], [jedra[1][0] - 0.03, 0, -0.04]);
+  del("miofibrile", "Miofibrile", "Niti iz zaporedja sarkomer s temnimi in svetlimi pasovi; zato je celica prečno progasta kot skeletna mišica.", "#c2306e", [mfM], ob(0, LEGE[2][1], 0.44));
+  del("sarkoplazemski-retikulum", "Sarkoplazemski retikulum", "Mreža cevk okoli miofibril, ki hrani kalcijeve ione; ob vsakem utripu jih sprosti in sproži krčenje, nato jih načrpa nazaj. Narisan je le okoli nekaj miofibril.", Bc.ger, [srM], ob(1, LEGE[8][1], -0.3, 0.0128));
+  del("t-cevke", "T-cevke (prečne cevke)", "Vdolbine sarkoleme ob Z-linijah, ki električni signal hitro prenesejo v notranjost celice do sarkoplazemskega retikuluma.", TC, [tCev], ob(0, -0.7, -8 * SAR, 0.0135));
+  del("glikogen", "Glikogen", "Zrnca shranjenega sladkorja med miofibrilami; srce ga porabi, ko mu za trenutek zmanjka kisika ali glukoze iz krvi.", Bc.glikogen, [glikogen], glT[0].toArray());
+  del("mitohondriji", "Mitohondriji", "Zavzemajo okoli tretjino celice, ker srce dela vse življenje brez počitka in potrebuje veliko ATP.", Bc.mitohondrij, [mitM], mitKos.reduce((a, b) => (b.p.distanceTo(v3(0.2, -0.08, 0)) < a.p.distanceTo(v3(0.2, -0.08, 0)) ? b : a)).p.clone().setZ(0.01).toArray());
+  del("presledkovni-stiki", "Presledkovni stiki", "Kanalčki v interkalarnem disku, skozi katere ioni neposredno prehajajo v sosednjo celico; zato se električni signal takoj razširi naprej.", STIK, [stikM], stiki[Math.floor(stiki.length * 0.2)].p.toArray());
+  del("dezmosomi", "Dezmosomi", "Gumbasti stiki v interkalarnem disku, ki sosednji celici trdno spnejo, da se pri močnem krčenju ne razmakneta.", DEZ, [dezM], dezm[2].p.clone().setZ(0.0135).toArray());
+  del("interkalarni-disk", "Interkalarni disk", "Stopničasta meja med sosednjima celicama; v njej so dezmosomi in presledkovni stiki, ki celice povežejo v mrežo, ki se krči kot celota.", DISK, [diski, obroci, obrociPok, obrociCelih], v3(dkA.C.x, 0, 0.0115).addScaledVector(dkA.e1, KOR * 0.25).addScaledVector(dkA.n, stopnica(KOR * 0.25)).toArray());
+  del("sosednje-celice", "Sosednje celice", "Srčne mišične celice so razvejane in povezane v mrežo; ko se vzburi ena, se signal razširi na vse.", SOS, [sosZadaj, sosPokrov, sosRob, sosKonci, kapPokrov, celeM], CELE[0].na(0.35, Math.PI / 2, v3(0, 0, 0)).toArray());
+  del("kapilara", "Kapilara", "Najtanjša žila s steno iz ene plasti celic endotelija. Vsaka srčna mišična celica ima ob sebi približno eno kapilaro, zato kisik do mitohondrijev potuje le nekaj mikrometrov.", KAP, [kapZid, kapNot, kapRob, kapPok, endM], [-0.6, -0.262 - 0.05, 0.001]);
+  del("eritrociti", "Rdeče krvničke", "Skozi kapilaro potujejo druga za drugo in oddajajo kisik, ki ga srčna mišica porablja brez prestanka.", ERI, [eriM], eri[Math.floor(eri.length * 0.7)].p.clone().setZ(0.02).toArray());
+  del("endomizij", "Endomizij", "Tanka plast veziva s kolagenskimi vlakni, ki ovija vsako celico, jo povezuje s kapilarami in prenaša silo krčenja.", VEZ, [vezM], vez[3].getPoint(0.5).toArray());
+
+  deli.forEach((d) => { d.tocka = d.tocka.map((x, i) => Math.round((x * MER + KOS.getComponent(i)) * 1000) / 1000); });
 
   // ---------- nadzor in utrip ----------
   let utrip = true;
+  const SAMO_CELA = [memPokrov, sosPokrov, obrociPok, kapPokrov, kapPok], SAMO_PREREZ = [memRob, sosRob, prerez, mfM, srM, tCev, mitM, glikogen, diski, stikM, dezM, jedroRob, nukM, nitM, jedroM, kapNot, kapRob, eriM];
+  const pokazi = (cela) => { SAMO_CELA.forEach((m) => { m.visible = cela; }); SAMO_PREREZ.forEach((m) => { m.visible = !cela; }); };
+  pokazi(false);
   const nadzor = [
-    {
-      tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Prerez"], ["cela", "Cela celica"]], vrednost: "prerez",
-      ob: (v) => { const cela = v === "cela"; memPokrov.visible = cela; jedroPok.visible = cela; memRob.visible = !cela; lokRob.visible = !cela; prerez.visible = !cela; tCev.visible = !cela; },
-    },
+    { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Prerez"], ["cela", "Cela celica"]], vrednost: "prerez", ob: (v) => pokazi(v === "cela") },
     { tip: "stikalo", id: "utrip", oznaka: "Utripanje", vrednost: true, ob: (v) => { utrip = !!v; if (!utrip) telo.scale.set(1, 1, 1); } },
   ];
   const z = ctx.zacetek || {};
   for (const n of nadzor) if (n.ob && z[n.id] !== undefined) { n.vrednost = z[n.id]; n.ob(z[n.id]); }
 
-  // rahle razlike v svetlosti med ponovljenimi deli (organeli in beljakovine niso vsi povsem enaki)
-  {
-    const c = new THREE.Color();
-    group.traverse((m) => {
-      if (!m.isInstancedMesh || m.instanceColor) return;
-      for (let i = 0; i < m.instanceMatrix.count; i++) { const k = 0.88 + 0.2 * hash(i * 1.37, m.instanceMatrix.count * 0.11, 7); m.setColorAt(i, c.setRGB(k, k, k)); }
-    });
-  }
-
-  // Ploskvi prereza plasti vrtenine (kota 0 in 1,5π) med zunanjim polmerom r in notranjim rNot(y, r);
-  // pasovi [[t0, t1, barva], …] od zunaj (t = 0) navznoter (t = 1), npr. lipidni dvosloj membrane.
-  function prerezVrtenine(prof, rNot, pasovi) {
-    const pos = [], col = [], idx = [], c = new THREE.Color();
-    for (const f of [0, Math.PI * 1.5]) for (const [t0, t1, barva] of pasovi) {
-      c.set(barva);
-      const off = pos.length / 3;
-      prof.forEach(([y, r]) => {
-        const r0 = Math.min(rNot(y, r), r);
-        for (const t of [t0, t1]) { const rr = r + (r0 - r) * t; pos.push(rr * Math.sin(f), y, rr * Math.cos(f)); col.push(c.r, c.g, c.b); }
-      });
-      for (let i = 0; i < prof.length - 1; i++) { const a = off + i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    return g;
-  }
-  // lipidni dvosloj: temni plasti glav fosfolipidov, svetlejša sredica iz repov
-  function DVOSLOJ(glave, repi) { return [[0, 0.3, glave], [0.3, 0.7, repi], [0.7, 1, glave]]; }
+  // rahle razlike v svetlosti med ponovljenimi deli
+  group.traverse((m) => {
+    if (!m.isInstancedMesh || m.instanceColor) return;
+    for (let i = 0; i < m.instanceMatrix.count; i++) { const k = 0.88 + 0.2 * hash(i * 1.37, m.instanceMatrix.count * 0.11, 7); m.setColorAt(i, cc.setRGB(k, k, k)); }
+  });
 
   V.poliraj(group, deli, {
+    sarkolema: { tex: "fino", rf: 90, k: 0.7 },
     sarkoplazma: { tex: "fino", rf: 120, k: 1.1, b: 0.24, lisa: 0.2, f: 10 },
     jedro: { tex: "zrna", rf: 200, k: 1, lisa: 0.1, f: 20 },
     nukleoplazma: { tex: "fino", rf: 240, k: 0.9, lisa: 0.15, f: 20 },
-    miofibrile: { tex: "vlakna", rf: 260, k: 0.7, ton: 0.4 },
+    miofibrile: { tex: "vlakna", rf: 260, k: 0.5, ton: 0.3 },
     "sarkoplazemski-retikulum": { tex: "fino", rf: 300, k: 0.6 },
     mitohondriji: { tex: "gube", rf: 400, k: 0.8 },
-    "interkalarni-disk": { tex: "gube", rf: 90, k: 0.8 },
+    "interkalarni-disk": { tex: "fino", rf: 200, k: 0.5 },
     "presledkovni-stiki": { tex: null },
-    "sosednje-celice": { tex: "zrna", rf: 120, k: 0.8, ton: 0.5 },
+    "sosednje-celice": { tex: "fino", rf: 90, k: 0.7 },
+    kapilara: { tex: "zrna", rf: 70, k: 0.6 }, eritrociti: { tex: null }, endomizij: { tex: null },
   });
   // stikalo »Barve kot v učbeniku« (po poliranju, da shrani končne barve)
   nadzor.push(V.barveUcbenika(deli, {
     sarkolema: "#e8809a", sarkoplazma: "#f5d6b8", miofibrile: "#e07a8a", "sarkoplazemski-retikulum": "#35c4b0", "t-cevke": "#f8de72",
     glikogen: "#f2ecd6", "interkalarni-disk": "#5e40bd", "presledkovni-stiki": "#35c4dc", dezmosomi: "#2f1e80", "sosednje-celice": "#e8a0b4",
+    kapilara: "#f0b0b0", eritrociti: "#d03a3a", endomizij: "#efe3cc",
   }));
 
   return {
@@ -631,10 +547,10 @@ export function zgradi(THREE, ctx = {}) {
     deli,
     nadzor,
     oder: "celica",
-    pogled: [-0.235, 0.423, 0.875],
+    pogled: [-0.16, 0.2, 0.965],
     korak(t) {
       if (!gib || !utrip) return;
-      const f = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.1)), 3), s = 1 - 0.06 * f, g = 1 / Math.sqrt(s);
+      const f = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.1)), 3), s = 1 - 0.05 * f, g = 1 / Math.sqrt(s);
       telo.scale.set(s, g, g);
     },
     dispose() {
