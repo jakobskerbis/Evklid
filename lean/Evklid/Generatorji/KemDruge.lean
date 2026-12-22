@@ -236,7 +236,7 @@ theorem polreakcija_Fe3 (Fe3 e Fe2 : ℝ) (h : Fe3 = Fe2 ∧ 3 * Fe3 - e = 2 * F
 
 example := polreakcija_Fe3 1 1 1 (by norm_num)
 
-/-- CuO + H₂ → Cu + H₂O: Cu ima v CuO oksidacijsko število +2, v bakru 0 (H gre z 0 na +1). Ohranitev Cu, O, H;
+/-- CuO + H₂ → Cu + H₂O: vsak atom H odda en elektron (z 0 na +1), sprejme jih baker (z +2 na 0). Ohranitev Cu, O, H;
 e je množina elektronov, ki jih odda vodik (po en na atom H).
 obrazec: »n(e^-) = 2 \cdot n(\mathrm{CuO})« -/
 theorem redukcija_CuO (CuO H2 Cu H2O e : ℝ) (h : CuO = Cu ∧ CuO = H2O ∧ 2 * H2 = 2 * H2O) (he : e = 2 * H2) :
@@ -277,6 +277,17 @@ theorem titracija_permanganat_oksalat (n₁ n₂ H Mn CO2 H2O : ℝ)
   constructor <;> linarith [h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2]
 
 example := titracija_permanganat_oksalat 2 5 16 2 10 8 (by norm_num)
+
+/-- 2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O. Ohranitev: Mn, O, H, naboj. Ta sama razmerja ne določi (peroksid
+lahko tudi razpade), zato je predpostavka še: ves O₂ nastane iz peroksida, ena molekula iz vsake (O gre z −1 na 0).
+obrazec: »n_2 = \dfrac{5}{2} \cdot n_1«
+obrazec: »n_1 = \dfrac{2}{5} \cdot n_2« -/
+theorem titracija_permanganat_peroksid (n₁ n₂ H Mn O2 H2O : ℝ)
+    (h : n₁ = Mn ∧ 4 * n₁ + 2 * n₂ = 2 * O2 + H2O ∧ 2 * n₂ + H = 2 * H2O ∧ -n₁ + H = 2 * Mn) (hO : O2 = n₂) :
+    n₂ = 5 / 2 * n₁ ∧ n₁ = 2 / 5 * n₂ := by
+  constructor <;> linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
+
+example := titracija_permanganat_peroksid 2 5 6 2 5 8 (by norm_num) (by norm_num)
 
 /-- Cr₂O₇²⁻ + 6 Fe²⁺ + 14 H⁺ → 2 Cr³⁺ + 6 Fe³⁺ + 7 H₂O. Ohranitev: Cr, O, Fe, H, naboj.
 obrazec: »n_2 = 6 \cdot n_1«
@@ -341,7 +352,7 @@ theorem ioni_aluminijev_fluorid (Al F : ℝ) (h : 3 * Al + -1 * F = 0) : F = 3 *
 
 example := ioni_aluminijev_fluorid 2 6 (by norm_num)
 
-/-- Formulska enota je nevtralna (vsota nabojev njenih ionov je 0): EF₂, X₂O₃, MO, R₂O; naboj kovine q sledi.
+/-- Formulska enota je nevtralna (vsota nabojev njenih ionov je 0): npr. EF₂, X₂O₃, MO, R₂O (enako kloridi, sulfidi); naboj kovine q sledi.
 obrazec: »q + 2 \cdot (-1) = 0«
 obrazec: »2 \cdot q + 3 \cdot (-2) = 0«
 obrazec: »q + (-2) = 0«
@@ -363,7 +374,7 @@ obrazec: »N(e^-) = N(\text{enote}) \cdot 1 \cdot 1« -/
 theorem elektroni_v_enotah (N k q : ℕ) : Fintype.card (Fin N × Fin k × Fin q) = N * k * q := by
   simp [mul_assoc]
 
-/-- KOH in Mg(OH)₂ popolnoma razpadeta: vsaka enota da 1 oziroma 2 iona OH⁻ (toliko je skupin OH v formuli).
+/-- Popoln razpad: MOH → M⁺ + OH⁻ (Li, Na, K) in M(OH)₂ → M²⁺ + 2 OH⁻ (Mg, Ca, Ba). Ohranitev: M in naboj.
 obrazec: »N(\mathrm{OH^-}) = 1 \cdot N(\text{enote})«
 obrazec: »N(\mathrm{OH^-}) = 2 \cdot N(\text{enote})« -/
 theorem hidroksid_razpade (MOH M₁ OH₁ MOH2 M₂ OH₂ : ℝ) (h₁ : MOH = M₁ ∧ 1 * M₁ - OH₁ = 0)
@@ -382,7 +393,8 @@ example := popolna_nevtralizacija 2 2 2 (by norm_num)
 /-! ## Stalno masno razmerje -/
 
 /-- Spojina ima na n atomov prvega elementa stalno število atomov kisika oziroma žvepla: CaO, CO₂, H₂O (na n molekul 2n
-atomov H), CuO, MgO, FeS. Mase atomov so zaokrožene: H 1, C 12, O 16, Mg 24, S 32, Ca 40, Fe 56, Cu 64 (enota u).
+atomov H), CuO, MgO, FeS. Mase atomov so zaokrožene: H 1, C 12, O 16, Mg 24, S 32, Ca 40, Fe 56, Cu 64 (enota u). Levo
+je m₂ (kisik oziroma žveplo), v oklepaju desno m₁ (prvi element).
 obrazec: »m_2 = \dfrac{2}{5} \cdot m_1«
 obrazec: »m_2' = \dfrac{2}{5} \cdot m_1«
 obrazec: »m_2 = \dfrac{8}{3} \cdot m_1«
@@ -393,7 +405,8 @@ obrazec: »m_2 = \dfrac{1}{4} \cdot m_1«
 obrazec: »m_2 = \dfrac{2}{3} \cdot m_1«
 obrazec: »m_2' = \dfrac{2}{3} \cdot m_1«
 obrazec: »m_2 = \dfrac{4}{7} \cdot m_1«
-obrazec: »m_2' = \dfrac{4}{7} \cdot m_1« -/
+obrazec: »m_2' = \dfrac{4}{7} \cdot m_1«
+pogoj: »zaokrožene mase atomov (natančna razmerja se malo razlikujejo)« -/
 theorem masno_razmerje (n : ℝ) :
     n * 16 = 2 / 5 * (n * 40) ∧ 2 * n * 16 = 8 / 3 * (n * 12) ∧ n * 16 = 8 * (2 * n * 1) ∧
     n * 16 = 1 / 4 * (n * 64) ∧ n * 16 = 2 / 3 * (n * 24) ∧ n * 32 = 4 / 7 * (n * 56) := by
@@ -438,7 +451,7 @@ theorem titracija_sorazmerje (z ck cb V₁ V₂ Vb Vb' : ℝ) (hcb : 0 < cb) (hV
 
 example := titracija_sorazmerje 1 2 1 20 40 40 80 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Nevtralna raztopina ima pH 7 (pri 25 °C); sprememba je razlika končne in začetne vrednosti.
+/-- Naloga pove, da ima nevtralna raztopina pH 7; sprememba je razlika končne in začetne vrednosti.
 obrazec: »\Delta \mathrm{pH} = 7 - \mathrm{pH}_z«
 obrazec: »\Delta \mathrm{pH} = \mathrm{pH}_z - 7« -/
 theorem pH_do_nevtralne (z₁ z₂ k d₁ d₂ : ℝ) (hk : k = 7) (h₁ : k = z₁ + d₁) (h₂ : k = z₂ - d₂) :
@@ -544,7 +557,7 @@ theorem tripeptid (M₁ M₂ M₃ M Mv H₁ H₂ H₃ H O₁ O₂ O₃ O : ℝ) 
 
 example := tripeptid 165 117 117 363 18 11 11 11 29 2 2 2 4 (by norm_num) (by norm_num) (by norm_num)
 
-/-- n molekul glukoze C₆H₁₂O₆ se poveže v nerazvejano verigo: prva molekula nima vezi, vsaka naslednja doda eno vez in odcepi
+/-- n molekul glukoze C₆H₁₂O₆ se poveže brez obročev (škrob, celuloza, tudi razvejani glikogen): prva nima vezi, vsaka naslednja doda eno vez in odcepi
 eno molekulo vode, zato je vezi (in molekul vode) w z w + 1 = n. Ohranijo se C, O in masa; hidroliza porabi w vode.
 obrazec: »N(\mathrm{H_2O}) = N(\text{enote}) - 1«
 obrazec: »N(\mathrm{O}) = 6 \cdot n - (n - 1)«
