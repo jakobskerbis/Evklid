@@ -231,13 +231,13 @@ test("preizkus znanja: skrbnik vidi povprečja, obliki, vrstni red in sklope še
   assert.equal(q.slots, null);
   add(ids[4], "pre", "A", [0, 1, 2]);
   q = impactReport(db, PRAG).quiz;
-  assert.equal(q.nPre, 5);
+  assert.equal(q.nPre, "5+", "AUDIT-247: končani v korakih po 5");
   assert.equal(q.pre, 0.25);
   assert.deepEqual(q.byForm, { A: { n: 5, avg: 0.25 }, B: null });
   assert.equal(q.nPaired, 0);
   for (let i = 5; i < 9; i++) add(ids[i], "pre", "B", [0, 1, 2]);
   q = impactReport(db, PRAG).quiz;
-  assert.equal(q.nPre, 9, "skupno število je natančno");
+  assert.equal(q.nPre, "5+", "AUDIT-247: skupno število samo v korakih (prej natančno)");
   assert.equal(q.shownPre, 5, "povprečje samo v paketu po 5");
   assert.equal(q.byForm.B, null);
   add(ids[9], "pre", "B", [0, 1, 2]);
@@ -249,7 +249,7 @@ test("preizkus znanja: skrbnik vidi povprečja, obliki, vrstni red in sklope še
   assert.equal(q.slots, null);
   add(ids[4], "post", "B", [0, 1, 2, 3, 4, 5]);
   q = impactReport(db, PRAG).quiz;
-  assert.equal(q.nPaired, 5);
+  assert.equal(q.nPaired, "5+");
   assert.equal(q.pairedPre, 0.25);
   assert.equal(q.pairedPost, 0.5);
   assert.equal(q.diff, 0.25);
@@ -269,7 +269,7 @@ test("preizkus znanja: skrbnik vidi povprečja, obliki, vrstni red in sklope še
   const u = Number(db.prepare("INSERT INTO students (name, settings) VALUES ('Z', '{}')").run().lastInsertRowid);
   db.prepare(`INSERT INTO pilot_quiz (student_id, phase, topic_id, items, answers, score, finished_at, form) VALUES (?, 'pre', ?, '[]', ?, 0, datetime('now', '+99 seconds'), 'A')`).run(u, QUIZ.version, JSON.stringify(Array(12).fill(-1)));
   q = impactReport(db, PRAG).quiz;
-  assert.equal(q.nPre, 11);
+  assert.equal(q.nPre, "10+");
   assert.equal(q.allSkip, 0, "zunaj paketa po 5 se ne šteje");
 });
 

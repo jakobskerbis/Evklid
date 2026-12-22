@@ -4889,6 +4889,7 @@
   "pilot.n.quizNote": "This is the participants' progress (practice in the app, matura preparation and the repeated check together). Without a comparison group, this is not the effect of Evklid alone. Shares by section are descriptive only.",
   "pilot.n.quizFunnel": "Invited: {invited}. Started the first check: {started}. Finished the first: {pre}. Finished both: {paired}. Dropped out (did not finish the second within {days} days of it opening): {dropped}. Can still finish: {waiting}.",
   "pilot.n.quizCutByEnd": "Window for the second check cut short or closed by the end of pilot membership (end of the pilot or of the school licence; not counted as dropped out): {n}.",
+  "pilot.n.quizFlowHidden": "Some progress counts are hidden (“–”) because a group of fewer than 5 participants could be worked out from them.",
   "pilot.n.quizMain": "Main outcome: problems the candidate got wrong or answered “I don't know this yet” in the first check, and how many of them they solved correctly the second time without help (a parallel problem on the same concept). Candidates: {n}; median time between the checks: {gap} days.",
   "pilot.n.quizHelped": "Excluded because they had help in the second check: {n} (help detected in Evklid {auto}, said so themselves {self}). Help in the first check (still included): {pre}.",
   "pilot.n.quizCandidates": "Candidates",
