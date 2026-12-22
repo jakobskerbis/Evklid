@@ -165,3 +165,6 @@ import Evklid.Generatorji.Obrazci11
 import Evklid.Generatorji.Obrazci12
 import Evklid.Generatorji.Obrazci13
 import Evklid.Generatorji.Obrazci14
+import Evklid.Generatorji.KemRazmerja
+import Evklid.Generatorji.KemFormule
+import Evklid.Generatorji.KemZakoni
