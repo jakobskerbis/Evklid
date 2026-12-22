@@ -123,6 +123,32 @@ const KOTNE = {
     (x, y) => 0.25 * SQ(15 / PI) * (x * x - y * y), (x, y, z) => 0.25 * SQ(5 / PI) * (3 * z * z - 1)],
 };
 const YMAX = { 0: 0.5 / SQ(PI), 1: SQ(3 / (4 * PI)), 2: Math.max(0.5 * SQ(15 / PI) * 0.5, 0.5 * SQ(5 / PI)) };
+/** Radialna porazdelitev verjetnosti ene podlupine D(r) = e·r²R² (elektronov na a0) pri polmeru r (a0). */
+export const gostota = (x, r) => (x.e * (r / x.a) ** 2 * radialna(x.n, x.l, r / x.a) ** 2) / x.a;
+/** Gosto, a neurejeno zložene kroglice s polmerom 1 (jedro ni kristal): vsaka pade proti sredini, dokler se ne dotakne drugih. */
+export function zlozi(A, rnd) {
+  const p = [];
+  for (let i = 0; i < A; i++) {
+    let naj = null, najR = Infinity;
+    for (let k = 0; k < 140; k++) {
+      const z = 2 * rnd() - 1, f = 2 * PI * rnd(), q = SQ(1 - z * z), u = [q * Math.cos(f), q * Math.sin(f), z];
+      // najmanjša razdalja po poltraku u, pri kateri kroglica ne sega v že postavljene
+      let t = 0;
+      for (let po = 0, spr = true; spr && po < 24; po++) {
+        spr = false;
+        for (const c of p) {
+          const b = c[0] * u[0] + c[1] * u[1] + c[2] * u[2], cc = c[0] ** 2 + c[1] ** 2 + c[2] ** 2, D = b * b - cc + 3.8;
+          if (D <= 0) continue;
+          const t1 = b - SQ(D), t2 = b + SQ(D);
+          if (t > t1 + 1e-9 && t < t2 - 1e-9) { t = t2; spr = true; }
+        }
+      }
+      if (t < najR) { najR = t; naj = u.map((v) => v * t); }
+    }
+    p.push(naj);
+  }
+  return p;
+}
 /** Elektroni po orbitalah podlupine po Hundovem pravilu: najprej po en v vsako, nato v pare. */
 export function hund(l, e) {
   const n = 2 * l + 1, o = new Array(n).fill(0);
@@ -139,6 +165,7 @@ const vT = (x, y, z, s = 1) => [y * s, z * s, x * s];
 
 const BARVA_POD = { "1s": "#cfe0ff", "2s": "#62e0bf", "2p": "#5a8cff", "3s": "#b8ec8c", "3p": "#6cc85a", "3d": "#e6cf55", "4s": "#ffb48a", "4p": "#f27a5c" };
 const BARVA_LUP = ["#cfe0ff", "#5fcfd0", "#8fd46a", "#f5996c"];
+const IZREZ_SMER = Math.atan2(0.45, 0.84), IZREZ_POL = (52 * PI) / 180; // iz zgornje polovice oblaka manjka klin proti začetni kameri
 const R_NUKLEON = 0.034, R_ELEKTRON = 0.03, R_ZUNANJA = 0.95, OBLAK_95 = 0.62, OBLAK_MAX = 0.9;
 
 export function zgradi(THREE, ctx = {}) {
@@ -147,6 +174,7 @@ export function zgradi(THREE, ctx = {}) {
   const zac = ctx.zacetek || {};
   let Z = Math.min(36, Math.max(1, Math.round(Number(zac.Z) || 6)));
   let prikaz = zac.prikaz === "oblak" ? "oblak" : "bohr";
+  let prerez = !(zac.prerez === false || /^(0|false|ne)$/i.test(String(zac.prerez ?? "")));
 
   const group = new THREE.Group();
   group.name = "atom";
@@ -180,12 +208,13 @@ export function zgradi(THREE, ctx = {}) {
   const matSijV = sprite && new THREE.PointsMaterial({ color: "#ffc24d", size: 0.18 * 2.7, map: sprite, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
   // sij jedra je točka (ne Sprite), da ga senčenje okolice (GTAO) izpusti
   const matSijJ = sprite && new THREE.PointsMaterial({ map: sprite, color: "#ff8a6a", size: 1, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  const matPrerez = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, alphaTest: 0.03 });
   const matTocke = new Map();
   const tockeMat = (barva, vel, sij = false) => {
     const kl = barva + vel.toFixed(3) + sij;
     if (!matTocke.has(kl)) matTocke.set(kl, new THREE.PointsMaterial({
-      color: barva, size: sprite ? vel : 0.4 * vel, map: sprite, transparent: true, opacity: sij ? 0.07 : sprite ? 0.5 : 0.85,
-      depthWrite: false, depthTest: false, sizeAttenuation: true, blending: sij ? THREE.AdditiveBlending : THREE.NormalBlending,
+      color: barva, size: sprite ? vel : 0.4 * vel, map: sprite, transparent: true, opacity: sij ? 0.09 : sprite ? 0.72 : 0.85,
+      depthWrite: false, depthTest: true, sizeAttenuation: true, blending: sij ? THREE.AdditiveBlending : THREE.NormalBlending,
     }));
     return matTocke.get(kl);
   };
@@ -202,27 +231,21 @@ export function zgradi(THREE, ctx = {}) {
   }
   const odvrzi = [];
 
-  /** Jedro: protoni in nevtroni, gosto zloženi (ploskovno centrirana kubična razporeditev). */
+  /** Jedro: protoni in nevtroni, gosto in neurejeno zloženi; prostornina jedra raste s številom nukleonov. */
   function jedro(Zp, N) {
-    const A = Zp + N, d = R_NUKLEON * SQ(2) * 1.0, kand = [], o = [0.13, 0.07, 0.05];
-    const R = Math.ceil(Math.cbrt(A) * 1.5) + 1;
-    for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) for (let k = -R; k <= R; k++) {
-      if ((i + j + k) % 2) continue;
-      kand.push([i * d, j * d, k * d, Math.hypot(i * d - o[0] * d, j * d - o[1] * d, k * d - o[2] * d)]);
-    }
-    kand.sort((a, b) => a[3] - b[3]);
-    const izb = kand.slice(0, A);
+    const A = Zp + N, rnd = mulberry(1000 + Zp * 7 + N);
+    const rNuk = prikaz === "bohr" ? Math.min(0.075, 0.15 / Math.cbrt(A) + 0.012) : 0.034, sN = rNuk / R_NUKLEON;
+    const izb = zlozi(A, rnd).map((p) => p.map((q) => q * rNuk));
     const c = [0, 1, 2].map((q) => izb.reduce((s, p) => s + p[q], 0) / A);
-    const rnd = mulberry(1000 + Zp * 7 + N);
     for (let i = izb.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [izb[i], izb[j]] = [izb[j], izb[i]]; }
     const g = new THREE.Group();
     const mp = new THREE.InstancedMesh(geoNukleon, matProton, Zp), mn = N ? new THREE.InstancedMesh(geoNukleon, matNevtron, N) : null;
     const M = new THREE.Matrix4();
-    let rN = R_NUKLEON, pP = null, pN = null, bp = -1e9, bn = -1e9;
+    let rN = rNuk, pP = null, pN = null, bp = -1e9, bn = -1e9;
     izb.forEach((p, i) => {
       const x = p[0] - c[0], y = p[1] - c[1], z = p[2] - c[2];
-      rN = Math.max(rN, Math.hypot(x, y, z) + R_NUKLEON);
-      M.makeTranslation(x, y, z);
+      rN = Math.max(rN, Math.hypot(x, y, z) + rNuk);
+      M.makeScale(sN, sN, sN).setPosition(x, y, z);
       const sc = x * 0.45 + y * 0.3 + z * 0.84; // najbolj proti kameri
       if (i < Zp) { mp.setMatrixAt(i, M); if (sc > bp) { bp = sc; pP = [x, y, z]; } }
       else { mn.setMatrixAt(i - Zp, M); if (sc > bn) { bn = sc; pN = [x, y, z]; } }
@@ -232,6 +255,52 @@ export function zgradi(THREE, ctx = {}) {
     if (mn) { mn.instanceMatrix.needsUpdate = true; g.add(mn); }
     for (const x of [mp, mn]) if (x) { x.computeBoundingSphere(); x.computeBoundingBox && x.computeBoundingBox(); }
     return { g, mp, mn, rN, pP, pN };
+  }
+
+  /** Tri ploskve izreza (dve navpični in tla): barva = delež podlupin, svetlost = radialna porazdelitev verjetnosti na tej razdalji. */
+  function dodajPrerez(vel, sc) {
+    const nr = visoka ? 220 : 120, na = visoka ? 32 : 18, B = vel.map((x) => new THREE.Color(BARVA_POD[`${x.n}${CRKE[x.l]}`]));
+    const pas = [];
+    let naj = 0;
+    for (let i = 0; i <= nr; i++) {
+      const R = OBLAK_MAX * (i / nr) ** 1.7, c = [0, 0, 0];
+      let D = 0;
+      vel.forEach((x, k) => { const d = gostota(x, R / sc); D += d; c[0] += d * B[k].r; c[1] += d * B[k].g; c[2] += d * B[k].b; });
+      naj = Math.max(naj, D);
+      pas.push({ R, D, c: c.map((q) => (D > 0 ? q / D : 0)) });
+    }
+    const P = [], C = [], I = [];
+    const smer = (a, k) => { // k = 0, 1: navpični ploskvi, 2: tla
+      if (k === 2) { const f = IZREZ_SMER + IZREZ_POL * (2 * a - 1); return [Math.sin(f), 0, Math.cos(f)]; }
+      const f = IZREZ_SMER + (k ? 1 : -1) * IZREZ_POL, v = (a * PI) / 2;
+      return [Math.cos(v) * Math.sin(f), Math.sin(v), Math.cos(v) * Math.cos(f)];
+    };
+    for (let k = 0; k < 3; k++) {
+      const o = P.length / 3;
+      for (let j = 0; j <= na; j++) {
+        const u = smer(j / na, k);
+        for (const q of pas) {
+          const s = (q.D / naj) ** 0.5, f = 0.3 + 0.7 * s; // stisnjena lestvica: zunanja lupina ima malo elektronov na veliki razdalji
+          P.push(q.R * u[0], q.R * u[1], q.R * u[2]);
+          C.push(q.c[0] * f, q.c[1] * f, q.c[2] * f, s ** 1.1 * Math.min(1, (1 - q.R / OBLAK_MAX) * 4)); // proti robu izgine
+        }
+      }
+      for (let j = 0; j < na; j++) for (let i = 0; i < nr; i++) { const a = o + j * (nr + 1) + i, b = a + nr + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(C, 4));
+    g.setIndex(I);
+    g.computeVertexNormals();
+    odvrzi.push(g);
+    const mr = new THREE.Mesh(g, matPrerez);
+    mr.renderOrder = -2; // pred pikami: pike za prerezom so zakrite, pred njim vidne
+    mr.userData.sij = 0; // sij namiga bi čez mehki rob narisal polno ploskev
+    let vrhov = 0;
+    for (let i = 1; i < nr; i++) if (pas[i].D > pas[i - 1].D && pas[i].D >= pas[i + 1].D) vrhov++;
+    mr.userData.vrhov = vrhov; // toliko kolobarjev je res vidnih
+    vsebina.add(mr);
+    return mr;
   }
 
   function zgradiVsebino() {
@@ -299,6 +368,8 @@ export function zgradi(THREE, ctx = {}) {
       const Ne = visoka ? Math.min(4000, 48000 / Z) : Math.min(1600, 18000 / Z);
       const rnd = mulberry(Z * 13 + 5);
       const poLupinah = lup.map(() => []);
+      const vIzrezu = (X, Y, Z3) => { if (Y < 0) return false; const d = Math.atan2(X, Z3) - IZREZ_SMER; return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) < IZREZ_POL; };
+      const rez = prerez ? dodajPrerez(vel, sc) : null;
       for (const x of vel) {
         const tab = tabela(x.n, x.l), P = [], orb = hund(x.l, x.e), Ymax = YMAX[x.l];
         orb.forEach((eo, io) => {
@@ -316,7 +387,9 @@ export function zgradi(THREE, ctx = {}) {
               const y = Y(px, py, pz);
               if (rnd() * Ymax * Ymax <= y * y) break;
             }
-            P.push(...vT(px, py, pz, r)); n++;
+            n++;
+            const t3 = vT(px, py, pz, r);
+            if (!prerez || !vIzrezu(...t3)) P.push(t3[0], t3[1], t3[2]);
           }
         });
         const g = new THREE.BufferGeometry();
@@ -357,6 +430,8 @@ export function zgradi(THREE, ctx = {}) {
           deli.push({ id: "valencni", ime: "Valenčni elektroni", barva: "#ffd166", meshes: poLupinah[k].map((p) => p.pts), tocka: [rr * Math.cos(fv), rr * Math.sin(fv), 0.05], opis: opisValence(val, k) });
         }
       });
+      if (rez) deli.push({ id: "prerez", ime: "Prerez oblaka", barva: "#e6cf55", meshes: [rez], tocka: [0.5 * Math.sin(IZREZ_SMER - IZREZ_POL), 0.42, 0.5 * Math.cos(IZREZ_SMER - IZREZ_POL)],
+        opis: `Svetlost na prerezu kaže, na kateri razdalji od jedra je elektrone najverjetneje najti (radialna porazdelitev 4πr²|ψ|², povprečena po smereh). ${nL === 1 ? "Najsvetlejši kolobar je pri polmeru atoma; ostre meje oblak nima." : rez.userData.vrhov >= nL ? "Svetli kolobarji so lupine; ostrih meja med njimi ni." : "Svetli kolobarji so notranje lupine; zunanja ima malo elektronov na velikem prostoru, zato le šibko žari."}` });
       m.merilo = { m: (2 / sc) * A0, oznaka: nm((2 / sc) * A0) };
     }
 
@@ -407,6 +482,7 @@ export function zgradi(THREE, ctx = {}) {
   m.nadzor = [
     { tip: "drsnik", id: "Z", oznaka: "Vrstno število Z", min: 1, max: 36, korak: 1, vrednost: Z, ob: (v) => { Z = Math.min(36, Math.max(1, Math.round(Number(v) || 1))); zgradiVsebino(); } },
     { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["bohr", "Bohrov model"], ["oblak", "Elektronski oblak"]], vrednost: prikaz, ob: (v) => { prikaz = v === "oblak" ? "oblak" : "bohr"; zgradiVsebino(); } },
+    { tip: "stikalo", id: "prerez", oznaka: "Prerez oblaka", vrednost: prerez, vidno: () => prikaz === "oblak", ob: (v) => { prerez = !!v; zgradiVsebino(); } },
     { tip: "izpis", id: "element", oznaka: "Element", vrednost: () => `${ELEMENTI[Z - 1][1]} (${ELEMENTI[Z - 1][0]}), Z = ${Z}` },
     { tip: "izpis", id: "razporeditev", oznaka: "Razporeditev elektronov", vrednost: () => zapis(konfiguracija(Z)) },
     { tip: "izpis", id: "delci", oznaka: "Delci", vrednost: () => { const A = ELEMENTI[Z - 1][2]; return `${Z} p⁺ · ${A - Z} n⁰ · ${Z} e⁻ (izotop ${nad(A)}${ELEMENTI[Z - 1][0]}, A = ${A})`; } },
@@ -416,7 +492,7 @@ export function zgradi(THREE, ctx = {}) {
 
   function dispose() {
     pocisti();
-    for (const x of [matProton, matNevtron, matElektron, matValenca, ...matObroc, ...matTocke.values(), geoNukleon, geoElektron, matSijE, matSijV, matSijJ]) if (x) x.dispose();
+    for (const x of [matProton, matNevtron, matElektron, matValenca, matPrerez, ...matObroc, ...matTocke.values(), geoNukleon, geoElektron, matSijE, matSijV, matSijJ]) if (x) x.dispose();
     sprite && sprite.dispose();
   }
   return m;
