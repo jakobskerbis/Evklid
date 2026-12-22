@@ -321,8 +321,10 @@ function renderResult() {
   el.querySelector(".zap-back").addEventListener("click", () => renderHome());
   el.querySelector("[data-practice]")?.addEventListener("click", D.back);
   const novKviz = async (fokus) => {
+    const kviz = el.querySelector(".zap-quiz");
     try {
       const r = await D.api(`${base()}/${note.id}`);
+      if (!kviz.isConnected) return; // učenec je medtem odprl nekaj drugega
       S.result = { ...S.result, quiz: r.quiz };
       renderResult();
       if (fokus) v().querySelector(".zap-opt")?.focus();
@@ -365,10 +367,12 @@ function renderResult() {
       fb.textContent = errText(err);
       // Zastarelo vprašanje (AUDIT-269): isti ID bi strežnik vedno znova zavrnil, zato možnosti ostanejo zaklenjene.
       if (err?.body?.code === "zapiski_kviz_star") {
-        fb.insertAdjacentHTML("afterend", `<button type="button" class="secondary zap-nov-kviz">${icon("refresh-cw")} ${esc(t("zap.again"))}</button>`);
+        fb.id = `zap-star-${li.dataset.i}`;
+        fb.insertAdjacentHTML("afterend", `<button type="button" class="secondary zap-nov-kviz" aria-describedby="zap-star-${li.dataset.i}">${icon("refresh-cw")} ${esc(t("zap.again"))}</button>`);
         const nov = fb.nextElementSibling;
         nov.addEventListener("click", () => novKviz(true));
-        nov.focus({ preventScroll: true });
+        // Fokus pokaže gumb, tudi če je pod robom zaslona; učenca, ki je medtem že pri drugem vprašanju, ne prestavi.
+        if (document.activeElement === document.body || li.contains(document.activeElement)) nov.focus();
         return;
       }
       delete li.dataset.done;
