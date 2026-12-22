@@ -19,7 +19,9 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 22. 12. 2026 | Niti uporabljajo Opus 5.6 ali Sonnet 5.6: Opus za 3D, vsebino in preglede, Sonnet za običajno programiranje | B15c, [Navodila](Navodila.md) |
 | 22. 12. 2026 | 3D svet odmrznjen za dvig kakovosti obstoječih modelov: proste roke, cilj čim večja natančnost, najprej najšibkejši modeli (nefron, mitoza, mejoza, nato naslednjih pet) | [3D](../3d.md) »Nefron, mitoza, mejoza« |
+| 21. 12. 2026 | Odpravljena omejitev števila pomočnikov (agentov) v niti | B15b, [Navodila](Navodila.md) |
 | 21. 12. 2026 | Preverjanje matematike ima povsod samo štiri stopnje: Preverjeno, Delno preverjeno, Ni preverjeno, Napačno (prej 10 različnih imen v treh sistemih) | #1582, [Preverjanje](../preverjanje.md) |
 | 21. 12. 2026 | Napaka s posnetka: posnetek zaslona → ponovitev, register, regresijski test, popravek, PR, kartica s posnetkom pred in po (spretnost `napaka-s-posnetka`) | [Procesi](Procesi.md) |
 | 20. 12. 2026 | Nočni preizkus z navideznimi datumi (testi brez brskalnika) (konec februarja, silvestrovo, novo leto, premik ure) | #1576, [Procesi](Procesi.md) |
