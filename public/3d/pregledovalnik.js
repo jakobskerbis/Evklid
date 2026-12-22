@@ -308,6 +308,7 @@ export function odpriModel(el, mod, opts = {}) {
       toneMapped: false,
     });
     if (izv.clippingPlanes?.length) mat.clippingPlanes = izv.clippingPlanes;
+    mat.userData.moc = m.userData.sij ?? 1; // model sme oslabiti sij dela, ki bi zakril, kar je v njem (jedrna ovojnica)
     const o = new THREE.Mesh(m.geometry, mat);
     o.userData.k3Sij = true;
     o.raycast = () => {};
@@ -370,7 +371,7 @@ export function odpriModel(el, mod, opts = {}) {
     }
     // dva mehka utripa; pri manj gibanja enakomeren sij, ki na koncu ugasne
     const a = kit.gibanje ? Math.sin((Math.PI * 2 * t) / TRAJANJE_SIJA) ** 2 : t < TRAJANJE_SIJA - 0.3 ? 1 : 0;
-    for (const m of namigSij.mat) m.opacity = mocSija(m.color, model?.postavitev === "organ") * a;
+    for (const m of namigSij.mat) m.opacity = mocSija(m.color, model?.postavitev === "organ") * a * m.userData.moc;
     return true;
   }
 
