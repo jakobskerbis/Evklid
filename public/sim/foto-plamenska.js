@@ -30,20 +30,25 @@ const gam = (u) => 255 * (u <= 0.0031308 ? 12.92 * u : 1.055 * u ** (1 / 2.4) - 
 export const nasici = (c, J) => c.map((v) => gam(1 - Math.exp(-(1 + J) * lin(v))));
 const Y_REF = 10; // svetlost Y za jakost 1 (natrij na zanki ~11,6 → rumeno oranžen, Cu ~1,1, Li ~0,16; sajast plamen ~52 → rumen)
 
+// Šibko svetleči plameni (kalij Y ~0,02, natrij skozi kobaltovo steklo ~0,01) so bledi, ne tako močni kot natrijev (~11,6):
+// prekrivnost pada od svetlosti litija (0,16) navzdol, koren 0,3 približno kot zaznana svetlost (Stevens 0,33).
+export const jakostSoli = (Y) => Math.min(1, (Math.max(0, Y) / 0.16) ** 0.3);
+
 // Barve plamena iz modela: saje (zvezni spekter ~1500 K), CH in C₂ (moder stožec in plašč), sol (črte in pasovi).
 export function barvePlamena({ zrak, steklo = false, zanka = {}, vPlamenu = false }) {
   const sp = spekterPlamena(zrak);
-  const saje = barvaSpektra(sp.filter((q) => q.vir === "saje"), { steklo });
+  const saje = barvaSpektra(sp.filter((q) => q.vir === "saje"), { steklo }), saje0 = barvaSpektra(sp.filter((q) => q.vir === "saje"));
   const ref = barvaSpektra(spekterPlamena(0).filter((q) => q.vir === "saje")).Y;
   const modri = barvaSpektra(sp.filter((q) => q.vir === "plamen"), { steklo }), modri0 = barvaSpektra(sp.filter((q) => q.vir === "plamen"));
   // skozi kobaltovo steklo ostane od soli malo svetlobe (Na ~0,1 %), zato barvo določi tudi moder plamen (kot barva() v modelu)
   const sol = vPlamenu ? barvaSpektra([...spekterSoli(zanka), ...(steklo ? sp.filter((q) => q.vir === "plamen") : [])], { steklo }) : null;
   return {
     saje: saje.Y > 0 ? nasici(saje.rgb, saje.Y / Y_REF) : null,
-    sajeA: Math.min(0.92, (0.92 * saje.Y) / ref),
+    sajeA: Math.min(0.92, (0.92 * saje0.Y) / ref), // prekrivnost saj ni odvisna od stekla, steklo spremeni le barvo in svetlost
     modri: modri0.Y > 0 ? modri.rgb : null,
     modriF: modri0.Y > 0 ? modri.Y / modri0.Y : 0, // prepustnost kobaltovega stekla za modro svetlobo plamena
     sol: sol && sol.Y > 0 ? nasici(sol.rgb, sol.Y / Y_REF) : null,
+    solA: sol ? jakostSoli(sol.Y) : 0,
   };
 }
 // Barva in prepustnost kobaltovega stekla za belo svetlobo (enakomeren spekter 380–780 nm) iz modela kobalt(λ).
@@ -88,14 +93,14 @@ export function risiPlamensko(o, meta, st, plast, spekter) {
   const naZanki = Object.entries(st.zanka).filter(([, n]) => n > 0.01);
   if (vP && st.prizgan) s("circle", { cx: lx, cy: ly, r: rz, fill: "none", stroke: rgb(zarenje()), "stroke-width": meta.zanka.zica * kx * 1.6, class: "lab-foto-zari" }, g);
   if (naZanki.length) s("ellipse", { cx: lx, cy: ly + rz * 0.6, rx: rz * 0.8, ry: rz * 0.55, fill: rgb(barvaVzorca(Object.fromEntries(naZanki)) ?? [246, 246, 240], 0.95) }, g);
-  // kobaltovo steklo 92 × 100 mm (kot risba) pred plamenom: pomnoži sliko z barvo prepuščene bele svetlobe
+  // kobaltovo steklo 92 × 130 mm pred celim plamenom (5 mm pod ustjem do 125 mm nad njim): pomnoži sliko z barvo prepuščene bele svetlobe
   const [ux, uy] = S.ustje;
   if (st.steklo) {
-    const kb = kobaltovoSteklo(), x0 = ux - 46 * kx, y0 = uy - 110 * k;
-    s("rect", { x: x0, y: y0, width: 92 * kx, height: 100 * k, rx: 2, fill: rgb(kb.rgb), style: "mix-blend-mode:multiply" }, g);
+    const kb = kobaltovoSteklo(), x0 = ux - 46 * kx, y0 = uy - 125 * k;
+    s("rect", { x: x0, y: y0, width: 92 * kx, height: 130 * k, rx: 2, fill: rgb(kb.rgb), style: "mix-blend-mode:multiply" }, g);
     const id = o.id("k"), lg = s("linearGradient", { id, x1: 0, y1: 0, x2: 1, y2: 1 }, o.defs); // odsev na steklu
     [[0, 0.16], [0.35, 0.03], [1, 0]].forEach(([q, a]) => s("stop", { offset: q, "stop-color": "#fff", "stop-opacity": a }, lg));
-    s("rect", { x: x0, y: y0, width: 92 * kx, height: 100 * k, rx: 2, fill: `url(#${id})`, stroke: "rgb(150 170 230 / 0.7)", "stroke-width": 1 }, g);
+    s("rect", { x: x0, y: y0, width: 92 * kx, height: 130 * k, rx: 2, fill: `url(#${id})`, stroke: "rgb(150 170 230 / 0.7)", "stroke-width": 1 }, g);
     label(o.g, ux, y0 - 5, "kobaltovo steklo", "tick small");
   }
   if (st.prizgan) plamen(plast, meta, st);
@@ -108,8 +113,9 @@ export function risiPlamensko(o, meta, st, plast, spekter) {
   label(o.g, S.vzorec[0], yN, st.imeVzorca, "lbl small");
   if (!st.ocala) label(o.g, 280, 116, "brez zaščitnih očal", "lab-warn");
   const d = S.merilo20[1] - S.merilo20[0];
-  s("path", { d: `M${392 - d},${yN + 8} V${yN + 12} H392 V${yN + 8}`, class: "lab-scale" }, o.g);
-  label(o.g, 388 - d, yN + 12, "2 cm", "tick small", "end");
+  const yM = yN - 48; // nad urnima stekloma: spodaj se je dotikalo imena vzorca
+  s("path", { d: `M${392 - d},${yM - 4} V${yM} H392 V${yM - 4}`, class: "lab-scale" }, o.g);
+  label(o.g, 388 - d, yM, "2 cm", "tick small", "end");
 }
 
 // Plamen v plasti nad sliko (enote okna; ustje gorilnika in merili iz meta.json).
@@ -149,7 +155,7 @@ function plamen(g, meta, st) {
   }
   // sol: obarvan pramen od zanke navzgor (pare soli nosi plin), močnost kot v risbi
   if (salt) {
-    const a = Math.min(0.92, 0.15 + vid * (z < 0.3 ? 0.4 : 0.85)), hz = Math.max(0, ct - S.zankaPlamen[1]);
+    const a = Math.min(0.92, 0.15 + vid * (z < 0.3 ? 0.4 : 0.85)) * b.solA, hz = Math.max(0, ct - S.zankaPlamen[1]);
     const h0 = Math.min(hz * 0.8, Hf * 0.5);
     s("path", { d: obris(Wf * 1.05, h0, Hf * 1.04), fill: grad("n", [[0, b.sol, 0], [0.2, b.sol, a], [0.75, b.sol, a * 0.8], [1, b.sol, 0]]) }, fl); // brez razreda lab-rk-salt (materiali.js mu doda zrnat vzorec)
   }

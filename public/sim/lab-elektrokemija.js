@@ -31,6 +31,7 @@ const hexRgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
 const cFmt = (c) => (c >= 0.1 ? num(c, 1) : String(c).replace(".", ","));
 // Štoparica: minute:sekunde,desetinke.
 export const ura = (t) => {
+  t = Math.floor(t * 10 + 1e-6) / 10; // odrezano na desetinko, da 119,97 s ni »1:60,0«
   const m = Math.floor(t / 60), sec = t - 60 * m;
   return `${m}:${sec.toFixed(1).padStart(4, "0").replace(".", ",")}`;
 };
@@ -1066,7 +1067,7 @@ export function labKovine(el) {
     if (!B.ocala) label(gD, 150, 14, "brez zaščitnih očal", "lab-warn");
     if (speed > 1) label(gD, 340, 14, `čas teče ×${speed}`, "lab-warn small");
     s("path", { d: `M${340},${H - 8} v-4 h${5 * S} v4`, class: "lab-scale lab-ek-mizacrta" }, gD);
-    label(gD, 340 + 2.5 * S, H - 15, "5 cm", "lab-ek-miza");
+    label(gD, 340 + 2.5 * S, H - 20, "5 cm", "lab-ek-miza");
     P.commit();
   }
   // Kovina v posodi: trak (pri Mg ob burni reakciji priplava na gladino), granule ali prah; prevleka po izpodrivanju.

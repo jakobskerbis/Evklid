@@ -3,7 +3,7 @@
 // izvlečka rdečega zelja v epruveti, barva indikatorskega papirja, lastna barva vzorca v čaši, gladini (PH_KOLICINE),
 // lega elektrode in odčitek pH-metra; izris je brezbarven, zaslon pH-metra prazen.
 import { s, label } from "./kit.js";
-import { visinaIzProstornine } from "./foto.js";
+import { visinaIzProstornine, velikostStevilk } from "./foto.js";
 import { PH_VZORCI, PH_KOLICINE, PAPIR } from "./lab-model-indikatorji.js";
 
 export const OKNA_PH = { ph: [0, 0, 400, 202] };
@@ -26,6 +26,8 @@ export function gladinaEpruvete(V, premer, stena) {
   for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; (Math.PI * m * m * (3 * r - m)) / 3 < mm3 ? (lo = m) : (hi = m); }
   return (lo + hi) / 2;
 }
+// Motnost v čaši: vzorec v epruveti (premer d) prekrije delež a ozadja, po Beer–Lambertu plast debeline D prekrije 1 − (1 − a)^(D/d).
+export const motnostCase = (a, D, d) => 1 - (1 - a) ** (D / d);
 export const zaslonPh = (v) => (v == null ? "–,––" : v.toFixed(2).replace(".", ",").replace("-", "−"));
 
 // st: { vzorec, zelje: rgb | null, papir: rgb | null, elektroda (v vzorcu), cist, cal, ocala, odcitek }
@@ -36,7 +38,7 @@ export function risiPh(o, meta, st) {
   // polna posoda, odrezana nad gladino iz modela (rob pusti menisk in zgornji lok gladine, ki ju kamera vidi od zgoraj)
   const polna = (ime, deb, yGl, rob, barva, motnost) => {
     const m = meta.sloji[ime], y = yGl - rob;
-    o.tekocina(ime, deb, barva, o.izrez(m.x, y, m.w, m.y + m.h - y, g), motnost);
+    o.tekocina(ime, deb, barva, o.mehko(ime, o.izrez(m.x, y, m.w, m.y + m.h - y, g)), motnost);
   };
   // epruveta z izvlečkom rdečega zelja (2 mL vzorca + 2 mL izvlečka)
   if (st.zelje) {
@@ -47,7 +49,7 @@ export function risiPh(o, meta, st) {
   // čaša s 100 mL vzorca; elektroda v vzorcu ali dvignjena
   const C = meta.casa, hc = visinaIzProstornine(C.VodH, PH_KOLICINE.casaMl), yc = S.casaDno - hc * k;
   const rob = C.notranjiPolmer * k * Math.tan((meta.merila.visinaKamere.ph * Math.PI) / 180) + 4 * k;
-  const { barva, motnost } = barvaVzorca(st.vzorec);
+  const { barva, motnost: a } = barvaVzorca(st.vzorec), E = meta.epruveta, motnost = motnostCase(a, 2 * C.notranjiPolmer, E.premer - 2 * E.stena);
   if (st.elektroda) {
     o.slika("ph-el-v", g);
     polna("ph-el-v-polna", "ph-el-v-debelina", yc, rob, barva, motnost);
@@ -63,9 +65,9 @@ export function risiPh(o, meta, st) {
   const [lz, dz, ls] = S.lcd, [w, hh] = meta.zaslon;
   const mx = `matrix(${(dz[0] - lz[0]) / w} ${(dz[1] - lz[1]) / w} ${(ls[0] - lz[0]) / hh} ${(ls[1] - lz[1]) / hh} ${lz[0]} ${lz[1]})`;
   const zg = s("g", { transform: mx, fill: "rgb(24,28,24)", "font-family": "ui-monospace, Menlo, Consolas, monospace", "font-weight": 700 }, g);
-  s("text", { x: w - 13, y: hh * 0.78, "font-size": hh * 0.7, "text-anchor": "end", class: "lab-foto-ph-lcd" }, zg, zaslonPh(st.elektroda ? st.odcitek : null));
-  s("text", { x: w - 2.5, y: hh * 0.78, "font-size": hh * 0.3, "text-anchor": "end" }, zg, "pH");
-  if (!st.cal) s("text", { x: 3, y: hh * 0.3, "font-size": hh * 0.2 }, zg, "CAL ?");
+  s("text", { x: w - 13, y: hh * 0.84, "font-size": hh * velikostStevilk("13,70", w - 17, hh, 0.7), "text-anchor": "end", class: "lab-foto-ph-lcd" }, zg, zaslonPh(st.elektroda ? st.odcitek : null)); // velikost za 5 znakov: motor odčitek osvežuje brez risanja
+  s("text", { x: w - 2.5, y: hh * 0.84, "font-size": hh * 0.3, "text-anchor": "end" }, zg, "pH");
+  if (!st.cal) s("text", { x: 3, y: hh * 0.24, "font-size": hh * 0.2 }, zg, "CAL ?");
   // napisi
   const yN = S.pult + 11;
   label(o.g, S.epruveta[0], yN, "rdeče zelje", "lbl small");

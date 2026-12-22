@@ -4,7 +4,7 @@
 // v bučki in epruveti, odčitka tehtnice in štoparice, plamen ali tleča trska z dimom. Izris je brezbarven, zasloni so
 // prazni, plamena ni.
 import { s, label } from "./kit.js";
-import { visinaIzProstornine } from "./foto.js";
+import { visinaIzProstornine, velikostStevilk } from "./foto.js";
 import { zarenje, nasici } from "./foto-plamenska.js";
 
 export const OKNA_CO2 = { co2: [0, 0, 400, 300] };
@@ -36,14 +36,7 @@ export function risiCo2(o, meta, st) {
   const S = meta.sidra.co2, g = o.okno("co2"), k = meta.merila.co2, kx = meta.merila.vodoravno, F = meta.bucka;
   const el = (meta.merila.visinaKamere.co2 * Math.PI) / 180;
   o.slika("co2", g);
-  // izrezi z mehkim robom (1,5 enote): šum izrisa in stiskanje ne pustita vidnega pravokotnika
-  const mehko = (ime, parent, rob = 1.5) => {
-    const m = meta.sloji[ime], id = o.id("m"), fid = o.id("g");
-    s("feGaussianBlur", { stdDeviation: rob / 2 }, s("filter", { id: fid, x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, o.defs));
-    const mk = s("mask", { id, maskUnits: "userSpaceOnUse", x: m.x, y: m.y, width: m.w, height: m.h }, o.defs);
-    s("rect", { x: m.x + rob, y: m.y + rob, width: m.w - 2 * rob, height: m.h - 2 * rob, fill: "#fff", filter: `url(#${fid})` }, mk);
-    return s("g", { mask: `url(#${id})` }, parent);
-  };
+  const mehko = (ime, parent) => o.mehko(ime, parent); // izrezi z mehkim robom (1,5 enote)
   const [cx, yDno] = S.buckaDno;
   // ---- tekočina v bučki (polna slika, odrezana na gladini iz modela; barva po Beer–Lambertu)
   const hh = st.V > 0 ? Math.min(F.polnaMm, visinaIzProstornine(F.VodH, st.V)) : 0, yL = yDno - hh * k;
@@ -108,7 +101,7 @@ export function risiCo2(o, meta, st) {
   const lcd = ([lz, dz, ls], [w, hh2], txt, enota) => {
     const mx = `matrix(${(dz[0] - lz[0]) / w} ${(dz[1] - lz[1]) / w} ${(ls[0] - lz[0]) / hh2} ${(ls[1] - lz[1]) / hh2} ${lz[0]} ${lz[1]})`;
     const zg = s("g", { transform: mx, fill: "rgb(24,28,24)", "font-family": "ui-monospace, Menlo, Consolas, monospace", "font-weight": 700 }, g);
-    s("text", { x: w - 9, y: hh2 * 0.8, "font-size": hh2 * 0.72, "text-anchor": "end", class: "lab-foto-co2-lcd" }, zg, txt);
+    s("text", { x: w - 9, y: hh2 * 0.8, "font-size": hh2 * velikostStevilk(txt, w - 13, hh2, 0.72), "text-anchor": "end", class: "lab-foto-co2-lcd" }, zg, txt);
     s("text", { x: w - 2, y: hh2 * 0.8, "font-size": hh2 * 0.32, "text-anchor": "end" }, zg, enota);
   };
   lcd(S.lcdTehtnica, meta.zasloni.tehtnica, zaslon(st.masa, 2), "g");

@@ -149,10 +149,10 @@ def baterija(zb, cx, cy):
 
 
 def ploscica(zb, cx, cy):
-    """Podstavek lučke (PVC 80 × 44 × 12 mm) z rdečo (vhod) in črno (izhod) 4-mm vtičnico."""
+    """Podstavek lučke (PVC 80 × 44 × 12 mm) z dvema sivima 4-mm vtičnicama (lučka nima polaritete na podstavku; barvi vtičev sledita vezju)."""
     kvader("lucka-plosca", 80, 44, 12, snov("plosca-siva", (0.72, 0.74, 0.75), 0.42, zrnatost=0.2, merilo=800), zb, (cx, cy, 0), posnetje=2)
-    vticnica("lucka-vt-rdeca", "rdeca", zb, (cx - 30, cy - 8, 12))
-    vticnica("lucka-vt-crna", "crna", zb, (cx + 30, cy - 8, 12))
+    vticnica("lucka-vt-vhod", "siva", zb, (cx - 30, cy - 8, 12))
+    vticnica("lucka-vt-izhod", "siva", zb, (cx + 30, cy - 8, 12))
     return dict(vhod=(cx - 30, cy - 8, 16.0), izhod=(cx + 30, cy - 8, 16.0))
 
 
@@ -305,20 +305,7 @@ def prevodnost():
         plosci[ime] = (c[0], c[1], z_dno + PL["visina"] - 5)
         f = c[0] - s_ * PL["debelina"] / 2 * n_[0], c[1] - s_ * PL["debelina"] / 2 * n_[1]   # notranja ploskev
         potop[ime] = [(f[0] + k * PL["sirina"] / 2 * t_[0], f[1] + k * PL["sirina"] / 2 * t_[1], z) for k, z in ((-1, dnoc + CASA_GL), (1, dnoc + CASA_GL), (-1, z_dno))]
-    # mehurčki elektrolize: vodik na katodi (−, leva), na anodi (+) manj (klor se delno raztopi, baker se raztaplja)
-    rnd = random.Random(11)
-    zrak = steklo("mehur", 1.0 / N_VODA)
-    for ime, st_n in (("L", 70), ("D", 22)):
-        s_ = -1 if ime == "L" else 1
-        c = plosci[ime]
-        for i in range(st_n):
-            r = rnd.uniform(0.25, 0.8)
-            u = rnd.uniform(-PL["sirina"] / 2 + 1, PL["sirina"] / 2 - 1)
-            zz = z_dno + 1 + rnd.random() ** 0.7 * (CASA_GL - PL["nad_dnom"] - 2.5)
-            off = -s_ * (PL["debelina"] / 2 + r + rnd.uniform(0, 1.5))
-            bm_ = bmesh.new(); bmesh.ops.create_uvsphere(bm_, u_segments=12, v_segments=8, radius=r * MM)
-            me = bpy.data.meshes.new(f"meh{ime}{i}"); bm_.to_mesh(me); bm_.free(); gladko(me, 180)
-            predmet(f"meh{ime}{i}", me, zrak, "mehurcki", (c[0] + off * n_[0] + u * t_[0], c[1] + off * n_[1] + u * t_[1], zz))
+    # mehurčke elektrolize nariše aplikacija (foto-prevodnost.js, mehurckiPloscic): izrisani so bili na ploskvi, ki je kamera ne vidi
     # sponki na ploščicah: os v ravnini ploščice, nagnjena nazaj; čeljusti se zapirata v smeri normale ploščice
     nag = math.radians(28)
     zad_tek = {}
@@ -394,7 +381,6 @@ def prevodnost():
         sloji.append(dict(ime="vzorec-" + id_, pogled=E, vidno=osn + ["vzorec-" + id_], izrez=okvir_predmetov(E, ["vzorec-" + id_], 14)))
     ok_c = okvir_predmetov(E, ["vzorec-tekocina", "plosci"], 14)
     sloji.append(dict(ime="vzorec-tekocina", pogled=E, vidno=osn + ["vzorec-tekocina", "plosci"], izrez=ok_c))
-    sloji.append(dict(ime="vzorec-tekocina-mehurcki", pogled=E, vidno=osn + ["vzorec-tekocina", "plosci", "mehurcki"], izrez=ok_c))
     sloji.append(dict(ime="sponke-tekocina", pogled=E, vidno=["studio", "sponke-tekocina"], lovilci=lov + ["plosci"], vrsta="prosojno", izrez=okvir_predmetov(E, ["sponke-tekocina"], 8)))
     for m_ in ("privlaci", "blizu"):
         sloji.append(dict(ime="magnet-" + m_, pogled=E, vidno=["studio", "magnet-" + m_], lovilci=lov, vrsta="prosojno", izrez=okvir_predmetov(E, ["magnet-" + m_], 10)))

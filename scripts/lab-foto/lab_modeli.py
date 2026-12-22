@@ -626,7 +626,7 @@ def deska_z_luknjami(ime, sx, sy, sz, luknje, r, mat, zb="prizor", premik=(0, 0,
 
 def vticnica(ime, barva, zb, premik, smer="z"):
     """4-mm varnostna vtičnica: barvni obroč Ø 11 mm in temna luknja."""
-    m = snov(f"vticnica-{ime.split('-')[-1]}-{barva}", {"rdeca": (0.62, 0.02, 0.02), "crna": (0.02, 0.02, 0.022), "modra": (0.03, 0.12, 0.5)}[barva], 0.35)
+    m = snov(f"vticnica-{ime.split('-')[-1]}-{barva}", {"rdeca": (0.62, 0.02, 0.02), "crna": (0.02, 0.02, 0.022), "modra": (0.03, 0.12, 0.5), "siva": (0.16, 0.165, 0.17)}[barva], 0.35)
     valj(ime, 5.5, 4, m, zb, premik, os=smer, posnetje=0.8, n=32)
     lukn = snov("luknja", (0.004, 0.004, 0.004), 0.9)
     d = {"z": (0, 0, 4.02), "y": (0, 4.02, 0)}[smer] if smer == "z" else (0, -0.02, 0)

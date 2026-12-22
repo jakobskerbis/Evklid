@@ -84,7 +84,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
   if (st.hitrost > 1) label(o.g, 360, 30, `čas teče ×${st.hitrost}`, "lab-warn small");
   const d = S.merilo50[1] - S.merilo50[0];
   s("path", { d: `M${392 - d},${292} v-4 h${d} v4`, class: "lab-scale lab-ek-mizacrta" }, o.g);
-  label(o.g, 392 - d / 2, 285, "5 cm", "lab-ek-miza");
+  label(o.g, 392 - d / 2, 280, "5 cm", "lab-ek-miza");
 
   // ---- dno posode s kovino, povečano 4×
   if (kos) {
@@ -93,7 +93,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     o.tekocina(ime, `${ime}-debelina`, st.barva, w);
     kovina(o, w, meta, "dno", pos, pk, st, `${ime}-debelina`);
     w.okvir();
-    label(w.zunaj, 75, 88, `kovina, povečano ${Math.round(kd / k)}×`, "lbl small");
+    label(w.zunaj, 75, 13, `kovina, povečano ${Math.round(kd / k)}×`, "lbl small");
     if (st.mehurcki > 0) {
       const [ox, oy, ow, oh] = OKNA_KOVINE.dno, yl = (pos === "casa" ? D.casaDno : D.buckaDno) - visinaIzProstornine(Bm.VodH, st.V) * kd;
       const [xa, xb, yt] = meta.kovina.obseg[`dno-${pos}-${pk.obl}`];
@@ -107,19 +107,20 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     const L = meta.sidra.lupa, ul = meta.brizga.mmNaML * meta.merila.vodoravno.lupa, w = o.okno("lupa");
     o.slika("lupa", w);
     if (!st.batIzpadel) o.slika("lupa-bat", w);
-    lestvica(w, L.crte, (v) => L.sredina + (v - p) * ul, Math.max(0, Math.ceil(p - 21)), Math.min(100, Math.floor(p + 21)), 1.1, 11);
+    lestvica(w, L.crte, (v) => L.sredina + (v - p) * ul, Math.max(0, Math.ceil(p - 21)), Math.min(100, Math.floor(p + 21)), 1.1, 11, OKNA_KOVINE.lupa[2]);
     w.okvir();
     label(w.zunaj, 230, 12, `rob bata, povečano ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
   }
 }
 
 // Lestvica na sprednji strani valja brizge: 1 mL kratka, 5 mL srednja, 10 mL dolga črta s številko (tisk, temno).
-function lestvica(g, C, X, od, do_, sw, fs) {
+function lestvica(g, C, X, od, do_, sw, fs, sirina = Infinity) { // sirina okna: številke, ki bi jih rob odrezal (»20« → »2«), izpusti
   const t = s("g", { stroke: "rgb(28,30,32)", "stroke-opacity": 0.88, "stroke-width": sw, fill: "rgb(28,30,32)" }, g);
   for (let v = od; v <= do_; v++) {
     const x = X(v), y1 = v % 10 === 0 ? C.dolga : v % 5 === 0 ? C.srednja : C.kratka;
     s("line", { x1: x, y1: C.spodaj, x2: x, y2: y1 }, t);
-    if (v % 10 === 0) s("text", { x, y: C.stevilke, "font-size": fs, "text-anchor": "middle", stroke: "none", "font-weight": 600, style: "font-variant-numeric:tabular-nums" }, t, String(v));
+    const pol = 0.33 * fs * String(v).length;
+    if (v % 10 === 0 && (sirina === Infinity || (x - pol > 2 && x + pol < sirina - 2))) s("text", { x, y: C.stevilke, "font-size": fs, "text-anchor": "middle", stroke: "none", "font-weight": 600, style: "font-variant-numeric:tabular-nums" }, t, String(v));
   }
 }
 

@@ -459,7 +459,7 @@ export function labPrevodnost(el) {
     const m = MATERIALI[st.mat];
     svg.setAttribute("aria-label", `Baterija 4,5 V, ${st.ind === "led" ? "LED" : "žarnica"} in dve sponki${m.tekocina ? " na bakrenih ploščicah v čaši" : ""}; med njima ${m.name}. ${st.ind === "led" ? "LED" : "Žarnica"} ${stanje[t.stanje]}.`);
     // Fotografski prikaz (foto-prevodnost.js): snov, lučka, vezava, svetlost, mehurčki in odčitek iz modela na izrisanih slojih.
-    if (foto.risi((o, meta) => risiPrevodnost(o, meta, { mat: st.mat, ime: m.name, tekocina: !!m.tekocina, ind: st.ind, b: t.b, am: st.am, obmocje: st.amRange, varovalka: st.fuse,
+    if (foto.risi((o, meta) => risiPrevodnost(o, meta, { mat: st.mat, ime: m.name, tekocina: !!m.tekocina, ind: st.ind, b: t.b, stanje: t.stanje, am: st.am, obmocje: st.amRange, varovalka: st.fuse,
       I: st.am && st.fuse ? 0 : t.I, odcitek: !st.am ? "" : st.fuse ? "0.0" : reading ? reading.text : "", magnet: st.magnet, privlaci: !!m.magnet, mehurcki: t.mehurcki }))) return;
     const wire = (d) => s("path", { d, class: "lab-wire" }, svg);
     // baterija 4,5 V (ploščata), + levo, − desno

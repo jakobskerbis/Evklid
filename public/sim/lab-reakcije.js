@@ -1226,7 +1226,8 @@ export function labPlamenska(el, opts = {}) {
     if (on) {
       const sp = B.spekter();
       const vis = sp.map((q) => ({ ...q, v: q.I * (B.steklo ? kobalt(q.l) : 1) }));
-      const max = Math.max(1e-9, ...vis.filter((q) => q.el || q.vir === "saje").map((q) => q.v * eye(q.l)));
+      const naj = (v) => Math.max(1e-9, ...vis.filter((q) => q.el || q.vir === "saje").map((q) => v(q) * eye(q.l)));
+      const max = Math.max(naj((q) => q.v), 0.05 * naj((q) => q.I)); // tudi glede na svetlost brez stekla: natrijeva črta za kobaltovim steklom (~0,1 %) ne sme ostati polna
       for (const q of vis) {
         const b = Math.min(1, ((q.v * eye(q.l)) / max) ** 0.45);
         if (b < 0.04 || q.l < 400 || q.l > 780) continue;

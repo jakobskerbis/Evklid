@@ -7,19 +7,19 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import SL from "../../public/i18n/sl.js";
-import { fotoVklopljen, fotoIzbran, vodnikiKroga, visinaIzProstornine, eksponent, gostota, OKNA_TITRACIJA, OKNA_DOKAZ, OKNA_KROG } from "../../public/sim/foto.js";
+import { fotoVklopljen, fotoIzbran, vodnikiKroga, visinaIzProstornine, eksponent, gostota, velikostStevilk, OKNA_TITRACIJA, OKNA_DOKAZ, OKNA_KROG } from "../../public/sim/foto.js";
 import { BIRETA } from "../../public/sim/lab-model-titracija.js";
 import { LOADS, UPOR, AM_RANGES, VM_RANGES, Co2Bench, ACIDS, APNICA } from "../../public/sim/lab-model.js";
 import { BANDS } from "../../public/sim/lab-fiz.js";
-import { OKNA_PH, barvaVzorca, gladinaEpruvete, zaslonPh } from "../../public/sim/foto-ph.js";
+import { OKNA_PH, barvaVzorca, gladinaEpruvete, zaslonPh, motnostCase } from "../../public/sim/foto-ph.js";
 import { PH_VZORCI, PH_KOLICINE } from "../../public/sim/lab-model-indikatorji.js";
-import { OKNA_PLAMENSKA, SPEKTROSKOP_FOTO, oblikaPlamena, barvaVzorca as barvaSoli, barvePlamena, kobaltovoSteklo, zarenje, nasici } from "../../public/sim/foto-plamenska.js";
-import { PlamenBench, VZORCI, barvaSpektra, spekterPlamena, spekterSoli } from "../../public/sim/lab-model-reakcije.js";
+import { OKNA_PLAMENSKA, SPEKTROSKOP_FOTO, oblikaPlamena, barvaVzorca as barvaSoli, barvePlamena, kobaltovoSteklo, zarenje, nasici, jakostSoli } from "../../public/sim/foto-plamenska.js";
+import { PlamenBench, VZORCI, imeBarve, barvaSpektra, spekterPlamena, spekterSoli } from "../../public/sim/lab-model-reakcije.js";
 import { OKNA_CO2, BARVE_TEKOCIN, meriloKupcka, visinaPene, zaslon } from "../../public/sim/foto-co2.js";
 import { OKNA_KOVINE, F0, prikazKovine } from "../../public/sim/foto-kovine.js";
 import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench } from "../../public/sim/lab-model-elektrokemija.js";
 
-import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
+import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostNitke, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
 import { MATERIALI, TESTER, tester } from "../../public/sim/lab-model-elektrika.js";
 const FOTO = path.resolve("public/sim/foto");
 const meta = (p) => JSON.parse(fs.readFileSync(path.join(FOTO, p, "meta.json"), "utf8"));
@@ -348,7 +348,7 @@ test("prevodnost: vsaka snov iz modela ima sloj, sponki 6 cm narazen, celica v �
     else assert.ok(V.trdne.includes(id) && m.sloji[`vzorec-${id}`], `${id}: sloj vzorca`);
   }
   assert.equal(V.trdne.length + V.tekocine.length, Object.keys(MATERIALI).length);
-  for (const n of ["vzorec-tekocina", "vzorec-tekocina-mehurcki", "sponke-tekocina", "magnet-privlaci", "magnet-blizu", "gumb-200m", "gumb-10"]) assert.ok(m.sloji[n], n);
+  for (const n of ["vzorec-tekocina", "sponke-tekocina", "magnet-privlaci", "magnet-blizu", "gumb-200m", "gumb-10"]) assert.ok(m.sloji[n], n);
   for (const n of ["zarnica", "led"]) assert.ok(m.sloji[`ind-${n}`] && m.sloji[`ind-${n}-sveti`], `lučka ${n} in njen sveteči sloj`);
   // kos snovi med sponkama je dolg 6 cm (model: R = ρ · 0,06 m / S); kamera ortografska, stični točki na isti višini
   assert.equal(V.razmikMm, 60);
@@ -400,6 +400,40 @@ test("prevodnost: svetenje in mehurčki iz modela, ne iz slike", () => {
   const led = tester("slana1", "led"), zar = tester("slana20", "zarnica");
   assert.ok(led.mehurcki && prosojnostMehurckov(led.I) > 0.25 && prosojnostMehurckov(zar.I) > prosojnostMehurckov(led.I));
   assert.ok(!tester("destilirana", "zarnica").mehurcki);
+  // žarnica: »ne sveti« je brez žareče nitke, »sveti šibko« (grafit, slana voda 20 %) pa je jasno viden (pregled 22. 12.: prej 0,28 in komaj opazno)
+  for (const id of ["grafit", "slana20"]) {
+    const t = tester(id, "zarnica");
+    assert.equal(t.stanje, "sibko", id);
+    assert.ok(prosojnostNitke(t.b, t.stanje) > 0.6, id);
+  }
+  const ne = tester("slana5", "zarnica");
+  assert.equal(ne.stanje, "ne");
+  assert.equal(prosojnostNitke(ne.b, ne.stanje), 0);
+});
+
+test("zasloni na fotografiji: pH 13,70 in štoparica nad 100 s ostaneta na zaslonu (prej je prva števka padla na okvir: 3,70)", () => {
+  const sirina = (txt, v) => txt.length * 0.6 * v; // pisava s stalno širino znaka
+  const [w, hh] = meta("ph").zaslon;
+  assert.ok(sirina("13,70", hh * velikostStevilk("13,70", w - 17, hh, 0.7)) <= w - 13 - 3);
+  const [ws, hs] = meta("co2").zasloni.stoparica;
+  for (const txt of ["9,9", "180,0", "1000,0"]) assert.ok(sirina(txt, hs * velikostStevilk(txt, ws - 13, hs, 0.72)) <= ws - 9 - 3, txt);
+});
+
+test("ph: mleko in zobna pasta sta v čaši neprosojna, čeprav sta v ozki epruveti le motna", () => {
+  const m = meta("ph"), D = 2 * m.casa.notranjiPolmer, d = m.epruveta.premer - 2 * m.epruveta.stena;
+  assert.ok(D / d > 3 && D / d < 7, `razmerje ${D / d}`);
+  assert.ok(motnostCase(PH_VZORCI.mleko.a, D, d) > 0.95 && motnostCase(PH_VZORCI.pasta.a, D, d) > 0.9);
+  assert.equal(motnostCase(0, D, d), 0);
+});
+
+test("plamenska: baker skozi kobaltovo steklo je moder, svetel plamen je viden tudi za steklom, šibki plameni so bledi", () => {
+  assert.equal(imeBarve(barvaSpektra([{ l: 465, I: 1, w: 0 }]).xyz), "modra");
+  assert.match(imeBarve(barvaSpektra(spekterSoli({ Cu: 1 }), { steklo: true }).xyz), /modra$/);
+  assert.match(imeBarve(barvaSpektra(spekterSoli({ K: 1 })).xyz), /vijolična$/);
+  const brez = barvePlamena({ zrak: 0 }), za = barvePlamena({ zrak: 0, steklo: true });
+  assert.ok(za.sajeA === brez.sajeA && za.sajeA > 0.5, `saje za steklom ${za.sajeA}`);
+  assert.equal(jakostSoli(11.6), 1);
+  assert.ok(jakostSoli(0.018) > 0.4 && jakostSoli(0.018) < 0.6);
 });
 
 test("kovine: brizga, posodi in kovina v merilu; bat, barve in količina kovine samo iz modela", () => {

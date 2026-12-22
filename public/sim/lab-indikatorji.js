@@ -59,7 +59,7 @@ export function labPh(el) {
   const zadnji = {}; // id → zadnji odčitek (za razvrščanje)
   let cur = "kis", show = { zelje: null, papir: null }, asked = false, askedR = false, dilMeasured = false;
 
-  const goggles = toggle("zaščitna očala", false, (v) => ((B.goggles = v), v && log.push("Nadel si si zaščitna očala.", "ok")));
+  const goggles = toggle("zaščitna očala", false, (v) => ((B.goggles = v), v && log.push("Nadel si si zaščitna očala.", "ok"), draw()));
   const sampleSel = select({ label: "vzorec", options: ids.map((k) => [k, `${nr(k)}. ${PH_VZORCI[k].name}`]), value: cur, onChange: (v) => ((cur = v), (show = { zelje: null, papir: null }), status(), draw()) });
   const dilBtn = button("Razredči 10-krat z destilirano vodo", () => dilute());
   const cabBtn = button("Dodaj izvleček rdečega zelja", () => zelje(), "primary small");
@@ -210,10 +210,10 @@ export function labPh(el) {
 
   ticker(el, (dt) => {
     B.step(dt);
-    const v = B.readPH();
+    const v = B.elektroda.v === cur ? B.readPH() : null; // elektroda ni v izbranem vzorcu: brez odčitka (kot risba in fotografija)
     meterL.set(v == null ? "" : num(v, 2), "pH", B.cal ? "umerjen" : "ni umerjen");
     const z = svg.querySelector(".lab-foto-ph-lcd"); // zaslon pH-metra na fotografiji
-    if (z) z.textContent = zaslonPh(B.elektroda.v === cur ? v : null);
+    if (z) z.textContent = zaslonPh(v);
   }, 250);
 
   // ---------------------------------------------------------------- risba (1 cm = 10 px)
