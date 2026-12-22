@@ -62,6 +62,26 @@ private theorem cos_nic (l : ℝ) (hl : 0 < l) : IsLeast {x : ℝ | 0 < x ∧ Re
   rw [h₁, le_div_iff₀ hl] at h₂
   linarith
 
+private theorem abs_cos_ena (l : ℝ) (hl : 0 < l) :
+    IsLeast {x : ℝ | 0 < x ∧ |Real.cos (2 * Real.pi * x / l)| = 1} (l / 2) := by
+  refine ⟨⟨by positivity, by rw [(cos_minus l hl).1.2]; norm_num⟩, ?_⟩
+  rintro x ⟨hx, h⟩
+  refine (sin_nic l hl).2 ⟨hx, ?_⟩
+  have := Real.sin_sq_add_cos_sq (2 * Real.pi * x / l)
+  rw [← sq_abs (Real.cos _), h] at this
+  exact pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+
+private theorem najnizja_frekvenca (c s : ℝ) (hc : 0 < c) (hs : 0 < s) :
+    IsLeast {x : ℝ | 0 < x ∧ Real.cos (2 * Real.pi * s / (c / x)) = -1} (c / (2 * s)) := by
+  have hπ := Real.pi_pos
+  refine ⟨⟨by positivity, by
+    rw [show 2 * Real.pi * s / (c / (c / (2 * s))) = Real.pi by field_simp, Real.cos_pi]⟩, ?_⟩
+  rintro x ⟨hx, h⟩
+  have e := (cos_minus (c / s) (by positivity)).2 ⟨hx, by
+    rwa [show 2 * Real.pi * x / (c / s) = 2 * Real.pi * s / (c / x) by field_simp]⟩
+  calc c / (2 * s) = c / s / 2 := by field_simp
+    _ ≤ x := e
+
 /-! ## Valovanje -/
 
 /-- V enem nihajnem času t₀ napreduje valovanje za eno valovno dolžino; frekvenca je ν = 1/t₀. Velja za val na vrvi,
@@ -69,7 +89,8 @@ zvok in svetlobo.
 obrazec: »c = \lambda \nu«
 obrazec: »c = \lambda\,\nu«
 obrazec: »\nu = \dfrac{c}{\lambda}«
-obrazec: »v = f\lambda« -/
+obrazec: »v = f\lambda«
+obrazec: »c = \lambda_1 \nu_1« -/
 theorem hitrost_valovanja (c l ν t₀ : ℝ) (hl : 0 < l) (ht₀ : 0 < t₀) (hν : ν = 1 / t₀) (h : c = l / t₀) :
     c = l * ν ∧ ν = c / l := by
   subst hν h
@@ -78,30 +99,35 @@ theorem hitrost_valovanja (c l ν t₀ : ℝ) (hl : 0 < l) (ht₀ : 0 < t₀) (h
 example := hitrost_valovanja 12 6 2 0.5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Val ima ob nekem času obliko cos(2πx/λ), greben je pri x = 0. Prvi naslednji greben je na razdalji g, prva dolina na
-razdalji d. Pri stoječem valovanju ima odklon obliko sin(2πx/λ), prvi vozel za krajiščem je na razdalji v.
+razdalji d. Pri stoječem valovanju ima odklon obliko sin(2πx/λ), prvi vozel za krajiščem je na razdalji v; merjeno od hrbta je
+amplituda |cos(2πx/λ)|, sosednji hrbet je na razdalji b.
 obrazec: »\lambda = d«
 obrazec: »\lambda = 2d«
 obrazec: »d = \dfrac{\lambda}{2}« -/
-theorem razdalje_v_valu (l g d v : ℝ) (hl : 0 < l)
+theorem razdalje_v_valu (l g d v b : ℝ) (hl : 0 < l)
     (hg : IsLeast {x : ℝ | 0 < x ∧ Real.cos (2 * Real.pi * x / l) = 1} g)
     (hd : IsLeast {x : ℝ | 0 < x ∧ Real.cos (2 * Real.pi * x / l) = -1} d)
-    (hv : IsLeast {x : ℝ | 0 < x ∧ Real.sin (2 * Real.pi * x / l) = 0} v) : l = g ∧ l = 2 * d ∧ v = l / 2 := by
+    (hv : IsLeast {x : ℝ | 0 < x ∧ Real.sin (2 * Real.pi * x / l) = 0} v)
+    (hb : IsLeast {x : ℝ | 0 < x ∧ |Real.cos (2 * Real.pi * x / l)| = 1} b) :
+    l = g ∧ l = 2 * d ∧ v = l / 2 ∧ b = l / 2 := by
   have h₁ := hg.unique (cos_ena l hl)
   have h₂ := hd.unique (cos_minus l hl)
   have h₃ := hv.unique (sin_nic l hl)
-  exact ⟨h₁.symm, by linarith, h₃⟩
+  exact ⟨h₁.symm, by linarith, h₃, hb.unique (abs_cos_ena l hl)⟩
 
-example := razdalje_v_valu 6 6 (6 / 2) (6 / 2) (by norm_num) (cos_ena 6 (by norm_num)) (cos_minus 6 (by norm_num))
-  (sin_nic 6 (by norm_num))
+example := razdalje_v_valu 6 6 (6 / 2) (6 / 2) (6 / 2) (by norm_num) (cos_ena 6 (by norm_num)) (cos_minus 6 (by norm_num))
+  (sin_nic 6 (by norm_num)) (abs_cos_ena 6 (by norm_num))
 
-/-- Zvočnika nihata v fazi, v točki se seštejeta vala z razliko poti Δs. Oslabitev je pri cos(2πΔs/λ) = −1; pri najnižji
-frekvenci je Δs najmanjša taka razlika poti.
+/-- Zvočnika nihata v fazi s frekvenco ν, hitrost zvoka je c, λ = c/ν. V točki se seštejeta vala z razliko poti s; oslabitev je
+pri cos(2πs/λ) = −1. Najnižja frekvenca, pri kateri pride do nje, je ν.
 obrazec: »\Delta s = \dfrac{\lambda}{2}« -/
-theorem prva_oslabitev (l s : ℝ) (hl : 0 < l) (h : IsLeast {x : ℝ | 0 < x ∧ Real.cos (2 * Real.pi * x / l) = -1} s) :
-    s = l / 2 :=
-  h.unique (cos_minus l hl)
+theorem prva_oslabitev (c s ν l : ℝ) (hc : 0 < c) (hs : 0 < s) (hl : l = c / ν)
+    (h : IsLeast {x : ℝ | 0 < x ∧ Real.cos (2 * Real.pi * s / (c / x)) = -1} ν) : s = l / 2 := by
+  rw [hl, h.unique (najnizja_frekvenca c s hc hs)]
+  field_simp
 
-example := prva_oslabitev 6 (6 / 2) (by norm_num) (cos_minus 6 (by norm_num))
+example := prva_oslabitev 340 2 (340 / (2 * 2)) 4 (by norm_num) (by norm_num) (by norm_num)
+  (najnizja_frekvenca 340 2 (by norm_num) (by norm_num))
 
 /-- Stoječe valovanje na vrvi dolžine L. Pri vpetem krajišču x = 0 je odklon sorazmeren s sin(2πx/λ). Drugo krajišče je
 vpeto (odklon nič) ali prosto (hrbet, cos = 0).
@@ -142,13 +168,12 @@ obrazec: »\nu_n = n\,\nu_1«
 obrazec: »\nu_k = k\nu_1«
 obrazec: »\nu_1 = \dfrac{c}{2L}«
 obrazec: »\lambda_1 = 2L«
-obrazec: »c = \lambda_1 \nu_1«
 obrazec: »n = N_{vozlov} - 1«
 obrazec: »t_0 = \dfrac{1}{\nu_n}« -/
 theorem lastna_nihanja (n N : ℕ) (L c l l₁ ν ν₁ t₀ : ℝ) (hn : 0 < n) (hL : 0 < L)
     (h : L = ∑ _i : Fin n, l / 2) (h₁ : L = l₁ / 2) (hc : c = l * ν) (hc₁ : c = l₁ * ν₁) (hN : N = n + 1)
     (hν : ν = 1 / t₀) :
-    ν = n * c / (2 * L) ∧ ν = n * ν₁ ∧ ν₁ = c / (2 * L) ∧ l₁ = 2 * L ∧ c = l₁ * ν₁ ∧ n = N - 1 ∧ t₀ = 1 / ν := by
+    ν = n * c / (2 * L) ∧ ν = n * ν₁ ∧ ν₁ = c / (2 * L) ∧ l₁ = 2 * L ∧ n = N - 1 ∧ t₀ = 1 / ν := by
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have e₁ : l₁ = 2 * L := by linarith
@@ -156,7 +181,7 @@ theorem lastna_nihanja (n N : ℕ) (L c l l₁ ν ν₁ t₀ : ℝ) (hn : 0 < n)
                                    field_simp
   have e₃ : l = 2 * L / n := by rw [h]; field_simp
   have e₄ : ν = n * c / (2 * L) := by rw [hc, e₃]; field_simp
-  exact ⟨e₄, by rw [e₄, e₂]; ring, e₂, e₁, hc₁, by omega, by rw [hν, one_div_one_div]⟩
+  exact ⟨e₄, by rw [e₄, e₂]; ring, e₂, e₁, by omega, by rw [hν, one_div_one_div]⟩
 
 example := lastna_nihanja 3 4 6 8 4 12 2 (2 / 3) 0.5 (by norm_num) (by norm_num)
   (by norm_num [Finset.sum_const]) (by norm_num) (by norm_num) (by norm_num) rfl (by norm_num)
@@ -480,21 +505,83 @@ example := planparalelna_plosca 1 2 (Real.pi / 2) (Real.pi / 3) 1 (by rw [Real.c
   (by rw [Real.cos_pi_div_three]; norm_num)
   (by rw [show Real.pi / 2 - Real.pi / 3 = Real.pi / 6 by ring, Real.sin_pi_div_six]; norm_num)
 
-/-- Simetričen prehod: na obeh ploskvah sta vpadni oz. izstopni kot α in notranji kot β. Notranja kota merita skupaj
-kot prizme φ (vsota kotov v trikotniku). Na vsaki ploskvi se žarek odkloni za α − β; na meji z zrakom velja
-lomni zakon.
+private theorem prizma_min (n α β a b φ i : ℝ) (hn : 1 ≤ n) (hs : a + b = φ) (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (ha : a < Real.pi / 2) (hb : b < Real.pi / 2) (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β) (hα : α ≤ Real.pi / 2) (hβ : β ≤ Real.pi / 2)
+    (h₁ : Real.sin α = n * Real.sin a) (h₂ : Real.sin β = n * Real.sin b) (hi : i ≤ Real.pi / 2)
+    (h : Real.sin i = n * Real.sin (φ / 2)) : 2 * i - φ ≤ (α - a) + (β - b) := by
+  have hπ := Real.pi_pos
+  have mono : ∀ x y : ℝ, 0 ≤ x → x < Real.pi / 2 → 0 ≤ y → Real.sin y = n * Real.sin x → x ≤ y := by
+    intro x y hx hx' hy e
+    by_contra hc
+    have h₃ : Real.sin y < Real.sin x := Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith) hx'.le (not_le.mp hc)
+    have : 0 ≤ Real.sin x := Real.sin_nonneg_of_nonneg_of_le_pi hx (by linarith)
+    nlinarith
+  have k₁ := mono a α ha0 ha hα0 h₁
+  have k₂ := mono b β hb0 hb hβ0 h₂
+  have e₁ : Real.sin ((α + β) / 2) * Real.cos ((α - β) / 2) = n * (Real.sin (φ / 2) * Real.cos ((a - b) / 2)) := by
+    have u := Real.sin_add_sin α β
+    have v := Real.sin_add_sin a b
+    rw [hs] at v; rw [h₁, h₂] at u; linear_combination (-1/2) * u + (n / 2) * v
+  have e₂ : Real.sin ((α - β) / 2) * Real.cos ((α + β) / 2) = n * (Real.sin ((a - b) / 2) * Real.cos (φ / 2)) := by
+    have u := Real.sin_sub_sin α β
+    have v := Real.sin_sub_sin a b
+    rw [hs] at v; rw [h₁, h₂] at u; linear_combination (-1/2) * u + (n / 2) * v
+  suffices i ≤ (α + β) / 2 by linarith
+  rcases eq_or_lt_of_le (show (α + β) / 2 ≤ Real.pi / 2 by linarith) with hh | hh
+  · linarith
+  have c₀ : 0 < Real.cos ((α + β) / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith, hh⟩
+  have c₁ : Real.cos ((α + β) / 2) ≤ Real.cos (φ / 2) := Real.cos_le_cos_of_nonneg_of_le_pi (by linarith) (by linarith) (by linarith)
+  have q₀ : 0 < Real.cos ((a - b) / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have q₁ : 0 ≤ Real.cos ((α - β) / 2) := Real.cos_nonneg_of_mem_Icc ⟨by linarith, by linarith⟩
+  have c₂ : Real.cos ((α + β) / 2) ≤ n * Real.cos (φ / 2) := by nlinarith
+  have sq : Real.sin ((a - b) / 2) ^ 2 ≤ Real.sin ((α - β) / 2) ^ 2 := by
+    have : (Real.sin ((a - b) / 2) * Real.cos ((α + β) / 2)) ^ 2 ≤ (Real.sin ((α - β) / 2) * Real.cos ((α + β) / 2)) ^ 2 := by
+      rw [e₂, show n * (Real.sin ((a - b) / 2) * Real.cos (φ / 2)) = Real.sin ((a - b) / 2) * (n * Real.cos (φ / 2)) by ring, mul_pow, mul_pow]
+      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ c₀.le c₂ 2) (sq_nonneg _)
+    rw [mul_pow, mul_pow] at this
+    exact le_of_mul_le_mul_right this (by positivity)
+  have cc : Real.cos ((α - β) / 2) ≤ Real.cos ((a - b) / 2) := by
+    refine (sq_le_sq₀ q₁ q₀.le).mp ?_
+    rw [Real.cos_sq', Real.cos_sq']; linarith
+  have s₀ : 0 ≤ Real.sin ((α + β) / 2) := Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
+  have fin : Real.sin i ≤ Real.sin ((α + β) / 2) := by
+    refine le_of_mul_le_mul_right ?_ q₀
+    rw [h]
+    nlinarith [mul_le_mul_of_nonneg_left cc s₀]
+  by_contra hc
+  exact absurd (Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith) hi (not_le.mp hc)) (not_lt.mpr fin)
+
+/-- Prizma s kotom φ iz snovi z lomnim količnikom n ≥ 1. Žarek jo prečka z notranjima kotoma a in b (a + b = φ, vsota kotov v
+trikotniku), vpadni in izstopni kot sta α in β; na obeh mejah z zrakom velja lomni zakon. Odklon je (α − a) + (β − b). Najmanjši
+med vsemi odkloni je pri simetričnem prehodu, kjer sta vpadni in izstopni kot enaka i.
 obrazec: »\sin\alpha = n \sin\dfrac{\varphi}{2}«
 obrazec: »\sin i = n \sin\dfrac{A}{2}«
 obrazec: »\delta_{min} = 2\alpha - \varphi«
 obrazec: »\delta_{min} = 2i - A« -/
-theorem prizma (n α β φ δ : ℝ) (hβ : β + β = φ) (hl : 1 * Real.sin α = n * Real.sin β)
-    (hδ : δ = (α - β) + (α - β)) : Real.sin α = n * Real.sin (φ / 2) ∧ δ = 2 * α - φ := by
-  refine ⟨?_, by linarith⟩
-  rw [show φ / 2 = β by linarith]
-  linarith
+theorem prizma (n φ i δ : ℝ) (hn : 1 ≤ n) (hφ : 0 ≤ φ) (hφ' : φ < Real.pi) (hi₀ : 0 ≤ i) (hi : i ≤ Real.pi / 2)
+    (hl : 1 * Real.sin i = n * Real.sin (φ / 2))
+    (h : IsLeast {d : ℝ | ∃ α β a b, a + b = φ ∧ (0 ≤ a ∧ a < Real.pi / 2) ∧ (0 ≤ b ∧ b < Real.pi / 2) ∧
+      (0 ≤ α ∧ α ≤ Real.pi / 2) ∧ (0 ≤ β ∧ β ≤ Real.pi / 2) ∧ 1 * Real.sin α = n * Real.sin a ∧
+      1 * Real.sin β = n * Real.sin b ∧ d = (α - a) + (β - b)} δ) :
+    Real.sin i = n * Real.sin (φ / 2) ∧ δ = 2 * i - φ := by
+  rw [one_mul] at hl
+  refine ⟨hl, h.unique ⟨⟨i, i, φ / 2, φ / 2, by ring, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨hi₀, hi⟩,
+    ⟨hi₀, hi⟩, by rw [one_mul, hl], by rw [one_mul, hl], by ring⟩, ?_⟩⟩
+  rintro d ⟨α, β, a, b, hs, ha, hb, hα, hβ, h₁, h₂, rfl⟩
+  rw [one_mul] at h₁ h₂
+  exact prizma_min n α β a b φ i hn hs ha.1 hb.1 ha.2 hb.2 hα.1 hβ.1 hα.2 hβ.2 h₁ h₂ hi hl
 
-example := prizma 2 (Real.pi / 2) (Real.pi / 6) (Real.pi / 3) (2 * Real.pi / 3) (by ring)
-  (by rw [Real.sin_pi_div_two, Real.sin_pi_div_six]; norm_num) (by ring)
+private theorem prizma_primer : Real.sin (Real.pi / 2) = 2 * Real.sin (Real.pi / 3 / 2) := by
+  rw [show Real.pi / 3 / 2 = Real.pi / 6 by ring, Real.sin_pi_div_two, Real.sin_pi_div_six]; norm_num
+
+example := prizma 2 (Real.pi / 3) (Real.pi / 2) (2 * (Real.pi / 2) - Real.pi / 3) (by norm_num) (by positivity)
+  (by linarith [Real.pi_pos]) (by positivity) le_rfl (by rw [one_mul]; exact prizma_primer)
+  ⟨⟨Real.pi / 2, Real.pi / 2, Real.pi / 3 / 2, Real.pi / 3 / 2, by ring, ⟨by positivity, by linarith [Real.pi_pos]⟩,
+    ⟨by positivity, by linarith [Real.pi_pos]⟩, ⟨by positivity, le_rfl⟩, ⟨by positivity, le_rfl⟩,
+    by rw [one_mul]; exact prizma_primer, by rw [one_mul]; exact prizma_primer, by ring⟩, by
+    rintro d ⟨α, β, a, b, hs, ha, hb, hα, hβ, h₁, h₂, rfl⟩
+    rw [one_mul] at h₁ h₂
+    exact prizma_min 2 α β a b _ _ (by norm_num) hs ha.1 hb.1 ha.2 hb.2 hα.1 hβ.1 hα.2 hβ.2 h₁ h₂ le_rfl prizma_primer⟩
 
 /-- Pogled navpično v tekočino globine d. Žarek z dna pod kotom β do navpičnice izstopi pod kotom a(β) (lomni zakon); njegov
 podaljšek seka navpičnico v globini D(β): D·tan a = d·tan β. Navidezna globina d' je limita za ozek snop (β → 0).
@@ -588,6 +675,32 @@ example := enacba_lece 3 6 2 1 2 2 (-2) (by norm_num) (by norm_num) (by norm_num
 
 example := enacba_lece 6 (-2) (-3) 3 1 (1 / 3) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num)
+
+/-- Zelo oddaljen predmet (a → ∞): po enačbi leče nastane slika v gorišču, b = f. -/
+theorem oddaljen_predmet (f b : ℝ) (B : ℝ → ℝ) (hB : ∀ᶠ a in Filter.atTop, 1 / f = 1 / a + 1 / B a) (hb : b ≠ 0)
+    (h : Filter.Tendsto B Filter.atTop (nhds b)) : b = f := by
+  have h₁ : Filter.Tendsto (fun a : ℝ => 1 / a + 1 / B a) Filter.atTop (nhds (0 + 1 / b)) :=
+    (tendsto_const_nhds.div_atTop Filter.tendsto_id).add (tendsto_const_nhds.div h hb)
+  rw [zero_add] at h₁
+  have e := tendsto_nhds_unique (tendsto_const_nhds.congr' hB) h₁
+  rwa [one_div, one_div, inv_inj, eq_comm] at e
+
+example := oddaljen_predmet 2 2 (fun a => 2 * a / (a - 2))
+  (by
+    filter_upwards [Filter.eventually_gt_atTop 2] with a ha
+    have : a - 2 ≠ 0 := by linarith
+    have : a ≠ 0 := by linarith
+    field_simp
+    ring) (by norm_num)
+  (by
+    have h : Filter.Tendsto (fun a : ℝ => 2 + 4 / (a - 2)) Filter.atTop (nhds (2 + 0)) :=
+      tendsto_const_nhds.add (tendsto_const_nhds.div_atTop (Filter.tendsto_atTop_add_const_right _ (-2) Filter.tendsto_id))
+    rw [add_zero] at h
+    refine h.congr' ?_
+    filter_upwards [Filter.eventually_gt_atTop 2] with a ha
+    have : a - 2 ≠ 0 := by linarith
+    field_simp
+    ring)
 
 /-- Enačba leče 1/f = 1/a + 1/b (`enacba_lece`).
 obrazec: »a = 2f \Rightarrow b = 2f« -/

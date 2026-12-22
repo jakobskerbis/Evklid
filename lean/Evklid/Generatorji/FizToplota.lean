@@ -63,8 +63,8 @@ example := prostorninski_koeficient 2 5 15 120 (fun x => (2 * (1 + 5 * x)) ^ 3) 
       simpa using (((hasDerivAt_id (0 : ℝ)).const_mul 5).const_add 1).const_mul 2
     exact (h₁.pow 3).congr_deriv (by norm_num)) (by norm_num)
 
-/-- Tekočina in votlina posode imata na začetku prostornino V; prostornina steklene votline naraste s koeficientom
-β_st = 3α_st (`prostorninski_koeficient`). Izteče razlika.
+/-- Tekočina in votlina posode imata na začetku prostornino V in se širita linearno s temperaturo (ΔV = βVΔT);
+prostornina steklene votline naraste s koeficientom β_st = 3α_st (`prostorninski_koeficient`). Izteče razlika.
 obrazec: »\Delta V_{izt} = (\beta_{tek} - 3\alpha_{st})\, V\, \Delta T« -/
 theorem iztek_tekocine (V βt βs αs dT Vt Vp dV : ℝ) (hs : βs = 3 * αs) (h₁ : Vt = V * (1 + βt * dT))
     (h₂ : Vp = V * (1 + βs * dT)) (h : dV = Vt - Vp) : dV = (βt - 3 * αs) * V * dT := by
@@ -194,21 +194,30 @@ example := mnozina_snovi 12 6 2 36 18 3 4 (1 / 3) 9 (by norm_num) (by norm_num) 
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Kinetična teorija da tlak N molekul z maso m₀ in povprečnim kvadratom hitrosti v²: pV = N·m₀·v²/3. Plinska
-enačba je pV = NkT. Povprečna kinetična energija molekule (premikanja) je W = m₀v²/2.
-obrazec: »\overline{W}_k = \frac{3}{2} k T«
+enačba je pV = NkT. Kinetična energija premikanja molekule je W = m₀v²/2.
 obrazec: »\frac{1}{2} m_0 v^2 = \frac{3}{2} k T«
-obrazec: »T = \frac{2 \overline{W}_k}{3 k}«
 obrazec: »v = \sqrt{\frac{2 \overline{W}_k}{m_0}}« -/
-theorem povprecna_kineticna_energija (p V N k T m₀ v W : ℝ) (hN : 0 < N) (hk : 0 < k) (hm₀ : 0 < m₀)
-    (hv : 0 ≤ v) (h₁ : p * V = N * m₀ * v ^ 2 / 3) (h₂ : p * V = N * k * T) (hW : W = 1 / 2 * m₀ * v ^ 2) :
-    W = 3 / 2 * k * T ∧ 1 / 2 * m₀ * v ^ 2 = 3 / 2 * k * T ∧ T = 2 * W / (3 * k) ∧ v = √(2 * W / m₀) := by
-  have h : 1 / 2 * m₀ * v ^ 2 = 3 / 2 * k * T := mul_left_cancel₀ hN.ne' (by linarith)
-  refine ⟨by rw [hW, h], h, by rw [hW, h]; field_simp, koren hv ?_⟩
+theorem znacilna_hitrost (p V N k T m₀ v W : ℝ) (hN : 0 < N) (hm₀ : 0 < m₀) (hv : 0 ≤ v)
+    (h₁ : p * V = N * m₀ * v ^ 2 / 3) (h₂ : p * V = N * k * T) (hW : W = 1 / 2 * m₀ * v ^ 2) :
+    1 / 2 * m₀ * v ^ 2 = 3 / 2 * k * T ∧ v = √(2 * W / m₀) := by
+  refine ⟨mul_left_cancel₀ hN.ne' (by linarith), koren hv ?_⟩
   rw [hW]
   field_simp
 
-example := povprecna_kineticna_energija 24 1 2 3 4 4 3 18 (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := znacilna_hitrost 24 1 2 3 4 4 3 18 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num)
+
+/-- Povprečna kinetična energija premikanja molekule je W = m₀v²/2, m₀v²/2 = 3kT/2 (`znacilna_hitrost`).
+obrazec: »\overline{W}_k = \frac{3}{2} k T«
+obrazec: »T = \frac{2 \overline{W}_k}{3 k}«
+pogoj: »kinetična energija premikanja (brez vrtenja molekule)« -/
+theorem povprecna_kineticna_energija (k T m₀ v W : ℝ) (hk : 0 < k) (h : 1 / 2 * m₀ * v ^ 2 = 3 / 2 * k * T)
+    (hW : W = 1 / 2 * m₀ * v ^ 2) : W = 3 / 2 * k * T ∧ T = 2 * W / (3 * k) := by
+  refine ⟨by rw [hW, h], ?_⟩
+  rw [hW, h]
+  field_simp
+
+example := povprecna_kineticna_energija 3 4 4 3 18 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Notranja energija enoatomnega plina je kinetična energija premikanja vseh N atomov, na atom 3kT/2
 (`povprecna_kineticna_energija`).
@@ -244,19 +253,24 @@ example := notranja_energija 5 12 6 2 12 10 11 1 8 4 2 600 660 60 (by norm_num) 
 
 /-! ## Prvi zakon termodinamike -/
 
-/-- Bat s ploščino S se premakne za x: plin ga potiska s silo pS in opravi delo A', okolica pritiska nazaj z enako
-veliko silo in plinu dovede delo A. Prvi zakon: ΔW_n = A + Q.
+/-- Plin potiska bat s ploščino S s silo p·S (tlak p se med premikom lahko spreminja), okolica pritiska nazaj z enako veliko
+silo. Delo je integral sile po premiku od 0 do x: plin opravi A', okolica plinu dovede A. Prvi zakon: ΔW_n = A + Q. Pri
+stalnem tlaku je delo −p·ΔV, ΔV = S·x.
 obrazec: »A = -A'«
+obrazec: »A' = -A«
 obrazec: »A = -p\,\Delta V«
 obrazec: »A = \Delta W_n - Q«
-obrazec: »Q = \Delta W_n - A«
-obrazec: »A' = -A« -/
-theorem delo_in_toplota (p S x dV A Ap Q dW : ℝ) (hA : Ap = p * S * x) (hB : A = -(p * S) * x)
-    (hV : dV = S * x) (h : dW = A + Q) : A = -Ap ∧ Ap = -A ∧ A = -p * dV ∧ A = dW - Q ∧ Q = dW - A := by
-  exact ⟨by rw [hA, hB]; ring, by rw [hA, hB]; ring, by rw [hB, hV]; ring, by linarith, by linarith⟩
+obrazec: »Q = \Delta W_n - A« -/
+theorem delo_in_toplota (S x dV Ap A Q dW : ℝ) (p : ℝ → ℝ) (hA : Ap = ∫ y in (0 : ℝ)..x, p y * S)
+    (hB : A = ∫ y in (0 : ℝ)..x, -(p y * S)) (hV : dV = S * x) (h : dW = A + Q) :
+    A = -Ap ∧ Ap = -A ∧ (∀ p₀, (∀ y, p y = p₀) → A = -p₀ * dV) ∧ A = dW - Q ∧ Q = dW - A := by
+  have e : A = -Ap := by rw [hA, hB, intervalIntegral.integral_neg]
+  refine ⟨e, by linarith, fun p₀ hp => ?_, by linarith, by linarith⟩
+  rw [hB, hV]
+  simp only [hp, intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+  ring
 
-example := delo_in_toplota 100 2 0.5 1 (-100) 100 350 250 (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num)
+example := delo_in_toplota 2 0.5 1 _ _ 350 _ (fun _ => 100) rfl rfl (by norm_num) rfl
 
 /-- Notranja energija idealnega plina je odvisna le od temperature (`notranja_energija`), ta pa ostane enaka.
 obrazec: »\Delta W_n = 0«

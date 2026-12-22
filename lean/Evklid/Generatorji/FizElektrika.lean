@@ -75,30 +75,45 @@ theorem coulombova_sila (e₁ e₂ e₃ e ε r₁ r₂ F₁ F₂ F : ℝ) (he₁
 example := coulombova_sila 1 2 4 (-2) 1 1 0.5 (2 / (4 * Real.pi)) (16 / (4 * Real.pi)) (4 / (4 * Real.pi)) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by ring) (by ring) (by norm_num)
 
-/-- Jakost polja je sila na naboj q, deljena s q: E = F/q; sila je Coulombova. Velja za vsak naboj posebej.
+/-- Jakost polja je sila na naboj q, deljena s q: E = F/q; sila je Coulombova. Velja za vsak naboj posebej in za oba
+predznaka q; če na (prosti) naboj ni sile, je polje nič.
 obrazec: »E = \dfrac{e}{4\pi\varepsilon_0 r^2}«
 obrazec: »E_i = \frac{e_i}{4\pi\varepsilon_0 r_i^2}«
 obrazec: »\vec{F} = e\,\vec{E}« -/
-theorem polje_naboja (e q ε r F E : ℝ) (Ev Fv : EuclideanSpace ℝ (Fin 3)) (hq : 0 < q)
+theorem polje_naboja (e q ε r F E : ℝ) (Ev Fv : EuclideanSpace ℝ (Fin 3)) (hq : q ≠ 0)
     (hF : F = e * q / (4 * Real.pi * ε * r ^ 2)) (hE : E = F / q) (hEv : Ev = q⁻¹ • Fv) :
-    E = e / (4 * Real.pi * ε * r ^ 2) ∧ Fv = q • Ev := by
-  refine ⟨by rw [hE, hF]; field_simp, by rw [hEv, smul_inv_smul₀ hq.ne']⟩
+    E = e / (4 * Real.pi * ε * r ^ 2) ∧ Fv = q • Ev ∧ (Fv = 0 → Ev = 0) := by
+  refine ⟨by rw [hE, hF]; field_simp, by rw [hEv, smul_inv_smul₀ hq], fun h => by rw [hEv, h, smul_zero]⟩
 
-example := polje_naboja 8 2 1 1 (4 / Real.pi) (2 / Real.pi) 0 0 (by norm_num) (by field_simp; norm_num)
+example := polje_naboja 8 (-2) 1 1 (-4 / Real.pi) (2 / Real.pi) 0 0 (by norm_num) (by field_simp; norm_num)
   (by ring) (by simp)
 
 /-- V homogenem polju E deluje na naboj e stalna sila eE; na poti d vzdolž polja opravi delo eEd. Napetost je delo
 na naboj.
 obrazec: »E = \dfrac{U}{d}«
-obrazec: »U = E d«
-obrazec: »A_e = e U_{AB}« -/
+obrazec: »U = E d« -/
 theorem delo_v_polju (e E d U A F : ℝ) (he : 0 < e) (hd : 0 < d) (hF : F = e * E) (hA : A = F * d)
-    (hU : U = A / e) : E = U / d ∧ U = E * d ∧ A = e * U := by
+    (hU : U = A / e) : E = U / d ∧ U = E * d  := by
   subst hF hA hU
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp
+  constructor <;> field_simp
 
 example := delo_v_polju 2 330 0.1 33 66 660 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
+
+/-- Naboj e (poljubnega predznaka) se v homogenem polju E premakne za vektor s; sila je F = eE, delo F·s. Napetost med krajiščema
+je delo na enoto naboja, E·s. Po ekvipotencialni ploskvi (U = 0) je sila pravokotna na premik.
+obrazec: »A_e = e U_{AB}« -/
+theorem delo_pri_premiku (e A U : ℝ) (E F s : EuclideanSpace ℝ (Fin 3)) (he : e ≠ 0) (hF : F = e • E)
+    (hA : A = inner ℝ F s) (hU : U = inner ℝ E s) : A = e * U ∧ (U = 0 ↔ inner ℝ F s = 0) := by
+  have h : A = e * U := by rw [hA, hF, hU, real_inner_smul_left]
+  refine ⟨h, ?_⟩
+  rw [← hA, h]
+  simp [he]
+
+example := delo_pri_premiku (-2) (-12) 6 (EuclideanSpace.single 0 3) (EuclideanSpace.single 0 (-6))
+  (EuclideanSpace.single 0 2) (by norm_num)
+  (by ext i; fin_cases i <;> simp; norm_num) (by rw [EuclideanSpace.inner_single_left]; simp; norm_num)
+  (by rw [EuclideanSpace.inner_single_left]; simp; norm_num)
 
 /-- Kapljica lebdi med ploščama: električna sila eE uravnovesi težo, E = U/d.
 obrazec: »e\dfrac{U}{d} = m g« -/
@@ -160,7 +175,7 @@ theorem nabita_plosca (e S ε P E₁ E : ℝ) (hS : 0 < S) (hε : 0 < ε) (hP : 
 example := nabita_plosca 8 2 1 3 2 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Polja nabojev se seštejejo kot vektorji (po komponentah); velikost je evklidska norma. Točka P leži h nad sredino daljice
-AB, zato je do krajišč r (Pitagorov izrek v koordinatah A(−a/2, 0), P(0, h)).
+AB; razdalja r do krajišča A(−a/2, 0) je po Pitagorovem izreku v koordinatah (P(0, h)), do B je zaradi simetrije enaka.
 obrazec: »E_x = E_{1x} + E_{2x}«
 obrazec: »E = \sqrt{E_x^2 + E_y^2}«
 obrazec: »r = \sqrt{(\overline{AB}/2)^2 + h^2}« -/
@@ -196,7 +211,8 @@ example := kondenzator 2 3 6 9 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Med ploščama je E = e/(ε₀S) (`nabita_plosca`), U = E·d (`delo_v_polju`), C = e/U.
 obrazec: »C = \dfrac{\varepsilon_0 S}{d}«
-obrazec: »C = \varepsilon_0 \dfrac{S}{d}« -/
+obrazec: »C = \varepsilon_0 \dfrac{S}{d}«
+pogoj: »brez robnih pojavov (plošči sta blizu)« -/
 theorem ploscati_kondenzator (ε S d e E U C : ℝ) (hε : 0 < ε) (hS : 0 < S) (hd : 0 < d) (he : 0 < e)
     (hE : E = e / (ε * S)) (hU : U = E * d) (hC : C = e / U) : C = ε * S / d ∧ C = ε * (S / d) := by
   subst hE hU hC
@@ -223,18 +239,26 @@ example := vezava_kondenzatorjev 12 6 4 18 12 1 2 3 1 12 6 18 (by norm_num) (by 
 /-- Nabit kondenzator (naboj e = C₁U₀) odklopimo in mu vzporedno vežemo praznega: naboj se ohrani, napetost postane
 enaka.
 obrazec: »e = C_1 U_0«
-obrazec: »U = \dfrac{e}{C_1 + C_2}«
-obrazec: »e = C U = \text{konst.}« -/
-theorem prelitje_naboja (C₁ C₂ U₀ U e e₁ e₂ Ca Ua Cb Ub ea eb : ℝ) (hC₁ : 0 < C₁) (hC₂ : 0 < C₂)
-    (hU₀ : 0 < U₀) (h₀ : C₁ = e / U₀) (h₁ : e₁ = C₁ * U) (h₂ : e₂ = C₂ * U) (h : e₁ + e₂ = e)
-    (ha : ea = Ca * Ua) (hb : eb = Cb * Ub) (ho : eb = ea) :
-    e = C₁ * U₀ ∧ U = e / (C₁ + C₂) ∧ Ca * Ua = Cb * Ub := by
-  refine ⟨by rw [h₀]; field_simp, ?_, by rw [← ha, ← hb, ho]⟩
+obrazec: »U = \dfrac{e}{C_1 + C_2}« -/
+theorem prelitje_naboja (C₁ C₂ U₀ U e e₁ e₂ : ℝ) (hC₁ : 0 < C₁) (hC₂ : 0 < C₂) (hU₀ : 0 < U₀)
+    (h₀ : C₁ = e / U₀) (h₁ : e₁ = C₁ * U) (h₂ : e₂ = C₂ * U) (h : e₁ + e₂ = e) :
+    e = C₁ * U₀ ∧ U = e / (C₁ + C₂) := by
+  refine ⟨by rw [h₀]; field_simp, ?_⟩
   rw [eq_div_iff (by positivity)]
   linarith
 
-example := prelitje_naboja 100 300 40 10 4000 1000 3000 3 170 1 510 510 510 (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := prelitje_naboja 100 300 40 10 4000 1000 3000 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Kondenzator po polnjenju odklopimo od vira: naboj e ne more odteči. Ko razmaknemo plošči, se kapaciteta spremeni
+s C₁ na C₂ in napetost z U₁ na U₂; vsakič je C = e/U.
+obrazec: »e = C U = \text{konst.}« -/
+theorem odklopljen_kondenzator (C₁ C₂ U₁ U₂ e₁ e₂ : ℝ) (hU₁ : 0 < U₁) (hU₂ : 0 < U₂) (h₁ : C₁ = e₁ / U₁)
+    (h₂ : C₂ = e₂ / U₂) (h : e₂ = e₁) : e₁ = C₁ * U₁ ∧ e₁ = C₂ * U₂ ∧ C₁ * U₁ = C₂ * U₂ := by
+  subst h₁ h₂ h
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp
+
+example := odklopljen_kondenzator 6 3 20 40 120 120 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
 /-! ## Tok, napetost, upor -/
@@ -248,16 +272,14 @@ theorem naboj_in_tok (e I t : ℝ) (hI : 0 < I) (ht : 0 < t) (h : I = e / t) : e
 
 example := naboj_in_tok 1056 0.44 2400 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Upor je napetost skozi tok; vir z inducirano napetostjo ali žica pri dani napetosti dasta tok I.
+/-- Ohmov zakon U = R·I; vir z inducirano napetostjo ali žica pri dani napetosti dasta tok I.
 obrazec: »I = \dfrac{U_i}{R}«
 obrazec: »I = \dfrac{V}{R}«
 obrazec: »R = \dfrac{U}{I}«
 obrazec: »I_3 = \dfrac{U}{R_3}« -/
-theorem ohmov_zakon (U I R : ℝ) (hI : 0 < I) (hR : 0 < R) (h : R = U / I) : I = U / R ∧ R = U / I := by
-  refine ⟨?_, h⟩
-  have : U = R * I := by rw [h]; field_simp
-  rw [this]
-  field_simp
+theorem ohmov_zakon (U I R : ℝ) (hI : 0 < I) (hR : 0 < R) (h : U = R * I) : I = U / R ∧ R = U / I := by
+  subst h
+  constructor <;> field_simp
 
 example := ohmov_zakon 12 3 4 (by norm_num) (by norm_num) (by norm_num)
 
@@ -397,20 +419,17 @@ theorem energija_iz_moci (W P t W₁ W₂ P₁ P₂ dW : ℝ) (hP : 0 < P) (ht :
 example := energija_iz_moci 800 200 4 240 20 60 5 220 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num)
 
-/-- Vzporedno priključeni porabniki pri napetosti U: tokovi se seštejejo, zato tudi moči; varovalka dopušča tok I_max.
+/-- Vzporedno priključeni porabniki pri napetosti U: tokovi se seštejejo, zato tudi moči. Varovalka dopušča tok I_max,
+to je moč P_max = U·I_max (`varovalka`); n enakih porabnikov z močjo P₁ ne sme preseči tega toka.
 obrazec: »P_{total} = P_1 + P_2 + \ldots«
-obrazec: »P = P_1 + P_2 + P_3«
-obrazec: »P_{max} = P_1 + P_2 + P_3«
 obrazec: »I = \dfrac{P_{total}}{V}«
-obrazec: »P_{max} = V I_{max}«
-obrazec: »P_{max} = U \cdot I_{max}«
 obrazec: »n \le \dfrac{P_{max}}{P_1}«
 obrazec: »N \le \dfrac{P_{max}}{P_1}« -/
-theorem porabniki_na_vodu {ι : Type} [Fintype ι] (P I : ι → ℝ) (U Is Ps Imax Pmax P₁ : ℝ) (n : ℕ) (T : Fin 3 → ℝ)
-    (T₀ : ℝ) (hU : 0 < U) (hP₁ : 0 < P₁) (hI : ∀ i, P i = U * I i) (hIs : Is = ∑ i, I i) (hPs : Ps = U * Is)
-    (hmax : Pmax = U * Imax) (hT : T₀ = ∑ i, T i) (hn : (∑ _i : Fin n, P₁ / U) ≤ Imax) :
-    Ps = ∑ i, P i ∧ T₀ = T 0 + T 1 + T 2 ∧ Is = Ps / U ∧ Pmax = U * Imax ∧ (n : ℝ) ≤ Pmax / P₁ := by
-  refine ⟨?_, by rw [hT, Fin.sum_univ_three], by rw [hPs]; field_simp, hmax, ?_⟩
+theorem porabniki_na_vodu {ι : Type} [Fintype ι] (P I : ι → ℝ) (U Is Ps Imax Pmax P₁ : ℝ) (n : ℕ)
+    (hU : 0 < U) (hP₁ : 0 < P₁) (hI : ∀ i, P i = U * I i) (hIs : Is = ∑ i, I i) (hPs : Ps = U * Is)
+    (hmax : Pmax = U * Imax) (hn : (∑ _i : Fin n, P₁ / U) ≤ Imax) :
+    Ps = ∑ i, P i ∧ Is = Ps / U ∧ (n : ℝ) ≤ Pmax / P₁ := by
+  refine ⟨?_, by rw [hPs]; field_simp, ?_⟩
   · rw [hPs, hIs, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => (hI i).symm
   · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hn
@@ -419,8 +438,23 @@ theorem porabniki_na_vodu {ι : Type} [Fintype ι] (P I : ι → ℝ) (U Is Ps I
     rwa [show U * (n * (P₁ / U)) = n * P₁ by field_simp] at this
 
 example := porabniki_na_vodu (fun i : Fin 2 => 100 + 100 * (i : ℝ)) (fun i => 1 + (i : ℝ)) 100 3 300 16 1600 500 3
-  (fun i => 1 + (i : ℝ)) 6 (by norm_num) (by norm_num) (fun i => by ring) (by norm_num [Fin.sum_univ_two]) (by norm_num)
-  (by norm_num) (by norm_num [Fin.sum_univ_three]) (by norm_num [Finset.sum_const])
+  (by norm_num) (by norm_num) (fun i => by ring) (by norm_num [Fin.sum_univ_two]) (by norm_num)
+  (by norm_num) (by norm_num [Finset.sum_const])
+
+/-- Trije vzporedno priključeni porabniki pri napetosti U, P je njihova skupna moč. Ko skozi varovalko teče največji dovoljeni
+tok I_max, je P največja moč.
+obrazec: »P = P_1 + P_2 + P_3«
+obrazec: »P_{max} = P_1 + P_2 + P_3«
+obrazec: »P_{max} = V I_{max}«
+obrazec: »P_{max} = U \cdot I_{max}« -/
+theorem varovalka (U Imax Pm : ℝ) (P I : Fin 3 → ℝ) (hI : ∀ i, P i = U * I i) (hP : Pm = ∑ i, P i)
+    (hm : ∑ i, I i = Imax) : Pm = P 0 + P 1 + P 2 ∧ Pm = U * Imax := by
+  refine ⟨by rw [hP, Fin.sum_univ_three], ?_⟩
+  rw [hP, ← hm, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => hI i
+
+example := varovalka 230 6 1380 (fun i => 230 * (1 + (i : ℝ))) (fun i => 1 + (i : ℝ)) (fun _ => rfl)
+  (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three])
 
 /-- Upor grelnika se ne spremeni: P = U²/R in P' = U'²/R (`elektricna_moc`).
 obrazec: »P' = P \left(\dfrac{U'}{U}\right)^2« -/
@@ -492,7 +526,8 @@ example := transformator 0.2 200 20 1000 100 100 100 0.5 5 2 200 200 0.8 100 80 
 zanemarimo).
 obrazec: »B = \dfrac{\mu_0 N I}{l}«
 obrazec: »I = \dfrac{B l}{\mu_0 N}«
-obrazec: »N = \dfrac{B l}{\mu_0 I}« -/
+obrazec: »N = \dfrac{B l}{\mu_0 I}«
+pogoj: »dolga tuljava« -/
 theorem polje_tuljave (μ N I l B : ℝ) (hμ : 0 < μ) (hN : 0 < N) (hI : 0 < I) (hl : 0 < l)
     (h : B * l = μ * (N * I)) : B = μ * N * I / l ∧ I = B * l / (μ * N) ∧ N = B * l / (μ * I) := by
   refine ⟨?_, by rw [h]; field_simp, by rw [h]; field_simp⟩
@@ -502,7 +537,8 @@ theorem polje_tuljave (μ N I l B : ℝ) (hμ : 0 < μ) (hN : 0 < N) (hI : 0 < I
 example := polje_tuljave 2 100 3 6 100 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Polje tuljave je B = μ₀NI/l (`polje_tuljave`).
-obrazec: »\dfrac{B_2}{B_1} = \dfrac{N_2}{N_1} \cdot \dfrac{I_2}{I_1} \cdot \dfrac{l_1}{l_2}« -/
+obrazec: »\dfrac{B_2}{B_1} = \dfrac{N_2}{N_1} \cdot \dfrac{I_2}{I_1} \cdot \dfrac{l_1}{l_2}«
+pogoj: »dolga tuljava« -/
 theorem primerjava_tuljav (μ N₁ I₁ l₁ B₁ N₂ I₂ l₂ B₂ : ℝ) (hμ : 0 < μ) (hN₁ : 0 < N₁) (hI₁ : 0 < I₁)
     (hl₁ : 0 < l₁) (hl₂ : 0 < l₂) (h₁ : B₁ = μ * N₁ * I₁ / l₁) (h₂ : B₂ = μ * N₂ * I₂ / l₂) :
     B₂ / B₁ = N₂ / N₁ * (I₂ / I₁) * (l₁ / l₂) := by
@@ -517,7 +553,8 @@ N·I.
 obrazec: »\dfrac{B_2}{B_1} = \dfrac{I_2}{I_1}«
 obrazec: »\dfrac{B_2}{B_1} = \dfrac{N_2 \cdot I_2}{N_1 \cdot I_1}«
 obrazec: »N_1 \cdot I_1 = N_2 \cdot I_2«
-obrazec: »I_2 = \dfrac{N_1 \cdot I_1}{N_2}« -/
+obrazec: »I_2 = \dfrac{N_1 \cdot I_1}{N_2}«
+pogoj: »dolga tuljava« -/
 theorem enako_dolgi_tuljavi (μ l N₁ I₁ B₁ N₂ I₂ B₂ : ℝ) (hμ : 0 < μ) (hl : 0 < l) (hN₁ : 0 < N₁)
     (hI₁ : 0 < I₁) (hN₂ : 0 < N₂) (h₁ : B₁ = μ * N₁ * I₁ / l) (h₂ : B₂ = μ * N₂ * I₂ / l) :
     (N₁ = N₂ → B₂ / B₁ = I₂ / I₁) ∧ B₂ / B₁ = N₂ * I₂ / (N₁ * I₁) ∧ (B₁ = B₂ → N₁ * I₁ = N₂ * I₂) ∧
@@ -545,8 +582,8 @@ theorem polje_vodnika (μ I r B : ℝ) (hr : 0 < r) (hB : 0 < B) (h : B * (2 * R
 example := polje_vodnika Real.pi 4 1 2 (by norm_num) (by norm_num) (by ring)
 
 /-- Vodnika sta pravokotna na ravnino, prvi v točki −d/2, drugi v d/2 na osi x; tok ven iz ravnine je pozitiven. Polje toka I
-na mestu x od vodnika kaže pravokotno na os x (komponenta y je μ₀I/(2πx) s predznakom x). Na sredini je v isti smeri toka
-velikost |B₁ − B₂|, v nasprotni B₁ + B₂; B₁ in B₂ sta velikosti posameznih polj.
+na mestu x od vodnika kaže pravokotno na os x (komponenta y je μ₀I/(2πx) s predznakom x). Pri tokovih v isti smeri je
+velikost na sredini |B₁ − B₂|, pri nasprotnih B₁ + B₂; B₁ in B₂ sta velikosti posameznih polj.
 obrazec: »B = \dfrac{\mu_0 I}{2\pi r},\ r = \dfrac{d}{2}«
 obrazec: »B = |B_1 - B_2|«
 obrazec: »B = B_1 + B_2« -/
@@ -760,26 +797,35 @@ example := reaktanci 1 1 1 (1 / (2 * Real.pi)) 1 1 1 _ _ _ _ (by norm_num) (by n
   (fun _ => rfl) sin_odvod (fun _ => rfl) sin_odvod (fun t => by simp) (fun t => by simp)
 
 /-- Zaporedni krog RLC: skozi vse teče isti tok, napetosti na R, L in C so kot kompleksna števila I·R, I·iX_L in −I·iX_C.
-Impedanca Z je velikost vsote skozi tok, fazni kot φ je argument.
+Impedanca Z je velikost vsote skozi tok, fazni kot φ je argument. Povprečna moč je P = V·I·cos φ (`povprecna_moc`). V resonanci
+(X_L = X_C) je I = V/R.
 obrazec: »Z = \sqrt{R^2 + (X_L - X_C)^2}«
 obrazec: »\cos\phi = \dfrac{R}{Z}«
-obrazec: »P = I_{rms}^2 R = V_{rms} I_{rms} \cos\phi« -/
+obrazec: »P = I_{rms}^2 R = V_{rms} I_{rms} \cos\phi«
+obrazec: »I = \dfrac{V}{R}« -/
 theorem impedanca (R XL XC Z φ V I P : ℝ) (z : ℂ) (hR : 0 < R) (hz : z = R + XL * Complex.I - XC * Complex.I)
     (hZ : Z = ‖z‖) (hφ : φ = z.arg) (hV : V = I * Z) (hP : P = V * I * Real.cos φ) :
-    Z = √(R ^ 2 + (XL - XC) ^ 2) ∧ Real.cos φ = R / Z ∧ P = I ^ 2 * R := by
+    Z = √(R ^ 2 + (XL - XC) ^ 2) ∧ Real.cos φ = R / Z ∧ P = I ^ 2 * R ∧ (XL = XC → I = V / R) := by
   have hre : z.re = R := by simp [hz]
   have him : z.im = XL - XC := by simp [hz]
   have h₀ : z ≠ 0 := fun h => by rw [h, Complex.zero_re] at hre; exact hR.ne hre
   have hZ₀ : Z ≠ 0 := by rw [hZ]; exact norm_ne_zero_iff.mpr h₀
   have h₁ : Real.cos φ = R / Z := by rw [hφ, Complex.cos_arg h₀, hre, hZ]
-  refine ⟨?_, h₁, by rw [hP, h₁, hV]; field_simp⟩
-  rw [hZ]
-  exact koren (norm_nonneg z) (by rw [Complex.sq_norm, Complex.normSq_apply, hre, him]; ring)
+  have h₂ : Z = √(R ^ 2 + (XL - XC) ^ 2) := by
+    rw [hZ]
+    exact koren (norm_nonneg z) (by rw [Complex.sq_norm, Complex.normSq_apply, hre, him]; ring)
+  refine ⟨h₂, h₁, by rw [hP, h₁, hV]; field_simp, fun h => ?_⟩
+  have h₃ : Z = R := by rw [h₂, h, sub_self, zero_pow two_ne_zero, add_zero, Real.sqrt_sq hR.le]
+  rw [hV, h₃]
+  field_simp
 
 example := impedanca 3 5 1 _ _ _ 2 _ _ (by norm_num) rfl rfl rfl rfl rfl
 
+example := impedanca 3 5 5 _ _ _ 2 _ _ (by norm_num) rfl rfl rfl rfl rfl
+
 /-- Tuljava in kondenzator (nihajni krog brez upora): L·q'' = −q/C. Enačba je ista kot za utež na vzmeti (m → L, k → 1/C,
-`FizVrtenje.enacba_nihanja`). Ista krožna frekvenca je resonančna (X_L = X_C).
+`FizVrtenje.enacba_nihanja`). Pri vsiljenem nihanju z uporom je resonanca
+pri X_L = X_C, to je natanko pri isti krožni frekvenci.
 obrazec: »\nu_0 = \dfrac{1}{2\pi\sqrt{LC}}«
 obrazec: »\nu_0 = \dfrac{1}{2\pi\sqrt{L\,C}}«
 obrazec: »f_0 = \dfrac{1}{2\pi\sqrt{LC}}«
@@ -790,16 +836,17 @@ theorem nihajni_krog (L C q₀ ω ν : ℝ) (q i a : ℝ → ℝ) (hL : 0 < L) (
     (hq : ∀ t, q t = q₀ * Real.sin (ω * t)) (hi : ∀ t, HasDerivAt q (i t) t) (ha : ∀ t, HasDerivAt i (a t) t)
     (h : ∀ t, L * a t = -(1 / C * q t)) (hν : ω = 2 * Real.pi * ν) :
     ω = 1 / √(L * C) ∧ ν = 1 / (2 * Real.pi * √(L * C)) ∧ C = 1 / (4 * Real.pi ^ 2 * ν ^ 2 * L) ∧
-      ω * L = 1 / (ω * C) := by
+      ω * L = 1 / (ω * C) ∧ ∀ ω₁, 0 < ω₁ → ω₁ * L = 1 / (ω₁ * C) → ω₁ = 1 / √(L * C) := by
   have hπ := Real.pi_pos
   have h₁ : 1 / C = L * ω ^ 2 := FizVrtenje.enacba_nihanja L (1 / C) q₀ ω q i a hq₀ hω hq hi ha h
   have h₂ : L * C * ω ^ 2 = 1 := by field_simp at h₁; linarith
   have h₃ : 1 / ω = √(L * C) := koren (by positivity) (by field_simp; linarith)
   have hν₀ : ν = ω / (2 * Real.pi) := by rw [hν]; field_simp
-  refine ⟨by rw [← h₃, one_div_one_div], ?_, ?_, ?_⟩
+  refine ⟨by rw [← h₃, one_div_one_div], ?_, ?_, ?_, fun ω₁ h₄ h₅ => ?_⟩
   · rw [← h₃, hν₀]; field_simp
   · rw [hν₀]; field_simp; linarith
   · field_simp; linarith
+  · rw [← koren (show 0 ≤ 1 / ω₁ by positivity) (show (1 / ω₁) ^ 2 = L * C by field_simp at h₅ ⊢; linarith), one_div_one_div]
 
 example := nihajni_krog 1 1 1 1 (1 / (2 * Real.pi)) (fun t => 1 * Real.sin (1 * t)) Real.cos (fun t => -Real.sin t)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (fun _ => rfl) sin_odvod Real.hasDerivAt_cos
@@ -908,6 +955,7 @@ theorem logicna_vrata (X A B : Bool) : (!!X) = X ∧ (!(A && B)) = (!A || !B) �
   decide
 
 /-- Diode v prevodni smeri zaporedno z uporom: vsota napetosti v zanki je nič, V − Σ V_D − I·R = 0.
+Če katera od diod zapira, je njen V_D vsa preostala napetost in I = 0.
 obrazec: »I = \dfrac{V - V_D}{R}«
 obrazec: »I = \dfrac{V - \sum V_D}{R}« -/
 theorem diode_in_upornik {ι : Type} [Fintype ι] (V R I V₁ I₁ : ℝ) (VD : ι → ℝ) (hR : 0 < R)
@@ -917,7 +965,8 @@ theorem diode_in_upornik {ι : Type} [Fintype ι] (V R I V₁ I₁ : ℝ) (VD : 
 example := diode_in_upornik 6 2 2 2 2 (fun _ : Fin 2 => 1) (by norm_num) (by norm_num [Finset.sum_const]) (by norm_num)
 
 /-- Pari nastajajo s hitrostjo G, ki je odvisna le od temperature, in izginjajo s hitrostjo r·n_e·n_h. V ravnovesju
-sta enaki, tudi v čistem polprevodniku, kjer je n_e = n_h = n_i.
+sta enaki, tudi v čistem polprevodniku, kjer je n_e = n_h = n_i; koeficient r je v čistem in dopiranem
+polprevodniku isti.
 obrazec: »n_e n_h = n_i^2« -/
 theorem elektroni_in_vrzeli (G r ne nh ni : ℝ) (hr : 0 < r) (h : G = r * ne * nh) (h₁ : G = r * ni * ni) :
     ne * nh = ni ^ 2 := by

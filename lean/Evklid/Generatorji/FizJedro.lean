@@ -70,7 +70,7 @@ example := ionizacija 2 12 4 6 (by norm_num) (by norm_num) (by norm_num)
   ⟨⟨by norm_num, by norm_num⟩, fun l ⟨hl, h⟩ => by rw [le_div_iff₀ hl] at h; linarith⟩
 
 /-- Vsaka spektralna črta ustreza paru različnih stanj izmed 1, 2, …, n (prehod z višjega na nižje); pare štejemo kot
-množice z dvema elementoma.
+množice z dvema elementoma (enako štejemo pare pri rokovanju).
 obrazec: »N = \dfrac{n(n-1)}{2}« -/
 theorem spektralne_crte (n N : ℕ) (h : N = ((Finset.Icc 1 n).powersetCard 2).card) : N = n * (n - 1) / 2 := by
   rw [h, Finset.card_powersetCard, Nat.card_Icc, Nat.add_sub_cancel, Nat.choose_two_right]
@@ -514,18 +514,21 @@ theorem tezni_pospesek_iz_grafa (g k : ℝ) (hg : 0 < g) (h : k = (2 * Real.pi) 
 example := tezni_pospesek_iz_grafa 2 (2 * Real.pi ^ 2) (by norm_num) (by ring)
 
 /-- Prava dolžina nihala je l + r (r je polmer kroglice, l izmerjena dolžina); T² = k·(prava dolžina)
-(`graf_nihala`). Premica T²(l) seka navpično os pri n (tam je l = 0).
+(`graf_nihala`). Premica T²(l) seka navpično os pri n (tam je l = 0), njen naklon dobimo iz točk A in B.
 obrazec: »T^2 = k\,(l + r) = k\,l + k\,r«
+obrazec: »k = \dfrac{\Delta(T^2)}{\Delta l}«
 obrazec: »r = \dfrac{n}{k}\ (n:\ \text{presečišče})« -/
-theorem napacno_izmerjena_dolzina (k l r L T n : ℝ) (hk : 0 < k) (hL : L = l + r) (h : T ^ 2 = k * L)
-    (hn : n = k * (0 + r)) : T ^ 2 = k * (l + r) ∧ k * (l + r) = k * l + k * r ∧ r = n / k := by
-  refine ⟨by rw [h, hL], by ring, ?_⟩
-  rw [hn]
-  field_simp
-  ring
+theorem napacno_izmerjena_dolzina (k l r L T n lA lB TA TB : ℝ) (hk : 0 < k) (hL : L = l + r)
+    (h : T ^ 2 = k * L) (hn : n = k * (0 + r)) (hAB : lA ≠ lB) (hA : TA ^ 2 = k * (lA + r))
+    (hB : TB ^ 2 = k * (lB + r)) :
+    T ^ 2 = k * (l + r) ∧ k * (l + r) = k * l + k * r ∧ r = n / k ∧ k = (TB ^ 2 - TA ^ 2) / (lB - lA) := by
+  have : lB - lA ≠ 0 := sub_ne_zero.mpr hAB.symm
+  refine ⟨by rw [h, hL], by ring, ?_, ?_⟩
+  · rw [hn]; field_simp; ring
+  · rw [hA, hB]; field_simp; ring
 
-example := napacno_izmerjena_dolzina 4 2 0.25 2.25 3 1 (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num)
+example := napacno_izmerjena_dolzina 4 2 0.25 2.25 3 1 0 2 1 3 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Nihajni čas uteži na vzmeti je t = 2π√(m/k) (`FizVrtenje.nihajni_cas_vzmeti`); naklon premice T²(m) iz dveh
 točk.
