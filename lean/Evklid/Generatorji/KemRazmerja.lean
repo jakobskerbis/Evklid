@@ -192,13 +192,9 @@ theorem gorenje_butanola (C4H9OH O2 CO2 H2O : ℝ)
 example := gorenje_butanola 1 6 4 5 (by norm_num)
 
 /-- Gorenje ogljika: C + O₂ → CO₂. Ohranitev: C, O.
-obrazec: »n(\mathrm{C}) = n(\mathrm{CO_2})«
 obrazec: »n(\mathrm{CO_2}) = n(\mathrm{C})« -/
-theorem gorenje_ogljika (C O2 CO2 : ℝ)
-    (h : C = CO2 ∧ 2 * O2 = 2 * CO2) :
-    C = CO2 ∧ CO2 = C := by
-  refine ⟨?_, ?_⟩
-  all_goals linarith [h.1, h.2]
+theorem gorenje_ogljika (C O2 CO2 : ℝ) (h : C = CO2 ∧ 2 * O2 = 2 * CO2) : CO2 = C := by
+  linarith [h.1, h.2]
 
 example := gorenje_ogljika 1 1 1 (by norm_num)
 
@@ -235,16 +231,19 @@ obrazec: »\dfrac{n(\mathrm{HCl})}{n(\mathrm{MgCl_{2}})} = \dfrac{2}{1}«
 obrazec: »\dfrac{n(\mathrm{H_{2}})}{n(\mathrm{Mg})} = \dfrac{1}{1}«
 obrazec: »\dfrac{n(\mathrm{MgCl_{2}})}{n(\mathrm{Mg})} = \dfrac{1}{1}«
 obrazec: »\dfrac{n(\mathrm{MgCl_{2}})}{n(\mathrm{HCl})} = \dfrac{1}{2}«
-obrazec: »\dfrac{n(\mathrm{Mg})}{n(\mathrm{HCl})} = \dfrac{1}{2}« -/
+obrazec: »\dfrac{n(\mathrm{Mg})}{n(\mathrm{HCl})} = \dfrac{1}{2}«
+obrazec: »\dfrac{n(\mathrm{HCl})}{n(\mathrm{H_{2}})} = \dfrac{2}{1}«
+obrazec: »\dfrac{n(\mathrm{H_{2}})}{n(\mathrm{HCl})} = \dfrac{1}{2}« -/
 theorem magnezij_v_kislini (Mg HCl MgCl2 H2 : ℝ)
-    (h_Mg : 0 < Mg) (h_MgCl2 : 0 < MgCl2) (h_HCl : 0 < HCl) (h : Mg = MgCl2 ∧ HCl = 2 * H2 ∧ HCl = 2 * MgCl2) :
+    (h_Mg : 0 < Mg) (h_MgCl2 : 0 < MgCl2) (h_HCl : 0 < HCl) (h_H2 : 0 < H2)
+    (h : Mg = MgCl2 ∧ HCl = 2 * H2 ∧ HCl = 2 * MgCl2) :
     HCl / Mg = 2 / 1 ∧ HCl / MgCl2 = 2 / 1 ∧ H2 / Mg = 1 / 1 ∧ MgCl2 / Mg = 1 / 1 ∧ MgCl2 / HCl = 1 / 2 ∧
-    Mg / HCl = 1 / 2 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    Mg / HCl = 1 / 2 ∧ HCl / H2 = 2 / 1 ∧ H2 / HCl = 1 / 2 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals (rw [div_eq_div_iff (by positivity) (by norm_num)]; linarith [h.1, h.2.1, h.2.2])
 
 example := magnezij_v_kislini 1 2 1 1 (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num)
+  (by norm_num) (by norm_num)
 
 /-- Cink v klorovodikovi kislini: Zn + 2 HCl → ZnCl₂ + H₂. Ohranitev: Zn, H, Cl.
 obrazec: »n(\mathrm{Zn}) : n(\mathrm{HCl}) = 1 : 2«
@@ -382,7 +381,6 @@ example := gorenje_magnezija 2 1 2 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
 /-- Natrij in klor: 2 Na + Cl₂ → 2 NaCl. Ohranitev: Na, Cl.
-obrazec: »n(\mathrm{Cl_2}) = \dfrac{n(\mathrm{NaCl})}{2}«
 obrazec: »n(\mathrm{NaCl}) = 2\,n(\mathrm{Cl_2})«
 obrazec: »\dfrac{n(\mathrm{NaCl})}{n(\mathrm{Cl_{2}})} = \dfrac{2}{1}«
 obrazec: »\dfrac{n(\mathrm{Cl_{2}})}{n(\mathrm{Na})} = \dfrac{1}{2}«
@@ -396,10 +394,10 @@ obrazec: »n(\mathrm{Na}) = \dfrac{2}{2}\, n(\mathrm{NaCl})«
 obrazec: »n(\mathrm{Cl_2}) = \dfrac{1}{2}\, n(\mathrm{Na})« -/
 theorem natrij_in_klor (Na Cl2 NaCl : ℝ)
     (h_Cl2 : 0 < Cl2) (h_Na : 0 < Na) (h_NaCl : 0 < NaCl) (h : Na = NaCl ∧ 2 * Cl2 = NaCl) :
-    Cl2 = NaCl / 2 ∧ NaCl = 2 * Cl2 ∧ NaCl / Cl2 = 2 / 1 ∧ Cl2 / Na = 1 / 2 ∧ Na / NaCl = 2 / 2 ∧
+    NaCl = 2 * Cl2 ∧ NaCl / Cl2 = 2 / 1 ∧ Cl2 / Na = 1 / 2 ∧ Na / NaCl = 2 / 2 ∧
     NaCl / Na = 2 / 2 ∧ NaCl = 2 / 2 * Na ∧ Cl2 / NaCl = 1 / 2 ∧ Cl2 = 1 / 2 * NaCl ∧ Na = 2 / 2 * NaCl ∧
     Cl2 = 1 / 2 * Na := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals first
     | linarith [h.1, h.2]
     | (rw [div_eq_div_iff (by positivity) (by norm_num)]; linarith [h.1, h.2])
@@ -416,7 +414,7 @@ theorem kalij_in_klor (K Cl2 KCl : ℝ)
 
 example := kalij_in_klor 2 1 2 (by norm_num)
 
-/-- Razpad kalijevega klorata: 2 KClO₃ → 2 KCl + 3 O₂. Ohranitev: K, O.
+/-- Razpad kalijevega klorata: 2 KClO₃ → 2 KCl + 3 O₂. Ohranitev: K, O (Cl pove isto kot K).
 obrazec: »\dfrac{n(\mathrm{KCl})}{n(\mathrm{KClO_{3}})} = \dfrac{2}{2}«
 obrazec: »\dfrac{n(\mathrm{KClO_{3}})}{n(\mathrm{KCl})} = \dfrac{2}{2}«
 obrazec: »n(\mathrm{O_{2}}) = \dfrac{3}{2}\, n(\mathrm{KClO_{3}})«
@@ -574,11 +572,12 @@ theorem zveplov_trioksid_v_vodi (SO3 H2O H2SO4 : ℝ)
 example := zveplov_trioksid_v_vodi 1 1 1 (by norm_num)
 
 /-- Kloralkalna elektroliza: 2 NaCl + 2 H₂O → 2 NaOH + H₂ + Cl₂. Ohranitev: Na, Cl, H, O.
-obrazec: »n(\mathrm{NaOH}) = n(\mathrm{NaCl})« -/
+obrazec: »n(\mathrm{NaOH}) = n(\mathrm{NaCl})«
+obrazec: »n(\mathrm{Cl_2}) = \dfrac{n(\mathrm{NaCl})}{2}« -/
 theorem kloralkalna (NaCl H2O NaOH H2 Cl2 : ℝ)
     (h : NaCl = NaOH ∧ NaCl = 2 * Cl2 ∧ 2 * H2O = NaOH + 2 * H2 ∧ H2O = NaOH) :
-    NaOH = NaCl := by
-  linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
+    NaOH = NaCl ∧ Cl2 = NaCl / 2 := by
+  constructor <;> linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
 
 example := kloralkalna 2 2 2 1 1 (by norm_num)
 
@@ -765,11 +764,10 @@ theorem estrenje (RCOOH alkohol ester H2O : ℝ)
 
 example := estrenje 1 1 1 1 (by norm_num)
 
-/-- Butan-1-ol in klorovodikova kislina: C₄H₉OH + HCl → C₄H₉Cl + H₂O. Ohranitev: C, H, O, Cl.
+/-- Alkohol in vodikov halogenid (R je alkilna skupina, X je Cl ali Br): ROH + HX → RX + H₂O. Ohranitev: R, O, H, X.
 obrazec: »n(\text{produkt}) = n(\text{alkohol})« -/
-theorem kloriranje_alkohola (C4H9OH HCl C4H9Cl H2O : ℝ)
-    (h : 4 * C4H9OH = 4 * C4H9Cl ∧ 10 * C4H9OH + HCl = 9 * C4H9Cl + 2 * H2O ∧ C4H9OH = H2O ∧ HCl = C4H9Cl) :
-    C4H9Cl = C4H9OH := by
+theorem kloriranje_alkohola (ROH HX RX H2O : ℝ) (h : ROH = RX ∧ ROH = H2O ∧ ROH + HX = 2 * H2O ∧ HX = RX) :
+    RX = ROH := by
   linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
 
 example := kloriranje_alkohola 1 1 1 1 (by norm_num)
@@ -810,7 +808,7 @@ theorem bromiranje_butena (C4H8 Br2 C4H8Br2 : ℝ)
 
 example := bromiranje_butena 1 1 1 (by norm_num)
 
-/-- Adicija broma do nasičene spojine: C₂H₂ + 2 Br₂ → C₂H₂Br₄. Ohranitev: C, Br.
+/-- Adicija broma do nasičene spojine: C₂H₂ + 2 Br₂ → C₂H₂Br₄. Ohranitev: C, Br (H pove isto kot C).
 obrazec: »n(\mathrm{Br_2}) = 2\,n(\mathrm{C_{2}H_{2}})« -/
 theorem bromiranje_etina (C2H2 Br2 C2H2Br4 : ℝ)
     (h : 2 * C2H2 = 2 * C2H2Br4 ∧ 2 * Br2 = 4 * C2H2Br4) :
@@ -1148,7 +1146,7 @@ theorem disociacija_AlCl3 (AlCl3 Al_ion Cl_ion c_Cl_ion c_AlCl3 V : ℝ)
 example := disociacija_AlCl3 1 1 3 (3 / 2) (1 / 2) 2 rfl rfl
   (by norm_num)
 
-/-- Popolna disociacija; T je fosfatni ion kot celota: K₃PO₄ → 3 K⁺ + PO₄³⁻. Ohranitev: K, PO₄, naboja.
+/-- Popolna disociacija (PO4 je fosfatni ion kot celota): K₃PO₄ → 3 K⁺ + PO₄³⁻. Ohranitev: K, PO₄, naboja.
 obrazec: »c(\mathrm{K^{+}}) = 3 \cdot c(\mathrm{K_{3}PO_{4}})« -/
 theorem disociacija_K3PO4 (K3PO4 K_ion PO4 c_K_ion c_K3PO4 V : ℝ)
     (hc_K_ion : c_K_ion = K_ion / V) (hc_K3PO4 : c_K3PO4 = K3PO4 / V)
@@ -1161,7 +1159,7 @@ theorem disociacija_K3PO4 (K3PO4 K_ion PO4 c_K_ion c_K3PO4 V : ℝ)
 example := disociacija_K3PO4 1 3 1 (3 / 2) (1 / 2) 2 rfl rfl
   (by norm_num)
 
-/-- Popolna disociacija; A je amonijev, S sulfatni ion kot celota: (NH₄)₂SO₄ → 2 NH₄⁺ + SO₄²⁻. Ohranitev: NH₄, SO₄, naboja.
+/-- Popolna disociacija (NH4 je amonijev, SO4 sulfatni ion kot celota): (NH₄)₂SO₄ → 2 NH₄⁺ + SO₄²⁻. Ohranitev: NH₄, SO₄, naboja.
 obrazec: »c(\mathrm{NH_{4}^{+}}) = 2 \cdot c(\mathrm{(NH_{4})_{2}SO_{4}})« -/
 theorem disociacija_NH42SO4 (NH42SO4 NH4 SO4 c_NH4 c_NH42SO4 V : ℝ)
     (hc_NH4 : c_NH4 = NH4 / V) (hc_NH42SO4 : c_NH42SO4 = NH42SO4 / V)
@@ -1174,7 +1172,7 @@ theorem disociacija_NH42SO4 (NH42SO4 NH4 SO4 c_NH4 c_NH42SO4 V : ℝ)
 example := disociacija_NH42SO4 1 2 1 (2 / 2) (1 / 2) 2 rfl rfl
   (by norm_num)
 
-/-- Popolna disociacija; Z je nitratni ion kot celota: Ba(NO₃)₂ → Ba²⁺ + 2 NO₃⁻. Ohranitev: Ba, NO₃, naboja.
+/-- Popolna disociacija (NO3 je nitratni ion kot celota): Ba(NO₃)₂ → Ba²⁺ + 2 NO₃⁻. Ohranitev: Ba, NO₃, naboja.
 obrazec: »c(\mathrm{NO_{3}^{-}}) = 2 \cdot c(\mathrm{Ba(NO_{3})_{2}})« -/
 theorem disociacija_BaNO32 (BaNO32 Ba_ion NO3 c_NO3 c_BaNO32 V : ℝ)
     (hc_NO3 : c_NO3 = NO3 / V) (hc_BaNO32 : c_BaNO32 = BaNO32 / V)
@@ -1187,7 +1185,7 @@ theorem disociacija_BaNO32 (BaNO32 Ba_ion NO3 c_NO3 c_BaNO32 V : ℝ)
 example := disociacija_BaNO32 1 1 2 (2 / 2) (1 / 2) 2 rfl rfl
   (by norm_num)
 
-/-- Popolna disociacija; S je sulfatni ion kot celota: Na₂SO₄ → 2 Na⁺ + SO₄²⁻. Ohranitev: Na, SO₄, naboja.
+/-- Popolna disociacija (SO4 je sulfatni ion kot celota): Na₂SO₄ → 2 Na⁺ + SO₄²⁻. Ohranitev: Na, SO₄, naboja.
 obrazec: »c(\mathrm{Na^{+}}) = 2 \cdot c(\mathrm{Na_{2}SO_{4}})« -/
 theorem disociacija_Na2SO4 (Na2SO4 Na_ion SO4 c_Na_ion c_Na2SO4 V : ℝ)
     (hc_Na_ion : c_Na_ion = Na_ion / V) (hc_Na2SO4 : c_Na2SO4 = Na2SO4 / V)

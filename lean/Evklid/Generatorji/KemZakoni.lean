@@ -7,8 +7,8 @@ Hoffov in Arrheniusov zakon, zakon o delovanju mas, plinska enačba, zakon o hit
 ter valence (C 4, N 3, H in halogeni 1); obrazec iz njih sledi. Količine so realna števila brez enot, log je desetiški.
 `konstanta P R` je zakon o delovanju mas: produkt koncentracij produktov P na koeficient, deljen s produktom za
 reaktante R. Vsaka K_c v generatorju je primerek te definicije za svojo enačbo.
-Približek šibke kisline (c − x ≈ c) ni enakost: obrazci z njim imajo vrstico `pogoj:`, izrek `napaka_priblizka` pa pove,
-koliko približek odstopa.
+Približek šibke kisline (c − x ≈ c) ni enakost: obrazci z njim imajo vrstico `pogoj:`, izrek `napaka_priblizka` pa pove
+točno zvezo med približkom in pravo vrednostjo.
 Ni v Leanu: da zakoni in valence za resnične snovi veljajo (izkustvo), vrednosti konstant.
 -/
 module
@@ -52,24 +52,26 @@ theorem nevtralen_atom (Z e : ℝ) (h : Z - e = 0) : e = Z := by
 
 example := nevtralen_atom 8 8 (by norm_num)
 
-/-- Vsak elektron je v natanko eni lupini; atom je nevtralen.
+/-- Lupin je k, v i-ti je a i elektronov; vsak elektron je v natanko eni lupini (disjunktna unija), atom je nevtralen.
 obrazec: »Z = N(e^-) = \text{vsota elektronov v lupinah}«
 obrazec: »Z = \text{vsota elektronov v lupinah}« -/
-theorem elektroni_po_lupinah (lupine : List ℕ) (Z e : ℕ) (he : e = lupine.sum) (hZ : Z = e) :
-    Z = e ∧ e = lupine.sum := by
-  exact ⟨hZ, he⟩
+theorem elektroni_po_lupinah (k : ℕ) (a : Fin k → ℕ) (Z e : ℕ) (he : e = Fintype.card (Σ i, Fin (a i))) (hZ : Z = e) :
+    Z = e ∧ e = ∑ i, a i ∧ Z = ∑ i, a i := by
+  have h : e = ∑ i, a i := by simpa using he
+  exact ⟨hZ, h, hZ.trans h⟩
 
-example := elektroni_po_lupinah [2, 8, 2] 12 12 rfl rfl
+example := elektroni_po_lupinah 3 (fun _ => 2) 6 6 (by simp) rfl
 
-/-- Notranje lupine 2, 8, …, zadnja lupina ima z elektronov.
-obrazec: »Z = 2 + 8 + \dots + N(\text{zunanjih } e^-)« -/
-theorem zadnja_lupina (notranje : List ℕ) (z Z : ℕ) (h : Z = (2 :: 8 :: notranje ++ [z]).sum) :
-    Z = 2 + 8 + notranje.sum + z := by
-  rw [h]
+/-- Elektroni v lupinah po vrsti: prva 2, druga 8, vmesne, zadnja z; atom je nevtralen.
+obrazec: »Z = 2 + 8 + \dots + N(\text{zunanjih } e^-)«
+pogoj: »element je v 3. ali višji periodi (v 2. periodi je Z = 2 + z)« -/
+theorem zadnja_lupina (vmesne : List ℕ) (z Z e : ℕ) (hZ : Z = e) (he : e = (2 :: 8 :: vmesne ++ [z]).sum) :
+    Z = 2 + 8 + vmesne.sum + z := by
+  rw [hZ, he]
   simp
   ring
 
-example := zadnja_lupina [8] 2 20 rfl
+example := zadnja_lupina [8] 2 20 20 rfl rfl
 
 /-- Helij ima eno samo lupino, zato so vsi elektroni zunanji; atom je nevtralen.
 obrazec: »N(\text{zunanjih } e^-) = N(e^-) = Z« -/
@@ -160,7 +162,8 @@ theorem vodiki_v_alkanu (n h C H M : ℝ) (hC : 0 < C) (hH : 0 < H) (hv : 4 * n 
 
 example := vodiki_v_alkanu 5 12 12 1 72 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Veriga R = CₙH_h pri COOH: vsota valenc 4n + h je 2(n − 1 + k) med ogljiki, h do vodikov in 1 do skupine COOH.
+/-- Veriga R = CₙH_h pri COOH: vsota valenc ogljikov 4n je 2(n − 1 + k) za vezi med ogljiki, h za vezi
+do vodikov in 1 za vez do skupine COOH.
 obrazec: »k = \dfrac{(2n + 1) - N(\mathrm{H})}{2}« -/
 theorem dvojne_vezi_v_verigi (n h k : ℝ) (hv : 4 * n = 2 * (n - 1 + k) + h + 1) :
     k = ((2 * n + 1) - h) / 2 := by
@@ -192,7 +195,7 @@ theorem magnetni_moment (n S μ : ℝ) (hS : S = n / 2) (hμ : μ = 2 * √(S * 
 
 example := magnetni_moment 3 1.5 (2 * √(1.5 * (1.5 + 1))) (by norm_num) rfl
 
-/-- Vsak od n stereocentrov ima dve razporeditvi; vsak izomer ustreza vsaj eni izbiri (mezo oblike več izbiram).
+/-- Vsaka od n stereogenih enot (kiralni ogljik, dvojna vez s cis-trans izomerijo) ima dve razporeditvi; vsak izomer ustreza vsaj eni izbiri (mezo oblike več izbiram).
 obrazec: »N \le 2^n« -/
 theorem stereoizomeri (n : ℕ) (Izomer : Type) [Fintype Izomer] (f : (Fin n → Bool) → Izomer)
     (hf : Function.Surjective f) : Fintype.card Izomer ≤ 2 ^ n := by
@@ -364,7 +367,7 @@ theorem cas_iz_toka (Q I t : ℝ) (hI : 0 < I) (h : Q = I * t) : t = Q / I := by
 
 example := cas_iz_toka 100 2 50 (by norm_num) (by norm_num)
 
-/-- Mol elektronov ima naboj F, na ion se porabi z elektronov: Q = n(e⁻)·F, n(e⁻) = z·n, n = m/M.
+/-- Mol elektronov ima naboj F, na delec se porabi z elektronov: Q = n(e⁻)·F, n(e⁻) = z·n, n = m/M.
 obrazec: »n(e^-) = \dfrac{Q}{F}«
 obrazec: »n = \dfrac{Q}{F}«
 obrazec: »Q = z \cdot n \cdot F«
@@ -507,46 +510,55 @@ theorem ravnotezne_koncentracije_koren (H2 I2 HI N2O4 NO2 K K' : ℝ) (hH2 : 0 <
 example := ravnotezne_koncentracije_koren 1 2 2 1 3 2 9 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num [konstanta]) (by norm_num [konstanta])
 
-/-- H₂ + I₂ ⇌ 2 HI: iz začetnih a in b zreagira x vsakega reaktanta.
-obrazec: »K_c = \dfrac{(2x)^2}{(a - x)(b - x)}«
+/-- H₂ + I₂ ⇌ 2 HI: začetni koncentraciji sta a in b, ravnotežne h, i, y (ohranitev H in I); x = a − h je zreagirani H₂.
+obrazec: »K_c = \dfrac{(2x)^2}{(a - x)(b - x)}« -/
+theorem K_iz_zacetnih_HI (a b h i y x K : ℝ) (hH : 2 * a = 2 * h + y) (hI : 2 * b = 2 * i + y) (hx : x = a - h)
+    (hK : K = konstanta [(y, 2)] [(h, 1), (i, 1)]) : K = (2 * x) ^ 2 / ((a - x) * (b - x)) := by
+  rw [hK, show y = 2 * x by linarith, show h = a - x by linarith, show i = b - x by linarith]
+  simp [konstanta]
+
+example := K_iz_zacetnih_HI 2 3 1 2 2 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num [konstanta])
+
+/-- H₂ + I₂ ⇌ 2 HI z enakima začetnima koncentracijama c₀; ravnotežne so h, i, y (ohranitev H in I), x = c₀ − h.
 obrazec: »K_c = \dfrac{(2x)^2}{(c_0 - x)^2}«
 obrazec: »\sqrt{K_c} = \dfrac{2x}{c_0 - x}« -/
-theorem K_iz_zacetnih_HI (a b c₀ x K K₀ : ℝ) (hx : 0 < x) (hc : x < c₀)
-    (h : K = konstanta [(2 * x, 2)] [(a - x, 1), (b - x, 1)])
-    (h₀ : K₀ = konstanta [(2 * x, 2)] [(c₀ - x, 1), (c₀ - x, 1)]) :
-    K = (2 * x) ^ 2 / ((a - x) * (b - x)) ∧ K₀ = (2 * x) ^ 2 / (c₀ - x) ^ 2 ∧ √K₀ = 2 * x / (c₀ - x) := by
-  have h₁ : K₀ = (2 * x) ^ 2 / (c₀ - x) ^ 2 := by rw [h₀, sq (c₀ - x)]; simp [konstanta]
-  refine ⟨by rw [h]; simp [konstanta], h₁, ?_⟩
+theorem K_iz_enakih_zacetnih_HI (c₀ h i y x K : ℝ) (hh : 0 < h) (hy : 0 < y) (hH : 2 * c₀ = 2 * h + y)
+    (hI : 2 * c₀ = 2 * i + y) (hx : x = c₀ - h) (hK : K = konstanta [(y, 2)] [(h, 1), (i, 1)]) :
+    K = (2 * x) ^ 2 / (c₀ - x) ^ 2 ∧ √K = 2 * x / (c₀ - x) := by
+  have h₁ : K = (2 * x) ^ 2 / (c₀ - x) ^ 2 := by
+    rw [K_iz_zacetnih_HI c₀ c₀ h i y x K hH hI hx hK, sq (c₀ - x)]
+  refine ⟨h₁, ?_⟩
   rw [h₁, ← div_pow, Real.sqrt_sq]
   exact div_nonneg (by linarith) (by linarith)
 
-example := K_iz_zacetnih_HI 2 3 2 1 2 4 (by norm_num) (by norm_num) (by norm_num [konstanta])
+example := K_iz_enakih_zacetnih_HI 2 1 1 2 1 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num [konstanta])
 
-/-- PCl₅ ⇌ PCl₃ + Cl₂: od začetne koncentracije c₀ razpade x.
+/-- PCl₅ ⇌ PCl₃ + Cl₂: začetna koncentracija je c₀, ravnotežne p₅, p₃, q (ohranitev P in Cl); x je nastali PCl₃.
 obrazec: »K_c = \dfrac{x^2}{c_0 - x}« -/
-theorem K_iz_zacetne_PCl5 (c₀ x K : ℝ) (h : K = konstanta [(x, 1), (x, 1)] [(c₀ - x, 1)]) :
-    K = x ^ 2 / (c₀ - x) := by
-  rw [h, sq]
+theorem K_iz_zacetne_PCl5 (c₀ p₅ p₃ q x K : ℝ) (hP : c₀ = p₅ + p₃) (hCl : 5 * c₀ = 5 * p₅ + 3 * p₃ + 2 * q)
+    (hx : x = p₃) (hK : K = konstanta [(p₃, 1), (q, 1)] [(p₅, 1)]) : K = x ^ 2 / (c₀ - x) := by
+  rw [hK, show q = x by linarith, show p₅ = c₀ - x by linarith, ← hx, sq]
   simp [konstanta]
 
-example := K_iz_zacetne_PCl5 2 1 1 (by norm_num [konstanta])
+example := K_iz_zacetne_PCl5 2 1 1 1 1 1 (by norm_num) (by norm_num) rfl (by norm_num [konstanta])
 
-/-- Obratna enačba zamenja produkte in reaktante; enačba, pomnožena z n, pomnoži vse koeficiente z n.
-obrazec: »K_{rev} = \dfrac{1}{K}«
+/-- Obratna enačba zamenja produkte in reaktante.
+obrazec: »K_{rev} = \dfrac{1}{K}« -/
+theorem K_obratne (P R : List (ℝ × ℕ)) : konstanta R P = 1 / konstanta P R := by
+  simp [konstanta]
+
+/-- Enačba, pomnožena z n (tudi z ulomkom, npr. n = 1/2), pomnoži vse koeficiente ν z n. Koncentracije c so pozitivne.
 obrazec: »K_{n\times} = K^n« -/
-theorem K_obratne_in_veckratne (P R : List (ℝ × ℕ)) (n : ℕ) :
-    konstanta R P = 1 / konstanta P R ∧
-    konstanta (P.map fun p => (p.1, n * p.2)) (R.map fun p => (p.1, n * p.2)) = konstanta P R ^ n := by
-  have h (L : List (ℝ × ℕ)) :
-      ((L.map fun p => (p.1, n * p.2)).map fun p => p.1 ^ p.2).prod = (L.map fun p => p.1 ^ p.2).prod ^ n := by
-    induction L with
-    | nil => simp
-    | cons p L ih =>
-      simp only [List.map_cons, List.prod_cons] at ih ⊢
-      rw [ih, mul_pow, ← pow_mul, mul_comm n]
-  refine ⟨by simp [konstanta], ?_⟩
-  simp only [konstanta, h, div_pow]
+theorem K_veckratne {ι : Type} (P R : Finset ι) (c ν : ι → ℝ) (n : ℝ) (hc : ∀ i, 0 < c i) :
+    (∏ i ∈ P, c i ^ (n * ν i)) / ∏ i ∈ R, c i ^ (n * ν i) =
+    ((∏ i ∈ P, c i ^ ν i) / ∏ i ∈ R, c i ^ ν i) ^ n := by
+  have h (s : Finset ι) : ∏ i ∈ s, c i ^ (n * ν i) = (∏ i ∈ s, c i ^ ν i) ^ n := by
+    rw [← Real.finsetProd_rpow _ _ fun i _ => (Real.rpow_pos_of_pos (hc i) _).le]
+    exact Finset.prod_congr rfl fun i _ => by rw [mul_comm, Real.rpow_mul (hc i).le]
+  rw [h, h, Real.div_rpow] <;> exact Finset.prod_nonneg fun i _ => (Real.rpow_pos_of_pos (hc i) _).le
+
+example := K_veckratne (Finset.range 1) (Finset.range 3) (fun _ => 2) (fun _ => 3) (1 / 2) (fun _ => by norm_num)
 
 /-- Idealni plini: delni tlak p = c·R·T. Koeficienti ν so pozitivni za produkte in negativni za reaktante, Δn = Σν.
 obrazec: »K_p = K_c (RT)^{\Delta n}« -/
@@ -573,7 +585,8 @@ example := pH_iz_koncentracije 0.1 0.1 1
 
 /-- HA + H₂O ⇌ H₃O⁺ + A⁻: od c razpade x, torej [H₃O⁺] = [A⁻] = x, [HA] = c − x.
 obrazec: »K_a = \dfrac{x^2}{c - x}«
-obrazec: »K_a = \dfrac{[\mathrm{H^+}]^2}{c - [\mathrm{H^+}]}« -/
+obrazec: »K_a = \dfrac{[\mathrm{H^+}]^2}{c - [\mathrm{H^+}]}«
+pogoj: »avtoprotoliza vode je zanemarjena« -/
 theorem kislinska_konstanta (H A HA c x K : ℝ) (hK : K = H * A / HA) (hH : H = x) (hA : A = x)
     (hHA : HA = c - x) : K = x ^ 2 / (c - x) ∧ K = H ^ 2 / (c - H) := by
   subst hK hH hA hHA
@@ -598,7 +611,8 @@ theorem sibka_kislina_priblizek (x HA c K α : ℝ) (hx : 0 < x) (hc : 0 < c) (h
 example := sibka_kislina_priblizek 0.1 10 10 0.001 0.01 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num)
 
-/-- Točno [H₃O⁺] = x iz K = x²/(c − x) je vedno manjši od približka √(K·c), napaka pa je manjša od x·x/c. -/
+/-- Točno x = [H₃O⁺] iz K = x²/(c − x) je vedno manjše od približka y = √(K·c); velja (c − x)·y² = c·x², torej je
+(y/x)² = c/(c − x). -/
 theorem napaka_priblizka (x c K : ℝ) (hx : 0 < x) (hc : x < c) (hK : K = x ^ 2 / (c - x)) :
     x < √(K * c) ∧ (c - x) * √(K * c) ^ 2 = c * x ^ 2 := by
   have h1 : 0 < c - x := by linarith
@@ -614,21 +628,28 @@ theorem napaka_priblizka (x c K : ℝ) (hx : 0 < x) (hc : x < c) (hK : K = x ^ 2
 
 example := napaka_priblizka 1 2 1 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Henderson–Hasselbalch iz K_a = [H⁺][A⁻]/[HA]; v isti prostornini V je razmerje koncentracij razmerje množin.
-obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{HA}]}«
-obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log \dfrac{n(\mathrm{A^-})}{n(\mathrm{HA})}«
-obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log\dfrac{n(\text{baza})}{n(\text{kislina})}« -/
-theorem puferska_enacba (H A HA K nA nHA V : ℝ) (hH : 0 < H) (hnA : 0 < nA) (hnHA : 0 < nHA) (hV : 0 < V)
-    (hA : A = nA / V) (hHA : HA = nHA / V) (hK : K = H * A / HA) :
-    -Real.logb 10 H = -Real.logb 10 K + Real.logb 10 (A / HA) ∧
-    -Real.logb 10 H = -Real.logb 10 K + Real.logb 10 (nA / nHA) := by
-  have h1 : A / HA = nA / nHA := by rw [hA, hHA]; field_simp
-  have h2 : K = H * (nA / nHA) := by rw [hK, mul_div_assoc, h1]
-  rw [h1, h2, Real.logb_mul hH.ne' (by positivity)]
-  constructor <;> ring
+/-- Henderson–Hasselbalch iz K_a = [H⁺][A⁻]/[HA].
+obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log\dfrac{[\mathrm{A^-}]}{[\mathrm{HA}]}« -/
+theorem puferska_enacba (H A HA K : ℝ) (hH : 0 < H) (hA : 0 < A) (hHA : 0 < HA) (hK : K = H * A / HA) :
+    -Real.logb 10 H = -Real.logb 10 K + Real.logb 10 (A / HA) := by
+  rw [hK, mul_div_assoc, Real.logb_mul hH.ne' (by positivity)]
+  ring
 
-example := puferska_enacba 0.1 0.5 1 0.05 1 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num)
+example := puferska_enacba 0.1 1 2 0.05 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- V isti prostornini V je razmerje koncentracij razmerje množin; ravnotežni množini nA, nHA sta zmešani n₁, n₂.
+obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log \dfrac{n(\mathrm{A^-})}{n(\mathrm{HA})}«
+obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log\dfrac{n(\text{baza})}{n(\text{kislina})}«
+pogoj: »ravnotežni množini sta enaki zmešanima (nadaljnja protoliza je zanemarjena)« -/
+theorem puferska_enacba_mnozini (H A HA K nA nHA n₁ n₂ V : ℝ) (hH : 0 < H) (hnA : 0 < nA) (hnHA : 0 < nHA)
+    (hV : 0 < V) (hA : A = nA / V) (hHA : HA = nHA / V) (h₁ : nA = n₁) (h₂ : nHA = n₂) (hK : K = H * A / HA) :
+    -Real.logb 10 H = -Real.logb 10 K + Real.logb 10 (n₁ / n₂) := by
+  rw [puferska_enacba H A HA K hH (by rw [hA]; positivity) (by rw [hHA]; positivity) hK, hA, hHA, ← h₁, ← h₂]
+  congr 2
+  field_simp
+
+example := puferska_enacba_mnozini 0.1 0.5 1 0.05 1 2 1 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) rfl rfl (by norm_num)
 
 /-! ## Hitrost reakcij -/
 
@@ -721,7 +742,7 @@ example := arrhenius 1 2 1 1 2 (1 * Real.exp (-(2 / (1 * 1)))) (1 * Real.exp (-(
 
 /-! ## Termokemija in energija -/
 
-/-- Enačba velja za ξ molov ponovitev; snov ima koeficient 1 ali 2 (n₁ = ξ, n₂ = 2ξ), sprosti se Q = ξ·|ΔH|.
+/-- Enačba velja za ξ molov ponovitev; snov ima koeficient 1 ali 2 (n₁ = ξ, n₂ = 2ξ), sprosti ali porabi se Q = ξ·|ΔH|.
 obrazec: »Q = n \cdot |\Delta H|«
 obrazec: »Q = \dfrac{n}{1} \cdot |\Delta H|«
 obrazec: »Q = \dfrac{n}{2} \cdot |\Delta H|«
@@ -778,7 +799,7 @@ theorem energija_goriva (E m E₁ : ℝ) (hm : 0 < m) (hE₁ : 0 < E₁) (h : E�
 
 example := energija_goriva 60 2 30 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Isto gorivo: E/m je enak (e). Različni gorivi z energijama na gram E₁ in E₂, ki dasta enako energijo E.
+/-- Isto gorivo ima enako energijo na enoto mase e = E/m.
 obrazec: »\dfrac{E_2}{m_2} = \dfrac{E_1}{m_1}«
 obrazec: »E_2 = E_1 \cdot \dfrac{m_2}{m_1}« -/
 theorem energija_dveh_goriv (e m₁ m₂ E₁ E₂ : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (h₁ : E₁ = e * m₁)
@@ -788,7 +809,7 @@ theorem energija_dveh_goriv (e m₁ m₂ E₁ E₂ : ℝ) (hm₁ : 0 < m₁) (hm
 
 example := energija_dveh_goriv 30 9 55 270 1650 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Energija na gram: E₁ = E/m₁, E₂ = E/m₂.
+/-- Različni gorivi z energijama na gram E₁ = E/m₁ in E₂ = E/m₂ dasta enako energijo E.
 obrazec: »E = m_1 \cdot E_1 = m_2 \cdot E_2« -/
 theorem enaka_energija (E m₁ m₂ E₁ E₂ : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (h₁ : E₁ = E / m₁)
     (h₂ : E₂ = E / m₂) : E = m₁ * E₁ ∧ m₁ * E₁ = m₂ * E₂ := by

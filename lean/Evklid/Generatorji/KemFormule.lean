@@ -142,17 +142,17 @@ theorem M_FeSO4_hidrat (A : String → ℝ) :
 
 /-! ## Število in množina atomov v formulski enoti -/
 
-/-- Spojina CH4.
+/-- Spojina CH₄.
 obrazec: »N(\mathrm{H}) = 4 \cdot N« -/
 theorem atomi_N_CH4 (N : ℝ) : stAtomov [("C", 1), ("H", 4)] "H" * N = 4 * N := by
   simp [stAtomov]
 
-/-- Spojina NH3.
+/-- Spojina NH₃.
 obrazec: »N(\mathrm{H}) = 3 \cdot N« -/
 theorem atomi_N_NH3 (N : ℝ) : stAtomov [("N", 1), ("H", 3)] "H" * N = 3 * N := by
   simp [stAtomov]
 
-/-- Spojina C2H5OH.
+/-- Spojina C₂H₅OH.
 obrazec: »N(\mathrm{C}) = 2 \cdot N«
 obrazec: »N(\mathrm{H}) = 6 \cdot N« -/
 theorem atomi_N_C2H5OH (N : ℝ) :
@@ -160,42 +160,46 @@ theorem atomi_N_C2H5OH (N : ℝ) :
     stAtomov [("C", 2), ("H", 5), ("O", 1), ("H", 1)] "H" * N = 6 * N := by
   simp [stAtomov]
 
-/-- Spojina CO2.
+/-- Spojini CO₂ in SO₂.
 obrazec: »N(\mathrm{O}) = 2 \cdot N« -/
-theorem atomi_N_CO2 (N : ℝ) : stAtomov [("C", 1), ("O", 2)] "O" * N = 2 * N := by
+theorem atomi_N_CO2 (N : ℝ) :
+    stAtomov [("C", 1), ("O", 2)] "O" * N = 2 * N ∧
+    stAtomov [("S", 1), ("O", 2)] "O" * N = 2 * N := by
   simp [stAtomov]
 
-/-- Spojina H2O.
+/-- Spojina H₂O.
 obrazec: »N(\mathrm{H}) = 2 \cdot N« -/
 theorem atomi_N_H2O (N : ℝ) : stAtomov [("H", 2), ("O", 1)] "H" * N = 2 * N := by
   simp [stAtomov]
 
-/-- Spojina C6H12O6.
+/-- Spojina C₆H₁₂O₆.
 obrazec: »N(\mathrm{C}) = 6 \cdot N« -/
 theorem atomi_N_C6H12O6 (N : ℝ) : stAtomov [("C", 6), ("H", 12), ("O", 6)] "C" * N = 6 * N := by
   simp [stAtomov]
 
-/-- Spojina Al2SO43.
+/-- Spojini Al₂(SO₄)₃ in Fe₂(SO₄)₃ (S).
 obrazec: »n(\mathrm{S}) = 3 \cdot n«
 obrazec: »n(\mathrm{Al}) = 2 \cdot n« -/
 theorem atomi_n_Al2SO43 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("Al", 2), ("S", 3), ("O", 12)] "S" * (n * N_A) / N_A = 3 * n ∧
+    stAtomov [("Fe", 2), ("S", 3), ("O", 12)] "S" * (n * N_A) / N_A = 3 * n ∧
     stAtomov [("Al", 2), ("S", 3), ("O", 12)] "Al" * (n * N_A) / N_A = 2 * n := by
   simp [stAtomov, mul_div_assoc, hN_A.ne']
 
 example := atomi_n_Al2SO43 2 6.02 (by norm_num)
 
-/-- Spojina MgNO32.
+/-- Spojini Mg(NO₃)₂ in (NH₄)₂SO₄ (N).
 obrazec: »n(\mathrm{Mg}) = 1 \cdot n«
 obrazec: »n(\mathrm{N}) = 2 \cdot n« -/
 theorem atomi_n_MgNO32 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("Mg", 1), ("N", 2), ("O", 6)] "Mg" * (n * N_A) / N_A = 1 * n ∧
-    stAtomov [("Mg", 1), ("N", 2), ("O", 6)] "N" * (n * N_A) / N_A = 2 * n := by
+    stAtomov [("Mg", 1), ("N", 2), ("O", 6)] "N" * (n * N_A) / N_A = 2 * n ∧
+    stAtomov [("N", 2), ("H", 8), ("S", 1), ("O", 4)] "N" * (n * N_A) / N_A = 2 * n := by
   simp [stAtomov, mul_div_assoc, hN_A.ne']
 
 example := atomi_n_MgNO32 2 6.02 (by norm_num)
 
-/-- Spojina Na3PO4.
+/-- Spojina Na₃PO₄.
 obrazec: »n(\mathrm{Na}) = 3 \cdot n«
 obrazec: »n(\mathrm{P}) = 1 \cdot n« -/
 theorem atomi_n_Na3PO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
@@ -205,17 +209,18 @@ theorem atomi_n_Na3PO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Na3PO4 2 6.02 (by norm_num)
 
-/-- Spojina CuSO4 · 5 H₂O.
+/-- Spojini CuSO₄ · 5 H₂O in (NH₄)₂SO₄ (S).
 obrazec: »n(\mathrm{S}) = 1 \cdot n«
 obrazec: »n(\mathrm{O}) = 9 \cdot n« -/
 theorem atomi_n_CuSO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov (hidrat [("Cu", 1), ("S", 1), ("O", 4)] 5) "S" * (n * N_A) / N_A = 1 * n ∧
+    stAtomov [("N", 2), ("H", 8), ("S", 1), ("O", 4)] "S" * (n * N_A) / N_A = 1 * n ∧
     stAtomov (hidrat [("Cu", 1), ("S", 1), ("O", 4)] 5) "O" * (n * N_A) / N_A = 9 * n := by
   simp [stAtomov, hidrat, mul_div_assoc, hN_A.ne']
 
 example := atomi_n_CuSO4 2 6.02 (by norm_num)
 
-/-- Spojina K2Cr2O7.
+/-- Spojina K₂Cr₂O₇.
 obrazec: »n(\mathrm{K}) = 2 \cdot n«
 obrazec: »n(\mathrm{Cr}) = 2 \cdot n«
 obrazec: »n(\mathrm{O}) = 7 \cdot n« -/
@@ -227,17 +232,19 @@ theorem atomi_n_K2Cr2O7 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_K2Cr2O7 2 6.02 (by norm_num)
 
-/-- Spojina KMnO4.
+/-- Spojine KMnO₄, Na₃PO₄ in (NH₄)₂SO₄ (O).
 obrazec: »n(\mathrm{Mn}) = 1 \cdot n«
 obrazec: »n(\mathrm{O}) = 4 \cdot n« -/
 theorem atomi_n_KMnO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("K", 1), ("Mn", 1), ("O", 4)] "Mn" * (n * N_A) / N_A = 1 * n ∧
-    stAtomov [("K", 1), ("Mn", 1), ("O", 4)] "O" * (n * N_A) / N_A = 4 * n := by
+    stAtomov [("K", 1), ("Mn", 1), ("O", 4)] "O" * (n * N_A) / N_A = 4 * n ∧
+    stAtomov [("Na", 3), ("P", 1), ("O", 4)] "O" * (n * N_A) / N_A = 4 * n ∧
+    stAtomov [("N", 2), ("H", 8), ("S", 1), ("O", 4)] "O" * (n * N_A) / N_A = 4 * n := by
   simp [stAtomov, mul_div_assoc, hN_A.ne']
 
 example := atomi_n_KMnO4 2 6.02 (by norm_num)
 
-/-- Spojina Na2CO3.
+/-- Spojina Na₂CO₃.
 obrazec: »n(\mathrm{C}) = 1 \cdot n«
 obrazec: »n(\mathrm{Na}) = 2 \cdot n« -/
 theorem atomi_n_Na2CO3 (n N_A : ℝ) (hN_A : 0 < N_A) :
@@ -247,7 +254,7 @@ theorem atomi_n_Na2CO3 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Na2CO3 2 6.02 (by norm_num)
 
-/-- Spojina Ca3PO42.
+/-- Spojina Ca₃PO₄₂.
 obrazec: »n(\mathrm{O}) = 8 \cdot n«
 obrazec: »n(\mathrm{Ca}) = 3 \cdot n« -/
 theorem atomi_n_Ca3PO42 (n N_A : ℝ) (hN_A : 0 < N_A) :
@@ -257,7 +264,7 @@ theorem atomi_n_Ca3PO42 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Ca3PO42 2 6.02 (by norm_num)
 
-/-- Spojina Fe2SO43.
+/-- Spojina Fe₂SO₄₃.
 obrazec: »n(\mathrm{Fe}) = 2 \cdot n« -/
 theorem atomi_n_Fe2SO43 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("Fe", 2), ("S", 3), ("O", 12)] "Fe" * (n * N_A) / N_A = 2 * n := by
@@ -265,7 +272,7 @@ theorem atomi_n_Fe2SO43 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Fe2SO43 2 6.02 (by norm_num)
 
-/-- Spojina NH42SO4.
+/-- Spojina NH₄₂SO₄.
 obrazec: »n(\mathrm{H}) = 8 \cdot n« -/
 theorem atomi_n_NH42SO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("N", 2), ("H", 8), ("S", 1), ("O", 4)] "H" * (n * N_A) / N_A = 8 * n := by
@@ -273,7 +280,7 @@ theorem atomi_n_NH42SO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_NH42SO4 2 6.02 (by norm_num)
 
-/-- Spojina CaOH2.
+/-- Spojina CaOH₂.
 obrazec: »n(\mathrm{H}) = 2 \cdot n« -/
 theorem atomi_n_CaOH2 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("Ca", 1), ("O", 2), ("H", 2)] "H" * (n * N_A) / N_A = 2 * n := by
@@ -451,9 +458,9 @@ theorem stevilo_delcev (n N N_A : ℝ) (hN_A : 0 < N_A) (h : n = N / N_A) : N = 
 
 example := stevilo_delcev 2 12.04 6.02 (by norm_num) (by norm_num)
 
-/-- N molekul s po k atomi.
+/-- Molekul je Nm, vsaka ima k atomov; N je število vseh atomov.
 obrazec: »N = n N_A \cdot (\text{atoms per molecule})« -/
-theorem stevilo_vseh_atomov (n M N_A k N : ℝ) (hN_A : 0 < N_A) (h1 : n = M / N_A) (h2 : N = k * M) :
+theorem stevilo_vseh_atomov (n Nm N_A k N : ℝ) (hN_A : 0 < N_A) (h1 : n = Nm / N_A) (h2 : N = k * Nm) :
     N = n * N_A * k := by
   subst h1 h2
   field_simp
@@ -506,7 +513,7 @@ theorem masa_iz_mnozine_atomov (m n M : ℝ) (hM : 0 < M) (h : n = m / M) : m = 
 
 example := masa_iz_mnozine_atomov 36 2 18 (by norm_num) (by norm_num)
 
-/-- Plin z maso Δm uide; M = m/n.
+/-- Masa Δm je masa plina, ki uide, ali masa m kisline; M = m/n.
 obrazec: »n = \dfrac{\Delta m}{M_{plin}}«
 obrazec: »n = \dfrac{m}{M_{acid}}« -/
 theorem mnozina_iz_mase_plina (Δm n M : ℝ) (hM : 0 < M) (h : Δm = n * M) : n = Δm / M := by
@@ -539,12 +546,13 @@ theorem izkoristek (n M η m₀ m : ℝ) (hm₀ : 0 < m₀) (h₀ : m₀ = n * M
 
 example := izkoristek 2 50 0.8 100 80 (by norm_num) (by norm_num) (by norm_num)
 
-/-- obrazec: »m(\text{polimer}) = \eta \cdot m(\text{monomer})« -/
-theorem polimer_izkoristek (mp mm η : ℝ) (hmm : 0 < mm) (h : η = mp / mm) : mp = η * mm := by
-  subst h
+/-- Adicijska polimerizacija: masa se ohrani, zato je teoretična masa polimera m₀ enaka masi monomera; η = m/m₀.
+obrazec: »m(\text{polimer}) = \eta \cdot m(\text{monomer})« -/
+theorem polimer_izkoristek (mp mm m₀ η : ℝ) (hmm : 0 < mm) (h₀ : m₀ = mm) (h : η = mp / m₀) : mp = η * mm := by
+  subst h₀ h
   field_simp
 
-example := polimer_izkoristek 80 100 0.8 (by norm_num) (by norm_num)
+example := polimer_izkoristek 80 100 100 0.8 (by norm_num) rfl (by norm_num)
 
 /-- Množina hidrata in brezvodne soli je enaka.
 obrazec: »m(\text{hidrat}) = m(\text{sol}) \cdot \dfrac{M(\text{hidrat})}{M(\text{sol})}« -/
@@ -574,7 +582,7 @@ theorem polimer (n : ℕ) (M₀ M : ℝ) (h₀ : 0 < M₀) (h : M = ∑ _i : Fin
 
 example := polimer 3 28 84 (by norm_num) (by norm_num [Fin.sum_univ_succ])
 
-/-- n monomernih enot, vsaka ima N₁ ogljikovih atomov.
+/-- n monomernih enot, vsaka ima N₁ atomov izbranega elementa (C ali H); konca verige zanemarimo.
 obrazec: »N = n \cdot N_{monomer}« -/
 theorem atomi_v_verigi (n N₁ : ℕ) : ∑ _i : Fin n, N₁ = n * N₁ := by
   simp
@@ -762,14 +770,22 @@ theorem redcenje_delez (w₁ m₁ w₂ m₂ t : ℝ) (hm₁ : 0 < m₁) (hm₂ :
 
 example := redcenje_delez 0.1 200 0.2 100 20 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Množini topljenca in prostornini se seštejeta.
-obrazec: »c = \dfrac{c_1V_1 + c_2V_2}{V_1 + V_2}«
+/-- Množini topljenca se seštejeta; naloga pove, da se seštejeta tudi prostornini.
 obrazec: »c = \dfrac{n_1 + n_2}{V_1 + V_2}« -/
+theorem mesanje_raztopin_mnozini (n₁ n₂ n V₁ V₂ V c : ℝ) (h3 : n = n₁ + n₂) (h4 : V = V₁ + V₂) (h5 : c = n / V) :
+    c = (n₁ + n₂) / (V₁ + V₂) := by
+  rw [h5, h3, h4]
+
+example := mesanje_raztopin_mnozini 2 4 6 2 1 3 2 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Množini topljenca se seštejeta, c = n/V.
+obrazec: »c = \dfrac{c_1V_1 + c_2V_2}{V_1 + V_2}«
+pogoj: »prostornini raztopin se seštejeta« -/
 theorem mesanje_raztopin_koncentracija (c₁ V₁ c₂ V₂ n₁ n₂ n V c : ℝ) (hV₁ : 0 < V₁) (hV₂ : 0 < V₂)
     (h1 : c₁ = n₁ / V₁) (h2 : c₂ = n₂ / V₂) (h3 : n = n₁ + n₂) (h4 : V = V₁ + V₂) (h5 : c = n / V) :
-    c = (c₁ * V₁ + c₂ * V₂) / (V₁ + V₂) ∧ c = (n₁ + n₂) / (V₁ + V₂) := by
+    c = (c₁ * V₁ + c₂ * V₂) / (V₁ + V₂) := by
   subst h1 h2 h3 h4 h5
-  exact ⟨by field_simp, rfl⟩
+  field_simp
 
 example := mesanje_raztopin_koncentracija 1 2 4 1 2 4 6 3 2 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -785,7 +801,8 @@ theorem razlike_mas (z₁ z₂ sol pesek Fe r t voda : ℝ) (h1 : z₁ = sol + p
 
 example := razlike_mas 5 9 2 3 4 10 1 9 (by norm_num) (by norm_num) (by norm_num)
 
-/-- m₂ = m₁ + dodana voda, m₁ = m₃ + izparela voda; enako za prostornine.
+/-- m₂ = m₁ + dodana voda, m₁ = m₃ + izparela voda; enako za prostornine (potopljen predmet izrine svojo prostornino, ista
+raztopina se dolije, pri razredčevanju naloga pove, da se prostornini seštejeta).
 obrazec: »m_v = m_2 - m_1«
 obrazec: »m_{voda} = m_2 - m_1«
 obrazec: »m_{voda} = m_1 - m_2«
@@ -798,13 +815,21 @@ theorem dodana_in_izparela_voda (m₁ m₂ m₃ d i : ℝ) (h1 : m₂ = m₁ + d
 
 example := dodana_in_izparela_voda 5 9 2 4 3 (by norm_num) (by norm_num)
 
+/-- En del kisline na k delov vode: V_v : V_k = k.
+obrazec: »V_v = k \cdot V_k« -/
+theorem voda_v_razmerju (Vk Vv k : ℝ) (hVk : 0 < Vk) (h : Vv / Vk = k) : Vv = k * Vk := by
+  rw [← h]
+  field_simp
+
+example := voda_v_razmerju 40 360 9 (by norm_num) (by norm_num)
+
 /-- En del kisline na k delov vode: V_v : V_k = k, V = V_k + V_v.
 obrazec: »V_k = \dfrac{V}{1 + k}«
-obrazec: »V_v = k \cdot V_k« -/
+pogoj: »prostornini kisline in vode se seštejeta« -/
 theorem redcenje_v_razmerju (V Vk Vv k : ℝ) (hk : 0 < k) (hVk : 0 < Vk) (h1 : Vv / Vk = k)
-    (h2 : V = Vk + Vv) : Vk = V / (1 + k) ∧ Vv = k * Vk := by
-  have h : Vv = k * Vk := by rw [← h1]; field_simp
-  exact ⟨by rw [h2, h]; field_simp, h⟩
+    (h2 : V = Vk + Vv) : Vk = V / (1 + k) := by
+  rw [h2, voda_v_razmerju Vk Vv k hVk h1]
+  field_simp
 
 example := redcenje_v_razmerju 400 40 360 9 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
@@ -853,37 +878,48 @@ example := omejujoci_reaktant 2 3 (by norm_num) (by norm_num)
 
 /-! ## Titracije in ioni -/
 
-/-- V ekvivalentni točki je množina baze enaka množini kisline.
+/-- V ekvivalentni točki HA + BOH → BA + H₂O kisline in baze ni več (HA je HCl ali CH₃COOH, BOH je NaOH; A in B se
+ohranita kot celota). Ohranitev: A, B, O, H.
 obrazec: »n(\mathrm{NaOH}) = n(\mathrm{HCl}) = c \cdot V«
 obrazec: »n(\mathrm{CH_3COOH}) = n(\mathrm{NaOH}) = c \cdot V«
 obrazec: »c_A V_A = c_B V_B«
 obrazec: »c_k = \dfrac{c_b V_b}{V_k}« -/
-theorem titracija_ena_proti_ena (nk nb ck cb Vk Vb : ℝ) (hVk : 0 < Vk) (hVb : 0 < Vb) (hk : ck = nk / Vk)
-    (hb : cb = nb / Vb) (h : nk = nb) :
+theorem titracija_ena_proti_ena (nk nb BA H2O ck cb Vk Vb : ℝ) (hVk : 0 < Vk) (hVb : 0 < Vb) (hk : ck = nk / Vk)
+    (hb : cb = nb / Vb) (h : nk = BA ∧ nb = BA ∧ nb = H2O ∧ nk + nb = 2 * H2O) :
     nb = nk ∧ nk = ck * Vk ∧ nb = cb * Vb ∧ ck * Vk = cb * Vb ∧ ck = cb * Vb / Vk := by
-  subst hk hb h
+  have h' : nk = nb := by linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
+  clear h
+  subst hk hb h'
   refine ⟨rfl, ?_, ?_, ?_, ?_⟩ <;> field_simp
 
-example := titracija_ena_proti_ena 2 2 0.5 1 4 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := titracija_ena_proti_ena 2 2 2 2 0.5 1 4 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O: n(baza) = 2·n(kislina).
+/-- H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O v ekvivalentni točki. Ohranitev: S, Na, O, H.
 obrazec: »c_k = \dfrac{c_b V_b}{2\,V_k}« -/
-theorem titracija_dvoprotonske (nk nb ck cb Vk Vb : ℝ) (hVk : 0 < Vk) (hVb : 0 < Vb) (h1 : ck = nk / Vk)
-    (h2 : cb = nb / Vb) (h3 : nb = 2 * nk) : ck = cb * Vb / (2 * Vk) := by
+theorem titracija_dvoprotonske (nk nb Na2SO4 H2O ck cb Vk Vb : ℝ) (hVk : 0 < Vk) (hVb : 0 < Vb) (h1 : ck = nk / Vk)
+    (h2 : cb = nb / Vb)
+    (h : nk = Na2SO4 ∧ nb = 2 * Na2SO4 ∧ 4 * nk + nb = 4 * Na2SO4 + H2O ∧ 2 * nk + nb = 2 * H2O) :
+    ck = cb * Vb / (2 * Vk) := by
+  have h3 : nb = 2 * nk := by linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
+  clear h
   subst h1 h2 h3
   field_simp
 
-example := titracija_dvoprotonske 2 4 0.5 2 4 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := titracija_dvoprotonske 2 4 2 4 0.5 2 4 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- CaCO₃ + 2 HCl → …; preostanek kisline n = c₁V₁ − 2n(CaCO₃) nevtralizira NaOH c₂V₂.
+/-- Kislina HCl (c₁V₁) se porabi za CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂ (del k₁) in, kar je ostane, za
+HCl + NaOH → NaCl + H₂O (del k₂, NaOH c₂V₂); w₁ in w₂ sta množini vode. Ohranitev: Ca, C, Cl, H v prvi in Na, Cl, H, O
+v drugi reakciji.
 obrazec: »n(\mathrm{CaCO_3}) = \tfrac{1}{2}(c_1 V_1 - c_2 V_2)« -/
-theorem povratna_titracija (c₁ V₁ c₂ V₂ n : ℝ) (h : c₁ * V₁ - 2 * n = c₂ * V₂) :
-    n = 1 / 2 * (c₁ * V₁ - c₂ * V₂) := by
-  linarith
+theorem povratna_titracija (c₁ V₁ c₂ V₂ CaCO3 k₁ k₂ CaCl2 CO2 w₁ NaCl w₂ : ℝ) (hk : c₁ * V₁ = k₁ + k₂)
+    (h₁ : CaCO3 = CaCl2 ∧ CaCO3 = CO2 ∧ k₁ = 2 * CaCl2 ∧ k₁ = 2 * w₁)
+    (h₂ : c₂ * V₂ = NaCl ∧ k₂ = NaCl ∧ k₂ + c₂ * V₂ = 2 * w₂ ∧ c₂ * V₂ = w₂) :
+    CaCO3 = 1 / 2 * (c₁ * V₁ - c₂ * V₂) := by
+  linarith [h₁.1, h₁.2.1, h₁.2.2.1, h₁.2.2.2, h₂.1, h₂.2.1, h₂.2.2.1, h₂.2.2.2]
 
-example := povratna_titracija 1 25 0.5 30 5 (by norm_num)
+example := povratna_titracija 1 25 0.5 30 5 10 15 5 5 5 15 15 (by norm_num) (by norm_num) (by norm_num)
 
 /-- MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O; ohranitev Mn, Fe, O, H in naboja, n(MnO₄⁻) = cV.
 obrazec: »n(\mathrm{Fe^{2+}}) = 5\, c V« -/
@@ -914,7 +950,8 @@ example := masa_raztopine_baze 0.5 40 20 0.1 200 (by norm_num) (by norm_num) (by
 obrazec: »[\mathrm{H_3O^+}] = c(\mathrm{HCl})«
 obrazec: »[\mathrm{H_3O^+}] = c_2«
 obrazec: »[\mathrm{OH^-}] = c«
-obrazec: »[\mathrm{OH^-}] = 2c« -/
+obrazec: »[\mathrm{OH^-}] = 2c«
+pogoj: »avtoprotoliza vode je zanemarjena« -/
 theorem ioni_popolna_disociacija (HCl H3O Cl NaOH Na OH₁ BaOH2 Ba OH₂ V : ℝ) (hk : HCl = Cl ∧ H3O = Cl)
     (hn : NaOH = Na ∧ Na = OH₁) (hb : BaOH2 = Ba ∧ 2 * Ba = OH₂) :
     H3O / V = HCl / V ∧ OH₁ / V = NaOH / V ∧ OH₂ / V = 2 * (BaOH2 / V) := by
@@ -923,9 +960,8 @@ theorem ioni_popolna_disociacija (HCl H3O Cl NaOH Na OH₁ BaOH2 Ba OH₂ V : �
 
 example := ioni_popolna_disociacija 1 1 1 2 2 2 1 1 2 3 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Masa se ohrani; razredčena raztopina, prvotna raztopina in voda imajo skoraj enako gostoto ρ.
-obrazec: »V_2 = V_1 + V_{vode}«
-pogoj: »gostote raztopin in vode so enake (razredčene raztopine)« -/
+/-- Naloga pove, da se prostornini seštejeta. To sledi iz ohranitve mase, če imajo obe raztopini in voda enako gostoto ρ.
+obrazec: »V_2 = V_1 + V_{vode}« -/
 theorem dolivanje_vode (ρ V₁ Vv V₂ : ℝ) (hρ : 0 < ρ) (h : ρ * V₂ = ρ * V₁ + ρ * Vv) : V₂ = V₁ + Vv := by
   rw [← mul_add] at h
   exact mul_left_cancel₀ hρ.ne' h
@@ -952,7 +988,8 @@ example := prostornine_amoniak 1 3 2 22.4 67.2 44.8 22.4 (by norm_num) (by norm_
   (by norm_num)
 
 /-- M(OH)_z → M^z⁺ + z OH⁻ (naboj: z·n(M) = n(OH⁻)).
-obrazec: »c(\mathrm{OH^-}) = z \cdot c(\text{baza})« -/
+obrazec: »c(\mathrm{OH^-}) = z \cdot c(\text{baza})«
+pogoj: »avtoprotoliza vode je zanemarjena« -/
 theorem hidroksidni_ioni (z baza M OH V cb cOH : ℝ) (hM : baza = M) (hn : z * M = OH) (hb : cb = baza / V)
     (hO : cOH = OH / V) : cOH = z * cb := by
   rw [hO, hb, ← hn, hM]
