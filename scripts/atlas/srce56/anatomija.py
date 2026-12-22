@@ -129,7 +129,8 @@ def zgradi(vhod, izhod):
         b = zarek(cc, C + a * Ld * fb, e(smer)); t = C + a * Ld * ft + (zarek(cc, C + a * Ld * ft, e(smer)) - (C + a * Ld * ft)) * odm
         if kon is not None: t = np.asarray(kon, float)
         ven = e(b - (C + a * Ld * fb)); p, q = krivulja([b + ven * 2 + a * 5, b * 0.72 + t * 0.28 + ven * 0.5, b * 0.35 + t * 0.65, t], [r * 1.25, r * 1.1, r * 0.92, r * 0.42], 1.0)
-        x = e(np.cross(t - b, ven)); gl = []; deb = [(p, q * (1 + 0.07 * np.sin(np.arange(len(p)) * 0.9)))]
+        x = e(np.cross(t - b, ven)); gl = []; deb = [(p, q * 0.60)]; nz = e(np.cross(x, t - b)); s_ = np.linspace(0, 1, len(p))
+        for i in range(5): fi = i * 1.257 + 0.35 * np.sin(3 * s_ + i) + 0.5 * s_; deb.append((p + ((np.cos(fi)[:, None] * x + np.sin(fi)[:, None] * nz) * (q * (0.70 - 0.22 * s_ ** 3))[:, None]), q * (0.42 + 0.07 * np.sin(5 * s_ + 2 * i))))  # vzdolžni snopi
         for g in np.linspace(-1, 1, glave):
             h = t + x * g * r * 0.62 - e(b - t) * rng.uniform(0.0, 2.0); s0 = b * 0.45 + t * 0.55; pp, qq = krivulja([s0 + x * g * r * 0.3, (s0 + h) / 2 + x * g * r * 0.55, h], [r * 0.62, r * 0.55, r * 0.26], 1.0); deb.append((pp, qq)); gl.append(h)
         for g in (-1, 1):  # podporne trabekule ob bazi
@@ -139,6 +140,7 @@ def zgradi(vhod, izhod):
     sL = lambda p: aLV + 0.25 * np.cross(aLV, np.asarray(p) - MV) / 25
     gladL = lambda P: ((P - MV) @ aLV < 0.30 * Lv) | (np.linalg.norm(P - AV, axis=1) < 26)
     tL = verige(cLV, 380, sL, 0.7, 1.7, (0.2, 1.7), (12, 30), gladL)
+    konL = lambda P: ((P - MV) @ aLV < 0.52 * Lv); tL += verige(cLV, 130, sL, 1.2, 2.3, (0.5, 2.0), (13, 27), konL, vij=0.8)  # proti konici so trabekule debelejše in dvignjene
     # RV
     cRV = lum["RV"]; spr = np.array([-0.75, -0.6, 0.32]); smS = e(MV - TV)
     papR = papil("RV-spredaj", cRV, TV, aRV, Rv, spr - aRV * (spr @ aRV), 0.64, 0.36, 0.52, 3.0, glave=3) + papil("RV-zadaj", cRV, TV, aRV, Rv, np.array([0.0, -1, -0.15]), 0.52, 0.34, 0.6, 2.3)
@@ -163,7 +165,7 @@ def zgradi(vhod, izhod):
         if len(pot) > 6: glav.append((pot - grad(cR, pot) * 0.3, r * np.linspace(1.15, 0.7, len(pot))))
     for ime, dodaj, k in (("LV", tL, 1.0), ("RV", tR, 1.2)):
         F = -lum[ime].copy(); zlij(F, dodaj, k); trab[ime] = F
-    W["LV"] = trab["LV"]; zlij(W["LV"], papL, 2.2); W["RV"] = trab["RV"]; zlij(W["RV"], papR, 1.8); zlij(W["RV"], trak, 1.6)
+    W["LV"] = trab["LV"]; zlij(W["LV"], papL, 0.5); W["RV"] = trab["RV"]; zlij(W["RV"], papR, 0.5); zlij(W["RV"], trak, 1.6)
     F = -lum["RA"]; zlij(F, greben, 2.0); zlij(F, glav, 0.9); hO = (obr[:, 1] - obr[:, 1].min()) / np.ptp(obr[:, 1]); cev(F, obr, 0.3 + 0.95 * hO, 2.6); W["RA"] = F; W["LA"] = -lum["LA"]
     # ustja: pokrovi zaklopk in pretoki v žile (kot odprta kri)
     kri = {k: -v for k, v in W.items()}
