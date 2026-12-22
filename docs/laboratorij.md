@@ -106,6 +106,9 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-kovine.js` | `risiKovine`, `OKNA_KOVINE`, `prikazKovine`, `F0` for `lab-kovine` |
 | `test/laboratorij/lab-foto.test.js` | switch off by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
+If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
+LCD digits are sized to the display with `velikostStevilk`, crops get a soft edge with `Oder.mehko`.
+
 How a layer set works (all cameras are orthographic with a fixed scale, so model mm → drawing units is linear and exact):
 - **Opaque layers** (`slika`): the scene with empty vessels, plus crops of the same view with the vessels full of clear
   water (three optical interfaces: air–glass n = 1,474, glass–liquid ratio 1,474/1,333, liquid–air n = 1,333 with the
@@ -144,7 +147,8 @@ binder clip, wet end 25 mm. Colours from the model only: tube = `zelje().rgb` (B
 `papir().rgb` multiplied over the neutral white strip (dry part `#f3efe2` as in the drawing), sample in the beaker =
 `PH_VZORCI[id].barva` with weight `a` over white as the colour at Lref = 66,8 mm (inner diameter) for coloured samples
 (kola, kava); light samples (mleko, milo, zobna pasta: all channels ≥ 200) are turbid (mask from the thickness layer,
-opacity `a`; in the tube `a/2`, the sample is diluted 1 : 1). In the thickness layer with the electrode in the sample,
+opacity `motnostCase(a, D, d) = 1 − (1 − a)^(D/d)` for the wide beaker, so milk is opaque; in the tube `a/2`, the sample is
+diluted 1 : 1). In the thickness layer with the electrode in the sample,
 the electrode is a white emitter, so liquid in front of it still colours it and liquid behind it does not.
 Simplifications: both levels are fixed (the model has no volumes besides `PH_KOLICINE`), so the »full« crops are
 clipped just above the model level (meniscus and the far arc of the surface stay rendered); strip dimensions,
@@ -166,7 +170,8 @@ width 24 − 6·zrak mm, inner cone 25 + 20·(1 − zrak) mm for zrak ≥ 0,3, b
 45 % of the height); colours from `barvaSpektra` of the model's spectra (soot continuum, CH/C₂ lines, salt lines and
 bands), with and without cobalt glass; brightness → colour by `nasici` (1 − e^−(1+J)·lin, J = Y/10: bright sodium
 and soot flames get a yellow core like an exposed photo, weak Li stays carmine); salt plume opacity as in the drawing
-(from `vidnostSoli`). Cobalt glass 92 × 100 mm = multiply by the colour of white light through the model's `kobalt(λ)`
+(from `vidnostSoli`) × `jakostSoli(Y)` (weak emitters such as K, or Na behind cobalt glass, are pale). Soot opacity does not
+depend on the glass, only its colour does. Cobalt glass 92 × 130 mm (covers the whole flame) = multiply by the colour of white light through the model's `kobalt(λ)`
 (T ≈ 3 %); the glowing loop is a 1300 K black body; the salt bead on the loop and the heap use `BARVA_SOLI`
 (CuCl₂·2H₂O #5fb3a0 as in the drawing, other chlorides white) through a mask layer (`pl-sol-maska`, colour c + t(1 − c)).
 Simplifications: the flame does not light the scene (burner top, loop, wall); flame edges are a fixed 0,9 mm blur, not
@@ -202,19 +207,21 @@ so Δm is unaffected); balance, timer, stopper and splint are estimates, not a s
 
 `lab-prevodnost` (photo view): flat battery 3LR12 (IEC 60086-2, 62 × 22 × 65 mm, short tab +, long tab −) with crocodile
 clips on its tabs, the multimeter of `lab-ohm` as ammeter (dial off when not in the circuit, 200 mA or 10 A with the plug in
-mA or 10 A), a grey base with red (in) and black (out) 4 mm sockets carrying either an E10 bulb 3,8 V / 0,3 A (G11 glass
+mA or 10 A), a grey base with two grey 4 mm sockets carrying either an E10 bulb 3,8 V / 0,3 A (G11 glass
 Ø 11 mm) or a red 5 mm LED with a 150 Ω 0,25 W resistor (IEC 60062 bands), 50 mm crocodile clips whose contact points are
 60 mm apart (the model's 6 cm piece). Current path + → (mA|10 A → COM) → lamp → right (red) clip → sample → left (black)
 clip → −; LED anode on the + side; in the beaker the left copper plate is the cathode. Layers: each solid as an opaque crop
 with both clips (jaws opened to its thickness), the beaker with 122 mL water (35 mm) and two copper plates 20 × 100 × 1 mm,
-30 mm apart, 30 mm immersed (K = d/A = 50 m⁻¹ = `TESTER.K`), a second beaker crop with electrolysis bubbles (more on the
-cathode), magnet touching the nail or 8 mm away from the thickest sample, every lead per wiring, unlit and lit lamp. The
-app sets: lit layer opacity `min(1, b)^(1/2,2)` (b from `tester()`, linear in radiance, layers mix in sRGB), bubble
-layer opacity 0 below 1 mA and `0,25 + 0,75·log₁₀(I/1 mA)/log₁₀ 200` above, the ammeter text from the model's reading
+30 mm apart, 30 mm immersed (K = d/A = 50 m⁻¹ = `TESTER.K`), magnet touching the nail or 8 mm away from the thickest sample, every lead per wiring, unlit and lit lamp. The
+app sets: lit layer opacity `min(1, b)^(1/2,2)` for the LED (b from `tester()`, linear in radiance, layers mix in sRGB); for the
+bulb 0 when the model says »ne« and `0,5 + 0,5·b^(1/2,2)` otherwise (a filament at a few % of nominal still saturates the eye),
+halo size, strength and orange tint from b; electrolysis bubbles drawn by the app on the plates (`mehurckiPloscic`, mostly on
+the cathode, a copper anode mainly dissolves; count from `prosojnostMehurckov(I)²`, none below 1 mA; plate corners read off the
+render because the round beaker refracts them), the ammeter text from the model's reading
 (updated every tick), glow circles. Crops have a soft 6-unit edge (glass reflects light onto the bench around the beaker).
 Simplifications: all six liquids share one render (n = 1,333; 20 % NaCl has 1,368, sugar solution ~1,34, too small to
-see); bubbles are one fixed set faded by the current, not counted from Faraday's law; a dim bulb is the nominal-colour
-filament faded, not redder; glass and water let shadow rays through (×0,9) instead of tracing caustics (flat surfaces only
+see); bubble count is only indicative, not from Faraday's law; the filament layer itself keeps its nominal colour, only the halo
+turns orange; glass and water let shadow rays through (×0,9) instead of tracing caustics (flat surfaces only
 shift the light; at preview sample counts the bench under water was black otherwise); sample shapes follow the model's
 section where it is stated (wire Ø 1 mm, lead Ø 0,5 mm, foil folded to 8 × 0,1 mm, rods Ø 11,3 mm = 1 cm², ruler
 28 × 3,5 mm, eraser 75 × 20 × 5 mm), but the nail is drawn 3,1 × 80 mm (model: Ø 1 mm wire; R ≪ 1,5 Ω either way), the
