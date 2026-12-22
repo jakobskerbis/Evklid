@@ -1539,7 +1539,7 @@ function odpriNastavitev(el) {
   });
   // Neveljavno polje v zaprti skupini (npr. prazno ime): skupina se odpre, da brskalnik lahko pokaže napako.
   $("#settings-form").addEventListener("invalid", (e) => odpriNastavitev(e.target), true);
-  // Stikalo »Podrobna razlaga« (j, 27. 11. 2026): shrani se z gumbom Shrani kot druge nastavitve.
+  // Stikalo »Podrobna razlaga« (j, 27. 11. 2026): shrani se takoj kot druge nastavitve.
   $("#settings-form").addEventListener("click", (e) => {
     const sw = e.target.closest("[data-detailed]");
     if (!sw) return;
@@ -3260,6 +3260,7 @@ function fillSubjectOptions() {
 
 const courseCache = new Map(); // program → predmeti po letnikih (/api/paths?program=)
 let courseReq = 0;
+let courseBusy = false; // predmeti programa so na poti: izbira v obrazcu je še stara
 // Predmeti študijskega programa za letnik: predmeti letnika in izbirni predmeti (Nastavitve in meni profila).
 async function courseChoices(program, level) {
   if (!courseCache.has(program)) courseCache.set(program, await api(`/api/paths?program=${encodeURIComponent(program)}`).catch(() => []));
@@ -3325,6 +3326,7 @@ async function fillCourseOptions() {
   const sel = f.study_course;
   if (!program) return (sel.innerHTML = "");
   const req = ++courseReq;
+  courseBusy = true;
   const { y, mine, elect } = await courseChoices(program, f.curriculum_level.value);
   if (req !== courseReq) return; // medtem je bil izbran drug program
   const s = state.student?.settings || {};
@@ -3333,6 +3335,8 @@ async function fillCourseOptions() {
   sel.innerHTML =
     (mine.length ? `<optgroup label="${escapeHtml(t("path.year", { n: y }))}">${mine.map(opt).join("")}</optgroup>` : "") +
     (elect.length ? `<optgroup label="${escapeHtml(t("path.electives"))}">${elect.map(opt).join("")}</optgroup>` : "");
+  courseBusy = false;
+  samoShrani?.preveri();
 }
 
 // Narečje inštruktorja: možnosti za jezik pogovora; brez možnosti je vrstica skrita.
@@ -3359,6 +3363,21 @@ function fillGoalFields(fresh = false) {
 
 // Izbira šole po korakih (OŠ/SŠ/fakulteta → … → letnik).
 let levelPicker = null;
+let samoShrani = null; // vsaka sprememba v obrazcu se shrani sama (UX-135)
+const samoMod = lenModul("./nastavitve-samodejno.js", (m) => {
+  samoShrani = m.initSamodejno($("#settings-form"), {
+    t,
+    toast,
+    ime: () => state.student?.name || "",
+    idProfila: () => state.student?.id,
+    solaIzbrana: () => !!levelPicker?.complete(),
+    nalaga: () => courseBusy,
+    cilj: () => readGoalFields($("#settings-goal")),
+    shrani: (id, body) => api(`/api/students/${id}`, { method: "PUT", body }),
+    shranjeno: nastavitveShranjene,
+    napolni: () => fillSettingsForm(),
+  });
+});
 
 // Kartica »Izbriši profil« nosi ime trenutnega profila (tudi po preimenovanju v Nastavitvah).
 function fillDeleteCard() {
@@ -3373,7 +3392,7 @@ async function fillSettingsForm() {
   fillCornerSummary();
   f.name.value = state.student.name;
   fillDeleteCard();
-  const programs = await loadPrograms(api);
+  const [programs] = await Promise.all([loadPrograms(api), samoMod.load()]);
   f.personality_setting.value = s.personality_setting;
   f.gender.value = s.gender || "";
   f.data_mode.value = s.data_mode || "auto";
@@ -3393,6 +3412,7 @@ async function fillSettingsForm() {
   f.manual_weaknesses.value = state.student.manual_weaknesses.join(", ");
   fillGoalFields(true);
   fillLevelOptions();
+  samoShrani.izpolnjen();
   if (state.pickUniversity) {
     state.pickUniversity = false;
     levelPicker.set({ ...s, educational_track: "UNIVERZA", study_program: "", curriculum_level: "" });
@@ -3418,39 +3438,10 @@ $("#lang-note").hidden = currentLang() === "sl";
   sel.addEventListener("change", () => localStorageSet("pace", sel.value));
 }
 
-$("#settings-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.target;
+$("#settings-form").addEventListener("submit", (e) => e.preventDefault()); // Enter: polja se shranijo sama
+// Shranjena sprememba iz obrazca (public/nastavitve-samodejno.js). Obrazca ne izpolnimo znova: učenec ga lahko še ureja.
+function nastavitveShranjene(updated) {
   const before = state.student.settings;
-  if (levelPicker && !levelPicker.complete()) {
-    alert(t("set.finishSchool"));
-    return;
-  }
-  const updated = await api(`/api/students/${state.student.id}`, {
-    method: "PUT",
-    body: {
-      name: f.name.value,
-      manual_weaknesses: f.manual_weaknesses.value,
-      settings: {
-        school_system: f.school_system.value,
-        ...(f.educational_track.value === "UNIVERZA"
-          ? { study_course: f.study_course.value, subject: f.study_course.selectedOptions[0]?.dataset.subject || state.student.settings.subject }
-          : { subject: f.subject.value, study_course: "" }),
-        educational_track: f.educational_track.value,
-        study_program: f.educational_track.value === "UNIVERZA" ? f.study_program.value : "",
-        curriculum_level: f.curriculum_level.value,
-        solving_mode: f.querySelector("input[name=solving_mode]:checked").value,
-        personality_setting: f.personality_setting.value,
-        gender: f.gender.value,
-        dialect: f.dialect.value,
-        data_mode: f.data_mode.value,
-        games: f.games.checked ? "off" : "on",
-        detailed: f.detailed.value === "1",
-        xp_goal: Number(f.xp_goal.value),
-        ...readGoalFields($("#settings-goal")),
-      },
-    },
-  });
   const i = state.students.findIndex((s) => s.id === updated.id);
   state.students[i] = updated;
   state.student = updated;
@@ -3467,16 +3458,10 @@ $("#settings-form").addEventListener("submit", async (e) => {
     state.pathKey = null; // Ponavljanje in Kartice (state.pathKey) za novi predmet, ne za prejšnjega
     refreshModes();
   }
-  // Prehod OŠ → SŠ ali SŠ → fakulteta: na Učni poti pokažemo, kaj je novega.
+  // Prehod OŠ → SŠ ali SŠ → fakulteta: Učna pot ob naslednjem odprtju pokaže, kaj je novega.
   const up = stageUp(before, updated.settings);
-  if (up) {
-    state.welcome = { stage: up };
-    return showView("path");
-  }
-  const ok = $("#settings-saved");
-  ok.hidden = false;
-  setTimeout(() => (ok.hidden = true), 2000);
-});
+  if (up) state.welcome = { stage: up };
+}
 
 // ---------- nastavitve, ki jih spremeni inštruktor ----------
 

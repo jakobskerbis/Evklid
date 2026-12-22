@@ -496,6 +496,8 @@
   "set.weak": "Poznate slabe točke (odvojene zarezom)",
   "set.weakPh": "npr. razlomci, pretvaranje jedinica",
   "set.finishSchool": "Dovrši odabir škole i razreda.",
+  "set.autosave": "Promjene se spremaju same.",
+  "set.notSaved": "Promjena još nije spremljena. Spremit će se kad se veza vrati.",
   "set.usage": "Potrošnja AI-ja ovaj mjesec",
   "set.help": "Pomoć",
   "set.helpText": "Kratki obilazak pokazuje gdje se što nalazi u aplikaciji.",

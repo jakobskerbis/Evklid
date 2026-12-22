@@ -490,6 +490,8 @@
   "set.weak": "Known weak spots (comma-separated)",
   "set.weakPh": "e.g. fractions, unit conversion",
   "set.finishSchool": "Finish choosing your school and year.",
+  "set.autosave": "Changes are saved automatically.",
+  "set.notSaved": "The change is not saved yet. It will be saved once the connection is back.",
   "set.usage": "AI usage this month",
   "set.help": "Help",
   "set.helpText": "A short tour shows where everything is in the app.",

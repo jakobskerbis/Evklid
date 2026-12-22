@@ -415,10 +415,8 @@
       <label><span data-i18n="set.name">Ime</span> <input name="name" maxlength="40" required></label>
         </div>
       </details>
-      <div class="form-actions">
-        <button class="primary" type="submit" data-i18n="common.save">Shrani</button>
-        <span id="settings-saved" class="muted with-icon" hidden><i data-icon="check"></i><span data-i18n="common.saved">Shranjeno</span></span>
-      </div>
+      <p id="settings-state" class="set-state muted" role="status"><span data-i18n="set.autosave">Spremembe se shranijo same.</span>
+        <button type="button" class="secondary" data-i18n="task.retry" hidden>Poskusi znova</button></p>
     </form>
 
     <div class="card" id="corner-settings">
