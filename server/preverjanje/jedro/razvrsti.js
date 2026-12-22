@@ -49,7 +49,8 @@ export function vecVprasanj(n) {
 
 // »a/b·c« je po šolskem dogovoru (a/b)·c, učenec pa z »-1/x·x« pogosto misli -1/(x·x).
 // Drugo branje zapre izrecno množenje za ulomkovo črto v imenovalec; sodba velja le, če obe branji dasta isto.
-const ATOM = String.raw`(?:\d+(?:[.,]\d+)?|[a-zA-Zπ]|\((?:[^()]|\([^()]*\))*\))(?:\^(?:-?\d+|[a-zA-Z]|\([^()]*\)))?!?`;
+// (?!\d): dolgo število ima eno samo branje, sicer čas iskanja raste eksponentno s številom števk
+const ATOM = String.raw`(?:\d+(?:[.,]\d+)?(?!\d)|[a-zA-Zπ]|\((?:[^()]|\([^()]*\))*\))(?:\^(?:-?\d+|[a-zA-Z]|\([^()]*\)))?!?`;
 const CLEN = String.raw`(?:√\s*)?${ATOM}(?:(?:√\s*)?${ATOM})*`;
 const ZA_ULOMKOM = new RegExp(String.raw`\/\s*(${CLEN}(?:\s*[·*]\s*${CLEN})+)`, "g");
 // je za kakšno ulomkovo črto v istem členu (na isti globini oklepajev) izrecno množenje?

@@ -16,7 +16,7 @@
 import { qadd, qsub, qmul, qdiv, qneg, qzero, qstr, qread, isqrt, izMeje, jeRac } from "./jedro/stevila.js";
 import { zetoni, razcleni, verigaRelacij } from "./jedro/zapis.js";
 import { primerjaj } from "./jedro/resi.js";
-const NACIN = () => process.env.EVKLID_JEDRO_VR ?? "1";
+const NACIN = () => process.env.EVKLID_JEDRO_VR || "1";
 export const jedroVrOn = () => NACIN() === "1" || NACIN() === "preveri";
 
 // Lean izreki, na katere se opira posamezna pot jedra (lean/Evklid/Jedro/MaturaVR.lean). Izrek podpira splošno pravilo;
@@ -456,6 +456,8 @@ export function zJedrom(cas, nacin = NACIN()) {
     }
     if (ujemanje(r, j, par.druzina)) return { ...r, jedro: j.izid === "enako" ? "drzi" : "ne_drzi", obseg: j.obseg, lean };
     stevecJedra.neskladij++;
+    // v dnevniku le dejstvo in obseg, brez učenčevega zapisa
+    console.warn(`[jedro] neskladje s SymPy (${j.obseg}), brez sodbe`);
     if (process.env.EVKLID_JEDRO_DEBUG) console.error("NESKLADJE", JSON.stringify({ op, args, r, j }));
     return { ok: null, why: "SymPy in jedro se ne strinjata", jedro: "neskladje" };
   };

@@ -5,8 +5,10 @@
 // Jedro primerja učenčev končni odgovor z natančnim rezultatom cele naloge. V klepetu pa učenec pogosto napiše vmesni korak,
 // zato ta modul sodi strožje kot jedro samo:
 //   - pravilno: inštruktorjevo vprašanje je splošno ali po metodi (»Kateri obrazec uporabiš?«), odgovor je natanko rezultat;
-//   - napačno: poleg tega mora odgovor imenovati vprašano količino v obliki, ki ne more biti vmesni korak (IMENOVAN);
-//     pri verjetnosti (dan podatek »P(A) = 0,3«) in pri površini (»S = 9π« je lahko osnovna ploskev) nikoli;
+//   - napačno: vprašanje mora biti splošno ali z besedami naloge (»Kaj dobiš?«), odgovor pa mora imenovati vprašano količino v obliki, ki ne more
+//     biti vmesni korak ali podatek naloge (IMENOVAN, moznoDrugace); pri verjetnosti (dan podatek »P(A) = 0,3«), površini
+//     (»S = 9π« je lahko osnovna ploskev), tangenti na krožnico, elipsi in vzporedni ali pravokotni premici nikoli;
+//   - mešano število v TeX (»1\frac{5}{6}«) jedro bere kot zmnožek: brez sodbe;
 //   - potrditev, za katero pravilo še ni določeno (manjka enota ali »+ C«), ostane brez sodbe (odprtoPravilo);
 //   - »manjka« (del rešitve) je lahko le nedokončan korak: brez sodbe.
 // Brez klicev AI in brez SymPy (točna racionalna aritmetika). EVKLID_JEDRO_BESEDILO=0 izklopi.
@@ -31,18 +33,37 @@ function tutorDopusca(tutor, naloga) {
   return besede(t).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || METODA.test(w) || nal.has(w.toLowerCase()));
 }
 
+// cela enačba premice »y = kx + n« (brez n je lahko šele smerni koeficient)
+const PREMICA = /^y\s*=\s*[^x^=]*x[^x^=]*[+-][^x^=]+$/u;
+
 // Odgovor, ki imenuje vprašano količino in ne more biti vmesni korak: (naloga, odgovor) → true
 const IMENOVAN = {
-  // »y = x - 1« ja, »y = -1« (ordinata dotikališča) ne; odvod »f'(x) = …«
-  analiza: (n, o) => (/tangent/iu.test(n) ? /^y\s*=.*x/u.test(o) : /odvajaj|odvod/iu.test(n) && /^[fy]'\s*(?:\(\s*x\s*\))?\s*=/u.test(o)),
+  // »y = x - 1« ja; »y = -1« (ordinata dotikališča), »y = x^3 - 2x« (prepis funkcije) in »y = 3x^2 - 2« ne; odvod »f'(x) = …«
+  analiza: (n, o) => (/tangent/iu.test(n) ? PREMICA.test(o) : /odvajaj|odvod/iu.test(n) && /^[fy]'\s*(?:\(\s*x\s*\))?\s*=/u.test(o)),
   telesa: (n, o) => (/prostornin/iu.test(n) ? /^V\s*=/u.test(o) : /ploščin/iu.test(n) ? /^S\s*=/u.test(o) : /obseg/iu.test(n) && /^[oO]\s*=/u.test(o)),
   zaporedja: (n, o) => {
     const clen = /Izračunaj a_?\{?(\d+)/u.exec(n);
     return !!clen && new RegExp(`^a_?\\{?${clen[1]}\\}?\\s*=`, "u").test(o);
   },
-  funkcije: (n, o) => (/asimptot/iu.test(n) && /asimptot/iu.test(o) && /=/.test(o)) || (/premic/iu.test(n) && /^y\s*=.*x/u.test(o)),
-  stoznice: (n, o) => /^[^=]*x[^=]*y[^=]*=[^=]+$/u.test(o) && /enačbo/iu.test(n),
+  funkcije: (n, o) => (/asimptot/iu.test(n) && /asimptot/iu.test(o) && /=/.test(o)) || (/premic/iu.test(n) && !/vzporedn|pravokotn/iu.test(n) && PREMICA.test(o)),
+  // samo enačba krožnice; pri tangenti je enačba krožnice ali nosilke polmera vmesni korak, pri elipsi lega polosi ni določena
+  stoznice: (n, o) => /enačbo krožnice/iu.test(n) && !/tangent|elips/iu.test(n) && /^[^=]*x[^=]*\^\s*2[^=]*y[^=]*\^\s*2[^=]*=[^=]+$/u.test(o),
 };
+
+// »Napačen« odgovor, ki ima razumno drugo razlago: podatek iz naloge, π ≈ 3, zaokrožen koeficient ob π, »-2^4« kot (-2)^4
+const strni = (t) => t.replace(/\s+/g, "");
+function moznoDrugace(n, o, del) {
+  const desna = strni(o.slice(o.indexOf("=") + 1));
+  if (strni(n).includes(desna) && /[a-z]/iu.test(desna)) return true;
+  if (del === "zaporedja") return /-\s*\d+\s*\^/u.test(o);
+  if (del !== "telesa" || !/krog|krogl|valj|sto[žz]/iu.test(n)) return false;
+  const k = /^([^=]*=)\s*(\d+)\s*(?:[·*]\s*)?π/u.exec(o);
+  if (!k) return !/π/u.test(o);
+  return [-1, 1].some((d) => sodbaBesedila(n, `${k[1]} ${3 * Number(k[2]) + d}π/3`)?.izid === "enako");
+}
+
+// mešano število v TeX: »1\frac{5}{6}«, tudi čez mejo formule »1$\frac{5}{6}$«
+const MESANO = /\d[\s${}]*(?:\\[,;!:]\s*)*\\[dtc]?frac/u;
 
 // vprašanje po začetku ali naslednjem koraku (»Kako bi začel?«): odgovor je lahko vmesni korak, zato nikoli »napačno«
 const KORAKNO = /(?<!\p{L})(?:zač\p{L}*|nadalj\p{L}*|naprej|najprej|korak\p{L}*|gremo|še)(?!\p{L})/iu;
@@ -57,10 +78,9 @@ function odprtoPravilo(n, o, del) {
   return /^(?:telesa|besedilna)$/.test(del) && enota.test(n) && !/(?:mm|cm|dm|km|(?<!\p{L})m)(?:\^?[23]|²|³)?$/u.test(o);
 }
 
-const izreki = (l) => (l?.length ? ` (rules proved in Lean: ${l.slice(0, 3).join(", ")})` : "");
-
 /** Sodba jedra za korak v klepetu: { verdict } ali null. */
 export function jedroKlepet(text, { naloga = "", tutor = "" } = {}) {
+  if (MESANO.test(String(naloga)) || MESANO.test(String(text))) return null;
   const n = navaden(naloga).replace(/\s+/g, " ").trim();
   const t = navaden(text).replace(/[ \t]+/g, " ").trim();
   if (!n || !t || t.length > 300 || /\n/.test(t) || DVOM.test(t) || !tutorDopusca(tutor, n)) return null;
@@ -71,10 +91,10 @@ export function jedroKlepet(text, { naloga = "", tutor = "" } = {}) {
     if (odprtoPravilo(n, odgovor, r.del)) return null;
     const finding = `the student's final answer »${odgovor}« is exactly the answer of the task »${n}«`;
     return { verdict: { wrong: false, finding, fact: null, how: "symbolic", status: "pravilno", vir: "sympy", izvor: "jedro",
-      note: `<${NOTE_TAG}>\nAn exact check computed the answer of the task independently and compared it with the student's final answer${izreki(r.lean)}: ${finding}. Only this final answer was checked, not every line before it.\n${RIGHT_RULES}\n</${NOTE_TAG}>` } };
+      note: `<${NOTE_TAG}>\nAn exact check computed the answer of the task independently and compared it with the student's final answer: ${finding}. Only this final answer was checked, not every line before it.\n${RIGHT_RULES}\n</${NOTE_TAG}>` } };
   }
-  if (r.izid === "manjka" || KORAKNO.test(tutor) || !IMENOVAN[r.del]?.(n, odgovor)) return null;
+  if (r.izid === "manjka" || KORAKNO.test(tutor) || (tutor && !splosenTutor(tutor, n)) || !IMENOVAN[r.del]?.(n, odgovor) || moznoDrugace(n, odgovor, r.del)) return null;
   const finding = `the student's final answer »${odgovor}« is not the answer of the task »${n}«`;
   return { verdict: { wrong: true, finding, fact: null, how: "symbolic", status: "napaka", vir: "sympy", izvor: "jedro",
-    note: `<${NOTE_TAG}>\nAn exact check computed the answer of the task independently and found an error in the student's last message${izreki(r.lean)}: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` } };
+    note: `<${NOTE_TAG}>\nAn exact check computed the answer of the task independently and found an error in the student's last message: ${finding}.\n${WRONG_RULES}\n</${NOTE_TAG}>` } };
 }
