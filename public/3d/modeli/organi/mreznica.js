@@ -590,7 +590,7 @@ export function zgradi(THREE, ctx = {}) {
     korak,
     pogled: [0.62, 0.16, 1],
     // orodno vrstico nad odrom upošteva pregledovalnik (zamikZgoraj); kader z rezervo, da vogal žilnice ni pod gumbi (18. 11.)
-    okvir: { sredisce: [0, -0.05, 0], polmer: 1.08 },
+    okvir: { sredisce: [0, -0.16, 0], polmer: 1.2 },
     dispose() {
       for (const m of mreze) { m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); }
       for (const x of odpad) x.dispose();
