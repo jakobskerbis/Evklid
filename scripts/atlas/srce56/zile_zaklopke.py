@@ -1,7 +1,7 @@
 """Primerjalno srce (Opus 5.6), korak 3: venčno žilje (drevo po površini, polmeri po pretoku), zaklopke in tetive."""
 import sys, pickle, numpy as np
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import dijkstra
+from scipy.sparse.csgraph import dijkstra, connected_components
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter1d as g1
 from skimage.measure import marching_cubes
@@ -16,6 +16,7 @@ rng = np.random.default_rng(156)
 def graf(z, zp):
     S = np.minimum(z["S0"], z["zap"]); S = smin(S, z["Oz"], 1.0)
     V, F, _, _ = marching_cubes(S[::3, ::3, ::3], 0.0); V = V * 3 * K + LO
+    n = len(V); _, l = connected_components(coo_matrix((np.ones(2 * len(F)), (np.r_[F[:, 0], F[:, 1]], np.r_[F[:, 1], F[:, 2]])), (n, n)), directed=False); F = F[l[F[:, 0]] == np.bincount(l).argmax()]; u, i = np.unique(F, return_inverse=True); V, F = V[u], i.reshape(-1, 3)  # samo zunanja ploskev, brez zaprtih žepov
     E = np.unique(np.sort(np.r_[F[:, :2], F[:, 1:], F[:, ::2]], 1), axis=0)
     # sosedi drugega reda (diagonale) za bolj gladke poti
     A = coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), (len(V),) * 2); A = (A + A.T).tocsr(); B = (A @ A).tocoo(); m = B.row < B.col; E = np.unique(np.r_[E, np.c_[B.row[m], B.col[m]]], axis=0)

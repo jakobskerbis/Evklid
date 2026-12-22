@@ -11,7 +11,7 @@ from zile_zaklopke import lupina
 import odpri
 
 e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
-CILJ = {"racunalnik": dict(telo=185000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=40000, tol=0.16, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.9)}
+CILJ = {"racunalnik": dict(telo=167000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=38500, tol=0.16, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.9)}
 
 
 def zvij_okrog_krvi(zile, B, S):
@@ -39,7 +39,7 @@ def polja_telesa(m):
         if len(k) < 6: continue
         P = x["P"][k]; n = grad(S0, P, 1.5); q = g1(rng.normal(size=len(k)), 4.0) * 2.6; w = np.clip((r[k] - 0.8) * 1.6, 0, 1); sr = (a["MV"] + a["TV"]) / 2; os_ = a["konLV"] - sr; kn = np.clip(((P - sr) @ e(os_) - 48) / 34, 0, 1)  # ob konici se blazinica izgubi
         q = q + 1.6 * np.sin(np.arange(len(k)) * 0.21) * w; cev(mb, P - n * (1.2 + 2.0 * w + 3.5 * kn)[:, None], np.maximum(r[k] + 0.4 + 2.5 * w * (1 - kn) + q * 0.6 * (1 - kn), 0.5), 4.0)
-    mb = np.maximum(mb, S0 - 7.0)
+    mb = np.maximum(np.maximum(mb, S0 - 7.0), S0 - 0.6 * np.minimum(z["uhl"] - 1.5, z["uhd"] - 1.7))  # srčni ušesi ostaneta brez maščobe
     S = smin(np.minimum(S0, mb), Oz, 1.5); cev(S, [p0 + u * 0.5, p0 + u * 8], 5.2, 3.0)
     for x in zz["zile"]: P = x["P"]; w = vz(S1, P); x["P"] = np.where(((w < 1.0) & (w > -3.0))[:, None], na_nivo(S, P, np.minimum(w, 0.0), 8), P)
     zvij_okrog_krvi(zz["zile"], B, S)

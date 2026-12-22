@@ -518,7 +518,8 @@
    "opisStudij": "V. cava superior (iz brahiocefaličnih ven, sprejme v. azygos) in v. cava inferior (skozi prepono). Ustje zgornje je brez zaklopke, ob ustju spodnje je nefunkcionalna valvula venae cavae inferioris (Eustahijeva).",
    "vozlisca": [
     "votli-veni (svetlina)",
-    "votli-veni (zila)"
+    "votli-veni (zila)",
+    "votli-veni (zila-p)"
    ]
   },
   {
@@ -956,8 +957,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 253332,
-  "telefon": 69342
+  "racunalnik": 242755,
+  "telefon": 68747
  },
  "luci": [
   {

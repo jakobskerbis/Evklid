@@ -44,8 +44,8 @@ def polje(f, a, zp):
     osP = a["osi"]["pljucno-deblo"]; osP = osP[osP[:, 1] < 66]; T = cKDTree(osP[:, :3])
     def pa(Q): d, j = T.query(Q); v = d - osP[j, 3]; v[np.isin(j, (0, len(osP) - 1))] = 9; return v
     la = lambda Q: np.minimum(vz(zp["cLA"], Q), vz(f["uhl"], Q)); V1 = dict(RV=lambda Q: vz(f["cRV"], Q), RA=lambda Q: np.minimum(vz(zp["cRA"], Q), vz(f["uhd"], Q)), PA=pa, LV=lambda Q: vz(f["cLV"], Q), LA=lambda Q: la(Q) + 9 * (Q[:, 0] < 16))
-    G = visinsko(OS, *ploskev(OS, V1, dict(RV=0.52, RA=0.44, PA=0.6, LV=0.54, LA=0.6), ("PA", "RV", "RA", "LV", "LA")))
+    G = visinsko(OS, *ploskev(OS, V1, dict(RV=0.52, RA=0.53, PA=0.6, LV=0.54, LA=0.6), ("PA", "RV", "RA", "LV", "LA")))
     G2 = visinsko(OS2, *ploskev(OS2, dict(LV=V1["LV"], LA=lambda Q: vz(zp["cLA"], Q)), dict(LV=0.55, LA=0.5), ("LA", "LV"), 6.0))
     def cevi_(imena, rob): M = prazno(); [cev(M, a["osi"][k][:, :3], a["osi"][k][:, 3] + rob(k), 0.0) for k in imena]; return M
-    M2 = cevi_(["aorta", "pljucno-deblo"], lambda k: 3.6); G2 = smax(smax(G2, 11.0 - f["cRV"], 3.0), 0.4 - M2, 3.0)  # pretin, aorta in pljučno deblo ostanejo
+    M2 = cevi_(["aorta", "pljucno-deblo"], lambda k: 2.4); yv = np.clip((LO[1] + K * np.arange(N[1]) - 14) / 18, 0, 1)[None, :, None]; G2 = smax(smax(G2, 11.0 - 6.5 * yv - f["cRV"], 3.0), 0.4 - M2, 3.0)  # pretin, aorta in pljučno deblo ostanejo
     return smax(smin(G, G2, 2.0), 0.4 - cevi_(CELE, lambda k: 3.2 if k == "aorta" else 2.2), 3.0).astype(np.float32)

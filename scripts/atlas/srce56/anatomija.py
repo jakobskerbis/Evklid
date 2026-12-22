@@ -46,7 +46,7 @@ def zile():
 def uhlja(cLA, cRA, ovire):
     """Srčni ušesi: veriga mešičkov z režnjastim obrisom, odmaknjena od velikih žil."""
     out = {}
-    for ime, P, r, nn in [("levo", [(3, 44, -22), (12, 45, -18), (21, 43, -10), (27, 41, 0), (29, 40, 10), (26, 41, 19)], [7, 7.5, 8, 7.5, 6.5, 4.4], 46),
+    for ime, P, r, nn in [("levo", [(3, 44, -22), (12, 45, -18), (21, 44, -10), (29, 43, 0), (32, 41, 11), (30, 40, 21), (24, 39, 30)], [7, 7.8, 8.6, 8.8, 8.4, 7.4, 5.0], 60),
                           ("desno", [(-46, 34, 10), (-41, 43, 20), (-32, 49, 28), (-22, 50, 33), (-13, 48, 36)], [12, 12, 10, 8, 5.0], 50)]:
         p, q = krivulja(P, r, 1.0); f = prazno(); cev(f, p, q * 0.82, 2.0)
         for i in range(nn):  # režnjički po obodu
@@ -105,10 +105,10 @@ def zgradi(vhod, izhod):
             w = C + (u * np.cos(a * 2.094 + KOT[ime]) + v * np.sin(a * 2.094 + KOT[ime])) * d
             cev(L[ime], [w, w + n * 0.5], R - d + 3.4, 1.5); cev(O[ime], [w, w + n * 0.5], R - d + 5.2, 1.5)
     art = np.minimum(O["aorta"], O["pljucno-deblo"])
-    uh = uhlja(c["LA"], c["RA"], np.minimum(art, O["zgornja-votla-vena"]))
+    uh = uhlja(c["LA"], c["RA"], np.minimum(np.minimum(art, O["zgornja-votla-vena"]), np.minimum(f["LV"], f["RV"])))  # ušesi ležita na prekatih, ne v njih
     # ---- kri: votline + ustja
     os_ = lambda p, C, a: (p - C) @ a
-    w = np.clip((polravnina(MV, aLV) - 10) / 16, 0, 1); cLV = c["LV"] + 2.3 * w
+    w = np.clip((polravnina(MV, aLV) - 10) / 16, 0, 1); cLV = c["LV"] + 1.0 * w
     lum = {}
     lum["LV"] = cLV; lum["RV"] = c["RV"] - 1.3 * np.clip((c["LV"] - 15) / 6, 0, 1) + 0.3;  # prosta stena desnega prekata je tretjina leve
     lum["LA"] = smin(c["LA"], uh["levo"] + 0.0, 2.5); lum["RA"] = smin(c["RA"], uh["desno"], 3.0)
@@ -135,10 +135,10 @@ def zgradi(vhod, izhod):
         for g in (-1, 1):  # podporne trabekule ob bazi
             z_ = zarek(cc, C + a * Ld * (fb + 0.12), e(np.asarray(smer) + x * g * 0.55)); pp, qq = krivulja([z_ + ven, (z_ + b) / 2 - ven * 2.5, b * 0.6 + t * 0.4 + x * g * r * 0.4], [r * 0.45, r * 0.36, r * 0.4], 1.0); deb.append((pp, qq))
         pap[ime] = dict(verige=deb, glave=np.array(gl), b=b, t=t); return deb
-    papL = papil("LV-spredaj", cLV, MV, aLV, Lv, -0.03 * e2 - 1.0 * e1, 0.66, 0.34, 0.52, 3.9, glave=3) + papil("LV-zadaj", cLV, MV, aLV, Lv, -0.91 * e2 - 0.40 * e1, 0.64, 0.36, 0.50, 3.7, glave=3)
+    papL = papil("LV-spredaj", cLV, MV, aLV, Lv, -0.03 * e2 - 1.0 * e1, 0.68, 0.36, 0.50, 3.3, glave=3) + papil("LV-zadaj", cLV, MV, aLV, Lv, -0.91 * e2 - 0.40 * e1, 0.66, 0.38, 0.48, 3.2, glave=3)
     sL = lambda p: aLV + 0.25 * np.cross(aLV, np.asarray(p) - MV) / 25
     gladL = lambda P: ((P - MV) @ aLV < 0.30 * Lv) | (np.linalg.norm(P - AV, axis=1) < 26)
-    tL = verige(cLV, 300, sL, 0.65, 1.45, (0.2, 1.7), (12, 30), gladL)
+    tL = verige(cLV, 380, sL, 0.7, 1.7, (0.2, 1.7), (12, 30), gladL)
     # RV
     cRV = lum["RV"]; spr = np.array([-0.75, -0.6, 0.32]); smS = e(MV - TV)
     papR = papil("RV-spredaj", cRV, TV, aRV, Rv, spr - aRV * (spr @ aRV), 0.64, 0.36, 0.52, 3.0, glave=3) + papil("RV-zadaj", cRV, TV, aRV, Rv, np.array([0.0, -1, -0.15]), 0.52, 0.34, 0.6, 2.3)
@@ -179,13 +179,14 @@ def zgradi(vhod, izhod):
     m = (kriL - kriD) / 2; B = np.minimum(smax(kriL, m + 0.8, 2.0), smax(kriD, 0.8 - m, 2.0))  # leva in desna kri se nikjer ne stikata: vmes ostane vsaj 1,6 mm stene
     prej = (kriL < 0) & (kriD < 0); print("stik leve in desne krvi prej (mm³):", round(float(prej.sum()) * K**3, 1))
     # ---- zunanja ploskev
-    S0 = np.minimum.reduce([smin(f["LV"], f["RV"], 5.0), f["LA"], f["RA"], uh["levo"] - 1.5, uh["desno"] - 1.7])
+    S0 = np.minimum.reduce([smin(f["LV"], f["RV"], 5.0 + 11.0 * np.clip((polravnina((MV + TV) / 2, konLV - (MV + TV) / 2) - 45) / 30, 0, 1)), f["LA"], f["RA"], uh["levo"] - 1.5, uh["desno"] - 1.7])
     Oz = gf(np.minimum.reduce(list(O.values())), 0.7)
     Sm = np.minimum(S0, Oz)
     R = 8.0; omeji = np.maximum(polravnina((0, 56, 0), (0, 1, 0)), 0)  # maščoba samo ob srcu, ne med žilami zgoraj
     kos = np.minimum(S0, np.minimum(O["aorta"], O["pljucno-deblo"]) + omeji * 1.5); kos = np.minimum(kos, Oz + 3.0 + omeji)
     rob = 24; zap = R - (edt(np.pad(kos < R, rob))[rob:-rob, rob:-rob, rob:-rob] * K).astype(np.float32); zap = gf(zap, 2.0) + 0.35; zap = zap + 3.2 * np.clip((polravnina((MV + TV) / 2, konLV - (MV + TV) / 2) - 62) / 22, 0, 1)  # proti konici se maščoba stanjša
-    np.savez(izhod, B=B.astype(np.float32), S0=gf(S0, 0.8), Oz=Oz, zap=zap + omeji * 0.6, uhl=uh["levo"], uhd=uh["desno"], cLV=cLV, cRV=cRV)
+    np.savez(izhod, B=B.astype(np.float32), S0=gf(S0, 0.8), Oz=Oz, zap=np.maximum(zap + omeji * 0.6, S0 - 0.6 * np.minimum(uh["levo"] - 1.5, uh["desno"] - 1.7)),  # maščoba se ob ušesih stanjša v nič, ne da bi jih prekrila
+              uhl=uh["levo"], uhd=uh["desno"], cLV=cLV, cRV=cRV)
     np.savez(izhod.replace(".npz", "-zile.npz"), **{k: v for k, v in O.items()})
     import pickle
     pickle.dump(dict(osi=osi, pap=pap, sin=sin, MV=MV, TV=TV, AV=AV, PV=PV, konLV=konLV, konRV=konRV, aLV=aLV, aRV=aRV, e1=e1, e2=e2, fossa=(stA, nF, obr), greben=greben, glav=glav, trak=trak, tL=tL, tR=tR, pok=pok, ringi={l: z[f"P{l}"] for l in range(7, 18)}), open(izhod.replace(".npz", ".pkl"), "wb"))
