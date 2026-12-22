@@ -5925,13 +5925,14 @@ export const DODATNE_FIZ_SS = [
           const Tm = temp(150, 600);
           const Wk = 1.5 * KB * Tm.T;
           const m0 = G.M / NA;
+          const delec = /^(He|Ne|Ar|Kr|Xe)$/.test(G.f) ? "atoma" : "molekule";
           const v = Math.sqrt((2 * Wk) / m0);
           // drugi pravilni poti: s 3RT/M ali z vmesnima rezultatoma na tri mesta (kot v lekciji)
           const W3 = Number(Wk.toPrecision(3));
           const m3 = Number(m0.toPrecision(3));
           const alt = [Math.sqrt((3 * RK * Tm.T) / G.M), Math.sqrt((2 * W3) / m3)].filter((a) => roundHalfUp(a, 0) !== roundHalfUp(v, 0));
           return T(
-            `Kolikšna je značilna hitrost ${/^(He|Ne|Ar|Kr|Xe)$/.test(G.f) ? "atoma" : "molekule"} ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$) pri temperaturi $${Tm.tex}$? Izračunaj jo iz povprečne kinetične energije premega gibanja molekule. Zaokroži na celo število.`,
+            `Kolikšna je značilna hitrost ${delec} ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$) pri temperaturi $${Tm.tex}$? Izračunaj jo iz povprečne kinetične energije premega gibanja ${delec}. Zaokroži na celo število.`,
             num(v, "m/s", 0, [M(Tm.t && Tm.t > 0 ? Math.sqrt((3 * KB * Tm.t) / m0) : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(Math.sqrt((2 * KB * Tm.T) / m0), "Povprečna kinetična energija premega gibanja je 1,5-krat kT, ne samo kT."), M(Math.sqrt((2 * Wk) / (G.M / 6.02e23)), "Masa ene molekule je molska masa, deljena z Avogadrovo konstanto na kilomol (6,02·10²⁶ kmol⁻¹), ker je molska masa v kg/kmol.")], alt.length ? { alsoAccept: [...new Set(alt.map((a) => roundHalfUp(a, 0)))] } : {}),
             "Izračunaj povprečno kinetično energijo molekule in maso ene molekule $m_0 = M/N_A$, nato iz $\\overline{W}_k = \\frac{1}{2} m_0 v^2$ hitrost.",
             [dat("M", G.M, "kg/kmol"), Tm.g, cK, cNA],

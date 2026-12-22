@@ -1116,7 +1116,7 @@ const genTitracija = {
       const ct = r.pick([0.1, 0.05, 0.2]);
       const nt = (ct * Vt) / 1000;
       // slabo topen hidroksid ne more biti tako koncentriran: vzemi kislino z istim razmerjem (odgovor je isti)
-      const C = (nt * C0.k) / (Vx / 1000) > (NAJVEC_BAZE[C0.X] ?? 1) ? cases[0] : C0;
+      const C = (nt * C0.k) / (Vx / 1000) > (NAJVEC_BAZE[C0.X] ?? Infinity) ? cases[0] : C0;
       const nx = nt * C.k;
       const cx = nx / (Vx / 1000);
       return mk(

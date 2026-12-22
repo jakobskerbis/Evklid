@@ -158,3 +158,8 @@ test("kinetična teorija: 3/2 kT je povprečna energija premega gibanja", () => 
     }
   }
 });
+
+test("titracija: zelo topna hidroksida ostaneta, menja se samo slabo topen", () => {
+  const vse = naloge("dod-kem-ss-titracija", 2, 800);
+  assert.ok(vse.some((t) => /raztopine (natrijevega|kalijevega) hidroksida [^\n]*porabimo/.test(t.text) && t.answer.value > 1));
+});

@@ -30,5 +30,5 @@ export const odtisVprasanja = (task) => kratek(JSON.stringify([task.text, task.a
 // Paketi, izdani pred stolpcem generator (veljajo še 14 dni): katero nalogo je učenec videl, ne vemo zanesljivo v temah,
 // ki so od 8. 12. 2026 dobile nov generator (#1587 »…-oblike«, #1590 »…-druge«, dodatne naloge fizike v FIZ-IN) ali
 // popravljenega (#1527, #1535, trki, kisline in baze, naboj in izmenični tok 22. 12.). Seznam je preverjen s primerjavo nalog vseh tem med različicami od 8. do 22. 12.
-const SPREMENJENI = new Set(["gim-sistemi-dop", "dod-mat-ss12-podatki", "dod-mat-ss34-statistika", "dod-fiz-ss-zrcala-oko", "dod-fiz-ss-kineticna-teorija", "tek-fiz-trki", "dod-kem-ss-kisline-in-baze", "dod-kem-ss-sibke-kisline-in-baze", "dod-kem-ss-4-splosna-ponovitev", "dod-os-elektricni-naboj", "exi-fiz-alternating-current"]);
+const SPREMENJENI = new Set(["gim-sistemi-dop", "dod-mat-ss12-podatki", "dod-mat-ss34-statistika", "dod-fiz-ss-zrcala-oko", "dod-fiz-ss-kineticna-teorija", "tek-fiz-trki", "dod-kem-ss-kisline-in-baze", "dod-kem-ss-sibke-kisline-in-baze", "dod-kem-ss-titracija", "dod-kem-ss-4-kemijsko-racunanje", "dod-kem-ss-4-splosna-ponovitev", "dod-os-elektricni-naboj", "exi-fiz-alternating-current"]);
 export const spremenjenGenerator = (generatorId) => /-(oblike|druge)$/.test(generatorId) || SPREMENJENI.has(generatorId);

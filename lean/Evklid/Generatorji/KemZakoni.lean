@@ -148,6 +148,8 @@ theorem nevezni_pari_osrednjega_atoma (v f b p : ℝ) (h : v - f = b + 2 * p) :
   refine ⟨by linarith, fun hf => by linarith⟩
 
 example := nevezni_pari_osrednjega_atoma 5 1 4 0 (by norm_num)
+-- SO₂ z dvojnima vezema: 6 valenčnih, 4 v vezeh, f = 0, en nevezani par
+example : (1 : ℝ) = (6 - 4) / 2 := (nevezni_pari_osrednjega_atoma 6 0 4 1 (by norm_num)).2 rfl
 
 /-- Atomi 1, …, k imajo z i zunanjih elektronov; vseh skupaj je toliko, kot jih je v uniji.
 obrazec: »N = \sum N(\text{zunanjih } e^-)\ \text{vseh atomov}« -/

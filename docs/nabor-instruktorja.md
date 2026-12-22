@@ -74,13 +74,16 @@ Test brez ključa ponovi vse javne naloge iz generatorjev in primerja besedilo (
 spremeni generator tako, da isto seme da drugo nalogo, test pade. Popravek je ponovna gradnja, za katero sta potrebna
 ključ in zasebni prepisi (mapa projekta `k06-nabor/`), zato jo naredi seja, ki ima dostop do mape projekta.
 
-Izjema (22. 12. 2026): če se spremeni samo besedilo javne naloge (slovnica, dopisan pogoj) in ostane odgovor do zadnjega
-polja isti, zadošča `node scripts/meritve/nabor-instruktorja.mjs --osvezi-odtise <generator,…>` (brez ključa). Ukaz zavrne
-naloge z drugačnim odgovorom in generatorje, ki niso našteti. Skritega dela brez ključa ni mogoče preveriti: pred
-naslednjo meritvijo primerjaj odtise in odgovore skritih nalog iz generatorjev s trenutno kodo in ga po potrebi zgradi
-znova. 22. 12. 2026 so se spremenili generatorji FIZ in KEM (popravki besedil; pri `tek-fiz-trki`,
-`dod-kem-ss-kisline-in-baze`, `dod-kem-ss-sibke-kisline-in-baze`, `dod-os-elektricni-naboj`, `ionska-vez-druge` in
-`exi-fiz-alternating-current` lahko tudi podatki in odgovor).
+Izjema (22. 12. 2026): če se spremeni samo besedilo javne naloge (slovnica, dopisan pogoj) in ostane shranjeni odgovor
+isti, zadošča `node scripts/meritve/nabor-instruktorja.mjs --osvezi-odtise <generator,…>` (brez ključa). Ukaz zavrne
+naloge z drugačnim shranjenim odgovorom in generatorje, ki niso našteti. Pri izbirnih nalogah je shranjen le indeks
+pravilne možnosti, zato drugačnih podatkov z isto številko ali drugačnih možnosti ne opazi: pred osvežitvijo primerjaj
+nalogo pred spremembo in po njej. Skritega dela brez ključa ni mogoče preveriti: pred naslednjo meritvijo primerjaj odtise
+in odgovore skritih nalog iz generatorjev s trenutno kodo in ga po potrebi zgradi znova. 22. 12. 2026 so se spremenili
+generatorji FIZ in KEM (popravki besedil). Podatki ali odgovor so se lahko spremenili pri `tek-fiz-trki`,
+`dod-kem-ss-kisline-in-baze`, `dod-kem-ss-sibke-kisline-in-baze`, `dod-kem-ss-titracija`, `dod-kem-ss-4-kemijsko-racunanje`,
+`dod-kem-ss-4-splosna-ponovitev`, `dod-os-elektricni-naboj`, `dod-fiz-ss-kineticna-teorija`, `ionska-vez-druge` in
+`exi-fiz-alternating-current`.
 
 ## Pravila za meritev inštruktorja (pred prvo meritvijo)
 

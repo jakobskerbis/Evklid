@@ -267,7 +267,8 @@ function zgradi(uradnoMapa, izhod) {
 }
 
 // Popravljeno besedilo naloge (slovnica, dopisan pogoj): nov odtis dobijo samo naloge naštetih generatorjev in samo, če
-// je odgovor do zadnjega polja isti in učenčeva napačna rešitev še vedno napačna. Vse drugo zahteva ponovno gradnjo.
+// je shranjeni odgovor isti in učenčeva napačna rešitev še vedno napačna. Vse drugo zahteva ponovno gradnjo. Pri izbirni
+// nalogi je shranjen le indeks, zato možnosti pred osvežitvijo primerjaj sam (docs/nabor-instruktorja.md).
 export function osveziOdtise(gen, dovoljeni, naloga = nalogaGeneratorja) {
   let osvezenih = 0;
   const novi = gen.map((p) => {
