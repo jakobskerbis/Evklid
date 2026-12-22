@@ -1085,7 +1085,7 @@ export const TEK_KEM = [
             hint: "Preštej elektronske domene okoli osrednjega atoma (vezi in nevezane pare): 2 → sp, 3 → sp², 4 → sp³, 5 → sp³d, 6 → sp³d².",
             data: false,
             formula: false,
-            solution: `Osrednji atom ima ${{ sp: 2, "sp²": 3, "sp³": 4, "sp³d": 5, "sp³d²": 6 }[m[2]]} elektronskih domen (vezi in nevezani pari), zato je hibridizacija ${m[2]}.`,
+            solution: `Osrednji atom ima ${{ sp: "2 elektronski domeni", "sp²": "3 elektronske domene", "sp³": "4 elektronske domene", "sp³d": "5 elektronskih domen", "sp³d²": "6 elektronskih domen" }[m[2]]} (vezi in nevezani pari), zato je hibridizacija ${m[2]}.`,
           };
         }
         return {
@@ -1099,13 +1099,17 @@ export const TEK_KEM = [
       }
       if (r.next() < 0.5) {
         const m = r.pick(MOL);
+        // ioni: [valenčni elektroni, formalni naboj, elektroni v vezeh] osrednjega atoma
+        const ion = { "NH₄⁺": [5, 1, 4], "I₃⁻": [7, -1, 2], "NO₂⁻": [5, 0, 3] }[m[0]];
         return {
           text: `Koliko nevezanih elektronskih parov ima osrednji atom v delcu ${m[0]}?`,
           answer: num(m[3]),
-          hint: "Nariši Lewisovo strukturo: valenčne elektrone osrednjega atoma, ki niso v vezeh, razporedi v pare.",
+          hint: "Nariši Lewisovo strukturo: valenčne elektrone osrednjega atoma, ki niso v vezeh, razporedi v pare." + (ion ? " Pri ionu upoštevaj še formalni naboj osrednjega atoma." : ""),
           data: false,
-          formula: "\\text{št. nevezanih parov} = \\dfrac{\\text{valenčni } e^- - \\text{elektroni v vezeh}}{2}",
-          solution: `V Lewisovi strukturi osrednji atom ${PAIRS(m[3])} (oblika: ${m[1]}).`,
+          formula: ion
+            ? "\\text{št. nevezanih parov} = \\dfrac{\\text{valenčni } e^- - \\text{formalni naboj} - \\text{elektroni v vezeh}}{2}"
+            : "\\text{št. nevezanih parov} = \\dfrac{\\text{valenčni } e^- - \\text{elektroni v vezeh}}{2}",
+          solution: `V Lewisovi strukturi osrednji atom ${PAIRS(m[3])} (oblika: ${m[1]}).${ion ? `\n$\\dfrac{${ion[0]} - ${ion[1] < 0 ? `(${ion[1]})` : ion[1]} - ${ion[2]}}{2} = ${m[3]}$` : ""}`,
         };
       }
       const wantPolar = r.next() < 0.6;

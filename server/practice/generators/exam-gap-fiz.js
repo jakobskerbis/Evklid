@@ -941,7 +941,7 @@ const exgFluids = {
       const A = r.pick([1, 2, 4, 5]);
       const Qls = (A * 1e-4 * vv) * 1000;
       return task({
-        text: L(`Water leaks from a hole of area ${A} cm² in the side of an open tank, ${en(h)} m below the water surface. Find the volume of water flowing out per second, in L/s. Take $g = 10$ m/s².`, `एक खुली टंकी की दीवार में पानी की सतह से ${en(h)} m नीचे ${A} cm² क्षेत्रफल का छेद है। प्रति सेकंड बहने वाले पानी का आयतन L/s में ज्ञात कीजिए। $g = 10$ m/s² लीजिए।`),
+        text: L(`Water leaks from a hole of area ${A} cm² in the side of a large open tank, ${en(h)} m below the water surface. Find the volume of water flowing out per second, in L/s. Take $g = 10$ m/s².`, `एक बड़ी खुली टंकी की दीवार में पानी की सतह से ${en(h)} m नीचे ${A} cm² क्षेत्रफल का छेद है। प्रति सेकंड बहने वाले पानी का आयतन L/s में ज्ञात कीजिए। $g = 10$ m/s² लीजिए।`),
         answer: numM(Qls, 2, [[A * 1e-4 * Math.sqrt(10 * h) * 1000, L("The efflux speed is $\\sqrt{2gh}$, not $\\sqrt{gh}$.", "बहिःस्राव चाल $\\sqrt{2gh}$ है, $\\sqrt{gh}$ नहीं।")], [Qls * 10, L("1 cm² = $10^{-4}$ m²; check the area conversion.", "1 cm² = $10^{-4}$ m²; क्षेत्रफल का रूपांतरण जाँचिए।")]]),
         data: { given: [q("A", A, "cm^2"), q("h", h, "m"), g10], find: ["Q"] },
         hint: L("Find the efflux speed first, then volume per second $= Av$.", "पहले बहिःस्राव चाल ज्ञात कीजिए, फिर प्रति सेकंड आयतन $= Av$।"),
