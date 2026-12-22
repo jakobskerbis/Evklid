@@ -331,3 +331,13 @@ test("3D maščobna celica: sosedi se ovijeta okoli kapilare v vsej dolžini, ko
     r.dispose();
   }
 });
+
+test("3D mrežnica: lekciji in naloga simulacije navajata gumba z istim imenom kot model", { skip }, async () => {
+  const { readFileSync } = await import("node:fs"), { r } = await zgradi("organi/mreznica");
+  const imena = r.nadzor.find((n) => n.id === "mesto").moznosti.map(([, ime]) => ime); r.dispose();
+  for (const pot of ["content/lessons/BIO-SS-3/cutila.md", "content/lessons/BIO-OS-8/cutila.md", "public/sim/katalog.js"]) {
+    const navedki = readFileSync(new URL(`../../${pot}`, import.meta.url), "utf8").match(/»[^«»]*rumen[ae] peg[ae][^«»]*«/gi) || [];
+    assert.ok(navedki.length, `${pot}: gumb mrežnice ni omenjen`);
+    for (const n of navedki) assert.ok(imena.includes(n.slice(1, -1)), `${pot}: gumba ${n} v modelu ni`);
+  }
+});
