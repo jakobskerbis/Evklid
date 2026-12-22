@@ -40,6 +40,7 @@
   "zap.errSubject": "Evklid kann Mathe, Physik, Chemie und Biologie. Dieses Fach kann er noch nicht.",
   "zap.errPages": "Du hast diesen Monat alle Seiten verbraucht. Neue bekommst du am {date}.",
   "zap.errEmpty": "In den Notizen habe ich nichts für ein Quiz oder Karteikarten gefunden.",
+  "zap.errOldQuiz": "Evklid wurde inzwischen aktualisiert, daher wird diese Antwort nicht bewertet. Wähle „Neues Quiz“.",
   "zap.errNoPhoto": "Fotos lesen ist hier nicht verfügbar. Füge den Text ein.",
   "zap.aiOff": "Karteikarten kann ich gerade nicht machen (Nutzungsgrenze). Das Übungsquiz funktioniert.",
   "zap.keep": "Das sind meine Notizen – speichern",

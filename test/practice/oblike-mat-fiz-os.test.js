@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { GENERATORS, generateTask } from "../../server/practice/index.js";
 
-const DRUGE = GENERATORS.filter((g) => g.id.endsWith("-druge"));
+const DRUGE = GENERATORS.filter((g) => g.id.endsWith("-druge") && !g.topics[0].startsWith("KEM"));
 const IDJI = ["odstotki", "koti-trikotnika", "potence", "kvadratni-koren", "telesa", "podobnost", "teza", "hitrost", "pospesek", "newton2", "energija"].map((s) => `${s}-druge`);
 
 const stevila = (s) => [...s.replace(/\\mathrm\{[^}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " ").replace(/\{,\}/g, ".").replace(/(\d)\s(?=\d{3}\b)/g, "$1").matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
