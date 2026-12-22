@@ -7,7 +7,7 @@ Testnih datotek: **823**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
 | (vrh mape test/) | 41 | 122 | [test/](https://github.com/jakobskerbis/Evklid/tree/main/test/) |
-| 3d | 63 | 248 | [test/3d/](https://github.com/jakobskerbis/Evklid/tree/main/test/3d/) |
+| 3d | 64 | 248 | [test/3d/](https://github.com/jakobskerbis/Evklid/tree/main/test/3d/) |
 | accounts | 48 | 189 | [test/accounts/](https://github.com/jakobskerbis/Evklid/tree/main/test/accounts/) |
 | igre | 15 | 29 | [test/igre/](https://github.com/jakobskerbis/Evklid/tree/main/test/igre/) |
 | instruktor | 48 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
