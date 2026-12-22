@@ -171,6 +171,8 @@ V simulaciji spodaj »Razpršilna in zbiralna leča« preklopi na razpršilno le
 
 Oko je zgrajeno podobno. **Roženica** (prozorna sprednja plast) in **očesna leča** skupaj delujeta kot zbiralna leča; večino loma opravi roženica. **Zenica** je zaslonka, **mrežnica** pa tipalo. Razdalja od leče do mrežnice je stalna (v preprostem modelu očesa okoli $1{,}7\,\mathrm{cm}$), zato oko izostri drugače: spremeni goriščno razdaljo. Za bližnji predmet se mišica okoli leče skrči. Vlakna, ki lečo napenjajo, zato popustijo, leča se bolj izboči in $f$ se zmanjša. To je **akomodacija**.
 
+V simulaciji spodaj »3D: Oko« vklopi »Prerez« in sledi svetlobi od roženice skozi zenico in lečo do mrežnice. Opazi, kako izbočena je roženica, ki opravi večino loma.
+
 Očesni zdravniki namesto $f$ navajajo **lomnost** leče:
 
 $$D = \frac{1}{f}$$

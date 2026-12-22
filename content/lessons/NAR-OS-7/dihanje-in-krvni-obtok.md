@@ -46,6 +46,8 @@ Zakaj ravno taka ploskev? Kisika in ogljikovega dioksida skoznjo nič ne črpa. 
 
 **Pljuča.** Zrak potuje skozi nos, žrelo, grlo in **sapnik**, nato po vse tanjših cevkah do **pljučnih mešičkov**. Teh je več sto milijonov, skupaj imajo površino nekaj deset kvadratnih metrov.
 
+V simulaciji spodaj »3D: Pljuča« vklopi »Prerez« in z očmi sledi sapniku navzdol. Opazi, kako se razdeli in kako cevke v pljučih postajajo vse tanjše.
+
 **Druge živali.** Paglavci dihajo s škrgami, odrasle žabe s pljuči in deloma skozi kožo. Ptiči imajo poleg pljuč še zračne vreče. Žuželke imajo **vzdušnice**: cevke, ki zrak skozi odprtinice ob strani telesa vodijo naravnost do celic.
 
 :::premisli
@@ -66,6 +68,8 @@ V simulaciji spodaj »3D: Rdeča krvnička (eritrocit)« zavrti krvničko in jo 
 **Krvni obtok.** **Srce** je mišica, ki kri poganja po žilah. Vsak utrip, ki ga čutiš na zapestju, je en stisk srca. **Arterije** vodijo kri od srca, **vene** k srcu. Med njimi so najtanjše žile, **kapilare** (lasnice). Njihova stena je iz ene same plasti celic, zato se prav tu snovi izmenjujejo med krvjo in celicami.
 
 Pri človeku kri teče v dveh krogih. V malem krogu gre od srca skozi pljuča, kjer dobi kisik, nazaj v srce. V velikem krogu gre od srca po telesu, kjer kisik odda celicam, in spet nazaj v srce.
+
+V simulaciji spodaj »3D: Srce« vklopi »Prerez« in poglej v notranjost. Srce je votlo, okoli votlin pa je debela stena iz mišice. Ko se skrči, potisne kri v žile.
 
 Vretenčarji in deževnik imajo **zaprt krvni obtok**: kri je ves čas v žilah. Žuželke imajo **odprt krvni obtok**: kri obliva organe. Žuželkam to zadošča, ker kisik do celic prinesejo vzdušnice, ne kri.
 

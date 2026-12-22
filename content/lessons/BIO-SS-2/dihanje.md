@@ -48,6 +48,8 @@ Minutna ventilacija bi bila $12\,\mathrm{L/min}$, kar ni zelo malo. A v mehurčk
 
 **Pot zraka.** Nosna votlina zrak ogreje, navlaži in očisti. Sledijo žrelo, grlo s poklopcem, ki ob požiranju zapre sapnik, nato **sapnik**, ki ga odprtega držijo hrustančni obročki. Sapnik se razcepi v dve **sapnici**, ti pa se razvejita v vse tanjše **bronhiole**. Sluz in migetalke na stenah lovijo prah in bakterije in jih pomikajo navzgor. Na koncu najtanjših bronhiolov so **pljučni mehurčki** (alveoli).
 
+V simulaciji spodaj »3D: Pljuča« vklopi »Prerez« in sledi sapniku do sapnic (v modelu »Bronhiji«) in njihovih vej. V simulaciji »3D: Pljučni mešički« (mešiček je drugo ime za mehurček) sledi eni rdeči krvnički in opazi, kje se spremeni njena barva.
+
 **Izmenjava plinov z difuzijo.** Plin v mešanici ima svoj **delni tlak**: tisti del skupnega tlaka, ki pripada temu plinu. Kisika je v zraku $21\,\%$, zato je njegov delni tlak $21\,\%$ zračnega tlaka. Plin difundira tja, kjer je njegov delni tlak nižji. Celice ne porabljajo energije, da bi ga črpale.
 
 | Plin | V mehurčku | V krvi, ki priteče v pljuča | Smer difuzije |

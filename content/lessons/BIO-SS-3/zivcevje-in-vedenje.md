@@ -88,6 +88,8 @@ Noga bo brcnila, vsaj ko mine prvih nekaj tednov po poškodbi, ko so refleksi za
 
 Primerjaj velike možgane s hrbtenjačo: razporeditev snovi je obrnjena. Siva snov je pri velikih možganih zunaj, kot **možganska skorja**, nagubana v zavoje, da je je več. Bela snov je pod njo. Skorja ima režnje: čelni (načrtovanje, hoteni gibi), temenski (dotik, bolečina), senčni (sluh) in zatilni (vid). Leva polobla vodi desno polovico telesa in obratno, ker se poti križajo.
 
+V simulaciji spodaj »3D: Možgani« poišči vse štiri režnje iz prejšnjega odstavka. Nato vklopi »Prerez« in poišči talamus, hipotalamus, male možgane in možgansko deblo. Opazi temnejšo skorjo ob površini in svetlo belo snov pod njo.
+
 V simulaciji spodaj (»Deli osrednjega živčevja«) razvrsti naloge k delom živčevja. Najprej poskusi z »vožnjo s kolesom brez razmišljanja«. Opazi, da avtomatiziran naučeni gib ne sodi k skorji velikih možganov, čeprav se ga je bilo treba naučiti.
 
 **5. Živčevje pri živalih.** Vse živali nimajo možganov:

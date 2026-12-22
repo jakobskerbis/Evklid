@@ -54,6 +54,8 @@ V simulaciji spodaj »Dušikovi odpadki živali« razvrsti živali po odpadku, k
 | drugi zviti kanalček | **sekrecija** (dodajanje): v seč gredo še ioni $\mathrm{H^+}$ in $\mathrm{K^+}$ ter nekatera zdravila |
 | zbiralna cevka | vrne se toliko vode, kot določi hormon ADH (več o njem spodaj); nastane končni seč |
 
+V simulaciji spodaj »3D: Nefron« sledi rumenim kapljicam od glomerula do zbiralne cevke (v modelu »Zbiralce«) in poišči dele iz tabele. Opazi, da Henlejeva zanka sega iz skorje globoko v sredico. V simulaciji »3D: Ledvica« vklopi »Prerez« in poišči skorjo, piramide sredice in ledvični meh, iz katerega vodi sečevod.
+
 Tekočini, ki pride v Bowmanovo ovojnico, rečemo **primarni seč** ali filtrat. Pri sladkorni bolezni je glukoze v krvi toliko, da je kanalčki ne vrnejo vse, zato se pojavi v seču.
 
 **Osmoregulacija** je uravnavanje vode in soli v telesnih tekočinah. Pri človeku jo vodi **antidiuretični hormon (ADH)** iz hipofize. Ko je kri preveč koncentrirana, na primer po potenju, se ADH izloča več. Zbiralne cevke postanejo bolj prepustne za vodo in vrnejo več vode v kri, zato je seča malo in je temen. Ko spiješ veliko vode, je ADH malo in seč je obilen ter svetel. Alkohol izločanje ADH zavre.

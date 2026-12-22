@@ -1,0 +1,71 @@
+// Organi v lekcijah (načrt modelov 22. 12. 2026, korak 1): vsak model organa in tkiva »pod povečavo« je pri vsaj eni
+// lekciji, besedilo lekcije ga omeni z naslovom iz kataloga in stikala, ki jih lekcija našteje, v modelu res obstajajo.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
+import { lessonSteps, demoSteps } from "../../public/lesson-steps.js";
+import ORGANI from "../../public/3d/modeli/organi/index.js";
+
+const LEKCIJE = {
+  "BIO-OS-8/prebavila-in-prehrana": ["jetra"],
+  "BIO-OS-8/dihala": ["pljuca", "mesicki"],
+  "BIO-OS-8/kri-in-krvozilje": ["srce"],
+  "BIO-OS-8/izlocala": ["ledvica", "nefron"],
+  "BIO-OS-8/zivcevje-in-hormoni": ["mozgani"],
+  "BIO-OS-8/cutila": ["oko", "mreznica"],
+  "NAR-OS-7/dihanje-in-krvni-obtok": ["pljuca", "srce"],
+  "NAR-OS-7/cutila-in-zivcevje": ["oko"],
+  "BIO-SS-2/prehrana-in-prebava": ["jetra", "jetrni-reznjic"],
+  "BIO-SS-2/dihanje": ["pljuca", "mesicki"],
+  "BIO-SS-2/kri-in-obtocila": ["srce"],
+  "BIO-SS-2/izlocala": ["ledvica", "nefron"],
+  "BIO-SS-3/zivcevje-in-vedenje": ["mozgani"],
+  "BIO-SS-3/cutila": ["oko", "mreznica"],
+  "FIZ-SS-3/zrcala-in-oko": ["oko"],
+};
+const besedilo = (id) => fs.readFileSync(new URL(`../../content/lessons/${id}.md`, import.meta.url), "utf8");
+
+test("organi: vsak model je pri vsaj eni lekciji, 15 lekcij ima svoj organ", () => {
+  const povezani = new Set(Object.keys(SIM_TOPICS).flatMap((t) => simsForTopic(t)).map((d) => d.id));
+  assert.deepEqual(ORGANI.filter((o) => !povezani.has(`3d-${o.id}`)).map((o) => o.id), []);
+  for (const [t, organi] of Object.entries(LEKCIJE)) {
+    const ids = simsForTopic(t).map((d) => d.id);
+    for (const o of organi) assert.equal(ids.filter((x) => x === `3d-organ-${o}`).length, 1, `${t}: ${o}`);
+  }
+});
+
+test("organi: vsak model je na koraku razlage, ki ga omenja, ne šele pri rešenih primerih", async () => {
+  const { lessonView } = await import("../../server/vsebina/textbook.js");
+  for (const [t, organi] of Object.entries(LEKCIJE)) {
+    const L = lessonView(t);
+    const { sections, checks } = L.lesson;
+    const koraki = lessonSteps(sections, checks.length);
+    const kje = demoSteps(koraki, L.demos, sections.findIndex((x) => /rešen/i.test(x.title)));
+    for (const o of organi) {
+      const i = L.demos.findIndex((d) => d.id === `3d-organ-${o}`);
+      const { title } = L.demos[i];
+      assert.ok(kje[i].length >= 1, `${t}: ${o} ni na nobenem koraku`);
+      for (const k of kje[i]) {
+        assert.ok(koraki[k].md.includes(`»${title}«`), `${t}: »${title}« je na koraku, ki ga ne omenja`);
+        assert.match(koraki[k].title, /razlag/i, `${t}: »${title}«`);
+      }
+    }
+  }
+});
+
+test("organi: stikali »Prerez« in »Rumena pega«, ki ju lekcije naštejejo, v modelih obstajata", () => {
+  const svet = fs.readFileSync(new URL("../../public/3d/modeli/organi/mreznica.js", import.meta.url), "utf8");
+  for (const [t, organi] of Object.entries(LEKCIJE)) {
+    const md = besedilo(t);
+    for (const o of organi) {
+      const naslov = simsForTopic(t).find((d) => d.id === `3d-organ-${o}`).title;
+      const stavki = md.split("\n").filter((v) => v.includes(`»${naslov}«`)).join(" ");
+      if (stavki.includes("»Prerez«") && fs.existsSync(new URL(`../../public/3d/modeli/organi-3d/${o}.json`, import.meta.url))) {
+        const j = JSON.parse(fs.readFileSync(new URL(`../../public/3d/modeli/organi-3d/${o}.json`, import.meta.url), "utf8"));
+        assert.ok(j.pogledi?.prerez, `${t}: ${o} nima prereza`);
+      }
+      for (const [, ime] of stavki.matchAll(/»((?:Zunaj r|R)umen[ea] peg[ea])«/g)) assert.ok(svet.includes(`"${ime}"`), `${t}: »${ime}«`);
+    }
+  }
+});

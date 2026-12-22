@@ -43,6 +43,8 @@ Glukozo prinesejo prebavila, kisik dihala, kri pa oboje razvozi do celic. Pljuč
 
 Iz grla teče zrak v **sapnik**, ki ga ohranjajo odprtega hrustančni obročki. Sapnik ima na notranji strani **migetalke**: drobne dlačice celic, ki sluz z ujetim prahom pomikajo navzgor proti grlu. Sapnik se razcepi v dve **sapnici**, ki se v pljučih vejita v vse tanjše **sapničice**. Te se končajo s **pljučnimi mešički**.
 
+V simulaciji spodaj »3D: Pljuča« vklopi »Prerez« in z očmi sledi sapniku navzdol. Poišči mesto, kjer se razcepi v dve sapnici (v modelu »Bronhiji«), in opazi, kako se cevi v pljučih tanjšajo.
+
 **4. Vdih in izdih.** Pljuča nimajo mišic, zato se sama ne morejo razširiti. Vzemi injekcijsko brizgo brez igle: ko povlečeš bat, se prostor v njej poveča in zrak vdre noter. Ko bat potisneš, zrak izstopi. Prsni koš deluje enako.
 
 - **Vdih:** **prepona** (mišica pod pljuči) se skrči in splošči, **medrebrne mišice** dvignejo rebra. Prsni koš se poveča, pljuča se raztegnejo in zrak vdre vanje.
@@ -60,6 +62,8 @@ Pravilo: zrak vedno teče tja, kjer se je prostor povečal.
 | vodna para | malo | več |
 
 Kisika je manj, ogljikovega dioksida stokrat več, dušika enako. Vzorec pove, kaj se zgodi v pljučnih mešičkih. Mešiček ima steno iz ene same plasti celic. Obdajajo ga **kapilare**, najtanjše krvne žile. Kisik prehaja iz zraka v kri, ogljikov dioksid iz krvi v zrak. Temu premikanju rečemo **difuzija**: snov se sama premika s kraja, kjer je je več, tja, kjer je je manj.
+
+V simulaciji spodaj »3D: Pljučni mešički« poglej mrežo kapilar okoli mešičkov. Sledi eni rdeči krvnički in opazi, kako se ob mešičku spremeni njena barva, ko sprejme kisik.
 
 Pljuča imajo okoli $300$ milijonov mešičkov. Skupaj imajo površino približno $70\,\mathrm{m^2}$, kar je toliko kot tla učilnice. Velika površina in tanka stena omogočata hitro izmenjavo. V krvi kisik prenašajo **rdeče krvničke** z rdečim barvilom **hemoglobinom**.
 

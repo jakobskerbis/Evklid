@@ -77,6 +77,8 @@ Mrežnica ima dve vrsti fotoreceptorjev:
 
 Paličic je okoli $20$-krat več kot čepkov. **Rumena pega** je mesto najostrejšega vida: tam so samo čepki, tesno skupaj. **Slepa pega** je mesto, kjer vidni živec zapusti oko; tam čutnic ni.
 
+V simulaciji spodaj »3D: Oko« vklopi »Prerez« in sledi svetlobi od roženice do mrežnice. Nato v simulaciji »3D: Mrežnica pod povečavo« izberi »Zunaj rumene pege« in »Rumena pega« ter primerjaj, katere fotoreceptorje vidiš.
+
 Tri vrste čepkov, ki jih je napovedal Young, se najbolj vzdražijo pri modri, zeleni oziroma rdeči svetlobi. Rumena luč vzdraži »rdeče« in »zelene« čepke. Enako jih vzdražita rdeča in zelena točka zaslona skupaj, zato vidiš rumeno.
 
 **Akomodacija** je izostritev na različne razdalje. Za pogled na daleč je leča sploščena. Ko pogledaš od blizu, se skrči **ciliarna mišica** okoli leče, leča se izboči in svetlobo lomi močneje. Kako močno leča lomi, merimo z **lomnostjo** $D$ v **dioptrijah** ($1\,\mathrm{dpt} = 1\,\mathrm{m^{-1}}$). Oko, ki je izostreno na daleč, mora za predmet na razdalji $d$ dodati lomnost
