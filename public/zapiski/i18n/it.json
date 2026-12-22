@@ -40,6 +40,7 @@
   "zap.errSubject": "Evklid conosce matematica, fisica, chimica e biologia. Questa materia non la conosce ancora.",
   "zap.errPages": "Questo mese hai usato tutte le pagine. Le nuove arrivano il {date}.",
   "zap.errEmpty": "Negli appunti non ho trovato nulla per un quiz o flashcard.",
+  "zap.errOldQuiz": "Nel frattempo Evklid è stato aggiornato, quindi questa risposta non viene valutata. Scegli «Nuovo quiz».",
   "zap.errNoPhoto": "La lettura delle foto qui non è disponibile. Incolla il testo.",
   "zap.aiOff": "Ora non posso fare flashcard (limite d'uso). Il quiz di esercizi funziona.",
   "zap.keep": "Sono i miei appunti – salva",

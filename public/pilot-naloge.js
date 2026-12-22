@@ -737,6 +737,7 @@ function impactHtml(im, { pc, few }) {
   // je v svoji vrstici, ne v isti kot interval.
   return `<h3>${esc(t("pilot.n.quiz"))}</h3>
     <p>${esc(t("pilot.n.quizFunnel", { invited: q.invited ?? "–", started: q.started, pre: q.nPre, paired: q.nPaired, dropped: q.dropped, days: q.dropDays, waiting: q.waiting }))}${q.cutByEnd != null ? ` ${esc(t("pilot.n.quizCutByEnd", { n: q.cutByEnd }))}` : ""}</p>
+    ${q.flowLevel > 0 ? `<p class="muted small">${esc(t("pilot.n.quizFlowHidden"))}</p>` : ""}
     ${concept}
     <ul class="pilot-sum"><li>${esc(t("pilot.n.quizPre", { n: q.shownPre ?? "–", avg: pc(q.pre) }))}</li>
       <li>${esc(t("pilot.n.quizPaired", { n: q.shownPaired ?? "–", pre: pc(q.pairedPre), post: pc(q.pairedPost), diff: pp(q.diff) }))}</li>${forms}${orders}
