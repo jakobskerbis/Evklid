@@ -19,6 +19,12 @@ namespace Evklid.Generatorji.FizVrtenje
 private theorem koren {x y : ℝ} (hx : 0 ≤ x) (h : x ^ 2 = y) : x = √y := by
   rw [← h, Real.sqrt_sq hx]
 
+private theorem kot_s : Real.sin (Real.arcsin (3 / 5)) = 3 / 5 :=
+  Real.sin_arcsin (by norm_num) (by norm_num)
+
+private theorem kot_c : Real.cos (Real.arcsin (3 / 5)) = 4 / 5 := by
+  rw [Real.cos_arcsin, show (1 : ℝ) - (3 / 5) ^ 2 = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
 /-! ## Kroženje -/
 
 /-- Točka kroži enakomerno s kotno hitrostjo ω po krožnici s polmerom r: x = r·cos ωt, y = r·sin ωt. Hitrost je odvod lege,
@@ -380,9 +386,18 @@ example := enacba_nihala 1 2 2 1 1 (fun t => 1 * Real.sin (1 * t)) Real.cos (fun
 example := enacba_nihanja 2 2 1 1 (fun t => 1 * Real.sin (1 * t)) Real.cos (fun t => -Real.sin t) (by norm_num)
   (by norm_num) (fun _ => rfl) nihaj_x Real.hasDerivAt_cos (fun t => by simp)
 
-/-- Iz k = mω² (`enacba_nihanja`), ω = 2π/t₀ (`krozna_frekvenca`) in ν = 1/t₀. Nihanje brez dušenja; pri šibkem
-dušenju je nihajni čas približno enak.
+/-- Lastno nihanje: k = mω² (`enacba_nihanja`), t₀ je perioda (`krozna_frekvenca`).
 obrazec: »t_0 = 2\pi\sqrt{\dfrac{m}{k}}«
+pogoj: »brez dušenja (pri šibkem dušenju približno)« -/
+theorem nihajni_cas_vzmeti (m k ω t₀ : ℝ) (hm : 0 < m) (hω : 0 < ω) (h : k = m * ω ^ 2)
+    (ht : t₀ = 2 * Real.pi / ω) : t₀ = 2 * Real.pi * √(m / k) := by
+  rw [← koren (show 0 ≤ 1 / ω by positivity) (show (1 / ω) ^ 2 = m / k by rw [h]; field_simp), ht]
+  ring
+
+example := nihajni_cas_vzmeti 2 18 3 (2 * Real.pi / 3) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
+
+/-- Iz k = mω² (`enacba_nihanja`), ω = 2π/t₀ (`krozna_frekvenca`) in ν = 1/t₀.
 obrazec: »T = 2\pi\sqrt{\dfrac{m}{k}}«
 obrazec: »\omega = \sqrt{\dfrac{k}{m}}«
 obrazec: »\nu_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{m}}«
@@ -453,18 +468,17 @@ theorem navidezna_teza (m g a g₁ g₂ : ℝ) (hm : 0 < m) (h₁ : m * g₁ = m
 
 example := navidezna_teza 1 10 4 6 14 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Na nihalo v dvigalu deluje navidezna teža m·g' (g' = g ± a, `navidezna_teza`); po `nitno_nihalo` je t =
-2π√(l/g).
-obrazec: »T = T_0\sqrt{\dfrac{g}{g_{eff}}}«
-pogoj: »majhni odmiki (sin φ ≈ φ)« -/
-theorem nihalo_v_dvigalu (g ge l T₀ T : ℝ) (hg : 0 < g) (hge : 0 < ge) (hl : 0 < l)
-    (hT₀ : T₀ = 2 * Real.pi * √(l / g)) (hT : T = 2 * Real.pi * √(l / ge)) : T = T₀ * √(g / ge) := by
-  rw [hT, hT₀, mul_assoc (2 * Real.pi) √(l / g), ← Real.sqrt_mul (show 0 ≤ l / g by positivity)]
+/-- Na nihalo v dvigalu deluje navidezna teža m·g' (g' = g ± a, `navidezna_teza`). Nihajni čas je C·√(l/g), kjer je
+C pri isti amplitudi isti (za majhne odmike 2π, `nitno_nihalo`).
+obrazec: »T = T_0\sqrt{\dfrac{g}{g_{eff}}}« -/
+theorem nihalo_v_dvigalu (C g ge l T₀ T : ℝ) (hg : 0 < g) (hge : 0 < ge) (hl : 0 < l)
+    (hT₀ : T₀ = C * √(l / g)) (hT : T = C * √(l / ge)) : T = T₀ * √(g / ge) := by
+  rw [hT, hT₀, mul_assoc C √(l / g), ← Real.sqrt_mul (show 0 ≤ l / g by positivity)]
   congr 2
   field_simp
 
-example := nihalo_v_dvigalu 10 2.5 10 (2 * Real.pi) (4 * Real.pi) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by rw [show √(10 / 2.5 : ℝ) = 2 from (koren (by norm_num) (by norm_num)).symm]; ring)
+example := nihalo_v_dvigalu 3 10 2.5 10 3 6 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by rw [show √(10 / 2.5 : ℝ) = 2 from (koren (by norm_num) (by norm_num)).symm]; ring)
 
 /-- N nihajev traja t: t = N·t₀.
 obrazec: »t_0 = \dfrac{t}{N}« -/
@@ -758,10 +772,12 @@ example := gugalnica 30 40 10 2 1.5 300 400 (by norm_num) (by norm_num) (by norm
 
 /-- Navora na nasprotnih straneh osi imata nasprotna predznaka; velikost vsote je absolutna vrednost.
 obrazec: »\tau_{net} = |W_1 d_1 - W_2 d_2|« -/
-theorem rezultanta_navorov (W₁ W₂ d₁ d₂ τ : ℝ) (h : τ = |W₁ * d₁ + -(W₂ * d₂)|) : τ = |W₁ * d₁ - W₂ * d₂| := by
-  rw [h, sub_eq_add_neg]
+theorem rezultanta_navorov (W₁ W₂ d₁ d₂ τ₁ τ₂ τ : ℝ) (h₁ : τ₁ = W₁ * d₁) (h₂ : τ₂ = -(W₂ * d₂))
+    (h : τ = |τ₁ + τ₂|) : τ = |W₁ * d₁ - W₂ * d₂| := by
+  rw [h, h₁, h₂, sub_eq_add_neg]
 
-example := rezultanta_navorov 30 30 20 30 300 (by norm_num [abs_of_neg])
+example := rezultanta_navorov 30 30 20 30 600 (-900) 300 (by norm_num) (by norm_num)
+  (by norm_num [abs_of_neg])
 
 /-- Lahka palica dolžine L z utežema na krajiščih, podprta na razdalji x od prve: ravnovesje navorov glede na
 podporo.
@@ -895,6 +911,9 @@ theorem hidrostaticni_tlak (ρ g h S m p p₀ p₁ : ℝ) (hS : 0 < S) (hm : m =
 example := hidrostaticni_tlak 1000 10 2 0.5 1000 20000 100000 120000 (by norm_num) (by norm_num)
   (by norm_num) (by norm_num)
 
+example := hidrostaticni_tlak 13600 10 0.76 1 10336 103360 0 103360 (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num)
+
 /-- V isti višini mirujoče tekočine je tlak enak, zato stolpca (tudi zračni tlak in živo srebro, U-cev) uravnovesita
 ρ₁gh₁ in ρ₂gh₂.
 obrazec: »h\rho g = h_{Hg}\rho_{Hg} g«
@@ -974,6 +993,10 @@ theorem plava_lebdi_potone (ρt ρ V g F : ℝ) (hV : 0 < V) (hg : 0 < g) (h : F
 
 example := plava_lebdi_potone 850 1000 0.001 10 1.5 (by norm_num) (by norm_num) (by norm_num)
 
+example := plava_lebdi_potone 1000 1000 0.001 10 0 (by norm_num) (by norm_num) (by norm_num)
+
+example := plava_lebdi_potone 7800 1000 0.001 10 (-68) (by norm_num) (by norm_num) (by norm_num)
+
 /-- Potopljeno telo visi na silomeru in miruje: F' + F_vzg = F_g; vzgon je teža izpodrinjene tekočine ρ_v·V·g
 (Arhimed).
 obrazec: »F_{vzg} = F_g - F'«
@@ -1040,8 +1063,8 @@ theorem koncna_hitrost (r ρ σ g η v V : ℝ) (hr : 0 < r) (hη : 0 < η) (hV 
 
 example := koncna_hitrost 3 2 1 1 1 2 (36 * Real.pi) (by norm_num) (by norm_num) (by ring) (by ring)
 
-/-- Nestisljiva tekočina: v času t skozi oba prereza preteče enaka prostornina (A·v·t). Tlačni sili opravita delo
-(p₁ − p₂)·V, ki poveča kinetično energijo mase ρV; cev je vodoravna.
+/-- Idealna tekočina (nestisljiva, brez trenja): v času t skozi oba prereza preteče enaka prostornina (A·v·t).
+Tlačni sili opravita delo (p₁ − p₂)·V, ki poveča kinetično energijo mase ρV; cev je vodoravna.
 obrazec: »A_1 v_1 = A_2 v_2«
 obrazec: »p_1 - p_2 = \tfrac{1}{2}\rho (v_2^2 - v_1^2)« -/
 theorem tok_v_cevi (A₁ v₁ A₂ v₂ t V p₁ p₂ ρ : ℝ) (ht : 0 < t) (hV : 0 < V) (h₁ : V = A₁ * (v₁ * t))
@@ -1053,8 +1076,8 @@ theorem tok_v_cevi (A₁ v₁ A₂ v₂ t V p₁ p₂ ρ : ℝ) (ht : 0 < t) (hV
 example := tok_v_cevi 4 0.5 1 2 1 2 2875 1000 1000 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- Iztekanje iz posode (Torricelli): Bernoullijeva enačba med gladino (hitrost praktično nič, široka posoda) in
-odprtino, ki je h niže; na obeh mestih je zračni tlak p₀.
+/-- Iztekanje iz posode (Torricelli): Bernoullijeva enačba (tekočina brez trenja) med gladino (hitrost praktično
+nič, široka posoda) in odprtino, ki je h niže; na obeh mestih je zračni tlak p₀.
 obrazec: »v = \sqrt{2 \cdot g \cdot h}«
 obrazec: »v = \sqrt{2 g h}« -/
 theorem iztekanje (ρ g h v p₀ : ℝ) (hρ : 0 < ρ) (hv : 0 ≤ v)

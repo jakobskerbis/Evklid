@@ -18,6 +18,12 @@ namespace Evklid.Generatorji.FizSile
 private theorem koren {x y : ℝ} (hx : 0 ≤ x) (h : x ^ 2 = y) : x = √y := by
   rw [← h, Real.sqrt_sq hx]
 
+private theorem kot_s : Real.sin (Real.arcsin (3 / 5)) = 3 / 5 :=
+  Real.sin_arcsin (by norm_num) (by norm_num)
+
+private theorem kot_c : Real.cos (Real.arcsin (3 / 5)) = 4 / 5 := by
+  rw [Real.cos_arcsin, show (1 : ℝ) - (3 / 5) ^ 2 = (4 / 5) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
 /-! ## Teža in drugi Newtonov zakon -/
 
 /-- Teža je F_g = m·g; na Luni in Marsu je drugačen le težni pospešek. Ko telo miruje, ga podlaga ali tehtnica drži
@@ -69,13 +75,14 @@ example := drugi_newtonov 22 9 198 (by norm_num) (by norm_num) (by norm_num)
 /-- Trenje kaže proti gibanju; rezultanta v vodoravni smeri je F − F_tr = m·a.
 obrazec: »F_r = F - F_{tr}«
 obrazec: »a = \dfrac{F - F_{tr}}{m}« -/
-theorem rezultanta_s_trenjem (F Ftr Fr m a : ℝ) (hm : 0 < m) (h : Fr = F + -Ftr) (h₂ : Fr = m * a) :
-    Fr = F - Ftr ∧ a = (F - Ftr) / m := by
+theorem rezultanta_s_trenjem (F Ftr f Fr m a : ℝ) (hm : 0 < m) (hf : f = -Ftr) (h : Fr = F + f)
+    (h₂ : Fr = m * a) : Fr = F - Ftr ∧ a = (F - Ftr) / m := by
   refine ⟨by linarith, ?_⟩
   rw [eq_div_iff hm.ne']
   linarith
 
-example := rezultanta_s_trenjem 197 187 10 2 5 (by norm_num) (by norm_num) (by norm_num)
+example := rezultanta_s_trenjem 197 187 (-187) 10 2 5 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
 
 /-- Stalna hitrost pomeni pospešek 0 (prvi Newtonov zakon), zato je vsota sil 0.
 obrazec: »F - F_u = 0«
@@ -128,12 +135,12 @@ obrazec: »F_R = F_1 + F_2«
 obrazec: »F_R = |F_1 - F_2|«
 obrazec: »F_R = F_1 - F_2«
 obrazec: »F_2 = F_1 - F_R« -/
-theorem vzporedne_sile (F₁ F₂ R S T : ℝ) (h₁ : 0 ≤ F₁) (h₂ : 0 ≤ F₂) (hR : R = |F₁ + F₂|)
-    (hS : S = F₁ + -F₂) (hT : T = |S|) : R = F₁ + F₂ ∧ T = |F₁ - F₂| ∧ S = F₁ - F₂ ∧ F₂ = F₁ - S := by
-  refine ⟨by rw [hR, abs_of_nonneg (by positivity)], by rw [hT, hS, sub_eq_add_neg], by linarith, by linarith⟩
+theorem vzporedne_sile (F₁ F₂ f₂ R S T : ℝ) (h₁ : 0 ≤ F₁) (h₂ : 0 ≤ F₂) (hR : R = |F₁ + F₂|) (hf : f₂ = -F₂)
+    (hS : S = F₁ + f₂) (hT : T = |S|) : R = F₁ + F₂ ∧ T = |F₁ - F₂| ∧ S = F₁ - F₂ ∧ F₂ = F₁ - S := by
+  refine ⟨by rw [hR, abs_of_nonneg (by positivity)], by rw [hT, hS, hf, sub_eq_add_neg], by linarith, by linarith⟩
 
-example := vzporedne_sile 95 130 225 (-35) 35 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num [abs_of_neg])
+example := vzporedne_sile 95 130 (-130) 225 (-35) 35 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num [abs_of_neg])
 
 /-- V levo in v desno vleče več učencev; F_L in F_D sta vsoti njihovih sil, smer v desno je pozitivna.
 obrazec: »F_R = F_\mathrm{D} - F_\mathrm{L}« -/
@@ -205,7 +212,8 @@ theorem teza_na_klancu (m g α Fp Fn N : ℝ) (hp : Fp = 0 * Real.cos α - -(m *
     Fp = m * g * Real.sin α ∧ N = m * g * Real.cos α :=
   ⟨by rw [hp]; ring, by linarith⟩
 
-example := teza_na_klancu 2 10 0 0 20 20 (by norm_num) (by norm_num) (by norm_num)
+example := teza_na_klancu 2 10 (Real.arcsin (3 / 5)) 12 16 16 (by rw [kot_s]; norm_num) (by rw [kot_c]; norm_num)
+  (by norm_num)
 
 /-- Vrv drži voziček v ravnovesju s silo F_max = mg·sin α (`teza_na_klancu`).
 obrazec: »\sin\alpha = \dfrac{F_{max}}{m g}« -/
@@ -214,7 +222,8 @@ theorem najvecji_naklon (m g α F : ℝ) (hm : 0 < m) (hg : 0 < g) (h : F - m * 
   rw [eq_div_iff (by positivity)]
   linarith
 
-example := najvecji_naklon 2 10 0 0 (by norm_num) (by norm_num) (by norm_num)
+example := najvecji_naklon 2 10 (Real.arcsin (3 / 5)) 12 (by norm_num) (by norm_num)
+  (by rw [kot_s]; norm_num)
 
 /-- Telo drsi po vodoravni podlagi (enakomerno ali pospešeno): navpično je ravnovesje F_N = mg, trenje je F_tr =
 k_tr·F_N.
@@ -289,8 +298,8 @@ theorem tik_pred_zdrsom (m g k α N Fl : ℝ) (hm : 0 < m) (hg : 0 < g) (hα : 0
   have : m * g * (Real.sin α - k * Real.cos α) = 0 := by linarith
   linarith [(mul_eq_zero.mp this).resolve_left (by positivity)]
 
-example := tik_pred_zdrsom 2 10 0 0 20 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num)
+example := tik_pred_zdrsom 2 10 0.75 (Real.arcsin (3 / 5)) 16 12 (by norm_num) (by norm_num)
+  (by rw [kot_c]; norm_num) (by rw [kot_c]; norm_num) (by norm_num) (by rw [kot_s]; norm_num)
 
 /-- Ob klancu navzdol: mg·sin α − F_tr = m·a, F_tr = k_tr·N, N = mg·cos α (`teza_na_klancu`).
 obrazec: »a = g(\sin\alpha - k_{tr}\cos\alpha)«
@@ -304,8 +313,8 @@ theorem drsenje_po_klancu (m g k α N Ftr a : ℝ) (hm : 0 < m) (hN : N = m * g 
   rw [h']
   ring
 
-example := drsenje_po_klancu 2 10 0.5 (Real.pi / 2) 0 0 10 (by norm_num)
-  (by rw [Real.cos_pi_div_two]; norm_num) (by norm_num) (by rw [Real.sin_pi_div_two]; norm_num)
+example := drsenje_po_klancu 2 10 0.5 (Real.arcsin (3 / 5)) 16 8 2 (by norm_num) (by rw [kot_c]; norm_num)
+  (by norm_num) (by rw [kot_s]; norm_num)
 
 /-- Enakomerno navzgor: trenje in komponenta teže kažeta navzdol, sila F navzgor, vsota je 0.
 obrazec: »F = mg\sin\alpha + k_{tr}\, mg\cos\alpha« -/
@@ -314,7 +323,8 @@ theorem potiskanje_navzgor (F m g k α N Ftr : ℝ) (hN : N = m * g * Real.cos �
   rw [ht, hN] at h
   linarith
 
-example := potiskanje_navzgor 10 2 10 0.5 0 20 10 (by norm_num) (by norm_num) (by norm_num)
+example := potiskanje_navzgor 20 2 10 0.5 (Real.arcsin (3 / 5)) 16 8 (by rw [kot_c]; norm_num) (by norm_num)
+  (by rw [kot_s]; norm_num)
 
 /-! ## Vrvi in škripci -/
 
@@ -331,7 +341,7 @@ theorem klada_in_utez (m₁ m₂ g k a S R₂ : ℝ) (hm₁ : 0 < m₁) (hm₂ :
   rw [eq_div_iff (by positivity)]
   linarith
 
-example := klada_in_utez 3 2 10 0 4 12 8 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := klada_in_utez 3 2 10 (1 / 3) 2 16 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
 /-- Uteži na lahki vrvi čez lahek škripec brez trenja: m₁ pada, m₂ se dviga z istim pospeškom; sila v vrvi je F.
@@ -414,6 +424,9 @@ theorem zaporedni_vzmeti (F k k₁ k₂ x x₁ x₂ : ℝ) (hF : 0 < F) (hk : 0 
 example := zaporedni_vzmeti 60 20 30 60 3 2 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
+example := zaporedni_vzmeti 60 15 30 30 4 2 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
 /-- Vzporedno: raztezek je isti, sili se seštejeta. Za enaki vzmeti je 2k.
 obrazec: »k = k_1 + k_2«
 obrazec: »k_{eff} = 2k« -/
@@ -423,6 +436,9 @@ theorem vzporedni_vzmeti (F k k₁ k₂ x F₁ F₂ : ℝ) (hx : 0 < x) (h₁ : 
   exact ⟨this, fun e => by rw [this, ← e]; ring⟩
 
 example := vzporedni_vzmeti 26 260 170 90 0.1 17 9 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
+
+example := vzporedni_vzmeti 36 360 180 180 0.1 18 18 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
 /-- Vzmet s koeficientom k razrežemo na n enakih delov: v celi vzmeti so deli vezani zaporedno, raztezek celote je vsota
@@ -537,16 +553,17 @@ theorem visina_nihala (l α y h : ℝ) (hy : y = l * Real.cos α) (hh : h = l - 
 
 example := visina_nihala 2 (Real.pi / 2) 0 2 (by rw [Real.cos_pi_div_two]; norm_num) (by norm_num)
 
-/-- Delo trenja je sila k_tr·m·g·cos α na poti L; za toliko je kinetična energija manjša od začetne potencialne.
+/-- Klanec dolžine L pod kotom α ima višino h = L·sin α. Delo trenja je sila k_tr·m·g·cos α na poti L; za toliko je
+kinetična energija manjša od začetne potencialne.
 obrazec: »A_{tr} = k_{tr}\, m g \cos\alpha \cdot L«
 obrazec: »\dfrac{m v^2}{2} = m g h - A_{tr}« -/
-theorem drsenje_z_izgubo (m g h k α L v N Ftr A : ℝ) (hN : N = m * g * Real.cos α) (ht : Ftr = k * N)
-    (hA : A = Ftr * L) (hE : m * g * h = m * v ^ 2 / 2 + A) :
-    A = k * (m * g) * Real.cos α * L ∧ m * v ^ 2 / 2 = m * g * h - A := by
-  refine ⟨by rw [hA, ht, hN]; ring, by linarith⟩
+theorem drsenje_z_izgubo (m g h k α L v N Ftr A : ℝ) (hh : h = L * Real.sin α) (hN : N = m * g * Real.cos α)
+    (ht : Ftr = k * N) (hA : A = Ftr * L) (hE : m * g * h = m * v ^ 2 / 2 + A) :
+    A = k * (m * g) * Real.cos α * L ∧ m * v ^ 2 / 2 = m * g * h - A ∧ h = L * Real.sin α := by
+  exact ⟨by rw [hA, ht, hN]; ring, by linarith, hh⟩
 
-example := drsenje_z_izgubo 2 10 5 0.25 0 5 (√75) 20 5 25 (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num)
+example := drsenje_z_izgubo 2 10 3 0.5 (Real.arcsin (3 / 5)) 5 (√20) 16 8 40 (by rw [kot_s]; norm_num)
+  (by rw [kot_c]; norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Prožnostna energija vzmeti (`energija_vzmeti`) se v celoti spremeni v kinetično.
 obrazec: »\dfrac{k x^2}{2} = \dfrac{m v^2}{2}«
@@ -758,8 +775,9 @@ theorem trk_enakih_krogel (m : ℝ) (hm : 0 < m) (v₁ w₁ w₂ : EuclideanSpac
     v₁ = w₁ + w₂ ∧ ‖v₁‖ ^ 2 = ‖w₁‖ ^ 2 + ‖w₂‖ ^ 2 := by
   refine ⟨smul_right_injective _ hm.ne' (by simpa [smul_add] using hG), mul_left_cancel₀ hm.ne' (by linarith)⟩
 
-example := trk_enakih_krogel 1 (by norm_num) (EuclideanSpace.single 0 3) (EuclideanSpace.single 0 3) 0
-  (by simp) (by simp)
+example := trk_enakih_krogel 1 (by norm_num) (EuclideanSpace.single 0 3 + EuclideanSpace.single 1 4)
+  (EuclideanSpace.single 0 3) (EuclideanSpace.single 1 4) (by simp)
+  (by simp only [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]; simp; norm_num)
 
 /-- Sprememba gibalne količine kot vektor in sunek sile (drugi Newtonov zakon s hitrostjo pred stikom in po njem).
 obrazec: »\Delta\vec p = m\,\vec v' - m\,\vec v«
@@ -809,7 +827,8 @@ theorem pravokotni_trk (mA mB vA vB v α pA pB p : ℝ) (hmA : 0 < mA) (hmB : 0 
   · rw [hx, hy, Real.tan_eq_sin_div_cos]
     field_simp
 
-example := pravokotni_trk 1 1 2 0 1 0 2 0 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := pravokotni_trk 1 1 4 3 2.5 (Real.arcsin (3 / 5)) 4 3 5 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by rw [kot_c]; norm_num)
+  (by rw [kot_s]; norm_num)
 
 end Evklid.Generatorji.FizSile

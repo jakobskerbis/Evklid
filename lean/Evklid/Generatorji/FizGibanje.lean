@@ -160,8 +160,6 @@ ter za razliko dveh razdalj ob razliki časov Δt.
 obrazec: »t = \dfrac{s}{c}«
 obrazec: »s = c\,t«
 obrazec: »s = c \cdot t«
-obrazec: »s = c\,t«
-obrazec: »s = c \cdot t«
 obrazec: »t = \dfrac{d}{c}«
 obrazec: »t = \dfrac{d}{v}«
 obrazec: »x = v_0 t«
