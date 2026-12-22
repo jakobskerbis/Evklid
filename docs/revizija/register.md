@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-268
+**Naslednji prosti ID:** AUDIT-269
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -275,6 +275,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-265 | P2 | Delovni list in kviz v živo, rešitve | `formatNumber` v `server/vsebina/gradiva.js:187` zaokroži s `toFixed`, Vadnica pa z `roundHalfUp`: 19,95 → 19,9 namesto 20,0; 0,3675 → 0,367 namesto 0,368. Natisnjeno rešitev Vadnica zavrne kot napačno zaokroženo. Meritev na `f36d0046`: 52 od 11.157 številskih nalog s predpisanimi decimalkami (MAT 20, FIZ 25, KEM 7; manjše je boljše, cilj 0), vseh 52 Vadnica zavrne. Isti zapis uporablja `server/igre/kviz.js`. | V IZVEDBI | `f36d0046` | pregled PR #1598, 22. 12. 2026; lastnik nit »Odpravi matematične napake in uskladi jedro« | #1600 (veja `claude/project-thread-lw8wu3-gradiva`, b15e0942) |
 | AUDIT-266 | P2 | Vadnica, kot med vektorjema (fakulteta) | Pri nasprotnih vektorjih je argument `acos` zaradi zaokroževanja pod −1, zato je pravilen odgovor `NaN`: rešitev pokaže »NaN°«, pravilnih 180° pa dobi sodbo napačno. `server/practice/generators/uni.js:235` (`uni-vektorji`, raven 2), npr. `UNI-ULFKKT-MAT/vektorji`, seme 11922265. Meritev na `f36d0046`: 97 od 60.000 nalog (manjše je boljše, cilj 0). | V IZVEDBI | `f36d0046` | pregled PR #1600, 22. 12. 2026; lastnik nit »Odpravi matematične napake in uskladi jedro« | #1606 (veja `claude/project-thread-lw8wu3-generatorji`, 38f62f0b) |
 | AUDIT-267 | P2 | Vadnica, popust (odstotni račun) | Koraki rešitve odštejejo že zaokrožen popust, odgovor pa se računa iz natančnega: rešitev pokaže 75,72 €, Vadnica pa 75,72 € zavrne kot napačno zaokroženo, ker pričakuje 75,73 €. `server/practice/generators/mat.js` (`odstotki`, veja `popust`), `MAT-OS-7/odstotni-racun`, raven 2, seme 10. Meritev na `f36d0046`: 1.702 od 16.714 nalog s popustom, približno 10 % (manjše je boljše, cilj 0). | V IZVEDBI | `f36d0046` | pregled PR #1600, 22. 12. 2026; lastnik nit »Odpravi matematične napake in uskladi jedro« | #1606 (veja `claude/project-thread-lw8wu3-generatorji`, 38f62f0b) |
+| AUDIT-268 | P3 | Plačila, okno meje AI (ostanki AUDIT-257) | Po preklopu mesečno → letno pri sidru 29.–31. se staro okno konča dan prej (30. 10. namesto 31. 10.) in odpre novo mejo; letna naročnina z 29. 2. po obnovitvi zdrsne na 28.; `aiPeriodEnd` ne upošteva dneva sidra. Simulacija 270 naročnin na `a26de6f3`: pri 73 konec okna ni začetek naslednjega (manjše je boljše, cilj 0). Omejitev, ki ostane: prvo obdobje iz trgovine Apple/Google brez zapisa plačila. | V IZVEDBI | `a26de6f3` | nit »Primerjaj Sonnet 5.6 na popravku kode«, 22. 12. 2026; revizijska nit ponovila | #1609 (veja `claude/project-thread-onj59l-audit-268`) |
 
 ## Zgodovina statusov
 
@@ -515,3 +516,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 22. 12. 2026: AUDIT-263 V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (j kartica »Združi« 10.04 UTC; dva neodvisna pregleda in ponovni pregled popravkov, CI 21/21; squash #1597 `f8214192`; objava po nočnem urniku). AUDIT-246 in AUDIT-247 V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (nit pilota, #1571 `ae3e4790`, CI 21/21 na `baa029f1`).
 - 22. 12. 2026: AUDIT-265 ČAKA NA MOJO ODOBRITEV → V IZVEDBI (j odobril #1600, po sporočilu niti »Odpravi matematične napake in uskladi jedro«). AUDIT-266 in AUDIT-267 POTRJENO → V IZVEDBI (PR #1606, neodvisni pregled v redu; 267: j kartica 10.10 UTC, zaokroži se samo končna cena; združitev samo na j kartico).
 - 22. 12. 2026: AUDIT-264 ČAKA NA MOJO ODOBRITEV → PRIPRAVLJENO ZA PONOVNI PREGLED (seja kalkulatorja, j kartica »Združi, ko je CI zelen in main prost«; squash #1602 `a26de6f3`; objava po nočnem urniku).
+- 22. 12. 2026: AUDIT-268 NOVO → V IZVEDBI (P3, ostanki AUDIT-257; PR #1609; j 11.04 UTC: izboljšave v kodi sme Claude sam odobriti in združiti; dva neodvisna pregleda). Glava »Naslednji prosti ID« 268 → 269.
