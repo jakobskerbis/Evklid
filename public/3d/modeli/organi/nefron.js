@@ -111,7 +111,7 @@ export function zgradi(THREE, ctx = {}) {
   // Cev s steno. Vsak obroč: r (zunaj), ri (znotraj; 0 = brez notranjosti), h (polovični kot okna; 0 = zaprto).
   // barve: zun(o, a), rob(o, q), not(o, a) → Color; konca: prerezana (kolobar) ali zaobljena.
   const _c = new THREE.Color();
-  function cevka(z, ob, { nO = 20, nI = 12, zun, rob, not, celica = 18, dz = null, konca = ["", ""] }) {
+  function cevka(z, ob, { nO = 20, nI = 12, zun, rob, not, celica = 18, dz = null, dno = false, konca = ["", ""] }) {
     const votla = ob.some((o) => o.ri > 0), nKap = nO > 7 ? 3 : 1; // kapica tanke žilice je le stožec
     const obs = Math.max(1, Math.round((TAU * ob.reduce((m, o) => Math.max(m, o.r), 0)) / (celica * 4)));
     const dodaj = (o, a, r, c, u, v) => {
@@ -135,9 +135,10 @@ export function zgradi(THREE, ctx = {}) {
     const kot = (o, q) => o.h + (TAU - 2 * o.h) * q;
     const s0 = trak(nO, (o, q) => { const a = kot(o, q); dodaj(o, a, o.r + (dz ? dz(o, a) : 0), zun(o, a), o.l / (celica * 4), (a / TAU) * obs); }, false);
     ob.forEach((o, i) => { if (!o.h) z.sivi.push([s0 + i * (nO + 1), s0 + i * (nO + 1) + nO]); });
-    const odprto = (a, b) => a.h > 0 || b.h > 0;
+    // notranja stena sega pet obročev čez konec okna, da se skozi konico okna ne vidi ozadje
+    const odprto = (a, b) => a.h > 0 || b.h > 0, ok = ob.map((x, i) => ob.slice(Math.max(0, i - 5), i + 6).some((y) => y.h > 0)), blizuOkna = (a, b) => ok[ob.indexOf(a)] && ok[ob.indexOf(b)];
     if (votla) {
-      trak(nI, (o, q) => { const a = kot(o, q); dodaj(o, a, o.ri, not(o, a), o.l / (celica * 2.4), (a / TAU) * obs); }, true, odprto);
+      trak(nI, (o, q) => { const a = kot(o, q); dodaj(o, a, o.ri, not(o, a), o.l / (celica * 2.4), (a / TAU) * obs); }, true, dno ? blizuOkna : odprto);
       for (const str of [0, 1]) trak(3, (o, q) => dodaj(o, str ? TAU - o.h : o.h, lerp(o.ri, o.r, q), rob(o, q), 0.5, 0.5), !!str, odprto);
     }
     konca.forEach((vrsta, k) => {
@@ -169,9 +170,11 @@ export function zgradi(THREE, ctx = {}) {
   }
   const krivulja = (t) => new THREE.CatmullRomCurve3(t.map((p) => (Array.isArray(p) ? V(...p) : p)), false, "centripetal");
   // Tanka polna žilica (kapilara) z barvnim prelivom.
+  const osi = []; // osi vseh kapilar (za preizkus, da nobena ne seka cevke)
   function zilica(z, t, r, c0, c1, { korak = hi ? 11 : 16, n = hi ? 6 : 4, konca = ["zaobli", "zaobli"] } = {}) {
     const ob = obroci(krivulja(t), korak, 0, n > 3 ? 5 : 3), rf = typeof r === "function" ? r : () => r;
     for (const x of ob) { x.r = rf(x.t); x.ri = 0; x.h = 0; }
+    osi.push(ob);
     cevka(z, ob, { nO: n, zun: (x) => _c.copy(c0).lerp(c1, x.t).clone(), konca });
   }
   const primerki = (g, m, sez, barve = null) => {
@@ -299,7 +302,7 @@ export function zgradi(THREE, ctx = {}) {
   const mreze = {}, cevi = {}; // cevi[id] = obroči (za tok, kapilare in senčenje)
   const jedra = [], scetka = [];
   const kor = hi ? 8.5 : 14;
-  function naredi(id, ob, r, ri, okna, H, stil, { nO = hi ? 16 : 10, nI = hi ? 8 : 5, konca, dod } = {}) {
+  function naredi(id, ob, r, ri, okna, H, stil, { nO = hi ? 16 : 10, nI = hi ? 8 : 5, konca, dod, dno } = {}) {
     for (const x of ob) {
       x.r = typeof r === "function" ? r(x) : r;
       x.ri = typeof ri === "function" ? ri(x) : ri * x.r;
@@ -307,7 +310,7 @@ export function zgradi(THREE, ctx = {}) {
     }
     cevi[id] = ob;
     const z = zbirka();
-    cevka(z, ob, { nO, nI, ...stil, konca });
+    cevka(z, ob, { nO, nI, ...stil, konca, dno });
     dod?.(z);
     // jedra na prerezani steni (v vsaki celici eno, na obeh robovih okna)
     const cel = stil.celica, du = ob[1].l - ob[0].l;
@@ -346,7 +349,7 @@ export function zgradi(THREE, ctx = {}) {
   {
     const ob = obroci(kPct, kor), L = ob[ob.length - 1].l;
     const okna = vidni(ob, RP, ozadje, 4, 330).filter(([a]) => a > 40);
-    naredi("pct", ob, (x) => lerp(RP, 14, smoothstep(x.l, L - 48, L)), 0.6, okna, 0.98, BARVE.pct, { konca: ["zaobli", "zaobli"] });
+    naredi("pct", ob, (x) => lerp(RP, 14, smoothstep(x.l, L - 48, L)), 0.6, okna, 0.98, BARVE.pct, { konca: ["zaobli", "zaobli"], dno: true });
     // ščetkasti rob: mikrovili na notranjem robu prerezane stene in na dnu svetline
     seme = 71;
     for (const x of ob) {
@@ -536,7 +539,17 @@ export function zgradi(THREE, ctx = {}) {
     // odvodna arteriola: deblo za klobčičem vodi do vasa recta, veje iz njega napajajo oba konca kapilar ob proksimalnem tubulu
     const VR0 = V(-196, 318, -96), deblo = krivulja([konec, [-90, 760, -178], [-120, 560, -196], [-170, 390, -150], VR0]), debloT = deblo.getSpacedPoints(40);
     zilica(kapZ, debloT, (s) => 7.5 - 1.5 * s, rdeca, rdeca, { korak: 17 });
-    const veja = (q, c, dv, ba, r0 = 6) => zilica(kapZ, [q, q.clone().lerp(c, 0.5).add(dv), c], (s) => r0 - (r0 - 3.4) * s, ba, ba);
+// žilica se izogne cevkam: vsako točko, ki bi bila v steni ali svetlini, porinemo na površje
+    const vsi = [cevi.pct, cevi.dct, cevi.tanki, cevi.debeli].flat(), dO = new THREE.Vector3();
+    const obidi = (t, R, gl = 0.3) => {
+      for (let it = 0; it < 40; it++) for (let i = 1; i < t.length - 1; i++) {
+        const p = t[i];
+        p.lerp(dO.copy(t[i - 1]).add(t[i + 1]).multiplyScalar(0.5), gl);
+        for (const x of vsi) { const m = x.r + R + 1, d = p.distanceTo(x.P); if (d < m && d > 0) p.addScaledVector(dO.copy(p).sub(x.P), (m - d) / d); }
+      }
+      return t;
+    };
+    const veja = (q, c, dv, ba, r0 = 6) => zilica(kapZ, obidi(krivulja([q, q.clone().lerp(c, 0.5).add(dv), c]).getSpacedPoints(16), 4.5), (s) => r0 - (r0 - 3.4) * s, ba, ba, { korak: hi ? 11 : 16 });
     // venula zbere kri na sredini proksimalnih in na koncu distalnih kapilar in jo odda veni
     const zb = V(300, 868, -128), zbP = V(-62, 838, -158);
     zilica(kapZ, [VI.getPointAt(0.82), V(500, 850, -120), zb, V(80, 872, -150), zbP], (s) => 13 - 7 * s, modra, modra, { n: hi ? 10 : 6 });
@@ -560,7 +573,7 @@ export function zgradi(THREE, ctx = {}) {
       for (let k = 0; k <= 6; k++) { const f = Math.PI * (k / 6); t.push(V(lerp(x1(g), x2(g), (1 - Math.cos(f)) / 2), g + 26 - Math.sin(f) * 44, dz)); }
       for (let y = g + 60; y < 220; y += 90) t.push(V(x2(y) + Math.sin(y * 0.03 + dx) * 5, y, dz + Math.cos(y * 0.03) * 5));
       t.push(V(60, 300, -104));
-      zilica(kapZ, t, 4.4, rdeca, modra, { korak: hi ? 17 : 28, n: hi ? 6 : 4 });
+      zilica(kapZ, obidi(krivulja(t).getSpacedPoints(70), 4.4, 0.02), 4.4, rdeca, modra, { korak: hi ? 17 : 28, n: hi ? 6 : 4 });
       vr.push([x1, x2, dz, g]);
     }
     for (let i = 0; i < 2; i++) for (let y = 150; y > -260; y -= 105) for (const s of [0, 1]) {
@@ -571,6 +584,7 @@ export function zgradi(THREE, ctx = {}) {
     zilica(kapZ, [V(60, 300, -104), V(200, 330, -120), V(420, 372, -104), VI.getPointAt(0.1)], (s) => 7 + 5 * s, modra, modra, { n: hi ? 10 : 6 });
   }
   const kap = objekt(vGeo(kapZ), M.kap);
+  group.userData.preizkus = { cevi, osi }; // središčnice za test/3d/3d-natancnost.test.js
 
   const jedraM = primerki(jedroG, M.jedro, jedra.filter((x) => !x.md)), makula = primerki(jedroG, mat(0x4a2f86, { roughness: 0.45 }), jedra.filter((x) => x.md));
   const vili = primerki(new THREE.ConeGeometry(0.75, 5.2, 4, 1, true), M.scetka, scetka);

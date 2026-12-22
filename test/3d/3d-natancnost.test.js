@@ -105,17 +105,11 @@ test("3D mitoza in mejoza: meja trikotnikov velja pri vsaki legi drsnika", { ski
   }
 });
 
-test("3D nefron: podociti in macula densa sta svoja izbirna dela, zviti cevki se ne prekrivata", { skip }, async () => {
-  const { THREE, r } = await zgradi("organi/nefron");
+test("3D nefron: podociti in macula densa sta svoja izbirna dela", { skip }, async () => {
+  const { r } = await zgradi("organi/nefron");
   const id = r.deli.map((d) => d.id);
   for (const x of ["podociti", "makula", "dovodna", "odvodna", "pct", "dct"]) assert.ok(id.includes(x) && mreza(r, x)?.geometry.attributes.position.count > 0, x);
   assert.equal(new Set(id).size, id.length);
-  // nobeno oglišče distalnega tubula ne leži na steni proksimalnega ali za njo (prekrivanje bi dalo zelo bližnja oglišča povsod)
-  const toc = (x) => { const p = mreza(r, x).geometry.attributes.position, o = []; for (let i = 0; i < p.count; i += 5) o.push(new THREE.Vector3().fromBufferAttribute(p, i)); return o; };
-  const A = toc("pct"), B = toc("dct");
-  let bl = 0;
-  for (const a of A) if (B.some((b) => a.distanceToSquared(b) < 0.004 ** 2)) bl++;
-  assert.equal(bl, 0, `${bl} stikov med zvitima tubuloma`);
   r.dispose();
 });
 
@@ -132,4 +126,23 @@ test("3D nefron: kri teče po arteriji navzven, po veni nazaj proti sredici", { 
     assert.ok(d.length > 10 && d.filter(([, dy]) => Math.sign(dy) === smer).length > 0.8 * d.length, `žila ${i}: napačna smer toka`);
   }
   r.dispose();
+});
+
+test("3D nefron: cevke se ne prekrivajo, kapilare tečejo po njihovem površju", { skip }, async () => {
+  for (const kakovost of ["visoka", "nizka"]) {
+    const { r } = await zgradi("organi/nefron", {}, kakovost), { cevi, osi } = r.group.userData.preizkus;
+    const vse = Object.entries(cevi).flatMap(([ime, ob]) => ob.map((x) => ({ ime, x })));
+    for (const { ime, x } of vse) for (const b of vse) {
+      if (ime === b.ime ? b.x.l - x.l < 4 * x.r : !(["pct", "dct"].includes(ime) && ["pct", "dct"].includes(b.ime))) continue;
+      const d = x.P.distanceTo(b.x.P) - x.r - b.x.r;
+      assert.ok(d > -1, `${kakovost}: ${ime} pri ${Math.round(x.l)} in ${b.ime} pri ${Math.round(b.x.l)} se prekrivata za ${(-d).toFixed(1)} µm`);
+    }
+    let naj = 0, kje = "";
+    for (const ob of osi) for (const y of ob) for (const { ime, x } of vse) {
+      const g = x.r - y.P.distanceTo(x.P);
+      if (g > naj) { naj = g; kje = `${ime} pri ${Math.round(x.l)}`; }
+    }
+    assert.ok(naj < 4, `${kakovost}: kapilara gre ${naj.toFixed(1)} µm globoko skozi ${kje}`);
+    r.dispose();
+  }
 });
