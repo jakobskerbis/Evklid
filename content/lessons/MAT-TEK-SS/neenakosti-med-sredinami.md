@@ -43,7 +43,7 @@ Vse štiri ležijo med $2$ in $8$. Vrstni red od leve je $H$, $G$, $A$, $K$.
 | $1$ in $9$ | $1{,}8$ | $3$ | $5$ |
 | $4$ in $4$ | $4$ | $4$ | $4$ |
 
-V vsaki vrstici velja $H \le G \le A$. Bolj ko sta števili narazen, večje so razlike. Pri enakih številih se vse sredine zlijejo v eno.
+V vsaki vrstici velja $H \le G \le A$. Pri enaki vsoti je razlika $A - G$ tem večja, čim bolj sta števili narazen. Pri enakih številih se vse sredine zlijejo v eno.
 
 :::premisli
 Para $2$ in $8$ ter $1$ in $9$ imata enako aritmetično sredino $5$, geometrijsko pa $4$ in $3$. Kateri par števil z vsoto $10$ ima največjo geometrijsko sredino in kolikšna je?

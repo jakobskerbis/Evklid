@@ -367,7 +367,7 @@ V simulaciji »Značilne točke trikotnika« spreminjaj obliko trikotnika in pri
 
 ## Drugače: Bolj natančno
 
-**Zakaj se simetrale stranic sekajo v eni točki?** Točke simetrale daljice $AB$ so natanko tiste, ki so enako oddaljene od $A$ in $B$. Presečišče simetral stranic $AB$ in $BC$ je zato točka $O$ z $|OA| = |OB|$ in $|OB| = |OC|$, torej tudi $|OA| = |OC|$. Točka $O$ leži zato tudi na simetrali stranice $AC$. Enako dokažemo za simetrale kotov, kjer so točke simetrale kota natanko tiste, ki so enako oddaljene od obeh krakov.
+**Zakaj se simetrale stranic sekajo v eni točki?** Točke simetrale daljice $AB$ so natanko tiste, ki so enako oddaljene od $A$ in $B$. Presečišče simetral stranic $AB$ in $BC$ je zato točka $O$ z $|OA| = |OB|$ in $|OB| = |OC|$, torej tudi $|OA| = |OC|$. Točka $O$ leži zato tudi na simetrali stranice $AC$. Enako dokažemo za simetrale kotov, kjer so točke simetrale natanko tiste točke kota, ki so enako oddaljene od obeh krakov.
 
 ## Preveri se
 

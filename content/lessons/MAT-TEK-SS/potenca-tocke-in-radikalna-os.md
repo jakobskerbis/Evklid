@@ -62,7 +62,7 @@ rečemo **potenca točke** $P$ glede na krožnico. Zunaj krožnice je pozitivna 
 
 V simulaciji spodaj »Potenca točke na krožnico« povleci $P$ v notranjost krožnice in vrti obe premici. Opazuj: produkta sta ves čas enaka, potenca pa zamenja predznak, ko $P$ prečka krožnico.
 
-**Obrat izreka.** Na tekmovanjih je najbolj uporaben obrat. Premici $AB$ in $CD$ naj se sekata v $P$, ki leži bodisi zunaj obeh daljic $AB$ in $CD$ bodisi znotraj obeh. Če je $PA \cdot PB = PC \cdot PD$, točke $A$, $B$, $C$, $D$ ležijo na isti krožnici. Podobno: če je $PT^2 = PA \cdot PB$, se krožnica skozi $A$, $B$ in $T$ dotika premice $PT$.
+**Obrat izreka.** Na tekmovanjih je najbolj uporaben obrat. Premici $AB$ in $CD$ naj se sekata v $P$, ki leži bodisi zunaj obeh daljic $AB$ in $CD$ bodisi znotraj obeh. Če je $PA \cdot PB = PC \cdot PD$, točke $A$, $B$, $C$, $D$ ležijo na isti krožnici. Podobno: če $P$ leži na premici $AB$ zunaj daljice $AB$ in je $PT^2 = PA \cdot PB$, se krožnica skozi $A$, $B$ in $T$ dotika premice $PT$.
 
 **Radikalna os.** Imejmo dve krožnici s središčema $O_1$, $O_2$ in polmeroma $r_1$, $r_2$. Katere točke imajo enako potenco na obe? Če se krožnici sekata v $A$ in $B$, sta to gotovo $A$ in $B$, saj imata na obe potenco $0$. Tudi vsaka točka $M$ na premici $AB$ zunaj daljice ustreza: na obe krožnici ima potenco $MA \cdot MB$.
 
@@ -177,9 +177,9 @@ Iz $7 + 3y = 10$ sledi $y = 1$, središče je $(7; 1)$. Potenca na $k_1$ je $49 
 - Potenca točke $P$ na krožnico s središčem $O$ in polmerom $r$: $p(P) = OP^2 - r^2$.
 - Za vsako premico skozi $P$, ki seka krožnico v $A$ in $B$, je $PA \cdot PB = |p(P)|$; za tangento iz zunanje točke $PT^2 = p(P)$.
 - Zunaj je potenca pozitivna, na krožnici $0$, znotraj negativna.
-- Obrat: iz $PA \cdot PB = PC \cdot PD$ sledi, da $A$, $B$, $C$, $D$ ležijo na krožnici.
+- Obrat: če se premici $AB$ in $CD$ sekata v $P$ (zunaj obeh daljic ali znotraj obeh), iz $PA \cdot PB = PC \cdot PD$ sledi, da $A$, $B$, $C$, $D$ ležijo na krožnici.
 - Radikalna os dveh krožnic so točke z enako potenco na obe; je premica, pravokotna na zveznico središč, pri sekajočih se krožnicah skozi presečišči.
-- Radikalne osi treh krožnic se sekajo v radikalnem središču; iz njega so tangente na vse tri enako dolge.
+- Radikalne osi treh krožnic (središča niso na isti premici) se sekajo v radikalnem središču. Če leži zunaj krožnic, so iz njega tangente na vse tri enako dolge.
 
 ## Drugače: Z analogijo
 

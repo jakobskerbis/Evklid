@@ -69,13 +69,13 @@ Formula bi dala $\lfloor 12/6 \rfloor = 2$, pravi odgovor pa je $5$. Faktorja $2
 | $3$ | $63$ | $1$ | $2$ |
 | $9$ | $262\,143$ | $2$ | $3$ |
 
-Zadnji stolpec je vedno za $1$ večji od tretjega, $1$ pa je ravno $v_3(4 - 1)$. Splošno pravilo je **lema o dvigu eksponenta** (angl. *lifting the exponent*, LTE). Naj bo $p$ **liho** praštevilo, $p \mid a - b$, $p \nmid a$ in $p \nmid b$. Potem za vsak naravni $n$ velja
+Zadnji stolpec je vedno za $1$ večji od tretjega, $1$ pa je ravno $v_3(4 - 1)$. Splošno pravilo je **lema o dvigu eksponenta** (angl. *lifting the exponent*, LTE). Naj bo $p$ **liho** praštevilo, $a \ne b$, $p \mid a - b$, $p \nmid a$ in $p \nmid b$. Potem za vsak naravni $n$ velja
 
 $$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$$
 
 Zakaj? Razcepimo $a^n - b^n = (a - b)(a^{n-1} + a^{n-2}b + \dots + b^{n-1})$. Ker je $a \equiv b \pmod p$, je drugi oklepaj kongruenten $n a^{n-1}$ po modulu $p$. Če $p \nmid n$, ne prinese nobenega $p$. Pri $n = p$ prinese natanko enega; to pokaže račun po modulu $p^2$, kjer potrebujemo, da je $p$ lih. Iz teh dveh korakov sestaviš formulo za vsak $n$.
 
-Pri $p = 2$ je drugače. Za liha $a$, $b$ in sod $n$ velja
+Pri $p = 2$ je drugače. Za liha $a$, $b$ (kjer $a \ne \pm b$) in sod $n$ velja
 
 $$v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$$
 
@@ -130,7 +130,7 @@ Za katero najmanjše naravno število $n$ je $7^n - 1$ deljivo s $3^5 = 243$?
 **Iščemo:** najmanjši $n$
 
 :::formula
-$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$, če je $p$ liho, $p \mid a - b$ in $p \nmid ab$
+$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$, če je $p$ liho, $a \ne b$, $p \mid a - b$ in $p \nmid ab$
 :::
 
 **Rešitev:**
@@ -178,7 +178,7 @@ $v_2(3^{64} - 1) = 1 + 2 + 6 - 1 = 8$. Število je deljivo z $2^8 = 256$, s $102
 - Ničle na koncu desetiškega zapisa: $\min(v_2, v_5)$; pri $n!$ kar $v_5(n!)$. Dvojiške ničle: $v_2$.
 - Legendrova formula (samo za praštevilo $p$): $v_p(n!) = \lfloor n/p \rfloor + \lfloor n/p^2 \rfloor + \dots$
 - Sestavljeno osnovo razcepi; največji $k$ določi najstrožji pogoj.
-- LTE za liho $p$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.
+- LTE za liho $p$, $a \ne b$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.
 
 ## Drugače: Na sliki
 

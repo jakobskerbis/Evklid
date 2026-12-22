@@ -170,7 +170,7 @@ $0^2 = 0$, $1^2 = 1$, $2^2 = 4$, $3^2 = 9 \equiv 4$, $4^2 = 16 \equiv 1$. Kvadra
 
 - $a \equiv b \pmod{m}$ pomeni $m \mid a - b$, torej enak ostanek pri deljenju z $m$; ostanek je vedno med $0$ in $m - 1$.
 - Kongruence po istem modulu seštevamo, odštevamo, množimo in potenciramo. Deliti s $k$ smemo le, če je $D(k, m) = 1$; sicer se modul zmanjša na $\frac{m}{D(k, m)}$.
-- Ostanki potenc so periodični. Če je $a^p \equiv 1$, eksponent delimo s $p$; ostanku $0$ ustreza $a^p$.
+- Ostanki potenc se od nekod naprej ponavljajo; pri $D(a, m) = 1$ že od začetka. Če je $a^p \equiv 1$, eksponent delimo s $p$; ostanku $0$ ustreza $a^p$.
 - Kvadratni ostanki: po modulu $3$ in $4$ le $0, 1$; po modulu $8$ le $0, 1, 4$; kvadrat se ne konča z $2, 3, 7, 8$.
 - Enačba nima celih rešitev, če po nekem modulu strani nimata skupnega ostanka.
 

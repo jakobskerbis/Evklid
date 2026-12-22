@@ -119,12 +119,12 @@ Reši kriptogram $\overline{\mathrm{LE}} + \overline{\mathrm{EL}} = \overline{\m
 **Iščemo:** števke $\mathrm{L}$, $\mathrm{E}$, $\mathrm{D}$
 
 :::formula
-$\overline{xy} = 10x + y$, $\overline{xyz} = 100x + 10y + z$; vsota dveh dvomestnih števil je največ $99 + 98$.
+$\overline{xy} = 10x + y$, $\overline{xyz} = 100x + 10y + z$; vsota dveh različnih dvomestnih števil je največ $99 + 98$.
 :::
 
 **Rešitev:**
 
-1. Vsota dveh dvomestnih števil je največ $99 + 98 = 197$. Trimestna vsota se zato začne z $1$: $\mathrm{D} = 1$.
+1. Ker je $\mathrm{L} \neq \mathrm{E}$, sta seštevanca različna. Vsota dveh različnih dvomestnih števil je največ $99 + 98 = 197$. Trimestna vsota se zato začne z $1$: $\mathrm{D} = 1$.
 2. Leva stran z mestnimi vrednostmi: $(10\mathrm{L} + \mathrm{E}) + (10\mathrm{E} + \mathrm{L}) = 11\mathrm{L} + 11\mathrm{E}$.
 3. Desna stran: $\overline{1\mathrm{L}1} = 100 + 10\mathrm{L} + 1 = 101 + 10\mathrm{L}$.
 4. Izenačimo obe strani in odštejemo $10\mathrm{L}$. Ostane: vsota $\mathrm{L} + 11\mathrm{E}$ mora biti $101$.

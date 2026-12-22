@@ -194,7 +194,7 @@ Povezav do $E$ in $F$ ter vseh drugih sploh ne potrebujemo. To je tipično za te
 
 ## Drugače: Bolj natančno
 
-**Splošna ocena.** Za Ramseyjeva števila velja $R(2, t) = t$ in rekurzivna ocena
+**Splošna ocena.** Za Ramseyjeva števila velja $R(1, t) = 1$, $R(2, t) = t$ in za $s, t \ge 2$ rekurzivna ocena
 
 $$R(s, t) \le R(s - 1, t) + R(s, t - 1)$$
 
