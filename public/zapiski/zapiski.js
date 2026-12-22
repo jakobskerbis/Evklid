@@ -372,7 +372,9 @@ function renderResult() {
         const nov = fb.nextElementSibling;
         nov.addEventListener("click", () => novKviz(true));
         // Fokus pokaže gumb, tudi če je pod robom zaslona; učenca, ki je medtem že pri drugem vprašanju, ne prestavi.
-        if (document.activeElement === document.body || li.contains(document.activeElement)) nov.focus();
+        const { top, bottom } = li.getBoundingClientRect();
+        const tukaj = document.activeElement === document.body || li.contains(document.activeElement);
+        if (tukaj && bottom > 0 && top < innerHeight) nov.focus();
         return;
       }
       delete li.dataset.done;

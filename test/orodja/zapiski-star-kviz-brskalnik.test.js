@@ -80,6 +80,20 @@ test("AUDIT-269: zastarelo vprašanje ostane zaklenjeno in ponudi nov kviz; omre
       return { fokus: document.activeElement === x, vZaslonu: top >= 0 && bottom <= innerHeight, opis: document.getElementById(x.getAttribute("aria-describedby"))?.textContent };
     });
     assert.deepEqual(viden, { fokus: true, vZaslonu: true, opis: zapSl["zap.errOldQuiz"] });
+    // Peto vprašanje: učenec se med počasnim odgovorom pomakne naprej, zaslon ostane, kjer je.
+    const peto = p.locator(".zap-q").nth(4);
+    zadrziOddajo = new Promise((ok) => (spusti = ok));
+    await peto.locator(".zap-opt").first().click();
+    const vrh = () => p.locator(".zap-cards").evaluate((x) => x.getBoundingClientRect().top);
+    await p.locator(".zap-cards").evaluate((x) => x.scrollIntoView({ block: "center", behavior: "instant" }));
+    const prej = await vrh();
+    assert.ok(await peto.evaluate((x) => x.getBoundingClientRect().bottom < 0), "peto vprašanje ni več na zaslonu");
+    spusti();
+    zadrziOddajo = null;
+    await peto.locator(".zap-nov-kviz").waitFor();
+    const premik = (await vrh()) - prej; // višina obvestila in gumba, če brskalnik nima sidranja drsenja
+    assert.ok(Math.abs(premik) < 200, `zaslon ne skoči nazaj k petemu vprašanju (${premik})`);
+    assert.equal(await peto.evaluate((x) => x.contains(document.activeElement)), false);
     oddaje.length = 1;
     assert.equal(await li.locator(".zap-opt:not([disabled])").count(), 0, "možnosti ostanejo zaklenjene");
     assert.equal(await p.locator(".zap-right, .zap-bad").count(), 0, "brez sodbe");
