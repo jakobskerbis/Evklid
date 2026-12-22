@@ -172,3 +172,7 @@ import Evklid.Generatorji.KemDruge
 import Evklid.Generatorji.FizGibanje
 import Evklid.Generatorji.FizSile
 import Evklid.Generatorji.FizVrtenje
+import Evklid.Generatorji.FizElektrika
+import Evklid.Generatorji.FizToplota
+import Evklid.Generatorji.FizValovanje
+import Evklid.Generatorji.FizJedro
