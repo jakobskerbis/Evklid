@@ -61,7 +61,8 @@ example := radialni_pospesek 1 1 1 1 (fun t => 1 * Real.cos (1 * t)) (fun t => 1
   (by norm_num) (fun _ => rfl) (fun _ => rfl) kroz_x kroz_y (fun t => (Real.hasDerivAt_sin t).neg)
   (fun t => Real.hasDerivAt_cos t) (fun t => by simp) (fun t => by simp)
 
-/-- V enem obhodu (čas t₀) točka opravi obseg 2πr; frekvenca je ν = 1/t₀.
+/-- Hitrost je v = ωr (`radialni_pospesek`), v enem obhodu (čas t₀) se točka zavrti za 2π; o je obseg, frekvenca je
+ν = 1/t₀.
 obrazec: »v = \dfrac{2\pi r}{t_0}«
 obrazec: »v = \dfrac{2\pi r}{T}«
 obrazec: »v = 2\pi r \nu«
@@ -69,19 +70,18 @@ obrazec: »t_0 = \dfrac{2\pi r}{v}«
 obrazec: »T = \dfrac{2\pi r}{v}«
 obrazec: »\nu = \dfrac{v}{2\pi r}«
 obrazec: »v = \dfrac{o}{t_0}« -/
-theorem obodna_hitrost (r t₀ v ν o : ℝ) (hr : 0 < r) (ht₀ : 0 < t₀) (ho : o = 2 * Real.pi * r)
-    (hv : v = o / t₀) (hν : ν = 1 / t₀) :
+theorem obodna_hitrost (r t₀ v ν o ω : ℝ) (hr : 0 < r) (ht₀ : 0 < t₀) (ho : o = 2 * Real.pi * r)
+    (hω : ω = 2 * Real.pi / t₀) (hv : v = ω * r) (hν : ν = 1 / t₀) :
     v = 2 * Real.pi * r / t₀ ∧ v = 2 * Real.pi * r * ν ∧ t₀ = 2 * Real.pi * r / v ∧
     ν = v / (2 * Real.pi * r) ∧ v = o / t₀ := by
   have := Real.pi_pos
-  subst ho hv hν
-  refine ⟨rfl, ?_, ?_, ?_, rfl⟩ <;> field_simp
+  subst ho hω hv hν
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> field_simp
 
-example := obodna_hitrost 1 2 Real.pi 0.5 (2 * Real.pi) (by norm_num) (by norm_num) (by ring) (by ring)
-  (by norm_num)
+example := obodna_hitrost 1 2 Real.pi 0.5 (2 * Real.pi) Real.pi (by norm_num) (by norm_num) (by ring)
+  (by ring) (by ring) (by norm_num)
 
-/-- Kotna hitrost je stalna: ω = φ/t, za polni kot 360° v času T, v radianih 2π v času t₀. Hitrost po tiru je obseg
-skozi obhodni čas.
+/-- Kotna hitrost je stalna: ω = φ/t, za polni kot 360° v času T, v radianih 2π v času t₀.
 obrazec: »\varphi = \omega \cdot t«
 obrazec: »\varphi = \dfrac{t}{T} \cdot 360^\circ«
 obrazec: »\omega = \dfrac{2\pi}{t_0}« -/
@@ -92,6 +92,39 @@ theorem kot_vrtenja (φ ω t T φr ωr t₀ : ℝ) (ht : 0 < t) (h₁ : ω = φ 
 
 example := kot_vrtenja 180 15 12 24 (2 * Real.pi) Real.pi 2 (by norm_num) (by norm_num) (by norm_num)
   (by ring) rfl
+
+/-- Pri nihanju je t₀ najmanjša perioda funkcije sin ωt; ω je krožna frekvenca.
+obrazec: »\omega = \dfrac{2\pi}{t_0}« -/
+theorem krozna_frekvenca (ω t₀ : ℝ) (hω : 0 < ω)
+    (h : IsLeast {T : ℝ | 0 < T ∧ Function.Periodic (fun t => Real.sin (ω * t)) T} t₀) : ω = 2 * Real.pi / t₀ := by
+  have hπ := Real.pi_pos
+  have e : t₀ = 2 * Real.pi / ω := by
+    refine h.unique ⟨⟨by positivity, fun t => ?_⟩, ?_⟩
+    · have : ω * (t + 2 * Real.pi / ω) = ω * t + 2 * Real.pi := by field_simp
+      simp only [this, Real.sin_add_two_pi]
+    · rintro T ⟨hT, hp⟩
+      have h₁ := hp (Real.pi / 2 / ω)
+      have a : ω * (Real.pi / 2 / ω) = Real.pi / 2 := by field_simp
+      simp only [mul_add, a, add_comm (Real.pi / 2), Real.sin_add_pi_div_two, Real.sin_pi_div_two] at h₁
+      obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).mp h₁
+      have h₂ : (0 : ℝ) < n * (2 * Real.pi) := by rw [hn]; positivity
+      have h₃ : (0 : ℤ) < n := by exact_mod_cast (pos_iff_pos_of_mul_pos h₂).mpr (by positivity)
+      have h₄ : (1 : ℝ) ≤ n := by exact_mod_cast h₃
+      rw [div_le_iff₀ hω]
+      nlinarith
+  rw [e]
+  field_simp
+
+example := krozna_frekvenca 1 (2 * Real.pi) (by norm_num)
+  ⟨⟨by positivity, fun t => by simp⟩, fun T ⟨hT, hp⟩ => by
+    have h := hp (Real.pi / 2)
+    simp only [one_mul, add_comm (Real.pi / 2), Real.sin_add_pi_div_two, Real.sin_pi_div_two] at h
+    obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).mp h
+    have hπ := Real.pi_pos
+    have h₂ : (0 : ℝ) < n * (2 * Real.pi) := by rw [hn]; exact hT
+    have h₃ : (0 : ℤ) < n := by exact_mod_cast (pos_iff_pos_of_mul_pos h₂).mpr (by positivity)
+    have h₄ : (1 : ℝ) ≤ n := by exact_mod_cast h₃
+    nlinarith⟩
 
 /-- Zemlja se zavrti za 360° v 24 · 60 minutah; razlika sončnega časa krajev z razliko dolžin Δλ je t.
 obrazec: »\Delta t = 4\ \mathrm{min} \cdot \Delta\lambda« -/
@@ -107,9 +140,9 @@ obrazec: »F_r = \dfrac{m v^2}{r}«
 obrazec: »a_r = \dfrac{4\pi^2 r}{t_0^2}«
 obrazec: »\dfrac{a_2}{a_1} = \left(\dfrac{v_2}{v_1}\right)^2« -/
 theorem sila_pri_krozenju (m v r t₀ a F v₂ a₂ : ℝ) (hr : 0 < r) (ht₀ : 0 < t₀) (hv : 0 < v)
-    (ha : a = v ^ 2 / r) (hF : F = m * a) (hv : v = 2 * Real.pi * r / t₀) (ha₂ : a₂ = v₂ ^ 2 / r) :
+    (ha : a = v ^ 2 / r) (hF : F = m * a) (hvo : v = 2 * Real.pi * r / t₀) (ha₂ : a₂ = v₂ ^ 2 / r) :
     F = m * v ^ 2 / r ∧ a = 4 * Real.pi ^ 2 * r / t₀ ^ 2 ∧ a₂ / a = (v₂ / v) ^ 2 := by
-  refine ⟨by rw [hF, ha]; ring, by rw [ha, hv]; field_simp; ring, by rw [ha, ha₂]; field_simp⟩
+  refine ⟨by rw [hF, ha]; ring, by rw [ha, hvo]; field_simp; ring, by rw [ha, ha₂]; field_simp⟩
 
 example := sila_pri_krozenju 2 Real.pi 1 2 (Real.pi ^ 2) (2 * Real.pi ^ 2) (2 * Real.pi) (4 * Real.pi ^ 2)
   (by norm_num) (by norm_num) Real.pi_pos (by ring) rfl (by ring) (by ring)
@@ -149,8 +182,9 @@ example := nagnjena_cesta 1 10 (10 * √2) (Real.pi / 4) 10 10 10 (by norm_num) 
   (by rw [Real.sin_pi_div_four]; nlinarith [Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)])
   (by norm_num)
 
-/-- Krogla na vrvi kroži navpično. Na vrhu (hitrost v_t) sila vrvi T in teža kažeta k središču, spodaj (v_b) kaže
-T_b k središču, teža stran. Najmanjša hitrost na vrhu je pri T = 0. Energija se ohrani, višinska razlika je 2r.
+/-- Krogla na vrvi ali vagonček v zanki kroži navpično. Na vrhu (hitrost v_t) sila vrvi (tira) T in teža kažeta k
+središču, spodaj (v_b) kaže T_b k središču, teža stran. Najmanjša hitrost na vrhu je pri T = 0. Energija se
+ohrani, višinska razlika je 2r.
 obrazec: »mg = \dfrac{m v_t^2}{r}«
 obrazec: »m g = \dfrac{m v^2}{r}«
 obrazec: »v_{min} = \sqrt{g r}«
@@ -324,7 +358,7 @@ private theorem nihaj_x (t : ℝ) : HasDerivAt (fun t => (1 : ℝ) * Real.sin (1
 example := harmonicno 1 1 (fun t => 1 * Real.sin (1 * t)) Real.cos (fun t => -Real.sin t) (by norm_num) (by norm_num)
   (fun _ => rfl) nihaj_x Real.hasDerivAt_cos
 
-/-- Utež na vzmeti: m·a = −k·x (drugi Newtonov in Hookov zakon). Harmonično nihanje tej enačbi zadošča natanko pri mω² = k.
+/-- Utež na vzmeti: m·a = −k·x (drugi Newtonov in Hookov zakon). Če harmonično nihanje tej enačbi zadošča, je mω² = k.
 obrazec: »k = m\omega^2« -/
 theorem enacba_nihanja (m k x₀ ω : ℝ) (x v a : ℝ → ℝ) (hx₀ : 0 < x₀) (hω : 0 < ω)
     (hx : ∀ t, x t = x₀ * Real.sin (ω * t)) (hv : ∀ t, HasDerivAt x (v t) t) (ha : ∀ t, HasDerivAt v (a t) t)
@@ -334,15 +368,24 @@ theorem enacba_nihanja (m k x₀ ω : ℝ) (x v a : ℝ → ℝ) (hx₀ : 0 < x�
     Real.sin_pi_div_two] at h
   exact mul_right_cancel₀ hx₀.ne' (by linarith)
 
+/-- Nitno nihalo za majhne odmike: tangentna sila je −mg·sin φ ≈ −mg·φ, zato m·l·φ'' = −m·g·φ; enako kot pri vzmeti. -/
+theorem enacba_nihala (m g l φ₀ ω : ℝ) (φ v a : ℝ → ℝ) (hφ₀ : 0 < φ₀) (hω : 0 < ω)
+    (hφ : ∀ t, φ t = φ₀ * Real.sin (ω * t)) (hv : ∀ t, HasDerivAt φ (v t) t) (ha : ∀ t, HasDerivAt v (a t) t)
+    (hF : ∀ t, m * l * a t = -(m * g * φ t)) : m * g = m * l * ω ^ 2 :=
+  enacba_nihanja (m * l) (m * g) φ₀ ω φ v a hφ₀ hω hφ hv ha hF
+
+example := enacba_nihala 1 2 2 1 1 (fun t => 1 * Real.sin (1 * t)) Real.cos (fun t => -Real.sin t) (by norm_num)
+  (by norm_num) (fun _ => rfl) nihaj_x Real.hasDerivAt_cos (fun t => by simp)
+
 example := enacba_nihanja 2 2 1 1 (fun t => 1 * Real.sin (1 * t)) Real.cos (fun t => -Real.sin t) (by norm_num)
   (by norm_num) (fun _ => rfl) nihaj_x Real.hasDerivAt_cos (fun t => by simp)
 
-/-- Iz k = mω² (`enacba_nihanja`), ω = 2π/t₀ in ν = 1/t₀.
+/-- Iz k = mω² (`enacba_nihanja`), ω = 2π/t₀ (`krozna_frekvenca`) in ν = 1/t₀. Nihanje brez dušenja; pri šibkem
+dušenju je nihajni čas približno enak.
 obrazec: »t_0 = 2\pi\sqrt{\dfrac{m}{k}}«
 obrazec: »T = 2\pi\sqrt{\dfrac{m}{k}}«
 obrazec: »\omega = \sqrt{\dfrac{k}{m}}«
 obrazec: »\nu_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{m}}«
-obrazec: »\nu = \nu_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{m}}«
 obrazec: »\nu_0' = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{m'}}«
 obrazec: »k = \dfrac{4\pi^2 m}{t_0^2}«
 obrazec: »t_0 = 2\pi\sqrt{\dfrac{m}{k}} = \dfrac{1}{\nu}«
@@ -364,8 +407,19 @@ theorem nihaj_na_vzmeti (m k ω t₀ ν : ℝ) (hm : 0 < m) (hω : 0 < ω) (h : 
 example := nihaj_na_vzmeti 2 2 1 (2 * Real.pi) (1 / (2 * Real.pi)) (by norm_num) (by norm_num) (by norm_num)
   (by ring) (by ring)
 
-/-- Nitno nihalo: tangentna sila je −mg·sin φ, za majhne kote −mg·φ, zato m·l·φ'' = −m·g·φ; enako kot pri vzmeti
-(`enacba_nihanja` s k → mg, m → ml) je mg = ml·ω².
+/-- V resonanci je frekvenca vsiljevanja ν enaka lastni frekvenci ν₀; za to je k = m·(2πν₀)² (`enacba_nihanja`).
+obrazec: »\nu = \nu_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{k}{m}}« -/
+theorem resonanca_stroja (m k ν ν₀ : ℝ) (hm : 0 < m) (hν₀ : 0 < ν₀) (hr : ν = ν₀)
+    (h : k = m * (2 * Real.pi * ν₀) ^ 2) : ν = ν₀ ∧ ν₀ = 1 / (2 * Real.pi) * √(k / m) := by
+  have hπ := Real.pi_pos
+  have e : 2 * Real.pi * ν₀ = √(k / m) := koren (by positivity) (by rw [h]; field_simp)
+  refine ⟨hr, ?_⟩
+  rw [← e]
+  field_simp
+
+example := resonanca_stroja 1 (4 * Real.pi ^ 2) 1 1 (by norm_num) (by norm_num) rfl (by ring)
+
+/-- Nitno nihalo: za majhne kote je mg = ml·ω² (`enacba_nihala`), ω = 2π/t₀.
 obrazec: »t_0 = 2\pi\sqrt{\dfrac{l}{g}}«
 obrazec: »T = 2\pi\sqrt{\dfrac{L}{g}}«
 obrazec: »l = \dfrac{g\, t_0^2}{4\pi^2}«
@@ -390,23 +444,27 @@ theorem nitno_nihalo (m g l ω t₀ : ℝ) (hm : 0 < m) (hl : 0 < l) (hω : 0 < 
 
 example := nitno_nihalo 3 10 2.5 2 Real.pi (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by ring)
 
-/-- V dvigalu s pospeškom a navzgor (a₂) oziroma navzdol (a₁) deluje na nihalo navidezna teža m(g ± a); nihajna časa
-sta po `nitno_nihalo` t = 2π√(l/g).
+/-- V dvigalu s pospeškom a navzdol (g₁) oziroma navzgor (g₂) je navidezna teža mirujočega telesa m·g ∓ m·a.
 obrazec: »g_{eff} = g - a«
-obrazec: »g_{eff} = g + a«
+obrazec: »g_{eff} = g + a« -/
+theorem navidezna_teza (m g a g₁ g₂ : ℝ) (hm : 0 < m) (h₁ : m * g₁ = m * g - m * a)
+    (h₂ : m * g₂ = m * g + m * a) : g₁ = g - a ∧ g₂ = g + a := by
+  exact ⟨mul_left_cancel₀ hm.ne' (by linarith), mul_left_cancel₀ hm.ne' (by linarith)⟩
+
+example := navidezna_teza 1 10 4 6 14 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Na nihalo v dvigalu deluje navidezna teža m·g' (g' = g ± a, `navidezna_teza`); po `nitno_nihalo` je t =
+2π√(l/g).
 obrazec: »T = T_0\sqrt{\dfrac{g}{g_{eff}}}«
 pogoj: »majhni odmiki (sin φ ≈ φ)« -/
-theorem nihalo_v_dvigalu (m g a g₁ g₂ l T₀ T : ℝ) (hm : 0 < m) (hg : 0 < g) (hg₁ : 0 < g₁) (hl : 0 < l)
-    (h₁ : m * g₁ = m * g - m * a) (h₂ : m * g₂ = m * g + m * a) (hT₀ : T₀ = 2 * Real.pi * √(l / g))
-    (hT : T = 2 * Real.pi * √(l / g₁)) : g₁ = g - a ∧ g₂ = g + a ∧ T = T₀ * √(g / g₁) := by
-  refine ⟨mul_left_cancel₀ hm.ne' (by linarith), mul_left_cancel₀ hm.ne' (by linarith), ?_⟩
+theorem nihalo_v_dvigalu (g ge l T₀ T : ℝ) (hg : 0 < g) (hge : 0 < ge) (hl : 0 < l)
+    (hT₀ : T₀ = 2 * Real.pi * √(l / g)) (hT : T = 2 * Real.pi * √(l / ge)) : T = T₀ * √(g / ge) := by
   rw [hT, hT₀, mul_assoc (2 * Real.pi) √(l / g), ← Real.sqrt_mul (show 0 ≤ l / g by positivity)]
   congr 2
   field_simp
 
-example := nihalo_v_dvigalu 1 10 7.5 2.5 17.5 10 (2 * Real.pi) (4 * Real.pi) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by rw [show √(10 / 2.5 : ℝ) = 2 from (koren (by norm_num) (by norm_num)).symm]; ring)
+example := nihalo_v_dvigalu 10 2.5 10 (2 * Real.pi) (4 * Real.pi) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by rw [show √(10 / 2.5 : ℝ) = 2 from (koren (by norm_num) (by norm_num)).symm]; ring)
 
 /-- N nihajev traja t: t = N·t₀.
 obrazec: »t_0 = \dfrac{t}{N}« -/
@@ -417,7 +475,8 @@ theorem stetje_nihajev (t N t₀ : ℝ) (hN : 0 < N) (h : t = N * t₀) : t₀ =
 example := stetje_nihajev 20 25 0.8 (by norm_num) (by norm_num)
 
 /-- Nihanje na vzmeti: v skrajni legi je vsa energija prožnostna, v ravnovesni kinetična, vmes obojna; pri nitnem
-nihalu namesto prožnostne potencialna. Tu je k = mω² (`enacba_nihanja`).
+nihalu namesto prožnostne potencialna. Pri navpični vzmeti x merimo od ravnovesne lege (teža je všteta). Tu je k
+= mω² (`enacba_nihanja`).
 obrazec: »\dfrac{k x_0^2}{2} = \dfrac{m v_0^2}{2}«
 obrazec: »v_0 = x_0\sqrt{\dfrac{k}{m}}«
 obrazec: »\dfrac{1}{2} k x_0^2 = \dfrac{1}{2} k x^2 + \dfrac{1}{2} m v^2«
@@ -454,7 +513,7 @@ example := dodana_masa 1 3 1 (2 * Real.pi) (4 * Real.pi) (by norm_num) (by norm_
 
 /-- Ista masa, vzmet zamenjamo: ν = √(k/m)/(2π) (`nihaj_na_vzmeti`).
 obrazec: »\dfrac{k'}{k} = \left(\dfrac{\nu_0'}{\nu_0}\right)^2« -/
-theorem prozornejsa_brv (m k k₂ ν ν₂ : ℝ) (hm : 0 < m) (hk : 0 < k) (hk₂ : 0 < k₂)
+theorem trsa_brv (m k k₂ ν ν₂ : ℝ) (hm : 0 < m) (hk : 0 < k) (hk₂ : 0 < k₂)
     (h₁ : ν = 1 / (2 * Real.pi) * √(k / m)) (h₂ : ν₂ = 1 / (2 * Real.pi) * √(k₂ / m)) :
     k₂ / k = (ν₂ / ν) ^ 2 := by
   have hπ := Real.pi_pos
@@ -462,7 +521,7 @@ theorem prozornejsa_brv (m k k₂ ν ν₂ : ℝ) (hm : 0 < m) (hk : 0 < k) (hk�
     Real.sq_sqrt (show 0 ≤ k / m by positivity)]
   field_simp
 
-example := prozornejsa_brv 1 1 4 (1 / (2 * Real.pi)) (1 / Real.pi) (by norm_num) (by norm_num) (by norm_num)
+example := trsa_brv 1 1 4 (1 / (2 * Real.pi)) (1 / Real.pi) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by rw [show √(4 / 1 : ℝ) = 2 from (koren (by norm_num) (by norm_num)).symm]; field_simp)
 
 /-- Vsak korak dolžine s je en sunek: v času t je N korakov, frekvenca ν₀ = N/t, pot N·s.
@@ -506,7 +565,8 @@ example := duseno_razpolovitev 2 1 (1 / Real.log 2) 1 1 (by norm_num)
   (by rw [div_div_eq_mul_div, div_one, neg_one_mul, Real.exp_neg, Real.exp_log two_pos]; norm_num)
   (by rw [div_div_eq_mul_div, div_one, neg_one_mul, Real.exp_neg, Real.exp_log two_pos]; norm_num)
 
-/-- Energija nihanja je W = k·x₀²/2, zato je sorazmerna s kvadratom amplitude; razlika gre v toploto.
+/-- V skrajni legi (v = 0) je vsa energija nihanja prožnostna, W = k·x₀²/2, zato je sorazmerna s kvadratom
+amplitude; razlika gre v toploto.
 obrazec: »W = \dfrac{1}{2} k x_0^2«
 obrazec: »\dfrac{W'}{W} = \left(\dfrac{x_0'}{x_0}\right)^2«
 obrazec: »\dfrac{W'}{W} = \left(\dfrac{x_0(t)}{x_0(0)}\right)^2«
@@ -578,7 +638,7 @@ theorem vztrajnostni_momenti (M R Iobr Ival Ikro Ilup : ℝ) (hR : 0 < R)
 example := vztrajnostni_momenti 2 1 _ _ _ _ (by norm_num) rfl rfl rfl rfl
 
 /-- Izrek o vzporednih oseh (Steinerjev izrek) za telo iz točk z masami m i in legami (x i, y i), izhodišče je v težišču; os
-gre skozi točko (a, b) na razdalji d.
+gre skozi točko (a, b) na razdalji d. Za zvezno telo velja isto v limiti drobnih delov.
 obrazec: »I = I_{cm} + M d^2« -/
 theorem steiner {ι : Type} (s : Finset ι) (m x y : ι → ℝ) (a b d M Icm I : ℝ) (hM : M = ∑ i ∈ s, m i)
     (hx : ∑ i ∈ s, m i * x i = 0) (hy : ∑ i ∈ s, m i * y i = 0) (hd : d ^ 2 = a ^ 2 + b ^ 2)
@@ -596,10 +656,11 @@ example := steiner (Finset.range 2) (fun _ => 1) (fun i => 2 * i - 1) (fun _ => 
   (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
 
 /-- Kinetična energija vrtenja: točka z maso m i na razdalji r i od osi ima hitrost ω·r i; vztrajnostni moment je Σ m i·r i².
-Navor je Σ m i·a i·r i (tangentne sile), tangentni pospešek a i = α·r i.
+Navor je Σ m i·a i·r i (tangentne sile), tangentni pospešek a i = α·r i. Za zvezno telo velja isto v limiti drobnih delov.
 obrazec: »K = \tfrac{1}{2} I \omega^2«
 obrazec: »\tau = I \alpha« -/
-theorem vrtenje_togega_telesa {ι : Type} (s : Finset ι) (m r : ι → ℝ) (ω α I K τ : ℝ) (hI : I = ∑ i ∈ s, m i * r i ^ 2)
+theorem vrtenje_togega_telesa {ι : Type} (s : Finset ι) (m r : ι → ℝ) (ω α I K τ : ℝ)
+    (hI : I = ∑ i ∈ s, m i * r i ^ 2)
     (hK : K = ∑ i ∈ s, m i * (ω * r i) ^ 2 / 2) (hτ : τ = ∑ i ∈ s, m i * (α * r i) * r i) :
     K = 1 / 2 * I * ω ^ 2 ∧ τ = I * α := by
   rw [hK, hτ, hI]
@@ -635,17 +696,18 @@ theorem vrtilna_kolicina (I₁ I₂ ω₁ ω₂ L₁ L₂ J₁ J₂ u₁ u₂ u 
 example := vrtilna_kolicina 3.6 2.7 3 4 10.8 10.8 0.2 0.3 20 0 8 6 0.5 0.4 0.48 0.08 0.56 (by norm_num)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Kotaljenje brez drsenja: ω = v/r. Višina h se porabi za premikanje in vrtenje: mgh = mv²/2 + Iω²/2.
+/-- Kotaljenje brez drsenja: ω = v/r; vrtilni del energije je K (`vrtenje_togega_telesa`). Višina h se porabi za
+premikanje in vrtenje: mgh = mv²/2 + Iω²/2.
 obrazec: »K_{rot} = \tfrac{1}{2}I\omega^2 = \tfrac{1}{2}mv^2 \cdot \dfrac{I}{mR^2}«
 obrazec: »m g h = \tfrac{1}{2} m v^2 + \tfrac{1}{2} J \omega^2«
 obrazec: »v = \sqrt{\dfrac{2gh}{1 + \dfrac{I}{mR^2}}}«
 obrazec: »v = \sqrt{\dfrac{2 g h}{1 + J/(m r^2)}}« -/
 theorem kotaljenje (m g h v I ω r K : ℝ) (hm : 0 < m) (hr : 0 < r) (hI : 0 ≤ I) (hv : 0 ≤ v)
     (hω : ω = v / r) (hK : K = 1 / 2 * I * ω ^ 2) (hE : m * g * h = m * v ^ 2 / 2 + K) :
-    K = 1 / 2 * m * v ^ 2 * (I / (m * r ^ 2)) ∧ m * g * h = 1 / 2 * m * v ^ 2 + 1 / 2 * I * ω ^ 2 ∧
-    v = √(2 * g * h / (1 + I / (m * r ^ 2))) := by
+    K = 1 / 2 * I * ω ^ 2 ∧ K = 1 / 2 * m * v ^ 2 * (I / (m * r ^ 2)) ∧
+    m * g * h = 1 / 2 * m * v ^ 2 + 1 / 2 * I * ω ^ 2 ∧ v = √(2 * g * h / (1 + I / (m * r ^ 2))) := by
   have h₁ : K = 1 / 2 * m * v ^ 2 * (I / (m * r ^ 2)) := by rw [hK, hω]; field_simp
-  refine ⟨h₁, by rw [← hK]; linarith, koren hv ?_⟩
+  refine ⟨hK, h₁, by rw [← hK]; linarith, koren hv ?_⟩
   rw [eq_div_iff (by positivity)]
   rw [h₁] at hE
   refine mul_left_cancel₀ hm.ne' ?_
@@ -739,15 +801,14 @@ obrazec: »\eta = \dfrac{MA}{VR} \times 100\,\%«
 obrazec: »\eta = \dfrac{MA}{VR}«
 obrazec: »MA = \eta \cdot VR«
 obrazec: »E = \dfrac{L}{MA}«
-obrazec: »W_{in} = E d_E,\quad W_{out} = L d_L«
 obrazec: »W_{waste} = W_{in} - W_{out}« -/
 theorem izkoristek_orodja (L E dE dL MA VR η Win Wout Ww : ℝ) (hL : 0 < L) (hE : 0 < E) (hdE : 0 < dE)
     (hdL : 0 < dL) (hMA : MA = L / E) (hVR : VR = dE / dL) (hin : Win = E * dE) (hout : Wout = L * dL)
     (hη : η = Wout / Win) (hw : Win = Wout + Ww) :
-    η = MA / VR ∧ MA = η * VR ∧ E = L / MA ∧ Win = E * dE ∧ Wout = L * dL ∧ Ww = Win - Wout := by
+    η = MA / VR ∧ MA = η * VR ∧ E = L / MA ∧ Ww = Win - Wout := by
   have h : η = MA / VR := by rw [hη, hin, hout, hMA, hVR]; field_simp
   have hVR' : VR ≠ 0 := by rw [hVR]; positivity
-  exact ⟨h, by rw [h]; field_simp, by rw [hMA]; field_simp, hin, hout, by linarith⟩
+  exact ⟨h, by rw [h]; field_simp, by rw [hMA]; field_simp, by linarith⟩
 
 example := izkoristek_orodja 90 30 4 1 3 4 0.75 120 90 30 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -763,22 +824,31 @@ theorem idealno_orodje (L E dE dL MA VR : ℝ) (hL : 0 < L) (hE : 0 < E) (hdL : 
 example := idealno_orodje 150 150 1 1 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num)
 
-/-- Škripčevje z n vrvmi, ki nosijo breme: ko se breme dvigne za d, se vsaka od n vrvi skrajša za d, roka izvleče
-n·d. V vsaki vrvi je sila E; brez trenja nosijo breme L in premični blok s težo w. Koristno delo je L·d, vloženo
-E·n·d.
-obrazec: »VR = n«
+/-- Škripčevje z n škripci ima n vrvi, ki nosijo breme (z izgubami ali brez): ko se breme dvigne za d, se vsaka skrajša za d,
+roka izvleče n·d.
+obrazec: »VR = n« -/
+theorem prestava_skripcevja (n : ℕ) (d dE VR : ℝ) (hd : 0 < d) (hdE : dE = ∑ _i : Fin n, d) (hVR : VR = dE / d) :
+    VR = n := by
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hdE
+  rw [hVR, hdE]
+  field_simp
+
+example := prestava_skripcevja 5 2 10 5 (by norm_num) (by norm_num [Finset.sum_const]) (by norm_num)
+
+/-- Škripčevje z n vrvmi, ki nosijo breme (n škripcev, `prestava_skripcevja`). V vsaki vrvi je sila E; brez trenja
+nosijo breme L in premični blok s težo w. Koristno delo je L·d, vloženo E·n·d.
 obrazec: »2E = L + w«
 obrazec: »E = \dfrac{L + w}{n}«
 obrazec: »\eta = \dfrac{MA}{VR} = \dfrac{L}{L + w}« -/
 theorem skripcevje (d dE VR E L w MA η : ℝ) (n : ℕ) (hd : 0 < d) (hE : 0 < E) (hL : 0 < L) (hn : 0 < n)
     (hdE : dE = ∑ _i : Fin n, d) (hVR : VR = dE / d) (h : ∑ _i : Fin n, E - (L + w) = 0) (hMA : MA = L / E)
     (hη : η = L * d / (E * dE)) :
-    VR = n ∧ (n = 2 → 2 * E = L + w) ∧ E = (L + w) / n ∧ η = MA / VR ∧ η = L / (L + w) := by
+    (n = 2 → 2 * E = L + w) ∧ E = (L + w) / n ∧ η = MA / VR ∧ η = L / (L + w) := by
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hdE h
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have h₁ : n * E = L + w := by linarith
   have h₂ : VR = n := by rw [hVR, hdE]; field_simp
-  refine ⟨h₂, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · rintro rfl; simpa using h₁
   · rw [← h₁]; field_simp
   · rw [hη, hMA, h₂, hdE]; field_simp
@@ -807,19 +877,20 @@ example := gibljivi_skripci 2 80 10 0.8 250 (fun i => 800 / 2 ^ i) (by norm_num)
 /-! ## Tlak, vzgon, tekočine -/
 
 /-- Stolpec tekočine s ploščino S in višino h ima maso ρSh; tlak je njegova teža skozi ploščino. Nad gladino je tlak
-p₀.
+p₀. V živosrebrnem barometru je nad stolpcem vakuum (tlak 0), na dnu stolpca pa je tlak enak zračnemu.
 obrazec: »p = \rho \cdot g \cdot h«
 obrazec: »p = \rho g h«
 obrazec: »p = h\rho g«
-obrazec: »p = \rho \cdot g \cdot h«
-obrazec: »p = \rho g h«
 obrazec: »p = p_0 + h\rho g«
 obrazec: »p_0 = h\rho g«
 obrazec: »p_1 = p_0 + \rho g h« -/
 theorem hidrostaticni_tlak (ρ g h S m p p₀ p₁ : ℝ) (hS : 0 < S) (hm : m = ρ * (S * h)) (hp : p = m * g / S)
-    (hp₁ : p₁ = (p₀ * S + m * g) / S) : p = ρ * g * h ∧ p₁ = p₀ + ρ * g * h := by
+    (hp₁ : p₁ = (p₀ * S + m * g) / S) : p = ρ * g * h ∧ p₁ = p₀ + ρ * g * h ∧ (p₀ = 0 → p₁ = h * ρ * g) := by
   subst hm hp hp₁
-  constructor <;> field_simp
+  refine ⟨by field_simp, by field_simp, fun h => ?_⟩
+  rw [h]
+  field_simp
+  ring
 
 example := hidrostaticni_tlak 1000 10 2 0.5 1000 20000 100000 120000 (by norm_num) (by norm_num)
   (by norm_num) (by norm_num)
@@ -860,9 +931,9 @@ obrazec: »m = \rho \cdot V«
 obrazec: »V = a^3«
 obrazec: »m_v = \rho_v \cdot V«
 obrazec: »m_s = \rho_l \cdot V« -/
-theorem masa_iz_gostote (ρ m V a : ℝ) (hV : 0 < V) (h : ρ = m / V) (hV : V = ∏ _i : Fin 3, a) :
+theorem masa_iz_gostote (ρ m V a : ℝ) (hV : 0 < V) (h : ρ = m / V) (hVa : V = ∏ _i : Fin 3, a) :
     m = ρ * V ∧ V = a ^ 3 := by
-  refine ⟨by rw [h]; field_simp, by rw [hV]; simp⟩
+  refine ⟨by rw [h]; field_simp, by rw [hVa]; simp⟩
 
 example := masa_iz_gostote 2.7 21.6 8 2 (by norm_num) (by norm_num) (by norm_num)
 
@@ -915,11 +986,11 @@ obrazec: »RD = \dfrac{W_{air}}{W_{air} - W_{water}}«
 obrazec: »F_B = V\rho_w g« -/
 theorem tehtanje_v_vodi (Fg F₁ Fv ρv ρ V m g : ℝ) (hρv : 0 < ρv) (hV : 0 < V) (hg : 0 < g) (hm : 0 < m)
     (hA : Fv = ρv * V * g) (hF : F₁ + Fv - Fg = 0) (hFg : Fg = m * g) (hρ : ρ = m / V) :
-    Fv = Fg - F₁ ∧ V = Fv / (ρv * g) ∧ ρ = ρv * (Fg / Fv) ∧ Fg - F₁ = ρv * g * V ∧ ρ = ρv * (Fg / (Fg - F₁)) ∧
-    ρ / ρv = Fg / (Fg - F₁) := by
+    Fv = Fg - F₁ ∧ V = Fv / (ρv * g) ∧ ρ = m / V ∧ m / V = ρv * (Fg / Fv) ∧ Fg - F₁ = ρv * g * V ∧
+    ρ = ρv * (Fg / (Fg - F₁)) ∧ ρ / ρv = Fg / (Fg - F₁) := by
   have h₁ : Fg - F₁ = Fv := by linarith
   rw [h₁]
-  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [hA] <;> (try rw [hFg, hρ]) <;> field_simp
+  refine ⟨rfl, ?_, hρ, ?_, ?_, ?_, ?_⟩ <;> rw [hA] <;> (try rw [hFg]) <;> (try rw [hρ]) <;> field_simp
 
 example := tehtanje_v_vodi 20 15 5 1000 4000 0.0005 2 10 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -981,6 +1052,16 @@ theorem tok_v_cevi (A₁ v₁ A₂ v₂ t V p₁ p₂ ρ : ℝ) (ht : 0 < t) (hV
 
 example := tok_v_cevi 4 0.5 1 2 1 2 2875 1000 1000 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
+
+/-- Iztekanje iz posode (Torricelli): Bernoullijeva enačba med gladino (hitrost praktično nič, široka posoda) in
+odprtino, ki je h niže; na obeh mestih je zračni tlak p₀.
+obrazec: »v = \sqrt{2 \cdot g \cdot h}«
+obrazec: »v = \sqrt{2 g h}« -/
+theorem iztekanje (ρ g h v p₀ : ℝ) (hρ : 0 < ρ) (hv : 0 ≤ v)
+    (hB : p₀ + ρ * 0 ^ 2 / 2 + ρ * g * h = p₀ + ρ * v ^ 2 / 2 + ρ * g * 0) : v = √(2 * g * h) := by
+  exact koren hv (mul_left_cancel₀ hρ.ne' (by linarith))
+
+example := iztekanje 1000 10 5 10 100000 (by norm_num) (by norm_num) (by norm_num)
 
 /-- n enakih kapljic s polmerom r se združi v eno s polmerom R; prostornina se ohrani.
 obrazec: »R = n^{1/3} r« -/

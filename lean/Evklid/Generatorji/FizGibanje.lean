@@ -75,15 +75,6 @@ theorem iz_mirovanja (v₀ v a t s : ℝ) (ha : 0 < a) (ht : 0 < t) (h₀ : v₀
 
 example := iz_mirovanja 0 6 2 3 9 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Pospešek je sprememba hitrosti v času t; hitrost po njem raste od v₁ do v₂.
-obrazec: »a = \dfrac{\Delta v}{t}« -/
-theorem sprememba_hitrosti (v₁ v₂ a t : ℝ) (ht : 0 < t) (h : v₂ = v₁ + a * t) : a = (v₂ - v₁) / t := by
-  subst h
-  field_simp
-  ring
-
-example := sprememba_hitrosti 2 8 2 3 (by norm_num) (by norm_num)
-
 /-- v₂ = v₁ + at in s = v₁t + at²/2; povprečna hitrost v̄ = s/t.
 obrazec: »\bar v = \dfrac{v_1 + v_2}{2}«
 obrazec: »s = \bar v \cdot t«
@@ -121,7 +112,8 @@ theorem hitrost_brez_casa (v₀ v a t s : ℝ) (hs₀ : 0 < s) (hv₀ : 0 ≤ v)
 
 example := hitrost_brez_casa 6 12 1 6 54 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Zaviranje s pojemkom velikosti a: v = v₀ − at, s = v₀t − at²/2. Do ustavitve (v = 0) mine t₀ in telo opravi s₀.
+/-- Zaviranje s pojemkom velikosti a: v = v₀ − at, s = v₀t − at²/2. Do ustavitve iz hitrosti v₀ mine t₀ in telo
+opravi s₀.
 obrazec: »v^2 = v_0^2 - 2 a s«
 obrazec: »a = \dfrac{v_0^2}{2 s} \quad (v = 0)«
 obrazec: »a = \dfrac{v_0^2}{2 s}«
@@ -129,39 +121,42 @@ obrazec: »s = \dfrac{v_0^2}{2 a} \quad (v = 0)«
 obrazec: »s = \dfrac{v_0^2}{2 \cdot a}«
 obrazec: »s_z = \dfrac{v_0^2}{2 a}«
 obrazec: »s = \dfrac{v^2}{2a}«
-obrazec: »t = \dfrac{v_0}{a}« -/
+obrazec: »t = \dfrac{v_0}{a}«
+obrazec: »a = \dfrac{v}{t}« -/
 theorem zaviranje (v₀ v a t s t₀ s₀ : ℝ) (ha : 0 < a) (hv₀ : 0 < v₀) (hv : v = v₀ - a * t)
     (hs : s = v₀ * t - a * t ^ 2 / 2) (ht₀ : 0 = v₀ - a * t₀) (hs₀ : s₀ = v₀ * t₀ - a * t₀ ^ 2 / 2) :
-    v ^ 2 = v₀ ^ 2 - 2 * a * s ∧ a = v₀ ^ 2 / (2 * s₀) ∧ s₀ = v₀ ^ 2 / (2 * a) ∧ t₀ = v₀ / a := by
+    v ^ 2 = v₀ ^ 2 - 2 * a * s ∧ a = v₀ ^ 2 / (2 * s₀) ∧ s₀ = v₀ ^ 2 / (2 * a) ∧ t₀ = v₀ / a ∧ a = v₀ / t₀ := by
   have h : t₀ = v₀ / a := by field_simp; linarith
   have h' : s₀ = v₀ ^ 2 / (2 * a) := by rw [hs₀, h]; field_simp; ring
-  refine ⟨by rw [hv, hs]; ring, ?_, h', h⟩
-  rw [h']
-  field_simp
+  refine ⟨by rw [hv, hs]; ring, by rw [h']; field_simp, h', h, by rw [h]; field_simp⟩
 
 example := zaviranje 30 10 5 4 80 6 90 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- V reakcijskem času t_r je hitrost še v₀ (pot s_r), nato avto zavira s pojemkom a do ustavitve (pot v₀²/(2a),
-`zaviranje`).
+/-- V reakcijskem času t_r je hitrost stalna v = s_r/t_r (od x₀ do x₁), nato avto zavira s pojemkom a do ustavitve v
+x₂ na poti v²/(2a) (`zaviranje`). Ustavitvena pot je razdalja od x₀ do x₂.
 obrazec: »s_r = v_0 \cdot t_r«
 obrazec: »s = s_r + s_z«
 obrazec: »v \cdot t_r + \dfrac{v^2}{2 a} = d«
 obrazec: »v = -a t_r + \sqrt{(a t_r)^2 + 2 a d}« -/
-theorem reakcijski_cas (v a tr sr sz d : ℝ) (ha : 0 < a) (hv : 0 ≤ v) (htr : 0 ≤ tr) (hr : sr = v * tr)
-    (hz : sz = v ^ 2 / (2 * a)) (hd : d = sr + sz) :
-    v * tr + v ^ 2 / (2 * a) = d ∧ v = -(a * tr) + √((a * tr) ^ 2 + 2 * a * d) := by
-  subst hr hz hd
-  refine ⟨rfl, ?_⟩
-  have h : v + a * tr = √((a * tr) ^ 2 + 2 * a * (v * tr + v ^ 2 / (2 * a))) := koren (by positivity) (by field_simp; ring)
+theorem reakcijski_cas (v a tr sr sz s x₀ x₁ x₂ : ℝ) (ha : 0 < a) (htr : 0 < tr) (hv₀ : 0 ≤ v)
+    (hv : v = sr / tr) (hz : sz = v ^ 2 / (2 * a)) (h₁ : sr = x₁ - x₀) (h₂ : sz = x₂ - x₁)
+    (h₃ : s = x₂ - x₀) :
+    sr = v * tr ∧ s = sr + sz ∧ v * tr + v ^ 2 / (2 * a) = s ∧ v = -(a * tr) + √((a * tr) ^ 2 + 2 * a * s) := by
+  have e₁ : sr = v * tr := by rw [hv]; field_simp
+  have e₂ : s = sr + sz := by linarith
+  have e₃ : v * tr + v ^ 2 / (2 * a) = s := by rw [e₂, e₁, hz]
+  refine ⟨e₁, e₂, e₃, ?_⟩
+  have h : v + a * tr = √((a * tr) ^ 2 + 2 * a * s) := koren (by positivity) (by rw [← e₃]; field_simp; ring)
   linarith
 
-example := reakcijski_cas 20 5 1 20 40 60 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num)
+example := reakcijski_cas 20 5 1 20 40 60 0 20 60 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-! ## Premo enakomerno gibanje in povprečna hitrost -/
 
-/-- Hitrost je stalna in enaka poti skozi čas, v = s/t.
+/-- Hitrost je stalna (odvod lege je ves čas v); pot v času t je s = x(t) − x(0). Isto velja za svetlobo in zvok (hitrost c)
+ter za razliko dveh razdalj ob razliki časov Δt.
 obrazec: »t = \dfrac{s}{c}«
 obrazec: »s = c\,t«
 obrazec: »s = c \cdot t«
@@ -176,12 +171,15 @@ obrazec: »d_0 = v_1 \cdot \Delta t«
 obrazec: »x_A = v_1 \cdot t«
 obrazec: »x = v_1 t«
 obrazec: »\Delta s = c\,\Delta t« -/
-theorem enakomerno (s v t : ℝ) (hv : 0 < v) (ht : 0 < t) (h : v = s / t) :
+theorem enakomerno (x : ℝ → ℝ) (s v t : ℝ) (hv : 0 < v) (ht : 0 < t) (hx : ∀ u, HasDerivAt x v u) (hs : s = x t - x 0) :
     s = v * t ∧ t = s / v ∧ v = s / t := by
-  have h' : s = v * t := by rw [h]; field_simp
-  exact ⟨h', by rw [h']; field_simp, h⟩
+  have h : s = v * t := by
+    rw [hs, lega_pri_stalnem_pospesku x (fun _ => v) 0 v (fun u => hasDerivAt_const u v) rfl hx t]
+    ring
+  exact ⟨h, by rw [h]; field_simp, by rw [h]; field_simp⟩
 
-example := enakomerno 150 30 5 (by norm_num) (by norm_num) (by norm_num)
+example := enakomerno (fun u => 30 * u) 150 30 5 (by norm_num) (by norm_num)
+  (fun u => by simpa using (hasDerivAt_id u).const_mul (30 : ℝ)) (by norm_num)
 
 /-- Hitrost je premik v času t: v = (x − x₀)/t.
 obrazec: »x = x_0 + v \cdot t« -/
@@ -200,7 +198,7 @@ theorem pot_tja_in_nazaj (c t d : ℝ) (ht : 0 < t) (h : c = 2 * d / t) : d = c 
 
 example := pot_tja_in_nazaj 300000 2.54 381000 (by norm_num) (by norm_num)
 
-/-- Povprečna hitrost je vsa pot skozi ves čas; na odsekih velja t₁ = s₁/v₁, t₂ = s₂/v₂.
+/-- Povprečna hitrost je vsa pot skozi ves čas.
 obrazec: »\bar v = \dfrac{s_1 + s_2}{t_1 + t_2}«
 obrazec: »\bar{v} = \dfrac{s_1 + s_2}{t_1 + t_2}« -/
 theorem povprecna_hitrost (s₁ s₂ t₁ t₂ s t vp : ℝ) (hs : s = s₁ + s₂) (ht : t = t₁ + t₂) (h : vp = s / t) :
@@ -310,7 +308,8 @@ example := naravnost_cez_reko 2 1 (√3) (Real.pi / 6) (2 * √3) 2 (by norm_num
   (by rw [Real.sin_pi_div_six]; norm_num) (by rw [Real.cos_pi_div_six]; ring) (by ring)
 
 /-- Kot med hitrostjo z navpično komponento v_k (kaplje) in vodoravno v_a (avto) ter navpičnico: tan φ je nasprotna
-skozi priležno. Hitrost ima velikost w, navpična komponenta je w·cos φ, vodoravna w·sin φ.
+skozi priležno. Hitrost ima velikost w, navpična komponenta je w·cos φ, vodoravna w·sin φ. Pri kotu glede na
+vodoravnico (vodoravni met) sta vlogi zamenjani: tan φ je navpična skozi vodoravno.
 obrazec: »\tan\varphi = \dfrac{v_a}{v_k}«
 obrazec: »\tan\varphi = \dfrac{v_y}{v_0}« -/
 theorem kot_sledi (w φ va vk : ℝ) (hw : 0 < w) (hvk : 0 < vk) (h₁ : va = w * Real.sin φ)
@@ -346,7 +345,8 @@ theorem pot_v_eni_sekundi (g t₁ t₂ dh : ℝ) (h : ℝ → ℝ) (hh : ∀ t, 
 
 example := pot_v_eni_sekundi 10 5 6 55 (fun t => 10 * t ^ 2 / 2) (fun _ => rfl) (by norm_num)
 
-/-- Met navpično navzgor: pospešek −g, v = v₀ − gt, h = v₀t − gt²/2. V najvišji točki je v = 0 (čas t₁, višina h₁).
+/-- Met navpično navzgor: pospešek −g, v = v₀ − gt, h = v₀t − gt²/2 (tudi med padanjem; koren velja med dviganjem).
+V najvišji točki je v = 0 (čas t₁, višina h₁).
 obrazec: »v = v_0 - g t«
 obrazec: »v^2 = v_0^2 - 2 g h«
 obrazec: »v = \sqrt{v_0^2 - 2 g h}«
@@ -355,20 +355,20 @@ obrazec: »h_{\max} = \dfrac{v_0^2}{2 g}«
 obrazec: »t = \dfrac{v_0}{g} \quad (v = 0)«
 obrazec: »h = \dfrac{u^2}{2g}«
 obrazec: »h_{\max} = \dfrac{g\, t_{\text{vzpon}}^2}{2}« -/
-theorem met_navzgor (v₀ a v g t h t₁ h₁ : ℝ) (hg : 0 < g) (ha : a = -g) (hv₀ : 0 ≤ v) (hv : v = v₀ + a * t)
+theorem met_navzgor (v₀ a v g t h t₁ h₁ : ℝ) (hg : 0 < g) (ha : a = -g) (hv : v = v₀ + a * t)
     (hh : h = v₀ * t + a * t ^ 2 / 2) (ht₁ : 0 = v₀ + a * t₁) (hh₁ : h₁ = v₀ * t₁ + a * t₁ ^ 2 / 2) :
-    v = v₀ - g * t ∧ v ^ 2 = v₀ ^ 2 - 2 * g * h ∧ v = √(v₀ ^ 2 - 2 * g * h) ∧ h = v₀ * t - g * t ^ 2 / 2 ∧
-    h₁ = v₀ ^ 2 / (2 * g) ∧ t₁ = v₀ / g ∧ h₁ = g * t₁ ^ 2 / 2 := by
+    v = v₀ - g * t ∧ v ^ 2 = v₀ ^ 2 - 2 * g * h ∧ (0 ≤ v → v = √(v₀ ^ 2 - 2 * g * h)) ∧
+    h = v₀ * t - g * t ^ 2 / 2 ∧ h₁ = v₀ ^ 2 / (2 * g) ∧ t₁ = v₀ / g ∧ h₁ = g * t₁ ^ 2 / 2 := by
   subst ha
   have h₂ : v₀ = g * t₁ := by linarith
   have h₃ : v ^ 2 = v₀ ^ 2 - 2 * g * h := by rw [hv, hh]; ring
-  refine ⟨by linarith, h₃, koren hv₀ h₃, by linarith, ?_, ?_, ?_⟩
+  refine ⟨by linarith, h₃, fun hv₀ => koren hv₀ h₃, by linarith, ?_, ?_, ?_⟩
   · rw [hh₁, h₂]; field_simp; ring
   · rw [h₂]; field_simp
   · rw [hh₁, h₂]; ring
 
 example := met_navzgor 30 (-10) 10 10 2 40 3 45 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num)
 
 /-- Žogo ujamemo na višini meta: h = 0 pri t > 0. Vzpon traja t_v = v₀/g (`met_navzgor`), kar je polovica.
 obrazec: »t_{\text{vzpon}} = \dfrac{t}{2}« -/
@@ -471,7 +471,7 @@ example := met_s_stolpa 20 (Real.pi / 6) 10 3 15 0 (30 * √3) (10 * √3) 10
 
 /-! ## Graf hitrosti -/
 
-/-- Opravljena pot je ploščina pod grafom v(t): hitrost je odvod poti, zato je razlika leg integral hitrosti.
+/-- Opravljena pot je ploščina pod grafom v(t) (v ≥ 0): hitrost je odvod poti, zato je razlika leg integral hitrosti.
 obrazec: »s = \text{ploščina pod grafom } v(t)«
 obrazec: »s = \text{ploščina pod grafom}« -/
 theorem pot_je_ploscina (x v : ℝ → ℝ) (T : ℝ) (hx : ∀ t, HasDerivAt x (v t) t) (hv : Continuous v) :

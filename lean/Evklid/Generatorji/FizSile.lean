@@ -20,17 +20,15 @@ private theorem koren {x y : ℝ} (hx : 0 ≤ x) (h : x ^ 2 = y) : x = √y := b
 
 /-! ## Teža in drugi Newtonov zakon -/
 
-/-- Teža je F_g = m·g; na Luni in Marsu je drugačen le težni pospešek (g je g_L oziroma g_M).
-obrazec: »F_g = m \cdot g_L«
-obrazec: »F_g = m \cdot g_M«
-obrazec: »F_L = m \cdot g_L«
+/-- Teža je F_g = m·g; na Luni in Marsu je drugačen le težni pospešek. Ko telo miruje, ga podlaga ali tehtnica drži
+s silo N, ki je enaka teži (pritisna sila, vzmetna tehtnica).
 obrazec: »F_p = m \cdot g«
 obrazec: »m = \dfrac{F_g}{g}«
 obrazec: »m = \dfrac{F_g}{g_M}«
 obrazec: »F = F_g« -/
 theorem teza (m g F N : ℝ) (hg : 0 < g) (h : F = m * g) (hN : N - F = m * 0) :
-    F = m * g ∧ m = F / g ∧ N = F := by
-  refine ⟨h, by rw [h]; field_simp, by linarith⟩
+    N = m * g ∧ m = F / g ∧ N = F := by
+  refine ⟨by linarith, by rw [h]; field_simp, by linarith⟩
 
 example := teza 63 1.62 102.06 102.06 (by norm_num) (by norm_num) (by norm_num)
 
@@ -46,7 +44,18 @@ theorem skupna_masa (g M₂ M₃ F₁ F₂ F : ℝ) (m : Fin 3 → ℝ) (h₂ : 
 example := skupna_masa 10 46 90 160 300 460 (fun i => 16 + 14 * (i : ℝ)) (by norm_num [Fin.sum_univ_two])
   (by norm_num [Fin.sum_univ_three]) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Rezultanta je F = m·a; pri pospeševanju iz mirovanja je še a = v/t.
+/-- Pri kemijski reakciji se atomi ohranijo: vrste i je v reaktantih n₁ i + n₂ i atomov, v produktu enako; atom ima maso a i.
+obrazec: »m = m_1 + m_2« -/
+theorem masa_produkta {ι : Type} (s : Finset ι) (n₁ n₂ n a : ι → ℝ) (m₁ m₂ m : ℝ) (h₁ : m₁ = ∑ i ∈ s, n₁ i * a i)
+    (h₂ : m₂ = ∑ i ∈ s, n₂ i * a i) (h : m = ∑ i ∈ s, n i * a i) (hn : ∀ i ∈ s, n₁ i + n₂ i = n i) : m = m₁ + m₂ := by
+  rw [h, h₁, h₂, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i hi => by rw [← hn i hi]; ring
+
+example := masa_produkta (Finset.range 2) (fun i => 1 - i) (fun i => 2 * i) (fun i => 1 + i) (fun i => 12 + 4 * i) 12 32 44
+  (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+  (fun i _ => by ring)
+
+/-- Rezultanta je F = m·a.
 obrazec: »a = \dfrac{F}{m}«
 obrazec: »m = \dfrac{F}{a}«
 obrazec: »a = \dfrac{F_r}{m}«
@@ -113,16 +122,18 @@ example := dva_zaboja 100 40 30 20 2 (by norm_num) (by norm_num) (by norm_num) (
 
 /-! ## Sestavljanje in razstavljanje sil -/
 
-/-- Sili na isti premici: rezultanta je vsota s predznakom, njena velikost absolutna vrednost.
+/-- Sili na isti premici, F₁ v pozitivni smeri. V isti smeri ima rezultanta velikost R, v nasprotni je S s
+predznakom (velikost T).
 obrazec: »F_R = F_1 + F_2«
 obrazec: »F_R = |F_1 - F_2|«
 obrazec: »F_R = F_1 - F_2«
 obrazec: »F_2 = F_1 - F_R« -/
-theorem vzporedne_sile (F₁ F₂ R S T : ℝ) (hR : R = F₁ + F₂) (hS : S = F₁ + -F₂) (hT : T = |S|) :
-    R = F₁ + F₂ ∧ T = |F₁ - F₂| ∧ S = F₁ - F₂ ∧ F₂ = F₁ - S := by
-  refine ⟨hR, by rw [hT, hS, sub_eq_add_neg], by linarith, by linarith⟩
+theorem vzporedne_sile (F₁ F₂ R S T : ℝ) (h₁ : 0 ≤ F₁) (h₂ : 0 ≤ F₂) (hR : R = |F₁ + F₂|)
+    (hS : S = F₁ + -F₂) (hT : T = |S|) : R = F₁ + F₂ ∧ T = |F₁ - F₂| ∧ S = F₁ - F₂ ∧ F₂ = F₁ - S := by
+  refine ⟨by rw [hR, abs_of_nonneg (by positivity)], by rw [hT, hS, sub_eq_add_neg], by linarith, by linarith⟩
 
-example := vzporedne_sile 95 130 225 (-35) 35 (by norm_num) (by norm_num) (by norm_num [abs_of_neg])
+example := vzporedne_sile 95 130 225 (-35) 35 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num [abs_of_neg])
 
 /-- V levo in v desno vleče več učencev; F_L in F_D sta vsoti njihovih sil, smer v desno je pozitivna.
 obrazec: »F_R = F_\mathrm{D} - F_\mathrm{L}« -/
@@ -205,27 +216,34 @@ theorem najvecji_naklon (m g α F : ℝ) (hm : 0 < m) (hg : 0 < g) (h : F - m * 
 
 example := najvecji_naklon 2 10 0 0 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Navpično je ravnovesje F_N = mg, trenje je F_tr = k_tr·F_N; pri enakomerni vleki je F = F_tr.
+/-- Telo drsi po vodoravni podlagi (enakomerno ali pospešeno): navpično je ravnovesje F_N = mg, trenje je F_tr =
+k_tr·F_N.
 obrazec: »k_{tr} = \dfrac{F_{tr}}{F_N},\ F_N = m g«
+obrazec: »F_{tr} = k_{tr}\, m g«
+obrazec: »k_{tr} = \dfrac{F_{tr}}{F_p}« -/
+theorem trenje_pri_drsenju (Ftr FN k m g : ℝ) (hFN : 0 < FN) (hN : FN - m * g = m * 0) (ht : Ftr = k * FN) :
+    k = Ftr / FN ∧ FN = m * g ∧ Ftr = k * (m * g) := by
+  have h : FN = m * g := by linarith
+  exact ⟨by rw [ht]; field_simp, h, by rw [ht, h]⟩
+
+example := trenje_pri_drsenju 60 200 0.3 20 10 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Pri stalni hitrosti je vodoravna sila F enaka trenju (`trenje_pri_drsenju`).
 obrazec: »F = F_{tr} = k_{tr} \cdot F_N = k_{tr}\, m g«
 obrazec: »F = k_{tr} \cdot m \cdot g«
 obrazec: »F = F_{tr} = k_{tr} \cdot m \cdot g«
-obrazec: »F_{tr} = k_{tr}\, m g«
-obrazec: »F_{tr} = k_{tr}\, m g«
 obrazec: »m = \dfrac{F}{k_{tr} \cdot g}«
-obrazec: »k_{tr} = \dfrac{F_{tr}}{F_p}«
 obrazec: »k_{tr} = \dfrac{F}{m g}« -/
-theorem trenje_na_vodoravni_podlagi (F Ftr FN k m g : ℝ) (hk : 0 < k) (hm : 0 < m) (hg : 0 < g)
+theorem enakomerna_vleka (F Ftr FN k m g : ℝ) (hk : 0 < k) (hm : 0 < m) (hg : 0 < g)
     (hN : FN - m * g = m * 0) (ht : Ftr = k * FN) (hF : F - Ftr = m * 0) :
-    k = Ftr / FN ∧ FN = m * g ∧ F = Ftr ∧ F = k * FN ∧ F = k * (m * g) ∧ Ftr = k * (m * g) ∧ m = F / (k * g) ∧
-    k = F / (m * g) := by
+    F = Ftr ∧ F = k * FN ∧ F = k * (m * g) ∧ m = F / (k * g) ∧ k = F / (m * g) := by
   obtain rfl : FN = m * g := by linarith
   obtain rfl : F = Ftr := by linarith
   subst ht
-  refine ⟨?_, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩ <;> field_simp
+  refine ⟨rfl, rfl, rfl, ?_, ?_⟩ <;> field_simp
 
-example := trenje_na_vodoravni_podlagi 60 60 200 0.3 20 10 (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num) (by norm_num) (by norm_num)
+example := enakomerna_vleka 60 60 200 0.3 20 10 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num)
 
 /-- Zavira samo trenje F_tr = k_tr·m·g, zato je m·a = k_tr·m·g.
 obrazec: »a = k_{tr}\, g«
@@ -300,19 +318,21 @@ example := potiskanje_navzgor 10 2 10 0.5 0 20 10 (by norm_num) (by norm_num) (b
 
 /-! ## Vrvi in škripci -/
 
-/-- Klada m₁ na mizi (trenje k·m₁·g) in viseča utež m₂; lahka vrv ima povsod isto silo S in telesi isti pospešek.
+/-- Klada m₁ drsi po mizi (trenje k·m₁·g), utež m₂ visi; lahka vrv ima povsod isto silo S in telesi isti pospešek.
+R₂ je rezultanta na utež.
 obrazec: »(m_1 + m_2) a = m_2 g - k_{tr} m_1 g«
 obrazec: »a = \dfrac{(m_2 - k_{tr} m_1) g}{m_1 + m_2}«
 obrazec: »a = \dfrac{(m_2 - \mu m_1) g}{m_1 + m_2}«
 obrazec: »m_2 a = m_2 g - F_v« -/
-theorem klada_in_utez (m₁ m₂ g k a S : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (h₁ : S - k * (m₁ * g) = m₁ * a)
-    (h₂ : m₂ * g - S = m₂ * a) :
+theorem klada_in_utez (m₁ m₂ g k a S R₂ : ℝ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) (h₁ : S - k * (m₁ * g) = m₁ * a)
+    (h₂ : R₂ = m₂ * g + -S) (h₃ : R₂ = m₂ * a) :
     (m₁ + m₂) * a = m₂ * g - k * m₁ * g ∧ a = (m₂ - k * m₁) * g / (m₁ + m₂) ∧ m₂ * a = m₂ * g - S := by
-  refine ⟨by linarith, ?_, h₂.symm⟩
+  refine ⟨by linarith, ?_, by linarith⟩
   rw [eq_div_iff (by positivity)]
   linarith
 
-example := klada_in_utez 3 2 10 0 4 12 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := klada_in_utez 3 2 10 0 4 12 8 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
 
 /-- Uteži na lahki vrvi čez lahek škripec brez trenja: m₁ pada, m₂ se dviga z istim pospeškom; sila v vrvi je F.
 obrazec: »a = \dfrac{(m_1 - m_2) g}{m_1 + m_2}«
@@ -423,7 +443,8 @@ example := razrezana_vzmet 4 60 150 600 2400 0.4 1 (by norm_num) (by norm_num) (
 
 /-! ## Delo, energija, moč -/
 
-/-- Delo za raztezanje vzmeti je integral sile F = k·u po raztezku; toliko prožnostne energije ima vzmet.
+/-- Delo za raztezanje vzmeti je integral sile F = k·u po raztezku; toliko prožnostne energije ima vzmet. V skrajni legi
+nihanja (v = 0) je to vsa energija nihanja.
 obrazec: »W_{pr} = \dfrac{k x^2}{2}«
 obrazec: »W = \dfrac{1}{2} k x_0^2« -/
 theorem energija_vzmeti (k x W : ℝ) (h : W = ∫ u in (0 : ℝ)..x, k * u) : W = k * x ^ 2 / 2 := by
@@ -471,8 +492,6 @@ obrazec: »W_p = W_k \;\Rightarrow\; m \cdot g \cdot h = \dfrac{m \cdot v^2}{2}�
 obrazec: »m g h = \dfrac{m v^2}{2}«
 obrazec: »v = \sqrt{2 \cdot g \cdot h}«
 obrazec: »v = \sqrt{2 g h}«
-obrazec: »v = \sqrt{2 \cdot g \cdot h}«
-obrazec: »v = \sqrt{2 g h}«
 obrazec: »m g h = \dfrac{m v^2}{2} \;\Rightarrow\; v = \sqrt{2 g h}« -/
 theorem padec_z_visine (m g h v Wp Wk : ℝ) (hm : 0 < m) (hv : 0 ≤ v) (hp : Wp = m * g * h)
     (hk : Wk = m * v ^ 2 / 2) (hE : m * 0 ^ 2 / 2 + Wp = Wk + m * g * 0) :
@@ -485,18 +504,21 @@ theorem padec_z_visine (m g h v Wp Wk : ℝ) (hm : 0 < m) (hv : 0 ≤ v) (hp : W
 example := padec_z_visine 2 10 5 10 100 100 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- Ohranitev energije pri metu: na začetku mv₀²/2, na višini h je mv²/2 + mgh.
+/-- Ohranitev energije pri metu v poljubni smeri: na začetku mv₀²/2, na višini h je mv²/2 + mgh. Pri navpičnem metu
+je na najvišji točki H hitrost nič.
+obrazec: »v = \sqrt{v_0^2 - 2 g h}«
 obrazec: »\dfrac{m v_0^2}{2} = \dfrac{m v^2}{2} + m g h«
 obrazec: »h = \dfrac{u^2}{2g}« -/
-theorem met_z_energijo (m g h v₀ v H : ℝ) (hm : 0 < m) (hg : 0 < g)
+theorem met_z_energijo (m g h v₀ v H : ℝ) (hm : 0 < m) (hg : 0 < g) (hv : 0 ≤ v)
     (hE : m * v₀ ^ 2 / 2 + m * g * 0 = m * v ^ 2 / 2 + m * g * h) (hH : m * v₀ ^ 2 / 2 = m * g * H) :
-    m * v₀ ^ 2 / 2 = m * v ^ 2 / 2 + m * g * h ∧ H = v₀ ^ 2 / (2 * g) := by
-  refine ⟨by linarith, ?_⟩
+    m * v₀ ^ 2 / 2 = m * v ^ 2 / 2 + m * g * h ∧ v = √(v₀ ^ 2 - 2 * g * h) ∧ H = v₀ ^ 2 / (2 * g) := by
+  refine ⟨by linarith, koren hv (mul_left_cancel₀ hm.ne' (by linarith)), ?_⟩
   rw [eq_div_iff (by positivity)]
   refine mul_left_cancel₀ hm.ne' ?_
   linarith
 
 example := met_z_energijo 2 10 15 20 10 20 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
 
 /-- Klanec dolžine L z naklonom α: sin α je višina skozi dolžino.
 obrazec: »h = L\sin\alpha« -/
@@ -599,17 +621,22 @@ example := izkoristek 0.8 80 100 160 2 (by norm_num) (by norm_num) (by norm_num)
 
 /-! ## Gibalna količina in trki -/
 
-/-- Pospešek je sprememba hitrosti v času Δt; po F = m·a je F·Δt = m·v₂ − m·v₁ = ΔG.
+/-- Sunek sile je integral sile po času, pri stalni (povprečni) sili F·Δt. Pospešek je sprememba hitrosti v času Δt; po
+F = m·a je sunek enak spremembi gibalne količine ΔG = m·v₂ − m·v₁.
 obrazec: »\text{sunek} = F \Delta t = \Delta G«
 obrazec: »F \Delta t = \Delta G«
 obrazec: »\Delta p = F \Delta t«
 obrazec: »F = \frac{\Delta p}{\Delta t}« -/
-theorem sunek_sile (F m a v₁ v₂ dt dG : ℝ) (hdt : 0 < dt) (ha : a = (v₂ - v₁) / dt) (hF : F = m * a)
-    (hG : dG = m * v₂ - m * v₁) : F * dt = dG ∧ F = dG / dt := by
+theorem sunek_sile (F m a v₁ v₂ dt dG sunek : ℝ) (hdt : 0 < dt) (hs : sunek = ∫ _t in (0 : ℝ)..dt, F)
+    (ha : a = (v₂ - v₁) / dt) (hF : F = m * a) (hG : dG = m * v₂ - m * v₁) :
+    sunek = F * dt ∧ F * dt = dG ∧ F = dG / dt := by
   subst ha hF hG
-  constructor <;> field_simp
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hs, intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_comm]
+  · field_simp
+  · field_simp
 
-example := sunek_sile 160 80 2 1 5 2 320 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := sunek_sile 160 80 2 1 5 2 320 _ (by norm_num) rfl (by norm_num) (by norm_num) (by norm_num)
 
 /-- Izmed hitrosti pred sunkom in po njem je ena nič (ustavljanje ali brca), druga v; velikost spremembe je mv.
 obrazec: »F \Delta t = \Delta G = m v«
@@ -721,7 +748,7 @@ theorem prozni_trk (m₁ m₂ v₁ v₂ w₁ w₂ : ℝ) (hm₁ : 0 < m₁) (hm�
 
 example := prozni_trk 1 5 12 0 (-8) 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Trk v ravnini: gibalna količina se ohrani kot vektor (krepko pisane količine so vektorji v ℝ²); enaki masi in mirujoča
+/-- Trk v ravnini: gibalna količina se ohrani kot vektor (količine s puščico so vektorji v ℝ²); enaki masi in mirujoča
 druga krogla. Pri prožnem trku se ohrani še kinetična energija, m·‖v‖²/2.
 obrazec: »\vec v_1 = \vec v_1' + \vec v_2'«
 obrazec: »v_1^2 = v_1'^2 + v_2'^2« -/
@@ -761,7 +788,6 @@ example := odboj_pod_kotom 0.5 3 4 3 (-4) 4 (by norm_num) (by norm_num) (by norm
 
 /-- A se giblje v smeri x, B v smeri y; po trku se sprimeta (hitrost v pod kotom α glede na x). Gibalna količina se
 ohrani v vsaki smeri posebej.
-obrazec: »p_A = m_A v_A«
 obrazec: »p' = \sqrt{p_A^2 + p_B^2}«
 obrazec: »v' = \frac{p'}{m_A + m_B}«
 obrazec: »\tan\beta = \frac{p_B}{p_A}«
@@ -770,14 +796,14 @@ obrazec: »m_A v_A = (m_A + m_B)\,v'\cos\alpha« -/
 theorem pravokotni_trk (mA mB vA vB v α pA pB p : ℝ) (hmA : 0 < mA) (hmB : 0 < mB) (hvA : 0 < vA)
     (hv : 0 < v) (hA : pA = mA * vA + mB * 0) (hB : pB = mA * 0 + mB * vB) (hp : p = (mA + mB) * v)
     (hx : pA = (mA + mB) * (v * Real.cos α)) (hy : pB = (mA + mB) * (v * Real.sin α)) :
-    pA = mA * vA ∧ p = √(pA ^ 2 + pB ^ 2) ∧ v = p / (mA + mB) ∧ Real.tan α = pB / pA ∧
-    mB * vB = (mA + mB) * v * Real.sin α ∧ mA * vA = (mA + mB) * v * Real.cos α := by
+    p = √(pA ^ 2 + pB ^ 2) ∧ v = p / (mA + mB) ∧ Real.tan α = pB / pA ∧ mB * vB = (mA + mB) * v * Real.sin α ∧
+    mA * vA = (mA + mB) * v * Real.cos α := by
   have hc : Real.cos α ≠ 0 := by
     intro h0
     rw [h0, hA] at hx
     have := mul_pos hmA hvA
     linarith
-  refine ⟨by linarith, koren (by rw [hp]; positivity) ?_, by rw [hp]; field_simp, ?_, by linarith, by linarith⟩
+  refine ⟨koren (by rw [hp]; positivity) ?_, by rw [hp]; field_simp, ?_, by linarith, by linarith⟩
   · rw [hp, hx, hy]
     linear_combination -((mA + mB) * v) ^ 2 * Real.sin_sq_add_cos_sq α
   · rw [hx, hy, Real.tan_eq_sin_div_cos]
