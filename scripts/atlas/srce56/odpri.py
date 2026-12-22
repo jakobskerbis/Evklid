@@ -51,4 +51,4 @@ def polje(f, a, zp):
     g = np.meshgrid(*[(LO[c] + K * np.arange(N[c]) - p)**2 for c, p in enumerate((-20.0, 25.0, 27.0))], indexing="ij", sparse=True); G = G - 9.0 * np.exp(-(g[0] + g[1] + g[2]) / 160.0)
     M2 = cevi_(["aorta", "pljucno-deblo"], lambda k: 2.4); yv = np.clip((LO[1] + K * np.arange(N[1]) - 14) / 18, 0, 1)[None, :, None]; G2 = smax(smax(G2, 11.0 - 6.5 * yv - f["cRV"], 3.0), 0.4 - M2, 3.0)  # pretin, aorta in pljučno deblo ostanejo
     G = smax(smin(G, G2, 2.0), 0.4 - cevi_(CELE, lambda k: 3.2 if k == "aorta" else 2.2), 3.0)
-    x_ = LO[0] + K * np.arange(N[0]); uho = np.maximum(f["uhd"] - 2.6 + 12.0 * np.clip((-33 - x_) / 7, 0, 1)[:, None, None], -0.25 - f["Oz"]); return smin(G, uho, 1.0).astype(np.float32)
+    x_ = LO[0] + K * np.arange(N[0]); uho = np.maximum(f["uhd"] - 6.0 + 15.0 * np.clip((-33 - x_) / 7, 0, 1)[:, None, None], 0.4 - f["Oz"]); return smin(G, uho, 1.0).astype(np.float32)

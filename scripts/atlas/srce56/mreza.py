@@ -8,6 +8,7 @@ from polja import LO, K, N
 from orodja import *
 from cevi import *
 from zile_zaklopke import lupina
+from anatomija import ZILE
 import odpri
 
 e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
@@ -62,7 +63,8 @@ def opis(P, f, a, zp, m):
     o = np.full((len(ZILE_RED), len(P)), 99.0); t = {}
     for i, k in enumerate(ZILE_RED):  # razdalja do osi − polmer: hitreje kot polna polja žil
         A = a["osi"][k]; d, j = cKDTree(A[:, :3]).query(P); o[i] = d - A[j, 3]; t[k] = j / len(A)
-    q["zila"] = o.argmin(0); q["zd"] = o.min(0); return q
+    for k, r in (("aorta", 15.0), ("pljucno-deblo", 14.8)): i = ZILE_RED.index(k); o[i] = np.minimum(o[i], np.linalg.norm(P - a["sin"][k][0], axis=1) - r)  # izbokline ob zaklopkah
+    q["zila"] = (o - np.array([ZILE[k][2] for k in ZILE_RED])[:, None]).argmin(0); q["zd"] = o.min(0); return q
 
 
 def razdeli(P, q, a):
@@ -214,9 +216,13 @@ def main(m, naprava):
         najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
         if (vz(G, x["P"]) > 1).sum() > 14: najo[x["ime"]] = max(najo.get(x["ime"], 0), x["r"].max())
     ost = [x for x in zz["zile"] if x["r"].max() >= c["rmin"]]; gl_ = {x["ime"]: x["r"].max() for x in sorted(ost, key=lambda x: x["r"].max())}
-    def visi(x):  # tanka veja, katere začetek ni ob nobeni drugi narisani žili
-        dr = [y["P"][y["r"] >= c["rmin"] * 0.8] for y in ost if y is not x and y["vrsta"] == x["vrsta"]]; return x["r"].max() < 1.0 and x["r"].max() < gl_.get(x["ime"], 0) and np.linalg.norm(np.vstack(dr) - x["P"][0], axis=1).min() > 2.5
-    odpadle = [id(x) for x in ost if visi(x)]; print("veje brez izvora", len(odpadle), "od", len(ost))
+    odpadle = []
+    for x in ost:  # tanka veja, katere začetek ni ob nobeni drugi narisani žili, se podaljša do najbližje; če je ta predaleč, odpade
+        dr = np.vstack([y["P"][y["r"] >= c["rmin"] * 0.8] for y in ost if y is not x and y["vrsta"] == x["vrsta"]]); d = np.linalg.norm(dr - x["P"][0], axis=1); j = int(d.argmin())
+        if x["r"].max() >= 1.0 or x["r"].max() >= gl_[x["ime"]] or d[j] < 2.0: continue
+        if d[j] > 12.0: odpadle.append(id(x)); continue
+        n = max(3, int(d[j])); t = np.linspace(0, 1, n)[:, None]; P = dr[j] * (1 - t) + x["P"][0] * t; P[1:] = na_nivo(f["S"], P[1:], -0.3 * x["r"][0]); x["P"], x["r"] = np.vstack([P[:-1], x["P"]]), np.r_[np.full(n - 1, x["r"][0]), x["r"]]
+    print("veje brez izvora", len(odpadle), "od", len(ost))
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
         if id(x) in odpadle: continue
