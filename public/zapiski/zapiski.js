@@ -66,6 +66,7 @@ export const errText = (err) => {
   if (c === "zapiski_neucno") return t("zap.errUnrelated");
   if (c === "zapiski_snov") return t("zap.errSubject");
   if (c === "zapiski_prazno" || c === "zapiski_ai") return t("zap.errEmpty");
+  if (c === "zapiski_kviz_star") return t("zap.errOldQuiz");
   return err?.message || String(err);
 };
 

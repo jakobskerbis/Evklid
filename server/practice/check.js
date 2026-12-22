@@ -181,7 +181,8 @@ function parseScientific(input, ans = null) {
 
 // Izraz namesto števila (»5√7«, »√(49)«, »3 + 4«): vrednost izraza brez spremenljivk ali null.
 // math: { parse, compile } iz public/graph/math.js (strežnik in vaje brez povezave ga podata v opts.math).
-const MATH_TAIL = /^(?:[√∛^²³(*·×+\-−/]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
+// AUDIT-264: vse nadpisane števke in predznak (»2⁴«, »10⁻²«), ne le ² in ³: prej »10 z enoto ⁴« → »1000-krat premajhen«
+const MATH_TAIL = /^(?:[√∛^⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺(*·×+\-−/]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
 function constNode(n) {
   if (!n || typeof n !== "object") return true;
   if (n.k === "var") return false;
@@ -198,8 +199,17 @@ function studentText(input, math, dot = false) {
   return math.numberText ? math.numberText(s, !dot) : s;
 }
 // own: false za zapis iz naloge (decimalna pika), ne za učenčev odgovor.
+// Vadnica na telefonu nima math: »2⁴«, »3^2«, »2^(−1)« vseeno prepozna kot potenco (AUDIT-264), drugo ne.
+const POWER = /^(\d+(?:[.,]\d+)?)\s*(?:\^\s*(?:\(\s*([+-]?\d{1,3})\s*\)|([+-]?\d{1,3}))|([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3}))$/;
+function powerValue(input, dot) {
+  const m = POWER.exec(westernDigits(String(input).trim()).replace(/[−–]/g, "-"));
+  if (!m || (dot && m[1].includes(","))) return null;
+  const n = Number(m[2] ?? m[3] ?? [...m[4]].map((c) => SUPER[c]).join(""));
+  const v = Number(m[1].replace(",", ".")) ** n;
+  return Number.isFinite(v) ? v : null;
+}
 function exprValue(input, math, { own = true, dot = false } = {}) {
-  if (!math) return null;
+  if (!math) return own ? powerValue(input, dot) : null;
   try {
     const node = math.parse(own ? studentText(input, math, dot) : String(input).trim());
     if (!constNode(node) || node.k === "num" || node.k === "cmp") return null;
