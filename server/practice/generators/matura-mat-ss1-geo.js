@@ -268,7 +268,7 @@ function premicaL2(r) {
   const ms = [];
   if (s < 0) {
     ms.push({ value: -e.base, why: "Naklonski kot je med $0^\\circ$ in $180^\\circ$. Pri negativnem $k$ je top." });
-    ms.push({ value: e.base, why: "Premica s negativnim smernim koeficientom pada, zato je naklonski kot top." });
+    ms.push({ value: e.base, why: "Premica z negativnim smernim koeficientom pada, zato je naklonski kot top." });
   }
   if (e.dual) ms.push({ value: s > 0 ? e.dual : 180 - e.dual, why: "Zamenjal si $30^\\circ$ in $60^\\circ$: $\\tan 60^\\circ = \\sqrt{3}$, $\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$." });
   else ms.push({ value: s > 0 ? 135 : 45, why: "$\\tan 45^\\circ = 1$; pri $k = -1$ je kot top." });
