@@ -1,58 +1,19 @@
 {
  "organ": "ledvica",
- "vir": "HuBMAP Human Reference Atlas (CC BY 4.0; ovojnica, skorja, piramide, papile, ledvični sinus) in Z-Anatomy (CC BY-SA 4.0; sečevod); ledvični meh s čašicami, ledvična vena in arterija z vejami ter nadledvična žleza so lastna geometrija Evklid (scripts/atlas/ledvica-sinus.py, nadledvicnica_lastna v izvozi-organe.py); izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "Lastna geometrija Evklid (scripts/atlas/ledvica56): ledvica, sredica, votli sistem, žilni drevesi, maščoba sinusa, sečevod in nadledvična žleza po anatomskih merah; lega papil in osi piramid po HuBMAP Human Reference Atlas (CC BY 4.0)",
  "tkiva": {
   "ovojnica": {
    "hrap": 0.8,
    "lak": 0,
    "lakHrap": 0.48,
-   "sijaj": 0.03,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#8a372c",
-   "sijajBarva": "#ffb0a0",
-   "rob": 0.2,
-   "robBarva": "#ff8070",
-   "relief": 0.25,
-   "lise": 0.3,
-   "liseBarva": "#c06050",
+   "barva": "#7f3427",
+   "sijajBarva": "#ffc9b8",
+   "rob": 0.05,
+   "robBarva": "#ff9a86",
    "rez": "#b8634a",
-   "senca": 0.3,
-   "sencaBarva": "#4a1510",
-   "aoTekstura": 0.6,
-   "mapa": false,
-   "detajl": true,
-   "rezSum": 1,
-   "rezCelice": [
-    {
-     "mera": 0.0007,
-     "jedroMoc": 0.55,
-     "jedro": "#7c2a22",
-     "jedroR": 0.24,
-     "ton": 0.1
-    }
-   ],
-   "rezZarki": {
-    "sredisce": [
-     0.004,
-     -0.02316,
-     0.00084
-    ],
-    "sredisce2": [
-     0.004,
-     0.00884,
-     0.00084
-    ],
-    "gostota": 60,
-    "moc": 0.18,
-    "barva": "#d2917a",
-    "visina": 0.15,
-    "notranjaMoc": 0
-   },
-   "zile": 0.4,
-   "zileSirina": 0.00022,
-   "zileBarva": "#5e1a18",
+   "aoTekstura": 0.9,
    "rezPresek": {
     "vrsta": -1,
     "trak": true,
@@ -70,7 +31,7 @@
       -0.4983,
       0.867,
       0,
-      0.0149,
+      0.0195,
       0.42,
       0.0019
      ],
@@ -81,7 +42,7 @@
       0.4983,
       0.867,
       0,
-      0.0084,
+      0.0183,
       0.42,
       0.0019
      ],
@@ -92,7 +53,7 @@
       0.9243,
       0.3818,
       0,
-      0.0119,
+      0.015,
       0.42,
       0.0019
      ],
@@ -103,7 +64,7 @@
       0.9988,
       -0.0499,
       0,
-      0.0117,
+      0.0127,
       0.42,
       0.0019
      ],
@@ -114,7 +75,7 @@
       0.9243,
       -0.3818,
       0,
-      0.0147,
+      0.0153,
       0.42,
       0.0019
      ],
@@ -125,7 +86,7 @@
       0.4512,
       -0.8924,
       0,
-      0.0142,
+      0.0174,
       0.42,
       0.0019
      ],
@@ -136,7 +97,7 @@
       -0.3987,
       -0.9171,
       0,
-      0.0103,
+      0.0195,
       0.42,
       0.0019
      ]
@@ -203,56 +164,19 @@
      "moc": 0.85
     }
    },
-   "celice": [
-    {
-     "mera": 0.0009,
-     "ton": 0.14,
-     "moc": 0.12,
-     "stena": "#a85444",
-     "sirina": 0.1
-    }
-   ]
+   "hrapMnozilnik": 0.92,
+   "aoPbr": 0.5,
+   "spekular": 0.9
   },
   "skorja": {
    "hrap": 0.34,
-   "lak": 0.3,
-   "lakHrap": 0.35,
-   "sijaj": 0.2,
+   "lak": 0.25,
+   "lakHrap": 0.7,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#9c4434",
+   "barva": "#a4533f",
    "rez": "#b8634a",
    "sijajBarva": "#ffb0a0",
-   "mapa": false,
-   "detajl": true,
-   "rezSum": 1,
-   "rezCelice": [
-    {
-     "mera": 0.0007,
-     "jedroMoc": 0.55,
-     "jedro": "#7c2a22",
-     "jedroR": 0.24,
-     "ton": 0.1
-    }
-   ],
-   "rezZarki": {
-    "sredisce": [
-     0.004,
-     -0.02316,
-     0.00084
-    ],
-    "sredisce2": [
-     0.004,
-     0.00884,
-     0.00084
-    ],
-    "gostota": 60,
-    "moc": 0.18,
-    "barva": "#d2917a",
-    "visina": 0.15,
-    "notranjaMoc": 0
-   },
    "rezPresek": {
     "vrsta": 0,
     "polno": true,
@@ -269,7 +193,7 @@
       -0.4983,
       0.867,
       0,
-      0.0149,
+      0.0195,
       0.42,
       0.0019
      ],
@@ -280,7 +204,7 @@
       0.4983,
       0.867,
       0,
-      0.0084,
+      0.0183,
       0.42,
       0.0019
      ],
@@ -291,7 +215,7 @@
       0.9243,
       0.3818,
       0,
-      0.0119,
+      0.015,
       0.42,
       0.0019
      ],
@@ -302,7 +226,7 @@
       0.9988,
       -0.0499,
       0,
-      0.0117,
+      0.0127,
       0.42,
       0.0019
      ],
@@ -313,7 +237,7 @@
       0.9243,
       -0.3818,
       0,
-      0.0147,
+      0.0153,
       0.42,
       0.0019
      ],
@@ -324,7 +248,7 @@
       0.4512,
       -0.8924,
       0,
-      0.0142,
+      0.0174,
       0.42,
       0.0019
      ],
@@ -335,7 +259,7 @@
       -0.3987,
       -0.9171,
       0,
-      0.0103,
+      0.0195,
       0.42,
       0.0019
      ]
@@ -362,50 +286,46 @@
      "vena": "#4a4f9a",
      "moc": 0.85
     }
-   }
+   },
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.9
   },
   "piramida": {
    "hrap": 0.34,
-   "lak": 0.3,
-   "lakHrap": 0.35,
-   "sijaj": 0.2,
+   "lak": 0.25,
+   "lakHrap": 0.7,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#6d2622",
+   "barva": "#7a2622",
    "rez": "#8c302a",
    "sijajBarva": "#ff9a90",
-   "mapa": false,
-   "detajl": true
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.9
   },
   "papila": {
    "hrap": 0.34,
-   "lak": 0.12,
-   "lakHrap": 0.35,
-   "sijaj": 0.08,
+   "lak": 0.25,
+   "lakHrap": 0.7,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#a65a4c",
+   "barva": "#c98a7a",
    "rez": "#c48676",
    "sijajBarva": "#ffd0c0",
-   "mapa": false,
-   "detajl": true,
-   "vrstni": -4
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.9
   },
   "secevod": {
    "hrap": 0.34,
-   "lak": 0.3,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.28,
+   "lakHrap": 0.7,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#e3cdb0",
+   "barva": "#d5aa8a",
    "rez": "#d8bc98",
    "sijajBarva": "#ffffff",
-   "mapa": false,
-   "detajl": true,
    "rezVotlina": {
     "barva": "#d9bfa2",
     "senca": "#6f4a3c",
@@ -420,26 +340,23 @@
     "samoRob": true,
     "rob": 0.00038,
     "robBarva": "#f0e2cf"
-   }
+   },
+   "rob": 0.04,
+   "aoPbr": 0.6,
+   "aoTekstura": 0.9
   },
   "arterija": {
-   "hrap": 0.5,
+   "hrap": 0.47,
    "lak": 0.22,
-   "lakHrap": 0.45,
-   "sijaj": 0.1,
+   "lakHrap": 0.42,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#ad2521",
+   "barva": "#b32a22",
    "rez": "#c0453b",
    "sijajBarva": "#ff9a90",
-   "rob": 0.2,
+   "rob": 0.05,
    "robBarva": "#ff6458",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
-   "relief": 0.25,
-   "rezSum": 0.4,
+   "aoTekstura": 0.6,
    "rezLak": 0.4,
    "rezPresek": {
     "vrsta": 4,
@@ -458,26 +375,21 @@
     }
    },
    "orm": false,
-   "normala": 0
+   "normala": 0,
+   "aoPbr": 0.7
   },
   "vena": {
-   "hrap": 0.5,
+   "hrap": 0.47,
    "lak": 0.22,
-   "lakHrap": 0.45,
-   "sijaj": 0.1,
+   "lakHrap": 0.42,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#3f5298",
+   "barva": "#4a5190",
    "rez": "#6474c0",
    "sijajBarva": "#9db8ff",
-   "rob": 0.18,
+   "rob": 0.05,
    "robBarva": "#6f93ff",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
-   "relief": 0.25,
-   "rezSum": 0.4,
+   "aoTekstura": 0.6,
    "rezLak": 0.4,
    "rezPresek": {
     "vrsta": 4,
@@ -496,45 +408,39 @@
     }
    },
    "orm": false,
-   "normala": 0
+   "normala": 0,
+   "aoPbr": 0.7
   },
   "nadledvicna": {
    "hrap": 0.34,
-   "lak": 0.3,
-   "lakHrap": 0.35,
-   "sijaj": 0.2,
+   "lak": 0.22,
+   "lakHrap": 0.75,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 110,
-   "barva": "#c9a468",
+   "barva": "#cc9449",
    "rez": "#5e3b32",
    "sijajBarva": "#ffe0a0",
-   "lise": 0.15,
-   "liseBarva": "#dcc08a",
-   "mapa": false,
-   "detajl": true,
    "rezPresek": {
     "vrsta": -2,
     "polno": true,
     "rob": 0.003,
     "robBarva": "#d6a640"
-   }
+   },
+   "rob": 0.04,
+   "aoPbr": 0.5,
+   "aoTekstura": 0.9
   },
   "meh": {
-   "hrap": 0.38,
-   "lak": 0.6,
-   "lakHrap": 0.18,
-   "sijaj": 0.4,
+   "hrap": 0.46,
+   "lak": 0.22,
+   "lakHrap": 0.4,
+   "sijaj": 0.04,
    "ao": 0.8,
-   "zrno": 0.05,
-   "f": 90,
-   "barva": "#dcc6a4",
+   "barva": "#d5aa8a",
    "rez": "#eee0c6",
    "sijajBarva": "#ffffff",
-   "rob": 0.15,
+   "rob": 0.04,
    "robBarva": "#fff4dc",
-   "mapa": false,
-   "detajl": true,
    "rezVotlina": {
     "barva": "#a88a72",
     "senca": "#5e3a30",
@@ -553,7 +459,144 @@
     "skleniBrezRoba": true
    },
    "orm": false,
-   "normala": 0
+   "normala": 0,
+   "aoPbr": 0.7
+  },
+  "mascoba": {
+   "barva": "#e0bb77",
+   "lak": 0.22,
+   "lakHrap": 0.75,
+   "sijaj": 0.05,
+   "sijajBarva": "#fff0c8",
+   "rob": 0.05,
+   "robBarva": "#ffe2a0",
+   "aoPbr": 0.6,
+   "aoTekstura": 0.9
+  },
+  "povrsina-p": {
+   "barva": "#7f3427",
+   "lak": 0.06,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "spekular": 0.45
+  },
+  "skorja-p": {
+   "barva": "#b0654f",
+   "lak": 0.06,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "spekular": 0.45
+  },
+  "piramida-p": {
+   "barva": "#7a2622",
+   "lak": 0.06,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "spekular": 0.45
+  },
+  "papila-p": {
+   "barva": "#c98a7a",
+   "lak": 0.06,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "spekular": 0.45
+  },
+  "arterija-p": {
+   "barva": "#b32a22",
+   "lak": 0.3,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true
+  },
+  "vena-p": {
+   "barva": "#4a5190",
+   "lak": 0.3,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true
+  },
+  "meh-p": {
+   "barva": "#e6c9ae",
+   "lak": 0.34,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true
+  },
+  "secevod-p": {
+   "barva": "#d5aa8a",
+   "lak": 0.34,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true
+  },
+  "mascoba-p": {
+   "barva": "#e0bb77",
+   "lak": 0.24,
+   "lakHrap": 0.78,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true
+  },
+  "nadledvicna-p": {
+   "barva": "#cc9449",
+   "lak": 0.06,
+   "lakHrap": 0.72,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "spekular": 0.45
   }
  },
  "deli": [
@@ -566,7 +609,8 @@
    "opis": "Tanka, čvrsta vezivna plast, ki obdaja ledvico in jo varuje.",
    "opisStudij": "Capsula fibrosa se pri zdravi ledvici lahko odlušči; zunaj nje sta capsula adiposa (perirenalna maščoba) in fascia renalis (Gerota), ki obdaja tudi nadledvično žlezo.",
    "vozlisca": [
-    "kidney_capsule_L (HRA)"
+    "Kidney capsule L (lastno)",
+    "Kidney capsule L cut (lastno)"
    ]
   },
   {
@@ -579,8 +623,8 @@
    "opis": "Zunanja plast z ledvičnimi telesci, kjer se iz krvi precedi primarni seč.",
    "opisStudij": "V skorji so ledvična telesca (glomerul in Bowmanova kapsula, okoli milijon nefronov na ledvico), proksimalne in distalne zvite cevke; columnae renales segajo med piramide. Glomerulna filtracija obeh ledvic je okoli 120 ml/min (180 l/dan).",
    "vozlisca": [
-    "outer_cortex_of_kidney_L (HRA)",
-    "renal_column_L (HRA)"
+    "Kidney cortex L (lastno)",
+    "Kidney cortex L cut (lastno)"
    ]
   },
   {
@@ -593,15 +637,16 @@
    "opis": "Progaste piramide sredice s cevkami, ki seč zgostijo in ga vodijo k papilam.",
    "opisStudij": "8–18 piramid; v njih Henlejeve zanke, vasa recta in zbiralca. Protitočni mehanizem ustvari hipertonično intersticijsko tekočino (do okoli 1200 mOsm/kg), da ADH lahko zgosti seč. Piramida s pripadajočo skorjo je ledvični reženj.",
    "vozlisca": [
-    "renal_pyramid_L_a (HRA)",
-    "renal_pyramid_L_b (HRA)",
-    "renal_pyramid_L_c (HRA)",
-    "renal_pyramid_L_d (HRA)",
-    "renal_pyramid_L_e (HRA)",
-    "renal_pyramid_L_f (HRA)",
-    "renal_pyramid_L_g (HRA)",
-    "renal_pyramid_L_h (HRA)",
-    "renal_pyramid_L_i (HRA)"
+    "Renal pyramid a (lastno)",
+    "Renal pyramid b (lastno)",
+    "Renal pyramid c (lastno)",
+    "Renal pyramid e (lastno)",
+    "Renal pyramid g (lastno)",
+    "Renal pyramid h (lastno)",
+    "Renal pyramid i (lastno)",
+    "Renal pyramid k (lastno)",
+    "Renal pyramid m (lastno)",
+    "Renal pyramids cut (lastno)"
    ]
   },
   {
@@ -613,21 +658,23 @@
    "opis": "Vrhovi piramid, iz katerih kaplja seč v ledvične čašice.",
    "opisStudij": "Na vrhu papile se odpirajo papilarni vodi (ductus papillares, Bellinijevi) v area cribrosa; vsako papilo objema mala čašica. Pri papilarni nekrozi (analgetiki, sladkorna bolezen) odmrejo.",
    "vozlisca": [
-    "renal_papilla_L_a (HRA)",
-    "renal_papilla_L_b (HRA)",
-    "renal_papilla_L_c (HRA)",
-    "renal_papilla_L_d (HRA)",
-    "renal_papilla_L_e (HRA)",
-    "renal_papilla_L_f (HRA)",
-    "renal_papilla_L_g (HRA)",
-    "renal_papilla_L_h (HRA)",
-    "renal_papilla_L_i (HRA)"
+    "Renal papilla a (lastno)",
+    "Renal papilla b (lastno)",
+    "Renal papilla c (lastno)",
+    "Renal papilla e (lastno)",
+    "Renal papilla g (lastno)",
+    "Renal papilla h (lastno)",
+    "Renal papilla i (lastno)",
+    "Renal papilla k (lastno)",
+    "Renal papilla m (lastno)",
+    "Renal papillae cut (lastno)"
    ]
   },
   {
    "id": "meh",
    "vozlisca": [
-    "Evklid renal pelvis and calyces (lastno)"
+    "Evklid renal pelvis and calyces (lastno)",
+    "Evklid renal pelvis and calyces cut (lastno)"
    ],
    "ime": "Ledvični meh in čašice",
    "la": "Pelvis renalis, calices renales",
@@ -645,7 +692,21 @@
    "opis": "Mišična cev, ki seč iz ledvičnega meha s krčenjem potiska v sečni mehur.",
    "opisStudij": "Dolg 25–30 cm, premer 3–5 mm; peristaltika 1–5 valov na minuto. Ožine: pieloureterični prehod, križanje z iliakalnimi žilami, prehod skozi steno mehurja (ventilni mehanizem proti refluksu). Pri ženskah ga križa a. uterina (»voda pod mostom«).",
    "vozlisca": [
-    "Ureter.l"
+    "Ureter (lastno)",
+    "Ureter cut (lastno)"
+   ]
+  },
+  {
+   "id": "mascoba-sinusa",
+   "ime": "Maščevje ledvičnega sinusa",
+   "la": "Corpus adiposum sinus renalis",
+   "barva": "#e8c46a",
+   "opisOs": "Mehka maščoba, ki obdaja žile in čašice v ledvici.",
+   "opis": "Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiski.",
+   "opisStudij": "Izpolnjuje sinus renalis med čašicami, mehom ter vejami ledvične arterije in vene; skozi hilus prehaja v capsula adiposa (perirenalno maščobo). S starostjo in ob krčenju ledvice se pomnoži (lipomatoza sinusa).",
+   "vozlisca": [
+    "Renal sinus fat (lastno)",
+    "Renal sinus fat cut (lastno)"
    ]
   },
   {
@@ -657,7 +718,8 @@
    "opis": "Pripelje kri iz aorte in se v ledvičnem sinusu razveji med piramide do skorje.",
    "opisStudij": "Izhaja iz aorte v višini L1–L2; desna je daljša in poteka za spodnjo votlo veno. V hilusu se deli v segmentne arterije (končne, brez anastomoz), te v stebrih v interlobarne, ob osnovi piramid v arkuatne, nato interlobularne in vas afferens. Pretok obeh ledvic je ≈ 1,1 l/min (20 % minutnega volumna).",
    "vozlisca": [
-    "Renal artery (lastno)"
+    "Renal artery (lastno)",
+    "Renal artery cut (lastno)"
    ]
   },
   {
@@ -669,7 +731,8 @@
    "opis": "Odvede prečiščeno kri iz ledvice v spodnjo votlo veno.",
    "opisStudij": "Leži pred arterijo; leva je daljša, poteka med aorto in a. mesenterica superior tik pod njenim izstopom (sindrom hrestača) in sprejme levo gonadno ter nadledvično veno. Leva gonadna vena se izliva pravokotno, zato je levostranska varikokela pogostejša.",
    "vozlisca": [
-    "Renal vein (lastno)"
+    "Renal vein (lastno)",
+    "Renal vein cut (lastno)"
    ]
   },
   {
@@ -681,7 +744,8 @@
    "opis": "Žleza z notranjim izločanjem na vrhu ledvice; izloča adrenalin in kortizol.",
    "opisStudij": "Skorja: zona glomerulosa (aldosteron), fasciculata (kortizol), reticularis (androgeni); sredica iz celic nevralnega grebena (adrenalin, noradrenalin). Desna je piramidasta, leva polmesečasta; tri arterije, ena vena (desna v spodnjo votlo veno, leva v ledvično).",
    "vozlisca": [
-    "Suprarenal gland.l"
+    "Suprarenal gland (lastno)",
+    "Suprarenal gland cut (lastno)"
    ]
   }
  ],
@@ -697,14 +761,22 @@
    }
   ],
   "brezPokrova": [
+   "ovojnica",
+   "skorja",
    "piramide",
-   "papile"
+   "papile",
+   "meh",
+   "secevod",
+   "mascoba-sinusa",
+   "ledvicna-arterija",
+   "ledvicna-vena",
+   "nadledvicna"
   ]
  },
  "pogledi": {
   "celota": {
    "pogled": [
-    -0.35,
+    -0.3,
     0.1,
     1
    ],
@@ -714,7 +786,28 @@
     "ledvicna-arterija",
     "ledvicna-vena",
     "nadledvicna"
-   ]
+   ],
+   "skrijTkiva": [
+    "povrsina-p",
+    "skorja-p",
+    "piramida-p",
+    "papila-p",
+    "arterija-p",
+    "vena-p",
+    "meh-p",
+    "secevod-p",
+    "mascoba-p",
+    "nadledvicna-p"
+   ],
+   "okvir": {
+    "sredisce": [
+     -0.004,
+     0.0025,
+     0.001
+    ],
+    "polmer": 1.06,
+    "polmerTelefon": 1.08
+   }
   },
   "prerez": {
    "pogled": [
@@ -735,11 +828,23 @@
    ],
    "okvir": {
     "sredisce": [
-     0,
-     0.0043,
+     -0.003,
+     0.0025,
      0.00084
-    ]
-   }
+    ],
+    "polmer": 1.06,
+    "polmerTelefon": 1.08
+   },
+   "skrijTkiva": [
+    "ovojnica",
+    "skorja",
+    "arterija",
+    "vena",
+    "meh",
+    "secevod",
+    "mascoba",
+    "nadledvicna"
+   ]
   }
  },
  "podrobnosti": {
@@ -769,8 +874,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 175133,
-  "telefon": 57055
+  "racunalnik": 233524,
+  "telefon": 75246
  },
  "luci": [
   {

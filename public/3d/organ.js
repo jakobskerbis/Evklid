@@ -1612,7 +1612,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       rezPlosca.mesh.material = ucne ? rezPlosca.ucna : rezPlosca.real;
     }
     for (const m of meshi) {
-      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !skrijMreze.has(m.userData.del);
+      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !(skrijMreze.has(m.userData.del) && !podatki.tkiva?.[m.userData.tkivo]?.naRezu); // naRezu: tkivo je del rezne ploskve (ledvica: piramide-p)
       m.userData.naRisbi = skrijMreze.has(m.userData.del) && m.userData.stran !== skrijStran; // del ostane na seznamu
       for (const c of m.children) c.visible = rezi;
       // rezPresek.samoPresek: v prerezu ostane od cevi le presek na ravnini (kot rezina); neprerezane cevi za ravnino ne
