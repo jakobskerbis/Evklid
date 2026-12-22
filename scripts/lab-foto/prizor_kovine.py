@@ -21,7 +21,8 @@ BAT = dict(r=14.5, dolzina=171.0, rocaj=8.0, rr=12.0)   # brušen stekleni bat; 
 SONDA = dict(r=2.0, dolzina=130.0, rocaj=35.0, rr=5.0)   # sonda digitalnega termometra Ø 4 × 130 mm (ocena)
 KOV = dict(x=0.0, y=-5.0, dno=2.0)                       # sredina kovine na notranjem dnu (obe posodi: dno 2,0 mm)
 ZVITEK = dict(R=8.0, d=0.2, w=3.0, x0=-16.0, x1=16.0, L=480.0)   # Mg trak 3 × 0,2 mm, navit (0,5 g = 480 mm)
-TRAK = dict(L=28.0, w=10.0, d=0.25, lok=1.5)            # trak (folija) Zn/Fe/Cu 10 × 0,25 mm, največ 28 mm (0,5 g Zn)
+# trak (folija) Zn/Fe/Cu 10 × 0,25 mm, največ 28 mm (0,5 g Zn): stoji na daljšem robu tik za sprednjo steno, da raztopina ne skrije prevleke
+TRAK = dict(L=28.0, w=10.0, d=0.25, lok=5.0, y=-17.5)
 ZRNCA = dict(N=21, d=3.0)                                # zrnca Ø 3 mm kot v modelu (0,5 g Mg = 20,3 zrnca)
 PRAH = dict(nasip=32.0, fi=0.5, m=0.5, rho=1.738)        # kupček prahu: 0,5 g Mg pri nasipni gostoti 50 % (ocena)
 ID_MAX = 0.9                                             # vrednosti v slojih »id« so 0 … 0,9 (ozadje 1)
@@ -99,15 +100,16 @@ def zvitek(ime, mat, zb):
 
 
 def trak(ime, mat, zb):
-    """Trak (folija) 10 × 0,25 mm, rahlo upognjen (lok 1,5 mm), konca na dnu."""
+    """Trak (folija) 10 × 0,25 mm, ukrivljen v loku (tloris, 5 mm), zato stoji na daljšem robu in kaže ploskev proti kameri:
+    ležečega bi kamera, ki gleda skoraj vodoravno, videla le z roba (0,25 mm)."""
     T = TRAK
     n = 40
     V, F = [], []
     for i in range(n + 1):
         x = -T["L"] / 2 + T["L"] * i / n
-        zb_ = KOV["dno"] + T["lok"] * (1 - (2 * x / T["L"]) ** 2)
-        for y, z in ((-T["w"] / 2, 0), (T["w"] / 2, 0), (T["w"] / 2, T["d"]), (-T["w"] / 2, T["d"])):
-            V.append((KOV["x"] + x, KOV["y"] + y, zb_ + z))
+        y = T["y"] - T["lok"] / 2 + T["lok"] * (2 * x / T["L"]) ** 2
+        for dy, z in ((0, 0), (T["d"], 0), (T["d"], T["w"]), (0, T["w"])):
+            V.append((KOV["x"] + x, y + dy, KOV["dno"] + z))
     for i in range(n):
         a, b = 4 * i, 4 * (i + 1)
         for k in range(4):
@@ -381,13 +383,14 @@ def kovine():
     crte = lambda Pg, x: dict(spodaj=fi(Pg, x, -40), kratka=fi(Pg, x, -29), srednja=fi(Pg, x, -24), dolga=fi(Pg, x, -16), stevilke=fi(Pg, x, -7))
     # mehurčki: navidezni obseg kovine (lom v posodi, vodoravno) in vrh kovine nad notranjim dnom
     obseg = {}
-    vis = dict(zvitek=2 * ZVITEK["R"] + ZVITEK["d"], trak=TRAK["lok"] + TRAK["d"], zrnca=ZRNCA["d"] * 0.95, prah=hp)
+    vis = dict(zvitek=2 * ZVITEK["R"] + ZVITEK["d"], trak=TRAK["w"], zrnca=ZRNCA["d"] * 0.95, prah=hp)
     pol = dict(zvitek=(ZVITEK["x0"] - 1.5, ZVITEK["x1"] + 1.5), trak=(-TRAK["L"] / 2, TRAK["L"] / 2), zrnca=(-13.5, 13.5), prah=(-rp, rp))
     for pos, (Ro_, Ri_) in (("bucka", (31.2, 30.0)), ("casa", (Rc, Ri))):
         for obl in pol:
             for ime, Pg in (("k", P), ("dno", D)):
-                a = videz_x(pol[obl][0], KOV["y"], Ro_, Ri_); b = videz_x(pol[obl][1], KOV["y"], Ro_, Ri_)
-                obseg[f"{ime}-{pos}-{obl}"] = [Pg.projekcija((a, 0, 0))[0], Pg.projekcija((b, 0, 0))[0], Pg.projekcija((KOV["x"], KOV["y"], KOV["dno"] + vis[obl]))[1]]
+                y_ = (TRAK["y"] + TRAK["lok"] / 2) if obl == "trak" else KOV["y"]   # konca traku
+                a = videz_x(pol[obl][0], y_, Ro_, Ri_); b = videz_x(pol[obl][1], y_, Ro_, Ri_)
+                obseg[f"{ime}-{pos}-{obl}"] = [Pg.projekcija((a, 0, 0))[0], Pg.projekcija((b, 0, 0))[0], Pg.projekcija((KOV["x"], TRAK["y"] if obl == "trak" else KOV["y"], KOV["dno"] + vis[obl]))[1]]
     meta = dict(
         poskus="kovine",
         sidra={

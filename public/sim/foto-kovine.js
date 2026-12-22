@@ -151,7 +151,7 @@ function okvirPlasti(P, x, y, w, hh) {
   return c;
 }
 
-// Kovina za steklom: sloj bele kovine × F0 (ali prevleka), obarvan z raztopino pred njo (pol poti: kovina je na sredini),
+// Kovina za steklom: sloj bele kovine × F0 (ali prevleka), obarvan z raztopino pred njo (kovina na sredini posode: pol poti; trak tik za sprednjo steno: razdalja do nje),
 // prikazan delež iz sloja »id« (meja: vrednost ≤ ID_MAX · f) ali pomanjšan kupček prahu.
 function kovina(o, g, meta, pre, pos, pk, st, deb) {
   const ime = `${pre}-${pos}-${pk.obl}`, sl = meta.sloji[ime];
@@ -180,8 +180,9 @@ function kovina(o, g, meta, pre, pos, pk, st, deb) {
   const c = pc && a > 0.02 ? c0.map((v, i) => v * (1 - a) + pc[i] * a) : c0;
   s("rect", { x: sl.x, y: sl.y, width: sl.w, height: sl.h, fill: rgb(c), mask: `url(#${aid})`, style: "mix-blend-mode:multiply" }, zun);
   if (st.barva) {
+    const pot = pk.obl === "trak" ? (meta[pos].notranjiPolmer + meta.kovina.trak.y) / meta[pos].lref : 0.5;
     const fid = o.id("h"), ct = s("feComponentTransfer", {}, s("filter", { id: fid, x: 0, y: 0, width: 1, height: 1, "color-interpolation-filters": "sRGB" }, o.defs));
-    ["R", "G", "B"].forEach((ch, i) => s(`feFunc${ch}`, { type: "gamma", amplitude: 1, exponent: (eksponent(st.barva[i]) / 2).toFixed(4), offset: 0 }, ct));
+    ["R", "G", "B"].forEach((ch, i) => s(`feFunc${ch}`, { type: "gamma", amplitude: 1, exponent: (eksponent(st.barva[i]) * pot).toFixed(4), offset: 0 }, ct));
     const ga = s("g", { mask: `url(#${aid})`, style: "mix-blend-mode:multiply" }, zun);
     o.slika(deb, ga, { filter: `url(#${fid})` });
   }
