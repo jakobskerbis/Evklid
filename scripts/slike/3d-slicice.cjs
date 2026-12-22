@@ -58,6 +58,20 @@ const CSS = `
       // Model iz datotek (obljuba): počakamo, da izgine kartica nalaganja; potem še nekaj sličic za AO in teksture.
       await p.waitForFunction(() => !document.querySelector(".k3-nalaganje"), null, { timeout: 60000 });
       await p.waitForTimeout(2500);
+      // Uvodni sij klikljivih delov (pregledovalnik namigniDele) ob zmanjšanem gibanju sveti 3 s: na sličico ne sodi.
+      await p.evaluate(() => {
+        const api = document.querySelector(".k3-pregled").k3Pregled;
+        const { model, kit } = api;
+        model.group.traverse((o) => o.userData.k3Sij && (o.visible = false));
+        // Organ je na strani zamaknjen navzdol zaradi gumbov nad njim; na sličici jih ni, zato spet na sredino.
+        if (model.postavitev === "organ") {
+          kit.zamikZgoraj(0);
+          const [c, r] = api.kader();
+          kit.poleti(c, r * 0.95, { trajanje: 0 });
+        }
+        kit.narisi();
+      });
+      await p.waitForTimeout(700);
       const png = await p.screenshot({ omitBackground: true, timeout: 90000 });
       const webp = await p.evaluate(async (src) => {
         const img = new Image();
