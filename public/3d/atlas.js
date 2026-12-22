@@ -18,6 +18,9 @@ import { ravenProfila, razlaga } from "./raven.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarvaTkiva } from "./barve.js";
 import { preparatAtlasa } from "/mikroskop/mapa.js";
 import { LOCILO, zdruzi } from "../datum.js";
+import { imeStrukture, imeSkupine as imeSkupineV } from "./atlas-imena.js";
+import { kazaloAtlasa, isciAtlas, sestaviSkupino, PRED_SKUPINO, PRED_PLASTJO } from "./atlas-iskanje.js";
+import { ustvariGloboko } from "./atlas-globoko.js";
 
 export const SLOJI = [
   { id: "koza", ikona: "user", barva: "#e5b79e" },
@@ -86,11 +89,6 @@ const gumb = (cls, html, label) => {
   }
   return b;
 };
-const norm = (s) =>
-  String(s || "")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
 const mb = (b) => (b / 1048576).toFixed(1).replace(".", ",");
 const shramba = {
   get(k) {
@@ -101,25 +99,6 @@ const shramba = {
     }
   },
 };
-
-// Pridevnik strani se ujema s spolom in številom imena: leva stegnenica, levi zob, levo oko, leve rebra …
-export function pridevnikStrani(stran, spol = "m", mn = false) {
-  const l = stran === "l";
-  if (mn) return spol === "z" ? (l ? "leve" : "desne") : spol === "s" ? (l ? "leva" : "desna") : l ? "levi" : "desni";
-  return spol === "z" ? (l ? "leva" : "desna") : spol === "s" ? (l ? "levo" : "desno") : l ? "levi" : "desni";
-}
-// Prva črka imena ostane velika, če je ime lastno (Ahilova tetiva, Evstahijeva cev).
-const lastno = (beseda) => /^[A-ZČŠŽ][a-zčšž]+(ov|ova|ovo|ev|eva|evo|in|ina|ino|ski|ska|sko)$/.test(beseda);
-const zMalo = (s) => (lastno(s.split(/\s/)[0]) || /^[A-ZČŠŽ]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
-const zVeliko = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-export function imeStrukture(row, im, jezik = "sl") {
-  if (jezik === "sl" && im?.sl) {
-    if (row.stran !== "l" && row.stran !== "r") return zVeliko(im.sl);
-    return zVeliko(`${pridevnikStrani(row.stran, im.spol, !!im.mn)} ${zMalo(im.sl)}`);
-  }
-  const base = row.ime || row.id;
-  return row.stran === "l" || row.stran === "r" ? `${base} (${t(row.stran === "l" ? "a3.left" : "a3.right")})` : base;
-}
 
 export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   const jezik = currentLang();
@@ -247,17 +226,11 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     // Ovojnice (fascije) so v viru le na delu telesa in zakrijejo mišice: privzeto skrite, pokažejo se ob izbiri.
     r.ovojnica = r.material === "Fascia" || /\bfascia\b/i.test(r.ime);
     r.kljuci = r.pot.map((_, i) => `${r.sistem}/${r.pot.slice(0, i + 1).join("/")}`);
-    r.isci = norm([r.prikaz, im?.sl, im?.la, r.ime].filter(Boolean).join(" | "));
     // »mosko« = skrito v načinu Žensko
     r.mosko = !r.zenski && ((skrijZensko ? skrijZensko.has(r.id) : MOSKO.test(r.ime)) || (r.sistem === "koza" && KOZA_PRSI.test(r.id)));
     vrstice.set(r.id, r);
   }
-  // Skupine v poti imajo lahko stran (».l«, ».r«): ime brez nje, pridevnik strani kot pri strukturah.
-  const imeSkupine = (g) => {
-    const st = /\.(l|r)$/.exec(g);
-    const base = st ? g.slice(0, -2) : g;
-    return imeStrukture({ ime: base, stran: st?.[1] || "" }, imena[base], jezik);
-  };
+  const imeSkupine = (g) => imeSkupineV(g, imena, jezik);
 
   // Središča plasti in skupin za razmikanje (od središča plasti, skupine ostanejo skupaj).
   const sredisca = new Map();
@@ -280,6 +253,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   const skriteSkupine = new Set();
   let samo = null; // Set id-jev ali null
   let izbran = null;
+  let skupina = null; // izbran cel organ ali skupina (iskanje »srce«): { r: vrstica za kartico, deli: [del] }; izbran je tedaj null
   // Raven razlage (j, 6. 11. 14:37): vsi deli so vidni na vseh ravneh, raven menja samo besedila in težavnost kviza.
   let raven = ravenProfila();
   let ucne = barvniNacin(raven === 1 ? "ucne" : "naravne") === "ucne";
@@ -408,7 +382,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     uPx.value = (2 * Math.tan(THREE.MathUtils.degToRad(kit.camera.fov / 2))) / Math.max(1, kit.velikost.h);
     return false;
   });
-  const vidiAO = () => kit.nastaviAO(kakovost === "visoka" && !rentgen && !prerez.on && !izbran && !sloji.get("koza").viden);
+  const vidiAO = () => kit.nastaviAO(kakovost === "visoka" && !rentgen && !prerez.on && !izbran && !skupina && !sloji.get("koza").viden);
 
   // Začetni kader: celo telo v prostem delu odra pod glavo (telefon: lobanja ni pod vrstico orodij), kot poletiK.
   function ponastaviPogled(trajanje = 0.7) {
@@ -740,21 +714,32 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     for (const k of r.kljuci) if (skriteSkupine.has(k)) return false;
     return true;
   }
+  // Globok del (atlas-globoko.js, j 22. 12.): kar zakriva izbrani del ali skupino, je steklo, dokler je izbran.
+  const pokaziVBatch = (d) => d.batch.setVisibleAt(d.inst, viden(d) && d.row.id !== izbran && !globoko.ima(d.row.id));
+  const globoko = ustvariGloboko(THREE, {
+    kit, telo, ustvariMaterial, kakovost,
+    izbrano: () => (izbran ? [deli.get(izbran)] : skupina?.deli || []),
+    jeSkupina: () => !!skupina,
+    pred: () => (rentgen ? [] : [...deli.values()].filter(viden)),
+    tockaVidna: (p) => !prerez.on || ravnina.distanceToPoint(p) >= 0,
+    obSpremembi: (id) => pokaziVBatch(deli.get(id)),
+  });
   let ovojnice = false; // fascije pokažemo, ko jih uporabnik izbere v iskanju ali Brskaj
   let stVidnih = 0;
   function uporabiVidnost() {
     if (sloji.has("zenski")) sloji.get("zenski").viden = spol === "z";
     let n = 0;
     for (const d of deli.values()) {
-      const v = viden(d);
-      if (v) n++;
-      d.batch.setVisibleAt(d.inst, v && d.row.id !== izbran);
+      if (viden(d)) n++;
+      pokaziVBatch(d);
     }
     stVidnih = n;
     stevec.textContent = t("a3.visible", { n });
     stevec.classList.toggle("on", !!(samo || skrit.size || skriteSkupine.size));
     btnVse.hidden = !(samo || skrit.size || skriteSkupine.size);
     if (izbran && deli.has(izbran) && !viden(deli.get(izbran))) izberi(null);
+    if (skupina && !(skupina.deli = skupina.deli.filter(viden)).length) izberi(null);
+    globoko.zastarelo();
     vidiAO();
     kit.narisi();
   }
@@ -780,12 +765,13 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     }
     if (izbran && deli.has(izbran)) sij.matrix.copy(deli.get(izbran).m);
     sij.matrixWorldNeedsUpdate = true;
+    globoko.premakni();
     kit.narisi();
   }
   const sredisceDela = (d) => odmik(d.row, razmik, new THREE.Vector3()).add(new THREE.Vector3(...d.row.c));
 
   // Material za vse sloje: prosojnost (rentgen), zatemnitev, prerez (obe strani ploskev, da se vidi notranjost).
-  const svetlostOstalih = () => (izbran && !rentgen ? 0.3 : 1);
+  const svetlostOstalih = () => ((izbran || skupina) && !rentgen ? 0.3 : 1);
   function uporabiMateriale() {
     const ravnine = prerez.on ? [ravnina] : null;
     for (const o of obrisi) {
@@ -811,6 +797,8 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       }
       if (!jeSij) m.opacity = osnova;
     }
+    globoko.prerez(ravnine);
+    globoko.zastarelo();
     for (const s of sloji.values()) for (const bm of s.skupine) bm.sortObjects = bm.material.transparent;
     vidiAO();
     kit.narisi();
@@ -844,21 +832,21 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
 
   function izberi(id, { leti = true, tiho = false } = {}) {
     const prej = izbran;
+    skupina = String(id || "").startsWith(PRED_SKUPINO) ? skupinaZa(id) : null;
     izbran = id && deli.has(id) ? id : null;
-    if (prej && deli.has(prej)) {
-      const d = deli.get(prej);
-      d.batch.setVisibleAt(d.inst, viden(d));
-    }
+    if (prej && deli.has(prej)) pokaziVBatch(deli.get(prej));
     if (!izbran) {
       sij.visible = false;
-      kartica.hidden = true;
-      statusEl.textContent = "";
+      if (!skupina || tiho) kartica.hidden = true;
+      else pokaziKartico(skupina.r);
+      statusEl.textContent = skupina?.r.prikaz || "";
+      if (lebdiId) oznaciLebdenje(null);
       uskladiKartico();
       uporabiMateriale();
-      return;
+      return globoko.osvezi(skupina && leti ? poletiK(...skupina.krogla) : null);
     }
     const d = deli.get(izbran);
-    d.batch.setVisibleAt(d.inst, false);
+    pokaziVBatch(d);
     sij.geometry = d.geo;
     for (const o of obrisi) o.geometry = d.geo;
     if (lebdiId === izbran) oznaciLebdenje(null);
@@ -872,8 +860,9 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     if (!tiho) pokaziKartico(d.row);
     statusEl.textContent = tiho ? "" : d.row.prikaz;
     uskladiKartico();
-    if (leti) poletiK(sredisceDela(d), Math.max(0.03, d.row.r * 0.55));
+    globoko.osvezi(leti ? poletiK(sredisceDela(d), Math.max(0.03, d.row.r * 0.55)) : null); // s položaja, kamor kamera leti
   }
+  const skupinaZa = (id) => sestaviSkupino(THREE, kazalo().find((x) => x.id === id), (x) => deli.has(x) && viden(deli.get(x)) && deli.get(x));
 
   // Prelet do dela tako, da je del na sredini prostega dela odra (med glavo in kvizom ali namigom, ki ležita na odru;
   // kartica dela je ob odru, ne na njem).
@@ -898,7 +887,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     const gor = new THREE.Vector3(0, 1, 0).addScaledVector(s, -s.y).normalize();
     const cilj = c.clone().addScaledVector(gor, dy);
     kit.poleti(cilj, polmer, { smer: s, razdalja: d, pokonci, ...(trajanje != null ? { trajanje } : {}) });
-    return { c: cilj, d };
+    return { c: cilj, d, poz: cilj.clone().addScaledVector(s, d) };
   }
 
   // × in Esc: kartica se zapre; fokus, ki je bil v njej, gre na oder (ne izgubi se na koncu strani).
@@ -936,13 +925,13 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     const akcije = mk("div", "a3-akcije");
     const bSkrij = gumb("a3-pill a3-mali", `${icon("eye-off")}<span>${t("a3.hide")}</span>`);
     bSkrij.addEventListener("click", () => {
-      skrit.add(r.id);
+      for (const x of r.ids || [r.id]) skrit.add(x);
       izberi(null);
       uporabiVidnost();
     });
     const bSamo = gumb("a3-pill a3-mali", `${icon("focus")}<span>${t("a3.only")}</span>`);
     bSamo.addEventListener("click", () => {
-      samo = new Set([r.id]);
+      samo = new Set(r.ids || [r.id]);
       uporabiVidnost();
       izberi(r.id, { leti: true });
     });
@@ -950,7 +939,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     bVprasaj.addEventListener("click", () => vprasaj(r));
     akcije.append(bSkrij, bSamo, bVprasaj);
     // »Poglej z mikroskopom« (j, 12. 11. 2026): tkivo strukture pod mikroskopom (public/mikroskop/mapa.js).
-    const prep = mikroskop && preparatAtlasa(r);
+    const prep = mikroskop && !r.ids && preparatAtlasa(r);
     if (prep) {
       const bMik = gumb("a3-pill a3-mali", `${icon("microscope")}<span>${t("mk.open")}</span>`);
       bMik.addEventListener("click", () => mikroskop(prep));
@@ -972,12 +961,12 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   }
 
   // Tap na model: izbira (ali odgovor v kvizu »Najdi strukturo«).
-  const vidniObjekti = () => [...[...sloji.values()].flatMap((s) => (s.viden ? s.skupine : [])), ...(sij.visible ? [sij] : [])];
-  // Skozi kožo izbere del pod njo; spredaj = preskočena koža (najbližja prva). Izbrani del (sij) ni nikoli preskočen.
-  const idZadetka = (h) => (h.object === sij ? izbran : h.object.userData[h.batchId]?.row.id || null);
+  const vidniObjekti = () => [...[...sloji.values()].flatMap((s) => (s.viden ? s.skupine : [])), ...(sij.visible ? [sij] : []), ...globoko.mreze];
+  // Skozi kožo in steklo pred izbranim delom izbere del pod njima; spredaj = preskočeni (najbližji prvi). Izbrani del (sij) ni nikoli preskočen.
+  const idZadetka = (h) => (h.object === sij ? izbran : h.object.userData.zid || h.object.userData[h.batchId]?.row.id || null);
   function zadetek(ndc) {
     const hits = kit.zadetki(ndc, vidniObjekti(), (h) => !prerez.on || ravnina.distanceToPoint(h.point) >= 0);
-    const { zadetek: h, spredaj } = skoziLupino(hits, (x) => x.object !== sij && x.object.material.userData.razred === "koza");
+    const { zadetek: h, spredaj } = skoziLupino(hits, (x) => x.object.material.userData.steklo || (x.object !== sij && !x.object.userData.zid && x.object.material.userData.razred === "koza"));
     return { id: h ? idZadetka(h) : null, spredaj: spredaj.map(idZadetka).filter(Boolean) };
   }
   kit.naTap((ndc) => {
@@ -985,7 +974,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     zapriPlavajoce();
     if (kvizStanje?.nacin === "najdi" && !kvizStanje.odgovorjeno) return odgovorNajdi(id, spredaj);
     if (kvizStanje) return;
-    // Drugi tap na izbrani del pod kožo izbere kožo pred njim (tretji izbiro počisti).
+    // Drugi tap na izbrani del pod kožo ali steklom izbere, kar je pred njim (tretji izbiro počisti).
     if (id && id === izbran && spredaj.length && deli.get(izbran)?.row.sistem !== "koza") return izberi(spredaj[0]);
     izberi(id && id !== izbran ? id : null);
   });
@@ -1012,6 +1001,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       sij.material.color.copy(d.barva);
       sij.material.emissive.copy(d.barva).multiplyScalar(0.06);
     }
+    globoko.zastarelo();
     kit.narisi();
   }
   function oznaciLebdenje(id) {
@@ -1061,8 +1051,10 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
 
   // ---------- iskanje ----------
   let izbranRez = -1;
+  let _kazalo = null; // seznam za iskanje (atlas-iskanje.js) ob prvi rabi: ~3500 vrstic
+  const kazalo = () => (_kazalo ||= kazaloAtlasa(strukture, imena, { jezik, sloji: SLOJI.map((s) => s.id), imeSloja: (id) => t(`a3.l.${id}`) }));
   function isci() {
-    const q = norm(vnos.value.trim());
+    const q = vnos.value.trim();
     rezultati.replaceChildren();
     izbranRez = -1;
     if (q.length < 2) {
@@ -1070,13 +1062,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       vnos.setAttribute("aria-expanded", "false");
       return;
     }
-    const besede = q.split(/\s+/);
-    const zadetki = [];
-    for (const r of vrstice.values()) {
-      if (r.zenski && spol !== "z") continue;
-      if (besede.every((b) => r.isci.includes(b))) zadetki.push(r);
-    }
-    zadetki.sort((a, b) => (norm(a.prikaz).startsWith(q) ? 0 : 1) - (norm(b.prikaz).startsWith(q) ? 0 : 1) || a.raven - b.raven || b.r - a.r);
+    const zadetki = isciAtlas(kazalo(), q);
     if (!zadetki.length) {
       const li = mk("li", "a3-rez-prazno", t("a3.noResults"));
       rezultati.append(li);
@@ -1086,7 +1072,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       li.setAttribute("role", "option");
       li.id = `a3-rez-${rezultati.childElementCount}`;
       const b = mk("b", "", r.prikaz);
-      const s = mk("small", "", zdruzi([r.la, t(`a3.l.${r.sistem}`)]));
+      const s = mk("small", "", zdruzi([r.la, r.vrsta === "plast" ? t("a3.layers") : t(`a3.l.${r.sistem}`), r.ids && t("a3.structures", { n: r.ids.length })]));
       li.append(b, s);
       li.addEventListener("mousedown", (e) => e.preventDefault());
       li.addEventListener("click", () => izberiIzSeznama(r.id));
@@ -1123,22 +1109,26 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     }
   });
   async function izberiIzSeznama(id) {
-    const r = vrstice.get(id);
-    if (!r) return;
+    const sk = String(id).startsWith(PRED_SKUPINO) && kazalo().find((x) => x.id === id);
+    const plast = String(id).startsWith(PRED_PLASTJO) && sloji.get(id.slice(PRED_PLASTJO.length));
+    const izb = (sk ? sk.ids : [id]).map((x) => vrstice.get(x)).filter(Boolean);
+    const r = izb.find((x) => !x.mosko || spol !== "z") || izb[0]; // skupina: spol telesa se menja le, če noben del ni viden
+    if (!r && !plast) return;
     rezultati.hidden = true;
     vnos.blur();
     zapriList();
-    const s = sloji.get(r.zenski ? "zenski" : r.sistem);
-    if (r.zenski) spol = "z";
+    if (plast) return izberi(null), preklopiSloj(plast.id, true);
+    const s = sloji.get((sk ? sk.zenski : r.zenski) ? "zenski" : r.sistem);
+    if (sk ? sk.zenski : r.zenski) spol = "z";
     else if (r.mosko && spol === "z") spol = "m"; // moška struktura iz iskanja: preklop na moško telo
-    if (!s.viden) {
-      s.viden = true;
+    s.viden = true;
+    if (s.id === "zenski") sloji.get("organi").viden = true;
+    for (const x of izb) {
+      skrit.delete(x.id);
+      for (const k of x.kljuci) skriteSkupine.delete(k);
     }
-    if (r.zenski) sloji.get("organi").viden = true;
-    skrit.delete(id);
-    if (r.ovojnica) ovojnice = true;
-    for (const k of r.kljuci) skriteSkupine.delete(k);
-    if (samo && !samo.has(id)) samo = null;
+    if (izb.every((x) => x.ovojnica)) ovojnice = true;
+    if (samo && !izb.every((x) => samo.has(x.id))) samo = null;
     await naloziSloj(s.id);
     uporabiVidnost();
     osveziPlasti();
@@ -1184,6 +1174,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   let plastiEl = null;
   function osveziPlasti() {
     if (!plastiEl) return;
+    for (const li of list.querySelectorAll(".a3-vozel")) li.osveziOko?.(); // oči v »Skupine struktur« sledijo plastem
     for (const row of plastiEl.querySelectorAll("[data-sloj]")) {
       const s = sloji.get(row.dataset.sloj);
       const sw = row.querySelector(".switch");
@@ -1265,21 +1256,23 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       const st = mk("small", "", String(v.st));
       const k = kljucSkrivanja(v);
       const oko = gumb("a3-oko", icon("eye"), `${t("a3.toggleGroup")}: ${v.ime}`);
-      const osveziOko = () => {
-        const skrito = k ? skriteSkupine.has(k) : !sloji.get(v.sloj).viden;
+      // Skupina je skrita tudi, ko je skrita njena plast ali skupina nad njo.
+      const nadrejene = () => [...skriteSkupine].filter((x) => k === x || k?.startsWith(`${x}/`));
+      const osveziOko = (li.osveziOko = () => {
+        const skrito = !sloji.get(v.sloj).viden || nadrejene().length > 0;
         oko.innerHTML = icon(skrito ? "eye-off" : "eye");
         oko.setAttribute("aria-pressed", String(!skrito));
         li.classList.toggle("skrito", skrito);
-      };
+      });
       oko.addEventListener("click", async () => {
         if (!k) await preklopiSloj(v.sloj, !sloji.get(v.sloj).viden);
         else {
-          if (skriteSkupine.has(k)) skriteSkupine.delete(k);
+          if (li.classList.contains("skrito")) for (const x of nadrejene()) skriteSkupine.delete(x);
           else skriteSkupine.add(k);
           if (!sloji.get(v.sloj).viden) await preklopiSloj(v.sloj, true);
           uporabiVidnost();
         }
-        osveziOko();
+        osveziPlasti();
       });
       osveziOko();
       vrst.append(odpri, ime, st, oko);
@@ -1767,7 +1760,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     if (!meni.hidden) zapriPlavajoce();
     else if (!list.hidden) zapriList();
     else if (kvizStanje) koncajKviz();
-    else if (izbran) zapriKartico();
+    else if (izbran || skupina) zapriKartico();
     else return;
     e.preventDefault();
   };
@@ -1819,7 +1812,10 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       return stVidnih;
     },
     get izbran() {
-      return izbran;
+      return izbran || skupina?.r.id || null;
+    },
+    get stekleni() {
+      return globoko.stekleni; // za preizkuse
     },
     preklopiSloj, // za preizkuse: plast vklopi/izklopi kot stikalo v Brskaj
     // Za preizkuse (test/3d/3d-atlas-pomnilnik.test.js): koliko delov ima še svojo kopijo oglišč poleg BatchedMesh.
@@ -1849,6 +1845,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       document.removeEventListener("keydown", naTipko);
       document.removeEventListener("click", naKlik);
       kit.unici();
+      globoko.unici();
       for (const s of sloji.values()) for (const bm of s.skupine) bm.dispose();
       for (const m of [...materiali.values(), ...materialiSij.values(), ...obrisi.map((o) => o.material)]) m.dispose();
       senca.material.map.dispose();
