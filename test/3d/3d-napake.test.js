@@ -246,5 +246,5 @@ test("pregledovalnik: gumb Predvajaj skrit do modela s korakom, kartica z napako
   const src = fs.readFileSync(new URL("../../public/3d/pregledovalnik.js", import.meta.url), "utf8");
   assert.match(src, /btnTeci\.type = "button";\n\s*btnTeci\.hidden = true;/);
   const napaka = src.slice(src.indexOf("function napaka(err)"), src.indexOf("napakaVsebina(err", src.indexOf("function napaka(err)")));
-  assert.match(napaka, /oder\.querySelector\("\.k3-namig"\)\?\.remove\(\);/);
+  assert.match(napaka, /el\.querySelector\("\.k3-namig"\)\?\.remove\(\);/);
 });

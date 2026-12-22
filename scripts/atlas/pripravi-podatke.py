@@ -10,9 +10,11 @@ with open(ta2, encoding="utf-8-sig") as f:
         p = [x.strip().strip('"') for x in line.strip().strip('"').split(";")]
         if len(p) >= 3: ta.setdefault(p[1].lower(), p[2])
 SUF = re.compile(r"\.(l|r|i|el|er|ol|or|e\d+[lr]|o\d+[lr])$")
+# Strukturi, ki ju vir ni poimenoval: splošno ime po skupini v poti (id ostane, kot je v GLB).
+BREZ_IMENA = {"????????": "Cardiac vein", "?x": "Branch of artery of pterygoid canal"}
 rows, names = [], collections.OrderedDict()
 for x in s:
-    base = SUF.sub("", x["id"]); side = re.search(r"\.(l|r)$", x["id"])
+    base = SUF.sub("", x["id"]); base = BREZ_IMENA.get(base, base); side = re.search(r"\.(l|r)$", x["id"])
     mat = x["material"]
     # Kosti zapestja imajo veliko ploskev sklepnega hrustanca, zato prevladujoč material izide »Cartilage«.
     if x["sistem"] == "okostje" and mat.startswith("Cartilage") and re.search(r"\bbone\b", base, re.I): mat = "Bone"

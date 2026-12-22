@@ -163,18 +163,52 @@ export function zgradi(THREE, ctx = {}) {
     };
     return m;
   }
-  // na ozkih zaslonih so značke in napisi le malo manjši (spremembo uveljavi naslednji okvir)
+  // K_PX velja za oder, visok 800 px. Na nizkem odru (telefon 420 px) bi bili napisi pol manjši (6 px), zato jih povečamo
+  // na stalnih ~10 px, značke molekul nekoliko manj (gosto so skupaj). Napisi, ki bi se prekrili, se razmaknejo navpično.
   const napisi = [];
   let fNapis = 1;
-  const merilniZaslon = (r) => {
+  const pN = new THREE.Vector3(), zasedeno = [];
+  const merilniZaslon = (r, _scena, kamera) => {
     const w = (r && r.domElement && (r.domElement.clientWidth || r.domElement.width)) || 1000;
-    uVel.value = Math.min(1, Math.max(0.8, w / 900));
-    const f = Math.min(1, Math.max(0.96, w / 700)); // napisi ostanejo berljivi (vsaj ~11 px)
+    const vis = (r && r.domElement && (r.domElement.clientHeight || r.domElement.height)) || 800;
+    uVel.value = Math.min(1, Math.max(0.8, w / 900)) * Math.min(1.45, Math.max(1, 700 / vis));
+    const f = Math.min(1.8, Math.max(0.96, 670 / vis));
     if (f !== fNapis) {
       fNapis = f;
-      for (const s of napisi) s.scale.set(s.userData.osnova[0] * f, s.userData.osnova[1] * f, 1);
+      for (const s of napisi) {
+        s.scale.set(s.userData.osnova[0] * f, s.userData.osnova[1] * f, 1);
+        s.updateMatrixWorld();
+      }
     }
+    if (kamera && kamera.isPerspectiveCamera) razmakni(kamera, w, vis);
   };
+  function razmakni(kamera, w, vis) {
+    zasedeno.length = 0;
+    zasedeno.push([w - 268, 0, w, 52]); // gumbi pogleda zgoraj desno (.k3-orodja)
+    const naPx = (kamera.projectionMatrix.elements[5] / 2) * vis;
+    for (const s of napisi) {
+      let vid = s.material.opacity > 0.05;
+      for (let x = s; x && vid; x = x.parent) vid = x.visible;
+      if (!vid) continue;
+      const u = s.userData;
+      if (!u.sredina) u.sredina = [s.center.x, s.center.y];
+      pN.setFromMatrixPosition(s.matrixWorld).project(kamera);
+      const m = s.parent.matrixWorld.getMaxScaleOnAxis(); // merilo skupine
+      const wp = s.scale.x * m * naPx, hp = s.scale.y * m * naPx;
+      const x = ((pN.x + 1) / 2) * w, y = ((1 - pN.y) / 2) * vis;
+      // vodoravno ostane na zaslonu, navpično prvi prosti pas (0, gor, dol, 2 × gor …)
+      const cx = Math.min(Math.max(u.sredina[0], 1 - (w - 4 - x) / wp), (x - 4) / wp);
+      let cy = u.sredina[1];
+      for (const k of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.3, -2.3]) {
+        const y0 = y - (1 - u.sredina[1]) * hp - k * hp, x0 = x - cx * wp;
+        if (zasedeno.some(([a, b, c, d]) => x0 < c && x0 + wp > a && y0 < d && y0 + hp > b)) continue;
+        cy = u.sredina[1] - k;
+        zasedeno.push([x0 - 2, y0, x0 + wp + 2, y0 + hp]);
+        break;
+      }
+      s.center.set(cx, cy);
+    }
+  }
 
   // Poti: enakomerno po dolžini vzorčene krivulje (Float32Array).
   function pot(tocke, n = 40) {
