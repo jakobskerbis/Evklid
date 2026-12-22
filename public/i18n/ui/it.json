@@ -706,6 +706,7 @@
   "off.bannerEmpty": "Sei offline. Quando tornerai online, gli esercizi verranno salvati sul dispositivo.",
   "off.pending": "Le risposte date offline aspettano di essere inviate ({n}).",
   "off.synced": "Risposte offline inviate: {n}.",
+  "off.skipped": "Risposte offline che non possiamo più verificare e che non contano: {n}.",
   "off.xpLater": "XP quando sei online",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Studenti attivi: {active} · in media {avg} € per studente · {msg} € per risposta · stima per tutto il mese: {proj} €",

@@ -5,7 +5,8 @@ import { getPath, getTopic, localTopic, localUnitTitle, baseTopicIds, pathKeyFor
 import { conceptsOfTopics } from "../../public/games/learn-link.js";
 import { sameSubject } from "../vsebina/subjects.js";
 import { uiLanguage } from "../../public/i18n/languages.js";
-import { generateTask, hasGenerator, publicTask, hintSteps } from "../practice/index.js";
+import { generateTask, hasGenerator, generatorIds, publicTask, hintSteps } from "../practice/index.js";
+import { odtisOdgovora, novaOblika } from "../practice/odtis.js";
 import { checkAnswer } from "../practice/check.js";
 import * as MATH from "../../public/graph/math.js";
 import { CONTEST, TRAINING_TASKS, isCompetitionPath, topicsForYear } from "../izpiti/competition.js";
@@ -1039,7 +1040,7 @@ export class Progress {
     if (packsToday >= RULES.offlinePacksPerDay) return { limited: true };
     this.db.prepare("INSERT INTO offline_packs (student_id) VALUES (?)").run(studentId);
     // Izdane naloge (seme, raven): sinhronizacija sprejme samo te, ne poljubnih semen (P2: neomejen XP).
-    const issue = this.db.prepare("INSERT OR IGNORE INTO offline_issued (student_id, topic_id, seed, level, year) VALUES (?, ?, ?, ?, ?)");
+    const issue = this.db.prepare("INSERT OR IGNORE INTO offline_issued (student_id, topic_id, seed, level, year, generator, odtis) VALUES (?, ?, ?, ?, ?, ?, ?)");
     this.db.prepare(`DELETE FROM offline_issued WHERE created_at < datetime('now','-${RULES.offlineIssuedDays} days')`).run();
     for (const t of topics) {
       const topic = getTopic(t.id);
@@ -1047,11 +1048,23 @@ export class Progress {
       tasks[t.id] = Array.from({ length: perTopic }, (_, i) => {
         const level = Math.max(1, Math.min(3, t.level + (i % 3 === 2 ? 1 : 0)));
         const task = generateTask(t.id, level, undefined, this.taskLang(studentId), this.taskYear(studentId));
-        issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId));
+        issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId), task.generator, odtisOdgovora(task));
         return { level, seed: task.seed, task: publicTask(task), answer: task.answer, solution: task.solution, hint: task.hint };
       });
     }
     return { path: pathKey, created: new Date().toISOString(), view, topics: info, tasks };
+  }
+
+  // Naloga iz paketa, kot je bila izdana, ali null, če je ni mogoče zanesljivo sestaviti.
+  #izdanaNaloga(studentId, topicId, level, seed, { year, generator, odtis }) {
+    if (!generator && generatorIds(topicId, year).some(novaOblika)) return null;
+    let task = null;
+    try {
+      task = generateTask(topicId, level, seed, this.taskLang(studentId), year, generator);
+    } catch {
+      return null; // generator po posodobitvi za to seme ne da naloge
+    }
+    return task && (!odtis || odtisOdgovora(task) === odtis) ? task : null;
   }
 
   // Odgovori brez povezave: [{ topic_id, level, seed, answer }]. Vsako nalogo štejemo enkrat.
@@ -1065,7 +1078,7 @@ export class Progress {
     let noXp = 0;
     const seen = this.db.prepare("INSERT OR IGNORE INTO offline_results (student_id, topic_id, seed) VALUES (?, ?, ?)");
     const issued = this.db.prepare(
-      `SELECT year FROM offline_issued WHERE student_id = ? AND topic_id = ? AND seed = ? AND level = ? AND created_at >= datetime('now','-${RULES.offlineIssuedDays} days')`,
+      `SELECT year, generator, odtis FROM offline_issued WHERE student_id = ? AND topic_id = ? AND seed = ? AND level = ? AND created_at >= datetime('now','-${RULES.offlineIssuedDays} days')`,
     );
     let left = RULES.offlineXpPerDay - this.db.prepare("SELECT COUNT(*) AS n FROM offline_results WHERE student_id = ? AND date(created_at) = date('now')").get(studentId).n;
     for (const r of results.slice(0, 300)) {
@@ -1077,13 +1090,18 @@ export class Progress {
         skipped += 1;
         continue;
       }
+      // Razred ob izdaji (učenec ga je vmes lahko spremenil): ista naloga kot v paketu. NULL (paket izdan pred
+      // shranjevanjem razreda, ali učenec brez razreda) = naloga brez razreda, kot ob izdaji teh paketov.
+      // Generator in odtis ob izdaji (AUDIT-263): če naloge po posodobitvi ni mogoče sestaviti enako, je ne ocenimo.
+      const task = this.#izdanaNaloga(studentId, r.topic_id, level, seed, iss);
+      if (!task) {
+        skipped += 1;
+        continue;
+      }
       if (!seen.run(studentId, r.topic_id, seed).changes) continue;
       const xp = left > 0;
       left -= 1;
       if (!xp) noXp += 1;
-      // Razred ob izdaji (učenec ga je vmes lahko spremenil): ista naloga kot v paketu. NULL (paket izdan pred
-      // shranjevanjem razreda, ali učenec brez razreda) = naloga brez razreda, kot ob izdaji teh paketov.
-      const task = generateTask(r.topic_id, level, seed, this.taskLang(studentId), iss.year);
       const id = this.saveTask(studentId, task, "practice");
       const out = this.answer(studentId, id, String(r.answer ?? "").slice(0, 200), { xp });
       synced += 1;

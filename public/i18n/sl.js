@@ -1040,6 +1040,7 @@ export default {
   "off.bannerEmpty": "Brez povezave. Ko boš spet povezan, se naloge za vadbo shranijo na napravo.",
   "off.pending": "Odgovori, oddani brez povezave, čakajo na pošiljanje ({n}).",
   "off.synced": "Poslani odgovori, oddani brez povezave: {n}.",
+  "off.skipped": "Odgovori brez povezave, ki jih ne moremo več preveriti in ne štejejo: {n}.",
   "off.xpLater": "XP ob povezavi",
   // grafični kalkulator (public/graph/)
   "nav.graph": "Kalkulator",

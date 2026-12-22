@@ -706,6 +706,7 @@
   "off.bannerEmpty": "You're offline. Once you're back online, practice tasks will be saved to this device.",
   "off.pending": "Answers from offline practice are waiting to be sent ({n}).",
   "off.synced": "Offline answers sent: {n}.",
+  "off.skipped": "Offline answers we can no longer check, so they do not count: {n}.",
   "off.xpLater": "XP when online",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Active students: {active} · average {avg} € per student · {msg} € per reply · estimate for the whole month: {proj} €",

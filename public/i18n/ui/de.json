@@ -706,6 +706,7 @@
   "off.bannerEmpty": "Du bist offline. Sobald du wieder online bist, werden Übungsaufgaben auf dem Gerät gespeichert.",
   "off.pending": "Offline gelöste Antworten warten auf das Senden ({n}).",
   "off.synced": "Offline gelöste Antworten gesendet: {n}.",
+  "off.skipped": "Offline-Antworten, die wir nicht mehr prüfen können und die nicht zählen: {n}.",
   "off.xpLater": "XP, sobald online",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Aktive Schüler: {active} · im Schnitt {avg} € pro Schüler · {msg} € pro Antwort · Schätzung für den ganzen Monat: {proj} €",

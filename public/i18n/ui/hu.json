@@ -706,6 +706,7 @@
   "off.bannerEmpty": "Offline vagy. Ha újra lesz kapcsolat, a gyakorló feladatok elmentődnek az eszközre.",
   "off.pending": "Offline megoldott válaszok várnak elküldésre ({n}).",
   "off.synced": "Elküldött offline válaszok: {n}.",
+  "off.skipped": "Már nem ellenőrizhető, ezért nem számító offline válaszok: {n}.",
   "off.xpLater": "XP kapcsolódáskor",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Aktív tanulók: {active} · átlagosan {avg} € tanulónként · {msg} € válaszonként · becslés az egész hónapra: {proj} €",
