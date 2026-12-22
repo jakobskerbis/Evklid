@@ -64,7 +64,7 @@ export function risiPrevodnost(o, meta, st) {
   label(o.g, K.am[0], K.am[1] + 12, st.am ? "ampermeter" : "ampermeter (ni v krogu)", "lbl small");
   if (st.am && st.varovalka) label(o.g, K.am[0], K.am[1] + 25, "pregorela varovalka", "lab-warn small");
   label(o.g, K.lucka[0], K.lucka[1] + 12, ind === "led" ? "LED in upor 150 Ω" : "žarnica 3,8 V", "lbl small");
-  label(o.g, K.vzorec[0], 256, st.ime, "lbl small");
+  label(o.g, K.vzorec[0], st.tekocina ? 246 : K.stikL[1] + 22, st.ime, "lbl small"); // tik pod vzorcem, pri tekočini pod čašo
   const d = K.merilo50[1] - K.merilo50[0];
   s("line", { x1: 392 - d, y1: 250, x2: 392, y2: 250, class: "lab-scale" }, o.g);
   s("text", { x: 392 - d / 2, y: 244, class: "lbl small", "text-anchor": "middle" }, o.g, "5 cm");
