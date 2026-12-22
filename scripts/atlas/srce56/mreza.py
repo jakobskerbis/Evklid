@@ -135,7 +135,7 @@ def razdvoji(x, G):
     from scipy.sparse.csgraph import connected_components
     v, F, dl, tk, pot = x[:5]; phi = vz(G, v)
     if (phi > 0).all(): return [x]
-    if (phi < 0).all(): return [(v, F, dl, tk + "-p", pot)]
+    if (phi < 0).all() or (vz(G, pot) > 0).mean() < 0.2: return [(v, F, dl, tk + "-p", pot)]  # samo drobec za rezom: žila gre s pokrovom
     v, Fp, Fn, _, _, _, rob = razrezi(v, F, phi); s, inv = np.unique(rob, return_inverse=True); rr = inv.reshape(-1, 2); nk, l = connected_components(coo_matrix((np.ones(len(rr)), (rr[:, 0], rr[:, 1])), (len(s),) * 2), directed=False)
     c = np.array([v[s[l == i]].mean(0) for i in range(nk)]); k = len(v); c = np.vstack([v[s], c]); v = np.vstack([v, c + grad(G, c, 1.0) * 0.12]); pok = np.c_[k + rr, k + len(s) + l[rr[:, 0]]]; n = np.cross(v[pok[:, 1]] - v[pok[:, 0]], v[pok[:, 2]] - v[pok[:, 0]]); obr = (n * grad(G, v[pok[:, 2]], 1.0)).sum(1) > 0; pok[obr] = pok[obr][:, ::-1]; izh = []
     for F_, t in ((np.vstack([Fp, pok]), tk), (Fn, tk + "-p")): u, i = np.unique(F_, return_inverse=True); izh.append((v[u], i.reshape(-1, 3), dl, t, pot))
@@ -195,10 +195,13 @@ def main(m, naprava):
             p2, r2 = redci(p, r, c["tol"]); pre = ven[deblo] or (vz(G, T_[deblo][0]) < 0).any() or (vz(G, p) < -0.3).any()
             tet.append(cev_mreza(p2, r2 * (1 if naprava == "racunalnik" else 1.15), c["tetive"], (False, False)) + ("av-zaklopki", "tetiva-p" if pre else "tetiva", p2))
     najv = {}
-    for x in zz["zile"]: najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
+    najo = {}  # najdebelejša veja, ki ostane tudi v prerezu
+    for x in zz["zile"]:
+        najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
+        if (vz(G, x["P"]) > 1).sum() > 8: najo[x["ime"]] = max(najo.get(x["ime"], 0), x["r"].max())
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
-        if r.max() < c["rmin"] and r.max() < najv[x["ime"]]: continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
+        if r.max() < c["rmin"] and r.max() < najv[x["ime"]] and not (r.max() >= najo.get(x["ime"], 9) and (vz(G, P) > 1).sum() > 8): continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
         if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[max(j - 1, 0) :], r[max(j - 1, 0) :]  # ustje v preddvor ostane odprto
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue

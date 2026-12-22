@@ -595,7 +595,6 @@
    "opisOs": "Žila po sprednji strani srca proti konici.",
    "opisStudij": "Ramus interventricularis anterior (LAD): diagonalne veje na sprednjo steno, septalne v sprednji 2/3 pretina; najpogosteje zaprta pri infarktu.",
    "vozlisca": [
-    "sprednja-medprekatna-arterija (arterija)",
     "sprednja-medprekatna-arterija (arterija-p)"
    ]
   },
@@ -951,8 +950,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 248856,
-  "telefon": 71420
+  "racunalnik": 248664,
+  "telefon": 72108
  },
  "luci": [
   {
