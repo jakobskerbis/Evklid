@@ -21,6 +21,9 @@ test("pravilen in napačen končni odgovor", () => {
     ["S = 64 cm^2", TRAPEZ, "napačno"],
     ["$V = 36\\pi$ cm³", VALJ, "pravilno"],
     ["Torej V = 12π cm^3.", VALJ, "napačno"],
+    ["y = 2x - 8", "Zapiši enačbo tangente na graf f(x) = x^2 - 4x v točki z absciso 3.", "napačno"],
+    ["f'(x) = 3x^2", "Odvajaj f(x) = x^3 - 2x.", "napačno"],
+    ["V = 2000π cm^3", "Izračunaj prostornino krogle s polmerom 10 cm.", "napačno"],
     ["120", "Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "pravilno"],
   ]) assert.equal(izid(t, n), p, t);
 });
@@ -49,6 +52,14 @@ test("vmesni korak ali druga količina ni »napačno«", () => {
     // zaokrožitev: π ≈ 3 ali zaokrožen koeficient ob π; »-2^4« je lahko mišljeno (-2)^4
     ["V = 108 cm^3", VALJ],
     ["V = 1333π cm^3", "Izračunaj prostornino krogle s polmerom 10 cm."],
+    ["V = π·1333 cm^3", "Izračunaj prostornino krogle s polmerom 10 cm."],
+    ["V = 1300π cm^3", "Izračunaj prostornino krogle s polmerom 10 cm."],
+    ["S = 6π cm^2", "Izračunaj ploščino kroga s polmerom 2,5 cm."],
+    ["$a_5 = -\\frac{1}{2}^4$", "Geometrijsko zaporedje ima a1 = 1 in q = -1/2. Izračunaj a5."],
+    // odvod kvadratne funkcije pri tangenti, odvod brez oklepaja okrog števca, neizračunan eksponent
+    ["y = 2x - 4", "Zapiši enačbo tangente na graf f(x) = x^2 - 4x v točki z absciso 3."],
+    ["f'(x) = 1·(x-1) - (x+1)·1/(x-1)^2", "Odvajaj f(x) = (x + 1)/(x - 1)."],
+    ["f'(x) = 3x^3-1 - 2", "Odvajaj f(x) = x^3 - 2x."],
     ["a5 = -2^4", "Geometrijsko zaporedje ima a1 = 1 in q = -2. Izračunaj a5."],
   ]) assert.equal(izid(t, n), null, t);
 });
@@ -58,6 +69,10 @@ test("mešano število v TeX ni zmnožek: brez sodbe", () => {
     ["$a_2 = 2\\frac{1}{2}$", "Aritmetično zaporedje ima a1 = 1/2 in d = 1/2. Izračunaj a2."],
     ["$a_5 = 1\\frac{5}{6}$", "Aritmetično zaporedje ima a1 = 1/2 in d = 1/3. Izračunaj a5."],
     ["$S = 10\\dfrac{1}{2}$ cm²", "Trapez ima osnovnici 4 cm in 3 cm ter višino 3 cm. Izračunaj ploščino."],
+    ["$a_2 = 2\\ \\frac{1}{2}$", "Aritmetično zaporedje ima a1 = 1/2 in d = 1/2. Izračunaj a2."],
+    ["$a_2 = 2~\\frac{1}{2}$", "Aritmetično zaporedje ima a1 = 1/2 in d = 1/2. Izračunaj a2."],
+    ["$a_5 = 1\\left(\\frac{5}{6}\\right)$", "Aritmetično zaporedje ima a1 = 1/2 in d = 1/3. Izračunaj a5."],
+    ["a5 = 1 (5/6)", "Aritmetično zaporedje ima a1 = 1/2 in d = 1/3. Izračunaj a5."],
     ["S = 10$\\frac{1}{2}$ cm²", "Trapez ima osnovnici 4 cm in 3 cm ter višino 3 cm. Izračunaj ploščino."],
     ["f'(x) = x", "Odvajaj $f(x) = 1\\frac{1}{2}x^2$."],
   ]) assert.equal(izid(t, n), null, t);
@@ -67,6 +82,7 @@ test("mešano število v TeX ni zmnožek: brez sodbe", () => {
 test("dolga števila za ulomkovo črto ne ustavijo strežnika", () => {
   const t0 = performance.now();
   for (const k of [30, 120, 250]) izid(`V = 1/${"3".repeat(k)} + 1/2·3`, VALJ);
+  for (const clen of ["x^11", "3^22", "x¹¹", "(x)^12"]) for (const k of [24, 40, 70]) izid(`V = 1/${clen.repeat(k)} + 1/2·3`, VALJ);
   assert.ok(performance.now() - t0 < 500);
 });
 

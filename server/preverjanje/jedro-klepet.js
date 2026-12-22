@@ -50,20 +50,24 @@ const IMENOVAN = {
   stoznice: (n, o) => /enačbo krožnice/iu.test(n) && !/tangent|elips/iu.test(n) && /^[^=]*x[^=]*\^\s*2[^=]*y[^=]*\^\s*2[^=]*=[^=]+$/u.test(o),
 };
 
-// »Napačen« odgovor, ki ima razumno drugo razlago: podatek iz naloge, π ≈ 3, zaokrožen koeficient ob π, »-2^4« kot (-2)^4
+// »Napačen« odgovor, ki ima razumno drugo razlago: podatek iz naloge, π ≈ 3, neizračunana potenca (»-2^4« kot (-2)^4,
+// »1/2^4« kot (1/2)^4), odvod kvadratne funkcije pri tangenti (»y = 2x - 4«), odvod brez oklepaja okrog števca
 const strni = (t) => t.replace(/\s+/g, "");
+const drzi = (n, o) => sodbaBesedila(n, o)?.izid === "enako";
 function moznoDrugace(n, o, del) {
-  const desna = strni(o.slice(o.indexOf("=") + 1));
-  if (strni(n).includes(desna) && /[a-z]/iu.test(desna)) return true;
-  if (del === "zaporedja") return /-\s*\d+\s*\^/u.test(o);
-  if (del !== "telesa" || !/krog|krogl|valj|sto[žz]/iu.test(n)) return false;
-  const k = /^([^=]*=)\s*(\d+)\s*(?:[·*]\s*)?π/u.exec(o);
-  if (!k) return !/π/u.test(o);
-  return [-1, 1].some((d) => sodbaBesedila(n, `${k[1]} ${3 * Number(k[2]) + d}π/3`)?.izid === "enako");
+  const desna = o.slice(o.indexOf("=") + 1).trim();
+  if (strni(n).includes(strni(desna)) && /[a-z]/iu.test(desna)) return true;
+  if (del === "zaporedja") return /\^/.test(o);
+  if (del === "telesa") return /krog|krogl|valj|sto[žz]/iu.test(n) && !/π/u.test(o);
+  if (del !== "analiza") return false;
+  const f = /f\(x\)\s*=\s*(.+?)\s+v\s+točk/iu.exec(n)?.[1];
+  if (f) return drzi(`Odvajaj f(x) = ${f}.`, `f'(x) = ${desna}`);
+  return /\^\s*\d+\s*[-+]\s*\d/.test(o) || /\S\s*[-+].*\/\s*\(/u.test(desna);
 }
 
-// mešano število v TeX: »1\frac{5}{6}«, tudi čez mejo formule »1$\frac{5}{6}$«
-const MESANO = /\d[\s${}]*(?:\\[,;!:]\s*)*\\[dtc]?frac/u;
+// mešano število v TeX: »1\frac{5}{6}«, »1\ \frac{5}{6}«, »1$\frac{5}{6}$«; po pretvorbi še »1 (5/6)«
+const MESANO = /\d(?:[\s${}~]|\\[,;!:> ])*\\[dtc]?frac/u;
+const MESANO_OKLEPAJ = /\d\s*\([\s(]*\d+[\s)]*\/[\s(]*\d+\s*\)/u;
 
 // vprašanje po začetku ali naslednjem koraku (»Kako bi začel?«): odgovor je lahko vmesni korak, zato nikoli »napačno«
 const KORAKNO = /(?<!\p{L})(?:zač\p{L}*|nadalj\p{L}*|naprej|najprej|korak\p{L}*|gremo|še)(?!\p{L})/iu;
@@ -83,7 +87,7 @@ export function jedroKlepet(text, { naloga = "", tutor = "" } = {}) {
   if (MESANO.test(String(naloga)) || MESANO.test(String(text))) return null;
   const n = navaden(naloga).replace(/\s+/g, " ").trim();
   const t = navaden(text).replace(/[ \t]+/g, " ").trim();
-  if (!n || !t || t.length > 300 || /\n/.test(t) || DVOM.test(t) || !tutorDopusca(tutor, n)) return null;
+  if (!n || !t || t.length > 300 || /\n/.test(t) || DVOM.test(t) || MESANO_OKLEPAJ.test(t) || MESANO_OKLEPAJ.test(n) || !tutorDopusca(tutor, n)) return null;
   const odgovor = t.replace(/^(?:(?:torej|zato|dobim|dobimo|rezultat je|odgovor je|rešitev je)[\s:,]+)+/iu, "").replace(/[.!]+$/, "").trim();
   const r = sodbaBesedila(n, odgovor);
   if (!r) return null;
