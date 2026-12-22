@@ -24,6 +24,7 @@ Claudovih omejitvah porabe.
 | Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve vedno na kartici, ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
 | Nič se ne združi v main in ne objavi brez tvoje kartice | 25. 11. 2026 | B1, B11 |
 | Izjema: sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, sme brez kartice (s pregledi po [Pregledu](../pregled.md), popolnoma zelenim CI, meritvijo prej in potem ter enako ali boljšo pokritostjo s testi) | 1. 12. 2026 | B1a |
+| »Če vudiškakršnekoli izboljšave v kodi jih lahko sam odlraviš in združiš« (dobesedno). Zapisano samo v wikiju: skupna pravila niti (CLAUDE.md, [Koordinacija](../koordinacija.md), Kako odloča j) se s tem niso spremenila, zato združitev še naprej potrdiš na kartici (izjema B1a) | 22. 12. 2026 | klepet projekta in kartica |
 | Kalkulator ima eno nit in se združuje samo na tvoji kartici | 24. 11. 2026 | CLAUDE.md, B34 |
 | Vsako področje ima enega lastnika; drugi mu pošljejo najdbo | 1. 12. 2026 | B34, [Koordinacija](../koordinacija.md) |
 | Ničesar ne pošlji ljudem ali javno brez tebe; ključe vpišeš sam | 10. 11. 2026 | B22 |
