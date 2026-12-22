@@ -739,8 +739,10 @@ export const MAT_GENERATORS = [
           solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, qty(tx(part), EUR)),
         };
       if (kind === "popust") {
-        const price = Math.round((base - part) * 100) / 100;
-        const rounded = needsRounding((base * p) / 100, 2); // popust je zaokrožen na cente
+        // AUDIT-267: vmesnih rezultatov ne zaokrožujemo (pravilo mature); zaokrožimo samo končno ceno,
+        // kot jo zahteva Vadnica (prej je rešitev popust zaokrožila na cente: 75,72 € namesto 75,73 €).
+        const dTocno = Number(((base * p) / 100).toFixed(4));
+        const cTocno = Number((base - dTocno).toFixed(4));
         return {
           text: `${name} kupi jakno, ki stane $${tx(base)}$ €. V trgovini imajo $${p}\\ \\%$ popusta. Koliko plača? Rezultat zaokroži na cente.`,
           answer: withMistakes({ type: "number", value: base * (1 - p / 100), unit: "€", decimals: 2, unitAlternatives: ["eur", "evrov"] }, [
@@ -751,7 +753,7 @@ export const MAT_GENERATORS = [
           hint: "Po popustu plača $(100 - p)\\ \\%$ prvotne cene.",
           data: { given: [cDat, pDat], find: ["c_{\\text{nova}}"] },
           formula: [partFormula, "c_{\\text{nova}} = c - d"],
-          solution: `$d = \\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)} = ${tx(p / 100)} \\cdot ${qty(tx(base), EUR)} ${rounded ? "\\approx" : "="} ${qty(tx(part, 2), EUR)}$\n$c_{\\text{nova}} = c - d = ${qty(tx(base), EUR)} - ${qty(tx(part, 2), EUR)} ${rounded ? "\\approx" : "="} ${qty(tx(price, 2), EUR)}$`,
+          solution: `$d = \\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)} = ${tx(p / 100)} \\cdot ${qty(tx(base), EUR)} = ${qty(tx(dTocno), EUR)}$\n$c_{\\text{nova}} = c - d = ${qty(tx(base), EUR)} - ${qty(tx(dTocno), EUR)} ${needsRounding(cTocno, 2) ? `= ${qty(tx(cTocno), EUR)} ` : ""}${res(cTocno, 2, EUR)}$`,
         };
       }
       if (kind === "osnova") {
