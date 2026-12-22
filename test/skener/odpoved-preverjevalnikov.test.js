@@ -125,7 +125,7 @@ test("/healthz/stanje vsebuje preverjevalnike (ob izpadu SymPy je »sympy« med 
   }
 });
 
-test("izpad Leana: brez veljavnih dokazov nobena lekcija ni »Formalno dokazano«", () => {
+test("izpad Leana: brez veljavnih dokazov nobena lekcija ne pokaže dokazov Lean", () => {
   // Lean ne teče na strežniku: oznaka izhaja iz dokazov v repozitoriju (CI lean.yml). Manjka mapa, dokaz je zastarel
   // (sha besedila se ne ujema) ali ga ni → ni oznake.
   assert.equal(leanDokazi("/ni/te/mape").size, 0);

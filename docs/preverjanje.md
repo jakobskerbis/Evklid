@@ -9,9 +9,33 @@ Načrt (22 PR-jev PV-01 do PV-22, faze A–J, delitev s profilom B): Claude Doc
 <https://claude.ai/artifact/4MDrdZGAMias5kvAmNc1Ci>; predlogi za profil B na #539. Lean: `docs/lean.md` (L1–L6).
 SymPy: `docs/preverjanje-s-kodo.md`.
 
-## Sedem statusov (`public/preverjanje/statusi.js`)
+## Štiri stopnje: to vidi učenec (`stopnja()` v `public/preverjanje/statusi.js`)
 
-| Status | Ključ | Kdaj velja |
+j, 21. 12. 2026: »imena stopenj preverjanja so prezapletena«, »Preveč jih je«. Prej so bili trije sistemi z 10 različnimi imeni
+(sedem statusov, pet v skenerju, dve oznaki lekcij), podobne stvari pa so imele različna imena (»Računsko
+preverjeno«, »Preverjeno«, »Strojno preverjeno«). Zdaj učenec v skenerju in lekcijah vidi samo štiri stopnje in poročila za ljudi uporabljajo
+ista štiri imena. Kako je bilo preverjeno (Lean, točen račun, števila), pove samo razlaga ob oznaki.
+
+| Stopnja | Ključ | Pomen | Statusi spodaj |
+| --- | --- | --- | --- |
+| **Preverjeno** | `preverjeno` | Program je dokazal, da drži (cela trditev, pri enačbah tudi, da nobena rešitev ne manjka). | `dokazano`, `izracunano` |
+| **Delno preverjeno** | `delno` | Preverjen je samo del ali samo s števili; ni dokaz celote. Lekcija, v kateri je program preračunal račune, je vedno največ to. | `delno`, `numericno` |
+| **Ni preverjeno** | `ni_preverjeno` | Program tega ne zna preveriti, dva načina preverjanja se ne strinjata ali preverjanje še teče. | `nepreverjeno`, `v_teku` |
+| **Napačno** | `napaka` | Program je pokazal, da ne drži. (Ne »Napaka«: to v aplikaciji pomeni, da je nekaj odpovedalo.) | `napaka` |
+
+Oznake lekcij »Osnutek«, »Pregledal AI« in »Strokovno pregledano« ter »Pregledal AI« v zapiskih niso stopnje
+preverjanja: povedo, kdo je vsebino pregledal (AI, učitelj), ne kaj je program preveril.
+
+Meja »Preverjeno« je točno `jePotrjeno`, zato glavna metrika (napačno potrjene trditve, cilj 0) ostane ista.
+Dokazi Lean v lekciji nimajo svoje oznake: posamezne dokazane trditve ne naredijo lekcije dokazane; razlaga pove
+število. Lekcija samo z dokazi Lean in brez preračunanih računov ostane »Pregledal AI« (manj, kot bi smela, nikoli več).
+Varuje `test/preverjanje/stopnje.test.js` (v vsakem živem jeziku samo štiri imena).
+
+## Sedem podrobnih statusov (samo koda in meritve, `public/preverjanje/statusi.js`)
+
+Meritve potrebujejo podrobnejšo delitev, ker ločijo točen dokaz od preizkusa s števili. Ta imena niso za učenca.
+
+| Podrobno ime (samo koda in meritve) | Ključ | Kdaj velja |
 | --- | --- | --- |
 | Formalno dokazano | `dokazano` | Lean je dokazal trditev in njeno popolnost (cela množica rešitev). Pogoji iz `docs/lean.md`: izrek je zapisan tako kot v viru (prevod AI preveri neodvisno), predpostavke imajo `example`, ki pokaže, da se dajo izpolniti, aksiomi so samo `propext`, `Classical.choice`, `Quot.sound`. |
 | Računsko preverjeno | `izracunano` | Točna aritmetika, točna algebra (`public/scan/algebra.js`) ali SymPy z `how: "symbolic"` (PV-03) potrdi trditev v celoti. |
@@ -40,9 +64,10 @@ Pravila:
 - **Potrjeno** (`jePotrjeno`) pomeni `dokazano` ali `izracunano`. Napačna trditev s takim statusom je
   »napačno potrjena«; ta delež mora biti 0.
 
-Skener ima na zaslonu svojih pet statusov (`public/scan/status.js`), ki so od PV-01 samo prevod skupnih:
+Skener ima v kodi svojih pet statusov (`public/scan/status.js`), ki so od PV-01 samo prevod skupnih:
 `izracunano` in `dokazano` → »Preverjeno« (`verified`), `delno` → `partial`, `numericno` → `numeric`,
-`napaka` → `wrong`, `nepreverjeno` in `v_teku` → `unverified`. Besedila na zaslonu se niso spremenila.
+`napaka` → `wrong`, `nepreverjeno` in `v_teku` → `unverified`. Na zaslonu so od 21. 12. 2026 samo štiri imena: `partial` in `numeric`
+sta oba »Delno preverjeno«, razlikuje ju le razlaga.
 
 ## Zapis trditve (`public/preverjanje/trditev.js`)
 
@@ -81,7 +106,7 @@ odloči simbolno (`equal e^(-60) | 0`: prej `true`, zdaj `false`; `value sqrt(10
 korena), vsakega z lastnim časovnim robom 1,5 s; Piecewise, ki je 0 povsod razen v točki, kjer izraz ni definiran
 (odvod |x|), šteje kot 0. Tako `tan x + cot x = 2/sin 2x`, `sqrt(x²+6x+9) = |x+3|`, `(|x|)' = x/|x|`,
 `(ln|x|)' = 1/x` in točna rešitev eksponentne enačbe ostanejo `symbolic`. Skener (`verifyAiFull`) to že upošteva: SymPy, ki ni simbolno dokazal, da
-največ »Numerično preverjeno«, razen če je lokalna točna algebra odgovor dokazala. Bloka RACUN (`server/racun.js`,
+največ »Delno preverjeno«, razen če je lokalna točna algebra odgovor dokazala. Bloka RACUN (`server/racun.js`,
 profil B) še ne preslikamo v statuse; ko ga, velja isto pravilo.
 
 ## Preverjevalnik korakov (PV-06)
@@ -337,17 +362,17 @@ Ugotovitve:
   z napačno mantiso (`2*10^6` namesto 2,4·10⁶, `1e6` namesto 1,4·10⁶): `decimals_tol` da toleranco pol enote zadnjega
   mesta mantise (5·10⁵). Pri treh od štirih je lokalna točna algebra pravilno rekla »napaka«, a `verifyAiFull` je
   dal prednost SymPy. **Popravljeno:** točen lokalni protiprimer (`verifyAi` vrne `exact: true`) SymPy ne preglasi,
-  skener pokaže »Nepreverjeno«; odvod polinoma `verify.js` preveri točno (ulomki); zapis `1.4e6` se lokalno prebere kot
+  skener pokaže »Ni preverjeno«; odvod polinoma `verify.js` preveri točno (ulomki); zapis `1.4e6` se lokalno prebere kot
   1,4·10⁶ (prej kot 1,4·e·6). **Ostane odprto:** popravek velja le za polinome. Napačen odgovor z velikimi koeficienti
   v nepolinomskem izrazu (npr. `(x+1000000)^2 + sin(x)` ali `e*(x+1000000)^3` za odvod) še dobi »Preverjeno«, ker
   vzroka v `is_zero` (relativna toleranca glede na največji člen) ni popravil. **PV-03:** worker zdaj pove, da je
-  odločil v točkah (`how: "sampled"`), zato skener tam pokaže največ »Numerično preverjeno«.
+  odločil v točkah (`how: "sampled"`), zato skener tam pokaže največ »Delno preverjeno«.
 - Skener: »≈1414« (zaokroženo na celo število) je dobil »Preverjeno«, ker je regex `rounded` v `verifyAiFull`
   prepoznal le decimalno piko. **Popravljeno:** »≈«, »approx« in znanstveni zapis (2e6, 2*10^6) so približek.
 - Odprto, skener: pravilen določeni integral z mejo iz več znakov (`∫_0^pi sin(x) dx = 2`, `∫_1^10 1/x dx = ln(10)`) dobi
-  »Zaznana napaka«, ker `public/scan/verify.js` mejo prebere le do prvega znaka. Zaokrožen račun (`1/3+1/7 ≈ 0.476`,
-  `sqrt(2) ≈ 1.414`) dobi »Zaznana napaka«, ker skener račun pošlje v `equal` (točno), ne v `value`.
-- Odprto, skener brez SymPy: luknja brez rešitev (`(x^2-1)/(x-1)=2`) dobi »Zaznana napaka«; štirje napačni
+  »Napačno«, ker `public/scan/verify.js` mejo prebere le do prvega znaka. Zaokrožen račun (`1/3+1/7 ≈ 0.476`,
+  `sqrt(2) ≈ 1.414`) dobi »Napačno«, ker skener račun pošlje v `equal` (točno), ne v `value`.
+- Odprto, skener brez SymPy: luknja brez rešitev (`(x^2-1)/(x-1)=2`) dobi »Napačno«; štirje napačni
   odgovori dobijo šibek pozitiven status: trije periodični in napačna periodična rešitev s predolgo periodo
   »Delno preverjeno«. **Popravljeno (zunanja revizija 26. 11.):** vsaka navedena rešitev se prebere kot družina
   x(k) (k celo); ničla L − D na oknu (vsaj [−20, 20], vsaj dve periodi, največ ±2000), ki je nobena družina ne zajame
@@ -409,25 +434,25 @@ Popravljeno (lažni alarmi skenerja, `test/skener/scan-lazni-alarmi.test.js`):
 - Določeni integral: meji `∫_0^pi` in `∫_1^10` sta se prebrali kot `p` in `1`. Meja je zdaj v oklepaju, zavitem
   oklepaju ali cel žeton.
 - Račun z zaokroženim decimalnim rezultatom (1/3 = 0.33, √2 = 1.414): lokalno in s SymPy (`value` namesto `equal`)
-  je »Numerično preverjeno« v mejah pol zadnjega mesta, ne »Zaznana napaka«. Le pri golem decimalnem številu z vsaj
+  je »Delno preverjeno« v mejah pol zadnjega mesta, ne »Napačno«. Le pri golem decimalnem številu z vsaj
   dvema števkama, točni vrednosti brez kratkega decimalnega zapisa (1/2 + 1/4 = »0.8« ostane napaka) in toleranci, ki
   jo plavajoča vejica in relativna rezerva workerja ne prekrijeta (15240740602.07 ostane napaka;
   `verify.js zaokrozenRacun`).
 - Enačba z odpravljivo vrzeljo ((x² − 1)/(x + 1) = −2): iskanje ničel je točko vrzeli štelo za manjkajočo rešitev.
   Hkrati je iskanje zgrešilo rešitev tik ob polu, ki leži točno na mreži (1/(x − 1) = 1000 brez rešitve je dobil
-  »Numerično preverjeno«); okoli takih polov so zdaj dodatne točke.
+  »Delno preverjeno«); okoli takih polov so zdaj dodatne točke.
 - Odvod hitro nihajoče funkcije (cos(x⁶)): numerični odvod s petimi točkami in Richardsonovo ekstrapolacijo.
 
 Ostaja:
 
 - SymPy `equal` bere decimalke kot 53-bitna števila, zato pravilen velik decimalni rezultat (12345678.9 · 1234.5 =
-  15240740602.05) dobi »Zaznana napaka« (s SymPy; lokalno »Preverjeno«). Bilo je že prej; popravek v workerju
+  15240740602.05) dobi »Napačno« (s SymPy; lokalno »Preverjeno«). Bilo je že prej; popravek v workerju
   (decimalke kot ulomki, kot `_z_ulomki`) je naslednji korak.
 
 - Skener brez SymPy: `log(u, a)` z osnovo (20 trditev), `binomial(n, k)` (9) in `factorial(n)` (11) dobijo
-  »Zaznana napaka«, ker jih kalkulatorjev razčlenjevalnik (`public/graph/math.js`, profil B) ne pozna. Skenerjev
+  »Napačno«, ker jih kalkulatorjev razčlenjevalnik (`public/graph/math.js`, profil B) ne pozna. Skenerjev
   zapis (`log_3(x-2)`, `nCr(n,k)`, `n!`) lokalno deluje; s SymPy so vse pravilne.
-- Skener: pravilni nedoločeni in določeni integrali dobijo največ »Numerično preverjeno« (lokalno numerično, SymPy pri
+- Skener: pravilni nedoločeni in določeni integrali dobijo največ »Delno preverjeno« (lokalno numerično, SymPy pri
   integralu skenerja ni vključen).
 - SymPy: enota `minute` je neznana (`45*minute`, 4 trditve ostanejo nepreverjene; `min` deluje, zato je to bolj
   izbira zapisa v naboru); točni decimalni odgovori z enotami
@@ -500,7 +525,7 @@ Ob izpadu preverjevalnika status nobene trditve ne sme biti višji, kot ga dovol
 | SymPy se sesuje | lažni worker ob vsaki zahtevi konča (`test/fixtures/odpoved/sesutje.sh`) | isto |
 | SymPy se zatika | lažni worker ne odgovori, rok 25 ms (`rok.sh`) | isto |
 | SymPy izpisuje nesmisel | ne JSON in napačen id (`smeti.sh`) | isto |
-| Lean | ni mape z dokazi, dokaz zastarel ali brez izrekov | nobena lekcija ni »Formalno dokazano« |
+| Lean | ni mape z dokazi, dokaz zastarel ali brez izrekov | nobena lekcija ne pokaže dokazov Lean |
 | Model | reševanje vrne 529; ponovitev pade po prvem poskusu | brez rešitve ni statusa; status prvega poskusa ostane izid kode |
 
 V vseh izpadih SymPy je napačno potrjenih 0 in nobena trditev ni »dokazano«. Kontrola: lažni worker, ki vse potrdi
@@ -525,10 +550,10 @@ Lekcije učbenika in naše pole imajo oznako izvora in pregleda celote, ločeno 
 |---|---|
 | Osnutek | pregledi niso končani ali program v besedilu najde napako |
 | Pregledal AI | pregledi AI končani, program nima česa preračunati |
-| Strojno preverjeno | pregledi AI končani in program ob prikazu preračuna vsaj en račun ali identiteto brez napake (`server/vsebina/lesson-check.js`, pri polah `validatePaper`) |
+| Delno preverjeno (id `strojno`) | pregledi AI končani in program ob prikazu preračuna vsaj en račun ali identiteto brez napake (`server/vsebina/lesson-check.js`, pri polah `validatePaper`) |
 | Strokovno pregledano | `stanje: pregledano`, `pregledal:` ime človeka, `pregledano:` datum, ki ni v prihodnosti |
-| Formalno dokazano: N | dokaz Lean z glavo `vir:` in `sha256:`, ki se ujema s trenutnim besedilom; vedno s številom N dokazanih trditev |
+| brez oznake, samo v razlagi (id `formalno`) | dokaz Lean z glavo `vir:` in `sha256:`, ki se ujema s trenutnim besedilom; razlaga pove število N dokazanih trditev in da to ni dokaz cele lekcije |
 
-»Strojno preverjeno« lekcije ni status `izracunano` njenih trditev: pomeni le, da program ni našel napake v računih,
-ki jih zna preračunati. Ko PV-08 lekcije pretvori v trditve s statusi, oznaka »Strojno preverjeno« dodatno zahteva, da
+Oznaka `strojno` (na zaslonu »Delno preverjeno«, prej »Strojno preverjeno«) ni status `izracunano` njenih trditev: pomeni le, da program ni našel napake v računih,
+ki jih zna preračunati. Ko PV-08 lekcije pretvori v trditve s statusi, oznaka `strojno` dodatno zahteva, da
 nobena trditev nima statusa `napaka`. Oznako izriše samo `public/oznake-vsebine.js`; neznane oznake se ne izrišejo.
