@@ -18,6 +18,9 @@ html[data-pristajalna] .tabs, html[data-pristajalna] .xp-badge, html[data-prista
 }
 .auth-box h1 { margin-bottom: 4px; }
 .auth-links { text-align: center; font-size: 0.92rem; }
+.auth-links a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 6px; } /* cilj dotika (UX-165) */
+.auth-links + .auth-links { margin-top: 0; }
+.auth-note { margin: 8px 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); }
 a { color: var(--accent); }
 .form-error { color: var(--danger); margin: 0; font-size: 0.92rem; }
 .form label.check, label.check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; display: flex; }

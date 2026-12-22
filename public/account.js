@@ -9,6 +9,7 @@ import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay
 import { clearPrivate, checkOwner, endedSession, syncOffline, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
 import { currentSource } from "./vir.js";
+import { obvestilo, osnutek, zaslonZamenjan } from "./racun-ux.js";
 // Starševski račun: prijava, potrditev e-naslova, otroci s soglasjem, naročnina, priporočila.
 // Deluje samo, ko je na strežniku EVKLID_ACCOUNTS=1.
 
@@ -402,8 +403,7 @@ export function obrazecVnaprej() {
   navigacija();
   // Kot initAccount: poizvedbo (tu samo oznake vira, zacetek.js; public/vir.js jo je že shranil) umaknemo, sidro ostane.
   if (location.search) history.replaceState(null, "", location.pathname + location.hash);
-  renderAuthMode(mode);
-  pokazi();
+  Promise.resolve(renderAuthMode(mode)).then(() => pokazi());
 }
 
 // Nazaj in Naprej med pristajalno stranjo, prijavo in registracijo (#prijava, #registracija) in znak aplikacije na
@@ -470,14 +470,14 @@ async function initAccount0({ onReady }) {
   // Poizvedbo umaknemo iz naslova, sidro pa ostane (#753): /?vir=pilot#registracija odpre registracijo, ne pristajalne strani.
   // Oznako vira je public/vir.js shranil že ob uvozu, preden pridemo sem.
   if (q.toString()) history.replaceState(null, "", location.pathname + location.hash);
-  // Vrnitev s Stripa v istem oknu (splet): stanje se osveži spodaj, zapis nakupa ni več potreben (public/pay-ui.js).
+  // Vrnitev s Stripa v istem oknu (splet): stanje se osvezi spodaj, zapis nakupa ni več potreben (public/pay-ui.js).
   if (billing) clearCheckout();
   watchReturnFromPay({ api, onSynced: refreshAfterPay });
   if (verified === "1") toast("E-naslov je potrjen ✓");
   if (verified === "0") toast("Povezava za potrditev ni veljavna, je potekla ali je že uporabljena. Novo pošlješ v zavihku Račun.");
 
   if (reset) {
-    renderReset(reset);
+    await zasloniGesla((m) => m.renderReset(reset));
     return false;
   }
   if (verifyToken) {
@@ -583,8 +583,10 @@ const SEEN = "evklid.racun";
 const AUTH_HASH = { "#prijava": "login", "#registracija": "register", "#pozabljeno-geslo": "forgot" };
 const hashMode = () => AUTH_HASH[location.hash] || null;
 const hashOf = (mode) => Object.keys(AUTH_HASH).find((h) => AUTH_HASH[h] === mode) || "";
+// »Pozabljeno geslo« in »Novo geslo« (public/racun-geslo.js): redka zaslona, zato nista del prvega nalaganja.
+const zasloniGesla = (fn) => import("./racun-geslo.js").then(fn, () => toast(t("off.noConnection")));
 const renderAuthMode = (mode) => {
-  const r = mode === "forgot" ? renderForgot() : renderLogin(mode);
+  const r = mode === "forgot" ? zasloniGesla((m) => hashMode() === mode && m.renderForgot()) : renderLogin(mode);
   prikazan = mode;
   return r;
 };
@@ -699,7 +701,9 @@ async function continueFlow() {
   if (!zacet) return location.reload();
   await initGotov;
   status = await api("/api/account/status");
-  if (await route()) await onReadyCb?.();
+  if (!(await route())) return;
+  zaslonZamenjan();
+  await onReadyCb?.();
 }
 
 // Učenca dodaja starš s soglasjem v zavihku Račun (porabo AI skrije strežnik vsem razen skrbniku).
@@ -729,6 +733,7 @@ function shell(inner) {
   document.body.classList.remove("land-mode");
   const name = document.querySelector(".topbar .brand-name")?.innerHTML || "";
   $("#view-auth").innerHTML = `<div class="auth-wrap"><div class="auth-brand"><span class="logo" aria-hidden="true">${icon("kristal")}</span><b class="brand-name">${name}</b><p>${esc(t("mob.tagline"))}</p></div><div class="auth-box">${inner}</div></div>`;
+  zaslonZamenjan(); // drugi dotik dvojnega dotika ne pade na gumb novega zaslona (UX-136)
   naVrh(); // vsak nov zaslon računa na vrhu (tudi prošnja staršem, potrditev po napaki obrazca)
 }
 
@@ -812,6 +817,7 @@ function renderLogin(mode = "login") {
     });
   }
   bindLinks();
+  if (mode === "register") osnutek.vezi($("#auth-form"));
   $("#auth-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
@@ -838,6 +844,7 @@ function renderLogin(mode = "login") {
             accept_privacy: f.accept_privacy.checked, accept_terms: f.accept_terms.checked, birth_date: f.birth_date.value, country: deviceRegion(),
           },
         });
+        osnutek.pobrisi();
         store.set("evklid_ref", null);
         // Darilna koda velja šele v Računu po potrditvi e-naslova: ostane shranjena, polje tam je že izpolnjeno.
         store.set("evklid_koda", r.code_kind === "gift" ? typed.toUpperCase() : null);
@@ -847,7 +854,7 @@ function renderLogin(mode = "login") {
         if (r.code_kind === "referral") toast(t("code.refOk"));
         store.set(INVITE_KEY, null);
         // Koda vabila v pilot (#819): vpisana v vrstico ali s strani /vabilo; po potrditvi e-naslova račun samodejno v pilotu (#751).
-        if (r.invite) toast(t({ pending: "vab.regPending", ended: "vab.regEnded", minor: "vab.regMinor" }[r.invite] || "vab.regBad"));
+        if (r.invite) obvestilo.zapomni(t({ pending: "vab.regPending", ended: "vab.regEnded", minor: "vab.regMinor" }[r.invite] || "vab.regBad"));
         if (r.promo_until) toast(`Aktivacijska koda velja ✓ Poln dostop do ${date(r.promo_until)}.`);
         if (r.promo_pending) toast(t("acct.promoAfterVerify"));
         if (r.promo_error) toast(`Račun je ustvarjen, koda pa ni bila sprejeta: ${r.promo_error}`);
@@ -949,32 +956,6 @@ function bindLinks() {
   );
 }
 
-function renderForgot() {
-  shell(`
-    <h1>Pozabljeno geslo</h1>
-    <form method="post" id="auth-form" class="card form">
-      <label>E-naslov <input name="email" type="email" required autocomplete="username"></label>
-      <p class="form-error" hidden></p>
-      <button class="primary" type="submit">Pošlji povezavo</button>
-    </form>
-    <p class="auth-links"><a href="#" data-go="login">Nazaj na prijavo</a></p>`);
-  bindLinks();
-  $("#auth-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (e.target.querySelector('button[type="submit"]')?.disabled) return;
-    busy(e.target, true);
-    try {
-      const r = await api("/api/auth/forgot", { method: "POST", body: { email: e.target.email.value } });
-      e.target.outerHTML = `<div class="card"><p>Če račun s tem e-naslovom obstaja, smo ti poslali povezavo za novo geslo.</p>${
-        r.dev_reset_url ? `<p class="muted">Razvojni način (e-pošta ni nastavljena): <a href="${esc(r.dev_reset_url)}">nastavi geslo</a></p>` : ""
-      }</div>`;
-    } catch (err) {
-      busy(e.target, false);
-      showError(e.target, err);
-    }
-  });
-}
-
 // Kaj bo prevzem nepotrjenega računa izbrisal (AUDIT-135, j 1. 12. 2026 »Izbriši, a opozori«): ob odprtju povezave
 // vpraša strežnik ({ token, check: true }: samo z veljavnim žetonom, samo število profilov in da/ne za kodo). null, ko
 // se ne bo izbrisalo nič (potrjen račun, prazen račun) ali ko vprašanje ne uspe (takrat odloči strežnik kot doslej).
@@ -1051,47 +1032,6 @@ function renderVerifyLink(token) {
     } catch (err) {
       btn.disabled = false;
       showError($("#auth-form"), err);
-    }
-  });
-}
-
-function renderReset(token) {
-  shell(`
-    <h1>Novo geslo</h1>
-    <form method="post" id="auth-form" class="card form">
-      <div id="reset-loss" class="warn" role="alert" hidden></div>
-      <label>Novo geslo <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
-      <p class="form-error" hidden></p>
-      <button class="primary" type="submit">Shrani geslo</button>
-      <button id="reset-cancel" class="ghost" type="button" hidden>${esc(t("reset.cancel"))}</button>
-    </form>`);
-  // AUDIT-135: na nepotrjenem računu novo geslo izbriše profile in shranjeno kodo (#747, #819). Zaslon to pove pred
-  // shranjevanjem; gumb se glasi »Izbriši in shrani geslo«, »Prekliči« vodi na prijavo in ne spremeni ničesar.
-  let warned = false;
-  const loss = lossOf("/api/auth/reset", token);
-  const warn = (d) => {
-    const box = $("#reset-loss");
-    if (!d || !box || warned) return;
-    warned = true;
-    box.innerHTML = `<p><b>${esc(t("reset.lossTitle"))}</b></p><p>${esc(t("reset.lossSave"))}</p>${lossList(d)}<p>${esc(t("reset.lossWhy"))} ${esc(t("reset.lossKeep"))}</p>`;
-    box.hidden = false;
-    $('#auth-form button[type="submit"]').textContent = t("reset.saveDelete");
-    $('#auth-form button[type="submit"]').className = "danger";
-    $("#reset-cancel").hidden = false;
-  };
-  loss.then(warn);
-  $("#reset-cancel").addEventListener("click", () => goAuth("login"));
-  $("#auth-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    // Oddaja pred odgovorom strežnika: najprej opozorilo, shrani šele naslednji klik.
-    const d = await loss;
-    if (d && !warned) return warn(d);
-    try {
-      await api("/api/auth/reset", { method: "POST", body: { token, password: e.target.password.value } });
-      toast("Geslo je spremenjeno ✓");
-      await continueFlow();
-    } catch (err) {
-      showError(e.target, err);
     }
   });
 }
@@ -1219,20 +1159,21 @@ function renderVerify(forChild = false) {
   const note = esc(t(parentLike ? "verify.parentNote" : "verify.selfNote"));
   // Kot na zaslonu »Ustvari profil« (#820): stavek o otrokovem profilu samo za starše.
   const later = `${esc(t("verify.laterNote"))}${parentLike ? ` ${esc(t("verify.laterNoteChild"))}` : ""}`;
+  const [sentBefore, sentAfter = ""] = esc(t("verify.sentTo")).split("{email}");
   shell(`
-    <h1>Potrdi e-naslov</h1>
+    <h1>${esc(t("verify.open"))}</h1>
     <div class="card">
-      <p>Na <b>${esc(status.parent.email)}</b> smo poslali povezavo. Klikni jo, nato se vrni sem.</p>
+      <p>${sentBefore}<b>${esc(status.parent.email)}</b>${sentAfter}</p>
       <p class="muted verify-note">${note}</p>
       <p class="muted verify-later">${later}</p>
       ${dev && !status.email ? `<p class="muted">Razvojni način (e-pošta ni nastavljena): <a href="${esc(dev)}">potrdi e-naslov</a></p>` : ""}
       ${!dev && !status.email ? `<p class="warn">Pošiljanje e-pošte še ni nastavljeno, zato povezava ni prišla. Na računalniku, kjer teče Evklid, se prijavi v ta račun in klikni »Pošlji znova«.</p>` : ""}
       <div role="status" aria-live="polite"><p id="verify-state" class="warn" hidden></p></div>
       <div class="form-actions">
-        <button class="primary" id="verify-done" type="button">Sem potrdil(a)</button>
-        <button id="verify-resend" type="button" aria-describedby="verify-resend-hint">Pošlji znova</button>
+        <button class="primary" id="verify-done" type="button">${esc(t("verify.done"))}</button>
+        <button id="verify-resend" type="button" aria-describedby="verify-resend-hint">${esc(t("verify.resend"))}</button>
         <button id="verify-back" type="button">${esc(t("verify.back"))}</button>
-        <button id="verify-logout" type="button">Odjava</button>
+        <button id="verify-logout" type="button">${esc(t("pm.logout"))}</button>
       </div>
       <p class="muted" id="verify-resend-hint">${esc(t("verify.resendHint"))}</p>
     </div>`);
@@ -1276,7 +1217,7 @@ function renderVerify(forChild = false) {
       if (r.verified) return continueFlow();
       resendAt = Date.now();
       if (r.dev_verify_url) store.set("evklid_dev_verify", r.dev_verify_url);
-      toast("Povezava je poslana znova.");
+      toast(t("verify.sent"));
       if (r.dev_verify_url) return renderVerify();
       tick();
     } catch (err) {
@@ -1302,26 +1243,26 @@ function childForm(consentText, programs = [], password = true, others = []) {
   // Polnoletni imetnik izbere: profil za otroka (soglasje starša) ali zase (dijak/študent, dovolj star za lastno soglasje).
   const choice = self ? "" : `
       <fieldset class="whose-field">
-        <legend>Za koga je profil?</legend>
+        <legend>${esc(t("child.who"))}</legend>
         <label class="check"><input type="radio" name="whose" value="child"${invited ? " checked" : ""} required> <span>Za mojega otroka (dam soglasje kot starš)</span></label>
         <label class="check"><input type="radio" name="whose" value="self"> <span>Zame: sem dijak ali študent, star vsaj 15 let, in soglašam sam</span></label>
       </fieldset>`;
   return `
     <form method="post" id="child-form" class="card form${self ? " self-profile" : ""}">${choice}
-      <label>${self ? "Tvoje ime ali vzdevek" : "Ime ali vzdevek"} <input name="name" maxlength="40" required placeholder="npr. Miha" value="${esc(invited)}"></label>
+      <label>${esc(t(self ? "child.yourName" : "onb.name"))} <input name="name" maxlength="40" required placeholder="${esc(t("onb.namePh"))}" value="${esc(invited)}"></label>
       <fieldset class="level-field">
-        <legend>Šola in letnik</legend>
-        <label class="system-field"><span>Država in šolski sistem</span>
+        <legend>${esc(t("set.school"))}</legend>
+        <label class="system-field"><span>${esc(t("set.system"))}</span>
           <select name="school_system">${schoolSystemOptions(systemForCountry(deviceRegion()))}</select>
         </label>
         <div class="level-picker child-level"></div>
-        <small class="muted">Vsebina se prilagodi izbiri; pri fakulteti sledi javnemu predmetniku programa. Izbiro lahko kadar koli spremeniš v profilu.</small>
+        <small class="muted">${esc(t("child.schoolHint"))}</small>
         <input type="hidden" name="educational_track">
         <input type="hidden" name="study_program">
         <input type="hidden" name="curriculum_level">
       </fieldset>
-      <label class="year-field"${self ? " hidden" : ""}>Letnica rojstva
-        <select name="birth_year"${self ? "" : " required"}><option value="">Izberi …</option>${years.map((v) => `<option>${v}</option>`).join("")}</select>
+      <label class="year-field"${self ? " hidden" : ""}>${esc(t("mob.birthYear"))}
+        <select name="birth_year"${self ? "" : " required"}><option value="">${esc(t("child.choose"))}</option>${years.map((v) => `<option>${v}</option>`).join("")}</select>
       </label>
       ${status?.parent?.guest || !password ? "" : `<label>${esc(t("lock.password"))} <input type="password" name="profile_password" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>
       ${others.map((o) => `<label>${esc(t("lock.passwordFor", { name: o.name }))} <input type="password" name="other_pw_${o.id}" data-other="${o.id}" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>`).join("")}
@@ -1331,7 +1272,7 @@ function childForm(consentText, programs = [], password = true, others = []) {
         <span class="consent-child"${self ? " hidden" : ""}>${esc(consentText)} <a href="/zasebnost.html" target="_blank">Obvestilo o varstvu podatkov</a>.</span>
 </label>
       <p class="form-error" hidden></p>
-      <button class="primary" type="submit">Ustvari profil</button>
+      <button class="primary" type="submit">${esc(t("child.create"))}</button>
     </form>`;
 }
 
@@ -1381,7 +1322,7 @@ function bindChildForm(after, root = $("#view-auth")) {
     e.preventDefault();
     // Kot renderLogin: drugi dotik (ali »Naprej« tipkovnice) med čakanjem ne ustvari še enega profila.
     if (f.querySelector('button[type="submit"]')?.disabled) return;
-    if (!picker.complete()) return showError(f, new Error("Izberi šolo in letnik do konca."));
+    if (!picker.complete()) return showError(f, new Error(t("onb.finish")));
     const profilePw = f.profile_password?.value;
     if (f.profile_password && profilePw.length < PROFILE_PW_MIN) return showError(f, new Error(t("lock.short")));
     const otherPasswords = {};
@@ -1410,11 +1351,12 @@ function bindChildForm(after, root = $("#view-auth")) {
 async function renderAddChild() {
   const [acc, programs] = await Promise.all([api("/api/account"), loadPrograms(api)]);
   shell(`
-    <h1>Ustvari profil</h1>
+    <h1>${esc(t("child.create"))}</h1>
+    ${obvestilo.html()}
     <p class="muted">Vsak učenec, dijak ali študent ima svoj profil z učno potjo in napredkom. Za otroke, mlajše od 15 let, je potrebno soglasje starša.</p>
     ${status?.parent && !status.parent.verified && !status.parent.guest ? `<p class="muted">${esc(t("verify.laterNote"))}${status.parent.minor ? "" : ` ${esc(t("verify.laterNoteChild"))}`}</p>` : ""}
     ${childForm(acc.consent_text, programs, acc.children?.length > 0)}
-    <p class="auth-links"><a href="#" id="add-child-logout">Odjava</a></p>`);
+    <p class="auth-links"><a href="#" id="add-child-logout">${esc(t("pm.logout"))}</a></p>`);
   $("#add-child-logout").addEventListener("click", (e) => (e.preventDefault(), logout()));
   bindChildForm(continueFlow);
   // Nov zaslon se odpre na vrhu, ne na višini oddanega obrazca za registracijo (pilot 1. 12.: viden je bil šele izbor
@@ -1497,4 +1439,4 @@ export async function logout() {
 }
 
 // Za zavihek Račun (public/racun.js): stanje in pomožne funkcije tega modula (žive vezave).
-export { $, GUEST_INVITE, PROFILE_PW_MIN, STATUS_KEYS, api, bindBirthForm, bindChildForm, birthFormHtml, childForm, continueFlow, date, errorBox, esc, goAuth, localToday, lockError, money, onReadyCb, renderVerify, route, setShownSig, setStatus, shell, showError, shownSig, status, store, toast, underAgeHtml };
+export { $, GUEST_INVITE, PROFILE_PW_MIN, STATUS_KEYS, api, bindBirthForm, bindChildForm, bindLinks, bindPasswordToggle, birthFormHtml, busy, childForm, continueFlow, date, errorBox, esc, goAuth, localToday, lockError, lossList, lossOf, money, onReadyCb, renderVerify, route, setShownSig, setStatus, shell, showError, shownSig, status, store, toast, underAgeHtml };

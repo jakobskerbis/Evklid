@@ -23,7 +23,7 @@ const btn = form.querySelector("button");
 document.title = t("vab.docTitle");
 if (document.documentElement.dir === "rtl") $("#vab-home").textContent = "→ Evklid";
 
-const fmtDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(locale(), { day: "numeric", month: "numeric", year: "numeric" });
+const fmtDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(locale(), { day: "numeric", month: "numeric", year: "numeric" }).replace(/ /g, "\u00a0"); // datum se ne prelomi (UX-163)
 const remember = (code) => {
   try {
     localStorage.setItem(KEY, code);
@@ -134,4 +134,11 @@ if (fromLink) {
   history.replaceState(null, "", location.pathname + (q.size ? `?${q}` : "") + location.hash);
   input.value = fromLink;
   check(fromLink);
+} else {
+  // Nazaj z registracije: naslov je že brez kode, shranjena pa še velja (po registraciji jo account.js pobriše) (UX-162).
+  let saved = "";
+  try {
+    saved = localStorage.getItem(KEY) || "";
+  } catch {}
+  if (saved) (input.value = saved), check(saved);
 }

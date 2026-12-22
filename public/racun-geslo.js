@@ -1,0 +1,86 @@
+// »Pozabljeno geslo« in »Novo geslo« (povezava iz e-pošte). Iz account.js, naloži se šele ob uporabi.
+import { t } from "./i18n-zasloni.js";
+import { icon } from "./icons.js";
+import { $, api, bindLinks, bindPasswordToggle, busy, continueFlow, esc, goAuth, lossList, lossOf, shell, showError, toast } from "./account.js";
+
+export function renderForgot() {
+  shell(`
+    <h1>${esc(t("mob.forgot"))}</h1>
+    <p class="muted">${esc(t("mob.forgotText"))}</p>
+    <form method="post" id="auth-form" class="card form">
+      <label>${esc(t("mob.email"))} <input name="email" type="email" required autocomplete="username"></label>
+      <p class="form-error" hidden></p>
+      <button class="primary" type="submit">${esc(t("mob.forgotSend"))}</button>
+    </form>
+    <p class="auth-links"><a href="#" data-go="login">${esc(t("mob.signIn"))}</a></p>`);
+  bindLinks();
+  $("#auth-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (e.target.querySelector('button[type="submit"]')?.disabled) return;
+    busy(e.target, true);
+    try {
+      const r = await api("/api/auth/forgot", { method: "POST", body: { email: e.target.email.value } });
+      e.target.outerHTML = `<div class="card"><p role="status">${esc(t("mob.forgotSent"))}</p>${
+        r.dev_reset_url ? `<p class="muted">Razvojni način (e-pošta ni nastavljena): <a href="${esc(r.dev_reset_url)}">nastavi geslo</a></p>` : ""
+      }</div>`;
+    } catch (err) {
+      busy(e.target, false);
+      showError(e.target, err);
+    }
+  });
+}
+
+export function renderReset(token) {
+  shell(`
+    <h1>${esc(t("mob.newPassword"))}</h1>
+    <form method="post" id="auth-form" class="card form">
+      <div id="reset-loss" class="warn" role="alert" hidden></div>
+      <div class="pw-field">
+        <label for="reset-password">${esc(t("mob.newPassword"))}</label>
+        <div class="pw-row">
+          <input id="reset-password" name="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="reset-password-hint">
+          <button type="button" class="pw-toggle" aria-controls="reset-password" aria-pressed="false" aria-label="${esc(t("auth.showPassword"))}" title="${esc(t("auth.showPassword"))}">${icon("eye")}</button>
+        </div>
+        <p class="muted small" id="reset-password-hint">${esc(t("mob.passwordShort"))}</p>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="primary" type="submit">${esc(t("lock.save"))}</button>
+      <button id="reset-cancel" class="ghost" type="button" hidden>${esc(t("reset.cancel"))}</button>
+    </form>
+    <p class="auth-links"><a href="#" data-go="forgot">${esc(t("reset.newLink"))}</a> · <a href="#" data-go="login">${esc(t("mob.signIn"))}</a></p>`);
+  bindPasswordToggle($("#auth-form"));
+  bindLinks();
+  // AUDIT-135: na nepotrjenem računu novo geslo izbriše profile in shranjeno kodo (#747, #819). Zaslon to pove pred
+  // shranjevanjem; gumb se glasi »Izbriši in shrani geslo«, »Prekliči« vodi na prijavo in ne spremeni ničesar.
+  let warned = false;
+  const loss = lossOf("/api/auth/reset", token);
+  const warn = (d) => {
+    const box = $("#reset-loss");
+    if (!d || !box || warned) return;
+    warned = true;
+    box.innerHTML = `<p><b>${esc(t("reset.lossTitle"))}</b></p><p>${esc(t("reset.lossSave"))}</p>${lossList(d)}<p>${esc(t("reset.lossWhy"))} ${esc(t("reset.lossKeep"))}</p>`;
+    box.hidden = false;
+    $('#auth-form button[type="submit"]').textContent = t("reset.saveDelete");
+    $('#auth-form button[type="submit"]').className = "danger";
+    $("#reset-cancel").hidden = false;
+  };
+  loss.then(warn);
+  $("#reset-cancel").addEventListener("click", () => goAuth("login"));
+  $("#auth-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (f.querySelector('button[type="submit"]')?.disabled) return;
+    busy(f, true);
+    try {
+      // Oddaja pred odgovorom strežnika: najprej opozorilo, shrani šele naslednji klik.
+      const d = await loss;
+      if (d && !warned) return busy(f, false), warn(d);
+      await api("/api/auth/reset", { method: "POST", body: { token, password: f.password.value } });
+      toast(`${t("reset.saved")} ✓`);
+      await continueFlow();
+    } catch (err) {
+      busy(f, false);
+      showError(f, err);
+    }
+  });
+}
