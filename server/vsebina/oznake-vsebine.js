@@ -4,11 +4,11 @@
 //
 //   osnutek       lekcija še ni končala pregledov (stanje »osnutek«) ali program v njej najde napako
 //   pregledal_ai  trije pregledi AI so končani (stanje »preverjeno«), program pa nima česa preračunati (npr. biologija)
-//   strojno       Strojno preverjeno: program je lekcijo preveril in preračunal vsaj en račun ali identiteto, napak ni
+//   strojno       na zaslonu »Delno preverjeno« (štiri stopnje, docs/preverjanje.md): program je lekcijo preveril in preračunal vsaj en račun ali identiteto, napak ni
 //                 (server/vsebina/lesson-check.js na trenutnem besedilu), pregledi AI so končani
 //   strokovno     Strokovno pregledano: učitelj (človek) je lekcijo pregledal; v glavi »stanje: pregledano«,
 //                 »pregledal: <ime>« in »pregledano: LLLL-MM-DD« (datum ni v prihodnosti)
-//   formalno      Formalno dokazano: N trditev iz lekcije je dokazal Lean (lean/Evklid/Lekcije/**, docs/lean.md) in
+//   formalno      brez svoje oznake, samo v razlagi (posamezen dokaz ni dokaz lekcije): N trditev iz lekcije je dokazal Lean (lean/Evklid/Lekcije/**, docs/lean.md) in
 //                 lekcija se po dokazu ni spremenila (sha256 v glavi dokaza). Vedno s številom trditev: dokaz posameznih
 //                 trditev ni dokaz cele lekcije (PV-01, docs/preverjanje.md).
 //
