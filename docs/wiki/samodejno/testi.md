@@ -2,12 +2,12 @@
 
 > Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-22). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **823**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **824**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
 | (vrh mape test/) | 41 | 122 | [test/](https://github.com/jakobskerbis/Evklid/tree/main/test/) |
-| 3d | 64 | 248 | [test/3d/](https://github.com/jakobskerbis/Evklid/tree/main/test/3d/) |
+| 3d | 65 | 248 | [test/3d/](https://github.com/jakobskerbis/Evklid/tree/main/test/3d/) |
 | accounts | 48 | 189 | [test/accounts/](https://github.com/jakobskerbis/Evklid/tree/main/test/accounts/) |
 | igre | 15 | 29 | [test/igre/](https://github.com/jakobskerbis/Evklid/tree/main/test/igre/) |
 | instruktor | 48 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
@@ -21,7 +21,7 @@ Testnih datotek: **823**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | pilot | 44 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
 | placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
 | poraba | 18 | 55 | [test/poraba/](https://github.com/jakobskerbis/Evklid/tree/main/test/poraba/) |
-| practice | 52 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
+| practice | 53 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
 | preverjanje | 52 | 113 | [test/preverjanje/](https://github.com/jakobskerbis/Evklid/tree/main/test/preverjanje/) |
 | priprava | 12 | 47 | [test/priprava/](https://github.com/jakobskerbis/Evklid/tree/main/test/priprava/) |
 | simulacije | 4 | 9 | [test/simulacije/](https://github.com/jakobskerbis/Evklid/tree/main/test/simulacije/) |
