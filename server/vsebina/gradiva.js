@@ -11,6 +11,7 @@ import { loadLesson } from "./textbook.js";
 import { renderMd, shell } from "./textbook-print.js";
 import { createPageCache, lessonVersion } from "../jedro/tisk-predpomnilnik.js";
 import { generateTask, hasGenerator, optionsAreTex } from "../practice/index.js";
+import { roundHalfUp } from "../practice/check.js";
 import { GRADIVA_DIR, hasGradivo, gradivoPage, videoFor } from "./gradiva-vsebina.js";
 import { weakTopicsFor } from "../napredek/weaknesses.js";
 import { dateText } from "../../public/datum.js";
@@ -184,12 +185,18 @@ export function summaryPage(topicId) {
 // --- delovni list ---
 
 const comma = (s) => String(s).replace(".", ",");
+// AUDIT-265: zaokrožujemo pol navzgor kot Vadnica (roundHalfUp; toFixed da 19,9 za 19,95 in 0,367 za 0,3675).
 function formatNumber(a) {
   const v = Number(a.value);
-  const d = Number.isInteger(a.decimals) ? a.decimals : Number.isInteger(v) ? 0 : Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 3;
-  // Brez predpisanih decimalk ničel na koncu ne pišemo (12,6 V kot v rešitvi, ne 12,60 V).
-  const out = d >= 0 ? v.toFixed(d) : String(v);
-  return comma(Number.isInteger(a.decimals) ? out : out.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""));
+  if (Number.isInteger(a.decimals)) return comma(roundHalfUp(v, a.decimals).toFixed(a.decimals));
+  // Brez predpisanih decimalk pišemo točno vrednost, ki jo Vadnica pričakuje (104,32, ne 104,3; 0,004551 m, ne 0,005 m);
+  // samo neskončne decimalke (1/3) skrajšamo na nekaj mest, brez ničel na koncu.
+  // (kot fmt v check.js: Number(v.toFixed(10)); 0,0000632 m³ brez eksponenta). Končna decimalka ima malo mest.
+  const x = Number(v.toFixed(10));
+  const tocno = /e/i.test(String(x)) ? x.toFixed(10).replace(/\.?0+$/, "") : String(x);
+  if (tocno.replace(/^-?[0.]*/, "").replace(".", "").length <= 9) return comma(tocno);
+  const d = Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 3;
+  return comma(String(roundHalfUp(v, d)));
 }
 const LETTERS = "abcdefghij";
 // Ena izbira pri nalogi z izbiro (LaTeX ali navadno besedilo); tudi za kviz v živo.
