@@ -20,6 +20,9 @@ const CSS = `
   .k3-stran-pregled .k3-oder-ovoj { position: fixed !important; inset: 0 !important; }
 `;
 
+// Začetno stanje, kadar prvi pogled ne pokaže bistva modela (#id?ključ=vrednost).
+const ZACETEK = { "sinteza-beljakovin": "korak=6.9" };
+
 (async () => {
   const args = process.argv.slice(2);
   const samoManjkajoce = args.includes("--manjkajoce");
@@ -52,7 +55,7 @@ const CSS = `
   for (const id of seznam) {
     const t0 = Date.now();
     try {
-      await p.goto(`${base}/3d#${encodeURIComponent(id)}`);
+      await p.goto(`${base}/3d#${encodeURIComponent(id)}${ZACETEK[id] ? `?${ZACETEK[id]}` : ""}`);
       await p.addStyleTag({ content: CSS });
       await p.waitForSelector(".k3-platno", { timeout: 30000 });
       // Model iz datotek (obljuba): počakamo, da izgine kartica nalaganja; potem še nekaj sličic za AO in teksture.
