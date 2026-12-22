@@ -8,7 +8,7 @@ from polja import LO, K, N
 from orodja import *
 from cevi import zdruzi
 from odpri import OS
-from mreza import CILJ, polja_telesa, opis, IMENA_ZIL, ZILE_RED
+from mreza import CILJ, polja_telesa, ob_rezu, opis, IMENA_ZIL, ZILE_RED
 
 NAST = {"racunalnik": dict(tex=2048, kv=(80, 84, 78), zarki=72), "telefon": dict(tex=1024, kv=(76, 76, 72), zarki=48)}
 GOST = {"epikard": 1.0, "zila": 0.8, "endokard": 0.82, "svetlina": 0.36, "rez": 1.75, "list": 1.15}
@@ -185,7 +185,7 @@ BZ = {"aorta": (0.905, 0.735, 0.655), "brahiocefalicno-deblo": (0.905, 0.735, 0.
 
 
 def main(m, naprava, izhod):
-    nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}; fv = np.load(f"{m}/vlakna.npz"); G_ = np.load(f"{m}/G.npy")
+    nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); f, a, zz = polja_telesa(m); G_ = np.load(f"{m}/G.npy"); [ob_rezu(x, G_, f["S"]) for x in zz["zile"]]; zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}; fv = np.load(f"{m}/vlakna.npz"); G_ = np.load(f"{m}/G.npy")
     T = zberi(d); trak = W // 64; gost = zlozi(T, W, trak); kraj = {t: i for i, t in enumerate(("epikard", "zila", "endokard", "svetlina", "rez", "zaklopka"))}
     # združeno za rastriranje
     o = np.cumsum([0] + [len(t["V"]) for t in T]); V = np.vstack([t["V"] for t in T]); Nn = np.vstack([t["N"] for t in T]); px = np.vstack([t["px"] for t in T]); F = np.vstack([t["F"] + o[i] for i, t in enumerate(T)]); tkF = np.concatenate([np.full(len(t["F"]), kraj[t["tk"].replace("-p", "")]) for t in T]); delF = np.concatenate([t["del_"].astype(str) for t in T])

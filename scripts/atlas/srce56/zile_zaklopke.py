@@ -7,6 +7,7 @@ from scipy.ndimage import gaussian_filter1d as g1
 from skimage.measure import marching_cubes
 from polja import LO, K
 from orodja import *
+from anatomija import KOT
 
 e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
 rng = np.random.default_rng(156)
@@ -174,6 +175,12 @@ def lupina(M, deb):
     return V, np.concatenate(F)
 
 
+def gl(A, s, os_):
+    """Glajenje, ki robov mreže ne vleče navznoter (liho nadaljevanje čez rob)."""
+    A = np.moveaxis(A, os_, 0); k = min(len(A) - 1, int(4 * s) + 1); z = 2 * A[:1] - A[k:0:-1]; k_ = 2 * A[-1:] - A[-2 : -k - 2 : -1]
+    return np.moveaxis(g1(np.concatenate([z, A, k_]), s, axis=0, mode="nearest")[k : k + len(A)], 0, os_)
+
+
 def jadrasta(ring, C, a, listi, glave, smerNot, gost, B):
     """listi: [(ime, kotSredine, polovičniKot, dolžina, valovi)] (rad); vrne liste in tetive."""
     t, R, H, u, v = obod(ring, C, a); per = lambda y, x: np.interp((x + np.pi) % (2 * np.pi) - np.pi, np.r_[t, np.pi], np.r_[y, y[0]]); out = []; robovi = []
@@ -181,26 +188,29 @@ def jadrasta(ring, C, a, listi, glave, smerNot, gost, B):
     for ime, x0, w, L, val in listi:
         nT, nS = int(60 * gost * w / 1.0) + 8, int(14 * gost) + 4; X = np.linspace(-1, 1, nT); s = np.linspace(0, 1, nS); M = np.empty((nT, nS, 3))
         for i, x in enumerate(X):
-            l = L * (0.40 + 0.60 * (1 - abs(x) ** 2.6)) * (1 - 0.16 * val[1] * abs(np.sin(val[0] * np.pi * (x + 1) / 2 + 0.0)) ** 6 if val[0] else 1.0); l *= 1 + 0.035 * np.sin(x * 17 + x0 * 5) + 0.02 * np.sin(x * 41)
-            for j, y in enumerate(s): M[i, j] = (0 if j else (np.cos(x0 + x * w) * u + np.sin(x0 + x * w) * v) * 2.6 - a * 0.4) + tocka(x0 + x * w * (1 - 0.05 * y), y, l, smerNot, (0.55 * np.sin(x * 26 + x0) + 0.35 * np.sin(x * 47 + 1)) * y ** 1.7)
-        odmik = 0.5 if L < 12 else 1.2
-        for _ in range(6):  # list ne prebode stene prekata; po vsakem odmiku zglajen v obeh smereh, pritrdišče ostane
-            Q = M.reshape(-1, 3); Q = (Q - grad(B, Q, 1.2) * np.clip(vz(B, Q) + odmik, 0, 2.0)[:, None]).reshape(M.shape); Q = g1(g1(Q, 1.2, axis=0, mode="nearest"), 0.7, axis=1, mode="nearest"); w_ = np.clip((s - 0.12) / 0.25, 0, 1)[None, :, None] * (vz(B, M.reshape(-1, 3)).reshape(nT, nS).max(0).max() > -1.0); M = M * (1 - w_) + Q * w_
-        for _ in range(3): Q = g1(M, 2.2 * gost / 0.72, axis=0, mode="nearest"); w_ = np.clip((s - 0.15) / 0.3, 0, 1)[None, :, None]; M = M * (1 - w_) + Q * w_
+            l = L * (0.50 + 0.50 * (1 - abs(x) ** 2.6)) * (1 - 0.16 * val[1] * abs(np.sin(val[0] * np.pi * (x + 1) / 2 + 0.0)) ** 6 if val[0] else 1.0); l *= 1 + 0.035 * np.sin(x * 17 + x0 * 5) + 0.02 * np.sin(x * 41)
+            for j, y in enumerate(s): M[i, j] = (0 if j else (np.cos(x0 + x * w) * u + np.sin(x0 + x * w) * v) * 2.6 - a * 0.4) + tocka(x0 + x * w * (1 - 0.01 * y), y, l, smerNot, (0.55 * np.sin(x * 26 + x0) + 0.35 * np.sin(x * 47 + 1)) * y ** 1.7)
+        odmik = 0.9 if L < 15 else 1.2
+        for _ in range(9):  # list ne prebode stene prekata; po vsakem odmiku zglajen v obeh smereh, pritrdišče ostane
+            Q = M.reshape(-1, 3); D_ = (grad(B, Q, 2.0) * np.clip(vz(B, Q) + odmik, 0, 2.0)[:, None]).reshape(M.shape); Q = M - g1(g1(D_, 2.5, axis=0, mode="nearest"), 1.0, axis=1, mode="nearest"); Q = gl(gl(Q, 1.2, 0), 0.7, 1); w_ = np.clip((s - 0.12) / 0.25, 0, 1)[None, :, None] * (vz(B, M.reshape(-1, 3)).reshape(nT, nS).max(0).max() > -1.0); M = M * (1 - w_) + Q * w_
+        for _ in range(3): Q = gl(M, 2.2 * gost / 0.72, 0); w_ = np.clip((s - 0.15) / 0.3, 0, 1)[None, :, None]; M = M * (1 - w_) + Q * w_
         nn = np.cross(np.gradient(M, axis=0), np.gradient(M, axis=1)); nn /= np.linalg.norm(nn, axis=2, keepdims=True) + 1e-9; lok = X * w * R.mean(); am = min(1.0, L / 15) * (1 - np.abs(X) ** 4)
         gub = 1.15 * np.sin(lok * 0.80 + x0 * 3) + 0.65 * np.sin(lok * 1.47 + x0 * 7); M = M + nn * (gub * am)[:, None, None] * (s ** 1.6)[None, :, None]  # gube med pripoji tetiv
-        out.append((ime, M, 0.42 + 0.35 * s ** 3)); robovi += [(M[i, -1], M[i, int(nS * 0.62)], ime) for i in range(1, nT - 1)]
+        out.append((ime, M, 0.42 + 0.35 * s ** 3)); zun = nn[:, int(nS * 0.62)] * np.sign((nn[:, int(nS * 0.62)] * (M[:, int(nS * 0.62)] - C - a * ((M[:, int(nS * 0.62)] - C) @ a)[:, None])).sum(1))[:, None]; robovi += [(M[i, -1], M[i, int(nS * 0.62)], zun[i]) for i in range(1, nT - 1)]
     # tetive: vsaka papilarna glava oskrbi najbližji del roba; deblo se razveja v 3 veje, nekatere na hrapavi pas
-    G = np.concatenate([g for g in glave]); rob = np.array([q[0] for q in robovi]); hr = np.array([q[1] for q in robovi]); n = int(125 * gost); izb = np.linspace(0, len(rob) - 1, n).astype(int); tet = []
-    d = np.linalg.norm(rob[izb, None] - G[None], axis=2); kdo = d.argmin(1)
+    G = np.concatenate([g for g in glave]); rob = np.array([q[0] for q in robovi]); hr = np.array([q[1] for q in robovi]); zn = np.array([q[2] for q in robovi]); n = int(125 * gost); izb = np.linspace(0, len(rob) - 1, n).astype(int); tet = []
+    d = np.linalg.norm(rob[izb, None] - G[None], axis=2); kdo = (d * np.concatenate([np.full(len(g), 1.35 if len(g) == 1 else 1.0) for g in glave])).argmin(1)
     for g in range(len(G)):
         m = izb[kdo == g]
         m = m[d[kdo == g].min(1) < 30]  # brez tetiv čez vso votlino
-        for k in range(0, len(m), 4):
-            c = m[k : k + 4]; sr = rob[c].mean(0); z0 = G[g] + rng.normal(size=3) * 0.7 - e(sr - G[g]) * 1.2; raz = z0 + (sr - z0) * rng.uniform(0.38, 0.6); p, r = krivulja([z0, (z0 + raz) / 2 + rng.normal(size=3) * 0.25, raz], [0.86, 0.62, 0.56], 2.0); tet.append((p, r, G[g], len(tet)))
+        skup = np.split(m, np.flatnonzero(np.linalg.norm(np.diff(rob[m], axis=0), axis=1) > 6) + 1) if len(m) else []
+        for c in [q[k : k + 4] for q in skup for k in range(0, len(q), 4)]:
+            if len(c) < 3: continue  # brez osamljenih niti
+            sr = rob[c].mean(0); z0 = G[g] + rng.normal(size=3) * 0.7 - e(sr - G[g]) * 1.2; raz = z0 + (sr - z0) * rng.uniform(0.38, 0.6); p, r = krivulja([z0, (z0 + raz) / 2 + rng.normal(size=3) * 0.25, raz], [0.86, 0.62, 0.56], 2.0); tet.append((p, r, G[g], len(tet)))
             deb_ = len(tet) - 1
             for j, i in enumerate(c):
-                cilj = hr[i] if j % 4 == 1 else rob[i]; p, r = krivulja([raz, (raz + cilj) / 2 + rng.normal(size=3) * 0.35, cilj], [0.52, 0.38, 0.46], 2.0); tet.append((p, r, G[g], deb_))
+                cilj = hr[i] if j % 4 == 1 and e(raz - hr[i]) @ zn[i] > 0.3 else rob[i]  # na hrapavi pas samo s prekatne strani
+                p, r = krivulja([raz, (raz + cilj) / 2 + rng.normal(size=3) * 0.35, cilj], [0.52, 0.38, 0.46], 2.0); tet.append((p, r, G[g], deb_))
     return out, tet, (C + np.cos(t)[:, None] * u * R[:, None] + np.sin(t)[:, None] * v * R[:, None] + a * H[:, None])
 
 
@@ -227,8 +237,8 @@ def main(an, polja, izhod):
     for ime, g in (("racunalnik", 0.72), ("telefon", 0.45)):
         rng_ = rng.bit_generator.state
         kM = kot(MV, nM, AV); m = jadrasta(a["ringi"][7], MV, nM, [("Anterior leaflet of left atrioventricular valve", kM, 0.98, 21, (2, 0.7)), ("Posterior leaflet of left atrioventricular valve", kM + np.pi, np.pi - 0.95, 13, (3, 1.6))], [a["pap"]["LV-spredaj"]["glave"], a["pap"]["LV-zadaj"]["glave"]], 0.50, g, z["B"])
-        kS = kot(TV, nT, MV); t = jadrasta(a["ringi"][8], TV, nT, [("Septal leaflet of right atrioventricular valve", kS, 0.92, 8.5, (2, 0.8)), ("Anterior leaflet of right atrioventricular valve", kS + (2.15 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else -2.15), 1.22, 19, (3, 1.5)), ("Inferior leaflet of right atrioventricular valve", kS + (-1.98 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else 1.98), 1.05, 16, (2, 1.0))], [a["pap"]["RV-spredaj"]["glave"], a["pap"]["RV-zadaj"]["glave"], a["pap"]["RV-septalna"]["glave"]], 0.52, g, z["B"])
-        C, n, u, v = a["sin"]["aorta"]; A = zepasta(C - n * 2.0, n, u, v, 0.5, 12.6, 14.0, g); C, n, u, v = a["sin"]["pljucno-deblo"]; P = zepasta(C - n * 1.5, n, u, v, 0.0, 12.4, 13.5, g, odprta=True)
+        kS = kot(TV, nT, MV); t = jadrasta(a["ringi"][8], TV, nT, [("Septal leaflet of right atrioventricular valve", kS, 0.94, 13, (2, 0.6)), ("Anterior leaflet of right atrioventricular valve", kS + (2.15 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else -2.15), 1.22, 19, (3, 1.5)), ("Inferior leaflet of right atrioventricular valve", kS + (-1.98 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else 1.98), 1.05, 16, (2, 1.0))], [a["pap"]["RV-spredaj"]["glave"], a["pap"]["RV-zadaj"]["glave"], a["pap"]["RV-septalna"]["glave"]], 0.52, g, z["B"])
+        C, n, u, v = a["sin"]["aorta"]; A = zepasta(C - n * 2.0, n, u, v, KOT["aorta"], 12.6, 14.0, g); C, n, u, v = a["sin"]["pljucno-deblo"]; P = zepasta(C - n * 1.5, n, u, v, KOT["pljucno-deblo"], 12.4, 13.5, g, odprta=True)
         out["zakl"][ime] = dict(mitralna=m, trikuspidalna=t, aortna=A, pljucna=P)
     pickle.dump(out, open(izhod, "wb"))
 

@@ -205,9 +205,9 @@
   },
   "prerez": {
    "pogled": [
-    0.5,
+    0.66,
     0.2,
-    1
+    0.9
    ],
    "tocke": [
     "levi-prekat",
@@ -375,7 +375,9 @@
    "opisStudij": "Najbolj zadaj ležeča votlina srca; štiri pljučne vene, gladka stena, mišice le v ušesu. Za njim požiralnik (transezofagealni ultrazvok).",
    "vozlisca": [
     "levi-preddvor (endokard)",
-    "levi-preddvor (epikard)"
+    "levi-preddvor (epikard)",
+    "levi-preddvor (epikard-p)",
+    "levi-preddvor (rez)"
    ]
   },
   {
@@ -422,8 +424,10 @@
    "opisOs": "Največja žila. Nese kri s kisikom iz srca v telo.",
    "opisStudij": "Ascendentna (z venčnima arterijama v sinusih), lok s tremi vejami, descendentna torakalna; premer korena ~3 cm, stena elastičnega tipa.",
    "vozlisca": [
+    "aorta (rez)",
     "aorta (svetlina)",
-    "aorta (zila)"
+    "aorta (zila)",
+    "aorta (zila-p)"
    ]
   },
   {
@@ -558,7 +562,8 @@
    "opisStudij": "Dve desni (za desnim preddvorom in zgornjo votlo veno) in dve levi; ustja brez zaklopk. Okoli ustij izolacija pri ablaciji atrijske fibrilacije.",
    "vozlisca": [
     "pljucne-vene (svetlina)",
-    "pljucne-vene (zila)"
+    "pljucne-vene (zila)",
+    "pljucne-vene (zila-p)"
    ]
   },
   {
@@ -582,7 +587,7 @@
    "opisOs": "Začetek leve venčne arterije.",
    "opisStudij": "Deblo (left main) 0,5–2 cm med pljučnim deblom in levim ušesom; zapora debla ogrozi večino levega prekata.",
    "vozlisca": [
-    "leva-vencna-arterija (arterija)"
+    "leva-vencna-arterija (arterija-p)"
    ]
   },
   {
@@ -796,6 +801,7 @@
    "opisStudij": "Trikuspidalna (sprednji, zadnji, septalni listič) in mitralna (sprednji aortni in zadnji); chordae tendineae preprečijo prolaps (pri mitralni z obeh papilarnih mišic na oba lističa, pri trikuspidalni s treh mišic).",
    "vozlisca": [
     "av-zaklopki (tetiva)",
+    "av-zaklopki (tetiva-p)",
     "av-zaklopki (zaklopka)",
     "av-zaklopki (zaklopka-p)"
    ]
@@ -950,8 +956,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 248664,
-  "telefon": 72108
+  "racunalnik": 253332,
+  "telefon": 69342
  },
  "luci": [
   {

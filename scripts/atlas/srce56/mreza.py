@@ -11,7 +11,7 @@ from zile_zaklopke import lupina
 import odpri
 
 e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
-CILJ = {"racunalnik": dict(telo=185000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=42500, tol=0.14, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.4)}
+CILJ = {"racunalnik": dict(telo=185000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=40000, tol=0.16, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.9)}
 
 
 def zvij_okrog_krvi(zile, B, S):
@@ -37,7 +37,8 @@ def polja_telesa(m):
     for x in zz["zile"]:  # maščobne blazinice ob glavnih vejah
         r = x["r"]; k = np.flatnonzero(r > 0.8)
         if len(k) < 6: continue
-        P = x["P"][k]; n = grad(S0, P, 1.5); q = g1(rng.normal(size=len(k)), 4.0) * 2.6; w = np.clip((r[k] - 0.8) * 1.6, 0, 1); cev(mb, P - n * (1.2 + 2.0 * w)[:, None], r[k] + 0.5 + 2.9 * w + q * 0.55, 4.0)
+        P = x["P"][k]; n = grad(S0, P, 1.5); q = g1(rng.normal(size=len(k)), 4.0) * 2.6; w = np.clip((r[k] - 0.8) * 1.6, 0, 1); sr = (a["MV"] + a["TV"]) / 2; os_ = a["konLV"] - sr; kn = np.clip(((P - sr) @ e(os_) - 48) / 34, 0, 1)  # ob konici se blazinica izgubi
+        q = q + 1.6 * np.sin(np.arange(len(k)) * 0.21) * w; cev(mb, P - n * (1.2 + 2.0 * w + 3.5 * kn)[:, None], np.maximum(r[k] + 0.4 + 2.5 * w * (1 - kn) + q * 0.6 * (1 - kn), 0.5), 4.0)
     mb = np.maximum(mb, S0 - 7.0)
     S = smin(np.minimum(S0, mb), Oz, 1.5); cev(S, [p0 + u * 0.5, p0 + u * 8], 5.2, 3.0)
     for x in zz["zile"]: P = x["P"]; w = vz(S1, P); x["P"] = np.where(((w < 1.0) & (w > -3.0))[:, None], na_nivo(S, P, np.minimum(w, 0.0), 8), P)
@@ -133,13 +134,25 @@ def razdvoji(x, G):
     """Venčno žilo prereže rezna ploskev: pravi del, del na pokrovu in ploskvica čez svetlino."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
-    v, F, dl, tk, pot = x[:5]; phi = vz(G, v)
-    if (phi > 0).all(): return [x]
-    if (phi < 0).all() or (vz(G, pot) > 0).mean() < 0.2: return [(v, F, dl, tk + "-p", pot)]  # samo drobec za rezom: žila gre s pokrovom
+    v, F, dl, tk, pot = x[:5]; phi = vz(G, v); cela = x[5]  # cela pot žile: odločitve so enake na računalniku in telefonu
+    d_ = np.r_[0, np.linalg.norm(np.diff(cela, axis=0), axis=1)]; z = vz(G, cela) > 0; kos = np.cumsum(np.r_[0, np.diff(z.astype(int)) != 0]); dol = np.bincount(kos, d_)
+    if 0 < z.sum() < len(z): phi = np.where((z & (dol[kos] < 9.0))[cKDTree(cela).query(v)[1]], -1.0, phi)  # kratki ostanki med dvema rezoma gredo s pokrovom
+    if (phi > 0).all(): return [x[:5]]
+    if (phi < 0).all() or (vz(G, cela) > 0).mean() < 0.2 or (vz(G, cela) > 1).sum() <= 14: return [(v, F, dl, tk + "-p", pot)]  # samo drobec za rezom: žila gre s pokrovom
     v, Fp, Fn, _, _, _, rob = razrezi(v, F, phi); s, inv = np.unique(rob, return_inverse=True); rr = inv.reshape(-1, 2); nk, l = connected_components(coo_matrix((np.ones(len(rr)), (rr[:, 0], rr[:, 1])), (len(s),) * 2), directed=False)
     c = np.array([v[s[l == i]].mean(0) for i in range(nk)]); k = len(v); c = np.vstack([v[s], c]); v = np.vstack([v, c + grad(G, c, 1.0) * 0.12]); pok = np.c_[k + rr, k + len(s) + l[rr[:, 0]]]; n = np.cross(v[pok[:, 1]] - v[pok[:, 0]], v[pok[:, 2]] - v[pok[:, 0]]); obr = (n * grad(G, v[pok[:, 2]], 1.0)).sum(1) > 0; pok[obr] = pok[obr][:, ::-1]; izh = []
     for F_, t in ((np.vstack([Fp, pok]), tk), (Fn, tk + "-p")): u, i = np.unique(F_, return_inverse=True); izh.append((v[u], i.reshape(-1, 3), dl, t, pot))
     return izh
+
+
+def ob_rezu(x, G, S):
+    """Žila, ki teče vzdolž rezne ploskve, se umakne na eno stran: rez jo prečka kratko, zato je prerez okrogel in ne dolga reža."""
+    P, r = x["P"], x["r"]
+    if len(P) < 8 or x["ime"] == "leva-vencna-arterija" or np.abs(vz(G, P)).min() > r.max() + 0.6: return
+    g = vz(G, P); s = np.where(g1(g, 5.0, mode="nearest") > 0, 1.0, -1.0); n = grad(S, P, 1.2)
+    for _ in range(6):
+        q = np.clip(r + 0.5 - s * vz(G, P), 0, 1.2); d = grad(G, P, 1.0); d -= n * (d * n).sum(1)[:, None]; q[vz(S, P) < -3.5] = 0; q[:3] = 0; P = P + d * g1(q * s, 0.8)[:, None]
+    x["P"] = P + grad(S, P, 1.2) * (vz(S, x["P"]) - vz(S, P))[:, None]
 
 
 def zgladi(F, del_, n, lastna):
@@ -153,6 +166,7 @@ def main(m, naprava):
     c = CILJ[naprava]; f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}
     if os.path.exists(f"{m}/G.npy"): G = np.load(f"{m}/G.npy")
     else: G = odpri.polje(f, a, zp); np.save(f"{m}/G.npy", G)
+    for x in zz["zile"]: ob_rezu(x, G, f["S"])
     V, F, _, _ = marching_cubes(f["U"], 0.0, method="lewiner"); V = V * K + LO
     # odstrani lebdeče delce
     from scipy.sparse import coo_matrix
@@ -188,9 +202,9 @@ def main(m, naprava):
         for M, D in Z[k]: lista(M, D, dl, k, "zaklopka")
     lista(ustna_guba(f, None, np.array([-47, -1.5, -20.5]), e([0.25, 1, 0.3]), 9.0, 1.2, 1.35, 5.0), 0.7, "zaklopki-ustij", "IVC", "zaklopka"); p0, u = a["cs"]; lista(ustna_guba(f, None, p0 + u * 7.0, u, 3.6, 2.6, 1.3, 2.4), 0.6, "zaklopki-ustij", "CS", "zaklopka")
     # tetive in venčne žile
-    tet = []
+    tet = []; padle = [g for p in a["pap"].values() if (vz(G, p["verige"][0][0]) > 0).mean() < 0.75 for g in p["glave"]]  # papilarne mišice, ki jih rez odstrani
     for k in ("mitralna", "trikuspidalna"):
-        T_ = Z[k][1]; ven = [vz(G, q[2][None])[0] < 0.5 for q in T_]
+        T_ = Z[k][1]; ven = [vz(G, q[2][None])[0] < 0.5 or any(np.allclose(q[2], g) for g in padle) for q in T_]
         for p, r, _, deblo in T_:  # tetive, ki jih rez doseže, gredo cele s pokrovom
             p2, r2 = redci(p, r, c["tol"]); pre = ven[deblo] or (vz(G, T_[deblo][0]) < 0).any() or (vz(G, p) < -0.3).any()
             tet.append(cev_mreza(p2, r2 * (1 if naprava == "racunalnik" else 1.15), c["tetive"], (False, False)) + ("av-zaklopki", "tetiva-p" if pre else "tetiva", p2))
@@ -198,14 +212,14 @@ def main(m, naprava):
     najo = {}  # najdebelejša veja, ki ostane tudi v prerezu
     for x in zz["zile"]:
         najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
-        if (vz(G, x["P"]) > 1).sum() > 8: najo[x["ime"]] = max(najo.get(x["ime"], 0), x["r"].max())
+        if (vz(G, x["P"]) > 1).sum() > 14: najo[x["ime"]] = max(najo.get(x["ime"], 0), x["r"].max())
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
-        if r.max() < c["rmin"] and r.max() < najv[x["ime"]] and not (r.max() >= najo.get(x["ime"], 9) and (vz(G, P) > 1).sum() > 8): continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
+        if r.max() < c["rmin"] and r.max() < najv[x["ime"]] and not (r.max() >= najo.get(x["ime"], 9) and (vz(G, P) > 1).sum() > 14): continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
         if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[max(j - 1, 0) :], r[max(j - 1, 0) :]  # ustje v preddvor ostane odprto
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue
-        nk = min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk); P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2))
+        nk = min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk); P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2, x["P"]))
     tet = [y for x in tet for y in (razdvoji(x, G) if x[3] in ("arterija", "vena") else [x])]
     # prevodni sistem (shema)
     MV, TV, AV = a["MV"], a["TV"], a["AV"]; SA = na_nivo(zp["cRA"], [(-50, 40, 4)], 1.2)[0]; AVv = (MV * 0.42 + TV * 0.58) + np.array([-2, 4, -4]); sp = lambda P, r: krivulja(P, r, 1.5); aL, aR = a["konLV"], a["konRV"]; sred = (MV + TV) / 2

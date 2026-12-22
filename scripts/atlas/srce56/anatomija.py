@@ -17,7 +17,7 @@ ZILE = {
     "pljucne-arterije": ([(9, 70, 1), (2, 73, -14), (-14, 73.5, -23), (-32, 72.5, -27), (-52, 69, -29), (-65, 65, -30)], [9.0, 8.8, 8.4, 8.2, 7.6, 7.0], 1.4),
     "zgornja-votla-vena": ([(-43.5, 38, -7), (-45, 52, -5), (-45, 70, -2), (-42, 88, 3), (-39, 100, 8)], [8.6, 8.4, 8.2, 8.0, 7.4], 1.25),
     "desna-brahiocefalicna-vena": ([(-40, 97, 7), (-46, 108, 9), (-55, 118, 9)], [6.2, 6.0, 5.8], 1.2),
-    "leva-brahiocefalicna-vena": ([(-40, 96, 6), (-29, 101, 16), (-12, 106, 21), (6, 110, 17), (22, 114, 8)], [6.2, 6.0, 5.8, 5.6, 5.4], 1.2),
+    "leva-brahiocefalicna-vena": ([(-40, 96, 6), (-29, 102, 15), (-12, 110, 19), (6, 118, 15), (21, 126, 6)], [5.6, 5.0, 4.8, 4.7, 4.6], 1.1),
     "spodnja-votla-vena": ([(-46, -2, -20), (-50, -9, -26), (-50, -22, -31), (-49, -36, -33)], [9.0, 9.6, 9.8, 9.8], 1.1),
     "v-azygos": ([(-44, 82, -2), (-42, 91, -14), (-38, 89, -32), (-35, 76, -47), (-34, 60, -54)], [4.0, 3.6, 3.4, 3.2, 3.0], 1.1),
     "pv-lz": ([(-4, 52, -30), (4, 58, -31), (14, 63, -33), (25, 66, -37)], [7.0, 6.4, 6.0, 6.0], 1.25),
@@ -25,6 +25,7 @@ ZILE = {
     "pv-dz": ([(-34, 45, -24), (-43, 50, -23), (-53, 53, -22), (-65, 55, -20)], [7.4, 6.8, 6.2, 6.0], 1.25),
     "pv-ds": ([(-36, 33, -36), (-45, 34, -40), (-54, 34, -43), (-66, 33, -46)], [6.8, 6.4, 6.0, 6.0], 1.25),
 }
+KOT = {"aorta": 0.5, "pljucno-deblo": -0.1}  # zasuk sinusov in žepkov; v prerezu je zadnji pljučni žepek cel, levi pa prerezan
 DOVOD = {"zgornja-votla-vena", "spodnja-votla-vena"}
 
 
@@ -101,7 +102,7 @@ def zgradi(vhod, izhod):
     for ime, C, n, R, d in (("aorta", AV + nA * 7.5, nA, 12.0, 6.2), ("pljucno-deblo", PV + nP * 6.5, nP, 11.5, 5.6)):
         u = np.cross(n, [0, 0, 1.0]); u = e(u); v = np.cross(n, u); sin[ime] = (C, n, u, v)
         for a in range(3):
-            w = C + (u * np.cos(a * 2.094 + (0.5 if ime == "aorta" else 0.0)) + v * np.sin(a * 2.094 + (0.5 if ime == "aorta" else 0.0))) * d
+            w = C + (u * np.cos(a * 2.094 + KOT[ime]) + v * np.sin(a * 2.094 + KOT[ime])) * d
             cev(L[ime], [w, w + n * 0.5], R - d + 3.4, 1.5); cev(O[ime], [w, w + n * 0.5], R - d + 5.2, 1.5)
     art = np.minimum(O["aorta"], O["pljucno-deblo"])
     uh = uhlja(c["LA"], c["RA"], np.minimum(art, O["zgornja-votla-vena"]))
@@ -109,7 +110,8 @@ def zgradi(vhod, izhod):
     os_ = lambda p, C, a: (p - C) @ a
     w = np.clip((polravnina(MV, aLV) - 10) / 16, 0, 1); cLV = c["LV"] + 2.3 * w
     lum = {}
-    lum["LV"] = cLV; lum["RV"] = c["RV"] + 0.3; lum["LA"] = smin(c["LA"], uh["levo"] + 0.0, 2.5); lum["RA"] = smin(c["RA"], uh["desno"], 3.0)
+    lum["LV"] = cLV; lum["RV"] = c["RV"] - 1.3 * np.clip((c["LV"] - 15) / 6, 0, 1) + 0.3;  # prosta stena desnega prekata je tretjina leve
+    lum["LA"] = smin(c["LA"], uh["levo"] + 0.0, 2.5); lum["RA"] = smin(c["RA"], uh["desno"], 3.0)
     # ovalna kotanja: s strani desnega preddvora poglobljen krog z robom
     LAc = LO + K * np.argwhere(c["LA"] < 0).mean(0); RAc = LO + K * np.argwhere(c["RA"] < 0).mean(0)
     st = zarek(c["RA"], RAc + np.array([0, 4, -6]), e(LAc - RAc + np.array([0, -8, 0]))); nF = -grad(c["RA"], st)[0]; stA = na_nivo(c["RA"], st)[0]
@@ -133,7 +135,7 @@ def zgradi(vhod, izhod):
         for g in (-1, 1):  # podporne trabekule ob bazi
             z_ = zarek(cc, C + a * Ld * (fb + 0.12), e(np.asarray(smer) + x * g * 0.55)); pp, qq = krivulja([z_ + ven, (z_ + b) / 2 - ven * 2.5, b * 0.6 + t * 0.4 + x * g * r * 0.4], [r * 0.45, r * 0.36, r * 0.4], 1.0); deb.append((pp, qq))
         pap[ime] = dict(verige=deb, glave=np.array(gl), b=b, t=t); return deb
-    papL = papil("LV-spredaj", cLV, MV, aLV, Lv, 0.85 * e2 - 0.30 * e1, 0.66, 0.34, 0.52, 3.9, glave=3) + papil("LV-zadaj", cLV, MV, aLV, Lv, -0.78 * e2 - 0.55 * e1, 0.64, 0.36, 0.50, 3.7, glave=3)
+    papL = papil("LV-spredaj", cLV, MV, aLV, Lv, -0.03 * e2 - 1.0 * e1, 0.66, 0.34, 0.52, 3.9, glave=3) + papil("LV-zadaj", cLV, MV, aLV, Lv, -0.91 * e2 - 0.40 * e1, 0.64, 0.36, 0.50, 3.7, glave=3)
     sL = lambda p: aLV + 0.25 * np.cross(aLV, np.asarray(p) - MV) / 25
     gladL = lambda P: ((P - MV) @ aLV < 0.30 * Lv) | (np.linalg.norm(P - AV, axis=1) < 26)
     tL = verige(cLV, 300, sL, 0.65, 1.45, (0.2, 1.7), (12, 30), gladL)
@@ -162,7 +164,7 @@ def zgradi(vhod, izhod):
     for ime, dodaj, k in (("LV", tL, 1.0), ("RV", tR, 1.2)):
         F = -lum[ime].copy(); zlij(F, dodaj, k); trab[ime] = F
     W["LV"] = trab["LV"]; zlij(W["LV"], papL, 2.2); W["RV"] = trab["RV"]; zlij(W["RV"], papR, 1.8); zlij(W["RV"], trak, 1.6)
-    F = -lum["RA"]; zlij(F, greben, 2.0); zlij(F, glav, 0.9); cev(F, obr, 1.25, 1.8); W["RA"] = F; W["LA"] = -lum["LA"]
+    F = -lum["RA"]; zlij(F, greben, 2.0); zlij(F, glav, 0.9); hO = (obr[:, 1] - obr[:, 1].min()) / np.ptp(obr[:, 1]); cev(F, obr, 0.3 + 0.95 * hO, 2.6); W["RA"] = F; W["LA"] = -lum["LA"]
     # ustja: pokrovi zaklopk in pretoki v žile (kot odprta kri)
     kri = {k: -v for k, v in W.items()}
     def lid(l, k):
@@ -182,7 +184,7 @@ def zgradi(vhod, izhod):
     Sm = np.minimum(S0, Oz)
     R = 8.0; omeji = np.maximum(polravnina((0, 56, 0), (0, 1, 0)), 0)  # maščoba samo ob srcu, ne med žilami zgoraj
     kos = np.minimum(S0, np.minimum(O["aorta"], O["pljucno-deblo"]) + omeji * 1.5); kos = np.minimum(kos, Oz + 3.0 + omeji)
-    rob = 24; zap = R - (edt(np.pad(kos < R, rob))[rob:-rob, rob:-rob, rob:-rob] * K).astype(np.float32); zap = gf(zap, 2.0) + 0.35
+    rob = 24; zap = R - (edt(np.pad(kos < R, rob))[rob:-rob, rob:-rob, rob:-rob] * K).astype(np.float32); zap = gf(zap, 2.0) + 0.35; zap = zap + 3.2 * np.clip((polravnina((MV + TV) / 2, konLV - (MV + TV) / 2) - 62) / 22, 0, 1)  # proti konici se maščoba stanjša
     np.savez(izhod, B=B.astype(np.float32), S0=gf(S0, 0.8), Oz=Oz, zap=zap + omeji * 0.6, uhl=uh["levo"], uhd=uh["desno"], cLV=cLV, cRV=cRV)
     np.savez(izhod.replace(".npz", "-zile.npz"), **{k: v for k, v in O.items()})
     import pickle
