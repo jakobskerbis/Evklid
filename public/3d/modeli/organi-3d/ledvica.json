@@ -164,9 +164,10 @@
      "moc": 0.85
     }
    },
-   "hrapMnozilnik": 0.92,
+   "hrapMnozilnik": 0.72,
    "aoPbr": 0.5,
-   "spekular": 0.9
+   "spekular": 0.9,
+   "odsevMeja": 0.38
   },
   "skorja": {
    "hrap": 0.34,
@@ -289,7 +290,8 @@
    },
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.9
+   "aoTekstura": 0.9,
+   "odsevMeja": 0.26
   },
   "piramida": {
    "hrap": 0.34,
@@ -302,7 +304,8 @@
    "sijajBarva": "#ff9a90",
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.9
+   "aoTekstura": 0.9,
+   "odsevMeja": 0.26
   },
   "papila": {
    "hrap": 0.34,
@@ -315,7 +318,8 @@
    "sijajBarva": "#ffd0c0",
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.9
+   "aoTekstura": 0.9,
+   "odsevMeja": 0.26
   },
   "secevod": {
    "hrap": 0.34,
@@ -344,7 +348,8 @@
    "rob": 0.04,
    "aoPbr": 0.6,
    "aoTekstura": 0.9,
-   "spekular": 0.35
+   "spekular": 0.35,
+   "odsevMeja": 0.26
   },
   "arterija": {
    "hrap": 0.47,
@@ -378,7 +383,8 @@
    "orm": false,
    "normala": 0,
    "aoPbr": 0.7,
-   "spekular": 0.3
+   "spekular": 0.3,
+   "odsevMeja": 0.26
   },
   "vena": {
    "hrap": 0.47,
@@ -412,7 +418,8 @@
    "orm": false,
    "normala": 0,
    "aoPbr": 0.7,
-   "spekular": 0.3
+   "spekular": 0.3,
+   "odsevMeja": 0.26
   },
   "nadledvicna": {
    "hrap": 0.34,
@@ -431,7 +438,8 @@
    },
    "rob": 0.04,
    "aoPbr": 0.5,
-   "aoTekstura": 0.9
+   "aoTekstura": 0.9,
+   "odsevMeja": 0.26
   },
   "meh": {
    "hrap": 0.46,
@@ -464,23 +472,25 @@
    "orm": false,
    "normala": 0,
    "aoPbr": 0.7,
-   "spekular": 0.35
+   "spekular": 0.35,
+   "odsevMeja": 0.26
   },
   "mascoba": {
    "barva": "#e0bb77",
-   "lak": 0.22,
-   "lakHrap": 0.75,
+   "lak": 0.3,
+   "lakHrap": 0.55,
    "sijaj": 0.05,
    "sijajBarva": "#fff0c8",
    "rob": 0.05,
    "robBarva": "#ffe2a0",
    "aoPbr": 0.6,
-   "aoTekstura": 0.9
+   "aoTekstura": 0.9,
+   "odsevMeja": 0.26
   },
   "povrsina-p": {
    "barva": "#7f3427",
-   "lak": 0.06,
-   "lakHrap": 0.72,
+   "lak": 0.16,
+   "lakHrap": 0.46,
    "sijaj": 0.04,
    "rob": 0.02,
    "robBarva": "#ffb9a4",
@@ -488,12 +498,13 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "spekular": 0.55,
+   "odsevMeja": 0.26
   },
   "skorja-p": {
    "barva": "#b0654f",
-   "lak": 0.06,
-   "lakHrap": 0.72,
+   "lak": 0.16,
+   "lakHrap": 0.46,
    "sijaj": 0.04,
    "rob": 0.02,
    "robBarva": "#ffb9a4",
@@ -501,12 +512,13 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "spekular": 0.55,
+   "odsevMeja": 0.26
   },
   "piramida-p": {
    "barva": "#7a2622",
-   "lak": 0.06,
-   "lakHrap": 0.72,
+   "lak": 0.16,
+   "lakHrap": 0.46,
    "sijaj": 0.04,
    "rob": 0.02,
    "robBarva": "#ffb9a4",
@@ -514,12 +526,13 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "spekular": 0.55,
+   "odsevMeja": 0.26
   },
   "papila-p": {
    "barva": "#c98a7a",
-   "lak": 0.06,
-   "lakHrap": 0.72,
+   "lak": 0.16,
+   "lakHrap": 0.46,
    "sijaj": 0.04,
    "rob": 0.02,
    "robBarva": "#ffb9a4",
@@ -527,7 +540,8 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "spekular": 0.55,
+   "odsevMeja": 0.26
   },
   "arterija-p": {
    "barva": "#b32a22",
@@ -540,7 +554,8 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "spekular": 0.45,
+   "odsevMeja": 0.26
   },
   "vena-p": {
    "barva": "#4a5190",
@@ -553,7 +568,8 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "spekular": 0.45,
+   "odsevMeja": 0.26
   },
   "meh-p": {
    "barva": "#e6c9ae",
@@ -565,7 +581,8 @@
    "aoPbr": 0.62,
    "aoTekstura": 0.9,
    "brezReza": true,
-   "naRezu": true
+   "naRezu": true,
+   "odsevMeja": 0.26
   },
   "secevod-p": {
    "barva": "#d5aa8a",
@@ -577,24 +594,13 @@
    "aoPbr": 0.62,
    "aoTekstura": 0.9,
    "brezReza": true,
-   "naRezu": true
+   "naRezu": true,
+   "odsevMeja": 0.26
   },
   "mascoba-p": {
    "barva": "#e0bb77",
-   "lak": 0.24,
-   "lakHrap": 0.78,
-   "sijaj": 0.04,
-   "rob": 0.02,
-   "robBarva": "#ffb9a4",
-   "aoPbr": 0.62,
-   "aoTekstura": 0.9,
-   "brezReza": true,
-   "naRezu": true
-  },
-  "nadledvicna-p": {
-   "barva": "#cc9449",
-   "lak": 0.06,
-   "lakHrap": 0.72,
+   "lak": 0.32,
+   "lakHrap": 0.55,
    "sijaj": 0.04,
    "rob": 0.02,
    "robBarva": "#ffb9a4",
@@ -602,7 +608,21 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.45
+   "odsevMeja": 0.26
+  },
+  "nadledvicna-p": {
+   "barva": "#cc9449",
+   "lak": 0.16,
+   "lakHrap": 0.46,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "spekular": 0.55,
+   "odsevMeja": 0.26
   }
  },
  "deli": [
@@ -617,7 +637,8 @@
    "vozlisca": [
     "Kidney capsule L (lastno)",
     "Kidney capsule L cut (lastno)"
-   ]
+   ],
+   "ovoj": false
   },
   {
    "id": "skorja",
@@ -631,7 +652,8 @@
    "vozlisca": [
     "Kidney cortex L (lastno)",
     "Kidney cortex L cut (lastno)"
-   ]
+   ],
+   "ovoj": false
   },
   {
    "id": "piramide",
@@ -688,7 +710,8 @@
    "opisOs": "Votlina, ki zbira seč iz čašic in ga pošlje v sečevod.",
    "opis": "Male čašice objemajo papile; seč iz malih čašic teče prek velikih čašic v lijakast meh, ta pa ob izstopu iz hilusa preide v sečevod.",
    "opisStudij": "7–13 malih čašic objema papile (rob čašice ob papili je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne.",
-   "ovoj": false
+   "ovoj": false,
+   "sencaOd": "ovojnica"
   },
   {
    "id": "secevod",
@@ -707,14 +730,15 @@
    "id": "mascoba-sinusa",
    "ime": "Maščevje ledvičnega sinusa",
    "la": "Corpus adiposum sinus renalis",
-   "barva": "#e8c46a",
+   "barva": "#9fbf7a",
    "opisOs": "Mehka maščoba, ki obdaja žile in čašice v ledvici.",
    "opis": "Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiski.",
    "opisStudij": "Izpolnjuje sinus renalis med čašicami, mehom ter vejami ledvične arterije in vene; skozi hilus prehaja v capsula adiposa (perirenalno maščobo). S starostjo in ob krčenju ledvice se pomnoži (lipomatoza sinusa).",
    "vozlisca": [
     "Renal sinus fat (lastno)",
     "Renal sinus fat cut (lastno)"
-   ]
+   ],
+   "ovoj": false
   },
   {
    "id": "ledvicna-arterija",
@@ -727,7 +751,8 @@
    "vozlisca": [
     "Renal artery (lastno)",
     "Renal artery cut (lastno)"
-   ]
+   ],
+   "sencaOd": "ovojnica"
   },
   {
    "id": "ledvicna-vena",
@@ -740,7 +765,8 @@
    "vozlisca": [
     "Renal vein (lastno)",
     "Renal vein cut (lastno)"
-   ]
+   ],
+   "sencaOd": "ovojnica"
   },
   {
    "id": "nadledvicna",
@@ -813,7 +839,7 @@
      0.001
     ],
     "polmer": 1.105,
-    "polmerTelefon": 1.125
+    "polmerTelefon": 1.2
    }
   },
   "prerez": {
@@ -881,8 +907,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 238640,
-  "telefon": 72716
+  "racunalnik": 237890,
+  "telefon": 71316
  },
  "luci": [
   {
@@ -907,7 +933,7 @@
  "mere": [
   {
    "ime": "Velikost",
-   "vrednost": "≈ 10–12 cm × 5–7 cm × 3 cm"
+   "vrednost": "≈ 10–12 cm × 5–7 cm × 3–4 cm"
   },
   {
    "ime": "Masa",

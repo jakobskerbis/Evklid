@@ -8,11 +8,11 @@ from orodja import *
 from anatomija import GB, GS, GM, GN, PC, PU, DNO, SKORJA, piramide
 
 CILJ = {"racunalnik": dict(telo=32000, skorja=6000, piramida=1200, papila=600, arterija=13000, vena=13000, arterijaP=17000, venaP=19000, meh=17000, secevod=5000, mascoba=10000, mascobaR=21000, nad=13000, tex=2048, rob=0.0),
-        "telefon": dict(telo=7100, skorja=1200, piramida=240, papila=170, arterija=2900, vena=2900, arterijaP=5200, venaP=5800, meh=4200, secevod=1200, mascoba=1900, mascobaR=4000, nad=2700, tex=1024, rob=0.0)}
+        "telefon": dict(telo=7100, skorja=1200, piramida=240, papila=170, arterija=2900, vena=2900, arterijaP=5200, venaP=5800, meh=4200, secevod=1200, mascoba=1900, mascobaR=4000, nad=2700, tex=1280, rob=0.0)}
 GP = Mreza((-22, -52, -15), (34, 52, 19), 0.35)
 KONEC = -57.0  # spodnji rez sečevoda
-SPOJ = (np.array([-19.2, -23.2, -3.4]), e([-0.25, -0.97, 0.0]))  # prehod meha v sečevod
-SL = {"ovojnica": -.024, "skorja": -.018, "piramide": -.040, "papile": -.012, "nadledvicna": -.03}  # višina rezne ploskve dela pod Z0 (plasti)
+SPOJ = (np.array([-19.3, -23.2, .5]), e([-0.25, -0.97, 0.0]))  # prehod meha v sečevod
+SL = {"ovojnica": -.018, "skorja": -.018, "piramide": -.018, "papile": -.018, "nadledvicna": -.03}  # višina rezne ploskve dela pod Z0; deli ledvice si ravnino delijo brez stopnice (stena stopnice je na stiku črtkana)
 PLAST = .15  # debelina plošče sredice na skorji: pod stikom dveh delov je enako naslikano dno, zato stik ni črtkana črta
 
 
@@ -105,10 +105,11 @@ def main(m, naprava):
     w = np.maximum(f["Om"], -f["Lm"]).astype(np.float32); nt = c["meh"] + c["secevod"]; M = mreza(GM, f["Om"], nt * 0.55, "votli sistem") - mreza(GM, f["Lm"], nt * 0.45, "votli sistem (svetlina)"); M = max(M.decompose(), key=lambda k: k.num_tri()); M = obrezi(M, (0, KONEC, 0), (0.05, -1, 0.06)); n = SPOJ[1]; u = np.array([-n[1], n[0], 0.0]); u = np.array([n[1], -n[0], 0]) if u[0] < 0 else u; skatla = mf.Manifold.cube((24.0, 50.0, 24.0), True).transform(np.c_[u, n, np.cross(u, n), SPOJ[0] + n * 25].astype(float)); sec, meh = M.split(skatla); T["meh"] = (meh, GM, w); T["secevod"] = (sec, GM, w)
     pol = mreza(GM, f["Lm"] - 0.16, c["meh"] // 2, "svetlina"); pol = obrezi(pol, *SPOJ); T["meh-polno"] = (pol, GM, f["Lm"]); pap = np.minimum(f["Om"], 9)
     # ---- maščoba sinusa: celota (režnjasta blazina v hilusu) in v prerezu (pod ravnino, z žlebovi okoli žil)
-    x, y, z = GS.xyz(); def_ = GS.po_kosih(lambda P: (lambda W: (lambda a, b: 0.95 * a[:, 0] ** 2 + 0.30 * b[:, 0] ** 2)(celice(W, 3.3), celice(W + 9, 1.8)))(P + (np.stack([sum3(P, 4, 2, 5 * k) for k in range(3)], 1) - 0.5) * 2.0)); SS = vzorci(GS, GB, f["S"]); ovire = np.minimum(np.minimum(f["aO"], f["vO"]), f["Ts"])
-    hil = (SS + 2.3 + (sum3(GS.tocke(), 5, 2).reshape(GS.n) - 0.5) * 4).astype(np.float32); fm = smax(np.maximum(f["sin"] - 0.15, hil - 2.4 * np.exp(-((np.clip(ovire, 0, 9) / 2.4) ** 2))), -ovire + 0.05, 0.3) + 0.75 * (def_ - 0.4); fm = np.maximum(fm, f["sin"] - 0.25); T["mascoba"] = (mreza(GS, gf(fm, 0.7), c["mascoba"], "maščoba", 900), GS, fm)
+    x, y, z = GS.xyz(); def_ = GS.po_kosih(lambda P: (lambda W: (lambda a, b: 0.80 * a[:, 0] ** 2 + 0.22 * b[:, 0] ** 2)(celice(W, 2.5), celice(W + 9, 1.35)))(P + (np.stack([sum3(P, 4, 2, 5 * k) for k in range(3)], 1) - 0.5) * 2.0)); SS = vzorci(GS, GB, f["S"]); ovire = np.minimum(np.minimum(f["aO"], f["vO"]), f["Ts"])
+    sm = sum3(GS.tocke(), 5, 2).reshape(GS.n) - 0.5; hil = (SS + 2.3 + sm * 4).astype(np.float32); hc = SS + 2.6 + 3.4 * st(-1.0, 6.5, z) + sm * 2.4  # spredaj je maščoba globlje: veje tečejo vidno po njej do pod rob hilusa
+    fm = smax(np.maximum(f["sin"] - 0.15, hc - 1.3 * np.exp(-((np.clip(ovire, 0, 9) / 1.6) ** 2))), -ovire + 0.05, 0.3) + 0.70 * (def_ - 0.30); fm = np.maximum(fm, f["sin"] - 0.25); T["mascoba"] = (mreza(GS, gf(fm, 0.7), c["mascoba"], "maščoba", 900), GS, fm)
     zd = np.minimum(f["aOp"], f["vOp"]); zl = np.minimum.accumulate(np.where(z > Z0 - 2.4, zd, 9), axis=2); g = np.minimum(zd, zl + 0.10)  # nad žilo do ravnine prosto
-    vrh = z - Z0 - 0.15 + 1.55 * def_ - 0.45 * st(-0.6, -3.0, f["sin"]); fr = np.maximum(np.maximum(f["sin"] - 0.05, hil - 1.6), vrh); fr = smax(fr, -g + 0.02, 0.35); fr = np.maximum(fr, -f["Ts"] + 0.02 - 0.12); T["mascobaR"] = (mreza(GS, gf(fr.astype(np.float32), 0.6), c["mascobaR"], "maščoba (prerez)", 900), GS, fr)
+    vrh = z - Z0 - 0.10 + 1.35 * def_ - 0.45 * st(-0.6, -3.0, f["sin"]); fr = np.maximum(np.maximum(f["sin"] - 0.05, hil - 1.6), vrh); fr = smax(fr, -g + 0.02, 0.35); fr = np.maximum(fr, -f["Ts"] + 0.02 - 0.12); T["mascobaR"] = (mreza(GS, gf(fr.astype(np.float32), 0.6), c["mascobaR"], "maščoba (prerez)", 900), GS, fr)
     del def_, zl, g
     T["nadledvicna"] = (mreza(GN, f["N"], c["nad"], "nadledvičnica"), GN, f["N"])
     pickle.dump({k: (tri(a), None) for k, (a, _, _) in T.items()}, open(f"{m}/telesa-{naprava}.pkl", "wb")); return T

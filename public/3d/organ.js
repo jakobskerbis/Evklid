@@ -249,7 +249,7 @@ function ohraniSencilnik(m) {
 }
 
 // t = nastavitve tkiva iz JSON: barva, hrap (hrapavost), lak, lakHrap, sijaj (sheen), sijajBarva, rob (presevnost ob
-// robu), robBarva, ao (moč zapečene sence 0–1), aoExp (kontrast sence, privzeto 1,6), lakSenca (lak oslabi v zasenčenih kotanjah, 0–1), zrno (barvna zrnatost), relief, f (frekvenca šuma v enotah organa),
+// robu), robBarva, ao (moč zapečene sence 0–1), aoExp (kontrast sence, privzeto 1,6), lakSenca (lak oslabi v zasenčenih kotanjah, 0–1), odsevMeja (največji odsev; brez belih pik ob obrisih in stikih: delno pokrita pika ima ekstrapolirano normalo), zrno (barvna zrnatost), relief, f (frekvenca šuma v enotah organa),
 // lise (velike tople lise), prosojnost (1 = neprozorno), fresnel (prozorno spredaj, mlečno ob robu), dvostransko,
 // znotraj (iz dela v »deli«, ne iz tkiva: cev z enojno steno, npr. aorta; vidna z obeh strani, notranjost pomnožena s tem faktorjem, brez pokrova reza in presevnosti),
 // prepustnost (transmission, samo visoka), masca/mascaBarva (rumena maščoba v brazdah, kjer je zapečena senca globoka), senca/sencaBarva (topel temnejši
@@ -448,7 +448,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         ${t.fresnel ? `diffuseColor.a = mix( diffuseColor.a, 1.0, ${F("orgFresnel", t.fresnel)} * pow( orgFr, 2.5 ) );` : ""}
         ${t.limbus ? limbusGLSL(t, merilo, izh, "alfa") : ""}
         ${prosojno && t.zrcalo ? "outgoingLight -= totalDiffuse * ( 1.0 - diffuseColor.a ); // zrcalo: razpršeno × alfa, odsev cel (predzmnožena alfa)" : ""}
-        #include <opaque_fragment>`;
+        ${t.odsevMeja ? `outgoingLight = min( outgoingLight, totalDiffuse + ${F("orgOdsevM", t.odsevMeja)} * mix( 1.0, 0.15, smoothstep( 0.86, 0.99, orgFr ) ) );\n` : ""}#include <opaque_fragment>`;
   const enotne = Object.entries(U)
     .map(([k, u]) => `uniform ${u.value.isVector3 ? "vec3" : "float"} ${k};`)
     .join("\n");

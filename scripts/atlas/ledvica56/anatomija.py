@@ -69,8 +69,8 @@ KR = {k: np.array(v) for k, v in dict(zg=(3.6, 10.2, .4), sr=(7.6, -.6, .5), sp=
 def _vrat(k, cilj, r=1.12): c, u = PC[k], PU[k]; return ([c - u * 1.9, c - u * 4.4, (c - u * 6.0) * .45 + KR[cilj] * .55, KR[cilj]], [1.75, r, r * 1.04, 1.7])
 VOTLO = [_vrat(0, "zg"), _vrat(1, "zg"), _vrat(2, "zg"), _vrat(3, "sr", 1.15), _vrat(4, "sp"), _vrat(5, "sp"), _vrat(6, "sp"), _vrat(7, "sr", 1.0), _vrat(8, "sr", 1.0),
     ([KR["zg"], (2.2, 5.6, .2), (-2.2, -.4, -.2)], [1.9, 1.65, 3.2]), ([KR["sr"], (3.6, -1.3, .1), (-2.0, -2.0, -.3)], [1.8, 1.55, 3.0]), ([KR["sp"], (1.7, -7.8, .1), (-2.6, -3.4, -.3)], [1.9, 1.65, 3.2]),
-    ([(-2.4, -1.8, -.3), (-6.8, -4.4, -1.1), (-11.6, -8.0, -2.3), (-15.2, -12.4, -3.1), (-17.6, -17.0, -3.4), (-18.9, -21.2, -3.5), (-19.5, -25.2, -3.4)], [3.5, 4.0, 3.65, 2.65, 1.62, .92, .82]),
-    ([(-18.9, -21.2, -3.5), (-19.8, -26.4, -3.3), (-20.4, -37, -3.2), (-19.6, -50, -3.6), (-20.4, -64, -4.4), (-19.6, -76, -4.8)], [.88, .84, .92, 1.0, .96, .96]),
+    ([(-2.4, -1.8, -.3), (-6.8, -4.4, -.7), (-11.6, -8.0, -.8), (-15.2, -12.4, -.4), (-17.6, -17.0, .1), (-18.9, -21.2, .5), (-19.7, -25.2, .6)], [3.5, 4.0, 3.65, 2.85, 2.10, 1.55, 1.25]),  # lijak do pieloureteričnega stika: v prerezu ostane svetlina odprta do y ≈ −33 mm
+    ([(-18.9, -21.2, .5), (-20.0, -27.0, .55), (-20.5, -32.5, .1), (-20.3, -40, -2.2), (-19.6, -50, -3.6), (-20.4, -64, -4.4), (-19.6, -76, -4.8)], [1.5, 1.12, .98, .92, 1.0, 1.06, 1.06]),
 ]
 
 
@@ -97,8 +97,8 @@ def dvojno(G, f, kos=24):
 def SIRNAD(u): return 4.3 + 4.6 * np.exp(-(((np.asarray(u) - .47) / .15) ** 2)) - 1.1 * np.clip(np.asarray(u) - .7, 0, 1) / .3  # širina nadledvičnice v čelni ravnini: vitka kraka in debelejše telo
 
 
-def brazda(N, L, s, U=(.12, .17, .22, .28, .34, .40, .46, .52)):
-    """Točke na dnu hilusne brazde nadledvične žleze (konec nadledvične vene leži v njej)."""
+def brazda(N, L, s, U=(.13, .18, .23, .28)):
+    """Točke na sprednji ploskvi nadledvične žleze ob spodnjem polu (tu se nadledvična vena ugrezne v žlezo)."""
     t = np.gradient(np.stack([g1(L[:, k], 12) for k in (0, 1)], 1), axis=0); n = e(np.c_[-t[:, 1], t[:, 0]]); n *= np.sign((n * (L - [5, 0])).sum(1).mean()); out = []; z = np.arange(-2, 9, .1)
     for u in U: h = SIRNAD(u) * .5; p = [np.interp(u, s, L[:, k]) + np.interp(u, s, n[:, k]) * h for k in (0, 1)]; v = GN.vz(N, np.c_[np.tile(p, (len(z), 1)), z]); out.append((*p, z[np.flatnonzero(v < 0)[-1]]))
     return np.array(out)
@@ -144,7 +144,7 @@ def zile_osnova(S, B, SR):
     steber(V, "gh", [(-3.0, -12.4, 7.8), (4.0, -14.6, 6.8), (9.6, -16.6, 5.2)], [1.35, 1.1, .9], "v", "sp")
     steber(V, "hi", [(-3.0, -12.4, 7.8), (1.6, -18.6, 6.4)], [1.35, 1.0], "v", "sp")
     V["sp-med"] = ([(-3.0, -12.4, 7.8), (-3.6, -17.2, 5.8), (-3.9, -21.2, 2.7), (-4.4, -24.4, 1.05), (-4.7, -27.3, Z0 - .05)], [1.3, 1.0, .72, .56, .40], "sp")
-    V["nadledvicna"] = ([(-33, -2.2, 7.0), (-32.6, 6.0, 7.2), (-30.4, 15.0, 6.2), (-27.6, 22.0, 5.4), *(B + [0, 0, .1] * np.linspace(3, 1, len(B))[:, None])], [1.5, 1.35, 1.25, 1.1, 1.0, .9, .8, .7, .6, .5, .4, .28], "deblo")
+    V["nadledvicna"] = ([(-33, -2.2, 7.0), (-32.6, 6.0, 7.2), (-30.4, 15.0, 6.2), (-27.6, 22.0, 5.4), *(B + np.array([0, 0, 1.0]) * np.array([.35, -.25, -1.1, -2.2])[:, None])], [1.5, 1.35, 1.25, 1.12, 1.0, .85, .65, .45], "deblo")
     V["nadledvicnaP"] = ([(-33, -2.2, 7.0), (-32.6, 6.0, 7.0), (-30.0, 14.0, 5.6), (-26.6, 20.4, 3.0), *SR], [1.5, 1.35, 1.2, 1.0, .72, .60, .50, .42, .32], "deblo")
     V["gonadna"] = ([(-36, -4.8, 4.0), (-35.6, -11.0, 5.4), (-34.6, -19.0, 5.2), (-34.2, -27.0, 4.4)], [1.6, 1.4, 1.35, 1.35], "deblo")
     # ---- prerez: vene tečejo skozi maščobo med čašicami do obeh velikih vej, zadnja dva para spredaj čez odprte čašice; sprednji segmentni arteriji (ce, eg) prečkata odprti meh spredaj
@@ -187,15 +187,16 @@ def locne(PYR, zac, sklenjeno):
     from skimage.measure import find_contours
     h = 0.2; x = np.arange(-30, 42, h); y = np.arange(-58, 58, h); X, Y = np.meshgrid(x, y, indexing="ij"); f = PYR(np.stack([X, Y, np.full_like(X, Z0)], -1).reshape(-1, 3))[0]; out = []
     sos = [("zg-med", "ab"), ("ab", "bc"), ("bc", "ce"), ("ce", "eg"), ("eg", "gh"), ("gh", "hi"), ("hi", "sp-med")]
-    for vr, niv, r0 in (("a", .92, .38), ("v", 1.80, .44)):
+    for vr, niv, r0 in (("a", .26, .33), ("v", .98, .38)):
         for k in range(7):
             c = max(find_contours(f[:, k].reshape(X.shape), niv), key=len)[:-1] * h + [x[0], y[0]]; c = np.stack([g1(c[:, i], 2.0, mode="wrap") for i in (0, 1)], 1); t = (c - PC[k][:2]) @ PU[k][:2]; n = len(c); E = [zac(vr, v) for v in sos[k]]; J = [int(np.where(t > DNO + 1.2, np.linalg.norm(c - E_[0][:2], axis=1), 99).argmin()) for E_ in E]
             a = np.arange(J[0], J[0] + (J[1] - J[0]) % n + 1) % n; b = np.arange(J[0], J[0] - (J[0] - J[1]) % n - 1, -1) % n; I = a if t[a].max() > t[b].max() and len(a) > 5 and t[a].min() > t[b].min() else b; L = c[I]; m = len(L); med = [v.endswith("med") for v in sos[k]]
             if vr == "v" and sklenjeno: kosi = [(0, 0, m, 1)]
             elif vr == "v": kosi = [(0, 0, m // 2 - 6, 1), (1, m - 1, m // 2 + 6, -1)]
-            else: d = (.70, .25) if med[0] else (.27, .68) if med[1] else (.58, .37); kosi = [(0, 0, int(m * d[0]), 1), (1, m - 1, m - 1 - int(m * d[1]), -1)]
+            else: d = (.52, .22) if med[0] else (.24, .50) if med[1] else (.42, .28); kosi = [(0, 0, int(m * d[0]), 1), (1, m - 1, m - 1 - int(m * d[1]), -1)]
             for str_, i0, i1, sm in kosi:
-                q = L[np.arange(i0, i1, sm)[6::4]]; u = np.linspace(0, 1, len(q)); s_ = np.arange(len(q)) * .8 + 1.2; z = np.full(len(q), Z0 - .14); L_ = np.gradient(q, axis=0); L_ = e(np.c_[-L_[:, 1], L_[:, 0]]); q = q + L_ * ((sum3(np.c_[q, 0 * q[:, 0]], 3.2, 2, 5 + 40 * (vr == "v")) - .5) * 1.15 * np.sin(np.pi * u))[:, None]
+                q = L[np.arange(i0, i1, sm)[6::4]]; u = np.linspace(0, 1, len(q)); s_ = np.arange(len(q)) * .8 + 1.2; z = np.full(len(q), Z0 - .14); L_ = np.gradient(q, axis=0); L_ = e(np.c_[-L_[:, 1], L_[:, 0]]); q = q + L_ * ((sum3(np.c_[q, 0 * q[:, 0]], 3.2, 2, 5 + 40 * (vr == "v")) - .5) * .45 * np.sin(np.pi * u))[:, None]; q = q - (L_ * np.sign(((q - PC[k][:2]) * L_).sum(1).sum())) * (.62 * np.sin(np.pi * u) ** .6 * (vr == "v"))[:, None]  # vena se na sredini loka, kjer je arterija že tanka, prisloni k osnovi piramide
+               
                 if vr == "a" and str_ == 0 and not med[0]: z -= .28 * np.exp(-(((s_ - 1.2) / 1.6) ** 2))  # arterija gre pod vejo vene, ki leži ob drugi piramidi
                 if vr == "v": z += .45 * np.exp(-((s_ / 1.7) ** 2)) * (not med[str_]) + (.52 * np.exp(-((s_[::-1] / 1.7) ** 2)) * (not med[1]) if sklenjeno else 0)
                 cel = vr == "v" and sklenjeno; Q = np.vstack([E[str_][1], E[str_][0], np.c_[q, z]] + ([E[1][0], E[1][1]] if cel else []))
@@ -225,7 +226,7 @@ def nadledvicnica(S):
     def f(P):
         P = P.astype(float); W = P + (np.stack([sum3(P, 8, 2, 7 * k) for k in range(3)], 1) - 0.5) * 1.5; d, j = T.query(W[:, :2]); u = s[j]; h = np.abs(GB.vz(S, W)) * np.sign(GB.vz(S, W)); zr = W[:, 2] - 0.9 - 0.8 * np.sin(u * 3.1)
         kon = np.where(j == 0, np.linalg.norm(W[:, :2] - L[0], axis=1), np.where(j == len(L) - 1, np.linalg.norm(W[:, :2] - L[-1], axis=1), 0))
-        vis = SIRNAD(u); h0 = 0.0; mid = h0 + vis / 2; q = (h - mid) / (vis / 2); deb = 2.3 + 3.4 * st(1.05, -0.9, q) * (0.55 + 0.45 * np.sin(np.pi * np.clip(u, 0.06, 0.94)))
+        kr = np.sqrt(np.clip(1 - np.clip((u - .80) / .20, 0, 1) ** 2, .05, 1)) * np.sqrt(np.clip(1 - np.clip((.10 - u) / .10, 0, 1) ** 2, .12, 1)); vis = SIRNAD(u) * kr + .6; h0 = -.6; mid = h0 + vis / 2; q = (h - mid) / (vis / 2); deb = (.35 + .65 * kr) * 2.3 + 3.4 * kr * st(1.05, -0.9, q) * (0.55 + 0.45 * np.sin(np.pi * np.clip(u, 0.06, 0.94)))
         a = (np.maximum(np.abs(q), 0) ** 2.4 + (np.abs(zr) / deb) ** 2.4) ** (1 / 2.4); g = 1 / (vis / 2) * 0.5 + 0.5 / deb; F = (a - 1) / g; F = np.maximum(F, h0 - h); F = smax(F, kon * 0.9 - 1.6, 2.4)
         br = np.exp(-(((q - 0.05 - 0.05 * np.sin(u * 9)) * vis / 2 / 0.75) ** 2)) * st(0.1, 0.3, u) * st(0.95, 0.75, u); F = F + br * 1.0 * (zr > 0) * st(0.3, 1.6, zr)  # hilusna brazda spredaj
         ce = celice(W, 3.0); F = F - 0.42 * (np.clip(1 - ce[:, 0], 0, 1) - 0.5) + (sum3(P, 1.7, 2) - 0.5) * 0.45; return F
@@ -241,6 +242,8 @@ def podlaga(m):
     for ime, G in (("s", GS), ("m", GM)):
         L, Lz = votlo(G); y = G.osi()[1]; w = (0.50 + 0.28 * st(-14, -19, y) + 0.14 * st(-21, -27, y))[None, :, None].astype(np.float32); O = Lz - w; pap, t = dvojno(G, lambda P: najblizja(*piramide(P, np.full(len(P), -99.0))[:2])); pap = np.maximum(pap, t - 13.0)  # stožec piramide velja le v ledvici (ne reže sečevoda)
         if ime == "s": konec = np.where(pap < 3.0, np.minimum(t - DNO - 0.7, 3.0 - pap), -9).astype(np.float32)  # za robom čašice je tkivo stebra, ne sinus
+        if ime == "m":
+            p, q = krivulja(*VOTLO[-1], .6); x_, y_, z_ = G.xyz(); yy = y_.ravel(); o = np.argsort(p[:, 1]); cx, cz = [np.interp(yy, p[o, 1], p[o, c])[None, :, None] for c in (0, 2)]; fi = np.arctan2(z_ - cz, x_ - cx); L = (L + .46 * (.5 + .5 * np.cos(5 * fi + .6)) * st(-40, -50, yy)[None, :, None] * np.minimum(1, np.hypot(x_ - cx, z_ - cz) / .5)).astype(np.float32)
         pol["L" + ime] = smax(L, -pap, 0.25).astype(np.float32); pol["O" + ime] = smax(O, -pap + 0.05, 0.25).astype(np.float32); pol["T" + ime] = O.astype(np.float32)
     # sinus: napihnjen obris okrog votlega sistema, odprt v hilus
     C = obris(SINUS); x, y, z = GS.osi(); X, Y = np.meshgrid(x, y, indexing="ij"); d2 = razdalja2(C, np.stack([X, Y], -1).reshape(-1, 2)).reshape(X.shape); D = 7.5; q = np.maximum(0, 1 + gf(d2, 2.0) / D)[:, :, None]; zz = (z - 0.9)[None, None, :]; H = np.where(zz > 0, 10.8, 9.6); f = np.power(q**2.4 + (np.abs(zz) / H) ** 2.4, 1 / 2.4) - 1; g = np.sqrt(sum(a * a for a in np.gradient(f.astype(np.float32), GS.k))) + 1e-3; sin = (f / g).astype(np.float32)
@@ -283,7 +286,7 @@ def main(m):
     for Z, I_, skl in ((zil, imena, False), (zilP, imenaP, True)):
         for vr, ime, p, r in locne(PYR, lambda vr, ime: zac(vr, ime, Z, I_), skl): Z[vr].append([p, r, 0]); I_[vr].append(ime)
     j = imena["v"].index("nadledvicnaP"); zil["v"].pop(j); imena["v"].pop(j)  # v prerezu teče v sredico žleze, v celoti v hilusno brazdo
-    stA = lambda r: np.clip(0.13 * r + 0.10, 0.17, 0.55); stV = lambda r: np.clip(0.055 * r + 0.10, 0.15, 0.42); shrani = {}
+    stA = lambda r: np.clip(0.21 * r + 0.05, 0.19, 0.70); stV = lambda r: np.clip(0.055 * r + 0.10, 0.15, 0.40); shrani = {}
     for zn, Z in (("", zil), ("p", zilP)):
         vm = 0.12 - (odprt if zn else pol["Os"])
         aO, aL = polja_zil(Z["a"], GS, stA); vO, vL = polja_zil(Z["v"], GS, stV)
