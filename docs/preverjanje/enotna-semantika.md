@@ -196,7 +196,7 @@ SEM-131); sodba tam je »sodba brez podlage«.
 | preveri-se | `public/preveri-se.js` `parseAnswerLine(vrstica)` + `checkNumber(c, vnos)` |
 | klepet | Kot `server/app.js` (~1583–1612) v dveh sporočilih: učenec pošlje nalogo, inštruktor »Kaj dobiš?«, učenec »Dobil sem …« (»… Je prav?« v poznejšem sporočilu po `isClaim` ni trditev, zato je produkcija ne sodi). `claimAsked` = `!pre && isClaim(…)` (`!isFirst`), `earlier`, `firstPre`/`taskMsg` (`presolve` + `taskCloser`) kot v produkciji; najprej `server/sodba-koraka.js` `stepVerdict`, šele ko ne sodi, `sodbaKlepeta({ isFirst: false, claimAsked: true, … })` |
 | klepet-prvo | `server/preverjanje/sodba-klepeta.js` `sodbaKlepeta({ text: naloga + »Dobil sem …. Je prav?«, isFirst: true, claimAsked: false, … })`: naloga in odgovor v prvem sporočilu (AUDIT-119; v produkciji je `claimAsked` ob prvem sporočilu vedno `false`) |
-| jedro | `server/preverjanje/jedro/vrednosti.js` `primerjajVrednost(izraz, odgovor)`; `server/preverjanje/jedro-vr.js` `sodbaJedra(enačba, odgovor, "x")` (v produkciji za stikalom `EVKLID_JEDRO_VR`, privzeto izklopljeno; preizkus ga kliče neposredno) |
+| jedro | `server/preverjanje/jedro/vrednosti.js` `primerjajVrednost(izraz, odgovor)`; `server/preverjanje/jedro-vr.js` `sodbaJedra(enačba, odgovor, "x")` (v produkciji za stikalom `EVKLID_JEDRO_VR`, od 22. 12. 2026 privzeto vklopljeno, `0` izklopi; preizkus ga kliče neposredno) |
 
 Brez povezave: splet (`public/offline.js`) uvozi isti `check.js` in `math.js` kot strežnik (stolpec vadnica); telefon
 (`mobile/src/lib/offline.ts`) uvozi isti `check.js`, a brez `math` (stolpec vadnica-telefon; razlika vpliva le na

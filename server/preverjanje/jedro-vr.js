@@ -11,12 +11,12 @@
 // Jedro sodi samo končne odgovore v rešeni obliki (»x = 2 ali x = 3«, »x < -2 ali x > 3«, »x = π/6 + 2kπ«), ne vmesnih
 // korakov. Vse, česar ta modul ne prebere natanko, vrne null (brez sodbe jedra) in klic SymPy ostane nespremenjen.
 //
-// Stikalo EVKLID_JEDRO_VR (privzeto izklopljeno): "1" = navzkrižno preverjanje in zapolnjevanje vrzeli,
+// Stikalo EVKLID_JEDRO_VR (privzeto "1", j 22. 12. 2026; "0" izklopi): "1" = navzkrižno preverjanje in zapolnjevanje vrzeli,
 // "preveri" = samo navzkrižno preverjanje (jedro nikoli ne odloči samo).
 import { qadd, qsub, qmul, qdiv, qneg, qzero, qstr, qread, isqrt, izMeje, jeRac } from "./jedro/stevila.js";
 import { zetoni, razcleni, verigaRelacij } from "./jedro/zapis.js";
 import { primerjaj } from "./jedro/resi.js";
-const NACIN = () => process.env.EVKLID_JEDRO_VR || "";
+const NACIN = () => process.env.EVKLID_JEDRO_VR ?? "1";
 export const jedroVrOn = () => NACIN() === "1" || NACIN() === "preveri";
 
 // Lean izreki, na katere se opira posamezna pot jedra (lean/Evklid/Jedro/MaturaVR.lean). Izrek podpira splošno pravilo;
