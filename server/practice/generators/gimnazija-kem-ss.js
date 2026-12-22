@@ -883,9 +883,11 @@ function ph(level, r) {
         [`$n(\\mathrm{H_{2}SO_{4}}) = ${q(tx(ca), "mol/L")} \\cdot ${q(Va, "mL")} = ${q(tx(roundHalfUp(ca * Va, 4)), "mmol")}$`, `$n(\\mathrm{NaOH}) = 2 \\cdot ${tx(roundHalfUp(ca * Va, 4))}\\ \\mathrm{mmol} = ${q(tx(roundHalfUp(2 * ca * Va, 4)), "mmol")}$`, `$V(\\mathrm{NaOH}) = \\dfrac{n}{c} = \\dfrac{${tx(roundHalfUp(2 * ca * Va, 4))}\\ \\mathrm{mmol}}{${q(tx(cb), "mol/L")}} ${res(Vb, 1, "mL")}$`],
       );
     }
-    const [bf, bgen] = r.pick(BASES2);
+    const baza = r.pick(BASES2);
     // Raztopina baze je redkejša (cb/5), da je poraba kisline primerna za bireto.
     const cbb = roundHalfUp(cb / 5, 3);
+    // Ca(OH)₂ je slabo topen (0,02 mol/L); pri večji koncentraciji vzemi Ba(OH)₂ (odgovor je isti).
+    const [bf, bgen] = cbb > 0.02 ? BASES2[0] : baza;
     const Vk2 = (2 * cbb * Va) / ca;
     return task(
       `Koliko mL klorovodikove kisline ($c = ${q(tx(ca), "mol/L")}$) porabimo za nevtralizacijo $${q(Va, "mL")}$ raztopine ${bgen} ($c = ${q(tx(cbb), "mol/L")}$)? Enačba: $${sp(bf)} + 2\\,\\mathrm{HCl} \\rightarrow ${sp(bf.slice(0, 2) + "Cl2")} + 2\\,\\mathrm{H_{2}O}$. ${zaokr(1)}`,
