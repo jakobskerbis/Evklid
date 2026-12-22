@@ -712,6 +712,7 @@
   "off.bannerEmpty": "Nisi povezan. Kad se ponovno povežeš, zadaci za vježbu spremit će se na uređaj.",
   "off.pending": "Odgovori riješeni bez veze čekaju slanje ({n}).",
   "off.synced": "Poslani odgovori riješeni bez veze: {n}.",
+  "off.skipped": "Odgovori bez veze koje više ne možemo provjeriti i ne računaju se: {n}.",
   "off.xpLater": "XP nakon povezivanja",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Aktivni učenici: {active} · prosječno {avg} € po učeniku · {msg} € po odgovoru · procjena za cijeli mjesec: {proj} €",

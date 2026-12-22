@@ -168,6 +168,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       seed INTEGER NOT NULL,
       level INTEGER NOT NULL,
       year INTEGER,
+      generator TEXT,
+      odtis TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (student_id, topic_id, seed)
     );
@@ -335,6 +337,9 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Razred ob izdaji paketa brez povezave: sinhronizacija nalogo iz semena ustvari z istim razredom (tek-mladi-*).
   const issuedCols = db.prepare("PRAGMA table_info(offline_issued)").all().map((c) => c.name);
   if (!issuedCols.includes("year")) db.exec("ALTER TABLE offline_issued ADD COLUMN year INTEGER");
+  // Generator in odtis izdane naloge (AUDIT-263, server/practice/odtis.js); NULL = paket, izdan pred tem.
+  if (!issuedCols.includes("generator")) db.exec("ALTER TABLE offline_issued ADD COLUMN generator TEXT");
+  if (!issuedCols.includes("odtis")) db.exec("ALTER TABLE offline_issued ADD COLUMN odtis TEXT");
   if (!convCols.includes("path_topic")) db.exec("ALTER TABLE conversations ADD COLUMN path_topic TEXT");
   if (!convCols.includes("deep")) db.exec("ALTER TABLE conversations ADD COLUMN deep INTEGER NOT NULL DEFAULT 0");
   // Način (A/B), s katerim je inštruktor nazadnje odgovoril v tem pogovoru: ob zamenjavi v glavi dobi opombo (server/instruktor/nacin.js).
