@@ -9,7 +9,7 @@ export const info = {
   podrocje: "organi",
   predmet: "BIO",
   opis: "Košček mrežnice, debel približno četrt milimetra, v prerezu. Svetloba pride od spodaj iz steklovine in gre skozi vse plasti do paličic in čepkov zgoraj; signal se vrne do ganglijskih celic in po vidnem živcu v možgane. Paličice in čepki so narisani približno dvakrat debelejši in jih je manj kot v resnici, jamica rumene pege je zelo stisnjena. Od živčnih in opornih celic so obarvane le posamezne.",
-  poskusi: "Pošlji svetlobo in preštej, skozi koliko plasti gre, preden zadene čepek. Nato izberi rumeno pego.",
+  poskusi: "Pošlji svetlobo in preštej, skozi koliko plasti gre, preden zadene čepek. Nato izberi jamico rumene pege.",
   merilo: { m: 280e-6, oznaka: "280 µm" },
 };
 
