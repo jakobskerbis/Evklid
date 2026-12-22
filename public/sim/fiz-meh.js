@@ -284,6 +284,7 @@ export function sile(el) {
       <p class="muted">|R| je največja, ko kažeta sili v isto smer (${fmt(mag(F1) + mag(F2), 1)} N), in najmanjša, ko kažeta nasprotno (${fmt(Math.abs(mag(F1) - mag(F2)), 1)} N).</p>`;
   };
   layout(el, {
+    names: { danger: "Uravnovesna sila −R" },
     stage: [svg],
     controls: [toggle("pokaži komponente", comp, (v) => ((comp = v), draw())), toggle("sila, ki uravnovesi (−R)", eqv, (v) => ((eqv = v), draw()))],
     out,
@@ -643,7 +644,7 @@ export function gibanje(el, { mode = "enakomerno" } = {}) {
     if (t >= tMax) (t = 0), camReset();
     prevPlay();
   };
-  layout(el, { stage: [road, svg], controls: ctl, out, tryText: acc ? "Nastavi v₀ = 10 m/s in a = −2 m/s². Kdaj se avto ustavi in kaj se zgodi potem?" : "Nastavi negativno hitrost. Kako izgleda graf x(t)?" });
+  layout(el, { names: { a: "x(t)", b: "v(t)", c: "a(t)" }, stage: [road, svg], controls: ctl, out, tryText: acc ? "Nastavi v₀ = 10 m/s in a = −2 m/s². Kdaj se avto ustavi in kaj se zgodi potem?" : "Nastavi negativno hitrost. Kako izgleda graf x(t)?" });
   camReset();
   draw();
 }

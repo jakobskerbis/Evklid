@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { crke, prekrita, vOkvir } from "../../public/sim/oznake.js";
-import { deliIndeksa, imaIndeks } from "../../public/sim/kit.js";
+import { deliIndeksa, imaIndeks, sz } from "../../public/sim/kit.js";
 import { ATOM_COL, atomText } from "../../public/sim/kem-skupno.js";
 
 const pogoni = path.join(import.meta.dirname, "..", "..", "public", "sim");
@@ -51,4 +51,9 @@ test("simulacije v besedilu nimajo surovih indeksov (F_g); prave indekse dajo <s
       assert.ok(!m || /\\(?:frac|text|cdot)/.test(brez), `${f}:${i + 1}: ${m?.[0]}`);
     });
   }
+});
+
+test("predlog s/z pred številom se ravna po prvi izgovorjeni besedi", () => {
+  for (const n of [3, 5, 6, 7, 13, 24, 60, 100, 1000, 100000, 3600]) assert.equal(sz(n), "s", String(n));
+  for (const n of [1, 2, 8, 9, 10, 11, 12, 18, 21, 80, 200, 10000, 1e6]) assert.equal(sz(n), "z", String(n));
 });

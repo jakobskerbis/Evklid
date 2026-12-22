@@ -271,7 +271,7 @@ export function segmented({ options, value, onChange }) {
 export function toggle(lab, checked, onChange) {
   const chk = h("input", { type: "checkbox", checked: !!checked });
   chk.addEventListener("change", () => onChange?.(chk.checked));
-  const wrap = h("label", { class: "demo-check" }, chk, " ", lab);
+  const wrap = h("label", { class: "demo-check" }, chk, h("span", {}, lab)); // en element: indeks v napisu ne postane svoj stolpec
   wrap.get = () => chk.checked;
   wrap.set = (v) => ((chk.checked = v), onChange?.(v));
   return wrap;
@@ -550,7 +550,8 @@ function keyboardDrag(svg, target, onMove, { onStart, onEnd, label }) {
   if (!target.getAttribute("aria-label")) target.setAttribute("aria-label", label);
   const DIR = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   const center = (t) => {
-    const r = t.getBoundingClientRect();
+    // brez napisa ob ročici, ker bi ta premaknil središče (in ročico ob vsakem pritisku)
+    const r = (t.querySelector(".hit") || t).getBoundingClientRect();
     return [r.left + r.width / 2, r.top + r.height / 2];
   };
   target.addEventListener("keydown", (ev) => {
@@ -628,4 +629,13 @@ export const frac = (a, b) => (b === 1 ? `${a}` : `\\frac{${a}}{${b}}`);
 export function plural(n, [one, two, few, many]) {
   const m = Math.abs(n) % 100;
   return m === 1 ? one : m === 2 ? two : m === 3 || m === 4 ? few : many;
+}
+// Predlog pred številom po prvi izgovorjeni besedi: »s 100« (sto), »z 10« (deset), »s 24« (štiriindvajset), »z 1 000 000«.
+export function sz(n) {
+  const c = String(Math.trunc(Math.abs(n)));
+  if (c.length === 4 && c[0] === "1") return "s"; // tisoč
+  const g = Number(c.slice(0, ((c.length - 1) % 3) + 1));
+  if (g >= 100 && g < 200) return "s"; // sto
+  const prva = g >= 100 ? Math.floor(g / 100) : g >= 20 && g % 10 === 0 ? g / 10 : g > 10 ? g % 10 : g;
+  return prva >= 3 && prva <= 7 ? "s" : "z";
 }

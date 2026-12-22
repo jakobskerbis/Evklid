@@ -46,7 +46,7 @@ export function delo(el, { mode = "delo" } = {}) {
        <p class="muted">Delo je ploščina pod grafom F∥(s). Enota: 1 J = 1 N · 1 m.</p>`;
   };
   layout(el, {
-    names: { a: "Sila F", b: "Komponenta F∥", c: "Komponenta F⊥" },
+    names: { a: "Delo W (ploščina)", b: "Komponenta F∥" },
     stage: [svg, svg2],
     controls: [
       slider({ label: "sila F", min: 0, max: 100, step: 5, value: F, unit: "N", onInput: (v) => ((F = v), draw()) }),
@@ -206,7 +206,7 @@ export function izkoristek(el) {
     svg.replaceChildren();
     const W = m * G * hh, Pk = (P * eta) / 100, t = W / Pk, Ein = P * t;
     // dvigalo
-    const top = 38, base = 220, Y = (y) => base - (y / 20) * (base - top);
+    const top = 38, base = 220, Y = (y) => base - (y / 20) * (base - top - 44); // nad najvišjo lego je prostor za največje breme
     s("rect", { x: 40, y: top - 14, width: 70, height: 14, class: "box" }, svg);
     s("circle", { cx: 75, cy: top - 22, r: 12, class: "meter" }, svg);
     label(svg, 75, top - 22, "M", "meter-label");
@@ -217,7 +217,7 @@ export function izkoristek(el) {
     label(svg, 75 - bs / 2 - 4, Y(y) - bs / 2, `${m} kg`, "lbl small", "end");
     s("line", { x1: 20, y1: base, x2: 130, y2: base, class: "ground" }, svg);
     s("line", { x1: 20, y1: Y(hh), x2: 130, y2: Y(hh), class: "guide" }, svg);
-    label(svg, 128, Y(hh) - 8, `${hh} m`, "tick", "end");
+    label(svg, 133, Y(hh) + 4, `${hh} m`, "tick", "start");
     // Sankeyjev diagram
     const sc = 120 / Ein, wIn = Ein * sc, wUse = W * sc, wLoss = wIn - wUse;
     const x0 = 160, yIn = 60;
@@ -337,7 +337,7 @@ export function met(el, { mode = "posevni" } = {}) {
   if (!vert) ctl.push(slider({ label: "kot α", min: 5, max: 85, step: 5, value: ang, unit: "°", onInput: (v) => ((ang = v), restart()) }));
   ctl.push(slider({ label: "začetna višina", min: 0, max: 20, value: h0, unit: "m", onInput: (v) => ((h0 = v), (ghosts = []), restart()) }));
   ctl.push(buttons(playButton(anim, { play: "Vrzi", pause: "Ustavi" }), button("Na začetek", restart)));
-  layout(el, { names: { a: "Navpična hitrost", b: "Vodoravna hitrost", c: vert ? "Hitrost v" : "Tir in hitrost v" }, stage: vert ? [svg, svg2] : [svg], controls: ctl, out, tryText: vert ? "Podvoji začetno hitrost. Kolikokrat višje poleti žoga?" : "Vrzi pod kotoma 30° in 60°. Kaj opaziš pri dometu?" });
+  layout(el, { names: { a: "Navpična hitrost", b: "Vodoravna hitrost", c: vert ? "Lege in hitrost v" : "Tir in hitrost v", muted: "Prejšnji meti" }, stage: vert ? [svg, svg2] : [svg], controls: ctl, out, tryText: vert ? "Podvoji začetno hitrost. Kolikokrat višje poleti žoga?" : "Vrzi pod kotoma 30° in 60°. Kaj opaziš pri dometu?" });
   draw();
 }
 
@@ -356,24 +356,26 @@ export function klanec(el, { mode = "newton" } = {}) {
   const draw = () => {
     svg.replaceChildren();
     const a = rad(ang), q = st();
-    const B = [310, 240], len = 260, A = [B[0] - len * Math.cos(a), B[1] - len * Math.sin(a)];
+    const B = [296, 240], len = 260, A = [B[0] - len * Math.cos(a), B[1] - len * Math.sin(a)];
     s("polygon", { points: `${A[0]},${A[1]} ${B[0]},${B[1]} ${A[0]},${B[1]}`, class: "wall" }, svg);
     // kot naklona je med podlago in klancem, torej pri B
     if (ang) s("path", { d: `M${B[0] - 44},${B[1]} A44,44 0 0 1 ${B[0] - 44 * Math.cos(a)},${B[1] - 44 * Math.sin(a)}`, class: "graph-line stroke-c thin-line", fill: "none" }, svg);
-    label(svg, B[0] + 10, B[1] + 15, `α = ${ang}°`, "lbl small", "end");
     // klada
     const u = [Math.cos(a), Math.sin(a)], nrm = [Math.sin(a), -Math.cos(a)];
-    const pos = 30 + (sPos / Lm) * (len - 100);
+    const pos = 30 + (sPos / Lm) * (len - 130); // tudi največja klada na koncu ostane na klancu in na sliki
     const C = [A[0] + u[0] * pos, A[1] + u[1] * pos];
     const bh = 22 * Math.cbrt(m), bw = bh * 1.5; // večja masa → večja klada
     const corner = (p, q2) => [C[0] + u[0] * p + nrm[0] * q2, C[1] + u[1] * p + nrm[1] * q2];
     s("polygon", { points: [corner(0, 0), corner(bw, 0), corner(bw, bh), corner(0, bh)].map((p) => p.join(",")).join(" "), class: "fill-a" }, svg);
     const M = corner(bw / 2, bh / 2), fs = 1; // vse sile v istem merilu: 1 px na N
     force(svg, M[0], M[1], 0, q.Fg * fs, "text", "");
-    label(svg, M[0] + 6, M[1] + q.Fg * fs + 4, "F_g", "lbl small", "start");
-    if (comp && q.Fpar > 0.5) {
-      force(svg, M[0], M[1], u[0] * q.Fpar * fs, u[1] * q.Fpar * fs, "b", "", { width: 2.5 });
-      label(svg, M[0] + u[0] * (q.Fpar * fs + 6) + nrm[0] * 9, M[1] + u[1] * (q.Fpar * fs + 6) + nrm[1] * 9, "F∥", "lbl small", "start");
+    label(svg, M[0] + (ang > 40 ? -6 : 6), M[1] + q.Fg * fs + 4, "F_g", "lbl small", ang > 40 ? "end" : "start");
+    label(svg, B[0] + 14, B[1] + 15, `α = ${ang}°`, "lbl small", "end"); // nad puščico F_g, ki gre na koncu klanca čez oznako
+    if (comp) {
+      if (q.Fpar > 0.5) {
+        force(svg, M[0], M[1], u[0] * q.Fpar * fs, u[1] * q.Fpar * fs, "b", "", { width: 2.5 });
+        label(svg, M[0] + u[0] * (q.Fpar * fs + 6) + nrm[0] * 9, M[1] + u[1] * (q.Fpar * fs + 6) + nrm[1] * 9, "F∥", "lbl small", "start");
+      }
       force(svg, M[0], M[1], -nrm[0] * q.Fn * fs, -nrm[1] * q.Fn * fs, "c", "", { width: 2.5 });
       label(svg, M[0] - nrm[0] * q.Fn * fs - 6, M[1] - nrm[1] * q.Fn * fs + 2, "F⊥", "lbl small", "end");
     }
@@ -384,6 +386,7 @@ export function klanec(el, { mode = "newton" } = {}) {
     out.innerHTML = texBlock(`F_\\parallel = m g \\sin\\alpha = ${T(q.Fpar, 1)}\\ \\text{N},\\quad F_\\perp = m g\\cos\\alpha = ${T(q.Fn, 1)}\\ \\text{N}`) +
       (q.moving
         ? texBlock(`a = g(\\sin\\alpha - k_{tr}\\cos\\alpha) = ${T(q.acc, 2)}\\ \\tfrac{\\text{m}}{\\text{s}^2}`) + `<p>Klada drsi navzdol. ${ms ? "Sila trenja je k<sub>tr</sub> · F<sub>N</sub> = " + fmt(q.Ft, 1) + " N." : "Brez trenja je pospešek g·sin α, neodvisen od mase."}</p>`
+        : q.Fpar < 0.05 ? "<p>Klada <b>miruje</b>: podlaga je vodoravna, zato teža nima komponente vzdolž nje (F∥ = 0).</p>"
         : `<p>Klada <b>miruje</b>: sila lepenja (${fmt(q.Ft, 1)} N) uravnoveša dinamično komponento teže. Največja sila lepenja je k<sub>l</sub> · F<sub>N</sub> = ${fmt(ms * q.Fn, 1)} N.</p>`) +
       `<p class="muted">${ms ? `Klada začne drseti pri kotu, kjer je tan α = k<sub>l</sub>: α = ${fmt(crit, 1)}° (k<sub>l</sub> = ${fmt(ms, 2)}).` : "Teža se razstavi na komponento vzdolž klanca (F∥) in pravokotno nanj (F⊥). Podlaga deluje s silo F<sub>N</sub> = F⊥."}</p>`;
   };
@@ -602,7 +605,7 @@ export function orbita(el) {
     const a = E < 0 ? -1 / (2 * E) : Infinity;
     out.innerHTML = texBlock(`F = G\\frac{m M}{r^2} \\ \\Rightarrow\\ \\frac{F}{F_0} = \\frac{r_0^2}{r^2} = ${T(1 / (r * r), 2)}`) +
       `<p>${type} Trenutno: razdalja ${fmt(r, 2)} r₀, hitrost ${fmt(v, 2)} v<sub>k</sub>.</p>
-       <p class="muted">${Number.isFinite(a) ? `Velika polos a = ${fmt(a, 2)} r₀, obhodni čas t₀ = ${fmt(Math.pow(a, 1.5), 2)}-kratnik krožnega (3. Keplerjev zakon: t₀² ∝ a³). ` : ""}${areas ? "Obarvane ploskve so opisane v enakih časih: so enako velike (2. Keplerjev zakon), zato je planet blizu zvezde hitrejši." : ""}</p>`;
+       <p class="muted">v<sub>k</sub> je hitrost, pri kateri je tir krog s polmerom r₀. ${Number.isFinite(a) ? `Velika polos a = ${fmt(a, 2)} r₀, obhodni čas t₀ = ${fmt(Math.pow(a, 1.5), 2)}-kratnik krožnega (3. Keplerjev zakon: t₀² ∝ a³). ` : ""}${areas ? "Obarvane ploskve so opisane v enakih časih: so enako velike (2. Keplerjev zakon), zato je planet blizu zvezde hitrejši." : ""}</p>`;
   };
   const anim = animate(el, (dt) => {
     const steps = 40, h = (dt * 1.6) / steps;

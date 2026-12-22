@@ -7,14 +7,14 @@ export function vzvod(el, { mode = "vzvod" } = {}) {
   if (mode === "skripec") return skripec(el);
   if (mode === "kotaljenje") return kotaljenje(el);
   const out = readout();
-  const svg = svgBox(340, 220);
+  const svg = svgBox(340, 245);
   let m1 = 4, m2 = 2, x1 = -2, x2 = 4;
   const scale = 26;
   const draw = () => {
     svg.replaceChildren();
     const M = m2 * x2 + m1 * x1; // navor (pozitivno: desna stran navzdol)
     const ang = clamp(M * 1.5, -14, 14) * (Math.PI / 180);
-    const cx = 170, cy = 120;
+    const cx = 170, cy = 105;
     const P = (x) => [cx + x * scale * Math.cos(ang), cy + x * scale * Math.sin(ang)];
     s("path", { d: `M${cx} ${cy} l-16 40 h32 Z`, class: "fill-muted" }, svg);
     const [lx, ly] = P(-6), [rx, ry] = P(6);
@@ -29,7 +29,7 @@ export function vzvod(el, { mode = "vzvod" } = {}) {
       s("line", { x1: px, y1: py, x2: px, y2: py + 22, class: "string" }, svg);
       s("rect", { x: px - sz / 2, y: py + 22, width: sz, height: sz, rx: 3, class: `fill-${col}` }, svg);
       label(svg, px, py + 22 + sz / 2, `${m}`, "tick small b inv");
-      arrow(svg, px, py + 26 + sz, px, py + 30 + sz + m * 6, "danger", 2);
+      arrow(svg, px, py + 26 + sz, px, py + 30 + sz + m * 5, "danger", 2);
       const hd = handle(svg, col);
       hd.move(px, py);
       draggable(svg, hd, (mx) => (set(clamp(Math.round((mx - cx) / scale), -6, 6) || (x < 0 ? -1 : 1)), draw(), info()));

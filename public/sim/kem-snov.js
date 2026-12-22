@@ -460,8 +460,8 @@ export function periodni(el, { highlight = "skupine" } = {}) {
       const yB = Y0 + 7 * ch + 13, id = "tri" + Math.random().toString(36).slice(2, 7);
       const m = s("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, s("defs", {}, svg));
       s("path", { d: "M0 0 L10 5 L0 10 Z", class: "fill-text" }, m);
-      s("line", { x1: X0 + 3 * cw, y1: yB, x2: X0 + 9 * cw, y2: yB, class: "trend-arrow", "marker-end": `url(#${id})` }, svg);
-      label(svg, X0 + 9.4 * cw, yB, prop === "r" ? "v periodi proti desni polmer pada, v skupini navzdol narašča" : "v periodi proti desni vrednost narašča, v skupini navzdol pada", "tick small b", "start");
+      s("line", { x1: X0 + 3 * cw, y1: yB, x2: X0 + 9 * cw, y2: yB, class: "trend-arrow pt-smer", "marker-end": `url(#${id})` }, svg);
+      label(svg, X0 + 9.4 * cw, yB, prop === "r" ? "v periodi proti desni polmer pada, v skupini navzdol narašča" : "v periodi proti desni vrednost narašča, v skupini navzdol pada", "tick small b pt-smer", "start");
     }
     drawChart();
   };
@@ -500,19 +500,25 @@ export function periodni(el, { highlight = "skupine" } = {}) {
         ? `<p><b>${selGroup}. skupina: ${GROUP_NAME[selGroup] || "prehodni elementi"}</b>. ${GROUP_NAME[selGroup] ? `Vsi elementi imajo v zunanji lupini ${selGroup === 18 ? "8 elektronov (helij 2)" : `${selGroup > 12 ? selGroup - 10 : selGroup} ${selGroup === 1 ? "elektron" : selGroup === 2 ? "elektrona" : "elektrone"}`}, zato imajo podobne kemijske lastnosti.` : "Prehodne kovine polnijo notranjo d-podlupino."}</p>`
         : `<p><b>Skupine</b> so stolpci (1–18), <b>periode</b> so vrstice (1–7). Elementi iste skupine imajo enako število valenčnih elektronov in podobne lastnosti. Perioda pove, koliko lupin ima atom.</p><p class="muted">Klikni številko skupine ali element.</p>`;
     else if (mode === "vrste") out.innerHTML = `<p>Večina elementov so <b>kovine</b> (levo in na sredini). <b>Nekovine</b> so desno zgoraj, med njimi pa so <b>polkovine</b> (B, Si, Ge, As, Sb, Te), ki imajo lastnosti obeh.</p>
-        <div class="pt-key">${["alkalijska", "zemeljskoalkalijska", "prehodna", "ostala", "polkovina", "nekovina", "halogen", "zlahtni"].map((k) => `<span><svg class="demo-svg" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" class="pt-bg k-${k}"/></svg>${KIND_NAME[k]}</span>`).join("")}</div><p class="muted">Klikni element za podrobnosti.</p>`;
+        <p class="muted">Klikni element za podrobnosti.</p>`;
     else out.innerHTML = `<p><b>${PROPS[prop][0][0].toUpperCase() + PROPS[prop][0].slice(1)}</b> ${PROPS[prop][5]}</p><p class="muted">Modra = majhna vrednost, oranžna = velika. Graf spodaj kaže vrednosti od H do Ba: oranžne pike so alkalijske kovine, turkizne žlahtni plini.</p>`;
   };
+  // Barvna legenda ostane vidna tudi, ko je izbran element.
+  const key = h("div", { class: "pt-key" });
+  key.innerHTML = ["alkalijska", "zemeljskoalkalijska", "prehodna", "lantanoid", "aktinoid", "ostala", "polkovina", "nekovina", "halogen", "zlahtni", "neznano"].map((k) => `<span><svg class="demo-svg" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" class="pt-bg k-${k}"/></svg>${KIND_NAME[k]}</span>`).join("");
+  const pokaziBarve = () => (key.style.display = mode === "vrste" ? "" : "none");
+  pokaziBarve();
   const propSel = select({ label: "lastnost", options: Object.entries(PROPS).map(([k, v]) => [k, v[0]]), value: prop, onChange: (v) => ((prop = v), draw(), info()) });
   propSel.hidden = mode !== "trendi";
   const seg = segmented({
     options: [["skupine", "skupine in periode"], ["vrste", "kovine in nekovine"], ["trendi", "periodične lastnosti"]],
     value: mode,
-    onChange: (v) => ((mode = v), (sel = null), (selGroup = null), (propSel.hidden = v !== "trendi"), draw(), info()),
+    onChange: (v) => ((mode = v), (sel = null), (selGroup = null), (propSel.hidden = v !== "trendi"), pokaziBarve(), draw(), info()),
   });
   draw();
   info();
   layout(el, {
+    extra: key,
     names: { accent: "Potek lastnosti", a: "Alkalijske kovine", b: "Žlahtni plini", danger: "Izbrani element" },
     stage: [svg, chart],
     controls: [seg, propSel],

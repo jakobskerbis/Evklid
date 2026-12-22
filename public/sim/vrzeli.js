@@ -264,7 +264,7 @@ export function koordTrikotnik(el) {
     out.innerHTML = html;
   };
   layout(el, {
-    names: { c: "Točka B" },
+    names: { a: "Točka A", c: "Točka B" },
     stage: [svg],
     controls: [segmented({ options: [["razdalja", "Razdalja"], ["razpolovisce", "Razpolovišče"], ["ploscina", "Ploščina trikotnika"]], value: mode, onChange: (v) => ((mode = v), draw()) })],
     out,

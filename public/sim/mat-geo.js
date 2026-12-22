@@ -27,7 +27,7 @@ const mid = (P, Q) => [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2];
 const polyStr = (pts) => pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
 
 // Več vlečnih točk na SVG. pts: { A: [x,y], … }; onChange se pokliče ob premiku.
-function dragPoints(svg, layer, pts, onChange, { snap = 0, bounds = [10, 10, 330, 330], colors = {}, ven = false } = {}) {
+function dragPoints(svg, layer, pts, onChange, { snap = 0, bounds = [10, 10, 330, 330], colors = {}, ven = false, onEnd } = {}) {
   const hs = {};
   for (const k of Object.keys(pts)) {
     const g = handle(layer, colors[k] || "a");
@@ -36,7 +36,7 @@ function dragPoints(svg, layer, pts, onChange, { snap = 0, bounds = [10, 10, 330
       if (snap) (x = Math.round(x / snap) * snap), (y = Math.round(y / snap) * snap);
       pts[k] = [clamp(x, bounds[0], bounds[2]), clamp(y, bounds[1], bounds[3])];
       onChange();
-    });
+    }, { onEnd });
     hs[k] = g;
   }
   const place = () => {
@@ -531,7 +531,7 @@ export function trikotnik(el, { mode = "vrste" } = {}) {
       const H = [A[0] + B[0] + C[0] - 2 * O[0], A[1] + B[1] + C[1] - 2 * O[1]];
       const foot = (P, Q, R) => { const d = [R[0] - Q[0], R[1] - Q[1]], t = ((P[0] - Q[0]) * d[0] + (P[1] - Q[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2); return [Q[0] + t * d[0], Q[1] + t * d[1]]; };
       if (show.O) { [[A, B], [B, C], [C, A]].forEach(([P, Q]) => { const M = mid(P, Q); s("line", { x1: M[0], y1: M[1], x2: O[0], y2: O[1], class: "cons-line stroke-a" }, lay); }); s("circle", { cx: O[0], cy: O[1], r: dist(O, A), class: "cons-arc stroke-a" }, lay); s("circle", { cx: O[0], cy: O[1], r: 5, class: "pt fill-a" }, lay); label(lay, O[0] + 9, O[1] - 9, "O", "pt-lbl"); }
-      if (show.S) { [A, B, C].forEach((V) => s("line", { x1: V[0], y1: V[1], x2: S[0], y2: S[1], class: "cons-line stroke-b" }, lay)); const rr = (2 * (0.5 * Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])))) / (a + b + c); s("circle", { cx: S[0], cy: S[1], r: rr, class: "cons-arc stroke-b" }, lay); s("circle", { cx: S[0], cy: S[1], r: 5, class: "pt fill-b" }, lay); label(lay, S[0] + 9, S[1] - 9, "S", "pt-lbl"); }
+      if (show.S) { [A, B, C].forEach((V) => s("line", { x1: V[0], y1: V[1], x2: S[0], y2: S[1], class: "cons-line stroke-b" }, lay)); const rr = (2 * (0.5 * Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])))) / (a + b + c); s("circle", { cx: S[0], cy: S[1], r: rr, class: "cons-arc stroke-b" }, lay); s("circle", { cx: S[0], cy: S[1], r: 5, class: "pt fill-b" }, lay); label(lay, S[0] - 9, S[1] + 10, "S", "pt-lbl"); }
       if (show.T) { [[A, B, C], [B, C, A], [C, A, B]].forEach(([V, P, Q]) => { const M = mid(P, Q); s("line", { x1: V[0], y1: V[1], x2: M[0], y2: M[1], class: "cons-line stroke-c" }, lay); }); s("circle", { cx: T[0], cy: T[1], r: 5, class: "pt fill-c" }, lay); label(lay, T[0] + 9, T[1] - 9, "T", "pt-lbl"); }
       if (show.H) { [[A, B, C], [B, C, A], [C, A, B]].forEach(([V, P, Q]) => { const F = foot(V, P, Q); s("line", { x1: V[0], y1: V[1], x2: F[0], y2: F[1], class: "cons-line stroke-danger" }, lay); }); s("circle", { cx: H[0], cy: H[1], r: 5, class: "pt fill-danger" }, lay); label(lay, H[0] + 9, H[1] - 9, "V", "pt-lbl"); }
       html = `<ul><li><span class="dot dot-a"></span> <b>O</b>: presečišče simetral stranic, središče trikotniku očrtane krožnice (enako oddaljeno od oglišč).</li>
@@ -905,7 +905,7 @@ export function dveTocki(el) {
     out.innerHTML = html;
   };
   layout(el, {
-    names: { accent: "Premica AB", a: "Točka A, Δx in Δy", b: "Druga premica", c: "Točka B" },
+    names: { accent: "Premica AB", a: "Točka A, Δx in Δy", c: "Točka B" },
     stage: [svg],
     controls: [segmented({ options: [["nic", "Samo premica"], ["vzp", "Vzporednica"], ["pra", "Pravokotnica"]], value: extra, onChange: (v) => ((extra = v), draw()) })],
     out,
@@ -933,8 +933,9 @@ export function podobnost(el) {
     // oznake slike stran od njenega težišča, da se ne prekrijejo z oznakami lika
     const T = [0, 1].map((j) => (Q[0][j] + Q[1][j] + Q[2][j]) / 3);
     if (Math.abs(k) > 0.25) Q.forEach((q, i) => {
-      const d = dist(q, T) || 1;
-      label(lay, q[0] + ((q[0] - T[0]) / d) * 15, q[1] + ((q[1] - T[1]) / d) * 15, "ABC"[i] + "'", "pt-lbl");
+      // ob k ≈ 1 slika skoraj prekrije lik: oznaka A' gre še za oznako A
+      const d = dist(q, T) || 1, r = dist(q, P[i]) < 24 ? 36 : 15;
+      label(lay, q[0] + ((q[0] - T[0]) / d) * r, q[1] + ((q[1] - T[1]) / d) * r, "ABC"[i] + "'", "pt-lbl");
     });
     s("circle", { cx: O[0], cy: O[1], r: 4, class: "pt fill-text" }, lay);
     label(lay, O[0] + (k < 0 ? 14 : -10), O[1] + 12, "O", "pt-lbl");
@@ -948,13 +949,15 @@ export function podobnost(el) {
       <p class="muted">${k < 0 ? "Negativni k: slika je na drugi strani O, zasukana za 180°." : ""} Pri k = 1 in k = −1 je slika skladna z likom.</p>`;
     place();
   };
-  const place = dragPoints(svg, top, pts, draw, { ven: true });
-  // Pri negativnem k je slika levo pod O: pogled premaknemo, da je cela na sliki (le ob drsniku, med vlečenjem miruje).
+  // Lik, slika in točka O morajo biti vedno v celoti na sliki: pogled premaknemo in po potrebi pomanjšamo
+  // (ob drsniku in po koncu vlečenja; med vlečenjem miruje).
   const pogled = () => {
-    const Q = Object.values(pts).map((p) => [O[0] + k * (p[0] - O[0]), O[1] + k * (p[1] - O[1])]);
-    const dx = Math.min(0, ...Q.map((q) => q[0] - 24)), dy = Math.max(0, ...Q.map((q) => q[1] - 276));
-    svg.setAttribute("viewBox", `${dx} ${dy} 340 300`);
+    const P = Object.values(pts), vse = [...P, O, ...P.map((p) => [O[0] + k * (p[0] - O[0]), O[1] + k * (p[1] - O[1])])];
+    const [x0, y0, x1, y1] = [Math.min(...vse.map((q) => q[0])) - 24, Math.min(...vse.map((q) => q[1])) - 24, Math.max(...vse.map((q) => q[0])) + 24, Math.max(...vse.map((q) => q[1])) + 24];
+    const m = Math.max(1, (x1 - x0) / 340, (y1 - y0) / 300), W = 340 * m, H = 300 * m;
+    svg.setAttribute("viewBox", `${clamp(0, x1 - W, x0)} ${clamp(0, y1 - H, y0)} ${W} ${H}`);
   };
+  const place = dragPoints(svg, top, pts, draw, { ven: true, onEnd: pogled });
   layout(el, { stage: [svg], controls: [slider({ label: "k", min: -1.5, max: 2.5, step: 0.1, value: k, onInput: (v) => ((k = v), pogled(), draw()) })], out, tryText: "Kolikokrat se poveča ploščina, če stranice podvojiš? Kaj pa, če jih potrojiš?" });
   draw();
 }

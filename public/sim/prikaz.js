@@ -112,6 +112,7 @@ export function layerToggles(root, t = (k) => k) {
         else off.delete(f.k);
         root.classList.toggle(`tg-off-${f.k}`, now);
         b.setAttribute("aria-pressed", String(!now));
+        root._oznake?.(); // skriti napisi ne prekrivajo več številk na oseh (oznake.js)
         sig = sig.replace(/\/.*$/, `/${[...off].join()}`);
       });
       row.append(b);

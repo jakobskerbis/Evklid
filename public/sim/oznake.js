@@ -35,11 +35,13 @@ function uredi(svg) {
   for (const t of svg.querySelectorAll("text")) {
     if (!t.textContent.trim() || skrit(t)) continue;
     const r = t.getBoundingClientRect();
-    if (r.width) napisi.push({ t, tick: t.classList.contains("tick"), os: !!t.closest(".axes"), krepko: t.classList.contains("b"), ime: t.classList.contains("axis-label"), r: crke(r, parseFloat(getComputedStyle(t).fontSize) * merilo) });
+    const c = getComputedStyle(t);
+    if (r.width && c.visibility !== "hidden") napisi.push({ t, tick: t.classList.contains("tick"), os: !!t.closest(".axes"), krepko: t.classList.contains("b"), ime: t.classList.contains("axis-label"), r: crke(r, parseFloat(c.fontSize) * merilo) });
   }
   const o = { left: okvir.left + ROB, right: okvir.right - ROB, top: okvir.top + ROB, bottom: okvir.bottom - ROB };
   for (const n of napisi) {
-    if (n.os || n.t.hasAttribute("transform") || n.t.closest("[transform]") || !n.t.hasAttribute("x")) continue;
+    // napis na telesu (.inv) ostane na njem, tudi ko se telo pelje iz slike
+    if (n.os || n.t.classList.contains("inv") || n.t.hasAttribute("transform") || n.t.closest("[transform]") || !n.t.hasAttribute("x")) continue;
     const p = vOkvir(n.r, o, PREMIK * merilo);
     if (!p) continue;
     n.premik = [p[0] / merilo, p[1] / merilo];
@@ -66,5 +68,8 @@ export function urejajOznake(root) {
   const opazovalec = new MutationObserver(vse);
   root._oznake = vse;
   opazovalec.observe(root, { childList: true, subtree: true });
+  // simulacija, prižgana v zaprtem razdelku, dobi velikost šele ob odprtju
+  let sirina = root.clientWidth;
+  new ResizeObserver(() => sirina !== (sirina = root.clientWidth) && vse()).observe(root);
   vse();
 }

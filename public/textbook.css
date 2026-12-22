@@ -464,8 +464,9 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .pt-key svg.demo-svg { width: 14px; height: 14px; margin: 0; }
 /* Na telefonu je celica široka 17 px: le simbol, zato večji (vrstno število pokaže izbrani element). */
 @media (max-width: 520px) {
-  .demo-svg .pt-z { display: none; }
+  .demo-svg :is(.pt-z, .pt-smer) { display: none; }
   .demo-svg .pt-sym { font-size: 18px; }
+  .demo-svg.ptable .tick.small { font-size: 17px; }
 }
 .demo-svg .k-alkalijska, .demo-svg .g-1 { fill: color-mix(in srgb, #f59e0b 45%, var(--surface)); }
 .demo-svg .k-zemeljskoalkalijska, .demo-svg .g-2 { fill: color-mix(in srgb, #facc15 40%, var(--surface)); }

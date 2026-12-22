@@ -244,7 +244,7 @@ export function verjetnost(el, { exp = "kocka" } = {}) {
       <p class="muted">${total < 50 ? "Pri malo poskusih so odstopanja velika. Naredi 1000 poskusov." : `Največje odstopanje od verjetnosti: ${fmt(fmax, 3)}. Več ko je poskusov, bližje so stolpci črtam (zakon velikih števil).`}${key === "dve" ? " Vsota 7 je najverjetnejša, ker jo da največ parov (6 od 36)." : ""}</p>`;
   };
   layout(el, {
-    names: { b: "Relativne frekvence" },
+    names: { a: "Zadnji izid", b: "Relativne frekvence" },
     stage: [svg],
     controls: [
       select({ label: "poskus", options: Object.entries(EXPERIMENTS).map(([k, e]) => [k, e.name]), value: key, onChange: (v) => ((key = v), build()) }),
@@ -319,11 +319,11 @@ export function kombinatorika(el, { mode = "drevo" } = {}) {
         });
       };
       rec([], 0);
-      const cols = 8;
+      const cols = k > 5 ? 5 : k > 4 ? 6 : 8, sir = 320 / cols; // daljši nizi potrebujejo širše ploščice
       list.slice(0, 48).forEach((w, i) => {
-        const x = 12 + (i % cols) * 40, y = 20 + Math.floor(i / cols) * 34;
-        s("rect", { x, y, width: 36, height: 26, rx: 6, class: "shape fill-soft" }, svg);
-        label(svg, x + 18, y + 14, w, "lbl small");
+        const x = 12 + (i % cols) * sir, y = 20 + Math.floor(i / cols) * 34;
+        s("rect", { x, y, width: sir - 4, height: 26, rx: 6, class: "shape fill-soft" }, svg);
+        label(svg, x + sir / 2 - 2, y + 14, w, "lbl small");
       });
       svg.setAttribute("viewBox", `0 0 340 ${Math.max(60, 30 + Math.ceil(Math.min(48, list.length) / cols) * 34)}`);
       out.innerHTML = texBlock(`${formula} = ${count}`) +

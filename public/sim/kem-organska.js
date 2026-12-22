@@ -1,5 +1,5 @@
 // Simulacije pri kemiji: organske spojine in poimenovanje, izomerija, destilacija nafte, polimeri, organske reakcije.
-import { s, svgBox, slider, select, segmented, button, buttons, readout, layout, texBlock, clamp, label, animate, playButton, rnd } from "./kit.js";
+import { s, svgBox, slider, select, segmented, button, buttons, readout, layout, texBlock, clamp, label, animate, playButton, rnd, plural } from "./kit.js";
 import { sub, drawMolecule } from "./kem-skupno.js";
 
 const ROOT = ["met", "et", "prop", "but", "pent", "heks", "hept", "okt", "non", "dek"];
@@ -389,7 +389,7 @@ export function polimer(el, { sets = ["polieten", "pvc", "skrob", "beljakovina"]
     }
     const W = 300 / n, y = 110;
     for (let i = 0; i < n; i++) {
-      const gap = (1 - ease) * 10;
+      const gap = (1 - ease) * Math.min(10, 20 / (n - 1)); // tudi 8 monomerov ostane na sliki
       const cx = 20 + W * i + W / 2 + (i - (n - 1) / 2) * gap;
       if (k === "skrob" || k === "celuloza") {
         const flip = k === "celuloza" && i % 2 ? -1 : 1, r = Math.min(20, W / 2 - 6);
@@ -431,7 +431,9 @@ export function polimer(el, { sets = ["polieten", "pvc", "skrob", "beljakovina"]
       label(svg, 12, y, "…", "lbl big");
       label(svg, 328, y, "…", "lbl big");
     }
-    label(svg, 170, 200, ease > 0.95 ? `polimer iz ${n} monomerov${cond ? `, odcepilo se je ${k === "poliester" || k === "beljakovina" || k === "skrob" || k === "celuloza" ? n - 1 : n} molekul vode` : ""}` : `${n} monomerov`, "tick small b");
+    const vode = k === "poliester" || k === "beljakovina" || k === "skrob" || k === "celuloza" ? n - 1 : n;
+    const odcep = plural(vode, ["odcepila se je", "odcepili sta se", "odcepile so se", "odcepilo se je"]), voda = plural(vode, ["molekula", "molekuli", "molekule", "molekul"]);
+    label(svg, 170, 200, ease > 0.95 ? `polimer iz ${n} monomerov${cond ? `, ${odcep} ${vode} ${voda} vode` : ""}` : `${n} ${plural(n, ["monomer", "monomera", "monomeri", "monomerov"])}`, "tick small b");
   };
   const info = () => {
     const [ime, typ, eq, txt] = POLI[k];

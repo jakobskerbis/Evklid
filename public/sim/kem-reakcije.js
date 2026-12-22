@@ -619,8 +619,8 @@ export function disociacija(el) {
   const svg = svgBox(340, 230);
   let k = 3, lc = -1, ph = 0;
   const N = 24;
-  // delci dobijo premešana polja mreže 8 × 6 (z malo zamika): enakomerno po čaši in brez prekrivanja nabojev
-  const polja = Array.from({ length: 2 * N }, (_, i) => [((i % 8) + 0.5) / 8 + rnd(-0.01, 0.01), (Math.floor(i / 8) + 0.5) / 6 + rnd(-0.03, 0.03), Math.random()]).sort((p, q) => p[2] - q[2]);
+  // delci dobijo premešana polja mreže 8 × 6 (vsaka druga vrstica zamaknjena, malo naključja): enakomerno po čaši in brez prekrivanja nabojev
+  const polja = Array.from({ length: 2 * N }, (_, i) => [((i % 8) + (Math.floor(i / 8) % 2 ? 0.75 : 0.25)) / 8 + rnd(-0.012, 0.012), (Math.floor(i / 8) + 0.5) / 6 + rnd(-0.03, 0.03), Math.random()]).sort((p, q) => p[2] - q[2]);
   const seeds = Array.from({ length: N }, (_, i) => [polja[i][0], polja[i][1], polja[N + i][0], polja[N + i][1], rnd(0, 6.28)]);
   const alpha = () => {
     const [, , , K] = DIS[k], C = 10 ** lc;

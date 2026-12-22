@@ -81,7 +81,7 @@ export function trigTrikotnik(el) {
     const bk = b * k, ak = a * k, ozek = bk < 110, nizek = ak < 90, q = Math.min(14, bk * 0.4, ak * 0.4);
     s("path", { d: `M${C[0] - q},${C[1]} V${C[1] - q} H${C[0]}`, class: "right-angle" }, svg);
     s("path", { d: arcD(A[0], A[1], Math.min(34, bk * 0.6), 0, alpha, true), class: "angle-fill fill-c" }, svg);
-    if (ozek) label(svg, A[0] - 14, A[1] - 12, "α", "lbl");
+    if (ozek || alpha < 12) label(svg, A[0] - 14, A[1] - 12, "α", "lbl");
     else label(svg, A[0] + 46 * cosD(alpha / 2), A[1] - 46 * sinD(alpha / 2), "α", "lbl");
     s("path", { d: arcD(B[0], B[1], Math.min(22, ak * 0.4), 180 + alpha, 270, true), class: "angle-fill fill-muted" }, svg);
     if (alpha < 60 && !nizek) label(svg, B[0] - 12, B[1] + 34, "β", "lbl small");
@@ -573,11 +573,11 @@ function stoznice(el) {
       s("line", { x1: A.X(F[0]), y1: A.Y(F[1]), x2: A.X(Tq[0]), y2: A.Y(Tq[1]), class: `graph-line stroke-${i ? "b" : "a"} thin-line` }, svg);
       dot(svg, ...pt(F), i ? "b" : "a", 5);
       // pri krožnici (a = b) gorišči sovpadeta v središču
-      const skupaj = F2 && Math.abs(F2[0] - F1[0]) < 1;
+      const skupaj = F2 && Math.hypot(F2[0] - F1[0], F2[1] - F1[1]) < 1;
       if (!skupaj || !i) label(svg, A.X(F[0]), A.Y(F[1]) + 16, !F2 ? "F" : skupaj ? "F₁, F₂" : `F${i ? "₂" : "₁"}`, "pt-lbl");
     });
     const hT = handle(svg, "c");
-    label(hT, 12, -12, "T", "pt-lbl");
+    label(hT, Tq[0] > 6 ? -12 : 12, -12, "T", "pt-lbl");
     hT.move(...pt(Tq));
     draggable(svg, hT, (x, y) => {
       const [u, v] = A.inv(x, y);
@@ -597,7 +597,7 @@ function stoznice(el) {
     ctl.replaceChildren(segmented({ options: [["elipsa", "elipsa"], ["hiperbola", "hiperbola"], ["parabola", "parabola"]], value: kind, onChange: (v) => ((kind = v), (t = v === "elipsa" ? 50 : 200), build()) }), ...sl);
     draw();
   };
-  layout(el, { names: { accent: "Krivulja", a: "Gorišče F₁", b: "Gorišče F₂", c: "Točka T" }, stage: [svg], controls: ctl, out, tryText: "Nastavi elipso z a = b. Kam se premakneta gorišči in katero krivuljo dobiš?" });
+  layout(el, { names: () => ({ accent: "Krivulja", a: kind === "parabola" ? "Gorišče F" : "Gorišče F₁", b: "Gorišče F₂", c: "Točka T", muted: "Asimptoti" }), stage: [svg], controls: ctl, out, tryText: "Nastavi elipso z a = b. Kam se premakneta gorišči in katero krivuljo dobiš?" });
   build();
 }
 

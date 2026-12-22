@@ -1,5 +1,5 @@
 // Simulacije: števila, deljivost, ulomki, decimalna števila, odstotki, potence.
-import { h, s, decZapis, decBesedilo, decZnakTeX, svgBox, slider, select, segmented, toggle, button, buttons, readout, stage, layout, tex, texBlock, fmt, tfmt, gcd, lcm, clamp, primeFactors, frac, arrow, label } from "./kit.js";
+import { h, s, decZapis, decBesedilo, decZnakTeX, svgBox, slider, select, segmented, toggle, button, buttons, readout, stage, layout, tex, texBlock, fmt, tfmt, gcd, lcm, clamp, primeFactors, frac, arrow, label, plural, sz } from "./kit.js";
 
 // Številska premica: vrne { X, g } in nariše oznake.
 function numberLine(svg, { x0, x1, from, to, step, major = step, y = 60, labels = true, fmtL }) {
@@ -557,24 +557,29 @@ export function ulomkiMnozenje(el) {
       for (let i = 0; i < U; i++) for (let j = 0; j < V; j++) s("rect", { x: x0 + i * S, y: y0 + j * S, width: S, height: S, class: "bar-frame" }, svg);
       label(svg, x0 + (S * a) / b / 2, 12, `${a}/${b}`, "tick");
       label(svg, x0 - 22, y0 + (S * c) / d / 2, `${c}/${d}`, "tick");
-      const g = gcd(a * c, b * d) || 1;
+      const g = gcd(a * c, b * d) || 1, [mali, veliki] = a / b < c / d ? [`${a}/${b}`, `${c}/${d}`] : [`${c}/${d}`, `${a}/${b}`];
+      const velikost = a < b && c < d ? "Produkt dveh pravih ulomkov je manjši od obeh."
+        : a === b || c === d ? "Eden od ulomkov je enak 1, zato je produkt enak drugemu."
+        : a > b && c > d ? "Oba ulomka sta večja od 1, zato je produkt večji od obeh."
+        : `Ker je ${veliki} več kot 1, je produkt večji od ${mali}; ker je ${mali} manj kot 1, je manjši od ${veliki}.`;
       out.innerHTML = texBlock(`\\frac{${a}}{${b}}\\cdot\\frac{${c}}{${d}} = \\frac{${a}\\cdot ${c}}{${b}\\cdot ${d}} = \\frac{${a * c}}{${b * d}}${g > 1 ? ` = \\frac{${(a * c) / g}}{${(b * d) / g}}` : ""}`) +
-        `<p>${U * V > 1 ? "Vsak kvadrat z odebeljenim robom" : "Kvadrat"} je cela enota. <span class="dot dot-a"></span> stolpci so ${a}/${b}, <span class="dot dot-b"></span> vrstice ${c}/${d}. Njun presek <span class="dot dot-c"></span> je ${c}/${d} od ${a}/${b}: ${a * c} od ${b * d} enakih delov.</p>
-         <p class="muted">Zato množimo števec s števcem in imenovalec z imenovalcem. ${a < b && c < d ? "Produkt dveh pravih ulomkov je manjši od obeh." : "Če množimo z ulomkom, večjim od 1, je produkt večji."}</p>`;
+        `<p>${U * V > 1 ? "Vsak kvadrat z odebeljenim robom" : "Kvadrat"} je cela enota. <span class="dot dot-a"></span> stolpci so ${a}/${b}, <span class="dot dot-b"></span> vrstice ${c}/${d}. Njun presek <span class="dot dot-c"></span> je ${c}/${d} od ${a}/${b}: ${U * V > 1 ? `${a * c} ${plural(a * c, ["del", "dela", "deli", "delov"])}, vsak je 1/${b * d} enote` : `${a * c} od ${b * d} enakih delov`}.</p>
+         <p class="muted">Zato množimo števec s števcem in imenovalec z imenovalcem. ${velikost}</p>`;
     } else {
       const total = a / b, part = c / d, q = total / part, w = 300;
       const units = Math.max(1, Math.ceil(total));
-      fracBar(svg, 20, a, b, "fill-a", { w: w / units, x0: 20 });
+      // deljenec, večji od 1, zavzame več celih enot
+      for (let u = 0; u < units; u++) fracBar(svg, 20, clamp(a - u * b, 0, b), b, "fill-a", { w: w / units, x0: 20 + (u * w) / units });
       const n = Math.floor(q + 1e-9);
-      for (let i = 0; i < Math.min(n + 1, 40); i++) {
+      for (let i = 0; i <= n; i++) {
         const x = 20 + (i * part * w) / units, ww = Math.min(part, total - i * part) * (w / units);
         if (ww <= 0.5) break;
         s("rect", { x, y: 70, width: ww, height: 28, class: `bar ${i < n ? "fill-b" : "fill-c"}`, rx: 3 }, svg);
-        label(svg, x + ww / 2, 84, i < n ? String(i + 1) : "del", "lbl small");
+        if (ww > 12) label(svg, x + ww / 2, 84, i < n ? String(i + 1) : "del", "lbl small");
       }
       svg.setAttribute("viewBox", "0 0 340 120");
       out.innerHTML = texBlock(`\\frac{${a}}{${b}} : \\frac{${c}}{${d}} = \\frac{${a}}{${b}}\\cdot\\frac{${d}}{${c}} = \\frac{${a * d}}{${b * c}}${Number.isInteger(q) ? ` = ${q}` : ` \\approx ${tfmt(q)}`}`) +
-        `<p>Deljenje vpraša: <b>kolikokrat</b> gre ${c}/${d} v ${a}/${b}? Na traku vidiš ${n} celih kosov${Number.isInteger(q) ? "" : " in še del kosa"}.</p>
+        `<p>Deljenje vpraša: <b>kolikokrat</b> gre ${c}/${d} v ${a}/${b}? ${n ? `Na traku vidiš ${n} ${plural(n, ["cel kos", "cela kosa", "cele kose", "celih kosov"])}${Number.isInteger(q) ? "" : " in še del kosa"}.` : "Na traku je le del kosa."}</p>
          <p class="muted">Deliti z ulomkom pomeni množiti z njegovo obratno vrednostjo (${d}/${c}).</p>`;
       return;
     }
@@ -584,7 +589,7 @@ export function ulomkiMnozenje(el) {
     stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["mnozenje", "Množenje"], ["deljenje", "Deljenje"]], value: mode, onChange: (v) => ((mode = v), draw()) })), svg],
     controls: [
       slider({ label: "prvi števec", min: 1, max: 9, value: a, onInput: (v) => ((a = v), draw()) }),
-      slider({ label: "prvi imenovalec", min: 1, max: 9, value: b, onInput: (v) => ((b = v), (a = Math.min(a, mode === "mnozenje" ? b : 9)), draw()) }),
+      slider({ label: "prvi imenovalec", min: 1, max: 9, value: b, onInput: (v) => ((b = v), draw()) }),
       slider({ label: "drugi števec", min: 1, max: 9, value: c, onInput: (v) => ((c = v), draw()) }),
       slider({ label: "drugi imenovalec", min: 1, max: 9, value: d, onInput: (v) => ((d = v), draw()) }),
     ],
@@ -1043,8 +1048,8 @@ const UNIT_SETS = {
   dolzina: { name: "dolžina", units: ["km", "hm", "dam", "m", "dm", "cm", "mm"], f: 10, v: 2.5, from: "m", to: "cm" },
   ploscina: { name: "ploščina", units: ["km²", "ha", "a", "m²", "dm²", "cm²", "mm²"], f: 100, v: 3.2, from: "m²", to: "dm²" },
   prostornina: { name: "prostornina", units: ["m³", "dm³ = L", "cm³ = mL", "mm³"], f: 1000, v: 1.5, from: "dm³ = L", to: "cm³ = mL" },
-  masa: { name: "masa", units: ["t", "100 kg", "10 kg", "kg", "dag", "g"], f: 10, v: 0.75, from: "kg", to: "dag", extra: "1 kg = 100 dag = 1000 g; 1 g = 1000 mg" },
-  cas: { name: "čas", units: ["dan", "h", "min", "s"], factors: [24, 60, 60], v: 1.5, from: "h", to: "min" },
+  masa: { name: "masa", units: ["t", "100 kg", "10 kg", "kg", "dag", "g"], factors: [10, 10, 10, 100, 10], v: 0.75, from: "kg", to: "dag", note: "Med kg in dag je faktor 100, na drugih stopnicah 10: 1 kg = 100 dag = 1000 g; 1 g = 1000 mg." },
+  cas: { name: "čas", units: ["dan", "h", "min", "s"], factors: [24, 60, 60], v: 1.5, from: "h", to: "min", note: "Pri času faktorji niso 10: 1 dan = 24 h, 1 h = 60 min, 1 min = 60 s." },
   predpone: { name: "predpone (fizika)", units: ["G (giga)", "M (mega)", "k (kilo)", "osnovna enota", "m (mili)", "µ (mikro)", "n (nano)"], f: 1000, v: 4.2, from: "k (kilo)", to: "osnovna enota" },
 };
 export function enote(el, { set = "dolzina", sets } = {}) {
@@ -1074,17 +1079,18 @@ export function enote(el, { set = "dolzina", sets } = {}) {
       const x = 20 + i * sw, y = 20 + i * sh;
       const on = i >= Math.min(from, to) && i <= Math.max(from, to);
       s("rect", { x, y, width: sw - 3, height: 24, rx: 6, class: `step ${i === from ? "fill-a" : i === to ? "fill-b" : on ? "fill-soft" : "empty"}` }, svg);
-      label(svg, x + sw / 2 - 1, y + 12, u.split(" ")[0], "lbl small");
+      label(svg, x + sw / 2 - 1, y + 12, /^\d/.test(u) ? u : u.split(" ")[0], "lbl small");
       if (i < n - 1) label(svg, x + sw - 7, y + 34, `·${factor(i)}`, "tick small", "end");
     });
     let mult = 1;
     const lo = Math.min(from, to), hi = Math.max(from, to);
     for (let i = lo; i < hi; i++) mult *= factor(i);
     const res = to > from ? v * mult : v / mult;
+    const enota = (i) => (/^\d/.test(S.units[i]) ? ` · ${S.units[i]}` : ` ${S.units[i]}`); // »2,5 · 100 kg«
     const str = (x) => (Math.abs(x) >= 1e-4 && Math.abs(x) < 1e9 ? fmt(x, 6) : decZapis(x.toExponential(2)));
-    out.innerHTML = `<div class="demo-eq">${str(v)} ${S.units[from]} = <b>${str(res)} ${S.units[to]}</b></div>
-      <p>${from === to ? "Enoti sta enaki." : to > from ? `Gremo po stopnicah navzdol (v manjšo enoto) za ${hi - lo} ${hi - lo === 1 ? "stopnico" : hi - lo === 2 ? "stopnici" : hi - lo < 5 ? "stopnice" : "stopnic"}: <b>množimo</b> z ${mult}. Manjših enot je več.` : `Gremo po stopnicah navzgor (v večjo enoto): <b>delimo</b> z ${mult}. Večjih enot je manj.`}</p>
-      <p class="muted">${S.factors ? "Pri času faktorji niso 10: 1 dan = 24 h, 1 h = 60 min, 1 min = 60 s." : `Vsaka stopnica pomeni faktor ${S.f}${S.f === 100 ? " (ploščinske enote: 10 · 10)" : S.f === 1000 && S.name === "prostornina" ? " (prostorninske enote: 10 · 10 · 10)" : ""}.`} ${S.extra || ""}</p>`;
+    out.innerHTML = `<div class="demo-eq">${str(v)}${enota(from)} = <b>${str(res)}${enota(to)}</b></div>
+      <p>${from === to ? "Enoti sta enaki." : to > from ? `Gremo po stopnicah navzdol (v manjšo enoto) za ${hi - lo} ${hi - lo === 1 ? "stopnico" : hi - lo === 2 ? "stopnici" : hi - lo < 5 ? "stopnice" : "stopnic"}: <b>množimo</b> ${sz(mult)} ${str(mult)}. Manjših enot je več.` : `Gremo po stopnicah navzgor (v večjo enoto): <b>delimo</b> ${sz(mult)} ${str(mult)}. Večjih enot je manj.`}</p>
+      <p class="muted">${S.note || `Vsaka stopnica pomeni faktor ${S.f}${S.f === 100 ? " (ploščinske enote: 10 · 10)" : S.f === 1000 && S.name === "prostornina" ? " (prostorninske enote: 10 · 10 · 10)" : ""}.`}</p>`;
   };
   layout(el, { stage: [svg], controls: ctl, out, tryText: "Koliko cm² je 1 m²? Zakaj ni 100? Nariši si kvadrat 1 m × 1 m in ga razdeli na kvadratke po 1 dm." });
   init(set);

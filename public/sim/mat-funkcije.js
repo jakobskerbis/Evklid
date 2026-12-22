@@ -376,8 +376,8 @@ const PRESETS = {
       s("line", { x1: A.X(a), y1: A.T, x2: A.X(a), y2: A.B, class: "guide", "data-name": "x = a" }, svg);
       [a - hh, a + hh].forEach((x, i) => Number.isFinite(f(x)) && f(x) < A.y1 && dot(svg, A, x, f(x), i ? "b" : "a", "", i ? "Desno: f(a + h)" : "Levo: f(a − h)"));
       if (P.choice === "luknja") s("circle", { cx: A.X(1), cy: A.Y(2), r: 6, class: "pt open stroke-c", "data-name": "Luknja" }, svg);
-      if (P.choice === "sinx") s("circle", { cx: A.X(0), cy: A.Y(1), r: 6, class: "pt open stroke-c", "data-name": P.choice === "skok" ? "Skok" : "Luknja" }, svg);
-      if (P.choice === "skok") { s("circle", { cx: A.X(1), cy: A.Y(1), r: 6, class: "pt open stroke-c", "data-name": P.choice === "skok" ? "Skok" : "Luknja" }, svg); dot(svg, A, 1, 2, "c", ""); }
+      if (P.choice === "sinx") s("circle", { cx: A.X(0), cy: A.Y(1), r: 6, class: "pt open stroke-c", "data-name": "Luknja" }, svg);
+      if (P.choice === "skok") { s("circle", { cx: A.X(1), cy: A.Y(1), r: 6, class: "pt open stroke-c", "data-name": "Skok" }, svg); dot(svg, A, 1, 2, "c", ""); }
     },
     info: (P, f) => {
       const a = P.choice === "sinx" ? 0 : 1, hh = P["razdalja h"];
@@ -728,7 +728,7 @@ export function zaporedje(el, { mode = "ag" } = {}) {
     hi = Math.min(hi, cap);
     if (hi - lo < 1) hi = lo + 1;
     const pad = (hi - lo) * 0.1;
-    const A = axes(svg, { W: 340, H: 280, x: [0, n + 1], y: [Math.max(lo - pad, -cap), Math.min(hi + pad, cap)], xLabel: "n", yLabel: "aₙ", xStep: n > 20 ? 5 : n > 10 ? 2 : 1 });
+    const A = axes(svg, { W: 340, H: 280, x: [0, n + 1], y: [Math.max(lo - pad, -cap), Math.min(hi + pad, cap)], xLabel: "n", yLabel: "aₙ", xStep: n > 20 ? 5 : n > 10 ? 2 : 1, pad: mode === "ag" ? 34 : 28 });
     const L = mode === "ag" ? null : SEQS[key][2];
     if (L != null) {
       s("rect", { x: A.L, y: A.Y(L + eps), width: A.R - A.L, height: A.Y(L - eps) - A.Y(L + eps), class: "band" }, svg);
@@ -754,7 +754,7 @@ export function zaporedje(el, { mode = "ag" } = {}) {
         <p>${L != null ? `Limita je ${fmt(L, 4)}. Za ε = ${fmt(eps, 2)} so vsi členi od n = ${Ne + 1} naprej ${Ne < n ? "(vijolične pike) " : `(na sliki jih ni: narisanih je le prvih ${n} členov) `}v senčenem pasu: to pomeni, da je ${fmt(L, 4)} limita. Manjši ε zahteva večji n.` : key === "osc" ? "Členi skačejo med −1 in 1: limite ni (zaporedje ima dve stekališči)." : "Členi rastejo čez vse meje: zaporedje je divergentno."}</p>`;
     }
   };
-  layout(el, { names: { accent: "Pas ε", a: mode === "ag" ? "Členi zaporedja" : "Členi zunaj pasu", c: "Členi v pasu" }, stage: [svg], controls: ctl, out, tryText: mode === "ag" ? "Kateri pogoj mora veljati za q, da gredo členi geometrijskega zaporedja proti 0?" : "Zmanjšaj ε na 0,01 pri 1/n. Od katerega člena naprej so vsi v pasu?" });
+  layout(el, { names: () => ({ accent: "Pas ε", a: mode === "ag" || SEQS[key][2] == null ? "Členi zaporedja" : "Členi zunaj pasu", c: "Členi v pasu" }), stage: [svg], controls: ctl, out, tryText: mode === "ag" ? "Kateri pogoj mora veljati za q, da gredo členi geometrijskega zaporedja proti 0?" : "Zmanjšaj ε na 0,01 pri 1/n. Od katerega člena naprej so vsi v pasu?" });
   build();
 }
 
@@ -778,9 +778,11 @@ export function vrsta(el) {
     for (let i = 0; i < n; i++) (s0 += a1 * q ** i), sums.push(s0);
     // merilo na okroglih korakih (1, 2, 5 · 10ⁿ): večji a₁ da res daljši trak
     const maxV = niceCeil(Math.max(Math.abs(lim ?? 0), ...sums.map(Math.abs), 1));
-    const X = (v) => 20 + (v / maxV) * 290;
-    for (let i = 0; i <= 5; i++) {
-      const v = (maxV * i) / 5;
+    // pri negativnem q so delni vsoti lahko tudi negativni: ničla je tedaj na sredini
+    const minV = Math.min(...sums) < 0 ? -maxV : 0, kosov = minV ? 4 : 5;
+    const X = (v) => 20 + ((v - minV) / (maxV - minV)) * 290;
+    for (let i = 0; i <= kosov; i++) {
+      const v = minV + ((maxV - minV) * i) / kosov;
       s("line", { x1: X(v), y1: 66, x2: X(v), y2: 72, class: "axis" }, svg);
       label(svg, X(v), 82, fmt(v, 2), "tick small");
     }
@@ -795,11 +797,11 @@ export function vrsta(el) {
       label(svg, X(lim), 12, `S = ${fmt(lim, 3)}`, "tick b");
     }
     // delne vsote
-    const B = 220, H = 120;
+    const B = minV ? 160 : 220, H = minV ? 62 : 120;
     sums.forEach((v, i) => {
       const bw = 290 / n;
       s("rect", { x: 20 + i * bw + 2, y: B - (Math.max(v, 0) / maxV) * H, width: bw - 4, height: (Math.abs(v) / maxV) * H, class: "bar fill-b" }, svg);
-      if (i % Math.ceil(13 / bw) === 0) label(svg, 20 + i * bw + bw / 2, v < 0 ? B - 8 : B + 12, `s${i + 1}`.replace(/\d+/, (m) => [...m].map((c) => "₀₁₂₃₄₅₆₇₈₉"[c]).join("")), "tick small");
+      if (i % Math.ceil(13 / bw) === 0) label(svg, 20 + i * bw + bw / 2, minV ? 232 : B + 12, `s${i + 1}`.replace(/\d+/, (m) => [...m].map((c) => "₀₁₂₃₄₅₆₇₈₉"[c]).join("")), "tick small");
     });
     if (lim != null) s("line", { x1: 20, y1: B - (lim / maxV) * H, x2: 310, y2: B - (lim / maxV) * H, class: "guide stroke-danger" }, svg);
     s("line", { x1: 18, y1: B, x2: 312, y2: B, class: "axis" }, svg);

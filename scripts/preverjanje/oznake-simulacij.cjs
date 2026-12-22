@@ -16,7 +16,7 @@ const arg = (ime, privzeto) => process.argv.find((a) => a.startsWith(`--${ime}=`
 const SIRINA = Number(arg("sirina", 360)), TEMA = arg("tema", "light"), HITRO = process.argv.includes("--hitro");
 // 3D, laboratorij in zbirka imajo svoje preglede (docs/3d.md, docs/laboratorij.md)
 const SAMO = arg("samo", "^(?!3d-|lab-|mikroskop|zbirka)");
-const PORT = 3000 + (SIRINA % 500) + (TEMA === "dark" ? 500 : 0);
+const PORT = 3000 + (process.pid % 4000); // več pregledov lahko teče hkrati
 
 // Teče v brskalniku: pripravi seznam simulacij, pregled ene slike in sprehod po kontrolah.
 async function pripravi([samo, tema]) {
@@ -110,7 +110,7 @@ async function pripravi([samo, tema]) {
     await new Promise((r) => setTimeout(r, 250));
     dodaj("začetek");
     if (hitro) return [...najdbe.values()];
-    const rok = performance.now() + 9000, ime = (e) => e.getAttribute("aria-label") || e.textContent.trim().slice(0, 20);
+    const rok = performance.now() + 12000, pocakaj = (ms) => new Promise((r) => setTimeout(r, ms)), ime = (e) => e.getAttribute("aria-label") || e.textContent.trim().slice(0, 20);
     const nastavi = (e, v, vrsta = "input") => { e.value = v; e.dispatchEvent(new Event(vrsta, { bubbles: true })); };
     const drsniki = async (pred) => {
       const vsi = [...m.querySelectorAll("input[type=range]")].slice(0, 5);
@@ -131,16 +131,32 @@ async function pripravi([samo, tema]) {
       }
     };
     await drsniki("");
-    for (const g of [...m.querySelectorAll(".demo-seg:not(.demo-choice) .seg-btn")].slice(0, 8)) if (g.isConnected) {
-      g.click();
-      await slicica();
-      dodaj(ime(g));
-      await drsniki(`${ime(g)}, `);
+    // Simulacija lahko ob izbiri kontrole nariše na novo, zato gumb ali izbiro vsakič poiščemo po zaporedni številki.
+    // Po izbiri počakamo še na legendo »Prikaži« (prikaz.js jo osveži po 120 ms).
+    const vsi = (s) => [...m.querySelectorAll(s)], poVrsti = async (s, najvec, naredi) => {
+      for (let j = 0; j < Math.min(najvec, vsi(s).length) && performance.now() < rok; j++) {
+        const stanje = naredi(vsi(s)[j]);
+        await pocakaj(150);
+        dodaj(stanje);
+        await drsniki(`${stanje}, `);
+      }
+    };
+    const klikni = (e) => { const n = ime(e); e.click(); return n; };
+    await poVrsti(".demo-seg:not(.demo-choice) .seg-btn", 8, klikni);
+    for (let q = 0; q < Math.min(2, vsi("select").length); q++) for (let o = 0; o < Math.min(8, vsi("select")[q]?.options.length || 0); o++) {
+      const izbira = vsi("select")[q];
+      if (!izbira || performance.now() > rok) break;
+      const stanje = izbira.options[o].textContent;
+      nastavi(izbira, izbira.options[o].value, "change");
+      await pocakaj(150);
+      dodaj(stanje);
     }
-    for (const q of [...m.querySelectorAll("select")].slice(0, 2)) for (const o of [...q.options].slice(0, 8)) if (q.isConnected) {
-      nastavi(q, o.value, "change");
-      await slicica();
-      dodaj(o.textContent);
+    await poVrsti(".demo-check input", 4, (e) => { e.click(); return e.closest("label").textContent.trim().slice(0, 20); });
+    // glavni gumb (Poveži, Vrzi …): sredi animacije in proti koncu
+    const glavni = m.querySelector(".demo-buttons button:not(.demo-reset)");
+    if (glavni) {
+      const n = klikni(glavni);
+      for (const ms of [250, 900]) await pocakaj(ms), dodaj(`${n}, animacija`);
     }
     return [...najdbe.values()];
   };
@@ -159,7 +175,7 @@ async function pripravi([samo, tema]) {
   const b = await chromium.launch();
   const napake = [], najdbe = [];
   let n = 0, k = 0, drobno = 0;
-  await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
+  await Promise.all(Array.from({ length: Math.min(8, 2 * os.cpus().length) }, async () => {
     const p = await b.newPage({ viewport: { width: SIRINA, height: 900 }, hasTouch: SIRINA < 700, colorScheme: TEMA, locale: "sl-SI" });
     let sim = null;
     p.on("pageerror", (e) => napake.push(`${sim?.k}: ${String(e.message).slice(0, 160)}`));
