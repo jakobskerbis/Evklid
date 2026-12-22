@@ -90,3 +90,12 @@ test("organi: v lekcijah OŠ so razlage delov na ravni OŠ, drugje po profilu", 
       assert.equal(simsForTopic(t).find((d) => d.id === `3d-organ-${o}`).opts.raven, t.includes("-OS-") ? 1 : undefined, `${t}: ${o}`);
   assert.match(fs.readFileSync(new URL("../../public/3d/sim.js", import.meta.url), "utf8"), /raven: opts\.raven/);
 });
+
+test("telefon: gumbi odra v lekciji so pod pasom s stikali (pas je širok skoraj kot oder in bi jih prekril)", () => {
+  const css = fs.readFileSync("public/3d/3d.css", "utf8");
+  const pas = css.match(/\.k3-organ \.k3-nadzor \{[^}]*top: (\d+)px/);
+  const gumbi = css.match(/@media \(max-width: 480px\) \{[^@]*?\.k3-organ:not\(\.k3-stran-pregled\) \.k3-orodja \{ top: (\d+)px/);
+  assert.ok(pas && gumbi, "pravili za pas in gumbe manjkata");
+  // pas: stikalo 40 px + 2 × 4 px odmika + 2 × 1 px roba
+  assert.ok(Number(gumbi[1]) >= Number(pas[1]) + 50, `gumbi pri ${gumbi[1]} px se prekrivajo s pasom`);
+});

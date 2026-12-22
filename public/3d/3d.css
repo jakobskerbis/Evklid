@@ -640,6 +640,8 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-stran-pregled .k3-orodja { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
 .k3-organ.k3-stran-pregled .k3-oder-ovoj { min-height: 300px; }
 @media (max-width: 480px) {
+  /* organ v lekciji na telefonu: ponastavitev pod pasom s stikali, da je pas ne prekrije */
+  .k3-organ:not(.k3-stran-pregled) .k3-orodja { top: 72px; }
   .k3-stran-pregled .k3-orodja { gap: 6px; top: 10px; right: 10px; }
   .k3-stran-pregled .k3-orodja .k3-krog { width: 40px; height: 40px; min-height: 40px; }
   /* telefon: deli v več vrstah (brez vodoravnega drsenja), najprej skupine in prvih 6 delov, ostali za »Pokaži vse« */
