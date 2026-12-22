@@ -9,6 +9,7 @@
 // Pregled 3: Nazaj z zaslona pilota, odprtega s kartice, je vodil v Jaz; obvestilo se je po osvežitvi odprlo čez začet
 // preizkus (izbrisalo vpis) z »Začni preizkus«; gumb s fokusom je bil na ležečem telefonu pod spodnjo vrstico.
 // Polnoleten član pilota z lastnim profilom (maturant), telefon na dotik.
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
