@@ -618,7 +618,7 @@ export const SETS = {
     cats: [["mit", "mitoza"], ["mej", "mejoza"], ["obe", "obe"]],
     items: [
       ["nastaneta dve genetsko enaki celici", "mit", "Mitoza ohrani število kromosomov in zapis."],
-      ["nastanejo štiri haploidne celice", "mej", "Mejoza s dvema delitvama prepolovi število kromosomov."],
+      ["nastanejo štiri haploidne celice", "mej", "Mejoza z dvema delitvama prepolovi število kromosomov."],
       ["homologna kromosoma se parita in izmenjata dele (prekrižanje)", "mej", "Prekrižanje ustvari nove kombinacije alelov."],
       ["pred delitvijo se DNA podvoji", "obe", "Podvojitev DNA je pred obema."],
       ["omogoča rast in celjenje ran", "mit", "Telesne celice se delijo z mitozo."],
@@ -649,7 +649,7 @@ export const SETS = {
       ["iz divjega zelja so vzgojili brokoli, cvetačo in ohrovt", "umet", "Človek je izbiral rastline z želenimi lastnostmi več generacij."],
       ["v bakterijski plazmid vstavijo gen za inzulin", "gi", "Rekombinantna DNA s tujim genom."],
       ["Dolly iz jedra telesne celice in jajčne celice brez jedra", "klon", "Prenos jedra: nastane genetska kopija darovalca jedra."],
-      ["križanje krav z največ mleka", "umet", "Izbor staršev s želeno lastnostjo."],
+      ["križanje krav z največ mleka", "umet", "Izbor staršev z želeno lastnostjo."],
       ["zlati riž z vstavljenim genom za beta-karoten", "gi", "Tuj gen omogoča sintezo provitamina A."],
       ["krompir iz gomoljev ene rastline", "klon", "Vegetativno razmnoževanje da klone."],
     ],

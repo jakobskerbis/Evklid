@@ -320,15 +320,19 @@ function renderResult() {
     </div>`;
   el.querySelector(".zap-back").addEventListener("click", () => renderHome());
   el.querySelector("[data-practice]")?.addEventListener("click", D.back);
-  el.querySelector("[data-again]")?.addEventListener("click", async () => {
+  const novKviz = async (fokus) => {
+    const kviz = el.querySelector(".zap-quiz");
     try {
       const r = await D.api(`${base()}/${note.id}`);
+      if (!kviz.isConnected) return; // učenec je medtem odprl nekaj drugega
       S.result = { ...S.result, quiz: r.quiz };
       renderResult();
+      if (fokus) v().querySelector(".zap-opt")?.focus();
     } catch (err) {
       D.toast?.(errText(err));
     }
-  });
+  };
+  el.querySelector("[data-again]")?.addEventListener("click", () => novKviz(false));
   el.querySelector("[data-del]").addEventListener("click", async () => {
     if (!confirm(t("zap.deleteAsk", { title: note.title }))) return;
     try {
@@ -359,9 +363,22 @@ function renderResult() {
       if (r.ok) score.ok++;
       if (score.done === quiz.length) el.querySelector(".zap-score").textContent = t("zap.quizDone", { ok: score.ok, n: quiz.length });
     } catch (err) {
+      const fb = li.querySelector(".zap-fb");
+      fb.textContent = errText(err);
+      // Zastarelo vprašanje (AUDIT-269): isti ID bi strežnik vedno znova zavrnil, zato možnosti ostanejo zaklenjene.
+      if (err?.body?.code === "zapiski_kviz_star") {
+        fb.id = `zap-star-${li.dataset.i}`;
+        fb.insertAdjacentHTML("afterend", `<button type="button" class="secondary zap-nov-kviz" aria-describedby="zap-star-${li.dataset.i}">${icon("refresh-cw")} ${esc(t("zap.again"))}</button>`);
+        const nov = fb.nextElementSibling;
+        nov.addEventListener("click", () => novKviz(true));
+        // Fokus pokaže gumb, tudi če je pod robom zaslona; učenca, ki je medtem že pri drugem vprašanju, ne prestavi.
+        const { top, bottom } = li.getBoundingClientRect();
+        const tukaj = document.activeElement === document.body || li.contains(document.activeElement);
+        if (tukaj && bottom > 0 && top < innerHeight) nov.focus();
+        return;
+      }
       delete li.dataset.done;
       btns.forEach((x) => (x.disabled = false));
-      li.querySelector(".zap-fb").textContent = errText(err);
     }
   });
 }

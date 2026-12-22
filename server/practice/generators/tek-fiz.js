@@ -1121,7 +1121,7 @@ export const TEK_FIZ = [
           const vv = 300000 / n;
           return {
             text: `Kolikšna je hitrost svetlobe v ${mLoc} (lomni količnik $${tx(n)}$)? Hitrost svetlobe v vakuumu je 300 000 km/s. Rezultat zapiši v km/s in zaokroži na celo število.`,
-            answer: withMistakes(num(vv, "km/s", 0), [[300000 * n, "V snovi je svetloba počasnejša: s lomnim količnikom deliš."]]),
+            answer: withMistakes(num(vv, "km/s", 0), [[300000 * n, "V snovi je svetloba počasnejša: z lomnim količnikom deliš."]]),
             hint: "Lomni količnik pove, kolikokrat je svetloba v snovi počasnejša kot v vakuumu.",
             data: { given: ["c = 300\\,000\\ \\mathrm{km/s}", `n = ${tx(n)}`], find: ["v"] },
             formula: "n = \\dfrac{c}{v}",

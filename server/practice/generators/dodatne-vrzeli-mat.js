@@ -1006,7 +1006,7 @@ export const DODATNE_VRZELI_MAT = [
         }
         const hh = r.int(5, 80), t = Math.sqrt((2 * hh) / 9.81);
         return T(
-          `Pri prostem padu je čas padanja s višine $h$ enak $t = \\sqrt{\\dfrac{2h}{g}}$. Koliko časa pada kamen z višine $h = ${hh}\\ \\mathrm{m}$? Uporabi $g = 9{,}81\\ \\mathrm{m/s^2}$ in zaokroži na dve decimalki.`,
+          `Pri prostem padu je čas padanja z višine $h$ enak $t = \\sqrt{\\dfrac{2h}{g}}$. Koliko časa pada kamen z višine $h = ${hh}\\ \\mathrm{m}$? Uporabi $g = 9{,}81\\ \\mathrm{m/s^2}$ in zaokroži na dve decimalki.`,
           num(t, "s", 2, [M((2 * hh) / 9.81, "Pozabil si koreniti."), M(Math.sqrt(hh / 9.81), "Pozabil si faktor 2 pod korenom.")]),
           "Vstavi podatke pod koren in koreni.",
           [dat("h", hh, "m"), dat("g", "9{,}81", "m/s²")], ["t"], "t = \\sqrt{\\dfrac{2h}{g}}",
