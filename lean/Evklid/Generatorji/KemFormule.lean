@@ -923,6 +923,15 @@ theorem ioni_popolna_disociacija (HCl H3O Cl NaOH Na OH₁ BaOH2 Ba OH₂ V : �
 
 example := ioni_popolna_disociacija 1 1 1 2 2 2 1 1 2 3 (by norm_num) (by norm_num) (by norm_num)
 
+/-- Masa se ohrani; razredčena raztopina, prvotna raztopina in voda imajo skoraj enako gostoto ρ.
+obrazec: »V_2 = V_1 + V_{vode}«
+pogoj: »gostote raztopin in vode so enake (razredčene raztopine)« -/
+theorem dolivanje_vode (ρ V₁ Vv V₂ : ℝ) (hρ : 0 < ρ) (h : ρ * V₂ = ρ * V₁ + ρ * Vv) : V₂ = V₁ + Vv := by
+  rw [← mul_add] at h
+  exact mul_left_cancel₀ hρ.ne' h
+
+example := dolivanje_vode 1 100 150 250 (by norm_num) (by norm_num)
+
 /-- Zn + 2 HCl → ZnCl₂ + H₂: ohranitev Zn, H in Cl.
 obrazec: »n(\mathrm{H_2}) = n(\mathrm{Zn}) = \dfrac{n(\mathrm{HCl})}{2}« -/
 theorem cink_in_kislina (Zn HCl ZnCl2 H2 : ℝ) (h : Zn = ZnCl2 ∧ HCl = 2 * H2 ∧ HCl = 2 * ZnCl2) :
