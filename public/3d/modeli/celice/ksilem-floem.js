@@ -7,7 +7,7 @@ export const info = {
   naslov: "Ksilem in floem",
   podrocje: "celice",
   predmet: "BIO",
-  opis: "Košček žilnega snopa v vzdolžnem prerezu: po mrtvih celicah ksilema se pretakata voda in mineralne snovi navzgor, po živih sitastih ceveh floema pa sladkorji iz listov v druge dele rastline. Pri dvokaličnicah je med njima kambij, plast celic, ki se delijo. Celice so prikazane skrajšane; v resnici so dolge od desetink milimetra do več milimetrov.",
+  opis: "Košček žilnega snopa v vzdolžnem prerezu: po mrtvih celicah ksilema se pretakata voda in mineralne snovi navzgor, po živih sitastih ceveh floema pa sladkorji iz listov v druge dele rastline. Pri dvokaličnicah je med njima kambij, plast celic, ki se delijo. Vmes in zadaj sta vlaknasto tkivo in parenhim, ki snop utrjujeta in shranjujeta snovi. Celice so prikazane skrajšane; v resnici so dolge od desetink milimetra do več milimetrov.",
   poskusi: "Preklopi tok med vodo in sladkorji: v katero smer teče vsak?",
   merilo: { m: 300e-6, oznaka: "300 µm" },
 };
@@ -221,8 +221,8 @@ export function zgradi(THREE, ctx = {}) {
   // r(y) = polmer celice na višini y; d = odmik navznoter (debelina stene)
   const Pcev = (xc, rf, d, ya = Y0, yb = Y1) => (u, psi, out) => {
     const y = ya + (yb - ya) * Math.min(1, Math.max(0, u));
-    const r = Math.max(0, rf(y) - d) * (1 + 0.012 * sum(y * 7 + xc * 9, Math.cos(psi) * 2, Math.sin(psi) * 2));
-    return out.set(xc + r * Math.cos(psi), y, r * Math.sin(psi));
+    const r = Math.max(0, rf(y) - d) * (1 + 0.012 * sum(y * 7 + xc * 9, Math.cos(psi) * 2, Math.sin(psi) * 2)), cx = xc + (rf.dx ? rf.dx(y) : 0);
+    return out.set(cx + r * Math.cos(psi), y, r * Math.sin(psi));
   };
   const krpa = (pol, nu, nv) => [[0, 1, nu, pol[0], pol[1], nv]];
   // robova reza: navpični črti pri ψ = π in ψ = 2π
@@ -240,7 +240,7 @@ export function zgradi(THREE, ctx = {}) {
   function celica(skupina, xc, rf, w, ya = Y0, yb = Y1, nu = q(70), nv = q(20), tm = 0) {
     dodaj(skupina, "zun", ploskev(Pcev(xc, rf, 0, ya, yb), krpa(ZAD, nu, nv)));
     dodaj(skupina, "pokrov", ploskev(Pcev(xc, rf, 0, ya, yb), krpa(SPR, nu, nv)));
-    dodaj(skupina, "not", ploskev(Pcev(xc, rf, w + tm, ya, yb), krpa(ZAD, nu, nv)));
+    dodaj(skupina, "not", ploskev(Pcev(xc, rf, w + tm, ya, yb), krpa(ZAD, nu, nv), true)); // obrnjena navznoter: senčenje stikov (GTAO) vidi le prednje ploskve
     if (tm > 0) for (const g of pasoviCev(xc, rf, w, w + tm, ya, yb, q(90))) dodaj(skupina, "mem", g);
     for (const g of pasoviCev(xc, rf, 0, w, ya, yb, q(90))) dodaj(skupina, "rez", g);
     for (const y of [ya, yb]) if (Math.abs(y) > 0.79) {
@@ -308,18 +308,23 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- traheide (zašiljena konca, obokane piknje) ----------
   const xT1 = -0.13, xT2 = 0.005, rT = 0.06;
-  const rfT = (ya, yb) => (y) => rT * Math.sqrt(Math.max(0, gladko(ya, ya + 0.32, y) * (1 - gladko(yb - 0.32, yb, y))));
-  const T1 = [Y0, 0.42], T2 = [-0.42, Y1];
-  const rfT1 = (y) => (y < -0.79 ? rT : rfT(Y0 - 1, T1[1])(y)), rfT2 = (y) => (y > 0.79 ? rT : rfT(T2[0], Y1 + 1)(y));
-  celica("traheide", xT1, rfT1, W_X * 0.9, T1[0], T1[1], q(80));
-  celica("traheide", xT2, rfT2, W_X * 0.9, T2[0], T2[1], q(80));
+  // Konici dveh traheid ležita druga ob drugi: skupaj zapolnita širino ene celice (w = delež spodnje), skoznju vodijo piknje.
+  const delez = (yk) => (y) => 1 - Math.min(1, Math.max(0, (y - yk + 0.2) / 0.4));
+  const klin = (yk, spodnja) => {
+    const w = delez(yk), f = (y) => rT * (spodnja ? w(y) : 1 - w(y));
+    f.dx = (y) => (spodnja ? -1 : 1) * (rT - f(y));
+    return f;
+  };
+  const yK1 = 0.3, yK2 = -0.34;
+  const TRAH = [[xT1, klin(yK1, true), Y0, yK1 + 0.199], [xT1, klin(yK1, false), yK1 - 0.199, Y1], [xT2, klin(yK2, true), Y0, yK2 + 0.199], [xT2, klin(yK2, false), yK2 - 0.199, Y1]];
+  for (const [xc, rf, ya, yb] of TRAH) celica("traheide", xc, rf, W_X * 0.9, ya, yb, hi ? 80 : 20);
   const pikSezT = [];
-  for (const [xc, rf, [ya, yb]] of [[xT1, rfT1, T1], [xT2, rfT2, T2]]) {
-    for (let i = 0; i < (hi ? 60 : 30); i++) {
+  for (const [xc, rf, ya, yb] of TRAH) {
+    for (let i = 0; i < (hi ? 36 : 17); i++) {
       const y = ya + 0.05 + rnd() * (yb - ya - 0.1), psi = Math.PI * (1.08 + rnd() * 0.84);
       const r = rf(y) - W_X * 0.9 - 0.0006;
-      if (r < 0.025) continue;
-      const p = v3(xc + r * Math.cos(psi), y, r * Math.sin(psi));
+      if (r < 0.022) continue;
+      const p = v3(xc + rf.dx(y) + r * Math.cos(psi), y, r * Math.sin(psi));
       const n = v3(-Math.cos(psi), 0, -Math.sin(psi));
       pikSezT.push({ p, r: new THREE.Quaternion().setFromUnitVectors(v3(0, 0, 1), n), s: 0.85 + rnd() * 0.35 });
     }
@@ -389,8 +394,8 @@ export function zgradi(THREE, ctx = {}) {
     const s = skupine[ime], zivo = !!s.mem;
     const zun = new THREE.Mesh(zdruzi(s.zun), mat(barva, { roughness: zivo ? 0.5 : 0.6, clearcoat: 0.4 }));
     const not = new THREE.Mesh(zdruzi(s.not), mat(notB, zivo
-      ? { roughness: 0.62, clearcoat: 0.25, sheen: 0.35, sheenColor: new THREE.Color(0x8d7ee0), side: THREE.BackSide }
-      : { roughness: 0.6, clearcoat: 0.35, side: THREE.BackSide }));
+      ? { roughness: 0.62, clearcoat: 0.25, sheen: 0.35, sheenColor: new THREE.Color(0x8d7ee0) }
+      : { roughness: 0.6, clearcoat: 0.35 }));
     const rez = new THREE.Mesh(zdruzi(s.rez), rezM);
     const pokrov = new THREE.Mesh(zdruzi([...s.pokrov, ...s.pokrovKonec]), mat(barva, { roughness: 0.55, clearcoat: 0.3, side: THREE.DoubleSide }));
     group.add(zun, not, rez, pokrov);
@@ -555,7 +560,7 @@ export function zgradi(THREE, ctx = {}) {
   group.add(pBelj, plastidi);
 
   // ---------- kambij: ozke delujoče se celice med ksilemom in floemom (dvokaličnice) ----------
-  const kamZad = [], kamSpr = [], kzB = [], ksB = [], KX = [0.077, 0.091], KW = 0.0125, KD = 0.06;
+  const kamZad = [], kamSpr = [], kzB = [], ksB = [], KX = [0.077, 0.091], KW = 0.0125, KD = 0.2;
   const kamStena = new THREE.Color(0xb8d86a), kamCit = new THREE.Color(0x4a3c96), kamJed = new THREE.Color(B.jedro), _kc = new THREE.Color();
   KX.forEach((kx, st) => {
     let y = Y0, prva = true;
@@ -564,7 +569,7 @@ export function zgradi(THREE, ctx = {}) {
       prva = false;
       _kc.copy(kamStena).multiplyScalar(0.9 + rnd() * 0.18);
       kamZad.push(new THREE.BoxGeometry(KW, h - 0.003, KD).translate(kx, yc, -KD / 2)); kzB.push(_kc.getHex());
-      kamSpr.push(new THREE.BoxGeometry(KW, h - 0.003, KD).translate(kx, yc, KD / 2)); ksB.push(_kc.getHex());
+      kamSpr.push(new THREE.BoxGeometry(KW, h - 0.003, 0.06).translate(kx, yc, 0.03)); ksB.push(_kc.getHex());
       kamZad.push(new THREE.PlaneGeometry(KW - 0.004, h - 0.008).translate(kx, yc, 0.0006)); kzB.push(kamCit.getHex());
       kamZad.push(new THREE.CircleGeometry(0.0042, q(12)).scale(1, 1.5, 1).translate(kx, yc + (rnd() - 0.5) * h * 0.3, 0.0012)); kzB.push(kamJed.getHex());
       y += h;
@@ -576,6 +581,51 @@ export function zgradi(THREE, ctx = {}) {
   group.add(kambij, kambijPokrov);
   pokrovMreze.push(kambijPokrov);
 
+  // ---------- vlakna in parenhim: strnjeno tkivo za sprednjo vrsto celic ----------
+  // Prečni prerez zapolnimo s krogi: vedno znova postavimo največji krog, ki se še dotika sosedov (najmanj 2 µm polmera).
+  const TKIVO = { lesna: [], parenhim: [], floemska: [] };
+  {
+    const ZD = 0.27, krogi = [[xV1, 0, rV1], [xV2, 0, rV2], [xT1, 0, rT], [xT2, 0, rT], [xS1, 0, rS], [xC1, 0, rC], [xS2, 0, rS], [xC2, 0, rC]];
+    const kand = [];
+    for (let x = -0.62; x <= 0.592; x += 0.011) for (let z = -0.008; z > -ZD; z -= 0.011) {
+      const xx = x + (rnd() - 0.5) * 0.006, zz = z + (rnd() - 0.5) * 0.006, ksilem = xx < 0.08;
+      // zadnji rob snopa je zaobljen; pas kambija ostane prost
+      const rob = Math.min(-zz, zz + ZD * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(xx + 0.014) / 0.66, 4))), ksilem ? 0.068 - xx : xx - 0.1);
+      const n = V.hash(Math.round(xx * 14), Math.round(zz * 14), 3), tip = ksilem ? (n < 0.62 ? "lesna" : "parenhim") : xx > 0.42 && zz < -0.1 ? "floemska" : "parenhim";
+      const R = Math.min(rob, tip === "parenhim" ? 0.046 : 0.034, ...krogi.map(([a, b, r]) => Math.hypot(a - xx, b - zz) - r));
+      if (R > 0.013) kand.push([xx, zz, R, tip]);
+    }
+    while (kand.length) {
+      let m = 0;
+      for (let i = 1; i < kand.length; i++) if (kand[i][2] > kand[m][2]) m = i;
+      const [x, z, r, tip] = kand[m];
+      if (r < 0.0135) break;
+      TKIVO[tip].push([x, z, r - 0.0005]);
+      for (let i = kand.length - 1; i >= 0; i--) { const k = kand[i]; k[2] = Math.min(k[2], Math.hypot(k[0] - x, k[1] - z) - r); if (k[2] < 0.0135) { kand[i] = kand[kand.length - 1]; kand.pop(); } }
+    }
+  }
+  // cela celica v ozadju: stena, prerezana konca (obroč stene, v njem svetlina ali živa vsebina)
+  const tkivoM = {};
+  const BT = { lesna: [0xa9642c, 0xe0a254, 0x2a140a], floemska: [0xc9bf8e, 0xf1ead0, 0x3a3420], parenhim: [0x9cc060, 0xc4e07c, 0] };
+  for (const [tip, sez] of Object.entries(TKIVO)) {
+    const g = [], b = [], cc = new THREE.Color(), nr = hi ? 14 : 7, debela = tip !== "parenhim";
+    sez.forEach(([x, z, r], i) => {
+      const [bs, bk, bl] = BT[tip], ton = 0.88 + 0.24 * V.hash(i, 5, 2), les = tip === "parenhim" && x < 0.08;
+      const w = debela ? r * 0.56 : Math.min(0.007, r * 0.2), dol = 0.42 + 0.2 * V.hash(i, 2, 7), faza = V.hash(i, 9, 4) * dol, nS = hi ? (debela ? 4 : 30) : (debela ? 1 : 4);
+      const pr = [];
+      for (let k = 0; k <= nS; k++) { const y = Y0 + ((Y1 - Y0) * k) / nS, d = Math.abs((((y - Y0 + faza) % dol) + dol) % dol - dol / 2); pr.push(new THREE.Vector2(debela ? r : r * (1 - 0.09 * gladko(dol / 2 - 0.035, dol / 2, d)), y)); }
+      g.push(new THREE.LatheGeometry(pr, nr).translate(x, 0, z)); b.push(cc.set(les ? 0xbf9a58 : bs).multiplyScalar(ton).getHex());
+      for (const [y, sg] of [[Y1, 1], [Y0, -1]]) {
+        const rk = pr[sg > 0 ? nS : 0].x, plosk = (a, c, y2, barva) => { g.push((a > 0 ? new THREE.RingGeometry(a, c, nr) : new THREE.CircleGeometry(c, nr)).rotateX((-sg * Math.PI) / 2).translate(x, y2, z)); b.push(barva); };
+        plosk(rk - w, rk, y, cc.set(les ? 0xe2c07c : bk).multiplyScalar(ton).getHex());
+        if (debela) plosk(0, rk - w, y - sg * 0.004, bl);
+        else { plosk((rk - w) * 0.78, rk - w, y - sg * 0.0015, 0x5a48b8); plosk(0, (rk - w) * 0.78, y - sg * 0.003, new THREE.Color(B.vakuola).multiplyScalar(0.62).getHex()); }
+      }
+    });
+    tkivoM[tip] = new THREE.Mesh(zdruzi(g, b), mat(0xffffff, { vertexColors: true, roughness: 0.58, clearcoat: 0.3 }));
+    group.add(tkivoM[tip]);
+  }
+
   // ---------- tok: voda navzgor po ksilemu, sladkorji po floemu ----------
   const vodaPoti = [], sladPoti = [];
   for (const [xc, r0, n] of [[xV1, rV1, 12], [xV2, rV2, 16]]) for (let i = 0; i < n; i++) {
@@ -585,8 +635,8 @@ export function zgradi(THREE, ctx = {}) {
   }
   for (let i = 0; i < 10; i++) {
     // po prvi traheidi navzgor, skozi piknje v drugo in naprej navzgor
-    const z = -0.025 - rnd() * 0.02, yp = -0.15 + rnd() * 0.4;
-    vodaPoti.push({ pot: new THREE.CatmullRomCurve3([v3(xT1, Y0 + 0.01, z), v3(xT1 + 0.01, yp - 0.15, z), v3((xT1 + xT2) / 2, yp, z), v3(xT2 - 0.01, yp + 0.15, z), v3(xT2, Y1 - 0.01, z)]), f: rnd(), v: 0.1 + rnd() * 0.04 });
+    const z = -0.025 - rnd() * 0.02, yp = -0.1 + rnd() * 0.2;
+    vodaPoti.push({ pot: new THREE.CatmullRomCurve3([v3(xT1 - 0.006, Y0 + 0.01, z), v3(xT1 - 0.004, yp - 0.15, z), v3((xT1 + xT2) / 2, yp, z), v3(xT2 + 0.004, yp + 0.15, z), v3(xT2 + 0.006, Y1 - 0.01, z)]), f: rnd(), v: 0.1 + rnd() * 0.04 });
   }
   for (const [xc, n] of [[xS1, 12], [xS2, 12]]) for (let i = 0; i < n; i++) {
     const a = Math.PI * (1.2 + rnd() * 0.6), rr = (rS - 0.03) * (0.2 + rnd() * 0.7);
@@ -599,7 +649,7 @@ export function zgradi(THREE, ctx = {}) {
     sladPoti.push({ pot: new THREE.CatmullRomCurve3([v3(xc, y + 0.05, z), v3((xc + xs) / 2, y, z), v3(xs, y - 0.08, z), v3(xs, y - 0.35, z)]), f: rnd(), v: 0.12 });
   }
   const vodaM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0115, q(10), q(8)), mat(0x3f9cff, { roughness: 0.2, clearcoat: 1, emissive: 0x0a2a66 }), vodaPoti.length);
-  const sladM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.012, 1), mat(0xf0a040, { roughness: 0.3, clearcoat: 0.8, emissive: 0x3a1a00 }), sladPoti.length);
+  const sladM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.012, hi ? 1 : 0), mat(0xf0a040, { roughness: 0.3, clearcoat: 0.8, emissive: 0x3a1a00 }), sladPoti.length);
   const _p = v3(0, 0, 0);
   function postaviTok(m, poti, t) {
     poti.forEach((p, i) => {
@@ -645,6 +695,10 @@ export function zgradi(THREE, ctx = {}) {
   del("plastidi", "Plastidi", "Redki plastidi s škrobom ob steni sitaste cevi; večina organelov in jedro med razvojem propadejo.", B.skrob, [plastidi], plastSez[2].p.toArray());
   del("kambij", "Kambij", "Plast ozkih celic, ki se delijo, med ksilemom in floemom; navznoter tvori nov ksilem, navzven nov floem, zato se steblo debeli.", "#b8d86a",
     [kambij, kambijPokrov], [KX[0], -0.62, 0.002]);
+  const T0 = (sez, izbor) => { const c = sez.slice().sort((a, b2) => izbor(a) - izbor(b2))[0]; return [c[0], Y1, c[1]]; };
+  del("lesna-vlakna", "Lesna vlakna", "Dolge mrtve celice z zelo debelo olesenelo steno in ozko svetlino; vode skoraj ne prevajajo, dajejo pa lesu trdnost.", "#a9642c", [tkivoM.lesna], T0(TKIVO.lesna, (c) => Math.abs(c[0] + 0.2) - c[2] * 3));
+  del("parenhim", "Parenhim", "Žive celice s tanko steno med prevajalnimi celicami ksilema in floema; shranjujejo škrob in vodo ter prenašajo snovi počez.", "#9cc060", [tkivoM.parenhim], T0(TKIVO.parenhim, (c) => Math.abs(c[0] - 0.3) - c[2] * 3));
+  del("floemska-vlakna", "Floemska vlakna", "Snop vlaken z debelo steno na zunanji strani floema; varuje nežne sitaste cevi. Iz takih vlaken lanu in konoplje delajo platno in vrvi.", "#c9bf8e", [tkivoM.floemska], T0(TKIVO.floemska, (c) => Math.abs(c[0] - 0.52) - c[2] * 3));
   del("tok-vode", "Tok vode", "Voda z mineralnimi snovmi potuje po ksilemu navzgor; vleče jo izhlapevanje iz listov.", "#3f9cff", [vodaM], [xV2 + 0.02, 0.1, -0.04]);
   del("tok-sladkorjev", "Tok sladkorjev", "Sladkorji iz listov potujejo po floemu tja, kjer jih rastlina porablja ali shranjuje, na primer v korenine in plodove.", "#f0a040",
     [sladM], [xS2 - 0.01, -0.2, -0.04]);
@@ -674,6 +728,7 @@ export function zgradi(THREE, ctx = {}) {
     traheide: { tex: "vlakna", rf: 60, k: 1.4, b: 0.22, lisa: 0.12, f: 6 },
     sitaste: { tex: "gube", rf: 50, k: 1.4, b: 0.24, lisa: 0.14, f: 6 },
     spremljevalke: { tex: "gube", rf: 50, k: 1.4, b: 0.24, lisa: 0.14, f: 6 },
+    "lesna-vlakna": { tex: "vlakna", rf: 60, k: 1.2 }, "floemska-vlakna": { tex: "vlakna", rf: 60, k: 1.2 }, parenhim: { tex: "zrna", rf: 90, k: 0.7 },
     odebelitve: { tex: "gube", rf: 260, k: 1.0, b: 0.2 },
     piknje: { tex: "zrna", rf: 400, k: 0.6 },
     "sitaste-ploscice": { tex: "zrna", rf: 300, k: 0.8 },
@@ -689,7 +744,7 @@ export function zgradi(THREE, ctx = {}) {
   // stikalo »Barve kot v učbeniku« (po poliranju, da shrani končne barve)
   nadzor.push(V.barveUcbenika(deli, {
     trahee: "#c98a4a", traheide: "#b77b3e", sitaste: "#8fc060", spremljevalke: "#79b04e", odebelitve: "#8a2e1a",
-    piknje: "#5a3418", "sitaste-ploscice": "#e8d27a", "p-beljakovina": "#e97fb8", plastidi: "#f2ecd6", kambij: "#b8d86a",
+    piknje: "#5a3418", "sitaste-ploscice": "#e8d27a", "p-beljakovina": "#e97fb8", plastidi: "#f2ecd6", kambij: "#b8d86a", "lesna-vlakna": "#9c5a2c", parenhim: "#b9d487", "floemska-vlakna": "#d9cf9f",
     "tok-vode": "#3f9cff", "tok-sladkorjev": "#f0a040",
   }));
 

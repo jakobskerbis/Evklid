@@ -1,6 +1,6 @@
 // Maščobna celica (adipocit bele maščobe) v prerezu: ena velika maščobna kapljica, tanek pas citoplazme in jedro kot pečatni prstan.
 // Pogodba graditelja: docs/3d.md. THREE pride od kompleta; skupni videz celic iz public/3d/celice-videz.js.
-// Model je zgrajen v µm (1 enota = 62 µm); drsnik spremeni velikost kapljice, zato se ploskve ob vsaki spremembi zgradijo znova.
+// Model je zgrajen v µm (1 enota = 78 µm); drsnik spremeni velikost kapljice, zato se ploskve ob vsaki spremembi zgradijo znova.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
 
 export const info = {
@@ -8,9 +8,9 @@ export const info = {
   naslov: "Maščobna celica (adipocit)",
   podrocje: "celice",
   predmet: "BIO",
-  opis: "Celica bele maščobe s premerom okoli 100 µm. Skoraj vso celico zapolni ena maščobna kapljica, zato sta citoplazma in sploščeno jedro potisnjena ob membrano kot pečatni prstan. Z drsnikom spremeniš količino shranjene maščobe: kapljica in celica se povečata ali skrčita.",
+  opis: "Celica bele maščobe s premerom okoli 100 µm. Skoraj vso celico zapolni ena maščobna kapljica, zato sta citoplazma in sploščeno jedro potisnjena ob membrano kot pečatni prstan. Z drsnikom spremeniš količino shranjene maščobe: kapljica in celica se povečata ali skrčita. Okoli nje so v prerezu sosednje maščobne celice, tesno druga ob drugi kot v maščobnem tkivu.",
   poskusi: "Premikaj drsnik »Shranjena maščoba« in opazuj, kako se celica poveča.",
-  merilo: { m: 124e-6, oznaka: "124 µm" },
+  merilo: { m: 156e-6, oznaka: "156 µm" },
 };
 
 export function zgradi(THREE, ctx = {}) {
@@ -156,7 +156,7 @@ export function zgradi(THREE, ctx = {}) {
   }
   const o = new THREE.Object3D(), GOR = V3(0, 1, 0);
 
-  const S = 1 / 62; // enot na µm (premer enotske krogle = 124 µm)
+  const S = 1 / 78; // enot na µm (premer enotske krogle = 156 µm)
   const RDM = 56, VC = 58 ** 3 - 56 ** 3; // največja kapljica in stalna prostornina citoplazme (v R³)
   let f = 0.8, Rd = 0, Rc = 0, T0 = 0;
   const N = V3(-0.62, 0.785, 0).normalize(), E1 = V3(0.785, 0.62, 0).normalize(), E2 = V3(0, 0, 1); // jedro leži na ravnini prereza z = 0
@@ -195,7 +195,107 @@ export function zgradi(THREE, ctx = {}) {
   const vZacasna = V.vlakna([new THREE.LineCurve3(V3(), V3(1, 0, 0))], 1, "#dfe9ff", { sij: 0.4 }), vlaknaMat = vZacasna.material;
   vZacasna.geometry.dispose();
   const vlakna = new THREE.Mesh(prazna(), vlaknaMat);
-  svet.add(mem, memRob, kapljica, kapPov, cit, jedro, jPlo, kapilara, vlakna);
+  // ovoj kapljice: ena sama plast fosfolipidov (ne dvosloj) z beljakovino perilipin
+  const ovoj = new THREE.Mesh(prazna(), mat("#ff9e5e", { roughness: 0.4, clearcoat: 0.6, side: THREE.DoubleSide }));
+  const perG = hi ? new THREE.SphereGeometry(0.34, 7, 5) : new THREE.OctahedronGeometry(0.36), nPer = hi ? 330 : 90;
+  const perilipin = new THREE.InstancedMesh(perG, mat("#ff6a3d", { roughness: 0.35 }), nPer);
+  svet.add(mem, memRob, kapljica, kapPov, cit, jedro, jPlo, kapilara, vlakna, ovoj, perilipin);
+
+  // ---------- sosednje maščobne celice: izrezan kos tkiva, v katerem se celice stikajo z ravnimi ploskvami ----------
+  // Zgrajene so ob največji celici (Rc = 58 µm); skupina se nato skrči z njo, ker se maščoba v tkivu porablja v vseh celicah.
+  const RSM = 58, ZUNAJ = 83, sosedje = new THREE.Group();
+  const MEJE = [-22, 31, 79, 131, 186, 236, 287].map((x) => (x * Math.PI) / 180); // koti stikov med sosedami
+  const KAP_S = [2, 4].map((k) => V3(Math.cos(MEJE[k]) * 63.2, Math.sin(MEJE[k]) * 63.2, 0)); // kapilari na stiku treh celic
+  const SOS = MEJE.map((a, i) => {
+    const b = MEJE[(i + 1) % MEJE.length] + (i === MEJE.length - 1 ? Math.PI * 2 : 0), m = (a + b) / 2;
+    return { a, b, zc: -8 - 5 * ((i * 0.37) % 1), jedro: [m + 2.7, null, m + 1.5, m - 2.6, null, m - 1.45, null][i] };
+  });
+  const DNO = -46; // zadnji prerez kosa
+  // točka v notranjosti celice i na višini z (na sredini med osrednjo celico in zunanjim robom kosa)
+  const sredCel = (i, z) => { const m = (SOS[i].a + SOS[i].b) / 2, r = (Math.sqrt(Math.max(0, (RSM + 1.7) ** 2 - z * z)) + Math.sqrt(ZUNAJ * ZUNAJ - z * z)) / 2; return V3(Math.cos(m) * r, Math.sin(m) * r, z); };
+  SOS.forEach((s, i) => { s.q = sredCel(i, s.zc); });
+  // Razdalja od točke q v vodoravni smeri d do roba celice i; vrne [razdalja, delež zunanjega reza (0 = lastna membrana, 1 = rob izrezanega kosa)].
+  const _w = V3(), _n = V3();
+  function izhod(i, d, q = SOS[i].q) {
+    const { a, b } = SOS[i], L = [];
+    const vstop = (sr, R, os) => { // vstop žarka v kroglo (os = false) ali valj ob osi z
+      _w.copy(q).sub(sr); const dz = os ? 0 : d.z, wz = os ? 0 : _w.z, A = d.x * d.x + d.y * d.y + dz * dz;
+      if (A < 1e-6) return;
+      const h = (_w.x * d.x + _w.y * d.y + wz * dz) / A, D = h * h - (_w.x * _w.x + _w.y * _w.y + wz * wz - R * R) / A;
+      if (D > 0 && h < 0) L.push(Math.max(0.4, -h - Math.sqrt(D)));
+    };
+    vstop(_n.set(0, 0, 0), RSM + 1.7, false);
+    for (const k of KAP_S) vstop(k, 4.9, true);
+    for (const [kot, sg] of [[a, 1], [b, -1]]) { // ravnina stika skozi os z, vmes tanka plast medceličnine
+      _n.set(Math.sin(kot) * sg, -Math.cos(kot) * sg, 0.12 * Math.sin(kot * 5) * sg).normalize();
+      const k = _n.dot(d);
+      if (k > 1e-4) L.push(Math.max(0.4, (-0.8 - q.dot(_n)) / k));
+    }
+    const lastna = L.length ? Math.min(...L) : 1e6;
+    const mehka = L.length ? lastna * Math.pow(L.reduce((x, y) => x + Math.pow(lastna / y, 12), 0), -1 / 12) : 1e6; // zaobljeni robovi
+    const h = q.dot(d), zun = -h + Math.sqrt(h * h - q.lengthSq() + ZUNAJ * ZUNAJ);
+    return [Math.min(mehka, zun), zun < mehka ? 1 : 0];
+  }
+  {
+    const pov = [], rez = [], nk = hi ? 96 : 28, nv = hi ? 9 : 4, d = V3(), c = new THREE.Color();
+    const barve = { sr: new THREE.Color(0xffd040), rob: new THREE.Color(0xd98812), ovoj: new THREE.Color(0xff9e5e), cit: new THREE.Color(0x5a48b8), mem: new THREE.Color(0xe6defc), jed: new THREE.Color(0x9a62ea), jedT: new THREE.Color(0x4a1aa8), koza: new THREE.Color(0xe2c98c) };
+    SOS.forEach((s, i) => {
+      // stene celice: obris prereza na več višinah od sprednjega do zadnjega reza
+      const g0 = ploskev((u, v, p) => { const k = u * Math.PI * 2, z = s.zc + (DNO - s.zc) * THREE.MathUtils.clamp(v, 0, 1), q0 = sredCel(i, z); d.set(Math.cos(k), Math.sin(k), 0); return p.copy(d).multiplyScalar(izhod(i, d, q0)[0]).add(q0); }, nk, nv, true);
+      { // zunanji rob kosa je prerezan: tam se vidi maščoba, drugod membrana
+        const p = g0.attributes.position, a = new Float32Array(p.count * 3), v = V3();
+        for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); c.copy(barve.koza); if (v.length() > ZUNAJ - 0.05) c.copy(barve.sr).lerp(barve.rob, 0.35); a.set([c.r, c.g, c.b], k * 3); }
+        g0.setAttribute("color", new THREE.BufferAttribute(a, 3));
+      }
+      pov.push(g0);
+      // prerez: kapljica, njen ovoj, pas citoplazme (ob jedru debelejši), membrana; na robu kosa pasov ni
+      for (const zadaj of [false, true]) {
+      const q0 = zadaj ? sredCel(i, DNO) : s.q, sg = zadaj ? -1 : 1;
+      const pos = [], nor = [], col = [], idx = [], vrst = zadaj ? [0, 0.6, 1, 1.0001, 1.12, 1.121, 1.88, 1.881, 2] : hi ? [0, 0.3, 0.6, 0.85, 1, 1.0001, 1.12, 1.121, 1.5, 1.88, 1.881, 2] : [0, 0.6, 1, 1.0001, 1.12, 1.121, 1.88, 1.881, 2];
+      const zunPas = []; for (let a = 0; a <= nk; a++) { const k = (a / nk) * Math.PI * 2; zunPas.push(izhod(i, d.set(Math.cos(k), Math.sin(k), 0), q0)); }
+      for (let a = 0; a <= nk; a++) {
+        const k = (a / nk) * Math.PI * 2; d.set(Math.cos(k), Math.sin(k), 0);
+        const [R, rezan] = zunPas[a], dk = s.jedro == null || zadaj ? 9 : Math.abs(Math.atan2(Math.sin(k - s.jedro), Math.cos(k - s.jedro))) * R / 7.5;
+        const J = rezan ? 0 : Math.sqrt(Math.max(0, 1 - dk * dk)), T = rezan ? 0.02 : 2.1 + 2.2 * J, Rk = R - T;
+        for (const t of vrst) {
+          const rr = t <= 1 ? Rk * t : Rk + T * (t - 1);
+          pos.push(q0.x + d.x * rr, q0.y + d.y * rr, q0.z + sg * (t < 1 ? 1.4 * (1 - t * t) : 0));
+          const v1 = 0.16 * sum(d.x * t * 4 + i * 7, d.y * t * 4, 1), v2 = 0.16 * sum(d.x * t * 4, d.y * t * 4 + i * 7, 5);
+          nor.push(d.x * 0.1 * Math.min(1, t) + v1, d.y * 0.1 * Math.min(1, t) + v2, 0.98 * sg);
+          if (t <= 1) c.copy(barve.sr).lerp(barve.rob, THREE.MathUtils.clamp(t * t * 0.7 + 0.35 * fbm(d.x * t * 3 + i * 4, d.y * t * 3, 3), 0, 1));
+          else if (t <= 1.12) c.copy(barve.ovoj);
+          else if (t <= 1.88) { c.copy(barve.cit); if (J > 0.25) c.copy(barve.jed).lerp(barve.jedT, 0.4 + 0.4 * sum(d.x * 30, d.y * 30, t * 6)); }
+          else c.copy(barve.mem);
+          col.push(c.r, c.g, c.b);
+        }
+      }
+      const m = vrst.length;
+      for (let a = 0; a < nk; a++) for (let b = 0; b < m - 1; b++) { const x = a * m + b; if (zadaj) idx.push(x, x + m, x + 1, x + 1, x + m, x + m + 1); else idx.push(x, x + 1, x + m, x + 1, x + m + 1, x + m); }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+      g.setIndex(idx);
+      rez.push(g);
+      }
+    });
+    const sosRezMat = mat(0xffffff, { vertexColors: true, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.12, emissive: new THREE.Color(0x241600), side: THREE.DoubleSide });
+    sosRezMat.userData.rez = true;
+    // kapilari na stikih celic, prečno prerezani: stena iz endotelija, v svetlini rdeča krvnička
+    const zg = [], zb = [], sest = (g, b) => { zg.push(g); zb.push(b); };
+    KAP_S.forEach((k, i) => {
+      const zz = -6.5, tr = (g) => g.translate(k.x, k.y, zz);
+      sest(tr(new THREE.CylinderGeometry(3.9, 3.9, 34, q(24), 1, true).rotateX(Math.PI / 2).translate(0, 0, -17)), 0xf08a98);
+      sest(tr(new THREE.RingGeometry(3.05, 3.9, q(24))), 0xffb3c2);
+      sest(tr(new THREE.CircleGeometry(3.05, q(24)).translate(0, 0, -1.6)), 0x7a1826);
+      sest(tr(new THREE.TorusGeometry(1.55, 0.95, q(9), q(20)).scale(1, 1, 0.9).rotateX(0.5).rotateY(0.35 - i * 0.6).translate(0, 0, -0.7)), 0xd23038);
+      sest(tr(new THREE.CylinderGeometry(1.7, 1.7, 0.7, q(16)).rotateX(Math.PI / 2 + 0.5).rotateY(0.35 - i * 0.6).translate(0, 0, -0.8)), 0xb8202c);
+      sest(tr(new THREE.SphereGeometry(1, q(12), q(8)).scale(0.75, 1.9, 1.2).rotateZ(0.6 + i * 2).translate(Math.cos(0.6 + i * 2) * 3.5, Math.sin(0.6 + i * 2) * 3.5, 0)), 0x7a3fe0);
+    });
+    zg.forEach((g, i) => { const n = g.attributes.position.count, b = new THREE.Color(zb[i]), a = new Float32Array(n * 3); for (let k = 0; k < n; k++) a.set([b.r, b.g, b.b], k * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); });
+    const kapMat2 = mat(0xffffff, { vertexColors: true, roughness: 0.4, side: THREE.DoubleSide }); kapMat2.userData.rez = true;
+    const kapS = new THREE.Mesh(zdruzi(zg, true), kapMat2); kapS.userData.kapilara = true;
+    sosedje.add(new THREE.Mesh(zdruzi(pov, true), mat(0xffffff, { vertexColors: true, roughness: 0.55, side: THREE.DoubleSide })), new THREE.Mesh(zdruzi(rez, true), sosRezMat), kapS);
+  }
+  svet.add(sosedje);
 
   // ---------- drobni deli v pasu citoplazme in na membrani (primerki; postavi() jim le premakne lego) ----------
   const nadZun = (d) => !vIzrezu(d, { x: 0.05, y: -0.05, z: -0.05 });
@@ -216,9 +316,9 @@ export function zgradi(THREE, ctx = {}) {
   const mitL = [...smeri(hi ? 70 : 34, vPasu), ...smeri(hi ? 26 : 14, obRavnini)];
   const kapL = [...smeri(hi ? 80 : 40, vPasu), ...smeri(hi ? 26 : 14, obRavnini)];
   const erL = [...smeri(hi ? 90 : 40, vPasu), ...smeri(hi ? 30 : 14, obRavnini)];
-  const kavL = smeri(hi ? 700 : 200, nadZun);
-  const belL = smeri(hi ? 500 : 140, nadZun);
-  const mitG = (() => { const L = 0.9, r = 0.35, pr = []; for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + (i / 12) * Math.PI; pr.push(new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r + (a < 0 ? -L / 2 : L / 2))); } return new THREE.LatheGeometry(pr, q(12)); })();
+  const kavL = smeri(hi ? 700 : 160, nadZun);
+  const belL = smeri(hi ? 500 : 110, nadZun);
+  const mitG = (() => { const L = 0.9, r = 0.35, pr = []; const n = hi ? 12 : 7; for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + (i / n) * Math.PI; pr.push(new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r + (a < 0 ? -L / 2 : L / 2))); } return new THREE.LatheGeometry(pr, q(12)); })();
   const mit = new THREE.InstancedMesh(mitG, mat(B.mitohondrij, { roughness: 0.34 }), mitL.length);
   const kapM = new THREE.InstancedMesh(new THREE.SphereGeometry(1, q(14), q(10)), mat(B.mascoba, { roughness: 0.14, clearcoat: 1, emissive: new THREE.Color(0x2a1a00) }), kapL.length);
   const erM = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.22, 1.6, 2, q(7)), mat(B.ger, { roughness: 0.3 }), erL.length);
@@ -296,6 +396,16 @@ export function zgradi(THREE, ctx = {}) {
     kapljica.geometry.dispose(); kapljica.geometry = zdruzi(kg, true);
     cit.geometry.dispose(); cit.geometry = zdruzi(cg, true);
     kapPov.geometry.dispose(); kapPov.geometry = lupina(() => Rd, q(110), q(64));
+    sosedje.scale.setScalar(Rc / RSM);
+    // ovoj kapljice na robu prereza in zrnca perilipina na njem
+    ovoj.geometry.dispose(); ovoj.geometry = zdruzi([0, 1, 2].map((rv) => { const n = normalaRavnine(rv); return ploskev((u, v, p) => naRavnini(rv, u * Math.PI / 2, Rd - 0.28 + 0.56 * v, p).addScaledVector(n, 0.05), q(120), 1); }));
+    { const n3 = nPer / 3, p = V3();
+      for (let i = 0; i < nPer; i++) {
+        const rv = Math.floor(i / n3), kot = (((i % n3) + 0.5) / n3) * Math.PI / 2;
+        naRavnini(rv, kot, Rd + 0.16, p).addScaledVector(normalaRavnine(rv), 0.1);
+        o.position.copy(p); o.rotation.set(i, i * 2, 0); o.scale.setScalar(0.85 + 0.3 * V.hash(i, 3, 1)); o.updateMatrix(); perilipin.setMatrixAt(i, o.matrix);
+      }
+      perilipin.instanceMatrix.needsUpdate = true; perilipin.computeBoundingSphere(); perilipin.computeBoundingBox(); }
     // jedro: sploščena leča med kapljico in membrano, prerezana na z = 0
     const Rin = Rd + 0.12;
     const debel = (a, b) => T0 * Math.max(0, 1 - a * a - b * b) ** 0.55;
@@ -377,13 +487,15 @@ export function zgradi(THREE, ctx = {}) {
     del("membrana", "Celična membrana", "Tanka ovojnica celice iz dveh plasti fosfolipidov z beljakovinami; ob jedru je navzven nekoliko izbočena. Debelina membrane je povečana.", "#f0d9a0", [mem, memRob, belM], W(sm.multiplyScalar(oblika(sm) * 1.005)));
     del("kaveole", "Kaveole", "Drobne vdolbinice v membrani; maščobna celica jih ima zelo veliko. Pomagajo pri sprejemu maščobnih kislin in pri odzivu na inzulin.", "#ff7fc0", [kavM], naSmer(0.62, -0.3, 0.72, (d) => oblika(d) + 0.1));
     del("kapljica", "Maščobna kapljica", "Ena velika kapljica maščob (trigliceridov), ki zapolni skoraj vso celico; je zaloga energije in toplotna izolacija telesa.", "#f3d36b", [kapljica, kapPov], W(naRavnini(1, 0.75, Rd * 0.55)));
+    del("ovoj-kapljice", "Ovoj kapljice (perilipin)", "Kapljico obdaja ena sama plast fosfolipidov, ne dvosloj kot pri membranah. Beljakovina perilipin na njej varuje maščobo; ko telo potrebuje energijo, encimom odpre pot do nje. Debelina je povečana.", "#ff9e5e", [ovoj, perilipin], W(naRavnini(1, 0.35, Rd)));
     del("citoplazma", "Citoplazma", "Le tanek pas citoplazme ob membrani, ker kapljica zavzame skoraj ves prostor.", "#5b4bb0", [cit], W(naRavnini(0, 0.55, (Rd + robR(0, 0.55)) / 2)));
     del("jedro", "Jedro", "Sploščeno jedro z dvojno ovojnico in porami, ki ga kapljica potisne ob rob celice; v prerezu je celica videti kot pečatni prstan.", B.jedro, [jedro, jPlo], W(N.clone().multiplyScalar(Rd + T0 * 0.5).setZ(0.2)));
     del("mitohondrij", "Mitohondriji", "Maloštevilni mitohondriji v tankem pasu citoplazme; pri razgradnji maščob dajejo energijo.", B.mitohondrij, [mit], W(pas(mi)));
     del("drobne-kapljice", "Drobne maščobne kapljice", "Majhne kapljice maščob v citoplazmi; ko celica kopiči maščobo, se zlivajo z veliko kapljico.", "#ffd84a", [kapM], W(pas(ka)));
     del("gladki-er", "Gladki endoplazemski retikulum", "Cevke v pasu citoplazme, v katerih nastajajo maščobe (trigliceridi), ki se nato shranijo v kapljico.", B.ger, [erM], W(pas(er)));
-    del("kapilara", "Kapilara", "Tanka žila iz endotelijskih celic; po krvi pridejo maščobe v celico in odidejo iz nje, ko telo potrebuje energijo.", "#ff8a9a", [kapilara, endo], W(V3(Math.cos(-0.6) * 0.9, Math.sin(-0.6) * 0.9, 0.42 + 0.06 * Math.sin((0.9 / 2.2) * 7)).normalize().multiplyScalar(Rc + 7.6)));
+    del("kapilara", "Kapilara", "Tanka žila iz endotelijskih celic; po krvi pridejo maščobe v celico in odidejo iz nje, ko telo potrebuje energijo.", "#ff8a9a", [kapilara, endo, sosedje.children[2]], W(V3(Math.cos(-0.6) * 0.9, Math.sin(-0.6) * 0.9, 0.42 + 0.06 * Math.sin((0.9 / 2.2) * 7)).normalize().multiplyScalar(Rc + 7.6)));
     del("eritrociti", "Rdeče krvničke", "Krvne celice v kapilari; prinašajo kisik, ki ga celica potrebuje pri razgradnji maščob.", B.hemoglobin, [eritrociti], (() => { const m = new THREE.Matrix4(), p = V3(); eritrociti.getMatrixAt(Math.floor(nEr / 2), m); return W(p.setFromMatrixPosition(m)); })());
+    del("sosednje-celice", "Sosednje maščobne celice", "Maščobno tkivo je iz tesno zloženih maščobnih celic, ki se ob stikih sploščijo. V prerezu je vsaka videti kot prstan: v sredini kapljica, ob robu tanek pas citoplazme z jedrom.", "#e2b64a", sosedje.children.slice(0, 2), W(SOS[3].q.clone().multiplyScalar(Rc / RSM).add(V3(0, 0, 1.7))));
     del("vlakna", "Kolagenska in mrežasta vlakna", "Vlakna medceličnine, ki maščobne celice povezujejo v tkivo in jih držijo na mestu.", "#dfe9ff", [vlakna], naSmer(0.5, 0.6, 0.62, (d) => oblika(d) + 0.6));
   }
   const ob = (d) => d.x < 0.12 && d.y > -0.12 && d.z > -0.12 && Math.min(Math.abs(d.x), Math.abs(d.y), Math.abs(d.z)) < 0.12;
@@ -400,13 +512,14 @@ export function zgradi(THREE, ctx = {}) {
   // rahle razlike v svetlosti med ponovljenimi deli
   {
     const c = new THREE.Color();
-    for (const m of [mit, kapM, erM, kavM, belM, eritrociti, endo]) for (let i = 0; i < m.count; i++) { const k = 0.86 + 0.24 * V.hash(i * 1.37, m.count * 0.11, 7); m.setColorAt(i, c.setRGB(k, k, k)); }
+    for (const m of [mit, kapM, erM, kavM, belM, eritrociti, endo, perilipin]) for (let i = 0; i < m.count; i++) { const k = 0.86 + 0.24 * V.hash(i * 1.37, m.count * 0.11, 7); m.setColorAt(i, c.setRGB(k, k, k)); }
   }
   V.poliraj(group, deli, {
     mitohondrij: { tex: "gube", rf: 3, k: 0.8 },
     "drobne-kapljice": { tex: "fino", rf: 2, k: 0.3, rough: 0.14, cc: 1, ccr: 0.04 },
     "gladki-er": { tex: "fino", rf: 4, k: 0.6 },
-    kaveole: { tex: null },
+    kaveole: { tex: null }, "ovoj-kapljice": { tex: null },
+    "sosednje-celice": { tex: "zrna", rf: 3, k: 0.6 },
     membrana: { tex: "zrna", rf: 4, k: 0.6 },
     eritrociti: { tex: "fino", rf: 1.4, k: 0.6, rough: 0.34 },
     kapilara: { tex: "zrna", rf: 1.5, k: 0.8 },
