@@ -181,7 +181,7 @@ export function offlineApi(sid, url, opts = {}) {
       write(QUEUE(sid), queue);
     }
     if (res.kind === "correct") return { ...out, correct: true, solution: lastTask.solution };
-    return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(lastTask.attempts >= 3 ? { solution: lastTask.solution, final: true } : {}) };
+    return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(lastTask.attempts >= 3 ? { solution: lastTask.solution, final: true, ...(lastTask.answer?.type === "choice" && { correctIndex: lastTask.answer.index }) } : {}) };
   }
   return undefined;
 }

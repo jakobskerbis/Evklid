@@ -28,7 +28,7 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 760px), (prefers-reduced-motion: reduce) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (prefers-reduced-motion: reduce) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) { .topbar { transition: none; } }
 .pts { font-size: 0.8rem; font-weight: 800; color: #8a5a00; background: color-mix(in srgb, var(--gold) 22%, transparent); padding: 3px 10px; border-radius: 999px; }
 .dark .pts { color: #ffd27a; }
-.contest-actions .text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; }
+.contest-actions .text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; text-align: start; }
 .contest-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
 
 /* pregled po tekmovanju */

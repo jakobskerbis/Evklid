@@ -22,7 +22,7 @@ const ODGOVOR = "(-3+sqrt(29))/10";
 
 function setup(odziv) {
   const ss = new Map();
-  const fb = { innerHTML: "", querySelector: () => null, scrollIntoView() {}, replaceChildren(el) { this.innerHTML = el.besedilo; } };
+  const fb = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [], scrollIntoView() {}, replaceChildren(el) { this.innerHTML = el.besedilo; } };
   const klici = { api: 0, nextPractice: 0 };
   const sendBtns = [{ disabled: false }];
   const stubs = {
@@ -37,7 +37,7 @@ function setup(odziv) {
     escapeHtml: (s) => String(s),
     icon: () => "",
     checkBar: () => () => {},
-    casovno: (p) => p,
+    CAKAJ_MS: 30000,
     napakaZnova: (besedilo) => ({ besedilo }),
     brezPodvojenegaNamiga() {},
     pokaziNapako() {},

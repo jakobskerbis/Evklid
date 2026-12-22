@@ -503,9 +503,9 @@ function setUpdating(on) {
   serverUpdating = on;
   setTimeout(() => syncOfflineBanner(), 0);
 }
-async function fetchThroughRestart(url, init) {
+async function fetchThroughRestart(url, init, rok = 0) {
   try {
-    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)), rok: /\/messages$/.test(url) && init.body.length < 2e5 ? 60000 : 0 }); // slika na počasni povezavi potuje dlje
+    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)), rok: rok || (/\/messages$/.test(url) && init.body.length < 2e5 ? 60000 : 0) }); // slika na počasni povezavi potuje dlje
   } finally {
     setUpdating(false);
   }
@@ -592,12 +592,12 @@ const apiCall = async (url, opts = {}) => {
     if (local !== undefined) return local;
     throw napaka();
   }
-  const { ozadje, ohrani, ...init } = opts;
+  const { ozadje, ohrani, rok, ...init } = opts; // rok: najdaljše čakanje na odgovor strežnika (naloga-ux.js CAKAJ_MS)
   const res = await fetchThroughRestart(url, {
     ...init,
     headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
     body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
-  });
+  }, rok);
   if (!res || (res.status === 503 && res.headers.get("X-Offline")) || serverDown(res)) {
     // Gostitelj odgovori, naš strežnik pa ne (npr. med objavo nove različice): ne pišemo »Ni povezave z internetom«.
     // offline: sporočilo je že prevedeno in pove, ali manjka povezava ali odgovor strežnika (npr. 502 med objavo).
