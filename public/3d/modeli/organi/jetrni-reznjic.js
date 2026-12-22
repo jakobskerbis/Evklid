@@ -393,10 +393,14 @@ export function zgradi(THREE, ctx = {}) {
   const zvezda = zdruzi([kroglica(0, 0, 0, 5, 3.6, 3.4, hi ? 8 : 6), ...[[1, 0.2, 0.3], [-1, 0.1, 0.25], [0.7, -0.5, 0.5], [-0.6, 0.6, 0.35], [0.2, 0.9, 0.2], [-0.1, -0.9, 0.3]].map(([x, y, z]) => cev([[0, 0, 0], [x * 5, y * 5, z * 4], [x * 9, y * 8, z * 3]], (t) => 1.9 * (1 - 0.8 * t), hi ? 3 : 2, hi ? 4 : 3))]);
   const kupf = [];
   seme = 71;
-  for (let i = 0; i < (hi ? 24 : 14); i++) {
+  // celice ob stiku ploščic lahko segajo čez sredino sinusoida; tam makrofaga ni
+  const vCelici = (x, y, z) => celice.some((c) => { const u = x - c.x, w = z - c.z, k = Math.cos(c.a), n = Math.sin(c.a); return Math.abs(y - c.y) < HC / 2 && Math.abs(u * k + w * n) < c.l / 2 && Math.abs(w * k - u * n) < c.t / 2; });
+  for (let i = 0; i < 200 && kupf.length < (hi ? 24 : 14); i++) {
     const p = sinPoti[Math.floor(rnd() * sinPoti.length)], j = 2 + Math.floor(rnd() * (p.length - 12)), q = p[j], s = p[j + 1].clone().sub(q).normalize(), st = rnd() < 0.5 ? 1 : -1;
     const a = Math.atan2(q.z, q.x), y = (vIzrezu(a, q.length()) ? YK : Y1) - 7 - rnd() * 14;
-    o.position.set(q.x - s.z * 2.5 * st, y, q.z + s.x * 2.5 * st); o.rotation.set(0, -Math.atan2(s.z, s.x), 0); o.scale.setScalar(0.85 + 0.25 * rnd()); o.updateMatrix(); kupf.push(o.matrix.clone());
+    o.position.set(q.x - s.z * 2.5 * st, y, q.z + s.x * 2.5 * st);
+    if (vCelici(o.position.x, y, o.position.z)) continue;
+    o.rotation.set(0, -Math.atan2(s.z, s.x), 0); o.scale.setScalar(0.85 + 0.25 * rnd()); o.updateMatrix(); kupf.push(o.matrix.clone());
   }
   const kupM = new THREE.InstancedMesh(zvezda, M.kupf, kupf.length);
   kupf.forEach((m, i) => kupM.setMatrixAt(i, m));

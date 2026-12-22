@@ -41,6 +41,16 @@ test("3D jetrni režnjič: jetrne celice ne segajo v centralno veno, krvničke i
     }
   }
   assert.ok(naj > RCV - 1, `celica sega do ${naj.toFixed(1)} µm od osi vene (stena pri ${RCV})`);
+  // nobena Kupfferjeva celica nima središča v jetrni celici (te so v sinusoidu)
+  const kup = r.deli.find((d) => d.id === "kupffer").meshes[0], celice = r.deli.find((d) => d.id === "hepatociti").meshes.filter((x) => x.isInstancedMesh);
+  assert.equal(kup.count, 14);
+  for (let i = 0; i < kup.count; i++) {
+    kup.getMatrixAt(i, M); const sred = new THREE.Vector3().setFromMatrixPosition(M);
+    for (const m of celice) {
+      m.geometry.computeBoundingBox();
+      for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, M); assert.ok(!m.geometry.boundingBox.containsPoint(v.copy(sred).applyMatrix4(M.invert())), `Kupfferjeva celica ${i} je v jetrni celici`); }
+    }
+  }
   for (const [im, poti] of [[kri, krvPoti], [bil, bilPoti]]) {
     // položaj na poti = delež najbližje točke
     const delez = () => poti.map((x, i) => { im.getMatrixAt(i, M); v.setFromMatrixPosition(M); let b = 0, d = Infinity; x.p.forEach((q, k) => { const y = Math.hypot(q.x - v.x, q.z - v.z); if (y < d) { d = y; b = k; } }); return b / x.p.length; });
