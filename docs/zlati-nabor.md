@@ -105,5 +105,8 @@ node scripts/meritve/zlati-nabor-ocena.mjs --primerjaj data/meri-zlati-nabor-1-3
 
 Primerja samo skupne primere. Za vsako merilo izpiše število ocen NE prej in potem, poslabšane in izboljšane primere
 ter povprečje pedagogike. Konča z »IZID: ni slabše v nobenem merilu« (izhod 0) ali s seznamom slabših meril (izhod 2).
+
 Ocena »brez večine« šteje kot neuspeh. Če se zagona razlikujeta v načinu, delu nabora ali ocenjevalcu ali če je kak
 primer ocenjen samo prej, je izid »primerjava ni popolna« (izhod 3).
+
+**Primerjava modela za preverjanje.** `--model-mid claude-sonnet-5-6` požene sprotni pregled in sodbo koraka z drugim modelom; odgovarja še vedno isti model (Haiku), ocenjevalec (Opus) ostane isti. Izid ima polje `pregled`. Stran »prej« se požene brez argumenta, na istem commitu.
