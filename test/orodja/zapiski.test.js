@@ -11,6 +11,8 @@ import {
   CARDS_SYSTEM, READ_PROMPT, REVIEW_SYSTEM, reviewReserveUsd,
 } from "../../server/orodja/zapiski.js";
 import { isEncrypted } from "../../server/varnost/crypto-polje.js";
+import { generateTask, generatorIds } from "../../server/practice/index.js";
+import { odtisVprasanja } from "../../server/practice/odtis.js";
 
 process.env.EVKLID_DATA_KEY ||= crypto.randomBytes(32).toString("base64");
 
@@ -369,12 +371,15 @@ test("teme in kviz brez AI: Ohmov zakon v 9. razredu; brez ujemanja ni tem", () 
 
 test("i18n zapiskov: vsi jeziki imajo iste ključe in spremenljivke; prvo odprtje jih ne naloži", async () => {
   const SL = (await import("../../public/zapiski/sl.js")).default;
-  const { UI_LANGUAGES } = await import("../../public/i18n/languages.js");
+  const { UI_LANGUAGES, LIVE_UI_LANGUAGES } = await import("../../public/i18n/languages.js");
+  // Zamrznjeni jeziki (j 2026-11-24) novih ključev ne dobijo, besedilo pade po uiChain; vse prejšnje ključe morajo imeti.
+  const poZamrznitvi = ["zap.errOldQuiz"];
   const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
   for (const code of UI_LANGUAGES.filter((c) => c !== "sl")) {
     const d = JSON.parse(fs.readFileSync(new URL(`../../public/zapiski/i18n/${code}.json`, import.meta.url), "utf8"));
-    assert.deepEqual(Object.keys(d).sort(), Object.keys(SL).sort(), code);
-    for (const k of Object.keys(SL)) {
+    const kljuci = Object.keys(SL).filter((k) => LIVE_UI_LANGUAGES.includes(code) || !poZamrznitvi.includes(k));
+    assert.deepEqual(Object.keys(d).sort(), kljuci.sort(), code);
+    for (const k of kljuci) {
       assert.ok(typeof d[k] === "string" && d[k].trim(), `${code} ${k}`);
       assert.deepEqual(vars(d[k]), vars(SL[k]), `${code} ${k}`);
     }
@@ -499,4 +504,34 @@ test("A2: rezerva pregleda iz dejanskih bajtov kartic; brez rezerve pregleda ni 
   const out = await makeCards({ pages: [{ text: OHM }], createFn, reserve: () => null });
   assert.equal(sent.length, 1, "brez rezerve ni klica pregleda");
   assert.deepEqual(out.cards.map((c) => c.checked), [false]);
+});
+
+test("AUDIT-263: kviz, odprt pred posodobitvijo: odgovor se oceni po prikazanem vprašanju ali sploh ne", async () => {
+  const tema = "NAR-OS-6/oblike-energije";
+  const [stari] = generatorIds(tema);
+  await withApp({}, async ({ req, s }) => {
+    const oddaj = (task, choice) => req("POST", `/api/students/${s.id}/zapiski/kviz`, { task, choice });
+    // Vprašanje iz prejšnje različice (generator, ki je bil takrat edini) pri semenu, ki zdaj izžreba drugega.
+    let seme = 1;
+    while (generateTask(tema, 1, seme, "sl").generator === stari) seme++;
+    const q = generateTask(tema, 1, seme, "sl", null, stari);
+    const id = `${tema}|1|${seme}|${stari}|${odtisVprasanja(q)}`;
+    const right = await oddaj(id, q.answer.index);
+    assert.deepEqual([right.status, right.body.ok, right.body.correct], [200, true, q.answer.index]);
+    assert.equal((await oddaj(id, (q.answer.index + 1) % q.answer.options.length)).body.ok, false);
+    // Id brez generatorja (kviz, odprt pred to spremembo), spremenjeno vprašanje in odstranjen generator: brez sodbe.
+    for (const star of [`${tema}|1|${seme}`, `${tema}|1|${seme}|${stari}|0000000000000000`, `${tema}|1|${seme}|ni-vec|${odtisVprasanja(q)}`]) {
+      const r = await oddaj(star, 0);
+      assert.equal(r.status, 409, star);
+      assert.equal(r.body.code, "zapiski_kviz_star");
+      assert.equal(r.body.ok, undefined);
+      assert.equal(r.body.correct, undefined);
+    }
+    // Svež kviz: vsako vprašanje se da oddati, odtis ne izda pravilnega odgovora.
+    for (const x of quizFor([tema])) {
+      const r = await oddaj(x.id, 0);
+      assert.equal(r.status, 200);
+      assert.equal(x.id.split("|")[4], odtisVprasanja({ text: x.text, answer: { options: x.options } }));
+    }
+  });
 });

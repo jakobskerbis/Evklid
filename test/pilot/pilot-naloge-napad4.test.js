@@ -1,5 +1,6 @@
 // Pregled A4 PR #474 (pregledovalec A, krog 4): novi napadi, zdaj zaprti (krog 6), in XP pilota zunaj garancije,
 // niza dni in meritev vračanja (pregled B4).
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
