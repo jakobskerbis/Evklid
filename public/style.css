@@ -764,7 +764,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .unit-actions:empty { display: none; }
 
 /* ---------- tema in naloge ---------- */
-.back { margin: -6px 0 10px -6px; }
+.back { margin: -6px 0 10px -6px; text-align: start; }
 .topic-head .goals { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
 .topic-head .goals svg.i { color: var(--accent); margin-top: 3px; }
 .topic-head .ahead-hint { margin: 12px 0 0; }
@@ -814,8 +814,8 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .choices .choice:is(.bad, .right) { opacity: 1; }
 .choices .choice.bad { border-color: var(--danger); background: var(--danger-bg); }
 .choices .choice.right { border-color: var(--ok); background: var(--ok-bg); }
-.choices .choice.bad::after { content: " ✕"; color: var(--danger); }
-.choices .choice.right::after { content: " ✓"; color: var(--ok); }
+.choices .choice.bad::after { content: "\00a0✕"; color: var(--danger); }
+.choices .choice.right::after { content: "\00a0✓"; color: var(--ok); }
 .nalozi-napaka { scroll-margin-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
 .nalozi-napaka .actions { margin: 0; }
 .choice:active { transform: translateY(calc(var(--press) * 0.66)); box-shadow: 0 calc(var(--press) / 3) 0 var(--border); }

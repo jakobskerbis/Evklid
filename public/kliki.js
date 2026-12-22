@@ -92,7 +92,7 @@ export function vadnica({ api, ucenec, tema, gen, smem }) {
     prefetch(topicId) {
       const sid = ucenec();
       if (!sid || !topicId || !smem()) return;
-      const e = { sid, topic: topicId, gen: gen(), t: Date.now(), p: api(`/api/students/${sid}/practice/next`, { method: "POST", body: { topic_id: topicId, vnaprej: true }, ohrani: true, ozadje: true }) };
+      const e = { sid, topic: topicId, gen: gen(), t: Date.now(), p: api(`/api/students/${sid}/practice/next`, { method: "POST", body: { topic_id: topicId, vnaprej: true }, ohrani: true, ozadje: true, rok: 30_000 }) };
       e.p.catch(() => naprej === e && (naprej = null));
       naprej = e;
     },

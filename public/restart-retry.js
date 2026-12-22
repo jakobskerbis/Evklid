@@ -4,13 +4,18 @@
 // brez povezave (vrne null) in gre takoj na vaje brez povezave. Enako dela mobile/src/lib/api.ts.
 export const BUSY_WAIT = [2000, 3000, 5000, 8000, 10000, 12000, 15000, 15000]; // skupaj ~70 s
 
-export async function fetchThroughRestart(url, init, { busy, fetchFn = fetch, wait = (ms) => new Promise((r) => setTimeout(r, ms)), delays = BUSY_WAIT } = {}) {
+export async function fetchThroughRestart(url, init, { busy, fetchFn = fetch, wait = (ms) => new Promise((r) => setTimeout(r, ms)), delays = BUSY_WAIT, rok = 0 } = {}) {
   for (let i = 0; ; i++) {
     let res;
+    // rok (ms): strežnik sprejme zahtevo, a ne odgovori (UX-132). Velja do glave odgovora, ne za izpis, ki sledi.
+    const stop = rok ? new AbortController() : null;
+    const ura = stop && setTimeout(() => stop.abort(), rok);
     try {
-      res = await fetchFn(url, init);
+      res = await fetchFn(url, stop ? { ...init, signal: stop.signal } : init);
     } catch {
       return null;
+    } finally {
+      clearTimeout(ura);
     }
     if (!busy(res) || i >= delays.length) return res;
     await wait(delays[i]);

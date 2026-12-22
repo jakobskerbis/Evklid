@@ -2,17 +2,13 @@
 // vadnica.js, ki je tik pod mejo velikosti datoteke. Naloži se z vadnico (zasloni-vnaprej.js), ne s prvim odprtjem.
 import { icon } from "./icons.js";
 import { t } from "./i18n-osnova.js";
-import { lessonFromTopic } from "./uci-se.js";
+import { lessonFromTopic, izNaloge, uciTab } from "./uci-se.js";
 import { isFloating } from "./okna.js";
 
-// Strežnik lahko obvisi brez odgovora (UX-132): po tem času učenec dobi napako in gumb, prej je »Preverjam …« ostal
-// brez konca. Klica ne prekinemo; pozen odgovor na »Preveri« strežnik ob ponovnem dotiku vrne kot shranjen izid.
+// Strežnik lahko sprejme zahtevo in ne odgovori (UX-132): po tem času jo prekinemo (api({ rok }), restart-retry.js) in
+// učenec dobi napako in gumb; prej je »Preverjam …« ostal brez konca. Čakanje med objavo nove različice (~70 s ponovnih
+// poskusov s pasico »Evklid se posodablja«) roka ne porabi, zato odgovor ne gre na strežnik dvakrat.
 export const CAKAJ_MS = 30000;
-export function casovno(p, ms = CAKAJ_MS) {
-  let ura;
-  const iztek = new Promise((_, ne) => (ura = setTimeout(() => ne(Object.assign(new Error(t("off.serverBusy")), { iztek: true })), ms)));
-  return Promise.race([p, iztek]).finally(() => clearTimeout(ura));
-}
 
 /** Gumb med čakanjem: takoj onemogočen (dvojni dotik), napis »Nalagam …« šele po 300 ms. Vrne funkcijo, ki ga sprosti. */
 export function zasedi(btn) {
@@ -36,8 +32,16 @@ export function napakaZnova(besedilo, znova) {
   el.setAttribute("role", "alert");
   el.innerHTML = `<div class="fb bad">${icon("circle-x")}<span>${besedilo}</span></div><div class="actions"><button type="button" class="primary">${t("task.retry")}</button></div>`;
   el.querySelector("button").addEventListener("click", () => {
+    const mesto = el.parentElement;
     el.remove();
     znova();
+    // Gumb je izginil: tipkovnica in bralnik zaslona nadaljujeta pri nalogi, ne na začetku strani.
+    if (!document.activeElement || document.activeElement === document.body) {
+      const cilj = mesto?.closest("#practice") || mesto;
+      if (!cilj?.isConnected) return;
+      if (!cilj.hasAttribute("tabindex")) cilj.setAttribute("tabindex", "-1");
+      cilj.focus({ preventScroll: true });
+    }
   });
   return el;
 }
@@ -66,19 +70,28 @@ function naStran({ showView, openTopic, id }) {
   };
 }
 
+// Lekcija v Učbeniku: vrnitev jo pokaže na istem mestu, z njenim gumbom ← na nalogo vred (leaveUci ga sicer pozabi).
+function vLekcijo() {
+  const ime = document.querySelector("#view-textbook .tb-title")?.textContent.trim();
+  if (uciTab() !== "textbook" || !ime) return null;
+  const naloga = izNaloge();
+  const vrh = window.scrollY;
+  return { view: "uci", ime, mesto: () => (lessonFromTopic(naloga), window.scrollTo(0, vrh)) };
+}
+
 /**
  * Odpre pogovor o nalogi ali temi in pošlje vprašanje; ←, Nazaj in gumb »Nazaj na: …« vrnejo na isto mesto (UX-121,
  * state.chatReturn, app.js chatReturnBack). odpri() ustvari pogovor in vrne { conv, text }.
  */
 export async function klepetIzNaloge(deps, odpri) {
-  const { state, naTemi, showView, loadConversations, openConversation, send } = deps;
-  const s = naTemi ? naStran(deps) : null; // mesto, preden se pogled zamenja
+  const { state, naTemi, naLekciji, showView, loadConversations, openConversation, send } = deps;
+  const s = naTemi ? naStran(deps) : naLekciji ? vLekcijo() : null; // mesto, preden se pogled zamenja
   const { conv, text } = await odpri();
   await loadConversations();
   showView("chat");
   if ((await openConversation(conv)) === false) return; // AUDIT-236: učenec je medtem odprl drug pogovor
   // Klepet v premičnem oknu: naloga ostane v glavnem pogledu, vrnitve ni treba.
-  state.chatReturn = s && !isFloating("chat") ? { view: "topic", open: s.mesto, conv, oznaka: s.ime } : null;
+  state.chatReturn = s && !isFloating("chat") ? { view: s.view || "topic", open: s.mesto, conv, oznaka: s.ime } : null;
   send(text);
 }
 
@@ -111,7 +124,8 @@ export function pocistiIzid(fb) {
 export function oznaciIzbiro(card, i, { correct, correctIndex } = {}) {
   card.querySelectorAll(".choices .choice").forEach((b) => {
     const izbrana = b.dataset.i === String(i);
-    const prava = correct ? izbrana : correctIndex != null && b.dataset.i === String(correctIndex);
+    // correctIndex ima prednost: že preverjena naloga vrne izid prejšnje izbire, ne te, ki je zdaj označena.
+    const prava = correctIndex != null ? b.dataset.i === String(correctIndex) : !!correct && izbrana;
     b.classList.toggle("bad", izbrana && !prava);
     b.classList.toggle("right", prava);
     b.setAttribute("aria-pressed", String(izbrana));

@@ -396,7 +396,7 @@ function enterMode() {
 function goKey(cls = "w2") {
   const m = enterMode();
   const text = val(S.cfg.enterText, S.field);
-  if (text) return key(text, { a: "go" }, { cls: `go txt ${cls}` });
+  if (text) return key(text, { a: "go" }, { cls: `go txt ${text.length > 7 ? "dolg " : ""}${cls}` });
   if (m === "calc") return key("=", { a: "go" }, { cls: `go ${cls}`, aria: t("sc.equals") });
   if (m === "check") return key(t("task.check"), { a: "go" }, { cls: `go txt ${cls}` });
   if (m === "next") return key(t("tk.next"), { a: "go" }, { cls: `go txt ${cls}` });
