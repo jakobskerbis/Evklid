@@ -168,3 +168,4 @@ import Evklid.Generatorji.Obrazci14
 import Evklid.Generatorji.KemRazmerja
 import Evklid.Generatorji.KemFormule
 import Evklid.Generatorji.KemZakoni
+import Evklid.Generatorji.KemDruge
