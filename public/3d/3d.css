@@ -590,10 +590,10 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-deli-vsi { display: none; font-weight: 600; }
 /* stikala organa v plošči pod odrom (telefon): brez lebdenja */
 .k3-organ :is(.k3-plosca, .k3-spodaj) > .k3-nadzor { position: static; align-self: flex-start; }
-/* organ v lekciji: na ozkem odru bi pas s stikali prekril okrogle gumbe, zato so ti vrstico nižje */
+/* organ v lekciji: na ozkem odru bi pas s stikali prekril okrogle gumbe, zato so ti pod njim ob desnem robu, kjer ne prekrijejo organa */
 .k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj { container: k3oder / inline-size; }
 @container k3oder (max-width: 600px) {
-  .k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj:has(> .k3-nadzor) .k3-orodja { top: 72px; }
+  .k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj:has(> .k3-nadzor) .k3-orodja { top: 72px; flex-direction: column; }
 }
 .k3 .k3-podrobnosti-gumb { width: 100%; min-height: 52px; justify-content: center; gap: 10px; font-size: 1rem; font-weight: 600; background: var(--k3-povrsina); }
 .k3-nalaganje {
