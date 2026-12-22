@@ -34,9 +34,9 @@
   },
   "svetlina": {
    "barva": "#d9a898",
-   "lak": 0.2,
-   "lakHrap": 0.7,
-   "robBarva": "#ffc9b8",
+   "lak": 0.4,
+   "lakHrap": 0.6,
+   "robBarva": "#ffb0a0",
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
@@ -44,10 +44,9 @@
   },
   "rez": {
    "barva": "#a5382f",
-   "lak": 0.34,
-   "lakHrap": 0.7,
+   "lak": 0.42,
+   "lakHrap": 0.34,
    "robBarva": "#ff9a88",
-   "brezReza": true,
    "sijaj": 0.04,
    "rob": 0.0,
    "aoPbr": 0.0,
@@ -104,23 +103,78 @@
    "rob": 0.04,
    "aoPbr": 0.45,
    "aoTekstura": 0.85
-  }
- },
- "prerez": {
-  "ravnine": [
-   {
-    "n": [
-     0.033000724538827964,
-     -0.44780983177233824,
-     -0.8935196174376602
-    ],
-    "d": 0.00862259522762739
-   }
-  ],
-  "temnenje": {
-   "razdalja": 0.035,
-   "moc": 0.32,
-   "odprtost": true
+  },
+  "epikard-p": {
+   "barva": "#8d2c26",
+   "lak": 0.32,
+   "lakHrap": 0.66,
+   "robBarva": "#ff7a66",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
+  },
+  "zila-p": {
+   "barva": "#e3c0b0",
+   "lak": 0.26,
+   "lakHrap": 0.75,
+   "robBarva": "#ffd9c8",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
+  },
+  "svetlina-p": {
+   "barva": "#d9a898",
+   "lak": 0.4,
+   "lakHrap": 0.6,
+   "robBarva": "#ffb0a0",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
+  },
+  "zaklopka-p": {
+   "barva": "#f1e3cd",
+   "lak": 0.35,
+   "lakHrap": 0.6,
+   "dvostransko": true,
+   "presevnost": 0.4,
+   "robBarva": "#fff2dc",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
+  },
+  "tetiva-p": {
+   "barva": "#f5e9d6",
+   "lak": 0.3,
+   "lakHrap": 0.6,
+   "robBarva": "#ffffff",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
+  },
+  "arterija-p": {
+   "barva": "#b51613",
+   "lak": 0.3,
+   "lakHrap": 0.5,
+   "robBarva": "#ff8070",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
+  },
+  "vena-p": {
+   "barva": "#373c80",
+   "lak": 0.3,
+   "lakHrap": 0.5,
+   "robBarva": "#8a94ff",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85
   }
  },
  "pogledi": {
@@ -151,32 +205,31 @@
   },
   "prerez": {
    "pogled": [
-    -0.033,
-    0.4478,
-    0.8935
+    0.12,
+    0.2,
+    1
    ],
    "tocke": [
     "levi-prekat",
     "desni-prekat",
-    "levi-preddvor",
     "desni-preddvor",
-    "av-zaklopki"
+    "av-zaklopki",
+    "pljucna-zaklopka",
+    "aorta"
    ],
    "skrijDele": [
-    "prevodni-sistem",
-    "brahiocefalicni-veni",
-    "brahiocefalicno-deblo",
-    "leva-skupna-karotida",
-    "leva-podkljucnicna-arterija"
+    "prevodni-sistem"
    ],
-   "skrijMreze": [
-    "pljucno-deblo",
-    "v-azygos"
+   "skrijTkiva": [
+    "epikard-p",
+    "zila-p",
+    "svetlina-p",
+    "zaklopka-p",
+    "tetiva-p",
+    "arterija-p",
+    "vena-p"
    ],
    "tkiva": {
-    "endokard": {
-     "svetlost": 1.08
-    },
     "zaklopka": {
      "svetlost": 1.05
     }
@@ -184,10 +237,11 @@
    "okvir": {
     "sredisce": [
      -0.004,
-     0.008,
+     0.029,
      0.0
     ],
-    "polmer": 0.76
+    "polmer": 1.07,
+    "polmerTelefon": 0.93
    }
   }
  },
@@ -204,6 +258,7 @@
    "vozlisca": [
     "desni-preddvor (endokard)",
     "desni-preddvor (epikard)",
+    "desni-preddvor (epikard-p)",
     "desni-preddvor (rez)"
    ]
   },
@@ -271,7 +326,9 @@
    "opisStudij": "Auricula dextra: trikotna izboklina s pectinati; v njej se pri atrijski fibrilaciji redkeje tvorijo strdki kot v levem ušesu.",
    "vozlisca": [
     "desno-srcno-uho (endokard)",
-    "desno-srcno-uho (epikard)"
+    "desno-srcno-uho (epikard)",
+    "desno-srcno-uho (epikard-p)",
+    "desno-srcno-uho (rez)"
    ]
   },
   {
@@ -287,6 +344,7 @@
    "vozlisca": [
     "desni-prekat (endokard)",
     "desni-prekat (epikard)",
+    "desni-prekat (epikard-p)",
     "desni-prekat (rez)"
    ]
   },
@@ -301,7 +359,9 @@
    "opisStudij": "Infundibulum: gladkostenski iztočni trakt pod pljučno zaklopko; crista supraventricularis ga loči od dotočnega dela in trikuspidalnega ustja.",
    "vozlisca": [
     "conus-arteriosus (endokard)",
-    "conus-arteriosus (epikard)"
+    "conus-arteriosus (epikard)",
+    "conus-arteriosus (epikard-p)",
+    "conus-arteriosus (rez)"
    ]
   },
   {
@@ -315,8 +375,7 @@
    "opisStudij": "Najbolj zadaj ležeča votlina srca; štiri pljučne vene, gladka stena, mišice le v ušesu. Za njim požiralnik (transezofagealni ultrazvok).",
    "vozlisca": [
     "levi-preddvor (endokard)",
-    "levi-preddvor (epikard)",
-    "levi-preddvor (rez)"
+    "levi-preddvor (epikard)"
    ]
   },
   {
@@ -332,6 +391,7 @@
    "vozlisca": [
     "levo-srcno-uho (endokard)",
     "levo-srcno-uho (epikard)",
+    "levo-srcno-uho (epikard-p)",
     "levo-srcno-uho (rez)"
    ]
   },
@@ -348,6 +408,7 @@
    "vozlisca": [
     "levi-prekat (endokard)",
     "levi-prekat (epikard)",
+    "levi-prekat (epikard-p)",
     "levi-prekat (rez)"
    ]
   },
@@ -361,7 +422,6 @@
    "opisOs": "Največja žila. Nese kri s kisikom iz srca v telo.",
    "opisStudij": "Ascendentna (z venčnima arterijama v sinusih), lok s tremi vejami, descendentna torakalna; premer korena ~3 cm, stena elastičnega tipa.",
    "vozlisca": [
-    "aorta (rez)",
     "aorta (svetlina)",
     "aorta (zila)"
    ]
@@ -424,7 +484,9 @@
    "vozlisca": [
     "pljucno-deblo (rez)",
     "pljucno-deblo (svetlina)",
-    "pljucno-deblo (zila)"
+    "pljucno-deblo (svetlina-p)",
+    "pljucno-deblo (zila)",
+    "pljucno-deblo (zila-p)"
    ]
   },
   {
@@ -437,7 +499,6 @@
    "opisOs": "Žila, ki nese kri v desno pljučno krilo.",
    "opisStudij": "A. pulmonalis dextra je daljša od leve; poteka za ascendentno aorto in zgornjo votlo veno, v hilusu se deli v veje za režnje.",
    "vozlisca": [
-    "pljucne-arterije (rez)",
     "pljucne-arterije (svetlina)",
     "pljucne-arterije (zila)"
    ]
@@ -452,7 +513,6 @@
    "opisOs": "Veliki veni, ki pripeljeta kri iz telesa nazaj v srce.",
    "opisStudij": "V. cava superior (iz brahiocefaličnih ven, sprejme v. azygos) in v. cava inferior (skozi prepono). Ustje zgornje je brez zaklopke, ob ustju spodnje je nefunkcionalna valvula venae cavae inferioris (Eustahijeva).",
    "vozlisca": [
-    "votli-veni (rez)",
     "votli-veni (svetlina)",
     "votli-veni (zila)"
    ]
@@ -468,7 +528,6 @@
    "opisOs": "Vena ob hrbtenici, ki se izlije v zgornjo votlo veno.",
    "opisStudij": "Zbira interkostalne vene desno; lok nad desnim glavnim bronhom v zgornjo votlo veno. Obvod med zgornjo in spodnjo votlo veno.",
    "vozlisca": [
-    "v-azygos (rez)",
     "v-azygos (svetlina)",
     "v-azygos (zila)"
    ]
@@ -498,7 +557,6 @@
    "opisOs": "Štiri vene, ki pripeljejo kri s kisikom iz pljuč v srce.",
    "opisStudij": "Dve desni (za desnim preddvorom in zgornjo votlo veno) in dve levi; ustja brez zaklopk. Okoli ustij izolacija pri ablaciji atrijske fibrilacije.",
    "vozlisca": [
-    "pljucne-vene (rez)",
     "pljucne-vene (svetlina)",
     "pljucne-vene (zila)"
    ]
@@ -537,7 +595,8 @@
    "opisOs": "Žila po sprednji strani srca proti konici.",
    "opisStudij": "Ramus interventricularis anterior (LAD): diagonalne veje na sprednjo steno, septalne v sprednji 2/3 pretina; najpogosteje zaprta pri infarktu.",
    "vozlisca": [
-    "sprednja-medprekatna-arterija (arterija)"
+    "sprednja-medprekatna-arterija (arterija)",
+    "sprednja-medprekatna-arterija (arterija-p)"
    ]
   },
   {
@@ -550,7 +609,8 @@
    "opisOs": "Žila, ki obkroži levi rob srca.",
    "opisStudij": "Ramus circumflexus v levem venčnem žlebu; obtuzne obrobne veje na stransko steno, pri ~40 % arterija sinusnega vozla.",
    "vozlisca": [
-    "cirkumfleksna-arterija (arterija)"
+    "cirkumfleksna-arterija (arterija)",
+    "cirkumfleksna-arterija (arterija-p)"
    ]
   },
   {
@@ -563,7 +623,8 @@
    "opisOs": "Žila po desni strani srca.",
    "opisStudij": "A. coronaria dextra: veja za conus, arterija sinusnega (~60 %) in AV-vozla (~80–90 %), desna obrobna veja, pri desni dominanci zadnja medprekatna.",
    "vozlisca": [
-    "desna-vencna-arterija (arterija)"
+    "desna-vencna-arterija (arterija)",
+    "desna-vencna-arterija (arterija-p)"
    ]
   },
   {
@@ -576,7 +637,8 @@
    "opisOs": "Žila po spodnji strani srca proti konici.",
    "opisStudij": "Ramus interventricularis posterior: zadnja 1/3 pretina in spodnja stena; izvor določa dominanco obtoka.",
    "vozlisca": [
-    "zadnja-medprekatna-arterija (arterija)"
+    "zadnja-medprekatna-arterija (arterija)",
+    "zadnja-medprekatna-arterija (arterija-p)"
    ]
   },
   {
@@ -589,7 +651,8 @@
    "opisOs": "Žili ob robovih srca.",
    "opisStudij": "Ramus marginalis dexter ob margo acutus desnega prekata, ramus marginalis sinister (obtuzna) iz cirkumfleksne ob margo obtusus.",
    "vozlisca": [
-    "obrobni-veji (arterija)"
+    "obrobni-veji (arterija)",
+    "obrobni-veji (arterija-p)"
    ]
   },
   {
@@ -616,7 +679,8 @@
    "opisOs": "Velika vena na zadnji strani srca, kamor se zberejo druge srčne vene.",
    "opisStudij": "Sinus coronarius ~2–3 cm v zadnjem venčnem žlebu; ustje med spodnjo votlo veno in trikuspidalno zaklopko (Tebezijeva zaklopka), dostop za resinhronizacijske elektrode.",
    "vozlisca": [
-    "vencni-sinus (vena)"
+    "vencni-sinus (vena)",
+    "vencni-sinus (vena-p)"
    ]
   },
   {
@@ -629,7 +693,8 @@
    "opisOs": "Vena ob žili na sprednji strani srca.",
    "opisStudij": "V. cordis magna spremlja LAD, nato cirkumfleksno arterijo; prehod v sinus označuje Vieussensova zaklopka in ustje v. obliqua.",
    "vozlisca": [
-    "velika-srcna-vena (vena)"
+    "velika-srcna-vena (vena)",
+    "velika-srcna-vena (vena-p)"
    ]
   },
   {
@@ -642,7 +707,8 @@
    "opisOs": "Vena na spodnji strani srca.",
    "opisStudij": "V. cordis media v sulcus interventricularis posterior, izliva se blizu ustja venčnega sinusa.",
    "vozlisca": [
-    "srednja-srcna-vena (vena)"
+    "srednja-srcna-vena (vena)",
+    "srednja-srcna-vena (vena-p)"
    ]
   },
   {
@@ -655,7 +721,8 @@
    "opisOs": "Majhna vena na desni strani srca.",
    "opisStudij": "V. cordis parva spremlja desno obrobno vejo in desno venčno arterijo; ni stalna.",
    "vozlisca": [
-    "mala-srcna-vena (vena)"
+    "mala-srcna-vena (vena)",
+    "mala-srcna-vena (vena-p)"
    ]
   },
   {
@@ -731,7 +798,9 @@
    "opisStudij": "Trikuspidalna (sprednji, zadnji, septalni listič) in mitralna (sprednji aortni in zadnji); chordae tendineae preprečijo prolaps (pri mitralni z obeh papilarnih mišic na oba lističa, pri trikuspidalni s treh mišic).",
    "vozlisca": [
     "av-zaklopki (tetiva)",
-    "av-zaklopki (zaklopka)"
+    "av-zaklopki (tetiva-p)",
+    "av-zaklopki (zaklopka)",
+    "av-zaklopki (zaklopka-p)"
    ]
   },
   {
@@ -763,7 +832,8 @@
    "opisOs": "Zaklopka med desnim prekatom in pljučnim deblom. Kri ne more nazaj.",
    "opisStudij": "Trije polmesečasti žepki (sprednji, desni, levi); najbolj spredaj in zgoraj ležeča zaklopka, avskultacija v 2. levem medrebrnem prostoru.",
    "vozlisca": [
-    "pljucna-zaklopka (zaklopka)"
+    "pljucna-zaklopka (zaklopka)",
+    "pljucna-zaklopka (zaklopka-p)"
    ]
   },
   {
@@ -883,8 +953,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 246463,
-  "telefon": 77417
+  "racunalnik": 250965,
+  "telefon": 74701
  },
  "luci": [
   {

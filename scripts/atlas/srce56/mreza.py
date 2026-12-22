@@ -8,10 +8,23 @@ from polja import LO, K, N
 from orodja import *
 from cevi import *
 from zile_zaklopke import lupina
+import odpri
 
 e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
-REZ_N = e([0.033, -0.4478, -0.8935]); REZ_ODMIK = 22.0  # ravnina prereza: ohranjena stran n·x + d > 0 (mm)
-CILJ = {"racunalnik": dict(telo=168000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=0.55, gm=1.6), "telefon": dict(telo=50000, tol=0.14, strani=5, tetive=3, rmin=0.62, rez=1.1, gm=3.0)}
+CILJ = {"racunalnik": dict(telo=185000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=45000, tol=0.14, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.4)}
+
+
+def zvij_okrog_krvi(zile, B, S):
+    """Venčne žile ne smejo teči skozi votline: kjer so preblizu krvi, se odmaknejo od nje."""
+    for x in zile:
+        P, r = x["P"], x["r"]; b = vz(B, P) - r
+        if x["vrsta"] != "art" or b.min() > 0.3: continue
+        z0 = 0 if x["ime"] == "cirkumfleksna-arterija" else 4
+        for _ in range(12):
+            b = vz(B, P) - r; o = np.clip(0.4 - b, 0, 1.0); o[:z0] = 0
+            if not (o > 0.05).any(): break
+            P = P + grad(B, P, 1.0) * g1(o, 1.5)[:, None]; P[z0:-1] = g1(P, 1.0, axis=0, mode="nearest")[z0:-1]
+        x["P"], x["r"] = P, r
 
 
 def polja_telesa(m):
@@ -20,14 +33,15 @@ def polja_telesa(m):
     z = np.load(f"{m}/an.npz"); S0, zap, Oz, B = (z[k] for k in ("S0", "zap", "Oz", "B")); rng = np.random.default_rng(4)
     S1 = smin(np.minimum(S0, zap), Oz, 1.5); mb = zap.copy()
     cs = next(x for x in zz["zile"] if x["ime"] == "vencni-sinus"); p0 = cs["P"][0]; RAc = np.array([-38, 8, 2.0]); u = e(RAc - p0); ust = [p0 + u * 3.5, p0 + u * 11]
-    cev(B, ust, 3.4, 1.5); P = cs["P"]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; i0 = int(np.argmax(np.linalg.norm(P - p0, axis=1) > 9)); G = P[i0::5]; P2, r2 = krivulja(np.vstack([p0 + u * 6, p0 + u * 2.5, G]), np.r_[3.3, 3.8, cs["r"][i0::5]], 1.0); k = 9; P2[k:] = na_nivo(S1, P2[k:], -0.35 * r2[k:]); P2[k:] = g1(P2[k:], 1.5, axis=0, mode="nearest"); cs["P"], cs["r"] = P2, r2; a["cs"] = (p0, u)
+    cev(B, ust, 3.4, 1.5); P = cs["P"]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; i0 = int(np.argmax(np.linalg.norm(P - p0, axis=1) > 9)); G = np.vstack([P[i0:-3:5], P[-1:]]); P2, r2 = krivulja(np.vstack([p0 + u * 6, p0 + u * 2.5, G]), np.r_[3.3, 3.8, cs["r"][i0:-3:5], cs["r"][-1]], 1.0); k = 9; P2[k:] = na_nivo(S1, P2[k:], -0.35 * r2[k:]); P2[k:] = g1(P2[k:], 1.5, axis=0, mode="nearest"); cs["P"], cs["r"] = P2, r2; a["cs"] = (p0, u)
     for x in zz["zile"]:  # maščobne blazinice ob glavnih vejah
         r = x["r"]; k = np.flatnonzero(r > 0.8)
         if len(k) < 6: continue
         P = x["P"][k]; n = grad(S0, P, 1.5); q = g1(rng.normal(size=len(k)), 4.0) * 2.6; w = np.clip((r[k] - 0.8) * 1.6, 0, 1); cev(mb, P - n * (1.2 + 2.0 * w)[:, None], r[k] + 0.5 + 2.9 * w + q * 0.55, 4.0)
     mb = np.maximum(mb, S0 - 7.0)
     S = smin(np.minimum(S0, mb), Oz, 1.5); cev(S, [p0 + u * 0.5, p0 + u * 8], 5.2, 3.0)
-    for x in zz["zile"]: P = x["P"]; w = vz(S1, P); x["P"] = np.where((w < 1.0)[:, None], na_nivo(S, P, np.minimum(w, 0.0), 8), P)
+    for x in zz["zile"]: P = x["P"]; w = vz(S1, P); x["P"] = np.where(((w < 1.0) & (w > -3.0))[:, None], na_nivo(S, P, np.minimum(w, 0.0), 8), P)
+    zvij_okrog_krvi(zz["zile"], B, S)
     # arterijska vez
     A = np.array([24, 78.5, -12.0]); vA = na_nivo(Oz, [(23, 82, -15)], 0)[0]; o = a["osi"]; pa = o["pljucno-deblo"]; ao = o["aorta"]; d = np.linalg.norm(pa[:, None, :3] - ao[None, :, :3], axis=2); d[:, : int(len(ao) * 0.72)] = 99; d[: int(len(pa) * 0.62)] = 99; i, j = np.unravel_index(d.argmin(), d.shape); a["vez"] = (pa[i, :3], ao[j, :3]); vez = prazno(); cev(vez, [pa[i, :3], ao[j, :3]], 2.6); S = smin(S, vez, 1.5)
     U = smax(S, -B, 0.35).astype(np.float32); out = dict(U=U, S0=S0, S=S.astype(np.float32), Oz=Oz, B=B, vez=vez, uhl=z["uhl"], uhd=z["uhd"], cLV=z["cLV"], cRV=z["cRV"])
@@ -69,27 +83,40 @@ def razdeli(P, q, a):
     return del_, znotraj, zil
 
 
-def rezna(f, zz, korak, gm):
-    """Ravninska mreža reza: rob iz polja, notranje točke, Delaunay; koordinate (2D) in 3D."""
-    n = REZ_N; o0 = REZ_N * REZ_D; z = -n; x = e(np.cross((0, 1, 0), z)); y = np.cross(z, x); h = 0.25; U0 = np.arange(-86, 86, h); V0 = np.arange(-70, 130, h); X, Y = np.meshgrid(U0, V0, indexing="ij")
-    Q = (o0 + X[..., None] * x + Y[..., None] * y).reshape(-1, 3); w = vz(f["U"], Q)
-    Pz = np.concatenate([q["P"] for q in zz["zile"]]); Rz = np.concatenate([q["r"] for q in zz["zile"]]); d, j = cKDTree(Pz).query(Q, distance_upper_bound=4.5); w = np.minimum(w, np.where(np.isfinite(d), d - Rz[np.minimum(j, len(Rz) - 1)], 9)); w = w.reshape(X.shape) - 0.08
-    w[(np.abs(X) > 85) | (Y < -69) | (Y > 129)] = 9; rob = []
-    for c in find_contours(w, 0.0):
-        c = c * h + [U0[0], V0[0]]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
-        if s[-1] < 3: continue
-        k = max(8, int(s[-1] / korak)); t = np.linspace(0, s[-1], k, endpoint=False); rob.append(np.c_[np.interp(t, s, c[:, 0]), np.interp(t, s, c[:, 1])])
-    rob = np.vstack(rob); iz = lambda P: vz2(w, (P - [U0[0], V0[0]]) / h); g = np.arange(-86, 86, gm); G = np.stack(np.meshgrid(g, np.arange(-70, 130, gm), indexing="ij"), -1).reshape(-1, 2); G = G[iz(G) < -0.9]
-    P = np.vstack([rob, G]); T = Delaunay(P).simplices; c = P[T]; sr = c.mean(1); T = T[(iz(sr) < 0.02) & (iz((c[:, 0] + c[:, 1]) / 2) < 0.25) & (iz((c[:, 1] + c[:, 2]) / 2) < 0.25) & (iz((c[:, 0] + c[:, 2]) / 2) < 0.25)]
-    p, q = P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]; a2 = p[:, 0] * q[:, 1] - p[:, 1] * q[:, 0]; T = np.where((a2 > 0)[:, None], T, T[:, ::-1]); T = T[np.abs(a2) > 1e-4]; u, i = np.unique(T, return_inverse=True); P = P[u]; return o0 + P[:, :1] * x + P[:, 1:] * y, i.reshape(T.shape)
+def razrezi(V, F, phi, *atr):
+    """Razdeli mrežo po ničelni črti polja phi (vrednosti v ogliščih). Vrne V, F(+), F(−), izvorne trikotnike, atribute in robove reza."""
+    phi = np.where(np.abs(phi) < 1e-4, 1e-4, phi); p = phi[F] > 0; vs = p.sum(1); mes = (vs > 0) & (vs < 3); Fm = F[mes]; pm = p[mes]
+    sam = np.where(pm.sum(1) == 1, pm.argmax(1), (~pm).argmax(1)); ix = np.arange(len(Fm)); a, b, c = Fm[ix, sam], Fm[ix, (sam + 1) % 3], Fm[ix, (sam + 2) % 3]  # a je sam na svoji strani
+    R = np.sort(np.r_[np.c_[a, b], np.c_[a, c]], 1); u, inv = np.unique(R, axis=0, return_inverse=True); inv = inv.ravel(); t = phi[u[:, 0]] / (phi[u[:, 0]] - phi[u[:, 1]]); nov = lambda X: np.r_[X, X[u[:, 0]] * (1 - t)[:, None] + X[u[:, 1]] * t[:, None]]
+    n = len(Fm); ab, ac = len(V) + inv[:n], len(V) + inv[n:]; ena = np.c_[a, ab, ac]; dve = np.r_[np.c_[ab, b, c], np.c_[ab, c, ac]]; ap = phi[a] > 0; d2 = np.r_[ap, ap]
+    st = np.flatnonzero(mes); izvor_p = np.r_[np.flatnonzero(vs == 3), st[ap], np.r_[st, st][~d2]]; izvor_m = np.r_[np.flatnonzero(vs == 0), st[~ap], np.r_[st, st][d2]]
+    Fp = np.vstack([F[vs == 3], ena[ap], dve[~d2]]); Fn = np.vstack([F[vs == 0], ena[~ap], dve[d2]]); rob = np.where(ap[:, None], np.c_[ab, ac], np.c_[ac, ab])
+    return nov(V), Fp, Fn, izvor_p, izvor_m, [nov(x) for x in atr], rob
 
 
-def vz2(W, Q):
-    from scipy.ndimage import map_coordinates
-    return map_coordinates(W, np.asarray(Q).T, order=1, mode="nearest")
+def razpolovi(V, F, m):
+    """Označenim trikotnikom razpolovi robove (sosedi se ujemajo: razpolovljen je rob, ne trikotnik)."""
+    E = np.sort(np.stack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1), 2); kl = E[..., 0].astype(np.int64) * len(V) + E[..., 1]; izb = np.unique(kl[m])
+    if not len(izb): return V, F
+    je = np.isin(kl, izb); idx = np.where(je, len(V) + np.searchsorted(izb, np.where(je, kl, izb[0])), -1); V2 = np.vstack([V, (V[izb // len(V)] + V[izb % len(V)]) / 2]); O = []; vzorec = je @ np.array([1, 2, 4])
+    for s in range(8):
+        k = vzorec == s; (a, b, c), (x, y, z) = F[k].T, idx[k].T
+        L = {0: [(a, b, c)], 1: [(a, x, c), (x, b, c)], 2: [(a, b, y), (a, y, c)], 4: [(a, b, z), (z, b, c)], 3: [(x, b, y), (a, x, y), (a, y, c)], 6: [(y, c, z), (a, b, y), (a, y, z)], 5: [(a, x, z), (x, b, c), (x, c, z)], 7: [(a, x, z), (x, b, y), (z, y, c), (x, y, z)]}[s]; O += [np.stack(t, 1) for t in L]
+    return V2, np.vstack(O)
 
 
-REZ_D = 0.0  # nastavi main: n·x na ravnini
+def rezna(f, G, cilj, rob, vrv):
+    """Rezna ploskev: ničelna ploskev polja G znotraj tkiva (U < 0)."""
+    V, F, _, _ = marching_cubes(G, 0.0, step_size=2); V = V * K + LO; w = vz(f["U"], V); F = F[(w[F] < 6).any(1)]; u, i = np.unique(F, return_inverse=True); V, F = V[u], i.reshape(-1, 3)
+    for _ in range(8):
+        if len(F) > cilj * 1.05: V, F = fs.simplify(V.astype(np.float32), F.astype(np.uint32), target_count=cilj, agg=6)
+    V = V.astype(float); F = F.astype(np.int64)
+    for _ in range(4):  # gostejša ob robu tkiva, da rob sledi steni
+        w = vz(f["U"], V); d = np.linalg.norm(V[F] - V[F[:, [1, 2, 0]]], axis=2).max(1); m = (w[F].min(1) < 0.5 * d) & (w[F].max(1) > -0.3 * d); V, F = razpolovi(V, F, m & (d > rob)); V = na_nivo(G, V, 0.0, 2)
+    V, _, Fn, *_ = razrezi(V, F, vz(f["U"], V) - 0.12); u, i = np.unique(Fn, return_inverse=True); V, F = V[u], i.reshape(-1, 3); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); g = -grad(G, V, 1.0)
+    if np.median((n * g[F[:, 0]]).sum(1)) < 0: F = F[:, ::-1]
+    F = F[np.linalg.norm(n, axis=1) > 1e-6]; E = np.sort(np.r_[F[:, :2], F[:, 1:], F[:, ::2]], 1); e_, c = np.unique(E, axis=0, return_counts=True); rb = np.unique(e_[c == 1]); a, b = vrv[:, 0], vrv[:, 1]  # rob reza se prilepi na rob telesa
+    t = np.linspace(0, 1, 5)[:, None, None]; T = (a * (1 - t) + b * t).reshape(-1, 3); d, j = cKDTree(T).query(V[rb]); k = d < 0.8; V[rb[k]] = T[j[k]]; return V, F, g
 
 
 def ustna_guba(f, cB, sred, os_, polm, kot0, sir, vis):
@@ -101,6 +128,19 @@ def ustna_guba(f, cB, sred, os_, polm, kot0, sir, vis):
     return M
 
 
+def razdvoji(x, G):
+    """Venčno žilo prereže rezna ploskev: pravi del, del na pokrovu in ploskvica čez svetlino."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    v, F, dl, tk, pot = x[:5]; phi = vz(G, v)
+    if (phi > 0).all(): return [x]
+    if (phi < 0).all(): return [(v, F, dl, tk + "-p", pot)]
+    v, Fp, Fn, _, _, _, rob = razrezi(v, F, phi); s, inv = np.unique(rob, return_inverse=True); rr = inv.reshape(-1, 2); nk, l = connected_components(coo_matrix((np.ones(len(rr)), (rr[:, 0], rr[:, 1])), (len(s),) * 2), directed=False)
+    c = np.array([v[s[l == i]].mean(0) for i in range(nk)]); k = len(v); c = np.vstack([v[s], c]); v = np.vstack([v, c + grad(G, c, 1.0) * 0.12]); pok = np.c_[k + rr, k + len(s) + l[rr[:, 0]]]; n = np.cross(v[pok[:, 1]] - v[pok[:, 0]], v[pok[:, 2]] - v[pok[:, 0]]); obr = (n * grad(G, v[pok[:, 2]], 1.0)).sum(1) > 0; pok[obr] = pok[obr][:, ::-1]; izh = []
+    for F_, t in ((np.vstack([Fp, pok]), tk), (Fn, tk + "-p")): u, i = np.unique(F_, return_inverse=True); izh.append((v[u], i.reshape(-1, 3), dl, t, pot))
+    return izh
+
+
 def zgladi(F, del_, n, lastna):
     """Večinsko glasovanje po robovih: gladke meje med deli."""
     Ek = np.sort(np.r_[F[:, :2], F[:, 1:], F[:, ::2]], 1); t = np.tile(np.arange(len(F)), 3); o = np.lexsort((Ek[:, 1], Ek[:, 0])); Ek, t = Ek[o], t[o]; p = np.flatnonzero((Ek[1:] == Ek[:-1]).all(1)); A = np.r_[t[p], t[p + 1]]; B = np.r_[t[p + 1], t[p]]; im, L = np.unique(del_.astype(str), return_inverse=True)
@@ -109,8 +149,9 @@ def zgladi(F, del_, n, lastna):
 
 
 def main(m, naprava):
-    global REZ_D
-    c = CILJ[naprava]; f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}; REZ_D = float(a["MV"] @ REZ_N) - REZ_ODMIK
+    c = CILJ[naprava]; f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}
+    if os.path.exists(f"{m}/G.npy"): G = np.load(f"{m}/G.npy")
+    else: G = odpri.polje(f, a, zp); np.save(f"{m}/G.npy", G)
     V, F, _, _ = marching_cubes(f["U"], 0.0, method="lewiner"); V = V * K + LO
     # odstrani lebdeče delce
     from scipy.sparse import coo_matrix
@@ -130,12 +171,16 @@ def main(m, naprava):
     im, L = zgladi(F2, del_, 6, 1.4)
     im = np.append(im, "arterijska-vez"); L[(q["vez"] < 0.6) & ~zn & (q["Oz"] > 0.2)] = len(im) - 1
     kosi = []; tk = np.where(zn, "endokard", "epikard").astype(object); zi = np.isin(im[L], list(set(IMENA_ZIL.values()) | {"arterijska-vez"})); tk[zi & ~zn] = "zila"; tk[zi & zn] = "svetlina"
-    kosi.append(dict(vrsta="telo", V=V2, F=F2, N=nor, del_=im[L], tk=tk))
+    V2, Fp, Fn, ip, im_, (nor,), rob_ = razrezi(V2, F2, vz(G, V2), nor); nor = nor / (np.linalg.norm(nor, axis=1, keepdims=True) + 1e-9); dv = im[L]; ohrani = tk[im_] != "endokard"  # notranjosti pokrova nikoli ni videti
+    kosi.append(dict(vrsta="telo", V=V2, F=np.vstack([Fp, Fn[ohrani]]), N=nor, del_=np.r_[dv[ip], dv[im_][ohrani]], tk=np.r_[tk[ip], np.array([t + "-p" for t in tk[im_][ohrani]], object)]))
     # rez
-    Vr, Fr = rezna(f, zz, c["rez"], c["gm"]); qr = opis(Vr[Fr].mean(1), f, a, zp, m); dr, _, _ = razdeli(Vr[Fr].mean(1), dict(qr, B=np.full(len(Fr), 9.0)), a); pr = (np.maximum(qr["cLV"], qr["cRV"]) < 14) & (np.abs(qr["cLV"] - qr["cRV"]) < 12) & (qr["fLV"] < 0.5) & np.isin(dr, ["levi-prekat", "desni-prekat"]); dr[pr] = "medprekatni-pretin"; ir, Lr = zgladi(Fr, dr, 12, 0.9); dr = ir[Lr]; kosi.append(dict(vrsta="rez", V=Vr, F=Fr, N=np.broadcast_to(-REZ_N, Vr.shape).copy(), del_=dr.astype(str), tk=np.full(len(Fr), "rez", object)))
+    Vr, Fr, Nr = rezna(f, G, c["rez"], c["rob"], V2[rob_]); qr = opis(Vr[Fr].mean(1), f, a, zp, m); dr, _, _ = razdeli(Vr[Fr].mean(1), dict(qr, B=np.full(len(Fr), 9.0)), a); pr = (np.maximum(qr["cLV"], qr["cRV"]) < 14) & (np.abs(qr["cLV"] - qr["cRV"]) < 12) & (qr["fLV"] < 0.5) & np.isin(dr, ["levi-prekat", "desni-prekat"]); dr[pr] = "medprekatni-pretin"; ir, Lr = zgladi(Fr, dr, 12, 0.9); dr = ir[Lr]; kosi.append(dict(vrsta="rez", V=Vr, F=Fr, N=Nr, del_=dr.astype(str), tk=np.full(len(Fr), "rez", object)))
     # lističi
     Z = zz["zakl"][naprava]; IMENA = {}
-    def lista(M, deb, dl, ime, tkv): v, f_ = lupina(M, deb); kosi.append(dict(vrsta="list", V=v, F=f_, N=None, del_=np.full(len(f_), dl, object), tk=np.full(len(f_), tkv, object), M=M, ime=ime))
+    def lista(M, deb, dl, ime, tkv):
+        v, f_ = lupina(M, deb); cel = "pljucna" in ime or "aortna" in ime; phi = vz(G, v) + 0.3; phi = np.full(len(v), 1.0 if (phi > 0).mean() > 0.35 else -1.0) if cel else phi; v, Fp, Fn, *_ = razrezi(v, f_, phi)
+        for F_, t in ((Fp, tkv), (Fn, tkv + "-p")):
+            if len(F_): u, i = np.unique(F_, return_inverse=True); kosi.append(dict(vrsta="list", V=v[u], F=i.reshape(-1, 3), N=None, del_=np.full(len(F_), dl, object), tk=np.full(len(F_), t, object), M=M, ime=ime))
     for k in ("mitralna", "trikuspidalna"):
         for ime, M, deb in Z[k][0]: lista(M, deb, "av-zaklopki", ime, "zaklopka")
     for k, dl in (("aortna", "aortna-zaklopka"), ("pljucna", "pljucna-zaklopka")):
@@ -144,7 +189,10 @@ def main(m, naprava):
     # tetive in venčne žile
     tet = []
     for k in ("mitralna", "trikuspidalna"):
-        for p, r in Z[k][1]: p2, r2 = redci(p, r, c["tol"]); tet.append(cev_mreza(p2, r2 * (1 if naprava == "racunalnik" else 1.15), c["tetive"], (False, False)) + ("av-zaklopki", "tetiva", p2))
+        T_ = Z[k][1]; ven = [vz(G, q[2][None])[0] < 0.5 for q in T_]
+        for p, r, _, deblo in T_:  # tetive, ki jih rez doseže, gredo cele s pokrovom
+            p2, r2 = redci(p, r, c["tol"]); pre = ven[deblo] or (vz(G, T_[deblo][0]) < 0).any() or (vz(G, p) < -0.3).any()
+            tet.append(cev_mreza(p2, r2 * (1 if naprava == "racunalnik" else 1.15), c["tetive"], (False, False)) + ("av-zaklopki", "tetiva-p" if pre else "tetiva", p2))
     najv = {}
     for x in zz["zile"]: najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
     for x in zz["zile"]:
@@ -152,7 +200,8 @@ def main(m, naprava):
         if r.max() < c["rmin"] and r.max() < najv[x["ime"]]: continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue
-        nk = min(8, len(r) // 2); r[-nk:] *= np.linspace(1, 0.35, nk); p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2))
+        nk = min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk); P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2))
+    tet = [y for x in tet for y in (razdvoji(x, G) if x[3] in ("arterija", "vena") else [x])]
     # prevodni sistem (shema)
     MV, TV, AV = a["MV"], a["TV"], a["AV"]; SA = na_nivo(zp["cRA"], [(-50, 40, 4)], 1.2)[0]; AVv = (MV * 0.42 + TV * 0.58) + np.array([-2, 4, -4]); sp = lambda P, r: krivulja(P, r, 1.5); aL, aR = a["konLV"], a["konRV"]; sred = (MV + TV) / 2
     hz = AVv + e(aL - MV) * 12; lp = [hz, hz * 0.6 + aL * 0.4 + e(MV - TV) * -2, aL * 0.95 + sred * 0.05]; dp = [hz, hz * 0.55 + aR * 0.45 + np.array([0, 2, -3]), aR * 0.93 + sred * 0.07]
@@ -161,7 +210,7 @@ def main(m, naprava):
     kosi.append(dict(vrsta="cevi", sez=tet)); n = {k["vrsta"]: 0 for k in kosi}
     for k in kosi: n[k["vrsta"]] += len(k["F"]) if "F" in k else sum(len(t[1]) for t in k["sez"])
     print(naprava, n, "skupaj", sum(n.values())); im, st = np.unique(kosi[0]["del_"], return_counts=True); print(dict(zip(im, st)))
-    pickle.dump(dict(kosi=kosi, rezN=REZ_N, rezD=REZ_D), open(f"{m}/mreza-{naprava}.pkl", "wb"))
+    pickle.dump(dict(kosi=kosi), open(f"{m}/mreza-{naprava}.pkl", "wb"))
 
 
 if __name__ == "__main__": main(sys.argv[1], sys.argv[2])

@@ -7,9 +7,9 @@ from scipy.spatial import cKDTree
 from polja import LO, K, N
 from orodja import *
 from cevi import zdruzi
-from mreza import CILJ, polja_telesa, opis, REZ_N, IMENA_ZIL, ZILE_RED
+from mreza import CILJ, polja_telesa, opis, IMENA_ZIL, ZILE_RED
 
-NAST = {"racunalnik": dict(tex=2048, kv=(80, 84, 78), zarki=72), "telefon": dict(tex=1024, kv=(78, 80, 74), zarki=48)}
+NAST = {"racunalnik": dict(tex=2048, kv=(80, 84, 78), zarki=72), "telefon": dict(tex=1024, kv=(76, 76, 72), zarki=48)}
 GOST = {"epikard": 1.0, "zila": 0.8, "endokard": 0.82, "svetlina": 0.36, "rez": 1.75, "list": 1.15}
 rng = np.random.default_rng(9); SUM = rng.random((96, 96, 96)).astype(np.float32)
 e = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
@@ -63,7 +63,7 @@ def celice(P, m):
 
 
 @nb.njit(cache=True, fastmath=True, parallel=True)
-def zasencenost(U, lo, h, P, Nn, S, dol, rn, rd, prosto, nbl):
+def zasencenost(U, G, lo, h, P, Nn, S, dol, prosto, nbl):
     """Delež prostega neba nad točko: žarki po polju telesa; prosto[i]: odrezana stran prereza ne zakriva (votline)."""
     n0, n1, n2 = U.shape; o = np.empty(len(P), np.float32)
     for i in nb.prange(len(P)):
@@ -74,9 +74,9 @@ def zasencenost(U, lo, h, P, Nn, S, dol, rn, rd, prosto, nbl):
             w += c; t = nbl; pr = 1.0
             while t < dol:
                 x = P[i, 0] + dx * t; y = P[i, 1] + dy * t; z = P[i, 2] + dz * t
-                if prosto[i] and x * rn[0] + y * rn[1] + z * rn[2] < rd: break
                 a = int((x - lo[0]) / h + 0.5); b = int((y - lo[1]) / h + 0.5); g = int((z - lo[2]) / h + 0.5)
                 if a < 0 or b < 0 or g < 0 or a >= n0 or b >= n1 or g >= n2: break
+                if prosto[i] and G[a, b, g] < 0: break
                 v = U[a, b, g]
                 if v < 0.0: pr = min(1.0, t / dol) ** 1.5; break
                 t += max(0.7, v * 0.85)
@@ -122,10 +122,10 @@ def zberi(d):
     izh = []
     for k in d["kosi"]:
         if k["vrsta"] == "telo":
-            for t in ("epikard", "zila", "endokard", "svetlina"):
-                F = k["F"][k["tk"] == t]; u, i = np.unique(F, return_inverse=True); izh.append(dict(V=k["V"][u], F=i.reshape(-1, 3), N=k["N"][u], tk=t, del_=k["del_"][k["tk"] == t], g=t))
+            for t in ("epikard", "zila", "endokard", "svetlina", "epikard-p", "zila-p", "svetlina-p"):
+                F = k["F"][k["tk"] == t]; u, i = np.unique(F, return_inverse=True); izh.append(dict(V=k["V"][u], F=i.reshape(-1, 3), N=k["N"][u], tk=t, del_=k["del_"][k["tk"] == t], g=t.replace("-p", "")))
         elif k["vrsta"] == "rez": izh.append(dict(V=k["V"], F=k["F"], N=k["N"], tk="rez", del_=k["del_"], g="rez"))
-        elif k["vrsta"] == "list": izh.append(dict(V=k["V"], F=k["F"], N=normale(k["V"], k["F"]), tk="zaklopka", del_=k["del_"].astype(str), g="list", sl=k["M"].shape[:2]))
+        elif k["vrsta"] == "list": izh.append(dict(V=k["V"], F=k["F"], N=normale(k["V"], k["F"]), tk=k["tk"][0], del_=k["del_"].astype(str), g="list", M=k["M"]))
     return izh
 
 
@@ -153,7 +153,7 @@ def slikaj(q):
     P, tk = q["P"], q["tk"]; n = len(P); C = np.zeros((n, 3), np.float32); h = np.zeros(n, np.float32); R = np.full(n, 0.45, np.float32); f = q["f"]
     s8, s2 = sum3(SUM, P, 9.0, 3), sum3(SUM, P, 2.2, 3); s30 = sum3(SUM, P, 28.0, 2); fib = q["fib"]; Ft = fib - q["N"] * (fib * q["N"]).sum(1, keepdims=True); vz_ = np.linalg.norm(Ft, axis=1); Ft = e(Ft)
     sn1 = proge(SUM, P.astype(np.float64), Ft.astype(np.float64), 0.42, 5.0, 9); sn2 = proge(SUM, P.astype(np.float64), Ft.astype(np.float64), 1.1, 9.0, 9); sn1 = np.clip((sn1 - 0.5) * 3.2, -1, 1); sn2 = np.clip((sn2 - 0.5) * 3.2, -1, 1)
-    cel = celice(P + (sum3(SUM, P + 55, 2.6, 2)[:, None] - 0.5) * [1.6, -1.6, 1.6], 2.5); c2 = celice(P + 3.7, 0.95); lob = np.clip(1 - cel[:, 0] * 0.95, 0, 1); sten = gladka_st(0.0, 0.16, cel[:, 1] - cel[:, 0]); mas = np.array([0.93, 0.755, 0.42]) * (0.90 + 0.12 * cel[:, 2:3]) * (0.88 + 0.13 * sten[:, None]) + (s8 - 0.5)[:, None] * [0.05, 0.08, 0.12]; mas = mesaj(mas, (0.86, 0.50, 0.30), 0.40 * gladka_st(0.52, 0.8, s8)); hm = 0.24 * lob + 0.08 * np.clip(1 - c2[:, 0], 0, 1) + 0.05 * sten
+    cel = celice(P + (sum3(SUM, P + 55, 2.6, 2)[:, None] - 0.5) * [1.6, -1.6, 1.6], 2.5); c2 = celice(P + 3.7, 0.95); lob = np.clip(1 - cel[:, 0] * 0.95, 0, 1); sten = gladka_st(0.0, 0.16, cel[:, 1] - cel[:, 0]); mas = np.array([0.91, 0.765, 0.50]) * (0.90 + 0.12 * cel[:, 2:3]) * (0.88 + 0.13 * sten[:, None]) + (s8 - 0.5)[:, None] * [0.05, 0.08, 0.12]; mas = mesaj(mas, (0.86, 0.50, 0.30), 0.40 * gladka_st(0.52, 0.8, s8)); hm = 0.24 * lob + 0.08 * np.clip(1 - c2[:, 0], 0, 1) + 0.05 * sten
     # --- osrčnik: mišica pod tanko ovojnico, maščoba po debelini
     m = tk == 0; at = f["atrij"]; mi = np.where(at[:, None], [0.585, 0.235, 0.195], [0.485, 0.140, 0.112]); mi = mi * (1 + 0.30 * (s30 - 0.5) + 0.26 * (s8 - 0.5))[:, None]; mi = mesaj(mi, (0.80, 0.40, 0.33), 0.36 * np.clip(sn1, 0, 1) + 0.30 * np.clip(sn2, 0, 1)); mi = mi * (1 + 0.17 * np.minimum(sn1, 0) + 0.15 * np.minimum(sn2, 0))[:, None]
     nit = gladka_st(0.60, 0.78, sum3(SUM, P + 40, 5.0, 4)) * (0.35 + 0.65 * gladka_st(0.4, 0.6, s30)); db = f["S0"] + (s2 - 0.5) * 1.6 + (s8 - 0.5) * 2.6 + f["brazda"] * (0.2 + 3.4 * (s30 - 0.42) + 2.0 * (s8 - 0.5)); wm = gladka_st(0.15, 1.7, db) * np.where(f["S0"] > 0.05, 1, 0); wm = np.maximum(wm, 0.34 * nit * (1 - 0.5 * at))
@@ -165,14 +165,14 @@ def slikaj(q):
     uz = gladka_st(0.0, 1.5, f["S0"] - f["Oz"]) * gladka_st(1.3, 0.5, f["Oz"]); hz = (0.035 * pr + 0.03 * pk + 0.05 * vm) * (1 - wmz) + wmz * hm; m = tk <= 1; C[m] = mesaj(ep, zi, uz)[m]; h[m] = (he * (1 - uz) + hz * uz)[m]; R[m] = (Re * (1 - uz) + (0.42 + 0.08 * (s2 - 0.5)) * uz)[m]  # mehak prehod žila–srce
     # + 0.03 * pk + 0.05 * vm)[m] * (1 - wmz[m]) + (wmz * hm)[m]; R[m] = (0.42 + 0.08 * (s2 - 0.5))[m]
     # --- notranjost srca
-    m = tk == 2; en = np.where(at[:, None], [0.845, 0.565, 0.50], [0.785, 0.425, 0.385]); en = en * (1 + 0.16 * (s8 - 0.5) + 0.16 * (s30 - 0.5))[:, None]; dv = np.clip(f["dvig"] / 2.2, 0, 1); en = mesaj(en, (0.87, 0.57, 0.51), 0.55 * dv); en = en * (1 + 0.09 * np.clip(sn1, -1, 1) + 0.07 * sn2)[:, None]; en = mesaj(en, (0.93, 0.80, 0.72), 0.80 * f["obroc"] + 0.65 * f["glava"] + 0.35 * gladka_st(0.62, 0.8, s8) * at); en = mesaj(en, (0.62, 0.22, 0.20), 0.30 * gladka_st(0.56, 0.78, s2) * (1 - at))
+    m = tk == 2; en = np.where(at[:, None], [0.775, 0.535, 0.525], [0.690, 0.400, 0.410]); en = en * (1 + 0.16 * (s8 - 0.5) + 0.16 * (s30 - 0.5))[:, None]; dv = np.clip(f["dvig"] / 2.2, 0, 1); en = mesaj(en, (0.83, 0.55, 0.54), 0.55 * dv); en = en * (1 + 0.09 * np.clip(sn1, -1, 1) + 0.07 * sn2)[:, None]; en = mesaj(en, (0.93, 0.80, 0.72), 0.80 * f["obroc"] + 0.65 * f["glava"] + 0.35 * gladka_st(0.62, 0.8, s8) * at); en = mesaj(en, (0.62, 0.22, 0.20), 0.30 * gladka_st(0.56, 0.78, s2) * (1 - at))
     hn = (0.05 * sn1 + 0.06 * sn2) * np.where(at, 0.6, 1); sv = q["bs"] * (1 + 0.05 * pr + 0.06 * pk + 0.14 * (s8 - 0.5))[:, None]; us = gladka_st(0.1, 3.0, f["kri"]); m = (tk == 2) | (tk == 3); C[m] = mesaj(en, sv, us)[m]; h[m] = (hn * (1 - us) + 0.03 * pk * us)[m]; R[m] = (0.34 + 0.08 * (s2 - 0.5))[m]
     # + 0.06 * sn2)[m] * np.where(at, 0.6, 1)[m], (0.33 + 0.08 * (s2 - 0.5))[m]
     # * (1 + 0.05 * pr + 0.06 * pk + 0.14 * (s8 - 0.5))[:, None]; C[m], h[m], R[m] = sv[m], (0.03 * pk)[m], 0.36
     # --- rezna ploskev
-    m = tk == 4; pov = np.clip(vz_, 0, 1); rz = np.array([0.575, 0.200, 0.170]) * (1 + 0.20 * (s8 - 0.5) + 0.16 * (s30 - 0.5))[:, None]; sv1 = sn1 * pov + (c2[:, 0] - 0.45) * 1.6 * (1 - pov); rz = mesaj(rz, (0.83, 0.43, 0.38), 0.62 * np.clip(sv1, 0, 1) + 0.42 * np.clip(sn2, 0, 1) * pov); rz *= (1 + 0.26 * np.minimum(sv1, 0) + 0.18 * np.minimum(sn2, 0))[:, None]
-    per = gladka_st(0.70, 0.82, proge(SUM, P.astype(np.float64) + 7, Ft.astype(np.float64), 1.5, 7.0, 7) + 0.14); rz = mesaj(rz, (0.90, 0.62, 0.50), 0.45 * per * pov); rz = mesaj(rz, (0.76, 0.36, 0.31), 0.5 * at)
-    rb = f["B"]; rz = mesaj(rz, (0.92, 0.70, 0.63), 0.92 * gladka_st(0.75 + 0.35 * at, 0.25, rb)); wf = gladka_st(0.05, 0.45, f["S0"] + (s2 - 0.5) * 0.9) ; rz = mesaj(rz, mas, wf); wz = gladka_st(0.12, -0.12, f["Oz"]) * gladka_st(-0.3, 0.3, np.minimum(f["S0"], f["kri"])) ; lam = 0.5 + 0.5 * np.sin(rb * 13 + (s2 - 0.5) * 2); st = q["bz"] * 0.5 + np.array([0.96, 0.88, 0.80]) * 0.5; st = st * (0.93 + 0.08 * lam)[:, None]; rz = mesaj(rz, st, wz); rz = mesaj(rz, (0.95, 0.87, 0.76), 0.85 * f["obroc"] * (1 - wz)); hr = np.where(wf > 0.5, hm * 0.8, (0.11 * sv1 + 0.09 * sn2 * pov + 0.07 * per * pov) * (1 - wz)); hr -= 0.0 * rb
+    m = tk == 4; pov = np.clip(vz_, 0, 1); rz = np.array([0.620, 0.325, 0.345]) * (1 + 0.20 * (s8 - 0.5) + 0.16 * (s30 - 0.5))[:, None]; sv1 = sn1 * pov + (c2[:, 0] - 0.45) * 1.6 * (1 - pov); rz = mesaj(rz, (0.87, 0.62, 0.62), 0.62 * np.clip(sv1, 0, 1) + 0.42 * np.clip(sn2, 0, 1) * pov); rz *= (1 + 0.26 * np.minimum(sv1, 0) + 0.18 * np.minimum(sn2, 0))[:, None]
+    per = gladka_st(0.70, 0.82, proge(SUM, P.astype(np.float64) + 7, Ft.astype(np.float64), 1.5, 7.0, 7) + 0.14); rz = mesaj(rz, (0.92, 0.70, 0.62), 0.45 * per * pov); rz = mesaj(rz, (0.80, 0.46, 0.42), 0.5 * at)
+    rb = f["B"]; rz = mesaj(rz, (0.92, 0.70, 0.63), 0.92 * gladka_st(0.75 + 0.35 * at, 0.25, rb)); wf = gladka_st(0.05, 0.45, f["S0"] + (s2 - 0.5) * 0.9) ; rz = mesaj(rz, mas, wf); wz = gladka_st(0.12, -0.12, f["Oz"]) * gladka_st(-0.3, 0.3, np.minimum(f["S0"], f["kri"])) ; lam = 0.5 + 0.5 * np.sin(rb * 13 + (s2 - 0.5) * 2); st = q["bz"] * 0.5 + np.array([0.96, 0.88, 0.80]) * 0.5; st = st * (0.93 + 0.08 * lam)[:, None]; rz = mesaj(rz, st, wz); rz = mesaj(rz, (0.95, 0.87, 0.76), 0.85 * f["obroc"] * (1 - wz)); hr = np.where(wf > 0.5, hm * 0.8, (0.20 * sv1 + 0.19 * sn2 * pov + 0.07 * per * pov) * (1 - wz)); hr -= 0.0 * rb
     dk = dt; vk = q["vk"]; ko = np.where(vk[:, None], [0.30, 0.34, 0.60], [0.86, 0.45, 0.38]); notr = gladka_st(-0.32, -0.55, dk / np.maximum(q["rk"], 0.3)); rz = mesaj(rz, ko, gladka_st(0.05, -0.05, dk)); rz = mesaj(rz, np.where(vk[:, None], [0.12, 0.10, 0.26], [0.34, 0.03, 0.04]), notr * (dk < 0)); C[m], h[m], R[m] = rz[m], hr[m], (0.40 + 0.12 * (s2 - 0.5) + 0.06 * wf)[m]
     # --- zaklopke
     m = tk == 5; r_ = q["sl"]; zk = np.array([0.945, 0.885, 0.80]) * (1 + 0.10 * (s8 - 0.5))[:, None]; pz = np.clip((sum3(SUM, np.c_[r_[:, 0] * 46, r_[:, 1] * 3.5, r_[:, 0] * 0].astype(np.float64), 1.0, 2) - 0.5) * 3, -1, 1); zk = mesaj(zk, (0.985, 0.95, 0.89), 0.5 * np.clip(pz, 0, 1)); zk = zk * (1 + 0.07 * np.minimum(pz, 0))[:, None]; zk = mesaj(zk, (0.88, 0.62, 0.54), 0.50 * gladka_st(0.22, 0.0, r_[:, 1])); C[m], h[m], R[m] = zk[m], (0.05 * pz)[m], 0.34
@@ -183,10 +183,10 @@ BZ = {"aorta": (0.905, 0.735, 0.655), "brahiocefalicno-deblo": (0.905, 0.735, 0.
 
 
 def main(m, naprava, izhod):
-    nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}; fv = np.load(f"{m}/vlakna.npz"); rd = float(d["rezD"])
+    nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}; fv = np.load(f"{m}/vlakna.npz"); G_ = np.load(f"{m}/G.npy")
     T = zberi(d); trak = W // 64; gost = zlozi(T, W, trak); kraj = {t: i for i, t in enumerate(("epikard", "zila", "endokard", "svetlina", "rez", "zaklopka"))}
     # združeno za rastriranje
-    o = np.cumsum([0] + [len(t["V"]) for t in T]); V = np.vstack([t["V"] for t in T]); Nn = np.vstack([t["N"] for t in T]); px = np.vstack([t["px"] for t in T]); F = np.vstack([t["F"] + o[i] for i, t in enumerate(T)]); tkF = np.concatenate([np.full(len(t["F"]), kraj[t["tk"]]) for t in T]); delF = np.concatenate([t["del_"].astype(str) for t in T])
+    o = np.cumsum([0] + [len(t["V"]) for t in T]); V = np.vstack([t["V"] for t in T]); Nn = np.vstack([t["N"] for t in T]); px = np.vstack([t["px"] for t in T]); F = np.vstack([t["F"] + o[i] for i, t in enumerate(T)]); tkF = np.concatenate([np.full(len(t["F"]), kraj[t["tk"].replace("-p", "")]) for t in T]); delF = np.concatenate([t["del_"].astype(str) for t in T])
     slV = np.zeros((len(V), 2))
     Tt, w, du, dv = tangente(V, Nn, F, px); fid = np.full((W, W), -1, np.int64); bar = np.zeros((W, W, 2)); rastr(px, F, W, W, fid, bar); y, x = np.nonzero(fid >= 0); t = fid[y, x]; b1, b2 = bar[y, x].T; b0 = 1 - b1 - b2; ip = lambda A: A[F[t, 0]] * b0[:, None] + A[F[t, 1]] * b1[:, None] + A[F[t, 2]] * b2[:, None]
     P = ip(V); n_ = e(ip(Nn)); tan = e(ip(Tt)); ww = w[F[t, 0]]; bit = np.cross(n_, tan) * ww[:, None]; tk = tkF[t]; dl = delF[t]; print("pik", len(P), "gostota", round(gost, 2), "pik/mm")
@@ -210,7 +210,7 @@ def main(m, naprava, izhod):
     g = np.clip(((Pp - LO) / fv["h"] + 0.5).astype(int), 0, np.array(fv["V"].shape[:3]) - 1); fib = vlakno(fv["V"], (Pp - LO) / fv["h"])
     sl = np.zeros((len(P), 2)); L5 = np.flatnonzero(tkF == 5)
     for i, T_ in enumerate(T):  # koordinati lističa (po obodu, od pritrdišča do roba)
-        if T_["g"] == "list": nT, nS = T_["sl"]; M = next(k["M"] for k in d["kosi"] if k["vrsta"] == "list" and k["M"].shape[:2] == (nT, nS) and np.linalg.norm(k["V"][0] - T_["V"], axis=1).min() < 1e-3); jj = cKDTree(M.reshape(-1, 3)).query(T_["V"])[1]; slV[o[i] : o[i + 1]] = np.c_[jj // nS / (nT - 1), jj % nS / (nS - 1)]
+        if T_["g"] == "list": M = T_["M"]; nT, nS = M.shape[:2]; jj = cKDTree(M.reshape(-1, 3)).query(T_["V"])[1]; slV[o[i] : o[i + 1]] = np.c_[jj // nS / (nT - 1), jj % nS / (nS - 1)]
     sl = ip(slV); C, h, R = slikaj(dict(P=Pp.astype(np.float64), N=n_, tk=tk, f=fi, fib=fib, bz=bzp, bs=bs, vk=cV[j], rk=cR[j], sl=sl))
     # normale iz višin (odvod po pikslih iste karte)
     H = np.full((W, W), np.nan); H[y, x] = h; rob = 0.5 * (np.roll(H, -1, 1) - np.roll(H, 1, 1)), 0.5 * (np.roll(H, -1, 0) - np.roll(H, 1, 0)); hx, hy = [np.clip(np.nan_to_num(r[y, x]), -0.25, 0.25) * 1.5 for r in rob]
@@ -218,8 +218,8 @@ def main(m, naprava, izhod):
     nm = np.stack([(nd * tan).sum(1), -(nd * bit).sum(1), np.clip((nd * n_).sum(1), 0.15, 1)], 1); nm = e(nm)
     # senca okolice: žarki po ogliščih + drobna senca v pikslih
     z1 = rng.normal(size=(nst["zarki"] * 2, 3)); z1 = e(z1); pros = np.zeros(len(V), bool)
-    for i, T_ in enumerate(T): pros[o[i] : o[i + 1]] = T_["tk"] in ("endokard", "svetlina", "zaklopka")
-    ao = zasencenost(f["U"], LO.astype(float), K, V + Nn * 0.9, Nn, z1, 42.0, np.asarray(REZ_N, float), rd, pros, 0.4); ao[np.concatenate([np.full(len(T_["V"]), T_["tk"] == "rez") for T_ in T])] = 1.0; ao = np.clip(ao * 1.12, 0, 1); aop = (ip(ao[:, None]))[:, 0]
+    for i, T_ in enumerate(T): pros[o[i] : o[i + 1]] = T_["tk"] in ("endokard", "svetlina", "zaklopka", "rez")
+    ao = zasencenost(f["U"], G_, LO.astype(float), K, V + Nn * 0.9, Nn, z1, 42.0, pros, 0.4); ao = np.clip(ao * 1.12, 0, 1); aop = (ip(ao[:, None]))[:, 0]
     fin = np.ones(len(P))
     for r_, mo in ((0.8, 0.5), (1.8, 0.4), (3.5, 0.3)): fin -= telo * mo * np.clip(1 - vz(f["U"], Pp + n_ * r_) / r_, 0, 1) ** 1.3 * 0.55
     hs = gf(np.nan_to_num(H), 3)[y, x]; fin = np.clip(fin - np.clip(hs - h, 0, 0.3) * 0.8, 0.25, 1); orm = np.stack([np.clip(aop * fin, 0.05, 1), R, np.zeros(len(P))], 1)
@@ -238,10 +238,10 @@ def main(m, naprava, izhod):
     def dodaj(del_, tk_, V_, N_, uv, ao_, odp, F_): voz.setdefault((del_, tk_), []).append((V_, N_, uv, ao_, odp, F_))
     cevi = next(k for k in d["kosi"] if k["vrsta"] == "cevi")["sez"]
     for v, F_, del_, tk_, pot in cevi:
-        n2 = normale(v, F_); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pot, axis=0), axis=1))]; jj = cKDTree(pot).query(v)[1]; x0, dx = uvT[tk_]; ns = len(v) // len(pot); vr_ = np.abs(2 * (np.arange(len(v)) % ns) / ns - 1); uv = np.c_[(x0 + np.abs((s[jj] + 0.3 * (np.arange(len(v)) >= ns * len(pot))) * 6 % (2 * dx) - dx)) / W, (y0 + 3 + vr_ * (trak - 6)) / W]; voda = np.full(len(v), tk_ in ("tetiva", "prevodni")); ao_ = zasencenost(f["U"], LO.astype(float), K, v + n2 * 0.6, n2, z1[:60], 30.0, np.asarray(REZ_N, float), rd, voda, 0.3); dodaj(del_, tk_, v, n2, uv, np.clip(ao_ * 1.15, 0.25, 1), np.where(voda, 0.0, 1.0), F_)
+        n2 = normale(v, F_); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pot, axis=0), axis=1))]; jj = cKDTree(pot).query(v)[1]; x0, dx = uvT[tk_.replace("-p", "")]; Tn = e(np.gradient(pot, axis=0))[jj]; o1 = np.cross(Tn, (0.3, 0.9, 0.2)); o2 = np.cross(Tn, o1); od = v - pot[jj]; vr_ = np.abs(np.arctan2((od * o2).sum(1), (od * o1).sum(1))) / np.pi; uv = np.c_[(x0 + np.abs((s[jj] + (od * Tn).sum(1)) * 6 % (2 * dx) - dx)) / W, (y0 + 3 + vr_ * (trak - 6)) / W]; voda = np.full(len(v), tk_ in ("tetiva", "tetiva-p", "prevodni")); ao_ = zasencenost(f["U"], G_, LO.astype(float), K, v + n2 * 0.6, n2, z1[:60], 30.0, voda, 0.3); dodaj(del_, tk_, v, n2, uv, np.clip(ao_ * 1.15, 0.25, 1), np.where(voda, 0.0, 1.0), F_)
     for i, T_ in enumerate(T):
         dls = T_["del_"].astype(str)
-        for D_ in np.unique(dls): Fd = T_["F"][dls == D_]; u, k = np.unique(Fd, return_inverse=True); dodaj(D_, T_["tk"], T_["V"][u], T_["N"][u], T_["px"][u] / W, ao[o[i] : o[i + 1]][u], np.full(len(u), 1.0 if T_["tk"] in ("epikard", "zila", "rez") else 0.0), k.reshape(-1, 3))
+        for D_ in np.unique(dls): Fd = T_["F"][dls == D_]; u, k = np.unique(Fd, return_inverse=True); dodaj(D_, T_["tk"], T_["V"][u], T_["N"][u], T_["px"][u] / W, ao[o[i] : o[i + 1]][u], np.full(len(u), 1.0 if T_["tk"].replace("-p", "") in ("epikard", "zila") else 0.0), k.reshape(-1, 3))
     zapisi(voz, webp, izhod)
 
 

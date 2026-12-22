@@ -98,7 +98,7 @@ def vence(z, a, zp):
             D.veja(i[j], np.ones(len(V), bool), c, alfa); d = np.minimum(d, cKDTree(V[list(D.d)]).query(V[i])[0])
     vent = (ven + 0.5 < at) & (oz > 2) & (ven < 4)
     tL = cKDTree(V[lad + cx]); tR = cKDTree(V[rca + pda]); jeL = tL.query(V)[0] < tR.query(V)[0] * 1.0; cWL, cWR = cW + 14 * ~jeL, cW + 14 * jeL
-    veje(D, vent & jeL & (LVf < RVf + 2), 24, cWL); veje(D, vent & jeL & (RVf < LVf), 6, cWL); veje(R, vent & ~jeL, 22, cWR)
+    veje(D, vent & jeL & (LVf < RVf + 2), 24, cWL); veje(D, vent & jeL & (RVf < LVf), 4, cWL); veje(R, vent & ~jeL, 22, cWR)
     atr = (at < ven - 1) & (oz > 2.5); veje(R, atr & (RAf < LAf), 9, osn, rob=9); veje(D, atr & (LAf < RAf), 6, osn, rob=9)
     # vene: vzporedno z arterijami, odmaknjene; stekajo se v venčni sinus
     artT = cKDTree(np.r_[V[list(D.d)], V[list(R.d)]]); dA = artT.query(V)[0]; proc = 1 + 5 * np.exp(-((dA) / 1.9) ** 2)
@@ -126,6 +126,7 @@ def vence(z, a, zp):
     for vr, im, q, r in zil:
         if len(q) < 4: continue
         r = np.asarray(r, float)
+        if vr == "art" and im == "sprednja-medprekatna-arterija" and np.mean(RVf[q] < LVf[q]) > 0.6 and not set(q) & set(lad[len(lad) // 2 :]): r = np.minimum(r, 0.62)  # veje na desni prekat so tanke
         if vr == "ven": d = csd.query(V[q])[0]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(V[q], axis=0), axis=1))]; r = np.maximum(r, np.interp(s_, [0, 22, 45, 80], [3.7, 3.3, 2.0, 1.3])) if im == "vencni-sinus" else r
         P, r = gladka(S, V, q, r, 0.35 if vr == "art" else 0.5)
         if q[0] == kA: P[:6] = krivulja([C + n * 5 + des * 11.0, oR, P[5]], 1, 1)[0][np.linspace(0, len(krivulja([C + n * 5 + des * 11.0, oR, P[5]], 1, 1)[0]) - 1, 6).astype(int)]
@@ -181,15 +182,16 @@ def jadrasta(ring, C, a, listi, glave, smerNot, gost, B):
             Q = M.reshape(-1, 3); Q = (Q - grad(B, Q, 1.2) * np.clip(vz(B, Q) + 1.2, 0, 2.0)[:, None]).reshape(M.shape); Q = g1(g1(Q, 1.2, axis=0, mode="nearest"), 0.7, axis=1, mode="nearest"); w_ = np.clip((s - 0.12) / 0.25, 0, 1)[None, :, None] * (vz(B, M.reshape(-1, 3)).reshape(nT, nS).max(0).max() > -1.0); M = M * (1 - w_) + Q * w_
         out.append((ime, M, 0.55 + 0.35 * s ** 3)); robovi += [(M[i, -1], M[i, int(nS * 0.62)], ime) for i in range(1, nT - 1)]
     # tetive: vsaka papilarna glava oskrbi najbližji del roba; deblo se razveja v 3 veje, nekatere na hrapavi pas
-    G = np.concatenate([g for g in glave]); rob = np.array([q[0] for q in robovi]); hr = np.array([q[1] for q in robovi]); n = 78; izb = np.linspace(0, len(rob) - 1, n).astype(int); tet = []
+    G = np.concatenate([g for g in glave]); rob = np.array([q[0] for q in robovi]); hr = np.array([q[1] for q in robovi]); n = 66; izb = np.linspace(0, len(rob) - 1, n).astype(int); tet = []
     d = np.linalg.norm(rob[izb, None] - G[None], axis=2); kdo = d.argmin(1)
     for g in range(len(G)):
         m = izb[kdo == g]
         m = m[d[kdo == g].min(1) < 24]  # brez tetiv čez vso votlino
         for k in range(0, len(m), 4):
-            c = m[k : k + 4]; sr = rob[c].mean(0); z0 = G[g] + rng.normal(size=3) * 0.7 - e(sr - G[g]) * 1.2; raz = z0 + (sr - z0) * rng.uniform(0.38, 0.6); p, r = krivulja([z0, (z0 + raz) / 2 + rng.normal(size=3) * 0.25, raz], [0.62, 0.46, 0.42], 2.0); tet.append((p, r))
+            c = m[k : k + 4]; sr = rob[c].mean(0); z0 = G[g] + rng.normal(size=3) * 0.7 - e(sr - G[g]) * 1.2; raz = z0 + (sr - z0) * rng.uniform(0.38, 0.6); p, r = krivulja([z0, (z0 + raz) / 2 + rng.normal(size=3) * 0.25, raz], [0.86, 0.62, 0.56], 2.0); tet.append((p, r, G[g], len(tet)))
+            deb_ = len(tet) - 1
             for j, i in enumerate(c):
-                cilj = hr[i] if j % 4 == 1 else rob[i]; p, r = krivulja([raz, (raz + cilj) / 2 + rng.normal(size=3) * 0.35, cilj], [0.40, 0.29, 0.34], 2.0); tet.append((p, r))
+                cilj = hr[i] if j % 4 == 1 else rob[i]; p, r = krivulja([raz, (raz + cilj) / 2 + rng.normal(size=3) * 0.35, cilj], [0.52, 0.38, 0.46], 2.0); tet.append((p, r, G[g], deb_))
     return out, tet, (C + np.cos(t)[:, None] * u * R[:, None] + np.sin(t)[:, None] * v * R[:, None] + a * H[:, None])
 
 

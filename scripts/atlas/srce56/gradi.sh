@@ -9,7 +9,7 @@ python3 "$S/polja.py" avg.npz polja.npz
 python3 "$S/vlakna.py" avg/average.vtk avg.npz vlakna.npz
 python3 "$S/anatomija.py" polja.npz an.npz
 python3 "$S/zile_zaklopke.py" an.npz polja.npz zz.pkl
-rm -f skupno.npz zz2.pkl
+rm -f skupno.npz zz2.pkl G.npy
 for n in racunalnik telefon; do python3 "$S/mreza.py" . $n; done
 python3 "$S/tekstura.py" . racunalnik "$O/srce-56.glb"
 python3 "$S/tekstura.py" . telefon "$O/srce-56-telefon.glb"
