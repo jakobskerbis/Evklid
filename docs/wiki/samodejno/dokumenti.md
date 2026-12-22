@@ -1,8 +1,8 @@
 # Vsi dokumenti v docs/
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-20). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-22). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Vseh dokumentov: **87**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
+Vseh dokumentov: **88**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
 
 ## docs/
 
@@ -37,6 +37,7 @@ Vseh dokumentov: **87**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [oblikovanje](../../oblikovanje.md) | **Oblikovanje Evklida** – Skupna pravila videza, da je aplikacija povsod enaka. Nove dele sestavi iz gradnikov spodaj, ne iz novih različic istega. |
 | [obnova](../../obnova.md) | **Obnova baze iz varnostne kopije (preizkušeno 15. 11. 2026)** – Postopek, kako Evklid vrnemo na delujoče stanje, ko se pokvari baza ali izgubimo cel strežnik. Vsi koraki so preizkušeni na sveži namestitvi z vajo … |
 | [odpri](../../odpri.md) | **Inštruktor odpre orodja aplikacije** – j, 4. 11. 2026 (ideje 1, 4, 6, 7, 11, 25, 26 s seznama »30 idej«): inštruktor ni le še en klepetalnik, ampak učencu sredi pogovora pokaže Evklidova orodja. |
+| [pilot-prikrivanje](../../pilot-prikrivanje.md) | **Prikrivanje majhnih skupin v poročilu pilota (AUDIT-247)** – Poročilo o preizkusu znanja (server/pilot/pilot-ucinek.js impactReport) vidi samo skrbnik (Račun → »Pilot: naloge članov«, API /api/admin/pilot-naloge, izvoz … |
 | [pilot-pripravljenost](../../pilot-pripravljenost.md) | **Pripravljenost za pilot, faza 1 (stanje 1. 12. 2026)** – Faza 1 je pilot s polnoletnimi člani. Začne se 10. 12. 2026. Zadnji dan je 31. 1. 2027 (odločitev j, 1. 12. 2026). Dokument za vsak pogoj faze 1 pove: ali je … |
 | [placila-poti](../../placila-poti.md) | **Plačila Stripe: poti in testi (pilot, 15. 11. 2026)** – Vsaka pot plačila ima test, ki pošlje podpisan dogodek na /api/stripe/webhook (kot Stripe v testnem načinu) in preveri, kar vidi uporabnik: dostop v … |
 | [pomen-crk](../../pomen-crk.md) | **Pomen interaktivnih črk (j, 6. 11. 2026)** – Črka v formuli je klikljiva le, če njen pomen zanesljivo poznamo iz konteksta. Raje nič kot napačno: x₁ v Lagrangevem izreku (kartica »nedoločeni integral«) … |
