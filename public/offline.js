@@ -157,9 +157,9 @@ export function offlineApi(sid, url, opts = {}) {
   if (p === `/api/students/${sid}/practice/next`) {
     const list = pack.tasks[body.topic_id];
     if (!list?.length) return undefined;
-    // Po vrsti, da se naloge ne ponavljajo; ko zmanjka, začnemo znova.
+    // Po vrsti, da se naloge ne ponavljajo; ko zmanjka, gremo v krog (ista naloga nikoli dvakrat zapored).
     const done = new Set(read(QUEUE(sid), []).map((r) => `${r.topic_id}:${r.seed}`));
-    const item = list.find((x) => !done.has(`${body.topic_id}:${x.seed}`)) || list[Math.floor(Math.random() * list.length)];
+    const item = list.find((x) => !done.has(`${body.topic_id}:${x.seed}`)) || list[(list.findIndex((x) => x.seed === lastTask?.seed) + 1) % list.length];
     lastTask = { ...item, topic_id: body.topic_id, attempts: 0, id: `off-${item.seed}` };
     return { task: { id: lastTask.id, mode: "practice", ...offlineTask(item.task, item.answer, checkAnswer) }, state: { level: item.level, streak: 0 }, offline: true };
   }
