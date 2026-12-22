@@ -7,7 +7,7 @@ export const info = {
   naslov: "Ksilem in floem",
   podrocje: "celice",
   predmet: "BIO",
-  opis: "Košček žilnega snopa v vzdolžnem prerezu: po mrtvih celicah ksilema se pretakata voda in mineralne snovi navzgor, po živih sitastih ceveh floema pa sladkorji iz listov v druge dele rastline. Pri dvokaličnicah je med njima kambij, plast celic, ki se delijo. Vmes in zadaj sta vlaknasto tkivo in parenhim, ki snop utrjujeta in shranjujeta snovi. Celice so prikazane skrajšane; v resnici so dolge od desetink milimetra do več milimetrov.",
+  opis: "Košček žilnega snopa v vzdolžnem prerezu: po mrtvih celicah ksilema se pretakata voda in mineralne snovi navzgor, po živih sitastih ceveh floema pa sladkorji iz listov v druge dele rastline. Pri dvokaličnicah je med njima kambij, plast celic, ki se delijo. Vmes in zadaj so vlakna, ki snop utrjujejo, in parenhim, ki shranjuje snovi. Celice so prikazane skrajšane; v resnici so dolge od desetink milimetra do več milimetrov.",
   poskusi: "Preklopi tok med vodo in sladkorji: v katero smer teče vsak?",
   merilo: { m: 300e-6, oznaka: "300 µm" },
 };
@@ -699,11 +699,14 @@ export function zgradi(THREE, ctx = {}) {
     [kambij, kambijPokrov], [KX[0], -0.62, 0.002]);
   const T0 = (sez, izbor) => { const c = sez.slice().sort((a, b2) => izbor(a) - izbor(b2))[0]; return [c[0], Y1, c[1]]; };
   del("lesna-vlakna", "Lesna vlakna", "Dolge mrtve celice z zelo debelo olesenelo steno in ozko svetlino; vode skoraj ne prevajajo, dajejo pa lesu trdnost.", "#a9642c", [tkivoM.lesna], T0(TKIVO.lesna, (c) => Math.abs(c[0] + 0.2) - c[2] * 3));
-  del("parenhim", "Parenhim", "Žive celice s tanko steno med prevajalnimi celicami ksilema in floema; shranjujejo škrob in vodo ter prenašajo snovi počez.", "#9cc060", [tkivoM.parenhim], T0(TKIVO.parenhim, (c) => Math.abs(c[0] - 0.3) - c[2] * 3));
+  del("parenhim", "Parenhim", "Žive celice s tanko steno med prevajalnimi celicami ksilema in floema; shranjujejo škrob in vodo ter prenašajo snovi prečno.", "#9cc060", [tkivoM.parenhim], T0(TKIVO.parenhim, (c) => Math.abs(c[0] - 0.3) - c[2] * 3));
   del("floemska-vlakna", "Floemska vlakna", "Snop vlaken z debelo steno na zunanji strani floema; varuje nežne sitaste cevi. Iz takih vlaken lanu in konoplje delajo platno in vrvi.", "#c9bf8e", [tkivoM.floemska], T0(TKIVO.floemska, (c) => Math.abs(c[0] - 0.52) - c[2] * 3));
   del("tok-vode", "Tok vode", "Voda z mineralnimi snovmi potuje po ksilemu navzgor; vleče jo izhlapevanje iz listov.", "#3f9cff", [vodaM], [xV2 + 0.02, 0.1, -0.04]);
   del("tok-sladkorjev", "Tok sladkorjev", "Sladkorji iz listov potujejo po floemu tja, kjer jih rastlina porablja ali shranjuje, na primer v korenine in plodove.", "#f0a040",
     [sladM], [xS2 - 0.01, -0.2, -0.04]);
+
+  // tkivo leži ob drugih delih in jih ne ovija: ob izbiri sosednjega dela ostane vidno
+  for (const d of deli) if (d.id === "parenhim" || d.id === "lesna-vlakna") d.ovoj = false;
 
   // Ves košček rahlo zasukamo proti privzetemu pogledu, da je prerez viden bolj od spredaj in je snop širši.
   const zasuk = new THREE.Matrix4().makeRotationY(-0.3);

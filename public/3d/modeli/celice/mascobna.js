@@ -225,7 +225,7 @@ export function zgradi(THREE, ctx = {}) {
       if (D > 0 && h < 0) L.push(Math.max(0.4, -h - Math.sqrt(D)));
     };
     vstop(_n.set(0, 0, 0), RSM + 1.7, false);
-    for (const k of KAP_S) vstop(k, 4.9, true);
+    for (const k of KAP_S) vstop(k, 4.9, true); // stena kapilare 3,9 in reža
     for (const [kot, sg] of [[a, 1], [b, -1]]) { // ravnina stika skozi os z, vmes tanka plast medceličnine
       _n.set(Math.sin(kot) * sg, -Math.cos(kot) * sg, 0.12 * Math.sin(kot * 5) * sg).normalize();
       const k = _n.dot(d);
@@ -236,12 +236,22 @@ export function zgradi(THREE, ctx = {}) {
     const h = q.dot(d), zun = -h + Math.sqrt(h * h - q.lengthSq() + ZUNAJ * ZUNAJ);
     return [Math.min(mehka, zun), zun < mehka ? 1 : 0];
   }
+  // Kot točke obrisa celice i (delež u) okoli središča q0. Kotu, pod katerim je vidna kapilara (med dotikalnicama), na vsaki globini
+  // pripada enak delež točk: rob se zato ovije okoli nje tudi pri nizki kakovosti in stena teče vzporedno z njo.
+  const OB_KAP = SOS.map((_, i) => KAP_S.find((k, j) => i === [2, 4][j] || (i + 1) % MEJE.length === [2, 4][j]));
+  function kotObrisa(i, u, q0) {
+    const kap = OB_KAP[i], w = u - Math.floor(u);
+    if (!kap) return w * Math.PI * 2;
+    const x = kap.x - q0.x, y = kap.y - q0.y, D = 2 / 7, k = Math.atan2(y, x), pol = Math.asin(Math.min(0.95, 4.88 / Math.hypot(x, y)));
+    if (w > D) return k + pol + ((w - D) / (1 - D)) * (Math.PI * 2 - 2 * pol);
+    return k - pol * Math.cos((w / D) * Math.PI); // ob dotikalnicah gosteje
+  }
   {
     const pov = [], rez = [], nk = hi ? 96 : 28, nv = hi ? 9 : 4, d = V3(), c = new THREE.Color();
     const barve = { sr: new THREE.Color(0xffd040), rob: new THREE.Color(0xd98812), ovoj: new THREE.Color(0xff9e5e), cit: new THREE.Color(0x5a48b8), mem: new THREE.Color(0xe6defc), jed: new THREE.Color(0x9a62ea), jedT: new THREE.Color(0x4a1aa8), koza: new THREE.Color(0xe2c98c) };
     SOS.forEach((s, i) => {
       // stene celice: obris prereza na več višinah od sprednjega do zadnjega reza
-      const g0 = ploskev((u, v, p) => { const k = u * Math.PI * 2, z = s.zc + (DNO - s.zc) * THREE.MathUtils.clamp(v, 0, 1), q0 = sredCel(i, z); d.set(Math.cos(k), Math.sin(k), 0); return p.copy(d).multiplyScalar(izhod(i, d, q0)[0]).add(q0); }, nk, nv, true);
+      const g0 = ploskev((u, v, p) => { const z = s.zc + (DNO - s.zc) * THREE.MathUtils.clamp(v, 0, 1), q0 = sredCel(i, z), k = kotObrisa(i, u, q0); d.set(Math.cos(k), Math.sin(k), 0); return p.copy(d).multiplyScalar(izhod(i, d, q0)[0]).add(q0); }, nk, nv, true);
       { // zunanji rob kosa je prerezan: tam se vidi maščoba, drugod membrana
         const p = g0.attributes.position, a = new Float32Array(p.count * 3), v = V3();
         for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); c.copy(barve.koza); if (v.length() > ZUNAJ - 0.05) c.copy(barve.sr).lerp(barve.rob, 0.35); a.set([c.r, c.g, c.b], k * 3); }
@@ -252,9 +262,9 @@ export function zgradi(THREE, ctx = {}) {
       for (const zadaj of [false, true]) {
       const q0 = zadaj ? sredCel(i, DNO) : s.q, sg = zadaj ? -1 : 1;
       const pos = [], nor = [], col = [], idx = [], vrst = zadaj ? [0, 0.6, 1, 1.0001, 1.12, 1.121, 1.88, 1.881, 2] : hi ? [0, 0.3, 0.6, 0.85, 1, 1.0001, 1.12, 1.121, 1.5, 1.88, 1.881, 2] : [0, 0.6, 1, 1.0001, 1.12, 1.121, 1.88, 1.881, 2];
-      const zunPas = []; for (let a = 0; a <= nk; a++) { const k = (a / nk) * Math.PI * 2; zunPas.push(izhod(i, d.set(Math.cos(k), Math.sin(k), 0), q0)); }
+      const zunPas = []; for (let a = 0; a <= nk; a++) { const k = kotObrisa(i, a / nk, q0); zunPas.push(izhod(i, d.set(Math.cos(k), Math.sin(k), 0), q0)); }
       for (let a = 0; a <= nk; a++) {
-        const k = (a / nk) * Math.PI * 2; d.set(Math.cos(k), Math.sin(k), 0);
+        const k = kotObrisa(i, a / nk, q0); d.set(Math.cos(k), Math.sin(k), 0);
         const [R, rezan] = zunPas[a], dk = s.jedro == null || zadaj ? 9 : Math.abs(Math.atan2(Math.sin(k - s.jedro), Math.cos(k - s.jedro))) * R / 7.5;
         const J = rezan ? 0 : Math.sqrt(Math.max(0, 1 - dk * dk)), T = rezan ? 0.02 : 2.1 + 2.2 * J, Rk = R - T;
         for (const t of vrst) {
@@ -344,7 +354,7 @@ export function zgradi(THREE, ctx = {}) {
   // eritrociti v kapilari (dvojno vbočene ploščice) in jedra endotelijskih celic na njeni steni
   const erPr = [];
   for (let i = 0; i <= 10; i++) { const t = i / 10, r = 3 * Math.sin((t * Math.PI) / 2); erPr.push(new THREE.Vector2(r, 0.95 * (0.35 + 1.1 * (r / 3) ** 2 - 0.9 * (r / 3) ** 4) * Math.cos((t * Math.PI) / 2) ** 0.4)); }
-  const erGeo = (() => { const g = new THREE.LatheGeometry([...erPr.slice().reverse().map((v) => new THREE.Vector2(v.x, -v.y)), ...erPr.slice(1)], q(16)); g.computeVertexNormals(); return g; })();
+  const erGeo = (() => { const g = new THREE.LatheGeometry([...erPr.slice().reverse().map((v) => new THREE.Vector2(v.x, -v.y)), ...erPr.slice(1)], q(16)); g.computeVertexNormals(); { const n = g.attributes.normal, nT = g.parameters.points.length, z = n.count - nT, a = new THREE.Vector3(), b = new THREE.Vector3(); for (let i = 0; i < nT; i++) { a.fromBufferAttribute(n, i).add(b.fromBufferAttribute(n, z + i)).normalize(); n.setXYZ(i, a.x, a.y, a.z); n.setXYZ(z + i, a.x, a.y, a.z); } } return g; })();
   const nEr = hi ? 16 : 10, nEnd = 6;
   const eritrociti = new THREE.InstancedMesh(erGeo, mat(B.hemoglobin, { roughness: 0.36 }), nEr);
   const endo = new THREE.InstancedMesh(new THREE.SphereGeometry(1, q(14), q(10)), mat(B.jedro, { roughness: 0.32 }), nEnd);
@@ -552,6 +562,8 @@ export function zgradi(THREE, ctx = {}) {
     deli,
     nadzor,
     oder: "celica",
+    // kader za največjo celico z obročem sosed, z rezervo pod gumbi nad odrom
+    okvir: { sredisce: [0, 0.04, 0], polmer: 1.14 },
     korak(t) {
       if (!gib) return;
       group.rotation.y = Math.sin(t * 0.15) * 0.04;

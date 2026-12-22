@@ -8,7 +8,7 @@ export const info = {
   naslov: "Celica koreninskega laska",
   podrocje: "celice",
   predmet: "BIO",
-  opis: "Celica povrhnjice korenine z dolgim cevastim izrastkom, ki poveča površino za vpijanje vode in mineralnih snovi iz prsti. Lasek je skrajšan: v resnici je lahko dolg do 1 mm, to je 20-krat več od telesa celice. Korenina in prst sta prerezani: pod povrhnjico je skorja, po kateri voda potuje naprej proti žilam, zgoraj so zrnca prsti z vodo in zrakom v porah.",
+  opis: "Celica povrhnjice korenine z dolgim cevastim izrastkom, ki poveča površino za vpijanje vode in mineralnih snovi iz prsti. Lasek je skrajšan: v resnici je lahko dolg do 1 mm, to je približno 20-krat toliko kot telo celice. Korenina in prst sta prerezani: pod povrhnjico je skorja, po kateri voda potuje naprej proti žilam, zgoraj so zrnca prsti z vodo in zrakom v porah.",
   poskusi: "Tapni vakuolo in vstop vode z osmozo: zakaj voda teče iz prsti v lasek?",
   merilo: { m: 135e-6, oznaka: "135 µm" },
 };
@@ -401,11 +401,11 @@ export function zgradi(THREE, ctx = {}) {
   }
   const citoskelet = V.vlakna(aktK, 0.0014, BV.citoskelet, { sij: 0.45, seg: hi ? 60 : 24, rad: 3 });
   // Golgijev aparat: kupčki ukrivljenih ploščatih cistern v lasku
-  const golG = preoblikuj(new THREE.CylinderGeometry(1, 1, 1, q(18), 1), (v) => { v.x *= 0.016; v.z *= 0.011; v.y = v.y * 0.0024 - 900 * (v.x * v.x + v.z * v.z) * 0.12; });
+  const golG = preoblikuj(new THREE.CylinderGeometry(1, 1, 1, q(18), 1), (v) => { v.x *= 0.016; v.z *= 0.011; v.y = v.y * 0.0024 - 900 * (v.x * v.x + v.z * v.z) * 0.02; }); // rahlo ukrivljene, da cel kupček ostane v tanki plasti citoplazme
   const golSez = [];
   for (let i = 0; i < (hi ? 7 : 4); i++) {
     const u = 0.35 + rnd() * 0.5, psi = Math.PI * (1.25 + rnd() * 0.5);
-    const c = vtisni(lasek(D_MEM + 0.014)(u, psi, new THREE.Vector3()), D_MEM + 0.012, 0.009), n = lasek(0)(u, psi, new THREE.Vector3()).sub(c).normalize();
+    const c = vtisni(lasek(D_MEM + 0.014)(u, psi, new THREE.Vector3()), D_MEM + 0.008, 0.013), n = lasek(0)(u, psi, new THREE.Vector3()).sub(c).normalize();
     const q0 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
     for (let k = 0; k < 4; k++) golSez.push({ p: c.clone().addScaledVector(n, (k - 1.5) * 0.0042), r: q0, s: new THREE.Vector3(1 - Math.abs(k - 1.5) * 0.12, 1, 1 - Math.abs(k - 1.5) * 0.12) });
   }
@@ -472,9 +472,10 @@ export function zgradi(THREE, ctx = {}) {
       for (let k = 0; k < p.count; k++) {
         lo.fromBufferAttribute(p, k);
         const t = sum(lo.x * 26 + i, lo.y * 26, lo.z * 26), pik = sum(lo.x * 90 + 7, lo.y * 90, lo.z * 90 + i);
-        cc.set(g.barva).multiplyScalar((rez ? 1.02 : 0.74) + (rez ? 0.05 : 0.16) * t);
+        const pol = gladko(0.15, 0.6, Math.hypot(lo.x - g.x, lo.y - g.y) / g.r); // proti polu zrna se trikotniki zožijo: tam bi pike risale vetrnico
+        cc.set(g.barva).multiplyScalar((rez ? 1.02 : 0.74) + (rez ? 0.05 : 0.16 * pol) * t);
         if (rez) { cc.multiplyScalar(1 - 0.28 * gladko(0.72, 1, Math.hypot(lo.x - g.x, lo.y - g.y) / g.r)); col.push(cc.r, cc.g, cc.b); continue; } // mreža reza je žarkasta: močnejši šum bi risal vrtince
-        if (pik > 0.45) cc.lerp(sv, 0.4); else if (pik < -0.5) cc.lerp(tm, 0.35);
+        if (pik > 0.45) cc.lerp(sv, 0.4 * pol); else if (pik < -0.5) cc.lerp(tm, 0.35 * pol);
         col.push(cc.r, cc.g, cc.b);
       }
       geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
@@ -600,7 +601,7 @@ export function zgradi(THREE, ctx = {}) {
   del("osmoza", "Vstop vode z osmozo", "Molekule vode prehajajo iz prsti skozi steno in membrano v celico, ker je raztopina v celici bolj koncentrirana kot voda v prsti (nižji vodni potencial).", "#2f86ff",
     [molekule], poti[3].pot.getPointAt(0.42).toArray());
 
-  group.userData.preizkus = { mitSez, ribP, vezSez, golSez, erK, aktK, D_MEM, fCel, fVak, zrna, polmerZrna, ionSez, nZunaj, poti, J, ea, eb, ec, SK, B2, AX, AY, L, RL };
+  group.userData.preizkus = { mitSez, ribP, vezSez, golgi, erK, aktK, D_MEM, fCel, fVak, zrna, polmerZrna, ionSez, nZunaj, poti, J, ea, eb, ec, SK, B2, AX, AY, L, RL };
   // Ves prizor pomanjšamo in poravnamo na sredino, da gresta v kader tudi skorja in prst.
   {
     const M = new THREE.Matrix4().makeScale(0.89, 0.89, 0.89).setPosition(-SR.x * 0.89, -SR.y * 0.89, 0.12);
@@ -612,7 +613,7 @@ export function zgradi(THREE, ctx = {}) {
   const nadzor = [
     {
       tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Prerez"], ["cela", "Cela celica"]], vrednost: "prerez",
-      ob: (v) => { const cela = v === "cela"; for (const m of [stenaPokrov, sosed.pokrov, skorja.pokrov]) m.visible = cela; for (const m of [stenaRez, membrana, citRez, vakRob, jRob, sosed.rez, skorja.rez]) m.visible = !cela; },
+      ob: (v) => { const cela = v === "cela"; for (const m of [stenaPokrov, sosed.pokrov, skorja.pokrov]) m.visible = cela; for (const m of [stenaRez, membrana, citRez, vakRob, sosed.rez, skorja.rez, citoplazma, vakuola, jedro, mitohondriji, mesicki, golgi, er, ribosomi, citoskelet, kanalcki]) m.visible = !cela; }, // notranjosti cele celice se ne vidi
     },
   ];
   if (ctx.zacetek && ctx.zacetek.prikaz) { nadzor[0].vrednost = ctx.zacetek.prikaz; nadzor[0].ob(ctx.zacetek.prikaz); }

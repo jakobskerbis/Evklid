@@ -506,19 +506,19 @@ export function zgradi(THREE, ctx = {}) {
     if (palM) del("palicice", "Paličice", "Cellulae bacilliferae", "Vitke čutnice (imenujemo jih tudi paličnice) z dolgim valjastim zunanjim členkom; zaznajo že zelo šibko svetlobo, ne ločijo pa barv. Zunaj rumene pege jih je okoli 20-krat več kot čepkov.", "#b27ccc", palM, [xd - 6, 34, B - 4], { povecava: "celica-palicica-cepek" });
     del("cepki", "Čepki", "Cellulae coniferae", fovea ? "V jamici rumene pege so samo čepki, tanki in tesno skupaj; zato tu vidimo najostreje in v barvah." : "Čutnice (imenujemo jih tudi čepnice) s stožčastim zunanjim členkom; delujejo pri dnevni svetlobi in nam omogočajo barvni vid.", "#eaa648", cepM, fovea ? [10, 30, B - 4] : [xc, 28, B - 3], { povecava: "celica-palicica-cepek" });
     del("zunanja-mejna-membrana", "Zunanja mejna membrana", "Stratum limitans externum", "Ni prava membrana, temveč vrsta stikov med čutnicami in Müllerjevimi celicami; loči členke od jeder.", "#f2dbe6", [olm], [xd + 8, 0.5, 4], { skrijTocko: true });
-    del("zunanji-jedrni-sloj", "Zunanji jedrni sloj", "Stratum nucleare externum", "Jedra paličic in čepkov, naložena v več vrstah; jedra čepkov so večja in ležijo tik pod zunanjo mejno membrano.", "#6650b4", [onlJ, onl], [xd, -24, B]);
+    del("zunanji-jedrni-sloj", "Zunanji jedrni sloj", "Stratum nucleare externum", "Jedra paličic in čepkov, naložena v več vrstah; jedra čepkov so večja in ležijo tik pod zunanjo mejno membrano.", "#6650b4", [onlJ, onl], [xd, -24, B], { ovoj: false });
     del("zunanji-pleksiformni-sloj", "Zunanji pleksiformni sloj", "Stratum plexiforme externum", "Tu se čutnice s sinapsami povežejo z bipolarnimi in horizontalnimi celicami.", "#eab4c0", [opl, sinM], [xd, yMid("onl", "opl", xd), B], { skrijTocko: true });
     del("horizontalne-celice", "Horizontalne celice", "Neurocyti horizontales", "Povezujejo sosednje čutnice vodoravno in poudarijo meje med svetlim in temnim (kontrast).", "#f08a5d", [veriga[1][0]], [xh, yh, zf]);
     del("bipolarne-celice", "Bipolarne celice", "Neurocyti bipolares", "Prenašajo signal od čutnic do ganglijskih celic.", "#5aa6ea", [veriga[2][0]], [xb, yb, zf]);
     del("amakrine-celice", "Amakrine celice", "Neurocyti amacrini", "Celice brez aksona, ki v notranjem pleksiformnem sloju povezujejo bipolarne in ganglijske celice; pomagajo zaznati gibanje.", "#46c2a2", [veriga[3][0]], [xa, ya, zf]);
     del("mullerjeve-celice", "Müllerjeve celice", "Gliocyti radiales", "Oporne celice, ki segajo čez skoraj vso debelino mrežnice: držijo jo skupaj, hranijo nevrone in odstranjujejo odvečne snovi. Noge ob steklovini tvorijo notranjo mejno membrano.", "#b23a78", [mulM], [mulX[1], yINLm(mulX[1]), B + 2]);
     if (zile) del("mreznicne-zile", "Mrežnične žile", "Arteriolae et venulae retinae", "Drobne veje osrednje mrežnične arterije hranijo notranje plasti mrežnice; čutnice hrani žilnica. V jamici rumene pege žil ni, zato ne ovirajo svetlobe.", "#d8434e", zile, [A + 3, yz(6), 6]);
-    del("notranji-jedrni-sloj", "Notranji jedrni sloj", "Stratum nucleare internum", "Jedra bipolarnih, horizontalnih, amakrinih in Müllerjevih (opornih) celic.", "#7d63c4", [inl, inlJ], [xd, yMid("opl", "inl", xd), B], { skrijTocko: true });
+    del("notranji-jedrni-sloj", "Notranji jedrni sloj", "Stratum nucleare internum", "Jedra bipolarnih, horizontalnih, amakrinih in Müllerjevih (opornih) celic.", "#7d63c4", [inl, inlJ], [xd, yMid("opl", "inl", xd), B], { skrijTocko: true, ovoj: false });
     del("notranji-pleksiformni-sloj", "Notranji pleksiformni sloj", "Stratum plexiforme internum", "Tu se bipolarne in amakrine celice s sinapsami povežejo z dendriti ganglijskih celic; sinapse ležijo v petih podslojih.", "#e6aeba", [ipl], [xd, yMid("inl", "ipl", xd), B], { skrijTocko: true });
     del("ganglijske-celice", "Ganglijske celice", "Neurocyti ganglionares", "Največji nevroni mrežnice; njihovi aksoni gredo po vidnem živcu v možgane.", "#f2d35c", [veriga[4][0], ganJ, gcl], [xg, yg, zf]);
     del("veriga-cutnic", "Pot signala v čutnici", "Fibra photoreceptoria", "Vlakno čutnice vodi signal od jedra do sinapse v zunanjem pleksiformnem sloju.", "#f0b45e", [veriga[0], ...veriga.slice(5)].map((v) => v[0]), [cepT[24].x, cepT[24].y, zf + 1.5], { skrijTocko: true });
     del("sloj-zivcnih-vlaken", "Sloj živčnih vlaken", "Stratum neurofibrarum", "Aksoni ganglijskih celic tečejo vzporedno s površino do slepe pege, kjer skupaj zapustijo oko kot vidni živec.", "#f0cfb4", [nfl], [xd, yMid("gcl", "nfl", xd), B]);
-    del("notranja-mejna-membrana", "Notranja mejna membrana", "Stratum limitans internum", "Gladka meja med mrežnico in steklovino; iz te strani pride svetloba.", "#bfe6ee", [ilm], [xd, Y("ilm", xd, B) - 1, B], { skrijTocko: true });
+    del("notranja-mejna-membrana", "Notranja mejna membrana", "Stratum limitans internum", "Gladka meja med mrežnico in steklovino; s te strani pride svetloba.", "#bfe6ee", [ilm], [xd, Y("ilm", xd, B) - 1, B], { skrijTocko: true });
   }
 
   // fotoni: svetle točke, ki potujejo po žarku navzgor
@@ -575,7 +575,7 @@ export function zgradi(THREE, ctx = {}) {
 
   const nadzor = [
     {
-      tip: "izbira", id: "mesto", oznaka: "Del mrežnice", moznosti: [["obrobje", "Zunaj rumene pege"], ["pega", "Rumena pega"]], vrednost: "obrobje",
+      tip: "izbira", id: "mesto", oznaka: "Del mrežnice", moznosti: [["obrobje", "Zunaj rumene pege"], ["pega", "Jamica rumene pege"]], vrednost: "obrobje",
       ob: (v) => { fovea = v === "pega"; sestavi(); if (!gib) prikazFotonov(); t0 = zadnji; },
     },
     { tip: "gumb", id: "svetloba", oznaka: "Pošlji svetlobo", ob: () => { t0 = zadnji; } },

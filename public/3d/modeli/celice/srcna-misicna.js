@@ -22,7 +22,7 @@ export function zgradi(THREE, ctx = {}) {
   const odpad = [];
   let deli = [];
   const V = videzCelic(THREE, { hi, odpad });
-  const { zlij, naPloskev, zapomni, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
+  const { zlij, grad, naPloskev, zapomni, lupinaPolja, obris, naGlobino } = poljeCelic(THREE);
 
   // ---------- orodja (kot v zivalska.js) ----------
   let seme = 7;
@@ -208,7 +208,21 @@ export function zgradi(THREE, ctx = {}) {
   // uv površine: v = dolžina v sarkomerah, u = obseg
   function uvPovrsine(g, tNa) { const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const [t, a] = tNa(p.getX(i), p.getY(i), p.getZ(i)); u.setXY(i, a * 2, t / SAR); } return g; }
   const tMreze = (x, y, z) => { if (x < X_VEJ) return [x, Math.atan2(z, y) / Math.PI]; const a = blizu(0, x, y), b = blizu(1, x, y), m = a[0] < b[0] ? a : b; return [m[1], Math.atan2(z, m[0]) / Math.PI]; };
-  for (const c of CEL) { const g = lupinaPolja(c.f, c.M, H3); c.zadaj = uvPovrsine(g.zadaj, tMreze); c.spredaj = uvPovrsine(g.spredaj, tMreze); c.O = obris(c.f, c.M, H2); }
+  // Rob ob disku je oster: oglišča mreže tik ob njem gredo točno na črto diska, sicer bi bil v pogledu cele celice nazobčan.
+  function naCrtoDiska(g) {
+    const p = g.attributes.position, n = g.attributes.normal, a = v3(0, 0, 0), e = 1e-3;
+    for (let i = 0; i < p.count; i++) {
+      a.fromBufferAttribute(p, i);
+      const dk = DISKI.reduce((u, w) => (w.C.distanceToSquared(a) < u.C.distanceToSquared(a) ? w : u)), r = Math.abs(a.z) < 1e-6;
+      if (dk.C.distanceTo(a) > 0.32 || Math.abs(fMreza(a.x, a.y, a.z)) > H3 * 0.7) continue;
+      const odDisk = () => { const s = stran(dk, a.x, a.y), gx = (stran(dk, a.x + e, a.y) - s) / e, gy = (stran(dk, a.x, a.y + e) - s) / e, q2 = gx * gx + gy * gy; return [s, gx / q2, gy / q2, Math.abs(s) / Math.sqrt(q2)]; };
+      if (odDisk()[3] > H3 * 0.6) continue;
+      for (let k = 0; k < 5; k++) { const [s, gx, gy] = odDisk(); a.x -= s * gx; a.y -= s * gy; naPloskev(fMreza, a, 0, r, 1); }
+      if (r) a.z = 0;
+      p.setXYZ(i, a.x, a.y, a.z); grad(fMreza, a.x, a.y, a.z, a).normalize(); n.setXYZ(i, a.x, a.y, a.z);
+    }
+  }
+  for (const c of CEL) { const g = lupinaPolja(c.f, c.M, H3); naCrtoDiska(g.zadaj); naCrtoDiska(g.spredaj); c.zadaj = uvPovrsine(g.zadaj, tMreze); c.spredaj = uvPovrsine(g.spredaj, tMreze); c.O = obris(c.f, c.M, H2); }
 
   // ---------- sarkolema ----------
   const slMat = mat("#c8404e", { map: progeTex, roughness: 0.48 }), sosMat = mat("#d08a90", { map: progeTex, roughness: 0.48 });
@@ -481,6 +495,7 @@ export function zgradi(THREE, ctx = {}) {
   // eritrocit: vbokla ploščica, v kapilari rahlo upognjena
   const eG = new THREE.LatheGeometry([[0, -0.32], [0.3, -0.36], [0.6, -0.52], [0.84, -0.5], [0.97, -0.28], [1, 0], [0.97, 0.28], [0.84, 0.5], [0.6, 0.52], [0.3, 0.36], [0, 0.32]].map(([r, y]) => new THREE.Vector2(Math.max(1e-4, r), y * 0.62)), hi ? 28 : 12);
   { const p = eG.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + 0.32 * p.getX(i) * p.getX(i)); eG.computeVertexNormals(); }
+  { const n = eG.attributes.normal, nT = eG.parameters.points.length, z = n.count - nT, a = new THREE.Vector3(), b = new THREE.Vector3(); for (let i = 0; i < nT; i++) { a.fromBufferAttribute(n, i).add(b.fromBufferAttribute(n, z + i)).normalize(); n.setXYZ(i, a.x, a.y, a.z); n.setXYZ(z + i, a.x, a.y, a.z); } } // brez vidnega šiva
   const eriM = new THREE.InstancedMesh(eG, mat(ERI, { roughness: 0.3, clearcoat: 0.8 }), eri.length);
   eri.forEach((e, i) => { o.position.copy(e.p); o.rotation.set(0, 0, e.a - Math.PI / 2); o.scale.setScalar(e.r); o.updateMatrix(); eriM.setMatrixAt(i, o.matrix); });
   telo.add(kapZid, kapNot, kapRob, kapPok, endM, eriM);
@@ -503,7 +518,7 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- deli ----------
   const ob = (k, s, t, z = 0.01) => { sled(k, s, t, _p); return [_p.x, _p.y, z]; };
-  del("sarkolema", "Sarkolema", "Celična membrana srčne mišične celice (v prerezu dvosloj, debelina povečana); skozi njo vstopajo kalcijevi ioni, ki sprožijo vsak utrip.", "#b8424f", [memZadaj, memPokrov, memRob, beljS], naPloskev(fMreza, v3(-0.3, -0.2, 0), -0.004, true, 4).setZ(0.0012).toArray());
+  del("sarkolema", "Sarkolema", "Celična membrana srčne mišične celice (v prerezu dvosloj, debelina povečana); skozi njo vstopajo kalcijevi ioni, ki sprožijo vsako krčenje.", "#b8424f", [memZadaj, memPokrov, memRob, beljS], naPloskev(fMreza, v3(-0.3, -0.2, 0), -0.004, true, 4).setZ(0.0012).toArray());
   del("sarkoplazma", "Sarkoplazma", "Citoplazma celice z glikogenom in mioglobinom; zapolnjuje prostor med miofibrilami in ob polih jeder.", "#5b4bb0", [prerez], [jedra[1][0] + jedra[1][1] + 0.014, 0, 0.001]);
   del("jedro", "Jedro", "Eno ali dve jedri ležita v sredini celice (pri skeletni mišici so ob robu); celice srca se po rojstvu skoraj ne delijo več.", Bc.jedro, [jedroM, jedroRob], [jedra[0][0], RJ * 0.97, 0.0025]);
   del("nukleoplazma", "Nukleoplazma", "Notranjost jedra z dednim zapisom (DNK).", "#a565f0", [nukM, nitM], [jedra[1][0] - 0.03, 0, -0.04]);
@@ -524,7 +539,7 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- nadzor in utrip ----------
   let utrip = true;
-  const SAMO_CELA = [memPokrov, sosPokrov, obrociPok, kapPokrov, kapPok], SAMO_PREREZ = [memRob, sosRob, prerez, mfM, srM, tCev, mitM, glikogen, diski, stikM, dezM, jedroRob, nukM, nitM, jedroM, kapNot, kapRob, eriM];
+  const SAMO_CELA = [memPokrov, sosPokrov, obrociPok, kapPokrov, kapPok], SAMO_PREREZ = [memRob, sosRob, prerez, beljS, mfM, srM, tCev, mitM, glikogen, diski, stikM, dezM, jedroRob, nukM, nitM, jedroM, kapNot, kapRob, eriM];
   const pokazi = (cela) => { SAMO_CELA.forEach((m) => { m.visible = cela; }); SAMO_PREREZ.forEach((m) => { m.visible = !cela; }); };
   pokazi(false);
   const nadzor = [

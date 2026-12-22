@@ -191,11 +191,17 @@ test("3D ploskev iz polja razdalj: trikotniki in normale gledajo ven, notranja p
 
 test("3D koreninski lasek: organeli ležijo v citoplazmi, ne v vakuoli in ne v steni", { skip }, async () => {
   for (const kakovost of ["visoka", "nizka"]) {
-    const { r } = await zgradi("celice/koreninski-lasek", {}, kakovost), { fCel, fVak, D_MEM, mitSez, ribP, vezSez, golSez, erK, aktK } = r.group.userData.preizkus;
-    const T = { mitohondrij: [mitSez.map((x) => x.p), 0.0085], ribosom: [ribP, 0.002], mešiček: [vezSez.map((x) => x.p), 0], golgi: [golSez.map((x) => x.p), 0], er: [erK.flatMap((k) => k.getPoints(80)), 0.002], aktin: [aktK.flatMap((k) => k.getPoints(80)), 0.001] };
+    const { THREE, r } = await zgradi("celice/koreninski-lasek", {}, kakovost), { fCel, fVak, D_MEM, mitSez, ribP, vezSez, golgi, erK, aktK } = r.group.userData.preizkus;
+    const T = { mitohondrij: [mitSez.map((x) => x.p), 0.0085], ribosom: [ribP, 0.002], mešiček: [vezSez.map((x) => x.p), 0], er: [erK.flatMap((k) => k.getPoints(80)), 0.002], aktin: [aktK.flatMap((k) => k.getPoints(80)), 0.001] };
     for (const [ime, [tocke, r0]] of Object.entries(T)) for (const p of tocke) {
       assert.ok(fVak(p.x, p.y, p.z) >= r0, `${kakovost}: ${ime} je v vakuoli`);
       assert.ok(fCel(p.x, p.y, p.z) <= -D_MEM, `${kakovost}: ${ime} je v steni ali membrani`);
+    }
+    // Golgi stacks are wide compared with the cytoplasm layer: every vertex counts, not only the centre
+    const M = new THREE.Matrix4(), v = new THREE.Vector3(), g = golgi.geometry.attributes.position;
+    for (let i = 0; i < golgi.count; i++) for (let k = 0; k < g.count; k++) {
+      golgi.getMatrixAt(i, M); v.fromBufferAttribute(g, k).applyMatrix4(M);
+      assert.ok(fVak(v.x, v.y, v.z) > -0.0008 && fCel(v.x, v.y, v.z) < -D_MEM + 0.0008, `${kakovost}: Golgijev aparat sega iz citoplazme`);
     }
     r.dispose();
   }
@@ -257,6 +263,71 @@ test("3D mrežnica: jedra so v svojih slojih, v jamici ni paličice", { skip }, 
       assert.ok(y < Y(zg, x, z) + 1 && y > Y(sp, x, z) - 1, `${mesto}: jedro sloja ${id} je na y = ${y.toFixed(0)} (sloj ${Y(sp, x, z).toFixed(0)} … ${Y(zg, x, z).toFixed(0)})`);
     }
     assert.equal(del(r, "veriga-cutnic").meshes.length, mesto === "pega" ? 1 : 2, `${mesto}: v verigi je napačno število čutnic`);
+    r.dispose();
+  }
+});
+
+// ---------- added after review 2 of PR #1613 ----------
+test("3D prenovljene celice: v pogledu cele celice se da vsak našteti del res videti (ni za neprozorno steno)", { skip }, async () => {
+  for (const pot of ["celice/srcna-misicna", "celice/koreninski-lasek", "celice/ksilem-floem"]) {
+    const { THREE, r } = await zgradi(pot, { prikaz: "cela" }), zarek = new THREE.Raycaster(), M = new THREE.Matrix4(), smer = new THREE.Vector3();
+    r.group.updateMatrixWorld(true);
+    const ovire = []; r.group.traverse((o) => { if (o.isMesh && viden(o) && !(o.material.transparent && o.material.opacity < 0.75)) { o.material.side = THREE.DoubleSide; ovire.push(o); } });
+    const SMERI = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) SMERI.push(new THREE.Vector3(x, y, z).normalize());
+    const seVidi = (m) => {
+      const p = m.geometry.attributes.position, n = 60, N = m.isInstancedMesh ? m.count : 1;
+      for (let i = 0; i < n; i++) {
+        M.copy(m.matrixWorld); if (m.isInstancedMesh) { m.getMatrixAt(Math.floor((i * N) / n), M); M.premultiply(m.matrixWorld); }
+        const t = new THREE.Vector3().fromBufferAttribute(p, Math.floor(((i * 0.618034) % 1) * p.count)).applyMatrix4(M);
+        for (const s of SMERI) {
+          zarek.set(t.clone().addScaledVector(s, 4), smer.copy(s).negate()); zarek.far = 4 - 0.004;
+          if (!zarek.intersectObjects(ovire.filter((o) => o !== m), false).length) return true;
+        }
+      }
+      return false;
+    };
+    for (const d of r.deli) assert.ok(d.meshes.some((m) => m.isMesh && viden(m) && seVidi(m)), `${pot}: del ${d.id} je na seznamu, a ga v celi celici ni mogoče videti`);
+    r.dispose();
+  }
+});
+
+test("3D prenovljenih pet: izbira dela ne skrije plasti ali tkiva, ki ga ne ovija", { skip }, async () => {
+  const { mrezeOvojev } = await import("../../public/3d/ovoji.js");
+  const NIKOLI = [["organi/mreznica", ["notranji-jedrni-sloj", "zunanji-jedrni-sloj"]], ["celice/ksilem-floem", ["parenhim", "lesna-vlakna"]]];
+  for (const kakovost of ["visoka", "nizka"]) for (const [pot, ids] of NIKOLI) for (const mesto of pot.includes("mrez") ? ["obrobje", "pega"] : [""]) {
+    const { THREE, r } = await zgradi(pot, {}, kakovost); if (mesto) r.nadzor.find((n) => n.id === "mesto").ob(mesto);
+    r.group.updateMatrixWorld(true);
+    const deli = r.deli, plasti = ids.map((id) => [id, new Set(deli.find((d) => d.id === id).meshes)]);
+    for (const d of deli) {
+      const skrite = mrezeOvojev(THREE, deli, d, { group: r.group });
+      for (const [id, M] of plasti) if (d.id !== id) assert.ok(!skrite.some((m) => M.has(m)), `${pot} ${mesto}: izbira dela ${d.id} skrije ${id}`);
+    }
+    r.dispose();
+  }
+});
+
+test("3D maščobna celica: sosedi se ovijeta okoli kapilare v vsej dolžini, koordinate so veljavne", { skip }, async () => {
+  for (const kakovost of ["visoka", "nizka"]) {
+    const { THREE, r } = await zgradi("celice/mascobna", {}, kakovost); let G; r.group.traverse((o) => { if (o.userData.sosede) G = o; });
+    const { KAP_S, mere, RSM } = G.userData.sosede, V = [0, 1, 2].map(() => new THREE.Vector3()), t = new THREE.Vector3();
+    for (const s of [10, 100]) {
+      r.nadzor[0].ob(s);
+      const C = KAP_S.map((c) => c.clone().setLength(c.length() - RSM + mere().Rc)); let naj = Infinity;
+      for (const m of del(r, "sosednje-celice").meshes) {
+        const p = m.geometry.attributes.position, ix = m.geometry.index?.array, n = ix ? ix.length : p.count;
+        assert.ok(p.array.every(Number.isFinite), "neveljavna koordinata");
+        for (let i = 0; i < n; i += 3) {
+          V.forEach((v, k) => v.fromBufferAttribute(p, ix ? ix[i + k] : i + k));
+          if (C.every((c) => V.every((v) => Math.hypot(v.x - c.x, v.y - c.y) > 25))) continue;
+          for (let a = 0; a <= 10; a++) for (let b = 0; b <= 10 - a; b++) {
+            t.set(0, 0, 0).addScaledVector(V[0], a / 10).addScaledVector(V[1], b / 10).addScaledVector(V[2], (10 - a - b) / 10);
+            if (t.z < -40.5 || t.z > -6.4) continue; // the capillary is 34 µm long
+            for (const c of C) naj = Math.min(naj, Math.hypot(t.x - c.x, t.y - c.y));
+          }
+        }
+      }
+      assert.ok(naj > 4.3 && naj < 6, `${kakovost}, ${s} %: soseda je ${naj.toFixed(2)} µm od osi kapilare (stena 3,9 µm)`);
+    }
     r.dispose();
   }
 });
