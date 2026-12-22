@@ -99,3 +99,57 @@ test("AUDIT-257 (pregled 2): past_due brez zapomnjenega dne (prvi klic po neuspe
     assert.ok(Math.abs(spent - 0.6) < 1e-9, `staro okno od 30. 9.: ${spent} (brez dneva iz zadnjega plačila 0,3)`);
   });
 });
+
+// AUDIT-268: ostanki AUDIT-257. Okno po preklopu paketa ohrani dan sidra starega okna, letna naročnina z 29. 2. ga ohrani
+// po obnovitvi, prikazani konec okna (brezplačni rep po dnevih) pa je vedno začetek naslednjega okna.
+const okno = (api, sid) => [api.aiUsage.periodOf(sid), api.aiUsage.periodEndOf(sid)].map((x) => x.slice(0, 16));
+const placaj = (api, pid, id, od, do_) =>
+  api.paidPeriods.record(pid, { id, subscription: "sub_a", currency: "eur", customer_address: { country: "SI" }, lines: { data: [{ amount: 999, period: { start: Date.parse(od) / 1000, end: Date.parse(do_) / 1000 } }] } });
+const narocnina = (db, pid, plan, konec) =>
+  db.prepare("UPDATE parents SET sub_status = 'active', sub_plan = ?, sub_seats = 1, sub_period_end = ?, sub_id = 'sub_a', stripe_customer_id = 'cus_a', trial_ends_at = '2020-01-01T00:00:00Z' WHERE id = ?").run(plan, konec, pid);
+
+test("AUDIT-268: preklop mesečno (sidro 31.) → letno: staro okno velja do 31. 10., ne do 30. 10.", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-10-01T00:10:00Z") });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    const ob = (iso) => (t.mock.timers.setTime(Date.parse(iso)), okno(api, sid));
+    narocnina(db, pid, "evklid_1_month", "2027-10-31T00:10:00.000Z");
+    placaj(api, pid, "in_1", "2027-09-30T00:10:00Z", "2027-10-31T00:10:00Z");
+    assert.deepEqual(ob("2027-10-05T12:00:00Z"), ["2027-09-30T00:10", "2027-10-31T00:10"]);
+    // 10. 10. letni paket: Stripe sidro prestavi na 10.
+    t.mock.timers.setTime(Date.parse("2027-10-10T00:10:00Z"));
+    narocnina(db, pid, "evklid_1_year", "2028-10-10T00:10:00.000Z");
+    placaj(api, pid, "in_2", "2027-10-10T00:10:00Z", "2028-10-10T00:10:00Z");
+    assert.deepEqual(ob("2027-10-11T00:10:00Z"), ["2027-09-30T00:10", "2027-10-31T00:10"]);
+    assert.deepEqual(ob("2027-10-30T01:10:00Z"), ["2027-09-30T00:10", "2027-10-31T00:10"], "30. 10. še ni novega okna");
+    assert.deepEqual(ob("2027-10-31T01:10:00Z"), ["2027-10-31T00:10", "2027-11-30T00:10"]);
+    assert.deepEqual(ob("2027-11-30T01:10:00Z"), ["2027-11-30T00:10", "2027-12-31T00:10"], "dan 31. ostane");
+  });
+});
+
+test("AUDIT-268: letna naročnina z 29. 2.: okna od 29. tudi po obnovitvi, ki jo Stripe omeji na 28. 2.", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2028-02-29T00:10:00Z") });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    const ob = (iso) => (t.mock.timers.setTime(Date.parse(iso)), okno(api, sid));
+    narocnina(db, pid, "evklid_1_year", "2029-02-28T00:10:00.000Z");
+    placaj(api, pid, "in_1", "2028-02-29T00:10:00Z", "2029-02-28T00:10:00Z");
+    assert.deepEqual(ob("2028-03-10T00:10:00Z"), ["2028-02-29T00:10", "2028-03-29T00:10"]);
+    assert.deepEqual(ob("2029-02-10T00:10:00Z"), ["2029-01-29T00:10", "2029-02-28T00:10"]);
+    t.mock.timers.setTime(Date.parse("2029-02-28T00:10:00Z"));
+    narocnina(db, pid, "evklid_1_year", "2030-02-28T00:10:00.000Z");
+    placaj(api, pid, "in_2", "2029-02-28T00:10:00Z", "2030-02-28T00:10:00Z");
+    assert.deepEqual(ob("2029-03-10T00:10:00Z"), ["2029-02-28T00:10", "2029-03-29T00:10"]);
+    assert.deepEqual(ob("2029-03-28T01:10:00Z"), ["2029-02-28T00:10", "2029-03-29T00:10"], "28. 3. še ni novega okna");
+    assert.deepEqual(ob("2029-04-10T00:10:00Z"), ["2029-03-29T00:10", "2029-04-29T00:10"]);
+  });
+});
+
+test("AUDIT-268: obnovitev pred invoice.paid in past_due: konec starega okna je 31. 10.", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    placaj(api, pid, "in_1", "2027-09-30T00:10:00Z", "2027-10-31T00:10:00Z");
+    narocnina(db, pid, "evklid_1_month", "2027-11-30T00:10:00.000Z");
+    assert.deepEqual(okno(api, sid), ["2027-09-30T00:10", "2027-10-31T00:10"], "račun še ni plačan");
+    db.prepare("UPDATE parents SET sub_status = 'past_due', past_due_since = ? WHERE id = ?").run(new Date(NOW - 1800000).toISOString(), pid);
+    assert.deepEqual(okno(api, sid), ["2027-09-30T00:10", "2027-10-31T00:10"], "neuspelo plačilo");
+  });
+});
