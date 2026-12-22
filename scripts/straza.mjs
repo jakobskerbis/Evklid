@@ -91,7 +91,7 @@ export function presojaStanja(j, now = Date.now(), dogodek = process.env.GITHUB_
   if (j.zagoni?.zadnji && sveze(j.zagoni.zadnji)) napake.push(`strežnik se je nepričakovano znova zagnal ob ${j.zagoni.zadnji} (${j.zagoni.razlog})`);
   // SymPy (server/cas.js) se ni zagnal: skener in inštruktor preverjata samo numerično, nobena AI rešitev ne more
   // dobiti statusa »Preverjeno« (skener P3-3). Ob zagonu strežnika je deluje še null (se šele zaganja).
-  if (j.cas?.vklopljen && j.cas.deluje === false) napake.push("SymPy (točno preverjanje rešitev) na strežniku ne teče: skener lahko pokaže največ »Numerično preverjeno«");
+  if (j.cas?.vklopljen && j.cas.deluje === false) napake.push("SymPy (točno preverjanje rešitev) na strežniku ne teče: skener lahko pokaže največ »Delno preverjeno«");
   // Varnostni pregled sporočil (server/instruktor/nujno.js): enako pravilo kot koda »varnost« v /healthz/alarm (server/jedro/zdravje.js).
   const vp = j.varnostniPregled;
   if (vp?.vklopljen === false) napake.push("varnostni pregled sporočil z AI ne teče (preizkusni način ali EVKLID_VARNOST_VSAKO=0): ostane samo lokalni zaznavalnik");

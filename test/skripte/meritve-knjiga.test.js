@@ -528,7 +528,10 @@ test("od konca do konca prek HTTP: rezerviraj in poravnaj kot v delovnem toku (p
     const osnovno = { PATH: process.env.PATH, GH_TOKEN: "zeton", GITHUB_API_URL: `http://127.0.0.1:${streznik.address().port}`, GITHUB_REPOSITORY: "x/y", GITHUB_RUN_ID: "900", GITHUB_RUN_ATTEMPT: "2", GITHUB_SERVER_URL: "https://github.com", MAX_USD: "1.5", SKRIPTA: "scripts/meritve/meri-pot-vadnice.mjs", GITHUB_STEP_SUMMARY: path.join(dir, "povzetek.md") };
     const tek = (ukaz, env = {}) =>
       new Promise((resolve) => {
-        const p = spawn(process.execPath, [SKRIPTA, ukaz], { env: { ...osnovno, ...env }, cwd: dir });
+        // Navidezna ura nočnega preizkusa (libfaketime, #1576) velja tudi za podproces, sicer test in skripta vidita
+        // različna meseca (AUDIT-258).
+        const ura = Object.fromEntries(["LD_PRELOAD", "FAKETIME", "FAKETIME_NO_CACHE", "DONT_FAKE_MONOTONIC", "FAKETIME_DONT_FAKE_MONOTONIC", "TZ"].filter((k) => process.env[k] != null).map((k) => [k, process.env[k]]));
+        const p = spawn(process.execPath, [SKRIPTA, ukaz], { env: { ...ura, ...osnovno, ...env }, cwd: dir });
         let izhod = "";
         p.stdout.on("data", (d) => (izhod += d));
         p.stderr.on("data", (d) => (izhod += d));

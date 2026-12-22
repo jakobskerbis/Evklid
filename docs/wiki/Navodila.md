@@ -36,13 +36,15 @@ Claudovih omejitvah porabe.
 |---|---|---|
 | Vsaka sprememba trikrat pregledana; majhen popravek avtomatski prehod in en pregledovalec; denar, stroški AI, računi, osebni podatki, poziv inštruktorja in vsebina vedno dva pregledovalca | 29. 10. in 4. 11. 2026 | B6, [Pregled](../pregled.md) |
 | Vsak popravek ima regresijski test; zelen CI ni dokaz pravilnosti | 1. 12. 2026 | B8 |
+| Napaka s posnetka: posnetek zaslona pomeni naročilo popravka do odprtega PR (ne velja za varnost, tuje področje, poziv, vsebino, denar in osebne podatke); vedno najprej ponovitev; preizkus na telefonu in računalniku; P0/P1 v živo in potrditev ChatGPT; napaka inštruktorja gre niti inštruktorja za zlati nabor | 21. 12. 2026 | [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md) |
 | Kakovost in zanesljivost obstoječega pred novimi funkcijami | 26. 11. 2026 | B29 |
 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu | 1. 12. 2026 | B31 |
 | Zamrznjeno razen popravkov: mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre; Lean je odmrznjen | 1. in 7. 12. 2026 | B30 |
+| Izjema od zamrznitve: obstoječi 3D modeli se izboljšujejo, začenši z najšibkejšimi; cilj je čim večja natančnost | 22. 12. 2026 | [3D](../3d.md) |
 | Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega koraka | 1. 11. 2026 | B20 |
 | Inštruktor: največ 50 besed (izjemoma 150, skrajno 300, daljše le s »Podrobno razlago«); predlaga pot, izbere učenec; vedno sme dobiti neposreden odgovor | 26. in 27. 11. 2026 | B18 |
 | Besedila za stisko in nujno pomoč napišeš ali potrdiš ti | | B17 |
-| »Preverjeno« ima en pomen; štirje statusi preverjanja | 25. 11. 2026 | B19 |
+| »Preverjeno« ima en pomen; učenec in poročila poznajo samo štiri stopnje: Preverjeno, Delno preverjeno, Ni preverjeno, Napačno | 21. 12. 2026 | B19, [Preverjanje](../preverjanje.md) |
 | Lekcije pišeta in pregledujeta samo Opus ali Fable | 29. 10. 2026 | B21, CLAUDE.md |
 | Sprememba poziva inštruktorja: dva pregleda, meritev z zlatim naborom (3 zagoni prej in 3 potem) in tvoja kartica | 1. 12. 2026 | B16 |
 
@@ -122,6 +124,7 @@ Claudovih omejitvah porabe.
 | Sprememba poziva: en zagon meritve (21. 11.) | B16: trije zagoni prej in trije potem (1. 12.) |
 | Vse zadržano delo odmrznjeno (25. 11.) | B30: zamrznitev (1. 12.), Lean odmrznjen 7. 12. |
 | Konec pilota 15. 12. 2026 | 31. 1. 2027 |
+| Štirje statusi formalno dokazano, računsko preverjeno, nepreverjeno, preverjanje ni uspelo (25. 11.) | štiri stopnje Preverjeno, Delno preverjeno, Ni preverjeno, Napačno (21. 12.) |
 
 ## Kako se ta stran posodablja
 

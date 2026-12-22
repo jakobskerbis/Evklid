@@ -17,9 +17,9 @@ piramida: višina ST je pravokotna na osnovno ploskev (∠TSA = 90° za točko A
 T = (A + B + C)/3, t_a = |AM| je težiščnica (M razpolovišče BC); v enakostraničnem trikotniku je R = |TA| polmer
 očrtane krožnice (dokazano |TA| = |TB| = |TC|), r = |TM| polmer včrtane (dokazano TM ⊥ BC), v = |AM| višina
 (dokazano AM ⊥ BC); središče včrtane krožnice S leži na simetralah kotov (∠SAB = α/2, ∠SBA = β/2).
-Ni v Leanu: obodni in središčni kot (Mathlib ima le usmerjene kote po modulu π), tetivni štirikotnik, Ceva,
-Menelaj, Eulerjeva razdalja OI, Fermatova točka, tangentni štirikotnik a + c = b + d, dotik krožnic, simetrala kota
-kot množica točk, enakokraki trapez (α = β), ploščine likov in površine teles (lasten model).
+Ni v tej datoteki: obodni in središčni kot, tetivni štirikotnik, dotik krožnic, simetrala kota kot množica točk,
+enakokraki trapez (α = β) ter ploščine likov in površina kvadra so v Obrazci9.lean; Ceva, Menelaj, Eulerjeva
+razdalja OI, Fermatova točka, tangentni štirikotnik a + c = b + d in površine drugih teles še niso v Leanu.
 -/
 module
 
