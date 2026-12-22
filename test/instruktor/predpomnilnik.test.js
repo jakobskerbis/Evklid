@@ -13,4 +13,5 @@ test("cost: 1-hour cache writes cost 2× input, 5-minute writes 1.25×, and surv
   assert.equal(costUsd("claude-opus-5-5-20261015", u), 8, "tudi ime z datumom");
   assert.equal(costUsd("claude-opus-5-6", u), 8, "Opus 5.6: ista cena kot 5.5");
   assert.equal(costUsd("claude-sonnet-5-6", u), 4, "Sonnet 5.6: ne po ceni Opusa");
+  for (const m of ["claude-sonnet-5-5", "claude-sonnet-5-6"]) assert.ok(Math.abs(costUsd(m, { cache_read_input_tokens: 1_000_000 }) - 0.1) < 1e-9, m);
 });
