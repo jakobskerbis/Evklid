@@ -6,7 +6,7 @@ import { conceptsOfTopics } from "../../public/games/learn-link.js";
 import { sameSubject } from "../vsebina/subjects.js";
 import { uiLanguage } from "../../public/i18n/languages.js";
 import { generateTask, hasGenerator, generatorIds, publicTask, hintSteps } from "../practice/index.js";
-import { odtisOdgovora, novaOblika } from "../practice/odtis.js";
+import { odtisIzdaje, spremenjenGenerator } from "../practice/odtis.js";
 import { checkAnswer } from "../practice/check.js";
 import * as MATH from "../../public/graph/math.js";
 import { CONTEST, TRAINING_TASKS, isCompetitionPath, topicsForYear } from "../izpiti/competition.js";
@@ -1048,7 +1048,7 @@ export class Progress {
       tasks[t.id] = Array.from({ length: perTopic }, (_, i) => {
         const level = Math.max(1, Math.min(3, t.level + (i % 3 === 2 ? 1 : 0)));
         const task = generateTask(t.id, level, undefined, this.taskLang(studentId), this.taskYear(studentId));
-        issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId), task.generator, odtisOdgovora(task));
+        issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId), task.generator, odtisIzdaje(t.id, level, task.seed, this.taskYear(studentId), task.generator));
         return { level, seed: task.seed, task: publicTask(task), answer: task.answer, solution: task.solution, hint: task.hint };
       });
     }
@@ -1057,14 +1057,13 @@ export class Progress {
 
   // Naloga iz paketa, kot je bila izdana, ali null, če je ni mogoče zanesljivo sestaviti.
   #izdanaNaloga(studentId, topicId, level, seed, { year, generator, odtis }) {
-    if (!generator && generatorIds(topicId, year).some(novaOblika)) return null;
-    let task = null;
+    if (!generator && generatorIds(topicId, year).some(spremenjenGenerator)) return null;
+    if (generator && odtisIzdaje(topicId, level, seed, year, generator) !== odtis) return null;
     try {
-      task = generateTask(topicId, level, seed, this.taskLang(studentId), year, generator);
+      return generateTask(topicId, level, seed, this.taskLang(studentId), year, generator);
     } catch {
-      return null; // generator po posodobitvi za to seme ne da naloge
+      return null;
     }
-    return task && (!odtis || odtisOdgovora(task) === odtis) ? task : null;
   }
 
   // Odgovori brez povezave: [{ topic_id, level, seed, answer }]. Vsako nalogo štejemo enkrat.

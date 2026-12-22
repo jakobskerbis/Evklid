@@ -9,7 +9,7 @@ import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { Progress } from "../../server/napredek/progress.js";
 import { generateTask, generatorIds } from "../../server/practice/index.js";
-import { odtisOdgovora } from "../../server/practice/odtis.js";
+import { odtisIzdaje, spremenjenGenerator } from "../../server/practice/odtis.js";
 
 const TEMA = "NAR-OS-6/oblike-energije";
 const [STARI] = generatorIds(TEMA, 6); // edini generator teme pred #1587
@@ -31,7 +31,7 @@ test("AUDIT-263: paket iz prejšnje različice: pravilen odgovor ostane pravilen
     const izdana = generateTask(TEMA, 1, seme, "sl", 6, STARI);
     const zdaj = generateTask(TEMA, 1, seme, "sl", 6);
     if (zdaj.text !== izdana.text) drugace++;
-    izdaj(db, id, { tema: TEMA, seme, raven: 1, leto: 6, generator: STARI, odtis: odtisOdgovora(izdana) });
+    izdaj(db, id, { tema: TEMA, seme, raven: 1, leto: 6, generator: STARI, odtis: odtisIzdaje(TEMA, 1, seme, 6, STARI) });
     const prav = seme % 2 === 0;
     const answer = String(prav ? izdana.answer.index : (izdana.answer.index + 1) % izdana.answer.options.length);
     const r = [{ topic_id: TEMA, level: 1, seed: seme, answer }];
@@ -70,7 +70,7 @@ test("AUDIT-263: spremenjen ali odstranjen generator → brez sodbe in brez zapi
 test("AUDIT-263: paket brez zapisa generatorja: tema z novo obliko brez sodbe, druge teme kot prej", () => {
   const { db, p, id } = okolje();
   const druga = "MAT-OS-8/pitagorov-izrek";
-  assert.ok(!generatorIds(druga, 8).some((g) => /-(oblike|druge)$/.test(g)), "tema brez nove oblike");
+  assert.ok(!generatorIds(druga, 8).some(spremenjenGenerator), "tema brez spremenjenega generatorja");
   izdaj(db, id, { tema: TEMA, seme: 2, raven: 1, leto: 6 });
   izdaj(db, id, { tema: druga, seme: 5, raven: 1, leto: 8 });
   const t = generateTask(druga, 1, 5, "sl", 8);
@@ -80,12 +80,43 @@ test("AUDIT-263: paket brez zapisa generatorja: tema z novo obliko brez sodbe, d
   assert.deepEqual(out, { synced: 1, correct: 1, skipped: 1 });
 });
 
-test("AUDIT-263: odtis je enak v vseh jezikih naloge (učenec med izdajo in oddajo zamenja jezik)", () => {
-  for (const tema of [TEMA, "MAT-OS-7/odstotni-racun", "FIZ-OS-8/merske-napake", "MAT-OS-8/pitagorov-izrek"])
-    for (let seme = 1; seme <= 20; seme++) {
-      const o = ["sl", "en", "hi"].map((l) => odtisOdgovora(generateTask(tema, 2, seme, l)));
-      assert.equal(new Set(o).size, 1, `${tema} ${seme}`);
+test("AUDIT-263: paket brez zapisa generatorja v temah s popravljenim ali dodanim generatorjem → brez sodbe", () => {
+  const { db, p, id } = okolje();
+  // Primeri iz pregleda: naloga pred 17. 12. 2026 je imela drug pravilen odgovor kot danes.
+  const stare = [["MAT-SS-1/obdelava-podatkov", 3, 100, "63,49"], ["MAT-SS-4/statistika", 2, 418985, "3,51"], ["MAT-SS-1/sistemi-linearnih-enacb", 1, 523683, "1"]];
+  for (const [tema, raven, seme] of stare) izdaj(db, id, { tema, seme, raven, leto: 10 });
+  const out = p.offlineSync(id, stare.map(([topic_id, level, seed, answer]) => ({ topic_id, level, seed, answer })));
+  assert.deepEqual(out, { synced: 0, correct: 0, skipped: 3 });
+  // Fizika v indijskem načrtu je med 8. in 17. 12. dobila dodatna generatorja.
+  for (const tema of ["FIZ-IN-10/reflection-and-spherical-mirrors", "FIZ-IN-11/kinetic-theory-of-gases"]) assert.ok(generatorIds(tema).some(spremenjenGenerator), tema);
+});
+
+test("AUDIT-263: drugo vprašanje z istim pravilnim indeksom ima drug odtis", () => {
+  const poIndeksu = new Map();
+  let parov = 0;
+  for (let seme = 1; seme <= 60; seme++) {
+    const t = generateTask(TEMA, 1, seme, "sl", 6, STARI);
+    const vsebina = JSON.stringify([t.text, t.answer.options]);
+    const o = odtisIzdaje(TEMA, 1, seme, 6, STARI);
+    for (const x of poIndeksu.get(t.answer.index) || []) {
+      assert.equal(x.o === o, x.vsebina === vsebina, `seme ${seme}`);
+      if (x.vsebina !== vsebina) parov++;
     }
+    poIndeksu.set(t.answer.index, [...(poIndeksu.get(t.answer.index) || []), { o, vsebina }]);
+  }
+  assert.ok(parov > 100, `parov ${parov}`);
+});
+
+test("AUDIT-263: menjava jezika med izdajo in oddajo ne vpliva na sodbo", () => {
+  const { p, id } = okolje();
+  const store = p.store;
+  const pack = p.offlinePack(id, "NAR-OS-6");
+  const s = store.getStudent(id);
+  store.updateStudent(id, { settings: { ...s.settings, language: "en" } });
+  assert.equal(p.taskLang(id), "en");
+  const r = Object.entries(pack.tasks).flatMap(([topic_id, ts]) => ts.filter((x) => x.answer.type === "choice").map((x) => ({ topic_id, level: x.level, seed: x.seed, answer: String(x.answer.index) })));
+  const out = p.offlineSync(id, r);
+  assert.deepEqual([out.synced, out.correct, out.skipped], [r.length, r.length, undefined]);
 });
 
 test("AUDIT-263: obstoječa baza dobi stolpca, stare vrstice ostanejo", () => {
