@@ -1,0 +1,96 @@
+// node lean/jedro-matura-vr-pv-analiza.test.mjs
+import { readFileSync } from 'node:fs';
+import { novaTrditev, izidTrditve } from '../public/preverjanje/trditev.js';
+import { ustvariPVSenčniMost } from './jedro-matura-vr-pv-senca.mjs';
+function testAnalizaPV(registry,source){
+ const most=ustvariPVSenčniMost(registry,source),out={total:0,drzi:0,ne_drzi:0,brez_sodbe:0,errors:[],sklopi:{}};
+ function test(name,p,e,cmp="ni_primerljivo"){
+  const t=Object.freeze(novaTrditev({id:"a1",...p})),before=JSON.stringify(t),old=izidTrditve(t);
+  out.total++;out.sklopi[name]=(out.sklopi[name]||0)+1;
+  let got;try{got=most.preveri(t);}catch(err){out.errors.push({name,error:String(err)});return;}
+  if(Object.hasOwn(out,got.diagnostika))out[got.diagnostika]++;
+  if(got.diagnostika!==e||got.primerjava!==cmp||got.obstojeciStatus!==old||!Array.isArray(got.dokazi)||got.dokazi.length||["holds","how","complete","izid","dokaz"].some(k=>Object.hasOwn(got,k))||before!==JSON.stringify(t))out.errors.push({name,p,e,cmp,got});
+ }
+ const diff=(f,g)=>({vrsta:"odvod",besedilo:"diff("+f+",x)="+g+"; x in R",zapis:"odvod: "+f+" | x | "+g});
+ const integral=(f,g,family=false)=>({vrsta:"integral",besedilo:"int("+f+",x)="+g+"; x in R"+(family?"; C in R":""),zapis:"integral: "+f+" | x | "+g});
+ const definite=(f,l,h,g)=>({vrsta:"integral",besedilo:"int("+f+",x,"+l+","+h+")="+g+"; x in R",zapis:"integral: "+f+" | x | "+l+" | "+h+" | "+g});
+ const trig=(eq,v)=>({vrsta:"enacba",besedilo:eq+"; x in "+(v==="none"?"{}":"{"+v+"}")+"; k in Z",zapis:"resi: "+eq+" | x | "+v});
+ for(const a of [-3,-1,1,2,4])for(let n=1;n<=5;n++){
+  const f=a+"*x^"+n,g=(a*n)+"*"+(n===1?"1":"x^"+(n-1)),F=a+"*x^"+(n+1)+"/"+(n+1);
+  test("polinomi",diff(f,g),"drzi");
+  test("polinomi",diff(f,g+"+1"),"ne_drzi");
+  test("polinomi",integral(f,F),"drzi");
+  test("polinomi",integral(f,F+"+C",true),"drzi");
+  test("polinomi",integral(f,F+"+x+C",true),"ne_drzi");
+  const p=diff(f,g);test("polinomi",{...p,zapis:p.zapis+"+1"},"brez_sodbe");
+ }
+ for(const a of [-2,-1,1,2]){
+  const u=a+"*x";
+  test("transcendentne",diff("sin("+u+")",a+"*cos("+u+")"),"drzi");
+  test("transcendentne",diff("cos("+u+")",a+"*sin("+u+")"),"ne_drzi");
+  test("transcendentne",diff("exp("+u+")",a+"*exp("+u+")"),"drzi");
+  test("transcendentne",integral("exp("+u+")","exp("+u+")/"+a+"+C",true),"drzi");
+ }
+ for(const a of [-2,-1,1,2])for(const [l,h] of [[-1,2],[2,-1],[0,2],[1,1]]){
+  const n=a*(h*h-l*l),f=a+"*x";
+  test("doloceni",definite(f,l,h,n+"/2"),"drzi");
+  test("doloceni",definite(f,l,h,(n+2)+"/2"),"ne_drzi");
+ }
+ test("robovi",diff("ln(x^2+1)","2*x/(x^2+1)"),"drzi");
+ test("robovi",diff("ln(x)","1/x"),"brez_sodbe");
+ test("robovi",integral("1/x","ln(abs(x))+C",true),"brez_sodbe");
+ test("robovi",integral("exp(x)*cos(x)","exp(x)*(sin(x)+cos(x))/2+C",true),"drzi");
+ const branches="1/3*pi+2*k*pi,-1/3*pi+2*k*pi";
+ test("periodicne",trig("cos(x)=1/2",branches),"drzi");
+ test("periodicne",trig("cos(x)=1/2","1/3*pi+2*k*pi"),"ne_drzi");
+ test("periodicne",trig("cos(x)=1/2",branches+",0*pi+2*k*pi"),"ne_drzi");
+ test("periodicne",trig("sin(x)=0","0*pi+1*k*pi"),"drzi");
+ test("periodicne",trig("sin(x)=0","0*pi+2*k*pi"),"ne_drzi");
+ test("periodicne",trig("sin(2*x)=0","0*pi+1/2*k*pi"),"drzi");
+ test("periodicne",trig("tan(-2*x)=0","0*pi+1/2*k*pi"),"drzi");
+ test("periodicne",trig("tan(x)=0","1/2*pi+1*k*pi"),"ne_drzi");
+ test("periodicne",trig("cos(x)=2","none"),"drzi");
+ test("periodicne",trig("cos(x)=2","0*pi+2*k*pi"),"ne_drzi");
+ // JEDRO-REV-002: the visible quantifier must have identical meaning for every allowed whitespace.
+ for(const ws of [""," ","  ","\t"," \t "]){
+  const suffix=";"+ws+"C in R";
+  const single=integral("x","x^2/2");
+  const full=integral("x","x^2/2+C");
+  test("JEDRO-REV-002",{...single,besedilo:single.besedilo+suffix},"brez_sodbe");
+  test("JEDRO-REV-002",{...full,besedilo:full.besedilo+suffix},"drzi");
+  const wrong=integral("x","x^2/2+x+C");
+  test("JEDRO-REV-002",{...wrong,besedilo:wrong.besedilo+suffix},"ne_drzi");
+  test("JEDRO-REV-002",{...full,besedilo:full.besedilo+suffix,zapis:single.zapis},"brez_sodbe");
+  const d=diff("x","1");test("JEDRO-REV-002",{...d,besedilo:d.besedilo+suffix},"brez_sodbe");
+  const i=definite("x","0","2","2");test("JEDRO-REV-002",{...i,besedilo:i.besedilo+suffix},"brez_sodbe");
+ }
+ test("JEDRO-REV-002",integral("x","x^2/2"),"drzi");
+ const proof={motor:"algebra",holds:true,how:"exact",complete:"na"};
+ test("status",{...diff("x","1"),dokazi:[proof]},"drzi","ujemanje");
+ test("status",{...diff("x","2"),dokazi:[proof]},"ne_drzi","neskladje");
+ test("status",{...integral("x","x^2/2+C",true),dokazi:[proof]},"drzi");
+ for(const p of [
+  {...diff("x","1"),zapis:"odvod: x | x | 1 | 2"},
+  {...diff("x","1"),besedilo:"diff(x,y)=1; x in R"},
+  {...diff("x","1"),zapis:"odvod: x | y | 1"},
+  {...diff("x","1"),besedilo:"diff(x,x)=1; x in R; C in R"},
+  {...diff("x","1"),obmocje:"x>0"},
+  diff("2x","2"),diff("x^2","2.0*x"),diff("log(x)","1/x"),
+  integral("x","x^2/2+C"),integral("x","x^2/2",true),
+  integral("x","x^2/2+C^2",true),
+  {...integral("x","x^2/2+C",true),zapis:"integral: x | x | x^2/2"},
+  {...definite("x","0","2","2"),zapis:"integral: x | x | 2 | 0 | 2"},
+  {...trig("cos(x)=1/2",branches),besedilo:"cos(x)=1/2; x in {"+branches+"}"},
+  {...trig("cos(x)=1/2",branches),zapis:"resi: cos(2*x)=1/2 | x | "+branches},
+  {...trig("cos(x)=1/2",branches),zapis:"resi: cos(x)=1/2 | x | 1/3*pi+2*k*pi"},
+  {...trig("cos(x)=1/2",branches),besedilo:"cos(x)=1/2; x in {"+branches+"}; k in R"},
+  trig("sin(x)=0","0*pi+0*k*pi"),trig("sin(x)=0","0*pi+1*n*pi"),
+  trig("sin(x)=0","0*pi+1*k*pi\n")
+ ])test("nepodprto",p,"brez_sodbe");
+ return out;
+}
+const registry=readFileSync(new URL("./jedro-matura-vr.json",import.meta.url),"utf8");
+const source=readFileSync(new URL("./Evklid/Jedro/MaturaVR.lean",import.meta.url),"utf8");
+const result=testAnalizaPV(registry,source);
+console.log(JSON.stringify(result,null,2));
+if(result.errors.length)process.exitCode=1;

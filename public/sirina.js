@@ -3,10 +3,10 @@
 // vstran in je označeno kot drsna vrstica (public/drsniki.js). Formula sredi besedila se nikoli ne prelomi
 // v dve vrstici sredi izraza. Če formula ne gre v vrstico, jo zložimo pri enačajih: leva stran zgoraj,
 // spodaj vsak »= …« v svoji vrstici, enačaji poravnani (j 2026-11-01). Šele kar je še vedno preširoko, se
-// zmanjša ali pomika. Preverja scripts/preveri-videz-lekcij.cjs.
+// zmanjša ali pomika. Preverja scripts/vsebina/preveri-videz-lekcij.cjs.
 // Od 4. 11. 2026 (j: »To naj velja za vse enačbe«) velja isto za vsako enačbo v aplikaciji: initSirina()
 // opazuje vso stran in prilagodi vsako novo formulo (simulacije ob vsakem premiku drsnika, laboratorij,
-// klepet, naloge, kartice, skeniranje). Preverja še scripts/preveri-formule.cjs.
+// klepet, naloge, kartice, skeniranje). Preverja še scripts/vsebina/preveri-formule.cjs.
 // Od 8. 11. 2026 (j) se formula sredi besedila nikjer v aplikaciji ne prelomi sredi izraza (ui.css), ne le v
 // učbeniku: naloge, kvizi, igre, kartice, skeniranje, laboratorij in klepet. Ne gre v vrstico → cela v naslednjo;
 // širša od vrstice → zložena pri enačajih, nato pomanjšana (80 %) ali drsna. Mesto formule zunaj učbenika je
@@ -677,7 +677,8 @@ export function mestoFormule(k) {
   // .sc: znanstveni kalkulator ima svojo postavitev (vrstica zgodovine in vnos se pomikata vstran, matriko pomanjša
   // sam). Zlaganje je tam formulo v zgodovini ob vsaki spremembi velikosti zložilo in razložilo (utripanje), vnos pa
   // znova izrisalo brez oznake kazalca (rdeč »\htmlClass«; j 14. 11. 2026).
-  if (k.closest("table, .md-vod, svg, math-field, textarea, input, [contenteditable], .sk-chip, .k3-izpis, .sc")) return null;
+  // .scan-input-izris: formula čez polje »Naloga« v skenerju (public/scan/scan.js) je ena vrstica v višini polja.
+  if (k.closest("table, .md-vod, svg, math-field, textarea, input, [contenteditable], .sk-chip, .k3-izpis, .sc, .scan-input-izris")) return null;
   if (k.closest(".textbook")) return k.parentElement?.closest(VRSTE) || null;
   return blok(k);
 }

@@ -16,23 +16,27 @@ export const MAX_CHILDREN = 4;
 // podatkov razreda, šifrirana kopija v EU (R2), študenti.
 // 2026-11-21 (j 21. 11., kartica »Da, v aplikaciji«, brez e-pošte): urnik in zgoščeni IP (#908), tabela piškotkov (#916),
 // ogledi pogovora v dnevniku dostopov (#924).
-export const PRIVACY_VERSION = "2026-11-21";
+// 2026-11-25 (j 25. 11., obvestilo v aplikaciji kot 21. 11.): alineja »Varnost ob stiski« (e-mail skrbniku ob vsakem
+// varnostnem oknu, staršu otroka pod 15 let brez nasilja in blažjega okna; IN-14).
+// 2026-12-09 (j 9. 12., kartica »Da, obvestilo vsem« in »Izklop za <15, starš vklopi«): odstavek Zvezek (samodejni
+// prepis strani za iskanje, pod 15 let šele po vklopu starša v zavihku Račun).
+export const PRIVACY_VERSION = "2026-12-09";
 
 // Cene v centih (z DDV). lookup_key poveže ceno v Stripu s paketom.
 // Cene po stopnjah (j 2026-11-04, »Cene z najmanj 75 % dobička«, Predlog A): cena velja za profil in sledi
-// stopnji profila (public/stopnja.js): OŠ 9,99 € na mesec ali 99 € na leto, SŠ 13,99 / 99 €, faks 19,99 / 199 €.
+// stopnji profila (public/stopnja.js): OŠ 9,99 € na mesec ali 99 € na leto, SŠ 13,99 / 129 €, faks 19,99 / 199 €.
 // Družina (2–4 profili OŠ ali SŠ) 18,99 / 189 €, Družina s študentom (2–4 profili, tudi faks) 27,99 / 269 €.
-// Letna cena ≈ 10 mesečnih plačil (SŠ ≈ 7, glej spodaj). Pravilo j: vsak paket ima v najslabšem primeru (učenec porabi ves zajamčeni
+// Letna cena ≈ 10 mesečnih plačil (SŠ ≈ 9, glej spodaj). Pravilo j: vsak paket ima v najslabšem primeru (učenec porabi ves zajamčeni
 // AI) vsaj 75 % dobička (worstProfit spodaj). Prejšnje cene (1. 11.): OŠ 9,99 / 89, SŠ 12,99 / 119, faks
 // 16,99 / 149, Družina 17,99 / 159, s študentom 24,99 / 219 €.
-// Letna SŠ 99 € (j 2026-11-19, kartica »99 € na leto«; prej 139 €): pod 119,99 €, ≈ 7 mesečnih plačil do mature.
-// OŠ in SŠ letno sta zato enako dragi (prehod med njima: ista cena, server/accounts/email.js planChangeEmail).
+// Letna SŠ 129 € (j 2026-11-25, kartica; prej 99 € od 2026-11-19, pred tem 139 €): ≈ 9 mesečnih plačil, dražja od
+// letne OŠ (99 €), da prehod OŠ → SŠ ni brez doplačila. Prehod med paketoma z isto ceno ostaja podprt (planChangeEmail).
 // Paket OŠ obdrži stari lookup_key (<slug>_1_month), da obstoječe naročnine ostanejo pri isti ceni v Stripu.
 // Ob spremembi zneska Stripe sam ustvari novo ceno in staro arhivira (glej ensurePrices); obstoječe
 // naročnine ostanejo pri stari ceni. Naročnina odpre svojo stopnjo in vse nižje (server/placila/pravice.js).
 export const LEVEL_PRICES = {
   OS: { month: 999, year: 9900 },
-  SS: { month: 1399, year: 9900 },
+  SS: { month: 1399, year: 12900 },
   FAKS: { month: 1999, year: 19900 },
 };
 export const FAMILY_PRICES = {
@@ -49,6 +53,23 @@ const monthsOf = (interval) => (interval === "year" ? 12 : 1);
 // Najslabši dobiček v deležu cene: eurMonth = cena na mesec (letna / 12), aiUsd = zajamčeni AI na mesec.
 export const worstProfit = (eurMonth, aiUsd, { months = 1, profiles = 1 } = {}) =>
   (eurMonth * (1 - COST.stripePct) - COST.stripeFixedEur / months - COST.serverEurPerProfile * profiles - aiUsd * COST.eurPerUsd) / eurMonth;
+// ---------- pravili marže A in B (j 2026-11-27, kartica »Pravili A in B, meje AI ostanejo«; docs/marza-in-sp.md) ----------
+// worstProfit zgoraj (»75 %«) je bruto marža enote PRED nekaterimi stroški; iz njega so izračunane meje AI regijskih paketov
+// in starega paketa »2 otroka« (guaranteeFromPrice spodaj); vse meje ostanejo nespremenjene. Pravilo A preverja isto najslabšo enoto z VSEMI stroški enote: Stripe 1,5 % + 0,25 € na
+// plačilo (kartice EGP), pri naročninah še Stripe Billing 0,7 % (stripe.com/en-si/pricing), DDV 22 % po obrnjeni davčni
+// obveznosti na AI, strežnik in Stripe Billing (storitve iz tujine; provizija za plačilo s kartico je oproščena; pod pragom
+// DDV brez odbitka; ocena, potrdi računovodja). Brez DDV na prodajo (pod pragom). Prag 69,4 % (kartica j 2026-12-02).
+// Pravilo B (čisti dobiček po prispevkih in dohodnini ≥ 20 % prihodkov pri ≥ 500 plačnikih) je pravilo podjetja, ne
+// paketa: preverja ga finančna analiza (»Evklid – finančna vzdržnost«, claude.ai/artifact/9mS9mVSrSgBYJg2jJoAwUC), ne koda.
+// Regijski paketi v tuji valuti (višja provizija kartic zunaj EGP + pretvorba valute) so znana vrzel: docs/marza-in-sp.md §0.
+export const UNIT_COST = { billingPct: 0.007, reverseChargeVat: 0.22, minMargin: 0.694 };
+// Najslabša bruto marža enote po pravilu A (delež cene). subscription: false za enkratna plačila (paket pred testom, darilo, dokup).
+export const worstUnitMargin = (eurMonth, aiUsd, { months = 1, profiles = 1, subscription = true } = {}) => {
+  const billing = subscription ? UNIT_COST.billingPct * (1 + UNIT_COST.reverseChargeVat) : 0;
+  const fees = eurMonth * (COST.stripePct + billing) + COST.stripeFixedEur / months;
+  const foreign = (COST.serverEurPerProfile * profiles + aiUsd * COST.eurPerUsd) * (1 + UNIT_COST.reverseChargeVat);
+  return (eurMonth - fees - foreign) / eurMonth;
+};
 // Največji zajamčeni AI na mesec, pri katerem paket obdrži 75 %: (cena × (1 − 0,015 − 0,75) − 0,25 − 0,30) / 0,92,
 // navzdol na 0,1 $, najmanj 0. Za regijske cene (spodaj) in stari paket »2 otroka«.
 export const guaranteeFromPrice = (eurMonth, { months = 1, profiles = 1 } = {}) => {
@@ -60,9 +81,9 @@ export const guaranteeFromPrice = (eurMonth, { months = 1, profiles = 1 } = {}) 
 // Strošek AI (vhod, izhod, predpomnilnik, skener, slike, ponovni poskusi, prekinjeni odgovori) ne sme preseči
 // 25 % tega, kar uporabnik plača (brez DDV), za noben paket. € v $ previdno z 0,92 € za 1 $ (višje od tečaja), navzdol na 0,001 $.
 // Vsaka meja paketa spodaj (tudi nastavitve skrbnika in EVKLID_*) se z aiCapFromEur omeji navzgor; brezplačni
-// paketi (brezplačni, gost, preizkus, koda, bonus) imajo nizko stalno mejo (server/meje-ai.js).
+// paketi (brezplačni, gost, preizkus, koda, bonus) imajo nizko stalno mejo (server/poraba/meje-ai.js).
 // j 2026-11-06 ~9:00: 25 % se računa od cene BREZ DDV. Cene so z DDV (22 % v Sloveniji); regijske cene in šolske
-// licence štejemo enako (previdno: nižja meja). Edino mesto za stopnjo DDV (tudi server/advice.js, schools.js).
+// licence štejemo enako (previdno: nižja meja). Edino mesto za stopnjo DDV (tudi server/poraba/advice.js, schools.js).
 export const VAT_RATE = 0.22;
 // DDV po državi kupca (j 2026-11-06 12:53; pri prodaji potrošnikom v EU velja stopnja države kupca, OSS). Splošne
 // stopnje 2026 (potrdi računovodja). Zunaj EU: stopnja DDV/GST na digitalne storitve, zaokroženo navzgor (previdno),
@@ -177,7 +198,7 @@ export const EUR_PER_UNIT = {
   XOF: 0.0015244, // vezan na evro: 1 € = 655,957 XOF
   USD: 0.85,
 };
-// Tečaji za mejo AI (j 2026-11-06 12:53): tedensko osveženi iz odprtega vira brez ključa (server/tecaji.js) z rezervo
+// Tečaji za mejo AI (j 2026-11-06 12:53): tedensko osveženi iz odprtega vira brez ključa (server/poraba/tecaji.js) z rezervo
 // 10 %; brez svežih (datum podatkov starejši od 8 dni ali vir ne deluje) stalni EUR_PER_UNIT z rezervo 20 %. XOF je vezan na evro
 // (brez rezerve). Rezerva tečaja ni namenjena DDV (ta je zgoraj, po državi).
 export const FX_RESERVE = 0.1;
@@ -254,7 +275,7 @@ export const SCHOOL_PLANS = [
 export const schoolPlanFor = (interval) => SCHOOL_PLANS.find((p) => p.interval === interval) || null;
 
 // Darilna koda: eno leto za en profil izbrane stopnje, enkratno plačilo po letni ceni stopnje
-// (j 2026-11-04, SŠ 2026-11-19: 99 / 99 / 199 €; server/placila/darila.js). Zajamčeni AI kot pri letni naročnini stopnje.
+// (j 2026-11-04, SŠ 2026-11-25: 99 / 129 / 199 €; server/placila/darila.js). Zajamčeni AI kot pri letni naročnini stopnje.
 export const giftFor = (level = "OS") => {
   const l = LEVEL_PRICES[level] ? level : "OS";
   return { amount: LEVEL_PRICES[l].year, days: 365, currency: "EUR", level: l, label: `Darilna koda: 1 leto ${LEVEL_LABEL[l]}` };
@@ -267,7 +288,7 @@ export const ALL_PLANS = [...PLANS.map((p) => ({ ...p, currency: "EUR" })), ...L
 // Cene, ustvarjene pod prejšnjim imenom aplikacije (brand.json → legacy), imajo v Stripu lookup_key »<staro>_…«.
 const currentKey = (key) => LEGACY.reduce((k, l) => (k.startsWith(`${l.slug}_`) ? `${BRAND.slug}_${k.slice(l.slug.length + 1)}` : k), String(key ?? ""));
 export const planByKey = (key) => ALL_PLANS.find((p) => p.key === currentKey(key)) || null;
-// Paket cene v Stripu. Ob spremembi zneska (npr. SŠ letno 139 → 99 €, j 2026-11-19) ensurePrices prenese lookup_key na
+// Paket cene v Stripu. Ob spremembi zneska (npr. SŠ letno 139 → 99 €, j 2026-11-19; 99 → 129 €, j 2026-11-25) ensurePrices prenese lookup_key na
 // novo ceno in staro arhivira; obstoječe naročnine ostanejo na stari ceni brez lookup_key. Takrat paket po
 // metadata.plan_key (cene od 2026-11-19) ali po nazivu (nickname = label, v drugih valutah »label (VALUTA)«),
 // valuti in obdobju, ki so med paketi enolični.
@@ -346,20 +367,20 @@ export const passForDaysLeft = (daysLeft, level = "OS") => passesFor(level).find
 
 // ---------- poraba AI v naročnini (j 2026-11-01, deleži j 2026-11-04 »Predlog A«) ----------
 // Zajamčeno na profil na mesec (v $, kot zaračunava Claude API): mesečna naročnina OŠ 1,9 $, SŠ 2,9 $, faks 4,5 $;
-// letna OŠ 1,7 $, SŠ 1,7 $ (j 2026-11-19, letna cena 99 €; prej 2,6 $), faks 3,8 $. Družina ima en skupen delež za ves račun (vsi profili skupaj): Družina 3,2 $
+// letna OŠ 1,7 $, SŠ 2,3 $ (letna cena 129 € od 2026-11-25, guaranteeFromPrice; pri 99 € 1,7 $, pri 139 € 2,6 $), faks 3,8 $. Družina ima en skupen delež za ves račun (vsi profili skupaj): Družina 3,2 $
 // (letno 2,6 $), Družina s študentom 5,5 $ (letno 4,3 $); obvestila 80 % / 100 % in »še N razlag« veljajo za skupni
 // delež. Osebno ob šolski licenci 0,9 $ (letno 0,6 $). Regijski paketi po pravilu 75 % (regionalGuaranteeUsd).
-// Deleži naročnikov imajo prednost pred brezplačnimi v skupnem mesečnem proračunu (server/usage.js).
+// Deleži naročnikov imajo prednost pred brezplačnimi v skupnem mesečnem proračunu (server/poraba/usage.js).
 //
 // Trda mesečna meja (j 2026-11-04: paket ne sme preseči svojega stroška): vrednosti zgoraj so ves mesečni strošek AI
 // paketa (najslabši primer, worstProfit), skupaj z brezplačnim repom 0,2 $ na profil nad mejo (subscriptionCeiling
 // spodaj; meja paketa = vrednost − rep). Hitri način je vštet v mejo: podrobne razlage do meje / 1,15
 // (to se pokaže učencu kot »še N razlag«), nato hitri model (Haiku) še FAST_TAIL (15 % podrobnega dela) do meje. Nad
 // mejo profil vsak dan do konca obdobja paketa (ali do dokupa) dela kot brezplačni paket: dnevna meja vprašanj
-// (freeDailyQuestions, 10 na dan, hitri model) in brezplačni rep, razporejen po dnevih (j 2026-11-17; server/usage.js
-// overCeiling/tailToday, server/accounts/index.js dailyLimitFor).
+// (freeDailyQuestions, 10 na dan, hitri model) in brezplačni rep, razporejen po dnevih (j 2026-11-17; server/poraba/usage.js
+// overCeiling/tailToday, server/accounts/meje-racuna.js dailyLimitFor).
 export const AI_GUARANTEE_USD = { OS: 1.9, SS: 2.9, FAKS: 4.5 };
-export const AI_GUARANTEE_YEAR_USD = { OS: 1.7, SS: 1.7, FAKS: 3.8 };
+export const AI_GUARANTEE_YEAR_USD = { OS: 1.7, SS: 2.3, FAKS: 3.8 };
 export const FAMILY_POOL_USD = { druzina: { month: 3.2, year: 2.6 }, druzina_student: { month: 5.5, year: 4.3 } };
 export const SCHOOL_PLAN_AI_USD = { month: 0.9, year: 0.6 };
 export const FAST_TAIL = 0.15;
@@ -376,13 +397,13 @@ export const guaranteeUsd = (level, interval = "month") => {
   return capTo(table[level] ?? table.OS, eurMonth);
 };
 // Brezplačni rep (j 2026-11-04): nad mejo paketa naročnik dela kot brezplačni profil, z enako mesečno mejo
-// (freeStudentMonthlyUsd, 0,2 $ na profil; po dnevih server/usage.js tailToday, ves rep overFreeTail). Ta rep je vštet v vrednosti iz tabele:
+// (freeStudentMonthlyUsd, 0,2 $ na profil; po dnevih server/poraba/usage.js tailToday, ves rep overFreeTail). Ta rep je vštet v vrednosti iz tabele:
 // meja paketa = vrednost − 0,2 $ × profili paketa (Družina 4), nikoli pod 0. Najslabši primer je tako
 // meja + rep = vrednost iz tabele (ali manj).
 export const subscriptionCeiling = (totalUsd, profiles = 1) => Math.max(0, Math.round(((totalUsd || 0) - freeStudentMonthlyUsd() * profiles) * 1000) / 1000);
 const withTail = (total, profiles, pool) => ({ usd: subscriptionCeiling(total, profiles), total, profiles, pool });
 // Zajamčeni AI paketa: { usd, total, profiles, pool } ali null (neznan paket). usd = meja paketa (podrobni del in
-// hitri način, server/usage.js), total = vrednost iz tabele (meja + brezplačni rep), pool = en skupen delež za vse
+// hitri način, server/poraba/usage.js), total = vrednost iz tabele (meja + brezplačni rep), pool = en skupen delež za vse
 // profile paketa.
 // Stopnja DDV za paket brez znane države kupca: najvišja na trgu paketa (evri: vsa EU, VAT_MAX; regijska valuta:
 // najvišja med državami te valute).
@@ -390,7 +411,7 @@ export const marketVat = (plan) => {
   const r = plan?.currency && plan.currency !== "EUR" ? REGIONAL_PRICES[plan.currency] : null;
   return r ? Math.max(...r.countries.map(vatRateFor)) : VAT_MAX;
 };
-// vat: stopnja DDV države kupca (server/accounts/index.js subGuarantee), sicer najvišja na trgu paketa.
+// vat: stopnja DDV države kupca (server/accounts/meje-racuna.js subGuarantee), sicer najvišja na trgu paketa.
 export function planGuarantee(plan, vat = marketVat(plan)) {
   if (!plan) return null;
   const g = planGuaranteeRaw(plan);
@@ -425,7 +446,7 @@ export const passCapUsd = (pass) => capTo(pass?.ai_usd, (Number(pass?.amount) ||
 export const MIN_CEILING_USD = 0.001;
 // Nadgradnja med mesecem: ta mesec zajamčeni AI starega paketa za pretekle dni in novega za preostale (dan
 // nadgradnje šteje k novemu); od naslednjega meseca novi v celoti. Mesec AI je koledarski mesec v UTC (enako
-// kot server/proracun.js periodOf). Nižji paket (ali nadgradnja v prejšnjem mesecu) velja takoj v celoti.
+// kot server/poraba/proracun.js periodOf). Nižji paket (ali nadgradnja v prejšnjem mesecu) velja takoj v celoti.
 // win = { start, end } (ms): okno meje AI naročnine (pregled #462 L1: obdobje naročnine, ne koledarski mesec);
 // brez win koledarski mesec (stari zapisi, testi).
 const monthOf = (now) => {
@@ -503,6 +524,17 @@ export function accessFor(parent, now = Date.now(), promoSeats = 1) {
 export function isPremiumChild(access, childIds, studentId) {
   if (!access.seats) return false;
   return [...childIds].sort((a, b) => a - b).slice(0, access.seats).includes(studentId);
+}
+
+// Preostanek preizkusa, kode ali darila se ob nakupu prenese v Stripe (trial_end) le, če je do konca še več kot 49 ur
+// (Stripe zahteva vsaj 48). AUDIT-202: isti pogoj odloča o besedilu v Računu, zato obljuba o kasnejšem prvem plačilu
+// velja samo, ko jo blagajna res izpolni.
+export const CARRY_MIN_MS = 49 * 3600000;
+export const carriesToStripe = (endMs, now = Date.now()) => endMs - now > CARRY_MIN_MS;
+// Za Račun med preizkusom: true = prenese se, false = prvo plačilo takoj, null = odvisno od paketa (darilo stopnje).
+export function trialKept(parent, now = Date.now()) {
+  if (carriesToStripe(Date.parse(parent?.trial_ends_at || 0) || 0, now)) return true;
+  return later(parent?.gift_until, now) ? null : false;
 }
 
 export const isoIn = (days, from = Date.now()) => new Date(from + days * 86400000).toISOString();

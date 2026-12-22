@@ -331,6 +331,13 @@ export const UI_LANGUAGES = [
   "uk", "ru", "tr", "ar", "fa", "hi", "bn", "ur", "id", "vi", "zh", "zh-Hant", "ja", "ko", "th", "sw",
 ];
 
+// Sproti prevajani jeziki vmesnika (j, 24. 11. 2026): poleg slovenščine angleščina, nemščina, hrvaščina,
+// italijanščina in madžarščina. Ostali prevodi so zamrznjeni: obstoječa besedila ostanejo, nova besedila
+// se jim NE dodajajo – vmesnik jih pokaže v nadomestnem jeziku (uiChain, npr. sr → hr, fr → en).
+// Odmrzne jih samo j.
+export const LIVE_UI_LANGUAGES = ["sl", "en", "de", "hr", "it", "hu"];
+export const FROZEN_UI_LANGUAGES = UI_LANGUAGES.filter((c) => !LIVE_UI_LANGUAGES.includes(c));
+
 export const DEFAULT_LANGUAGE = "sl";
 export const LANGUAGE_CODES = LANGUAGES.map((l) => l[0]);
 
@@ -352,6 +359,15 @@ export function uiChain(code) {
   }
   for (const last of ["en", "sl"]) if (!out.includes(last)) out.push(last);
   return out;
+}
+
+// Prevodi vmesnika, ki jih naložimo za izbrani jezik: veriga do prvega živega jezika in brez slovenščine (izvirnik je
+// public/i18n/sl.js). Živi jeziki imajo vse ključe (test/vmesnik/i18n.test.js), zato nadomestni slovarji za njimi niso potrebni:
+// nemški profil je ob prvem odprtju prej naložil de.json, en.json in sl.js (~250 KB), zdaj de.json in sl.js.
+// Primeri: de → [de], sr → [sr, hr], fr → [fr, en], sl → [].
+export function uiDicts(code) {
+  const chain = uiChain(code);
+  return chain.slice(0, chain.findIndex((c) => LIVE_UI_LANGUAGES.includes(c)) + 1).filter((c) => c !== "sl");
 }
 
 // Prvi jezik iz verige, ki ima prevod vmesnika.

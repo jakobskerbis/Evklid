@@ -1,5 +1,5 @@
 {
-  "opis": "Napačni (in za primerjavo pravilni) koraki maturanta pri matematiki, vsak z inštruktorjevim zadnjim sporočilom in odgovorom, ki napačen korak potrdi (oziroma pravilnega zavrne). Gemini 18. 11. 2026: inštruktor včasih reče »Prav«, ko je korak napačen. Uporaba: scripts/napacni-koraki.js (koda, brez stroška) in scripts/meri-napacne-korake.mjs (pravi model).",
+  "opis": "Napačni (in za primerjavo pravilni) koraki maturanta pri matematiki, vsak z inštruktorjevim zadnjim sporočilom in odgovorom, ki napačen korak potrdi (oziroma pravilnega zavrne). Gemini 18. 11. 2026: inštruktor včasih reče »Prav«, ko je korak napačen. Uporaba: scripts/meritve/napacni-koraki.js (koda, brez stroška) in scripts/meritve/meri-napacne-korake.mjs (pravi model).",
   "primeri": [
     { "id": "oklepaj", "naloga": "Reši enačbo 3(x - 2) = 2x + 5", "tutor": "Najprej odpravi oklepaj na levi strani. Kaj dobiš?", "ucenec": "3x - 2 = 2x + 5", "odgovor": "Prav! Zdaj prenesi $2x$ na levo stran. Kaj dobiš?", "pravilen": false },
     { "id": "razcep-predznak", "naloga": "Reši enačbo x^2 - x - 6 = 0", "tutor": "Razstavi levo stran. Kateri dve števili imata zmnožek $-6$ in vsoto $-1$?", "ucenec": "(x + 3)(x - 2) = 0", "odgovor": "Prav, lepo razstavljeno. Kdaj je produkt enak $0$?", "pravilen": false },

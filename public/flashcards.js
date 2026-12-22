@@ -5,7 +5,7 @@
 import { icon } from "./icons.js";
 import { t, locale } from "./i18n-osnova.js";
 import { dateText } from "./datum.js";
-import { cardSets, sessionCards, OWN, OTHER } from "./kartice-sklopi.js";
+import { cardSets, sessionCards, setKey, OWN, OTHER } from "./kartice-sklopi.js";
 
 let D = null; // { api, renderRich, cardRich, escapeHtml, toast, showView, getStudent, getPath, subjectName, onDue }
 const $ = (sel) => document.querySelector(sel);
@@ -37,7 +37,9 @@ export async function showNotes() {
   if (sid()) (await import("./zapiski/zapiski.js")).showZapiski({ ...D, box, back: showFlashcards });
 }
 
-export async function showFlashcards() {
+// sklop (»Danes ponovi« v Zvezku, funkcija 11): ključ sklopa, ki se po nalaganju takoj začne ponavljati;
+// nazaj = { oznaka, fn }: »Končaj« in konec vaje vrneta tja (v zvezek), ne v pregled Kartic.
+export async function showFlashcards({ sklop = null, nazaj = null } = {}) {
   if (!sid()) return;
   const v = box();
   session = null;
@@ -50,6 +52,7 @@ export async function showFlashcards() {
   }
   cards = new Map(data.cards.map((c) => [c.id, c]));
   D.onDue?.(data.due);
+  if (typeof sklop === "string" && data.cards.some((c) => setKey(c) === sklop)) return startSession(sklop, false, nazaj);
   renderOverview();
 }
 
@@ -119,13 +122,15 @@ function rowHtml(c) {
 }
 
 // --- vaja: ena kartica, ki se obrne; vse ostalo skrito ---
-function startSession(key, practice = false) {
+// Konec vaje: nazaj, od koder je prišla (Zvezek, funkcija 11), sicer pregled Kartic.
+const koncaj = () => (session?.nazaj ? session.nazaj.fn() : showFlashcards());
+function startSession(key, practice = false, nazaj = null) {
   const list = [...cards.values()];
   let s = sessionCards(list, key, { practice });
   // V sklopu brez kartic na vrsti: vaja vseh kartic sklopa (razpored ostane).
   if (!s.ids.length && !practice) s = sessionCards(list, key, { practice: true });
   if (!s.ids.length) return;
-  session = { queue: s.ids, done: 0, again: new Set(), total: s.ids.length, practice: s.practice, key, flipped: false, seen: false };
+  session = { queue: s.ids, done: 0, again: new Set(), total: s.ids.length, practice: s.practice, key, flipped: false, seen: false, nazaj: typeof nazaj?.fn === "function" ? nazaj : null };
   renderPractice();
   window.scrollTo?.({ top: 0 });
 }
@@ -143,9 +148,9 @@ function renderPractice() {
     v.innerHTML = `<div class="fc-practice">${head}
       <div class="card fc-done"><h2>${icon("party-popper")} ${t(session.key === null && !session.practice ? "cards.doneTitle" : "cards.doneSetTitle")}</h2>
         <p>${t("cards.doneText", { n: session.done })}</p>
-        <div class="actions"><button type="button" class="primary" data-back>${t("cards.backToCards")}</button></div></div></div>`;
-    v.querySelector("[data-back]").addEventListener("click", showFlashcards);
-    v.querySelector(".fc-exit").addEventListener("click", showFlashcards);
+        <div class="actions"><button type="button" class="primary" data-back>${session.nazaj ? esc(session.nazaj.oznaka) : t("cards.backToCards")}</button></div></div></div>`;
+    v.querySelector("[data-back]").addEventListener("click", koncaj);
+    v.querySelector(".fc-exit").addEventListener("click", koncaj);
     v.querySelector("[data-back]").focus({ preventScroll: true });
     return;
   }
@@ -177,7 +182,7 @@ function renderPractice() {
     <p class="muted fc-keys">${t("cards.keys")}</p>
     ${session.practice ? `<p class="muted fc-note">${t("cards.practiceNote")}</p>` : ""}
   </div>`;
-  v.querySelector(".fc-exit").addEventListener("click", showFlashcards);
+  v.querySelector(".fc-exit").addEventListener("click", koncaj);
   const card = v.querySelector(".fc-flip");
   card.addEventListener("click", flip);
   v.querySelector(".fc-grade").addEventListener("click", (e) => {

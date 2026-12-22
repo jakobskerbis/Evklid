@@ -4,7 +4,7 @@
 // »naj aplikacija ne zahteva gesla več kot enkrat«): odklep ostane tudi ob menjavi profila in odjavi;
 // velja do novega gesla profila, »Odjavi vse druge naprave« (na drugih napravah) ali UNLOCK_DAYS.
 // Profil brez gesla (stari profili, gost) strežnik ne zaklene; aplikacija ob odprtju zahteva, da ga nastaviš.
-import { hashPassword, verifyPassword, needsRehash } from "./auth.js";
+import { hashPassword, verifyPassword, needsRehash, rehashPassword } from "./auth.js";
 
 export const UNLOCK_DAYS = 365;
 export const PROFILE_PASSWORD_MIN = 4;
@@ -46,7 +46,7 @@ export class ProfileLocks {
     const row = this.db.prepare("SELECT hash FROM profile_passwords WHERE student_id = ?").get(studentId);
     const ok = await verifyPassword(typeof pw === "string" ? pw : "", row?.hash);
     if (!row || typeof pw !== "string" || !ok) return false;
-    const rehashed = needsRehash(row.hash) ? await hashPassword(pw).catch(() => null) : null; // ob polni vrsti naslednjič
+    const rehashed = needsRehash(row.hash) ? await rehashPassword(pw) : null; // ob zasedeni vrsti naslednjič (I-04)
     // Med čakanjem na scrypt je lahko bilo nastavljeno novo geslo (zaklene vse naprave): staro ne odklene več.
     if (this.db.prepare("SELECT hash FROM profile_passwords WHERE student_id = ?").get(studentId)?.hash !== row.hash) return false;
     if (rehashed) this.db.prepare("UPDATE profile_passwords SET hash = ? WHERE student_id = ? AND hash = ?").run(rehashed, studentId, row.hash);

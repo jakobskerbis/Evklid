@@ -2222,7 +2222,6 @@ export const DODATNE_OS_FIZ_KEM = [
       const ION = { Li: 1, Na: 1, K: 1, Mg: 2, Ca: 2, Al: 3, F: -1, Cl: -1, O: -2, S: -2, N: -3 };
       const Zof = (s) => EL20.findIndex((e) => e[0] === s) + 1;
       const ionTex = (s, q) => `\\mathrm{${s}^{${Math.abs(q) === 1 ? "" : Math.abs(q)}${q > 0 ? "+" : "-"}}}`;
-      const ionU = (s, q) => `${s}${Math.abs(q) === 1 ? "" : sup(String(Math.abs(q)))}${q > 0 ? "⁺" : "⁻"}`;
       const METALS = ["Li", "Na", "K", "Mg", "Ca", "Al"];
       const NONM = ["F", "Cl", "O", "S", "N"];
       if (level === 1) {
@@ -3467,7 +3466,6 @@ export const DODATNE_OS_FIZ_KEM = [
     gen(level, r) {
       const name = r.pick(NAMES);
       const FOOD = [["čips", 34], ["maslo", 82], ["mlečna čokolada", 30], ["arašidi", 49], ["sir", 28], ["salama", 40], ["piškoti", 20], ["majoneza", 75]];
-      const eT = "1\\ \\mathrm{g}\\ \\text{maščob} = 37\\ \\mathrm{kJ}";
       if (level === 1) {
         if (r.next() < 0.5) {
           const f = r.int(2, 40);
@@ -3612,7 +3610,7 @@ export const DODATNE_OS_FIZ_KEM = [
           answer: askFood ? num(mFood, "g", 0, [[need, "To je potrebna masa beljakovin, ne živila."], [(need * p) / 100, "Živilo vsebuje le del beljakovin: deli z deležem, ne množi."]]) : num(need, "g", 1, [[kg / 0.8, "Pomnoži maso z 0,8 g/kg, ne deli."], [0.8, "To je potreba na kilogram; pomnoži s telesno maso."]]),
           hint: askFood ? "Najprej izračunaj dnevno potrebo, nato koliko živila vsebuje toliko beljakovin." : "Potreba je sorazmerna s telesno maso.",
           data: { given: askFood ? ["p = 0{,}8\\ \\mathrm{g/kg}", dat("m", kg, "kg"), `${T("beljakovine v živilu")} = ${tx(p)}\\ \\mathrm{g}/100\\ \\mathrm{g}`] : ["p = 0{,}8\\ \\mathrm{g/kg}", dat("m", kg, "kg")], find: [askFood ? "m_{\\check{z}}" : "m_b"] },
-          formula: askFood ? ["m_b = p \\cdot m", "m_{\\check{z}} = \\dfrac{m_b}{" + tx(p) + "} \\cdot 100\\ \\mathrm{g}"] : ["m_b = p \\cdot m"],
+          formula: askFood ? ["m_b = p \\cdot m", "m_{\\check{z}} = \\dfrac{m_b}{" + tx(p) + "\\ \\mathrm{g}} \\cdot 100\\ \\mathrm{g}"] : ["m_b = p \\cdot m"],
           solution: `$m_b = 0{,}8 \\cdot ${kg}\\ \\mathrm{g} = ${qty(tx(need), "g")}$${askFood ? `\n$m_{\\check{z}} = \\dfrac{${tx(need)}}{${tx(p)}} \\cdot 100\\ \\mathrm{g} ${res(mFood, 0, "g")}$` : ""}`,
         };
       }

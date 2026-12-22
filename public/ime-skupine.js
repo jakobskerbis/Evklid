@@ -1,6 +1,6 @@
 // Ime skupine prijateljev ali razreda vidijo drugi otroci (lestvica, kviz, vitrina), zato v njem ni kontaktov:
 // e-naslov ali @vzdevek, telefonska številka, povezava, profil na družbenih omrežjih, klepetalnicah ali pri ponudniku e-pošte.
-// Uporabljata ga strežnik (server/leagues.js, server/schools.js) in odjemalec (opozorilo pred pošiljanjem).
+// Uporabljata ga strežnik (server/igre/leagues.js, server/accounts/schools.js) in odjemalec (opozorilo pred pošiljanjem).
 // Raje kakšno ime zavrnemo preveč: učenec ali učitelj ga preprosto prepiše (npr. »8.b«, »Matematiki 2025/26«).
 
 const SOCIAL =

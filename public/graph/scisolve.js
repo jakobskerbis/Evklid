@@ -1,15 +1,18 @@
+import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
 import { simplify, diff, toTex, MathError, freeVars } from "./math.js";
 import { vectorLine } from "./vektor.js";
-import { evaluate, compileLine, unknownsOf, functionDef, lineTex, splitTop, prepare, exactTex, toFraction, formatNumber } from "./scicore.js";
+import { hasUnits, tipkanaPretvorba } from "./enote.js";
+import { evaluate, compileLine, unknownsOf, functionDef, lineTex, splitTop, prepare, exactTex, toFraction, formatNumber, exactForm } from "./scicore.js";
 import { antiderivativeAst } from "./calculus.js";
 import { evalComplex, polyRoots } from "./toolscore.js";
-import { parseCommand, runCas, casInfo, commandStart } from "./cas.js";
-import { polyRootsMult, polyRootsExact } from "./toolscore.js"; // večkratne ničle (AUDIT-009); ločena vrstica, da se ne prekriva z AUDIT-007
-import { exactPolyIn } from "./cas.js";
-import { walk } from "./math.js";
+import { parseCommand, runCas, casInfo, commandStart, commandInside } from "./cas.js";
+import { polyRootsMult, polyRootsExact, polyRootsSym } from "./toolscore.js"; // večkratne ničle (AUDIT-009); ločena vrstica, da se ne prekriva z AUDIT-007
+import { exactPolyIn, exactRationalIn, symbolPolyIn, zeroAtExact } from "./cas.js";
+import { walk, fromTex } from "./math.js";
 
 const RANGE = 100; // numerično iščemo rešitve na [−RANGE, RANGE] gosto,
 const FAR = 1e12; // zunaj pa do ±FAR na logaritemski mreži (AUDIT-015: √x = 20 ima rešitev 400)
@@ -99,8 +102,14 @@ export function polyCoeffs(f, maxDeg = 8) {
 }
 
 /** Točne rešitve kvadratne enačbe z racionalnimi koeficienti: { tex, roots, complex } ali null. */
-function quadraticExact([a, b, c], v, comma) {
-  const fr = [a, b, c].map((x) => toFraction(x, 1000));
+function quadraticExact([a, b, c], v, comma, exact = null) {
+  // AUDIT-053: ulomki morajo biti točni koeficienti (0,666666666667 ni 2/3): iz točnega polinoma ali točno enaki double
+  const fr = exact
+    ? exact.map((q) => (q.n >= BigInt(-Number.MAX_SAFE_INTEGER) && q.n <= BigInt(Number.MAX_SAFE_INTEGER) && q.d <= BigInt(Number.MAX_SAFE_INTEGER) ? { p: Number(q.n), q: Number(q.d) } : null))
+    : [a, b, c].map((x) => {
+        const f = toFraction(x, 1000);
+        return f && f.p / f.q === x ? f : null;
+      });
   if (fr.some((x) => !x)) return null;
   const L = fr.reduce((l, x) => (l * x.q) / gcd(l, x.q), 1);
   let [A, B, C] = fr.map((x) => (x.p * L) / x.q);
@@ -236,7 +245,7 @@ const sameRoot = (a, b) => {
   const tol = (x, y) => Math.abs(x - y) <= 8 * EPS * Math.max(Math.abs(x), Math.abs(y));
   return tol(a.re, b.re) && tol(a.im, b.im);
 };
-function polyRootsOf(L, R, v, scope, run) {
+function polyRootsOf(L, R, v, scope, run, unit = "rad", { rational = false } = {}) {
   const val = (n) => {
     try {
       const y = run(n)(scope);
@@ -244,6 +253,30 @@ function polyRootsOf(L, R, v, scope, run) {
     } catch {
       return NaN;
     }
+  };
+  // AUDIT-053: vsaka prikazana točna oblika (ulomek, celo, ±(k/q)√m, racionalni večkratnik π, a + bi, končna decimalka)
+  // mora biti točno preverjena v vpisani enačbi (cas.js zeroAtExact: obliko vstavimo v L − R, račun s polinomi v π in
+  // √m). Tudi točne racionalne ničle in ničle linearnih faktorjev: x − 0,666666666667 = 0 ima ničlo 0,666666666667, ne 2/3;
+  // (x − π − 10⁻¹⁵)(x − 1) = 0 nima ničle π. Izjema: realni koren iz točnega faktorja (r.form, preverjen z deljenjem).
+  const verifyIn = (A, B, list) => {
+    // ista točna vrednost le enkrat: druga številska ničla z enako obliko je napačno locirana (gruča
+    // (x − 1)((x − 1)² + 10⁻²⁰) = 0: trije »= 1«), zato ostane »≈«
+    const taken = new Set();
+    const key = (re, im) => `${re}|${im}`;
+    for (const r of list) if (r.exact) taken.add(key(r.re, r.im));
+    for (const r of [...list].sort((a, b) => !!b.exact - !!a.exact)) {
+      if (r.im === 0 && (r.form || r.xf)) continue; // xf: ničla točnega faktorja (AUDIT-190)
+      const c = verifiedForm(A, B, scope, v, r.re, r.im, false, unit);
+      if (!c) continue;
+      if (!r.exact) {
+        if (taken.has(key(c[0], c[1]))) continue;
+        taken.add(key(c[0], c[1]));
+        Object.assign(r, { re: c[0], im: c[1] });
+      }
+      r.ver = true;
+      r.vk = c[2];
+    }
+    return list;
   };
   const finish = (list, poly, exactAll) => {
     list.sort((a, b) => a.re - b.re || a.im - b.im);
@@ -255,10 +288,34 @@ function polyRootsOf(L, R, v, scope, run) {
   // 1) cel polinom točno
   const ex = exactPolyIn(L, R, scope, v);
   if (ex && ex.length > 1) {
-    const e = polyRootsExact(ex);
-    if (e) return finish(e.roots.map((r) => ({ ...r })), e.poly, true);
+    let e = polyRootsExact(ex);
+    // AUDIT-068: v gruči ima kompleksna ničla celega polinoma lahko velik polmer napake (((x − 9/2)⁴ + 10⁻²⁶)(x³ − 3x + 1):
+    // Im ±1,06·10⁻⁷). Pri zmnožku točnih faktorjev rešimo še vsakega posebej; vzamemo ožje polmere, če je zgradba
+    // enaka (isto število različnih ničel in ista skupna kratnost).
+    if (e && e.roots.some((r) => r.unc || r.err > 0)) {
+      const alt = exactByFactors(L, R, scope, v, val);
+      const worst = (rs) => Math.max(0, ...rs.map((r) => (r.unc ? Infinity : r.err || 0)));
+      const deg = (rs) => rs.reduce((t, r) => t + r.m, 0);
+      if (alt && alt.length === e.roots.length && deg(alt) === deg(e.roots) && worst(alt) < worst(e.roots)) e = { ...e, roots: alt };
+    }
+    if (e) {
+      const out = finish(verifyIn(L, R, e.roots.map((r) => ({ ...r }))), e.poly, true);
+      out.ex = ex; // točni koeficienti za quadraticExact
+      return out;
+    }
   }
   if (ex && ex.length <= 1) return null; // konstanta: stara pot (vsa števila / ni rešitev)
+  // 1b) racionalna enačba (AUDIT-190): ničle števca brez ničel imenovalcev, točno. Prej je polyCoeffs iz vzorcev
+  // na −4 … 4 vzel 1/(1 + (x − 1000)²) − 1 za premico (x ≈ 500000499) ali konstanto (»ni rešitve« pri 2500).
+  // Le za enačbe: neenačba potrebuje tudi pole (predznak se menja v −2 pri (x − 1)/(x + 2) > 0).
+  if (!ex && rational) {
+    const rx = exactRationalIn(L, R, scope, v);
+    if (rx) {
+      if (rx.length <= 1) return Object.assign(finish([], null, true), { rational: true }); // števec je konstanta ≠ 0
+      const e = polyRootsExact(rx);
+      if (e) return Object.assign(finish(verifyIn(L, R, e.roots.map((r) => ({ ...r }))), null, true), { rational: true });
+    }
+  }
   // 2) po faktorjih
   const zeroSide = (n) => !dependsOn(n, v) && val(n) === 0;
   const prod = zeroSide(R) ? L : zeroSide(L) ? R : { k: "-", a: L, b: R };
@@ -270,6 +327,14 @@ function polyRootsOf(L, R, v, scope, run) {
     let rs = null;
     const fe = exactPolyIn(node, ZERO_NODE, scope, v);
     if (fe && fe.length > 1) rs = polyRootsExact(fe)?.roots || null;
+    // koeficienti s π ali e: razcep nad ℚ[π, e] (cas.js), ničle faktorjev pri π na 32 mest (AUDIT-044)
+    if (!rs) {
+      const sp = symbolPolyIn(node, ZERO_NODE, scope, v);
+      if (sp) {
+        rs = polyRootsSym(sp);
+        if (rs) exactAll = false;
+      }
+    }
     if (!rs) {
       exactAll = false;
       const bp = ballPoly(node, v, val);
@@ -280,14 +345,115 @@ function polyRootsOf(L, R, v, scope, run) {
       if (bp.length < 2) continue; // neničelna konstanta
       rs = polyRootsMult(bp.map((b) => b[0]).reverse(), null, bp.map((b) => b[1]).reverse());
       if (!rs) return null;
+      // ničla linearnega faktorja (x − π/2) je −b/a: točna oblika sme ostati (AUDIT-053), drugače le približek
+      if (bp.length === 2) rs = rs.map((r) => ({ ...r, lin: true }));
     }
+    // preverjamo v faktorju (√2 v drugem faktorju točen račun celotne enačbe onemogoči, ničla faktorja pa je ničla zmnožka)
+    verifyIn(node, ZERO_NODE, rs);
     for (const r of rs) {
       const same = all.find((q) => sameRoot(q, r));
       if (same) same.m += r.m * m;
-      else all.push({ re: r.re, im: r.im, m: r.m * m, exact: !!r.exact });
+      else all.push({ ...r, m: r.m * m, exact: !!r.exact }); // z oznakami unc, err, qex
     }
   }
   return finish(all, null, exactAll);
+}
+const numNode = (k) => ({ k: "num", v: k, raw: String(k) });
+const fracNode = (f) => (f.q === 1 ? numNode(f.p) : { k: "/", a: numNode(f.p), b: numNode(f.q) });
+// Kandidati za točno obliko x, kot jo pokaže zapis: najprej scicore exactTex (p/q, ±(k/q)·√m, (p/q)·π), nato končna
+// decimalka (najkrajši toFixed, ki je točno x; pri dec6 le do 6 decimalk, kot jih kaže kompleksni zapis).
+// Vrne [{ val, node, isq, vk }] (node z ι, ι² = isq, pri korenu).
+function formsOf(x, allowPi, dec6 = false, scale = 0) {
+  const out = [];
+  // pri |x| < 1 brez clean(): 10⁻¹⁰ (imaginarni del 1 ± 10⁻¹⁰ i) ni 0; kandidat mora biti relativno blizu
+  const c = Math.abs(x) >= 1 ? clean(x) : x; // clean je pri |x| < 1 absoluten (10⁻¹⁰ → 0)
+  // scale: |z| pri realnem delu kompleksne ničle (re ≈ 10⁻¹⁷ pri ±i je 0); imaginarni del le relativno
+  const near = (val) => val === x || Math.abs(val - x) <= 1e-9 * Math.max(Math.abs(x), 1e-6 * scale);
+  const f = Number.isInteger(c) ? { p: c, q: 1 } : toFraction(c, 1000);
+  if (f) {
+    if (Number.isSafeInteger(f.p) && near(f.p / f.q)) out.push({ val: f.p / f.q, node: fracNode(f), vk: "tex" });
+  } else {
+    const sq = toFraction(c * c, 1000);
+    let done = false;
+    if (sq && sq.p > 0 && sq.p * sq.q <= 1e6) {
+      let m = sq.p * sq.q; // |x| = √(p·q)/q = (k/q)·√m
+      let k = 1;
+      for (let d = 2; d * d <= m; d++) while (m % (d * d) === 0) (m /= d * d), (k *= d);
+      const val = (Math.sign(c) * k * Math.sqrt(m)) / sq.q;
+      if (m > 1 && near(val)) {
+        out.push({ val, isq: m, vk: "tex", node: { k: "*", a: fracNode({ p: Math.sign(c) * k, q: sq.q }), b: { k: "var", name: "ι" } } });
+        done = true;
+      }
+    }
+    const pi = !done && allowPi ? toFraction(c / Math.PI, 24) : null;
+    if (pi && Math.abs(pi.p) <= 100 && near((pi.p * Math.PI) / pi.q))
+      out.push({ val: (pi.p * Math.PI) / pi.q, vk: "tex", node: { k: "/", a: { k: "*", a: numNode(pi.p), b: { k: "const", name: "π" } }, b: numNode(pi.q) } });
+  }
+  // končna decimalka: x sam (ne zaokrožen), le če je zapis kratek in natanko x
+  if (Math.abs(x) < 1e15 && Math.abs(x) >= 1e-15)
+    for (let d = 0; d <= (!dec6 ? 15 : Math.abs(x) < 1e-3 ? 30 : 6); d++) {
+      const t = x.toFixed(d);
+      if (Number(t) !== x) continue;
+      // majhna števila kompleksni zapis kaže na 6 veljavnih mest (1·10⁻⁸)
+      if (dec6 && Math.abs(x) < 1e-3 && Number(x.toPrecision(6)) !== x) break;
+      if (!out.some((o) => o.val === x && o.vk === "tex")) out.push({ val: x, vk: "dec", node: { k: "num", v: x, raw: t } });
+      break;
+    }
+  if (x === 0) out.push({ val: 0, vk: "dec", node: numNode(0) });
+  // celo število nad 2⁵³ (x − 2^60 = 0): točno iz double
+  else if (Number.isInteger(x) && !Number.isSafeInteger(x) && Math.abs(x) < 1e300) out.push({ val: x, vk: "dec", node: { k: "num", v: x, raw: BigInt(x).toString() } });
+  return out;
+}
+// [re, im, vk] preverjene oblike ali null; s tri = true pri realni: true / false / null (točno ne gre)
+function verifiedForm(L, R, scope, v, re, im, tri = false, unit = "rad") {
+  if (im === 0) {
+    // tri: true, če katera oblika velja; false, če je vsaj ena točno ovržena; null, ko točno ne gre nobena
+    let no = false;
+    for (const a of formsOf(re, true, false, 1)) {
+      const z = zeroAtExact(L, R, scope, v, a.node, a.isq ?? -1, undefined, unit);
+      if (z) return tri ? true : [a.val, 0, a.vk];
+      if (z === false) no = true;
+    }
+    return tri ? (no ? false : null) : null;
+  }
+  // a + b·i: a racionalen ali (k/q)·ι z ι² = m₁; b·i = b·κ z κ² = −1 ali pri b = (k/q)·√m₂ kot (k/q)·κ z κ² = −m₂
+  // (x⁶ = 8: −√2/2 ± √6/2 i)
+  const toK = (n) => JSON.parse(JSON.stringify(n).replaceAll('"ι"', '"κ"'));
+  for (const a of formsOf(re, false, true, Math.hypot(re, im))) {
+    for (const b of formsOf(im, false, true)) {
+      if (b.val === 0) continue;
+      const bi = b.isq ? toK(b.node) : { k: "*", a: b.node, b: { k: "var", name: "κ" } };
+      const rep = { k: "+", a: a.node, b: bi };
+      if (zeroAtExact(L, R, scope, v, rep, a.isq ?? -1, undefined, unit, b.isq ? -b.isq : -1)) return [a.val, b.val, a.vk === "dec" || b.vk === "dec" ? "dec" : "tex"];
+    }
+  }
+  return null;
+}
+
+// Ničle zmnožka, ko je vsak faktor točen polinom (AUDIT-068); ista ničla iz več faktorjev se sešteje. null, če ne gre.
+function exactByFactors(L, R, scope, v, val) {
+  const zeroSide = (n) => !dependsOn(n, v) && val(n) === 0;
+  const prod = zeroSide(R) ? L : zeroSide(L) ? R : null;
+  if (!prod) return null;
+  const fs = factorList(prod, v, val);
+  if (!fs || fs.length < 2) return null;
+  const all = [];
+  for (const { node, m } of fs) {
+    const fe = exactPolyIn(node, ZERO_NODE, scope, v);
+    if (!fe) return null;
+    if (fe.length < 2) continue;
+    const rs = polyRootsExact(fe)?.roots;
+    if (!rs) return null;
+    for (const r of rs) {
+      const same = all.find((q) => sameRoot(q, r));
+      if (same) {
+        // ista ničla v dveh faktorjih le, če je točna v obeh; sicer zgradbe ne poznamo
+        if (!(same.exact && r.exact)) return null;
+        same.m += r.m * m;
+      } else all.push({ ...r, m: r.m * m });
+    }
+  }
+  return all.sort((a, b) => a.re - b.re || a.im - b.im);
 }
 
 // ---------- numerične rešitve ----------
@@ -308,7 +474,9 @@ function criticalPoints(f, a, b, n = SAMPLES) {
   let x0 = a;
   let y0 = val(a);
   let ym = NaN;
-  if (Math.abs(y0) < 1e-12) add(a);
+  // rob intervala le kot prava ničla: e^x pri x = −100 je ≈ 4·10⁻⁴⁴, a ni ničla (vrednost se ob robu
+  // komaj spremeni, pri pravi ničli pa je majhna glede na spremembo do naslednje točke)
+  if (y0 === 0 || (Math.abs(y0) < 1e-12 && Math.abs(y0) < 1e-6 * Math.abs(val(a + h) - y0))) add(a);
   for (let i = 1; i <= n; i++) {
     if (Date.now() > deadline) throw new MathError("notCalc");
     // veliko robov definicijskega območja (x^x pri x < 0) ali ničel (floor) ne sme ustaviti iskanja
@@ -432,9 +600,147 @@ function farPoints(f, R, perDecade = 200) {
 const isRoot = (f, x) => {
   const y = f(x);
   if (typeof y !== "number" || !Number.isFinite(y)) return false;
-  const s = Math.max(1, Math.abs(f(x + 1e-3)), Math.abs(f(x - 1e-3)));
+  // AUDIT-081: sosed zunaj definicijskega območja (√x pri x = 0) je NaN in ne šteje; prej je bil Math.max(…, NaN)
+  // NaN in ničla na robu območja (√x = 0, √(x − 4) = 0) se je izgubila
+  const s = Math.max(1, ...[f(x + 1e-3), f(x - 1e-3)].filter((t) => typeof t === "number" && Number.isFinite(t)).map(Math.abs));
   return Math.abs(y) < 1e-7 * s;
 };
+
+// ---------- luknje v definicijskem območju (AUDIT-080) ----------
+// (x² − 1)/(x − 1) = 2 je pri x = 1 nedefinirana, drugje pa velja x − 1 = 0: pravilno je »ni rešitve«. Številsko iskanje
+// je prej sprejelo točke tik ob luknji (0,99999999 in 1,00000001), kjer je |F| majhen, in zgrešilo rešitev tik ob njej
+// ((x² − 1)/(x − 1) = 2,0001 → x = 1,0001), ker je luknja in rešitev v istem koraku mreže.
+const HOLE_D = 1e-6; // relativna razdalja od luknje, kjer je F še dovolj natančen (krajšanje x − 1)
+const fin = (y) => typeof y === "number" && Number.isFinite(y);
+// verižni ulomek z ohlapnejšo mejo kot toFraction (bisekcija se ob luknji ustavi do ~10⁻⁸ stran)
+function nearFraction(v, tol, maxQ = 1000) {
+  const x = Math.abs(v);
+  let [h0, h1, k0, k1] = [0, 1, 1, 0];
+  let r = x;
+  for (let i = 0; i < 20; i++) {
+    const a = Math.floor(r);
+    [h0, h1] = [h1, a * h1 + h0];
+    [k0, k1] = [k1, a * k1 + k0];
+    if (k1 > maxQ) return null;
+    if (Math.abs(h1 / k1 - x) <= tol * Math.max(1, x)) return (v < 0 ? -1 : 1) * (h1 / k1);
+    const f = r - a;
+    if (f < 1e-15) break;
+    r = 1 / f;
+  }
+  return null;
+}
+/**
+ * Osamljena točka c blizu b, kjer F ni definirana, levo in desno od nje pa je in ostane omejena (odpravljiva luknja);
+ * sicer null. Pol (1/x pri 0) ni luknja: tam je F neomejena in rešitev tik ob polu (1/x = 50) ostane (pregled).
+ * Luknjo iščemo v »lepih« točkah: ulomek, koren ulomka, večkratnik π ali e, kratka decimalka (1,23456).
+ */
+function holeAt(F, b) {
+  const tol = HOLE_D;
+  const cands = [];
+  const q = nearFraction(b, tol);
+  if (q !== null) cands.push(q);
+  const q2 = b !== 0 ? nearFraction(b * b, tol) : null;
+  if (q2 !== null && q2 > 0) cands.push(Math.sign(b) * Math.sqrt(q2));
+  for (const k of [Math.PI, Math.E]) {
+    const qk = nearFraction(b / k, tol, 24);
+    if (qk !== null) cands.push(qk * k);
+  }
+  for (let n = 0; n <= 8; n++) cands.push(Number(b.toFixed(n)));
+  for (const c of cands) {
+    if (Math.abs(c - b) > tol * Math.max(1, Math.abs(c)) || fin(F(c))) continue;
+    const d = HOLE_D * Math.max(1, Math.abs(c));
+    const y = [F(c - d / 10), F(c + d / 10), F(c - d), F(c + d), F(c - 10 * d), F(c + 10 * d)];
+    if (!y.every(fin)) continue;
+    // omejena: od 10d do d/10 se F spremeni za največ 10-kratnik spremembe čez luknjo pri 10d (pri polu ostanku r je
+    // sprememba ~10r/d, čez luknjo pa ~0,2r/d); razlike, ne absolutne vrednosti, da desna stran (1/x = 10⁷) ne skrije
+    // pola (pregled); šum krajšanja ob luknji ((1 − cos x)/x² pri 10⁻⁷) ostane pod 10
+    const across = Math.abs(y[5] - y[4]);
+    if (Math.max(Math.abs(y[0] - y[4]), Math.abs(y[1] - y[5])) <= 10 * Math.max(1, across)) return c;
+  }
+  return null;
+}
+/**
+ * Rešitve ob luknji c: v okolici do w (korak mreže) z obeh strani; tik ob luknji (bližje od HOLE_D) le, če premica
+ * skozi F(c − d) in F(c + d) seka os merljivo stran od c (sicer je ničla zvezne razširitve prav v luknji: ni rešitve).
+ */
+function rootsNearHole(F, c, w) {
+  const m = Math.max(1, Math.abs(c));
+  const d = HOLE_D * m;
+  const out = [];
+  // rob okna (c ± d) z majhnim |F| ni rešitev: sin(x)/x = 1 ima pri 0 luknjo, F(10⁻⁶) ≈ −10⁻¹³
+  for (const [lo, hi] of [[c - w, c - d], [c + d, c + w]]) for (const x of criticalPoints(F, lo, hi, 400)) if (Math.abs(x - c) > 2 * d && isRoot(F, x)) out.push(x);
+  const yl = F(c - d);
+  const yr = F(c + d);
+  if (fin(yl) && fin(yr) && yl !== yr && Math.sign(yl) !== Math.sign(yr)) {
+    let x = c - d - (yl * 2 * d) / (yr - yl);
+    if (Math.abs(x - c) <= 2 * d && Math.abs(x - c) > 1e-8 * m) {
+      // izboljšamo z bisekcijo na strani luknje, kjer je ničla
+      const e = Math.abs(x - c) / 2;
+      let [lo, hi] = [x - e, x + e];
+      let fl = F(lo);
+      if (fin(fl) && fin(F(hi)) && Math.sign(fl) !== Math.sign(F(hi)))
+        for (let k = 0; k < 60; k++) {
+          const mid = (lo + hi) / 2;
+          const fm = F(mid);
+          if (!fin(fm) || mid === lo || mid === hi) break;
+          if (Math.sign(fm) === Math.sign(fl)) [lo, fl] = [mid, fm];
+          else hi = mid;
+        }
+      x = (lo + hi) / 2;
+      if (isRoot(F, x)) out.push(x);
+    }
+  }
+  return out;
+}
+/**
+ * Rešitev blizu luknje c je zanesljiva le, če je F tam »gladek«: naklon na dveh merilih se ujema. Ob luknji se pri
+ * krajšanju izgubijo mesta ((1 − cos x)/x² pri x ≈ 10⁻⁴ je šum), zato bi sicer šum dal desetine lažnih rešitev.
+ */
+function smoothRoot(F, x, c) {
+  // premica skozi 9 točk okoli x (vse na isti strani luknje): šum = odmik točk od premice. Rešitev drži, če se F na poti
+  // od x do luknje spremeni precej bolj (≥ 5-krat), kot je šum
+  const g = Math.abs(x - c);
+  const dl = g / 50;
+  const ks = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+  const ys = ks.map((k) => F(x + k * dl));
+  if (!ys.every(fin)) return false;
+  const my = ys.reduce((p, q) => p + q, 0) / ks.length;
+  const slope = ks.reduce((p, k, i) => p + k * (ys[i] - my), 0) / (60 * dl); // Σk² = 60
+  const sigma = Math.sqrt(ks.reduce((p, k, i) => p + (ys[i] - my - slope * k * dl) ** 2, 0) / (ks.length - 2));
+  // predznak se zamenja natanko enkrat, konca sta merljivo stran od 0 (šum ob luknji niha okoli 0)
+  const sg = ys.map(Math.sign);
+  const flips = sg.slice(1).filter((t, i) => t !== sg[i]).length;
+  const ends = Math.min(Math.abs(ys[0]), Math.abs(ys[8]));
+  return slope !== 0 && sigma <= 0.2 * Math.abs(slope) * g && flips <= 2 && sg[0] !== sg[8] && ends > 3 * sigma;
+}
+// bisekcija ob robu območja se lahko ustavi na nedefinirani strani (√(x² − 2) pri 1,414213562373095): sosednja
+// predstavljiva števila, kjer je F definirana
+function onDomain(F, x) {
+  if (fin(F(x))) return x;
+  for (let k = 1; k <= 4; k++) for (const t of [x + k * Number.EPSILON * Math.max(1, Math.abs(x)), x - k * Number.EPSILON * Math.max(1, Math.abs(x))]) if (fin(F(t))) return t;
+  return x;
+}
+// ena rešitev, ki jo najdeta dve iskanji (mreža in okolica luknje), se razlikuje na ~10⁻¹¹
+const uniq = (xs) => xs.filter((x, i) => xs.findIndex((y) => near(x, y, 1e-9)) === i).sort((a, b) => a - b);
+/** Izloči kandidate v luknjah in doda rešitve tik ob njih (AUDIT-080). Vrne { roots, holes }. */
+function withoutHoles(F, cands0, w) {
+  const cands = cands0.map((x) => onDomain(F, x));
+  const holes = [];
+  for (const b of cands) {
+    const c = holeAt(F, b);
+    if (c !== null && !holes.some((h) => near(h, c, 1e-12))) holes.push(c);
+  }
+  if (!holes.length) return { roots: cands.filter((x) => isRoot(F, x)), holes };
+  const inHole = (x) => holes.some((c) => Math.abs(x - c) <= HOLE_D * Math.max(1, Math.abs(c)));
+  // v okolici luknje (do w) ostanejo le rešitve, kjer F ni šum
+  const nearHole = (x) => holes.find((c) => Math.abs(x - c) <= w);
+  const ok = (x) => {
+    const c = nearHole(x);
+    return c === undefined || smoothRoot(F, x, c);
+  };
+  const roots = [...cands.filter((x) => !inHole(x) && isRoot(F, x)), ...holes.flatMap((c) => rootsNearHole(F, c, w))].filter(ok);
+  return { roots: uniq(roots), holes };
+}
 
 const isPeriodic = (F, P) =>
   [0.31, 1.7, -2.9, 4.4, 11.3].every((x) => {
@@ -454,74 +760,111 @@ const periodTex = (unit, comma) => {
 
 // ---------- enačba z eno neznanko ----------
 
-function solveOne(F, v, { comma, unit = "rad", src, pr = null }) {
+// AUDIT-053: številska rešitev sme imeti točno obliko (ulomek, koren, π, celo, kratka decimalka) le, če je ta oblika
+// ničla enačbe na ~10⁻¹⁵ (Newtonov korak iz oblike); x^15 + 7x − 1 = 0 → ≈ 0,142857, ne »= 1/7«
+function formOk(F, x, vf, strict) {
+  // polinomska enačba: točen preizkus oblike (cas.js zeroAtExact); sicer (sin x = 0,5) Newtonov korak
+  const ex = vf ? vf(x) : null;
+  if (ex !== null) return ex;
+  const c0 = clean(x);
+  const f = exactForm(c0);
+  const c = f ? f.value : Number.isInteger(c0) ? c0 : Number(c0.toFixed(6)) === c0 ? c0 : null;
+  if (c === null) return false;
+  const y = F(c);
+  if (typeof y !== "number" || !Number.isFinite(y)) return false;
+  if (y === 0) return true;
+  if (strict) return false; // polinom brez točnega preizkusa (x³ + 10⁻³⁰ = 0): le F(x) = 0 brez zaokrožitve
+  const h = 1e-7 * Math.max(1, Math.abs(c));
+  const d = (F(c + h) - F(c - h)) / (2 * h);
+  return Number.isFinite(d) && d !== 0 && Math.abs(y / d) <= 2e-15 * Math.max(1, Math.abs(c));
+}
+const withGx = (F, r, vf, strict = false) => ({ ...r, gx: r.roots.map((x) => formOk(F, x, vf, strict)) });
+
+function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, constant = null }) {
   // polinom iz drevesa (polyRootsOf): ničle z večkratnostmi, točno ali po faktorjih z oceno napake
+  // racionalna enačba, katere števec brez ničel imenovalcev je konstanta: rešitve ni (točno, AUDIT-190)
+  if (pr?.rational && pr.deg === 0) return { kind: "solve", v, none: true, roots: [], complex: [], rational: true };
   if (pr && pr.deg >= 1) {
-    const poly = pr.poly || polyCoeffs(F); // polyCoeffs pri koeficientih nad ~10¹⁰ ni zanesljiv
-    if (pr.deg === 2 && pr.exactAll && poly?.length === 3) {
-      const q = quadraticExact(poly, v, comma);
+    // pri racionalni enačbi koeficienti števca niso koeficienti enačbe (diskriminanta, teme v sci-info.js)
+    const poly = pr.rational ? null : pr.poly || polyCoeffs(F); // polyCoeffs pri koeficientih nad ~10¹⁰ ni zanesljiv
+    if (pr.deg === 2 && pr.exactAll && poly?.length === 3 && pr.ex?.length === 3) {
+      const q = quadraticExact(poly, v, comma, pr.ex);
       if (q) return { kind: "solve", v, roots: q.roots, complex: q.complex || [], exact: q.tex, poly };
     }
-    // točne rešitve brez zaokroževanja; približne le na ~ulp (1,0000000001 ni 1)
-    const tight = (x) => (Math.abs(x - Math.round(x)) <= 1e-13 * Math.max(1, Math.abs(x)) ? Math.round(x) : Math.abs(x) < 1e-15 ? 0 : x);
+    const { tight, obPolu } = brezPola(F); // točne rešitve brez zaokroževanja (1,0000000001 ni 1), ne na pol (AUDIT-190)
     const real = pr.filter((r) => r.im === 0);
-    const roots = real.map((r) => (r.exact ? r.re : tight(r.re)));
-    const complex = pr.filter((r) => r.im !== 0).map((r) => [tight(r.re), tight(r.im)]);
+    const roots = real.map((r) => (r.xf ? naPraviStrani(r.xf, r.re, F) : obPolu(r.exact || r.ver ? r.re : tight(r.re)))); // preverjeno ne zaokrožamo
+    // imaginarni del iz točne poti ne zaokrožamo na 0 (x² + 10⁻³⁰ = 0: ±10⁻¹⁵ i)
+    const complex = pr.filter((r) => r.im !== 0).map((r) => (r.ver ? [r.re, r.im] : [tight(r.re), pr.exactAll ? r.im : tight(r.im)]));
     // rex: točno racionalna; forms: potrjena oblika ±ᵏ√(p/q) (za zapis z »=« namesto »≈«)
-    const rex = real.map((r) => !!r.exact);
+    // unc: ničla ni potrjena (ali ima polmer napake err) – v zapisu »≈« in le zanesljiva mesta
+    const runc = real.map((r) => !!(r.unc || r.err));
+    const cx = pr.filter((r) => r.im !== 0);
+    const cerr = cx.map((r) => (r.unc ? Infinity : r.err || 0));
+    // rex: true = preverjen ulomek (exactTex), "dec" = preverjena končna decimalka (x − 0,666666666667 = 0)
+    const rex = real.map((r) => (r.ver && r.vk === "dec" ? "dec" : !!(r.exact && r.ver)));
     const forms = real.map((r) => (r.form ? { k: r.form.k, p: String(r.form.p), q: String(r.form.q), neg: r.form.neg } : null));
-    const out = { kind: "solve", v, roots, complex, poly, mult: real.map((r) => r.m), rex };
+    const out = { kind: "solve", v, roots, complex, poly, mult: real.map((r) => r.m), rex, ...(pr.rational ? { rational: true } : {}) };
+    // vx / cex: prikazana oblika je točno preverjena (verifyAll) ali potrjen koren iz točnega faktorja; sicer le »≈«
+    // (AUDIT-053: x^15 + 7x − 1 = 0 ni 1/7)
+    out.vx = real.map((r) => !!(r.form || r.ver || r.xf));
+    const cxl = pr.filter((r) => r.im !== 0);
+    out.cex = cxl.map((r) => !!r.ver);
     const cm = pr.filter((r) => r.im !== 0).map((r) => r.m);
     if (cm.some((m) => m > 1)) out.cmult = cm;
     // π ni ničla polinoma brez π v koeficientih: 3,14159265358979 iz vnosa ni π
     if (!/π|pi|\\pi/.test(src || "")) out.noPi = true;
     if (forms.some(Boolean)) out.forms = forms;
+    if (real.some((r) => r.xf)) out.xf = real.map((r) => r.xf || null); // AUDIT-190: točna oblika za zapis in zgodovino
+    if (runc.some(Boolean)) out.runc = runc;
+    if (cerr.some((e) => e > 0)) out.cerr = cerr.map((e) => (Number.isFinite(e) ? e : -1));
+    // racionalna enačba: rešitev tik ob polu (1/(x² − 4) = 10⁶: −2,00000025, ne »≈ −2«)
+    const md = pr.rational ? minDecOf(F, roots) : 0;
+    if (md) out.minDec = md;
     return out;
   }
-  const poly = polyCoeffs(F);
-  if (poly) {
-    const d = poly.length - 1;
-    if (d === 0) return poly[0] === 0 ? { kind: "solve", v, all: true, roots: [] } : { kind: "solve", v, none: true, roots: [] };
-    if (d === 2) {
-      const ex = quadraticExact(poly, v, comma);
-      if (ex) return { kind: "solve", v, roots: ex.roots, complex: ex.complex || [], exact: ex.tex, poly };
-    }
-    // večkratne ničle ((x − 5)³ = 0) le enkrat in točno; brez preizkušenih ničel stara numerična pot
-    const mult = polyRootsMult(poly);
-    const all = mult ? mult.map((r) => [r.re, r.im]) : polyRoots(poly);
-    const roots = [];
-    const complex = [];
-    for (const [re, im] of all) {
-      if (Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re))) {
-        const r = clean(re);
-        if (!roots.some((x) => near(x, r, 1e-7))) roots.push(r);
-      } else if (!complex.some(([a, b]) => near(a, re, 1e-7) && near(b, im, 1e-7))) complex.push([clean(re), clean(im)]);
-    }
-    return { kind: "solve", v, roots: roots.sort((a, b) => a - b), complex, poly };
-  }
+  // O konstantni razliki odločajo izključno koeficienti iz izvornega izraza.
+  if (constant?.length === 1) return { kind: "solve", v, roots: [], ...(constant[0].n === 0n ? { all: true } : { none: true }) };
   const P = PERIOD[unit];
   if (TRIG.test(src) && isPeriodic(F, P)) {
     // periodična enačba: rešitve na eni periodi kota (v stopinjah [0°, 360°), v gradih [0, 400), v radianih [0, 2π))
-    const roots = criticalPoints(F, 0, P, 6000).filter((x) => isRoot(F, x) && x >= 0 && x < P - 1e-9);
-    return { kind: "solve", v, roots, complex: [], interval: periodTex(unit, comma), periodic: true, ...(unit === "rad" ? {} : { [unit]: true }) };
+    // luknje tudi tu: sin(2x)/sin(x) = 2 pri x = 0 ni rešitev (AUDIT-080)
+    const roots = withoutHoles(F, criticalPoints(F, 0, P, 6000), (2 * P) / 6000).roots.filter((x) => x >= 0 && x < P - 1e-9);
+    return withGx(F, { kind: "solve", v, roots, complex: [], interval: periodTex(unit, comma), periodic: true, ...(unit === "rad" ? {} : { [unit]: true }) }, vf);
   }
   const R = unit === "rad" ? RANGE : 10 * RANGE;
   const near0 = criticalPoints(F, -R, R);
-  let roots = near0.filter((x) => isRoot(F, x));
-  if (roots.length > 12) roots = roots.filter((x) => Math.abs(x) <= 20).slice(0, 12);
+  const step = (2 * R) / SAMPLES;
+  let roots = withoutHoles(F, near0, 2 * step).roots;
+  // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
+  // v stopinjah: sin(3x/2) = 0 v DEG je imela le x = 0, cos(3x/2) = 0 nobene (pregled 28. 11.)
+  if (roots.length > 12) {
+    const lim = unit === "rad" ? 20 : (20 * PERIOD[unit]) / (2 * Math.PI);
+    // criticalPoints se ustavi pri 1000 točkah z leve: seznam tedaj ne seže do 0 (x − floor(x) = 0,5 v DEG je dal
+    // −510,5 … −499,5). Znova na manjšem simetričnem oknu, dokler ni cel.
+    for (let w = Math.min(lim, R), pts = near0; pts.length > 1000 && w > 1e-6; w /= 4) {
+      pts = criticalPoints(F, -w, w);
+      roots = pts.length > 1000 ? [] : withoutHoles(F, pts, (4 * w) / SAMPLES).roots;
+    }
+    roots = roots.filter((x) => Math.abs(x) <= lim).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
+  }
   // zunaj ±R iščemo samo, kjer funkcija blizu 0 ne niha (sin x = x/1000 ima stotine rešitev: ostane, kot je bilo)
   else if (near0.length <= 12) {
-    const all = [...roots, ...farPoints(F, R).filter((x) => isRoot(F, x))];
+    const fp = farPoints(F, R);
+    const all = uniq([...roots, ...withoutHoles(F, fp, Math.max(step, ...fp.map((x) => Math.abs(x) * 0.012))).roots]);
     // največ 12, najbližje 0, nato po vrsti
     roots = all.sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 12).sort((a, b) => a - b);
   }
   // brez rešitve na [−10¹², 10¹²] ne trdimo, da je ni nikjer (AUDIT-015): searched = preiskani interval
-  return { kind: "solve", v, roots, complex: [], ...(roots.length ? {} : { searched: FAR_TEX }) };
+  // rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana
+  // ((x² − 1)/(x − 1) = 2,0000001: 1,0000001, ne »≈ 1«; 1/(x² − 4) = 10⁶: 2,0000003, ne »≈ 2«)
+  const minDec = minDecOf(F, roots);
+  return withGx(F, { kind: "solve", v, roots, complex: [], ...(minDec ? { minDec } : {}), ...(roots.length ? { sampled: true } : { searched: FAR_TEX }) }, vf);
 }
 
 // Ali je število v zapisu točno: celo, kratek decimalni zapis (≤ 6 decimalk) ali točna oblika (ulomek, koren, π)
-const shownExact = (x) => {
-  const c = clean(x);
+const shownExact = (x, raw = false) => {
+  const c = raw ? x : clean(x); // raw: v gruči (0,9999999999) ne zaokrožamo na 1
   return Number.isInteger(c) || Number(c.toFixed(6)) === c || !!exactTex(c);
 };
 // »= točna oblika ≈ decimalno«, »= decimalno« ali »≈ decimalno« (x³ = 2: x = ∛2 ≈ 1,259921; 2^x = 5: x ≈ 2,321928)
@@ -541,24 +884,39 @@ function radicalTex(k, p, q, neg) {
   return `${neg ? "-" : ""}${coef}${root}`;
 }
 // »= točna oblika ≈ decimalno«, »= decimalno« ali »≈ decimalno« (x³ = 2: x = ∛2 ≈ 1,259921; 2^x = 5: x ≈ 2,321928)
-function rootTex(x, rex, form, comma, mode, dec, noPi = false) {
+function rootTex(x, rex, form, comma, mode, dec, noPi = false, xf = null) {
+  // AUDIT-190: 10⁻¹⁶, 1000 + 10⁻³⁰, √(4 + 10⁻¹³) namesto »≈ 0«, »≈ 2«; brez točne oblike ne »= 0«, drobno z veljavnimi mesti
+  const xt = !form && xf && xfTex(xf, comma);
+  const xd = xf && x !== 0 && Math.abs(x) < 1e-3 ? decTex(x, comma, mode, Math.max(dec, 7)) : xf && decTex(x, comma, mode, dec);
+  if (!form && xf && !xt) return `\\approx ${xd}`;
+  if (xt) return xt.tocna ? `= ${xt.tex}` : `= ${xt.tex} \\approx ${xd}`;
   if (form) {
     const neg = form.neg !== form.p.startsWith("-");
-    const ex = exactTex(clean(x));
-    // √ ima že lepšo obliko v exactTex (2√2 namesto √8)
-    const t = form.k === 2 && ex ? ex : radicalTex(form.k, form.p, form.q, neg);
+    // √ ima že lepšo obliko v exactTex (2√2 namesto √8), a le, če je x² v njej točno p/q (x² = 2,000000000001 ni √2)
+    const sq = form.k === 2 ? toFraction(clean(x) ** 2, 1000) : null;
+    const ex = sq && BigInt(sq.p) * BigInt(form.q) === BigInt(sq.q) * BigInt(form.p.replace("-", "")) ? exactTex(clean(x)) : null;
+    const t = ex || radicalTex(form.k, form.p, form.q, neg);
     return `= ${t} \\approx ${decTex(x, comma, mode, dec)}`;
   }
-  if (rex === true) {
-    // točno racionalna: nikoli π ali √ iz vpisanega decimalnega števila (3,14159265358979 ni π), le ulomek
-    const ex = exactTex(x);
+  if (rex === true || rex === "dec") {
+    // točno racionalna: nikoli π ali √ iz vpisanega decimalnega števila (3,14159265358979 ni π), le ulomek;
+    // pri "dec" je preverjena le decimalka (x − 0,666666666667 = 0: ne 2/3)
+    const ex = rex === true ? exactTex(x) : null;
     if (ex && !/\\pi|\\sqrt|e/.test(ex)) return `= ${ex} \\approx ${decTex(x, comma, mode, dec)}`;
     // končen decimalni zapis do 15 mest: z »=« in vsemi mesti (1,0000001)
-    for (let d = 0; d <= 15; d++) if (Number(x.toFixed(d)) === x) return `= ${decTex(x, comma, mode, Math.max(dec, d))}`;
+    for (let d = 0; d <= 15; d++)
+      if (Number(x.toFixed(d)) === x) {
+        const t = decTex(x, comma, mode, Math.max(dec, d));
+        // eksponentni zapis je točen, če prikazana mesta dajo natanko x (−1·10⁻¹⁰)
+        if (!/\\cdot 10/.test(t) || Number(t.replace("{,}", ".").replace(/\\cdot 10\^\{(-?\d+)\}/, "e$1")) === x) return `= ${t}`;
+        // eksponentni zapis ni točen: celo število z vsemi števkami (2⁶⁰ = 1 152 921 504 606 846 976), sicer ≈
+        if (Number.isInteger(x) && Math.abs(x) < 1e40) return `= ${BigInt(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\\,")}`;
+        return `\\approx ${t}`;
+      }
     return `\\approx ${decTex(x, comma, mode, dec)}`;
   }
   if (noPi && /\\pi/.test(exactTex(clean(x)) || "")) return `\\approx ${decTex(x, comma, mode, dec)}`;
-  return shownExact(x) ? `= ${numberTex(x, comma, mode, dec)}` : `\\approx ${decTex(x, comma, mode, dec)}`;
+  return shownExact(x, dec > 6) ? `= ${numberTex(x, comma, mode, dec)}` : `\\approx ${decTex(x, comma, mode, dec)}`;
 }
 
 /** TeX rešitev enačbe. */
@@ -568,7 +926,7 @@ export function solutionTex(r, comma = true, mode = "auto", multText = MULT_SL) 
   const v = r.v;
   if (r.all) return `${v} \\in \\mathbb{R}`;
   // numerično iskanje brez rešitve: na preiskanem intervalu je ni, zunaj ga nismo iskali (AUDIT-015)
-  if (r.searched && !r.roots.length && !r.complex?.length) return `${v} \\notin ${r.searched}`;
+  if (r.searched && !r.roots.length && !r.complex?.length) return `${v} = \\text{?}`;
   if (r.none || (!r.roots.length && !r.complex?.length)) return `${v} \\in \\varnothing`;
   const parts = [];
   if (r.exact) parts.push(r.exact);
@@ -583,19 +941,35 @@ export function solutionTex(r, comma = true, mode = "auto", multText = MULT_SL) 
     if (m === 1) return `${v}_{${k}}`;
     return m <= 3 ? `${v}_{${Array.from({ length: m }, (_, t) => k + t).join(",")}}` : `${v}_{${k},\\ldots,${k + m - 1}}`;
   };
-  const tag = (i) => (!r.exact && ms[i] > 1 ? `\\;(\\text{${multText(ms[i]).replace(/[{}\\$&#%_^~]/g, "")}})` : "");
+  // nepotrjena (številsko združena) ničla: brez oznake kratnosti
+  const unsure = (i) => (i < r.roots.length ? r.runc?.[i] : (r.cerr?.[i - r.roots.length] || 0) !== 0);
+  const tag = (i) => (!r.exact && ms[i] > 1 && !unsure(i) ? `\\;(\\text{${multText(ms[i]).replace(/[{}\\$&#%_^~]/g, "")}})` : "");
   const dec = decimalsFor(r.roots);
+  const decAll = Math.max(r.minDec || 0, decimalsFor([...r.roots, ...(r.complex || []).map((z) => z[0])]));
   if (r.exact)
     r.roots.forEach((x, i) => parts.push(`${name(i)} \\approx ${decTex(x, comma, mode, dec)}`));
-  else if (r.deg || r.grad) r.roots.forEach((x, i) => parts.push(`${name(i)} ${Number(clean(x).toFixed(6)) === clean(x) ? "=" : "\\approx"} ${decTex(x, comma, mode)}${ANGLE_SUP[r.grad ? "grad" : "deg"]}`));
+  else if (r.deg || r.grad) r.roots.forEach((x, i) => parts.push(`${name(i)} ${Number(clean(x).toFixed(6)) === clean(x) && !(r.gx && !r.gx[i]) ? "=" : "\\approx"} ${decTex(x, comma, mode)}${ANGLE_SUP[r.grad ? "grad" : "deg"]}`));
   else if (r.approx) r.roots.forEach((x, i) => parts.push(`${name(i)} = ${decTex(x, comma, mode, dec)}`)); // approx: izmerjena vrednost (molska masa), brez ulomka
-  else r.roots.forEach((x, i) => parts.push(`${name(i)} ${rootTex(x, r.rex?.[i], r.forms?.[i], comma, mode, dec, r.noPi)}${tag(i)}`));
+  else r.roots.forEach((x, i) => parts.push(`${name(i)} ${r.runc?.[i] || (r.vx && !r.vx[i]) || (r.gx && !r.gx[i]) ? `\\approx ${decTex(x, comma, mode, decAll)}` : rootTex(x, r.rex?.[i], r.forms?.[i], comma, mode, decAll, r.noPi, r.xf?.[i])}${tag(i)}`));
   if (!r.exact)
     (r.complex || []).forEach(([re, im], i) => {
-      const a = re === 0 ? "" : plainTex(re, comma, mode);
-      const b = plainTex(Math.abs(im), comma, mode);
-      // iracionalna dela brez točne oblike: približek (≈)
-      const eq = shownExact(re) && shownExact(Math.abs(im)) ? "=" : "\\approx";
+      // ce: polmer napake (−1: ni potrjena); realni deli v gruči (1,00000000005) z dovolj mesti, da se ločijo
+      const ce = r.cerr?.[i] || 0;
+      // mesta: kot pri realnih (decAll), a ne več, kot jih zanesljivo poznamo (napaka ce, absolutno); realni in
+      // imaginarni del enako (−1,129900 − 0,255830i, ne −1,12990045984811 − 0,25583i)
+      const d = ce > 0 && !r.cex?.[i] ? Math.max(1, Math.min(decAll, Math.floor(-Math.log10(2 * ce)))) : decAll;
+      // AUDIT-053: nepreverjena kompleksna ničla brez ugibanih ulomkov in korenov (≈ 0,333333 − 0,942809i, ne ≈ 1/3 − 2√2/3 i)
+      const raw = r.cex ? !r.cex[i] : !!r.gx || ce > 0;
+      // majhno število na 6 veljavnih mest, a ne več, kot jih dopušča napaka ce (AUDIT-068)
+      const sig = (x) => (ce > 0 && !r.cex?.[i] ? Math.max(1, Math.min(6, Math.floor(Math.log10(Math.abs(x) / (2 * ce))) + 1)) : 6);
+      const small = (x) => formatNumber(Number(x.toPrecision(sig(x))), { mode, comma }).tex;
+      // preverjena: točna oblika (1/3 ± 10⁻⁷ i, ne 0,3333333 ± 10⁻⁷ i)
+      const part = (x) => (Math.abs(x) < 1e-6 ? small(x) : r.cex?.[i] ? plainTex(x, comma, mode) : raw || decAll > 6 ? decTex(x, comma, mode, d) : plainTex(x, comma, mode));
+      const a = re === 0 ? "" : part(re);
+      // zelo majhen imaginarni del (1 ± 10⁻¹⁰ i) ne sme postati 0
+      const b = part(Math.abs(im));
+      // »=« le pri točno preverjeni ničli (AUDIT-053); številska pot brez preverjanja po starem pravilu
+      const eq = (r.cex ? r.cex[i] : !r.gx && !ce && shownExact(re, decAll > 6) && shownExact(Math.abs(im), decAll > 6 || Math.abs(im) < 1e-6)) ? "=" : "\\approx";
       parts.push(`${name(r.roots.length + i)} ${eq} ${a}${im < 0 ? "-" : a ? "+" : ""}${b === "1" ? "" : b}${/^[\d{}]+$/.test(b) ? "" : "\\,"}i${tag(r.roots.length + i)}`);
     });
   return parts.join(",\\quad ");
@@ -711,14 +1085,14 @@ export function intervalsTex(r, comma = true, mode = "auto") {
   const I = r.intervals;
   if (!I.length) return `${v} \\in \\varnothing`;
   if (I.length === 1 && I[0].lo === -Infinity && I[0].hi === Infinity) return `${v} \\in \\mathbb{R}`;
-  const end = (x) => (x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : plainTex(x, comma, mode));
-  const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo)}${comma ? ";\\," : ",\\,"}${end(i.hi)}${i.hiIn ? "]" : ")"}`);
+  const end = (x, q) => (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
+  const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo, i.loQ)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo, i.loQ)}${comma ? ";\\," : ",\\,"}${end(i.hi, i.hiQ)}${i.hiIn ? "]" : ")"}`);
   // en sam interval zapišemo tudi kot neenačbo (−2 < x < 2)
   let ineq = "";
   if (I.length === 1 && I[0].lo !== I[0].hi) {
     const i = I[0];
-    const l = i.lo === -Infinity ? "" : `${end(i.lo)} ${i.loIn ? "\\le" : "<"} `;
-    const h = i.hi === Infinity ? "" : ` ${i.hiIn ? "\\le" : "<"} ${end(i.hi)}`;
+    const l = i.lo === -Infinity ? "" : `${end(i.lo, i.loQ)} ${i.loIn ? "\\le" : "<"} `;
+    const h = i.hi === Infinity ? "" : ` ${i.hiIn ? "\\le" : "<"} ${end(i.hi, i.hiQ)}`;
     ineq = l || h ? `${l}${v}${h} \\quad\\Leftrightarrow\\quad ` : "";
   }
   return `${ineq}${v} \\in ${I.map(one).join(" \\cup ")}`;
@@ -774,8 +1148,8 @@ function solveLinear(Gs, unknowns) {
 // ---------- besedilo za grafični kalkulator ----------
 
 // izraz za graf: decimalna pika, »,« med argumenti, brez Ans in °
-function plotText(s, env) {
-  return prepare(s, { comma: env.comma !== false })
+function plotText(s, env) { // MAT-12: shranjena E ostane E (2E-5 = 2·E − 5 kot v vrednosti), sicer je »2E-5« 2·10⁻⁵
+  return prepare(s, { comma: env.comma !== false, names: env.vars && Object.hasOwn(env.vars, "E") ? new Set(["E"]) : null }).replace(/(?<![A-Za-z_])(\d)E(?![A-Za-z_])/g, "$1*E")
     .replace(/A_\{ans\}/g, `(${env.ans ?? 0})`)
     .replace(/\*G_\{deg\}/g, "*(π/180)")
     .replace(/\*G_\{min\}/g, "*(π/10800)")
@@ -802,6 +1176,13 @@ function splitCmp(text) {
 /** Samo zapis vrstice v TeX (brez reševanja), za sproten predogled enačb in sistemov. */
 export function previewTex(text, env = {}) {
   const comma = env.comma !== false;
+  // pretvorba enot »72 km/h → m/s« (public/graph/enote.js): obe strani posebej, med njima puščica
+  const arrow = String((text = tipkanaPretvorba(text)?.text ?? text) ?? "").split("→"); // tudi natipkana (AUDIT-248)
+  if (arrow.length === 2 && hasUnits(text)) {
+    const a = previewTex(arrow[0], env);
+    const b = previewTex(arrow[1], env);
+    return a && b ? `${a}\\rightarrow{}${b}` : null;
+  }
   try {
     const parts = splitTop(String(text ?? "").trim(), ";\n").map((x) => x.trim()).filter(Boolean);
     if (!parts.length) return null;
@@ -1101,6 +1482,26 @@ export function integralOf(fText, a, b, { live = false } = {}) {
   return analyze(`∫(${fText};${num(a)};${num(b)})`, { vars: {}, funcs: {}, ans: 0, deg: false, grad: false, comma: true, live });
 }
 
+/**
+ * Odvodi in integrali so vedno v radianih (d/dx sin x = cos x, ∫ sin x od 0 do π = 2), tudi v načinu DEG in GRA
+ * (dogovor kalkulatorja, docs/oblikovanje.md »Enota kota«). Isto okolje uporabljata izračun (analyze) in sproten predogled
+ * (sci-vnos.js analyzeLive), da predogled in rezultat nikoli ne pokažeta različnih števil (AUDIT-055).
+ */
+export function calculusEnv(text, env = {}) {
+  if (!(env.deg || env.grad)) return env;
+  const src = String(text ?? "");
+  const rad = { ...env, deg: false, grad: false };
+  if (!/d\/d|∫|'|′/.test(src)) return env;
+  // Cela vrstica je ∫ ali d/dx: v radianih (tudi točna vrednost iz nedoločenega integrala, simbolni odvod). Sicer
+  // (sin(30) + ∫(x; 0; 1)) le notranjost ∫ in d/dx (math.js compile, calcRad); ostanek ostane v izbrani enoti.
+  try {
+    let n = compileLine(src, env)?.ast;
+    while (n?.k === "grp") n = n.a;
+    if (n?.k === "int" || n?.k === "der" || (n?.k === "ufn" && n.d)) return rad;
+  } catch {}
+  return env;
+}
+
 export function analyze(text, env = {}) {
   const comma = env.comma !== false;
   const vars = env.vars || {};
@@ -1108,12 +1509,22 @@ export function analyze(text, env = {}) {
   if (!raw) return null;
   deadline = Date.now() + BUDGET_MS;
 
+  // z enotami (⟦km⟧ ali Ans z enoto) le račun in pretvorba: enačbe, ukazi CAS, Pol/Rec in kompleksna števila ne
+  // (rešitev bi bila število brez enote); scicore.js evaluate pove, kaj je narobe
+  if (hasUnits(raw) || tipkanaPretvorba(raw) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(raw))) {
+    if (functionDef(raw) || parseCommand(raw)) return { error: { code: "unitCalcOnly", info: {} } };
+    const r = evaluate(raw, env);
+    return r && !r.error ? { kind: "value", ...r } : r;
+  }
+
   // sistem: več enačb, ločenih s »;« na vrhnji ravni
   const parts = splitTop(raw, ";\n").map((x) => x.trim()).filter(Boolean);
   if (parts.length >= 2 && parts.every((p) => /[=<>≤≥]/.test(p))) return system(parts, env);
   if (parts.length === 1) raw = parts[0]; // »x² = 4;« (odvečno ločilo na koncu)
   else if (!parts.length) return null;
 
+  // lim_(x→a)(f) – zapis s tipkovnice klepeta (symbols.js) – je limita(f; x; a) (AUDIT-051)
+  raw = limText(raw);
   // simbolno računanje: poenostavi(…), razvij(…), razstavi(…), reši(…; x) (public/graph/cas.js)
   const cmd = parseCommand(raw);
   if (cmd) {
@@ -1125,8 +1536,9 @@ export function analyze(text, env = {}) {
     }
     return r;
   }
-  // razstavi(x² − 1)/(x + 1): ukaz, ki mu sledi še kaj, ni zmnožek črk r·a·z·s·t·a·v·i
-  if (commandStart(raw)) return { error: { code: "casTrailing", info: {} } };
+  // razstavi(x² − 1)/(x + 1): ukaz, ki mu sledi še kaj, ni zmnožek črk r·a·z·s·t·a·v·i; tudi ukaz sredi izraza
+  // (1 + integriraj(x), 2·limita(…)): predogled ga izriše kot matematiko, izračunati ga ne znamo
+  if (commandStart(raw) || commandInside(raw)) return { error: { code: "casTrailing", info: {} } };
 
   // definicija funkcije
   const def = functionDef(raw);
@@ -1143,11 +1555,16 @@ export function analyze(text, env = {}) {
     }
   }
 
-  // odvodi in integrali so vedno v radianih (d/dx sin x = cos x, ∫ sin x od 0 do π = 2), tudi v načinu DEG in GRA
-  if ((env.deg || env.grad) && /d\/d|∫|'/.test(raw)) env = { ...env, deg: false, grad: false };
+  env = calculusEnv(raw, env);
   const pr = polRec(raw, env);
   if (pr) return pr;
   const r = evaluate(raw, env);
+  // √(−1), ln(−1): v realnih številih ni vrednosti; povemo kompleksno (prej »npr. deljenje z 0«, AUDIT-051)
+  // i in j kot shranjeni spremenljivki: kompleksni račun bi ju vzel za imaginarno enoto (√(−1) + i pri i = 2 ni 2i)
+  if (r && !r.error && Number.isNaN(r.value) && !env.live && !("i" in vars) && !("j" in vars)) {
+    const z = complexOf(raw, env);
+    if (z && z[1] !== 0) return { error: { code: "notReal", info: { re: z[0], im: z[1] } } };
+  }
   if (r && !r.error) return { kind: "value", ...(r.est ? exactIntegral(raw, env, r) : r) };
   if (!r) return null;
   const code = r.error.code;
@@ -1157,13 +1574,7 @@ export function analyze(text, env = {}) {
   // kompleksno število (i je imaginarna enota, če ni spremenljivka)
   if (code === "missing" && r.error.info.names.every((n) => n === "i") && !("i" in vars)) {
     try {
-      const s = prepare(raw, { comma })
-        .replace(/A_\{ans\}/g, `(${env.ans ?? 0})`)
-        .replace(/G_\{deg\}/g, env.deg && !env.grad ? "1" : "(π/180)")
-        .replace(/G_\{min\}/g, env.deg && !env.grad ? "(1/60)" : "(π/10800)")
-        .replace(/G_\{sec\}/g, env.deg && !env.grad ? "(1/3600)" : "(π/648000)");
-      if (/[A-Za-z]_\{/.test(s)) throw new MathError("other");
-      const [re, im] = evalComplex(s, { deg: !!env.deg && !env.grad });
+      const [re, im] = complexValue(raw, env);
       const line = compileLine(raw, env);
       return { kind: "complex", re: clean(re), im: clean(im), tex: lineTex(line.ast, comma) };
     } catch (e) {
@@ -1200,12 +1611,28 @@ export function analyze(text, env = {}) {
       if (U.length === 1) {
         const v = U[0];
         const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(cmp, env) : [];
+        // istovetnost (AUDIT-048): 1/(x − 2) = 1/(x − 2), x/x = 1, √x = √x veljajo za vsak x, kjer sta strani definirani
+        // L − R je konstanta c: x = x + 10⁻¹² in x/x = 2 nimata rešitve (prej »x ∈ ℝ« oziroma »x = −100«)
+        const id = ast.ops.length === 1 && cmp ? identityOf(cmp, env, v, fnOf(ast.terms[0], v), fnOf(ast.terms[1], v)) : null;
+        const holds = id && CMP_OK[ast.ops[0]](id.c);
+        // pogoj iz CAS mora opisati, kje sta strani res definirani (√(x² − 1): ne le x ≥ 1; ∛x tudi za x < 0)
+        if (id && (!holds || condMatches(id.cond, env, v, fnOf(ast.terms[0], v), fnOf(ast.terms[1], v)))) {
+          const op = ast.ops[0];
+          const cond = holds && id.cond ? { cond: id.cond } : {};
+          if (op === "=") return holds ? { kind: "solve", v, all: true, roots: [], complex: [], ...cond, tex, plot } : { kind: "solve", v, none: true, roots: [], complex: [], tex, plot };
+          // a ≤ a velja povsod v definicijskem območju, a < a nikjer
+          return { kind: "ineq", v, intervals: holds ? [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }] : [], ...cond, tex, plot };
+        }
         if (ast.ops.length === 1 && ast.ops[0] === "=") {
           const L = fnOf(ast.terms[0], v);
           const R = fnOf(ast.terms[1], v);
           const F = (x) => L(x) - R(x);
-          const pr = polyRootsOf(ast.terms[0], ast.terms[1], v, scope, run);
-          const res = solveOne(F, v, { comma, unit: unitOf(env), src: raw, pr });
+          const piece = exactPiecewiseEquation(ast.terms, v, scope);
+          if (piece) return { ...piece, tex, plot };
+          const pr = polyRootsOf(ast.terms[0], ast.terms[1], v, scope, run, unitOf(env), { rational: true });
+          // AUDIT-053: točen preizkus številske rešitve, kadar je enačba v racionalnih številih in π
+          const vf = (x) => verifiedForm(ast.terms[0], ast.terms[1], scope, v, x, 0, true, unitOf(env));
+          const res = solveOne(F, v, { comma, unit: unitOf(env), src: raw, pr, vf, constant: pr ? null : exactPolyIn(ast.terms[0], ast.terms[1], scope, v) });
           return { ...res, tex, plot };
         }
         const pairs = [];
@@ -1214,7 +1641,7 @@ export function analyze(text, env = {}) {
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
         const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
+        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }
@@ -1240,6 +1667,96 @@ export function analyze(text, env = {}) {
     return { error: { code: e.code || "other", info: e.info || {} } };
   }
   return r;
+}
+
+// Je L − R simbolno konstanta (poenostavi, preverjeno s števili)? Vrne { c, cond } – c = 0 za istovetnost, cond je
+// definicijsko območje (»x ≠ 2«, »x ≥ 0«) – ali null. Številska pot tega ne zna: L − R je 0 ali šum zaokrožitve povsod,
+// zato je vrnila naključne točke ali »rešitve ni« (AUDIT-048).
+function identityOf([l, , rr], env, v, L, R) {
+  let r;
+  try {
+    r = runCas({ op: "simplify", name: "simplify", inner: `(${l})-(${rr})` }, { ...env, live: true });
+  } catch {
+    return null;
+  }
+  if (r?.kind !== "cas" || typeof r.resTex !== "string") return null;
+  if (r.resTex === "0") return { c: 0, cond: r.cond || "" };
+  // rezultat brez neznanke: predznak konstante iz vrednosti strani v točki, kjer sta definirani
+  if (new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z])`).test(r.resTex.replace(/\\[A-Za-z]+/g, " "))) return null;
+  for (const x of [0.37, 1.3, -0.7, 2.9, 5.1, -3.3, 17.3, 0.013]) {
+    const d = L(x) - R(x);
+    if (typeof d === "number" && Number.isFinite(d) && d !== 0) return { c: d, cond: r.cond || "" };
+  }
+  return null;
+}
+
+// Ali pogoj (TeX »x \ge 1,\; x \ne 2«) velja natanko tam, kjer sta L in R končni? Preverjeno na mreži točk.
+function condMatches(cond, env, v, L, R) {
+  let tests;
+  try {
+    tests = (cond ? cond.split(",\\;") : []).map((part) => {
+      const line = compileLine(fromTex(part.trim()).replace(/\bne\b/g, "!="), { ...env, comma: false });
+      if (line.ast.k !== "cmp") throw new Error("cond");
+      const f = line.run(line.ast);
+      return (x) => {
+        const s = Object.create(line.scope);
+        s[v] = x;
+        const y = f(s);
+        return y === true || y === 1;
+      };
+    });
+  } catch {
+    return false;
+  }
+  const fin = (y) => typeof y === "number" && Number.isFinite(y);
+  for (let x = -12.0071; x < 12; x += 0.0937) {
+    const def = fin(L(x)) && fin(R(x));
+    if (def !== tests.every((t) => t(x))) return false;
+  }
+  return true;
+}
+
+// Vrednost izraza v kompleksnih številih [re, im] (vrže MathError)
+function complexValue(raw, env) {
+  const s = prepare(raw, { comma: env.comma !== false })
+    .replace(/A_\{ans\}/g, `(${env.ans ?? 0})`)
+    .replace(/G_\{deg\}/g, env.deg && !env.grad ? "1" : "(π/180)")
+    .replace(/G_\{min\}/g, env.deg && !env.grad ? "(1/60)" : "(π/10800)")
+    .replace(/G_\{sec\}/g, env.deg && !env.grad ? "(1/3600)" : "(π/648000)");
+  if (/[A-Za-z]_\{/.test(s)) throw new MathError("other");
+  return evalComplex(s, { deg: !!env.deg && !env.grad });
+}
+const complexOf = (raw, env) => {
+  try {
+    const [re, im] = complexValue(raw, env);
+    return Number.isFinite(re) && Number.isFinite(im) ? [clean(re), clean(im)] : null;
+  } catch {
+    return null;
+  }
+};
+
+// lim_(x→a)(f), lim_{x→a} f, lim_(x->a) f → limita(f; x; a); drugo besedilo ostane
+// točka sme imeti en nivo oklepajev: x→(π/2), x→sqrt(2)
+const LIM = /^\s*lim\s*_\s*[({]\s*([A-Za-zα-ω])\s*(?:→|->|\\to)\s*((?:[^(){}]|\([^(){}]*\))+?)\s*[)}]\s*/;
+export function limText(raw) {
+  const m = LIM.exec(raw);
+  if (!m) return raw;
+  let body = raw.slice(m[0].length).trim();
+  if (!body) return raw;
+  // en oklepaj okoli celega telesa odstranimo: lim_(x→0)(sin(x)/x)
+  if (body[0] === "(") {
+    let depth = 0;
+    let end = -1;
+    for (let i = 0; i < body.length; i++) {
+      if (body[i] === "(") depth++;
+      else if (body[i] === ")" && --depth === 0) {
+        end = i;
+        break;
+      }
+    }
+    if (end === body.length - 1) body = body.slice(1, -1);
+  }
+  return `limita(${body}; ${m[1]}; ${m[2].replace(/\s+/g, "")})`;
 }
 
 function plotPair([l, , rr], env) {

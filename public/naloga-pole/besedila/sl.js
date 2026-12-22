@@ -1,5 +1,5 @@
 // Besedila odpiranja naloge iz pretekle pole v klepetu (public/naloga-pole/klepet.js). Naložijo se šele ob prvi
-// omembi pole (ne ob prvem odprtju aplikacije); prevodi so v besedila/<koda>.json z istimi ključi (test/naloga-pole.test.js).
+// omembi pole (ne ob prvem odprtju aplikacije); prevodi so v besedila/<koda>.json z istimi ključi (test/izpiti/naloga-pole.test.js).
 export default {
   "np.ask.exam": "Kateri NPZ misliš?",
   "np.ask.subject": "Iz katerega predmeta je naloga?",

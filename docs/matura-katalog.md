@@ -32,7 +32,7 @@ Nobena postavka kataloga ne manjka več: zadnje so dopolnjene v točki C3 (14. 1
 
 ## Oznaka višje ravni v lekcijah
 
-Del lekcije, ki ga katalog preverja samo na višji ravni, ima v naslovu bloka, primera ali razdelka »Drugače« oznako »(višja raven)« (`**6. Enačbe s parametrom (višja raven).**`, `### Primer 3 (težji, višja raven)`, `## Drugače: Kot zgodba (višja raven)`). Vprašanje v »Preveri se«, alineja ali odstavek se začne z »(višja raven)«. Lekcija, ki je v celoti snov višje ravni (`MAT-SS-4/matematicna-indukcija`), ima to zapisano v prvi vrstici. Normalna porazdelitev je po katalogu 2026 za obe ravni, zato v `MAT-SS-4/statistika` nima oznake. Ustno spraševanje oznako izpusti (`server/ustno.js`, `brezOznakeRavni`).
+Del lekcije, ki ga katalog preverja samo na višji ravni, ima v naslovu bloka, primera ali razdelka »Drugače« oznako »(višja raven)« (`**6. Enačbe s parametrom (višja raven).**`, `### Primer 3 (težji, višja raven)`, `## Drugače: Kot zgodba (višja raven)`). Vprašanje v »Preveri se«, alineja ali odstavek se začne z »(višja raven)«. Lekcija, ki je v celoti snov višje ravni (`MAT-SS-4/matematicna-indukcija`), ima to zapisano v prvi vrstici. Normalna porazdelitev je po katalogu 2026 za obe ravni, zato v `MAT-SS-4/statistika` nima oznake. Ustno spraševanje oznako izpusti (`server/orodja/ustno.js`, `brezOznakeRavni`).
 
 ## Po sklopih
 

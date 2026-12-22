@@ -34,14 +34,14 @@ export function blockStoreAppPurchases(req, res, next) {
 // Javne strani v različici iz trgovine: brez cen, brez povezav na razdelek s cenami in brez prenosa APK mimo trgovine
 // (/prenesi). Strani, ki nimajo theme.js ali v-aplikaciji.js ali jim CSS ne zadošča (besedilo s cenami), označijo take
 // dele z <!--ce:!trgovina-->…<!--/ce:!trgovina-->; strežnik jih za aplikacijo iz trgovine izreže, sicer ostanejo.
-// /o-evklidu in /zakaj-evklid gresta skozi server/vidnost.js (isti zapis v njegovih pogojnih delih).
+// /o-evklidu in /zakaj-evklid gresta skozi server/jedro/vidnost.js (isti zapis v njegovih pogojnih delih).
 const STORE_PART = /<!--ce:!trgovina-->\n?([\s\S]*?)<!--\/ce:!trgovina-->\n?/g;
 export const storeHtml = (html, store) => String(html).replace(STORE_PART, (_m, body) => (store ? "" : body));
 
 // Statične strani s takimi deli: v aplikaciji iz trgovine jih pošlje ta vmesnik (pred statičnimi datotekami),
 // drugim zahtevam pusti express.static. Vary: odgovor je odvisen od User-Agent in X-App-Channel.
 // V produkciji strani preberemo ob zagonu (brez dostopa do diska ob vsaki zahtevi; sprememba velja po ponovnem zagonu),
-// v razvoju ob vsaki zahtevi (kot server/vidnost.js). Manjkajoča stran ne ustavi zagona: zahtevo dobi express.static.
+// v razvoju ob vsaki zahtevi (kot server/jedro/vidnost.js). Manjkajoča stran ne ustavi zagona: zahtevo dobi express.static.
 // Pot primerjamo dekodirano (/starsi%2Ehtml je za express.static ista datoteka kot /starsi.html).
 export const STORE_PAGES = ["/starsi.html", "/garancija.html"];
 export function storeAppPages(publicDir, { cache = process.env.NODE_ENV === "production" } = {}) {

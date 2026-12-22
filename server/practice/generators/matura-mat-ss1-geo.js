@@ -4,7 +4,7 @@
 // istih števil, ki jih vidi dijak. Izvirne naloge, ne prepisane maturitetne.
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
-import { fr, num, frA, ft, sg, pickAns, name, wrapGens } from "./matura-util.js";
+import { fr, num, frA, ft, sg, pickAns, name, wrapGens, ap } from "./matura-util.js";
 
 const P = "mat-ss1-matura-";
 const T = (s) => `MAT-SS-1/${s}`;
@@ -19,7 +19,6 @@ const atanDeg = (x) => Math.atan(x) * DEG;
 const nak = (k) => (k >= 0 ? atanDeg(k) : 180 + atanDeg(k));
 const rd = (x, d = 1) => roundHalfUp(x, d);
 const cl = (x) => Math.round(x * 1e9) / 1e9;
-const ap = (x, d) => (Math.abs(rd(x, d) - x) < 1e-9 ? "=" : "\\approx");
 // Kot kot odgovor na desetinko stopinje (napake zaokrožene enako).
 const angA = (phi, mistakes) => num(phi, 1, mistakes.map((m) => ({ ...m, value: rd(m.value, 1) })));
 // Linearna kombinacija: lc([[2, "x"], [-3, "y"]], 6) → "2x - 3y + 6".
@@ -881,12 +880,12 @@ function heronL3(r) {
   return {
     text: `Stranice trikotnika merijo ${sidesT(tr.sides)}. Izračunaj višino na najdaljšo stranico. Zaokroži na dve decimalki.`,
     answer: lenA(h, [
-      { value: tr.S / L, why: "Iz $S = \\frac{c \\cdot v_c}{2}$ dobiš $v_c = \\frac{2S}{c}$: pozabil si na faktor $2$." },
+      { value: tr.S / L, why: "Iz $S = \\frac{d \\cdot v}{2}$ ($d$ je najdaljša stranica) dobiš $v = \\frac{2S}{d}$: pozabil si na faktor $2$." },
       { value: (2 * tr.S) / sorted[0], why: "Višina na najdaljšo stranico: deli z najdaljšo stranico, ne z najkrajšo." },
     ]),
     hint: "Ploščino izračunaj s Heronovo formulo, nato jo izrazi še z najdaljšo stranico in višino nanjo.",
     data: { given: sidesG(tr.sides), find: ["v"] },
-    formula: [HERON, "S = \\frac{c \\cdot v_c}{2}"],
+    formula: [HERON, "v = \\frac{2S}{d}\\ (d\\ \\text{najdaljša})"],
     solution: [...heronSteps(tr), `Najdaljša stranica je $${cm(L)}$.`, `$v = \\frac{2S}{${L}} = \\frac{${2 * tr.S}}{${L}} ${ap(h, 2)} ${cm(rd(h, 2))}$`].join("\n"),
   };
 }

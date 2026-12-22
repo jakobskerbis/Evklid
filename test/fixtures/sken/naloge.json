@@ -1,5 +1,5 @@
 {
-  "opis": "Fotografijam podobne slike lastnih nalog v slogu mature (SŠ matematika, nekaj OŠ in fizike) za meritev skenerja (točka 27 načrta izboljšav, j 19. 11. 2026). Nalog RIC ne prepisujemo; na slikah ni ljudi ne izdelkov učencev. Slike izdela scripts/sken-fotografije.mjs (izris v Chromiumu, nato nagib, svetloba, senca, zamegljenost, šum in stiskanje JPEG). Oblika: scripts/sken-ocena.mjs.",
+  "opis": "Fotografijam podobne slike lastnih nalog v slogu mature (SŠ matematika, nekaj OŠ in fizike) za meritev skenerja (točka 27 načrta izboljšav, j 19. 11. 2026). Nalog RIC ne prepisujemo; na slikah ni ljudi ne izdelkov učencev. Slike izdela scripts/meritve/sken-fotografije.mjs (izris v Chromiumu, nato nagib, svetloba, senca, zamegljenost, šum in stiskanje JPEG). Oblika: scripts/meritve/sken-ocena.mjs.",
   "slike": [
     {
       "id": "s01-kvadratna",

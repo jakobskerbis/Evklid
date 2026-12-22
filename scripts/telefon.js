@@ -15,7 +15,7 @@ import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { superviseServer, autoUpdate, openLog, logSay, serverStatus, RESTART_CODE } from "./nadzor.js";
 import { renameLegacyShortcuts } from "./bliznjice.js";
-import { gateNeeded } from "../server/gate.js";
+import { gateNeeded } from "../server/accounts/gate.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const envFile = path.join(root, ".env");
@@ -58,7 +58,7 @@ function appendEnv(lines) {
   fs.writeFileSync(envFile, `${text}${sep}${lines.join("\n")}\n`);
 }
 
-// Z računi (EVKLID_ACCOUNTS=1) skupnega gesla ni: vsak se prijavi v svoj račun (server/gate.js).
+// Z računi (EVKLID_ACCOUNTS=1) skupnega gesla ni: vsak se prijavi v svoj račun (server/accounts/gate.js).
 const accountsOn = () => envValue(readEnv(), "EVKLID_ACCOUNTS") === "1";
 const gateOn = () => {
   const text = readEnv();

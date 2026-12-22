@@ -1,0 +1,725 @@
+{
+"opis": "Eksponentne enačbe z zamenjavo, sistemi neenačb in dvojne neenačbe; pričakovano množico je izračunal SymPy solveset. Generator scripts/preverjanje/generiraj-jedro-sistemi.py, seme 7, 120 nalog (9. 12. 2026).",
+"primeri": [
+{
+"naloga": "(x - (-1))*(x - (-3)) >= 0; 1x + 4 < 0",
+"claim": "x < -4",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "4^x - (3)*2^x + (2) >= 0",
+"claim": "x <= 0 ali x >= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "25^x - (126/5)*5^x + (5) >= 0",
+"claim": "x <= -1 ali x >= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-2 < 2x + 0 <= -1",
+"claim": "-1 < x <= -1/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "5^(2x) - (30)*5^x + (125) <= 0",
+"claim": "1 <= x <= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "1x + -4 < 0; -1x + -3 <= 0",
+"claim": "-3 <= x < 4",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-1x + 4 <= 0; 1x + -1 >= 0",
+"claim": "x >= 4",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "(x - (1))*(x - (-4)) > 0; -1x + -3 <= 0",
+"claim": "x > 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "5^(2x) - (30)*5^x + (125) = 0",
+"claim": "x = 1 ali x = 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "9^x - (10)*3^x + (9) <= 0",
+"claim": "0 <= x <= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-5 < -1x + 1 < -3",
+"claim": "4 < x < 6",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "25^x - (126/25)*5^x + (1/5) > 0",
+"claim": "x < -2 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (2))*(x - (4)) >= 0; (x - (4))*(x - (-4)) >= 0",
+"claim": "x <= -4 ali x >= 4",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "3x + -4 < 0; 2x + -4 <= 0",
+"claim": "x < 4/3",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-4 < 1x + -4 < -3",
+"claim": "0 < x < 1",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "-1 <= (x - (4))*(x - (-4)) <= 1",
+"claim": "-sqrt(17) <= x <= -sqrt(15) ali sqrt(15) <= x <= sqrt(17)",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "9^x - (10)*3^x + (9) >= 0",
+"claim": "x <= 0 ali x >= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "2^(2x) - (9/2)*2^x + (2) > 0",
+"claim": "x < -1 ali x > 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-5 <= (x - (0))*(x - (3)) <= 1",
+"claim": "3/2 - sqrt(13)/2 <= x <= 3/2 + sqrt(13)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "(x - (-3))*(x - (-1)) >= 0; 2x + 0 <= 0",
+"claim": "x <= -3 ali -1 <= x <= 0",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-3 <= 1x + 5 <= 0",
+"claim": "-8 <= x <= -5",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "25^x - (30)*5^x + (125) < 0",
+"claim": "1 < x < 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "4^x - (5/2)*2^x + (1) >= 0",
+"claim": "x <= -1 ali x >= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-6 < 3x + 5 < -5",
+"claim": "-11/3 < x < -10/3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "2x + -2 >= 0; (x - (-1))*(x - (1)) > 0",
+"claim": "x > 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "25^x - (30)*5^x + (125) >= 0",
+"claim": "x <= 1 ali x >= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "25^x - (26/5)*5^x + (1) < 0",
+"claim": "-1 < x < 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "4^x - (17/4)*2^x + (1) > 0",
+"claim": "x < -2 ali x > 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-5 < 3x + -4 < 0",
+"claim": "-1/3 < x < 4/3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "-4 <= (x - (-4))*(x - (-3)) <= 0",
+"claim": "-4 <= x <= -3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "-2 <= (x - (-1))*(x - (4)) < 2",
+"claim": "3/2 - sqrt(33)/2 < x <= 3/2 - sqrt(17)/2 ali 3/2 + sqrt(17)/2 <= x < 3/2 + sqrt(33)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "1x + 1 < 0; (x - (-3))*(x - (-1)) > 0",
+"claim": "x < -3",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "5^(2x) - (26/5)*5^x + (1) > 0",
+"claim": "x < -1 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (1))*(x - (-3)) < 0; (x - (4))*(x - (3)) >= 0",
+"claim": "-3 < x < 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-1x + 3 > 0; 1x + -4 <= 0",
+"claim": "x < 3",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "3^(2x) - (10/3)*3^x + (1) > 0",
+"claim": "x < -1 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "9^x - (10/3)*3^x + (1) > 0",
+"claim": "x < -1 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "25^x - (26/25)*5^x + (1/25) = 0",
+"claim": "x = -2 ali x = 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (-4))*(x - (1)) < 0; -1x + 4 > 0",
+"claim": "-4 < x < 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "(x - (-1))*(x - (0)) <= 0; 2x + -1 <= 0",
+"claim": "-1 <= x <= 0",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "9^x - (82/9)*3^x + (1) >= 0",
+"claim": "x <= -2 ali x >= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (-3))*(x - (2)) <= 0; 3x + 3 > 0",
+"claim": "-1 < x <= 2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-6 <= 2x + 1 <= -4",
+"claim": "-7/2 <= x <= -5/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "4^x - (3)*2^x + (2) > 0",
+"claim": "x < 0 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "3^(2x) - (4/3)*3^x + (1/3) = 0",
+"claim": "x = -1 ali x = 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1x + 0 < 0; 1x + -1 <= 0",
+"claim": "0 < x <= 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "1x + 2 < 0; (x - (-4))*(x - (-3)) > 0",
+"claim": "x < -4 ali -3 < x < -2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "(x - (-4))*(x - (0)) <= 0; (x - (4))*(x - (-2)) >= 0",
+"claim": "-4 <= x <= -2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "9^x - (28/9)*3^x + (1/3) >= 0",
+"claim": "x <= -2 ali x >= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-6 <= 1x + 5 < -3",
+"claim": "-11 <= x < -8",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "3x + 3 < 0; 3x + -1 < 0",
+"claim": "x < -1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-1 < 3x + -1 <= 3",
+"claim": "0 < x <= 4/3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "3x + -4 <= 0; (x - (-2))*(x - (1)) > 0",
+"claim": "x < -2 ali 1 < x <= 4/3",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "9^x - (4)*3^x + (3) < 0",
+"claim": "0 < x < 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-3 < (x - (4))*(x - (0)) < 5",
+"claim": "-1 < x < 1 ali 3 < x < 5",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "(x - (-4))*(x - (0)) > 0; (x - (3))*(x - (0)) > 0",
+"claim": "x < -4 ali x > 3",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "5^(2x) - (6/5)*5^x + (1/5) < 0",
+"claim": "-1 < x < 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-3 < (x - (1))*(x - (-1)) < 4",
+"claim": "-sqrt(5) < x < sqrt(5)",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "9^x - (4)*3^x + (3) <= 0",
+"claim": "0 <= x <= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1x + -4 < 0; (x - (0))*(x - (-4)) < 0",
+"claim": "-4 < x < 0",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-3 < (x - (-2))*(x - (-1)) <= 3",
+"claim": "-sqrt(13)/2 - 3/2 <= x <= -3/2 + sqrt(13)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "5^(2x) - (26/5)*5^x + (1) > 0",
+"claim": "x < -1 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1x + -1 > 0; -1x + 2 > 0",
+"claim": "x < -1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "2^(2x) - (9/2)*2^x + (2) > 0",
+"claim": "x < -1 ali x > 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (-1))*(x - (-4)) <= 0; (x - (4))*(x - (-1)) <= 0",
+"claim": "x = -1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "9^x - (10)*3^x + (9) >= 0",
+"claim": "x <= 0 ali x >= 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-3 <= (x - (0))*(x - (-1)) <= 5",
+"claim": "-sqrt(21)/2 - 1/2 <= x <= -1/2 + sqrt(21)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "2^(2x) - (6)*2^x + (8) = 0",
+"claim": "x = 1 ali x = 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "9^x - (10/3)*3^x + (1) < 0",
+"claim": "-1 < x < 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "4^x - (9/4)*2^x + (1/2) = 0",
+"claim": "x = -2 ali x = 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "2^(2x) - (3/2)*2^x + (1/2) >= 0",
+"claim": "x <= -1 ali x >= 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-2 <= (x - (-3))*(x - (-3)) <= 2",
+"claim": "-3 - sqrt(2) <= x <= -3 + sqrt(2)",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "5^(2x) - (26/25)*5^x + (1/25) > 0",
+"claim": "x < -2 ali x > 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "2x + 2 > 0; 1x + 1 >= 0",
+"claim": "x > -1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-4 <= (x - (0))*(x - (-1)) < 0",
+"claim": "-1 < x < 0",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "-6 < -1x + 1 < -1",
+"claim": "2 < x < 7",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "(x - (-1))*(x - (-1)) > 0; (x - (0))*(x - (-3)) > 0",
+"claim": "x < -3 ali x > 0",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "(x - (-4))*(x - (-2)) < 0; (x - (-4))*(x - (-2)) < 0",
+"claim": "-4 < x < -2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "9^x - (10/9)*3^x + (1/9) < 0",
+"claim": "-2 < x < 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "2x + -3 >= 0; (x - (2))*(x - (1)) > 0",
+"claim": "x > 2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "2^(2x) - (5/4)*2^x + (1/4) <= 0",
+"claim": "-2 <= x <= 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "5^(2x) - (6)*5^x + (5) <= 0",
+"claim": "0 <= x <= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "2^(2x) - (3/2)*2^x + (1/2) < 0",
+"claim": "-1 < x < 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "25^x - (6/25)*5^x + (1/125) <= 0",
+"claim": "-2 <= x <= -1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-5 < (x - (0))*(x - (2)) < 3",
+"claim": "-1 < x < 3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "-3 < (x - (-1))*(x - (1)) < 3",
+"claim": "-2 < x < 2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "3^(2x) - (4/9)*3^x + (1/27) <= 0",
+"claim": "-2 <= x <= -1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-3 < (x - (-1))*(x - (-2)) <= 1",
+"claim": "-3/2 - sqrt(5)/2 <= x <= -3/2 + sqrt(5)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "(x - (0))*(x - (1)) > 0; -1x + -2 > 0",
+"claim": "x < -2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "3^(2x) - (10/9)*3^x + (1/9) > 0",
+"claim": "x < -2 ali x > 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "25^x - (126/25)*5^x + (1/5) = 0",
+"claim": "x = -2 ali x = 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "9^x - (4)*3^x + (3) > 0",
+"claim": "x < 0 ali x > 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "4^x - (9/2)*2^x + (2) > 0",
+"claim": "x < -1 ali x > 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1 < 2x + 2 < 5",
+"claim": "-3/2 < x < 3/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "(x - (-4))*(x - (-1)) >= 0; (x - (-1))*(x - (-4)) <= 0",
+"claim": "x = -4 ali x = -1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "25^x - (6/25)*5^x + (1/125) <= 0",
+"claim": "-2 <= x <= -1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1 < (x - (2))*(x - (-3)) < 2",
+"claim": "-sqrt(33)/2 - 1/2 < x < -sqrt(21)/2 - 1/2 ali -1/2 + sqrt(21)/2 < x < -1/2 + sqrt(33)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "-3 <= 2x + 1 < 0",
+"claim": "-2 <= x < -1/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "9^x - (10/3)*3^x + (1) = 0",
+"claim": "x = -1 ali x = 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "5^(2x) - (126/25)*5^x + (1/5) >= 0",
+"claim": "x <= -2 ali x >= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "4^x - (3/2)*2^x + (1/2) = 0",
+"claim": "x = -1 ali x = 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "9^x - (4/3)*3^x + (1/3) = 0",
+"claim": "x = -1 ali x = 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1x + -5 > 0; (x - (2))*(x - (-1)) > 0",
+"claim": "x < -5",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "9^x - (4)*3^x + (3) < 0",
+"claim": "0 < x < 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "5^(2x) - (626/25)*5^x + (1) = 0",
+"claim": "x = -2 ali x = 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (0))*(x - (2)) >= 0; (x - (2))*(x - (1)) > 0",
+"claim": "x <= 0 ali x > 2",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "2^(2x) - (5/2)*2^x + (1) >= 0",
+"claim": "x <= -1 ali x >= 1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "2x + 2 >= 0; 2x + 0 < 0",
+"claim": "-1 <= x < 0",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "25^x - (26/25)*5^x + (1/25) = 0",
+"claim": "x = -2 ali x = 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-2 < 3x + 5 < 0",
+"claim": "-7/3 < x < -5/3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "(x - (-1))*(x - (-3)) > 0; (x - (1))*(x - (0)) <= 0",
+"claim": "0 <= x <= 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-4 < 3x + -2 < 2",
+"claim": "-2/3 < x < 4/3",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "3^(2x) - (10)*3^x + (9) < 0",
+"claim": "0 < x < 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "(x - (-4))*(x - (1)) <= 0; (x - (4))*(x - (2)) >= 0",
+"claim": "-4 <= x <= 1",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "(x - (1))*(x - (-3)) <= 0; (x - (-4))*(x - (0)) <= 0",
+"claim": "-3 <= x <= 0",
+"e": "enako",
+"k": "sis"
+},
+{
+"naloga": "-2 <= (x - (-1))*(x - (-2)) <= 5",
+"claim": "-sqrt(21)/2 - 3/2 <= x <= -3/2 + sqrt(21)/2",
+"e": "enako",
+"k": "dvojna"
+},
+{
+"naloga": "4^x - (3/4)*2^x + (1/8) = 0",
+"claim": "x = -2 ali x = -1",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "5^(2x) - (26/25)*5^x + (1/25) >= 0",
+"claim": "x <= -2 ali x >= 0",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "9^x - (28/3)*3^x + (3) > 0",
+"claim": "x < -1 ali x > 2",
+"e": "enako",
+"k": "exp"
+},
+{
+"naloga": "-1 <= 3x + -3 < 2",
+"claim": "2/3 <= x < 5/3",
+"e": "enako",
+"k": "dvojna"
+}
+]
+}

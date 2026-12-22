@@ -1,4 +1,4 @@
-// Prijave napak (server/reports.js): »Prijavi napako« v lekciji, skrbnikova prijava iz klepeta in seznam
+// Prijave napak (server/pilot/reports.js): »Prijavi napako« v lekciji, skrbnikova prijava iz klepeta in seznam
 // prijav za skrbnika (Račun → Prijave napak). Okvir prijave ima isti videz kot prijava pod odgovorom
 // inštruktorja (style.css .report-box).
 import { icon, hydrateIcons } from "./icons.js";
@@ -142,7 +142,7 @@ export function wireLessonReport(btn, { api, studentId, topic, step, toast }) {
 
 /**
  * Skrbnik v klepetu: opis napake, zraven gredo zadnja sporočila pogovora. feature: zahteva za novo funkcijo
- * (žarnica v glavi klepeta, samo skrbnik; server/reports.js kind = feature).
+ * (žarnica v glavi klepeta, samo skrbnik; server/pilot/reports.js kind = feature).
  */
 export function openAdminBug(anchor, { api, studentId, conversationId, view, toast, onClose, thanks = null, ask = null, feature = false }) {
   const k = feature ? "idea" : "bug";
@@ -252,7 +252,7 @@ export async function renderAdminReports(box, { api, toast, showAll = false }) {
   );
 }
 
-// Obrazec »Prijavi napako« pod odgovorom inštruktorja (iz public/app.js addMsgFoot; server/reports.js).
+// Obrazec »Prijavi napako« pod odgovorom inštruktorja (iz public/app.js addMsgFoot; server/pilot/reports.js).
 export function openMsgReport(el, foot, btn, id, done, { convId, api, toast }) {
   if (el.querySelector(".report-box")) return;
   btn.setAttribute("aria-expanded", "true");
@@ -269,7 +269,7 @@ export function openMsgReport(el, foot, btn, id, done, { convId, api, toast }) {
     c.hidden = false;
     c.firstElementChild.textContent = `${t("rep.code")}:`;
     // Črka O z malo (j, 17. 11. 2026): v pisavi telefona sta »O« in »0« enaka (#000O je bil videti kot #0000).
-    // Iskanje kode (server/reports.js parseMessageCode) ne loči velikih in malih črk.
+    // Iskanje kode (server/pilot/reports.js parseMessageCode) ne loči velikih in malih črk.
     c.lastElementChild.textContent = foot.dataset.code.replace(/O/g, "o");
   }
   box.setAttribute("aria-label", t("rep.ask"));

@@ -16,7 +16,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 // Vsebina strežnika (lekcije, naloge, rešitve) sme imeti HTML (npr. <details> »Pokaži formulo«).
 const trustedMarked = new Marked();
 // Odgovori inštruktorja (AI): surov HTML se izpiše kot besedilo, povezava (tudi <…:…> in www.…) je <a> samo
-// za http(s), mailto in tel, drugače ostane besedilo (src/lib/povezave.js, test/mobile-rich-povezave.test.js).
+// za http(s), mailto in tel, drugače ostane besedilo (src/lib/povezave.js, test/mobile/mobile-rich-povezave.test.js).
 const safeMarked = new Marked({ renderer: { html: ({ text }: { text: string }) => esc(text), link: izrisPovezave } });
 
 // sanitize: vsebina je že varna (zaupanja vredna ali z izpisanim HTML in preverjenimi povezavami), DOMPurify

@@ -10,7 +10,7 @@
 //   decimalna vejica (2,5) zunaj oklepajev, »:« kot deljenje
 
 // ---------- vgrajene funkcije ----------
-
+import { tocnaPotenca } from "./tocni-eksponent.js";
 const DEG = Math.PI / 180;
 const fact = (n) => {
   if (n < 0 || !Number.isFinite(n)) return NaN;
@@ -31,6 +31,58 @@ const fallProd = (n, k, binom) => {
   for (let i = 1n; i <= BigInt(k); i++) r = binom ? (r * (N - BigInt(k) + i)) / i : r * (N - i + 1n);
   return Number(r);
 };
+// Splošni binomski koeficient in padajoča potenca (kot SymPy binomial, ff) za celo število k ≥ 0 in poljuben n:
+// nCr(n; k) = n(n − 1)…(n − k + 1)/k!, nPr(n; k) = n(n − 1)…(n − k + 1). nCr(−5; 2) = 15, nCr(5,5; 2) = 12,375.
+// k, ki ni celo nenegativno število, da NaN (scicore pove, zakaj: »ncrK«).
+function genBinom(n, k, binom) {
+  if (!Number.isInteger(k) || k < 0 || !Number.isFinite(n)) return NaN;
+  if (Number.isInteger(n)) {
+    if (n >= 0) return k > n ? 0 : fallProd(n, binom ? Math.min(k, n - k) : k, binom);
+    // negativen n: nCr(n; k) = (−1)^k·nCr(k − n − 1; k), nPr(n; k) = (−1)^k·(−n)(−n + 1)…(−n + k − 1)
+    const v = fallProd(k - n - 1, binom ? Math.min(k, -n - 1) : k, binom);
+    return k % 2 ? -v : v;
+  }
+  // do k = 1000 produkt (točen na ~k ulp); naprej logaritem gama (zanka do k = 10⁹ bi zamrznila vmesnik)
+  if (k <= 1000) {
+    let r = 1;
+    for (let i = 0; i < k && r !== 0 && Number.isFinite(r); i++) r *= binom ? (n - i) / (i + 1) : n - i;
+    return r;
+  }
+  // (−1)^k sin(π(n + 1)) brez izgube natančnosti pri velikem k (k je celo)
+  const sgnK = k % 2 ? -1 : 1;
+  if (binom) {
+    // nCr(n; k) = (−1)^k·Γ(k − n)/(Γ(−n)·Γ(k + 1))
+    const [lg, sg] = lnAbsGamma(-n);
+    // k − n = (k + 1) + d z d = −n − 1 točno: pri k ~ 10⁹ bi k − n v double izgubil ~7 mest
+    const ln = lnGammaRatio(k - n, k + 1, -n - 1) - lg;
+    return sgnK * sg * Math.exp(ln);
+  }
+  // nPr(n; k) = Γ(n + 1)/Γ(n − k + 1) = Γ(n + 1)·Γ(k − n)·sin(π(n − k + 1))/π
+  const [l1, s1] = lnAbsGamma(n + 1);
+  const sn = sgnK * Math.sin(Math.PI * (n + 1 - 2 * Math.floor((n + 1) / 2)));
+  const l2 = lnAbsGamma(k + 1)[0] + lnGammaRatio(k - n, k + 1, -n - 1);
+  return s1 * Math.sign(sn) * Math.exp(l1 + l2 + Math.log(Math.abs(sn)) - Math.log(Math.PI));
+}
+// ln|Γ(z)| in predznak Γ(z) (z ni celo ≤ 0)
+function lnAbsGamma(z) {
+  if (z < 0.5) {
+    const s = Math.sin(Math.PI * (z - 2 * Math.floor(z / 2)));
+    const [l, sg] = lnAbsGamma(1 - z);
+    return [Math.log(Math.PI) - Math.log(Math.abs(s)) - l, Math.sign(s) * sg];
+  }
+  if (z < 20) {
+    const g = gamma(z);
+    return [Math.log(Math.abs(g)), Math.sign(g)];
+  }
+  return [lnGammaRatio(z, 20) + Math.log(gamma(20)), 1];
+}
+// ln Γ(a) − ln Γ(b) za a, b > 10 po Stirlingu, brez odštevanja velikih števil (log1p)
+function lnGammaRatio(a, b, dExact) {
+  if (a < 10 || b < 10) return lnAbsGamma(a)[0] - lnAbsGamma(b)[0];
+  const S = (x) => 1 / (12 * x) - 1 / (360 * x ** 3) + 1 / (1260 * x ** 5) - 1 / (1680 * x ** 7);
+  const d = dExact ?? a - b; // a − b, če je znan točno (a je lahko zaokrožen)
+  return (b - 0.5) * Math.log1p(d / b) + d * Math.log(a) - d + (S(a) - S(b));
+}
 function gamma(z) {
   // Lanczos
   if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z));
@@ -142,8 +194,8 @@ const MULTI = {
   mod: (a, b) => ((a % b) + b) % b,
   gcd: (...a) => a.reduce(gcd2),
   lcm: (...a) => a.reduce((x, y) => Math.abs(Math.round(x) * Math.round(y)) / gcd2(x, y)),
-  nCr: (n, k) => (k < 0 || k > n ? 0 : Number.isInteger(n) && Number.isInteger(k) ? fallProd(n, Math.min(k, n - k), true) : Math.round(fact(n) / (fact(k) * fact(n - k)))),
-  nPr: (n, k) => (k < 0 || k > n ? 0 : Number.isInteger(n) && Number.isInteger(k) ? fallProd(n, k, false) : Math.round(fact(n) / fact(n - k))),
+  nCr: (n, k) => genBinom(n, k, true),
+  nPr: (n, k) => genBinom(n, k, false),
   root: (x, n) => nthroot(x, n),
   logb: (x, b) => Math.log(x) / Math.log(b),
   // celo število na [a, b] (Casio RanInt#)
@@ -169,7 +221,7 @@ const LISTF = {
   length: (l) => l.length,
   count: (l) => l.length,
 };
-const ALIASES = { asin: "arcsin", acos: "arccos", atan: "arctan", acot: "arccot", arctg: "arctan", tg: "tan", ctg: "cot", sh: "sinh", ch: "cosh", th: "tanh", lg: "log", sqr: "sqrt", asinh: "arsinh", acosh: "arcosh", atanh: "artanh", avg: "mean", ncr: "nCr", npr: "nPr", binom: "nCr" };
+const ALIASES = { asin: "arcsin", acos: "arccos", atan: "arctan", acot: "arccot", arctg: "arctan", arcctg: "arccot", tg: "tan", ctg: "cot", sh: "sinh", ch: "cosh", th: "tanh", lg: "log", sqr: "sqrt", asinh: "arsinh", acosh: "arcosh", atanh: "artanh", avg: "mean", ncr: "nCr", npr: "nPr", binom: "nCr", ceiling: "ceil" }; // ceiling: zapis SymPy (AUDIT-133)
 const INVERSE = { sin: "arcsin", cos: "arccos", tan: "arctan", cot: "arccot", sinh: "arsinh", cosh: "arcosh", tanh: "artanh" };
 
 /** Funkcija ene same vrednosti (sin, ln, √ …; tudi sopomenke)? Pri njej vejica med števkami ne more ločiti argumentov. */
@@ -253,7 +305,25 @@ export function splitTop(s, seps = ";") {
 }
 
 // »∫(f, a, b)« (po argSeparators) → »∫_(a)^(b) (f) dx« (zapis, ki ga razume razčlenjevalnik)
-function rewriteIntegrals(s) {
+// AUDIT-070: spremenljivka integrala v ∫(f; a; b): x, sicer edina enočrkovna spremenljivka v f (∫(sin(t); 0; x) je po t)
+// (∫(x·t; 0; x): x je v meji, zato je spremenljivka t)
+// Črka za števko ali konstanto je spremenljivka (∫(2t; 0; 1), ∫(3t²; 0; 2), ∫(2πt; 0; 1)); »d/dx« ni črka d; konstanti
+// π in τ ter indeks vsote ∑_(n=1)^(5) nista spremenljivki integrala (∫(τ; 0; 1) = 2π, ∫(∑_(n=1)^(5) n; 0; 1) je po x).
+export function intVar(f, names, lims = "") {
+  const known = (c) => names && (names.has ? names.has(c) : c in names);
+  const bound = new Set([...String(f).matchAll(/[∑∏]_\(\s*([A-Za-zα-ωΑ-Ω])\s*=/g)].map((m) => m[1]));
+  const letters = (u) =>
+    new Set((u.replace(/d\/dx/g, " ").replace(/[πτ]/g, " ").match(/(?<![A-Za-zα-ωΑ-Ω_])[A-Za-zα-ωΑ-Ω](?![A-Za-zα-ωΑ-Ω_\d(])/g) || []).filter((c) => !"ei".includes(c) && !known(c) && !bound.has(c)));
+  const ids = letters(f);
+  const inLims = letters(lims);
+  const free = [...ids].filter((c) => !inLims.has(c));
+  if (ids.has("x") && !inLims.has("x")) return "x";
+  if (free.length === 1) return free[0];
+  // k(t) = ∫(sin(t); 0; t): edina črka je tudi v meji – po njej (kot ∫_0^x f(x) dx)
+  if (ids.size === 1) return [...ids][0];
+  return "x";
+}
+function rewriteIntegrals(s, names = null, freeInt = false) {
   for (let guard = 0; guard < 20; guard++) {
     const i = s.indexOf("∫(");
     if (i < 0) break;
@@ -265,7 +335,7 @@ function rewriteIntegrals(s) {
     }
     const args = splitTop(s.slice(i + 2, j), ",");
     if (args.length !== 3) break;
-    s = `${s.slice(0, i)}(∫_(${args[1]})^(${args[2]}) (${args[0]}) dx)${s.slice(j + 1)}`;
+    s = `${s.slice(0, i)}(∫_(${args[1]})^(${args[2]}) (${args[0]}) d${freeInt ? intVar(args[0], names, `${args[1]} ${args[2]}`) : "x"})${s.slice(j + 1)}`;
   }
   return s;
 }
@@ -278,11 +348,15 @@ function rewriteIntegrals(s) {
  *   decimalno ločilo. Drugače je e Eulerjevo število (»2e^x«, »2e3x« = 2·e·3·x, »2e-x«), E pa spremenljivka.
  *   »E« ostane spremenljivka tudi, kadar je E v names (graf z vrstico »E = …«, spremenljivka E v kalkulatorju):
  *   takrat je »3E-2« 3·E − 2. Število je v oklepaju (AUDIT-041): x/1e8 = x/10⁸, 2e3^2 = (2·10³)², −1e2 = −100,
- * - ∫(f; a; b) je določeni integral od a do b,
+ * - ∫(f; a; b) je določeni integral od a do b. Spremenljivka integrala je privzeto vedno x (freeInt: false), kot pred
+ *   AUDIT-085: tako berejo vrstico graf (črka brez definicije je parameter, za katerega graf ponudi drsnik:
+ *   ∫(a; 0; x) = a·x; drsnik a = 3 da 3x) in strežnik pri preverjanju odgovorov (server/live-check.js,
+ *   server/sodba-koraka.js, server/practice/check.js: ∫(a; 0; 3) = 3a). Le znanstveni kalkulator (scicore prepare)
+ *   poda freeInt: true: spremenljivka je x ali edina druga črka v f, ki ni v names (AUDIT-085: k(x) = ∫(sin(t); 0; x)),
  * - close: manjkajoče zaklepaje doda na konec (znanstveni kalkulator; grafični jih pokaže kot napako).
  * Pomen zapisa po razčlenitvi poenoti še calcRewrite (odstotki, round na decimalke).
  */
-export function calcText(s, { comma = true, names = null, close = false } = {}) {
+export function calcText(s, { comma = true, names = null, close = false, freeInt = false } = {}) {
   let out = numberText(s, comma);
   const bigE = !(names && (names.has ? names.has("E") : "E" in names));
   out = out.replace(/(?<![A-Za-z_\d.])(\d+(?:\.\d+)?|\.\d+)([eE])([+\-−]?)(\d+)(?![\d.A-Za-zα-ωΑ-Ω_(])/g, (m, a, e, sign, d) =>
@@ -296,7 +370,7 @@ export function calcText(s, { comma = true, names = null, close = false } = {}) 
     }
     out += ")".repeat(open);
   }
-  return rewriteIntegrals(out);
+  return rewriteIntegrals(out, names, freeInt);
 }
 
 /**
@@ -668,6 +742,8 @@ export function parse(src, { funcs = new Set() } = {}) {
     }
     if (tok.t === "sqrt") {
       next();
+      const n = tok.v === "sqrt" ? rootIndex() : null;
+      if (n) return { k: "call", f: "root", args: [is("(") ? primary() : is("{") ? bracketed() : postfix(), n] };
       const a = is("(") ? primary() : postfix();
       if (tok.v === "root4") return { k: "call", f: "root", args: [a, N(4)] };
       return { k: "call", f: tok.v, args: [a] };
@@ -732,10 +808,18 @@ export function parse(src, { funcs = new Set() } = {}) {
         let f = name;
         let base = null;
         let pw = null;
+        const n = f === "sqrt" ? rootIndex() : null;
+        if (n) {
+          const a = is("(") ? primary() : is("{") ? bracketed() : postfix();
+          return { k: "call", f: "root", args: [a, n] };
+        }
         if (f === "log" && is("op", "_")) {
           next();
           base = is("(") || is("{") ? bracketed() : primary();
           // symbols.js: log_(2)() – prazen oklepaj za argument
+        } else if (f === "log" && is("num") && !peek().sp && (peek().v === 2 || peek().v === 10) && is("(", undefined, 1) && !peek(1).sp) {
+          // log10(100) in log2(8) kot v programskih jezikih: osnova, ne 10·100 (AUDIT-149)
+          base = { k: "num", v: next().v };
         }
         if (is("op", "^")) {
           next();
@@ -767,6 +851,26 @@ export function parse(src, { funcs = new Set() } = {}) {
       return V(sub ? `${name}_${sub}` : name);
     }
     throw new MathError("unexpected", { got: tok.v, pos: tok.pos });
+  }
+
+  // »sqrt[3](27)«, »√[4]{16}«: stopnja korena v oglatem oklepaju (zapis LaTeX \sqrt[n]{x}), ne zmnožek √([3] · 27)
+  // (AUDIT-167: dalo je 9 namesto 3). Le, ko za »]« takoj sledi argument; sicer (»√[4]«) je oklepaj vrednost pod korenom.
+  function rootIndex() {
+    if (!is("[")) return null;
+    // Najprej poiščemo pripadajoči »]« (brez razčlenjevanja): ponovno branje istega oklepaja pri gnezdenju
+    // (»√[√[√[…]]]«) bi raslo kot 2^n (pregled AUDIT-167).
+    let j = i + 1;
+    for (let d = 1; j < toks.length; j++) {
+      const t = toks[j].t;
+      if (t === "[" || t === "(" || t === "{") d++;
+      else if ((t === "]" || t === ")" || t === "}") && --d === 0) break;
+    }
+    const za = toks[j + 1];
+    if (j >= toks.length || toks[j].t !== "]" || j === i + 1 || !za || !(za.t === "(" || za.t === "{" || ((za.t === "num" || za.t === "id") && !za.sp))) return null;
+    next();
+    const n = expr();
+    expect("]");
+    return n;
   }
 
   function bracketed() {
@@ -944,11 +1048,20 @@ function tolerantArg(argNode, a, ctx, lo, hi) {
   };
 }
 
+// Znanstveni kalkulator (ctx.calcRad, AUDIT-055): odvod in integral sta vedno v radianih, tudi v načinu DEG/GRA, a
+// samo znotraj ∫(…) in d/dx(…); ostanek vrstice ostane v izbrani enoti (sin(30) + ∫(x; 0; 1) = 1 v DEG). Kotna
+// stopinja (°, pomožne spremenljivke ctx.degUnits) je znotraj π/180. Grafični kalkulator tega ne vklopi: tam sta
+// odvod in ploščina v enoti osi x (geometrijsko pravilen naklon).
+const radCtx = (ctx) => ({ ...ctx, deg: false, grad: false, inRad: true });
 export function compile(node, ctx = {}) {
   const deg = !!ctx.deg;
   const u = ctx.grad ? GRA : deg ? DEG : 1; // enota kota v radianih
   const c = (n) => compile(n, ctx);
+  // tudi f′(a) (odvod uporabniške funkcije) je odvod: v radianih le on, ne cela vrstica
+  if (ctx.calcRad && (deg || ctx.grad) && (node.k === "der" || node.k === "nder" || node.k === "int" || (node.k === "ufn" && node.d))) return compile(node, radCtx(ctx));
   switch (node.k) {
+    case "rad":
+      return compile(node.a, radCtx(ctx));
     case "num": {
       const v = node.v;
       return () => v;
@@ -959,6 +1072,10 @@ export function compile(node, ctx = {}) {
     }
     case "var": {
       const name = node.name;
+      if (ctx.inRad && ctx.degUnits && name in ctx.degUnits) {
+        const r = ctx.degUnits[name];
+        return () => r;
+      }
       return (s) => {
         const v = s[name];
         return v === undefined ? NaN : v;
@@ -985,7 +1102,7 @@ export function compile(node, ctx = {}) {
       }
       const f = { "+": ADD, "-": SUB, "*": MUL, "/": DIV, "^": POW }[node.k];
       // hitra pot za števila
-      const raw = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "^": pow }[node.k];
+      const raw = { "+": (x, y) => x + y, "-": (x, y) => x - y, "*": (x, y) => x * y, "/": (x, y) => x / y, "^": node.k === "^" ? tocnaPotenca(node.b, pow) : pow }[node.k]; // MAT-01: konstanten eksponent točno
       return (s) => {
         const x = a(s);
         const y = b(s);
@@ -1050,6 +1167,11 @@ export function compile(node, ctx = {}) {
         };
       }
       if (f === "sort") return (s) => sorted([args.map((a) => a(s))].flat(2));
+      // nCr(5; 2,5), nPr(5; −1): k mora biti celo število ≥ 0 – povemo takoj, ne le »ni definirano«
+      if ((f === "nCr" || f === "nPr") && node.args[1] && !freeVars(node.args[1]).size) {
+        const kv = compile(node.args[1], ctx)({});
+        if (typeof kv === "number" && !(Number.isInteger(kv) && kv >= 0)) throw new MathError("ncrK", { f });
+      }
       if (f === "__ODVOD_V_TOCKI") {
         // odvod v točki (scicore.js, d/dx(f; a)): args = [f′(a), a], node.fn = f, node.v = spremenljivka
         const F = c(node.fn);
@@ -1086,19 +1208,31 @@ export function compile(node, ctx = {}) {
       // f(2,5) pri f(x) = …: napačno število vrednosti je napaka, ne tiho f(2) (AUDIT-028)
       const known = ctx.funcs?.[name]?.params;
       if (Array.isArray(known) && known.length !== node.args.length) throw new MathError("arity", { f: name, n: known.length });
+      // znotraj ∫ in d/dx (ctx.inRad, AUDIT-055) je tudi telo uporabniške funkcije v radianih: f(x) = sin(x) v DEG
+      // je zunaj sin x°, v ∫(f(x); 0; π) pa sin x (prej je bilo telo vedno prevedeno v enoti vrstice)
+      const rad = !!ctx.inRad;
       return (s) => {
         const def = ctx.funcs?.[name];
         if (!def) return NaN;
+        const dkey = rad ? `r${d}` : d;
         if (d) {
-          const fn = def.derivs?.[d] || (def.derivs ||= {})[d] || null;
+          const fn = def.derivs?.[dkey] || (def.derivs ||= {})[dkey] || null;
           if (!fn) {
             // odvod pripravimo enkrat
             let body = def.ast;
             for (let k = 0; k < d; k++) body = simplify(diff(body, def.params[0], ctx));
-            def.derivs[d] = { body: compile(body, ctx), ast: body };
+            def.derivs[dkey] = { body: compile(body, ctx), ast: body };
           }
         }
-        const body = d ? def.derivs[d].body : def.body;
+        if (rad && !d && !def.radBody) {
+          try {
+            def.radBody = compile(def.ast, ctx);
+          } catch {
+            def.radBody = () => NaN;
+          }
+        }
+        const plain = rad ? def.radBody || def.body : def.body;
+        const body = d ? def.derivs[dkey].body : plain;
         if (depthGuard > 64) return NaN;
         const sc = Object.create(ctx.global || null);
         def.params.forEach((p, i) => (sc[p] = args[i] ? args[i](s) : NaN));
@@ -1111,7 +1245,8 @@ export function compile(node, ctx = {}) {
             return derivCheck((x) => {
               const s2 = Object.create(ctx.global || null);
               s2[p0] = x;
-              return def.body(s2);
+              if (rad && !def.radBody) def.radBody = compile(def.ast, ctx);
+              return (rad ? def.radBody : def.body)(s2);
             }, sc[p0], val);
           }
           return val;
@@ -1212,7 +1347,34 @@ export function compile(node, ctx = {}) {
         const from = Math.ceil(lo(s));
         let to = Math.floor(hi(s));
         if (!Number.isFinite(from)) return NaN;
-        if (to === Infinity) to = from + 99999; // približek za neskončno vrsto
+        // neskončna vrsta ali produkt (AUDIT-002): konvergenca in vrednost z oceno napake, ne delna vsota 100 000 členov
+        if (to === Infinity) {
+          if (OVERRIDE && NEST === 0) return OVERRIDE.values[OVERRIDE.i++] ?? NaN;
+          const sc = Object.create(s);
+          const term = (k) => {
+            sc[v] = k;
+            const t = a(sc);
+            return typeof t === "number" ? t : NaN;
+          };
+          // ∏(1 + bₙ): ln(1 + bₙ) z log1p(bₙ) – faktor 1 + 1/n² ima v plavajoči vejici le ~16 mest skupaj (bₙ bi se izgubil)
+          let r;
+          const body = node.a?.k === "grp" ? node.a.a : node.a;
+          const one = (n) => n?.k === "num" && n.v === 1;
+          const bNode = isProd && body && (body.k === "+" || body.k === "-") ? (one(body.a) ? body.b : body.k === "+" && one(body.b) ? body.a : null) : null;
+          if (bNode) {
+            const bf = c(bNode);
+            const minus = body.k === "-";
+            const lt = (k) => {
+              sc[v] = k;
+              const b = bf(sc);
+              return typeof b === "number" ? Math.log1p(minus ? -b : b) : NaN;
+            };
+            const q = seriesInfo(lt, from, false);
+            r = q.diverges || q.unknown || !Number.isFinite(q.value) ? { ...q, value: NaN } : { series: true, value: Math.exp(q.value), err: Math.exp(q.value) * (Math.expm1(q.err) || q.err), abs: Math.exp(q.value) };
+          } else r = seriesInfo(term, from, isProd);
+          if (TRACE && NEST === 0) TRACE.push(r);
+          return r.value;
+        }
         if (!Number.isFinite(to)) return NaN;
         if (to - from >= 100000) throw new MathError("sumLimit"); // največ 100 000 členov
         const sc = Object.create(s);
@@ -1228,6 +1390,168 @@ export function compile(node, ctx = {}) {
     default:
       throw new MathError("unknown", { k: node.k });
   }
+}
+
+// ---------- neskončne vrste in produkti (AUDIT-002) ----------
+// Prej: delna vsota 100 000 členov kot vrednost (∑1/n = 12,09, ∑n = 5000050000, ∑(−1)ⁿ = 0, ∑1/n² = 1,6449241 z napačno
+// 5. decimalko). Zdaj (pregled #1004): predznak in padanje členov ugotovimo na oknih zaporednih členov (posamezni
+// ničelni členi, (1 + (−1)ⁿ)/n², ne zmotijo), in sicer pri n ≤ 10⁶, kjer člen še ima dovolj mest (ln(1 + 1/n²) pri
+// 10¹² je 0). »Divergira« le z dokazom:
+//  - členi ne gredo proti 0 (največji |aₙ| v oknu se ne zmanjšuje): ∑(−1)ⁿ, ∑sin n, ∑n/(n + 1);
+//  - enak predznak in |aₙ| ~ C·n^(−p) s p < 0,9 ali n·aₙ → C ≠ 0 (primerjava z ∑1/n).
+// Vrednost: izmenična vrsta → pospešek Cohen–Villegas–Zagier (napaka = razlika dveh redov); enak predznak in hitro
+// padanje → neposredna vsota do zanemarljivih členov; enak predznak in potenčno padanje (p > 1,15) → Richardsonova
+// ekstrapolacija delnih vsot S_N (N = 2520·2^k, poravnano s periodami) z redovi p − 1, p, p + 1; napaka je razlika
+// zadnjih dveh stopenj. Nepravilni predznaki (∑cos n / n), mejni p in neskladna ocena p → »unknown« (ne izmislimo).
+// Produkt ∏aₙ je exp(∑ ln aₙ) (∏(1 ± bₙ) prek log1p, compile »sum«).
+const WIN = 64; // členov v oknu
+function seriesWindow(term, k, n = WIN) {
+  let max = 0;
+  let pos = 0;
+  let neg = 0;
+  let alt = true;
+  let prev = 0;
+  let bad = false;
+  for (let i = 0; i < n; i++) {
+    const y = term(k + i);
+    if (!Number.isFinite(y)) bad = true;
+    const a = Math.abs(y);
+    if (a > max) max = a;
+    if (y > 0) pos++;
+    else if (y < 0) neg++;
+    const sg = Math.sign(y);
+    if (i && (sg === 0 || sg === prev)) alt = false;
+    prev = sg;
+  }
+  return { max, pos, neg, alt: alt && pos + neg === n, bad };
+}
+export function seriesInfo(term, from, isProd = false) {
+  const out = (o) => ({ series: true, ...o });
+  const unknown = () => out({ value: NaN, unknown: true });
+  if (isProd) {
+    for (let k = from; k < from + 1000; k++) if (term(k) === 0) return out({ value: 0, err: 0, abs: 0 });
+    if ([from + 1000, from + 1e5].some((k) => seriesWindow(term, k).neg)) return unknown();
+    const r = seriesInfo((k) => Math.log(term(k)), from, false);
+    if (r.diverges || r.unknown || !Number.isFinite(r.value)) return { ...r, value: NaN };
+    const value = Math.exp(r.value);
+    return out({ value, err: value * (Math.expm1(r.err) || r.err), abs: value });
+  }
+  if (!Number.isFinite(term(from))) return unknown();
+  const at = [1e3, 1e4, 1e5, 1e6].map((d) => seriesWindow(term, from + d));
+  if (at.some((w) => w.max === Infinity)) return out({ value: NaN, diverges: true }); // 2ⁿ, n!
+  // n!, 2ⁿ/n! … pri n = 10³ ni več števil (∞/∞): neposredna vsota, če členi prej padejo pod zaokrožitev
+  if (at.some((w) => w.bad)) return seriesDirect(term, from, out);
+  const M = at.map((w) => w.max);
+  // členi ne gredo proti 0: divergira (ne glede na predznak)
+  if (M[3] > 1e-12 && M[3] >= 0.995 * M[1] && M[2] >= 0.995 * M[0]) return out({ value: NaN, diverges: true });
+  // eksponent padanja |aₙ| ~ C·n^(−p) iz lege oken (največji člen okna je na njegovem začetku)
+  const pos = [1e3, 1e4, 1e5, 1e6].map((d) => from + d);
+  const pAt = (i, j) => -Math.log(M[j] / M[i]) / Math.log(pos[j] / pos[i]);
+  const head = seriesWindow(term, from, 32).max;
+  const pE = pAt(0, 1);
+  const pL = pAt(2, 3);
+  // hitro padanje (geometrijsko ali hitreje): členi pri 10⁶ so 0 ali zanemarljivi, ali se padanje pospešuje; vrsta
+  // absolutno konvergira, predznak ni pomemben ((−0,5)ⁿ, 0,5ⁿ·cos n, n/2ⁿ)
+  if (M[3] === 0 || M[3] <= 1e-30 * head || pL > pE + 1) return seriesDirect(term, from, out);
+  const alt = at.every((w) => w.alt);
+  const same = at.every((w) => w.neg === 0) || at.every((w) => w.pos === 0);
+  if (alt) return seriesAlt(term, from, out);
+  const stable = Math.abs(pE - pL) <= 0.05;
+  // absolutna konvergenca (|aₙ| ≤ C/n^p, p > 1,15 stalen): vsota tudi pri nepravilnem predznaku (sin n / n²)
+  if (stable && pE > 1.15 && pL > 1.15) return seriesRichardson(term, from, pL, out);
+  if (!same) return unknown(); // ∑cos(n)/n, ∑sin(2n)/n, ∑(−1)^⌊n/2⌋/n: pogojna konvergenca, ne znamo zanesljivo
+  if (!(M[3] > 0)) return unknown();
+  // n·aₙ → C ≠ 0 (harmonična vrsta, 2/(n + 1), 1/(n + 1000)) ali stalen p < 1: primerjava z ∑1/n^p – divergira
+  const na = (i) => pos[i] * M[i];
+  if (Math.abs(na(3) / na(2) - 1) < 0.01) return out({ value: NaN, diverges: true });
+  if ((pE < 0.9 && pL < 0.9) || (stable && Math.abs(pE - pL) < 5e-3 && pL < 0.998)) return out({ value: NaN, diverges: true });
+  return unknown(); // 1/(n·ln n), 1/(n·ln² n), 1/n^1,1: p blizu 1 ali ni stalen
+}
+// neposredna vsota (Kahan) do členov pod 10⁻¹⁸ vsote v celem oknu
+function seriesDirect(term, from, out) {
+  let sum = 0;
+  let comp = 0;
+  let k = from;
+  let lastMax = 0;
+  for (; k < from + 2e6; k += WIN) {
+    let wmax = 0;
+    for (let i = 0; i < WIN; i++) {
+      const y = term(k + i);
+      if (!Number.isFinite(y)) return out({ value: NaN, unknown: true });
+      const z = y - comp;
+      const tt = sum + z;
+      comp = tt - sum - z;
+      sum = tt;
+      if (Math.abs(y) > wmax) wmax = Math.abs(y);
+    }
+    lastMax = wmax;
+    if (k > from + 64 && wmax <= 1e-18 * Math.abs(sum)) break;
+  }
+  if (lastMax > 1e-18 * Math.abs(sum) && lastMax > 1e-300) return out({ value: NaN, unknown: true });
+  // + zaokrožitev vsakega člena (pri ln faktorja produkta blizu 1 je absolutna, ~10⁻¹⁶ na člen)
+  return out({ value: sum, err: lastMax * WIN + 4e-16 * Math.abs(sum) + 1.2e-16 * (k - from), abs: Math.abs(sum) });
+}
+// izmenična vrsta: CVZ na repu od m, začetek neposredno
+function seriesAlt(term, from, out) {
+  const m = from + 20;
+  let head = 0;
+  for (let k = from; k < m; k++) head += term(k);
+  const sign0 = Math.sign(term(m));
+  const cvz = (n) => {
+    let d = (3 + Math.sqrt(8)) ** n;
+    d = (d + 1 / d) / 2;
+    let b = -1;
+    let c = -d;
+    let sum = 0;
+    for (let k = 0; k < n; k++) {
+      c = b - c;
+      sum += c * Math.abs(term(m + k));
+      b = ((k + n) * (k - n) * b) / ((k + 0.5) * (k + 1));
+    }
+    return sign0 * (sum / d);
+  };
+  const A = cvz(30);
+  const B = cvz(42);
+  const value = head + B;
+  if (!Number.isFinite(value)) return out({ value: NaN, unknown: true });
+  return out({ value, err: Math.abs(A - B) + 1e-14 * (Math.abs(head) + Math.abs(B)), abs: Math.abs(head) + Math.abs(B) });
+}
+// enak predznak, |aₙ| ~ C·n^(−p): Richardson na delnih vsotah S_N, S − S_N ≈ Σ c_j N^(−(p − 1 + j))
+function seriesRichardson(term, from, p, out) {
+  const N0 = 2520; // deljivo z 1 … 10: periodični vzorci (1 + (−1)ⁿ, cos(nπ/2)) so v vsakem S_N poravnani
+  const L = 6;
+  const S = [];
+  let sum = 0;
+  let comp = 0;
+  let k = from;
+  for (let l = 0; l < L; l++) {
+    const N = from + N0 * 2 ** l;
+    for (; k < N; k++) {
+      const z = term(k) - comp;
+      const tt = sum + z;
+      comp = tt - sum - z;
+      sum = tt;
+    }
+    S.push(sum);
+  }
+  // Richardsonova tabela z eksponenti q = p − 1, p, p + 1; isto še brez zadnje delne vsote: razlika je ocena napake
+  const rich = (vals) => {
+    let row = vals.slice();
+    for (let j = 0; j < 3; j++) {
+      const f = 2 ** (p - 1 + j);
+      const nxt = [];
+      for (let i = 1; i < row.length; i++) nxt.push((f * row[i] - row[i - 1]) / (f - 1));
+      row = nxt;
+    }
+    return row[row.length - 1];
+  };
+  const value = rich(S);
+  const prev = rich(S.slice(0, -1));
+  // ojačanje zaokrožitve: delitelji (2^q − 1) pri majhnem q
+  const amp = [0, 1, 2].reduce((a, j) => a * (2 ** (p - 1 + j) + 1) / (2 ** (p - 1 + j) - 1), 1);
+  const err = 2 * Math.abs(value - prev) + amp * (2e-16 * Math.sqrt(k) * Math.max(...S.map(Math.abs)) + 1.2e-16 * (k - from)) + 1e-14 * Math.abs(value);
+  if (!Number.isFinite(value)) return out({ value: NaN, unknown: true });
+  return out({ value, err, abs: Math.abs(value) });
 }
 
 // ---------- integral ----------
@@ -2505,9 +2829,25 @@ export function diff(node, v, ctx = {}) {
       return { k: "pw", cases: n.cases.map(([c, x]) => [c, d(x)]), other: n.other ? d(n.other) : null };
     case "der":
       return d(simplify(diff(n.a, n.v, ctx)));
-    case "int":
-      if (!n.lo && n.v === v) return n.a; // osnovni izrek analize
-      throw new MathError("noDiff", { f: "∫" });
+    case "int": {
+      if (!n.lo) {
+        if (n.v === v) return n.a; // osnovni izrek analize
+        throw new MathError("noDiff", { f: "∫" });
+      }
+      // AUDIT-070: Leibnizovo pravilo d/dv ∫_a(v)^b(v) f(t, v) dt = f(b, v)·b′ − f(a, v)·a′ + ∫_a^b ∂f/∂v dt
+      // (d/dx ∫_0^x sin t dt = sin x; meje g(x) po verižnem pravilu)
+      // Integral po isti spremenljivki, po kateri odvajamo (∫_0^2 f(x) dx, odvod po x), ostane brez odvoda kot prej:
+      // skener naloge »∫_0^2 (3x² − 2x + 1) dx« ne sme brati kot odvoda (f′(x) = 0), CAS in kalkulator ga ne potrebujeta
+      const t = n.v;
+      if (t === v) throw new MathError("noDiff", { f: "∫" });
+      const at = (lim) => substitute(n.a, { [t]: lim });
+      let out = null;
+      const plus = (x) => (out = out ? add(out, x) : x);
+      if (depends(n.hi, v)) plus(isNum(simplify(d(n.hi)), 1) ? at(n.hi) : mulN(at(n.hi), d(n.hi)));
+      if (depends(n.lo, v)) plus(neg(isNum(simplify(d(n.lo)), 1) ? at(n.lo) : mulN(at(n.lo), d(n.lo))));
+      if (t !== v && depends(n.a, v)) plus({ k: "int", a: d(n.a), v: t, lo: n.lo, hi: n.hi });
+      return out || N(0);
+    }
     default:
       throw new MathError("noDiff", { f: n.k });
   }
@@ -2671,7 +3011,8 @@ export function toTex(node, opt = {}) {
       const ua = unwrap(n.a);
       const b = wrap(n.b, unwrap(n.b).k === "*" ? 2 : 2.5);
       const ub = unwrap(n.b);
-      const numNext = ub.k === "num" || (ub.k === "^" && unwrap(ub.a).k === "num") || ub.k === "neg" || (ub.k === "*" && unwrap(ub.a).k === "num");
+      // izrecno množenje pred številko (5·(10³ m), 2·3!) in med enotama (m·s, scicore.js): brez pike bi se stikali
+      const numNext = ub.k === "num" || (ub.k === "^" && unwrap(ub.a).k === "num") || ub.k === "neg" || (ub.k === "*" && unwrap(ub.a).k === "num") || (/^\d/.test(b) && (!n.imp || /\d\}*$/.test(a))) || (!n.imp && ub.k === "var" && ub.name.startsWith("U_uu"));
       const piece = ub.k === "pw" && ub.cases.every(([, v]) => isNum(v, 1)) && !ub.other;
       if (piece) return `${a}\\left\\{${ub.cases.map(([c]) => T(c)).join(",\\ ")}\\right\\}`;
       const dot = numNext || (ua.k === "num" && ub.k === "num") || ub.k === "/";
@@ -2746,7 +3087,7 @@ export function toTex(node, opt = {}) {
     case "nder":
       return `\\frac{d}{d${n.v}}\\left(${T(n.a)}\\right)`;
     case "int":
-      return `\\int${n.lo ? `_{${T(n.lo)}}^{${T(n.hi)}}` : ""}${T(n.a)}\\,d${TEXVAR[n.v] || n.v}`;
+      return `\\int${n.lo ? `_{${T(n.lo)}}^{${T(n.hi)}}` : ""}${wrap(n.a, 1.5)}\\,d${TEXVAR[n.v] || n.v}`;
     case "sum":
       return `${n.f === "prod" ? "\\prod" : "\\sum"}_{${n.v}=${T(n.lo)}}^{${T(n.hi)}}${wrap(n.a, 2)}`;
     default:

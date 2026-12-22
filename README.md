@@ -22,7 +22,7 @@ Osebni AI inštruktor za matematiko, fiziko in kemijo za slovenske učence (OŠ 
 
 ## Zagon
 
-Potrebuješ Node.js 22.13 ali novejši.
+Potrebuješ Node.js 22.16 ali novejši (strežnik ob zagonu preveri različico in se pri starejši ustavi).
 
 ```bash
 npm install
@@ -30,7 +30,7 @@ cp .env.example .env      # vpiši ANTHROPIC_API_KEY
 npm start                 # http://localhost:3000
 ```
 
-V Windows namesto `npm start` uporabi `zagon-windows.bat` ali `node --env-file-if-exists=.env server/index.js` (skripta start uporablja `exec`, da strežnik na Renderju dobi signal za zaustavitev). Brez ključa se aplikacija zažene v preizkusnem načinu. Teste zaženeš z `npm test`.
+V Windows namesto `npm start` uporabi `zagon-windows.bat` ali `node --env-file-if-exists=.env server/index.js` (skripta start uporablja `exec`, da strežnik na Renderju dobi signal za zaustavitev, in omeji kopico V8 na `EVKLID_KOPICA_MB` MB, privzeto 256, ker Render starter ima 512 MB za ves vsebnik). Brez ključa se aplikacija zažene v preizkusnem načinu. Teste zaženeš z `npm test`.
 
 Brez ukazne vrstice: dvakrat klikni `zagon-windows.bat` (Windows) ali `zagon-mac.command` (Mac). Skript ob prvem zagonu vpraša za ključ, namesti knjižnice in odpre brskalnik. `ustvari-bliznjico.bat` / `ustvari-bliznjico-mac.command` naredi bližnjico Evklid na namizju.
 
@@ -57,7 +57,7 @@ Brez ukazne vrstice: dvakrat klikni `zagon-windows.bat` (Windows) ali `zagon-mac
 | `EVKLID_OCR_MODEL` | = `EVKLID_MODEL` | Model za branje rokopisa. |
 | `EVKLID_HISTORY_TURNS` | `10` | Koliko izmenjav zgodovine gre v API (starejše se odrežejo po kosih, da predpomnilnik deluje). |
 | `EVKLID_ANSWER_CACHE` | `1` | Enaka prva vprašanja dobijo shranjen odgovor brez klica API. |
-| `EVKLID_AI_SOCASNO` | `24` | Največ hkratnih odgovorov inštruktorja z modelom; ostali čakajo v vrsti in vidijo svoje mesto (0 = brez meje, `server/vrsta-ai.js`). |
+| `EVKLID_AI_SOCASNO` | `24` | Največ hkratnih odgovorov inštruktorja z modelom; ostali čakajo v vrsti in vidijo svoje mesto (0 = brez meje, `server/poraba/vrsta-ai.js`). |
 | `EVKLID_AI_VRSTA_MS` | `90000` | Najdaljše čakanje v vrsti za AI; nato napaka kot ob preobremenjenem ponudniku (koda 529). |
 | `EVKLID_DAILY_QUESTIONS` | `0` | Vprašanj za inštruktorja na učenca na dan (0 = brez omejitve). Vadnica je vedno neomejena. |
 | `EVKLID_MONTHLY_BUDGET_USD` | `0` | Skupni mesečni proračun v $; pri 80 % opozorilo, pri 100 % se klepet ustavi. |
@@ -79,7 +79,7 @@ Vklopiš jih z `EVKLID_ACCOUNTS=1`. Brez tega aplikacija deluje kot prej (brez p
 
 - **Prijava staršev**: registracija z e-naslovom in geslom, potrditev e-naslova, pozabljeno geslo. Vsi klici `/api` zahtevajo prijavo; starš vidi samo svoje otroke in njihove pogovore.
 - **Soglasje (GDPR čl. 8, ZVOP-2)**: otroka doda starš z letnico rojstva in izjavo zakonitega zastopnika. Soglasje se shrani (različica, besedilo, e-naslov, čas). Obvestilo o zasebnosti je na `/zasebnost.html` (vpiši podatke upravljavca, označene rumeno).
-- **Paketi**: 7 dni brezplačnega preizkusa brez kartice (do 2 otroka), nato brezplačni paket (vadnica neomejeno, `EVKLID_FREE_DAILY_QUESTIONS` vprašanj na dan) ali naročnina po stopnji profila: OŠ 9,99 €/mesec ali 99 €/leto, SŠ 13,99 / 99 €, faks 19,99 / 199 €, Družina (2–4 profili OŠ/SŠ) 18,99 / 189 €, Družina s študentom 27,99 / 269 € (vsak paket ≥ 75 % dobička tudi, ko je porabljen ves zajamčeni AI; zneski in deleži v `server/accounts/plans.js`).
+- **Paketi**: 7 dni brezplačnega preizkusa brez kartice (do 2 otroka), nato brezplačni paket (vadnica neomejeno, `EVKLID_FREE_DAILY_QUESTIONS` vprašanj na dan) ali naročnina po stopnji profila: OŠ 9,99 €/mesec ali 99 €/leto, SŠ 13,99 / 129 €, faks 19,99 / 199 €, Družina (2–4 profili OŠ/SŠ) 18,99 / 189 €, Družina s študentom 27,99 / 269 € (vsak paket ≥ 75 % dobička tudi, ko je porabljen ves zajamčeni AI; zneski in deleži v `server/accounts/plans.js`).
 - **Aktivacijske kode** so v bazi (tabela `promo_codes`). Skrbnik jih v zavihku Račun ustvari, izklopi in vidi porabo (dni, število uporab, otroci, najzmogljivejši model, rok). Koda iz `.env` (`EVKLID_PROMO_CODE`, privzeto brez kode, z `EVKLID_PROMO_LIMIT`, `EVKLID_PROMO_DAYS`, `EVKLID_PROMO_SEATS`, `EVKLID_PROMO_MODEL`) se ob zagonu vpiše v bazo; če jo skrbnik izklopi, ostane izklopljena. Zagon brez nastavitve prej vpisano kodo iz `.env` izklopi in poznejša nastavitev je ne vklopi znova (vklopi jo skrbnik). Pri kodi z omejenim modelom (`sonnet`) gre druga zaporedna »Razloži podrobneje« k Sonnetu, Opus šele tretja. Vsak račun porabi eno kodo; preostanek se ob naročnini prenese v Stripe kot brezplačno obdobje.
 - **Stripe**: izdelek, cene in portal za stranke aplikacija ustvari sama ob prvem plačilu (`lookup_key` `evklid_1_month` …). Če se starš naroči med preizkusom, Stripe prvič zaračuna šele po koncu preizkusa. Paket, kartico, račune in odpoved ureja v portalu. Pred vsakim plačilom sta obvezni dve potrditvi (polnoletnost in takojšen začetek z vedenjem o 14-dnevnem odstopu); shranita se v `billing_consents`.
 - **Paketi pred testom** (`PASSES` v `server/accounts/plans.js`): enkratno plačilo za 7 ali 14 dni polnega dostopa (OŠ/SŠ 5,49 / 8,49 €, faks 6,99 / 11,49 €), vsak z lastno omejitvijo porabe AI. 30-dnevnega paketa ni več (j 2026-11-04); že kupljeni veljajo do konca. Kartica se pokaže v Urniku samo, če ima učenec v naslednjih 14 dneh test in nima aktivne naročnine (ali preizkusa oz. kode, ki pokrije dan testa). Vračilo ali spor v Stripu paket takoj konča.
@@ -90,7 +90,8 @@ Vklopiš jih z `EVKLID_ACCOUNTS=1`. Brez tega aplikacija deluje kot prej (brez p
 - **Tedensko poročilo** (Resend): vsako nedeljo po 17. uri staršem s potrjenim e-naslovom; aktivni dnevi, naloge (rešene), delež prav v prvem poskusu, osvojene in šibke teme ter nasvet. Odjava s povezavo v sporočilu.
 - **Brez skupnega gesla** (z računi): kdor ni prijavljen, vidi prijavo v račun. Zato: povezava za potrditev e-naslova ali novo geslo se brez e-pošte (`RESEND_API_KEY`) pokaže samo na računalniku, kjer teče strežnik; skrbnik (`EVKLID_ADMIN_EMAILS`) postane skrbnik šele po potrditvi e-naslova; z enega naslova IP največ `EVKLID_SIGNUPS_PER_DAY` (5) novih računov na dan.
 - **Geslo profila**: vsak profil ima poleg gesla računa svoje geslo (vsaj 4 znaki, shranjeno zgoščeno, `server/accounts/profile-lock.js`). Nov profil ga dobi ob ustvarjanju; stari profili brez gesla ga dobijo ob prvem odprtju. Geslo profila se na vsaki napravi vpiše samo enkrat (j, 2026-10-30: geslo samo enkrat): profil ostane odklenjen tudi ob menjavi profilov in po odjavi. Znova ga zahtevata samo novo geslo profila in »Odjavi vse druge naprave« (na drugih napravah). Tudi prijava v račun velja 365 dni. Pozabljeno geslo: lastnik računa nastavi novo z geslom računa (na zaslonu za geslo ali v zavihku Račun). Gost (brez računa) gesla profila nima.
-- **Zaklep računa** (privzeto izklopljen, `EVKLID_ACCOUNT_LOCK=1` vklopi): zavihek Račun, naročnina ter nov ali izbrisan profil zahtevajo geslo računa na tej napravi; odklep poteče po `EVKLID_ACCOUNT_UNLOCK_MIN` (10) minutah nedejavnosti ali ko zapustiš zavihek Račun. Izvoz podatkov in izbris računa geslo računa zahtevata vedno.
+- **Zaklep računa** (privzeto izklopljen, `EVKLID_ACCOUNT_LOCK=1` vklopi): zavihek Račun, naročnina ter nov ali izbrisan profil zahtevajo geslo računa na tej napravi; odklep poteče po `EVKLID_ACCOUNT_UNLOCK_MIN` (10) minutah nedejavnosti ali ko zapustiš zavihek Račun. Izvoz podatkov, izbris računa in nadgradnja paketa (takoj bremeni kartico) geslo računa zahtevajo vedno.
+- **Regijske cene** samo z `EVKLID_ZAUPAJ_CF=1` (strežnik za posrednikom Cloudflare, ki nastavi `CF-IPCountry`); brez tega je cenik za vse v evrih (j, 26. 11. 2026).
 - **Zaščita pred deljenjem**: število profilov je enako paketu (1 ali 2; preizkus 2, brezplačno 1). Profil zamenjaš (izbris + nov) največ enkrat na 30 dni. Profil je hkrati odprt samo na eni napravi: druga naprava vidi »Profil je odprt drugje« in ga lahko prevzame (»Nadaljuj tukaj«), stara se ob naslednjem kliku ustavi; po 30 minutah nedejavnosti prevzem ni potreben. Če je profil v 30 dneh odprt na več kot `EVKLID_DEVICE_WARN` (3) napravah, starš v zavihku Račun vidi opozorilo in gumb »Odjavi vse druge naprave«.
 - **Pravice staršev**: izvoz vseh podatkov (JSON) in izbris računa z vsemi otroki (naročnina se prekliče).
 - **Uporaba brez registracije je odstranjena** (j, 2026-10-29): vstop je samo prijava v račun; brez prijave se odpre stran za prijavo. Skriti vhod (dotik logotipa) ne obstaja več in `EVKLID_GUEST` ničesar ne vklopi. Stari gostje vidijo samo »Ustvari račun in obdrži napredek« (ali prijavo v obstoječi račun, ki profil prenese). Koda kvot gostov (`server/accounts/guest.js`) ostane zanje in za teste.
@@ -100,9 +101,9 @@ Vklopiš jih z `EVKLID_ACCOUNTS=1`. Brez tega aplikacija deluje kot prej (brez p
 Razlage tem se ustvarijo enkrat z Message Batches API (pol cene) in se nato strežejo brez stroška:
 
 ```bash
-node scripts/generate-explanations.js            # samo ocena stroška (Opus ≈ 4 $, Haiku ≈ 0,15 $ za vse teme)
-node scripts/generate-explanations.js --yes      # ustvari razlage za vse teme
-node scripts/generate-explanations.js --yes --path MAT-OS-8 --model claude-haiku-5-5
+node scripts/vsebina/generate-explanations.js            # samo ocena stroška (Opus ≈ 4 $, Haiku ≈ 0,15 $ za vse teme)
+node scripts/vsebina/generate-explanations.js --yes      # ustvari razlage za vse teme
+node scripts/vsebina/generate-explanations.js --yes --path MAT-OS-8 --model claude-haiku-5-5
 ```
 
 Dokler razlag ni, gumb »Uči se z Evklidom« temo razloži v klepetu.
@@ -118,21 +119,21 @@ Zavihek **Učbenik** ima za vsako temo učne poti lekcijo: zakaj se tega učimo,
 - Lekcije za preostale teme ustvari skripta (Batch API, osnutki za pregled):
 
 ```bash
-node scripts/generate-lessons.js                     # ocena stroška za teme z vajami
-node scripts/generate-lessons.js --yes --limit 5     # preizkus na petih temah
-node scripts/generate-lessons.js --yes --path FIZ-OS-9 --model claude-sonnet-5-5
+node scripts/vsebina/generate-lessons.js                     # ocena stroška za teme z vajami
+node scripts/vsebina/generate-lessons.js --yes --limit 5     # preizkus na petih temah
+node scripts/vsebina/generate-lessons.js --yes --path FIZ-OS-9 --model claude-sonnet-5-5
 ```
 
 ## Fakultete (1. stopnja)
 
 Ob ustvarjanju profila (ali v Nastavitvah) učenec po korakih izbere šolo: OŠ → razred, SŠ → letnik in raven, fakulteta → univerza → fakulteta → študijski program → letnik (`public/level-picker.js`). Zajeti so univerzitetni programi 1. stopnje: UL FKKT (Kemija, Biokemija, Kemijsko inženirstvo, Tehniška varnost), UL FS (Strojništvo – RRP), UL FMF (Matematika, Finančna matematika, Fizika), UM FKKT (Kemija, Kemijsko inženirstvo), UL BF (8 programov), UL NTF (5), UL FFA (Laboratorijska biomedicina, Kozmetologija), UL ZF (Sanitarno inženirstvo), UL FGG (Vodarstvo in okoljsko inženirstvo), UL FMF+FRI (Računalništvo in matematika), UM FNM (Matematika, Fizika, Biologija, Ekologija z naravovarstvom), UM FKBV (2), UM FE (Energetika), UP FAMNIT (7) in UNG (Fizika in astrofizika, Okolje): skupaj 44 programov.
 
-- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/subjects.js`. Dodatne fakultete in predmeti so v `server/university-extra.js` (uvoz: `scripts/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
+- Študenti imajo poleg matematike, fizike in kemije še strokovne predmete programa: biologija (BIO), geologija in okolje (GEO), računalništvo (RAC) in ekonomija (EKO), glej `server/vsebina/subjects.js`. Dodatne fakultete in predmeti so v `server/vsebina/university-extra.js` (uvoz: `scripts/vsebina/uvozi-fakultete.py`), viri in negotovosti pa v `docs/predmetniki-naravoslovne-fakultete.md`.
 
-- Predmeti po letnikih in njihove teme so v `server/university-data.js`, povzeti po javnih predmetnikih fakultet (povezava na vir je ob vsakem programu in se pokaže tudi v aplikaciji). Zajeti so obvezni predmeti z matematično, fizikalno, kemijsko ali inženirsko vsebino; praktikumi in izbirni predmeti brez take vsebine niso. Vsebine tem naj pred javno objavo preveri asistent ali študent višjega letnika; popravke vnesi kar v to datoteko.
+- Predmeti po letnikih in njihove teme so v `server/vsebina/university-data.js`, povzeti po javnih predmetnikih fakultet (povezava na vir je ob vsakem programu in se pokaže tudi v aplikaciji). Zajeti so obvezni predmeti z matematično, fizikalno, kemijsko ali inženirsko vsebino; praktikumi in izbirni predmeti brez take vsebine niso. Vsebine tem naj pred javno objavo preveri asistent ali študent višjega letnika; popravke vnesi kar v to datoteko.
 - Vsak predmet je učna pot (ključ `UNI-<fakulteta>-<predmet>`, npr. `UNI-ULFS-ANDE`) z vajami, ponavljanjem, pripravo na test in učbenikom kot pri OŠ/SŠ. Generatorji nalog za fakultetne teme so v `server/practice/generators/uni*.js`; vežejo se na naslov teme, zato isti generator velja za vse fakultete, ki imajo to temo.
 - Tutor v univerzitetnem načinu (razdelek »Univerza« v `prompts/system_prompt.md`) razlaga formalno, z izpeljavami in izpitnimi nalogami, pri FMF zahteva dokaze, pri FKKT/FS poudarja enote SI in presojo rezultata.
-- Preverjanje vseh generatorjev: `node scripts/preveri-generatorje.js` (ali `node scripts/preveri-generatorje.js uni-` samo za fakultete).
+- Preverjanje vseh generatorjev: `node scripts/vsebina/preveri-generatorje.js` (ali `node scripts/vsebina/preveri-generatorje.js uni-` samo za fakultete).
 - Zbrani predmetniki z viri in opombami so v `docs/predmetniki-1-stopnja-UN.md`.
 
 ## Objava
@@ -147,16 +148,16 @@ Aplikacija je en proces Node z bazo v eni datoteki, zato potrebuje gostovanje s 
 ```
 prompts/system_prompt.md   sistemski prompt: stalni del (predpomnjen), pod oznako EVKLID:NASTAVITVE {nastavitve} učenca
 server/app.js              API in klepet (SSE)
-server/claude.js           klic Claude API + preizkusni način
-server/meta.js             branje/odstranjevanje META, filter za pretakanje
-server/prompt.js           sestavljanje prompta iz nastavitev
-server/weaknesses.js       zaznavanje šibkih točk
+server/instruktor/claude.js           klic Claude API + preizkusni način
+server/instruktor/meta.js             branje/odstranjevanje META, filter za pretakanje
+server/instruktor/prompt.js           sestavljanje prompta iz nastavitev
+server/napredek/weaknesses.js       zaznavanje šibkih točk
 server/db.js               SQLite (učenci, pogovori, sporočila, dogodki, naloge, XP, poraba)
 server/curriculum*.js      učne poti po učnem načrtu (osnutek, naj ga pregleda učitelj)
 server/practice/           generatorji nalog in preverjanje odgovorov
-server/progress.js         napredovanje, ponavljanje, preizkus znanja, XP
-server/usage.js            beleženje porabe in omejitve
-server/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
+server/napredek/progress.js         napredovanje, ponavljanje, preizkus znanja, XP
+server/poraba/usage.js            beleženje porabe in omejitve
+server/pilot/feedback.js         povratne informacije testerjev (vprašalnik, pogovor, povzetek); glej docs/povratne-informacije.md
 public/pad.js              vnos z dotikom (tipke, pisanje, branje rokopisa)
 scripts/                   ustvarjanje razlag (Batch API)
 public/                    vmesnik (brez ogrodja)

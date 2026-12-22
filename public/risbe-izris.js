@@ -3,7 +3,7 @@
 // (prevajanje), v datoteki ni HTML-ja in ni skript. Barve pridejo iz CSS (public/risbe.css: spremenljivke
 // teme, v tisku nadomestne vrednosti), »opis« je besedilo za bralnik zaslona, inštruktorja in branje na glas.
 // Oblika in vrste: content/lessons/README.md, razdelek »Risbe«.
-// Datoteka je v public/, ker isto kodo (brez DOM in brez knjižnic) uporabljata strežnik (server/risbe.js) in
+// Datoteka je v public/, ker isto kodo (brez DOM in brez knjižnic) uporabljata strežnik (server/vsebina/risbe.js) in
 // brskalnik: graf z drsniki (»drsnik:«, j, 11. 11. 2026) public/risbe-zive.js ob premiku drsnika izriše znova.
 import { parse, compile, freeVars } from "./graph/math.js";
 // Izraz v risbi je v slovenskem zapisu: vejica med števkami je decimalna tudi v oklepaju (sin(0,63*x)), »;« loči vrednosti.

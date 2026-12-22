@@ -1,7 +1,7 @@
 # App text: how Evklid speaks
 
 j (2026-10-30): no more clumsy wording anywhere in the app. English on purpose (agents read this).
-Every new or changed UI string follows these rules; `test/besedila.test.js` checks the mechanical ones.
+Every new or changed UI string follows these rules; `test/vmesnik/besedila.test.js` checks the mechanical ones.
 The bar for content (lessons, tasks) stays `docs/kakovost.md`; this file is about interface text.
 
 ## 1. Who we talk to, and how

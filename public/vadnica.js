@@ -1,7 +1,7 @@
 // Vadnica (tema, naloge, serije, preizkus predznanja), tekmovanja, NPZ in matura ter pretekle pole: iz public/app.js
 // (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2). Ni del prvega odprtja Učne poti: app.js
 // ga naloži takoj po prvem izrisu (zasloniPozneje) ali ob prvi uporabi (vadMod). Skupno stanje in pomožne funkcije
-// dobi iz app.js (žive vezave ES modulov); besedila iz jedra (i18n-osnova.js, server/i18n-jedro.js ZASLONI_V_JEDRU).
+// dobi iz app.js (žive vezave ES modulov); besedila iz jedra (i18n-osnova.js, server/jedro/i18n-jedro.js ZASLONI_V_JEDRU).
 import { icon } from "./icons.js";
 import { t, locale, currentLang } from "./i18n-osnova.js";
 import { figureSvg } from "./slike-nalog.js";
@@ -15,7 +15,7 @@ import { accountsOn, accountStatus } from "./account.js";
 import { povabiPoUspehu } from "./povabi.js";
 import { SUBJECT_NAMES } from "./programs.js";
 import { jeOs, TRACK, stopnja } from "./stopnja.js";
-import { validDate } from "./goal-data.js";
+import { validDate, efektivniDatum, tretjiSeznam } from "./goal-data.js";
 import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, paperLabel } from "./exam-papers.js";
 import { levelLabel } from "./level-picker.js";
 import { fmtDate, countdown } from "./goal.js";
@@ -23,6 +23,7 @@ import { partLabel, partKey } from "./our-paper-key.js";
 import { refreshBubble } from "./okna.js";
 import { poSliki } from "./kliki.js";
 import { $, COMP_LEVEL_NAMES, EXTRA_SESSIONS, NODE, api, calcMode, calcSubject, choiceHtml, diffBadge, escapeHtml, examMode, extraSession, fbText, fillInput, isCompTopic, keptPaper, loadConversations, localStorageGet, localStorageSet, markFirstTask, markTopic, mayPlot, meBackHtml, offTabbarViews, openCalcOverlay, openConversation, openLesson, openLocalPaper, ourMod, plotFromText, prepBack, pripraviIzris, refreshXp, regionalExams, renderGoal, renderMath, renderRich, send, setActiveMode, setBack, setTaskFx, showView, siExams, state, studentUpdated, toast, topicCache, topicRich, unlockedHtml, withFormulaSubject, currentView, pathData, pathUnitsFor, prefetchPractice, takePractice, topicEntry, kopija } from "./app.js";
+import { LOCILO } from "./datum.js";
 
 // Tema iz pomnilnika takoj (po sliki tapa); sicer pogled takoj z »Nalagam …« in oba klica hkrati (kliki.js teme).
 let topicSeq = 0;
@@ -74,7 +75,7 @@ async function openTopic(topicId) {
   const canPractice = !!hasPractice?.practice;
   $("#topic-content").innerHTML = `<div class="topic-grid">
     <div class="card topic-head">
-      <span class="eyebrow">${escapeHtml(tp.pathLabel)} · ${escapeHtml(tp.unit)}</span>
+      <span class="eyebrow">${escapeHtml(tp.pathLabel)}${LOCILO}${escapeHtml(tp.unit)}</span>
       <h1>${escapeHtml(tp.name)}</h1>
       <p class="goals">${icon("target")}<span>${escapeHtml(tp.goals)}</span></p>
       ${aheadHint}
@@ -137,7 +138,7 @@ async function learnWithTutor(topic, firstMessage = t("topic.startMsg", { name: 
   const conv = await api(`/api/students/${state.student.id}/conversations`, { method: "POST", body: { topic_id: topic.id } });
   await loadConversations();
   showView("chat");
-  await openConversation(conv.id);
+  if ((await openConversation(conv.id)) === false) return; // AUDIT-236: učenec je medtem odprl drug pogovor
   send(firstMessage);
 }
 
@@ -190,7 +191,7 @@ async function startSession(kind, body = {}) {
   // Izpiti (zunaj Slovenije): isti mehanizem, a z izpitnimi naslovi.
   if (examMode() && kind === "tek") cfg = { ...cfg, icon: "target", title: t("exam.train"), intro: t("exam.trainText") };
   if (examMode() && kind === "contest") cfg = { ...cfg, title: t("exam.mock"), intro: t("exam.mockIntro") };
-  setActiveMode({ review: "review", daily: "daily", "test-prep": "test" }[kind] || null);
+  setActiveMode({ review: "review", daily: "daily", "test-prep": "test", "priprava-kviz": "test" }[kind] || null);
   if (kind === "review" && state.pathKey) body = { path: state.pathKey, ...body }; // le izbrani predmet
   let out;
   try {
@@ -222,7 +223,7 @@ function sessionDoneCard(mode, n, xp = null) {
   const extra = extraSession(mode);
   if (extra?.doneHtml) return extra.doneHtml(n, xp);
   return `<div class="card result celebrate"><div class="result-icon">${icon("trophy")}</div><h2>${SESSION_DONE[mode] || t("common.done")}!</h2>
-    <p>${t("result.firstTry", { correct: n.correct, total: n.total })}${n.xp ? ` · +${n.xp.gained} XP` : ""}</p>
+    <p>${t("result.firstTry", { correct: n.correct, total: n.total })}${n.xp ? `${LOCILO}+${n.xp.gained} XP` : ""}</p>
     <button class="primary big" id="fb-back">${state.backTo === "competition" || state.backTo === "exams" ? prepBack() : t("result.toPath")}</button>${rewardHtml(mode, n, xp)}</div>`;
 }
 // Igra kot nagrada (public/games/reward.js): po dnevnem treningu ali doseženem dnevnem cilju ponudba ene igre
@@ -238,7 +239,7 @@ function rewardHtml(mode, n, xp) {
 // Slike pri nalogah (graf premice, številska premica): public/slike-nalog.js.
 
 // Na širokem zaslonu je med serijo nalog desno razlaga teme trenutne naloge (ne pri preizkusu znanja in tekmovanju).
-const SIDE_MODES = ["review", "daily", "unit", "test", "tek", "list"];
+const SIDE_MODES = ["review", "daily", "unit", "test", "tek", "list", "priprava"];
 async function showSideExplanation(task, ctx) {
   const side = $("#session-side");
   if (!side) return;
@@ -260,6 +261,12 @@ async function showSideExplanation(task, ctx) {
 }
 
 // Ena izbira: čisti TeX, besedilo z $…$ (»$f(x) = x^4$«, »elipsa, $e = \\frac{5}{4}$«) ali navadno besedilo.
+
+// Poskusno tekmovanje in izpit (AUDIT-136): natipkan, z »Preveri« še neoddan odgovor trenutne naloge gre s koncem
+// (gumb Končaj ali iztek časa, finishContest). contestTyped = { sessionId, typed() → { taskId, answer } | null } zadnje
+// izrisane naloge; contestEnding = tekmovanje, ki se končuje (pozen odgovor ne odpre več naslednje naloge).
+let contestTyped = null;
+let contestEnding = null;
 
 function renderTask(task, ctx) {
   setTaskFx(task);
@@ -313,8 +320,11 @@ function renderTask(task, ctx) {
     checking = true;
     sendBtns.forEach((b) => (b.disabled = true));
     try {
-      finished = await checkTask(task, ctx, value);
-      odgovorShrani(task.id, ""); // poslano: osnutek ni več potreben (odgovor ostane v polju)
+      const izid = await checkTask(task, ctx, value);
+      finished = izid === true;
+      // Izid prejet: osnutek ni več potreben (odgovor ostane v polju). Zahteva ni uspela (null, AUDIT-197): osnutek
+      // ostane za osvežitev in ročni ponovni »Preveri«; samodejno ga ne pošljemo, ker je strežnik morda že odgovoril.
+      if (izid !== null) odgovorShrani(task.id, "");
     } finally {
       checking = false;
     }
@@ -352,12 +362,17 @@ function renderTask(task, ctx) {
     pretestStep(r, ctx);
   });
   if (ctx.mode === "contest") {
+    // Odgovor v polju, ki še ni bil oddan; odgovor, ki je že na poti (Preveri), strežnik ne šteje dvakrat.
+    const input = card.querySelector("#answer");
+    const typed = () => (!finished && input?.value.trim() ? { taskId: task.id, answer: input.value } : null);
+    contestTyped = { sessionId: ctx.sessionId, typed };
     $("#c-skip").addEventListener("click", async () => {
       if (!confirm(t("comp.confirmSkip"))) return;
       contestStep(await api(`/api/students/${state.student.id}/tasks/${task.id}/skip`, { method: "POST" }).catch((e) => ({ error: e.message })), ctx);
     });
     $("#c-finish").addEventListener("click", async () => {
-      if (!confirm(examMode() ? t("exam.confirmFinish") : t("comp.confirmFinish"))) return;
+      const ask = examMode() ? t("exam.confirmFinish") : t("comp.confirmFinish");
+      if (!confirm(typed() ? `${ask} ${t("comp.finishTyped")}` : ask)) return;
       finishContest(ctx.sessionId);
     });
   }
@@ -495,7 +510,7 @@ async function askTutorAbout(taskId, kind) {
     const h = await api(`/api/students/${state.student.id}/tasks/${taskId}/help`, { method: "POST", body: { kind, work: workOf(taskId) } });
     await loadConversations();
     showView("chat");
-    await openConversation(h.conversation.id);
+    if ((await openConversation(h.conversation.id)) === false) return; // AUDIT-236
     send(h.text);
   } catch (err) {
     toast(err.message);
@@ -595,7 +610,7 @@ async function checkTask(task, ctx, value) {
     // Učenec napako vidi, namesto da se ne zgodi nič. Z »Preveri povezavo« samo, ko strežnik ni odgovoril.
     const msg = escapeHtml(err.message);
     fb.innerHTML = `<div class="fb bad">${icon("circle-x")}<span>${err.status ? t("task.checkFailed", { msg }) : t("task.checkError", { msg })}</span></div>`;
-    return false;
+    return null; // brez izida (ne false = »poskusi znova«): klicatelj obdrži osnutek (AUDIT-197)
   }
   if (r.correct) markFirstTask(asked); // po prvi rešeni nalogi pridejo vprašalnik zanimanj in vodič (maybeIntro)
   const next = (label = t("task.next")) => `<div class="actions"><button class="primary big" id="fb-next">${label}${icon("arrow-right")}</button></div>`;
@@ -679,7 +694,7 @@ async function checkTask(task, ctx, value) {
     const h = await api(`/api/students/${state.student.id}/tasks/${task.id}/help`, { method: "POST", body: { work: workOf(task.id) } });
     await loadConversations();
     showView("chat");
-    await openConversation(h.conversation.id);
+    if ((await openConversation(h.conversation.id)) === false) return; // AUDIT-236
     send(h.text);
   });
   $("#fb-back")?.addEventListener("click", () => showView(state.backTo || "path"));
@@ -776,7 +791,7 @@ async function loadCompetition(key = state.compKey) {
         <ol class="path">${u.topics
           .map((tp) => {
             const st = tp.due ? "due" : tp.status;
-            const sub = NODE[st][1] + (tp.practice && tp.status === "learning" ? ` · ${COMP_LEVEL_NAMES[tp.level]}` : "");
+            const sub = NODE[st][1] + (tp.practice && tp.status === "learning" ? `${LOCILO}${COMP_LEVEL_NAMES[tp.level]}` : "");
             return `<li><button class="node ${st}" data-open="${tp.id}"><span class="node-dot">${icon(NODE[st][0])}</span>
               <span class="node-text"><span class="node-name">${escapeHtml(tp.name)}</span><span class="node-sub">${sub}</span></span></button></li>`;
           })
@@ -822,12 +837,21 @@ const siGoal = () => (jeOs(state.student?.settings) ? "npz" : "matura");
 function readinessHtml(c) {
   const s = state.student.settings;
   const r = c.readiness || { percent: 0, weakest: [] };
-  const date = s.goal === siGoal() && validDate(s.goal_date) ? s.goal_date : "";
+  // Brez lastnega datuma velja uradni datum izpita, dokler učenec ne shrani svojega. Samodejni cilj maturanta ni lasten
+  // rok: vsak predmet pokaže svoj uradni dan (AUDIT-194). Isti izračun kot »Danes« in inštruktor (goal-data.js efektivniDatum).
+  const e = efektivniDatum(s, c.exam, c.subject);
+  const date = e.datum;
+  const official = e.uraden ? date : "";
+  // Tretji predmet NPZ velja le na dodeljenih šolah: pogojna oznaka s povezavo na seznam (AUDIT-200).
+  const seznam = official ? tretjiSeznam(c.exam, c.subject) : "";
+  const officialNote = seznam
+    ? `${t("ready.officialTretji")}${LOCILO}<a href="${escapeHtml(seznam)}" target="_blank" rel="noopener">${t("ready.tretjiList")}</a>`
+    : t(c.exam === "MATURA" || c.exam === "POKLICNA" ? "ready.officialPisni" : "ready.official");
   const d = new Date();
   const min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   // Raven mature iz matematike (izbrana ob profilu, »4. letnik VR«) se vidi ob imenu izpita (Geminijev pregled 17. 11.).
   const raven = c.exam === "MATURA" && c.subject === "MAT" ? c.raven || null : null;
-  const name = siExamName(c.exam) + (raven ? ` · ${t(raven === "VR" ? "lp.vr" : "lp.or")}` : "");
+  const name = siExamName(c.exam) + (raven ? `${LOCILO}${t(raven === "VR" ? "lp.vr" : "lp.or")}` : "");
   const dateForm = `<div class="er-form" ${date ? "hidden" : ""}>
       <label class="goal-date"><span>${t("ready.date")}</span><input type="date" id="er-date" value="${date}" min="${min}"></label>
       <button type="button" class="primary" data-er-save>${t("common.save")}</button>
@@ -847,12 +871,29 @@ function readinessHtml(c) {
       <div class="er-text"><span class="eyebrow">${t("ready.title")}</span><h2>${escapeHtml(name)}</h2><p class="muted small-note">${t("ready.pctNote")}</p></div>
     </div>
     <div class="er-date">
-      ${date ? `<p class="er-when">${icon("calendar")}<span><b>${escapeHtml(fmtDate(date))}</b> · ${escapeHtml(countdown(date))}</span><button type="button" class="text-btn" data-er-edit>${t("ready.changeDate")}</button></p>` : ""}
+      ${date ? `<p class="er-when">${icon("calendar")}<span><b>${escapeHtml(fmtDate(date))}</b>${LOCILO}${escapeHtml(countdown(date))}${official ? `<small class="muted er-official">${officialNote}</small>` : ""}</span><button type="button" class="text-btn" data-er-edit>${t("ready.changeDate")}</button></p>` : ""}
       ${dateForm}
     </div>
     <h3 class="er-weak-title">${t("ready.weakTitle")}</h3>
     ${weak}
   </section>`;
+}
+
+// Tvoje poskusne pole (server/izpiti/poskusna-pola.js simHistory): zadnji rezultati s šibkimi temami in gumbom Vadi.
+// Brez rezultatov kartica pove, kje se poskusni izpit začne (gumb »Poskusni izpit« pri naši poli spodaj).
+function simsHtml(sims = []) {
+  const year = (id) => (String(id).match(/-(\d{4})-/) || [])[1] || "";
+  const raven = (id) => (/-VR-/.test(id) ? `${LOCILO}${t("lp.vr")}` : /-OR-/.test(id) ? `${LOCILO}${t("lp.or")}` : "");
+  const rows = sims
+    .map(
+      (r) => `<li><div class="sim-row"><span>${escapeHtml(new Date(r.date).toLocaleDateString(locale()))}</span><span class="sim-paper">${escapeHtml(`${year(r.paper)}${raven(r.paper)}${r.pola ? `${LOCILO}${t("pp.oursPola", { n: r.pola }).replace(/ /g, "\u00a0")}` : ""}`)}</span><b>${r.points} / ${r.maxPoints}</b><span class="bar"><i style="width:${Math.max(0, Math.min(100, r.percent))}%"></i></span></div>${
+        r.weak.length
+          ? `<div class="sim-weak">${r.weak.map((w) => `<button type="button" class="secondary small" data-er-practice="${escapeHtml(w.id)}">${icon("pencil")}<span>${escapeHtml(w.name)}${LOCILO}${w.got}/${w.max}</span></button>`).join("")}</div>`
+          : ""
+      }</li>`,
+    )
+    .join("");
+  return `<section class="card exam-sims" tabindex="-1"><h2>${icon("list-checks")}${t("pi.histTitle")}</h2>${rows ? `<ul class="sim-list">${rows}</ul>` : `<p class="muted small-note">${t("pi.histEmpty")}</p>`}</section>`;
 }
 
 // Raven mature iz matematike na strani »NPZ in matura« (j, 20. 11.): izbira pri Preteklih polah velja za celo stran
@@ -902,7 +943,7 @@ async function loadExams(key = state.examKey, exam = null) {
       ${c.subjects.length > 1 ? seg(c.subjects.map((x) => [x.key, SUBJECT_NAMES[x.subject] || x.name]), c.key, "data-exam-subject") : ""}
     </div>
     ${si ? readinessHtml(c) : ""}
-    <details class="card exam-about"><summary>${icon("info")}<span><b>${escapeHtml(c.full)}</b> · ${escapeHtml(c.country)}</span></summary><p lang="${c.lang || "en"}">${escapeHtml(c.about)}</p></details>
+    <details class="card exam-about"><summary>${icon("info")}<span><b>${escapeHtml(c.full)}</b>${LOCILO}${escapeHtml(c.country)}</span></summary><p lang="${c.lang || "en"}">${escapeHtml(c.about)}</p></details>
     <div class="card xp-card comp-hero">
       <div class="hero">
         <div class="hero-icon">${icon("target")}</div>
@@ -925,7 +966,7 @@ async function loadExams(key = state.examKey, exam = null) {
     </section>
     ${
       si
-        ? `<section class="card exam-official exam-papers"><h2>${icon("file-text")}${t("pp.title")}</h2><p class="muted">${t("pp.text")}</p><div id="exam-papers" class="pp-picker"><p class="muted">${t("common.loading")}</p></div></section>`
+        ? `${simsHtml(c.sims)}<section class="card exam-official exam-papers"><h2>${icon("file-text")}${t("pp.title")}</h2><p class="muted">${t("pp.text")}</p><div id="exam-papers" class="pp-picker"><p class="muted">${t("common.loading")}</p></div></section>`
         : c.official
           ? `<section class="card exam-official"><h2>${icon("file-text")}${t("gr.pastTitle")}</h2><p class="muted">${t("gr.pastText", { src: escapeHtml(c.official.source) })}</p><a class="btn-secondary" href="${escapeHtml(c.official.url)}" target="_blank" rel="noopener">${icon("external-link")}${t("gr.pastOpen")}</a></section>`
           : ""
@@ -973,6 +1014,7 @@ async function showPapers(c) {
     },
     onTutor: paperTutor,
     onOurs: openOurs,
+    onSim: openSim,
     onLocal: (entry, file, subjectName) => openLocalPaper(entry, file, subjectName),
     onReopen: (entry, subjectName) => {
       const k = keptPaper;
@@ -1010,7 +1052,7 @@ async function paperTutor(entry, subjectName) {
 }
 // »Reši našo polo v tem slogu« (public/our-paper.js): naloge Evklida z zgradbo izvirne pole. Točke, ki si jih
 // učenec označi, ostanejo v tej napravi. »Vprašaj inštruktorja«: nov pogovor z nalogo, naša rešitev gre
-// inštruktorju kot skrit kontekst (server/paper-context.js), učenec vidi le nalogo.
+// inštruktorju kot skrit kontekst (server/instruktor/paper-context.js), učenec vidi le nalogo.
 async function openOurs(entry, subjectName, focus = null) {
   if (!entry?.ours || paperZaseden()) return;
   paperBusy = true;
@@ -1035,7 +1077,7 @@ async function openOurs(entry, subjectName, focus = null) {
       focus,
       // Vrnitev iz klepeta (← ali Nazaj) odpre isto polo pri isti nalogi (UX maturanta 5; app.js chatReturnBack).
       onTutor: (task, part) => oursTutor(entry, title, task, part, { view: currentView, open: () => poPaperBusy(() => openOurs(entry, subjectName, paper.tasks.indexOf(task))) }),
-      // Šibke točke: deli z odprto rešitvijo ali oznako »Imam prav« (strežnik vsak del šteje enkrat).
+      // Šibke točke: deli, preverjeni ob koncu pole (»Imam prav«, izbirni odgovor); strežnik vsak del šteje enkrat.
       onChecked: (parts) => api(`/api/students/${state.student.id}/paper-check`, { method: "POST", body: { paper: entry.id, parts } }).catch(() => {}),
     });
   } catch (err) {
@@ -1043,6 +1085,94 @@ async function openOurs(entry, subjectName, focus = null) {
   } finally {
     paperBusy = false;
   }
+}
+// »Poskusni izpit« na naši poli (public/our-paper.js openExamSim, server/izpiti/poskusna-pola.js): ena izpitna pola s pravim
+// časom; začeta pola (čas, točke) ostane v tej napravi, dokler je učenec ne shrani. Po shranitvi se stran osveži
+// (Tvoje poskusne pole). y: mesto branja (pomik), kjer se pola odpre (restoreSim).
+const simKey = (sid, id) => `evklid.sim.${sid}.${id}`;
+function simState(sid, id) {
+  try {
+    return JSON.parse(localStorageGet(simKey(sid, id)) || "null");
+  } catch {
+    return null;
+  }
+}
+async function openSim(entry, subjectName, y = 0) {
+  if (!entry?.ours || paperZaseden()) return;
+  paperBusy = true;
+  try {
+    const [paper, op] = await Promise.all([api(`/api/exam-papers/ours/${encodeURIComponent(entry.id)}`), ourMod.load(), pripraviIzris()]);
+    const key = simKey(state.student.id, entry.id);
+    const sid = state.student.id;
+    const el = op.openExamSim(paper, {
+      title: t("pi.paperTitle", { paper: paperLabel(entry, subjectName) }),
+      rich: (md) => withFormulaSubject(entry.subject, () => renderRich(String(md ?? "")), null, ""),
+      store: {
+        get: () => simState(sid, entry.id),
+        set: (v) => localStorageSet(key, JSON.stringify(v)),
+        clear: () => localStorageSet(key, ""),
+      },
+      onSave: async ({ pola, points, izbira, seconds }) => {
+        try {
+          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, izbira, seconds } });
+          if (state.student?.id === sid && currentView === "exams") loadExams(state.examKey);
+          return res;
+        } catch (err) {
+          toast(err.message);
+          throw err;
+        }
+      },
+      onPractice: (topicId) => practiceTopic(topicId),
+      fokusPo: () => $("#exams-content .exam-sims"),
+      onClose: () => {
+        if (simOpen?.el !== el) return;
+        simOpen = null;
+        simMark(null);
+      },
+    });
+    simOpen = { s: sid, id: entry.id, el };
+    simMark({ s: sid, id: entry.id });
+    if (y) el.querySelector(".pv-scroll")?.scrollTo?.(0, y);
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    paperBusy = false;
+  }
+}
+// Pola na čas, odprta ob osvežitvi strani (AUDIT-139): oznaka v sessionStorage (profil, pola, mesto branja in faza ob
+// odhodu strani), da se po osvežitvi (ročno ali kakršnikoli) sama odpre na istem mestu; stanje pole (čas, izbire, točke)
+// je že v napravi (simKey). Zaprtje pole (×, Esc, Nazaj) oznako pobriše: zaprta pola se ne odpre sama.
+// Ključ je tudi v public/app.js (simMarked).
+const SIM_OPEN = "evklid.pola-na-cas";
+let simOpen = null; // { s, id, el } odprte pole na čas
+function simMark(v) {
+  try {
+    if (v) sessionStorage.setItem(SIM_OPEN, JSON.stringify(v));
+    else sessionStorage.removeItem(SIM_OPEN);
+  } catch {}
+}
+addEventListener("pagehide", () => {
+  if (!simOpen?.el.isConnected) return;
+  const { s, id, el } = simOpen;
+  simMark({ s, id, y: Math.round(el.querySelector(".pv-scroll")?.scrollTop || 0), f: simState(s, id)?.phase });
+});
+async function restoreSim() {
+  let rec = null;
+  try {
+    rec = JSON.parse(sessionStorage.getItem(SIM_OPEN) || "null");
+  } catch {}
+  const s = state.student;
+  if (!rec || !s || rec.s !== s.id || s.locked || document.getElementById("lock-overlay")) return;
+  const st = simState(rec.s, rec.id);
+  if (!st) return simMark(null); // pola je shranjena ali začeta znova
+  const entry = (await loadPapers(api).catch(() => [])).find((e) => e.id === rec.id);
+  if (entry && state.student?.id === rec.s) await openSim(entry, (k) => SUBJECT_NAMES[k] || k, rec.f === st.phase ? rec.y : 0);
+}
+// »Vadi« pri šibki temi (Pripravljenost, Poskusne pole): odpre temo in prvo nalogo; nazaj vodi na stran NPZ in matura.
+async function practiceTopic(id) {
+  setBack("exams");
+  const pretest = await openTopic(id);
+  if (!pretest && $("#t-practice")) nextPractice();
 }
 // Počaka, da se konča odpiranje pogovora (paperBusy, največ 5 s), nato fn: hiter ← med odpiranjem klepeta iz pole.
 async function poPaperBusy(fn) {
@@ -1079,7 +1209,7 @@ async function oursTutor(entry, title, task, part, back = null) {
 }
 // ---------- naloga iz pretekle pole, omenjena v klepetu (j 19. 11. 2026) ----------
 // »matura mat OR 2024 pola 1 naloga 5«: public/naloga-pole/klepet.js (s svojimi besedili) se naloži šele ob prvi
-// omembi pole, ker ni del prvega odprtja (proračun hitrosti, test/hitrost-proracun.test.js).
+// omembi pole, ker ni del prvega odprtja (proračun hitrosti, test/jedro/hitrost-proracun.test.js).
 // Hiter predpregled (brez nalaganja modula): kratko sporočilo z izpitom in »naloga«; natančno prepozna modul.
 // Med odgovorom inštruktorja (state.sending) bi send() novo vprašanje tiho zavrgel in ostal bi prazen pogovor
 // (pregled #917): najprej počaka, da se odgovor izpiše (največ 3 min), nato odpre nov pogovor. Vrne "chat" (klepet je
@@ -1105,7 +1235,7 @@ async function newTutorChat() {
   await loadConversations();
   const kam = currentView === zaslon || currentView === "chat" ? "chat" : "ozadje";
   if (kam === "chat") showView("chat");
-  await openConversation(conv.id);
+  if ((await openConversation(conv.id)) === false) return null; // AUDIT-236: medtem drug pogovor, pola ne pošlje
   return kam;
 }
 // Dejanje pole, ki ga zadrži čakanje na prejšnji odgovor (newTutorChat): kratko obvestilo namesto tihega neuspeha.
@@ -1165,9 +1295,7 @@ document.addEventListener("click", async (e) => {
   }
   const pr = e.target.closest("[data-er-practice]");
   if (pr) {
-    setBack("exams");
-    const pretest = await openTopic(pr.dataset.erPractice);
-    if (!pretest && $("#t-practice")) nextPractice();
+    await practiceTopic(pr.dataset.erPractice);
   }
 });
 
@@ -1187,6 +1315,7 @@ document.addEventListener("change", (e) => {
 function contestStep(r, ctx) {
   if (r.error) return toast(r.error);
   if (r.contest) return showContestResult(r.contest, r.timeUp);
+  if (contestEnding === ctx.sessionId) return; // konec že teče (finishContest): izid pride z njim
   const n = r.next;
   if (n && !n.finished) {
     toast(r.skipped ? t("comp.skipped") : t("comp.saved"), r.skipped ? "skip-forward" : "check");
@@ -1195,11 +1324,17 @@ function contestStep(r, ctx) {
   }
 }
 
+// Natipkan, še neoddan odgovor trenutne naloge gre z istim klicem: strežnik ga zapiše pred koncem in tekmovanje konča
+// tudi, če odgovor zavrne (server/napredek/progress.js finishContestWithAnswer, AUDIT-136).
 async function finishContest(sessionId, timeUp = false) {
+  const typed = contestTyped?.sessionId === sessionId ? contestTyped.typed() : null;
+  contestEnding = sessionId;
   try {
-    const r = await api(`/api/students/${state.student.id}/contest/finish`, { method: "POST", body: { sessionId } });
+    const r = await api(`/api/students/${state.student.id}/contest/finish`, { method: "POST", body: { sessionId, ...typed } });
+    if (typed) odgovorShrani(typed.taskId, "");
     showContestResult(r.contest, timeUp);
   } catch (err) {
+    contestEnding = null;
     toast(err.message);
   }
 }
@@ -1283,6 +1418,7 @@ function glavaMedTestom(skrij) {
 function showContestResult(c, timeUp = false) {
   stopContestTimer();
   closePad();
+  contestTyped = null;
   const yours = (it) => {
     if (it.yourAnswer == null) return t("comp.noAnswer");
     if (it.task?.answerType === "choice") return it.task.options?.[Number(it.yourAnswer)] ?? it.yourAnswer;
@@ -1294,7 +1430,7 @@ function showContestResult(c, timeUp = false) {
       ${timeUp ? `<p class="muted">${t("comp.timeUp")}</p>` : ""}
       <h2 class="score-line">${t("comp.score", { points: `<span class="count-up" data-to="${Number(c.points) || 0}">0</span>`, max: c.maxPoints })}</h2>
       <div class="score-bar" aria-hidden="true"><div style="--pct:${Math.max(0, Math.min(100, pct))}%"></div></div>
-      <p>${t("comp.summary", { correct: c.correct, total: c.total, minutes: c.minutes })}${c.xp ? ` · +${c.xp.gained} XP` : ""}</p>
+      <p>${t("comp.summary", { correct: c.correct, total: c.total, minutes: c.minutes })}${c.xp ? `${LOCILO}+${c.xp.gained} XP` : ""}</p>
       ${c.scaled ? `<p>${t("exam.scaled", { value: c.scaled.value, min: c.scaled.min, max: c.scaled.max })}</p>` : ""}
       ${c.grade ? `<p>${t("exam.grade", { grade: escapeHtml(c.grade) })}</p>` : ""}
       ${c.wrong && c.items.some((x) => x.earned < 0) ? `<p class="muted">${t("exam.wrongPenalty", { n: c.wrong })}</p>` : ""}
@@ -1343,4 +1479,4 @@ function countUp(el, ms = 900) {
 }
 
 
-export { closePad, padIsSheet, stopContestTimer, openTopic, loadExams, loadCompetition, startSession, nextPractice, taskMdForChat, openOurs, paperTask, learnWithTutor };
+export { restoreSim, closePad, padIsSheet, stopContestTimer, openTopic, loadExams, loadCompetition, startSession, nextPractice, taskMdForChat, openOurs, paperTask, learnWithTutor };

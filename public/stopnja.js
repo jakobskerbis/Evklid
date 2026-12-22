@@ -1,6 +1,6 @@
 // Stopnja profila: OŠ, SŠ ali faks (j 2026-11-01, načrt »Delitev na OŠ, SŠ in faks«).
 // Edino mesto, ki bere educational_track: vsa preverjanja »ali je faks / SŠ / OŠ« gredo prek te
-// datoteke (strežnik, spletna aplikacija in mobilna aplikacija). test/stopnja.test.js prepove nova
+// datoteke (strežnik, spletna aplikacija in mobilna aplikacija). test/napredek/stopnja.test.js prepove nova
 // neposredna primerjanja educational_track drugje.
 //
 // Vrednosti: "OS" (osnovna šola), "SS" (srednja šola), "FAKS" (fakulteta). Vrstni red je od nižje k višji.

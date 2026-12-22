@@ -1,11 +1,11 @@
 // Kartica ob porabljenih brezplačnih vprašanjih za inštruktorja (j 2026-11-15, korak 5 načrta pilota):
-// razlog in kdaj se vprašanja vrnejo (besedilo strežnika, server/usage.js BLOCK_TEXT), kaj prinese naročnina
+// razlog in kdaj se vprašanja vrnejo (besedilo strežnika, server/poraba/usage.js BLOCK_TEXT), kaj prinese naročnina
 // in en gumb: mladoletni (imetnik računa ali profil pod 18 na računu staršev) pošlje povezavo staršu,
 // polnoleten imetnik odpre zavihek Račun.
 //
 // Pravila ponudb (server/placila/ponudbe.js: ne med poukom, učitelj jih lahko izklopi, pod 15 brez cene in brez
 // gumba za plačilo, ne učencu iz šole) uveljavi strežnik: namig »block.hintParent« / »block.hintAdult« doda samo,
-// ko sme ponudba imeti ceno (server/accounts/index.js upsell → moreHintCode). Brez takega namiga kartica ne
+// ko sme ponudba imeti ceno (server/accounts/meje-racuna.js upsell → moreHintCode). Brez takega namiga kartica ne
 // pokaže ničesar o naročnini. Samo naročnina, brez paketa pred testom (j). Brez odštevanja, nujnosti in značk.
 import { t, locale } from "./i18n-osnova.js";
 import { icon } from "./icons.js";
@@ -20,13 +20,14 @@ const money = (minor, currency) => {
   return major.toLocaleString(locale(), { style: "currency", currency, minimumFractionDigits: digits, maximumFractionDigits: digits });
 };
 
-// Kode porabljenega brezplačnega dela (server/usage.js BLOCK_TEXT; server/accounts/index.js freeBlock, aiBlockFor).
+// Kode porabljenega brezplačnega dela (server/poraba/usage.js BLOCK_TEXT; server/accounts/meje-racuna.js freeBlock, aiBlockFor).
 export const FREE_LIMIT_CODES = new Set(["block.freeDaily", "block.freeMonth", "block.freePool", "block.trialOut"]);
 const OFFER_HINTS = new Set(["block.hintParent", "block.hintAdult"]);
 
 // Valuta naročnine na računu iz ključa paketa (server/accounts/plans.js: regijski paketi končajo z _inr, _ngn …,
 // evrski brez pripone). Neznana oblika ključa → null. Strežnik povezavo za plačilo naredi v valuti obstoječe
-// (tudi pretekle) naročnine (currencyOf), cenik /api/account/prices pa brez računa, zato se lahko razlikujeta.
+// (tudi pretekle) naročnine (currencyOf); /api/account/prices za prijavljen račun od #759 enako, preverba ostane za
+// odgovor brez računa ali star strežnik.
 export const planCurrency = (key) => {
   const k = String(key ?? "");
   const m = /_([a-z]{3})$/.exec(k);
@@ -49,7 +50,7 @@ export function limitVariant({ body, status = null, prices = null, level = "OS",
   const plans = prices?.plans || [];
   const payOn = !!status?.enabled && !!status.logged_in && !!status.parent && !status.parent.guest && !!status.billing && plans.length > 0;
   // Cena enega profila velja samo za račun z enim profilom: paket za 1 profil ima stopnjo prvega profila
-  // (server/accounts/index.js planForAccount), pri več profilih pa izbira med paketi ostane v zavihku Račun.
+  // (server/accounts/poti-racun.js planForAccount), pri več profilih pa izbira med paketi ostane v zavihku Račun.
   const single = (status?.children ?? 0) <= 1;
   // Naročnina (tudi pretekla) v drugi valuti kot cenik: cene ne pokažemo, ker plačilo ne bi bilo v tej valuti.
   const subPlan = status?.parent?.subscription?.plan;
@@ -66,7 +67,10 @@ export function limitVariant({ body, status = null, prices = null, level = "OS",
     if (!parentPays) action = "account";
     else if (single) action = "link";
   }
-  return { kind: "offer", price, action, payOn };
+  // Plačljiva dnevna meja na stopnji profila (#759): »Do 60 vprašanj na dan namesto 10«.
+  const paidN = Number(prices?.paid_daily_questions?.[level]) || 0;
+  const freeN = Number(prices?.free_daily_questions) || 0;
+  return { kind: "offer", price, action, payOn, ...(paidN > freeN && freeN > 0 ? { daily: { n: paidN, free: freeN } } : {}) };
 }
 
 // Besedilo razloga v jeziku vmesnika (kot public/app.js serverError, brez namiga).
@@ -82,8 +86,9 @@ const hintText = (body) => {
 export function limitCardHtml(v, body) {
   // Brez delujočih plačil seznama ni (j 2026-11-16): nakup ni mogoč, zato ostaneta sporočilo in »Vadi naprej«.
   const facts = v.kind === "offer" && v.payOn
-    ? [t("meja.more"), t("meja.deep"), t("meja.lessons")]
+    ? [v.daily ? t("meja.moreN", v.daily) : t("meja.more"), t("meja.deep"), t("meja.lessons")]
     : [];
+
   // Cena je posebna vrstica pod seznamom, ne alineja s kljukico (»Z naročnino dobiš: 9,99 € na mesec« bi bilo narobe).
   const price = v.kind === "offer" && v.price ? `<p class="meja-price">${esc(t("meja.price", { price: v.price }))}</p>` : "";
   // Namig strežnika (»ustvari račun«, »naj starš izbere naročnino«) ostane, ko ni gumba, ki ga nadomesti,

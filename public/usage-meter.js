@@ -82,7 +82,7 @@ function limitBar(pct) {
   return `<span class="um-bar ${cls}" title="${t("meter.limitPct", { pct })}" role="img" aria-label="${t("meter.limitPct", { pct })}"><i style="width:${Math.max(v, pct > 0 ? 3 : 0)}%"></i></span>`;
 }
 
-// Predlog meje in cene (besedila pripravi strežnik, server/advice.js).
+// Predlog meje in cene (besedila pripravi strežnik, server/poraba/advice.js).
 function adviceHtml(a) {
   if (!a) return "";
   const e = a.economy;
@@ -98,7 +98,7 @@ function adviceHtml(a) {
   </section>`;
 }
 
-// Mesečni proračun API (server/proracun.js): poraba, raven modelov, znesek in dodani kredit.
+// Mesečni proračun API (server/poraba/proracun.js): poraba, raven modelov, znesek in dodani kredit.
 const LEVEL_KEY = { "-1": "meter.levelStop", 0: "meter.levelSave", 1: "meter.levelNormal", 2: "meter.levelMore", 3: "meter.levelMax" };
 const usd = (x) => (x || 0).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function budgetHtml(b) {
@@ -187,7 +187,7 @@ function renderPop() {
     <details class="um-speed"${speedOpen ? " open" : ""}><summary>${t("meter.speed")}</summary><div class="um-speed-body" aria-live="polite">${speedHtml}</div></details>
     <button type="button" class="text-btn" data-act="more">${t("meter.more")} ${icon("chevron-right")}</button>`;
   pop.querySelector(".um-close").addEventListener("click", () => (pop.hidden = true));
-  // Časi odgovorov inštruktorja (server/casi-odgovora.js): naložijo se šele ob odprtju razdelka.
+  // Časi odgovorov inštruktorja (server/instruktor/casi-odgovora.js): naložijo se šele ob odprtju razdelka.
   const speed = pop.querySelector(".um-speed");
   // Odprt razdelek in njegova vsebina ostaneta ob osvežitvi števca (vsako minuto).
   speed.addEventListener("toggle", () => {
@@ -197,7 +197,9 @@ function renderPop() {
   pop.querySelector('[data-act="more"]').addEventListener("click", () => {
     pop.hidden = true;
     D.showView("settings");
-    setTimeout(() => $("#usage")?.closest(".card")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    const usage = $("#usage")?.closest(".card");
+    for (let d = usage?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true; // skupina v Nastavitvah
+    setTimeout(() => usage?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   });
   pop.querySelectorAll(".um-budget-form").forEach((f) =>
     f.addEventListener("submit", async (e) => {

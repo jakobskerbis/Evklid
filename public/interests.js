@@ -1,5 +1,5 @@
 // Kotiček zanimanj: področja, ki jih učenec izbere v vprašalniku, in viri novic zanje.
-// Isti seznam uporabljajo strežnik (server/corner.js: viri, filtri), register nastavitev
+// Isti seznam uporabljajo strežnik (server/orodja/corner.js: viri, filtri), register nastavitev
 // (inštruktor jih spremeni iz klepeta) in vmesnik (public/corner.js). Imena v vmesniku so
 // prevodi `int.<id>` v public/i18n; `name` in `en` sta za inštruktorja in iskanje po imenu.
 //

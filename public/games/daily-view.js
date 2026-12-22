@@ -1,6 +1,6 @@
 // Dnevna uganka v razdelku Igre: kartica na vrhu portala in pogled uganke (začetek, reševanje, rezultat
 // z rešitvijo korak za korakom in današnjo lestvico). Uganka in preverjanje: daily.js, strežnik:
-// server/daily-puzzle.js. Odgovor učenec vtipka s številčnico iger (keyBtn iz produce.js) ali s tipkovnico.
+// server/igre/daily-puzzle.js. Odgovor učenec vtipka s številčnico iger (keyBtn iz produce.js) ali s tipkovnico.
 import { icon } from "../icons.js";
 import { dateText } from "../datum.js";
 import { avatarSvg, DEFAULT_AVATAR } from "../avatar.js";

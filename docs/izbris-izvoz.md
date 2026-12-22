@@ -1,6 +1,6 @@
 # Izbris računa in izvoz podatkov: kaj je preverjeno (pilot, 15. 11. 2026)
 
-Test `test/izbris-vse.test.js` ne zaupa seznamu tabel. Vzame **vse** tabele v bazi (108 ob pisanju) in v vsako, ki ima
+Test `test/accounts/izbris-vse.test.js` ne zaupa seznamu tabel. Vzame **vse** tabele v bazi (108 ob pisanju) in v vsako, ki ima
 stolpec računa ali profila (ali kaže na tabelo z njim, npr. povzetek pogovora), vpiše vrstico tega računa, v `kv` pa
 ključe računa in profilov (meja AI, plačila, pilot, števec varnostnih pregledov). Pravi podatki pridejo prek API (registracija, dva profila,
 pogovor s sporočili, urnik), ostalo neposredno v bazo. Nato račun ali profil izbriše prek API in pregleda vse tabele
@@ -32,7 +32,7 @@ Ostane in še kaže na id: `ai_holds` (rezervacija klica v teku; pobriše jo kon
 `guest_invites.created_by` (povabilo ustvari skrbnik aplikacije).
 
 Ista pot (`server/accounts/izbris.js` `eraseAccount`/`eraseProfiles`) velja še za (#747, pregled 2):
-- **samodejni izbris nepotrjenega računa** (`server/zasebnost.js` `deleteStaleUnverified`): brez profilov 30 dni po
+- **samodejni izbris nepotrjenega računa** (`server/varnost/zasebnost.js` `deleteStaleUnverified`): brez profilov 30 dni po
   registraciji brez veljavne seje (kot prej); s profili 30 dni brez dejavnosti (vprašanja, dogodki učenja, točke,
   odprtje profila na napravi), seja tu ne šteje;
 - **prevzem nepotrjenega računa** (»Računa nisem ustvaril jaz«, novo geslo prek e-pošte, prijava z Apple): izbrišejo se
@@ -42,10 +42,10 @@ V vseh primerih poraba ostane šteta za omrežje (`guest_spent`).
 ## Neaktivni računi (j 18. 11. 2026; privzeto izklopljeno)
 
 Vklop: `EVKLID_NEAKTIVNI=1` v Render → Environment (v `render.yaml` zakomentirano; j vklopi po posvetu s pravnikom).
-Koda: `server/accounts/neaktivni.js`, test `test/neaktivni.test.js`. Teče enkrat na dan po 10.00 (Ljubljana).
+Koda: `server/accounts/neaktivni.js`, test `test/accounts/neaktivni.test.js`. Teče enkrat na dan po 10.00 (Ljubljana).
 
 - **Dejavnost:** prijava (nova seja), vsak klic API s sejo (`parents.last_active_at`, enkrat na dan; tudi v izvozu),
-  vprašanja, dogodki učenja, točke, rezultati vaj in iger (`skill_results`) in odprtje profila na napravi (tudi
+  vprašanja, dogodki učenja, točke, rezultati vaj, iger in orodij (`skill_results`) in odprtje profila na napravi (tudi
   otrokova uporaba na računu starša).
 - **12 mesecev brez dejavnosti:** eno kratko servisno e-sporočilo v slovenščini na e-naslov imetnika računa (»Evklid:
   ali še uporabljate svoj račun?«, povezava za prijavo in za izbris v zavihku Račun, datum izbrisa, noga z
@@ -83,6 +83,12 @@ Test preveri, da poraba kredita, garancija in strani zapiskov ostanejo računu i
 
 ## Izvoz (`POST /api/account/export`)
 
+Zvezek (`zvezki`, `zvezek_strani`, server/zvezek.js): obe tabeli imata `student_id … ON DELETE CASCADE`, zato ju izbris
+profila in računa pobriše; izvoz ju zajame samodejno (`exportOtherTables`), šifrirano odšifrira (poteze strani kot JSON).
+Koš (funkcija 4): izbrisan zvezek ali stran in njen prepis ostane 30 dni (`izbrisan`), čiščenje ob zagonu in vsakih
+6 ur ga nato izbriše za vedno (najdlje 30 dni in 6 ur); v izvozu je zraven s časom `izbrisan`.
+Test: `test/zvezek-streznik.test.js` in splošni `test/accounts/izbris-vse.test.js`.
+
 Za vsako tabelo z vrsticami računa ali profila je vsaj ena njena vrednost v izvozu; e-naslov, imena profilov, besedilo
 pogovora in urnik so v njem. Namenoma ni v izvozu (varnost): seje, gesla profilov, odklepi naprav, povezave za plačilo,
 kode za prevzem in potrditve skrbnika. Gesla in žetoni niso v izvozu (test to preveri). Tudi zgoščena koda vabila v
@@ -103,7 +109,7 @@ Izbrisani podatki ostanejo v kopijah, dokler kopije ne potečejo:
   dnevno čiščenje po rokih hrambe (tudi z `EVKLID_BACKUPS=0`);
 - **baza pred obnovo** (`<baza>.pred-obnovo-*`, za razveljavitev obnove): 14 dni (+ 7 dni posnetka diska).
 
-**Seznam izbrisov** (`<mapa baze>/<ime>-izbrisi.json`, `server/kopije.js`, `server/accounts/izbris.js`): vsak izbris
+**Seznam izbrisov** (`<mapa baze>/<ime>-izbrisi.json`, `server/varnost/kopije.js`, `server/accounts/izbris.js`): vsak izbris
 računa ali profila (tudi samodejni) zapiše id in čas nastanka vrstice (`created_at`) ter čas izbrisa, brez e-naslova,
 imena ali vsebine. Datoteka je zunaj baze, zato je obnova baze ne vrne nazaj. Ob vsakem zagonu, preden strežnik sprejme
 zahteve, se izbrisi ponovijo za vrstice, ki so spet v bazi (vse poti obnove: `obnovi-kopijo.js`, `--razveljavi`, kopija
@@ -117,17 +123,17 @@ se ne zapišejo: po obnovi jih isto dnevno čiščenje izbriše znova.
 
 Popravljeno 16. 11. 2026 (j je izbral »vse v bazi«; test vsake je v oklepaju):
 
-1. Ročne varnostne kopije so imele samo omejitev števila: zdaj se pobrišejo po 22 dneh (`server/kopije.js`
+1. Ročne varnostne kopije so imele samo omejitev števila: zdaj se pobrišejo po 22 dneh (`server/varnost/kopije.js`
    `MANUAL_MAX_DAYS`, `pocistiStare`), tudi z `EVKLID_BACKUPS=0`; tudi baza pred obnovo se zdaj briše v dnevnem
-   čiščenju, ne samo ob zagonu (`test/kopije.test.js`).
+   čiščenju, ne samo ob zagonu (`test/varnost/kopije.test.js`).
 2. Knjiga porabe AI šole (`ai_school_use`) je obdržala id izbrisanega profila: sprožilec ob izbrisu profila ga nastavi
-   na `NULL`, ob zagonu enkrat še za prej izbrisane (`server/db.js`; `test/izbris-vse.test.js`).
+   na `NULL`, ob zagonu enkrat še za prej izbrisane (`server/db.js`; `test/accounts/izbris-vse.test.js`).
 3. Ena pokvarjena vrstica je skrila ves razdelek `pilot` v izvozu: vsak del je zdaj posebej, pokvarjen seznam težav
-   gre v izvoz kot besedilo (`test/pilot-naloge.test.js`).
-4. Predpomnjeni odgovori (`answer_cache`) se po 30 dneh izbrišejo v dnevnem čiščenju (`server/zasebnost.js`
-   `RETENTION.answerCacheDays`; `test/varnost.test.js`).
+   gre v izvoz kot besedilo (`test/pilot/pilot-naloge.test.js`).
+4. Predpomnjeni odgovori (`answer_cache`) se po 30 dneh izbrišejo v dnevnem čiščenju (`server/varnost/zasebnost.js`
+   `RETENTION.answerCacheDays`; `test/varnost/varnost.test.js`).
 5. Dnevni števec varnostnih pregledov (`kv` `varnost_<dan>_<profil>`) se izbriše s profilom (`server/db.js`;
-   `test/izbris-vse.test.js`).
+   `test/accounts/izbris-vse.test.js`).
 
 Odprto:
 
@@ -142,9 +148,9 @@ Zunaj baze (pregled 3; test jih ne vidi):
    ne piše več; če je na disku nastal prej, ostane nešifriran. Na Renderju preveri, ali datoteki obstajata, in ju
    pobriši. Tudi samodejni čiščenji (gost po 30 dneh, nepotrjen račun) kopije mnenj ne prepišeta.
 8. ~~Obnova iz kopije vrne izbrisane račune.~~ Zaprto 20. 11. 2026: seznam izbrisov zunaj baze (zgoraj »Varnostne
-   kopije«), ob zagonu se izbrisi ponovijo (`test/obnova-izbris.test.js`).
+   kopije«), ob zagonu se izbrisi ponovijo (`test/varnost/obnova-izbris.test.js`).
 9. ~~Stranka v Stripu ostane.~~ Zaprto 20. 11. 2026: po izbrisu računa se izbriše tudi stranka v Stripu, razen ob
-   odprtem odstopu od pogodbe ali zahtevku garancije brez odločitve (zgoraj »Izbris računa«; `test/stripe-poti.test.js`).
+   odprtem odstopu od pogodbe ali zahtevku garancije brez odločitve (zgoraj »Izbris računa«; `test/placila/stripe-poti.test.js`).
 10. **R2:** kopije, starejše od 30 dni, se brišejo samo ob uspešnem nalaganju; če nalaganje odpove, ostanejo. Kopija,
     prenesena iz R2 (`--oblak-prenesi`), je ročna kopija in spada pod točko 1 (ker ima datum izvirne kopije, se lahko
     pobriše že naslednji dan; pred obnovo jo po potrebi prenesi znova). Rok 30 dni nima rezerve: kopija se pobriše ob

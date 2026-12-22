@@ -50,7 +50,7 @@ class LocalTutor {
     if (opts.mockDelay !== undefined) process.env.EVKLID_MOCK_DELAY_MS = String(opts.mockDelay);
     const { openDb } = await import("../server/db.js");
     const { createApp } = await import("../server/app.js");
-    const claude = await import("../server/claude.js");
+    const claude = await import("../server/instruktor/claude.js");
     const t = new LocalTutor();
     t.raw = new Map(); // pogovor → zadnji surovi odgovor modela (z META vrstico)
     t.mock = claude.isMockMode() && !opts.streamFn && opts.engine !== "cli";
@@ -59,7 +59,7 @@ class LocalTutor {
     // Prek naročnine tudi preverjanje odgovorov in kartic (sicer bi klicalo API s ključem).
     const extra = {};
     if (opts.engine === "cli" && !opts.streamFn) {
-      const { verifyAnswer } = await import("../server/verify.js");
+      const { verifyAnswer } = await import("../server/instruktor/verify.js");
       const create = cliCreateFn();
       extra.reviewCreateFn = create;
       extra.verifyFn = (a) => verifyAnswer({ ...a, createFn: create });

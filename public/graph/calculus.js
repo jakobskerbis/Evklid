@@ -1178,7 +1178,7 @@ function limitCmd(ast, v, cmd, env, S, wrapT) {
   if (Number.isNaN(r.v)) return err("casLimit");
   if (!verifyLimit(r.v, f, L)) return err("casUnverified");
   const vt = valueTex(r.v, r.q);
-  return { ...base, resTex: vt.tex, ...(vt.approx ? { approx: true } : {}) };
+  return { ...base, resTex: vt.tex, value: r.v, ...(vt.approx ? { approx: true } : {}) }; // value: »Pokaži na grafu« (v-graf.js)
 }
 
 function taylorCmd(ast, v, cmd, env, S, name, innerTex) {
@@ -1243,7 +1243,7 @@ function taylorCmd(ast, v, cmd, env, S, name, innerTex) {
   let resTex = terms.length ? terms.map((t, i) => (t.dec ? decTerm(t, i === 0) : termTex(t, i === 0))).join("") : "0";
   const nT = (cmd.args[2]?.trim() ? `;\\ ${n}` : "");
   const aT = cmd.args[1]?.trim() || nT ? `;\\ ${pt.tex}` : "";
-  return { kind: "cas", op: "taylor", tex: `${name}\\left(${innerTex};\\ ${KIT.varTex(v)}${aT}${nT}\\right)`, resTex, inner: cmd.inner, ...(approx ? { approx: true } : {}) };
+  return { kind: "cas", op: "taylor", tex: `${name}\\left(${innerTex};\\ ${KIT.varTex(v)}${aT}${nT}\\right)`, resTex, inner: cmd.inner, ...(approx ? { approx: true } : {}), ...(poly && a === 0 ? { same: true } : {}) };
 }
 function decTerm(t, first) {
   const neg = t.c.sign < 0;

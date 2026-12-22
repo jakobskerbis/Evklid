@@ -1,0 +1,87 @@
+---
+razdelek: Začetek
+opis: Začetna stran wikija za razvoj Evklida
+aliases: [Domov, Začetek, Wiki]
+tags: [wiki/zacetek]
+---
+# Evklid: wiki za razvoj
+
+Ta wiki na enem mestu pove, **kako je Evklid zgrajen, po katerih pravilih ga razvijamo, kaj je že odločeno in kje
+najdeš trenutno stanje**. Namenjen je j in vsaki niti Claude, ki začne delati na Evklidu.
+
+> [!tip] Kje začeti
+> - Kaj od tvojih navodil velja zdaj: **[Tvoja veljavna navodila](Navodila.md)**
+> - Kako sta Evklid in njegova koda sestavljena: **[Zgradba](Zgradba.md)** in **[Zemljevid](Zemljevid.canvas)**
+> - Kako gre ideja do evklid.app: **[Pot spremembe](Pot-spremembe.md)**
+> - Neznana beseda: **[Slovar](Slovar.md)**
+
+## Začetek
+
+| Stran | Kaj izveš |
+|---|---|
+| [Tvoja veljavna navodila](Navodila.md) | kaj od tega, kar je j naročil, velja **zdaj** (zamenjano posebej) |
+| [Slovar](Slovar.md) | izrazi: nit, kartica, PR, CI, AUDIT, P1, jedro, SymPy, Lean … |
+| [Wiki v Obsidianu](Obsidian.md) | kako wiki odpreš na računalniku, telefonu in iPadu |
+
+## Kako delamo
+
+| Stran | Kaj izveš |
+|---|---|
+| [Pot spremembe](Pot-spremembe.md) | od ideje do evklid.app: veja, PR, testi, pregledi, kartica, objava |
+| [Pravila razvoja](Pravila.md) | stalna pravila za kodo, preglede in lastništvo področij |
+| [Procesi](Procesi.md) | načrtovanje in izpeljava večjih stvari, knjižnica procesov, samodejna pomoč |
+| [Preizkusi](Preizkusi.md) | testno območje: s Claudom preizkusiš več pristopov, preden kaj pride v Evklid |
+| [Recepti](Recepti.md) | ukazi za pogosta opravila (zagon, testi, lekcije, premik datotek) |
+
+## Evklid
+
+| Stran | Kaj izveš |
+|---|---|
+| [Zgradba](Zgradba.md) | iz katerih delov je Evklid in kje v kodi je kaj |
+| [Zemljevid](Zemljevid.canvas) | platno z vsemi deli Evklida in povezavami nanje |
+| [Stanje](Stanje.md) | kje je **živo** stanje dela (wiki ga ne prepisuje, ker bi zastarelo) |
+
+## Zgodovina
+
+| Stran | Kaj izveš |
+|---|---|
+| [Odločitve](Odlocitve.md) | kronika večjih odločitev j z datumi |
+| [Zgodovina](Zgodovina.md) | kako je Evklid nastajal: številke in mejniki od prvega PR |
+
+## Samodejni seznami
+
+Te strani sestavi skript `node scripts/wiki.mjs` iz repozitorija, zato ne zastarijo, dokler jih kdo občasno
+znova ustvari.
+
+- [Vsi dokumenti](samodejno/dokumenti.md): vsak dokument v `docs/` z naslovom in prvim stavkom.
+- [Nastavitve in stikala](samodejno/stikala.md): vsa imena `EVKLID_…` in kje v kodi so.
+- [Testi po področjih](samodejno/testi.md): koliko testov ima vsako področje in koliko časa tečejo.
+- [Lekcije po poteh](samodejno/lekcije.md): koliko lekcij ima vsak predmet in razred.
+
+## Tvoj prostor
+
+- **[Moji zapiski](zapiski/README.md)**: mapa za tvoje zapiske. Nova stran v Obsidianu gre sem in ob posodobitvi
+  ostane.
+- **Predloge:** [Ideja](predloge/Ideja.md), [Preizkus](predloge/Preizkus.md), [Načrt](predloge/Nacrt.md),
+  [Odločitev](predloge/Odlocitev.md), [Napaka](predloge/Napaka.md). V Obsidianu: ukaz »Templates: Insert template«.
+
+## Najpomembnejši dokumenti
+
+Wiki povzema, podrobnosti so v dokumentih v mapi `docs/`:
+
+- [Koordinacija](../koordinacija.md): niti, lastništvo datotek in pravila sodelovanja.
+- [Pregled](../pregled.md): trije pregledi vsake spremembe.
+- [Token rules](../token-rules.md): kakovost pred porabo, kako delajo agenti.
+- [Preverjanje](../preverjanje.md): kaj pomeni »preverjeno« in skupni statusi matematike.
+- [Posodobitve](../posodobitve.md): kako se Evklid posodablja na računalniku in na Renderju.
+- [Oblikovanje](../oblikovanje.md) in [Načrt UX/UI](../NACRT-UX-UI.md): videz in uporabniška izkušnja.
+- [Zemljevid kode](../zemljevid-kode.md): vsaka datoteka kode z opisom.
+- Zunaj mape `docs/`: [CLAUDE.md](https://github.com/jakobskerbis/Evklid/blob/main/CLAUDE.md) (pravila za Claude) in
+  [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (B1–B42).
+
+## Kako je wiki urejen
+
+- Vsaka stran ima na vrhu **pot** (Domov › razdelek), kratek povzetek in na dnu **Glej tudi**.
+- Povezave so navadne povezave Markdown z relativno potjo, zato delujejo v Obsidianu, na GitHubu in na spletni
+  strani za iPad.
+- Wiki je mapa `docs/` v javnem repozitoriju: tu ni nič zasebnega.

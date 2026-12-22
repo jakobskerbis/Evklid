@@ -1,7 +1,7 @@
 // Izpitne naloge iz matematike (angleško in hindijsko): teme, ki jih zahtevajo SAT, gaokao, JEE in
 // CBSE, slovenski generatorji pa jih nimajo (kvadratne enačbe, trigonometrija, zaporedja,
 // logaritmi, odvodi, integrali, kompleksna števila, vektorji, matrike …).
-// Teme so v banki "MAT-EXB" (server/exam-data.js); izpitne poti jih uporabijo kot osnovo.
+// Teme so v banki "MAT-EXB" (server/izpiti/exam-data.js); izpitne poti jih uporabijo kot osnovo.
 // Vsak generator ima langs: ["en", "hi"] in gen(level, r, _topic, lang); besedila z L = bi(lang),
 // števila in naključne izbire so v obeh jezikih enake.
 import { en, sg, co, sco, par, frac, fracTex, reduce, num, fraction, task, nCr, fact, poly, factor, numM, fractionM, dq, bi, roundToL } from "./exam-util.js";
@@ -308,7 +308,7 @@ export const EXAM_MAT = [
         answer: fraction(sn, sd),
         inputHint: eg(L, "27/2"),
         hint: L("For $|q| < 1$: $S = \\dfrac{a_1}{1 - q}$.", "$|q| < 1$ के लिए: $S = \\dfrac{a_1}{1 - q}$।"),
-        formula: "S_\\infty = \\dfrac{a_1}{1 - q}",
+        formula: "S_\\infty = \\dfrac{a_1}{1 - q},\\ |q| < 1",
         solution: L(sol, `अनंत पदों तक योग: ${sol}`),
       });
     },

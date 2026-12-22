@@ -15,6 +15,8 @@ Teh časov ni nihče izbral poljubno. Kdor pozna višino, pozna tudi obhodni ča
 
 Med Marsom in Jupitrom je **asteroidni pas** z ogromno skalnatimi telesi. Za Neptunom so **pritlikavi planeti**, kot je Pluton, in ledena telesa, iz katerih prihajajo **kometi**. Okoli večine planetov krožijo **lune** (naravni sateliti).
 
+Po Osončju letijo tudi drobna kamnita ali kovinska telesa, od zrnca prahu do nekaj metrov velika. Imenujemo jih **meteoroidi**; mnogi so drobci asteroidov ali prah, ki ga za sabo pusti komet. Ko meteoroid z veliko hitrostjo prileti v ozračje, zrak pred njim se močno stisne in segreje. Telo zažari in večinoma izpari. Svetlo sled na nebu imenujemo **meteor** ali zvezdni utrinek. Kos, ki pot skozi ozračje preživi in pade na tla, je **meteorit**. Na kratko: meteoroid je telo v vesolju, meteor svetloba v ozračju, meteorit kamen na tleh.
+
 Razdalje v Osončju merimo v **astronomskih enotah**. Ena astronomska enota je povprečna razdalja med Zemljo in Soncem: $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
 
 **2. Kroženje, ki ga že poznaš.** Kamen na vrvici kroži, ker ga vrvica vleče proti središču. Sila proti središču je **centripetalna sila** $F_\mathrm{c} = \dfrac{m v^2}{r}$. Hitrost kamna je stalna, tir je krožnica, obhodni čas pa izbereš sam: hitreje ko vrtiš, krajši je.
@@ -172,6 +174,7 @@ $r_\mathrm{GPS} \approx 26\,600\,\mathrm{km}$ in $h_\mathrm{GPS} \approx 26\,600
 ## Povzetek
 
 - Osončje: Sonce ($99{,}86\,\%$ mase), osem planetov (štirje kamniti, štirje velikani), pritlikavi planeti, lune, asteroidi in kometi; $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+- **Meteoroid** je drobno telo v vesolju, **meteor** njegova svetla sled v ozračju, **meteorit** kos, ki pade na tla.
 - 1. Keplerjev zakon: planeti krožijo po elipsah, Sonce je v enem gorišču.
 - 2. Keplerjev zakon: daljica Sonce–planet v enakih časih opiše enake ploščine; blizu Sonca je planet hitrejši.
 - 3. Keplerjev zakon: $\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{G M}$ je enak za vsa telesa okoli istega osrednjega telesa; za planete v letih in a.e. velja $T^2 = a^3$.
@@ -210,6 +213,16 @@ Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni ča
 ~ Planet se Sonca ne dotakne. Najhitrejši je v prisončju, ki je od Sonca še vedno daleč.
 > Prvi Keplerjev zakon: Sonce je v enem gorišču, drugo gorišče je prazno.
 
+? Avgustovsko noč opazuješ nebo. Svetla sled v sekundi prečka nebo in ugasne. Kako se imenuje ta pojav?
+- meteoroid
+~ Meteoroid je telo, ki leti po vesolju. Sled vidiš šele, ko zažari v ozračju.
++ meteor
+- meteorit
+~ Meteorit je kos, ki pade na tla. Večina utrinkov izpari že visoko v ozračju.
+- komet
+~ Komet je ledeno telo, ki ga z repom vidiš več tednov, ne le sekundo.
+> Meteor je svetloba, ki nastane, ko meteoroid v ozračju zažari. Avgusta Zemlja prečka sled prahu kometa, zato je utrinkov veliko.
+
 ? Zemlja se januarja giblje s $30{,}3\,\mathrm{km/s}$, julija z $29{,}3\,\mathrm{km/s}$. Zakaj?
 - Ker je januarja pri nas zima in je Zemlja zato dlje od Sonca.
 ~ Letnih časov ne povzroča razdalja, ampak nagnjena os. Januarja je Zemlja Soncu najbližje.
@@ -245,6 +258,18 @@ Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni ča
 - $22{,}6\,\mathrm{a.e.}$
 ~ To je $\sqrt{8^3}$: zamenjal si vlogi $T$ in $a$.
 > $a^3 = T^2 = 64$, zato $a = \sqrt[3]{64} = 4\,\mathrm{a.e.}$ Asteroid kroži med tiroma Marsa in Jupitra.
+
+? Saturn obkroži Sonce v $29{,}5$ leta. Kolikšna je velika polos njegovega tira v astronomskih enotah? (Na stotinko.)
+= 9,55 a.e. | 0,03
+~ 160 | Eksponenta si zamenjal. Iz $a^3 = T^2$ sledi $a = T^{2/3}$, ne $T^{3/2}$.
+~ 5,43 | Iz obhodnega časa si izračunal kvadratni koren. Velja $a^3 = T^2$, torej $a = \sqrt[3]{T^2}$.
+> $a = \sqrt[3]{T^2} = \sqrt[3]{29{,}5^2} = \sqrt[3]{870} \approx 9{,}55\,\mathrm{a.e.}$
+
+? Mednarodna vesoljska postaja kroži $400\,\mathrm{km}$ nad površjem Zemlje. Kolikšna je njena hitrost? Podatki: $M_\mathrm{Z} = 5{,}97\cdot10^{24}\,\mathrm{kg}$, $R_\mathrm{Z} = 6370\,\mathrm{km}$, $G = 6{,}67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$. Rezultat vpiši v km/s.
+= 7,67 km/s | 0,02
+~ 31,6 | Za $r$ si vzel samo višino. Gravitacijski zakon meri razdaljo od središča Zemlje: $r = R_\mathrm{Z} + h$.
+~ 7,91 | Za $r$ si vzel samo polmer Zemlje. Prišteti moraš še višino $400\,\mathrm{km}$.
+> $r = 6370\,\mathrm{km} + 400\,\mathrm{km} = 6{,}77\cdot10^{6}\,\mathrm{m}$, $v = \sqrt{\dfrac{G M}{r}} = \sqrt{\dfrac{6{,}67\cdot10^{-11} \cdot 5{,}97\cdot10^{24}}{6{,}77\cdot10^{6}}}\,\mathrm{m/s} \approx 7670\,\mathrm{m/s} = 7{,}67\,\mathrm{km/s}$.
 
 :::simboli
 F_\mathrm{g} | gravitacijska sila | F_\mathrm{g} = \frac{G m M}{r^2} | N

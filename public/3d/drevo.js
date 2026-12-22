@@ -1,7 +1,7 @@
 // Drevo »3D svet« (j 13. 11. 2026, osnutek »3D svet kot drevo«): zbirka se odpre na štirih predmetih, tap na vejo
 // pokaže njene podveje, zadnja veja pokaže modele. Ikone vej so izrisi Cycles v slogu aplikacije
 // (public/3d/ikone-drevo/<slog>/<id>.webp, scripts/3d-ikone-drevo/, docs/3d.md »Ikone vej drevesa«).
-// Vsak model iz public/3d/modeli/<področje>/index.js mora biti vsaj v eni veji (test/3d-drevo.test.js); model, ki ga
+// Vsak model iz public/3d/modeli/<področje>/index.js mora biti vsaj v eni veji (test/3d/3d-drevo.test.js); model, ki ga
 // drevo še ne pozna, zbirka pokaže pod »Novo v 3D svetu«, da ni nikoli skrit.
 
 // Barve skupin (ista paleta kot ikone sloga Čist).

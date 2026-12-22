@@ -2,13 +2,13 @@
 avtor: AI
 stanje: osnutek
 ---
-- Delo plina
-  - $A = p\,\Delta V$ pri stalnem tlaku
+- Delo, ki ga plin prejme
+  - $A = -p\,\Delta V$ pri stalnem tlaku
   - litre pretvori v $\mathrm{m^3}$
-  - ploščina pod črto v diagramu $p$–$V$
+  - velikost: ploščina pod črto v diagramu $p$–$V$
 - Prvi zakon
-  - $\Delta W_n = Q - A$
-  - razpenjanje: $A > 0$, stiskanje: $A < 0$
+  - $A + Q = \Delta W_n$ (priloga: $A + Q = \Delta W$)
+  - razpenjanje: $A < 0$, stiskanje: $A > 0$
   - tlačilka se pri stiskanju segreje
 - Toplotni stroj
   - deluje v krogih

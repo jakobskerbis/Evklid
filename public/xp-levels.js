@@ -1,4 +1,4 @@
-// Ravni, dnevni cilj in mejniki XP. Skupno strežniku (server/progress.js, settings.js) in odjemalcu (public/xp-fx.js).
+// Ravni, dnevni cilj in mejniki XP. Skupno strežniku (server/napredek/progress.js, settings.js) in odjemalcu (public/xp-fx.js).
 
 // Raven L se začne pri 50·(L−1)² XP: 2 → 50, 3 → 200, 4 → 450, 5 → 800, 10 → 4050.
 // Prve ravni pridejo hitro (nekaj nalog), poznejše počasneje, a vsaka je še vedno dosegljiva v nekaj dneh.

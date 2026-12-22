@@ -2,6 +2,7 @@
 // matrike, številski sistemi; periodni sistem z molsko maso; zbirka formul predmeta.
 // Vse računa brskalnik (toolscore.js, pse-data.js), brez API.
 import { skicaZa } from "../skice/index.js";
+import { plainTex } from "../formula-data.js";
 import { createUnits } from "./sci.js";
 import { formatNumber } from "./scicore.js";
 import { evalComplex, polyRoots, readMatrix, M, convertBase, logic32, LOGIC_OPS, molarMass, readNumber, solveRatio } from "./toolscore.js";
@@ -9,26 +10,17 @@ import { ELEMENTS, CATEGORIES, MASSES, shells, EXTRA } from "./pse-data.js";
 
 import { esc, texHtml, usesComma, remember } from "./tools-kit.js";
 import { chemTools } from "./tools-chem.js";
-import { formulaToCalc, vRadianih } from "./formula-calc.js";
-import { chemText } from "./molska.js";
+import { formulaToCalc, vRadianih, formulaPlot } from "./formula-calc.js";
+import { chemText, chemTex } from "./molska.js";
 import { probTool } from "./tools-prob.js";
 import { anaTools } from "./tools-ana.js";
 import { testsTool, tvmTool, tableTool } from "./tools-test.js";
 import { statsTool } from "./tools-stats.js";
 import { sheetTool } from "./tools-sheet.js";
 import { trialsTool } from "./tools-trials.js";
+import { TOOL_GROUPS, toolPlace, fold, mdHits } from "./tools-groups.js";
 
-const TOOLS = ["units", "eq", "calc", "stats", "sheet", "tests", "prob", "trials", "vec", "matrix", "plot3", "ode", "err", "complex", "base", "tvm", "table", "rxn", "conc", "solub"];
-// vrstni red čipov po predmetu: najprej orodja, ki jih predmet največ rabi
-const ORDER = {
-  KEM: ["rxn", "conc", "solub", "units", "err", "stats", "eq"],
-  FIZ: ["units", "err", "eq", "vec", "calc", "ode", "stats"],
-  MAT: ["eq", "calc", "table", "stats", "sheet", "tests", "prob", "trials", "vec", "matrix", "plot3", "ode", "complex", "base", "tvm"],
-};
-const toolOrder = (subj) => {
-  const first = ORDER[subj] || ORDER.MAT;
-  return [...first, ...TOOLS.filter((k) => !first.includes(k))];
-};
+const TOOLS = [...new Set(Object.values(TOOL_GROUPS).flatMap((g) => g.flatMap(([, l]) => l)))];
 
 /**
  * Zbirka orodij z izbiro zgoraj.
@@ -39,16 +31,101 @@ export function createTools(root, opts) {
   const comma = () => usesComma(opts.locale?.());
   // v orodjih dovolj 8 veljavnih mest (5,0990195 namesto 5,09901951359)
   const num = (v, mode = "auto") => formatNumber(Number.isFinite(v) ? Number(v.toPrecision(8)) : v, { mode, comma: comma() });
-  const insText = (v) => formatNumber(v, { comma: comma() }).text.replace(" · 10^", "E").replace("−", "-");
-  const subj = () => opts.subject?.() || "MAT";
-  let tool = TOOLS.includes(remember.get("evklid.tool")) ? remember.get("evklid.tool") : toolOrder(subj())[0];
+  // MAT-12: ×10ⁿ kot »(m·10^(n))«, ne »E«: v Znanstvenem je E lahko shranjena spremenljivka (2E-5 = 2·E − 5)
+  const insText = (v) => formatNumber(v, { comma: comma() }).text.replace(/^(.+) · 10\^(\S+)$/, "($1·10^($2))").replace(/−/g, "-");
+  const subj = () => (TOOL_GROUPS[opts.subject?.()] ? opts.subject() : "MAT");
+  // zapomnjeno orodje, če ga ima učenčev predmet; sicer prvo orodje predmeta (izbran je vedno učenčev predmet)
+  const mine = (k) => TOOL_GROUPS[subj()].some(([, l]) => l.includes(k));
+  let tool = mine(remember.get("evklid.tool")) ? remember.get("evklid.tool") : TOOL_GROUPS[subj()][0][1][0];
   const views = {};
+  // izbrani predmet in tema v izbiri (ne nujno učenčev predmet: učenec lahko pogleda orodja drugega predmeta)
+  let place = toolPlace(tool, subj());
+  let query = "";
 
   root.classList.add("tl");
-  root.innerHTML = `<div class="tl-top"><div class="chip-row tl-pick" role="tablist" aria-label="${esc(t("sc.toolsMode"))}">${toolOrder(subj()).map(
-    (k) => `<button type="button" role="tab" data-tool="${k}">${esc(t(`sc.tool.${k}`))}</button>`,
-  ).join("")}</div></div><div class="tl-body"></div>`;
+  root.innerHTML = `<div class="tl-top"><div class="tl-nav"><div class="seg tl-subj" role="tablist" aria-label="${esc(t("set.subject"))}">${Object.keys(TOOL_GROUPS)
+    .map((s) => `<button type="button" role="tab" data-subj="${s}">${esc(t(`subj.${s}`))}</button>`)
+    .join("")}</div><label class="tl-search">${icon("search")}<input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("sc.toolSearch"))}" aria-label="${esc(t("sc.toolSearch"))}"></label></div><div class="chip-row tl-topics" role="tablist" aria-label="${esc(t("sc.toolTopics"))}"></div><div class="chip-row tl-pick" role="tablist" aria-label="${esc(t("sc.toolsMode"))}"></div><p class="muted tl-none" hidden>${esc(t("sc.toolNone"))}</p></div><div class="tl-body"></div>`;
   const body = root.querySelector(".tl-body");
+  const nav = {
+    subj: root.querySelector(".tl-subj"),
+    topics: root.querySelector(".tl-topics"),
+    pick: root.querySelector(".tl-pick"),
+    none: root.querySelector(".tl-none"),
+    q: root.querySelector(".tl-search input"),
+  };
+  const chip = (attr, k, label, on) => `<button type="button" role="tab" ${attr}="${k}" class="${on ? "active" : ""}" aria-selected="${on}">${esc(label)}</button>`;
+  /**
+   * Zadetki iskanja: ime orodja, teme ali predmeta (v jeziku vmesnika), vsako orodje enkrat, s predmetom in temo
+   * zadetka (»kemija enačbe« odpre Enačbe pri kemiji); najprej pri izbranem predmetu, nato po vrsti.
+   */
+  function matches(q) {
+    const words = fold(q).split(/\s+/).filter(Boolean);
+    const subjects = [place.subj, ...Object.keys(TOOL_GROUPS).filter((s) => s !== place.subj)];
+    const out = [];
+    for (const k of TOOLS)
+      for (const s of subjects) {
+        const g = TOOL_GROUPS[s].find(([, l]) => l.includes(k));
+        const hay = g && fold(`${t(`sc.tool.${k}`)} ${t(`subj.${s}`)} ${t(`sc.tg.${g[0]}`)}`);
+        if (hay && words.every((w) => hay.includes(w))) {
+          out.push({ k, subj: s, topic: g[0] });
+          break;
+        }
+      }
+    return out;
+  }
+  // izbira: predmet, teme predmeta, orodja izbrane teme; med iskanjem le zadetki iz vseh predmetov
+  function drawNav() {
+    const searching = !!query.trim();
+    nav.subj.querySelectorAll("[data-subj]").forEach((b) => {
+      const on = !searching && b.dataset.subj === place.subj;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    const groups = TOOL_GROUPS[place.subj];
+    nav.topics.hidden = searching;
+    nav.topics.innerHTML = groups.map(([id]) => chip("data-topic", id, t(`sc.tg.${id}`), id === place.topic)).join("");
+    const list = searching ? matches(query) : (groups.find(([id]) => id === place.topic) || groups[0])[1].map((k) => ({ k, ...place }));
+    nav.pick.innerHTML = list.map(({ k, subj: s, topic }) => chip("data-tool", k, t(`sc.tool.${k}`), k === tool).replace("<button ", `<button data-subj="${s}" data-topic="${topic}" `)).join("");
+    nav.pick.hidden = !list.length;
+    nav.none.hidden = !!list.length;
+  }
+  nav.subj.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-subj]");
+    if (!b) return;
+    query = nav.q.value = "";
+    const g = TOOL_GROUPS[b.dataset.subj];
+    // ob menjavi predmeta tema z izbranim orodjem, če ga predmet ima; sicer prva tema in njeno prvo orodje
+    const keep = g.find(([, l]) => l.includes(tool));
+    place = { subj: b.dataset.subj, topic: (keep || g[0])[0] };
+    if (keep) drawNav();
+    else show(g[0][1][0]);
+  });
+  nav.topics.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-topic]");
+    if (!b) return;
+    const l = TOOL_GROUPS[place.subj].find(([id]) => id === b.dataset.topic)[1];
+    place = { ...place, topic: b.dataset.topic };
+    if (l.includes(tool)) drawNav();
+    else show(l[0]);
+  });
+  nav.q.addEventListener("input", () => {
+    query = nav.q.value;
+    drawNav();
+  });
+  nav.q.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.q.value) {
+      e.preventDefault();
+      query = nav.q.value = "";
+      drawNav();
+    } else if (e.key === "Enter") {
+      const first = query.trim() && matches(query)[0];
+      if (first) {
+        place = { subj: first.subj, topic: first.topic };
+        show(first.k, { clear: true });
+      }
+    }
+  });
 
   // ---- skupni gradniki ----
   const insertBtn = (v) => (Number.isFinite(v) ? `<button type="button" class="ghost icon-only tl-ins" data-v="${esc(insText(v))}" title="${esc(t("sc.toCalc"))}" aria-label="${esc(t("sc.toCalc"))}">${icon("calculator")}</button>` : "");
@@ -81,14 +158,14 @@ export function createTools(root, opts) {
         const L = ["a", "b", "c", "d"];
         const sep = (x) => `<span class="tl-ratio-sep" aria-hidden="true">${x}</span>`;
         box.innerHTML = card(`<div class="tl-formula">${texHtml("a : b = c : d")}</div>
-          <div class="tl-ratio">${L.map((l, i) => `<label class="tl-field"><span>${texHtml(l)}</span><input class="tl-ra" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="x" value="${esc(st.ratio[i])}"></label>${i === 1 ? sep("=") : i < 3 ? sep(":") : ""}`).join("")}</div>
+          <div class="tl-ratio">${L.map((l, i) => `<label class="tl-field"><span>${texHtml(l)}</span><input class="tl-ra" data-i="${i}" aria-label="${l}" inputmode="decimal" autocomplete="off" placeholder="x" value="${esc(st.ratio[i])}"></label>${i === 1 ? sep("=") : i < 3 ? sep(":") : ""}`).join("")}</div>
           <p class="muted tl-note">${esc(t("sc.eq.ratioHint"))}</p>`);
       } else if (st.kind === "poly") {
         const d = st.deg;
         const terms = LET.slice(0, d + 1).map((l, i) => (d - i > 1 ? `${l}x^{${d - i}}` : d - i === 1 ? `${l}x` : l));
         box.innerHTML = card(`<label class="tl-field tl-inline"><span>${esc(t("sc.eq.degree"))}</span><select class="tl-deg">${[1, 2, 3, 4].map((k) => `<option${k === d ? " selected" : ""}>${k}</option>`).join("")}</select></label>
           <div class="tl-formula">${texHtml(`${terms.join(" + ")} = 0`)}</div>
-          <div class="tl-coefs">${LET.slice(0, d + 1).map((l, i) => `<label class="tl-field"><span>${texHtml(l)}</span><input class="tl-co" data-i="${i}" inputmode="decimal" value="${esc(st.poly[i] ?? "0")}"></label>`).join("")}</div>`);
+          <div class="tl-coefs">${LET.slice(0, d + 1).map((l, i) => `<label class="tl-field"><span>${texHtml(l)}</span><input class="tl-co" data-i="${i}" aria-label="${l}" inputmode="decimal" value="${esc(st.poly[i] ?? "0")}"></label>`).join("")}</div>`);
       } else {
         const n = st.n;
         const vars = ["x", "y", "z", "w"].slice(0, n);
@@ -386,13 +463,17 @@ export function createTools(root, opts) {
     matrix: matrix_,
     base: base_,
   };
-  function show(k) {
+  function show(k, { clear = false } = {}) {
+    if (!TOOLS.includes(k)) return;
     tool = k;
     remember.set("evklid.tool", k);
-    root.querySelectorAll(".tl-pick [data-tool]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.tool === k);
-      b.setAttribute("aria-selected", String(b.dataset.tool === k));
-    });
+    // izbrano orodje je v izbrani temi; iz iskanja (ali od drugod) skoči v svoj predmet in temo
+    const g = TOOL_GROUPS[place.subj].find(([id]) => id === place.topic);
+    if (!g?.[1].includes(k) || clear) {
+      if (!g?.[1].includes(k)) place = toolPlace(k, place.subj);
+      query = nav.q.value = "";
+    }
+    drawNav();
     if (!views[k]) {
       views[k] = document.createElement("div");
       views[k].className = `tl-view tl-${k}`;
@@ -401,9 +482,11 @@ export function createTools(root, opts) {
     body.replaceChildren(views[k]);
     views[k]._api?.resize?.();
   }
-  root.querySelector(".tl-pick").addEventListener("click", (e) => {
+  nav.pick.addEventListener("click", (e) => {
     const b = e.target.closest("[data-tool]");
-    if (b) show(b.dataset.tool);
+    if (!b) return;
+    if (b.dataset.subj) place = { subj: b.dataset.subj, topic: b.dataset.topic };
+    show(b.dataset.tool, { clear: true });
   });
   body.addEventListener("click", (e) => {
     const b = e.target.closest(".tl-ins");
@@ -417,13 +500,21 @@ export function createTools(root, opts) {
       views[tool]?._api?.resize?.();
     },
     reload() {
-      // ob drugem predmetu preuredimo čipe (kemija: najprej enačbe reakcij)
+      // ob drugem predmetu učenca izbira pokaže njegov predmet (orodje ostane, če ga predmet ima)
       if (subj() === lastSubj) return;
       lastSubj = subj();
-      const pick = root.querySelector(".tl-pick");
-      for (const k of toolOrder(lastSubj)) pick.append(pick.querySelector(`[data-tool="${k}"]`));
+      const g = TOOL_GROUPS[lastSubj];
+      const keep = g.find(([, l]) => l.includes(tool));
+      place = { subj: lastSubj, topic: (keep || g[0])[0] };
+      if (keep) drawNav();
+      else show(g[0][1][0]);
     },
     show,
+    /** »Pretvori enote« iz znanstvenega kalkulatorja: pretvornik z vpisano vrednostjo. */
+    units(v) {
+      show("units");
+      views.units?._api?.setValue?.(v);
+    },
   };
 }
 
@@ -433,7 +524,12 @@ export function createTools(root, opts) {
 export function createPse(root, opts) {
   const { t, icon } = opts;
   const comma = () => usesComma(opts.locale?.());
-  const dec = (v, d) => (comma() ? v.toFixed(d).replace(".", ",") : v.toFixed(d));
+  // zaokroži v desetiškem zapisu: 55,845 → 55,85 (toFixed da 55,84, ker je 55,845 v dvojiškem malo manj; AUDIT-103)
+  const dec = (v, d) => {
+    const x = Number((v * 10 ** d).toPrecision(12));
+    const s = ((Math.sign(x) * Math.round(Math.abs(x))) / 10 ** d).toFixed(d); // polovica stran od 0: −101,5 → −102
+    return comma() ? s.replace(".", ",") : s;
+  };
   const nm = (e) => (opts.lang?.() === "sl" ? e.sl : e.en);
   const arText = (e) => (e.ar == null ? `[${e.a}]` : dec(e.ar, e.ar < 10 ? 3 : 2));
   let sel = ELEMENTS[remember.get("evklid.pse.sel", 6) - 1] || ELEMENTS[5];
@@ -536,12 +632,11 @@ export function createPse(root, opts) {
     const r = molarMass(f, MASSES);
     if (!r) return (out.innerHTML = "");
     if (r.error) return (out.innerHTML = `<p class="tl-err">${icon("info")}<span>${esc(r.error === "element" ? t("sc.badElement", { sym: r.sym }) : t("sc.badFormula"))}</span></p>`);
-    const texF = f.replace(/\s+/g, "").replace(/(\d+)/g, (m, d, i, s) => (i === 0 || /[·*•.]/.test(s[i - 1]) ? m : `_{${m}}`)).replace(/[·*•]/g, "\\cdot ").replace(/\^/g, "^");
     const rows = [...r.counts].map(([sym, n]) => {
       const ar = MASSES[sym];
       return `<tr><td>${esc(sym)}</td><td>${n}</td><td>${dec(ar, 3)}</td><td>${dec(n * ar, 3)}</td><td>${dec((100 * n * ar) / r.M, 2)} %</td></tr>`;
     });
-    out.innerHTML = `<div class="pse-mm-res">${texHtml(`M(\\mathrm{${texF}}) = ${dec(r.M, 2).replace(",", "{,}")}\\ \\mathrm{g/mol}`)}</div>
+    out.innerHTML = `<div class="pse-mm-res">${texHtml(`M(${chemTex(f)}) = ${dec(r.M, 2).replace(",", "{,}")}\\ \\mathrm{g/mol}`)}</div>
       <table class="pse-tab"><thead><tr><th></th><th>N</th><th>${texHtml("A_r")}</th><th>${texHtml("N \\cdot A_r")}</th><th>${texHtml("w")}</th></tr></thead><tbody>${rows.join("")}</tbody></table>
       ${opts.onInsert ? `<div class="actions pse-act"><button type="button" class="secondary small pse-mm-ins">${icon("calculator")}<span>${esc(t("sc.toCalc"))}</span></button></div>` : ""}`;
     // cela formula v kalkulator: M(H₂SO₄) se tam izračuna kot molska masa in jo lahko uporabiš v računu
@@ -634,12 +729,109 @@ export function createFormulas(root, opts) {
   root.classList.add("fm");
   const seg = (cls, label, items) =>
     `<div class="seg ${cls}" role="tablist" aria-label="${esc(label)}">${items.map(([k, txt]) => `<button type="button" role="tab" data-k="${k}">${esc(txt)}</button>`).join("")}</div>`;
-  root.innerHTML = `<div class="fm-wrap"><div class="fm-bar"><div class="fm-sel">${seg("fm-subj", t("set.subject"), SUBJ.map((s) => [s, t(`subj.${s}`)]))}${seg("fm-lvl", t("set.school"), Object.entries(LVL).map(([l, key]) => [l, t(key)]))}</div></div><div class="fm-toc-bar" hidden><div class="chip-row fm-toc"></div></div><div class="fm-body textbook-md"></div></div>`;
+  root.innerHTML = `<div class="fm-wrap"><div class="fm-bar"><div class="fm-sel">${seg("fm-subj", t("set.subject"), SUBJ.map((s) => [s, t(`subj.${s}`)]))}${seg("fm-lvl", t("set.school"), Object.entries(LVL).map(([l, key]) => [l, t(key)]))}</div></div><div class="fm-stick"><label class="tl-search fm-search">${opts.icon("search")}<input type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t("sc.fmSearch"))}" aria-label="${esc(t("sc.fmSearch"))}"></label><div class="fm-toc-bar" hidden><div class="chip-row fm-toc"></div></div></div><p class="muted fm-none" hidden>${esc(t("sc.fmNone"))}</p><div class="fm-else" hidden></div><div class="fm-body textbook-md"></div></div>`;
   const body = root.querySelector(".fm-body");
   // Kazalo je v svoji prilepljeni vrstici z ozadjem: bledenje roba drsne vrstice (drsniki.css, maska) bi sicer
   // zbledelo tudi ozadje kazala in pod njim bi se videl naslov kartice (j 12. 11. 2026).
   const tocBar = root.querySelector(".fm-toc-bar");
   const toc = tocBar.firstElementChild;
+  // iskanje in kazalo sta skupaj prilepljena na vrh: iskati se da tudi sredi dolgega lista
+  const stick = root.querySelector(".fm-stick");
+  const q = root.querySelector(".fm-search input");
+  const none = root.querySelector(".fm-none");
+  const elseBox = root.querySelector(".fm-else");
+
+  // Iskanje po listu (j 28. 11.: »naj imajo formule in orodja tudi iskanje«): ime formule, formula (TeX) in naslov
+  // razdelka, brez šumnikov in velikih črk. Zadetek v naslovu pokaže ves razdelek, zadetek v imenu formule tudi
+  // njena nadaljevanja (vrstice brez imena). Med iskanjem kazala ni.
+  const hay = (el) => fold(el.textContent);
+  function filter() {
+    const words = fold(q.value).split(/\s+/).filter(Boolean);
+    const hit = (el) => {
+      const h = hay(el);
+      return words.every((w) => h.includes(w));
+    };
+    let shown = 0;
+    for (const sec of body.querySelectorAll(".fm-sec")) {
+      const head = sec.querySelector(":scope > h2");
+      const all = !words.length || (head && hit(head));
+      let any = all;
+      let named = false; // zadnja formula z imenom je zadetek: nadaljevanja pod njo tudi
+      let owner = null; // vrstica z imenom nad nadaljevanji: ob zadetku v nadaljevanju se pokaže tudi ime
+      for (const el of sec.querySelectorAll(":scope > .fm-list > .fm-item, :scope > :not(h2, .fm-list)")) {
+        let on = all;
+        if (!all) {
+          if (el.classList.contains("fm-head")) on = false;
+          else if (el.classList.contains("fm-cont")) {
+            on = named || hit(el);
+            if (on && owner) owner.hidden = false;
+          } else on = named = hit(el);
+        }
+        if (el.classList.contains("fm-item") && !el.classList.contains("fm-cont")) owner = el;
+        el.hidden = !on;
+        any ||= on;
+      }
+      sec.hidden = !any;
+      if (any) shown++;
+    }
+    none.hidden = !words.length || !!shown || !body.querySelector(".fm-sec");
+    tocBar.hidden = !!words.length || body.querySelectorAll(".fm-sec[id]").length < 2;
+    if (!words.length) spy();
+    // drugi listi nad zadetki le, ko jih na tem listu ni; sicer pod njimi (ne potisnejo zadetkov z zaslona)
+    if (shown) body.after(elseBox);
+    else body.before(elseBox);
+    others(words, q.value);
+  }
+  // Zadetki na drugih listih (j 28. 11.: iskanje »za lažjo navigacijo«): ob prvem iskanju se prenesejo vsi listi
+  // (skupaj ~190 KB, predpomnjeno), pod iskanjem so čipi listov z zadetki; tap odpre list z istim iskanjem.
+  let allLoad = null;
+  const loadAll = () =>
+    (allLoad ||= Promise.all(
+      BOOKS.filter((k) => !cache[k]).map(async (k) => {
+        try {
+          const r = await opts.api(`/api/formulas?book=${k}`);
+          if (!cache[k]) cache[k] = r?.md ? r : null;
+        } catch {} // brez povezave: list ostane neprenesen, naslednje iskanje poskusi znova
+      }),
+    ).finally(() => (allLoad = null)));
+  async function others(words, qv) {
+    if (!words.length) {
+      elseBox.hidden = true;
+      return;
+    }
+    await loadAll();
+    if (q.value !== qv) return; // učenec je medtem tipkal naprej
+    const cur = book.split("-")[0];
+    const list = BOOKS.filter((k) => k !== book && cache[k])
+      .map((k) => [k, mdHits(cache[k].md, words)])
+      .filter(([, n]) => n)
+      .sort((a, b) => (a[0].startsWith(cur) ? 0 : 1) - (b[0].startsWith(cur) ? 0 : 1) || b[1] - a[1]);
+    elseBox.hidden = !list.length;
+    elseBox.innerHTML = list.length
+      ? `<span class="muted">${esc(t("sc.fmElse"))}</span><div class="chip-row">${list
+          .map(([k, n]) => {
+            const [s, l] = k.split("-");
+            return `<button type="button" data-book="${k}">${esc(t(`subj.${s}`))} · ${esc(t(LVL[l]))} (${n})</button>`;
+          })
+          .join("")}</div>`
+      : "";
+  }
+  elseBox.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-book]");
+    if (b) show(b.dataset.book);
+  });
+  let fTimer = 0;
+  q.addEventListener("input", () => {
+    clearTimeout(fTimer);
+    fTimer = setTimeout(filter, 120);
+  });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && q.value) {
+      e.preventDefault();
+      q.value = "";
+      filter();
+    }
+  });
 
   // Markdown zbirke razdelimo na kartice po naslovih; dvostolpčne tabele postanejo vrstice »ime + formula«,
   // da se na telefonu ime postavi nad formulo in se formula ne lomi sredi izraza.
@@ -709,6 +901,7 @@ export function createFormulas(root, opts) {
 
   // Gumb »V kalkulator« ob formuli, ki jo kalkulator zna (public/graph/formula-calc.js): formula se vpiše
   // v znanstveni kalkulator, učenec zamenja znane črke s števili in kalkulator izračuna neznanko.
+  let fmGlossary = null;
   function calcButton(item) {
     if (!opts.onInsert || item.classList.contains("fm-head")) return;
     const f = item.querySelector(".fm-f");
@@ -727,6 +920,18 @@ export function createFormulas(root, opts) {
     btn.setAttribute("aria-label", `${t("sc.toCalc")}: ${text}`);
     btn.innerHTML = opts.icon("calculator");
     box.append(f, btn);
+    // »Nariši«: formula z izraženo količino na grafu (os x: t, x, r …; ostale črke drsniki)
+    const plot = opts.onGraph && formulaPlot(vejica(text), { tex: plainTex(f.querySelector('.katex-mathml annotation[encoding="application/x-tex"]')?.textContent || ""), subject, glossary: fmGlossary });
+    if (plot) {
+      const g = document.createElement("button");
+      g.type = "button";
+      g.className = "ghost icon-only fm-graph";
+      g.dataset.plot = JSON.stringify(plot);
+      g.title = t("sc.fmGraph", { v: plot.v });
+      g.setAttribute("aria-label", `${t("sc.fmGraph", { v: plot.v })}: ${text}`);
+      g.innerHTML = opts.icon("chart-spline");
+      box.append(g);
+    }
   }
 
   // decimalna vejica, kjer jo jezik uporablja (1,22 λ/D); v oklepaju je vejica ločilo, tam ostane pika
@@ -764,9 +969,11 @@ export function createFormulas(root, opts) {
     }
   }
 
+  let shown = null;
   async function show(b) {
     const my = ++gen;
     book = BOOKS.includes(b) ? b : "MAT-OS";
+    none.hidden = true;
     markActive();
     // Vsaka pot spodaj zamenja vsebino lista: skic, ki se še niso naložile, ne opazujemo več.
     if (skIo) for (const x of body.querySelectorAll(".fm-skica")) skIo.unobserve(x);
@@ -775,16 +982,30 @@ export function createFormulas(root, opts) {
       body.innerHTML = `<p class="muted">${esc(t("common.loading"))}</p>`;
       tocBar.hidden = true;
       loading = key;
+      let failed = false;
       try {
         const r = await opts.api(`/api/formulas?book=${key}`);
         cache[key] = r?.md ? r : null;
       } catch {
-        cache[key] = null;
+        // AUDIT-153: napaka prenosa (povezava, zasedenost) se ne zapomni; naslednji show() poskusi znova. Prej je ena
+        // prehodna napaka pustila list prazen do ponovnega nalaganja strani.
+        failed = true;
       }
       if (loading === key) loading = null;
       if (book !== key || my !== gen) return; // med nalaganjem je učenec izbral drug list
+      if (failed) {
+        // ni »zbirke ni«: učenec mora vedeti, da gre za povezavo, in imeti gumb za ponovni poskus (pregled)
+        shown = null;
+        elseBox.hidden = true;
+        tocBar.hidden = true;
+        body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formFail"))}</p><button type="button" class="ghost fm-retry">${esc(t("sc.formRetry"))}</button></div>`;
+        body.querySelector(".fm-retry").addEventListener("click", () => show(key));
+        return;
+      }
     }
+    shown = book; // reload() ne izriše znova le lista, ki je res prikazan (ne le v predpomnilniku iz iskanja)
     if (!cache[book]) {
+      elseBox.hidden = true;
       body.innerHTML = `<div class="card"><p class="muted">${esc(t("sc.formNone"))}</p></div>`;
       tocBar.hidden = true;
       return;
@@ -799,6 +1020,7 @@ export function createFormulas(root, opts) {
         await kos();
         if (my !== gen) return;
       }
+      fmGlossary = parts[i].symbols || null; // oznake razdelka: katere črke so konstante (»Nariši graf«)
       const kartice = layout(render(parts[i]), i ? body.children.length : 0).children;
       if (i) body.append(...kartice);
       else body.replaceChildren(...kartice);
@@ -806,6 +1028,7 @@ export function createFormulas(root, opts) {
     const secs = [...body.querySelectorAll(".fm-sec[id]")];
     toc.innerHTML = secs.map((x) => `<button type="button" data-sec="${x.id}">${esc(x.querySelector("h2").textContent)}</button>`).join("");
     tocBar.hidden = secs.length < 2;
+    if (q.value.trim()) filter(); // iskanje ostane ob menjavi lista
     spy();
   }
 
@@ -816,7 +1039,7 @@ export function createFormulas(root, opts) {
   // in označen bi bil zadnji čip. Takrat ne označujemo; ob prikazu pokliče resize() (pregled B2 P2-2).
   function spy() {
     if (tocBar.hidden || !root.getClientRects().length) return;
-    const top = tocBar.getBoundingClientRect().bottom + 8;
+    const top = stick.getBoundingClientRect().bottom + 8;
     let cur = null;
     for (const x of body.querySelectorAll(".fm-sec[id]")) if (x.getBoundingClientRect().top <= top + 1) cur = x.id;
     cur ??= body.querySelector(".fm-sec[id]")?.id;
@@ -839,6 +1062,8 @@ export function createFormulas(root, opts) {
     show(b.closest(".fm-subj") ? `${b.dataset.k}-${l}` : `${s}-${b.dataset.k}`);
   });
   body.addEventListener("click", (e) => {
+    const g = e.target.closest(".fm-graph");
+    if (g) return opts.onGraph?.(JSON.parse(g.dataset.plot));
     const b = e.target.closest(".fm-calc");
     if (!b) return;
     const rad = vRadianih(b.dataset.calc);
@@ -850,7 +1075,7 @@ export function createFormulas(root, opts) {
     if (!sec) return;
     // kazalo je prilepljeno na vrh pomičnega okna, zato ciljamo tik podenj
     // (do dna lista, če je ciljna kartica zadnja in nižja od zaslona)
-    const goal = () => Math.min(root.scrollHeight - root.clientHeight, root.scrollTop + sec.getBoundingClientRect().top - root.getBoundingClientRect().top - tocBar.offsetHeight - 8);
+    const goal = () => Math.min(root.scrollHeight - root.clientHeight, root.scrollTop + sec.getBoundingClientRect().top - root.getBoundingClientRect().top - stick.offsetHeight - 8);
     if (Math.abs(goal() - root.scrollTop) < 2) return;
     // Kartice daleč od zaslona imajo do izrisa le ocenjeno višino (content-visibility v graph.css). Med pomikom
     // in po njem se kartice ob poti izrišejo s pravo višino (tudi skice, sirina.js), zato se cilj premakne.
@@ -895,7 +1120,7 @@ export function createFormulas(root, opts) {
     // učenec pustil (izbran list, mesto branja), in se ne izriše znova (takojšen preklop, j 6. 11. 2026).
     reload() {
       const k = opts.bookKey?.() || book;
-      if (k === lastKey && book && (cache[book] || loading === book)) return;
+      if (k === lastKey && book && (shown === book || loading === book)) return;
       lastKey = k;
       show(k);
     },

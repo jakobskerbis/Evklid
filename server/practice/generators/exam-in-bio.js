@@ -9,7 +9,7 @@
 //    »koliko trditev je pravilnih«, »koliko parov je pravilno prirejenih« (številski odgovor);
 //  - računski (exi-bio-<tema>-calc …): razmerja, verjetnosti, števila kromosomov, energija ipd.
 // Naključna števila in izbire so v obeh jezikih enake (r.* nikoli znotraj veje, ki je odvisna od jezika).
-import { en, numM, task as baseTask, bi, roundToL, fracTex, fraction, fractionM } from "./exam-util.js";
+import { en, numM, task as baseTask, bi, roundToL, fracTex, fractionM } from "./exam-util.js";
 
 // Hindijska rešitev, ki je samo račun, dobi uvodno vrstico »हल:« (kot v učbenikih NCERT v hindijščini).
 const DEV = /[\u0900-\u097F]/;
@@ -2932,7 +2932,6 @@ const MOLECULAR_CALC = {
       const n = r.int(2, 5);
       const light = r.int(0, 1) === 1;
       const t = 20 * n;
-      const hyb = [2, 2 ** n];
       const nu = light ? 2 ** n - 2 : 2;
       return task({
         text: L(`In the Meselson–Stahl experiment, E. coli grown in $^{15}\\mathrm{N}$ medium is moved to $^{14}\\mathrm{N}$ medium; it divides every 20 minutes. After ${t} minutes, what fraction of the DNA molecules is ${light ? "light ($^{14}\\mathrm{N}/^{14}\\mathrm{N}$)" : "hybrid ($^{15}\\mathrm{N}/^{14}\\mathrm{N}$)"}?`, `मेसेल्सन–स्टाल प्रयोग में $^{15}\\mathrm{N}$ माध्यम में उगाए गए ई. कोलाई को $^{14}\\mathrm{N}$ माध्यम में रखा गया; यह हर 20 मिनट में विभाजित होता है। ${t} मिनट बाद DNA अणुओं का कितना भाग ${light ? "हल्का ($^{14}\\mathrm{N}/^{14}\\mathrm{N}$)" : "संकर ($^{15}\\mathrm{N}/^{14}\\mathrm{N}$)"} होगा?`),

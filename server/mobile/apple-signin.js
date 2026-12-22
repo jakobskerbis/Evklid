@@ -7,7 +7,7 @@ import fs from "node:fs";
 import express from "express";
 import { unusablePasswordHash, setSessionCookie } from "../accounts/auth.js";
 import { netKey } from "../accounts/guest.js";
-import { isLocalRequest } from "../feedback.js";
+import { isLocalRequest } from "../pilot/feedback.js";
 import { verifyAppleIdentityToken, appleClientSecret, AppleSignatureError } from "./apple-crypto.js";
 import { BUNDLE_ID } from "./store-billing.js";
 

@@ -75,11 +75,11 @@ const SUBJ_GLYPH = { MAT: "∑", FIZ: "⚛", KEM: "⚗", BIO: "❀", NAR: "☼",
 let game = null; // odprta igra
 let trOpen = false;
 let page = 0; // stran mreže iger (pages.js); ob vsaki spremembi izbire ali iskanja spet prva
-let trends = null; // glasovi tedna (samo skrbnik ali računalnik s strežnikom, server/games.js)
+let trends = null; // glasovi tedna (samo skrbnik ali računalnik s strežnikom, server/igre/games.js)
 let pilot = null; // merjenje v pilotu (enako zaščiteno kot glasovi)
 let loaded = null; // nalaganje podatkov iger (openReward počaka nanj)
 let root = null;
-let daily = null; // dnevna uganka: stanje stopenj in niz (server/daily-puzzle.js)
+let daily = null; // dnevna uganka: stanje stopenj in niz (server/igre/daily-puzzle.js)
 let dailyLevel = null; // izbrana stopnja na kartici (shranjena na napravi, sicer predlog po stopnji šolanja)
 
 const kindName = (e) => t(`games.e.${e.id}`);
@@ -211,7 +211,7 @@ function trendsCard() {
   return `<details class="card gm-trends"${trOpen ? " open" : ""}><summary>📋 ${esc(t("games.trTitle"))}</summary><p class="muted small">${esc(t("games.trOnly"))}</p>${body}</details>`;
 }
 
-// »Ponovi šibke teme« (server/games.js weakFor): pojmi z največ napakami ta teden, vsak v igri, ki mu ustreza
+// »Ponovi šibke teme« (server/igre/games.js weakFor): pojmi z največ napakami ta teden, vsak v igri, ki mu ustreza
 // (najprej igre, kjer odgovor narediš sam), sosednji ploščici različnih vrst. Brez podatkov ni vrste.
 function weakSec() {
   const used = [];

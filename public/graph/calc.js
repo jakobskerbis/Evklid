@@ -1,12 +1,16 @@
 // Grafični kalkulator – vmesnik: seznam izrazov, drsniki z animacijo, tabele z regresijo,
 // tipkovnica za dotik, primeri, shranjeni grafi, izvoz slike in povezava z inštruktorjem.
-import { buildModel, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis } from "./model.js";
-import { niceNumber, parse, compile, arityExample } from "./math.js";
+import { fixesFor, trailingOp } from "./popravi.js";
+import { izbiraPisave, izberiPisavo, uporabiPisavo } from "./pisava.js";
+import { buildModel, rowTex, specialPoints, emptyState, newId, derivativeOf, sliderRange, sliderText, MODELS, DEFAULT_DOMAIN, toNum, upgradeZapis, degreesToCalc } from "./model.js";
+import { niceNumber, parse, compile, arityExample, freeVars, walk } from "./math.js";
 import { GraphView, PALETTE } from "./plot.js";
+import { fitModelView } from "./okno.js"; import { prilagodiVrstico } from "./vrstica-gumbov.js";
 import { EXAMPLES } from "./examples.js";
 import { exampleIcon } from "./ex-ikone.js";
 import { configureKeyboard, initKeyboard, toggleKeyboard, keyboardOpenFor } from "../tipkovnica.js";
 import { izrisi } from "../mat/izris.js";
+import { entryBase, caretTex, stopsTex, TRUST, glyphBoxes, mapX } from "./sci-vnos.js";
 
 const MAX_HISTORY = 80;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -15,11 +19,15 @@ const isTouch = () => typeof matchMedia !== "undefined" && matchMedia("(hover: n
 
 /**
  * Ustvari kalkulator v elementu root.
- * opts: { t(key, vars), icon(name), locale(), storageKey(), api?, studentId(), toast(msg), askTutor?(text), canExport?, symbols?(panel, field) }
+ * opts: { t(key, vars), icon(name), locale(), storageKey(), api?, studentId(), toast(msg), askTutor?(text), canExport?, symbols?(panel, field),
+ *   useInCalc?(text) (»Uporabi v računu«: vrednost ali ∫(f; a; b) v znanstveni kalkulator),
+ *   recent?() (skupna zgodovina zavihkov: [{ text, src }]),
+ *   shared?() ({ vars, funcs } znanstvenega kalkulatorja: »Iz kalkulatorja: a = 5«) }
  * Brez api ni »Moji grafi« (stran /kalkulator brez prijave), brez askTutor ni »Vprašaj inštruktorja«.
  */
 export function createCalculator(root, opts) {
   const { t, icon } = opts;
+  uporabiPisavo(); // velikost pisave kalkulatorja (predlog 10), shranjena na napravi
   const comma = () => {
     try {
       return (1.5).toLocaleString(opts.locale?.() || "sl").includes(",");
@@ -54,6 +62,7 @@ export function createCalculator(root, opts) {
         <button type="button" class="gc-btn" data-act="undo" title="${esc(t("gc.undo"))}" aria-label="${esc(t("gc.undo"))}">${icon("undo-2")}</button>
         <button type="button" class="gc-btn" data-act="redo" title="${esc(t("gc.redo"))}" aria-label="${esc(t("gc.redo"))}">${icon("redo-2")}</button>
         <button type="button" class="gc-btn gc-playall" data-act="playall" data-on="false" hidden></button>
+        <div class="seg gc-angle" role="group" aria-label="${esc(t("gc.angles"))}"><button type="button" data-act="angle" data-deg="1" title="${esc(t("gc.deg"))}">DEG</button><button type="button" data-act="angle" data-deg="0" title="${esc(t("gc.rad"))}">RAD</button></div>
         <span class="gc-bar-sp"></span>
         <button type="button" class="gc-btn gc-text-btn" data-act="examples" title="${esc(t("gc.examples"))}">${icon("sparkles")}<span>${esc(t("gc.examples"))}</span></button>
         ${opts.api ? `<button type="button" class="gc-btn gc-text-btn" data-act="graphs" title="${esc(t("gc.myGraphs"))}">${icon("folder-open")}<span class="gc-lbl">${esc(t("gc.myGraphs"))}</span></button>` : ""}
@@ -71,6 +80,8 @@ export function createCalculator(root, opts) {
         <button type="button" class="gc-fab" data-act="home" title="${esc(t("gc.home"))}" aria-label="${esc(t("gc.home"))}">${icon("house")}</button>
         <button type="button" class="gc-fab" data-act="fit" title="${esc(t("gc.fit"))}" aria-label="${esc(t("gc.fit"))}">${icon("maximize")}</button>
       </div>
+      <div class="gc-use" hidden></div>
+      <div class="gc-fitnote" hidden role="status"><span>${esc(t("gc.autoFit"))}</span><button type="button" class="sc-act" data-act="fitback">${icon("undo-2")}<span>${esc(t("gc.autoFitBack"))}</span></button></div>
       <button type="button" class="gc-fab gc-expand" data-act="expand" title="${esc(t("gc.fullGraph"))}" aria-label="${esc(t("gc.fullGraph"))}" aria-pressed="false">${icon("maximize-2")}</button>
     </section>
     <div class="gc-pop" hidden role="dialog"></div>`;
@@ -78,17 +89,41 @@ export function createCalculator(root, opts) {
   const list = $(".gc-list");
   const pop = $(".gc-pop");
 
+  let quickTimer = 0;
+  let fitTimer = 0;
+  let fitHide = 0;
+  let fitPrev = null;
+  const fitDone = new Map(); // id vrstice → besedilo, za katero smo pogled že prilagodili
+  const fitNote = root.querySelector(".gc-fitnote");
+  const resetFit = () => {
+    clearTimeout(fitTimer);
+    clearTimeout(fitHide);
+    fitPrev = null;
+    fitNote.hidden = true;
+  };
   const view = new GraphView($(".gc-graph"), {
     getState: () => state,
     getModel: () => model,
-    onView: () => scheduleSave(),
+    onView: () => {
+      scheduleSave();
+      // ničle in ekstremi pod vrstico veljajo za vidni del: po premiku pogleda jih osvežimo
+      clearTimeout(quickTimer);
+      if (state.items.some((it) => it.tools?.roots || it.tools?.ext)) quickTimer = setTimeout(() => model.items.forEach((o) => (o.src?.tools?.roots || o.src?.tools?.ext) && updateRow(o)), 200);
+    },
     onSelect: (id) => {
       list.querySelectorAll(".gc-row").forEach((r) => r.classList.toggle("selected", r.dataset.id === id));
       if (id) list.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: "nearest" });
     },
     onDrag: drag,
+    onMark: (p) => showUse(p),
     onDragEnd: () => commit(),
     label: (k) => t(`gc.poi.${k}`),
+    // asimptote in poli črtkano z oznako (j 28. 11.), kot pri grafih v odgovorih; v nastavitvah se izklopijo
+    asimptote: () => state.settings.asym !== false,
+    // imena krivulj (f, y₂ …) ob krivuljah samo v kalkulatorju, kjer so vrstice oštevilčene (nastavitev »Imena krivulj«)
+    imenaKrivulj: () => state.settings.curveLabels !== false,
+    // ekstremi izbrane krivulje z vklopljenim gumbom »Ekstremi« imajo napis (iz stanja, ne enkratnega izbora)
+    labelled: (p) => !!item(view.selected)?.tools?.ext && p.types.some((k) => k === "max" || k === "min"),
     fmt: (v, digits) => fmt(v, digits), // oznake točk: značilna mesta
     axisFmt: (v, decimals) => fmtFixed(v, decimals), // števila na oseh
   });
@@ -100,7 +135,16 @@ export function createCalculator(root, opts) {
     try {
       const raw = localStorage.getItem(opts.storageKey());
       const s = raw && JSON.parse(raw);
-      if (s?.items) return upgrade(s);
+      if (s?.items) {
+        // izrazi, ki jih je dodala naloga, inštruktor ali »Pokaži na grafu« (auto), se ob odhodu iz kalkulatorja
+        // izbrišejo (j 3. 12. 2026: »naj se grafi ne podvajajo«); izraz, ki ga je učenec spremenil, ostane
+        if (s.items.some((it) => it.auto)) {
+          s.items = s.items.filter((it) => !it.auto);
+          if (!s.items.length) s.items = emptyState().items;
+          delete s.view;
+        }
+        return upgrade(s);
+      }
     } catch {
       /* ni shranjeno */
     }
@@ -128,7 +172,16 @@ export function createCalculator(root, opts) {
 
   // ---------- zgodovina (razveljavi) ----------
 
+  // vrstice iz izračuna ali naloge (auto) ob dodajanju; spremenjena vrstica (besedilo, orodja, barva, skrita …) postane
+  // učenčeva in ob odhodu ostane (j 3. 12. 2026)
+  const autoSnap = new Map();
+  const autoFp = (it) => JSON.stringify({ ...it, auto: undefined });
+  const markAuto = () => {
+    autoSnap.clear();
+    for (const it of state.items) if (it.auto) autoSnap.set(it.id, autoFp(it));
+  };
   function commit(immediate = true) {
+    for (const it of state.items) if (it.auto && autoSnap.has(it.id) && autoFp(it) !== autoSnap.get(it.id)) delete it.auto;
     clearTimeout(snapTimer);
     const go = () => {
       const now = JSON.stringify({ ...state, view: undefined });
@@ -179,6 +232,7 @@ export function createCalculator(root, opts) {
 
   function refresh() {
     rebuild();
+    root.querySelectorAll(".gc-angle button").forEach((x) => x.classList.toggle("active", (x.dataset.deg === "1") === !!state.settings.deg));
     for (const o of model.items) updateRow(o);
     updatePlayAll();
     view.draw();
@@ -189,7 +243,7 @@ export function createCalculator(root, opts) {
   function updatePlayAll() {
     const btn = $(".gc-playall");
     const sliders = sliderItems();
-    btn.hidden = sliders.length < 2;
+    btn.hidden = sliders.length < 2; prilagodiVrstico(root.querySelector(".gc-bar")); // AUDIT-199: napisi le, ko gredo cela
     const on = sliders.some((it) => it.slider?.play);
     if (btn.dataset.on === String(on) && btn.innerHTML) return;
     btn.dataset.on = String(on);
@@ -232,8 +286,9 @@ export function createCalculator(root, opts) {
       <div class="gc-side"><button type="button" class="gc-dot" data-act="vis" aria-label="${esc(t("gc.toggle"))}" style="--c: var(${PALETTE[(it.color ?? 0) % PALETTE.length]})"></button><span class="gc-num">${i + 1}</span></div>
       <div class="gc-main">
         <div class="gc-math" tabindex="-1"></div>
-        <input class="gc-input" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="${esc(i === 0 ? t("gc.placeholder") : "")}" value="${esc(it.text)}">
-        <div class="gc-preview" aria-hidden="true"></div>
+        <div class="gc-edit"><input class="gc-input" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="${esc(i === 0 ? t("gc.placeholder") : "")}" value="${esc(it.text)}">
+        <div class="gc-preview" aria-hidden="true"></div></div>
+        <div class="gc-quick" role="group" aria-label="${esc(t("gc.tools"))}"></div>
         <div class="gc-extra"></div>
       </div>
       <div class="gc-acts"><button type="button" class="gc-x" data-act="menu" aria-label="${esc(t("gc.options"))}">${icon("ellipsis-vertical")}</button><button type="button" class="gc-x" data-act="del" aria-label="${esc(t("gc.delete"))}">${icon("x")}</button></div>
@@ -253,8 +308,11 @@ export function createCalculator(root, opts) {
     return state.items.length % PALETTE.length;
   }
 
-  function errorText(e) {
+  function errorText(e, text = "") {
     const names = (e.info?.names || []).join(", ");
+    // »y = x^2 +«: povemo, kaj manjka (predlog 5)
+    const op = e.code === "end" && !e.info?.want ? trailingOp(text) : null;
+    if (op) return t("gc.errTrail", { op });
     switch (e.code) {
       case "missing":
         return t("gc.errMissing", { names });
@@ -291,6 +349,91 @@ export function createCalculator(root, opts) {
     }
   }
 
+  // Vnos kot v znanstvenem kalkulatorju (j, 27. 11.): med urejanjem je vrstica lep zapis (KaTeX) s kazalcem, surovo
+  // besedilo je nevidno polje čez njo. Zapis brez kazalca se izračuna enkrat na besedilo, premik kazalca ga le vstavi.
+  const edits = new WeakMap(); // polje → { key, base }
+  const entryOf = (input) => {
+    const text = input.value;
+    // zapis vrstice je odvisen tudi od vejice, različice zapisa in imen funkcij v drugih vrsticah
+    const key = [text, comma(), state.zapis, state.vejica, ...(state.items || []).map((it) => (it.type === "expr" ? it.text : ""))].join("\0");
+    let e = edits.get(input);
+    if (!e || e.key !== key) {
+      let base = null;
+      try {
+        base = entryBase(text, {}, (x) => rowTex(x, state, { comma: comma() }));
+      } catch {}
+      edits.set(input, (e = { key, base }));
+    }
+    return e;
+  };
+  function showEdit(input) {
+    const prev = input?.parentElement?.querySelector(".gc-preview");
+    if (!prev) return;
+    let s = null;
+    if (document.activeElement === input && input.value.trim()) {
+      try {
+        s = caretTex(entryOf(input).base, input.selectionStart ?? input.value.length);
+      } catch {}
+    }
+    // isti zapis → nič ne izrisujemo znova (drsnik med predvajanjem kliče refresh vsako sličico; kazalec naj utripa)
+    const h = s || "";
+    if (prev._tex === h) return;
+    prev._tex = h;
+    prev.innerHTML = h ? izrisi(h, { zaupaj: TRUST }) : "";
+    const c = prev.querySelector(".sc-caret");
+    if (c && prev.scrollWidth > prev.clientWidth + 1) {
+      const pr = prev.getBoundingClientRect();
+      const cr = c.getBoundingClientRect();
+      if (cr.left < pr.left + 8) prev.scrollLeft -= pr.left + 8 - cr.left;
+      else if (cr.right > pr.right - 8) prev.scrollLeft += cr.right - pr.right + 8;
+    }
+  }
+  /** Dotik na lep zapis → položaj kazalca v besedilu (merilne točke stopsTex, kot sci.js). */
+  function caretFromPoint(input, x, y) {
+    const prev = input.parentElement.querySelector(".gc-preview");
+    const base = entryOf(input).base;
+    if (!prev || !base?.ok) return null;
+    const shown = prev.innerHTML;
+    let best = null;
+    try {
+      // izris z merilnimi točkami je lahko nekoliko širši: dotik prevedemo na iste znake (kot sci.js, AUDIT-048)
+      const from = glyphBoxes(prev);
+      prev.innerHTML = izrisi(stopsTex(base), { zaupaj: TRUST });
+      x = mapX(x, from, glyphBoxes(prev));
+      for (const el of prev.querySelectorAll("[data-evk-p]")) {
+        const b = (el.querySelector(".katex-rule, .rule") || el).getBoundingClientRect();
+        const dy = y < b.top ? b.top - y : y > b.bottom ? y - b.bottom : 0;
+        const d = Math.abs(x - b.left) + 2 * dy + 0.25 * Math.abs(y - (b.top + b.bottom) / 2);
+        if (!best || d < best.d) best = { d, p: Number(el.dataset.evkP) };
+      }
+    } catch {}
+    prev.innerHTML = shown;
+    return best && Number.isFinite(best.p) ? best.p : null;
+  }
+  document.addEventListener("selectionchange", () => {
+    const a = document.activeElement;
+    if (a?.classList?.contains("gc-input") && !a.classList.contains("gc-note-in") && list.contains(a)) showEdit(a);
+  });
+  // hitri gumb ne vzame fokusa polju (Safari, Firefox na macOS): vrstica ostane v urejanju, klik pride do gumba
+  list.addEventListener("mousedown", (ev) => ev.target.closest?.(".gc-q, .gc-qx") && ev.preventDefault());
+  let tapAt = null;
+  list.addEventListener("pointerdown", (ev) => {
+    if (ev.target.classList?.contains("gc-input")) tapAt = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp };
+  });
+  list.addEventListener("click", (ev) => {
+    const input = ev.target;
+    if (!input.classList?.contains("gc-input") || input.classList.contains("gc-note-in") || !input.value) return;
+    const near = tapAt && ev.timeStamp - tapAt.t < 1500 && Math.hypot(ev.clientX - tapAt.x, ev.clientY - tapAt.y) < 48;
+    const p = ev.detail > 0 ? caretFromPoint(input, ...(near ? [tapAt.x, tapAt.y] : [ev.clientX, ev.clientY])) : null;
+    tapAt = null;
+    setTimeout(() => {
+      if (p != null && (input.selectionStart === input.selectionEnd || ev.detail > 1)) input.setSelectionRange(p, p);
+      showEdit(input);
+    });
+  });
+  list.addEventListener("focusout", (ev) => ev.target.classList?.contains("gc-input") && setTimeout(() => showEdit(ev.target)));
+  list.addEventListener("focusin", (ev) => ev.target.classList?.contains("gc-input") && showEdit(ev.target));
+
   function updateRow(o) {
     const row = list.querySelector(`.gc-row[data-id="${o.id}"]`);
     if (!row) return;
@@ -312,10 +455,12 @@ export function createCalculator(root, opts) {
     const input = row.querySelector(".gc-input");
     if (document.activeElement !== input && input.value !== it.text) input.value = it.text;
     const math = row.querySelector(".gc-math");
-    const preview = row.querySelector(".gc-preview");
     const t1 = o.tex ? tex(o.tex) : "";
     math.innerHTML = t1 || `<span class="muted">${esc(it.text)}</span>`;
-    preview.innerHTML = o.tex && o.kind !== "error" ? t1 : "";
+    showEdit(input);
+    const quick = row.querySelector(".gc-quick");
+    const qh = quickHtml(o);
+    if (quick && quick._html !== qh) quick.innerHTML = quick._html = qh;
     const extra = row.querySelector(".gc-extra");
     // drsnik med animacijo posodobimo na mestu: če bi ga vsako sličico zgradili znova,
     // gumb za ustavitev in drsnik ne bi nikoli dobila klika
@@ -331,11 +476,118 @@ export function createCalculator(root, opts) {
     if (o.kind === "param" || o.kind === "polar") bindDomain(o, extra);
   }
 
+  // Skupne vrednosti z znanstvenim kalkulatorjem (opts.shared: { vars, funcs } istega učenca). Graf jih ne bere
+  // tiho: vrstica z neznanim imenom ponudi »Iz kalkulatorja: a = 5«, ki doda vrstico z enakim pomenom.
+  const sciNum = (v) => {
+    let s = String(Number(v.toPrecision(15)));
+    if (/e/.test(s)) s = s.replace(/e([+-]?)(\d+)/, (m, sg, d) => `·10^(${sg === "-" ? "-" : ""}${d})`);
+    return comma() ? s.replace(".", ",") : s;
+  };
+  const TRIG_FN = /(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc|tg|ctg|arcsin|arccos|arctan|arccot|asin|acos|atan|acot|arctg|arcctg)(?![a-z])/;
+  function fromSci(names) {
+    const sh = (names?.length && opts.shared?.()) || null;
+    if (!sh || state.zapis !== 3) return [];
+    const out = [];
+    for (const n of names) {
+      const v = sh.vars?.[n];
+      const f = sh.funcs?.[n];
+      if (typeof v === "number" && Number.isFinite(v)) out.push({ name: n, label: `${n} = ${fmt(v, 8)}`, text: `${n} = ${sciNum(v)}` });
+      // funkcija iz kalkulatorja (zapis je isti); Ans in ° pomenita v grafu drugo, zato teh ne prenesemo
+      // kotne funkcije pri različni enoti kota (kalkulator DEG, graf RAD) bi pomenile drugo: take funkcije ne ponudimo
+      else if (f && typeof f.body === "string" && /^[A-Za-z]$/.test(f.param || "") && !/Ans|°|′|″/.test(f.body) && !(TRIG_FN.test(f.body) && (sh.angle || "deg") !== (state.settings.deg ? "deg" : "rad"))) out.push({ name: n, label: `${n}(${f.param})`, text: `${n}(${f.param}) = ${f.body}` });
+    }
+    return out;
+  }
+
+  // ničle in ekstremi funkcije v vidnem delu (po x), urejeno od leve proti desni
+  function keyPoints(o) {
+    const v = state.view;
+    try {
+      return specialPoints((x) => o.fn(x), v.xmin, v.xmax, 400).filter((p) => p.type !== "yint").sort((a, b) => a.x - b.x);
+    } catch {
+      return [];
+    }
+  }
+  // izbere krivuljo (pike ničel in ekstremov so na grafu le pri izbrani krivulji)
+  function selectRow(id) {
+    if (view.selected !== id) view.select(id);
+    list.querySelectorAll(".gc-row").forEach((r) => r.classList.toggle("selected", r.dataset.id === id));
+  }
+
+  // Hitri gumbi pod funkcijo (predlog 2, j 27. 11.): vidni, ko je vrstica izbrana ali v urejanju; isto kot v meniju ⋮.
+  // Svoj okvir zunaj .gc-extra: med predvajanjem drsnika se ne zgradijo znova, da dotik na iPadu ostane (glej updateRow).
+  function quickHtml(o) {
+    if (!((o.kind === "y" || o.plot === "y") && typeof o.fn === "function")) return "";
+    const tl = o.src.tools || {};
+    const off = quickHidden();
+    // vsak gumb ima križec za odstranitev (na tej napravi); »Ponastavi« vrne vse naenkrat (j 27. 11.)
+    const q = (k, label, on) =>
+      off.includes(k)
+        ? ""
+        : `<span class="gc-qw"><button type="button" class="gc-q" data-act="quick" data-q="${k}"${on == null ? "" : ` aria-pressed="${!!on}"`}>${esc(label)}</button><button type="button" class="gc-qx" data-act="quickhide" data-q="${k}" aria-label="${esc(t("gc.q.hide", { name: label }))}">${icon("x")}</button></span>`;
+    const reset = off.length ? `<button type="button" class="gc-q gc-qreset" data-act="quickreset">${icon("rotate-ccw")}<span>${esc(t("gc.q.reset"))}</span></button>` : "";
+    return `${q("roots", t("gc.q.roots"), !!tl.roots)}${q("ext", t("gc.q.ext"), !!tl.ext)}${q("deriv", t("gc.deriv"), !!tl.deriv)}${q("tangent", t("gc.tangent"), tl.tangent != null)}${q("table", t("gc.valueTable"))}${reset}`;
+  }
+  const QUICK_KEY = "evklid.grafHitriSkriti";
+  function quickHidden() {
+    try {
+      const a = JSON.parse(localStorage.getItem(QUICK_KEY) || "[]");
+      return Array.isArray(a) ? a.filter((x) => typeof x === "string") : [];
+    } catch {
+      return [];
+    }
+  }
+  function setQuickHidden(a) {
+    try {
+      if (a.length) localStorage.setItem(QUICK_KEY, JSON.stringify(a));
+      else localStorage.removeItem(QUICK_KEY);
+    } catch {}
+    for (const o of model.items) updateRow(o);
+  }
+
+  // Popravek za pogost zatipek (predlog 5): samo če se popravljena vrstica res prebere. Izid je odvisen tudi od drugih
+  // vrstic (definicije, drsniki), zato je ključ predpomnilnika celoten seznam besedil; en izračun na stanje.
+  const fixes = new Map();
+  function fixOf(o) {
+    const it = o?.src;
+    if (!it) return null;
+    const key = `${comma()}\u0000${it.id}\u0000${state.items.map((x) => x.text ?? "").join("\u0001")}`;
+    if (fixes.has(key)) return fixes.get(key);
+    let r = null;
+    try {
+      // lastne funkcije: samo definicije v drugih vrsticah (sni(x) = …), ne vrstica z napako
+      const own = new Set(state.items.filter((x) => x !== it).map((x) => /^\s*([A-Za-z]\w*)\s*\([^()]*\)\s*=/.exec(String(x.text ?? ""))?.[1]).filter(Boolean));
+      const before = o.error?.code === "missing" ? (o.missing || []).length : Infinity;
+      let missing = null;
+      for (const c of fixesFor(it.text, o.error, own)) {
+        const m = buildModel({ ...state, items: state.items.map((x) => (x === it ? { ...x, text: c.text } : x)) }, { comma: comma() });
+        const n = m.items.find((x) => x.id === o.id);
+        if (!n) continue;
+        if (n.kind !== "error") {
+          r = c;
+          break;
+        }
+        // manjka le vrednost (a v »a·sin(x«): predlog velja, če ni boljšega, drsnik se doda posebej
+        if (!missing && n.error?.code === "missing" && (n.missing || []).length < before) missing = c;
+      }
+      r ||= missing;
+    } catch {}
+    if (fixes.size > 100) fixes.clear();
+    fixes.set(key, r);
+    return r;
+  }
+
   function extraHtml(o) {
     const it = o.src;
     if (o.kind === "error") {
-      const add = o.missing?.length ? `<button type="button" class="gc-chip" data-act="sliders">${icon("sliders-horizontal")}${esc(t("gc.addSliders", { names: o.missing.join(", ") }))}</button>` : "";
-      return `<div class="gc-err">${icon("info")}<span>${esc(errorText(o.error))}</span></div>${add}`;
+      const fix = fixOf(o);
+      const fixBtn = fix ? `<button type="button" class="gc-chip" data-act="fix">${icon("wrench")}${esc(t("gc.fix", { text: fix.text }))}</button>` : "";
+      // imena, ki jih pozna znanstveni kalkulator (a = 5, f(x) = …): ponudimo njihove vrednosti (skupne vrednosti)
+      const known = fromSci(o.missing);
+      const rest = (o.missing || []).filter((n) => !known.some((k) => k.name === n));
+      const sci = known.length ? `<button type="button" class="gc-chip" data-act="fromsci">${icon("calculator")}${esc(t("gc.fromCalc", { names: known.map((k) => k.label).join(", ") }))}</button>` : "";
+      const add = rest.length ? `<button type="button" class="gc-chip" data-act="sliders">${icon("sliders-horizontal")}${esc(t("gc.addSliders", { names: rest.join(", ") }))}</button>` : "";
+      return `<div class="gc-err">${icon("info")}<span>${esc(fix ? t(fix.key, fix.params) : errorText(o.error, it.text))}</span></div>${fixBtn}${sci}${add}`;
     }
     if (o.kind === "value" || o.kind === "define" || o.kind === "list") {
       if (o.kind === "list" && Array.isArray(o.value) && o.value.length > 30) return `<div class="gc-val">= ${esc(fmt(o.value))}</div>`;
@@ -362,6 +614,18 @@ export function createCalculator(root, opts) {
       return `<div class="gc-val gc-seq">${terms.join("")}<span>${tex("\\ldots")}</span></div>`;
     }
     const parts = [];
+    const fnRow = (o.kind === "y" || o.plot === "y") && typeof o.fn === "function";
+    if (fnRow) {
+      // ničle in ekstremi v vidnem delu (hitri gumbi so v svojem okvirju .gc-quick, quickHtml)
+      const tl = it.tools || {};
+      if (tl.roots || tl.ext) {
+        const pts = keyPoints(o);
+        const sep = comma() ? "; " : ", ";
+        const line = (label, xs) => `<div class="gc-val gc-keyp"><span class="gc-keyp-h">${esc(label)}:</span><span>${xs.length ? xs.slice(0, 6).map(esc).join(sep) + (xs.length > 6 ? sep + "…" : "") : esc(t("gc.q.none"))}</span></div>`;
+        if (tl.roots) parts.push(line(t("gc.q.roots"), pts.filter((p) => p.type === "root").map((p) => `x = ${fmt(p.x, 4)}`)));
+        if (tl.ext) parts.push(line(t("gc.q.ext"), pts.filter((p) => p.type === "max" || p.type === "min").map((p) => `${t(`gc.poi.${p.type}`)} (${fmt(p.x, 4)}${sep}${fmt(p.y, 4)})`)));
+      }
+    }
     if ((o.kind === "y" || o.plot === "y") && o.deriv && it.tools?.deriv && o.deriv.tex) {
       const name = o.kind === "func" ? `${o.fname}'\\left(${o.varName}\\right)` : "y'";
       parts.push(`<div class="gc-val gc-deriv">${tex(`${name} = ${o.deriv.tex}`)}</div>`);
@@ -376,6 +640,10 @@ export function createCalculator(root, opts) {
         const nTxt = Math.abs(n) < 1e-12 ? "" : n < 0 ? ` - ${num(-n)}` : ` + ${num(n)}`;
         parts.push(`<div class="gc-val">${icon("trending-up")}<span>${t("gc.tangent")}: ${tex(`y = ${num(k)}x${nTxt}`)}</span></div>`);
       }
+    }
+    // ploščina: »Uporabi v računu« vpiše ∫(f; a; b) v znanstveni kalkulator (le funkcija samo od x, brez drsnikov)
+    if (opts.useInCalc && (o.kind === "y" || o.plot === "y") && Array.isArray(it.tools?.area) && areaText(o, it)) {
+      parts.push(`<div class="gc-val gc-use-area"><span>${tex(`\\int_{${fmt(it.tools.area[0], 4).replace(",", "{,}")}}^{${fmt(it.tools.area[1], 4).replace(",", "{,}")}}`)}</span><button type="button" class="sc-act gc-use-btn" data-act="use-area">${icon("calculator")}<span>${esc(t("gc.useInCalc"))}</span></button></div>`);
     }
     parts.push(hintHtml(o));
     return parts.join("");
@@ -528,8 +796,24 @@ export function createCalculator(root, opts) {
         const v = o.cols?.[1]?.values[Number(inp.dataset.row)];
         inp.value = Number.isFinite(v) ? fmt(v, 6) : "";
       });
-      extra.innerHTML = "";
-      extra._html = null;
+      // začetek in korak stolpca x (predlog 9, j 27. 11.): tabela se napolni sama, dotik vrstice pokaže točko na grafu
+      const xs = it.cols[0].values.filter((v) => v !== "" && Number.isFinite(Number(v))).map(Number);
+      const start = Number.isFinite(it.tstart) ? it.tstart : xs.length ? xs[0] : 0;
+      const step = Number.isFinite(it.tstep) ? it.tstep : xs.length > 1 ? xs[1] - xs[0] : 1;
+      const num = (v) => fmt(v, 6);
+      const html = `<div class="gc-reg gc-tstep">
+        <label class="gc-reg-pick"><span>${esc(t("gc.tStart"))}</span><input class="gc-tnum" data-act="tstart" inputmode="decimal" value="${esc(num(start))}"></label>
+        <label class="gc-reg-pick"><span>${esc(t("gc.tStep"))}</span><input class="gc-tnum" data-act="tstep" inputmode="decimal" value="${esc(num(step))}"></label>
+      </div>`;
+      if (extra._html === html) return;
+      extra._html = html;
+      // polje je v urejanju: ne zamenjamo ga (izguba fokusa sproži change znova), le drugo polje dobi vrednost
+      if (extra.querySelector(".gc-tnum") && extra.contains(document.activeElement)) {
+        const vals = { tstart: num(start), tstep: num(step) };
+        extra.querySelectorAll(".gc-tnum").forEach((inp) => inp !== document.activeElement && (inp.value = vals[inp.dataset.act]));
+        return;
+      }
+      extra.innerHTML = html;
       return;
     }
     const opts2 = [["", t("gc.regNone")], ...MODELS.map((m) => [m, t(`gc.reg.${m}`)])];
@@ -557,6 +841,11 @@ export function createCalculator(root, opts) {
         const raw = e.target.value.trim().replace(",", ".").replace("−", "-");
         while (it.cols[j].values.length <= i) it.cols[j].values.push("");
         it.cols[j].values[i] = raw === "" ? "" : Number(raw);
+        // ročno vpisan x: začetek in korak se spet preberesta iz stolpca
+        if (it.ref && j === 0 && (it.tstart != null || it.tstep != null)) {
+          delete it.tstart;
+          delete it.tstep;
+        }
         // počistimo prazne vrstice na koncu
         for (const c of it.cols) while (c.values.length && (c.values.at(-1) === "" || c.values.at(-1) == null) && it.cols.every((cc) => cc.values.length < c.values.length || cc.values.at(-1) === "" || cc.values.at(-1) == null)) c.values.pop();
         const rows = list.querySelectorAll(`.gc-row[data-id="${it.id}"] tbody tr`).length;
@@ -574,10 +863,54 @@ export function createCalculator(root, opts) {
     }
     if (e.target.classList.contains("gc-input")) {
       it.text = e.target.value;
+      delete it.auto; // spremenjen izraz je učenčev in ostane
       if (it.type === "note") autoGrow(e.target);
       commit(false);
       refresh();
+      // nova vrstica dobi izbiro, ko je narisana (kot ob fokusu), da hitri gumbi ostanejo vidni tudi po izgubi fokusa
+      if (it.type === "expr" && row.classList.contains("plotted") && view.selected !== it.id) {
+        view.select(it.id);
+        list.querySelectorAll(".gc-row").forEach((r) => r.classList.toggle("selected", r === row));
+      }
+      if (it.type === "expr") {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(() => autoFit(it.id), 900);
+      }
     }
+  });
+
+  // Nova krivulja zunaj pogleda (predlog 3, j 27. 11.): ko se tipkanje ustavi, pogled premaknemo nanjo in ponudimo
+  // »Nazaj«. Za isto besedilo le enkrat, da ne nagajamo učencu, ki je pogled premaknil sam.
+  function curveVisible(o, v) {
+    for (let i = 0; i <= 240; i++) {
+      const y = toNum(o.fn(v.xmin + ((v.xmax - v.xmin) * i) / 240));
+      if (Number.isFinite(y) && y >= v.ymin && y <= v.ymax) return true;
+    }
+    return false;
+  }
+  function autoFit(id) {
+    const it = item(id);
+    const o = modelItem(id);
+    if (!it || !o || it.hidden || !(o.kind === "y" || o.plot === "y") || typeof o.fn !== "function") return;
+    if (fitDone.get(id) === it.text) return;
+    try {
+      if (curveVisible(o, state.view)) return;
+      const raw = fitModelView({ items: [o] }, { W: view.W, H: view.H });
+      const fit = raw && view.squared(raw, "y"); // enaki osi ostanejo, če so vklopljene
+      if (!fit || !curveVisible(o, fit)) return;
+      fitDone.set(id, it.text);
+      fitPrev = { ...state.view };
+      view.animateTo(fit);
+      fitNote.hidden = false;
+      clearTimeout(fitHide);
+      fitHide = setTimeout(() => (fitNote.hidden = true), 8000);
+    } catch {}
+  }
+  fitNote.addEventListener("click", (e) => {
+    if (!e.target.closest('[data-act="fitback"]')) return;
+    if (fitPrev) view.animateTo(fitPrev);
+    fitPrev = null;
+    fitNote.hidden = true;
   });
   list.addEventListener("change", (e) => {
     const row = e.target.closest(".gc-row");
@@ -593,7 +926,53 @@ export function createCalculator(root, opts) {
       commit();
       refresh();
     }
+    if ((e.target.dataset.act === "tstart" || e.target.dataset.act === "tstep") && it.ref) {
+      const v = Number(e.target.value.trim().replace(",", ".").replace(/[−–]/g, "-"));
+      const key = e.target.dataset.act === "tstart" ? "tstart" : "tstep";
+      const xs0 = it.cols[0].values.filter((x) => x !== "" && Number.isFinite(Number(x))).map(Number);
+      // napačen vnos (ali korak ≤ 0; pri zaporedju le cela števila): polje se vrne na prejšnjo vrednost
+      const seq = modelItem(it.ref)?.plot === "seq";
+      if (!Number.isFinite(v) || (key === "tstep" && v <= 0) || (seq && !Number.isInteger(v))) {
+        const old = key === "tstart" ? (Number.isFinite(it.tstart) ? it.tstart : xs0.length ? xs0[0] : 0) : Number.isFinite(it.tstep) ? it.tstep : xs0.length > 1 ? xs0[1] - xs0[0] : 1;
+        e.target.value = fmt(old, 6);
+        return;
+      }
+      const xs = it.cols[0].values.filter((x) => x !== "" && Number.isFinite(Number(x))).map(Number);
+      const start = key === "tstart" ? v : Number.isFinite(it.tstart) ? it.tstart : xs.length ? xs[0] : 0;
+      const step = key === "tstep" ? v : Number.isFinite(it.tstep) ? it.tstep : xs.length > 1 ? xs[1] - xs[0] : 1;
+      const n = Math.min(50, Math.max(5, xs.length));
+      const values = Array.from({ length: n }, (_, k) => Number((start + k * step).toPrecision(12)));
+      // brez spremembe (change ob izgubi fokusa) tabele ne gradimo znova: dotik celice bi izgubil fokus
+      if (values.join() === it.cols[0].values.join()) return;
+      it.tstart = start;
+      it.tstep = step;
+      it.cols[0].values = values;
+      commit();
+      renderTable(it);
+      refresh();
+    }
   });
+
+  // dotik vrstice tabele: točka (x, y) na grafu, po potrebi premaknemo pogled nanjo (predlog 9)
+  function showTablePoint(it, i, j = 1) {
+    // vrednosti iz modela (prazna celica je NaN, ne 0); stolpec y je celica, ki je v fokusu (pri x prvi stolpec y)
+    const o = modelItem(it.id);
+    const x = o?.cols?.[0]?.values[i];
+    const y = o?.cols?.[Math.max(1, j)]?.values[i];
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const src = modelItem(it.ref || it.id);
+    const v = state.view;
+    const w = v.xmax - v.xmin;
+    const h = v.ymax - v.ymin;
+    if (x < v.xmin || x > v.xmax || y < v.ymin || y > v.ymax) {
+      // zelo daleč glede na velikost pogleda (10^x pri x = 50): pogleda ne premikamo, mreža tam ni več natančna
+      if (Math.abs(x) / w > 1e9 || Math.abs(y) / h > 1e9) return;
+      view.view = { ...v, xmin: x - w / 2, xmax: x + w / 2, ymin: y - h / 2, ymax: y + h / 2 };
+      scheduleSave();
+    }
+    view.trace = { x, y, color: src ? view.colorOf(src, view.C || view.colors()) : undefined, id: it.ref || it.id };
+    view.draw();
+  }
   const autoGrow = (ta) => {
     ta.style.height = "auto";
     ta.style.height = `${ta.scrollHeight}px`;
@@ -612,6 +991,9 @@ export function createCalculator(root, opts) {
         view.select(o.id);
         list.querySelectorAll(".gc-row").forEach((r) => r.classList.toggle("selected", r === row));
       }
+      // celica tabele (dotik ali Tab): točka te vrstice na grafu (predlog 9)
+      const it = item(row.dataset.id);
+      if (it?.type === "table" && e.target.classList.contains("gc-cell") && !e.target.classList.contains("gc-head")) showTablePoint(it, Number(e.target.dataset.row), Number(e.target.dataset.col));
     }
   });
   list.addEventListener("focusout", (e) => {
@@ -633,11 +1015,46 @@ export function createCalculator(root, opts) {
       return;
     }
     if (act === "del") return removeItem(id);
+    if (act === "quick") return quickTool(id, e.target.closest("[data-q]").dataset.q);
+    if (act === "quickhide" || act === "quickreset") {
+      const k = e.target.closest("[data-q]")?.dataset.q;
+      const tl = it?.tools || {};
+      // skrit gumb, ki je vklopljen, izklopi svoje orodje (ničle in ekstremi nimajo stikala v meniju ⋮)
+      if (act === "quickhide" && k && (k === "tangent" ? tl.tangent != null : tl[k])) {
+        it.tools = { ...tl, [k]: k === "tangent" ? null : false };
+        commit();
+        refresh();
+      }
+      const kbd = !!document.activeElement?.closest?.(".gc-quick");
+      setQuickHidden(act === "quickreset" ? [] : [...new Set([...quickHidden(), k])]);
+      if (kbd) row.querySelector(".gc-input")?.focus(); // tipkovnica: gumb je izginil, fokus ostane v vrstici
+      return;
+    }
+    if (act === "use-area") {
+      const txt = areaText(modelItem(id), it);
+      if (txt) opts.useInCalc?.(txt);
+      return;
+    }
     if (act === "menu") return openRowMenu(id, e.target.closest("[data-act]"));
-    if (act === "sliders") {
+    if (act === "fix") {
+      const fix = fixOf(modelItem(id));
+      if (!fix) return;
+      it.text = fix.text;
+      // polje je lahko še v urejanju (updateRow ga takrat ne prepiše)
+      const input = row.querySelector(".gc-input");
+      if (input) input.value = fix.text;
+      commit();
+      refresh();
+      return;
+    }
+    if (act === "sliders" || act === "fromsci") {
       const o = modelItem(id);
       const at = state.items.indexOf(it);
-      const add = (o.missing || []).map((n) => ({ id: newId(), type: "expr", text: `${n} = 1`, color: 0 }));
+      const known = fromSci(o.missing);
+      const add =
+        act === "fromsci"
+          ? known.map((k) => ({ id: newId(), type: "expr", text: k.text, color: nextColor() }))
+          : (o.missing || []).filter((n) => !known.some((k) => k.name === n)).map((n) => ({ id: newId(), type: "expr", text: `${n} = 1`, color: 0 }));
       state.items.splice(at, 0, ...add);
       commit();
       renderList();
@@ -843,6 +1260,36 @@ export function createCalculator(root, opts) {
     if (e.key === "Escape" && !pop.hidden) closePop();
   });
 
+  function addValueTable(it, o) {
+    const idx = state.items.indexOf(it);
+    const seq = o?.plot === "seq" ? o.seq : null;
+    const cols = seq ? [{ name: o.varName, values: Array.from({ length: 10 }, (_, i) => seq.n0 + i) }, { name: o.fname, values: [] }] : [{ name: "x", values: [-2, -1, 0, 1, 2] }, { name: "y", values: [] }];
+    state.items.splice(idx + 1, 0, { id: newId(), type: "table", ref: it.id, color: it.color, cols });
+    commit();
+    renderList();
+    refresh();
+  }
+  // hitri gumb pod funkcijo: isto orodje kot v meniju ⋮ (ničle in ekstremi še označi na grafu)
+  function quickTool(id, q) {
+    const it = item(id);
+    const o = modelItem(id);
+    if (!it || !o) return;
+    if (q === "table") return addValueTable(it, o);
+    const tools = it.tools || {};
+    const v = state.view;
+    if (q === "roots" || q === "ext" || q === "deriv") it.tools = { ...tools, [q]: !tools[q] };
+    else if (q === "tangent") it.tools = { ...tools, tangent: tools.tangent != null ? null : roundTo((v.xmin + v.xmax) / 2 + (v.xmax - v.xmin) / 8, (v.xmax - v.xmin) / 100) };
+    else return;
+    commit();
+    refresh();
+    // ničle so na osi tesno skupaj in napisi bi se prekrivali: na grafu so pike izbrane krivulje, seznam je pod vrstico;
+    // napise ekstremov da hook »labelled«
+    if (q === "roots" || q === "ext") {
+      selectRow(id);
+      view.draw();
+    }
+  }
+
   function openRowMenu(id, anchor) {
     const it = item(id);
     const o = modelItem(id);
@@ -880,15 +1327,8 @@ export function createCalculator(root, opts) {
       }
       if (tool === "label") it.label = it.label === false;
       if (tool === "table") {
-        const idx = state.items.indexOf(it);
         closePop();
-        const seq = o?.plot === "seq" ? o.seq : null;
-        const cols = seq ? [{ name: o.varName, values: Array.from({ length: 10 }, (_, i) => seq.n0 + i) }, { name: o.fname, values: [] }] : [{ name: "x", values: [-2, -1, 0, 1, 2] }, { name: "y", values: [] }];
-        state.items.splice(idx + 1, 0, { id: newId(), type: "table", ref: it.id, color: it.color, cols });
-        commit();
-        renderList();
-        refresh();
-        return;
+        return addValueTable(it, o);
       }
       if (tool === "dup") {
         const idx = state.items.indexOf(it);
@@ -909,12 +1349,23 @@ export function createCalculator(root, opts) {
     });
   }
 
+  // 6,02214076E23 → 6,02214076 · 10²³ (napis; vrednost vrstice ostane v zapisu kalkulatorja)
+  const SUPD = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const recentLabel = (x) => String(x).replace(/E(-?\d+)$/, (m, e) => ` · 10${[...e].map((c) => SUPD[c]).join("")}`).replace(/^-/, "−");
+  // skupna zgodovina zavihkov (opts.recent): zadnji številski izidi kot vrstice menija »Dodaj«
+  function recentRows() {
+    const src = { sci: "sc.modeSci", graph: "sc.modeGraph", tools: "sc.toolsMode", pse: "sc.pseMode", formulas: "sc.formMode" };
+    const rec = (opts.recent?.() || []).filter((r) => /^-?[\d.,]+(?:E-?\d+)?$/.test(r.text)).slice(0, 4);
+    if (!rec.length || state.zapis !== 3) return "";
+    return `<div class="gc-pop-h">${esc(t("gc.addRecent"))}</div>` + rec.map((r) => `<button type="button" class="gc-menu-row" data-add="recent" data-v="${esc(r.text)}">${icon("calculator")}<span>${esc(recentLabel(r.text))} <span class="muted">· ${esc(t(src[r.src] || "sc.modeSci"))}</span></span></button>`).join("");
+  }
+
   function openAddMenu(anchor) {
     const html = `
       <button type="button" class="gc-menu-row" data-add="expr">${icon("square-function")}<span>${esc(t("gc.addExpr"))}</span></button>
       <button type="button" class="gc-menu-row" data-add="slider">${icon("sliders-horizontal")}<span>${esc(t("gc.addSlider"))}</span></button>
       <button type="button" class="gc-menu-row" data-add="table">${icon("table")}<span>${esc(t("gc.addTable"))}</span></button>
-      <button type="button" class="gc-menu-row" data-add="note">${icon("text")}<span>${esc(t("gc.addNote"))}</span></button>`;
+      <button type="button" class="gc-menu-row" data-add="note">${icon("text")}<span>${esc(t("gc.addNote"))}</span></button>${recentRows()}`;
     openPop(html, anchor, (e) => {
       const b = e.target.closest("[data-add]");
       if (!b) return;
@@ -922,10 +1373,11 @@ export function createCalculator(root, opts) {
       const idx = state.items.length - 1;
       const kind = b.dataset.add;
       if (kind === "expr") insertAfter(idx);
-      if (kind === "slider") {
+      if (kind === "slider" || kind === "recent") {
         const used = new Set(state.items.map((x) => /^\s*([a-wz])\s*=/.exec(x.text || "")?.[1]));
         const name = "abcdkmnpqsuvw".split("").find((c) => !used.has(c)) || "a";
-        insertAfter(idx, { text: `${name} = 1` });
+        // izid iz drugega zavihka (skupna zgodovina): drsnik z vrednostjo izida
+        insertAfter(idx, { text: `${name} = ${kind === "recent" ? b.dataset.v.replace(/E(-?\d+)$/, "·10^($1)") : 1}` }); // MAT-12: ne »2E-5« (E je lahko drsnik)
       }
       if (kind === "table") {
         const n = state.items.filter((x) => x.type === "table").length + 1;
@@ -973,6 +1425,8 @@ export function createCalculator(root, opts) {
     view.selected = null;
     view.shown = [];
     view.trace = null;
+    $(".gc-use").hidden = true;
+    resetFit();
     renderList();
     refresh();
     view.view = view.squared(state.view);
@@ -980,6 +1434,70 @@ export function createCalculator(root, opts) {
     updateBar();
     scheduleSave();
     if (state.items.some((x) => x.slider?.play)) animate();
+  }
+
+  // ---------- »Uporabi v računu« (graf → znanstveni kalkulator) ----------
+  // Število za vnos v kalkulator: 12 mest, zapis kalkulatorja (vejica ali pika), brez »e« in brez šuma 0,30000000004.
+  const numIn = (v) => {
+    let s = String(Number(v.toPrecision(12)));
+    if (/e/.test(s)) s = s.replace(/e([+-]?)(\d+)/, (m, sg, d) => `·10^(${sg === "-" ? "-" : ""}${d})`);
+    return comma() ? s.replace(".", ",") : s;
+  };
+  // ∫(f; a; b) s telesom vrstice (zapis 3 je isti kot v znanstvenem kalkulatorju); null, če f uporablja drsnike
+  function areaText(o, it) {
+    if (!o || state.zapis !== 3) return null;
+    const body = o.ast2 || o.body;
+    const v = o.varName || "x";
+    if (!body || [...freeVars(body)].some((w) => w !== v)) return null;
+    const m = /=(?!=)\s*(.*)$/s.exec(String(it.text || ""));
+    const f = m ? m[1].trim() : String(it.text || "").trim();
+    let ufn = false;
+    walk(body, (n) => n.k === "ufn" && (ufn = true)); // klic funkcije grafa (f(x) + 1): kalkulator je ne pozna
+    if (!f || ufn) return null;
+    // graf v stopinjah: v kalkulatorju so integrali v radianih, zato sin(x) → sin((x)°) (isti pomen)
+    const sub = v !== "x" ? null : state.settings.deg ? degreesToCalc(f) : f;
+    if (!sub) return null;
+    const [a, b] = it.tools.area;
+    return `∫(${sub}; ${numIn(Math.min(a, b))}; ${numIn(Math.max(a, b))})${a > b ? "·(-1)" : ""}`;
+  }
+  // označena točka na grafu: gumba x = … in y = …
+  const useBox = $(".gc-use");
+  function showUse(p) {
+    if (!opts.useInCalc || !p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+      useBox.hidden = true;
+      return;
+    }
+    const kind = p.types?.length ? `${p.types.map((k) => t(`gc.poi.${k}`)).join(", ")}: ` : "";
+    const b = (n, v) => `<button type="button" class="sc-act gc-use-btn" data-use="${esc(numIn(v))}" aria-label="${esc(t("gc.useValue", { v: `${n} = ${fmt(v, 8)}` }))}">${icon("calculator")}<span>${tex(`${n} = ${fmt(v, 8).replace("−", "-").replace(",", "{,}")}`)}</span></button>`;
+    useBox.innerHTML = `<span class="gc-use-h">${esc(kind)}${esc(t("gc.useInCalc"))}</span><span class="gc-use-row">${b("x", p.x)}${b("y", p.y)}</span>`;
+    useBox.hidden = false;
+  }
+  useBox.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-use]");
+    if (b) opts.useInCalc?.(b.dataset.use);
+  });
+  // opomba k grafu iz znanstvenega kalkulatorja: sporočilo kalkulatorja (divergenten integral) ali razlaga okna
+  function noteText(p, message) {
+    if (p.message && message) return message;
+    if (p.message && !p.note) return ""; // sporočilo napake brez besedila (npr. iz starejše vrstice): le graf
+    if (!p.note) return "";
+    const v = {};
+    for (const [k, x] of Object.entries(p.note.vars || {})) v[k] = typeof x === "number" ? (x === Infinity ? "∞" : x === -Infinity ? "−∞" : fmt(x)) : x;
+    return t(p.note.key, v);
+  }
+
+  // Znana konstanta formule (g, c, G, N_A …; formula-calc.js formulaConstant): drsnik s pravo vrednostjo na sredini
+  // (od 0 do dvakratne vrednosti). Zelo majhne (h = 6,6·10⁻³⁴) ne gredo v drsnik brez zapisa z »e«: stalna vrednost.
+  function constRow(n, v) {
+    if (typeof v !== "number" || !Number.isFinite(v) || v === 0) return null;
+    const dec = (x) => (comma() ? x.replace(".", ",") : x);
+    const e = Math.floor(Math.log10(Math.abs(v)));
+    if (e < -11) {
+      const m = Number((v / 10 ** e).toPrecision(12));
+      return { id: newId(), type: "expr", text: `${n} = ${dec(String(m))}·10^(${e})` };
+    }
+    const step = 10 ** (e - 3);
+    return { id: newId(), type: "expr", text: `${n} = ${dec(sliderText(v, 10 ** Math.max(e - 9, -20)))}`, slider: { min: Number(sliderText(v - Math.abs(v), step)), max: Number(sliderText(v + Math.abs(v), step)), step } };
   }
 
   // shranjeni grafi na strežniku (po učencu)
@@ -994,6 +1512,8 @@ export function createCalculator(root, opts) {
       e.preventDefault();
       const title = e.target.title.value.trim() || defaultTitle();
       state.title = title;
+      // shranjen graf je učenčev: vrstice iz izračuna ali naloge (auto) ostanejo tudi ob odhodu
+      for (const it of state.items) delete it.auto;
       try {
         const body = { title, data: { ...state }, thumb: await thumb() };
         // že shranjen graf posodobimo; če ga medtem ni več, ga shranimo znova
@@ -1038,7 +1558,7 @@ export function createCalculator(root, opts) {
         const g = await opts.api(`/api/students/${sid}/graphs/${open.dataset.open}`).catch((err) => (opts.toast?.(err.message), null));
         if (!g) return;
         closePop();
-        loadState({ ...g.data, title: g.title, savedId: g.id });
+        loadState({ ...g.data, items: (g.data?.items || []).map(({ auto, ...it }) => it), title: g.title, savedId: g.id });
         return;
       }
       const del = e.target.closest("[data-del]");
@@ -1138,10 +1658,12 @@ export function createCalculator(root, opts) {
     const v = state.view;
     const num = (x) => fmt(Number(x.toPrecision(4)));
     const html = `<div class="gc-pop-h">${esc(t("gc.settings"))}</div>
-      ${chk("grid", t("gc.grid"))}${chk("minor", t("gc.minor"))}${chk("numbers", t("gc.numbers"))}${chk("arrows", t("gc.arrows"))}${chk("square", t("gc.square"))}
+      ${chk("grid", t("gc.grid"))}${chk("minor", t("gc.minor"))}${chk("numbers", t("gc.numbers"))}${chk("arrows", t("gc.arrows"))}${chk("square", t("gc.square"))}${chk("asym", t("gc.asym"))}${chk("curveLabels", t("gc.curveLabels"))}
       <label class="gc-check"><input type="checkbox" data-set="piX" ${st.piX ? "checked" : ""}> ${esc(t("gc.piX"))}</label>
       <div class="gc-pop-h">${esc(t("gc.angles"))}</div>
       <div class="seg gc-seg"><button type="button" data-deg="0" class="${st.deg ? "" : "active"}">${esc(t("gc.rad"))}</button><button type="button" data-deg="1" class="${st.deg ? "active" : ""}">${esc(t("gc.deg"))}</button></div>
+      <div class="gc-pop-h">${esc(t("gc.fontSize"))}</div>
+      ${izbiraPisave(t, esc)}
       <div class="gc-pop-h">${esc(t("gc.axisLabels"))}</div>
       <div class="gc-win"><input data-lab="xLabel" value="${esc(st.xLabel ?? "x")}" maxlength="12" aria-label="x"><input data-lab="yLabel" value="${esc(st.yLabel ?? "y")}" maxlength="12" aria-label="y"></div>
       <div class="gc-pop-h">${esc(t("gc.window"))}</div>
@@ -1152,6 +1674,7 @@ export function createCalculator(root, opts) {
         <label>${tex("y_{\\max}")}<input data-win="ymax" value="${esc(num(v.ymax))}" inputmode="decimal"></label>
       </div>`;
     openPop(html, anchor, (e) => {
+      if (izberiPisavo(e)) return;
       const d = e.target.closest("[data-deg]");
       if (d) {
         st.deg = d.dataset.deg === "1";
@@ -1188,6 +1711,12 @@ export function createCalculator(root, opts) {
     if (!b) return;
     const act = b.dataset.act;
     if (act === "add") openAddMenu(b);
+    // DEG/RAD v glavi kot v Znanstvenem (predlog 1, j 27. 11.): vedno viden, brez opombe v seznamu
+    if (act === "angle" && state.settings.deg !== (b.dataset.deg === "1")) {
+      state.settings.deg = b.dataset.deg === "1";
+      commit();
+      refresh();
+    }
     if (act === "undo" && undo.length) {
       redo.push(JSON.stringify(state));
       restore(undo.pop());
@@ -1203,6 +1732,7 @@ export function createCalculator(root, opts) {
     if (act === "settings") openSettings(b);
     if (act === "zoomin") view.zoomAt(0.6, undefined, undefined, true);
     if (act === "zoomout") view.zoomAt(1 / 0.6, undefined, undefined, true);
+    if (act === "home" || act === "fit") resetFit();
     if (act === "home") view.animateTo(view.squared(emptyState().view));
     if (act === "fit") {
       const v = view.fitBounds();
@@ -1254,7 +1784,10 @@ export function createCalculator(root, opts) {
   const onKeyboard = (e) => {
     const on = !!e.detail?.open && root.contains(e.detail.field);
     root.classList.toggle("kp-open", on);
-    if (on) e.detail.field.scrollIntoView?.({ block: "nearest" });
+    if (!on) return;
+    // po spremembi postavitve (seznam se ob tipkovnici skrči): vrstica v urejanju v vidnem delu seznama
+    const row = e.detail.field.closest?.(".gc-row") || e.detail.field;
+    requestAnimationFrame(() => requestAnimationFrame(() => row.scrollIntoView?.({ block: "nearest" })));
   };
   window.addEventListener("evklid:tipkovnica", onKeyboard);
 
@@ -1279,14 +1812,148 @@ export function createCalculator(root, opts) {
       if (!exprs.length) return;
       const s = emptyState();
       s.title = title;
-      s.items = exprs.map((text, i) => ({ id: newId(), type: "expr", text, color: i % PALETTE.length }));
+      s.items = exprs.map((text, i) => ({ id: newId(), type: "expr", text, color: i % PALETTE.length, auto: 1 }));
       view.resize();
       loadState(s);
+      markAuto();
       const v = view.fitBounds();
       if (v) {
         state.view = view.squared(v, "y");
         view.draw();
       }
+    },
+    /**
+     * Odhod iz kalkulatorja (zaprto okno ali drug zavihek aplikacije, kalkulator-zaslon.js): izbriše izraze, ki jih je
+     * dodala naloga, inštruktor ali »Pokaži na grafu« (auto), da se ob naslednjem obisku ne podvajajo (j 3. 12. 2026).
+     * Učenčevi in spremenjeni izrazi ostanejo; izbris je v razveljavi.
+     */
+    pospravi() {
+      if (!state.items.some((x) => x.auto)) return false;
+      const next = clone(state);
+      next.items = next.items.filter((x) => !x.auto);
+      if (!next.items.length) next.items = emptyState().items;
+      next.view = emptyState().view; // brez povečave na izbrisano nalogo (kot ob ponovnem nalaganju)
+      loadState(next);
+      return true;
+    },
+    /** Definicije grafa za znanstveni kalkulator (»Iz grafa: a = 2, f(x)«): drsniki in vrednosti, funkcije ene črke. */
+    shared() {
+      const vars = {};
+      const funcs = {};
+      if (state.zapis !== 3) return { vars, funcs }; // drug zapis bi v kalkulatorju pomenil drugo
+      for (const o of model?.items || []) {
+        if ((o.kind === "slider" || o.kind === "define") && typeof o.value === "number" && Number.isFinite(o.value)) vars[o.name] = o.value;
+        if (o.kind === "func" && o.params?.length === 1 && /^[A-Za-z]$/.test(o.fname) && /^[A-Za-z]$/.test(o.params[0])) {
+          const m = /=(?!=)\s*(.*)$/s.exec(String(o.src.text || ""));
+          if (m && m[1].trim()) funcs[o.fname] = { param: o.params[0], body: m[1].trim() };
+        }
+      }
+      return { vars, funcs, angle: state.settings.deg ? "deg" : "rad" };
+    },
+    /**
+     * Formula iz zbirke na grafu ({ lhs, rhs, v } iz formula-calc.js formulaPlot): vrstica »s(t) = v₀ t + …«
+     * (ime je leva stran, če je prosta črka) in drsniki za ostale količine (vrednost 1). Doda k trenutnemu grafu.
+     */
+    addFormula({ lhs, rhs, v, consts = {} }) {
+      const used = new Set(state.items.map((x) => /^\s*([A-Za-zα-ωΑ-Ω](?:_\w+)?)\s*[(=]/.exec(String(x.text || ""))?.[1]).filter(Boolean));
+      const ok = (n) => /^[A-Za-zα-ωΑ-Ω]$/.test(n) && !["x", "y", "r", "θ", "e", v].includes(n) && !used.has(n) && !new RegExp(`(^|[^\\p{L}_])${n}(?![\\p{L}_₀-₉])`, "u").test(rhs);
+      const name = [lhs, "f", "g", "h", "p", "q", "u", "w", "F", "G", "H"].find(ok);
+      if (!name) return false;
+      const next = clone(state);
+      next.items = next.items.filter((x) => x.type !== "expr" || String(x.text || "").trim() || x.slider);
+      const fid = newId();
+      next.items.push({ id: fid, type: "expr", text: `${name}(${v}) = ${rhs}`, color: 0 });
+      loadState(next);
+      // ostale količine formule: drsniki (kot gumb »Dodaj drsnik«)
+      const o = modelItem(fid);
+      if (o?.missing?.length) {
+        const at = state.items.findIndex((x) => x.id === fid);
+        state.items.splice(at, 0, ...o.missing.map((n) => constRow(n, consts[n]) || { id: newId(), type: "expr", text: `${n} = 1` }));
+        renderList();
+        refresh();
+      }
+      const it = item(fid);
+      it.color = nextColor();
+      commit();
+      refresh();
+      // okno kot pri grafih v odgovorih (okno.js): ničle, ekstremi, asimptote; premica skozi izhodišče ni 1 enota velika
+      const fit = fitModelView(model, { W: view.W, H: view.H }) || view.fitBounds();
+      if (fit) {
+        state.view = fit;
+        state.settings = { ...state.settings, square: false };
+        view.view = fit;
+        commit();
+        view.draw();
+      }
+      return true;
+    },
+    /**
+     * »Pokaži na grafu« iz znanstvenega kalkulatorja (public/graph/v-graf.js): doda vrstice k trenutnemu grafu
+     * (ne pobriše ga; v razveljavi), vključi orodja in okno pokaže zanimiv del. req: { text, env, message?, simple? }.
+     * Vrne true, če je graf narisan.
+     */
+    async showPlan(req) {
+      const { graphPlan } = await import("./v-graf.js");
+      view.resize();
+      // isti izračun še enkrat (j 3. 12. 2026: »naj se grafi ne podvajajo«): ključ so vrstice izračuna z vstavljenimi
+      // spremenljivkami in Ans (brez učenčevih vrstic, da je ime funkcije vedno enako); prejšnje vrstice istega izračuna
+      // se zamenjajo, ne podvojijo
+      const opt = { deg: !!state.settings.deg, W: view.W, H: view.H, simple: !!req.simple };
+      const own = state.items.filter((x) => x.type === "expr" && !x.auto).map((x) => String(x.text || ""));
+      const c0 = graphPlan(req.text, req.env, { ...opt, texts: own });
+      const key = c0 ? JSON.stringify(c0.items.map((x) => [x.type, x.text, x.tools || null])) : null;
+      const texts = state.items.filter((x) => x.type === "expr" && !(key && x.auto === key)).map((x) => String(x.text || ""));
+      const p = graphPlan(req.text, req.env, { texts, deg: !!state.settings.deg, W: view.W, H: view.H, simple: !!req.simple });
+      if (!p) {
+        opts.toast?.(t("gc.fromSci.none"));
+        return false;
+      }
+      const next = clone(state);
+      next.items = next.items.filter((x) => !(key && x.auto === key) && (x.type !== "expr" || String(x.text || "").trim() || x.slider));
+      const used = next.items.map((x) => x.color);
+      const same = (x) => `${String(x.text || "").replace(/\s+/g, "")}|${JSON.stringify(x.tools || {})}`;
+      const have = new Set(next.items.filter((x) => x.type === "expr").map(same));
+      let added = 0;
+      let c = 0;
+      const color = () => {
+        while (used.includes(c % PALETTE.length) && c < PALETTE.length) c++;
+        used.push(c % PALETTE.length);
+        return c++ % PALETTE.length;
+      };
+      for (const it of p.items) {
+        if (it.type === "expr" && have.has(same(it))) continue; // isti izraz (z istimi orodji) je že na grafu
+        // auto: vrstica izračuna; ob odhodu iz kalkulatorja se izbriše (pospravi), spremenjena ostane
+        const row = { id: newId(), color: color(), ...it, auto: key || 1 };
+        if (row.label === undefined) delete row.label;
+        next.items.push(row);
+        added++;
+      }
+      // spremenjena nastavitev grafa: kratka opomba (učenec ve, zakaj se je graf spremenil; j, 24. 11. 2026)
+      const changed = [];
+      if (p.deg !== undefined && p.deg !== !!state.settings.deg) {
+        next.settings = { ...next.settings, deg: p.deg }; // vidno na stikalu DEG/RAD v glavi (brez opombe)
+      }
+      if (p.view) {
+        next.view = p.view;
+        const wide = Math.abs(Math.log(((p.view.ymax - p.view.ymin) / view.H) / ((p.view.xmax - p.view.xmin) / view.W))) > Math.log(1.6);
+        if ((!p.square || wide) && state.settings.square !== false) {
+          next.settings = { ...next.settings, square: false };
+          changed.push(t("gc.fromSci.noSquare"));
+        }
+      }
+      const note = [noteText(p, req.message), ...changed].filter(Boolean).join(" ");
+      if (note) next.items.splice(next.items.length - added, 0, { id: newId(), type: "note", text: note, auto: key || 1 });
+      loadState(next);
+      markAuto();
+      if (p.view) {
+        state.view = view.squared(p.view);
+        view.view = state.view;
+        view.draw();
+      }
+      list.querySelectorAll(".gc-note-in").forEach(autoGrow); // opomba v celoti (sicer ena vrstica)
+      const last = state.items[state.items.length - 1];
+      if (last) list.querySelector(`[data-id="${last.id}"]`)?.scrollIntoView({ block: "nearest" });
+      return true;
     },
     resize() {
       view.resize();

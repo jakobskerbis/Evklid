@@ -1,4 +1,4 @@
-// Od kod je učenec prišel (server/rast.js): oznaka iz povezave se shrani ob prvem obisku in gre zraven,
+// Od kod je učenec prišel (server/pilot/rast.js): oznaka iz povezave se shrani ob prvem obisku in gre zraven,
 // ko se ustvari profil. Samo v tem brskalniku (localStorage), brez piškotkov; po 30 dneh se pozabi.
 const KEY = "evklid_vir";
 const KEEP_MS = 30 * 86400000;

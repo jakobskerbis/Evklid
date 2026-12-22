@@ -257,7 +257,6 @@ export function destilacija(el) {
   const trayY = [52, 92, 132, 172, 212]; // od zgoraj: plin (vrh), bencin, petrolej, dizel, olja
   const colX = 110, colW = 70, bottom = 250;
   const tAt = (y) => 30 + ((y - 40) / (bottom - 40)) * (Tf - 30); // temperatura v koloni
-  const fracOf = (bp) => FRAKCIJE.findIndex((f) => bp < f[4]);
   const spawn = () => {
     const n = Math.round(clamp(Math.exp(rnd(0, Math.log(45))), 1, 45));
     mols.push({ n, bp: bpOf(n), x: colX + rnd(10, colW - 10), y: bottom - 6, st: "up" });

@@ -80,15 +80,16 @@ T tkivo(vec2 p, float px) {
     float dj = sdElipsa(rot(f.w) * q, vec2(4.0, 1.1));
     if (dj < px) { t.dye.x += 0.9 * pokrij(dj, px); if (dj < 0.0) { t.snov = S_JEDRO; t.tip = C_FIBROBLAST; t.jedro = dj; t.jc = f.yz; t.cc = f.yz; t.cid = vec2(f.w, 1.0); } }
     // znojnice: klopčič cevk v globoki usnjici
+    // klopčič izbere cele cevke (po njihovem središču), da ga rob klopčiča ne odreže
     if (g > 900.0) {
-      vec2 c0 = vec2(floor(p.x / 600.0) * 600.0 + 300.0, ys - H - 1250.0);
-      if (length(p - c0) < 150.0) {
-        vec4 k = krogci(p, 34.0, 13.0, 16.0, 0.9, 23.0);
+      vec4 k = krogci(p, 34.0, 13.0, 16.0, 0.9, 23.0);
+      vec2 c0 = vec2(floor(k.y / 600.0) * 600.0 + 300.0, -155.0);
+      if (length(k.yz - c0) < 150.0) {
         if (k.x < 0.0) {
           vec2 kq = p - k.yz;
           float r0 = length(kq);
           float Rt = r0 - k.x;
-          T c = cevka(kq, 4.0, Rt, 7.0, 0.55, C_ZLEZNA, vec2(k.w), p, px);
+          T c = cevka(kq, 5.0, Rt, 7.0, 0.55, C_ZLEZNA, vec2(k.w), p, px);   // svetlina 5 µm: celice ob njej niso raztegnjene (TEM)
           return c;
         }
       }

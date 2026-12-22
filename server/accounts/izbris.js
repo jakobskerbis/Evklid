@@ -1,13 +1,14 @@
 // Izbris profilov in računa iz baze: ena pot za DELETE /api/account, prevzem nepotrjenega računa (#747, pregled 2)
-// in samodejni izbris nepotrjenih računov (server/zasebnost.js deleteStaleUnverified). Podatki profilov gredo s
+// in samodejni izbris nepotrjenih računov (server/varnost/zasebnost.js deleteStaleUnverified). Podatki profilov gredo s
 // profilom (ON DELETE CASCADE iz students), poraba na omrežju ostane zapisana (guest_spent, server/accounts/guest.js
 // snapshotParent), dnevnik dostopov ostane brez povezave na račun. Kliče se znotraj transakcije klicatelja ali
 // s transaction: true (BEGIN IMMEDIATE ... COMMIT).
-// Vsak izbris se zapiše še v seznam izbrisov zunaj baze (server/kopije.js dodajIzbrise), da ga ponovitevIzbrisov()
+// Vsak izbris se zapiše še v seznam izbrisov zunaj baze (server/varnost/kopije.js dodajIzbrise), da ga ponovitevIzbrisov()
 // ob zagonu ponovi, če obnova iz kopije vrne izbrisane vrstice.
-import { detachAudit, audit } from "../dnevnik-dostopov.js";
+import { detachAudit, audit } from "../varnost/dnevnik-dostopov.js";
 import { GuestQuota } from "./guest.js";
-import { dodajIzbrise, beriIzbrise, brezPrezrtih } from "../kopije.js";
+import { dodajIzbrise, beriIzbrise, brezPrezrtih } from "../varnost/kopije.js";
+import { zVarnimBrisanjem } from "../priprava/shramba.js";
 
 const hasTable = (db, t) => !!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(t);
 // Datoteka baze (prazno za :memory:); seznam izbrisov leži ob njej.
@@ -39,7 +40,8 @@ export function zapisiIzbris(db, z, log = console) {
 // nepotrjenega računa ne da nove brezplačne kvote. Vrne število izbrisanih profilov.
 export function eraseProfiles(db, parentId, { guests = null } = {}) {
   (guests || new GuestQuota(db)).snapshotParent(parentId);
-  return Number(db.prepare("DELETE FROM students WHERE parent_id = ?").run(parentId).changes);
+  // secure_delete: šifrirani izvirniki priprav na test (kaskada) ne ostanejo v prostih straneh baze.
+  return zVarnimBrisanjem(db, () => Number(db.prepare("DELETE FROM students WHERE parent_id = ?").run(parentId).changes));
 }
 
 // Ves račun: profili, račun, povezava dnevnika dostopov. before(): dodatni koraki v isti transakciji (pilot).

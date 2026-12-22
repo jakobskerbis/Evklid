@@ -2,7 +2,7 @@
 // preizkus znanja), ne le v zavihku Račun (j 2026-11-16, korak 6 načrta pilota). Povezava je ista kot v Računu
 // (/api/account → referral.url); strežnika ta kartica ne spreminja. Pravila (povabiSme):
 // - samo prijavljen račun (ne gost) z znano letnico imetnika in profila, oba 15 let zagotovo dopolnjena
-//   (tekoče leto − letnica > 15, kot server/pilot-naloge.js photoAllowed);
+//   (tekoče leto − letnica > 15, kot server/pilot/pilot-naloge.js photoAllowed);
 // - ne v aplikaciji iz trgovine (EvklidApp/ v User-Agent): nagrada je vezana na plačilo na spletu;
 // - največ enkrat na 7 dni na profil in ne 7 dni po »Ne zdaj« (localStorage evklid.povabi.<id>);
 // - nagrado (mesec brezplačno) omeni le, ko plačila delujejo (acc.billing), račun ni v pilotu in imetnik ni mladoleten.

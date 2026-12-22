@@ -38,9 +38,23 @@ export function normUnit(u) {
   return unitForm(u).toLowerCase();
 }
 
-// Ista enota? Velikost črke večinoma ne spremeni pomena (l/L, °C/°c, km/h/Km/h, Hz/hz, M/S, Min, Mol),
+// Ista enota? Velikost črke večinoma ne spremeni pomena (l/L, °C/°c, km/h/Km/h, Hz/hz, M/S, Min, Mol, pa),
 // pri m/M kot predponi pa ga: ms ≠ Ms, mA ≠ MA, mJ ≠ MJ, mm ≠ Mm (razlika je milijardo-krat).
 // Predpona je m/M, ki mu sledi črka in ni začetek »min« ali »mol«; sam m (»M/S«, »M2«, »DM3«) je meter.
+// Enako ob drugi predponi ali enoti: pF ≠ PF (piko/peta), mL ≠ ML/Ml, Pa ≠ pA (pikoamper) (AUDIT-078).
+// le pogoste predpone: »as« (atosekunda), »daN«, »ha« bi zavrnili zapis, ki ga učenec ni mislil kot predpono
+const SI_PREDPONA = { p: -12, n: -9, µ: -6, μ: -6, u: -6, m: -3, c: -2, d: -1, k: 3, M: 6, G: 9, T: 12, P: 15 };
+const SI_ENOTA = new Set(["m", "g", "s", "A", "K", "mol", "cd", "N", "Pa", "J", "W", "C", "V", "F", "Ω", "ohm", "H", "T", "Hz", "L", "l", "eV", "Wb", "S", "Gy", "Sv", "Bq", "lx", "lm", "bar", "t", "h", "min", "rad", "sr", "cal", "Wh"]);
+// »pA« → { e: -12, u: "A" }; brez predpone ali neveljavno → null (enota brez predpone se ne primerja)
+function predponaEnote(t) {
+  if (SI_ENOTA.has(t)) return null;
+  const p = t.slice(0, 1);
+  return p in SI_PREDPONA && t.length > 1 && SI_ENOTA.has(t.slice(1)) ? { e: SI_PREDPONA[p], u: t.slice(1).replace(/^L$/, "l") } : null;
+}
+function enotaPomen(t) {
+  if (SI_ENOTA.has(t)) return { e: 0, u: t.replace(/^L$/, "l") };
+  return predponaEnote(t);
+}
 export function sameUnit(a, b) {
   const x = unitForm(a);
   const y = unitForm(b);
@@ -53,6 +67,20 @@ export function sameUnit(a, b) {
     // Razlika m/M šteje le, če se preostanek enote ujema tudi v velikosti črk (mJ/MJ, mm/Mm).
     // »MM«, »MG«, »mhz«: učenec ne pazi na velikost črk, zato zapis sprejmemo.
     if (x.slice(0, i) + x.slice(i + 1) === y.slice(0, i) + y.slice(i + 1)) return false;
+  }
+  // AUDIT-078: učenčev del je enota s predpono, ki pomeni kaj drugega kot pričakovana znana enota (»PF« za pF, »pA«
+  // za Pa, »ML«/»Ml« za mL). Pričakovani del ni znana enota (»mM«, »Ns«): brez te primerjave. Ista predpona, osnova le
+  // v drugi velikosti (»mS« za ms): siemens/sekunda ni zamenjava, ki bi jo učenec mislil.
+  const deli = (u) => u.split(/[^\p{L}Ωµμ]+/u);
+  const xs = deli(x);
+  const ys = deli(y);
+  for (let i = 0; i < xs.length; i++) {
+    if (xs[i] === ys[i]) continue;
+    const u = predponaEnote(ys[i]);
+    const p = enotaPomen(xs[i]);
+    // vse velike črke (»PA« za Pa, »MS« za ms) z osnovo v drugi velikosti: zdrs velikih črk kot »MM«, »KPA«
+    if (u && p && ys[i] === ys[i].toUpperCase() && u.u !== p.u) continue;
+    if (u && p && (u.e !== p.e || u.u.toLowerCase() !== p.u.toLowerCase())) return false;
   }
   return true;
 }
@@ -182,12 +210,55 @@ function exprValue(input, math, { own = true, dot = false } = {}) {
   }
 }
 
-// Je vrednost enaka pravemu rezultatu (točno ali, pri zahtevanem zaokroževanju, zaokroženo enako)?
+// Razpon združljivih odgovorov pri zaokroženih podatkih (docs/preverjanje/enotna-semantika.md § 10, j 20. 12. 2026
+// »Sprejmi vse združljive«): avtor naloge zapiše answer.interval = [lo, hi] (zaprt, zaokrožen kot zahteva naloga, vsebuje
+// value). Vsak odgovor lo ≤ x ≤ hi je pravilen (SEM-116: 25 dijakov s povprečjem 3,4 in 23 s 4,2 → 3,73 … 3,83).
+function inInterval(ans, v) {
+  const iv = ans.interval;
+  if (!Array.isArray(iv) || iv.length !== 2 || !iv.every(Number.isFinite) || iv[0] > iv[1] || !Number.isFinite(v)) return false;
+  const eps = 1e-9 * Math.max(1, Math.abs(iv[0]), Math.abs(iv[1]));
+  return v >= iv[0] - eps && v <= iv[1] + eps;
+}
+
+// Je vrednost enaka pravemu rezultatu (točno ali, pri zahtevanem zaokroževanju, zaokroženo enako) ali v razponu?
 function sameValue(ans, v) {
   const d = ans.decimals;
+  if (inInterval(ans, v)) return true;
   return [ans.value, ...(ans.alsoAccept || [])].some(
     (e) => Math.abs(v - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) || (d !== undefined && d !== null && Math.abs(roundHalfUp(v, d) - roundHalfUp(e, d)) < 1e-9),
   );
+}
+
+// ---------- odstotki in ulomki pri nalogi brez enote (MAT-09, MAT-24, 17. 12. 2026) ----------
+// Pri nalogi brez enote je »35 %« število 0,35 (kot v kalkulatorju), »0,35 %« pa 0,0035. Izjema: vprašanje samo sprašuje
+// po odstotkih (»Koliko odstotkov …?«, »efficiency in %«) in generator hrani število odstotkov brez enote; tam »%« ostane
+// oznaka. Vprašanje = stavek z »?« ali z ukazom (Izračunaj, Find …); odstotki v podatkih se ne štejejo.
+const PCT_SUFFIX = { "%": 100, "‰": 1000 };
+const ASK_SENTENCE = /\?|^\s*(?:what|how)(?!\p{L})|(?<!\p{L})(?:izračunaj|določi|zapiši|izrazi|podaj|find|calculate|determine|express|give)(?!\p{L})|ज्ञात कीजिए|कितन/iu;
+const PCT_WORD = /odstot|procent|promil|percent|प्रतिशत|%|‰/i;
+// »20 % od 50«, »20 odstotkov«: odstotki v podatkih, ne v tem, po čem se sprašuje (SEM-083)
+const DATA_PCT = /\d(?:[,.]\d+)?(?:\s|\\[,;:! ])*(?:\\?%|‰|(?:odstot|procent|percent|promil)\p{L}*)/giu;
+function asksPercent(text) {
+  const t = String(text || "")
+    .replace(/\$[^$]*\$/g, (m) => (/\d(?:\s|\\[,;:! ])*\\?%/.test(m) ? " " : /%|‰/.test(m) ? " % " : " "))
+    .replace(DATA_PCT, " ");
+  return t.split(/(?<=[.?!।])\s+/).some((x) => ASK_SENTENCE.test(x) && PCT_WORD.test(x));
+}
+// Naloga izrecno zahteva decimalni zapis (»Vpiši kot decimalno število«).
+const asksDecimal = (text) => /(?:zapiši|vpiši|podaj|izrazi)\s+(?:\p{L}+\s+){0,3}(?:kot|v)\s+decimaln|\(\s*decimaln|(?:as|in)\s+(?:a\s+)?decimal(?:\s+(?:number|form))?(?!\p{L})/iu.test(String(text || ""));
+// Okrajšan ulomek celih števil (»7/20«, ne »14/40«), ki ni prepisan iz besedila naloge (»Izračunaj 5 : 4« → »5/4«).
+function finalFraction(input, text) {
+  const m = /^\s*([+-]?\d+)\s*[/:÷]\s*(\d+)\s*$/.exec(westernDigits(String(input)).replace(/−/g, "-"));
+  if (!m || !text) return false;
+  const a = Number(m[1]);
+  const b = Number(m[2]);
+  if (b < 2 || gcd(Math.abs(a), b) !== 1) return false;
+  const t = westernDigits(String(text)).replace(/\s+/g, " ");
+  // račun z decimalnimi števili (»Izračunaj 98,12 + 14,13«): vaja iz decimalnega zapisa, ulomek ni končen odgovor
+  if (/\d(?:\{,\}|[,.])\d+\s*(?:[-+−·×:÷*]|\\cdot|\\times|\\div)\s*\(?\s*\d/.test(t)) return false;
+  const n = `${Math.abs(a)}`;
+  const sp = String.raw`(?:\s|\\[,;:! ]|[{}])*`; // »7\,:\,20«, »{7}/{20}«
+  return !new RegExp(String.raw`(?<!\d|\d[,.])${n}${sp}(?:[/:÷∶]|\\div|\\over|\\mathbin\{:\})${sp}${b}(?!\d|[,.]\d)|\\[dtc]?frac\s*\{?\s*-?\s*${n}\s*\}?\s*\{?\s*${b}(?!\d)`).test(t);
 }
 
 function checkNumber(ans, input, opts = {}) {
@@ -195,6 +266,15 @@ function checkNumber(ans, input, opts = {}) {
   // Znanstveni zapis je število (prej je »2,5·10^3« veljal kot 2,5 z namigom »1000-krat premajhen«).
   const sci = parseScientific(input, ans);
   if (sci) return checkParsed(ans, sci, opts);
+  // Mešano število (»4 1/2«, tudi iz »4½«) pri decimalnem odgovoru: prava vrednost je zapis kot pri količniku
+  // (»format«, ne poskus), napačna pa napaka (AUDIT-109; prej je bil »4 1/2« za 4,5 »napačno«).
+  // števec največ dvomesten: »1 000/4« je tisoč z razmikom, ne mešano število (pregled #1253)
+  const mix = /^([-−]?)(\d+)\s+(\d{1,2})\s*\/\s*(\d+)$/.exec(s);
+  if (mix && Number(mix[3]) < Number(mix[4]) && !ans.unit) {
+    const v = (mix[1] ? -1 : 1) * (Number(mix[2]) + Number(mix[3]) / Number(mix[4]));
+    if (sameValue(ans, v)) return { kind: "format", code: "chk.calcFully", message: "Vrednost je prava. Izračunaj jo še do konca in vpiši eno samo število." };
+    return { kind: "wrong", ...diagnose(ans, { value: v, decimals: 6, unit: "" }) };
+  }
   const q = clockLike(ans, s) ? null : parseQuotient(input, { dot: !!ans.dot });
   if (q) {
     // Količnik je zapisan prav, a število je treba še izračunati (»Izračunaj 5 : 4« z odgovorom »5 : 4« ne velja).
@@ -209,7 +289,9 @@ function checkNumber(ans, input, opts = {}) {
     const same = (e) =>
       Math.abs(q.value - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) ||
       (d !== undefined && d !== null && Math.abs(roundHalfUp(q.value, d) - roundHalfUp(e, d)) < 1e-9);
-    if (exacts.some(same)) {
+    if (exacts.some(same) || inInterval(ans, q.value)) {
+      // MAT-09: okrajšan ulomek (verjetnost »7/20«) je končen odgovor, razen ob zaokroževanju ali zahtevi po decimalnem zapisu.
+      if (!q.unit && (d === undefined || d === null) && !asksDecimal(opts.text) && finalFraction(input, opts.text)) return { kind: "correct" };
       // Brez zgleda s števili: zgled bi lahko bil ravno rešitev naloge.
       return { kind: "format", code: "chk.quotient", message: "Količnik je zapisan pravilno. Izračunaj ga še do konca in rezultat zapiši kot število." };
     }
@@ -233,6 +315,15 @@ function checkNumber(ans, input, opts = {}) {
   if (!p) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   // »2:3:4« pri nalogi brez enote: znak za deljenje ni enota (prej je veljalo kot 2).
   if (!ans.unit && /^[:÷∶/]/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
+  // MAT-09: »35 %« pri nalogi brez enote je 0,35 (»0,35 %« je 0,0035), razen ko vprašanje sprašuje po odstotkih.
+  // Brez besedila naloge (ustno, dnevna uganka) le, ko vrednost/100 velja, sama vrednost pa ne.
+  if (!ans.unit && PCT_SUFFIX[p.unit] && (opts.text ? !asksPercent(opts.text) : !sameValue(ans, p.value) && sameValue(ans, p.value / PCT_SUFFIX[p.unit]))) {
+    const f = PCT_SUFFIX[p.unit];
+    Object.assign(p, { value: p.value / f, decimals: effDecimals(p.value / f), unit: "" });
+    const r = checkParsed(ans, p, opts);
+    if (r.kind === "correct" && asksDecimal(opts.text)) return { kind: "format", code: "chk.decimalForm", message: "Vrednost je prava. Naloga zahteva decimalno število, zato jo zapiši brez znaka za odstotke." };
+    return r;
+  }
   // »2π cm«, »4\pi«: število krat π, enota ostane (pregled PR 786, G).
   const pi = /^(?:π|\\pi)(?![a-zA-Z])\s*/.exec(p.unit);
   if (pi) {
@@ -300,7 +391,8 @@ function unitIssue(ans, unit) {
 // ---------- pretvorba enot s predpono (j, 17. 11. 2026: »Sprejmi pravilno pretvorbo«) ----------
 // Pravilno pretvorjen rezultat v isti osnovni enoti z drugo predpono SI je pravilen (5,42 N = 5420 mN = 0,00542 kN),
 // razen če besedilo naloge zahteva enoto (unitRequired). Le predpone SI na isti osnovi; ² in ³ s pravo potenco
-// (cm² = 10⁻⁴ m²); L = dm³, mL = cm³. Ne med različnimi količinami, ne °C ↔ K, ne min/h/s, ne sestavljene enote (m/s).
+// (cm² = 10⁻⁴ m²); L = dm³, mL = cm³. Ne med različnimi količinami, ne °C ↔ K, ne min/h/s. Sestavljene enote (km/h ↔ m/s)
+// od 1. 12. 2026 da (j kartica, AUDIT-108): compoundUnit.
 // »da« (deka): dag = 10 g (250 dag = 2,5 kg).
 const SI_PREFIX = { G: 1e9, M: 1e6, k: 1e3, h: 1e2, da: 1e1, d: 1e-1, c: 1e-2, m: 1e-3, µ: 1e-6, μ: 1e-6, u: 1e-6, n: 1e-9, p: 1e-12 };
 const SI_BASES = ["mol", "Pa", "Hz", "eV", "Wh", "Bq", "Wb", "bar", "m", "g", "s", "V", "A", "W", "J", "N", "Ω", "C", "F", "T", "L", "l"];
@@ -326,22 +418,34 @@ export function siUnit(u) {
   return null;
 }
 // Faktor, s katerim se vrednost v enoti »from« pretvori v enoto »to«, ali null (ni ista količina ali ni pretvorbe).
+// Sestavljena enota »a/b« (km/h, m/s, cm/s, m/min, g/cm³): števec in imenovalec po siUnit, čas tudi v min in h
+// (AUDIT-108: 72 km/h pri 20 m/s je bil »Ta enota ni prava«, ker unitFactor ni poznal sestavljenih enot).
+const TIME_UNIT_S = { s: 1, min: 60, h: 3600 };
+function compoundUnit(u) {
+  const m = /^([^/]+)\/([^/]+)$/.exec(String(u || "").replace(/\s+/g, ""));
+  if (!m) return null;
+  const a = siUnit(m[1]);
+  const b = TIME_UNIT_S[m[2]] ? { base: "s", pow: 1, scale: TIME_UNIT_S[m[2]] } : siUnit(m[2]);
+  if (!a || !b) return null;
+  return { base: `${a.base}${a.pow}/${b.base}${b.pow}`, pow: 1, scale: a.scale / b.scale };
+}
 export function unitFactor(from, to) {
-  const a = siUnit(from);
-  const b = siUnit(to);
+  const a = siUnit(from) || compoundUnit(from);
+  const b = siUnit(to) || compoundUnit(to);
   if (!a || !b || a.base !== b.base || a.pow !== b.pow) return null;
   return a.scale / b.scale;
 }
 // Zahteva besedilo naloge točno to enoto? Previdno: da, če je enota v besedilu za »v«, »na«, »kot«, »in« (angl.),
 // »enotah«, »= ?«, »?«, ali v zahtevi »izrazi/zapiši/podaj/pretvori … v«. Številka z enoto (»5 kN«) ni zahteva.
 const escRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const CONVERT_TASK = /(?<!\p{L})(?:pretvori\p{L}*|izrazi\p{L}*|convert\p{L}*|express\p{L}*)(?!\p{L})/iu;
 export function unitRequired(text, unit) {
   if (!text || !unit) return false;
   const t = String(text).replace(/\\(?:mathrm|text|rm|mbox)\s*\{\s*([^{}]*?)\s*\}/g, "$1").replace(/\\[,;:! ]|~|\$/g, " ").replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³");
   const forms = new Set([unit, String(unit).replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³")]);
   return [...forms].some((u) => {
     const U = escRe(u.replace(/\s+/g, " ")).replace(/ /g, "\\s*");
-    return new RegExp(`(?:^|[\\s(])(?:v|na|kot|in|enotah?|enoti)\\s+(?:enot[aio]?\\s+)?${U}(?![\\p{L}\\d])|[=?]\\s*\\??\\s*(?:\\\\square|_+|\\.\\.\\.|…)?\\s*${U}(?![\\p{L}\\d])`, "u").test(t);
+    return new RegExp(`(?:^|[\\s(])(?:v|na|kot|in|enotah?|enoti|[Kk]oliko|[Hh]ow\\s+many)\\s+(?:enot[aio]?\\s+)?${U}(?![\\p{L}\\d])|[=?]\\s*\\??\\s*(?:\\\\square|_+|\\.\\.\\.|…)?\\s*${U}(?![\\p{L}\\d])`, "u").test(t);
   });
 }
 
@@ -349,7 +453,12 @@ function checkParsed(ans, p, opts = {}) {
 
   // Enota: pravilno pretvorjen rezultat (druga predpona iste osnove) se pretvori v enoto naloge in preveri naprej.
   let unit = unitIssue(ans, p.unit);
-  if (unit && unit.code === "chk.unit" && opts.convert && !unitRequired(opts.text, ans.unit)) {
+  // MAT-24: naloga v odstotkih, vpisan delež brez enote (»0,35« za 35 %): zapis, ne napaka in ne poskus.
+  if (unit?.code === "chk.addUnit" && PCT_SUFFIX[ans.unit] && !sameValue(ans, p.value) && sameValue(ans, p.value * PCT_SUFFIX[ans.unit])) {
+    return { kind: "format", code: "chk.percentForm", message: "Delež je pravilen. Naloga sprašuje v odstotkih, zato ga zapiši v odstotkih." };
+  }
+  // Naloga za pretvorbo (»Pretvori …«, »Izrazi …«, »Koliko m/s je …«): prepisana dana vrednost ni odgovor (pregled #1253).
+  if (unit && unit.code === "chk.unit" && opts.convert && !unitRequired(opts.text, ans.unit) && !CONVERT_TASK.test(String(opts.text || ""))) {
     const f = unitFactor(p.unit, ans.unit);
     if (f !== null) return checkConverted(ans, { value: p.value * f, decimals: effDecimals(p.value * f), unit: ans.unit, converted: true });
   }
@@ -358,6 +467,21 @@ function checkParsed(ans, p, opts = {}) {
 
   const exacts = [ans.value, ...(ans.alsoAccept || [])];
   const d = ans.decimals;
+  // združljiv z zaokroženimi podatki (razpon avtorja naloge); z več decimalkami, kot jih zahteva naloga, je to kot pri
+  // točni vrednosti napaka zaokroževanja, tudi ko je v razponu šele zaokrožena vrednost (3,775 in 3,8333 pri [3,73; 3,83])
+  const preveč = d !== undefined && d !== null && p.decimals > d;
+  if (inInterval(ans, p.value) || (preveč && inInterval(ans, roundHalfUp(p.value, d)))) {
+    if (!preveč) return { kind: "correct" };
+    const r = roundHalfUp(p.value, d);
+    const right = (ans.dot ? r.toFixed(d) : fmt(r, d)) + (ans.unit ? ` ${ans.unit}` : "");
+    return {
+      kind: "rounding",
+      code: "chk.rounding",
+      params: { right },
+      message: `Izračun je pravilen, popraviti je treba le zaokroževanje. Rezultat je treba zaokrožiti ${decimalsWord(d)}. ${ROUNDING_RULE} Pravilno zaokroženo je ${right}.`,
+      reveal: right,
+    };
+  }
 
   // Brez zahtevanega zaokroževanja: točen rezultat (z drobno toleranco).
   if (d === undefined || d === null) {
@@ -420,10 +544,15 @@ const MISTAKE_TEXT = {
   "chk.reciprocal": "Dobil si obratno vrednost. Si morda delil v napačnem vrstnem redu?",
   "chk.factor2Big": "Rezultat je natanko 2-krat prevelik. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
   "chk.factor2Small": "Rezultat je natanko 2-krat premajhen. Preveri, ali si izpustil ali dodal faktor 2 (npr. ½ v formuli, premer namesto polmera).",
+  "chk.inverseOp": "Si morda množil namesto delil ali obratno? Preveri smer pretvorbe ali računske operacije.",
 };
 const mk = (code, params = {}) => ({
   mistake: { code, params, message: MISTAKE_TEXT[code].replace(/\{(\w+)\}/g, (_, k) => params[k]) },
 });
+// Pretvorbeni faktorji (km/h ↔ m/s, min, h): razmerje f² pomeni množenje namesto deljenja. Faktor 2 ne (4 = premer
+// namesto polmera v r²); le 1 % relativno, da celo število ne ujame naključnega para (pregled #1266).
+const INVERSE_FACTORS = [3.6, 60, 3600];
+const nearRel = (v, t) => Math.abs(v - t) <= 0.01 * Math.abs(t);
 export function diagnose(ans, p) {
   const v = p.value;
   for (const m of ans.mistakes || []) {
@@ -443,13 +572,18 @@ export function diagnose(ans, p) {
       }
       if (near(v, 2 * e, p)) return mk("chk.factor2Big");
       if (near(v, e / 2, p)) return mk("chk.factor2Small");
+      // Operacija v napačno smer (AUDIT-120): 72 · 3,6 namesto 72 : 3,6 (razmerje 3,6²), 5 · 60 namesto 5 : 60
+      // (min ↔ s). Faktor 10 ni na seznamu: 10² je velikostni red (zgoraj). Odgovor mora imeti vsaj tri veljavna
+      // mesta (»13« za 1 je naključje, »259,2« za 20 ne).
+      if (Math.abs(v) >= 100 * 10 ** -Math.max(p.decimals, 0)) for (const f of INVERSE_FACTORS) if (nearRel(v, e * f * f) || nearRel(v, e / (f * f))) return mk("chk.inverseOp");
     }
   }
   return {};
 }
 
 function parseFraction(input) {
-  const s = westernDigits(String(input).trim()).replace(/−/g, "-").replace(/\s+/g, " ");
+  // AUDIT-134: tipka a/b Evklidove tipkovnice vpiše »(5)/(12)«; oklepaj okoli celega števila ne spremeni ulomka
+  const s = westernDigits(String(input).trim()).replace(/−/g, "-").replace(/\s+/g, " ").replace(/(?<![\d)])\(\s*([+-]?\d+)\s*\)(?![\d(])/g, "$1"); // ne »2(3)/4« (= 6/4, ne 23/4)
   // predznak lahko stoji tudi v imenovalcu: 3/-4 = -3/4
   // Ulomek a/b ali razmerje / količnik a : b, a ÷ b, a ∶ b (razmerje 5 : 4 je ulomek 5/4).
   // Pri razmerju sta lahko člena zapisana s presledkom med tisočicami (»1 : 100 000«); pri »/« ne, ker je »1 100/200«
@@ -483,6 +617,11 @@ function checkFraction(ans, input) {
     if (p && !p.unit && ans.den) {
       if (Math.abs(p.value - ans.num / ans.den) < 1e-9) {
         return { kind: "format", code: "chk.fractionForm", message: "Vrednost je prava, zapiši jo še kot ulomek a/b ali razmerje a : b." };
+      }
+      // Zaokroženo decimalno število pravega ulomka (»0,33« za 1/3, vsaj dve decimalki): poskus je napačen, a z namigom,
+      // da je to le približek (AUDIT-109). Ne izda ulomka; »0,3« ali »0,5« ostane brez namiga.
+      if (p.decimals >= 2 && Math.abs(roundHalfUp(ans.num / ans.den, p.decimals) - p.value) < 1e-9) {
+        return { kind: "wrong", mistake: { code: "chk.fractionExact", params: {}, message: "Decimalno število je le približek. Zapiši točno vrednost kot ulomek a/b." } };
       }
       return { kind: "wrong" };
     }
@@ -769,11 +908,18 @@ function checkForm(answer, input, opts) {
   return { kind: "wrong", mistake: { code: "chk.partOnlyWrong", params: { sym }, message: `Vpisal si celoten zapis, v njem pa je napaka. Naloga sprašuje samo po ${sym}: vpiši le to število.` } };
 }
 
+const DOT_THOUSANDS = /^[-−]?\d{1,3}(?:\.\d{3})+(?:\s*\S+)?$/;
+const VULGAR = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8" };
+// Največ dva presledka med števko in ulomkom: »\s*« je bil na dolgem nizu presledkov kvadraten (CI #1255, cel-zapis).
+const VULGAR_RE = new RegExp(`(\\d)?[ \\t]{0,2}([${Object.keys(VULGAR).join("")}])`, "g");
+
 export function checkAnswer(answer, input, opts = {}) {
   if (input === undefined || input === null || String(input).trim() === "") {
     return { kind: "format", code: "chk.empty", message: "Najprej vpiši odgovor." };
   }
   if (answer.type === "number" || answer.type === "fraction") {
+    // »4½«, »¾«: znak za ulomek je mešano število oziroma ulomek (»4 1/2«, »3/4«; AUDIT-109), prej »napačno«
+    input = String(input).replace(VULGAR_RE, (m, d, v) => `${d ? `${d} ` : ""}${VULGAR[v]}`);
     // »7e0«, »-5e0«: število v znanstvenem zapisu z vrednostjo rešitve je odgovor, ne zapis oblike a·10^n
     const sci = answer.type === "number" && /\d[eE][+\-−]?\d/.test(String(input)) ? parseScientific(input, answer) : null;
     const form = sci && !sci.unit && sameValue(answer, sci.value) ? null : checkForm(answer, input, opts);
@@ -781,8 +927,15 @@ export function checkAnswer(answer, input, opts = {}) {
     input = stripAsked(input, answer, opts);
   }
   switch (answer.type) {
-    case "number":
-      return checkNumber(answer, input, opts);
+    case "number": {
+      const r = checkNumber(answer, input, opts);
+      // »1.000« za 1: pika loči tisočice (prebrano 1000). »1000-krat prevelik« je zavajal, ko je učenec mislil decimalke
+      // (AUDIT-109); namig pokrije obe branji – decimalno vejico in pozabljeno pretvorbo (2500 m za 2,5 km, pregled #454).
+      if (r.kind === "wrong" && r.mistake?.code === "chk.magnitudeBig" && r.mistake.params?.times === "1000" && !answer.dot && DOT_THOUSANDS.test(westernDigits(String(input).trim()))) {
+        return { kind: "wrong", mistake: { code: "chk.dotThousands", params: {}, message: "Pika tu loči tisočice, zato je vpisano število tisočkrat preveliko. Če si mislil decimalno število, ga zapiši z vejico (npr. 3,7), sicer preveri pretvorbo enot." } };
+      }
+      return r;
+    }
     case "fraction":
       return checkFraction(answer, input);
     case "choice":

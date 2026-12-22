@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { makeRng } from "./rng.js";
 import { checkAnswer, fmt } from "./check.js";
 import { unitChoices } from "../../public/enote-izbira.js";
-import { popraviNastevanja } from "../nastevanje.js";
+import { popraviNastevanja } from "../preverjanje/nastevanje.js";
 import { MAT_GENERATORS } from "./generators/mat.js";
 import { FIZ_GENERATORS } from "./generators/fiz.js";
 import { KEM_GENERATORS } from "./generators/kem.js";
@@ -21,8 +21,16 @@ import { DODATNE_FIZ_SS } from "./generators/dodatne-fiz-ss.js";
 import { DODATNE_KEM_SS } from "./generators/dodatne-kem-ss.js";
 import { DODATNE_VRZELI_MAT } from "./generators/dodatne-vrzeli-mat.js";
 import { DODATNE_VRZELI_FIZ_KEM } from "./generators/dodatne-vrzeli-fiz-kem.js";
+import { GIMNAZIJA_MAT_SS1 } from "./generators/gimnazija-mat-ss1.js";
+import { GIMNAZIJA_MAT_SS2 } from "./generators/gimnazija-mat-ss2.js";
+import { GIMNAZIJA_MAT_SS3 } from "./generators/gimnazija-mat-ss3.js";
+import { GIMNAZIJA_MAT_SS4 } from "./generators/gimnazija-mat-ss4.js";
+import { GIMNAZIJA_FIZ_SS1 } from "./generators/gimnazija-fiz-ss1.js";
+import { GIMNAZIJA_FIZ_SS23 } from "./generators/gimnazija-fiz-ss23.js";
+import { GIMNAZIJA_KEM_SS } from "./generators/gimnazija-kem-ss.js";
 import { NAR_GENERATORS } from "./generators/nar.js";
 import { BIO_GENERATORS } from "./generators/bio.js";
+import { RAZVRSCANJE_OBLIKE } from "./generators/razvrscanje-oblike.js";
 import { TEK_MAT_OS } from "./generators/tek-mat-os.js";
 import { TEK_MAT_SS } from "./generators/tek-mat-ss.js";
 import { TEK_FIZ } from "./generators/tek-fiz.js";
@@ -38,7 +46,12 @@ import { EXAM_GAP_MAT } from "./generators/exam-gap-mat.js";
 import { EXAM_GAP_FIZ } from "./generators/exam-gap-fiz.js";
 import { EXAM_GAP_KEM } from "./generators/exam-gap-kem.js";
 import { EXAM_GAP_BIO } from "./generators/exam-gap-bio.js";
-import { baseTopicIds } from "../curriculum.js";
+import { OBLIKE_MAT_OS } from "./generators/oblike-mat-os.js";
+import { OBLIKE_FIZ_OS } from "./generators/oblike-fiz-os.js";
+import { OBLIKE_KEM_OS8 } from "./generators/oblike-kem-os8.js";
+import { OBLIKE_KEM_SNOVI } from "./generators/oblike-kem-snovi.js";
+import { OBLIKE_KEM_OS9 } from "./generators/oblike-kem-os9.js";
+import { baseTopicIds } from "../vsebina/curriculum.js";
 
 export const GENERATORS = [
   ...MAT_GENERATORS,
@@ -60,9 +73,25 @@ export const GENERATORS = [
   // teme, dodane po primerjavi z učnimi načrti (2026-10-30)
   ...DODATNE_VRZELI_MAT,
   ...DODATNE_VRZELI_FIZ_KEM,
+  // Gimnazija: drugi tip naloge za teme z enim samim generatorjem (2026-11-25).
+  ...GIMNAZIJA_MAT_SS1,
+  ...GIMNAZIJA_MAT_SS2,
+  ...GIMNAZIJA_MAT_SS3,
+  ...GIMNAZIJA_MAT_SS4,
+  ...GIMNAZIJA_FIZ_SS1,
+  ...GIMNAZIJA_FIZ_SS23,
+  ...GIMNAZIJA_KEM_SS,
   // naravoslovje OŠ 6. in 7. razred
   ...NAR_GENERATORS,
   ...BIO_GENERATORS,
+  // Dodatne oblike vprašanj za nabore za razvrščanje (NAR in BIO): manj ponovitev iste naloge.
+  ...RAZVRSCANJE_OBLIKE,
+  // Dodatne oblike nalog za OŠ matematiko in fiziko (teme z eno samo obliko naloge na kaki ravni).
+  ...OBLIKE_MAT_OS,
+  ...OBLIKE_FIZ_OS,
+  ...OBLIKE_KEM_OS8,
+  ...OBLIKE_KEM_SNOVI,
+  ...OBLIKE_KEM_OS9,
   // Tekmovanja (razdelek »Tekmovanja«): samo težje naloge v slogu tekmovanj.
   ...TEK_MAT_OS,
   ...TEK_MAT_SS,
@@ -108,6 +137,9 @@ function gensForYear(topicId, year) {
   return fit.length ? fit : all;
 }
 
+// Id-ji generatorjev, med katerimi žreba generateTask (tema, leto).
+export const generatorIds = (topicId, year = null) => gensForYear(topicId, year).map(([g]) => g.id);
+
 export function hasGenerator(topicId) {
   return gensFor(topicId).length > 0;
 }
@@ -119,7 +151,7 @@ export function topicsWithGenerators() {
 // TeX-ova vejica {,} zunaj formul ($…$, $$…$$) bi se izpisala dobesedno (»1{,}86 a.e.«):
 // tam jo zamenjamo z navadno vejico (tx() se uporablja tudi v navadnem besedilu).
 const MATH_SPLIT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/;
-// Pred tem naštevanja z decimalno vejico dobijo podpičje (»$1{,}5$; $2$«, »$(3; 7{,}5)$«; server/nastevanje.js),
+// Pred tem naštevanja z decimalno vejico dobijo podpičje (»$1{,}5$; $2$«, »$(3; 7{,}5)$«; server/preverjanje/nastevanje.js),
 // razen pri dvojezičnih (indijskih) generatorjih z decimalno piko.
 const plainOnly = (s) => (typeof s === "string" && s.includes("{,}") ? s.split(MATH_SPLIT).map((p, i) => (i % 2 ? p : p.replaceAll("{,}", ","))).join("") : s);
 export function plainCommas(t, slovensko = true) {
@@ -142,11 +174,18 @@ export function plainCommas(t, slovensko = true) {
 // lang: jezik besedila pri dvojezičnih generatorjih ("hi" = hindijsko, sicer angleško
 // ali slovensko); drugi generatorji ga prezrejo. Isto seme da v vseh jezikih isto nalogo.
 // year: leto šolanja učenca (izbira generatorjev s minYear/maxYear); drugi generatorji ga prezrejo.
-export function generateTask(topicId, level = 1, seed = crypto.randomInt(2 ** 31), lang = "en", year = null) {
+// generatorId (neobvezno): naloga točno tega generatorja teme. Žreb generatorja vseeno porabi eno število,
+// zato sta seme in besedilo enaka kot takrat, ko je žreb izbral ta generator (zamrznjeni nabori, npr. AUDIT-094).
+export function generateTask(topicId, level = 1, seed = crypto.randomInt(2 ** 31), lang = "en", year = null, generatorId = null) {
   const gens = gensForYear(topicId, year);
   if (!gens.length) return null;
   const r = makeRng(seed);
-  const [g, genTopic] = r.pick(gens);
+  let [g, genTopic] = r.pick(gens);
+  if (generatorId && g.id !== generatorId) {
+    const izbran = gens.find(([x]) => x.id === generatorId);
+    if (!izbran) return null;
+    [g, genTopic] = izbran;
+  }
   // Nekaj poskusov, če bi generator vrnil neveljavno nalogo.
   for (let i = 0; i < 5; i++) {
     const t = g.gen(level, r, genTopic, lang, year);

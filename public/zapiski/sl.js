@@ -1,5 +1,5 @@
 // Besedila zaslona »Moji zapiski« (public/zapiski/zapiski.js). Naložijo se šele ob odprtju (prvo odprtje aplikacije
-// jih ne nosi); prevodi so v public/zapiski/i18n/<koda>.json z istimi ključi (test/zapiski.test.js).
+// jih ne nosi); prevodi so v public/zapiski/i18n/<koda>.json z istimi ključi (test/orodja/zapiski.test.js).
 export default {
   "zap.intro": "Slikaj zvezek ali prilepi besedilo. Evklid ti naredi kviz in kartice.",
   "zap.shot": "Slikaj",
@@ -42,6 +42,7 @@ export default {
   "zap.errSubject": "Evklid zna matematiko, fiziko, kemijo in biologijo. Te snovi še ne zna.",
   "zap.errPages": "Ta mesec si porabil vse strani. Nove dobiš {date}.",
   "zap.errEmpty": "V zapiskih nisem našel snovi za kviz ali kartice.",
+  "zap.errOldQuiz": "Evklid se je medtem posodobil, zato tega odgovora ne ocenimo. Izberi »Nov kviz«.",
   "zap.errNoPhoto": "Branje fotografij tu ni na voljo. Prilepi besedilo.",
   "zap.aiOff": "Kartic zdaj ne morem narediti (meja porabe). Kviz iz Vadnice deluje.",
   "zap.keep": "To so moji zapiski – shrani",

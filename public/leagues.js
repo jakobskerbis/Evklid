@@ -141,7 +141,7 @@ const leagueData = (studentId) =>
   Promise.all([
     api(`/api/students/${studentId}/league`),
     api(`/api/students/${studentId}/assignments`).catch(() => null),
-    api(`/api/students/${studentId}/vitrina`).catch(() => null), // vitrine v razredu (server/vitrina.js)
+    api(`/api/students/${studentId}/vitrina`).catch(() => null), // vitrine v razredu (server/igre/vitrina.js)
   ]);
 // Vnaprej (app.js, ko se odpre »Jaz« ali ob dotiku vrstice Lige): odprtje lige ne čaka strežnika. Velja za istega
 // učenca, 60 s in samo, če aplikacija vmes ni ničesar spremenila (gen: števec sprememb v app.js).
@@ -152,11 +152,14 @@ export function prefetchLeague(studentId, gen) {
   warm.p.catch(() => {});
 }
 
+// Odjava (public/account.js predOdjavo) počaka zahteve lige vnaprej, ki so že na poti (sicer 401 po izbrisu seje).
+export const vnaprejKonec = () => warm?.p.catch(() => {});
+
 export async function loadLeague(studentId, gen) {
   current = studentId;
   const root = $("#league-content");
   let data;
-  let tasks = null; // razredne naloge (server/schools.js); brez njih liga še vedno deluje
+  let tasks = null; // razredne naloge (server/accounts/schools.js); brez njih liga še vedno deluje
   let vit = null;
   const w = warm;
   warm = null;
@@ -311,7 +314,7 @@ export async function loadLeague(studentId, gen) {
   );
 }
 
-// Vitrine v razredu (server/vitrina.js): vklop »Pokaži mojo vitrino sošolcem« (privzeto izklopljen) in vitrine
+// Vitrine v razredu (server/igre/vitrina.js): vklop »Pokaži mojo vitrino sošolcem« (privzeto izklopljen) in vitrine
 // sošolcev, ki so ga vklopili. Učenec vidi samo vzdevek (kot na lestvici), avatar, XP in do tri predmete.
 function showcaseHtml(v) {
   if (!v) return "";

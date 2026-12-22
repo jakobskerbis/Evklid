@@ -1,9 +1,10 @@
-// Mnenje člana pilota (server/pilot-mnenja.js): ocena 1–5 zvezdic, »Kaj ti je najbolj všeč?«, »Kaj te najbolj moti?«
+// Mnenje člana pilota (server/pilot/pilot-mnenja.js): ocena 1–5 zvezdic, »Kaj ti je najbolj všeč?«, »Kaj te najbolj moti?«
 // in ločeno stikalo za objavo brez imena (privzeto izklopljeno; mlajšim od 15 let ga strežnik ne ponudi).
 // Aplikacija vpraša sama največ enkrat na teden in samo na Učni poti ali v zavihku Jaz, ko ni odprto nobeno okno
 // (nikoli med nalogo, preizkusom ali testom s časom). Vedno dostopno: Jaz → »Povej mnenje«.
 import { t, currentLang } from "./i18n.js";
 import { icon } from "./icons.js";
+import { zdruzi } from "./datum.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -216,7 +217,7 @@ export function openOpinion() {
   $("[data-star]", dlg)?.focus();
 }
 
-// Skrbnik (Račun): seznam mnenj brez imen (server/pilot-mnenja.js opinionsReport).
+// Skrbnik (Račun): seznam mnenj brez imen (server/pilot/pilot-mnenja.js opinionsReport).
 export async function renderOpinionsAdmin(box, { api }) {
   if (!box) return;
   let r;
@@ -244,7 +245,7 @@ export async function renderOpinionsAdmin(box, { api }) {
     : "";
   box.innerHTML = `${endedHtml}<ul class="mn-admin">${r.opinions
     .map(
-      (o) => `<li><b>${"★".repeat(o.stars)}${"☆".repeat(5 - o.stars)}</b> <small class="muted">${esc([o.label, `${o.stars}/5`, o.grade, o.month, t(o.publish ? "pilot.mn.pub" : "pilot.mn.team"), o.consent_v ? `dovoljenje v${o.consent_v}` : ""].filter(Boolean).join(" · "))}</small>
+      (o) => `<li><b>${"★".repeat(o.stars)}${"☆".repeat(5 - o.stars)}</b> <small class="muted">${esc(zdruzi([o.label, `${o.stars}/5`, o.grade, o.month, t(o.publish ? "pilot.mn.pub" : "pilot.mn.team"), o.consent_v ? `dovoljenje v${o.consent_v}` : ""]))}</small>
         ${consent(o)}${row(t("mn.liked"), o.liked)}${row(t("mn.bothers"), o.bothers)}</li>`,
     )
     .join("")}</ul>`;

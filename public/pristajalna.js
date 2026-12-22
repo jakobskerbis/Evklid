@@ -3,24 +3,39 @@
 // Dnevi preizkusa, starost za lasten račun in garancija pridejo s strežnika (/api/account/prices), da se ne
 // razidejo s cenikom; brez odgovora strežnika se ti deli skrijejo, ostalo deluje.
 // Brez odvisnosti od public/i18n.js: prevajalnik t dobi izris kot argument (account.js da t iz i18n.js). Tako isti izris
-// uporabi tudi strežnik, ki stran pošlje že izrisano v jeziku obiskovalca (server/pristajalna-takoj.js, naloga hitrost
+// uporabi tudi strežnik, ki stran pošlje že izrisano v jeziku obiskovalca (server/jedro/pristajalna-takoj.js, naloga hitrost
 // prvega nalaganja, j 19. 11. 2026); account.js jo potem prevzame brez ponovnega izrisa.
 import { icon } from "./icons.js";
 
 // Kdo stoji za aplikacijo (pregled »kupca« 16. 11. 2026: starši na vstopni strani niso našli ponudnika in kontakta).
 // Isto kot v public/zasebnost.html, točka 1 »Upravljavec«, in v public/pogoji.html, točka 1 (»Evklid trenutno upravlja …«);
-// test/pristajalna.test.js preveri, da se ne razidejo.
+// test/jedro/pristajalna.test.js preveri, da se ne razidejo.
 export const PROVIDER = Object.freeze({ name: "Jakob Skerbiš", email: "zasebnost@evklid.app" });
+
+// Jezik strani za povezavo »Prenesi aplikacijo«: /prenesi brez ?lang izbere jezik po brskalniku, zato je slovenska stran
+// v angleškem brskalniku odprla angleško stran za prenos (AUDIT-192, 12. 12. 2026). loc je »sl«, »en-GB«, »sr-Latn-RS« ali
+// »zh-Hant-TW«: jezik s pisavo (sr-Latn, zh-Hant) ostane cel, sicer samo jezik.
+export const jezikStrani = (loc) => {
+  const s = String(loc || "sl");
+  return /^(sr-Latn|zh-Hant)\b/i.exec(s)?.[1] || s.split("-")[0];
+};
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// Trije dokazi (j 2026-11-15): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
+// Dokazi (trije od j 2026-11-15, šest od 3. 12. 2026): vsak je nekaj, kar obiskovalec preveri v aplikaciji takoj po registraciji.
 // p1 inštruktor z namigi (prompts/system_prompt.md »Lestvica pomoči«), p2 test v urniku → Priprava na test
 // (public/schedule.js, docs/urnik.md), p3 fotografija naloge (gumb s kamero v klepetu, public/scan/).
+// Posodobitev 3. 12. 2026 (j »Posodobi pristajalno stran«): še trije dokazi za gimnazijce, vsi v brezplačnem paketu:
+// p4 pola na čas s točkovnikom in točkami po temah (public/our-paper.js, pi.*), p5 grafični kalkulator (public/graph/,
+// gc.help: ničle, ekstremi, presečišča; neenačba kot obarvan del grafa #1327), p6 znanstveni kalkulator z enotami in
+// molsko maso ter »Vprašaj inštruktorja« pri izidu (#1205, #1309, #1318). Zvezek ni tu, ker je samo za prijavljene račune s potrjenim e-naslovom (server/zvezek.js zvezekOdprt).
 const PROOFS = [
   ["message-circle", "p1"],
   ["calendar", "p2"],
   ["camera", "p3"],
+  ["timer", "p4"],
+  ["chart-spline", "p5"],
+  ["calculator", "p6"],
 ];
 const DEMO = [
   ["q", "q1"],
@@ -32,7 +47,7 @@ const DEMO = [
 ];
 
 // Cena v valuti paketa v jeziku vmesnika (loc kot locale() v public/i18n.js; enako kot izbirnik paketov v account.js,
-// pregled 3, S2): slovensko »12,34 €«, angleško »€12.34«. Strežnik da isti loc (server/pristajalna-takoj.js), zato
+// pregled 3, S2): slovensko »12,34 €«, angleško »€12.34«. Strežnik da isti loc (server/jedro/pristajalna-takoj.js), zato
 // stran s strežnika ostane (account.js sameMarkup). Valute brez decimalk s celimi enotami.
 const ZERO_DECIMAL = new Set(["VND", "XOF", "XAF", "UGX", "RWF", "JPY", "KRW", "GNF", "MGA"]);
 const money = (minor, currency, loc) => {
@@ -50,13 +65,16 @@ export function priceText(t, prices, loc = "sl") {
   const plans = (prices?.plans || []).filter(single);
   const month = plans.filter((p) => p.interval === "month");
   if (!month.length) return "";
+  // Dnevna meja brezplačnega paketa iz /api/account/prices (free_daily_questions = EVKLID_FREE_DAILY_QUESTIONS), ne iz kode strani.
+  const n = prices.free_daily_questions;
+  if (!(Number.isFinite(n) && n > 0)) return "";
   const cur = month[0].currency || prices.currency || "EUR";
   const fmt = (minor) => money(minor, cur, loc);
   const min = Math.min(...month.map((p) => p.amount));
   const ss = month.find((p) => p.level === "SS");
   const ssYear = plans.find((p) => p.level === "SS" && p.interval === "year");
-  if (ss && ssYear && ss.amount !== min) return t("price.levels", { ss: fmt(ss.amount), ssYear: fmt(ssYear.amount), price: fmt(min) });
-  return t("price.one", { price: fmt(ss ? ss.amount : min) });
+  if (ss && ssYear && ss.amount !== min) return t("price.levels", { ss: fmt(ss.amount), ssYear: fmt(ssYear.amount), price: fmt(min), n });
+  return t("price.one", { price: fmt(ss ? ss.amount : min), n });
 }
 
 // Prvi segment so gimnazijci med letom in maturanti (j 2026-11-15; matura v uvodu, P1 21. 11. 2026). Glavni gumb na vrhu,
@@ -130,7 +148,7 @@ export function landingHtml(t, { name, prices = null, noscript = false, store = 
       <a href="/odstop.html">${esc(t("land.withdraw"))}</a>
       <a href="/starsi.html">${esc(t("land.par.t"))}</a>
       <a href="/sole">${esc(t("land.sch.t"))}</a>
-      <a href="/prenesi">${esc(t("land.app.go"))}</a>
+      <a href="/prenesi?lang=${esc(jezikStrani(loc))}">${esc(t("land.app.go"))}</a>
       <p class="land-provider">${esc(t("land.provider", { app: name, name: PROVIDER.name }))} · <span class="land-contact">${esc(t("land.contact"))}: <a href="mailto:${PROVIDER.email}">${PROVIDER.email}</a></span></p>
     </footer>
   </div>`;

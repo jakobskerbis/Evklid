@@ -82,9 +82,9 @@
   //     band, barve K B R G Y iz light/dark.frieze, K = obroba z vsaj 3:1 na meniju in vrstici); band ostane ista
   //     oblika kot maska (lastni poudarek, visok kontrast)
   //   glyph: majhna ikona ob naslovu kartice dejstev; motifs: 6–8 risb (črte, viewBox 0 0 64 64), iz katerih
-  //     scripts/tapeta.js sestavi tapeta.svg za ozadje zaslonov (ui.css → »Tapeta«); vse datoteke so v public/eras/<slog>/
+  //     scripts/slike/tapeta.js sestavi tapeta.svg za ozadje zaslonov (ui.css → »Tapeta«); vse datoteke so v public/eras/<slog>/
   //   facts: [predpona ključev i18n, število]: <predpona>.title in <predpona>.f1 … .fN
-  //   icons: datoteka ikon obdobja public/eras/<slog>/<icons>.json (scripts/ikone-obdobij.js: map ime ikone → ikona
+  //   icons: datoteka ikon obdobja public/eras/<slog>/<icons>.json (scripts/slike/ikone-obdobij.js: map ime ikone → ikona
   //     obdobja in svg); naloži se samo v tem slogu, public/icons.js z njo zamenja ikone vmesnika
   //   Ime v izbiri sloga: ap.style<Slog> in ap.style<Slog>Text (prva črka velika), npr. ap.styleRenesansa.
   //   chat (neobvezno; ui.css → »Klepet obdobja«): videz klepeta, vsak ključ postane atribut na <html>, ki ga ui.css

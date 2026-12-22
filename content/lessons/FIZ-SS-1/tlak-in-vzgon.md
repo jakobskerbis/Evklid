@@ -15,6 +15,23 @@ Oba pojava izhajata iz iste ideje: tlak v tekočini raste z globino. Iz nje sled
 
 ## Razlaga
 
+**Spomni se: masa in gostota.** **Masa** $m$ pove, koliko snovi je v telesu, in je merilo njegove vztrajnosti: telo z večjo maso težje pospešimo. Enota je kilogram. Masa telesa je povsod enaka; na Luni je manjša le njegova teža. **Gostota** $\rho$ pove, kolikšno maso ima enota prostornine snovi:
+
+$$\rho = \frac{m}{V}$$
+
+Enota je $\mathrm{kg/m^3}$. Pogosto srečaš tudi $\mathrm{g/cm^3}$: $1\,\mathrm{g/cm^3} = 1000\,\mathrm{kg/m^3}$, kar je tudi $1\,\mathrm{kg/L}$. Gostota je lastnost **snovi**, ne telesa: železen žebelj in železna tračnica imata enako gostoto, čeprav imata zelo različni masi. Odvisna je tudi od temperature: večina snovi se pri segrevanju razteza, zato se jim gostota zmanjša. Za telo iz več snovi (ladja z zrakom v trupu) računamo s **povprečno gostoto**: celotno maso delimo s celotno prostornino.
+
+| snov | $\rho$ [kg/m³] |
+|---|---|
+| zrak (20 °C) | $1{,}2$ |
+| olje | $920$ |
+| led | $920$ |
+| voda | $1000$ |
+| morska voda | $1025$ |
+| aluminij | $2700$ |
+| železo | $7800$ |
+| svinec | $11\,300$ |
+
 **1. Tlak.** Tlak je količnik pravokotne sile na ploskev in ploščine te ploskve:
 
 $$p = \frac{F}{S}$$
@@ -244,6 +261,26 @@ Koliko je $V_i$?
 $V_i = \dfrac{6{,}0\,\text{kg}}{1000\,\text{kg/m}^3} = 0{,}0060\,\text{m}^3 = 6{,}0\,\text{L}$. Lubenica izpodrine toliko vode, kolikor sama tehta: $6\,\text{L}$ vode ima maso $6\,\text{kg}$.
 :::
 
+### Primer 5: akvarij z morsko vodo
+
+Akvarij ima notranje mere $50\,\mathrm{cm}$, $30\,\mathrm{cm}$ in $40\,\mathrm{cm}$. Do vrha ga napolniš z morsko vodo z gostoto $1025\,\mathrm{kg/m^3}$. Kolikšna je masa vode? Ali lahko poln akvarij postaviš na polico, ki zdrži največ $50\,\mathrm{kg}$?
+
+**Podatki:** notranje mere $50\,\mathrm{cm}$, $30\,\mathrm{cm}$ in $40\,\mathrm{cm}$, $\rho = 1025\,\mathrm{kg/m^3}$ (morska voda), polica zdrži največ $50\,\mathrm{kg}$
+**Iščemo:** maso vode $m$ (in ali jo polica zdrži)
+
+:::formula
+$V = \text{dolžina} \cdot \text{širina} \cdot \text{višina}$, iz $\rho = \dfrac{m}{V}$ sledi $m = \rho\,V$
+:::
+
+**Rešitev:**
+
+1. Gostota je v $\mathrm{kg/m^3}$, zato mere najprej pretvori v metre: $0{,}50\,\mathrm{m}$; $0{,}30\,\mathrm{m}$ in $0{,}40\,\mathrm{m}$.
+2. Prostornina: $V = 0{,}50\,\mathrm{m} \cdot 0{,}30\,\mathrm{m} \cdot 0{,}40\,\mathrm{m} = 0{,}060\,\mathrm{m^3}$, kar je $60\,\mathrm{L}$.
+3. Masa: $m = 1025\,\mathrm{kg/m^3} \cdot 0{,}060\,\mathrm{m^3} = 61{,}5\,\mathrm{kg}$.
+4. Preizkus z drugo enoto: $1025\,\mathrm{kg/m^3} = 1{,}025\,\mathrm{kg/L}$, in $60\,\mathrm{L}$ takšne vode ima maso $61{,}5\,\mathrm{kg}$.
+
+Odgovor: voda ima maso $61{,}5\,\mathrm{kg}$. To je že brez stekla več od $50\,\mathrm{kg}$, zato polica polnega akvarija ne zdrži.
+
 ## Pogoste napake
 
 - **Mešanje gostot.** Kdor pri ledeni gori vstavi v $F_v = \rho_t\,g\,V_i$ gostoto ledu $920\,\text{kg/m}^3$, dobi premajhen vzgon. Vzgon povzroča tekočina, zato vanj spada gostota *tekočine*. Gostoto telesa potrebuješ za njegovo težo. Zato je delež pod gladino odvisen od obeh gostot: v sladki vodi bi bil drugačen kot v morju.
@@ -254,6 +291,7 @@ $V_i = \dfrac{6{,}0\,\text{kg}}{1000\,\text{kg/m}^3} = 0{,}0060\,\text{m}^3 = 6{
 
 ## Povzetek
 
+- **Gostota** je lastnost snovi: $\rho = m/V$, enota $\mathrm{kg/m^3}$ ($1\,\mathrm{g/cm^3} = 1000\,\mathrm{kg/m^3}$).
 - Tlak: $p = F/S$, enota $1\,\text{Pa} = 1\,\text{N/m}^2$.
 - Hidrostatični tlak: $p_h = \rho\,g\,h$. Narašča z globino, ni odvisen od oblike posode.
 - Skupni tlak v tekočini z odprto gladino: $p = p_0 + \rho\,g\,h$.
@@ -364,6 +402,13 @@ točka: 10; 178,4 | 178,4 kPa | nad levo
 ~ Odloča gostota, ne teža: led z $920\,\text{kg/m}^3$ ima še vedno manjšo gostoto kot sladka voda, zato plava.
 > $\dfrac{V_i}{V} = \dfrac{920}{1000} = 0{,}92$, v morju pa $0{,}898$. Ledena gora se v sladki vodi pogrezne nekoliko globlje.
 
+? Svinčena utež za ribiško vrvico ima prostornino $25\,\mathrm{cm^3}$. Gostota svinca je $11\,300\,\mathrm{kg/m^3}$. Kolikšna je masa uteži v gramih?
+= 283 g | 1
+~ 0,28 | To je masa v kilogramih. Naloga sprašuje po gramih: $0{,}2825\,\mathrm{kg} = 282{,}5\,\mathrm{g}$.
+~ 452 | Gostoto si delil s prostornino. Iz $\rho = \dfrac{m}{V}$ sledi $m = \rho\,V$, torej množiš.
+~ 282500 | Prostornine nisi pretvoril v $\mathrm{m^3}$: $25\,\mathrm{cm^3} = 25 \cdot 10^{-6}\,\mathrm{m^3}$.
+> $V = 25\,\mathrm{cm^3} = 2{,}5 \cdot 10^{-5}\,\mathrm{m^3}$, zato je $m = \rho\,V = 11\,300\,\mathrm{kg/m^3} \cdot 2{,}5 \cdot 10^{-5}\,\mathrm{m^3} \approx 0{,}283\,\mathrm{kg} = 283\,\mathrm{g}$. Hitreje z $\mathrm{g/cm^3}$: $11{,}3\,\mathrm{g/cm^3} \cdot 25\,\mathrm{cm^3} \approx 283\,\mathrm{g}$.
+
 :::simboli
 p | tlak | p = p_0 + \rho\,g\,h | Pa | v tekočini skupni tlak; splošno p = F/S
 F | sila, pravokotna na ploskev | | N
@@ -411,4 +456,8 @@ vrednost: (250-100)*1000/(1000*9.8) | 15.3
 vrednost: 12.0/(12.0-7.2)*1000 | 2500
 vrednost: 1025*9.8*10900 | 1.1*10^8
 vrednost: 3.9*9.8-4.9 | 33.3
+vrednost: 0.50*0.30*0.40 | 0.060
+vrednost: 1025*0.060 | 61.5
+vrednost: 11300*25*10^-6 | 0.2825
+vrednost: 11300/25 | 452
 >>

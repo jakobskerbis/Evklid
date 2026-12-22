@@ -1,10 +1,10 @@
-// Vse nastavitve, ki jih inštruktor sme spremeniti iz klepeta (orodji v server/chat-settings.js).
+// Vse nastavitve, ki jih inštruktor sme spremeniti iz klepeta (orodji v server/instruktor/chat-settings.js).
 // Isti seznam uporabljata strežnik (opis orodja za model, preverjanje) in odjemalec (nastavitve naprave).
 //
 // NIKOLI tukaj: finančni podatki (naročnina, plačila, cene, kode za aktivacijo, račun) in osebni
 // podatki (ime, e-pošta, geslo, starost, starši, vzdevek). Te ureja samo učenec v Nastavitvah / Računu.
 //
-// Nova nastavitev v aplikaciji → nov vnos tukaj. test/chat-settings.test.js preveri, da ima vsako
+// Nova nastavitev v aplikaciji → nov vnos tukaj. test/instruktor/chat-settings.test.js preveri, da ima vsako
 // polje obrazca Nastavitve in vsaka nastavitev naprave svoj vnos (razen izrecno izvzetih).
 //
 // Opisi (desc) so v angleščini, ker jih bere model (manj žetonov); učencu jih ne kažemo.
@@ -30,6 +30,7 @@ export const PROFILE_SETTINGS = {
   personality_setting: { desc: "tutor tone / theme of examples, max 200 chars, e.g. 'strog', 'šaljiv, primeri iz nogometa'" },
   language: { desc: "conversation and app language, ISO 639 code (e.g. 'sl', 'en', 'de', 'hr', 'zh-Hant'); the app reloads in it" },
   dialect: { desc: `tutor's dialect or language variant, only for the chat tone (terms, formulas, boxes and tasks stay standard); '' = standard language; must belong to the conversation language: ${DIALECT_LIST}` },
+  detailed: { values: ["on", "off"], desc: "switch »Podrobna razlaga«: on = longer, detailed explanations; off (default) = short replies (essence only, ~50 words)" },
   data_mode: { values: ["auto", "lite", "normal"], desc: "light mode (less data, shorter replies): auto = on slow connection, lite = always, normal = never" },
   goal: { values: ["sprotno", "test", "npz", "matura", "tekmovanje", "izpit"], desc: "student's goal: sprotno = everyday learning, test = school test, npz (OŠ), matura (SŠ), tekmovanje (competition), izpit (faculty / regional exam)" },
   goal_date: { desc: `date of the goal 'YYYY-MM-DD', or '' to delete it (daily reminder at ${OPOMNIK_URA}:00 until then)` },
@@ -49,7 +50,7 @@ export const PROFILE_SETTINGS = {
 // Nastavitve te naprave (localStorage); strežnik jih ne hrani, odjemalec jih uporabi takoj.
 // ls: ključ v localStorage in preslikava vrednosti; brez ls ima nastavitev svojo kodo v public/chat-settings.js.
 export const DEVICE_SETTINGS = {
-  // Zgodovinski slogi (public/theme.js → ERAS) so našteti tu, ker strežnik ne bere theme.js; test/teme.test.js preveri oboje.
+  // Zgodovinski slogi (public/theme.js → ERAS) so našteti tu, ker strežnik ne bere theme.js; test/napredek/teme.test.js preveri oboje.
   style: { values: ["cist", "igriv", "antik", "renesansa", "bagdad", "indija", "egipt"], desc: "visual style: cist = clean (default), igriv = playful/rounded (for a dark look use theme dark); history styles (light or dark, subtle period drawings in the background, serif headings, facts card about that era's mathematicians): antik = ancient Greece (marble, terracotta), renesansa = Renaissance (parchment, crimson), bagdad = House of Wisdom / Islamic golden age (teal and gold), indija = Indian mathematics (saffron and indigo), egipt = ancient Egyptian mathematics (sand and lapis lazuli)" },
   theme: { values: ["light", "dark", "system"], desc: "light / dark mode, system = follow the device" },
   accent: { desc: "accent colour: '#rrggbb', 'random' or 'default' (contrast is fixed automatically)" },
@@ -73,7 +74,7 @@ export const DEVICE_SETTINGS = {
   schedule_reminders: { values: ["on", "off"], ls: ["evklid.scheduleReminders", { on: "1", off: "0" }], desc: "notification on this device the day before a test from the timetable (the app also shows it in the app)" },
 };
 
-// Urnik učenca (Jaz → Urnik, server/schedule.js): ure v tednu ter testi in roki. Inštruktor ga bere in
+// Urnik učenca (Jaz → Urnik, server/orodja/schedule.js): ure v tednu ter testi in roki. Inštruktor ga bere in
 // ureja z orodjema get_schedule / change_schedule (brez potrditve: to so učenčevi lastni podatki).
 export const EVENT_KINDS = ["test", "kolokvij", "izpit", "ustno", "naloga", "drugo"];
 export const SCHEDULE_SETTINGS = {

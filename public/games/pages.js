@@ -1,5 +1,5 @@
 // Mreža iger po straneh (j 2026-10-30: »prikaži največ 50 iger naenkrat zaradi laga«, »lahko je tudi več«):
-// 60 se lepo razdeli v vrstice po 2–6. Brez uvozov in DOM (testi: test/games.test.js).
+// 60 se lepo razdeli v vrstice po 2–6. Brez uvozov in DOM (testi: test/igre/games.test.js).
 export const PER_PAGE = 60;
 
 // groups: [{ id, games: [...] }] (prazne izpuščene) → { page, pages, total, parts: [{ id, games (na strani), all }] }.

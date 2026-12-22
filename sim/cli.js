@@ -120,7 +120,7 @@ export function flattenMessages(messages, { userLabel = "UPORABNIK", assistantLa
   return lines.join("\n\n");
 }
 
-// Nadomestek za server/claude.js streamReply: inštruktor aplikacije prek naročnine.
+// Nadomestek za server/instruktor/claude.js streamReply: inštruktor aplikacije prek naročnine.
 // Približek: isti sistemski prompt in model, a brez predpomnilnika in z zgodovino kot besedilom.
 export function cliStreamFn({ modeParams }) {
   return async ({ system, messages, mode = "chat", onText }) => {
@@ -135,7 +135,7 @@ export function cliStreamFn({ modeParams }) {
   };
 }
 
-// Nadomestek za client.messages.create (preverjevalec odgovorov in kartic v server/verify.js,
+// Nadomestek za client.messages.create (preverjevalec odgovorov in kartic v server/instruktor/verify.js,
 // server/live-check.js): ista oblika odgovora, klic prek naročnine.
 export function cliCreateFn() {
   return async ({ model, system, messages, output_config }) => {

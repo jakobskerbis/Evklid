@@ -1,5 +1,5 @@
 // Pogodba za modele iz kode (docs/3d.md): preverjanje `info` in tega, kar vrne `zgradi`. Brez uvozov, zato jo
-// uporabljata pregledovalnik v brskalniku in test/atlas3d.test.js v Node (z three iz node_modules).
+// uporabljata pregledovalnik v brskalniku in test/3d/atlas3d.test.js v Node (z three iz node_modules).
 export const PODROCJA = ["celice", "organi", "sistemi", "kemija", "fizika", "matematika", "vesolje", "procesi"];
 export const PREDMETI = ["BIO", "KEM", "FIZ", "MAT", "NAR"];
 export const NADZOR = ["drsnik", "izbira", "gumb", "stikalo", "izpis"];

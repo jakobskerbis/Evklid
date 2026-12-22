@@ -1,6 +1,6 @@
 // Prosto vrtenje kamere okoli točke (scena.js, opts.prostoVrtenje; j, 4. 11.: »okoli točke, ne osi«): vodoravni poteg
 // zavrti okoli zaslonske navpičnice, navpični okoli zaslonske vodoravnice. Kamera in njen »gor« se vrtita skupaj, zato
-// ni zaklenjene osi ne pola. Brez uvozov (THREE pride od klicatelja), da ga preizkusi test/3d-zbirka.test.js.
+// ni zaklenjene osi ne pola. Brez uvozov (THREE pride od klicatelja), da ga preizkusi test/3d/3d-zbirka.test.js.
 export function zavrtiOkoli(THREE, polozaj, gor, cilj, kotX, kotY) {
   const odmik = polozaj.clone().sub(cilj);
   const q = new THREE.Quaternion().setFromAxisAngle(gor.clone().normalize(), -kotX);

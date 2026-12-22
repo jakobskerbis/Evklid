@@ -21,7 +21,7 @@ export function inLesson(lessons = [], now) {
 }
 
 // age: starost učenca (null = neznana, velja kot pod 15); membership: { inSchool, inClass, offersOff }
-// (server/schools.js, nit za šole); lessons, now: Urnik in trenutni čas.
+// (server/accounts/schools.js, nit za šole); lessons, now: Urnik in trenutni čas.
 // Vrne { show, prices, reason }: show = ponudba sme biti prikazana, prices = sme imeti ceno.
 export function offerPolicy({
   age = null,

@@ -23,7 +23,7 @@ Točka D6 (sklop D, master brief j 13. 11. 2026). Meritev 14. 11. 2026.
 
 ## Kako je merjeno
 
-`node scripts/meritev-zmogljivosti.mjs --samo obremenitev` (privzeto `--pomnilnik 512 --cpu 0.5 --trajanje 120
+`node scripts/meritve/meritev-zmogljivosti.mjs --samo obremenitev` (privzeto `--pomnilnik 512 --cpu 0.5 --trajanje 120
 --stopnje 20,40,60,80 --premor 0 --mock-zamik 15`).
 
 - Pravi strežnik (`server/index.js`) v skupini cgroup v1: `memory.limit_in_bytes` 512 MB brez izmenjalnega prostora,
@@ -116,7 +116,7 @@ V ponovljeni meritvi z razpršenim začetkom (spodaj) ni bilo nobene napake. Po 
 Med meritvijo je zapis drugega procesa v bazo (merilnik je ponastavljal dnevno mejo vprašanj; v produkciji npr.
 skripta v lupini Renderja) povzročil »database is locked« in napako 500 za učenca, ker strežnik na zaklep ni čakal
 (privzeto 0 ms). Popravek: `PRAGMA busy_timeout = 2000` v `server/db.js` (strežnik počaka največ 2 s), test
-`test/zaklep-baze-d6.test.js`. Med čakanjem stoji ves strežnik (baza je sinhrona), zato naj bodo zapisi drugih
+`test/varnost/zaklep-baze-d6.test.js`. Med čakanjem stoji ves strežnik (baza je sinhrona), zato naj bodo zapisi drugih
 procesov kratki.
 
 ## Sklop D: številke prej in potem

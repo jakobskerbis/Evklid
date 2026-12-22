@@ -1,16 +1,16 @@
 // Šolska licenca kot vir pravic (server/placila/pravice.js). Podatke o šolah, licencah in razredih ima
-// server/schools.js (ločen del: učiteljevi računi, razredi, licence, ki jih vnese skrbnik). Tukaj jih
+// server/accounts/schools.js (ločen del: učiteljevi računi, razredi, licence, ki jih vnese skrbnik). Tukaj jih
 // samo beremo: schoolAccess(db, studentId, now) in schoolStudents(db, schoolId). Dokler modula ni,
 // šolskih pravic ni (vsi učenci imajo samo osebne vire).
 // Uvozimo le, če datoteka obstaja: napaka v schools.js (tudi manjkajoč modul, ki ga ta uvaža) se ne sme skriti.
 import { existsSync } from "node:fs";
-const SCHOOLS_URL = new URL("../schools.js", import.meta.url);
+const SCHOOLS_URL = new URL("../accounts/schools.js", import.meta.url);
 const schools = existsSync(SCHOOLS_URL) ? await import(SCHOOLS_URL.href) : null;
 
 const SPENT_MS = 60000; // poraba AI šole se preračuna največ enkrat na minuto
 const CACHES = new WeakMap(); // db → Map(schoolId → { at, usd })
 
-// source: { access(db, studentId, now), students(db, schoolId), seats?(db, schoolId) }; privzeto server/schools.js.
+// source: { access(db, studentId, now), students(db, schoolId), seats?(db, schoolId) }; privzeto server/accounts/schools.js.
 // seats: število mest veljavne licence (students je v vrstnem redu mest); brez njega šteje access().
 // elsewhere?(db, schoolId, ids): kdo od ids je tudi v drugi šoli; ta šteje samo v šolo, ki mu da pravice (access()).
 // personalOf(studentId): ali ima učenec osebni paket; njegova poraba AI se ne šteje v mejo šole.

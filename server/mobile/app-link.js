@@ -9,7 +9,7 @@
 import express from "express";
 import { randomToken, sha256, readCookie, setSessionCookie, Throttle, COOKIE } from "../accounts/auth.js";
 import { DEVICE_COOKIE, deviceLabel } from "../accounts/devices.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { BRAND } from "../brand.js";
 import { ANDROID_PACKAGE } from "./store-billing.js";
 

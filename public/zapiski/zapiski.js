@@ -1,7 +1,7 @@
 // »Moji zapiski« (korak 1): do 5 fotografij ali prilepljeno besedilo → učenec preveri prepis → snov z učne poti
 // (brez AI) → kviz iz naših nalog (»Preverjeno«) in kartice iz zapiskov (»Preverjeno« ali »Iz tvojih zapiskov –
 // nepreverjeno«), ki gredo v Kartice. Modul, besedila in slog se naložijo šele ob odprtju (public/flashcards.js).
-// Fotografija gre na strežnik samo za branje (server/zapiski.js) in se nikjer ne shrani, tudi na napravi ne.
+// Fotografija gre na strežnik samo za branje (server/orodja/zapiski.js) in se nikjer ne shrani, tudi na napravi ne.
 import { t as tg, currentLang, srToLatin } from "../i18n.js";
 import { uiChain } from "../i18n/languages.js";
 import { zavrzi } from "../odgovor.js";
@@ -54,9 +54,11 @@ const esc = (s) => D.escapeHtml(String(s ?? ""));
 const sid = () => D.getStudent()?.id;
 const base = () => `/api/students/${sid()}/zapiski`;
 const v = () => D.box();
-const tag = (ok) =>
+// Kviz iz naših nalog je preverjen s kodo (»Preverjeno«); kartico iz zapiskov pregleda le en model AI (+ račun s kodo),
+// zato »Pregledal AI«, ne »Preverjeno« (audit AI-inštruktorja 25. 11. 2026, IN-10).
+const tag = (ok, ai = false) =>
   ok
-    ? `<span class="zap-tag zap-ok">${icon("badge-check")} ${esc(t("scan.verified"))}</span>`
+    ? `<span class="zap-tag zap-ok">${icon("badge-check")} ${esc(t(ai ? "zap.aiReviewed" : "scan.verified"))}</span>`
     : `<span class="zap-tag zap-unchecked">${icon("info")} ${esc(t("cards.notesUnchecked"))}</span>`;
 export const errText = (err) => {
   const c = err?.body?.code;
@@ -64,6 +66,7 @@ export const errText = (err) => {
   if (c === "zapiski_neucno") return t("zap.errUnrelated");
   if (c === "zapiski_snov") return t("zap.errSubject");
   if (c === "zapiski_prazno" || c === "zapiski_ai") return t("zap.errEmpty");
+  if (c === "zapiski_kviz_star") return t("zap.errOldQuiz");
   return err?.message || String(err);
 };
 
@@ -369,6 +372,6 @@ function cardsHtml(cards, note, aiOff) {
   if (!cards) return note.cards ? `<p class="muted">${esc(t("zap.cardsAdded", { title: note.set }))}</p>` : `<p class="muted">${esc(t("zap.noCards"))}</p>`;
   return `<p class="muted">${esc(t("zap.cardsAdded", { title: note.set }))}</p>
     <ul class="zap-card-list">${cards
-      .map((c) => `<li class="card"><div class="zap-q-top">${tag(c.checked)}</div><div class="zap-front" dir="auto">${D.renderRich(c.front)}</div><div class="muted" dir="auto">${D.renderRich(c.back)}</div></li>`)
+      .map((c) => `<li class="card"><div class="zap-q-top">${tag(c.checked, true)}</div><div class="zap-front" dir="auto">${D.renderRich(c.front)}</div><div class="muted" dir="auto">${D.renderRich(c.back)}</div></li>`)
       .join("")}</ul>`;
 }

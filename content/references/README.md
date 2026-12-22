@@ -33,7 +33,7 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
 ```
 
 - `themes`: tematska področja; id ima predpono skupine (`mat-`, `rac-`, `fiz-`, `kem-`, `bio-`, `geo-`, `eko-`).
-- `courses`: predmet (ključ poti `UNI-…` iz `server/university-data.js`) → 1–3 teme.
+- `courses`: predmet (ključ poti `UNI-…` iz `server/vsebina/university-data.js`) → 1–3 teme.
 - `courseItems`: gradivo, objavljeno prav za ta predmet (skripta fakultete, e-knjiga za predmet). Prikaže se prvo,
   z oznako »Gradivo fakultete«.
 - `type`: `ucbenik`, `zapiski`, `video`, `naloge`, `tecaj` ali `prirocnik`.
@@ -44,11 +44,11 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
 
 1. Samo zakoniti, prosto dostopni viri na uradnih straneh založnikov, univerz, fakultet ali avtorjev.
    Nikoli piratske knjižnice, naloženi tuji PDF-ji (Scribd, Studocu …) ali vsebine za plačilo/prijavo.
-2. Vsaka povezava mora delovati: `node scripts/preveri-reference.js` (curl, HTTP 200). Pred objavo in občasno
+2. Vsaka povezava mora delovati: `node scripts/vsebina/preveri-reference.js` (curl, HTTP 200). Pred objavo in občasno
    (povezave se sčasoma spremenijo).
 3. Nobenega vira ne dodaj iz spomina: naslov, avtor in licenca morajo biti prepisani s strani vira.
 4. Slovenski viri imajo prednost (Založba UL, Univerzitetna založba UM, Repozitorij UL, DKUM, dLib, fakultete).
 
 Zbrano 28. 10. 2026 (spletne knjižnice: OpenStax, LibreTexts, MIT OpenCourseWare, DOAB/OAPEN, Založba UL,
 Univerzitetna založba UM, DKUM, Repozitorij UL, dLib, strani fakultet in drugo). Teste za obliko in pokritost
-ima `test/references.test.js`.
+ima `test/vsebina/references.test.js`.

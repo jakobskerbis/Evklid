@@ -1,7 +1,7 @@
 // Indija: izpitne naloge iz fizike (CBSE/NCERT, ICSE/ISC, državne šole, JEE, NEET), angleško in hindijsko.
 // Vsak generator ima langs: ["en", "hi"] in gen(level, r, topic, lang); besedila z L = bi(lang).
 // Vse naključne izbire so narejene pred izbiro besedil, zato da isto seme v obeh jezikih isto nalogo.
-import { en, numM, task as baseTask, choiceWhy, bi, roundToL, fracTex, fraction, fractionM } from "./exam-util.js";
+import { en, numM, task as baseTask, choiceWhy, bi, roundToL, fracTex, fractionM } from "./exam-util.js";
 
 const T = (slug) => `FIZ-EXB/${slug}`;
 const NAMES = [
@@ -21,7 +21,6 @@ const near = (x, d) => Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-7;
 const RT = (x, d, lang) => (near(x, d) ? "" : roundToL(d, lang));
 const rd = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
 // "≈" ali "=" v rešitvi.
-const eq = (x, d) => (near(x, d) ? "=" : "\\approx");
 // Izbira z dvojezičnimi možnostmi: ok = [en, hi], wrong = [[[en, hi], [whyEn, whyHi]], …];
 // napačne možnosti premeša (isti klici r v obeh jezikih), choiceWhy vzame prve tri.
 const ch = (r, L, ok, wrong) => choiceWhy(r, L(...ok), r.shuffle(wrong).map(([o, w]) => [L(...o), L(...w)]));

@@ -5,8 +5,8 @@ export const info = {
   naslov: "Srce",
   podrocje: "organi",
   predmet: "BIO",
-  opis: "Štirje srčni prostori, zaklopke, aorta in venčne žile; prerez odpre srce in pokaže prekate in preddvora.",
-  merilo: { m: 0.13, oznaka: "13 cm" },
+  opis: "Štirje srčni prostori, zaklopke, aorta in venčne žile; prerez odpre prekata in preddvora ter iztok levega prekata v aorto.",
+  merilo: { m: 0.22, oznaka: "22 cm" }, // obseg modela z velikimi žilami (organ.js ga povozi z izmerjenim)
 };
 export const organ = "srce";
 export const zgradi = (THREE, ctx) => ctx.organ(organ);

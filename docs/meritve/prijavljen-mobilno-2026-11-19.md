@@ -48,7 +48,7 @@ Učni poti ob ponovnem obisku (1,3–1,4 s).
    po zagonu `app.js` sledijo klici API in štiri dolge naloge do ~1 s. **Popravek:** za sejo isto kot #860 za
    pristajalno stran. Strežnik naj v HTML vstavi začetne podatke (`/api/students`, `/path`, `/xp`, `/config`), da
    ni krogov API po zagonu. Moduli in slogi drugih zaslonov (klepet, igre, učbenik, kalkulator, 3D) naj se naložijo
-   po prvem izrisu Učne poti (`<template>` kot v `server/vstopna-stran.js` `withLanding`). Cilj je ~3–4 s.
+   po prvem izrisu Učne poti (`<template>` kot v `server/jedro/vstopna-stran.js` `withLanding`). Cilj je ~3–4 s.
 3. **Tap »Pošlji« zamrzne stran za 1,3–1,5 s** (INP 1,27–1,50 s na vseh štirih obiskih, v novem pogovoru ~0,9 s).
    Prvi znak odgovora se zato pokaže šele po 2,3–3,7 s, čeprav preizkusni model odgovori takoj. Verjeten vzrok je
    isti kot pri 1. točki (`addMessage` za oba mehurčka z `prilagodiZdaj` in `scrollHeight` na velikem DOM), vendar
@@ -66,12 +66,12 @@ Učni poti ob ponovnem obisku (1,3–1,4 s).
 ## Metoda
 
 ```sh
-flock /tmp/evklid-tezko.lock node scripts/meritev-zmogljivosti.mjs --samo prijavljen --json p.json --md p.md
+flock /tmp/evklid-tezko.lock node scripts/meritve/meritev-zmogljivosti.mjs --samo prijavljen --json p.json --md p.md
 # --http1 (brez posrednika), --naprave telefon,racunalnik, --velika-baza, --brez-cgroup, --slike <mapa>, --mock-zamik 15
 ```
 
-- Uporabljen je nov del skripte `prijavljen`, s pomožnimi deli v `scripts/meritev-prijavljen.mjs` in testom v
-  `test/meritev-prijavljen.test.js`. Učenec ima 21 dni napredka za MAT-OS-8: 6 obvladanih tem in 4 teme v učenju,
+- Uporabljen je nov del skripte `prijavljen`, s pomožnimi deli v `scripts/meritve/meritev-prijavljen.mjs` in testom v
+  `test/pilot/meritev-prijavljen.test.js`. Učenec ima 21 dni napredka za MAT-OS-8: 6 obvladanih tem in 4 teme v učenju,
   120 rešenih nalog iz generatorja in 2039 XP. Ima 40 pogovorov s 676 sporočili, najnovejši ima 120 sporočil z
   LaTeX-om. Vprašalnik in ogled sta opravljena, tedenska anketa pa je odložena.
 - Postopek: učenec se pripravi na strežniku brez omejitev, nato teče pravi `server/index.js` v cgroup (0,5 CPU in
@@ -86,7 +86,7 @@ flock /tmp/evklid-tezko.lock node scripts/meritev-zmogljivosti.mjs --samo prijav
 ## Za pravo produkcijo pozneje
 
 Najvarneje je uporabiti gosta iz lastnikovega povabila, ki ga poganja ročni delovni tok v GitHub Actions.
-Gost (`gost-…@gost.invalid`, `is_guest = 1`) ni štet v metrikah pilota (`server/rast.js`, `server/pilot-ucinek.js`),
+Gost (`gost-…@gost.invalid`, `is_guest = 1`) ni štet v metrikah pilota (`server/pilot/rast.js`, `server/pilot/pilot-ucinek.js`),
 po odjavi in 30 dneh pa ga `GuestQuota.cleanup()` izbriše. Skripta bi dobila način `--cilj https://evklid.app
 --gost`: odpre `/?gost=<žeton>`, potrdi obvestilo, izmeri iste korake z enakim CPU 4× in Slow 4G (enkrat s pravim
 modelom, nekaj centov) in se na koncu odjavi. Dolge zgodovine tam ni, zato dolgi pogovor ostane lokalna meritev.

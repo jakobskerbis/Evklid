@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { BRAND } from "../server/brand.js";
 import { parseBirthDate, ageOn, MIN_HOLDER_AGE } from "../server/accounts/age.js";
-import { audit } from "../server/dnevnik-dostopov.js";
+import { audit } from "../server/varnost/dnevnik-dostopov.js";
 
 // Vrne { ok } ali { error } (besedilo za skrbnika, brez osebnih podatkov).
 export function fixBirthDate(db, email, date, now = new Date()) {

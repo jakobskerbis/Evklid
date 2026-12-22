@@ -1,4 +1,4 @@
-// Dnevnik dostopov (server/dnevnik-dostopov.js): prijave, izvozi, izbrisi, gesla, dejanja skrbnika in učiteljev.
+// Dnevnik dostopov (server/varnost/dnevnik-dostopov.js): prijave, izvozi, izbrisi, gesla, dejanja skrbnika in učiteljev.
 //   node scripts/dnevnik-dostopov.js               zadnjih 200 zapisov
 //   node scripts/dnevnik-dostopov.js ana@primer.si zapisi tega računa
 // Naslovi IP so zgoščeni (ip_hash): enaka vrednost pomeni isti naslov, naslova samega ni mogoče prebrati.
@@ -6,7 +6,7 @@ import "../server/env.js";
 import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { BRAND } from "../server/brand.js";
-import { auditFor } from "../server/dnevnik-dostopov.js";
+import { auditFor } from "../server/varnost/dnevnik-dostopov.js";
 
 const file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`;
 if (!fs.existsSync(file)) {

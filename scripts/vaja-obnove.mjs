@@ -240,7 +240,7 @@ async function praviRacuni(base) {
 // --- sintetični mesec za N učencev (neposredno v bazo, šifrirano kot v aplikaciji) ---
 async function sinteticniMesec(dbFile) {
   process.env.EVKLID_DATA_KEY = KLJUC;
-  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "crypto-polje.js")).href);
+  const { seal, sealJson } = await import(pathToFileURL(path.join(ROOT, "server", "varnost", "crypto-polje.js")).href);
   const db = new DatabaseSync(dbFile);
   db.exec("PRAGMA busy_timeout = 5000");
   const zdaj = Date.now();

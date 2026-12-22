@@ -17,7 +17,7 @@ import { Banner, Body, Button, Card, Chip, ErrorView, Icon, Loading, ProgressBar
 import { appDevice, ReportSheet } from "@/components/ReportSheet";
 
 // Vrste vprašanj »Preveri se« (public/preveri-se.js). Aplikacija pošlje glavo x-app-kviz (src/lib/api.ts), zato
-// strežnik pošlje tudi vpis števila in razvrščanje; starejše različice dobijo samo izbiro (server/textbook.js).
+// strežnik pošlje tudi vpis števila in razvrščanje; starejše različice dobijo samo izbiro (server/vsebina/textbook.js).
 type ChoiceCheck = { type?: undefined; q: string; options: string[]; correct: number; why?: string; optionWhy?: string[] };
 type NumberCheck = { type: "stevilo"; q: string; answer: string; value: number; tol: number; unit: string; wrong: { answer: string; value: number; tol?: number; why: string }[]; why?: string };
 type OrderCheck = { type: "razvrsti"; q: string; items: string[]; shown: number[]; why?: string };
@@ -112,7 +112,7 @@ export default function Topic() {
         {L.unit ? <Text style={{ color: th.muted, fontWeight: "600" }}>{L.unit}</Text> : null}
         <Title size={26}>{L.name}</Title>
         {L.goals ? <Body muted>{L.goals}</Body> : null}
-        {/* »Prijavi napako« v vsaki lekciji (kot na spletu): prijava gre skrbniku (server/reports.js). */}
+        {/* »Prijavi napako« v vsaki lekciji (kot na spletu): prijava gre skrbniku (server/pilot/reports.js). */}
         <Pressable
           onPress={() => setReporting(true)}
           disabled={reported}
@@ -236,7 +236,15 @@ function SolutionButton({ text }: { text: string }) {
   return shown ? <RichText text={text} size={15} /> : <Button title={t("task.solution")} kind="ghost" onPress={() => setShown(true)} style={{ alignSelf: "flex-start", minHeight: 44 }} />;
 }
 
-// Vpiši število: vejica ali pika, enota se ne upošteva (public/preveri-se.js checkNumber).
+// Brez sodbe (public/preveri-se.js checkNumber, AUDIT-214/227): ni števila, nedovoljen zapis prave vrednosti, enota,
+// ki je ni mogoče pretvoriti v enoto naloge, ali enota, ki je naloga ne dovoli (pretvorba enot, druga temperaturna lestvica). Nič ne gre med šibke točke.
+function numberRemark(r: ReturnType<typeof checkNumber>, unit: string): string {
+  if (r.remark === "unit" || r.remark === "convert") return t(`tb.num.${r.remark}`, { unit: unit || "%" });
+  if (r.remark) return t(`tb.num.form.${r.remark}`);
+  return t("tb.num.empty");
+}
+
+// Vpiši število: vejica ali pika, odstotek (35 % = 0,35), ulomek; enota se pretvori v enoto naloge (public/preveri-se.js checkNumber).
 function NumberItem({ c, interactive, onAnswer }: { c: NumberCheck; interactive: boolean; onAnswer: (v: string) => void }) {
   const th = useTheme();
   const [value, setValue] = useState("");
@@ -283,7 +291,13 @@ function NumberItem({ c, interactive, onAnswer }: { c: NumberCheck; interactive:
           </View>
           {res ? (
             <RichText
-              text={res.empty ? t("tb.num.empty") : ok ? `**${t("task.correctBang")}** ${c.why || ""}` : `${t("mob.notQuite")} ${c.wrong[res.wrong]?.why || t("mob.thinkAgain")}`}
+              text={
+                res.empty
+                  ? numberRemark(res, c.unit)
+                  : ok
+                    ? `**${t("task.correctBang")}** ${c.why || ""}`
+                    : `${t("mob.notQuite")} ${res.note === "pct" ? t("tb.num.pct", { typed: res.typed || "", is: res.is || "" }) : c.wrong[res.wrong]?.why || t("mob.thinkAgain")}`
+              }
               size={15}
             />
           ) : null}

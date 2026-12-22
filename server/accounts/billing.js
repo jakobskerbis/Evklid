@@ -7,21 +7,23 @@
 // - skrbniške aktivacijske kode (seznam, nova koda, izklop);
 // - dnevna opravila: usklajevanje naročnin s Stripom, opomnik pred koncem kode in pred letno obnovitvijo.
 import { randomToken, sha256, Throttle } from "./auth.js";
-import { passesFor, passByDays, passByKey, passForDaysLeft, paidActive, planFor, planByKey, planOfPrice, isPremiumChild, GRACE_DAYS, currencyDecimals, schoolPlanFor, isSchoolPlan, planLevel, levelPlanFor, familyPlanFor, passCapUsd, planGuarantee, vatRateFor, eurVatFor, aiCapFromNetEur } from "./plans.js";
+import { passesFor, passByDays, passByKey, passForDaysLeft, paidActive, planFor, planByKey, planOfPrice, isPremiumChild, GRACE_DAYS, currencyDecimals, schoolPlanFor, isSchoolPlan, planLevel, levelPlanFor, familyPlanFor, passCapUsd, planGuarantee, vatRateFor, eurVatFor, aiCapFromNetEur, carriesToStripe } from "./plans.js";
 import { BIRTH_MISSING_PAY } from "./age.js";
-import { Schedules, nowParts, cleanDate, TEST_KINDS } from "../schedule.js";
-import { cleanText } from "../settings.js";
+import { Schedules, nowParts, cleanDate, TEST_KINDS } from "../orodja/schedule.js";
+import { cleanText } from "./settings.js";
 import { ljNow } from "./goal-reminder.js";
 import { promoEndingEmail, renewalEmail, schoolSubEndEmail, planChangeEmail, allowanceEmail } from "./email.js";
-import { audit } from "../dnevnik-dostopov.js";
+import { audit } from "../varnost/dnevnik-dostopov.js";
 import { rang } from "../../public/stopnja.js";
 import { parentFromMeta, purchaseMismatch, logSafe } from "./ponoven-id.js";
 import { NO_PRICE_AGE } from "../placila/ponudbe.js";
 import { CREDIT_PACKS, packById, creditUsdFor, conversationsFor } from "../placila/krediti.js";
 import { migrateTerms, insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, subItem, firstChargeText, consentText, livePayBlocked, LIVE_BLOCKED, TERMS_VERSION } from "./potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
+import { kotOpravilo, opravila } from "../proces/opravila.js";
+import { dodajMeseceUtc } from "./meseci.js";
 
-// Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/pogoji-potrditev.test.js primerja vsa besedila.
+// Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/vmesnik/pogoji-potrditev.test.js primerja vsa besedila.
 export const ADULT_TEXT = "Sem polnoletna oseba in plačujem za svoj profil ali kot starš oziroma skrbnik.";
 // Odstop v 14 dneh (j 2026-11-16, #765, enako kot /pogoji.html 12. točka): naročnina in paket pred testom vrneta
 // plačilo × delež preostalega časa (withdrawalRefundCents); dokup pogovorov vrne delež neporabljenih pogovorov
@@ -129,7 +131,7 @@ export function migrateBilling(db) {
     );
     -- Naročnina iz trgovine (Apple, Google) za en profil: cene ob podaljšanju ne moremo zamenjati sami, zato je višja
     -- stopnja profila odprta samo do konca obdobja, v katerem je profil prešel nanjo (until), nato le stopnja
-    -- izdelka in nižje (server/accounts/index.js storeGrace).
+    -- izdelka in nižje (server/accounts/meje-racuna.js storeGrace).
     CREATE TABLE IF NOT EXISTS store_level_grace (
       parent_id INTEGER NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
       sub_id TEXT NOT NULL,
@@ -142,14 +144,15 @@ export function migrateBilling(db) {
 
 // Prvo podaljšanje naročnine (konec obdobja periodEnd, nato vsak mesec ali leto), ki je vsaj minMs po zdaj:
 // nova cena velja šele tedaj, da je e-pošta poslana vsaj 30 dni prej.
-export function firstRenewalAfter(periodEnd, interval, minMs) {
-  const d = new Date(periodEnd);
-  if (!Number.isFinite(d.getTime())) return null;
-  for (let i = 0; i < 40 && d.getTime() < minMs; i++) {
-    if (interval === "year") d.setUTCFullYear(d.getUTCFullYear() + 1);
-    else d.setUTCMonth(d.getUTCMonth() + 1);
-  }
-  return d.toISOString();
+// Vsako podaljšanje od konca obdobja, brez prelivanja dneva (AUDIT-256: 31. 1. + 1 mesec = 28. 2., ne 3. 3.).
+// sidro: dan sidra naročnine, kadar ga konec obdobja ne pove (konec 28. 2. pri sidru 31. → naslednje 31. 3.).
+export function firstRenewalAfter(periodEnd, interval, minMs, sidro) {
+  const t0 = Date.parse(periodEnd);
+  if (!Number.isFinite(t0)) return null;
+  const korak = interval === "year" ? 12 : 1;
+  let t = t0;
+  for (let i = 1; i <= 40 && t < minMs; i++) t = dodajMeseceUtc(t0, i * korak, sidro);
+  return new Date(t).toISOString();
 }
 
 // Paket, ki naj velja ob naslednjem podaljšanju (prehod stopnje, j 2026-11-01), ali null (ni spremembe).
@@ -388,7 +391,7 @@ export function mountBilling(app, ctx) {
     res.json({ ...base, offer });
   });
 
-  app.post("/api/billing/pass", json, async (req, res) => {
+  app.post("/api/billing/pass", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const p = req.parent;
     if (birthMissing(p)) return res.status(403).json(BIRTH_MISSING_PAY);
@@ -420,10 +423,10 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe paket:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
   // Vrnitev s plačilne strani (deluje tudi brez webhooka, npr. na domačem računalniku).
-  app.post("/api/billing/pass/confirm", json, async (req, res) => {
+  app.post("/api/billing/pass/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const id = String(req.body?.session_id || "");
     if (!/^cs_[\w]+$/.test(id)) return res.status(400).json({ error: "Plačila ni mogoče najti." });
@@ -437,7 +440,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe paket (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osveži stran čez minuto." });
     }
-  });
+  }));
 
   // --- dokup porabe AI (server/placila/krediti.js) ---
   // Ko učenec porabi svoj del mesečnega proračuna, imetnik računa dokupi kredit: polovica plačila
@@ -462,7 +465,7 @@ export function mountBilling(app, ctx) {
     });
   });
 
-  app.post("/api/billing/credit", json, async (req, res) => {
+  app.post("/api/billing/credit", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const p = req.parent;
     if (!credits || !p || p.is_guest) return res.status(403).json({ error: "Najprej ustvari račun v zavihku Račun.", guest: true });
@@ -508,7 +511,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe dokup porabe:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusi znova." });
     }
-  });
+  }));
 
   // Plačilo dokupa je uspelo: kredit se pripiše (enkrat).
   function completeCreditSession(session, unmatched = null) {
@@ -523,7 +526,7 @@ export function mountBilling(app, ctx) {
     return credits.activate(c.id, typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id);
   }
 
-  app.post("/api/billing/credit/confirm", json, async (req, res) => {
+  app.post("/api/billing/credit/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const id = String(req.body?.session_id || "");
     if (!/^cs_[\w]+$/.test(id)) return res.status(400).json({ error: "Plačila ni mogoče najti." });
@@ -537,7 +540,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe dokup porabe (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osveži stran čez minuto." });
     }
-  });
+  }));
 
   // --- povezava »Prosi starše za plačilo« ---
   const linkByToken = (token) => {
@@ -642,7 +645,7 @@ export function mountBilling(app, ctx) {
     res.json(v);
   });
 
-  app.post("/api/pay/:token/checkout", json, async (req, res) => {
+  app.post("/api/pay/:token/checkout", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const l = publicLink(req, res);
     if (!l) return;
@@ -672,7 +675,7 @@ export function mountBilling(app, ctx) {
         const { prices } = plan.school ? await stripe.ensureSchoolPrices() : await stripe.ensurePrices(plan.currency || "EUR");
         const trialEnd = Math.max(Date.parse(parent.trial_ends_at || 0) || 0, Date.parse(parent.promo_until || 0) || 0);
         const subscription_data = { metadata: { parent_id: parent.id, parent_uid: parent.uid || undefined } };
-        if (trialEnd - Date.now() > 49 * 3600000) subscription_data.trial_end = Math.floor(trialEnd / 1000);
+        if (carriesToStripe(trialEnd)) subscription_data.trial_end = Math.floor(trialEnd / 1000); // AUDIT-202: isti prag kot Račun
         session = await stripe.request("POST", "/checkout/sessions", {
           mode: "subscription",
           customer_email: email,
@@ -717,9 +720,9 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe povezava za starše:", err.message);
       res.status(502).json({ error: "Plačilne strani ni bilo mogoče odpreti. Poskusite znova." });
     }
-  });
+  }));
 
-  app.post("/api/pay/:token/confirm", json, async (req, res) => {
+  app.post("/api/pay/:token/confirm", json, kotOpravilo("placilo", async (req, res) => {
     if (needStripe(res)) return;
     const l = publicLink(req, res);
     if (!l) return;
@@ -735,7 +738,7 @@ export function mountBilling(app, ctx) {
       log.error?.("[evklid] Stripe povezava za starše (potrditev):", err.message);
       res.status(502).json({ error: "Plačila ni bilo mogoče preveriti. Osvežite stran čez minuto." });
     }
-  });
+  }));
 
   // --- skrbnik: aktivacijske kode ---
   const admin = (req, res) => {
@@ -777,11 +780,9 @@ export function mountBilling(app, ctx) {
       const months = plan.interval === "year" ? 12 : 1;
       const real0 = p.sub_id && paidPeriods?.periodStart ? paidPeriods.periodStart(p.id, p.sub_id, end) : 0;
       let start = real0;
-      if (!start) {
-        const startD = new Date(end);
-        startD.setUTCMonth(startD.getUTCMonth() - months);
-        start = startD.getTime();
-      }
+      // Ocena brez zapisa plačila: konec − 1 mesec (leto) brez prelivanja dneva (AUDIT-256: 31. 3. → 28. 2., ne 3. 3.;
+      // prelit začetek je bil lahko v prihodnosti in možnost odstopa je izginila).
+      if (!start) start = dodajMeseceUtc(end, -months);
       const g = planGuarantee(plan, p.country ? (!plan.currency || plan.currency === "EUR" ? eurVatFor(p.country) : vatRateFor(p.country)) : undefined);
       const since = sqlTime(start);
       const spent = [...childIds(p.id)].reduce((t, id) => t + (aiUsage?.spentSince?.(id, since) || 0), 0) + (aiUsage?.orphanSpent?.(p.id, since) || 0);
@@ -857,7 +858,10 @@ export function mountBilling(app, ctx) {
   // --- dnevna opravila (enkrat na dan po 3.00 v Ljubljani) ---
   const fmtDate = (isoText) => new Date(isoText).toLocaleDateString("sl-SI", { timeZone: "Europe/Ljubljana" });
   const fmtMoney = (minor, currency) => new Intl.NumberFormat("sl-SI", { style: "currency", currency }).format(minor / 10 ** currencyDecimals(currency));
-  async function remind(p, kind, period, msg) {
+  // poSpremembi: obvestilo o spremembi, ki je že zapisana (npr. preklic pri Stripu): pošlje se tudi med zaustavitvijo
+  // (pošta je nadaljevanje začetega dela), sicer ga naslednji tek ne bi nikoli poslal.
+  async function remind(p, kind, period, msg, { poSpremembi = false } = {}) {
+    if (opravila.zaprto && !poSpremembi) return 0; // zaustavitev: brez zasedbe, opomnik pride ob naslednjem teku (REV-SRV-001)
     const claim = db.prepare("INSERT OR IGNORE INTO email_log (parent_id, kind, period) VALUES (?, ?, ?)").run(p.id, kind, period);
     if (!claim.changes) return 0;
     const ok = await sendMail(p.email, msg);
@@ -868,11 +872,22 @@ export function mountBilling(app, ctx) {
   async function billingDaily(now = new Date(), { force = false } = {}) {
     const { date, hour } = ljNow(now);
     if (!force && (hour < 3 || kv.get("billing_daily") === date)) return null;
+    const prej = kv.get("billing_daily");
     kv.set("billing_daily", date);
+    try {
+      return await dnevnaOpravila(now);
+    } finally {
+      // Prekinjen tek (zaustavitev, REV-SRV-001): oznaka dneva se vrne, ostanek opravi naslednji tek istega dne.
+      if (opravila.zaprto) kv.set("billing_daily", prej ?? "");
+    }
+  }
+
+  async function dnevnaOpravila(now) {
     const out = { synced: 0, sync_errors: 0, expired: passes.expirePending(), promo_end: 0, renewal: 0 };
     // Usklajevanje s Stripom: če je kak webhook izgubljen (strežnik ugasnjen), ga ujame to.
     if (stripe.enabled) {
       for (const p of db.prepare("SELECT * FROM parents WHERE stripe_customer_id IS NOT NULL AND sub_id IS NOT NULL").all()) {
+        if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
         try {
           await syncCustomer(p);
           out.synced++;
@@ -886,6 +901,7 @@ export function mountBilling(app, ctx) {
     const nowIso = iso(now.getTime());
     const in7 = iso(now.getTime() + 7 * 86400000);
     for (const p of db.prepare("SELECT * FROM parents WHERE email_verified_at IS NOT NULL AND is_guest = 0 AND promo_until > ? AND promo_until <= ?").all(nowIso, in7)) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if (paidActive(p, now.getTime())) continue;
       out.promo_end += await remind(p, "promo_end", p.promo_until.slice(0, 10), promoEndingEmail(fmtDate(p.promo_until), appUrl));
     }
@@ -895,13 +911,27 @@ export function mountBilling(app, ctx) {
     await priceDrops(now, out);
     const in30 = iso(now.getTime() + 30 * 86400000);
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_period_end > ? AND sub_period_end <= ? AND sub_cancel_at_period_end = 0").all(nowIso, in30)) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       const plan = planByKey(p.sub_plan);
       if (plan?.interval !== "year" || !paidActive(p, now.getTime())) continue;
       // Čakajoča nova cena (prehod stopnje) ob tem podaljšanju: opomnik navede znesek, ki bo res zaračunan.
       const pend = changeOf(p.id);
       const next = pend && !pend.applied_at && pend.sub_id === p.sub_id && Math.abs(Date.parse(pend.effective_at) - Date.parse(p.sub_period_end)) <= 86400000 ? planByKey(pend.to_key) : null;
       const bill = next || plan;
-      out.renewal += await remind(p, "renewal", p.sub_period_end.slice(0, 10), renewalEmail(fmtDate(p.sub_period_end), fmtMoney(bill.amount, bill.currency || "EUR"), appUrl));
+      const period = p.sub_period_end.slice(0, 10);
+      // Naročnina po stari, nižji (arhivirani) ceni ostane pri njej (višja cena velja le za nove, npr. SŠ letno 99 → 129 €,
+      // j 2026-11-25): opomnik navede znesek iz Stripa. Samo enkrat na obdobje (pred e-pošto), ne vsak dan.
+      let amount = bill.amount;
+      if (!next && stripe.enabled && String(p.sub_id).startsWith("sub_") && !db.prepare("SELECT 1 FROM email_log WHERE parent_id = ? AND kind = 'renewal' AND period = ?").get(p.id, period)) {
+        try {
+          const price = (await stripe.request("GET", `/subscriptions/${p.sub_id}`)).items?.data?.[0]?.price;
+          const ua = Number(price?.unit_amount);
+          if (planOfPrice(price)?.key === plan.key && ua > 0 && ua < plan.amount) amount = ua;
+        } catch (err) {
+          log.error?.("[evklid] opomnik o obnovitvi, cena iz Stripa:", p.id, err.message);
+        }
+      }
+      out.renewal += await remind(p, "renewal", period, renewalEmail(fmtDate(p.sub_period_end), fmtMoney(amount, bill.currency || "EUR"), appUrl));
     }
     return out;
   }
@@ -912,12 +942,28 @@ export function mountBilling(app, ctx) {
   // Tik pred podaljšanjem (3 dni prej) se cena v Stripu zamenja brez proracije, da je naslednji račun po novi ceni.
   const APPLY_BEFORE_MS = 3 * 86400000;
   const changeOf = (parentId) => db.prepare("SELECT * FROM plan_changes WHERE parent_id = ?").get(parentId) || null;
+  // Dan sidra (AUDIT-256): konec obdobja na zadnji dan meseca (28. 2.) ne pove sidra 31.; pove ga začetek plačanega
+  // obdobja (invoice.paid), ki se konča ob tem koncu, brez njega (obnovitev še ni plačana) konec zadnjega plačanega
+  // obdobja mesec prej. Šteje samo čas ob isti uri kot konec: Stripe uro sidra ohrani, začetek preizkusa ali proracije
+  // pa ne (pregled 2). Brez tega ali sredi meseca: dan konca (undefined).
+  const sidroNarocnine = (p) => {
+    const end = Date.parse(p.sub_period_end);
+    if (!Number.isFinite(end) || !p.sub_id || !paidPeriods?.periodStart) return undefined;
+    const d = new Date(end);
+    if (d.getUTCDate() !== new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()) return undefined;
+    const ura = (t) => t > 0 && (t - end) % 86400000 === 0;
+    const s0 = paidPeriods.periodStart(p.id, p.sub_id, end);
+    const le = paidPeriods.lastEnd?.(p.id, p.sub_id) || 0;
+    const t = ura(s0) ? s0 : le < end && end - le <= 32 * 86400000 && ura(le) ? le : 0;
+    return t ? Math.max(d.getUTCDate(), new Date(t).getUTCDate()) : undefined;
+  };
   // Stopnje profilov računa: najprej profil s sedežem (najstarejši), kot isPremiumChild.
   const levelsOf = (parentId) => childIds(parentId).sort((a, b) => a - b).map((id) => levelOf(id));
   async function levelChanges(now, out, appUrl) {
     out.plan_notified = 0;
     out.plan_applied = 0;
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_id IS NOT NULL").all()) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if ((p.sub_provider || "stripe") !== "stripe" || !paidActive(p, now.getTime())) continue;
       const plan = planByKey(p.sub_plan);
       let row = changeOf(p.id);
@@ -929,11 +975,14 @@ export function mountBilling(app, ctx) {
         }
         // Zamujena izvedba (strežnik ugasnjen ali napaka Stripa ves čas pred podaljšanjem): izračunaj znova.
         const stale = !!row && !row.applied_at && Date.parse(row.effective_at) < now.getTime() - 86400000;
-        if (!row || stale || row.to_key !== to.key || row.sub_id !== p.sub_id || row.from_key !== plan.key) {
+        // Cena se je od zapisa spremenila (npr. OŠ in SŠ letno 19.–25. 11. 2026 oba 99 €, nato SŠ 129 €): dražji prehod,
+        // zapisan brez 30 dni od e-pošte, se izračuna znova (nova e-pošta z novo ceno, rok vsaj 30 dni).
+        const unwarned = !!row && !row.applied_at && to.amount > plan.amount && Date.parse(row.effective_at) - Date.parse(row.notified_at) < 30 * 86400000;
+        if (!row || stale || unwarned || row.to_key !== to.key || row.sub_id !== p.sub_id || row.from_key !== plan.key) {
           // Dražje: podaljšanje vsaj 30 dni po e-pošti. Ceneje (prehod navzdol): že naslednje podaljšanje, da
           // naročnik nižje stopnje ne plača še enega obdobja po višji ceni.
           const up = to.amount > plan.amount;
-          const effective = firstRenewalAfter(p.sub_period_end, plan.interval, now.getTime() + (up ? 30 * 86400000 : 0));
+          const effective = firstRenewalAfter(p.sub_period_end, plan.interval, now.getTime() + (up ? 30 * 86400000 : 0), sidroNarocnine(p));
           if (!effective) continue;
           db.prepare(
             "INSERT INTO plan_changes (parent_id, sub_id, from_key, to_key, effective_at, notified_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(parent_id) DO UPDATE SET sub_id = excluded.sub_id, from_key = excluded.from_key, to_key = excluded.to_key, effective_at = excluded.effective_at, notified_at = excluded.notified_at, applied_at = NULL",
@@ -975,6 +1024,7 @@ export function mountBilling(app, ctx) {
     out.price_dropped = 0;
     if (!stripe.enabled) return;
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_id IS NOT NULL AND sub_cancel_at_period_end = 0").all()) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if ((p.sub_provider || "stripe") !== "stripe" || !String(p.sub_id).startsWith("sub_") || !paidActive(p, now.getTime())) continue;
       const plan = planByKey(p.sub_plan);
       if (!plan || plan.legacy || plan.school || (plan.currency && plan.currency !== "EUR")) continue;
@@ -1007,7 +1057,7 @@ export function mountBilling(app, ctx) {
 
   // Poraba podrobnih razlag (j 2026-11-01): pri profilu, mlajšem od 15 let, dobi starš e-pošto pri 80 % in 100 %
   // (enkrat na obdobje za vsako mejo, email_log). Starejši in polnoletni vidijo obvestilo v aplikaciji.
-  // Obdobje je obdobje paketa (accounts/index.js aiPeriodStart/aiPeriodEnd; mesečno ali preizkus/bonus),
+  // Obdobje je obdobje paketa (accounts/meje-racuna.js aiPeriodStart/aiPeriodEnd; mesečno ali preizkus/bonus),
   // sicer (pilot, brez paketa) koledarski mesec kot prej.
   async function allowanceMail(studentId, stage, now = new Date()) {
     if (stage !== "low" && stage !== "out") return 0;
@@ -1049,6 +1099,7 @@ export function mountBilling(app, ctx) {
     out.school_resumed = 0;
     if (!stripe.enabled) return;
     for (const p of db.prepare("SELECT * FROM parents WHERE sub_id IS NOT NULL").all()) {
+      if (opravila.zaprto) break; // zaustavitev: ostanek ob naslednjem teku (REV-SRV-001)
       if ((p.sub_provider || "stripe") !== "stripe" || !isSchoolPlan(p.sub_plan) || !paidActive(p, now.getTime())) continue;
       const key = `school_sub_end:${p.id}`;
       try {
@@ -1067,7 +1118,7 @@ export function mountBilling(app, ctx) {
         }
         out.school_ended++;
         const regular = subPlan(p, 1, "month", "EUR"); // cena stopnje profila (OŠ, SŠ, faks)
-        await remind(p, "school_sub_end", (p.sub_period_end || "").slice(0, 10), schoolSubEndEmail(p.sub_period_end ? fmtDate(p.sub_period_end) : "", fmtMoney(regular.amount, "EUR"), appUrl));
+        await remind(p, "school_sub_end", (p.sub_period_end || "").slice(0, 10), schoolSubEndEmail(p.sub_period_end ? fmtDate(p.sub_period_end) : "", fmtMoney(regular.amount, "EUR"), appUrl), { poSpremembi: true });
       } catch (err) {
         log.error?.("[evklid] konec naročnine po šolski licenci:", p.id, err.message);
       }

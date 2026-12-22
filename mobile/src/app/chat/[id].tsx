@@ -412,7 +412,7 @@ export default function Chat() {
   );
 }
 
-// »Prijavi napako« pod odgovorom (kot na spletu, server/reports.js). Trgovini zahtevata, da uporabnik
+// »Prijavi napako« pod odgovorom (kot na spletu, server/pilot/reports.js). Trgovini zahtevata, da uporabnik
 // neprimerno vsebino AI prijavi v aplikaciji (Google Play: AI-generated content, Apple 1.2).
 function ReportButton({ conv, mid, text }: { conv: string; mid: number; text: string }) {
   const th = useTheme();

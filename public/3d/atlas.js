@@ -8,12 +8,16 @@ import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "/vendor/three/examples/jsm/libs/meshopt_decoder.module.js";
 import { tkivo, ustvariMaterial } from "./tkiva.js";
 import { seznamDatotek, mapaTelesaNaprave } from "./modeli.js";
+import { napakaBesedilo } from "./napake.js";
 import { normalizirajViri } from "./pogodba.js";
 import { t, currentLang } from "/i18n.js";
 import { icon } from "/icons.js";
 import { vprasajInstruktorja } from "./vgrajeno.js";
 import { skoziLupino } from "./izbira.js";
+import { ravenProfila, razlaga } from "./raven.js";
+import { barvniNacin, nastaviBarvniNacin, ucnaBarvaTkiva } from "./barve.js";
 import { preparatAtlasa } from "/mikroskop/mapa.js";
+import { LOCILO, zdruzi } from "../datum.js";
 
 export const SLOJI = [
   { id: "koza", ikona: "user", barva: "#e5b79e" },
@@ -276,7 +280,9 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   const skriteSkupine = new Set();
   let samo = null; // Set id-jev ali null
   let izbran = null;
-  let raven = 3;
+  // Raven razlage (j, 6. 11. 14:37): vsi deli so vidni na vseh ravneh, raven menja samo besedila in težavnost kviza.
+  let raven = ravenProfila();
+  let ucne = barvniNacin(raven === 1 ? "ucne" : "naravne") === "ucne";
   let spol = "m";
   let razmik = 0;
   let prerez = { on: false, os: "y", poz: 0.5 };
@@ -541,6 +547,24 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     nrm.needsUpdate = true;
   }
 
+  // Pogled na del v skupni geometriji BatchedMesh: iste BufferAttribute (isti medpomnilniki v RAM in na grafični
+  // kartici), le območje indeksov dela. Za sij in obris izbranega dela. Prej je vsak del obdržal še svojo geometrijo iz
+  // GLB, zato so bila vsa oglišča plasti v pomnilniku dvakrat (BatchedMesh jih prepiše v svoje medpomnilnike), vsak
+  // izbrani del pa se je naložil na grafično kartico še enkrat in tam ostal do konca. Pogleda nikoli ne dispose():
+  // three.js bi s tem sprostil skupne medpomnilnike plasti (sprosti jih bm.dispose()).
+  function pogledDela(bm, gid) {
+    const vir = bm.geometry;
+    const g = new THREE.BufferGeometry();
+    for (const [ime, a] of Object.entries(vir.attributes)) g.setAttribute(ime, a);
+    g.setIndex(vir.index);
+    const { start, count } = bm.getGeometryRangeAt(gid);
+    g.setDrawRange(start, count);
+    g.boundingBox = bm.getBoundingBoxAt(gid, new THREE.Box3());
+    g.boundingSphere = bm.getBoundingSphereAt(gid, new THREE.Sphere());
+    g.userData.pogled = true;
+    return g;
+  }
+
   function sestavi(sloj, gltf) {
     gltf.scene.updateMatrixWorld(true);
     const json = gltf.parser.json;
@@ -634,8 +658,9 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
         const gid = bm.addGeometry(k.g);
         const inst = bm.addInstance(gid);
         bm.setMatrixAt(inst, k.m0);
-        bm.setColorAt(inst, k.barva);
-        const del = { row: k.row, batch: bm, inst, geo: k.g, m0: k.m0, m: k.m0.clone(), razred: k.razred, barva: k.barva, sloj: sloj.id };
+        const barvaU = new THREE.Color(ucnaBarvaTkiva(k.razred, k.row));
+        const del = { row: k.row, batch: bm, inst, geo: pogledDela(bm, gid), m0: k.m0, m: k.m0.clone(), razred: k.razred, barva: ucne ? barvaU : k.barva, barvaN: k.barva, barvaU, sloj: sloj.id };
+        bm.setColorAt(inst, del.barva);
         bm.userData[inst] = del;
         deli.set(k.row.id, del);
         sloj.deli.push(del);
@@ -643,6 +668,9 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       sloj.skupine.push(bm);
       telo.add(bm);
     }
+    // Geometrije iz GLB (in z njimi ves prebrani GLB) niso več potrebne: vse je v BatchedMesh.
+    for (const k of kandidati) k.g = null;
+    kandidati.length = 0;
   }
 
   async function naloziSloj(id) {
@@ -679,11 +707,12 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
         sloj.nalozen = true;
         uporabiRazmik();
         uporabiVidnost();
+        await kit.pripravi?.(); // senčilniki plasti hkrati, preden se nariše (scena.js): stran med tem ne zamrzne
       } catch (err) {
         console.error(`3D atlas: plast ${id}`, err);
-        sloj.napaka = true;
+        sloj.napaka = napakaBesedilo(err).key; // povezava, pomnilnik, star brskalnik … (napake.js)
         sloj.viden = false;
-        sporocilo(t("a3.loadError"));
+        sporocilo(t(sloj.napaka));
       } finally {
         prenosi.delete(id);
         prikaziNapredek();
@@ -705,7 +734,6 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     if (!s?.viden) return false;
     if (del.sloj === "zenski" && (spol !== "z" || !sloji.get("organi").viden)) return false;
     if (spol === "z" && r.mosko) return false;
-    if (r.raven > raven) return false;
     if (skrit.has(r.id)) return false;
     if (r.ovojnica && !ovojnice && !(samo && samo.has(r.id))) return false;
     if (samo && !samo.has(r.id)) return false;
@@ -894,8 +922,17 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     x.addEventListener("click", zapriKartico);
     vrhK.append(naslov, x);
     kartica.append(pot, vrhK);
-    if (r.la) kartica.append(mk("p", "a3-latinsko", r.la));
-    if (r.im?.opis && jezik === "sl") kartica.append(mk("p", "a3-opis", r.im.opis));
+    // Razlaga po ravni (raven.js): OŠ preprosto, latinsko ime in globlje pod »Več o tem«; SŠ z latinskim; študij vse.
+    // Opisi atlasa so samo slovenski (atlas-imena.json), latinsko ime velja v vseh jezikih.
+    const sl = jezik === "sl";
+    const rz = razlaga({ opis: sl ? r.im?.opis : "", opisOs: sl ? r.im?.opisOs : "", opisStudij: sl ? r.im?.opisStudij : "", la: r.la }, raven);
+    if (rz.la) kartica.append(mk("p", "a3-latinsko", rz.la));
+    if (rz.opis) kartica.append(mk("p", "a3-opis", rz.opis));
+    if (rz.vec) {
+      const vec = mk("details", "a3-vec");
+      vec.append(mk("summary", "", t("a3.moreAbout")), mk("p", "", rz.vec));
+      kartica.append(vec);
+    }
     const akcije = mk("div", "a3-akcije");
     const bSkrij = gumb("a3-pill a3-mali", `${icon("eye-off")}<span>${t("a3.hide")}</span>`);
     bSkrij.addEventListener("click", () => {
@@ -964,6 +1001,19 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   let lebdiPremik = false;
   let lebdiCas = 0;
   const _barva = new THREE.Color();
+  // Barvni način: vsak del ima naravno (barvaN) in učno barvo (barvaU); preklop prebarva vse naložene dele.
+  function uporabiBarve() {
+    for (const d of deli.values()) {
+      d.barva = ucne ? d.barvaU : d.barvaN;
+      if (d.row.id !== lebdiId) d.batch.setColorAt(d.inst, d.barva);
+    }
+    if (izbran && deli.has(izbran)) {
+      const d = deli.get(izbran);
+      sij.material.color.copy(d.barva);
+      sij.material.emissive.copy(d.barva).multiplyScalar(0.06);
+    }
+    kit.narisi();
+  }
   function oznaciLebdenje(id) {
     if (id === lebdiId) return;
     if (lebdiId && deli.has(lebdiId)) {
@@ -1036,7 +1086,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       li.setAttribute("role", "option");
       li.id = `a3-rez-${rezultati.childElementCount}`;
       const b = mk("b", "", r.prikaz);
-      const s = mk("small", "", [r.la, t(`a3.l.${r.sistem}`)].filter(Boolean).join(" · "));
+      const s = mk("small", "", zdruzi([r.la, t(`a3.l.${r.sistem}`)]));
       li.append(b, s);
       li.addEventListener("mousedown", (e) => e.preventDefault());
       li.addEventListener("click", () => izberiIzSeznama(r.id));
@@ -1089,7 +1139,6 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     if (r.ovojnica) ovojnice = true;
     for (const k of r.kljuci) skriteSkupine.delete(k);
     if (samo && !samo.has(id)) samo = null;
-    if (r.raven > raven) raven = 3;
     await naloziSloj(s.id);
     uporabiVidnost();
     osveziPlasti();
@@ -1142,7 +1191,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       row.classList.toggle("nalaga", !!s.nalaganje);
       const st = row.querySelector("small");
       const p = prenosi.get(s.id);
-      st.textContent = s.nalaganje ? (p ? t("a3.loadingMb", { n: mb(p.n), s: mb(p.s) }) : t("a3.loading")) : s.napaka ? t("a3.loadError") : t("a3.structures", { n: strukture.filter((r) => r.sistem === s.id).length });
+      st.textContent = s.nalaganje ? (p ? t("a3.loadingMb", { n: mb(p.n), s: mb(p.s) }) : t("a3.loading")) : s.napaka ? t(typeof s.napaka === "string" ? s.napaka : "a3.loadError") : t("a3.structures", { n: strukture.filter((r) => r.sistem === s.id).length });
     }
   }
   async function preklopiSloj(id, on) {
@@ -1382,13 +1431,29 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     renTxt.append(mk("span", "", t("a3.xray")), mk("small", "", t("a3.xrayHint")));
     ren.append(renTxt, renSw);
     box.append(ren);
+    // Naravne / Učne barve (skupni barvni način vseh 3D modelov, barve.js).
+    const uc = mk("div", "a3-stikalo-vrsta a3-blok a3-ucne");
+    const ucSw = mk("button", "switch");
+    ucSw.type = "button";
+    ucSw.setAttribute("role", "switch");
+    ucSw.setAttribute("aria-checked", String(ucne));
+    ucSw.setAttribute("aria-label", t("a3.teachColors"));
+    ucSw.addEventListener("click", () => {
+      ucne = nastaviBarvniNacin(ucne ? "naravne" : "ucne") === "ucne";
+      ucSw.setAttribute("aria-checked", String(ucne));
+      uporabiBarve();
+    });
+    const ucTxt = mk("span", "a3-stikalo-txt");
+    ucTxt.append(mk("span", "", t("a3.teachColors")));
+    uc.append(ucTxt, ucSw);
+    box.append(uc);
     // Podrobnost.
     const pod = mk("div", "a3-blok");
     pod.append(
       mk("span", "a3-oznaka-polja", t("a3.detail")),
-      seg(t("a3.detail"), [[1, t("a3.levelOS")], [2, t("a3.levelSS")], [3, t("a3.levelAll")]], raven, (k) => {
+      seg(t("a3.detail"), [[1, t("a3.levelOS")], [2, t("a3.levelSS")], [3, t("a3.levelUni")]], raven, (k) => {
         raven = k;
-        uporabiVidnost();
+        if (izbran && deli.has(izbran)) pokaziKartico(deli.get(izbran).row);
       }),
     );
     box.append(pod);
@@ -1429,7 +1494,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
         s.href = v.url;
         s.target = "_blank";
         s.rel = "noopener";
-        l.append(document.createTextNode(" · "), s);
+        l.append(document.createTextNode(LOCILO), s);
       }
       c.append(l);
       box.append(c);
@@ -1617,7 +1682,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     const dobljeno = await podeliXp(k);
     if (dobljeno > 0) xp.textContent = t("a3.quizXp", { n: dobljeno });
   }
-  // XP za kviz: isti zapis kot pri igrah (POST /api/students/:id/games/result, server/games.js: 1 XP za 2 pravilna,
+  // XP za kviz: isti zapis kot pri igrah (POST /api/students/:id/games/result, server/igre/games.js: 1 XP za 2 pravilna,
   // največ 20 na igro in 60 na dan iz iger). Brez prijavljenega profila (npr. WebView brez seje) ga tiho ni.
   async function podeliXp(k) {
     const sid = Number(shramba.get("studentId"));
@@ -1729,6 +1794,8 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     senca.visible = true;
   }
   uporabiVidnost();
+  // Med nalaganjem je bilo telo skrito (uvod): senčilniki začetnih plasti se prevedejo zdaj, pred uvodnim preletom.
+  if (uvod) await kit.pripravi?.();
   if (uvod) {
     let cas = 0;
     const T = 0.9;
@@ -1755,6 +1822,12 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       return izbran;
     },
     preklopiSloj, // za preizkuse: plast vklopi/izklopi kot stikalo v Brskaj
+    // Za preizkuse (test/3d/3d-atlas-pomnilnik.test.js): koliko delov ima še svojo kopijo oglišč poleg BatchedMesh.
+    get kopijeOglisc() {
+      let n = 0;
+      for (const d of deli.values()) if (d.geo.attributes.position !== d.batch.geometry.attributes.position) n++;
+      return { deli: deli.size, lastne: n };
+    },
     // Za preizkuse (Playwright) in povezave: /3d#atlas?izberi=Femur.r
     izberiIzSeznama,
     nastavi(k, v) {
@@ -1781,7 +1854,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       senca.material.map.dispose();
       senca.material.dispose();
       senca.geometry.dispose();
-      for (const d of deli.values()) d.geo.dispose();
+      // d.geo so pogledi na geometrije BatchedMesh (pogledDela), sproščene zgoraj z bm.dispose()
       el.replaceChildren();
     },
   };

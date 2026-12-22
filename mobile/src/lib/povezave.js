@@ -1,6 +1,6 @@
 // Povezave v besedilu, ki ga izriše RichText (odgovori inštruktorja v naravnem klepetu, lekcije).
 // Čiste funkcije brez React Native: uporabljata jih src/lib/rich.ts in src/components/RichText.tsx,
-// preizkus test/mobile-rich-povezave.test.js.
+// preizkus test/mobile/mobile-rich-povezave.test.js.
 // - Povezava (<a href>) nastane samo za http(s), mailto in tel. Vse drugo (tudi autolink <…:…>) ostane besedilo.
 // - Shema se preveri na naslovu po dekodiranju znakovnih referenc in brez nevidnih znakov. V href gre naslov
 //   z dekodiranimi le pravimi referencami (s podpičjem, kot jih bere brskalnik) in brez tabulatorjev, novih vrstic

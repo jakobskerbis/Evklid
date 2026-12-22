@@ -86,8 +86,21 @@ export class OfflineError extends Error {
   }
 }
 
+// AUDIT-229: ob menjavi poti med prenosom se prenosa za isti profil prekrivata. Shrani se le odgovor za pot, ki jo profil
+// zadnjo zahteva (tudi če je bila takrat že v svežem paketu); pozni odgovor za prejšnjo pot ne prepiše paketa. Starejši
+// odgovor za to pot se shrani (bolje kot paket druge poti), razen če je že shranjen odgovor novejše zahteve iste poti.
+// Izbris profila in odjava pozabita profil: pozni odgovor ne zapiše ničesar.
+const packWant = new Map(); // profil → zadnja zahtevana pot
+const packSaved = new Map(); // profil → { path, n } zadnji shranjeni odgovor
+let packN = 0, packFloor = 0; // odjava: zahteve do packFloor ne zapišejo ničesar
+const packWipe = new Map(); // profil → zadnja zahteva pred izbrisom profila
+const pozno = (id, n) => n <= Math.max(packFloor, packWipe.get(id) || 0);
+
 // Prenese nov paket, če je stari starejši od dneva ali za drugo pot.
 export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
+  const id = String(sid);
+  const n = ++packN;
+  packWant.set(id, pathKey);
   if (!navigator.onLine) return getPack(sid);
   const old = getPack(sid);
   // Paket iz različice pred PR 786 (enota brez hasUnit) je zastarel tudi, če je mlajši od dneva.
@@ -96,11 +109,14 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
   if (limitAt && Date.now() - limitAt < LIMIT_MS && Date.now() >= limitAt) return old;
   try {
     const pack = await api(`/api/students/${sid}/offline-pack?path=${encodeURIComponent(pathKey)}`);
+    const last = packSaved.get(id);
+    if (pozno(id, n) || packWant.get(id) !== pathKey || (last?.path === pathKey && last.n > n)) return getPack(sid);
     // Če ni prostora (zasebno okno, poln pomnilnik), paket preprosto ni na voljo.
     if (!write(PACK(sid), pack)) return old;
+    packSaved.set(id, { path: pathKey, n });
     return pack;
   } catch (err) {
-    if (err?.status === 429) write(LIMIT(sid), Date.now());
+    if (err?.status === 429 && packWant.has(id) && !pozno(id, n)) write(LIMIT(sid), Date.now());
     return old;
   }
 }
@@ -178,11 +194,14 @@ export function offlineApi(sid, url, opts = {}) {
 const STUDENTS = "evklid.offline.students";
 const OWNER = "evklid.offline.owner";
 const CONFIG = "evklid.config";
-// Osebni podatki na napravi: paketi vaj, vrsta odgovorov, seznam profilov, lastnik naprave (offline.),
+// Osebni podatki na napravi: paketi vaj, vrsta odgovorov, seznam profilov, lastnik naprave in zadnje znano stanje
+// prvega preizkusa znanja člana pilota (offline.; offline.pilot: kartica na Učni poti, public/app.js pilotCard),
 // zgodovina skenerja (scan.), zapis postopka (work.), kalkulatorja (graph., sci.), ogledani cilji (goalSeen.),
 // opomniki urnika (schedule…), točke na lastnih polah (ours.), pozdrav ob novem letniku (levelup.),
-// zadnji zaslon s temo ali lekcijo profila (zadnji-zaslon) in njegov posnetek (zadnji-posnetek, public/zacetek.js).
-const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.|schedule|ours\.|levelup\.|zadnji-zaslon$|zadnji-posnetek$)/;
+// zadnji zaslon s temo ali lekcijo profila (zadnji-zaslon) in njegov posnetek (zadnji-posnetek, public/zacetek.js),
+// meritve v laboratoriju (lab.meritve.<profil>.<poskus>, public/sim/lab.js → shramba) in najboljši rezultati
+// maturitetnega poskusa (lab.matura.<profil>, public/sim/lab-matura.js).
+const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.|schedule|ours\.|levelup\.|lab\.meritve\.|lab\.matura\.|zadnji-zaslon$|zadnji-posnetek$)/;
 // Posamezni ključi: učiteljev ključ razreda (dostop do razreda!), ime otroka iz povabila, darilna in
 // priporočilna koda iz povezave, koda vabila v pilot (public/vabilo.js), izbrani profil.
 const LINK_KEYS = new Set(["evklid_invite_name", "evklid_koda", "evklid_ref", "evklid.vabilo"]);
@@ -213,10 +232,10 @@ export function offlineBootApi(url, opts = {}) {
 }
 
 // Podatki, ki so samo na tej napravi (za izvoz vseh podatkov), samo za profile tega računa (ids):
-// zgodovina skenerja, neposlani odgovori, kalkulatorja in zapisi postopka pri nalogah.
+// zgodovina skenerja, neposlani odgovori, kalkulatorja, zapisi postopka pri nalogah in meritve v laboratoriju.
 export function deviceData(ids = []) {
   const own = new Set(ids.map(String));
-  const out = { scanner_history: {}, offline_answers: {}, calculator: {}, task_work: {} };
+  const out = { scanner_history: {}, offline_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {} };
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
@@ -229,6 +248,12 @@ export function deviceData(ids = []) {
       // Zapis postopka je vezan na nalogo, ne na profil; po prijavi drugega računa se pobriše (checkOwner).
       const w = /^evklid\.work\.(.+)$/.exec(k);
       if (w) out.task_work[w[1]] = localStorage.getItem(k);
+      // Meritve v laboratoriju: evklid.lab.meritve.<profil>.<poskus> (public/sim/lab.js → shramba).
+      const l = /^evklid\.lab\.meritve\.([^.]+)\.(.+)$/.exec(k);
+      if (l && own.has(l[1])) (out.lab_measurements[l[1]] ||= {})[l[2]] = read(k, null);
+      // Najboljši rezultati maturitetnega poskusa: evklid.lab.matura.<profil> (public/sim/lab-matura.js).
+      const mt = /^evklid\.lab\.matura\.([^.]+)$/.exec(k);
+      if (mt && own.has(mt[1])) out.lab_matura[mt[1]] = read(k, null);
     }
   } catch {}
   return out;
@@ -241,12 +266,19 @@ export async function clearPrivate() {
   try {
     globalThis.evklidZacetek?.pozabi?.();
   } catch {}
+  packWant.clear(); // AUDIT-229: prenos paketa, ki še teče, po odjavi ne zapiše ničesar (tudi po ponovni prijavi)
+  packFloor = packN;
+  packSaved.clear();
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
     for (const k of keys) if (isPrivateKey(k)) localStorage.removeItem(k);
   } catch {}
   dropDrafts(/^evklid\.(osnutek|odgovor)\./); // osnutki vprašanj in odgovorov v tem zavihku (app.js, vadnica.js)
+  // Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik.
+  try {
+    globalThis.indexedDB?.deleteDatabase("evklid-zvezek");
+  } catch {}
   try {
     navigator.serviceWorker?.controller?.postMessage({ type: "clear-private" });
   } catch {}
@@ -268,10 +300,13 @@ function dropDrafts(re) {
   } catch {}
 }
 
-// Izbris enega profila: pobrišejo se njegovi podatki na napravi (paket, vrsta, skener, kalkulator, cilji …).
+// Izbris enega profila: pobrišejo se njegovi podatki na napravi (paket, vrsta, skener, kalkulator, cilji, meritve v laboratoriju …).
 export function clearProfile(sid) {
   const id = String(sid);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen)\\.${id}$|^evklid\\.(ours|levelup)\\.${id}\\.`);
+  packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
+  packWipe.set(id, packN);
+  packSaved.delete(id);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
@@ -282,6 +317,70 @@ export function clearProfile(sid) {
     for (const k of ["evklid.zadnji-zaslon", "evklid.zadnji-posnetek"]) if (String(read(k, null)?.s) === id) localStorage.removeItem(k);
   } catch {}
   dropDrafts(new RegExp(`^evklid\\.(osnutek|odgovor)\\.${id}\\.`));
+  pozabiZvezekProfila(id);
+}
+// Zvezek (public/zvezek/shramba.js): strani profila, ki še čakajo na strežnik (ključi »<profil>:<zvezek>:<stran>«).
+// Baze, ki je ni, ne ustvarimo (nadgradnjo prekinemo).
+function pozabiZvezekProfila(id) {
+  try {
+    const r = indexedDB.open("evklid-zvezek");
+    r.onupgradeneeded = () => r.transaction.abort();
+    r.onerror = (e) => e.preventDefault?.();
+    r.onsuccess = () => {
+      const db = r.result;
+      try {
+        const tr = db.transaction("vrsta", "readwrite");
+        tr.objectStore("vrsta").delete(IDBKeyRange.bound(`${id}:`, `${id}:\uffff`));
+        tr.oncomplete = tr.onerror = tr.onabort = () => db.close();
+      } catch {
+        db.close();
+      }
+    };
+  } catch {}
+}
+
+// Število strani zvezka, ki čakajo na strežnik (vseh profilov; odjava, public/account.js). Baze, ki je ni, ne ustvarimo.
+function zvezekNaNapravi() {
+  return new Promise((ok) => {
+    try {
+      const r = indexedDB.open("evklid-zvezek");
+      r.onupgradeneeded = () => r.transaction.abort();
+      r.onerror = (e) => (e.preventDefault?.(), ok(0));
+      r.onsuccess = () => {
+        const db = r.result;
+        try {
+          const q = db.transaction("vrsta").objectStore("vrsta").count();
+          q.onsuccess = () => (db.close(), ok(q.result));
+          q.onerror = () => (db.close(), ok(0));
+        } catch {
+          db.close();
+          ok(0);
+        }
+      };
+    } catch {
+      ok(0);
+    }
+  });
+}
+
+// Pred odjavo (public/account.js, AUDIT-179): strani zvezka, ki čakajo na strežnik, gredo nanj, saj jih clearPrivate
+// izbriše. Zvezek, ki ni bil odprt: shramba se naloži le, če so strani na napravi. { ostale, mreza } kot
+// posljiPredOdjavo (public/zvezek/shramba.js); ob napaki (shramba se ne naloži) štetje strani na napravi.
+export async function zvezekPoslji() {
+  try {
+    let poslji = globalThis.evklidZvezekPredOdjavo;
+    if (!poslji && (await zvezekNaNapravi())) {
+      const uvoz = await Promise.race([import("./zvezek/shramba.js"), new Promise((ok) => setTimeout(ok, 4000))]);
+      poslji = uvoz?.posljiPredOdjavo;
+      if (!poslji) throw new Error("zvezek");
+    }
+    const r = poslji ? await poslji() : { ostale: 0, mreza: false };
+    // Štetje shrambe je lahko prenizko (časovna meja, napaka branja): velja večje, ob razliki učenec potrdi.
+    const n = await zvezekNaNapravi();
+    return n > r.ostale ? { ostale: n, mreza: false } : r;
+  } catch {
+    return { ostale: await zvezekNaNapravi(), mreza: globalThis.navigator?.onLine === false };
+  }
 }
 
 // Ali so na napravi osebni podatki (brez zapisa o lastniku).

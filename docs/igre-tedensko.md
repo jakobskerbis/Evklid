@@ -24,7 +24,7 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
 - **Lastni naslovi iger** iz vprašalnika (`game_titles`, največ 5 × 40 znakov): `matchTitle` jih
   poveže z zvrstjo (doda jo v izbiro), z željo iz `WISHES` ali z »?« (Evklid te igre še ne pozna:
   kandidat za novo zvrst v `WISHES`).
-- Povzetek: `GET /api/games/trends` (`server/games.js`, `gameTrends`) in plošča v Igrah: števila,
+- Povzetek: `GET /api/games/trends` (`server/igre/games.js`, `gameTrends`) in plošča v Igrah: števila,
   brez imen učencev (edino besedilo so lastni naslovi s svojo povezavo), prazen pri manj kot 3 učencih.
 
 ## Izbira zvrsti (predlog za j-ja)
@@ -36,7 +36,7 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
 - Izvirna igra po `docs/igre-smernice.md`: učenje je jedro (izid odloči pravilni odgovor), lastni
   liki, risbe in imena, nikoli imena ali liki tujih iger. Vzorec: `public/games/retro.js`.
 - Nova vrsta igre: motor v `public/games/*.js` z `added: "YYYY-MM-DD"` (oznaka »Novo« 7 dni),
-  `PACE` v `unlock.js`, vzorec ploščice `.gm-k-<id>` v `games.css`, ikona (`scripts/build-icons.js`
+  `PACE` v `unlock.js`, vzorec ploščice `.gm-k-<id>` v `games.css`, ikona (`scripts/slike/build-icons.js`
   NAMES + ročni vnos v `public/icons.js`), ključa `games.e.<id>` in `.how` v vseh 33 jezikih.
 - Zvrst prestavi iz `WISHES` (`wishes.js`) v `GENRES` (`childhood.js`, ključ `games.g.<id>`); ključ
   `games.w.<id>` lahko ostane; ključne besede lahko ostanejo v `WISH_HINTS` (`matchTitle` jih potem

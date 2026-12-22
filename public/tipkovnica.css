@@ -7,7 +7,7 @@
   --tk-dim: color-mix(in srgb, var(--muted) 70%, var(--text));
   /* --tk-vv: del zaslona, ki ga spodaj prekrije brskalnik (spodnja vrstica naslova); --tk-dvig: tipke dvignjene od roba za potezo domov */
   --tk-dvig: 8px;
-  position: fixed; left: 0; right: 0; bottom: var(--tk-vv, 0px); z-index: 500;
+  position: fixed; left: 0; right: 0; bottom: var(--tk-vv, 0px); z-index: var(--z-tipkovnica, 500);
   background: var(--tk-board); color: var(--tk-ink); border-top: 1px solid var(--border);
   padding: 6px max(4px, env(safe-area-inset-right)) calc(var(--tk-dvig) + var(--varno-sp, env(safe-area-inset-bottom, 0px))) max(4px, env(safe-area-inset-left));
   font-family: var(--font); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
@@ -33,6 +33,12 @@
 /* temni zgodovinski slogi: okno in meni sta skoraj enake barve, tipke malo svetlejše od plošče */
 :root.dark[data-era] .tk { --tk-key: color-mix(in srgb, var(--surface) 90%, var(--text)); }
 .tk-in { position: relative; max-width: 640px; margin: 0 auto; display: grid; gap: 6px; }
+/* Gumbi kartice naloge, ki jih tipkovnica prekrije (tipkovnica.js dejanjaHtml, UX-110): v vrstici zavihkov pred ⌄, brez
+   dodatne višine. Napis se ob ozkem zaslonu skrajša, ikona ostane. */
+.tk-dejanja { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
+.tk-tabs .tk-k.dej { flex: 0 1 auto; min-width: 0; max-width: 170px; min-height: 32px; height: 32px; padding: 0 10px; gap: 5px; display: inline-flex; align-items: center; font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 999px; }
+.tk-tabs .tk-k.dej > span { overflow: hidden; text-overflow: ellipsis; }
+.tk-tabs .tk-k.dej svg.i { flex: none; width: 16px; height: 16px; }
 .tk-ctx { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-height: 32px; padding: 0 2px; }
 .tk-ctx::-webkit-scrollbar { display: none; }
 /* Več enot vstran: rob zbledi na strani, kjer je še kaj (tudi v RTL, ker sledi smeri vrstice). */
@@ -131,6 +137,34 @@ body.tk-open :is(.graph-overlay, .overlay, .corner-board) { bottom: calc(var(--t
 @media (max-width: 860px), (hover: none) and (pointer: coarse) {
   body.tk-open :is(.tabbar, #mock-banner, #test-notice, #offline-banner, #view-graph .me-back) { display: none !important; }
 }
+/* Ležeč telefon (UX PR 2, UX-106): spodaj bi tipkovnica (~330 px) prekrila ves 360–430 px visok zaslon, besedilo naloge
+   in gumbe (»Ne vem«, »Preveri«). Zato stoji desno čez vso višino, zaslon se umakne levo (kot plošča za vnos,
+   style.css »Telefon ležeče«). --tk-h na <body> je 0: dialogi in prekrivna okna ne rezervirajo prostora spodaj. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 600px) {
+  .tk { --tk-sirina: min(480px, 56vw); top: 0; left: auto; width: var(--tk-sirina); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    border-top: 0; border-left: 1px solid var(--border); display: flex; flex-direction: column; justify-content: flex-end; justify-content: safe flex-end; /* safe: višja plošča (640 × 360) se ne odreže zgoraj, kamor se ne da drsnuti */
+    padding-top: max(6px, var(--varno-zg, env(safe-area-inset-top, 0px))); }
+  .tk::-webkit-scrollbar { display: none; }
+  .tk-in { width: 100%; }
+  /* Tipkovnica je desno tudi v RTL (kot plošča za vnos), zato fizični odmik desno: padding-inline-end bi v arabščini
+     odmaknil levo in vsa naloga bi bila pod tipkovnico. */
+  body.tk-open { --tk-h: 0px; padding-bottom: var(--tk-vv, 0px); padding-right: min(480px, 56vw); }
+  /* Okno s celim besedilom (razpri.js, npr. dolg vnos v klepetu) na sredini prostora levo od tipkovnice, ne pod njo
+     (prej sta bila × in desni del besedila skrita pod tipkami). */
+  body.tk-open .toast { left: calc((100vw - min(480px, 56vw)) / 2); max-width: calc(100vw - min(480px, 56vw) - 32px); }
+  body.tk-open .razpri { left: calc((100vw - min(480px, 56vw)) / 2); width: min(640px, calc(100vw - min(480px, 56vw) - 24px)); }
+  /* Med pisanjem zgornja vrstica (števci, profil) ne vzame 56 px nalogi; ⌄ zapre tipkovnico in vrstica se vrne. */
+  body.tk-open > .topbar { display: none; }
+  /* Prekrivna okna (graf, okno, tabla, spodnji list s klepetom) segajo le do tipkovnice, ne pod njo (spodnji odmik je tu 0). */
+  body.tk-open :is(.graph-overlay, .overlay, .corner-board, .okno-sheet) { right: min(480px, 56vw); }
+  /* Modalno okno s tipkovnico v sebi (ustno spraševanje, kviz; tipkovnica.js): na sredini prostora levo od nje. */
+  dialog:has(> .tk:not([hidden])) { right: min(480px, 56vw); max-width: calc(100vw - min(480px, 56vw) - 16px); }
+  /* Črke (ABC): nižje tipke, da so vse štiri vrste vidne brez drsenja. */
+  .tk.tk-abc { --tk-dvig: 8px; }
+  .tk-rows[data-layer="abc"] { gap: 6px; min-height: 0; }
+  .tk-rows[data-layer="abc"] .tk-k { height: 40px; min-height: 40px; }
+  .tk.tk-abc .tk-hide { position: static; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tk-k:active, .tk-k.down { transform: none; }
 }
@@ -221,3 +255,30 @@ body.tk-open :is(.graph-overlay, .overlay, .corner-board) { bottom: calc(var(--t
    spraševanja se skrajša in drsi, da polje in »Oddaj« nista pod tipkami. */
 dialog:has(> .tk:not([hidden])) { margin-bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px)); }
 .us-okno:has(> .tk:not([hidden])) .us-box { max-height: calc(100dvh - var(--tk-h, 0px) - var(--tk-vv, 0px)); }
+
+/* »Moje tipke« (tipkovnica.js mojeHtml): namig čez vso vrstico, v urejanju tap odstrani (×) */
+.tk-moje-hint { grid-column: 1 / -1; align-self: center; padding: 4px 8px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+.tk-k.moje.del { gap: 4px; color: var(--tk-del, #d14343); } /* --danger ni v /3d (3d.css html.k3-stran) */
+.tk-k.moje.del > span[aria-hidden] { font-weight: 800; margin-right: 4px; }
+
+/* Cilji dotika na zaslonu na dotik (UX-158, merilo TAB-3): zavihki plasti (123, ABC, f(x), Σ), ⌄, dejanja naloge v vrstici
+   zavihkov, podzavihki in čipi enot so bili visoki 30–36 px (Σ širok 31 px). Telefon vsaj 40 px, tablica 44 px kot tipke.
+   Podzavihki plasti Kem so 4 px nižji, da je ta plast enako visoka kot druge (tipkovnica ne skače). Ležeč telefon
+   (do 500 px visok) ohrani nižje zavihke: tam mora biti vsaka plast cela ob strani (640 × 360). */
+@media (pointer: coarse) and (min-height: 501px) {
+  .tk-tabs { min-height: 40px; }
+  .tk-tab, .tk-hide { min-height: 40px; min-width: 40px; }
+  .tk-tabs .tk-k.dej { min-height: 40px; height: 40px; }
+  .tk-subtab:not(.tk-sub2 > *), .tk-chip { min-height: 40px; }
+  .tk-rows[data-layer="kem"] .tk-subtab { min-height: 36px; }
+  /* Σ → Kemija: vrsta skupin Σ je zdaj 40 px, zato so tipke 2 px nižje (260 px kot druge plasti). */
+  .tk-multi .tk-rows[data-kem="sym"] .tk-k { height: 40px; min-height: 40px; }
+}
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 600px) {
+  .tk-tabs { min-height: 44px; }
+  .tk-tab, .tk-hide { min-height: 44px; min-width: 44px; }
+  .tk-tabs .tk-k.dej { min-height: 44px; height: 44px; }
+  .tk-subtab:not(.tk-sub2 > *), .tk-chip, .tk-chip.unit { min-height: 44px; }
+  .tk-rows[data-layer="kem"] .tk-subtab { min-height: 40px; }
+  .tk-multi .tk-rows[data-kem="sym"] .tk-k { height: 52px; min-height: 52px; }
+}

@@ -6,9 +6,11 @@
 import { icon } from "./icons.js";
 import { levelProgress } from "./xp-levels.js";
 import { goalShortcuts, daysUntil, ponudiMaturo } from "./goal-data.js";
+import { LOCILO, zdruzi } from "./datum.js";
 
-// Kartice med glavo učne poti in izbiro načina (#modebar), od zgoraj navzdol. Kartice, ki jih ni na seznamu
-// (cilj, predlog prehoda), ostanejo nad njimi; mnenje in namestitev gresta tik pod #xp-card (uvrstiKartice).
+// Kartice pod izbiro načina (#modebar) in bližnjicami cilja (#goal-modes), od zgoraj navzdol (j, 9. 12. 2026: načini
+// učenja so vidni brez drsenja). Kartice, ki jih ni na seznamu (cilj, predlog prehoda), ostanejo nad načini; mnenje in
+// namestitev gresta tik pod #xp-card (uvrstiKartice).
 export const VRSTNI_RED = {
   OS: ["xp-card", "stage-card", "schedule-card"],
   SS: ["xp-card", "schedule-card", "stage-card"],
@@ -33,16 +35,12 @@ export function vrstniRed(level, schedule = null) {
   return VRSTNI_RED[level] || VRSTNI_RED.OS;
 }
 
-/** Premakne kartice v .path-side v dani vrstni red (tik pred #modebar ali pred bližnjicami cilja tik nad njim). */
+/** Premakne kartice v .path-side v dani vrstni red, na konec, pod načine učenja (#modebar, #goal-modes). */
 export function uvrstiKartice(side, order) {
-  const bar = side?.querySelector("#modebar");
-  if (!bar) return;
-  // Bližnjice za cilj (#goal-modes, app.js renderGoalModes) ostanejo tik nad izbiro načina.
-  const goal = side.querySelector("#goal-modes");
-  const anchor = goal && goal.nextElementSibling === bar ? goal : bar;
+  if (!side?.querySelector("#modebar")) return;
   for (const id of order) {
     const el = side.querySelector(`#${id}`);
-    if (el && el.parentElement === side) side.insertBefore(el, anchor);
+    if (el && el.parentElement === side) side.insertBefore(el, null);
   }
   // Mnenje in namestitev nikoli nad glavnim dejanjem (j, 20. 11. 2026): tik pod današnjim treningom (#xp-card).
   const xp = side.querySelector("#xp-card");
@@ -105,9 +103,9 @@ export function stageCardHtml(level, o) {
 }
 
 // Izris cele Učne poti v nizih HTML, skupen brskalniku in strežniku (naloga hitrost, j 20. 11. 2026: »vsaj 30 %, 60 %,
-// če gre, brez padca kakovosti«). public/app.js z njim izriše Učno pot; server/pot-takoj.js iz istih funkcij in istih
+// če gre, brez padca kakovosti«). public/app.js z njim izriše Učno pot; server/jedro/pot-takoj.js iz istih funkcij in istih
 // podatkov sestavi Učno pot v prvem odgovoru strani (prijavljen učenec ob prvem obisku jo vidi, preden se app.js sploh
-// prenese). Ker je izris en sam, se pogleda ne moreta razlikovati (test/pot-takoj.test.js primerja oba izrisa).
+// prenese). Ker je izris en sam, se pogleda ne moreta razlikovati (test/jedro/pot-takoj.test.js primerja oba izrisa).
 // Brez DOM in brez globalnega stanja: besedila (t), jezik in podatki pridejo kot argumenti. Ta modul uvozi samo module
 // brez DOM (strežnik ga uvozi tudi), zato tu ni public/i18n-osnova.js.
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -163,7 +161,8 @@ export function xpStatsHtml(t, x, prev = null) {
 // Napis poti v jeziku učenca: »Matematika, 2. letnik« → »Mathematics, Year 2« (oznaka poti s strežnika je slovenska).
 // own: pot iz seznama poti (/api/paths), p: učna pot (/api/students/:id/path), rtl: pisava od desne proti levi.
 export function pathLevelText(t, own, p, rtl = false) {
-  const lvl = /^(.+), (\d+\. (?:razred|letnik).*)$/.exec(own?.label || "");
+  // Mednarodna pot ima imena razredov in predmeta iz učenčevega šolskega sistema (»Matematika, 1. razred SŠ«): ostanejo.
+  const lvl = own?.school === "INT" ? null : /^(.+), (\d+\. (?:razred|letnik).*)$/.exec(own?.label || "");
   if (!lvl) return own?.label || p.label || "";
   const subj = own.subject && ["MAT", "FIZ", "KEM", "NAR", "BIO", "GEO", "RAC", "EKO"].includes(own.subject) ? t(`subj.${own.subject}`) : lvl[1];
   return [subj || lvl[1], levelLabel(t, lvl[2])].join(rtl ? "، " : ", ");
@@ -193,7 +192,7 @@ export function heroHtml(t, p, done = false, goalDate = "") {
   const d = p.danes;
   if (!d || (!d.due && !d.next))
     return [
-      `<div class="hero">
+      `<div class="hero" data-ne-prekrij>
       <div class="hero-icon">${icon("zap")}</div>
       <div class="hero-text"><h2>${t("daily.title")}</h2><p>${done ? t("daily.doneText") : t("daily.text")}</p></div>
       <button class="primary big" data-daily>${done ? t("daily.again") : t("daily.start")}</button>
@@ -202,17 +201,17 @@ export function heroHtml(t, p, done = false, goalDate = "") {
         ? `<button class="next-row" data-open="${escN(p.next.id)}"><span class="eyebrow">${t("path.next")}</span><span class="next-name">${escN(p.next.name)}</span>${icon("chevron-right")}</button>`
         : `<div class="next-row done">${icon("trophy")}<span class="next-name">${t("path.allDone")}</span></div>`,
     ];
-  const when = [t("goal.matura"), odstevanje(t, goalDate)].filter(Boolean).join(" · ");
+  const when = zdruzi([t("goal.matura"), odstevanje(t, goalDate)]);
   const min = escN(t("danes.min", { n: d.minutes }));
   const back = d.odsoten >= 3 ? `<p class="danes-back">${escN(t(d.due ? "danes.back" : "danes.backHi"))}</p>` : "";
   const step = d.due
-    ? `<p><b>${escN(t("mode.reviewBadge", { n: d.review }))}</b> · ${min}</p>${d.next ? `<p>${escN(t("danes.then", { topic: d.next.name }))}</p>` : ""}`
-    : `<p><b>${escN(t("danes.next", { topic: d.next.name }))}</b> · ${min}</p>`;
+    ? `<p><b>${escN(t("mode.reviewBadge", { n: d.review }))}</b>${LOCILO}${min}</p>${d.next ? `<p>${escN(t("danes.then", { topic: d.next.name }))}</p>` : ""}`
+    : `<p><b>${escN(t("danes.next", { topic: d.next.name }))}</b>${LOCILO}${min}</p>`;
   const btn = d.due
     ? `<button class="primary big" data-danes-review>${escN(t("danes.review"))}</button>`
     : `<button class="primary big" data-danes-topic="${escN(d.next.id)}">${escN(t("ready.practice"))}</button>`;
   return [
-    `<div class="hero danes">
+    `<div class="hero danes" data-ne-prekrij>
       <div class="hero-icon">${icon("target")}</div>
       <div class="hero-text"><h2>${escN(t("danes.title"))}</h2><p>${escN(when)}</p>${back}${step}</div>
       ${btn}
@@ -233,8 +232,19 @@ export function xpCardHtml(t, { p, done, scan, games, goalDate = "" }) {
     <div class="xp-stats">${xpStatsHtml(t, p.xp)}</div>`;
 }
 
+// Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, app.js pilotCard) za člana pilota, dokler prvi preizkus
+// znanja ni oddan (j, 1. 12. 2026; UX-118, UX-144): zakaj je prvi korak in en glavni gumb. Trening pod njo ostane
+// dosegljiv, njegov gumb je tedaj obrobljen (feedback.css). q: { i: odgovorjenih, n: nalog } pri začetem preizkusu,
+// sicer {} (»Začni preizkus«). Strežnik je ne izriše (stanja pilota v začetnih podatkih ni).
+export function pilotPreizkusHtml(t, q) {
+  const n = Math.max(0, Math.floor(Number(q?.n) || 0));
+  const i = Math.min(Math.max(0, Math.floor(Number(q?.i) || 0)) + 1, n);
+  return `<div class="pn-head"><span class="pn-notice-ic" aria-hidden="true">${icon("target")}</span><div><h2>${escN(t("pn.quizTitle"))}</h2><p>${escN(t("pn.introQuizFirst"))}</p></div></div>
+    <div class="pn-actions"><button type="button" class="primary big" data-pn-pot>${escN(n ? t("pn.quizContinueAt", { i, n }) : t("pn.quizStart"))}</button></div>`;
+}
+
 // Ponudba za star profil maturanta s privzetim ciljem (goal-data.js ponudiMaturo) v #goal-reminder: en dotik nastavi
-// cilj matura. Drugim profilom "". Brez ure naprave, zato jo izriše tudi strežnik (server/pot-takoj.js).
+// cilj matura. Drugim profilom "". Brez ure naprave, zato jo izriše tudi strežnik (server/jedro/pot-takoj.js).
 export function maturaPonudbaHtml(t, settings) {
   if (!ponudiMaturo(settings)) return "";
   return `<span class="gr-ic" aria-hidden="true">${icon("target")}</span>
@@ -267,7 +277,7 @@ export function pathUnitsHtml(t, p) {
             .map((tp) => {
               const st = tp.due ? "due" : tp.status;
               const isNext = p.next && p.next.id === tp.id;
-              const sub = NODE[st][1] + (tp.practice && tp.status === "learning" ? ` · ${LEVEL_NAMES[tp.level]}` : "");
+              const sub = NODE[st][1] + (tp.practice && tp.status === "learning" ? `${LOCILO}${LEVEL_NAMES[tp.level]}` : "");
               return `<li><button class="node ${st} ${isNext ? "current" : ""}" data-open="${tp.id}">
                 <span class="node-dot">${icon(NODE[st][0])}</span>
                 <span class="node-text"><span class="node-name">${esc(tp.name)}</span><span class="node-sub">${isNext ? t("node.nextPrefix") : ""}${sub}</span></span>
@@ -326,7 +336,7 @@ export function scheduleCardHtml(t, s, { faks = false } = {}) {
     html: `<div class="card sch-card">
     ${rem
       .map(
-        (e) => `<div class="sch-remind-row"><span class="ic">${icon("bell")}</span><div><b>${t(e.daysLeft === 0 ? "sch.remindToday" : "sch.remindTomorrow", { name: escN(e.name) })}${e.time ? ` · ${e.time}` : ""}</b><p class="muted">${t("sch.remindText")}</p></div>${e.path && TEST_KINDS.includes(e.kind) ? `<button type="button" class="primary" data-prep>${t("sch.prepare")}</button><button type="button" class="secondary" data-ustno="test">${icon("speech")} ${t("ustno.vprasajMe")}</button>` : ""}</div>`,
+        (e) => `<div class="sch-remind-row"><span class="ic">${icon("bell")}</span><div><b>${t(e.daysLeft === 0 ? "sch.remindToday" : "sch.remindTomorrow", { name: escN(e.name) })}${e.time ? `${LOCILO}${e.time}` : ""}</b><p class="muted">${t("sch.remindText")}</p></div>${e.path && TEST_KINDS.includes(e.kind) ? `<button type="button" class="primary" data-prep>${t("sch.prepare")}</button><button type="button" class="secondary" data-ustno="test">${icon("speech")} ${t("ustno.vprasajMe")}</button>` : ""}</div>`,
       )
       .join("")}
     <button type="button" class="sch-card-head" data-go-schedule><span class="eyebrow">${t(showTomorrow ? "sch.cardTomorrow" : "sch.cardToday")}</span>${icon("chevron-right")}</button>

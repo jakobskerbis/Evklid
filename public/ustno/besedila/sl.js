@@ -1,5 +1,5 @@
 // Besedila ustnega spraševanja (»Vprašaj me«). Naložijo se šele ob odprtju funkcije (ne ob prvem odprtju
-// aplikacije); prevodi so v public/ustno/besedila/<koda>.json z istimi ključi (test/ustno-i18n.test.js).
+// aplikacije); prevodi so v public/ustno/besedila/<koda>.json z istimi ključi (test/orodja/ustno-i18n.test.js).
 export default {
   "u.naslov": "Ustno spraševanje",
   "u.zapri": "Zapri",

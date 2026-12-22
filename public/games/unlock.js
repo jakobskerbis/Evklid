@@ -1,5 +1,5 @@
 // Odklepanje iger (j: igre so zaklenjene, dokler učenec snovi ne zna dovolj, da jo reši tako hitro, kot igra zahteva).
-// Uporablja ga portal (index.js) in strežnik (server/games.js). Brez uvozov.
+// Uporablja ga portal (index.js) in strežnik (server/igre/games.js). Brez uvozov.
 //
 // 1. Znanje snovi: tema je obvladana na učni poti, snov je iz nižjega razreda ali učenec opravi preizkus (4 od 5).
 // 2. Hitrost: mirne igre (1) so odprte takoj, ko snov zna; srednje hitre (2) šele, ko v mirni igri te snovi

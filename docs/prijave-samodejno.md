@@ -3,7 +3,7 @@
 j, 4. 11. 2026: »Naj evklid/ti prijave avtomatsko pregleda in pripravi popravke ter mi jih da v pregled.«
 j je izbral: vsak dan zjutraj (5.43 po ljubljanskem času). English below on purpose: the scheduled run reads it.
 
-## What the server offers (server/reports.js)
+## What the server offers (server/pilot/reports.js)
 
 - `GET https://evklid.app/api/kozmetika/prijave/izvoz` → `{ at, reports: [...] }`: reports with status `open` or `in_review`,
   newest first, at most 300 in total. Each: `kind` (message | lesson | app | feature), `id`, `status`, `pr`, `created_at`,

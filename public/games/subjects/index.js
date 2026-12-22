@@ -1,7 +1,7 @@
 // Pojmi za igre iz drugih predmetov (fizika, kemija …). Vsak predmet ima svojo datoteko;
 // dodatni paketi (mat15, mat2, fiz2 …) z izvozom SUBJECT dopolnijo obstoječi predmet.
 // Paketi skupaj merijo ~1,5 MB, zato jih ../topics.js ne uvozi statično (lahek zagon, j 17. 11. 2026): seznam
-// pojmov brez generatorjev nalog je v meta.js (scripts/igre-pojmi.js), generatorji predmeta pa se naložijo z
+// pojmov brez generatorjev nalog je v meta.js (scripts/vsebina/igre-pojmi.js), generatorji predmeta pa se naložijo z
 // import() šele, ko jih učenec potrebuje (loadSubjects v ../topics.js). Vrstni red je vrstni red pojmov v igrah.
 export const PACK_FILES = {
   MAT15: "mat15",

@@ -3,7 +3,7 @@
 // Na kartici so samo avatar, do trije predmeti iz vitrine z okvirjem redkosti, števila zbranih predmetov po zbirkah
 // in znak aplikacije: nikoli ime, vzdevek, šola, razred, e-naslov ali id. Zato shareCardModel podatke vzame
 // po seznamu dovoljenih polj (ne odstrani prepovedanih), shareCardSvg pa riše samo model.
-// Modul ne uporablja DOM-a (razen shareCardPng, shareCardFile in shareCardNative), da ga preizkusi test/vitrina.test.js.
+// Modul ne uporablja DOM-a (razen shareCardPng, shareCardFile in shareCardNative), da ga preizkusi test/igre/vitrina.test.js.
 import { avatarSvg, itemOf, itemName, itemRarity, cleanAvatar, DEFAULT_AVATAR } from "./avatar.js";
 import { COLLECTIONS, KNOWLEDGE, elementTile } from "./zbirke.js";
 import { icon } from "./icons.js";

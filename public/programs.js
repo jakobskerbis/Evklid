@@ -20,7 +20,7 @@ export const SUBJECT_NAMES = Object.fromEntries(["MAT", "FIZ", "KEM", "NAR", "BI
 export const SCHOOL_SUBJECTS = ["MAT", "FIZ", "KEM", "BIO"];
 const REGIONAL_SUBJECTS = ["MAT", "FIZ", "KEM"];
 // Predmetnik slovenske OŠ: v 6. in 7. razredu matematika in naravoslovje, fizika, kemija in biologija
-// od 8. razreda in v gimnaziji (enako na strežniku, server/subjects.js). Regijski sistemi imajo matematiko, fiziko in kemijo.
+// od 8. razreda in v gimnaziji (enako na strežniku, server/vsebina/subjects.js). Regijski sistemi imajo matematiko, fiziko in kemijo.
 export function schoolSubjectsFor(track, level, regional = false) {
   if (regional) return REGIONAL_SUBJECTS;
   return track === "OSNOVNA_SOLA" && /^[67]\./.test(String(level || "").trim()) ? ["MAT", "NAR"] : SCHOOL_SUBJECTS;

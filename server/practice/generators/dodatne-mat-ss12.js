@@ -4,6 +4,7 @@
 import { NAMES, g } from "../rng.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
+import { tocnaSkupina, naPolovici, neutezenoBlizu } from "./povprecje-skupin.js";
 
 // ---------- pomožne funkcije ----------
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -1994,18 +1995,20 @@ export const DODATNE_MAT_SS12 = [
           });
         }
       }
-      const n1 = r.int(12, 30);
-      const n2 = r.int(12, 30);
-      const m1 = r.dec(55, 85, 1);
-      const m2 = r.dec(55, 85, 1);
-      const m = (n1 * m1 + n2 * m2) / (n1 + n2);
+      // AUDIT-215: točni povprečji (cela vsota točk), izpisani na dve decimalki; različni povprečji in velikosti,
+      // neuteženo povprečje (m1 + m2)/2 se od pravega loči vsaj za 0,05
+      const A = tocnaSkupina(r, 15, 32, 55, 85);
+      const B = A && tocnaSkupina(r, 15, 32, 55, 85, (n, S) => n !== A.n && (100 * S) / n !== Math.round(100 * A.m) && !naPolovici(A.S + S, A.n + n) && !neutezenoBlizu(A, { n, S, m: S / n }));
+      if (!B) return null;
+      const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
+      const m = S / N;
       return T({
-        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2)}$ točke. Kolikšno je povprečje vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
-        answer: num(m, null, 2, [[(m1 + m2) / 2, "Razreda sta različno velika – izračunaj skupno vsoto točk in jo deli s številom vseh dijakov."], [(n1 * m1 + n2 * m2) / 2, "Deliti moraš s številom vseh dijakov."]]),
+        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1, 2)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2, 2)}$ točke. Kolikšno je povprečno število točk vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+        answer: num(m, null, 2, [[(m1 + m2) / 2, "Razreda sta različno velika – izračunaj skupno vsoto točk in jo deli s številom vseh dijakov."], [S / 2, "Deliti moraš s številom vseh dijakov."]]),
         hint: "Za vsak razred izračunaj vsoto točk (povprečje krat število dijakov).",
-        data: { given: [`n_A = ${n1}`, `\\bar{x}_A = ${tx(m1)}`, `n_B = ${n2}`, `\\bar{x}_B = ${tx(m2)}`], find: ["\\bar{x}"] },
+        data: { given: [`n_A = ${n1}`, `\\bar{x}_A = ${tx(m1, 2)}`, `n_B = ${n2}`, `\\bar{x}_B = ${tx(m2, 2)}`], find: ["\\bar{x}"] },
         formula: "\\bar{x} = \\dfrac{n_A \\bar{x}_A + n_B \\bar{x}_B}{n_A + n_B}",
-        solution: [`Vsota A: $${n1} \\cdot ${tx(m1)} = ${tx(n1 * m1)}$, vsota B: $${n2} \\cdot ${tx(m2)} = ${tx(n2 * m2)}$`, `Skupaj: $${tx(n1 * m1 + n2 * m2)}$ točk, $${n1 + n2}$ dijakov`, `$\\bar{x} = \\dfrac{${tx(n1 * m1 + n2 * m2)}}{${n1 + n2}} ${eq(m, 2)} ${tx(m, 2)}$`],
+        solution: [`Vsota A: $${n1} \\cdot ${tx(m1, 2)} = ${A.S}$, vsota B: $${n2} \\cdot ${tx(m2, 2)} = ${B.S}$`, `Skupaj: $${S}$ točk, $${N}$ dijakov`, `$\\bar{x} = \\dfrac{${S}}{${N}} ${eq(m, 2)} ${tx(m, 2)}$`],
       });
     },
   },
@@ -2027,13 +2030,13 @@ export const DODATNE_MAT_SS12 = [
           } while (n > 600);
           const askA = r.next() < 0.7;
           const part = range(2, s - 1).find((p) => s % p === 0);
-          const ms = askA ? [[s * s, "Iz kvadrata moraš še koreniti: √(a²) = a."], [part, "Razcep ni dokončan – izpostavi največji kvadrat, ki deli število."]] : [[n / s, "Pod korenom ostane število, deljeno s kvadratom a², ne z a."], [s * k, "Pod korenom ostane le faktor, ki ni popoln kvadrat."]];
+          const ms = askA ? [[s * s, "Iz kvadrata moraš še koreniti: √(a²) = a za a ≥ 0."], [part, "Razcep ni dokončan – izpostavi največji kvadrat, ki deli število."]] : [[n / s, "Pod korenom ostane število, deljeno s kvadratom a², ne z a."], [s * k, "Pod korenom ostane le faktor, ki ni popoln kvadrat."]];
           return T({
             text: `Delno koreni $\\sqrt{${n}}$, tako da dobiš obliko $a\\sqrt{b}$, kjer je $b$ čim manjše naravno število. Koliko je $${askA ? "a" : "b"}$?`,
             answer: { ...num(askA ? s : k, null, null, ms), form: { expr: "a√(b)", vals: { a: s, b: k }, ask: askA ? "a" : "b" } },
             hint: `Poišči največji popolni kvadrat, ki deli $${n}$.`,
             data: { given: [`\\sqrt{${n}} = a\\sqrt{b}`], find: [askA ? "a" : "b"] },
-            formula: "\\sqrt{a^2 b} = a\\sqrt{b}",
+            formula: "\\sqrt{a^2 b} = a\\sqrt{b} \\quad (a \\ge 0)",
             solution: [`$${n} = ${s * s} \\cdot ${k}$`, `$\\sqrt{${n}} = \\sqrt{${s * s}} \\cdot \\sqrt{${k}} = ${s}\\sqrt{${k}}$`, `$${askA ? "a" : "b"} = ${askA ? s : k}$`],
           });
         }
@@ -2071,7 +2074,7 @@ export const DODATNE_MAT_SS12 = [
           answer: { ...num(K, null, null, [[sum(cs), "Vsak koren najprej delno koreni – pred koren pride tudi faktor."], [sum(ms.map((m, i) => m * m * cs[i])), "Iz kvadrata pod korenom pride pred koren njegov koren, ne kvadrat."]]), form: { expr: `K√(${k})`, vals: { K }, ask: "K" } },
           hint: `Vsak koren delno koreni, da dobiš $\\sqrt{${k}}$, nato seštej podobne člene.`,
           data: { given: [`${E} = K\\sqrt{${k}}`], find: ["K"] },
-          formula: ["\\sqrt{a^2 b} = a\\sqrt{b}", "m\\sqrt{b} + n\\sqrt{b} = (m + n)\\sqrt{b}"],
+          formula: ["\\sqrt{a^2 b} = a\\sqrt{b} \\quad (a \\ge 0)", "m\\sqrt{b} + n\\sqrt{b} = (m + n)\\sqrt{b}"],
           solution: [ms.map((m) => `$\\sqrt{${k * m * m}} = ${m === 1 ? "" : m}\\sqrt{${k}}$`).join(", "), `$${E} = (${ms.map((m, i) => `${i ? (cs[i] < 0 ? " - " : " + ") : cs[i] < 0 ? "-" : ""}${Math.abs(cs[i]) === 1 ? "" : `${Math.abs(cs[i])} \\cdot `}${m}`).join("")})\\sqrt{${k}}$`, `$= ${K === 1 ? "" : K === -1 ? "-" : K}\\sqrt{${k}}$, torej $K = ${K}$`],
         });
       }
@@ -2841,7 +2844,7 @@ export const DODATNE_MAT_SS12 = [
     id: "dod-mat-ss12-eksponentne-enacbe",
     topics: ["MAT-SS-2/eksponentne-enacbe", "MAT-SS-2/mesane-naloge-1-in-2-letnika", "MAT-SS-4/vadbena-maturitetna-pola"],
     gen(level, r) {
-      const RULE = "a^{m} = a^{n} \\iff m = n";
+      const RULE = "a^{m} = a^{n} \\iff m = n \\quad (a > 0,\\ a \\ne 1)";
       const ef = (k, e) => (k === 1 ? e : k === -1 ? `-(${e})` : `${k}(${e})`);
       if (level === 1) {
         for (;;) {

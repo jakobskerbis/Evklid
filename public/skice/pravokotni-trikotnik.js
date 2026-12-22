@@ -7,7 +7,7 @@ export const C_HIP = 5;
 export const ALFA_MIN = 5;
 export const ALFA_MAX = 85;
 
-// Vse količine pri kotu α (v stopinjah); preverjeno v test/skice.test.js.
+// Vse količine pri kotu α (v stopinjah); preverjeno v test/kalkulator/skice.test.js.
 export function racunaj(alfaStopinj) {
   const al = (Math.min(ALFA_MAX, Math.max(ALFA_MIN, alfaStopinj)) * Math.PI) / 180;
   const c = C_HIP;

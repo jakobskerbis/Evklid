@@ -16,25 +16,34 @@ services:
       sizeGB: 1
     envVars:
       - key: NODE_VERSION
-        value: "22"                # node:sqlite brez zastavice šele od 22.13
+        value: "22"                # zadnja 22.x; najmanj 22.16 (package.json engines, preverjeno ob zagonu)
       # Pomnilnik (17. 11. 2026, PR »Pomnilnik«): glibc sicer obdrži sproščen pomnilnik zlib/brotli, izrisa učbenika in
       # scrypt (RSS je rasel v stopnicah do ~400 MB in se ni vrnil). S temi tremi vrne velike kose sistemu: lokalno
       # (preizkusni način, enak promet) RSS strežnika po prometu 653 → 381 MB, v mirovanju po predgretju 384 → 240 MB.
       # Prebere jih glibc ob zagonu procesa, zato morajo biti tu (ne v kodi).
+      # Kopica V8 (K-14, 26. 11. 2026): Node v vsebniku s 512 MB pusti kopici mejo ~8 GB in pospravlja prepozno, zato je
+      # vsebnik pri 50 hkratnih učencih padel (OOM). »npm start« zato nastavi --max-old-space-size na EVKLID_KOPICA_MB
+      # (privzeto 256; vrh vsebnika pri obremenitvi 425 MB). Večji paket Render: EVKLID_KOPICA_MB nastavi višje.
       - key: MALLOC_ARENA_MAX
         value: "2"
       - key: MALLOC_TRIM_THRESHOLD_
         value: "131072"
       - key: MALLOC_MMAP_THRESHOLD_
         value: "131072"
-      # »Vaja iz testa ali domače naloge« (server/vaja-iz-lista.js): privzeto izklopljeno (j, 18. 11.); vklop po meritvi
+      # »Vaja iz testa ali domače naloge« (server/napredek/vaja-iz-lista.js): privzeto izklopljeno (j, 18. 11.); vklop po meritvi
       # natančnosti prepoznavanja znanja (≥ 90 %). Za vklop odstrani # v naslednjih dveh vrsticah.
       # - key: EVKLID_VAJA_IZ_TESTA
       #   value: "1"
+      # Gumb »Podobna naloga« po razlagi inštruktorja (server/instruktor/vaja-po-razlagi.js): vklop na j-jevo kartico
+      # 10. 12. 2026 po meritvi na neodvisnem naboru (docs/meritve/vaja-po-razlagi-2026-12-10.md: 0 od 44 gumbov napačne teme).
+      # Velja po sinhronizaciji Blueprinta (ne ob objavi kode); stikalo se bere ob vsakem klicu. Trajna vrnitev: "0" tukaj (PR),
+      # takojšnja: "0" v Renderju (naslednja sinhronizacija Blueprinta bi ga sicer vrnila na to vrednost).
+      - key: EVKLID_VAJA_PO_RAZLAGI
+        value: "1"
       - key: EVKLID_DB
         value: /var/data/evklid.db
       # Slovenski glas za branje vprašanj na glas (ustno spraševanje): zasebna storitev evklid-glas spodaj
-      # (server/govor.js govorMp3). Brez nje Evklid uporabi glas naprave (slovensko zna skoraj samo Edge).
+      # (server/vsebina/govor.js govorMp3). Brez nje Evklid uporabi glas naprave (slovensko zna skoraj samo Edge).
       - key: EVKLID_GLAS_URL
         fromService:
           type: pserv
@@ -52,14 +61,23 @@ services:
         sync: false
       - key: EVKLID_ADMIN_EMAILS
         sync: false
-      # Namestnik, ki dobi e-mail ob oznaki stiske (server/stiska-obvestilo.js); neobvezno. EVKLID_STISKA_EMAIL=0 izklopi e-mail.
+      # Namestnik, ki dobi e-mail ob oznaki stiske (server/instruktor/stiska-obvestilo.js); neobvezno. EVKLID_STISKA_EMAIL=0 izklopi e-mail.
       - key: EVKLID_STISKA_EMAIL_NAMESTNIK
         sync: false
       # Člani pilota (docs/stroski-ai.md »Pilot in lastnik«): e-naslovi z vejicami, zadnji dan pilota.
       - key: EVKLID_PILOT_EMAILS
         sync: false
+      # Zadnji dan pilota (j 1. 12. 2026): po njem člani preidejo na običajni paket, kode vabil se nepovratno izbrišejo.
+      # Podaljšanje: nov datum tukaj (PR); ne sme biti pred PILOT_DO_DEFAULT (server/accounts/pilot-meja.js,
+      # test/pilot/pilot-konec.test.js). Velja šele, ko /healthz/stanje → pilot.do pokaže novi datum (prenese ga sinhronizacija
+      # Blueprinta, ne objava kode), in to pred polnočjo na koncu zadnjega dne. Straža pošlje e-pošto 7, 3 in 1 dan prej
+      # ter zadnji dan; od 14 dni prej je samo vrstica v dnevniku zagona (docs/spremljanje.md → Konec pilota).
       - key: EVKLID_PILOT_DO
-        value: "2026-12-15"
+        value: "2027-01-31"
+      # Zvezek vsem računom s potrjenim e-naslovom (j 9. 12. 2026; server/zvezek.js zvezekOdprt). Vrnitev: "0" v Renderju,
+      # potem velja samo seznam EVKLID_ZVEZEK_EMAILS.
+      - key: EVKLID_ZVEZEK_VSEM
+        value: "1"
       # Ključ za tedenski izvoz kozmetike (GET /api/kozmetika/export, docs/kozmetika-posodobitve.md).
       - key: EVKLID_EXPORT_TOKEN
         generateValue: true

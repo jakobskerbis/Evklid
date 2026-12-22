@@ -1,5 +1,5 @@
 // Kartica »Dodatna poraba AI« v zavihku Račun (server/accounts/billing.js, /api/billing/credit).
-// Vsak profil ima mesečni del skupnega proračuna AI (server/proracun.js); ko ga porabi, imetnik računa
+// Vsak profil ima mesečni del skupnega proračuna AI (server/poraba/proracun.js); ko ga porabi, imetnik računa
 // tukaj dokupi pogovore, ki veljajo za vse profile računa in ne potečejo. Prikazano je samo število
 // pogovorov, ne delež plačila ali znesek kredita (j 2026-10-30).
 import { t, locale } from "./i18n-zasloni.js";

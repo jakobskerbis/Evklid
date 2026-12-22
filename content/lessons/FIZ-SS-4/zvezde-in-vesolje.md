@@ -88,6 +88,8 @@ Zemlja v pol leta pride na drugo stran tira, zato bližnja zvezda na nebu malo p
 
 Najbližja zvezda, Proksima Kentavra, ima paralakso $0{,}768''$ in je $1{,}30\,\mathrm{pc}$ oziroma $4{,}24$ svetlobnega leta daleč. Naša galaksija, Rimska cesta, meri okoli $100\,000$ svetlobnih let, sosednja galaksija Andromeda je $2{,}5$ milijona svetlobnih let daleč.
 
+**7. Od zvezde do jate galaksij.** Zvezde redko živijo same. Skupina zvezd, ki so nastale hkrati iz istega oblaka in jih skupaj drži gravitacija, je **zvezdna kopica**. **Razsuta kopica**, na primer Gostosevci (Plejade), ima nekaj sto do nekaj tisoč mladih zvezd. **Kroglasta kopica** je gosta krogla s sto tisoč ali več zelo starimi zvezdami. Kopice so del galaksije. **Galaksija** je veliko večji sistem: Rimska cesta ima okoli $10^{11}$ zvezd, poleg njih pa še plin in prah. Tudi galaksije se zbirajo: v skupine in v **jate galaksij** s sto do več tisoč galaksijami. Rimska cesta in Andromeda sta v Krajevni skupini; najbližja velika jata je jata v Devici, okoli $50$ milijonov svetlobnih let daleč. Po velikosti si sledijo: zvezda, zvezdna kopica, galaksija, jata galaksij.
+
 ## Rešeni primeri
 
 ### Primer 1: temperatura Betelgeze
@@ -181,6 +183,7 @@ $\Delta m \approx 4{,}28\cdot10^{9}\,\mathrm{kg}$, več kot štiri milijone ton 
 - Stefanov zakon: $j = \sigma T^4$, $\sigma = 5{,}67\cdot10^{-8}\,\mathrm{W/(m^2\,K^4)}$; $T$ vedno v kelvinih.
 - Izsev je vsa izsevana moč: $L = 4\pi R^2 \sigma T^4$; Sonce $3{,}85\cdot10^{26}\,\mathrm{W}$. Na razdalji $d$: $j = \dfrac{L}{4\pi d^2}$.
 - HR-diagram: izsev proti temperaturi; glavna veja, rdeče orjakinje, bele pritlikavke.
+- Po velikosti: zvezda, **zvezdna kopica** (razsuta ali kroglasta), **galaksija**, **jata galaksij**.
 - Zvezde greje fuzija: $4\,{}^{1}\mathrm{H} \rightarrow {}^{4}\mathrm{He}$, sprosti se $0{,}71\,\%$ mase, $26{,}7\,\mathrm{MeV}$ na helijevo jedro; Sonce izgubi $4{,}3\cdot10^{9}\,\mathrm{kg}$ mase na sekundo.
 - Razdalje: $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$, $1$ svetlobno leto $= 9{,}46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} = 3{,}26$ svetlobnega leta; paralaksa $d = 1/p$.
 
@@ -247,6 +250,29 @@ Foton, rojen v jedru, se več deset tisoč let prebija skozi gosto notranjost, s
 - $8{,}4\cdot10^{-10}\,\mathrm{K}$
 ~ To je produkt $k_\mathrm{W} \cdot \lambda_{\max}$. Temperaturo dobiš z deljenjem, $T = k_\mathrm{W}/\lambda_{\max}$.
 > $T = \dfrac{2{,}90\cdot10^{-3}\,\mathrm{m\,K}}{2{,}90\cdot10^{-7}\,\mathrm{m}} = 10\,000\,\mathrm{K}$; zvezda je modro bela.
+
+? Površje zvezde Arktur ima temperaturo okoli $4300\,\mathrm{K}$. Pri kateri valovni dolžini seva najmočneje? Rezultat vpiši v nanometrih, zaokroženo na cele.
+= 674 nm | 2
+~ 1,48·10^6 | Formulo si obrnil: $\lambda_{\max} = \dfrac{k_\mathrm{W}}{T}$.
+~ 6,74·10^-7 | To je valovna dolžina v metrih. Pretvori jo v nanometre: $1\,\mathrm{m} = 10^{9}\,\mathrm{nm}$.
+> $\lambda_{\max} = \dfrac{k_\mathrm{W}}{T} = \dfrac{2{,}90\cdot10^{-3}\,\mathrm{m\,K}}{4300\,\mathrm{K}} \approx 6{,}74\cdot10^{-7}\,\mathrm{m} = 674\,\mathrm{nm}$. Arktur je hladnejši od Sonca, zato je njegov vrh pri daljši valovni dolžini.
+
+? Zvezda ima paralakso $0{,}25''$. Koliko svetlobnih let je oddaljena? (Na desetinko.)
+= 13,0 sv. let | 0,1
+~ 4 | To je razdalja v parsekih. Pretvori jo: $1\,\mathrm{pc} = 3{,}26$ svetlobnega leta.
+~ 0,815 | Paralakso si pomnožil s $3{,}26$. Najprej izračunaj razdaljo $d = 1/p$ v parsekih.
+~ 1,23 | Parseke si delil s $3{,}26$. En parsek je več kot eno svetlobno leto, zato množiš.
+> $d = \dfrac{1}{0{,}25} = 4\,\mathrm{pc}$, to je $4 \cdot 3{,}26 \approx 13{,}0$ svetlobnega leta.
+
+? Teleskop pokaže več sto tisoč starih zvezd, zbranih v gosto kroglo. Vse so v naši galaksiji in jih skupaj drži gravitacija. Kaj je to?
+- jata galaksij
+~ Jata galaksij je skupina galaksij, vsaka z milijardami zvezd. Tu so zvezde v eni sami galaksiji.
++ kroglasta zvezdna kopica
+- galaksija
+~ Galaksija ima okoli sto milijard zvezd, kopice pa so njeni deli. Ta skupina je v naši galaksiji.
+- ozvezdje
+~ Ozvezdje je le vzorec na nebu. Njegove zvezde so različno daleč in jih gravitacija ne drži skupaj.
+> Zvezde, ki so nastale skupaj in jih drži gravitacija, tvorijo zvezdno kopico. Gosta krogla s sto tisoč starimi zvezdami je kroglasta kopica.
 
 :::simboli
 \lambda_{\max} | valovna dolžina, pri kateri telo seva najmočneje | \lambda_{\max} = \frac{k_\mathrm{W}}{T} | m

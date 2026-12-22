@@ -1,5 +1,5 @@
 // Virtualni laboratorij, kemijske reakcije: hitrost reakcije (lab-hitrost), energija pri reakcijah (lab-energija),
-// plamenska reakcija (lab-plamenska). Brez DOM (testi: test/laboratorij-reakcije.test.js).
+// plamenska reakcija (lab-plamenska). Brez DOM (testi: test/laboratorij/laboratorij-reakcije.test.js).
 // Vsaka številka ima vir ali je označena kot ocena. Temperature so v °C, čas v s, množine v mol, prostornine v mL, mase v g.
 // Ponovna uporaba: kinetika magnezija v kislini (KovineBench, KINETIKA, OBLIKE, KOVINE) iz lab-model-elektrokemija.js,
 // voda v posodi z izgubami (Voda, POSODE), termometer in parni tlak vode (lab-model-toplota.js), rng/gauss (lab-model.js).

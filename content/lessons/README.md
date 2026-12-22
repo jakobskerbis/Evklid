@@ -1,8 +1,8 @@
 # Lekcije učbenika
 
 Vsaka tema učne poti ima lahko lekcijo v `content/lessons/<pot>/<slug-teme>.md`,
-npr. `MAT-OS-8/pitagorov-izrek.md`. Id teme (pot + slug) je v `server/curriculum-data.js`
-oz. se izpiše z `node scripts/generate-lessons.js --list`.
+npr. `MAT-OS-8/pitagorov-izrek.md`. Id teme (pot + slug) je v `server/vsebina/curriculum-data.js`
+oz. se izpiše z `node scripts/vsebina/generate-lessons.js --list`.
 
 Lekcije se berejo brez stroškov AI. Datoteko lahko učitelj popravi kar tukaj;
 aplikacija spremembo pobere ob naslednjem odprtju lekcije.
@@ -14,7 +14,8 @@ aplikacija spremembo pobere ob naslednjem odprtju lekcije.
 stanje: osnutek        # osnutek | preverjeno | pregledano (glej »Stanje lekcije« spodaj)
 demo: pitagora         # neobvezno: dodatna simulacija (simulacije za vsako temo so v public/sim/katalog.js)
 avtor: učitelj / AI    # neobvezno, za evidenco
-pregledal: Ana Novak   # neobvezno: učitelj (človek), ki je lekcijo pregledal; samo pri »pregledano«
+pregledal: Ana Novak   # samo pri »pregledano«: učitelj (človek), ki je lekcijo pregledal
+pregledano: 2026-12-01 # samo pri »pregledano«: datum pregleda
 ---
 
 ## Zakaj se tega učimo
@@ -67,7 +68,7 @@ Zgled: `MAT-SS-1/osnove-logike.md`.
 ## Drugače: Bolj natančno
 Razdelki, ki se začnejo z »Drugače:«, se pokažejo pod gumbom »Razloži drugače«.
 
-**Telefon (360 px).** Formula, ki na telefonu ne gre v vrstico, se sama zloži pri enačajih (leva stran zgoraj, spodaj vsak »= …«); tabela ali formula brez enačaja se pomanjša do 80 %, ostalo se pomika vstran (`public/sirina.js`; isto velja za vsako enačbo v aplikaciji: simulacije, klepet, naloge). Zato dolgo verigo enačb razdeli v več `$$…$$`, vsak naj bo cela enačba z levo stranjo (`$$s = v \cdot t$$`, nato `$$s = 9 \cdot 45 = 405\,\mathrm{m}$$`), sicer `check-lesson.js` korakov ne preračuna; `aligned` in `$$= …$$` brez leve strani ne preverita ničesar. Tabela naj ima največ 3–4 kratke stolpce. Videz preveri `node scripts/preveri-videz-lekcij.cjs --samo POT/tema --vse` (napake: koreni brez črte, neporavnane tabele, formule čez rob ali ne na sredini; »drsnik« je opozorilo, kje bi krajši zapis pomagal).
+**Telefon (360 px).** Formula, ki na telefonu ne gre v vrstico, se sama zloži pri enačajih (leva stran zgoraj, spodaj vsak »= …«); tabela ali formula brez enačaja se pomanjša do 80 %, ostalo se pomika vstran (`public/sirina.js`; isto velja za vsako enačbo v aplikaciji: simulacije, klepet, naloge). Zato dolgo verigo enačb razdeli v več `$$…$$`, vsak naj bo cela enačba z levo stranjo (`$$s = v \cdot t$$`, nato `$$s = 9 \cdot 45 = 405\,\mathrm{m}$$`), sicer `check-lesson.js` korakov ne preračuna; `aligned` in `$$= …$$` brez leve strani ne preverita ničesar. Tabela naj ima največ 3–4 kratke stolpce. Videz preveri `node scripts/vsebina/preveri-videz-lekcij.cjs --samo POT/tema --vse` (napake: koreni brez črte, neporavnane tabele, formule čez rob ali ne na sredini; »drsnik« je opozorilo, kje bi krajši zapis pomagal).
 
 ## Preveri se
 ? Vprašanje (Markdown in $LaTeX$ sta dovoljena)
@@ -87,13 +88,19 @@ t | čas | | s
 
 ## Stanje lekcije
 
-| `stanje:` | Kdaj | Kaj vidi učenec |
+| `stanje:` | Kdaj | Kaj vidi učenec (oznaka, `server/vsebina/oznake-vsebine.js`) |
 |---|---|---|
-| `osnutek` | lekcija je napisana, pregledi še niso končani | rumeno opozorilo »Osnutek: lekcijo mora še pregledati učitelj …« |
-| `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | modro opombo »Račune sta preverila program in AI. Učitelj lekcije še ni pregledal. …« |
-| `pregledano` | lekcijo je pregledal učitelj (človek) | nič |
+| `osnutek` | lekcija je napisana, pregledi še niso končani | »Osnutek« |
+| `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | »Delno preverjeno«, če program ob prikazu preračuna vsaj en račun ali identiteto brez napake; »Pregledal AI«, če nima česa preračunati; »Osnutek«, če najde napako |
+| `pregledano` | lekcijo je pregledal učitelj (človek) | poleg tega »Strokovno pregledano« |
 
-`pregledano` je samo za lekcije, ki jih je pregledal človek; njegovo ime zapiši v `pregledal:` (učencu se ne izpiše).
+Oznake so poštene (N-03): vsaka ima dokaz v podatkih. Program lekcijo preveri na besedilu, ki ga učenec vidi, zato
+lekcija z napako v računu nikoli ne dobi »Delno preverjeno«. Dokler lekcija nima »Strokovno pregledano«, učenec vidi,
+da je učitelj še ni pregledal. Razlaga »Kaj to pomeni?« pove število dokazov Lean, ko jih lekcija ima (`lean/Evklid/Lekcije/…`,
+`docs/lean.md`) in se po dokazu ni spremenila (sha256 v glavi dokaza); vedno s številom trditev, nikoli za celo lekcijo.
+
+`pregledano` je samo za lekcije, ki jih je pregledal človek: v glavi morata biti `pregledal: <ime učitelja>` (učencu
+se ne izpiše) in `pregledano: LLLL-MM-DD` (datum pregleda); brez njiju `check-lesson.js` javi napako.
 AI ni nikoli `pregledal:` (`check-lesson.js` to javi kot napako); pregled AI je stanje `preverjeno`. Nova lekcija
 ostane `osnutek`, dokler niso končani vsi trije pregledi (`docs/pregled.md` §2).
 
@@ -117,8 +124,9 @@ prvim odgovorom. Vrsta vprašanja sledi iz odgovorov; v enem vprašanju je samo 
 
 - Vrednost z decimalno vejico, brez `$`; potenca kot `1,5·10^-3`. Za vrednostjo sme stati enota (`= 2,5 m/s | 0,1`), ki se izpiše ob polju za vnos (enoto lahko zapišeš tudi v `$…$`).
 - Toleranca je neobvezna; brez nje velja natančno na izpisane decimalke (`= 2,30` sprejme 2,295 do 2,305, tudi »2,3«).
+- Zaokroženi podatki (povprečja na desetinke, meritve na milimeter): namesto tolerance zapiši razpon odgovorov, ki jih dajo prave vrednosti podatkov, zaokrožen kot zahteva naloga: `= 3,78 | 3,73 do 3,83` (25 dijakov s povprečjem 3,4 in 23 s povprečjem 4,2; pravo skupno povprečje je v [3,7333; 3,8333)). Pravilen je vsak odgovor v razponu (j, 20. 12. 2026; `docs/preverjanje/enotna-semantika.md` § 10). Razpon mora vsebovati vrednost; napačna vrednost `~` ne sme biti v njem.
 - `~ vrednost | zakaj`: tipična napačna vrednost in razlaga, ki se pokaže ob njej. Ujema se na svoje izpisane decimalke (`~ 501` sprejme 501,19; `~ 1·10^-10` le vrednosti okoli 10⁻¹⁰), zato jo zapiši tako natančno, kot jo dijak res vpiše. Napačna vrednost ne sme biti znotraj tolerance pravilne.
-- Učenec sme pisati vejico ali piko, katerikoli minus (−, -), potenco tudi brez množitelja (»10^-4«) in enoto (se ne upošteva).
+- Učenec sme pisati vejico ali piko, katerikoli minus (−, -), potenco tudi brez množitelja (»10^-4«), ulomek (»7/20«) in enoto. Znak % je število (»35 %« = 0,35, »0,35 %« = 0,0035; AUDIT-214); pri odgovoru v odstotkih (enota `%` ali »v odstotkih« v vprašanju) je vnos brez znaka v odstotkih. Druga enota iste količine se pretvori (»9 km/h« = 2,5 m/s); neznana ali neskladna enota dobi opombo brez sodbe (AUDIT-227). Opombo brez sodbe (»zapiši v enoti …«) dobi tudi druga enota pri nalogi, ki sprašuje po pretvorbi ali izrecno po enoti (»Koliko minut je to?«, »v osnovni enoti SI«, »Pretvori … v …«), dana količina, prepisana iz vprašanja (»6500 g«), in druga temperaturna lestvica (K pri °C: razlika ali temperatura); pri °C sta »stopinj (Celzija)« in »°« stopinje Celzija. Prava vrednost v napačnem zapisu dobi opombo, preden jo ujame vrstica »~«. Pri nalogi brez enote se druge enote in besede za številom ne upoštevajo. Če vprašanje zahteva zapis (»Vpiši kot decimalno število«, »na dve decimalki«, »v odstotkih«, »kot ulomek«), prava vrednost v drugem zapisu dobi opombo o zapisu, ne napačne sodbe (`public/preveri-se.js` `demands`).
 
 **Razvrsti:** 3 do 6 vrstic `1.`, `2.` … v pravilnem vrstnem redu; aplikacija jih pokaže premešane (ob vsakem
 nalaganju enako), učenec jih postavi po vrsti z dotikom ali puščicama. Razlaga je v `>`, vrstic `~` ni.
@@ -143,7 +151,7 @@ računa).
 
 Slike nikoli ne riši z znaki v bloku ```` ``` ```` (črtice, `|---|`, ■): v aplikaciji in PDF je to videti kot surov izpis.
 Blok ```` ``` ```` je samo za programsko kodo in izpis ukazov, vedno z oznako jezika (```` ```python ````).
-Risbo zapišeš s podatki, strežnik jo izriše v SVG (`server/risbe.js`, videz `public/risbe.css`): enaka je v
+Risbo zapišeš s podatki, strežnik jo izriše v SVG (`server/vsebina/risbe.js`, videz `public/risbe.css`): enaka je v
 aplikaciji, tisku in PDF, v svetli in temni temi, na telefonu so napisi veliki vsaj 12 px.
 
 ```markdown
@@ -218,7 +226,7 @@ Ena vrstica na oznako, polja ločena z `|`:
 Formula v imenu ali opombi je med `$…$` (`največje odstopanje od $\bar{h}$`), sicer se izpiše surov TeX.
 
 Preverjevalnik opozori na oznake iz izpostavljenih formul (`$$…$$` in `:::formula`),
-ki v bloku manjkajo. Pomoč za obstoječe lekcije: `node scripts/simboli.js <lekcija>`
+ki v bloku manjkajo. Pomoč za obstoječe lekcije: `node scripts/vsebina/simboli.js <lekcija>`
 izpiše formule, manjkajoče oznake, slovarski pomen in stavke, kjer se pojavijo.
 
 Merila kakovosti (vrhunska raven) za lekcije, naloge in simulacije so v
@@ -236,7 +244,7 @@ Pravila za rešene primere (vsak `### Primer`):
   sam; v PDF-ju je izpisan. Vsebina bloka je navaden Markdown z LaTeX.
 - **Rešitev:** koraki z vmesnimi rezultati in odgovor v stavku.
 
-Obliko preveriš z `node scripts/check-lesson.js -q content/lessons/<pot>/<slug>.md` (`-q` izpiše samo težave). Preverjevalnik tudi sam preračuna čisto številske korake v formulah (`$37 \cdot 7 = 259$`) in javi napako, če se ne ujemajo; pretvorb enot in razdelkov »Pogoste napake« / »Preveri se« ne preverja. Enakosti z neznankami (pravila, identitete, `:::simboli`, pravilni odgovor `+` v kvizu, miselni vzorci) preveri z naključnimi števili (`server/lesson-identity.js`): $(a+b)^2 = a^2 + b^2$ ali $z \cdot \bar z = a^2 - b^2$ je napaka. Enačbo ali pogoj označi v isti vrstici (»enačba«, »če je …«, »za $x < 0$«), namerno napačen zapis z »napačno« ali »napaka«. Navodila za pisca ali pregledovalca izpiše `node scripts/lesson-brief.js [--review] <id-teme> [...]`. Za varčno pisanje glej `docs/token-rules.md`.
+Obliko preveriš z `node scripts/vsebina/check-lesson.js -q content/lessons/<pot>/<slug>.md` (`-q` izpiše samo težave). Preverjevalnik tudi sam preračuna čisto številske korake v formulah (`$37 \cdot 7 = 259$`) in javi napako, če se ne ujemajo; pretvorb enot in razdelkov »Pogoste napake« / »Preveri se« ne preverja. Enakosti z neznankami (pravila, identitete, `:::simboli`, pravilni odgovor `+` v kvizu, miselni vzorci) preveri z naključnimi števili (`server/preverjanje/lesson-identity.js`): $(a+b)^2 = a^2 + b^2$ ali $z \cdot \bar z = a^2 - b^2$ je napaka. Enačbo ali pogoj označi v isti vrstici (»enačba«, »če je …«, »za $x < 0$«), namerno napačen zapis z »napačno« ali »napaka«. Navodila za pisca ali pregledovalca izpiše `node scripts/vsebina/lesson-brief.js [--review] <id-teme> [...]`. Za varčno pisanje glej `docs/token-rules.md`.
 (brez argumentov preveri vse lekcije). Simulacijo v besedilu omeni kot
 »simulacija spodaj« z njenim naslovom iz public/sim/katalog.js.
 
@@ -246,7 +254,7 @@ decimalno vejico (`$3{,}5$`). Če je med naštetimi števili vsaj eno decimalno,
 
 ## Račun za kodo (`<<RACUN`)
 
-Na koncu lekcije je blok z vsemi končnimi in pomembnimi vmesnimi rezultati rešenih primerov, vaj in vprašanj v strojni obliki, ena trditev na vrstico (zapis in ključne besede kot v `prompts/system_prompt.md`, »Račun za kodo«: `resi`, `neenacba`, `enako`, `odvod`, `integral`, `limita`, `vrednost`, `enote`, `kemija`, `molska`). Učenec ga ne vidi (`server/textbook.js`); `node scripts/check-lesson.js` vsako trditev preveri s SymPy oziroma urejevalnikom enačb in napačno javi kot napako.
+Na koncu lekcije je blok z vsemi končnimi in pomembnimi vmesnimi rezultati rešenih primerov, vaj in vprašanj v strojni obliki, ena trditev na vrstico (zapis in ključne besede kot v `prompts/system_prompt.md`, »Račun za kodo«: `resi`, `neenacba`, `enako`, `odvod`, `integral`, `limita`, `vrednost`, `enote`, `kemija`, `molska`). Učenec ga ne vidi (`server/vsebina/textbook.js`); `node scripts/vsebina/check-lesson.js` vsako trditev preveri s SymPy oziroma urejevalnikom enačb in napačno javi kot napako.
 
 ```
 <<RACUN
@@ -260,7 +268,7 @@ kemija: CH4 + 2 O2 -> CO2 + 2 H2O
 
 Fakultetna tema z enakim naslovom in predmetom se pojavi v več predmetih (npr.
 »Odvod funkcije« v 42 programih). Lekcijo napišeš enkrat, v mapo prvega
-predmeta (`sameTopics(id)[0]` v `server/curriculum.js`), in velja za vse
+predmeta (`sameTopics(id)[0]` v `server/vsebina/curriculum.js`), in velja za vse
 predmete s to temo. Lastna datoteka v mapi drugega predmeta ima prednost.
 Zato naj bo fakultetna lekcija splošna (brez imena enega predmeta ali
 fakultete).
@@ -295,4 +303,4 @@ Med »## Povzetek« in »## Za maturo« stoji »## Ponovitev« (j, 15. 11. 2026,
 - `**Pazi na**`: natanko 3 najpogostejše napake.
 
 Katere teme še nimajo lekcije, urejeno po številu programov:
-`node scripts/fakultetne-lekcije.js --letnik 1 --n 40`.
+`node scripts/vsebina/fakultetne-lekcije.js --letnik 1 --n 40`.

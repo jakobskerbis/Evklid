@@ -143,7 +143,6 @@ function drawNet(svg, kind, p, SC = netScale(kind, p)) {
     const curved = kind === "valj";
     const n = curved ? 1 : p[0], a = curved ? 2 * Math.PI * p[0] : p[1], v = curved ? p[1] : p[2];
     const R = curved ? p[0] : a / (2 * Math.sin(Math.PI / n));
-    const total = curved ? a : n * a;
     const sc = SC;
     const ox = 10, oy = 10 + 2 * R * sc;
     if (curved) poly([[0, 0], [a, 0], [a, v], [0, v]].map(([u, w]) => [ox + u * sc, oy + w * sc]), "fill-b");

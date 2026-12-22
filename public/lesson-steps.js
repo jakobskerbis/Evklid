@@ -1,6 +1,6 @@
 // Lekcija po korakih: razdeli razdelke lekcije na kratke kartice in med njih vstavi
 // vprašanja iz »Preveri se«, da branje ni eno dolgo drsenje (j, 29. 10. 2026).
-// Čista funkcija nad Markdownom (brez DOM), zato jo preverja tudi test/lesson-steps.test.js.
+// Čista funkcija nad Markdownom (brez DOM), zato jo preverja tudi test/vsebina/lesson-steps.test.js.
 
 const LONG = 1400; // znakov: daljši kos razlage razdelimo na meji odstavka
 const MIN = 350; // krajšega kosa ne odrežemo (razen pred naslovom ali za »Premisli«)

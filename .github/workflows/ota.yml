@@ -1,5 +1,5 @@
 # Posodobitev aplikacije brez nove gradnje (EAS Update) – samo po zelenih testih (j, 20. 11. 2026).
-# Zažene se, ko se Testi (testi.yml) za združitev v main končajo uspešno (vsi štirje posli). Če je od zadnje
+# Zažene se, ko se Testi (testi.yml) za združitev v main končajo uspešno (vseh pet poslov). Če je od zadnje
 # objave kakšen commit spremenil kodo aplikacije ali skupne datoteke s spletom (POTI), objavi novo različico
 # JavaScripta na kanal "direct" (APK s strani /prenesi). Telefoni jo prenesejo ob zagonu (src/lib/updates.ts).
 # Dobijo jo samo gradnje z enako domorodno kodo (runtimeVersion: fingerprint); za novo domorodno kodo je potreben nov APK.
@@ -36,7 +36,7 @@ jobs:
       EXPO_PUBLIC_CHANNEL: direct
       EXPO_NO_TELEMETRY: "1"
       # Kar pride v aplikacijo (od korena repozitorija): mobile/ in vse skupne datoteke, ki jih aplikacija uvozi
-      # (test/objava-po-testih.test.js preveri, da je seznam popoln).
+      # (test/skripte/objava-po-testih.test.js preveri, da je seznam popoln).
       POTI: >-
         mobile
         brand.json
@@ -50,6 +50,7 @@ jobs:
         public/lesson-steps.js
         public/nujno.js
         public/preveri-se.js
+        public/preveri-se-enote.js
         public/regions.js
         public/rich.js
         public/mat/izris.js

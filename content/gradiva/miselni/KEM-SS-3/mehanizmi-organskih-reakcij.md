@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Prekinitev vezi
+  - homolitska: po en elektron → dva radikala
+  - heterolitska: oba elektrona → kation in anion
+- Delci na ogljiku
+  - karbokation $\mathrm{C^+}$: šest elektronov
+  - karboanion $\mathrm{C^-}$: nevezni par
+  - obstojnost: terciarni > sekundarni > primarni
+- Kdo napade
+  - elektrofil sprejme par: $\mathrm{H^+}$, $\mathrm{NO_2^+}$
+  - nukleofil da par: $\mathrm{OH^-}$, $\mathrm{NH_3}$, $\mathrm{H_2O}$
+  - radikal: nesparjen elektron, odtrga vodik
+  - napaka: $\mathrm{Cl\cdot}$ in $\mathrm{Cl^-}$ sta različna delca
+- Reakcijska shema
+  - reagent nad puščico, pogoji pod njo
+  - intermediat le v mehanizmu, vmesni produkt izoliraš
+- Vrsta mehanizma
+  - alkan + $\mathrm{Cl_2}$, svetloba: $S_R$
+  - alken + $\mathrm{HBr}$: $A_E$; benzen + $\mathrm{Br_2/FeBr_3}$: $S_E$
+  - halogenoalkan + $\mathrm{OH^-}$: $S_N$; keton + $\mathrm{HCN}$: $A_N$
+- Selektivnost halogeniranja
+  - $x_i = \dfrac{N_i \cdot r_i}{N_1 r_1 + N_2 r_2}$
+  - propan s klorom: $55\,\%$ 2-kloropropana, ne $25\,\%$
+  - brom bolj selektiven: $97\,\%$ 2-bromopropana

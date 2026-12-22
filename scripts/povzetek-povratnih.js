@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import "../server/env.js";
 import { DatabaseSync } from "node:sqlite";
-import { summaryMarkdown, FeedbackStore } from "../server/feedback.js";
+import { summaryMarkdown, FeedbackStore } from "../server/pilot/feedback.js";
 import { BRAND } from "../server/brand.js";
 
 const file = process.argv[2] || path.join("data", "povratne-informacije.json");

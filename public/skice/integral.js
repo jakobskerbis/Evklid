@@ -1,4 +1,4 @@
-// Integral in kombinatorika: računi za skice (preverjeni v test/skice.test.js).
+// Integral in kombinatorika: računi za skice (preverjeni v test/kalkulator/skice.test.js).
 // Skici integrala in trapezne metode uporabljata f(x) = 0,3x³ − 1,75x² + 2,7x + 0,5 na [0, 4]: ∫ = 82/15.
 // f′(4) ≠ f′(0), zato se napaki trapezov ne izničita (pri n = 1 je napaka 0,53, pri n = 12 pod 0,005).
 export const A_INT = 0, B_INT = 4;
