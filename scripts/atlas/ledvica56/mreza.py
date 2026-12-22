@@ -83,7 +83,8 @@ def main(m, naprava):
     c = CILJ[naprava]; f = polja_mrez(m); zp = pickle.load(open(f"{m}/zile.pkl", "rb")); T = {}
     ax = lambda vr, ime: next(p for (p, r, _), i in zip(zp["zil"][vr], zp["imena"][vr]) if i == ime)
     # ---- ledvica
-    sinB = vzorci(GB, GS, f["sin"]); ov = smax(f["S"], -sinB + 0.10, 2.4); sk = np.maximum(np.maximum(f["S"] + 0.42, -sinB), ov + .03)  # zavihan rob hilusa
+    sinB = vzorci(GB, GS, np.minimum(f["sin"] + .16, f["Os"] - .02))  # tkivo sega do sten čašic (brez temne reže)
+    ov = smax(f["S"], -sinB + 0.10, 2.4); sk = np.maximum(np.maximum(f["S"] + 0.42, -sinB), ov + .03)  # zavihan rob hilusa
     T["ovojnica"] = (mreza(GB, ov, c["telo"], "ovojnica", eno=True), GB, ov); T["skorja"] = (mreza(GB, sk, c["skorja"], "skorja", eno=True), GB, sk)
     SP = vzorci(GP, GB, f["S"]); n = len(PC); X = np.empty((n, *GP.n), np.float32); Y = np.empty_like(X)
     for i in range(0, GP.n[0], 24):
@@ -104,10 +105,10 @@ def main(m, naprava):
     w = np.maximum(f["Om"], -f["Lm"]).astype(np.float32); nt = c["meh"] + c["secevod"]; M = mreza(GM, f["Om"], nt * 0.55, "votli sistem") - mreza(GM, f["Lm"], nt * 0.45, "votli sistem (svetlina)"); M = max(M.decompose(), key=lambda k: k.num_tri()); M = obrezi(M, (0, KONEC, 0), (0.05, -1, 0.06)); n = SPOJ[1]; u = np.array([-n[1], n[0], 0.0]); u = np.array([n[1], -n[0], 0]) if u[0] < 0 else u; skatla = mf.Manifold.cube((24.0, 50.0, 24.0), True).transform(np.c_[u, n, np.cross(u, n), SPOJ[0] + n * 25].astype(float)); sec, meh = M.split(skatla); T["meh"] = (meh, GM, w); T["secevod"] = (sec, GM, w)
     pol = mreza(GM, f["Lm"] - 0.16, c["meh"] // 2, "svetlina"); pol = obrezi(pol, *SPOJ); T["meh-polno"] = (pol, GM, f["Lm"]); pap = np.minimum(f["Om"], 9)
     # ---- maščoba sinusa: celota (režnjasta blazina v hilusu) in v prerezu (pod ravnino, z žlebovi okoli žil)
-    x, y, z = GS.xyz(); def_ = GS.po_kosih(lambda P: (lambda W: (lambda a, b: 0.95 * a[:, 0] ** 2 + 0.30 * b[:, 0] ** 2)(celice(W, 3.9), celice(W + 9, 2.0)))(P + (np.stack([sum3(P, 4, 2, 5 * k) for k in range(3)], 1) - 0.5) * 2.0)); SS = vzorci(GS, GB, f["S"]); ovire = np.minimum(np.minimum(f["aO"], f["vO"]), f["Ts"])
-    hil = (SS + 2.3 + (sum3(GS.tocke(), 5, 2).reshape(GS.n) - 0.5) * 4).astype(np.float32); fm = smax(np.maximum(f["sin"] - 0.15, hil - 1.3 * np.exp(-((np.clip(ovire, 0, 9) / 1.3) ** 2))), -ovire + 0.05, 0.3) + 0.75 * (def_ - 0.4); fm = np.maximum(fm, f["sin"] - 0.25); T["mascoba"] = (mreza(GS, gf(fm, 0.7), c["mascoba"], "maščoba", 900), GS, fm)
+    x, y, z = GS.xyz(); def_ = GS.po_kosih(lambda P: (lambda W: (lambda a, b: 0.95 * a[:, 0] ** 2 + 0.30 * b[:, 0] ** 2)(celice(W, 3.3), celice(W + 9, 1.8)))(P + (np.stack([sum3(P, 4, 2, 5 * k) for k in range(3)], 1) - 0.5) * 2.0)); SS = vzorci(GS, GB, f["S"]); ovire = np.minimum(np.minimum(f["aO"], f["vO"]), f["Ts"])
+    hil = (SS + 2.3 + (sum3(GS.tocke(), 5, 2).reshape(GS.n) - 0.5) * 4).astype(np.float32); fm = smax(np.maximum(f["sin"] - 0.15, hil - 2.4 * np.exp(-((np.clip(ovire, 0, 9) / 2.4) ** 2))), -ovire + 0.05, 0.3) + 0.75 * (def_ - 0.4); fm = np.maximum(fm, f["sin"] - 0.25); T["mascoba"] = (mreza(GS, gf(fm, 0.7), c["mascoba"], "maščoba", 900), GS, fm)
     zd = np.minimum(f["aOp"], f["vOp"]); zl = np.minimum.accumulate(np.where(z > Z0 - 2.4, zd, 9), axis=2); g = np.minimum(zd, zl + 0.10)  # nad žilo do ravnine prosto
-    vrh = z - Z0 - 0.10 + 1.25 * def_ - 0.45 * st(-0.6, -3.0, f["sin"]); fr = smax(np.maximum(f["sin"] - 0.2, hil - 1.6), vrh, .8); fr = smax(fr, -g + 0.02, 0.35); fr = np.maximum(fr, -f["Ts"] + 0.02 - 0.12); T["mascobaR"] = (mreza(GS, gf(fr.astype(np.float32), 0.6), c["mascobaR"], "maščoba (prerez)", 900), GS, fr)
+    vrh = z - Z0 - 0.15 + 1.55 * def_ - 0.45 * st(-0.6, -3.0, f["sin"]); fr = np.maximum(np.maximum(f["sin"] - 0.05, hil - 1.6), vrh); fr = smax(fr, -g + 0.02, 0.35); fr = np.maximum(fr, -f["Ts"] + 0.02 - 0.12); T["mascobaR"] = (mreza(GS, gf(fr.astype(np.float32), 0.6), c["mascobaR"], "maščoba (prerez)", 900), GS, fr)
     del def_, zl, g
     T["nadledvicna"] = (mreza(GN, f["N"], c["nad"], "nadledvičnica"), GN, f["N"])
     pickle.dump({k: (tri(a), None) for k, (a, _, _) in T.items()}, open(f"{m}/telesa-{naprava}.pkl", "wb")); return T

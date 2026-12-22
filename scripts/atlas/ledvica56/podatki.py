@@ -30,7 +30,7 @@ def main(pc, tel, pot):
         D.insert(i, dict(id="mascoba-sinusa", ime="Maščevje ledvičnega sinusa", la="Corpus adiposum sinus renalis", barva="#e8c46a", opisOs="Mehka maščoba, ki obdaja žile in čašice v ledvici.", opis="Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiski.", opisStudij="Izpolnjuje sinus renalis med čašicami, mehom ter vejami ledvične arterije in vene; skozi hilus prehaja v capsula adiposa (perirenalno maščobo). S starostjo in ob krčenju ledvice se pomnoži (lipomatoza sinusa).", vozlisca=[]))
     next(d for d in D if d["id"] == "meh")["ovoj"] = False
     for d in D: d["vozlisca"] = sorted(n["name"] for n in g["nodes"] if n["extras"]["del"] == d["id"])
-    j["prerez"]["brezPokrova"] = [d["id"] for d in D]; P = j["pogledi"]; P["celota"].update(pogled=[-0.30, 0.10, 1], skrijTkiva=rezna, okvir=dict(sredisce=[-0.004, 0.0025, 0.001], polmer=1.06, polmerTelefon=1.08)); P["prerez"].update(pogled=[-0.10, 0.05, 1], skrijTkiva=cela, skrijMreze=["piramide", "papile"], okvir=dict(sredisce=[-0.003, 0.0025, 0.00084], polmer=1.06, polmerTelefon=1.08))
+    j["prerez"]["brezPokrova"] = [d["id"] for d in D]; P = j["pogledi"]; P["celota"].update(pogled=[-0.30, 0.10, 1], skrijTkiva=rezna, okvir=dict(sredisce=[-0.004, 0.0008, 0.001], polmer=1.105, polmerTelefon=1.125)); P["prerez"].update(pogled=[-0.10, 0.05, 1], skrijTkiva=cela, skrijMreze=["piramide", "papile"], okvir=dict(sredisce=[-0.003, 0.0008, 0.00084], polmer=1.105, polmerTelefon=1.125))
     j["trikotniki"] = dict(racunalnik=tri(g), telefon=tri(t)); json.dump(j, open(pot, "w", encoding="utf8"), ensure_ascii=False, indent=1); open(pot, "a").write("\n"); print("trikotniki", j["trikotniki"])
 
 

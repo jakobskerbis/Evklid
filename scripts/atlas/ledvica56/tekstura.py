@@ -77,8 +77,8 @@ def tangente(V, N_, F, px):
 
 def mascoba_barva(P, s8):
     c = celice(P + (sum3(P, 2.6, 2, 55)[:, None] - 0.5) * [1.6, -1.6, 1.6], 2.3); c2 = celice(P + 3.7, 0.9); lob = np.clip(1 - c[:, 0] ** 2 * 1.1, 0, 1); sten = st(-0.05, 0.40, c[:, 1] - c[:, 0])
-    C = np.array([.885, .735, .465]) * (0.90 + 0.12 * c[:, 2:3]) * (0.93 + 0.08 * sten[:, None]) + (s8 - 0.5)[:, None] * [.05, .07, .10]; C = mesaj(C, (.80, .50, .30), 0.42 * st(0.50, 0.8, s8)); nit = np.abs(sum3(P, 4.5, 3, 31) - 0.5); C = mesaj(C, (.62, .18, .14), 0.55 * st(0.014, 0.004, nit) * st(0.42, 0.6, sum3(P, 9, 2, 77)))
-    return C, 0.17 * lob + 0.05 * np.clip(1 - c2[:, 0] ** 2, 0, 1)
+    C = np.array([.885, .735, .465]) * (0.90 + 0.12 * c[:, 2:3]) * (0.93 + 0.08 * sten[:, None]) + (s8 - 0.5)[:, None] * [.05, .07, .10]; C = mesaj(C, (.80, .50, .30), 0.26 * st(0.50, 0.8, s8)); nit = np.abs(sum3(P, 4.5, 3, 31) - 0.5); C = mesaj(C, (.62, .18, .14), 0.16 * st(0.030, 0.0, nit) * st(0.42, 0.6, sum3(P, 9, 2, 77)))
+    return C, 0.21 * lob + 0.05 * np.clip(1 - c2[:, 0] ** 2, 0, 1)
 
 
 # ---------- rezna ploskev
@@ -207,7 +207,7 @@ def spletje(osi):
 def barva_zile(P, N, O, L, D, r, vr, konec):
     """Zunanja stena, svetlina in prerezani konec žile."""
     s8, s2 = sum3(P, 6, 3), sum3(P, 1.6, 3); pr = proge(P, D, .28, 3.5, 9); K = e(np.cross(D, N)); pk = proge(P, K, .30, 2.0, 7); a = vr == "a"; zun = np.array([.570, .130, .105]) if a else np.array([.262, .270, .415]); C = zun * (1 + .34 * (s8 - .5) + .16 * pr + .09 * pk + .10 * (s2 - .5))[:, None]; C = mesaj(C, (.86, .47, .40) if a else (.50, .49, .64), .24 * st(.5, .75, s8) + .20 * np.clip(pr, 0, 1)); vv = np.abs(sum3(P, 3.6, 3, 90) - .5); C = mesaj(C, (.48, .04, .04) if a else (.20, .14, .36), .14 * st(.014, .002, vv) * st(1.2, 2.2, r))
-    not_ = np.abs(L) < np.abs(O); I = (np.array([.690, .235, .190]) if a else np.array([.345, .365, .600])) * (1 + .12 * (s8 - .5) + .08 * pr + .05 * pk)[:, None]; C[not_] = I[not_]; q = np.clip(-O / np.maximum(-O + np.maximum(-L, 0) * 0 + np.abs(L), .05), 0, 1); B = np.tile(np.array([.875, .560, .485] if a else [.640, .640, .790]), (len(P), 1)); B = mesaj(B, zun, st(.3, .05, q)); kon = konec < .12; C[kon] = B[kon]
+    not_ = np.abs(L) < np.abs(O); I = (np.array([.690, .235, .190]) if a else np.array([.345, .365, .600])) * (1 + .12 * (s8 - .5) + .08 * pr + .05 * pk)[:, None]; C[not_] = I[not_]; q = np.clip(-O / np.maximum(-O + np.maximum(-L, 0) * 0 + np.abs(L), .05), 0, 1); B = np.tile(np.array([.875, .560, .485] if a else [.640, .640, .790]), (len(P), 1)); B = mesaj(B, zun, st(.3, .05, q)); kon = konec < .12; C = mesaj(C, B, st(.34, .10, konec))
     return C, (.045 * pr + .035 * pk + .05 * (s2 - .5)) * (~kon), np.where(not_, .36, .47) + .16 * (s2 - .5)
 
 
@@ -242,7 +242,7 @@ def main(m, naprava, izhod):
             s = np.array([.905, .770, .670]) * (1 + .10 * (s8 - .5) + .05 * pr2)[:, None]; s = mesaj(s, (.84, .56, .48), .30 * st(.52, .75, s8) + .12 * np.clip(-pr2, 0, 1)); W_ = p + (np.stack([sum3(p, 1.6, 2, k_) for k_ in (3, 41, 77)], 1) - .5) * 1.1; vv = np.abs(sum3(W_, 5.5, 2, 12) - .5); s = mesaj(s, (.78, .42, .36), .26 * st(.016, .002, vv) * st(.45, .65, sum3(p, 8, 2, 64))); c[not_] = s[not_]; kon = (np.abs(n[:, 1]) > .8) & (p[:, 1] < mreza.KONEC + 1.5); c[kon] = (.90, .78, .66); r = c, np.where(not_, .05 * pr2 + .03 * pr, .04 * pr + .05 * st(1.3, .3, vv)), np.where(not_, .40, .42) + .08 * (s2 - .5)
         elif k in ("mascoba", "mascobaR"): c, hh = mascoba_barva(p, sum3(p, 7, 3)); r = c, hh, .50 + .1 * (sum3(p, 1.5, 2) - .5)
         else:
-            s8, s2 = sum3(p, 6, 3), sum3(p, 1.5, 3); ce = celice(p, 1.0); c2 = celice(p, .45); c = np.array([.800, .580, .285]) * (1 + .22 * (s8 - .5) + .12 * (s2 - .5))[:, None] * (.93 + .08 * st(0, .3, ce[:, 1] - ce[:, 0]))[:, None]; c = mesaj(c, (.90, .735, .440), .32 * st(.5, .75, s8)); c = mesaj(c, (.63, .355, .185), .38 * st(.5, .3, s8)); nit = np.abs(sum3(p, 5, 3, 21) - .5); c = mesaj(c, (.58, .16, .13), .55 * st(.014, .004, nit) * st(.45, .6, sum3(p, 10, 2, 3))); r = c, .045 * np.clip(1 - ce[:, 0], 0, 1) + .03 * np.clip(1 - c2[:, 0], 0, 1) + .03 * (s2 - .5), .46 + .1 * (s2 - .5)
+            s8, s2 = sum3(p, 6, 3), sum3(p, 1.5, 3); ce = celice(p, 1.0); c2 = celice(p, .45); c = np.array([.800, .580, .285]) * (1 + .22 * (s8 - .5) + .12 * (s2 - .5))[:, None] * (.93 + .08 * st(0, .3, ce[:, 1] - ce[:, 0]))[:, None]; c = mesaj(c, (.90, .735, .440), .32 * st(.5, .75, s8)); c = mesaj(c, (.63, .355, .185), .38 * st(.5, .3, s8)); nit = np.abs(sum3(p, 5, 3, 21) - .5); c = mesaj(c, (.58, .16, .13), .24 * st(.026, .0, nit) * st(.45, .6, sum3(p, 10, 2, 3))); r = c, .045 * np.clip(1 - ce[:, 0], 0, 1) + .03 * np.clip(1 - c2[:, 0], 0, 1) + .03 * (s2 - .5), .46 + .1 * (s2 - .5)
         C[I], h[I], Rh[I] = r
     H = np.full((W, W), np.nan); H[y, x] = h; rob = .5 * (np.roll(H, -1, 1) - np.roll(H, 1, 1)), .5 * (np.roll(H, -1, 0) - np.roll(H, 1, 0)); hx, hy = [np.clip(np.nan_to_num(r_[y, x]), -.25, .25) * 1.5 for r_ in rob]
     Px, Py = du[t], dv[t]; J = (np.cross(Px, Py) * N).sum(1); J = np.where(np.abs(J) < 1e-9, 1e9, J); G = (np.cross(Py, N) * hx[:, None] + np.cross(N, Px) * hy[:, None]) / J[:, None]; gl = np.linalg.norm(G, axis=1, keepdims=True); G *= np.minimum(1, .9 / (gl + 1e-9)); nd = e(N - G); nm = e(np.stack([(nd * tan).sum(1), -(nd * bit).sum(1), np.clip((nd * N).sum(1), .15, 1)], 1))

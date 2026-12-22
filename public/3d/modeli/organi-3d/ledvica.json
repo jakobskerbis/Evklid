@@ -809,11 +809,11 @@
    "okvir": {
     "sredisce": [
      -0.004,
-     0.0025,
+     0.0008,
      0.001
     ],
-    "polmer": 1.06,
-    "polmerTelefon": 1.08
+    "polmer": 1.105,
+    "polmerTelefon": 1.125
    }
   },
   "prerez": {
@@ -836,11 +836,11 @@
    "okvir": {
     "sredisce": [
      -0.003,
-     0.0025,
+     0.0008,
      0.00084
     ],
-    "polmer": 1.06,
-    "polmerTelefon": 1.08
+    "polmer": 1.105,
+    "polmerTelefon": 1.125
    },
    "skrijTkiva": [
     "ovojnica",
@@ -881,8 +881,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 236976,
-  "telefon": 71164
+  "racunalnik": 238640,
+  "telefon": 72716
  },
  "luci": [
   {

@@ -69,7 +69,7 @@ KR = {k: np.array(v) for k, v in dict(zg=(3.6, 10.2, .4), sr=(7.6, -.6, .5), sp=
 def _vrat(k, cilj, r=1.12): c, u = PC[k], PU[k]; return ([c - u * 1.9, c - u * 4.4, (c - u * 6.0) * .45 + KR[cilj] * .55, KR[cilj]], [1.75, r, r * 1.04, 1.7])
 VOTLO = [_vrat(0, "zg"), _vrat(1, "zg"), _vrat(2, "zg"), _vrat(3, "sr", 1.15), _vrat(4, "sp"), _vrat(5, "sp"), _vrat(6, "sp"), _vrat(7, "sr", 1.0), _vrat(8, "sr", 1.0),
     ([KR["zg"], (2.2, 5.6, .2), (-2.2, -.4, -.2)], [1.9, 1.65, 3.2]), ([KR["sr"], (3.6, -1.3, .1), (-2.0, -2.0, -.3)], [1.8, 1.55, 3.0]), ([KR["sp"], (1.7, -7.8, .1), (-2.6, -3.4, -.3)], [1.9, 1.65, 3.2]),
-    ([(-2.4, -1.8, -.3), (-6.8, -4.4, -1.1), (-11.6, -8.0, -2.3), (-15.2, -12.4, -3.1), (-17.6, -17.0, -3.4), (-18.9, -21.2, -3.5)], [3.5, 4.0, 3.65, 2.65, 1.62, .88]),
+    ([(-2.4, -1.8, -.3), (-6.8, -4.4, -1.1), (-11.6, -8.0, -2.3), (-15.2, -12.4, -3.1), (-17.6, -17.0, -3.4), (-18.9, -21.2, -3.5), (-19.5, -25.2, -3.4)], [3.5, 4.0, 3.65, 2.65, 1.62, .92, .82]),
     ([(-18.9, -21.2, -3.5), (-19.8, -26.4, -3.3), (-20.4, -37, -3.2), (-19.6, -50, -3.6), (-20.4, -64, -4.4), (-19.6, -76, -4.8)], [.88, .84, .92, 1.0, .96, .96]),
 ]
 
@@ -118,8 +118,8 @@ def zile_osnova(S, B, SR):
         o, r, R = (da, .54, .44) if vr == "a" else (dv, .66, .54); sirok = ime in ("ce", "eg"); zn = -1 if vr == "a" else 1; q = S0[ime] - (.55 if vr == "a" else -.35)
         noter = [st_(ime, -1.4, o * .8, zn * 1.3), st_(ime, .8, o, zn * .25)] if sirok else [st_(ime, -1.9, o * .8, zn * 3.1), st_(ime, .3, o * .9, zn * 1.15), st_(ime, 2.3, o, zn * .15)]
         sr = [st_(ime, s, o) for s in np.arange(3.0 if sirok else 4.6, q - 1.6, 2.6)] + [st_(ime, q, o, .52 if vr == "v" else -.08)]; D[ime] = (pred + noter + sr, list(rp) + [r * 1.12] * len(noter) + list(np.linspace(r, R, len(sr))), stars)
-    A["deblo"] = ([(-48, 2.4, -6.0), (-40, 4.3, -3.2), (-31, 6.5, -1.4), (-25, 7.9, -1.1), (-20.5, 8.9, -1.4)], [3.05, 3.0, 2.92, 2.8, 2.6], None)
-    A["zad"] = ([(-20.5, 8.9, -1.4), (-15.8, 9.9, -3.2), (-10.8, 9.4, -5.2), (-6.0, 4.4, -7.3)], [2.2, 1.85, 1.7, 1.55], "deblo")
+    A["deblo"] = ([(-48, 2.4, -6.0), (-40, 4.3, -3.2), (-31, 6.5, -1.4), (-25, 7.9, -1.1), (-20.5, 8.9, -1.4)], [3.05, 3.0, 2.9, 2.6, 2.1], None)
+    A["zad"] = ([(-20.5, 8.9, -1.4), (-15.8, 9.9, -3.2), (-10.8, 9.4, -5.2), (-6.0, 4.4, -7.3)], [1.85, 1.8, 1.7, 1.55], "deblo")
     A["zg"] = ([(-14.0, 10.4, -3.8), (-9.6, 12.2, -4.6), (-5.0, 13.4, -4.7), (-1.0, 14.6, -4.8)], [1.6, 1.45, 1.35, 1.25], "zad")
     steber(A, "ab", [(-1.0, 14.6, -4.8), (3.0, 17.0, -4.8)], [1.05, .8], "a", "zg")
     steber(A, "bc", [(-1.0, 14.6, -4.8), (5.0, 14.9, -5.4), (10.0, 16.6, -4.8)], [1.05, .88, .75], "a", "zg")
@@ -130,7 +130,7 @@ def zile_osnova(S, B, SR):
     steber(A, "hi", [(-1.8, -16.6, -4.8), (2.6, -20.0, -4.9)], [1.05, .8], "a", "sp")
     A["zg-med"] = ([(-9.6, 12.2, -4.6), (-7.4, 14.6, -2.2), (-5.5, 16.8, Z0 - .12), (-5.0, 18.6, Z0 - .02), (-5.2, 20.4, Z0 - .10)], [1.0, .75, .56, .50, .42], "zg")
     A["sp-med"] = ([(-1.8, -16.6, -4.8), (-2.9, -19.8, -2.2), (-3.3, -22.6, Z0 - .12), (-3.4, -25.2, Z0 - .02), (-3.6, -27.6, Z0 - .10)], [1.0, .75, .56, .50, .42], "sp")
-    A["spr"] = ([(-20.5, 8.9, -1.4), (-16.2, 8.4, 2.0), (-11.0, 5.6, 4.2), (-4.6, 3.0, 5.2), (2.0, 2.4, 5.4), (8.4, 3.4, 6.6)], [2.3, 2.0, 1.75, 1.5, 1.15, .75], "deblo")
+    A["spr"] = ([(-20.5, 8.9, -1.4), (-16.2, 8.4, 2.0), (-11.0, 5.6, 4.2), (-4.6, 3.0, 5.2), (2.0, 2.4, 5.4), (8.4, 3.4, 6.6)], [1.9, 1.9, 1.75, 1.5, 1.15, .75], "deblo")
     A["spr-sp"] = ([(-11.0, 5.6, 4.2), (-6.6, -3.0, 5.4), (-1.4, -10.0, 5.0), (4.4, -15.6, 5.4)], [1.45, 1.35, 1.15, .75], "spr")
     A["spr-zg"] = ([(-11.0, 5.6, 4.2), (-6.4, 10.4, 4.8), (.0, 14.6, 5.2), (5.0, 17.4, 5.6)], [1.35, 1.2, 1.0, .7], "spr")
     V["deblo"] = ([(-46, -4.8, 8.6), (-38, -4.0, 5.0), (-31, -2.6, 3.7), (-23.8, -.7, 5.9), (-19.0, .6, 7.6)], [5.0, 4.9, 4.7, 4.1, 3.3], None)
@@ -150,7 +150,7 @@ def zile_osnova(S, B, SR):
     # ---- prerez: vene tečejo skozi maščobo med čašicami do obeh velikih vej, zadnja dva para spredaj čez odprte čašice; sprednji segmentni arteriji (ce, eg) prečkata odprti meh spredaj
     AP, VP = {}, {}; Z = Z0
     def stebP(D, ime, pred, rp, vr, stars): K = {}; steber(K, ime, [], [], vr, stars); P, r, _ = K[ime]; n = 2 if ime in ("ce", "eg") else 3; o = da if vr == "a" else dv; noter = [st_(ime, -1.7, o * .8, .55), st_(ime, .9, o, .12)]; D[ime] = (pred + noter + P[n:], list(rp) + [r[0]] * 2 + r[n:], stars)
-    AP["spr"] = ([(-20.5, 8.9, -1.4), (-16.0, 8.7, -.5), (-11.5, 8.2, .3)], [2.25, 1.95, 1.6], "deblo")
+    AP["spr"] = ([(-20.5, 8.9, -1.4), (-16.0, 8.7, -.5), (-11.5, 8.2, .3)], [1.9, 1.8, 1.55], "deblo")
     stebP(AP, "ce", [(-11.5, 8.2, .3), (-5.0, 8.3, .8), (2.6, 8.0, 2.0), (8.5, 7.3, 1.2)], [1.3, 1.1, .95, .8], "a", "spr")
     stebP(AP, "eg", [(-11.5, 8.2, .3), (-6.8, 4.4, 1.9), (-1.6, -.4, 2.25), (3.2, -3.6, 2.1), (9.0, -4.9, 1.2)], [1.3, 1.15, 1.02, .9, .78], "a", "spr")
     VP["zg"] = ([(-19.0, .6, 7.6), (-14.6, 4.6, 6.6), (-10.0, 8.5, 4.0), (-5.5, 11.2, 2.4)], [2.65, 2.15, 1.9, 1.65], "deblo")
@@ -195,14 +195,17 @@ def locne(PYR, zac, sklenjeno):
             elif vr == "v": kosi = [(0, 0, m // 2 - 6, 1), (1, m - 1, m // 2 + 6, -1)]
             else: d = (.70, .25) if med[0] else (.27, .68) if med[1] else (.58, .37); kosi = [(0, 0, int(m * d[0]), 1), (1, m - 1, m - 1 - int(m * d[1]), -1)]
             for str_, i0, i1, sm in kosi:
-                q = L[np.arange(i0, i1, sm)[6::4]]; u = np.linspace(0, 1, len(q)); s_ = np.arange(len(q)) * .8 + 1.2; z = np.full(len(q), Z0 - (.14 if vr == "a" else .20)); L_ = np.gradient(q, axis=0); L_ = e(np.c_[-L_[:, 1], L_[:, 0]]); q = q + L_ * ((sum3(np.c_[q, 0 * q[:, 0]], 3.2, 2, 5 + 40 * (vr == "v")) - .5) * 1.15 * np.sin(np.pi * u))[:, None]
+                q = L[np.arange(i0, i1, sm)[6::4]]; u = np.linspace(0, 1, len(q)); s_ = np.arange(len(q)) * .8 + 1.2; z = np.full(len(q), Z0 - .14); L_ = np.gradient(q, axis=0); L_ = e(np.c_[-L_[:, 1], L_[:, 0]]); q = q + L_ * ((sum3(np.c_[q, 0 * q[:, 0]], 3.2, 2, 5 + 40 * (vr == "v")) - .5) * 1.15 * np.sin(np.pi * u))[:, None]
                 if vr == "a" and str_ == 0 and not med[0]: z -= .28 * np.exp(-(((s_ - 1.2) / 1.6) ** 2))  # arterija gre pod vejo vene, ki leži ob drugi piramidi
                 if vr == "v": z += .45 * np.exp(-((s_ / 1.7) ** 2)) * (not med[str_]) + (.52 * np.exp(-((s_[::-1] / 1.7) ** 2)) * (not med[1]) if sklenjeno else 0)
                 cel = vr == "v" and sklenjeno; Q = np.vstack([E[str_][1], E[str_][0], np.c_[q, z]] + ([E[1][0], E[1][1]] if cel else []))
-                if cel: w = np.abs(np.linspace(-1, 1, len(Q))); R = .15 + (r0 - .15) * w**1.5; R = R * (1 + .7 * (sum3(Q, 3.5, 2, 71) - .5))
+                if cel: w = np.abs(np.linspace(-1, 1, len(Q))); R = .29 + (r0 - .29) * w**1.5; R = R * (1 + .5 * (sum3(Q, 3.5, 2, 71) - .5))
                 else: R = .07 + (r0 - .07) * (1 - np.linspace(0, 1, len(Q)) ** 1.7)
                 p, r = krivulja(Q, R, .45); p = np.stack([g1(p[:, i], 1.6, mode="nearest") for i in range(3)], 1); out.append((vr, f"loc-{k}-{sos[k][str_]}", p, r))
     return out
+
+
+def zgladi(p, s): u = np.linspace(0, 1, len(p))[:, None]; q = g1(p, s, axis=0, mode="nearest"); return q + (p[0] - q[0]) * (1 - u) ** 6 + (p[-1] - q[-1]) * u**6  # brez lomov; konca ostaneta
 
 
 def polja_zil(poti, G, stena):
@@ -261,7 +264,7 @@ def main(m):
     nove = razmakni(poti, pol["Os"], STARS); zil = {"a": [], "v": []}; imena = {"a": [], "v": []}
     for (vr, ime, _, r, _), p in zip(poti, nove):
         if STARS[(vr, ime)]: s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; r = r * (1 + 0.16 * np.exp(-s / (1.2 * r[0])))
-        r = r * (1 + 0.03 * np.sin(np.arange(len(r)) * 0.4 + len(ime))) if vr == "v" else r; zil[vr].append([p, r, len(p) if r.max() > 1.45 else 0]); imena[vr].append(ime)
+        r = r * (1 + 0.03 * np.sin(np.arange(len(r)) * 0.4 + len(ime))) if vr == "v" else r; p = zgladi(p, 3.0) if vr == "v" and ime != "deblo" else p; zil[vr].append([p, r, len(p) if r.max() > 1.45 else 0]); imena[vr].append(ime)
     # prerez: skupne poti ostanejo, veje skozi odprti sinus so svoje (nad ravnino je meh odprt, zato žila lahko teče čez svetlino)
     poti2 = []; ST2 = {}; cele = {}; odprt = np.maximum(pol["Os"], (GS.osi()[2] - Z0)[None, None, :]).astype(np.float32); skupne = {"a": [k for k in A if k not in ("ce", "eg", "spr", "spr-sp", "spr-zg")], "v": ["deblo", "nadledvicnaP", "gonadna"]}
     for vr, D_ in (("a", AP), ("v", VP)):
@@ -275,7 +278,7 @@ def main(m):
     for (vr, ime, _, r, _), p in zip(poti2, razmakni(poti2, odprt, ST2)):
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
         if ST2[(vr, ime)]: r = r * (1 + .16 * np.exp(-s / (1.2 * r[0]))) * (1 + (.55 if vr == "v" else .3) * (sum3(p, 5.0, 2, 31) - .5) * st(2, 5, s))
-        zilP[vr].append([p, r, cele.get((vr, ime), 0)]); imenaP[vr].append(ime)
+        p = p if ST2[(vr, ime)] is None else zgladi(p, 3.0); zilP[vr].append([p, r, cele.get((vr, ime), 0)]); imenaP[vr].append(ime)
     def zac(vr, ime, Z=None, I=None): p = (Z or zil)[vr][(I or imena)[vr].index(ime)][0]; return p[-1], p[-4]
     for Z, I_, skl in ((zil, imena, False), (zilP, imenaP, True)):
         for vr, ime, p, r in locne(PYR, lambda vr, ime: zac(vr, ime, Z, I_), skl): Z[vr].append([p, r, 0]); I_[vr].append(ime)

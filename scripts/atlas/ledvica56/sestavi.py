@@ -102,7 +102,7 @@ def razstavi(M, z=None, ravnina=None, poen=0.004, prosta=None):
     for z_ in ravni: pk |= (np.abs(V[F][:, :, 2] - z_) < 2e-3).all(1) & (n[:, 2] > 0.98 * np.linalg.norm(n, axis=1))
     if prosta is not None: pk |= ~prosta(V)[F].all(1)
     a, i = np.unique(F[~pk], return_inverse=True); b, j = np.unique(F[pk], return_inverse=True); Vk = [V[a]]; Nk = [e(P[a, 5:8])]; X = [P[a, 3:5]]; Fk = [i.reshape(-1, 3)]
-    if len(b): Vk.append(V[b]); Nk.append(np.tile([0, 0, 1.0], (len(b), 1))); X.append(ravnina(V[b])); Fk.append(j.reshape(-1, 3) + len(a))
+    if len(b): Vk.append(V[b]); Nk.append(np.tile([0, 0, 1.0], (len(b), 1))); X.append(ravnina(V[b] + np.clip(V[b][:, 2:] - z, -.15, .15) * [.7, .7, 0])); Fk.append(j.reshape(-1, 3) + len(a))
     V, N, X, F = np.vstack(Vk), np.vstack(Nk), np.vstack(X), np.vstack(Fk); n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); w = np.zeros(len(V))
     for k in range(3): np.add.at(w, F[:, k], (n * N[F[:, k]]).sum(1))
     pkV = np.r_[np.zeros(len(a), bool), np.ones(len(V) - len(a), bool)]; N = np.where((w[:, None] < 0) & ~pkV[:, None], -N, N); visina = np.linalg.norm(n, axis=1) / np.stack([np.linalg.norm(V[F[:, k]] - V[F[:, k - 1]], axis=1) for k in range(3)]).max(0); n = e(n); sl = np.flatnonzero(((N[F] * n[:, None]).sum(2) < 0).any(1) & ~pkV[F[:, 0]] & (visina > .05)); m = len(V)  # odšteta telesa: normale obrni; preostali preobrnjeni ogli dobijo normalo ploskve (razen iglastih trikotnikov: njihova normala je naključna in da belo piko)
