@@ -1798,7 +1798,7 @@ const exiAC = {
         answer,
         data: { given: [L(...it.g)], find: ["\\phi"] },
         hint: L("Recall the phase between current and voltage for R, L and C separately.", "R, L और C के लिए अलग-अलग धारा और वोल्टता के बीच की कला याद कीजिए।"),
-        formula: "P_{av} = V_{rms} I_{rms} \\cos\\phi",
+        formula: it === AC_FACTS[1] ? "P_{av} = V_{rms} I_{rms} \\cos\\phi" : false,
         solution: L(`${it.sol[0]}\nAnswer: ${it.ok[0]}.`, `${it.sol[1]}\nउत्तर: ${it.ok[1]}।`),
       });
     }
@@ -2457,7 +2457,7 @@ const exiSemi = {
       answer: numM(I, 2, nOn === 0 ? [[((V - 0.7) / R) * 1000, L("Each diode drops 0.7 V: subtract 1.4 V in total.", "प्रत्येक डायोड पर 0.7 V गिरता है: कुल 1.4 V घटाइए।")], [(V / R) * 1000, L("Subtract the diode drops from the battery voltage.", "बैटरी वोल्टता में से डायोड पात घटाइए।")]] : [[((V - 0.7) / R) * 1000, L("A reverse-biased diode in series blocks the current in the whole loop.", "श्रेणी में पश्चदिशिक बायस डायोड पूरे लूप की धारा रोक देता है।")], [(V / R) * 1000, L("In series, one blocking diode stops the current everywhere.", "श्रेणी क्रम में एक अवरोधक डायोड हर जगह धारा रोक देता है।")]]),
       data: { given: [q("V", V, "V"), q("R", R, "\\Omega"), ...(nOn === 0 ? [q("V_D", 0.7, "V")] : [])], find: ["I"] },
       hint: L("In a series loop the same current passes through every element. Check each diode's bias first.", "श्रेणी लूप में हर अवयव से एक ही धारा बहती है। पहले हर डायोड का बायस जाँचिए।"),
-      formula: "I = \\dfrac{V - \\sum V_D}{R}",
+      formula: nOn === 0 ? "I = \\dfrac{V - \\sum V_D}{R}" : false,
       solution: nOn === 0
         ? L(`Both conduct: $V_R = ${V} - 2 \\cdot 0.7 = ${en(V - 1.4)}$ V\n$I = \\dfrac{${en(V - 1.4)}}{${R}}$ A $${ev(I, 2)}$ mA`, `दोनों चालन करते हैं: $V_R = ${V} - 2 \\cdot 0.7 = ${en(V - 1.4)}$ V\n$I = \\dfrac{${en(V - 1.4)}}{${R}}$ A $${ev(I, 2)}$ mA`)
         : L(`The reverse-biased diode does not conduct (ideal: infinite resistance).\nThe loop is in series, so $I = 0$ mA.`, `पश्चदिशिक बायस डायोड चालन नहीं करता (आदर्श: अनंत प्रतिरोध)।\nलूप श्रेणी में है, अतः $I = 0$ mA।`),

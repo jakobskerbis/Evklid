@@ -63,8 +63,8 @@ theorem elektroni_po_lupinah (k : ℕ) (a : Fin k → ℕ) (Z e : ℕ) (he : e =
 example := elektroni_po_lupinah 3 (fun i => 2 + 6 * (i % 2 : ℕ)) 12 12 (by simp [Fin.sum_univ_succ]) rfl
 
 /-- Elektroni v lupinah po vrsti: prva 2, druga 8, vmesne, zadnja z; atom je nevtralen.
-obrazec: »Z = 2 + 8 + \dots + N(\text{zunanjih } e^-)«
-pogoj: »element je v 3. ali višji periodi (v 2. periodi je Z = 2 + z)« -/
+Element je v 3. ali višji periodi (generator za 2. periodo pokaže obrazec iz `druga_perioda`).
+obrazec: »Z = 2 + 8 + \dots + N(\text{zunanjih } e^-)« -/
 theorem zadnja_lupina (vmesne : List ℕ) (z Z e : ℕ) (hZ : Z = e) (he : e = (2 :: 8 :: vmesne ++ [z]).sum) :
     Z = 2 + 8 + vmesne.sum + z := by
   rw [hZ, he]
@@ -72,6 +72,14 @@ theorem zadnja_lupina (vmesne : List ℕ) (z Z e : ℕ) (hZ : Z = e) (he : e = (
   ring
 
 example := zadnja_lupina [8] 2 20 20 rfl rfl
+
+/-- V 2. periodi sta lupini dve: notranja ima 2 elektrona, zunanja z; atom je nevtralen.
+obrazec: »Z = 2 + N(\text{zunanjih } e^-)« -/
+theorem druga_perioda (z Z e : ℕ) (hZ : Z = e) (he : e = [2, z].sum) : Z = 2 + z := by
+  rw [hZ, he]
+  simp
+
+example := druga_perioda 5 7 7 rfl rfl
 
 /-- Helij ima eno samo lupino, zato so vsi elektroni zunanji; atom je nevtralen.
 obrazec: »N(\text{zunanjih } e^-) = N(e^-) = Z« -/
@@ -131,9 +139,10 @@ theorem elektronski_pari (e v n : ℝ) (h : e = 2 * v + 2 * n) : e = 2 * (v + n)
 example := elektronski_pari 8 2 2 (by norm_num)
 
 /-- Osrednji atom ima v valenčnih elektronov in formalni naboj f; preostalih v − f je v vezeh (b, po en na vez) ali v p
-neveznih parih. V NH₄⁺ je f = 1, v I₃⁻ je f = −1; tam prikazani obrazec brez f ne velja.
-obrazec: »\text{št. nevezanih parov} = \dfrac{\text{valenčni } e^- - \text{elektroni v vezeh}}{2}«
-pogoj: »osrednji atom nima formalnega naboja« -/
+neveznih parih. V NH₄⁺ je f = 1, v I₃⁻ je f = −1; obrazec brez f velja za f = 0 in ga generator pokaže samo pri nenabitih
+molekulah.
+obrazec: »\text{št. nevezanih parov} = \dfrac{\text{valenčni } e^- - \text{formalni naboj} - \text{elektroni v vezeh}}{2}«
+obrazec: »\text{št. nevezanih parov} = \dfrac{\text{valenčni } e^- - \text{elektroni v vezeh}}{2}« -/
 theorem nevezni_pari_osrednjega_atoma (v f b p : ℝ) (h : v - f = b + 2 * p) :
     p = (v - f - b) / 2 ∧ (f = 0 → p = (v - b) / 2) := by
   refine ⟨by linarith, fun hf => by linarith⟩

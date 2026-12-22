@@ -963,6 +963,11 @@ const genKislineBaze = {
 // [formula, ime, mantisa K_a, eksponent]
 const WEAK_ACIDS = [["CH3COOH", "etanojske kisline", 1.8, -5], ["HCOOH", "metanojske kisline", 1.8, -4], ["HF", "fluorovodikove kisline", 6.8, -4], ["HCN", "cianovodikove kisline", 6.2, -10], ["HNO2", "dušikove(III) kisline", 4.5, -4], ["HClO", "klorove(I) kisline", 3.0, -8], ["C6H5COOH", "benzojske kisline", 6.3, -5]];
 const kTex = (m, e) => `${tx(m, 1)} \\cdot 10^{${e}}`;
+// štiri veljavna mesta, da se da iz prikazane vrednosti izračunati odgovor (0,000004 bi dalo drug pH)
+const veljavna = (x) => {
+  const e = Math.floor(log10(x));
+  return x >= 0.001 ? tx(x, 3 - e) : `${tx(x / 10 ** e, 3)} \\cdot 10^{${e}}`;
+};
 const BUFFERS = [["CH3COOH", "CH3COONa", "etanojske kisline", "natrijevega etanoata", 4.74], ["HCOOH", "HCOONa", "metanojske kisline", "natrijevega metanoata", 3.74], ["NH4Cl", "NH3", "amonijevega klorida", "amoniaka", 9.25], ["NaH2PO4", "Na2HPO4", "natrijevega dihidrogenfosfata", "natrijevega hidrogenfosfata", 7.21]];
 
 const genSibke = {
@@ -1007,17 +1012,17 @@ const genSibke = {
           num(pH, null, 2, [[-log10(c), "To bi veljalo za močno kislino; šibka kislina protolizira le delno."], [-log10(Ka * c), "Si pozabil koreniti? c(H₃O⁺) = √(K_a · c)."]]),
           "Za šibko kislino velja $c(\\mathrm{H_3O^+}) \\approx \\sqrt{K_a \\cdot c}$; nato izračunaj pH.",
           [`K_a = ${kTex(m, e)}`, dat("c", tx(c), "mol/L")], ["\\mathrm{pH}"], ["c(\\mathrm{H_3O^+}) = \\sqrt{K_a \\cdot c}", "\\mathrm{pH} = -\\log c(\\mathrm{H_3O^+})"],
-          [`$c(\\mathrm{H_3O^+}) = \\sqrt{${kTex(m, e)} \\cdot ${tx(c)}} \\approx ${tx(h, 6)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pH} = -\\log ${tx(h, 6)} ${res(pH, 2)}$`]
+          [`$c(\\mathrm{H_3O^+}) = \\sqrt{${kTex(m, e)} \\cdot ${tx(c)}} \\approx ${veljavna(h)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pH} = -\\log(${veljavna(h)}) ${res(pH, 2)}$`]
         );
       }
       const al = Math.sqrt(Ka / c) * 100;
       const d = al < 1 ? 3 : 2;
       return mk(
-        `Kolikšna je stopnja protolize $${sp(F)}$ v raztopini s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$, če je $K_a = ${kTex(m, e)}$? Rezultat v odstotkih ${ROUND[d]}.`,
+        `Kolikšna je stopnja protolize $${sp(F)}$ v raztopini s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$, če je $K_a = ${kTex(m, e)}$? Uporabi približek za šibke kisline. Rezultat v odstotkih ${ROUND[d]}.`,
         num(al, "%", d, [[(Ka / c) * 100, "Si pozabil koreniti? α = √(K_a / c)."], [Math.sqrt(Ka * c) * 100, "Stopnja protolize je √(K_a / c), ne √(K_a · c)."]]),
         "Stopnja protolize je delež molekul kisline, ki oddajo proton: $\\alpha = \\dfrac{c(\\mathrm{H_3O^+})}{c}$.",
         [`K_a = ${kTex(m, e)}`, dat("c", tx(c), "mol/L")], ["\\alpha"], ["\\alpha = \\sqrt{\\dfrac{K_a}{c}}"],
-        [`$\\alpha = \\sqrt{\\dfrac{${kTex(m, e)}}{${tx(c)}}} \\approx ${tx(al / 100, 6)}$`, `$\\alpha ${res(al, d, "\\%")}$`]
+        [`$\\alpha = \\sqrt{\\dfrac{${kTex(m, e)}}{${tx(c)}}} \\approx ${veljavna(al / 100)}$`, `$\\alpha ${res(al, d, "\\%")}$`]
       );
     }
     const kind = r.int(0, 2);
@@ -1043,22 +1048,22 @@ const genSibke = {
       const pOH = -log10(oh);
       const pH = 14 - pOH;
       return mk(
-        `Izračunaj pH raztopine ${gB} ($${sp(B)}$) s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ pri $25\\ {}^\\circ\\mathrm{C}$. Konstanta bazičnosti je $K_b = ${kTex(mb, eb)}$. ${zaokr(2)}`,
+        `Izračunaj pH raztopine ${gB} ($${sp(B)}$) s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ pri $25\\ {}^\\circ\\mathrm{C}$. Konstanta bazičnosti je $K_b = ${kTex(mb, eb)}$. Uporabi približek za šibke baze. ${zaokr(2)}`,
         num(pH, null, 2, [[pOH, "To je pOH; pH = 14 − pOH."], [14 + log10(c), "To bi veljalo za močno bazo; šibka baza protolizira le delno."], [-log10(oh), "To je pOH; pretvori v pH."]]),
         "Za šibko bazo velja $c(\\mathrm{OH^-}) \\approx \\sqrt{K_b \\cdot c}$; izračunaj pOH in nato pH.",
         [`K_b = ${kTex(mb, eb)}`, dat("c", tx(c), "mol/L")], ["\\mathrm{pH}"], ["c(\\mathrm{OH^-}) = \\sqrt{K_b \\cdot c}", "\\mathrm{pOH} = -\\log c(\\mathrm{OH^-})", "\\mathrm{pH} = 14 - \\mathrm{pOH}"],
-        [`$c(\\mathrm{OH^-}) = \\sqrt{${kTex(mb, eb)} \\cdot ${tx(c)}} \\approx ${tx(oh, 6)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pOH} = -\\log ${tx(oh, 6)} \\approx ${tx(pOH, 3)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, 3)} ${res(pH, 2)}$`]
+        [`$c(\\mathrm{OH^-}) = \\sqrt{${kTex(mb, eb)} \\cdot ${tx(c)}} \\approx ${veljavna(oh)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pOH} = -\\log(${veljavna(oh)}) \\approx ${tx(pOH, 3)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, 3)} ${res(pH, 2)}$`]
       );
     }
     const c = r.pick([0.01, 0.05, 0.1, 0.2, 0.5]);
     const pHm = roundHalfUp(-log10(Math.sqrt(Ka * c)), 2);
     const pKa = 2 * pHm + log10(c);
     return mk(
-      `${name} ${g(name, "je izmeril", "je izmerila")} pH raztopine šibke kisline $${sp(F)}$ s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$: $\\mathrm{pH} = ${tx(pHm, 2)}$. Izračunaj $\\mathrm{p}K_a$ kisline. ${zaokr(2)}`,
+      `${name} ${g(name, "je izmeril", "je izmerila")} pH raztopine šibke kisline $${sp(F)}$ s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$: $\\mathrm{pH} = ${tx(pHm, 2)}$. Izračunaj $\\mathrm{p}K_a$ kisline. Uporabi približek za šibke kisline. ${zaokr(2)}`,
       num(pKa, null, 2, [[pHm, "pK_a ni enak pH; pH je odvisen tudi od koncentracije."], [2 * pHm, "Upoštevaj še koncentracijo kisline: K_a = c(H₃O⁺)² / c."], [pHm + log10(c), "Koncentracija H₃O⁺ nastopa v izrazu za K_a na kvadrat."]]),
       "Iz pH izračunaj $c(\\mathrm{H_3O^+})$, nato $K_a = \\dfrac{c(\\mathrm{H_3O^+})^2}{c}$ in $\\mathrm{p}K_a$.",
       [dat("c", tx(c), "mol/L"), `\\mathrm{pH} = ${tx(pHm, 2)}`], ["\\mathrm{p}K_a"], ["c(\\mathrm{H_3O^+}) = 10^{-\\mathrm{pH}}", "K_a = \\dfrac{c(\\mathrm{H_3O^+})^2}{c}", "\\mathrm{p}K_a = -\\log K_a"],
-      [`$c(\\mathrm{H_3O^+}) = 10^{-${tx(pHm, 2)}} \\approx ${tx(10 ** -pHm, 6)}\\ \\mathrm{mol/L}$`, `$K_a = \\dfrac{(${tx(10 ** -pHm, 6)})^2}{${tx(c)}}$`, `$\\mathrm{p}K_a = 2 \\cdot ${tx(pHm, 2)} + \\log ${tx(c)} ${res(pKa, 2)}$`]
+      [`$c(\\mathrm{H_3O^+}) = 10^{-${tx(pHm, 2)}} \\approx ${veljavna(10 ** -pHm)}\\ \\mathrm{mol/L}$`, `$K_a = \\dfrac{(${veljavna(10 ** -pHm)})^2}{${tx(c)}}$`, `$\\mathrm{p}K_a = 2 \\cdot ${tx(pHm, 2)} + \\log ${tx(c)} ${res(pKa, 2)}$`]
     );
   },
 };
@@ -2331,7 +2336,7 @@ const genRacunanje = {
         const V1 = r.int(2, 30) * 10, V2 = r.int(2, 30) * 10;
         const c = (c1 * V1 + c2 * V2) / (V1 + V2);
         return mk(
-          r.pick([`Zmešamo $${V1}\\ \\mathrm{mL}$ raztopine ${gen} s koncentracijo $${tx(c1)}\\ \\mathrm{mol/L}$ in $${V2}\\ \\mathrm{mL}$ raztopine s koncentracijo $${tx(c2)}\\ \\mathrm{mol/L}$. Kolikšna je koncentracija dobljene raztopine? ${zaokr(3)}`, `${name} ${g(name, "zlije", "zlije")} skupaj ostanka raztopin ${gen}: $${V1}\\ \\mathrm{mL}$ ($${tx(c1)}\\ \\mathrm{mol/L}$) in $${V2}\\ \\mathrm{mL}$ ($${tx(c2)}\\ \\mathrm{mol/L}$). Kolikšna je nova koncentracija? ${zaokr(3)}`]),
+          r.pick([`Zmešamo $${V1}\\ \\mathrm{mL}$ raztopine ${gen} s koncentracijo $${tx(c1)}\\ \\mathrm{mol/L}$ in $${V2}\\ \\mathrm{mL}$ raztopine s koncentracijo $${tx(c2)}\\ \\mathrm{mol/L}$. Kolikšna je koncentracija dobljene raztopine? Predpostavi, da se prostornini seštejeta. ${zaokr(3)}`, `${name} ${g(name, "zlije", "zlije")} skupaj ostanka raztopin ${gen}: $${V1}\\ \\mathrm{mL}$ ($${tx(c1)}\\ \\mathrm{mol/L}$) in $${V2}\\ \\mathrm{mL}$ ($${tx(c2)}\\ \\mathrm{mol/L}$). Kolikšna je nova koncentracija? Predpostavi, da se prostornini seštejeta. ${zaokr(3)}`]),
           num(c, "mol/L", 3, [[(c1 + c2) / 2, "Navadno povprečje velja le pri enakih prostorninah; seštej množini."], [c1 * V1 + c2 * V2, "Skupno množino deli s skupno prostornino."]], U_CONC),
           "Seštej množini topljenca in ju deli s skupno prostornino.",
           [dat("V_1", V1, "mL"), dat("c_1", tx(c1), "mol/L"), dat("V_2", V2, "mL"), dat("c_2", tx(c2), "mol/L")], ["c"], ["c = \\dfrac{c_1V_1 + c_2V_2}{V_1 + V_2}"],

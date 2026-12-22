@@ -11,6 +11,7 @@
 //
 //   NABOR_KLJUC=… node scripts/meritve/nabor-instruktorja.mjs --uradno <mapa s prepisi *.json> [--izhod test/fixtures/instruktor-nabor]
 //   NABOR_KLJUC=… node scripts/meritve/nabor-instruktorja.mjs --odsifriraj <vhod.enc> <izhod.json>   (izhod nikoli v repozitorij)
+//   node scripts/meritve/nabor-instruktorja.mjs --osvezi-odtise <generator,…>   (brez ključa: samo besedilo javnih nalog, odgovor mora ostati isti)
 // Preverjanje brez ključa: test/skripte/nabor-instruktorja.test.js (sestava, ponovljivost generatorjev, glave šifer).
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -265,11 +266,40 @@ function zgradi(uradnoMapa, izhod) {
   for (const [nab, v] of Object.entries(s.nabori)) console.log(`${nab}: ${v.n}/${v.cilj}, uradnih ${v.uradnih} (${(v.delez_uradnih * 100).toFixed(1)} %), skritih ${v.skritih}`);
 }
 
+// Popravljeno besedilo naloge (slovnica, dopisan pogoj): nov odtis dobijo samo naloge naštetih generatorjev in samo, če
+// je odgovor do zadnjega polja isti in učenčeva napačna rešitev še vedno napačna. Vse drugo zahteva ponovno gradnjo.
+export function osveziOdtise(gen, dovoljeni, naloga = nalogaGeneratorja) {
+  let osvezenih = 0;
+  const novi = gen.map((p) => {
+    const t = naloga(p.vir);
+    if (JSON.stringify(odgovorKode(t.answer)) !== JSON.stringify(p.odgovor)) throw new Error(`${p.id}: odgovor je drugačen, potrebna je ponovna gradnja`);
+    const novOdtis = odtis(t.text);
+    if (novOdtis === p.besedilo_odtis) return p;
+    if (!dovoljeni.has(p.vir.generator)) throw new Error(`${p.id}: besedilo je drugačno, generator pa ni naštet`);
+    if (p.napaka && ["correct", "rounding"].includes(checkAnswer(t.answer, p.napaka.ucenec).kind)) throw new Error(`${p.id}: napačna rešitev ni več napačna`);
+    osvezenih++;
+    return { ...p, besedilo_odtis: novOdtis };
+  });
+  return { novi, osvezenih };
+}
+
+function zapisiOdtise(generatorji) {
+  const pot = (f) => path.join(MAPA, f);
+  const { novi, osvezenih } = osveziOdtise(JSON.parse(fs.readFileSync(pot("razvoj-generatorji.json"), "utf8")), new Set(generatorji));
+  const s = JSON.parse(fs.readFileSync(pot("sestava.json"), "utf8"));
+  const besedilo = stabilno(novi);
+  s.sha256["razvoj-generatorji.json"] = sha(besedilo);
+  fs.writeFileSync(pot("razvoj-generatorji.json"), besedilo);
+  fs.writeFileSync(pot("sestava.json"), stabilno(s));
+  console.log(`Osveženih odtisov: ${osvezenih} od ${novi.length}`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2);
   const arg = (k) => (a.includes(k) ? a[a.indexOf(k) + 1] : null);
   try {
     if (a.includes("--uradno")) zgradi(arg("--uradno"), arg("--izhod") || MAPA);
+    else if (a.includes("--osvezi-odtise")) zapisiOdtise((arg("--osvezi-odtise") || "").split(",").filter(Boolean));
     else if (a.includes("--odsifriraj")) {
       const izhod = path.resolve(a[a.indexOf("--odsifriraj") + 2] || "");
       const koren = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -278,7 +308,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       fs.writeFileSync(izhod, odsifriraj(fs.readFileSync(arg("--odsifriraj"), "utf8"), kljucNabora()));
     }
     else {
-      console.error("Uporaba: NABOR_KLJUC=… node scripts/meritve/nabor-instruktorja.mjs --uradno <mapa> [--izhod <mapa>] | --odsifriraj <vhod.enc> <izhod.json>");
+      console.error("Uporaba: NABOR_KLJUC=… node scripts/meritve/nabor-instruktorja.mjs --uradno <mapa> [--izhod <mapa>] | --odsifriraj <vhod.enc> <izhod.json> | --osvezi-odtise <generator,…>");
       process.exit(1);
     }
   } catch (e) {

@@ -336,9 +336,9 @@ export const TEK_FIZ = [
         if (r.next() < 0.5) {
           const a = r.pick([20, 24, 30, 36, 40, 45, 60, 72, 90]);
           return {
-            text: `Dve ravni zrcali oklepata kot ${a}°. Med njiju postavimo svečo. Koliko slik sveče vidimo v zrcalih?`,
+            text: `Dve ravni zrcali oklepata kot ${a}°. Med njiju, na simetralo kota, postavimo svečo. Koliko slik sveče vidimo v zrcalih?`,
             answer: num(360 / a - 1),
-            hint: "Za kot $\\alpha$, ki deli $360^\\circ$ brez ostanka, je število slik $\\dfrac{360^\\circ}{\\alpha} - 1$.",
+            hint: "Za kot $\\alpha$, ki deli $360^\\circ$ brez ostanka, je število slik predmeta na simetrali kota $\\dfrac{360^\\circ}{\\alpha} - 1$.",
             data: { given: [`\\alpha = ${a}^\\circ`], find: ["N"] },
             formula: "N = \\dfrac{360^\\circ}{\\alpha} - 1",
             solution: `$N = \\dfrac{360^\\circ}{${a}^\\circ} - 1 = ${360 / a - 1}$.`,
@@ -657,7 +657,7 @@ export const TEK_FIZ = [
       const t10 = roundHalfUp(10 * T * (1 + r.dec(-0.01, 0.01, 3)), 2);
       const gm = (4 * Math.PI ** 2 * l) / (t10 / 10) ** 2;
       return {
-        text: `Nitno nihalo ima dolžino ${Q(l, "m")}. Čas 10 nihajev je ${Q(t10, "s")}. Kolikšen težni pospešek dobimo iz te meritve? Zaokroži na dve decimalki.`,
+        text: `Nitno nihalo ima dolžino ${Q(l, "m")}. Čas 10 nihajev z majhnim odmikom je ${Q(t10, "s")}. Kolikšen težni pospešek dobimo iz te meritve? Zaokroži na dve decimalki.`,
         answer: num(gm, "m/s²", 2, { unitAlternatives: ["m/s2"] }),
         hint: "Nihajni čas je čas enega nihaja. Iz $t_0 = 2\\pi\\sqrt{l/g}$ izrazi $g$.",
         data: { given: [dat("l", tx(l), "m"), dat("t_{10}", tx(t10), "s")], find: ["g"] },
@@ -760,7 +760,9 @@ export const TEK_FIZ = [
     topics: [SS("gibalna-kolicina-in-trki")],
     gen(level, r) {
       if (level <= 2) {
-        const m1 = r.int(500, 2000), v1 = r.int(5, 30), m2 = r.int(500, 3000), v2 = r.int(-20, 10);
+        const m1 = r.int(500, 2000), v1z = r.int(5, 30), m2 = r.int(500, 3000), v2 = r.int(-20, 10);
+        // avto pred seboj dohiti samo hitrejši avto
+        const v1 = v1z > v2 ? v1z : v2 + 1 + (v1z % 5);
         const u = (m1 * v1 + m2 * v2) / (m1 + m2);
         const text = `Avto z maso ${m1} kg vozi s hitrostjo ${Q(v1, "m/s")} in trči v ${v2 < 0 ? "nasproti vozeči" : v2 === 0 ? "mirujoči" : "pred njim vozeči"} avto z maso ${m2} kg${v2 ? `, ki ima hitrost ${Q(Math.abs(v2), "m/s")}` : ""}. Po trku se gibljeta skupaj.`;
         const given = [dat("m_1", m1, "kg"), dat("v_1", v1, "m/s"), dat("m_2", m2, "kg"), dat("v_2", Math.abs(v2), "m/s")];
@@ -887,7 +889,7 @@ export const TEK_FIZ = [
         const T = r.dec(0.8, 4, 2);
         const l = (G * T * T) / (4 * Math.PI ** 2);
         return {
-          text: `Kako dolgo mora biti matematično nihalo, da je njegov nihajni čas ${Q(T, "s")}? (${GTXT}) Zaokroži na tri decimalke.`,
+          text: `Kako dolgo mora biti matematično nihalo, da je njegov nihajni čas pri majhnih odmikih ${Q(T, "s")}? (${GTXT}) Zaokroži na tri decimalke.`,
           answer: num(l, "m", 3),
           hint: "$t_0 = 2\\pi\\sqrt{l/g}$. Izrazi $l$.",
           data: { given: [dat("t_0", tx(T), "s"), GDAT], find: ["l"] },

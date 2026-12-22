@@ -476,9 +476,9 @@ example := pH_desetkrat 0.001 0.0001 0.01 1 (by norm_num) (by norm_num) (by norm
 
 /-! ## Atomi, elektroni, vezi -/
 
-/-- Ion z Z protoni, n nevtroni in e elektroni: masno število A = Z + n, naboj q = Z − e; N je število vseh delcev.
+/-- Ion z Z protoni, n nevtroni in e elektroni: masno število A = Z + n, naboj q = Z − e; N je število vseh delcev (N_vseh).
 obrazec: »N(e^-) = Z - q«
-obrazec: »N = A + N(e^-)« -/
+obrazec: »N_{\text{vseh}} = A + N(e^-)« -/
 theorem delci_v_ionu (Z n e A q N : ℝ) (hA : A = Z + n) (hq : q = Z - e) (hN : N = Z + n + e) :
     e = Z - q ∧ N = A + e := by
   constructor <;> linarith
