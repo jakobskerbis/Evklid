@@ -491,7 +491,7 @@ export const DODATNE_MAT_SS12 = [
         return T({
           text: r.pick([`Periodično decimalno število $${X}$ zapiši kot okrajšan ulomek.`, `Zapiši $x = ${X}$ v obliki okrajšanega ulomka.`]),
           answer: rat(res),
-          hint: "Označi število z $x$ in ga pomnoži z tako potenco števila 10, da se perioda po decimalni vejici ujema. Nato odštej.",
+          hint: "Označi število z $x$ in ga pomnoži s tako potenco števila 10, da se perioda po decimalni vejici ujema. Nato odštej.",
           data: { given: [`x = ${X}`], find: ["x \\text{ kot ulomek}"] },
           formula: "x = 0{,}\\overline{ab} \\;\\Rightarrow\\; 100x - x = ab",
           solution: lines,

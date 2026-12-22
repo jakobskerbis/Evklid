@@ -2586,7 +2586,7 @@ const genTopnost = {
         return mk(
           r.pick([`V $${m1}\\ \\mathrm{${unit}}$ raztopine soli z masnim deležem $${w1}\\ \\%$ raztopimo še $${ms}\\ \\mathrm{${unit}}$ soli. Kolikšen je nov masni delež soli (v %)? ${zaokr(1)}`, `${name} ${g(name, "ima", "ima")} $${m1}\\ \\mathrm{${unit}}$ slanice z $w = ${w1}\\ \\%$ in vanjo ${g(name, "strese", "strese")} še $${ms}\\ \\mathrm{${unit}}$ soli, ki se vsa raztopi. Kolikšen je nov masni delež soli v %? ${zaokr(1)}`]),
           num(w, "%", 1, [[(100 * ((w1 / 100) * m1 + ms)) / m1, "Dodana sol poveča tudi maso raztopine, ne le maso topljenca."], [(100 * ms) / (m1 + ms), `Upoštevaj tudi sol, ki je bila v raztopini že prej.`]]),
-          "Sol je kot »raztopina« s $w = 100\\ \\%$: prišteje se k topljencu in k masi raztopine.",
+          "Sol je kot »raztopina« z $w = 100\\ \\%$: prišteje se k topljencu in k masi raztopine.",
           [dat("m_1", m1, unit), `w_1 = ${w1}\\ \\%`, dat("m(\\text{sol})", ms, unit)], ["w"], ["w = \\dfrac{w_1 m_1 + m(\\text{sol})}{m_1 + m(\\text{sol})}"],
           [`Sol prej: $${tx(w1 / 100)} \\cdot ${m1} = ${qty(tx((w1 * m1) / 100), unit)}$`, `Sol po: $${tx((w1 * m1) / 100)} + ${ms} = ${qty(tx((w1 * m1) / 100 + ms), unit)}$, raztopina: $${m1 + ms}\\ \\mathrm{${unit}}$`, `$w = \\dfrac{${tx((w1 * m1) / 100 + ms)}}{${m1 + ms}} ${res(w, 1, "\\%")}$`]
         );
@@ -3299,7 +3299,7 @@ const genAnorganske = {
       const nO = comp.O;
       const metal = F.startsWith("H") ? "H" : F[0] === "N" ? "Na" : "K";
       return mk(
-        r.pick([`Kolikšno je oksidacijsko število klora v $${sp(F)}$?`, `${name} ${g(name, "bere", "bere")} nalepko z $${sp(F)}$. Kolikšno je oksidacijsko število klora v tej spojini?`]),
+        r.pick([`Kolikšno je oksidacijsko število klora v $${sp(F)}$?`, `${name} ${g(name, "bere", "bere")} nalepko ${/^[HK]/.test(F) ? "s" : "z"} $${sp(F)}$. Kolikšno je oksidacijsko število klora v tej spojini?`]),
         num(x, null, null, [[-1, "Klor ima −1 le v kloridih; v oksokislinah in njihovih solih je pozitiven."], [nO, "Število kisikovih atomov ni oksidacijsko število; vsak O ima −2."], [2 * nO, "Upoštevaj še vodik ali kovino (+1)."]]),
         "Vsota oksidacijskih števil v spojini je 0; O ima −2, H in alkalijske kovine +1.",
         [`\\text{spojina} = ${sp(F)}`], ["x(\\mathrm{Cl})"], ["\\sum \\text{OŠ} = 0", `\\mathrm{O}: -2,\\ \\mathrm{${metal}}: +1`],
@@ -4326,7 +4326,7 @@ const lpTri = (a) => `(${a.R}COO)3C3H5`;
 const LP_BAZA = { Na: { F: "NaOH", el: "Na", rod: "natrijevega" }, K: { F: "KOH", el: "K", rod: "kalijevega" } };
 const LP_X = { Br: { F: "Br2", rod: "broma", el: "Br" }, I: { F: "I2", rod: "joda", el: "I" } };
 const LP_DV = ["nobene dvojne vezi", "eno dvojno vez", "dve dvojni vezi", "tri dvojne vezi"];
-const LP_DV_Z = ["brez dvojnih vezi", "eno dvojno vezjo", "dvema dvojnima vezema", "tremi dvojnimi vezmi"];
+const LP_DV_Z = ["brez dvojnih vezi", "z eno dvojno vezjo", "z dvema dvojnima vezema", "s tremi dvojnimi vezmi"];
 const lpImaDV = (k) => (k ? `ima ${LP_DV[k]}` : "nima dvojnih vezi");
 // Umiljivi in neumiljivi lipidi: [ime, zakaj].
 const LP_UMI = [
@@ -4540,12 +4540,12 @@ const genLipidi = {
         const no = mo / Mo;
         const v = K * no * Mx;
         return mk(
-          `Olje iz čistega ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$) vsebuje ${a.ime.replace(/a$/, "o")} kislino z ${LP_DV_Z[a.k]} v verigi. Koliko gramov ${X.rod} adira $${mo}\\ \\mathrm{g}$ olja? $M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+          `Olje iz čistega ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$) vsebuje ${a.ime.replace(/a$/, "o")} kislino ${LP_DV_Z[a.k]} v verigi. Koliko gramov ${X.rod} adira $${mo}\\ \\mathrm{g}$ olja? $M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
           num(v, "g", 1, [[a.k * no * Mx, "Molekula ima tri verige: dvojnih vezi je trikrat toliko kot v eni verigi."], [v / 2, `Uporabi molsko maso molekule ${spU(X.F)}, ne atoma ${X.el}.`], [no * Mx, "Ena dvojna vez adira eno molekulo halogena; preštej vse dvojne vezi v molekuli."]], { alsoAccept: [roundHalfUp(K * roundHalfUp(no, 5), 5) * Mx] }),
           "Preštej dvojne vezi v celi molekuli (tri verige); vsaka adira eno molekulo halogena.",
           [dat("m(\\text{olje})", mo, "g"), dat("M(\\text{olje})", tx(Mo, 1), "g/mol"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")], [`m(${XT})`],
           ["n = \\dfrac{m}{M}", `n(${XT}) = k \\cdot n(\\text{olje})`],
-          [`Molekula ima tri verige, vsaka z ${LP_DV_Z[a.k]}: $k = 3 \\cdot ${a.k} = ${K}$.`, `$n(\\text{olje}) = \\dfrac{${mo}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 5, "mol")}$`, `$n(${XT}) = ${K} \\cdot ${tx(roundHalfUp(no, 5), 5)}\\ \\mathrm{mol} ${res(K * no, 5, "mol")}$`, `$m(${XT}) = ${tx(roundHalfUp(K * no, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mx, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+          [`Molekula ima tri verige, vsaka ${LP_DV_Z[a.k]}: $k = 3 \\cdot ${a.k} = ${K}$.`, `$n(\\text{olje}) = \\dfrac{${mo}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 5, "mol")}$`, `$n(${XT}) = ${K} \\cdot ${tx(roundHalfUp(no, 5), 5)}\\ \\mathrm{mol} ${res(K * no, 5, "mol")}$`, `$m(${XT}) = ${tx(roundHalfUp(K * no, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mx, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
         );
       }
       const mo = r.pick([1, 2, 2.5, 4, 5, 8]);
