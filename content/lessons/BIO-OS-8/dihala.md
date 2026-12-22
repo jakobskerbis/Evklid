@@ -63,7 +63,7 @@ Pravilo: zrak vedno teče tja, kjer se je prostor povečal.
 
 Kisika je manj, ogljikovega dioksida stokrat več, dušika enako. Vzorec pove, kaj se zgodi v pljučnih mešičkih. Mešiček ima steno iz ene same plasti celic. Obdajajo ga **kapilare**, najtanjše krvne žile. Kisik prehaja iz zraka v kri, ogljikov dioksid iz krvi v zrak. Temu premikanju rečemo **difuzija**: snov se sama premika s kraja, kjer je je več, tja, kjer je je manj.
 
-V simulaciji spodaj »3D: Pljučni mešički« poglej mrežo kapilar okoli mešičkov. Sledi eni rdeči krvnički in opazi, kako se ob mešičku spremeni njena barva, ko sprejme kisik.
+V simulaciji spodaj »3D: Pljučni mešički« poglej mrežo kapilar okoli mešičkov. Po modri žili kri priteče, po rdeči odteče. Modra je le dogovor: kri z malo kisika je v resnici temno rdeča.
 
 Pljuča imajo okoli $300$ milijonov mešičkov. Skupaj imajo površino približno $70\,\mathrm{m^2}$, kar je toliko kot tla učilnice. Velika površina in tanka stena omogočata hitro izmenjavo. V krvi kisik prenašajo **rdeče krvničke** z rdečim barvilom **hemoglobinom**.
 

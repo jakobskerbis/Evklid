@@ -69,7 +69,7 @@ V simulaciji spodaj »3D: Rdeča krvnička (eritrocit)« zavrti krvničko in jo 
 
 Pri človeku kri teče v dveh krogih. V malem krogu gre od srca skozi pljuča, kjer dobi kisik, nazaj v srce. V velikem krogu gre od srca po telesu, kjer kisik odda celicam, in spet nazaj v srce.
 
-V simulaciji spodaj »3D: Srce« vklopi »Prerez« in poglej v notranjost. Srce je votlo, okoli votlin pa je debela stena iz mišice. Ko se skrči, potisne kri v žile.
+V simulaciji spodaj »3D: Srce« vklopi »Prerez« in poglej v notranjost. Srce je votlo, okoli votlin pa je debela stena iz mišice. Ko se mišica skrči, potisne kri v žile.
 
 Vretenčarji in deževnik imajo **zaprt krvni obtok**: kri je ves čas v žilah. Žuželke imajo **odprt krvni obtok**: kri obliva organe. Žuželkam to zadošča, ker kisik do celic prinesejo vzdušnice, ne kri.
 

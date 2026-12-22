@@ -54,18 +54,39 @@ test("organi: vsak model je na koraku razlage, ki ga omenja, ne šele pri rešen
   }
 });
 
-test("organi: stikali »Prerez« in »Rumena pega«, ki ju lekcije naštejejo, v modelih obstajata", () => {
-  const svet = fs.readFileSync(new URL("../../public/3d/modeli/organi/mreznica.js", import.meta.url), "utf8");
+// Napisi, ki jih učenec vidi v modelu: deli organa in stikalo »Prerez« (JSON), pri tkivih nizi v kodi modela.
+function napisi(o) {
+  const json = new URL(`../../public/3d/modeli/organi-3d/${o}.json`, import.meta.url);
+  if (!fs.existsSync(json)) return (ime) => fs.readFileSync(new URL(`../../public/3d/modeli/organi/${o}.js`, import.meta.url), "utf8").includes(`"${ime}"`);
+  const j = JSON.parse(fs.readFileSync(json, "utf8"));
+  return (ime) => (ime === "Prerez" ? !!j.pogledi?.prerez : j.deli.some((d) => d.ime === ime));
+}
+
+test("organi: vsak napis v »…«, ki ga omenita lekcija ali naloga pod modelom, v modelu obstaja", () => {
+  let n = 0;
   for (const [t, organi] of Object.entries(LEKCIJE)) {
-    const md = besedilo(t);
-    for (const o of organi) {
-      const naslov = simsForTopic(t).find((d) => d.id === `3d-organ-${o}`).title;
-      const stavki = md.split("\n").filter((v) => v.includes(`»${naslov}«`)).join(" ");
-      if (stavki.includes("»Prerez«") && fs.existsSync(new URL(`../../public/3d/modeli/organi-3d/${o}.json`, import.meta.url))) {
-        const j = JSON.parse(fs.readFileSync(new URL(`../../public/3d/modeli/organi-3d/${o}.json`, import.meta.url), "utf8"));
-        assert.ok(j.pogledi?.prerez, `${t}: ${o} nima prereza`);
+    const demos = simsForTopic(t);
+    const naslovi = demos.map((d) => d.title);
+    const modeli = organi.map((o) => ({ o, ima: napisi(o), d: demos.find((d) => d.id === `3d-organ-${o}`) }));
+    // odstavek lahko omenja dva modela: napis mora biti v modelu, ki je v besedilu nazadnje omenjen pred njim
+    for (const odst of besedilo(t).split("\n").filter((v) => modeli.some((m) => v.includes(`»${m.d.title}«`)))) {
+      let zdaj = null;
+      for (const [, ime] of odst.matchAll(/»([^«]+)«/g)) {
+        if (naslovi.includes(ime)) zdaj = modeli.find((m) => m.d.title === ime);
+        else if (zdaj) { n++; assert.ok(zdaj.ima(ime), `${t}: »${ime}« ni v modelu ${zdaj.o}`); }
       }
-      for (const [, ime] of stavki.matchAll(/»((?:Zunaj r|R)umen[ea] peg[ea])«/g)) assert.ok(svet.includes(`"${ime}"`), `${t}: »${ime}«`);
+    }
+    for (const { o, ima, d } of modeli) {
+      const p = d.opts.poskusi;
+      for (const [, ime] of String(p?.razmisli || p || "").matchAll(/»([^«]+)«/g)) { n++; assert.ok(ima(ime), `${t}: naloga omenja »${ime}«, ki ga v modelu ${o} ni`); }
     }
   }
+  assert.ok(n >= 30, `le ${n} napisov`);
+});
+
+test("organi: v lekcijah OŠ so razlage delov na ravni OŠ, drugje po profilu", () => {
+  for (const [t, organi] of Object.entries(LEKCIJE))
+    for (const o of organi.filter((x) => fs.existsSync(new URL(`../../public/3d/modeli/organi-3d/${x}.json`, import.meta.url))))
+      assert.equal(simsForTopic(t).find((d) => d.id === `3d-organ-${o}`).opts.raven, t.includes("-OS-") ? 1 : undefined, `${t}: ${o}`);
+  assert.match(fs.readFileSync(new URL("../../public/3d/sim.js", import.meta.url), "utf8"), /raven: opts\.raven/);
 });

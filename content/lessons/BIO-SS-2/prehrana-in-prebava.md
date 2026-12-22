@@ -49,7 +49,7 @@ V simulaciji spodaj »Prebavni sokovi« razvrsti sokove po tem, kaj razgrajujejo
 
 **Absorpcija v tankem črevesu.** Tanko črevo je dolgo okoli $6\,\mathrm{m}$. Stena ima gube, na njih so prstasti izrastki, **resice**, na celicah resic pa še drobni **mikrovili**. Površina je zato ogromna, več deset kvadratnih metrov. Glukoza in aminokisline preidejo v krvne kapilare resic in potujejo najprej v jetra. Gradniki maščob gredo v limfo in šele z njo v kri.
 
-V simulaciji spodaj »3D: Jetra z žolčnikom« vklopi »Prerez« in poišči portalno veno: po njej pride kri s hranili iz črevesa v jetra. V simulaciji »3D: Jetrni režnjič« nato primerjaj smeri. Kri teče od vogalov režnjiča proti veni na sredini, žolč pa v nasprotno smer.
+V simulaciji spodaj »3D: Jetra z žolčnikom« vklopi »Prerez« in poišči portalno veno: po njej pride kri s hranili iz črevesa v jetra. Jetra so zgrajena iz drobnih enot, režnjičev. V simulaciji »3D: Jetrni režnjič« ugotovi, kam teče kri (rdeče kapljice) in kam žolč (zelene).
 
 :::premisli
 Pri celiakiji se resice zaradi glutena sploščijo. Otrok s celiakijo jé enako kot sošolci. Kaj pričakuješ pri njegovi rasti in zakaj?

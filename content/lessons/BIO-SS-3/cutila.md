@@ -77,7 +77,7 @@ Mrežnica ima dve vrsti fotoreceptorjev:
 
 Paličic je okoli $20$-krat več kot čepkov. **Rumena pega** je mesto najostrejšega vida: tam so samo čepki, tesno skupaj. **Slepa pega** je mesto, kjer vidni živec zapusti oko; tam čutnic ni.
 
-V simulaciji spodaj »3D: Oko« vklopi »Prerez« in sledi svetlobi od roženice do mrežnice. Nato v simulaciji »3D: Mrežnica pod povečavo« izberi »Zunaj rumene pege« in »Rumena pega« ter primerjaj, katere fotoreceptorje vidiš.
+V simulaciji spodaj »3D: Oko« vklopi »Prerez« in pojdi po poti svetlobe od roženice do mrežnice. Nato v simulaciji »3D: Mrežnica pod povečavo« izberi »Zunaj rumene pege« in »Rumena pega« ter primerjaj, katere fotoreceptorje vidiš.
 
 Tri vrste čepkov, ki jih je napovedal Young, se najbolj vzdražijo pri modri, zeleni oziroma rdeči svetlobi. Rumena luč vzdraži »rdeče« in »zelene« čepke. Enako jih vzdražita rdeča in zelena točka zaslona skupaj, zato vidiš rumeno.
 

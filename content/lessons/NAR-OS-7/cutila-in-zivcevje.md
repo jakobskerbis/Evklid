@@ -81,7 +81,7 @@ Z refleksom preveri, ali je cela pot (čutnice, živca, hrbtenjača, mišica) ne
 
 V simulaciji spodaj (»Čutila in dražljaji«) razvrsti dražljaje k čutilom. Bodi pozoren na ravnotežje: ne spada k očem, ampak k ušesu.
 
-V simulaciji spodaj »3D: Oko« vklopi »Prerez«. Poišči mrežnico na notranji strani zrkla in vidni živec, ki sporočilo nese v možgane.
+Nato odpri simulacijo spodaj »3D: Oko« in vklopi »Prerez«. Poišči mrežnico na notranji strani očesa in vidni živec, ki sporočilo nese v možgane.
 
 **Živčevje živali.** Trdoživnjak nima možganov, njegove živčne celice tvorijo **živčno mrežo** po vsem telesu, zato se ob dotiku skrči celo telo. Deževnik in žuželke imajo preproste možgane in **trebušnjačo**, verigo živčnih vozlov ob trebuhu. Vretenčarji imajo možgane v lobanji in hrbtenjačo v hrbtenici, tako da ju okostje varuje.
 
