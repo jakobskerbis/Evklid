@@ -12,7 +12,7 @@ from mreza import CILJ, polja_mrez, vzorci, SPOJ, SL
 from sestavi import uv, deli, RAVNE, GOST
 from zapis import zapisi
 
-NAST = {"racunalnik": dict(kv=(88, 86, 82), zarki=96), "telefon": dict(kv=(80, 74, 70), zarki=64)}
+NAST = {"racunalnik": dict(kv=(88, 86, 82), zarki=96), "telefon": dict(kv=(80, 74, 66), zarki=64)}
 GA = Mreza((-50, -88, -22), (46, 80, 26), 0.5)
 TRAK = [("arterija", (.33, .035, .035), .35), ("vena", (.13, .10, .22), .35), ("meh", (.86, .74, .62), .4), ("skorja", (.50, .22, .17), .5)]
 rng = np.random.default_rng(3)
@@ -134,7 +134,7 @@ def rezna_barva(P, f, zp, ml):
     for vr, b in (("v", (.385, .190, .235)), ("a", (.620, .125, .095))): d = crte(P, ml[vr]); w = st(1.25, .7, d); C = mesaj(C, b, .74 * w); h += .035 * np.sqrt(np.clip(1 - d * d, 0, 1))
     # piramide: progasta sredica, zunanji pas temnejši, notranji svetlejši, papila bleda
     p1 = proge(P, D, .30, 5.5, 13); p2 = proge(P + 9, D, .72, 7.0, 13); p3 = proge(P + 21, D, .16, 3.0, 9); gb = -(S + SKORJA) + (s8 - .5) * 1.4; zun = st(6.6, 3.2, gb + 1.1 * p2) * st(3.5, 8.0, tm); M = np.tile(np.array([.645, .305, .270]), (n, 1)); M = mesaj(M, (.440, .125, .125), .92 * zun); M = mesaj(M, (.780, .505, .440), .85 * st(DNO + 3.6, DNO - 1.5, tm + .8 * p2))
-    pr = .62 * p1 + .55 * p2; mo = .45 + .55 * st(1.0, 6.0, tm); M = mesaj(M, (.800, .440, .375), .52 * np.clip(pr, 0, 1) * mo * (.55 + .45 * (1 - zun) + .35 * zun)); M = mesaj(M, (.300, .055, .070), .58 * np.clip(-pr, 0, 1) * mo * (.45 + .55 * zun)); M *= (1 + .07 * p3 + .12 * (s8 - .5) + .05 * (s05 - .5))[:, None]; hm = (.050 * p1 + .045 * p2 + .02 * p3) * mo
+    pr = .62 * p1 + .55 * p2; mo = .45 + .55 * st(1.0, 6.0, tm); M = mesaj(M, (.800, .440, .375), .66 * np.clip(pr, 0, 1) * mo * (.55 + .45 * (1 - zun) + .35 * zun)); M = mesaj(M, (.300, .055, .070), .58 * np.clip(-pr, 0, 1) * mo * (.62 + .38 * zun)); M *= (1 + .07 * p3 + .12 * (s8 - .5) + .05 * (s05 - .5))[:, None]; hm = (.050 * p1 + .045 * p2 + .02 * p3) * mo
     rob = fm + (.55 * p2 + .40 * p1) * st(4, 8, tm) * st(3.4, .5, np.abs(gb)); wp = st(.22, -.22, rob); C = C * (1 - wp)[:, None] + M * wp[:, None]; h = h * (1 - wp) + hm * wp; C = mesaj(C, (.42, .10, .09), .30 * st(1.1, .0, np.abs(fm - .25)) * st(3, 7, tm) * (1 - wp))
     pore = celice(P * [1, 1, 0] + 4.2, .55); C = mesaj(C, (.55, .27, .24), .55 * st(.22, .1, pore[:, 0]) * st(-.4, -1.1, tm) * wp)
     # ovojnica: svetla vezivna črta, pod njo tanka temna senca
@@ -229,7 +229,7 @@ def main(m, naprava, izhod):
                 i = int(ime.split("-")[1]); D = e(p - (PC[i] - PU[i] * 6)); tt = (p - PC[i]) @ PU[i]; p1, p2 = proge(p, D, .32, 5, 11), proge(p + 9, D, .8, 6, 11); c = np.tile(np.array([.60, .26, .235]), (len(p), 1)); c = mesaj(c, (.44, .125, .125), st(6, 12, tt)); c = mesaj(c, (.80, .52, .45), .9 * st(DNO + 3, DNO - 1.5, tt)); q = .6 * p1 + .55 * p2; mo = st(.5, 5, tt); c = mesaj(c, (.80, .44, .38), .5 * np.clip(q, 0, 1) * mo); c = mesaj(c, (.28, .05, .07), .5 * np.clip(-q, 0, 1) * mo); r = c * (1 + .1 * (s8 - .5))[:, None], .05 * q * mo, .40 - .06 * (tt < DNO)
         elif k in ("arterija", "vena"):
             vr = k[0]; O, L = GS.vz(f[vr + "O"], p), GS.vz(f[vr + "L"], p); D, rr, _ = os_(p, zp["zil"][vr]); konec = np.full(len(p), 9.0)
-            for veja, i, od in [("deblo", 0, 2.2)] + ([("gonadna", -1, 1.4)] if vr == "v" else []): q = zp["zil"][vr][zp["imena"][vr].index(veja)][0]; tt = e(q[4] - q[0]) if i == 0 else e(q[-5] - q[-1]); s = (p - q[i]) @ tt - od; konec = np.where((np.linalg.norm(p - q[i], axis=1) < 9) & (np.abs((n @ tt)) > .8), np.minimum(konec, np.abs(s)), konec)
+            for veja, i, od in mreza.KONCI[vr]: q = zp["zil"][vr][zp["imena"][vr].index(veja)][0]; q0, tt = mreza.rez_konca(q, i, od); s = (p - q0) @ tt; konec = np.where((np.linalg.norm(p - q[i], axis=1) < 9) & (np.abs((n @ tt)) > .8), np.minimum(konec, np.abs(s)), konec)
             r = barva_zile(p, n, O, L, D, rr, vr, konec)
         elif k in ("meh", "secevod"):
             O, L = GM.vz(f["Om"], p), GM.vz(f["Lm"], p); s8, s2 = sum3(p, 6, 3), sum3(p, 1.5, 3); not_ = np.abs(L) < np.abs(O); from anatomija import VOTLO; osi = [krivulja(a_, b_, .6) for a_, b_ in VOTLO]; D, rr, _ = os_(p, [(a_, b_, 0) for a_, b_ in osi]); pr = proge(p, D, .35, 4, 9); pr2 = proge(p + 4, D, .8, 6, 9); c = np.array([.835, .665, .540]) * (1 + .14 * (s8 - .5) + .06 * pr)[:, None]; vv = crte(p, [(q_ - GM.grad(f["Om"], q_, .7) * GM.vz(f["Om"], q_)[:, None], r_) for q_, r_ in spletje(osi)], 1.0); c = mesaj(c, (.74, .36, .29), .30 * st(3.4, .8, vv)); c = mesaj(c, (.62, .16, .13), .62 * st(1.35, .6, vv)); c = mesaj(c, (.93, .83, .73), .30 * np.clip(pr2, 0, 1))

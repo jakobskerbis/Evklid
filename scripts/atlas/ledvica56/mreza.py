@@ -8,11 +8,11 @@ from orodja import *
 from anatomija import GB, GS, GM, GN, PC, PU, DNO, SKORJA, piramide
 
 CILJ = {"racunalnik": dict(telo=32000, skorja=6000, piramida=1200, papila=600, arterija=16000, vena=16000, meh=14000, secevod=5000, mascoba=10000, mascobaR=21000, nad=13000, tex=2048, rob=0.0),
-        "telefon": dict(telo=8400, skorja=1200, piramida=280, papila=180, arterija=4300, vena=4300, meh=4000, secevod=1200, mascoba=2200, mascobaR=4600, nad=3000, tex=1024, rob=0.0)}
+        "telefon": dict(telo=7100, skorja=1200, piramida=240, papila=170, arterija=4000, vena=4000, meh=3700, secevod=1200, mascoba=1900, mascobaR=4000, nad=2700, tex=1024, rob=0.0)}
 GP = Mreza((-22, -52, -15), (34, 52, 19), 0.35)
 KONEC = -57.0  # spodnji rez sečevoda
 SPOJ = (np.array([-19.0, -22.5, 0.2]), e([-0.25, -0.97, 0.0]))  # prehod meha v sečevod
-SL = {"ovojnica": -.05, "skorja": -.036, "piramide": -.024, "papile": -.012, "mascoba": -.05, "nadledvicna": -.03}  # višina rezne ploskve dela pod Z0 (plasti)
+SL = {"ovojnica": -.024, "skorja": -.018, "piramide": -.012, "papile": -.006, "mascoba": -.05, "nadledvicna": -.03}  # višina rezne ploskve dela pod Z0 (plasti)
 
 
 def man(V, F):
@@ -59,6 +59,14 @@ def normale(V, F):
     return e(O)
 
 
+KONCI = {"a": [("deblo", 0, 3.4)], "v": [("deblo", 0, 4.6), ("gonadna", -1, 1.6)]}  # prosti konci žil: (veja, konec, odmik reza)
+
+
+def rez_konca(p, i, od):
+    """Ravnina prostega konca: rahlo nagnjena h gledalcu, da se vidita stena in svetlina. Vrne točko in smer v žilo."""
+    t = e(p[4] - p[0]) if i == 0 else e(p[-5] - p[-1]); return p[i] + t * od, e(t - np.array([0, 0, 0.62]))
+
+
 def polja_mrez(m):
     o = np.load(f"{m}/osnova.npz"); z = np.load(f"{m}/zile.npz"); o = {k: o[k] for k in o.files}; o.update({k: z[k] for k in z.files}); return o
 
@@ -83,12 +91,12 @@ def main(m, naprava):
         T[f"piramida-{k}"] = (mreza(GP, smax(X[k], DNO - 0.5 - Y[k], 0.4), c["piramida"], f"piramida {k}"), GP, X[k]); T[f"papila-{k}"] = (mreza(GP, smax(X[k], Y[k] - DNO, 0.4), c["papila"], f"papila {k}", 100), GP, X[k])
     del X, Y
     # ---- žile: stena z odprto svetlino, ravno odrezani prosti konci
-    for vr, ime, konci in (("a", "arterija", [("deblo", 0, 2.2)]), ("v", "vena", [("deblo", 0, 2.2), ("gonadna", -1, -1.4)])):
+    for vr, ime, konci in (("a", "arterija", KONCI["a"]), ("v", "vena", KONCI["v"])):
         O, L = f[vr + "O"], f[vr + "L"]; w = np.maximum(O, -L).astype(np.float32); M = mreza(GS, O, int(c[ime] * 0.56), ime) - mreza(GS, L, int(c[ime] * 0.44), ime + " (svetlina)")
         for veja, i, od in konci:
-            p = ax(vr, veja); t = e(p[4] - p[0]) if i == 0 else e(p[-5] - p[-1]); q = p[i] + t * abs(od); kocka = mf.Manifold.cube((14, 14, 14), True); u = e(np.cross(t, [0.1, 0.2, 1])); v = np.cross(t, u); R = np.c_[u, v, t, q - t * 7]; M = M - kocka.transform(R.astype(float))
+            q, t = rez_konca(ax(vr, veja), i, od); kocka = mf.Manifold.cube((24, 24, 14), True); u = e(np.cross(t, [0.1, 0.2, 1])); v = np.cross(t, u); R = np.c_[u, v, t, q - t * 7]; M = M - kocka.transform(R.astype(float))
         M = max(M.decompose(), key=lambda k: k.num_tri()); T[ime] = (M, GS, w); T[ime + "-zunaj"] = (mreza(GS, O + 0.10, c[ime] // 2, ime + " (izrez)", eno=True), GS, O)
-        p = ax(vr, "deblo"); s = e(p[4] - p[0]); x, y, zz = GS.xyz(); d = (x - p[0][0]) * s[0] + (y - p[0][1]) * s[1] + (zz - p[0][2]) * s[2]; bl = np.maximum(np.maximum(L - 0.12, np.abs(d - 8.0) - 0.35), np.maximum(x + 30, -12 - y)); T[ime + "-cep"] = (mreza(GS, bl.astype(np.float32), 400, ime + " (čep)", 20), GS, bl)
+        p = ax(vr, "deblo"); s = e(p[4] - p[0]); x, y, zz = GS.xyz(); d = (x - p[0][0]) * s[0] + (y - p[0][1]) * s[1] + (zz - p[0][2]) * s[2]; bl = np.maximum(np.maximum(L - 0.12, np.abs(d - 14.0) - 0.35), np.maximum(x + 26, -9 - y)); T[ime + "-cep"] = (mreza(GS, bl.astype(np.float32), 400, ime + " (čep)", 20), GS, bl)
     # ---- votli sistem in sečevod
     w = np.maximum(f["Om"], -f["Lm"]).astype(np.float32); nt = c["meh"] + c["secevod"]; M = mreza(GM, f["Om"], nt * 0.55, "votli sistem") - mreza(GM, f["Lm"], nt * 0.45, "votli sistem (svetlina)"); M = max(M.decompose(), key=lambda k: k.num_tri()); M = obrezi(M, (0, KONEC, 0), (0.05, -1, 0.06)); n = SPOJ[1]; u = np.array([-n[1], n[0], 0.0]); u = np.array([n[1], -n[0], 0]) if u[0] < 0 else u; skatla = mf.Manifold.cube((24.0, 50.0, 24.0), True).transform(np.c_[u, n, np.cross(u, n), SPOJ[0] + n * 25].astype(float)); sec, meh = M.split(skatla); T["meh"] = (meh, GM, w); T["secevod"] = (sec, GM, w)
     pol = mreza(GM, f["Lm"] - 0.16, c["meh"] // 2, "svetlina"); pol = obrezi(pol, *SPOJ); T["meh-polno"] = (pol, GM, f["Lm"]); pap = np.minimum(f["Om"], 9)

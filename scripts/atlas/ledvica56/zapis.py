@@ -1,5 +1,7 @@
 """Ledvica 56: zapis GLB (KHR_mesh_quantization, EXT_texture_webp) s skupno kvantizacijo vseh vozlišč; po kvantizaciji odstrani izrojene trikotnike."""
 import json, struct, numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from orodja import e
 
 
@@ -23,6 +25,12 @@ def ocisti(Q, F):
     return F
 
 
+def brez_drobcev(Q, F, r, najm=0.05):
+    """Odstrani zaprte kose pod `najm` mm³: drobci, ki jih pustijo zaokrožitve ob ravnini reza."""
+    u, i = np.unique(Q, axis=0, return_inverse=True); T = i.ravel()[F]; E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); f = np.tile(np.arange(len(T)), 3); _, j = np.unique(E[:, 0] * len(u) + E[:, 1], return_inverse=True); o = np.argsort(j, kind="stable"); m = j[o][1:] == j[o][:-1]
+    _, l = connected_components(coo_matrix((np.ones(m.sum()), (f[o][1:][m], f[o][:-1][m])), (len(T),) * 2), directed=False); p = Q[F] * (r / 32767); v = np.bincount(l, np.einsum("ij,ij->i", p[:, 0], np.cross(p[:, 1], p[:, 2])) / 6); return F[np.abs(v[l]) > najm]
+
+
 def zapisi(D, webp, pot):
     vsi = np.vstack([d[3] for d in D]); sr = (vsi.max(0) + vsi.min(0)) / 2; r = float(np.abs(vsi - sr).max()) * 1.0001; buf = bytearray(); bv, acc, mes, noz = [], [], [], []; tri = 0
     def daj(b, cilj=None, korak=None):
@@ -30,7 +38,7 @@ def zapisi(D, webp, pot):
         x = dict(buffer=0, byteOffset=len(buf), byteLength=len(b)); x.update({"target": cilj} if cilj else {}); x.update({"byteStride": korak} if korak else {}); buf.extend(b); bv.append(x); return len(bv) - 1
     sl = [daj(w) for w in webp]; stevec = {}
     for ime, tk, de, V, N, uv, ao, F in D:
-        Q = np.round((V - sr) / r * 32767).astype(np.int64); F = ocisti(Q, F); vrst = F.ravel(); _, i0 = np.unique(vrst, return_index=True); vrst = vrst[np.sort(i0)]; prvi = np.full(len(V), -1); prvi[vrst] = np.arange(len(vrst)); F = prvi[F]; Q, N, uv, ao = Q[vrst], N[vrst], uv[vrst], ao[vrst]; k = len(Q); assert k < 65536, (ime, k); tri += len(F); stevec[ime] = len(F)
+        Q = np.round((V - sr) / r * 32767).astype(np.int64); F = brez_drobcev(Q, ocisti(Q, F), r); vrst = F.ravel(); _, i0 = np.unique(vrst, return_index=True); vrst = vrst[np.sort(i0)]; prvi = np.full(len(V), -1); prvi[vrst] = np.arange(len(vrst)); F = prvi[F]; Q, N, uv, ao = Q[vrst], N[vrst], uv[vrst], ao[vrst]; k = len(Q); assert k < 65536, (ime, k); tri += len(F); stevec[ime] = len(F)
         A = np.zeros(k, dtype=[("p", "<i2", 3), ("_", "<i2"), ("n", "i1", 3), ("_2", "i1"), ("uv", "<u2", 2), ("c", "u1", 4)]); A["p"] = Q; A["n"] = np.round(e(N) * 127); A["uv"] = np.round(np.clip(uv, 0, 1) * 65535); A["c"][:, 0] = np.round(ao * 255); A["c"][:, 1] = 255; A["c"][:, 3] = 255; b = daj(A.tobytes(), 34962, 20); i = daj(F.astype("<u2").tobytes(), 34963); z = len(acc)
         acc.extend([dict(bufferView=b, byteOffset=0, componentType=5122, normalized=True, count=k, type="VEC3", min=[int(x) for x in Q.min(0)], max=[int(x) for x in Q.max(0)]), dict(bufferView=b, byteOffset=8, componentType=5120, normalized=True, count=k, type="VEC3"), dict(bufferView=b, byteOffset=12, componentType=5123, normalized=True, count=k, type="VEC2"), dict(bufferView=b, byteOffset=16, componentType=5121, normalized=True, count=k, type="VEC4"), dict(bufferView=i, componentType=5123, count=int(F.size), type="SCALAR")])
         ex = {"name": ime, "tkivo": tk, "del": de}

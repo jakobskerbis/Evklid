@@ -681,7 +681,8 @@
    "barva": "#f2d060",
    "opisOs": "Votlina, ki zbira seč iz čašic in ga pošlje v sečevod.",
    "opis": "Male čašice objemajo papile; seč iz malih čašic teče prek velikih čašic v lijakast meh, ta pa ob izstopu iz hilusa preide v sečevod.",
-   "opisStudij": "7–13 malih čašic objema papile (rob čašice ob papili je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne."
+   "opisStudij": "7–13 malih čašic objema papile (rob čašice ob papili je forniks); infundibula jih vodijo v 2–3 velike čašice, te v pelvis renalis. Meh leži v sinus renalis in v hilusu preide v sečevod na pieloureteričnem prehodu, prvi ozki točki za ledvične kamne.",
+   "ovoj": false
   },
   {
    "id": "secevod",
@@ -874,8 +875,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 233524,
-  "telefon": 75246
+  "racunalnik": 233304,
+  "telefon": 72584
  },
  "luci": [
   {

@@ -192,11 +192,11 @@ def podlaga(m):
     pol = {}
     for ime, G in (("s", GS), ("m", GM)):
         L = votlo(G, None); w = np.where(G.osi()[1] < -19, 1, 0)[None, :, None] * np.clip((-19 - G.osi()[1]) / 6, 0, 1)[None, :, None] * 0.4 + 0.55; O = L - w.astype(np.float32); pap, t = dvojno(G, lambda P: najblizja(*piramide(P, np.full(len(P), -99.0))[:2])); pap = np.maximum(pap, t - 13.0)  # stožec piramide velja le v ledvici (ne reže sečevoda)
-        if ime == "s": konec = np.where(pap < 2.2, np.minimum(t - DNO - 1.2, 2.4 - pap), -9).astype(np.float32)  # za robom čašice je tkivo stebra, ne sinus
-        pol["L" + ime] = smax(L, -pap, 0.25).astype(np.float32); pol["O" + ime] = np.maximum(O, np.maximum(-pap + 0.05, np.where(pap < 1.6, t - DNO - 1.3, -9))).astype(np.float32); pol["T" + ime] = O.astype(np.float32)
+        if ime == "s": konec = np.where(pap < 3.0, np.minimum(t - DNO - 0.8, 3.2 - pap), -9).astype(np.float32)  # za robom čašice je tkivo stebra, ne sinus
+        pol["L" + ime] = smax(L, -pap, 0.25).astype(np.float32); pol["O" + ime] = smax(O, np.maximum(-pap + 0.05, np.minimum(t - DNO - 1.3, 1.9 - pap)), 0.5).astype(np.float32); pol["T" + ime] = O.astype(np.float32)
     # sinus: napihnjen obris okrog votlega sistema, odprt v hilus
     C = obris(SINUS); x, y, z = GS.osi(); X, Y = np.meshgrid(x, y, indexing="ij"); d2 = razdalja2(C, np.stack([X, Y], -1).reshape(-1, 2)).reshape(X.shape); D = 7.5; q = np.maximum(0, 1 + gf(d2, 2.0) / D)[:, :, None]; zz = (z - 0.9)[None, None, :]; H = 9.6; f = np.power(q**2.4 + (np.abs(zz) / H) ** 2.4, 1 / 2.4) - 1; g = np.sqrt(sum(a * a for a in np.gradient(f.astype(np.float32), GS.k))) + 1e-3; sin = (f / g).astype(np.float32)
-    sin = smin(sin, pol["Ts"] - 0.05, 1.0); fp = dvojno(GS, lambda P: najblizja(*PYR(P)[:2]))[0]; sin = smax(sin, -fp + 0.0, 0.6).astype(np.float32); sin = np.minimum(np.maximum(sin, konec), pol["Os"]).astype(np.float32)
+    sin = smin(sin, pol["Ts"] - 0.05, 1.0); fp = dvojno(GS, lambda P: najblizja(*PYR(P)[:2]))[0]; sin = smax(sin, -fp + 0.0, 0.6).astype(np.float32); sin = np.minimum(gf(np.maximum(sin, konec), 1.6), pol["Os"]).astype(np.float32)
     N_, nad = nadledvicnica(S); np.savez(f"{m}/osnova.npz", S=S, sin=sin, N=N_, nadL=nad["L"], nads=nad["s"], **pol)
 
 

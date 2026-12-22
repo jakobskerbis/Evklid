@@ -1802,7 +1802,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
         povecava: x.d.povecava, // id modela za »Poglej pod povečavo« (npr. mrežnica → organ-mreznica)
         opisOs: x.d.opisOs, // razlaga po ravni (raven.js): OŠ preprosto, študij podrobneje
         opisStudij: x.d.opisStudij,
-        skupina: x.d.skupina,
+        skupina: x.d.skupina, ovoj: x.d.ovoj, // ovoji.js: false = del se ob izbiri drugega dela nikoli ne skrije (ledvični meh okoli papil)
       }));
   };
   uporabi();
