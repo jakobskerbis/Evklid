@@ -197,7 +197,8 @@ example := do_ravne_lege 8 (8 / 4) (by norm_num) (cos_nic 8 (by norm_num))
 /-- Val oblike g(x − ct) potuje po vrvi. Drugi Newtonov zakon za kratek kos vrvi (sila F, dolžinska gostota μ, majhni odmiki)
 da valovno enačbo μ·y_tt = F·y_xx; val ni povsod raven (g'' ni povsod nič). Dolžinska gostota je μ = m/l.
 obrazec: »c = \sqrt{\dfrac{F}{\mu}}«
-obrazec: »c = \sqrt{\dfrac{F\,l}{m}}« -/
+obrazec: »c = \sqrt{\dfrac{F\,l}{m}}«
+pogoj: »majhni odmiki vrvi« -/
 theorem hitrost_na_vrvi (F μ m l c u : ℝ) (g g₁ g₂ : ℝ → ℝ) (yx yxx yt ytt : ℝ → ℝ → ℝ) (hμ : 0 < μ)
     (hm : μ = m / l) (hc : 0 ≤ c) (hg : ∀ s, HasDerivAt g (g₁ s) s) (hg₁ : ∀ s, HasDerivAt g₁ (g₂ s) s) (hu : g₂ u ≠ 0)
     (h₁ : ∀ x t, HasDerivAt (fun x => g (x - c * t)) (yx x t) x) (h₂ : ∀ x t, HasDerivAt (fun x => yx x t) (yxx x t) x)
@@ -552,19 +553,19 @@ private theorem prizma_min (n α β a b φ i : ℝ) (hn : 1 ≤ n) (hs : a + b =
   exact absurd (Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith) hi (not_le.mp hc)) (not_lt.mpr fin)
 
 /-- Prizma s kotom φ iz snovi z lomnim količnikom n ≥ 1. Žarek jo prečka z notranjima kotoma a in b (a + b = φ, vsota kotov v
-trikotniku), vpadni in izstopni kot sta α in β; na obeh mejah z zrakom velja lomni zakon. Odklon je (α − a) + (β − b). Najmanjši
-med vsemi odkloni je pri simetričnem prehodu, kjer sta vpadni in izstopni kot enaka i.
+trikotniku), vpadni in izstopni kot sta α in β; na obeh mejah z zrakom velja lomni zakon. Odklon je (α − a) + (β − b). Med prehodi
+z a, b ≥ 0 je odklon najmanjši pri simetričnem, kjer sta notranja kota enaka c, vpadni in izstopni kot pa enaka i.
 obrazec: »\sin\alpha = n \sin\dfrac{\varphi}{2}«
 obrazec: »\sin i = n \sin\dfrac{A}{2}«
 obrazec: »\delta_{min} = 2\alpha - \varphi«
 obrazec: »\delta_{min} = 2i - A« -/
-theorem prizma (n φ i δ : ℝ) (hn : 1 ≤ n) (hφ : 0 ≤ φ) (hφ' : φ < Real.pi) (hi₀ : 0 ≤ i) (hi : i ≤ Real.pi / 2)
-    (hl : 1 * Real.sin i = n * Real.sin (φ / 2))
+theorem prizma (n φ i c δ : ℝ) (hn : 1 ≤ n) (hφ : 0 ≤ φ) (hφ' : φ < Real.pi) (hi₀ : 0 ≤ i) (hi : i ≤ Real.pi / 2)
+    (hc : c + c = φ) (hl : 1 * Real.sin i = n * Real.sin c)
     (h : IsLeast {d : ℝ | ∃ α β a b, a + b = φ ∧ (0 ≤ a ∧ a < Real.pi / 2) ∧ (0 ≤ b ∧ b < Real.pi / 2) ∧
       (0 ≤ α ∧ α ≤ Real.pi / 2) ∧ (0 ≤ β ∧ β ≤ Real.pi / 2) ∧ 1 * Real.sin α = n * Real.sin a ∧
       1 * Real.sin β = n * Real.sin b ∧ d = (α - a) + (β - b)} δ) :
     Real.sin i = n * Real.sin (φ / 2) ∧ δ = 2 * i - φ := by
-  rw [one_mul] at hl
+  rw [one_mul, show c = φ / 2 by linarith] at hl
   refine ⟨hl, h.unique ⟨⟨i, i, φ / 2, φ / 2, by ring, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨hi₀, hi⟩,
     ⟨hi₀, hi⟩, by rw [one_mul, hl], by rw [one_mul, hl], by ring⟩, ?_⟩⟩
   rintro d ⟨α, β, a, b, hs, ha, hb, hα, hβ, h₁, h₂, rfl⟩
@@ -574,8 +575,8 @@ theorem prizma (n φ i δ : ℝ) (hn : 1 ≤ n) (hφ : 0 ≤ φ) (hφ' : φ < Re
 private theorem prizma_primer : Real.sin (Real.pi / 2) = 2 * Real.sin (Real.pi / 3 / 2) := by
   rw [show Real.pi / 3 / 2 = Real.pi / 6 by ring, Real.sin_pi_div_two, Real.sin_pi_div_six]; norm_num
 
-example := prizma 2 (Real.pi / 3) (Real.pi / 2) (2 * (Real.pi / 2) - Real.pi / 3) (by norm_num) (by positivity)
-  (by linarith [Real.pi_pos]) (by positivity) le_rfl (by rw [one_mul]; exact prizma_primer)
+example := prizma 2 (Real.pi / 3) (Real.pi / 2) (Real.pi / 3 / 2) (2 * (Real.pi / 2) - Real.pi / 3) (by norm_num) (by positivity)
+  (by linarith [Real.pi_pos]) (by positivity) le_rfl (by ring) (by rw [one_mul]; exact prizma_primer)
   ⟨⟨Real.pi / 2, Real.pi / 2, Real.pi / 3 / 2, Real.pi / 3 / 2, by ring, ⟨by positivity, by linarith [Real.pi_pos]⟩,
     ⟨by positivity, by linarith [Real.pi_pos]⟩, ⟨by positivity, le_rfl⟩, ⟨by positivity, le_rfl⟩,
     by rw [one_mul]; exact prizma_primer, by rw [one_mul]; exact prizma_primer, by ring⟩, by

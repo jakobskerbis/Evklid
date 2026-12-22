@@ -207,17 +207,19 @@ theorem znacilna_hitrost (p V N k T m₀ v W : ℝ) (hN : 0 < N) (hm₀ : 0 < m�
 example := znacilna_hitrost 24 1 2 3 4 4 3 18 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num)
 
-/-- Povprečna kinetična energija premikanja molekule je W = m₀v²/2, m₀v²/2 = 3kT/2 (`znacilna_hitrost`).
+/-- Povprečna kinetična energija premikanja molekule je W = m₀v²/2; kinetična teorija da pV = N·m₀·v²/3, plinska
+enačba je pV = NkT.
 obrazec: »\overline{W}_k = \frac{3}{2} k T«
 obrazec: »T = \frac{2 \overline{W}_k}{3 k}«
 pogoj: »kinetična energija premikanja (brez vrtenja molekule)« -/
-theorem povprecna_kineticna_energija (k T m₀ v W : ℝ) (hk : 0 < k) (h : 1 / 2 * m₀ * v ^ 2 = 3 / 2 * k * T)
-    (hW : W = 1 / 2 * m₀ * v ^ 2) : W = 3 / 2 * k * T ∧ T = 2 * W / (3 * k) := by
-  refine ⟨by rw [hW, h], ?_⟩
-  rw [hW, h]
-  field_simp
+theorem povprecna_kineticna_energija (p V N k T m₀ v W : ℝ) (hN : 0 < N) (hk : 0 < k)
+    (h₁ : p * V = N * m₀ * v ^ 2 / 3) (h₂ : p * V = N * k * T) (hW : W = 1 / 2 * m₀ * v ^ 2) :
+    W = 3 / 2 * k * T ∧ T = 2 * W / (3 * k) := by
+  have h : W = 3 / 2 * k * T := by rw [hW]; exact mul_left_cancel₀ hN.ne' (by linarith)
+  exact ⟨h, by rw [h]; field_simp⟩
 
-example := povprecna_kineticna_energija 3 4 4 3 18 (by norm_num) (by norm_num) (by norm_num)
+example := povprecna_kineticna_energija 24 1 2 3 4 4 3 18 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num)
 
 /-- Notranja energija enoatomnega plina je kinetična energija premikanja vseh N atomov, na atom 3kT/2
 (`povprecna_kineticna_energija`).
@@ -536,7 +538,8 @@ example := sevanje_crnega_telesa 2 3 2 1 32 2 96 6 90 (by norm_num) (by norm_num
 spektra pri temperaturi T je pri valovni dolžini l (Wienov zakon). Za dve telesi sledi razmerje temperatur.
 obrazec: »\lambda_{\max}\,T = k_{\text{W}}«
 obrazec: »T = \dfrac{k_{\text{W}}}{\lambda_{\max}}«
-obrazec: »\dfrac{T_1}{T_2} = \dfrac{\lambda_2}{\lambda_1}« -/
+obrazec: »\dfrac{T_1}{T_2} = \dfrac{\lambda_2}{\lambda_1}«
+pogoj: »zvezda seva kot črno telo« -/
 theorem wienov_zakon (h : ℝ → ℝ) (B : ℝ → ℝ → ℝ) (kW T₁ T₂ l₁ l₂ : ℝ) (hk : 0 < kW) (hT₁ : 0 < T₁) (hT₂ : 0 < T₂)
     (hl₁ : 0 < l₁) (hl₂ : 0 < l₂) (hB : ∀ l T, B l T = T ^ 5 * h (l * T)) (hv : ∀ x, 0 < x → x ≠ kW → h x < h kW)
     (h₁ : ∀ l, 0 < l → B l T₁ ≤ B l₁ T₁) (h₂ : ∀ l, 0 < l → B l T₂ ≤ B l₂ T₂) :
@@ -562,7 +565,8 @@ example := wienov_zakon (fun x => -(x - 6) ^ 2) (fun l T => T ^ 5 * -(l * T - 6)
 /-- Zvezda je krogla s površino 4πR² in seva kot črno telo (`sevanje_crnega_telesa`).
 obrazec: »\dfrac{L}{L_{\odot}} = \left(\dfrac{R}{R_{\odot}}\right)^2 \left(\dfrac{T}{T_{\odot}}\right)^4«
 obrazec: »\dfrac{R}{R_{\odot}} = \sqrt{\dfrac{L}{L_{\odot}}} \left(\dfrac{T_{\odot}}{T}\right)^2«
-obrazec: »\dfrac{L_1}{L_2} = \left(\dfrac{T_1}{T_2}\right)^4« -/
+obrazec: »\dfrac{L_1}{L_2} = \left(\dfrac{T_1}{T_2}\right)^4«
+pogoj: »zvezda seva kot črno telo« -/
 theorem izsev_zvezde (σ R₁ R₂ T₁ T₂ L₁ L₂ : ℝ) (hσ : 0 < σ) (hR₁ : 0 < R₁) (hR₂ : 0 < R₂) (hT₁ : 0 < T₁)
     (hT₂ : 0 < T₂) (h₁ : L₁ = σ * (4 * Real.pi * R₁ ^ 2) * T₁ ^ 4)
     (h₂ : L₂ = σ * (4 * Real.pi * R₂ ^ 2) * T₂ ^ 4) :

@@ -90,15 +90,22 @@ example := polje_naboja 8 (-2) 1 1 (-4 / Real.pi) (2 / Real.pi) 0 0 (by norm_num
 
 /-- V homogenem polju E deluje na naboj e stalna sila eE; na poti d vzdolž polja opravi delo eEd. Napetost je delo
 na naboj.
-obrazec: »E = \dfrac{U}{d}«
 obrazec: »U = E d« -/
-theorem delo_v_polju (e E d U A F : ℝ) (he : 0 < e) (hd : 0 < d) (hF : F = e * E) (hA : A = F * d)
-    (hU : U = A / e) : E = U / d ∧ U = E * d  := by
+theorem delo_v_polju (e E d U A F : ℝ) (he : 0 < e) (hF : F = e * E) (hA : A = F * d) (hU : U = A / e) :
+    U = E * d := by
   subst hF hA hU
-  constructor <;> field_simp
+  field_simp
 
 example := delo_v_polju 2 330 0.1 33 66 660 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num)
+
+/-- Polje med ploščama je homogeno, zato je U = E·d (`delo_v_polju`).
+obrazec: »E = \dfrac{U}{d}«
+pogoj: »brez robnih pojavov (plošči sta blizu)« -/
+theorem polje_med_ploscama (E d U : ℝ) (hd : 0 < d) (h : U = E * d) : E = U / d := by
+  rw [h]
+  field_simp
+
+example := polje_med_ploscama 330 0.1 33 (by norm_num) (by norm_num)
 
 /-- Naboj e (poljubnega predznaka) se v homogenem polju E premakne za vektor s; sila je F = eE, delo F·s. Napetost med krajiščema
 je delo na enoto naboja, E·s. Po ekvipotencialni ploskvi (U = 0) je sila pravokotna na premik.
@@ -116,7 +123,8 @@ example := delo_pri_premiku (-2) (-12) 6 (EuclideanSpace.single 0 3) (EuclideanS
   (by rw [EuclideanSpace.inner_single_left]; simp; norm_num)
 
 /-- Kapljica lebdi med ploščama: električna sila eE uravnovesi težo, E = U/d.
-obrazec: »e\dfrac{U}{d} = m g« -/
+obrazec: »e\dfrac{U}{d} = m g«
+pogoj: »brez robnih pojavov (plošči sta blizu)« -/
 theorem lebdeca_kapljica (e E U d m g : ℝ) (hE : E = U / d) (h : e * E - m * g = 0) : e * (U / d) = m * g := by
   rw [hE] at h
   linarith
@@ -441,19 +449,27 @@ example := porabniki_na_vodu (fun i : Fin 2 => 100 + 100 * (i : ℝ)) (fun i => 
   (by norm_num) (by norm_num) (fun i => by ring) (by norm_num [Fin.sum_univ_two]) (by norm_num)
   (by norm_num) (by norm_num [Finset.sum_const])
 
-/-- Trije vzporedno priključeni porabniki pri napetosti U, P je njihova skupna moč. Ko skozi varovalko teče največji dovoljeni
-tok I_max, je P največja moč.
-obrazec: »P = P_1 + P_2 + P_3«
-obrazec: »P_{max} = P_1 + P_2 + P_3«
+/-- Porabniki so priključeni vzporedno pri napetosti U, P je njihova skupna moč. Ko skozi varovalko teče največji dovoljeni tok
+I_max, je P največja moč.
 obrazec: »P_{max} = V I_{max}«
 obrazec: »P_{max} = U \cdot I_{max}« -/
-theorem varovalka (U Imax Pm : ℝ) (P I : Fin 3 → ℝ) (hI : ∀ i, P i = U * I i) (hP : Pm = ∑ i, P i)
-    (hm : ∑ i, I i = Imax) : Pm = P 0 + P 1 + P 2 ∧ Pm = U * Imax := by
-  refine ⟨by rw [hP, Fin.sum_univ_three], ?_⟩
+theorem varovalka {ι : Type} [Fintype ι] (U Imax Pm : ℝ) (P I : ι → ℝ) (hI : ∀ i, P i = U * I i) (hP : Pm = ∑ i, P i)
+    (hm : ∑ i, I i = Imax) : Pm = U * Imax := by
   rw [hP, ← hm, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => hI i
 
-example := varovalka 230 6 1380 (fun i => 230 * (1 + (i : ℝ))) (fun i => 1 + (i : ℝ)) (fun _ => rfl)
+/-- Skupna moč treh vzporednih porabnikov: tokovi se seštejejo, P = U·I.
+obrazec: »P = P_1 + P_2 + P_3«
+obrazec: »P_{max} = P_1 + P_2 + P_3« -/
+theorem trije_porabniki (U Is Ps : ℝ) (P I : Fin 3 → ℝ) (hI : ∀ i, P i = U * I i) (hs : Is = ∑ i, I i) (hP : Ps = U * Is) :
+    Ps = P 0 + P 1 + P 2 := by
+  rw [hP, hs, Fin.sum_univ_three, hI, hI, hI]
+  ring
+
+example := trije_porabniki 230 6 1380 (fun i => 230 * (1 + (i : ℝ))) (fun i => 1 + (i : ℝ)) (fun _ => rfl)
+  (by norm_num [Fin.sum_univ_three]) (by norm_num)
+
+example := varovalka 230 6 1380 (fun i : Fin 3 => 230 * (1 + (i : ℝ))) (fun i => 1 + (i : ℝ)) (fun _ => rfl)
   (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three])
 
 /-- Upor grelnika se ne spremeni: P = U²/R in P' = U'²/R (`elektricna_moc`).
@@ -524,21 +540,27 @@ example := transformator 0.2 200 20 1000 100 100 100 0.5 5 2 200 200 0.8 100 80 
 
 /-- Ampèrov zakon za dolgo tuljavo: vzdolž silnice dolžine l znotraj tuljave je B·l = μ₀·N·I (polje zunaj
 zanemarimo).
-obrazec: »B = \dfrac{\mu_0 N I}{l}«
-obrazec: »I = \dfrac{B l}{\mu_0 N}«
-obrazec: »N = \dfrac{B l}{\mu_0 I}«
-pogoj: »dolga tuljava« -/
-theorem polje_tuljave (μ N I l B : ℝ) (hμ : 0 < μ) (hN : 0 < N) (hI : 0 < I) (hl : 0 < l)
-    (h : B * l = μ * (N * I)) : B = μ * N * I / l ∧ I = B * l / (μ * N) ∧ N = B * l / (μ * I) := by
-  refine ⟨?_, by rw [h]; field_simp, by rw [h]; field_simp⟩
+obrazec: »B = \dfrac{\mu_0 N I}{l}« -/
+theorem polje_tuljave (μ N I l B : ℝ) (hl : 0 < l) (h : B * l = μ * (N * I)) : B = μ * N * I / l := by
   rw [eq_div_iff hl.ne']
   linarith
 
-example := polje_tuljave 2 100 3 6 100 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := polje_tuljave 2 100 3 6 100 (by norm_num) (by norm_num)
+
+/-- Polje dolge tuljave je B = μ₀NI/l (`polje_tuljave`).
+obrazec: »I = \dfrac{B l}{\mu_0 N}«
+obrazec: »N = \dfrac{B l}{\mu_0 I}«
+pogoj: »dolga tuljava« -/
+theorem tok_in_ovoji_tuljave (μ N I l B : ℝ) (hμ : 0 < μ) (hN : 0 < N) (hI : 0 < I) (hl : 0 < l)
+    (h : B = μ * N * I / l) : I = B * l / (μ * N) ∧ N = B * l / (μ * I) := by
+  subst h
+  constructor <;> field_simp
+
+example := tok_in_ovoji_tuljave 2 100 3 6 100 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
 
 /-- Polje tuljave je B = μ₀NI/l (`polje_tuljave`).
-obrazec: »\dfrac{B_2}{B_1} = \dfrac{N_2}{N_1} \cdot \dfrac{I_2}{I_1} \cdot \dfrac{l_1}{l_2}«
-pogoj: »dolga tuljava« -/
+obrazec: »\dfrac{B_2}{B_1} = \dfrac{N_2}{N_1} \cdot \dfrac{I_2}{I_1} \cdot \dfrac{l_1}{l_2}« -/
 theorem primerjava_tuljav (μ N₁ I₁ l₁ B₁ N₂ I₂ l₂ B₂ : ℝ) (hμ : 0 < μ) (hN₁ : 0 < N₁) (hI₁ : 0 < I₁)
     (hl₁ : 0 < l₁) (hl₂ : 0 < l₂) (h₁ : B₁ = μ * N₁ * I₁ / l₁) (h₂ : B₂ = μ * N₂ * I₂ / l₂) :
     B₂ / B₁ = N₂ / N₁ * (I₂ / I₁) * (l₁ / l₂) := by
@@ -553,8 +575,7 @@ N·I.
 obrazec: »\dfrac{B_2}{B_1} = \dfrac{I_2}{I_1}«
 obrazec: »\dfrac{B_2}{B_1} = \dfrac{N_2 \cdot I_2}{N_1 \cdot I_1}«
 obrazec: »N_1 \cdot I_1 = N_2 \cdot I_2«
-obrazec: »I_2 = \dfrac{N_1 \cdot I_1}{N_2}«
-pogoj: »dolga tuljava« -/
+obrazec: »I_2 = \dfrac{N_1 \cdot I_1}{N_2}« -/
 theorem enako_dolgi_tuljavi (μ l N₁ I₁ B₁ N₂ I₂ B₂ : ℝ) (hμ : 0 < μ) (hl : 0 < l) (hN₁ : 0 < N₁)
     (hI₁ : 0 < I₁) (hN₂ : 0 < N₂) (h₁ : B₁ = μ * N₁ * I₁ / l) (h₂ : B₂ = μ * N₂ * I₂ / l) :
     (N₁ = N₂ → B₂ / B₁ = I₂ / I₁) ∧ B₂ / B₁ = N₂ * I₂ / (N₁ * I₁) ∧ (B₁ = B₂ → N₁ * I₁ = N₂ * I₂) ∧
@@ -572,8 +593,8 @@ example := enako_dolgi_tuljavi 2 1 200 0.8 320 400 0.4 320 (by norm_num) (by nor
 
 /-- Ampèrov zakon za dolg raven vodnik: vzdolž krožnice s polmerom r je B·2πr = μ₀·I.
 obrazec: »B = \dfrac{\mu_0 I}{2\pi r}«
-obrazec: »B_v = \dfrac{\mu_0 I}{2\pi r}«
-obrazec: »r = \dfrac{\mu_0 I}{2\pi B}« -/
+obrazec: »r = \dfrac{\mu_0 I}{2\pi B}«
+pogoj: »dolg raven vodnik« -/
 theorem polje_vodnika (μ I r B : ℝ) (hr : 0 < r) (hB : 0 < B) (h : B * (2 * Real.pi * r) = μ * I) :
     B = μ * I / (2 * Real.pi * r) ∧ r = μ * I / (2 * Real.pi * B) := by
   have hπ := Real.pi_pos
@@ -606,6 +627,16 @@ theorem vodnika_na_sredini (μ I₁ I₂ d r B₁ B₂ Bi Bn : ℝ) (hμ : 0 < �
   · rw [hn, e₃, zero_sub, neg_neg, ← g₁, ← g₂, abs_of_pos (by rw [g₁, g₂]; positivity)]
 
 example := vodnika_na_sredini 1 2 1 2 _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) rfl rfl rfl rfl rfl
+
+/-- Ampèrov zakon za dolg raven vodnik (kot `polje_vodnika`): B_v·2πr = μ₀·I.
+obrazec: »B_v = \dfrac{\mu_0 I}{2\pi r}« -/
+theorem polje_dolgega_vodnika (μ I r B : ℝ) (hr : 0 < r) (h : B * (2 * Real.pi * r) = μ * I) :
+    B = μ * I / (2 * Real.pi * r) := by
+  have hπ := Real.pi_pos
+  rw [← h]
+  field_simp
+
+example := polje_dolgega_vodnika Real.pi 4 1 2 (by norm_num) (by ring)
 
 /-- Igla se postavi v smer skupnega polja z velikostjo B: vzdolž severa ima B_Z, pravokotno nanj B_v.
 obrazec: »\tan\varphi = \dfrac{B_v}{B_Z}« -/

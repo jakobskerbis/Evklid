@@ -486,7 +486,8 @@ example := ploscina_in_prostornina 3 2 4 2 _ _ _ (by norm_num) (by norm_num) (by
 2π za majhne odmike). T² je sorazmeren z l; naklon k izračunamo iz dveh točk A in B na premici.
 obrazec: »T^2 = k\, l«
 obrazec: »k = \dfrac{T_B^2 - T_A^2}{l_B - l_A}«
-obrazec: »k = \dfrac{\Delta(T^2)}{\Delta l}« -/
+obrazec: »k = \dfrac{\Delta(T^2)}{\Delta l}«
+pogoj: »majhni ali enaki odmiki« -/
 theorem graf_nihala (C g l T k lA lB TA TB : ℝ) (hg : 0 < g) (hl : 0 ≤ l) (hA : 0 ≤ lA) (hB : 0 ≤ lB)
     (hAB : lA ≠ lB) (hk : k = C ^ 2 / g) (h : T = C * √(l / g)) (h₁ : TA = C * √(lA / g))
     (h₂ : TB = C * √(lB / g)) : T ^ 2 = k * l ∧ k = (TB ^ 2 - TA ^ 2) / (lB - lA) := by
@@ -550,7 +551,8 @@ example := naklon_vzmeti 1 0 1 0 (2 * Real.pi) (4 * Real.pi ^ 2) (by norm_num) (
 /-- Prosto padanje iz mirovanja: hitrost ima odvod g, pot ima odvod v. Pot je s = (g/2)·t²; naklon premice s(t²) skozi točki
 ob časih t₁ in t₂.
 obrazec: »s = \dfrac{g}{2}\, t^2«
-obrazec: »\text{naklon} = \dfrac{\Delta s}{\Delta(t^2)} = \dfrac{g}{2}« -/
+obrazec: »\text{naklon} = \dfrac{\Delta s}{\Delta(t^2)} = \dfrac{g}{2}«
+pogoj: »brez zračnega upora« -/
 theorem graf_padanja (s v : ℝ → ℝ) (g t₁ t₂ k : ℝ) (hv : ∀ t, HasDerivAt v g t) (h₀ : v 0 = 0)
     (hs : ∀ t, HasDerivAt s (v t) t) (hs₀ : s 0 = 0) (ht : t₁ ^ 2 ≠ t₂ ^ 2)
     (hk : k * (t₂ ^ 2 - t₁ ^ 2) = s t₂ - s t₁) :
