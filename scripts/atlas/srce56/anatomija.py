@@ -84,6 +84,10 @@ def zarek(c, p, u, dol=60):
     return p + t[i] * u
 
 
+def polravnina_krogla(C, R=18.0):
+    F = prazno(); cev(F, [C, np.asarray(C) + 0.01], R); return F
+
+
 def zgradi(vhod, izhod):
     z = np.load(vhod); lab = z["lab"]; pok = {l: z["pokrovi"][l - 7] for l in range(7, 18)}
     c = {k: gf(z["c" + k], 2.0) for k in ("LV", "RV", "LA", "RA")}; f = {k: gf(z["f" + k], 2.4) for k in ("LV", "RV", "LA", "RA")}  # brez stopnic mreže
@@ -166,8 +170,9 @@ def zgradi(vhod, izhod):
     ust = {7: lid(7, 0.9), 8: lid(8, 0.9)}
     for l, C, n in ((9, AV, nA), (10, PV, nP)): ust[l] = prazno(); cev(ust[l], [C - n * 6, C + n * 5], 10.6)  # gladka cev skozi obroč (pokrov iz CT je v steni pustil režo)
     leve = [k for k in L if k.startswith("pv-") or k in ("aorta", "brahiocefalicno-deblo", "leva-skupna-karotida", "leva-podkljucnicna-arterija")]
-    kriL = smin(np.minimum.reduce([kri["LV"], kri["LA"], ust[7]]), np.minimum.reduce([L[k] for k in leve]), 0.8)
-    kriD = smin(np.minimum.reduce([kri["RV"], kri["RA"], ust[8]]), np.minimum.reduce([L[k] for k in L if k not in leve]), 0.8)
+    ob = lambda C: 0.8 + 5.0 * np.clip(-polravnina_krogla(C) / 6, 0, 1)  # ob zaklopki mehak prehod prekat–žila (brez previsa)
+    kriL = smin(np.minimum.reduce([kri["LV"], kri["LA"], ust[7]]), np.minimum.reduce([L[k] for k in leve]), ob(AV))
+    kriD = smin(np.minimum.reduce([kri["RV"], kri["RA"], ust[8]]), np.minimum.reduce([L[k] for k in L if k not in leve]), ob(PV))
     kriL, kriD = smin(kriL, ust[9], 5.0), smin(kriD, ust[10], 5.0)
     m = (kriL - kriD) / 2; B = np.minimum(smax(kriL, m + 0.8, 2.0), smax(kriD, 0.8 - m, 2.0))  # leva in desna kri se nikjer ne stikata: vmes ostane vsaj 1,6 mm stene
     prej = (kriL < 0) & (kriD < 0); print("stik leve in desne krvi prej (mm³):", round(float(prej.sum()) * K**3, 1))

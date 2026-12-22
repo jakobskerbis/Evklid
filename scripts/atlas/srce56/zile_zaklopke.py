@@ -71,6 +71,7 @@ def gladka(S, V, q, r, globina, s=2.2, zac=None):
 def vence(z, a, zp):
     S, V, E = graf(z, zp); f = lambda n: vz(zp["f" + n], V); LVf, RVf, LAf, RAf = (f(n) for n in ("LV", "RV", "LA", "RA"))
     oz = vz(z["Oz"], V); ven = np.minimum(LVf, RVf); at = np.minimum(np.minimum(LAf, RAf), np.minimum(vz(z["uhl"], V), vz(z["uhd"], V)) - 1.5)
+    uho = np.minimum(vz(z["uhl"], V), vz(z["uhd"], V)) - 1.5 < np.minimum(ven, np.minimum(LAf, RAf)) + 0.5
     iv = np.exp(-((LVf - RVf) / 3.0) ** 2) * (np.maximum(LVf, RVf) < 9); av = np.exp(-((ven - at) / 3.0) ** 2) * (np.maximum(ven, at) < 11)
     sum_ = np.exp(rng.normal(size=len(V)) * 0.35); osn = 1.0 * sum_ + 6.0 * (oz < 0.8)
     T = cKDTree(V); bl = lambda p: int(T.query(p)[1]); MV, TV, AV, PV = (a[k] for k in ("MV", "TV", "AV", "PV"))
@@ -80,14 +81,15 @@ def vence(z, a, zp):
     vrhIV = V[np.argmin(np.where((iv > 0.6) & (V[:, 2] > 0), -V[:, 1], 1e9))]; konica = a["konLV"] + a["aLV"] * 12
     zad = np.where(V[:, 2] < 5, 0, 1e6); krx = V[np.argmin(np.abs(LVf - RVf) + np.abs(ven - at) + 0.7 * np.abs(LAf - RAf) + zad + 50 * (oz < 2))]
     print("vrh IV", vrhIV.round(1), "konica", konica.round(1), "križ", krx.round(1))
-    levo = V[np.argmax(np.where(av > 0.7, V[:, 0], -1e9))]; desno = V[np.argmin(np.where((av > 0.7) & (V[:, 1] < 20), V[:, 0], 1e9))]; desnoZg = V[np.argmin(np.where(av > 0.7, np.linalg.norm(V - (-24, 24, 30), axis=1), 1e9))]
-    cIV = osn * (1.15 - iv) ** 2 * 3 + 0.05; cAV = osn * (1.15 - av) ** 2 * 3 + 0.05; cW = osn + 8 * (at < ven)
+    levo = V[np.argmax(np.where((av > 0.7) & ~uho, V[:, 0], -1e9))]; desno = V[np.argmin(np.where((av > 0.7) & ~uho & (V[:, 1] < 20), V[:, 0], 1e9))]; desnoZg = V[np.argmin(np.where((av > 0.7) & ~uho, np.linalg.norm(V - (-24, 24, 30), axis=1), 1e9))]
+    print("levo", levo.round(), "desno", desno.round(), "desnoZg", desnoZg.round())
+    cIV = osn * (1.15 - iv) ** 2 * 3 + 0.05; cAV = osn * (1.15 - av) ** 2 * 3 + 0.05; cW = osn + 8 * (at < ven); cAV = cAV + 9 * uho + 14 * (at < ven - 2.0)  # glavne žile obidejo ušesi po strani prekatov
     kA, kLm = bl(oR), bl(oL); deli = np.minimum(LVf, RVf) < 6
     drevesa = {}
     # leva venčna arterija
     D = Drevo(V, E, osn); lm = D.pot([kLm, bl(vrhIV + (0, 2, 0))]); D.dodaj(lm); r1 = lm[max(1, int(len(lm) * 0.45))]
     lad = D.pot([bl(vrhIV + (0, 2, 0)), bl(konica)], cIV); D.dodaj(lad); zavoj = D.pot([lad[-1], bl(konica + (-8, 2, -16))], cIV); D.dodaj(zavoj)
-    cx = D.pot([r1, bl(levo + (-4, 0, 14)), bl(levo), bl(krx + (15, 5, 1))], cAV); D.dodaj(cx)
+    cx = D.pot([r1, bl(levo), bl(krx + (15, 5, 1))], cAV); D.dodaj(cx)
     # desna
     R = Drevo(V, E, osn); rca = R.pot([kA, bl(desnoZg), bl(desno), bl(krx)], cAV); R.dodaj(rca); pda = R.pot([bl(krx), bl(konica + (-12, 0, -22))], cIV); R.dodaj(pda)
     def veje(D, maska, n, c, alfa=0.6, rob=5.0):
@@ -101,9 +103,10 @@ def vence(z, a, zp):
     veje(D, vent & jeL & (LVf < RVf + 2), 24, cWL); veje(D, vent & jeL & (RVf < LVf), 2, cWL); veje(R, vent & ~jeL, 22, cWR)
     atr = (at < ven - 1) & (oz > 2.5); veje(R, atr & (RAf < LAf), 9, osn, rob=9); veje(D, atr & (LAf < RAf), 6, osn, rob=9)
     # vene: vzporedno z arterijami, odmaknjene; stekajo se v venčni sinus
-    artT = cKDTree(np.r_[V[list(D.d)], V[list(R.d)]]); dA = artT.query(V)[0]; proc = 1 + 5 * np.exp(-((dA) / 1.9) ** 2)
+    artT = cKDTree(np.r_[V[list(D.d)], V[list(R.d)]]); dA = artT.query(V)[0]; proc = 1 + 8 * np.exp(-((dA) / 2.0) ** 2)
     vus = krx + np.array([-6, 1, 1.0]); cvi = lambda c: c * proc
-    X = Drevo(V, E, osn); cs = X.pot([bl(vus), bl(krx + (6, 5, -1)), bl(krx + (17, 8, 0)), bl(levo), bl(levo + (-6, 1, 14)), bl(vrhIV + (3, 0, -3))], cvi(cAV)); X.dodaj(cs); gcv = X.pot([bl(vrhIV + (3, 0, -3)), bl(konica + (1, 6, 3))], cvi(cIV)); X.dodaj(gcv)
+    gl = lambda q: (lambda d: 0.3 * osn + 45 * (d < 1.5) + 1.5 * np.minimum(np.abs(d - 3.0), 8) + 3 * (dA < 1.4) + 60 * uho + 20 * (at < ven - 2.0))(cKDTree(V[q]).query(V)[0])  # glavni veni tečeta 3 mm ob arteriji
+    X = Drevo(V, E, osn); cs = X.pot([bl(vus), bl(krx + (6, 5, -1)), bl(krx + (17, 8, 0)), bl(levo), lad[len(lad) // 3]], gl(lad + cx)); cs = cs[: next(i for i, k in enumerate(cs) if k == cs[-1]) - 3]; X.dodaj(cs); gcv = X.pot([cs[-1], bl(V[lad[int(len(lad) * 0.85)]] + (3, 0, 0))], gl(lad)); X.dodaj(gcv)
     mcv = X.pot([bl(krx + (1, -1, 0)), bl(konica + (-9, 0, -18))], cvi(cIV)); X.dodaj(X.pot([bl(vus), bl(krx + (1, -1, 0))])); X.dodaj(mcv); scv = X.pot([bl(vus), bl(krx + (-10, -3, 3)), bl(desno)], cvi(cAV)); X.dodaj(scv)
     veje(X, vent & (LVf < RVf + 3), 19, cvi(cW), 0.7, 6.0); veje(X, vent & (RVf <= LVf), 9, cvi(cW), 0.7, 7.0)
     # drobne veje (samo naslikane v teksturi)
@@ -117,9 +120,11 @@ def vence(z, a, zp):
             if q[0] == lm[0]: return "leva"  # deblo → LAD/Cx, razdeljeno spodaj
             return "obrobni-veji" if tL.query(V[q[0]])[1] >= len(lad) else "sprednja-medprekatna-arterija"
         i = tR.query(V[q[0]])[1]; return "zadnja-medprekatna-arterija" if i >= len(rca) else "desna-vencna-arterija"
-    for D_, kor, kje in ((D, kLm, "L"), (R, kA, "R")):
-        for q, r in verige_drevesa(D_.st, kor, 0.40, 0.46, 2.0): zil.append(["art", ime_art(q, kje), q, r])
-    for q, r in verige_drevesa(X.st, bl(vus), 0.42, 0.50, 1.7, set(cs)):
+    for D_, kor, kje, gl in ((D, kLm, "L", set(lm + lad + cx)), (R, kA, "R", set(rca + pda))):
+        for q, r in verige_drevesa(D_.st, kor, 0.40, 0.46, 2.0, gl):
+            r = np.maximum(r, np.linspace(1.75, 0.95, len(q))) if len(gl & set(q)) > 0.6 * len(q) else np.minimum(r, 0.78)  # glavno deblo je debelejše od vseh stranskih vej
+            zil.append(["art", ime_art(q, kje), q, r])
+    for q, r in verige_drevesa(X.st, bl(vus), 0.42, 0.50, 1.7, set(cs + gcv)):
         i = q[0] if len(q) < 2 else q[1]; im = "vencni-sinus" if i in cs[:3] and q[-1] in set(gcv + cs) or len(set(q) & set(cs)) > 20 else "srednja-srcna-vena" if i in set(mcv) or cKDTree(V[mcv]).query(V[i])[0] < 6 else "mala-srcna-vena" if cKDTree(V[scv]).query(V[i])[0] < 6 else "velika-srcna-vena"
         zil.append(["ven", im, q, r])
     izh = []; csd = cKDTree(V[cs[: max(4, int(len(cs) * 0.42))]])

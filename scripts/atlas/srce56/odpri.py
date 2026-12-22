@@ -13,7 +13,7 @@ CELE = ["aorta", "brahiocefalicno-deblo", "leva-skupna-karotida", "leva-podkljuc
 def okvir(): x = e(np.cross((0, 1, 0), OS)); return x, np.cross(OS, x), OS
 
 
-def ploskev(f, a, zp, delez=dict(RV=0.52, RA=0.55, PA=0.5, LV=0.54, LA=0.45), s=4.5):
+def ploskev(f, a, zp, delez=dict(RV=0.52, RA=0.55, PA=0.5, LV=0.54, LA=0.6), s=4.5):
     """Globina reza h(a, b) vzdolž smeri OS, mm."""
     x, y, z = okvir(); h = 1.0; A = np.arange(-90, 90, h); B = np.arange(-90, 130, h); D = np.arange(-80, 80, h); H = np.zeros((len(A), len(B))); W = np.full_like(H, 1e-4)
     osP = a["osi"]["pljucno-deblo"]; osP = osP[osP[:, 1] < 66]; C, nP = a["sin"]["pljucno-deblo"][:2]

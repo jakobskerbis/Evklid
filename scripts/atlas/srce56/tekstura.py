@@ -7,6 +7,7 @@ from scipy.spatial import cKDTree
 from polja import LO, K, N
 from orodja import *
 from cevi import zdruzi
+from odpri import OS
 from mreza import CILJ, polja_telesa, opis, IMENA_ZIL, ZILE_RED
 
 NAST = {"racunalnik": dict(tex=2048, kv=(80, 84, 78), zarki=72), "telefon": dict(tex=1024, kv=(76, 76, 72), zarki=48)}
@@ -173,8 +174,8 @@ def slikaj(q):
     # --- rezna ploskev
     m = tk == 4; pov = np.clip(vz_, 0, 1); rz = np.array([0.620, 0.325, 0.345]) * (1 + 0.20 * (s8 - 0.5) + 0.16 * (s30 - 0.5))[:, None]; sv1 = sn1 * pov + (c2[:, 0] - 0.45) * 1.6 * (1 - pov); rz = mesaj(rz, (0.87, 0.62, 0.62), 0.46 * np.clip(sv1, 0, 1) + 0.42 * np.clip(sn2, 0, 1) * pov); rz *= (1 + 0.26 * np.minimum(sv1, 0) + 0.18 * np.minimum(sn2, 0))[:, None]
     per = gladka_st(0.70, 0.82, proge(SUM, P.astype(np.float64) + 7, Ft.astype(np.float64), 1.5, 7.0, 7) + 0.14); rz = mesaj(rz, (0.92, 0.70, 0.62), 0.45 * per * pov); rz = mesaj(rz, (0.80, 0.46, 0.42), 0.5 * at)
-    rb = f["B"]; rz = mesaj(rz, (0.92, 0.70, 0.63), 0.92 * gladka_st(0.75 + 0.35 * at, 0.25, rb)); wf = gladka_st(0.05, 0.45, f["S0"] + (s2 - 0.5) * 0.9) ; rz = mesaj(rz, mas, wf); wz = gladka_st(0.12, -0.12, f["Oz"]) * gladka_st(-0.3, 0.3, np.minimum(f["S0"], f["kri"])) ; lam = 0.5 + 0.5 * np.sin(rb * 13 + (s2 - 0.5) * 2); st = q["bz"] * 0.5 + np.array([0.96, 0.88, 0.80]) * 0.5; st = st * (0.93 + 0.08 * lam)[:, None]; rz = mesaj(rz, st, wz); rz = mesaj(rz, (0.95, 0.87, 0.76), 0.55 * f["obroc"] * (1 - wz)); hr = np.where(wf > 0.5, hm * 0.8, (0.10 * sv1 + 0.20 * sn2 * pov + 0.07 * per * pov) * (1 - wz)); hr -= 0.0 * rb
-    dk = dt; vk = q["vk"]; ko = np.where(vk[:, None], [0.30, 0.34, 0.60], [0.86, 0.45, 0.38]); notr = gladka_st(-0.32, -0.55, dk / np.maximum(q["rk"], 0.3)); rz = mesaj(rz, ko, gladka_st(0.05, -0.05, dk)); rz = mesaj(rz, np.where(vk[:, None], [0.12, 0.10, 0.26], [0.34, 0.03, 0.04]), notr * (dk < 0)); C[m], h[m], R[m] = rz[m], hr[m], (0.40 + 0.12 * (s2 - 0.5) + 0.06 * wf)[m]
+    rb = f["B"]; rz = mesaj(rz, (0.92, 0.70, 0.63), 0.92 * gladka_st(0.75 + 0.35 * at, 0.25, rb)); wf = gladka_st(0.05, 0.45, f["S0"] + (s2 - 0.5) * 0.9) ; rz = mesaj(rz, mas, wf); wz = gladka_st(0.12, -0.12, f["Oz"]) * gladka_st(-0.3, 0.3, np.minimum(f["S0"], f["kri"])) ; lam = 0.5 + 0.5 * np.sin(rb * 13 + (s2 - 0.5) * 2); st = q["bz"] * 0.5 + np.array([0.96, 0.88, 0.80]) * 0.5; st = st * (0.93 + 0.08 * lam)[:, None]; rz = mesaj(rz, st, wz); rz = mesaj(rz, (0.95, 0.87, 0.76), 0.55 * f["obroc"] * (1 - wz)); hr = np.where(wf > 0.5, hm * 0.8, (0.10 * sv1 + 0.20 * sn2 * pov + 0.07 * per * pov) * (1 - wz)); sm = gladka_st(0.15, 0.6, (q["N"] * OS).sum(1)); hr *= sm  # strma stena reza: brez vlaken v odsevu
+    dk = dt; vk = q["vk"]; ko = np.where(vk[:, None], [0.30, 0.34, 0.60], [0.86, 0.45, 0.38]); notr = gladka_st(-0.32, -0.55, dk / np.maximum(q["rk"], 0.3)); rz = mesaj(rz, ko, gladka_st(0.05, -0.05, dk)); rz = mesaj(rz, np.where(vk[:, None], [0.12, 0.10, 0.26], [0.34, 0.03, 0.04]), notr * (dk < 0)); C[m], h[m], R[m] = rz[m], hr[m], (0.40 + 0.12 * (s2 - 0.5) + 0.06 * wf + 0.4 * (1 - sm))[m]
     # --- zaklopke
     m = tk == 5; r_ = q["sl"]; zk = np.array([0.900, 0.800, 0.715]) * (1 + 0.16 * (s8 - 0.5) + 0.14 * (s30 - 0.5))[:, None]; pz = np.clip((sum3(SUM, np.c_[r_[:, 0] * 46, r_[:, 1] * 3.5, r_[:, 0] * 0].astype(np.float64), 1.0, 2) - 0.5) * 3, -1, 1); zk = mesaj(zk, (0.965, 0.905, 0.835), 0.6 * np.clip(pz, 0, 1)); zk = zk * (1 + 0.13 * np.minimum(pz, 0))[:, None]; zk = mesaj(zk, (0.82, 0.55, 0.51), 0.62 * gladka_st(0.40, 0.0, r_[:, 1])); C[m], h[m], R[m] = zk[m], (0.05 * pz)[m], 0.34
     return np.clip(C, 0, 1), h, np.clip(R, 0.1, 1)

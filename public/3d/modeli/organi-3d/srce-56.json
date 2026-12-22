@@ -44,8 +44,8 @@
   },
   "rez": {
    "barva": "#a5382f",
-   "lak": 0.3,
-   "lakHrap": 0.42,
+   "lak": 0.24,
+   "lakHrap": 0.45,
    "robBarva": "#ff9a88",
    "sijaj": 0.04,
    "rob": 0.0,
@@ -679,8 +679,7 @@
    "opisOs": "Velika vena na zadnji strani srca, kamor se zberejo druge srčne vene.",
    "opisStudij": "Sinus coronarius ~2–3 cm v zadnjem venčnem žlebu; ustje med spodnjo votlo veno in trikuspidalno zaklopko (Tebezijeva zaklopka), dostop za resinhronizacijske elektrode.",
    "vozlisca": [
-    "vencni-sinus (vena)",
-    "vencni-sinus (vena-p)"
+    "vencni-sinus (vena)"
    ]
   },
   {
@@ -952,8 +951,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 254223,
-  "telefon": 73186
+  "racunalnik": 248856,
+  "telefon": 71420
  },
  "luci": [
   {
