@@ -573,7 +573,11 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     }
     const sv = e.target.closest("[data-sim-save]");
     if (sv && !saving) {
-      if (!graded()) return el.querySelector("[data-sim-pt]")?.focus();
+      if (!graded()) {
+        // Brez ene same ocene rezultata ni: razlog je ob gumbu, pogled ostane na mestu (UX-148).
+        el.querySelector("[data-sim-rest]").textContent = t("pi.gradeFirst");
+        return;
+      }
       saving = true;
       sv.disabled = true;
       try {

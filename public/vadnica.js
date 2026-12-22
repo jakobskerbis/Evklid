@@ -16,7 +16,7 @@ import { povabiPoUspehu } from "./povabi.js";
 import { SUBJECT_NAMES } from "./programs.js";
 import { jeOs, TRACK, stopnja } from "./stopnja.js";
 import { validDate, efektivniDatum, tretjiSeznam } from "./goal-data.js";
-import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, paperLabel } from "./exam-papers.js";
+import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, osveziSim, paperLabel } from "./exam-papers.js";
 import { levelLabel } from "./level-picker.js";
 import { fmtDate, countdown } from "./goal.js";
 import { partLabel, partKey } from "./our-paper-key.js";
@@ -1027,7 +1027,7 @@ async function showPapers(c) {
     },
     onTutor: paperTutor,
     onOurs: openOurs,
-    onSim: openSim,
+    onSim: openSim, simFaza: (id) => simState(state.student.id, id)?.phase,
     onLocal: (entry, file, subjectName) => openLocalPaper(entry, file, subjectName),
     onReopen: (entry, subjectName) => {
       const k = keptPaper;
@@ -1138,6 +1138,7 @@ async function openSim(entry, subjectName, y = 0) {
       onPractice: (topicId) => practiceTopic(topicId),
       fokusPo: () => $("#exams-content .exam-sims"),
       onClose: () => {
+        osveziSim(entry.id, simState(sid, entry.id)?.phase);
         if (simOpen?.el !== el) return;
         simOpen = null;
         simMark(null);
