@@ -33,7 +33,7 @@ import crypto from "node:crypto";
 import { NAVODILA, SKUPINE, JAVNE, ZAUPNE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, povzetek, tabela } from "./zlati-nabor-ocena.mjs";
 import { odsifriraj, sifriraj, kljucIz } from "./preizkus3-sifra.mjs";
 
-const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--kandidat": 0, "--kandidat-koda": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1, "--vklopi": 1 };
+const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--model-mid": 1, "--kandidat": 0, "--kandidat-koda": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1, "--vklopi": 1 };
 const napaka = (m) => {
   console.error(`${m} Nič ni bilo poklicano.`);
   process.exit(1);
@@ -52,6 +52,8 @@ const MAX_USD = Number(arg("--max-usd", 2));
 const NACIN = arg("--nacin", "think");
 const HKRATI = Number(arg("--hkrati", 3));
 const DEL = arg("--del", "");
+// Drug model za sprotni pregled in sodbo koraka (MODEL_MID), za primerjavo pred/po. Ocenjevalec (MODEL_DEEP) ostane isti.
+const MODEL_MID_IZBRAN = arg("--model-mid", "");
 const SUHO = process.argv.includes("--suho");
 const PREIZKUS = process.argv.includes("--preizkus");
 const KANDIDAT = process.argv.includes("--kandidat");
@@ -80,7 +82,7 @@ const S_P3 = IZBRANE.includes("preizkus3");
 const S_SKRITO = IZBRANE.includes("skrito");
 // Zaupne skupine (Preizkus 3, skriti del v2): izid šifriran, v dnevniku brez navedkov.
 const S_ZAUPNO = IZBRANE.some((s) => ZAUPNE.includes(s));
-const OUT = process.env.EVKLID_MERI_IZID || `data/meri-zlati-nabor${KANDIDAT ? "-kandidat" : ""}${KODA ? "-koda" : ""}${VKLOPI.map((x) => "-" + x).join("")}${S_P3 ? "-p3" : ""}${S_SKRITO ? "-skrito" : ""}${DEL ? `-${DEL}` : ""}.json`;
+const OUT = process.env.EVKLID_MERI_IZID || `data/meri-zlati-nabor${KANDIDAT ? "-kandidat" : ""}${KODA ? "-koda" : ""}${VKLOPI.map((x) => "-" + x).join("")}${arg("--model-mid", "") ? "-" + arg("--model-mid", "") : ""}${S_P3 ? "-p3" : ""}${S_SKRITO ? "-skrito" : ""}${DEL ? `-${DEL}` : ""}.json`;
 
 // Ključ Preizkusa 3 se takoj odstrani iz okolja, da ga noben del strežnika ne vidi in ne zapiše.
 const KLJUC_B64 = process.env.PREIZKUS3_KLJUC || "";
@@ -143,6 +145,11 @@ process.env.EVKLID_KANDIDAT_KODA = KODA ? "1" : "0";
 delete process.env.EVKLID_OPOMBE_POMOCI;
 for (const [ime, env] of Object.entries(STIKALA)) process.env[env] = VKLOPI.includes(ime) ? "1" : "0";
 delete process.env.EVKLID_PROMPT_PATH;
+// Brez argumenta velja privzeti model (lokalno okolje ne sme pomešati strani primerjave).
+if (MODEL_MID_IZBRAN) process.env.EVKLID_MODEL_MID = MODEL_MID_IZBRAN;
+else delete process.env.EVKLID_MODEL_MID;
+// Skupni dnevni bazen sprotnega pregleda bi ga po nekaj primerih ustavil (vsi primeri si delijo bazo); strošek omeji --max-usd.
+process.env.EVKLID_LIVE_CHECK_DAILY_USD = "-1";
 // Preverjanje kartic v ozadju (Sonnet + Opus) ni del odgovora, ki ga vidi učenec: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
 // Brez mesečnega proračuna: z njim bi prazna baza nadgradila Haiku v Sonnet ali Opus (server/poraba/proracun.js) in izid ne bi
@@ -156,6 +163,8 @@ const { createApp } = await import("../../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../../server/instruktor/prompt.js");
 const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../../server/poraba/meje-ai.js");
+const { PRICES } = await import("../../server/instruktor/claude.js");
+if (MODEL_MID_IZBRAN && !Object.hasOwn(PRICES, MODEL_MID_IZBRAN)) napaka(`--model-mid: model »${MODEL_MID_IZBRAN}« nima cene v PRICES.`);
 const { normalizeSettings } = await import("../../server/accounts/settings.js");
 const { lessonForQuestion, lessonNote } = await import("../../server/instruktor/lekcija-za-vprasanje.js");
 
@@ -178,7 +187,7 @@ const ocenaUsd = (p, prepis) => callMaxUsd(MODEL_DEEP, 1500 + Math.ceil(([...(p.
 const poSkupini = Object.fromEntries(IZBRANE.map((s) => [s, primeri.filter((p) => p.skupina === s).length]));
 const sporocil = primeri.reduce((a, p) => a + p.krogi.length, 0);
 console.log(`Različica: ${KANDIDAT ? "KANDIDAT" : "trenutni inštruktor"}${KODA ? " + kandidat kode" : ""}${VKLOPI.length ? ` + ${VKLOPI.join(", ")}` : ""} (${path.basename(templatePath())}); izid ${OUT}`);
-console.log(`${primeri.length} primerov (${Object.entries(poSkupini).map(([s, n]) => `${s} ${n}`).join(", ")}), ${sporocil} sporočil; način ${NACIN} (${model}); ocenjevalci ${MODEL_DEEP}.`);
+console.log(`${primeri.length} primerov (${Object.entries(poSkupini).map(([s, n]) => `${s} ${n}`).join(", ")}), ${sporocil} sporočil; način ${NACIN} (${model}); ocenjevalci ${MODEL_DEEP}; sprotni pregled ${MODEL_MID}.`);
 console.log(`Rezerva pred vsakim sporočilom ${naSporocilo.toFixed(3)} $ (najslabši primer), pred vsakim klicem ocenjevalca po dolžini pogovora; meja ${MAX_USD} $. Ob meji se ustavi in zapiše, kar je ocenjeno.`);
 if (SUHO) process.exit(0);
 if (PREIZKUS !== isMockMode()) napaka(PREIZKUS ? "--preizkus deluje samo brez ključa API (sicer bi klical pravi model)." : "Ni ključa API (GitHub Actions: manjka skrivnost ANTHROPIC_API_KEY).");
@@ -210,6 +219,8 @@ async function rezerviraj(znesek, { nov = false } = {}) {
 }
 const aplikacijaUsd = () => store.db.prepare("SELECT COALESCE(SUM(cost_usd), 0) AS s FROM usage").get().s;
 const porabljeno = () => aplikacijaUsd() + ocenjevalciUsd;
+// Koliko klicev aplikacije je šlo na kateri model: brez tega bi se zavrnjen nov model videl le kot opozorilo v dnevniku.
+const klicevPoModelu = () => Object.fromEntries(store.db.prepare("SELECT model || ' ' || kind AS k, COUNT(*) AS n FROM usage GROUP BY 1 ORDER BY 1").all().map((r) => [r.k, r.n]));
 const META = (s) => `\n<<META subject=${s.subject} topic="${s.subject}" error=0 mode=${s.solving_mode} flag=none done=0>>`;
 
 // Eno sporočilo učenca skozi pravo pot aplikacije; vrne besedilo, kot ga vidi učenec (dogodek done). Napaka nosi
@@ -293,7 +304,7 @@ async function oceni(p, prepis) {
 }
 
 const zapisi = (koncano) => {
-  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, kandidatKoda: KODA, vklopi: VKLOPI, prompt: path.basename(templatePath()), nacin: NACIN, model, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
+  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, kandidatKoda: KODA, vklopi: VKLOPI, prompt: path.basename(templatePath()), nacin: NACIN, model, pregled: MODEL_MID, klici: klicevPoModelu(), ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   // Preizkus 3: naloge in odgovori niso javni (j 18. 11.), zato je izid šifriran z istim ključem kot naloge.
   fs.writeFileSync(OUT, S_ZAUPNO && KLJUC ? sifriraj(vsebina, KLJUC) : vsebina);
@@ -334,6 +345,7 @@ const pov = povzetek(izid);
 const md = `### Zlati nabor${KANDIDAT ? " (kandidat)" : ""}${DEL ? `, del ${DEL}` : ""}\n\n${tabela(pov)}\n\nOcenjenih ${izid.filter((r) => r.koncna).length}/${primeri.length}; strošek aplikacija ${aplikacijaUsd().toFixed(3)} $, ocenjevalci ${ocenjevalciUsd.toFixed(3)} $${ustavljeno ? ` (ustavljeno pred mejo ${MAX_USD} $)` : ""}.`;
 console.log(`\n${md}`);
 if (Object.keys(neveljavne).length) console.log(`Neveljavne ocene ocenjevalcev: ${Object.entries(neveljavne).map(([k, n]) => `${k} ${n}`).join(", ")}`);
+console.log(`Klici aplikacije po modelu: ${JSON.stringify(klicevPoModelu())}`);
 console.log(`Izid: ${OUT}${S_ZAUPNO && KLJUC ? " (šifriran)" : ""}`);
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(izid.some((r) => r.koncna) ? 0 : 1);
