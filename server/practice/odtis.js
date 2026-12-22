@@ -1,0 +1,34 @@
+// Odtis izdane naloge (AUDIT-263). Naloga iz paketa brez povezave in vprašanje kviza v Zapiskih se ob oddaji znova
+// sestavita iz (tema, raven, seme). Nov generator teme spremeni žreb, popravek generatorja pa samo nalogo, zato ob
+// izdaji zapišemo id generatorja in odtis; če se odtis ob oddaji ne ujema, odgovora ne ocenimo (raje brez sodbe).
+import crypto from "node:crypto";
+import { generateTask } from "./index.js";
+
+const kratek = (x) => crypto.createHash("sha256").update(x).digest("hex").slice(0, 16);
+// Decimalni ostanek zadnjih mest (druga različica Node) ne sme spremeniti odtisa.
+const stevilo = (k, v) => (typeof v === "number" && Number.isFinite(v) ? Number(v.toPrecision(12)) : v);
+
+// Odtis izdane naloge v paketu: vprašanje, možnosti in vse, od česar je odvisna sodba (brez razlag napak). Nalogo vedno
+// sestavi v slovenščini, ker lahko učenec med izdajo in oddajo zamenja jezik. Samo pravilni indeks ne zadošča: druga
+// naloga z istim indeksom bi dala pravo sodbo, v »Moje napake« pa bi prišlo vprašanje, ki ga učenec ni videl.
+// null = naloge ni mogoče sestaviti (generatorja ni več ali za to seme ne da naloge).
+export function odtisIzdaje(topicId, level, seed, year, generatorId) {
+  let task = null;
+  try {
+    task = generateTask(topicId, level, seed, "sl", year, generatorId);
+  } catch {
+    return null;
+  }
+  if (!task) return null;
+  const { mistakes, why, ...a } = task.answer;
+  return kratek(JSON.stringify([task.text, a], stevilo));
+}
+
+// Samo kar učenec vidi (besedilo in možnosti): id kviza gre k odjemalcu, zato odtis ne sme izdati pravilnega odgovora.
+export const odtisVprasanja = (task) => kratek(JSON.stringify([task.text, task.answer.options || null]));
+
+// Paketi, izdani pred stolpcem generator (veljajo še 14 dni): katero nalogo je učenec videl, ne vemo zanesljivo v temah,
+// ki so od 8. 12. 2026 dobile nov generator (#1587 »…-oblike«, #1590 »…-druge«, dodatne naloge fizike v FIZ-IN) ali
+// popravljenega (#1527, #1535). Seznam je preverjen s primerjavo nalog vseh tem med različicami od 8. do 22. 12.
+const SPREMENJENI = new Set(["gim-sistemi-dop", "dod-mat-ss12-podatki", "dod-mat-ss34-statistika", "dod-fiz-ss-zrcala-oko", "dod-fiz-ss-kineticna-teorija"]);
+export const spremenjenGenerator = (generatorId) => /-(oblike|druge)$/.test(generatorId) || SPREMENJENI.has(generatorId);
