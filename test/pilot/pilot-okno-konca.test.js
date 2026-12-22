@@ -70,13 +70,13 @@ test("AUDIT-246: ničelno in skrajšano okno nista odpad; celo okno in šolska l
     row(schoolPupil(), "pre", "2027-01-17 23:00:00"); // šolska licenca do 2028: okno do 7. 2. 23.00 UTC ostane
 
     // Pred koncem pilota: vsi brez drugega preizkusa še lahko končajo (kot prej).
-    assert.deepEqual(flow(db, new Date("2027-01-25T12:00:00Z")), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: 1 });
+    assert.deepEqual(flow(db, new Date("2027-01-25T12:00:00Z")), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: "1+" });
     // Ob koncu pilota: ničelno in skrajšano okno → cutByEnd; celo okno se je izteklo → odpadel; šola še čaka.
-    assert.deepEqual(flow(db, END), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: 1 });
-    assert.deepEqual(flow(db, new Date(END.getTime() - 1000)), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: 1 }, "sekundo pred koncem");
+    assert.deepEqual(flow(db, END), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: "1+" });
+    assert.deepEqual(flow(db, new Date(END.getTime() - 1000)), { dropped: 0, waiting: "4+", cutByEnd: 0, nPaired: "1+" }, "sekundo pred koncem");
     // Po izteku šolskega okna (7. 2. ob 23.00 UTC) je šolski učenec odpadel po starem pravilu.
-    assert.deepEqual(flow(db, new Date("2027-02-07T23:00:00Z")), { dropped: "2+", waiting: 0, cutByEnd: "2+", nPaired: 1 });
-    assert.deepEqual(flow(db, new Date("2027-02-07T22:59:59Z")), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: 1 });
+    assert.deepEqual(flow(db, new Date("2027-02-07T23:00:00Z")), { dropped: "2+", waiting: 0, cutByEnd: "2+", nPaired: "1+" });
+    assert.deepEqual(flow(db, new Date("2027-02-07T22:59:59Z")), { dropped: "1+", waiting: "1+", cutByEnd: "2+", nPaired: "1+" });
   });
 });
 
@@ -89,57 +89,41 @@ test("AUDIT-246: celo okno pred koncem pilota: odpadel kot prej (konec prvega �
   });
 });
 
-test("AUDIT-246: cutByEnd v korakih po pragu; skupina pod pragom skrije tudi drugi (»≥ prag«)", () => {
+test("AUDIT-246: cutByEnd v korakih po pragu; pod pragom »< prag« tudi pri 0 (AUDIT-247)", () => {
   withDb(({ db, student, row, schoolPupil }) => {
     const later = new Date("2027-02-10T12:00:00Z");
     for (let i = 0; i < 7; i++) row(student(), "pre", `2027-01-20 10:00:0${i}`); // okno zaprto s koncem pilota
     for (let i = 0; i < 5; i++) row(student(), "pre", `2026-12-01 10:00:0${i}`); // celo okno, odpadli
     let q = impactReport(db, PRAG, { now: later }).quiz;
-    assert.deepEqual([q.started, q.dropped, q.waiting, q.cutByEnd], ["10+", "5+", 0, "5+"]);
+    assert.deepEqual([q.started, q.dropped, q.waiting, q.cutByEnd], ["10+", "5+", "< 5", "5+"]); // AUDIT-247: 0 pod pragom je »< 5«
     // Pred koncem pilota so ti še v »še lahko končajo«.
     q = impactReport(db, PRAG, { now: new Date("2027-01-25T12:00:00Z") }).quiz;
-    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", "5+", 0]);
+    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", "5+", "< 5"]);
     // Še 3 z zaprtim oknom (skupaj 10): korak se spremeni le s celim paketom.
     for (let i = 0; i < 3; i++) row(student(), "pre", `2027-01-21 10:00:0${i}`);
     q = impactReport(db, PRAG, { now: later }).quiz;
-    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", 0, "10+"]);
-    // En sam, ki še čaka (šolska licenca, pod pragom): skrita je tudi velikost drugih dveh.
+    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", "< 5", "10+"]);
+    // En sam, ki še čaka (šolska licenca, pod pragom): »< 5« kot pri 0, drugi dve ostaneta v korakih (AUDIT-247: ker je
+    // tudi 0 »< 5«, majhna skupina ne izda ničesar o drugih).
     row(schoolPupil(), "pre", "2027-02-05 10:00:00");
     q = impactReport(db, PRAG, { now: later }).quiz;
-    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["≥ 5", "< 5", "≥ 5"]);
+    assert.deepEqual([q.dropped, q.waiting, q.cutByEnd], ["5+", "< 5", "10+"]);
   });
 });
 
-test("AUDIT-246: iz začetih in dveh prikazanih skupin se tretja ne da izračunati", () => {
-  // Vse kombinacije do 14 začetih (u začeli in niso končali prvega, p parov, d odpadli, w čakajo, c zaprto okno; prag 5).
-  // Vsaka od d, w, c sama doseže 14, zato meje zanke ne zožijo možnosti; u in p sta omejena (strožji preizkus).
-  // Opomba: vsota d + w + c je enaka »končali prvega« − »končali oba« (nPre − nPaired), ki sta nad pragom natančni
-  // (AUDIT-095); ta pot ni del tega preizkusa (enako je veljalo za odpadle in čakajoče že pred AUDIT-246).
-  const R = 15;
-  const seen = new Map();
-  const stepN = (n) => (n === 0 ? 0 : n < PRAG ? `< ${PRAG}` : `${Math.floor(n / PRAG) * PRAG}+`);
-  for (let u = 0; u < 3; u++)
-    for (let p = 0; p < 3; p++)
-      for (let d = 0; d < R; d++)
-        for (let w = 0; w < R; w++)
-          for (let c = 0; c < R; c++) {
-            if (u + p + d + w + c >= R) continue;
-            const s = U.flowShown?.({ dropped: d, waiting: w, cutByEnd: c }, PRAG) || {};
-            const key = JSON.stringify([stepN(u + p + d + w + c), s.dropped, s.waiting, s.cutByEnd]);
-            if (!seen.has(key)) seen.set(key, { dropped: new Set(), waiting: new Set(), cutByEnd: new Set() });
-            const v = seen.get(key);
-            v.dropped.add(d);
-            v.waiting.add(w);
-            v.cutByEnd.add(c);
-          }
-  for (const [key, v] of seen) {
-    const shown = JSON.parse(key).slice(1);
-    ["dropped", "waiting", "cutByEnd"].forEach((k, i) => {
-      if (shown[i] !== 0) assert.ok(v[k].size >= 2, `${k} se da izračunati iz ${key}`);
-    });
-  }
-  assert.deepEqual(U.flowShown?.({ dropped: 7, waiting: 3, cutByEnd: 0 }, PRAG), { dropped: "≥ 5", waiting: "< 5", cutByEnd: 0 });
-  assert.deepEqual(U.flowShown?.({ dropped: 12, waiting: 5, cutByEnd: 0 }, PRAG), { dropped: "10+", waiting: "5+", cutByEnd: 0 });
+test("AUDIT-246: trojica osipa od praga v korakih, pod njim »< prag« tudi pri 0 (izčrpno: pilot-prikrivanje-poteka.test.js)", () => {
+  // AUDIT-247: ker je tudi 0 »< 5«, majhna skupina ne izda, koliko skupin je nepraznih; da se iz vseh prikazanih števil
+  // nobena majhna skupina ne da izračunati, izčrpno preveri test/pilot/pilot-prikrivanje-poteka.test.js.
+  const blk = (n) => Math.floor(n / PRAG) * PRAG;
+  const f = (dropped, waiting, cutByEnd) => {
+    const pre = dropped + waiting + cutByEnd; // brez parov, obliki A in B izmenično
+    const blocks = { preA: blk(Math.ceil(pre / 2)), preB: blk(Math.floor(pre / 2)), pairA: 0, pairB: 0 };
+    const s = U.flowPublic({ started: 30, pre, paired: 0, dropped, waiting, cutByEnd }, { minGroup: PRAG, invited: null, blocks, cutZero: false, waitZero: false });
+    return [s.dropped, s.waiting, s.cutByEnd];
+  };
+  assert.deepEqual(f(7, 3, 0), ["5+", "< 5", "< 5"]);
+  assert.deepEqual(f(12, 5, 0), ["10+", "5+", "< 5"]);
+  assert.deepEqual(f(12, 5, 6), ["10+", "5+", "5+"]);
 });
 
 // AUDIT-246, dopolnitev ChatGPT na #1564: član samo prek šole, ki mu šolska licenca poteče pred ali med oknom drugega

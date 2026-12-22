@@ -1,5 +1,6 @@
 // Pregled PR #474 (3/3): napadi na naloge za člane pilota. Vsak test opisuje luknjo, ki jo je pregled našel in je zdaj zaprta.
 import crypto from "node:crypto";
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";
