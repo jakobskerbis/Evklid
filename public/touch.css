@@ -99,10 +99,6 @@
     margin-inline: -16px; padding: 0 16px 4px;
   }
   .chat-head #chat-state::-webkit-scrollbar { display: none; }
-  /* Prijava napake in predlog (skrbnik, član pilota) gresta v vrstico oznak, da naslovu ostane prostor (UX-159). */
-  .chat-head:has(> #chat-state:not(:empty)):has(> .chat-bug:not([hidden])) > #chat-state { flex: 1 1 calc(100% - 84px); margin-inline-end: 0; padding-inline-end: 0; }
-  .chat-head:has(> #chat-state:not(:empty)) > .chat-bug { order: 11; width: 40px; min-width: 40px; padding-inline: 0; }
-  .chat-head:has(> #chat-state:not(:empty)):has(> .chat-bug:not([hidden])) > #chat-state .chip:not(.chip-btn) ~ .chip:not(.chip-btn)::before { margin-inline: 2px 0; }
   .chat-head #chat-state .chip { display: inline-flex; max-width: none; overflow: visible; }
   .chat-head #chat-state .chip-pick .dd-btn { min-height: 40px; } /* dovolj velik za prst */
   .chat-head #chat-state .chip-btn { min-height: 40px; padding-inline: 12px !important; order: -1; } /* »Preberi lekcijo« prvi, vedno viden */
@@ -111,6 +107,12 @@
   .composer { padding-inline: 16px; }
   .composer-row { gap: 2px; }
   .composer-row #input { padding-inline: 6px; }
+}
+/* Prijava napake in predlog (skrbnik, član pilota) gresta v vrstico oznak, da naslovu ostane prostor (UX-159). */
+@media (max-width: 479px) {
+  .chat-head:has(> #chat-state:not(:empty)):has(> .chat-bug:not([hidden])) > #chat-state { flex: 1 1 calc(100% - 84px); margin-inline-end: 0; padding-inline-end: 0; }
+  .chat-head:has(> #chat-state:not(:empty)) > .chat-bug { order: 11; width: 40px; min-width: 40px; padding-inline: 0; }
+  .chat-head:has(> #chat-state:not(:empty)):has(> .chat-bug:not([hidden])) > #chat-state .chip:not(.chip-btn) ~ .chip:not(.chip-btn)::before { margin-inline: 2px 0; }
 }
 
 /* Ležeč telefon (UX PR 2, UX-100/101): nizek zaslon ima za klepet le ~360 px. Glava v eni vrstici (oznake pogovora ob
