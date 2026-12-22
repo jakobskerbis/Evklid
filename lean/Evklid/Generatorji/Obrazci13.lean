@@ -9,8 +9,8 @@ Modeli:
   pozitivni smeri); ploščina trikotnika je |ori|/2.
 * n-kotnik so oglišča p 0, …, p (n − 1) (p : ℕ → ℂ); konveksen v pozitivni smeri pomeni, da je vsaka trojica oglišč
   v tem vrstnem redu pozitivno usmerjena. Notranji kot pri oglišču i je nesmerni kot med sosedoma
-  (`EuclideanGeometry.angle`). Model predpostavi strogo konveksen n-kotnik z oglišči v pozitivni smeri; negativni
-  obhod in nekonveksni n-kotniki v Leanu niso zajeti (zato `pogoj`).
+  (`EuclideanGeometry.angle`). Model predpostavi strogo konveksen n-kotnik (zato `pogoj`); pozitivna smer je
+  le izbira oštevilčenja oglišč. Nekonveksni n-kotniki v Leanu niso zajeti.
 * Ploščina |ori A B C|/2 je ista kot Mathlibova ploščina trikotnika `volume` (`ori_ploscina`, prek
   Obrazci8.ploscina_koordinate, ki jo poveže s Heronovim obrazcem).
 * Fermatova točka: F je najmanjša vrednost vsote razdalj |XA| + |XB| + |XC| po vseh točkah X ravnine (`IsLeast`).
