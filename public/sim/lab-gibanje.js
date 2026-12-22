@@ -155,8 +155,10 @@ function risiProgo(svg, B, { P, X0, yMiza, newton = false }) {
   const r = 0.0125 * P, yb = top - VOZICEK.telo[0] * P, hb = (VOZICEK.telo[1] - VOZICEK.telo[0]) * P;
   s("rect", { x: -VOZICEK.zadaj * P, y: yb - hb, width: (VOZICEK.zadaj + VOZICEK.spredaj) * P, height: hb, rx: Math.min(3, hb / 3), fill: u(svg, "voz"), class: "lab-gib-telo" }, cart);
   s("rect", { x: -VOZICEK.zadaj * P + 1, y: yb - hb + 1, width: (VOZICEK.zadaj + VOZICEK.spredaj) * P - 2, height: Math.max(1, hb * 0.18), rx: 1, class: "lab-gib-odsev" }, cart);
+  const kolesa = [];
   for (const xx of [-0.085, 0.035]) {
     s("circle", { cx: xx * P, cy: top - r, r, class: "lab-gib-kolo" }, cart);
+    kolesa.push(napere(cart, xx * P, top - r, r));
     s("circle", { cx: xx * P, cy: top - r, r: r * 0.38, class: "lab-gib-os" }, cart);
   }
   // dodatne palice (250 g) ali utežice na vozičku
@@ -176,12 +178,22 @@ function risiProgo(svg, B, { P, X0, yMiza, newton = false }) {
     s("rect", { x: v.x - v.w / 2, y: top - v.hv, width: v.w, height: v.hv * 0.5, rx: 1, class: "lab-gib-vrata-spr" }, T);
     return s("circle", { cx: v.x, cy: top - v.hv + 2.6, r: 2.1, class: "lab-gib-led" }, T);
   });
-  return { g, T, cart, leds, L, top, th, xp, P };
+  return { g, T, cart, leds, L, top, th, xp, P, kolesa };
+}
+
+// Napere so pritrjene na os. Kot sledi opravljeni poti in dejanskemu polmeru
+// (s = r φ), zato mirujejo s poskusom in sledijo tudi počasnemu posnetku.
+function napere(stars, x, y, r) {
+  const lezaj = s("g", { class: "folio-mark", "aria-hidden": "true", "pointer-events": "none",
+    transform: `translate(${x} ${y}) scale(${r / 10})` }, stars);
+  const del = s("path", { class: "folio-wheel", d: "M0-8V8M-7-4L7 4M-7 4L7-4M2-8l3 2" }, lezaj);
+  return (pot) => del.setAttribute("transform", `rotate(${(pot / r * 180 / Math.PI).toFixed(2)})`);
 }
 
 // LED in časovnik v risbi, HTML-merilnika in voziček ob času poteka.
 function posodobiProgo(B, R, L1, L2, lcdTxt) {
   const lg = B.lega();
+  for (const zavrti of R.kolesa) zavrti((lg.u - PROGA.u0) * R.P);
   R.cart.setAttribute("transform", `translate(${R.L(lg.u).toFixed(2)},0)`);
   R.leds.forEach((l, i) => l.classList.toggle("on", B.zastrt(i)));
   const c = B.casovnik(), sp = (B.run?.nacin ?? B.nacin) !== "vrata";
@@ -688,7 +700,7 @@ export function labNewton2(el) {
   const calc = h("div", { class: "lab-gib-calc", "aria-live": "polite" });
   const qBox = h("div"), qBox2 = h("div");
   const meas = [];
-  let graf = "aF", asked = false, asked2 = false, slow = false, R, lcdTxt, vrv, obes;
+  let graf = "aF", asked = false, asked2 = false, slow = false, R, lcdTxt, vrv, obes, zavrtiSkripec;
   const run = poganjalnik(el, (dt) => frame(dt));
   const reset = () => (run.stop(), (B.run = null), (slow = false));
   const ch = () => (reset(), syncUt(), draw());
@@ -839,6 +851,7 @@ export function labNewton2(el) {
     const px = X0 + SKRIPEC.x * P, rp = 0.025 * P, pyTop = ky - B.visinaSkripca * SKRIPEC.dy * P;
     const yo = yTla - SKRIPEC.H0 * P + lg.padec * P;
     vrv.setAttribute("d", B.vrvica ? `M${kx.toFixed(1)},${ky.toFixed(1)} L${px.toFixed(1)},${pyTop.toFixed(1)} A${rp},${rp} 0 0 1 ${(px + rp).toFixed(1)},${(pyTop + rp).toFixed(1)} V${(yo - obes.hh).toFixed(1)}` : `M${(px + rp).toFixed(1)},${(pyTop + rp).toFixed(1)} V${(yo - obes.hh).toFixed(1)}`);
+    zavrtiSkripec(B.vrvica ? lg.padec * P : 0);
     obes.g.setAttribute("transform", `translate(0,${(lg.padec * P).toFixed(2)})`);
   }
   function draw() {
@@ -857,6 +870,7 @@ export function labNewton2(el) {
     const px = X0 + SKRIPEC.x * P, rp = 0.025 * P, ky = yMiza + R.top - 0.03 * P, pc = ky - B.visinaSkripca * SKRIPEC.dy * P + rp;
     s("path", { d: `M${X0 + 1.2 * P},${yMiza + R.top + 2} L${px},${pc}`, class: "lab-gib-nosilec" }, svg);
     s("circle", { cx: px, cy: pc, r: rp, class: "lab-gib-skripec" }, svg);
+    zavrtiSkripec = napere(svg, px, pc, rp);
     s("circle", { cx: px, cy: pc, r: 1.2, class: "lab-gib-os" }, svg);
     // obešalo z utežicami (gibljivo)
     const og = s("g", {}, svg), ox = px + rp, yo = yTla - SKRIPEC.H0 * P, dh = 0.006 * P, n = B.naObes;

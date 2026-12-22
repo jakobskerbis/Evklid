@@ -1,5 +1,5 @@
 // Fotografski prikaz laboratorija (docs/laboratorij.md »Fotografski prikaz«): vnaprej izrisani sloji iz Blenderja
-// (scripts/lab-foto/, Cycles) namesto risbe za lab-titracija, lab-dokaz in lab-ohm. Privzeto VKLOPLJENO (j, 2026-11-24).
+// (scripts/lab-foto/, Cycles) namesto risbe za lab-titracija, lab-dokaz in lab-ohm. Privzeto vklopljeno zunaj Folia.
 // Modeli poskusov se ne spremenijo: gladino, barvo, vezavo in odčitke še vedno računa model, tu jih le položimo na
 // sliko. Kamera izrisa je ortografska (stalno merilo), zato so sidra v meta.json linearna preslikava mm → enote risbe.
 //   - gladina: slika »polne« posode je odrezana na višini iz modela (spodnji rob meniska), pri valjastih posodah
@@ -9,7 +9,7 @@
 //   - rezerva: dokler slike niso naložene, brez povezave, pri »manj podatkov« (varčevanje s podatki, lite) in ko je
 //     stikalo izklopljeno, ostane risana različica (motor nariše sam, ko risi() vrne false).
 // Stikalo: gumb »Fotografski prikaz« na vrhu kontrol (ne prekrije slike); izbira je v localStorage evklid.lab.foto
-// ("0" = risba, "1" ali brez ključa = fotografija). ?labfoto=0 / ?labfoto=1 jo nastavi.
+// ("0" = risba, "1" = fotografija). V Foliu je brez shranjene izbire prva risba. ?labfoto=0 / ?labfoto=1 jo nastavi.
 import { h, s, label, decZapis } from "./kit.js";
 import SL from "../i18n/sl.js";
 import { icon } from "../icons.js";
@@ -30,7 +30,10 @@ export const varcno = () => {
   const c = typeof navigator !== "undefined" ? navigator.connection : null;
   return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) || (typeof document !== "undefined" && document.documentElement.classList.contains("lite"));
 };
-export const fotoIzbran = () => beri() !== "0";
+export function izberiFoto(izbira, slog) {
+  return izbira === "1" || (izbira !== "0" && slog !== "cist");
+}
+export const fotoIzbran = () => izberiFoto(beri(), typeof document === "undefined" ? null : document.documentElement.dataset?.style);
 export const fotoVklopljen = () => fotoIzbran() && !varcno();
 
 // ---------------------------------------------------------------- nalaganje (leno: šele ko je prikaz vklopljen)

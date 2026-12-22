@@ -607,7 +607,7 @@ export function gibanje(el, { mode = "enakomerno" } = {}) {
       const xk = X(xAt(k));
       if (xk > -4 && xk < 344) s("circle", { cx: xk, cy: 52, r: 3, class: "pt fill-c" }, road);
     }
-    car(road, X(xc), 56, "a", vAt(t) < 0);
+    car(road, X(xc), 56, "a", vAt(t) < 0, (xc - x0) * PX);
     label(road, 336, 12, `t = ${fmt(t, 1)} s · v = ${fmt(vAt(t), 1)} m/s`, "lbl small", "end");
     label(road, 4, 12, "merilo: 20 m", "tick small", "start");
     s("line", { x1: 4, y1: 20, x2: 4 + 20 * PX, y2: 20, class: "axis" }, road);

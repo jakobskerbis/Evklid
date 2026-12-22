@@ -2,7 +2,7 @@
 // Vsaka demonstracija je funkcija (el) => void, ki nariše vse v el.
 // Barve jemljemo iz CSS spremenljivk, da delujejo v svetli in temni temi.
 
-import { tryIt, fmt, tex } from "./sim/kit.js"; // tryIt: »Preizkusi: …« (sim/napis-poskusa.js); fmt, tex: ločilo jezika vmesnika
+import { tryIt, fmt, tex, svgBox } from "./sim/kit.js"; // tryIt: »Preizkusi: …« (sim/napis-poskusa.js); fmt, tex: ločilo jezika vmesnika
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -24,9 +24,6 @@ function s(tag, attrs = {}, parent) {
   return el;
 }
 
-function svgBox(w, hgt, cls = "") {
-  return s("svg", { viewBox: `0 0 ${w} ${hgt}`, class: `demo-svg ${cls}`, role: "img" });
-}
 
 // Drsnik z oznako in prikazano vrednostjo.
 function slider({ label, min, max, step = 1, value, unit = "", digits = 2, onInput }) {
@@ -415,7 +412,13 @@ function nihalo(el) {
     const A = (amp * Math.PI) / 180;
     for (const sgn of [-1, 1]) s("line", { x1: ox, y1: oy, x2: ox + sgn * len * Math.sin(A), y2: oy + len * Math.cos(A), class: "guide" }, svg);
     const bx = ox + len * Math.sin(th), by = oy + len * Math.cos(th);
+    // Lok je v dolžinskem merilu modela, ne dodatna nihajna pot ali meritev.
+    const pero = s("g", { class: "folio-mark", "aria-hidden": "true", "pointer-events": "none" }, svg);
+    const naLoku = (a) => `${ox + len * Math.sin(a)} ${oy + len * Math.cos(a)}`;
+    s("path", { d: `M${naLoku(-A)} A${len} ${len} 0 0 0 ${naLoku(A)}`, class: "folio-arc" }, pero);
+    s("path", { d: "M111 23l1-8 118-1-1 9Z", class: "folio-oak" }, pero);
     s("line", { x1: ox, y1: oy, x2: bx, y2: by, class: "string" }, svg);
+    s("circle", { cx: ox, cy: oy, r: 4, class: "folio-brass" }, pero);
     s("circle", { cx: bx, cy: by, r: 8 * Math.cbrt(m), class: "ball" }, svg);
     const g = PLANETS[planet];
     const T = 2 * Math.PI * Math.sqrt(L / g);

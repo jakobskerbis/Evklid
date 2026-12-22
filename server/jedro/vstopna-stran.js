@@ -74,7 +74,7 @@ export function withSlJedro(html, json) {
 const ZADNJI_SLOG = "account.css";
 // Za account.css, a vseeno pred prvim izrisom: touch.css ima pravila za zgornjo vrstico na tablicah na dotik (761–1240 px,
 // znak »Evklid«, višina vrstice); brez njega bi vrstica ob prihodu sloga poskočila (pregled 3, 19. 11. 2026).
-const PRVI_IZRIS = ["touch.css"];
+const PRVI_IZRIS = ["touch.css", "folio.css"];
 // Slogi pred account.css, ki jih pristajalna stran ne uporablja (brez formul): v <template> na svojem mestu kot slogi za
 // druge zaslone (meritev 21. 11. 2026: manj prenosa in razčlenjevanja pred prvim izrisom na telefonu).
 const PRISTAJALNA_POZNEJE = ["vendor/katex/katex.min.css"];

@@ -165,3 +165,28 @@ test("skupina »Pravilna telesa (Platonova)«: izbira, razlaga, krogli in prerez
   assert.match(iz("prerezIzpis"), /^pravilni desetkotnik/);
   r.dispose();
 });
+
+test("Folio ink: enake mere, mreže, prostornine in prerezi kot običajna telesa", { skip: IMA_THREE ? false : "three ni nameščen" }, async () => {
+  await preveriPodrocje("matematika");
+  const THREE = await import("three");
+  const { zgradi } = await import("../../public/3d/modeli/matematika/telesa.js");
+  for (const telo of ["piramida4", "prizma3", "stozec", "valj", "krogla", "dodekaeder", "prisekan", "paralelepiped"]) {
+    const zacetek = { telo, a: 4, v: 6, r: 3, a1: 5, a2: 2, r1: 4, r2: 2 };
+    const plain = zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek });
+    const ink = zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek: { ...zacetek, folio: "1" } });
+    try {
+      assert.equal(ink.povzetek(), plain.povzetek(), telo);
+      assert.deepEqual(ink.ploskveMreze(), plain.ploskveMreze(), telo + " geometry");
+      assert.deepEqual(ink.nadzor.map((c) => c.id), plain.nadzor.map((c) => c.id));
+      for (const r of [plain, ink]) {
+        r.nadzor.find((c) => c.id === "prerez").ob(true);
+        r.nadzor.find((c) => c.id === "nagib").ob(25);
+      }
+      assert.equal(ink.nadzor.find((c) => c.id === "prerezIzpis").vrednost(), plain.nadzor.find((c) => c.id === "prerezIzpis").vrednost(), telo + " section");
+      if (telo !== "krogla") {
+        for (const r of [plain, ink]) r.nadzor.find((c) => c.id === "razpri").ob(1);
+        assert.deepEqual(ink.ploskveMreze(), plain.ploskveMreze(), telo + " net");
+      }
+    } finally { plain.dispose(); ink.dispose(); }
+  }
+});

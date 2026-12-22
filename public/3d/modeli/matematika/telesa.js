@@ -312,6 +312,7 @@ export function zgradi(THREE, ctx) {
   const NG = visoka ? 12 : 6; // vrstice vzdolž stranic stožca
   const NS = visoka ? 192 : 96; // točke roba prereza okroglih teles
   const zac = ctx.zacetek || {};
+  const ink = String(zac.folio) === "1"; // rendering only; coordinates, measures and controls are unchanged
   const stevilo = (k, lo, hi, def) => { const x = Number(zac[k]); return zac[k] != null && Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : def; };
   const S = {
     telo: [...MOZNOSTI, ...PLATON_MOZ].some(([v]) => v === zac.telo) ? zac.telo : "kocka",
@@ -355,18 +356,46 @@ export function zgradi(THREE, ctx) {
   // Ploskve: neprosojne so rahlo lakirane in ob robovih nežno potemnjene (razdalja do roba je v atributih robA/robB,
   // glej robVrednosti); prosojne so svetlo obarvano steklo: skoraj prozorne, ob robovih in pod poševnim kotom svetlejše.
   const BIG = 1e4; // »ni roba«
-  const RJ = { uSteklo: { value: 0 }, uAOw: { value: 1 }, uAO: { value: 0.24 }, uOdt: { value: 0 } };
+  const RJ = { uSteklo: { value: 0 }, uAOw: { value: 1 }, uAO: { value: 0.24 }, uOdt: { value: 0 }, uInk: { value: ink ? 1 : 0 } };
   function obPrevajanju(sh) {
     Object.assign(sh.uniforms, RJ, { uZadaj: { value: this.side === THREE.BackSide ? 1 : 0 } });
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nattribute vec4 robA;\nattribute vec4 robB;\nvarying vec4 vRobA;\nvarying vec4 vRobB;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRobA = robA; vRobB = robB;");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform float uSteklo, uAOw, uAO, uOdt, uZadaj;\nvarying vec4 vRobA;\nvarying vec4 vRobB;")
+      .replace("#include <common>", "#include <common>\nuniform float uSteklo, uAOw, uAO, uOdt, uZadaj, uInk;\nvarying vec4 vRobA;\nvarying vec4 vRobB;")
       .replace("#include <color_fragment>", `#include <color_fragment>
         float dRob = vRobB.w < 0.0 ? -vRobB.w - length(vRobA.xy) : min(min(min(vRobA.x, vRobA.y), min(vRobA.z, vRobA.w)), min(vRobB.x, vRobB.y));
         float kRob = 1.0 - smoothstep(0.0, uAOw, max(dRob, 0.0));
-        diffuseColor.rgb *= (1.0 - uAO * kRob * (1.0 - uSteklo)) * (1.0 + uOdt * vRobB.z);`)
+        diffuseColor.rgb *= (1.0 - uAO * kRob * (1.0 - uSteklo)) * (1.0 + uOdt * vRobB.z);
+        // Printed hatch changes color only, never vertex positions or hidden edge geometry.
+        // Keep the original hatch term for the material contract; add graphite layers
+        // after normal evaluation so shade density follows actual surface lighting.
+        float hatch = 0.0;
+        diffuseColor.rgb *= 1.0 - uInk * (1.0 - uSteklo) * hatch;`)
+      .replace("#include <opaque_fragment>", ` 
+        if (uInk > 0.5 && uSteklo < 0.5) {
+          // Luminance of the actual lit surface, not a random dark overlay.
+          float shade = clamp(1.0 - dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722)) * 1.65, 0.0, 1.0);
+          vec2 p = gl_FragCoord.xy;
+          float grain = fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453);
+          float drift = 0.21 * sin(p.y * 0.09) + 0.13 * sin(p.x * 0.17);
+          float h1 = (p.x + 0.73 * p.y) / 5.8 + drift;
+          float h2 = (p.x - 0.92 * p.y) / 7.7 + 0.15 * sin(p.y * 0.12);
+          float h3 = (p.x + 0.19 * p.y) / 4.6 + 0.16 * sin(p.x * 0.11);
+          float a1 = max(fwidth(h1), 0.001);
+          float a2 = max(fwidth(h2), 0.001);
+          float a3 = max(fwidth(h3), 0.001);
+          float s1 = 1.0 - smoothstep(0.10, 0.10 + a1, abs(fract(h1) - 0.5));
+          float s2 = 1.0 - smoothstep(0.09, 0.09 + a2, abs(fract(h2) - 0.5));
+          float s3 = 1.0 - smoothstep(0.07, 0.07 + a3, abs(fract(h3) - 0.5));
+          float graphite = s1 * smoothstep(0.12, 0.65, shade) * 0.29
+                         + s2 * smoothstep(0.40, 0.86, shade) * 0.26
+                         + s3 * smoothstep(0.68, 0.98, shade) * 0.18;
+          graphite *= 0.68 + 0.32 * grain;
+          outgoingLight = mix(outgoingLight, vec3(0.035, 0.029, 0.023), clamp(graphite + 0.045 * grain * shade, 0.0, 0.70));
+        }
+        #include <opaque_fragment>`)
       .replace("#include <premultiplied_alpha_fragment>", `#include <premultiplied_alpha_fragment>
         if (uSteklo > 0.5) {
           float nv = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);
@@ -387,17 +416,17 @@ export function zgradi(THREE, ctx) {
   const mOsnF = ploskevMat("#5C8BF2", THREE.FrontSide), mOsnB = ploskevMat("#3E5DA6", THREE.BackSide);
   const mPlF = ploskevMat("#E8973A", THREE.FrontSide), mPlB = ploskevMat("#9A6428", THREE.BackSide);
   // [material, barva neprosojno, barva steklo]
-  const BARVE = [[mOsnF, "#5C8BF2", "#A9C6FF"], [mOsnB, "#3E5DA6", "#5D7BC0"], [mPlF, "#E8973A", "#FFD39A"], [mPlB, "#9A6428", "#B58955"]];
+  const BARVE = ink ? [[mOsnF, "#b8b8ac", "#89b2ab"], [mOsnB, "#8d9087", "#6e8f89"], [mPlF, "#c7b9a0", "#e7bb80"], [mPlB, "#9d8e77", "#c59768"]] : [[mOsnF, "#5C8BF2", "#A9C6FF"], [mOsnB, "#3E5DA6", "#5D7BC0"], [mPlF, "#E8973A", "#FFD39A"], [mPlB, "#9A6428", "#B58955"]];
   const mDuh = new THREE.MeshBasicMaterial({ color: "#AFC4FF", transparent: true, opacity: 0.1, depthWrite: false, side: THREE.FrontSide, clippingPlanes: duhKlipi });
-  const mRob = new THREE.MeshStandardMaterial({ color: "#F1F4FF", roughness: 0.35, metalness: 0.05, transparent: true, opacity: 1 });
+  const mRob = new THREE.MeshStandardMaterial({ color: ink ? "#211914" : "#F1F4FF", roughness: ink ? 1 : 0.35, metalness: ink ? 0 : 0.05, transparent: true, opacity: 1 });
   // skrite robove rišemo črtkano (črtice sestavimo sami, neodvisno od gonilnika)
-  const mSkrit = new THREE.LineBasicMaterial({ color: "#DCE4F7", transparent: true, opacity: 0.8, depthWrite: false, depthFunc: THREE.GreaterDepth });
-  const mKonV = new THREE.MeshStandardMaterial({ color: "#7CE0B5", roughness: 0.4, transparent: true, opacity: 1 });
-  const mKonS = new THREE.LineBasicMaterial({ color: "#7CE0B5", transparent: true, opacity: 0.9, depthWrite: false, depthFunc: THREE.GreaterDepth });
+  const mSkrit = new THREE.LineBasicMaterial({ color: ink ? "#6b4c37" : "#DCE4F7", transparent: true, opacity: 0.8, depthWrite: false, depthFunc: THREE.GreaterDepth });
+  const mKonV = new THREE.MeshStandardMaterial({ color: ink ? "#216b65" : "#7CE0B5", roughness: 0.4, transparent: true, opacity: 1 });
+  const mKonS = new THREE.LineBasicMaterial({ color: ink ? "#216b65" : "#7CE0B5", transparent: true, opacity: 0.9, depthWrite: false, depthFunc: THREE.GreaterDepth });
   const mNevidno = new THREE.MeshBasicMaterial({ visible: false });
   // šrafura prereza (kot v učbeniku): poševne črte, izračunane v senčilniku (ostre in brez valovanja pri vsaki velikosti)
   const mPrerez = new THREE.ShaderMaterial({
-    uniforms: { uBarva: { value: new THREE.Color("#D94A72") }, uCrta: { value: new THREE.Color("#F7B9CB") } },
+    uniforms: { uBarva: { value: new THREE.Color(ink ? "#8f3326" : "#D94A72") }, uCrta: { value: new THREE.Color(ink ? "#e9c2a0" : "#F7B9CB") } },
     vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
     fragmentShader: `uniform vec3 uBarva, uCrta; varying vec2 vUv;
       void main() {
@@ -408,9 +437,9 @@ export function zgradi(THREE, ctx) {
       }`,
     side: THREE.DoubleSide, transparent: true,
   });
-  const mPrerezRob = new THREE.MeshStandardMaterial({ color: "#FFD3DF", roughness: 0.4, transparent: true, opacity: 1 });
+  const mPrerezRob = new THREE.MeshStandardMaterial({ color: ink ? "#852d24" : "#FFD3DF", roughness: 0.4, transparent: true, opacity: 1 });
   const mRavnina = new THREE.MeshBasicMaterial({ color: "#9FB6FF", transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 });
-  const mRavninaRob = new THREE.LineBasicMaterial({ color: "#B8C9FF", transparent: true, opacity: 0.7 });
+  const mRavninaRob = new THREE.LineBasicMaterial({ color: ink ? "#365f78" : "#B8C9FF", transparent: true, opacity: 0.7 });
 
   const praznaGeo = () => new THREE.BufferGeometry();
   const mesh = (geo, mat, ro) => { const m = new THREE.Mesh(geo, mat); m.renderOrder = ro; m.frustumCulled = false; return m; };
@@ -464,7 +493,7 @@ export function zgradi(THREE, ctx) {
   const obrisPlatno = document.createElement("canvas"); obrisPlatno.width = obrisPlatno.height = TS;
   const sencaTex = new THREE.CanvasTexture(sencaPlatno); sencaTex.flipY = false; // vrstica platna = z
   const mTla = new THREE.ShaderMaterial({
-    uniforms: { uSenca: { value: sencaTex }, uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uKorak: { value: 1 }, uVelik: { value: 5 }, uMoc: { value: 1 }, uBarva: { value: new THREE.Color("#A9BCE8") } },
+    uniforms: { uSenca: { value: sencaTex }, uC: { value: new THREE.Vector2() }, uR: { value: 1 }, uKorak: { value: 1 }, uVelik: { value: 5 }, uMoc: { value: 1 }, uBarva: { value: new THREE.Color(ink ? "#796c58" : "#A9BCE8") } },
     vertexShader: "uniform vec2 uC; uniform float uR; varying vec2 vP; void main() { vP = uC + position.xz * uR; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
     fragmentShader: `uniform sampler2D uSenca; uniform vec2 uC; uniform float uR, uKorak, uVelik, uMoc; uniform vec3 uBarva; varying vec2 vP;
       float mreza(float k, float deb) {
@@ -488,7 +517,7 @@ export function zgradi(THREE, ctx) {
 
   // Obris začetne velikosti: robovi telesa, kot je bilo izbrano. Ko spreminjaš mere, ostane na mestu (v cm, na isti
   // podlagi), zato vidiš, koliko je telo zraslo ali se skrčilo, tudi ko se merilo prilagodi.
-  const mObris = new THREE.LineBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: 0.65, depthTest: false, depthWrite: false });
+  const mObris = new THREE.LineBasicMaterial({ color: ink ? 0x7d6953 : 0xdfe8ff, transparent: true, opacity: 0.65, depthTest: false, depthWrite: false });
   // prazna lega že na začetku: ob začetku z razprto mrežo (?razpri=1) obrisa še ni, žarek za točke pa ga vseeno preveri
   const obrisZac = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([], 3)), mObris); obrisZac.name = "obris-zacetka"; obrisZac.renderOrder = 7; obrisZac.visible = false; obrisZac.frustumCulled = false;
   telo.add(obrisZac);
@@ -498,8 +527,8 @@ export function zgradi(THREE, ctx) {
   // trikotnih/šestkotnih osnovnih ploskvah v središču osnovne ploskve), x proti gledalcu,
   // y v desno, z navzgor (desnosučni sistem kot v učbeniku), telo leži v prvem oktantu. Številke so v cm, na koncih
   // telesa so poudarjene črtice z mero (npr. 4 na osi x), zato se ob drsnikih spreminjajo skupaj s telesom.
-  const OS_BARVE = [new THREE.Color("#FF8A7A"), new THREE.Color("#7CE0B5"), new THREE.Color("#7FA8FF")]; // x, y, z
-  const OS_HEX = ["#FF8A7A", "#7CE0B5", "#7FA8FF"];
+  const OS_HEX = ink ? ["#a13d30", "#21665b", "#315e86"] : ["#FF8A7A", "#7CE0B5", "#7FA8FF"];
+  const OS_BARVE = OS_HEX.map((c) => new THREE.Color(c)); // x, y, z
   const mOs = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, transparent: true, opacity: 0.95 });
   const osiCev = new THREE.InstancedMesh(cevGeo, mOs, 96); osiCev.count = 0; osiCev.frustumCulled = false; osiCev.renderOrder = 2; osiCev.name = "koordinatne-osi";
   const osiKonGeo = new THREE.ConeGeometry(1, 1, visoka ? 14 : 10);
@@ -518,7 +547,7 @@ export function zgradi(THREE, ctx) {
     c.width = w; c.height = h;
     if (g) {
       g.font = `${ime ? "italic 700" : "700"} ${fs}px ${PISAVA}`; g.textAlign = "center"; g.textBaseline = "middle";
-      g.lineJoin = "round"; g.lineWidth = 8; g.strokeStyle = "rgba(11,15,22,0.9)"; g.strokeText(besedilo, w / 2, h / 2 + 2);
+      g.lineJoin = "round"; g.lineWidth = 8; g.strokeStyle = ink ? "#f3e7d0" : "rgba(11,15,22,0.9)"; g.strokeText(besedilo, w / 2, h / 2 + 2);
       g.fillStyle = barva; g.fillText(besedilo, w / 2, h / 2 + 2);
     }
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
@@ -535,7 +564,7 @@ export function zgradi(THREE, ctx) {
 
   // ---------- napisi (sprite) ----------
   const napisi = new Map();
-  const PISAVA = '"Instrument Sans", system-ui, sans-serif';
+  const PISAVA = ink ? "Georgia, serif" : '"Instrument Sans", system-ui, sans-serif';
   function napis(glavno, pod = "", barva = "#FFFFFF", poudarek = "#6E9BFF", st = 0) {
     const kljuc = glavno + "|" + pod + "|" + barva + "|" + st;
     if (napisi.has(kljuc)) return napisi.get(kljuc);
@@ -549,10 +578,10 @@ export function zgradi(THREE, ctx) {
     }
     c.width = w; c.height = h;
     if (g) {
-      g.fillStyle = "rgba(11,15,22,0.80)"; g.strokeStyle = poudarek; g.lineWidth = 3;
+      g.fillStyle = ink ? "#f3e7d0" : "rgba(11,15,22,0.80)"; g.strokeStyle = ink ? "#5d4837" : poudarek; g.lineWidth = 3;
       const r = 22; g.beginPath(); g.moveTo(r, 2); g.lineTo(w - r, 2); g.quadraticCurveTo(w - 2, 2, w - 2, r); g.lineTo(w - 2, h - r); g.quadraticCurveTo(w - 2, h - 2, w - r, h - 2);
       g.lineTo(r, h - 2); g.quadraticCurveTo(2, h - 2, 2, h - r); g.lineTo(2, r); g.quadraticCurveTo(2, 2, r, 2); g.closePath(); g.fill(); g.stroke();
-      g.fillStyle = barva; g.textBaseline = "alphabetic";
+      g.fillStyle = ink ? "#30221a" : barva; g.textBaseline = "alphabetic";
       g.font = `italic 600 ${fs}px ${PISAVA}`; const w1 = g.measureText(glavno).width;
       g.font = `italic 600 ${fp}px ${PISAVA}`; const w2 = pod ? g.measureText(pod).width + 2 : 0;
       const x0 = (w - w1 - w2) / 2;
@@ -1014,7 +1043,7 @@ export function zgradi(THREE, ctx) {
     // vklopljeno: prosojne ploskve, vsi robovi vidni (robove rišemo prej, ploskve jih le obarvajo)
     const pro = S.prosojno;
     RJ.uSteklo.value = pro ? 1 : 0; RJ.uAOw.value = 0.07 / s; RJ.uOdt.value = Math.min(1, e * 4);
-    for (const [m, neprosojna, steklo] of BARVE) { m.color.set(pro ? steklo : neprosojna); m.depthWrite = !pro; m.roughness = pro ? 0.15 : 0.4; m.clearcoat = pro ? 0.8 : 0.3; }
+    for (const [m, neprosojna, steklo] of BARVE) { m.color.set(pro ? steklo : neprosojna); m.depthWrite = !pro; m.roughness = pro ? 0.15 : ink ? 0.96 : 0.4; m.clearcoat = pro ? 0.8 : ink ? 0 : 0.3; }
     mTla.uniforms.uMoc.value = pro ? 0.45 : 1;
     robovi.renderOrder = oglisca.renderOrder = konV.renderOrder = pro ? -1 : 3;
     skrite.visible = !pro; konS.visible = !pro && konN > 0;
@@ -1208,7 +1237,7 @@ export function zgradi(THREE, ctx) {
     };
     h.clearRect(0, 0, TS, TS);
     const OD = TS * 4; // senco narišemo z zamikom, obris pa izven platna (shadowBlur deluje v vseh brskalnikih)
-    for (const [samoStik, blur, alfa] of [[false, 22, 0.42], [true, 6, 0.38]]) {
+    for (const [samoStik, blur, alfa] of (ink ? [[false, 28, 0.20], [false, 12, 0.25], [true, 3, 0.43]] : [[false, 22, 0.42], [true, 6, 0.38]])) {
       obris(samoStik);
       h.save(); h.shadowColor = `rgba(0,0,0,${alfa})`; h.shadowBlur = blur; h.shadowOffsetX = OD; h.drawImage(obrisPlatno, -OD, 0); h.restore();
     }

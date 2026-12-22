@@ -4,6 +4,7 @@
 // in pogon simulacij »3d-<id>« v lekcijah (public/3d/sim.js).
 import { THREE, ustvariSceno, kakovostNaprave, studioNaprave, gibanje, poveziGumbVrtenja } from "./scena.js";
 import { obsegVidnega, vKadru, vidnaKrogla } from "./kader.js";
+import { risaniPogled } from "../folio/sencenje.js";
 import { skoziLupino } from "./izbira.js";
 import { mrezeOvojev, okvirDela as okvirDelaVSvetu } from "./ovoji.js";
 import { t, dodajIzvirnik } from "/i18n.js";
@@ -80,6 +81,13 @@ const stevilo = (v, korak) => Number(v).toFixed(decimalke(korak)).replace(".", "
 export function odpriModel(el, mod, opts = {}) {
   const { info, zgradi } = mod;
   const zacetek = { ...(opts.zacetek || {}) };
+  const visokiKontrast = window.matchMedia("(forced-colors: active)");
+  const rokopis = () => (document.documentElement.dataset?.style || "cist") === "cist"
+    && !document.documentElement.classList.contains("lite") && !visokiKontrast.matches;
+  const pero = { value: Number(rokopis()) };
+  if (info.id === "telesa" && zacetek.folio == null && pero.value)
+    zacetek.folio = "1";
+  const folioInk = info.id === "telesa" && String(zacetek.folio) === "1";
   let kit = null;
   let model = null;
   let izbran = null;
@@ -91,9 +99,21 @@ export function odpriModel(el, mod, opts = {}) {
   let casIzpisa = 0;
   let cas = 0;
   const pocisti = [];
+  function spremeniSlog() {
+    pero.value = Number(rokopis());
+    if (pero.value && info.id !== "telesa") risaniPogled(THREE, model, pero);
+    kit?.narisi();
+  }
+  window.addEventListener("evklid:theme", spremeniSlog);
+  visokiKontrast.addEventListener?.("change", spremeniSlog);
+  pocisti.push(() => {
+    window.removeEventListener("evklid:theme", spremeniSlog);
+    visokiKontrast.removeEventListener?.("change", spremeniSlog);
+  });
 
   el.replaceChildren();
   el.classList.add("k3", "k3-pregled");
+  el.classList.toggle("k3-ink", folioInk);
   const oder = mk("div", "k3-oder-ovoj");
   const povzetekEl = mk("div", "k3-povzetek");
   povzetekEl.hidden = true;
@@ -957,7 +977,7 @@ export function odpriModel(el, mod, opts = {}) {
     } catch {}
     if (model?.group) kit?.scene.remove(model.group);
     if (!kit) {
-      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true });
+      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true, ...(folioInk ? { ozadje: 0xf3e7d0 } : {}) });
       poveziGumbVrtenja(btnVrtenje, kit, icon, t);
       oder.append(orodja, povzetekEl);
       kit.naTap((ndc) => {
@@ -1001,7 +1021,7 @@ export function odpriModel(el, mod, opts = {}) {
           return true;
         }),
       );
-      if (kit.kakovost === "visoka") kit.pripraviAO(0.3);
+      if (kit.kakovost === "visoka" && !folioInk) kit.pripraviAO(0.3);
       if (opts.stran) {
         // Namig na odru, dokler se ga prvič ne dotakneš (kot v atlasu).
         const grob = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
@@ -1182,6 +1202,7 @@ export function odpriModel(el, mod, opts = {}) {
     // (mrežnica, mešički, nefron, režnjič so segali podnjo, ocena posnetkov 18. 11.), zato zamik tudi tam.
     const organi = opts.stran && (model.postavitev === "organ" || info.podrocje === "organi");
     kit.zamikZgoraj?.(organi ? (matchMedia("(max-width: 480px)").matches ? 48 : 40) : 0);
+    if (info.id !== "telesa" && pero.value) risaniPogled(THREE, model, pero);
     if (model.group) kit.scene.add(model.group);
     kit.nastaviOkolje(model.okolje === "studio" ? "studio" : "soba");
     kit.nastaviLuci(model.luci !== false);

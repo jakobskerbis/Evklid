@@ -193,6 +193,11 @@ export function beaker(svg, x, y, w, hgt, level, color, { opacity = 1 } = {}) {
   const top = y + hgt - level;
   const liquid = s("rect", { x: x + 2, y: top, width: w - 4, height: level - 2, rx: 3, style: `fill:${color};opacity:${opacity}`, class: "liquid" }, svg);
   s("path", { d: `M${x - 4} ${y} L${x} ${y + 4} L${x} ${y + hgt - 6} Q${x} ${y + hgt} ${x + 6} ${y + hgt} L${x + w - 6} ${y + hgt} Q${x + w} ${y + hgt} ${x + w} ${y + hgt - 6} L${x + w} ${y + 4} L${x + w + 4} ${y}`, class: "beaker" }, svg);
+  if (w >= 28 && hgt >= 28) {
+    // Bel odsev na robu čaše ne določa meniska. Gladino in barvo še naprej poda model.
+    const d = `M${x + 5} ${y + 8}v${(hgt - 14) * .68} m${w - 10} 0v${(hgt - 14) * .2}`;
+    s("path", { d, class: "folio-mark folio-glint", "aria-hidden": "true", "pointer-events": "none" }, svg);
+  }
   return { liquid, top };
 }
 

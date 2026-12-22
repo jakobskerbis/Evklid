@@ -259,8 +259,13 @@ export function maturaPonudbaHtml(t, settings) {
 export function pathUnitsHtml(t, p) {
   const NODE = nodeNames(t);
   const LEVEL_NAMES = levelNames(t);
+  // Folio cover: aggregate real progress, using the same topic selection as each unit.
+  const relevant = p.units.flatMap((u) => u.topics.some((tp) => tp.practice) ? u.topics.filter((tp) => tp.practice) : u.topics);
+  const completed = relevant.filter((tp) => tp.status === "mastered").length;
+  const summary = t("unit.progress", { done: completed, total: relevant.length });
+  const cover = `<div class="folio-index-intro"><div class="folio-index-copy"><h2>${escN(t("path.label"))}</h2><p>${escN(summary)}</p>${relevant.length ? `<progress class="folio-index-progress" value="${completed}" max="${relevant.length}" aria-label="${escN(summary)}"></progress>` : ""}</div><img class="folio-index-art" src="/folio/compass.svg" alt="" width="180" height="160" decoding="async"></div>`;
   return (
-    `<div class="legend">${["mastered", "learning", "due"].map((k) => `<span class="lg ${k}">${icon(NODE[k][0])}${NODE[k][1]}</span>`).join("")}</div>` +
+    cover + `<div class="legend">${["mastered", "learning", "due"].map((k) => `<span class="lg ${k}">${icon(NODE[k][0])}${NODE[k][1]}</span>`).join("")}</div>` +
     p.units
       .map((u, ui) => {
         const rel = u.topics.filter((t) => t.practice).length ? u.topics.filter((t) => t.practice) : u.topics;

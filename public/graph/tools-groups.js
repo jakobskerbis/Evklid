@@ -6,7 +6,7 @@ export const TOOL_GROUPS = {
   MAT: [
     ["alg", ["eq", "complex", "matrix", "base"]],
     ["ana", ["calc", "table", "ode"]],
-    ["geo", ["vec", "plot3"]],
+    ["geo", ["vec", "plot3", "telesa"]],
     ["stat", ["stats", "sheet", "tests", "prob", "trials"]],
     ["fin", ["tvm"]],
   ],

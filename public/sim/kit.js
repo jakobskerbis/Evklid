@@ -100,7 +100,8 @@ let uid = 0;
 export function svgBox(w, hgt, cls = "") {
   const svg = s("svg", { viewBox: `0 0 ${w} ${hgt}`, class: `demo-svg ${cls}`, role: "img" });
   svg.uid = `s${++uid}`;
-  if (cls.includes("lab-")) vstavi(); // ozadje in materiali laboratorija (slog in <defs> enkrat na stran)
+  // Šrafura in črnilo sta skupna simulacijam in skicam. Nobenih kopij ob vsakem premiku.
+  if (cls.includes("lab-") || document.documentElement?.dataset?.style === "cist") vstavi();
   return svg;
 }
 

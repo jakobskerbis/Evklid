@@ -799,6 +799,7 @@ async function renderLesson(topicId, name = "") {
   </section>`;
   box.innerHTML = `<div class="tb-lesson-grid${demoHtml ? " has-side" : ""}"><div class="tb-main">
     <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(t("nav.textbook"))}</button>
+    <span class="folio-study" aria-hidden="true"></span>
     <p class="muted tb-crumb">${esc(L.pathLabel)}${LOCILO}${esc(L.unit)}</p>
     <h1 class="tb-title">${esc(L.name)}</h1>
     <div class="tb-tools">${lesson ? gradivaMenu : ""}${reportBtn}</div>
@@ -810,6 +811,9 @@ async function renderLesson(topicId, name = "") {
     ${stepMode ? `<div class="tb-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${steps.length}" aria-label="${esc(t("tb.steps.count", { n: 1, m: steps.length }))}"><span></span></div>${stepsHtml}${nextHtml}` : `${sectionHtml()}${fallback}${checksHtml()}${nextHtml}`}
     </div><aside class="tb-side">${demoHtml}</aside></div>${stepper}`;
   placeDemos(box);
+  const study = box.querySelector(".folio-study");
+  if (study && !document.documentElement.classList.contains("lite"))
+    import("./folio/studije.js").then(({ ozivi }) => ozivi(study, lessonSubject || L.path || L.id)).catch(() => study.remove());
   window.scrollTo(0, 0);
   // Gradiva (povzetek na eni strani, branje na glas, delovni list) naložimo zraven.
   const gr = box.querySelector(".tb-gradiva");

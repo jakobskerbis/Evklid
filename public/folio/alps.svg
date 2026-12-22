@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="131" viewBox="0 0 490 131" fill="none" stroke="#39291d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<!-- A strip of the Julian Alps, drawn to sit on the bottom edge of the page. -->
+<defs>
+ <pattern id="rock" width="4" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+  <path d="M1 0v7" stroke-width=".9"/>
+ </pattern>
+ <g id="fir">
+  <path d="M0 0l-5 18 3-2-7 12 5-2-9 13 7-3-10 14 14-4v8h4v-8l13 3-8-13 6 2-9-13 5 2-7-11 4 2z" fill="#376354"/>
+  <path d="M0 10v35m-4-18 4 5m5 3-5 5" stroke="#f0d496" stroke-width="1.1"/>
+ </g>
+</defs>
+<circle cx="293" cy="58" r="44" fill="#e59450" stroke="none"/>
+<path d="M292 3v6m-20 1 2 4m-22 8 5 4m-18 13 6 1m76-32-3 6m14 11 9-6m-1 19 5-1" stroke="#ce7546" stroke-width="2.4"/>
+<path d="M322 52h101q-2-6-13-5-7-11-18-6-4-10-19-9t-19 13q-19-2-32 7zM84 55h80q-6-5-17-5-1-11-19-12-10 1-17 11-18-2-27 6z" fill="#ffefcb" stroke-width="1.3"/>
+<path d="M93 60h24m-6 4h13m263-7h50M77 36q5-4 11 4 0-8 9-9m-45-5q9-4 16 4 0-8 10-10m279-1q10-2 14 5 3-7 9-7"/>
+<path fill="#faeac7" d="M0 116l66-33 38 3 32-19 18-3 35-31 13-1 15-17 11 7 9-10 55 54 28-14 40 22 17-11 27 19 21-5 75 37v20H0z"/>
+<path fill="#b6bfaf" d="M153 99l29-48 21-18 13-17-4 20 24-23 4 27 8-7 43 33 12 16 17-29 3 21 17 2 9 23 27-34 25 36 42-10 44 31z" stroke="none"/>
+<path fill="url(#rock)" d="M162 96l28-38 17-23 9-17-4 23 24-28-18 50 16-10-20 46 49-41 27 18 12 10 18-32 5 35 44-14-19 34z" stroke="none"/>
+<path d="M99 100l42-24-9 12 33-14 25-41-6 24 20-23-21 44 31-37 23-28-14 35 13-11-11 25 18-16 7 13 16 3 26 6m-141 31 32-28-2 8 21-12-9 17 28-22m80 19 19-28-2 21 9-6 12 18m-65-5 32 14 24 2m25-10 23-23 6 17 8-6 10 16" stroke-width="1.45"/>
+<path fill="#729281" d="M20 110q31-32 86-25 41 6 75 18 34-10 68-7 59 12 98-5 53-18 101 4l46 17v24H20z"/>
+<path fill="#efd393" d="M-2 102q47-23 100 0 48 19 105 3 58-19 108-3t91 8q39-15 90-7v30H0z"/>
+<path d="M204 114q33-11 53-9m-137 9q28 4 60-1m-13 8 48-6m-37 12 74-11m-81-6-14 2m117 4 25-2m-5 8 19-4m97 2 44-4" stroke-width="1.2"/>
+<path fill="#fff1d2" d="M347 96l26-17 17 20v17l-39 4-12-6V96z"/>
+<path fill="#b34930" d="M331 97l15-19 27-1 19 21h-6l-13-14-14 15z"/>
+<path d="M345 98v17l13 4V99m-17-5 12-15m-4 16 12-16m-6 16 12-16m-20 2v-9h6v5m13 28h3m12-1h2m-8 12v-9" stroke-width="2.2"/>
+<use href="#fir" transform="translate(79 75) scale(.8)"/><use href="#fir" transform="translate(49 51) scale(1.34)"/>
+<use href="#fir" transform="translate(20 78) scale(.9)"/><use href="#fir" transform="translate(102 88) scale(.55)"/>
+<use href="#fir" transform="translate(432 64) scale(1.1)"/><use href="#fir" transform="translate(409 78) scale(.7)"/>
+<use href="#fir" transform="translate(462 40) scale(1.65)"/>
+<path fill="#426653" d="M-3 115q57-4 143 17H0zm294 19q110-12 200-28v28z"/>
+<path d="M3 119l55 5m309 7 79-14m-8 6 40-6" stroke="#f2d89d" stroke-width="1.1"/>
+</svg>
