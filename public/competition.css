@@ -144,7 +144,7 @@
   .pp-row { grid-template-columns: 1fr; }
   .pp-expl { grid-column: 1; }
   .pp-files { display: grid; grid-template-columns: 1fr 1fr; }
-  .pp-files > :is(a, button, label) { display: flex; justify-content: flex-start; min-width: 0; margin: 0; padding-inline: 10px !important; text-align: start; white-space: normal; }
+  .pp-files > :is(a, button, label) { display: flex; justify-content: flex-start; min-width: 0; margin: 0; padding-inline: 10px !important; text-align: start; white-space: normal; text-wrap: balance; }
   .pp-files > .pp-ours { grid-column: 1 / -1; }
   .pp-file > svg.i:last-child { margin-inline-start: auto; }
 }
