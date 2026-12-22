@@ -3,7 +3,7 @@
 import { tx } from "./mat.js";
 import { EQUATIONS, atomCount } from "./kem.js";
 import { qty, dat } from "./oblike-pomocniki.js";
-import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, EL20, el, IONI, naboj, lupine, protone, nevtrone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
+import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, EL20, el, IONI, naboj, nabojOzn, lupine, protone, nevtrone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
 
 const MOLEKUL = ["molekula", "molekuli", "molekule", "molekul"];
 const vMolekulah = (n) => (n === 1 ? "v $1$ molekuli" : `v $${n}$ molekulah`);
@@ -596,7 +596,7 @@ const REAKCIJA = {
   3: [
     (r) => {
       const [Aime, Arod, Bime, Brod, Crod, a, b] = r.pick(MASNA);
-      const mA = r.int(3, 60);
+      const mA = r.int(12, 60);
       const mC = (mA * (a + b)) / a;
       return st({
         text: `${Aime[0].toUpperCase()}${Aime.slice(1)} in ${Bime} reagirata v masnem razmerju približno $${a} : ${b}$. Koliko gramov ${Crod} nastane iz $${mA}\\ \\mathrm{g}$ ${Arod}, če je ${Brod} dovolj? Zaokroži na eno decimalko.`,
@@ -657,7 +657,9 @@ const ZA_F = [
   ["atom, ki odda elektron, postane negativen ion", "Ko atom odda elektron, ima več protonov kot elektronov, zato je ion pozitiven."],
 ];
 // Naravni izotopi: [ime v rodilniku, simbol, A1, delež v %, A2]
-const IZOTOPI = [["klora", "Cl", 35, 75.8, 37], ["bakra", "Cu", 63, 69.2, 65], ["bora", "B", 10, 19.9, 11], ["galija", "Ga", 69, 60.1, 71], ["broma", "Br", 79, 50.7, 81], ["srebra", "Ag", 107, 51.8, 109], ["litija", "Li", 6, 7.6, 7]];
+// brez parov, pri katerih je navadno povprečje obeh masnih števil kar zaokrožen pravi rezultat (Cu, Ga, Br, Ag, In):
+// napaka »64« bi dobila odgovor »izračun je pravilen, popravi zaokroževanje«
+const IZOTOPI = [["klora", "Cl", 35, 75.8, 37], ["bora", "B", 10, 19.9, 11], ["litija", "Li", 6, 7.6, 7], ["kalija", "K", 39, 93.3, 41]];
 const jedro = (e, A = e.A) => `\\mathrm{^{${A}}_{${e.Z}}${e.s}}`;
 
 const atomIzDelcev = (r) => {
@@ -682,20 +684,21 @@ const nabojIona = (r) => {
   const [s, q] = r.pick(IONI);
   const e = el(s);
   const nev = e.A - e.Z;
-  return st({
-    text: `Delec ima ${protone(e.Z)}, ${nevtrone(nev)} in ${elektrone(e.Z - q)}. Kolikšen je njegov naboj? Zapiši s predznakom.`,
-    value: q,
-    mistakes: [
-      [-q, "Naboj je število protonov minus število elektronov: več elektronov pomeni negativen naboj."],
-      [e.Z - nev, "Nevtroni nimajo naboja; primerjaj protone in elektrone."],
-      [0, "Števili protonov in elektronov nista enaki, zato delec ni nevtralen."],
+  const p = Math.abs(q);
+  const druga = p === 1 ? 2 : p - 1;
+  // izbira, ne vpis: kemijski zapis naboja je »1−«, vpisano število pa ima predznak spredaj
+  return vpr(
+    r,
+    `Delec ima ${protone(e.Z)}, ${nevtrone(nev)} in ${elektrone(e.Z - q)}. Kolikšen je njegov naboj?`,
+    nabojOzn(q),
+    [
+      [nabojOzn(-q), `Naboj je število protonov minus število elektronov: več ${q > 0 ? "protonov pomeni pozitiven" : "elektronov pomeni negativen"} naboj.`],
+      ["0", "Števili protonov in elektronov nista enaki, zato delec ni nevtralen."],
+      [nabojOzn(q > 0 ? druga : -druga), `Znova odštej: razlika med številoma protonov in elektronov je ${p}.`],
     ],
-    hint: "Proton ima naboj +1, elektron −1, nevtron je brez naboja.",
-    given: [`N(p^+) = ${e.Z}`, `N(n^0) = ${nev}`, `N(e^-) = ${e.Z - q}`],
-    find: ["q"],
-    formula: "q = N(p^+) - N(e^-)",
-    solution: `$q = N(p^+) - N(e^-) = ${e.Z} - ${e.Z - q} = ${naboj(q)}$`,
-  });
+    "Proton ima naboj +1, elektron −1, nevtron je brez naboja.",
+    `$q = N(p^+) - N(e^-) = ${e.Z} - ${e.Z - q} = ${naboj(q)}$, zato je naboj ${nabojOzn(q)}.`,
+  );
 };
 const kateriElement = (r) => {
   const e = r.pick(EL20.slice(2));

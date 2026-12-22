@@ -2,7 +2,7 @@
 // Prvi del 8. razreda je v oblike-kem-os8.js.
 import { tx } from "./mat.js";
 import { qty, dat } from "./oblike-pomocniki.js";
-import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, el, IONI, naboj, protone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
+import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, el, IONI, naboj, nabojOzn, protone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
 
 const vMolekulah = (n) => (n === 1 ? "v $1$ molekuli" : `v $${n}$ molekulah`);
 
@@ -70,6 +70,7 @@ const KOVINE = {
     },
     (r) => {
       const [ime, simbol, hidr, q] = r.pick(HIDROKSIDI);
+      const drug = r.pick(HIDROKSIDI.filter((x) => x[0] !== ime));
       const kol2 = r.pick(["Majhen košček", "Zrno", "Tanko rezino"]);
       return vpr(
         r,
@@ -77,8 +78,8 @@ const KOVINE = {
         hidr,
         [
           [hidr.replace("hidroksid", "klorid"), "Klora v reaktantih ni."],
-          [hidr.replace("hidroksid", "karbonat"), "Ogljika v reaktantih ni."],
-          [hidr.replace("hidroksid", "sulfat"), "Žvepla v reaktantih ni."],
+          [hidr.replace("hidroksid", "hidrid"), "Vodik se pri tej reakciji sprosti kot plin, kovina pa se poveže s skupino OH."],
+          [drug[2], `Reagira ${ime}, ne ${drug[0]}.`],
         ],
         "Kovine 1. skupine in kalcij z vodo dajo bazično raztopino hidroksida in vodik.",
         `$$${q === 1 ? `2\\,${f(simbol)} + 2\\,${f("H2O")} \\rightarrow 2\\,${f(`${simbol}OH`)} + ${f("H2")}` : `${f(simbol)} + 2\\,${f("H2O")} \\rightarrow ${f(`${simbol}(OH)2`)} + ${f("H2")}`}$$\nNastaneta ${hidr} in vodik (${ime} je kovina ${q}. skupine).`,
@@ -129,6 +130,7 @@ const KOVINE = {
         value: V,
         unit: "cm³",
         decimals: 1,
+        extra: { unitAlternatives: ["mL", "ml"] },
         mistakes: [
           [m * ro, "Prostornino dobiš z deljenjem mase z gostoto."],
           [ro / m, "Ulomek si obrnil: maso deliš z gostoto."],
@@ -531,19 +533,30 @@ const IONSKA = {
       const kovina = r.next() < 0.5;
       const oznaka = r.pick(["X", "M", "E", "R"]);
       const f2 = f(form).replace("{X", `{${oznaka}`);
+      const uvod = `Kovina $\\mathrm{${oznaka}}$ tvori ionsko spojino $${f2}$, v kateri je ion $${ion(a[0], a[1])}$.`;
+      const namig = "Vsota vseh nabojev v formuli je 0. Izračunaj skupni negativni naboj in ga razdeli med atome kovine.";
+      const racun = `$${nk === 1 ? "" : `${nk} \\cdot `}q = ${na === 1 ? "" : `${na} \\cdot `}${-a[1]}${na === 1 ? "" : ` = ${-a[1] * na}`}$`;
+      if (!kovina) {
+        const vsota = (x) => naboj(nk * x + na * a[1]).replace("-", "−");
+        return vpr(
+          r,
+          `${uvod} Kolikšen je naboj iona kovine $\\mathrm{${oznaka}}$?`,
+          nabojOzn(q),
+          [[nabojOzn(-q), "Kovine tvorijo pozitivne ione."], ...[1, 2, 3, 4].filter((x) => x !== q).map((x) => [nabojOzn(x), `Vsota nabojev v formuli bi bila ${vsota(x)}, mora pa biti 0.`]).slice(0, 2)],
+          namig,
+          `${racun}\n$q = +${q}$, zato je naboj iona ${nabojOzn(q)}.`,
+        );
+      }
       return st({
-        text: `Kovina $\\mathrm{${oznaka}}$ tvori ionsko spojino $${f2}$, v kateri je ion $${ion(a[0], a[1])}$. ${kovina ? `Koliko elektronov odda vsak atom kovine $\\mathrm{${oznaka}}$?` : `Kolikšen je naboj iona kovine $\\mathrm{${oznaka}}$? Zapiši s predznakom.`}`,
+        text: `${uvod} Koliko elektronov odda vsak atom kovine $\\mathrm{${oznaka}}$?`,
         value: q,
         mistakes: [
           [-a[1] !== q ? -a[1] : NaN, "To je velikost naboja aniona; upoštevaj še indeksa v formuli."],
           [nk !== q ? nk : NaN, "To je indeks kovine; naboj dobiš iz vsote nabojev 0."],
-          [kovina ? NaN : -q, "Kovine tvorijo pozitivne ione."],
         ],
-        hint: "Vsota vseh nabojev v formuli je 0. Izračunaj skupni negativni naboj in ga razdeli med atome kovine.",
-        given: undefined,
-        find: undefined,
+        hint: namig,
         formula: `${nk === 1 ? "" : `${nk} \\cdot `}q + ${na === 1 ? "" : `${na} \\cdot `}(${a[1]}) = 0`,
-        solution: `$${nk === 1 ? "" : `${nk} \\cdot `}q = ${na === 1 ? "" : `${na} \\cdot `}${-a[1]}${na === 1 ? "" : ` = ${-a[1] * na}`}$\n$q = ${kovina ? "" : "+"}${q}$${kovina ? `, vsak atom odda $${q}$ ${kol(q, ["elektron", "elektrona", "elektrone", "elektronov"])}.` : ""}`,
+        solution: `${racun}\n$q = ${q}$, vsak atom odda $${q}$ ${kol(q, ["elektron", "elektrona", "elektrone", "elektronov"])}.`,
       });
     },
     (r) => {

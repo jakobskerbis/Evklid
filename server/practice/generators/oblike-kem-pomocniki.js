@@ -2,6 +2,7 @@
 import { choice } from "./vrzeli-util.js";
 import { formulaTex, atomCount } from "./kem.js";
 import { sz } from "./tek-util.js";
+import { checkAnswer, roundHalfUp } from "../check.js";
 import { stevilo, izberi, needsRounding, qty, tx } from "./oblike-pomocniki.js";
 
 /** Formula v TeX brez $: f("H2SO4") → \mathrm{H_{2}SO_{4}}. */
@@ -44,9 +45,25 @@ export const predlogSZ = (x) => (x < 1 ? "z" : sz(Math.trunc(x)));
 /** Vprašanje z izbiro brez računa: ok je pravilna možnost, wrong = [[možnost, zakaj ni prava], …] (vzamemo 3). */
 export const vpr = (r, text, ok, wrong, hint, solution) => ({ text, answer: choice(r, ok, wrong), hint, data: false, formula: false, solution });
 
+/** Naboj v kemijskem zapisu: nabojOzn(2) → "2+", nabojOzn(-1) → "1−". */
+export const nabojOzn = (q) => (q === 0 ? "0" : `${Math.abs(q)}${q > 0 ? "+" : "−"}`);
+
+// »Koliko gramov …?« → tudi »24 gramov«, »0,2 mol/dm³« ipd. (check.js pozna samo oznako enote)
+const ENOTE_BESEDE = {
+  g: ["gramov", "grama", "grame", "gram"],
+  kg: ["kilogramov", "kilograma", "kilograme", "kilogram"],
+  L: ["litrov", "litra", "litre", "liter"],
+  mL: ["mililitrov", "mililitra", "mililitre", "mililiter"],
+  mol: ["molov", "mola", "mole"],
+  kJ: ["kilojoulov", "kilojoula", "kilojoule"],
+  "mol/L": ["mol/l", "M", "mol/dm3", "mol/dm³", "mmol/mL", "mmol/ml"],
+};
+
 /** Številska naloga; vrednost očistimo napake zapisa s plavajočo vejico, da je natančen rezultat res natančen. */
 export const st = (o) => {
-  const t = stevilo({ ...o, value: Math.round(o.value * 1e9) / 1e9 });
+  const enote = [...(ENOTE_BESEDE[o.unit] ?? []), ...(o.extra?.unitAlternatives ?? [])];
+  const extra = enote.length ? { ...o.extra, unitAlternatives: enote } : o.extra;
+  const t = stevilo({ ...o, extra, value: Math.round(o.value * 1e9) / 1e9 });
   return o.given ? t : { ...t, data: false }; // brez podatkov: vse je že v besedilu ali enačbi
 };
 
@@ -106,5 +123,17 @@ export function lupine(Z) {
 }
 
 const raven = (level) => Math.min(3, Math.max(1, level || 1));
+/** Predvidena napaka, ki bi jo preverjanje sprejelo kot »izračun je pravilen, popravi zaokroževanje« (npr. 6 pri 5,9). */
+const napakaPreblizu = ({ answer: a }) =>
+  a.type === "number" && (a.mistakes ?? []).some((m) => checkAnswer(a, `${roundHalfUp(m.value, a.decimals ?? 3)}`.replace(".", ",") + (a.unit ? ` ${a.unit}` : "")).kind !== "wrong");
 /** Generator iz oblik po ravneh: V je { 1: [...], 2: [...], 3: [...] } ali funkcija (raven, tema) => [...]. */
-export const gen = (id, topics, V) => ({ id, topics, gen: (level, r, topic) => izberi(r, typeof V === "function" ? V(raven(level), topic) : V[raven(level)]) });
+export const gen = (id, topics, V) => ({
+  id,
+  topics,
+  gen: (level, r, topic) => {
+    const oblike = typeof V === "function" ? V(raven(level), topic) : V[raven(level)];
+    let t = izberi(r, oblike);
+    for (let i = 0; i < 20 && napakaPreblizu(t); i++) t = izberi(r, oblike); // isti r, zato isto seme še vedno da isto nalogo
+    return t;
+  },
+});

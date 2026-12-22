@@ -359,7 +359,8 @@ const NAFTA = {
       });
     },
     (r) => {
-      const [a, b] = r.shuffle(KURILNOST).slice(0, 2);
+      const a = r.pick(KURILNOST);
+      const b = r.pick(KURILNOST.filter((x) => Math.abs(x[1] - a[1]) > 5)); // bencin in dizel sta si preblizu
       const m = r.int(2, 60);
       const v = (m * a[1]) / b[1];
       return st({
