@@ -33,7 +33,7 @@ import crypto from "node:crypto";
 import { NAVODILA, SKUPINE, JAVNE, ZAUPNE, sestaviPrimere, vzorecPoVrsti, vprasanjeOcenjevalcu, preberiOceno, potrebenTretji, zdruziOcene, povzetek, tabela } from "./zlati-nabor-ocena.mjs";
 import { odsifriraj, sifriraj, kljucIz } from "./preizkus3-sifra.mjs";
 
-const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--kandidat": 0, "--kandidat-koda": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1, "--vklopi": 1 };
+const ZNANI = { "--max-usd": 1, "--skupine": 1, "--primeri": 1, "--del": 1, "--hkrati": 1, "--nacin": 1, "--model-mid": 1, "--kandidat": 0, "--kandidat-koda": 0, "--suho": 0, "--preizkus": 0, "--p3-datoteka": 1, "--vklopi": 1 };
 const napaka = (m) => {
   console.error(`${m} Nič ni bilo poklicano.`);
   process.exit(1);
@@ -52,6 +52,8 @@ const MAX_USD = Number(arg("--max-usd", 2));
 const NACIN = arg("--nacin", "think");
 const HKRATI = Number(arg("--hkrati", 3));
 const DEL = arg("--del", "");
+// Drug model za sprotni pregled in sodbo koraka (MODEL_MID), za primerjavo pred/po. Ocenjevalec (MODEL_DEEP) ostane isti.
+const MODEL_MID_IZBRAN = arg("--model-mid", "");
 const SUHO = process.argv.includes("--suho");
 const PREIZKUS = process.argv.includes("--preizkus");
 const KANDIDAT = process.argv.includes("--kandidat");
@@ -143,6 +145,7 @@ process.env.EVKLID_KANDIDAT_KODA = KODA ? "1" : "0";
 delete process.env.EVKLID_OPOMBE_POMOCI;
 for (const [ime, env] of Object.entries(STIKALA)) process.env[env] = VKLOPI.includes(ime) ? "1" : "0";
 delete process.env.EVKLID_PROMPT_PATH;
+if (MODEL_MID_IZBRAN) process.env.EVKLID_MODEL_MID = MODEL_MID_IZBRAN;
 // Preverjanje kartic v ozadju (Sonnet + Opus) ni del odgovora, ki ga vidi učenec: izklopljeno, da ostane pod mejo.
 process.env.EVKLID_VERIFY_DAILY_USD = "0";
 // Brez mesečnega proračuna: z njim bi prazna baza nadgradila Haiku v Sonnet ali Opus (server/poraba/proracun.js) in izid ne bi
@@ -156,6 +159,8 @@ const { createApp } = await import("../../server/app.js");
 const { buildSystemPrompt, templatePath } = await import("../../server/instruktor/prompt.js");
 const { isMockMode, modeParams, getClient, costUsd, MODEL_MID, MODEL_DEEP, MAX_TOKENS, MAX_TOOL_ROUNDS } = await import("../../server/instruktor/claude.js");
 const { callMaxUsd } = await import("../../server/poraba/meje-ai.js");
+const { PRICES } = await import("../../server/instruktor/claude.js");
+if (MODEL_MID_IZBRAN && !PRICES[MODEL_MID_IZBRAN]) napaka(`--model-mid: model »${MODEL_MID_IZBRAN}« nima cene v PRICES.`);
 const { normalizeSettings } = await import("../../server/accounts/settings.js");
 const { lessonForQuestion, lessonNote } = await import("../../server/instruktor/lekcija-za-vprasanje.js");
 
@@ -178,7 +183,7 @@ const ocenaUsd = (p, prepis) => callMaxUsd(MODEL_DEEP, 1500 + Math.ceil(([...(p.
 const poSkupini = Object.fromEntries(IZBRANE.map((s) => [s, primeri.filter((p) => p.skupina === s).length]));
 const sporocil = primeri.reduce((a, p) => a + p.krogi.length, 0);
 console.log(`Različica: ${KANDIDAT ? "KANDIDAT" : "trenutni inštruktor"}${KODA ? " + kandidat kode" : ""}${VKLOPI.length ? ` + ${VKLOPI.join(", ")}` : ""} (${path.basename(templatePath())}); izid ${OUT}`);
-console.log(`${primeri.length} primerov (${Object.entries(poSkupini).map(([s, n]) => `${s} ${n}`).join(", ")}), ${sporocil} sporočil; način ${NACIN} (${model}); ocenjevalci ${MODEL_DEEP}.`);
+console.log(`${primeri.length} primerov (${Object.entries(poSkupini).map(([s, n]) => `${s} ${n}`).join(", ")}), ${sporocil} sporočil; način ${NACIN} (${model}); ocenjevalci ${MODEL_DEEP}; sprotni pregled ${MODEL_MID}.`);
 console.log(`Rezerva pred vsakim sporočilom ${naSporocilo.toFixed(3)} $ (najslabši primer), pred vsakim klicem ocenjevalca po dolžini pogovora; meja ${MAX_USD} $. Ob meji se ustavi in zapiše, kar je ocenjeno.`);
 if (SUHO) process.exit(0);
 if (PREIZKUS !== isMockMode()) napaka(PREIZKUS ? "--preizkus deluje samo brez ključa API (sicer bi klical pravi model)." : "Ni ključa API (GitHub Actions: manjka skrivnost ANTHROPIC_API_KEY).");
@@ -293,7 +298,7 @@ async function oceni(p, prepis) {
 }
 
 const zapisi = (koncano) => {
-  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, kandidatKoda: KODA, vklopi: VKLOPI, prompt: path.basename(templatePath()), nacin: NACIN, model, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
+  const vsebina = JSON.stringify({ datum: new Date().toISOString(), kandidat: KANDIDAT, kandidatKoda: KODA, vklopi: VKLOPI, prompt: path.basename(templatePath()), nacin: NACIN, model, pregled: MODEL_MID, ocenjevalci: MODEL_DEEP, skupine: IZBRANE, del: DEL || null, porabljeno: { aplikacija: aplikacijaUsd(), ocenjevalci: ocenjevalciUsd }, ustavljeno, koncano, izid, povzetek: povzetek(izid) }, null, 1);
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   // Preizkus 3: naloge in odgovori niso javni (j 18. 11.), zato je izid šifriran z istim ključem kot naloge.
   fs.writeFileSync(OUT, S_ZAUPNO && KLJUC ? sifriraj(vsebina, KLJUC) : vsebina);

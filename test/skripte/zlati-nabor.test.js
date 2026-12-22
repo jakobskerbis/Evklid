@@ -215,7 +215,7 @@ test("meri-zlati-nabor: --suho brez klica; neveljavni argumenti in preizkus3 bre
   assert.ok(vzorec, "filter argumentov v meri.yml");
   assert.match("--vklopi sodba-cas,namigi-v2 --del 1-8", new RegExp(`^[${vzorec[1].replace("\\ ", " ")}]*$`));
   assert.match("--skupine bio,kem,preizkus3 --del 1-3 --kandidat --nacin chat --hkrati 4", new RegExp(`^[${vzorec[1].replace("\\ ", " ")}]*$`));
-  for (const slab of [["--max-usd", "9"], ["--nacin", "deep"], ["--max-usd=1"], ["--skupine", "bio,bio"], ["--skupine", "fiz"], ["--del", "4-3"], ["--hkrati", "9"], ["--primeri", "ni-takega"], ["--skupine", "preizkus3"], ["--skupine", "skrito"]]) {
+  for (const slab of [["--max-usd", "9"], ["--nacin", "deep"], ["--model-mid", "claude-neznan-1"], ["--max-usd=1"], ["--skupine", "bio,bio"], ["--skupine", "fiz"], ["--del", "4-3"], ["--hkrati", "9"], ["--primeri", "ni-takega"], ["--skupine", "preizkus3"], ["--skupine", "skrito"]]) {
     assert.equal(spawnSync(process.execPath, [skripta, "--suho", ...slab], { encoding: "utf8", env }).status, 1, slab.join(" "));
   }
   // V GitHub Actions brez ključa ni Preizkusa 3, tudi z lokalno datoteko ne.
