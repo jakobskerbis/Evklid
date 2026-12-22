@@ -134,11 +134,11 @@ def zgradi(vhod, izhod):
     gladL = lambda P: ((P - MV) @ aLV < 0.30 * Lv) | (np.linalg.norm(P - AV, axis=1) < 26)
     tL = verige(cLV, 300, sL, 0.65, 1.45, (0.2, 1.7), (12, 30), gladL)
     # RV
-    cRV = lum["RV"]; spr = np.array([0.25, 0.1, 1.0]); smS = e(MV - TV)
-    papR = papil("RV-spredaj", cRV, TV, aRV, Rv, spr - aRV * (spr @ aRV), 0.62, 0.36, 0.55, 2.7) + papil("RV-zadaj", cRV, TV, aRV, Rv, np.array([0.0, -1, -0.15]), 0.52, 0.34, 0.6, 2.3)
+    cRV = lum["RV"]; spr = np.array([-0.75, -0.6, 0.32]); smS = e(MV - TV)
+    papR = papil("RV-spredaj", cRV, TV, aRV, Rv, spr - aRV * (spr @ aRV), 0.64, 0.36, 0.52, 3.0, glave=3) + papil("RV-zadaj", cRV, TV, aRV, Rv, np.array([0.0, -1, -0.15]), 0.52, 0.34, 0.6, 2.3)
     ss = zarek(cRV, TV + aRV * 0.2 * Rv + np.array([8, 12, 6]), e([0.6, 0.35, -0.75])); nS = -grad(cRV, ss)[0]; tt = ss + (TV - ss) * 0.28
     pp, qq = krivulja([ss + nS * -1 * -1.0, ss * 0.5 + tt * 0.5, tt], [2.4, 1.9, 0.9], 0.8); pap["RV-septalna"] = dict(verige=[(pp, qq)], glave=np.array([tt]), b=ss, t=tt); papR.append((pp, qq))
-    sr = pap["RV-spredaj"]["b"]; bs = zarek(cRV, TV + aRV * Rv * 0.5, e([0.75, 0.15, -0.65])); mb, mq = krivulja([bs + e(bs - TV - aRV * Rv * 0.5) * 2, bs * 0.7 + sr * 0.3 + aRV * 3, bs * 0.3 + sr * 0.7 + aRV * 3, sr * 0.8 + pap["RV-spredaj"]["t"] * 0.2], [2.9, 2.1, 2.1, 2.8], 1.0)
+    sr = pap["RV-spredaj"]["b"]; bs = zarek(cRV, TV + aRV * Rv * 0.5, e([0.75, 0.15, -0.65])); mb, mq = krivulja([bs + e(bs - TV - aRV * Rv * 0.5) * 2, bs * 0.7 + sr * 0.3 + aRV * 3, bs * 0.3 + sr * 0.7 + aRV * 3, sr * 0.85 + pap["RV-spredaj"]["t"] * 0.15], [3.2, 2.3, 2.2, 3.0], 1.0)
     trak = [(mb, mq)]
     sR = lambda p: aRV + 0.35 * np.cross(aRV, np.asarray(p) - TV) / 25
     gladR = lambda P: (np.linalg.norm(P - PV, axis=1) < 34) | ((P - TV) @ aRV < 0.18 * Rv)
@@ -168,8 +168,8 @@ def zgradi(vhod, izhod):
     leve = [k for k in L if k.startswith("pv-") or k in ("aorta", "brahiocefalicno-deblo", "leva-skupna-karotida", "leva-podkljucnicna-arterija")]
     kriL = smin(np.minimum.reduce([kri["LV"], kri["LA"], ust[7]]), np.minimum.reduce([L[k] for k in leve]), 0.8)
     kriD = smin(np.minimum.reduce([kri["RV"], kri["RA"], ust[8]]), np.minimum.reduce([L[k] for k in L if k not in leve]), 0.8)
-    kriL, kriD = smin(kriL, ust[9], 3.0), smin(kriD, ust[10], 3.0)
-    m = (kriL - kriD) / 2; B = np.minimum(smax(kriL, m + 0.8, 0.8), smax(kriD, 0.8 - m, 0.8))  # leva in desna kri se nikjer ne stikata: vmes ostane vsaj 1,6 mm stene
+    kriL, kriD = smin(kriL, ust[9], 5.0), smin(kriD, ust[10], 5.0)
+    m = (kriL - kriD) / 2; B = np.minimum(smax(kriL, m + 0.8, 2.0), smax(kriD, 0.8 - m, 2.0))  # leva in desna kri se nikjer ne stikata: vmes ostane vsaj 1,6 mm stene
     prej = (kriL < 0) & (kriD < 0); print("stik leve in desne krvi prej (mm³):", round(float(prej.sum()) * K**3, 1))
     # ---- zunanja ploskev
     S0 = np.minimum.reduce([smin(f["LV"], f["RV"], 5.0), f["LA"], f["RA"], uh["levo"] - 1.5, uh["desno"] - 1.7])

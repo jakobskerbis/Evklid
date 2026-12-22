@@ -11,7 +11,7 @@ from zile_zaklopke import lupina
 import odpri
 
 e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
-CILJ = {"racunalnik": dict(telo=185000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=45000, tol=0.14, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.4)}
+CILJ = {"racunalnik": dict(telo=185000, tol=0.08, strani=9, tetive=5, rmin=0.40, rez=9000, rob=1.2), "telefon": dict(telo=42500, tol=0.14, strani=5, tetive=3, rmin=0.62, rez=1800, rob=2.4)}
 
 
 def zvij_okrog_krvi(zile, B, S):
@@ -70,6 +70,7 @@ def razdeli(P, q, a):
     kri = ch.argmin(0); vch = np.stack([q["fLV"], q["fRV"], np.minimum(q["fLA"], q["uhl"] - 1.5), np.minimum(q["fRA"], q["uhd"] - 1.7)]); zun = vch.argmin(0)
     IM = np.array(["levi-prekat", "desni-prekat", "levi-preddvor", "desni-preddvor"], object); del_ = np.where(znotraj, IM[kri], IM[zun]).astype(object)
     zil = np.where(znotraj, (ch.min(0) > 1.2) & (q["zd"] < 3), (q["Oz"] < q["S0"] - 0.0) & (q["Oz"] < 0.9) & (q["S0"] > 0.0)); zi = np.array([IMENA_ZIL[k] for k in ZILE_RED], object)
+    for C, v in ((a["PV"], a["sin"]["pljucno-deblo"][1]), (a["AV"], a["sin"]["aorta"][1])): zil &= ~(znotraj & ((P - C) @ v < 0) & (np.linalg.norm(P - C, axis=1) < 20))  # pod zaklopko je že prekat
     uhl = (np.where(znotraj, q["uhl"] < q["cLA"], q["uhl"] - 1.5 < q["fLA"])) & (del_ == "levi-preddvor"); uhd = (np.where(znotraj, q["uhd"] < q["cRA"], q["uhd"] - 1.7 < q["fRA"])) & (del_ == "desni-preddvor")
     del_[uhl] = "levo-srcno-uho"; del_[uhd] = "desno-srcno-uho"
     blizu = lambda ver: (lambda T, R: (lambda d, j: d - R[j])(*T.query(P)))(cKDTree(np.concatenate([p for p, _ in ver])), np.concatenate([r for _, r in ver]))
@@ -198,7 +199,7 @@ def main(m, naprava):
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
         if r.max() < c["rmin"] and r.max() < najv[x["ime"]]: continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
-        if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[j + 1 :], r[j + 1 :]  # ustje v preddvor ostane odprto
+        if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[max(j - 1, 0) :], r[max(j - 1, 0) :]  # ustje v preddvor ostane odprto
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue
         nk = min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk); P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2))

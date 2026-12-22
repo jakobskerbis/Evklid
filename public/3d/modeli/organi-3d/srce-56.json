@@ -44,8 +44,8 @@
   },
   "rez": {
    "barva": "#a5382f",
-   "lak": 0.42,
-   "lakHrap": 0.34,
+   "lak": 0.3,
+   "lakHrap": 0.42,
    "robBarva": "#ff9a88",
    "sijaj": 0.04,
    "rob": 0.0,
@@ -205,7 +205,7 @@
   },
   "prerez": {
    "pogled": [
-    0.34,
+    0.5,
     0.2,
     1
    ],
@@ -231,7 +231,7 @@
    ],
    "tkiva": {
     "zaklopka": {
-     "svetlost": 1.05
+     "svetlost": 1.0
     }
    },
    "okvir": {
@@ -241,7 +241,7 @@
      0.0
     ],
     "polmer": 1.07,
-    "polmerTelefon": 0.93
+    "polmerTelefon": 0.99
    }
   }
  },
@@ -798,7 +798,6 @@
    "opisStudij": "Trikuspidalna (sprednji, zadnji, septalni listič) in mitralna (sprednji aortni in zadnji); chordae tendineae preprečijo prolaps (pri mitralni z obeh papilarnih mišic na oba lističa, pri trikuspidalni s treh mišic).",
    "vozlisca": [
     "av-zaklopki (tetiva)",
-    "av-zaklopki (tetiva-p)",
     "av-zaklopki (zaklopka)",
     "av-zaklopki (zaklopka-p)"
    ]
@@ -953,8 +952,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 250895,
-  "telefon": 74712
+  "racunalnik": 254223,
+  "telefon": 73186
  },
  "luci": [
   {
