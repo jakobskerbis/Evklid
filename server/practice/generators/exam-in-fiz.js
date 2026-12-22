@@ -1844,13 +1844,14 @@ const exiAC = {
         const Vs = r.pick([6, 11, 12, 22, 24, 110, 440, 2200]);
         const Ip = r.pick([0.1, 0.2, 0.5, 1, 2, 5]);
         const Is = (Vp * Ip) / Vs;
+        const dI = Is < 0.1 ? 4 : 2;
         return task({
-          text: L(`An ideal transformer steps ${Vs < Vp ? "down" : "up"} ${Vp} V to ${Vs} V. The current in the primary is ${en(Ip)} A. Find the current in the secondary, in A.${RT(Is, 2, lang)}`, `एक आदर्श ट्रांसफ़ॉर्मर ${Vp} V को ${Vs} V में ${Vs < Vp ? "घटाता" : "बढ़ाता"} है। प्राथमिक में धारा ${en(Ip)} A है। द्वितीयक में धारा A में ज्ञात कीजिए।${RT(Is, 2, lang)}`),
-          answer: numM(Is, 2, [[(Vs * Ip) / Vp, L("Power is conserved: when the voltage goes down, the current goes up.", "शक्ति संरक्षित रहती है: वोल्टता घटे तो धारा बढ़ती है।")], [Ip, L("The current changes in the inverse ratio of the voltages.", "धारा वोल्टताओं के व्युत्क्रम अनुपात में बदलती है।")]]),
+          text: L(`An ideal transformer steps ${Vs < Vp ? "down" : "up"} ${Vp} V to ${Vs} V. The current in the primary is ${en(Ip)} A. Find the current in the secondary, in A.${RT(Is, dI, lang)}`, `एक आदर्श ट्रांसफ़ॉर्मर ${Vp} V को ${Vs} V में ${Vs < Vp ? "घटाता" : "बढ़ाता"} है। प्राथमिक में धारा ${en(Ip)} A है। द्वितीयक में धारा A में ज्ञात कीजिए।${RT(Is, dI, lang)}`),
+          answer: numM(Is, dI, [[(Vs * Ip) / Vp, L("Power is conserved: when the voltage goes down, the current goes up.", "शक्ति संरक्षित रहती है: वोल्टता घटे तो धारा बढ़ती है।")], [Ip, L("The current changes in the inverse ratio of the voltages.", "धारा वोल्टताओं के व्युत्क्रम अनुपात में बदलती है।")]]),
           data: { given: [q("V_p", Vp, "V"), q("V_s", Vs, "V"), q("I_p", Ip, "A")], find: ["I_s"] },
           hint: L("In an ideal transformer, input power = output power.", "आदर्श ट्रांसफ़ॉर्मर में निवेशी शक्ति = निर्गत शक्ति।"),
           formula: "V_p I_p = V_s I_s",
-          solution: L(`$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, 2)}$ A`, `$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, 2)}$ A`),
+          solution: L(`$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, dI)}$ A`, `$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, dI)}$ A`),
         });
       }
       if (vr === 3) {

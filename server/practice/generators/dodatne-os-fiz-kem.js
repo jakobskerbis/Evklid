@@ -3,6 +3,8 @@
 import { NAMES, g } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
+import { sz } from "./tek-util.js";
+import { protone, elektrone } from "./oblike-kem-pomocniki.js";
 
 const G = 9.81;
 const G_TEX = "9{,}81";
@@ -1476,11 +1478,12 @@ export const DODATNE_OS_FIZ_KEM = [
       if (level === 1) {
         if (r.next() < 0.45) {
           const p = r.int(10, 200);
-          const n = p + r.nonZero(-12, 12);
+          const d = r.nonZero(-12, 12);
+          const n = p + d > 0 ? p + d : p - d; // vsaj en elektron
           const q = p - n;
-          const obj = r.pick(["Prašni delec", "Kapljica olja", "Majhen košček papirja", "Kroglica iz stiropora", "Las"]);
+          const obj = r.pick(["Skupek atomov", "Majhna skupina atomov", "Drobcen skupek atomov", "Skupina atomov", "Delec iz nekaj atomov"]);
           return {
-            text: `${obj} ima ${p} protonov in ${n} elektronov. Kolikšen je ${/^K(apljica|roglica)/.test(obj) ? "njen" : "njegov"} naboj, izražen v osnovnih nabojih $e_0$? Zapiši pozitivno ali negativno število.`,
+            text: `${obj} ima ${protone(p)} in ${elektrone(n)}. Kolikšen je ${/skupina/i.test(obj) ? "njen" : "njegov"} naboj, izražen v osnovnih nabojih $e_0$? Zapiši pozitivno ali negativno število.`,
             answer: num(q, null, null, [[p + n, "Protoni in elektroni imajo nasprotna naboja, zato se njuna naboja odštevata."], [-q, "Preveri predznak: več elektronov pomeni negativen naboj."]]),
             hint: "Vsak proton prispeva $+e_0$, vsak elektron $-e_0$. Preštej, katerih je več.",
             data: { given: [`N_p = ${p}`, `N_e = ${n}`], find: ["e"] },
@@ -1523,7 +1526,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const q = gain ? q0 - nTr : q0 + nTr;
         const obj = r.pick(["Balon", "Plastično ravnilo", "Glavnik", "Kroglica elektroskopa"]);
         return {
-          text: `${obj} ima naboj $${q0 > 0 ? "+" : ""}${q0}\\, e_0$. Nato ${gain ? "prejme" : "odda"} ${nTr} elektronov. Kolikšen je njegov naboj zdaj (v $e_0$)? Zapiši pozitivno ali negativno število.`,
+          text: `${obj} ima naboj $${q0 > 0 ? "+" : ""}${q0}\\, e_0$. Nato ${gain ? "prejme" : "odda"} ${nTr} elektronov. Kolikšen je ${/^Kroglica/.test(obj) ? "njen" : "njegov"} naboj zdaj (v $e_0$)? Zapiši pozitivno ali negativno število.`,
           answer: num(q, null, null, [[gain ? q0 + nTr : q0 - nTr, "Elektron ima negativen naboj: če ga telo prejme, se naboj zmanjša."], [gain ? -nTr : nTr, "Upoštevaj tudi začetni naboj."]]),
           hint: "Vsak elektron ima naboj $-e_0$. Prejeti elektroni naboj zmanjšajo, oddani povečajo.",
           data: { given: [`e_z = ${q0}\\, e_0`, `N_e = ${nTr}`], find: ["e"] },
@@ -1793,7 +1796,7 @@ export const DODATNE_OS_FIZ_KEM = [
           const kf = r.pick([2, 3, 4, 1.5, 2.5]);
           const I2 = roundHalfUp(I1 * kf, 2);
           return {
-            text: `${name} poveča tok skozi tuljavo elektromagneta s $${qty(tx(I1), "A")}$ na $${qty(tx(I2), "A")}$. Magnetno polje v tuljavi je sorazmerno s tokom. Kolikokrat se poveča magnetno polje?`,
+            text: `${name} poveča tok skozi tuljavo elektromagneta z $${qty(tx(I1), "A")}$ na $${qty(tx(I2), "A")}$. Magnetno polje v tuljavi je sorazmerno s tokom. Kolikokrat se poveča magnetno polje?`,
             answer: num(I2 / I1, null, null, [[roundHalfUp(I2 - I1, 2), "To je razlika tokov. Kolikokrat je količnik."], [I1 / I2, "Količnik si obrnil: polje se poveča."]]),
             hint: "Če je polje sorazmerno s tokom, se poveča tolikokrat, kolikokrat se poveča tok.",
             data: { given: [dat("I_1", tx(I1), "A"), dat("I_2", tx(I2), "A")], find: ["\\dfrac{B_2}{B_1}"] },
@@ -1824,7 +1827,7 @@ export const DODATNE_OS_FIZ_KEM = [
           const I2 = roundHalfUp((N1 * I1) / N2, 3);
           if (Math.abs(I2 * N2 - N1 * I1) > 1e-6 || N2 === N1) return this.gen(level, r);
           return {
-            text: `Tuljava z ${N1} ovoji ustvari pri toku $${qty(tx(I1), "A")}$ dovolj močno magnetno polje za ključavnico. ${name} jo zamenja s tuljavo enake dolžine z ${N2} ovoji. Kolikšen tok potrebuje za enako močno polje? Polje je sorazmerno s številom ovojev in s tokom.`,
+            text: `Tuljava ${sz(N1)} ${N1} ovoji ustvari pri toku $${qty(tx(I1), "A")}$ dovolj močno magnetno polje za ključavnico. ${name} jo zamenja s tuljavo enake dolžine ${sz(N2)} ${N2} ovoji. Kolikšen tok potrebuje za enako močno polje? Polje je sorazmerno s številom ovojev in s tokom.`,
             answer: num(I2, "A", null, [[roundHalfUp((N2 * I1) / N1, 3), "Več ovojev pomeni, da je za enako polje potreben manjši tok (obratno sorazmerje)."], [I1, "Število ovojev se je spremenilo, zato se mora spremeniti tudi tok."]]),
             hint: "Za enako polje mora ostati zmnožek $N \\cdot I$ enak.",
             data: { given: [`N_1 = ${N1}`, dat("I_1", tx(I1), "A"), `N_2 = ${N2}`], find: ["I_2"] },
@@ -2125,7 +2128,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Število elektronov je enako vrstnemu številu $Z$. Lupine polniš po vrsti: prva sprejme 2 elektrona, druga 8, tretja (do kalcija) 8.",
             data: { given: [`Z = ${Z}`], find: [T(["število lupin", "zunanji elektroni", "elektroni v 2. lupini"][k])] },
             formula: ["N(e^-) = Z", "\\text{lupine: } 2,\\ 8,\\ 8,\\ \\dots"],
-            solution: `Atom ima $${Z}$ elektronov, razporejenih po lupinah: ${shellStr(s)}.\n${["Število lupin", "V zunanji lupini je", "V drugi lupini je"][k]}: $${val}$.`,
+            solution: `Atom ima ${elektrone(Z)}. Po lupinah so razporejeni takole: ${shellStr(s)}.\n${["Število lupin", "V zunanji lupini je", "V drugi lupini je"][k]}: $${val}$.`,
           };
         }
         const Z = r.int(9, 20);
@@ -2211,7 +2214,7 @@ export const DODATNE_OS_FIZ_KEM = [
         hint: "Napiši razporeditev elektronov za vse elemente in primerjaj zunanje lupine.",
         given: [`Z(\\mathrm{${a}}) = ${Za}`],
         find: [T("element z enakim številom zunanjih elektronov")],
-        sol: [`${EL20[Za - 1][1]}: ${shellStr(shells(Za))}, ${EL20[Zb - 1][1]}: ${shellStr(shells(Zb))}.`, `Oba imata ${v} zunanjih elektronov; pravilno: ${EL20[Zb - 1][1]}.`],
+        sol: [`${EL20[Za - 1][1]}: ${shellStr(shells(Za))}, ${EL20[Zb - 1][1]}: ${shellStr(shells(Zb))}.`, `Oba imata ${zunanji(v)}; pravilno: ${EL20[Zb - 1][1]}.`],
       });
     },
   },

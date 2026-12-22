@@ -892,6 +892,10 @@ const BL_RX = [
   ["HF + NH3 -> F^- + NH4^+", 0, 1, 3, 2], ["HCl + NH3 -> NH4^+ + Cl^-", 0, 1, 2, 3], ["CH3COOH + NH3 -> CH3COO^- + NH4^+", 0, 1, 3, 2],
 ];
 const AMPH = [["H2O", "A"], ["HCO3^-", "A"], ["H2PO4^-", "A"], ["HPO4^2-", "A"], ["HS^-", "A"], ["HSO3^-", "A"], ["Cl^-", "N"], ["NH4^+", "K"], ["CO3^2-", "B"], ["SO4^2-", "N"], ["H3O^+", "K"], ["NO3^-", "N"], ["PO4^3-", "B"], ["Na^+", "N"], ["CH3COO^-", "B"], ["S^2-", "B"]];
+// topnost pri 20–25 °C (največja koncentracija, ki je še raztopina): Ca(OH)₂ 0,02 mol/L, Ba(OH)₂ 0,2 mol/L, benzojska kislina
+// 0,03 mol/L, CuSO₄ 1,3 mol/L, KNO₃ 2,8 mol/L, glukoza 3 mol/L, NaCl 5,4 mol/L
+const NAJVEC_BAZE = { "Ca(OH)2": 0.02, "Ba(OH)2": 0.1 };
+const NAJVEC_SOLI = { CuSO4: 1.2, KNO3: 2.5, glukoze: 2.5, NaCl: 5 };
 const STRONG_BASES = [["NaOH", "natrijevega hidroksida", 1], ["KOH", "kalijevega hidroksida", 1], ["Ca(OH)2", "kalcijevega hidroksida", 2], ["Ba(OH)2", "barijevega hidroksida", 2], ["LiOH", "litijevega hidroksida", 1]];
 
 const genKislineBaze = {
@@ -928,8 +932,10 @@ const genKislineBaze = {
     }
     if (r.next() < 0.5) {
       const [F, gen, z] = r.pick(STRONG_BASES);
-      const e = r.int(1, 3);
-      const c = roundHalfUp(r.dec(1, 9.9, 1) * 10 ** -e, e + 1);
+      let e = r.int(1, 3);
+      const m = r.dec(1, 9.9, 1);
+      while (m * 10 ** -e > (NAJVEC_BAZE[F] ?? 1)) e++;
+      const c = roundHalfUp(m * 10 ** -e, e + 1);
       const cOH = z * c;
       const pOH = -log10(cOH);
       const pH = 14 - pOH;
@@ -962,6 +968,8 @@ const genKislineBaze = {
 // ---------- šibke kisline in baze ----------
 // [formula, ime, mantisa K_a, eksponent]
 const WEAK_ACIDS = [["CH3COOH", "etanojske kisline", 1.8, -5], ["HCOOH", "metanojske kisline", 1.8, -4], ["HF", "fluorovodikove kisline", 6.8, -4], ["HCN", "cianovodikove kisline", 6.2, -10], ["HNO2", "dušikove(III) kisline", 4.5, -4], ["HClO", "klorove(I) kisline", 3.0, -8], ["C6H5COOH", "benzojske kisline", 6.3, -5]];
+// benzojska kislina je slabo topna, zato njena koncentracija ne sme biti večja od 0,02 mol/L
+const topnaKislina = (F, c) => (F !== "C6H5COOH" ? c : c > 0.1 ? 0.02 : 0.01);
 const kTex = (m, e) => `${tx(m, 1)} \\cdot 10^{${e}}`;
 // štiri veljavna mesta, da se da iz prikazane vrednosti izračunati odgovor (0,000004 bi dalo drug pH)
 const veljavna = (x) => {
@@ -1003,7 +1011,7 @@ const genSibke = {
       );
     }
     if (level === 2) {
-      const c = r.pick([0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5]);
+      const c = topnaKislina(F, r.pick([0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5]));
       if (r.next() < 0.6) {
         const h = Math.sqrt(Ka * c);
         const pH = -log10(h);
@@ -1055,7 +1063,7 @@ const genSibke = {
         [`$c(\\mathrm{OH^-}) = \\sqrt{${kTex(mb, eb)} \\cdot ${tx(c)}} \\approx ${veljavna(oh)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pOH} = -\\log(${veljavna(oh)}) \\approx ${tx(pOH, 3)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, 3)} ${res(pH, 2)}$`]
       );
     }
-    const c = r.pick([0.01, 0.05, 0.1, 0.2, 0.5]);
+    const c = topnaKislina(F, r.pick([0.01, 0.05, 0.1, 0.2, 0.5]));
     const pHm = roundHalfUp(-log10(Math.sqrt(Ka * c)), 2);
     const pKa = 2 * pHm + log10(c);
     return mk(
@@ -1102,11 +1110,13 @@ const genTitracija = {
         { X: "NaOH", gX: "natrijevega hidroksida", Y: "H2SO4", gY: "žveplove(VI) kisline", k: 2, eq: "H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O", ratio: "2 : 1" },
         { X: "KOH", gX: "kalijevega hidroksida", Y: "H2SO4", gY: "žveplove(VI) kisline", k: 2, eq: "H_2SO_4 + 2KOH \\rightarrow K_2SO_4 + 2H_2O", ratio: "2 : 1" },
       ];
-      const C = r.pick(cases);
+      const C0 = r.pick(cases);
       const Vx = r.pick([10, 20, 25]);
       const Vt = r.dec(8, 40, 1);
       const ct = r.pick([0.1, 0.05, 0.2]);
       const nt = (ct * Vt) / 1000;
+      // slabo topen hidroksid ne more biti tako koncentriran: vzemi kislino z istim razmerjem (odgovor je isti)
+      const C = (nt * C0.k) / (Vx / 1000) > (NAJVEC_BAZE[C0.X] ?? 1) ? cases[0] : C0;
       const nx = nt * C.k;
       const cx = nx / (Vx / 1000);
       return mk(
@@ -2296,6 +2306,8 @@ const genSplosna = { id: "dod-kem-ss-4-splosna-ponovitev", topics: ["KEM-SS-4/sp
 const genOrganska = { id: "dod-kem-ss-4-organska-ponovitev", topics: ["KEM-SS-4/organska-kemija"], gen: (level, r) => r.pick(SS3).gen(level, r) };
 
 const SOLN = [["HCl", "klorovodikove kisline", 36.46], ["NaOH", "natrijevega hidroksida", 40.0], ["H2SO4", "žveplove(VI) kisline", 98.08], ["NaCl", "natrijevega klorida", 58.44], ["CuSO4", "bakrovega(II) sulfata", 159.61], ["KNO3", "kalijevega nitrata", 101.1], ["glukoze", "glukoze", 180.16]];
+// Tako koncentrirane raztopine te snovi ni (topnost): vzemi snov, ki se dovolj topi. Odgovor je od snovi neodvisen.
+const dovoljTopna = (gen, F, c) => (c <= (NAJVEC_SOLI[F] ?? Infinity) ? gen : c <= NAJVEC_SOLI.NaCl ? "natrijevega klorida" : "klorovodikove kisline");
 const CONC = [["NaOH", 40.0, 10, 1.11], ["NaOH", 40.0, 20, 1.22], ["NaOH", 40.0, 30, 1.33], ["NaOH", 40.0, 40, 1.43], ["H2SO4", 98.08, 20, 1.14], ["H2SO4", 98.08, 50, 1.4], ["H2SO4", 98.08, 96, 1.84], ["HCl", 36.46, 10, 1.05], ["HCl", 36.46, 20, 1.1], ["HCl", 36.46, 36, 1.18], ["HNO3", 63.01, 30, 1.18], ["HNO3", 63.01, 65, 1.39], ["KOH", 56.11, 30, 1.29], ["NH3", 17.03, 25, 0.91]];
 const CHN = [["glukoza", 40.0, 180.16, 6, 1], ["etanol", 52.14, 46.07, 2, 2], ["benzen", 92.26, 78.11, 6, 1], ["propan", 81.71, 44.1, 3, 3], ["etanojska kislina", 40.0, 60.05, 2, 1], ["butan", 82.66, 58.12, 4, 2], ["propanon", 62.04, 58.08, 3, 3], ["oktan", 84.12, 114.23, 8, 4], ["etin", 92.26, 26.04, 2, 1], ["cikloheksan", 85.63, 84.16, 6, 1]];
 
@@ -2305,9 +2317,10 @@ const genRacunanje = {
   gen(level, r) {
     const name = nm(r);
     if (level === 1) {
-      const [F, gen, M] = r.pick(SOLN);
+      const [F, gen0, M] = r.pick(SOLN);
       if (r.next() < 0.5) {
         const c1 = r.pick([1, 2, 5, 0.5, 6]);
+        const gen = dovoljTopna(gen0, F, c1);
         const c2 = r.pick([0.1, 0.05, 0.2, 0.25, 0.01].filter((x) => x < c1));
         const V2 = r.pick([100, 250, 500, 1000]);
         const V1 = (c2 * V2) / c1;
@@ -2322,7 +2335,7 @@ const genRacunanje = {
       const gam = r.dec(1, 80, 1);
       const c = gam / M;
       return mk(
-        `Masna koncentracija ${gen} v raztopini je $${tx(gam)}\\ \\mathrm{g/L}$. Kolikšna je množinska koncentracija? $M = ${Mtx(M)}\\ \\mathrm{g/mol}$. ${zaokr(3)}`,
+        `Masna koncentracija ${gen0} v raztopini je $${tx(gam)}\\ \\mathrm{g/L}$. Kolikšna je množinska koncentracija? $M = ${Mtx(M)}\\ \\mathrm{g/mol}$. ${zaokr(3)}`,
         num(c, "mol/L", 3, [[gam * M, "Si množil namesto delil? c = γ / M."], [M / gam, "Si obrnil ulomek? c = γ / M."]], U_CONC),
         "V enem litru raztopine je $\\gamma$ gramov topljenca; pretvori jih v mole.",
         [dat("\\gamma", tx(gam), "g/L"), dat("M", Mtx(M), "g/mol")], ["c"], ["c = \\dfrac{\\gamma}{M}"],
@@ -2331,8 +2344,9 @@ const genRacunanje = {
     }
     if (level === 2) {
       if (r.next() < 0.5) {
-        const [F, gen] = r.pick(SOLN);
+        const [F, gen0] = r.pick(SOLN);
         const c1 = r.dec(0.1, 2, 2), c2 = r.dec(0.1, 2, 2);
+        const gen = dovoljTopna(gen0, F, Math.max(c1, c2));
         const V1 = r.int(2, 30) * 10, V2 = r.int(2, 30) * 10;
         const c = (c1 * V1 + c2 * V2) / (V1 + V2);
         return mk(

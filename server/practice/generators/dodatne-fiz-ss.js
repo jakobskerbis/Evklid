@@ -3,6 +3,7 @@
 import { NAMES, g, makeRng } from "../rng.js";
 import { roundHalfUp, fmt } from "../check.js";
 import { tx } from "./mat.js";
+import { sz } from "./tek-util.js";
 
 const GZ = 9.81; // težni pospešek
 const G_TEX = "9{,}81";
@@ -2651,7 +2652,7 @@ export const DODATNE_FIZ_SS = [
         const l = (2 * L) / k;
         const nu = c / l;
         return T(
-          `Struna dolžine $${qty(tx(L), "m")}$ je vpeta na obeh koncih. Na njej nastane stoječe valovanje s $${k}$ ${k === 1 ? "hrbtom" : "hrbti"}. Hitrost valovanja na struni je $${c}\\ \\mathrm{m/s}$. Kolikšna je frekvenca nihanja? Zaokroži na eno decimalko.`,
+          `Struna dolžine $${qty(tx(L), "m")}$ je vpeta na obeh koncih. Na njej nastane stoječe valovanje ${sz(k)} $${k}$ ${k === 1 ? "hrbtom" : k === 2 ? "hrbtoma" : "hrbti"}. Hitrost valovanja na struni je $${c}\\ \\mathrm{m/s}$. Kolikšna je frekvenca nihanja? Zaokroži na eno decimalko.`,
           num(nu, "Hz", 1, [M((c * k) / L, "Med sosednjima vozloma je polovica valovne dolžine, zato je $\\lambda = 2L/k$."), M((c * k) / (4 * L), "Na struni, vpeti na obeh koncih, je $L = k\\lambda/2$.")]),
           "Med sosednjima vozloma je pol valovne dolžine. Najprej izrazi $\\lambda$ z dolžino strune.",
           [dat("L", tx(L), "m"), `k = ${k}`, dat("c", c, "m/s")],
@@ -2849,7 +2850,7 @@ export const DODATNE_FIZ_SS = [
         const toward = r.next() < 0.5;
         const nup = toward ? nu / (1 - v / C_ZVOK) : nu / (1 + v / C_ZVOK);
         return T(
-          `${S.what} se s hitrostjo $${v}\\ \\mathrm{m/s}$ ${toward ? "približuje opazovalcu" : "oddaljuje od opazovalca"}, ki stoji ob cesti. Njegova ${S.sound} oddaja zvok s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši opazovalec? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
+          `${S.what} se s hitrostjo $${v}\\ \\mathrm{m/s}$ ${toward ? "približuje opazovalcu" : "oddaljuje od opazovalca"}, ki stoji ob ${S.what === "Vlak" ? "progi" : "cesti"}. Njegova ${S.sound} oddaja zvok s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši opazovalec? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
           num(nup, "Hz", 0, [M(toward ? nu / (1 + v / C_ZVOK) : nu / (1 - v / C_ZVOK), toward ? "Ko se izvor približuje, sliši opazovalec višjo frekvenco." : "Ko se izvor oddaljuje, sliši opazovalec nižjo frekvenco."), M(toward ? nu * (1 + v / C_ZVOK) : nu * (1 - v / C_ZVOK), "To je formula za gibajočega se opazovalca; tu se giblje izvor.")]),
           "Giblje se izvor, opazovalec miruje. Pri približevanju se valovne dolžine skrajšajo, frekvenca naraste.",
           [dat("\\nu", nu, "Hz"), dat("v", v, "m/s"), cz],
@@ -2922,7 +2923,7 @@ export const DODATNE_FIZ_SS = [
       const who = r.pick(["Netopir leti", "Dron z ultrazvočnim senzorjem leti", "Avto s parkirnim senzorjem pelje"]);
       return T(
         `${who} s hitrostjo $${qty(tx(v), "m/s")}$ proti steni in oddaja ultrazvok s frekvenco $${nb / 1000}\\ \\mathrm{kHz}$. Kolikšno frekvenco ima odbiti zvok, ki ga zazna sam? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Rezultat zapiši v Hz in zaokroži na celo število.`,
-        num(nr, "Hz", 0, [M(nb / (1 - v / C_ZVOK), "Upoštevaj dva Dopplerjeva pojava: stena »sliši« premaknjeno frekvenco, netopir pa se ji kot opazovalec še približuje."), M(nb * (1 + v / C_ZVOK), "Upoštevaj oba pojava – najprej se giblje izvor, nato opazovalec.")]),
+        num(nr, "Hz", 0, [M(nb / (1 - v / C_ZVOK), "Upoštevaj dva Dopplerjeva pojava: stena »sliši« premaknjeno frekvenco, oddajnik pa se ji kot opazovalec odbitega zvoka še približuje."), M(nb * (1 + v / C_ZVOK), "Upoštevaj oba pojava – najprej se giblje izvor, nato opazovalec.")]),
         "Stena kot mirujoči opazovalec prejme frekvenco gibajočega izvora; odbiti zvok nato prestreže gibajoči se opazovalec.",
         [dat("v", tx(v), "m/s"), dat("\\nu", nb / 1000, "kHz"), cz],
         ["\\nu''"],
@@ -4271,7 +4272,7 @@ export const DODATNE_FIZ_SS = [
             [o(W - W / f ** 2), "To je energija, ki se je spremenila v toploto; vprašanje sprašuje, koliko je ostane."],
             [o(W / f ** 3), "Energija nihala je $\\frac{1}{2} k x_0^2$: amplituda je na kvadrat, ne na tretjo potenco."],
           ]),
-          "Zapiši energijo nihala z amplitudo in pomisli, kaj se zgodi, ko amplitudo deliš s $" + f + "$.",
+          "Zapiši energijo nihala z amplitudo in pomisli, kaj se zgodi, ko amplitudo deliš " + sz(f) + " $" + f + "$.",
           [dat("W", tx(W), "J"), `x_0' = x_0 / ${f}`],
           ["W'"],
           ["W = \\dfrac{1}{2} k x_0^2", "\\dfrac{W'}{W} = \\left(\\dfrac{x_0'}{x_0}\\right)^2"],
@@ -5390,7 +5391,7 @@ export const DODATNE_FIZ_SS = [
           const dT = dt / N;
           return T(
             `${nm} z ročno štoparico izmeri čas $${N}$ nihajev nihala: $t = (${tx(t, 1)} \\pm ${tx(dt)})\\ \\mathrm{s}$. Kolikšna je absolutna napaka nihajnega časa $T = t/${N}$? Zaokroži na tri decimalke.`,
-            num(dT, "s", 3, [M(dt, `Napaka se razdeli na vse nihaje: deli jo s ${N}.`), M(dt * N, "Napako deliš s številom nihajev, ne množiš."), M(t / N, "To je nihajni čas, ne njegova napaka.")]),
+            num(dT, "s", 3, [M(dt, `Napaka se razdeli na vse nihaje: deli jo ${sz(N)} ${N}.`), M(dt * N, "Napako deliš s številom nihajev, ne množiš."), M(t / N, "To je nihajni čas, ne njegova napaka.")]),
             "Število nihajev je natančno; z njim deliš čas in tudi njegovo napako.",
             [dat("t", tx(t, 1), "s"), dat("\\Delta t", tx(dt), "s"), `N = ${N}`],
             ["\\Delta T"],
@@ -5443,7 +5444,7 @@ export const DODATNE_FIZ_SS = [
         const rel = (dt / t) * 100;
         return T(
           `${nm} izmeri čas $${N}$ nihajev $t = (${tx(t, 1)} \\pm ${tx(dt)})\\ \\mathrm{s}$ in iz njega izračuna nihajni čas $T = t/${N}$. Kolikšna je relativna napaka nihajnega časa v odstotkih? Zaokroži na dve decimalki.`,
-          num(rel, "%", 2, [M((dt / N / t) * 100, `Napako $\\Delta T = \\Delta t/${N}$ deli z nihajnim časom $T$, ne s celim časom $t$.`), M((dt / (t / N)) * 100, `Pri $\\Delta T$ deli tudi napako s ${N}.`), M(dt / t, "Količnik pretvori v odstotke.")]),
+          num(rel, "%", 2, [M((dt / N / t) * 100, `Napako $\\Delta T = \\Delta t/${N}$ deli z nihajnim časom $T$, ne s celim časom $t$.`), M((dt / (t / N)) * 100, `Pri $\\Delta T$ deli tudi napako ${sz(N)} ${N}.`), M(dt / t, "Količnik pretvori v odstotke.")]),
           "Izračunaj $T$ in $\\Delta T$; obe deliš z istim natančnim številom nihajev.",
           [dat("t", tx(t, 1), "s"), dat("\\Delta t", tx(dt), "s"), `N = ${N}`],
           ["\\delta_T"],
@@ -5657,7 +5658,7 @@ export const DODATNE_FIZ_SS = [
             const x = Wk / 1e-21;
             return T(
               `${C.c} ima temperaturo $${Tm.tex}$. Kolikšna je povprečna kinetična energija premega gibanja ${C.del || "ene molekule"}? ${vpisi(-21, "J")}`,
-              num(x, "", 2, [M(Tm.t ? (1.5 * KB * Tm.t) / 1e-21 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih, ne v stopinjah Celzija."), M((KB * Tm.T) / 1e-21, "Povprečna kinetična energija je 1,5-krat kT, ne samo kT."), M((3 * KB * Tm.T) / 1e-21, "Zmnožek 3kT deli še z 2.")]),
+              num(x, "", 2, [M(Tm.t ? (1.5 * KB * Tm.t) / 1e-21 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih, ne v stopinjah Celzija."), M((KB * Tm.T) / 1e-21, "Povprečna kinetična energija premega gibanja je 1,5-krat kT, ne samo kT."), M((3 * KB * Tm.T) / 1e-21, "Zmnožek 3kT deli še z 2.")]),
               "Povprečna kinetična energija premega gibanja molekule je odvisna le od absolutne temperature: $\\overline{W}_k = \\frac{3}{2} k T$.",
               [Tm.g, cK],
               ["\\overline{W}_k"],
@@ -5676,8 +5677,8 @@ export const DODATNE_FIZ_SS = [
             return T(
               `Povprečna kinetična energija premega gibanja ${kaj} je $${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}$. Kolikšna je temperatura plina${vC ? " v stopinjah Celzija" : ""}? Zaokroži na celo število.`,
               vC
-                ? num(Tx - KEL, "°C", 0, [M(Tx, "To je absolutna temperatura v kelvinih; vprašanje sprašuje po temperaturi v stopinjah Celzija."), M(Wk / KB - KEL, "Povprečna kinetična energija je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB) - KEL, "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k.")])
-                : num(Tx, "K", 0, [M(Wk / KB, "Povprečna kinetična energija je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB), "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k."), M(Tx - KEL, "To je temperatura v stopinjah Celzija; vprašanje sprašuje po absolutni temperaturi.")]),
+                ? num(Tx - KEL, "°C", 0, [M(Tx, "To je absolutna temperatura v kelvinih; vprašanje sprašuje po temperaturi v stopinjah Celzija."), M(Wk / KB - KEL, "Povprečna kinetična energija premega gibanja je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB) - KEL, "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k.")])
+                : num(Tx, "K", 0, [M(Wk / KB, "Povprečna kinetična energija premega gibanja je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB), "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k."), M(Tx - KEL, "To je temperatura v stopinjah Celzija; vprašanje sprašuje po absolutni temperaturi.")]),
               "Iz $\\overline{W}_k = \\frac{3}{2} k T$ izrazi absolutno temperaturo.",
               [`\\overline{W}_k = ${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}`, cK],
               [vC ? "t" : "T"],
@@ -5930,8 +5931,8 @@ export const DODATNE_FIZ_SS = [
           const m3 = Number(m0.toPrecision(3));
           const alt = [Math.sqrt((3 * RK * Tm.T) / G.M), Math.sqrt((2 * W3) / m3)].filter((a) => roundHalfUp(a, 0) !== roundHalfUp(v, 0));
           return T(
-            `Kolikšna je značilna hitrost molekule ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$) pri temperaturi $${Tm.tex}$? Izračunaj jo iz povprečne kinetične energije premega gibanja molekule. Zaokroži na celo število.`,
-            num(v, "m/s", 0, [M(Tm.t && Tm.t > 0 ? Math.sqrt((3 * KB * Tm.t) / m0) : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(Math.sqrt((2 * KB * Tm.T) / m0), "Povprečna kinetična energija je 1,5-krat kT, ne samo kT."), M(Math.sqrt((2 * Wk) / (G.M / 6.02e23)), "Masa ene molekule je molska masa, deljena z Avogadrovo konstanto na kilomol (6,02·10²⁶ kmol⁻¹), ker je molska masa v kg/kmol.")], alt.length ? { alsoAccept: [...new Set(alt.map((a) => roundHalfUp(a, 0)))] } : {}),
+            `Kolikšna je značilna hitrost ${/^(He|Ne|Ar|Kr|Xe)$/.test(G.f) ? "atoma" : "molekule"} ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$) pri temperaturi $${Tm.tex}$? Izračunaj jo iz povprečne kinetične energije premega gibanja molekule. Zaokroži na celo število.`,
+            num(v, "m/s", 0, [M(Tm.t && Tm.t > 0 ? Math.sqrt((3 * KB * Tm.t) / m0) : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(Math.sqrt((2 * KB * Tm.T) / m0), "Povprečna kinetična energija premega gibanja je 1,5-krat kT, ne samo kT."), M(Math.sqrt((2 * Wk) / (G.M / 6.02e23)), "Masa ene molekule je molska masa, deljena z Avogadrovo konstanto na kilomol (6,02·10²⁶ kmol⁻¹), ker je molska masa v kg/kmol.")], alt.length ? { alsoAccept: [...new Set(alt.map((a) => roundHalfUp(a, 0)))] } : {}),
             "Izračunaj povprečno kinetično energijo molekule in maso ene molekule $m_0 = M/N_A$, nato iz $\\overline{W}_k = \\frac{1}{2} m_0 v^2$ hitrost.",
             [dat("M", G.M, "kg/kmol"), Tm.g, cK, cNA],
             ["v"],

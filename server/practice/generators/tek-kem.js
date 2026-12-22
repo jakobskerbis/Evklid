@@ -1085,7 +1085,7 @@ export const TEK_KEM = [
             hint: "Preštej elektronske domene okoli osrednjega atoma (vezi in nevezane pare): 2 → sp, 3 → sp², 4 → sp³, 5 → sp³d, 6 → sp³d².",
             data: false,
             formula: false,
-            solution: `Osrednji atom ima ${{ sp: 2, "sp²": 3, "sp³": 4, "sp³d": 5, "sp³d²": 6 }[m[2]]} elektronskih domen (vezi in nevezani pari), zato je hibridizacija ${m[2]}.`,
+            solution: `Osrednji atom ima ${{ sp: "2 elektronski domeni", "sp²": "3 elektronske domene", "sp³": "4 elektronske domene", "sp³d": "5 elektronskih domen", "sp³d²": "6 elektronskih domen" }[m[2]]} (vezi in nevezani pari), zato je hibridizacija ${m[2]}.`,
           };
         }
         return {

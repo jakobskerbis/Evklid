@@ -78,8 +78,9 @@ Izjema (22. 12. 2026): če se spremeni samo besedilo javne naloge (slovnica, dop
 polja isti, zadošča `node scripts/meritve/nabor-instruktorja.mjs --osvezi-odtise <generator,…>` (brez ključa). Ukaz zavrne
 naloge z drugačnim odgovorom in generatorje, ki niso našteti. Skritega dela brez ključa ni mogoče preveriti: pred
 naslednjo meritvijo primerjaj odtise in odgovore skritih nalog iz generatorjev s trenutno kodo in ga po potrebi zgradi
-znova. 22. 12. 2026 so se spremenili generatorji FIZ in KEM (popravki besedil; `tek-fiz-trki` in `tek-kem-geometrija`
-tudi podatki ali rešitev).
+znova. 22. 12. 2026 so se spremenili generatorji FIZ in KEM (popravki besedil; pri `tek-fiz-trki`,
+`dod-kem-ss-kisline-in-baze`, `dod-kem-ss-sibke-kisline-in-baze`, `dod-os-elektricni-naboj`, `ionska-vez-druge` in
+`exi-fiz-alternating-current` lahko tudi podatki in odgovor).
 
 ## Pravila za meritev inštruktorja (pred prvo meritvijo)
 
