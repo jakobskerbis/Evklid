@@ -186,6 +186,7 @@ def barva_ovojnice(P, N, f, zv):
     C = np.array([.440, .185, .140]) * (1 + .30 * (s30 - .5) + .26 * (s8 - .5) + .20 * (s2 - .5) + .16 * (s05 - .5))[:, None]; pik = celice(P, 1.05); C = mesaj(C, (.34, .085, .075), .20 * st(.42, .15, pik[:, 0])); C = mesaj(C, (.60, .28, .215), .28 * st(.52, .75, s8)); C = mesaj(C, (.36, .085, .095), .13 * st(4.0, .8, d)); C = mesaj(C, (.29, .060, .085), .52 * st(1.6, .4, d) * st(.28, .62, sum3(P, 11, 2, 66)))
     T = e(np.cross(N, [0.2, .1, 1])); ni = .6 * proge(P, T, .35, 5, 9) + .5 * proge(P + 3, e(np.cross(N, T)), .5, 6, 9); C = mesaj(C, (.80, .625, .565), .085 + .11 * np.clip(ni, 0, 1) + .12 * st(.55, .8, sum3(P, 13, 2, 19)))  # prosojna vezivna ovojnica
     sn = GS.vz(f["sin"], P); zn = (P[:, 0] < 0) & (np.abs(P[:, 1]) < 40) & (sn < 6); C = mesaj(C, (.56, .30, .235), .40 * st(3.4, 1.6, sn + 2 * (s8 - .5)) * zn); C = C * (1 - .55 * st(1.5, .25, sn + .5 * (s2 - .5)) * zn)[:, None]; Cm, hm = mascoba_barva(P, s8); C = mesaj(C, Cm * .80, st(.45, .05, sn + (s2 - .5) * .8) * zn)
+    C = mesaj(C, (.84, .66, .53), .95 * st(-1.0, -2.2, GB.vz(f["S"], P)) * st(1.0, .3, sn))  # vezivo stene sinusa
     return C, .032 * ni + .08 * (s2 - .5) + .09 * (s05 - .5) + .03 * np.clip(.6 - pik[:, 0], 0, 1) + .02 * st(1.2, .2, d) + .03 * (sum3(P, 1.0, 2, 8) - .5), np.clip(.56 + .20 * (s8 - .5) + .20 * (s2 - .5) + .22 * (s05 - .5), .38, .82)
 
 
@@ -195,7 +196,7 @@ def os_(P, zil):
 
 def spletje(osi):
     """Drobne vzdolžne žile na površini meha in sečevoda: vijugaste poti okoli osi z redkimi povezavami."""
-    r2 = np.random.default_rng(21); A, r = np.vstack([osi[-2][0], osi[-1][0][1:]]), np.r_[osi[-2][1], osi[-1][1][1:]]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]; g = np.arange(0, s[-1], .3); A = np.stack([np.interp(g, s, g1(A[:, c], 2, mode="nearest")) for c in range(3)], 1); r = np.interp(g, s, r) + np.interp(A[:, 1], [-25, -19], [.95, .72]); D = e(np.gradient(A, axis=0)); a = e(np.cross(D, [0, 0, 1.0])); b = np.cross(D, a); out = []
+    r2 = np.random.default_rng(21); a_, ra = osi[-2]; m = int(np.linalg.norm(a_ - osi[-1][0][0], axis=1).argmin()); A, r = np.vstack([a_[:m], osi[-1][0]]), np.r_[ra[:m], osi[-1][1]]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]; g = np.arange(0, s[-1], .3); A = np.stack([np.interp(g, s, g1(A[:, c], 2, mode="nearest")) for c in range(3)], 1); r = np.interp(g, s, r) + np.interp(A[:, 1], [-25, -19], [.95, .72]); D = e(np.gradient(A, axis=0)); a = e(np.cross(D, [0, 0, 1.0])); b = np.cross(D, a); out = []
     mesto = lambda i, f: A[i] + (a[i] * np.cos(f)[:, None] + b[i] * np.sin(f)[:, None]) * r[i][:, None]
     for f0 in np.arange(0, 6.28, 6.283 / 7):
         i = np.arange(len(g)); f = f0 + r2.uniform(-.2, .2) + .75 * (sum3(np.c_[g, np.full(len(g), f0 * 9), 0 * g], 14, 2) - .5) + .10 * (sum3(np.c_[g, np.full(len(g), f0 * 9), 0 * g + 50], 2.5, 1) - .5); p = mesto(i, f); w = .19 * np.clip(.75 + .9 * (sum3(p, 8, 2, 64) - .5), .5, 1.1)
@@ -259,7 +260,7 @@ def main(m, naprava, izhod):
     q = {k: vzorci(GA, G_, f[k]) for k, G_ in [(v + s_, GS) for v in ("aO", "aL", "vO", "vL") for s_ in ("", "p")] + [("Om", GM), ("Lm", GM), ("N", GN)]}; ov = vzorci(GA, GB, T["ovojnica"][2]); fc = vzorci(GA, GS, T["mascoba"][2]); fr = vzorci(GA, GS, T["mascobaR"][2]); z = GA.xyz()[2]; y = GA.xyz()[1]
     zile = lambda s_: np.minimum(np.maximum(q["aO" + s_], -q["aL" + s_]), np.maximum(q["vO" + s_], -q["vL" + s_])); votel = np.maximum(q["Om"], -q["Lm"]); Uc = np.minimum.reduce([ov, fc, zile(""), votel, q["N"]]); Up = np.minimum.reduce([np.maximum(np.minimum.reduce([np.maximum(np.maximum(ov, -q["aOp"]), -q["vOp"]), fr, votel, q["N"]]), z - Z0), zile("p"), np.maximum(votel, y + 22.0)]); zar = e(np.random.default_rng(1).normal(size=(NAST[naprava]["zarki"] * 2, 3))); D = []
     for ime, tk, de, pogled, k in deli(T, S, R, trakP):
-        ao = zasencenost(Uc if pogled == "c" else Up, GA.lo, GA.k, k["V"] + k["N"] * .55, k["N"], zar, 26.0, .35); ao = np.clip(ao * 1.12, .04, 1); pkV = np.zeros(len(k["V"]), bool); pkV[k["F"][k["pk"]]] = True; ao[pkV] = 1.0; ao = np.maximum(ao, .60) if tk.startswith("mascoba") else ao; D.append((ime, tk, de, k["V"], k["N"], k["px"] / W, ao, k["F"]))
+        ao = zasencenost(Uc if pogled == "c" else Up, GA.lo, GA.k, k["V"] + k["N"] * .55, k["N"], zar, 26.0, .35); ao = np.clip(ao * 1.12, .04, 1); pkV = np.zeros(len(k["V"]), bool); pkV[k["F"][k["pk"]]] = True; ao[pkV] = 1.0; ao = np.maximum(ao, .60) if tk.startswith("mascoba") else ao; ao = np.where(GB.vz(f["S"], k["V"]) < -1.5, np.maximum(ao, .85), ao) if tk in ("povrsina-p", "skorja-p") else ao; D.append((ime, tk, de, k["V"], k["N"], k["px"] / W, ao, k["F"]))
     zapisi(D, webp, izhod)
 
 
