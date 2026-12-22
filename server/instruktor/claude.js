@@ -54,8 +54,10 @@ export const PRICES = {
   // Haiku 5.5: klic s pozivom nad 100.000 žetonov (vhod + branje + zapis predpomnilnika) plača 5× za ves klic
   // (platform.claude.com/docs/en/about-claude/pricing, pregled #462 A1).
   "claude-haiku-5-5": { in: 0.1, out: 0.5, cacheRead: 0.01, cacheWrite: 0.125, long: { over: 100_000, in: 0.5, out: 2.5, cacheRead: 0.05, cacheWrite: 0.625 } },
-  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.2, cacheWrite: 2.5 },
+  "claude-sonnet-5-5": { in: 2, out: 10, cacheRead: 0.1, cacheWrite: 2.5 },
+  "claude-sonnet-5-6": { in: 2, out: 10, cacheRead: 0.1, cacheWrite: 2.5 },
   "claude-opus-5-5": { in: 4, out: 20, cacheRead: 0.2, cacheWrite: 5 },
+  "claude-opus-5-6": { in: 4, out: 20, cacheRead: 0.2, cacheWrite: 5 },
   "claude-fable-5-1": { in: 10, out: 50, cacheRead: 0.25, cacheWrite: 12.5 },
 };
 
