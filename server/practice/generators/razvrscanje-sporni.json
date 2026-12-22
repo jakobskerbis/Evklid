@@ -1,0 +1,108 @@
+{
+ "_opomba": "Izločeno iz novih oblik (razvrscanje-oblike.js): primeri, ki jih učitelj lahko uvrsti tudi v drugo skupino istega nabora (pregled 21. 12. 2026), in nabori z neuporabnimi skupinami. Stari generatorji in simulacija »uvrsti« ostanejo nespremenjeni.",
+ "nabori": [
+  "s2-odzivi",
+  "s4-vedenje"
+ ],
+ "primeri": {
+  "b9-clovek": [
+   "barvna slepota",
+   "hemofilija"
+  ],
+  "zgradba-snovi": [
+   "mokro perilo se hitreje posuši na soncu",
+   "čaj v vroči vodi se obarva hitreje kot v hladni"
+  ],
+  "s1-dihanje": [
+   "nastaneta le 2 ATP na molekulo glukoze, brez kisika"
+  ],
+  "b8-celice": [
+   "ima celično membrano",
+   "ima citoplazmo z ribosomi",
+   "ima mitohondrije, nima pa kloroplastov"
+  ],
+  "fotosinteza": [
+   "poteka v rastlinskih celicah"
+  ],
+  "s1-mejoza": [
+   "pred delitvijo se DNA podvoji",
+   "sestrski kromatidi se ločita v anafazi"
+  ],
+  "s4-energetika": [
+   "ATP-sintaza izkorišča protonski gradient",
+   "imata lastno krožno DNA"
+  ],
+  "kraljestva": [
+   "lišaj"
+  ],
+  "prilagoditve-rastlin": [
+   "iglice z voščeno prevleko"
+  ],
+  "prehrana": [
+   "polh",
+   "sinji kit"
+  ],
+  "dihanje": [
+   "odrasla žaba"
+  ],
+  "naprave": [
+   "Signal potuje s hitrostjo svetlobe, 300 000 km/s."
+  ],
+  "dusikove": [
+   "CH₃–CH(NH₂)–COOH (alanin)",
+   "H₂N–CH₂–COOH (glicin)"
+  ],
+  "energija": [
+   "voda iz jezu poganja turbino"
+  ],
+  "b8-delitev": [
+   "hčerinski celici imata enako DNA kot materinska"
+  ],
+  "b8-kri": [
+   "nimajo jedra in so oblike diska"
+  ],
+  "b8-izlocala": [
+   "presežne soli iz krvi",
+   "sečnina"
+  ],
+  "b8-zivcevje": [
+   "V strahu se ti pospeši srce (adrenalin)",
+   "v strahu se ti pospeši srce (adrenalin)"
+  ],
+  "b9-kromosomi": [
+   "leži na točno določenem mestu kromosoma"
+  ],
+  "b9-izbor": [
+   "ščinkavci na različnih otokih Galapagov imajo različne kljune"
+  ],
+  "s2-mehanizmi": [
+   "na otok pride par ptic, ki ima le del alelov celinske populacije"
+  ],
+  "s2-bakterije": [
+   "Clostridium tetani",
+   "Salmonella v pokvarjeni hrani"
+  ],
+  "s2-odzivi": [
+   "korenina raste navzdol tudi v obrnjenem lončku",
+   "napaden list sprosti snovi, ki opozorijo sosednje rastline",
+   "sobna rastlina se nagne k oknu"
+  ],
+  "s2-prebava": [
+   "nevtralizira kislo vsebino želodca"
+  ],
+  "s3-imunost": [
+   "cepivo z oslabljenim povzročiteljem",
+   "serum s protitelesi proti kačjemu strupu",
+   "spominske celice po prebolelih ošpicah"
+  ],
+  "s4-vedenje": [
+   "gosji mladiči sledijo prvemu premikajočemu predmetu (vtisnjenje)",
+   "moljec leti proti svetlobi",
+   "prašičja uš se hitreje giblje na suhem, dokler ne najde vlage"
+  ],
+  "s1-fotosinteza": [
+   "Poteka na membranah tilakoid",
+   "Poteka v stromi"
+  ]
+ }
+}

@@ -530,6 +530,8 @@ def solve_one(e, x, claim_text, names):
         claimed = []
     elif ALL.match(claim_text):
         s = sp.solveset(e, x, domain)
+        if s.has(sp.ConditionSet):
+            raise Unsure("reševalnik ne najde vseh rešitev")
         if s == domain:
             return True, ""
         return False, f"ni vsako število rešitev ({s})"
@@ -587,7 +589,7 @@ def solve_one(e, x, claim_text, names):
 
     # 2. nobena rešitev ne sme manjkati
     s = _solutions(e, x, domain)
-    if s is None or isinstance(s, (sp.ConditionSet,)):
+    if s is None or s.has(sp.ConditionSet):
         raise Unsure("reševalnik ne najde vseh rešitev")
     if s.is_FiniteSet or s == sp.S.EmptySet:
         found = [f for f in s if ok_found(f)]
@@ -1013,10 +1015,38 @@ def op_ineq(text, var, claimed):
     rel = {"<": sp.Lt, ">": sp.Gt, "<=": sp.Le, ">=": sp.Ge}[m.group(2)]
     ineq = rel(_racionalno(parse(m.group(1), [str(x)])), _racionalno(parse(m.group(3), [str(x)])))
     truth = sp.solveset(ineq, x, sp.S.Reals)
+    if truth.has(sp.ConditionSet):
+        # Le racionalne afine kombinacije afinih absolutnih vrednosti na R.
+        # Splošni reduce_inequalities ni varen nadomestek (npr. periodičnost).
+        atoms = sorted(ineq.atoms(sp.Abs), key=sp.default_sort_key)
+        if not x.is_real or not atoms or len(atoms) > 6 or ineq.free_symbols - {x}:  # več |…| je eksponentno počasno (pregled #1574)
+            raise Unsure("reševalnik ne najde vseh rešitev")
+        if set(IDENT.findall(s)) - {str(x), "abs", "Abs"} or "^" in s or "**" in s:
+            raise Unsure("reševalnik ne najde vseh rešitev")
+        if any(_pogoji(m.group(i), [str(x)]) for i in (1, 3)):
+            raise Unsure("reševalnik ne najde vseh rešitev na definicijskem območju")
+        try:
+            if any(sp.Poly(a.args[0], x, domain=sp.QQ).total_degree() > 1 for a in atoms):
+                raise Unsure("reševalnik ne najde vseh rešitev")
+            if sp.Poly(ineq.lhs - ineq.rhs, x, *atoms, domain=sp.QQ).total_degree() > 1:
+                raise Unsure("reševalnik ne najde vseh rešitev")
+            truth = sp.Intersection(sp.S.Reals, sp.reduce_inequalities([ineq], x).as_set())
+        except (sp.PolynomialError, sp.CoercionFailed, NotImplementedError, ValueError):
+            raise Unsure("reševalnik ne najde vseh rešitev")
     claim = parse_set(claimed, x)
     claim = _racionalno(claim)  # decimalke kot ulomki: meje intervalov primerjamo točno
-    ok = truth == claim or sp.simplify(sp.Complement(truth, claim)) == sp.S.EmptySet and sp.simplify(sp.Complement(claim, truth)) == sp.S.EmptySet
-    return ok, "" if ok else f"rešitev je {sp.sstr(truth)}"
+    if truth.has(sp.ConditionSet) or claim.has(sp.ConditionSet) or truth.free_symbols or claim.free_symbols:
+        raise Unsure("reševalnik ne najde vseh rešitev")
+    if truth == claim:
+        return True, ""
+    diff = [sp.simplify(sp.Complement(a, b)) for a, b in ((truth, claim), (claim, truth))]
+    if any(d.has(sp.ConditionSet) for d in diff):
+        raise Unsure("množic rešitev ne znam primerjati")
+    if all(d.is_empty is True for d in diff):
+        return True, ""
+    if any(d.is_empty is False for d in diff):
+        return False, f"rešitev je {sp.sstr(truth)}"
+    raise Unsure("množic rešitev ne znam primerjati")
 
 
 def parse_set(text, x):

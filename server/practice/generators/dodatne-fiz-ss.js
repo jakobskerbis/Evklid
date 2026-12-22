@@ -5610,7 +5610,6 @@ export const DODATNE_FIZ_SS = [
           }
           const s = r.pick(SNOVI);
           const V0 = s.M / (s.rho * NA);
-          const del = s.mol ? "molekulo" : "atom";
           const uvod = `Gostota ${s.rod} je $${big(s.rho)}\\ \\mathrm{kg/m^3}$, molska masa pa $${s.M}\\ \\mathrm{kg/kmol}$.`;
           const gi = [dat("\\rho", big(s.rho), "kg/m^3"), dat("M", s.M, "kg/kmol"), cNA];
           const korakV = `$V_0 = \\frac{M}{\\rho N_A} = \\frac{${s.M}}{${big(s.rho)} \\cdot 6{,}02 \\cdot 10^{26}}\\ \\mathrm{m^3} \\approx ${qty(sci(V0, 2), "m^3")}$`;
@@ -6749,7 +6748,6 @@ export const DODATNE_FIZ_SS = [
         return roundHalfUp(x / p, 0) * p;
       };
       const par = (v, d = null) => (v < 0 ? `(${tx(v, d)})` : tx(v, d));
-      const cap = (s) => s[0].toUpperCase() + s.slice(1);
       const UP = { unitAlternatives: ["kg m/s", "Ns", "kgm/s"] };
       // alsoAccept: vrednosti, ki jih učenec dobi, če vmesne rezultate zaokroži (3 veljavna mesta), a se zaokrožijo drugače
       const alt = (exact, approx, d) => {

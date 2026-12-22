@@ -14,6 +14,15 @@ const ADULT = "1985-04-12";
 const OK = { adult: true, withdrawal: true, terms: true };
 const DAY = 86400;
 const now = () => Math.floor(Date.now() / 1000);
+// En mesec naprej kot Stripe (sidro, dan omejen na zadnji dan meseca), ne 30 dni (AUDIT-259: 31. 1. → 28. 2.).
+const mesecKasneje = (s) => {
+  const d = new Date(s * 1000);
+  const dan = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCDate(Math.min(dan, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+  return Math.floor(d.getTime() / 1000);
+};
 const day = (n) => new Date(Date.now() + n * DAY * 1000).toISOString().slice(0, 10);
 
 // Lažni Stripe + Resend: state.* je, kar Stripe vrne na GET (seja, naročnina, plačilo, račun).
@@ -199,7 +208,7 @@ async function subscribe({ stripe, store, hook }, { a, parent }, { amount = 1399
   const meta = { parent_id: String(parent.id), parent_uid: s["metadata[parent_uid]"] };
   const customer = customerOf(store, parent.id);
   const start = now() - DAY;
-  const end = start + 30 * DAY;
+  const end = mesecKasneje(start);
   const sub = (extra = {}) => ({ id: "sub_1", object: "subscription", customer, created: start, status: "active", cancel_at_period_end: false, metadata: meta, current_period_start: start, current_period_end: end, items: { data: [{ price: { lookup_key: plan } }] }, ...extra });
   stripe.state.subs.sub_1 = sub();
   await hook("checkout.session.completed", { id: "cs_1", object: "checkout.session", created: now(), customer, subscription: "sub_1", payment_status: "paid", metadata: meta });

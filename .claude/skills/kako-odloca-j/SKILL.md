@@ -61,7 +61,7 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 
 **Pregledi, CI, objava**
 - B6 Pregledi po CLAUDE.md in `docs/pregled.md` (3 pregledi; majhen popravek 1 + 1; denar, stroški AI, računi, osebni podatki, poziv, vsebina vedno 2 pregledovalca, ob dvomu velja kot velika) (D001, D008); za občutljivo 2 + j (D034).
-- B7 Lean (`docs/lean.md`): navaden PR 2 pregleda in varovala v CI; 4 pregledi za lean.yml, toolchain, pot do »Formalno dokazano«, PV-15, PV-16 in vsa varovala (lean-lekcije.mjs/.yml, lean-aksiomi.mjs) (26. 11. D129, D136; prej 25. 11. vsi 4, D119).
+- B7 Lean (`docs/lean.md`): navaden PR 2 pregleda in varovala v CI; 4 pregledi za lean.yml, toolchain, pot do prikaza dokazov Lean (do 21. 12. »Formalno dokazano«), PV-15, PV-16 in vsa varovala (lean-lekcije.mjs/.yml, lean-aksiomi.mjs) (26. 11. D129, D136; prej 25. 11. vsi 4, D119).
 - B8 Vsak popravek ima regresijski test. Zelen CI ni dokaz matematične ali pedagoške pravilnosti (1. 12. D171; 26. 11. D154).
 - B9 CI ob vsakem PR, nov push prekliče star zagon, veja mora biti pred združitvijo usklajena z main (6. 11. D029; 24. 11. D090; 1. 12. D185, D189).
 - B10 Objava do 10. 12. takoj po zelenih testih, od 10. 12. samo 3–5 h ponoči; [nujno] in ročni zagon takoj; hitra vrnitev VRNI_NA (26. 11. D160; prej 24. 11. »Takoj, vedno« D094, 19. 11. noč D074). Po združitvi sporoči preverjen čas objave, ne ugibaj (D047).
@@ -80,7 +80,7 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 - B18 Vsebina: ničelno predznanje, znano skrajšaj (D006); največ 50 besed, izjemoma 150, skrajno 300, daljše le s stikalom »Podrobna razlaga« (27. 11. D165); inštruktor predlaga pot, uporabnik izbere sam, vedno sme dobiti neposreden odgovor, vodeno razlago ali namige (26. 11. D133); ime otroka nikoli k ponudniku AI (D069).
 
 **Pravilnost in vsebina**
-- B19 Štirje statusi (formalno dokazano / računsko preverjeno / nepreverjeno / preverjanje ni uspelo); delno preverjanje nikoli kot dokaz celote; en skupen pomen »preverjeno« (D133, D101). »Računsko preverjeno« samo pri simbolnem preverjanju (D119). »Strojno preverjeno«, »Strokovno pregledano«, »Formalno dokazano« samo z dokazom v podatkih (D102).
+- B19 Štiri stopnje, ki jih vidi učenec in ki jih uporabljajo poročila: Preverjeno / Delno preverjeno / Ni preverjeno / Napačno (21. 12. 2026, »Preveč jih je«; prej 25. 11. formalno dokazano / računsko preverjeno / nepreverjeno / preverjanje ni uspelo); delno preverjanje nikoli kot dokaz celote; en skupen pomen »preverjeno« (D133, D101). »Računsko preverjeno« samo pri simbolnem preverjanju (D119). Oznake lekcij `strojno` (»Delno preverjeno«), `strokovno` (»Strokovno pregledano«) in `formalno` (dokazi Lean v razlagi) samo z dokazom v podatkih (D102).
 - B20 Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega koraka; preverjanje s kodo povsod, kjer gre (D016, D010).
 - B21 Lekcije pišeta in pregledujeta samo Opus ali Fable (CLAUDE.md); brez dobesednih nalog RIC (D013); brez slik iz znakov (D040); raznolika oblika (D007); vsa matematika v KaTeX (D108); navedek Lean sme biti razlaga pravilnega odgovora kviza, nikoli vprašanje (D144); »Podobna naloga« samo iz iste šole (D157).
 

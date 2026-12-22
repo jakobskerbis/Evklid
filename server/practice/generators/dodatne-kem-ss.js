@@ -2975,7 +2975,7 @@ const genPrehodni = {
       const k = r.pick([0, 0, 1, 1, 2, 2, 3]);
       if (k === 0) {
         const c = r.pick(CPLX);
-        const ks = cks(c), z = cz(c);
+        const ks = cks(c);
         const mis = [[2 * Math.abs(c[1]), "Koordinacijsko število ni dvakratnik naboja: preštej vezi (ligande) okoli centralnega iona."], [c[2].length, "Šteje število ligandov, ne število vrst ligandov."]];
         if (c[2].length === 1 && c[2][0][0].length > 2) mis.push([c[2][0][1] * (c[2][0][0] === "H2O" ? 3 : 4), "Šteje ligande (vezi), ne atomov v ligandih."]);
         return mk(
