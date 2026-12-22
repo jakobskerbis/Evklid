@@ -2,7 +2,7 @@
 
 > Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-22). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **827**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **828**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
@@ -10,7 +10,7 @@ Testnih datotek: **827**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | 3d | 65 | 248 | [test/3d/](https://github.com/jakobskerbis/Evklid/tree/main/test/3d/) |
 | accounts | 48 | 189 | [test/accounts/](https://github.com/jakobskerbis/Evklid/tree/main/test/accounts/) |
 | igre | 15 | 29 | [test/igre/](https://github.com/jakobskerbis/Evklid/tree/main/test/igre/) |
-| instruktor | 48 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
+| instruktor | 49 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
 | izpiti | 22 | 83 | [test/izpiti/](https://github.com/jakobskerbis/Evklid/tree/main/test/izpiti/) |
 | jedro | 45 | 239 | [test/jedro/](https://github.com/jakobskerbis/Evklid/tree/main/test/jedro/) |
 | kalkulator | 78 | 419 | [test/kalkulator/](https://github.com/jakobskerbis/Evklid/tree/main/test/kalkulator/) |

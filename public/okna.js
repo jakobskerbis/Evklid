@@ -645,6 +645,8 @@ const NE_PREKRIJ = "[data-ne-prekrij]";
 // gumbov ali je zaslon nizek (ležeč telefon), se umakne na rob, kjer ne prekrije vsebine (UX-022, UX-104, UX-101).
 const JEZICEK = 24;
 const NIZEK = 500;
+// Zasloni z besedilom čez vso širino telefona: okrogel mehurček bi prekril besedilo (UX-180), zato je tu vedno jeziček.
+const BRANJE = "body > main.view:not([hidden]):not(.in-okno) :is(.tb-lesson-grid, .lab-stage, .lab-groups, .topic-grid, .session-grid)";
 const vidno = (el) => !!el.offsetParent || getComputedStyle(el).position === "fixed";
 // Mehurček ne prekrije okna (npr. tipk kalkulatorja spodaj desno) ne KEEP_CLEAR: najbližje prosto mesto ob robu,
 // najprej na izbrani strani, nato na drugi.
@@ -706,7 +708,8 @@ function placeBubble(gladko = false) {
   // Če ga ni mogoče postaviti niti tako, se mehurček skrije (inštruktor ostane v zavihkih).
   const covers = !!spot && !prost && controls.some((r) => hit(r, xOf(spot.side), spot.y));
   let jez = null;
-  if (!away && (window.innerHeight < NIZEK || !spot || covers)) {
+  const branje = sheetMode() && window.innerWidth <= 760 && [...document.querySelectorAll(BRANJE)].some((el) => el.offsetParent);
+  if (!away && (window.innerHeight < NIZEK || !spot || covers || branje)) {
     jez = find(rectsJez.concat(allControls.filter((r) => r.width > 0)), JEZICEK);
     if (!jez) away = true;
   }
@@ -835,7 +838,8 @@ function dismissBubble() {
 function openChat() {
   unread = 0;
   hidePreview();
-  if (!openWindow("chat")) ctx.showView("chat");
+  // Ležeč telefon: v listu bi za sporočila ostalo le ~48 px (UX-124), zato klepet čez cel zaslon; ← vrne na pogled.
+  if ((sheetMode() && window.innerHeight < NIZEK) || !openWindow("chat")) ctx.showView("chat");
   refreshBubble();
 }
 

@@ -6,6 +6,7 @@
 // Okno se odpre enkrat na dogodek: ko ga učenec zapre, ostane zaprto, dokler se besedilo bistveno ne spremeni.
 import { t } from "./i18n-osnova.js";
 import { icon } from "./icons.js";
+import { configureKeyboard } from "./tipkovnica-lena.js";
 
 const dismissed = new Map(); // vrsta → { sig, len }
 let cur = null; // { kind, sig, el, field, sync }
@@ -72,6 +73,7 @@ export function showFull({ kind, sig = "", title, html = "", field = null }) {
       if (area.value !== field.value) area.value = field.value;
     };
     field.addEventListener("input", c.fromField);
+    if (kind === "composer") configureKeyboard(area, { layers: ["abc", "num", "fx", "sym", "kem"], start: "abc", enter: "send" }); // ↵ pošlje (UX-146)
     area.addEventListener("keydown", (e) => {
       // Enter pošlje kot v polju spodaj (Shift+Enter nova vrstica).
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
