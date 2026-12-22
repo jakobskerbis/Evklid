@@ -101,6 +101,13 @@ def ustna_guba(f, cB, sred, os_, polm, kot0, sir, vis):
     return M
 
 
+def zgladi(F, del_, n, lastna):
+    """Večinsko glasovanje po robovih: gladke meje med deli."""
+    Ek = np.sort(np.r_[F[:, :2], F[:, 1:], F[:, ::2]], 1); t = np.tile(np.arange(len(F)), 3); o = np.lexsort((Ek[:, 1], Ek[:, 0])); Ek, t = Ek[o], t[o]; p = np.flatnonzero((Ek[1:] == Ek[:-1]).all(1)); A = np.r_[t[p], t[p + 1]]; B = np.r_[t[p + 1], t[p]]; im, L = np.unique(del_.astype(str), return_inverse=True)
+    for _ in range(n): G = np.zeros((len(F), len(im)), np.float32); np.add.at(G, (A, L[B]), 1); G[np.arange(len(F)), L] += lastna; L = G.argmax(1)
+    return im, L
+
+
 def main(m, naprava):
     global REZ_D
     c = CILJ[naprava]; f, a, zz = polja_telesa(m); zp = np.load(f"{m}/polja.npz"); zp = {k: zp[k] for k in ("cLA", "cRA", "fLV", "fRV", "fLA", "fRA")}; REZ_D = float(a["MV"] @ REZ_N) - REZ_ODMIK
@@ -120,15 +127,12 @@ def main(m, naprava):
     for k in range(3): np.add.at(nor, F2[:, k], fn)
     nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-12; gg = grad(f["U"], V2, 0.7); w = np.clip((nor * gg).sum(1), 0, 1)[:, None] ** 2; nor = nor * (1 - 0.6 * w) + gg * 0.6 * w; nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-12
     sr = V2[F2].mean(1); q = opis(sr, f, a, zp, m); del_, zn, zil = razdeli(sr, q, a)
-    # zgladi meje delov (večinsko glasovanje po robovih)
-    sos = {}; Ek = np.sort(np.r_[F2[:, :2], F2[:, 1:], F2[:, ::2]], 1); t = np.tile(np.arange(len(F2)), 3); o = np.lexsort((Ek[:, 1], Ek[:, 0])); Ek, t = Ek[o], t[o]; p = np.flatnonzero((Ek[1:] == Ek[:-1]).all(1)); A = np.r_[t[p], t[p + 1]]; B_ = np.r_[t[p + 1], t[p]]
-    im, L = np.unique(del_.astype(str), return_inverse=True)
-    for _ in range(6): G = np.zeros((len(F2), len(im)), np.float32); np.add.at(G, (A, L[B_]), 1); G[np.arange(len(F2)), L] += 1.4; L = G.argmax(1)
+    im, L = zgladi(F2, del_, 6, 1.4)
     im = np.append(im, "arterijska-vez"); L[(q["vez"] < 0.6) & ~zn & (q["Oz"] > 0.2)] = len(im) - 1
     kosi = []; tk = np.where(zn, "endokard", "epikard").astype(object); zi = np.isin(im[L], list(set(IMENA_ZIL.values()) | {"arterijska-vez"})); tk[zi & ~zn] = "zila"; tk[zi & zn] = "svetlina"
     kosi.append(dict(vrsta="telo", V=V2, F=F2, N=nor, del_=im[L], tk=tk))
     # rez
-    Vr, Fr = rezna(f, zz, c["rez"], c["gm"]); qr = opis(Vr[Fr].mean(1), f, a, zp, m); dr, _, _ = razdeli(Vr[Fr].mean(1), dict(qr, B=np.full(len(Fr), 9.0)), a); pr = (np.maximum(qr["cLV"], qr["cRV"]) < 14) & (np.abs(qr["cLV"] - qr["cRV"]) < 12) & (qr["fLV"] < 0.5) & np.isin(dr, ["levi-prekat", "desni-prekat"]); dr[pr] = "medprekatni-pretin"; kosi.append(dict(vrsta="rez", V=Vr, F=Fr, N=np.broadcast_to(-REZ_N, Vr.shape).copy(), del_=dr.astype(str), tk=np.full(len(Fr), "rez", object)))
+    Vr, Fr = rezna(f, zz, c["rez"], c["gm"]); qr = opis(Vr[Fr].mean(1), f, a, zp, m); dr, _, _ = razdeli(Vr[Fr].mean(1), dict(qr, B=np.full(len(Fr), 9.0)), a); pr = (np.maximum(qr["cLV"], qr["cRV"]) < 14) & (np.abs(qr["cLV"] - qr["cRV"]) < 12) & (qr["fLV"] < 0.5) & np.isin(dr, ["levi-prekat", "desni-prekat"]); dr[pr] = "medprekatni-pretin"; ir, Lr = zgladi(Fr, dr, 12, 0.9); dr = ir[Lr]; kosi.append(dict(vrsta="rez", V=Vr, F=Fr, N=np.broadcast_to(-REZ_N, Vr.shape).copy(), del_=dr.astype(str), tk=np.full(len(Fr), "rez", object)))
     # lističi
     Z = zz["zakl"][naprava]; IMENA = {}
     def lista(M, deb, dl, ime, tkv): v, f_ = lupina(M, deb); kosi.append(dict(vrsta="list", V=v, F=f_, N=None, del_=np.full(len(f_), dl, object), tk=np.full(len(f_), tkv, object), M=M, ime=ime))
@@ -141,10 +145,12 @@ def main(m, naprava):
     tet = []
     for k in ("mitralna", "trikuspidalna"):
         for p, r in Z[k][1]: p2, r2 = redci(p, r, c["tol"]); tet.append(cev_mreza(p2, r2 * (1 if naprava == "racunalnik" else 1.15), c["tetive"], (False, False)) + ("av-zaklopki", "tetiva", p2))
+    najv = {}
+    for x in zz["zile"]: najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
-        if r.max() < c["rmin"]: continue
-        k = r >= c["rmin"] * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
+        if r.max() < c["rmin"] and r.max() < najv[x["ime"]]: continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
+        k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue
         nk = min(8, len(r) // 2); r[-nk:] *= np.linspace(1, 0.35, nk); p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2))
     # prevodni sistem (shema)

@@ -4,8 +4,8 @@
  "tkiva": {
   "epikard": {
    "barva": "#8d2c26",
-   "lak": 0.42,
-   "lakHrap": 0.62,
+   "lak": 0.32,
+   "lakHrap": 0.66,
    "robBarva": "#ff7a66",
    "sijaj": 0.05,
    "rob": 0.04,
@@ -77,7 +77,7 @@
   },
   "arterija": {
    "barva": "#b51613",
-   "lak": 0.45,
+   "lak": 0.3,
    "lakHrap": 0.5,
    "robBarva": "#ff8070",
    "sijaj": 0.05,
@@ -87,7 +87,7 @@
   },
   "vena": {
    "barva": "#373c80",
-   "lak": 0.45,
+   "lak": 0.3,
    "lakHrap": 0.5,
    "robBarva": "#8a94ff",
    "sijaj": 0.05,
@@ -167,7 +167,9 @@
     "brahiocefalicni-veni",
     "brahiocefalicno-deblo",
     "leva-skupna-karotida",
-    "leva-podkljucnicna-arterija",
+    "leva-podkljucnicna-arterija"
+   ],
+   "skrijMreze": [
     "pljucno-deblo",
     "v-azygos"
    ],
@@ -881,8 +883,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 246823,
-  "telefon": 77335
+  "racunalnik": 246463,
+  "telefon": 77417
  },
  "luci": [
   {

@@ -5,7 +5,7 @@ export const info = {
   naslov: "Srce (primerjava)",
   podrocje: "organi",
   predmet: "BIO",
-  opis: "Primerjalni model srca: štiri votline, zaklopke s tetivami, velike in venčne žile; prerez odpre vse štiri votline.",
+  opis: "Srce za primerjavo: štiri votline, zaklopke s tetivami, velike in venčne žile; prerez odpre vse štiri votline.",
   merilo: { m: 0.2, oznaka: "20 cm" },
 };
 export const organ = "srce-56";
