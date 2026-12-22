@@ -254,7 +254,7 @@ theorem atomi_n_Na2CO3 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Na2CO3 2 6.02 (by norm_num)
 
-/-- Spojina Ca₃PO₄₂.
+/-- Spojina Ca₃(PO₄)₂.
 obrazec: »n(\mathrm{O}) = 8 \cdot n«
 obrazec: »n(\mathrm{Ca}) = 3 \cdot n« -/
 theorem atomi_n_Ca3PO42 (n N_A : ℝ) (hN_A : 0 < N_A) :
@@ -264,7 +264,7 @@ theorem atomi_n_Ca3PO42 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Ca3PO42 2 6.02 (by norm_num)
 
-/-- Spojina Fe₂SO₄₃.
+/-- Spojina Fe₂(SO₄)₃.
 obrazec: »n(\mathrm{Fe}) = 2 \cdot n« -/
 theorem atomi_n_Fe2SO43 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("Fe", 2), ("S", 3), ("O", 12)] "Fe" * (n * N_A) / N_A = 2 * n := by
@@ -272,7 +272,7 @@ theorem atomi_n_Fe2SO43 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_Fe2SO43 2 6.02 (by norm_num)
 
-/-- Spojina NH₄₂SO₄.
+/-- Spojina (NH₄)₂SO₄.
 obrazec: »n(\mathrm{H}) = 8 \cdot n« -/
 theorem atomi_n_NH42SO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("N", 2), ("H", 8), ("S", 1), ("O", 4)] "H" * (n * N_A) / N_A = 8 * n := by
@@ -280,7 +280,7 @@ theorem atomi_n_NH42SO4 (n N_A : ℝ) (hN_A : 0 < N_A) :
 
 example := atomi_n_NH42SO4 2 6.02 (by norm_num)
 
-/-- Spojina CaOH₂.
+/-- Spojina Ca(OH)₂.
 obrazec: »n(\mathrm{H}) = 2 \cdot n« -/
 theorem atomi_n_CaOH2 (n N_A : ℝ) (hN_A : 0 < N_A) :
     stAtomov [("Ca", 1), ("O", 2), ("H", 2)] "H" * (n * N_A) / N_A = 2 * n := by
@@ -606,7 +606,7 @@ example := stevilo_kock 20 4 5 (by norm_num) (by norm_num)
 
 /-! ## Raztopine in zmesi -/
 
-/-- Masni delež je w = m(topljenec)/m(raztopina) (oziroma m(sestavina)/m(celota)).
+/-- Masni delež je w = m(topljenec)/m(raztopina) (oziroma m(sestavina)/m(celota)); p je masa na enoto telesne mase.
 obrazec: »m_\mathrm{t} = w \cdot m«
 obrazec: »m(\mathrm{N}) = w(\mathrm{N}) \cdot m(\text{gnojilo})«
 obrazec: »m(\mathrm{K_2O}) = w \cdot m«
@@ -833,12 +833,26 @@ theorem redcenje_v_razmerju (V Vk Vv k : ℝ) (hk : 0 < k) (hVk : 0 < Vk) (h1 : 
 
 example := redcenje_v_razmerju 400 40 360 9 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- HCl + KOH → KCl + H₂O po n molov; masa se ohrani, ker se ohranijo atomi.
+/-- HCl, HNO₃ (z = 1) in H₂SO₄ (z = 2) z NaOH ali KOH: kislina + z MOH → sol + z H₂O, n molov kisline; M je `molskaMasa A`.
+Masa se ohrani, ker se ohranijo atomi.
 obrazec: »m_{kisline} + m_{baze} = m_{soli} + m_{vode}« -/
-theorem masa_reaktantov_in_produktov (n : ℝ) (A : String → ℝ) :
-    n * molskaMasa A [("H", 1), ("Cl", 1)] + n * molskaMasa A [("K", 1), ("O", 1), ("H", 1)] = n * molskaMasa A [("K", 1), ("Cl", 1)] + n * molskaMasa A [("H", 2), ("O", 1)] := by
-  simp [molskaMasa]
-  ring
+theorem masa_reaktantov_in_produktov (n : ℝ) (A : String → ℝ) (M : Formula → ℝ) (hM : ∀ f, M f = molskaMasa A f) :
+    n * M [("H", 1), ("Cl", 1)] + n * M [("Na", 1), ("O", 1), ("H", 1)] =
+      n * M [("Na", 1), ("Cl", 1)] + n * M [("H", 2), ("O", 1)] ∧
+    n * M [("H", 1), ("Cl", 1)] + n * M [("K", 1), ("O", 1), ("H", 1)] =
+      n * M [("K", 1), ("Cl", 1)] + n * M [("H", 2), ("O", 1)] ∧
+    n * M [("H", 1), ("N", 1), ("O", 3)] + n * M [("Na", 1), ("O", 1), ("H", 1)] =
+      n * M [("Na", 1), ("N", 1), ("O", 3)] + n * M [("H", 2), ("O", 1)] ∧
+    n * M [("H", 1), ("N", 1), ("O", 3)] + n * M [("K", 1), ("O", 1), ("H", 1)] =
+      n * M [("K", 1), ("N", 1), ("O", 3)] + n * M [("H", 2), ("O", 1)] ∧
+    n * M [("H", 2), ("S", 1), ("O", 4)] + 2 * n * M [("Na", 1), ("O", 1), ("H", 1)] =
+      n * M [("Na", 2), ("S", 1), ("O", 4)] + 2 * n * M [("H", 2), ("O", 1)] ∧
+    n * M [("H", 2), ("S", 1), ("O", 4)] + 2 * n * M [("K", 1), ("O", 1), ("H", 1)] =
+      n * M [("K", 2), ("S", 1), ("O", 4)] + 2 * n * M [("H", 2), ("O", 1)] := by
+  simp only [hM, molskaMasa]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp <;> ring
+
+example := masa_reaktantov_in_produktov 2 (fun _ => 1) (molskaMasa fun _ => 1) (fun _ => rfl)
 
 /-- Odprta čaša: masa pred reakcijo je masa po njej in masa plina, ki uide.
 obrazec: »\Delta m = m(\mathrm{CO_2})« -/
@@ -878,7 +892,7 @@ example := omejujoci_reaktant 2 3 (by norm_num) (by norm_num)
 
 /-! ## Titracije in ioni -/
 
-/-- V ekvivalentni točki HA + BOH → BA + H₂O kisline in baze ni več (HA je HCl ali CH₃COOH, BOH je NaOH; A in B se
+/-- V ekvivalentni točki HA + BOH → BA + H₂O kisline in baze ni več (HA je HCl, HNO₃ ali CH₃COOH, BOH je NaOH ali KOH; A in B se
 ohranita kot celota). Ohranitev: A, B, O, H.
 obrazec: »n(\mathrm{NaOH}) = n(\mathrm{HCl}) = c \cdot V«
 obrazec: »n(\mathrm{CH_3COOH}) = n(\mathrm{NaOH}) = c \cdot V«
@@ -895,11 +909,11 @@ theorem titracija_ena_proti_ena (nk nb BA H2O ck cb Vk Vb : ℝ) (hVk : 0 < Vk) 
 example := titracija_ena_proti_ena 2 2 2 2 0.5 1 4 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O v ekvivalentni točki. Ohranitev: S, Na, O, H.
+/-- Dvoprotonska kislina H₂A (žveplova, oksalna) in NaOH v ekvivalentni točki: H₂A + 2 NaOH → Na₂A + 2 H₂O; A se ohrani
+kot celota. Ohranitev: A, Na, O (iz NaOH), H.
 obrazec: »c_k = \dfrac{c_b V_b}{2\,V_k}« -/
-theorem titracija_dvoprotonske (nk nb Na2SO4 H2O ck cb Vk Vb : ℝ) (hVk : 0 < Vk) (hVb : 0 < Vb) (h1 : ck = nk / Vk)
-    (h2 : cb = nb / Vb)
-    (h : nk = Na2SO4 ∧ nb = 2 * Na2SO4 ∧ 4 * nk + nb = 4 * Na2SO4 + H2O ∧ 2 * nk + nb = 2 * H2O) :
+theorem titracija_dvoprotonske (nk nb Na2A H2O ck cb Vk Vb : ℝ) (hVk : 0 < Vk) (hVb : 0 < Vb) (h1 : ck = nk / Vk)
+    (h2 : cb = nb / Vb) (h : nk = Na2A ∧ nb = 2 * Na2A ∧ nb = H2O ∧ 2 * nk + nb = 2 * H2O) :
     ck = cb * Vb / (2 * Vk) := by
   have h3 : nb = 2 * nk := by linarith [h.1, h.2.1, h.2.2.1, h.2.2.2]
   clear h
@@ -946,7 +960,8 @@ theorem masa_raztopine_baze (n M mb w₂ m₂ : ℝ) (hw₂ : 0 < w₂) (hm₂ :
 
 example := masa_raztopine_baze 0.5 40 20 0.1 200 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- HCl + H₂O → H₃O⁺ + Cl⁻ (ohranitev Cl in naboja), NaOH → Na⁺ + OH⁻, Ba(OH)₂ → Ba²⁺ + 2 OH⁻; ista prostornina.
+/-- HCl + H₂O → H₃O⁺ + Cl⁻ (ohranitev Cl in naboja; enako HNO₃), NaOH → Na⁺ + OH⁻ (enako KOH), Ba(OH)₂ → Ba²⁺ + 2 OH⁻
+(enako Ca(OH)₂); ista prostornina.
 obrazec: »[\mathrm{H_3O^+}] = c(\mathrm{HCl})«
 obrazec: »[\mathrm{H_3O^+}] = c_2«
 obrazec: »[\mathrm{OH^-}] = c«

@@ -900,7 +900,7 @@ theorem tollens (aldehid Ag_ion OH_ion RCOO_ion Ag H2O : ℝ)
 
 example := tollens 1 2 3 1 2 2 (by norm_num)
 
-/-- Fehlingov preizkus v bazičnem (R je ostanek aldehida): RCHO + 2 Cu²⁺ + 5 OH⁻ → RCOO⁻ + Cu₂O + 3 H₂O. Ohranitev: R, H, O, Cu, naboja.
+/-- Fehlingov preizkus v bazičnem (R je ostanek aldehida, ne H): RCHO + 2 Cu²⁺ + 5 OH⁻ → RCOO⁻ + Cu₂O + 3 H₂O. Ohranitev: R, H, O, Cu, naboja.
 obrazec: »n(\mathrm{Cu_2O}) = n(\text{aldehid})« -/
 theorem fehling (aldehid Cu_ion OH_ion RCOO_ion Cu2O H2O : ℝ)
     (h : aldehid = RCOO_ion ∧ aldehid + OH_ion = 2 * H2O ∧ aldehid + OH_ion = 2 * RCOO_ion + Cu2O + H2O ∧ Cu_ion = 2 * Cu2O ∧ 2 * Cu_ion - OH_ion = -RCOO_ion) :

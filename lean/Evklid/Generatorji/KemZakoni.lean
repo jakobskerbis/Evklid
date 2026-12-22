@@ -60,7 +60,7 @@ theorem elektroni_po_lupinah (k : ℕ) (a : Fin k → ℕ) (Z e : ℕ) (he : e =
   have h : e = ∑ i, a i := by simpa using he
   exact ⟨hZ, h, hZ.trans h⟩
 
-example := elektroni_po_lupinah 3 (fun _ => 2) 6 6 (by simp) rfl
+example := elektroni_po_lupinah 3 (fun i => 2 + 6 * (i % 2 : ℕ)) 12 12 (by simp [Fin.sum_univ_succ]) rfl
 
 /-- Elektroni v lupinah po vrsti: prva 2, druga 8, vmesne, zadnja z; atom je nevtralen.
 obrazec: »Z = 2 + 8 + \dots + N(\text{zunanjih } e^-)«
@@ -93,14 +93,20 @@ theorem orbitale_v_lupini (n : ℕ) :
     | succ k ih => rw [Finset.sum_range_succ, ih]; ring
   exact ⟨h, by rw [← Finset.mul_sum, h]⟩
 
-/-- Atom Z odda d elektronov (kation) ali jih sprejme 8 − z do okteta (anion, z je število zunanjih elektronov).
-obrazec: »\text{naboj} = +N(\text{oddanih } e^-)«
-obrazec: »\text{naboj} = -(8 - N(\text{zunanjih } e^-))« -/
-theorem naboj_iona (Z d z ek ea : ℤ) (hk : ek = Z - d) (ha : ea = Z + (8 - z)) :
-    Z - ek = d ∧ Z - ea = -(8 - z) := by
-  constructor <;> linarith
+/-- Atom Z odda d elektronov (kation).
+obrazec: »\text{naboj} = +N(\text{oddanih } e^-)« -/
+theorem naboj_kationa (Z d e : ℤ) (h : e = Z - d) : Z - e = d := by
+  linarith
 
-example := naboj_iona 17 1 7 16 18 (by norm_num) (by norm_num)
+example := naboj_kationa 12 2 10 (by norm_num)
+
+/-- Atom z z zunanjimi elektroni jih sprejme 8 − z.
+obrazec: »\text{naboj} = -(8 - N(\text{zunanjih } e^-))«
+pogoj: »nekovina doseže oktet (vodik doseže 2)« -/
+theorem naboj_aniona (Z z e : ℤ) (h : e = Z + (8 - z)) : Z - e = -(8 - z) := by
+  linarith
+
+example := naboj_aniona 17 7 18 (by norm_num)
 
 /-- Formulska enota ima x kationov z nabojem a in y anionov.
 obrazec: »N(\text{ionov}) = x + y«
@@ -109,7 +115,8 @@ theorem formulska_enota (x y a : ℕ) : Fintype.card (Fin x ⊕ Fin y) = x + y �
   simp
 
 /-- Vsaka skupna vez prinese atomu en elektron; oktet pomeni z + b = 8.
-obrazec: »N(\text{vezi}) = 8 - N(\text{zunanjih } e^-)« -/
+obrazec: »N(\text{vezi}) = 8 - N(\text{zunanjih } e^-)«
+pogoj: »atom doseže oktet (ne velja za H in B)« -/
 theorem oktet (z b : ℝ) (h : z + b = 8) : b = 8 - z := by
   linarith
 
@@ -123,12 +130,15 @@ theorem elektronski_pari (e v n : ℝ) (h : e = 2 * v + 2 * n) : e = 2 * (v + n)
 
 example := elektronski_pari 8 2 2 (by norm_num)
 
-/-- Valenčni elektroni osrednjega atoma so v vezeh (b) ali v p neveznih parih.
-obrazec: »\text{št. nevezanih parov} = \dfrac{\text{valenčni } e^- - \text{elektroni v vezeh}}{2}« -/
-theorem nevezni_pari_osrednjega_atoma (e b p : ℝ) (h : e = b + 2 * p) : p = (e - b) / 2 := by
-  linarith
+/-- Osrednji atom ima v valenčnih elektronov in formalni naboj f; preostalih v − f je v vezeh (b, po en na vez) ali v p
+neveznih parih. V NH₄⁺ je f = 1, v I₃⁻ je f = −1; tam prikazani obrazec brez f ne velja.
+obrazec: »\text{št. nevezanih parov} = \dfrac{\text{valenčni } e^- - \text{elektroni v vezeh}}{2}«
+pogoj: »osrednji atom nima formalnega naboja« -/
+theorem nevezni_pari_osrednjega_atoma (v f b p : ℝ) (h : v - f = b + 2 * p) :
+    p = (v - f - b) / 2 ∧ (f = 0 → p = (v - b) / 2) := by
+  refine ⟨by linarith, fun hf => by linarith⟩
 
-example := nevezni_pari_osrednjega_atoma 6 4 1 (by norm_num)
+example := nevezni_pari_osrednjega_atoma 5 1 4 0 (by norm_num)
 
 /-- Atomi 1, …, k imajo z i zunanjih elektronov; vseh skupaj je toliko, kot jih je v uniji.
 obrazec: »N = \sum N(\text{zunanjih } e^-)\ \text{vseh atomov}« -/
@@ -143,7 +153,8 @@ theorem vodiki_na_ogljiku (s h : ℝ) (hv : s + h = 4) : h = 4 - s := by
 example := vodiki_na_ogljiku 2 2 (by norm_num)
 
 /-- Povezana molekula brez obročev ima a − 1 enojnih vezi; dvojna in trojna vez dodata d parov.
-obrazec: »N = (N_{atomov} - 1) + N_{dodatnih\ parov}« -/
+obrazec: »N = (N_{atomov} - 1) + N_{dodatnih\ parov}«
+pogoj: »molekula nima obročev« -/
 theorem vezni_pari_v_molekuli (a s d N : ℝ) (hs : s + 1 = a) (hN : N = s + d) : N = (a - 1) + d := by
   linarith
 
@@ -179,13 +190,14 @@ theorem vodiki_mascobne_kisline (n h d : ℝ) (hv : 4 * n + h + 2 * 2 = 2 * ((n 
 
 example := vodiki_mascobne_kisline 18 32 2 (by norm_num)
 
-/-- Valence: C 4, H in X 1, N 3. Vseh vezi (večkratne štete večkrat) je V; DoU = V − (število atomov − 1).
+/-- Valence: C 4, O 2, H in X 1, N 3. Vseh vezi (večkratne štete večkrat) je V; DoU = V − (število atomov − 1). Kisik
+stopnje nenasičenosti ne spremeni.
 obrazec: »\text{DoU} = C - \dfrac{H + X}{2} + \dfrac{N}{2} + 1« -/
-theorem stopnja_nenasicenosti (C H X N V D : ℝ) (hv : 4 * C + H + X + 3 * N = 2 * V)
-    (hD : D = V - (C + H + X + N - 1)) : D = C - (H + X) / 2 + N / 2 + 1 := by
+theorem stopnja_nenasicenosti (C H X N O V D : ℝ) (hv : 4 * C + H + X + 3 * N + 2 * O = 2 * V)
+    (hD : D = V - (C + H + X + N + O - 1)) : D = C - (H + X) / 2 + N / 2 + 1 := by
   linarith
 
-example := stopnja_nenasicenosti 6 6 0 0 15 4 (by norm_num) (by norm_num)
+example := stopnja_nenasicenosti 3 6 0 0 1 10 1 (by norm_num) (by norm_num)
 
 /-- μ = 2·√(S(S + 1)) v enotah BM; n neparnih elektronov s spinom 1/2 da S = n/2.
 obrazec: »\mu = \sqrt{n(n+2)}\ \mathrm{BM}« -/
@@ -286,7 +298,8 @@ theorem stevilo_peptidov (k n : ℕ) :
 
 /-- Pri pH = pI je kationa toliko kot aniona: [H⁺]² = K₁·K₂ (iz K₁ = [H⁺][±]/[+], K₂ = [H⁺][−]/[±], [+] = [−]).
 obrazec: »\mathrm{pI} = \dfrac{\mathrm{p}K_\mathrm{a1} + \mathrm{p}K_\mathrm{a2}}{2}«
-obrazec: »\mathrm{p}K_\mathrm{a2} = 2\,\mathrm{pI} - \mathrm{p}K_\mathrm{a1}« -/
+obrazec: »\mathrm{p}K_\mathrm{a2} = 2\,\mathrm{pI} - \mathrm{p}K_\mathrm{a1}«
+pogoj: »stranska skupina aminokisline ne ionizira« -/
 theorem izoelektricna_tocka (h k d a K₁ K₂ : ℝ) (hh : 0 < h) (hk : 0 < k) (hd : 0 < d) (h₁ : K₁ = h * d / k)
     (h₂ : K₂ = h * a / d) (he : k = a) :
     -Real.logb 10 h = (-Real.logb 10 K₁ + -Real.logb 10 K₂) / 2 ∧
@@ -393,7 +406,7 @@ obrazec: »m = \dfrac{Q \cdot M}{z \cdot F}«
 obrazec: »m = \dfrac{Q M}{z F}«
 obrazec: »m = \dfrac{I t M}{z F}«
 obrazec: »t = \dfrac{m z F}{M I}« -/
-theorem faraday_masa (Q I t F z n m M : ℝ) (hI : 0 < I) (hF : 0 < F) (hz : 0 < z) (hM : 0 < M)
+theorem faraday_masa (Q I t F z n m M : ℝ) (hI₀ : 0 < I) (hF : 0 < F) (hz : 0 < z) (hM : 0 < M)
     (hI : Q = I * t) (hQ : Q = z * n * F) (hm : m = n * M) :
     m = Q * M / (z * F) ∧ m = I * t * M / (z * F) ∧ t = m * z * F / (M * I) := by
   rw [← hI, hm, hQ]
@@ -558,7 +571,7 @@ theorem K_veckratne {ι : Type} (P R : Finset ι) (c ν : ι → ℝ) (n : ℝ) 
     exact Finset.prod_congr rfl fun i _ => by rw [mul_comm, Real.rpow_mul (hc i).le]
   rw [h, h, Real.div_rpow] <;> exact Finset.prod_nonneg fun i _ => (Real.rpow_pos_of_pos (hc i) _).le
 
-example := K_veckratne (Finset.range 1) (Finset.range 3) (fun _ => 2) (fun _ => 3) (1 / 2) (fun _ => by norm_num)
+example := K_veckratne (Finset.Ico 2 3) (Finset.range 2) (fun i => (i : ℝ) + 1) (fun i => (i : ℝ) + 1) (1 / 2) (fun _ => by positivity)
 
 /-- Idealni plini: delni tlak p = c·R·T. Koeficienti ν so pozitivni za produkte in negativni za reaktante, Δn = Σν.
 obrazec: »K_p = K_c (RT)^{\Delta n}« -/
@@ -637,10 +650,11 @@ theorem puferska_enacba (H A HA K : ℝ) (hH : 0 < H) (hA : 0 < A) (hHA : 0 < HA
 
 example := puferska_enacba 0.1 1 2 0.05 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- V isti prostornini V je razmerje koncentracij razmerje množin; ravnotežni množini nA, nHA sta zmešani n₁, n₂.
+/-- V isti prostornini V je razmerje koncentracij razmerje množin; ravnotežni množini nA, nHA sta tisti po mešanju
+oziroma po delni nevtralizaciji (n₁, n₂).
 obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log \dfrac{n(\mathrm{A^-})}{n(\mathrm{HA})}«
 obrazec: »\mathrm{pH} = \mathrm{p}K_a + \log\dfrac{n(\text{baza})}{n(\text{kislina})}«
-pogoj: »ravnotežni množini sta enaki zmešanima (nadaljnja protoliza je zanemarjena)« -/
+pogoj: »ravnotežni množini sta enaki tistima po mešanju oziroma nevtralizaciji (nadaljnja protoliza je zanemarjena)« -/
 theorem puferska_enacba_mnozini (H A HA K nA nHA n₁ n₂ V : ℝ) (hH : 0 < H) (hnA : 0 < nA) (hnHA : 0 < nHA)
     (hV : 0 < V) (hA : A = nA / V) (hHA : HA = nHA / V) (h₁ : nA = n₁) (h₂ : nHA = n₂) (hK : K = H * A / HA) :
     -Real.logb 10 H = -Real.logb 10 K + Real.logb 10 (n₁ / n₂) := by
