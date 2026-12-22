@@ -36,15 +36,15 @@ class Mreza:
         return g / (np.linalg.norm(g, axis=1)[:, None] + 1e-9)
 
     def cev(s, F, pot, r, k=0.0):
-        pot = np.asarray(pot, float); r = np.broadcast_to(np.asarray(r, float), (len(pot),)).copy(); vtisni(F, pot[:-1].copy(), pot[1:].copy(), r[:-1], r[1:], float(k), s.lo, s.k)
+        pot = np.asarray(pot, float); r = np.broadcast_to(np.asarray(r, float), (len(pot),)).copy(); k = np.broadcast_to(np.asarray(k, float), (len(pot),)).copy(); vtisni(F, pot[:-1].copy(), pot[1:].copy(), r[:-1], r[1:], k, s.lo, s.k)
 
 
 @nb.njit(cache=True, fastmath=True)
-def vtisni(F, A, B, ra, rb, k, lo, h):
-    """Gladka unija (polinomska, polmer k) polja F s stožčastimi kapsulami A–B."""
+def vtisni(F, A, B, ra, rb, K, lo, h):
+    """Gladka unija (polinomska, polmer K po odsekih) polja F s stožčastimi kapsulami A–B."""
     nx, ny, nz = F.shape
     for i in range(len(A)):
-        rm = max(ra[i], rb[i]) + k + 3.0
+        k = K[i]; rm = max(ra[i], rb[i]) + k + 3.0
         l = [0, 0, 0]; u = [0, 0, 0]; n = (nx, ny, nz)
         for c in range(3):
             l[c] = max(0, int((min(A[i, c], B[i, c]) - rm - lo[c]) / h)); u[c] = min(n[c] - 1, int((max(A[i, c], B[i, c]) + rm - lo[c]) / h) + 1)

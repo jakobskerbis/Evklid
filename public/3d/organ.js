@@ -1400,8 +1400,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
     mesh.renderOrder = tk.vrstni ?? 0;
     mesh.name = `${k.del}|${k.tkivo}|${k.stran}`;
     mesh.userData = { del: k.del, tkivo: k.tkivo, stran: k.stran };
-    const proxy = new THREE.Mesh(k.groba, proxyMat);
-    // Žarki: groba kopija, brez skritih mrež in brez odrezanega dela v prerezu.
+    // Žarki: groba kopija (na rezni ploskvi, naRezu, prava mreža: tanke žile bi se zlile), brez skritih mrež in odrezanega dela.
+    const proxy = new THREE.Mesh(tk.naRezu ? k.geo : k.groba, proxyMat);
     mesh.raycast = function (rc, zadetki) {
       if (tk.brezIzbire) return;
       for (let x = this; x; x = x.parent) if (!x.visible) return;
@@ -1801,7 +1801,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
         skrijTocko: !tocke.has(x.d.id),
         povecava: x.d.povecava, // id modela za »Poglej pod povečavo« (npr. mrežnica → organ-mreznica)
         opisOs: x.d.opisOs, // razlaga po ravni (raven.js): OŠ preprosto, študij podrobneje
-opisStudij: x.d.opisStudij, sencaOd: x.d.sencaOd, // čigava pečena senca je v teksturi (pregledovalnik uskladiSence)
+        opisStudij: x.d.opisStudij, sencaOd: x.d.sencaOd, // čigava pečena senca je v teksturi (pregledovalnik uskladiSence)
         skupina: x.d.skupina, ovoj: x.d.ovoj, // ovoji.js: false = del se ob izbiri drugega dela nikoli ne skrije (ledvični meh okoli papil)
       }));
   };

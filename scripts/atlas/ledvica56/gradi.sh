@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ledvica (lastna gradnja iz polj razdalj), cela gradnja (≈ 4 min, 4 jedra, ≈ 6 GB): sh gradi.sh <delovna mapa>
+# Ledvica (lastna gradnja iz polj razdalj), cela gradnja (≈ 6 min, 4 jedra, ≈ 6 GB): sh gradi.sh <delovna mapa>
 # Vhoda ni: lega sedmih papil in osi piramid (HuBMAP HRA, CC BY 4.0) sta zapisani v anatomija.py, vse drugo je lastno.
 # Potrebuje: numpy scipy scikit-image numba xatlas pillow fast-simplification manifold3d; PYTHON=<python z njimi>
 set -e
