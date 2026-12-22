@@ -250,7 +250,7 @@ metal's F0 (Fe, Cu, Zn from physicallybased.info, Mg an estimate; for metals the
 sRGB values equals multiplying linear ones for a power-law encoding), mixed with the model's coating colour
 (`PREVLEKA`, weight 0,95 · `prevleka()`) and tinted by the solution in front of it (Beer–Lambert with half the path
 through the liquid). Shapes (the model fixes thickness and grain size, not width): Mg ribbon 3 × 0,2 mm coiled into a
-helix Ø 16 × 32 mm (0,5 g = 480 mm, 9,55 turns); Zn/Fe/Cu ribbon 10 × 0,25 mm, up to 28 mm (0,5 g Zn), slightly bent;
+helix Ø 16 × 32 mm (0,5 g = 480 mm, 9,55 turns); Zn/Fe/Cu ribbon 10 × 0,25 mm, up to 28 mm (0,5 g Zn), bent into a 5 mm arc and standing on its long edge just behind the front wall (y = −17,5 mm), so the coating is seen through only a few mm of coloured solution (exponent in `kovina()` uses that distance, other shapes half of the vessel);
 21 grains Ø 3 mm (0,5 g Mg = 20,3 grains) in three rows, front row first; powder heap with angle of repose 32° and bulk
 density 50 % (0,5 g Mg = 575 mm³). How much is left comes from the model's mass: ribbon length L = m / (ρ w d), number of
 grains m / (ρ π d³/6) (at least one while any metal is left), powder heap scaled by (V/Vref)^⅓ about its centre. For
