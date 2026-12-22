@@ -63,7 +63,8 @@ test("3D jetrni režnjič: jetrne celice ne segajo v centralno veno, krvničke i
 
 test("3D mešički: krvničke gredo ena za drugo naprej, modre ob arteriji in rdeče ob veni", { skip }, async () => {
   for (const kakovost of ["visoka", "nizka"]) {
-    const { THREE, r } = await zgradi("organi/mesicki", {}, kakovost, true), { poti, krv, rbc, kap, artK, venK } = r.group.userData.preizkus;
+    const { THREE, r } = await zgradi("organi/mesicki", {}, kakovost, true), { poti, krv, rbc, kap, artK, venK, zunaj } = r.group.userData.preizkus;
+    for (const [ime, k, polmer] of [["arterija", artK, 20], ["vena", venK, 24]]) for (const q of k.getSpacedPoints(120)) assert.ok(zunaj(q) > polmer - 1.5, `${ime} gre skozi steno mešička (${zunaj(q).toFixed(1)} µm od osi)`);
     const razlicne = new Set(poti.map((x) => x.pts.map((p) => p.toArray().map(Math.round).join()).join("|")));
     assert.ok(razlicne.size === poti.length && poti.length >= 5, `${kakovost}: ${razlicne.size} različnih poti od ${poti.length}`);
     for (const x of poti) {
@@ -157,6 +158,12 @@ test("3D sinteza beljakovin: razprti del DNK je ves čas znotraj polimeraze, spr
     assert.ok(x.length >= 7, `razprtih ${x.length}`);
     for (const q of x) assert.ok(q > b.min.x && q < b.max.x, `korak ${korak}: par pri ${q.toFixed(2)} zunaj ${b.min.x.toFixed(2)}–${b.max.x.toFixed(2)}`);
   }
+  // kader je stalen in zajame tudi ribosom z mRNA, čeprav se model odpre pri jedru
+  const { sredisce, polmer } = r.okvir;
+  r.nadzor.find((n) => n.id === "korak").ob(6); r.korak(1, 0.1); r.group.updateMatrixWorld(true);
+  const sr = new THREE.Vector3(...sredisce), ribosom = r.deli.filter((d) => ["mala-podenota", "velika-podenota", "mrna"].includes(d.id)).flatMap((d) => d.meshes);
+  assert.ok(ribosom.length >= 3);
+  for (const m of ribosom) { b.setFromObject(m, true); for (const y of [b.min.y, b.max.y]) assert.ok(Math.abs(y - sr.y) < polmer, `y = ${y.toFixed(2)} je zunaj kadra`); }
   let brez = 0; const im = [];
   r.group.traverse((o) => { if (o.isInstancedMesh) { brez++; o.addEventListener("dispose", () => im.push(o)); } });
   r.dispose();
@@ -170,7 +177,10 @@ test("3D atom: prerez oblaka ne dobi polnega sija namiga in proti robu izgine", 
   // svetlost sledi radialni porazdelitvi: 3 kolobarji pri Fe (4s nima svojega vrha), 2 pri O
   const vrhov = (g) => { const a = g.attributes.color; let n = 0; for (let i = 1; i < 120; i++) if (a.getW(i) > a.getW(i - 1) && a.getW(i) >= a.getW(i + 1)) n++; return n; };
   assert.equal(vrhov(m.geometry), 3);
-  assert.match(r.deli.find((d) => d.id === "prerez").opis, /zunanja ima malo elektronov/);
+  assert.match(r.deli.find((d) => d.id === "prerez").opis, /zunanja ima malo elektronov.*Kolobarja lupine K ne vidiš/);
+  const kisik = (await zgradi("kemija/atom", { Z: "8", prikaz: "oblak" })).r;
+  assert.doesNotMatch(kisik.deli.find((d) => d.id === "prerez").opis, /lupine K ne vidiš/);
+  kisik.dispose();
   // v klinu med ploskvama ni nobene pike
   const kp = (i) => Math.atan2(p.getX(i), p.getZ(i)), n1 = 121, dno = 19 * n1; // prvi dve ploskvi sta navpični
   const f1 = kp(60), f2 = kp(dno + 60), sred = Math.atan2(Math.sin(f1) + Math.sin(f2), Math.cos(f1) + Math.cos(f2)), pol = Math.abs(Math.atan2(Math.sin(f1 - sred), Math.cos(f1 - sred)));

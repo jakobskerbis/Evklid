@@ -679,7 +679,7 @@ export function zgradi(THREE, ctx = {}) {
       const a = ss(u / 0.6);
       S.p = PREP0;
       const cx = xb(PREP0 - 2.5);
-      S.pol[0] = lerp(-0.35, cx, a); S.pol[1] = lerp(0.54, Y0 - 0.03, a); S.pol[2] = lerp(0.3, ZK, a);
+      S.pol[0] = lerp(-0.1, cx, a); S.pol[1] = lerp(0.72, Y0 - 0.03, a); S.pol[2] = lerp(-0.2, ZK, a); // najprej nad in za DNK, da se vidita vijačnica in promotor
       S.polVid = 1; S.o = ss((u - 0.55) / 0.4); S.hf = 1;
     } else if (vv < 2) {
       S.p = PREP0 + NNT * (vv - 1);
@@ -955,12 +955,12 @@ export function zgradi(THREE, ctx = {}) {
   const odm = (t, dx, dy, out) => { out[0] = t[0] + KAM_R.x * dx + KAM_G.x * dy + KAM_N.x * 0.15; out[1] = t[1] + KAM_R.y * dx + KAM_G.y * dy + KAM_N.y * 0.15; out[2] = t[2] + KAM_R.z * dx + KAM_G.z * dy + KAM_N.z * 0.15; };
   const iz = (A, i, out) => { out[0] = A[i * 3]; out[1] = A[i * 3 + 1]; out[2] = A[i * 3 + 2]; };
   const oz = dinOznake(group, [
-    { b: "jedro", o: { barva: "#9FE7EC", ozadje: "rgba(13,18,28,0.55)" }, crta: false, f: (p) => (zx(-0.84, 0.62, 0.1, p), true) },
+    { b: "jedro", o: { barva: "#9FE7EC", ozadje: "rgba(13,18,28,0.55)" }, crta: false, f: (p) => (zx(-0.86, 0.8, 0.1, p), true) },
     { b: "citoplazma", o: { barva: "#FFC9A8", ozadje: "rgba(13,18,28,0.55)" }, crta: false, f: (p) => (zx(0.7, -0.92, 0.3, p), true) },
-    { b: "DNK", f: (p, t) => { zx(0.46, 0.9, 0.1, p); iz(KOD, 25, t); return true; } },
+    { b: "DNK", f: (p, t) => { zx(-0.94, 0.44, 0.1, p); iz(KOD, 0, t); return true; } },
     { b: "promotor", o: { barva: "#FFE3A0" }, f: (p, t) => { zx(-0.74, 0.62, 0.25, p); t[0] = promotor.position.x - 0.02; t[1] = Y0 - 0.1; t[2] = 0.08; return fazaV() < 1.4; } },
-    { b: "RNA-polimeraza", f: (p, t) => { kopiraj(S.pol, t, 0.0, 0.15, 0.05); odm(t, -0.22, 0.3, p); return S.polVid > 0.3; } },
-    { b: "kodirajoča veriga", o: { barva: "#9FCBFF" }, f: (p, t) => { const i = Math.max(0, Math.min(NBP - 1, Math.round(S.p - 4))); iz(KOD, i, t); zx(-0.12, 1.04, 0.1, p); return fazaV() >= 0.8 && fazaV() < 2.6; } },
+    { b: "RNA-polimeraza", f: (p, t) => { kopiraj(S.pol, t, 0.0, 0.15, 0.05); const a = ss(fazaV()); odm(t, lerp(0.36, -0.36, a), lerp(0.08, 0.24, a), p); return S.polVid > 0.3; } },
+    { b: "kodirajoča veriga", o: { barva: "#9FCBFF" }, f: (p, t) => { const i = Math.max(0, Math.min(NBP - 1, Math.round(S.p - 4))); iz(KOD, i, t); zx(-0.12, 0.95, 0.1, p); return fazaV() >= 0.8 && fazaV() < 2.6; } },
     { b: "matrična veriga", o: { barva: "#E2B8FF" }, f: (p, t) => { const i = Math.max(0, Math.min(NBP - 1, Math.round(S.p + 1))); iz(MAT, i, t); zx(0.52, 0.7, 0.1, p); return fazaV() >= 0.8 && fazaV() < 2.6; } },
     { b: "mRNA", o: { barva: "#FFB3CB" }, f: (p, t) => {
       const vv = fazaV();
@@ -970,7 +970,7 @@ export function zgradi(THREE, ctx = {}) {
       const j = NNT - 2; iz(MR, j, t); odm(t, 0.1, 0.24, p); return true;
     } },
     { b: "jedrna ovojnica", f: (p, t) => { t[0] = -0.3; t[1] = yOv(-0.3, OV_Z1); t[2] = OV_Z1; zx(-0.4, 0.13, 0.3, p); return fazaV() < 5; } }, // pri translaciji bi prekrila polipeptid
-    { b: "jedrna pora", f: (p, t) => { t[0] = PORA[0]; t[1] = yP + 0.04; t[2] = PORA[2] + PR; zx(0.82, 0.32, 0.2, p); return true; } },
+    { b: "jedrna pora", f: (p, t) => { t[0] = PORA[0]; t[1] = yP + 0.04; t[2] = PORA[2] + PR; zx(0.9, 0.1, 0.2, p); return true; } },
     { b: "mala podenota", o: { barva: "#FFE08A" }, f: (p, t) => { kopiraj(S.malaPos, t, -0.12, -0.06, 0.08); odm(t, -0.34, -0.1, p); return S.ribVid > 0 && fazaV() < 11.9; } },
     { b: "velika podenota", o: { barva: "#FFB59E" }, f: (p, t) => { kopiraj(S.velikaPos, t, -0.2, 0.08, 0.05); odm(t, -0.38, 0.17, p); return S.velVid > 0.5 && fazaV() < 11.9; } },
     { b: "tRNA", o: { barva: "#A8C8FF" }, f: (p, t) => { const k = fazaV() < 5 ? 0 : Math.min(NK - 1, Math.floor(fazaV()) - 4); const tr = S.trna[k]; if (!tr.vid || tr.f < 0.5 || fazaV() >= 11) return false; kopiraj(tr.p, t, -0.02, 0.14, 0); odm(t, 0.44, 0.08, p); return true; } },
@@ -1092,6 +1092,7 @@ export function zgradi(THREE, ctx = {}) {
   group.userData.preizkus = { polMesh, razprti: () => Array.from({ length: NBP }, (_, i) => i).filter((i) => Math.abs(KOD[i * 3 + 1] - Y0 - 0.17) < 1e-3 && Math.abs(MAT[i * 3 + 1] - Y0 - 0.02) < 1e-3).map((i) => xb(i)) };
   return {
     group,
+    okvir: { sredisce: [0, 0.11, 0], polmer: 1.03 }, // jedro in citoplazma skupaj: vidni del ob odprtju je le jedro, ribosom bi bil potem pod robom
     get deli() {
       const vid = deli.filter((d) => !VIDEN[d.id] || VIDEN[d.id]()), kljuc = vid.map((d) => d.id).join(",");
       if (kljuc !== deliKljuc) { deliKljuc = kljuc; deliSeznam = vid; }

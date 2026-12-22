@@ -167,6 +167,7 @@ const BARVA_POD = { "1s": "#cfe0ff", "2s": "#62e0bf", "2p": "#5a8cff", "3s": "#b
 const BARVA_LUP = ["#cfe0ff", "#5fcfd0", "#8fd46a", "#f5996c"];
 const IZREZ_SMER = Math.atan2(0.45, 0.84), IZREZ_POL = (52 * PI) / 180; // iz zgornje polovice oblaka manjka klin proti začetni kameri
 const R_NUKLEON = 0.034, R_ELEKTRON = 0.03, R_ZUNANJA = 0.95, OBLAK_95 = 0.62, OBLAK_MAX = 0.9;
+const R_JEDRA = 0.022; // narisani polmer jedra v oblaku
 
 export function zgradi(THREE, ctx = {}) {
   const visoka = ctx.kakovost !== "nizka";
@@ -298,7 +299,8 @@ export function zgradi(THREE, ctx = {}) {
     mr.userData.sij = 0; // sij namiga bi čez mehki rob narisal polno ploskev
     let vrhov = 0;
     for (let i = 1; i < nr; i++) if (pas[i].D > pas[i - 1].D && pas[i].D >= pas[i + 1].D) vrhov++;
-    mr.userData.vrhov = vrhov; // toliko kolobarjev je res vidnih
+    mr.userData.vrhov = vrhov; // toliko kolobarjev je na prerezu
+    mr.userData.vrhK = pas.find((q, i) => i > 0 && i < nr && q.D > pas[i - 1].D && q.D >= pas[i + 1].D)?.R ?? 1; // polmer prvega (lupina K)
     vsebina.add(mr);
     return mr;
   }
@@ -364,7 +366,7 @@ export function zgradi(THREE, ctx = {}) {
       const vel = velikosti(Z);
       const rMax95 = Math.max(...vel.map((x) => tabela(x.n, x.l).r95 * x.a));
       const sc = OBLAK_95 / rMax95; // enot scene na a0
-      J.g.scale.setScalar(0.022 / J.rN);
+      J.g.scale.setScalar(R_JEDRA / J.rN);
       const Ne = visoka ? Math.min(4000, 48000 / Z) : Math.min(1600, 18000 / Z);
       const rnd = mulberry(Z * 13 + 5);
       const poLupinah = lup.map(() => []);
@@ -431,7 +433,7 @@ export function zgradi(THREE, ctx = {}) {
         }
       });
       if (rez) deli.push({ id: "prerez", ime: "Prerez oblaka", barva: "#e6cf55", meshes: [rez], tocka: [0.5 * Math.sin(IZREZ_SMER - IZREZ_POL), 0.42, 0.5 * Math.cos(IZREZ_SMER - IZREZ_POL)],
-        opis: `Svetlost na prerezu kaže, na kateri razdalji od jedra je elektrone najverjetneje najti (radialna porazdelitev 4πr²|ψ|², povprečena po smereh). ${nL === 1 ? "Najsvetlejši kolobar je pri polmeru atoma; ostre meje oblak nima." : rez.userData.vrhov >= nL ? "Svetli kolobarji so lupine; ostrih meja med njimi ni." : "Svetli kolobarji so notranje lupine; zunanja ima malo elektronov na velikem prostoru, zato le šibko žari."}` });
+        opis: `Svetlost na prerezu kaže, na kateri razdalji od jedra je elektrone najverjetneje najti (radialna porazdelitev 4πr²|ψ|², povprečena po smereh). ${nL === 1 ? "Najsvetlejši kolobar je pri polmeru atoma; ostre meje oblak nima." : rez.userData.vrhov >= nL ? "Svetli kolobarji so lupine; ostrih meja med njimi ni." : "Svetli kolobarji so notranje lupine; zunanja ima malo elektronov na velikem prostoru, zato le šibko žari."}${rez.userData.vrhK < R_JEDRA ? " Kolobarja lupine K ne vidiš, ker ga prekriva močno povečano jedro." : ""}` });
       m.merilo = { m: (2 / sc) * A0, oznaka: nm((2 / sc) * A0) };
     }
 

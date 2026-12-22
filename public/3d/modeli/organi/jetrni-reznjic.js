@@ -87,7 +87,7 @@ export function zgradi(THREE, ctx = {}) {
     return geo(pos, nor, uv, idx);
   }
   // Cev s spremenljivim polmerom r(t) po krivulji skozi točke; zaobljena konca.
-  function cev(tocke, r, nSeg, nRad = hi ? 8 : 6) {
+  function cev(tocke, r, nSeg, nRad = hi ? 8 : 6, kapi = true) {
     const kr = new THREE.CatmullRomCurve3(tocke.map((p) => V(...p)));
     const fr = kr.computeFrenetFrames(nSeg, false), P = new THREE.Vector3();
     const pos = [], idx = [];
@@ -103,7 +103,7 @@ export function zgradi(THREE, ctx = {}) {
       const a = i * nRad + j, b = i * nRad + ((j + 1) % nRad);
       idx.push(a, b, a + nRad, b, b + nRad, a + nRad);
     }
-    for (const [i, sg] of [[0, -1], [nSeg, 1]]) {
+    if (kapi) for (const [i, sg] of [[0, -1], [nSeg, 1]]) {
       kr.getPointAt(i / nSeg, P);
       const T = fr.tangents[i], rr = typeof r === "function" ? r(i / nSeg) : r, c = pos.length / 3;
       pos.push(P.x + T.x * rr * 0.7 * sg, P.y + T.y * rr * 0.7 * sg, P.z + T.z * rr * 0.7 * sg);
@@ -347,7 +347,7 @@ export function zgradi(THREE, ctx = {}) {
     for (const [ime, G, od, y, r, tA, tB] of [["pv", pvG, -9, Y1 - 13, 7, A.pv, B.pv], ["art", artG, -1, Y1 - 27, 3, A.ar, B.ar], ["vod", vodG, -7, Y1 - 28, 3.2, A.bd, B.bd]]) {
       const f = naRobu(A, B, od, y), t = [];
       const zac = (q, u) => q.clone().setY(y).add(f(u).sub(q.clone().setY(y)).setLength(27)), vezv = (q, u) => q.clone().setY(y).add(f(u).sub(q.clone().setY(y)).setLength(RTR - 8)); t.push(ime === "pv" ? zac(tA, 0.2) : vezv(A, 0.2)); for (const u of [0.2, 0.32, 0.44, 0.56, 0.68, 0.8]) t.push(f(u)); t.push(ime === "pv" ? zac(tB, 0.8) : vezv(B, 0.8));
-      G.push(cev(t.map((q) => q.toArray()), (u) => r * (0.72 + 0.28 * Math.abs(2 * u - 1)), hi ? 22 : 12, hi ? 9 : 5));
+      G.push(cev(t.map((q) => q.toArray()), (u) => r * (0.72 + 0.28 * Math.abs(2 * u - 1)), hi ? 22 : 12, hi ? 9 : 5, ime !== "pv")); // konca venule sta v steni portalne vene, kapa bi štrlela v svetlino
       st[ime] = t;
     }
     robP.push(st);

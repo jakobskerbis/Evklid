@@ -266,6 +266,7 @@ export function zgradi(THREE, ctx = {}) {
   const epB = new THREE.Color(0xffe9e2), vzB = new THREE.Color(0xd98c8c), bc = new THREE.Color();
   const mesicki = new THREE.Mesh(vGeo(zunT), M.mes), not = new THREE.Mesh(vGeo(notri), M.not), hod = new THREE.Mesh(vGeo(vHod), M.hod);
   const rob = new THREE.Mesh(vGeo(rezT, (p) => bc.copy(epB).lerp(vzB, Math.min(1, Math.max(0, tkivo(p)) / 1.8)).clone()), M.rob);
+  for (const t of [notri, zunT, rezT, vHod]) t.length = 0; // trikotniki so zdaj v geometrijah; sicer jih zaprtja funkcij držijo v pomnilniku
   svet.add(mesicki, not, hod, rob);
 
   // ---------- celice v odprtem mešičku ----------
@@ -347,8 +348,9 @@ export function zgradi(THREE, ctx = {}) {
   svet.add(bron, bronNm, bronR, misice);
 
   // ---------- žile: vejica pljučne arterije (levo) in vene (desno) ----------
-  const ART = [V(-100, -300, 52), V(-108, -232, 36), V(-165, -160, -30), V(-225, -60, -115), V(-200, 60, -175), V(-120, 190, -165)];
-  const VEN = ART.map((p) => V(-p.x, p.y, p.z));
+  // arterija gre ob levem robu grozda, da je v začetnem pogledu vidna; vena ob desnem
+  const ART = [V(-100, -300, 52), V(-116, -232, 34), V(-212, -165, -8), V(-260, -60, -34), V(-264, 60, -14), V(-196, 190, -30)];
+  const VEN = [V(100, -300, 52), V(118, -232, 34), V(216, -168, -14), V(262, -60, -84), V(254, 60, -120), V(168, 190, -140)];
   const artK = new THREE.CatmullRomCurve3(ART), venK = new THREE.CatmullRomCurve3(VEN);
   const ziG = (k, r) => {
     const g = new THREE.TubeGeometry(k, hi ? 48 : 24, r, hi ? 16 : 10, false);
@@ -387,7 +389,7 @@ export function zgradi(THREE, ctx = {}) {
   const lok = (a, b, n = 3) => { const out = []; for (let i = 0; i <= n; i++) out.push(vSteni(vozl[a].m, vozl[a].d.clone().lerp(vozl[b].d, i / n).normalize())); return out; };
   // barva krvi: od modre ob arteriji do rdeče ob veni
   const MODRA = new THREE.Color(0x6a55a8), RDECA = new THREE.Color(0xe8343c);
-  const oksig = (p) => { const x = Math.min(1, Math.max(0, (p.x + 150) / 260)); return x * x * (3 - 2 * x); };
+  const oksig = (p) => { const x = Math.min(1, Math.max(0, (p.x + 150) / 380)); return x * x * (3 - 2 * x); };
   const kPos = [], kNor = [], kCol = [], kIdx = [], prerezi = [];
   const kc = new THREE.Color();
   function kapilara(t) {
@@ -620,7 +622,7 @@ export function zgradi(THREE, ctx = {}) {
       if (prikazPlinov) postaviPline(t);
       svet.scale.setScalar(S * (1 + 0.018 * Math.sin(t * 1.5))); // dihanje
     },
-    pogled: [0.62, 0.3, 1],
+    pogled: [0.3, 0.3, 1],
     // celoten grozd z rezervo (0,9 je bil na računalniku čez rob in pod orodno vrstico, ocena 18. 11.)
     okvir: { sredisce: [0, 0.02, 0], polmer: 1.12 },
     dispose() {
