@@ -171,7 +171,7 @@ const PH = {
           [vec ? z + d : z - d >= 0 ? z - d : NaN, `${vec ? "Več" : "Manj"} oksonijevih ionov pomeni ${vec ? "nižji" : "višji"} pH.`],
           [z, "Število oksonijevih ionov se je spremenilo, zato se spremeni tudi pH."],
         ],
-        hint: "Desetkratna sprememba števila oksonijevih ionov je ena enota pH. Več ionov pomeni nižji pH.",
+        hint: "Desetkratna sprememba števila oksonijevih ionov je ena enota pH; $n$ je število takih sprememb. Več ionov pomeni nižji pH.",
         given: [`\\mathrm{pH}_1 = ${z}`, `k = ${tx(10 ** d)}`],
         find: ["\\mathrm{pH}_2"],
         formula: vec ? "\\mathrm{pH}_2 = \\mathrm{pH}_1 - n" : "\\mathrm{pH}_2 = \\mathrm{pH}_1 + n",
@@ -727,11 +727,11 @@ const vsiDelci = (r) => {
       [e.A + e.Z + q, q > 0 ? "Pozitiven ion ima manj elektronov kot protonov." : "Negativen ion ima več elektronov kot protonov."],
       [e.A, "Masno število šteje le protone in nevtrone; prištej elektrone."],
     ],
-    hint: "Protonov in nevtronov skupaj je toliko kot masno število. Elektrone izračunaj iz naboja.",
+    hint: "Protonov in nevtronov skupaj je toliko kot masno število. Elektrone izračunaj iz naboja iona $q$.",
     given: [`A = ${e.A}`, `Z = ${e.Z}`],
-    find: ["N"],
-    formula: ["N(e^-) = Z - q", "N = A + N(e^-)"],
-    solution: `$N(p^+) = ${e.Z}$, $N(n^0) = ${e.A} - ${e.Z} = ${nev}$\n$N(e^-) = ${e.Z} - (${naboj(q)}) = ${e.Z - q}$\n$N = ${e.Z} + ${nev} + ${e.Z - q} = ${skupaj}$`,
+    find: ["N_{\\text{vseh}}"],
+    formula: ["N(e^-) = Z - q", "N_{\\text{vseh}} = A + N(e^-)"],
+    solution: `$N(p^+) = ${e.Z}$, $N(n^0) = ${e.A} - ${e.Z} = ${nev}$\n$N(e^-) = ${e.Z} - (${naboj(q)}) = ${e.Z - q}$\n$N_{\\text{vseh}} = ${e.Z} + ${nev} + ${e.Z - q} = ${skupaj}$`,
   });
 };
 const NUKLIDI = [[9, 19], [11, 23], [13, 27], [14, 29], [14, 30], [15, 31], [16, 34], [17, 35], [17, 37], [18, 40], [19, 39], [19, 41], [20, 44], [22, 48], [23, 51], [24, 52], [25, 55], [26, 56], [27, 59], [28, 58], [28, 60], [29, 63], [29, 65], [30, 64], [30, 66], [31, 69], [31, 71], [33, 75], [35, 79], [35, 81], [36, 84], [38, 88], [39, 89], [40, 90], [41, 93], [47, 107], [47, 109], [48, 114], [50, 120], [53, 127], [54, 132], [55, 133], [56, 138], [74, 184], [78, 195], [79, 197], [80, 202], [82, 208]];

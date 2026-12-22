@@ -461,6 +461,8 @@ const IV_F = [
 ];
 const KATIONI = [["Li", 1], ["Na", 1], ["K", 1], ["Mg", 2], ["Ca", 2], ["Al", 3]];
 const ANIONI = [["F", -1], ["Cl", -1], ["O", -2], ["S", -2]];
+// AlCl3 in Al2S3 nista izrazito ionski spojini, zato je aluminij samo s fluorom in kisikom.
+const ionskiPar = (k, a) => [k, k[0] === "Al" ? ANIONI.find((x) => x[1] === a[1]) : a];
 const deliteljD = (a, b) => (b ? deliteljD(b, a % b) : a);
 const spojina = (k, a) => {
   const g = deliteljD(k[1], -a[1]);
@@ -488,7 +490,7 @@ const IONSKA = {
   ],
   2: [
     (r) => {
-      const [k, a] = [r.pick(KATIONI), r.pick(ANIONI)];
+      const [k, a] = ionskiPar(r.pick(KATIONI), r.pick(ANIONI));
       const { nk, na, form } = spojina(k, a);
       const zapis = (x, y) => `${k[0]}${x > 1 ? x : ""}${a[0]}${y > 1 ? y : ""}`;
       const wrong = [[na, nk], [1, 1], [nk + 1, na], [nk, na + 1], [2, 2]].map(([x, y]) => [x, y]).filter(([x, y]) => x !== nk || y !== na);
@@ -503,7 +505,7 @@ const IONSKA = {
       );
     },
     (r) => {
-      const [k, a] = r.pick(KATIONI.flatMap((x) => ANIONI.map((y) => [x, y])).filter(([x, y]) => x[1] !== -y[1]));
+      const [k, a] = ionskiPar(...r.pick(KATIONI.flatMap((x) => ANIONI.map((y) => [x, y])).filter(([x, y]) => x[1] !== -y[1])));
       const { nk, na, form } = spojina(k, a);
       const m = r.int(5, 25);
       const isciAnion = r.next() < 0.5;
@@ -560,7 +562,7 @@ const IONSKA = {
       });
     },
     (r) => {
-      const [k, a] = [r.pick(KATIONI), r.pick(ANIONI)];
+      const [k, a] = ionskiPar(r.pick(KATIONI), r.pick(ANIONI));
       const { nk, na, form } = spojina(k, a);
       const n = r.int(5, 30);
       return st({
@@ -667,7 +669,7 @@ const KOVALENTNA = {
           [v, "To velja za en atom; pomnoži s številom atomov."],
           [v > 1 ? n : NaN, "Vsak atom tvori več kot eno vez."],
         ],
-        hint: "Število vezi atoma je 8 minus število zunanjih elektronov. Vsak vodik tvori eno vez.",
+        hint: "Število vezi atoma $v$ je 8 minus število zunanjih elektronov $z$. Vsak vodik tvori eno vez.",
         given: [`N = ${n}`, `\\text{skupina} = ${e.sk}`],
         find: ["N(\\mathrm{H})"],
         formula: ["v = 8 - z", "N(\\mathrm{H}) = N \\cdot v"],
