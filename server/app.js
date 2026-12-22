@@ -1612,7 +1612,7 @@ export function createApp(store, opts = {}) {
         const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];
         try {
           const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, zgodovina: fullHistory, textOf, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask: closer === null ? looksLikeTask : (m) => m === closer || looksLikeTask(m) });
-          if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
+          if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.verdict?.izvor === "jedro" ? "jedro" : k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
             taskMsg = k.taskMsg; // AUDIT-188: tudi naloga, ki jo SymPy prepozna med pogovorom (opomba, verdictNoteSafe)

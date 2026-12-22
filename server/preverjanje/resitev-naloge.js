@@ -15,7 +15,7 @@ export const resitevNalogeOn = () => process.env.EVKLID_RESITEV_NALOGE !== "0";
 
 const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
 const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3" };
-function navaden(text) {
+export function navaden(text) {
   const raw = String(text || "").replace(/\\pm(?![a-z])/g, "±").replace(/\\mp(?![a-z])/g, "∓");
   // le znani ukazi TeX; drugi (»\\lvert«, »\\bar«, »\\mathrm«, »\\Rightarrow«) lahko spremenijo pomen: brez sodbe
   if ([...raw.matchAll(/\\([a-zA-Z]+)/g)].some((m) => !/^(?:[dt]?frac|sqrt|cdot|le|ge|leq|geq|pi|left|right|ln|log)$/.test(m[1]))) return "";
@@ -30,7 +30,7 @@ function navaden(text) {
 }
 
 // učenec dvomi, zavrača, preverja ali navaja drug vir: brez sodbe
-const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L}*|ampak|vendar|toda|če|bi|morda|mogoče|recimo|denimo|predpostav\p{L}*|knjig\p{L}*|piše|pravi|učitelj\p{L}*|sošol\p{L}*|preizkus\p{L}*|preveri\p{L}*|kandidat\p{L}*|primer\p{L}*|pogoj\p{L}*|odpade|odpadeta|ustreza|velja|izloč\p{L}*|zavrž\p{L}*|približn\p{L}*|okrog|pribl)(?!\p{L})|≠|!=|\?|≈/iu;
+export const DVOM = /(?<!\p{L})(?:ni|ne|nisem|narobe|napačn\p{L}*|napak\p{L}*|zmot\p{L}*|ampak|vendar|toda|če|bi|morda|mogoče|recimo|denimo|predpostav\p{L}*|knjig\p{L}*|piše|pravi|učitelj\p{L}*|sošol\p{L}*|preizkus\p{L}*|preveri\p{L}*|kandidat\p{L}*|primer\p{L}*|pogoj\p{L}*|odpade|odpadeta|ustreza|velja|izloč\p{L}*|zavrž\p{L}*|približn\p{L}*|okrog|pribl)(?!\p{L})|≠|!=|\?|≈/iu;
 const PODPRIMER = /faktor|oklepaj|(?<!\p{L})(?:prv|drug|tretj|četrt)\p{L}*|horner|razcep|možnost|substituc\p{L}*|uvedem\p{L}*|vstavi\p{L}*|(?<![a-zA-Z])[a-zA-Z]\s*\(\s*[-−]?\d/iu;
 const NALOGA_V_KORAKU = /(?<!\p{L})(?:reši|izračunaj|poenostavi|naloga|sistem\p{L}*|poišči|določi)(?!\p{L})/iu;
 // besede za končnim zapisom, ki ne spremenijo trditve (»…, obe sta rešitvi«, »… in to je edina rešitev«)
