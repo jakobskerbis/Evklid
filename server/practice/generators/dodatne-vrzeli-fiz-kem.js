@@ -213,7 +213,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
         const F = 5 * r.int(2, 40), rc = r.int(10, 60), Mo = (F * rc) / 100;
         const G = [dat("F", tx(F), "N"), dat("r", tx(rc), "cm")];
         return T(
-          `Z ključem privijamo vijak. Na ročico delujemo s silo ${$(G[0])}, ki je pravokotna na ročico, na razdalji ${$(G[1])} od osi vijaka. Kolikšen je navor sile?`,
+          `S ključem privijamo vijak. Na ročico delujemo s silo ${$(G[0])}, ki je pravokotna na ročico, na razdalji ${$(G[1])} od osi vijaka. Kolikšen je navor sile?`,
           num(Mo, "N m", null, [M(F * rc, "Ročico pretvori v metre: 1 cm = 0,01 m."), M(F / (rc / 100), "Navor je produkt sile in ročice, ne količnik.")]),
           "Navor sile, ki je pravokotna na ročico, je sila krat ročica (v metrih).",
           G, ["M"], "M = F\\,r",

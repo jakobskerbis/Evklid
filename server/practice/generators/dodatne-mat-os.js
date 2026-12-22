@@ -2085,7 +2085,7 @@ export const DODATNE_MAT_OS = [
             given: [`\\text{posode} = \\text{${a === 2 ? "kornet, lonček" : "kornet, lonček, skodelica"}}`, `\\text{okusi}: ${b}`, `\\text{prelivi}: ${c}`],
             find: ["\\text{število sladoledov}"],
             formula: "\\text{možnosti} = a \\cdot b \\cdot c",
-            steps: [`Posoda in okus: $${a} \\cdot ${b} = ${a * b}$`, `Z prelivom: $${a * b} \\cdot ${c} = ${a * b * c}$`],
+            steps: [`Posoda in okus: $${a} \\cdot ${b} = ${a * b}$`, `S prelivom: $${a * b} \\cdot ${c} = ${a * b * c}$`],
           });
         }
         const k = r.int(3, 6);
