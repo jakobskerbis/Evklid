@@ -171,9 +171,7 @@ function parseScientific(input, ans = null) {
     if (Number.isFinite(value)) return { value, decimals: effDecimals(value), unit: e[3].trim() };
   }
   // Brez dveh zaporednih delov, ki oba sprejmeta presledke (»[+-]?\s*« za »\s*«, »\s*(.*)«): sicer kvadratni čas pri dolgem nizu presledkov.
-  // AUDIT-264: gola potenca desetice (»10⁴«, »10^4«, »−10⁻³«) je znanstveni zapis 1·10ⁿ
-  const t = s.replace(/^((?:[+-]\s*)?)(?=10\s*(?:\^|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]))/, "$11·");
-  const m = t.match(/^((?:[+-]\s*)?\d+(?:[.,]\d+)?)\s*[·*×xX]\s*10\s*(?:\^\s*(?:\(\s*((?:[+-]\s*)?\d+)\s*\)|\{\s*((?:[+-]\s*)?\d+)\s*\}|((?:[+-]\s*)?\d+))|([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))(?![\d⁰¹²³⁴⁵⁶⁷⁸⁹])([\s\S]*)$/);
+  const m = s.match(/^((?:[+-]\s*)?\d+(?:[.,]\d+)?)\s*[·*×xX]\s*10\s*(?:\^\s*(?:\(\s*((?:[+-]\s*)?\d+)\s*\)|\{\s*((?:[+-]\s*)?\d+)\s*\}|((?:[+-]\s*)?\d+))|([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))(?![\d⁰¹²³⁴⁵⁶⁷⁸⁹])([\s\S]*)$/);
   if (!m) return null;
   const exp = (m[2] ?? m[3] ?? m[4] ?? [...m[5]].map((c) => SUPER[c]).join("")).replace(/\s/g, "");
   const value = Number(`${m[1].replace(/\s/g, "").replace(",", ".")}e${exp}`);
