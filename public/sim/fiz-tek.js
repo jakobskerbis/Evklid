@@ -22,7 +22,7 @@ export function vzvod(el, { mode = "vzvod" } = {}) {
     for (let i = -6; i <= 6; i++) {
       const [x, y] = P(i);
       s("circle", { cx: x, cy: y, r: 1.8, class: "fill-text" }, svg);
-      if (i) label(svg, x, y + 14, String(Math.abs(i)), "tick small");
+      if (i) label(svg, x, y - 15, String(Math.abs(i)), "tick small");
     }
     [[x1, m1, "a", (v) => (x1 = v)], [x2, m2, "b", (v) => (x2 = v)]].forEach(([x, m, col, set]) => {
       const [px, py] = P(x), sz = 12 * Math.cbrt(m); // prostornina uteži ∝ masa
@@ -132,7 +132,7 @@ function kotaljenje(el) {
     svg.replaceChildren();
     const a = (deg * Math.PI) / 180;
     // klanec (ikona)
-    s("path", { d: `M10 60 L90 60 L10 ${60 - 80 * Math.tan(a) * 0.6} Z`, class: "ground", opacity: 0.5 }, svg);
+    s("path", { d: `M10 60 L90 60 L10 ${60 - 80 * Math.tan(a) * 0.6} Z`, class: "wall" }, svg);
     label(svg, 70, 52, `${deg}°`, "tick small b");
     bodies.forEach(([name, k, col], i) => {
       const acc = (G * Math.sin(a)) / (1 + k), d = Math.min(L, 0.5 * acc * t * t), u = d / L, y = 95 + i * 34;

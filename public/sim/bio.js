@@ -170,7 +170,7 @@ export function hw(el) {
       label(svg, x + 35, 130 - hgt, pct(v), "lbl small");
     });
     const A = axes(svg, { W: 340, H: 300, x: [0, Math.max(20, hist.length - 1)], y: [0, 1], pad: 28, padT: 170, xLabel: "generacija", yLabel: "p", yStep: 0.5, grid: false });
-    s("path", { d: hist.map((v, i) => `${i ? "L" : "M"}${A.X(i)},${A.Y(v)}`).join(""), class: "graph-line stroke-a" }, svg);
+    s("path", { d: hist.map((v, i) => `${i ? "L" : "M"}${A.X(i)},${A.Y(v)}`).join(""), class: "graph-line" }, svg);
     out.innerHTML = `<p>Pogostost alelov: p(A) = ${fmt(p, 2)}, q(a) = ${fmt(q, 2)}, p + q = 1</p>
       <p>Pričakovani genotipi: p² = ${fmt(p * p, 3)}, 2pq = ${fmt(2 * p * q, 3)}, q² = ${fmt(q * q, 3)} (vsota 1)</p>
       <p class="muted">${hist.length > 1 ? `Po ${hist.length - 1} ${hist.length === 2 ? "generaciji" : "generacijah"}: ${sel ? "izbor proti aa zmanjšuje q." : N >= 500 ? "velika populacija: p se skoraj ne spreminja (ravnovesje)." : "majhna populacija: p naključno niha (genski zdrs)."}` : "Pritisni »Naslednja generacija«: potomci dobijo alele naključno iz genskega sklada staršev."}</p>`;
@@ -195,6 +195,7 @@ export function hw(el) {
   const selT = toggle("izbor proti aa (preživi polovica)", sel, (v) => ((sel = v), (hist = [p]), draw()));
   draw();
   layout(el, {
+    names: { accent: "Pogostost alela A", a: "Genotip AA", c: "Genotip Aa", b: "Genotip aa" },
     stage: svg,
     controls: [pS, nS, selT, buttons(button("Naslednja generacija ▸", gen, "primary small"), button("10 generacij", () => Array.from({ length: 10 }, gen), "secondary small"))],
     out,

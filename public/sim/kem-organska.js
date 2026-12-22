@@ -212,10 +212,10 @@ function izomeri(el) {
     const cols = 2, cw = 170, rows = Math.ceil(list.length / cols), ch = 125;
     svg.setAttribute("viewBox", `0 0 340 ${rows * ch + 10}`);
     list.forEach(([nm, bp, nodes, bonds], i) => {
-      const cx = (i % cols) * cw + cw / 2, cy = Math.floor(i / cols) * ch + 55;
+      const cx = (i % cols) * cw + cw / 2, cy = Math.floor(i / cols) * ch + 48;
       s("rect", { x: (i % cols) * cw + 4, y: Math.floor(i / cols) * ch + 4, width: cw - 8, height: ch - 8, rx: 10, class: "box" }, svg);
       const xs = nodes.map((q) => q[0]), ys = nodes.map((q) => q[1]);
-      const sc = Math.min(36, 130 / (Math.max(...xs) - Math.min(...xs) + 1));
+      const sc = Math.min(36, 130 / (Math.max(...xs) - Math.min(...xs) + 1), 66 / (Math.max(...ys) - Math.min(...ys) || 1));
       drawMolecule(svg, nodes.map(([x, y, t]) => ({ x, y, t })), bonds.map(([a, b, o = 1]) => [a, b, o]), { ox: cx - ((Math.min(...xs) + Math.max(...xs)) / 2) * sc, oy: cy - ((Math.min(...ys) + Math.max(...ys)) / 2) * sc, sc });
       label(svg, cx, Math.floor(i / cols) * ch + 98, nm, "lbl small");
       label(svg, cx, Math.floor(i / cols) * ch + 112, `vrelišče ${bp} °C`, "tick small");
@@ -408,20 +408,22 @@ export function polimer(el, { sets = ["polieten", "pvc", "skrob", "beljakovina"]
         label(svg, cx, y, diol ? "diol" : "kislina", "tick small b");
       } else {
         // polieten, pvc
-        const cl = k === "pvc";
-        label(svg, cx - W / 4, y, "CH₂", "lbl small");
-        label(svg, cx + W / 4, y, cl ? "CH" : "CH₂", "lbl small");
-        const d = 1 - ease;
-        if (d > 0.05) {
-          s("line", { x1: cx - W / 4 + 12, y1: y - 3, x2: cx + W / 4 - 12, y2: y - 3, class: "bond", opacity: d }, svg);
-          s("line", { x1: cx - W / 4 + 12, y1: y + 3, x2: cx + W / 4 - 12, y2: y + 3, class: "bond", opacity: d }, svg);
-        }
-        s("line", { x1: cx - W / 4 + 12, y1: y, x2: cx + W / 4 - 12, y2: y, class: "bond", opacity: ease }, svg);
+        // ogljikova veriga je cikcakasta: vezi so vidne tudi pri 8 monomerih
+        const cl = k === "pvc", d = 1 - ease, zg = y - 22, sp = y + 18;
+        const vez = (x1, y1, x2, y2, op, zamik = 0) => {
+          const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, rob = 11;
+          s("line", { x1: x1 + ux * rob - uy * zamik, y1: y1 + uy * rob + ux * zamik, x2: x2 - ux * rob - uy * zamik, y2: y2 - uy * rob + ux * zamik, class: "bond", opacity: op }, svg);
+        };
+        const xa = cx - W / 4, xb = cx + W / 4;
+        if (d > 0.05) [-2.5, 2.5].forEach((zamik) => vez(xa, zg, xb, sp, d, zamik));
+        vez(xa, zg, xb, sp, ease);
+        if (i < n - 1) vez(xb, sp, cx + W - W / 4 + gap, zg, ease);
+        label(svg, xa, zg, "CH₂", "lbl small");
+        label(svg, xb, sp, cl ? "CH" : "CH₂", "lbl small");
         if (cl) {
-          s("line", { x1: cx + W / 4, y1: y + 8, x2: cx + W / 4, y2: y + 24, class: "bond" }, svg);
-          label(svg, cx + W / 4, y + 32, "Cl", "lbl small");
+          vez(xb, sp, xb, sp + 32, 1);
+          label(svg, xb, sp + 32, "Cl", "lbl small");
         }
-        if (i < n - 1) s("line", { x1: cx + W / 4 + 12, y1: y, x2: cx + W - W / 4 - 12 + gap, y2: y, class: "bond", opacity: ease }, svg);
       }
       if (cond && i < n - 1 && ease > 0.3) atomWater(svg, cx + W / 2, y - 40 - ease * 30, ease);
     }

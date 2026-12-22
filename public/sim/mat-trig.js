@@ -60,16 +60,16 @@ const dot = (svg, x, y, cls = "a", r = 5) => s("circle", { cx: x, cy: y, r, clas
 
 // ------------------------------------------------------------ kotne funkcije v pravokotnem trikotniku
 export function trigTrikotnik(el) {
-  const svg = svgBox(340, 270);
+  const svg = svgBox(340, 300);
   const out = readout();
   let alpha = 35, c = 6, fn = "sin";
-  const k = 34;
+  const k = 30, y0 = 262;
   const ROLE = { sin: ["a", "c"], cos: ["b", "c"], tan: ["a", "b"], cot: ["b", "a"] };
   const draw = () => {
     svg.replaceChildren();
     const a = c * sinD(alpha), b = c * cosD(alpha);
     const x0 = 170 - (b * k) / 2;
-    const A = [x0, 245], C = [x0 + b * k, 245], B = [x0 + b * k, 245 - a * k];
+    const A = [x0, y0], C = [x0 + b * k, y0], B = [x0 + b * k, y0 - a * k];
     const on = ROLE[fn];
     const col = (side) => (on[0] === side ? "a" : on[1] === side ? "b" : null);
     s("polygon", { points: [A, C, B].map((p) => p.join(",")).join(" "), class: "shape fill-soft" }, svg);
@@ -77,17 +77,19 @@ export function trigTrikotnik(el) {
     side(B, C, "a");
     side(A, C, "b");
     side(A, B, "c");
-    s("path", { d: `M${C[0] - 14},${C[1]} V${C[1] - 14} H${C[0]}`, class: "right-angle" }, svg);
-    s("path", { d: arcD(A[0], A[1], 34, 0, alpha, true), class: "angle-fill fill-c" }, svg);
-    label(svg, A[0] + 46 * cosD(alpha / 2), A[1] - 46 * sinD(alpha / 2), "α", "lbl");
-    if (90 - alpha > 8) {
-      s("path", { d: arcD(B[0], B[1], 22, 180 + alpha, 270, true), class: "angle-fill fill-muted" }, svg);
-      label(svg, B[0] - 12, B[1] + 34, "β", "lbl small");
-    }
-    [["A", A, -10, 12], ["C", C, 10, 12], ["B", B, 10, -8]].forEach(([n, P, dx, dy]) => label(svg, P[0] + dx, P[1] + dy, n, "pt-lbl"));
+    // ozek ali nizek trikotnik: oznake gredo ven, da se ne prekrijejo
+    const bk = b * k, ak = a * k, ozek = bk < 110, nizek = ak < 90, q = Math.min(14, bk * 0.4, ak * 0.4);
+    s("path", { d: `M${C[0] - q},${C[1]} V${C[1] - q} H${C[0]}`, class: "right-angle" }, svg);
+    s("path", { d: arcD(A[0], A[1], Math.min(34, bk * 0.6), 0, alpha, true), class: "angle-fill fill-c" }, svg);
+    if (ozek) label(svg, A[0] - 14, A[1] - 12, "α", "lbl");
+    else label(svg, A[0] + 46 * cosD(alpha / 2), A[1] - 46 * sinD(alpha / 2), "α", "lbl");
+    s("path", { d: arcD(B[0], B[1], Math.min(22, ak * 0.4), 180 + alpha, 270, true), class: "angle-fill fill-muted" }, svg);
+    if (alpha < 60 && !nizek) label(svg, B[0] - 12, B[1] + 34, "β", "lbl small");
+    else if (ak > 40) label(svg, B[0] + 12, B[1] + 9, "β", "lbl small");
+    [["A", A, -14, 10], ["C", C, 14, 10], ["B", B, 10, -9]].forEach(([n, P, dx, dy]) => label(svg, P[0] + dx, P[1] + dy, n, "pt-lbl"));
     const sideLbl = (x, y, txt, nm, anchor = "middle") => label(svg, x, y, txt, `lbl small${col(nm) ? "" : ""}`, anchor);
-    sideLbl(C[0] + 8, (B[1] + C[1]) / 2, `a = ${fmt(a)}`, "a", "start");
-    sideLbl((A[0] + C[0]) / 2, A[1] + 16, `b = ${fmt(b)}`, "b");
+    sideLbl(C[0] + (nizek ? 26 : 8), (B[1] + C[1]) / 2 + (nizek ? 4 : 0), `a = ${fmt(a)}`, "a", "start");
+    sideLbl((A[0] + C[0]) / 2, A[1] + (ozek ? 28 : 16), `b = ${fmt(b)}`, "b");
     sideLbl((A[0] + B[0]) / 2 - 18 * sinD(alpha), (A[1] + B[1]) / 2 - 18 * cosD(alpha), `c = ${fmt(c)}`, "c");
     label(svg, 330, 16, "a: nasprotna kateta kota α", "tick", "end");
     label(svg, 330, 32, "b: priležna kateta, c: hipotenuza", "tick", "end");
@@ -137,9 +139,9 @@ export function enotska(el, { mode = "krog" } = {}) {
     s("line", { x1: cx, y1: 330, x2: cx, y2: 10, class: "axis" }, svg);
     s("circle", { cx, cy, r: R, class: "guide solid", fill: "none" }, svg);
     [["I", 1, -1], ["II", -1, -1], ["III", -1, 1], ["IV", 1, 1]].forEach(([q, sx, sy]) => label(svg, cx + sx * 150, cy + sy * 150, q, "tick b"));
-    label(svg, cx + R + 6, cy + 13, "1", "tick", "start");
-    label(svg, cx - 8, cy - R - 6, "1", "tick", "end");
     const c = cosD(phi), sn = sinD(phi);
+    if (!(c > 0.85)) label(svg, cx + R + 6, cy + 13, "1", "tick", "start");
+    if (!(sn > 0.85)) label(svg, cx - 8, cy - R - 6, "1", "tick", "end");
     const P = [cx + R * c, cy - R * sn];
     s("path", { d: arcD(cx, cy, 30, 0, phi, true), class: "angle-fill fill-c" }, svg);
     label(svg, cx + 44 * cosD(phi / 2), cy - 44 * sinD(phi / 2), "φ", "lbl");
@@ -244,32 +246,35 @@ function enotskaGraf(el) {
 }
 
 function adicija(el) {
-  const svg = svgBox(340, 300);
+  const svg = svgBox(340, 330);
   const out = readout();
   let a = 40, b = 30, op = "+";
-  const cx = 150, cy = 165, R = 120;
+  const cx = 165, cy = 165, R = 120;
   const draw = () => {
     svg.replaceChildren();
     s("line", { x1: 10, y1: cy, x2: 330, y2: cy, class: "axis" }, svg);
-    s("line", { x1: cx, y1: 295, x2: cx, y2: 10, class: "axis" }, svg);
+    s("line", { x1: cx, y1: 320, x2: cx, y2: 10, class: "axis" }, svg);
     s("circle", { cx, cy, r: R, class: "guide solid", fill: "none" }, svg);
     const g = op === "+" ? a + b : a - b;
     s("path", { d: arcD(cx, cy, 34, 0, a, true), class: "angle-fill fill-a" }, svg);
     if (op === "+") s("path", { d: arcD(cx, cy, 50, a, a + b, true), class: "angle-fill fill-b" }, svg);
     else s("path", { d: arcD(cx, cy, 50, a - b, a, true), class: "angle-fill fill-b" }, svg);
-    const ray = (ang, col, nm) => {
+    const ray = (ang, col, nm, dr = 18) => {
       const P = [cx + R * cosD(ang), cy - R * sinD(ang)];
       s("line", { x1: cx, y1: cy, x2: P[0], y2: P[1], class: `graph-line stroke-${col}` }, svg);
       dot(svg, P[0], P[1], col);
-      label(svg, cx + (R + 18) * cosD(ang), cy - (R + 18) * sinD(ang), nm, "lbl small");
+      label(svg, cx + (R + dr) * cosD(ang), cy - (R + dr) * sinD(ang), nm, "lbl small");
       return P;
     };
-    ray(a, "a", "α");
-    const P = ray(g, "c", op === "+" ? "α+β" : "α−β");
+    // kraka skoraj skupaj (majhen β): ime vsote gre na zunanji krog, da se ne prekrijeta
+    const skupaj = Math.abs(sinD((g - a) / 2)) < 0.11, ime = op === "+" ? "α+β" : "α−β";
+    ray(a, "a", "α", 14);
+    const P = ray(g, "c", ime, skupaj ? 38 : 20);
     s("line", { x1: P[0], y1: cy, x2: P[0], y2: P[1], class: "guide stroke-c" }, svg);
     s("line", { x1: cx, y1: P[1], x2: P[0], y2: P[1], class: "guide stroke-c" }, svg);
-    sideLabel(svg, P[0], P[1], `(${ptTxt(fmt(cosD(g), 3), fmt(sinD(g), 3))})`, cosD(g) >= 0, sinD(g) >= 0 ? 20 : -12);
-    label(svg, cx + 64 * cosD(op === "+" ? a + b / 2 : a - b / 2), cy - 64 * sinD(op === "+" ? a + b / 2 : a - b / 2), "β", "lbl small");
+    // koordinati točke stojita v kotu nasproti točke, da ne prekrivata krakov
+    label(svg, cosD(g) >= 0 ? 6 : 334, sinD(g) >= 0 ? 318 : 12, `${ime}: (${ptTxt(fmt(cosD(g), 3), fmt(sinD(g), 3))})`, "lbl small", cosD(g) >= 0 ? "start" : "end");
+    if (b) label(svg, cx + 64 * cosD(op === "+" ? a + b / 2 : a - b / 2), cy - 64 * sinD(op === "+" ? a + b / 2 : a - b / 2), "β", "lbl small");
     const sa = sinD(a), ca = cosD(a), sb = sinD(b), cb = cosD(b);
     const sg = sinD(g), cg = cosD(g);
     const pm = op === "+" ? "+" : "-", mp = op === "+" ? "-" : "+";
@@ -456,6 +461,7 @@ export function vektorji(el, { mode = "vsota" } = {}) {
     ctl.push(segmented({ options: [["+", "a + b"], ["-", "a − b"], ["k", "k · a"]], value: op, onChange: (v) => ((op = v), (ks.style.display = v === "k" ? "" : "none"), draw()) }), ks);
   }
   layout(el, {
+    names: { a: "Vektor a", b: "Vektor b", c: mode === "vsota" ? "Rezultat" : "Kot in projekcija", ok: "Pravi kot", muted: "Nosilka vektorja a" },
     stage: [svg],
     controls: ctl,
     out,
@@ -507,6 +513,7 @@ export function stozernice(el, { mode = "kroznica" } = {}) {
        <p class="muted">Iz splošne oblike dobimo središče S(−D/2, −E/2) in r² = p² + q² − F.</p>`;
   };
   layout(el, {
+    names: { accent: "Krožnica", a: "Polmer in točka T", b: "Središče S", c: "Tangenta" },
     stage: [svg],
     controls: [
       slider({ label: "polmer r", min: 1, max: 6, step: 0.5, value: r, onInput: (v) => ((r = v), draw()) }),
@@ -551,7 +558,7 @@ function stoznice(el) {
     } else {
       F1 = [p / 2, 0];
       F2 = null;
-      s("line", { x1: A.X(-p / 2), y1: A.T, x2: A.X(-p / 2), y2: A.B, class: "graph-line stroke-c thin-line" }, svg);
+      s("line", { x1: A.X(-p / 2), y1: A.T, x2: A.X(-p / 2), y2: A.B, class: "graph-line stroke-c thin-line", "data-name": "Vodnica in točka T" }, svg);
       label(svg, A.X(-p / 2) - 4, A.T + 12, "vodnica", "lbl small", "end");
       s("path", { d: fnPath((y) => y, { ...A, X: (y) => A.X((y * y) / (2 * p)), Y: (y) => A.Y(y) }, { from: -8, to: 8, n: 200 }), class: "graph-line", fill: "none" }, svg);
       const y = clamp((t - 180) / 22, -7.5, 7.5);
@@ -565,7 +572,9 @@ function stoznice(el) {
     [F1, F2].filter(Boolean).forEach((F, i) => {
       s("line", { x1: A.X(F[0]), y1: A.Y(F[1]), x2: A.X(Tq[0]), y2: A.Y(Tq[1]), class: `graph-line stroke-${i ? "b" : "a"} thin-line` }, svg);
       dot(svg, ...pt(F), i ? "b" : "a", 5);
-      label(svg, A.X(F[0]), A.Y(F[1]) + 16, F2 ? `F${i ? "₂" : "₁"}` : "F", "pt-lbl");
+      // pri krožnici (a = b) gorišči sovpadeta v središču
+      const skupaj = F2 && Math.abs(F2[0] - F1[0]) < 1;
+      if (!skupaj || !i) label(svg, A.X(F[0]), A.Y(F[1]) + 16, !F2 ? "F" : skupaj ? "F₁, F₂" : `F${i ? "₂" : "₁"}`, "pt-lbl");
     });
     const hT = handle(svg, "c");
     label(hT, 12, -12, "T", "pt-lbl");
@@ -588,7 +597,7 @@ function stoznice(el) {
     ctl.replaceChildren(segmented({ options: [["elipsa", "elipsa"], ["hiperbola", "hiperbola"], ["parabola", "parabola"]], value: kind, onChange: (v) => ((kind = v), (t = v === "elipsa" ? 50 : 200), build()) }), ...sl);
     draw();
   };
-  layout(el, { stage: [svg], controls: ctl, out, tryText: "Nastavi elipso z a = b. Kam se premakneta gorišči in katero krivuljo dobiš?" });
+  layout(el, { names: { accent: "Krivulja", a: "Gorišče F₁", b: "Gorišče F₂", c: "Točka T" }, stage: [svg], controls: ctl, out, tryText: "Nastavi elipso z a = b. Kam se premakneta gorišči in katero krivuljo dobiš?" });
   build();
 }
 

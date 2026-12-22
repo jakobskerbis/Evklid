@@ -548,22 +548,23 @@ export function ulomkiMnozenje(el) {
   const draw = () => {
     svg.replaceChildren();
     if (mode === "mnozenje") {
-      const S = 200, x0 = 70, y0 = 20;
-      for (let i = 0; i < b; i++) for (let j = 0; j < d; j++) {
+      // ulomek, večji od 1, potrebuje več celih enot: narišemo jih toliko, enoto pa ustrezno pomanjšamo
+      const U = Math.ceil(a / b), V = Math.ceil(c / d), S = 200 / Math.max(U, V), x0 = 70, y0 = 20;
+      for (let i = 0; i < b * U; i++) for (let j = 0; j < d * V; j++) {
         const inA = i < a, inC = j < c;
         s("rect", { x: x0 + (i * S) / b, y: y0 + (j * S) / d, width: S / b, height: S / d, class: `bar ${inA && inC ? "fill-c" : inA ? "fill-a" : inC ? "fill-b" : "empty"}` }, svg);
       }
-      s("rect", { x: x0, y: y0, width: S, height: S, class: "bar-frame" }, svg);
+      for (let i = 0; i < U; i++) for (let j = 0; j < V; j++) s("rect", { x: x0 + i * S, y: y0 + j * S, width: S, height: S, class: "bar-frame" }, svg);
       label(svg, x0 + (S * a) / b / 2, 12, `${a}/${b}`, "tick");
       label(svg, x0 - 22, y0 + (S * c) / d / 2, `${c}/${d}`, "tick");
       const g = gcd(a * c, b * d) || 1;
       out.innerHTML = texBlock(`\\frac{${a}}{${b}}\\cdot\\frac{${c}}{${d}} = \\frac{${a}\\cdot ${c}}{${b}\\cdot ${d}} = \\frac{${a * c}}{${b * d}}${g > 1 ? ` = \\frac{${(a * c) / g}}{${(b * d) / g}}` : ""}`) +
-        `<p>Kvadrat je cela enota. <span class="dot dot-a"></span> stolpci so ${a}/${b}, <span class="dot dot-b"></span> vrstice ${c}/${d}. Njun presek <span class="dot dot-c"></span> je ${c}/${d} od ${a}/${b}: ${a * c} od ${b * d} enakih delov.</p>
-         <p class="muted">Zato množimo števec s števcem in imenovalec z imenovalcem. Produkt dveh pravih ulomkov je manjši od obeh.</p>`;
+        `<p>${U * V > 1 ? "Vsak kvadrat z odebeljenim robom" : "Kvadrat"} je cela enota. <span class="dot dot-a"></span> stolpci so ${a}/${b}, <span class="dot dot-b"></span> vrstice ${c}/${d}. Njun presek <span class="dot dot-c"></span> je ${c}/${d} od ${a}/${b}: ${a * c} od ${b * d} enakih delov.</p>
+         <p class="muted">Zato množimo števec s števcem in imenovalec z imenovalcem. ${a < b && c < d ? "Produkt dveh pravih ulomkov je manjši od obeh." : "Če množimo z ulomkom, večjim od 1, je produkt večji."}</p>`;
     } else {
       const total = a / b, part = c / d, q = total / part, w = 300;
       const units = Math.max(1, Math.ceil(total));
-      fracBar(svg, 20, a, b, "fill-a", { w: (w * Math.max(total, 1)) / units, x0: 20 });
+      fracBar(svg, 20, a, b, "fill-a", { w: w / units, x0: 20 });
       const n = Math.floor(q + 1e-9);
       for (let i = 0; i < Math.min(n + 1, 40); i++) {
         const x = 20 + (i * part * w) / units, ww = Math.min(part, total - i * part) * (w / units);
@@ -748,6 +749,7 @@ export function sorazmerje(el, { mode = "premo" } = {}) {
     draw();
   };
   layout(el, {
+    names: { accent: "Graf sorazmerja", a: "Izbrana točka", muted: "Pomožni črti" },
     stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["premo", "Premo sorazmerje"], ["obratno", "Obratno sorazmerje"]], value: mode, onChange: (v) => ((mode = v), build()) })), svg],
     controls: ctl,
     out,
@@ -988,7 +990,7 @@ const PROPS = {
   kv: ["popolni kvadrati", (n) => Number.isInteger(Math.sqrt(n))],
 };
 export function venn(el) {
-  const svg = svgBox(340, 230);
+  const svg = svgBox(340, 244);
   const out = readout();
   let pa = "sodo", pb = "tri", op = "∩";
   const draw = () => {
@@ -996,12 +998,12 @@ export function venn(el) {
     const U = Array.from({ length: 20 }, (_, i) => i + 1);
     const inA = PROPS[pa][1], inB = PROPS[pb][1];
     const res = U.filter((n) => (op === "∪" ? inA(n) || inB(n) : op === "∩" ? inA(n) && inB(n) : op === "A∖B" ? inA(n) && !inB(n) : op === "B∖A" ? inB(n) && !inA(n) : !inA(n)));
-    s("rect", { x: 4, y: 4, width: 332, height: 222, rx: 12, class: `set ${op === "Aᶜ" ? "" : ""}` }, svg);
+    s("rect", { x: 4, y: 4, width: 332, height: 236, rx: 12, class: `set ${op === "Aᶜ" ? "" : ""}` }, svg);
     s("text", { x: 14, y: 22, class: "tick b" }, svg, "U = {1, 2, …, 20}");
     s("circle", { cx: 130, cy: 120, r: 82, class: "venn fill-a" }, svg);
     s("circle", { cx: 212, cy: 120, r: 82, class: "venn fill-b" }, svg);
-    label(svg, 80, 30, "A", "venn-title");
-    label(svg, 262, 30, "B", "venn-title");
+    label(svg, 100, 32, "A", "venn-title");
+    label(svg, 242, 32, "B", "venn-title");
     const zones = { a: [], ab: [], b: [], o: [] };
     U.forEach((n) => zones[inA(n) && inB(n) ? "ab" : inA(n) ? "a" : inB(n) ? "b" : "o"].push(n));
     const place = (list, cx, cy, cols, dx = 24) => list.forEach((n, i) => {
@@ -1013,7 +1015,7 @@ export function venn(el) {
     place(zones.ab, 171, 120, 2, 22);
     place(zones.b, 254, 120, 3);
     zones.o.forEach((n, i) => {
-      const x = 20 + (i % 15) * 21, y = 212;
+      const x = 20 + (i % 15) * 21, y = zones.o.length > 15 ? 212 + Math.floor(i / 15) * 18 : 222;
       const t = label(svg, x, y, String(n), res.includes(n) ? "venn-num on" : "venn-num");
       if (res.includes(n)) s("circle", { cx: x, cy: y, r: 10, class: "venn-hit" }, svg).after(t);
     });
@@ -1073,7 +1075,7 @@ export function enote(el, { set = "dolzina", sets } = {}) {
       const on = i >= Math.min(from, to) && i <= Math.max(from, to);
       s("rect", { x, y, width: sw - 3, height: 24, rx: 6, class: `step ${i === from ? "fill-a" : i === to ? "fill-b" : on ? "fill-soft" : "empty"}` }, svg);
       label(svg, x + sw / 2 - 1, y + 12, u.split(" ")[0], "lbl small");
-      if (i < n - 1) label(svg, x + sw - 2, y + 34, `·${factor(i)}`, "tick small");
+      if (i < n - 1) label(svg, x + sw - 7, y + 34, `·${factor(i)}`, "tick small", "end");
     });
     let mult = 1;
     const lo = Math.min(from, to), hi = Math.max(from, to);

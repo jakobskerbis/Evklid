@@ -64,6 +64,7 @@ export function diagram(el, { type = "stolpcni" } = {}) {
     editor.replaceChildren(...cats.map((c, i) => h("div", { class: "data-row" }, h("span", { class: `dot dot-${COLORS[i]}`, style: COLORS[i].length > 1 ? `background:var(--${COLORS[i]})` : "" }), h("span", {}, c[0]), button("−", () => ((c[1] = Math.max(0, c[1] - 1)), draw())), h("b", {}, String(c[1])), button("+", () => ((c[1] = Math.min(20, c[1] + 1)), draw())))));
   };
   layout(el, {
+    names: () => (type === "crtni" ? { accent: "Podatki" } : Object.fromEntries(cats.map(([ime], i) => [COLORS[i], ime[0].toUpperCase() + ime.slice(1)]))),
     stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["stolpcni", "Stolpčni"], ["figurni", "Figurni"], ["crtni", "Črtni"], ["tortni", "Tortni"]], value: type, onChange: (v) => ((type = v), draw()) })), svg],
     extra: editor,
     out,
@@ -243,6 +244,7 @@ export function verjetnost(el, { exp = "kocka" } = {}) {
       <p class="muted">${total < 50 ? "Pri malo poskusih so odstopanja velika. Naredi 1000 poskusov." : `Največje odstopanje od verjetnosti: ${fmt(fmax, 3)}. Več ko je poskusov, bližje so stolpci črtam (zakon velikih števil).`}${key === "dve" ? " Vsota 7 je najverjetnejša, ker jo da največ parov (6 od 36)." : ""}</p>`;
   };
   layout(el, {
+    names: { b: "Relativne frekvence" },
     stage: [svg],
     controls: [
       select({ label: "poskus", options: Object.entries(EXPERIMENTS).map(([k, e]) => [k, e.name]), value: key, onChange: (v) => ((key = v), build()) }),

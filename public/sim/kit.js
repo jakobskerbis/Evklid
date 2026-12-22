@@ -57,6 +57,21 @@ export const tfmt = (x, d = 2, lang) => fmt(x, d, lang).replace("−", "-").repl
 // Kombinirajoča črta (x̄ = x + U+0304) se v pisavi aplikacije izriše zamaknjeno kot »x‾« (j, 2. 11.
 // 2026), zato črko s črto izrišemo kot črko s črto nad njo (razred ovl, text-decoration: overline).
 const BAR = /(.)\u0304/;
+// Indeks, zapisan kot v naravnem jeziku (»F_g«, »F_tr = 10 N«, »ρ_telesa«), se izriše kot pravi indeks, ne s podčrtajem.
+// Velja za napise v SVG in za besedilo iz h(); formule (tex) gredo skozi KaTeX. sub: true = del v indeksu.
+const INDEKS = /(\p{L})_(\p{L}+|\d+)/gu;
+export const imaIndeks = (t) => /\p{L}_[\p{L}\d]/u.test(t);
+export function deliIndeksa(t) {
+  const out = [];
+  let i = 0;
+  for (const m of String(t).matchAll(INDEKS)) {
+    out.push({ t: t.slice(i, m.index + m[1].length) }, { t: m[2], sub: true });
+    i = m.index + m[0].length;
+  }
+  if (i < t.length) out.push({ t: t.slice(i) });
+  return out;
+}
+const zIndeksi = (t) => deliIndeksa(t).map((p) => (p.sub ? Object.assign(document.createElement("sub"), { textContent: p.t }) : p.t));
 const barParts = (t) => String(t).split(/(.\u0304)/).filter(Boolean).map((p) => (BAR.test(p) && p.length === 2 ? { bar: p[0] } : p));
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -70,6 +85,7 @@ export function h(tag, attrs = {}, ...kids) {
   for (const k of kids.flat()) {
     if (k == null || k === false) continue;
     if (typeof k === "string" && BAR.test(k)) for (const p of barParts(k)) el.append(typeof p === "string" ? p : Object.assign(document.createElement("span"), { className: "ovl", textContent: p.bar }));
+    else if (typeof k === "string" && tag !== "option" && imaIndeks(k)) el.append(...zIndeksi(k));
     else el.append(k);
   }
   return el;
@@ -88,6 +104,17 @@ export function s(tag, attrs = {}, parent, text) {
         t.textContent = p.bar;
         el.append(t);
       }
+    }
+  } else if (text != null && imaIndeks(String(text))) {
+    // Premik navzdol velja od znaka naprej, zato ga naslednji del vrne na osnovno črto.
+    let nizko = false;
+    for (const p of deliIndeksa(String(text))) {
+      const t = document.createElementNS(NS, "tspan");
+      if (p.sub) t.setAttribute("font-size", "75%");
+      if (!!p.sub !== nizko) t.setAttribute("dy", p.sub ? "0.28em" : "-0.21em"); // 0,28 · 75 % = 0,21 osnovne velikosti
+      nizko = !!p.sub;
+      t.textContent = p.t;
+      el.append(t);
     }
   } else if (text != null) el.textContent = text;
   if (parent) parent.append(el);
@@ -166,7 +193,9 @@ export function slider({ label: lab, min, max, step = 1, value, unit = "", digit
     }
   };
   const show = () => {
-    out.textContent = txt(Number(input.value));
+    const v = txt(Number(input.value));
+    if (typeof v === "string" && imaIndeks(v)) out.replaceChildren(...zIndeksi(v));
+    else out.textContent = v;
     sync();
   };
   let cakaSlicico = false;
@@ -569,7 +598,9 @@ export function palette(el) {
 }
 
 // Postavi simulacijo: oder, kontrole, izpis, namig.
-export function layout(el, { stage: st, controls: ctl, out, extra, tryText }) {
+// names: imena barvnih skupin za gumbe »Prikaži« (prikaz.js), npr. { a: "Vektor a" }; funkcija, če so odvisna od izbire.
+export function layout(el, { stage: st, controls: ctl, out, extra, tryText, names }) {
+  el._imena = names;
   el.append(...[st && (st.classList?.contains("demo-stage") ? st : stage(...[].concat(st))), ctl && (Array.isArray(ctl) ? controls(...ctl) : ctl), extra, out, tryIt(tryText)].flat().filter(Boolean));
 }
 

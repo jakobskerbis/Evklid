@@ -241,6 +241,7 @@
 .demo-svg .vel { stroke: var(--demo-b); stroke-width: 3; }
 .demo-svg .guide { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .demo-svg .string { stroke: var(--text); stroke-width: 2; }
+.demo-svg path.string { fill: none; }
 
 .demo-svg .box { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; }
 .demo-svg .piston { fill: var(--muted); }
@@ -311,9 +312,13 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .lbl { fill: var(--text); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .demo-svg .lbl.small { font-size: 11px; }
 .demo-svg .lbl.big { font-size: 20px; }
-.demo-svg .lbl.inv { fill: #fff; stroke: none; font-size: 10px; }
+.demo-svg .lbl.inv { font-size: 10px; }
 .demo-svg .tick.small { font-size: 9px; }
+.demo-svg .tick-off { visibility: hidden; } /* številko na osi prekriva pomembnejši napis (public/sim/oznake.js) */
 .demo-svg .tick.b { font-weight: 700; fill: var(--text); }
+/* Bel napis na barvni ploskvi: temen rob, da je berljiv tudi na oranžni in turkizni. */
+.demo-svg :is(.lbl, .tick).inv { fill: #fff; paint-order: stroke; stroke: rgb(0 0 0 / 0.5); stroke-width: 2px; stroke-linejoin: round; }
+.demo-svg .tick.b.temen { fill: #14213d; } /* napis na svetli kovini v obeh temah */
 .demo-svg .pt-lbl { fill: var(--text); font-size: 13px; font-weight: 800; font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .demo-svg .handle { cursor: grab; touch-action: none; }
 .demo-svg .handle:active { cursor: grabbing; }
@@ -337,11 +342,11 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .area-fill { fill: var(--demo-a); fill-opacity: 0.2; }
 .demo-svg .node { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
 .demo-svg .node.prime { fill: var(--demo-b); fill-opacity: 0.85; }
-.demo-svg .node-lbl { fill: var(--text); font-size: 11px; font-weight: 800; }
+.demo-svg .node-lbl { fill: var(--text); font-size: 11px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
 .demo-svg .venn { fill-opacity: 0.16; stroke: var(--text); stroke-width: 1.5; }
 .demo-svg .venn-title { fill: var(--text); font-size: 15px; font-weight: 800; }
 .demo-svg .venn-num { fill: var(--text); font-size: 13px; font-weight: 600; }
-.demo-svg .venn-num.on { fill: #fff; font-weight: 800; }
+.demo-svg .venn-num.on { fill: var(--accent-text); font-weight: 800; }
 .demo-svg .venn-hit { fill: var(--accent); }
 .demo-svg .set { fill: none; stroke: var(--border); stroke-width: 1.5; }
 .demo-svg .set.on { fill: var(--accent); fill-opacity: 0.1; stroke: var(--accent); }
@@ -351,6 +356,7 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .ray.a { stroke: var(--demo-a); } .demo-svg .ray.b { stroke: var(--demo-b); } .demo-svg .ray.c { stroke: var(--demo-c); }
 .demo-svg .cup { stroke: var(--text); stroke-width: 1.2; fill-opacity: 0.8; }
 .demo-svg .step { stroke: var(--border); }
+.demo-svg .step.empty { fill: var(--surface-2); }
 .demo-svg .weight.x { fill: var(--demo-c); }
 .demo-svg .weight.one { fill: var(--demo-a); }
 .demo-svg .weight.neg { fill: var(--danger); }
@@ -450,9 +456,17 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .pt-cell { cursor: pointer; }
 .demo-svg .pt-bg { fill: var(--surface-2); stroke: var(--border); stroke-width: 0.6; }
 .demo-svg .pt-cell.sel .pt-bg { stroke: var(--text); stroke-width: 2.4; }
-.demo-svg .pt-z { font-size: 7.5px; fill: var(--muted); }
+.demo-svg .pt-z { font-size: 7.5px; fill: var(--text); }
 .demo-svg .pt-sym { font-size: 13px; font-weight: 700; fill: var(--text); }
 .demo-svg .pt-legend { font-size: 9.5px; fill: var(--text); }
+.pt-key { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pt-key span { display: inline-flex; align-items: center; gap: 6px; }
+.pt-key svg.demo-svg { width: 14px; height: 14px; margin: 0; }
+/* Na telefonu je celica široka 17 px: le simbol, zato večji (vrstno število pokaže izbrani element). */
+@media (max-width: 520px) {
+  .demo-svg .pt-z { display: none; }
+  .demo-svg .pt-sym { font-size: 18px; }
+}
 .demo-svg .k-alkalijska, .demo-svg .g-1 { fill: color-mix(in srgb, #f59e0b 45%, var(--surface)); }
 .demo-svg .k-zemeljskoalkalijska, .demo-svg .g-2 { fill: color-mix(in srgb, #facc15 40%, var(--surface)); }
 .demo-svg .k-prehodna { fill: color-mix(in srgb, #fb7185 30%, var(--surface)); }

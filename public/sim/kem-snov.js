@@ -448,11 +448,12 @@ export function periodni(el, { highlight = "skupine" } = {}) {
     label(svg, X0 + 1.5 * cw, Y0 + 7 * ch + 26 + ch / 2, "lantanoidi", "tick small");
     label(svg, X0 + 1.5 * cw, Y0 + 8 * ch + 26 + ch / 2, "aktinoidi", "tick small");
     ELEMENTS.forEach((e) => {
-      const [x, y] = cellXY(e);
+      const [x, y] = cellXY(e), polje = fillOf(e);
       const g = s("g", { class: "pt-cell" + (sel === e.z ? " sel" : ""), role: "button" }, svg);
-      s("rect", { x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, ...fillOf(e) }, g);
-      s("text", { x: x + 3.5, y: y + 9, class: "pt-z" }, g, String(e.z));
-      s("text", { x: x + cw / 2, y: y + ch / 2 + 5, class: "pt-sym", "text-anchor": "middle" }, g, e.sym);
+      s("rect", { x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, ...polje }, g);
+      const slog = polje.style ? { style: "fill:#14213d" } : {}; // barvna lestvica je svetla tudi v temnem načinu
+      s("text", { x: x + 3.5, y: y + 9, class: "pt-z", ...slog }, g, String(e.z));
+      s("text", { x: x + cw / 2, y: y + ch / 2 + 5, class: "pt-sym", "text-anchor": "middle", ...slog }, g, e.sym);
       g.addEventListener("click", () => ((sel = e.z), draw(), info()));
     });
     if (mode === "trendi") {
@@ -462,14 +463,6 @@ export function periodni(el, { highlight = "skupine" } = {}) {
       s("line", { x1: X0 + 3 * cw, y1: yB, x2: X0 + 9 * cw, y2: yB, class: "trend-arrow", "marker-end": `url(#${id})` }, svg);
       label(svg, X0 + 9.4 * cw, yB, prop === "r" ? "v periodi proti desni polmer pada, v skupini navzdol narašča" : "v periodi proti desni vrednost narašča, v skupini navzdol pada", "tick small b", "start");
     }
-    if (mode === "vrste") {
-      const keys = ["alkalijska", "zemeljskoalkalijska", "prehodna", "ostala", "polkovina", "nekovina", "halogen", "zlahtni"];
-      keys.forEach((k, i) => {
-        const x = X0 + 2.3 * cw + (i % 2) * 5 * cw, y = Y0 + 8 + Math.floor(i / 2) * 15;
-        s("rect", { x, y: y - 5, width: 10, height: 10, rx: 2, class: `pt-bg k-${k}` }, svg);
-        s("text", { x: x + 14, y: y + 4, class: "pt-legend" }, svg, KIND_NAME[k]);
-      });
-    }
     drawChart();
   };
   const drawChart = () => {
@@ -477,7 +470,7 @@ export function periodni(el, { highlight = "skupine" } = {}) {
     if (mode !== "trendi") return;
     chart.replaceChildren();
     const [name, unit, f, lo, hi] = PROPS[prop];
-    const A = axes(chart, { W: 640, H: 170, x: [0, 56], y: [0, hi * (prop === "en" ? 1 : 1.05)], xStep: 4, yStep: prop === "en" ? 1 : prop === "r" ? 50 : 500, xLabel: "Z", yLabel: unit || "EN", grid: true });
+    const A = axes(chart, { W: 640, H: 170, pad: 34, x: [0, 56], y: [0, hi * (prop === "en" ? 1 : 1.05)], xStep: 4, yStep: prop === "en" ? 1 : prop === "r" ? 50 : 500, xLabel: "Z", yLabel: unit || "EN", grid: true });
     let d = "";
     ELEMENTS.slice(0, 56).forEach((e) => {
       const v = f(e);
@@ -490,7 +483,7 @@ export function periodni(el, { highlight = "skupine" } = {}) {
       if (v == null) return;
       const isNoble = e.g === 18, isAlk = e.g === 1 && e.z > 1;
       s("circle", { cx: A.X(e.z), cy: A.Y(v), r: sel === e.z ? 5 : isNoble || isAlk ? 3.5 : 2, class: sel === e.z ? "fill-danger" : isNoble ? "fill-b" : isAlk ? "fill-a" : "fill-accent" }, chart);
-      if ((isNoble || isAlk) && e.z < 56) label(chart, A.X(e.z), A.Y(v) + (prop === "r" ? (isAlk ? -9 : 10) : isAlk ? 10 : -9), e.sym, "tick small");
+      if ((isNoble || isAlk) && e.z < 56) label(chart, A.X(e.z) - (e.z === 55 ? 6 : 0), A.Y(v) + (prop === "r" ? (isAlk ? -9 : 10) : isAlk ? 10 : -9), e.sym, "tick small");
     });
   };
   const info = () => {
@@ -506,7 +499,8 @@ export function periodni(el, { highlight = "skupine" } = {}) {
       out.innerHTML = selGroup
         ? `<p><b>${selGroup}. skupina: ${GROUP_NAME[selGroup] || "prehodni elementi"}</b>. ${GROUP_NAME[selGroup] ? `Vsi elementi imajo v zunanji lupini ${selGroup === 18 ? "8 elektronov (helij 2)" : `${selGroup > 12 ? selGroup - 10 : selGroup} ${selGroup === 1 ? "elektron" : selGroup === 2 ? "elektrona" : "elektrone"}`}, zato imajo podobne kemijske lastnosti.` : "Prehodne kovine polnijo notranjo d-podlupino."}</p>`
         : `<p><b>Skupine</b> so stolpci (1–18), <b>periode</b> so vrstice (1–7). Elementi iste skupine imajo enako število valenčnih elektronov in podobne lastnosti. Perioda pove, koliko lupin ima atom.</p><p class="muted">Klikni številko skupine ali element.</p>`;
-    else if (mode === "vrste") out.innerHTML = `<p>Večina elementov so <b>kovine</b> (levo in na sredini). <b>Nekovine</b> so desno zgoraj, med njimi pa so <b>polkovine</b> (B, Si, Ge, As, Sb, Te), ki imajo lastnosti obeh.</p><p class="muted">Klikni element za podrobnosti.</p>`;
+    else if (mode === "vrste") out.innerHTML = `<p>Večina elementov so <b>kovine</b> (levo in na sredini). <b>Nekovine</b> so desno zgoraj, med njimi pa so <b>polkovine</b> (B, Si, Ge, As, Sb, Te), ki imajo lastnosti obeh.</p>
+        <div class="pt-key">${["alkalijska", "zemeljskoalkalijska", "prehodna", "ostala", "polkovina", "nekovina", "halogen", "zlahtni"].map((k) => `<span><svg class="demo-svg" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="2" class="pt-bg k-${k}"/></svg>${KIND_NAME[k]}</span>`).join("")}</div><p class="muted">Klikni element za podrobnosti.</p>`;
     else out.innerHTML = `<p><b>${PROPS[prop][0][0].toUpperCase() + PROPS[prop][0].slice(1)}</b> ${PROPS[prop][5]}</p><p class="muted">Modra = majhna vrednost, oranžna = velika. Graf spodaj kaže vrednosti od H do Ba: oranžne pike so alkalijske kovine, turkizne žlahtni plini.</p>`;
   };
   const propSel = select({ label: "lastnost", options: Object.entries(PROPS).map(([k, v]) => [k, v[0]]), value: prop, onChange: (v) => ((prop = v), draw(), info()) });
@@ -519,6 +513,7 @@ export function periodni(el, { highlight = "skupine" } = {}) {
   draw();
   info();
   layout(el, {
+    names: { accent: "Potek lastnosti", a: "Alkalijske kovine", b: "Žlahtni plini", danger: "Izbrani element" },
     stage: [svg, chart],
     controls: [seg, propSel],
     out,
@@ -840,6 +835,7 @@ export function medmolekulske(el) {
   draw();
   info();
   layout(el, {
+    names: () => (set === "hidridi" ? Object.fromEntries(HIDRIDI.map(([ime, barva]) => [barva, ime])) : Object.fromEntries(Object.values(FORCE).map(([ime, barva]) => [barva, ime[0].toUpperCase() + ime.slice(1)]))),
     stage: svg,
     controls: [select({ label: "primerjava", options: [["hidridi", "spojine z vodikom (14.–17. skupina)"], ["alkani", "alkani"], ["halogeni", "halogeni elementi"], ["zlahtni", "žlahtni plini"], ["masa", "podobna molska masa"]], value: set, onChange: (v) => ((set = v), (sel = null), draw(), info()) })],
     out,
