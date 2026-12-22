@@ -77,7 +77,7 @@ Postopek:
 :::premisli
 Zakaj mora imeti prvi lok središče prav v vrhu $V$?
 ---
-Tako sta $A$ in $B$ enako oddaljeni od $V$, točka $S$ pa je enako oddaljena od $A$ in $B$. Če list prepogneš po poltraku $VS$, se $A$ pokrije z $B$ in krak s krakom, zato sta dela kota enaka. Z lokom drugje bi bili $|VA|$ in $|VB|$ različni in $VS$ kota ne bi razpolovil.
+Tako sta $A$ in $B$ enako oddaljeni od $V$, točka $S$ pa je enako oddaljena od $A$ in $B$. Če list prepogneš po poltraku $VS$, se $A$ pokrije z $B$ in krak s krakom, zato sta dela kota enaka. Z lokom drugje bi bili $|VA|$ in $|VB|$ praviloma različni in $VS$ kota ne bi razpolovil.
 :::
 
 | Kot $\alpha$ | $80^\circ$ | $90^\circ$ | $120^\circ$ |
@@ -159,7 +159,7 @@ Simetrala kota razdeli kot $\alpha$ na dva dela po $\dfrac{\alpha}{2}$.
 
 **Rešitev:**
 
-1. Točke, ki so enako oddaljene od obeh krakov, ležijo na simetrali kota. Vrsta smrek bo torej na simetrali kota z vrhom $V$.
+1. Točke med krakoma, ki so enako oddaljene od obeh krakov, ležijo na simetrali kota. Vrsta smrek bo torej na simetrali kota z vrhom $V$.
 2. Konstrukcija: lok okrog $V$ seka poti v $A$ in $B$, loka z enakim polmerom okrog $A$ in $B$ se sekata v $S$, poltrak $VS$ je simetrala.
 3. Izračunaj kot med vrsto in vsako potjo ter rezultat preveri.
 

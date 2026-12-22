@@ -157,7 +157,7 @@ V uniji je $11 + 7 + 5 = 23$ učencev, zunaj krogov pa $30 - 23 = 7$ učencev.
 ## Pogoste napake
 
 - **Dvojno štetje.** »Piran $12$, jama $9$, skupaj $21$.« Tako izletnike iz preseka štejemo dvakrat. Pravilno: vsak element je v diagramu le enkrat. Seštej področja ali od vsote odštej presek: $12 + 9 - 5 = 16$.
-- **Zamenjava »in« ter »ali«.** Učenec v presek napiše vse kraje obeh družin. Presek pa zahteva oboje hkrati, zato je manjši. Vprašaj se: ali mora element imeti obe lastnosti (presek) ali zadošča ena (unija)?
+- **Zamenjava »in« ter »ali«.** Učenec v presek napiše vse kraje obeh družin. Presek pa zahteva oboje hkrati, zato nima nikoli več elementov kot unija. Vprašaj se: ali mora element imeti obe lastnosti (presek) ali zadošča ena (unija)?
 - **Pozabljeno področje zunaj krogov.** Kraj, ki ga ni obiskal nihče, učenec izpusti. Tudi ta kraj je element pravokotnika. Pri nalogah »koliko nobenega« je ravno to področje odgovor.
 - **Isti element v dveh poljih.** Bled napišemo v krog $A$ in še enkrat v krog $B$, namesto v prekrivanje. Diagram potem kaže, kot da sta to dva kraja. Element, ki je v obeh množicah, sodi v presek, in to le enkrat.
 
@@ -202,7 +202,7 @@ Kdor nima ne enega ne drugega, ostane na pločniku. Tudi on je del razreda, le z
 - $A \cap B$, $B$, $A \cup B$, $A$
 ~ Unija vsebuje vse elemente iz $A$ in še Kranj, zato ima več elementov kot $A$.
 + $A \cap B$, $B$, $A$, $A \cup B$
-> Presek ima $2$ elementa, $B$ jih ima $3$, $A$ jih ima $5$, unija pa $6$. Presek je vedno najmanjši, unija največja.
+> Presek ima $2$ elementa, $B$ jih ima $3$, $A$ jih ima $5$, unija pa $6$. Presek nima nikoli več elementov kot $A$ ali $B$, unija jih nima nikoli manj.
 
 ? Ana je bila v Kopru, Bor ne. Kaj se zgodi s presekom $A \cap B$ in unijo $A \cup B$, če Bor zdaj obišče še Koper?
 - Unija dobi en element več, presek ostane enak.

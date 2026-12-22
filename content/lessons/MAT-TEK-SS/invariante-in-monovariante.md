@@ -31,7 +31,7 @@ V simulaciji spodaj (»Invarianta z barvanjem«, plošča $6 \times 6$) sta dve 
 
 **Parnost in ostanki.** Pogosto se ne ohrani sama količina, ampak njena parnost (sodo ali liho) ali ostanek pri deljenju s $3$ ali $4$. Barvanje je pravzaprav parnost: seštej številko vrstice in številko stolpca polja. Soda vsota (ostanek $0$ pri deljenju z $2$) je bela, liha (ostanek $1$) črna. Za ploščice $1 \times 4$ vzamemo štiri barve, ostanke pri deljenju s $4$.
 
-**Monovarianta ob rekurziji.** Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša, pri $q = 0{,}5$ na primer $1$; $0{,}5$; $0{,}25$; … Monovarianta je količina, ki se pri vsaki potezi spremeni v isto smer, recimo strogo pada. Če je poleg tega **nenegativno celo število**, se mora postopek končati. Vsak padec jo zmanjša vsaj za $1$, zato z začetne vrednosti $M$ pade največ $M$-krat:
+**Monovarianta ob rekurziji.** Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša (če ne začnemo že pri $L$), pri $q = 0{,}5$ na primer $1$; $0{,}5$; $0{,}25$; … Monovarianta je količina, ki se pri vsaki potezi spremeni v isto smer, recimo strogo pada. Če je poleg tega **nenegativno celo število**, se mora postopek končati. Vsak padec jo zmanjša vsaj za $1$, zato z začetne vrednosti $M$ pade največ $M$-krat:
 
 $$k \le M$$
 
@@ -156,7 +156,7 @@ Razlike so $15 - 13 = 2$, $17 - 15 = 2$ in $17 - 13 = 4$. Nobena ni deljiva s $3
 - Ujemanje invariante je le potreben pogoj; dosegljivost pokažeš s konstrukcijo.
 - Pogoste invariante: parnost vsote, ostanek pri deljenju s $3$ ali $4$, razlika števila polj dveh barv pri barvanju.
 - Barvanje izberi tako, da vsak kos pokrije enako število polj vsake barve, na tleh pa barve niso enako zastopane: šahovsko za $1 \times 2$, ostanki $i + j$ pri deljenju s $4$ za $1 \times 4$.
-- Monovarianta se pri vsaki potezi spremeni v isto smer. Če je nenegativno celo število z začetno vrednostjo $M$, se postopek konča po največ $M$ potezah.
+- Monovarianta se pri vsaki potezi spremeni v isto smer. Če strogo pada in je nenegativno celo število z začetno vrednostjo $M$, se postopek konča po največ $M$ potezah.
 - Število inverzij je monovarianta pri menjavah sosednjih elementov v napačnem vrstnem redu: vsaka taka zamenjava ga zmanjša za natanko $1$.
 
 ## Drugače: Na sliki

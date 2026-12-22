@@ -42,7 +42,7 @@ $$a^{p} \equiv a \pmod{p}$$
 
 **Zakaj izrek velja.** Pomnoži ostanke $1, 2, 3, 4, 5, 6$ s $3$ in vzemi ostanke pri deljenju s $7$. Dobiš $3, 6, 2, 5, 1, 4$: isti ostanki v drugem vrstnem redu. Zato sta produkta enaka po modulu $7$: $3^6 \cdot 6! \equiv 6! \pmod 7$. Število $6!$ je tuje s $7$, zato smemo z njim krajšati in ostane $3^6 \equiv 1$. Enak premislek deluje za vsako praštevilo $p$ in vsak $a$, ki ga $p$ ne deli.
 
-**Red števila.** V tabeli se $2$ vrne na $1$ že pri $k = 3$, število $6$ pa pri $k = 2$. Najmanjši naravni $k$, za katerega je $a^k \equiv 1 \pmod n$, imenujemo **red** števila $a$ po modulu $n$. Pišemo $\mathrm{ord}_n(a)$. Po modulu $7$ je red števila $2$ enak $3$, red števila $3$ je $6$, red števila $6$ je $2$.
+**Red števila.** V tabeli se $2$ vrne na $1$ že pri $k = 3$, število $6$ pa pri $k = 2$. Naj bosta $a$ in $n$ tuji števili. Najmanjši naravni $k$, za katerega je $a^k \equiv 1 \pmod n$, imenujemo **red** števila $a$ po modulu $n$. Pišemo $\mathrm{ord}_n(a)$. Po modulu $7$ je red števila $2$ enak $3$, red števila $3$ je $6$, red števila $6$ je $2$.
 
 Red je dolžina cikla ostankov. Zato je $a^m \equiv 1 \pmod n$ natanko takrat, ko red deli $m$. Iz malega Fermatovega izreka sledi: če je $p$ praštevilo in $p \nmid a$, red števila $a$ po modulu $p$ deli $p - 1$.
 
@@ -153,7 +153,7 @@ Prvi pogoj velja natanko takrat, ko $3 \mid n$. Za $7 \mid 2^n + 1$ bi potrebova
 
 ## Pogoste napake
 
-- **Mali Fermatov izrek pri sestavljenem modulu.** »$2^8 \equiv 1 \pmod 9$, ker je $9 - 1 = 8$.« V resnici je $2^8 = 256 \equiv 4 \pmod 9$. Eksponent $p - 1$ velja samo za praštevilo. Pri modulu $9$ uporabi $\varphi(9) = 6$: $2^6 = 64 \equiv 1 \pmod 9$.
+- **Mali Fermatov izrek pri sestavljenem modulu.** »$2^8 \equiv 1 \pmod 9$, ker je $9 - 1 = 8$.« V resnici je $2^8 = 256 \equiv 4 \pmod 9$. Izrek zagotavlja eksponent $p - 1$ samo pri praštevilu $p$. Pri modulu $9$ uporabi $\varphi(9) = 6$: $2^6 = 64 \equiv 1 \pmod 9$.
 - **Eksponent zmanjšan po napačnem modulu.** Pri $3^{100} \bmod 7$ nekdo vzame $100 \bmod 7 = 2$ in dobi $3^2 \equiv 2$. Eksponent se ponavlja s periodo $p - 1 = 6$ (oziroma redom), ne s periodo $7$. Pravilno: $100 \bmod 6 = 4$, rezultat $4$.
 - **Pozabljen pogoj o tujosti.** Za $a = 14$ in $p = 7$ je vsaka potenca $14$ deljiva s $7$, ostanek je $0$, nikoli $1$. Izrek zahteva $p \nmid a$ oziroma $D(a, n) = 1$.
 - **»Red je vedno $p - 1$.«** Red le deli $p - 1$. Po modulu $7$ ima $2$ red $3$, število $6$ pa red $2$.
@@ -164,8 +164,8 @@ Prvi pogoj velja natanko takrat, ko $3 \mid n$. Za $7 \mid 2^n + 1$ bi potrebova
 - Mali Fermatov izrek: če je $p$ praštevilo in $p \nmid a$, je $a^{p-1} \equiv 1 \pmod p$; za vsak $a$ velja $a^p \equiv a \pmod p$.
 - Eulerjeva funkcija $\varphi(n)$ šteje števila od $1$ do $n$, tuja z $n$; $\varphi(n) = n \prod (1 - 1/q)$ po praštevilih $q \mid n$.
 - Eulerjev izrek: pri $D(a, n) = 1$ je $a^{\varphi(n)} \equiv 1 \pmod n$.
-- Red $\mathrm{ord}_n(a)$ je najmanjši $k > 0$ z $a^k \equiv 1$. Velja $a^m \equiv 1$ natanko tedaj, ko red deli $m$; red deli $\varphi(n)$.
-- Velik eksponent zamenjaj z njegovim ostankom pri deljenju z redom ali s $\varphi(n)$, nikoli z modulom.
+- Pri $D(a, n) = 1$ je red $\mathrm{ord}_n(a)$ najmanjši $k > 0$ z $a^k \equiv 1$. Velja $a^m \equiv 1$ natanko tedaj, ko red deli $m$; red deli $\varphi(n)$.
+- Pri $D(a, n) = 1$ velik eksponent zamenjaj z njegovim ostankom pri deljenju z redom ali s $\varphi(n)$, nikoli z modulom.
 
 ## Drugače: Korak za korakom s številkami
 
