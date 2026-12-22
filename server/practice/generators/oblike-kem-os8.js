@@ -3,7 +3,7 @@
 import { tx } from "./mat.js";
 import { EQUATIONS, atomCount } from "./kem.js";
 import { qty, dat } from "./oblike-pomocniki.js";
-import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, EL20, el, IONI, naboj, lupine } from "./oblike-kem-pomocniki.js";
+import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, EL20, el, IONI, naboj, lupine, protone, nevtrone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
 
 const MOLEKUL = ["molekula", "molekuli", "molekule", "molekul"];
 const vMolekulah = (n) => (n === 1 ? "v $1$ molekuli" : `v $${n}$ molekulah`);
@@ -23,7 +23,7 @@ const PH_F = [
   ["raztopina s pH 8 je kisla", "Raztopina s pH nad 7 je bazična."],
   ["jedke so samo kisle raztopine, bazične pa ne", "Tudi zelo bazične raztopine so jedke, npr. čistilo za odtoke."],
   ["če kisli raztopini dolivamo vodo, postane bazična", "Z vodo se pH kisle raztopine približuje 7, čez 7 pa ne gre."],
-  ["raztopina s pH 3 je dvakrat bolj kisla kot raztopina s pH 6", "Vsak korak pH pomeni desetkratno razliko, trije koraki torej tisočkratno."],
+  ["raztopina s pH 3 je manj kisla kot raztopina s pH 6", "Nižji pH pomeni bolj kislo raztopino, zato je bolj kisla tista s pH 3."],
 ];
 const phOzn = (x) => `raztopina s pH $${tx(x)}$`;
 // Znane tekočine s približnim celim pH (vrednost je podana v besedilu).
@@ -34,10 +34,11 @@ const PH = {
   1: [
     (r) => trditve(r, "o pH-lestvici", PH_T, PH_F, "pH pod 7 je kislo, 7 nevtralno, nad 7 bazično. Vsak korak pomeni desetkratno spremembo."),
     (r) => {
-      const v = new Set();
-      while (v.size < 4) v.add(r.int(1, 27) / 2);
-      const pH = [...v];
       const kisla = r.next() < 0.5;
+      // vsaj ena raztopina je res kisla oziroma bazična: med samimi kislimi ne sprašujemo po »najbolj bazični«
+      const v = new Set([(kisla ? r.int(1, 13) : r.int(15, 27)) / 2]);
+      while (v.size < 4) v.add(r.int(1, 27) / 2);
+      const pH = r.shuffle([...v]);
       const ok = kisla ? Math.min(...pH) : Math.max(...pH);
       const seznam = pH.map((x) => `$${tx(x)}$`).join("; ");
       return vpr(
@@ -249,7 +250,7 @@ const KISLINE_BAZE = {
         [
           [ff(druga), isciKislino ? "To je hidroksid, torej baza." : "To je kislina: v vodi odda vodikove ione."],
           [ff(sol), "To je sol, sestavljena iz ionov kovine in kislinskega ostanka."],
-          [ff(tretja), tretja === "C2H5OH" ? "Etanol je alkohol; skupina OH je vezana kovalentno, zato raztopina ni bazična." : "Ta snov ni ne kislina ne baza."],
+          [ff(tretja), tretja === "C2H5OH" ? (isciKislino ? "Etanol je alkohol; njegova raztopina v vodi ni kisla." : "Etanol je alkohol; skupina OH je vezana kovalentno, zato raztopina ni bazična.") : "Ta snov ni ne kislina ne baza."],
         ],
         isciKislino ? "Kislina v vodi odda vodikove ione; formula se navadno začne s H, pri etanojski kislini je kisli vodik v skupini COOH." : "Baze so hidroksidi kovin: v formuli imajo kovino in skupino OH.",
         `${ff(ok)} je ${isciKislino ? KISLINE.find((k) => k[0] === ok)[1] : BAZE.find((k) => k[0] === ok)[1]}.`,
@@ -317,7 +318,7 @@ const KISLINE_BAZE = {
         text: `V vodi raztopimo $${nd}$ ${enote} ${dano[2]} ${ff(dano[0])}. Najmanj koliko ${isk === kisk ? "molekul" : "formulskih enot"} ${isk[2]} ${ff(isk[0])} potrebujemo, da raztopino popolnoma nevtraliziramo?`,
         value: ni,
         mistakes: [
-          [nd, `Ena kislina odda ${kisk[3]} ${kisk[3] === 1 ? "ion H⁺" : "iona H⁺"}, baza pa da ${hid[3]} ${hid[3] === 1 ? "ion OH⁻" : "iona OH⁻"}, zato razmerje ni 1 : 1.`],
+          [nd, `Ena molekula kisline odda ${kisk[3]} ${kisk[3] === 1 ? "ion H⁺" : "iona H⁺"}, ena enota baze pa da ${hid[3]} ${hid[3] === 1 ? "ion OH⁻" : "iona OH⁻"}, zato razmerje ni 1 : 1.`],
           [(nd * nd) / ni, "Razmerje je obrnjeno: ionov H⁺ in OH⁻ mora biti enako."],
         ],
         hint: "Število ionov H⁺ iz kisline mora biti enako številu ionov OH⁻ iz baze.",
@@ -544,7 +545,7 @@ const REAKCIJA = {
       return st(
         isciC
           ? {
-              text: `$${tx(mA)}\\ \\mathrm{g}$ ${Arod} popolnoma zreagira z $${tx(mB)}\\ \\mathrm{g}$ ${Brod}. Koliko gramov ${Crod} nastane?`,
+              text: `$${tx(mA)}\\ \\mathrm{g}$ ${Arod} popolnoma zreagira ${predlogSZ(mB)} $${tx(mB)}\\ \\mathrm{g}$ ${Brod}. Koliko gramov ${Crod} nastane?`,
               value: mC,
               unit: "g",
               mistakes: [
@@ -663,7 +664,7 @@ const atomIzDelcev = (r) => {
   const e = r.pick(EL20.slice(1));
   const N = e.A - e.Z + r.pick([0, 0, 1, 2]);
   return st({
-    text: `V jedru atoma je $${e.Z}$ protonov in $${N}$ nevtronov. Kolikšno je masno število tega atoma?`,
+    text: `Atom ima v jedru ${protone(e.Z)} in ${nevtrone(N)}. Kolikšno je masno število tega atoma?`,
     value: e.Z + N,
     mistakes: [
       [e.Z, "To je vrstno število; prištej še nevtrone."],
@@ -682,7 +683,7 @@ const nabojIona = (r) => {
   const e = el(s);
   const nev = e.A - e.Z;
   return st({
-    text: `Delec ima $${e.Z}$ protonov, $${nev}$ nevtronov in $${e.Z - q}$ elektronov. Kolikšen je njegov naboj? Zapiši s predznakom.`,
+    text: `Delec ima ${protone(e.Z)}, ${nevtrone(nev)} in ${elektrone(e.Z - q)}. Kolikšen je njegov naboj? Zapiši s predznakom.`,
     value: q,
     mistakes: [
       [-q, "Naboj je število protonov minus število elektronov: več elektronov pomeni negativen naboj."],
@@ -703,11 +704,11 @@ const kateriElement = (r) => {
   const vse = [e.Z, ...wrong].sort((a, b) => a - b);
   return vpr(
     r,
-    `Atom ima v jedru $${e.Z}$ protonov in $${nev}$ nevtronov. Izbiraš med elementi: ${vse.map((z) => `${EL20[z - 1].ime} ($Z = ${z}$)`).join(", ")}. Kateri element je to?`,
+    `Atom ima v jedru ${protone(e.Z)} in ${nevtrone(nev)}. Izbiraš med elementi: ${vse.map((z) => `${EL20[z - 1].ime} ($Z = ${z}$)`).join(", ")}. Kateri element je to?`,
     e.ime,
     wrong.map((z) => [EL20[z - 1].ime, z === nev ? "Element določa število protonov, ne nevtronov." : `Ta element ima ${z} ${kol(z, ["proton", "protona", "protone", "protonov"])}.`]),
     "Element določa število protonov, to je vrstno število.",
-    `Atom ima $${e.Z}$ protonov, torej je $Z = ${e.Z}$. To je ${e.ime}.`,
+    `Atom ima ${protone(e.Z)}, torej je $Z = ${e.Z}$. To je ${e.ime}.`,
   );
 };
 const vsiDelci = (r) => {
@@ -735,7 +736,7 @@ const izAinRazlike = (r) => {
   const [Z, A] = r.pick(NUKLIDI);
   const k = A - 2 * Z;
   return st({
-    text: `Atom ima masno število $${A}$, v jedru pa je $${k}$ ${kol(k, ["nevtron", "nevtrona", "nevtrone", "nevtronov"])} več kot protonov. Kolikšno je njegovo vrstno število?`,
+    text: `Atom ima masno število $${A}$, v jedru pa ima ${nevtrone(k)} več kot protonov. Kolikšno je njegovo vrstno število?`,
     value: Z,
     mistakes: [
       [Z + k, "To je število nevtronov; vrstno število je število protonov."],
@@ -755,7 +756,7 @@ const izotopaRazlika = (r) => {
   const A2 = e.A + d;
   const p = r.next() < 0.5;
   return st({
-    text: p ? `Koliko nevtronov ima izotop ${e.rod} $${jedro(e, A2)}$?` : `Izotopa ${e.rod} sta $${jedro(e)}$ in $${jedro(e, A2)}$. Koliko nevtronov imata jedri obeh atomov skupaj?`,
+    text: p ? `Koliko nevtronov ima izotop ${e.rod} $${jedro(e, A2)}$?` : `Dana sta izotopa ${e.rod} $${jedro(e)}$ in $${jedro(e, A2)}$. Koliko nevtronov imata jedri obeh atomov skupaj?`,
     value: p ? A2 - e.Z : e.A + A2 - 2 * e.Z,
     mistakes: p
       ? [

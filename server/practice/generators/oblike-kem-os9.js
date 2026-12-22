@@ -185,7 +185,8 @@ const SKUPINE = {
 const SK_OPIS = { amin: "amino skupino", alkohol: "hidroksilno skupino", "karboksilna kislina": "karboksilno skupino", aminokislina: "amino in karboksilno skupino", alkan: "samo ogljik in vodik z enojnimi vezmi" };
 const poisciVrsto = (r, vrsta) => {
   const ok = r.pick(SKUPINE[vrsta]);
-  const druge = r.shuffle(Object.keys(SKUPINE).filter((k) => k !== vrsta)).slice(0, 3).map((k) => [r.pick(SKUPINE[k]), k]);
+  // aminokislina ima tudi amino skupino, zato pri vprašanju po aminu ni med možnostmi
+  const druge = r.shuffle(Object.keys(SKUPINE).filter((k) => k !== vrsta && !(vrsta === "amin" && k === "aminokislina"))).slice(0, 3).map((k) => [r.pick(SKUPINE[k]), k]);
   return vpr(
     r,
     `Med spojinami ${r.shuffle([ok, ...druge.map((d) => d[0])]).map(ff).join(", ")} poišči ${vrsta === "alkohol" ? "alkohol" : vrsta === "amin" ? "amin" : "aminokislino"}.`,
@@ -411,7 +412,7 @@ const ALKOHOLI = {
       const [a, b] = r.shuffle(PIJACE).slice(0, 2);
       const [va, vb] = [(a[1] * a[2]) / 100, (b[1] * b[2]) / 100];
       return st({
-        text: `Koliko mililitrov etanola je skupaj v $${a[1]}\\ \\mathrm{mL}$ ${a[0]} z $${a[2]}\\ \\%$ in $${b[1]}\\ \\mathrm{mL}$ ${b[0]} z $${b[2]}\\ \\%$ prostorninskim deležem etanola?`,
+        text: `Koliko mililitrov etanola je skupaj v $${a[1]}\\ \\mathrm{mL}$ ${a[0]} ($${a[2]}\\ \\%$) in $${b[1]}\\ \\mathrm{mL}$ ${b[0]} ($${b[2]}\\ \\%$)? V oklepaju je prostorninski delež etanola.`,
         value: va + vb,
         unit: "mL",
         mistakes: [
@@ -434,7 +435,7 @@ const ALKOHOLI = {
       const co2 = r.next() < 0.5;
       const v = co2 ? n * m : (n + 1) * m;
       return st({
-        text: `Popolnoma zgori $${m}$ ${kol(m, MOLEKUL)} ${rod} ${ff(form)}. Koliko molekul ${co2 ? "ogljikovega dioksida" : "vode"} nastane?`,
+        text: `Popolnoma ${kol(m, ["zgori", "zgorita", "zgorijo", "zgori"])} $${m}$ ${kol(m, MOLEKUL)} ${rod} ${ff(form)}. Koliko molekul ${co2 ? "ogljikovega dioksida" : "vode"} nastane?`,
         value: v,
         mistakes: [
           [co2 ? (n + 1) * m : n * m, co2 ? "To je število molekul vode; ogljikovega dioksida je toliko kot atomov ogljika." : "To je število molekul ogljikovega dioksida."],
@@ -489,8 +490,8 @@ const OH_F = [
   ["fruktoza je disaharid", "Fruktoza je monosaharid."],
   ["pri povezovanju glukoznih enot v verigo se voda veže", "Pri povezovanju se voda izloča; veže se pri hidrolizi."],
 ];
-const SAH = { monosaharid: ["glukoza", "fruktoza", "galaktoza", "riboza"], disaharid: ["saharoza", "laktoza", "maltoza"], polisaharid: ["škrob", "celuloza", "glikogen", "hitin"] };
-// živilo (mestnik), g ogljikovih hidratov na 100 g
+const SAH = { monosaharid: ["glukoza", "fruktoza", "galaktoza", "riboza"], disaharid: ["saharoza", "laktoza", "maltoza"], polisaharid: ["škrob", "celuloza", "glikogen"] };
+// živilo (rodilnik), g ogljikovih hidratov na 100 g
 const ZIV_OH = [["kruha", 49], ["kuhanega riža", 28], ["kuhanega krompirja", 17], ["jabolka", 14], ["banane", 23], ["ovsenih kosmičev", 60], ["mlečne čokolade", 57]];
 const HIDRATI = {
   1: [
@@ -535,7 +536,7 @@ const HIDRATI = {
       });
     },
     (r) => {
-      const n = r.int(3, 900);
+      const n = r.int(200, 3000);
       const veriga = r.pick(["škroba", "celuloze", "glikogena"]);
       return st({
         text: `Pri popolni hidrolizi se molekula ${veriga} iz $${n}$ glukoznih enot razgradi na posamezne molekule glukoze. Za prekinitev vsake vezi med enotama se porabi ena molekula vode. Koliko molekul vode se porabi?`,
@@ -577,7 +578,7 @@ const HIDRATI = {
       });
     },
     (r) => {
-      const n = r.int(3, 400);
+      const n = r.int(20, 400);
       const v = 162 * n + 18;
       return st({
         text: `Molekula polisaharida je nastala iz $${n}$ glukoznih enot. Molska masa glukoze je $180\\ \\mathrm{g/mol}$, vode $18\\ \\mathrm{g/mol}$; pri vsaki vezi se izloči molekula vode. Kolikšna je molska masa te molekule?`,
@@ -625,7 +626,7 @@ const BELJAKOVINE = {
       const mn = ime === "protitelesa" || ime === "aktin in miozin";
       return vpr(
         r,
-        `Katera je glavna naloga ${mn ? "beljakovin" : "beljakovine"} ${ime} v telesu?`,
+        `Katera je glavna naloga ${ime === "protitelesa" ? "protiteles" : `${mn ? "beljakovin" : "beljakovine"} ${ime}`} v telesu?`,
         vloga,
         wrong.map(([i, v]) => [v, `To je naloga ${i === "aktin in miozin" || i === "protitelesa" ? "drugih beljakovin" : "druge beljakovine"}: ${i}.`]),
         "Spomni se, v katerem delu telesa to beljakovino najdemo.",
@@ -639,7 +640,7 @@ const BELJAKOVINE = {
       const n = r.int(8, 150);
       const v = k * n - k;
       return st({
-        text: `Beljakovina je sestavljena iz $${k}$ enako dolgih nerazvejanih verig, vsaka ima $${n}$ aminokislin. Koliko peptidnih vezi je v vseh verigah skupaj?`,
+        text: `Beljakovina je sestavljena iz $${k}$ enako dolgih nerazvejanih verig, vsaka ima $${n}$ ${kol(n, ["aminokislino", "aminokislini", "aminokisline", "aminokislin"])}. Koliko peptidnih vezi je v vseh verigah skupaj?`,
         value: v,
         mistakes: [
           [k * n - 1, "Verige med seboj niso povezane s peptidno vezjo: v vsaki je ena vez manj kot aminokislin."],
@@ -715,7 +716,7 @@ const BELJAKOVINE = {
               solution: `$n = \\dfrac{${tx(M)}\\ \\mathrm{g/mol}}{110\\ \\mathrm{g/mol}} = ${n}$`,
             }
           : {
-              text: `Beljakovina ima $${n}$ aminokislinskih enot. Povprečna enota v verigi prispeva približno $110\\ \\mathrm{g/mol}$. Kolikšna je približna molska masa beljakovine?`,
+              text: `Beljakovina ima $${n}$ ${kol(n, ["aminokislinsko enoto", "aminokislinski enoti", "aminokislinske enote", "aminokislinskih enot"])}. Povprečna enota v verigi prispeva približno $110\\ \\mathrm{g/mol}$. Kolikšna je približna molska masa beljakovine?`,
               value: M,
               unit: "g/mol",
               mistakes: [
@@ -796,21 +797,21 @@ const REDOKS = {
         m$(ok),
         [[m$(isciRed ? ox : red), isciRed ? "Ta snov elektrone sprejme, zato je oksidant." : "Ta snov elektrone odda, zato je reducent."], ...prod.map((p) => [m$(p), "To je produkt; reducent in oksidant sta reaktanta."])],
         isciRed ? "Reducent elektrone odda: njegovemu elementu se oksidacijsko število poveča." : "Oksidant elektrone sprejme: njegovemu elementu se oksidacijsko število zmanjša.",
-        `Oksidacijsko število elementa $\\mathrm{${E}}$ se spremeni z $${os(a)}$ na $${os(b)}$, zato ${m$(ok)} elektrone ${isciRed ? "odda in je reducent" : "sprejme in je oksidant"}.`,
+        `Oksidacijsko število elementa $\\mathrm{${E}}$ se spremeni ${a > 0 ? "s" : "z"} $${os(a)}$ na $${os(b)}$, zato ${m$(ok)} elektrone ${isciRed ? "odda in je reducent" : "sprejme in je oksidant"}.`,
       );
     },
     (r) => {
       const [en, , , , , , , dR, dO] = r.pick(RX);
       const [E, a, b] = r.next() < 0.5 ? dR : dO;
       const kandidati = [[b, a], [a, a + 2 * (b - a)], [-a, -b], [a + 1, b + 1]].filter(([x, y]) => (x !== a || y !== b) && x !== y);
-      const zapis = ([x, y]) => `z ${osB(x)} na ${osB(y)}`;
+      const zapis = ([x, y]) => `${x > 0 ? "s" : "z"} ${osB(x)} na ${osB(y)}`;
       const razlicni = [...new Map(kandidati.map((k) => [zapis(k), k])).keys()].filter((z) => z !== zapis([a, b])).slice(0, 3);
       return vpr(
         r,
         `Kako se v reakciji $\\mathrm{${en}}$ spremeni oksidacijsko število elementa $\\mathrm{${E}}$?`,
         zapis([a, b]),
         razlicni.map((z) => [z, `V reaktantu ima oksidacijsko število ${osB(a)}, v produktu ${osB(b)}.`]),
-        "Element v elementarnem stanju ima oksidacijsko število 0, enoatomni ion pa toliko, kot je njegov naboj.",
+        "Element v elementarnem stanju ima oksidacijsko število 0, enoatomni ion pa toliko, kot je njegov naboj. V spojinah ima kisik navadno −2, vodik +1; vsota v nevtralni spojini je 0.",
         `Oksidacijsko število $\\mathrm{${E}}$: prej $${os(a)}$, potem $${os(b)}$. Element se ${b > a ? "oksidira" : "reducira"}.`,
       );
     },
@@ -828,14 +829,14 @@ const REDOKS = {
         unit: "mol",
         mistakes: [
           [k !== 1 ? n * e : NaN, `V enačbi je koeficient pred to snovjo ${k}; množino najprej deli z njim.`],
-          [n, "Upoštevaj, koliko elektronov preide na en delec snovi."],
+          [n, "Upoštevaj, koliko elektronov odda oziroma sprejme en delec te snovi."],
           [(n * k) / e, "Razmerje si obrnil."],
         ],
         hint: "Zapiši polreakcijo in preberi, koliko elektronov preide, ko reakcija poteče tako, kot je zapisana.",
         given: [`n(\\mathrm{${x}}) = ${qty(tx(n), "mol")}`],
         find: ["n(e^-)"],
         formula: `n(e^-) = ${ulomek(e, k)} \\cdot n(\\mathrm{${x}})`,
-        solution: `Po enačbi preide $${e}$ ${kol(e, ["elektron", "elektrona", "elektrone", "elektronov"])} na $${k}$ ${kol(k, ["delec", "delca", "delce", "delcev"])} ${m$(x)}.\n$n(e^-) = ${ulomek(e, k)} \\cdot ${qty(tx(n), "mol")} = ${qty(tx(Math.round(v * 100) / 100), "mol")}$`,
+        solution: `Število prenesenih elektronov po enačbi je $${e}$, koeficient pred ${m$(x)} pa $${k}$.\n$n(e^-) = ${ulomek(e, k)} \\cdot ${qty(tx(n), "mol")} = ${qty(tx(Math.round(v * 100) / 100), "mol")}$`,
       });
     },
     (r) => {

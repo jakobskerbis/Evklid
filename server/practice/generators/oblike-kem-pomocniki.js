@@ -1,6 +1,7 @@
 // Skupni pomočniki in podatki za dodatne oblike nalog iz kemije (oblike-kem-os8.js, oblike-kem-snovi.js, oblike-kem-os9.js).
 import { choice } from "./vrzeli-util.js";
 import { formulaTex, atomCount } from "./kem.js";
+import { sz } from "./tek-util.js";
 import { stevilo, izberi, needsRounding, qty, tx } from "./oblike-pomocniki.js";
 
 /** Formula v TeX brez $: f("H2SO4") → \mathrm{H_{2}SO_{4}}. */
@@ -31,6 +32,14 @@ export const rez = (x, d, unit) => {
 };
 /** Razmerje kot ulomek; imenovalca 1 ne pišemo. */
 export const ulomek = (a, b) => (b === 1 ? `${a}` : `\\dfrac{${a}}{${b}}`);
+
+/** Število delcev v tožilniku (»ima …«): protone(3) → "$3$ protone". */
+const delci = (oblike) => (n) => `$${n}$ ${kol(n, oblike)}`;
+export const protone = delci(["proton", "protona", "protone", "protonov"]);
+export const nevtrone = delci(["nevtron", "nevtrona", "nevtrone", "nevtronov"]);
+export const elektrone = delci(["elektron", "elektrona", "elektrone", "elektronov"]);
+/** Predlog s/z pred (tudi decimalnim) številom: s 40 g, z 80 g, s 72,8 g, z 0,5 g. */
+export const predlogSZ = (x) => (x < 1 ? "z" : sz(Math.trunc(x)));
 
 /** Vprašanje z izbiro brez računa: ok je pravilna možnost, wrong = [[možnost, zakaj ni prava], …] (vzamemo 3). */
 export const vpr = (r, text, ok, wrong, hint, solution) => ({ text, answer: choice(r, ok, wrong), hint, data: false, formula: false, solution });

@@ -2,7 +2,7 @@
 // Prvi del 8. razreda je v oblike-kem-os8.js.
 import { tx } from "./mat.js";
 import { qty, dat } from "./oblike-pomocniki.js";
-import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, el, IONI, naboj } from "./oblike-kem-pomocniki.js";
+import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, el, IONI, naboj, protone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
 
 const vMolekulah = (n) => (n === 1 ? "v $1$ molekuli" : `v $${n}$ molekulah`);
 
@@ -400,7 +400,7 @@ const NEVTRALIZACIJA = {
       const mA = r.int(2, 60);
       const v = (mA * mB0) / mA0;
       return st({
-        text: `Pri nevtralizaciji po enačbi $\\mathrm{${en}}$ zreagira $${tx(mA0)}\\ \\mathrm{g}$ ${aRod} z $${mB0}\\ \\mathrm{g}$ ${bRod}. Koliko gramov ${bRod} potrebujemo za $${mA}\\ \\mathrm{g}$ te kisline? Zaokroži na eno decimalko.`,
+        text: `Pri nevtralizaciji po enačbi $\\mathrm{${en}}$ zreagira $${tx(mA0)}\\ \\mathrm{g}$ ${aRod} ${predlogSZ(mB0)} $${mB0}\\ \\mathrm{g}$ ${bRod}. Koliko gramov ${bRod} potrebujemo za $${mA}\\ \\mathrm{g}$ te kisline? Zaokroži na eno decimalko.`,
         value: v,
         unit: "g",
         decimals: 1,
@@ -422,7 +422,7 @@ const NEVTRALIZACIJA = {
       const k = r.int(2, 20) / 10;
       const [a, b, w] = [mA0 * k, mB0 * k, voda * k].map((x) => Math.round(x * 100) / 100);
       return st({
-        text: `Pri reakciji $\\mathrm{${en}}$ popolnoma zreagira $${tx(a)}\\ \\mathrm{g}$ ${aRod} z $${tx(b)}\\ \\mathrm{g}$ ${bRod}. Nastane $${tx(w)}\\ \\mathrm{g}$ vode. Koliko gramov soli nastane?`,
+        text: `Pri reakciji $\\mathrm{${en}}$ popolnoma zreagira $${tx(a)}\\ \\mathrm{g}$ ${aRod} ${predlogSZ(b)} $${tx(b)}\\ \\mathrm{g}$ ${bRod}. Nastane $${tx(w)}\\ \\mathrm{g}$ vode. Koliko gramov soli nastane?`,
         value: Math.round((a + b - w) * 100) / 100,
         unit: "g",
         mistakes: [
@@ -476,9 +476,9 @@ const IONSKA = {
       const zakaj = { kation: "Kation ima več protonov kot elektronov.", anion: "Anion ima več elektronov kot protonov.", "nevtralen atom": "Nevtralen atom ima enako število protonov in elektronov." };
       return vpr(
         r,
-        `Delec ima $${e.Z}$ protonov in $${e.Z - q}$ elektronov. Kaj je ta delec?`,
+        `Delec z enim samim jedrom ima ${protone(e.Z)} in ${elektrone(e.Z - q)}. Kaj je ta delec?`,
         vrsta,
-        [...Object.keys(zakaj).filter((k) => k !== vrsta).map((k) => [k, zakaj[k]]), ["molekula", "Podatek o protonih velja za eno samo jedro, molekula pa ima več jeder."]],
+        [...Object.keys(zakaj).filter((k) => k !== vrsta).map((k) => [k, zakaj[k]]), ["molekula", "Molekula ima vsaj dve jedri, ta delec pa eno samo."]],
         "Primerjaj število protonov in elektronov.",
         `$${e.Z} - ${e.Z - q} = ${naboj(q)}$. ${zakaj[vrsta]} Delec je ${vrsta}.`,
       );
@@ -596,7 +596,7 @@ const KOVALENTNA = {
   1: [
     (r) => trditve(r, "o kovalentni vezi", KV_T, KV_F, "Pri kovalentni vezi si atoma nekovin delita elektronske pare."),
     (r) => {
-      const [K, N] = [["natrij", "magnezij", "kalij", "kalcij", "litij"], ["kisik", "klor", "žveplo", "fluor", "dušik"]];
+      const [K, N] = [["natrij", "magnezij", "kalij", "kalcij", "litij"], ["kisik", "klor", "žveplo", "fluor", "brom"]];
       const kov = r.next() < 0.5;
       const [a, b] = r.shuffle(N).slice(0, 2);
       const ok = kov ? `${a} in ${b}` : `${r.pick(K)} in ${a}`;
