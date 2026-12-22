@@ -137,6 +137,9 @@ function gensForYear(topicId, year) {
   return fit.length ? fit : all;
 }
 
+// Id-ji generatorjev, med katerimi žreba generateTask (tema, leto).
+export const generatorIds = (topicId, year = null) => gensForYear(topicId, year).map(([g]) => g.id);
+
 export function hasGenerator(topicId) {
   return gensFor(topicId).length > 0;
 }
