@@ -524,13 +524,14 @@ export function zgradi(THREE, ctx = {}) {
   group.add(ribosomi);
 
   // ---------- plazmodezme: razvejani kanalčki skozi steno med celico spremljevalko in sitasto cevjo ----------
-  const plazG = [];
+  const plazG = [], plazT = [];
   for (const [xs, xc, konci, smer] of [[xS1, xC1, plS1, 1], [xS2, xC1, plS1, -1], [xS2, xC2, plS2, 1]]) {
     const xa = xs + smer * (rS - W_S - TM_S), xb = xc - smer * (rC - W_S - TM_C), xm = xa + (xb - xa) * 0.45;
     for (let i = 0; i < (hi ? 8 : 4); i++) {
       const y = -0.7 + (i + 0.3 + rnd() * 0.4) * (1.4 / (hi ? 8 : 4));
       if (konci.some((k) => Math.abs(y - k) < 0.05)) continue;
       const z = -0.0012;
+      plazT.push([xm, y, 0.0002]);
       plazG.push(cev([v3(xa, y, z), v3(xm, y, z)], 0.0011, 3, 5));
       for (const s of [-1, 1]) plazG.push(cev([v3(xm, y, z), v3(xm + (xb - xm) * 0.4, y + s * 0.002, z), v3(xb, y + s * 0.0045, z)], 0.0009, 5, 5));
     }
@@ -691,7 +692,7 @@ export function zgradi(THREE, ctx = {}) {
   del("jedro", "Jedro celice spremljevalke", "Sitaste cevi nimajo jedra; njihovo delo upravlja jedro sosednje celice spremljevalke. V prerezu se vidijo kromatin, jedrce in dvojna ovojnica.", B.jedro, [jedri, jedriR, pore], [xC1, 0.16, 0.001]);
   const mT = (pol[3] || pol[0] || cele[0]).p;
   del("mitohondrij", "Mitohondriji", "V celicah spremljevalkah jih je veliko, ker nalaganje sladkorjev v sitaste cevi porablja energijo (ATP); v prerezu se vidijo kriste.", B.mitohondrij, [mitohondriji, mitPol, mitRez], mT.toArray());
-  del("plazmodezme", "Plazmodezme", "Razvejani kanalčki skozi steno med celico spremljevalko in sitasto cevjo; po njih potujejo sladkorji, beljakovine in signali.", "#ff7ad9", [plazmodezme], [(xS1 + rS + xC1 - rC) / 2, 0.02, 0]);
+  del("plazmodezme", "Plazmodezme", "Razvejani kanalčki skozi steno med celico spremljevalko in sitasto cevjo; po njih potujejo sladkorji, beljakovine in signali.", "#ff7ad9", [plazmodezme], plazT[hi ? 4 : 2]);
   del("p-beljakovina", "Beljakovina P", "Vlakna beljakovine v sitasti cevi; ob poškodbi hitro zamašijo sitaste ploščice, da sok ne izteka.", "#62e6d8", [pBelj], pK[0].getPoint(0.5).toArray());
   del("plastidi", "Plastidi", "Redki plastidi s škrobom ob steni sitaste cevi; večina organelov in jedro med razvojem propadejo.", B.skrob, [plastidi], plastSez[2].p.toArray());
   del("kambij", "Kambij", "Plast ozkih celic, ki se delijo, med ksilemom in floemom; navznoter tvori nov ksilem, navzven nov floem, zato se steblo debeli.", "#b8d86a",
@@ -761,7 +762,7 @@ export function zgradi(THREE, ctx = {}) {
       postaviTok(vodaM, vodaPoti, t); postaviTok(sladM, sladPoti, t);
     },
     dispose() {
-      group.traverse((x) => x.geometry && x.geometry.dispose());
+      group.traverse((x) => { x.geometry?.dispose(); if (x.isInstancedMesh) x.dispose(); });
       odpad.forEach((m) => m.dispose());
     },
   };

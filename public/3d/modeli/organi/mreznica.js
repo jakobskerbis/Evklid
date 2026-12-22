@@ -400,14 +400,17 @@ export function zgradi(THREE, ctx = {}) {
       for (const [y, r] of [[yz(B), 3.8], [yk(B), 1.7]]) zilKri.push(new THREE.CircleGeometry(r, hi ? 16 : 9).translate(xz, y, B - 0.1));
     }
     const zile = zilG.length ? [dodaj(new THREE.Mesh(zdruzi(zilG), zilaMat)), dodaj(new THREE.Mesh(zdruzi(zilKri), kriMat))] : null;
-    const obZili = (p, y, m) => !fovea && p.nx > 0.5 && (Math.abs(y - yz(p.z)) < 5 + m || (p.z > -12 && p.z < 21 && Math.abs(y - yk(p.z)) < 2.6 + m));
+    const obZili = (p, y, m) => !fovea && (p.nx > 0.5 || p.x > 66 - m) && (Math.abs(y - yz(p.z)) < 5 + m || (p.z > -12 && p.z < 21 && Math.abs(y - yk(p.z)) < 2.6 + m));
 
     // jedra in telesa celic na rezih; jedra čepkov so večja, svetlejša in tik pod zunanjo mejno membrano
     const sSpredaj = (x) => OBOD.find((p) => p.nz > 0.999 && p.x <= a).s + (a - x);
     // mesta obarvanih celic na sprednjem rezu: [x, y, polosi]; pecelj = navpična vlakna (Müllerjeve, bipolarna)
-    const TELESA = [[xc + 8, yINLm(xc + 8), 4.4, 5.8], [xc - 16, Y("inl", xc - 16, B) + 4.5, 5, 4.6], [xc + 22, Y("opl", xc + 22, B) - 4.5, 7.5, 3.8], [xc + 19, -24, 2.9, 3.4], [fovea ? -3 : xc + 0.4, -6, 3.6, 4.6], ...mulX.map((x) => [x, yINLm(x), 3.4, 6])];
-    const PECLJI = [...mulX, xc + 8, xc + 19];
-    const obCelici = (p, y, m) => p.nz > 0.7 && (PECLJI.some((x) => Math.abs(p.x - x) < 1.2 + m) || TELESA.some(([x, y0, ax, ay]) => ((p.x - x) / (ax + m)) ** 2 + ((y - y0) / (ay + m)) ** 2 < 1));
+    const TELESA = [[xc + 8, yINLm(xc + 8), 4.4, 5.8], [xc - 16, Y("inl", xc - 16, B) + 4.5, 5, 4.6], [xc + 22, Y("opl", xc + 22, B) - 4.5, 7.5, 3.8], ...(fovea ? [] : [[xc + 19, -24, 2.9, 3.4]]), [fovea ? -3 : xc + 0.4, -6, 3.6, 4.6], ...mulX.map((x) => [x, yINLm(x), 3.4, 6])];
+    const PECLJI = [...mulX, xc + 8, ...(fovea ? [] : [xc + 19])];
+    // vlakno čepka do pedikla v zunanjem pleksiformnem sloju (v jamici poševno: Henlejeva vlakna)
+    const zf = B + 0.2, xp = fovea ? xc + 4 : xc + 6, cepVl = fovea ? [[0, -1, z0], [-6, -14, zf], [-24, -32, zf], [xp, Y("onl", xp, B) - 2, zf]] : [[xc, -1, z0 + 0.5], [xc + 0.5, -12, zf], [xc + 3, -30, zf], [xp, Y("onl", xp, B) - 2, zf]];
+    const cepT = new THREE.CatmullRomCurve3(cepVl.map((p) => new THREE.Vector3(...p))).getPoints(40), obVlaknu = (x, y, m) => cepT.some((t) => Math.hypot(x - t.x, y - t.y) < 1.5 + m);
+    const obCelici = (p, y, m) => p.nz > 0.7 && (obVlaknu(p.x, y, m) || PECLJI.some((x) => Math.abs(p.x - x) < 1.2 + m) || TELESA.some(([x, y0, ax, ay]) => ((p.x - x) / (ax + m)) ** 2 + ((y - y0) / (ay + m)) ** 2 < 1));
     const cepS = (fovea ? [] : cepki.filter(([x, z]) => z > B - 8 && Math.abs(x) < a && Math.abs(x - xc) > 8)).map(([x]) => [sSpredaj(x), Y("olm", x, B) - 4.6, 1.3, 1.45]);
     const onlJ = instanc(jedroG, jedroMat.onl, jedraNaSteni("olm", "onl", hi ? 2.6 : 3.6, hi ? 3.0 : 4.1, { stalna: cepS, sito: (p, y) => obCelici(p, y, 2.2) }));
     const inlJ = instanc(jedroVG, jedroMat.inl, jedraNaSteni("opl", "inl", hi ? 3.3 : 4.0, hi ? 3.7 : 4.4, { sito: (p, y) => obZili(p, y, 2) || obCelici(p, y, 2.8) }));
@@ -445,19 +448,16 @@ export function zgradi(THREE, ctx = {}) {
     const mulM = dodaj(new THREE.Mesh(zdruzi(mulG), mulMat));
 
     // ---------- veriga na sprednjem rezu: čepek → bipolarna → ganglijska celica (+ paličica, horizontalna, amakrina) ----------
-    const zf = B + 0.2;
     const yOPL = (x) => sredina("onl", "opl", x), yINL = (x) => sredina("opl", "inl", x), yIPL = (x) => sredina("inl", "ipl", x), yGCL = (x) => sredina("ipl", "gcl", x), yNFL = (x) => sredina("gcl", "nfl", x);
-    const xp = fovea ? xc + 4 : xc + 6; // pedikel čepka
-    // čepek: jedro tik pod zunanjo mejno membrano, vlakno do pedikla v zunanjem pleksiformnem sloju
-    const cepVl = fovea ? [[0, -1, z0], [-6, -14, zf], [-24, -32, zf], [xp, Y("onl", xp, B) - 2, zf]] : [[xc, -1, z0 + 0.5], [xc + 0.5, -12, zf], [xc + 3, -30, zf], [xp, Y("onl", xp, B) - 2, zf]];
+    // čepek: jedro tik pod zunanjo mejno membrano, pedikel v zunanjem pleksiformnem sloju
     const gCep = [cev(cepVl, 1.5, 24), kroglica(fovea ? -3 : xc + 0.4, -6, zf - 0.6, 3.6, 4.6, 3.2), kroglica(xp, Y("onl", xp, B) - 4.5, zf - 0.4, 5.2, 2.8, 3.0)];
-    // paličica: jedro globlje v zunanjem jedrnem sloju, majhna kroglica (sferula)
+    // paličica (v jamici rumene pege je ni): jedro globlje v zunanjem jedrnem sloju, majhna kroglica (sferula)
     const xr = xc + 19;
     const gPal = [cev([[xr, -1, zf - 0.8], [xr + 0.6, -14, zf], [xr, -36, zf], [xr + 1, Y("onl", xr, B) - 2.5, zf]], 1.1, 18), kroglica(xr, -24, zf - 0.6, 2.9, 3.4, 2.8), kroglica(xr + 1, Y("onl", xr, B) - 3, zf - 0.3, 2.2)];
     // horizontalna celica: ploščato telo na vrhu notranjega jedrnega sloja, odrastki vodoravno v zunanjem pleksiformnem
     const xh = xc + 22, yh = Y("opl", xh, B) - 4.5;
     const gHor = [kroglica(xh, yh, zf - 0.8, 7.5, 3.8, 3.4)];
-    for (const [x1, y1] of [[xh - 24, yOPL(xh - 24) + 2], [xh + 22, yOPL(xh + 22) + 3], [xp + 1, Y("onl", xp, B) - 6.5], [xr + 1, Y("onl", xr, B) - 4.5]]) gHor.push(cev([[xh + Math.sign(x1 - xh) * 3, yh + 1.5, zf], [(xh + x1) / 2, yOPL(xh) - 1, zf], [x1, y1, zf]], (t) => 1.8 - 0.8 * t, 14));
+    for (const [x1, y1] of [[xh - 24, yOPL(xh - 24) + 2], [xh + 22, yOPL(xh + 22) + 3], [xp + 1, Y("onl", xp, B) - 6.5], ...(fovea ? [] : [[xr + 1, Y("onl", xr, B) - 4.5]])]) gHor.push(cev([[xh + Math.sign(x1 - xh) * 3, yh + 1.5, zf], [(xh + x1) / 2, yOPL(xh) - 1, zf], [x1, y1, zf]], (t) => 1.8 - 0.8 * t, 14));
     // bipolarna celica
     const xb = xc + 8, yb = yINL(xb);
     const gBip = [kroglica(xb, yb, zf - 0.6, 4.4, 5.8, 3.4), cev([[xb, yb - 4, zf], [xb + 0.6, yIPL(xb), zf], [xb + 1.5, yIPL(xb) - 9, zf]], (t) => 1.6 - 0.4 * t, 16), kroglica(xb + 1.5, yIPL(xb) - 10, zf - 0.4, 2.8)];
@@ -474,8 +474,8 @@ export function zgradi(THREE, ctx = {}) {
     gGan.push(cev([[xg, yg - 5, zf], [xg - 2, ys + 2, zf], [xg - 12, ys, zf], [-A + 18, yNFL(-A + 18), zf], [-A + 1.2, yNFL(-A + 1), zf]], 1.7, 40));
     const vm = (g, m, z) => [dodaj(new THREE.Mesh(zdruzi(g), m)), m, z];
     veriga = [
-      vm(gCep, VERIGA.cep, 0), vm(gPal, VERIGA.pal, 0.05), vm(gHor, VERIGA.hor, 0.35),
-      vm(gBip, VERIGA.bip, 0.38), vm(gAma, VERIGA.ama, 0.62), vm(gGan, VERIGA.gan, 0.75),
+      vm(gCep, VERIGA.cep, 0), vm(gHor, VERIGA.hor, 0.35), vm(gBip, VERIGA.bip, 0.38), vm(gAma, VERIGA.ama, 0.62), vm(gGan, VERIGA.gan, 0.75),
+      ...(fovea ? [] : [vm(gPal, VERIGA.pal, 0.05)]),
     ];
 
     // ---------- svetloba: žarek iz steklovine skozi vse plasti do čepka ----------
@@ -508,15 +508,15 @@ export function zgradi(THREE, ctx = {}) {
     del("zunanja-mejna-membrana", "Zunanja mejna membrana", "Stratum limitans externum", "Ni prava membrana, temveč vrsta stikov med čutnicami in Müllerjevimi celicami; loči členke od jeder.", "#f2dbe6", [olm], [xd + 8, 0.5, 4], { skrijTocko: true });
     del("zunanji-jedrni-sloj", "Zunanji jedrni sloj", "Stratum nucleare externum", "Jedra paličic in čepkov, naložena v več vrstah; jedra čepkov so večja in ležijo tik pod zunanjo mejno membrano.", "#6650b4", [onlJ, onl], [xd, -24, B]);
     del("zunanji-pleksiformni-sloj", "Zunanji pleksiformni sloj", "Stratum plexiforme externum", "Tu se čutnice s sinapsami povežejo z bipolarnimi in horizontalnimi celicami.", "#eab4c0", [opl, sinM], [xd, yMid("onl", "opl", xd), B], { skrijTocko: true });
-    del("horizontalne-celice", "Horizontalne celice", "Neurocyti horizontales", "Povezujejo sosednje čutnice vodoravno in poudarijo meje med svetlim in temnim (kontrast).", "#f08a5d", [veriga[2][0]], [xh, yh, zf]);
-    del("bipolarne-celice", "Bipolarne celice", "Neurocyti bipolares", "Prenašajo signal od čutnic do ganglijskih celic.", "#5aa6ea", [veriga[3][0]], [xb, yb, zf]);
-    del("amakrine-celice", "Amakrine celice", "Neurocyti amacrini", "Celice brez aksona, ki v notranjem pleksiformnem sloju povezujejo bipolarne in ganglijske celice; pomagajo zaznati gibanje.", "#46c2a2", [veriga[4][0]], [xa, ya, zf]);
+    del("horizontalne-celice", "Horizontalne celice", "Neurocyti horizontales", "Povezujejo sosednje čutnice vodoravno in poudarijo meje med svetlim in temnim (kontrast).", "#f08a5d", [veriga[1][0]], [xh, yh, zf]);
+    del("bipolarne-celice", "Bipolarne celice", "Neurocyti bipolares", "Prenašajo signal od čutnic do ganglijskih celic.", "#5aa6ea", [veriga[2][0]], [xb, yb, zf]);
+    del("amakrine-celice", "Amakrine celice", "Neurocyti amacrini", "Celice brez aksona, ki v notranjem pleksiformnem sloju povezujejo bipolarne in ganglijske celice; pomagajo zaznati gibanje.", "#46c2a2", [veriga[3][0]], [xa, ya, zf]);
     del("mullerjeve-celice", "Müllerjeve celice", "Gliocyti radiales", "Oporne celice, ki segajo čez skoraj vso debelino mrežnice: držijo jo skupaj, hranijo nevrone in odstranjujejo odvečne snovi. Noge ob steklovini tvorijo notranjo mejno membrano.", "#b23a78", [mulM], [mulX[1], yINLm(mulX[1]), B + 2]);
     if (zile) del("mreznicne-zile", "Mrežnične žile", "Arteriolae et venulae retinae", "Drobne veje osrednje mrežnične arterije hranijo notranje plasti mrežnice; čutnice hrani žilnica. V jamici rumene pege žil ni, zato ne ovirajo svetlobe.", "#d8434e", zile, [A + 3, yz(6), 6]);
     del("notranji-jedrni-sloj", "Notranji jedrni sloj", "Stratum nucleare internum", "Jedra bipolarnih, horizontalnih, amakrinih in Müllerjevih (opornih) celic.", "#7d63c4", [inl, inlJ], [xd, yMid("opl", "inl", xd), B], { skrijTocko: true });
     del("notranji-pleksiformni-sloj", "Notranji pleksiformni sloj", "Stratum plexiforme internum", "Tu se bipolarne in amakrine celice s sinapsami povežejo z dendriti ganglijskih celic; sinapse ležijo v petih podslojih.", "#e6aeba", [ipl], [xd, yMid("inl", "ipl", xd), B], { skrijTocko: true });
-    del("ganglijske-celice", "Ganglijske celice", "Neurocyti ganglionares", "Največji nevroni mrežnice; njihovi aksoni gredo po vidnem živcu v možgane.", "#f2d35c", [veriga[5][0], ganJ, gcl], [xg, yg, zf]);
-    del("veriga-cutnic", "Pot signala v čutnici", "Fibra photoreceptoria", "Vlakno čutnice vodi signal od jedra do sinapse v zunanjem pleksiformnem sloju.", "#f0b45e", [veriga[0][0], veriga[1][0]], [xc + 0.5, -16, zf], { skrijTocko: true });
+    del("ganglijske-celice", "Ganglijske celice", "Neurocyti ganglionares", "Največji nevroni mrežnice; njihovi aksoni gredo po vidnem živcu v možgane.", "#f2d35c", [veriga[4][0], ganJ, gcl], [xg, yg, zf]);
+    del("veriga-cutnic", "Pot signala v čutnici", "Fibra photoreceptoria", "Vlakno čutnice vodi signal od jedra do sinapse v zunanjem pleksiformnem sloju.", "#f0b45e", [veriga[0], ...veriga.slice(5)].map((v) => v[0]), [cepT[24].x, cepT[24].y, zf + 1.5], { skrijTocko: true });
     del("sloj-zivcnih-vlaken", "Sloj živčnih vlaken", "Stratum neurofibrarum", "Aksoni ganglijskih celic tečejo vzporedno s površino do slepe pege, kjer skupaj zapustijo oko kot vidni živec.", "#f0cfb4", [nfl], [xd, yMid("gcl", "nfl", xd), B]);
     del("notranja-mejna-membrana", "Notranja mejna membrana", "Stratum limitans internum", "Gladka meja med mrežnico in steklovino; iz te strani pride svetloba.", "#bfe6ee", [ilm], [xd, Y("ilm", xd, B) - 1, B], { skrijTocko: true });
   }
@@ -582,6 +582,7 @@ export function zgradi(THREE, ctx = {}) {
   ];
   if (ctx.zacetek?.mesto === "pega") { nadzor[0].vrednost = "pega"; nadzor[0].ob("pega"); }
 
+  group.userData.preizkus = { Y, S, YC, B };
   return {
     group,
     get deli() { return deli; },

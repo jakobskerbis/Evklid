@@ -128,7 +128,7 @@ export function zgradi(THREE, ctx = {}) {
   // barve, ki jih skupna paleta nima (pas A = miozin magenta, pas I = aktin mentol; enako kot pri skeletnem vlaknu)
   const DISK = "#f1ecff", STIK = "#41e0e8", DEZ = "#6a2fd0", SOS = "#c25866", TC = "#f4f6ff", KAP = "#f2a3ab", ERI = "#c8202c", VEZ = "#e9d9c0";
   const BP = { z: hex(0x2a1a6e), m: hex(0x6e1a48), h: hex(0xe872a8), a: hex(0xc2306e), i: hex(0xf4b9c4) };
-  const mfTex = tekstura(4, 128, (u, v) => BP[pas(v)]);
+  const mfTex = tekstura(4, 128, (_u, v) => BP[pas(v)]);
   const progeTex = tekstura(32, 64, (u, v) => { // zunanjost celice: progavost rahlo proseva skozi sarkolemo
     const k = { z: 0.7, a: 0.86, m: 0.9, h: 0.9, i: 1.04 }[pas(v)], n = 0.95 + 0.05 * sum(u * 20, v * 2, 4), b = Math.min(255, 238 * k * n);
     return [b, b, b];
@@ -237,10 +237,10 @@ export function zgradi(THREE, ctx = {}) {
   const jedra = [[-0.43, 0.098], [-0.17, 0.09], [-0.86, 0.085]], RJ = 0.047; // x, polovica dolžine; tretje je v levi sosedi
   const vJ = (x, y, z, m = 0) => jedra.some(([cx, h]) => ((x - cx) / (h + m)) ** 2 + (y / (RJ + m)) ** 2 + (z / (RJ + m)) ** 2 < 1);
   const ELIPSA = (h, r, n) => { const T = []; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2, k = 1 + 0.03 * sum(Math.cos(a) * 2 + h * 40, Math.sin(a) * 2, 1); T.push([Math.cos(a) * h * k, Math.sin(a) * r * k]); } return T; };
-  const jGeo = [], jIn = [], jRob = [], jPok = [], jcGeo = [], krG = [];
+  const jGeo = [], jIn = [], jRob = [], jcGeo = [], krG = [];
   for (const [cx, h] of jedra) {
     const lup = (k, a0, notri) => { const g = new THREE.SphereGeometry(1, q(40), q(22), a0, Math.PI).scale(h * k, RJ * k, RJ * k); if (notri) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const a = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = a; } const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); } return g.translate(cx, 0, 0); };
-    jGeo.push(lup(1, Math.PI, false)); jPok.push(lup(1, 0, false)); jIn.push(lup(0.93, Math.PI, true));
+    jGeo.push(lup(1, Math.PI, false)); jIn.push(lup(0.93, Math.PI, true));
     const Z = ELIPSA(h, RJ, q(80)), pos = [], nor = [], col = [], idx = [];
     for (const [k0, k1, b] of [[1.02, 0.985, 0x6b2fd0], [0.985, 0.955, 0xe2d4ff], [0.955, 0.915, 0x6b2fd0]]) {
       const off = pos.length / 3; cc.set(b);
@@ -256,11 +256,10 @@ export function zgradi(THREE, ctx = {}) {
     }
   }
   const jMat = mat(Bc.jedro, { roughness: 0.3 });
-  const jedroM = new THREE.Mesh(zdruzi(jGeo), jMat), jedroPok = new THREE.Mesh(zdruzi(jPok), jMat), jedroRob = new THREE.Mesh(zdruziB(jRob), rezMat);
+  const jedroM = new THREE.Mesh(zdruzi(jGeo), jMat), jedroRob = new THREE.Mesh(zdruziB(jRob), rezMat);
   const nukM = new THREE.Mesh(zdruzi(jIn), mat(0xa565f0, { roughness: 0.6, clearcoat: 0.3 }));
   const nitM = new THREE.Mesh(zdruzi([...jcGeo, ...krG]), mat(0x5a1fb4, { roughness: 0.45, clearcoat: 0.5 }));
-  jedroPok.visible = false;
-  telo.add(jedroM, jedroPok, jedroRob, nukM, nitM);
+  telo.add(jedroM, jedroRob, nukM, nitM);
 
   // ---------- sarkoplazma: ploskev reza ----------
   const spG = CEL.map((c, i) => {
@@ -289,6 +288,8 @@ export function zgradi(THREE, ctx = {}) {
   for (let k = 0; k < 2; k++) for (let i = 0; i < NL; i++) LEGE.push([k, -1 + (2 * i + 1) / NL]);
   const _p = v3(0, 0, 0), _a = v3(0, 0, 0), _b = v3(0, 0, 0);
   const odDiska = (k, s, t) => { sled(k, s, t, _p); return Math.min(...DISKI.map((d) => (d === dkA || d.k === k ? Math.abs(stran(d, _p.x, _p.y)) : 9))); };
+  // ali točke [k, s, t] ležijo na isti strani vsakega diska in vsaj m od njegove črte (tudi ob vzdolžnih delih stopnic)
+  const istaStran = (k, T, m) => DISKI.every((d) => d !== dkA && d.k !== k ? true : T.every(([x, y]) => stran(d, x, y) * stran(d, T[0][0], T[0][1]) > 0 && Math.min(...[[m, 0], [-m, 0], [0, m], [0, -m]].map(([a, b]) => stran(d, x + a, y + b) * Math.sign(stran(d, x, y)))) > 0));
   // odseki t brez diskov
   function odseki(k, s, rob) {
     const t0 = X0 + 0.022, t1 = PR[k].t1 - 0.032, d = SAR / 8, out = []; let z = null;
@@ -321,14 +322,18 @@ export function zgradi(THREE, ctx = {}) {
   telo.add(mfM, srM);
 
   // ---------- T-cevke: ob vsaki Z-liniji od sarkoleme navznoter ----------
-  const tcG = [], tUst = [];
+  const tcG = [], tcPoti = [];
   for (const [k, smer] of [[0, -1], [1, 1], [0, 1], [1, -1]]) for (let i = Math.ceil((X0 + 0.04) / SAR); i * SAR < PR[k].t1 - 0.05; i++) {
     const t = i * SAR, notranja = (k ? -1 : 1) === smer;
     if (notranja && t < 0.3) continue; // v deblu ima vsak pramen le en zunanji rob
     if (odDiska(k, smer * 0.9, t) < 0.03 || odDiska(k, smer * 0.3, t) < 0.03) continue;
-    const gl = notranja ? 0.5 : 1.1 + 0.5 * hash(i, k, 4), pts = [];
-    sled(k, smer, t, _p, _n); naPloskev(fMreza, _p.addScaledVector(_n, smer * 0.01), -0.001, true, 4); pts.push(_p.clone().setZ(0.006)); tUst.push(_p.clone());
+    let gl = notranja ? 0.5 : 1.1 + 0.5 * hash(i, k, 4);
+    const pts = [], doDiska = (g) => { const T = []; for (let j = 0; j <= 10; j++) { sled(k, smer * (1 - (g * j) / 10), t, _p); T.push([_p.x, _p.y]); } return istaStran(k, T, 0.0085); };
+    while (gl > 0.25 && !doDiska(gl)) gl -= 0.1; // ob vzdolžnem delu stopnice se cevka konča pred diskom
+    if (gl <= 0.25) continue;
+    sled(k, smer, t, _p, _n); naPloskev(fMreza, _p.addScaledVector(_n, smer * 0.01), -0.001, true, 4); pts.push(_p.clone().setZ(0.006));
     for (let j = 0; j <= 3; j++) pts.push(sled(k, smer * (0.97 - (gl * j) / 3), t, v3(0, 0, 0)).setZ(0.0112));
+    tcPoti.push({ k, t, pts });
     tcG.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), hi ? 9 : 4, 0.0017, hi ? 5 : 3, false));
   }
   const tCev = new THREE.Mesh(zdruzi(tcG), mat(TC, { roughness: 0.3, clearcoat: 0.7 }));
@@ -336,6 +341,7 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- mitohondriji: v vrstah med miofibrilami in ob polih jeder ----------
   const mitKos = [];
+  const obrisMit = (m) => { const c = Math.cos(m.a), s = Math.sin(m.a), T = [[m.p.x, m.p.y]]; for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, u = (Math.cos(a) * 0.0082 + Math.sign(Math.round(Math.cos(a) * 9)) * 0.00675) * m.l, v = Math.sin(a) * 0.0082 * m.w; T.push([m.p.x + u * c - v * s, m.p.y + u * s + v * c]); } return T; };
   for (let k = 0; k < 2; k++) for (let i = 0; i <= NL; i++) {
     const s = -1 + (2 * i) / NL, rob = i === 0 || i === NL;
     for (let j = Math.ceil((X0 + 0.04) / SAR); (j + 1) * SAR < PR[k].t1 - 0.04; j++) {
@@ -346,7 +352,9 @@ export function zgradi(THREE, ctx = {}) {
       sled(k, ss, t - 0.006, _a); sled(k, ss, t + 0.006, _b); sled(k, ss, t, _p);
       if (vJ(_p.x, _p.y, 0, 0.012) || fMreza(_p.x, _p.y, 0) > -0.015) continue;
       const sir = Math.min(1.25, (razmak(t) * stisk(t)) / 0.0365);
-      mitKos.push({ p: v3(_p.x, _p.y, 0.001), a: Math.atan2(_b.y - _a.y, _b.x - _a.x) + (hash(j, i, k) - 0.5) * 0.16, l: 0.92 + 0.3 * hash(j, i, k + 5), w: sir * (0.88 + 0.22 * hash(j, k, i)) });
+      const m = { p: v3(_p.x, _p.y, 0.001), a: Math.atan2(_b.y - _a.y, _b.x - _a.x) + (hash(j, i, k) - 0.5) * 0.16, l: 0.92 + 0.3 * hash(j, i, k + 5), w: sir * (0.88 + 0.22 * hash(j, k, i)) };
+      for (let n = 0; n < 4 && !istaStran(k, obrisMit(m), 0.006); n++) m.l *= 0.82; // ob disku krajši
+      if (istaStran(k, obrisMit(m), 0.006)) mitKos.push(m);
     }
   }
   for (const [cx, h] of jedra) for (const sg of [-1, 1]) for (let n = 0; n < 9; n++) { // sarkoplazma ob polih jedra
@@ -407,14 +415,25 @@ export function zgradi(THREE, ctx = {}) {
   const dezM = primerki(new THREE.CylinderGeometry(0.0046, 0.0046, 0.017, q(12)).rotateZ(Math.PI / 2), mat(DEZ, { roughness: 0.35, clearcoat: 0.8 }), dezm);
   telo.add(diski, obroci, obrociPok, stikM, dezM);
 
+  // ---------- lega kapilar in celih sosednjih celic: kapilara leži v reži med njima in se obeh le dotika ----------
+  const RK = 0.058, REZA = 0.005; // zunanji polmer kapilare (premer 7 µm) in reža za vezivo
+  const KAPS = [
+    [[-0.95, 0.258], [-0.6, 0.26], [-0.25, 0.262], [0.02, 0.29], [0.2, 0.42], [0.36, 0.62], [0.46, 0.84]],
+    [[-0.95, -0.262], [-0.55, -0.262], [-0.15, -0.27], [0.15, -0.325], [0.45, -0.405], [0.75, -0.45], [0.92, -0.47]],
+  ].map((T) => ({ R: RK, kr: new THREE.CatmullRomCurve3(T.map(([x, y]) => naPloskev(fMreza, v3(x, y, 0), RK * 1.05 + REZA, true, 6))) }));
+  const obKapilari = (T, R, m) => { // os sosednje celice odmakne od osi kapilare
+    const K = KAPS[m].kr.getPoints(120), d0 = R * 1.05 + RK * 1.05 + REZA;
+    return T.map(([x, y]) => { const c = v3(x, y, 0); for (let i = 0; i < 6; i++) { const b = K.reduce((a, e) => (e.distanceTo(c) < a.distanceTo(c) ? e : a)); c.sub(b).setLength(d0).add(b); } return c; });
+  };
+
   // ---------- celi sosednji celici nad in pod prerezano vrsto ----------
   const CELE = [
-    { T: [[-0.93, 0.46], [-0.6, 0.475], [-0.3, 0.485], [-0.02, 0.53], [0.16, 0.66], [0.28, 0.88]], R: 0.165, d: [0.56] },
-    { T: [[-0.84, -0.475], [-0.5, -0.485], [-0.1, -0.505], [0.3, -0.565], [0.62, -0.64]], R: 0.172, d: [0.33] },
+    { T: [[-0.93, 0.46], [-0.6, 0.475], [-0.3, 0.485], [-0.02, 0.53], [0.16, 0.66], [0.28, 0.88]], R: 0.15, d: [0.56] },
+    { T: [[-0.84, -0.475], [-0.5, -0.485], [-0.1, -0.505], [0.3, -0.565], [0.62, -0.64]], R: 0.155, d: [0.33] },
   ];
   const celG = [], celKap = [];
-  for (const c of CELE) {
-    const kr = new THREE.CatmullRomCurve3(c.T.map(([x, y]) => v3(x, y, 0))), L = kr.getLength(), nS = hi ? 60 : 26, nR = hi ? 36 : 18, pos = [], nor = [], uv = [], idx = [], P = [], N = [];
+  for (const [m, c] of CELE.entries()) {
+    const kr = new THREE.CatmullRomCurve3(obKapilari(c.T, c.R, m)), L = kr.getLength(), nS = hi ? 60 : 26, nR = hi ? 36 : 18, pos = [], nor = [], uv = [], idx = [];
     c.kr = kr; c.L = L;
     const na = (u, a, out) => { kr.getPointAt(Math.min(1, Math.max(0, u)), _a); const t = kr.getTangentAt(Math.min(1, Math.max(0, u)), _b), r = c.R * (1 + 0.05 * fbm(u * 6 + c.R * 90, Math.cos(a) * 1.4, Math.sin(a) * 1.4)); return out.set(_a.x - t.y * Math.cos(a) * r, _a.y + t.x * Math.cos(a) * r, Math.sin(a) * r); };
     c.na = na;
@@ -431,7 +450,7 @@ export function zgradi(THREE, ctx = {}) {
       for (let j = 0; j <= nR; j++) { const a = (j / nR) * Math.PI * 2, p = na(u, a, v3(0, 0, 0)); po.push(p.x, p.y, p.z); no.push(t.x, t.y, 0); u2.push(0.5 + Math.cos(a) * 0.5, 0.5 + Math.sin(a) * 0.5); if (j) { ix.push(0, j, j + 1); } }
       celKap.push(geom(po, no, ix, { uv: u2 }));
     }
-    for (const u of c.d) { const T = [], t = kr.getTangentAt(u); for (let j = 0; j < 120; j++) { const a = (j / 120) * Math.PI * 2, du = stopnica(Math.cos(a) * c.R) / L; T.push(na(u + du, a, v3(0, 0, 0))); } void t; diskG.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T, true), hi ? 170 : 80, 0.0065, q(6), true)); }
+    for (const u of c.d) { const T = []; for (let j = 0; j < 120; j++) { const a = (j / 120) * Math.PI * 2, du = stopnica(Math.cos(a) * c.R) / L; T.push(na(u + du, a, v3(0, 0, 0))); } diskG.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T, true), hi ? 170 : 80, 0.0065, q(6), true)); }
   }
   const obrociCelih = new THREE.Mesh(zdruzi(diskG.slice(DISKI.length)), dMat);
   const celeM = new THREE.Mesh(zdruzi(celG), sosMat);
@@ -446,19 +465,15 @@ export function zgradi(THREE, ctx = {}) {
   telo.add(obrociCelih, celeM, sosKonci, kapPokrov);
 
   // ---------- kapilari med celicami, prerezani po dolžini, z rdečimi krvničkami drugo za drugo ----------
-  const KAPS = [
-    { T: [[-0.95, 0.258], [-0.6, 0.26], [-0.25, 0.262], [0.02, 0.29], [0.2, 0.42], [0.36, 0.62], [0.46, 0.84]], R: 0.048 },
-    { T: [[-0.95, -0.262], [-0.55, -0.262], [-0.15, -0.27], [0.15, -0.325], [0.45, -0.405], [0.75, -0.45], [0.92, -0.47]], R: 0.052 },
-  ];
   const kapZ = [], kapN = [], kapR = [], kapS = [], endJ = [], eri = [];
   KAPS.forEach((c, m) => {
-    const kr = new THREE.CatmullRomCurve3(c.T.map(([x, y]) => v3(x, y, 0))), L = kr.getLength(), n = hi ? 70 : 30, nA = hi ? 12 : 7;
-    const pol = (u) => c.R * (1 + 0.07 * sum(u * 9 + m * 7, 1, 2));
+    const kr = c.kr, L = kr.getLength(), n = hi ? 70 : 30, nA = hi ? 12 : 7;
+    const pol = (u) => c.R * (1 + 0.04 * sum(u * 9 + m * 7, 1, 2));
     const zleb = (kf, a0, a1, noter) => { const pos = [], nor = [], idx = []; for (let i = 0; i <= n; i++) { const u = i / n, p = kr.getPointAt(u), t = kr.getTangentAt(u), r = pol(u) * kf; for (let j = 0; j <= nA; j++) { const a = mesano(a0, a1, j / nA), k = Math.cos(a), h = Math.sin(a), g = noter ? -1 : 1; pos.push(p.x - t.y * k * r, p.y + t.x * k * r, h * r); nor.push(-t.y * k * g, t.x * k * g, h * g); } } for (let i = 0; i < n; i++) for (let j = 0; j < nA; j++) { const a = i * (nA + 1) + j, b = a + nA + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); } return geom(pos, nor, idx, { uv: new Array((pos.length / 3) * 2).fill(0) }); };
-    kapZ.push(zleb(1, Math.PI, Math.PI * 2, false)); kapN.push(zleb(0.86, Math.PI, Math.PI * 2, true)); kapS.push(zleb(1, 0, Math.PI, false));
-    for (const sg of [-1, 1]) { const pos = [], nor = [], idx = []; for (let i = 0; i <= n; i++) { const u = i / n, p = kr.getPointAt(u), t = kr.getTangentAt(u), r = pol(u); for (const k of [1, 0.86]) { pos.push(p.x - t.y * sg * r * k, p.y + t.x * sg * r * k, 0.0008); nor.push(0, 0, 1); } } for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } kapR.push(geom(pos, nor, idx, { uv: new Array((pos.length / 3) * 2).fill(0) })); }
-    for (const [u, sg] of m ? [[0.2, -1], [0.58, 1], [0.87, -1]] : [[0.12, 1], [0.44, -1], [0.79, 1]]) { const p = kr.getPointAt(u), t = kr.getTangentAt(u); endJ.push({ p: v3(p.x - t.y * sg * c.R * 0.86, p.y + t.x * sg * c.R * 0.86, 0), a: Math.atan2(t.y, t.x) }); }
-    for (let d = 0.05; d < L - 0.05; d += 0.082 + 0.05 * rnd()) { const p = kr.getPointAt(d / L), t = kr.getTangentAt(d / L); eri.push({ p: v3(p.x, p.y, -0.004), a: Math.atan2(t.y, t.x) + (rnd() - 0.5) * 0.5, r: Math.min(0.056, c.R * 0.8) }); }
+    kapZ.push(zleb(1, Math.PI, Math.PI * 2, false)); kapN.push(zleb(0.91, Math.PI, Math.PI * 2, true)); kapS.push(zleb(1, 0, Math.PI, false));
+    for (const sg of [-1, 1]) { const pos = [], nor = [], idx = []; for (let i = 0; i <= n; i++) { const u = i / n, p = kr.getPointAt(u), t = kr.getTangentAt(u), r = pol(u); for (const k of [1, 0.91]) { pos.push(p.x - t.y * sg * r * k, p.y + t.x * sg * r * k, 0.0008); nor.push(0, 0, 1); } } for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } kapR.push(geom(pos, nor, idx, { uv: new Array((pos.length / 3) * 2).fill(0) })); }
+    for (const [u, sg] of m ? [[0.2, -1], [0.58, 1], [0.87, -1]] : [[0.12, 1], [0.44, -1], [0.79, 1]]) { const p = kr.getPointAt(u), t = kr.getTangentAt(u); endJ.push({ p: v3(p.x - t.y * sg * c.R * 0.9, p.y + t.x * sg * c.R * 0.9, 0), a: Math.atan2(t.y, t.x) }); }
+    for (let d = 0.05; d < L - 0.05; d += 0.09 + 0.05 * rnd()) { const p = kr.getPointAt(d / L), t = kr.getTangentAt(d / L); eri.push({ p: v3(p.x, p.y, -0.004), a: Math.atan2(t.y, t.x) + (rnd() - 0.5) * 0.5, r: 0.046 }); }
   });
   const kapZid = new THREE.Mesh(zdruzi(kapZ), mat(KAP, { roughness: 0.45, clearcoat: 0.6 })), kapNot = new THREE.Mesh(zdruzi(kapN), mat(0xb8505c, { roughness: 0.5, clearcoat: 0.5 }));
   const kapRob = new THREE.Mesh(zdruzi(kapR), mat(0xffd3d6, { roughness: 0.5 })), kapPok = new THREE.Mesh(zdruzi(kapS), kapZid.material);
@@ -467,7 +482,7 @@ export function zgradi(THREE, ctx = {}) {
   const eG = new THREE.LatheGeometry([[0, -0.32], [0.3, -0.36], [0.6, -0.52], [0.84, -0.5], [0.97, -0.28], [1, 0], [0.97, 0.28], [0.84, 0.5], [0.6, 0.52], [0.3, 0.36], [0, 0.32]].map(([r, y]) => new THREE.Vector2(Math.max(1e-4, r), y * 0.62)), hi ? 28 : 12);
   { const p = eG.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + 0.32 * p.getX(i) * p.getX(i)); eG.computeVertexNormals(); }
   const eriM = new THREE.InstancedMesh(eG, mat(ERI, { roughness: 0.3, clearcoat: 0.8 }), eri.length);
-  eri.forEach((e, i) => { o.position.copy(e.p); o.rotation.set(0, 0, e.a - Math.PI / 2); o.scale.setScalar(e.r * 0.92); o.updateMatrix(); eriM.setMatrixAt(i, o.matrix); });
+  eri.forEach((e, i) => { o.position.copy(e.p); o.rotation.set(0, 0, e.a - Math.PI / 2); o.scale.setScalar(e.r); o.updateMatrix(); eriM.setMatrixAt(i, o.matrix); });
   telo.add(kapZid, kapNot, kapRob, kapPok, endM, eriM);
 
   // ---------- endomizij: tanka kolagenska vlakna med celicami in kapilarama ----------
@@ -490,7 +505,7 @@ export function zgradi(THREE, ctx = {}) {
   const ob = (k, s, t, z = 0.01) => { sled(k, s, t, _p); return [_p.x, _p.y, z]; };
   del("sarkolema", "Sarkolema", "Celična membrana srčne mišične celice (v prerezu dvosloj, debelina povečana); skozi njo vstopajo kalcijevi ioni, ki sprožijo vsak utrip.", "#b8424f", [memZadaj, memPokrov, memRob, beljS], naPloskev(fMreza, v3(-0.3, -0.2, 0), -0.004, true, 4).setZ(0.0012).toArray());
   del("sarkoplazma", "Sarkoplazma", "Citoplazma celice z glikogenom in mioglobinom; zapolnjuje prostor med miofibrilami in ob polih jeder.", "#5b4bb0", [prerez], [jedra[1][0] + jedra[1][1] + 0.014, 0, 0.001]);
-  del("jedro", "Jedro", "Eno ali dve jedri ležita v sredini celice (pri skeletni mišici so ob robu); celice srca se po rojstvu skoraj ne delijo več.", Bc.jedro, [jedroM, jedroPok, jedroRob], [jedra[0][0], RJ * 0.97, 0.0025]);
+  del("jedro", "Jedro", "Eno ali dve jedri ležita v sredini celice (pri skeletni mišici so ob robu); celice srca se po rojstvu skoraj ne delijo več.", Bc.jedro, [jedroM, jedroRob], [jedra[0][0], RJ * 0.97, 0.0025]);
   del("nukleoplazma", "Nukleoplazma", "Notranjost jedra z dednim zapisom (DNK).", "#a565f0", [nukM, nitM], [jedra[1][0] - 0.03, 0, -0.04]);
   del("miofibrile", "Miofibrile", "Niti iz zaporedja sarkomer s temnimi in svetlimi pasovi; zato je celica prečno progasta kot skeletna mišica.", "#c2306e", [mfM], ob(0, LEGE[2][1], 0.44));
   del("sarkoplazemski-retikulum", "Sarkoplazemski retikulum", "Mreža cevk okoli miofibril, ki hrani kalcijeve ione; ob vsakem utripu jih sprosti in sproži krčenje, nato jih načrpa nazaj. Narisan je le okoli nekaj miofibril.", Bc.ger, [srM], ob(1, LEGE[8][1], -0.3, 0.0128));
@@ -499,9 +514,9 @@ export function zgradi(THREE, ctx = {}) {
   del("mitohondriji", "Mitohondriji", "Zavzemajo okoli tretjino celice, ker srce dela vse življenje brez počitka in potrebuje veliko ATP.", Bc.mitohondrij, [mitM], mitKos.reduce((a, b) => (b.p.distanceTo(v3(0.2, -0.08, 0)) < a.p.distanceTo(v3(0.2, -0.08, 0)) ? b : a)).p.clone().setZ(0.01).toArray());
   del("presledkovni-stiki", "Presledkovni stiki", "Kanalčki v interkalarnem disku, skozi katere ioni neposredno prehajajo v sosednjo celico; zato se električni signal takoj razširi naprej.", STIK, [stikM], stiki[Math.floor(stiki.length * 0.2)].p.toArray());
   del("dezmosomi", "Dezmosomi", "Gumbasti stiki v interkalarnem disku, ki sosednji celici trdno spnejo, da se pri močnem krčenju ne razmakneta.", DEZ, [dezM], dezm[2].p.clone().setZ(0.0135).toArray());
-  del("interkalarni-disk", "Interkalarni disk", "Stopničasta meja med sosednjima celicama; v njej so dezmosomi in presledkovni stiki, ki celice povežejo v mrežo, ki se krči kot celota.", DISK, [diski, obroci, obrociPok, obrociCelih], v3(dkA.C.x, 0, 0.0115).addScaledVector(dkA.e1, KOR * 0.25).addScaledVector(dkA.n, stopnica(KOR * 0.25)).toArray());
+  del("interkalarni-disk", "Interkalarni disk", "Stopničasta meja med sosednjima celicama. Dezmosomi in fascia adherens (pritrdišče aktinskih vlaken) celici trdno spnejo, skozi presledkovne stike pa teče električni signal, zato se mreža celic krči kot celota.", DISK, [diski, obroci, obrociPok, obrociCelih], dkA.obroc[0].clone().setZ(0.006).toArray());
   del("sosednje-celice", "Sosednje celice", "Srčne mišične celice so razvejane in povezane v mrežo; ko se vzburi ena, se signal razširi na vse.", SOS, [sosZadaj, sosPokrov, sosRob, sosKonci, kapPokrov, celeM], CELE[0].na(0.35, Math.PI / 2, v3(0, 0, 0)).toArray());
-  del("kapilara", "Kapilara", "Najtanjša žila s steno iz ene plasti celic endotelija. Vsaka srčna mišična celica ima ob sebi približno eno kapilaro, zato kisik do mitohondrijev potuje le nekaj mikrometrov.", KAP, [kapZid, kapNot, kapRob, kapPok, endM], [-0.6, -0.262 - 0.05, 0.001]);
+  del("kapilara", "Kapilara", "Najtanjša žila s steno iz ene plasti celic endotelija. Vsaka srčna mišična celica ima ob sebi približno eno kapilaro, zato kisik do mitohondrijev potuje le nekaj mikrometrov.", KAP, [kapZid, kapNot, kapRob, kapPok, endM], KAPS[1].kr.getPointAt(0.2).add(v3(0, -RK * 0.95, 0.001)).toArray());
   del("eritrociti", "Rdeče krvničke", "Skozi kapilaro potujejo druga za drugo in oddajajo kisik, ki ga srčna mišica porablja brez prestanka.", ERI, [eriM], eri[Math.floor(eri.length * 0.7)].p.clone().setZ(0.02).toArray());
   del("endomizij", "Endomizij", "Tanka plast veziva s kolagenskimi vlakni, ki ovija vsako celico, jo povezuje s kapilarami in prenaša silo krčenja.", VEZ, [vezM], vez[3].getPoint(0.5).toArray());
 
@@ -545,11 +560,12 @@ export function zgradi(THREE, ctx = {}) {
     kapilara: "#f0b0b0", eritrociti: "#d03a3a", endomizij: "#efe3cc",
   }));
 
-  group.userData.preizkus = { SAR, RD, RV, PR, sled, LEGE, fMreza, stran, DISKI, stiki, dezm, mitKos, jedra, RJ, KAPS, CELE, KON };
+  group.userData.preizkus = { eri, tcPoti, obrisMit, SAR, RD, RV, PR, sled, LEGE, fMreza, stran, DISKI, stiki, dezm, mitKos, jedra, RJ, KAPS, CELE, KON };
 
   return {
     group,
-    deli,
+    // seznam delov kaže le dele, ki so v trenutnem prikazu vidni
+    get deli() { return deli.filter((d) => d.meshes.some((m) => m.visible)); },
     nadzor,
     oder: "celica",
     pogled: [-0.16, 0.2, 0.965],
@@ -559,7 +575,7 @@ export function zgradi(THREE, ctx = {}) {
       telo.scale.set(s, g, g);
     },
     dispose() {
-      group.traverse((x) => x.geometry && x.geometry.dispose());
+      group.traverse((x) => { x.geometry?.dispose(); if (x.isInstancedMesh) x.dispose(); });
       odpad.forEach((m) => m.dispose());
     },
   };

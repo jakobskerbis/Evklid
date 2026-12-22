@@ -296,7 +296,23 @@ export function zgradi(THREE, ctx = {}) {
     sosedje.add(new THREE.Mesh(zdruzi(pov, true), mat(0xffffff, { vertexColors: true, roughness: 0.55, side: THREE.DoubleSide })), new THREE.Mesh(zdruzi(rez, true), sosRezMat), kapS);
   }
   svet.add(sosedje);
-  svet.userData.sosede = { SOS, izhod, sredCel, RSM, ZUNAJ };
+  // Pri krčenju se manjšajo celice, kapilari pa ohranita premer: razmakneta se s celico, sosedje se jima gladko umaknejo.
+  const izvor = sosedje.children.map((m) => m.geometry.attributes.position.array.slice());
+  function skrciSosede() {
+    const k = Rc / RSM, C = KAP_S.map((c) => { const r = c.length(), r2 = Rc + r - RSM; return { x: c.x, y: c.y, X: (c.x / r) * r2, Y: (c.y / r) * r2 }; });
+    sosedje.children.forEach((m, n) => {
+      const a = izvor[n], p = m.geometry.attributes.position.array;
+      for (let i = 0; i < a.length; i += 3) {
+        const x = a[i], y = a[i + 1], z = a[i + 2];
+        if (m.userData.kapilara) { const c = Math.hypot(x - C[0].x, y - C[0].y) < 9 ? C[0] : C[1]; p[i] = x - c.x + c.X; p[i + 1] = y - c.y + c.Y; p[i + 2] = Math.max(z + 6.5 * (1 - k), -40.5 * k); continue; }
+        let X = x * k, Y = y * k;
+        for (const c of C) { const dx = x - c.x, dy = y - c.y, D = Math.hypot(dx, dy) || 1, g = Math.exp(-Math.max(0, D - 4.9) / 14), h = ((1 - k) * 4.9) / D; X += g * (c.X - k * c.x + dx * h); Y += g * (c.Y - k * c.y + dy * h); }
+        p[i] = X; p[i + 1] = Y; p[i + 2] = z * k;
+      }
+      m.geometry.attributes.position.needsUpdate = true; m.geometry.computeBoundingSphere(); m.geometry.computeBoundingBox();
+    });
+  }
+  svet.userData.sosede = { SOS, izhod, sredCel, RSM, ZUNAJ, KAP_S, S, mere: () => ({ Rd, Rc }) };
 
   // ---------- drobni deli v pasu citoplazme in na membrani (primerki; postavi() jim le premakne lego) ----------
   const nadZun = (d) => !vIzrezu(d, { x: 0.05, y: -0.05, z: -0.05 });
@@ -397,7 +413,7 @@ export function zgradi(THREE, ctx = {}) {
     kapljica.geometry.dispose(); kapljica.geometry = zdruzi(kg, true);
     cit.geometry.dispose(); cit.geometry = zdruzi(cg, true);
     kapPov.geometry.dispose(); kapPov.geometry = lupina(() => Rd, q(110), q(64));
-    sosedje.scale.setScalar(Rc / RSM);
+    skrciSosede();
     // ovoj kapljice na robu prereza in zrnca perilipina na njem
     ovoj.geometry.dispose(); ovoj.geometry = zdruzi([0, 1, 2].map((rv) => { const n = normalaRavnine(rv); return ploskev((u, v, p) => naRavnini(rv, u * Math.PI / 2, Rd - 0.28 + 0.56 * v, p).addScaledVector(n, 0.05), q(120), 1); }));
     { const n3 = nPer / 3, p = V3();
@@ -486,7 +502,7 @@ export function zgradi(THREE, ctx = {}) {
     const mi = mitL.find((x) => ob(x.d)) || mitL[0], ka = kapL.find((x) => ob(x.d)) || kapL[0], er = erL.find((x) => ob(x.d)) || erL[0];
     const pas = (x) => x.d.clone().multiplyScalar(Rd + (oblika(x.d) - TM - Rd) * x.t);
     del("membrana", "Celična membrana", "Tanka ovojnica celice iz dveh plasti fosfolipidov z beljakovinami; ob jedru je navzven nekoliko izbočena. Debelina membrane je povečana.", "#f0d9a0", [mem, memRob, belM], W(sm.multiplyScalar(oblika(sm) * 1.005)));
-    del("kaveole", "Kaveole", "Drobne vdolbinice v membrani; maščobna celica jih ima zelo veliko. Pomagajo pri sprejemu maščobnih kislin in pri odzivu na inzulin.", "#ff7fc0", [kavM], naSmer(0.62, -0.3, 0.72, (d) => oblika(d) + 0.1));
+    del("kaveole", "Kaveole", "Drobne vdolbinice v membrani; maščobna celica jih ima zelo veliko. Pomagajo pri sprejemu maščobnih kislin in pri odzivu na inzulin.", "#ff7fc0", [kavM], (() => { const c = V3(0.62, -0.3, 0.72).normalize(), d = kavL.reduce((a, b) => (b.d.dot(c) > a.d.dot(c) ? b : a)).d; return naSmer(d.x, d.y, d.z, (u) => oblika(u) + 0.1); })());
     del("kapljica", "Maščobna kapljica", "Ena velika kapljica maščob (trigliceridov), ki zapolni skoraj vso celico; je zaloga energije in toplotna izolacija telesa.", "#f3d36b", [kapljica, kapPov], W(naRavnini(1, 0.75, Rd * 0.55)));
     del("ovoj-kapljice", "Ovoj kapljice (perilipin)", "Kapljico obdaja ena sama plast fosfolipidov, ne dvosloj kot pri membranah. Beljakovina perilipin na njej varuje maščobo; ko telo potrebuje energijo, encimom odpre pot do nje. Debelina je povečana.", "#ff9e5e", [ovoj, perilipin], W(naRavnini(1, 0.35, Rd)));
     del("citoplazma", "Citoplazma", "Le tanek pas citoplazme ob membrani, ker kapljica zavzame skoraj ves prostor.", "#5b4bb0", [cit], W(naRavnini(0, 0.55, (Rd + robR(0, 0.55)) / 2)));
@@ -541,7 +557,7 @@ export function zgradi(THREE, ctx = {}) {
       group.rotation.y = Math.sin(t * 0.15) * 0.04;
     },
     dispose() {
-      group.traverse((x) => x.geometry && x.geometry.dispose());
+      group.traverse((x) => { x.geometry?.dispose(); if (x.isInstancedMesh) x.dispose(); });
       odpad.forEach((m) => m.dispose());
     },
   };
