@@ -61,8 +61,12 @@ function moznoDrugace(n, o, del) {
   if (del === "telesa") return /krog|krogl|valj|sto[žz]/iu.test(n) && !/π/u.test(o);
   if (del !== "analiza") return false;
   const f = /f\(x\)\s*=\s*(.+?)\s+v\s+točk/iu.exec(n)?.[1];
-  if (f) return drzi(`Odvajaj f(x) = ${f}.`, `f'(x) = ${desna}`);
-  return /\^\s*\d+\s*[-+]\s*\d/.test(o) || /\S\s*[-+].*\/\s*\(/u.test(desna);
+  // tudi neizračunan zapis odvoda (»y = 2x - 2·2«, brez sodbe jedra) je lahko vmesni korak
+  if (f) return sodbaBesedila(`Odvajaj f(x) = ${f}.`, `f'(x) = ${desna}`)?.izid !== "napaka";
+  // »3x^3-1 - 2« (mišljeno 3x^(3-1) - 2) in »3x - (3x + 2)/x^2« (mišljeno (3x - (3x + 2))/x^2): drugo branje je prav
+  if (drzi(n, `f'(x) = ${desna.replace(/\^\s*(-?\d+)\s*-\s*1(?!\d)/g, (_, k) => `^(${Number(k) - 1})`)}`)) return true;
+  const u = desna.lastIndexOf("/");
+  return /\S\s*[-+].*\/\s*\(/u.test(desna) || (u > 0 && drzi(n, `f'(x) = (${desna.slice(0, u)})/${desna.slice(u + 1)}`));
 }
 
 // mešano število v TeX: »1\frac{5}{6}«, »1\ \frac{5}{6}«, »1$\frac{5}{6}$«; po pretvorbi še »1 (5/6)«

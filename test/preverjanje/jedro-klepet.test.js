@@ -23,6 +23,8 @@ test("pravilen in napačen končni odgovor", () => {
     ["Torej V = 12π cm^3.", VALJ, "napačno"],
     ["y = 2x - 8", "Zapiši enačbo tangente na graf f(x) = x^2 - 4x v točki z absciso 3.", "napačno"],
     ["f'(x) = 3x^2", "Odvajaj f(x) = x^3 - 2x.", "napačno"],
+    ["f'(x) = 3x^2 - 5x", "Odvajaj f(x) = x^3 - 5x + 1.", "napačno"],
+    ["f'(x) = 6x^2 + 2x", "Odvajaj f(x) = 2x^3 + 2x^2.", "napačno"],
     ["V = 2000π cm^3", "Izračunaj prostornino krogle s polmerom 10 cm.", "napačno"],
     ["120", "Na koliko načinov lahko iz 10 dijakov izberemo 3-člansko komisijo?", "pravilno"],
   ]) assert.equal(izid(t, n), p, t);
@@ -60,6 +62,9 @@ test("vmesni korak ali druga količina ni »napačno«", () => {
     ["y = 2x - 4", "Zapiši enačbo tangente na graf f(x) = x^2 - 4x v točki z absciso 3."],
     ["f'(x) = 1·(x-1) - (x+1)·1/(x-1)^2", "Odvajaj f(x) = (x + 1)/(x - 1)."],
     ["f'(x) = 3x^3-1 - 2", "Odvajaj f(x) = x^3 - 2x."],
+    ["f'(x) = 3x - (3x + 2)/x^2", "Odvajaj f(x) = (3x + 2)/x."],
+    ["f'(x) = 2 - x/x^3", "Odvajaj f(x) = (x - 1)/x^2."],
+    ["y = 2x - 2·2", "Zapiši enačbo tangente na graf f(x) = x^2 - 4x v točki z absciso 3."],
     ["a5 = -2^4", "Geometrijsko zaporedje ima a1 = 1 in q = -2. Izračunaj a5."],
   ]) assert.equal(izid(t, n), null, t);
 });
