@@ -5,7 +5,8 @@ polisaharidi, deleži in energija.
 
 Kako brati izreke: spremenljivke z imeni snovi (SO2, Cu2_ion …) so števila delcev ali množine, ki se porabijo ali
 nastanejo. Predpostavke so ohranitev atomov, naboja in mase ter definicije količin (c = n/V, w, φ = delež, ρ = m/V,
-E₁ = E/m, pH = −log₁₀[H₃O⁺]); obrazec iz njih sledi. Količine so realna števila brez enot.
+E₁ = E/m, pH = −log₁₀[H₃O⁺]); obrazec iz njih sledi. Kjer je treba še kaj (oktet, popolna nevtralizacija, nevtralni pH 7,
+ves O₂ iz peroksida), piše to pri izreku. Količine so realna števila brez enot.
 Ni v Leanu: da reakcija res poteče in da so izdelki pravi; `skupina = N(zunanjih e⁻)` (velja le za 1. in 2. skupino) in
 `perioda = število lupin` ostaneta nedokazana.
 -/
@@ -451,9 +452,10 @@ theorem titracija_sorazmerje (z ck cb V₁ V₂ Vb Vb' : ℝ) (hcb : 0 < cb) (hV
 
 example := titracija_sorazmerje 1 2 1 20 40 40 80 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Naloga pove, da ima nevtralna raztopina pH 7; sprememba je razlika končne in začetne vrednosti.
+/-- Nevtralna raztopina ima pri 25 °C pH 7 (pove namig naloge); sprememba je razlika končne in začetne vrednosti.
 obrazec: »\Delta \mathrm{pH} = 7 - \mathrm{pH}_z«
-obrazec: »\Delta \mathrm{pH} = \mathrm{pH}_z - 7« -/
+obrazec: »\Delta \mathrm{pH} = \mathrm{pH}_z - 7«
+pogoj: »nevtralna raztopina ima pH 7 (pri 25 °C)« -/
 theorem pH_do_nevtralne (z₁ z₂ k d₁ d₂ : ℝ) (hk : k = 7) (h₁ : k = z₁ + d₁) (h₂ : k = z₂ - d₂) :
     d₁ = 7 - z₁ ∧ d₂ = z₂ - 7 := by
   constructor <;> linarith
@@ -536,8 +538,8 @@ theorem molska_masa_iz_atomov {ι : Type} (s : Finset ι) (a m Ar : ι → ℝ) 
   rw [hM, hm, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [hA]; ring
 
-example := molska_masa_iz_atomov (Finset.range 2) (fun i => 5 + 7 * i) (fun i => 6 - i) (fun i => 2 * (6 - i)) 2 90 180
-  (by norm_num [Finset.sum_range_succ]) (by norm_num) (fun _ => rfl)
+example := molska_masa_iz_atomov (Finset.range 2) (fun i => 5 + 7 * i) (fun i => 6 - 11 / 2 * i)
+  (fun i => 2 * (6 - 11 / 2 * i)) 2 36 72 (by norm_num [Finset.sum_range_succ]) (by norm_num) (fun _ => rfl)
 
 /-- AK₁ + AK₂ → dipeptid + H₂O: masa se ohrani (molske mase, M_v je masa vode).
 obrazec: »M = M_{1} + M_{2} - M(\mathrm{H_2O})« -/
@@ -557,18 +559,27 @@ theorem tripeptid (M₁ M₂ M₃ M Mv H₁ H₂ H₃ H O₁ O₂ O₃ O : ℝ) 
 
 example := tripeptid 165 117 117 363 18 11 11 11 29 2 2 2 4 (by norm_num) (by norm_num) (by norm_num)
 
-/-- n molekul glukoze C₆H₁₂O₆ se poveže brez obročev (škrob, celuloza, tudi razvejani glikogen): prva nima vezi, vsaka naslednja doda eno vez in odcepi
-eno molekulo vode, zato je vezi (in molekul vode) w z w + 1 = n. Ohranijo se C, O in masa; hidroliza porabi w vode.
+/-- n molekul glukoze C₆H₁₂O₆ se poveže brez obročev (škrob, celuloza, tudi razvejani glikogen): prva nima vezi, vsaka
+naslednja doda eno vez in odcepi eno molekulo vode, zato je vezi (in molekul vode) w z w + 1 = n. Ohranijo se C in O;
+hidroliza porabi w vode.
 obrazec: »N(\mathrm{H_2O}) = N(\text{enote}) - 1«
 obrazec: »N(\mathrm{O}) = 6 \cdot n - (n - 1)«
-obrazec: »N(\mathrm{C}) = 6 \cdot n«
-obrazec: »M = n \cdot M_g - (n - 1) \cdot M_v« -/
-theorem polisaharid (n w C O M Mg Mv : ℝ) (hw : w + 1 = n) (hC : 6 * n = C) (hO : 6 * n = O + w)
-    (hM : n * Mg = M + w * Mv) : w = n - 1 ∧ O = 6 * n - (n - 1) ∧ C = 6 * n ∧ M = n * Mg - (n - 1) * Mv := by
-  obtain rfl : w = n - 1 := by linarith
-  refine ⟨rfl, ?_, ?_, ?_⟩ <;> linarith
+obrazec: »N(\mathrm{C}) = 6 \cdot n« -/
+theorem polisaharid (n w C O : ℝ) (hw : w + 1 = n) (hC : 6 * n = C) (hO : 6 * n = O + w) :
+    w = n - 1 ∧ O = 6 * n - (n - 1) ∧ C = 6 * n := by
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
 
-example := polisaharid 3 2 18 16 504 180 18 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := polisaharid 3 2 18 16 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Kot `polisaharid`; ohrani se masa: n·M_g = M + w·M_v.
+obrazec: »M = n \cdot M_g - (n - 1) \cdot M_v«
+pogoj: »molekula nima obročev iz enot« -/
+theorem masa_polisaharida (n w M Mg Mv : ℝ) (hw : w + 1 = n) (hM : n * Mg = M + w * Mv) :
+    M = n * Mg - (n - 1) * Mv := by
+  obtain rfl : w = n - 1 := by linarith
+  linarith
+
+example := masa_polisaharida 3 2 504 180 18 (by norm_num) (by norm_num)
 
 /-- k nerazvejanih verig, v vsaki n aminokislin in v vezi; v + 1 = n (vsaka aminokislina po prvi doda eno vez).
 obrazec: »N(\text{vezi}) = k \cdot (n - 1)« -/
@@ -578,16 +589,18 @@ theorem vezi_v_verigah (k n v : ℕ) (h : v + 1 = n) : Fintype.card (Fin k × Fi
 
 example := vezi_v_verigah 4 148 147 (by norm_num)
 
-/-- Veriga iz n enot z maso M₁.
+/-- Veriga iz n enot z masami m i; M₁ je njihovo povprečje.
 obrazec: »M = n \cdot M_1«
 obrazec: »n = \dfrac{M}{M_1}«
 pogoj: »povprečna masa enote; voda na koncih verige je zanemarjena« -/
-theorem masa_beljakovine (n : ℕ) (M₁ M : ℝ) (hM₁ : 0 < M₁) (h : M = ∑ _i : Fin n, M₁) :
-    M = n * M₁ ∧ (n : ℝ) = M / M₁ := by
-  have h' : M = n * M₁ := by simp [h]
+theorem masa_beljakovine (n : ℕ) (m : Fin n → ℝ) (M₁ M : ℝ) (hn : 0 < n) (hM₀ : 0 < M₁)
+    (hM₁ : M₁ = (∑ i, m i) / n) (h : M = ∑ i, m i) : M = n * M₁ ∧ (n : ℝ) = M / M₁ := by
+  have hn' : (n : ℝ) ≠ 0 := by positivity
+  have h' : M = n * M₁ := by rw [h, hM₁]; field_simp
   exact ⟨h', by rw [h']; field_simp⟩
 
-example := masa_beljakovine 2 110 220 (by norm_num) (by norm_num [Fin.sum_univ_succ])
+example := masa_beljakovine 2 (fun i => 100 + 20 * (i : ℝ)) 110 220 (by norm_num) (by norm_num)
+  (by norm_num [Fin.sum_univ_succ]) (by norm_num [Fin.sum_univ_succ])
 
 /-! ## Deleži, gostota, energija -/
 
