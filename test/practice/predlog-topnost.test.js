@@ -14,6 +14,7 @@ test("predlogPred: kot število preberemo", () => {
   const s = ["3", "4", "5", "6", "7", "7,5", "13", "14", "17", "23", "24", "30", "57", "64", "100", "163", "300", "1000", "1991", "1\\,200", "100 000", "5.000", "3000000", "+2"];
   for (const n of z) assert.equal(predlogPred(n), "z", n);
   for (const n of s) assert.equal(predlogPred(n), "s", n);
+  assert.match(predlogPred("8".repeat(400)), /^[sz]$/); // zelo dolgo število se ne zatakne
 });
 
 test("popraviPredlog: popravi samo predlog", () => {
@@ -31,6 +32,8 @@ test("popraviPredlog: popravi samo predlog", () => {
     ["pomnoži z $\\sqrt{15} + 3$", "pomnoži s $\\sqrt{15} + 3$"],
     ["sorazmeren z $(4, 2, 4)$", "sorazmeren s $(4, 2, 4)$"],
     ["ohladi s $-7\\ {}^\\circ\\mathrm{C}$ na -9", "ohladi z $-7\\ {}^\\circ\\mathrm{C}$ na -9"],
+    ["pomnoži z $\\binom{7}{1} = 7$", "pomnoži s $\\binom{7}{1} = 7$"],
+    ["deli 12 z 5 in z 6", "deli 12 s 5 in s 6"],
     ["z 1. januarjem in s 2. razredom", "s 1. januarjem in z 2. razredom"],
   ];
   for (const [prej, potem] of primeri) {
@@ -38,7 +41,7 @@ test("popraviPredlog: popravi samo predlog", () => {
     assert.equal(popraviPredlog(potem), potem, "drugi klic ničesar ne spremeni");
   }
   // sekunde, spremenljivke, formule, druge besede in vrednosti, ki niso besedilo
-  for (const x of ["po 3 s 8 m", "čas $2$ s 8 krat", "$t = 3\\ s 8$", "$z 5$", "element Z 14", "z x = 5", "vas 8", "s tremi", "brez 5", "z $-5$", null, undefined, 5]) assert.equal(popraviPredlog(x), x);
+  for (const x of ["po 3 s 8 m", "čas $2$ s 8 krat", "$t = 3\\ s 8$", "$z 5$", "element Z 14", "z x = 5", "vas 8", "s tremi", "brez 5", "Atomi: S 2, O 4", "z $-5$", null, undefined, 5]) assert.equal(popraviPredlog(x), x);
 });
 
 // Neodvisno pravilo: prva črka prebrane besede (ne uporablja predlog.js).
@@ -64,12 +67,12 @@ test("nobena slovenska naloga nima napačnega predloga s/z", () => {
         const t = generateTask(topic, level, s, "sl", g.minYear ?? g.maxYear ?? null, g.id);
         for (const x of [t.text, t.hint, ...[].concat(t.solution || []), ...(t.answer.options || []), ...(t.answer.mistakes || []).map((m) => m?.why)]) {
           if (typeof x !== "string") continue;
-          for (const m of x.matchAll(/(^|[\s(»„])([szSZ])[  ](\$*\s*(?:\\[dt]?frac\{)?(\d+)(?!\d*[  .]\d{3})(?!\\,)|[a-zčšž]{2,})/g)) {
+          for (const m of x.matchAll(/(^|[\s(»„])([szSZ])[  ](\$*\s*(?:\\[dt]?(?:frac|binom)\{)?(\d+)(?!\d)(?!\d*[  .]\d{3})(?!\\,)|[a-zčšž]{2,})/g)) {
             const prej = x.slice(0, m.index + m[1].length);
             if ((m[2] === "s" && SEKUNDE.test(prej)) || (m[2] === m[2].toUpperCase() && !/(^|[.!?:\n]\s*)$/.test(prej))) continue;
             const beseda = m[4] ? beri(Number(m[4])) : m[3];
             // »po 3 s vozi«, »premica s je« – ne predlog
-            if (!m[4] && /^(in|ali|je|sta|so|vozi|enakomerno|enak|enaka|oddaljen\w*|ležijo|vrednost|ustreza)$/.test(beseda)) continue;
+            if (!m[4] && /^(in|ali|je|sta|so|vozi|enakomerno|enak|enaka|oddaljen[aio]?|ležijo|vrednost|ustreza)$/.test(beseda)) continue;
             n += 1;
             if (m[2].toLowerCase() !== predlogBesede(beseda)) napake.add(`${g.id} ${level} ${s}: …${x.slice(Math.max(0, m.index - 25), m.index + 25)}`);
           }

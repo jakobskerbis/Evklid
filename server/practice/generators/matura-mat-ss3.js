@@ -966,7 +966,7 @@ const GENS = [
             hint: `Poišči kot iz zaloge vrednosti $${ARC_RANGE[fn]}$, katerega ${FN_WORD[fn]} je $${vtx}$.`,
             data: { given: [`y = ${call}`], find: ["\\text{kot v stopinjah}"] },
             formula: `y = \\${fn} x \\iff \\${FN_OF[fn]} y = x,\\ y \\in ${ARC_RANGE[fn]}`,
-            solution: `Iščemo kot $y \\in ${ARC_RANGE[fn]}$ z $\\${FN_OF[fn]} y = ${vtx}$.\n${why1}\n$${call} = ${th}^\\circ$`,
+            solution: `Iščemo kot $y \\in ${ARC_RANGE[fn]}$ s $\\${FN_OF[fn]} y = ${vtx}$.\n${why1}\n$${call} = ${th}^\\circ$`,
           };
         }
         return {

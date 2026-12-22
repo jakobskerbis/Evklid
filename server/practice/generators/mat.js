@@ -1149,7 +1149,7 @@ export const MAT_GENERATORS = [
             [c - a, "Dolžin ne odštevaš neposredno: odštej kvadrata in koreni."],
             [c * c - a * a, "Pozabil si koreniti razliko kvadratov."],
           ]),
-          hint: "Lestev je hipotenuza. Kateto izračunaš s $b^2 = c^2 - a^2$.",
+          hint: "Lestev je hipotenuza. Kateto izračunaš z $b^2 = c^2 - a^2$.",
           data: { given: [dat("c", `${c}`, "dm"), dat("a", `${a}`, "dm")], find: ["b"] },
           formula: ["c^2 = a^2 + b^2", "b = \\sqrt{c^2 - a^2}"],
           solution: `Lestev je hipotenuza $c$, razdalja od stene in višina sta kateti.\n${eqs("b", "\\sqrt{c^2 - a^2}", `\\sqrt{(${qty(c, "dm")})^2 - (${qty(a, "dm")})^2}`, `\\sqrt{${qty(c * c, "dm²")} - ${qty(a * a, "dm²")}}`, `\\sqrt{${qty(c * c - a * a, "dm²")}}`, res(b, 2, "dm"))}`,

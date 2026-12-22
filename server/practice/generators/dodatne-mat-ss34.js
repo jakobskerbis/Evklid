@@ -2351,7 +2351,7 @@ const GENS = [
       return {
         text: `Za katero število $x$ je vsota vrste $1 + \\dfrac{x}{${k}} + \\dfrac{x^2}{${k * k}} + \\dfrac{x^3}{${k ** 3}} + \\ldots$ enaka $${ft(sn, sd)}$? Vpiši ulomek ali celo število.`,
         answer: frAns(xn, xd, [
-          { value: (sn - sd) / sn, why: `To je kvocient $q$, ne $x$. Poveži ju z $q = \\frac{x}{${k}}$.` },
+          { value: (sn - sd) / sn, why: `To je kvocient $q$, ne $x$. Poveži ju s $q = \\frac{x}{${k}}$.` },
           { value: (k * (sd - sn)) / sd, why: "Iz $\\frac{1}{1 - q} = s$ sledi $1 - q = \\frac{1}{s}$, ne $1 - q = s$." },
         ]),
         hint: "Kvocient vrste je $\\frac{x}{" + k + "}$. Zapiši vsoto in reši enačbo; preveri še pogoj $|q| < 1$.",
@@ -3538,7 +3538,7 @@ const GENS = [
         const above = r.next() < 0.5;
         const p = above ? 0.5 - ph : 0.5 + ph;
         return {
-          text: `${lead} s $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti je ${above ? "večjih" : "manjših"} od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$, kjer je $${PH}$. Zaokroži na dve decimalki.`,
+          text: `${lead} z $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti je ${above ? "večjih" : "manjših"} od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$, kjer je $${PH}$. Zaokroži na dve decimalki.`,
           answer: num(p * 100, 2, [{ value: ph * 100, why: "$\\Phi(z)$ je verjetnost le med 0 in $z$; prištej ali odštej polovico (0,5)." }, { value: (above ? 0.5 + ph : 0.5 - ph) * 100, why: "Preveri, ali iščeš del nad ali pod vrednostjo $x$." }], "%"),
           hint: "Izračunaj $z = \\frac{x - \\mu}{\\sigma}$. Polovica vseh vrednosti je pod $\\mu$, polovica nad njo.",
           data: { given: [`\\mu = ${mu}${uT}`, `\\sigma = ${sd}${uT}`, `x = ${tx(x)}${uT}`, `\\Phi(${tx(z)}) = ${tx(ph)}`], find: ["P"] },
@@ -3557,7 +3557,7 @@ const GENS = [
         const p2 = Phi(z2);
         const p = p1 + p2;
         return {
-          text: `${lead} s $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti leži med $${tx(x1)}$ in $${tx(x2)}${uT}$? Uporabi $\\Phi(${tx(z1)}) = ${tx(p1)}$ in $\\Phi(${tx(z2)}) = ${tx(p2)}$ ($${PH}$). Zaokroži na dve decimalki.`,
+          text: `${lead} z $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti leži med $${tx(x1)}$ in $${tx(x2)}${uT}$? Uporabi $\\Phi(${tx(z1)}) = ${tx(p1)}$ in $\\Phi(${tx(z2)}) = ${tx(p2)}$ ($${PH}$). Zaokroži na dve decimalki.`,
           answer: num(p * 100, 2, [{ value: Math.abs(p2 - p1) * 100, why: "Meji ležita na različnih straneh $\\mu$: verjetnosti seštej." }, { value: (1 - p) * 100, why: "Iščeš del med mejama, ne zunaj njiju." }], "%"),
           hint: "Izračunaj $z_1$ in $z_2$. Ker ležita na nasprotnih straneh $\\mu$, uporabi simetrijo: $\\Phi(-z) = -\\Phi(z)$.",
           data: { given: [`\\mu = ${mu}${uT}`, `\\sigma = ${sd}${uT}`, `x_1 = ${tx(x1)}`, `x_2 = ${tx(x2)}${uT}`, `\\Phi(${tx(z1)}) = ${tx(p1)}`, `\\Phi(${tx(z2)}) = ${tx(p2)}`], find: ["P"] },
@@ -3571,7 +3571,7 @@ const GENS = [
       const ph = Phi(z);
       const cnt = N * (0.5 - ph);
       return {
-        text: `${lead} s $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Pri koliko od $${N}$ primerov pričakujemo vrednost, manjšo od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$ ($${PH}$). Zaokroži na celo število.`,
+        text: `${lead} z $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Pri koliko od $${N}$ primerov pričakujemo vrednost, manjšo od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$ ($${PH}$). Zaokroži na celo število.`,
         answer: num(cnt, 0, [{ value: N * (0.5 + ph), why: "Vrednost je pod $\\mu$, zato je $P(X < x) = 0{,}5 - \\Phi(|z|)$." }, { value: N * ph, why: "$\\Phi(z)$ je verjetnost med $\\mu$ in $x$; iščeš del pod $x$." }]),
         hint: "Izračunaj $z$ (negativen je), nato verjetnost $P(X < x)$ in jo pomnoži s številom primerov.",
         data: { given: [`\\mu = ${mu}${uT}`, `\\sigma = ${sd}${uT}`, `x = ${tx(x)}${uT}`, `N = ${N}`, `\\Phi(${tx(z)}) = ${tx(ph)}`], find: ["n"] },

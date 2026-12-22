@@ -938,7 +938,7 @@ const GENS = [
           text: `Katera od naslednjih funkcij ni nedoločeni integral funkcije $f(x) = ${it.f}$${it.cond || ""}?`,
           answer: pickAns(r, bad[0], oks.map((o) => [o, `Odvod te funkcije je $${it.f}$; od drugih primitivnih funkcij se razlikuje le za konstanto.`])),
           options_tex: true,
-          hint: "Vsako možnost odvajaj in primerjaj s $f(x)$.",
+          hint: "Vsako možnost odvajaj in primerjaj z $f(x)$.",
           data: { given: [`f(x) = ${it.f}`], find: ["F(x)"] },
           formula: "F'(x) = f(x)",
           solution: `Nedoločeni integral funkcije $f$ je vsaka funkcija $F$ z odvodom $F' = f$.\nOdvod funkcije $${bad[0]}$ je $${bad[1]}$, ne $${it.f}$.\nOstale možnosti se med seboj razlikujejo le za konstanto.`,
