@@ -99,7 +99,7 @@ export function zgradi(THREE, ctx = {}) {
   const R0 = 0.6;                 // materinska celica
   const RH = R0 * Math.cbrt(0.5); // hčerinska celica (enaka skupna prostornina): 0,476
   const CH = 0.49;                // središče hčerinske celice na osi x
-  const RJ = 0.26, RJH = 0.2;     // polmer jedra materinske in hčerinske celice
+  const RJ = 0.26, RJH = 0.235;     // polmer jedra materinske in hčerinske celice
 
   // ---------- celična membrana: v mejozi I dve polovici (os x), v mejozi II štiri četrtine (os y v vsaki celici)
   const nT = visoka ? 44 : 28, nF = visoka ? 58 : 34;
@@ -571,10 +571,10 @@ export function zgradi(THREE, ctx = {}) {
   // ---------- kromosomi: 2 homologna para (dolg in kratek), materin (M) in očetov (O)
   const BARVA_M = new THREE.Color("#F0304E"), BARVA_O = new THREE.Color("#1C7DF2");
   const KR = [
-    { oz: "1M", mati: true, L: 0.29, sc: 0.42, r: 0.024, T: [-0.42, 0.2, 0.12], rad: 0.41, aPro: 0.55, xs: 0.74, xw: 0.24 },
-    { oz: "1O", mati: false, L: 0.29, sc: 0.42, r: 0.024, T: [0.38, -0.22, 0.14], rad: 0.41, aPro: -0.95, xs: 0.74, xw: 0.24 },
-    { oz: "2M", mati: true, L: 0.18, sc: 0.31, r: 0.023, T: [0.24, 0.42, -0.16], rad: 0.36, aPro: 2.1, xs: 0.68, xw: 0.26 },
-    { oz: "2O", mati: false, L: 0.18, sc: 0.31, r: 0.023, T: [-0.27, -0.38, -0.2], rad: 0.36, aPro: 1.25, xs: 0.68, xw: 0.26 },
+    { oz: "M₁", mati: true, L: 0.29, sc: 0.42, r: 0.024, T: [-0.42, 0.2, 0.12], rad: 0.41, aPro: 0.55, xs: 0.74, xw: 0.24 },
+    { oz: "O₁", mati: false, L: 0.29, sc: 0.42, r: 0.024, T: [0.38, -0.22, 0.14], rad: 0.41, aPro: -0.95, xs: 0.74, xw: 0.24 },
+    { oz: "M₂", mati: true, L: 0.18, sc: 0.31, r: 0.023, T: [0.24, 0.42, -0.16], rad: 0.36, aPro: 2.1, xs: 0.68, xw: 0.26 },
+    { oz: "O₂", mati: false, L: 0.18, sc: 0.31, r: 0.023, T: [-0.27, -0.38, -0.2], rad: 0.36, aPro: 1.25, xs: 0.68, xw: 0.26 },
   ];
   const NS = visoka ? 112 : 62, NR = visoka ? 12 : 7, KC = visoka ? 4 : 2;
   const NK = 8, OBR = NS + 2 * KC, vKr = OBR * NR + 2;
@@ -638,6 +638,7 @@ export function zgradi(THREE, ctx = {}) {
   };
   krMat.customProgramCacheKey = () => "evklid-kromosomi-ao";
   const kromosomi = izbirno(dinamicno(new THREE.Mesh(krGeo, krMat)));
+  ovojnica.userData.sij = kromosomi.userData.sij = 0.3; // namigni sij (pregledovalnik): poln sij bi zakril vsebino jedra in barvi obeh staršev
   group.add(kromosomi);
 
   // stanje vsake kromatide (k = 2 · kromosom + sestra)
@@ -780,8 +781,8 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- centrosomi: vsak z dvema pravokotnima centriolama (9 trojčkov mikrotubulov)
   const NC = 4, LC = 0.044, RC = 0.0125;
-  const cTriGeo = hr(new THREE.CylinderGeometry(1, 1, 1, visoka ? 7 : 4, 1, false));
-  const cTriMat = fiz({ color: "#F6EEDC", roughness: 0.45, clearcoat: 0.5 });
+  const cTriGeo = hr(new THREE.CylinderGeometry(1, 1, 1, visoka ? 6 : 4, 1, true));
+  const cTriMat = fiz({ color: "#F6EEDC", roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide });
   const centriole = izbirno(instance(cTriGeo, cTriMat, NC * 54));
   const pcmMat = fiz({ color: "#FFE19A", roughness: 0.6, transparent: true, depthWrite: false, emissive: new THREE.Color("#4a3500") });
   fresnel(pcmMat, "pcm", 0.05, 0.42, 1.6);
@@ -851,7 +852,7 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- oznake kromosomov
   // velikost oznake sledi velikosti modela na zaslonu, a ostane berljiva (17–26 px visoka)
-  const _cp = new V3(), _sp = new V3(), _vel = new THREE.Vector2();
+  const _cp = new V3(), _sp = new V3(), _tp = new V3(), _vel = new THREE.Vector2();
   function velikostOznake(renderer, scene, camera) {
     if (!camera.isPerspectiveCamera) return;
     renderer.getSize(_vel);
@@ -860,6 +861,17 @@ export function zgradi(THREE, ctx = {}) {
     const enota = H / (tf * (_cp.distanceTo(_sp) || 1));
     const sy = (cl(0.05 * enota, 17, 26) * tf) / H;
     this.scale.set(sy * 2, sy, 1);
+    // oznaki, ki bi se na zaslonu prekrili, se razmakneta po višini (vsaka za polovico; enota je višina oznake)
+    const h = (sy * H) / tf;
+    _sp.project(camera);
+    let dvig = 0;
+    for (const o of oznake) {
+      if (o === this || !o.visible) continue;
+      _tp.setFromMatrixPosition(o.matrixWorld).project(camera);
+      const dx = (Math.abs(_tp.x - _sp.x) * _vel.x) / 2 / h, dy = ((_sp.y - _tp.y) * H) / 2 / h, raz = 1.05 - Math.abs(dy);
+      if (raz > 0 && dx < 2.3) dvig += (raz / 2) * sm((2.3 - dx) / 0.4) * (dy > 0 || (dy === 0 && this.id > o.id) ? 1 : -1);
+    }
+    this.center.y = 0.5 - dvig;
     this.updateMatrixWorld();
   }
   // M = od matere, O = od očeta; 1 = dolgi par, 2 = kratki par
@@ -886,6 +898,7 @@ export function zgradi(THREE, ctx = {}) {
   const haloU = fresnel(haloMat, "bivalent", 0.0, 0.3, 2.2);
   const halo = izbirno(instance(hr(new THREE.CapsuleGeometry(0.5, 1, visoka ? 8 : 4, visoka ? 28 : 14)), haloMat, 2), 15);
   halo.renderOrder = 6;
+  halo.userData.sij = 0.3;
   const hiaMat = fiz({ color: "#FFF1C9", roughness: 0.3, clearcoat: 0.6, emissive: new THREE.Color("#7a5a14") });
   const hiazme = izbirno(instance(hr(new THREE.TorusGeometry(1, 0.12, 8, visoka ? 40 : 20)), hiaMat, 2));
   group.add(halo, hiazme);
@@ -903,10 +916,10 @@ export function zgradi(THREE, ctx = {}) {
     qProK.push(okvirQ(new THREE.Quaternion(), X, Y));
     cProK.push(new V3(kr.T[0], kr.T[1], kr.T[2]).multiplyScalar(RJ * 0.72));
   }
-  // bivalenta: 0 = dolgi par (1M, 1O), 1 = kratki par (2M, 2O)
+  // bivalenta: 0 = dolgi par (M₁, O₁), 1 = kratki par (M₂, O₂)
   const BIV = [
-    { a: 0.12, cPro: desno.clone().multiplyScalar(-0.105).addScaledVector(gor, 0.0), cMet: new V3(0, 0.0, 0.15), t: 0.0 },
-    { a: -0.3, cPro: desno.clone().multiplyScalar(0.115).addScaledVector(gor, -0.03), cMet: new V3(0, -0.05, -0.14), t: 0.3 },
+    { a: 0.12, cPro: desno.clone().multiplyScalar(-0.088).addScaledVector(gor, 0.0), cMet: new V3(0, 0.0, 0.15), t: 0.0 },
+    { a: -0.3, cPro: desno.clone().multiplyScalar(0.095).addScaledVector(gor, -0.03), cMet: new V3(0, -0.05, -0.14), t: 0.3 },
   ];
   for (const b of BIV) {
     const [X, Y] = vRavnini(b.a);
@@ -938,7 +951,7 @@ export function zgradi(THREE, ctx = {}) {
     centromera: { id: "centromera", ime: "Centromera", opis: "Zoženi del kromosoma, kjer sta sestrski kromatidi povezani vse do anafaze II.", barva: "#F3ECFF", meshes: [centromere], tocka: tc() },
     kinetohor: { id: "kinetohor", ime: "Kinetohor", opis: "Beljakovinska ploščica ob centromeri, na katero se pripnejo niti vretena; v mejozi I sta kinetohora sestrskih kromatid obrnjena k istemu polu, v mejozi II k nasprotnima poloma.", barva: "#FFD84A", meshes: [kinetohori], tocka: tc() },
     centrosom: { id: "centrosom", ime: "Centrosom s centriolama", opis: "Iz njega rastejo mikrotubuli vretena; centrosoma se razmakneta na pola celice. Poenostavljeno: v mejozi II je na vsakem polu spet centrosom z dvema centriolama, ki sta v modelu povečani.", barva: "#FFE19A", meshes: [centriole, pcm], tocka: tc() },
-    vreteno: { id: "vreteno", ime: "Delitveno vreteno", opis: "Snop mikrotubulov med poloma; v mejozi I vleče narazen homologna kromosoma, v mejozi II pa sestrski kromatidi.", barva: "#A8F0D2", meshes: [vreteno], tocka: tc() },
+    vreteno: { id: "vreteno", ime: "Delitveno vreteno", opis: "Snop mikrotubulov med poloma; v mejozi I vleče narazen homologna kromosoma, v mejozi II pa sestrski kromatidi. Ostanek vretena med novima celicama v modelu ni prikazan.", barva: "#A8F0D2", meshes: [vreteno], tocka: tc() },
     mitohondrij: { id: "mitohondrij", ime: "Mitohondrij", opis: "Organel, v katerem celično dihanje sprošča energijo iz hrane; svetle pregrade nakazujejo nagubano notranjo membrano (kriste), pri obeh delitvah pa se mitohondriji razporedijo med nove celice.", barva: "#C46A4E", meshes: [mito], tocka: tc() },
     er: { id: "er", ime: "Zrnati endoplazemski retikulum", opis: "Sistem sploščenih membranskih vrečk okoli jedra, posejan z ribosomi, ki izdelujejo beljakovine; med delitvama se umakne k robu celice, po mejozi I pa se ob novih jedrih za kratek čas delno obnovi (v modelu je prikazanih le nekaj vrečk).", barva: "#4C9CCB", meshes: [erMesh], tocka: tc() },
     golgi: { id: "golgi", ime: "Golgijev aparat", opis: "Kup sploščenih membranskih vrečk ob centrosomu, ki beljakovine dodela, razvrsti in jih v mešičkih pošlje naprej; med mejozo razpade na mešičke in se v vsaki od štirih novih celic spet sestavi.", barva: "#D9A55E", meshes: [golgi, mesicki], tocka: tc() },
@@ -1001,12 +1014,12 @@ export function zgradi(THREE, ctx = {}) {
       if (th < 0.985) { _p.set(0, 0, 0); _s.setScalar(RJ * (0.97 + 0.03 * ramp(p, 0, 0.95))); ovojnica.setMatrixAt(n++, _m.compose(_p, OVOJ_Q, _s)); }
       setT(DELI.jedro.tocka, 0.08, RJ * 0.72, RJ * 0.68);
     } else if (p < 10) {
-      const nas = ramp(p, 7.25, 7.8);
+      const nas = ramp(p, 7.6, 7.98);
       th = 1 - nas * (1 - ramp(p, 8.1, 8.5));
       if (th < 0.985) for (let sx = -1; sx <= 1; sx += 2) { _p.set(sx * 0.475, 0, 0); _s.setScalar(RJH * (0.85 + 0.15 * nas)); ovojnica.setMatrixAt(n++, _m.compose(_p, OVOJ_Q, _s)); }
       setT(DELI.jedro.tocka, 0.475 + 0.05, RJH * 0.72, RJH * 0.68);
     } else {
-      const nas = ramp(p, 11.2, 11.8);
+      const nas = ramp(p, 11.52, 11.95);
       th = 1 - nas;
       if (th < 0.985) for (let sx = -1; sx <= 1; sx += 2) for (let sy = -1; sy <= 1; sy += 2) { _p.set(sx * cellx, sy * c2, 0); _s.setScalar(RJQ * (0.85 + 0.15 * nas)); ovojnica.setMatrixAt(n++, _m.compose(_p, OVOJ_Q, _s)); }
       setT(DELI.jedro.tocka, cellx + 0.04, c2 + RJQ * 0.72, RJQ * 0.68);
@@ -1031,8 +1044,8 @@ export function zgradi(THREE, ctx = {}) {
     prisoten.jedrce = n > 0;
 
     // ---- centrosomi: A (0) in B (1) za mejozo I; v profazi II nastaneta A' (2) in B' (3)
-    const cs = ramp(p, 3.1, 4.9), polB = ramp(p, 6.15, 7.0), cT1 = ramp(p, 7.2, 8.0);
-    const dup2 = ramp(p, 8.0, 8.3), mv2 = ramp(p, 8.3, 8.95), polB2 = ramp(p, 10.15, 11.0), cT2 = ramp(p, 11.3, 12);
+    const cs = ramp(p, 3.1, 4.9), polB = ramp(p, 6.15, 7.0), cT1 = ramp(p, 6.95, 7.45);
+    const dup2 = ramp(p, 8.0, 8.3), mv2 = ramp(p, 8.3, 8.95), polB2 = ramp(p, 10.15, 11.0), cT2 = ramp(p, 10.95, 11.42);
     const A0x = -0.07, A0y = 0.355, A0z = 0.12;
     for (let i = 0; i < 4; i++) {
       const sg = i % 2 ? 1 : -1, spodaj = i >= 2;
@@ -1043,12 +1056,12 @@ export function zgradi(THREE, ctx = {}) {
         x = rad * Math.cos(ang); y = rad * Math.sin(ang); z = lerp(A0z + (i ? -0.02 : 0), 0, cs);
         if (i && cs === 0) { x = lerp(A0x, A0x + 0.06, dup); y = A0y; z = lerp(A0z, A0z - 0.02, dup); }
         x += sg * 0.06 * polB;
-        x = lerp(x, sg * 0.5, cT1); y = lerp(y, 0.2, cT1); z = lerp(z, 0.12, cT1);
+        x = lerp(x, sg * 0.5, cT1); y = lerp(y, 0.275, cT1); z = lerp(z, 0.12, cT1);
         x = lerp(x, sg * cellx, mv2); y = lerp(y, 0.27, mv2); z = lerp(z, 0, mv2);
         y += 0.05 * polB2;
         x = lerp(x, sg * (cellx + 0.05), cT2); y = lerp(y, c2 + 0.17, cT2); z = lerp(z, 0.08, cT2);
       } else {
-        x = sg * 0.5 + 0.05 * dup2 * sg; y = 0.2 - 0.04 * dup2; z = 0.12;
+        x = sg * 0.5 + 0.05 * dup2 * sg; y = 0.275; z = 0.12;
         x = lerp(x, sg * cellx, mv2); y = lerp(y, -0.27, mv2); z = lerp(z, 0, mv2) + 0.24 * Math.sin(Math.PI * mv2);
         y -= 0.05 * polB2;
         x = lerp(x, sg * (cellx + 0.05), cT2); y = lerp(y, -(c2 + 0.17), cT2); z = lerp(z, 0.08, cT2);
@@ -1068,7 +1081,7 @@ export function zgradi(THREE, ctx = {}) {
     setT(DELI.centrosom.tocka, cenPos[0], cenPos[1], cenPos[2]);
     prisoten.centrosom = true;
 
-    // ---- kromosomi: središča in okvirji (j = 0: 1M, 1: 1O, 2: 2M, 3: 2O)
+    // ---- kromosomi: središča in okvirji (j = 0: M₁, 1: O₁, 2: M₂, 3: O₂)
     const h0 = KR[0].r * 1.08 + KR[0].r * 1.05, cP = Math.cos(psi), sP = Math.sin(psi);
     for (let b = 0; b < 2; b++) {
       const B = BIV[b];
@@ -1100,9 +1113,12 @@ export function zgradi(THREE, ctx = {}) {
           _qc.slerpQuaternions(_qb, q2[j], rot2);
           _sg.set(1, 0, 0).applyQuaternion(_qc); _vy.set(0, 1, 0).applyQuaternion(_qc);
           Cx = lerp(Cx, dir * 0.32, ana1); Cy *= 1 - 0.4 * ana1; Cz *= 1 - 0.4 * ana1;
-          Cx = lerp(Cx, dir * 0.475, tel1); Cy = lerp(Cy, TEL1[j][0], tel1); Cz = lerp(Cz, TEL1[j][1], tel1);
+          // v jedru telofaze I leži kromosom s sredino (ne s centromero) v svojem prostoru, da konci krakov ne štrlijo iz ovojnice
+          const sre = (0.5 - KR[j].sc) * KR[j].L * tel1 * (1 - pro2);
+          Cx = lerp(Cx, dir * 0.5, tel1); Cy = lerp(Cy, TEL1[j][0], tel1); Cz = lerp(Cz, TEL1[j][1], tel1);
           Cx = lerp(Cx, dir * cellx, pro2); Cy = lerp(Cy, 0, pro2); Cz = lerp(Cz, Z2[j], pro2);
           Cz *= 1 - 0.4 * ana2;
+          Cx -= _vy.x * sre; Cy -= _vy.y * sre; Cz -= _vy.z * sre;
           chK[o] = dir; chK[o + 1] = 0; chK[o + 2] = 0;
         }
         chC[o] = Cx; chC[o + 1] = Cy; chC[o + 2] = Cz;
@@ -1128,7 +1144,7 @@ export function zgradi(THREE, ctx = {}) {
         kC[ko] = cx; kC[ko + 1] = cy; kC[ko + 2] = cz;
         kY[ko] = chY[o]; kY[ko + 1] = chY[o + 1]; kY[ko + 2] = chY[o + 2];
         kS[ko] = Sx; kS[ko + 1] = Sy; kS[ko + 2] = Sz;
-        if (p < 8) { kM[ko] = sx; kM[ko + 1] = 0; kM[ko + 2] = 0; kB[k] = 0.7 * sm(ana1 * 2.2) * (1 - tel1); }
+        if (p < 10) { kM[ko] = sx; kM[ko + 1] = 0; kM[ko + 2] = 0; kB[k] = 0.7 * sm(ana1 * 2.2) * (1 - 0.25 * tel1) * (1 - pro2); }
         else { kM[ko] = Sx; kM[ko + 1] = Sy; kM[ko + 2] = Sz; kB[k] = 0.75 * sm(ana2 * 2.2) * (1 - 0.7 * tel2); }
         kKap[k] = kap; kAoC[k] = kap * (1 - ana2);
         if (p < 10) { kTc[ko] = 0; kTc[ko + 1] = 0; kTc[ko + 2] = 0; kTs[k] = RJ; kRep[k] = rep; kOw[k] = 1; kSkrij[k] = sis; }
@@ -1245,7 +1261,7 @@ export function zgradi(THREE, ctx = {}) {
     };
     const RF = 0.0024, MI = p < 8;
     const ga = MI ? ramp(p, 3.3, 4.2) : ramp(p, 8.35, 8.9), gp = MI ? ramp(p, 4.6, 5.1) : ramp(p, 8.5, 9.0);
-    const gk = MI ? ramp(p, 5.05, 5.5) : ramp(p, 9.0, 9.45), ugas = MI ? 1 - ramp(p, 7.0, 7.6) : 1 - ramp(p, 10.9, 11.5);
+    const gk = MI ? ramp(p, 5.05, 5.5) : ramp(p, 9.0, 9.45), ugas = MI ? 1 - ramp(p, 6.9, 7.3) : 1 - ramp(p, 10.9, 11.3);
     const pari = MI ? 1 : 2;
     for (let par = 0; par < pari; par++) {
       const pa = MI ? 0 : par, pb = MI ? 1 : par + 2;
@@ -1329,7 +1345,7 @@ export function zgradi(THREE, ctx = {}) {
   const dPredvajaj = { tip: "stikalo", id: "predvajaj", oznaka: "Predvajaj", vrednost: false, ob: (v) => { igra = !!v; dPredvajaj.vrednost = igra; cilj = null; cakaj = 0; if (igra && p >= N - 0.001) nastavi(0); } };
   const dLega = {
     tip: "izbira", id: "lega", oznaka: "Lega parov v metafazi I",
-    moznosti: [["enako", "1M in 2M na isti strani"], ["navzkriz", "1M in 2M na nasprotnih straneh"]],
+    moznosti: [["enako", "M₁ in M₂ na isti strani"], ["navzkriz", "M₁ in M₂ na nasprotnih straneh"]],
     vrednost: lega, vidno: () => p >= 5, ob: (v) => { lega = v === "navzkriz" ? "navzkriz" : "enako"; dLega.vrednost = lega; posodobi(); },
   };
   function ustavi() { igra = false; dPredvajaj.vrednost = false; }

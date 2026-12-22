@@ -10,7 +10,7 @@ export const info = {
   naslov: "Nefron",
   podrocje: "organi",
   predmet: "BIO",
-  opis: "Nefron je osnovna enota ledvice; vsaka ledvica jih ima okoli milijon. V glomerulu se iz krvi precedi primarni seč, v cevkah se večina vode in snovi vrne v kri, ostanek odteče po zbiralcu. Glomerul je narisan povečan, Henlejeva zanka pa močno skrajšana: v resnici je nefron dolg nekaj centimetrov.",
+  opis: "Nefron je osnovna enota ledvice; vsaka ledvica jih ima okoli milijon. V glomerulu se iz krvi precedi primarni seč, v cevkah se večina vode in snovi vrne v kri, ostanek odteče po zbiralcu. Glomerul je narisan povečan, cevke, posebno Henlejeva zanka, pa močno skrajšane: v resnici je nefron dolg nekaj centimetrov.",
   poskusi: "Sledi rumenim kapljicam od glomerula do zbiralca: skozi katere dele gredo?",
   merilo: { m: 1.73e-3, oznaka: "1,7 mm" },
 };
@@ -249,13 +249,14 @@ export function zgradi(THREE, ctx = {}) {
   }
   const vzdolz = (k, R, n) => Array.from({ length: n }, (_, i) => [k.getPointAt(i / (n - 1)), R]);
   const RP = 27, RD = 19;
+  // zvitemu delu sledi ravni del, ki sega v zunanjo sredico; šele tam se začne tanki krak
   const kPct = krivulja(zgosti(
     [VRAT.clone().addScaledVector(SP, -12), VRAT.clone().addScaledVector(SP, 34), [-330, 470, 40], [-400, 590, 60], [-350, 740, 40], [-220, 800, 10], [-80, 800, -40], [-190, 760, -130], [-330, 640, -110], [-380, 480, -80], [-300, 385, -30], [-232, 350, 0], [-226, 316, 0]],
-    3300, RP, [[-520, 60], [345, 870], [-190, 130]], [[G, RK], ...vzdolz(EFF, 14, 8), [MD, 40]], 11));
+    3300, RP, [[-520, 60], [345, 870], [-190, 130]], [[G, RK], ...vzdolz(EFF, 14, 8), [MD, 40]], 11).concat([V(-225, 285, 1), V(-223, 246, 2), V(-221, 206, 2)]));
   const kDct = krivulja(zgosti(
     [MD, [58, 690, 26], [90, 740, 60], [190, 790, 60], [280, 730, 20], [230, 650, -40], [170, 720, -60], [250, 820, -40], [340, 800, -20], [372, 772, -20]],
     1250, RD, [[72, 335], [560, 885], [-120, 120]], [[G, RK], ...vzdolz(AFF, 20, 14), ...vzdolz(EFF, 13, 8), ...vzdolz(CD, 34, 30)], 5));
-  const kTanki = krivulja([[-226, 316, 0], [-222, 236, 2], [-212, 60, 4], [-196, -200, 0], [-176, -400, 0], [-132, -492, 0], [-88, -404, 0], [-62, -210, 0], [-36, 0, 0], [-14, 120, 0]]);
+  const kTanki = krivulja([[-221, 206, 2], [-218, 150, 3], [-212, 60, 4], [-196, -200, 0], [-176, -400, 0], [-132, -492, 0], [-88, -404, 0], [-62, -210, 0], [-36, 0, 0], [-14, 120, 0]]);
   const kDebeli = krivulja([[-14, 120, 0], [8, 220, 0], [48, 360, 4], [80, 480, 6], [76, 580, 4], MD]);
 
   // ---------- barve in materiali ----------
@@ -328,7 +329,7 @@ export function zgradi(THREE, ctx = {}) {
     const W = POGLED.clone().addScaledVector(SP, -POGLED.dot(SP)).normalize(), D = SP.clone().cross(W), n = hi ? 84 : 36;
     for (let i = 0; i <= n; i++) {
       const f = 0.2 + (i / n) * (Math.PI - 0.2 - 0.05), os = -Math.cos(f) * RK, rk = Math.sin(f) * RK;
-      const vrat = smoothstep(f, 2.55, 3.05), r = lerp(rk, Math.max(rk, RP), vrat) + (f > 2.7 ? 0 : 0);
+      const vrat = smoothstep(f, 2.55, 3.05), r = lerp(rk, Math.max(rk, RP), vrat);
       const P = G.clone().addScaledVector(SP, lerp(os, os + 26, vrat)), c = 0.36 / Math.max(0.01, Math.sin(f));
       kapsOb.push({ P, T: SP, W, D, l: f * RK, t: i / n, r, ri: Math.min(r - 6.5, lerp(r - 7, RP * 0.6, vrat)), h: c < 1 && f < 2.6 ? Math.acos(c) : 0 });
     }
@@ -337,7 +338,7 @@ export function zgradi(THREE, ctx = {}) {
   {
     const zu = B(0xe9b79f), pc = B(0xe88a5c), no = B(0xf1c6b4), rb = B(0xfff0e4), rt = B(0xd99a86);
     const m = (x) => smoothstep(x.t, 0.86, 1);
-    cevka(kapsZ, kapsOb, { nO: hi ? 36 : 24, nI: hi ? 26 : 16, celica: 30, zun: (x) => _c.copy(zu).lerp(pc, m(x)).clone(), not: (x) => _c.copy(no).lerp(pc, m(x)).clone(), rob: (x, q) => _c.copy(rb).lerp(rt, q < 0.1 || q > 0.9 ? 0.6 : 0).clone() });
+    cevka(kapsZ, kapsOb, { nO: hi ? 32 : 24, nI: hi ? 22 : 16, celica: 30, zun: (x) => _c.copy(zu).lerp(pc, m(x)).clone(), not: (x) => _c.copy(no).lerp(pc, m(x)).clone(), rob: (x, q) => _c.copy(rb).lerp(rt, q < 0.1 || q > 0.9 ? 0.6 : 0).clone() });
   }
 
   // ---------- cevka ----------
@@ -345,7 +346,7 @@ export function zgradi(THREE, ctx = {}) {
   {
     const ob = obroci(kPct, kor), L = ob[ob.length - 1].l;
     const okna = vidni(ob, RP, ozadje, 4, 330).filter(([a]) => a > 40);
-    naredi("pct", ob, (x) => lerp(RP, 22, smoothstep(x.l, L - 220, L)), 0.6, okna, 0.98, BARVE.pct, { konca: ["zaobli", "zaobli"] });
+    naredi("pct", ob, (x) => lerp(RP, 14, smoothstep(x.l, L - 48, L)), 0.6, okna, 0.98, BARVE.pct, { konca: ["zaobli", "zaobli"] });
     // ščetkasti rob: mikrovili na notranjem robu prerezane stene in na dnu svetline
     seme = 71;
     for (const x of ob) {
@@ -360,7 +361,7 @@ export function zgradi(THREE, ctx = {}) {
   {
     const ob = obroci(kTanki, kor);
     const L = ob[ob.length - 1].l;
-    naredi("tanki", ob, (x) => 11 + 11 * (1 - smoothstep(x.l, 60, 190)) + 4 * smoothstep(x.l, L - 90, L), (x) => x.r - lerp(9, 3.2, smoothstep(x.l, 60, 190)) - 2.5 * smoothstep(x.l, L - 90, L), [[210, 470], [L / 2 - 60, L / 2 + 170]], 1.05, BARVE.tanki, { nO: hi ? 14 : 9, nI: hi ? 8 : 5, konca: ["zaobli", "zaobli"] });
+    naredi("tanki", ob, (x) => 11 + 3 * (1 - smoothstep(x.l, 0, 44)) + 4 * smoothstep(x.l, L - 90, L), (x) => x.r - lerp(5.6, 3.2, smoothstep(x.l, 0, 44)) - 2.5 * smoothstep(x.l, L - 90, L), [[104, 364], [L / 2 - 60, L / 2 + 170]], 1.05, BARVE.tanki, { nO: hi ? 14 : 9, nI: hi ? 8 : 5, konca: ["zaobli", "zaobli"] });
     const o2 = obroci(kDebeli, kor), L2 = o2[o2.length - 1].l;
     naredi("debeli", o2, (x) => 15 + 3 * smoothstep(x.l, 0, 120), 0.56, [[70, 330]], 1, BARVE.debeli, { nO: hi ? 16 : 10, konca: ["zaobli", "zaobli"] });
     // macula densa: gosto zložena jedra na strani žilnega pola
@@ -369,7 +370,7 @@ export function zgradi(THREE, ctx = {}) {
       for (const k of [-1, 0, 1]) {
         const v = VP.clone().sub(x.P).addScaledVector(POGLED, 46 + k * 16);
         v.addScaledVector(x.T, -v.dot(x.T)).normalize();
-        jedra.push({ p: x.P.clone().addScaledVector(v, 17), q: baza(x.T, v, x.T.clone().cross(v)), s: V(1.9, 3.8, 3), md: true });
+        jedra.push({ p: x.P.clone().addScaledVector(v, 13), q: baza(x.T, v, x.T.clone().cross(v)), s: V(1.9, 3.8, 3), md: true });
       }
     }
     const o3 = obroci(kDct, kor), L3 = o3[o3.length - 1].l;
@@ -511,35 +512,55 @@ export function zgradi(THREE, ctx = {}) {
   // ---------- kapilare: mreža okoli zvitih cevk, vzdolž zanke lasnica za lasnico (vasa recta) ----------
   const kapZ = zbirka(), rdeca = B(0xd9404f), modra = B(0x5f62d2);
   {
-    const ovij = (ob, a, b, R, val, zac, c0, c1) => {
-      const t = [], n = Math.round((b - a) / (hi ? 13 : 20)), du = ob[1].l - ob[0].l;
+    const ovij = (ob, a, b, R, val, zac) => {
+      const t = [], c = [], n = Math.round((b - a) / (hi ? 10 : 14)), du = ob[1].l - ob[0].l;
       for (let i = 0; i <= n; i++) {
-        const l = lerp(a, b, i / n), x = ob[clamp(Math.round((l - ob[0].l) / du), 0, ob.length - 1)];
+        const l = lerp(a, b, i / n), k = clamp(Math.round((l - ob[0].l) / du), 0, ob.length - 1), x = ob[k];
         const f = Math.PI + (Math.PI - x.h - 0.3) * Math.sin(l / val + zac), v = x.W.clone().multiplyScalar(Math.cos(f)).addScaledVector(x.D, Math.sin(f));
-        t.push(x.P.clone().addScaledVector(v, x.r + 2.2));
+        t.push(x.P.clone().addScaledVector(v, x.r + R)); c.push(k);
       }
-      zilica(kapZ, gladko(t, 2), R, c0, c1, { korak: hi ? 18 : 24, n: hi ? 5 : 3 });
+      gladko(t, 2);
+      // glajenje poreže ovinke: vsako točko vrnemo na površje cevke, da se žilica ne ugrezne v steno
+      const d = new THREE.Vector3(), odmik = R + (hi ? 1.2 : 2.2);
+      t.forEach((p, i) => {
+        let m = null, dm = Infinity;
+        for (let k = Math.max(0, c[i] - 3); k <= Math.min(ob.length - 1, c[i] + 3); k++) { const q = p.distanceTo(ob[k].P); if (q < dm) { dm = q; m = ob[k]; } }
+        d.copy(p).sub(m.P).addScaledVector(m.T, -d.dot(m.T));
+        if (d.length() < m.r + odmik) p.addScaledVector(d.clone().normalize(), m.r + odmik - d.length());
+      });
       return t;
     };
-    const Lp = cevi.pct[cevi.pct.length - 1].l, Ld = cevi.dct[cevi.dct.length - 1].l, konec = EFF.getPointAt(1);
-    const p1 = ovij(cevi.pct, 60, Lp - 90, 3.6, 62, 0, rdeca, modra), p2 = ovij(cevi.pct, 60, Lp - 90, 3.6, 62, 2.1, rdeca, modra), p3 = ovij(cevi.pct, 60, Lp - 90, 3.2, 74, 4.2, rdeca, modra);
-    const d1 = ovij(cevi.dct, 50, Ld - 70, 3.4, 48, 0.4, rdeca, modra), d2 = ovij(cevi.dct, 50, Ld - 70, 3.4, 48, 2.6, rdeca, modra);
-    // odvodna arteriola se razcepi v mrežo; venule jo zberejo v veno
+    const narisi = (t, R) => zilica(kapZ, t, R, rdeca, modra, { korak: hi ? 20 : 22, n: hi ? 5 : 3 });
     const blizu = (t, q) => t.reduce((m, p) => (p.distanceTo(q) < m.distanceTo(q) ? p : m), t[0]);
-    for (const t of [p1, p2, p3, d1, d2]) { const c = blizu(t, konec); zilica(kapZ, [konec, konec.clone().lerp(c, 0.5).add(V(0, 8, -12)), c], (s) => 7 - 3.4 * s, rdeca, rdeca); }
-    const vV = VI.getPointAt(0.82), zb = V(300, 868, -128);
-    zilica(kapZ, [vV, V(500, 850, -120), zb, V(80, 872, -150), blizu(p1, V(-60, 830, -150))], (s) => 13 - 8 * s, modra, modra, { n: hi ? 10 : 6 });
-    for (const t of [d1, d2]) { const c = blizu(t, zb); zilica(kapZ, [zb, zb.clone().lerp(c, 0.5).add(V(6, 4, 0)), c], (s) => 6.5 - 3 * s, modra, modra); }
+    const Lp = cevi.pct[cevi.pct.length - 1].l, Ld = cevi.dct[cevi.dct.length - 1].l, konec = EFF.getPointAt(1);
+    // odvodna arteriola: deblo za klobčičem vodi do vasa recta, veje iz njega napajajo oba konca kapilar ob proksimalnem tubulu
+    const VR0 = V(-196, 318, -96), deblo = krivulja([konec, [-90, 760, -178], [-120, 560, -196], [-170, 390, -150], VR0]), debloT = deblo.getSpacedPoints(40);
+    zilica(kapZ, debloT, (s) => 7.5 - 1.5 * s, rdeca, rdeca, { korak: 17 });
+    const veja = (q, c, dv, ba, r0 = 6) => zilica(kapZ, [q, q.clone().lerp(c, 0.5).add(dv), c], (s) => r0 - (r0 - 3.4) * s, ba, ba);
+    // venula zbere kri na sredini proksimalnih in na koncu distalnih kapilar in jo odda veni
+    const zb = V(300, 868, -128), zbP = V(-62, 838, -158);
+    zilica(kapZ, [VI.getPointAt(0.82), V(500, 850, -120), zb, V(80, 872, -150), zbP], (s) => 13 - 7 * s, modra, modra, { n: hi ? 10 : 6 });
+    for (const [R, val, zac] of [[3.6, 62, 0], [3.6, 62, 2.1], [3.2, 74, 4.2]]) {
+      const t = ovij(cevi.pct, 60, Lp - 60, R, val, zac), k = t.indexOf(blizu(t, zbP));
+      narisi(t.slice(0, k + 1), R); narisi(t.slice(k).reverse(), R);
+      for (const q of [t[0], t[t.length - 1]]) veja(blizu(debloT, q), q, V(0, 0, -10), rdeca);
+      veja(zbP, t[k], V(0, 6, -6), modra);
+    }
+    for (const zac of [0.4, 2.6]) {
+      const t = ovij(cevi.dct, 50, Ld - 70, 3.4, 48, zac);
+      narisi(t, 3.4);
+      veja(konec, t[0], V(0, -6, -14), rdeca); veja(zb, t[t.length - 1], V(6, 4, 0), modra);
+    }
     // vasa recta: tri lasnice različnih globin s prečkami
     const vr = [];
     for (const [dx, dz, g] of [[-34, 26, -470], [-30, -30, -380], [40, 30, -300], [34, -28, -430]]) {
       const x1 = (y) => lerp(-184, -226, (y + 480) / 780) + dx * (dx < 0 ? 1 : 0.8), x2 = (y) => lerp(-92, 2, (y + 480) / 780) + (dx < 0 ? -dx * 0.95 : -dx * 0.8);
-      const t = [V(-196 + dx * 0.3, 318, -96)];
+      const t = [VR0.clone()];
       for (let y = 210; y > g + 60; y -= 90) t.push(V(x1(y) + Math.sin(y * 0.03 + dx) * 5, y, dz + Math.cos(y * 0.027) * 5));
       for (let k = 0; k <= 6; k++) { const f = Math.PI * (k / 6); t.push(V(lerp(x1(g), x2(g), (1 - Math.cos(f)) / 2), g + 26 - Math.sin(f) * 44, dz)); }
       for (let y = g + 60; y < 220; y += 90) t.push(V(x2(y) + Math.sin(y * 0.03 + dx) * 5, y, dz + Math.cos(y * 0.03) * 5));
       t.push(V(60, 300, -104));
-      zilica(kapZ, t, 4.4, rdeca, modra, { korak: hi ? 14 : 28, n: hi ? 6 : 4 });
+      zilica(kapZ, t, 4.4, rdeca, modra, { korak: hi ? 17 : 28, n: hi ? 6 : 4 });
       vr.push([x1, x2, dz, g]);
     }
     for (let i = 0; i < 2; i++) for (let y = 150; y > -260; y -= 105) for (const s of [0, 1]) {
@@ -547,7 +568,6 @@ export function zgradi(THREE, ctx = {}) {
       if (y < Math.max(a[3], b[3]) + 60) continue;
       zilica(kapZ, [V(a[s](y), y, a[2]), V((a[s](y) + b[s](y)) / 2 + (i ? 1 : -1) * (s ? -9 : 9), y - 16, 0), V(b[s](y - 30), y - 30, b[2])], 3, c, c);
     }
-    zilica(kapZ, [konec, V(-90, 760, -178), V(-120, 560, -196), V(-170, 390, -150), V(-196, 318, -96)], (s) => 7.5 - 1.5 * s, rdeca, rdeca);
     zilica(kapZ, [V(60, 300, -104), V(200, 330, -120), V(420, 372, -104), VI.getPointAt(0.1)], (s) => 7 + 5 * s, modra, modra, { n: hi ? 10 : 6 });
   }
   const kap = objekt(vGeo(kapZ), M.kap);
@@ -589,13 +609,16 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- tok: kapljice seča po cevki in zbiralcu, voda nazaj v kri, krvničke po žilah ----------
   const POT = [], VODA = []; // VODA: mesta, kjer voda zapušča cevko (kjer jo stena prepušča)
-  const dodaj = (ob, voda, od = 0) => ob.forEach((x, i) => {
+  // odtok: kolikšen delež primarnega seča je do te točke že zapustil cevko (proksimalni tubul ~67 %, padajoči krak ~15 %, konec distalnega in zbiralce ~17 %)
+  const ODTOK = [];
+  const dodaj = (ob, voda, delez, od = 0) => ob.forEach((x, i) => {
     if (x.l < od || i % 2) return;
     POT.push(x.P);
+    ODTOK.push((ODTOK.length ? ODTOK[ODTOK.length - 1] : 0) + (2 * delez) / ob.length);
     for (let k = 0; k < voda; k++) VODA.push(x);
   });
-  for (let i = 0; i < 6; i++) POT.push(G.clone().addScaledVector(SP, lerp(RK * 0.84, RK + 20, i / 5)));
-  dodaj(cevi.pct, 3); dodaj(cevi.tanki.filter((x) => x.t < 0.5), 1); dodaj(cevi.tanki.filter((x) => x.t >= 0.5), 0); dodaj(cevi.debeli, 0); dodaj(cevi.dct.filter((x) => x.t < 0.65), 0); dodaj(cevi.dct.filter((x) => x.t >= 0.65), 1); dodaj(cevi.zbir, 1, 150);
+  for (let i = 0; i < 6; i++) { POT.push(G.clone().addScaledVector(SP, lerp(RK * 0.84, RK + 20, i / 5))); ODTOK.push(0); }
+  dodaj(cevi.pct, 3, 0.67); dodaj(cevi.tanki.filter((x) => x.t < 0.5), 1, 0.15); dodaj(cevi.tanki.filter((x) => x.t >= 0.5), 0, 0); dodaj(cevi.debeli, 0, 0); dodaj(cevi.dct.filter((x) => x.t < 0.65), 0, 0); dodaj(cevi.dct.filter((x) => x.t >= 0.65), 1, 0.04); dodaj(cevi.zbir, 1, 0.13, 150);
   const dol = [0];
   for (let i = 1; i < POT.length; i++) dol.push(dol[i - 1] + POT[i].distanceTo(POT[i - 1]));
   const L = dol[dol.length - 1];
@@ -612,7 +635,8 @@ export function zgradi(THREE, ctx = {}) {
   sij.frustumCulled = false;
   sij.raycast = () => {};
   svet.add(sij);
-  const KRI = [AFF, EFF].map((k) => k.getSpacedPoints(40)).flat(), KA = AI.getSpacedPoints(30), KV = VI.getSpacedPoints(30);
+  // arterija vodi kri od meje s sredico navzven proti površju ledvice, vena nazaj proti sredici
+  const KRI = [AFF, EFF].map((k) => k.getSpacedPoints(40)).flat(), KA = AI.getSpacedPoints(30).reverse(), KV = VI.getSpacedPoints(30).reverse();
   const nKr = hi ? 36 : 20, nZi = hi ? 90 : 60;
   // bikonkaven disk eritrocita
   const krvG = new THREE.LatheGeometry([[0.01, -0.12], [0.72, -0.3], [1, 0], [0.72, 0.3], [0.01, 0.12]].map((p) => new THREE.Vector2(...p)), hi ? 8 : 6);
@@ -628,8 +652,8 @@ export function zgradi(THREE, ctx = {}) {
       while (j < dol.length - 1 && dol[j] < s) j++;
       o.position.copy(POT[j - 1]).lerp(POT[j], (s - dol[j - 1]) / Math.max(1e-6, dol[j] - dol[j - 1]));
       o.quaternion.identity();
-      // kapljica se manjša: večina vode se vrne v kri (v resnici okoli 99 %)
-      o.scale.setScalar(Math.max(3.4, 8.6 - (s / L) * 6.4));
+      // prostornina kapljice pada z izgubo vode (v resnici se je vrne okoli 99 %; najmanjša kapljica je zaradi vidnosti povečana)
+      o.scale.setScalar(Math.max(3.4, 8.6 * Math.cbrt(Math.max(0, 1 - ODTOK[j]))));
       o.updateMatrix(); kaplje.setMatrixAt(i, o.matrix);
     });
     for (let i = 0; i < nV; i++) {
@@ -658,18 +682,18 @@ export function zgradi(THREE, ctx = {}) {
   const naCevi = (id, t) => { const ob = cevi[id], y = ob[Math.round(t * (ob.length - 1))]; return y.P.clone().addScaledVector(y.W, y.r); };
   // točka na najbolj sprednjem delu zvite cevke, da je ne zakrije drug zavoj
   const spredaj = (id) => { const y = cevi[id].reduce((m, x) => (x.h >= m.h - 0.05 && x.P.z > m.P.z ? x : m), cevi[id].find((x) => x.h > 0.6) || cevi[id][0]); return y.P.clone().addScaledVector(y.W, y.r * 0.7); };
-  del("glomerul", "Glomerul", "Glomerulus", "Klopčič kapilar, skozi katerih steno se iz krvi precedi voda z drobnimi snovmi; na dan nastane okoli 180 litrov primarnega seča.", "#e8454f", [tuft], G.clone().add(V(10, -10, RT)));
+  del("glomerul", "Glomerul", "Glomerulus", "Klopčič kapilar, skozi katerih steno se iz krvi precedi voda z drobnimi snovmi; v vseh glomerulih obeh ledvic skupaj nastane na dan okoli 180 litrov primarnega seča.", "#e8454f", [tuft], G.clone().add(V(10, -10, RT)));
   del("podociti", "Podociti", "Podocyti", "Celice z razvejanimi izrastki, ki objamejo kapilare glomerula. Skozi ozke reže med izrastki gredo voda in drobne snovi, krvne celice in velike beljakovine pa ne.", "#9a8fe6", [podo, podoTel], podoT.reduce((m, x) => (x.p.z - Math.hypot(x.p.x - G.x + 50, x.p.y - G.y - 40) > m.z - Math.hypot(m.x - G.x + 50, m.y - G.y - 40) ? x.p : m), podoT[0].p));
-  del("kapsula", "Bowmanova kapsula", "Capsula glomeruli", "Dvoslojna čaša okoli glomerula, ki prestreže primarni seč in ga vodi v cevko.", "#f1c6b4", [kaps, kapsJed, mezangij], G.clone().add(V(-100, 98, 60)));
+  del("kapsula", "Bowmanova kapsula", "Capsula glomeruli", "Dvoslojna čaša okoli glomerula, ki prestreže primarni seč in ga vodi v cevko.", "#f1c6b4", [kaps, kapsJed], G.clone().add(V(-100, 98, 60)));
   del("dovodna", "Dovodna arteriola", "Arteriola glomerularis afferens", "Prinaša kri v glomerul; je širša od odvodne, zato je v glomerulu tlak visok.", "#c92f3d", [aff], AFF.getPointAt(0.45).add(V(0, 0, 18)));
   del("odvodna", "Odvodna arteriola", "Arteriola glomerularis efferens", "Odvaja kri iz glomerula v kapilare okoli cevk.", "#c92f3d", [eff], EFF.getPointAt(0.6), { skrijTocko: true });
-  del("makula", "Macula densa in zrnate celice", "Macula densa", "Kjer se cevka dotakne svojega glomerula, gosto zložene celice zaznavajo sol v seču; zrnate celice v steni dovodne arteriole izločajo renin, ki uravnava krvni tlak.", "#e8a13c", [zrnate, makula], AFF.getPointAt(0.83).add(V(0, 0, 20)));
-  del("pct", "Proksimalni zviti tubul", "Tubulus contortus proximalis", "Najdaljši del cevke s ščetkastim robom; tu se vrne v kri večina vode, vsa glukoza in aminokisline.", "#e88a5c", [mreze.pct], spredaj("pct"));
+  del("makula", "Macula densa in zrnate celice", "Macula densa", "Kjer se cevka dotakne svojega glomerula, gosto zložene celice zaznavajo sol v seču; zrnate celice v steni dovodne arteriole izločajo renin, ki uravnava krvni tlak. Med arteriolama leži zunajglomerulni mezangij.", "#e8a13c", [zrnate, makula, mezangij], AFF.getPointAt(0.83).add(V(0, 0, 20)));
+  del("pct", "Proksimalni tubul", "Tubulus proximalis", "Najdaljši del cevke s ščetkastim robom, najprej zvit, nato raven; tu se vrne v kri večina vode, vsa glukoza in aminokisline.", "#e88a5c", [mreze.pct], spredaj("pct"));
   del("tanki", "Henlejeva zanka (tanki del)", "Pars tenuis ansae nephroni", "Tanka zanka, ki se spusti globoko v sredico; v padajočem kraku voda izhaja iz cevke.", "#ecca92", [mreze.tanki], naCevi("tanki", 0.5));
-  del("debeli", "Debeli del Henlejeve zanke", "Pars recta tubuli distalis", "Naraščajoči krak, ki črpa sol iz seča, vode pa ne prepušča; tako je sredica slana in lahko izsrka vodo iz zbiralc.", "#e0a530", [mreze.debeli], naCevi("debeli", 0.4));
-  del("dct", "Distalni zviti tubul", "Tubulus contortus distalis", "Cevka se vrne k svojemu glomerulu (macula densa) in natančno uravna sol in kislost seča.", "#bdb04a", [mreze.dct], spredaj("dct"));
+  del("debeli", "Debeli del Henlejeve zanke", "Pars recta tubuli distalis", "Naraščajoči krak, ki črpa sol iz seča, vode pa ne prepušča; tako je sredica slana in lahko izsrka vodo iz zbiralc. Na koncu se vrne k svojemu glomerulu (macula densa).", "#e0a530", [mreze.debeli], naCevi("debeli", 0.4));
+  del("dct", "Distalni zviti tubul", "Tubulus contortus distalis", "Zviti del za macula denso; natančno uravna sol in kislost seča.", "#bdb04a", [mreze.dct], spredaj("dct"));
   del("zbiralca", "Zbiralce", "Tubulus colligens", "Vanj se izliva več nefronov; s hormonom ADH telo določi, koliko vode se še vrne v kri. Ostane seč.", "#45aaa2", [mreze.zbir], naCevi("zbir", 0.62));
-  del("kapilare", "Peritubularne kapilare in vasa recta", "Vasa peritubularia et vasa recta", "Kapilare okoli cevk sprejmejo vodo in snovi, ki se vrnejo iz seča v kri.", "#d9404f", [kap], V(-226, 60, 26));
+  del("kapilare", "Peritubularne kapilare in vasa recta", "Vasa peritubularia et vasa recta", "Kapilare okoli cevk sprejmejo vodo in snovi, ki se vrnejo iz seča v kri. Vasa recta imajo v resnici predvsem nefroni ob meji s sredico, model pa oboje pokaže pri enem.", "#d9404f", [kap], V(-226, 60, 26));
   del("zile", "Interlobularna arterija in vena", "Arteria et vena interlobularis", "Žili med ledvičnimi režnjiči: arterija prinaša kri k nefronom, vena jo odvaja.", "#4c63c4", [art, ven], AI.getPointAt(0.55), { skrijTocko: true });
   del("tok", "Primarni seč in seč", "Urina primaria et urina", "Rumene kapljice kažejo pot tekočine; vse manjše so, ker se večina vode vrne v kri (modre kapljice).", "#ffd84a", [kaplje, voda, krvnicke], POT[Math.floor(POT.length * 0.04)], { skrijTocko: true });
 
@@ -686,7 +710,7 @@ export function zgradi(THREE, ctx = {}) {
     pogled: [0.18, 0.12, 1],
     okvir: { sredisce: [0, 0.01, 0], polmer: 0.97 },
     dispose() {
-      group.traverse((x) => x.geometry && x.geometry.dispose());
+      group.traverse((x) => { x.geometry?.dispose(); if (x.isInstancedMesh) x.dispose(); });
       for (const x of odpad) x.dispose();
     },
   };

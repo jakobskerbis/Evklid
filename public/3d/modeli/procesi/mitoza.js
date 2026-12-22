@@ -548,10 +548,10 @@ export function zgradi(THREE, ctx = {}) {
   // ---------- kromosomi: 2 homologna para (dolg in kratek), materin (M) in očetov (O)
   const BARVA_M = new THREE.Color("#F0304E"), BARVA_O = new THREE.Color("#1C7DF2");
   const KR = [
-    { oz: "1M", mati: true, L: 0.29, sc: 0.42, r: 0.024, T: [-0.42, 0.2, 0.12], rad: 0.41, aPro: 0.55, psi: 0.5 },
-    { oz: "1O", mati: false, L: 0.29, sc: 0.42, r: 0.024, T: [0.38, -0.22, 0.14], rad: 0.41, aPro: -0.95, psi: 3.64 },
-    { oz: "2M", mati: true, L: 0.18, sc: 0.31, r: 0.023, T: [0.24, 0.42, -0.16], rad: 0.36, aPro: 2.1, psi: 2.07 },
-    { oz: "2O", mati: false, L: 0.18, sc: 0.31, r: 0.023, T: [-0.27, -0.38, -0.2], rad: 0.36, aPro: 1.25, psi: 5.21 },
+    { oz: "M₁", mati: true, L: 0.29, sc: 0.42, r: 0.024, T: [-0.42, 0.2, 0.12], rad: 0.41, aPro: 0.55, psi: 0.5 },
+    { oz: "O₁", mati: false, L: 0.29, sc: 0.42, r: 0.024, T: [0.38, -0.22, 0.14], rad: 0.41, aPro: -0.95, psi: 3.64 },
+    { oz: "M₂", mati: true, L: 0.18, sc: 0.31, r: 0.023, T: [0.24, 0.42, -0.16], rad: 0.36, aPro: 2.1, psi: 2.07 },
+    { oz: "O₂", mati: false, L: 0.18, sc: 0.31, r: 0.023, T: [-0.27, -0.38, -0.2], rad: 0.36, aPro: 1.25, psi: 5.21 },
   ];
   const NS = visoka ? 144 : 72, NR = visoka ? 12 : 7, KC = visoka ? 4 : 2;
   const NK = 8, OBR = NS + 2 * KC, vKr = OBR * NR + 2;
@@ -602,6 +602,7 @@ export function zgradi(THREE, ctx = {}) {
   };
   krMat.customProgramCacheKey = () => "evklid-kromosomi-ao";
   const kromosomi = izbirno(dinamicno(new THREE.Mesh(krGeo, krMat)));
+  ovojnica.userData.sij = kromosomi.userData.sij = 0.3; // namigni sij (pregledovalnik): poln sij bi zakril vsebino jedra in barvi obeh staršev
   group.add(kromosomi);
 
   // stanje vsake kromatide (k = 2 · kromosom + sestra)
@@ -730,8 +731,8 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- centrosoma: vsak z dvema pravokotnima centriolama (9 trojčkov mikrotubulov)
   const NC = 2, LC = 0.044, RC = 0.0125;
-  const cTriGeo = hr(new THREE.CylinderGeometry(1, 1, 1, visoka ? 7 : 4, 1, false));
-  const cTriMat = fiz({ color: "#F6EEDC", roughness: 0.45, clearcoat: 0.5 });
+  const cTriGeo = hr(new THREE.CylinderGeometry(1, 1, 1, visoka ? 6 : 4, 1, true));
+  const cTriMat = fiz({ color: "#F6EEDC", roughness: 0.45, clearcoat: 0.5, side: THREE.DoubleSide });
   const centriole = izbirno(instance(cTriGeo, cTriMat, NC * 54));
   const pcmMat = fiz({ color: "#FFE19A", roughness: 0.6, transparent: true, depthWrite: false, emissive: new THREE.Color("#4a3500") });
   fresnel(pcmMat, "pcm", 0.05, 0.42, 1.6);
@@ -800,7 +801,7 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- oznake kromosomov
   // velikost oznake sledi velikosti modela na zaslonu, a ostane berljiva (17–26 px visoka)
-  const _cp = new V3(), _sp = new V3(), _vel = new THREE.Vector2();
+  const _cp = new V3(), _sp = new V3(), _tp = new V3(), _vel = new THREE.Vector2();
   function velikostOznake(renderer, scene, camera) {
     if (!camera.isPerspectiveCamera) return;
     renderer.getSize(_vel);
@@ -809,6 +810,17 @@ export function zgradi(THREE, ctx = {}) {
     const enota = H / (tf * (_cp.distanceTo(_sp) || 1));
     const sy = (cl(0.05 * enota, 17, 26) * tf) / H;
     this.scale.set(sy * 2, sy, 1);
+    // oznaki, ki bi se na zaslonu prekrili, se razmakneta po višini (vsaka za polovico; enota je višina oznake)
+    const h = (sy * H) / tf;
+    _sp.project(camera);
+    let dvig = 0;
+    for (const o of oznake) {
+      if (o === this || !o.visible) continue;
+      _tp.setFromMatrixPosition(o.matrixWorld).project(camera);
+      const dx = (Math.abs(_tp.x - _sp.x) * _vel.x) / 2 / h, dy = ((_sp.y - _tp.y) * H) / 2 / h, raz = 1.05 - Math.abs(dy);
+      if (raz > 0 && dx < 2.3) dvig += (raz / 2) * sm((2.3 - dx) / 0.4) * (dy > 0 || (dy === 0 && this.id > o.id) ? 1 : -1);
+    }
+    this.center.y = 0.5 - dvig;
     this.updateMatrixWorld();
   }
   // M = od matere, O = od očeta; 1 = dolgi par, 2 = kratki par
@@ -891,13 +903,13 @@ export function zgradi(THREE, ctx = {}) {
     // ---- faze kot zvezni parametri
     const rep = ramp(p, 1.05, 1.95);
     const dup = ramp(p, 1.25, 1.85);
-    const kap = ramp(p, 3.0, 3.85) * (1 - ramp(p, 7.15, 8.45));
+    const kap = ramp(p, 3.0, 3.85) * (1 - ramp(p, 7.1, 8.4));
     const brk = ramp(p, 3.9, 4.45);
     const rot = ramp(p, 4.0, 4.95), cong = ramp(p, 4.2, 5.15);
     const ana = ramp(p, 6.0, 6.9), tel = ramp(p, 6.95, 7.7);
-    const refo = ramp(p, 7.2, 7.95);
-    const cs = ramp(p, 3.0, 4.3), polB = ramp(p, 6.15, 7.0), cT = ramp(p, 7.3, 8.4);
-    const ga = ramp(p, 3.1, 3.9), gp = ramp(p, 3.95, 4.55), gk = ramp(p, 4.15, 4.8), ugas = 1 - ramp(p, 7.05, 7.75);
+    const refo = ramp(p, 7.58, 8.08);
+    const cs = ramp(p, 3.0, 4.3), polB = ramp(p, 6.15, 7.0), cT = ramp(p, 6.95, 7.5);
+    const ga = ramp(p, 3.1, 3.9), gp = ramp(p, 3.95, 4.55), gk = ramp(p, 4.15, 4.8), ugas = 1 - ramp(p, 6.9, 7.3);
     const kv = ramp(p, 3.85, 4.2) * (1 - ramp(p, 7.1, 7.6));
     const loceni = p >= 6;
 
@@ -939,7 +951,7 @@ export function zgradi(THREE, ctx = {}) {
       if (i && cs === 0) { x = lerp(A0x, A0x + 0.06, dup); y = lerp(A0y, A0y + 0.0, dup); z = lerp(A0z, A0z - 0.02, dup); }
       const sg = i ? 1 : -1;
       x += sg * 0.09 * polB;
-      x = lerp(x, sg * 0.53, cT); y = lerp(y, 0.25, cT); z = lerp(z, 0.1, cT);
+      x = lerp(x, sg * 0.53, cT); y = lerp(y, 0.26, cT); z = lerp(z, 0.1, cT);
       cenPos[i * 3] = x; cenPos[i * 3 + 1] = y; cenPos[i * 3 + 2] = z;
       cenSk[i] = i ? sm(dup * 1.4) : 1;
     }

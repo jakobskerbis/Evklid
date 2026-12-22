@@ -295,7 +295,7 @@ export function odpriModel(el, mod, opts = {}) {
       toneMapped: false,
     });
     if (izv.clippingPlanes?.length) mat.clippingPlanes = izv.clippingPlanes;
-    mat.userData.moc = izv.transparent ? 0.3 : 1; // prosojna ovojnica (jedro) s polnim sijem zakrije, kar je v njej
+    mat.userData.moc = m.userData.sij ?? 1; // model sme oslabiti sij dela, ki bi zakril, kar je v njem (jedrna ovojnica)
     const o = new THREE.Mesh(m.geometry, mat);
     o.userData.k3Sij = true;
     o.raycast = () => {};
