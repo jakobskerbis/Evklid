@@ -246,7 +246,7 @@ function piramida(level, r) {
     const need = top / (eff / 100) ** steps;
     const who = steps === 2 ? "mesojedec (drugi potrošnik)" : "končni plenilec (tretji potrošnik)";
     return {
-      text: `${who[0].toUpperCase() + who.slice(1)} v enem letu z hrano prejme ${top} kJ energije. Na vsako višjo trofično raven preide ${eff} % energije, od proizvajalcev do njega so ${steps} ${steps === 2 ? "koraka" : "koraki"} prenosa. Koliko energije morajo v tem času vezati proizvajalci?`,
+      text: `${who[0].toUpperCase() + who.slice(1)} v enem letu s hrano prejme ${top} kJ energije. Na vsako višjo trofično raven preide ${eff} % energije, od proizvajalcev do njega so ${steps} ${steps === 2 ? "koraka" : "koraki"} prenosa. Koliko energije morajo v tem času vezati proizvajalci?`,
       answer: num(need, "kJ", 0, [[top * (100 / eff) * steps, "Pri vsakem koraku se energija deli z deležem: množi s 100/" + eff + " tolikokrat, kolikor je korakov."], [top * (100 / eff), "Med proizvajalci in tem potrošnikom je več kot en korak."]]),
       hint: "Pojdi po verigi navzdol: vsaka nižja raven ima 100/" + eff + "-krat več energije.",
       data: { given: [`E_{\\text{potrošnik}} = ${top}\\ \\mathrm{kJ}`, `\\eta = ${eff}\\ \\%`, `n = ${steps}`], find: ["E_{\\text{proizvajalci}}"] },
