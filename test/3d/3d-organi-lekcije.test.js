@@ -91,11 +91,13 @@ test("organi: v lekcijah OŠ so razlage delov na ravni OŠ, drugje po profilu", 
   assert.match(fs.readFileSync(new URL("../../public/3d/sim.js", import.meta.url), "utf8"), /raven: opts\.raven/);
 });
 
-test("telefon: gumbi odra v lekciji so pod pasom s stikali (pas je širok skoraj kot oder in bi jih prekril)", () => {
+test("pas s stikali v lekciji ne prekrije okroglih gumbov: na telefonu je pod odrom, na ozkem odru so gumbi vrstico nižje", () => {
   const css = fs.readFileSync("public/3d/3d.css", "utf8");
+  assert.match(css, /\.k3-organ :is\(\.k3-plosca, \.k3-spodaj\) > \.k3-nadzor \{ position: static;/);
   const pas = css.match(/\.k3-organ \.k3-nadzor \{[^}]*top: (\d+)px/);
-  const gumbi = css.match(/@media \(max-width: 480px\) \{[^@]*?\.k3-organ:not\(\.k3-stran-pregled\) \.k3-orodja \{ top: (\d+)px/);
+  const gumbi = css.match(/@container k3oder \(max-width: (\d+)px\) \{[^@]*?\.k3-orodja \{ top: (\d+)px/);
   assert.ok(pas && gumbi, "pravili za pas in gumbe manjkata");
-  // pas: stikalo 40 px + 2 × 4 px odmika + 2 × 1 px roba
-  assert.ok(Number(gumbi[1]) >= Number(pas[1]) + 50, `gumbi pri ${gumbi[1]} px se prekrivajo s pasom`);
+  // pas je širok do ~305 px, štirje gumbi z odmikom ~215 px; pas je visok 50 px (stikalo 40 + odmik 8 + rob 2)
+  assert.ok(Number(gumbi[1]) >= 305 + 215, `pravilo velja le do ${gumbi[1]} px`);
+  assert.ok(Number(gumbi[2]) >= Number(pas[1]) + 50, `gumbi pri ${gumbi[2]} px se prekrivajo s pasom`);
 });

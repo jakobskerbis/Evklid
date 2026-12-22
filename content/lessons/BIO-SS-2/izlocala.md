@@ -54,7 +54,7 @@ V simulaciji spodaj »Dušikovi odpadki živali« razvrsti živali po odpadku, k
 | drugi zviti kanalček | **sekrecija** (dodajanje): v seč gredo še ioni $\mathrm{H^+}$ in $\mathrm{K^+}$ ter nekatera zdravila |
 | zbiralna cevka | vrne se toliko vode, kot določi hormon ADH (več o njem spodaj); nastane končni seč |
 
-V simulaciji spodaj »3D: Nefron« sledi rumenim kapljicam od glomerula do zbiralne cevke (v modelu »Zbiralce«) in poišči dele iz tabele (prvi zviti kanalček je v modelu »Proksimalni tubul«, drugi »Distalni zviti tubul«). Opazi, da Henlejeva zanka sega iz skorje globoko v sredico. V simulaciji »3D: Ledvica« vklopi »Prerez« in na seznamu delov izberi skorjo, piramide sredice in ledvični meh, iz katerega vodi sečevod.
+V simulaciji spodaj »3D: Nefron« sledi rumenim kapljicam od glomerula do zbiralne cevke (v modelu »Zbiralce«) in poišči dele iz tabele (Bowmanova ovojnica je v modelu »Bowmanova kapsula«, prvi zviti kanalček »Proksimalni tubul«, drugi »Distalni zviti tubul«). Opazi, da Henlejeva zanka sega iz skorje globoko v sredico. V simulaciji »3D: Ledvica« vklopi »Prerez« in na seznamu delov izberi skorjo, piramide sredice in ledvični meh, iz katerega vodi sečevod.
 
 Tekočini, ki pride v Bowmanovo ovojnico, rečemo **primarni seč** ali filtrat. Pri sladkorni bolezni je glukoze v krvi toliko, da je kanalčki ne vrnejo vse, zato se pojavi v seču.
 

@@ -589,7 +589,12 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-stikalo { cursor: pointer; }
 .k3-deli-vsi { display: none; font-weight: 600; }
 /* stikala organa v plošči pod odrom (telefon): brez lebdenja */
-.k3-organ .k3-plosca > .k3-nadzor { position: static; align-self: flex-start; }
+.k3-organ :is(.k3-plosca, .k3-spodaj) > .k3-nadzor { position: static; align-self: flex-start; }
+/* organ v lekciji: na ozkem odru bi pas s stikali prekril okrogle gumbe, zato so ti vrstico nižje */
+.k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj { container: k3oder / inline-size; }
+@container k3oder (max-width: 600px) {
+  .k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj:has(> .k3-nadzor) .k3-orodja { top: 72px; }
+}
 .k3 .k3-podrobnosti-gumb { width: 100%; min-height: 52px; justify-content: center; gap: 10px; font-size: 1rem; font-weight: 600; background: var(--k3-povrsina); }
 .k3-nalaganje {
   position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; width: min(300px, calc(100% - 32px)); padding: 18px 20px;
@@ -640,8 +645,6 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-stran-pregled .k3-orodja { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
 .k3-organ.k3-stran-pregled .k3-oder-ovoj { min-height: 300px; }
 @media (max-width: 480px) {
-  /* organ v lekciji na telefonu: ponastavitev pod pasom s stikali, da je pas ne prekrije */
-  .k3-organ:not(.k3-stran-pregled) .k3-orodja { top: 72px; }
   .k3-stran-pregled .k3-orodja { gap: 6px; top: 10px; right: 10px; }
   .k3-stran-pregled .k3-orodja .k3-krog { width: 40px; height: 40px; min-height: 40px; }
   /* telefon: deli v več vrstah (brez vodoravnega drsenja), najprej skupine in prvih 6 delov, ostali za »Pokaži vse« */
