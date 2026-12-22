@@ -243,6 +243,8 @@ export function vrnitev3d(naslov, oznaka) {
 export function lessonFromTopic(v) {
   fromTopic = v?.id && typeof v.nazaj === "function" ? v : null;
 }
+/** Naloga, iz katere je lekcija odprta (ali null). */
+export const izNaloge = () => fromTopic;
 /** Ime teme za gumb ← v glavi lekcije (textbook.js), če je lekcijo odprla naloga; sicer null. */
 export const vrnitevLekcije = (id) => (id && fromTopic?.id === id ? fromTopic.ime : null);
 /** Zapre lekcijo in pokaže nalogo; lekcija ostane odprta v Učbeniku. Vrne false, če lekcije ni odprla naloga. */

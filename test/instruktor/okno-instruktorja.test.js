@@ -111,7 +111,7 @@ test("choice buttons: parsed from <<IZBIRE [...]>>, hidden from the student, kep
 
 test("choice buttons: web and app show them under the last answer, a tap sends, typed text is kept", () => {
   const app = readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
-  assert.match(app, /if \(doneData\?\.choices && bubble\.isConnected && !bubble\.nextElementSibling\) \{[^}]*addChoices\(bubble, doneData\.choices\);/, "le, če učenec še ni poslal novega sporočila");
+  assert.match(app, /if \(doneData\?\.choices && bubble\.isConnected && !bubble\.nextElementSibling\) addChoices\(bubble, doneData\.choices\);/, "le, če učenec še ni poslal novega sporočila");
   assert.match(app, /if \(text && info\?\.choices\) addChoices\(el, info\.choices\);/);
   assert.match(app, /querySelectorAll\("\.full-btn, \.choice-row"\)\.forEach\(\(x\) => x\.remove\(\)\)/, "gumbi izginejo ob pošiljanju");
   const fn = app.slice(app.indexOf("function addChoices("), app.indexOf("\n}\n", app.indexOf("function addChoices(")));

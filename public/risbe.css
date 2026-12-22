@@ -5,7 +5,7 @@
 .risba figcaption { margin-top: 4px; font-size: 0.9em; color: var(--muted, #566070); }
 .risba-opis { font-style: italic; color: var(--muted, #566070); }
 /* direction: ltr: v jezikih, pisanih z desne (arabščina), bi se sicer napisi zasidrali na napačno stran in minus bi stal za številom. */
-.rs { display: inline-block; width: 100%; height: auto; color: var(--text, #1c2233); overflow: visible; direction: ltr; }
+.rs { display: inline-block; max-width: 100%; height: auto; /* širina je v atributu width (ZOOM) */ color: var(--text, #1c2233); overflow: visible; direction: ltr; }
 .rs .a { --c: var(--accent, #2353d1); }
 .rs .b { --c: var(--warm, #b0500a); }
 .rs .c { --c: var(--ok, #1e7a4c); }

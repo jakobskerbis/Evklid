@@ -1,6 +1,8 @@
 // Pomožne funkcije ob nalogi (public/naloga-ux.js) in pot nazaj iz lekcije (public/uci-se.js) brez brskalnika.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import { fetchThroughRestart } from "../../public/restart-retry.js";
 
 const noop = () => {};
 globalThis.document ??= { documentElement: { lang: "sl", dataset: {}, style: { setProperty: noop }, setAttribute: noop, classList: { toggle: noop, add: noop, remove: noop, contains: () => false } }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener: noop, body: { classList: { contains: () => false } } };
@@ -10,13 +12,21 @@ globalThis.addEventListener ??= noop;
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener: noop });
 globalThis.localStorage ??= { getItem: () => null, setItem: noop, removeItem: noop };
 
-const { casovno, zasedi, oznaciIzbiro } = await import("../../public/naloga-ux.js");
+const { zasedi, oznaciIzbiro } = await import("../../public/naloga-ux.js");
 const { lessonFromTopic, vrnitevLekcije, nazajNaNalogo, leaveUci } = await import("../../public/uci-se.js");
 
-test("casovno: odgovor in napaka gresta skozi, brez odgovora pride napaka (UX-132)", async () => {
-  assert.equal(await casovno(Promise.resolve(7), 50), 7);
-  await assert.rejects(casovno(Promise.reject(new Error("x")), 50), /^Error: x$/);
-  await assert.rejects(casovno(new Promise(() => {}), 10), (e) => e.iztek === true && e.message.length > 5);
+test("rok: prekinjena zahteva, ne pa čakanje med objavo; odgovor ne gre na strežnik dvakrat (UX-132)", async () => {
+  const busy = (r) => r.status === 502;
+  let klici = 0;
+  const visi = (u, { signal }) => (klici++, new Promise((_, ne) => signal.addEventListener("abort", () => ne(new Error("abort")))));
+  assert.equal(await fetchThroughRestart("/x", {}, { busy, fetchFn: visi, rok: 10 }), null);
+  assert.equal(klici, 1);
+  // Objava: ponovni poskusi trajajo dlje od roka, odgovor vseeno pride v istem klicu.
+  const odgovori = [502, 502, 502, 200];
+  const res = await fetchThroughRestart("/x", {}, { busy, fetchFn: async () => ({ status: odgovori.shift() }), rok: 10, delays: [8, 8, 8] });
+  assert.equal(res.status, 200);
+  const vad = fs.readFileSync("public/vadnica.js", "utf8");
+  for (const pot of ["practice/next", "/hint", "/answer", "/competition", "/exams"]) assert.match(vad, new RegExp(`${pot}[^\\n]*rok: CAKAJ_MS`), pot);
 });
 
 test("zasedi: gumb je takoj onemogočen, po sprostitvi enak kot prej (UX-133)", () => {
@@ -43,6 +53,9 @@ test("oznaciIzbiro: napačna izbira in ob rešitvi pravilna možnost (UX-157)", 
   assert.deepEqual(stanje(), ["", "bad", "right"]);
   oznaciIzbiro(card, "2", { correct: true });
   assert.deepEqual(stanje(), ["", "", "right"]);
+  // Že preverjena naloga (izgubljen odgovor): izid velja za prejšnjo izbiro, napačna nova ne sme biti zelena.
+  oznaciIzbiro(card, "0", { correct: true, correctIndex: 2 });
+  assert.deepEqual(stanje(), ["bad", "", "right"]);
 });
 
 test("lekcija iz naloge: vrnitev velja enkrat in le iz iste lekcije; odhod iz »Uči se« jo pozabi (UX-128)", () => {
