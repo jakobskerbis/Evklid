@@ -165,16 +165,25 @@ class Oder {
 // ---------------------------------------------------------------- krmilnik za en poskus
 // fotoPoskus(ime, svg, el, ponovno): risi(narisi) → true, če je fotografija narisana; false → motor nariše risbo.
 export function fotoPoskus(poskus, svg, el, ponovno, okna) {
-  let oder = null, cakam = false, pokvarjen = false; // pokvarjen: sloj manjka (npr. brez povezave) → risba do naslednjega vklopa
+  // pokvarjen: sloj manjka (npr. brez povezave) → risba do naslednjega vklopa; znova: po neuspelem nalaganju šele čez 10 s (motorji rišejo do 10-krat na sekundo)
+  let oder = null, cakam = false, pokvarjen = false, znova = 0, kazi = () => {};
   const zacni = () => {
-    if (oder || cakam || pokvarjen || !fotoVklopljen()) return;
+    if (oder || cakam || pokvarjen || Date.now() < znova || !fotoVklopljen()) return;
     cakam = true;
     nalozi(poskus).then((p) => {
-      oder = new Oder(svg, p, okna);
-      oder.napaka = () => { if (!oder) return; oder = null; pokvarjen = true; paketi.delete(poskus); ponovno(); };
+      const moj = (oder = new Oder(svg, p, okna));
+      moj.napaka = () => {
+        if (oder !== moj) return; // pozna napaka že zamenjane fotografije
+        moj.g.remove(); // nekateri motorji počistijo le svojo plast, fotografija bi ostala čez risbo
+        oder = null;
+        pokvarjen = true;
+        paketi.delete(poskus);
+        kazi();
+        ponovno();
+      };
       cakam = false;
       ponovno();
-    }, () => { cakam = false; });
+    }, () => { cakam = false; znova = Date.now() + 10000; });
   };
   if (el) {
     queueMicrotask(() => {
@@ -184,8 +193,8 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       const napis = h("span", {}, t("sim.lab.foto"));
       const btn = h("button", { type: "button", class: "lab-foto-gumb", "aria-pressed": String(fotoIzbran()), html: icon("camera") }, napis);
       prevodi.then(() => (napis.textContent = t("sim.lab.foto"))); // gumb lahko nastane, preden je i18n.js naložen
-      const kazi = () => btn.setAttribute("aria-pressed", String(fotoIzbran()));
-      btn.addEventListener("click", () => { pokvarjen = false; pisi(fotoIzbran() ? "0" : "1"); kazi(); zacni(); ponovno(); });
+      kazi = () => btn.setAttribute("aria-pressed", String(fotoIzbran() && !pokvarjen));
+      btn.addEventListener("click", () => { pisi(fotoIzbran() && !pokvarjen ? "0" : "1"); pokvarjen = false; znova = 0; kazi(); zacni(); ponovno(); });
       ctl.prepend(btn);
     });
   }
@@ -193,7 +202,7 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
   return {
     get pripravljen() { return !!oder && fotoVklopljen(); },
     risi(narisi) {
-      if (!fotoVklopljen()) return svg.classList.remove("lab-foto-on"), false;
+      if (!fotoVklopljen()) return oder?.g.remove(), svg.classList.remove("lab-foto-on"), false;
       if (!oder) return svg.classList.remove("lab-foto-on"), zacni(), false;
       oder.zacni();
       svg.classList.add("lab-foto-on");

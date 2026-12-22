@@ -5,7 +5,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
+import { createRequire } from "node:module";
 import SL from "../../public/i18n/sl.js";
 import { fotoVklopljen, fotoIzbran, vodnikiKroga, visinaIzProstornine, eksponent, gostota, velikostStevilk, OKNA_TITRACIJA, OKNA_DOKAZ, OKNA_KROG } from "../../public/sim/foto.js";
 import { BIRETA } from "../../public/sim/lab-model-titracija.js";
@@ -489,5 +491,42 @@ test("kovine: brizga, posodi in kovina v merilu; bat, barve in količina kovine 
     assert.ok(m.sloji[`${pre}-${pos}-${o}`], `${pre}-${pos}-${o}`);
     if (o !== "prah") assert.ok(m.sloji[`${pre}-${pos}-${o}-id`]?.brezIzgub, `${pre}-${pos}-${o}-id brez izgub`);
     assert.equal(K.obseg[`${pre}-${pos}-${o}`].length, 3);
+  }
+});
+
+test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotografije, vklop jo naloži znova", { timeout: 120000 }, async (t) => {
+  let chromium;
+  try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { return t.skip("Playwright ni nameščen"); }
+  const b = await chromium.launch().catch(() => null);
+  if (!b) return t.skip("Chromium ni nameščen");
+  const VRSTE = { ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".avif": "image/avif" };
+  const srv = http.createServer((q, r) => {
+    const u = q.url.split("?")[0];
+    if (u === "/t.html") return r.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end('<!doctype html><link rel="stylesheet" href="/textbook.css"><div id="m"></div>');
+    const f = path.join(path.resolve("public"), path.normalize(u));
+    if (!f.startsWith(path.resolve("public")) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.writeHead(404).end();
+    r.writeHead(200, { "content-type": VRSTE[path.extname(f)] || "application/octet-stream" }).end(fs.readFileSync(f));
+  });
+  await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
+  t.after(async () => { await b.close(); srv.close(); });
+  // sloj, ki manjka: pri plamenski ga stanje potrebuje takoj, pri kovinah je v osnovnem prikazu
+  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"]]) {
+    const p = await b.newPage();
+    await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
+    await p.evaluate(async (e) => { const { mountSim } = await import("/sim/index.js"); await mountSim(e, document.getElementById("m"), {}); }, id);
+    const slike = (n) => p.waitForFunction((n) => (document.querySelectorAll(".demo-svg g.lab-foto").length === n), n);
+    const gumb = p.locator(".lab-foto-gumb");
+    await slike(1);
+    await gumb.evaluate((e) => e.click());
+    await slike(0);
+    await p.route(new RegExp(`/${sloj}@`), (r) => r.abort());
+    await gumb.evaluate((e) => e.click());
+    await p.waitForFunction(() => document.querySelector(".lab-foto-gumb").getAttribute("aria-pressed") === "false");
+    await slike(0);
+    await p.unroute(new RegExp(`/${sloj}@`));
+    await gumb.evaluate((e) => e.click()); // en klik: poskusi znova
+    await slike(1);
+    assert.equal(await gumb.getAttribute("aria-pressed"), "true", id);
+    await p.close();
   }
 });
