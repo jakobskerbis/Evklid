@@ -48,6 +48,9 @@ import { EXAM_GAP_KEM } from "./generators/exam-gap-kem.js";
 import { EXAM_GAP_BIO } from "./generators/exam-gap-bio.js";
 import { OBLIKE_MAT_OS } from "./generators/oblike-mat-os.js";
 import { OBLIKE_FIZ_OS } from "./generators/oblike-fiz-os.js";
+import { OBLIKE_KEM_OS8 } from "./generators/oblike-kem-os8.js";
+import { OBLIKE_KEM_SNOVI } from "./generators/oblike-kem-snovi.js";
+import { OBLIKE_KEM_OS9 } from "./generators/oblike-kem-os9.js";
 import { baseTopicIds } from "../vsebina/curriculum.js";
 
 export const GENERATORS = [
@@ -86,6 +89,9 @@ export const GENERATORS = [
   // Dodatne oblike nalog za OŠ matematiko in fiziko (teme z eno samo obliko naloge na kaki ravni).
   ...OBLIKE_MAT_OS,
   ...OBLIKE_FIZ_OS,
+  ...OBLIKE_KEM_OS8,
+  ...OBLIKE_KEM_SNOVI,
+  ...OBLIKE_KEM_OS9,
   // Tekmovanja (razdelek »Tekmovanja«): samo težje naloge v slogu tekmovanj.
   ...TEK_MAT_OS,
   ...TEK_MAT_SS,
