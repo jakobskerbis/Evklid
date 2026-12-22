@@ -72,6 +72,8 @@ Stiku med dvema celicama pravimo **sinapsa**. Tam končič izloči kemično snov
 
 Možgani imajo več delov. **Veliki možgani** skrbijo za mišljenje, spomin, zaznavanje in zavestne gibe. **Mali možgani** usklajujejo gibe in ravnotežje. **Možgansko deblo** uravnava dihanje in srčni utrip, tudi ko spiš. Ko zavestno ujameš kovanec, ki se kotali s pulta, gre signal skozi velike možgane. Tak odziv traja okoli $0{,}2\,\mathrm{s}$, mnogo dlje kot refleks.
 
+V simulaciji spodaj »3D: Možgani« vklopi »Prerez« in poišči velike možgane, male možgane in možgansko deblo. Opazi, da se deblo nadaljuje navzdol, proti hrbtenjači.
+
 **Drugi primer: pozabljena denarnica.** Na blagajni sežeš v žep, denarnice ni. Srce začne razbijati, dlani se potijo, dihaš hitreje. Občutek traja še nekaj minut, tudi ko denarnico najdeš v drugem žepu.
 
 Možgani so prek živcev spodbudili **nadledvični žlezi**, ki sedita na vrhu ledvic. Ti izločita v kri **adrenalin**. Kri ga v manj kot minuti raznese po vsem telesu. Srce, pljuča in mišice se odzovejo in telo je pripravljeno na napor. Adrenalin se razgradi šele čez nekaj minut, zato učinek traja dlje.

@@ -60,6 +60,8 @@ V eni uri bi izgubil okoli $7{,}5\,\mathrm{L}$ tekočine ($180 : 24$), torej ve�
 
 Razlika je ena sama: v črevesu snov pride v kri prvič, v ledvici se vrača. Kar ostane v kanalčku, je **končni seč**, okoli $1{,}5\,\mathrm{L}$ na dan. Iz kanalčkov se zbira v **ledvičnem mehu**, votlem delu na notranji strani ledvice, in od tam odteče v sečevod.
 
+V simulaciji spodaj »3D: Nefron« sledi rumenim kapljicam od klobčiča kapilar (v modelu »Glomerul«) po kanalčku naprej. Nato v simulaciji »3D: Ledvica« vklopi »Prerez« ter poišči ledvični meh in sečevod, po katerem seč zapusti ledvico.
+
 | Snov | Kri | Prvotni seč | Končni seč |
 |---|---|---|---|
 | krvničke | da | ne | ne |

@@ -24,6 +24,7 @@ Claudovih omejitvah porabe.
 | Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve vedno na kartici, ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
 | Nič se ne združi v main in ne objavi brez tvoje kartice | 25. 11. 2026 | B1, B11 |
 | Izjema: sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, sme brez kartice (s pregledi po [Pregledu](../pregled.md), popolnoma zelenim CI, meritvijo prej in potem ter enako ali boljšo pokritostjo s testi) | 1. 12. 2026 | B1a |
+| »Če vudiškakršnekoli izboljšave v kodi jih lahko sam odlraviš in združiš« (dobesedno). Zapisano samo v wikiju: skupna pravila niti (CLAUDE.md, [Koordinacija](../koordinacija.md), Kako odloča j) se s tem niso spremenila, zato združitev še naprej potrdiš na kartici (izjema B1a) | 22. 12. 2026 | klepet projekta in kartica |
 | Kalkulator ima eno nit in se združuje samo na tvoji kartici | 24. 11. 2026 | CLAUDE.md, B34 |
 | Vsako področje ima enega lastnika; drugi mu pošljejo najdbo | 1. 12. 2026 | B34, [Koordinacija](../koordinacija.md) |
 | Ničesar ne pošlji ljudem ali javno brez tebe; ključe vpišeš sam | 10. 11. 2026 | B22 |
@@ -40,6 +41,7 @@ Claudovih omejitvah porabe.
 | Kakovost in zanesljivost obstoječega pred novimi funkcijami | 26. 11. 2026 | B29 |
 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu | 1. 12. 2026 | B31 |
 | Zamrznjeno razen popravkov: mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre; Lean je odmrznjen | 1. in 7. 12. 2026 | B30 |
+| Izjema od zamrznitve: laboratorij za dokončanje petih fotografskih kemijskih poskusov (pH, prevodnost, plamenska, CO₂, kovine) | 22. 12. 2026 | #994 |
 | Izjema od zamrznitve: obstoječi 3D modeli se izboljšujejo, začenši z najšibkejšimi; cilj je čim večja natančnost | 22. 12. 2026 | [3D](../3d.md) |
 | Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega koraka | 1. 11. 2026 | B20 |
 | Inštruktor: največ 50 besed (izjemoma 150, skrajno 300, daljše le s »Podrobno razlago«); predlaga pot, izbere učenec; vedno sme dobiti neposreden odgovor | 26. in 27. 11. 2026 | B18 |
