@@ -153,3 +153,53 @@ test("AUDIT-268: obnovitev pred invoice.paid in past_due: konec starega okna je 
     assert.deepEqual(okno(api, sid), ["2027-09-30T00:10", "2027-10-31T00:10"], "neuspelo plačilo");
   });
 });
+
+test("AUDIT-268 (pregled): preklop na zadnji dan februarja: napovedani konec je začetek naslednjega okna", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-01-31T09:00:00Z") });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    const ob = (iso) => (t.mock.timers.setTime(Date.parse(iso)), okno(api, sid));
+    narocnina(db, pid, "evklid_1_month", "2027-02-28T09:00:00.000Z");
+    placaj(api, pid, "in_1", "2027-01-31T09:00:00Z", "2027-02-28T09:00:00Z");
+    ob("2027-02-01T09:00:00Z");
+    t.mock.timers.setTime(Date.parse("2027-02-28T09:30:00Z"));
+    narocnina(db, pid, "evklid_1_month", "2027-03-31T09:00:00.000Z");
+    placaj(api, pid, "in_2", "2027-02-28T09:00:00Z", "2027-03-31T09:00:00Z");
+    assert.deepEqual(okno(api, sid), ["2027-02-28T09:00", "2027-03-31T09:00"]);
+    t.mock.timers.setTime(Date.parse("2027-02-28T10:00:00Z"));
+    narocnina(db, pid, "evklid_1_year", "2028-02-28T10:00:00.000Z");
+    placaj(api, pid, "in_3", "2027-02-28T10:00:00Z", "2028-02-28T10:00:00Z");
+    assert.deepEqual(ob("2027-03-05T09:00:00Z"), ["2027-02-28T09:00", "2027-03-28T10:00"]);
+    assert.deepEqual(ob("2027-03-28T10:30:00Z"), ["2027-03-28T10:00", "2027-04-28T10:00"]);
+  });
+});
+
+test("AUDIT-268 (pregled): neuspelo plačilo po preklopu letno → mesečno ne odpre naslednjega okna stare mreže", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-08-31T09:00:00Z") });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    const ob = (iso) => (t.mock.timers.setTime(Date.parse(iso)), okno(api, sid)[0]);
+    // Brez zapisa plačil (naročnina pred zapisovanjem): odloča samo okno.
+    db.prepare("INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)").run(`ai_window_${pid}`, JSON.stringify({ sub: "sub_a", start: Date.parse("2027-10-31T09:00:00Z"), dan: 31 }));
+    narocnina(db, pid, "evklid_1_month", "2027-11-26T09:00:00.000Z"); // preklop 26. 10.
+    assert.equal(ob("2027-11-20T09:00:00Z"), "2027-10-31T09:00");
+    narocnina(db, pid, "evklid_1_month", "2027-12-26T09:00:00.000Z");
+    db.prepare("UPDATE parents SET sub_status = 'past_due', past_due_since = '2027-11-26T10:00:00Z' WHERE id = ?").run(pid);
+    assert.equal(ob("2027-11-30T09:01:00Z"), "2027-10-31T09:00", "neplačano: staro okno");
+    db.prepare("UPDATE parents SET sub_status = 'active', past_due_since = NULL WHERE id = ?").run(pid);
+    assert.equal(ob("2027-11-30T09:02:00Z"), "2027-11-30T09:00", "po plačilu novo okno");
+  });
+});
+
+test("AUDIT-268 (pregled): stari zapis brez dneva sidra deluje; ponovni klici zapisa okna ne pišejo znova", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-10-11T00:10:00Z") });
+  await withAccounts(async ({ db, api, pid, sid }) => {
+    const kljuc = `ai_window_${pid}`;
+    db.prepare("INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)").run(kljuc, JSON.stringify({ sub: "sub_a", start: Date.parse("2027-09-30T00:10:00Z") }));
+    narocnina(db, pid, "evklid_1_year", "2028-10-10T00:10:00.000Z");
+    assert.deepEqual(okno(api, sid), ["2027-09-30T00:10", "2027-10-30T00:10"], "dan starega sidra ni znan: koledarski mesec");
+    const zapis = JSON.parse(db.prepare("SELECT value FROM kv WHERE key = ?").get(kljuc).value);
+    assert.equal(zapis.dan, 10);
+    db.exec(`CREATE TEMP TABLE pisanja (n INTEGER); CREATE TEMP TRIGGER steje_v AFTER INSERT ON main.kv WHEN NEW.key = '${kljuc}' BEGIN INSERT INTO pisanja VALUES (1); END; CREATE TEMP TRIGGER steje_p AFTER UPDATE ON main.kv WHEN NEW.key = '${kljuc}' BEGIN INSERT INTO pisanja VALUES (1); END;`);
+    for (let i = 0; i < 5; i++) okno(api, sid);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM pisanja").get().n, 0);
+  });
+});

@@ -374,7 +374,7 @@ export function pripraviMeje(ctx) {
       if (same && start !== prev.start && start < after(prev.start, 1)) {
         mreza = prev.dan ?? dan;
         const next = after(prev.start, mreza);
-        start = now < next ? prev.start : next;
+        start = ref < next ? prev.start : next; // ref: tudi staro okno se ob neuspelem plačilu ne zamenja
       }
       if (!same || prev.start !== start || prev.dan !== mreza) kv.set(key, JSON.stringify({ sub: p.sub_id, start, dan: mreza }));
       // Obnovitev (ali konec preizkusa) pred invoice.paid: Stripe premakne konec obdobja takoj, račun pa je plačan šele
@@ -387,7 +387,11 @@ export function pripraviMeje(ctx) {
         }
       }
     }
-    return { start, end: after(start, mreza) };
+    // Konec: mesec po začetku ali prej, če se po koledarskem mesecu začne okno nove mreže (preklop 28. 2. ob sidru 31.:
+    // naslednje okno se odpre 28. 3., ne 31. 3.).
+    let konec = after(start, mreza);
+    for (let k = 0; k <= 240 && meja(k) >= after(start, 1); k++) konec = Math.min(konec, meja(k));
+    return { start, end: konec };
   }
   // Dan sidra mesečnih oken naročnine (AUDIT-257): Stripe konec obdobja omeji na zadnji dan meseca (sidro 31. → 30. 11.),
   // zato tak konec ne pove pravega dne. Velja dan konca; kadar je ta zadnji dan meseca, večji od dneva konca in dneva
