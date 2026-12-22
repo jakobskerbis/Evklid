@@ -40,6 +40,7 @@
   "zap.errSubject": "Evklid matekot, fizikát, kémiát és biológiát tud. Ezt a tárgyat még nem tudja.",
   "zap.errPages": "Ebben a hónapban minden oldalt felhasználtál. Újakat {date} kapsz.",
   "zap.errEmpty": "A jegyzetben nem találtam semmit kvízhez vagy kártyákhoz.",
+  "zap.errOldQuiz": "Az Evklid időközben frissült, ezért ezt a választ nem értékeljük. Válaszd az „Új kvíz” gombot.",
   "zap.errNoPhoto": "Itt nem lehet fényképet olvasni. Illeszd be a szöveget.",
   "zap.aiOff": "Most nem tudok kártyákat készíteni (használati korlát). A gyakorló kvíz működik.",
   "zap.keep": "Ezek az én jegyzeteim – mentés",

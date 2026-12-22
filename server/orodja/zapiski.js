@@ -30,6 +30,7 @@ import { rankLessons, topicForName, searchOn } from "../instruktor/lekcija-za-vp
 import { getTopic } from "../vsebina/curriculum.js";
 import { generateTask, hasGenerator } from "../practice/index.js";
 import { toChoice } from "../practice/choice.js";
+import { odtisVprasanja } from "../practice/odtis.js";
 import { lokalnaVrsta, nujnoZa } from "../instruktor/nujno.js";
 import { SCHOOL_SUBJECTS } from "../vsebina/subjects.js";
 import { stopnja } from "../../public/stopnja.js";
@@ -284,18 +285,25 @@ export const topicView = (id) => {
   return t ? { id, name: t.sl?.name || t.name, practice: hasGenerator(id) } : null;
 };
 
-// Naloga kviza: id = tema|stopnja|seme (strežnik jo ob odgovoru sestavi znova, pravilnega odgovora ne pošlje vnaprej).
-const taskId = (topicId, level, seed) => `${topicId}|${level}|${seed}`;
-function buildTask(id) {
-  const m = /^([A-Za-z0-9/_-]{3,120})\|([12])\|(\d{1,10})$/.exec(String(id || ""));
-  if (!m || !hasGenerator(m[1])) return null;
+// Naloga kviza: id = tema|stopnja|seme|generator|odtis (strežnik jo ob odgovoru sestavi znova, pravilnega odgovora ne
+// pošlje vnaprej). Generator in odtis (AUDIT-263): po posodobitvi se odgovor ne oceni proti drugi nalogi.
+function sestavi(topicId, level, seed, generator = null) {
+  if (!hasGenerator(topicId)) return null;
   let task;
   try {
-    task = toChoice(generateTask(m[1], Number(m[2]), Number(m[3]), "sl"));
+    task = toChoice(generateTask(topicId, level, seed, "sl", null, generator));
   } catch {
     return null;
   }
   return task?.answer?.type === "choice" && Array.isArray(task.answer.options) ? task : null;
+}
+// → { task } ali { zastarel: true } (vprašanje iz prejšnje različice, tudi id brez generatorja) ali {} (napačen id)
+function buildTask(id) {
+  const m = /^([A-Za-z0-9/_-]{3,120})\|([12])\|(\d{1,10})(?:\|([A-Za-z0-9_-]{1,80})\|([0-9a-f]{16}))?$/.exec(String(id || ""));
+  if (!m || !hasGenerator(m[1])) return {};
+  if (!m[4]) return { zastarel: true };
+  const task = sestavi(m[1], Number(m[2]), Number(m[3]), m[4]);
+  return task && odtisVprasanja(task) === m[5] ? { task } : { zastarel: true };
 }
 export function quizFor(topicIds, rand = () => crypto.randomInt(2 ** 31)) {
   const ids = topicIds.filter(hasGenerator);
@@ -303,10 +311,10 @@ export function quizFor(topicIds, rand = () => crypto.randomInt(2 ** 31)) {
   for (let i = 0, tries = 0; ids.length && out.length < QUIZ_SIZE && tries < QUIZ_SIZE * 3; tries++, i++) {
     const topicId = ids[i % ids.length];
     const level = 1 + (Math.floor(i / ids.length) % 2);
-    const id = taskId(topicId, level, rand());
-    const task = buildTask(id);
+    const seed = rand();
+    const task = sestavi(topicId, level, seed);
     if (!task || out.some((q) => q.text === task.text)) continue;
-    out.push({ id, topic: topicView(topicId)?.name || "", text: task.text, options: task.answer.options.map(String), optionsTex: !!task.options_tex, checked: true });
+    out.push({ id: [topicId, level, seed, task.generator, odtisVprasanja(task)].join("|"), topic: topicView(topicId)?.name || "", text: task.text, options: task.answer.options.map(String), optionsTex: !!task.options_tex, checked: true });
   }
   return out;
 }
@@ -560,7 +568,8 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
   app.post("/api/students/:id/zapiski/kviz", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
-    const task = buildTask(req.body?.task);
+    const { task, zastarel } = buildTask(req.body?.task);
+    if (zastarel) return res.status(409).json({ error: "To vprašanje je iz prejšnje različice Evklida, zato odgovora ne ocenimo. Odpri nov kviz.", code: "zapiski_kviz_star" });
     const choice = req.body?.choice;
     if (!task || !Number.isInteger(choice) || choice < 0 || choice >= task.answer.options.length) return res.status(400).json({ error: "Napačni podatki." });
     const solution = [].concat(task.solution || []).filter((x) => typeof x === "string").slice(0, 8);
