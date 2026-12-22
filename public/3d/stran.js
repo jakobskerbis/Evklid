@@ -369,14 +369,15 @@ async function zbirka(param) {
     if (q) {
       potNav.hidden = true;
       if (!deliAtlasa) naloziDele();
-      // Iz atlasa le glavne strukture (raven 1), drobne veje žil in živcev najde iskalnik v atlasu; sicer prve tri.
+      // Iz atlasa le glavne strukture (raven 1), drobne veje žil in živcev najde iskalnik v atlasu; sicer, ko ni modela, prve tri.
       const vsi = deliAtlasa ? deliAtlasa(q) : [];
       const poglavitni = vsi.filter((v) => v.raven === 1).slice(0, 6);
-      const telo = poglavitni.length ? poglavitni : vsi.slice(0, 3);
+      const naravnost = najdi(modeli, q, { sredina: false });
+      const telo = poglavitni.length ? poglavitni : naravnost.length ? [] : vsi.slice(0, 3); // »luna«: mene in mrk, ne lunatna brazda
       const eden = (id, naslov, opis) => najdi([{ id, naslov, opis }], q, { sredina: false }).length > 0;
       const atlasZadetek = telo.length > 0 || eden("atlas", t("a3.title"), `${t("a3.hubAtlas")} ${t("a3.area.telo")}`);
       const mikroskopZadetek = eden("mikroskop", t("mk.title"), t("mk.hub"));
-      const zadetki = najdi(modeli, q, { sredina: !!deliAtlasa && !atlasZadetek && !mikroskopZadetek });
+      const zadetki = naravnost.length || !deliAtlasa || atlasZadetek || mikroskopZadetek ? naravnost : najdi(modeli, q);
       const n = zadetki.length + telo.length + (atlasZadetek && !telo.length ? 1 : 0) + (mikroskopZadetek ? 1 : 0);
       deli.push(mk("p", "k3-zadetki", n ? t("a3.results", { n }) : t("a3.noModels", { q })));
       // Modeli pred deli atlasa, ko jih je kaj (»srce«: model srca, nato srce v telesu).

@@ -15,18 +15,19 @@ export function koren(beseda) {
 }
 
 // Ocena ene iskane besede v seznamu besed polja: cela beseda 4, začetek besede 3, koren 2, sicer 0.
+// brezKorena: latinska in angleška imena (koren »lun« od »luna« bi našel »Lungs«, »ven« od »vena« »Ventricle«).
 // Kratka beseda (do 3 črke) v dolgem besedilu (samoCele) šteje le kot cela beseda: »oko« naj ne najde »okoli«.
-export function ocenaBesede(b, polje, { samoCele = false } = {}) {
+export function ocenaBesede(b, polje, { samoCele = false, brezKorena = false } = {}) {
   if (polje.includes(b)) return 4;
   if (samoCele && b.length <= 3) return 0;
   if (polje.some((x) => x.startsWith(b))) return 3;
-  if (b.length <= 3) return 0;
+  if (brezKorena || b.length <= 3) return 0;
   if (!korenov.has(b)) korenov.set(b, koren(b));
   const k = korenov.get(b);
   return polje.some((x) => x.startsWith(k)) ? 2 : 0;
 }
 
-// polja: [{ besede, teza, samoCele }]. Vsaka iskana beseda se mora ujemati v vsaj enem polju; vrne vsoto najboljših ocen
+// polja: [{ besede, teza, samoCele, brezKorena }]. Vsaka iskana beseda se mora ujemati v vsaj enem polju; vrne vsoto najboljših ocen
 // ali -1. sredina: dovoli tudi ujemanje sredi besede.
 export function oceni(iskane, polja, sredina = false) {
   let vsota = 0;
@@ -63,7 +64,7 @@ export const KLJUCNE = {
   "celica-zivalska": "organeli jedro mitohondrij ribosom lizosom membrana citoplazma evkariont",
   "celica-rastlinska": "organeli jedro mitohondrij kloroplast vakuola stena evkariont rastlina",
   "celice-primerjava": "razlike organeli",
-  "celica-bakterijska": "prokariont mikrob dnk",
+  "celica-bakterijska": "prokariont mikrob",
   "celica-kvasovka": "kvas gliva glive",
   "virus-bakteriofag-t4": "fag virusi",
   "virus-sars-cov-2": "korona covid virusi",
@@ -106,7 +107,7 @@ export const KLJUCNE = {
   "periodni-sistem": "element elementi tabela mendelejev",
   molekule: "molekula vez voda metan vsepr spojina",
   kristali: "kristal sol nacl diamant grafit mreža",
-  dnk: "dna rna rnk gen genetika vijačnica nukleotid dedni zapis kromosom",
+  dnk: "dnk dna rna rnk gen genetika vijačnica nukleotid dedni zapis kromosom",
   beljakovina: "protein aminokislina encim hemoglobin inzulin",
   telesa: "valj stožec krogla kocka kvader prizma piramida geometrija prostornina površina presek polieder",
   "graf-ploskev": "funkcija ploskev paraboloid sedlo",

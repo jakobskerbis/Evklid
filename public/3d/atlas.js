@@ -787,7 +787,8 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       const osnova = m.userData.osnovaProsojnost;
       const jeSij = m.userData.sij;
       const prosojen = (rentgen && !jeSij) || osnova < 1;
-      const strani = prerez.on || m.userData.dvostransko ? THREE.DoubleSide : THREE.FrontSide;
+      // Izbrani del vedno z obeh strani: skozi odprtino v mreži (levi prekat, želodec) bi se sicer videl obris kot modra ploskev.
+      const strani = jeSij || prerez.on || m.userData.dvostransko ? THREE.DoubleSide : THREE.FrontSide;
       if (m.transparent !== prosojen || m.side !== strani || (m.clippingPlanes?.length || 0) !== (ravnine?.length || 0)) {
         m.transparent = prosojen;
         m.depthWrite = !prosojen;

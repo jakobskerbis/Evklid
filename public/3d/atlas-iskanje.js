@@ -75,9 +75,10 @@ export function kazaloAtlasa(strukture, imena, { jezik = "sl", sloji = [], imeSl
   const dodaj = (v, ime, im, kljucne) => {
     // naslov: ime v jeziku vmesnika in slovensko ime; drugo: latinsko in angleško anatomsko ime
     v.polja = [
-      { besede: vBesede(`${v.prikaz} ${im?.sl || ""}`), teza: 3 },
+      { besede: vBesede(`${jezik === "sl" ? v.prikaz : ""} ${im?.sl || ""}`), teza: 3 },
+      ...(jezik === "sl" ? [] : [{ besede: vBesede(v.prikaz), teza: 3, brezKorena: true }]),
       { besede: vBesede(kljucne), teza: 2.5 },
-      { besede: vBesede(`${im?.la || ""} ${ime}`), teza: 2 },
+      { besede: vBesede(`${im?.la || ""} ${ime}`), teza: 2, brezKorena: true },
     ];
     v.cela = [v.prikaz, im?.sl, im?.la, ime].filter(Boolean).map((x) => vBesede(x).join(" "));
     out.push(v);

@@ -39,6 +39,7 @@ test("hub: words from the audit find their models, no hits from the middle of a 
   assert.equal(hub("oko")[0], "organ-oko");
   assert.ok(!hub("oko").includes("organ-jetrni-reznjic"));
   assert.equal(hub("dna")[0], "dnk");
+  assert.equal(hub("DNK")[0], "dnk", "the Slovenian abbreviation");
   assert.ok(!hub("dna").includes("celica-palisadna"));
   assert.deepEqual(hub("qwertz"), []);
 });
@@ -81,6 +82,7 @@ test("atlas: single structures still come first, also by Latin name", () => {
   assert.deepEqual(prvi("želodec"), ["Želodec"]);
   assert.deepEqual(isciAtlas(KAZALO, "s"), [], "one letter is too short");
   assert.deepEqual(isciAtlas(KAZALO, "valj"), []);
+  assert.ok(!isciAtlas(KAZALO, "luna").some((v) => /pljuč/i.test(v.prikaz)), "a Slovenian stem does not match English names (Lungs)");
 });
 
 test("atlas search works in another interface language (anatomical names, layer names)", () => {

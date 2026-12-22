@@ -762,7 +762,11 @@ export function odpriModel(el, mod, opts = {}) {
   const osveziVlozek = () => {
     const v = model?.vlozek;
     const zunaj = !!v && kit.velikost.w < OZEK_ODER;
-    if (v) v.sprite.layers.set(zunaj ? SKRITA_PLAST : 0);
+    const plast = zunaj ? SKRITA_PLAST : 0;
+    if (v && v.sprite.layers.mask !== (1 << plast) >>> 0) {
+      v.sprite.layers.set(plast);
+      kit.narisi(); // zasuk telefona ob ustavljenem modelu: sicer bi slika manjkala do naslednjega dotika
+    }
     vlozekEl.hidden = !zunaj || !v.sprite.visible;
     if (zunaj && v.platno.parentNode !== vlozekEl) vlozekEl.replaceChildren(v.platno);
   };

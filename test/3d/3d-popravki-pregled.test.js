@@ -72,6 +72,8 @@ test("3D v brskalniku: atlas, vesolje na telefonu, bakterija", { skip: playwrigh
       assert.ok(r.stekleni.length >= 3, `pred stegnenico: ${r.stekleni}`);
       assert.ok(r.stekleni.some((id) => /Rectus femoris|Vastus/.test(id)), `${r.stekleni}`);
       assert.equal(await vidni(), prej - 1 - r.stekleni.length, "ostalo telo ostane");
+      // izbrani del z obeh strani: skozi odprtino v mreži (levi prekat) se ne vidi obris kot modra ploskev (2 = DoubleSide)
+      assert.deepEqual(await p.evaluate(() => { const s = []; window.__atlas.kit.scene.traverse((o) => o.visible && o.isMesh && o.material.userData?.sij && s.push(o.material.side)); return s; }), [2]);
       // rentgen že sam vse naredi prosojno: posebnega stekla takrat ni
       await p.evaluate(() => window.__atlas.nastavi("rentgen", true));
       await p.waitForFunction(() => window.__atlas.stekleni.length === 0, null, { timeout: 20000 });
