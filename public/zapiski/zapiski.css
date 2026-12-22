@@ -33,6 +33,7 @@
 .zap-keep input { width: 22px; height: 22px; margin: 0; }
 .zap-fb { margin: 8px 0 0; font-weight: 600; }
 .zap-fb:empty, .zap-score:empty { display: none; }
+.zap-nov-kviz { min-height: 44px; margin-top: 10px; }
 .zap-front { font-weight: 600; margin-bottom: 4px; }
 .zap-text { margin-top: 16px; }
 .zap-text div { margin-top: 8px; overflow-wrap: anywhere; }
