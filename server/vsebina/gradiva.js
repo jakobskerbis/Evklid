@@ -191,8 +191,10 @@ function formatNumber(a) {
   if (Number.isInteger(a.decimals)) return comma(roundHalfUp(v, a.decimals).toFixed(a.decimals));
   // Brez predpisanih decimalk pišemo točno vrednost, ki jo Vadnica pričakuje (104,32, ne 104,3; 0,004551 m, ne 0,005 m);
   // samo neskončne decimalke (1/3) skrajšamo na nekaj mest, brez ničel na koncu.
-  const tocno = v.toFixed(10).replace(/\.?0+$/, "");
-  if ((tocno.split(".")[1] || "").length <= 6) return comma(tocno);
+  // (kot fmt v check.js: Number(v.toFixed(10)); 0,0000632 m³ brez eksponenta). Končna decimalka ima malo mest.
+  const x = Number(v.toFixed(10));
+  const tocno = /e/i.test(String(x)) ? x.toFixed(10).replace(/\.?0+$/, "") : String(x);
+  if (tocno.replace(/^-?[0.]*/, "").replace(".", "").length <= 9) return comma(tocno);
   const d = Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 3;
   return comma(String(roundHalfUp(v, d)));
 }

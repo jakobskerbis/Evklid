@@ -101,10 +101,12 @@ test("AUDIT-265: rešitve lista zaokrožijo pol navzgor kot Vadnica, brez predpi
   assert.equal(num(74.7 + 29.62), "104,32");
   assert.equal(num(0.004551, undefined, "m"), "0,004551 m");
   assert.equal(num(12.6, undefined, "V"), "12,6 V");
+  assert.equal(num(0.0000632, undefined, "m³"), "0,0000632 m³"); // prej »0 m³« (pregled #1600)
+  assert.equal(num(1234567.89), "1234567,89");
   assert.equal(num(1 / 3), "0,333");
   assert.equal(num(200 / 3), "66,67");
   // natisnjeni odgovor Vadnica sprejme
-  for (const [value, decimals] of [[19.95, 1], [0.3675, 3], [109.005, 2], [74.7 + 29.62], [0.004551]]) {
+  for (const [value, decimals] of [[19.95, 1], [0.3675, 3], [109.005, 2], [74.7 + 29.62], [0.004551], [0.0000632]]) {
     const answer = { type: "number", value, ...(decimals === undefined ? {} : { decimals }) };
     assert.equal(checkAnswer(answer, num(value, decimals)).kind, "correct", String(value));
   }
