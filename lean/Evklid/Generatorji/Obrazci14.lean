@@ -50,6 +50,10 @@ end Koti
 
 /-! ## Potence in koreni -/
 
+/-- Potenca z naravnim eksponentom je produkt n enakih faktorjev (`Obrazci8.potenca_produkt`).
+obrazec: »a^n = a \cdot a \cdot \ldots \cdot a« -/
+theorem potenca_produkt (a : ℝ) (n : ℕ) : a ^ n = (List.replicate n a).prod := Obrazci8.potenca_produkt a n
+
 /-- Potenci z enakim naravnim eksponentom (osnovi poljubni).
 obrazec: »a^n \cdot b^n = (a \cdot b)^n« -/
 theorem enak_eksponent (a b : ℝ) (n : ℕ) : a ^ n * b ^ n = (a * b) ^ n := (mul_pow a b n).symm
