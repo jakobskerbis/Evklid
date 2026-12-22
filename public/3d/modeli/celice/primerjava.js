@@ -110,6 +110,17 @@ export function zgradi(THREE, ctx = {}) {
       const sp = new THREE.Sprite(sm);
       sp.scale.set(0.46, 0.086, 1);
       sp.position.copy(p);
+      sp.center.set(0.5, 0.25); // večji napis na telefonu raste navzgor, stran od celice
+      // Napis (52 px od 96 px platna) je na majhnem odru visok vsaj 12 px, sicer je na telefonu neberljiv (6 px).
+      sp.onBeforeRender = (renderer, _scena, kamera) => {
+        const visina = renderer.domElement.clientHeight || 800;
+        const d = sp.getWorldPosition(new THREE.Vector3()).applyMatrix4(kamera.matrixWorldInverse).z;
+        const naPx = (kamera.projectionMatrix.elements[5] / 2) * visina / Math.max(0.1, -d);
+        const h = Math.max(0.086, (12 * 96) / 52 / naPx);
+        if (Math.abs(h - sp.scale.y) < 1e-4) return;
+        sp.scale.set((h * 0.46) / 0.086, h, 1);
+        sp.updateMatrixWorld();
+      };
       group.add(sp);
     }
   }

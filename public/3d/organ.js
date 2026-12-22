@@ -1801,7 +1801,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
         skrijTocko: !tocke.has(x.d.id),
         povecava: x.d.povecava, // id modela za »Poglej pod povečavo« (npr. mrežnica → organ-mreznica)
         opisOs: x.d.opisOs, // razlaga po ravni (raven.js): OŠ preprosto, študij podrobneje
-        opisStudij: x.d.opisStudij,
+        opisStudij: x.d.opisStudij, sencaOd: x.d.sencaOd, // čigava pečena senca je v teksturi (pregledovalnik uskladiSence)
         skupina: x.d.skupina,
       }));
   };

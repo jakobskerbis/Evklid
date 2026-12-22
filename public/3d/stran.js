@@ -23,11 +23,18 @@ const mk = (tag, cls, text) => {
 };
 
 function razberi() {
+  const odkodiraj = (x) => {
+    try {
+      return decodeURIComponent(x);
+    } catch {
+      return x; // pokvarjen naslov (%E0%A4): id ne obstaja, stran pokaže »ne obstaja«
+    }
+  };
+  // Parametre odkodira URLSearchParams sam (enkrat: »BI+BII« v imenu strukture ostane s plusom); v celoti kodiran naslov prej.
   let h = location.hash.slice(1);
-  try {
-    h = decodeURIComponent(h);
-  } catch {} // pokvarjen naslov (%E0%A4): id ne obstaja, stran pokaže »ne obstaja«
-  const [id, q = ""] = h.split("?");
+  if (!h.includes("?")) h = odkodiraj(h);
+  const i = h.indexOf("?");
+  const id = odkodiraj(i < 0 ? h : h.slice(0, i)), q = i < 0 ? "" : h.slice(i + 1);
   return { id, param: Object.fromEntries(new URLSearchParams(q)) };
 }
 
@@ -334,19 +341,50 @@ async function zbirka(param) {
     potNav.hidden = !deli.length;
   };
 
+  // Deli telesa iz atlasa med zadetki (»stegnenica«, »koleno«): povezave na #atlas?izberi=<id>. Seznam imen atlasa se
+  // naloži ob prvem iskanju; dokler ga ni (ali ni povezave), zadetki pokažejo modele.
+  let deliAtlasa = null; // (q) → zadetki
+  let nalagamDele = null;
+  const naloziDele = () =>
+    (nalagamDele ||= import("./atlas-iskanje.js")
+      .then(({ naloziKazalo, isciAtlas }) => naloziKazalo().then((k) => (deliAtlasa = (q) => isciAtlas(k, q, { sredina: false }))))
+      .then(() => box.isConnected && vnos.value.trim() && narisi(), () => (nalagamDele = null)));
+  const deliTelesa = (seznam) => {
+    const g = mk("div", "k3-deli-telesa");
+    for (const v of seznam) {
+      const a = mk("a", "a3-pill a3-mali");
+      a.href = `#atlas?izberi=${encodeURIComponent(v.id)}`;
+      a.innerHTML = `${icon("bone")}<span></span>`;
+      a.lastChild.textContent = v.prikaz;
+      a.addEventListener("click", izZbirke);
+      g.append(a);
+    }
+    return g;
+  };
+
   function narisi() {
     const q = vnos.value.trim();
     const deli = [];
     ikone.length = 0;
     if (q) {
       potNav.hidden = true;
-      const atlasZadetek = najdi([{ id: "atlas", naslov: t("a3.title"), opis: `${t("a3.hubAtlas")} ${t("a3.area.telo")}`, podrocjeIme: "" }], q).length > 0;
-      const zadetki = najdi(modeli, q);
-      const n = zadetki.length + (atlasZadetek ? 1 : 0);
+      if (!deliAtlasa) naloziDele();
+      // Iz atlasa le glavne strukture (raven 1), drobne veje žil in živcev najde iskalnik v atlasu; sicer, ko ni modela, prve tri.
+      const vsi = deliAtlasa ? deliAtlasa(q) : [];
+      const poglavitni = vsi.filter((v) => v.raven === 1).slice(0, 6);
+      const naravnost = najdi(modeli, q, { sredina: false });
+      const telo = poglavitni.length ? poglavitni : naravnost.length ? [] : vsi.slice(0, 3); // »luna«: mene in mrk, ne lunatna brazda
+      const eden = (id, naslov, opis) => najdi([{ id, naslov, opis }], q, { sredina: false }).length > 0;
+      const atlasZadetek = telo.length > 0 || eden("atlas", t("a3.title"), `${t("a3.hubAtlas")} ${t("a3.area.telo")}`);
+      const mikroskopZadetek = eden("mikroskop", t("mk.title"), t("mk.hub"));
+      const zadetki = naravnost.length || !deliAtlasa || atlasZadetek || mikroskopZadetek ? naravnost : najdi(modeli, q);
+      const n = zadetki.length + telo.length + (atlasZadetek && !telo.length ? 1 : 0) + (mikroskopZadetek ? 1 : 0);
       deli.push(mk("p", "k3-zadetki", n ? t("a3.results", { n }) : t("a3.noModels", { q })));
-      if (atlasZadetek) deli.push(atlasKartica());
-      if (najdi([{ id: "mikroskop", naslov: t("mk.title"), opis: t("mk.hub"), podrocjeIme: "" }], q).length) deli.push(mikroskopKartica());
+      // Modeli pred deli atlasa, ko jih je kaj (»srce«: model srca, nato srce v telesu).
       if (zadetki.length) deli.push(mreza(zadetki, { nadnaslov: true }));
+      if (telo.length) deli.push(deliTelesa(telo));
+      if (atlasZadetek) deli.push(atlasKartica());
+      if (mikroskopZadetek) deli.push(mikroskopKartica());
     } else {
       narisiPot();
       const zdaj = veje[veje.length - 1];

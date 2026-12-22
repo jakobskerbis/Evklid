@@ -77,6 +77,13 @@ const decimalke = (korak) => {
 };
 const stevilo = (v, korak) => Number(v).toFixed(decimalke(korak)).replace(".", ",").replace("-", "−");
 
+// Moč namiga, kaj je klikljivo (seštevalni sij, namigniDele): svetla barva na organu s pravimi teksturami bi del povsem
+// presvetlila (belo zrklo očesa je za trenutek izgubilo šarenico), zato je pri svetlih barvah in organih šibkejša.
+export function mocSija(barva, organ) {
+  const svetlost = 0.2126 * barva.r + 0.7152 * barva.g + 0.0722 * barva.b;
+  return organ ? 0.3 * (1 - 0.8 * svetlost) : 0.55;
+}
+
 export function odpriModel(el, mod, opts = {}) {
   const { info, zgradi } = mod;
   const zacetek = { ...(opts.zacetek || {}) };
@@ -112,7 +119,13 @@ export function odpriModel(el, mod, opts = {}) {
   // bilo prebrano ob prvem prikazu).
   const statusEl = mk("p", "k3-sr");
   statusEl.setAttribute("role", "status");
-  spodaj.append(infoEl, nadzorEl, deliEl);
+  // Vložena slika modela (model.vlozek, npr. »Kako Luno vidimo z Zemlje«): na ozkem odru (telefon) bi zakrila model, zato
+  // je v plošči pod njim; na širokem jo model nariše sam v kot odra.
+  const vlozekEl = mk("div", "k3-vlozek");
+  vlozekEl.hidden = true;
+  vlozekEl.dir = "ltr"; // platno podeduje smer strani: v arabščini bi izpisalo »% osvetljeno 26«
+  vlozekEl.setAttribute("aria-hidden", "true"); // iste podatke povedo izpisi
+  spodaj.append(infoEl, vlozekEl, nadzorEl, deliEl);
   el.append(oder, spodaj, statusEl);
   // Stran /3d (opts.stran): plošča ob odru (desno na širokih zaslonih, spodaj na telefonu) z opisom modela, nadzorom in
   // seznamom delov; plošča se drsi sama, oder ostane ves čas viden. V lekcijah ostane postavitev kot prej.
@@ -358,7 +371,7 @@ export function odpriModel(el, mod, opts = {}) {
     }
     // dva mehka utripa; pri manj gibanja enakomeren sij, ki na koncu ugasne
     const a = kit.gibanje ? Math.sin((Math.PI * 2 * t) / TRAJANJE_SIJA) ** 2 : t < TRAJANJE_SIJA - 0.3 ? 1 : 0;
-    for (const m of namigSij.mat) m.opacity = 0.55 * a * m.userData.moc;
+    for (const m of namigSij.mat) m.opacity = mocSija(m.color, model?.postavitev === "organ") * a * m.userData.moc;
     return true;
   }
 
@@ -370,7 +383,27 @@ export function odpriModel(el, mod, opts = {}) {
   const skrite = new Map(); // object → izvirna maska plasti
   const _rc = new THREE.Raycaster();
   function okvirDela(d, box) { return okvirDelaVSvetu(THREE, d, box); }
+  const brezSence = new Map(); // material → izvirna moč pečene sence
+  // Del s `sencaOd: "<id>"` (beločnica: očesne mišice) ima v teksturi zapečeno senco drugega dela; ko je ta skrit, bi
+  // ostala rjava lisa z ostrim robom, zato takrat ugasnemo pečeno senco.
+  function uskladiSence() {
+    for (const [m, moc] of brezSence) m.aoMapIntensity = moc;
+    brezSence.clear();
+    for (const p of model?.deli || []) {
+      const vir = p.sencaOd && model.deli.find((x) => x.id === p.sencaOd);
+      if (!vir?.meshes?.length || !vir.meshes.every((o) => skrite.has(o))) continue;
+      for (const { material: m } of p.meshes || []) {
+        if (!m?.aoMap || brezSence.has(m)) continue;
+        brezSence.set(m, m.aoMapIntensity);
+        m.aoMapIntensity = 0;
+      }
+    }
+  }
   function skrijObdajajoce(d) {
+    skrijOvoje(d);
+    uskladiSence();
+  }
+  function skrijOvoje(d) {
     for (const [o, maska] of skrite) o.layers.mask = maska;
     skrite.clear();
     if (!d || !model?.deli || !model.group || (info.predmet || "BIO") !== "BIO") return;
@@ -727,7 +760,20 @@ export function odpriModel(el, mod, opts = {}) {
     }
     nadzorEl.hidden = ![...nadzorEl.children].some((e) => !e.hidden);
   };
+  const OZEK_ODER = 520; // px; ozki oder kot v modelih vesolja (uredi)
+  const osveziVlozek = () => {
+    const v = model?.vlozek;
+    const zunaj = !!v && kit.velikost.w < OZEK_ODER;
+    const plast = zunaj ? SKRITA_PLAST : 0;
+    if (v && v.sprite.layers.mask !== (1 << plast) >>> 0) {
+      v.sprite.layers.set(plast);
+      kit.narisi(); // zasuk telefona ob ustavljenem modelu: sicer bi slika manjkala do naslednjega dotika
+    }
+    vlozekEl.hidden = !zunaj || !v.sprite.visible;
+    if (zunaj && v.platno.parentNode !== vlozekEl) vlozekEl.replaceChildren(v.platno);
+  };
   const poSpremembi = () => {
+    osveziVlozek();
     if (typeof model?.ao === "function") kit.nastaviAO(model.ao() !== false);
     deli();
     merilo();
@@ -988,6 +1034,7 @@ export function odpriModel(el, mod, opts = {}) {
               } catch {}
             }
             osveziVidnost();
+            osveziVlozek();
             osveziIzpise();
             if (typeof model?.merilo === "function" || typeof model?.povzetek === "function") merilo();
           }
@@ -1007,16 +1054,17 @@ export function odpriModel(el, mod, opts = {}) {
         // Namig na odru, dokler se ga prvič ne dotakneš (kot v atlasu).
         const grob = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
         const namig = mk("p", "k3-namig", t(grob ? "a3.hintModel" : "a3.hintModelMouse"));
-        oder.append(namig);
-        oder.classList.add("k3-namig-viden"); // telefon: merilo nad namigom, dokler je ta viden
-        let skrit = false;
+        // Telefon: oder je nizek, namig bi zakril spodnji del organa, zato je prva vrstica plošče pod odrom (brez časovnika,
+        // da se plošča ne premakne pod prstom; skrije ga prvi dotik odra).
+        const naPlosci = ozekZaslon.matches;
+        namig.classList.toggle("k3-namig-plosca", naPlosci);
+        if (naPlosci) spodaj.prepend(namig);
+        else oder.append(namig);
         const skrij = () => {
-          if (skrit) return;
-          skrit = true;
           namig.classList.add("skrit");
-          oder.classList.remove("k3-namig-viden");
+          if (naPlosci) namig.remove();
         };
-        setTimeout(skrij, 9000);
+        if (!naPlosci) setTimeout(skrij, 9000);
         kit.canvas.addEventListener("pointerdown", skrij, { once: true });
         kit.canvas.addEventListener("wheel", skrij, { once: true, passive: true });
       }
@@ -1078,8 +1126,7 @@ export function odpriModel(el, mod, opts = {}) {
     nalagEl.classList.add("napaka");
     nalagEl.setAttribute("role", "alert");
     // Brez modela ni kaj vrteti: namig »Povleci za vrtenje …« skrijemo.
-    oder.querySelector(".k3-namig")?.remove();
-    oder.classList.remove("k3-namig-viden");
+    el.querySelector(".k3-namig")?.remove();
     // Besedilo po vrsti napake (napake.js); »Poskusi znova« zgradi model še enkrat (prizor ostane). napake.js uvozimo šele
     // tu: brez njega (izpad povezave) se pregledovalnik vseeno naloži (sim.js), kartica pa ima vsaj a3.loadError in gumb.
     const kartica = nalagEl;
@@ -1207,6 +1254,8 @@ export function odpriModel(el, mod, opts = {}) {
     deli();
     merilo();
     mere();
+    vlozekEl.replaceChildren();
+    osveziVlozek();
     pokaziInfo(null);
     podrobnostiGumb();
     if (typeof model.ao === "function") kit.nastaviAO(model.ao() !== false);
