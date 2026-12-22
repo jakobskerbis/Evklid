@@ -1040,6 +1040,7 @@ export default {
   "off.bannerEmpty": "Brez povezave. Ko boš spet povezan, se naloge za vadbo shranijo na napravo.",
   "off.pending": "Odgovori, oddani brez povezave, čakajo na pošiljanje ({n}).",
   "off.synced": "Poslani odgovori, oddani brez povezave: {n}.",
+  "off.skipped": "Odgovori brez povezave, ki jih ne moremo več preveriti in ne štejejo: {n}.",
   "off.xpLater": "XP ob povezavi",
   // grafični kalkulator (public/graph/)
   "nav.graph": "Kalkulator",
@@ -3975,6 +3976,7 @@ export default {
   "pilot.n.quizNote": "To je napredek udeležencev (vaja v aplikaciji, priprava na maturo in ponovljen preizkus skupaj). Brez primerjalne skupine to ni učinek samega Evklida. Deleži po sklopih so samo opisni.",
   "pilot.n.quizFunnel": "Povabljeni: {invited}. Začeli prvi preizkus: {started}. Končali prvega: {pre}. Končali oba: {paired}. Odpadli (drugega niso končali v {days} dneh po odprtju): {dropped}. Še lahko končajo: {waiting}.",
   "pilot.n.quizCutByEnd": "Drugega preizkusa zaradi konca članstva (konec pilota ali šolske licence) niso mogli opraviti v celem oknu (niso šteti med odpadle): {n}.",
+  "pilot.n.quizFlowHidden": "Nekatera števila poteka so skrita (»–«), ker bi se iz njih dala izračunati skupina z manj kot 5 udeleženci.",
   "pilot.n.quizMain": "Glavni izid: naloge, ki jih je kandidat v prvem preizkusu rešil napačno ali z »Tega še ne znam«, in koliko jih je drugič brez pomoči rešil pravilno (vzporedna naloga istega koncepta). Kandidatov: {n}; mediana časa med preizkusoma: {gap} dni.",
   "pilot.n.quizHiddenRow": "premalo kandidatov ({n})",
   "pilot.n.quizCandidates": "Kandidatov",

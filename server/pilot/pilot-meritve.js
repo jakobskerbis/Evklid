@@ -48,7 +48,7 @@ function candidates(db) {
 }
 
 // Število članov pilota (povabljeni profili, ki lahko rešujejo naloge in preizkus), za poročilo preizkusa.
-export const pilotCohortSize = (db, isMember) => candidates(db).filter((id) => isMember(id)).length;
+export const pilotCohortIds = (db, isMember) => candidates(db).filter((id) => isMember(id));
 
 // Začetek v pilotu: prej od »račun je v pilotu« (pilot_at) in »profil je prvič odprl naloge« (pilot_state), sicer
 // nastanek profila (pilotna šola).
