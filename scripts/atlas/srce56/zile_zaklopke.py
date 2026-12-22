@@ -1,0 +1,224 @@
+"""Primerjalno srce (Opus 5.6), korak 3: venčno žilje (drevo po površini, polmeri po pretoku), zaklopke in tetive."""
+import sys, pickle, numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import dijkstra
+from scipy.spatial import cKDTree
+from scipy.ndimage import gaussian_filter1d as g1
+from skimage.measure import marching_cubes
+from polja import LO, K
+from orodja import *
+
+e = lambda v: np.asarray(v, float) / (np.linalg.norm(v) + 1e-12)
+rng = np.random.default_rng(156)
+
+
+def graf(z, zp):
+    S = np.minimum(z["S0"], z["zap"]); S = smin(S, z["Oz"], 1.0)
+    V, F, _, _ = marching_cubes(S[::3, ::3, ::3], 0.0); V = V * 3 * K + LO
+    E = np.unique(np.sort(np.r_[F[:, :2], F[:, 1:], F[:, ::2]], 1), axis=0)
+    # sosedi drugega reda (diagonale) za bolj gladke poti
+    A = coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), (len(V),) * 2); A = (A + A.T).tocsr(); B = (A @ A).tocoo(); m = B.row < B.col; E = np.unique(np.r_[E, np.c_[B.row[m], B.col[m]]], axis=0)
+    return S, V, E
+
+
+class Drevo:
+    def __init__(s, V, E, cena): s.V, s.E = V, E; s.L = np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1); s.cena = cena; s.st = {}; s.d = {}
+    def mat(s, c): w = s.L * (c[s.E[:, 0]] + c[s.E[:, 1]]) / 2; n = len(s.V); return coo_matrix((np.r_[w, w], (np.r_[s.E[:, 0], s.E[:, 1]], np.r_[s.E[:, 1], s.E[:, 0]])), (n, n)).tocsr()
+    def pot(s, tocke, c=None):
+        M = s.mat(s.cena if c is None else c); out = [tocke[0]]
+        for a, b in zip(tocke[:-1], tocke[1:]):
+            _, p = dijkstra(M, indices=a, return_predecessors=True); q = [b]
+            while q[-1] != a: q.append(p[q[-1]])
+            out += q[::-1][1:]
+        return out
+    def dodaj(s, pot):
+        for a, b in zip(pot[:-1], pot[1:]):
+            if b not in s.st: s.st[b] = a; s.d[b] = s.d.get(a, 0) + np.linalg.norm(s.V[a] - s.V[b])
+            s.d.setdefault(a, 0)
+    def veja(s, cilj, dovoljeno, c, alfa=0.6):
+        k = np.array([i for i in s.d if dovoljeno[i]]); w = np.array([s.d[i] for i in k]) * alfa; w = w - w.min() + 1e-3; n = len(s.V)
+        M = s.mat(c); M.resize((n + 1, n + 1)); M = M + coo_matrix((w, (np.full(len(k), n), k)), (n + 1, n + 1)).tocsr()
+        _, p = dijkstra(M, indices=n, return_predecessors=True); q = [cilj]
+        while p[q[-1]] != n: q.append(p[q[-1]])
+        s.dodaj(q[::-1])
+
+
+def verige_drevesa(st, koren, r_list, eksp, najv, prednost=()):
+    """Pretok = število listov; veriga sledi najdebelejšemu otroku."""
+    ot = {}
+    for b, a in st.items(): ot.setdefault(a, []).append(b)
+    red = [koren]
+    for x in red: red += ot.get(x, [])
+    n = {}
+    for x in reversed(red): n[x] = sum(n[c] for c in ot.get(x, [])) or 1
+    r = {x: min(najv, r_list * n[x] ** eksp) for x in red}; izh = []; vrsta = [(None, koren)]
+    while vrsta:
+        a, x = vrsta.pop(); q = ([a] if a is not None else []) + [x]
+        while x in ot:
+            c = sorted(ot[x], key=lambda i: (i not in prednost, -n[i])); vrsta += [(x, y) for y in c[1:]]; x = c[0]; q.append(x)
+        izh.append((q, np.array([r[i] if i != a or k else r[q[1]] if len(q) > 1 else r[i] for k, i in enumerate(q)])))
+    return izh
+
+
+def gladka(S, V, q, r, globina, s=2.2, zac=None):
+    P = V[q].copy(); m = max(3, int(np.linalg.norm(np.diff(P, axis=0), axis=1).sum() / 1.0)); t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = np.linspace(0, t[-1], m)
+    P = np.c_[tuple(np.interp(u, t, P[:, c]) for c in range(3))]; r = np.interp(u, t, r)
+    k0, k1 = P[0].copy(), P[-1].copy(); P = g1(P, s, axis=0, mode="nearest"); w = np.clip(np.arange(m) / 4, 0, 1)[:, None]; P = P * w + k0 * (1 - w); r = g1(r, 3, mode="nearest")
+    vij = g1(rng.normal(size=(m, 3)), 4, axis=0) * 1.6 * w; P = P + vij
+    P = na_nivo(S, P, 0.0, 6); P = g1(P, 0.8, axis=0, mode="nearest"); return P - grad(S, P, 1.2) * (globina * r)[:, None], r
+
+
+def vence(z, a, zp):
+    S, V, E = graf(z, zp); f = lambda n: vz(zp["f" + n], V); LVf, RVf, LAf, RAf = (f(n) for n in ("LV", "RV", "LA", "RA"))
+    oz = vz(z["Oz"], V); ven = np.minimum(LVf, RVf); at = np.minimum(np.minimum(LAf, RAf), np.minimum(vz(z["uhl"], V), vz(z["uhd"], V)) - 1.5)
+    iv = np.exp(-((LVf - RVf) / 3.0) ** 2) * (np.maximum(LVf, RVf) < 9); av = np.exp(-((ven - at) / 3.0) ** 2) * (np.maximum(ven, at) < 11)
+    sum_ = np.exp(rng.normal(size=len(V)) * 0.35); osn = 1.0 * sum_ + 6.0 * (oz < 0.8)
+    T = cKDTree(V); bl = lambda p: int(T.query(p)[1]); MV, TV, AV, PV = (a[k] for k in ("MV", "TV", "AV", "PV"))
+    C, n, u, v = a["sin"]["aorta"]; ust = [e(u * np.cos(i * 2.094 + 0.5) + v * np.sin(i * 2.094 + 0.5)) for i in range(3)]
+    des = max(ust, key=lambda q: q @ e([-0.35, 0.1, 1.0])); lev = max([q for q in ust if q is not des], key=lambda q: q @ np.array([1.0, 0, -0.1]))
+    oR = C + n * 5 + des * 15.2; oL = C + n * 5 + lev * 15.0; print("ustji RCA", oR.round(1), "LCA", oL.round(1))
+    vrhIV = V[np.argmin(np.where((iv > 0.6) & (V[:, 2] > 0), -V[:, 1], 1e9))]; konica = a["konLV"] + a["aLV"] * 12
+    zad = np.where(V[:, 2] < 5, 0, 1e6); krx = V[np.argmin(np.abs(LVf - RVf) + np.abs(ven - at) + 0.7 * np.abs(LAf - RAf) + zad + 50 * (oz < 2))]
+    print("vrh IV", vrhIV.round(1), "konica", konica.round(1), "križ", krx.round(1))
+    levo = V[np.argmax(np.where(av > 0.7, V[:, 0], -1e9))]; desno = V[np.argmin(np.where((av > 0.7) & (V[:, 1] < 20), V[:, 0], 1e9))]; desnoZg = V[np.argmin(np.where(av > 0.7, np.linalg.norm(V - (-24, 24, 30), axis=1), 1e9))]
+    cIV = osn * (1.15 - iv) ** 2 * 3 + 0.05; cAV = osn * (1.15 - av) ** 2 * 3 + 0.05; cW = osn + 8 * (at < ven)
+    kA, kLm = bl(oR), bl(oL); deli = np.minimum(LVf, RVf) < 6
+    drevesa = {}
+    # leva venčna arterija
+    D = Drevo(V, E, osn); lm = D.pot([kLm, bl(vrhIV + (0, 2, 0))]); D.dodaj(lm); r1 = lm[max(1, int(len(lm) * 0.45))]
+    lad = D.pot([bl(vrhIV + (0, 2, 0)), bl(konica)], cIV); D.dodaj(lad); zavoj = D.pot([lad[-1], bl(konica + (-8, 2, -16))], cIV); D.dodaj(zavoj)
+    cx = D.pot([r1, bl(levo + (-4, 0, 14)), bl(levo), bl(krx + (15, 5, 1))], cAV); D.dodaj(cx)
+    # desna
+    R = Drevo(V, E, osn); rca = R.pot([kA, bl(desnoZg), bl(desno), bl(krx)], cAV); R.dodaj(rca); pda = R.pot([bl(krx), bl(konica + (-12, 0, -22))], cIV); R.dodaj(pda)
+    def veje(D, maska, n, c, alfa=0.6, rob=5.0):
+        i = np.flatnonzero(maska); tr = cKDTree(V[list(D.d)]); d = tr.query(V[i])[0]
+        for _ in range(n):
+            j = int(np.argmax(d * (1 + 0.15 * rng.random(len(d))))); 
+            if d[j] < rob: break
+            D.veja(i[j], np.ones(len(V), bool), c, alfa); d = np.minimum(d, cKDTree(V[list(D.d)]).query(V[i])[0])
+    vent = (ven + 0.5 < at) & (oz > 2) & (ven < 4)
+    tL = cKDTree(V[lad + cx]); tR = cKDTree(V[rca + pda]); jeL = tL.query(V)[0] < tR.query(V)[0] * 1.0; cWL, cWR = cW + 14 * ~jeL, cW + 14 * jeL
+    veje(D, vent & jeL & (LVf < RVf + 2), 24, cWL); veje(D, vent & jeL & (RVf < LVf), 6, cWL); veje(R, vent & ~jeL, 22, cWR)
+    atr = (at < ven - 1) & (oz > 2.5); veje(R, atr & (RAf < LAf), 9, osn, rob=9); veje(D, atr & (LAf < RAf), 6, osn, rob=9)
+    # vene: vzporedno z arterijami, odmaknjene; stekajo se v venčni sinus
+    artT = cKDTree(np.r_[V[list(D.d)], V[list(R.d)]]); dA = artT.query(V)[0]; proc = 1 + 5 * np.exp(-((dA) / 1.9) ** 2)
+    vus = krx + np.array([-6, 1, 1.0]); cvi = lambda c: c * proc
+    X = Drevo(V, E, osn); cs = X.pot([bl(vus), bl(krx + (6, 5, -1)), bl(krx + (17, 8, 0)), bl(levo), bl(levo + (-6, 1, 14)), bl(vrhIV + (3, 0, -3))], cvi(cAV)); X.dodaj(cs); gcv = X.pot([bl(vrhIV + (3, 0, -3)), bl(konica + (1, 6, 3))], cvi(cIV)); X.dodaj(gcv)
+    mcv = X.pot([bl(krx + (1, -1, 0)), bl(konica + (-9, 0, -18))], cvi(cIV)); X.dodaj(X.pot([bl(vus), bl(krx + (1, -1, 0))])); X.dodaj(mcv); scv = X.pot([bl(vus), bl(krx + (-10, -3, 3)), bl(desno)], cvi(cAV)); X.dodaj(scv)
+    veje(X, vent & (LVf < RVf + 3), 19, cvi(cW), 0.7, 6.0); veje(X, vent & (RVf <= LVf), 9, cvi(cW), 0.7, 7.0)
+    # drobne veje (samo naslikane v teksturi)
+    glavno = [dict(d.st) for d in (D, R, X)]; veje(D, vent & jeL, 120, cWL, 0.5, 2.5); veje(R, vent & ~jeL, 100, cWR, 0.5, 2.5); veje(D, atr & (LAf < RAf), 22, osn, 0.5, 4); veje(R, atr & (RAf < LAf), 26, osn, 0.5, 4); veje(X, vent, 110, cvi(cW), 0.5, 2.5)
+    drobne = [(vr, V[a], V[b]) for d, g, vr in ((D, glavno[0], "art"), (R, glavno[1], "art"), (X, glavno[2], "ven")) for b, a in d.st.items() if b not in g]
+    for d, g in zip((D, R, X), glavno): d.st = g
+    zil = []
+    def ime_art(q, kje):
+        s = set(q); f = lambda P: len(s & set(P)) / len(q)
+        if kje == "L":
+            if q[0] == lm[0]: return "leva"  # deblo → LAD/Cx, razdeljeno spodaj
+            return "obrobni-veji" if tL.query(V[q[0]])[1] >= len(lad) else "sprednja-medprekatna-arterija"
+        i = tR.query(V[q[0]])[1]; return "zadnja-medprekatna-arterija" if i >= len(rca) else "desna-vencna-arterija"
+    for D_, kor, kje in ((D, kLm, "L"), (R, kA, "R")):
+        for q, r in verige_drevesa(D_.st, kor, 0.40, 0.46, 2.0): zil.append(["art", ime_art(q, kje), q, r])
+    for q, r in verige_drevesa(X.st, bl(vus), 0.42, 0.50, 1.7, set(cs)):
+        i = q[0] if len(q) < 2 else q[1]; im = "vencni-sinus" if i in cs[:3] and q[-1] in set(gcv + cs) or len(set(q) & set(cs)) > 20 else "srednja-srcna-vena" if i in set(mcv) or cKDTree(V[mcv]).query(V[i])[0] < 6 else "mala-srcna-vena" if cKDTree(V[scv]).query(V[i])[0] < 6 else "velika-srcna-vena"
+        zil.append(["ven", im, q, r])
+    izh = []; csd = cKDTree(V[cs[: max(4, int(len(cs) * 0.42))]])
+    for vr, im, q, r in zil:
+        if len(q) < 4: continue
+        r = np.asarray(r, float)
+        if vr == "ven": d = csd.query(V[q])[0]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(V[q], axis=0), axis=1))]; r = np.maximum(r, np.interp(s_, [0, 22, 45, 80], [3.7, 3.3, 2.0, 1.3])) if im == "vencni-sinus" else r
+        P, r = gladka(S, V, q, r, 0.35 if vr == "art" else 0.5)
+        if q[0] == kA: P[:6] = krivulja([C + n * 5 + des * 11.0, oR, P[5]], 1, 1)[0][np.linspace(0, len(krivulja([C + n * 5 + des * 11.0, oR, P[5]], 1, 1)[0]) - 1, 6).astype(int)]
+        if q[0] == kLm: w_ = krivulja([C + n * 5 + lev * 11.0, oL, P[5]], 1, 1)[0]; P[:6] = w_[np.linspace(0, len(w_) - 1, 6).astype(int)]
+        izh.append(dict(vrsta=vr, ime=im, P=P, r=r))
+    # leva: razdeli najdaljšo verigo na deblo in nadaljevanje
+    pL = cKDTree(V[lad]); pC = cKDTree(V[cx]); nova = []
+    for x in izh:
+        if x["ime"] == "leva":
+            dl = pL.query(x["P"])[0]; dc = pC.query(x["P"])[0]; nad = "sprednja-medprekatna-arterija" if np.median(dl) < np.median(dc) else "cirkumfleksna-arterija"
+            k = int(len(lm) * 0.45 * 1.4) + 2; nova += [dict(x, ime="leva-vencna-arterija", P=x["P"][: k + 1], r=x["r"][: k + 1]), dict(x, ime=nad, P=x["P"][k:], r=x["r"][k:])]
+        elif x["ime"] == "obrobni-veji" and np.median(pC.query(x["P"])[0]) < 2.5: nova.append(dict(x, ime="cirkumfleksna-arterija"))
+        elif x["vrsta"] == "ven" and x["ime"] == "vencni-sinus":
+            k = int(np.argmax(x["r"] < 2.7)) or len(x["r"]) - 1; nova += [dict(x, P=x["P"][: k + 1], r=x["r"][: k + 1]), dict(x, ime="velika-srcna-vena", P=x["P"][k:], r=x["r"][k:])]
+        else: nova.append(x)
+    return nova, dict(drobne=drobne, krx=krx, vrhIV=vrhIV, konica=konica, des=des, lev=lev)
+
+
+def obod(ring, C, a, nT=96):
+    """Obroč zaklopke iz pokrova: polmer in višina po kotu, zglajena z nekaj harmoniki."""
+    u = e(np.cross(a, [0, 0, 1.0])); v = np.cross(a, u); q = ring - C; th = np.arctan2(q @ v, q @ u); r = np.hypot(q @ u, q @ v); h = q @ a; t = np.linspace(-np.pi, np.pi, nT, endpoint=False); R, H = np.zeros(nT), np.zeros(nT)
+    for i, x in enumerate(t):
+        m = np.abs((th - x + np.pi) % (2 * np.pi) - np.pi) < 0.14; rr = r[m]; k = np.percentile(rr, 96); R[i] = k; H[i] = h[m][rr > k - 2.5].mean()
+    F = lambda y, n: np.fft.irfft(np.fft.rfft(y) * (np.arange(nT // 2 + 1) <= n), nT)
+    return t, F(R, 4), F(H, 3), u, v
+
+
+def lupina(M, deb):
+    """Zaprta tanka lupina iz mreže točk M[i, j] (i po obodu, j od pritrdišča do prostega roba)."""
+    a, b, _ = M.shape; du = np.gradient(M, axis=0); dv = np.gradient(M, axis=1); n = np.cross(du, dv); n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-9
+    d = np.broadcast_to(deb, (a, b))[..., None] / 2; V = np.concatenate([(M + n * d).reshape(-1, 3), (M - n * d).reshape(-1, 3)]); F = []; i = lambda x, y, s: x * b + y + s * a * b
+    x, y = np.meshgrid(np.arange(a - 1), np.arange(b - 1), indexing="ij"); x = x.ravel(); y = y.ravel()
+    q = lambda s: (i(x, y, s), i(x + 1, y, s), i(x + 1, y + 1, s), i(x, y + 1, s))
+    p = q(0); F += [np.c_[p[0], p[1], p[2]], np.c_[p[0], p[2], p[3]]]; p = q(1); F += [np.c_[p[0], p[2], p[1]], np.c_[p[0], p[3], p[2]]]
+    r = np.arange(a - 1); c = np.arange(b - 1)
+    for y0, o in ((0, 1), (b - 1, 0)):
+        A, B, C, D = i(r, y0, 0), i(r + 1, y0, 0), i(r + 1, y0, 1), i(r, y0, 1); F += [np.c_[A, C, B], np.c_[A, D, C]] if o else [np.c_[A, B, C], np.c_[A, C, D]]
+    for x0, o in ((0, 0), (a - 1, 1)):
+        A, B, C, D = i(x0, c, 0), i(x0, c + 1, 0), i(x0, c + 1, 1), i(x0, c, 1); F += [np.c_[A, C, B], np.c_[A, D, C]] if o else [np.c_[A, B, C], np.c_[A, C, D]]
+    return V, np.concatenate(F)
+
+
+def jadrasta(ring, C, a, listi, glave, smerNot, gost, B):
+    """listi: [(ime, kotSredine, polovičniKot, dolžina, valovi)] (rad); vrne liste in tetive."""
+    t, R, H, u, v = obod(ring, C, a); per = lambda y, x: np.interp((x + np.pi) % (2 * np.pi) - np.pi, np.r_[t, np.pi], np.r_[y, y[0]]); out = []; robovi = []
+    tocka = lambda x, s, L, kot, zv: (C + (np.cos(x) * u + np.sin(x) * v) * (per(R, x) - L * (np.sin(kot) * s - 0.16 * np.sin(np.pi * s)) - zv) + a * (per(H, x) + L * np.cos(kot) * s))
+    for ime, x0, w, L, val in listi:
+        nT, nS = int(60 * gost * w / 1.0) + 8, int(14 * gost) + 4; X = np.linspace(-1, 1, nT); s = np.linspace(0, 1, nS); M = np.empty((nT, nS, 3))
+        for i, x in enumerate(X):
+            l = L * (0.40 + 0.60 * (1 - abs(x) ** 2.6)) * (1 - 0.16 * val[1] * abs(np.sin(val[0] * np.pi * (x + 1) / 2 + 0.0)) ** 6 if val[0] else 1.0); l *= 1 + 0.035 * np.sin(x * 17 + x0 * 5) + 0.02 * np.sin(x * 41)
+            for j, y in enumerate(s): M[i, j] = (0 if j else (np.cos(x0 + x * w) * u + np.sin(x0 + x * w) * v) * 2.6 - a * 0.4) + tocka(x0 + x * w * (1 - 0.05 * y), y, l, smerNot, (0.55 * np.sin(x * 26 + x0) + 0.35 * np.sin(x * 47 + 1)) * y ** 1.7)
+        Q = M[:, 3:].reshape(-1, 3)  # list ne prebode stene prekata
+        for _ in range(3): Q = Q - grad(B, Q, 1.0) * np.maximum(vz(B, Q) + 1.1, 0)[:, None]
+        M[:, 3:] = g1(Q.reshape(nT, nS - 3, 3), 1.0, axis=0, mode="nearest")
+        out.append((ime, M, 0.55 + 0.35 * s ** 3)); robovi += [(M[i, -1], M[i, int(nS * 0.62)], ime) for i in range(1, nT - 1)]
+    # tetive: vsaka papilarna glava oskrbi najbližji del roba; deblo se razveja v 3 veje, nekatere na hrapavi pas
+    G = np.concatenate([g for g in glave]); rob = np.array([q[0] for q in robovi]); hr = np.array([q[1] for q in robovi]); n = 78; izb = np.linspace(0, len(rob) - 1, n).astype(int); tet = []
+    d = np.linalg.norm(rob[izb, None] - G[None], axis=2); kdo = d.argmin(1)
+    for g in range(len(G)):
+        m = izb[kdo == g]
+        for k in range(0, len(m), 4):
+            c = m[k : k + 4]; sr = rob[c].mean(0); z0 = G[g] + rng.normal(size=3) * 0.7 - e(sr - G[g]) * 1.2; raz = z0 + (sr - z0) * rng.uniform(0.38, 0.6); p, r = krivulja([z0, (z0 + raz) / 2 + rng.normal(size=3) * 0.25, raz], [0.62, 0.46, 0.42], 2.0); tet.append((p, r))
+            for j, i in enumerate(c):
+                cilj = hr[i] if j % 4 == 1 else rob[i]; p, r = krivulja([raz, (raz + cilj) / 2 + rng.normal(size=3) * 0.35, cilj], [0.40, 0.29, 0.34], 2.0); tet.append((p, r))
+    return out, tet, (C + np.cos(t)[:, None] * u * R[:, None] + np.sin(t)[:, None] * v * R[:, None] + a * H[:, None])
+
+
+def zepasta(C, n, u, v, zam, R, H, gost):
+    out = []
+    for k in range(3):
+        x0 = k * 2.094 + zam; w = 1.047; nT = int(34 * gost) | 1; nS = int(13 * gost) + 3; X = np.linspace(-1, 1, nT); S = np.linspace(0, 1, nS); M = np.empty((nT, nS, 3)); D = np.empty((nT, nS))
+        P = lambda r, x, h: C + (np.cos(x) * u + np.sin(x) * v) * r + n * h
+        for i, x in enumerate(X):
+            A = P(R, x0 + x * w, H * abs(x) ** 1.9 - H * 0.38); s_ = np.sign(x) if x else 1.0; ax = abs(x); K_ = P(R * ax + 0.25 * (1 - ax), x0 + s_ * w * (0.985 if ax > 0.05 else ax * 19), H * (0.62 - 0.17 * (1 - ax) + 0.0) + H * 0.0)
+            K_ = K_ + (np.cos(x0) * u + np.sin(x0) * v) * 0.35 * (1 - ax)
+            for j, s in enumerate(S):
+                b = np.sin(np.pi * min(1, s * 0.96)) * (1 - ax ** 2.2); M[i, j] = A * (1 - s) + K_ * s - n * b * H * 0.27 + (np.cos(x0) * u + np.sin(x0) * v) * b * R * 0.10; D[i, j] = 0.42 + 0.9 * np.exp(-((x / 0.09) ** 2) - ((1 - s) / 0.09) ** 2) + 0.12 * s ** 6
+        out.append((M, D))
+    return out
+
+
+def main(an, polja, izhod):
+    z = np.load(an); zp = np.load(polja); a = pickle.load(open(an.replace(".npz", ".pkl"), "rb")); zil, lm = vence(z, a, zp); print(len(zil), "žil")
+    MV, TV, AV, PV = (a[k] for k in ("MV", "TV", "AV", "PV")); out = dict(zile=zil, lm=lm, zakl={})
+    nM = a["pok"][7][3:6]; nM = nM if nM @ a["aLV"] > 0 else -nM; nT = a["pok"][8][3:6]; nT = nT if nT @ a["aRV"] > 0 else -nT; nM = e(nM + a["aLV"]); nT = e(nT + a["aRV"])
+    kot = lambda C, n, p: (lambda u, v: np.arctan2((p - C) @ v, (p - C) @ u))(e(np.cross(n, [0, 0, 1.0])), np.cross(n, e(np.cross(n, [0, 0, 1.0]))))
+    for ime, g in (("racunalnik", 0.72), ("telefon", 0.45)):
+        rng_ = rng.bit_generator.state
+        kM = kot(MV, nM, AV); m = jadrasta(a["ringi"][7], MV, nM, [("Anterior leaflet of left atrioventricular valve", kM, 0.98, 21, (0, 0)), ("Posterior leaflet of left atrioventricular valve", kM + np.pi, np.pi - 0.95, 13, (3, 1.6))], [a["pap"]["LV-spredaj"]["glave"], a["pap"]["LV-zadaj"]["glave"]], 0.50, g, z["B"])
+        kS = kot(TV, nT, MV); t = jadrasta(a["ringi"][8], TV, nT, [("Septal leaflet of right atrioventricular valve", kS, 0.92, 15, (0, 0)), ("Anterior leaflet of right atrioventricular valve", kS + (2.15 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else -2.15), 1.22, 20, (0, 0)), ("Inferior leaflet of right atrioventricular valve", kS + (-1.98 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else 1.98), 1.05, 16, (2, 1.0))], [a["pap"]["RV-spredaj"]["glave"], a["pap"]["RV-zadaj"]["glave"], a["pap"]["RV-septalna"]["glave"]], 0.52, g, z["B"])
+        C, n, u, v = a["sin"]["aorta"]; A = zepasta(C - n * 2.0, n, u, v, 0.5, 12.6, 14.0, g); C, n, u, v = a["sin"]["pljucno-deblo"]; P = zepasta(C - n * 1.5, n, u, v, 0.0, 12.4, 13.5, g)
+        out["zakl"][ime] = dict(mitralna=m, trikuspidalna=t, aortna=A, pljucna=P)
+    pickle.dump(out, open(izhod, "wb"))
+
+
+if __name__ == "__main__": main(*sys.argv[1:4])
