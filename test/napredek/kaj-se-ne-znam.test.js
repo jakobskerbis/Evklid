@@ -43,7 +43,7 @@ test("vrzeli: Napredek začne s karto »Kaj še ne znam«, app.js samo kliče mo
   assert.ok(prog.indexOf('class="card vrzeli-card"') < prog.indexOf('id="prog-goal"'), "karta je na vrhu Napredka");
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   const vrstica = app.split("\n").find((l) => l.includes('import("./vrzeli.js")')) || "";
-  for (const del of ["m.narisiVrzeli(state.student.id", 'setBack("path")', "openTopic(id)", "nextPractice()"]) assert.ok(vrstica.includes(del), del);
+  for (const del of ["m.narisiVrzeli(state.student.id", 'setBack("path")', "vadiTemo(id)"]) assert.ok(vrstica.includes(del), del);
   assert.doesNotMatch(app, /p\.weak\.map/);
   const keys = ["vr.napake", "vr.kje", "vr.in", "vr.vadi", "vr.lekcija", "vr.prazno", ...["chat", "practice", "game", "lesson", "paper", "cards", "kviz", "scan", "lab", "atlas"].map((v) => `vr.vir.${v}`)];
   const sl = fs.readFileSync(new URL("../../public/i18n/sl.js", import.meta.url), "utf8");

@@ -164,6 +164,7 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-179 | P3 | Naslovi zaslonov | Naslov se v Nastavitvah, Ligah, Napredku in Skenerju dotika prve kartice, razmiki se razlikujejo | obhod 22. 12. | vse naprave | seja UI/UX (PR C) | Enoten razmik naslova |
 | UX-180 | rešeno (PR B) | Prekrivanje | Mehurček inštruktorja prekrije besedilo lekcije in opise v Laboratoriju | obhod 22. 12. | 390 × 844 | seja UI/UX (PR B) | Ob besedilu se umakne v jeziček na robu |
 | UX-181 | P3 | Matura | Gumbi pri pretekli poli so na telefonu različno široki in neporavnani | obhod 22. 12. | 390 × 844 | seja UI/UX (PR C) | Mreža enako širokih gumbov |
+| UX-182 | rešeno (PR A, 22. 12.) | Lekcija | Ob odprtju lekcije s testom predznanja je bil gumb »Začni test« pod krogom 1/12 | dimni test CI 22. 12. | 360 × 740 | seja UI/UX | Gumb je na telefonu nad pojasnilom |
 
 ## 2b. Sistematični obhod 22. 12. 2026
 
