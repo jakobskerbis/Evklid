@@ -20,6 +20,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 | Datum | Odločitev | Vir |
 |---|---|---|
 | 22. 12. 2026 | Laboratorij odmrznjen za koraka 1 in 2 načrta boljših modelov: organi v 15 lekcij in dokončanje petih fotografskih kemijskih poskusov; vsaka združitev na svoji kartici | #994, [Laboratorij](../laboratorij.md) |
+| 22. 12. 2026 | Dovoljenje, da Claude izboljšave v kodi, ki jih najde sam, popravi in združi; po izbiri j zapisano samo v wikiju, skupna pravila niti ostanejo nespremenjena, združitev ostane na kartici | klepet projekta in kartica, [Navodila](Navodila.md) |
 | 22. 12. 2026 | Niti uporabljajo Opus 5.6 ali Sonnet 5.6: Opus za 3D, vsebino in preglede, Sonnet za običajno programiranje | B15c, [Navodila](Navodila.md) |
 | 22. 12. 2026 | 3D svet odmrznjen za dvig kakovosti obstoječih modelov: proste roke, cilj čim večja natančnost, najprej najšibkejši modeli (nefron, mitoza, mejoza, nato naslednjih pet) | [3D](../3d.md) »Nefron, mitoza, mejoza« |
 | 21. 12. 2026 | Odpravljena omejitev števila pomočnikov (agentov) v niti | B15b, [Navodila](Navodila.md) |

@@ -1,6 +1,8 @@
 // Fotosinteza: kloroplast, tilakoidna membrana in Calvinov cikel, korak za korakom (pogodba v docs/3d.md).
 // Molekule so napisne značke (InstancedMesh, obrnjene proti kameri v senčilniku), ki tečejo po vnaprej izračunanih poteh.
 
+import { molekulsko } from "../../molekulsko.js";
+
 export const info = {
   id: "fotosinteza",
   naslov: "Fotosinteza",
@@ -161,18 +163,52 @@ export function zgradi(THREE, ctx = {}) {
     };
     return m;
   }
-  // na ozkih zaslonih so značke in napisi le malo manjši (spremembo uveljavi naslednji okvir)
+  // K_PX velja za oder, visok 800 px. Na nizkem odru (telefon 420 px) bi bili napisi pol manjši (6 px), zato jih povečamo
+  // na stalnih ~10 px, značke molekul nekoliko manj (gosto so skupaj). Napisi, ki bi se prekrili, se razmaknejo navpično.
   const napisi = [];
   let fNapis = 1;
-  const merilniZaslon = (r) => {
+  const pN = new THREE.Vector3(), zasedeno = [];
+  const merilniZaslon = (r, _scena, kamera) => {
     const w = (r && r.domElement && (r.domElement.clientWidth || r.domElement.width)) || 1000;
-    uVel.value = Math.min(1, Math.max(0.8, w / 900));
-    const f = Math.min(1, Math.max(0.96, w / 700)); // napisi ostanejo berljivi (vsaj ~11 px)
+    const vis = (r && r.domElement && (r.domElement.clientHeight || r.domElement.height)) || 800;
+    uVel.value = Math.min(1, Math.max(0.8, w / 900)) * Math.min(1.45, Math.max(1, 700 / vis));
+    const f = Math.min(1.8, Math.max(0.96, 670 / vis));
     if (f !== fNapis) {
       fNapis = f;
-      for (const s of napisi) s.scale.set(s.userData.osnova[0] * f, s.userData.osnova[1] * f, 1);
+      for (const s of napisi) {
+        s.scale.set(s.userData.osnova[0] * f, s.userData.osnova[1] * f, 1);
+        s.updateMatrixWorld();
+      }
     }
+    if (kamera && kamera.isPerspectiveCamera) razmakni(kamera, w, vis);
   };
+  function razmakni(kamera, w, vis) {
+    zasedeno.length = 0;
+    zasedeno.push([w - 268, 0, w, 52]); // gumbi pogleda zgoraj desno (.k3-orodja)
+    const naPx = (kamera.projectionMatrix.elements[5] / 2) * vis;
+    for (const s of napisi) {
+      let vid = s.material.opacity > 0.05;
+      for (let x = s; x && vid; x = x.parent) vid = x.visible;
+      if (!vid) continue;
+      const u = s.userData;
+      if (!u.sredina) u.sredina = [s.center.x, s.center.y];
+      pN.setFromMatrixPosition(s.matrixWorld).project(kamera);
+      const m = s.parent.matrixWorld.getMaxScaleOnAxis(); // merilo skupine
+      const wp = s.scale.x * m * naPx, hp = s.scale.y * m * naPx;
+      const x = ((pN.x + 1) / 2) * w, y = ((1 - pN.y) / 2) * vis;
+      // vodoravno ostane na zaslonu, navpično prvi prosti pas (0, gor, dol, 2 × gor …)
+      const cx = Math.min(Math.max(u.sredina[0], 1 - (w - 4 - x) / wp), (x - 4) / wp);
+      let cy = u.sredina[1];
+      for (const k of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.3, -2.3]) {
+        const y0 = y - (1 - u.sredina[1]) * hp - k * hp, x0 = x - cx * wp;
+        if (zasedeno.some(([a, b, c, d]) => x0 < c && x0 + wp > a && y0 < d && y0 + hp > b)) continue;
+        cy = u.sredina[1] - k;
+        zasedeno.push([x0 - 2, y0, x0 + wp + 2, y0 + hp]);
+        break;
+      }
+      s.center.set(cx, cy);
+    }
+  }
 
   // Poti: enakomerno po dolžini vzorčene krivulje (Float32Array).
   function pot(tocke, n = 40) {
@@ -267,7 +303,8 @@ export function zgradi(THREE, ctx = {}) {
       nor.set(g.attributes.normal.array, o * 3);
       if (g.attributes.uv) uv.set(g.attributes.uv.array, o * 2);
       for (let i = 0; i < k; i++) {
-        bar[(o + i) * 3] = c ? c.r : 1; bar[(o + i) * 3 + 1] = c ? c.g : 1; bar[(o + i) * 3 + 2] = c ? c.b : 1;
+        const v = !c && g.attributes.color;
+        bar[(o + i) * 3] = c ? c.r : v ? v.getX(i) : 1; bar[(o + i) * 3 + 1] = c ? c.g : v ? v.getY(i) : 1; bar[(o + i) * 3 + 2] = c ? c.b : v ? v.getZ(i) : 1;
       }
       o += k;
       g.dispose();
@@ -285,6 +322,36 @@ export function zgradi(THREE, ctx = {}) {
     g.scale(rx, ry, rz); g.translate(x, y, z);
     return [g, barva];
   }
+
+  // ---------- beljakovine: površje iz kroglic (aminokisline) ----------
+  const { kroglicePo, povrsje } = molekulsko(THREE);
+  /** Beljakovina ali podenota s polosmi rx, ry, rz v točki (x, y, z); kvad > 2 = bolj valjasta (deli v membrani). */
+  function belj(rx, ry, rz, x, y, z, barva, { seme = 1, w = 44, kvad = 2.6, pike = null, r = 0.017 } = {}) {
+    const b0 = new THREE.Color(barva), b1 = b0.clone().lerp(new THREE.Color("#ffffff"), 0.3), pk = pike && new THREE.Color(pike);
+    const ovoj = (u) => (Math.abs(u[0] / rx) ** kvad + Math.abs(u[1] / ry) ** kvad + Math.abs(u[2] / rz) ** kvad) ** (-1 / kvad) * (1 + 0.05 * Math.sin(7 * u[0] + seme) * Math.sin(6 * u[1] + 2 * seme) + 0.04 * Math.sin(8 * u[2] + 3 * seme));
+    const povrsina = 4 * Math.PI * (((rx * ry) ** 1.6 + (rx * rz) ** 1.6 + (ry * rz) ** 1.6) / 3) ** (1 / 1.6);
+    const n = Math.min(420, Math.max(24, Math.round(povrsina / (r * r * 2.6))));
+    const kr = kroglicePo({ ovoj, n, r, seme, oblika: [rx, ry, rz], barva: (t, u, rnd) => (pk && rnd() < 0.14 ? pk : b0.clone().lerp(b1, rnd())) });
+    const g = povrsje(kr, Math.round(w * (nizka ? 0.55 : 0.92)), Math.round(w * (nizka ? 0.4 : 0.66)), null, undefined, [rx, ry, rz]);
+    g.translate(x, y, z);
+    return [g, null];
+  }
+  /** Vijačnica α med točkama (cevka po vijačnici; pri nizki kakovosti gladek valj). */
+  function alfa(a, b, r, barva, zavojev = 9) {
+    const A = V(...a), D = V(...b).sub(A), L = D.length(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), D.clone().normalize());
+    let g;
+    if (nizka) g = new THREE.CylinderGeometry(r, r, L, 6).translate(0, L / 2, 0);
+    else {
+      const t = [], N = zavojev * 7;
+      for (let i = 0; i <= N; i++) { const f = (i / N) * zavojev * 2 * Math.PI; t.push(V(r * 0.62 * Math.cos(f), (i / N) * L, -r * 0.62 * Math.sin(f))); }
+      g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(t), N, r * 0.46, 4);
+    }
+    g.applyQuaternion(q).translate(A.x, A.y, A.z);
+    return [g, barva];
+  }
+
+  const formule = {}; // atomi narisanih molekul
+  const preizkus = (group.userData.preizkus = { formule });
 
   // ---------- stanje ----------
   let pogled = ["kloroplast", "tilakoida", "calvin"].includes(zacetek.pogled) ? zacetek.pogled : "kloroplast";
@@ -752,6 +819,38 @@ export function zgradi(THREE, ctx = {}) {
     const membBok = new THREE.Mesh(bokGeo, mBok);
     G.add(membVrh, membBok);
     membVrh.onBeforeRender = merilniZaslon;
+    // prerez: prava vrsta lipidov (glava in dva repa) spredaj in ob desnem robu, zgoraj glave
+    const nX = Math.floor((2 * XL) / GLAVA), nZ = Math.floor(ZD / GLAVA), mesta = [];
+    for (let i = 0; i < nX; i++) mesta.push([-XL + (i + 0.5) * GLAVA, ZF]);
+    for (let i = 1; i < nZ; i++) mesta.push([XL, ZF - i * GLAVA]);
+    const lipid = (() => {
+      const d = [[new THREE.SphereGeometry(GLAVA * 0.5, seg(9), seg(7)).translate(0, -GLAVA * 0.35, 0), "#F2B878"]];
+      for (const sx of [-1, 1]) {
+        const t = []; for (let i = 0; i <= 6; i++) t.push(V(sx * (0.0055 + 0.0015 * Math.sin(i * 1.7)), -GLAVA * 0.7 - (i / 6) * 0.068, 0.003 * Math.sin(i * 1.9 + sx)));
+        d.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(t), nizka ? 5 : 10, 0.0036, nizka ? 3 : 5), "#E3C48A"]);
+      }
+      return zdruzi(d);
+    })();
+    const lipidi = new THREE.InstancedMesh(lipid, fiz("#ffffff", { vertexColors: true, roughness: 0.5, clearcoat: 0.5, sheen: 0.2 }), mesta.length * 2);
+    const lm = new THREE.Matrix4(), lq = new THREE.Quaternion(), le = new THREE.Euler(), ls = V(1, 1, 1);
+    mesta.forEach(([x, z], i) => [0, 1].forEach((k) => {
+      le.set(k ? Math.PI : 0, (rnd() - 0.5) * 1.6, (rnd() - 0.5) * 0.09);
+      lm.compose(V(x, (k ? yB : yT) + (rnd() - 0.5) * 0.004, z), lq.setFromEuler(le), ls);
+      lipidi.setMatrixAt(i * 2 + k, lm);
+    }));
+    lipidi.computeBoundingSphere();
+    G.add(lipidi);
+    const membDeli = [membVrh, membBok, lipidi];
+    if (!nizka) {
+      const vr = Math.floor(ZD / (GLAVA * 0.866)), glave = new THREE.InstancedMesh(h(new THREE.SphereGeometry(GLAVA * 0.52, 6, 2, 0, Math.PI * 2, 0, Math.PI / 2)), fiz("#ffffff", { roughness: 0.5, clearcoat: 0.6, sheen: 0.2 }), vr * nX);
+      const gb = new THREE.Color(), g1 = new THREE.Color("#F2B878"), g2 = new THREE.Color("#E79E62");
+      for (let j = 0, i = 0; j < vr; j++) for (let k = 0; k < nX; k++, i++) {
+        lm.makeTranslation(-XL + (k + (j % 2 ? 0.95 : 0.45)) * GLAVA, yT - 0.006 + rnd() * 0.004, ZB + (j + 0.5) * GLAVA * 0.866);
+        glave.setMatrixAt(i, lm); glave.setColorAt(i, gb.copy(g1).lerp(g2, rnd()));
+      }
+      glave.computeBoundingSphere();
+      G.add(glave); membDeli.push(glave);
+    }
     // lumen: prosojna modra plast pod membrano
     const lumen = new THREE.Mesh(h(new THREE.BoxGeometry(2 * XL, 0.25, ZD)), h(new THREE.MeshPhysicalMaterial({ color: "#7FA6FF", transparent: true, opacity: 0.2, roughness: 0.25, depthWrite: false, side: THREE.DoubleSide, emissive: "#5b8cff", emissiveIntensity: 0 })));
     lumen.position.set(0, yB - 0.125, ZC);
@@ -761,64 +860,77 @@ export function zgradi(THREE, ctx = {}) {
     const mat = (glow) => fiz("#ffffff", { vertexColors: true, roughness: 0.38, clearcoat: 0.7, sheen: 0.25, emissive: glow, emissiveIntensity: 0 });
     // fotosistem II (jedro z reakcijskim središčem, antene LHCII, kompleks za razcep vode v lumnu)
     const P2 = [-0.55, yM, 0.07];
+    // trimer antene LHCII; svetle pike so klorofili
+    const lhc2 = (x, z, zasuk, seme) => [0, 1, 2].map((i) => { const f = zasuk + (i * 2 * Math.PI) / 3; return belj(0.047, 0.145, 0.047, x + 0.05 * Math.cos(f), yM + 0.005, z + 0.05 * Math.sin(f), "#6CC24A", { seme: seme + i, w: 38, kvad: 3.4, pike: "#C9F27B" }); });
     const psii = new THREE.Mesh(zdruzi([
-      kepa(0.14, 0.19, 0.12, P2[0], yM + 0.01, P2[2], "#2FA184", 26),
-      kepa(0.1, 0.035, 0.08, P2[0] + 0.01, yT + 0.1, P2[2], "#5CC7A6"),
-      kepa(0.068, 0.15, 0.068, P2[0] - 0.17, yM, P2[2] - 0.02, "#7FD45B"),
-      kepa(0.068, 0.15, 0.068, P2[0] - 0.07, yM, P2[2] - 0.13, "#8ADB63"),
-      kepa(0.068, 0.15, 0.068, P2[0] + 0.08, yM, P2[2] - 0.14, "#7FD45B"),
-      kepa(0.08, 0.06, 0.075, P2[0] + 0.02, yB - 0.1, P2[2] + 0.02, "#F2A541"),
+      belj(0.075, 0.14, 0.105, P2[0], yM - 0.005, P2[2], "#2FA184", { seme: 3, w: 60 }), // D1 in D2: reakcijsko središče
+      belj(0.066, 0.14, 0.09, P2[0] - 0.095, yM - 0.01, P2[2] - 0.015, "#4DBB97", { seme: 5, w: 52, pike: "#A6E86B" }), // CP43
+      belj(0.066, 0.14, 0.09, P2[0] + 0.095, yM - 0.01, P2[2] - 0.015, "#43B08F", { seme: 8, w: 52, pike: "#A6E86B" }), // CP47
+      belj(0.066, 0.085, 0.066, P2[0] + 0.01, yB - 0.09, P2[2] + 0.02, "#F2A541", { seme: 11, w: 42 }), // PsbO, PsbP, PsbQ ob kompleksu za razcep vode
+      belj(0.045, 0.06, 0.05, P2[0] - 0.075, yB - 0.085, P2[2] - 0.005, "#E58E2F", { seme: 12, w: 32 }),
+      belj(0.042, 0.055, 0.045, P2[0] + 0.09, yB - 0.075, P2[2] + 0.0, "#F6BE6B", { seme: 13, w: 32 }),
+      ...lhc2(P2[0] - 0.165, P2[2] - 0.17, 0.4, 21), ...lhc2(P2[0] + 0.05, P2[2] - 0.22, 1.5, 31),
     ]), mat("#7dffb0"));
-    // citokrom b6f (dimer)
+    // citokrom b6f (dimer): v membrani, v lumnu podolgovata citokroma f in Rieskejevi beljakovini
     const B6 = [-0.2, yM, 0.07];
     const b6f = new THREE.Mesh(zdruzi([
-      kepa(0.058, 0.17, 0.075, B6[0] - 0.056, yM, B6[2], "#B5559A"),
-      kepa(0.058, 0.17, 0.075, B6[0] + 0.056, yM, B6[2], "#C2629F"),
-      kepa(0.08, 0.035, 0.065, B6[0], yT + 0.07, B6[2], "#D07BB5"),
-      kepa(0.042, 0.048, 0.042, B6[0] - 0.05, yB - 0.08, B6[2] + 0.02, "#E59BC9"),
-      kepa(0.042, 0.048, 0.042, B6[0] + 0.05, yB - 0.08, B6[2] - 0.0, "#E59BC9"),
+      belj(0.056, 0.125, 0.078, B6[0] - 0.05, yM, B6[2], "#B5559A", { seme: 41, w: 48 }),
+      belj(0.056, 0.125, 0.078, B6[0] + 0.05, yM, B6[2], "#C668A8", { seme: 42, w: 48 }),
+      belj(0.036, 0.075, 0.042, B6[0] - 0.052, yB - 0.075, B6[2] + 0.025, "#E08BC0", { seme: 43, w: 34 }),
+      belj(0.036, 0.075, 0.042, B6[0] + 0.052, yB - 0.075, B6[2] + 0.015, "#EBA2CE", { seme: 44, w: 34 }),
+      belj(0.03, 0.036, 0.034, B6[0] - 0.012, yB - 0.05, B6[2] + 0.055, "#D9654F", { seme: 45, w: 26 }),
+      belj(0.03, 0.036, 0.034, B6[0] + 0.012, yB - 0.05, B6[2] - 0.04, "#D9654F", { seme: 46, w: 26 }),
     ]), mat("#ff9be0"));
-    // fotosistem I (jedro, antene LHCI, stromalni greben)
+    // fotosistem I (podenoti PsaA in PsaB, greben PsaC/D/E v stromi, zadaj polmesec štirih anten LHCI)
     const P1 = [0.16, yM, 0.06];
     const psi = new THREE.Mesh(zdruzi([
-      kepa(0.15, 0.17, 0.12, P1[0], yM, P1[2], "#1F8F6A", 26),
-      kepa(0.085, 0.045, 0.075, P1[0], yT + 0.1, P1[2] + 0.02, "#46B98D"),
-      ...[-0.13, -0.045, 0.045, 0.13].map((dx, i) => kepa(0.05, 0.13, 0.05, P1[0] + dx, yM, P1[2] - 0.12 + Math.abs(dx) * 0.3, i % 2 ? "#7FD45B" : "#8ADB63")),
-      kepa(0.065, 0.04, 0.055, P1[0], yB - 0.04, P1[2] + 0.02, "#3FA58A"),
+      belj(0.085, 0.13, 0.115, P1[0] - 0.068, yM, P1[2], "#1F8F6A", { seme: 51, w: 58, pike: "#7FD45B" }),
+      belj(0.085, 0.13, 0.115, P1[0] + 0.068, yM, P1[2], "#2A9F78", { seme: 52, w: 58, pike: "#7FD45B" }),
+      belj(0.04, 0.045, 0.045, P1[0] + 0.005, yT + 0.075, P1[2] + 0.035, "#C98A4B", { seme: 53, w: 30 }), // PsaC z železo-žveplovimi središči
+      belj(0.052, 0.055, 0.05, P1[0] - 0.058, yT + 0.075, P1[2] + 0.01, "#62C6A0", { seme: 54, w: 34 }),
+      belj(0.036, 0.042, 0.04, P1[0] + 0.062, yT + 0.065, P1[2] + 0.015, "#8AD9BB", { seme: 55, w: 28 }),
+      belj(0.035, 0.035, 0.04, P1[0], yB - 0.035, P1[2] + 0.04, "#3FA58A", { seme: 56, w: 26 }),
+      ...[-0.15, -0.052, 0.052, 0.15].map((dx, i) => belj(0.05, 0.145, 0.045, P1[0] + dx, yM, P1[2] - 0.155 + Math.abs(dx) * 0.35, i % 2 ? "#6CC24A" : "#7DCE58", { seme: 60 + i, w: 38, kvad: 3.4, pike: "#C9F27B" })),
     ]), mat("#7dffb0"));
     // NADP⁺-reduktaza (FNR) na strani strome
     const FN = [0.4, yT + 0.07, 0.08];
-    const fnr = new THREE.Mesh(zdruzi([kepa(0.075, 0.06, 0.065, FN[0], FN[1], FN[2], "#E8C547"), kepa(0.045, 0.04, 0.045, FN[0] - 0.055, FN[1] + 0.03, FN[2] + 0.02, "#F2D66B")]), mat("#ffe27a"));
+    const fnr = new THREE.Mesh(zdruzi([belj(0.05, 0.055, 0.052, FN[0] + 0.03, FN[1], FN[2], "#E8C547", { seme: 71, w: 40, kvad: 2.2 }), belj(0.046, 0.05, 0.048, FN[0] - 0.036, FN[1] + 0.012, FN[2] + 0.01, "#F2D66B", { seme: 72, w: 38, kvad: 2.2 })]), mat("#ffe27a"));
     // gibljivi prenašalci
-    const fd = new THREE.Mesh(h(new THREE.SphereGeometry(0.038, seg(18), seg(12))), fiz("#C8643C", { roughness: 0.4, emissive: "#ff9a6a", emissiveIntensity: 0 }));
-    const pc = new THREE.Mesh(h(new THREE.SphereGeometry(0.042, seg(18), seg(12))), fiz("#4F8FE8", { roughness: 0.35, emissive: "#8ab8ff", emissiveIntensity: 0 }));
-    fd.scale.set(1, 0.85, 1.1); pc.scale.set(1.1, 0.9, 1);
+    const fd = new THREE.Mesh(h(zdruzi([belj(0.036, 0.034, 0.036, 0, 0, 0, "#C8643C", { seme: 73, w: 30, kvad: 2, r: 0.013 })])), fiz("#ffffff", { vertexColors: true, roughness: 0.4, emissive: "#ff9a6a", emissiveIntensity: 0 }));
+    const pc = new THREE.Mesh(h(zdruzi([belj(0.034, 0.044, 0.034, 0, 0, 0, "#4F8FE8", { seme: 74, w: 30, kvad: 2, r: 0.013 })])), fiz("#ffffff", { vertexColors: true, roughness: 0.35, emissive: "#8ab8ff", emissiveIntensity: 0 }));
     const pq = new THREE.InstancedMesh(h(new THREE.CapsuleGeometry(0.017, 0.07, 4, nizka ? 6 : 10)), fiz("#F4E46A", { roughness: 0.35, emissive: "#fff38a", emissiveIntensity: 0 }), 3);
     // ATP-sintaza: obroč c in os γ se vrtita, glava α3β3 in stator mirujeta
     const AT = [0.6, yM, 0.04];
     const statorDeli = [];
-    const yG = 0.36;
-    for (let i = 0; i < 6; i++) {
-      const f = (i / 6) * Math.PI * 2;
-      statorDeli.push(kepa(0.062, 0.095, 0.062, AT[0] + 0.083 * Math.cos(f), yG, AT[2] + 0.083 * Math.sin(f), i % 2 ? "#F6A3A3" : "#E35D6A"));
+    const yG = 0.37, RC = 0.092, FA = 0.45; // FA: smer podenote a (kot okoli osi obroča)
+    for (let i = 0; i < 6; i++) { // glava CF1: izmenično tri podenote α in tri β
+      const f = (i / 6) * Math.PI * 2 + 0.3;
+      statorDeli.push(belj(0.058, 0.098, 0.058, AT[0] + 0.098 * Math.cos(f), yG, AT[2] + 0.098 * Math.sin(f), i % 2 ? "#F0989A" : "#DB4F5F", { seme: 80 + i, w: 42, kvad: 2.3 }));
     }
-    statorDeli.push(kepa(0.04, 0.035, 0.04, AT[0], yG + 0.1, AT[2], "#F7C1C1"));
-    statorDeli.push(kepa(0.045, 0.12, 0.05, AT[0] + 0.115, yM, AT[2] - 0.03, "#C77B3F"));
-    const bStalk = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(AT[0] + 0.13, yT, AT[2] - 0.03), V(AT[0] + 0.15, 0.2, AT[2] - 0.02), V(AT[0] + 0.13, yG + 0.05, AT[2] - 0.03), V(AT[0] + 0.05, yG + 0.12, AT[2] - 0.02)]), 24, 0.013, 6);
-    statorDeli.push([bStalk, "#D9894D"]);
+    statorDeli.push(belj(0.05, 0.036, 0.045, AT[0] + 0.03, yG + 0.125, AT[2] - 0.02, "#F7C98B", { seme: 87, w: 30, kvad: 2 })); // podenota δ
+    statorDeli.push(belj(0.05, 0.12, 0.05, AT[0] + 0.15 * Math.cos(FA), yM, AT[2] + 0.15 * Math.sin(FA), "#B8733C", { seme: 88, w: 38 })); // podenota a: kanala za H⁺
+    for (const [dz, c] of [[-0.012, "#D9894D"], [0.014, "#C77B3F"]]) { // periferno steblo b in b′
+      const st = (q, y) => V(AT[0] + q * Math.cos(FA + 0.12), y, AT[2] + q * Math.sin(FA + 0.12) + dz);
+      const tocke = [st(0.16, yB + 0.03), st(0.175, yT + 0.03), st(0.205, 0.22), st(0.2, yG + 0.03), st(0.11, yG + 0.13), st(0.055, yG + 0.142)];
+      statorDeli.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tocke), nizka ? 14 : 36, 0.0115, nizka ? 5 : 7), c]);
+    }
     const stator = new THREE.Mesh(zdruzi(statorDeli), mat("#ffb0b0"));
     const rotorDeli = [];
-    for (let i = 0; i < 14; i++) {
-      const f = (i / 14) * Math.PI * 2;
-      const c = new THREE.CylinderGeometry(0.017, 0.017, 0.24, seg(10));
-      c.translate(0.058 * Math.cos(f), 0, 0.058 * Math.sin(f));
-      rotorDeli.push([c, i % 2 ? "#F08C3C" : "#D8702A"]);
+    for (let i = 0; i < 14; i++) { // obroč c14: vsaka podenota je lasnica iz dveh vijačnic
+      const f = (i / 14) * Math.PI * 2, g = f + 0.1, c = i % 2 ? "#F08C3C" : "#D8702A";
+      rotorDeli.push(alfa([RC * Math.cos(f), -0.115, RC * Math.sin(f)], [RC * Math.cos(f), 0.12, RC * Math.sin(f)], 0.0205, c, 9));
+      rotorDeli.push(alfa([0.062 * Math.cos(g), -0.115, 0.062 * Math.sin(g)], [0.062 * Math.cos(g), 0.125, 0.062 * Math.sin(g)], 0.0165, c, 9));
     }
-    const gam = new THREE.CylinderGeometry(0.022, 0.026, 0.34, seg(12));
-    gam.translate(0, 0.18, 0);
-    rotorDeli.push([gam, "#F4B860"]);
+    // osrednje steblo: γ (dve oviti vijačnici, segata v glavo) in ε ob obroču
+    for (const k of [0, 1]) {
+      const t = []; for (let i = 0; i <= 14; i++) { const f = k * Math.PI + i * 0.42; t.push(V(0.017 * Math.cos(f), 0.12 + (i / 14) * 0.36, 0.017 * Math.sin(f))); }
+      rotorDeli.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(t), nizka ? 20 : 48, 0.0155, nizka ? 5 : 8), k ? "#F4B860" : "#E9A23F"]);
+    }
+    rotorDeli.push(belj(0.056, 0.042, 0.05, 0.012, 0.165, 0.008, "#F4B860", { seme: 91, w: 32, kvad: 2 }));
+    rotorDeli.push(belj(0.034, 0.05, 0.03, 0.05, 0.19, 0.02, "#FFE0A3", { seme: 92, w: 26, kvad: 2 }));
     const rotor = new THREE.Mesh(zdruzi(rotorDeli), mat("#ffc070"));
     rotor.position.set(AT[0], yM, AT[2]);
+    preizkus.atp = { os: AT, RC, FA, yM, rotor };
     G.add(psii, b6f, psi, fnr, fd, pc, pq, stator, rotor);
 
     // poti molekul
@@ -837,10 +949,17 @@ export function zgradi(THREE, ctx = {}) {
     const pEfd = pot([[P1[0], yT + 0.14, P1[2] + 0.08], [0.28, yT + 0.17, 0.18], [FN[0] - 0.04, FN[1] + 0.05, FN[2] + 0.08]]);
     const pNadpIn = pot([[0.7, 0.52, 0.42], [0.54, 0.3, 0.32], [FN[0] + 0.03, FN[1] + 0.06, FN[2] + 0.08]]);
     const pNadphOut = pot([[FN[0], FN[1] + 0.06, FN[2] + 0.08], [0.32, 0.34, 0.36], [0.18, 0.58, 0.46]]);
-    const pHatp = [0, 1].map((i) => pot([[0.36 + 0.08 * i, -0.36, 0.2 - 0.04 * i], [AT[0] - 0.03, yB - 0.1, AT[2] + 0.1], [AT[0] + 0.058 * Math.cos(1.2 + i), yM, AT[2] + 0.058 * Math.sin(1.2 + i) + 0.03], [AT[0] - 0.08, yT + 0.1, AT[2] + 0.16], [AT[0] - 0.26, 0.22, AT[2] + 0.34]]));
-    const pADP = pot([[0.95, 0.22, 0.14], [0.8, 0.3, 0.16], [AT[0] + 0.1, yG - 0.02, AT[2] + 0.12]]);
-    const pPi = pot([[0.9, 0.46, -0.06], [0.78, 0.42, 0.04], [AT[0] + 0.08, yG + 0.02, AT[2] + 0.12]]);
-    const pATP = pot([[AT[0] - 0.03, yG - 0.04, AT[2] + 0.14], [AT[0] - 0.16, 0.44, AT[2] + 0.3], [0.32, 0.62, 0.42]]);
+    // H⁺ vstopi iz lumna skozi podenoto a na obroč c, se z njim pelje skoraj cel krog in skozi a izstopi v stromo
+    const pHatp = [0, 1].map((i) => {
+      const naO = (f, q, y) => [AT[0] + q * Math.cos(f), y, AT[2] + q * Math.sin(f)], t = [[0.36 + 0.08 * i, -0.36, 0.2 - 0.04 * i], naO(FA, 0.2, yB - 0.09), naO(FA - 0.12, 0.165, yB + 0.03), naO(FA - 0.3, RC + 0.035, yM)];
+      for (let k = 1; k < 12; k++) t.push(naO(FA - 0.3 - (k / 12) * (2 * Math.PI - 0.6), RC + 0.035, yM));
+      t.push(naO(FA + 0.3, RC + 0.035, yM), naO(FA + 0.2, 0.17, yT), naO(FA + 0.1, 0.24, yT + 0.1), [AT[0] + 0.26, 0.2 + 0.08 * i, 0.3]);
+      return pot(t, 90);
+    });
+    preizkus.atp.potH = pHatp;
+    const pADP = pot([[0.95, 0.22, 0.14], [0.8, 0.3, 0.16], [AT[0] + 0.1, yG - 0.02, AT[2] + 0.17]]);
+    const pPi = pot([[0.9, 0.46, -0.06], [0.78, 0.42, 0.04], [AT[0] + 0.08, yG + 0.02, AT[2] + 0.17]]);
+    const pATP = pot([[AT[0] - 0.03, yG - 0.04, AT[2] + 0.19], [AT[0] - 0.16, 0.44, AT[2] + 0.3], [0.32, 0.62, 0.42]]);
     const bazen = [];
     for (let i = 0; i < 16; i++) bazen.push([-0.74 + (i / 15) * 1.32 + (rnd() - 0.5) * 0.06, -0.28 - rnd() * 0.12, -0.05 + rnd() * 0.3]);
     const vrste = {
@@ -870,7 +989,7 @@ export function zgradi(THREE, ctx = {}) {
       { s: "V lumnu je veliko H⁺. Tečejo nazaj v stromo skozi ATP-sintazo, ki se zavrti in iz ADP in fosfata (Pᵢ) naredi ATP.", a: ["atp-sintaza"], d: [...kATP, ...hb(12)] },
       { s: "Vse skupaj: svetloba žene elektrone od vode do NADP⁺. Nastanejo O₂, NADPH in ATP; NADPH in ATP gresta v Calvinov cikel.", a: ["fotosistem-ii", "citokrom-b6f", "fotosistem-i", "atp-sintaza"], d: [...kSvet2(2), ...kVoda.slice(0, 3), ...kTok, ...kPSI, ...kATP, ...hb(12)] },
     ];
-    const tPSII = [P2[0] - 0.02, yT + 0.12, P2[2]], tB6 = [B6[0], yT + 0.1, B6[2]], tPSI = [P1[0], yT + 0.14, P1[2]], tFNR = [FN[0] + 0.02, FN[1] + 0.05, FN[2]];
+    const tPSII = [P2[0] - 0.02, yT + 0.04, P2[2]], tB6 = [B6[0] + 0.04, yT + 0.03, B6[2]], tPSI = [P1[0], yT + 0.14, P1[2]], tFNR = [FN[0] + 0.02, FN[1] + 0.05, FN[2]];
     const tPQ = [-0.36, yM, ZF + 0.012], tPC = [-0.02, yB - 0.13, ZF + 0.04], tFD = [0.28, yT + 0.12, ZF + 0.04], tATP = [AT[0], yG + 0.12, AT[2]], tMemb = [-0.1, yM, ZF], tLum = [-0.3, yB - 0.16, ZF];
     const ozn = oznake(G, [
       ["stroma", zaslon(-0.74, 0.72), null, { barva: "#C9DE95", ozadje: "rgba(13,18,28,0.55)" }],
@@ -878,15 +997,15 @@ export function zgradi(THREE, ctx = {}) {
       ["fotosistem II", zaslon(-0.46, 0.52), tPSII],
       ["citokrom b6f", zaslon(-0.16, 0.42), tB6],
       ["fotosistem I", zaslon(0.22, -0.6), [P1[0] + 0.02, yB - 0.08, P1[2] + 0.06]],
-      ["NADP⁺-reduktaza", zaslon(0.4, 0.4), tFNR],
+      ["NADP⁺-reduktaza", zaslon(0.3, 0.47), tFNR],
       ["ATP-sintaza", zaslon(0.6, 0.72), tATP],
       ["plastokinon", zaslon(-0.44, -0.6), tPQ],
       ["plastocianin", zaslon(-0.1, -0.74), tPC],
-      ["feredoksin", zaslon(0.1, 0.6), tFD],
+      ["feredoksin", zaslon(0.06, 0.66), tFD],
       ["tilakoidna membrana", zaslon(0.6, -0.48), [0.42, yM - 0.04, ZF]],
     ]);
     const deli = [
-      { id: "tilakoidna-membrana", ime: "Tilakoidna membrana", opis: "Dvojna plast lipidov, ki loči stromo (zgoraj) od lumna (spodaj); kompleksi so narisani v približni velikosti, a bliže drug drugemu kot v resnici.", barva: "#E09A5C", meshes: [membVrh, membBok], tocka: tMemb },
+      { id: "tilakoidna-membrana", ime: "Tilakoidna membrana", opis: "Dvojna plast lipidov, ki loči stromo (zgoraj) od lumna (spodaj); kompleksi so narisani v približni velikosti, a bliže drug drugemu kot v resnici.", barva: "#E09A5C", meshes: membDeli, tocka: tMemb },
       { id: "lumen", ime: "Lumen tilakoide", opis: "Notranji prostor tilakoide, v katerem se nabirajo vodikovi ioni (H⁺), zato je bolj kisel od strome.", barva: "#5B8CFF", meshes: [lumen], tocka: tLum },
       { id: "fotosistem-ii", ime: "Fotosistem II", opis: "Z antenami klorofila ujame svetlobo in odda vzbujene elektrone, nadomesti pa jih z elektroni iz vode, pri čemer nastane kisik.", barva: "#2FA184", meshes: [psii], tocka: tPSII },
       { id: "plastokinon", ime: "Plastokinon (PQ)", opis: "Majhna molekula, ki se giblje v membrani in nosi elektrone od fotosistema II do citokroma b6f, s seboj pa tudi H⁺.", barva: "#F4E46A", meshes: [pq], tocka: tPQ },
@@ -898,8 +1017,8 @@ export function zgradi(THREE, ctx = {}) {
       { id: "atp-sintaza", ime: "ATP-sintaza", opis: "Molekularni motor: H⁺ tečejo skozi vrteči se del iz lumna v stromo, glava pa pri tem iz ADP in fosfata naredi ATP.", barva: "#E35D6A", meshes: [stator, rotor], tocka: tATP },
     ];
     const sij = {
-      "fotosistem-ii": [psii.material, 0.35], "citokrom-b6f": [b6f.material, 0.35], "fotosistem-i": [psi.material, 0.35], fnr: [fnr.material, 0.35],
-      feredoksin: [fd.material, 0.4], plastocianin: [pc.material, 0.4], plastokinon: [pq.material, 0.4], "atp-sintaza": [stator.material, 0.3],
+      "fotosistem-ii": [psii.material, 0.14], "citokrom-b6f": [b6f.material, 0.14], "fotosistem-i": [psi.material, 0.14], fnr: [fnr.material, 0.14],
+      feredoksin: [fd.material, 0.4], plastocianin: [pc.material, 0.4], plastokinon: [pq.material, 0.4], "atp-sintaza": [stator.material, 0.14],
     };
     const mt = new THREE.Matrix4(), qq = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2), vv = V(0, 0, 0), ss = V(1, 1, 1);
     let kotRotor = 0;
@@ -972,18 +1091,44 @@ export function zgradi(THREE, ctx = {}) {
     O.add(pus);
     // RuBisCO (L8S8): 8 velikih in 8 malih podenot
     const rb = [];
-    const RB = rp(90, 0.0, 0.0);
-    for (let i = 0; i < 8; i++) {
-      const f = ((i % 4) / 4) * Math.PI * 2 + (i < 4 ? 0 : Math.PI / 4);
-      rb.push(kepa(0.048, 0.045, 0.048, RB[0] + 0.055 * Math.cos(f), RB[1] + 0.07 + (i < 4 ? 0.025 : -0.025), RB[2] + 0.055 * Math.sin(f), i % 2 ? "#3FA88E" : "#4FBFA2", 16));
-    }
-    for (let i = 0; i < 8; i++) {
-      const f = ((i % 4) / 4) * Math.PI * 2 + Math.PI / 4;
-      rb.push(kepa(0.028, 0.024, 0.028, RB[0] + 0.04 * Math.cos(f), RB[1] + 0.07 + (i < 4 ? 0.075 : -0.075), RB[2] + 0.04 * Math.sin(f), "#A5E6CF", 12));
+    const RB = rp(90, 0.0, 0.0), RBy = RB[1] + 0.05;
+    for (let i = 0; i < 4; i++) for (const k of [0, 1]) { // štirje pari velikih podenot okoli osrednjega kanala, zgoraj in spodaj po štiri male
+      const f = (i / 4) * Math.PI * 2 + 0.35 + (k ? 0.42 : 0), g = f + Math.PI / 4;
+      rb.push(belj(0.056, 0.062, 0.056, RB[0] + 0.082 * Math.cos(f), RBy + (k ? 0.047 : -0.047), RB[2] + 0.082 * Math.sin(f), k ? "#4FBFA2" : "#35967F", { seme: 101 + i * 2 + k, w: 44, kvad: 2.2 }));
+      rb.push(belj(0.038, 0.03, 0.038, RB[0] + 0.066 * Math.cos(g), RBy + (k ? 0.108 : -0.108), RB[2] + 0.066 * Math.sin(g), "#F2D98A", { seme: 121 + i * 2 + k, w: 32, kvad: 2 }));
     }
     const rubisco = new THREE.Mesh(zdruzi(rb), fiz("#ffffff", { vertexColors: true, roughness: 0.4, clearcoat: 0.6, emissive: "#8af0c8", emissiveIntensity: 0 }));
     O.add(rubisco);
-    const RBc = [RB[0], RB[1] + 0.07, RB[2]];
+    const RBc = [RB[0], RBy, RB[2]];
+    // kroglični modeli molekul: vidno je število ogljikovih atomov (črni) in fosfatov (oranžni)
+    const ATOMI = { C: ["#3B4048", 0.024], O: ["#E5484D", 0.021], P: ["#F59E2D", 0.028] };
+    const VEZ = 0.047;
+    function molekula(kos, x, y, z, zasuk) { // kos: [[element, x, y, z, predhodnik], …] v enotah dolžine vezi
+      const d = [];
+      const T = (a) => V(a[1] * VEZ, a[2] * VEZ, a[3] * VEZ);
+      for (const a of kos) {
+        const [c, q] = ATOMI[a[0]], P = T(a);
+        d.push([new THREE.SphereGeometry(q, seg(16), seg(12)).translate(P.x, P.y, P.z), c]);
+        if (a[4] === undefined) continue;
+        const Q = T(kos[a[4]]), D = Q.clone().sub(P), g = new THREE.CylinderGeometry(0.008, 0.008, D.length(), seg(8));
+        g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), D.clone().normalize())).translate((P.x + Q.x) / 2, (P.y + Q.y) / 2, (P.z + Q.z) / 2);
+        d.push([g, "#AEB6C2"]);
+      }
+      const m = new THREE.Mesh(zdruzi(d), mMol);
+      m.position.set(x, y, z); m.rotation.z = zasuk;
+      O.add(m);
+      return m;
+    }
+    const mMol = fiz("#ffffff", { vertexColors: true, roughness: 0.3, clearcoat: 0.8, sheen: 0 });
+    // fosfat na kisiku i; sm = smer po osi x
+    const fosfat = (i, x, y, sm, n) => [["P", x, y, 0, i], ["O", x + sm * 0.5, y + 0.9, 0.3, n], ["O", x + sm * 0.95, y - 0.35, 0.5, n], ["O", x + sm * 0.2, y - 0.35, -0.95, n]];
+    const cik = (i) => [i * 0.87, i % 2 ? 0.5 : 0];
+    const PG3 = [["C", ...cik(0), 0], ["C", ...cik(1), 0, 0], ["C", ...cik(2), 0, 1], ["O", -0.87, 0.5, 0, 0], ["O", 0, -1, 0, 0], ["O", 0.87, 1.5, 0.2, 1], ["O", ...cik(3), 0, 2], ...fosfat(6, 3.6, 0, 1, 7)];
+    const G3P = PG3.filter((_, i) => i !== 4).map((a) => (a[4] > 4 ? [...a.slice(0, 4), a[4] - 1] : a)); // aldehid: en kisik manj
+    const RUBP = [["C", ...cik(0), 0], ["C", ...cik(1), 0, 0], ["C", ...cik(2), 0, 1], ["C", ...cik(3), 0, 2], ["C", ...cik(4), 0, 3],
+      ["O", 0.87, 1.5, 0, 1], ["O", 1.74, -1, 0.2, 2], ["O", 2.61, 1.5, 0.2, 3], ["O", -0.87, 0.5, 0, 0], ["O", 4.35, 0.5, 0, 4], ...fosfat(8, -1.75, 0, -1, 10), ...fosfat(9, 5.25, 0, 1, 14)];
+    for (const [ime, m] of Object.entries({ RUBP, PG3, G3P })) formule[ime] = m;
+    const molekule = [molekula(RUBP, -0.39, 0.09, 0.02, 0), molekula(PG3, 0.24, 0.02, 0.02, 0), molekula(G3P, -0.08, -0.4, 0.02, 0)];
 
     // izvori in ponori
     const qCO2 = [0, 1, 2].map((i) => lz(0.22 + 0.15 * i, 0.8 - 0.04 * i));
@@ -1068,12 +1213,15 @@ export function zgradi(THREE, ctx = {}) {
       { s: "Za eno glukozo sta potrebna 2 G3P, torej dva taka obrata: 6 CO₂, 18 ATP in 12 NADPH.", a: ["rubisco", "fiksacija", "redukcija", "regeneracija"], d: k6, p: 14, u: 0.85 },
     ];
     const ozn = oznake(O, [
-      ["Calvinov cikel", [0, 0.1, 0], null, { krepko: true, px: 13 }],
-      ["v stromi", [0, -0.0, 0], null, { barva: "#C9DE95", ozadje: "rgba(13,18,28,0.0)", rob: "rgba(0,0,0,0)" }],
-      ["fiksacija", [0.29, 0.2, 0], null, { barva: "#8BE0A2" }],
-      ["redukcija", [0.0, -0.3, 0], null, { barva: "#FFC48A" }],
-      ["regeneracija", [-0.27, 0.22, 0], null, { barva: "#A9C3FF" }],
-      ["RuBisCO", [-0.2, 0.68, 0.06], [RBc[0] - 0.06, RBc[1], 0]],
+      ["Calvinov cikel", [0, 0.37, 0], null, { krepko: true, px: 13 }],
+      ["v stromi", [0, 0.29, 0], null, { barva: "#C9DE95", ozadje: "rgba(13,18,28,0.0)", rob: "rgba(0,0,0,0)" }],
+      ["fiksacija", [0.29, 0.22, 0], null, { barva: "#8BE0A2" }],
+      ["3-PG: 3 C", [0.31, -0.1, 0], null, { barva: "#8FD0FF" }],
+      ["G3P: 3 C", [0.0, -0.27, 0], null, { barva: "#FF9EC4" }],
+      ["RuBP: 5 C", [-0.28, -0.03, 0], null, { barva: "#6FD8C4" }],
+      ["redukcija", [0.0, -0.17, 0], null, { barva: "#FFC48A" }],
+      ["regeneracija", [-0.25, 0.25, 0], null, { barva: "#A9C3FF" }],
+      ["RuBisCO", [-0.36, 0.74, 0.06], [RBc[0] - 0.1, RBc[1], 0]],
       ["3 CO₂", lz(0.42, 0.94), null, { barva: "#CFD5DE" }],
       ["6 ATP", lz(0.78, 0.3), null, { barva: "#FFD166" }],
       ["6 NADPH", lz(0.02, -0.88), null, { barva: "#C3A2FF" }],
@@ -1082,6 +1230,7 @@ export function zgradi(THREE, ctx = {}) {
     ]);
     const deli = [
       { id: "rubisco", ime: "RuBisCO", opis: "Encim, ki veže CO₂ na RuBP; je najpogostejša beljakovina na Zemlji.", barva: "#4FBFA2", meshes: [rubisco], tocka: RBc },
+      { id: "molekule", ime: "RuBP, 3-PG in G3P", opis: "Kroglični modeli: ogljik je temen, kisik rdeč, fosfor oranžen, vodiki niso narisani. RuBP ima 5 ogljikov, 3-PG in G3P po 3.", barva: "#8FD0FF", meshes: molekule, tocka: [0.32, 0.02, 0] },
       { id: "fiksacija", ime: "Fiksacija CO₂", opis: "Prvi del cikla: iz 3 RuBP in 3 CO₂ nastane 6 molekul 3-fosfoglicerata (3-PG).", barva: "#55B96E", meshes: [sFiks], tocka: rp(30) },
       { id: "redukcija", ime: "Redukcija", opis: "Drugi del: 6 ATP in 6 NADPH iz svetlobnih reakcij pretvorita 6 3-PG v 6 G3P.", barva: "#E8954A", meshes: [sRed], tocka: rp(-90) },
       { id: "regeneracija", ime: "Regeneracija RuBP", opis: "Tretji del: 5 G3P se s 3 ATP preuredi nazaj v 3 RuBP; to je poenostavljena shema brez vmesnih snovi in ni v merilu.", barva: "#5E8CF0", meshes: [sReg], tocka: rp(150) },
@@ -1089,7 +1238,7 @@ export function zgradi(THREE, ctx = {}) {
     // tocke so v koordinatah obroča: preračunaj v koordinate skupine
     O.updateMatrix();
     for (const d of deli) d.tocka = V(...d.tocka).applyMatrix4(O.matrix).toArray();
-    const sij = { rubisco: [rubisco.material, 0.35], fiksacija: [sFiks.material, 0.35], redukcija: [sRed.material, 0.35], regeneracija: [sReg.material, 0.35] };
+    const sij = { rubisco: [rubisco.material, 0.14], fiksacija: [sFiks.material, 0.35], redukcija: [sRed.material, 0.35], regeneracija: [sReg.material, 0.35] };
     pogledi.calvin = { G, deli, koraki, T, sij, merilo: null, oznake: [ozn], stanje() {} };
   }
 
@@ -1145,7 +1294,7 @@ export function zgradi(THREE, ctx = {}) {
       osvezi(d);
     },
     dispose() {
-      group.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+      group.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); });
       for (const x of viri) x.dispose?.();
       viri.clear();
     },

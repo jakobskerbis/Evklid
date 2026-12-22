@@ -165,3 +165,14 @@ import Evklid.Generatorji.Obrazci11
 import Evklid.Generatorji.Obrazci12
 import Evklid.Generatorji.Obrazci13
 import Evklid.Generatorji.Obrazci14
+import Evklid.Generatorji.KemRazmerja
+import Evklid.Generatorji.KemFormule
+import Evklid.Generatorji.KemZakoni
+import Evklid.Generatorji.KemDruge
+import Evklid.Generatorji.FizGibanje
+import Evklid.Generatorji.FizSile
+import Evklid.Generatorji.FizVrtenje
+import Evklid.Generatorji.FizElektrika
+import Evklid.Generatorji.FizToplota
+import Evklid.Generatorji.FizValovanje
+import Evklid.Generatorji.FizJedro
