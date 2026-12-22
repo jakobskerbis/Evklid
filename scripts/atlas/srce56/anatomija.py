@@ -132,7 +132,7 @@ def zgradi(vhod, izhod):
         x = e(np.cross(t - b, ven)); gl = []; deb = [(p, q * 0.60)]; nz = e(np.cross(x, t - b)); s_ = np.linspace(0, 1, len(p))
         for i in range(5): fi = i * 1.257 + 0.35 * np.sin(3 * s_ + i) + 0.5 * s_; deb.append((p + ((np.cos(fi)[:, None] * x + np.sin(fi)[:, None] * nz) * (q * (0.70 - 0.22 * s_ ** 3))[:, None]), q * (0.42 + 0.07 * np.sin(5 * s_ + 2 * i))))  # vzdolžni snopi
         for g in np.linspace(-1, 1, glave):
-            h = t + x * g * r * 0.62 - e(b - t) * rng.uniform(0.0, 2.0); s0 = b * 0.45 + t * 0.55; pp, qq = krivulja([s0 + x * g * r * 0.3, (s0 + h) / 2 + x * g * r * 0.55, h], [r * 0.62, r * 0.55, r * 0.26], 1.0); deb.append((pp, qq)); gl.append(h)
+            h = t + x * g * r * 0.62 - e(b - t) * rng.uniform(0.0, 2.0); s0 = b * 0.45 + t * 0.55; pp, qq = krivulja([s0 + x * g * r * 0.3, (s0 + h) / 2 + x * g * r * 0.55, h], [r * 0.62, r * 0.55, r * 0.34], 1.0); deb.append((pp, qq)); gl.append(h)
         for g in (-1, 1):  # podporne trabekule ob bazi
             z_ = zarek(cc, C + a * Ld * (fb + 0.12), e(np.asarray(smer) + x * g * 0.55)); pp, qq = krivulja([z_ + ven, (z_ + b) / 2 - ven * 2.5, b * 0.6 + t * 0.4 + x * g * r * 0.4], [r * 0.45, r * 0.36, r * 0.4], 1.0); deb.append((pp, qq))
         pap[ime] = dict(verige=deb, glave=np.array(gl), b=b, t=t); return deb
