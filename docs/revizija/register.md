@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-263
+**Naslednji prosti ID:** AUDIT-264
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -270,6 +270,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 | AUDIT-260 | P3 | Časovna bomba v testu plačanih obdobij (5. 1. 2028) | `test/poraba/stroski-ai-krog3.test.js` »A2: dejansko plačilo obdobja«: stalni datum `t0 = 1. 11. 2026`; `createPaidPeriods` ob zapisu pobriše vrstice starejše od 400 dni (`KEEP_DAYS`), zato od ~5. 1. 2028 vrstice izginejo in test pade (libfaketime 15. 1. 2028 in 29. 2. 2028 pade, 10. 12. 2027 uspe). V aplikaciji napake ni. Ponovljeno na `ac7d2545`. | PRIPRAVLJENO ZA PONOVNI PREGLED | `917b23e3` | nočni preizkus (skupni zagon #1580+#1581) 21. 12.; samo test | #1584 |
 | AUDIT-261 | P2 | 3D prikazi (skupek iz pregleda 22. 12.) | 6 napak P2 in 8 P3: iskanje v hubu in atlasu, vložek v vesolju na telefonu, dedni zapis bakterije, globoki del v atlasu, kader srca, ikone v Brskaj, sličice 6 organov in P3. Preverjeno na `main` @ 7c1fcaa19 (programski izris). | V IZVEDBI | veja `claude/3d-popravki-pregled` | Pregled 3D (koordinator B), 22. 12. 2026; j kartica »popravi vse« | |
 | AUDIT-262 | P2 | 3D, prevodi vsebine modelov | V en/de so gumbi prevedeni, naslov, opis, mere in poskusi modelov pa ostanejo slovenski. j: po pilotu. | ODOBRENO | po pilotu (31. 1. 2027) | j kartica »Po pilotu«, 22. 12. 2026 | |
+| AUDIT-263 | P1 | Vadnica brez povezave in kviz v Zapiskih: po posodobitvi se odgovor oceni proti drugi nalogi | ChatGPT ga na #934 vodi kot »AUDIT-261« (ta ID je v registru že 3D). `server/napredek/progress.js` `offlineSync` in `server/orodja/zapiski.js` `buildTask` nalogo znova sestavita iz (tema, raven, seme); id generatorja ni shranjen, zato dodan generator (#1587, #1590) pri istem semenu izbere drugo nalogo. Ponovljeno z dejansko kodo in SQLite: paket izdan na `41a7e01f`, isti pravilni odgovori sinhronizirani na `b8d1d7f9`: NAR-OS-6 16 od 18, BIO-OS-8 4 od 6 pravilno, brez opozorila `skipped` (na isti različici vsi). Spremenjenih 117 od 449 tem (#1587) in še 28 (#1590), v njih 49 % nalog; kadar je generator isti, je naloga vedno enaka (0 razlik). Kviz `NAR-OS-6/oblike-energije\|1\|2`: ponovljeno. Enako semensko pot ima koda učnega lista (`gradiva.js`): ponovni izpis da druge naloge, brez ocenjevanja. | POTRJENO | `f36d0046` | #1587 v produkciji od 22. 12. (03.03); #1590 združen 22. 12., objava naslednjo noč; popravek potrebuje nov stolpec v `offline_issued` → kartica j | |
 
 ## Zgodovina statusov
 
@@ -502,3 +503,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 21. 12. 2026: AUDIT-237 NOVO → V IZVEDBI (j kartica »Vse troje po vrsti« 03.07 UTC; PR #1586 niti »Get evklid unstuck«, datoteka seje kalkulatorja po j-jevi kartici: `claimNote` potrdi le točno, zaokroženo ali odrezano vrednost, nov `server/preverjanje/zaokrozitev.js`; meritev 586 → 0 napačno potrjenih od 1.920; dva neodvisna pregleda, združitev na kartici j). Ni v #1586, ista toleranca na main (za sejo kalkulatorja, še brez ID): korak enačbe v `server/sodba-koraka.js` `decimalsTol` (»4x = 10,4« pri 4x + 2 = 12 potrjen korak); »2,4« za točno 2,45 ostane »pravilno« (odrezano); »x = 2 1/2« se v `claimReadings` bere kot 21/2.
 - 21. 12. 2026: AUDIT-237 V IZVEDBI → PRIPRAVLJENO ZA PONOVNI PREGLED (j kartica »Združi zdaj« 03.29 UTC; CI 21/21; squash #1586 `e3a8a856`; objava po nočnem urniku).
 - 22. 12. 2026: AUDIT-261 (3D, popravki v izvedbi) in AUDIT-262 (prevodi vsebine 3D, po pilotu) vpisana po pregledu 3D in j kartici.
+- 22. 12. 2026: AUDIT-263 NOVO → POTRJENO (P1, ChatGPT na #934 21. in 22. 12. pod oznako »AUDIT-261«, ki je v registru že zasedena s 3D; ponovljeno na `41a7e01f` → `b8d1d7f9` → `f36d0046`). Glava »Naslednji prosti ID« 263 → 264.
