@@ -54,9 +54,9 @@ end Koti
 obrazec: »a^n = a \cdot a \cdot \ldots \cdot a« -/
 theorem potenca_produkt (a : ℝ) (n : ℕ) : a ^ n = (List.replicate n a).prod := Obrazci8.potenca_produkt a n
 
-/-- Potenci z enakim naravnim eksponentom (osnovi poljubni).
+/-- Potenci z enakim celim eksponentom (osnovi poljubni).
 obrazec: »a^n \cdot b^n = (a \cdot b)^n« -/
-theorem enak_eksponent (a b : ℝ) (n : ℕ) : a ^ n * b ^ n = (a * b) ^ n := (mul_pow a b n).symm
+theorem enak_eksponent (a b : ℝ) (n : ℤ) : a ^ n * b ^ n = (a * b) ^ n := (mul_zpow a b n).symm
 
 /-- Stranica kvadrata iz ploščine: S = a², a ≥ 0 (dolžina), zato a = √S.
 obrazec: »a = \sqrt{S}« -/
