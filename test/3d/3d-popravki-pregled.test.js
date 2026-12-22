@@ -169,3 +169,16 @@ test("3D v brskalniku: atlas, vesolje na telefonu, bakterija", { skip: playwrigh
     await new Promise((r) => server.close(r));
   }
 });
+
+test("atlas: nobena struktura nima imena z vprašaji iz vira (»????????«, »?x«), vsaka ima slovensko ime", () => {
+  const beri = (f) => JSON.parse(fs.readFileSync(new URL(`../../public/3d/${f}`, import.meta.url), "utf8"));
+  const imena = beri("atlas-imena.json");
+  for (const r of beri("atlas-strukture.json")) {
+    assert.doesNotMatch(r.ime, /\?/, r.id);
+    assert.ok(imena[r.ime]?.sl, r.ime);
+  }
+});
+
+test("vložena slika vesolja: smer besedila ni podedovana (arabščina: »osvetljeno 26 %«)", () => {
+  assert.match(fs.readFileSync(new URL("../../public/3d/pregledovalnik.js", import.meta.url), "utf8"), /vlozekEl\.dir = "ltr"/);
+});

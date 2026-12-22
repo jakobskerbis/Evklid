@@ -123,6 +123,7 @@ export function odpriModel(el, mod, opts = {}) {
   // je v plošči pod njim; na širokem jo model nariše sam v kot odra.
   const vlozekEl = mk("div", "k3-vlozek");
   vlozekEl.hidden = true;
+  vlozekEl.dir = "ltr"; // platno podeduje smer strani: v arabščini bi izpisalo »% osvetljeno 26«
   vlozekEl.setAttribute("aria-hidden", "true"); // iste podatke povedo izpisi
   spodaj.append(infoEl, vlozekEl, nadzorEl, deliEl);
   el.append(oder, spodaj, statusEl);

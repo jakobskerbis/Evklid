@@ -182,6 +182,7 @@ export function zgradi(THREE, ctx = {}) {
   };
   function razmakni(kamera, w, vis) {
     zasedeno.length = 0;
+    zasedeno.push([w - 268, 0, w, 52]); // gumbi pogleda zgoraj desno (.k3-orodja)
     const naPx = (kamera.projectionMatrix.elements[5] / 2) * vis;
     for (const s of napisi) {
       let vid = s.material.opacity > 0.05;
