@@ -323,16 +323,19 @@ theorem veckratniki_9_do_90 : ∀ k : Fin 10, vsota (9 * (k + 1)) = 9 := by
   intro k
   fin_cases k <;> norm_num [vsota]
 
-/-- Bolj natančno: vsako število je desetice + enice; 3478 = 3470 + 8, 3470 je deljivo z 10, 2 in 5, odloča števka 8.
+/-- Bolj natančno: vsako število je desetice + enice; 3478 = 3470 + 8, 3470 je deljivo z 10, 2 in 5, zato pri 3470 + e
+odloča samo e (za 3478 je to števka 8).
 trditev: MAT-OS-6/deljivost#desetice-in-enice
 besedilo: »zato je deljiv z $2$, s $5$ in z $10$. Odloča samo še zadnja števka $8$.« -/
 theorem desetice_in_enice :
     (∀ n : ℕ, n = 10 * (n / 10) + n % 10) ∧ 3478 = 3470 + 8 ∧ (∃ k, 3470 = 10 * k) ∧
       (2 ∣ 3470 ∧ 5 ∣ 3470 ∧ 10 ∣ 3470) ∧
-      ∀ b ∈ ({2, 5, 10} : Finset ℕ), b ∣ 3478 ↔ b ∣ 8 :=
-  ⟨fun n => by omega, by norm_num, ⟨347, by norm_num⟩, by norm_num, by decide⟩
+      ∀ b ∈ ({2, 5, 10} : Finset ℕ), (∀ e : ℕ, b ∣ 3470 + e ↔ b ∣ e) ∧ (b ∣ 3478 ↔ b ∣ 8) := by
+  refine ⟨fun n => by omega, by norm_num, ⟨347, by norm_num⟩, by norm_num, fun b hb => ?_⟩
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hb
+  rcases hb with rfl | rfl | rfl <;> exact ⟨fun e => by omega, by norm_num⟩
 
-example := desetice_in_enice.2.2.2.2 2 (by decide)
+example := (desetice_in_enice.2.2.2.2 2 (by decide)).1 8
 
 /-- Bolj natančno: 10, 100, 1000 so za 1 večja od 9, 99, 999, ki so deljiva z 9 in s 3 (splošno 10ᵏ − 1).
 trditev: MAT-OS-6/deljivost#devetice
@@ -363,12 +366,15 @@ theorem razcep_na_vsoto_stevk :
       ∀ a b c : ℕ, a * 100 + b * 10 + c = a * 99 + b * 9 + (a + b + c) ∧ 9 ∣ a * 99 + b * 9 := by
   refine ⟨by norm_num, by norm_num, by norm_num [vsota], fun a b c => ⟨?_, ?_⟩⟩ <;> omega
 
-/-- Bolj natančno: 297 + 36 = 333 je deljivo z 9, odloča vsota 15: deljivo s 3 (348 : 3 = 116), z 9 ne.
+/-- Bolj natančno: 348 = 333 + 15; 333 = 297 + 36 je deljivo z 9 (in s 3), zato pri 333 + v odloča le v; vsota števk je 15: deljivo s 3 (348 : 3 = 116), z 9 ne.
 trditev: MAT-OS-6/deljivost#sklep-348
 besedilo: »Prvi del je $297 + 36 = 333$ in je deljiv z $9$. O deljivosti z $9$ (ali s $3$) zato odloča le vsota števk $3 + 4 + 8 = 15$. Ker je $15$ deljivo s $3$, z $9$ pa ne, je $348$ deljivo s $3$ ($348 : 3 = 116$), z $9$ pa ne.« -/
 theorem sklep_348 :
-    (3 * 99 = 297 ∧ 4 * 9 = 36 ∧ 297 + 36 = 333 ∧ 9 ∣ 333) ∧ 3 + 4 + 8 = 15 ∧ ((9 ∣ 348 ↔ 9 ∣ 15) ∧ (3 ∣ 348 ↔ 3 ∣ 15)) ∧
-      3 ∣ 15 ∧ ¬ 9 ∣ 15 ∧ 3 ∣ 348 ∧ 348 / 3 = 116 ∧ ¬ 9 ∣ 348 := by norm_num
+    (3 * 99 = 297 ∧ 4 * 9 = 36 ∧ 297 + 36 = 333 ∧ 9 ∣ 333) ∧ 348 = 333 + (3 + 4 + 8) ∧
+      (∀ v : ℕ, (9 ∣ 333 + v ↔ 9 ∣ v) ∧ (3 ∣ 333 + v ↔ 3 ∣ v)) ∧ 3 + 4 + 8 = 15 ∧
+      ((9 ∣ 348 ↔ 9 ∣ 15) ∧ (3 ∣ 348 ↔ 3 ∣ 15)) ∧ 3 ∣ 15 ∧ ¬ 9 ∣ 15 ∧ 3 ∣ 348 ∧ 348 / 3 = 116 ∧ ¬ 9 ∣ 348 := by
+  refine ⟨by norm_num, by norm_num, fun v => ⟨by omega, by omega⟩, ?_⟩
+  norm_num
 
 /-! ## Preveri se -/
 

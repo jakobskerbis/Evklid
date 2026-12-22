@@ -435,10 +435,13 @@ theorem kviz5_trideset :
     #((univ : Finset (Fin 6 × Fin 6)).filter fun p => p.1 ≠ p.2) = 6 * 5 ∧ 6 * 5 = 30 ∧
       30 / 2 = #(powersetCard 2 (univ : Finset (Fin 6))) := by decide +kernel
 
-/-- Kviz 5: rokovanj med 6 sestrami je 5 + 4 + 3 + 2 + 1 = 6·5 : 2 = 15.
+/-- Kviz 5: rokovanj, pri katerih je sestra i prva (najmanjša v paru), je 5 − i, torej 5, 4, 3, 2, 1, 0; skupaj je rokovanj
+med 6 sestrami 5 + 4 + 3 + 2 + 1 = 6·5 : 2 = 15.
 trditev: MAT-OS-6/kombinatoricne-situacije#kviz-5
 besedilo: »$5 + 4 + 3 + 2 + 1 = 15$ ali $6 \cdot 5 : 2 = 15$.« -/
 theorem kviz5 :
-    #(powersetCard 2 (univ : Finset (Fin 6))) = 15 ∧ 5 + 4 + 3 + 2 + 1 = 15 ∧ 6 * 5 / 2 = 15 := by decide +kernel
+    (∀ i : Fin 6, #((powersetCard 2 (univ : Finset (Fin 6))).filter fun r => i ∈ r ∧ ∀ j ∈ r, i ≤ j) = 5 - i) ∧
+      ∑ i : Fin 6, (5 - (i : ℕ)) = 5 + 4 + 3 + 2 + 1 ∧ #(powersetCard 2 (univ : Finset (Fin 6))) = 5 + 4 + 3 + 2 + 1 ∧
+      5 + 4 + 3 + 2 + 1 = 15 ∧ 6 * 5 / 2 = 15 := by decide +kernel
 
 end Evklid.Lekcije.MAT_OS_6.KombinatoricneSituacije

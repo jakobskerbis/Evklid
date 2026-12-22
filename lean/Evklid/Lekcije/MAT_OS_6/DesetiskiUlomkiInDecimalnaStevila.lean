@@ -370,16 +370,28 @@ theorem povzetek_nazaj :
       (208 : ℚ) / 100 = 2 + 8 / 100 :=
   ⟨nicle_in_mesta, by norm_num [dec, dm], by norm_num⟩
 
-/-- Povzetek 5: ničle na koncu vrednosti ne spremenijo; ničla takoj za vejico jo spremeni, če decimalni del ni 0.
+/-- Povzetek 5: poljubno mnogo ničel na koncu vrednosti ne spremeni; ena ali več ničel takoj za vejico jo spremeni, če
+decimalni del ni 0.
 trditev: MAT-OS-6/desetiski-ulomki-in-decimalna-stevila#povzetek-nicle-mesto
 besedilo: »Ničle na koncu decimalnega dela vrednosti ne spremenijo, ničle takoj za vejico pa jo spremenijo.« -/
 theorem povzetek_nicle_mesto (c : ℕ) (l : List ℕ) (h : dm l ≠ 0) :
-    (∀ k, dec c (l ++ List.replicate k 0) = dec c l) ∧ dec c (0 :: l) ≠ dec c l := by
-  refine ⟨nicle_na_koncu c l, fun e => h ?_⟩
-  simp only [dec, dm, Nat.cast_zero, zero_add] at e
-  linarith
+    (∀ k, dec c (l ++ List.replicate k 0) = dec c l) ∧
+      ∀ k, 0 < k → dec c (List.replicate k 0 ++ l) ≠ dec c l := by
+  have h1 : ∀ k, dm (List.replicate k 0 ++ l) = dm l / 10 ^ k := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih => simp only [List.replicate_succ, List.cons_append, dm, ih, pow_succ]; push_cast; field_simp; ring
+  refine ⟨nicle_na_koncu c l, fun k hk e => ?_⟩
+  simp only [dec, h1, add_right_inj] at e
+  have h2 : (1 : ℚ) < 10 ^ k := one_lt_pow₀ (by norm_num) hk.ne'
+  rw [div_eq_iff (by positivity)] at e
+  have h3 : dm l * (10 ^ k - 1) = 0 := by linarith
+  rcases mul_eq_zero.mp h3 with h4 | h4
+  · exact h h4
+  · linarith
 
-example := povzetek_nicle_mesto 0 [5] (by norm_num [dm])
+example := (povzetek_nicle_mesto 0 [5] (by norm_num [dm])).2 2 (by norm_num)
 
 /-- Povzetek 6: več števk ne pomeni večjega števila (0,125 ima več števk kot 0,3, a je manjše).
 trditev: MAT-OS-6/desetiski-ulomki-in-decimalna-stevila#povzetek-vec-stevk

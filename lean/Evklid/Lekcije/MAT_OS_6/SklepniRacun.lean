@@ -35,13 +35,17 @@ theorem najprej_mnozimo {k : ℝ} (hk : k ≠ 0) (n d e : ℝ) : k * e = n * d �
 
 example := najprej_mnozimo (k := 6) (by norm_num) 4 9 6
 
-/-- Razlaga in Povzetek: če obe strani vrstice (n, S) pomnožimo ali delimo z istim k, dobimo spet pravilno vrstico.
+/-- Razlaga in Povzetek: če obe strani vrstice (n, S) pomnožimo ali delimo z istim k ≠ 0, dobimo enakovredno vrstico: nova je
+pravilna natanko tedaj, ko je pravilna prvotna (pri množenju z 0 bi se podatek izgubil).
 trditev: MAT-OS-6/sklepni-racun#obe-strani
 besedilo: »Kar naredimo z eno stranjo vrstice, naredimo tudi z drugo.« -/
-theorem obe_strani {n c S : ℝ} (h : n * c = S) (k : ℝ) : (n * k) * c = S * k ∧ (n / k) * c = S / k := by
-  rw [← h]; constructor <;> ring
+theorem obe_strani (n c S : ℝ) {k : ℝ} (hk : k ≠ 0) :
+    (n * c = S ↔ (n * k) * c = S * k) ∧ (n * c = S ↔ (n / k) * c = S / k) := by
+  constructor
+  · rw [mul_right_comm, mul_left_inj' hk]
+  · rw [div_mul_eq_mul_div, div_left_inj₀ hk]
 
-example := obe_strani (n := 3) (c := 1.5) (S := 4.5) (by norm_num) 3
+example := obe_strani 3 1.5 4.5 (k := 3) (by norm_num)
 
 /-- Pogoste napake: cena se poveča tolikokrat, kolikokrat se poveča število kosov (k-krat kosov, k-krat cena); za
 toliko (m ≠ 0 kosov več, m evrov več) se poveča natanko tedaj, ko kos stane 1 evro.
@@ -231,13 +235,17 @@ theorem banane_kilogram (c : ℝ) : (1.5 * c = 2.7 ↔ c = 2.7 / 1.5) ∧ (2.7 :
   norm_num
   constructor <;> intro h <;> linarith
 
-/-- Primer 4, rešitev: za 4,5 dobiš x kg (x · 1,8 = 4,5) natanko pri x = 4,5 : 1,8 = 2,5; več denarja (4,5 > 2,7), več
-kilogramov (2,5 > 1,5).
+/-- Primer 4, rešitev: iz podatka, da 1,5 kg stane 2,70 (1,5 · c = 2,7), sledi cena kilograma c = 1,8; za 4,5 dobiš x kg
+(x · c = 4,5) natanko pri x = 4,5 : 1,8 = 2,5; več denarja (4,5 > 2,7), več kilogramov (2,5 > 1,5).
 trditev: MAT-OS-6/sklepni-racun#banane-resitev
 besedilo: »$4{,}5 : 1{,}8 = 2{,}5$, torej $2{,}5$ kg. Imaš več denarja kot $2{,}70$ €, zato dobiš več kot $1{,}5$ kg.« -/
-theorem banane_resitev (x : ℝ) :
-    (x * 1.8 = 4.5 ↔ x = 2.5) ∧ (4.5 : ℝ) / 1.8 = 2.5 ∧ (2.70 : ℝ) < 4.5 ∧ (1.5 : ℝ) < 2.5 := by
-  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num, by norm_num⟩
+theorem banane_resitev {c : ℝ} (h : 1.5 * c = 2.7) (x : ℝ) :
+    c = 1.8 ∧ (x * c = 4.5 ↔ x = 2.5) ∧ (4.5 : ℝ) / 1.8 = 2.5 ∧ (2.70 : ℝ) < 4.5 ∧ (1.5 : ℝ) < 2.5 := by
+  have hc : c = 1.8 := by linarith
+  subst hc
+  refine ⟨rfl, ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num, by norm_num⟩
+
+example := banane_resitev (c := 1.8) (by norm_num) 2.5
 
 /-! ## Pogoste napake -/
 

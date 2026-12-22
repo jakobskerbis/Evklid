@@ -1,13 +1,14 @@
 /-
 vir: content/lessons/MAT-TEK-OS/enacbe-s-celostevilskimi-resitvami.md
-sha256: f23b6a8287f8efd2c63668710626c2c420253b51dde65b9d07e63129203f3312
+sha256: 3ae3159ce586c93dbabadabbb543ca792a3b6ef5a56231e55b2e690685f7574a
 Model: števila vozovnic, čolnov, etap, sob so naravna (ℕ, z 0); kjer lekcija dovoli negativna števila, so cela (ℤ).
 Rešitev naloge je `enačba (in pogoji) ↔ seznam vseh rešitev`; število nenegativnih rešitev enačbe ax + by = c je
 `St a b c` (moč množice parov naravnih števil). Pri parku so kvadratki pari (i, j), stranice na robu pa vodoravne
 (x spodaj, x zgoraj) in navpične (y levo, y desno). Enote (€, km) so izpuščene.
+»Približno c/(ab)« nenegativnih rešitev pomeni: število se od c/(ab) razlikuje največ za 1.
 Ni v Leanu: zgodbe kot besedilo; simulacija »Celoštevilske rešitve enačbe ax + by = c« (navodilo; dokazano je, da je
-6x + 9y = c rešljiva natanko pri c, deljivem s 3); približna ocena c/(ab) za število rešitev (»približno« ni natančna
-trditev); nasveti (»pogoje beri na začetku in na koncu«); vprašanja in ponujeni odgovori kviza; tabela simbolov.
+6x + 9y = c rešljiva natanko pri c, deljivem s 3); nasveti (»pogoje beri na začetku in na koncu«);
+vprašanja in ponujeni odgovori kviza; tabela simbolov.
 -/
 module
 
@@ -443,11 +444,89 @@ theorem natancno_vse (a b c x₀ y₀ : ℤ) (hab : a ≠ 0 ∨ b ≠ 0) (h₀ :
 
 example := natancno_vse 6 9 30 5 0 (by norm_num) (by norm_num) 2 2
 
-/-- Bolj natančno: pri pozitivnih a, b ustreza pogojema x ≥ 0, y ≥ 0 le končno mnogo t.
+/-- 3x + 5y = 31 ima 2 nenegativni rešitvi.
+pomozno -/
+theorem St_3_5_31 : St 3 5 31 = 2 := by
+  have : {p : ℕ × ℕ | 3 * p.1 + 5 * p.2 = 31} = (({(7, 2), (2, 5)} : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) := by
+    ext ⟨x, y⟩; simp; omega
+  rw [St, this, Set.ncard_coe_finset]; rfl
+
+/-- Pomožno: pri tujih pozitivnih a, b in pozitivnem c se število nenegativnih rešitev od c/(ab) razlikuje največ za 1.
+pomozno -/
+theorem st_ocena (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hab : Int.gcd a b = 1) :
+    |(St a b c : ℝ) - c / (a * b)| ≤ 1 := by
+  obtain ⟨x₀, y₀, h₀⟩ := (natancno_resljivost a b c).2 (by rw [hab]; simp)
+  have hv := (povzetek_korak a b c x₀ y₀ hab h₀).2.2
+  have ha' : (0 : ℝ) < a := by exact_mod_cast ha
+  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
+  have hc' : (0 : ℝ) < c := by exact_mod_cast hc
+  have haz : (0 : ℤ) < a := by exact_mod_cast ha
+  have hm : ∀ t : ℤ, t ∈ Set.Icc ⌈-(y₀ : ℝ) / a⌉ ⌊(x₀ : ℝ) / b⌋ ↔ 0 ≤ x₀ - b * t ∧ 0 ≤ y₀ + a * t := by
+    intro t
+    rw [Set.mem_Icc, Int.ceil_le, Int.le_floor, div_le_iff₀ ha', le_div_iff₀ hb', and_comm]
+    refine and_congr ⟨fun h => ?_, fun h => ?_⟩ ⟨fun h => ?_, fun h => ?_⟩
+    · have : t * (b : ℤ) ≤ x₀ := by exact_mod_cast h
+      linarith
+    · have : t * (b : ℤ) ≤ x₀ := by linarith
+      exact_mod_cast this
+    · have : -y₀ ≤ t * (a : ℤ) := by exact_mod_cast h
+      linarith
+    · have : -y₀ ≤ t * (a : ℤ) := by linarith
+      exact_mod_cast this
+  have hS : {p : ℕ × ℕ | a * p.1 + b * p.2 = c} = (fun t : ℤ => ((x₀ - b * t).toNat, (y₀ + a * t).toNat)) ''
+      Set.Icc ⌈-(y₀ : ℝ) / a⌉ ⌊(x₀ : ℝ) / b⌋ := by
+    ext ⟨x, y⟩
+    constructor
+    · intro h
+      have h : a * x + b * y = c := h
+      obtain ⟨t, h1, h2⟩ := (hv x y).1 (by exact_mod_cast h)
+      refine ⟨t, (hm t).2 ⟨by omega, by omega⟩, ?_⟩
+      simp only [← h1, ← h2, Int.toNat_natCast]
+    · rintro ⟨t, ht, h⟩
+      obtain ⟨h1, h2⟩ := (hm t).1 ht
+      simp only [Prod.mk.injEq] at h
+      have e := (hv x y).2 ⟨t, by omega, by omega⟩
+      show a * x + b * y = c
+      exact_mod_cast e
+  have hi : Set.InjOn (fun t : ℤ => ((x₀ - b * t).toNat, (y₀ + a * t).toNat))
+      (Set.Icc ⌈-(y₀ : ℝ) / a⌉ ⌊(x₀ : ℝ) / b⌋) := by
+    intro s hs t ht h
+    have h1 := ((hm s).1 hs).2
+    have h2 := ((hm t).1 ht).2
+    simp only [Prod.mk.injEq] at h
+    have : (a : ℤ) * s = a * t := by omega
+    exact mul_left_cancel₀ haz.ne' this
+  have hN : St a b c = (⌊(x₀ : ℝ) / b⌋ + 1 - ⌈-(y₀ : ℝ) / a⌉).toNat := by
+    rw [St, hS, hi.ncard_image, ← Finset.coe_Icc, Set.ncard_coe_finset, Int.card_Icc]
+  have hq : (x₀ : ℝ) / b - -(y₀ : ℝ) / a = c / (a * b) := by
+    have : (a : ℝ) * x₀ + b * y₀ = c := by exact_mod_cast h₀
+    rw [← this]; field_simp; ring
+  have hq0 : (0 : ℝ) < c / (a * b) := by positivity
+  have u1 := Int.floor_le ((x₀ : ℝ) / b)
+  have u2 := Int.lt_floor_add_one ((x₀ : ℝ) / b)
+  have l1 := Int.le_ceil (-(y₀ : ℝ) / a)
+  have l2 := Int.ceil_lt_add_one (-(y₀ : ℝ) / a)
+  have hnn : 0 ≤ ⌊(x₀ : ℝ) / b⌋ + 1 - ⌈-(y₀ : ℝ) / a⌉ := by
+    have : (-1 : ℝ) < ((⌊(x₀ : ℝ) / b⌋ + 1 - ⌈-(y₀ : ℝ) / a⌉ : ℤ) : ℝ) := by push_cast; linarith
+    have : (-1 : ℤ) < ⌊(x₀ : ℝ) / b⌋ + 1 - ⌈-(y₀ : ℝ) / a⌉ := by exact_mod_cast this
+    omega
+  have hNr : (St a b c : ℝ) = ((⌊(x₀ : ℝ) / b⌋ + 1 - ⌈-(y₀ : ℝ) / a⌉ : ℤ) : ℝ) := by
+    rw [hN]; exact_mod_cast Int.toNat_of_nonneg hnn
+  rw [hNr, abs_le]
+  push_cast
+  constructor <;> linarith
+
+example := st_ocena 3 5 31 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Bolj natančno: pri pozitivnih a, b ustreza pogojema x ≥ 0, y ≥ 0 le končno mnogo t; če je še c > 0 in D = 1, se število
+nenegativnih rešitev od c/(ab) razlikuje največ za 1; pri 3x + 5y = 31 sta rešitvi 2, 31/15 pa je od 2 oddaljeno manj kot 0,1.
 trditev: MAT-TEK-OS/enacbe-s-celostevilskimi-resitvami#natancno-koncno
-besedilo: »Pogoj $x \ge 0$, $y \ge 0$ omeji $t$ na končno mnogo vrednosti.« -/
+besedilo: »Če so $a$, $b$ in $c$ pozitivni, pogoj $x \ge 0$, $y \ge 0$ omeji $t$ na končno mnogo vrednosti. Pri $D = 1$ je takrat nenegativnih rešitev približno $\dfrac{c}{ab}$, pri $3x + 5y = 31$ torej približno $2$.« -/
 theorem natancno_koncno (a b x₀ y₀ : ℤ) (ha : 0 < a) (hb : 0 < b) :
-    {t : ℤ | 0 ≤ x₀ + b / (Int.gcd a b : ℤ) * t ∧ 0 ≤ y₀ - a / (Int.gcd a b : ℤ) * t}.Finite := by
+    {t : ℤ | 0 ≤ x₀ + b / (Int.gcd a b : ℤ) * t ∧ 0 ≤ y₀ - a / (Int.gcd a b : ℤ) * t}.Finite ∧
+    (∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → Int.gcd a b = 1 → |(St a b c : ℝ) - c / (a * b)| ≤ 1) ∧
+    St 3 5 31 = 2 ∧ |(31 / (3 * 5) : ℝ) - 2| < 0.1 := by
+  refine ⟨?_, st_ocena, St_3_5_31, by rw [abs_lt]; constructor <;> norm_num⟩
   have hD : (0 : ℤ) < Int.gcd a b := by exact_mod_cast Int.gcd_pos_iff.2 (Or.inl ha.ne')
   have h1 : 0 < b / (Int.gcd a b : ℤ) := Int.ediv_pos_of_pos_of_dvd hb hD.le (Int.gcd_dvd_right ..)
   have h2 : 0 < a / (Int.gcd a b : ℤ) := Int.ediv_pos_of_pos_of_dvd ha hD.le (Int.gcd_dvd_left ..)
@@ -464,6 +543,8 @@ theorem natancno_koncno (a b x₀ y₀ : ℤ) (ha : 0 < a) (hb : 0 < b) :
     nlinarith
 
 example := natancno_koncno 3 5 7 2 (by norm_num) (by norm_num)
+example := (natancno_koncno 3 5 7 2 (by norm_num) (by norm_num)).2.1 3 5 31 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
 
 /-- Bolj natančno: razcep enačbe iz primera 3.
 trditev: MAT-TEK-OS/enacbe-s-celostevilskimi-resitvami#razcep-iz
@@ -526,13 +607,6 @@ theorem kviz_trideset : 3 * 5 + 5 * 3 = 15 + 15 ∧ 15 + 15 = 30 ∧ 30 ≠ 31 :
 trditev: MAT-TEK-OS/enacbe-s-celostevilskimi-resitvami#kviz-par
 besedilo: »$3 \cdot 2 + 5 \cdot 5 = 6 + 25 = 31$, obe števili sta celi in nenegativni.« -/
 theorem kviz_par : (3 : ℤ) * 2 + 5 * 5 = 6 + 25 ∧ (6 : ℤ) + 25 = 31 ∧ (0 : ℤ) ≤ 2 ∧ (0 : ℤ) ≤ 5 := by norm_num
-
-/-- 3x + 5y = 31 ima 2 nenegativni rešitvi.
-pomozno -/
-theorem St_3_5_31 : St 3 5 31 = 2 := by
-  have : {p : ℕ × ℕ | 3 * p.1 + 5 * p.2 = 31} = (({(7, 2), (2, 5)} : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)) := by
-    ext ⟨x, y⟩; simp; omega
-  rw [St, this, Set.ncard_coe_finset]; rfl
 
 /-- 6x + 9y = 31 nima rešitev.
 pomozno -/

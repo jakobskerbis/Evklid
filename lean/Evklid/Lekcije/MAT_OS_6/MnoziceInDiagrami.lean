@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/mnozice-in-diagrami.md
-sha256: 2e4c159a72802de1fd00b0fcf602a499802eae6ae45a5ebc4a52154da28b1de2
+sha256: 4cffc6354356bcdc60c0e64d1d2c38558153da53802c0b8f2c9ee0d011364741
 Model: množici A in B sta končni množici (`Finset α`) predmetov iz pravokotnika α (vsi predmeti, o katerih govorimo;
 `Fintype α`, kadar štejemo tudi zunaj krogov); samo A je `A \ B`, samo B `B \ A`, zunaj obeh krogov `(A ∪ B)ᶜ`, število
 elementov je moč množice `#A`. Carrollov diagram za lastnosti p in q je razvrstitev po paru odgovorov (da/ne, da/ne) v
@@ -359,17 +359,23 @@ theorem dvojno_stetje {α : Type*} [DecidableEq α] (A B : Finset α) :
   have := stetje A B
   omega
 
-/-- Pogoste napake 2: presek zahteva oboje hkrati, zato ima pri različnih množicah manj elementov kot unija.
+/-- Pogoste napake 2: presek zahteva oboje hkrati, zato nima nikoli več elementov kot unija; enako jih ima natanko tedaj, ko je A = B,
+sicer manj.
 trditev: MAT-OS-6/mnozice-in-diagrami#presek-manjsi
-besedilo: »Presek pa zahteva oboje hkrati, zato je manjši.« -/
-theorem presek_manjsi {α : Type*} [DecidableEq α] (A B : Finset α) (h : A ≠ B) : #(A ∩ B) < #(A ∪ B) := by
-  refine card_lt_card (ssubset_of_subset_of_ne (inter_subset_left.trans subset_union_left) fun he => h ?_)
-  ext x
-  have := Finset.ext_iff.mp he x
-  simp only [mem_inter, mem_union] at this
-  tauto
+besedilo: »Presek pa zahteva oboje hkrati, zato nima nikoli več elementov kot unija.« -/
+theorem presek_manjsi {α : Type*} [DecidableEq α] (A B : Finset α) :
+    #(A ∩ B) ≤ #(A ∪ B) ∧ (#(A ∩ B) = #(A ∪ B) ↔ A = B) ∧ (A ≠ B → #(A ∩ B) < #(A ∪ B)) := by
+  have h1 : A ∩ B ⊆ A ∪ B := inter_subset_left.trans subset_union_left
+  have h2 : #(A ∩ B) = #(A ∪ B) ↔ A = B := by
+    refine ⟨fun h => ?_, fun h => by rw [h, inter_self, union_self]⟩
+    have he := eq_of_subset_of_card_le h1 h.ge
+    ext x
+    have := Finset.ext_iff.mp he x
+    simp only [mem_inter, mem_union] at this
+    tauto
+  exact ⟨card_le_card h1, h2, fun h => lt_of_le_of_ne (card_le_card h1) fun he => h (h2.mp he)⟩
 
-example := presek_manjsi ana bor (by decide)
+example := (presek_manjsi ana bor).2.2 (by decide)
 
 /-- Pogoste napake 3: elementi »v nobenem« so natanko področje zunaj krogov, ki je del pravokotnika.
 trditev: MAT-OS-6/mnozice-in-diagrami#nobenega
@@ -431,9 +437,10 @@ theorem kviz_unija_vecja :
     #({.Piran, .Koper, .Bled, .Ptuj, .Celje} : Finset Kraj) <
       #({.Piran, .Koper, .Bled, .Ptuj, .Celje} ∪ {.Bled, .Ptuj, .Kranj} : Finset Kraj) := by decide
 
-/-- Kviz 2: števila elementov 2, 3, 5, 6; za poljubni končni množici A in B poljubnega tipa je presek najmanjši, unija pa največja.
+/-- Kviz 2: števila elementov 2, 3, 5, 6; za poljubni končni množici A in B poljubnega tipa presek nima več
+elementov kot A ali B, unija jih nima manj.
 trditev: MAT-OS-6/mnozice-in-diagrami#kviz-vrstni-red
-besedilo: »Presek ima $2$ elementa, $B$ jih ima $3$, $A$ jih ima $5$, unija pa $6$. Presek je vedno najmanjši, unija največja.« -/
+besedilo: »Presek ima $2$ elementa, $B$ jih ima $3$, $A$ jih ima $5$, unija pa $6$. Presek nima nikoli več elementov kot $A$ ali $B$, unija jih nima nikoli manj.« -/
 theorem kviz_vrstni_red {α : Type*} [DecidableEq α] (A B : Finset α) :
     #({.Piran, .Koper, .Bled, .Ptuj, .Celje} ∩ {.Bled, .Ptuj, .Kranj} : Finset Kraj) = 2 ∧
     #({.Bled, .Ptuj, .Kranj} : Finset Kraj) = 3 ∧ #({.Piran, .Koper, .Bled, .Ptuj, .Celje} : Finset Kraj) = 5 ∧

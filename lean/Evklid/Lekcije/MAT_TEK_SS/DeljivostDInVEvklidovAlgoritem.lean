@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem.md
-sha256: 56a512e22bb4ef7f42cdaa81946f810132681994c85f0e00e1af957e26e3c694
+sha256: 2c62b66f8b1bb1a6d3a78c9fafde9c2d6ac6fd032f22646b3c2a0fc3bbaa93e8
 Model: D(a, b) je `Nat.gcd a b` za naravni oziroma `Int.gcd a b` za celi števili, v(a, b) je `Nat.lcm a b`; da je D
 največji skupni delitelj in v najmanjši (pozitiven) skupni večkratnik, dokaže `D_in_v` (za D tudi pri celih številih).
 Korak Evklidovega algoritma je `korak (a, b) = (b, a % b)`, algoritem je njegovo ponavljanje do prvega para z drugim
 členom 0. Enačbe so v celih številih; b/d in a/d sta celoštevilska količnika (deljenje se izide). Dobe, frekvence (Hz)
-in poltoni so števila brez enot. »To velja le za praštevilo d« je dokazano za d ≥ 2 (pri d = 1 je trditev trivialno
-resnična).
+in poltoni so števila brez enot. Zadnji neničelni ostanek je drugi člen para tik pred parom z ničlo;
+če je že prvi ostanek 0, je to b.
 Ni v Leanu: zgodbe (bobnar, strune, skladba, klaviatura) kot besedilo; trditev o zaznavi tona; risbi in simulacija kot
 slika; vprašanja in ponujeni odgovori kviza ter vrstni red korakov; tabela simbolov; navodila.
 -/
@@ -180,14 +180,15 @@ theorem korak_ohranja_D (q b r : ℕ) : Nat.gcd (q * b + r) b = Nat.gcd b r := b
   rw [Nat.gcd_comm, mul_comm q b, Nat.gcd_mul_left_add_right]
 
 /-- Ponavljanje (a, b) ↦ (b, r) se konča s parom (D(a, b), 0), pred njim pa drugi člen še ni bil 0: 0 se pojavi
-prvič in člen tik pred njo, zadnji neničelni, je D(a, b).
+prvič in člen tik pred njo, zadnji neničelni, je D(a, b). Če je že a mod b = 0, je D(a, b) = b.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#evklidov-algoritem
-besedilo: »Par $(a, b)$ zamenjamo s parom $(b, r)$ in ponavljamo. **Zadnji neničelni ostanek** je $D(a, b)$.« -/
+besedilo: »Par $(a, b)$ zamenjamo s parom $(b, r)$ in ponavljamo. **Zadnji neničelni ostanek** je $D(a, b)$. Če je že prvi ostanek $0$, je $D(a, b) = b$.« -/
 theorem evklidov_algoritem (a b : ℕ) :
-    ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 :=
-  algoritem_se_konca b a
+    (∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0) ∧
+      (a % b = 0 → Nat.gcd a b = b) :=
+  ⟨algoritem_se_konca b a, fun h => Nat.gcd_eq_right (Nat.dvd_of_mod_eq_zero h)⟩
 
-example := evklidov_algoritem 1071 462
+example := (evklidov_algoritem 147 21).2 (by norm_num)
 
 /-- Simulacija 55 × 34: osem korakov, količniki 1, 1, 1, 1, 1, 1, 1, 2, zadnji par (1, 0), D(55, 34) = 1.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#simulacija
@@ -547,7 +548,7 @@ example := (napaka_koeficienta (a := 7) (b := 12) (by norm_num) (by norm_num)).2
 /-- »d ∣ ab ⇒ d ∣ a ali d ∣ b« velja (pri d ≥ 2) natanko za praštevila; 6 ∣ 4·9, 6 ∤ 4, 6 ∤ 9; pravilna je
 Evklidova lema z D(d, a) = 1.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#napaka-sestavljen-delitelj
-besedilo: »To velja le za praštevilo $d$. Protiprimer: $6 \mid 4 \cdot 9$, a $6 \nmid 4$ in $6 \nmid 9$. Pravilno: Evklidova lema zahteva $D(d, a) = 1$.« -/
+besedilo: »Med števili $d > 1$ to vedno velja le za praštevila. Protiprimer: $6 \mid 4 \cdot 9$, a $6 \nmid 4$ in $6 \nmid 9$. Pravilno: Evklidova lema zahteva $D(d, a) = 1$.« -/
 theorem napaka_sestavljen_delitelj {d : ℕ} (hd : 2 ≤ d) :
     ((∀ a b : ℕ, d ∣ a * b → d ∣ a ∨ d ∣ b) ↔ d.Prime) ∧ 6 ∣ 4 * 9 ∧ ¬ 6 ∣ 4 ∧ ¬ 6 ∣ 9 ∧
       ∀ a b : ℕ, Nat.gcd d a = 1 → d ∣ a * b → d ∣ b := by
@@ -614,15 +615,17 @@ theorem povzetek_deljivost {a b d : ℤ} (ha : d ∣ a) (hb : d ∣ b) :
 
 example := povzetek_deljivost (a := 6) (b := 9) (d := 3) (by norm_num) (by norm_num)
 
-/-- Povzetek: a = qb + r, D(a, b) = D(b, r); algoritem se konča s parom (D(a, b), 0), prvim z drugim členom 0.
+/-- Povzetek: a = qb + r, D(a, b) = D(b, r); algoritem se konča s parom (D(a, b), 0), prvim z drugim členom 0; če je
+že prvi ostanek 0, je D(a, b) = b.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#povzetek-algoritem
-besedilo: »Evklidov algoritem: $a = qb + r$, $D(a, b) = D(b, r)$; zadnji neničelni ostanek je $D(a, b)$.« -/
+besedilo: »Evklidov algoritem: $a = qb + r$, $D(a, b) = D(b, r)$; zadnji neničelni ostanek je $D(a, b)$ (če je že prvi ostanek $0$, je $D(a, b) = b$).« -/
 theorem povzetek_algoritem (a b : ℕ) :
     a = a / b * b + a % b ∧ Nat.gcd a b = Nat.gcd b (a % b) ∧
-      ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 :=
-  ⟨(Nat.div_add_mod' a b).symm, by rw [Nat.gcd_comm, Nat.gcd_rec, Nat.gcd_comm], algoritem_se_konca b a⟩
+      (∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0) ∧
+      (a % b = 0 → Nat.gcd a b = b) :=
+  ⟨(Nat.div_add_mod' a b).symm, by rw [Nat.gcd_comm, Nat.gcd_rec, Nat.gcd_comm], evklidov_algoritem a b⟩
 
-example := povzetek_algoritem 1071 462
+example := (povzetek_algoritem 147 21).2.2.2 (by norm_num)
 
 /-- Povzetek: Bézout.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#povzetek-bezout
@@ -713,8 +716,15 @@ theorem dokaz_ostanek {a b s x0 y0 q r : ℤ} (hs : IsLeast (S a b) s) (h0 : s =
     omega
   exact ⟨h1, h2, ⟨q, by rw [ha, h2]; ring⟩⟩
 
-example := dokaz_ostanek (a := 0) (b := 1) (s := 1) (x0 := 0) (y0 := 1) (q := 0) (r := 0)
-  ⟨⟨one_pos, 0, 1, by norm_num⟩, fun _ h => h.1⟩ (by norm_num) (by norm_num) le_rfl one_pos
+/-- Najmanjši element množice S za a = 6, b = 9 je 3.
+pomozno -/
+theorem najmanjsi_tri : IsLeast (S 6 9) 3 := by
+  refine ⟨⟨by norm_num, -1, 1, by norm_num⟩, ?_⟩
+  rintro s ⟨h, x, y, rfl⟩
+  omega
+
+example := dokaz_ostanek (a := 6) (b := 9) (s := 3) (x0 := -1) (y0 := 1) (q := 2) (r := 0)
+  najmanjsi_tri (by norm_num) (by norm_num) le_rfl (by norm_num)
 
 /-- S je simetrična v a in b (zato »enako« za b).
 pomozno -/
@@ -749,7 +759,7 @@ theorem dokaz_sklep {a b s : ℤ} (hs : IsLeast (S a b) s) :
   have h4 : s ≤ Int.gcd a b := Int.le_of_dvd hg h3
   exact ⟨⟨ha, hb⟩, h4, h1, h2, le_antisymm h4 h2⟩
 
-example := dokaz_sklep (a := 0) (b := 1) (s := 1) ⟨⟨one_pos, 0, 1, by norm_num⟩, fun _ h => h.1⟩
+example := dokaz_sklep (a := 6) (b := 9) (s := 3) najmanjsi_tri
 
 /-- Vse rešitve: razlika dveh rešitev da a(x − x₀) = −b(y − y₀); a/d in b/d sta tuji, b/d ∣ x − x₀; rešitve so
 natanko x = x₀ + (b/d)t, y = y₀ − (a/d)t (d = D(a, b), a in b nista obe 0).

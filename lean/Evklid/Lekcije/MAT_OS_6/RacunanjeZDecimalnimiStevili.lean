@@ -1,10 +1,12 @@
 /-
 vir: content/lessons/MAT-OS-6/racunanje-z-decimalnimi-stevili.md
-sha256: 54d0aa537cfe073194d5fb1a47cd1a201446b35e151d00c3ebd9506969bae9e6
+sha256: 3008a3f61cb2f2eee60ea8ce382d8f5c8486b355c0b8e4d45a23aff9d77274a3
 Model: števila so realna, decimalni zapis je dobesedni zapis v Leanu (0.45 = 45/100). `D a n` je število, ki ima števke
 naravnega števila a in n decimalk, torej a : 10ⁿ (npr. `D 324 2` = 3,24); pravila o vejici so dokazana splošno za `D`.
 Deljenje »a : b« je a / b; koraki pisnega deljenja (»7 : 4 = 1, ostane 3«) so celoštevilsko deljenje z ostankom v ℕ.
-Enote (kg, l, dl, €) so izpuščene, cent je stotinka evra. Lean: x/0 = 0, zato imajo pravila o količniku pogoj ≠ 0.
+Enote (kg, l, dl, €) so izpuščene, cent je stotinka evra. Lean: x/0 = 0, zato imajo pravila o količniku pogoj ≠ 0;
+izjema je (a · k) : (b · k) = a : b, ki v Leanu velja tudi pri b = 0 (0 = 0, brez vsebine). Zato je enak količnik povedan še brez
+deljenja (`isti_kolicnik`): q · (b · k) = a · k natanko tedaj, ko je q · b = a.
 Ni v Leanu: zgodbe (recept, vrč, juha, trgovina), slike in simulacija; podpisovanje na papirju (dokazano je, da so
 vsote stotink vsota števk pri enakem številu decimalk); navodila (»vedno ocenimo rezultat«); vprašanja in možnosti kviza.
 -/
@@ -72,17 +74,17 @@ theorem brat_v_zmoti : (0.4 : ℝ) / 2 < 0.4 ∧ (0.4 : ℝ) * 0.5 = 0.4 / 2 ∧
 
 /-- Razlaga (premisli): 8 · 0,5 = 4; množenje pozitivnega števila s številom med 0 in 1 vzame le del števila.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#krat-pol
-besedilo: »Manj: $8 \cdot 0{,}5 = 4$. Če množiš s številom, manjšim od $1$, vzameš le del števila.« -/
+besedilo: »Manj: $8 \cdot 0{,}5 = 4$. Če množiš s številom med $0$ in $1$, vzameš le del števila.« -/
 theorem krat_pol {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h1 : b < 1) :
     (8 : ℝ) * 0.5 = 4 ∧ (4 : ℝ) < 8 ∧ 0 < a * b ∧ a * b < a :=
   ⟨by norm_num, by norm_num, by positivity, by nlinarith⟩
 
 example := krat_pol (a := 8) (b := 0.5) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Povzetek: množenje s številom med 0 in 1 pozitivno število zmanjša, deljenje z njim ga poveča (in obratno: to
-velja natanko za delitelj, manjši od 1).
+/-- Povzetek: za pozitivni števili a in b množenje z b število a zmanjša natanko tedaj, ko je b < 1, in deljenje z b ga
+poveča natanko tedaj, ko je b < 1.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#pod-ena
-besedilo: »Množenje s številom, manjšim od $1$, zmanjša, deljenje z njim poveča.« -/
+besedilo: »Pri pozitivnih številih množenje s številom, manjšim od $1$, zmanjša, deljenje z njim poveča.« -/
 theorem pod_ena {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : (a * b < a ↔ b < 1) ∧ (a < a / b ↔ b < 1) := by
   refine ⟨⟨fun h => by nlinarith, fun h => by nlinarith⟩, ?_⟩
   rw [lt_div_iff₀ hb]
@@ -135,14 +137,22 @@ theorem vejica_v_kolicnik (a n : ℕ) {b : ℕ} (hb : b ≠ 0) :
 
 example := (vejica_v_kolicnik 756 2 (b := 4) (by norm_num)).2.1 (by norm_num)
 
+/-- Enak količnik brez deljenja (zato tudi brez dogovora x/0 = 0): q je količnik za a · k in b · k natanko tedaj, ko je količnik
+za a in b (k ≠ 0).
+pomozno -/
+theorem isti_kolicnik {a b k : ℝ} (hk : k ≠ 0) (q : ℝ) : q * (b * k) = a * k ↔ q * b = a := by
+  rw [← mul_assoc, mul_left_inj' hk]
+
+example := isti_kolicnik (a := 4.8) (b := 0.6) (k := 10) (by norm_num) 8
+
 /-- Razlaga 5 in Povzetek: količnik se ne spremeni, če deljenec in delitelj pomnožimo z istim neničelnim številom;
 4,8 : 0,6 = 48 : 6 = 8.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kozarci
 besedilo: »Zato deljenec in delitelj **pomnožimo z istim številom** ($10$, $100$ ali $1000$), da delitelj postane naravno število. Količnik se pri tem ne spremeni. Primer iz kuhinje: koliko kozarcev po $0{,}6\,\text{l}$ napolniš iz $4{,}8\,\text{l}$? V decilitrih je to $48\,\text{dl} : 6\,\text{dl}$, torej $4{,}8 : 0{,}6 = 48 : 6 = 8$ kozarcev.« -/
 theorem kozarci {a b k : ℝ} (hk : k ≠ 0) :
-    (a * k) / (b * k) = a / b ∧ (4.8 : ℝ) / 0.6 = (4.8 * 10) / (0.6 * 10) ∧ (4.8 * 10 : ℝ) / (0.6 * 10) = 48 / 6 ∧
+    (∀ q : ℝ, q * (b * k) = a * k ↔ q * b = a) ∧ (a * k) / (b * k) = a / b ∧ (4.8 : ℝ) / 0.6 = (4.8 * 10) / (0.6 * 10) ∧ (4.8 * 10 : ℝ) / (0.6 * 10) = 48 / 6 ∧
       (48 : ℝ) / 6 = 8 := by
-  refine ⟨mul_div_mul_right a b hk, ?_⟩
+  refine ⟨isti_kolicnik hk, mul_div_mul_right a b hk, ?_⟩
   norm_num
 
 example := kozarci (a := 4.8) (b := 0.6) (k := 10) (by norm_num)
@@ -150,7 +160,7 @@ example := kozarci (a := 4.8) (b := 0.6) (k := 10) (by norm_num)
 /-- Razlaga 5 (premisli): v vsako celo gresta dve polovici, 3 : 0,5 = 30 : 5 = 6 = 3 · 2; deljenje s številom med 0 in 1
 pozitivno število poveča.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#deljenje-s-polovico
-besedilo: »V vsako celo gresta dve polovici, zato $3 : 0{,}5 = 30 : 5 = 6$. Deljenje s številom, manjšim od $1$, rezultat poveča.« -/
+besedilo: »V vsako celo gresta dve polovici, zato $3 : 0{,}5 = 30 : 5 = 6$. Deljenje s številom med $0$ in $1$ rezultat poveča.« -/
 theorem deljenje_s_polovico {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h1 : b < 1) :
     (1 : ℝ) = 2 * 0.5 ∧ (3 : ℝ) / 0.5 = 30 / 5 ∧ (30 : ℝ) / 5 = 6 ∧ a < a / b :=
   ⟨by norm_num, by norm_num, by norm_num, (pod_ena ha hb).2.mpr h1⟩
@@ -249,7 +259,7 @@ theorem primer3_kozarci : (1.8 : ℝ) / 0.15 = 180 / 15 ∧ (180 : ℝ) / 15 = 1
 
 /-- Primer 3, korak 3: 3 : 12 = 0 (ostane 3), zato se količnik 3,6 : 12 začne z 0.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#primer-3-nicla
-besedilo: »Cena enega kozarca: $3{,}6 : 12$. Ker je $3 : 12 = 0$, v količnik zapišemo $0$ in vejico.« -/
+besedilo: »Cena enega kozarca: $3{,}6 : 12$. Ker je $3 : 12 = 0$, ostane $3$, v količnik zapišemo $0$ in vejico.« -/
 theorem primer3_nicla : 3 / 12 = 0 ∧ 3 % 12 = 3 ∧ ⌊(3.6 : ℝ) / 12⌋ = 0 := by
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [Int.floor_eq_iff]; norm_num
@@ -278,7 +288,7 @@ theorem primer4_ocena : (3 : ℝ) / 6 = 1 / 2 ∧ (1 / 2 : ℝ) = 0.5 ∧ |(2.7 
 
 /-- Primer 4, korak 2: 2 : 6 = 0 (ostane 2), količnik 2,7 : 6 se začne z 0.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#primer-4-nicla
-besedilo: »$2 : 6 = 0$, zato v količnik zapišemo $0$, nato vejico.« -/
+besedilo: »$2 : 6 = 0$, ostane $2$, zato v količnik zapišemo $0$, nato vejico.« -/
 theorem primer4_nicla : 2 / 6 = 0 ∧ 2 % 6 = 2 ∧ ⌊(2.7 : ℝ) / 6⌋ = 0 := by
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [Int.floor_eq_iff]; norm_num
@@ -319,13 +329,14 @@ theorem napaka_ocena {a b : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hb1 : 
 
 example := napaka_ocena (a := 0.4) (b := 0.3) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Pogoste napake (»množenje vedno poveča«): pri naravnih številih (b ≥ 1) zmnožek res ni manjši od a, pri decimalnih pa
-je a · b < a za 0 < b < 1: 8 · 0,5 = 4; deljenje s številom pod 1 poveča.
+/-- Pogoste napake (»množenje vedno poveča«): ne drži že pri naravnih številih (8 · 1 = 8; za k ≥ 1 zmnožek n · k le ni manjši
+od n), pri decimalnih pa je a · b < a za a > 0 in 0 < b < 1: 8 · 0,5 = 4; deljenje s takim številom poveča.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#napaka-vedno-poveca
-besedilo: »Pomnožiti s številom pod $1$ pomeni vzeti del: $8 \cdot 0{,}5 = 4$. Podobno deljenje s številom pod $1$ rezultat poveča.« -/
+besedilo: »Ne drži: $8 \cdot 1 = 8$, pri decimalnih številih pa je zmnožek lahko celo manjši. Pomnožiti s številom med $0$ in $1$ pomeni vzeti del: $8 \cdot 0{,}5 = 4$. Podobno deljenje s številom med $0$ in $1$ rezultat poveča.« -/
 theorem napaka_vedno_poveca {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h1 : b < 1) (n k : ℕ) (hk : 1 ≤ k) :
-    n ≤ n * k ∧ a * b < a ∧ (8 : ℝ) * 0.5 = 4 ∧ a < a / b :=
-  ⟨Nat.le_mul_of_pos_right n hk, (pod_ena ha hb).1.mpr h1, by norm_num, (pod_ena ha hb).2.mpr h1⟩
+    8 * 1 = 8 ∧ (¬ ∀ i j : ℕ, i < i * j) ∧ n ≤ n * k ∧ 0 < a * b ∧ a * b < a ∧ (8 : ℝ) * 0.5 = 4 ∧ (4 : ℝ) < 8 ∧ a < a / b :=
+  ⟨by norm_num, fun h => absurd (h 8 1) (by norm_num), Nat.le_mul_of_pos_right n hk, by positivity, (pod_ena ha hb).1.mpr h1,
+    by norm_num, by norm_num, (pod_ena ha hb).2.mpr h1⟩
 
 example := napaka_vedno_poveca (a := 8) (b := 0.5) (by norm_num) (by norm_num) (by norm_num) 8 2 (by norm_num)
 
@@ -425,8 +436,8 @@ desetkrat manjši.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#ulomki-deljenje
 besedilo: »Količnik se ne spremeni, če deljenec in delitelj pomnožimo z istim neničelnim številom: $4{,}8 : 0{,}6 = 48 : 6 = 8$. Če bi pomnožili le delitelj, bi delili z desetkrat večjim številom in dobili desetkrat manjši rezultat.« -/
 theorem ulomki_deljenje {a b k : ℝ} (hk : k ≠ 0) :
-    (a * k) / (b * k) = a / b ∧ (4.8 : ℝ) / 0.6 = 48 / 6 ∧ (48 : ℝ) / 6 = 8 ∧ a / (10 * b) = a / b / 10 :=
-  ⟨mul_div_mul_right a b hk, by norm_num, by norm_num, by rw [div_div, mul_comm]⟩
+    (∀ q : ℝ, q * (b * k) = a * k ↔ q * b = a) ∧ (a * k) / (b * k) = a / b ∧ (4.8 : ℝ) / 0.6 = 48 / 6 ∧ (48 : ℝ) / 6 = 8 ∧ a / (10 * b) = a / b / 10 :=
+  ⟨isti_kolicnik hk, mul_div_mul_right a b hk, by norm_num, by norm_num, by rw [div_div, mul_comm]⟩
 
 example := ulomki_deljenje (a := 4.8) (b := 0.6) (k := 10) (by norm_num)
 
@@ -464,13 +475,14 @@ besedilo: »$4 \cdot 3 = 12$, decimalki sta skupaj dve, zato $0{,}4 \cdot 0{,}3 
 theorem kviz_lan : 4 * 3 = 12 ∧ (0.4 : ℝ) * 0.3 = D 12 2 ∧ (0.4 : ℝ) * 0.3 = 0.12 ∧ (0.4 : ℝ) * 0.3 ≠ 1.2 := by
   norm_num [D]
 
-/-- Kviz 3: 5 · 0,8 = 4 < 5.
+/-- Kviz 3: množenje s številom b med 0 in 1 pozitivno število a zmanjša (0 < a · b < a); 5 · 0,8 = 4 < 5.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kviz-krat
-besedilo: »Množenje s številom pod $1$ zmanjša: $5 \cdot 0{,}8 = 4$.« -/
-theorem kviz_krat {b : ℝ} (h1 : b < 1) : 5 * b < 5 ∧ (5 : ℝ) * 0.8 = 4 :=
-  ⟨by linarith, by norm_num⟩
+besedilo: »Množenje s številom med $0$ in $1$ zmanjša: $5 \cdot 0{,}8 = 4$.« -/
+theorem kviz_krat {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h1 : b < 1) :
+    0 < a * b ∧ a * b < a ∧ (5 : ℝ) * 0.8 = 4 ∧ (4 : ℝ) < 5 :=
+  ⟨by positivity, (pod_ena ha hb).1.mpr h1, by norm_num, by norm_num⟩
 
-example := kviz_krat (b := 0.8) (by norm_num)
+example := kviz_krat (a := 5) (b := 0.8) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Kviz 3: 5 + 0,8 = 5,8 > 5, a 5 : 0,8 je še več.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kviz-plus
@@ -482,17 +494,18 @@ trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kviz-minus
 besedilo: »Razlika je $4{,}2$, manj kot $5$.« -/
 theorem kviz_minus : (5 : ℝ) - 0.8 = 4.2 ∧ (4.2 : ℝ) < 5 := by norm_num
 
-/-- Kviz 3: 5 : 0,8 = 50 : 8 = 6,25 je največji od štirih rezultatov.
+/-- Kviz 3: 5 : 0,8 = 50 : 8 = 6,25 je največji od štirih rezultatov; deljenje s številom med 0 in 1 vsako pozitivno število
+poveča.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kviz-najvec
-besedilo: »$5 : 0{,}8 = 50 : 8 = 6{,}25$. Deljenje s številom pod $1$ rezultat poveča, zato je to največ.« -/
+besedilo: »$5 : 0{,}8 = 50 : 8 = 6{,}25$. Deljenje s številom med $0$ in $1$ rezultat poveča, zato je to največ.« -/
 theorem kviz_najvec :
-    (5 : ℝ) / 0.8 = 50 / 8 ∧ (50 : ℝ) / 8 = 6.25 ∧ (5 : ℝ) < 5 / 0.8 ∧
+    (5 : ℝ) / 0.8 = 50 / 8 ∧ (50 : ℝ) / 8 = 6.25 ∧ (∀ a b : ℝ, 0 < a → 0 < b → b < 1 → a < a / b) ∧ (5 : ℝ) < 5 / 0.8 ∧
       ∀ x ∈ ([5 * 0.8, 5 + 0.8, 5 - 0.8] : List ℝ), x < 5 / 0.8 := by
-  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  refine ⟨by norm_num, by norm_num, fun a b ha hb h1 => (pod_ena ha hb).2.mpr h1, by norm_num, ?_⟩
   simp only [List.mem_cons, List.not_mem_nil, or_false]
   rintro x (rfl | rfl | rfl) <;> norm_num
 
-example := kviz_najvec.2.2.2 (5 + 0.8) (by simp)
+example := kviz_najvec.2.2.2.2 (5 + 0.8) (by simp)
 
 /-- Kviz 4: 6,3 : 7 = 0,9 nastane, če pomnožimo le delitelj; prava vrednost 6,3 : 0,7 ni 0,9.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kviz-le-delitelj

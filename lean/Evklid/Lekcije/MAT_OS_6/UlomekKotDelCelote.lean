@@ -1,14 +1,13 @@
 /-
 vir: content/lessons/MAT-OS-6/ulomek-kot-del-celote.md
-sha256: 97e44a283167cc46e6f8461f1e8befa7ab0a50c7e6a319702d4407429548a0cf
+sha256: cc2d6ef792f8d69832bbf921775326b3c597d0ae84d37d61c6c3b7479619bfca
 Model: `del a b c` je a delov od celote c, razdeljene na b enakih delov: a · (c : b). Ulomek a/b je `del a b 1` (celota 1,
 enota na številski premici), kar je realno število a / b (`ulomek_je_del`). Mešano število c a/b je `mesano c a b` = c + a/b.
 Lik z b enakimi deli je množica {0, …, b − 1}, pobarvani del njena podmnožica. Lega na premici se meri v kvadratkih:
 točka a/b je pri a/b · (dolžina enote). Računi »7 : 4 = 1, ostanek 3« so deljenje z ostankom v ℕ. Enote (€, kvadratki, kocke)
 so izpuščene. Lean: x/0 = 0, zato imajo splošne trditve pogoj, da imenovalec ni 0.
 Ni v Leanu: zgodovina (Rhindov papirus), zgodbe in simulacija; imena delov (polovica, petina …) in branje ulomkov so
-poimenovanja; »majhni manj« (razlaga 1) v splošnem ne drži za vsak manjši kos, dokazano je, kar drži
-(vsaj eden je manjši od četrtine); risanje na liku in premici kot navodilo; »deli morajo biti enaki« je del definicije
+poimenovanja; risanje na liku in premici kot navodilo; »deli morajo biti enaki« je del definicije
 (c : b); vprašanja in možnosti kviza (tudi Mihovi koraki), tabela simbolov (b ≠ 0 je pogoj izrekov).
 -/
 module
@@ -44,13 +43,14 @@ theorem ulomek_je_del (a : ℕ) {b : ℕ} (hb : b ≠ 0) :
 
 example := ulomek_je_del 3 (b := 5) (by norm_num)
 
-/-- Razlaga 1: če je eden od štirih kosov pite večji od vsakega od drugih, je večji od četrtine; vsaj eden od drugih je
-manjši od četrtine, vsi trije pa zanesljivo, če so med seboj enaki (sicer ne nujno, glej primer 0,3 + 0,28 + 0,26 + 0,16).
+/-- Razlaga 1: če je eden od štirih kosov pite večji od vsakega od drugih, je večji od četrtine, najmanjši od drugih treh pa
+manjši od četrtine; vsi trije so zanesljivo manjši le, če so med seboj enaki (sicer ne nujno: 0,3 + 0,28 + 0,26 + 0,16).
 trditev: MAT-OS-6/ulomek-kot-del-celote#veliki-kos
-besedilo: »veliki kos je več kot četrtina« -/
+besedilo: »veliki kos je več kot četrtina, najmanjši pa manj« -/
 theorem veliki_kos {x y z v : ℝ} (h : x + y + z + v = 1) (h1 : y < x) (h2 : z < x) (h3 : v < x) :
-    1 / 4 < x ∧ (y < 1 / 4 ∨ z < 1 / 4 ∨ v < 1 / 4) ∧ (y = z → z = v → y < 1 / 4) := by
+    1 / 4 < x ∧ min y (min z v) < 1 / 4 ∧ (y = z → z = v → y < 1 / 4) := by
   refine ⟨by linarith, ?_, fun _ _ => by linarith⟩
+  rw [min_lt_iff, min_lt_iff]
   by_contra hc
   push Not at hc
   linarith [hc.1, hc.2.1, hc.2.2]
@@ -89,14 +89,28 @@ theorem povzetek_manjsi_deli {b c : ℝ} (hc : 0 < c) (h : c < b) : 1 / b < 1 / 
 
 example := povzetek_manjsi_deli (b := 8) (c := 4) (by norm_num) (by norm_num)
 
-/-- Razlaga 3 (risba): od 6 enakih delov so pobarvani prvi 4, prazna 2; pobarvane je 4/6 celote, prazne 2/6.
+/-- Razlaga 3 (risba): splošno, če je od b enakih delov lika pobarvana množica delov S, je pobarvanega |S| / b celote
+(števec: pobarvani deli, imenovalec: vsi deli), pobarvani in prazni del pa skupaj dasta celoto. Od 6 delov so pobarvani 4 in
+prazna 2: pobarvane je 4/6 celote, prazne 2/6.
 trditev: MAT-OS-6/ulomek-kot-del-celote#pobarvan-pravokotnik
 besedilo: »Pobarvane so torej $\dfrac{4}{6}$ celote, prazna sta $2$ dela, to je $\dfrac{2}{6}$. Ulomek z lika pa preberemo obratno: preštejemo vse enake dele (imenovalec) in med njimi pobarvane (števec).« -/
-theorem pobarvan_pravokotnik :
-    ((Finset.range 6).filter (· < 4)).card = 4 ∧ ((Finset.range 6).filter (¬ · < 4)).card = 2 ∧
+theorem pobarvan_pravokotnik {b : ℕ} (hb : b ≠ 0) (S : Finset (Fin b)) :
+    ∑ _i ∈ S, (1 / b : ℝ) = S.card / Fintype.card (Fin b) ∧ del S.card b 1 = S.card / Fintype.card (Fin b) ∧
+      (S.card / b : ℝ) + Sᶜ.card / b = 1 ∧
+      ((Finset.univ : Finset (Fin 6)).filter (· < 4)).card = 4 ∧
+      ((Finset.univ : Finset (Fin 6)).filter (· < 4))ᶜ.card = 2 ∧
       del 4 6 1 = 4 / 6 ∧ del 2 6 1 = 2 / 6 ∧ (4 / 6 : ℝ) + 2 / 6 = 1 := by
-  refine ⟨by decide, by decide, ?_⟩
-  norm_num [del]
+  have hb' : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb
+  refine ⟨?_, ?_, ?_, by decide, by decide, by norm_num [del], by norm_num [del], by norm_num⟩
+  · rw [Finset.sum_const, nsmul_eq_mul, Fintype.card_fin, mul_one_div]
+  · rw [del_racun, mul_one, Fintype.card_fin]
+  · have h : (S.card : ℝ) + Sᶜ.card = b := by
+      have := Finset.card_add_card_compl S
+      rw [Fintype.card_fin] at this
+      exact_mod_cast this
+    rw [← add_div, h, div_self hb']
+
+example := pobarvan_pravokotnik (b := 6) (by norm_num) (Finset.univ.filter (· < 4))
 
 /-- Razlaga 4 in Primer 2 (formula, b ≠ 0): b delov dolžine enota : b sestavi enoto, točka a/b leži a takih delov desno
 od 0.
@@ -137,12 +151,26 @@ theorem tri_crtice (k : ℕ) :
   rw [show ({1, 2, 3} : Finset ℕ) = Finset.Ioo 0 4 by decide, ← h]
   norm_num
 
-/-- Razlaga (premisli o Tini): za petine so vmesne črtice 4; 3/5 je tretji del od 0.
+/-- Razlaga (premisli o Tini): za petine so vmesne črtice k/5 natanko pri k = 1, 2, 3, 4 (štiri, ena manj kot delov); od 0 do
+3/5 so črtice 1/5, 2/5, 3/5, zato je 3/5 pri tretji.
 trditev: MAT-OS-6/ulomek-kot-del-celote#tina
 besedilo: »Tina nima prav: vmesne črtice so $4$, ena manj kot delov. Točka $\dfrac{3}{5}$ leži pri tretji vmesni črtici, ker od $0$ preštejemo $3$ dele.« -/
 theorem tina :
-    (Finset.Ioo 0 5).card = 4 ∧ 4 = 5 - 1 ∧ ((Finset.Ioc 0 3).card = 3) ∧ (3 / 5 : ℝ) = 3 * (1 / 5) := by
-  refine ⟨by decide, by norm_num, by decide, by norm_num⟩
+    (∀ k : ℕ, (0 < (k / 5 : ℝ) ∧ (k / 5 : ℝ) < 1) ↔ k ∈ ({1, 2, 3, 4} : Finset ℕ)) ∧
+      ({1, 2, 3, 4} : Finset ℕ).card = 4 ∧ 4 = 5 - 1 ∧
+      (∀ k : ℕ, (0 < (k / 5 : ℝ) ∧ (k / 5 : ℝ) ≤ 3 / 5) ↔ k ∈ ({1, 2, 3} : Finset ℕ)) ∧
+      ({1, 2, 3} : Finset ℕ).card = 3 ∧ (3 / 5 : ℝ) = 3 * (1 / 5) := by
+  refine ⟨fun k => ?_, by decide, by norm_num, fun k => ?_, by decide, by norm_num⟩
+  · rw [div_lt_one (by norm_num), div_pos_iff_of_pos_right (by norm_num)]
+    have h : ((0 : ℝ) < k ∧ (k : ℝ) < 5) ↔ (0 < k ∧ k < 5) := by norm_cast
+    rw [h]
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  · rw [div_le_div_iff_of_pos_right (by norm_num), div_pos_iff_of_pos_right (by norm_num)]
+    have h : ((0 : ℝ) < k ∧ (k : ℝ) ≤ 3) ↔ (0 < k ∧ k ≤ 3) := by norm_cast
+    rw [h]
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
 
 /-- Razlaga 5: pravi ulomek (0 < a < b) je med 0 in 1; 3/5 je pravi.
 trditev: MAT-OS-6/ulomek-kot-del-celote#pravi-ulomek

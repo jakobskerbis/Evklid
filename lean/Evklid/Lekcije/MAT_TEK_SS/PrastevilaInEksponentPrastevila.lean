@@ -1,11 +1,12 @@
 /-
 vir: content/lessons/MAT-TEK-SS/prastevila-in-eksponent-prastevila.md
-sha256: b37cc27f64a86c254949a459e1cc546cff9d8a609511f25bcccae9fc03e6acf9
+sha256: 459db9c0acdcfe4be4ca5904a681118cce5dfd242edc32245c35d8b03bbb2f97
 Model: eksponent v_p(n) je `v p n` = največji k, za katerega p^k deli celo število n, z vrednostjo v ℕ∞ (za n = 0 je
-∞; povezava z največjim k in z eksponentom v razcepu je `definicija`), zato formule LTE veljajo brez dodatnih pogojev
-a ≠ b, n ≠ 0. »Število ničel na koncu zapisa v osnovi b« je `v b n` (tudi za sestavljeno b, npr. `v 10 n`); da je to
-res število ničel na koncu seznama števk `Nat.digits b n`, dokažeta `nicle` in `nicle_natanko`. Celi del ⌊n/m⌋ je
-celoštevilsko deljenje `n / m` v ℕ. Neskončna Legendrova vsota je vsota prvih K členov za vsak K z n < p^K (naprej so
+∞; povezava z največjim k in z eksponentom v razcepu je `definicija`), zato formule LTE veljajo tudi brez pogojev
+a ≠ b (pri p = 2: a ≠ ±b) in n ≠ 0; da so ob teh pogojih vsi eksponenti naravna števila, povesta `lte_pogoji` in
+`lte_dva_pogoji`. »Število ničel na koncu zapisa v osnovi b« je `v b n` (tudi za sestavljeno b, npr. `v 10 n`); da je to
+res število ničel na koncu seznama števk `Nat.digits b n`, dokažeta `nicle` in `nicle_natanko`; odgovori o
+ničlah (tudi 25!, 30!, 100!) so zapisani še neposredno s števkami. Celi del ⌊n/m⌋ je celoštevilsko deljenje `n / m` v ℕ. Neskončna Legendrova vsota je vsota prvih K členov za vsak K z n < p^K (naprej so
 členi 0). Enot (piksli) ni.
 Ni v Leanu: zgodbe (kalkulator, telefon, fotografija, aplikacije) kot besedilo; risbi stolpcev in simulacija kot slika
 (vrednosti stolpcev so dokazane); primerjava z logaritmom; vprašanja in ponujeni odgovori kviza; tabela simbolov;
@@ -157,6 +158,27 @@ theorem nicle_natanko {b n : ℕ} (hb : 2 ≤ b) (m : ℕ) :
   · rintro ⟨h1, h2⟩
     exact ⟨h1, fun h3 => h2 (h3 m (by omega))⟩
 
+/-- Desetiški zapis n se konča z natanko m ničlami natanko tedaj, ko je min(v₂(n), v₅(n)) = m.
+pomozno -/
+theorem nicle_min (n m : ℕ) :
+    ((∀ i < m, (Nat.digits 10 n).getD i 0 = 0) ∧ (Nat.digits 10 n).getD m 0 ≠ 0) ↔
+      min (v 2 n) (v 5 n) = m := by
+  rw [← v_deset]
+  exact (nicle_natanko (b := 10) (by norm_num) m).symm
+
+/-- Desetiški zapis n! se konča z natanko m ničlami natanko tedaj, ko je v₅(n!) = m.
+pomozno -/
+theorem nicle_fakultete_stevke (n m : ℕ) :
+    ((∀ i < m, (Nat.digits 10 (Nat.factorial n)).getD i 0 = 0) ∧
+      (Nat.digits 10 (Nat.factorial n)).getD m 0 ≠ 0) ↔ v 5 (Nat.factorial n) = m := by
+  rw [← nicle_fakultete]
+  exact (nicle_natanko (b := 10) (by norm_num) m).symm
+
+/-- Za p ≠ 1 in n ≠ 0 je v_p(n) naravno število (končen).
+pomozno -/
+theorem v_koncen {p : ℕ} (hp : p ≠ 1) {n : ℤ} (hn : n ≠ 0) : ∃ k : ℕ, v p n = k :=
+  ⟨_, (Int.finiteMultiplicity_iff.2 ⟨by simpa using hp, hn⟩).emultiplicity_eq_multiplicity⟩
+
 /-! ## Razlaga 1: eksponent praštevila -/
 
 /-- 25! ima 26 števk.
@@ -197,15 +219,20 @@ theorem definicija (p : ℕ) (n : ℤ) :
 example := (definicija 2 40).2.2.2.2.2 3 45 Nat.prime_three (by norm_num)
 
 /-- Tabela: 45 = 3²·5, 96 = 2⁵·3, 1024 = 2^10; v₂ je 3, 0, 5, 10; le 45 je liho. Dvojiški zapis 96 je 1100000
-(števke od zadnje naprej 0, 0, 0, 0, 0, 1, 1); v desetiškem zapisu je ničel min(v₂(n), v₅(n)).
+(števke od zadnje naprej 0, 0, 0, 0, 0, 1, 1); desetiški zapis n (zadnje števke) ima natanko min(v₂(n), v₅(n)) ničel na koncu.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#tabela-in-nicle
 besedilo: »Stolpec »ali« loči samo $45$ od ostalih. Stolpec $v_2$ loči vsa štiri števila. Telefon računa dvojiško: $96 = 1100000_2$ se konča s petimi ničlami, ker je $v_2(96) = 5$. V desetiškem zapisu potrebuje vsaka ničla en faktor $2$ in en faktor $5$, zato je ničel na koncu $\min(v_2(n), v_5(n))$.« -/
 theorem tabela_in_nicle :
     (2 ∣ 40 ∧ ¬ 2 ∣ 45 ∧ 2 ∣ 96 ∧ 2 ∣ 1024) ∧ (45 = 3 ^ 2 * 5 ∧ 96 = 2 ^ 5 * 3 ∧ 1024 = 2 ^ 10) ∧
       v 2 40 = (3 : ℕ) ∧ v 2 45 = (0 : ℕ) ∧ v 2 96 = (5 : ℕ) ∧ v 2 1024 = (10 : ℕ) ∧
-      Nat.digits 2 96 = [0, 0, 0, 0, 0, 1, 1] ∧ ∀ n : ℤ, v 10 n = min (v 2 n) (v 5 n) :=
+      Nat.digits 2 96 = [0, 0, 0, 0, 0, 1, 1] ∧
+      (∀ n : ℤ, v 10 n = min (v 2 n) (v 5 n)) ∧
+      ∀ n m : ℕ, ((∀ i < m, (Nat.digits 10 n).getD i 0 = 0) ∧ (Nat.digits 10 n).getD m 0 ≠ 0) ↔
+        min (v 2 n) (v 5 n) = m :=
   ⟨by norm_num, by norm_num, v_je.2 (by norm_num), v_je.2 (by norm_num), v_je.2 (by norm_num),
-    v_je.2 (by norm_num), by norm_num, v_deset⟩
+    v_je.2 (by norm_num), by norm_num, v_deset, nicle_min⟩
+
+example := ((tabela_in_nicle.2.2.2.2.2.2.2.2 100 2).2 (by rw [← v_deset]; exact v_je.2 (by norm_num))).1 1 (by norm_num)
 
 /-! ## Razlaga 2: pravila -/
 
@@ -322,16 +349,23 @@ theorem vsota_se_ustavi {p n k : ℕ} (hp : p.Prime) (hk : p ^ k > n) (j : ℕ) 
 example := vsota_se_ustavi (p := 5) (n := 25) (k := 3) Nat.prime_five (by norm_num) 4 (by norm_num)
 
 /-- 25!: dvojk 12 + 6 + 3 + 1 = 22, petic 5 + 1 = 6, ničel 6; v vsakem n! je dvojk vsaj toliko kot petic, zato je
-ničel na koncu n! kar v₅(n!).
+ničel na koncu n! kar v₅(n!); to velja za števke: zadnjih 6 števk 25! je 0, sedma ne.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#uganka
 besedilo: »Dvojk je v $25!$ $12 + 6 + 3 + 1 = 22$, petic $5 + 1 = 6$. Par $2 \cdot 5$ sestaviš le šestkrat, zato se $25!$ konča s $6$ ničlami. V vsakem $n!$ je dvojk vsaj toliko kot petic, zato je ničel na koncu $n!$ kar $v_5(n!)$.« -/
 theorem uganka :
     12 + 6 + 3 + 1 = 22 ∧ v 2 (Nat.factorial 25) = (22 : ℕ) ∧ 5 + 1 = 6 ∧ v 5 (Nat.factorial 25) = (6 : ℕ) ∧
       v 10 (Nat.factorial 25) = (6 : ℕ) ∧
-      ∀ n : ℕ, v 5 (Nat.factorial n) ≤ v 2 (Nat.factorial n) ∧
-        v 10 (Nat.factorial n) = v 5 (Nat.factorial n) :=
+      (∀ n : ℕ, v 5 (Nat.factorial n) ≤ v 2 (Nat.factorial n) ∧
+        v 10 (Nat.factorial n) = v 5 (Nat.factorial n)) ∧
+      ((∀ i < 6, (Nat.digits 10 (Nat.factorial 25)).getD i 0 = 0) ∧
+      (Nat.digits 10 (Nat.factorial 25)).getD 6 0 ≠ 0) ∧
+      ∀ n m : ℕ, ((∀ i < m, (Nat.digits 10 (Nat.factorial n)).getD i 0 = 0) ∧
+        (Nat.digits 10 (Nat.factorial n)).getD m 0 ≠ 0) ↔ v 5 (Nat.factorial n) = m :=
   ⟨by norm_num, legendre_je Nat.prime_two 5 (by norm_num) (by decide), by norm_num, po_plasteh.2.2.2.2.2,
-    by rw [nicle_fakultete]; exact po_plasteh.2.2.2.2.2, fun n => ⟨petic_manj n, nicle_fakultete n⟩⟩
+    by rw [nicle_fakultete]; exact po_plasteh.2.2.2.2.2, fun n => ⟨petic_manj n, nicle_fakultete n⟩,
+    (nicle_fakultete_stevke 25 6).2 po_plasteh.2.2.2.2.2, nicle_fakultete_stevke⟩
+
+example := uganka.2.2.2.2.2.2.1.1 5 (by norm_num)
 
 /-- Simulacija: v₅(25) = 2, v₅(24!) = 4, v₅(25!) = 6 = 4 + 2.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#simulacija
@@ -384,6 +418,19 @@ theorem lte_formula {p : ℕ} (hp : p.Prime) (hp2 : Odd p) {a b : ℤ} (hab : (p
 
 example := lte_formula Nat.prime_three (by decide) (a := 7) (b := 1) (by norm_num) (by norm_num) (by norm_num) 81
 
+/-- LTE s pogoji iz lekcije (a ≠ b, n ≥ 1): vsi trije eksponenti so naravna števila in x + y je eksponent a^n − b^n.
+trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#lte-pogoji
+besedilo: »Naj bo $p$ **liho** praštevilo, $a \ne b$, $p \mid a - b$, $p \nmid a$ in $p \nmid b$. Potem za vsak naravni $n$ velja« -/
+theorem lte_pogoji {p : ℕ} (hp : p.Prime) (hp2 : Odd p) {a b : ℤ} (hne : a ≠ b) (hab : (p : ℤ) ∣ a - b)
+    (ha : ¬ (p : ℤ) ∣ a) (hb : ¬ (p : ℤ) ∣ b) {n : ℕ} (hn : 0 < n) :
+    ∃ x y : ℕ, v p (a - b) = x ∧ v p n = y ∧ v p (a ^ n - b ^ n) = ((x + y : ℕ) : ℕ∞) := by
+  obtain ⟨x, hx⟩ := v_koncen hp.ne_one (sub_ne_zero.2 hne)
+  obtain ⟨y, hy⟩ := v_koncen hp.ne_one (n := (n : ℤ)) (by exact_mod_cast hn.ne')
+  exact ⟨x, y, hx, hy, by rw [lte_formula hp hp2 hab ha hb, hx, hy, Nat.cast_add]⟩
+
+example := lte_pogoji Nat.prime_three (by decide) (a := 7) (b := 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (n := 81) (by norm_num)
+
 /-- Zakaj LTE: a^n − b^n = (a − b)·∑ a^i b^(n−1−i); drugi oklepaj je ≡ n·a^(n−1) (mod p); če p ∤ n, ni deljiv s p; pri
 n = p (p lih) je deljiv s p natanko enkrat.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#zakaj-lte
@@ -417,6 +464,22 @@ theorem lte_dva {a b : ℤ} (ha : Odd a) (hb : Odd b) {n : ℕ} (hn : Even n) :
     v 2 (a ^ n - b ^ n) = v 2 (a - b) + v 2 (a + b) + v 2 n - 1 := lte2 ha hb hn
 
 example := lte_dva (a := 3) (b := 1) (n := 64) (by decide) (by decide) (by decide)
+
+/-- LTE za p = 2 s pogoji iz lekcije (a, b liha, a ≠ b, a ≠ −b, n sod in n ≥ 1): vsi eksponenti so naravna števila.
+trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#lte-dva-pogoji
+besedilo: »Za liha $a$, $b$ (kjer $a \ne \pm b$) in sod $n$ velja« -/
+theorem lte_dva_pogoji {a b : ℤ} (ha : Odd a) (hb : Odd b) (h1 : a ≠ b) (h2 : a ≠ -b) {n : ℕ} (hn : Even n)
+    (h0 : 0 < n) :
+    ∃ x y t : ℕ, v 2 (a - b) = x ∧ v 2 (a + b) = y ∧ v 2 n = t ∧ v 2 (a ^ n - b ^ n) = ((x + y + t - 1 : ℕ) : ℕ∞) := by
+  obtain ⟨x, hx⟩ := v_koncen (p := 2) (by norm_num) (sub_ne_zero.2 h1)
+  obtain ⟨y, hy⟩ := v_koncen (p := 2) (n := a + b) (by norm_num) (fun h => h2 (eq_neg_of_add_eq_zero_left h))
+  obtain ⟨t, ht⟩ := v_koncen (p := 2) (n := (n : ℤ)) (by norm_num) (by exact_mod_cast h0.ne')
+  refine ⟨x, y, t, hx, hy, ht, ?_⟩
+  rw [lte2 ha hb hn, hx, hy, ht]
+  push_cast
+  rfl
+
+example := lte_dva_pogoji (a := 3) (b := 1) (n := 64) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- Pri lihem n (a, b liha) je v₂(a^n − b^n) = v₂(a − b); pri 2^n − 1 in p = 3 pogoj ne velja (3 ∤ 2 − 1) in formula
 odpove: v₃(2² − 1) = 1 ≠ v₃(2 − 1) + v₃(2) = 0.
@@ -554,9 +617,9 @@ theorem primer2 : IsGreatest {k : ℕ | 12 ^ k ∣ Nat.factorial 50} 22 ∧ 22 <
 
 /-! ## Primer 3 -/
 
-/-- Primer 3, formula: LTE (p praštevilo, liho, p ∣ a − b, p ∤ ab).
+/-- Primer 3, formula: LTE (p praštevilo, liho, p ∣ a − b, p ∤ ab); velja tudi pri a = b, ko sta obe strani ∞.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-3-formula
-besedilo: »$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$, če je $p$ liho, $p \mid a - b$ in $p \nmid ab$« -/
+besedilo: »$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$, če je $p$ liho, $a \ne b$, $p \mid a - b$ in $p \nmid ab$« -/
 theorem primer3_formula {p : ℕ} (hp : p.Prime) (hp2 : Odd p) {a b : ℤ} (hab : (p : ℤ) ∣ a - b)
     (h : ¬ (p : ℤ) ∣ a * b) (n : ℕ) : v p (a ^ n - b ^ n) = v p (a - b) + v p n :=
   lte hp hp2 hab (fun ha => h (ha.mul_right b)) n
@@ -654,26 +717,33 @@ theorem primer4 :
 /-! ## Pogoste napake -/
 
 /-- 25 prinese dve petici; plast ⌊n/p^k⌋ (p > 0) je neničelna natanko tedaj, ko je p^k ≤ n, zato seštevamo do tam;
-25! ima 6 ničel, ne 5.
+25! ima 6 ničel, ne 5 (zadnjih 6 števk je 0, sedma ne).
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-prva-plast
 besedilo: »Število $25$ prinese dve petici, pa jo šteješ enkrat. Popravek: seštevaj $\lfloor n/p^k \rfloor$, dokler je $p^k \le n$; $25!$ ima $6$ ničel.« -/
 theorem napaka_prva_plast :
     v 5 25 = (2 : ℕ) ∧ (∀ p n k : ℕ, 0 < p → (n / p ^ k ≠ 0 ↔ p ^ k ≤ n)) ∧
-      v 10 (Nat.factorial 25) = (6 : ℕ) := by
-  refine ⟨simulacija.1, fun p n k hp => ?_, uganka.2.2.2.2.1⟩
+      v 10 (Nat.factorial 25) = (6 : ℕ) ∧ (∀ i < 6, (Nat.digits 10 (Nat.factorial 25)).getD i 0 = 0) ∧
+      (Nat.digits 10 (Nat.factorial 25)).getD 6 0 ≠ 0 := by
+  refine ⟨simulacija.1, fun p n k hp => ?_, uganka.2.2.2.2.1, uganka.2.2.2.2.2.2.1⟩
   rw [Nat.div_ne_zero_iff]
   exact ⟨fun h => h.2, fun h => ⟨(pow_pos hp k).ne', h⟩⟩
 
 example := napaka_prva_plast.2.1 5 25 2 (by norm_num)
 
-/-- 4·25 = 100 ima dve ničli, čeprav niti 4 niti 25 nista večkratnika 10; v₅(100!) = 20 + 4 = 24, toliko je ničel.
+/-- 4·25 = 100 ima dve ničli, čeprav niti 4 niti 25 nista večkratnika 10; v₅(100!) = 20 + 4 = 24, zato je
+zadnjih 24 števk 100! enakih 0, naslednja ne.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-deljenje-z-deset
 besedilo: »Ničle ne dajejo le večkratniki $10$: že $4 \cdot 25 = 100$ prinese dve. Popravek: štej petice, $v_5(100!) = 20 + 4 = 24$.« -/
 theorem napaka_deljenje_z_deset :
     4 * 25 = 100 ∧ ¬ 10 ∣ 4 ∧ ¬ 10 ∣ 25 ∧ v 10 100 = (2 : ℕ) ∧
-      v 5 (Nat.factorial 100) = ((20 + 4 : ℕ) : ℕ∞) ∧ 20 + 4 = 24 ∧ v 10 (Nat.factorial 100) = (24 : ℕ) := by
+      v 5 (Nat.factorial 100) = ((20 + 4 : ℕ) : ℕ∞) ∧ 20 + 4 = 24 ∧ v 10 (Nat.factorial 100) = (24 : ℕ) ∧
+      (∀ i < 24, (Nat.digits 10 (Nat.factorial 100)).getD i 0 = 0) ∧
+      (Nat.digits 10 (Nat.factorial 100)).getD 24 0 ≠ 0 := by
   have h : v 5 (Nat.factorial 100) = (24 : ℕ) := legendre_je Nat.prime_five 3 (by norm_num) (by decide)
-  exact ⟨by norm_num, by norm_num, by norm_num, v_je.2 (by norm_num), h, by norm_num, by rw [nicle_fakultete, h]⟩
+  exact ⟨by norm_num, by norm_num, by norm_num, v_je.2 (by norm_num), h, by norm_num, by rw [nicle_fakultete, h],
+    (nicle_fakultete_stevke 100 24).2 h⟩
+
+example := napaka_deljenje_z_deset.2.2.2.2.2.2.2.1 23 (by norm_num)
 
 /-- Legendre z osnovo 12 bi dal 50/12 + 50/144 = 4, pravilno je 22.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-sestavljena-osnova
@@ -725,8 +795,15 @@ example := povzetek_pravila Nat.prime_two 40 24 96
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#povzetek-nicle
 besedilo: »Ničle na koncu desetiškega zapisa: $\min(v_2, v_5)$; pri $n!$ kar $v_5(n!)$.« -/
 theorem povzetek_nicle :
-    (∀ n : ℤ, v 10 n = min (v 2 n) (v 5 n)) ∧ ∀ n : ℕ, v 10 (Nat.factorial n) = v 5 (Nat.factorial n) :=
-  ⟨v_deset, nicle_fakultete⟩
+    (∀ n : ℤ, v 10 n = min (v 2 n) (v 5 n)) ∧
+      (∀ n : ℕ, v 10 (Nat.factorial n) = v 5 (Nat.factorial n)) ∧
+      (∀ n m : ℕ, ((∀ i < m, (Nat.digits 10 n).getD i 0 = 0) ∧ (Nat.digits 10 n).getD m 0 ≠ 0) ↔
+        min (v 2 n) (v 5 n) = m) ∧
+      ∀ n m : ℕ, ((∀ i < m, (Nat.digits 10 (Nat.factorial n)).getD i 0 = 0) ∧
+        (Nat.digits 10 (Nat.factorial n)).getD m 0 ≠ 0) ↔ v 5 (Nat.factorial n) = m :=
+  ⟨v_deset, nicle_fakultete, nicle_min, nicle_fakultete_stevke⟩
+
+example := ((povzetek_nicle.2.2.2 25 6).2 po_plasteh.2.2.2.2.2).1 5 (by norm_num)
 
 /-- Povzetek: Legendrova formula; za sestavljeno osnovo (6 pri 12!) odpove.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#povzetek-legendre
@@ -738,9 +815,10 @@ theorem povzetek_legendre {p : ℕ} (hp : p.Prime) {n K : ℕ} (hK : n < p ^ K) 
 
 example := povzetek_legendre Nat.prime_five (n := 25) (K := 3) (by norm_num)
 
-/-- Povzetek: LTE za liho p; pri p = 2 in sodem m (c, d liha) dodamo v₂(c + d) − 1.
+/-- Povzetek: LTE za liho p; pri p = 2 in sodem m (c, d liha) dodamo v₂(c + d) − 1; pogoja a ≠ b
+zaradi vrednosti v ℕ∞ ni treba.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#povzetek-lte
-besedilo: »LTE za liho $p$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.« -/
+besedilo: »LTE za liho $p$, $a \ne b$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.« -/
 theorem povzetek_lte {p : ℕ} (hp : p.Prime) (hp2 : Odd p) {a b : ℤ} (hab : (p : ℤ) ∣ a - b)
     (h : ¬ (p : ℤ) ∣ a * b) (n : ℕ) {c d : ℤ} (hc : Odd c) (hd : Odd d) {m : ℕ} (hm : Even m) :
     v p (a ^ n - b ^ n) = v p (a - b) + v p n ∧ v 2 (c ^ m - d ^ m) = v 2 (c - d) + v 2 (c + d) + v 2 m - 1 :=
@@ -885,13 +963,18 @@ theorem kviz5_dvojke :
   have h5 : v 5 (Nat.factorial 30) = (7 : ℕ) := legendre_je Nat.prime_five 3 (by norm_num) (by decide)
   exact ⟨h2, by rw [h2, h5, Nat.cast_lt]; norm_num, nicle_fakultete 30⟩
 
-/-- Kviz 5, razlaga: v₅(30!) = 6 + 1 = 7, dvojk je 26, ničel 7.
+/-- Kviz 5, razlaga: v₅(30!) = 6 + 1 = 7, dvojk je 26, ničel 7: zadnjih 7 števk 30! je 0, osma ne.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#kviz-5
 besedilo: »$v_5(30!) = \lfloor 30/5 \rfloor + \lfloor 30/25 \rfloor = 6 + 1 = 7$, dvojk pa je $26$, zato je ničel $7$.« -/
 theorem kviz5 :
     v 5 (Nat.factorial 30) = ((30 / 5 + 30 / 25 : ℕ) : ℕ∞) ∧ 30 / 5 + 30 / 25 = 6 + 1 ∧ 6 + 1 = 7 ∧
-      v 2 (Nat.factorial 30) = (26 : ℕ) ∧ v 10 (Nat.factorial 30) = (7 : ℕ) := by
+      v 2 (Nat.factorial 30) = (26 : ℕ) ∧ v 10 (Nat.factorial 30) = (7 : ℕ) ∧
+      (∀ i < 7, (Nat.digits 10 (Nat.factorial 30)).getD i 0 = 0) ∧
+      (Nat.digits 10 (Nat.factorial 30)).getD 7 0 ≠ 0 := by
   have h5 : v 5 (Nat.factorial 30) = (7 : ℕ) := legendre_je Nat.prime_five 3 (by norm_num) (by decide)
-  exact ⟨h5, by norm_num, by norm_num, kviz5_dvojke.1, by rw [nicle_fakultete, h5]⟩
+  exact ⟨h5, by norm_num, by norm_num, kviz5_dvojke.1, by rw [nicle_fakultete, h5],
+    (nicle_fakultete_stevke 30 7).2 h5⟩
+
+example := kviz5.2.2.2.2.2.1 6 (by norm_num)
 
 end Evklid.Lekcije.MAT_TEK_SS.PrastevilaInEksponentPrastevila

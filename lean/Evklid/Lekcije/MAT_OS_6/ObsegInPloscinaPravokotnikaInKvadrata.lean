@@ -4,7 +4,9 @@ sha256: b9c4ccd7bd1c43ec860807be148714d3c14001d9e8a37d872bd7e506ab36b69b
 Model: stranici sta nenegativni realni števili. `obseg a b` je dolžina poti po robu (vsota štirih stranic a, b, a, b),
 `ploscina a b` je Lebesguova mera pravokotnika [0, a] × [0, b] v ravnini, zato je p = a · b izrek in ne definicija.
 Kvadratna mreža je množica parov (stolpec, vrsta) in število kvadratkov njena moč (`mreza`). Enote cm, cm², m² so v
-računih izpuščene (vse v cm oziroma v m); kjer je trditev pretvorba, je cm = 1 in m = 100 · cm. Deljenje »p : a« je p / a.
+računih izpuščene (vse v cm oziroma v m); kjer je trditev pretvorba dolžin, je cm = 1 in m = 100 · cm. Ker je cm = 1,
+taka enakost sama ne loči cm in cm²; pretvornik za ploščino (`kvadratni_meter`) je zato dokazan za poljubno dolžino c > 0
+centimetra. Da je `obseg` res vsota dolžin štirih stranic pravokotnika v ravnini, pove `obseg_rob`. Deljenje »p : a« je p / a.
 Ni v Leanu: poskus z vrvico in keksi, risbe in simulacija, zgodbe (deska, prtiček, pekač, ploščice) kot besedilo;
 izbira enote (»obseg merimo v cm, ploščino v cm²«) je opis, dokazana je le enakost cm · cm = cm² in pretvornik 10000;
 »ista enota za obe stranici« in »najprej odloči: rob ali notranjost« sta navodili; možnosti kviza niso trditve lekcije.
@@ -41,6 +43,17 @@ trditev: MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata#obseg-pravokotnika
 besedilo: »$$o = a + b + a + b = 2 \cdot (a + b)$$« -/
 theorem obseg_pravokotnika (a b : ℝ) : obseg a b = a + b + a + b ∧ a + b + a + b = 2 * (a + b) :=
   ⟨rfl, by ring⟩
+
+/-- Obseg je vsota dolžin stranic pravokotnika z oglišči 0, a, a + bi, bi v ravnini.
+pomozno -/
+theorem obseg_rob {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    dist (0 : ℂ) a + dist (a : ℂ) (a + b * Complex.I) + dist (a + b * Complex.I) (b * Complex.I) +
+      dist (b * Complex.I) 0 = obseg a b := by
+  simp only [Complex.dist_eq, obseg]
+  rw [zero_sub, norm_neg, sub_add_cancel_left, norm_neg, add_sub_cancel_right, sub_zero, norm_mul, Complex.norm_I,
+    Complex.norm_of_nonneg ha, Complex.norm_of_nonneg hb, mul_one]
+
+example := obseg_rob (a := 4) (b := 3) (by norm_num) (by norm_num)
 
 /-- Razlaga: pri kvadratu greš štirikrat po a, o = 4 · a.
 trditev: MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata#obseg-kvadrata
@@ -384,15 +397,22 @@ theorem kvadrat_poseben {a b : ℝ} (ha : 0 ≤ a) (h : b = a) :
 
 example := kvadrat_poseben (a := 32) (b := 32) (by norm_num) rfl
 
-/-- Bolj natančno: kvadrat s stranico 1 m = 100 cm je sestavljen iz 100 vrst po 100 kvadratnih centimetrov:
-1 m² = 100 · 100 cm² = 10000 cm²; pretvornik ni 100.
+/-- Bolj natančno: centimeter je poljubna dolžina c > 0, meter M = 100 · c. Kvadrat s stranico M je sestavljen iz 100 vrst
+po 100 kvadratkov s ploščino c²: 1 m² = 100 · 100 cm² = 10000 cm²; pretvornik ni 100.
 trditev: MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata#kvadratni-meter
 besedilo: »Ker je $1\,\text{m} = 100\,\text{cm}$, je kvadrat s stranico $1\,\text{m}$ sestavljen iz $100$ vrst po $100$ kvadratnih centimetrov: $1\,\text{m}^2 = 100 \cdot 100\,\text{cm}^2 = 10000\,\text{cm}^2$. Pretvornik za ploščino ni $100$, ampak $10000$.« -/
-theorem kvadratni_meter :
-    1 * m = 100 * cm ∧ (mreza 100 100).card = 100 * 100 ∧ 1 * m ^ 2 = 100 * 100 * cm ^ 2 ∧
-      100 * 100 * cm ^ 2 = 10000 * cm ^ 2 ∧ 1 * m ^ 2 ≠ 100 * cm ^ 2 := by
-  refine ⟨by rw [m, one_mul], by simp [mreza], ?_⟩
-  norm_num [m, cm]
+theorem kvadratni_meter {c M : ℝ} (hc : 0 < c) (hM : 1 * M = 100 * c) :
+    ploscina M M = 1 * M ^ 2 ∧ (mreza 100 100).card = 100 * 100 ∧ ploscina M M = (mreza 100 100).card * ploscina c c ∧
+      1 * M ^ 2 = 100 * 100 * c ^ 2 ∧ 100 * 100 * c ^ 2 = 10000 * c ^ 2 ∧ 1 * M ^ 2 ≠ 100 * c ^ 2 := by
+  rw [one_mul] at hM
+  subst hM
+  have h : 0 ≤ 100 * c := by positivity
+  rw [ploscina_pravokotnika h h, ploscina_pravokotnika hc.le hc.le]
+  refine ⟨by ring, by simp [mreza], by simp [mreza]; ring, by ring, by ring, fun e => ?_⟩
+  have : 0 < c ^ 2 := by positivity
+  nlinarith
+
+example := kvadratni_meter (c := 0.01) (M := 1) (by norm_num) (by norm_num)
 
 /-! ## Preveri se -/
 

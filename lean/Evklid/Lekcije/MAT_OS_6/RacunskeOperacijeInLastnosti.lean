@@ -447,14 +447,30 @@ theorem zakaj_razclenjevalni {R : Type*} [CommSemiring R] (n : ℕ) (b c : R) :
   refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
   simp only [List.sum_replicate, nsmul_add]
 
-/-- Bolj natančno: a − (b + c) = a − b − c in a − (b − c) = a − b + c; 20 − (8 + 5) = 20 − 8 − 5 = 7,
+/-- Naravna razlika: če so vse razlike mogoče v naravnih številih (b + c ≤ a oziroma c ≤ b ≤ a), pravili o odštevanju vsote in
+razlike veljata tudi za naravno odštevanje.
+pomozno -/
+theorem odstevanje_vsote_naravna (a b c : ℕ) :
+    (b + c ≤ a → a - (b + c) = a - b - c ∧ a - (b + c) + (b + c) = a) ∧
+      (c ≤ b → b ≤ a → a - (b - c) = a - b + c ∧ a - (b - c) + (b - c) = a) := by omega
+
+example := (odstevanje_vsote_naravna 20 8 5).1 (by norm_num)
+example := (odstevanje_vsote_naravna 20 8 5).2 (by norm_num) (by norm_num)
+
+/-- Bolj natančno: a − (b + c) = a − b − c in a − (b − c) = a − b + c (za ℤ, ℚ, ℝ; za naravna števila, kadar so razlike
+mogoče, tudi z naravnim odštevanjem); 20 − (8 + 5) = 20 − 8 − 5 = 7,
 20 − (8 − 5) = 20 − 8 + 5 = 17.
 trditev: MAT-OS-6/racunske-operacije-in-lastnosti#odstevanje-vsote
 besedilo: »Kdor odšteje vsoto, odšteje vsak člen: $20 - (8 + 5) = 7$ in $20 - 8 - 5 = 7$. Kdor odšteje razliko, odšteje premalo, zato drugi člen prišteje nazaj: $20 - (8 - 5) = 17$ in $20 - 8 + 5 = 17$.« -/
 theorem odstevanje_vsote {R : Type*} [CommRing R] (a b c : R) :
     a - (b + c) = a - b - c ∧ a - (b - c) = a - b + c ∧ (20 - (8 + 5) : ℚ) = 7 ∧ (20 - 8 - 5 : ℚ) = 7 ∧
-      (20 - (8 - 5) : ℚ) = 17 ∧ (20 - 8 + 5 : ℚ) = 17 := by
-  refine ⟨by ring, by ring, by norm_num, by norm_num, by norm_num, by norm_num⟩
+      (20 - (8 - 5) : ℚ) = 17 ∧ (20 - 8 + 5 : ℚ) = 17 ∧
+      ∀ x y z : ℕ, (y + z ≤ x → x - (y + z) = x - y - z) ∧ (z ≤ y → y ≤ x → x - (y - z) = x - y + z) := by
+  refine ⟨by ring, by ring, by norm_num, by norm_num, by norm_num, by norm_num, fun x y z => ?_⟩
+  exact ⟨fun h => ((odstevanje_vsote_naravna x y z).1 h).1, fun h h1 => ((odstevanje_vsote_naravna x y z).2 h h1).1⟩
+
+example : 20 - (8 - 5) = 20 - 8 + 5 :=
+  ((odstevanje_vsote (20 : ℤ) 8 5).2.2.2.2.2.2 20 8 5).2 (by norm_num) (by norm_num)
 
 /-- Bolj natančno: a : b = c pomeni c·b = a (b ≠ 0); števila c s c·0 = 12 ni.
 trditev: MAT-OS-6/racunske-operacije-in-lastnosti#zakaj-ne-z-niclo

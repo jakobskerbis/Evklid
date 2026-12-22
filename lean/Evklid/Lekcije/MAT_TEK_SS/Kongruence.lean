@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/kongruence.md
-sha256: 2a4f5104397bf1d5c172e6a3092868d15f192362d9c446db0e30fd4c5d612661
+sha256: 45dc51ffd5229928212e1fe601bbc218fda806b4322091ccf739817f7c9dcf90
 Model: kongruenca a ≡ b (mod m) je `a ≡ b [ZMOD m]` v celih številih (enak evklidski ostanek `a % m`), modul m > 0;
 D(a, b) = `Int.gcd a b`. Kvadratni ostanki po modulu m so množica `KO m` vseh ostankov x² % m za cele x. Dan v
 tednu je ostanek pri deljenju s 7, šteto od ponedeljka (0 = ponedeljek, 2 = sreda). Točke simulacije so ostanki
@@ -295,6 +295,26 @@ theorem tabela_KO :
   · rw [(kvadratni_ostanki 10 (by norm_num)).2,
       show (Finset.Ico (0 : ℤ) 10).image (fun r => r ^ 2 % 10) = {0, 1, 4, 5, 6, 9} by decide]
     simp
+
+/-- Vrstica tabele za modul 3: kvadratna ostanka sta 0 in 1; od ostankov 0, 1, 2 kvadrat ne da natanko 2.
+trditev: MAT-TEK-SS/kongruence#tabela-tri
+besedilo: »| $3$ | $0, 1$ | $2$ |« -/
+theorem tabela_tri : KO 3 = {0, 1} ∧ Set.Ico 0 3 \ KO 3 = {2} := by
+  refine ⟨tabela_KO.1, ?_⟩
+  rw [tabela_KO.1]
+  ext r
+  simp only [Set.mem_sdiff, Set.mem_Ico, Set.mem_insert_iff, Set.mem_singleton_iff]
+  omega
+
+/-- Vrstica tabele za modul 4: kvadratna ostanka sta 0 in 1; od ostankov 0, …, 3 kvadrat ne da natanko 2 in 3.
+trditev: MAT-TEK-SS/kongruence#tabela-stiri
+besedilo: »| $4$ | $0, 1$ | $2, 3$ |« -/
+theorem tabela_stiri : KO 4 = {0, 1} ∧ Set.Ico 0 4 \ KO 4 = {2, 3} := by
+  refine ⟨tabela_KO.2.1, ?_⟩
+  rw [tabela_KO.2.1]
+  ext r
+  simp only [Set.mem_sdiff, Set.mem_Ico, Set.mem_insert_iff, Set.mem_singleton_iff]
+  omega
 
 /-- Vrstica tabele za modul 8: kvadratni ostanki so 0, 1, 4; od ostankov 0, …, 7 kvadrat ne da natanko 2, 3, 5, 6, 7.
 trditev: MAT-TEK-SS/kongruence#tabela-osem
@@ -677,6 +697,27 @@ theorem periodicnost_potenc (a : ℤ) (m : ℕ) (hm : 0 < m) (h : Int.gcd a m = 
   rwa [mul_one, ← pow_add, Nat.add_sub_cancel' hij.le]
 
 example := periodicnost_potenc 7 10 (by norm_num) (by decide)
+
+/-- Povzetek: za m > 0 se ostanki potenc od nekega eksponenta i naprej ponavljajo s periodo p > 0; pri D(a, m) = 1 je a^p ≡ 1 za
+neki p > 0 in se ponavljajo že od začetka (za vsak n).
+trditev: MAT-TEK-SS/kongruence#povzetek-ponavljanje
+besedilo: »Ostanki potenc se od nekod naprej ponavljajo; pri $D(a, m) = 1$ že od začetka.« -/
+theorem povzetek_ponavljanje (a : ℤ) (m : ℕ) (hm : 0 < m) :
+    (∃ i p : ℕ, 0 < p ∧ ∀ n, i ≤ n → a ^ (n + p) ≡ a ^ n [ZMOD m]) ∧
+      (Int.gcd a m = 1 → ∃ p : ℕ, 0 < p ∧ a ^ p ≡ 1 [ZMOD m] ∧ ∀ n : ℕ, a ^ (n + p) ≡ a ^ n [ZMOD m]) := by
+  constructor
+  · obtain ⟨i, j, hij, h⟩ := ponavljanje a m hm
+    refine ⟨i, j - i, by omega, fun n hn => ?_⟩
+    have := h (n - i)
+    rw [show i + (n - i) = n by omega, show j + (n - i) = n + (j - i) by omega] at this
+    exact this.symm
+  · intro hg
+    obtain ⟨-, i, j, hij, -, h⟩ := periodicnost_potenc a m hm hg
+    refine ⟨j - i, by omega, h, fun n => ?_⟩
+    have := perioda h 1 n
+    rwa [mul_one, add_comm] at this
+
+example := (povzetek_ponavljanje 7 10 (by norm_num)).2 (by decide)
 
 /-- Po modulu 8 so ostanki potenc 2, 4, 0, 0, … (od tretje naprej vsi 0): ponavljanje se začne kasneje, nikoli se
 ne vrne na 1.

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/osnovne-konstrukcije.md
-sha256: 53fb84f6bad0c60fa0cc2f3413026085af3e54674d9c036d16768a374f30cfb8
+sha256: 22f280358c7f35e068e69a8b8a0716876b7f911b1a80fd0c02e066aa738c5c1a
 Model: točke so v evklidskem prostoru `P` (»v ravnini«: `finrank ℝ V = 2`; obstoj presečišč lokov je dokazan v ravnini ℂ). Lok
 s središčem A in polmerom r je del krožnice, zato je presečišče lokov okrog A in B točka X z |XA| = |XB| = r (celi krožnici).
 Simetrala daljice je Mathlibov `perpBisector A B`; dokazano je, da je to premica skozi razpolovišče, pravokotna na AB, in da je
@@ -650,7 +650,7 @@ theorem do_kraka {O A S : P} (hA : A ≠ O) : Metric.infDist S (krak O A) ^ 2 =
 /-- Primer 4, korak 1: točka S med krakoma (vrsta smrek je med potema) je od obeh krakov enako oddaljena natanko tedaj, ko leži na
 simetrali kota. Brez pogoja »med krakoma« to ne velja vedno.
 trditev: MAT-OS-6/osnovne-konstrukcije#na-simetrali
-besedilo: »Vrsta smrek bo torej na simetrali kota z vrhom $V$.« -/
+besedilo: »Točke med krakoma, ki so enako oddaljene od obeh krakov, ležijo na simetrali kota. Vrsta smrek bo torej na simetrali kota z vrhom $V$.« -/
 theorem na_simetrali {A O B S : P} (hA : A ≠ O) (hB : B ≠ O) (hS : S ≠ O) (hm : Med A O B S) :
     Metric.infDist S (krak O A) = Metric.infDist S (krak O B) ↔ SimKota A O B S := by
   have ha : 0 < ‖A -ᵥ O‖ := norm_pos_iff.mpr (vsub_ne_zero.mpr hA)

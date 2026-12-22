@@ -409,6 +409,32 @@ theorem dopolnilo {α β : Type*} (s : Finset α) (T : Finset β) (r : α → β
 
 example := dopolnilo (univ : Finset (Fin 3)) (univ : Finset (Fin 3)) (fun x y => x = y)
 
+/-- Točke (i, i²) na paraboli: nobene tri niso na isti premici.
+pomozno -/
+theorem parabola (n : ℕ) (i j k : Fin n) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    ¬ Collinear ℝ {(!₂[(i : ℝ), (i : ℝ) ^ 2] : EuclideanSpace ℝ (Fin 2)), !₂[(j : ℝ), (j : ℝ) ^ 2], !₂[(k : ℝ), (k : ℝ) ^ 2]} := by
+  intro h
+  rw [collinear_iff_of_mem (p₀ := !₂[(i : ℝ), (i : ℝ) ^ 2]) (by simp)] at h
+  obtain ⟨v, hv⟩ := h
+  obtain ⟨r, hr⟩ := hv !₂[(j : ℝ), (j : ℝ) ^ 2] (by simp)
+  obtain ⟨s, hs⟩ := hv !₂[(k : ℝ), (k : ℝ) ^ 2] (by simp)
+  have r0 := congrArg (fun v => v 0) hr
+  have r1 := congrArg (fun v => v 1) hr
+  have s0 := congrArg (fun v => v 0) hs
+  have s1 := congrArg (fun v => v 1) hs
+  simp at r0 r1 s0 s1
+  have e : ((j : ℝ) - i) * ((k : ℝ) - i) * ((k : ℝ) - j) = 0 := by
+    have a1 : (j : ℝ) - i = r * v 0 := by linarith
+    have a2 : (j : ℝ) ^ 2 - i ^ 2 = r * v 1 := by linarith
+    have a3 : (k : ℝ) - i = s * v 0 := by linarith
+    have a4 : (k : ℝ) ^ 2 - i ^ 2 = s * v 1 := by linarith
+    have : ((j : ℝ) - i) * ((k : ℝ) ^ 2 - i ^ 2) = ((k : ℝ) - i) * ((j : ℝ) ^ 2 - i ^ 2) := by
+      rw [a1, a2, a3, a4]; ring
+    linear_combination this
+  have inj : ∀ a b : Fin n, a ≠ b → ((a : ℕ) : ℝ) - (b : ℕ) ≠ 0 := fun a b hab hc =>
+    hab (Fin.ext (by exact_mod_cast sub_eq_zero.1 hc))
+  exact mul_ne_zero (mul_ne_zero (inj _ _ hij.symm) (inj _ _ hik.symm)) (inj _ _ hjk.symm) e
+
 /-- Povzetek: neurejenih parov (stiski rok, tekme vsak z vsakim) med n osebami je n nad 2; premic skozi po dve od n
 različnih točk ravnine, od katerih nobene tri niso na isti premici, je prav tako n nad 2.
 trditev: MAT-TEK-OS/razporeditve-in-izbire#stiski-tekme-premice
@@ -445,8 +471,8 @@ theorem stiski_tekme_premice (n : ℕ) (P : Fin n → EuclideanSpace ℝ (Fin 2)
       exact ⟨i, j, fun e => hij (hP e), by simp [Set.image_insert_eq]⟩
   rw [hset, Set.ncard_coe_finset, card_image_of_injOn hinj, st_izbir]
 
-example := stiski_tekme_premice 2 (fun i => EuclideanSpace.single 0 (i : ℝ))
-  (fun i j hij => Fin.ext (by simpa using congrArg (fun v => v 0) hij)) (by omega)
+example := stiski_tekme_premice 5 (fun i => !₂[(i : ℝ), (i : ℝ) ^ 2])
+  (fun i j hij => Fin.ext (by simpa using congrArg (fun v => v 0) hij)) (parabola 5)
 
 /-! ## Drugače -/
 

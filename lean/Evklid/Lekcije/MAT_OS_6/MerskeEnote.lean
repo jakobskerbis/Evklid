@@ -5,7 +5,9 @@ Model: vsaka enota je realno število, večkratnik osnovne enote svoje količine
 65 * cm), pretvorba je enakost takih zmnožkov. Dolžina: cm = 1, mm = cm/10, dm = 10 cm, m = 10 dm, km = 1000 m. Masa:
 g = 1, dag = 10 g, kg = 100 dag, t = 1000 kg. Prostornina: ml = cm³, cl = 10 ml, dl = 10 cl, l = 10 dl, hl = 100 l. Čas:
 s = 1, min = 60 s, h = 60 min, dan = 24 h (`minuta`, `ura`, `dan`). Faktorji stopnic so definicije iz tabel in lestev lekcije,
-vse druge pretvorbe (tudi 1 l = 1 dm³) so izreki. V korakih rešenih primerov, kjer pretvarjamo, je dokazano
+vse druge pretvorbe (tudi 1 l = 1 dm³) so izreki.
+Ker je cm = 1, enakost sama ne loči cm, cm² in cm³ (niti različnih količin); zveza litra s kubičnim decimetrom je zato
+dokazana tudi za poljubno dolžino c centimetra: 1000 · c³ = (10 · c)³. V korakih rešenih primerov, kjer pretvarjamo, je dokazano
 tudi, da je število eno samo (↔). Decimalni zapis s celim delom c in števkami d₁, d₂, … za vejico je `dec c [d₁, d₂, …]`;
 premik vejice v desno za n mest prestavi prvih n števk za vejico v celi del (`premik_vejice`).
 Ni v Leanu: zgodbe (struna, bend, boben, recept), simulacija in risba stopnic; notne vrednosti kot analogija (dokazan je le takt s 4 četrtinkami ali 8 osminkami); navodila
@@ -173,12 +175,14 @@ theorem meter_milimeter (x y : ℝ) :
   simp only [m, dm, mm, cm]
   constructor <;> intro hx <;> linarith
 
-/-- Iz tabel: 1 kg = 100 dag = 1000 g, 1 dag = 10 g; 1 l = 10 dl = 1000 ml; 1 l = 1 dm³, 1 ml = 1 cm³.
+/-- Iz tabel: 1 kg = 100 dag = 1000 g, 1 dag = 10 g; 1 l = 10 dl = 1000 ml; 1 l = 1 dm³, 1 ml = 1 cm³. Zadnje
+za poljubno dolžino c centimetra: če je 1 ml = c³, je 1 l = 10 · 10 · 10 ml = (10 · c)³.
 trditev: MAT-OS-6/merske-enote#iz-tabel
 besedilo: »Iz tabel razbereš, da je $1\,\text{kg} = 100\,\text{dag} = 1000\,\text{g}$ in $1\,\text{l} = 10\,\text{dl} = 1000\,\text{ml}$. Dekagram je torej $10$ gramov, kilogram pa je $100$ dekagramov. Liter je toliko kot kubični decimeter ($1\,\text{l} = 1\,\text{dm}^3$), mililiter toliko kot kubični centimeter ($1\,\text{ml} = 1\,\text{cm}^3$).« -/
 theorem iz_tabel :
     1 * kg = 100 * dag ∧ 100 * dag = 1000 * g ∧ 1 * l = 10 * dl ∧ 10 * dl = 1000 * ml ∧ 1 * dag = 10 * g ∧
-      1 * l = 1 * dm ^ 3 ∧ 1 * ml = 1 * cm ^ 3 := by norm_num
+      1 * l = 1 * dm ^ 3 ∧ 1 * ml = 1 * cm ^ 3 ∧ ∀ c : ℝ, 10 * (10 * (10 * c ^ 3)) = (10 * c) ^ 3 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, fun c => by ring⟩
 
 /-- Čas: pol ure je 30 minut, četrt ure 15 minut.
 trditev: MAT-OS-6/merske-enote#pol-ure
@@ -401,11 +405,14 @@ trditev: MAT-OS-6/merske-enote#povzetek-masa
 besedilo: »Masa: $1\,\text{t} = 1000\,\text{kg}$, $1\,\text{kg} = 100\,\text{dag} = 1000\,\text{g}$.« -/
 theorem povzetek_masa : 1 * t = 1000 * kg ∧ 1 * kg = 100 * dag ∧ 100 * dag = 1000 * g := by norm_num
 
-/-- Povzetek, prostornina: 1 hl = 100 l, 1 l = 10 dl = 1000 ml, 1 l = 1 dm³.
+/-- Povzetek, prostornina: 1 hl = 100 l, 1 l = 10 dl = 1000 ml, 1 l = 1 dm³ (zadnje tudi za
+poljubno dolžino c centimetra, 1 ml = c³).
 trditev: MAT-OS-6/merske-enote#povzetek-prostornina
 besedilo: »Prostornina: $1\,\text{hl} = 100\,\text{l}$, $1\,\text{l} = 10\,\text{dl} = 1000\,\text{ml}$; $1\,\text{l} = 1\,\text{dm}^3$.« -/
 theorem povzetek_prostornina :
-    1 * hl = 100 * l ∧ 1 * l = 10 * dl ∧ 10 * dl = 1000 * ml ∧ 1 * l = 1 * dm ^ 3 := by norm_num
+    1 * hl = 100 * l ∧ 1 * l = 10 * dl ∧ 10 * dl = 1000 * ml ∧ 1 * l = 1 * dm ^ 3 ∧
+      ∀ c : ℝ, 1000 * c ^ 3 = (10 * c) ^ 3 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun c => by ring⟩
 
 /-- Povzetek, čas: 1 dan = 24 h, 1 h = 60 min, 1 min = 60 s, 1,5 h = 90 min.
 trditev: MAT-OS-6/merske-enote#povzetek-cas

@@ -382,19 +382,21 @@ example := (povzetek_postopek (f := fun x => x + 2) (m := 7) (t := 1) (c := 9)
 example := (povzetek_postopek (f := fun x => 25 * x) (m := 4.4) (t := 1) (c := 110)
   (Or.inl fun a b h => by dsimp only; linarith) (by norm_num) (by norm_num)).2.2.2.1 (by norm_num) 5
 
-/-- Povzetek: če meja m ≥ 0 ni naravno število, je največje naravno število pod njo k = ⌊m⌋ in najmanjše nad njo
-naslednje, k + 1 (zato zadošča preveriti ti sosedi).
+/-- Povzetek: če meja m ≥ 1 ni naravno število, ležita ob njej sosednji naravni števili k < m < k + 1; k je največja naravna
+rešitev pogoja n ≤ m, k + 1 pa najmanjša naravna rešitev pogoja m ≤ n (zato zadošča preveriti ti sosedi). Pri m < 1 levega
+naravnega soseda ni.
 trditev: MAT-OS-6/preproste-neenacbe#povzetek-soseda
 besedilo: »Če meja ni naravno število, preveri obe sosednji naravni števili.« -/
-theorem povzetek_soseda (m : ℝ) (hm : 0 ≤ m) (h : ∀ n : ℕ, (n : ℝ) ≠ m) :
-    ∃ k : ℕ, (k : ℝ) < m ∧ m < k + 1 ∧ IsGreatest {n : ℕ | (n : ℝ) ≤ m} k ∧ IsLeast {n : ℕ | m ≤ (n : ℝ)} (k + 1) := by
-  have h1 : ((⌊m⌋₊ : ℕ) : ℝ) < m := lt_of_le_of_ne (Nat.floor_le hm) (h _)
+theorem povzetek_soseda (m : ℝ) (hm : 1 ≤ m) (h : ∀ n : ℕ, (n : ℝ) ≠ m) :
+    ∃ k : ℕ, (k : ℝ) < m ∧ m < k + 1 ∧ IsGreatest (R (fun n => (n : ℝ) ≤ m)) k ∧
+      IsLeast (R (fun n => m ≤ (n : ℝ))) (k + 1) := by
+  have h1 : ((⌊m⌋₊ : ℕ) : ℝ) < m := lt_of_le_of_ne (Nat.floor_le (by linarith)) (h _)
   have h2 : m < (⌊m⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one m
-  refine ⟨⌊m⌋₊, h1, h2, ⟨h1.le, fun n hn => Nat.le_floor hn⟩, ⟨?_, fun n hn => ?_⟩⟩
-  · change m ≤ ((⌊m⌋₊ + 1 : ℕ) : ℝ)
-    push_cast
+  refine ⟨⌊m⌋₊, h1, h2, ⟨⟨Nat.le_floor (by exact_mod_cast hm), h1.le⟩, fun n hn => Nat.le_floor hn.2⟩,
+    ⟨⟨by omega, ?_⟩, fun n hn => ?_⟩⟩
+  · push_cast
     exact h2.le
-  · have h3 : ((⌊m⌋₊ : ℕ) : ℝ) < n := lt_of_lt_of_le h1 hn
+  · have h3 : ((⌊m⌋₊ : ℕ) : ℝ) < n := lt_of_lt_of_le h1 hn.2
     exact_mod_cast h3
 
 example := povzetek_soseda (110 / 25) (by norm_num) (fun n hn => (primer3_meja 0).2.2 ⟨n, by rw [hn]; norm_num⟩)

@@ -1,11 +1,12 @@
 /-
 vir: content/lessons/MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek.md
-sha256: 690f3bc7e83685d881acb7bf83182aeba358ec9b707b4c15b4a0dd9bef6bb1e9
+sha256: 373a1229036d0698fb7a5436d10007f6fa74fde9175c41055c87d3bbe4c87129
 Model: kongruenca a ≡ b (mod n) je `a ≡ b [ZMOD n]` v celih številih; D(a, n) = `Int.gcd a n`; φ(n) = `Nat.totient n`
 (povezava s štetjem tujih števil od 1 do n je `eulerjeva_funkcija`); red ord_n(a) je `red a n` = red ostanka a v `ZMod
 n` (povezava z najmanjšim k > 0, za katerega je a^k ≡ 1, je `red_je_najmanjsi`; če a in n nista tuji, je `red a n` =
 0). Dan v tednu je ostanek pri deljenju s 7, šteto od ponedeljka (0 = ponedeljek, 2 = sreda, 5 = sobota). Produkt v
 formuli za φ teče po `n.primeFactors` in je zapisan v racionalnih številih.
+Žaba s pravilom »pomnoži z a« je preslikava r ↦ a·r mod 7, n skokov je njena n-ta iteracija.
 Eulerjev izrek je izpeljan iz `ZMod.pow_totient` (Mathlib), mali Fermatov izrek iz njega; dokaz iz lekcije z množenjem
 ostankov 1, …, p − 1 je za praštevilo p posebej izveden v `zakaj_velja` (brez Eulerjevega izreka).
 Ni v Leanu: dokaz Eulerjevega izreka z množenjem tujih ostankov po sestavljenem modulu; zgodbe (vremenska aplikacija,
@@ -240,7 +241,7 @@ example := zakaj_velja (p := 7) (by norm_num) (a := 3) (by norm_num)
 /-- Red je najmanjši naravni k, za katerega je a^k ≡ 1 (mod n) (a tuj z n > 0); po modulu 7 imajo 2, 3, 6 rede
 3, 6, 2.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#red-je-najmanjsi
-besedilo: »Najmanjši naravni $k$, za katerega je $a^k \equiv 1 \pmod n$, imenujemo **red** števila $a$ po modulu $n$. Pišemo $\mathrm{ord}_n(a)$. Po modulu $7$ je red števila $2$ enak $3$, red števila $3$ je $6$, red števila $6$ je $2$.« -/
+besedilo: »Naj bosta $a$ in $n$ tuji števili. Najmanjši naravni $k$, za katerega je $a^k \equiv 1 \pmod n$, imenujemo **red** števila $a$ po modulu $n$. Pišemo $\mathrm{ord}_n(a)$. Po modulu $7$ je red števila $2$ enak $3$, red števila $3$ je $6$, red števila $6$ je $2$.« -/
 theorem red_je_najmanjsi {a : ℤ} {n : ℕ} (hn : 0 < n) (h : Int.gcd a n = 1) :
     IsLeast {k : ℕ | 0 < k ∧ a ^ k ≡ 1 [ZMOD n]} (red a n) ∧ red 2 7 = 3 ∧ red 3 7 = 6 ∧ red 6 7 = 2 := by
   refine ⟨⟨⟨?_, (red_deli_eksponent a n _).2 dvd_rfl⟩, ?_⟩, redi.1, redi.2.1, redi.2.2.1⟩
@@ -606,10 +607,11 @@ theorem fermat_samo_za_prastevila {n : ℕ} (hn : 2 ≤ n) :
   have := hpr.two_le
   omega
 
-/-- 2^8 = 256 ≡ 4 (mod 9), ne 1; eksponent n − 1 (za vse a, ki jih n ne deli) velja le za praštevilo n; φ(9) = 6 in
+/-- 2^8 = 256 ≡ 4 (mod 9), ne 1; eksponent n − 1 je za vse a, ki jih n ne deli,
+zagotovljen natanko pri praštevilu n; φ(9) = 6 in
 2^6 = 64 ≡ 1 (mod 9).
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#napaka-sestavljen-modul
-besedilo: »V resnici je $2^8 = 256 \equiv 4 \pmod 9$. Eksponent $p - 1$ velja samo za praštevilo. Pri modulu $9$ uporabi $\varphi(9) = 6$: $2^6 = 64 \equiv 1 \pmod 9$.« -/
+besedilo: »V resnici je $2^8 = 256 \equiv 4 \pmod 9$. Izrek zagotavlja eksponent $p - 1$ samo pri praštevilu $p$. Pri modulu $9$ uporabi $\varphi(9) = 6$: $2^6 = 64 \equiv 1 \pmod 9$.« -/
 theorem napaka_sestavljen_modul (n : ℕ) (hn : 2 ≤ n) :
     (2 : ℤ) ^ 8 = 256 ∧ 256 ≡ 4 [ZMOD 9] ∧ ¬ 2 ^ 8 ≡ 1 [ZMOD 9] ∧
       ((∀ a : ℤ, ¬ (n : ℤ) ∣ a → a ^ (n - 1) ≡ 1 [ZMOD n]) ↔ n.Prime) ∧ Nat.totient 9 = 6 ∧
@@ -693,13 +695,24 @@ example := povzetek_euler (a := 7) (n := 12) (by decide)
 
 /-- Red je najmanjši k > 0 z a^k ≡ 1; a^m ≡ 1 natanko tedaj, ko red deli m; red deli φ(n) (a tuj z n > 0).
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#povzetek-red
-besedilo: »Red $\mathrm{ord}_n(a)$ je najmanjši $k > 0$ z $a^k \equiv 1$. Velja $a^m \equiv 1$ natanko tedaj, ko red deli $m$; red deli $\varphi(n)$.« -/
+besedilo: »Pri $D(a, n) = 1$ je red $\mathrm{ord}_n(a)$ najmanjši $k > 0$ z $a^k \equiv 1$. Velja $a^m \equiv 1$ natanko tedaj, ko red deli $m$; red deli $\varphi(n)$.« -/
 theorem povzetek_red {a : ℤ} {n : ℕ} (hn : 0 < n) (h : Int.gcd a n = 1) :
     IsLeast {k : ℕ | 0 < k ∧ a ^ k ≡ 1 [ZMOD n]} (red a n) ∧
       (∀ m : ℕ, a ^ m ≡ 1 [ZMOD n] ↔ red a n ∣ m) ∧ red a n ∣ n.totient :=
   ⟨(red_je_najmanjsi hn h).1, red_deli_eksponent a n, (red_deli_eksponent a n _).1 (eulerjev_izrek h)⟩
 
 example := povzetek_red (a := 3) (n := 100) (by norm_num) (by decide)
+
+/-- Povzetek: pri D(a, n) = 1 smemo eksponent zamenjati z ostankom pri deljenju z redom ali s φ(n); z modulom ne: po modulu 7
+je 100 mod 7 = 2, a 3^100 ≢ 3² (mod 7).
+trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#povzetek-eksponent
+besedilo: »Pri $D(a, n) = 1$ velik eksponent zamenjaj z njegovim ostankom pri deljenju z redom ali s $\varphi(n)$, nikoli z modulom.« -/
+theorem povzetek_eksponent {a : ℤ} {n : ℕ} (h : Int.gcd a n = 1) (m : ℕ) :
+    a ^ m ≡ a ^ (m % red a n) [ZMOD n] ∧ a ^ m ≡ a ^ (m % n.totient) [ZMOD n] ∧
+      Int.gcd 3 7 = 1 ∧ ¬ 3 ^ 100 ≡ 3 ^ (100 % 7) [ZMOD 7] :=
+  ⟨(uporaba h m 0).2.2.2, (uporaba h m 0).2.2.1, by decide, by decide⟩
+
+example := povzetek_eksponent (a := 3) (n := 100) (by decide) 2026
 
 /-! ## Korak za korakom: 7^2026 po modulu 12 -/
 
@@ -745,23 +758,62 @@ theorem recept : (7 : ℤ) ^ 2026 % 12 = 1 ∧ (7 : ℤ) ^ 4 = 2401 ∧ (2401 : 
 
 /-! ## Kot zgodba -/
 
-/-- Žabi: r ↦ 3r mod 7 da 1 → 3 → 2 → 6 → 4 → 5 → 1 (vsi lokvanji), r ↦ 2r mod 7 da 1 → 2 → 4 → 1.
+/-- Žaba, ki začne na s in množi z a, je po n skokih na a^n·s mod 7.
+pomozno -/
+theorem zaba_potenca (a s : ℤ) (hs : s ∈ Finset.Icc (1 : ℤ) 6) (n : ℕ) :
+    (fun r => a * r % 7)^[n] s = a ^ n * s % 7 := by
+  induction n with
+  | zero =>
+    rw [Finset.mem_Icc] at hs
+    simp only [Function.iterate_zero, id, pow_zero, one_mul]
+    omega
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ih]
+    rw [pow_succ', mul_assoc]
+    exact (Int.mod_modEq (a ^ n * s) 7).mul_left a
+
+/-- Žabi: r ↦ 3r mod 7 da 1 → 3 → 2 → 6 → 4 → 5 → 1 (vsi lokvanji), r ↦ 2r mod 7 da 1 → 2 → 4 → 1;
+druga žaba po nobenem številu skokov ni na 3, 5 ali 6.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#zabi
 besedilo: »Začne na $1$ in skače: $1 \to 3 \to 2 \to 6 \to 4 \to 5 \to 1$. Po šestih skokih je doma in je obiskala vse lokvanje. Druga žaba množi z $2$: $1 \to 2 \to 4 \to 1$. Domov pride že po treh skokih, lokvanjev $3$, $5$ in $6$ pa ne obišče nikoli.« -/
 theorem zabi :
-    List.iterate (fun r => 3 * r % 7) 1 7 = [1, 3, 2, 6, 4, 5, 1] ∧
+    List.iterate (fun r : ℤ => 3 * r % 7) 1 7 = [1, 3, 2, 6, 4, 5, 1] ∧
       [1, 3, 2, 6, 4, 5].Perm [1, 2, 3, 4, 5, 6] ∧
-      List.iterate (fun r => 2 * r % 7) 1 4 = [1, 2, 4, 1] ∧
-      ∀ n : ℕ, (2 : ℤ) ^ n % 7 ≠ 3 ∧ (2 : ℤ) ^ n % 7 ≠ 5 ∧ (2 : ℤ) ^ n % 7 ≠ 6 := by
+      List.iterate (fun r : ℤ => 2 * r % 7) 1 4 = [1, 2, 4, 1] ∧
+      ∀ n : ℕ, (fun r : ℤ => 2 * r % 7)^[n] 1 ∉ ({3, 5, 6} : Finset ℤ) := by
   refine ⟨by decide, by decide, by decide, fun n => ?_⟩
+  rw [zaba_potenca 2 1 (by decide) n, mul_one]
   have := (primer4 n).2.2.1
+  simp only [Finset.mem_insert, Finset.mem_singleton]
   omega
 
-/-- Vsaka žaba (7 ∤ a) pride domov po številu skokov, ki deli 6; po šestih skokih so doma vse.
+/-- Vsaka žaba (skok r ↦ a·r mod 7, 7 ∤ a) z začetnega lokvanja s ∈ {1, …, 6} pride prvič domov po ord₇(a) skokih; to število
+deli 6, zato je po šestih skokih spet na s (a^6 ≡ 1).
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#zabe-doma
 besedilo: »pride vsaka žaba domov po številu skokov, ki deli $6$. Po šestih skokih so zato vse doma: to je mali Fermatov izrek.« -/
-theorem zabe_doma {a : ℤ} (ha : ¬ (7 : ℤ) ∣ a) : red a 7 ∣ 6 ∧ a ^ 6 ≡ 1 [ZMOD 7] :=
-  ⟨red_deli_p_minus_1 (p := 7) (by norm_num) ha, mali_fermatov_izrek (p := 7) (by norm_num) ha⟩
+theorem zabe_doma {a : ℤ} (ha : ¬ (7 : ℤ) ∣ a) :
+    (∀ s ∈ Finset.Icc (1 : ℤ) 6,
+      IsLeast {n : ℕ | 0 < n ∧ (fun r => a * r % 7)^[n] s = s} (red a 7) ∧ (fun r => a * r % 7)^[6] s = s) ∧
+      red a 7 ∣ 6 ∧ a ^ 6 ≡ 1 [ZMOD 7] := by
+  have h6 : a ^ 6 ≡ 1 [ZMOD 7] := mali_fermatov_izrek (p := 7) (by norm_num) ha
+  have hg : Int.gcd a (7 : ℕ) = 1 := (tuj_prastevilu (p := 7) (by norm_num) a).1 ha
+  have key : ∀ s ∈ Finset.Icc (1 : ℤ) 6, ∀ n : ℕ,
+      (fun r => a * r % 7)^[n] s = s ↔ a ^ n ≡ 1 [ZMOD 7] := by
+    intro s hs n
+    rw [zaba_potenca a s hs n]
+    rw [Finset.mem_Icc] at hs
+    have h7 : (a ^ n * s) % 7 = (a ^ n % 7) * s % 7 :=
+      ((Int.mod_modEq (a ^ n) 7).mul_right s).symm
+    have h0 := Int.emod_nonneg (a ^ n) (show (7 : ℤ) ≠ 0 by norm_num)
+    have h1 := Int.emod_lt_of_pos (a ^ n) (show (0 : ℤ) < 7 by norm_num)
+    rw [h7]
+    simp only [Int.ModEq]
+    generalize a ^ n % 7 = t at *
+    obtain ⟨hs1, hs2⟩ := hs
+    interval_cases s <;> omega
+  refine ⟨fun s hs => ⟨?_, (key s hs 6).2 h6⟩, red_deli_p_minus_1 (p := 7) (by norm_num) ha, h6⟩
+  have hr := (red_je_najmanjsi (a := a) (n := 7) (by norm_num) hg).1
+  refine ⟨⟨hr.1.1, (key s hs _).2 hr.1.2⟩, fun n hn => hr.2 ⟨hn.1, (key s hs n).1 hn.2⟩⟩
 
 example := zabe_doma (a := 3) (by norm_num)
 

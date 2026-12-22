@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/invariante-in-monovariante.md
-sha256: 522ca3a179951051bce355122cf087578f5ac94b4bfefabb5d5d772845454881
+sha256: 7ea67fbd2c00c29032a7bbb6afbb54a37c8c2030f2f06aa98f587677ea27b45b
 Model: polje je par (vrstica, stolpec) naravnih števil, šteto od 1; ploščica 1 × k je množica k zaporednih polj v vrstici ali
 stolpcu; pokritje je množica disjunktnih ploščic, katerih unija so natanko dana polja. Barva polja (i, j) je ostanek i + j pri
 deljenju s številom barv (2: 0 = bela, 1 = črna; 4: barve 0–3). Tabla s števili je multimnožica celih števil, police z dleti je
@@ -8,7 +8,7 @@ seznam širin, ploščice treh barv so trojica števil (beli, sivi, črni); zapo
 poteze ali veriga k potez. Enote (mm, m, cm, s) so izpuščene.
 Ni v Leanu: zgodbe, simulacija, risbe; obstoj pokritja, kadar cevi stojita na sosednjih poljih (lekcija ga ne trdi za vsak
 položaj, dokazano je ujemanje barv); nasveti, kako poiskati invarianto; »poskusi niso dokaz«; vprašanje o n > 10 (dokazan je
-odgovor); vrstice razdelka o simbolih. Pri rekurziji je dokazano za začetek a₀ ≠ L: v ravnovesju a₀ = L razdalja ostane 0.
+odgovor); vrstice razdelka o simbolih.
 -/
 module
 
@@ -213,12 +213,12 @@ example := barva_je_parnost {(1, 1)} (1, 1) (by decide)
 /-! ## Monovarianta -/
 
 /-- Razlaga: pri a_{n+1} = q·a_n + d, 0 < q < 1, in ravnovesju L = q·L + d se razdalja do L vsakič pomnoži s q, torej
-zmanjša (za a₀ ≠ L); pri q = 0,5 in začetni razdalji 1 je 1; 0,5; 0,25.
+zmanjša, če je a₀ ≠ L (pri a₀ = L so vsi členi L); zaporedje gre proti L; pri q = 0,5 in začetni razdalji 1 je 1; 0,5; 0,25.
 trditev: MAT-TEK-SS/invariante-in-monovariante#rekurzija
-besedilo: »se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša, pri $q = 0{,}5$ na primer $1$; $0{,}5$; $0{,}25$; …« -/
-theorem rekurzija (q d L : ℝ) (a : ℕ → ℝ) (hq0 : 0 < q) (hq1 : q < 1) (hL : L = q * L + d) (h0 : a 0 ≠ L)
+besedilo: »Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša (če ne začnemo že pri $L$), pri $q = 0{,}5$ na primer $1$; $0{,}5$; $0{,}25$; …« -/
+theorem rekurzija (q d L : ℝ) (a : ℕ → ℝ) (hq0 : 0 < q) (hq1 : q < 1) (hL : L = q * L + d)
     (ha : ∀ n, a (n + 1) = q * a n + d) :
-    (∀ n, |a (n + 1) - L| = q * |a n - L| ∧ |a (n + 1) - L| < |a n - L|) ∧
+    (∀ n, |a (n + 1) - L| = q * |a n - L|) ∧ (a 0 ≠ L → ∀ n, |a (n + 1) - L| < |a n - L|) ∧ (a 0 = L → ∀ n, a n = L) ∧
       Filter.Tendsto a Filter.atTop (nhds L) ∧ ((0.5 : ℝ) * 1 = 0.5 ∧ (0.5 : ℝ) * 0.5 = 0.25) := by
   have h1 : ∀ n, a (n + 1) - L = q * (a n - L) := fun n => by rw [ha]; linarith
   have h2 : ∀ n, a n - L = q ^ n * (a 0 - L) := by
@@ -226,16 +226,19 @@ theorem rekurzija (q d L : ℝ) (a : ℕ → ℝ) (hq0 : 0 < q) (hq1 : q < 1) (h
     induction n with
     | zero => simp
     | succ n ih => rw [h1, ih]; ring
-  have h3 : ∀ n, 0 < |a n - L| := fun n => abs_pos.mpr (by
-    rw [h2]; exact mul_ne_zero (pow_ne_zero _ hq0.ne') (sub_ne_zero.mpr h0))
-  refine ⟨fun n => ?_, ?_, by norm_num, by norm_num⟩
-  · have e : |a (n + 1) - L| = q * |a n - L| := by rw [h1, abs_mul, abs_of_pos hq0]
-    exact ⟨e, by rw [e]; nlinarith [h3 n]⟩
+  have e : ∀ n, |a (n + 1) - L| = q * |a n - L| := fun n => by rw [h1, abs_mul, abs_of_pos hq0]
+  refine ⟨e, fun h0 n => ?_, fun h0 n => ?_, ?_, by norm_num, by norm_num⟩
+  · have h3 : 0 < |a n - L| := abs_pos.mpr (by
+      rw [h2]; exact mul_ne_zero (pow_ne_zero _ hq0.ne') (sub_ne_zero.mpr h0))
+    rw [e]; nlinarith
+  · have := h2 n
+    rw [h0, sub_self, mul_zero] at this
+    exact sub_eq_zero.mp this
   · have h4 := ((tendsto_pow_atTop_nhds_zero_of_lt_one hq0.le hq1).mul_const (a 0 - L)).add_const L
     rw [zero_mul, zero_add] at h4
     exact h4.congr fun n => by rw [← h2]; ring
 
-example := rekurzija (1 / 2) 0 0 (fun n => (1 / 2) ^ n) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := rekurzija (1 / 2) 0 0 (fun n => (1 / 2) ^ n) (by norm_num) (by norm_num) (by norm_num)
   (fun n => by ring)
 
 /-- Razlaga: če celoštevilska nenegativna količina z začetno vrednostjo M pri vsaki od k potez pade, je k ≤ M.
@@ -712,17 +715,30 @@ theorem invarianta {α β : Type*} (R : α → α → Prop) (I : α → β) (hI 
 
 example := invarianta (fun x y : ℤ => y = x + 2) (fun x => x % 2) (by rintro x y rfl; omega) 0 1 (by decide)
 
-/-- Povzetek: monovarianta z začetno vrednostjo M (nenegativno celo število) dovoli največ M potez.
-trditev: MAT-TEK-SS/invariante-in-monovariante#povzetek-monovarianta
-besedilo: »Če je nenegativno celo število z začetno vrednostjo $M$, se postopek konča po največ $M$ potezah.« -/
-theorem povzetek_monovarianta (Q : ℕ → ℤ) (h0 : ∀ n, 0 ≤ Q n) : ∃ n : ℕ, (n : ℤ) ≤ Q 0 ∧ ¬ Q (n + 1) < Q n := by
+/-- V zaporedju nenegativnih celih števil Q₀, Q₁, … se najpozneje po Q₀ korakih zgodi korak, pri katerem vrednost ne pade.
+pomozno -/
+theorem korak_brez_padca (Q : ℕ → ℤ) (h0 : ∀ n, 0 ≤ Q n) : ∃ n : ℕ, (n : ℤ) ≤ Q 0 ∧ ¬ Q (n + 1) < Q n := by
   by_contra h
   push Not at h
   have := najvec_m_potez Q _ ((Q 0).toNat + 1) rfl h0 fun n hn => h n (by have := h0 0; omega)
   have := h0 0
   omega
 
-example := povzetek_monovarianta (fun _ => 3) (fun _ => by norm_num)
+/-- Povzetek: poteza je relacija R, monovarianta Q je nenegativno celo število in pri vsaki potezi strogo pade. Tedaj ima vsako
+zaporedje k potez z začetkom x₀ največ M = Q(x₀) potez in neskončnega zaporedja potez ni: postopek se konča.
+trditev: MAT-TEK-SS/invariante-in-monovariante#povzetek-monovarianta
+besedilo: »Če strogo pada in je nenegativno celo število z začetno vrednostjo $M$, se postopek konča po največ $M$ potezah.« -/
+theorem povzetek_monovarianta {α : Type*} (R : α → α → Prop) (Q : α → ℤ) (h0 : ∀ x, 0 ≤ Q x)
+    (h : ∀ x y, R x y → Q y < Q x) :
+    (∀ (x : ℕ → α) (k : ℕ), (∀ n < k, R (x n) (x (n + 1))) → (k : ℤ) ≤ Q (x 0)) ∧
+      ¬ ∃ x : ℕ → α, ∀ n, R (x n) (x (n + 1)) := by
+  refine ⟨fun x k hx => najvec_m_potez (fun n => Q (x n)) _ k rfl (fun n => h0 _) fun n hn => h _ _ (hx n hn), ?_⟩
+  rintro ⟨x, hx⟩
+  obtain ⟨n, -, hn⟩ := korak_brez_padca (fun n => Q (x n)) fun n => h0 _
+  exact hn (h _ _ (hx n))
+
+example := (povzetek_monovarianta (fun x y : ℕ => y < x) (fun x => (x : ℤ)) (fun _ => Int.natCast_nonneg _)
+  (fun _ _ h => by exact_mod_cast h)).1 (fun n => 3 - n) 3 (by decide)
 
 /-- Povzetek: zamenjava sosednjih elementov v napačnem vrstnem redu zmanjša število inverzij za natanko 1.
 trditev: MAT-TEK-SS/invariante-in-monovariante#povzetek-inverzije

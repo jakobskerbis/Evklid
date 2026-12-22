@@ -752,18 +752,38 @@ theorem preiskava : (∀ f : ℝ → ℝ, Cauchy f → f 0 = 0) ∧ ¬ Cauchy (f
 
 example := preiskava.1 _ (sorazmerna 24)
 
-/-- Bolj natančno: f naraščajoča in f(x) = cx na ℚ; stisk med racionalna r < x < s da f(x) = cx povsod.
+/-- Racionalni r < x < s lahko izberemo tako, da so r, s poljubno blizu x ter cr, cs poljubno blizu cx.
+pomozno -/
+theorem poljubno_blizu (c x : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ r s : ℚ, ((r : ℝ) < x ∧ x < s) ∧
+    (|(r : ℝ) - x| < ε ∧ |(s : ℝ) - x| < ε) ∧ |c * r - c * x| < ε ∧ |c * s - c * x| < ε := by
+  have hd : 0 < ε / (|c| + 1) := by positivity
+  obtain ⟨r, h1, h2⟩ := exists_rat_btwn (show x - ε / (|c| + 1) < x by linarith)
+  obtain ⟨s, h3, h4⟩ := exists_rat_btwn (show x < x + ε / (|c| + 1) by linarith)
+  have k : ∀ y : ℝ, |y - x| < ε / (|c| + 1) → |y - x| < ε ∧ |c * y - c * x| < ε := fun y hy => by
+    rw [lt_div_iff₀ (by positivity)] at hy
+    rw [← mul_sub, abs_mul]
+    constructor <;> nlinarith [abs_nonneg (y - x), mul_nonneg (abs_nonneg c) (abs_nonneg (y - x))]
+  have kr := k r (by rw [abs_lt]; constructor <;> linarith)
+  have ks := k s (by rw [abs_lt]; constructor <;> linarith)
+  exact ⟨r, s, ⟨h2, h3⟩, ⟨kr.1, ks.1⟩, kr.2, ks.2⟩
+
+example := poljubno_blizu 2 1 (ε := 1 / 10) (by norm_num)
+
+/-- Bolj natančno: f naraščajoča in f(x) = cx na ℚ; stisk med racionalna r < x < s, ki ju izberemo poljubno blizu x (cr in cs sta tedaj poljubno blizu cx), da f(x) = cx povsod.
 trditev: MAT-TEK-SS/funkcijske-enacbe#zakaj-monotonost
 besedilo: »Naj bo $f$ naraščajoča in $f(x) = cx$ na vseh racionalnih številih. Tedaj je $c = f(1) \ge f(0) = 0$. Vzemimo realni $x$ in racionalni števili $r < x < s$. Iz monotonosti sledi $cr = f(r) \le f(x) \le f(s) = cs$. Ker lahko $r$ in $s$ izberemo poljubno blizu $x$, se $cr$ in $cs$ poljubno približata $cx$, zato $f(x) = cx$.« -/
 theorem zakaj_monotonost {f : ℝ → ℝ} {c : ℝ} (hm : Monotone f) (hq : ∀ r : ℚ, f r = c * r) (x : ℝ) :
     (c = f 1 ∧ f 1 ≥ f 0 ∧ f 0 = 0) ∧
-      (∀ r s : ℚ, (r : ℝ) < x → x < s → c * r = f r ∧ f r ≤ f x ∧ f x ≤ f s ∧ f s = c * s) ∧ f x = c * x := by
+      (∀ r s : ℚ, (r : ℝ) < x → x < s → c * r = f r ∧ f r ≤ f x ∧ f x ≤ f s ∧ f s = c * s) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ r s : ℚ, ((r : ℝ) < x ∧ x < s) ∧
+        (|(r : ℝ) - x| < ε ∧ |(s : ℝ) - x| < ε) ∧ |c * r - c * x| < ε ∧ |c * s - c * x| < ε) ∧
+      f x = c * x := by
   have h1 : f 1 = c := by simpa using hq 1
   have h0 : f 0 = 0 := by simpa using hq 0
   have hc : 0 ≤ c := by rw [← h1, ← h0]; exact hm zero_le_one
   have hs : ∀ r s : ℚ, (r : ℝ) < x → x < s → c * r = f r ∧ f r ≤ f x ∧ f x ≤ f s ∧ f s = c * s :=
     fun r s hr hs => ⟨(hq r).symm, hm hr.le, hm hs.le, hq s⟩
-  refine ⟨⟨h1.symm, hm zero_le_one, h0⟩, hs, ?_⟩
+  refine ⟨⟨h1.symm, hm zero_le_one, h0⟩, hs, fun _ h => poljubno_blizu c x h, ?_⟩
   rcases hc.eq_or_lt with hc0 | hc0
   · obtain ⟨r, hr⟩ := exists_rat_lt x
     obtain ⟨s, hs'⟩ := exists_rat_gt x
@@ -936,5 +956,18 @@ theorem kviz_17 {f : ℝ → ℝ} (h : ∀ x, f x + 2 * f (-x) = 3 * x + 6) : f 
   exact ⟨by rw [h2]; norm_num, fun x => by rw [h2]; ring⟩
 
 example := kviz_17 (f := fun x => -3 * x + 2) (fun x => by ring)
+
+/-- Uvod: iz aditivnosti in f(5) = 120 sledi f(5) + f(10) = f(15) = 3 · 120 = 360.
+trditev: MAT-TEK-SS/funkcijske-enacbe#sirup-360
+besedilo: »Če je v $5\,\mathrm{mL}$ učinkovine $120\,\mathrm{mg}$, je v $15\,\mathrm{mL}$ trikrat toliko, $360\,\mathrm{mg}$.« -/
+theorem sirup_360 {f : ℝ → ℝ} (h : Cauchy f) (h5 : f 5 = 120) :
+    f 5 + f 10 = f 15 ∧ f 15 = 3 * f 5 ∧ f 15 = 360 := by
+  have a : f 15 = 3 * f 5 := by
+    have := veckratnik' h 3 5
+    norm_num at this
+    exact this
+  exact ⟨by rw [← h]; norm_num, a, by rw [a, h5]; norm_num⟩
+
+example := sirup_360 (sorazmerna 24) (by norm_num)
 
 end Evklid.Lekcije.MAT_TEK_SS.FunkcijskeEnacbe

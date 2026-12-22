@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/ekstremalni-princip.md
-sha256: 52ec817dea4a7771c32b8efba89ebc8887c13d30e7ec0fa9c8146b1c23cd240c
+sha256: 4f319c828b46247b488de89cfb30b6075905159120ceb72f0e0fcfe39d8d7380
 Model: turnir je relacija R x y (»x je premagala y«) na končni množici skupin: nihče ne premaga sebe, od dveh različnih skupin
 premaga natanko ena; `zmage R x` je število premaganih skupin. Festival štirih skupin: A = 0, B = 1, C = 2, D = 3. Glasnosti so
 g : ℕ → ℝ z indeksi 1, …, 12 in dogovorom g₀ = g₁₂, g₁₃ = g₁. Dueti so graf (`SimpleGraph`), pot je seznam različnih točk, v

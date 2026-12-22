@@ -510,6 +510,20 @@ theorem kviz_sedem : 1 + 3 < 5 ∧ ¬ Trikotnik 9 1 3 5 ∧ (∀ a b c : ℕ,
   simp only [mem_insert, mem_singleton, Prod.mk.injEq]
   omega
 
+/-- Urejene trojice celih stranic trikotnika z obsegom 9 (vrstni red šteje). -/
+def urejene9 : Finset (ℕ × ℕ × ℕ) := (range 10 ×ˢ range 10 ×ˢ range 10).filter fun t => t.1 + t.2.1 + t.2.2 = 9 ∧
+  t.1 + t.2.1 > t.2.2 ∧ t.1 + t.2.2 > t.2.1 ∧ t.2.1 + t.2.2 > t.1
+
+/-- Kviz 5: urejenih trojic stranic (vrstni red šteje) z obsegom 9 je 10; (2, 3, 4) in (3, 2, 4) sta med njimi, a imata iste
+stranice.
+trditev: MAT-TEK-OS/prestevanje-moznosti#kviz-deset
+besedilo: »Tako dobiš, če $(2, 3, 4)$, $(3, 2, 4)$ in podobne šteješ posebej. Vrstni red stranic tu ni pomemben.« -/
+theorem kviz_deset : (∀ a b c : ℕ, (a, b, c) ∈ urejene9 ↔ a + b + c = 9 ∧ a + b > c ∧ a + c > b ∧ b + c > a) ∧
+    #urejene9 = 10 ∧ (2, 3, 4) ∈ urejene9 ∧ (3, 2, 4) ∈ urejene9 ∧ ({2, 3, 4} : Multiset ℕ) = {3, 2, 4} := by
+  refine ⟨fun a b c => ?_, by decide +kernel, by decide +kernel, by decide +kernel, by decide⟩
+  simp only [urejene9, mem_filter, mem_product, mem_range]
+  omega
+
 /-- Kviz 5: trikotniki z obsegom 9 so natanko (3, 3, 3), (2, 3, 4) in (1, 4, 4), torej 3.
 trditev: MAT-TEK-OS/prestevanje-moznosti#kviz-trije
 besedilo: »Z urejenimi stranicami $a \le b \le c$ in pogojem $a + b > c$ dobiš $(3, 3, 3)$, $(2, 3, 4)$ in $(1, 4, 4)$.« -/

@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/MAT-TEK-SS/neenakosti-med-sredinami.md
-sha256: 2be2585b9759de1b413d6a34391fff5fe0fd4669a4f8580a28745e641f105836
+sha256: 9b16c80dc8c100a2048a083ca2491cb222f739010d116a6bb5a1ebbae358b997
 Model: sredine so funkcije realnih števil `H`, `G`, `A`, `K`; n-ti koren je `^ (1/n)` (realna potenca), n števil je
 `a : Fin n → ℝ`. Polkrog je v koordinatah: P = (0, 0), Q = (a + b, 0), O = ((a + b)/2, 0), C = (a, 0), D = (a, √(ab)),
 T nad O, E nožišče pravokotnice iz C na OD; dolžina je `raz` (evklidska razdalja). Pravi kot je zapisan s skalarnim
 produktom 0. Enote (cm, m, Hz, km/h) so izpuščene; ≈ je meja napake (pol enote zadnjega zapisanega mesta).
 Lean: √ negativnega števila je 0; pri zgledu z negativnim številom je radikand pozitiven, kot v lekciji.
 Ni v Leanu: risbe, simulacija, zgodbe (omarica, ojačevalnik, avtobus, vrt, kitara) kot besedilo, »uho sliši razmerja«,
-»bolj ko sta števili narazen, večje so razlike« (opis), vprašanja, ponujeni odgovori in korak »izrazi in poišči«.
+vprašanja, ponujeni odgovori in korak »izrazi in poišči«.
 -/
 module
 
@@ -149,6 +149,20 @@ theorem tabela_sredin :
   obtain ⟨s16, s36, s9, -, -⟩ := koreni
   norm_num [H, G, A, s16, s36, s9]
 
+/-- Razlaga 2: pri enaki vsoti a + b = c + d je A − G pri paru (c, d) večja natanko tedaj, ko sta c in d bolj narazen kot a in b.
+trditev: MAT-TEK-SS/neenakosti-med-sredinami#narazen-stalna-vsota
+besedilo: »Pri enaki vsoti je razlika $A - G$ tem večja, čim bolj sta števili narazen.« -/
+theorem narazen_stalna_vsota {a b c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : a + b = c + d) :
+    A a b - G a b < A c d - G c d ↔ |a - b| < |c - d| := by
+  have e : A a b = A c d := by unfold A; rw [h]
+  have e1 : (a - b) ^ 2 = (c + d) ^ 2 - 4 * (a * b) := by rw [← h]; ring
+  have e2 : (c - d) ^ 2 = (c + d) ^ 2 - 4 * (c * d) := by ring
+  rw [e, sub_lt_sub_iff_left, G, G, Real.sqrt_lt_sqrt_iff (by positivity), ← sq_lt_sq, e1, e2]
+  constructor <;> intro h <;> linarith
+
+example := (narazen_stalna_vsota (a := 2) (b := 8) (c := 1) (d := 9) (by norm_num) (by norm_num)
+  (by norm_num)).mpr (by norm_num [abs_of_neg])
+
 /-- Razlaga 2: pri a = b so vse štiri sredine enake a.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#enaki-stevili
 besedilo: »Pri enakih številih se vse sredine zlijejo v eno.« -/
@@ -265,8 +279,8 @@ theorem odsek_je_H {a b t : ℝ} (ha : 0 < a) (hb : 0 < b)
   refine ⟨?_, hD, by norm_num, by norm_num, by norm_num [H]⟩
   rw [hD, (visina_je_G ha hb le_rfl).2.1, (polmer_je_A ha hb).2.1, H_iz_G_A ha hb]
 
-example := odsek_je_H (a := 1) (b := 1) (t := 0) (by norm_num) (by norm_num)
-  (by norm_num [skal, tC, naOD, tO, tD, A])
+example := odsek_je_H (a := 8) (b := 2) (t := 9 / 25) (by norm_num) (by norm_num) (by
+  norm_num [skal, tC, naOD, tO, tD, A, G, koreni.1])
 
 /-- Razlaga 3: CD je kateta, OD hipotenuza; DE kateta, CD hipotenuza; OT = A kateta, CT = K hipotenuza; enakost natanko pri a = b, ko je C = O.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#red-na-polkrogu
@@ -298,8 +312,8 @@ theorem red_na_polkrogu {a b t : ℝ} (ha : 0 < a) (hb : 0 < b)
     unfold A
     constructor <;> intro h <;> linarith
 
-example := red_na_polkrogu (a := 1) (b := 1) (t := 0) (by norm_num) (by norm_num)
-  (by norm_num [skal, tC, naOD, tO, tD, A])
+example := red_na_polkrogu (a := 8) (b := 2) (t := 9 / 25) (by norm_num) (by norm_num) (by
+  norm_num [skal, tC, naOD, tO, tD, A, G, koreni.1])
 
 /-- Razlaga 3 (simulacija): za vsaka pozitivna a, b ostane H ≤ G ≤ A ≤ K.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#vrstni-red-stalen
@@ -350,7 +364,7 @@ theorem formula_H {a b x : ℝ} (ha : 0 < a) (hb : 0 < b) (hx : 0 < x) :
     div_eq_div_iff hx.ne' (by positivity), eq_div_iff (by positivity)]
   constructor <;> intro h <;> linarith
 
-example := formula_H (a := 1) (b := 1) (x := 1) (by norm_num) (by norm_num) (by norm_num)
+example := formula_H (a := 2) (b := 8) (x := 3.2) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Formula: K je natanko nenegativno število, katerega kvadrat je sredina kvadratov.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#formula-k
@@ -866,7 +880,7 @@ theorem kviz_visina {a b h : ℝ} (ha : 0 < a) (hb : 0 < b) (hh : 0 ≤ h)
   rw [e1, e2, e3]
   exact ⟨by rw [h1, Real.sq_sqrt (by positivity)], rfl, h1⟩
 
-example := kviz_visina (a := 1) (b := 1) (h := 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num [skal])
+example := kviz_visina (a := 8) (b := 2) (h := 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num [skal])
 
 /-- Preveri se: sredine 1 in 9 (√41 na dve decimalki), vrstni red za vsaka pozitivna števila.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#kviz-1-9
@@ -946,5 +960,11 @@ besedilo: »$\sqrt{200 \cdot 800} = 400« -/
 theorem kviz_kitara : √((200 : ℝ) * 800) = 400 ∧ (400 : ℝ) = 2 * 200 ∧ (800 : ℝ) = 2 * 400 := by
   refine ⟨?_, by norm_num, by norm_num⟩
   rw [show (200 : ℝ) * 800 = 400 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+
+/-- Preveri se: harmonična sredina 200 in 800 je 320, aritmetična 500; 320 je bliže spodnjemu tonu tudi po razmerju.
+trditev: MAT-TEK-SS/neenakosti-med-sredinami#kviz-320
+besedilo: »To je harmonična sredina $\frac{2 \cdot 200 \cdot 800}{1000}$. Ta da ton, ki je bliže spodnjemu.« -/
+theorem kviz_320 : H 200 800 = 2 * 200 * 800 / 1000 ∧ H 200 800 = 320 ∧ A 200 800 = 500 ∧
+    (320 : ℝ) / 200 < 800 / 320 := by norm_num [H, A]
 
 end Evklid.Lekcije.MAT_TEK_SS.NeenakostiMedSredinami

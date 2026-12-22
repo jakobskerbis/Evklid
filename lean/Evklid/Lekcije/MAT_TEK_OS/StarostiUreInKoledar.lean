@@ -3,8 +3,9 @@ vir: content/lessons/MAT-TEK-OS/starosti-ure-in-koledar.md
 sha256: a6c3ed534c0635bd1cd823634a7f85707a8960508951c877d00d70bd8488c69a
 Model: starosti so realna števila (leta), čez t let je oseba stara a + t. Položaj kazalca je kot v stopinjah od dvanajstice
 v smeri vrtenja: minutni naredi 360° v 60 minutah, urni 360° v 12 · 60 minutah; manjši kot je min(r, 360 − r) pri razliki
-položajev r. Kazalca sta t minut po 12.00 prekrita, ko se zasuka razlikujeta za večkratnik 360°. Dan v tednu je element
-`ZMod 7` (0 = ponedeljek, …, 6 = nedelja). Datumi od 1. avgusta naprej so zaporedna števila dni: avgust d ↦ d,
+položajev r (za 0 ≤ h ≤ 12, 0 ≤ m ≤ 60; izrek `kot_pravi`).
+Kazalca sta t minut po 12.00 prekrita, ko se zasuka razlikujeta za večkratnik 360°. Dan v tednu je
+element `ZMod 7` (0 = ponedeljek, …, 6 = nedelja). Datumi od 1. avgusta naprej so zaporedna števila dni: avgust d ↦ d,
 september d ↦ 31 + d, oktober d ↦ 61 + d, november d ↦ 92 + d. Enote (leta, stopinje, minute) so izpuščene.
 Ni v Leanu: zgodbe in opazovanje prave ure, meritve z geotrikotnikom (dokazane so izračunane vrednosti), simulaciji,
 nasveti; »naloge skoraj vedno sprašujejo po manjšem kotu«; koledarsko pravilo o prestopnih letih je definicija.
@@ -140,7 +141,8 @@ besedilo: »Ob 3.15 kazalca zato **nista** prekrita, čeprav na prvi pogled oba 
 theorem ob_3_15 : urni 3 15 ≠ minutni 15 ∧ kot 3 15 ≠ 0 ∧ minutni 15 = urni 3 0 := by
   rw [tabela_kotov.2.2.1.2.2, pravilo_urni, pravilo_minutni, pravilo_urni]; norm_num
 
-/-- Razlaga in Povzetek: manjši kot je razlika r = |30h − 5,5m|, če je r ≤ 180, sicer 360 − r; vedno je največ 180.
+/-- Razlaga in Povzetek: manjši kot je razlika r = |30h − 5,5m|, če je r ≤ 180, sicer 360 − r; vedno je največ 180. Pri 0 ≤ h ≤ 12 in
+0 ≤ m ≤ 60 (vsi časi na številčnici) je to res manjši kot med kazalcema, od 0 do 180 (`kot_pravi`).
 trditev: MAT-TEK-OS/starosti-ure-in-koledar#kot-formula
 besedilo: »Kot med kazalcema je razlika teh dveh položajev. Če je večja od $180^\circ$, vzemi $360^\circ$ minus razliko, saj naloge skoraj vedno sprašujejo po manjšem kotu. Ker je $6^\circ - 0{,}5^\circ = 5{,}5^\circ$, razliko na kratko zapišemo kot $|30 \cdot h - 5{,}5 \cdot m|$ stopinj.« -/
 theorem kot_formula (h m : ℝ) : |urni h m - minutni m| = |30 * h - 5.5 * m| ∧ (6 - 0.5 : ℝ) = 5.5 ∧
@@ -154,6 +156,26 @@ theorem kot_formula (h m : ℝ) : |urni h m - minutni m| = |30 * h - 5.5 * m| �
     rcases le_total (razlika h m) 180 with h1 | h1
     · exact (min_le_left _ _).trans h1
     · exact (min_le_right _ _).trans (by linarith)
+
+/-- Na številčnici (0 ≤ h ≤ 12, 0 ≤ m ≤ 60) je kot res med 0 in 180 in se od razlike položajev loči le za predznak in cel
+krog.
+pomozno -/
+theorem kot_pravi (h m : ℝ) (h0 : 0 ≤ h) (h1 : h ≤ 12) (m0 : 0 ≤ m) (m1 : m ≤ 60) :
+    0 ≤ kot h m ∧ kot h m ≤ 180 ∧
+      ∃ j : ℤ, urni h m - minutni m = kot h m + 360 * j ∨ urni h m - minutni m = -kot h m + 360 * j := by
+  have hr : |urni h m - minutni m| ≤ 360 := by
+    rw [pravilo_urni, pravilo_minutni, abs_le]; constructor <;> linarith
+  refine ⟨?_, (kot_formula h m).2.2.2, ?_⟩
+  · rw [kot, razlika]; exact le_min (abs_nonneg _) (by linarith)
+  · rw [kot, razlika]
+    rcases min_choice |urni h m - minutni m| (360 - |urni h m - minutni m|) with e | e <;> rw [e] <;>
+      rcases abs_choice (urni h m - minutni m) with e' | e' <;> rw [e']
+    · exact ⟨0, Or.inl (by push_cast; ring)⟩
+    · exact ⟨0, Or.inr (by push_cast; ring)⟩
+    · exact ⟨1, Or.inr (by push_cast; ring)⟩
+    · exact ⟨-1, Or.inl (by push_cast; ring)⟩
+
+example := kot_pravi 2 48 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Kazalca sta t minut po 12.00 prekrita: zasuka 6t in 0,5t se razlikujeta za cel večkratnik 360°. -/
 def Prekrita (t : ℝ) : Prop := ∃ j : ℤ, minutni t - urni 0 t = 360 * j
@@ -371,9 +393,23 @@ theorem primer4_hitrost : (6 - 0.5 : ℝ) = 5.5 ∧
 /-- Primer 4 (formula): v uri po 3.00 (0 ≤ m < 60) sta kazalca prekrita (enaka položaja) natanko tedaj, ko je 5,5m = 90.
 trditev: MAT-TEK-OS/starosti-ure-in-koledar#primer-4-enacba
 besedilo: »Kazalca sta prekrita, ko velja $5{,}5 \cdot m = 90$.« -/
-theorem primer4_enacba (m : ℝ) : urni 3 m = minutni m ↔ 5.5 * m = 90 := by
-  rw [pravilo_urni, pravilo_minutni]
-  constructor <;> intro h <;> linarith
+theorem primer4_enacba (m : ℝ) : (urni 3 m = minutni m ↔ 5.5 * m = 90) ∧
+    (0 ≤ m → m < 60 → (Prekrita (180 + m) ↔ 5.5 * m = 90)) := by
+  refine ⟨?_, fun m0 m1 => ?_⟩
+  · rw [pravilo_urni, pravilo_minutni]
+    constructor <;> intro h <;> linarith
+  rw [prekrita_iff]
+  constructor
+  · rintro ⟨j, hj⟩
+    have j0 : (2 : ℝ) < j := by linarith
+    have j1 : (j : ℝ) < 4 := by linarith
+    have j0' : 2 < j := by exact_mod_cast j0
+    have j1' : j < 4 := by exact_mod_cast j1
+    obtain rfl : j = 3 := by omega
+    push_cast at hj; linarith
+  · intro h; exact ⟨3, by push_cast; linarith⟩
+
+example := (primer4_enacba (180 / 11)).2 (by norm_num) (by norm_num)
 
 /-- Primer 4, korak 1: ob 3.00 je minutni 90° za urnim.
 trditev: MAT-TEK-OS/starosti-ure-in-koledar#primer-4-zacetek

@@ -1,13 +1,12 @@
 /-
 vir: content/lessons/MAT-TEK-OS/stevilske-uganke-in-zapisi.md
-sha256: 18762f3bc122eb033e3c27ee36c3a4897c274f6c98f674f52308c06b7777764c
+sha256: afeb3dac0f01d7c27a1abb86552cb97a6d00da2c58675ec2b5836c8ef97317bb
 Model: zapis s števkami je `Nat.ofDigits 10` (seznam števk od enic naprej): `st2 a b` je dvomestni, `st3 a b c` trimestni
 zapis; da so to res števke števila, je dokazano z `Nat.digits` (`zapis_stevk`). Razlike so v ℤ, da so lahko negativne.
 Število napisanih števk je vsota dolžin zapisov števil 1, …, n. Mesto n-tega člena v krogu dolžine k je ostanek n pri
 deljenju s k, pri ostanku 0 pa k (`mesto`). Enota cm je izpuščena.
 Ni v Leanu: zgodbe, navodila (»preveri cel račun«), besedilo naloge s kriptogramom (rešitev je dokazana kot ↔), vrstice s
-ponujenimi odgovori kviza. Trditev »vsota dveh dvomestnih števil je največ 99 + 98« velja le za različni števili
-(99 + 99 = 198); dokazana je za različni, ta del besedila ni citiran.
+ponujenimi odgovori kviza.
 -/
 module
 
@@ -100,6 +99,17 @@ theorem razlika_45 (a b : ℕ) : (st2 a b : ℤ) - st2 b a = 9 * ((a : ℤ) - b)
     ((st2 a b : ℤ) - st2 b a = 45 ↔ (a : ℤ) - b = 5) := by
   rw [st2_vrednost, st2_vrednost]; push_cast
   exact ⟨by ring, by omega⟩
+
+/-- Razlaga 1 (hitri preizkus): zapis x5 ima vrednost 10x + 5.
+trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#hitri-x5
+besedilo: »zapiši $\overline{x5}$ z mestnimi vrednostmi. *(Odgovor: $10x + 5$.)*« -/
+theorem hitri_x5 (x : ℕ) : st2 x 5 = 10 * x + 5 := st2_vrednost x 5
+
+/-- Razlaga 2 (hitri preizkus): razlika 63 pomeni a − b = 7.
+trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#hitri-63
+besedilo: »razlika števila in obrnjenega števila je $63$. Za koliko se števki razlikujeta? *(Odgovor: za $7$.)*« -/
+theorem hitri_63 (a b : ℕ) : (st2 a b : ℤ) - st2 b a = 63 ↔ (a : ℤ) - b = 7 := by
+  rw [(razlika_45 a b).1]; omega
 
 /-- Razlaga 2 (premisli): pri trimestnih je razlika 99a − 99c = 99(a − c); 852 − 258 = 594 = 99 · 6.
 trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#razlika-99
@@ -301,16 +311,19 @@ theorem jata (a b : ℕ) : (st2 b a = st2 a b + 27 ∧ a + b = 11 ↔ a = 4 ∧ 
 def Kripto (L E D : ℕ) : Prop :=
   (1 ≤ L ∧ L ≤ 9) ∧ (1 ≤ E ∧ E ≤ 9) ∧ (1 ≤ D ∧ D ≤ 9) ∧ L ≠ E ∧ E ≠ D ∧ L ≠ D ∧ st2 L E + st2 E L = st3 D L D
 
-/-- Primer 3 (formula, prvi del): vrednost zapisov.
+/-- Primer 3 (formula): vrednost zapisov in največja vsota dveh različnih dvomestnih števil.
 trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#kripto-formula
-besedilo: »$\overline{xy} = 10x + y$, $\overline{xyz} = 100x + 10y + z$« -/
-theorem kripto_formula (x y z : ℕ) : st2 x y = 10 * x + y ∧ st3 x y z = 100 * x + 10 * y + z := mestna_vrednost x y z
+besedilo: »$\overline{xy} = 10x + y$, $\overline{xyz} = 100x + 10y + z$; vsota dveh različnih dvomestnih števil je največ $99 + 98$.« -/
+theorem kripto_formula (x y z : ℕ) : st2 x y = 10 * x + y ∧ st3 x y z = 100 * x + 10 * y + z ∧
+    IsGreatest {s : ℕ | ∃ u v : ℕ, (10 ≤ u ∧ u ≤ 99) ∧ (10 ≤ v ∧ v ≤ 99) ∧ u ≠ v ∧ s = u + v} (99 + 98) := by
+  refine ⟨(mestna_vrednost x y z).1, (mestna_vrednost x y z).2, ⟨99, 98, by norm_num⟩, ?_⟩
+  rintro s ⟨u, v, h⟩; omega
 
-/-- Primer 3, korak 1: vsota različnih dvomestnih števil je največ 99 + 98 = 197, zato je D = 1.
+/-- Primer 3, korak 1: seštevanca LE in EL sta različna; vsota različnih dvomestnih števil je največ 99 + 98 = 197, zato je D = 1.
 trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#kripto-1
-besedilo: »Trimestna vsota se zato začne z $1$: $\mathrm{D} = 1$.« -/
+besedilo: »Ker je $\mathrm{L} \neq \mathrm{E}$, sta seštevanca različna. Vsota dveh različnih dvomestnih števil je največ $99 + 98 = 197$. Trimestna vsota se zato začne z $1$: $\mathrm{D} = 1$.« -/
 theorem kripto_1 : (∀ x y : ℕ, x ≤ 99 → y ≤ 99 → x ≠ y → x + y ≤ 99 + 98) ∧ 99 + 98 = 197 ∧
-    ∀ L E D, Kripto L E D → st2 L E + st2 E L ≤ 197 ∧ D = 1 := by
+    ∀ L E D, Kripto L E D → st2 L E ≠ st2 E L ∧ st2 L E + st2 E L ≤ 197 ∧ D = 1 := by
   refine ⟨by omega, rfl, fun L E D h => ?_⟩
   simp only [Kripto, st2_vrednost, st3_vrednost] at h ⊢; omega
 
@@ -363,7 +376,7 @@ trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#kripto
 besedilo: »Odgovor: $\mathrm{L} = 2$, $\mathrm{E} = 9$, $\mathrm{D} = 1$; račun je $29 + 92 = 121$.« -/
 theorem kripto (L E D : ℕ) : (Kripto L E D ↔ L = 2 ∧ E = 9 ∧ D = 1) ∧ 29 + 92 = 121 := by
   refine ⟨⟨fun h => ?_, ?_⟩, rfl⟩
-  · obtain rfl := (kripto_1.2.2 L E D h).2
+  · obtain rfl := (kripto_1.2.2 L E D h).2.2
     simp only [Kripto, st2_vrednost, st3_vrednost] at h; omega
   · rintro ⟨rfl, rfl, rfl⟩; exact kripto_resitev
 
@@ -565,8 +578,8 @@ theorem zaporedje_natancno (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a
     refine ⟨j + 1, by omega, ?_⟩
     rw [ha (j + 1) (by omega)]; push_cast; linarith
 
-example := (zaporedje_natancno (fun n => 12 + 3 * ((n : ℝ) - 1)) 3 (fun n _ => by push_cast; ring) (fun _ => 0) 3
-  (by norm_num) (fun _ _ => rfl)).1 10 (by norm_num)
+example := (zaporedje_natancno (fun n => 12 + 3 * ((n : ℝ) - 1)) 3 (fun n _ => by push_cast; ring)
+  (fun n => ((n % 3 : ℕ) : ℝ)) 3 (by norm_num) (fun n _ => by simp)).2.2 30 (by norm_num)
 
 /-! ## Preveri se -/
 

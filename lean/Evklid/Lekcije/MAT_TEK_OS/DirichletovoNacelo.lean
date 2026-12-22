@@ -434,7 +434,7 @@ theorem krtine (p : Fin 5 → ℝ × ℝ) (hp : ∀ i, 0 ≤ (p i).1 ∧ (p i).1
     have h2 : √2 < (1.415 : ℝ) := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
     rw [abs_lt]; constructor <;> linarith
 
-example := krtine (fun _ => (1, 1)) (by norm_num)
+example := krtine (![(0, 0), (2, 0), (0, 2), (2, 2), (1, 1)]) (by intro i; fin_cases i <;> norm_num)
 
 /-- Meseci rojstva: 13 sošolcev da par, 12 ne.
 trditev: MAT-TEK-OS/dirichletovo-nacelo#meseci
@@ -584,6 +584,8 @@ theorem kviz_trikotnik (p : Fin 5 → ℝ × ℝ)
   rcases le_total 0 v with hv | hv <;> rcases le_total 0 w with hw | hw <;>
     rcases le_total 0 (v + w) with hz | hz <;> nlinarith
 
-example := kviz_trikotnik (fun _ => (1, 0)) (by norm_num)
+example := kviz_trikotnik (![(0, 0), (2, 0), (1, √3), (1, 0), (1 / 2, √3 / 2)]) (by
+  have h : 0 < √3 := by positivity
+  intro i; fin_cases i <;> refine ⟨?_, ?_, ?_⟩ <;> norm_num <;> nlinarith)
 
 end Evklid.Lekcije.MAT_TEK_OS.DirichletovoNacelo

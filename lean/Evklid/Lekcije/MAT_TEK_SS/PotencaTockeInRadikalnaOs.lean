@@ -1,16 +1,14 @@
 /-
 vir: content/lessons/MAT-TEK-SS/potenca-tocke-in-radikalna-os.md
-sha256: a3bf77e6ff9f82398e2b7c9da315814c324e9d42e4bec74f24df7c53c8967382
+sha256: 196d5170cadf799f0f0fd9d79f764ff57df5c2128a6b07d7657e395eab177000
 Model: ravnina je ℂ (točka (x; y) je x + yi), razdalja je `dist`, krožnica je `Sphere ℂ` s središčem `s.center` in polmerom
 `s.radius`. Potenca točke je Mathlibova `s.power P` = OP² − r². Sekanta skozi P s presečiščema A in B: A, B ∈ s in
 P ∈ line[ℝ, A, B]; tangenta iz P z dotikališčem T: `s.IsTangentAt T line[ℝ, P, T]`. »P je zunaj« je r < OP, »v notranjosti«
 OP < r. »P zunaj daljice AB« je P ∉ segment ℝ A B. »A je bližje P« je PA ≤ PB. Točka A med P in B: `Sbtw ℝ P A B`.
 Enote (cm, m, km, €) so izpuščene, računa se s števili; pri obzorju so vse dolžine v metrih.
 Ni v Leanu: zgodba in risbe; simulacija; besedila nalog (podatki in vprašanja); analogija s sadjem in trgovinami; napačni
-korak 2 v kvizu in računa, ki sledita iz njega v besedilu vprašanja (dokazana sta v povratnih informacijah). Vrstica povzetka
-»Obrat: iz PA·PB = PC·PD sledi …« nima pogoja o legi točke P in brez njega ne velja (`obrat_brez_pogoja`); dokazan je
-obrat s pogojem iz razlage. Tudi obrat za tangento (PT² = PA·PB) v lekciji nima pogoja, da je P zunaj daljice AB; brez njega ne
-velja (`tangenta_protiprimer`), dokazan je s tem pogojem (`obrat_tangenta`).
+korak 2 v kvizu in računa, ki sledita iz njega v besedilu vprašanja (dokazana sta v povratnih informacijah). Da je pogoj o
+legi točke P pri obratih potreben, pokažeta `obrat_brez_pogoja` in `tangenta_protiprimer`.
 -/
 module
 
@@ -453,9 +451,25 @@ example := obrat 3 (-3) ⟨2.4, -1.8⟩ ⟨0.84, -2.88⟩ 5 k₀_premice.1 k₀_
     have := congrArg Complex.re h; norm_num at this; linarith⟩)
   (by rw [tabela_sredisce.2.2.2.2.2, tabela_posevna.2.2.2.2.2])
 
+/-- Povzetek obrata: premici AB in CD se sekata v P (različni premici), P je zunaj obeh daljic ali na obeh; iz PA·PB = PC·PD sledi, da
+so A, B, C, D na isti krožnici.
+trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#povzetek-obrat
+besedilo: »- Obrat: če se premici $AB$ in $CD$ sekata v $P$ (zunaj obeh daljic ali znotraj obeh), iz $PA \cdot PB = PC \cdot PD$ sledi, da $A$, $B$, $C$, $D$ ležijo na krožnici.« -/
+theorem povzetek_obrat (A B C D P : ℂ) (hAB : P ∈ line[ℝ, A, B]) (hCD : P ∈ line[ℝ, C, D]) (hn : ¬ Collinear ℝ {P, A, C})
+    (hl : (P ∉ segment ℝ A B ∧ P ∉ segment ℝ C D) ∨ (P ∈ segment ℝ A B ∧ P ∈ segment ℝ C D))
+    (h : dist P A * dist P B = dist P C * dist P D) : Cospherical ({A, B, C, D} : Set ℂ) := obrat A B C D P hAB hCD hn hl h
+
+example := povzetek_obrat 3 (-3) ⟨2.4, -1.8⟩ ⟨0.84, -2.88⟩ 5 k₀_premice.1 k₀_premice.2.1 k₀_vmes.2.2
+  (Or.inl ⟨by
+    rw [segment_eq_image']; rintro ⟨t, ⟨h0, h1⟩, h⟩
+    have := congrArg Complex.re h; norm_num at this; linarith, by
+    rw [segment_eq_image']; rintro ⟨t, ⟨h0, h1⟩, h⟩
+    have := congrArg Complex.re h; norm_num at this; linarith⟩)
+  (by rw [tabela_sredisce.2.2.2.2.2, tabela_posevna.2.2.2.2.2])
+
 /-- Obrat za tangento: A, B, T so na krožnici s, P na premici AB zunaj daljice AB in PT² = PA·PB; tedaj se s dotika premice PT v T.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#obrat-tangenta
-besedilo: »Podobno: če je $PT^2 = PA \cdot PB$, se krožnica skozi $A$, $B$ in $T$ dotika premice $PT$.« -/
+besedilo: »Podobno: če $P$ leži na premici $AB$ zunaj daljice $AB$ in je $PT^2 = PA \cdot PB$, se krožnica skozi $A$, $B$ in $T$ dotika premice $PT$.« -/
 theorem obrat_tangenta (s : Sphere ℂ) (A B T P : ℂ) (hA : A ∈ s) (hB : B ∈ s) (hT : T ∈ s) (hP : P ∈ line[ℝ, A, B])
     (hz : P ∉ segment ℝ A B) (h : dist P T ^ 2 = dist P A * dist P B) : s.IsTangentAt T line[ℝ, P, T] := by
   rw [Sphere.isTangentAt_iff_dist_sq_eq_power hT, h, Sphere.mul_dist_eq_abs_power hP hA hB]
@@ -716,19 +730,61 @@ theorem radikalno_sredisce (s₁ s₂ s₃ : Sphere ℂ) (hn : ¬ Collinear ℝ 
 
 example := radikalno_sredisce ⟨⟨0, 0⟩, 5⟩ ⟨⟨12, 0⟩, 1⟩ ⟨⟨2, 6⟩, 5⟩ (by rw [kolin_iff]; norm_num)
 
-/-- Povzetek: radikalno središče je eno samo; tangente iz njega na vse tri krožnice so enako dolge.
+/-- Iz točke P zunaj krožnice obstaja tangenta z dotikališčem T.
+pomozno -/
+theorem tangenta_obstaja (s : Sphere ℂ) (P : ℂ) (hr : 0 ≤ s.radius) (hz : s.radius < dist P s.center) :
+    ∃ T, s.IsTangentAt T line[ℝ, P, T] := by
+  have hd := kv P s.center
+  set x := P.re - s.center.re with hx
+  set y := P.im - s.center.im with hy
+  have h1 : s.radius ^ 2 < x ^ 2 + y ^ 2 := by rw [← hd]; exact pow_lt_pow_left₀ hz hr two_ne_zero
+  have hD : x ^ 2 + y ^ 2 ≠ 0 := by nlinarith [sq_nonneg s.radius]
+  have hq : √(x ^ 2 + y ^ 2 - s.radius ^ 2) ^ 2 = x ^ 2 + y ^ 2 - s.radius ^ 2 := Real.sq_sqrt (by linarith)
+  obtain ⟨k, hk⟩ : ∃ k, k * (x ^ 2 + y ^ 2) = s.radius ^ 2 := ⟨s.radius ^ 2 / (x ^ 2 + y ^ 2), div_mul_cancel₀ _ hD⟩
+  obtain ⟨m, hm⟩ : ∃ m, m * (x ^ 2 + y ^ 2) = s.radius * √(x ^ 2 + y ^ 2 - s.radius ^ 2) :=
+    ⟨s.radius * √(x ^ 2 + y ^ 2 - s.radius ^ 2) / (x ^ 2 + y ^ 2), div_mul_cancel₀ _ hD⟩
+  have hkm : (k ^ 2 + m ^ 2) * (x ^ 2 + y ^ 2) = s.radius ^ 2 := by
+    apply mul_right_cancel₀ hD
+    calc (k ^ 2 + m ^ 2) * (x ^ 2 + y ^ 2) * (x ^ 2 + y ^ 2)
+        = (k * (x ^ 2 + y ^ 2)) ^ 2 + (m * (x ^ 2 + y ^ 2)) ^ 2 := by ring
+      _ = _ := by rw [hk, hm, mul_pow, hq]; ring
+  have hT : (⟨s.center.re + (k * x - m * y), s.center.im + (k * y + m * x)⟩ : ℂ) ∈ s := by
+    refine mem_sphere.2 (razd hr ?_)
+    simp only [add_sub_cancel_left]
+    linear_combination hkm
+  refine ⟨_, (Sphere.isTangentAt_iff_dist_sq_eq_power hT).2 ?_⟩
+  rw [Sphere.power, hd, kv]
+  simp only
+  rw [show P.re - (s.center.re + (k * x - m * y)) = x - (k * x - m * y) by rw [hx]; ring,
+    show P.im - (s.center.im + (k * y + m * x)) = y - (k * y + m * x) by rw [hy]; ring]
+  linear_combination hkm - 2 * hk
+
+/-- Povzetek: radikalne osi treh krožnic (središča niso na isti premici) imajo natanko eno skupno točko Q; tangente iz nje na vse tri
+krožnice so enako dolge. Če Q leži zunaj ene krožnice, leži zunaj vseh treh in take tangente res obstajajo.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#tangente-iz-sredisca
-besedilo: »- Radikalne osi treh krožnic se sekajo v radikalnem središču; iz njega so tangente na vse tri enako dolge.« -/
+besedilo: »- Radikalne osi treh krožnic (središča niso na isti premici) se sekajo v radikalnem središču. Če leži zunaj krožnic, so iz njega tangente na vse tri enako dolge.« -/
 theorem tangente_iz_sredisca (s₁ s₂ s₃ : Sphere ℂ) (hn : ¬ Collinear ℝ {s₁.center, s₂.center, s₃.center}) :
     ∃! Q : ℂ, (s₁.power Q = s₂.power Q ∧ s₁.power Q = s₃.power Q ∧ s₂.power Q = s₃.power Q) ∧
-      ∀ T₁ T₂ T₃ : ℂ, s₁.IsTangentAt T₁ line[ℝ, Q, T₁] → s₂.IsTangentAt T₂ line[ℝ, Q, T₂] → s₃.IsTangentAt T₃ line[ℝ, Q, T₃] →
-        dist Q T₁ = dist Q T₂ ∧ dist Q T₂ = dist Q T₃ := by
+      (∀ T₁ T₂ T₃ : ℂ, s₁.IsTangentAt T₁ line[ℝ, Q, T₁] → s₂.IsTangentAt T₂ line[ℝ, Q, T₂] →
+        s₃.IsTangentAt T₃ line[ℝ, Q, T₃] → dist Q T₁ = dist Q T₂ ∧ dist Q T₂ = dist Q T₃) ∧
+      (0 ≤ s₁.radius → 0 ≤ s₂.radius → 0 ≤ s₃.radius → s₁.radius < dist Q s₁.center →
+        s₂.radius < dist Q s₂.center ∧ s₃.radius < dist Q s₃.center ∧
+        ∃ T₁ T₂ T₃ : ℂ, s₁.IsTangentAt T₁ line[ℝ, Q, T₁] ∧ s₂.IsTangentAt T₂ line[ℝ, Q, T₂] ∧
+          s₃.IsTangentAt T₃ line[ℝ, Q, T₃]) := by
   obtain ⟨Q, hQ, hu⟩ := (radikalno_sredisce s₁ s₂ s₃ hn).2
-  refine ⟨Q, ⟨hQ, fun T₁ T₂ T₃ h₁ h₂ h₃ => ?_⟩, fun R hR => hu R hR.1⟩
-  obtain ⟨e1, -, e2⟩ := hQ
-  rw [h₁.power_eq_dist_sq, h₂.power_eq_dist_sq] at e1
-  rw [h₂.power_eq_dist_sq, h₃.power_eq_dist_sq] at e2
-  exact ⟨(pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 e1, (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 e2⟩
+  refine ⟨Q, ⟨hQ, fun T₁ T₂ T₃ h₁ h₂ h₃ => ?_, fun r₁ r₂ r₃ hz => ?_⟩, fun R hR => hu R hR.1⟩
+  · obtain ⟨e1, -, e2⟩ := hQ
+    rw [h₁.power_eq_dist_sq, h₂.power_eq_dist_sq] at e1
+    rw [h₂.power_eq_dist_sq, h₃.power_eq_dist_sq] at e2
+    exact ⟨(pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 e1,
+      (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 e2⟩
+  · have h1 := (Sphere.power_pos_iff_radius_lt_dist_center r₁).2 hz
+    have h2 := (Sphere.power_pos_iff_radius_lt_dist_center r₂).1 (hQ.1 ▸ h1)
+    have h3 := (Sphere.power_pos_iff_radius_lt_dist_center r₃).1 (hQ.2.1 ▸ h1)
+    obtain ⟨T₁, t1⟩ := tangenta_obstaja s₁ Q r₁ hz
+    obtain ⟨T₂, t2⟩ := tangenta_obstaja s₂ Q r₂ h2
+    obtain ⟨T₃, t3⟩ := tangenta_obstaja s₃ Q r₃ h3
+    exact ⟨h2, h3, T₁, T₂, T₃, t1, t2, t3⟩
 
 example := tangente_iz_sredisca ⟨⟨0, 0⟩, 5⟩ ⟨⟨12, 0⟩, 1⟩ ⟨⟨2, 6⟩, 5⟩ (by rw [kolin_iff]; norm_num)
 

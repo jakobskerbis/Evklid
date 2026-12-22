@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/podobnost-menelaj-in-ceva.md
-sha256: b14eeec3ab21d7e2865c2d1d6a450e10675b617c4781ec535f0a56d566316fb7
+sha256: b2ead60a7974aa664d2266a0883a7d9e20655983857a18cb49a68353fc1bbf3f
 Model: ravnina je ℂ, razdalja je `dist`, trikotnik ABC pomeni ¬ Collinear ℝ {A, B, C}. D v notranjosti stranice BC je
 `Sbtw ℝ B D C`, D na nosilki BC je D ∈ line[ℝ, B, C], D na podaljšku je D ∉ segment ℝ B C. Premice AD, BE, CF so sočasne:
 `Socasne A B C D E F` (obstaja točka na vseh treh). `del B C d` je točka B + d(C − B). `S X Y Z` je ploščina trikotnika.
@@ -8,8 +8,7 @@ Merilo 1 : k je razteg z ↦ k·z (vsaka razdalja k-krat večja), ploščina pol
 so izpuščene, pri pretvorbah so faktorji zapisani (1 km = 100 000 cm). Dolžine v ulomkih niso predznačene, kot v lekciji.
 Ni v Leanu: zgodbe (izlet, koča, proga, obvoznica) kot besedilo in besedila nalog; risbe (dokazana so razmerja točk z risbe);
 simulacija; besedilo o menjalnicah in o iskanju ravnovesja s prstom (ravnovesje je dokazano kot težišče mas); navodila za
-izbiro izreka in trikotnika; vprašanja kviza. Pogosta napaka »en ulomek je obrnjen, zato
-zmnožek ni več 1« velja le, če obrnjeni ulomek ni 1 (E ni razpolovišče): natančen pogoj je v `obrnjen`, stavek zato ni citiran.
+izbiro izreka in trikotnika; vprašanja kviza.
 -/
 module
 
@@ -583,13 +582,16 @@ theorem presek_stranice (P Q X Y : ℂ) (h : P ≠ Q) (hY : Y ∉ line[ℝ, P, Q
     refine ⟨del X Y (x / (x - y)), (na_premici h).2 ?_, del_vmes hne ht.1 ht.2⟩
     rw [key]; field_simp; ring
 
-/-- Premisli 2: premica PQ, ki ne gre skozi oglišča A, B, C. Stran točke X določa predznak determinante dd (Q − P) (X − P);
+/-- Premisli 2: premica PQ, ki ne gre skozi oglišča A, B, C. Stran točke X določa predznak determinante dd (Q − P) (X − P):
+točke zunaj premice so v natanko dveh delih (negativna, pozitivna), vsako oglišče v enem od njiju;
 stranico seka v notranjosti natanko tedaj, ko sta krajišči na različnih straneh, zato seka natanko dve stranici ali nobene.
 trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#dve-ali-nobene
-besedilo: »Premica razdeli ravnino na dva dela. Stranico seka v notranjosti le, če sta njeni krajišči na različnih straneh. Tri oglišča se razdelijo $2 : 1$ ali $3 : 0$, zato premica seka v notranjosti dve stranici ali nobene.« -/
+besedilo: »Premica, ki ne gre skozi oglišče, razdeli ravnino na dva dela, oglišča pa ležijo na eni ali drugi strani. Stranico seka v notranjosti le, če sta njeni krajišči na različnih straneh. Tri oglišča se razdelijo $2 : 1$ ali $3 : 0$, zato premica seka v notranjosti dve stranici ali nobene.« -/
 theorem dve_ali_nobene (A B C P Q : ℂ) (h : P ≠ Q) (hA : A ∉ line[ℝ, P, Q]) (hB : B ∉ line[ℝ, P, Q]) (hC : C ∉ line[ℝ, P, Q]) :
     let seka := fun X Y : ℂ => ∃ Z ∈ line[ℝ, P, Q], Sbtw ℝ X Z Y
     let stran := fun X : ℂ => dd (Q - P) (X - P)
+    (∀ X, X ∉ line[ℝ, P, Q] ↔ stran X < 0 ∨ 0 < stran X) ∧
+    ((stran A < 0 ∨ 0 < stran A) ∧ (stran B < 0 ∨ 0 < stran B) ∧ (stran C < 0 ∨ 0 < stran C)) ∧
     ((seka A B ↔ stran A * stran B < 0) ∧ (seka B C ↔ stran B * stran C < 0) ∧ (seka C A ↔ stran C * stran A < 0)) ∧
     ((seka A B ∧ seka B C ∧ ¬ seka C A) ∨ (seka A B ∧ ¬ seka B C ∧ seka C A) ∨ (¬ seka A B ∧ seka B C ∧ seka C A) ∨
       (¬ seka A B ∧ ¬ seka B C ∧ ¬ seka C A)) := by
@@ -597,7 +599,10 @@ theorem dve_ali_nobene (A B C P Q : ℂ) (h : P ≠ Q) (hA : A ∉ line[ℝ, P, 
   have h1 : seka A B ↔ stran A * stran B < 0 := presek_stranice P Q A B h hB
   have h2 : seka B C ↔ stran B * stran C < 0 := presek_stranice P Q B C h hC
   have h3 : seka C A ↔ stran C * stran A < 0 := presek_stranice P Q C A h hA
-  refine ⟨⟨h1, h2, h3⟩, ?_⟩
+  have h4 : ∀ X, X ∉ line[ℝ, P, Q] ↔ stran X < 0 ∨ 0 < stran X := fun X => by
+    rw [na_premici h]; exact ne_iff_lt_or_gt
+  refine ⟨h4, ⟨(h4 A).1 hA, (h4 B).1 hB, (h4 C).1 hC⟩, ⟨h1, h2, h3⟩, ?_⟩
+  clear h4
   have a : stran A ≠ 0 := fun h0 => hA ((na_premici h).2 h0)
   have b : stran B ≠ 0 := fun h0 => hB ((na_premici h).2 h0)
   have c : stran C ≠ 0 := fun h0 => hC ((na_premici h).2 h0)
@@ -1333,7 +1338,7 @@ example := primer4_resitev _ _ _ _ _ _ tri_4.1 tri_4.2.2.2.2.1 tri_4.2.2.1 tri_4
 
 /-- Povzetek: Cevov izrek (D, E, F v notranjosti stranic).
 trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#povzetek-ceva
-besedilo: »- Cevov izrek: $AD$, $BE$, $CF$ so sočasne natanko tedaj, ko je $\frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = 1$.« -/
+besedilo: »- Cevov izrek: za $D$, $E$, $F$ v notranjosti stranic so $AD$, $BE$, $CF$ sočasne natanko tedaj, ko je $\frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = 1$.« -/
 theorem povzetek_ceva (A B C D E F : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hD : Sbtw ℝ B D C) (hE : Sbtw ℝ C E A)
     (hF : Sbtw ℝ A F B) :
     (∃ P : ℂ, P ∈ line[ℝ, A, D] ∧ P ∈ line[ℝ, B, E] ∧ P ∈ line[ℝ, C, F]) ↔
@@ -1443,6 +1448,29 @@ theorem obrnjen (x y z : ℝ) (hy : 0 < y) (h : x * y * z = 1) : x * y⁻¹ * z 
   · rintro rfl; norm_num
 
 example := obrnjen (3 / 2) (1 / 3) 2 (by norm_num) (by norm_num)
+
+/-- Pogosta napaka 1: če je BD/DC · CE/EA · AF/FB = 1 (Ceva ali Menelaj) in E ni oglišče, je zmnožek z obrnjenim srednjim ulomkom
+EA/CE enak 1 natanko tedaj, ko je CE = EA; sicer ni 1.
+trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#napaka-obrnjen
+besedilo: »Toda en ulomek je obrnjen, zato zmnožek v splošnem ni več $1$ (razen če je $CE = EA$).« -/
+theorem napaka_obrnjen (A B C D E F : ℂ) (hC : C ≠ E) (hA : E ≠ A)
+    (h : dist B D / dist D C * (dist C E / dist E A) * (dist A F / dist F B) = 1) :
+    dist B D / dist D C * (dist E A / dist C E) * (dist A F / dist F B) = 1 ↔ dist C E = dist E A := by
+  have h1 := dist_pos.2 hC
+  have h2 := dist_pos.2 hA
+  have := obrnjen _ _ _ (div_pos h1 h2) h
+  rwa [inv_div, div_eq_one_iff_eq h2.ne'] at this
+
+example := napaka_obrnjen 0 2 (2 * Complex.I) (1 + Complex.I) Complex.I 1
+  (by intro h; have := congrArg Complex.im h; norm_num at this) (by intro h; have := congrArg Complex.im h; norm_num at this)
+  (by
+    rw [show dist (2 : ℂ) (1 + Complex.I) = √2 by rw [Complex.dist_eq_re_im]; norm_num,
+      show dist (1 + Complex.I) (2 * Complex.I) = √2 by rw [Complex.dist_eq_re_im]; norm_num,
+      show dist (2 * Complex.I) Complex.I = 1 from razd (by norm_num) (by norm_num),
+      show dist Complex.I (0 : ℂ) = 1 from razd (by norm_num) (by norm_num),
+      show dist (0 : ℂ) 1 = 1 from razd (by norm_num) (by norm_num),
+      show dist (1 : ℂ) 2 = 1 from razd (by norm_num) (by norm_num)]
+    field_simp)
 
 /-- Kviz 2, napaka 4,29: CE = 3, EA = 1; obrnjen ulomek EA/CE = 1/3 da x = 6 in AF = 6/7 · 5 ≈ 4,29.
 trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#kviz-ca

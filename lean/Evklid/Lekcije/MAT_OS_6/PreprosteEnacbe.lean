@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/preproste-enacbe.md
-sha256: 39517e8ae5bb0107f3184fed80f99bee09337c4ff3b12803fdbc3c90a893c735
+sha256: a68c25a0b70e8fcd550d7a0c45fd3e78a1f05d18147fb784afe3cc4915d57348
 Model: neznanka je realno število (ℝ, zajema naravna in decimalna števila iz lekcije); »rešitev enačbe« je dokazana
 kot `↔`, torej cela množica rešitev. Enote (takti, skladbe, €) so izpuščene, računa se s števili.
 Ni v Leanu: opis enačbe, neznanke in znaka enakosti (definicije), risba tehtnice (dokazano je, da odvzem istega
@@ -239,7 +239,7 @@ theorem napaka_desna_stran (x : ℝ) : (17 + 5 : ℝ) ≠ 17 ∧ (12 + 5 : ℝ) 
 /-- Povzetek: x − a = b ↔ x = b + a in x : a = b ↔ x = b·a (a ≠ 0); za pozitivna a, b je b + a > b, za a > 1 in b > 0
 je b·a > b.
 trditev: MAT-OS-6/preproste-enacbe#povzetek-minus-deljeno
-besedilo: »Pri $x - a = b$ je $x = b + a$, pri $x : a = b$ je $x = b \cdot a$. Rešitev je tu večja od $b$ (pri deljenju, če je $a$ večji od $1$).« -/
+besedilo: »Pri $x - a = b$ je $x = b + a$, pri $x : a = b$ je $x = b \cdot a$. Pri pozitivnih številih je rešitev tu večja od $b$ (pri deljenju, če je $a$ večji od $1$).« -/
 theorem povzetek_minus_deljeno (x a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (x - a = b ↔ x = b + a) ∧ (x / a = b ↔ x = b * a) ∧ (x - a = b → b < x) ∧ (1 < a → x / a = b → b < x) := by
   refine ⟨sub_eq_iff_eq_add, div_eq_iff ha.ne', fun h => by linarith, fun h1 h => ?_⟩

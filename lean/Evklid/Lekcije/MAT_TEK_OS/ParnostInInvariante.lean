@@ -1,13 +1,12 @@
 /-
 vir: content/lessons/MAT-TEK-OS/parnost-in-invariante.md
-sha256: e4855c67d45c7cbbcfef8cc1b8d770bca6260136c823a6d68cfb7b009a83b431
+sha256: a945664aaa03ff6cd456c35ebb2077caf0be80de8af1aa51a5a5c557b900e430
 Model: postopek je relacija koraka, »dosegljivo« je `Relation.ReflTransGen` (poljubno mnogo korakov). Števila na tabli so
 multimnožica naravnih števil. Polje je par (vrstica, stolpec) od 0 naprej, barva je (vrstica + stolpec) mod 2,
 0 = temno (kot (0, 0) je temen). Domina je par sosednjih polj; pokritje množice polj B je končna množica paroma tujih
 domin z unijo B; pokritje s ploščicami 1 × 4 (`Pokrije4`) je enako, ploščica so štiri zaporedna polja v vrstici ali
 stolpcu. Kovanci so Fin 7 → Bool (true = grb navzgor).
 Ni v Leanu: zgodbe in risba šahovnice; simulacija »Barvanje šahovnice in domine«; navodila in recept za naloge;
-monovarianta (»postopek se nekoč ustavi« velja le za omejeno celoštevilsko količino, lekcija pogoja ne navede);
 vprašanja in ponujeni odgovori kviza; tabela simbolov.
 -/
 module
@@ -643,6 +642,37 @@ theorem stiri_barve : (∀ r s : ℕ, ∀ c : Fin 4, ∃! i : Fin 4, (r + (s + (
     rw [show ((tabla 10 10).filter fun p => (p.1 + p.2) % 4 = 1).card = 26 by decide +kernel] at h1
     omega
 
+/-- Monovarianta: če se celoštevilska količina pri vsakem koraku samo zmanjša in ni nikoli pod mejo m (oziroma se samo poveča in
+ni nikoli nad m), se postopek ustavi: neskončnega zaporedja korakov ni.
+trditev: MAT-TEK-OS/parnost-in-invariante#monovarianta
+besedilo: »količina, ki se pri vsakem koraku samo poveča (ali samo zmanjša). Če ima samo cele vrednosti in ne more čez neko mejo (npr. pada, a nikoli ni negativna), se postopek nekoč ustavi.« -/
+theorem monovarianta {S : Type} (korak : S → S → Prop) (I : S → ℤ) (m : ℤ)
+    (h : ((∀ s t, korak s t → I t < I s) ∧ ∀ s, m ≤ I s) ∨ ((∀ s t, korak s t → I s < I t) ∧ ∀ s, I s ≤ m)) :
+    ¬ ∃ w : ℕ → S, ∀ n, korak (w n) (w (n + 1)) := by
+  rintro ⟨w, hw⟩
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · have key : ∀ n : ℕ, I (w n) + n ≤ I (w 0) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih => have := h1 _ _ (hw n); push_cast; omega
+    have a := key (I (w 0) - m + 1).toNat
+    have b := h2 (w (I (w 0) - m + 1).toNat)
+    have c := h2 (w 0)
+    omega
+  · have key : ∀ n : ℕ, I (w 0) + n ≤ I (w n) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih => have := h1 _ _ (hw n); push_cast; omega
+    have a := key (m - I (w 0) + 1).toNat
+    have b := h2 (w (m - I (w 0) + 1).toNat)
+    have c := h2 (w 0)
+    omega
+
+example := monovarianta (fun a b : ℕ => b < a) (fun a => (a : ℤ)) 0
+  (Or.inl ⟨fun s t h => by exact_mod_cast h, fun s => by positivity⟩)
+
 /-! ## Preveri se -/
 
 /-- Kviz 1: invarianta ostane enaka; različni vrednosti pomenita nedosegljiv cilj.
@@ -673,21 +703,46 @@ besedilo: »Vsota je liha natanko takrat, ko ima liho število lihih sumandov. P
 theorem kviz_pet_lihih : (∀ l : List ℤ, Odd l.sum ↔ Odd (l.countP fun a => decide (Odd a))) ∧ Odd 5 :=
   ⟨fun l => (vsota_liha l).1, by decide⟩
 
-/-- Kviz 3: enako število temnih in belih polj ne zagotovi pokritja (polji (0, 0) in (0, 3)).
+/-- Temno kotno polje brez obeh sosed ne more biti pokrito.
+pomozno -/
+theorem osamljen_kot (B : Finset (ℕ × ℕ)) (h : (0, 0) ∈ B) (h1 : (0, 1) ∉ B) (h2 : (1, 0) ∉ B) :
+    ¬ ∃ D, Pokrije D B := by
+  rintro ⟨D, hs, _, rfl⟩
+  obtain ⟨d, hd, hd0⟩ := Finset.mem_biUnion.1 h
+  have ha : d.1 ∉ ({(0, 1), (1, 0)} : Finset (ℕ × ℕ)) := by
+    intro hc
+    have hm : d.1 ∈ D.biUnion fun d => ({d.1, d.2} : Finset (ℕ × ℕ)) := Finset.mem_biUnion.2 ⟨d, hd, by simp⟩
+    rcases Finset.mem_insert.1 hc with e | e
+    · exact h1 (e ▸ hm)
+    · exact h2 (Finset.mem_singleton.1 e ▸ hm)
+  have hb : d.2 ∉ ({(0, 1), (1, 0)} : Finset (ℕ × ℕ)) := by
+    intro hc
+    have hm : d.2 ∈ D.biUnion fun d => ({d.1, d.2} : Finset (ℕ × ℕ)) := Finset.mem_biUnion.2 ⟨d, hd, by simp⟩
+    rcases Finset.mem_insert.1 hc with e | e
+    · exact h1 (e ▸ hm)
+    · exact h2 (Finset.mem_singleton.1 e ▸ hm)
+  have hsd := hs d hd
+  obtain ⟨⟨a, b⟩, ⟨c, e⟩⟩ := d
+  simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, not_or, not_and, Sosed] at *
+  omega
+
+/-- Kviz 3: na tabli 8 × 9 lahko 10 polj izrežemo tako, da ostane 31 temnih in 31 belih polj, pokritja pa ni; kotno polje brez
+obeh sosed ne more biti pokrito pri nobeni množici polj. Enako na šahovnici 8 × 8 s štirimi izrezanimi polji (30 in 30).
 trditev: MAT-TEK-OS/parnost-in-invariante#kviz-le-pogoj
-besedilo: »Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš.« -/
-theorem kviz_le_pogoj : ∃ B : Finset (ℕ × ℕ), (temna B).card = (bela B).card ∧ ¬ ∃ D, Pokrije D B := by
-  refine ⟨{(0, 0), (0, 3)}, by decide, ?_⟩
-  rintro ⟨D, h1, _, h3⟩
-  have h0 : (0, 0) ∈ D.biUnion fun d => ({d.1, d.2} : Finset (ℕ × ℕ)) := by rw [h3]; decide
-  obtain ⟨d, hd, _⟩ := Finset.mem_biUnion.1 h0
-  have ha : d.1 ∈ ({(0, 0), (0, 3)} : Finset (ℕ × ℕ)) := by
-    rw [← h3]; exact Finset.mem_biUnion.2 ⟨d, hd, by simp⟩
-  have hb : d.2 ∈ ({(0, 0), (0, 3)} : Finset (ℕ × ℕ)) := by
-    rw [← h3]; exact Finset.mem_biUnion.2 ⟨d, hd, by simp⟩
-  have hs := h1 d hd
-  simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
-  rcases ha with ha | ha <;> rcases hb with hb | hb <;> rw [ha, hb] at hs <;> exact absurd hs (by decide)
+besedilo: »Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš, npr. če sta izrezani obe polji ob kotnem polju.« -/
+theorem kviz_le_pogoj :
+    (∃ B ⊆ tabla 8 9, (tabla 8 9 \ B).card = 10 ∧ (temna B).card = 31 ∧ (bela B).card = 31 ∧
+      ((0, 0) ∈ B ∧ (0, 1) ∉ B ∧ (1, 0) ∉ B) ∧ ¬ ∃ D, Pokrije D B) ∧
+    (∀ B : Finset (ℕ × ℕ), (0, 0) ∈ B ∧ (0, 1) ∉ B ∧ (1, 0) ∉ B → ¬ ∃ D, Pokrije D B) ∧
+    ∃ B ⊆ tabla 8 8, (tabla 8 8 \ B).card = 4 ∧ (temna B).card = 30 ∧ (bela B).card = 30 ∧ ¬ ∃ D, Pokrije D B := by
+  refine ⟨⟨tabla 8 9 \ {(0, 1), (1, 0), (7, 0), (7, 2), (7, 4), (7, 1), (7, 3), (7, 5), (7, 7), (6, 0)},
+    Finset.sdiff_subset, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
+    osamljen_kot _ (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩,
+    fun B h => osamljen_kot B h.1 h.2.1 h.2.2,
+    ⟨tabla 8 8 \ {(0, 1), (1, 0), (7, 7), (7, 5)}, Finset.sdiff_subset, by decide +kernel, by decide +kernel,
+    by decide +kernel, osamljen_kot _ (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩⟩
+
+example := kviz_le_pogoj.2.1 {(0, 0), (0, 3)} (by decide)
 
 /-- Kviz 4: skakač s temnega polja je po 7 potezah na belem.
 trditev: MAT-TEK-OS/parnost-in-invariante#kviz-skakac

@@ -1,8 +1,9 @@
 /-
 vir: content/lessons/MAT-TEK-SS/polinomi-in-vietove-formule.md
-sha256: 985823b43ba8681d7f9a3dd79682e189b429e4b36abebb24ef27b7e621b0abfc
+sha256: 699486bfc8c2f31547878935dbf4faf24a5923941154a5ca0406a6478125cd98
 Model: »x₁, x₂ sta ničli polinoma ax² + bx + c« je `nicli2 a b c x₁ x₂`: ax² + bx + c = a(x − x₁)(x − x₂) za vse x
-(ničli, šteti z večkratnostjo); enako `nicle3` za kubični polinom. Vietovi formuli za kvadratni polinom in simetrični
+(ničli, šteti z večkratnostjo); pri a ≠ 0 to pomeni natanko, da je {x₁, x₂} množica rešitev (`nicli2_iff_resitvi`).
+Enako `nicle3` za kubični polinom; tri različne ničle ga dajo (`nicle3_iz_resitev`). Vietovi formuli za kvadratni polinom in simetrični
 izrazi so dokazani v poljubnem polju F, formule za kubični polinom v ℂ (pomožni izrek v polju karakteristike 0);
 naloge, pri katerih ničel ne računamo, so nad ℂ. Splošne trditve o deljenju so za `Polynomial ℝ` (`%ₘ` je ostanek),
 osnovni izrek o simetričnih polinomih je za `MvPolynomial (Fin n) ℂ` (`IsSymmetric`, eₖ je `esymm`), Hornerjev
@@ -217,6 +218,19 @@ theorem cela_nicla_deli {p : ℤ[X]} {x₀ : ℤ} (h : p.eval x₀ = 0) :
   exact ⟨⟨-k, by rw [hk]; ring⟩, ⟨k, hk⟩⟩
 
 example := cela_nicla_deli (p := X - C 2) (x₀ := 2) (by simp)
+
+/-- Razlaga 2: cela ničla deli prosti člen; pri prostem členu ≠ 0 je kandidatov (deliteljev) končno mnogo, pri prostem členu 0 je 0 ničla in p = x · q.
+trditev: MAT-TEK-SS/polinomi-in-vietove-formule#kandidati
+besedilo: »Če ima polinom cele koeficiente in celo ničlo $x_0$, potem $x_0$ deli prosti člen. Če prosti člen ni $0$, je kandidatov zato le končno mnogo. (Če je $0$, je ena ničla $0$ in $x$ izpostaviš.)« -/
+theorem kandidati (p : ℤ[X]) : (∀ x₀ : ℤ, p.eval x₀ = 0 → x₀ ∣ p.coeff 0) ∧
+    (p.coeff 0 ≠ 0 → {x : ℤ | x ∣ p.coeff 0}.Finite) ∧
+    (p.coeff 0 = 0 → p.eval 0 = 0 ∧ ∃ q : ℤ[X], p = X * q) := by
+  refine ⟨fun _ h => cela_nicla h, fun hc => ?_, fun h => ⟨by rw [← coeff_zero_eq_eval_zero, h], X_dvd_iff.mpr h⟩⟩
+  refine (Set.finite_Icc (-|p.coeff 0|) |p.coeff 0|).subset fun x hx => ?_
+  exact abs_le.mp (Int.le_of_dvd (abs_pos.mpr hc) ((abs_dvd_abs x _).mpr hx))
+
+example := (kandidati (X - C 2)).2.1 (by simp)
+example := (kandidati (X ^ 2 - C 3 * X)).2.2 (by simp)
 
 /-! ## Razlaga 3: Vietove formule -/
 
@@ -595,7 +609,6 @@ theorem obstajajo_nicle (b c d : ℂ) : ∃ x₁ x₂ x₃, nicle3 1 b c d x₁ 
   linear_combination hr' + (x - r) / 4 * hs
 
 /-- Primer 4, korak 1: ničle x³ − 2x² − 3x + 1.
-izpolnljivo: ročno – tri ničle obstajajo v ℂ po izreku `obstajajo_nicle` (−2, −3, 1), eksplicitno niso cela števila.
 trditev: MAT-TEK-SS/polinomi-in-vietove-formule#primer4-vieta
 besedilo: »Vieta: $e_1 = 2$, $e_2 = -3$, $e_3 = -1$.« -/
 theorem primer4_vieta {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x₂ x₃) :
@@ -603,8 +616,9 @@ theorem primer4_vieta {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x₂
   obtain ⟨h1, h2, h3⟩ := vieta3 one_ne_zero h
   exact ⟨by rw [h1]; norm_num, by rw [h2]; norm_num, by rw [h3]; norm_num⟩
 
+example := primer4_vieta (obstajajo_nicle (-2) (-3) 1).choose_spec.choose_spec.choose_spec
+
 /-- Primer 4, korak 2.
-izpolnljivo: ročno – tri ničle obstajajo v ℂ po izreku `obstajajo_nicle` (−2, −3, 1).
 trditev: MAT-TEK-SS/polinomi-in-vietove-formule#primer4-kvadrati
 besedilo: »Vsota kvadratov: $2^2 - 2 \cdot (-3) = 10$.« -/
 theorem primer4_kvadrati {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x₂ x₃) :
@@ -612,8 +626,9 @@ theorem primer4_kvadrati {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x
   obtain ⟨h1, h2, -⟩ := primer4_vieta h
   exact ⟨by rw [vsota_kvadratov_treh, h1, h2], by norm_num⟩
 
+example := primer4_kvadrati (obstajajo_nicle (-2) (-3) 1).choose_spec.choose_spec.choose_spec
+
 /-- Primer 4, rešitev.
-izpolnljivo: ročno – tri ničle obstajajo v ℂ po izreku `obstajajo_nicle` (−2, −3, 1).
 trditev: MAT-TEK-SS/polinomi-in-vietove-formule#primer4-obratne
 besedilo: »Skupni imenovalec je $e_3$, števec je $x_2 x_3 + x_1 x_3 + x_1 x_2 = e_2$. Torej $\frac{e_2}{e_3} = \frac{-3}{-1} = 3$.« -/
 theorem primer4_obratne {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x₂ x₃) :
@@ -624,6 +639,27 @@ theorem primer4_obratne {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x�
   have h2' : x₂ * x₃ + x₁ * x₃ + x₁ * x₂ = -3 := by linear_combination h2
   have e := (primer4_formula rfl rfl rfl (by rw [h3]; norm_num : x₁ * x₂ * x₃ ≠ 0)).2
   exact ⟨by rw [e, h2, h2'], h2', h3, by rw [e, h2, h3], by norm_num⟩
+
+example := primer4_obratne (obstajajo_nicle (-2) (-3) 1).choose_spec.choose_spec.choose_spec
+
+/-- Primer 4: nobena od ničel polinoma x³ − 2x² − 3x + 1 ni celo število (cela ničla bi delila 1, ±1 pa nista ničli).
+trditev: MAT-TEK-SS/polinomi-in-vietove-formule#primer4-ni-celih
+besedilo: »Ničle niso cela števila« -/
+theorem primer4_ni_celih {x₁ x₂ x₃ : ℂ} (h : nicle3 1 (-2) (-3) 1 x₁ x₂ x₃) (k : ℤ) :
+    x₁ ≠ k ∧ x₂ ≠ k ∧ x₃ ≠ k := by
+  have hk : k ^ 3 - 2 * k ^ 2 - 3 * k + 1 ≠ 0 := by
+    intro h
+    have h1 : k ∣ 1 := ⟨-(k ^ 2 - 2 * k - 3), by linear_combination h⟩
+    rcases Int.isUnit_iff.mp (isUnit_of_dvd_one h1) with rfl | rfl <;> norm_num at h
+  have hk' : ((k : ℂ) - x₁) * (k - x₂) * (k - x₃) ≠ 0 := by
+    have e : ((k : ℂ) - x₁) * (k - x₂) * (k - x₃) = ((k ^ 3 - 2 * k ^ 2 - 3 * k + 1 : ℤ) : ℂ) := by
+      push_cast
+      linear_combination -(h k)
+    rw [e]
+    exact_mod_cast hk
+  refine ⟨?_, ?_, ?_⟩ <;> rintro rfl <;> simp at hk'
+
+example := primer4_ni_celih (obstajajo_nicle (-2) (-3) 1).choose_spec.choose_spec.choose_spec
 
 /-! ## Pogoste napake in povzetek -/
 
@@ -821,5 +857,39 @@ theorem kviz_ostanek : (X + C 1 : ℝ[X]) = X - C (-1) ∧ (X ^ 3 + C 2 * X - C 
   congr 1
   simp
   norm_num
+
+/-- Model: pri a ≠ 0 je `nicli2` natanko »množica rešitev enačbe je {x₁, x₂}« (dvojna ničla: x₁ = x₂), v poljubnem polju.
+pomozno -/
+theorem nicli2_iff_resitvi {a b c x₁ x₂ : F} (ha : a ≠ 0) :
+    nicli2 a b c x₁ x₂ ↔ ∀ x, a * x ^ 2 + b * x + c = 0 ↔ x = x₁ ∨ x = x₂ := by
+  refine ⟨nicli2_resitvi ha, fun h => ?_⟩
+  have e1 := (h x₁).mpr (Or.inl rfl)
+  have key : nicli2 a b c x₁ (-(b / a) - x₁) := fun x => by
+    have hb : a * (b / a) = b := by field_simp
+    linear_combination e1 + (x₁ - x) * hb
+  rcases (h _).mp ((nicli2_resitvi ha key _).mpr (Or.inr rfl)) with h2 | h2
+  · rw [h2] at key
+    have := (nicli2_resitvi ha key x₂).mp ((h x₂).mpr (Or.inr rfl))
+    rcases this with h3 | h3 <;> rw [h3] <;> exact key
+  · rwa [h2] at key
+
+example := (nicli2_iff_resitvi (F := ℝ) (a := 1) (b := -5) (c := 6) (x₁ := 2) (x₂ := 3) one_ne_zero).mp (fun x => by ring)
+
+/-- Model: tri različne ničle kubičnega polinoma dajo `nicle3`.
+pomozno -/
+theorem nicle3_iz_resitev {a b c d x₁ x₂ x₃ : F} (h12 : x₁ ≠ x₂) (h13 : x₁ ≠ x₃) (h23 : x₂ ≠ x₃)
+    (h1 : a * x₁ ^ 3 + b * x₁ ^ 2 + c * x₁ + d = 0) (h2 : a * x₂ ^ 3 + b * x₂ ^ 2 + c * x₂ + d = 0)
+    (h3 : a * x₃ ^ 3 + b * x₃ ^ 2 + c * x₃ + d = 0) : nicle3 a b c d x₁ x₂ x₃ := by
+  have e12 : a * (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2) + b * (x₁ + x₂) + c = 0 :=
+    mul_left_cancel₀ (sub_ne_zero.mpr h12) (by linear_combination h1 - h2)
+  have e13 : a * (x₁ ^ 2 + x₁ * x₃ + x₃ ^ 2) + b * (x₁ + x₃) + c = 0 :=
+    mul_left_cancel₀ (sub_ne_zero.mpr h13) (by linear_combination h1 - h3)
+  have hb : a * (x₁ + x₂ + x₃) + b = 0 :=
+    mul_left_cancel₀ (sub_ne_zero.mpr h23) (by linear_combination e12 - e13)
+  intro x
+  linear_combination h1 + (x - x₁) * e12 + (x - x₁) * (x - x₂) * hb
+
+example := nicle3_iz_resitev (F := ℝ) (a := 1) (b := -6) (c := 11) (d := -6) (x₁ := 1) (x₂ := 2) (x₃ := 3)
+  (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end Evklid.Lekcije.MAT_TEK_SS.PolinomiInVietoveFormule

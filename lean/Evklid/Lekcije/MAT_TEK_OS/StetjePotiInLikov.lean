@@ -1,7 +1,8 @@
 /-
 vir: content/lessons/MAT-TEK-OS/stetje-poti-in-likov.md
 sha256: 125ac1c6973cb2546b7b0aba8a6e1e1a1d9ec1cce101c4ebf4663ee8a9761739
-Model: najkrajša pot z m koraki desno in n koraki gor je beseda (seznam) iz črk D in G z m črkami D in n črkami G; pot gre
+Model: najkrajša pot z m koraki desno in n koraki gor je beseda (seznam) iz črk D in G z m črkami D in n črkami G (med
+vsemi sprehodi po mreži v štirih smereh so to natanko najkrajši, `najkrajsa_pot`); pot gre
 skozi točko (a, b), če ima kakšen začetek poti a črk D in b črk G. `mimo Z m n` so poti do vozlišča (m, n), ki se izognejo
 zaprtim vozliščem iz Z. Pravokotnik v mreži a × b je izbira dveh navpičnih črt l < r izmed 0, …, a in dveh vodoravnih s < t
 izmed 0, …, b. Pahljača: p različnih premic x = kᵢ·y skozi vrh (0, 0) in q različnih vzporednic y = cⱼ (cⱼ ≠ 0); trikotnik
@@ -66,6 +67,56 @@ theorem mem_poti (m n : ℕ) (w : List Bool) : w ∈ poti m n ↔ w.count D = m 
   constructor
   · exact fun h => h.2
   · intro h; exact ⟨by rw [← this, h.1, h.2], h⟩
+
+/-- Korak kot premik po mreži: D = (1, 0), G = (0, 1).
+pomozno -/
+def premik (b : Bool) : ℤ × ℤ := if b then (0, 1) else (1, 0)
+
+/-- Sprehod po mreži je zaporedje korakov v katero koli od štirih smeri. Od (0, 0) do (m, n) ima vsaj m + n korakov; ima jih
+natanko m + n (je najkrajši) natanko tedaj, ko ga opiše beseda iz m črk D in n črk G, in ta beseda je ena sama.
+pomozno -/
+theorem najkrajsa_pot (m n : ℕ) (w : List (ℤ × ℤ)) (hw : ∀ s ∈ w, s = (1, 0) ∨ s = (-1, 0) ∨ s = (0, 1) ∨ s = (0, -1))
+    (hs : w.sum = ((m : ℤ), (n : ℤ))) :
+    m + n ≤ w.length ∧ (w.length = m + n ↔ ∃! u, u ∈ poti m n ∧ u.map premik = w) := by
+  have key : ∀ w : List (ℤ × ℤ), (∀ s ∈ w, s = (1, 0) ∨ s = (-1, 0) ∨ s = (0, 1) ∨ s = (0, -1)) →
+      w.sum.1 + w.sum.2 ≤ w.length ∧ (w.sum.1 + w.sum.2 = w.length → ∃ u : List Bool, u.map premik = w) := by
+    intro w
+    induction w with
+    | nil => intro _; exact ⟨by simp, fun _ => ⟨[], rfl⟩⟩
+    | cons s w ih =>
+      intro h
+      obtain ⟨i1, i2⟩ := ih fun x hx => h x (List.mem_cons_of_mem _ hx)
+      simp only [List.sum_cons, Prod.fst_add, Prod.snd_add, List.length_cons]
+      push_cast
+      rcases h s List.mem_cons_self with rfl | rfl | rfl | rfl
+      · refine ⟨by dsimp only; omega, fun e => ?_⟩
+        obtain ⟨u, rfl⟩ := i2 (by dsimp only at e; omega)
+        exact ⟨D :: u, by simp [premik]⟩
+      · exact ⟨by dsimp only; omega, fun e => by dsimp only at e; omega⟩
+      · refine ⟨by dsimp only; omega, fun e => ?_⟩
+        obtain ⟨u, rfl⟩ := i2 (by dsimp only at e; omega)
+        exact ⟨G :: u, by simp [premik]⟩
+      · exact ⟨by dsimp only; omega, fun e => by dsimp only at e; omega⟩
+  have vs : ∀ u : List Bool, (u.map premik).sum = ((u.count D : ℤ), (u.count G : ℤ)) := by
+    intro u
+    induction u with
+    | nil => simp; rfl
+    | cons b u ih => cases b <;> simp [ih, premik, add_comm]
+  have inj : Function.Injective premik := by intro a b; cases a <;> cases b <;> simp [premik]
+  obtain ⟨k1, k2⟩ := key w hw
+  rw [hs] at k1 k2
+  dsimp only at k1 k2
+  refine ⟨by omega, fun h => ?_, ?_⟩
+  · obtain ⟨u, hu⟩ := k2 (by omega)
+    have e := vs u
+    rw [hu, hs, Prod.mk.injEq] at e
+    exact ⟨u, ⟨(mem_poti m n u).2 ⟨by omega, by omega⟩, hu⟩, fun v hv => List.map_injective_iff.2 inj (hv.2.trans hu.symm)⟩
+  · rintro ⟨u, ⟨hu, rfl⟩, _⟩
+    have := dolzina_besede u
+    rw [mem_poti] at hu
+    rw [List.length_map]; omega
+
+example := najkrajsa_pot 2 1 [(1, 0), (0, 1), (1, 0)] (by simp) (by simp)
 
 /-- Poti do (m, n), ki ne gredo skozi nobeno vozlišče iz Z. -/
 def mimo (Z : Finset (ℕ × ℕ)) (m n : ℕ) : Finset (List Bool) :=
@@ -248,6 +299,57 @@ theorem vsota_v_vozliscu (m n : ℕ) : #(poti (m + 1) (n + 1)) = #(poti m (n + 1
 trditev: MAT-TEK-OS/stetje-poti-in-likov#rob
 besedilo: »Na spodnjem in levem robu je povsod $1$, saj tja vodi ena sama ravna pot.« -/
 theorem rob (k : ℕ) : #(poti k 0) = 1 ∧ #(poti 0 k) = 1 := by simp [st_poti]
+
+/-- Rob z zaprtimi vozlišči: 1, dokler ne pridemo do zaprtega, od tam naprej 0.
+pomozno -/
+theorem rob_zaprto (Z : Finset (ℕ × ℕ)) (k : ℕ) :
+    #(mimo Z k 0) = (if ∀ i ≤ k, (i, 0) ∉ Z then 1 else 0) ∧
+    #(mimo Z 0 k) = (if ∀ i ≤ k, (0, i) ∉ Z then 1 else 0) := by
+  have h1 : poti k 0 = {List.replicate k D} := by
+    ext w; rw [mem_poti, mem_singleton, List.eq_replicate_iff]
+    have := dolzina_besede w
+    constructor
+    · rintro ⟨a, b⟩
+      exact ⟨by omega, fun x hx => by cases x <;> simp_all [List.count_eq_zero]⟩
+    · rintro ⟨a, b⟩
+      have : w = List.replicate k D := List.eq_replicate_iff.2 ⟨a, b⟩
+      subst this; simp [List.count_replicate]
+  have h2 : poti 0 k = {List.replicate k G} := by
+    ext w; rw [mem_poti, mem_singleton, List.eq_replicate_iff]
+    have := dolzina_besede w
+    constructor
+    · rintro ⟨a, b⟩
+      exact ⟨by omega, fun x hx => by cases x <;> simp_all [List.count_eq_zero]⟩
+    · rintro ⟨a, b⟩
+      have : w = List.replicate k G := List.eq_replicate_iff.2 ⟨a, b⟩
+      subst this; simp [List.count_replicate]
+  have pre : ∀ (x : Bool) (P : List Bool → Prop), (∀ u ∈ (List.replicate k x).inits, P u) ↔ ∀ i ≤ k, P (List.replicate i x) := by
+    intro x P
+    simp only [List.mem_inits]
+    constructor
+    · intro h i hi
+      exact h _ ⟨List.replicate (k - i) x, by rw [List.replicate_append_replicate]; congr 1; omega⟩
+    · rintro h u ⟨t, ht⟩
+      have hl := congrArg List.length ht
+      simp only [List.length_append, List.length_replicate] at hl
+      have : u = List.replicate u.length x := List.eq_replicate_iff.2 ⟨rfl, fun b hb =>
+        List.eq_of_mem_replicate (ht ▸ List.mem_append_left t hb)⟩
+      rw [this]; exact h _ (by omega)
+  constructor
+  · have e := pre D fun u => (u.count D, u.count G) ∉ Z
+    simp only [List.count_replicate] at e
+    rw [mimo, h1, filter_singleton]
+    by_cases c : ∀ i ≤ k, (i, 0) ∉ Z
+    · rw [ite_eq_left (e.2 (by simpa using c)), ite_eq_left c, card_singleton]
+    · rw [ite_eq_right (fun hc => c (by simpa using e.1 hc)), ite_eq_right c, card_empty]
+  · have e := pre G fun u => (u.count D, u.count G) ∉ Z
+    simp only [List.count_replicate] at e
+    rw [mimo, h2, filter_singleton]
+    by_cases c : ∀ i ≤ k, (0, i) ∉ Z
+    · rw [ite_eq_left (e.2 (by simpa using c)), ite_eq_left c, card_singleton]
+    · rw [ite_eq_right (fun hc => c (by simpa using e.1 hc)), ite_eq_right c, card_empty]
+
+example := (rob_zaprto {(2, 0)} 3).1
 
 /-- Razlaga 3: zaprto vozlišče dobi 0, v odprtih seštevamo naprej.
 trditev: MAT-TEK-OS/stetje-poti-in-likov#zaprto-vozlisce
@@ -446,7 +548,8 @@ theorem kdaj_trikotnik {p q : ℕ} (k : Fin p → ℝ) (c : Fin q → ℝ) (hk :
     · simp [NaCrti]
 
 example := (kdaj_trikotnik (p := 2) (q := 2) (fun i => (i : ℝ)) (fun j => (j : ℝ) + 1)
-  (fun i j h => Fin.ext (by simpa using h)) (fun i j h => Fin.ext (by simpa using h)) (fun j => by positivity) ∅)
+  (fun i j h => Fin.ext (by simpa using h)) (fun i j h => Fin.ext (by simpa using h)) (fun j => by positivity)
+  {.inl 0, .inl 1, .inr 0}).2 ⟨0, 1, 0, by decide, rfl⟩
 
 /-- Pomožno: množic {dve črti skozi vrh, ena vzporednica} je (p nad 2) · q.
 pomozno -/

@@ -1,12 +1,13 @@
 /-
 vir: content/lessons/MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje.md
-sha256: 8e633e9611c4d9d5e1156db486a4506c1cdb22e55b0a52ec260eee7a7e459201
+sha256: 0461f1c0c16aa259675f35bad5746468f059359a0bafbdf6280d1b9f371bf924
 Model: zaporedje a₁, …, aₙ je `a : Fin n → ℝ`, urejeno zaporedje je `Monotone a`, razporeditev istih števil je
 `b ∘ σ` s permutacijo σ; »enako urejeni« je `Monovary a b`, »nasprotno urejeni« `Antivary a b`. Obrnjeni vrstni red
 bₙ, …, b₁ je `b (Fin.rev i)`. Dolžina puščice je norma v `EuclideanSpace ℝ (Fin 2)`, dolžina sence je
-|a·b|/|b|, predznačena dolžina (a·b)/|b|, |b| ≠ 0. Pri »b_i = t·a_i, enakost x = y le pri enakih a_i« je t ≠ 0. Enote
+|a·b|/|b|, predznačena dolžina (a·b)/|b|, |b| ≠ 0. »Povprečje« n števil je vsota, deljena z n, n ≠ 0. Enote
 (ure, evri, točke) so izpuščene; popusti so v odstotkih, prihranek v stotinah evra pri vseh razporeditvah kuponov.
-Ni v Leanu: risbe pravokotnikov in puščic, simulacija, zgodbe (žetoni, triatlonka, trgovina) kot besedilo,
+Ni v Leanu: risbe pravokotnikov in puščic, potek simulacije (dokazane so njene vrednosti 70, 42, 5180),
+zgodbe (žetoni, triatlonka, trgovina) kot besedilo,
 navodila za reševanje (»preveri predznake«, »dokončaj sam«), vprašanja in ponujeni odgovori kvizov.
 -/
 module
@@ -236,22 +237,25 @@ theorem cs_enakost {n : ℕ} (a b : Fin n → ℝ) :
     have h3 := pow_eq_zero_iff (two_ne_zero) |>.mp this
     linarith
 
-/-- Razlaga 5, dokaz: f ≥ 0, razpis v Ax² + Bx + C, pri a ≠ 0 f nima dveh različnih ničel, zato je B² − 4AC ≤ 0; pri a = 0 je neenakost 0 ≤ 0. Enakost pri sorazmernih zaporedjih.
+/-- Razlaga 5, dokaz: pri a = 0 sta obe strani 0; pri a ≠ 0 je A > 0, f ≥ 0 z razpisom Ax² + Bx + C nima dveh različnih ničel in B² − 4AC ≤ 0. Enakost velja pri sorazmernih zaporedjih, pri a ≠ 0 samo tedaj.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#cs-dokaz
-besedilo: »funkcija $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$ ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.« -/
+besedilo: »če so vsi $a_i$ enaki $0$, sta obe strani enaki $0$. Sicer pa funkcija $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$ ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2 > 0$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.« -/
 theorem cs_dokaz {n : ℕ} (a b : Fin n → ℝ) {A B C : ℝ} (hA : A = ∑ i, a i ^ 2)
     (hB : B = -2 * ∑ i, a i * b i) (hC : C = ∑ i, b i ^ 2) :
     (∀ x : ℝ, 0 ≤ ∑ i, (a i * x - b i) ^ 2) ∧
       (∀ x : ℝ, ∑ i, (a i * x - b i) ^ 2 = A * x ^ 2 + B * x + C) ∧
-      (a ≠ 0 → ∀ x y : ℝ, ∑ i, (a i * x - b i) ^ 2 = 0 → ∑ i, (a i * y - b i) ^ 2 = 0 → x = y) ∧
+      (a ≠ 0 → 0 < A ∧ ∀ x y : ℝ, ∑ i, (a i * x - b i) ^ 2 = 0 → ∑ i, (a i * y - b i) ^ 2 = 0 → x = y) ∧
       (a = 0 → (∑ i, a i * b i) ^ 2 = 0 ∧ (∑ i, a i ^ 2) * ∑ i, b i ^ 2 = 0) ∧ B ^ 2 - 4 * A * C ≤ 0 ∧
       (B ^ 2 - 4 * A * C ≤ 0 ↔ (∑ i, a i * b i) ^ 2 ≤ (∑ i, a i ^ 2) * ∑ i, b i ^ 2) ∧
-      ((∃ t : ℝ, ∀ i, b i = t * a i) → (∑ i, a i * b i) ^ 2 = (∑ i, a i ^ 2) * ∑ i, b i ^ 2) := by
+      ((∃ t : ℝ, ∀ i, b i = t * a i) → (∑ i, a i * b i) ^ 2 = (∑ i, a i ^ 2) * ∑ i, b i ^ 2) ∧
+      (a ≠ 0 → (∑ i, a i * b i) ^ 2 = (∑ i, a i ^ 2) * ∑ i, b i ^ 2 → ∃ t : ℝ, ∀ i, b i = t * a i) := by
   have h1 : ∀ x : ℝ, 0 ≤ ∑ i, (a i * x - b i) ^ 2 := fun x => sum_nonneg fun i _ => sq_nonneg _
   have h2 : ∀ x : ℝ, ∑ i, (a i * x - b i) ^ 2 = A * x ^ 2 + B * x + C := fun x => by
     rw [hA, hB, hC]; exact razpis_f a b x
-  refine ⟨h1, h2, fun ha x y hx hy => ?_, fun ha => by simp [ha], ?_, ?_, (cs_enakost a b).1⟩
+  refine ⟨h1, h2, fun ha => ?_, fun ha => by simp [ha], ?_, ?_, cs_enakost a b⟩
   · obtain ⟨j, hj⟩ := Function.ne_iff.mp ha
+    refine ⟨hA ▸ sum_pos' (fun i _ => sq_nonneg _)
+      ⟨j, Finset.mem_univ j, by have : a j ≠ 0 := hj; positivity⟩, fun x y hx hy => ?_⟩
     have e1 := pow_eq_zero_iff two_ne_zero |>.mp
       ((sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg _)).mp hx j (Finset.mem_univ j))
     have e2 := pow_eq_zero_iff two_ne_zero |>.mp
@@ -266,7 +270,7 @@ theorem cs_dokaz {n : ℕ} (a b : Fin n → ℝ) {A B C : ℝ} (hA : A = ∑ i, 
     constructor <;> intro h <;> linarith
 
 example := cs_dokaz (![1, 2]) (![3, 4]) rfl rfl rfl
-example := (cs_dokaz (![1, 2]) (![2, 4]) rfl rfl rfl).2.2.1 (fun h => by simpa using congrFun h 0) 2 2
+example := ((cs_dokaz (![1, 2]) (![2, 4]) rfl rfl rfl).2.2.1 (fun h => by simpa using congrFun h 0)).2 2 2
   (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
 
 /-- Razlaga 6: izbira aᵢ = xᵢ/√yᵢ, bᵢ = √yᵢ pri yᵢ > 0.
@@ -503,7 +507,7 @@ theorem kubi_enako_urejeni {u : Fin 3 → ℝ} (hu : ∀ i, 0 < u i) :
   · exact pow_lt_pow_left₀ hst (le_of_lt hs) two_ne_zero
   · exact (lt_of_pow_lt_pow_left₀ 2 (hu j).le h).le
 
-example := kubi_enako_urejeni (u := fun _ => 1) (fun _ => one_pos)
+example := kubi_enako_urejeni (u := ![1, 2, 3]) (by intro i; fin_cases i <;> norm_num)
 
 /-- Identiteta za korak s Čebiševim: 3Σa³ − (Σa)(Σa²) = Σ(a − b)²(a + b).
 pomozno -/
@@ -559,7 +563,7 @@ theorem kubi_konec {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h : a +
     refine ⟨?_, ?_, ?_⟩ <;> linarith
   · rintro ⟨rfl, rfl, rfl⟩; norm_num
 
-example := kubi_konec (a := 1) (b := 1) (c := 1) one_pos one_pos one_pos (by norm_num)
+example := kubi_konec (a := 1 / 2) (b := 1) (c := 3 / 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-! ## Tipične napake in povzetek -/
 
@@ -570,15 +574,15 @@ theorem napaka_urejenost :
     ¬ ((-1 : ℝ) ^ 3 + 0 ^ 3 ≥ (-1) ^ 2 * 0 + (-1) * 0 ^ 2) ∧ (-1 : ℝ) < 0 ∧ (0 : ℝ) ^ 2 < (-1) ^ 2 := by
   norm_num
 
-/-- Tipična napaka: pri bᵢ = t·aᵢ velja enakost; dva člena b sta enaka natanko, ko sta enaka pripadajoča a (t ≠ 0).
+/-- Tipična napaka: pri bᵢ = t·aᵢ velja enakost (za vsak t); pri t ≠ 0 sta dva člena b enaka natanko, ko sta enaka pripadajoča a.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#napaka-enakost
-besedilo: »Enakost velja pri sorazmernih zaporedjih, $b_i = t a_i$; ena sama enakost $x = y$ je pravilna le, če so enaki tudi pripadajoči $a_i$« -/
-theorem napaka_enakost {n : ℕ} (a : Fin n → ℝ) {t : ℝ} (ht : t ≠ 0) :
+besedilo: »Enakost velja pri sorazmernih zaporedjih, $b_i = t a_i$; pri $t \ne 0$ je enakost $x = y$ pravilna le, če so enaki tudi pripadajoči $a_i$.« -/
+theorem napaka_enakost {n : ℕ} (a : Fin n → ℝ) (t : ℝ) :
     (∑ i, a i * (t * a i)) ^ 2 = (∑ i, a i ^ 2) * ∑ i, (t * a i) ^ 2 ∧
-      ∀ i j, t * a i = t * a j ↔ a i = a j :=
-  ⟨(cs_enakost a (fun i => t * a i)).1 ⟨t, fun _ => rfl⟩, fun _ _ => mul_right_inj' ht⟩
+      (t ≠ 0 → ∀ i j, t * a i = t * a j ↔ a i = a j) :=
+  ⟨(cs_enakost a (fun i => t * a i)).1 ⟨t, fun _ => rfl⟩, fun ht _ _ => mul_right_inj' ht⟩
 
-example := napaka_enakost (![1, 2, 2]) (t := 1) one_ne_zero
+example := (napaka_enakost (![1, 2, 2]) 3).2 (by norm_num) 1 2
 
 /-- Tipična napaka: brez kvadrata na levi neenakost odpove pri vsakem a₁ = b₁ = t z 0 < t < 1.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#napaka-brez-kvadrata
@@ -768,5 +772,43 @@ theorem kviz_enakost {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (h : x + y = 1) :
     rw [he, this]; norm_num
 
 example := kviz_enakost (x := 1 / 3) (y := 2 / 3) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Simulacija: širine 1, 2, 4, 7 in višine 2, 3, 5, 6; med vsemi razporeditvami je največja vsota 70, najmanjša 42, kvadrat vsote pa nikoli večji od 70 · 74 = 5180.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#simulacija
+besedilo: »Opazi: največja vsota je $70$, najmanjša $42$, kvadrat vsote produktov pa nikoli ne preseže $5180$.« -/
+theorem simulacija : ((∃ σ : Equiv.Perm (Fin 4), ∑ i, (![1, 2, 4, 7] i : ℕ) * ![2, 3, 5, 6] (σ i) = 70) ∧
+      ∀ σ : Equiv.Perm (Fin 4), ∑ i, (![1, 2, 4, 7] i : ℕ) * ![2, 3, 5, 6] (σ i) ≤ 70) ∧
+    ((∃ σ : Equiv.Perm (Fin 4), ∑ i, (![1, 2, 4, 7] i : ℕ) * ![2, 3, 5, 6] (σ i) = 42) ∧
+      ∀ σ : Equiv.Perm (Fin 4), 42 ≤ ∑ i, (![1, 2, 4, 7] i : ℕ) * ![2, 3, 5, 6] (σ i)) ∧
+    (∀ σ : Equiv.Perm (Fin 4), (∑ i, (![1, 2, 4, 7] i : ℕ) * ![2, 3, 5, 6] (σ i)) ^ 2 ≤ 5180) ∧
+      (1 ^ 2 + 2 ^ 2 + 4 ^ 2 + 7 ^ 2) * (2 ^ 2 + 3 ^ 2 + 5 ^ 2 + 6 ^ 2) = 5180 :=
+  ⟨⟨⟨1, by decide⟩, by decide⟩, ⟨⟨Fin.revPerm, by decide⟩, by decide⟩, by decide, by norm_num⟩
+
+/-- Zakaj deluje: senca |a·b|/|b| je enako dolga kot palica |a| natanko tedaj, ko je a = t·b (pri b ≠ 0).
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#senca-enakost
+besedilo: »Senca je enako dolga kot palica le, ko palica leži v smeri $b$; to je pogoj sorazmernosti.« -/
+theorem senca_enakost {n : ℕ} (a b : Fin n → ℝ) (hb : b ≠ 0) :
+    |∑ i, a i * b i| / √(∑ i, b i ^ 2) = √(∑ i, a i ^ 2) ↔ ∃ t : ℝ, ∀ i, a i = t * b i := by
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hb
+  have hB : 0 < ∑ i, b i ^ 2 :=
+    sum_pos' (fun i _ => sq_nonneg _) ⟨j, Finset.mem_univ j, by have : b j ≠ 0 := hj; positivity⟩
+  have hA : 0 ≤ ∑ i, a i ^ 2 := sum_nonneg fun i _ => sq_nonneg _
+  have hs : ∑ i, a i * b i = ∑ i, b i * a i := sum_congr rfl fun i _ => mul_comm _ _
+  rw [div_eq_iff (Real.sqrt_pos.mpr hB).ne', ← Real.sqrt_mul hA, eq_comm,
+    Real.sqrt_eq_iff_mul_self_eq (mul_nonneg hA hB.le) (abs_nonneg _), abs_mul_abs_self, ← sq, hs, mul_comm (∑ i, a i ^ 2)]
+  exact ⟨fun h => (cs_enakost b a).2 hb h.symm, fun h => ((cs_enakost b a).1 h).symm⟩
+
+example := senca_enakost (![2, 4]) (![1, 2]) (fun h => by simpa using congrFun h 0)
+
+/-- Razlaga 4, Čebišev s povprečji.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#cebisev-povprecji
+besedilo: »Z besedami: povprečje produktov je vsaj produkt povprečij.« -/
+theorem cebisev_povprecji {n : ℕ} (hn : n ≠ 0) {a b : Fin n → ℝ} (h : Monovary a b) :
+    (∑ i, a i) / n * ((∑ i, b i) / n) ≤ (∑ i, a i * b i) / n := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
+  rw [div_mul_div_comm, div_le_div_iff₀ (by positivity) hn']
+  nlinarith [mul_le_mul_of_nonneg_right (cebisev h) hn'.le]
+
+example := cebisev_povprecji (n := 3) (by norm_num) (a := fun i => (i : ℝ)) (b := fun i => (i : ℝ)) (fun _ _ h => h.le)
 
 end Evklid.Lekcije.MAT_TEK_SS.CauchySchwarzevaNeenakostInUrejanje

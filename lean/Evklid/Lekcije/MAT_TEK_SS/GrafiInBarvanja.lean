@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/grafi-in-barvanja.md
-sha256: 809626ff0823bede17377ef16f12a3005cacc8f40ada5017d891616ed38fbd87
+sha256: 82d613a0802d3e9bc407890c9663e4806e881b00560d6d2b38531772ccae2b43
 Model: graf je `SimpleGraph` (brez zank in dvojnih povezav), d(v) je `G.degree v`, m je `#G.edgeFinset`, K_n je `⊤` na Fin n.
 Barvanje povezav K_n z dvema barvama je graf G na Fin n: povezave G so polne, povezave komplementa Gᶜ črtkane. `Ram n s t` pomeni,
 da vsako tako barvanje K_n vsebuje poln K_s ali črtkan K_t; Ramseyjevo število je `R s t` = najmanjši tak n. Barvanje s tremi
@@ -664,13 +664,20 @@ theorem r_rekurzija {s t : ℕ} (hs : 2 ≤ s) (ht : 2 ≤ t) : R s t ≤ R (s -
   have h2 : Ram (R (s + 2) (t + 1)) (s + 2) (t + 1) := (r_najmanjsi (by omega) (by omega)).1
   exact Nat.sInf_le (ram_rekurzija h1 h2 (by have := ram_poz h1; omega))
 
-/-- Splošna ocena: R(2, t) = t (t ≥ 1) in rekurzivna ocena (s, t ≥ 2).
-trditev: MAT-TEK-SS/grafi-in-barvanja#r-2-t
-besedilo: »Za Ramseyjeva števila velja $R(2, t) = t$ in rekurzivna ocena« -/
-theorem r_2_t : (∀ t, 1 ≤ t → R 2 t = t) ∧ ∀ s t, 2 ≤ s → 2 ≤ t → R s t ≤ R (s - 1) t + R s (t - 1) :=
-  ⟨fun _ h => r_2 h, fun _ _ h h' => r_rekurzija h h'⟩
+/-- Pomožno: R(1, t) = 1 za t ≥ 1.
+pomozno -/
+theorem r_1 {t : ℕ} (ht : 1 ≤ t) : R 1 t = 1 := by
+  obtain ⟨t, rfl⟩ : ∃ t', t = t' + 1 := ⟨t - 1, by omega⟩
+  exact r_enako (n := 0) (ram_ena _) fun h => absurd (ram_poz (s := 0) h) (by norm_num)
 
-example := And.intro (r_2_t.1 3 (by norm_num)) (r_2_t.2 3 3 (by norm_num) (by norm_num))
+/-- Splošna ocena: R(1, t) = 1 in R(2, t) = t (t ≥ 1) ter rekurzivna ocena (s, t ≥ 2).
+trditev: MAT-TEK-SS/grafi-in-barvanja#r-2-t
+besedilo: »Za Ramseyjeva števila velja $R(1, t) = 1$, $R(2, t) = t$ in za $s, t \ge 2$ rekurzivna ocena« -/
+theorem r_2_t : (∀ t, 1 ≤ t → R 1 t = 1) ∧ (∀ t, 1 ≤ t → R 2 t = t) ∧
+    ∀ s t, 2 ≤ s → 2 ≤ t → R s t ≤ R (s - 1) t + R s (t - 1) :=
+  ⟨fun _ h => r_1 h, fun _ h => r_2 h, fun _ _ h h' => r_rekurzija h h'⟩
+
+example := And.intro (r_2_t.1 3 (by norm_num)) (And.intro (r_2_t.2.1 3 (by norm_num)) (r_2_t.2.2 3 3 (by norm_num) (by norm_num)))
 
 /-- Rekurzivna ocena za s, t ≥ 2.
 trditev: MAT-TEK-SS/grafi-in-barvanja#rekurzivna-ocena

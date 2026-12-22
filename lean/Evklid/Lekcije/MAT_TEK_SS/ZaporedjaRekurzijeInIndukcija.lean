@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/MAT-TEK-SS/zaporedja-rekurzije-in-indukcija.md
-sha256: 34e9cf764f3556c32896408d745edf5bdd9edea0c7a8087b3aa237bf2ab72b6e
+sha256: ccf71c680aafa435d68c2c67227b9b3d3dec84d2d6924c4161a8928191c43c4c
 Model: zaporedje je `a : ℕ → ℝ`, rekurzija velja za vse n (pri zdravilu, kjer je prvi člen a₁, za n ≥ 1). Formule so
 dokazane z indukcijo iz rekurzije in začetnih členov, konstante A, B kot `↔`. Odmerek je `sestavljiv n`:
-n = 3x + 5y z naravnima x, y. Ničli karakteristične enačbe sta realni, dvojna ničla pa r ≠ 0 (pri r = 0 formula
+n = 3x + 5y z naravnima x, y. Ničli karakteristične enačbe sta realni, dvojna ničla pa r ≠ 0, kot v lekciji (pri r = 0 formula
 (A + Bn)rⁿ ne zajame zaporedja 0, 1, 0, 0, …). »Ustali se pri L« pomeni limito L (`Tendsto`). Enote (mg, L) so
 izpuščene; ≈ 107 pomeni napako pod 1/2, količniki v tabeli celic napako pod pol enote zadnjega mesta.
 Ni v Leanu: risbe in simulacija, zgodbe (zdravilo, posoda, delitev celic) kot besedilo in izbira rekurzije zanje,
@@ -114,7 +114,8 @@ theorem zdravilo_se_ustali :
   · exact limita_od_prvega (q := 1 / 2) (d := 100) (by norm_num [abs_of_pos]) (fun n hn => by rw [h n hn]; ring)
       (by norm_num)
 
-example := zdravilo_se_ustali.1 (fun _ => 200) (1 / 2) 100 (by norm_num [abs_of_pos]) (fun _ _ => by norm_num)
+example := zdravilo_se_ustali.1 (fun n => 200 - 200 * (1 / 2) ^ n) (1 / 2) 100 (by norm_num [abs_of_pos])
+  (fun n _ => by ring)
 example := zdravilo_se_ustali.2 (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num) (fun n _ => by ring)
 
 /-- Slika 1: ravnovesje rekurzije x ↦ x/2 + 100 je natanko 200.
@@ -168,8 +169,8 @@ theorem razdalja_od_prvega {a : ℕ → ℝ} {q d L : ℝ} (h : ∀ n, 1 ≤ n �
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
   exact red1 (a := fun k => a (k + 1)) (fun k => h (k + 1) (by omega)) hL k
 
-example := razdalja_od_prvega (a := fun _ => 200) (q := 1 / 2) (d := 100) (L := 200) (fun _ _ => by norm_num)
-  (by norm_num) (n := 1) le_rfl
+example := razdalja_od_prvega (a := fun n => 200 - 200 * (1 / 2) ^ n) (q := 1 / 2) (d := 100) (L := 200)
+  (fun n _ => by ring) (by norm_num) (n := 3) (by norm_num)
 
 /-- Formula za zdravilo: a₁ = 100, aₙ₊₁ = aₙ/2 + 100.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#formula-zdravila
@@ -299,25 +300,37 @@ theorem dvojna_nicla_nic : ∃ u : ℕ → ℝ, (∀ n, u (n + 2) = 2 * 0 * u (n
   have := h 1
   norm_num at this
 
-/-- Splošno pravilo: pri različnih realnih ničlah karakteristične enačbe je rešitev A·r₁ⁿ + B·r₂ⁿ, A in B določata prva člena; pri dvojni ničli r (r ≠ 0, b = 2r, c = −r²) so rešitve natanko (A + Bn)rⁿ.
+/-- Splošno pravilo: pri različnih realnih ničlah karakteristične enačbe je rešitev A·r₁ⁿ + B·r₂ⁿ, A in B določata prva člena.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#splosno-pravilo
-besedilo: »zapišemo **karakteristično enačbo** $r^2 = br + c$. Če ima različni ničli $r_1$ in $r_2$, je $a_n = A r_1^{\,n} + B r_2^{\,n}$; konstanti $A$ in $B$ določita prva dva člena. (Pri dvojni ničli $r$ je $a_n = (A + Bn)\,r^n$.« -/
+besedilo: »zapišemo **karakteristično enačbo** $r^2 = br + c$. Če ima različni ničli $r_1$ in $r_2$, je $a_n = A r_1^{\,n} + B r_2^{\,n}$; konstanti $A$ in $B$ določita prva dva člena.« -/
 theorem splosno_pravilo {a : ℕ → ℝ} {b c r₁ r₂ : ℝ} (ha : ∀ n, a (n + 2) = b * a (n + 1) + c * a n)
     (h1 : r₁ ^ 2 = b * r₁ + c) (h2 : r₂ ^ 2 = b * r₂ + c) (hr : r₁ ≠ r₂) :
     (∃ A B : ℝ, ∀ n, a n = A * r₁ ^ n + B * r₂ ^ n) ∧
-      (∀ A B : ℝ, (∀ n, a n = A * r₁ ^ n + B * r₂ ^ n) ↔ (A + B = a 0 ∧ A * r₁ + B * r₂ = a 1)) ∧
-      (∀ (r : ℝ), r ≠ 0 → ∀ u : ℕ → ℝ, (∀ n, u (n + 2) = 2 * r * u (n + 1) + -r ^ 2 * u n) ↔
-        ∃ A B : ℝ, ∀ n, u n = (A + B * n) * r ^ n) := by
-  refine ⟨(red2 ha h1 h2 hr).1, (red2 ha h1 h2 hr).2, fun r hr0 u => ⟨fun hu => ?_, ?_⟩⟩
-  · refine ⟨u 0, u 1 / r - u 0, fun n => ?_⟩
-    refine enolicnost (u := fun n : ℕ => (u 0 + (u 1 / r - u 0) * n) * r ^ n) hu (fun n => ?_) (by simp) ?_ n
+      (∀ A B : ℝ, (∀ n, a n = A * r₁ ^ n + B * r₂ ^ n) ↔ (A + B = a 0 ∧ A * r₁ + B * r₂ = a 1)) :=
+  red2 ha h1 h2 hr
+
+example := splosno_pravilo (a := fun n => 2 ^ n + 3 ^ n) (b := 5) (c := -6) (r₁ := 2) (r₂ := 3) (fun n => by ring)
+  (by norm_num) (by norm_num) (by norm_num)
+
+/-- Splošno pravilo, dvojna ničla: če je r² − br − c kvadrat z dvojno ničlo r ≠ 0, so rešitve rekurzije natanko (A + Bn)rⁿ.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#dvojna-nicla
+besedilo: »(Pri dvojni ničli $r \ne 0$ je $a_n = (A + Bn)\,r^n$.)« -/
+theorem dvojna_nicla {b c r : ℝ} (hd : ∀ x : ℝ, x ^ 2 - (b * x + c) = (x - r) ^ 2) (hr : r ≠ 0) (a : ℕ → ℝ) :
+    (∀ n, a (n + 2) = b * a (n + 1) + c * a n) ↔ ∃ A B : ℝ, ∀ n, a n = (A + B * n) * r ^ n := by
+  have hc : c = -r ^ 2 := by linear_combination -(hd 0)
+  have hb : b = 2 * r := by linear_combination hd 0 - hd 1
+  subst hb hc
+  constructor
+  · intro ha
+    refine ⟨a 0, a 1 / r - a 0, fun n => ?_⟩
+    refine enolicnost (u := fun n : ℕ => (a 0 + (a 1 / r - a 0) * n) * r ^ n) ha (fun n => ?_) (by simp) ?_ n
     · push_cast; ring
     · simp; field_simp
   · rintro ⟨A, B, h⟩ n
     rw [h, h, h]; push_cast; ring
 
-example := splosno_pravilo (a := fun n => 2 ^ n + 3 ^ n) (b := 5) (c := -6) (r₁ := 2) (r₂ := 3) (fun n => by ring)
-  (by norm_num) (by norm_num) (by norm_num)
+example := (dvojna_nicla (b := 4) (c := -4) (r := 2) (fun x => by ring) (by norm_num) (fun n => (1 + 3 * n) * 2 ^ n)).mpr
+  ⟨1, 3, fun _ => rfl⟩
 
 /-- Splošno pravilo: rekurzija za sₙ = x₁ⁿ + x₂ⁿ; ničli r² = e₁r − e₂ sta natanko x₁ in x₂.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#potencne-vsote
@@ -607,8 +620,8 @@ theorem povzetek_prvi_red {a : ℕ → ℝ} {q d L : ℝ} (hq : q ≠ 1) (h : �
   have e := (ravnovesje hq d L).1.mpr hL
   exact ⟨e, primer1_formula h e⟩
 
-example := povzetek_prvi_red (a := fun _ => 200) (q := 1 / 2) (d := 100) (L := 200) (by norm_num) (fun _ => by norm_num)
-  (by norm_num)
+example := povzetek_prvi_red (a := fun n => 2 + 3 ^ (n + 1)) (q := 3) (d := -4) (L := 2) (by norm_num)
+  (fun n => by ring) (by norm_num)
 
 /-- Povzetek: linearna rekurzija drugega reda pri različnih ničlah; A in B iz prvih dveh členov.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#povzetek-drugi-red
@@ -657,7 +670,7 @@ theorem kviz_400 : (∀ L : ℝ, L = 0.5 * L + 200 ↔ L = 200 / (1 - 0.5)) ∧ 
   ⟨fun L => (ravnovesje (by norm_num) 200 L).1, by norm_num, by norm_num,
     fun _ h => limita_od_prvega (by norm_num [abs_of_pos]) h (by norm_num)⟩
 
-example := kviz_400.2.2.2 (fun _ => 400) (fun _ _ => by norm_num)
+example := kviz_400.2.2.2 (fun n => 400 - 400 * 0.5 ^ n) (fun n _ => by ring)
 
 /-- Preveri se: naslednji člen je 75; vsota vseh nadaljnjih skokov 5 + 2,5 + … je 10, meja 80.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#kviz-75
@@ -700,5 +713,35 @@ besedilo: »To je le $2^{10}$. Pozabil si člen $A \cdot 1^n = 1$, ki ga daje ni
 theorem kviz_1024 : (2 : ℝ) ^ 10 = 1024 ∧ (∀ n : ℕ, (1 : ℝ) * 1 ^ n = 1) ∧ (1 : ℝ) ^ 2 = 3 * 1 - 2 ∧
     (1024 : ℝ) + 1 = 1025 := by
   refine ⟨by norm_num, fun n => by simp, by norm_num, by norm_num⟩
+
+/-- Vsakdanji primer: 24 ur so štiri razpolovitve po 6 ur, ostane 1/16.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#kava-delez
+besedilo: »V $24$ urah so to štiri razpolovitve, zato do naslednjega jutra ostane $\frac{1}{16}$ kofeina.« -/
+theorem kava_delez : (24 : ℝ) / 6 = 4 ∧ (1 / 2 : ℝ) ^ 4 = 1 / 16 := by norm_num
+
+/-- Vsakdanji primer: po presledku T ostane delež (1/2)^(T/τ) pri razpolovnem času τ. Pri deležu 1/2 je ravnovesje 2d, pri daljšem τ pa je ravnovesje višje.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#razpolovni-cas
+besedilo: »Pri zdravilu iz začetka lekcije, kjer ostane polovica, je ravnovesje dvakratni odmerek. Daljši ko je razpolovni čas glede na presledek med odmerki, višje je ravnovesje.« -/
+theorem razpolovni_cas {d T : ℝ} (hd : 0 < d) (hT : 0 < T) : (∀ L : ℝ, L = 1 / 2 * L + d ↔ L = 2 * d) ∧
+    ∀ τ τ' L L' : ℝ, 0 < τ → τ < τ' → L = (1 / 2 : ℝ) ^ (T / τ) * L + d → L' = (1 / 2 : ℝ) ^ (T / τ') * L' + d →
+      L < L' := by
+  refine ⟨fun L => by constructor <;> intro h <;> linarith, fun τ τ' L L' h0 h hL hL' => ?_⟩
+  have h0' := h0.trans h
+  have h1 : (1 / 2 : ℝ) ^ (T / τ) < (1 / 2 : ℝ) ^ (T / τ') :=
+    Real.rpow_lt_rpow_of_exponent_gt (by norm_num) (by norm_num) (div_lt_div_of_pos_left hT h0 h)
+  have h2 : (1 / 2 : ℝ) ^ (T / τ') < 1 := Real.rpow_lt_one (by norm_num) (by norm_num) (by positivity)
+  rw [show L = d / (1 - (1 / 2 : ℝ) ^ (T / τ)) by rw [eq_div_iff (by linarith)]; linarith,
+    show L' = d / (1 - (1 / 2 : ℝ) ^ (T / τ')) by rw [eq_div_iff (by linarith)]; linarith]
+  exact div_lt_div_of_pos_left hd (by linarith) (by linarith)
+
+example := (razpolovni_cas (d := 100) (T := 24) (by norm_num) (by norm_num)).2 12 24 (400 / 3) 200 (by norm_num) (by norm_num)
+  (by rw [show (24 : ℝ) / 12 = (2 : ℕ) by norm_num, Real.rpow_natCast]; norm_num) (by norm_num)
+
+/-- Krepka indukcija: verige 8 + 3k, 9 + 3k, 10 + 3k pokrijejo natanko števila od 8 naprej, ena sama z začetkom b pa zadene le števila n ≥ b z enakim ostankom pri deljenju s 3 kot b.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#tri-verige
+besedilo: »Tri verige skokov skupaj pokrijejo vsa števila od $8$ naprej. Zato potrebujemo tri baze: skok za $3$ iz ene same baze bi zadel le vsako tretje število.« -/
+theorem tri_verige : (∀ n : ℕ, 8 ≤ n ↔ ∃ k, n = 8 + 3 * k ∨ n = 9 + 3 * k ∨ n = 10 + 3 * k) ∧
+    ∀ b n : ℕ, (∃ k, n = b + 3 * k) ↔ b ≤ n ∧ n % 3 = b % 3 := by
+  refine ⟨fun n => ⟨fun h => ⟨(n - 8) / 3, by omega⟩, by rintro ⟨k, h⟩; omega⟩, fun b n => ⟨by rintro ⟨k, h⟩; omega, fun h => ⟨(n - b) / 3, by omega⟩⟩⟩
 
 end Evklid.Lekcije.MAT_TEK_SS.ZaporedjaRekurzijeInIndukcija

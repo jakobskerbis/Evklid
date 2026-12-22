@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/MAT-TEK-OS/prastevila-in-delitelji-v-nalogah.md
-sha256: 0a2f03fcf1ee6fa417b8ba8979303783412687c44c3851bf7cf78e1b5a08d068
+sha256: c8eb909f3083e68d71ddfda51dcefcc44b24ac929b813ada0a4f721379d6c6cc
 Model: števila so naravna (ℕ), D(a, b) = `Nat.gcd a b`, v(a, b) = `Nat.lcm a b`, število deliteljev je `st n` (moč množice
 `Nat.divisors n`), praštevilo je `Nat.Prime`, potenca prafaktorja p v n je `n.factorization p`. Pravokotnik iz n
 kvadratkov je par (x, y) z x ≤ y in x · y = n. Skupni dogodek (sateliti, planeta, avtobus in vlak, zobnika) je najmanjši
-pozitiven skupni večkratnik; pri planetih je dokazano tudi, da je takrat razlika obhodov celo število. Enote (min, dan,
-cm, °) so izpuščene.
+pozitiven skupni večkratnik; planeta krožita v isto smer, zato je poravnava čas, ko je razlika obhodov celo število
+(dokazano tudi za realni čas). Enote (min, dan, cm, °) so izpuščene.
 Ni v Leanu: zgodbe; simulaciji »Razcep na prafaktorje« in »Delitelji kot pravokotniki«; slika s krogi in kroglicami
 (dokazana sta računa za presek in vse kroglice); opisi (»veliko različnih prafaktorjev prinese več deliteljev« je dokazano
 na primeru); vprašanja in ponujeni odgovori kviza; tabela simbolov.
@@ -334,13 +334,32 @@ trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#p2-obhodi
 besedilo: »Prvi planet do takrat naredi $1260 : 84 = 15$ obhodov, drugi $1260 : 90 = 14$.« -/
 theorem p2_obhodi : (1260 : ℚ) / 84 = 15 ∧ (1260 : ℚ) / 90 = 14 := by norm_num
 
+/-- Realni čas: v isto smer je prva poravnava pri 1260 dneh, v nasprotnih smereh že pri 1260/29 ≈ 43,4 dneva;
+zato je pogoj »v isto smer« potreben. Čas t je tu poljubno pozitivno realno število.
+pomozno -/
+theorem p2_realno : IsLeast {t : ℝ | 0 < t ∧ ∃ k : ℤ, t / 84 - t / 90 = k} 1260 ∧
+    IsLeast {t : ℝ | 0 < t ∧ ∃ k : ℤ, t / 84 + t / 90 = k} (1260 / 29) := by
+  refine ⟨⟨⟨by norm_num, 1, by norm_num⟩, ?_⟩, ⟨⟨by norm_num, 1, by norm_num⟩, ?_⟩⟩
+  · rintro t ⟨ht, k, hk⟩
+    have h : t = 1260 * k := by linarith
+    have hk0 : (0 : ℝ) < k := by linarith
+    have : (1 : ℝ) ≤ k := by exact_mod_cast (Int.add_one_le_iff.2 (by exact_mod_cast hk0) : (0 : ℤ) + 1 ≤ k)
+    linarith
+  · rintro t ⟨ht, k, hk⟩
+    have h : t = 1260 / 29 * k := by linarith
+    have hk0 : (0 : ℝ) < k := by linarith
+    have : (1 : ℝ) ≤ k := by exact_mod_cast (Int.add_one_le_iff.2 (by exact_mod_cast hk0) : (0 : ℤ) + 1 ≤ k)
+    linarith
+
 /-- Primer 2, odgovor: prvi skupni večkratnik je 1260; tudi prvi dan t > 0, ko je razlika obhodov t/84 − t/90 celo
-število (planeta na isti strani na isti premici z zvezdo), je 1260.
+število (planeta, ki krožita v isto smer, sta na isti strani na isti premici z zvezdo), je 1260, tudi med realnimi t.
 trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#p2-odgovor
 besedilo: »Odgovor: planeta bosta spet poravnana čez $1260$ dni. Velja $D(84, 90) = 6$.« -/
 theorem p2_odgovor : IsLeast {t : ℕ | 0 < t ∧ 84 ∣ t ∧ 90 ∣ t} 1260 ∧
-    IsLeast {t : ℕ | 0 < t ∧ ∃ k : ℤ, (t : ℚ) / 84 - t / 90 = k} 1260 ∧ Nat.gcd 84 90 = 6 := by
-  refine ⟨najmanjsi (a := 84) (b := 90) (by norm_num) (by norm_num), ⟨⟨by norm_num, 1, by norm_num⟩, ?_⟩, by norm_num⟩
+    IsLeast {t : ℕ | 0 < t ∧ ∃ k : ℤ, (t : ℚ) / 84 - t / 90 = k} 1260 ∧ Nat.gcd 84 90 = 6 ∧
+    IsLeast {t : ℝ | 0 < t ∧ ∃ k : ℤ, t / 84 - t / 90 = k} 1260 := by
+  refine ⟨najmanjsi (a := 84) (b := 90) (by norm_num) (by norm_num), ⟨⟨by norm_num, 1, by norm_num⟩, ?_⟩, by norm_num,
+    p2_realno.1⟩
   rintro t ⟨ht, k, hk⟩
   have h : (t : ℚ) = 1260 * k := by linarith
   have h' : (t : ℤ) = 1260 * k := by exact_mod_cast h

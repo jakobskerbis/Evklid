@@ -5,7 +5,9 @@ Model: prostornina kvadra `V a b c` je Lebesgueova mera množice [0, a] × [0, b
 dokazano tudi kot število enotskih kock, moč `Fin a × Fin b × Fin c`); površina `P a b c` je vsota ploščin šestih
 ploskev ab, ab, ac, ac, bc, bc; kocka je kvader z a = b = c. Oglišča kocke so trojice Bool × Bool × Bool, ploskev je
 množica štirih oglišč z isto koordinato, rob je neprazen presek dveh različnih ploskev. Enote so izpuščene (dolžine v
-cm oziroma v enoti naloge); pretvorbe so dokazane z dm = 10 cm, m = 10 dm (poljubna dolžina cm), l = dm³.
+cm oziroma v enoti naloge); pretvorbe so dokazane z dm = 10 cm, m = 10 dm (poljubna dolžina cm), l = 1000 ml. Da je
+1 l = 1 dm³, je podatek iz lekcije Merske enote; izrek `tekocine` dokaže, da je enakovreden podatku 1 ml = 1 cm³.
+Ploščine ploskev v `P` so zmnožki; da so to mere pravokotnikov, pove `povrsina_mera`.
 Lean: x/0 = 0, zato ima izražanje višine pogoj a·b ≠ 0.
 Ni v Leanu: zgodbe (Tilen, Maja, darilo, zračenje učilnice) kot besedilo; mreže (risbi, sestavljanje iz mreže, število
 11 različnih mrež); simulacija; »papir se prekriva«; navodila postopkov; besedilo vprašanj kviza; vrstice simbolov.
@@ -120,17 +122,24 @@ theorem prostornina_kocke {a : ℝ} (ha : 0 ≤ a) : V a a a = a * a * a ∧ a *
 
 example := prostornina_kocke (a := 5) (by norm_num)
 
-/-- Kocka je kvader z a = b = c: vseh šest ploskev je kvadratov a × a, formuli kvadra dasta formuli kocke.
+/-- Kvader ima ploskve s stranicama (a, b), (a, b), (a, c), (a, c), (b, c), (b, c). Vseh šest je skladnih kvadratov a × a
+natanko tedaj, ko je a = b = c (kocka); takrat ima vsaka ploščino a · a in je P = 6a².
 trditev: MAT-OS-6/kocka-in-kvader#kocka-je-kvader
 besedilo: »Kocka je poseben kvader, pri katerem velja $a = b = c$.« -/
-theorem kocka_je_kvader (a b c : ℝ) (hab : a = b) (hbc : b = c) :
-    [a * b, a * b, a * c, a * c, b * c, b * c] = List.replicate 6 (a * a) ∧ P a b c = 6 * a ^ 2 := by
-  subst hab hbc
-  refine ⟨rfl, ?_⟩
-  simp only [P, List.sum_cons, List.sum_nil]
-  ring
+theorem kocka_je_kvader (a b c : ℝ) :
+    ([(a, b), (a, b), (a, c), (a, c), (b, c), (b, c)] = List.replicate 6 (a, a) ↔ a = b ∧ b = c) ∧
+      (a = b → b = c → [a * b, a * b, a * c, a * c, b * c, b * c] = List.replicate 6 (a * a) ∧ P a b c = 6 * a ^ 2) := by
+  constructor
+  · simp only [List.replicate, List.cons.injEq, Prod.mk.injEq, true_and, and_true]
+    constructor
+    · rintro ⟨h1, -, h2, -⟩; exact ⟨h1.symm, h1.trans h2.symm⟩
+    · rintro ⟨rfl, rfl⟩; simp
+  · rintro rfl rfl
+    refine ⟨rfl, ?_⟩
+    simp only [P, List.sum_cons, List.sum_nil]
+    ring
 
-example := kocka_je_kvader 5 5 5 rfl rfl
+example := (kocka_je_kvader 5 5 5).2 rfl rfl
 
 /-- Površina kocke je vsota šestih enakih ploščin a·a = a².
 trditev: MAT-OS-6/kocka-in-kvader#sest-kvadratov
@@ -152,6 +161,20 @@ trditev: MAT-OS-6/kocka-in-kvader#povrsina-kvadra
 besedilo: »$$P = 2 \cdot (a \cdot b + a \cdot c + b \cdot c)$$« -/
 theorem povrsina_kvadra (a b c : ℝ) : P a b c = 2 * (a * b + a * c + b * c) := by
   simp only [P, List.sum_cons, List.sum_nil]; ring
+
+/-- Ploščina ploskve kot mera pravokotnika [0, x] × [0, y]. -/
+noncomputable def pl (x y : ℝ) : ℝ := (MeasureTheory.volume (Set.Icc 0 x ×ˢ Set.Icc 0 y : Set (ℝ × ℝ))).toReal
+
+/-- Površina `P` je vsota mer šestih ploskev.
+pomozno -/
+theorem povrsina_mera {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    P a b c = [pl a b, pl a b, pl a c, pl a c, pl b c, pl b c].sum := by
+  have h : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → pl x y = x * y := fun x y hx hy => by
+    rw [pl, MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Measure.prod_prod, Real.volume_Icc, Real.volume_Icc,
+      sub_zero, sub_zero, ENNReal.toReal_mul, ENNReal.toReal_ofReal hx, ENNReal.toReal_ofReal hy]
+  rw [P, h a b ha hb, h a c ha hc, h b c hb hc]
+
+example := povrsina_mera (a := 8) (b := 5) (c := 3) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Zlaganje kock, ena plast.
 trditev: MAT-OS-6/kocka-in-kvader#ena-plast
@@ -213,15 +236,16 @@ theorem kubicne_enote (cm dm m : ℝ) (h1 : dm = 10 * cm) (h2 : m = 10 * dm) :
 
 example := kubicne_enote 1 10 100 (by norm_num) (by norm_num)
 
-/-- Tekočine: l = dm³, ml je tisočina litra, zato 1 ml = 1 cm³ (dm = 10 cm).
+/-- Tekočine: iz 1 l = 1000 ml in 1 dm = 10 cm sledi, da sta znani enakosti 1 l = 1 dm³ in 1 ml = 1 cm³ enakovredni
+(vsaka da drugo).
 trditev: MAT-OS-6/kocka-in-kvader#tekocine
 besedilo: »Za tekočine pa že poznaš $1\,\text{l} = 1\,\text{dm}^3$ in $1\,\text{ml} = 1\,\text{cm}^3$.« -/
-theorem tekocine (cm dm l ml : ℝ) (h : dm = 10 * cm) (hl : l = dm ^ 3) (hml : ml = l / 1000) :
-    1 * l = 1 * dm ^ 3 ∧ 1 * ml = 1 * cm ^ 3 := by
-  subst hml hl h
-  constructor <;> ring
+theorem tekocine (cm dm l ml : ℝ) (h : dm = 10 * cm) (hl : l = 1000 * ml) :
+    1 * l = 1 * dm ^ 3 ↔ 1 * ml = 1 * cm ^ 3 := by
+  subst h hl
+  constructor <;> intro h <;> linarith
 
-example := tekocine 1 10 1000 1 (by norm_num) (by norm_num) (by norm_num)
+example := tekocine 1 10 1000 1 (by norm_num) (by norm_num)
 
 /-- 1 dm² = 100 cm², 1 m² = 100 dm².
 trditev: MAT-OS-6/kocka-in-kvader#kvadratne-enote

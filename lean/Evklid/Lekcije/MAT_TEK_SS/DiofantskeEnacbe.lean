@@ -205,10 +205,8 @@ theorem omejevanje :
     rcases kvadrat_mod_4 x with h1 | h1 <;> rcases kvadrat_mod_4 y with h2 | h2 <;> omega
 
 /-- Korak spusta: iz rešitve x² = 2y² (y > 0) sledi x = 2u, 4u² = 2y², y² = 2u², x² < 4y², x < 2y in 0 < u < y.
-trditev: MAT-TEK-SS/diofantske-enacbe#korak-spusta
-besedilo: »Ker je $x^2$ sod, je $x$ sod, $x = 2u$. Sledi $4u^2 = 2y^2$ oziroma $y^2 = 2u^2$. Tudi $(y; u)$ je rešitev. Ker je $x^2 = 2y^2 < 4y^2$, je $x < 2y$ in zato $u < y$.«
-izpolnljivo: ročno – predpostavka je namenoma protislovna (dokaz s protislovjem); da rešitve ni, dokaže `spust` -/
-theorem korak_spusta {x y : ℕ} (hy : 0 < y) (h : x ^ 2 = 2 * y ^ 2) :
+pomozno -/
+theorem korak_spusta_resitev {x y : ℕ} (hy : 0 < y) (h : x ^ 2 = 2 * y ^ 2) :
     ∃ u : ℕ, x = 2 * u ∧ 4 * u ^ 2 = 2 * y ^ 2 ∧ y ^ 2 = 2 * u ^ 2 ∧ x ^ 2 < 4 * y ^ 2 ∧ x < 2 * y ∧ 0 < u ∧
       u < y := by
   have h2 : 2 ∣ x := Nat.prime_two.dvd_of_dvd_pow (h ▸ dvd_mul_right 2 (y ^ 2))
@@ -223,6 +221,28 @@ theorem korak_spusta {x y : ℕ} (hy : 0 < y) (h : x ^ 2 = 2 * y ^ 2) :
     · exact h6
   exact ⟨u, rfl, h3, by omega, by omega, by omega, h6, h5⟩
 
+/-- Korak spusta: če je x² sod, je x = 2u; pri x = 2u je x² = 2y² isto kot 4u² = 2y² in isto kot y² = 2u², torej je (y; u) spet
+rešitev; za y > 0 je 2y² < 4y²; x² < 4y² je isto kot x < 2y; iz rešitve (x; y) z y > 0 dobimo rešitev (y; u) z 0 < u < y.
+trditev: MAT-TEK-SS/diofantske-enacbe#korak-spusta
+besedilo: »Ker je $x^2$ sod, je $x$ sod, $x = 2u$. Sledi $4u^2 = 2y^2$ oziroma $y^2 = 2u^2$. Tudi $(y; u)$ je rešitev. Ker je $x^2 = 2y^2 < 4y^2$, je $x < 2y$ in zato $u < y$.« -/
+theorem korak_spusta :
+    (∀ x : ℕ, Even (x ^ 2) → ∃ u : ℕ, x = 2 * u) ∧
+      (∀ u y : ℕ, ((2 * u) ^ 2 = 2 * y ^ 2 ↔ 4 * u ^ 2 = 2 * y ^ 2) ∧ (4 * u ^ 2 = 2 * y ^ 2 ↔ y ^ 2 = 2 * u ^ 2)) ∧
+      (∀ y : ℕ, 0 < y → 2 * y ^ 2 < 4 * y ^ 2) ∧ (∀ x y : ℕ, x ^ 2 < 4 * y ^ 2 ↔ x < 2 * y) ∧
+      ∀ x y : ℕ, 0 < y → x ^ 2 = 2 * y ^ 2 → ∃ u : ℕ, x = 2 * u ∧ y ^ 2 = 2 * u ^ 2 ∧ 0 < u ∧ u < y := by
+  refine ⟨fun x h => ?_, fun u y => ⟨?_, ?_⟩, fun y hy => ?_, fun x y => ?_, fun x y hy h => ?_⟩
+  · exact Nat.prime_two.dvd_of_dvd_pow h.two_dvd
+  · rw [show (2 * u) ^ 2 = 4 * u ^ 2 by ring]
+  · omega
+  · have : 0 < y ^ 2 := pow_pos hy 2
+    omega
+  · rw [show 4 * y ^ 2 = (2 * y) ^ 2 by ring]
+    exact Nat.pow_lt_pow_iff_left two_ne_zero
+  · obtain ⟨u, h1, -, h3, -, -, h6, h7⟩ := korak_spusta_resitev hy h
+    exact ⟨u, h1, h3, h6, h7⟩
+
+example := korak_spusta.1 6 (by decide)
+
 /-- Neskončni spust: x² = 2y² nima rešitve v naravnih številih (y > 0).
 trditev: MAT-TEK-SS/diofantske-enacbe#spust
 besedilo: »Pokažimo, da $x^2 = 2y^2$ nima rešitve v naravnih številih.« -/
@@ -232,7 +252,7 @@ theorem spust : ¬ ∃ x y : ℕ, 0 < y ∧ x ^ 2 = 2 * y ^ 2 := by
     induction y using Nat.strong_induction_on with
     | _ y ih =>
       intro hy x hx
-      obtain ⟨u, -, -, h3, -, -, h6, h7⟩ := korak_spusta hy hx
+      obtain ⟨u, -, -, h3, -, -, h6, h7⟩ := korak_spusta_resitev hy hx
       exact ih u h7 h6 y h3
   rintro ⟨x, y, hy, hx⟩
   exact h y hy x hx
@@ -515,16 +535,30 @@ theorem primer4_deljivost (x y : ℤ) :
 
 example := (primer4_deljivost 3 6).1 0 (by decide) 1 (by decide)
 
-/-- Primer 4, 2. korak: 9x₁² + 9y₁² = 3z² je isto kot z² = 3(x₁² + y₁²), od tod 3 ∣ z, z = 3z₁.
-trditev: MAT-TEK-SS/diofantske-enacbe#primer-4-vstavimo
-besedilo: »Vstavimo $x = 3x_1$, $y = 3y_1$: $9x_1^2 + 9y_1^2 = 3z^2$, torej $z^2 = 3(x_1^2 + y_1^2)$ in zato $3 \mid z$, $z = 3z_1$.« -/
-theorem primer4_vstavimo {x1 y1 z : ℤ} (h : (3 * x1) ^ 2 + (3 * y1) ^ 2 = 3 * z ^ 2) :
+/-- Iz (3x₁)² + (3y₁)² = 3z² sledi z² = 3(x₁² + y₁²), 3 ∣ z in z = 3z₁ (orodje za spust).
+pomozno -/
+theorem primer4_vstavimo_resitev {x1 y1 z : ℤ} (h : (3 * x1) ^ 2 + (3 * y1) ^ 2 = 3 * z ^ 2) :
     9 * x1 ^ 2 + 9 * y1 ^ 2 = 3 * z ^ 2 ∧ z ^ 2 = 3 * (x1 ^ 2 + y1 ^ 2) ∧ 3 ∣ z ∧ ∃ z1 : ℤ, z = 3 * z1 := by
   have h1 : z ^ 2 = 3 * (x1 ^ 2 + y1 ^ 2) := by linarith
   have h2 : (3 : ℤ) ∣ z := Int.prime_three.dvd_of_dvd_pow (h1 ▸ dvd_mul_right 3 _)
   exact ⟨by linarith, h1, h2, h2⟩
 
-example := primer4_vstavimo (x1 := 0) (y1 := 0) (z := 0) (by norm_num)
+example := primer4_vstavimo_resitev (x1 := 0) (y1 := 0) (z := 0) (by norm_num)
+
+/-- Primer 4, 2. korak: pri x = 3x₁, y = 3y₁ je enačba ista kot 9x₁² + 9y₁² = 3z² in ista kot z² = 3(x₁² + y₁²); kadar je kvadrat
+t² večkratnik 3, je 3 ∣ t in t = 3t₁.
+trditev: MAT-TEK-SS/diofantske-enacbe#primer-4-vstavimo
+besedilo: »Vstavimo $x = 3x_1$, $y = 3y_1$: $9x_1^2 + 9y_1^2 = 3z^2$, torej $z^2 = 3(x_1^2 + y_1^2)$ in zato $3 \mid z$, $z = 3z_1$.« -/
+theorem primer4_vstavimo (x1 y1 z : ℤ) :
+    ((3 * x1) ^ 2 + (3 * y1) ^ 2 = 3 * z ^ 2 ↔ 9 * x1 ^ 2 + 9 * y1 ^ 2 = 3 * z ^ 2) ∧
+      (9 * x1 ^ 2 + 9 * y1 ^ 2 = 3 * z ^ 2 ↔ z ^ 2 = 3 * (x1 ^ 2 + y1 ^ 2)) ∧
+      ∀ w t : ℤ, t ^ 2 = 3 * w → 3 ∣ t ∧ ∃ t1 : ℤ, t = 3 * t1 := by
+  refine ⟨by rw [show (3 * x1) ^ 2 + (3 * y1) ^ 2 = 9 * x1 ^ 2 + 9 * y1 ^ 2 by ring],
+    ⟨fun h => by linarith, fun h => by linarith⟩, fun w t h => ?_⟩
+  have h2 : (3 : ℤ) ∣ t := Int.prime_three.dvd_of_dvd_pow (h ▸ dvd_mul_right 3 _)
+  exact ⟨h2, h2⟩
+
+example := (primer4_vstavimo 1 2 6).2.2 12 6 (by norm_num)
 
 /-- Primer 4, 3. korak: trojica (3x₁, 3y₁, 3z₁) reši enačbo natanko tedaj, ko jo reši (x₁, y₁, z₁).
 trditev: MAT-TEK-SS/diofantske-enacbe#primer-4-krajsanje
@@ -542,7 +576,7 @@ theorem spust_z : ∀ n : ℕ, ∀ x y z : ℤ, z.natAbs = n → x ^ 2 + y ^ 2 =
     intro x y z hn h
     by_contra hz
     obtain ⟨⟨x1, rfl⟩, ⟨y1, rfl⟩⟩ := (primer4_deljivost x y).2.2.1 ⟨z ^ 2, h⟩
-    obtain ⟨-, -, -, z1, rfl⟩ := primer4_vstavimo h
+    obtain ⟨-, -, -, z1, rfl⟩ := primer4_vstavimo_resitev h
     have := ih z1.natAbs (by omega) x1 y1 z1 rfl ((primer4_krajsanje x1 y1 z1).1 h)
     omega
 

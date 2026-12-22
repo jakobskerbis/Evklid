@@ -1,18 +1,13 @@
 /-
 vir: content/lessons/MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge.md
-sha256: c3d2b76995f26c55c8618ba33ae6b5e3fdb762bdb5dfd03adbd92ac8a33dc252
+sha256: 6b861ab1eec338dc2c24bafbe01984288537b1f16581601f991f4bd71ed778c9
 Model: vse količine so racionalna števila; cene v evrih, enote so izpuščene, pretvorbe so faktorji (masa v gramih, dolžina v
 milimetrih, denar v centih). Zaokroževanje navzgor/navzdol na korak k je k·⌈x/k⌉ oziroma k·⌊x/k⌋; zaokroževanje na eno veljavno
 števko je zaokroževanje na najbližji večkratnik potence 10ᵉ, kjer je 10ᵉ ≤ x < 10ᵉ⁺¹. Znanstveni zapis je x = a·10ⁿ, 1 ≤ a < 10,
 n celo. »Približno« je povsod izraženo z izrecno mejo napake.
 Ni v Leanu: zgodba, simulaciji, ocene iz izkušenj (masa jabolka, cena kruha, podatki o Sloveniji so predpostavke nalog),
 navodila za Fermijeve naloge in izbiro enote, »napake se delno izničijo« kot izkušnja, »rezultat ne more biti natančnejši od
-podatka«; stavek o napaki za faktor 2 v zgodbi o stolpnici (»v istem nadstropju ali v sosednjem stanovanju« ni natančna trditev;
-faktor 2 lahko prestopi v sosednje nadstropje, npr. 6 → 12).
-Napaka v lekciji: tretje vprašanje (Tina, vse cene navzdol na pol evra, vsota 15 €) ima napačen pravilni odgovor »ali je denarja
-dovolj, pa še ne ve«. Tina ima sedem izdelkov, vsak je bil znižan za manj kot 0,50 €, zato je prava vsota manjša od
-15 + 7 · 0,5 = 18,5 € in denarja (20 €) je zagotovo dovolj (dokaz: `tina_navzdol`). Odgovor bi veljal le pri neznanem številu
-izdelkov.
+podatka«.
 -/
 module
 
@@ -30,6 +25,9 @@ def navzdol (k x : ℚ) : ℚ := k * ⌊x / k⌋
 
 /-- Cene v Tinini košarici: mleko dvakrat, kruh, sir, jabolka, kava, testenine. -/
 def cene : List ℚ := [1.19, 1.19, 2.35, 4.79, 2.89, 3.49, 1.45]
+
+/-- Cene iz tretjega vprašanja: 11 izdelkov, navzdol na pol evra zaokrožena vsota je 16,5. -/
+def TinaNavzdol (l : List ℚ) : Prop := l.length = 11 ∧ (l.map (navzdol 0.5)).sum = 16.5
 
 /-- y je pozitivno število x, zaokroženo na eno veljavno števko. -/
 def EnaStevka (x y : ℚ) : Prop := ∃ e : ℤ, (10 : ℚ) ^ e ≤ x ∧ x < 10 ^ (e + 1) ∧ y = round (x / 10 ^ e) * 10 ^ e
@@ -93,20 +91,6 @@ theorem vsota_pod {k : ℚ} (hk : 0 < k) (l : List ℚ) (hl : l ≠ []) :
     · simpa using h1 x
     · linarith [h1 x, ih h]
 
-/-- Pomožno (napaka v tretjem vprašanju): če sedem cen, zaokroženih navzdol na pol evra, da vsoto 15, je prava vsota od 15 do
-manj kot 18,5, torej 20 € zagotovo zadošča.
-pomozno -/
-theorem tina_navzdol (l : List ℚ) (h7 : l.length = 7) (h : (l.map (navzdol 0.5)).sum = 15) :
-    15 ≤ l.sum ∧ l.sum < 18.5 ∧ l.sum < 20 := by
-  have h1 := (meji_vsote (k := 0.5) (by norm_num) l).1
-  have h2 := vsota_pod (k := 0.5) (by norm_num) l (by rintro rfl; simp at h7)
-  rw [h] at h1 h2
-  rw [h7] at h2
-  norm_num at h2
-  exact ⟨h1, by linarith, by linarith⟩
-
-example := tina_navzdol cene rfl (by norm_num [cene, navzdol])
-
 /-- Pomožno: deljenje s številom med 0 in 1 poveča pozitivno število.
 pomozno -/
 theorem deljenje_poveca {a d : ℚ} (ha : 0 < a) (h0 : 0 < d) (h1 : d < 1) : a < a / d := by
@@ -168,7 +152,7 @@ theorem veljavne_stevke : (0.49 : ℚ) = (49 : ℕ) * 10 ^ (-2 : ℤ) ∧ (Nat.d
 /-- Razlaga (premisli), orehi: ker je 0,24 < 1, je cena kilograma večja od 3,89; faktor 1 : 0,24 je približno 4 (napaka pod 0,2);
 4 : 0,25 = 16; deljenje s številom med 0 in 1 poveča vsako pozitivno število.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#orehi
-besedilo: »Več, ker je $0{,}24$ kg manj kot kilogram, in sicer približno 4-krat, ker je to skoraj četrt kilograma. Ocena: $4 : 0{,}25 = 16$ € za kilogram. Deljenje s številom, manjšim od 1, rezultat poveča.« -/
+besedilo: »Več, ker je $0{,}24$ kg manj kot kilogram, in sicer približno 4-krat, ker je to skoraj četrt kilograma. Ocena: $4 : 0{,}25 = 16$ € za kilogram. Deljenje s številom med $0$ in $1$ rezultat poveča.« -/
 theorem orehi {a d : ℚ} (ha : 0 < a) (h0 : 0 < d) (h1 : d < 1) : (0.24 : ℚ) < 1 ∧ (3.89 : ℚ) < 3.89 / 0.24 ∧
     |(3.89 / 0.24 : ℚ) / 3.89 - 4| < 0.2 ∧ |(0.24 : ℚ) - 1 / 4| ≤ 0.01 ∧ (4 / 0.25 : ℚ) = 16 ∧ a < a / d := by
   refine ⟨by norm_num, by norm_num, ?_, ?_, by norm_num, deljenje_poveca ha h0 h1⟩ <;> norm_num [abs_of_pos, abs_of_neg]
@@ -389,7 +373,7 @@ theorem primer4 : (2 * 10 ^ 6 / 2 * (1 / 2 * 2) * 365 : ℚ) = 365 * 10 ^ 6 ∧ 
 /-- Pogoste napake 2: navzdol zaokrožena vsota je spodnja meja, o »dovolj« pa ne odloči: košarici 11 izdelkov po 1,5 in 11 po 1,9
 imata isto spodnjo mejo 16,5, prva stane največ 20, druga več kot 20.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#napacna-meja
-besedilo: »vse cene zaokrožiš navzdol, dobiš spodnjo mejo. Ta ne pove ničesar o tem, ali je denarja dovolj, saj je prava vsota lahko večja. Za »dovolj« potrebuješ zgornjo mejo.« -/
+besedilo: »vse cene zaokrožiš navzdol, dobiš spodnjo mejo. Ta sama ne zagotovi, da je denarja dovolj, saj je prava vsota lahko večja. Za »dovolj« potrebuješ zgornjo mejo.« -/
 theorem napacna_meja {k : ℚ} (hk : 0 < k) (l : List ℚ) :
     (l.map (navzdol k)).sum ≤ l.sum ∧ l.sum ≤ (l.map (navzgor k)).sum ∧
     ((List.replicate 11 1.5).map (navzdol 0.5)).sum = 16.5 ∧ ((List.replicate 11 1.9).map (navzdol 0.5)).sum = 16.5 ∧
@@ -400,7 +384,7 @@ example := napacna_meja (k := 0.5) (by norm_num) cene
 
 /-- Pogoste napake 3: 10 : 0,5 je 20 in ne 5; deljenje s številom med 0 in 1 poveča pozitivno število; deliti z 0,1 je množiti z 10.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#deljenje-ne-zmanjsa
-besedilo: »Deljenje s številom, manjšim od $1$, rezultat poveča: $10 : 0{,}5 = 20$, in deliti z $0{,}1$ pomeni množiti z $10$.« -/
+besedilo: »Deljenje s številom med $0$ in $1$ rezultat poveča: $10 : 0{,}5 = 20$, in deliti z $0{,}1$ pomeni množiti z $10$.« -/
 theorem deljenje_ne_zmanjsa {a d : ℚ} (ha : 0 < a) (h0 : 0 < d) (h1 : d < 1) : a < a / d ∧ (10 / 0.5 : ℚ) = 20 ∧
     (10 / 0.5 : ℚ) ≠ 5 ∧ ∀ x : ℚ, x / 0.1 = x * 10 :=
   ⟨deljenje_poveca ha h0 h1, by norm_num, by norm_num, fun x => by ring⟩
@@ -458,6 +442,48 @@ theorem stolpnica {x a : ℚ} {k : ℤ} (h : Znanstveni x a k) (n : ℕ) : Znans
   norm_num [Znanstveni]
 
 example := stolpnica (x := 3500) (a := 3.5) (k := 3) (by norm_num [Znanstveni]) 2
+
+/-- Analogija, napaka ocene: pri faktorju 2 (navzgor ali navzdol) ostane red velikosti isti ali se spremeni za 1 (oboje se zgodi:
+2 → 4, 6 → 12), pri faktorju 10 se spremeni natanko za 1, pri faktorju 100 natanko za 2.
+trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#napaka-nadstropje
+besedilo: »Napaka za faktor $2$ te pusti v istem ali kvečjemu v sosednjem nadstropju. Napaka za faktor $10$ pa te vedno prestavi za celo nadstropje, napaka za faktor $100$ kar za dve.« -/
+theorem napaka_nadstropje {x a : ℚ} {n : ℤ} (h : Znanstveni x a n) (b : ℚ) (m : ℤ) :
+    (Znanstveni (x * 2) b m → m = n ∨ m = n + 1) ∧ (Znanstveni (x / 2) b m → m = n ∨ m = n - 1) ∧
+    (Znanstveni (x * 10) b m → m = n + 1) ∧ (Znanstveni (x / 10) b m → m = n - 1) ∧
+    (Znanstveni (x * 100) b m → m = n + 2) ∧ (Znanstveni (x / 100) b m → m = n - 2) ∧
+    (Znanstveni 2 2 0 ∧ Znanstveni (2 * 2) 4 0) ∧ Znanstveni 6 6 0 ∧ Znanstveni (6 * 2) 1.2 1 := by
+  have key : ∀ {y b : ℚ} {m : ℤ} (k l : ℤ), Znanstveni y b m → (10 : ℚ) ^ k ≤ y → y < 10 ^ l → k ≤ m ∧ m < l := by
+    intro y b m k l hy h1 h2
+    obtain ⟨h3, h4⟩ := red_velikosti hy
+    have a1 := (zpow_lt_zpow_iff_right₀ (by norm_num : (1 : ℚ) < 10)).1 (h1.trans_lt h4)
+    have a2 := (zpow_lt_zpow_iff_right₀ (by norm_num : (1 : ℚ) < 10)).1 (h3.trans_lt h2)
+    omega
+  obtain ⟨h1, h2⟩ := red_velikosti h
+  have hp : (0 : ℚ) < 10 ^ n := by positivity
+  have e : ∀ k : ℤ, (10 : ℚ) ^ (n + k) = 10 ^ n * 10 ^ k := fun k => zpow_add₀ (by norm_num) n k
+  have e1 := e 1
+  have e2 := e 2
+  have e3 := e 3
+  have f1 := e (-1)
+  have f2 := e (-2)
+  norm_num at e1 e2 e3 f1 f2
+  rw [e1] at h2
+  refine ⟨fun hy => ?_, fun hy => ?_, fun hy => ?_, fun hy => ?_, fun hy => ?_, fun hy => ?_, ?_, ?_, ?_⟩
+  · have := key n (n + 2) hy (by linarith) (by rw [e2]; linarith)
+    omega
+  · have := key (n + -1) (n + 1) hy (by rw [f1]; linarith) (by rw [e1]; linarith)
+    omega
+  · have := key (n + 1) (n + 2) hy (by rw [e1]; linarith) (by rw [e2]; linarith)
+    omega
+  · have := key (n + -1) n hy (by rw [f1]; linarith) (by linarith)
+    omega
+  · have := key (n + 2) (n + 3) hy (by rw [e2]; linarith) (by rw [e3]; linarith)
+    omega
+  · have := key (n + -2) (n + -1) hy (by rw [f2]; linarith) (by rw [f1]; linarith)
+    omega
+  all_goals norm_num [Znanstveni]
+
+example := (napaka_nadstropje (x := 6) (a := 6) (n := 0) (by norm_num [Znanstveni]) 1.2 1).1 (by norm_num [Znanstveni])
 
 /-- Bolj natančno, meji: prava vsota je vedno med vsotama; pri Tini 15 ≤ 17,35 ≤ 18,5.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#meji-tina
@@ -533,6 +559,54 @@ theorem kviz_izraz : EnaStevka 0.52 0.5 ∧ EnaStevka 397 400 ∧ EnaStevka 0.09
     rcases hy with rfl | rfl | rfl <;> norm_num [abs_of_pos, abs_of_neg]
 
 example := kviz_izraz.2.2.2.2.2.2 200 (by simp)
+
+/-- Preveri se 3 (Tina), prvi odgovor: 11 cen, navzdol na pol evra skupaj 16,5. Pri vsaki ceni manjka manj kot 0,5 (lahko 0,49),
+prava vsota je od 16,5 do manj kot 22. Zato »zagotovo dovolj« (20 €) ne sledi: ena taka košarica stane več kot 20, druga manj.
+trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#kviz-tina-spodnja
+besedilo: »Navzdol zaokrožena vsota je spodnja meja. Pri vsakem izdelku lahko manjka skoraj pol evra, zato je prava vsota lahko tudi več kot $20$ €.« -/
+theorem kviz_tina_spodnja : (∀ l, TinaNavzdol l → 16.5 ≤ l.sum ∧ l.sum < 22) ∧
+    (∀ x, navzdol 0.5 x ≤ x ∧ x - navzdol 0.5 x < 0.5) ∧ (1.99 - navzdol 0.5 1.99 = 0.49) ∧
+    (∃ l, TinaNavzdol l ∧ 20 < l.sum) ∧ (∃ l, TinaNavzdol l ∧ l.sum < 20) ∧ ¬ ∀ l, TinaNavzdol l → l.sum ≤ 20 := by
+  have h20 : TinaNavzdol (List.replicate 11 1.9) ∧ 20 < (List.replicate 11 (1.9 : ℚ)).sum := by
+    norm_num [TinaNavzdol, navzdol]
+  refine ⟨?_, fun x => ⟨(meji (by norm_num) x).1, ?_⟩, by norm_num [navzdol], ⟨_, h20⟩,
+    ⟨List.replicate 11 1.5, by norm_num [TinaNavzdol, navzdol]⟩, fun h => absurd (h _ h20.1) (not_le.2 h20.2)⟩
+  · rintro l ⟨h11, h⟩
+    have h1 := (meji_vsote (k := 0.5) (by norm_num) l).1
+    have h2 := vsota_pod (k := 0.5) (by norm_num) l (by rintro rfl; simp at h11)
+    rw [h] at h1 h2
+    rw [h11] at h2
+    norm_num at h2
+    exact ⟨h1, by linarith⟩
+  · have := vsota_pod (k := 0.5) (by norm_num) [x] (by simp)
+    simp at this; linarith
+
+example := kviz_tina_spodnja.1 (List.replicate 11 1.9) (by norm_num [TinaNavzdol, navzdol])
+
+/-- Preveri se 3 (Tina), tretji odgovor: spodnja meja nad zneskom D pomeni, da je denarja zagotovo premalo; 16,5 je pod 20 in
+»zagotovo premalo« ne sledi, saj obstaja taka košarica pod 20.
+trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#kviz-tina-premalo
+besedilo: »Za ta sklep bi morala spodnja meja preseči $20$ €. $16{,}50$ € je pod mejo.« -/
+theorem kviz_tina_premalo : (∀ l : List ℚ, 20 < (l.map (navzdol 0.5)).sum → 20 < l.sum) ∧ (16.5 : ℚ) < 20 ∧
+    ¬ ∀ l, TinaNavzdol l → 20 < l.sum := by
+  refine ⟨fun l h => h.trans_le (meji_vsote (by norm_num) l).1, by norm_num, fun h => ?_⟩
+  obtain ⟨l, h1, h2⟩ := kviz_tina_spodnja.2.2.2.2.1
+  exact absurd (h l h1) (not_lt.2 h2.le)
+
+example := kviz_tina_premalo.1 [21] (by norm_num [navzdol])
+
+/-- Preveri se 3 (Tina), razlaga: navzdol je spodnja meja, ki o »dovolj« ne odloči; zgornja meja (vse navzgor), ki ne preseže D,
+zagotovi, da je denarja dovolj.
+trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#kviz-tina-zgornja
+besedilo: »Zaokroževanje navzdol da spodnjo mejo. Za odločitev »dovolj« Tina potrebuje zgornjo mejo, torej vse cene navzgor.« -/
+theorem kviz_tina_zgornja (l : List ℚ) (D : ℚ) : (l.map (navzdol 0.5)).sum ≤ l.sum ∧
+    ((l.map (navzgor 0.5)).sum ≤ D → l.sum ≤ D) ∧
+    (∃ l₁ l₂, TinaNavzdol l₁ ∧ TinaNavzdol l₂ ∧ l₁.sum ≤ 20 ∧ 20 < l₂.sum) := by
+  obtain ⟨l₂, h1, h2⟩ := kviz_tina_spodnja.2.2.2.1
+  obtain ⟨l₁, h3, h4⟩ := kviz_tina_spodnja.2.2.2.2.1
+  exact ⟨(meji_vsote (by norm_num) l).1, (meji_vsote (by norm_num) l).2.trans, l₁, l₂, h3, h1, h4.le, h2⟩
+
+example := (kviz_tina_zgornja cene 20).2.1 (by norm_num [cene, navzgor])
 
 /-- Preveri se 4, korak 1: 1000 € je 100 000 centov, kar je 10 000 kovancev po 10 centov.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#luka-korak-1

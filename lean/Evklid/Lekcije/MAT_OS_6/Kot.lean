@@ -1,17 +1,18 @@
 /-
 vir: content/lessons/MAT-OS-6/kot.md
-sha256: af4fc5d210dfe2e68d8d0a304b74eaf12c55534099fbb31d09c054ebefefaf3b
+sha256: 029162b81b5c0c33dd10f0b800f2d6213e36e3b164215dac99660966af2dab60
 Model: ravnina je ℂ, `kot A V B` je velikost kota ∠AVB v stopinjah (Mathlibov neusmerjeni kot v radianih, krat 180/π),
 torej kot, ki ni večji od iztegnjenega, kot v lekciji. `poln = 2π` radianov je polni kot. Dva kota, ki
 ju določata kraka VA in VB, sta zasuka v isti smeri (nasprotni smeri urinega kazalca): od VA do VB (`zasuk A V B`, v
 [0°, 360°)) in od VB naprej do VA (`zasukP B V A`, v (0°, 360°]); da skupaj merita 360° in da je eden od njiju ∠AVB, je
 izrek. Večji od njiju je `vecjiKot` (udrti kot pri istih krakih). Vrste kotov so pogoji na velikost (`jeVrste`). `smer x` je
-točka na enotski krožnici v smeri x stopinj. Kota ∠AVB in ∠BVC sta sosednja (`Sosednja`), če je B med krakoma VA in VC
-(B − V je nenegativna kombinacija A − V in C − V) ali če skupaj zajemata iztegnjeni kot ∠AVC. Upogib kolena `upogib S K G` je
+točka na enotski krožnici v smeri x stopinj. Kota ∠AVB in ∠BVC sta sosednja (`Sosednja`), če od VA do VB in od
+VB naprej do VC zasukamo v isti smeri (obakrat v nasprotni smeri urinega kazalca ali obakrat v smeri), vsakič za velikost
+kota: imata skupni krak VB in se ne prekrivata. Enačba ∠AVC = ∠AVB + ∠BVC je dokazana natanko pri vsoti do 180° (pri večji
+vsoti kota skupaj zajemata udrti kot, ∠AVC pa je drugi, manjši kot). Upogib kolena `upogib S K G` je
 kot med podaljškom stegna čez koleno in golenjo (S stegno, K koleno, G golen); da je enak 180° − ∠SKG, je izrek.
 Ni v Leanu: zgodbe in vaje iz fizioterapije kot besedilo; risbe; navodila za merjenje s kotomerom in branje lestvice;
-simulacija; primeri iz telesa v tabeli vrst; »približno«, »videti«; dejstvo, da ∠AVB in ∠VAB nista isti kot (zapis);
-sosednja kota, ki skupaj zajemata več kot 180° (tam enačba ∠AVC = ∠AVB + ∠BVC velja za udrti kot, ne za ∠AVC).
+simulacija; primeri iz telesa v tabeli vrst; »približno«, »videti«; dejstvo, da ∠AVB in ∠VAB nista isti kot (zapis).
 -/
 module
 
@@ -330,8 +331,120 @@ example := (narisi_70 (A := 3 + Complex.I) (V := Complex.I) (by norm_num)).2.1 1
 
 example := (narisi_70 (A := 3 + Complex.I) (V := Complex.I) (by norm_num)).2.2 125 ⟨by norm_num, by norm_num⟩ 2 (by norm_num)
 
-/-- Kota ∠AVB in ∠BVC sta sosednja: poltrak VB je med krakoma VA in VC ali pa razdeli iztegnjeni kot ∠AVC. -/
-def Sosednja (A V B C : ℂ) : Prop := Med A V B C ∨ kot A V C = 180
+/-- Kota ∠AVB in ∠BVC sta sosednja: imata skupni krak VB, od VA do VB in od VB naprej do VC pa zasukamo v isti smeri za velikost
+prvega oziroma drugega kota (prva možnost: v nasprotni smeri urinega kazalca, druga: v smeri), zato se ne prekrivata. -/
+def Sosednja (A V B C : ℂ) : Prop :=
+  (zasuk A V B = kot A V B ∧ zasuk B V C = kot B V C) ∨ (zasuk C V B = kot C V B ∧ zasuk B V A = kot B V A)
+
+/-- Velikost kota ni odvisna od vrstnega reda krakov.
+pomozno -/
+theorem kot_comm (A V B : ℂ) : kot A V B = kot B V A := by rw [kot, kot, EuclideanGeometry.angle_comm]
+
+/-- Velikost kota je absolutna vrednost argumenta količnika krakov.
+pomozno -/
+theorem kot_arg {A V B : ℂ} (hA : A ≠ V) (hB : B ≠ V) : kot A V B = st |((B - V) / (A - V)).arg| := by
+  rw [kot, EuclideanGeometry.angle_comm]
+  simp only [EuclideanGeometry.angle, vsub_eq_sub]
+  rw [Complex.angle_eq_abs_arg (sub_ne_zero.mpr hB) (sub_ne_zero.mpr hA)]
+
+/-- `st` je injektivna: enaki velikosti v stopinjah pomenita enaki velikosti v radianih.
+pomozno -/
+theorem st_inj {x y : ℝ} (h : st x = st y) : x = y := by
+  have hp := Real.pi_pos.ne'
+  rw [st, st] at h
+  field_simp at h
+  linarith
+
+/-- Če je zasuk od VA do VB enak kotu ∠AVB, sta kraka prava, argument količnika krakov pa je nenegativen in enak kotu.
+pomozno -/
+theorem zasuk_je_kot {A V B : ℂ} (h : zasuk A V B = kot A V B) :
+    A ≠ V ∧ B ≠ V ∧ 0 ≤ ((B - V) / (A - V)).arg ∧ kot A V B = st ((B - V) / (A - V)).arg := by
+  have hp := Real.pi_pos
+  have h0 : st (toIcoMod Real.two_pi_pos 0 0) = 0 := by
+    rw [(toIcoMod_eq_self Real.two_pi_pos).mpr ⟨le_rfl, by linarith⟩, st]; simp
+  have h9 : ∀ X Y : ℂ, X = V ∨ Y = V → kot X V Y = 90 := by
+    intro X Y hXY
+    by_contra hn
+    have := kraka_ne_vrh hn
+    exact hXY.elim this.1 this.2
+  have hA : A ≠ V := by
+    intro e
+    rw [h9 A B (Or.inl e), zasuk, e, sub_self, div_zero, Complex.arg_zero, h0] at h
+    norm_num at h
+  have hB : B ≠ V := by
+    intro e
+    rw [h9 A B (Or.inr e), zasuk, e, sub_self, zero_div, Complex.arg_zero, h0] at h
+    norm_num at h
+  have hl := Complex.neg_pi_lt_arg ((B - V) / (A - V))
+  have hk := kot_arg hA hB
+  have h1 : 0 ≤ ((B - V) / (A - V)).arg := by
+    by_contra hn
+    push Not at hn
+    rw [hk, zasuk, ← toIcoMod_add_right Real.two_pi_pos,
+      (toIcoMod_eq_self Real.two_pi_pos).mpr ⟨by linarith, by linarith⟩, abs_of_neg hn] at h
+    linarith [st_inj h]
+  exact ⟨hA, hB, h1, by rw [hk, abs_of_nonneg h1]⟩
+
+/-- Zasuka v isti smeri do skupaj največ 180° se seštejeta.
+pomozno -/
+theorem zasuka_vsota {A V B C : ℂ} (h1 : zasuk A V B = kot A V B) (h2 : zasuk B V C = kot B V C)
+    (hv : kot A V B + kot B V C ≤ 180) : kot A V C = kot A V B + kot B V C := by
+  have hp := Real.pi_pos
+  obtain ⟨hA, hB, p1, k1⟩ := zasuk_je_kot h1
+  obtain ⟨-, hC, p2, k2⟩ := zasuk_je_kot h2
+  have hA' : A - V ≠ 0 := sub_ne_zero.mpr hA
+  have hB' : B - V ≠ 0 := sub_ne_zero.mpr hB
+  have hC' : C - V ≠ 0 := sub_ne_zero.mpr hC
+  rw [k1, k2, st, st, ← add_div, ← add_mul, div_le_iff₀ hp] at hv
+  have h3 : ((B - V) / (A - V)).arg + ((C - V) / (B - V)).arg ≤ π := by linarith
+  have h4 : (C - V) / (A - V) = (B - V) / (A - V) * ((C - V) / (B - V)) := by field_simp
+  rw [k1, k2, kot_arg hA hC, h4,
+    Complex.arg_mul (div_ne_zero hB' hA') (div_ne_zero hC' hB') ⟨by linarith, h3⟩, abs_of_nonneg (by linarith), st, st, st]
+  ring
+
+/-- Smer x je zasuk števila 1 za x stopinj.
+pomozno -/
+theorem smer_exp (x : ℝ) : smer x = Complex.exp ((x * π / 180 : ℝ) * Complex.I) := by
+  rw [Complex.exp_mul_I, smer, Complex.ofReal_cos, Complex.ofReal_sin]
+
+/-- Od smeri x do smeri y (x ≤ y ≤ x + 180) zasukamo za y − x in toliko meri tudi kot.
+pomozno -/
+theorem zasuk_smer {x y : ℝ} (h0 : x ≤ y) (h1 : y - x ≤ 180) :
+    zasuk (smer x) 0 (smer y) = y - x ∧ kot (smer x) 0 (smer y) = y - x := by
+  have hp := Real.pi_pos
+  have hn : ∀ z, smer z ≠ 0 := fun z => by rw [smer_exp]; exact Complex.exp_ne_zero _
+  have ht0 : 0 ≤ (y - x) * π / 180 := div_nonneg (mul_nonneg (by linarith) hp.le) (by norm_num)
+  have ht1 : (y - x) * π / 180 ≤ π := by rw [div_le_iff₀ (by norm_num)]; nlinarith
+  have hq : (smer y - 0) / (smer x - 0) = smer (y - x) := by
+    rw [sub_zero, sub_zero, smer_exp, smer_exp, smer_exp, ← Complex.exp_sub]
+    congr 1; push_cast; ring
+  have ha : (smer (y - x)).arg = (y - x) * π / 180 := by
+    have := Complex.arg_cos_add_sin_mul_I (θ := (y - x) * π / 180) ⟨by linarith, ht1⟩
+    simpa [smer] using this
+  rw [kot_arg (hn x) (hn y), zasuk, hq, ha, abs_of_nonneg ht0,
+    (toIcoMod_eq_self Real.two_pi_pos).mpr ⟨ht0, by linarith⟩, st]
+  constructor <;> field_simp
+
+/-- Smeri 0°, 90° in 180° so točke 1, i in −1.
+pomozno -/
+theorem smer_tocke : smer 0 = 1 ∧ smer 90 = Complex.I ∧ smer 180 = -1 := by
+  have h6 : (90 : ℝ) * π / 180 = π / 2 := by ring
+  have h7 : (180 : ℝ) * π / 180 = π := by ring
+  refine ⟨by simp [smer], ?_, ?_⟩
+  · simp only [smer, h6, Real.cos_pi_div_two, Real.sin_pi_div_two]; simp
+  · simp only [smer, h7, Real.cos_pi, Real.sin_pi]; simp
+
+/-- Kota med smermi x ≤ y ≤ z (vsak do 180°) sta sosednja, tudi če skupaj presežeta 180°.
+pomozno -/
+theorem sosednja_smer {x y z : ℝ} (h1 : x ≤ y) (h2 : y - x ≤ 180) (h3 : y ≤ z) (h4 : z - y ≤ 180) :
+    Sosednja (smer x) 0 (smer y) (smer z) :=
+  Or.inl ⟨(zasuk_smer h1 h2).1.trans (zasuk_smer h1 h2).2.symm, (zasuk_smer h3 h4).1.trans (zasuk_smer h3 h4).2.symm⟩
+
+/-- Poltrak v smeri 38° deli pravi kot med smerema 0° in 90° na sosednja kota.
+pomozno -/
+theorem sosednja_38 : Sosednja 1 0 (smer 38) Complex.I := by
+  have h := sosednja_smer (x := 0) (y := 38) (z := 90) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  rwa [smer_tocke.1, smer_tocke.2.1] at h
 
 /-- Dopolnitev do iztegnjenega kota: ∠AVB + ∠BVC = 180°, če je ∠AVC iztegnjeni.
 pomozno -/
@@ -341,10 +454,9 @@ theorem do_iztegnjenega (A V B C : ℂ) (h : kot A V C = 180) : kot A V B + kot 
   rw [kot, kot, st, st, ← add_div, ← add_mul, ha]
   field_simp
 
-/-- Sosednja kota: če je poltrak VB med krakoma VA in VC ali če je ∠AVC iztegnjeni, je ∠AVC = ∠AVB + ∠BVC.
-trditev: MAT-OS-6/kot#sosednja-kota
-besedilo: »Njuna vsota je kot, ki ga skupaj zajemata: $\angle AVC = \angle AVB + \angle BVC$.« -/
-theorem sosednja_kota (A V B C : ℂ) (hB : B ≠ V) (h : Sosednja A V B C) : kot A V C = kot A V B + kot B V C := by
+/-- Seštevanje brez pogoja na vsoto: če je poltrak VB med krakoma VA in VC ali če je ∠AVC iztegnjeni, je ∠AVC = ∠AVB + ∠BVC.
+pomozno -/
+theorem med_vsota (A V B C : ℂ) (hB : B ≠ V) (h : Med A V B C ∨ kot A V C = 180) : kot A V C = kot A V B + kot B V C := by
   rcases h with ⟨s, t, hs, ht, hst⟩ | h
   · have hy : B - V ≠ 0 := sub_ne_zero.mpr hB
     have hm : B - V ∈ Submodule.span NNReal {A - V, C - V} := by
@@ -356,6 +468,24 @@ theorem sosednja_kota (A V B C : ℂ) (hB : B ≠ V) (h : Sosednja A V B C) : ko
     rw [kot, kot, kot, hk, st, st, st]
     ring
   · rw [h, do_iztegnjenega A V B C h]
+
+/-- Sosednja kota: vsota je kot ∠AVC, ki ga skupaj zajemata, natanko tedaj, ko ne presega 180°. Pogoj je potreben: pri kotih
+100° in 100° je vsota 200°, ∠AVC pa je le 160°.
+trditev: MAT-OS-6/kot#sosednja-kota
+besedilo: »Njuna vsota je kot, ki ga skupaj zajemata: $\angle AVC = \angle AVB + \angle BVC$ (če vsota ne presega $180^\circ$).« -/
+theorem sosednja_kota (A V B C : ℂ) (h : Sosednja A V B C) :
+    kot A V C = kot A V B + kot B V C ↔ kot A V B + kot B V C ≤ 180 := by
+  refine ⟨fun he => he ▸ (kot_meje A V C).2, fun hv => ?_⟩
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact zasuka_vsota h1 h2 hv
+  · rw [kot_comm A V B, kot_comm B V C] at hv ⊢
+    rw [kot_comm A V C, zasuka_vsota h1 h2 (by linarith)]
+    ring
+
+example : kot (smer 0) 0 (smer 200) ≠ kot (smer 0) 0 (smer 100) + kot (smer 100) 0 (smer 200) := by
+  rw [Ne, sosednja_kota _ _ _ _ (sosednja_smer (by norm_num) (by norm_num) (by norm_num) (by norm_num)),
+    (zasuk_smer (by norm_num) (by norm_num)).2, (zasuk_smer (by norm_num) (by norm_num)).2]
+  norm_num
 
 /-- Poltrak v smeri x (0 ≤ x ≤ 90) je med smerema 0° in 90°.
 pomozno -/
@@ -399,12 +529,13 @@ theorem kot_I : kot 1 0 Complex.I = 90 := by
 /-- Kot od smeri x do 90° meri 90 − x.
 pomozno -/
 theorem kot_smer_I {x : ℝ} (h0 : 0 < x) (h1 : x ≤ 90) : kot (smer x) 0 Complex.I = 90 - x := by
-  have h := sosednja_kota 1 0 (smer x) Complex.I (smer_ne h0 (by linarith)) (Or.inl (med_smer h0.le h1))
+  have h := med_vsota 1 0 (smer x) Complex.I (smer_ne h0 (by linarith)) (Or.inl (med_smer h0.le h1))
   rw [kot_I, kot_smer h0.le (by linarith)] at h
   linarith
 
-example := sosednja_kota 1 0 (smer 38) Complex.I (smer_ne (by norm_num) (by norm_num))
-  (Or.inl (med_smer (by norm_num) (by norm_num)))
+example : kot 1 0 Complex.I = kot 1 0 (smer 38) + kot (smer 38) 0 Complex.I :=
+  (sosednja_kota 1 0 (smer 38) Complex.I sosednja_38).2
+    (by rw [kot_smer (by norm_num) (by norm_num), kot_smer_I (by norm_num) (by norm_num)]; norm_num)
 
 /-- Do iztegnjenega kota manjka 180 − α (kot med drugim krakom in podaljškom prvega: V je med A in A'). Kraka kota α =
 ∠AVB, 0 < α < 180, določata še drugi, večji kot (zasuk po drugi strani, `vecjiKot`), ki meri 360 − α in je udrti.
@@ -428,7 +559,7 @@ theorem kot_neg_one : kot 1 0 (-1) = 180 := by
 
 example := manjka_do_180 1 0 Complex.I (-1) (by norm_num) kot_neg_one (by rw [kot_I]; norm_num) (by rw [kot_I]; norm_num)
 
-example := sosednja_kota 1 0 (smer 125) (-1) (smer_ne (by norm_num) (by norm_num)) (Or.inr kot_neg_one)
+example := med_vsota 1 0 (smer 125) (-1) (smer_ne (by norm_num) (by norm_num)) (Or.inr kot_neg_one)
 
 /-- Upogib in kot v kolenu: α = 180 − u.
 trditev: MAT-OS-6/kot#upogib-kot
@@ -492,29 +623,28 @@ theorem primer1_odgovor :
 
 /-! ## Primer 2 -/
 
-/-- Primer 2, formula: vsota sosednjih kotov in kot, ki manjka do iztegnjenega.
+/-- Primer 2, formula: vsota sosednjih kotov (če ne presega 180°) in kot, ki manjka do iztegnjenega.
 trditev: MAT-OS-6/kot#primer-2-formula
 besedilo: »vsota sosednjih kotov: $\angle AVC = \angle AVB + \angle BVC$; do iztegnjenega manjka $180^\circ - \angle AVC$« -/
-theorem primer2_formula (A V B C : ℂ) (hB : B ≠ V) (h : Sosednja A V B C) :
+theorem primer2_formula (A V B C : ℂ) (h : Sosednja A V B C) (hv : kot A V B + kot B V C ≤ 180) :
     kot A V C = kot A V B + kot B V C ∧ ∀ x : ℝ, kot A V C + x = 180 ↔ x = 180 - kot A V C :=
-  ⟨sosednja_kota A V B C hB h, fun x => by constructor <;> intro h <;> linarith⟩
+  ⟨(sosednja_kota A V B C h).2 hv, fun x => by constructor <;> intro h <;> linarith⟩
 
-example := primer2_formula 1 0 (smer 38) Complex.I (smer_ne (by norm_num) (by norm_num))
-  (Or.inl (med_smer (by norm_num) (by norm_num)))
+example := primer2_formula 1 0 (smer 38) Complex.I sosednja_38
+  (by rw [kot_smer (by norm_num) (by norm_num), kot_smer_I (by norm_num) (by norm_num)]; norm_num)
 
 /-- Primer 2, korak 1 (in 2): ∠AVC = 38 + 52 = 90, kot je pravi.
 trditev: MAT-OS-6/kot#primer-2-vsota
 besedilo: »Sosednja kota seštejemo: $\angle AVC = 38^\circ + 52^\circ = 90^\circ$.« -/
-theorem primer2_vsota (A V B C : ℂ) (hB : B ≠ V) (h : Sosednja A V B C) (h1 : kot A V B = 38) (h2 : kot B V C = 52) :
+theorem primer2_vsota (A V B C : ℂ) (h : Sosednja A V B C) (h1 : kot A V B = 38) (h2 : kot B V C = 52) :
     kot A V C = 38 + 52 ∧ (38 : ℝ) + 52 = 90 ∧ jeVrste (kot A V C) .pravi := by
-  have h3 := sosednja_kota A V B C hB h
+  have h3 := (sosednja_kota A V B C h).2 (by rw [h1, h2]; norm_num)
   rw [h1, h2] at h3
   refine ⟨h3, by norm_num, ?_⟩
   rw [h3]
   norm_num [jeVrste]
 
-example := primer2_vsota 1 0 (smer 38) Complex.I (smer_ne (by norm_num) (by norm_num))
-  (Or.inl (med_smer (by norm_num) (by norm_num))) (kot_smer (by norm_num) (by norm_num))
+example := primer2_vsota 1 0 (smer 38) Complex.I sosednja_38 (kot_smer (by norm_num) (by norm_num))
   (by rw [kot_smer_I (by norm_num) (by norm_num)]; norm_num)
 
 /-- Primer 2, korak 3.
@@ -607,22 +737,22 @@ theorem povzetek_stopinja :
 
 example := povzetek_stopinja.2 1 0 Complex.I 3 2 (by norm_num) (by norm_num)
 
-/-- Povzetek: vsota sosednjih kotov; kotu α = ∠AVB do iztegnjenega ∠AVA' manjka ∠BVA' = 180 − α; drugi kot pri istih krakih
+/-- Povzetek: vsota sosednjih kotov, če ne presega 180°; kotu α = ∠AVB do iztegnjenega ∠AVA' manjka ∠BVA' = 180 − α; drugi kot pri istih krakih
 meri 360 − α in je udrti, če je 0 < α < 180.
 trditev: MAT-OS-6/kot#povzetek-racunanje
-besedilo: »Sosednja kota seštejemo: $\angle AVC = \angle AVB + \angle BVC$. Do iztegnjenega manjka $180^\circ - \alpha$, udrti kot pri istih krakih meri $360^\circ - \alpha$.« -/
+besedilo: »Sosednja kota seštejemo: $\angle AVC = \angle AVB + \angle BVC$ (če vsota ne presega $180^\circ$). Do iztegnjenega manjka $180^\circ - \alpha$, udrti kot pri istih krakih meri $360^\circ - \alpha$.« -/
 theorem povzetek_racunanje (A V B C A' : ℂ) (hB : B ≠ V) (h : Sosednja A V B C) (hA' : kot A V A' = 180) :
-    kot A V C = kot A V B + kot B V C ∧ kot B V A' = 180 - kot A V B ∧ vecjiKot A V B = 360 - kot A V B ∧
+    (kot A V C = kot A V B + kot B V C ↔ kot A V B + kot B V C ≤ 180) ∧ kot B V A' = 180 - kot A V B ∧ vecjiKot A V B = 360 - kot A V B ∧
       (0 < kot A V B ∧ kot A V B < 180 ↔ jeVrste (vecjiKot A V B) .udrti) := by
   have hA : A ≠ V := (kraka_ne_vrh (by rw [hA']; norm_num)).1
   have h3 := vecji_kot hA hB
-  refine ⟨sosednja_kota A V B C hB h, by linarith [do_iztegnjenega A V B A' hA'], h3, ?_⟩
+  refine ⟨sosednja_kota A V B C h, by linarith [do_iztegnjenega A V B A' hA'], h3, ?_⟩
   rw [h3]
   simp only [jeVrste]
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
 example := povzetek_racunanje 1 0 (smer 38) Complex.I (-1) (smer_ne (by norm_num) (by norm_num))
-  (Or.inl (med_smer (by norm_num) (by norm_num))) kot_neg_one
+  sosednja_38 kot_neg_one
 
 /-! ## Drugače -/
 
