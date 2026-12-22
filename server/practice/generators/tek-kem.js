@@ -898,9 +898,13 @@ export const TEK_KEM = [
         };
       }
       const ACID = [["ocetna kislina", "CH3COOH", 1.8e-5, "1{,}8 \\cdot 10^{-5}", "ocetne kisline"], ["mravljična kislina", "HCOOH", 1.8e-4, "1{,}8 \\cdot 10^{-4}", "mravljične kisline"], ["fluorovodikova kislina", "HF", 6.8e-4, "6{,}8 \\cdot 10^{-4}", "fluorovodikove kisline"], ["dušikova(III) kislina", "HNO2", 4.5e-4, "4{,}5 \\cdot 10^{-4}", "dušikove(III) kisline"], ["benzojska kislina", "C6H5COOH", 6.3e-5, "6{,}3 \\cdot 10^{-5}", "benzojske kisline"]];
-      const [an, af, Ka, KaT, aGen] = r.pick(ACID);
+      // Benzojska kislina je slabo topna (0,03 mol/L): na 2. ravni manjša koncentracija, za pufer mlečna kislina.
+      const kislina = r.pick(ACID);
+      const benzojska = kislina[1] === "C6H5COOH";
+      const [an, af, Ka, KaT, aGen] = benzojska && level === 3 ? ["mlečna kislina", "CH3CH(OH)COOH", 1.4e-4, "1{,}4 \\cdot 10^{-4}", "mlečne kisline"] : kislina;
       if (level === 2) {
-        const c = r.pick([0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]);
+        const c0 = r.pick([0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]);
+        const c = benzojska ? Math.min(c0, 0.02) : c0;
         const x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
         const pH = -lg(x);
         const approx = -lg(Math.sqrt(Ka * c));

@@ -86,6 +86,10 @@ const lin = (tab, x) => {
   return tab[tab.length - 1][1];
 };
 
+// Delež višine zaslona za številke (pisava s stalno širino znaka 0,6): največ »najvec«, da vse števke ostanejo na zaslonu
+// (pH 13,70 ali štoparica nad 100 s; prej je prva števka padla na okvir in 13,70 se je bralo 3,70).
+export const velikostStevilk = (txt, sirina, visina, najvec) => Math.min(najvec, sirina / (0.61 * visina * Math.max(1, String(txt).length)));
+
 class Oder {
   constructor(svg, paket, okna) {
     this.svg = svg; this.p = paket; this.okna = okna; this.n = 0;
@@ -112,7 +116,17 @@ class Oder {
   }
   slika(ime, parent, extra = {}) {
     const m = this.p.meta.sloji[ime];
-    return s("image", { href: this.p.url(ime), x: m.x, y: m.y, width: m.w, height: m.h, preserveAspectRatio: "none", ...extra }, parent);
+    const slika = s("image", { href: this.p.url(ime), x: m.x, y: m.y, width: m.w, height: m.h, preserveAspectRatio: "none", ...extra }, parent);
+    slika.addEventListener("error", () => this.napaka?.()); // sloj se ni naložil: namesto nepopolne fotografije risba
+    return slika;
+  }
+  // Skupina z mehkim robom izreza sloja »ime« (rob in zabris v enotah risbe): meja izreza se ne vidi kot pravokotnik.
+  mehko(ime, parent, rob = 1.5, zabris = rob / 2) {
+    const m = this.p.meta.sloji[ime], id = this.id("m"), fid = this.id("g");
+    s("feGaussianBlur", { stdDeviation: zabris }, s("filter", { id: fid, x: -0.2, y: -0.2, width: 1.4, height: 1.4 }, this.defs));
+    const mk = s("mask", { id, maskUnits: "userSpaceOnUse", x: m.x, y: m.y, width: m.w, height: m.h }, this.defs);
+    s("rect", { x: m.x + rob, y: m.y + rob, width: m.w - 2 * rob, height: m.h - 2 * rob, fill: "#fff", filter: `url(#${fid})` }, mk);
+    return s("g", { mask: `url(#${id})` }, parent);
   }
   izrez(x, y, w, hh, parent) {
     const id = this.id("c");
@@ -151,11 +165,25 @@ class Oder {
 // ---------------------------------------------------------------- krmilnik za en poskus
 // fotoPoskus(ime, svg, el, ponovno): risi(narisi) → true, če je fotografija narisana; false → motor nariše risbo.
 export function fotoPoskus(poskus, svg, el, ponovno, okna) {
-  let oder = null, cakam = false;
+  // pokvarjen: sloj manjka (npr. brez povezave) → risba do naslednjega vklopa; znova: po neuspelem nalaganju šele čez 10 s (motorji rišejo do 10-krat na sekundo)
+  let oder = null, cakam = false, pokvarjen = false, znova = 0, kazi = () => {};
   const zacni = () => {
-    if (oder || cakam || !fotoVklopljen()) return;
+    if (oder || cakam || pokvarjen || Date.now() < znova || !fotoVklopljen()) return;
     cakam = true;
-    nalozi(poskus).then((p) => { oder = new Oder(svg, p, okna); cakam = false; ponovno(); }, () => { cakam = false; });
+    nalozi(poskus).then((p) => {
+      const moj = (oder = new Oder(svg, p, okna));
+      moj.napaka = () => {
+        if (oder !== moj) return; // pozna napaka že zamenjane fotografije
+        moj.g.remove(); // nekateri motorji počistijo le svojo plast, fotografija bi ostala čez risbo
+        oder = null;
+        pokvarjen = true;
+        paketi.delete(poskus);
+        kazi();
+        ponovno();
+      };
+      cakam = false;
+      ponovno();
+    }, () => { cakam = false; znova = Date.now() + 10000; });
   };
   if (el) {
     queueMicrotask(() => {
@@ -165,8 +193,8 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       const napis = h("span", {}, t("sim.lab.foto"));
       const btn = h("button", { type: "button", class: "lab-foto-gumb", "aria-pressed": String(fotoIzbran()), html: icon("camera") }, napis);
       prevodi.then(() => (napis.textContent = t("sim.lab.foto"))); // gumb lahko nastane, preden je i18n.js naložen
-      const kazi = () => btn.setAttribute("aria-pressed", String(fotoIzbran()));
-      btn.addEventListener("click", () => { pisi(fotoIzbran() ? "0" : "1"); kazi(); zacni(); ponovno(); });
+      kazi = () => btn.setAttribute("aria-pressed", String(fotoIzbran() && !pokvarjen));
+      btn.addEventListener("click", () => { pisi(fotoIzbran() && !pokvarjen ? "0" : "1"); pokvarjen = false; znova = 0; kazi(); zacni(); ponovno(); });
       ctl.prepend(btn);
     });
   }
@@ -174,7 +202,7 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
   return {
     get pripravljen() { return !!oder && fotoVklopljen(); },
     risi(narisi) {
-      if (!fotoVklopljen()) return svg.classList.remove("lab-foto-on"), false;
+      if (!fotoVklopljen()) return oder?.g.remove(), svg.classList.remove("lab-foto-on"), false;
       if (!oder) return svg.classList.remove("lab-foto-on"), zacni(), false;
       oder.zacni();
       svg.classList.add("lab-foto-on");

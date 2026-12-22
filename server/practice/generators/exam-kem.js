@@ -460,7 +460,8 @@ export const EXAM_KEM = [
         const v = r.int(0, 2);
         if (v === 0) {
           const [base, z] = r.pick([["NaOH", 1], ["KOH", 1], ["Ba(OH)_2", 2], ["Ca(OH)_2", 2]]);
-          const c = r.pick([0.001, 0.002, 0.005, 0.01, 0.02, 0.05]);
+          const c0 = r.pick([0.001, 0.002, 0.005, 0.01, 0.02, 0.05]);
+          const c = base === "Ca(OH)_2" ? Math.min(c0, 0.02) : c0; // nasičena raztopina Ca(OH)₂ ima približno 0,02 mol/L
           const pOH = -lg(z * c), pH = 14 - pOH;
           return task({
             text: L(`What is the pH of a ${en(c)} mol/L $\\mathrm{${base}}$ solution at 25 °C (complete dissociation)?`, `25 °C पर ${en(c)} mol/L $\\mathrm{${base}}$ विलयन का pH कितना है (पूर्ण वियोजन मानिए)?`) + roundToL(2, lang),

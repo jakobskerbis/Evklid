@@ -1149,7 +1149,7 @@ export const MAT_GENERATORS = [
             [c - a, "Dolžin ne odštevaš neposredno: odštej kvadrata in koreni."],
             [c * c - a * a, "Pozabil si koreniti razliko kvadratov."],
           ]),
-          hint: "Lestev je hipotenuza. Kateto izračunaš s $b^2 = c^2 - a^2$.",
+          hint: "Lestev je hipotenuza. Kateto izračunaš z $b^2 = c^2 - a^2$.",
           data: { given: [dat("c", `${c}`, "dm"), dat("a", `${a}`, "dm")], find: ["b"] },
           formula: ["c^2 = a^2 + b^2", "b = \\sqrt{c^2 - a^2}"],
           solution: `Lestev je hipotenuza $c$, razdalja od stene in višina sta kateti.\n${eqs("b", "\\sqrt{c^2 - a^2}", `\\sqrt{(${qty(c, "dm")})^2 - (${qty(a, "dm")})^2}`, `\\sqrt{${qty(c * c, "dm²")} - ${qty(a * a, "dm²")}}`, `\\sqrt{${qty(c * c - a * a, "dm²")}}`, res(b, 2, "dm"))}`,
@@ -1248,7 +1248,7 @@ export const MAT_GENERATORS = [
       return {
         text: `Reši enačbo: $${eq}$`,
         answer: withMistakes({ type: "number", value: x }, [
-          [(c - b + m) / k, "Pri odpravi oklepaja z številom pomnoži vsak člen v oklepaju."],
+          [(c - b + m) / k, "Pri odpravi oklepaja s številom pomnoži vsak člen v oklepaju."],
           [(c - b) / k - m, "Ko število preneseš na drugo stran, mu spremeniš predznak."],
         ]),
         hint: "Najprej odpravi oklepaj (vsak člen v oklepaju pomnoži s številom pred njim).",
@@ -1578,7 +1578,7 @@ export const MAT_GENERATORS = [
             [-k, "Preveri predznak: ali premica narašča ali pada?"],
             [n, "To je začetna vrednost (presečišče z osjo y), ne naklon."],
           ]),
-          hint: "Poišči dve točki na premici z celimi koordinatami. Za koliko se spremeni $y$, ko se $x$ poveča za 1?",
+          hint: "Poišči dve točki na premici s celimi koordinatami. Za koliko se spremeni $y$, ko se $x$ poveča za 1?",
           data: { given: ["f(x) = kx + n\\ (\\text{graf na sliki})"], find: ["k"] },
           formula: "k = \\dfrac{\\Delta y}{\\Delta x}",
           solution: `Premica gre skozi $(${x0}, ${f(x0)})$ in $(${x0 + 1}, ${f(x0 + 1)})$: ko se $x$ poveča za $1$, se $y$ spremeni za $${k}$.\n$k = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{${f(x0 + 1)} - ${par(f(x0))}}{${x0 + 1} - ${par(x0)}} = \\dfrac{${k}}{1} = ${k}$`,
