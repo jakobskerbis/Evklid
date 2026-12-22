@@ -702,6 +702,7 @@ export function zgradi(THREE, ctx = {}) {
   del("osmoza", "Vstop vode z osmozo", "Molekule vode prehajajo iz prsti skozi steno in membrano v celico, ker je v celici manj vode kot zunaj.", "#2f86ff",
     [molekule], poti[3].pot.getPointAt(0.42).toArray());
 
+  group.userData.preizkus = { fCel, fVak, zrna, polmerZrna, ionSez, nZunaj, poti, J, ea, eb, ec, SK, B2, AX, AY, L, RL };
   // Ves prizor pomanjšamo in poravnamo na sredino, da gresta v kader tudi skorja in prst.
   {
     const M = new THREE.Matrix4().makeScale(0.89, 0.89, 0.89).setPosition(-SR.x * 0.89, -SR.y * 0.89, 0.12);

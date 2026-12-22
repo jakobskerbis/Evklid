@@ -296,6 +296,7 @@ export function zgradi(THREE, ctx = {}) {
     sosedje.add(new THREE.Mesh(zdruzi(pov, true), mat(0xffffff, { vertexColors: true, roughness: 0.55, side: THREE.DoubleSide })), new THREE.Mesh(zdruzi(rez, true), sosRezMat), kapS);
   }
   svet.add(sosedje);
+  svet.userData.sosede = { SOS, izhod, sredCel, RSM, ZUNAJ };
 
   // ---------- drobni deli v pasu citoplazme in na membrani (primerki; postavi() jim le premakne lego) ----------
   const nadZun = (d) => !vIzrezu(d, { x: 0.05, y: -0.05, z: -0.05 });

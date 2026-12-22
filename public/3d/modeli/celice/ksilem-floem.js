@@ -604,6 +604,7 @@ export function zgradi(THREE, ctx = {}) {
       for (let i = kand.length - 1; i >= 0; i--) { const k = kand[i]; k[2] = Math.min(k[2], Math.hypot(k[0] - x, k[1] - z) - r); if (k[2] < 0.0135) { kand[i] = kand[kand.length - 1]; kand.pop(); } }
     }
   }
+  group.userData.preizkus = { TKIVO, spredaj: [[xV1, rV1], [xV2, rV2], [xT1, rT], [xT2, rT], [xS1, rS], [xC1, rC], [xS2, rS], [xC2, rC]], TRAH, W_X, KW };
   // cela celica v ozadju: stena, prerezana konca (obroč stene, v njem svetlina ali živa vsebina)
   const tkivoM = {};
   const BT = { lesna: [0xa9642c, 0xe0a254, 0x2a140a], floemska: [0xc9bf8e, 0xf1ead0, 0x3a3420], parenhim: [0x9cc060, 0xc4e07c, 0] };

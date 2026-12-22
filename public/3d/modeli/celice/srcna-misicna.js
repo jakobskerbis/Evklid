@@ -542,6 +542,8 @@ export function zgradi(THREE, ctx = {}) {
     kapilara: "#f0b0b0", eritrociti: "#d03a3a", endomizij: "#efe3cc",
   }));
 
+  group.userData.preizkus = { SAR, RD, RV, PR, sled, LEGE, fMreza, stran, DISKI, stiki, dezm, mitKos, jedra, RJ, KAPS, CELE, KON };
+
   return {
     group,
     deli,
