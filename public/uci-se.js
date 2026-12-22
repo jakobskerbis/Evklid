@@ -25,6 +25,7 @@ let full = null; // { el, frame } odprt atlas ali model čez cel zaslon
 let fromLesson = false; // poskus je odprla povezava v lekciji: tipka Nazaj vrne v lekcijo
 let from3d = null; // { id, open }: lekcija iz 3D modela (»Lekcija«): tipka Nazaj iz nje spet odpre model
 let fromLab = null; // id lekcije, ki jo je odprla tema v poskusu (»Odpri temo v učbeniku«): tipka Nazaj iz nje vrne v poskus
+let fromTopic = null; // { id, ime, nazaj }: lekcija s strani teme ali ob nalogi (naloga-ux.js): ← in Nazaj vrneta tja (UX-128)
 
 function read() {
   if (UCI_ODPRI_UCBENIK) return "textbook";
@@ -61,7 +62,7 @@ export function setUciTab(name) {
   if (!UCI_TABS.includes(name)) return;
   if (name !== "textbook" && tab === "textbook") D?.stopReading?.(); // branje lekcije na glas ne teče naprej skrito
   if (name !== "lab") fromLesson = false;
-  if (name !== "textbook") (fromLab = null), (from3d = null);
+  if (name !== "textbook") (fromLab = null), (from3d = null), (fromTopic = null);
   tab = name;
   save(name);
   for (const b of document.querySelectorAll("[data-uci-tab]")) {
@@ -176,6 +177,8 @@ export function uciBack({ textbookBack, labBack, lessonId = undefined }) {
     z.open();
     return true;
   }
+  // Odprt seznam »Gradiva ▾« zapre Nazaj najprej sam (textbookBack).
+  if (tab === "textbook" && vrnitevLekcije(lessonId) && !document.querySelector(".tb-gr-menu.open")) return nazajNaNalogo(lessonId);
   if (tab === "textbook") {
     // Le iz iste lekcije (lessonId iz app.js); drugo lekcijo, odprto prek kazala, zapre običajno.
     const izLab = fromLab && (lessonId === undefined || lessonId === fromLab);
@@ -205,6 +208,7 @@ const LEKCIJA_ID = /^[A-Z0-9]+(-[A-Z0-9]+)+\/[a-z0-9-]+$/;
 export function lekcijaIz3d(id, odpri = null) {
   if (!LEKCIJA_ID.test(id || "")) return false;
   fromLab = null;
+  fromTopic = null;
   from3d = typeof odpri === "function" ? { id, open: odpri } : null;
   D?.openLesson?.(id);
   return true;
@@ -235,11 +239,27 @@ export function vrnitev3d(naslov, oznaka) {
   return { oznaka: ime || t("a3.hubTitle"), open: () => open3d(id, ime, Object.keys(param).length ? param : null) };
 }
 
+/** Lekcija, odprta s strani teme ali ob nalogi: vrnitev velja le iz iste lekcije. v = { id, ime, nazaj }. */
+export function lessonFromTopic(v) {
+  fromTopic = v?.id && typeof v.nazaj === "function" ? v : null;
+}
+/** Ime teme za gumb ← v glavi lekcije (textbook.js), če je lekcijo odprla naloga; sicer null. */
+export const vrnitevLekcije = (id) => (id && fromTopic?.id === id ? fromTopic.ime : null);
+/** Zapre lekcijo in pokaže nalogo; lekcija ostane odprta v Učbeniku. Vrne false, če lekcije ni odprla naloga. */
+export function nazajNaNalogo(id) {
+  if (!vrnitevLekcije(id)) return false;
+  const { nazaj } = fromTopic;
+  fromTopic = null;
+  nazaj();
+  return true;
+}
+
 /** Pogled »Uči se« je zaprt (premično okno ali drug pogled): okvir 3D se zapre, da ne porablja grafične kartice. */
 export function leaveUci() {
   fromLesson = false;
   fromLab = null;
   from3d = null;
+  fromTopic = null;
   close3d();
 }
 

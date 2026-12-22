@@ -176,6 +176,7 @@ const openTopic = (id, ...a) => {
   return vad("openTopic")(id, ...a);
 };
 const nextPractice = vad("nextPractice");
+const vadiTemo = vad("vadiTemo"); // tema z nalogo ali testom predznanja na vrhu (»Vadi«)
 const learnWithTutor = vad("learnWithTutor");
 const startSession = vad("startSession");
 const loadCompetition = (...a) => {
@@ -3686,7 +3687,7 @@ document.addEventListener("click", (e) => {
 wireDanes({
   state,
   start: startSession,
-  topic: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())),
+  topic: (id) => (setBack("path"), vadiTemo(id)),
   save: (st, settings, yes) =>
     api(`/api/students/${st.id}`, { method: "PUT", body: { settings } })
       .then((u) => (studentUpdated(u), yes && currentView === "path" && loadPath()))
@@ -3710,7 +3711,7 @@ async function loadProgress() {
       st.settings.goal_reminder && st.settings.goal_date ? `<div class="goal-reminder preview">${reminderCardHtml(st, { preview: true })}</div>` : ""
     }`;
   const p = await api(`/api/students/${state.student.id}/progress`);
-  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
+  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), vadiTemo(id)) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
   // Delovni list za doma iz šibkih tem (iz nalog v Vadnici; strežnik pove, če je zaklenjen).
   const sheetBtn = $("#weak-sheet");
   $("#weak-sheet-msg").hidden = true;
@@ -4044,7 +4045,7 @@ function showTestPrep(edit = false) {
     (m) =>
       m.odpri(
         {
-          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, nextPractice, learnWithTutor, openLesson,
+          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, vadiTemo, nextPractice, learnWithTutor, openLesson,
           getStudent: () => state.student,
           pathKey: () => state.pathKey,
           box: () => $("#topic-content"),
@@ -4808,7 +4809,7 @@ initTextbook({
   renderMath,
   escapeHtml,
   getStudent: () => state.student,
-  openTopic,
+  openTopic, vadiTemo,
   nextPractice,
   learnWithTutor,
   showView,
@@ -4848,7 +4849,7 @@ initOpen({
   },
   openFormulas: () => openFromTutor({ view: "graph", mode: "formulas" }),
   openGraph: (exprs) => openGraphOverlay(exprs, t("nav.chat")),
-  openPractice: (id) => (setBack("path"), openTopic(id).then((x) => !x && currentView === "topic" && state.topic?.id === id && $("#t-practice") && nextPractice())), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
+  openPractice: (id) => (setBack("path"), vadiTemo(id)), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
   openCalc: (mode) => openFromTutor({ view: "graph", mode: mode || (calcSubject() === "KEM" ? "pse" : null) }), // kalkulator iz pogovora (P1-9 A); brez načina kot gumb v glavi
 });
 

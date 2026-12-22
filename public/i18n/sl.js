@@ -329,7 +329,7 @@ export default {
   "topic.confirmKnown": "Res znaš to temo? Označena bo kot osvojena in se bo pojavljala pri ponavljanju.",
   "topic.markedKnown": "Tema je označena kot osvojena.",
   "topic.startMsg": "Začniva s temo: {name}.",
-  "task.loadError": "Naloge nisem mogel naložiti ({msg}). Preveri povezavo in poskusi znova.",
+  "task.loadError": "Naloge nisem mogel naložiti: {msg}",
   "task.example": "Rešen zgled",
   "task.yourTurn": "Zdaj ti",
   "task.solution": "Rešitev",
@@ -459,7 +459,7 @@ export default {
 
   // tekmovanja
   "comp.title": "Tekmovanja",
-  "comp.loadError": "Tekmovanj nisem mogel naložiti ({msg}).",
+  "comp.loadError": "Tekmovanj nisem mogel naložiti: {msg}",
   "comp.os": "Osnovna šola",
   "comp.ss": "Srednja šola",
   "comp.intro": "Samo težje naloge v slogu tekmovanj: <b>{list}</b>. Naloge sestavi aplikacija po zgledu tekmovalnih nalog, zato niso kopije preteklih tekmovanj.",
@@ -1234,7 +1234,7 @@ export default {
   "exam.hard": "Preglej rešitve in vadi teme, pri katerih si izgubil točke.",
   "exam.back": "Nazaj na izpite",
   "exam.penaltyPts": "napačno: {n}",
-  "exam.loadError": "Izpitov nisem mogel naložiti ({msg}). Poskusi znova.",
+  "exam.loadError": "Izpitov nisem mogel naložiti: {msg}",
   "pp.loadError": "Preteklih pol nisem mogel naložiti ({msg}). Poskusi znova.",
   "nav.examsSi": "NPZ in matura",
   "exam.meSub": "Pripravljenost, poskusni izpit in pretekle pole",
