@@ -186,12 +186,13 @@ example := perioda (a := 2) (m := 7) (p := 3) (by decide) 33 1
 trditev: MAT-TEK-SS/kongruence#potence-sedem
 besedilo: »Ker je $7^4 \equiv 1 \pmod{10}$, je $7^{n+4} = 7^n \cdot 7^4 \equiv 7^n$. Ostanki se ponavljajo s **periodo** $4$. Eksponent zato delimo s $4$: $222 = 4 \cdot 55 + 2$, torej $7^{222} \equiv 7^2 \equiv 9 \pmod{10}$.« -/
 theorem potence_sedem :
-    ((7 : ℤ) ^ 1 % 10 = 7 ∧ (7 : ℤ) ^ 2 % 10 = 9 ∧ (7 : ℤ) ^ 3 % 10 = 3 ∧ (7 : ℤ) ^ 4 % 10 = 1 ∧
+    ((7 : ℤ) ^ 1 = 7 ∧ (7 : ℤ) ^ 2 = 49 ∧ (7 : ℤ) ^ 3 = 343 ∧ (7 : ℤ) ^ 4 = 2401 ∧ (7 : ℤ) ^ 5 = 16807) ∧
+      ((7 : ℤ) ^ 1 % 10 = 7 ∧ (7 : ℤ) ^ 2 % 10 = 9 ∧ (7 : ℤ) ^ 3 % 10 = 3 ∧ (7 : ℤ) ^ 4 % 10 = 1 ∧
       (7 : ℤ) ^ 5 % 10 = 7) ∧ 7 ^ 4 ≡ 1 [ZMOD 10] ∧
       (∀ n : ℕ, (7 : ℤ) ^ (n + 4) = 7 ^ n * 7 ^ 4 ∧ 7 ^ (n + 4) ≡ 7 ^ n [ZMOD 10]) ∧
       222 = 4 * 55 + 2 ∧ 7 ^ 222 ≡ 7 ^ 2 [ZMOD 10] ∧ 7 ^ 2 ≡ 9 [ZMOD 10] := by
   have h : 7 ^ 4 ≡ 1 [ZMOD 10] := by decide
-  refine ⟨by norm_num, h, fun n => ⟨pow_add _ _ _, ?_⟩, by norm_num, perioda h 55 2, by decide⟩
+  refine ⟨by norm_num, by norm_num, h, fun n => ⟨pow_add _ _ _, ?_⟩, by norm_num, perioda h 55 2, by decide⟩
   have := perioda h 1 n
   rwa [mul_one, add_comm] at this
 
@@ -294,6 +295,27 @@ theorem tabela_KO :
   · rw [(kvadratni_ostanki 10 (by norm_num)).2,
       show (Finset.Ico (0 : ℤ) 10).image (fun r => r ^ 2 % 10) = {0, 1, 4, 5, 6, 9} by decide]
     simp
+
+/-- Vrstica tabele za modul 8: kvadratni ostanki so 0, 1, 4; od ostankov 0, …, 7 kvadrat ne da natanko 2, 3, 5, 6, 7.
+trditev: MAT-TEK-SS/kongruence#tabela-osem
+besedilo: »| $8$ | $0, 1, 4$ | $2, 3, 5, 6, 7$ |« -/
+theorem tabela_osem : KO 8 = {0, 1, 4} ∧ Set.Ico 0 8 \ KO 8 = {2, 3, 5, 6, 7} := by
+  refine ⟨tabela_KO.2.2.2.1, ?_⟩
+  rw [tabela_KO.2.2.2.1]
+  ext r
+  simp only [Set.mem_sdiff, Set.mem_Ico, Set.mem_insert_iff, Set.mem_singleton_iff]
+  omega
+
+/-- Vrstica tabele za modul 10: kvadratni ostanki so 0, 1, 4, 5, 6, 9; od ostankov 0, …, 9 kvadrat ne da natanko
+2, 3, 7, 8.
+trditev: MAT-TEK-SS/kongruence#tabela-deset
+besedilo: »| $10$ | $0, 1, 4, 5, 6, 9$ | $2, 3, 7, 8$ |« -/
+theorem tabela_deset : KO 10 = {0, 1, 4, 5, 6, 9} ∧ Set.Ico 0 10 \ KO 10 = {2, 3, 7, 8} := by
+  refine ⟨tabela_KO.2.2.2.2, ?_⟩
+  rw [tabela_KO.2.2.2.2]
+  ext r
+  simp only [Set.mem_sdiff, Set.mem_Ico, Set.mem_insert_iff, Set.mem_singleton_iff]
+  omega
 
 /-- Popoln kvadrat se ne konča z 2, 3, 7 ali 8; vsota dveh kvadratov da po modulu 4 ostanek 0, 1 ali 2 (vsi trije
 so mogoči), nikoli 3.
@@ -574,6 +596,24 @@ theorem povzetek_kvadratni_ostanki :
     KO 3 = {0, 1} ∧ KO 4 = {0, 1} ∧ KO 8 = {0, 1, 4} ∧
       ∀ x : ℤ, x ^ 2 % 10 ≠ 2 ∧ x ^ 2 % 10 ≠ 3 ∧ x ^ 2 % 10 ≠ 7 ∧ x ^ 2 % 10 ≠ 8 :=
   ⟨tabela_KO.1, tabela_KO.2.1, tabela_KO.2.2.2.1, zadnja_vrstica.1⟩
+
+/-- Enačba f(x) = g(x) (x je lahko tudi par ali trojica neznank) nima rešitve, če strani po nekem modulu m za noben x
+ne dasta enakega ostanka; to velja posebej, če množici ostankov obeh strani nimata skupnega elementa.
+trditev: MAT-TEK-SS/kongruence#povzetek-ni-resitve
+besedilo: »Enačba nima celih rešitev, če po nekem modulu strani nimata skupnega ostanka.« -/
+theorem ni_resitve {X : Type*} (f g : X → ℤ) (m : ℤ) :
+    ((∀ x, ¬ f x ≡ g x [ZMOD m]) → ¬ ∃ x, f x = g x) ∧
+      (Disjoint (Set.range fun x => f x % m) (Set.range fun x => g x % m) → ¬ ∃ x, f x = g x) := by
+  refine ⟨?_, ?_⟩
+  · rintro h ⟨x, hx⟩
+    exact h x (by rw [hx])
+  · rintro h ⟨x, hx⟩
+    exact Set.disjoint_left.1 h ⟨x, rfl⟩ ⟨x, by simp only [hx]⟩
+
+example := (ni_resitve (fun p : ℤ × ℤ => p.1 ^ 2) (fun p => 5 * p.2 + 3) 5).1 (by
+  rintro ⟨x, y⟩ h
+  have h1 : x ^ 2 % 5 = (5 * y + 3) % 5 := h
+  exact primer4.2.2.2.2.1 ⟨x, by omega⟩)
 
 /-! ## Bolj natančno -/
 

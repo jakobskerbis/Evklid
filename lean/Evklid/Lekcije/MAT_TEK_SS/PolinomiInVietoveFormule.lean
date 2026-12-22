@@ -2,13 +2,13 @@
 vir: content/lessons/MAT-TEK-SS/polinomi-in-vietove-formule.md
 sha256: 985823b43ba8681d7f9a3dd79682e189b429e4b36abebb24ef27b7e621b0abfc
 Model: »x₁, x₂ sta ničli polinoma ax² + bx + c« je `nicli2 a b c x₁ x₂`: ax² + bx + c = a(x − x₁)(x − x₂) za vse x
-(ničli, šteti z večkratnostjo); enako `nicli3` za kubični polinom. Vietove formule in simetrični izrazi so dokazani v
-poljubnem polju F; naloge, pri katerih ničel ne računamo, so nad ℂ. Splošne trditve o deljenju so za `Polynomial ℝ`
-(`%ₘ` je ostanek), Hornerjev algoritem je funkcija `horner` na seznamu koeficientov poljubne dolžine. Enote (m, Hz)
-so izpuščene.
-Ni v Leanu: grafi, simulacija, zgodbe (Jan, sintetizator, vrtičkar, predvajalnik) kot besedilo, osnovni izrek o
-simetričnih polinomih (v lekciji je le naveden; dokazani so uporabljeni primeri), nasveti, vprašanja in ponujeni
-odgovori kvizov.
+(ničli, šteti z večkratnostjo); enako `nicle3` za kubični polinom. Vietovi formuli za kvadratni polinom in simetrični
+izrazi so dokazani v poljubnem polju F, formule za kubični polinom v ℂ (pomožni izrek v polju karakteristike 0);
+naloge, pri katerih ničel ne računamo, so nad ℂ. Splošne trditve o deljenju so za `Polynomial ℝ` (`%ₘ` je ostanek),
+osnovni izrek o simetričnih polinomih je za `MvPolynomial (Fin n) ℂ` (`IsSymmetric`, eₖ je `esymm`), Hornerjev
+algoritem je funkcija `horner` na seznamu koeficientov poljubne dolžine. Enote (m, Hz) so izpuščene.
+Ni v Leanu: grafi, simulacija, zgodbe (Jan, sintetizator, vrtičkar, predvajalnik) kot besedilo, nasveti, vprašanja in
+ponujeni odgovori kvizov.
 -/
 module
 
@@ -279,7 +279,54 @@ theorem vieta3_produkt {a b c d x₁ x₂ x₃ : ℂ} (ha : a ≠ 0) (h : nicle3
 
 example := vieta3_produkt (a := 1) (b := -6) (c := 11) (d := -6) (x₁ := 1) (x₂ := 2) (x₃ := 3) one_ne_zero (fun x => by ring)
 
+/-- Razlaga 3: vsota, vsota produktov po dveh in produkt treh ničel se ne spremenijo pri nobeni permutaciji σ ničel.
+trditev: MAT-TEK-SS/polinomi-in-vietove-formule#premesane-nicle
+besedilo: »Izrazi na levi se ne spremenijo, če ničle premešaš.« -/
+theorem premesane_nicle (x : Fin 3 → ℂ) (σ : Equiv.Perm (Fin 3)) :
+    x (σ 0) + x (σ 1) + x (σ 2) = x 0 + x 1 + x 2 ∧
+      x (σ 0) * x (σ 1) + x (σ 1) * x (σ 2) + x (σ 2) * x (σ 0) = x 0 * x 1 + x 1 * x 2 + x 2 * x 0 ∧
+      x (σ 0) * x (σ 1) * x (σ 2) = x 0 * x 1 * x 2 := by
+  have h1 := Equiv.sum_comp σ x
+  have h2 := Equiv.sum_comp σ (fun i => x i ^ 2)
+  have h3 := Equiv.prod_comp σ x
+  simp only [Fin.sum_univ_three, Fin.prod_univ_three] at h1 h2 h3
+  refine ⟨h1, ?_, h3⟩
+  linear_combination (1 / 2) * (x (σ 0) + x (σ 1) + x (σ 2) + x 0 + x 1 + x 2) * h1 - (1 / 2) * h2
+
 /-! ## Razlaga 4: simetrični izrazi -/
+
+/-- Razlaga 4, osnovni izrek: simetričen polinom p v n ničlah je polinom q v e₁, …, eₙ; ker je eₖ = (−1)ᵏ · (koeficient pri xⁿ⁻ᵏ)/a za polinom a(x − x₁)⋯(x − xₙ), je vrednost p v ničlah izražena s koeficienti.
+trditev: MAT-TEK-SS/polinomi-in-vietove-formule#osnovni-izrek
+besedilo: »Osnovni izrek pravi: vsak simetričen polinom v ničlah lahko zapišemo z $e_1, e_2, \dots$, torej s koeficienti.« -/
+theorem osnovni_izrek {n : ℕ} {p : MvPolynomial (Fin n) ℂ} (hp : p.IsSymmetric) :
+    ∃ q : MvPolynomial (Fin n) ℂ,
+      MvPolynomial.aeval (fun i : Fin n => MvPolynomial.esymm (Fin n) ℂ (i + 1)) q = p ∧
+      ∀ (x : Fin n → ℂ) (a : ℂ), a ≠ 0 → MvPolynomial.eval x p =
+        MvPolynomial.eval (fun i : Fin n =>
+          (-1) ^ (i + 1 : ℕ) * ((C a * ∏ j, (X - C (x j))).coeff (n - (i + 1)) / a)) q := by
+  obtain ⟨q, hq⟩ := MvPolynomial.esymmAlgHom_surjective (σ := Fin n) ℂ (n := n) (by simp) ⟨p, hp⟩
+  have hq' : MvPolynomial.aeval (fun i : Fin n => MvPolynomial.esymm (Fin n) ℂ (i + 1)) q = p := by
+    rw [← MvPolynomial.esymmAlgHom_apply, hq]
+  refine ⟨q, hq', fun x a ha => ?_⟩
+  have key : ∀ i : Fin n, MvPolynomial.eval x (MvPolynomial.esymm (Fin n) ℂ (i + 1)) =
+      (-1) ^ (i + 1 : ℕ) * ((C a * ∏ j, (X - C (x j))).coeff (n - (i + 1)) / a) := by
+    intro i
+    have hi : (i : ℕ) + 1 ≤ n := i.2
+    have e : (∏ j, (X - C (x j))).coeff (n - (i + 1)) =
+        (-1) ^ (i + 1 : ℕ) * ((univ : Finset (Fin n)).val.map x).esymm (i + 1) := by
+      have := Multiset.prod_X_sub_C_coeff ((univ : Finset (Fin n)).val.map x) (k := n - (i + 1)) (by simp)
+      simpa [Multiset.map_map, Function.comp_def, Finset.prod, Nat.sub_sub_self hi] using this
+    rw [coeff_C_mul, mul_div_cancel_left₀ _ ha, e, ← mul_assoc, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_mul,
+      ← MvPolynomial.aeval_esymm_eq_multiset_esymm (Fin n) ℂ (i + 1) x]
+    rfl
+  conv_lhs => rw [← hq', MvPolynomial.aeval_def, MvPolynomial.eval_eval₂]
+  rw [← MvPolynomial.eval₂_id]
+  simp only [key]
+  congr 1
+  ext z
+  simp
+
+example := osnovni_izrek (n := 2) (p := MvPolynomial.esymm (Fin 2) ℂ 1) (MvPolynomial.esymm_isSymmetric _ _ _)
 
 /-- Formula: vsota kvadratov dveh ničel.
 trditev: MAT-TEK-SS/polinomi-in-vietove-formule#vsota-kvadratov-dveh
@@ -402,6 +449,20 @@ theorem primer2_formula (p : ℤ[X]) (x₀ : ℤ) :
   simp; ring
 
 example := (primer2_formula (X - C 2) 2).1 (by simp)
+
+/-- Primer 2, korak 1: delitelji 6 so natanko ±1, ±2, ±3, ±6; vsaka cela ničla p je med njimi.
+trditev: MAT-TEK-SS/polinomi-in-vietove-formule#primer2-kandidati
+besedilo: »Kandidati so delitelji števila $6$: $\pm 1$, $\pm 2$, $\pm 3$, $\pm 6$.« -/
+theorem primer2_kandidati (x : ℤ) : (x ∣ 6 ↔ x ∈ ({1, -1, 2, -2, 3, -3, 6, -6} : Finset ℤ)) ∧
+    (x ^ 3 - 4 * x ^ 2 + x + 6 = 0 → x ∣ 6) := by
+  refine ⟨⟨fun h => ?_, fun h => by fin_cases h <;> decide⟩,
+    fun h => ⟨-(x ^ 2 - 4 * x + 1), by linear_combination h⟩⟩
+  have h1 := Int.le_of_dvd (by norm_num) h
+  have h2 := Int.le_of_dvd (by norm_num) ((neg_dvd).mpr h)
+  have h3 : -6 ≤ x := by linarith
+  interval_cases x <;> revert h <;> decide
+
+example := (primer2_kandidati 2).2 (by norm_num)
 
 /-- Primer 2, korak 2.
 trditev: MAT-TEK-SS/polinomi-in-vietove-formule#primer2-nicla

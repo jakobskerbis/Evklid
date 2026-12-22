@@ -6,7 +6,7 @@ Množice s tremi pikami so poltraki, npr. {8, 9, 10, …} = `Set.Ici 8`. Neenač
 realnim količnikom. Splošne trditve o meji in strani so za strogo monotone (naraščajoče ali padajoče) realne funkcije;
 leve strani iz lekcije (x + a, a·x, x : a za pozitiven a) so naraščajoče. Enote (km, m, ure, osebe) so izpuščene.
 Ni v Leanu: definicija neenačbe, množice rešitev in branje znakov < in > (zapis; za ≤ in ≥ je dokazano, da
-pomenita »ne več kot« in »ne manj kot«); risba premice s krožci in simulacija kot orodje; zgodbe; navodila
+pomenita »ne več kot« in »ne manj kot«); mamljiva bližnjica z enačbo kot besedilo (dokazano je, zakaj ne zadošča); risba premice s krožci in simulacija kot orodje; zgodbe; navodila
 (»mejo vedno vstavi in preveri«); besedila nalog, glave tabel in ponujeni odgovori kvizov.
 -/
 module
@@ -43,12 +43,12 @@ theorem nad_sedem : R (fun x => x + 3 > 10) = Set.Ici 8 := by
   simp only [R, Set.mem_ofPred_eq, Set.mem_Ici]
   omega
 
-/-- Razlaga 1: enačba x + 2 = 9 ima eno samo rešitev, 7; pogoj »največ 9« jih ima več (npr. 5).
+/-- Razlaga 1: enačba x + 2 = 9 ima eno samo rešitev, 7, in to je meja: x + 2 ≤ 9 natanko za x ≤ 7; pogoj »največ 9« ima
+zato še druge rešitve (npr. 5).
 trditev: MAT-OS-6/preproste-neenacbe#mamljiva-bliznjica
-besedilo: »Mnogi bi pogoj zapisali kot enačbo $x + 2 = 9$, izračunali $x = 7$ in končali.« -/
-theorem mamljiva_bliznjica (x : ℕ) : (x + 2 = 9 ↔ x = 7) ∧ 5 + 2 ≤ 9 ∧ 5 ≠ 7 := by
-  refine ⟨?_, by norm_num, by norm_num⟩
-  omega
+besedilo: »Enačba nam je dala mejo, ne vseh odgovorov.« -/
+theorem mamljiva_bliznjica (x : ℕ) : (x + 2 = 9 ↔ x = 7) ∧ (x + 2 ≤ 9 ↔ x ≤ 7) ∧ 5 + 2 ≤ 9 ∧ 5 ≠ 7 := by
+  refine ⟨?_, ?_, by norm_num, by norm_num⟩ <;> omega
 
 /-- Razlaga 1: 7 je največja rešitev, ni pa edina (3 + 2 = 5, 5 + 2 = 7, 7 + 2 = 9 so največ 9, 8 + 2 = 10 ni).
 trditev: MAT-OS-6/preproste-neenacbe#sedem-najvecji

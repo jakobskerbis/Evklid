@@ -479,7 +479,7 @@ theorem tabla : Fintype.card (Fin 5 ↪ Fin 6) = 6 * 5 * 4 * 3 * 2 ∧ 6 * 5 * 4
 
 /-- Vsakdanje življenje: PIN-kod je 10 000, brez ničle 9 · 9 · 9 · 9 = 6561, z vsaj eno ničlo 10 000 − 6561 = 3439.
 trditev: MAT-TEK-OS/razporeditve-in-izbire#geslo
-besedilo: »kod brez ničle $9 \cdot 9 \cdot 9 \cdot 9 = 6561$, kod z ničlo pa« -/
+besedilo: »štirimestna PIN-koda z vsaj eno ničlo: vseh kod je $10\,000$, kod brez ničle $9 \cdot 9 \cdot 9 \cdot 9 = 6561$, kod z ničlo pa $10\,000 - 6561 = 3439$.« -/
 theorem geslo : Fintype.card (Fin 4 → Fin 10) = 10000 ∧
     #(univ.filter fun f : Fin 4 → Fin 10 => ∀ i, f i ≠ 0) = 9 * 9 * 9 * 9 ∧ 9 * 9 * 9 * 9 = 6561 ∧
     #(univ.filter fun f : Fin 4 → Fin 10 => ∃ i, f i = 0) = 10000 - 6561 ∧ 10000 - 6561 = 3439 := by

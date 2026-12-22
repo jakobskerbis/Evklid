@@ -50,18 +50,22 @@ theorem obratne_operacije (a b : ℝ) (hb : b ≠ 0) :
 
 example := obratne_operacije 6 7 (by norm_num)
 
-/-- Razlaga 2: naravna razlika c = a − b (torej b + c = a) obstaja natanko za a ≥ b; naravni količnik (b·c = a) natanko
-tedaj, ko se deljenje izide (ostanek 0).
+/-- Razlaga 2: naravna razlika c = a − b (torej b + c = a) obstaja natanko za a ≥ b; pri b ≠ 0 naravni količnik (b·c = a)
+obstaja natanko tedaj, ko se deljenje izide (ostanek 0), in je en sam.
 trditev: MAT-OS-6/racunske-operacije-in-lastnosti#kdaj-mogoce
 besedilo: »Računamo z naravnimi števili in ničlo, zato je razlika $a - b$ mogoča le, kadar je $a \ge b$, količnik $a : b$ pa je naravno število le, kadar se deljenje izide.« -/
-theorem kdaj_mogoce (a b : ℕ) : ((∃ c, b + c = a) ↔ a ≥ b) ∧ ((∃ c, b * c = a) ↔ a % b = 0) := by
-  refine ⟨⟨?_, fun h => ⟨a - b, Nat.add_sub_cancel' h⟩⟩, ⟨?_, fun h => ?_⟩⟩
+theorem kdaj_mogoce (a b : ℕ) (hb : b ≠ 0) : ((∃ c, b + c = a) ↔ a ≥ b) ∧ ((∃ c, b * c = a) ↔ a % b = 0) ∧
+    ∀ c d, b * c = a → b * d = a → c = d := by
+  refine ⟨⟨?_, fun h => ⟨a - b, Nat.add_sub_cancel' h⟩⟩, ⟨?_, fun h => ?_⟩, fun c d h1 h2 => ?_⟩
   · rintro ⟨c, rfl⟩
     exact Nat.le_add_right b c
   · rintro ⟨c, rfl⟩
     exact Nat.mul_mod_right b c
   · obtain ⟨c, hc⟩ := Nat.dvd_of_mod_eq_zero h
     exact ⟨c, hc.symm⟩
+  · exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hb) (h1.trans h2.symm)
+
+example := (kdaj_mogoce 42 7 (by norm_num)).2.2 6 6 (by norm_num) (by norm_num)
 
 /-! ## Razlaga 4 in 5: vrstni red -/
 

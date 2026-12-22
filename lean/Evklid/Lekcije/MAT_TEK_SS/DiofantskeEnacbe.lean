@@ -642,7 +642,7 @@ theorem napaka_nekaj_primerov :
 
 /-! ## Povzetek -/
 
-/-- Povzetek: pogoj za rešljivost; ena rešitev iz d = ax' + by'.
+/-- Povzetek: pogoj za rešljivost.
 trditev: MAT-TEK-SS/diofantske-enacbe#povzetek-pogoj
 besedilo: »$ax + by = c$ je rešljiva natanko tedaj, ko $d = D(a, b)$ deli $c$.« -/
 theorem povzetek_pogoj (a b c : ℤ) : (∃ x y : ℤ, a * x + b * y = c) ↔ (Int.gcd a b : ℤ) ∣ c := resljivost a b c

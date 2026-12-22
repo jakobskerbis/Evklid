@@ -4,10 +4,12 @@ sha256: a8781b5a130d8a2d57e22a885d7310002a82024ba6b09038cdfdb1f409b04e45
 Model: razporeditev m predmetov v n predalov je funkcija f : Fin m → Fin n, število predmetov v predalu y je moč
 množice {x | f x = y}; `Zag m n r` pomeni: pri vsaki razporeditvi je v nekem predalu vsaj r predmetov. Plodovi iz vreče
 so trojice (kostanji, želodi, orehi) z mejami 10, 8, 5. Točke na travniku in v trikotniku so pari realnih koordinat,
-razdalja je √(Δx² + Δy²); trikotnik ima oglišča (0, 0), (2, 0), (1, √3). Enote (m, cm) so izpuščene.
+razdalja je √(Δx² + Δy²); trikotnik ima oglišča (0, 0), (2, 0), (1, √3), štirje mali trikotniki (`mali`) imajo oglišča v
+ogliščih velikega in v razpoloviščih stranic. Enote (m, cm) so izpuščene.
 Ni v Leanu: zgodbe in poskus s kamenčki kot besedilo; primerjava z invarianto in nasveti o izbiri predalov (opis
-metode); »zakaj je najslabši primer enakomeren« (opis, dokazano na primerih in s splošno mejo); približek 1,41 za √2;
-verjetnost pri 12 sošolcih; vprašanja in ponujeni odgovori kviza; tabela simbolov.
+metode); »zakaj je najslabši primer enakomeren« (opis, dokazano na primerih in s splošno mejo); da daljice med razpolovišči
+trikotnik res razdelijo na štiri skladne trikotnike s stranico 1 (dokazano je, da sta dve točki v istem od njih in oddaljeni
+največ 1); verjetnost pri 12 sošolcih; vprašanja in ponujeni odgovori kviza; tabela simbolov.
 -/
 module
 
@@ -397,29 +399,40 @@ theorem sedem_ptic : ¬ Zag 6 3 3 ∧ Zag 7 3 3 ∧ 3 + 2 + 2 = 7 ∧ ¬ Zag 7 3
   ⟨by rw [zag_iff]; norm_num, zag_ce (by norm_num), by norm_num, by rw [zag_iff]; norm_num,
     fun x => ⟨x % 3, Nat.mod_lt _ (by norm_num)⟩, by decide⟩
 
-/-- Pet krtin na kvadratu 2 × 2: dve sta oddaljeni največ √2, toliko kot diagonala kvadratka 1 × 1.
+/-- Pet krtin na kvadratu 2 × 2: dve sta v istem kvadratku [a, a + 1] × [b, b + 1] (a, b ∈ {0, 1}) in zato oddaljeni največ
+√2, toliko kot diagonala kvadratka 1 × 1; √2 ≈ 1,41 (napaka pod 0,005).
 trditev: MAT-TEK-OS/dirichletovo-nacelo#krtine
-besedilo: »Pet krtin v štirih predalih: dve sta v istem kvadratku, zato sta oddaljeni največ za diagonalo kvadratka« -/
+besedilo: »Pet krtin v štirih predalih: dve sta v istem kvadratku, zato sta oddaljeni največ za diagonalo kvadratka, to je približno $1{,}41\,\text{m}$.« -/
 theorem krtine (p : Fin 5 → ℝ × ℝ) (hp : ∀ i, 0 ≤ (p i).1 ∧ (p i).1 ≤ 2 ∧ 0 ≤ (p i).2 ∧ (p i).2 ≤ 2) :
-    (∃ i j, i ≠ j ∧ √(((p i).1 - (p j).1) ^ 2 + ((p i).2 - (p j).2) ^ 2) ≤ √2) ∧
-      √((1 - 0 : ℝ) ^ 2 + (1 - 0) ^ 2) = √2 := by
-  refine ⟨?_, by norm_num⟩
-  classical
-  obtain ⟨i, j, hij, h⟩ := Fintype.exists_ne_map_eq_of_card_lt
-    (fun i => (decide ((p i).1 ≤ 1), decide ((p i).2 ≤ 1))) (by decide)
-  simp only [Prod.mk.injEq, decide_eq_decide] at h
-  refine ⟨i, j, hij, Real.sqrt_le_sqrt ?_⟩
-  have key : ∀ x y : ℝ, 0 ≤ x → x ≤ 2 → 0 ≤ y → y ≤ 2 → (x ≤ 1 ↔ y ≤ 1) → (x - y) ^ 2 ≤ 1 := by
-    intro x y hx hx' hy hy' hxy
-    by_cases h1 : x ≤ 1
-    · have := hxy.1 h1
-      nlinarith
-    · have : ¬ y ≤ 1 := fun h2 => h1 (hxy.2 h2)
-      push Not at h1 this
-      nlinarith
-  have h1 := key _ _ (hp i).1 (hp i).2.1 (hp j).1 (hp j).2.1 h.1
-  have h2 := key _ _ (hp i).2.2.1 (hp i).2.2.2 (hp j).2.2.1 (hp j).2.2.2 h.2
-  linarith
+    (∃ i j, i ≠ j ∧ (∃ a ∈ ({0, 1} : Set ℝ), ∃ b ∈ ({0, 1} : Set ℝ), ∀ l ∈ ({i, j} : Set (Fin 5)),
+        a ≤ (p l).1 ∧ (p l).1 ≤ a + 1 ∧ b ≤ (p l).2 ∧ (p l).2 ≤ b + 1) ∧
+      √(((p i).1 - (p j).1) ^ 2 + ((p i).2 - (p j).2) ^ 2) ≤ √2) ∧
+      √((1 - 0 : ℝ) ^ 2 + (1 - 0) ^ 2) = √2 ∧ |√2 - 1.41| < 0.005 := by
+  refine ⟨?_, by norm_num, ?_⟩
+  · classical
+    obtain ⟨i, j, hij, h⟩ := Fintype.exists_ne_map_eq_of_card_lt
+      (fun i => (decide ((p i).1 ≤ 1), decide ((p i).2 ≤ 1))) (by decide)
+    simp only [Prod.mk.injEq, decide_eq_decide] at h
+    have key : ∀ x y : ℝ, 0 ≤ x → x ≤ 2 → 0 ≤ y → y ≤ 2 → (x ≤ 1 ↔ y ≤ 1) →
+        ∃ a ∈ ({0, 1} : Set ℝ), a ≤ x ∧ x ≤ a + 1 ∧ a ≤ y ∧ y ≤ a + 1 := by
+      intro x y hx hx' hy hy' hxy
+      by_cases h1 : x ≤ 1
+      · exact ⟨0, by simp, hx, by linarith, hy, by linarith [hxy.1 h1]⟩
+      · have h2 : ¬ y ≤ 1 := fun h2 => h1 (hxy.2 h2)
+        push Not at h1 h2
+        exact ⟨1, by simp, h1.le, by linarith, h2.le, by linarith⟩
+    obtain ⟨a, ha, a1, a2, a3, a4⟩ := key _ _ (hp i).1 (hp i).2.1 (hp j).1 (hp j).2.1 h.1
+    obtain ⟨b, hb, b1, b2, b3, b4⟩ := key _ _ (hp i).2.2.1 (hp i).2.2.2 (hp j).2.2.1 (hp j).2.2.2 h.2
+    refine ⟨i, j, hij, ⟨a, ha, b, hb, ?_⟩, Real.sqrt_le_sqrt ?_⟩
+    · rintro l (rfl | rfl)
+      · exact ⟨a1, a2, b1, b2⟩
+      · exact ⟨a3, a4, b3, b4⟩
+    · have e1 : ((p i).1 - (p j).1) ^ 2 ≤ 1 := by nlinarith
+      have e2 : ((p i).2 - (p j).2) ^ 2 ≤ 1 := by nlinarith
+      linarith
+  · have h1 : (1.41 : ℝ) < √2 := Real.lt_sqrt_of_sq_lt (by norm_num)
+    have h2 : √2 < (1.415 : ℝ) := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+    rw [abs_lt]; constructor <;> linarith
 
 example := krtine (fun _ => (1, 1)) (by norm_num)
 
@@ -490,12 +503,25 @@ theorem kviz_trinajst_dni : 3 * 4 = 12 ∧ ¬ Zag 12 3 5 ∧ IsLeast {m | Zag m 
   have : 4 * 3 < m := zag_iff.1 hm
   omega
 
-/-- Kviz 5: med petimi točkami v enakostraničnem trikotniku s stranico 2 sta dve oddaljeni največ 1.
+/-- Trikotnik z oglišči A, B, C (z robom): točke u · A + v · B + w · C z u, v, w ≥ 0 in u + v + w = 1. -/
+def trikotnik (A B C : ℝ × ℝ) : Set (ℝ × ℝ) :=
+  {P | ∃ u v w : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ u + v + w = 1 ∧
+    P = (u * A.1 + v * B.1 + w * C.1, u * A.2 + v * B.2 + w * C.2)}
+
+/-- Štirje mali trikotniki, ki jih v trikotniku (0, 0), (2, 0), (1, √3) dobimo z razpolovišči stranic (1, 0), (3/2, √3/2),
+(1/2, √3/2). -/
+noncomputable def mali : Fin 4 → Set (ℝ × ℝ) :=
+  ![trikotnik (0, 0) (1, 0) (1 / 2, √3 / 2), trikotnik (1, 0) (2, 0) (3 / 2, √3 / 2),
+    trikotnik (1 / 2, √3 / 2) (3 / 2, √3 / 2) (1, √3), trikotnik (1, 0) (3 / 2, √3 / 2) (1 / 2, √3 / 2)]
+
+/-- Kviz 5: med petimi točkami v enakostraničnem trikotniku s stranico 2 sta dve v istem malem trikotniku in zato oddaljeni
+največ 1.
 trditev: MAT-TEK-OS/dirichletovo-nacelo#kviz-trikotnik
 besedilo: »Pet točk v $4$ predalih: dve sta v istem malem trikotniku, zato sta oddaljeni največ $1\,\text{cm}$.« -/
 theorem kviz_trikotnik (p : Fin 5 → ℝ × ℝ)
     (hp : ∀ i, 0 ≤ (p i).2 ∧ (p i).2 ≤ √3 * (p i).1 ∧ (p i).2 ≤ √3 * (2 - (p i).1)) :
-    ∃ i j, i ≠ j ∧ √(((p i).1 - (p j).1) ^ 2 + ((p i).2 - (p j).2) ^ 2) ≤ 1 := by
+    ∃ i j, i ≠ j ∧ (∃ k, p i ∈ mali k ∧ p j ∈ mali k) ∧
+      √(((p i).1 - (p j).1) ^ 2 + ((p i).2 - (p j).2) ^ 2) ≤ 1 := by
   have h3 : 0 < √3 := by positivity
   have h33 : √3 * √3 = 3 := Real.mul_self_sqrt (by norm_num)
   -- težiščne koordinate: c = y/√3, b = (x − c)/2, a = 1 − b − c
@@ -518,10 +544,26 @@ theorem kviz_trikotnik (p : Fin 5 → ℝ × ℝ)
     simp only [a]; linarith
   have hs (i) : a i + b i + c i = 1 := by simp only [a]; ring
   clear_value a b c
+  -- mali trikotnik točke: pri a ≥ 1/2, b ≥ 1/2 ali c ≥ 1/2 tisti ob oglišču, sicer srednji
+  have hm (i) : p i ∈ mali
+      (if 1 / 2 ≤ a i then 0 else if 1 / 2 ≤ b i then 1 else if 1 / 2 ≤ c i then 2 else 3) := by
+    have h1 := ha i; have h2 := hb i; have h4 := hc i; have h5 := hs i
+    have hpi : p i = (2 * b i + c i, √3 * c i) := Prod.ext (hx i) (hy i)
+    have h6 : a i = 1 - b i - c i := by linarith
+    split_ifs with e1 e2 e3
+    · refine ⟨2 * a i - 1, 2 * b i, 2 * c i, by linarith, by linarith, by linarith, by linarith, ?_⟩
+      rw [hpi]; ext <;> dsimp only <;> ring
+    · refine ⟨2 * a i, 2 * b i - 1, 2 * c i, by linarith, by linarith, by linarith, by linarith, ?_⟩
+      rw [hpi, h6]; ext <;> dsimp only <;> ring
+    · refine ⟨2 * a i, 2 * b i, 2 * c i - 1, by linarith, by linarith, by linarith, by linarith, ?_⟩
+      rw [hpi, h6]; ext <;> dsimp only <;> ring
+    · push Not at e1 e2 e3
+      refine ⟨1 - 2 * c i, 1 - 2 * a i, 1 - 2 * b i, by linarith, by linarith, by linarith, by linarith, ?_⟩
+      rw [hpi, h6]; ext <;> dsimp only <;> ring
   classical
   obtain ⟨i, j, hij, h⟩ := Fintype.exists_ne_map_eq_of_card_lt
     (fun i => if 1 / 2 ≤ a i then (0 : Fin 4) else if 1 / 2 ≤ b i then 1 else if 1 / 2 ≤ c i then 2 else 3) (by decide)
-  refine ⟨i, j, hij, ?_⟩
+  refine ⟨i, j, hij, ⟨_, hm i, h ▸ hm j⟩, ?_⟩
   have hd : |a i - a j| ≤ 1 / 2 ∧ |b i - b j| ≤ 1 / 2 ∧ |c i - c j| ≤ 1 / 2 := by
     have := ha i; have := ha j; have := hb i; have := hb j; have := hc i; have := hc j
     have := hs i; have := hs j

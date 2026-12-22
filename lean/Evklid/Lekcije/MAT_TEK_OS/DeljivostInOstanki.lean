@@ -1,8 +1,8 @@
 /-
 vir: content/lessons/MAT-TEK-OS/deljivost-in-ostanki.md
 sha256: bc54b1ae2be86b0fd524eca0ea9a7bae31377017720fff6a93a60b416fed87e7
-Model: števila so naravna (ℕ), ostanek števila n pri deljenju z d je `n % d`, »deljivo« je `d ∣ n`, vsota števk
-je `vs n` (vsota seznama `Nat.digits 10 n`), zadnja števka je `n % 10`. Zneski so v centih oziroma celih evrih, enote
+Model: števila so naravna (ℕ), le zapis a ≡ b (mod m) je dokazan tudi za cela (ℤ); ostanek števila n pri
+deljenju z d je `n % d`, »deljivo« je `d ∣ n`, vsota števk je `vs n` (vsota seznama `Nat.digits 10 n`), zadnja števka je `n % 10`. Zneski so v centih oziroma celih evrih, enote
 (€, cent, kos) so izpuščene. Neznani števki sta `Fin 10`. Dan v tednu je ostanek pri 7 (ponedeljek = 0, torek = 1,
 sreda = 2 …).
 Ni v Leanu: zgodbe (Luka, Ana, blagajna) kot besedilo; risba številske premice; simulacija »Ostanki potenc in zadnja
@@ -233,11 +233,12 @@ besedilo: »Zadnje števke tečejo v krogu dolžine $4$: $7, 9, 3, 1$.« -/
 theorem krog_sedem (k : ℕ) : 7 ^ (4 * k + 1) % 10 = 7 ∧ 7 ^ (4 * k + 2) % 10 = 9 ∧ 7 ^ (4 * k + 3) % 10 = 3 ∧
     7 ^ (4 * k + 4) % 10 = 1 := krog7 k
 
-/-- Razlaga: kongruenca pomeni enak ostanek; 23 ≡ 3 (mod 5), 7⁵ ≡ 7 (mod 10).
+/-- Razlaga: kongruenca pomeni enak ostanek (za naravna in za cela števila); 23 ≡ 3 (mod 5), 7⁵ ≡ 7 (mod 10).
 trditev: MAT-TEK-OS/deljivost-in-ostanki#kongruenca
 besedilo: »To pomeni le, da dasta $a$ in $b$ pri deljenju z $m$ enak ostanek. Na primer $23 \equiv 3 \pmod{5}$ in $7^5 \equiv 7 \pmod{10}$.« -/
-theorem kongruenca : (∀ a b m : ℕ, a ≡ b [MOD m] ↔ a % m = b % m) ∧ 23 ≡ 3 [MOD 5] ∧ 7 ^ 5 ≡ 7 [MOD 10] :=
-  ⟨fun _ _ _ => Iff.rfl, by decide, by decide⟩
+theorem kongruenca : (∀ a b m : ℕ, a ≡ b [MOD m] ↔ a % m = b % m) ∧ (∀ a b m : ℤ, a ≡ b [ZMOD m] ↔ a % m = b % m) ∧
+    23 ≡ 3 [MOD 5] ∧ 7 ^ 5 ≡ 7 [MOD 10] :=
+  ⟨fun _ _ _ => Iff.rfl, fun _ _ _ => Iff.rfl, by decide, by decide⟩
 
 /-! ## Primer 1 -/
 
@@ -506,10 +507,11 @@ theorem povzetek_krogi (k : ℕ) :
     (8 ^ (4 * k + 1) % 10 = 8 ∧ 8 ^ (4 * k + 2) % 10 = 4 ∧ 8 ^ (4 * k + 3) % 10 = 2 ∧ 8 ^ (4 * k + 4) % 10 = 6) :=
   ⟨krog2 k, krog3 k, krog7 k, krog8 k⟩
 
-/-- Povzetek: pomen zapisa a ≡ b (mod m).
+/-- Povzetek: pomen zapisa a ≡ b (mod m) za naravna in za cela števila.
 trditev: MAT-TEK-OS/deljivost-in-ostanki#povzetek-zapis
 besedilo: »Zapis $a \equiv b \pmod{m}$ pomeni: $a$ in $b$ dasta pri deljenju z $m$ enak ostanek.« -/
-theorem povzetek_zapis (a b m : ℕ) : a ≡ b [MOD m] ↔ a % m = b % m := Iff.rfl
+theorem povzetek_zapis : (∀ a b m : ℕ, a ≡ b [MOD m] ↔ a % m = b % m) ∧ ∀ a b m : ℤ, a ≡ b [ZMOD m] ↔ a % m = b % m :=
+  ⟨fun _ _ _ => Iff.rfl, fun _ _ _ => Iff.rfl⟩
 
 /-! ## Drugače -/
 

@@ -245,13 +245,25 @@ theorem primer3_cene :
     rokovanja.filter (fun r => .C ∈ r ∧ .A ∉ r ∧ .B ∉ r) = {{.C, .D}, {.C, .E}} ∧
       #(rokovanja.filter fun r => .C ∈ r ∧ .A ∉ r ∧ .B ∉ r) = 2 := by decide +kernel
 
-/-- Primer 3, korak 4: 4 + 3 + 2 + 1 = 10 (Dana ima novo le DE).
+/-- Primer 3, korak 3: po vrsticah so nova rokovanja 4, 3, 2, 1 in 0; Dana ima novo le DE, Eva nobenega.
+trditev: MAT-OS-6/kombinatoricne-situacije#primer-3-po-vrsticah
+besedilo: »Ana se rokuje s 4 kolegi, Bor še s 3 (z Ano je že štet), Cene še z 2, Dana še z 1, Eva z nikomer novim.« -/
+theorem primer3_po_vrsticah :
+    #(rokovanja.filter (.A ∈ ·)) = 4 ∧ #(rokovanja.filter fun r => .B ∈ r ∧ .A ∉ r) = 3 ∧
+      ({.A, .B} ∈ rokovanja.filter (.A ∈ ·)) ∧ #(rokovanja.filter fun r => .C ∈ r ∧ .A ∉ r ∧ .B ∉ r) = 2 ∧
+      rokovanja.filter (fun r => .D ∈ r ∧ .A ∉ r ∧ .B ∉ r ∧ .C ∉ r) = {{.D, .E}} ∧
+      #(rokovanja.filter fun r => .D ∈ r ∧ .A ∉ r ∧ .B ∉ r ∧ .C ∉ r) = 1 ∧
+      rokovanja.filter (fun r => .E ∈ r ∧ .A ∉ r ∧ .B ∉ r ∧ .C ∉ r ∧ .D ∉ r) = ∅ := by decide +kernel
+
+/-- Primer 3, korak 4: 4 + 3 + 2 + 1 = 10 (Dana ima novo le DE, Eva nobenega), to so vsa rokovanja.
 trditev: MAT-OS-6/kombinatoricne-situacije#primer-3-vsota
 besedilo: »Seštejemo: $4 + 3 + 2 + 1 = 10$.« -/
 theorem primer3_vsota :
     #(rokovanja.filter (.A ∈ ·)) + #(rokovanja.filter fun r => .B ∈ r ∧ .A ∉ r) +
         #(rokovanja.filter fun r => .C ∈ r ∧ .A ∉ r ∧ .B ∉ r) +
         #(rokovanja.filter fun r => .D ∈ r ∧ .A ∉ r ∧ .B ∉ r ∧ .C ∉ r) = 4 + 3 + 2 + 1 ∧
+      rokovanja.filter (fun r => .D ∈ r ∧ .A ∉ r ∧ .B ∉ r ∧ .C ∉ r) = {{.D, .E}} ∧
+      rokovanja.filter (fun r => .E ∈ r ∧ .A ∉ r ∧ .B ∉ r ∧ .C ∉ r ∧ .D ∉ r) = ∅ ∧
       4 + 3 + 2 + 1 = 10 ∧ #rokovanja = 10 := by decide +kernel
 
 /-- Primer 3, korak 5: urejenih parov različnih oseb je 5·4 = 20, vsako rokovanje je med njimi dvakrat, 20 : 2 = 10;

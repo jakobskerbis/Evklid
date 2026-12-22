@@ -3,10 +3,12 @@ vir: content/lessons/MAT-TEK-SS/zaporedja-rekurzije-in-indukcija.md
 sha256: 34e9cf764f3556c32896408d745edf5bdd9edea0c7a8087b3aa237bf2ab72b6e
 Model: zaporedje je `a : ℕ → ℝ`, rekurzija velja za vse n (pri zdravilu, kjer je prvi člen a₁, za n ≥ 1). Formule so
 dokazane z indukcijo iz rekurzije in začetnih členov, konstante A, B kot `↔`. Odmerek je `sestavljiv n`:
-n = 3x + 5y z naravnima x, y. Enote (mg, L) so izpuščene; ≈ 107 pomeni napako pod 1/2.
+n = 3x + 5y z naravnima x, y. Ničli karakteristične enačbe sta realni, dvojna ničla pa r ≠ 0 (pri r = 0 formula
+(A + Bn)rⁿ ne zajame zaporedja 0, 1, 0, 0, …). »Ustali se pri L« pomeni limito L (`Tendsto`). Enote (mg, L) so
+izpuščene; ≈ 107 pomeni napako pod 1/2, količniki v tabeli celic napako pod pol enote zadnjega mesta.
 Ni v Leanu: risbe in simulacija, zgodbe (zdravilo, posoda, delitev celic) kot besedilo in izbira rekurzije zanje,
 da je h_n najmanjše število potez pri Hanojskih stolpih (dokazana je formula iz rekurzije), opis obeh vrst indukcije,
-približni količniki v tabeli, nasveti, vprašanja, ponujeni odgovori in vrstni red korakov v kvizih.
+nasveti, vprašanja, ponujeni odgovori in vrstni red korakov v kvizih.
 -/
 module
 
@@ -16,6 +18,8 @@ public section
 
 namespace Evklid.Lekcije.MAT_TEK_SS.ZaporedjaRekurzijeInIndukcija
 
+open Filter Topology
+
 /-- Linearna rekurzija prvega reda z začetkom a₀: razdalja do ravnovesja.
 pomozno -/
 theorem red1 {a : ℕ → ℝ} {q d L : ℝ} (h : ∀ n, a (n + 1) = q * a n + d) (hL : L = q * L + d) (n : ℕ) :
@@ -23,6 +27,16 @@ theorem red1 {a : ℕ → ℝ} {q d L : ℝ} (h : ∀ n, a (n + 1) = q * a n + d
   induction n with
   | zero => simp
   | succ n ih => rw [h, pow_succ]; linear_combination q * ih - hL
+
+/-- Pri |q| < 1 zaporedje od člena a₁ naprej konvergira k ravnovesju.
+pomozno -/
+theorem limita_od_prvega {a : ℕ → ℝ} {q d L : ℝ} (hq : |q| < 1) (h : ∀ n, 1 ≤ n → a (n + 1) = q * a n + d)
+    (hL : L = q * L + d) : Tendsto a atTop (𝓝 L) := by
+  rw [← tendsto_add_atTop_iff_nat 1]
+  have e := red1 (a := fun n => a (n + 1)) (fun n => h (n + 1) (by omega)) hL
+  have := ((tendsto_pow_atTop_nhds_zero_of_abs_lt_one hq).mul_const (a (0 + 1) - L)).add_const L
+  rw [zero_mul, zero_add (a := L)] at this
+  exact this.congr fun n => by rw [← e n]; ring
 
 /-- Zaporedji z enakima začetnima členoma in isto rekurzijo drugega reda sta enaki.
 pomozno -/
@@ -61,6 +75,48 @@ theorem red2 {a : ℕ → ℝ} {b c r₁ r₂ : ℝ} (ha : ∀ n, a (n + 2) = b 
 
 /-! ## Slika 1: ravnovesje -/
 
+/-- Slika 1: pet vrstic tabele (količina in razdalja do 200); razdalja se ob vsakem koraku razpolovi.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#tabela-zdravila
+besedilo: »Desni stolpec pove vse: razdalja do $200$ se vsak dan razpolovi.« -/
+theorem tabela_zdravila {a : ℕ → ℝ} (h1 : a 1 = 100) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) :
+    (a 2 = 150 ∧ a 3 = 175 ∧ a 4 = 187.5 ∧ a 5 = 193.75) ∧
+      (200 - a 1 = 100 ∧ 200 - a 2 = 50 ∧ 200 - a 3 = 25 ∧ 200 - a 4 = 12.5 ∧ 200 - a 5 = 6.25) ∧
+      ∀ n, 1 ≤ n → 200 - a (n + 1) = (200 - a n) / 2 := by
+  have h2 : a 2 = 150 := by rw [h 1 le_rfl, h1]; norm_num
+  have h3 : a 3 = 175 := by rw [h 2 (by norm_num), h2]; norm_num
+  have h4 : a 4 = 187.5 := by rw [h 3 (by norm_num), h3]; norm_num
+  have h5 : a 5 = 193.75 := by rw [h 4 (by norm_num), h4]; norm_num
+  refine ⟨⟨h2, h3, h4, h5⟩, ?_, fun n hn => by rw [h n hn]; ring⟩
+  rw [h1, h2, h3, h4, h5]
+  norm_num
+
+example := tabela_zdravila (a := fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num) (fun n _ => by ring)
+
+/-- Slika 1: pri |q| < 1 ima vsako zaporedje aₙ₊₁ = qaₙ + d limito d/(1 − q); količina zdravila raste, ostane pod 200 in ima limito 200.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#zdravilo-se-ustali
+besedilo: »Zdravilo se torej ne kopiči brez konca, ampak se ustali pri $200\,\mathrm{mg}$.« -/
+theorem zdravilo_se_ustali :
+    (∀ (a : ℕ → ℝ) (q d : ℝ), |q| < 1 → (∀ n, 1 ≤ n → a (n + 1) = q * a n + d) →
+      Tendsto a atTop (𝓝 (d / (1 - q)))) ∧
+    (∀ a : ℕ → ℝ, a 1 = 100 → (∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) →
+      (∀ n, 1 ≤ n → a n < 200 ∧ a n < a (n + 1)) ∧ Tendsto a atTop (𝓝 200)) := by
+  refine ⟨fun a q d hq h => limita_od_prvega hq h ?_, fun a h1 h => ⟨fun n hn => ?_, ?_⟩⟩
+  · have : 1 - q ≠ 0 := by
+      have := (abs_lt.mp hq).2
+      linarith
+    field_simp
+    ring
+  · have h2 : a n < 200 := by
+      induction n, hn using Nat.le_induction with
+      | base => rw [h1]; norm_num
+      | succ n hn ih => rw [h n hn]; linarith
+    exact ⟨h2, by rw [h n hn]; linarith⟩
+  · exact limita_od_prvega (q := 1 / 2) (d := 100) (by norm_num [abs_of_pos]) (fun n hn => by rw [h n hn]; ring)
+      (by norm_num)
+
+example := zdravilo_se_ustali.1 (fun _ => 200) (1 / 2) 100 (by norm_num [abs_of_pos]) (fun _ _ => by norm_num)
+example := zdravilo_se_ustali.2 (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num) (fun n _ => by ring)
+
 /-- Slika 1: ravnovesje rekurzije x ↦ x/2 + 100 je natanko 200.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#negibna-tocka
 besedilo: »rečemo **ravnovesje** (negibna točka): $\frac{200}{2} + 100 = 200$.« -/
@@ -68,16 +124,27 @@ theorem negibna_tocka : (200 : ℝ) / 2 + 100 = 200 ∧ ∀ x : ℝ, x / 2 + 100
   refine ⟨by norm_num, fun x => ?_⟩
   constructor <;> intro h <;> linarith
 
-/-- Premisli: pri a₁ = 300 so členi 300, 250, 225, razdalje do 200 pa 100, 50, 25; vsaka je pol prejšnje.
+/-- Premisli: pri a₁ = 300 so členi 300, 250, 225, razdalje do 200 pa 100, 50, 25; vsaka je pol prejšnje. Zaporedje strogo pada in ima limito 200; isto limito ima pri vsakem začetku.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#udarni-odmerek
-besedilo: »Zaporedje pada proti istemu ravnovesju: $300$, $250$, $225$. Razdalja do $200$ je $100$, $50$, $25$ in se še vedno razpolavlja« -/
+besedilo: »Zaporedje pada proti istemu ravnovesju: $300$, $250$, $225$. Razdalja do $200$ je $100$, $50$, $25$ in se še vedno razpolavlja; začetek spremeni le pot, ne cilja.« -/
 theorem udarni_odmerek {a : ℕ → ℝ} (h1 : a 1 = 300) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) :
     (a 2 = 250 ∧ a 3 = 225) ∧ (a 1 - 200 = 100 ∧ a 2 - 200 = 50 ∧ a 3 - 200 = 25) ∧
-      ∀ n, 1 ≤ n → a (n + 1) - 200 = (a n - 200) / 2 := by
+      (∀ n, 1 ≤ n → a (n + 1) - 200 = (a n - 200) / 2) ∧ (∀ n, 1 ≤ n → a (n + 1) < a n) ∧
+      Tendsto a atTop (𝓝 200) ∧
+      ∀ u : ℕ → ℝ, (∀ n, 1 ≤ n → u (n + 1) = u n / 2 + 100) → Tendsto u atTop (𝓝 200) := by
   have h2 : a 2 = 250 := by rw [h 1 le_rfl, h1]; norm_num
   have h3 : a 3 = 225 := by rw [h 2 (by norm_num), h2]; norm_num
-  exact ⟨⟨h2, h3⟩, ⟨by rw [h1]; norm_num, by rw [h2]; norm_num, by rw [h3]; norm_num⟩,
-    fun n hn => by rw [h n hn]; ring⟩
+  have hl : ∀ u : ℕ → ℝ, (∀ n, 1 ≤ n → u (n + 1) = u n / 2 + 100) → Tendsto u atTop (𝓝 200) := fun u hu =>
+    limita_od_prvega (q := 1 / 2) (d := 100) (by norm_num [abs_of_pos]) (fun n hn => by rw [hu n hn]; ring)
+      (by norm_num)
+  refine ⟨⟨h2, h3⟩, ⟨by rw [h1]; norm_num, by rw [h2]; norm_num, by rw [h3]; norm_num⟩,
+    fun n hn => by rw [h n hn]; ring, fun n hn => ?_, hl a h, hl⟩
+  have hp : 200 < a n := by
+    induction n, hn using Nat.le_induction with
+    | base => rw [h1]; norm_num
+    | succ n hn ih => rw [h n hn]; linarith
+  rw [h n hn]
+  linarith
 
 example := udarni_odmerek (a := fun n => 200 + 200 * (1 / 2) ^ n) (by norm_num) (fun n _ => by ring)
 
@@ -181,7 +248,58 @@ theorem formula_celic {a : ℕ → ℝ} (h0 : a 0 = 1) (h1 : a 1 = 1) (h : ∀ n
 
 example := formula_celic (a := fun n => (2 ^ (n + 1) + (-1) ^ n) / 3) (by norm_num) (by norm_num) (fun n => by ring)
 
-/-- Splošno pravilo: pri različnih ničlah karakteristične enačbe je rešitev A·r₁ⁿ + B·r₂ⁿ, A in B določata prva člena; pri dvojni ničli r (b = 2r, c = −r²) rekurzijo izpolni (A + Bn)rⁿ.
+/-- Slika 2, tabela: členi 3, 5, 11, 21, 43, 85, količniki na tri decimalke; količnik je 2 − (−1)ⁿ/aₙ, izmenično nad 2 (lihi n) in pod 2 (sodi n), od 2 oddaljen največ 3/2ⁿ; popravek aₙ − (2/3)·2ⁿ = (−1)ⁿ/3 menja predznak.
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#tabela-celic
+besedilo: »Količnik skače okoli $2$: enkrat nad, enkrat pod. Rast je skoraj geometrijska s količnikom $2$, z majhnim popravkom, ki menja predznak.« -/
+theorem tabela_celic {a : ℕ → ℝ} (h0 : a 0 = 1) (h1 : a 1 = 1) (h : ∀ n, a (n + 2) = a (n + 1) + 2 * a n) :
+    (a 2 = 3 ∧ a 3 = 5 ∧ a 4 = 11 ∧ a 5 = 21 ∧ a 6 = 43 ∧ a 7 = 85) ∧
+      (a 2 / a 1 = 3 ∧ |a 3 / a 2 - 1.667| < 0.0005 ∧ a 4 / a 3 = 2.2 ∧ |a 5 / a 4 - 1.909| < 0.0005 ∧
+        |a 6 / a 5 - 2.048| < 0.0005 ∧ |a 7 / a 6 - 1.977| < 0.0005) ∧
+      (∀ n, a (n + 1) - 2 * a n = -(-1) ^ n ∧ a (n + 1) / a n = 2 - (-1) ^ n / a n) ∧
+      (∀ n, Odd n → 2 < a (n + 1) / a n) ∧ (∀ n, Even n → a (n + 1) / a n < 2) ∧
+      (∀ n, |a (n + 1) / a n - 2| ≤ 3 / 2 ^ n) ∧ (∀ n, a n - 2 / 3 * 2 ^ n = (-1) ^ n / 3) := by
+  have hf := (formula_celic h0 h1 h).2.2.1
+  have hb : ∀ n, (2 : ℝ) ^ n / 3 ≤ a n := fun n => by
+    have h2 : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
+    rw [hf, pow_succ]
+    rcases neg_one_pow_eq_or ℝ n with e | e <;> rw [e] <;> linarith
+  have hp : ∀ n, 0 < a n := fun n => lt_of_lt_of_le (by positivity) (hb n)
+  have hd : ∀ n, a (n + 1) - 2 * a n = -(-1) ^ n := fun n => by rw [hf, hf]; ring
+  have hk : ∀ n, a (n + 1) / a n = 2 - (-1) ^ n / a n := fun n => by
+    have := (hp n).ne'
+    rw [div_eq_iff this, sub_mul, div_mul_cancel₀ _ this]
+    linarith [hd n]
+  have v2 : a 2 = 3 := by rw [hf]; norm_num
+  have v3 : a 3 = 5 := by rw [hf]; norm_num
+  have v4 : a 4 = 11 := by rw [hf]; norm_num
+  have v5 : a 5 = 21 := by rw [hf]; norm_num
+  have v6 : a 6 = 43 := by rw [hf]; norm_num
+  have v7 : a 7 = 85 := by rw [hf]; norm_num
+  refine ⟨⟨v2, v3, v4, v5, v6, v7⟩, ?_, fun n => ⟨hd n, hk n⟩, fun n hn => ?_, fun n hn => ?_, fun n => ?_,
+    fun n => by rw [hf]; ring⟩
+  · rw [h1, v2, v3, v4, v5, v6, v7]
+    simp only [abs_lt]
+    norm_num
+  · rw [hk, hn.neg_one_pow, neg_div]
+    linarith [one_div_pos.mpr (hp n)]
+  · rw [hk, hn.neg_one_pow]
+    linarith [one_div_pos.mpr (hp n)]
+  · rw [hk, show 2 - (-1) ^ n / a n - 2 = -((-1) ^ n / a n) by ring, abs_neg, abs_div, abs_neg_one_pow,
+      abs_of_pos (hp n), div_le_div_iff₀ (hp n) (by positivity)]
+    linarith [hb n]
+
+example := tabela_celic (a := fun n => (2 ^ (n + 1) + (-1) ^ n) / 3) (by norm_num) (by norm_num) (fun n => by ring)
+
+/-- Pri dvojni ničli r = 0 (aₙ₊₂ = 0) formula (A + Bn)rⁿ ne zajame vseh rešitev: 0, 1, 0, 0, … ni take oblike.
+pomozno -/
+theorem dvojna_nicla_nic : ∃ u : ℕ → ℝ, (∀ n, u (n + 2) = 2 * 0 * u (n + 1) + -0 ^ 2 * u n) ∧
+    ¬ ∃ A B : ℝ, ∀ n : ℕ, u n = (A + B * n) * 0 ^ n := by
+  refine ⟨fun n => if n = 1 then 1 else 0, fun n => by simp, ?_⟩
+  rintro ⟨A, B, h⟩
+  have := h 1
+  norm_num at this
+
+/-- Splošno pravilo: pri različnih realnih ničlah karakteristične enačbe je rešitev A·r₁ⁿ + B·r₂ⁿ, A in B določata prva člena; pri dvojni ničli r (r ≠ 0, b = 2r, c = −r²) so rešitve natanko (A + Bn)rⁿ.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#splosno-pravilo
 besedilo: »zapišemo **karakteristično enačbo** $r^2 = br + c$. Če ima različni ničli $r_1$ in $r_2$, je $a_n = A r_1^{\,n} + B r_2^{\,n}$; konstanti $A$ in $B$ določita prva dva člena. (Pri dvojni ničli $r$ je $a_n = (A + Bn)\,r^n$.« -/
 theorem splosno_pravilo {a : ℕ → ℝ} {b c r₁ r₂ : ℝ} (ha : ∀ n, a (n + 2) = b * a (n + 1) + c * a n)
@@ -373,8 +491,9 @@ theorem odmerki_korak {n : ℕ} (hn : 11 ≤ n) (h : ∀ k, 8 ≤ k → k ≤ n 
   obtain ⟨x, y, hxy⟩ := h (n - 3) h1 (by omega)
   exact ⟨h1, ⟨x, y, hxy⟩, ⟨x + 1, y, by omega⟩⟩
 
-/-- Vsak odmerek od 8 naprej je sestavljiv (krepka indukcija).
-pomozno -/
+/-- Primer 3, odgovor: vsak odmerek od 8 naprej je sestavljiv (krepka indukcija).
+trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#odmerki-vsi
+besedilo: »Odgovor: vsak odmerek od $8\,\mathrm{mg}$ naprej je mogoč« -/
 theorem odmerki_vsi (n : ℕ) (hn : 8 ≤ n) : sestavljiv n := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -386,6 +505,8 @@ theorem odmerki_vsi (n : ℕ) (hn : 8 ≤ n) : sestavljiv n := by
       · exact h8
       · exact h9
       · exact h10
+
+example := odmerki_vsi 8 le_rfl
 
 example := odmerki_korak (n := 11) le_rfl (fun k h1 _ => odmerki_vsi k h1)
 
@@ -527,12 +648,16 @@ theorem kviz_razpolavlja : (0.5 : ℝ) < 1 ∧ ∀ d x : ℝ,
   refine ⟨by norm_num, fun d x => ?_⟩
   rw [show 0.5 * x + d - d / (1 - 0.5) = (x - d / (1 - 0.5)) / 2 by ring, abs_div, abs_two]
 
-/-- Preveri se: L = 200/(1 − 0,5) = 400, dvakrat toliko kot 100/(1 − 0,5) = 200.
+/-- Preveri se: L = 200/(1 − 0,5) = 400, dvakrat toliko kot 100/(1 − 0,5) = 200; vsako zaporedje s to rekurzijo ima limito 400.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#kviz-400
-besedilo: »$L = \frac{200}{1 - 0{,}5} = 400« -/
+besedilo: »$L = \frac{200}{1 - 0{,}5} = 400\,\mathrm{mg}$: dvojni odmerek da dvojno ravnovesje.« -/
 theorem kviz_400 : (∀ L : ℝ, L = 0.5 * L + 200 ↔ L = 200 / (1 - 0.5)) ∧ (200 : ℝ) / (1 - 0.5) = 400 ∧
-    (200 : ℝ) / (1 - 0.5) = 2 * (100 / (1 - 0.5)) :=
-  ⟨fun L => (ravnovesje (by norm_num) 200 L).1, by norm_num, by norm_num⟩
+    (200 : ℝ) / (1 - 0.5) = 2 * (100 / (1 - 0.5)) ∧
+    ∀ a : ℕ → ℝ, (∀ n, 1 ≤ n → a (n + 1) = 0.5 * a n + 200) → Tendsto a atTop (𝓝 400) :=
+  ⟨fun L => (ravnovesje (by norm_num) 200 L).1, by norm_num, by norm_num,
+    fun _ h => limita_od_prvega (by norm_num [abs_of_pos]) h (by norm_num)⟩
+
+example := kviz_400.2.2.2 (fun _ => 400) (fun _ _ => by norm_num)
 
 /-- Preveri se: naslednji člen je 75; vsota vseh nadaljnjih skokov 5 + 2,5 + … je 10, meja 80.
 trditev: MAT-TEK-SS/zaporedja-rekurzije-in-indukcija#kviz-75

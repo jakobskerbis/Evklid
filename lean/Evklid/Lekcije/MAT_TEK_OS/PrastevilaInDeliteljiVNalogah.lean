@@ -8,8 +8,7 @@ pozitiven skupni večkratnik; pri planetih je dokazano tudi, da je takrat razlik
 cm, °) so izpuščene.
 Ni v Leanu: zgodbe; simulaciji »Razcep na prafaktorje« in »Delitelji kot pravokotniki«; slika s krogi in kroglicami
 (dokazana sta računa za presek in vse kroglice); opisi (»veliko različnih prafaktorjev prinese več deliteljev« je dokazano
-na primeru); splošno pravilo »večje eksponente damo manjšim praštevilom« (dokazano je, da je 60 najmanjše z 12 delitelji);
-vprašanja in ponujeni odgovori kviza; tabela simbolov.
+na primeru); vprašanja in ponujeni odgovori kviza; tabela simbolov.
 -/
 module
 
@@ -382,6 +381,29 @@ theorem p3_faktorji : (∀ a b c : ℕ, (c ≤ b ∧ b ≤ a ∧ a * b * c = 12)
 
 example := p3_faktorji.2 [3, 2, 2] (by norm_num)
 
+/-- Primer 3, okvir: če ima manjše praštevilo p manjši eksponent kot večje praštevilo q, zamenjava eksponentov ohrani število
+deliteljev in število zmanjša (m je preostali del razcepa, brez p in q). Večji eksponent zato sodi k manjšemu praštevilu.
+trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#p3-vecji-eksponent
+besedilo: »Večje eksponente damo manjšim praštevilom.« -/
+theorem vecji_eksponent (p q a b m : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (hab : a < b) (hm : 0 < m)
+    (hpm : Nat.Coprime p m) (hqm : Nat.Coprime q m) :
+    st (p ^ b * q ^ a * m) = st (p ^ a * q ^ b * m) ∧ p ^ b * q ^ a * m < p ^ a * q ^ b * m := by
+  have hk (x y : ℕ) : st (p ^ x * q ^ y * m) = (x + 1) * (y + 1) * st m := by
+    have h1 : Nat.Coprime (p ^ x) (q ^ y) := Nat.Coprime.pow x y ((Nat.coprime_primes hp hq).2 hpq.ne)
+    have h2 : Nat.Coprime (p ^ x * q ^ y) m := Nat.Coprime.mul_left (hpm.pow_left x) (hqm.pow_left y)
+    rw [st, st, h2.card_divisors_mul, h1.card_divisors_mul, Nat.divisors_prime_pow hp, Nat.divisors_prime_pow hq,
+      Finset.card_map, Finset.card_map, Finset.card_range, Finset.card_range]
+  refine ⟨by rw [hk, hk]; ring, Nat.mul_lt_mul_of_pos_right ?_ hm⟩
+  obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt hab
+  have h3 : p ^ (c + 1) < q ^ (c + 1) := Nat.pow_lt_pow_left hpq (Nat.succ_ne_zero c)
+  have h4 : 0 < p ^ a * q ^ a := Nat.mul_pos (Nat.pow_pos hp.pos) (Nat.pow_pos hq.pos)
+  calc p ^ (a + c + 1) * q ^ a = p ^ a * q ^ a * p ^ (c + 1) := by ring
+    _ < p ^ a * q ^ a * q ^ (c + 1) := Nat.mul_lt_mul_of_pos_left h3 h4
+    _ = p ^ a * q ^ (a + c + 1) := by ring
+
+example := vecji_eksponent 2 3 1 2 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
+
 /-- Primer 3, korak 3.
 trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#p3-enajst
 besedilo: »$12$: eksponent $11$, število $2^{11} = 2048$.« -/
@@ -543,7 +565,7 @@ theorem avtobus : IsLeast {t : ℕ | 0 < t ∧ 12 ∣ t ∧ 18 ∣ t} 36 ∧ Nat
 
 /-- Rezanje traku: največji skupni delitelj 90 in 120 je 30.
 trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#trak
-besedilo: »Oba razrežeš na enako dolge kose brez ostanka. Najdaljši možni kos je dolg« -/
+besedilo: »Oba razrežeš na enako dolge kose brez ostanka. Najdaljši možni kos je dolg $D(90, 120) = 30\,\text{cm}$.« -/
 theorem trak : IsGreatest {d : ℕ | d ∣ 90 ∧ d ∣ 120} 30 ∧ Nat.gcd 90 120 = 30 :=
   ⟨⟨by norm_num, fun d hd => Nat.le_of_dvd (by norm_num) ((d_in_v_90_120.2.2.2.2.1 d).1 hd)⟩, by norm_num⟩
 
@@ -573,18 +595,29 @@ besedilo: »Število $20 = 2^2 \cdot 5$ ima $3 \cdot 2 = 6$ deliteljev, ki tvori
 theorem kviz_dvajset : 20 = 2 ^ 2 * 5 ∧ st 20 = 3 * 2 ∧ 3 * 2 = 6 ∧
     (Nat.divisorsAntidiagonal 20).filter (fun p => p.1 ≤ p.2) = {(1, 20), (2, 10), (4, 5)} := by decide +kernel
 
-/-- Kviz 2: delitelj, večji od √n, ima par, manjši od √n (n > 0); posebej za 221.
+/-- Kviz 2: pri vsakem n > 0 ima delitelj, večji od √n, par, manjši od √n; pri n = 221 je tak par največ 14.
 trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#kviz-par
 besedilo: »Če bi imelo $221$ delitelj, večji od $\sqrt{221}$, bi bil njegov par manjši od $\sqrt{221}$ in bi ga že našel.« -/
-theorem kviz_par (a b : ℕ) (hab : a * b = 221) (ha : √221 < (a : ℝ)) : (b : ℝ) < √221 := by
-  have h1 : (a : ℝ) * b = 221 := by exact_mod_cast hab
-  have h2 : √(221 : ℝ) * √221 = 221 := Real.mul_self_sqrt (by norm_num)
-  have h3 : 0 < √(221 : ℝ) := by positivity
-  by_contra hc
-  push Not at hc
-  nlinarith
+theorem kviz_par : (∀ n a b : ℕ, (0 < n ∧ a * b = n ∧ √(n : ℝ) < (a : ℝ)) → (b : ℝ) < √(n : ℝ)) ∧
+    ∀ a b : ℕ, (a * b = 221 ∧ √221 < (a : ℝ)) → (b : ℝ) < √221 ∧ b ≤ 14 := by
+  have key : ∀ n a b : ℕ, (0 < n ∧ a * b = n ∧ √(n : ℝ) < (a : ℝ)) → (b : ℝ) < √(n : ℝ) := by
+    rintro n a b ⟨hn, hab, ha⟩
+    have h0 : (0 : ℝ) < n := by exact_mod_cast hn
+    have h1 : (a : ℝ) * b = n := by exact_mod_cast hab
+    have h2 : √(n : ℝ) * √n = n := Real.mul_self_sqrt h0.le
+    have h3 : 0 < √(n : ℝ) := Real.sqrt_pos.2 h0
+    by_contra hc
+    push Not at hc
+    nlinarith
+  refine ⟨key, fun a b h => ?_⟩
+  have h1 : (b : ℝ) < √221 := by simpa using key 221 a b ⟨by norm_num, h.1, by simpa using h.2⟩
+  have h2 : √(221 : ℝ) < 15 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+  have h3 : b < 15 := by exact_mod_cast h1.trans h2
+  exact ⟨h1, by omega⟩
 
-example := kviz_par 17 13 (by norm_num) ((Real.sqrt_lt' (by norm_num)).2 (by norm_num))
+example := kviz_par.1 6 3 2 ⟨by norm_num, by norm_num, (Real.sqrt_lt' (by norm_num)).2 (by norm_num)⟩
+
+example := kviz_par.2 17 13 ⟨by norm_num, (Real.sqrt_lt' (by norm_num)).2 (by norm_num)⟩
 
 /-- Kviz 2: 221 = 13 · 17, čeprav ni deljivo z 2, 3, 5.
 trditev: MAT-TEK-OS/prastevila-in-delitelji-v-nalogah#kviz-221-pravila

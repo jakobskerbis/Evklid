@@ -43,10 +43,17 @@ theorem obe_strani {n c S : ℝ} (h : n * c = S) (k : ℝ) : (n * k) * c = S * k
 
 example := obe_strani (n := 3) (c := 1.5) (S := 4.5) (by norm_num) 3
 
-/-- Pogoste napake: cena se poveča tolikokrat, kolikokrat se poveča število kosov (k-krat kosov, k-krat cena).
+/-- Pogoste napake: cena se poveča tolikokrat, kolikokrat se poveča število kosov (k-krat kosov, k-krat cena); za
+toliko (m ≠ 0 kosov več, m evrov več) se poveča natanko tedaj, ko kos stane 1 evro.
 trditev: MAT-OS-6/sklepni-racun#tolikokrat
-besedilo: »Cena se poveča *tolikokrat*, kolikokrat se poveča število kosov, ne *za toliko*. Popravek: najprej izračunaj ceno enega kosa.« -/
-theorem tolikokrat (n c k : ℝ) : (k * n) * c = k * (n * c) := by ring
+besedilo: »Tako sklepaš, kot da vsak kos stane natanko en evro. Cena se poveča *tolikokrat*, kolikokrat se poveča število kosov, ne *za toliko*.« -/
+theorem tolikokrat (n c k : ℝ) {m : ℝ} (hm : m ≠ 0) :
+    (k * n) * c = k * (n * c) ∧ ((n + m) * c = n * c + m ↔ c = 1) := by
+  refine ⟨by ring, fun h => ?_, fun h => by rw [h]; ring⟩
+  have h0 : m * (c - 1) = 0 := by linear_combination h
+  linarith [(mul_eq_zero.mp h0).resolve_left hm]
+
+example := tolikokrat 3 1.5 2 (m := 2) (by norm_num)
 
 /-- Razlaga (pred računom): pri stalni ceni kosa c > 0 več kosov stane več; pri stalnem znesku S > 0 več ljudi pomeni manjši
 delež (0 < n < k).
@@ -97,7 +104,7 @@ theorem tabela_pet : (1 : ℝ) * 5 = 5 ∧ (1.50 : ℝ) * 5 = 7.50 := by norm_nu
 
 /-- Bližnjica: šest je dvakrat tri, zato je cena dvakrat 4,50, torej 9.
 trditev: MAT-OS-6/sklepni-racun#bliznjica
-besedilo: »Šest je dvakrat tri, zato je cena dvakrat $4{,}50$ €, torej $9$ €. Sklep na enoto pa deluje vedno, tudi ko števila niso tako lepa.« -/
+besedilo: »Šest je dvakrat tri, zato je cena dvakrat $4{,}50$ €, torej $9$ €.« -/
 theorem bliznjica {c : ℝ} (h : 3 * c = 4.50) :
     (6 : ℝ) = 2 * 3 ∧ 6 * c = 2 * (3 * c) ∧ 6 * c = 2 * 4.50 ∧ (2 : ℝ) * 4.50 = 9 := by
   refine ⟨by norm_num, by ring, by linarith, by norm_num⟩

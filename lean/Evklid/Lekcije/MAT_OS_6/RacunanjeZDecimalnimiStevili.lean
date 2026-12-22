@@ -63,10 +63,12 @@ theorem uganka :
       D 20 (1 + 1) = 0.20 ∧ (0.20 : ℝ) = 0.2 := by
   norm_num [D]
 
-/-- Zakaj se tega učimo: polovica od 0,4 je manj kot 0,4, zato 2 ni možen odgovor (brat je v zmoti).
+/-- Zakaj se tega učimo: polovica od 0,4 je manj kot 0,4, zato 2 ni možen odgovor (brat je v zmoti); pravilna
+vrednost je 0,4 · 0,5 = 0,2 (mama), ne 2 (brat) in ne 0,02 (sestra).
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#brat-v-zmoti
-besedilo: »polovica od $0{,}4\,\text{kg}$ mora biti manj kot $0{,}4\,\text{kg}$. Brat je zato zagotovo v zmoti. Med mamo in sestro pa odloči pravilo za vejico. Prav ima mama. Zakaj, pove pravilo za množenje v razlagi. V kuhinji, trgovini in pri merjenju računaš z decimalnimi števili vsak dan, zato se splača vedeti, kam postaviti vejico.« -/
-theorem brat_v_zmoti : (0.4 : ℝ) / 2 < 0.4 ∧ (0.4 : ℝ) * 0.5 = 0.4 / 2 ∧ ¬ (2 : ℝ) < 0.4 := by norm_num
+besedilo: »polovica od $0{,}4\,\text{kg}$ mora biti manj kot $0{,}4\,\text{kg}$. Brat je zato zagotovo v zmoti. Med mamo in sestro pa odloči pravilo za vejico. Prav ima mama.« -/
+theorem brat_v_zmoti : (0.4 : ℝ) / 2 < 0.4 ∧ (0.4 : ℝ) * 0.5 = 0.4 / 2 ∧ ¬ (2 : ℝ) < 0.4 ∧
+    (0.4 : ℝ) * 0.5 = 0.2 ∧ (0.4 : ℝ) * 0.5 ≠ 2 ∧ (0.4 : ℝ) * 0.5 ≠ 0.02 := by norm_num
 
 /-- Razlaga (premisli): 8 · 0,5 = 4; množenje pozitivnega števila s številom med 0 in 1 vzame le del števila.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#krat-pol
@@ -116,6 +118,22 @@ theorem dopisemo_niclo (a b : ℕ) (hb : b ≠ 0) :
   linarith
 
 example := dopisemo_niclo 27 6 (by norm_num)
+
+/-- Povzetek: deljenec s števkami a in n decimalkami delimo z naravnim b ≠ 0 kot naravno število a, količnik ima vejico na
+istem mestu (n decimalk): splošno (a : b) : 10ⁿ, pri a deljivem z b pa kar število s števkami a : b in n decimalkami.
+Celi del količnika je celi del deljenca (števke pred vejico), deljen z b, zato vejico zapišemo, ko jo prečkamo.
+trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#vejica-v-kolicnik
+besedilo: »Pri deljenju z naravnim številom delimo kot običajno in vejico zapišemo v količnik, ko jo prečkamo« -/
+theorem vejica_v_kolicnik (a n : ℕ) {b : ℕ} (hb : b ≠ 0) :
+    D a n / b = (a : ℝ) / b / 10 ^ n ∧ (b ∣ a → D a n / b = D (a / b) n) ∧ ⌊D a n / b⌋₊ = a / 10 ^ n / b := by
+  have hb' : (b : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb
+  refine ⟨by simp only [D]; ring, fun h => ?_, ?_⟩
+  · simp only [D, Nat.cast_div h hb']; ring
+  · rw [Nat.div_div_eq_div_mul, ← Nat.floor_div_eq_div (K := ℝ), D, div_div]
+    push_cast
+    rfl
+
+example := (vejica_v_kolicnik 756 2 (b := 4) (by norm_num)).2.1 (by norm_num)
 
 /-- Razlaga 5 in Povzetek: količnik se ne spremeni, če deljenec in delitelj pomnožimo z istim neničelnim številom;
 4,8 : 0,6 = 48 : 6 = 8.
@@ -267,7 +285,7 @@ theorem primer4_nicla : 2 / 6 = 0 ∧ 2 % 6 = 2 ∧ ⌊(2.7 : ℝ) / 6⌋ = 0 :=
 
 /-- Primer 4, korak 3: 27 : 6 = 4, ostane 3.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#primer-4-sedem
-besedilo: »Spustimo $7$: $27 : 6 = 4$, ostane $3$. Nadaljuj sam, nato preveri:« -/
+besedilo: »Spustimo $7$: $27 : 6 = 4$, ostane $3$.« -/
 theorem primer4_sedem : 10 * (2 % 6) + 7 = 27 ∧ 27 / 6 = 4 ∧ 27 % 6 = 3 := by decide
 
 /-- Primer 4, konec: 30 : 6 = 5, ostane 0; 2,7 : 6 = 0,45; preizkus 0,45 · 6 = 2,7.
@@ -288,7 +306,7 @@ theorem napaka_poravnava :
 
 /-- Pogoste napake: decimalke se seštejejo, 1 + 1 = 2, 0,4 · 0,3 = 0,12.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#napaka-decimalke
-besedilo: »Decimalke se seštejejo: $1 + 1 = 2$, torej $0{,}12$. Ocena pomaga: oba faktorja sta manjša od $1$, zato mora biti tudi zmnožek manjši od $1$.« -/
+besedilo: »Decimalke se seštejejo: $1 + 1 = 2$, torej $0{,}12$.« -/
 theorem napaka_decimalke : D 4 1 * D 3 1 = D (4 * 3) (1 + 1) ∧ 1 + 1 = 2 ∧ (0.4 : ℝ) * 0.3 = 0.12 := by
   norm_num [D]
 
@@ -304,7 +322,7 @@ example := napaka_ocena (a := 0.4) (b := 0.3) (by norm_num) (by norm_num) (by no
 /-- Pogoste napake (»množenje vedno poveča«): pri naravnih številih (b ≥ 1) zmnožek res ni manjši od a, pri decimalnih pa
 je a · b < a za 0 < b < 1: 8 · 0,5 = 4; deljenje s številom pod 1 poveča.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#napaka-vedno-poveca
-besedilo: »Pri naravnih številih to drži, pri decimalnih ne. Pomnožiti s številom pod $1$ pomeni vzeti del: $8 \cdot 0{,}5 = 4$. Podobno deljenje s številom pod $1$ rezultat poveča.« -/
+besedilo: »Pomnožiti s številom pod $1$ pomeni vzeti del: $8 \cdot 0{,}5 = 4$. Podobno deljenje s številom pod $1$ rezultat poveča.« -/
 theorem napaka_vedno_poveca {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h1 : b < 1) (n k : ℕ) (hk : 1 ≤ k) :
     n ≤ n * k ∧ a * b < a ∧ (8 : ℝ) * 0.5 = 4 ∧ a < a / b :=
   ⟨Nat.le_mul_of_pos_right n hk, (pod_ena ha hb).1.mpr h1, by norm_num, (pod_ena ha hb).2.mpr h1⟩
@@ -357,7 +375,7 @@ theorem slika_presek :
   refine ⟨by decide, by norm_num, ?_⟩
   norm_num
 
-/-- Na sliki: 0,3 · 0,2 je manj od obeh faktorjev, desetinka od desetinke je stotinka.
+/-- Na sliki: 0,3 · 0,2 je manj od obeh faktorjev.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#slika-manjsi
 besedilo: »Pokaže tudi, zakaj je zmnožek manjši od obeh faktorjev: presek je le majhen del kvadrata.« -/
 theorem slika_manjsi : (0.3 : ℝ) * 0.2 < 0.3 ∧ (0.3 : ℝ) * 0.2 < 0.2 := by norm_num

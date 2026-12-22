@@ -350,10 +350,12 @@ theorem slika_robova :
       (4 : ℝ) + 4 + 4 + 4 = 16 ∧ obseg 6 2 = obseg 4 4 := by
   norm_num [obseg]
 
-/-- Na sliki: A ima 12 kvadratkov, B 16.
+/-- Na sliki: A (6 × 2) ima 12 kvadratkov, B (4 × 4) jih ima 16; B ima večjo ploščino, obsega sta enaka.
 trditev: MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata#slika-kvadratki
 besedilo: »A jih ima $12$, B pa $16$. Kvadratni pekač sprejme več testa, čeprav ima enako dolg rob.« -/
-theorem slika_kvadratki : (mreza 6 2).card = 12 ∧ (mreza 4 4).card = 16 := by decide
+theorem slika_kvadratki :
+    (mreza 6 2).card = 12 ∧ (mreza 4 4).card = 16 ∧ ploscina 6 2 < ploscina 4 4 ∧ obseg 6 2 = obseg 4 4 :=
+  ⟨by decide, by decide, by norm_num [ploscina_pravokotnika], by norm_num [obseg]⟩
 
 /-- Iz vsakdanjega življenja: trak okrog slike 40 × 25 je 2 · (40 + 25) = 130.
 trditev: MAT-OS-6/obseg-in-ploscina-pravokotnika-in-kvadrata#okvir-slike

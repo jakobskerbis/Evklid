@@ -4,7 +4,8 @@ sha256: e4855c67d45c7cbbcfef8cc1b8d770bca6260136c823a6d68cfb7b009a83b431
 Model: postopek je relacija koraka, »dosegljivo« je `Relation.ReflTransGen` (poljubno mnogo korakov). Števila na tabli so
 multimnožica naravnih števil. Polje je par (vrstica, stolpec) od 0 naprej, barva je (vrstica + stolpec) mod 2,
 0 = temno (kot (0, 0) je temen). Domina je par sosednjih polj; pokritje množice polj B je končna množica paroma tujih
-domin z unijo B. Kovanci so Fin 7 → Bool (true = grb navzgor).
+domin z unijo B; pokritje s ploščicami 1 × 4 (`Pokrije4`) je enako, ploščica so štiri zaporedna polja v vrstici ali
+stolpcu. Kovanci so Fin 7 → Bool (true = grb navzgor).
 Ni v Leanu: zgodbe in risba šahovnice; simulacija »Barvanje šahovnice in domine«; navodila in recept za naloge;
 monovarianta (»postopek se nekoč ustavi« velja le za omejeno celoštevilsko količino, lekcija pogoja ne navede);
 vprašanja in ponujeni odgovori kviza; tabela simbolov.
@@ -43,17 +44,19 @@ def KorakVsota (M N : Multiset ℕ) : Prop := ∃ a b s, M = a ::ₘ b ::ₘ s �
 pomozno -/
 def KorakRazlika (M N : Multiset ℕ) : Prop := ∃ a b s, b ≤ a ∧ M = a ::ₘ b ::ₘ s ∧ N = (a - b) ::ₘ s
 
-/-- Tabla 1, 2, 3, 4: vsota se pri koraku ohrani, zadnje število je zato vedno 10.
+/-- Tabla 1, 2, 3, 4: vsota se pri koraku ohrani; eno samo število n lahko ostane natanko tedaj, ko je n = 10.
 trditev: MAT-TEK-OS/parnost-in-invariante#tabla-vsota
 besedilo: »Vsota vseh števil na tabli se pri tem ne spremeni, saj $a$ in $b$ zamenjaš z $a + b$. Zato je na koncu na tabli število $1 + 2 + 3 + 4 = 10$, ne glede na vrstni red.« -/
 theorem tabla_vsota : (∀ M N, KorakVsota M N → M.sum = N.sum) ∧ 1 + 2 + 3 + 4 = 10 ∧
-    ∀ n : ℕ, ReflTransGen KorakVsota {1, 2, 3, 4} {n} → n = 10 := by
+    ∀ n : ℕ, ReflTransGen KorakVsota {1, 2, 3, 4} {n} ↔ n = 10 := by
   have key : ∀ M N, KorakVsota M N → M.sum = N.sum := by
     rintro M N ⟨a, b, s, rfl, rfl⟩
     simp [add_assoc]
-  refine ⟨key, by norm_num, fun n h => ?_⟩
-  have := (invarianta KorakVsota Multiset.sum key _ _).1 h
-  simpa using this
+  refine ⟨key, by norm_num, fun n => ⟨fun h => ?_, ?_⟩⟩
+  · have := (invarianta KorakVsota Multiset.sum key _ _).1 h
+    simpa using this
+  · rintro rfl
+    exact .head ⟨1, 2, {3, 4}, rfl, rfl⟩ (.head ⟨3, 3, {4}, rfl, rfl⟩ (.single ⟨6, 4, 0, rfl, rfl⟩))
 
 example := tabla_vsota.1 {1, 2} {3} ⟨1, 2, 0, rfl, rfl⟩
 
@@ -472,13 +475,29 @@ theorem napacna_parnost : 3 + 5 = 8 ∧ Even 8 ∧
   refine ⟨by norm_num, by decide, fun l => ⟨(vsota_liha l).1, ?_⟩⟩
   rw [← (vsota_liha l).1, Int.not_odd_iff_even]
 
-/-- Lihi rob 5 ali 7: koti so iste barve, polj te barve je za eno več.
+/-- Lihi rob 2k + 1 (pri k = 2 in k = 3 sta to tabli 5 × 5 in 7 × 7): vsi štirje koti so iste barve, polj te barve je za eno
+več.
 trditev: MAT-TEK-OS/parnost-in-invariante#lihi-rob
 besedilo: »kotna polja so iste barve in te barve je za eno polje več.« -/
-theorem lihi_rob : (barva (0, 0) = 0 ∧ barva (0, 4) = 0 ∧ barva (4, 0) = 0 ∧ barva (4, 4) = 0 ∧
-      (temna (tabla 5 5)).card = (bela (tabla 5 5)).card + 1) ∧
-    (barva (0, 6) = 0 ∧ barva (6, 0) = 0 ∧ barva (6, 6) = 0 ∧
-      (temna (tabla 7 7)).card = (bela (tabla 7 7)).card + 1) := by decide +kernel
+theorem lihi_rob (k : ℕ) : barva (0, 0) = 0 ∧ barva (0, 2 * k) = 0 ∧ barva (2 * k, 0) = 0 ∧
+    barva (2 * k, 2 * k) = 0 ∧
+    (temna (tabla (2 * k + 1) (2 * k + 1))).card = (bela (tabla (2 * k + 1) (2 * k + 1))).card + 1 := by
+  refine ⟨rfl, by simp [barva], by simp [barva], by simp only [barva]; omega, ?_⟩
+  have h1 : ∑ i ∈ Finset.range (2 * k + 1), (-1 : ℤ) ^ i = 1 := by
+    rw [neg_one_geom_sum, ite_eq_right (by simp)]
+  have h2 : ∑ p ∈ tabla (2 * k + 1) (2 * k + 1), (-1 : ℤ) ^ (p.1 + p.2) = 1 := by
+    simp only [tabla, Finset.sum_product, pow_add, ← Finset.mul_sum, h1, mul_one]
+  have h3 : ∀ B : Finset (ℕ × ℕ), ∑ p ∈ B, (-1 : ℤ) ^ (p.1 + p.2) = (temna B).card - (bela B).card := by
+    intro B
+    rw [temna, bela, Finset.card_filter, Finset.card_filter]
+    push_cast
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun p _ => ?_
+    rcases Nat.even_or_odd (p.1 + p.2) with h | h
+    · simp [barva, h.neg_one_pow, Nat.even_iff.1 h]
+    · simp [barva, h.neg_one_pow, Nat.odd_iff.1 h]
+  have := h3 (tabla (2 * k + 1) (2 * k + 1))
+  omega
 
 /-! ## Povzetek -/
 
@@ -554,13 +573,54 @@ theorem ploscica_sah (r s : ℕ) :
   simp only [show List.range 4 = [0, 1, 2, 3] from rfl, List.map_cons, List.map_nil, h1, h2, h3, add_zero]
   rcases h4 with h4 | h4 <;> rw [h4] <;> decide
 
+/-- Ploščica 1 × 4 z začetkom v polju (r, s): vodoravna (štiri polja v vrstici) ali navpična (štiri polja v stolpcu). -/
+def ploscica4 (vodoravna : Bool) (r s : ℕ) : Finset (ℕ × ℕ) :=
+  (Finset.range 4).image fun i => if vodoravna then (r, s + i) else (r + i, s)
+
+/-- Množica T ploščic 1 × 4 pokrije B: ploščice so paroma tuje, unija je B. -/
+def Pokrije4 (T : Finset (Finset (ℕ × ℕ))) (B : Finset (ℕ × ℕ)) : Prop :=
+  (∀ t ∈ T, ∃ v r s, t = ploscica4 v r s) ∧ (∀ t ∈ T, ∀ u ∈ T, t ≠ u → Disjoint t u) ∧ T.biUnion id = B
+
+/-- Ploščica 1 × 4 pokrije natanko eno polje vsake od štirih diagonalnih barv.
+pomozno -/
+theorem ploscica4_barva (v : Bool) (r s c : ℕ) (hc : c < 4) :
+    ((ploscica4 v r s).filter fun p => (p.1 + p.2) % 4 = c).card = 1 := by
+  rw [Finset.card_eq_one]
+  refine ⟨if v then (r, s + (c + 4 - (r + s) % 4) % 4) else (r + (c + 4 - (r + s) % 4) % 4, s), ?_⟩
+  ext ⟨x, y⟩
+  cases v <;> simp only [ploscica4, Finset.mem_filter, Finset.mem_image, Finset.mem_range, Finset.mem_singleton,
+    Prod.mk.injEq, Bool.false_eq_true, ite_true, ite_false]
+  · constructor
+    · rintro ⟨⟨i, hi, h1, h2⟩, h⟩
+      omega
+    · rintro ⟨h1, h2⟩
+      exact ⟨⟨_, Nat.mod_lt _ (by norm_num), h1.symm, h2.symm⟩, by omega⟩
+  · constructor
+    · rintro ⟨⟨i, hi, h1, h2⟩, h⟩
+      omega
+    · rintro ⟨h1, h2⟩
+      exact ⟨⟨_, Nat.mod_lt _ (by norm_num), h1.symm, h2.symm⟩, by omega⟩
+
+/-- Pri pokritju s ploščicami 1 × 4 je polj vsake barve toliko, kot je ploščic.
+pomozno -/
+theorem pokrije4_barve (T : Finset (Finset (ℕ × ℕ))) (B : Finset (ℕ × ℕ)) (h : Pokrije4 T B) (c : ℕ) (hc : c < 4) :
+    (B.filter fun p => (p.1 + p.2) % 4 = c).card = T.card := by
+  obtain ⟨h1, h2, rfl⟩ := h
+  rw [Finset.filter_biUnion, Finset.card_biUnion, Finset.card_eq_sum_ones]
+  · refine Finset.sum_congr rfl fun t ht => ?_
+    obtain ⟨v, r, s, rfl⟩ := h1 t ht
+    exact ploscica4_barva v r s c hc
+  · intro t ht u hu htu
+    exact Finset.disjoint_filter_filter (h2 t ht u hu htu)
+
 /-- Bolj natančno: pri štirih diagonalnih barvah (r + s) mod 4 pokrije ploščica 1 × 4 po eno polje vsake barve, na tabli
-10 × 10 pa je polj barv 0, 1, 2, 3 po vrsti 25, 26, 25, 24.
+10 × 10 pa je polj barv 0, 1, 2, 3 po vrsti 25, 26, 25, 24. Zato pokritja table 10 × 10 s ploščicami 1 × 4 ni.
 trditev: MAT-TEK-OS/parnost-in-invariante#stiri-barve
-besedilo: »Vsaka ploščica pokrije po eno polje vsake barve, polj posameznih barv na tabli pa ni enako.« -/
+besedilo: »Pomaga pa barvanje s štirimi barvami po diagonalah (barva polja je ostanek vsote $r + s$ pri deljenju s $4$, kjer sta $r$ in $s$ številki vrstice in stolpca). Vsaka ploščica pokrije po eno polje vsake barve, polj posameznih barv na tabli pa ni enako.« -/
 theorem stiri_barve : (∀ r s : ℕ, ∀ c : Fin 4, ∃! i : Fin 4, (r + (s + (i : ℕ))) % 4 = c) ∧
     (∀ r s : ℕ, ∀ c : Fin 4, ∃! i : Fin 4, (r + (i : ℕ) + s) % 4 = c) ∧
-    (List.range 4).map (fun c => ((tabla 10 10).filter fun p => (p.1 + p.2) % 4 = c).card) = [25, 26, 25, 24] := by
+    (List.range 4).map (fun c => ((tabla 10 10).filter fun p => (p.1 + p.2) % 4 = c).card) = [25, 26, 25, 24] ∧
+    ¬ ∃ T, Pokrije4 T (tabla 10 10) := by
   have key : ∀ r s : ℕ, ∀ c : Fin 4, ∃! i : Fin 4, (r + (s + (i : ℕ))) % 4 = c := by
     intro r s c
     refine ⟨⟨(c + 4 - (r + s) % 4) % 4, Nat.mod_lt _ (by norm_num)⟩, ?_, ?_⟩
@@ -573,9 +633,15 @@ theorem stiri_barve : (∀ r s : ℕ, ∀ c : Fin 4, ∃! i : Fin 4, (r + (s + (
       apply Fin.ext
       dsimp only at *
       omega
-  refine ⟨key, fun r s c => ?_, by decide +kernel⟩
-  have := key r s c
-  simpa only [add_assoc, add_comm s] using this
+  refine ⟨key, fun r s c => ?_, by decide +kernel, ?_⟩
+  · have := key r s c
+    simpa only [add_assoc, add_comm s] using this
+  · rintro ⟨T, hT⟩
+    have h0 := pokrije4_barve T _ hT 0 (by norm_num)
+    have h1 := pokrije4_barve T _ hT 1 (by norm_num)
+    rw [show ((tabla 10 10).filter fun p => (p.1 + p.2) % 4 = 0).card = 25 by decide +kernel] at h0
+    rw [show ((tabla 10 10).filter fun p => (p.1 + p.2) % 4 = 1).card = 26 by decide +kernel] at h1
+    omega
 
 /-! ## Preveri se -/
 

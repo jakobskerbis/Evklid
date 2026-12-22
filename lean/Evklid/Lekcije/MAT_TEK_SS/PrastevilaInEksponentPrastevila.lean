@@ -2,10 +2,11 @@
 vir: content/lessons/MAT-TEK-SS/prastevila-in-eksponent-prastevila.md
 sha256: b37cc27f64a86c254949a459e1cc546cff9d8a609511f25bcccae9fc03e6acf9
 Model: eksponent v_p(n) je `v p n` = največji k, za katerega p^k deli celo število n, z vrednostjo v ℕ∞ (za n = 0 je
-∞; povezava z največjim k je `definicija`), zato formule LTE veljajo brez dodatnih pogojev a ≠ b, n ≠ 0. »Število
-ničel na koncu zapisa v osnovi b« je največji k, za katerega b^k deli število, torej `v b n` (tudi za sestavljeno b,
-npr. `v 10 n`). Celi del ⌊n/m⌋ je celoštevilsko deljenje `n / m` v ℕ. Neskončna Legendrova vsota je vsota prvih K
-členov za vsak K z n < p^K (naprej so členi 0). Enot (piksli) ni.
+∞; povezava z največjim k in z eksponentom v razcepu je `definicija`), zato formule LTE veljajo brez dodatnih pogojev
+a ≠ b, n ≠ 0. »Število ničel na koncu zapisa v osnovi b« je `v b n` (tudi za sestavljeno b, npr. `v 10 n`); da je to
+res število ničel na koncu seznama števk `Nat.digits b n`, dokažeta `nicle` in `nicle_natanko`. Celi del ⌊n/m⌋ je
+celoštevilsko deljenje `n / m` v ℕ. Neskončna Legendrova vsota je vsota prvih K členov za vsak K z n < p^K (naprej so
+členi 0). Enot (piksli) ni.
 Ni v Leanu: zgodbe (kalkulator, telefon, fotografija, aplikacije) kot besedilo; risbi stolpcev in simulacija kot slika
 (vrednosti stolpcev so dokazane); primerjava z logaritmom; vprašanja in ponujeni odgovori kviza; tabela simbolov;
 navodila in ocene dolžine računa.
@@ -110,6 +111,52 @@ theorem lte2 {a b : ℤ} (ha : Odd a) (hb : Odd b) {n : ℕ} (hn : Even n) :
   rw [← h3]
   exact ((ENat.addLECancellable_of_ne_top ENat.one_ne_top).add_tsub_cancel_right).symm
 
+/-- Eksponent praštevila p v razcepu n ≠ 0 je v_p(n).
+pomozno -/
+theorem v_razcep {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) : v p n = (n.factorization p : ℕ∞) := by
+  rw [v_nat]
+  exact emultiplicity_eq_coe.2 ⟨Nat.ordProj_dvd n p, Nat.pow_succ_factorization_not_dvd hn hp⟩
+
+/-- k ≤ v_b(n) natanko tedaj, ko je zadnjih k števk zapisa n v osnovi b ≥ 2 enakih 0 (števke od zadnje naprej).
+pomozno -/
+theorem nicle {b n : ℕ} (hb : 2 ≤ b) (k : ℕ) :
+    (k : ℕ∞) ≤ v b n ↔ ∀ i < k, (Nat.digits b n).getD i 0 = 0 := by
+  rw [← v_ge_nat]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h : (b ^ (k + 1) ∣ n) ↔ (b ^ k ∣ n ∧ n / b ^ k % b = 0) := by
+      constructor
+      · rintro ⟨c, rfl⟩
+        refine ⟨⟨b * c, by ring⟩, ?_⟩
+        rw [pow_succ, mul_assoc, Nat.mul_div_cancel_left _ (pow_pos (by omega) k), Nat.mul_mod_right]
+      · rintro ⟨⟨c, rfl⟩, h2⟩
+        rw [Nat.mul_div_cancel_left _ (pow_pos (by omega) k)] at h2
+        rw [pow_succ]
+        exact Nat.mul_dvd_mul_left _ (Nat.dvd_of_mod_eq_zero h2)
+    rw [h, ih, ← Nat.getD_digits n k hb]
+    constructor
+    · rintro ⟨h1, h2⟩ i hi
+      rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h3 | rfl
+      · exact h1 i h3
+      · exact h2
+    · exact fun h1 => ⟨fun i hi => h1 i (by omega), h1 k (by omega)⟩
+
+/-- v_b(n) = m natanko tedaj, ko se zapis n v osnovi b ≥ 2 konča z natanko m ničlami: zadnjih m števk je 0, naslednja
+pa ni 0.
+pomozno -/
+theorem nicle_natanko {b n : ℕ} (hb : 2 ≤ b) (m : ℕ) :
+    v b n = m ↔ (∀ i < m, (Nat.digits b n).getD i 0 = 0) ∧ (Nat.digits b n).getD m 0 ≠ 0 := by
+  rw [v_je, v_ge, v_ge, nicle hb, nicle hb]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, fun h3 => h2 fun i hi => ?_⟩
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h4 | rfl
+    · exact h1 i h4
+    · exact h3
+  · rintro ⟨h1, h2⟩
+    exact ⟨h1, fun h3 => h2 (h3 m (by omega))⟩
+
 /-! ## Razlaga 1: eksponent praštevila -/
 
 /-- 25! ima 26 števk.
@@ -126,13 +173,16 @@ theorem razpolavljanje :
     40 = 2 * 20 ∧ 20 = 2 * 10 ∧ 10 = 2 * 5 ∧ ¬ 2 ∣ 5 ∧ v 2 40 = (3 : ℕ) :=
   ⟨by norm_num, by norm_num, by norm_num, by norm_num, v_je.2 (by norm_num)⟩
 
-/-- v_p(n) = m natanko tedaj, ko je m največji k s p^k ∣ n; 40 = 2³·5, v₂(40) = 3, v₅(40) = 1; p ∤ n da v_p(n) = 0.
+/-- v_p(n) = m natanko tedaj, ko je m največji k s p^k ∣ n; 40 = 2³·5, v₂(40) = 3, v₅(40) = 1; p ∤ n da v_p(n) = 0;
+za praštevilo q in m ≠ 0 je v_q(m) eksponent q v razcepu m.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#definicija
 besedilo: »Je največji $k$, za katerega velja $p^k \mid n$. Iz razcepa ga prebereš kar kot eksponent: $40 = 2^3 \cdot 5$, zato $v_2(40) = 3$ in $v_5(40) = 1$. Če $p \nmid n$, je $v_p(n) = 0$.« -/
 theorem definicija (p : ℕ) (n : ℤ) :
     (∀ m : ℕ, v p n = m ↔ IsGreatest {k : ℕ | (p : ℤ) ^ k ∣ n} m) ∧ 40 = 2 ^ 3 * 5 ∧ v 2 40 = (3 : ℕ) ∧
-      v 5 40 = (1 : ℕ) ∧ (v p n = 0 ↔ ¬ (p : ℤ) ∣ n) := by
-  refine ⟨fun m => ?_, by norm_num, v_je.2 (by norm_num), v_je.2 (by norm_num), emultiplicity_eq_zero⟩
+      v 5 40 = (1 : ℕ) ∧ (v p n = 0 ↔ ¬ (p : ℤ) ∣ n) ∧
+      ∀ q m : ℕ, q.Prime → m ≠ 0 → v q m = (m.factorization q : ℕ∞) := by
+  refine ⟨fun m => ?_, by norm_num, v_je.2 (by norm_num), v_je.2 (by norm_num), emultiplicity_eq_zero,
+    fun _ _ => v_razcep⟩
   constructor
   · intro h
     refine ⟨(v_je.1 h).1, fun k hk => ?_⟩
@@ -143,6 +193,8 @@ theorem definicija (p : ℕ) (n : ℤ) :
     refine v_je.2 ⟨h1, fun h3 => ?_⟩
     have := h2 (show m + 1 ∈ {k : ℕ | (p : ℤ) ^ k ∣ n} from h3)
     omega
+
+example := (definicija 2 40).2.2.2.2.2 3 45 Nat.prime_three (by norm_num)
 
 /-- Tabela: 45 = 3²·5, 96 = 2⁵·3, 1024 = 2^10; v₂ je 3, 0, 5, 10; le 45 je liho. Dvojiški zapis 96 je 1100000
 (števke od zadnje naprej 0, 0, 0, 0, 0, 1, 1); v desetiškem zapisu je ničel min(v₂(n), v₅(n)).
@@ -393,6 +445,17 @@ theorem primer1_formula {n K : ℕ} (hK : n < 2 ^ K) :
 
 example := primer1_formula (n := 100) (K := 7) (by norm_num)
 
+/-- Primer 1, 1. korak: zadnjih k števk dvojiškega zapisa n je 0 natanko tedaj, ko 2^k ∣ n (vsaka ničla je en faktor
+2), zato je ničel na koncu natanko v₂(n), pri 100! torej v₂(100!).
+trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-1-nicle
+besedilo: »Vsaka ničla na koncu dvojiškega zapisa je en faktor $2$, zato iščemo $v_2(100!)$.« -/
+theorem primer1_nicle (n : ℕ) :
+    (∀ k : ℕ, (∀ i < k, (Nat.digits 2 n).getD i 0 = 0) ↔ 2 ^ k ∣ n) ∧
+      ∀ m : ℕ, ((∀ i < m, (Nat.digits 2 n).getD i 0 = 0) ∧ (Nat.digits 2 n).getD m 0 ≠ 0) ↔ v 2 n = m :=
+  ⟨fun k => by rw [v_ge_nat, nicle le_rfl], fun m => (nicle_natanko le_rfl m).symm⟩
+
+example := (primer1_nicle (Nat.factorial 100)).2 97
+
 /-- Primer 1, 2. korak: plasti 50, 25, 12, 6, 3, 1.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-1-plasti
 besedilo: »Plasti: $\lfloor 100/2 \rfloor = 50$, $\lfloor 100/4 \rfloor = 25$, $\lfloor 100/8 \rfloor = 12$, $\lfloor 100/16 \rfloor = 6$, $\lfloor 100/32 \rfloor = 3$, $\lfloor 100/64 \rfloor = 1$.« -/
@@ -411,12 +474,16 @@ besedilo: »Seštejemo: $50 + 25 + 12 + 6 + 3 + 1 = 97$.« -/
 theorem primer1_vsota : 50 + 25 + 12 + 6 + 3 + 1 = 97 ∧ v 2 (Nat.factorial 100) = (97 : ℕ) :=
   ⟨by norm_num, legendre_je Nat.prime_two 7 (by norm_num) (by decide)⟩
 
-/-- Primer 1, odgovor: 2^97 deli 100!, 2^98 ne.
+/-- Primer 1, odgovor: 2^97 deli 100!, 2^98 ne; zadnjih 97 dvojiških števk 100! je 0, naslednja ni 0.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-1
 besedilo: »Odgovor: dvojiški zapis $100!$ se konča s $97$ ničlami.« -/
 theorem primer1 :
-    (2 : ℤ) ^ 97 ∣ (Nat.factorial 100 : ℕ) ∧ ¬ (2 : ℤ) ^ (97 + 1) ∣ (Nat.factorial 100 : ℕ) :=
-  v_je.1 primer1_vsota.2
+    ((2 : ℤ) ^ 97 ∣ (Nat.factorial 100 : ℕ) ∧ ¬ (2 : ℤ) ^ (97 + 1) ∣ (Nat.factorial 100 : ℕ)) ∧
+      (∀ i < 97, (Nat.digits 2 (Nat.factorial 100)).getD i 0 = 0) ∧
+      (Nat.digits 2 (Nat.factorial 100)).getD 97 0 ≠ 0 :=
+  ⟨v_je.1 primer1_vsota.2, (nicle_natanko le_rfl 97).1 primer1_vsota.2⟩
+
+example := primer1.2.1 5 (by norm_num)
 
 /-! ## Primer 2 -/
 
@@ -538,21 +605,22 @@ theorem dvestotriinstirideset (n : ℕ) : (243 : ℤ) ∣ 7 ^ n - 1 ↔ 81 ∣ n
   norm_num at h
   exact h
 
-/-- Primer 3, 4. korak: najmanjši n > 0 z 243 ∣ 7^n − 1 je 81; v₃(7^27 − 1) = 1 + 3 = 4 < 5.
+/-- Primer 3, 4. korak: najmanjši n > 0, deljiv z 81, je 81; to je tudi najmanjši n > 0 z 243 ∣ 7^n − 1;
+v₃(7^27 − 1) = 1 + 3 = 4 < 5.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-3-najmanjsi
 besedilo: »Najmanjši tak $n$ je $81$. Pri $n = 27$ je $v_3(7^{27} - 1) = 1 + 3 = 4$, kar je premalo.« -/
 theorem primer3_najmanjsi :
     IsLeast {n : ℕ | 0 < n ∧ 81 ∣ n} 81 ∧ v 3 27 = (3 : ℕ) ∧ v 3 (7 ^ 27 - 1) = ((1 + 3 : ℕ) : ℕ∞) ∧ 1 + 3 = 4 ∧
-      4 < 5 :=
+      4 < 5 ∧ IsLeast {n : ℕ | 0 < n ∧ (243 : ℤ) ∣ 7 ^ n - 1} 81 :=
   ⟨⟨by norm_num, fun n hn => Nat.le_of_dvd hn.1 hn.2⟩, v_je.2 (by norm_num), v_je.2 (by norm_num), by norm_num,
-    by norm_num⟩
+    by norm_num, ⟨by norm_num, (dvestotriinstirideset 81).2 dvd_rfl⟩,
+    fun n hn => Nat.le_of_dvd hn.1 ((dvestotriinstirideset n).1 hn.2)⟩
 
 /-- Primer 3, odgovor: najmanjše naravno n, za katero 243 = 3⁵ deli 7^n − 1, je 81.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-3
 besedilo: »Odgovor: $n = 81$.« -/
 theorem primer3 : 3 ^ 5 = 243 ∧ IsLeast {n : ℕ | 0 < n ∧ (243 : ℤ) ∣ 7 ^ n - 1} 81 :=
-  ⟨by norm_num, ⟨by norm_num, (dvestotriinstirideset 81).2 dvd_rfl⟩,
-    fun n hn => Nat.le_of_dvd hn.1 ((dvestotriinstirideset n).1 hn.2)⟩
+  ⟨by norm_num, primer3_najmanjsi.2.2.2.2.2⟩
 
 /-! ## Primer 4 -/
 
@@ -585,14 +653,18 @@ theorem primer4 :
 
 /-! ## Pogoste napake -/
 
-/-- 25 prinese dve petici; 25! ima 6 ničel, ne 5.
+/-- 25 prinese dve petici; plast ⌊n/p^k⌋ (p > 0) je neničelna natanko tedaj, ko je p^k ≤ n, zato seštevamo do tam;
+25! ima 6 ničel, ne 5.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-prva-plast
 besedilo: »Število $25$ prinese dve petici, pa jo šteješ enkrat. Popravek: seštevaj $\lfloor n/p^k \rfloor$, dokler je $p^k \le n$; $25!$ ima $6$ ničel.« -/
 theorem napaka_prva_plast :
-    v 5 25 = (2 : ℕ) ∧ (∀ k : ℕ, 25 / 5 ^ k ≠ 0 ↔ 5 ^ k ≤ 25) ∧ v 10 (Nat.factorial 25) = (6 : ℕ) := by
-  refine ⟨simulacija.1, fun k => ?_, uganka.2.2.2.2.1⟩
+    v 5 25 = (2 : ℕ) ∧ (∀ p n k : ℕ, 0 < p → (n / p ^ k ≠ 0 ↔ p ^ k ≤ n)) ∧
+      v 10 (Nat.factorial 25) = (6 : ℕ) := by
+  refine ⟨simulacija.1, fun p n k hp => ?_, uganka.2.2.2.2.1⟩
   rw [Nat.div_ne_zero_iff]
-  exact ⟨fun h => h.2, fun h => ⟨(pow_pos (by norm_num) k).ne', h⟩⟩
+  exact ⟨fun h => h.2, fun h => ⟨(pow_pos hp k).ne', h⟩⟩
+
+example := napaka_prva_plast.2.1 5 25 2 (by norm_num)
 
 /-- 4·25 = 100 ima dve ničli, čeprav niti 4 niti 25 nista večkratnika 10; v₅(100!) = 20 + 4 = 24, toliko je ničel.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-deljenje-z-deset
@@ -622,24 +694,30 @@ theorem napaka_vsota (p : ℕ) (a b : ℤ) :
   · rw [h1, poravna.2.2.2.1, poravna.2.2.2.2.1, ← Nat.cast_add]
   · rw [h8, ← Nat.cast_add]
 
-/-- v₂(7^16 − 1) = 1 + 3 + 4 − 1 = 7 (v₂(6) = 1, v₂(8) = 3, v₂(16) = 4), ne 1 + 4 = 5; 3 ∤ 2 − 1.
+/-- v₂(7^16 − 1) = 1 + 3 + 4 − 1 = 7 (v₂(6) = 1, v₂(8) = 3, v₂(16) = 4), ne 1 + 4 = 5; 3 ∤ 2 − 1;
+splošno pri p = 2 (a, b liha, n sod) formula vsebuje še člen v₂(a + b) − 1.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-lte
 besedilo: »pravilno je $1 + 3 + 4 - 1 = 7$. Ali pa LTE za $v_3(2^n - 1)$, kjer $3 \nmid 2 - 1$. Popravek: najprej preveri pogoje, pri $p = 2$ dodaj $v_2(a + b) - 1$.« -/
 theorem napaka_lte :
     v 2 (7 - 1) = (1 : ℕ) ∧ v 2 (7 + 1) = (3 : ℕ) ∧ v 2 16 = (4 : ℕ) ∧
-      v 2 (7 ^ 16 - 1) = ((1 + 3 + 4 - 1 : ℕ) : ℕ∞) ∧ 1 + 3 + 4 - 1 = 7 ∧ 1 + 4 = 5 ∧ ¬ (3 : ℤ) ∣ 2 - 1 :=
+      v 2 (7 ^ 16 - 1) = ((1 + 3 + 4 - 1 : ℕ) : ℕ∞) ∧ 1 + 3 + 4 - 1 = 7 ∧ 1 + 4 = 5 ∧ ¬ (3 : ℤ) ∣ 2 - 1 ∧
+      ∀ a b : ℤ, Odd a → Odd b → ∀ n : ℕ, Even n →
+        v 2 (a ^ n - b ^ n) = v 2 (a - b) + v 2 (a + b) + v 2 n - 1 :=
   ⟨v_je.2 (by norm_num), v_je.2 (by norm_num), v_je.2 (by norm_num), v_je.2 (by norm_num), by norm_num,
-    by norm_num, by norm_num⟩
+    by norm_num, by norm_num, fun _ _ ha hb _ hn => lte2 ha hb hn⟩
+
+example := napaka_lte.2.2.2.2.2.2.2 3 1 (by decide) (by decide) 64 (by decide)
 
 /-! ## Povzetek -/
 
-/-- Povzetek: v_p(n) je največji k s p^k ∣ n; produkt in vsota.
+/-- Povzetek: v_p(n) je največji k s p^k ∣ n in (pri n ≠ 0) eksponent p v razcepu; produkt in vsota.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#povzetek-pravila
 besedilo: »$v_p(n)$ je največji $k$ s $p^k \mid n$, torej eksponent $p$ v razcepu. Velja $v_p(ab) = v_p(a) + v_p(b)$; za vsoto le $v_p(a + b) \ge \min(v_p(a), v_p(b))$.« -/
 theorem povzetek_pravila {p : ℕ} (hp : p.Prime) (a b n : ℤ) :
     (∀ m : ℕ, v p n = m ↔ IsGreatest {k : ℕ | (p : ℤ) ^ k ∣ n} m) ∧ v p (a * b) = v p a + v p b ∧
-      v p (a + b) ≥ min (v p a) (v p b) :=
-  ⟨(definicija p n).1, produkt hp a b, (vsota p a b).2.1⟩
+      v p (a + b) ≥ min (v p a) (v p b) ∧
+      ∀ q m : ℕ, q.Prime → m ≠ 0 → v q m = (m.factorization q : ℕ∞) :=
+  ⟨(definicija p n).1, produkt hp a b, (vsota p a b).2.1, fun _ _ => v_razcep⟩
 
 example := povzetek_pravila Nat.prime_two 40 24 96
 

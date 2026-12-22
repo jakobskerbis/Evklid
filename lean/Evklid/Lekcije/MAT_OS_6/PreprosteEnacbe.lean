@@ -4,7 +4,7 @@ sha256: 39517e8ae5bb0107f3184fed80f99bee09337c4ff3b12803fdbc3c90a893c735
 Model: neznanka je realno število (ℝ, zajema naravna in decimalna števila iz lekcije); »rešitev enačbe« je dokazana
 kot `↔`, torej cela množica rešitev. Enote (takti, skladbe, €) so izpuščene, računa se s števili.
 Ni v Leanu: opis enačbe, neznanke in znaka enakosti (definicije), risba tehtnice (dokazano je, da odvzem istega
-števila na obeh straneh ohrani enakost), simulacija kot orodje, vprašanja za premislek, naslovi in glave tabel,
+števila na obeh straneh ohrani enakost), mamljiva misel »seštej« kot besedilo (dokazano je, da je napačna), simulacija kot orodje, vprašanja za premislek, naslovi in glave tabel,
 ponujeni odgovori kvizov; vrstice preglednic poskusov (3·4 + 2 = 14 …) so zajete v izrekih `preizkusanje` in
 `recept_preizkusanje`.
 -/
@@ -26,9 +26,9 @@ theorem kitice (x : ℝ) : (x / 4 = 8 ↔ x = 32) ∧ (32 / 4 : ℝ) = 8 ∧ (4 
 
 /-! ## Razlaga -/
 
-/-- Razlaga (mamljiva misel): 5 + 12 = 17, a 17 ni rešitev enačbe x + 5 = 12.
+/-- Razlaga (mamljiva misel): »naredi, kar piše« da 5 + 12 = 17, a 17 ni rešitev enačbe x + 5 = 12.
 trditev: MAT-OS-6/preproste-enacbe#mamljiva-misel
-besedilo: »V zapisu $x + 5 = 12$ vidiš plus, zato seštej: $5 + 12 = 17$.« -/
+besedilo: »Misel »naredi, kar piše« je torej napačna.« -/
 theorem mamljiva_misel : (5 + 12 : ℝ) = 17 ∧ (17 + 5 : ℝ) ≠ 12 := by norm_num
 
 /-- Razlaga: 17 + 5 = 22 ≠ 12.
@@ -315,7 +315,8 @@ theorem kviz1 (x : ℝ) : (x + 5 = 17 ↔ x = 12) ∧ (12 + 5 : ℝ) = 17 := ⟨
 /-- Kviz 2: »narediti, kar piše« da 10 − 6 = 4 (B), 10 : 2 = 5 (C), 10 + 6 = 16 (A), 10·5 = 50 (D), od tod vrstni red B, C, A, D.
 trditev: MAT-OS-6/preproste-enacbe#kviz-2-kar-pise
 besedilo: »Tako dobiš, če narediš, kar piše ($10 - 6$, $10 : 2$, $10 + 6$, $10 \cdot 5$).« -/
-theorem kviz2_kar_pise : (10 - 6 : ℝ) < 10 / 2 ∧ (10 / 2 : ℝ) < 10 + 6 ∧ (10 + 6 : ℝ) < 10 * 5 := by norm_num
+theorem kviz2_kar_pise : (10 - 6 : ℝ) = 4 ∧ (10 / 2 : ℝ) = 5 ∧ (10 + 6 : ℝ) = 16 ∧ (10 * 5 : ℝ) = 50 ∧
+    (10 - 6 : ℝ) < 10 / 2 ∧ (10 / 2 : ℝ) < 10 + 6 ∧ (10 + 6 : ℝ) < 10 * 5 := by norm_num
 
 /-- Kviz 2: rešitve D 2, A 4, B 16, C 20 (vsaka edina), torej je C, B, A, D padajoč vrstni red.
 trditev: MAT-OS-6/preproste-enacbe#kviz-2-padajoce

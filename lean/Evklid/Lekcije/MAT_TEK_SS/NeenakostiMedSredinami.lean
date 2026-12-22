@@ -76,6 +76,17 @@ theorem veriga {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   · rw [H_iz_G_A ha hb, div_eq_iff a0.ne', ← eGA, sq]
     exact mul_right_inj' g0.ne'
 
+/-! ## Uvod -/
+
+/-- Uvod: razmerji 311 : 220 in 440 : 311 se razlikujeta za manj kot 0,0012; pri točni sredini √(220 · 440) sta enaki.
+trditev: MAT-TEK-SS/neenakosti-med-sredinami#razmerje-tonov
+besedilo: »$311 : 220$ je skoraj natanko enako $440 : 311$« -/
+theorem razmerje_tonov : |(311 : ℝ) / 220 - 440 / 311| < 0.0012 ∧ G 220 440 / 220 = 440 / G 220 440 := by
+  obtain ⟨g0, g2⟩ := G_lastnosti (a := 220) (b := 440) (by norm_num) (by norm_num)
+  refine ⟨by rw [abs_lt]; norm_num, ?_⟩
+  rw [div_eq_div_iff (by norm_num) g0.ne']
+  linarith
+
 /-! ## Razlaga 1 in 2 -/
 
 /-- Razlaga 1: geometrijska sredina 2 in 8 je 4; splošno je G natanko število z enakima faktorjema x/a = b/x.
@@ -94,6 +105,38 @@ example := sredina_dveh_osem (a := 2) (b := 8) (x := 4) (by norm_num) (by norm_n
 pomozno -/
 theorem koreni : √(16 : ℝ) = 4 ∧ √(36 : ℝ) = 6 ∧ √(9 : ℝ) = 3 ∧ √(25 : ℝ) = 5 ∧ √(100 : ℝ) = 10 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> rw [Real.sqrt_eq_iff_mul_self_eq] <;> norm_num
+
+/-- Razlaga 1: kvadratna sredina 2 in 8 je natanko nenegativno število s kvadratom (4 + 64)/2, to je √34 ≈ 5,83 (napaka pod 0,005).
+trditev: MAT-TEK-SS/neenakosti-med-sredinami#kvadratna-dveh-osem
+besedilo: »njen kvadrat je aritmetična sredina kvadratov $4$ in $64$. To je $\sqrt{34} \approx 5{,}83$.« -/
+theorem kvadratna_dveh_osem : ((2 : ℝ) ^ 2 = 4 ∧ (8 : ℝ) ^ 2 = 64) ∧ K 2 8 ^ 2 = A 4 64 ∧ K 2 8 = √34 ∧
+    |√(34 : ℝ) - 5.83| < 0.005 := by
+  refine ⟨by norm_num, by rw [(K_lastnosti 2 8).2, A]; norm_num, by norm_num [K], ?_⟩
+  have h2 : √(34 : ℝ) ^ 2 = 34 := Real.sq_sqrt (by norm_num)
+  have h0 := Real.sqrt_nonneg (34 : ℝ)
+  rw [abs_lt]
+  constructor <;> nlinarith
+
+/-- Razlaga 1: 2 < H < G < A < K < 8; splošno je a < H < G < A < K < b za vsaka 0 < a < b.
+trditev: MAT-TEK-SS/neenakosti-med-sredinami#stiri-med
+besedilo: »Vse štiri ležijo med $2$ in $8$. Vrstni red od leve je $H$, $G$, $A$, $K$.« -/
+theorem stiri_med : (2 < H 2 8 ∧ H 2 8 < G 2 8 ∧ G 2 8 < A 2 8 ∧ A 2 8 < K 2 8 ∧ K 2 8 < 8) ∧
+    ∀ a b : ℝ, 0 < a → a < b →
+      a < H a b ∧ H a b < G a b ∧ G a b < A a b ∧ A a b < K a b ∧ K a b < b := by
+  have h : ∀ a b : ℝ, 0 < a → a < b →
+      a < H a b ∧ H a b < G a b ∧ G a b < A a b ∧ A a b < K a b ∧ K a b < b := by
+    intro a b ha hab
+    have hb : 0 < b := ha.trans hab
+    obtain ⟨⟨v1, v2, v3⟩, e1, e2, e3⟩ := veriga ha hb
+    refine ⟨?_, lt_of_le_of_ne v1 (mt e1.mp hab.ne), lt_of_le_of_ne v2 (mt e2.mp hab.ne),
+      lt_of_le_of_ne v3 (mt e3.mp hab.ne), ?_⟩
+    · rw [H, lt_div_iff₀ (by positivity)]
+      nlinarith
+    · rw [K, Real.sqrt_lt' hb]
+      nlinarith
+  exact ⟨h 2 8 (by norm_num) (by norm_num), h⟩
+
+example := stiri_med.2 2 8 (by norm_num) (by norm_num)
 
 /-- Razlaga 2: vrednosti tabele in H ≤ G ≤ A v vsaki vrstici; pri enakih številih so vse sredine enake.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#tabela-sredin
@@ -172,13 +215,20 @@ theorem polmer_je_A {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
 
 example := polmer_je_A (a := 8) (b := 2) (by norm_num) (by norm_num)
 
-/-- Razlaga 3: D = (a, h) nad C ima pri D pravi kot v trikotniku PDQ natanko pri h = √(ab); CD = G, pri a = 8, b = 2 je 4.
+/-- Razlaga 3: D = (a, h) nad C ima pri D pravi kot v trikotniku PDQ natanko pri h = √(ab), in prav takrat leži na loku (OD = A, polmer); CD = G, pri a = 8, b = 2 je 4.
 trditev: MAT-TEK-SS/neenakosti-med-sredinami#visina-je-g
 besedilo: »Višina $CD$ je po višinskem izreku v pravokotnem trikotniku $PDQ$ (kot pri $D$ je pravi po Talesu) enaka $\sqrt{ab} = 4$: to je $G$.« -/
 theorem visina_je_G {a b h : ℝ} (ha : 0 < a) (hb : 0 < b) (hh : 0 ≤ h) :
     (skal (0, 0) (a, h) (a + b, 0) (a, h) = 0 ↔ h = √(a * b)) ∧ raz (tC a) (tD a b) = G a b ∧
-      √((8 : ℝ) * 2) = 4 := by
-  refine ⟨?_, raz_eq (G_lastnosti ha hb).1.le (by simp [tC, tD]), by norm_num [koreni.1]⟩
+      √((8 : ℝ) * 2) = 4 ∧ (raz (tO a b) (a, h) = A a b ↔ h = √(a * b)) := by
+  refine ⟨?_, raz_eq (G_lastnosti ha hb).1.le (by simp [tC, tD]), by norm_num [koreni.1], ?_⟩
+  swap
+  · have a0 : 0 < A a b := by unfold A; positivity
+    rw [eq_comm (a := h), Real.sqrt_eq_iff_mul_self_eq (by positivity) hh,
+      ← sq_eq_sq₀ (show 0 ≤ raz (tO a b) (a, h) from Real.sqrt_nonneg _) a0.le, raz_sq]
+    simp only [tO]
+    unfold A
+    constructor <;> intro h <;> linarith
   rw [eq_comm (a := h), Real.sqrt_eq_iff_mul_self_eq (by positivity) hh]
   simp only [skal]
   constructor <;> intro h <;> linarith

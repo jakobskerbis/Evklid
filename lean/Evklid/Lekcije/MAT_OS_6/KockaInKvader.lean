@@ -56,6 +56,40 @@ theorem dvanajst_robov : #robovi = 12 ∧ ∀ r ∈ robovi, #r = 2 ∧ #(ploskve
 
 example := dvanajst_robov.2 {(true, true, true), (true, true, false)} (by decide +kernel)
 
+/-- Robovi v smeri i-te mere (i = 0: dolžina a, 1: širina b, 2: višina c): krajišči se razlikujeta v i-ti koordinati. -/
+def vSmeri (i : Fin 3) : Finset (Finset Oglisce) :=
+  robovi.filter fun r => (r.image fun v => ![v.1, v.2.1, v.2.2] i) = univ
+
+/-- Lega oglišča v prostoru pri merah a, b, c. -/
+def lega (a b c : ℝ) (v : Oglisce) : ℝ × ℝ × ℝ := (bif v.1 then a else 0, bif v.2.1 then b else 0, bif v.2.2 then c else 0)
+
+/-- Tri skupine po štiri robove: vsak rob je v natanko eni skupini; krajišči roba iz prve skupine se razlikujeta natanko za
+±(a, 0, 0), iz druge za ±(0, b, 0), iz tretje za ±(0, 0, c), zato so robovi iste skupine vzporedni in enako dolgi.
+trditev: MAT-OS-6/kocka-in-kvader#tri-skupine-robov
+besedilo: »Robovi se delijo v tri skupine po štiri vzporedne in enako dolge robove.« -/
+theorem tri_skupine_robov (a b c : ℝ) :
+    (∀ i, #(vSmeri i) = 4) ∧ (∀ r ∈ robovi, #(univ.filter fun i => r ∈ vSmeri i) = 1) ∧
+      ∀ i, ∀ r ∈ vSmeri i, ∃ v w, r = {v, w} ∧
+        lega a b c v - lega a b c w = ![(a, 0, 0), (0, b, 0), (0, 0, c)] i := by
+  have h0 : ∀ r ∈ vSmeri 0, ∃ v w : Oglisce, r = {v, w} ∧ v.1 = true ∧ w.1 = false ∧ v.2.1 = w.2.1 ∧ v.2.2 = w.2.2 := by
+    decide +kernel
+  have h1 : ∀ r ∈ vSmeri 1, ∃ v w : Oglisce, r = {v, w} ∧ v.2.1 = true ∧ w.2.1 = false ∧ v.1 = w.1 ∧ v.2.2 = w.2.2 := by
+    decide +kernel
+  have h2 : ∀ r ∈ vSmeri 2, ∃ v w : Oglisce, r = {v, w} ∧ v.2.2 = true ∧ w.2.2 = false ∧ v.1 = w.1 ∧ v.2.1 = w.2.1 := by
+    decide +kernel
+  refine ⟨by decide +kernel, by decide +kernel, fun i r hr => ?_⟩
+  fin_cases i
+  · obtain ⟨v, w, hvw, e1, e2, e3, e4⟩ := h0 r hr
+    exact ⟨v, w, hvw, by simp [lega, e1, e2, e3, e4]; rfl⟩
+  · obtain ⟨v, w, hvw, e1, e2, e3, e4⟩ := h1 r hr
+    exact ⟨v, w, hvw, by simp [lega, e1, e2, e3, e4]⟩
+  · obtain ⟨v, w, hvw, e1, e2, e3, e4⟩ := h2 r hr
+    exact ⟨v, w, hvw, by simp [lega, e1, e2, e3, e4]⟩
+
+example := (tri_skupine_robov 9 4 5).2.1 {(true, true, true), (true, true, false)} (by decide +kernel)
+
+example := (tri_skupine_robov 9 4 5).2.2 2 {(true, true, true), (true, true, false)} (by decide +kernel)
+
 /-- Tabela: oglišč je 8, v vsakem se stikajo trije robovi.
 trditev: MAT-OS-6/kocka-in-kvader#osem-oglisc
 besedilo: »| **oglišče** | točka, v kateri se stikajo trije robovi | $8$ |« -/
@@ -450,11 +484,22 @@ besedilo: »Pravilno: kvader ima $6$ ploskev, zato vsoto treh ploščin pomnoži
 theorem napaka_tri_ploskve : #ploskve = 6 ∧ ∀ a b c : ℝ, P a b c = 2 * (a * b + a * c + b * c) :=
   ⟨sest_ploskev.1, povrsina_kvadra⟩
 
-/-- Napaka 4: kocka z robom 10 cm ima 1000 cm³, ne 10; 2 m = 200 cm.
+/-- Napaka 4: kocka z robom 10 cm ima 1000 cm³, ne 10.
 trditev: MAT-OS-6/kocka-in-kvader#napaka-pretvorba
 besedilo: »Pravilno: kocka z robom $1\,\text{dm} = 10\,\text{cm}$ ima prostornino $10 \cdot 10 \cdot 10 = 1000\,\text{cm}^3$.« -/
 theorem napaka_pretvorba : V 10 10 10 = 10 * 10 * 10 ∧ (10 : ℝ) * 10 * 10 = 1000 ∧ V 10 10 10 ≠ 10 := by
   norm_num [prostornina_kvadra]
+
+/-- Napaka 4, različne enote: 2 m = 200 cm, zato je 2 m · 50 cm · 40 cm = 400 000 cm³ (z 2 namesto 200 je 100-krat premalo).
+trditev: MAT-OS-6/kocka-in-kvader#napaka-razlicne-enote
+besedilo: »najprej pretvori ($2\,\text{m} = 200\,\text{cm}$), šele nato računaj.« -/
+theorem napaka_razlicne_enote (cm dm m : ℝ) (h1 : dm = 10 * cm) (h2 : m = 10 * dm) :
+    2 * m = 200 * cm ∧ 2 * m * (50 * cm) * (40 * cm) = 200 * 50 * 40 * cm ^ 3 ∧
+      (200 : ℝ) * 50 * 40 = 100 * (2 * 50 * 40) := by
+  subst h2 h1
+  exact ⟨by ring, by ring, by norm_num⟩
+
+example := napaka_razlicne_enote 1 10 100 (by norm_num) (by norm_num)
 
 /-- Napaka 5: ploščina ploskve 2·2 = 4-krat, prostornina 2·2·2 = 8-krat.
 trditev: MAT-OS-6/kocka-in-kvader#napaka-dvakrat
@@ -662,6 +707,17 @@ besedilo: »Maja sešteje ploskve: $40 \cdot 30 = 1200$, $40 \cdot 20 = 800$, $3
 theorem zgodba_papir :
     (40 : ℝ) * 30 = 1200 ∧ (40 : ℝ) * 20 = 800 ∧ (30 : ℝ) * 20 = 600 ∧ (1200 : ℝ) + 800 + 600 = 2600 ∧
       P 40 30 20 = 2 * 2600 ∧ P 40 30 20 = 5200 := by norm_num [povrsina_kvadra]
+
+/-- Papir v dm²: površina škatle je 5200 cm² = 52 dm² (dm = 10 cm).
+trditev: MAT-OS-6/kocka-in-kvader#zgodba-papir-dm2
+besedilo: »Potrebujeta vsaj $5200\,\text{cm}^2$, to je $52\,\text{dm}^2$ papirja.« -/
+theorem zgodba_papir_dm2 (cm dm : ℝ) (h : dm = 10 * cm) :
+    P (40 * cm) (30 * cm) (20 * cm) = 5200 * cm ^ 2 ∧ 5200 * cm ^ 2 = 52 * dm ^ 2 := by
+  subst h
+  rw [povrsina_kvadra]
+  constructor <;> ring
+
+example := zgodba_papir_dm2 1 10 (by norm_num)
 
 /-! ## Preveri se -/
 

@@ -4,7 +4,7 @@ sha256: 8e633e9611c4d9d5e1156db486a4506c1cdb22e55b0a52ec260eee7a7e459201
 Model: zaporedje a₁, …, aₙ je `a : Fin n → ℝ`, urejeno zaporedje je `Monotone a`, razporeditev istih števil je
 `b ∘ σ` s permutacijo σ; »enako urejeni« je `Monovary a b`, »nasprotno urejeni« `Antivary a b`. Obrnjeni vrstni red
 bₙ, …, b₁ je `b (Fin.rev i)`. Dolžina puščice je norma v `EuclideanSpace ℝ (Fin 2)`, dolžina sence je
-(predznačena) projekcija (a·b)/|b|, |b| ≠ 0. Pri »b_i = t·a_i, enakost x = y le pri enakih a_i« je t ≠ 0. Enote
+|a·b|/|b|, predznačena dolžina (a·b)/|b|, |b| ≠ 0. Pri »b_i = t·a_i, enakost x = y le pri enakih a_i« je t ≠ 0. Enote
 (ure, evri, točke) so izpuščene; popusti so v odstotkih, prihranek v stotinah evra pri vseh razporeditvah kuponov.
 Ni v Leanu: risbe pravokotnikov in puščic, simulacija, zgodbe (žetoni, triatlonka, trgovina) kot besedilo,
 navodila za reševanje (»preveri predznake«, »dokončaj sam«), vprašanja in ponujeni odgovori kvizov.
@@ -20,6 +20,47 @@ namespace Evklid.Lekcije.MAT_TEK_SS.CauchySchwarzevaNeenakostInUrejanje
 open Finset
 
 /-! ## Zamenjava in neenakost urejanja -/
+
+/-- Razlaga 1, tabela: množitelji 1, 2, 3 za žetone 2, 5, 8.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-123
+besedilo: »| $\times 1$ | $\times 2$ | $\times 3$ | $36$ |« -/
+theorem zetoni_123 : (2 : ℝ) * 1 + 5 * 2 + 8 * 3 = 36 := by norm_num
+
+/-- Razlaga 1, tabela: množitelji 1, 3, 2 za žetone 2, 5, 8.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-132
+besedilo: »| $\times 1$ | $\times 3$ | $\times 2$ | $33$ |« -/
+theorem zetoni_132 : (2 : ℝ) * 1 + 5 * 3 + 8 * 2 = 33 := by norm_num
+
+/-- Razlaga 1, tabela: množitelji 2, 1, 3 za žetone 2, 5, 8.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-213
+besedilo: »| $\times 2$ | $\times 1$ | $\times 3$ | $33$ |« -/
+theorem zetoni_213 : (2 : ℝ) * 2 + 5 * 1 + 8 * 3 = 33 := by norm_num
+
+/-- Razlaga 1, tabela: množitelji 2, 3, 1 za žetone 2, 5, 8.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-231
+besedilo: »| $\times 2$ | $\times 3$ | $\times 1$ | $27$ |« -/
+theorem zetoni_231 : (2 : ℝ) * 2 + 5 * 3 + 8 * 1 = 27 := by norm_num
+
+/-- Razlaga 1, tabela: množitelji 3, 1, 2 za žetone 2, 5, 8.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-312
+besedilo: »| $\times 3$ | $\times 1$ | $\times 2$ | $27$ |« -/
+theorem zetoni_312 : (2 : ℝ) * 3 + 5 * 1 + 8 * 2 = 27 := by norm_num
+
+/-- Razlaga 1, tabela: množitelji 3, 2, 1 za žetone 2, 5, 8.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-321
+besedilo: »| $\times 3$ | $\times 2$ | $\times 1$ | $24$ |« -/
+theorem zetoni_321 : (2 : ℝ) * 3 + 5 * 2 + 8 * 1 = 24 := by norm_num
+
+/-- Razlaga 1: vseh šest razporeditev množiteljev 1, 2, 3 na žetone 2, 5, 8 da 36, 33, 33, 27, 27, 24; enako urejena da največ, nasprotno urejena najmanj.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zetoni-sest
+besedilo: »V zgornji vrsti najširši pravokotnik dobi največjo višino in skupna ploščina je največja. V spodnji vrsti je ravno obratno. Vseh šest razporeditev pokaže tabela« -/
+theorem zetoni_sest : Fintype.card (Equiv.Perm (Fin 3)) = 6 ∧
+    (univ : Finset (Equiv.Perm (Fin 3))).val.map (fun σ => ∑ i, (![2, 5, 8] i : ℕ) * ![1, 2, 3] (σ i)) =
+      {36, 33, 33, 27, 27, 24} ∧
+    (∑ i, (![2, 5, 8] i : ℕ) * ![1, 2, 3] i = 36 ∧ ∀ σ : Equiv.Perm (Fin 3), ∑ i, (![2, 5, 8] i : ℕ) * ![1, 2, 3] (σ i) ≤ 36) ∧
+    (∑ i, (![2, 5, 8] i : ℕ) * ![3, 2, 1] i = 24 ∧
+      ∀ σ : Equiv.Perm (Fin 3), 24 ≤ ∑ i, (![2, 5, 8] i : ℕ) * ![1, 2, 3] (σ i)) :=
+  ⟨rfl, by decide, ⟨by decide, by decide⟩, by decide, by decide⟩
 
 /-- Razlaga 2: pri aᵢ < aⱼ in bᵢ < bⱼ je urejena razporeditev strogo večja od navzkrižne.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#zamenjava-visin
@@ -195,19 +236,27 @@ theorem cs_enakost {n : ℕ} (a b : Fin n → ℝ) :
     have h3 := pow_eq_zero_iff (two_ne_zero) |>.mp this
     linarith
 
-/-- Razlaga 5, dokaz: f ≥ 0, razpis v Ax² + Bx + C, ker f nima dveh različnih ničel, je B² − 4AC ≤ 0; enakost pri sorazmernih zaporedjih.
+/-- Razlaga 5, dokaz: f ≥ 0, razpis v Ax² + Bx + C, pri a ≠ 0 f nima dveh različnih ničel, zato je B² − 4AC ≤ 0; pri a = 0 je neenakost 0 ≤ 0. Enakost pri sorazmernih zaporedjih.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#cs-dokaz
 besedilo: »funkcija $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$ ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.« -/
 theorem cs_dokaz {n : ℕ} (a b : Fin n → ℝ) {A B C : ℝ} (hA : A = ∑ i, a i ^ 2)
     (hB : B = -2 * ∑ i, a i * b i) (hC : C = ∑ i, b i ^ 2) :
     (∀ x : ℝ, 0 ≤ ∑ i, (a i * x - b i) ^ 2) ∧
-      (∀ x : ℝ, ∑ i, (a i * x - b i) ^ 2 = A * x ^ 2 + B * x + C) ∧ B ^ 2 - 4 * A * C ≤ 0 ∧
+      (∀ x : ℝ, ∑ i, (a i * x - b i) ^ 2 = A * x ^ 2 + B * x + C) ∧
+      (a ≠ 0 → ∀ x y : ℝ, ∑ i, (a i * x - b i) ^ 2 = 0 → ∑ i, (a i * y - b i) ^ 2 = 0 → x = y) ∧
+      (a = 0 → (∑ i, a i * b i) ^ 2 = 0 ∧ (∑ i, a i ^ 2) * ∑ i, b i ^ 2 = 0) ∧ B ^ 2 - 4 * A * C ≤ 0 ∧
       (B ^ 2 - 4 * A * C ≤ 0 ↔ (∑ i, a i * b i) ^ 2 ≤ (∑ i, a i ^ 2) * ∑ i, b i ^ 2) ∧
       ((∃ t : ℝ, ∀ i, b i = t * a i) → (∑ i, a i * b i) ^ 2 = (∑ i, a i ^ 2) * ∑ i, b i ^ 2) := by
   have h1 : ∀ x : ℝ, 0 ≤ ∑ i, (a i * x - b i) ^ 2 := fun x => sum_nonneg fun i _ => sq_nonneg _
   have h2 : ∀ x : ℝ, ∑ i, (a i * x - b i) ^ 2 = A * x ^ 2 + B * x + C := fun x => by
     rw [hA, hB, hC]; exact razpis_f a b x
-  refine ⟨h1, h2, ?_, ?_, (cs_enakost a b).1⟩
+  refine ⟨h1, h2, fun ha x y hx hy => ?_, fun ha => by simp [ha], ?_, ?_, (cs_enakost a b).1⟩
+  · obtain ⟨j, hj⟩ := Function.ne_iff.mp ha
+    have e1 := pow_eq_zero_iff two_ne_zero |>.mp
+      ((sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg _)).mp hx j (Finset.mem_univ j))
+    have e2 := pow_eq_zero_iff two_ne_zero |>.mp
+      ((sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg _)).mp hy j (Finset.mem_univ j))
+    exact mul_left_cancel₀ (show a j ≠ 0 from hj) (by linarith)
   · have := discrim_le_zero (a := A) (b := B) (c := C) fun x => by
       have h := h1 x
       rw [h2 x] at h
@@ -217,6 +266,8 @@ theorem cs_dokaz {n : ℕ} (a b : Fin n → ℝ) {A B C : ℝ} (hA : A = ∑ i, 
     constructor <;> intro h <;> linarith
 
 example := cs_dokaz (![1, 2]) (![3, 4]) rfl rfl rfl
+example := (cs_dokaz (![1, 2]) (![2, 4]) rfl rfl rfl).2.2.1 (fun h => by simpa using congrFun h 0) 2 2
+  (by norm_num [Fin.sum_univ_two]) (by norm_num [Fin.sum_univ_two])
 
 /-- Razlaga 6: izbira aᵢ = xᵢ/√yᵢ, bᵢ = √yᵢ pri yᵢ > 0.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#engel-izbira
@@ -235,6 +286,44 @@ theorem engel {n : ℕ} (x : Fin n → ℝ) {y : Fin n → ℝ} (hy : ∀ i, 0 <
     ∑ i, x i ^ 2 / y i ≥ (∑ i, x i) ^ 2 / ∑ i, y i := sq_sum_div_le_sum_sq_div _ _ fun i _ => hy i
 
 example := engel (n := 2) (![1, 2]) (y := fun _ => 1) (fun _ => one_pos)
+
+/-- Razlaga 6: v Engelovi obliki velja enakost natanko tedaj, ko so vsi količniki xᵢ/yᵢ enaki; razlika strani je ∑ yᵢ(xᵢ/yᵢ − X/Y)².
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#engel-enakost
+besedilo: »Enakost velja, ko so količniki $\frac{x_i}{y_i}$ vsi enaki.« -/
+theorem engel_enakost {n : ℕ} (x : Fin n → ℝ) {y : Fin n → ℝ} (hy : ∀ i, 0 < y i) :
+    ∑ i, x i ^ 2 / y i = (∑ i, x i) ^ 2 / ∑ i, y i ↔ ∀ i j, x i / y i = x j / y j := by
+  rcases isEmpty_or_nonempty (Fin n) with hn | ⟨⟨j₀⟩⟩
+  · simp
+  have hY : 0 < ∑ i, y i := sum_pos (fun i _ => hy i) ⟨j₀, Finset.mem_univ _⟩
+  constructor
+  · intro h
+    have e : ∑ i, y i * (x i / y i - (∑ i, x i) / ∑ i, y i) ^ 2 = 0 := by
+      have e1 : ∀ i, y i * (x i / y i - (∑ i, x i) / ∑ i, y i) ^ 2 = x i ^ 2 / y i -
+          2 * ((∑ i, x i) / ∑ i, y i) * x i + ((∑ i, x i) / ∑ i, y i) ^ 2 * y i := fun i => by
+        have := (hy i).ne'
+        generalize (∑ i, x i) / ∑ i, y i = s
+        field_simp
+        ring
+      rw [sum_congr rfl fun i _ => e1 i, sum_add_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, h]
+      field_simp
+      ring
+    have e2 := (sum_eq_zero_iff_of_nonneg fun i _ => mul_nonneg (hy i).le (sq_nonneg _)).mp e
+    have e3 : ∀ i, x i / y i = (∑ i, x i) / ∑ i, y i := fun i => by
+      have := pow_eq_zero_iff two_ne_zero |>.mp
+        ((mul_eq_zero.mp (e2 i (Finset.mem_univ i))).resolve_left (hy i).ne')
+      linarith
+    exact fun i j => by rw [e3 i, e3 j]
+  · intro h
+    have e : ∀ i, x i = x j₀ / y j₀ * y i := fun i => (div_eq_iff (hy i).ne').mp (h i j₀)
+    generalize x j₀ / y j₀ = k at e
+    have e1 : ∑ i, x i ^ 2 / y i = k ^ 2 * ∑ i, y i := by
+      rw [mul_sum]
+      exact sum_congr rfl fun i _ => by rw [e i]; have := (hy i).ne'; field_simp
+    have e2 : ∑ i, x i = k * ∑ i, y i := by rw [mul_sum]; exact sum_congr rfl fun i _ => e i
+    rw [e1, e2]
+    field_simp
+
+example := engel_enakost (n := 2) (![1, 2]) (y := fun _ => 1) (fun _ => one_pos)
 
 /-! ## Primer 1: žetoni -/
 
@@ -538,15 +627,20 @@ theorem povzetek_engel {n : ℕ} (x : Fin n → ℝ) {y : Fin n → ℝ} (hy : �
 
 example := povzetek_engel (n := 2) (![1, 2]) (y := fun _ => 1) (fun _ => one_pos)
 
-/-- Zakaj deluje: senca (a·b)/|b| je dolga največ |a|, skalarni produkt je senca krat |b| in ne preseže |a|·|b|.
+/-- Zakaj deluje: senca |a·b|/|b| je dolga največ |a|, predznačena dolžina je (a·b)/|b|, skalarni produkt je senca krat |b| in ne preseže |a|·|b|.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#senca
 besedilo: »njena senca na tleh v smeri $b$ je dolga največ toliko kot palica. Skalarni produkt $a_1 b_1 + \dots + a_n b_n$ je dolžina sence, pomnožena z dolžino $|b|$, zato ne preseže $|a| \cdot |b|$.« -/
 theorem senca {n : ℕ} (a b : Fin n → ℝ) (hb : 0 < √(∑ i, b i ^ 2)) :
-    (∑ i, a i * b i) / √(∑ i, b i ^ 2) ≤ √(∑ i, a i ^ 2) ∧
+    |∑ i, a i * b i| / √(∑ i, b i ^ 2) ≤ √(∑ i, a i ^ 2) ∧
+      (∑ i, a i * b i) / √(∑ i, b i ^ 2) ≤ √(∑ i, a i ^ 2) ∧
       ∑ i, a i * b i = (∑ i, a i * b i) / √(∑ i, b i ^ 2) * √(∑ i, b i ^ 2) ∧
-      ∑ i, a i * b i ≤ √(∑ i, a i ^ 2) * √(∑ i, b i ^ 2) := by
+      ∑ i, a i * b i ≤ √(∑ i, a i ^ 2) * √(∑ i, b i ^ 2) ∧
+      |∑ i, a i * b i| ≤ √(∑ i, a i ^ 2) * √(∑ i, b i ^ 2) := by
   have h := Real.sum_mul_le_sqrt_mul_sqrt univ a b
-  exact ⟨(div_le_iff₀ hb).mpr h, (div_mul_cancel₀ _ hb.ne').symm, h⟩
+  have h' : |∑ i, a i * b i| ≤ √(∑ i, a i ^ 2) * √(∑ i, b i ^ 2) := by
+    rw [← Real.sqrt_mul (sum_nonneg fun i _ => sq_nonneg _)]
+    exact Real.abs_le_sqrt (cauchy_schwarz a b)
+  exact ⟨(div_le_iff₀ hb).mpr h', (div_le_iff₀ hb).mpr h, (div_mul_cancel₀ _ hb.ne').symm, h, h'⟩
 
 example := senca (n := 1) (![3]) (![1]) (by simp)
 
@@ -566,6 +660,15 @@ trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#kviz-cs-dva
 besedilo: »To je Cauchy-Schwarz za $n = 2$ in velja za vsa realna števila, tudi negativna.« -/
 theorem kviz_cs_dva (a b c d : ℝ) : (a * c + b * d) ^ 2 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) := by
   nlinarith [sq_nonneg (a * d - b * c)]
+
+/-- Preveri se: Cauchy-Schwarz z (1, 1, 1) in (a, b, c) da (a + b + c)² ≤ 3(a² + b² + c²) za vsa realna števila.
+trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#kviz-enke
+besedilo: »To je Cauchy-Schwarz z $(1, 1, 1)$ in $(a, b, c)$; velja za vsa realna števila.« -/
+theorem kviz_enke (a b c : ℝ) :
+    (1 * a + 1 * b + 1 * c) ^ 2 ≤ (1 ^ 2 + 1 ^ 2 + 1 ^ 2) * (a ^ 2 + b ^ 2 + c ^ 2) ∧
+      (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := by
+  have h := (cs_tri 1 1 1 a b c).1
+  exact ⟨h, by linarith⟩
 
 /-- Preveri se: protiprimer, razlika strani, natančen pogoj; za nenegativna a, b sta (a, b) in (a², b²) enako urejena.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#kviz-razlika

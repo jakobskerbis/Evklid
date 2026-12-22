@@ -2,12 +2,15 @@
 vir: content/lessons/MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek.md
 sha256: 690f3bc7e83685d881acb7bf83182aeba358ec9b707b4c15b4a0dd9bef6bb1e9
 Model: kongruenca a ≡ b (mod n) je `a ≡ b [ZMOD n]` v celih številih; D(a, n) = `Int.gcd a n`; φ(n) = `Nat.totient n`
-(povezava s štetjem tujih števil od 1 do n je `eulerjeva_funkcija`); red ord_n(a) je `red a n` = red ostanka a v
-`ZMod n` (povezava z najmanjšim k > 0, za katerega je a^k ≡ 1, je `red_je_najmanjsi`; če a in n nista tuji, je
-`red a n` = 0). Dan v tednu je ostanek pri deljenju s 7, šteto od ponedeljka (0 = ponedeljek, 2 = sreda,
-5 = sobota). Produkt v formuli za φ teče po `n.primeFactors` in je zapisan v racionalnih številih.
-Ni v Leanu: zgodbe (vremenska aplikacija, bakterije, lokvanji) kot besedilo; risba cikla in simulacija kot slika;
-vprašanja in ponujeni odgovori kviza; tabela simbolov; navodila (»dokončaj sam«, »napovej, nato preveri«).
+(povezava s štetjem tujih števil od 1 do n je `eulerjeva_funkcija`); red ord_n(a) je `red a n` = red ostanka a v `ZMod
+n` (povezava z najmanjšim k > 0, za katerega je a^k ≡ 1, je `red_je_najmanjsi`; če a in n nista tuji, je `red a n` =
+0). Dan v tednu je ostanek pri deljenju s 7, šteto od ponedeljka (0 = ponedeljek, 2 = sreda, 5 = sobota). Produkt v
+formuli za φ teče po `n.primeFactors` in je zapisan v racionalnih številih.
+Eulerjev izrek je izpeljan iz `ZMod.pow_totient` (Mathlib), mali Fermatov izrek iz njega; dokaz iz lekcije z množenjem
+ostankov 1, …, p − 1 je za praštevilo p posebej izveden v `zakaj_velja` (brez Eulerjevega izreka).
+Ni v Leanu: dokaz Eulerjevega izreka z množenjem tujih ostankov po sestavljenem modulu; zgodbe (vremenska aplikacija,
+bakterije, lokvanji) kot besedilo; risba cikla in simulacija kot slika; vprašanja in ponujeni odgovori kviza; tabela
+simbolov; navodila (»dokončaj sam«, »napovej, nato preveri«).
 -/
 module
 
@@ -182,8 +185,42 @@ theorem premesani_ostanki {p : ℕ} (hp : p.Prime) {a : ℤ} (ha : ¬ (p : ℤ) 
     have h3 : r % p = s % p := h2
     rwa [Int.emod_eq_of_lt (by omega) hr.2, Int.emod_eq_of_lt (by omega) hs.2] at h3
 
+/-- Produkta ostankov 1, …, p − 1 pred množenjem z a in po njem sta enaka po modulu p: a^(p−1)·∏ r ≡ ∏ r.
+pomozno -/
+theorem premesan_produkt {p : ℕ} (hp : p.Prime) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a) :
+    a ^ (p - 1) * ∏ r ∈ Ico (1 : ℤ) p, r ≡ ∏ r ∈ Ico (1 : ℤ) p, r [ZMOD p] := by
+  have hi := premesani_ostanki hp ha
+  have hinj : Set.InjOn (fun r => a * r % p) (Ico (1 : ℤ) p) := Finset.card_image_iff.1 (by rw [hi])
+  have h1 : ∏ r ∈ Ico (1 : ℤ) p, a * r % p = ∏ r ∈ Ico (1 : ℤ) p, r := by
+    conv_rhs => rw [← hi, Finset.prod_image hinj]
+  have h2 : ∏ r ∈ Ico (1 : ℤ) p, a * r = a ^ (p - 1) * ∏ r ∈ Ico (1 : ℤ) p, r := by
+    rw [Finset.prod_mul_distrib, Finset.prod_const, Int.card_Ico]
+    congr 2
+    have := hp.pos
+    omega
+  rw [← h2]
+  change (∏ r ∈ Ico (1 : ℤ) p, a * r) % p = (∏ r ∈ Ico (1 : ℤ) p, r) % p
+  rw [Finset.prod_int_mod, h1]
+
+/-- Krajšanje s produktom 1·2·…·(p − 1), ki je tuj s p, da a^(p−1) ≡ 1 (dokaz iz lekcije, brez Eulerjevega izreka).
+pomozno -/
+theorem fermat_z_mnozenjem {p : ℕ} (hp : p.Prime) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a) :
+    ¬ (p : ℤ) ∣ ∏ r ∈ Ico (1 : ℤ) p, r ∧ a ^ (p - 1) ≡ 1 [ZMOD p] := by
+  have hpp := Nat.prime_iff_prime_int.1 hp
+  have h1 : ¬ (p : ℤ) ∣ ∏ r ∈ Ico (1 : ℤ) p, r := by
+    intro h
+    obtain ⟨r, hr, h2⟩ := hpp.exists_mem_finset_dvd h
+    rw [Finset.mem_Ico] at hr
+    have := Int.le_of_dvd (by omega) h2
+    omega
+  refine ⟨h1, (Int.modEq_iff_dvd.2 ?_).symm⟩
+  have h3 := Int.modEq_iff_dvd.1 (premesan_produkt hp ha).symm
+  rw [← sub_one_mul] at h3
+  exact (hpp.dvd_or_dvd h3).resolve_right h1
+
 /-- Zakaj izrek velja: 3·(1, …, 6) po modulu 7 so 3, 6, 2, 5, 1, 4, zato 3^6·6! ≡ 6!; 6! je tuje s 7, ostane
-3^6 ≡ 1. Splošno za praštevilo p in p ∤ a: množenje premeša ostanke 1, …, p − 1, zato a^(p−1) ≡ 1.
+3^6 ≡ 1. Splošno za praštevilo p in p ∤ a: množenje premeša ostanke 1, …, p − 1, zato sta produkta enaka po modulu p;
+p ne deli produkta 1·2·…·(p − 1), po krajšanju ostane a^(p−1) ≡ 1.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#zakaj-velja
 besedilo: »Dobiš $3, 6, 2, 5, 1, 4$: isti ostanki v drugem vrstnem redu. Zato sta produkta enaka po modulu $7$: $3^6 \cdot 6! \equiv 6! \pmod 7$. Število $6!$ je tuje s $7$, zato smemo z njim krajšati in ostane $3^6 \equiv 1$. Enak premislek deluje za vsako praštevilo $p$ in vsak $a$, ki ga $p$ ne deli.« -/
 theorem zakaj_velja {p : ℕ} (hp : p.Prime) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a) :
@@ -191,10 +228,10 @@ theorem zakaj_velja {p : ℕ} (hp : p.Prime) {a : ℤ} (ha : ¬ (p : ℤ) ∣ a)
       [3, 6, 2, 5, 1, 4].Perm [1, 2, 3, 4, 5, 6] ∧
       3 ^ 6 * (Nat.factorial 6 : ℤ) ≡ (Nat.factorial 6 : ℤ) [ZMOD 7] ∧ Nat.Coprime (Nat.factorial 6) 7 ∧
       3 ^ 6 ≡ 1 [ZMOD 7] ∧ ((Ico (1 : ℤ) p).image fun r => a * r % p) = Ico (1 : ℤ) p ∧
-      a ^ (p - 1) * ∏ r ∈ Ico (1 : ℤ) p, r ≡ ∏ r ∈ Ico (1 : ℤ) p, r [ZMOD p] ∧ a ^ (p - 1) ≡ 1 [ZMOD p] := by
-  have h := mali_fermatov_izrek hp ha
-  refine ⟨by decide, by decide, by decide, by decide, by decide, premesani_ostanki hp ha, ?_, h⟩
-  simpa using h.mul_right (∏ r ∈ Ico (1 : ℤ) p, r)
+      a ^ (p - 1) * ∏ r ∈ Ico (1 : ℤ) p, r ≡ ∏ r ∈ Ico (1 : ℤ) p, r [ZMOD p] ∧
+      ¬ (p : ℤ) ∣ ∏ r ∈ Ico (1 : ℤ) p, r ∧ a ^ (p - 1) ≡ 1 [ZMOD p] :=
+  ⟨by decide, by decide, by decide, by decide, by decide, premesani_ostanki hp ha, premesan_produkt hp ha,
+    fermat_z_mnozenjem hp ha⟩
 
 example := zakaj_velja (p := 7) (by norm_num) (a := 3) (by norm_num)
 
@@ -803,13 +840,15 @@ theorem kviz3 {a : ℤ} (ha : ¬ (13 : ℤ) ∣ a) :
 
 example := kviz3 (a := 5) (by norm_num)
 
-/-- Kviz 4: φ(30) = 29 bi veljalo, če bi bilo 30 praštevilo, pa ni; 29/30 ≈ 96,7 %.
+/-- Kviz 4: φ(n) = n − 1 velja (za n > 0) natanko za praštevila; 30 ni praštevilo in φ(30) ≠ 29; 29/30 ≈ 96,7 %.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#kviz-4-napaka
 besedilo: »Uporabil si $\varphi(30) = 29$, kot da bi bilo $30$ praštevilo.« -/
 theorem kviz4_napaka :
-    ¬ Nat.Prime 30 ∧ Nat.totient 30 ≠ 29 ∧ (Nat.Prime 30 ↔ Nat.totient 30 = 29) ∧
+    ¬ Nat.Prime 30 ∧ Nat.totient 30 ≠ 29 ∧ (∀ n : ℕ, 0 < n → (n.totient = n - 1 ↔ n.Prime)) ∧
       |(29 : ℚ) / 30 * 100 - 967 / 10| < 5 / 100 :=
-  ⟨by norm_num, by decide, (Nat.totient_eq_iff_prime (p := 30) (by norm_num)).symm, by norm_num [abs_lt]⟩
+  ⟨by norm_num, by decide, fun _ hn => Nat.totient_eq_iff_prime hn, by norm_num [abs_lt]⟩
+
+example := kviz4_napaka.2.2.1 7 (by norm_num)
 
 /-- Kviz 4, razlaga: φ(30) = 30·(1/2)·(2/3)·(4/5) = 8; v vsakem bloku 30 zaporednih števil je 8 tujih s 30.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#kviz-4
@@ -821,25 +860,42 @@ theorem kviz4 :
   refine ⟨by rw [hf]; norm_num, by norm_num, fun n => ?_⟩
   rw [Nat.filter_coprime_Ico_eq_totient, hf]
 
+/-- V prvih k blokih po 30 števil je 8k števil, tujih s 30.
+pomozno -/
+theorem tuja_v_blokih (k : ℕ) : ((Ico 1 (1 + 30 * k)).filter fun x => Nat.Coprime 30 x).card = 8 * k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h1 : Ico 1 (1 + 30 * (k + 1)) = Ico 1 (1 + 30 * k) ∪ Ico (1 + 30 * k) (1 + 30 * k + 30) := by
+      rw [Finset.Ico_union_Ico_eq_Ico (by omega) (by omega)]
+      rfl
+    rw [h1, Finset.filter_union, Finset.card_union_of_disjoint, ih, kviz4.2.2]
+    · ring
+    · exact Finset.disjoint_filter_filter (Finset.Ico_disjoint_Ico_consecutive _ _ _)
+
+/-- V prvih k blokih po 30 števil je 22k števil, ki s 30 niso tuja.
+pomozno -/
+theorem netuja_v_blokih (k : ℕ) : ((Ico 1 (1 + 30 * k)).filter fun x => ¬ Nat.Coprime 30 x).card = 22 * k := by
+  have h := Finset.card_filter_add_card_filter_not (s := Ico 1 (1 + 30 * k)) (fun x => Nat.Coprime 30 x)
+  rw [tuja_v_blokih, Nat.card_Ico] at h
+  omega
+
 /-- Kviz 4: med 1 in 3 000 000 (100 000 blokov po 30) je 800 000 števil, tujih s 30, delež je 8/30, na eno decimalko
 26,7 %.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#kviz-4-delez
 besedilo: »delež je $\frac{8}{30} \approx 26{,}7\,\%$.« -/
 theorem kviz4_delez :
     ((Ico 1 (1 + 30 * 100000)).filter fun x => Nat.Coprime 30 x).card = 800000 ∧
-      (800000 : ℚ) / 3000000 = 8 / 30 ∧ |(8 : ℚ) / 30 * 100 - 267 / 10| < 5 / 100 := by
-  have hk : ∀ k : ℕ, ((Ico 1 (1 + 30 * k)).filter fun x => Nat.Coprime 30 x).card = 8 * k := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      have h1 : Ico 1 (1 + 30 * (k + 1)) = Ico 1 (1 + 30 * k) ∪ Ico (1 + 30 * k) (1 + 30 * k + 30) := by
-        rw [Finset.Ico_union_Ico_eq_Ico (by omega) (by omega)]
-        rfl
-      rw [h1, Finset.filter_union, Finset.card_union_of_disjoint, ih, kviz4.2.2]
-      · ring
-      · exact Finset.disjoint_filter_filter (Finset.Ico_disjoint_Ico_consecutive _ _ _)
-  exact ⟨hk 100000, by norm_num, by norm_num [abs_lt]⟩
+      (800000 : ℚ) / 3000000 = 8 / 30 ∧ |(8 : ℚ) / 30 * 100 - 267 / 10| < 5 / 100 :=
+  ⟨tuja_v_blokih 100000, by norm_num, by norm_num [abs_lt]⟩
+
+/-- Kviz 4: med 1 in 3 000 000 je 2 200 000 števil, ki s 30 niso tuja; delež je 22/30, na eno decimalko 73,3 %.
+trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#kviz-4-niso-tuja
+besedilo: »To je delež števil, ki s $30$ niso tuja.« -/
+theorem kviz4_niso_tuja :
+    ((Ico 1 (1 + 30 * 100000)).filter fun x => ¬ Nat.Coprime 30 x).card = 2200000 ∧
+      (2200000 : ℚ) / 3000000 = 22 / 30 ∧ |(22 : ℚ) / 30 * 100 - 733 / 10| < 5 / 100 :=
+  ⟨netuja_v_blokih 100000, by norm_num, by norm_num [abs_lt]⟩
 
 /-- Kviz 5: 2^100 ≡ 4 in ne 1 (mod 6); 2 in 6 nista tuji.
 trditev: MAT-TEK-SS/mali-fermatov-in-eulerjev-izrek#kviz-5-tri

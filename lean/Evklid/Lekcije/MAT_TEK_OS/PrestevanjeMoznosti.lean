@@ -502,10 +502,11 @@ theorem kviz_omare (x : ℕ) : (Fintype.card (Fin 5 × Fin x) = 30 ↔ 5 * x = 3
 /-- Kviz 5: vseh urejenih pozitivnih trojic z vsoto 9 je 7 (z neveljavnimi, npr. (1, 3, 5), kjer je 1 + 3 < 5).
 trditev: MAT-TEK-OS/prestevanje-moznosti#kviz-sedem
 besedilo: »Upošteval si tudi trojice, kot je $(1, 3, 5)$, kjer je $1 + 3 < 5$. Taka trojica ni trikotnik.« -/
-theorem kviz_sedem : 1 + 3 < 5 ∧ ¬ Trikotnik 9 1 3 5 ∧ ∀ a b c : ℕ,
+theorem kviz_sedem : 1 + 3 < 5 ∧ ¬ Trikotnik 9 1 3 5 ∧ (∀ a b c : ℕ,
     (1 ≤ a ∧ a ≤ b ∧ b ≤ c ∧ a + b + c = 9) ↔ (a, b, c) ∈
-      ({(1, 1, 7), (1, 2, 6), (1, 3, 5), (1, 4, 4), (2, 2, 5), (2, 3, 4), (3, 3, 3)} : Finset (ℕ × ℕ × ℕ)) := by
-  refine ⟨by omega, napaka_pozabljen_pogoj.2.2, fun a b c => ?_⟩
+      ({(1, 1, 7), (1, 2, 6), (1, 3, 5), (1, 4, 4), (2, 2, 5), (2, 3, 4), (3, 3, 3)} : Finset (ℕ × ℕ × ℕ))) ∧
+    #({(1, 1, 7), (1, 2, 6), (1, 3, 5), (1, 4, 4), (2, 2, 5), (2, 3, 4), (3, 3, 3)} : Finset (ℕ × ℕ × ℕ)) = 7 := by
+  refine ⟨by omega, napaka_pozabljen_pogoj.2.2, fun a b c => ?_, by decide⟩
   simp only [mem_insert, mem_singleton, Prod.mk.injEq]
   omega
 

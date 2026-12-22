@@ -6,8 +6,9 @@ je dokazano kot `↔` (enačba velja natanko za navedene funkcije). Pri ledvicah
 s, t ≥ 0, kot v lekciji. »Omejena na kakem intervalu« je |f| ≤ M na nekem (p, q), p < q. Enote (mg, mL, L, min, h)
 so izpuščene, pretvorbi sta 1 L = 1000 mL in 1 h = 60 min.
 Ni v Leanu: simulacija, graf, zgodbe (sirup, ledvice, sindrom, merjenje temperature) kot besedilo, seznami možnih
-substitucij in nasveti, »graf je razpršen po vsej ravnini«, »ne moremo zapisati s formulo«, vprašanja, ponujeni
-odgovori in vrstni red korakov v kvizih.
+substitucij in nasveti, »graf je razpršen po vsej ravnini«, neskončna razsežnost ℝ nad ℚ, »obstoj sloni na aksiomu
+izbire« in »ne moremo zapisati s formulo« (o odvisnosti od aksiomov; dokaz obstoja izbiro uporabi), vprašanja,
+ponujeni odgovori in vrstni red korakov v kvizih.
 -/
 module
 
@@ -651,7 +652,7 @@ theorem ledvice_pretvorba : (180 : ℝ) * 1000 = 180000 := by norm_num
 
 /-- Primer 4, rešitev: k = 500/4 = 125, 180 000 mL je natanko po 180 000/125 = 1440 min = 24 h.
 trditev: MAT-TEK-SS/funkcijske-enacbe#ledvice-odgovor
-besedilo: »Ledvice v enem dnevu prefiltrirajo približno $180« -/
+besedilo: »$k = \frac{500\,\mathrm{mL}}{4\,\mathrm{min}} = 125\,\mathrm{mL/min}$. Nato $t = \frac{180\,000\,\mathrm{mL}}{125\,\mathrm{mL/min}} = 1440\,\mathrm{min} = 24\,\mathrm{h}$. Ledvice v enem dnevu prefiltrirajo približno $180\,\mathrm{L}$ plazme.« -/
 theorem ledvice_odgovor {f : ℝ → ℝ} (h : ∀ s t, 0 ≤ s → 0 ≤ t → f (s + t) = f s + f t)
     (hm : ∀ s t, 0 ≤ s → s ≤ t → f s ≤ f t) (h4 : f 4 = 500) :
     f 1 = 500 / 4 ∧ (500 : ℝ) / 4 = 125 ∧ (∀ t, 0 ≤ t → (f t = 180 * 1000 ↔ t = 180000 / 125)) ∧
@@ -788,6 +789,25 @@ example := zakaj_monotonost (f := fun x => 2 * x) (c := 2) (fun a b h => by simp
 trditev: MAT-TEK-SS/funkcijske-enacbe#ni-oblike-cx
 besedilo: »Taka $f$ je aditivna, a ni oblike $cx$.« -/
 theorem ni_oblike_cx : ∃ f : ℝ → ℝ, Cauchy f ∧ ¬ ∃ c, ∀ x, f x = c * x := nenavadna
+
+/-- Bolj natančno: vsak od štirih pogojev (zveznost, monotonost, omejenost na intervalu, f(x) ≥ 0 za x ≥ 0) da f(x) = f(1)·x; brez pogoja to ne velja.
+trditev: MAT-TEK-SS/funkcijske-enacbe#stirje-pogoji
+besedilo: »pogoj (zveznost, monotonost, omejenost na intervalu ali $f(x) \ge 0$ za $x \ge 0$) je ključ, ki ga moraš najti ali dokazati.« -/
+theorem stirje_pogoji : (∀ f : ℝ → ℝ, Cauchy f →
+      (Continuous f ∨ (Monotone f ∨ Antitone f) ∨ (∃ p q M : ℝ, p < q ∧ ∀ x, p < x → x < q → |f x| ≤ M) ∨
+        ∀ x, 0 ≤ x → 0 ≤ f x) → ∀ x, f x = f 1 * x) ∧
+    ∃ f : ℝ → ℝ, Cauchy f ∧ ¬ ∃ c, ∀ x, f x = c * x := by
+  refine ⟨fun f h hp x => ?_, nenavadna⟩
+  rcases hp with hc | hm | hM | hn
+  · exact cauchy_na_r h (Or.inl hc) x
+  · exact cauchy_na_r h (Or.inr (Or.inl hm)) x
+  · exact cauchy_na_r h (Or.inr (Or.inr hM)) x
+  · refine monotona h (fun a b hab => ?_) x
+    have := h a (b - a)
+    rw [add_sub_cancel] at this
+    linarith [hn (b - a) (by linarith)]
+
+example := stirje_pogoji.1 _ (sorazmerna 24) (Or.inr (Or.inr (Or.inr fun x hx => by positivity)))
 
 /-! ## Preveri se -/
 

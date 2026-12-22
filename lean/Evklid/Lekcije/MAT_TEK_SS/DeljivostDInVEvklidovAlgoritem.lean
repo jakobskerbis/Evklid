@@ -1,13 +1,14 @@
 /-
 vir: content/lessons/MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem.md
 sha256: 56a512e22bb4ef7f42cdaa81946f810132681994c85f0e00e1af957e26e3c694
-Model: D(a, b) je `Nat.gcd a b` za naravni oziroma `Int.gcd a b` za celi števili, v(a, b) je `Nat.lcm a b`; da je
-D največji skupni delitelj in v najmanjši (pozitiven) skupni večkratnik, dokaže `D_in_v`. Korak Evklidovega
-algoritma je `korak (a, b) = (b, a % b)`, algoritem je njegovo ponavljanje. Enačbe so v celih številih; b/d in a/d sta
-celoštevilska količnika (deljenje se izide). Dobe, frekvence (Hz) in poltoni so števila brez enot.
-»To velja le za praštevilo d« je dokazano za d ≥ 2 (pri d = 1 je trditev trivialno resnična).
-Ni v Leanu: zgodbe (bobnar, strune, skladba, klaviatura) kot besedilo; trditev o zaznavi tona; risbi in simulacija
-kot slika; vprašanja in ponujeni odgovori kviza ter vrstni red korakov; tabela simbolov; navodila.
+Model: D(a, b) je `Nat.gcd a b` za naravni oziroma `Int.gcd a b` za celi števili, v(a, b) je `Nat.lcm a b`; da je D
+največji skupni delitelj in v najmanjši (pozitiven) skupni večkratnik, dokaže `D_in_v` (za D tudi pri celih številih).
+Korak Evklidovega algoritma je `korak (a, b) = (b, a % b)`, algoritem je njegovo ponavljanje do prvega para z drugim
+členom 0. Enačbe so v celih številih; b/d in a/d sta celoštevilska količnika (deljenje se izide). Dobe, frekvence (Hz)
+in poltoni so števila brez enot. »To velja le za praštevilo d« je dokazano za d ≥ 2 (pri d = 1 je trditev trivialno
+resnična).
+Ni v Leanu: zgodbe (bobnar, strune, skladba, klaviatura) kot besedilo; trditev o zaznavi tona; risbi in simulacija kot
+slika; vprašanja in ponujeni odgovori kviza ter vrstni red korakov; tabela simbolov; navodila.
 -/
 module
 
@@ -51,19 +52,25 @@ theorem deli : (∀ a b : ℤ, a ∣ b ↔ ∃ k : ℤ, b = k * a) ∧ (7 : ℤ)
   ⟨fun _ _ => dvd_iff_exists_eq_mul_left, by norm_num, by norm_num⟩
 
 /-- D(a, b) je največji skupni delitelj, v(a, b) najmanjši pozitivni skupni večkratnik naravnih števil a, b; števili
-sta tuji (ax + by = 1 za neka cela x, y) natanko tedaj, ko je D(a, b) = 1.
+sta tuji (ax + by = 1 za neka cela x, y) natanko tedaj, ko je D(a, b) = 1. Tudi za celi števili, ki nista obe 0, je D
+največje naravno število, ki deli obe.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#d-in-v
 besedilo: »**Največji skupni delitelj** $D(a, b)$ je največje naravno število, ki deli $a$ in $b$. **Najmanjši skupni večkratnik** $v(a, b)$ je najmanjše naravno število, ki je deljivo z $a$ in $b$. Števili sta **tuji**, če je $D(a, b) = 1$.« -/
 theorem D_in_v {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     IsGreatest {d : ℕ | d ∣ a ∧ d ∣ b} (Nat.gcd a b) ∧
       IsLeast {m : ℕ | 0 < m ∧ a ∣ m ∧ b ∣ m} (Nat.lcm a b) ∧
-      (IsCoprime (a : ℤ) (b : ℤ) ↔ Nat.gcd a b = 1) := by
+      (IsCoprime (a : ℤ) (b : ℤ) ↔ Nat.gcd a b = 1) ∧
+      ∀ c e : ℤ, c ≠ 0 ∨ e ≠ 0 → IsGreatest {d : ℕ | (d : ℤ) ∣ c ∧ (d : ℤ) ∣ e} (Int.gcd c e) := by
   refine ⟨⟨⟨Nat.gcd_dvd_left a b, Nat.gcd_dvd_right a b⟩, ?_⟩,
-    ⟨⟨Nat.lcm_pos ha hb, Nat.dvd_lcm_left a b, Nat.dvd_lcm_right a b⟩, ?_⟩, Nat.isCoprime_iff_coprime⟩
+    ⟨⟨Nat.lcm_pos ha hb, Nat.dvd_lcm_left a b, Nat.dvd_lcm_right a b⟩, ?_⟩, Nat.isCoprime_iff_coprime,
+    fun c e h => ⟨⟨Int.gcd_dvd_left c e, Int.gcd_dvd_right c e⟩, fun _ hd =>
+      Nat.le_of_dvd (Int.gcd_pos_iff.2 h) (Int.natCast_dvd_natCast.1 (Int.dvd_coe_gcd hd.1 hd.2))⟩⟩
   · rintro d ⟨h1, h2⟩
     exact Nat.le_of_dvd (Nat.gcd_pos_of_pos_left b ha) (Nat.dvd_gcd h1 h2)
   · rintro m ⟨h0, h1, h2⟩
     exact Nat.le_of_dvd h0 (Nat.lcm_dvd h1 h2)
+
+example := (D_in_v (a := 18) (b := 24) (by norm_num) (by norm_num)).2.2.2 (-18) 24 (by norm_num)
 
 example := D_in_v (a := 18) (b := 24) (by norm_num) (by norm_num)
 
@@ -110,18 +117,23 @@ theorem konec_primera :
     1071 = 2 * 462 + 147 ∧ 462 = 3 * 147 + 21 ∧ 147 = 7 * 21 + 0 ∧ 21 ∣ 147 ∧ Nat.gcd 147 21 = 21 ∧
       Nat.gcd 1071 462 = 21 := by norm_num
 
-/-- Ponavljanje koraka po končno mnogo korakih da par (D(a, b), 0).
+/-- Ponavljanje koraka po končno mnogo korakih da par (D(a, b), 0); pred tem drugi člen para ni bil 0.
 pomozno -/
-theorem algoritem_se_konca : ∀ b a : ℕ, ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) := by
+theorem algoritem_se_konca :
+    ∀ b a : ℕ, ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 := by
   intro b
   induction b using Nat.strong_induction_on with
   | _ b ih =>
     intro a
     rcases Nat.eq_zero_or_pos b with rfl | hb
-    · exact ⟨0, by simp⟩
-    · obtain ⟨n, hn⟩ := ih (a % b) (Nat.mod_lt a hb) b
-      refine ⟨n + 1, ?_⟩
-      rw [Function.iterate_succ_apply, korak, hn, Nat.gcd_comm b, ← Nat.gcd_rec, Nat.gcd_comm]
+    · exact ⟨0, by simp, by simp⟩
+    · obtain ⟨n, hn, h⟩ := ih (a % b) (Nat.mod_lt a hb) b
+      refine ⟨n + 1, ?_, ?_⟩
+      · rw [Function.iterate_succ_apply, korak, hn, Nat.gcd_comm b, ← Nat.gcd_rec, Nat.gcd_comm]
+      · rintro (_ | m) hm
+        · exact hb.ne'
+        · rw [Function.iterate_succ_apply]
+          exact h m (by omega)
 
 /-- Premisli: ostanek je manjši od delitelja, 147 > 21 > 0; neskončnega strogo padajočega zaporedja naravnih števil
 ni; algoritem po končno mnogo korakih pride do ostanka 0.
@@ -141,7 +153,7 @@ theorem konca_se (a b : ℕ) (hb : 0 < b) :
         omega
     have := h (f 0 + 1)
     omega
-  · obtain ⟨n, hn⟩ := algoritem_se_konca b a
+  · obtain ⟨n, hn, -⟩ := algoritem_se_konca b a
     exact ⟨n, by rw [hn]⟩
 
 example := konca_se 1071 462 (by norm_num)
@@ -167,10 +179,15 @@ besedilo: »$$D(a, b) = D(b, r)$$« -/
 theorem korak_ohranja_D (q b r : ℕ) : Nat.gcd (q * b + r) b = Nat.gcd b r := by
   rw [Nat.gcd_comm, mul_comm q b, Nat.gcd_mul_left_add_right]
 
-/-- Ponavljanje (a, b) ↦ (b, r) se konča s parom (D(a, b), 0): zadnji neničelni člen je D(a, b).
+/-- Ponavljanje (a, b) ↦ (b, r) se konča s parom (D(a, b), 0), pred njim pa drugi člen še ni bil 0: 0 se pojavi
+prvič in člen tik pred njo, zadnji neničelni, je D(a, b).
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#evklidov-algoritem
 besedilo: »Par $(a, b)$ zamenjamo s parom $(b, r)$ in ponavljamo. **Zadnji neničelni ostanek** je $D(a, b)$.« -/
-theorem evklidov_algoritem (a b : ℕ) : ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) := algoritem_se_konca b a
+theorem evklidov_algoritem (a b : ℕ) :
+    ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 :=
+  algoritem_se_konca b a
+
+example := evklidov_algoritem 1071 462
 
 /-- Simulacija 55 × 34: osem korakov, količniki 1, 1, 1, 1, 1, 1, 1, 2, zadnji par (1, 0), D(55, 34) = 1.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#simulacija
@@ -254,14 +271,12 @@ theorem skupni_delitelj_deli_D {a b d : ℤ} (ha : d ∣ a) (hb : d ∣ b) : d �
 
 example := skupni_delitelj_deli_D (a := 1071) (b := 462) (d := 7) (by norm_num) (by norm_num)
 
-/-- D(ka, kb) = k·D(a, b); a/D in b/D sta tuji (a, b nista obe 0).
+/-- D(ka, kb) = k·D(a, b) za naravni k; a/D in b/D sta tuji (a, b celi, nista obe 0).
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#skupni-faktor
 besedilo: »Za naravni $k$ je $D(ka, kb) = k \cdot D(a, b)$. Števili $\frac{a}{D(a, b)}$ in $\frac{b}{D(a, b)}$ sta tuji.« -/
-theorem skupni_faktor {a b : ℕ} (h : a ≠ 0 ∨ b ≠ 0) (k : ℕ) :
-    Nat.gcd (k * a) (k * b) = k * Nat.gcd a b ∧ Nat.gcd (a / Nat.gcd a b) (b / Nat.gcd a b) = 1 := by
-  refine ⟨Nat.gcd_mul_left k a b, Nat.coprime_div_gcd_div_gcd (Nat.pos_of_ne_zero fun h0 => ?_)⟩
-  rw [Nat.gcd_eq_zero_iff] at h0
-  omega
+theorem skupni_faktor {a b : ℤ} (h : a ≠ 0 ∨ b ≠ 0) (k : ℕ) :
+    Int.gcd (k * a) (k * b) = k * Int.gcd a b ∧ Int.gcd (a / Int.gcd a b) (b / Int.gcd a b) = 1 :=
+  ⟨by rw [Int.gcd_mul_left, Int.natAbs_natCast], Int.gcd_div_gcd_div_gcd (Int.gcd_pos_iff.2 h)⟩
 
 example := skupni_faktor (a := 18) (b := 24) (by norm_num) 5
 
@@ -287,12 +302,15 @@ theorem D_krat_v (a b : ℕ) :
 
 /-! ## Primer 1 -/
 
-/-- Primer 1, formula.
+/-- Primer 1, formula; algoritem se ustavi pri prvem paru z drugim členom 0, ta je (D(a, b), 0).
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#primer-1-formula
 besedilo: »$D(a, b) \cdot v(a, b) = a \cdot b$, $D$ pa z Evklidovim algoritmom.« -/
 theorem primer1_formula (a b : ℕ) :
-    Nat.gcd a b * Nat.lcm a b = a * b ∧ ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) :=
+    Nat.gcd a b * Nat.lcm a b = a * b ∧
+      ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 :=
   ⟨Nat.gcd_mul_lcm a b, algoritem_se_konca b a⟩
+
+example := primer1_formula 18 24
 
 /-- Primer 1, 1. korak.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#primer-1-d
@@ -596,12 +614,15 @@ theorem povzetek_deljivost {a b d : ℤ} (ha : d ∣ a) (hb : d ∣ b) :
 
 example := povzetek_deljivost (a := 6) (b := 9) (d := 3) (by norm_num) (by norm_num)
 
-/-- Povzetek: a = qb + r, D(a, b) = D(b, r); algoritem se konča s parom (D(a, b), 0).
+/-- Povzetek: a = qb + r, D(a, b) = D(b, r); algoritem se konča s parom (D(a, b), 0), prvim z drugim členom 0.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#povzetek-algoritem
 besedilo: »Evklidov algoritem: $a = qb + r$, $D(a, b) = D(b, r)$; zadnji neničelni ostanek je $D(a, b)$.« -/
 theorem povzetek_algoritem (a b : ℕ) :
-    a = a / b * b + a % b ∧ Nat.gcd a b = Nat.gcd b (a % b) ∧ ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) :=
+    a = a / b * b + a % b ∧ Nat.gcd a b = Nat.gcd b (a % b) ∧
+      ∃ n : ℕ, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 :=
   ⟨(Nat.div_add_mod' a b).symm, by rw [Nat.gcd_comm, Nat.gcd_rec, Nat.gcd_comm], algoritem_se_konca b a⟩
+
+example := povzetek_algoritem 1071 462
 
 /-- Povzetek: Bézout.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#povzetek-bezout

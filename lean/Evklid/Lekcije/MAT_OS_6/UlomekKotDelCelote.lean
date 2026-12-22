@@ -7,8 +7,9 @@ Lik z b enakimi deli je množica {0, …, b − 1}, pobarvani del njena podmnož
 točka a/b je pri a/b · (dolžina enote). Računi »7 : 4 = 1, ostanek 3« so deljenje z ostankom v ℕ. Enote (€, kvadratki, kocke)
 so izpuščene. Lean: x/0 = 0, zato imajo splošne trditve pogoj, da imenovalec ni 0.
 Ni v Leanu: zgodovina (Rhindov papirus), zgodbe in simulacija; imena delov (polovica, petina …) in branje ulomkov so
-poimenovanja; risanje na liku in premici kot navodilo; »deli morajo biti enaki« je del definicije (c : b); vprašanja in
-možnosti kviza (tudi Mihovi koraki), tabela simbolov (b ≠ 0 je pogoj izrekov).
+poimenovanja; »majhni manj« (razlaga 1) v splošnem ne drži za vsak manjši kos, dokazano je, kar drži
+(vsaj eden je manjši od četrtine); risanje na liku in premici kot navodilo; »deli morajo biti enaki« je del definicije
+(c : b); vprašanja in možnosti kviza (tudi Mihovi koraki), tabela simbolov (b ≠ 0 je pogoj izrekov).
 -/
 module
 
@@ -43,13 +44,23 @@ theorem ulomek_je_del (a : ℕ) {b : ℕ} (hb : b ≠ 0) :
 
 example := ulomek_je_del 3 (b := 5) (by norm_num)
 
-/-- Razlaga 1: če je eden od štirih kosov pite večji od vsakega od drugih, je večji od četrtine.
+/-- Razlaga 1: če je eden od štirih kosov pite večji od vsakega od drugih, je večji od četrtine; vsaj eden od drugih je
+manjši od četrtine, vsi trije pa zanesljivo, če so med seboj enaki (sicer ne nujno, glej primer 0,3 + 0,28 + 0,26 + 0,16).
 trditev: MAT-OS-6/ulomek-kot-del-celote#veliki-kos
-besedilo: »veliki kos je več kot četrtina, majhni manj. O četrtinah govorimo šele, ko celoto razdelimo na **enake dele**. Celota je lahko karkoli: pita, ura, meter ali skupina $20$ učencev. Del dobi ime po tem, na koliko enakih delov smo razdelili celoto:« -/
-theorem veliki_kos {x y z v : ℝ} (h : x + y + z + v = 1) (h1 : y < x) (h2 : z < x) (h3 : v < x) : 1 / 4 < x := by
-  linarith
+besedilo: »veliki kos je več kot četrtina« -/
+theorem veliki_kos {x y z v : ℝ} (h : x + y + z + v = 1) (h1 : y < x) (h2 : z < x) (h3 : v < x) :
+    1 / 4 < x ∧ (y < 1 / 4 ∨ z < 1 / 4 ∨ v < 1 / 4) ∧ (y = z → z = v → y < 1 / 4) := by
+  refine ⟨by linarith, ?_, fun _ _ => by linarith⟩
+  by_contra hc
+  push Not at hc
+  linarith [hc.1, hc.2.1, hc.2.2]
 
-example := veliki_kos (x := 0.4) (y := 0.2) (z := 0.2) (v := 0.2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := (veliki_kos (x := 0.4) (y := 0.2) (z := 0.2) (v := 0.2) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)).2.2 rfl rfl
+
+/-- Manjši kosi niso nujno vsi manjši od četrtine: 0,3 + 0,28 + 0,26 + 0,16 = 1, a 0,28 ni manj kot 1/4. -/
+example : (0.3 : ℝ) + 0.28 + 0.26 + 0.16 = 1 ∧ (0.28 : ℝ) < 0.3 ∧ (0.26 : ℝ) < 0.3 ∧ (0.16 : ℝ) < 0.3 ∧
+    ¬ (0.28 : ℝ) < 1 / 4 := by norm_num
 
 /-- Razlaga (premisli) in Pogoste napake: 1/4 > 1/8; splošno je pri enakem števcu a > 0 večji ulomek tisti z manjšim
 imenovalcem, čeprav je 8 večje od 4.
@@ -87,10 +98,15 @@ theorem pobarvan_pravokotnik :
   refine ⟨by decide, by decide, ?_⟩
   norm_num [del]
 
-/-- Razlaga 4 in Primer 2 (formula): točka a/b leži a delov dolžine enota : b desno od 0.
+/-- Razlaga 4 in Primer 2 (formula, b ≠ 0): b delov dolžine enota : b sestavi enoto, točka a/b leži a takih delov desno
+od 0.
 trditev: MAT-OS-6/ulomek-kot-del-celote#lega-na-premici
 besedilo: »Ena $b$-ina enote je $\text{enota} : b$. Ulomek $\dfrac{a}{b}$ leži $a$ takih delov desno od $0$.« -/
-theorem lega_na_premici (a b e : ℝ) : 1 / b * e = e / b ∧ a / b * e = a * (e / b) := ⟨by ring, by ring⟩
+theorem lega_na_premici (a e : ℝ) {b : ℝ} (hb : b ≠ 0) :
+    1 / b * e = e / b ∧ a / b * e = a * (e / b) ∧ b * (e / b) = e :=
+  ⟨by ring, by ring, mul_div_cancel₀ e hb⟩
+
+example := lega_na_premici 3 8 (b := 4) (by norm_num)
 
 /-- Razlaga 4: pri enoti 8 kvadratkov je četrtina 8 : 4 = 2 kvadratka, 3/4 leži 3 · 2 = 6 kvadratkov od 0; 8 je deljivo s 4.
 trditev: MAT-OS-6/ulomek-kot-del-celote#tri-cetrtine-na-premici
@@ -194,11 +210,14 @@ trditev: MAT-OS-6/ulomek-kot-del-celote#krat-stevec
 besedilo: »Rezultat pomnožimo s števcem: $5 \cdot 3 = 15$.« -/
 theorem krat_stevec : (5 : ℝ) * 3 = 15 ∧ 20 / 4 * 3 = (15 : ℝ) := by norm_num
 
-/-- Razlaga 6 in Povzetek: a/b od c je (c : b) · a; 3/4 od 20 je 15.
+/-- Razlaga 6 in Povzetek (b ≠ 0): a/b od c je (c : b) · a, pri čemer b delov po c : b sestavi c; 3/4 od 20 je 15.
 trditev: MAT-OS-6/ulomek-kot-del-celote#ulomek-kolicine
-besedilo: »Torej so $\dfrac{3}{4}$ od $20\,€$ enake $15\,€$. Pravilo: delimo z imenovalcem, množimo s števcem. Skupino lahko pošteno razdelimo le, če je število njenih članov deljivo z imenovalcem: $12$ učencev ne moreš razdeliti na $5$ enakih skupin.« -/
-theorem ulomek_kolicine (a b c : ℝ) : del a b c = c / b * a ∧ del a b c = a / b * c ∧ del 3 4 20 = 15 := by
-  refine ⟨by rw [del]; ring, by rw [del]; ring, by norm_num [del]⟩
+besedilo: »Torej so $\dfrac{3}{4}$ od $20\,€$ enake $15\,€$. Pravilo: delimo z imenovalcem, množimo s števcem.« -/
+theorem ulomek_kolicine (a c : ℝ) {b : ℝ} (hb : b ≠ 0) :
+    del a b c = c / b * a ∧ del a b c = a / b * c ∧ b * (c / b) = c ∧ del 3 4 20 = 15 :=
+  ⟨by rw [del]; ring, by rw [del]; ring, mul_div_cancel₀ c hb, by norm_num [del]⟩
+
+example := ulomek_kolicine 3 20 (b := 4) (by norm_num)
 
 /-- Razlaga 6: n članov razdelimo na b enakih skupin natanko tedaj, ko b deli n; 12 učencev ne na 5 skupin.
 trditev: MAT-OS-6/ulomek-kot-del-celote#enake-skupine
@@ -227,7 +246,7 @@ trditev: MAT-OS-6/ulomek-kot-del-celote#povzetek-kolicina
 besedilo: »Ulomek količine: delimo z imenovalcem, množimo s števcem ($\dfrac{3}{4}$ od $20\,€$ je $15\,€$). Iz dela do celote: delimo s števcem, množimo z imenovalcem.« -/
 theorem povzetek_kolicina {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (c : ℝ) :
     del a b c = c / b * a ∧ del 3 4 20 = 15 ∧ del a b c / a * b = c :=
-  ⟨(ulomek_kolicine a b c).1, (ulomek_kolicine a b c).2.2, ((iz_dela_celota ha hb c _).1.mp rfl).symm⟩
+  ⟨(ulomek_kolicine a c hb).1, (ulomek_kolicine a c hb).2.2.2, ((iz_dela_celota ha hb c _).1.mp rfl).symm⟩
 
 example := povzetek_kolicina (a := 3) (b := 4) (by norm_num) (by norm_num) 20
 

@@ -5,7 +5,9 @@ Model: vsaka enota je realno število, večkratnik osnovne enote svoje količine
 65 * cm), pretvorba je enakost takih zmnožkov. Dolžina: cm = 1, mm = cm/10, dm = 10 cm, m = 10 dm, km = 1000 m. Masa:
 g = 1, dag = 10 g, kg = 100 dag, t = 1000 kg. Prostornina: ml = cm³, cl = 10 ml, dl = 10 cl, l = 10 dl, hl = 100 l. Čas:
 s = 1, min = 60 s, h = 60 min, dan = 24 h (`minuta`, `ura`, `dan`). Faktorji stopnic so definicije iz tabel in lestev lekcije,
-vse druge pretvorbe (tudi 1 l = 1 dm³) so izreki. Kjer pretvarjamo, je dokazano tudi, da je število eno samo (↔).
+vse druge pretvorbe (tudi 1 l = 1 dm³) so izreki. V korakih rešenih primerov, kjer pretvarjamo, je dokazano
+tudi, da je število eno samo (↔). Decimalni zapis s celim delom c in števkami d₁, d₂, … za vejico je `dec c [d₁, d₂, …]`;
+premik vejice v desno za n mest prestavi prvih n števk za vejico v celi del (`premik_vejice`).
 Ni v Leanu: zgodbe (struna, bend, boben, recept), simulacija in risba stopnic; notne vrednosti kot analogija (dokazan je le takt s 4 četrtinkami ali 8 osminkami); navodila
 (»najprej se vprašaj, ali greš v večjo enoto«); vprašanja in možnosti kviza. Količine različnih vrst Lean ne ločuje po tipu.
 -/
@@ -54,6 +56,17 @@ noncomputable def ura : ℝ := 60 * minuta
 /-- Dan: 24 h. -/
 noncomputable def dan : ℝ := 24 * ura
 
+/-- Vrednost števk d₁, d₂, … za vejico: d₁/10 + d₂/100 + … -/
+noncomputable def decDel : List ℕ → ℝ
+  | [] => 0
+  | d :: l => (d + decDel l) / 10
+
+/-- Decimalno število s celim delom c in števkami l za vejico. -/
+noncomputable def dec (c : ℕ) (l : List ℕ) : ℝ := c + decDel l
+
+/-- Števke l, pripisane celemu številu c. -/
+def pripisi (c : ℕ) (l : List ℕ) : ℕ := l.foldl (fun a d => 10 * a + d) c
+
 attribute [local simp] mm cm dm m km g dag kg t ml cl dl l hl s minuta ura dan
 
 /-! ## Splošno pravilo -/
@@ -98,12 +111,46 @@ theorem kolicina_ostane {A B k : ℝ} (hA : A = k * B) (x : ℝ) : x * A = (x * 
 
 example := kolicina_ostane (A := m) (B := cm) (k := 100) (by norm_num) 0.65
 
+/-- Premik vejice: pri množenju z 10ⁿ gre n števk p izza vejice v celi del (n mest desno), pri deljenju z 10ⁿ obratno (n mest
+levo); števke in njihov vrstni red so isti. Prazna mesta zapolnijo ničle, ki vrednosti ne spremenijo. Lekcija rabi n = 1, 2, 3.
+trditev: MAT-OS-6/merske-enote#premik-vejice
+besedilo: »Takrat se premakne le decimalna vejica: za eno, dve ali tri mesta.« -/
+theorem premik_vejice (c : ℕ) (p l : List ℕ) :
+    dec c (p ++ l) * 10 ^ p.length = dec (pripisi c p) l ∧ dec (pripisi c p) l / 10 ^ p.length = dec c (p ++ l) ∧
+      pripisi (pripisi c p) l = pripisi c (p ++ l) ∧ ∀ k, dec c (l ++ List.replicate k 0) = dec c l := by
+  have h1 : ∀ (p : List ℕ) (c : ℕ), dec c (p ++ l) * 10 ^ p.length = dec (pripisi c p) l := by
+    intro p
+    induction p with
+    | nil => intro c; simp [pripisi]
+    | cons d p ih =>
+      intro c
+      have h := ih (10 * c + d)
+      simp only [pripisi, List.foldl_cons, List.length_cons, List.cons_append, dec, decDel] at h ⊢
+      rw [← h]
+      push_cast
+      ring
+  refine ⟨h1 p c, ?_, by simp [pripisi], fun k => ?_⟩
+  · rw [← h1 p c, mul_div_cancel_right₀ _ (by positivity)]
+  · have h0 : decDel (List.replicate k 0) = 0 := by
+      induction k with
+      | zero => simp [decDel]
+      | succ k ih => simp [List.replicate_succ, decDel, ih]
+    have h : decDel (l ++ List.replicate k 0) = decDel l := by
+      clear h1
+      induction l with
+      | nil => simpa [decDel] using h0
+      | cons d l ih => simp only [List.cons_append, decDel, ih]
+    rw [dec, dec, h]
+
 /-! ## Razlaga -/
 
-/-- Zakaj se tega učimo: 650 mm = 65 cm, prodajalec se ni zmotil (število mm je 10-krat večje).
+/-- Zakaj se tega učimo: 650 mm = 65 cm in 210 s = 3 min 30 s = 3,5 min; pri večji enoti (cm > mm, min > s) je število manjše
+(65 < 650, 3,5 < 210).
 trditev: MAT-OS-6/merske-enote#ista-kolicina
 besedilo: »**ista količina je zapisana z različnima enotama.** Struna je ena sama, pesem traja enako dolgo. Spremenila sta se le število in enota ob njem. Pri večji enoti (centimeter, minuta) je število manjše, pri manjši enoti (milimeter, sekunda) večje.« -/
-theorem ista_kolicina : 650 * mm = 65 * cm ∧ 210 * s = 3 * minuta + 30 * s := by norm_num
+theorem ista_kolicina :
+    650 * mm = 65 * cm ∧ (65 : ℝ) < 650 ∧ mm < cm ∧ 210 * s = 3 * minuta + 30 * s ∧ 210 * s = 3.5 * minuta ∧
+      (3.5 : ℝ) < 210 ∧ s < minuta := by norm_num
 
 /-- Lestev: meter je 10 decimetrov, decimeter 10 centimetrov.
 trditev: MAT-OS-6/merske-enote#meter-na-dele
@@ -126,7 +173,7 @@ theorem meter_milimeter (x y : ℝ) :
   simp only [m, dm, mm, cm]
   constructor <;> intro hx <;> linarith
 
-/-- Tabela mase: kg → dag faktor 100, dag → g faktor 10, t → kg faktor 1000; kg = 100 dag = 1000 g; 1 l = 10 dl = 1000 ml.
+/-- Iz tabel: 1 kg = 100 dag = 1000 g, 1 dag = 10 g; 1 l = 10 dl = 1000 ml; 1 l = 1 dm³, 1 ml = 1 cm³.
 trditev: MAT-OS-6/merske-enote#iz-tabel
 besedilo: »Iz tabel razbereš, da je $1\,\text{kg} = 100\,\text{dag} = 1000\,\text{g}$ in $1\,\text{l} = 10\,\text{dl} = 1000\,\text{ml}$. Dekagram je torej $10$ gramov, kilogram pa je $100$ dekagramov. Liter je toliko kot kubični decimeter ($1\,\text{l} = 1\,\text{dm}^3$), mililiter toliko kot kubični centimeter ($1\,\text{ml} = 1\,\text{cm}^3$).« -/
 theorem iz_tabel :
@@ -148,7 +195,7 @@ theorem poldruga_minuta :
 
 /-- Simulacija: 1,5 h je natanko 90 min in ne 150.
 trditev: MAT-OS-6/merske-enote#ura-in-pol
-besedilo: »Opazuj, da dobiš $90\,\text{min}$ in ne $150$. Nato zamenjaj količino na dolžino in pretvori $0{,}65\,\text{m}$ v $\text{mm}$; štej stopnice, ki se obarvajo.« -/
+besedilo: »Opazuj, da dobiš $90\,\text{min}$ in ne $150$.« -/
 theorem ura_in_pol (x : ℝ) : (1.5 * ura = x * minuta ↔ x = 90) ∧ 1.5 * ura ≠ 150 * minuta := by
   refine ⟨?_, by norm_num⟩
   simp only [ura, minuta, s]
@@ -163,11 +210,16 @@ theorem primer1_formula (x : ℝ) :
     1 * m = 100 * cm ∧ 1 * cm = 10 * mm ∧ x * cm = (x / 100) * m ∧ x * cm = (x * 10) * mm := by
   refine ⟨by norm_num, by norm_num, ?_, ?_⟩ <;> simp only [m, dm, mm, cm] <;> ring
 
-/-- Primer 1, korak 1: 65 cm = x m natanko pri x = 65 : 100 = 0,65.
+/-- Primer 1, korak 1: 65 cm = x m natanko pri x = 65 : 100 = 0,65; vejica se izza števk 6 in 5 premakne pred njiju (dve
+mesti levo, `premik_vejice` s p = [6, 5]).
 trditev: MAT-OS-6/merske-enote#primer-1-metri
 besedilo: »Iz $\text{cm}$ v $\text{m}$ gremo dve stopnici navzgor, v večjo enoto, zato delimo s $100$: $65 : 100 = 0{,}65$. Vejica se premakne za dve mesti levo.« -/
-theorem primer1_metri (x : ℝ) : (65 * cm = x * m ↔ x = 65 / 100) ∧ (65 : ℝ) / 100 = 0.65 ∧ 10 * 10 = 100 := by
-  refine ⟨?_, by norm_num, by norm_num⟩
+theorem primer1_metri (x : ℝ) :
+    (65 * cm = x * m ↔ x = 65 / 100) ∧ (65 : ℝ) / 100 = 0.65 ∧ 10 * 10 = 100 ∧
+      pripisi 0 [6, 5] = 65 ∧ [6, 5].length = 2 ∧ (65 : ℝ) = dec (pripisi 0 [6, 5]) [] ∧
+      dec (pripisi 0 [6, 5]) [] / 10 ^ 2 = dec 0 [6, 5] ∧ dec 0 [6, 5] = 0.65 := by
+  refine ⟨?_, by norm_num, by norm_num, rfl, rfl, by norm_num [pripisi, dec, decDel], (premik_vejice 0 [6, 5] []).2.1,
+    by norm_num [dec, decDel]⟩
   simp only [m, dm, cm]
   constructor <;> intro hx <;> linarith
 
@@ -194,11 +246,14 @@ trditev: MAT-OS-6/merske-enote#primer-2-formula
 besedilo: »$1\,\text{kg} = 100\,\text{dag} = 1000\,\text{g}$« -/
 theorem primer2_formula : 1 * kg = 100 * dag ∧ 100 * dag = 1000 * g := by norm_num
 
-/-- Primer 2, korak 1: 2,4 kg = x dag natanko pri x = 2,4 · 100 = 240.
+/-- Primer 2, korak 1: 2,4 kg = x dag natanko pri x = 2,4 · 100 = 240; vejica gre dve mesti desno, prazno mesto za 4 zapolni
+ničla (2,4 = 2,40).
 trditev: MAT-OS-6/merske-enote#primer-2-dekagrami
 besedilo: »Iz $\text{kg}$ v $\text{dag}$ gremo navzdol s faktorjem $100$, zato množimo: $2{,}4 \cdot 100 = 240$. Vejica gre dve mesti desno; prazno mesto zapolnimo z ničlo.« -/
-theorem primer2_dekagrami (x : ℝ) : (2.4 * kg = x * dag ↔ x = 2.4 * 100) ∧ (2.4 : ℝ) * 100 = 240 := by
-  refine ⟨?_, by norm_num⟩
+theorem primer2_dekagrami (x : ℝ) :
+    (2.4 * kg = x * dag ↔ x = 2.4 * 100) ∧ (2.4 : ℝ) * 100 = 240 ∧ (2.4 : ℝ) = dec 2 [4] ∧ dec 2 [4] = dec 2 [4, 0] ∧
+      [4, 0].length = 2 ∧ dec 2 [4, 0] * 10 ^ 2 = dec (pripisi 2 [4, 0]) [] ∧ pripisi 2 [4, 0] = 240 := by
+  refine ⟨?_, by norm_num, by norm_num [dec, decDel], by norm_num [dec, decDel], rfl, (premik_vejice 2 [4, 0] []).1, rfl⟩
   simp only [kg, dag, g]
   constructor <;> intro hx <;> linarith
 
@@ -230,19 +285,30 @@ example := primer3_formula (tp := 210) (e := 1) (by norm_num) (by norm_num) 30 6
 /-- Primer 3, korak 1: 1 h 45 min = 60 + 45 = 105 min.
 trditev: MAT-OS-6/merske-enote#primer-3-minute
 besedilo: »Koncert v minutah: $1\,\text{h} = 60\,\text{min}$, zato $60 + 45 = 105$ minut.« -/
-theorem primer3_minute :
-    1 * ura = 60 * minuta ∧ 60 + 45 = 105 ∧ 1 * ura + 45 * minuta = 105 * minuta := by norm_num
+theorem primer3_minute (x : ℝ) :
+    1 * ura = 60 * minuta ∧ 60 + 45 = 105 ∧ 1 * ura + 45 * minuta = 105 * minuta ∧
+      (1 * ura + 45 * minuta = x * minuta ↔ x = 105) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  simp only [ura, minuta, s]
+  constructor <;> intro hx <;> linarith
 
 /-- Primer 3, korak 2: 105 · 60 = 6300 s.
 trditev: MAT-OS-6/merske-enote#primer-3-koncert
 besedilo: »Koncert v sekundah: minuta ima $60\,\text{s}$, zato $105 \cdot 60 = 6300$ sekund.« -/
-theorem primer3_koncert :
-    1 * minuta = 60 * s ∧ 105 * 60 = 6300 ∧ 1 * ura + 45 * minuta = 6300 * s := by norm_num
+theorem primer3_koncert (x : ℝ) :
+    1 * minuta = 60 * s ∧ 105 * 60 = 6300 ∧ 1 * ura + 45 * minuta = 6300 * s ∧ (105 * minuta = x * s ↔ x = 6300) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
+  simp only [minuta, s]
+  constructor <;> intro hx <;> linarith
 
 /-- Primer 3, korak 3: 3 · 60 + 30 = 210 s.
 trditev: MAT-OS-6/merske-enote#primer-3-pesem
 besedilo: »Pesem v sekundah: $3 \cdot 60 + 30 = 210$ sekund.« -/
-theorem primer3_pesem : 3 * 60 + 30 = 210 ∧ 3 * minuta + 30 * s = 210 * s := by norm_num
+theorem primer3_pesem (x : ℝ) :
+    3 * 60 + 30 = 210 ∧ 3 * minuta + 30 * s = 210 * s ∧ (3 * minuta + 30 * s = x * s ↔ x = 210) := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  simp only [minuta, s]
+  constructor <;> intro hx <;> linarith
 
 /-- Primer 3, korak 4: 6300 : 210 = 30.
 trditev: MAT-OS-6/merske-enote#primer-3-deljenje
@@ -274,20 +340,24 @@ trditev: MAT-OS-6/merske-enote#primer-4-skupaj
 besedilo: »Skupaj: $8 \cdot 150 = 1200$, torej $1200\,\text{ml}$.« -/
 theorem primer4_skupaj : 8 * 150 = 1200 ∧ 8 * (150 * ml) = 1200 * ml := by norm_num
 
-/-- Primer 4, rešitev: 1200 ml = x l natanko pri x = 1200 : 1000 = 1,2; 1,2 < 1200, ker je liter večji od mililitra.
+/-- Primer 4, rešitev: 1200 ml = x l natanko pri x = 1200 : 1000 = 1,2; 1,2 < 1200, ker je liter večji od mililitra; vejica
+gre tri mesta levo (1200, → 1,200 = 1,2).
 trditev: MAT-OS-6/merske-enote#primer-4-litri
 besedilo: »$1200 : 1000 = 1{,}2$, torej porabiš $1{,}2\,\text{l}$ vode. Vejica se premakne za tri mesta levo. Število je manjše od $1200$, ker je liter večja enota od mililitra.« -/
 theorem primer4_litri (x : ℝ) :
-    (1200 * ml = x * l ↔ x = 1200 / 1000) ∧ (1200 : ℝ) / 1000 = 1.2 ∧ (1.2 : ℝ) < 1200 ∧ ml < l := by
-  refine ⟨?_, by norm_num, by norm_num, by norm_num⟩
+    (1200 * ml = x * l ↔ x = 1200 / 1000) ∧ (1200 : ℝ) / 1000 = 1.2 ∧ (1.2 : ℝ) < 1200 ∧ ml < l ∧
+      pripisi 1 [2, 0, 0] = 1200 ∧ [2, 0, 0].length = 3 ∧ (1200 : ℝ) = dec (pripisi 1 [2, 0, 0]) [] ∧
+      dec (pripisi 1 [2, 0, 0]) [] / 10 ^ 3 = dec 1 [2, 0, 0] ∧ dec 1 [2, 0, 0] = dec 1 [2] ∧ dec 1 [2] = 1.2 := by
+  refine ⟨?_, by norm_num, by norm_num, by norm_num, rfl, rfl, by norm_num [pripisi, dec, decDel],
+    (premik_vejice 1 [2, 0, 0] []).2.1, by norm_num [dec, decDel], by norm_num [dec, decDel]⟩
   simp only [l, dl, cl, ml, cm]
   constructor <;> intro hx <;> linarith
 
 /-! ## Pogoste napake -/
 
-/-- Pogoste napake: 6500 m je 6,5 km (več kilometrov), 65 cm pa ne 6500 m.
+/-- Pogoste napake: 6500 m je 6,5 km (več kilometrov), 65 cm pa ne 6500 m; pravilno 65 cm = (65 : 100) m.
 trditev: MAT-OS-6/merske-enote#napaka-smer
-besedilo: »Struna bi bila dolga več kilometrov. Faktor je pravi, smer pa ne. Popravek: najprej se vprašaj, ali greš v večjo enoto (število bo manjše, deliš) ali v manjšo (število bo večje, množiš).« -/
+besedilo: »Struna bi bila dolga več kilometrov. Faktor je pravi, smer pa ne.« -/
 theorem napaka_smer : 65 * cm ≠ 6500 * m ∧ 6500 * m = 6.5 * km ∧ (65 : ℝ) * 100 = 6500 ∧ 65 * cm = (65 / 100) * m := by
   norm_num
 

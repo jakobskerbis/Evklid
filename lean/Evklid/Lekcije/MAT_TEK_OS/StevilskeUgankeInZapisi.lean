@@ -162,7 +162,7 @@ theorem sneg_clen : (∀ n, sneg n = 12 + 3 * (n - 1)) ∧ sneg 1 = 12 ∧ sneg 
 
 /-- Razlaga 4 (hitri preizkus): deseti dan je 12 + 27 = 39.
 trditev: MAT-TEK-OS/stevilske-uganke-in-zapisi#sneg-10
-besedilo: »*(Odgovor: $12 + 27 = 39« -/
+besedilo: »*(Odgovor: $12 + 27 = 39\,\mathrm{cm}$.)*« -/
 theorem sneg_10 : sneg 10 = 12 + 27 ∧ 12 + 27 = 39 := ⟨rfl, rfl⟩
 
 /-- Razlaga 4 (premisli): vsi členi so 12 plus večkratnik 3 in imajo ostanek 0; 100 − 12 = 88 ni deljivo s 3, zato 100 ni člen;

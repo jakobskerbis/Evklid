@@ -294,6 +294,18 @@ theorem nic_je_sodo : Even 0 ∧ 0 / 2 = 0 ∧ 0 % 2 = 0 := by decide
 
 /-! ## Povzetek in Drugače -/
 
+/-- Povzetek: soda števila so natanko deljiva z 2 in natanko tista z zadnjo števko 0, 2, 4, 6, 8; liha natanko tista z zadnjo
+števko 1, 3, 5, 7, 9; 0 je sodo.
+trditev: MAT-OS-6/deljivost#povzetek-soda-liha
+besedilo: »Soda števila so deljiva z $2$ in se končajo na $0, 2, 4, 6, 8$; liha se končajo na $1, 3, 5, 7, 9$. Tudi $0$ je sodo.« -/
+theorem povzetek_soda_liha :
+    (∀ n : ℕ, (Even n ↔ 2 ∣ n) ∧ (Even n ↔ n % 10 ∈ ({0, 2, 4, 6, 8} : Finset ℕ)) ∧
+      (Odd n ↔ n % 10 ∈ ({1, 3, 5, 7, 9} : Finset ℕ))) ∧ Even 0 := by
+  refine ⟨fun n => ⟨even_iff_two_dvd, ?_⟩, by decide⟩
+  rw [Nat.even_iff, Nat.odd_iff]
+  simp only [Finset.mem_insert, Finset.mem_singleton]
+  omega
+
 /-- Povzetek: iz 9 sledi 3, iz 10 sledita 2 in 5; obratno ne vedno: 12 (3, ne 9), 2 (2, ne 10), 5 (5, ne 10).
 trditev: MAT-OS-6/deljivost#povzetek-posledice
 besedilo: »Deljivo z $9$ pomeni tudi deljivo s $3$; deljivo z $10$ pomeni tudi deljivo z $2$ in s $5$. Obratno ne velja vedno.« -/

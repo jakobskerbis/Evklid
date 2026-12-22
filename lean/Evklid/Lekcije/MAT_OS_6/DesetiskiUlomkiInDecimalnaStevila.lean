@@ -313,13 +313,54 @@ theorem napaka_nicla_na_koncu :
 
 /-! ## Povzetek -/
 
-/-- Povzetek 3: število ničel = število decimalnih mest; 45/1000 = 0,045.
+/-- Povzetek 1 (obratna smer pravila): vsak desetiški ulomek a/10ⁿ se da zapisati z vejico, z natanko n decimalkami (števke do
+9); števec a je število brez vejice.
+trditev: MAT-OS-6/desetiski-ulomki-in-decimalna-stevila#povzetek-zapis
+besedilo: »Desetiški ulomek ima imenovalec $10$, $100$, $1000$ …; decimalno število je njegov zapis z vejico.« -/
+theorem ulomek_v_dec (a n : ℕ) :
+    ∃ (c : ℕ) (l : List ℕ), l.length = n ∧ (∀ d ∈ l, d ≤ 9) ∧ (a : ℚ) / 10 ^ n = dec c l ∧ brezVejice c l = a := by
+  have key : ∀ n b : ℕ, b < 10 ^ n → ∃ l : List ℕ, l.length = n ∧ (∀ d ∈ l, d ≤ 9) ∧ (b : ℚ) / 10 ^ n = dm l := by
+    intro n
+    induction n with
+    | zero => intro b hb; exact ⟨[], rfl, by simp, by simp at hb; simp [hb, dm]⟩
+    | succ n ih =>
+      intro b hb
+      obtain ⟨l, h1, h2, h3⟩ := ih (b % 10 ^ n) (Nat.mod_lt _ (by positivity))
+      refine ⟨b / 10 ^ n :: l, by simp [h1], ?_, ?_⟩
+      · intro d hd
+        rcases List.mem_cons.mp hd with rfl | hd
+        · have : b / 10 ^ n < 10 := Nat.div_lt_of_lt_mul (by rw [pow_succ] at hb; exact hb)
+          omega
+        · exact h2 d hd
+      · have h := Nat.div_add_mod b (10 ^ n)
+        have h' : (b : ℚ) = 10 ^ n * ((b / 10 ^ n : ℕ) : ℚ) + ((b % 10 ^ n : ℕ) : ℚ) := by exact_mod_cast h.symm
+        rw [dm, ← h3]
+        have hp : (10 : ℚ) ^ n ≠ 0 := by positivity
+        rw [pow_succ, div_eq_div_iff (by positivity) (by norm_num), h']
+        field_simp
+  obtain ⟨l, h1, h2, h3⟩ := key n (a % 10 ^ n) (Nat.mod_lt _ (by positivity))
+  have hp : (10 : ℚ) ^ n ≠ 0 := by positivity
+  have h4 : (a : ℚ) / 10 ^ n = dec (a / 10 ^ n) l := by
+    have h := Nat.div_add_mod a (10 ^ n)
+    have h' : (a : ℚ) = 10 ^ n * ((a / 10 ^ n : ℕ) : ℚ) + ((a % 10 ^ n : ℕ) : ℚ) := by exact_mod_cast h.symm
+    rw [dec, ← h3]
+    nth_rewrite 1 [h']
+    field_simp
+  refine ⟨a / 10 ^ n, l, h1, h2, h4, ?_⟩
+  have h5 := dec_krat l (a / 10 ^ n)
+  rw [← h4, h1, div_mul_cancel₀ _ hp] at h5
+  exact_mod_cast h5.symm
+
+/-- Povzetek 3: število ničel = število decimalnih mest, v obe smeri (zapis z n decimalkami je ulomek z imenovalcem 10ⁿ, ulomek
+a/10ⁿ ima zapis z natanko n decimalkami); 45/1000 = 0,045.
 trditev: MAT-OS-6/desetiski-ulomki-in-decimalna-stevila#povzetek-nicle
 besedilo: »Število ničel v imenovalcu je enako številu decimalnih mest: $\dfrac{45}{1000} = 0{,}045$.« -/
 theorem povzetek_nicle :
-    (∀ (c : ℕ) (l : List ℕ), dec c l = (brezVejice c l : ℚ) / 10 ^ l.length) ∧ (45 : ℚ) / 1000 = dec 0 [0, 4, 5] ∧
-      1000 = 10 ^ [0, 4, 5].length :=
-  ⟨nicle_in_mesta, by norm_num [dec, dm], by norm_num⟩
+    (∀ (c : ℕ) (l : List ℕ), dec c l = (brezVejice c l : ℚ) / 10 ^ l.length) ∧
+      (∀ a n : ℕ, ∃ (c : ℕ) (l : List ℕ), l.length = n ∧ (∀ d ∈ l, d ≤ 9) ∧ (a : ℚ) / 10 ^ n = dec c l ∧
+        brezVejice c l = a) ∧
+      (45 : ℚ) / 1000 = dec 0 [0, 4, 5] ∧ 1000 = 10 ^ [0, 4, 5].length :=
+  ⟨nicle_in_mesta, ulomek_v_dec, by norm_num [dec, dm], by norm_num⟩
 
 /-- Povzetek 4: 2,08 = 208/100 = 2 + 8/100.
 trditev: MAT-OS-6/desetiski-ulomki-in-decimalna-stevila#povzetek-nazaj
