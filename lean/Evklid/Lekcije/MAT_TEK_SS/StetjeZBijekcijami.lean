@@ -187,11 +187,34 @@ theorem zamenjava : poti 5 3 = nizi 8 3 ∧ poti 3 5 = nizi 8 5 ∧
 
 /-! ## Razlaga 3: zvezdice in pregrade -/
 
-/-- Razlaga 3: 5 lešnikov v 3 duplje: nizov s 5 pikami in 2 pregradama je (7 nad 2) = 21.
+/-- Razporeditev, ki jo da niz pik (`false`) in pregrad (`true`): v predalu d so pike, pred katerimi je natanko d pregrad. -/
+def izNiza {N k : ℕ} (f : Fin N → Bool) (d : Fin k) : ℕ :=
+  #(univ.filter fun i => f i = false ∧ #(univ.filter fun j => j < i ∧ f j = true) = d.val)
+
+/-- Razlaga 3, zgled: niz dveh pik, dveh pregrad in treh pik pomeni 2, 0 in 3 lešnike.
+trditev: MAT-TEK-SS/stetje-z-bijekcijami#niz-lesnikov
+besedilo: »Niz $\bullet\bullet|\,|\bullet\bullet\bullet$ pomeni $2$, $0$ in $3$ lešnike.« -/
+theorem niz_lesnikov : izNiza ![false, false, true, true, false, false, false] = ![2, 0, 3] := by decide +kernel
+
+/-- Razlaga 3: 5 lešnikov v 3 duplje: branje niza (`izNiza`) je bijekcija med nizi s 5 pikami in 2 pregradama ter
+razporeditvami, zato vsaka razporeditev da natanko en niz; nizov je (7 nad 2) = 21.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#lesniki
 besedilo: »Vsaka razporeditev da natanko en niz s $5$ pikami in $2$ pregradama. Izbrati moramo le mesti pregrad med $7$ znaki: $\binom{7}{2} = 21$.« -/
-theorem lesniki : #(razp 5 3) = #(nizi 7 2) ∧ #(nizi 7 2) = Nat.choose 7 2 ∧ Nat.choose 7 2 = 21 :=
-  ⟨by rw [st_razp 5 3 (by decide), st_nizov], st_nizov 7 2, by decide⟩
+theorem lesniki : Set.BijOn (izNiza (N := 7) (k := 3)) (nizi 7 2) (razp 5 3) ∧
+    (∀ r ∈ razp 5 3, ∃! f, f ∈ nizi 7 2 ∧ izNiza f = r) ∧
+    #(razp 5 3) = #(nizi 7 2) ∧ #(nizi 7 2) = Nat.choose 7 2 ∧ Nat.choose 7 2 = 21 := by
+  have h1 : ∀ f ∈ nizi 7 2, izNiza (k := 3) f ∈ razp 5 3 := by decide +kernel
+  have h2 : ∀ r ∈ razp 5 3, ∃ f ∈ nizi 7 2, izNiza f = r ∧ ∀ g ∈ nizi 7 2, izNiza g = r → g = f := by decide +kernel
+  refine ⟨⟨fun f hf => h1 f hf, fun f hf g hg h => ?_, fun r hr => ?_⟩, fun r hr => ?_,
+    by rw [st_razp 5 3 (by decide), st_nizov], st_nizov 7 2, by decide⟩
+  · obtain ⟨e, -, -, hu⟩ := h2 _ (h1 g hg)
+    exact (hu f hf h).trans (hu g hg rfl).symm
+  · obtain ⟨f, hf, he, -⟩ := h2 r hr
+    exact ⟨f, hf, he⟩
+  · obtain ⟨f, hf, he, hu⟩ := h2 r hr
+    exact ⟨f, ⟨hf, he⟩, fun g hg => hu g hg.1 hg.2⟩
+
+example := lesniki.2.1 (![2, 0, 3]) (by decide +kernel)
 
 /-- Razlaga 3: n enakih predmetov v k ≥ 1 predalov na (n+k−1 nad k−1) načinov.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#zvezdice
@@ -430,12 +453,29 @@ trditev: MAT-TEK-SS/stetje-z-bijekcijami#od-c-do-b
 besedilo: »Od $C$ do $B$: $3$ koraki V in $2$ koraka S: $\binom{5}{2} = 10$.« -/
 theorem od_C_do_B : #(poti 3 2) = Nat.choose 5 2 ∧ Nat.choose 5 2 = 10 := ⟨st_nizov 5 2, by decide⟩
 
-/-- Primer 1, korak 3: vsak par delnih poti da natanko eno pot skozi C.
+/-- Primer 1, korak 3: razrez poti po tretjem koraku je bijekcija med potmi skozi C in pari delnih poti, zato vsak par delnih
+poti da natanko eno pot skozi C.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#skozi-cvet
 besedilo: »Vsako pot prvega dela lahko združimo z vsako potjo drugega dela: $N = 3 \cdot 10 = 30$.« -/
-theorem skozi_cvet : #(poti 2 1 ×ˢ poti 3 2) = 3 * 10 ∧ 3 * 10 = 30 ∧ #(skozi 8 3 2 1) = 30 := by
-  refine ⟨?_, by norm_num, skozi_trideset⟩
-  rw [card_product, od_A_do_C.1, od_C_do_B.1]; decide
+theorem skozi_cvet :
+    Set.BijOn (fun f : Fin 8 → Bool => ((fun i : Fin 3 => f (Fin.castAdd 5 i)), fun i : Fin 5 => f (Fin.natAdd 3 i)))
+        (skozi 8 3 2 1) (poti 2 1 ×ˢ poti 3 2 : Finset _) ∧
+      #(poti 2 1 ×ˢ poti 3 2) = 3 * 10 ∧ 3 * 10 = 30 ∧ #(skozi 8 3 2 1) = 30 := by
+  refine ⟨?_, ?_, by norm_num, skozi_trideset⟩
+  swap
+  · rw [card_product, od_A_do_C.1, od_C_do_B.1]; decide
+  · refine ⟨?_, fun f _ g _ h => ?_, ?_⟩
+    · have : ∀ f ∈ skozi 8 3 2 1,
+          ((fun i : Fin 3 => f (Fin.castAdd 5 i)), fun i : Fin 5 => f (Fin.natAdd 3 i)) ∈ poti 2 1 ×ˢ poti 3 2 := by
+        decide +kernel
+      exact fun f hf => this f hf
+    · simp only [Prod.mk.injEq] at h
+      funext i
+      exact Fin.addCases (m := 3) (n := 5) (motive := fun i => f i = g i) (fun j => congrFun h.1 j) (fun j => congrFun h.2 j) i
+    · have : ∀ p ∈ poti 2 1 ×ˢ poti 3 2, ∃ f ∈ skozi 8 3 2 1,
+          ((fun i : Fin 3 => f (Fin.castAdd 5 i)), fun i : Fin 5 => f (Fin.natAdd 3 i)) = p := by
+        decide +kernel
+      exact fun p hp => this p hp
 
 /-- Primer 1, odgovor.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#skozi-cvet-odgovor
@@ -713,10 +753,16 @@ theorem s_dva_tri : #(prevec 0 ∩ prevec 1) = Nat.choose 2 2 ∧ #(prevec 0 ∩
   rw [h4, h1, h2, h3]
   decide
 
-/-- Primer 4, rezultat: R = 66 − 63 + 3 − 0 = 6; to so vrstni redi trojic 4, 4, 2 in 4, 3, 3.
+/-- Primer 4, rezultat: iskane razporeditve so vse brez tistih s preveč hišicami na katerem drevesu, zato je
+R = U − S₁ + S₂ − S₃ = 66 − 63 + 3 − 0 = 6; to so vrstni redi trojic 4, 4, 2 in 4, 3, 3.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#nosilnost
 besedilo: »$R = 6$. Naštevanje: možni sta le trojici $4, 4, 2$ in $4, 3, 3$, vsaka v $3$ vrstnih redih, skupaj $6$.« -/
-theorem nosilnost : #((razp 10 3).filter fun f => ∀ i, f i ≤ 4) = 6 ∧ (66 - 63 + 3 - 0 : ℤ) = 6 ∧
+theorem nosilnost :
+    (razp 10 3).filter (fun f => ∀ i, f i ≤ 4) = razp 10 3 \ (prevec 0 ∪ prevec 1 ∪ prevec 2) ∧
+    (#((razp 10 3).filter fun f => ∀ i, f i ≤ 4) : ℤ) = #(razp 10 3) - (#(prevec 0) + #(prevec 1) + #(prevec 2)) +
+      (#(prevec 0 ∩ prevec 1) + #(prevec 0 ∩ prevec 2) + #(prevec 1 ∩ prevec 2)) - #(prevec 0 ∩ prevec 1 ∩ prevec 2) ∧
+    (#((razp 10 3).filter fun f => ∀ i, f i ≤ 4) : ℤ) = 66 - 63 + 3 - 0 ∧ (66 - 63 + 3 - 0 : ℤ) = 6 ∧
+    #((razp 10 3).filter fun f => ∀ i, f i ≤ 4) = 6 ∧
     (razp 10 3).filter (fun f => ∀ i, f i ≤ 4) =
       {![4, 4, 2], ![4, 2, 4], ![2, 4, 4]} ∪ {![4, 3, 3], ![3, 4, 3], ![3, 3, 4]} := by
   have h : (razp 10 3).filter (fun f => ∀ i, f i ≤ 4) =
@@ -726,11 +772,31 @@ theorem nosilnost : #((razp 10 3).filter fun f => ∀ i, f i ≤ 4) = 6 ∧ (66 
       mem_union, mem_insert, mem_singleton, trojica]
     simp
     omega
-  exact ⟨by rw [h]; decide, by norm_num, h⟩
+  have h1 : (razp 10 3).filter (fun f => ∀ i, f i ≤ 4) = razp 10 3 \ (prevec 0 ∪ prevec 1 ∪ prevec 2) := by
+    ext f
+    simp only [prevec, mem_filter, mem_sdiff, mem_union, Fin.forall_fin_succ, not_or, not_and, not_le]
+    constructor
+    · rintro ⟨h, h0, h1, h2, -⟩
+      exact ⟨h, ⟨fun _ => Nat.lt_succ_of_le h0, fun _ => Nat.lt_succ_of_le h1⟩, fun _ => Nat.lt_succ_of_le h2⟩
+    · rintro ⟨h, ⟨h0, h1⟩, h2⟩
+      exact ⟨h, Nat.le_of_lt_succ (h0 h), Nat.le_of_lt_succ (h1 h), Nat.le_of_lt_succ (h2 h), fun i => i.elim0⟩
+  have h2 := izkljucitve_formula (razp 10 3) (prevec 0) (prevec 1) (prevec 2) (filter_subset _ _) (filter_subset _ _)
+    (filter_subset _ _)
+  rw [← h1] at h2
+  have h3 : (#((razp 10 3).filter fun f => ∀ i, f i ≤ 4) : ℤ) = 66 - 63 + 3 - 0 := by
+    have u := brez_omejitve
+    have a := s_ena.2.1
+    have a0 := a 0
+    have a1 := a 1
+    have a2 := a 2
+    have c := s_ena.2.2.1
+    obtain ⟨-, -, -, -, d, -, e⟩ := s_dva_tri
+    omega
+  exact ⟨h1, h2, h3, by norm_num, by omega, h⟩
 
 /-! ## Pogoste napake in povzetek -/
 
-/-- Pogoste napake: element iz vseh treh množic v S₁ − S₂ ni štet, element iz r = 1, 2, 3 množic pa mora biti skupaj štet enkrat.
+/-- Pogoste napake: element iz vseh treh množic je v S₁ − S₂ štet 0-krat (da ga S₁ − S₂ + S₃ šteje enkrat, dokaže `tabela`).
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#pozabljen-presek
 besedilo: »Kdor pri treh množicah naredi le $S_1 - S_2$, elementa iz vseh treh množic ne šteje nikoli.« -/
 theorem pozabljen_presek {α : Type*} [DecidableEq α] (A B C : Finset α) (x : α) (hA : x ∈ A) (hB : x ∈ B) (hC : x ∈ C) :
@@ -787,17 +853,22 @@ theorem unija_povzetek {α : Type*} [Fintype α] [DecidableEq α] (A B C : Finse
 /-! ## Na sliki in bolj natančno -/
 
 /-- Na sliki, tabela: element iz r = 1, 2, 3 krogov štejejo S₁, S₂, S₃ (r nad 1)-, (r nad 2)-, (r nad 3)-krat: 1, 0, 0; 2, 1, 0;
-3, 3, 1; vsakič je S₁ − S₂ + S₃ = 1.
+3, 3, 1; zato je vsak element x unije A ∪ B ∪ C v S₁ − S₂ + S₃ štet natanko enkrat.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#tabela
 besedilo: »V vsaki vrstici je $S_1 - S_2 + S_3 = 1$: vsak dan v uniji je štet natanko enkrat.« -/
-theorem tabela : (Nat.choose 1 1, Nat.choose 1 2, Nat.choose 1 3) = (1, 0, 0) ∧
-    (Nat.choose 2 1, Nat.choose 2 2, Nat.choose 2 3) = (2, 1, 0) ∧
-    (Nat.choose 3 1, Nat.choose 3 2, Nat.choose 3 3) = (3, 3, 1) ∧
-    (1 - 0 + 0 : ℤ) = 1 ∧ (2 - 1 + 0 : ℤ) = 1 ∧ (3 - 3 + 1 : ℤ) = 1 ∧
-    ∀ r ∈ Icc 1 3, (r.choose 1 : ℤ) - r.choose 2 + r.choose 3 = 1 := by
-  refine ⟨by decide, by decide, by decide, by norm_num, by norm_num, by norm_num, by decide⟩
+theorem tabela {α : Type*} [DecidableEq α] (A B C : Finset α) (x : α) (h : x ∈ A ∪ B ∪ C) :
+    ((Nat.choose 1 1, Nat.choose 1 2, Nat.choose 1 3) = (1, 0, 0) ∧
+      (Nat.choose 2 1, Nat.choose 2 2, Nat.choose 2 3) = (2, 1, 0) ∧
+      (Nat.choose 3 1, Nat.choose 3 2, Nat.choose 3 3) = (3, 3, 1)) ∧
+    ((1 - 0 + 0 : ℤ) = 1 ∧ (2 - 1 + 0 : ℤ) = 1 ∧ (3 - 3 + 1 : ℤ) = 1) ∧
+    (∃ r ∈ Icc 1 3, #({x} ∩ A) + #({x} ∩ B) + #({x} ∩ C) = r.choose 1 ∧
+      #({x} ∩ (A ∩ B)) + #({x} ∩ (A ∩ C)) + #({x} ∩ (B ∩ C)) = r.choose 2 ∧ #({x} ∩ (A ∩ B ∩ C)) = r.choose 3) ∧
+    ((#({x} ∩ A) + #({x} ∩ B) + #({x} ∩ C) : ℤ) - (#({x} ∩ (A ∩ B)) + #({x} ∩ (A ∩ C)) + #({x} ∩ (B ∩ C))) +
+      #({x} ∩ (A ∩ B ∩ C))) = 1 := by
+  refine ⟨by decide, by norm_num, ⟨#({x} ∩ A) + #({x} ∩ B) + #({x} ∩ C), ?_⟩, ?_⟩ <;>
+    by_cases hA : x ∈ A <;> by_cases hB : x ∈ B <;> by_cases hC : x ∈ C <;> simp_all [Nat.choose]
 
-example := tabela.2.2.2.2.2.2 2 (by decide)
+example := tabela ({1, 2} : Finset ℕ) {1, 3} {3, 4} 1 (by decide)
 
 /-- Bolj natančno: injektivna preslikava iz A v B da |A| ≤ |B|.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#injekcija
@@ -903,13 +974,21 @@ theorem kviz_steze {K : Type*} [Fintype K] [DecidableEq K] (G : SimpleGraph K) [
 
 example := (kviz_steze (⊤ : SimpleGraph (Fin 3))).1 s(0, 1) (by decide)
 
-/-- Preveri se 2: P = Q = (8 nad 2) = 28.
+/-- Preveri se 2: pot ↦ množica mest korakov S je bijekcija med potmi in 2-elementnimi podmnožicami; P = Q = (8 nad 2) = 28.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#kviz-p-q
 besedilo: »Pot določa, katera $2$ od $8$ korakov gresta proti severu: to je bijekcija s podmnožicami. $P = Q = \binom{8}{2} = 28$.« -/
-theorem kviz_P_Q : #(poti 6 2) = #(powersetCard 2 (univ : Finset (Fin 8))) ∧
+theorem kviz_P_Q : Set.BijOn (fun f : Fin 8 → Bool => univ.filter fun i => f i = true) (poti 6 2)
+      (powersetCard 2 (univ : Finset (Fin 8))) ∧
+    #(poti 6 2) = #(powersetCard 2 (univ : Finset (Fin 8))) ∧
     #(powersetCard 2 (univ : Finset (Fin 8))) = Nat.choose 8 2 ∧ Nat.choose 8 2 = 28 := by
-  refine ⟨?_, by simp, by decide⟩
-  rw [(st_poti 6 2).1]; simp
+  refine ⟨?_, ?_, by simp, by decide⟩
+  · refine ⟨fun f hf => ?_, fun f _ g _ h => ?_, fun s hs => ⟨fun i => decide (i ∈ s), ?_, by ext i; simp⟩⟩
+    · simpa [poti, nizi, mem_powersetCard] using hf
+    · ext i
+      have := congrArg (i ∈ ·) h
+      simpa using this
+    · simpa [poti, nizi, mem_powersetCard] using hs
+  · rw [(st_poti 6 2).1]; simp
 
 /-- Preveri se 3: tudi 60 je deljivo s 3; od 1 do 60 jih je 20.
 trditev: MAT-TEK-SS/stetje-z-bijekcijami#kviz-deljiva-s-tri

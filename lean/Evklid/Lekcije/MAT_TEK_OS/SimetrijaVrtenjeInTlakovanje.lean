@@ -8,6 +8,8 @@ n·x = (n − 2)·180. Kosi iz 4 kvadratkov so povezane množice polj (y navzdol
 sta polji s skupno stranico, pokritje so paroma disjunktne domine, ki skupaj dajo mrežo; polje (x, y) je črno, ko je x + y sodo.
 Ni v Leanu: poskus s kamero, simulacija, risbe, zgodbe; tabela osi za pravokotnik, romb in paralelogram ter diagonala pravokotnika;
 da vsak trikotnik in štirikotnik tlakuje ravnino in da vzorec iz Primera 3 pokrije vso ravnino (dokazan je pogoj za kote v oglišču);
+da trikotniki, kvadrati in šestkotniki ravnino res pokrijejo in da je noben drug pravilni n-kotnik sam ne (dokazano je le, da
+notranji kot deli 360° natanko pri n = 3, 4, 6);
 nasveti v »Pogostih napakah«.
 -/
 module
@@ -421,21 +423,23 @@ theorem tabela_n_kotnik {n : ℕ} (hn : 3 ≤ n) :
 
 example := tabela_n_kotnik (n := 5) (by norm_num)
 
-/-- Tabela: kvadrat (pravilni štirikotnik) ima 4 osi in najmanjši zasuk 90°.
+/-- Tabela: kvadrat (pravilni štirikotnik) ima 4 osi (vse skozi središče, druge osi ni) in najmanjši zasuk 90°.
 trditev: MAT-TEK-OS/simetrija-vrtenje-in-tlakovanje#tabela-kvadrat
 besedilo: »| kvadrat | $4$ | $90^\circ$ |« -/
 theorem tabela_kvadrat : {β : ℝ | (0 ≤ β ∧ β < π) ∧ Prekrije (zrcali 0 β) (kotnik 4)}.ncard = 4 ∧
+    (∀ (O : ℂ) (β : ℝ), Prekrije (zrcali O β) (kotnik 4) → zrcali O β = zrcali 0 β) ∧
     IsLeast {α : ℝ | 0 < α ∧ Prekrije (vrti 0 α) (kotnik 4)} (st 90) := by
   have h := kotnik_simetrije (n := 4) (by norm_num)
-  refine ⟨h.1, ?_⟩
+  refine ⟨h.1, fun _ _ h => kotnik_os_sredisce (by norm_num) h, ?_⟩
   have e : (360 / (4 : ℕ) : ℝ) = 90 := by norm_num
   rw [e] at h
   exact h.2
 
-/-- Razlaga 2: krog s polmerom r se prekrije pri zrcaljenju čez vsako premico skozi središče.
-trditev: MAT-TEK-OS/simetrija-vrtenje-in-tlakovanje#krog
-besedilo: »Krog ima neskončno osi: vsaka premica skozi središče je os.« -/
-theorem krog (O : ℂ) (r β : ℝ) : Prekrije (zrcali O β) (Metric.closedBall O r) := by
+example := tabela_kvadrat.2.1 0 0 ((kotnik_os (by norm_num) 0).2 ⟨0, by simp⟩)
+
+/-- Pomožno: krog s polmerom r se prekrije pri zrcaljenju čez premico skozi središče v smeri β.
+pomozno -/
+theorem krog_os (O : ℂ) (r β : ℝ) : Prekrije (zrcali O β) (Metric.closedBall O r) := by
   have hin : ∀ z ∈ Metric.closedBall O r, zrcali O β z ∈ Metric.closedBall O r := by
     intro z hz
     rw [Metric.mem_closedBall, dist_eq_norm] at hz ⊢
@@ -448,6 +452,13 @@ theorem krog (O : ℂ) (r β : ℝ) : Prekrije (zrcali O β) (Metric.closedBall 
     refine ⟨zrcali O β w, hin w hw, ?_⟩
     have := dvakrat O w β 0
     simpa [vrti, smer_zero] using this
+
+/-- Razlaga 2: krog s polmerom r se prekrije pri zrcaljenju čez vsako premico skozi središče; smeri osi v [0, π) je neskončno.
+trditev: MAT-TEK-OS/simetrija-vrtenje-in-tlakovanje#krog
+besedilo: »Krog ima neskončno osi: vsaka premica skozi središče je os.« -/
+theorem krog (O : ℂ) (r : ℝ) : (∀ β : ℝ, Prekrije (zrcali O β) (Metric.closedBall O r)) ∧
+    {β : ℝ | (0 ≤ β ∧ β < π) ∧ Prekrije (zrcali O β) (Metric.closedBall O r)}.Infinite :=
+  ⟨krog_os O r, (Set.Ico_infinite Real.pi_pos).mono fun β hβ => ⟨hβ, krog_os O r β⟩⟩
 
 /-! ## Razlaga: vrtenje -/
 
@@ -503,7 +514,7 @@ theorem dvakratno_zrcaljenje {O : ℂ} {γ β : ℝ} {K : Set ℂ} (h₁ : Prekr
   refine ⟨fun P => dvakrat O P γ β, ?_, dve_osi h₁ h₂⟩
   rw [(zrcali_skladnost _ _ _ _ _).2, (zrcali_skladnost _ _ _ _ _).2, neg_neg]
 
-example := dvakratno_zrcaljenje (krog 0 1 0) (krog 0 1 (0 + 1)) 0 1 I
+example := dvakratno_zrcaljenje (krog_os 0 1 0) (krog_os 0 1 (0 + 1)) 0 1 I
 
 /-- Kvadrat s stranicama, vzporednima osema (poln lik). -/
 def kvadrat : Set ℂ := {z | |z.re| ≤ 1 ∧ |z.im| ≤ 1}
@@ -983,15 +994,16 @@ theorem povzetek_vrtenje {O P : ℂ} (h : P ≠ O) (A B C : ℂ) (α : ℝ) : di
 
 example := povzetek_vrtenje (O := 0) (P := 1) one_ne_zero 0 1 I 1
 
-/-- Povzetek, najmanjši vrtilni kot 360°/k; pravilni n-kotnik ima n osi in kot 360°/n.
+/-- Povzetek, najmanjši vrtilni kot 360°/k; pravilni n-kotnik ima n osi (vse skozi središče, druge osi ni) in kot 360°/n.
 trditev: MAT-TEK-OS/simetrija-vrtenje-in-tlakovanje#povzetek-kot
 besedilo: »Najmanjši vrtilni kot lika je $\dfrac{360^\circ}{k}$. Pravilni $n$-kotnik ima $n$ osi in kot $\dfrac{360^\circ}{n}$.« -/
 theorem povzetek_kot {O : ℂ} {K : Set ℂ} {k n : ℕ} (hk : 0 < k)
     (h : {α : ℝ | (0 ≤ α ∧ α < st 360) ∧ Prekrije (vrti O α) K}.ncard = k) (hn : 3 ≤ n) :
     IsLeast {α : ℝ | 0 < α ∧ Prekrije (vrti O α) K} (st (360 / k)) ∧
     {β : ℝ | (0 ≤ β ∧ β < π) ∧ Prekrije (zrcali 0 β) (kotnik n)}.ncard = n ∧
+    (∀ (O : ℂ) (β : ℝ), Prekrije (zrcali O β) (kotnik n) → zrcali O β = zrcali 0 β) ∧
     IsLeast {α : ℝ | 0 < α ∧ Prekrije (vrti 0 α) (kotnik n)} (st (360 / n)) :=
-  ⟨(vrtilna_simetrija hk h).1, kotnik_simetrije (by omega)⟩
+  ⟨(vrtilna_simetrija hk h).1, tabela_n_kotnik hn⟩
 
 example := povzetek_kot (O := 0) (K := ikona) (k := 3) (n := 5) (by norm_num) ikona_lege (by norm_num)
 
@@ -1082,20 +1094,52 @@ besedilo: »$360^\circ : 108^\circ \approx 3{,}3$. Število ni celo, zato ostane
 theorem kviz_ni_celo : |(360 / 108 : ℚ) - 3.3| < 0.05 ∧ ∀ k : ℤ, k * 108 < 360 ∨ 360 < k * 108 := by
   refine ⟨by norm_num [abs_of_pos], fun k => by omega⟩
 
-/-- Preveri se 4, razlaga: osi 6-krat simetričnega lika so na 180° : 6 = 30°, dve zrcaljenji dasta 60°; pravilni šestkotnik ima osi
-natanko na večkratnikih 30° in najmanjši zasuk 60°.
+/-- Pomožno: lik, ki ima osi skozi O natanko v smereh γ + z · 30° (šest osi), ima najmanjši zasuk 60°.
+pomozno -/
+theorem sest_osi {O : ℂ} {K : Set ℂ} {γ : ℝ} (h : ∀ β : ℝ, Prekrije (zrcali O β) K ↔ ∃ z : ℤ, β = γ + z * st 30) :
+    IsLeast {α : ℝ | 0 < α ∧ Prekrije (vrti O α) K} (st 60) := by
+  have hp : 0 < st 30 := by unfold st; have := Real.pi_pos; positivity
+  have e60 : st 60 = 2 * st 30 := by unfold st; ring
+  have h0 : Prekrije (zrcali O γ) K := (h γ).2 ⟨0, by simp⟩
+  refine ⟨⟨by linarith, ?_⟩, fun α hα => ?_⟩
+  · rw [e60]; exact dve_osi h0 ((h _).2 ⟨1, by simp⟩)
+  · have hv : Prekrije (zrcali O (γ + α / 2)) K := by
+      have e : zrcali O (γ + α / 2) = vrti O α ∘ zrcali O γ := by
+        ext P
+        simp only [zrcali, vrti, Function.comp]
+        rw [show 2 * (γ + α / 2) = α + 2 * γ by ring, smer_add]; ring
+      have h2 := hα.2
+      unfold Prekrije at *
+      rw [e, Set.image_comp, h0, h2]
+    obtain ⟨z, hz⟩ := (h _).1 hv
+    have hz1 : α = 2 * (z * st 30) := by linarith
+    have hz0 : 0 < z := by
+      by_contra hc
+      have : (z : ℝ) ≤ 0 := by exact_mod_cast not_lt.1 hc
+      have := mul_nonpos_of_nonpos_of_nonneg this hp.le
+      linarith [hα.1]
+    have : (1 : ℝ) ≤ z := by exact_mod_cast hz0
+    rw [e60, hz1]; nlinarith
+
+/-- Preveri se 4, razlaga: osi 6-krat simetričnega lika so na 180° : 6 = 30°, dve zrcaljenji dasta 60°; vsak lik s šestimi osmi na
+30° ima najmanjši zasuk 60°; pravilni šestkotnik ima osi natanko na večkratnikih 30° in najmanjši zasuk 60°.
 trditev: MAT-TEK-OS/simetrija-vrtenje-in-tlakovanje#kviz-sest-osi
 besedilo: »Sosednji osi oklepata $180^\circ : 6 = 30^\circ$. Dvakratno zrcaljenje je zasuk za $2 \cdot 30^\circ = 60^\circ$, kot pri pravilnem šestkotniku.« -/
 theorem kviz_sest_osi (O : ℂ) (γ : ℝ) : (180 / 6 : ℝ) = 30 ∧ (2 * 30 : ℝ) = 60 ∧
     zrcali O (γ + st 30) ∘ zrcali O γ = vrti O (st 60) ∧
+    (∀ K : Set ℂ, (∀ β : ℝ, Prekrije (zrcali O β) K ↔ ∃ z : ℤ, β = γ + z * st 30) →
+      IsLeast {α : ℝ | 0 < α ∧ Prekrije (vrti O α) K} (st 60)) ∧
     (∀ β : ℝ, Prekrije (zrcali 0 β) (kotnik 6) ↔ ∃ z : ℤ, β = z * st 30) ∧
     IsLeast {α : ℝ | 0 < α ∧ Prekrije (vrti 0 α) (kotnik 6)} (st 60) := by
-  refine ⟨by norm_num, by norm_num, ?_, fun β => ?_, ?_⟩
+  refine ⟨by norm_num, by norm_num, ?_, fun _ h => sest_osi h, fun β => ?_, ?_⟩
   · rw [povzetek_dve_zrcaljenji]; congr 1; unfold st; ring
   · rw [kotnik_os (by norm_num), show π / (6 : ℕ) = st 30 by unfold st; push_cast; ring]
   · have h := (kotnik_simetrije (n := 6) (by norm_num)).2
     have e : (360 / (6 : ℕ) : ℝ) = 60 := by norm_num
     rwa [e] at h
+
+example := (kviz_sest_osi 0 0).2.2.2.1 (kotnik 6) fun β => by
+  simpa only [zero_add] using (kviz_sest_osi 0 0).2.2.2.2.1 β
 
 /-- Mreža 5 × 5 brez srednjega polja. -/
 def mreza5 : Finset (ℕ × ℕ) := (range 5 ×ˢ range 5) \ {(2, 2)}

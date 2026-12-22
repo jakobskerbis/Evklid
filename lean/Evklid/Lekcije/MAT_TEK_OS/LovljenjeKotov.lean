@@ -6,10 +6,11 @@ stopinje so števila. Vzporednici p in q sta vodoravni, »desno od A« je smer A
 in VC (B − V je nenegativna kombinacija A − V in C − V). Podaljšek stranice BC čez C je D = C + r(C − B), r > 0; točka D na
 stranici AC je D = A + r(C − A), 0 < r < 1; trapez ima C − D = k(B − A), k > 0. `smer x` je točka enotske krožnice pri x
 stopinjah, `pravilni n k` je k-to oglišče pravilnega n-kotnika (vrtenje za 360/n). Konveksni mnogokotnik P₀, …, P_{n−1}
-je dan s pogojem `Pahljaca`: diagonale iz P₀ ležijo znotraj kotov (to velja v vsakem konveksnem mnogokotniku) in ga
-razrežejo na n − 2 trikotnikov; `vsotaNotranjih` sešteje njegove notranje kote, `vsotaZunanjih` njihove sokote.
+je `Konveksen` (vsaka trojica oglišč je naštetih strogo nasprotno smeri urinega kazalca); od tega izreki uporabijo le pogoj
+`Pahljaca`: diagonale iz P₀ ležijo znotraj kotov in ga razrežejo na n − 2 trikotnikov (`konveksen_pahljaca`: velja v vsakem
+konveksnem mnogokotniku); `vsotaNotranjih` sešteje njegove notranje kote, `vsotaZunanjih` njihove sokote.
 Ni v Leanu: zgodbe (črtovje, ksilofon, godba, interval, melodija), risbe in simulaciji; recept in nasveti (vzporednice »na
-oko«, navodilo »izračunaj y, nato n« v Primeru 4); da vsak konveksni mnogokotnik izpolnjuje `Pahljaca`; vsota notranjih
+oko«, navodilo »izračunaj y, nato n« v Primeru 4); vsota notranjih
 kotov nekonveksnega mnogokotnika (udrti koti); vsota kotov n trikotnikov okoli točke v notranjosti (dokazan je račun);
 tekmovalni izziv z zvezdo (zahtevno, še ni dokazano); besedilo naloge 3 in oznaka x; vprašanja in ponujeni odgovori kviza.
 -/
@@ -442,6 +443,10 @@ def Pahljaca (P : ℕ → ℂ) (k : ℕ) : Prop :=
   (∀ i < k + 2, P (i + 1) ≠ P 0) ∧ (∀ i < k, Med (P (i + 1)) (P (i + 2)) (P 0) (P (i + 3))) ∧
     ∀ i < k, Med (P 1) (P 0) (P (i + 2)) (P (i + 3))
 
+/-- Oglišča P₀, …, P_{k+2} so v strogo konveksni legi, naštetih nasprotno smeri urinega kazalca. -/
+def Konveksen (P : ℕ → ℂ) (k : ℕ) : Prop := ∀ a b c : ℕ, a < b → b < c → c < k + 3 →
+  0 < ((P b).re - (P a).re) * ((P c).im - (P a).im) - ((P b).im - (P a).im) * ((P c).re - (P a).re)
+
 /-- Vsota notranjih kotov mnogokotnika P₀, …, P_{k+2}: koti pri P₀, P₁, P₂ … P_{k+1} in P_{k+2}. -/
 noncomputable def vsotaNotranjih (P : ℕ → ℂ) (k : ℕ) : ℝ :=
   kot (P 1) (P 0) (P (k + 2)) + kot (P 0) (P 1) (P 2) +
@@ -501,6 +506,29 @@ theorem med_kriz (A V B C : ℂ)
     · simp only [Complex.add_im, Complex.smul_im, smul_eq_mul]
       rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hd]; ring
 
+/-- Vsak konveksni mnogokotnik izpolnjuje pogoj `Pahljaca`.
+pomozno -/
+theorem konveksen_pahljaca (P : ℕ → ℂ) (k : ℕ) (h : Konveksen P k) : Pahljaca P k := by
+  refine ⟨fun i hi e => ?_, fun i hi => ?_, fun i hi => ?_⟩
+  · rcases Nat.lt_or_ge (i + 1) (k + 2) with h1 | h1
+    · have := h 0 (i + 1) (i + 2) (by omega) (by omega) (by omega); rw [e] at this; linarith
+    · have := h 0 1 (i + 1) (by omega) (by omega) (by omega); rw [e] at this; linarith
+  · apply med_kriz
+    have h1 := h (i + 1) (i + 2) (i + 3) (by omega) (by omega) (by omega)
+    have h2 := h 0 (i + 2) (i + 3) (by omega) (by omega) (by omega)
+    have h3 := h 0 (i + 1) (i + 2) (by omega) (by omega) (by omega)
+    simp only [Complex.sub_re, Complex.sub_im]
+    right; refine ⟨?_, ?_, ?_⟩ <;> nlinarith
+  · apply med_kriz
+    have h1 := h 0 1 (i + 3) (by omega) (by omega) (by omega)
+    have h2 := h 0 (i + 2) (i + 3) (by omega) (by omega) (by omega)
+    simp only [Complex.sub_re, Complex.sub_im]
+    left; refine ⟨by linarith, by linarith, ?_⟩
+    rcases Nat.eq_zero_or_pos i with rfl | hi0
+    · simp only [Nat.zero_add]
+      have := h 0 1 2 (by omega) (by omega) (by omega); linarith
+    · have := h 0 1 (i + 2) (by omega) (by omega) (by omega); linarith
+
 /-- Zgled petkotnika: (0,0), (1,0), (2,1), (1,2), (0,1). -/
 def pet : ℕ → ℂ := fun i => [⟨0, 0⟩, ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, 2⟩, ⟨0, 1⟩].getD i 0
 
@@ -524,6 +552,14 @@ theorem osem_ok : Pahljaca osem 5 := by
     | (apply med_kriz; norm_num [osem])
     | (simp only [osem]; norm_num [Complex.ext_iff])
 
+/-- Zgled petkotnika je konveksen.
+pomozno -/
+theorem pet_konveksen : Konveksen pet 2 := by
+  intro a b c h1 h2 h3
+  interval_cases c <;> interval_cases b <;> interval_cases a <;> norm_num [pet]
+
+example := konveksen_pahljaca pet 2 pet_konveksen
+
 /-- Petkotnik: diagonali iz P₀ ga razrežeta na 3 trikotnike, njihovi koti sestavijo notranje kote; vsota je 3 · 180° = 540°.
 trditev: MAT-TEK-OS/lovljenje-kotov#petkotnik
 besedilo: »Obe diagonali iz enega oglišča razrežeta petkotnik na $3$ trikotnike, katerih koti skupaj sestavijo notranje kote petkotnika. Vsota je $3 \cdot 180^\circ = 540^\circ$.« -/
@@ -539,13 +575,21 @@ theorem petkotnik (P : ℕ → ℂ) (h : Pahljaca P 2) :
 
 example := petkotnik pet pet_ok
 
-/-- Vsota notranjih kotov n-kotnika (n ≥ 3) je (n − 2) · 180°.
+/-- Diagonale iz P₀ razrežejo n-kotnik (n ≥ 3) na n − 2 trikotnikov P₀PᵢPᵢ₊₁, katerih koti skupaj sestavijo notranje kote; vsota
+notranjih kotov je zato (n − 2) · 180°.
 trditev: MAT-TEK-OS/lovljenje-kotov#vsota-notranjih
 besedilo: »Trikotnikov je $n - 2$, zato je vsota notranjih kotov« -/
 theorem vsota_n (n : ℕ) (hn : 3 ≤ n) (P : ℕ → ℂ) (h : Pahljaca P (n - 3)) :
-    vsotaNotranjih P (n - 3) = (n - 2) * 180 := by
-  obtain ⟨k, rfl⟩ : ∃ k, n = k + 3 := ⟨n - 3, by omega⟩
-  rw [vsota_pahljace P _ h, Nat.add_sub_cancel]; push_cast; ring
+    vsotaNotranjih P (n - 3) = ∑ i ∈ Finset.range (n - 2),
+        (kot (P 0) (P (i + 1)) (P (i + 2)) + kot (P (i + 1)) (P (i + 2)) (P 0) + kot (P (i + 2)) (P 0) (P (i + 1))) ∧
+      vsotaNotranjih P (n - 3) = (n - 2) * 180 := by
+  have e : vsotaNotranjih P (n - 3) = (n - 2) * 180 := by
+    rw [vsota_pahljace P _ h, Nat.cast_sub hn]; push_cast; ring
+  refine ⟨?_, e⟩
+  rw [e, Finset.sum_congr rfl fun i hi => vsota3 (P 0) (P (i + 1)) (P (i + 2))
+    (h.1 i (by have := Finset.mem_range.mp hi; omega)), Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+    Nat.cast_sub (by omega)]
+  norm_num
 
 example := vsota_n 5 (by norm_num) pet pet_ok
 
@@ -567,7 +611,7 @@ trditev: MAT-TEK-OS/lovljenje-kotov#povzetek-vsote
 besedilo: »Vsota notranjih kotov $n$-kotnika je $(n - 2) \cdot 180^\circ$; zunanji koti konveksnega lika dajo $360^\circ$.« -/
 theorem povzetek_vsote (n : ℕ) (hn : 3 ≤ n) (P : ℕ → ℂ) (h : Pahljaca P (n - 3)) :
     vsotaNotranjih P (n - 3) = (n - 2) * 180 ∧ vsotaZunanjih P (n - 3) = 360 := by
-  have h1 := vsota_n n hn P h
+  have h1 := (vsota_n n hn P h).2
   refine ⟨h1, ?_⟩
   have h2 : vsotaZunanjih P (n - 3) = n * 180 - vsotaNotranjih P (n - 3) := by
     rw [vsotaZunanjih, vsotaNotranjih, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
@@ -586,6 +630,15 @@ theorem zunanji_360 (n : ℕ) (hn : 3 ≤ n) (P : ℕ → ℂ) (h : Pahljaca P (
 
 example := zunanji_360 5 (by norm_num) pet pet_ok
 
+/-- Vsak konveksni n-kotnik (n ≥ 3): vsota notranjih kotov je (n − 2) · 180°, vsota zunanjih 360°.
+trditev: MAT-TEK-OS/lovljenje-kotov#konveksni-koti
+besedilo: »zunanji koti konveksnega lika dajo $360^\circ$« -/
+theorem konveksni_koti (n : ℕ) (hn : 3 ≤ n) (P : ℕ → ℂ) (h : Konveksen P (n - 3)) :
+    vsotaNotranjih P (n - 3) = (n - 2) * 180 ∧ vsotaZunanjih P (n - 3) = 360 :=
+  povzetek_vsote n hn P (konveksen_pahljaca P _ h)
+
+example := konveksni_koti 5 (by norm_num) pet pet_konveksen
+
 /-- Premisli (notranja točka): 5 · 180° − 360° = 540° je vsota notranjih kotov petkotnika; splošno n · 180° − 360° = (n − 2) · 180°.
 trditev: MAT-TEK-OS/lovljenje-kotov#notranja-tocka
 besedilo: »$5 \cdot 180^\circ - 360^\circ = 540^\circ$, enako kot prej. Splošno $n \cdot 180^\circ - 360^\circ = (n-2) \cdot 180^\circ$.« -/
@@ -601,7 +654,7 @@ besedilo: »Kdor misli, da ima $n$-kotnik $n$ trikotnikov, dobi za osemkotnik $1
 theorem napaka_osemkotnik (P : ℕ → ℂ) (h : Pahljaca P 5) :
     (8 : ℝ) * 180 = 1440 ∧ vsotaNotranjih P 5 = (8 - 2) * 180 ∧ ((8 : ℝ) - 2) * 180 = 1080 ∧
       vsotaNotranjih P 5 ≠ 1440 := by
-  have h1 := vsota_n 8 (by norm_num) P h
+  have h1 := (vsota_n 8 (by norm_num) P h).2
   norm_num at h1 ⊢
   rw [h1]; norm_num
 
@@ -696,6 +749,24 @@ theorem notranji_kot_pravilnega (n k : ℕ) (hn : 3 ≤ n) :
   rw [notranji_pravilni n k hn]; field_simp; ring
 
 example := notranji_kot_pravilnega 12 0 (by norm_num)
+
+/-- Vrstica tabele za n = 3 (enakostranični trikotnik): vsota 180°, notranji 60°, zunanji 120°.
+trditev: MAT-TEK-OS/lovljenje-kotov#tabela-3
+besedilo: »$3$ | $180^\circ$ | $60^\circ$ | $120^\circ$« -/
+theorem tabela_3 (k : ℕ) :
+    ∑ i ∈ Finset.range 3, kot (pravilni 3 i) (pravilni 3 (i + 1)) (pravilni 3 (i + 2)) = 180 ∧
+      kot (pravilni 3 k) (pravilni 3 (k + 1)) (pravilni 3 (k + 2)) = 60 ∧
+      180 - kot (pravilni 3 k) (pravilni 3 (k + 1)) (pravilni 3 (k + 2)) = 120 := by
+  simp only [notranji_pravilni 3 _ (by norm_num), Finset.sum_const, Finset.card_range]; norm_num
+
+/-- Vrstica tabele za n = 4 (kvadrat): vsota 360°, notranji 90°, zunanji 90°.
+trditev: MAT-TEK-OS/lovljenje-kotov#tabela-4
+besedilo: »$4$ | $360^\circ$ | $90^\circ$ | $90^\circ$« -/
+theorem tabela_4 (k : ℕ) :
+    ∑ i ∈ Finset.range 4, kot (pravilni 4 i) (pravilni 4 (i + 1)) (pravilni 4 (i + 2)) = 360 ∧
+      kot (pravilni 4 k) (pravilni 4 (k + 1)) (pravilni 4 (k + 2)) = 90 ∧
+      180 - kot (pravilni 4 k) (pravilni 4 (k + 1)) (pravilni 4 (k + 2)) = 90 := by
+  simp only [notranji_pravilni 4 _ (by norm_num), Finset.sum_const, Finset.card_range]; norm_num
 
 /-- Vrstica tabele za n = 5 (pravilni petkotnik): vsota 540°, notranji 108°, zunanji 72°.
 trditev: MAT-TEK-OS/lovljenje-kotov#tabela-5

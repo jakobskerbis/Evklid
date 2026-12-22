@@ -8,7 +8,7 @@ Zrcaljenje P čez premico v P′: premica je simetrala daljice PP′ (`perpBisec
 prečka v oddaljenosti t od njegovega krajišča. Enote (km, m, milijoni km) so izpuščene, koti so v radianih.
 Ni v Leanu: zgodbe (Heron, teleskopi, rover kot opis), risbe in simulacije; da pot po površju kvadra, ki prečka več
 robov, ni krajša (dokazan je minimum za vsako od treh razgrnitev in primerjava); razgrnitev valja in stožca;
-splošni odbojni zakon (enakost kotov je dokazana v primeru z roverjem); nasveti in ponujeni odgovori kvizov.
+nasveti in ponujeni odgovori kvizov.
 -/
 module
 
@@ -72,6 +72,20 @@ theorem heron (p q a b x : ℝ) (ha : 0 < a) (hb : 0 < b) :
     refine congrArg₂ T ?_ ?_
     · ring
     · field_simp; ring
+
+/-- Pomožno: daljica od A′(p; −a) do B(q; b) seka os x v natanko eni točki.
+pomozno -/
+theorem presecisce_obstaja (p q a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    ∃! x : ℝ, T x 0 ∈ segment ℝ (T p (-a)) (T q b) := by
+  have k2 : ∀ x : ℝ, dist (T p a) (T x 0) + dist (T x 0) (T q b) = dist (T p (-a)) (T q b) ↔
+      T x 0 ∈ segment ℝ (T p (-a)) (T q b) := fun x => by
+    rw [zrcalo, mem_segment_iff_wbtw, dist_add_dist_eq_iff]
+  have hd : dist (T p (-a)) (T q b) = √((q - p) ^ 2 + (a + b) ^ 2) := by
+    rw [dT]; congr 1; ring
+  refine ⟨p + (q - p) * a / (a + b), (k2 _).1 (by rw [hd]; exact (heron p q a b _ ha hb).2.2 rfl), fun y hy => ?_⟩
+  have h := (k2 y).2 hy
+  rw [hd] at h
+  exact (heron p q a b y ha hb).2.1 h
 
 /-! ## Zakaj se tega učimo -/
 
@@ -301,19 +315,72 @@ theorem ravna_pot : dist (T 0 (-3)) (T 8 5) = √(8 ^ 2 + 8 ^ 2) ∧ √((8 : �
   · rintro ⟨h1, h2⟩; exact ⟨by linarith, h2⟩
   · rintro ⟨h1, h2⟩; exact ⟨by linarith, h2⟩
 
+/-- Razlaga 3, odbojni zakon splošno: A(p; a) in B(q; b) nad osjo x; če je pot čez P(x; 0) najkrajša, sta kota odsekov z osjo
+enaka (PA z negativno smerjo osi, PB s pozitivno).
+trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#odbojni-zakon
+besedilo: »Ker zrcaljenje ohranja kote, sta kota z robom pri najkrajši poti enaka: to je **odbojni zakon**.« -/
+theorem odbojni_zakon (p q a b x : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (h : ∀ z : ℝ, dist (T p a) (T x 0) + dist (T x 0) (T q b) ≤ dist (T p a) (T z 0) + dist (T z 0) (T q b)) :
+    ∠ (T p a) (T x 0) (T (x - 1) 0) = ∠ (T q b) (T x 0) (T (x + 1) 0) := by
+  have hab : a + b ≠ 0 := by positivity
+  have hx : x = p + (q - p) * a / (a + b) := by
+    have h0 := (heron p q a b x ha hb)
+    refine h0.2.1 (le_antisymm ?_ h0.1)
+    rw [← (heron p q a b (p + (q - p) * a / (a + b)) ha hb).2.2 rfl]
+    exact h _
+  have e : (q - x) = (b / a) * (x - p) := by rw [hx]; field_simp; ring
+  have h1 : T q b - T x 0 = (b / a) • (T (x - p) a) := by
+    apply Complex.ext
+    · simp [T]; linarith
+    · simp [T]; field_simp
+  have h2 : T p a - T x 0 = T (-(x - p)) a := by apply Complex.ext <;> simp [T]
+  have h3 : T (x - 1) 0 - T x 0 = T (-1) 0 := by apply Complex.ext <;> simp [T]
+  have h4 : T (x + 1) 0 - T x 0 = T 1 0 := by apply Complex.ext <;> simp [T]
+  have n : ∀ u v : ℝ, ‖T u v‖ = √(u ^ 2 + v ^ 2) := by
+    intro u v
+    have := dT u v 0 0
+    rw [show T 0 0 = 0 from rfl, dist_zero_right] at this
+    rw [this]; congr 1; ring
+  rw [EuclideanGeometry.angle, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub, h1, h2, h3, h4,
+    InnerProductGeometry.angle_smul_left_of_pos _ _ (by positivity), InnerProductGeometry.angle, InnerProductGeometry.angle,
+    n, n, n, n]
+  congr 1
+  simp [Complex.inner, T]
+  rw [show (p - x) ^ 2 = (x - p) ^ 2 by ring]
+
+example := odbojni_zakon 0 8 3 5 3 (by norm_num) (by norm_num) (fun z => by
+  have h := fun x => heron 0 8 3 5 x (by norm_num) (by norm_num)
+  rw [(h 3).2.2 (by norm_num)]; exact (h z).1)
+
 section Splosno3
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- Razlaga 3, premisli: če P leži na daljici AB (presečišče s premico), je pot |AB| in nobena druga točka Q ni boljša.
-trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#nasprotni-strani
-besedilo: »Daljica $AB$ že seka premico, zato je najboljša točka $P$ kar njuno presečišče in najkrajša pot je $|AB|$.« -/
-theorem nasprotni_strani (A B P : V) (h : P ∈ segment ℝ A B) :
+/-- Pomožno: če P leži na daljici AB, je pot |AB| in nobena druga točka Q ni boljša.
+pomozno -/
+theorem na_daljici (A B P : V) (h : P ∈ segment ℝ A B) :
     dist A P + dist P B = dist A B ∧ ∀ Q, dist A P + dist P B ≤ dist A Q + dist Q B := by
   have h1 : dist A P + dist P B = dist A B := dist_add_dist_eq_iff.2 (mem_segment_iff_wbtw.1 h)
   exact ⟨h1, fun Q => h1 ▸ dist_triangle A Q B⟩
 
-example := nasprotni_strani (0 : ℝ) 1 0 (left_mem_segment ℝ 0 1)
+example := na_daljici (0 : ℝ) 2 1 (by rw [segment_eq_Icc (by norm_num)]; constructor <;> norm_num)
+
+/-- Razlaga 3, premisli: A(p; a) nad osjo x, B(q; b) pod njo: daljica AB seka os v natanko eni točki P, pot čez P meri |AB|, pot
+čez nobeno drugo točko osi ni krajša, enako dolga pa je le čez P.
+trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#nasprotni-strani
+besedilo: »Daljica $AB$ že seka premico, zato je najboljša točka $P$ kar njuno presečišče in najkrajša pot je $|AB|$.« -/
+theorem nasprotni_strani (p q a b : ℝ) (ha : 0 < a) (hb : b < 0) :
+    ∃! x : ℝ, T x 0 ∈ segment ℝ (T p a) (T q b) ∧
+      dist (T p a) (T x 0) + dist (T x 0) (T q b) = dist (T p a) (T q b) ∧
+      ∀ z : ℝ, dist (T p a) (T q b) ≤ dist (T p a) (T z 0) + dist (T z 0) (T q b) ∧
+        (dist (T p a) (T z 0) + dist (T z 0) (T q b) = dist (T p a) (T q b) → z = x) := by
+  have h := presecisce_obstaja q p (-b) a (by linarith) ha
+  rw [neg_neg, segment_symm] at h
+  obtain ⟨x, hx, hu⟩ := h
+  refine ⟨x, ⟨hx, (na_daljici _ _ _ hx).1, fun z => ⟨dist_triangle _ _ _, fun hz => hu z ?_⟩⟩, fun y hy => hu y hy.1⟩
+  exact mem_segment_iff_wbtw.2 (dist_add_dist_eq_iff.1 hz)
+
+example := nasprotni_strani 0 8 3 (-5) (by norm_num) (by norm_num)
 
 /-! ## Razlaga 4: zrcaljenje čez točko -/
 
@@ -331,7 +398,7 @@ theorem paralelogram (A B C D : V) (h : midpoint ℝ A D = midpoint ℝ B C) :
   refine ⟨h1, by rw [dist_comm, dist_eq_norm, h1, dist_comm, dist_eq_norm], ?_⟩
   rw [← h, dist_left_midpoint, Real.norm_ofNat]; ring
 
-example := paralelogram (0 : ℝ) 1 1 2 (by norm_num [midpoint_eq_smul_add])
+example := paralelogram (0 : ℂ) 1 Complex.I (1 + Complex.I) (by rw [midpoint_eq_smul_add, midpoint_eq_smul_add, zero_add])
 
 /-- Pomožno: v neizrojenem trikotniku je dvojna težiščnica krajša od vsote stranic.
 pomozno -/
@@ -396,17 +463,38 @@ example := teziscnica_pet_sedem (T 0 0) (T 7 0) (T 0 5) nekolinearne_sedem_pet (
 
 /-! ## Razlaga 6: ekstrem iz neenakosti -/
 
-/-- Razlaga 6: premer polkroga je razdeljen na a in b, polmer je (a + b)/2, delilna točka je od središča oddaljena |(a − b)/2|;
-pravokotnica h do loka zadošča h² + ((a − b)/2)² = ((a + b)/2)², torej h = √(ab) ≤ (a + b)/2.
-trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#sredini
-besedilo: »kako iz polkroga sledi $\frac{a + b}{2} \ge \sqrt{ab}$. Premer polkroga razdelimo na dela $a$ in $b$; pravokotnica na premer v delilni točki meri do loka $\sqrt{ab}$ in je polovica tetive. Polmer $\frac{a + b}{2}$ je vedno vsaj tako dolg kot polovica tetive.« -/
-theorem sredini (a b h : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hh : 0 ≤ h) :
+/-- Pomožno: h² + ((a − b)/2)² = ((a + b)/2)² natanko pri h = √(ab); √(ab) ≤ (a + b)/2.
+pomozno -/
+theorem sredini_racun (a b h : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hh : 0 ≤ h) :
     (h ^ 2 + ((a - b) / 2) ^ 2 = ((a + b) / 2) ^ 2 ↔ h = √(a * b)) ∧ √(a * b) ≤ (a + b) / 2 := by
   refine ⟨⟨fun e => ?_, ?_⟩, ?_⟩
   · rw [eq_comm, Real.sqrt_eq_iff_mul_self_eq (by positivity) hh]; linarith
   · rintro rfl
     rw [Real.sq_sqrt (by positivity)]; ring
   · rw [Real.sqrt_le_left (by positivity)]; nlinarith [sq_nonneg (a - b)]
+
+/-- Razlaga 6: premer polkroga od (0; 0) do (a + b; 0) je z delilno točko (a; 0) razdeljen na a in b, središče je ((a + b)/2; 0),
+polmer (a + b)/2. Točka (a; h) na pravokotnici je na krožnici natanko pri h = √(ab); tetiva od (a; h) do (a; −h) meri 2h;
+polmer je vsaj √(ab).
+trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#sredini
+besedilo: »kako iz polkroga sledi $\frac{a + b}{2} \ge \sqrt{ab}$. Premer polkroga razdelimo na dela $a$ in $b$; pravokotnica na premer v delilni točki meri do loka $\sqrt{ab}$ in je polovica tetive. Polmer $\frac{a + b}{2}$ je vedno vsaj tako dolg kot polovica tetive.« -/
+theorem sredini (a b h : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hh : 0 ≤ h) :
+    let k : Sphere ℂ := ⟨T ((a + b) / 2) 0, (a + b) / 2⟩
+    k.IsDiameter (T 0 0) (T (a + b) 0) ∧ dist (T 0 0) (T a 0) = a ∧ dist (T a 0) (T (a + b) 0) = b ∧
+    (T a h ∈ k ↔ h = √(a * b)) ∧ (T a (-h) ∈ k ↔ h = √(a * b)) ∧ dist (T a 0) (T a h) = h ∧
+    dist (T a h) (T a (-h)) = 2 * h ∧ √(a * b) ≤ (a + b) / 2 := by
+  intro k
+  have hab : 0 ≤ (a + b) / 2 := by positivity
+  have e : ∀ y : ℝ, y ^ 2 = h ^ 2 → (T a y ∈ k ↔ h = √(a * b)) := fun y hy => by
+    rw [mem_sphere, dT, Real.sqrt_eq_iff_mul_self_eq (by positivity) hab, ← (sredini_racun a b h ha hb hh).1]
+    constructor <;> intro k <;> linarith
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, e h rfl, e (-h) (by ring), ?_, ?_, (sredini_racun a b h ha hb hh).2⟩
+  · rw [mem_sphere, dT, show (0 - (a + b) / 2) ^ 2 + ((0 : ℝ) - 0) ^ 2 = ((a + b) / 2) ^ 2 by ring, Real.sqrt_sq hab]
+  · rw [midpoint_eq_smul_add]; apply Complex.ext <;> simp [T, k]; ring
+  · rw [dT, show (0 - a) ^ 2 + ((0 : ℝ) - 0) ^ 2 = a ^ 2 by ring, Real.sqrt_sq ha]
+  · rw [dT, show (a - (a + b)) ^ 2 + ((0 : ℝ) - 0) ^ 2 = b ^ 2 by ring, Real.sqrt_sq hb]
+  · rw [dT, show (a - a) ^ 2 + (0 - h) ^ 2 = h ^ 2 by ring, Real.sqrt_sq hh]
+  · rw [dT, show (a - a) ^ 2 + (h - -h) ^ 2 = (2 * h) ^ 2 by ring, Real.sqrt_sq (by positivity)]
 
 example := sredini 1 4 2 (by norm_num) (by norm_num) (by norm_num)
 
@@ -551,8 +639,9 @@ theorem obseg_formula (P P1 P2 X Y : V) (hX : X ∈ AffineSubspace.perpBisector 
   rw [hX, dist_comm Y P, hY, dist_comm P2 Y]
   exact dist_triangle4 _ _ _ _
 
-example := obseg_formula (1 : ℝ) (-1) (-1) 0 0 (by simp [AffineSubspace.mem_perpBisector_iff_dist_eq])
-  (by simp [AffineSubspace.mem_perpBisector_iff_dist_eq])
+example := obseg_formula (T 1 1) (T 1 (-1)) (T (-1) 1) (T 1 0) (T 0 1)
+  (by rw [AffineSubspace.mem_perpBisector_iff_dist_eq, dT, dT]; norm_num)
+  (by rw [AffineSubspace.mem_perpBisector_iff_dist_eq, dT, dT]; norm_num)
 
 end Splosno4
 
@@ -609,14 +698,24 @@ theorem lomljenka_obseg (φ x y : ℝ) :
   refine ⟨?_, dist_triangle4 _ _ _ _⟩
   rw [(zrcalni_sliki φ).1, dist_comm (pol y _) (pol 10 φ), (zrcalni_sliki φ).2, dist_comm (pol 10 _) (pol y _)]
 
-/-- Primer 2, korak 3: |OP₁| = |OP₂| = 10, kot P₁OP₂ je 2 · 30° = 60°.
+/-- Primer 2, korak 3: |OP₁| = |OP₂| = 10, kot P₁OP₂ je 2 · 30° = 60°; za P v kotu (0 ≤ φ ≤ π/6) vsako zrcaljenje podvoji kot
+med OP in krakom: ∠P₁OP = 2∠POX (X na prvem kraku) in ∠POP₂ = 2∠POY (Y na drugem).
 trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#kot-sestdeset
 besedilo: »Zrcaljenje ohranja razdaljo od $O$: $|OP_1| = |OP_2| = 10$. Kot $\angle P_1OP_2$ je dvakratnik kota med krakoma, ker vsako zrcaljenje podvoji kot med $OP$ in krakom: $2 \cdot 30^\circ = 60^\circ$.« -/
 theorem kot_sestdeset (φ : ℝ) : dist 0 (pol 10 φ) = 10 ∧ dist 0 (pol 10 (-φ)) = 10 ∧ dist 0 (pol 10 (Real.pi / 3 - φ)) = 10 ∧
-    ∠ (pol 10 (-φ)) 0 (pol 10 (Real.pi / 3 - φ)) = 2 * (Real.pi / 6) ∧ 2 * (Real.pi / 6) = Real.pi / 3 := by
+    ∠ (pol 10 (-φ)) 0 (pol 10 (Real.pi / 3 - φ)) = 2 * (Real.pi / 6) ∧ 2 * (Real.pi / 6) = Real.pi / 3 ∧
+    (0 ≤ φ → φ ≤ Real.pi / 6 → ∀ x y : ℝ, 0 < x → 0 < y →
+      ∠ (pol 10 (-φ)) 0 (pol 10 φ) = 2 * ∠ (pol 10 φ) 0 (pol x 0) ∧
+      ∠ (pol 10 φ) 0 (pol 10 (Real.pi / 3 - φ)) = 2 * ∠ (pol 10 φ) 0 (pol y (Real.pi / 6))) := by
   have hp := Real.pi_pos
-  refine ⟨dpol0 _ _ (by norm_num), dpol0 _ _ (by norm_num), dpol0 _ _ (by norm_num), ?_, by ring⟩
-  rw [kot_pol 10 10 _ _ (by norm_num) (by norm_num) (by linarith) (by linarith)]; ring
+  refine ⟨dpol0 _ _ (by norm_num), dpol0 _ _ (by norm_num), dpol0 _ _ (by norm_num), ?_, by ring, fun h0 h1 x y hx hy => ⟨?_, ?_⟩⟩
+  · rw [kot_pol 10 10 _ _ (by norm_num) (by norm_num) (by linarith) (by linarith)]; ring
+  · rw [EuclideanGeometry.angle_comm (pol 10 φ), kot_pol 10 10 _ _ (by norm_num) (by norm_num) (by linarith) (by linarith),
+      kot_pol x 10 _ _ hx (by norm_num) (by linarith) (by linarith)]; ring
+  · rw [kot_pol 10 10 _ _ (by norm_num) (by norm_num) (by linarith) (by linarith),
+      kot_pol 10 y _ _ (by norm_num) hy (by linarith) (by linarith)]; ring
+
+example := (kot_sestdeset (Real.pi / 12)).2.2.2.2.2 (by positivity) (by linarith [Real.pi_pos]) 1 1 one_pos one_pos
 
 /-- Primer 2, korak 4: |P₁P₂| = 10, trikotnik OP₁P₂ je enakostraničen.
 trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#enakostranicni
@@ -844,14 +943,25 @@ example := podvojitev (0 : ℂ) 1 Complex.I nekolinearne
 
 end Splosno5
 
-/-- Povzetek: v Heronovi nalogi z A(p; a), B(q; b) nad osjo x je pot najkrajša natanko v presečišču daljice A′B z osjo x.
+/-- Povzetek: v Heronovi nalogi z A(p; a), B(q; b) nad osjo x je pot najkrajša natanko v presečišču daljice A′B z osjo x;
+za a, b > 0 to presečišče obstaja, je eno samo in v njem sta kota z osjo enaka.
 trditev: MAT-TEK-SS/geometrijske-neenakosti-in-ekstremi#heron-povzetek
-besedilo: »Heronova naloga: točko zrcali čez premico; najkrajša pot gre skozi presečišče $A'B$ s premico« -/
+besedilo: »Heronova naloga: točko zrcali čez premico; najkrajša pot gre skozi presečišče $A'B$ s premico, kota z njo sta enaka.« -/
 theorem heron_povzetek (p q a b x : ℝ) :
     (∀ z : ℝ, dist (T p (-a)) (T q b) ≤ dist (T p a) (T z 0) + dist (T z 0) (T q b)) ∧
-      (dist (T p a) (T x 0) + dist (T x 0) (T q b) = dist (T p (-a)) (T q b) ↔ T x 0 ∈ segment ℝ (T p (-a)) (T q b)) := by
-  refine ⟨fun z => by rw [zrcalo]; exact dist_triangle _ _ _, ?_⟩
-  rw [zrcalo, mem_segment_iff_wbtw, dist_add_dist_eq_iff]
+      (dist (T p a) (T x 0) + dist (T x 0) (T q b) = dist (T p (-a)) (T q b) ↔ T x 0 ∈ segment ℝ (T p (-a)) (T q b)) ∧
+      (0 < a → 0 < b → (∃! u : ℝ, T u 0 ∈ segment ℝ (T p (-a)) (T q b)) ∧
+        (T x 0 ∈ segment ℝ (T p (-a)) (T q b) → ∠ (T p a) (T x 0) (T (x - 1) 0) = ∠ (T q b) (T x 0) (T (x + 1) 0))) := by
+  have h1 : ∀ z : ℝ, dist (T p (-a)) (T q b) ≤ dist (T p a) (T z 0) + dist (T z 0) (T q b) :=
+    fun z => by rw [zrcalo]; exact dist_triangle _ _ _
+  have h2 : dist (T p a) (T x 0) + dist (T x 0) (T q b) = dist (T p (-a)) (T q b) ↔ T x 0 ∈ segment ℝ (T p (-a)) (T q b) := by
+    rw [zrcalo, mem_segment_iff_wbtw, dist_add_dist_eq_iff]
+  exact ⟨h1, h2, fun ha hb => ⟨presecisce_obstaja p q a b ha hb, fun hx =>
+    odbojni_zakon p q a b x ha hb fun z => by rw [h2.2 hx]; exact h1 z⟩⟩
+
+example := ((heron_povzetek 0 8 3 5 3).2.2 (by norm_num) (by norm_num)).2
+  ((heron_povzetek 0 8 3 5 3).2.1.1 (by
+    rw [(heron 0 8 3 5 3 (by norm_num) (by norm_num)).2.2 (by norm_num), dT]; norm_num))
 
 /-! ## Korak za korakom s številkami -/
 

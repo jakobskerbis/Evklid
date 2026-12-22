@@ -8,6 +8,8 @@ trikotnik). »Se ne prekrivata« pomeni, da ima presek ploščino 0 (skupni rob 
 višini sta razdalji točke P = (x, y) do premic y = 0 in y = 10. Mrežne točke trikotnika v Primeru 2 so prešteta cela
 števila; notranjost je strogo levo od vseh treh usmerjenih stranic, rob pa preostanek trikotnika. Enote so izpuščene,
 decimalna števila so točna.
+Razrez in premik: končno mnogo delov, vsak se premakne za svoj vektor (zasuk dela ni zajet). Pri rani B in odrgnini je dokazano, da
+dela pred premikom in po njem natanko zapolnita lika (`razrez_paralelograma`).
 Ni v Leanu: splošna Pickova formula (tudi v Povzetku; v Mathlibu je ni, dokazana je le na trikotniku iz Primera 2);
 štetje 22 dotaknjenih kvadratkov; skladnost trikotnikov ob diagonali (dokazani sta enaki ploščini); zgodbe, risbe in
 simulacija; nasveti; da v Primerih 2 in 4 kotni trikotniki z likom pokrijejo okvir (dokazano je splošno pravilo
@@ -213,6 +215,15 @@ theorem pl_unija (S T : Set (ℝ × ℝ)) (hT : MeasurableSet T) (hS : volume S 
 
 /-! ## Razlaga: razrez in premik -/
 
+/-- Pomožno: kvadratka [0, 1) × [0, 1) in [1, 2) × [0, 1) se ne prekrivata (zgled).
+pomozno -/
+theorem zgled_deli : Pairwise fun i j : Fin 2 => AEDisjoint (volume : Measure (ℝ × ℝ))
+    (Ico (i : ℝ) (i + 1) ×ˢ Ico (0 : ℝ) 1) (Ico (j : ℝ) (j + 1) ×ˢ Ico (0 : ℝ) 1) := by
+  intro i j hij
+  refine Disjoint.aedisjoint (Set.disjoint_left.mpr ?_)
+  rintro ⟨x, y⟩ ⟨h1, -⟩ ⟨h2, -⟩
+  fin_cases i <;> fin_cases j <;> simp at hij h1 h2 <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
 /-- Razrez in premik: dela S in T se ne prekrivata; ko T premaknemo za v in se dela spet ne prekrivata, je ploščina
 zloženega lika enaka ploščini prvotnega (in vsoti ploščin delov).
 trditev: MAT-TEK-OS/ploscine-z-razrezom-in-dopolnjevanjem#razrez-in-premik
@@ -234,15 +245,180 @@ example := razrez_in_premik (Ico 0 1 ×ˢ Ico 0 1) (Ico 1 2 ×ˢ Ico 0 1) (-2, 0
     have h3 : (0 : ℝ) ≤ -2 + x := h1.1
     linarith [h2.2])))
 
+/-- Razrez in premik za poljubno končno mnogo delov: če se deli pred premikom in po njem ne prekrivajo, je ploščina sestavljenega
+lika (unije premaknjenih delov, torej brez lukenj) enaka ploščini prvotnega.
+trditev: MAT-TEK-OS/ploscine-z-razrezom-in-dopolnjevanjem#razrez-vec-delov
+besedilo: »Veljata le dva pogoja: deli se **ne prekrivajo** in med njimi **ni lukenj**.« -/
+theorem razrez_vec {ι : Type} [Finite ι] (T : ι → Set (ℝ × ℝ)) (v : ι → ℝ × ℝ) (hT : ∀ i, MeasurableSet (T i))
+    (h : Pairwise fun i j => AEDisjoint volume (T i) (T j))
+    (h' : Pairwise fun i j => AEDisjoint volume (v i +ᵥ T i) (v j +ᵥ T j)) :
+    pl (⋃ i, v i +ᵥ T i) = pl (⋃ i, T i) := by
+  rw [pl, pl, measure_iUnion₀ h' fun i => ((hT i).const_vadd (v i)).nullMeasurableSet,
+    measure_iUnion₀ h fun i => (hT i).nullMeasurableSet]
+  simp only [measure_vadd]
+
+example := razrez_vec (fun i : Fin 2 => Ico (i : ℝ) (i + 1) ×ˢ Ico (0 : ℝ) 1) 0
+  (fun _ => measurableSet_Ico.prod measurableSet_Ico) zgled_deli (by simpa only [Pi.zero_apply, zero_vadd] using zgled_deli)
+
+/-- Pomožno: paralelogram z oglišči (0, 0), (a, 0), (a + s, v), (s, v) je množica točk med poševnima stranicama.
+pomozno -/
+theorem lik_stirje (a v s : ℝ) (ha : 0 < a) (hv : 0 < v) : lik {(0, 0), (a, 0), (a + s, v), (s, v)} =
+    {p | 0 ≤ p.2 ∧ p.2 ≤ v ∧ s * (p.2 / v) ≤ p.1 ∧ p.1 ≤ a + s * (p.2 / v)} := by
+  have hv' := hv.ne'
+  apply Subset.antisymm
+  · refine convexHull_min ?_ ?_
+    · rintro p (rfl | rfl | rfl | rfl) <;> simp [hv', hv.le, ha.le]
+    · rintro p ⟨h1, h2, h3, h4⟩ q ⟨h5, h6, h7, h8⟩ x y hx hy hxy
+      simp only [mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+      have e : s * ((x * p.2 + y * q.2) / v) = x * (s * (p.2 / v)) + y * (s * (q.2 / v)) := by ring
+      rw [e]
+      have a1 := mul_le_mul_of_nonneg_left h2 hx
+      have a2 := mul_le_mul_of_nonneg_left h6 hy
+      have a3 := mul_le_mul_of_nonneg_left h3 hx
+      have a4 := mul_le_mul_of_nonneg_left h7 hy
+      have a5 := mul_le_mul_of_nonneg_left h4 hx
+      have a6 := mul_le_mul_of_nonneg_left h8 hy
+      have e1 : x * v + y * v = v := by rw [← add_mul, hxy, one_mul]
+      have e2 : x * a + y * a = a := by rw [← add_mul, hxy, one_mul]
+      exact ⟨by positivity, by linarith, by linarith, by linarith⟩
+  · rintro ⟨x, y⟩ ⟨h1, h2, h3, h4⟩
+    simp only at h1 h2 h3 h4
+    obtain ⟨t, rfl⟩ : ∃ t, y = t * v := ⟨y / v, by field_simp⟩
+    rw [mul_div_cancel_right₀ _ hv'] at h3 h4
+    obtain ⟨u, rfl⟩ : ∃ u, x = u * a + s * t := ⟨(x - s * t) / a, by field_simp; ring⟩
+    have t0 : 0 ≤ t := nonneg_of_mul_nonneg_left h1 hv
+    have t1 : 0 ≤ 1 - t := by nlinarith
+    have u0 : 0 ≤ u := by
+      have : 0 ≤ u * a := by linarith
+      exact nonneg_of_mul_nonneg_left this ha
+    have u1 : 0 ≤ 1 - u := by nlinarith
+    have h := (convex_convexHull ℝ {((0 : ℝ), (0 : ℝ)), (a, 0), (a + s, v), (s, v)}).sum_mem
+      (t := (Finset.univ : Finset (Fin 4))) (w := ![(1 - u) * (1 - t), u * (1 - t), u * t, (1 - u) * t])
+      (z := ![(0, 0), (a, 0), (a + s, v), (s, v)])
+      (by intro i _; fin_cases i <;> simp <;> positivity)
+      (by simp [Fin.sum_univ_four]; ring)
+      (by intro i _; apply subset_convexHull; fin_cases i <;> simp)
+    rw [lik]
+    convert h using 1
+    ext <;> simp [Fin.sum_univ_four] <;> ring
+
+/-- Pomožno: levi trikotnik (0, 0), (s, 0), (s, v) je množica točk med poševnico in navpičnico x = s.
+pomozno -/
+theorem lik_levi (v s : ℝ) (hs : 0 < s) (hv : 0 < v) : lik {(0, 0), (s, 0), (s, v)} =
+    {p | 0 ≤ p.2 ∧ p.2 ≤ v ∧ s * (p.2 / v) ≤ p.1 ∧ p.1 ≤ s} := by
+  have hv' := hv.ne'
+  apply Subset.antisymm
+  · refine convexHull_min ?_ ?_
+    · rintro p (rfl | rfl | rfl) <;> simp [hv', hv.le, hs.le]
+    · rintro p ⟨h1, h2, h3, h4⟩ q ⟨h5, h6, h7, h8⟩ x y hx hy hxy
+      simp only [mem_ofPred_eq, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+      have e : s * ((x * p.2 + y * q.2) / v) = x * (s * (p.2 / v)) + y * (s * (q.2 / v)) := by ring
+      rw [e]
+      have a1 := mul_le_mul_of_nonneg_left h2 hx
+      have a2 := mul_le_mul_of_nonneg_left h6 hy
+      have a3 := mul_le_mul_of_nonneg_left h3 hx
+      have a4 := mul_le_mul_of_nonneg_left h7 hy
+      have a5 := mul_le_mul_of_nonneg_left h4 hx
+      have a6 := mul_le_mul_of_nonneg_left h8 hy
+      have e1 : x * v + y * v = v := by rw [← add_mul, hxy, one_mul]
+      have e2 : x * s + y * s = s := by rw [← add_mul, hxy, one_mul]
+      exact ⟨by positivity, by linarith, by linarith, by linarith⟩
+  · rintro ⟨x, y⟩ ⟨h1, h2, h3, h4⟩
+    simp only at h1 h2 h3 h4
+    obtain ⟨t, rfl⟩ : ∃ t, y = t * v := ⟨y / v, by field_simp⟩
+    rw [mul_div_cancel_right₀ _ hv'] at h3
+    obtain ⟨u, rfl⟩ : ∃ u, x = s * u := ⟨x / s, by field_simp⟩
+    have t0 : 0 ≤ t := nonneg_of_mul_nonneg_left h1 hv
+    have u0 : 0 ≤ u - t := by nlinarith
+    have u1 : 0 ≤ 1 - u := by nlinarith
+    have h := (convex_convexHull ℝ {((0 : ℝ), (0 : ℝ)), (s, 0), (s, v)}).sum_mem
+      (t := (Finset.univ : Finset (Fin 3))) (w := ![1 - u, u - t, t]) (z := ![(0, 0), (s, 0), (s, v)])
+      (by intro i _; fin_cases i <;> simp <;> linarith)
+      (by simp [Fin.sum_univ_three])
+      (by intro i _; apply subset_convexHull; fin_cases i <;> simp)
+    rw [lik]
+    convert h using 1
+    ext <;> simp [Fin.sum_univ_three]; ring
+
+/-- Pomožno: razrez paralelograma P (osnovnica a, višina v, zamik s, 0 < s ≤ a) vzdolž navpične črte x = s: desni del D in levi
+trikotnik K skupaj dasta ves P, D in za a premaknjeni K pa ves pravokotnik [s, a + s] × [0, v]; dela se obakrat stikata le na črti.
+pomozno -/
+theorem razrez_paralelograma (a v s : ℝ) (hs : 0 < s) (ha : s ≤ a) (hv : 0 < v) :
+    let P := lik {(0, 0), (a, 0), (a + s, v), (s, v)}
+    let K := lik {(0, 0), (s, 0), (s, v)}
+    let D := P ∩ {p | s ≤ p.1}
+    D ∪ K = P ∧ D ∪ (((a, 0) : ℝ × ℝ) +ᵥ K) = lik {(s, 0), (a + s, 0), (a + s, v), (s, v)} ∧
+      (∀ p ∈ D ∩ K, p.1 = s) ∧ ∀ p ∈ D ∩ (((a, 0) : ℝ × ℝ) +ᵥ K), p.1 = a + s * (p.2 / v) := by
+  intro P K D
+  have ha0 : 0 < a := hs.trans_le ha
+  have hP : P = {p | 0 ≤ p.2 ∧ p.2 ≤ v ∧ s * (p.2 / v) ≤ p.1 ∧ p.1 ≤ a + s * (p.2 / v)} := lik_stirje a v s ha0 hv
+  have hK : K = {p | 0 ≤ p.2 ∧ p.2 ≤ v ∧ s * (p.2 / v) ≤ p.1 ∧ p.1 ≤ s} := lik_levi v s hs hv
+  have hR : lik {(s, 0), (a + s, 0), (a + s, v), (s, v)} = {p | 0 ≤ p.2 ∧ p.2 ≤ v ∧ s ≤ p.1 ∧ p.1 ≤ a + s} := by
+    have h0 := lik_stirje a v 0 ha0 hv
+    have e : lik {(s, 0), (a + s, 0), (a + s, v), (s, v)} =
+        ((s, 0) : ℝ × ℝ) +ᵥ lik {(0, 0), (a, 0), (a + 0, v), (0, v)} := by
+      rw [lik, lik, ← convexHull_vadd]
+      congr 1
+      simp only [vadd_set_insert, vadd_set_singleton, vadd_eq_add, Prod.mk_add_mk, add_zero, zero_add, add_comm s a]
+    rw [e, h0]
+    ext ⟨x, y⟩
+    rw [mem_vadd_set_iff_neg_vadd_mem]
+    simp only [mem_ofPred_eq, vadd_eq_add, Prod.neg_mk, Prod.mk_add_mk, neg_zero, zero_add, zero_mul, add_zero]
+    constructor <;> rintro ⟨h1, h2, h3, h4⟩ <;> refine ⟨h1, h2, ?_, ?_⟩ <;> linarith
+  have q : ∀ y, 0 ≤ y → y ≤ v → 0 ≤ s * (y / v) ∧ s * (y / v) ≤ s := fun y h0 h1 =>
+    ⟨mul_nonneg hs.le (div_nonneg h0 hv.le), mul_le_of_le_one_right hs.le ((div_le_one hv).mpr h1)⟩
+  have hD : D = {p | 0 ≤ p.2 ∧ p.2 ≤ v ∧ s ≤ p.1 ∧ p.1 ≤ a + s * (p.2 / v)} := by
+    change P ∩ _ = _
+    rw [hP]
+    ext ⟨x, y⟩
+    simp only [mem_inter_iff, mem_ofPred_eq]
+    constructor
+    · rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩; exact ⟨h1, h2, h5, h4⟩
+    · rintro ⟨h1, h2, h3, h4⟩; exact ⟨⟨h1, h2, (q y h1 h2).2.trans h3, h4⟩, h3⟩
+  rw [hD, hK, hP, hR]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · ext ⟨x, y⟩
+    simp only [mem_union, mem_ofPred_eq]
+    constructor
+    · rintro (⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩) <;> have := q y h1 h2 <;> refine ⟨h1, h2, ?_, ?_⟩ <;> linarith
+    · rintro ⟨h1, h2, h3, h4⟩
+      rcases le_total s x with h | h
+      · exact Or.inl ⟨h1, h2, h, h4⟩
+      · exact Or.inr ⟨h1, h2, h3, h⟩
+  · ext ⟨x, y⟩
+    rw [mem_union, mem_vadd_set_iff_neg_vadd_mem]
+    simp only [mem_ofPred_eq, vadd_eq_add, Prod.neg_mk, Prod.mk_add_mk, neg_zero, zero_add]
+    constructor
+    · rintro (⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩) <;> have := q y h1 h2 <;> refine ⟨h1, h2, ?_, ?_⟩ <;> linarith
+    · rintro ⟨h3, h4, h1, h2⟩
+      rcases le_total x (a + s * (y / v)) with h | h
+      · exact Or.inl ⟨h3, h4, h1, h⟩
+      · exact Or.inr ⟨h3, h4, by linarith, by linarith⟩
+  · rintro ⟨x, y⟩ ⟨h, h'⟩
+    exact le_antisymm h'.2.2.2 h.2.2.1
+  · rintro ⟨x, y⟩ ⟨h, h'⟩
+    rw [mem_vadd_set_iff_neg_vadd_mem] at h'
+    simp only [mem_ofPred_eq, vadd_eq_add, Prod.neg_mk, Prod.mk_add_mk, neg_zero, zero_add] at h h' ⊢
+    linarith [h.2.2.2, h'.2.2.1]
+
+example := razrez_paralelograma 5 3 3 (by norm_num) (by norm_num) (by norm_num)
+
 /-- Rana B: trikotnik (0, 0), (6, 0), (6, 2), premaknjen za 8 v desno, je trikotnik (8, 0), (14, 0), (14, 2); pravokotnik
-nad [6, 14] meri 8 · 2 = 16, enako kot rana B in kot rana A (4 × 4).
+nad [6, 14] meri 8 · 2 = 16, enako kot rana B in kot rana A (4 × 4). Preostanek rane desno od črte x = 6 in trikotnik natanko
+sestavita rano, po premiku pa natanko pravokotnik.
 trditev: MAT-TEK-OS/ploscine-z-razrezom-in-dopolnjevanjem#rana-b
 besedilo: »Dobimo pravokotnik z osnovnico $8\,\text{cm}$ in višino $2\,\text{cm}$, torej $16\,\text{cm}^2$, kot rana A.« -/
 theorem rana_B :
     ((8, 0) : ℝ × ℝ) +ᵥ lik {(0, 0), (6, 0), (6, 2)} = lik {(8, 0), (14, 0), (14, 2)} ∧
       pl (lik {(6, 0), (14, 0), (14, 2), (6, 2)}) = 8 * 2 ∧ (8 : ℝ) * 2 = 16 ∧
-      pl (lik {(0, 0), (8, 0), (14, 2), (6, 2)}) = 16 ∧ pl (okvir 4 4) = 16 := by
-  refine ⟨?_, ?_, by norm_num, ?_, ?_⟩
+      pl (lik {(0, 0), (8, 0), (14, 2), (6, 2)}) = 16 ∧ pl (okvir 4 4) = 16 ∧
+      (lik {(0, 0), (8, 0), (14, 2), (6, 2)} ∩ {p | 6 ≤ p.1}) ∪ lik {(0, 0), (6, 0), (6, 2)} =
+        lik {(0, 0), (8, 0), (14, 2), (6, 2)} ∧
+      (lik {(0, 0), (8, 0), (14, 2), (6, 2)} ∩ {p | 6 ≤ p.1}) ∪ (((8, 0) : ℝ × ℝ) +ᵥ lik {(0, 0), (6, 0), (6, 2)}) =
+        lik {(6, 0), (14, 0), (14, 2), (6, 2)} := by
+  have hr := razrez_paralelograma 8 2 6 (by norm_num) (by norm_num) (by norm_num)
+  norm_num only at hr
+  refine ⟨?_, ?_, by norm_num, ?_, ?_, hr.1, hr.2.1⟩
   · rw [lik, ← convexHull_vadd, lik]
     congr 1
     simp only [vadd_set_insert, vadd_set_singleton, vadd_eq_add, Prod.mk_add_mk]
@@ -343,12 +519,21 @@ theorem paralelogram (a v s : ℝ) (ha : 0 ≤ a) (hv : 0 ≤ v) :
 
 example := paralelogram 5 3 3 (by norm_num) (by norm_num)
 
-/-- Primer 1: odrgnina (0, 0), (5, 0), (8, 3), (3, 3) ima ploščino pravokotnika 5 × 3, to je 15.
+/-- Primer 1: odrgnina (0, 0), (5, 0), (8, 3), (3, 3) ima ploščino pravokotnika 5 × 3, to je 15; del desno od x = 3 in odrezani
+trikotnik, premaknjen za 5, natanko sestavita pravokotnik [3, 8] × [0, 3].
 trditev: MAT-TEK-OS/ploscine-z-razrezom-in-dopolnjevanjem#odrgnina
 besedilo: »Dobimo pravokotnik $5\,\text{cm} \times 3\,\text{cm}$, zato $p = 5 \cdot 3 = 15$.« -/
 theorem odrgnina : pl (lik {(0, 0), (5, 0), (8, 3), (3, 3)}) = pl (okvir 5 3) ∧ pl (okvir 5 3) = 5 * 3 ∧
-    (5 : ℝ) * 3 = 15 := by
-  rw [pl_okvir _ _ (by norm_num) (by norm_num), pl_par _ _ _ _ (by norm_num)]; norm_num
+    (5 : ℝ) * 3 = 15 ∧
+    (lik {(0, 0), (5, 0), (8, 3), (3, 3)} ∩ {p | 3 ≤ p.1}) ∪ lik {(0, 0), (3, 0), (3, 3)} =
+      lik {(0, 0), (5, 0), (8, 3), (3, 3)} ∧
+    (lik {(0, 0), (5, 0), (8, 3), (3, 3)} ∩ {p | 3 ≤ p.1}) ∪ (((5, 0) : ℝ × ℝ) +ᵥ lik {(0, 0), (3, 0), (3, 3)}) =
+      lik {(3, 0), (8, 0), (8, 3), (3, 3)} := by
+  have hr := razrez_paralelograma 5 3 3 (by norm_num) (by norm_num) (by norm_num)
+  norm_num only at hr
+  refine ⟨?_, ?_, by norm_num, hr.1, hr.2.1⟩
+  · rw [pl_okvir _ _ (by norm_num) (by norm_num), pl_par _ _ _ _ (by norm_num)]; norm_num
+  · rw [pl_okvir _ _ (by norm_num) (by norm_num)]
 
 /-! ## Primer 2: trikotnik A(0, 1), B(5, 0), C(3, 4) -/
 
@@ -592,7 +777,7 @@ trditev: MAT-TEK-OS/ploscine-z-razrezom-in-dopolnjevanjem#napaka-obseg
 besedilo: »Poševna ureznina B ima večji obseg kot kvadratna rana A, a enako ploščino.« -/
 theorem napaka_obseg : (4 : ℝ) * 4 < 2 * (8 + √(6 ^ 2 + 2 ^ 2)) ∧
     pl (lik {(0, 0), (8, 0), (14, 2), (6, 2)}) = pl (okvir 4 4) := by
-  refine ⟨?_, by rw [rana_B.2.2.2.1, rana_B.2.2.2.2]⟩
+  refine ⟨?_, by rw [rana_B.2.2.2.1, rana_B.2.2.2.2.1]⟩
   have : 0 < √((6 : ℝ) ^ 2 + 2 ^ 2) := Real.sqrt_pos.mpr (by norm_num)
   linarith
 

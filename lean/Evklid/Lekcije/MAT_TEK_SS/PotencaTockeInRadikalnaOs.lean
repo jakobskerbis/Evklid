@@ -9,7 +9,8 @@ Enote (cm, m, km, €) so izpuščene, računa se s števili; pri obzorju so vse
 Ni v Leanu: zgodba in risbe; simulacija; besedila nalog (podatki in vprašanja); analogija s sadjem in trgovinami; napačni
 korak 2 v kvizu in računa, ki sledita iz njega v besedilu vprašanja (dokazana sta v povratnih informacijah). Vrstica povzetka
 »Obrat: iz PA·PB = PC·PD sledi …« nima pogoja o legi točke P in brez njega ne velja (`obrat_brez_pogoja`); dokazan je
-obrat s pogojem iz razlage.
+obrat s pogojem iz razlage. Tudi obrat za tangento (PT² = PA·PB) v lekciji nima pogoja, da je P zunaj daljice AB; brez njega ne
+velja (`tangenta_protiprimer`), dokazan je s tem pogojem (`obrat_tangenta`).
 -/
 module
 
@@ -496,6 +497,25 @@ theorem obrat_brez_pogoja : dist (0 : ℂ) 1 * dist (0 : ℂ) 4 = dist (0 : ℂ)
   norm_num at e1 e2 e3 e4
   nlinarith
 
+/-- Brez pogoja o legi obrat za tangento ne velja: P = 0 med A = 1 in B = −4, T = 2i; PT² = 4 = PA·PB, a nobena krožnica skozi
+A in B se premice PT ne dotika v T.
+pomozno -/
+theorem tangenta_protiprimer : dist (0:ℂ) ⟨0,2⟩ ^ 2 = dist (0:ℂ) 1 * dist (0:ℂ) (-4) ∧
+    ∀ s : Sphere ℂ, (1:ℂ) ∈ s → (-4:ℂ) ∈ s → ¬ s.IsTangentAt ⟨0,2⟩ line[ℝ, (0:ℂ), ⟨0,2⟩] := by
+  have h1 : dist (0:ℂ) 1 = 1 := razd (by norm_num) (by norm_num)
+  have h2 : dist (0:ℂ) (-4) = 4 := razd (by norm_num) (by norm_num)
+  have h3 : dist (0:ℂ) ⟨0,2⟩ = 2 := razd (by norm_num) (by norm_num)
+  refine ⟨by rw [h1,h2,h3]; norm_num, fun s ha hb ht => ?_⟩
+  have h := ht.power_eq_dist_sq
+  have hl : (0:ℂ) ∈ line[ℝ, (1:ℂ), -4] := premica.2 ⟨1/5, by apply Complex.ext <;> norm_num⟩
+  obtain ⟨t, ht'⟩ : ∃ t : ℝ, t = 1/5 := ⟨_, rfl⟩
+  have e : (0:ℂ) = 1 + (1/5:ℝ) • ((-4:ℂ) - 1) := by apply Complex.ext <;> norm_num
+  have h4 := potenca_t ha hb (1/5)
+  rw [← e, h] at h4
+  have : 0 ≤ dist (0:ℂ) ⟨0,2⟩ ^ 2 := by positivity
+  rw [h3] at h4
+  nlinarith [sq_nonneg (dist (1:ℂ) (-4))]
+
 /-! ## Radikalna os -/
 
 /-- Krožnici skozi A in B: A in B imata na obe potenco 0, vsaka točka M premice AB zunaj daljice pa na obe potenco MA·MB.
@@ -560,6 +580,45 @@ theorem os (x y d r₁ r₂ : ℝ) (hd : d ≠ 0) :
   rw [(enacba_osi x y d r₁ r₂).1, (enacba_osi x y d r₁ r₂).2, eq_div_iff (by simpa using hd), mul_comm]
 
 example := os 7 0 12 5 1 (by norm_num)
+
+/-- Krožnici z različnima središčema, ki se sekata v A ≠ B: točke z enako potenco so natanko točke premice AB.
+trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#os-je-premica-ab
+besedilo: »1. Premica $AB$ je radikalna os obeh krožnic, ker gre skozi presečišči.« -/
+theorem os_je_premica_AB (s₁ s₂ : Sphere ℂ) (A B Q : ℂ) (h : s₁.center ≠ s₂.center) (hAB : A ≠ B)
+    (hA₁ : A ∈ s₁) (hA₂ : A ∈ s₂) (hB₁ : B ∈ s₁) (hB₂ : B ∈ s₂) :
+    s₁.power Q = s₂.power Q ↔ Q ∈ line[ℝ, A, B] := by
+  constructor
+  · intro hQ
+    have hz : ∀ s : Sphere ℂ, ∀ X ∈ s, s.power X = 0 := fun s X hX =>
+      (Sphere.power_eq_zero_iff_mem_sphere (Sphere.radius_nonneg_of_mem hX)).2 hX
+    have a := hz _ _ hA₁
+    have a' := hz _ _ hA₂
+    have b := hz _ _ hB₁
+    have b' := hz _ _ hB₂
+    have hc : Collinear ℝ {A, B, Q} := by
+      rw [kolin_iff]
+      simp only [Sphere.power, kv] at a a' b b' hQ
+      set u := s₂.center.re - s₁.center.re with hu
+      set v := s₂.center.im - s₁.center.im with hv
+      have k1 : (B - A).re * u + (B - A).im * v = 0 := by
+        rw [hu, hv, Complex.sub_re, Complex.sub_im]; linear_combination (1/2) * (b - b' - a + a')
+      have k2 : (Q - A).re * u + (Q - A).im * v = 0 := by
+        rw [hu, hv, Complex.sub_re, Complex.sub_im]; linear_combination (1/2) * (hQ - a + a')
+      have hN : u ≠ 0 ∨ v ≠ 0 := by
+        by_contra h0
+        push Not at h0
+        exact h (Complex.ext (by linarith [h0.1]) (by linarith [h0.2]))
+      rcases hN with h0 | h0
+      · apply mul_left_cancel₀ h0; linear_combination (Q - A).im * k1 - (B - A).im * k2
+      · apply mul_left_cancel₀ h0; linear_combination (B - A).re * k2 - (Q - A).re * k1
+    exact hc.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) hAB
+  · intro hQ
+    obtain ⟨t, rfl⟩ := premica.1 hQ
+    rw [potenca_t hA₁ hB₁, potenca_t hA₂ hB₂]
+
+example := os_je_premica_AB ⟨⟨-5, 7.25⟩, 7.25⟩ ⟨⟨5, 7.25⟩, 7.25⟩ ⟨0, 2⟩ ⟨0, 12.5⟩ 0
+  (by intro h; have := congrArg Complex.re h; norm_num at this) (by intro h; have := congrArg Complex.im h; norm_num at this)
+  par.1 par.2.2.1 par.2.1 par.2.2.2
 
 /-- Za poljubni krožnici z različnima središčema: množica točk z enako potenco je premica, pravokotna na O₁O₂ (skozi neko točko
 premice O₁O₂); tangenti iz iste točke osi sta enako dolgi.
@@ -656,6 +715,22 @@ theorem radikalno_sredisce (s₁ s₂ s₃ : Sphere ℂ) (hn : ¬ Collinear ℝ 
       linear_combination (1 / 2) * ((b.re - o.re) * (f2 - e2) - (c.re - o.re) * (f1 - e1))
 
 example := radikalno_sredisce ⟨⟨0, 0⟩, 5⟩ ⟨⟨12, 0⟩, 1⟩ ⟨⟨2, 6⟩, 5⟩ (by rw [kolin_iff]; norm_num)
+
+/-- Povzetek: radikalno središče je eno samo; tangente iz njega na vse tri krožnice so enako dolge.
+trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#tangente-iz-sredisca
+besedilo: »- Radikalne osi treh krožnic se sekajo v radikalnem središču; iz njega so tangente na vse tri enako dolge.« -/
+theorem tangente_iz_sredisca (s₁ s₂ s₃ : Sphere ℂ) (hn : ¬ Collinear ℝ {s₁.center, s₂.center, s₃.center}) :
+    ∃! Q : ℂ, (s₁.power Q = s₂.power Q ∧ s₁.power Q = s₃.power Q ∧ s₂.power Q = s₃.power Q) ∧
+      ∀ T₁ T₂ T₃ : ℂ, s₁.IsTangentAt T₁ line[ℝ, Q, T₁] → s₂.IsTangentAt T₂ line[ℝ, Q, T₂] → s₃.IsTangentAt T₃ line[ℝ, Q, T₃] →
+        dist Q T₁ = dist Q T₂ ∧ dist Q T₂ = dist Q T₃ := by
+  obtain ⟨Q, hQ, hu⟩ := (radikalno_sredisce s₁ s₂ s₃ hn).2
+  refine ⟨Q, ⟨hQ, fun T₁ T₂ T₃ h₁ h₂ h₃ => ?_⟩, fun R hR => hu R hR.1⟩
+  obtain ⟨e1, -, e2⟩ := hQ
+  rw [h₁.power_eq_dist_sq, h₂.power_eq_dist_sq] at e1
+  rw [h₂.power_eq_dist_sq, h₃.power_eq_dist_sq] at e2
+  exact ⟨(pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 e1, (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 e2⟩
+
+example := tangente_iz_sredisca ⟨⟨0, 0⟩, 5⟩ ⟨⟨12, 0⟩, 1⟩ ⟨⟨2, 6⟩, 5⟩ (by rw [kolin_iff]; norm_num)
 
 /-! ## Primer 1: Nikina plošča -/
 
@@ -764,14 +839,40 @@ theorem nikina_ploscina : (85 : ℝ) / 100 = 0.85 ∧ |π * 0.85 ^ 2 - 2.2698| <
   refine ⟨by norm_num, ?_⟩
   rw [abs_lt]; constructor <;> linarith
 
-/-- Korak 4 in 5: premer 170 cm, cena na cent natančno (tudi iz nezaokrožene ploščine).
-trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#nikina-cena
-besedilo: »5. Odgovor: premer plošče je $170\,\mathrm{cm}$, nova plošča stane približno $113{,}49$ €.« -/
-theorem nikina_cena : (2 : ℝ) * 85 = 170 ∧ (2.2698 : ℝ) * 50 = 113.49 ∧ |π * 0.85 ^ 2 * 50 - 113.49| < 0.005 := by
+/-- Premer 170 cm, cena na cent natančno (tudi iz nezaokrožene ploščine).
+pomozno -/
+theorem nikina_racun : (2 : ℝ) * 85 = 170 ∧ (2.2698 : ℝ) * 50 = 113.49 ∧ |π * 0.85 ^ 2 * 50 - 113.49| < 0.005 := by
   have h1 := Real.pi_gt_d6
   have h2 := Real.pi_lt_d6
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [abs_lt]; constructor <;> linarith
+
+/-- Koraka 4 in 5 iz podatkov: krožnica s tetivo |AB| = 80, M razpolovišče AB, MC ⊥ AB, |MC| = 10, D nasprotni rob; tedaj je
+r = 85 cm, premer 170 cm, cena (50 € za m²) pa na cent 113,49 €.
+trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#nikina-cena
+besedilo: »5. Odgovor: premer plošče je $170\,\mathrm{cm}$, nova plošča stane približno $113{,}49$ €.« -/
+theorem nikina_cena (s : Sphere ℂ) (A B C D M : ℂ) (hA : A ∈ s) (hB : B ∈ s) (hC : C ∈ s) (hD : D ∈ s)
+    (hM : M = midpoint ℝ A B) (hAB : dist A B = 80) (hp : inner ℝ (C - M) (B - A) = 0) (hMC : dist M C = 10)
+    (hCD : Sbtw ℝ C M D) :
+    s.radius = 85 ∧ 2 * s.radius = 170 ∧ |π * (s.radius / 100) ^ 2 * 50 - 113.49| < 0.005 := by
+  have hne : A ≠ B := by rintro rfl; rw [dist_self] at hAB; norm_num at hAB
+  have h1 := (premer s A B C D M hA hB hC hD hne hM hp hMC hCD).2.2
+  have h2 := sekajoci_tetivi s A B C D M hA hB hC hD
+    (by rw [hM]; exact AffineMap.lineMap_mem_affineSpan_pair _ _ _) hCD.wbtw.mem_affineSpan
+  have e1 : dist M A = 40 := by rw [hM, dist_midpoint_left, hAB]; norm_num
+  have e2 : dist M B = 40 := by rw [hM, dist_midpoint_right, hAB]; norm_num
+  rw [e1, e2, hMC, h1] at h2
+  have h3 : s.radius = 85 := (nikin_polmer _).2.1 h2
+  refine ⟨h3, by rw [h3]; norm_num, ?_⟩
+  rw [h3, nikina_ploscina.1]; exact nikina_racun.2.2
+
+example := nikina_cena ⟨0, 85⟩ ⟨-40, 75⟩ ⟨40, 75⟩ ⟨0, 85⟩ ⟨0, -85⟩ ⟨0, 75⟩ (razd (by norm_num) (by norm_num))
+  (razd (by norm_num) (by norm_num)) (razd (by norm_num) (by norm_num)) (razd (by norm_num) (by norm_num))
+  (by rw [midpoint_eq_smul_add]; apply Complex.ext <;> norm_num) (razd (by norm_num) (by norm_num))
+  (by rw [Complex.inner]; norm_num) (razd (by norm_num) (by norm_num))
+  ⟨⟨1 / 17, by norm_num, by rw [AffineMap.lineMap_apply]; apply Complex.ext <;> norm_num⟩,
+    by intro h; have := congrArg Complex.im h; norm_num at this,
+    by intro h; have := congrArg Complex.im h; norm_num at this⟩
 
 /-! ## Primer 2: sekanta in tangenta -/
 
@@ -963,6 +1064,12 @@ theorem par_tangenta' : (⟨⟨-5, 7.25⟩, 7.25⟩ : Sphere ℂ).IsTangentAt (-
 
 example := primer3_mb ⟨⟨-5, 7.25⟩, 7.25⟩ ⟨0, 2⟩ ⟨0, 12.5⟩ (-5) 0 par.1 par.2.1
   par_tangenta' par_tangenta.2.2.1 (razd (by norm_num) (by norm_num)) (razd (by norm_num) (by norm_num))
+
+example := (os_pravokotna ⟨⟨-5, 7.25⟩, 7.25⟩ ⟨⟨5, 7.25⟩, 7.25⟩
+    (by intro h; have := congrArg Complex.re h; norm_num at this)).2 0 (-5) 5
+  (by rw [Sphere.power, Sphere.power, kv, kv]; norm_num) par_tangenta' (by
+    rw [Sphere.isTangentAt_iff_dist_sq_eq_power (razd (by norm_num) (by norm_num)), Sphere.power, kv, kv]
+    norm_num)
 
 /-- Korak 5: A leži med M in B, zato je AB = MB − MA.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#primer3-ab
@@ -1196,6 +1303,28 @@ theorem kviz_tangenta_napaka (P A B : ℂ) (h : Wbtw ℝ P A B) (h4 : dist P A =
 example := kviz_tangenta_napaka 0 4 9
   ⟨4 / 9, by norm_num, by rw [AffineMap.lineMap_apply]; apply Complex.ext <;> norm_num⟩ krog_b.2.2.2.1
   krog_b.2.2.2.2.1
+
+/-- Kviz 3, pravilni odgovor: produkt je za vse sekante skozi P enak; bližje središču je potenca manjša, zunaj je pozitivna in ko
+gre P proti točki na krožnici, gre potenca proti 0.
+trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#kviz-pada
+besedilo: »Produkt je enak za vse premice skozi isto točko.« -/
+theorem kviz_pada (s : Sphere ℂ) (hr : 0 ≤ s.radius) :
+    (∀ P : ℂ, ∀ A ∈ s, ∀ B ∈ s, ∀ C ∈ s, ∀ D ∈ s, P ∈ line[ℝ, A, B] → P ∈ line[ℝ, C, D] →
+      dist P A * dist P B = dist P C * dist P D) ∧
+    (∀ P Q : ℂ, dist P s.center < dist Q s.center ↔ s.power P < s.power Q) ∧
+    (∀ P : ℂ, s.radius < dist P s.center → 0 < s.power P) ∧
+    ∀ X ∈ s, Filter.Tendsto s.power (nhds X) (nhds 0) := by
+  refine ⟨fun P A hA B hB C hC D hD h1 h2 => ?_, fun P Q => ?_, fun P => (Sphere.power_pos_iff_radius_lt_dist_center hr).2,
+    fun X hX => ?_⟩
+  · rw [Sphere.mul_dist_eq_abs_power h1 hA hB, Sphere.mul_dist_eq_abs_power h2 hC hD]
+  · rw [Sphere.power, Sphere.power, sub_lt_sub_iff_right, pow_lt_pow_iff_left₀ dist_nonneg dist_nonneg two_ne_zero]
+  · rw [← (Sphere.power_eq_zero_iff_mem_sphere hr).2 hX]
+    have hc : Continuous fun P : ℂ => dist P s.center ^ 2 - s.radius ^ 2 := by fun_prop
+    exact hc.tendsto X
+
+example := kviz_pada k₀ (by rw [k₀_op.2]; norm_num)
+example := (kviz_pada k₀ (by rw [k₀_op.2]; norm_num)).1 5 3 k₀_tocke.1 (-3) k₀_tocke.2.1 ⟨2.4, -1.8⟩ k₀_tocke.2.2.1 ⟨0.84, -2.88⟩
+  k₀_tocke.2.2.2.1 k₀_premice.1 k₀_premice.2.1
 
 /-- Kviz 3: P na krožnici.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#kviz-na-kroznici

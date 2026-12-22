@@ -3,7 +3,8 @@ vir: content/lessons/MAT-OS-6/osnovni-geometrijski-pojmi.md
 sha256: 0cbd94f22d01a9dd8c32c5da4e0eb816d7aec1ab15221ef15711329038871e37
 Model: točke so v evklidskem prostoru `P` (»v ravnini«: `finrank ℝ V = 2`), v zgledih in pri štetju premic skozi točko je
 ravnina ℂ. Premica je afin podprostor razsežnosti 1 (`Premica`). Vzporedni premici sta kot v lekciji premici brez skupne
-točke (`Vzporedni`); `vzporedni_iff` pove, da je to v ravnini za različni premici isto kot enaka smer. Pravokotni premici
+točke (`Vzporedni`); `vzporedni_iff` pove, da je to v ravnini za različni premici isto kot enaka smer,
+`povsod_enako` pa, da je isto kot povsod enaka razdalja. Pravokotni premici
 (`Pravokotni`) se sekata in imata pravokotni smeri. Poltrak AB so točke A + t(B − A), t ≥ 0. »C leži na daljici AB« je
 `Wbtw ℝ A C B`, |AB| je `dist A B`, razpolovišče je `midpoint`. Razdalja točke od premice je `Metric.infDist` (najkrajša
 razdalja do točk premice); dokazano je, da je to dolžina pravokotne daljice. Daljice, ki jih določajo točke na premici, so
@@ -195,17 +196,14 @@ theorem dve_skupni_tocki {p q : AffineSubspace ℝ P} (hp : Premica p) (hq : Pre
 example := dve_skupni_tocki (premica_vod 0) (premica_vod 0) (X := 0) (Y := 1) zero_ne_one
   ⟨(mem_vod _ _).mpr rfl, (mem_vod _ _).mpr rfl⟩ ⟨(mem_vod _ _).mpr rfl, (mem_vod _ _).mpr rfl⟩
 
-/-- Za različni premici velja natanko ena možnost: natanko ena skupna točka (sekata se) ali nobena (vzporedni).
-trditev: MAT-OS-6/osnovni-geometrijski-pojmi#sekata-ali-vzporedni
-besedilo: »Dve različni premici se sekata v eni točki ali pa sta vzporedni ($p \parallel q$, brez skupne točke).« -/
-theorem sekata_ali_vzporedni {p q : AffineSubspace ℝ P} (hp : Premica p) (hq : Premica q) (hpq : p ≠ q) :
+/-- Za različni premici velja natanko ena možnost: natanko ena skupna točka ali nobena (v poljubni razsežnosti).
+pomozno -/
+theorem sekata_ali_brez_skupne {p q : AffineSubspace ℝ P} (hp : Premica p) (hq : Premica q) (hpq : p ≠ q) :
     ((∃! X, X ∈ p ∧ X ∈ q) ∧ ¬ Vzporedni p q) ∨ (Vzporedni p q ∧ ¬ ∃! X, X ∈ p ∧ X ∈ q) := by
   by_cases h : ∃ X, X ∈ p ∧ X ∈ q
   · obtain ⟨X, hX⟩ := h
     exact Or.inl ⟨⟨X, hX, fun Y hY => najvec_ena_skupna hp hq hpq hY hX⟩, fun hv => hv X hX.1 hX.2⟩
   · refine Or.inr ⟨fun X h1 h2 => h ⟨X, h1, h2⟩, fun ⟨X, hX, _⟩ => h ⟨X, hX⟩⟩
-
-example := sekata_ali_vzporedni (premica_nav 2) (premica_vod 3) (nav_ne_vod 2 3)
 
 /-! ## 7. in 8. Vzporednici in pravokotnici -/
 
@@ -244,6 +242,17 @@ theorem smer_vzporednih (hV : finrank ℝ V = 2) {p q : AffineSubspace ℝ P} (h
   by_contra hd
   obtain ⟨X, h1, h2⟩ := razlicni_smeri hV hp hq hd
   exact h X h1 h2
+
+/-- V ravnini velja za različni premici natanko ena možnost: natanko ena skupna točka (sekata se) ali nobena in ista smer
+(vzporedni). V prostoru to ne velja (mimobežnici).
+trditev: MAT-OS-6/osnovni-geometrijski-pojmi#sekata-ali-vzporedni
+besedilo: »Dve različni premici se sekata v eni točki ali pa sta vzporedni ($p \parallel q$, brez skupne točke).« -/
+theorem sekata_ali_vzporedni (hV : finrank ℝ V = 2) {p q : AffineSubspace ℝ P} (hp : Premica p) (hq : Premica q)
+    (hpq : p ≠ q) : ((∃! X, X ∈ p ∧ X ∈ q) ∧ ¬ Vzporedni p q) ∨
+      (Vzporedni p q ∧ p.direction = q.direction ∧ ¬ ∃! X, X ∈ p ∧ X ∈ q) :=
+  (sekata_ali_brez_skupne hp hq hpq).imp id fun h => ⟨h.1, smer_vzporednih hV hp hq h.1, h.2⟩
+
+example := sekata_ali_vzporedni Complex.finrank_real_complex (premica_nav 2) (premica_vod 3) (nav_ne_vod 2 3)
 
 /-- Različni premici z isto smerjo nimata skupne točke.
 pomozno -/
@@ -422,6 +431,26 @@ theorem enako_narazen (hV : finrank ℝ V = 2) {p q : AffineSubspace ℝ P} (hp 
 
 example := enako_narazen Complex.finrank_real_complex (premica_vod 0) (premica_vod 4) (vzporedni_vod (by norm_num))
   (X := ⟨0, 4⟩) (Y := ⟨7, 4⟩) ((mem_vod _ _).mpr rfl) ((mem_vod _ _).mpr rfl)
+
+/-- Pogosta napaka: različni premici v ravnini sta vzporedni natanko tedaj, ko je razdalja med njima povsod enaka (vse točke premice q
+so od p enako oddaljene), sicer nista.
+trditev: MAT-OS-6/osnovni-geometrijski-pojmi#povsod-enako
+besedilo: »Če je povsod enaka, sta vzporedni, sicer ne.« -/
+theorem povsod_enako (hV : finrank ℝ V = 2) {p q : AffineSubspace ℝ P} (hp : Premica p) (hq : Premica q)
+    (hpq : p ≠ q) : Vzporedni p q ↔ ∀ X ∈ q, ∀ Y ∈ q, Metric.infDist X p = Metric.infDist Y p := by
+  refine ⟨fun h X hX Y hY => enako_narazen hV hp hq h hX hY, fun h X hXp hXq => hpq ?_⟩
+  have : FiniteDimensional ℝ V := Module.finite_of_finrank_eq_succ hV
+  have : FiniteDimensional ℝ p.direction := inferInstance
+  have hc : IsClosed (p : Set P) := AffineSubspace.isClosed_of_finiteDimensional p
+  have hle : q ≤ p := fun Y hY => by
+    have h1 := h Y hY X hXq
+    rw [Metric.infDist_zero_of_mem hXp] at h1
+    exact (hc.mem_iff_infDist_zero ⟨X, hXp⟩).mpr h1
+  have hd : q.direction = p.direction :=
+    Submodule.eq_of_le_of_finrank_eq (AffineSubspace.direction_le hle) (by rw [Premica] at hp hq; rw [hp, hq])
+  exact (AffineSubspace.eq_of_direction_eq_of_nonempty_of_le hd ⟨X, hXq⟩ hle).symm
+
+example := povsod_enako Complex.finrank_real_complex (premica_nav 2) (premica_vod 3) (nav_ne_vod 2 3)
 
 /-! ## 4. Poltrak -/
 
@@ -879,13 +908,31 @@ theorem primer4_korak2 {A B C D M : P} (h : Valjar A B C D M) :
 
 example := primer4_korak2 valjar_obstaja
 
-/-- Primer 4, rezultat: |CM| = 13, |AM| = 21 = 42 : 2, M je tudi razpolovišče valjarja AB; to velja vedno, ko sta ročaja
-enaka.
+/-- Če sta dela AC in DB na koncih daljice enako dolga, je razpolovišče daljice CD tudi razpolovišče daljice AB.
+pomozno -/
+theorem rocaja {A B C D : P} (h1 : Wbtw ℝ A C D) (h2 : Wbtw ℝ A D B) (h : dist A C = dist D B) :
+    midpoint ℝ C D = midpoint ℝ A B := by
+  have k1 := h1.dist_add_dist
+  have k2 := h2.dist_add_dist
+  have m1 : dist C (midpoint ℝ C D) = dist C D / 2 := by
+    rw [dist_left_midpoint, Real.norm_of_nonneg (by norm_num)]; ring
+  have m2 : dist (midpoint ℝ C D) D = dist C D / 2 := by
+    rw [dist_midpoint_right, Real.norm_of_nonneg (by norm_num)]; ring
+  have t1 := dist_triangle A C (midpoint ℝ C D)
+  have t2 := dist_triangle (midpoint ℝ C D) D B
+  have t3 := dist_triangle A (midpoint ℝ C D) B
+  exact eq_midpoint_of_dist_eq_half (by linarith) (by linarith)
+
+example := rocaja valjar_obstaja.1 valjar_obstaja.2.1 (valjar_obstaja.2.2.2.1.trans valjar_obstaja.2.2.2.2.1.symm)
+
+/-- Primer 4, rezultat: |CM| = 13, |AM| = 21 = 42 : 2, M je tudi razpolovišče valjarja AB; zadnji člen
+pove, da to velja za poljuben valjar z enakima ročajema (`rocaja`).
 trditev: MAT-OS-6/osnovni-geometrijski-pojmi#primer-4-odgovor
 besedilo: »$|CM| = 26\,\text{cm} : 2 = 13\,\text{cm}$ in $|AM| = 8\,\text{cm} + 13\,\text{cm} = 21\,\text{cm}$. To je ravno $42\,\text{cm} : 2$: ker sta ročaja enaka, je sredina valjarja hkrati sredina srednjega dela.« -/
 theorem primer4_odgovor {A B C D M : P} (h : Valjar A B C D M) :
     (dist C M = 26 / 2 ∧ (26 : ℝ) / 2 = 13) ∧ (dist A M = 8 + 13 ∧ (8 : ℝ) + 13 = 21) ∧ (21 : ℝ) = 42 / 2 ∧
-      M = midpoint ℝ A B := by
+      M = midpoint ℝ A B ∧
+      ∀ A B C D : P, Wbtw ℝ A C D → Wbtw ℝ A D B → dist A C = dist D B → midpoint ℝ C D = midpoint ℝ A B := by
   have k1 := primer4_korak1 h
   have k2 := primer4_korak2 h
   obtain ⟨h1, h2, h3, h4, h5, hM⟩ := h
@@ -897,7 +944,8 @@ theorem primer4_odgovor {A B C D M : P} (h : Valjar A B C D M) :
     have t1 := dist_triangle M D B
     have t2 := dist_triangle A M B
     apply le_antisymm <;> linarith [k2.1]
-  refine ⟨⟨by rw [hC]; norm_num, by norm_num⟩, ⟨by rw [hA]; norm_num, by norm_num⟩, by norm_num, ?_⟩
+  refine ⟨⟨by rw [hC]; norm_num, by norm_num⟩, ⟨by rw [hA]; norm_num, by norm_num⟩, by norm_num, ?_,
+    fun _ _ _ _ => rocaja⟩
   exact eq_midpoint_of_dist_eq_half (by rw [hA, h3]; norm_num) (by rw [hB, h3]; norm_num)
 
 example := primer4_odgovor valjar_obstaja

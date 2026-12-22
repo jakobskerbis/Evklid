@@ -4,8 +4,8 @@ sha256: 52ec817dea4a7771c32b8efba89ebc8887c13d30e7ec0fa9c8146b1c23cd240c
 Model: turnir je relacija R x y (»x je premagala y«) na končni množici skupin: nihče ne premaga sebe, od dveh različnih skupin
 premaga natanko ena; `zmage R x` je število premaganih skupin. Festival štirih skupin: A = 0, B = 1, C = 2, D = 3. Glasnosti so
 g : ℕ → ℝ z indeksi 1, …, 12 in dogovorom g₀ = g₁₂, g₁₃ = g₁. Dueti so graf (`SimpleGraph`), pot je seznam različnih točk, v
-katerem so zaporedne povezane, krog je pot z vsaj tremi točkami, katere zadnja točka je povezana s prvo. Enačbe Primerov 3 in 4
-so v celih številih. Enote (Hz) so izpuščene.
+katerem so zaporedne povezane, krog je pot z vsaj tremi točkami, katere zadnja točka je povezana s prvo; indeks točke na poti je
+`idxOf + 1` (šteto od 1). Enačbe Primerov 3 in 4 so v celih številih. Enote (Hz) so izpuščene.
 Ni v Leanu: zgodbe, simulacija, splošni recept in nasveti (kako izbrati ekstrem); enakovrednost načela dobre urejenosti in
 indukcije (dokazano je samo načelo); analogija s klavirjem; vrstni red korakov v kvizu o √2 (ponujeni odgovori; sami koraki so
 dokazani v razlagi); vprašanji »Ali obstajajo …« in »Dokaži …« (dokazana sta odgovora); enakomerna uglasitev kot dejstvo iz
@@ -354,20 +354,19 @@ theorem najvecji_indeks (s : Finset ℕ) (h : ∀ i ∈ s, 2 ≤ i) (hs : 3 ≤ 
 
 example := najvecji_indeks {2, 3, 4} (by decide) (by decide)
 
-/-- Povzetek: vsi sosedi krajišča najdaljše poti ležijo na poti; če ima v končnem nepraznem grafu vsaka točka stopnjo vsaj
-d ≥ 2, obstaja krog z vsaj d + 1 točkami.
-trditev: MAT-TEK-SS/ekstremalni-princip#krog
-besedilo: »Najdaljša pot v grafu: vsi sosedi krajišča ležijo na poti. Če ima vsaka točka stopnjo vsaj $d \ge 2$, obstaja cikel z vsaj $d + 1$ točkami.« -/
-theorem krog {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {d : ℕ} (hd : 2 ≤ d)
-    (h : ∀ v, d ≤ G.degree v) :
-    (∀ a t, NajdaljsaPot G (a :: t) → ∀ w, G.Adj a w → w ∈ t) ∧ ∃ l, Krog G l ∧ d + 1 ≤ l.length := by
-  classical
-  refine ⟨fun a t ht w hw => sosedi_na_poti G ht hw, ?_⟩
-  obtain ⟨-, l, hl⟩ := najdaljsa_pot G
-  rcases l with _ | ⟨a, t⟩
-  · have := hl.2 [Classical.arbitrary V] ⟨by simp, by simp⟩
-    simp at this
-  have hN : 0 < #(G.neighborFinset a) := by rw [G.card_neighborFinset_eq_degree]; have := h a; omega
+/-- Primer 2, korak 5: naj bo v₁, …, v_k najdaljša pot (indeks točke v je njeno mesto na poti) in naj ima v₁ vsaj d ≥ 2 sosedov.
+Indeksi sosedov so različni in vsaj 2, največji izmed njih j je vsaj d + 1, točke v₁, …, v_j pa v tem vrstnem redu tvorijo krog.
+trditev: MAT-TEK-SS/ekstremalni-princip#krog-na-poti
+besedilo: »Glasbeniki $v_1, v_2, \dots, v_j$ sedejo v krog v tem vrstnem redu. Zaporedna sta povezana po poti, zadnji $v_j$ pa je sosed prvega $v_1$.« -/
+theorem krog_na_poti {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {d : ℕ} (hd : 2 ≤ d)
+    {a : V} {t : List V} (hl : NajdaljsaPot G (a :: t)) (h : d ≤ G.degree a) :
+    (∀ v w, G.Adj a v → G.Adj a w → (a :: t).idxOf v + 1 = (a :: t).idxOf w + 1 → v = w) ∧
+      (∀ w, G.Adj a w → 2 ≤ (a :: t).idxOf w + 1) ∧
+      ∃ j, IsGreatest {i | ∃ w, G.Adj a w ∧ i = (a :: t).idxOf w + 1} j ∧ d + 1 ≤ j ∧ ((a :: t).take j).length = j ∧
+        Krog G ((a :: t).take j) := by
+  have hi : ∀ w, G.Adj a w → (a :: t).idxOf w + 1 = t.idxOf w + 2 := fun w hw => by
+    rw [List.idxOf_cons_ne _ hw.ne]
+  have hN : 0 < #(G.neighborFinset a) := by rw [G.card_neighborFinset_eq_degree]; omega
   obtain ⟨w, hw, hmax⟩ := exists_max_image (G.neighborFinset a) (fun x => t.idxOf x) (card_pos.mp hN)
   have hwa : G.Adj a w := (G.mem_neighborFinset a w).mp hw
   have hwt := sosedi_na_poti G hl hwa
@@ -380,24 +379,59 @@ theorem krog {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) [Decidable
     rw [List.mem_toFinset, List.mem_take_iff_getElem]
     exact ⟨t.idxOf x, by simp only [lt_min_iff]; omega, List.getElem_idxOf hxk⟩
   have hlen : d ≤ (t.take (t.idxOf w + 1)).length :=
-    calc d ≤ G.degree a := h a
+    calc d ≤ G.degree a := h
       _ = #(G.neighborFinset a) := (G.card_neighborFinset_eq_degree a).symm
       _ ≤ _ := card_le_card hsub
       _ ≤ _ := List.toFinset_card_le _
-  have hpre : a :: t.take (t.idxOf w + 1) <+: a :: t := List.prefix_cons_inj a |>.mpr (List.take_prefix _ _)
-  refine ⟨a :: t.take (t.idxOf w + 1), ⟨⟨hl.1.1.sublist hpre.sublist, hl.1.2.prefix hpre⟩, by simp only [List.length_cons]; omega, a, w, rfl, ?_, hwa.symm⟩,
-    by simp only [List.length_cons]; omega⟩
-  rw [List.take_succ_eq_append_getElem hk, ← List.cons_append, List.getLast?_append, List.getElem_idxOf hk]
-  rfl
+  have hpre : (a :: t).take (t.idxOf w + 2) <+: a :: t := List.take_prefix _ _
+  have hle : d ≤ t.idxOf w + 1 := hlen.trans (List.length_take_le _ _)
+  have hlj : ((a :: t).take (t.idxOf w + 2)).length = t.idxOf w + 2 := by
+    rw [List.length_take, List.length_cons]; omega
+  refine ⟨fun v x hv hx e => ?_, fun x hx => by rw [hi x hx]; omega, t.idxOf w + 2, ⟨⟨w, hwa, (hi w hwa).symm⟩, ?_⟩,
+    by omega, hlj, ⟨hl.1.1.sublist hpre.sublist, hl.1.2.prefix hpre⟩, by omega, a, w, rfl, ?_, hwa.symm⟩
+  · exact (List.idxOf_inj (List.mem_cons_of_mem a (sosedi_na_poti G hl hv))).mp (by omega)
+  · rintro i ⟨x, hx, rfl⟩
+    have := hmax x ((G.mem_neighborFinset a x).mpr hx)
+    rw [hi x hx]
+    omega
+  · rw [List.take_succ_cons, List.take_succ_eq_append_getElem hk, ← List.cons_append, List.getLast?_append,
+      List.getElem_idxOf hk]
+    rfl
+
+example := krog_na_poti (⊤ : SimpleGraph (Fin 4)) (d := 3) (by norm_num) (a := 0) (t := [1, 2, 3])
+  ⟨⟨by decide, by simp⟩, fun l hl => by simpa using hl.1.length_le_card⟩ (by decide)
+
+/-- Pomožno: najdaljša pot v nepraznem grafu ima začetno točko.
+pomozno -/
+theorem najdaljsa_neprazna {V : Type*} [Finite V] [Nonempty V] (G : SimpleGraph V) : ∃ a t, NajdaljsaPot G (a :: t) := by
+  obtain ⟨-, l, hl⟩ := najdaljsa_pot G
+  rcases l with _ | ⟨a, t⟩
+  · have := hl.2 [Classical.arbitrary V] ⟨by simp, by simp⟩
+    simp at this
+  · exact ⟨a, t, hl⟩
+
+/-- Povzetek: vsi sosedi krajišča najdaljše poti ležijo na poti; če ima v končnem nepraznem grafu vsaka točka stopnjo vsaj
+d ≥ 2, je na začetku najdaljše poti p krog l z vsaj d + 1 točkami.
+trditev: MAT-TEK-SS/ekstremalni-princip#krog
+besedilo: »Najdaljša pot v grafu: vsi sosedi krajišča ležijo na poti. Če ima vsaka točka stopnjo vsaj $d \ge 2$, obstaja cikel z vsaj $d + 1$ točkami.« -/
+theorem krog {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {d : ℕ} (hd : 2 ≤ d)
+    (h : ∀ v, d ≤ G.degree v) :
+    (∀ a t, NajdaljsaPot G (a :: t) → ∀ w, G.Adj a w → w ∈ t) ∧
+      ∃ p l, NajdaljsaPot G p ∧ l <+: p ∧ Krog G l ∧ d + 1 ≤ l.length := by
+  classical
+  refine ⟨fun a t ht w hw => sosedi_na_poti G ht hw, ?_⟩
+  obtain ⟨a, t, hl⟩ := najdaljsa_neprazna G
+  obtain ⟨-, -, j, -, hj, hlj, hK⟩ := krog_na_poti G hd hl (h a)
+  exact ⟨a :: t, (a :: t).take j, hl, List.take_prefix _ _, hK, by omega⟩
 
 example := krog (⊤ : SimpleGraph (Fin 4)) (d := 3) (by norm_num) (by decide)
 
-/-- Primer 2, odgovor: 12 glasbenikov, vsak je igral z vsaj 3 drugimi: obstaja krog z j ≥ 4 glasbeniki, v katerem je vsak igral
-z obema sosedoma.
+/-- Primer 2, odgovor: 12 glasbenikov, vsak je igral z vsaj 3 drugimi: na začetku najdaljše poti p je krog l z j ≥ 4
+glasbeniki, v katerem je vsak igral z obema sosedoma.
 trditev: MAT-TEK-SS/ekstremalni-princip#dueti
 besedilo: »Odgovor: v krogu je $j \ge 4$ glasbenikov in vsak je igral z obema sosedoma.« -/
 theorem dueti (G : SimpleGraph (Fin 12)) [DecidableRel G.Adj] (h : ∀ v, 3 ≤ G.degree v) :
-    ∃ l, Krog G l ∧ 4 ≤ l.length := (krog G (by norm_num) h).2
+    ∃ p l, NajdaljsaPot G p ∧ l <+: p ∧ Krog G l ∧ 4 ≤ l.length := (krog G (by norm_num) h).2
 
 example := dueti (⊤ : SimpleGraph (Fin 12)) (by decide)
 
@@ -550,6 +584,7 @@ example := primer_4_y 0 0 0 (by norm_num)
 
 /-- Primer 4, konec: iz pozitivne rešitve dobimo z = 2c, 2a³ + 4b³ = 8c³, a³ + 2b³ = 4c³, spet pozitivno rešitev s
 c = z/2 < z; zato enačba x³ + 2y³ = 4z³ nima rešitve v pozitivnih celih številih.
+izpolnljivo: ročno – prvi del je korak dokaza s protislovjem: pozitivnih a, b, z s to enačbo ni, kar je sklep v drugem delu.
 trditev: MAT-TEK-SS/ekstremalni-princip#primer-4-odgovor
 besedilo: »$z^3$ je sod, zato je $z = 2c$. Iz $2a^3 + 4b^3 = 8c^3$ po deljenju z $2$ dobimo enačbo $a^3 + 2b^3 = 4c^3$. Trojica $a$, $b$, $c$ je spet rešitev v pozitivnih celih številih, pri tem pa je $c = \frac{z}{2} < z$. To nasprotuje izbiri najmanjšega $z$, zato rešitve ni.« -/
 theorem primer_4_odgovor :
@@ -572,8 +607,6 @@ theorem primer_4_odgovor :
   obtain ⟨-, c, rfl, -, h3, hc, -, hlt⟩ := key a b z (by omega) (by omega) hz h2
   exact ⟨a, b, c, ⟨by omega, by omega, hc, h3⟩, hlt⟩
 
-example := primer_4_odgovor.1 1 1
-
 /-! ## Pogoste napake, povzetek, bolj natančno -/
 
 /-- Pogoste napake: pri √4 = p/q (torej p = 2r, r = q) novi ulomek q/r ni √4; trojica 0, 0, 0 reši x² + y² = 3z² in deljena s 3
@@ -590,6 +623,24 @@ theorem brez_padanja :
 
 example := brez_padanja.1 2 1 1 (by norm_num) (by norm_num) (by
   rw [Real.sqrt_eq_iff_mul_self_eq (by norm_num) (by norm_num)]; norm_num) (by norm_num)
+
+/-- Pogoste napake: najdaljša pot ne gre nujno skozi vse točke (dve nepovezani točki); že iz tega, da poti na začetku ni mogoče
+podaljšati, sledi, da so vsi sosedi krajišča na njej.
+trditev: MAT-TEK-SS/ekstremalni-princip#ne-vse-tocke
+besedilo: »Ni nujno. Uporabljamo le, da je ni mogoče podaljšati, zato so vsi sosedi krajišča na njej.« -/
+theorem ne_vse_tocke : (∃ l, NajdaljsaPot (⊥ : SimpleGraph (Fin 2)) l ∧ ∃ v, v ∉ l) ∧
+    ∀ (V : Type*) (G : SimpleGraph V) (a : V) (t : List V), Pot G (a :: t) → (∀ w, ¬ Pot G (w :: a :: t)) →
+      ∀ w, G.Adj a w → w ∈ a :: t := by
+  refine ⟨⟨[0], ⟨⟨by simp, by simp⟩, fun l hl => ?_⟩, 1, by simp⟩, fun V G a t hp hm w hw => ?_⟩
+  · rcases l with _ | ⟨a, _ | ⟨b, t⟩⟩
+    · simp
+    · simp
+    · exact absurd (List.isChain_cons_cons.mp hl.2).1 (by simp)
+  · by_contra hn
+    exact hm w ⟨List.nodup_cons.mpr ⟨hn, hp.1⟩, List.isChain_cons_cons.mpr ⟨hw.symm, hp.2⟩⟩
+
+example := ne_vse_tocke.2 (Fin 2) ⊤ 0 [1] ⟨by decide, by simp⟩
+  (fun w hw => by have := hw.1.length_le_card; simp at this) 1 (by simp)
 
 /-- Povzetek: končna neprazna množica realnih števil ima največji in najmanjši element, neprazna množica pozitivnih celih
 števil najmanjšega; pozitivna realna (racionalna) števila najmanjšega nimajo.
@@ -754,13 +805,26 @@ theorem kviz_najvec_tri (w : Fin 8 → ℕ) (h : ∀ x, w x ≤ 3) :
 
 example := kviz_najvec_tri (fun _ => 3) (fun _ => le_rfl)
 
-/-- Preveri se: če je vsak igral z vsaj 4 drugimi, je v krogu vsaj 5 glasbenikov.
+/-- Preveri se: če je vsak igral z vsaj 4 drugimi, so sosedi krajišča vsake najdaljše poti v₁, …, v_k na poti, njihovi indeksi so
+različni in vsaj 2, največji j je vsaj 5, točke v₁, …, v_j pa so krog z j ≥ 5 glasbeniki. Šest jih ni zagotovljeno: pri petih
+glasbenikih, ki so igrali vsak z vsakim, krog ne more imeti 6 točk.
 trditev: MAT-TEK-SS/ekstremalni-princip#kviz-stirje-sosedi
 besedilo: »Krajišče $v_1$ najdaljše poti ima vsaj $4$ sosede, vsi so na poti z različnimi indeksi od $2$ naprej. Največji je vsaj $5$, zato krog $v_1, \dots, v_j$ obsega vsaj $5$ glasbenikov.« -/
-theorem kviz_stirje_sosedi {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj]
+theorem kviz_stirje_sosedi {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (h : ∀ v, 4 ≤ G.degree v) :
-    (∀ a t, NajdaljsaPot G (a :: t) → ∀ w, G.Adj a w → w ∈ t) ∧ ∃ l, Krog G l ∧ 5 ≤ l.length :=
-  krog G (by norm_num) h
+    (∃ a t, NajdaljsaPot G (a :: t)) ∧
+      (∀ a t, NajdaljsaPot G (a :: t) → (∀ w, G.Adj a w → w ∈ t) ∧
+        (∀ v w, G.Adj a v → G.Adj a w → (a :: t).idxOf v + 1 = (a :: t).idxOf w + 1 → v = w) ∧
+        (∀ w, G.Adj a w → 2 ≤ (a :: t).idxOf w + 1) ∧
+        ∃ j, IsGreatest {i | ∃ w, G.Adj a w ∧ i = (a :: t).idxOf w + 1} j ∧ 5 ≤ j ∧ ((a :: t).take j).length = j ∧
+          Krog G ((a :: t).take j)) ∧
+      (∀ v, 4 ≤ (⊤ : SimpleGraph (Fin 5)).degree v) ∧ ¬ ∃ l, Krog (⊤ : SimpleGraph (Fin 5)) l ∧ 6 ≤ l.length := by
+  refine ⟨najdaljsa_neprazna G, fun a t hl => ⟨fun w hw => sosedi_na_poti G hl hw, krog_na_poti G (by norm_num) hl (h a)⟩,
+    by decide, ?_⟩
+  rintro ⟨l, hK, h6⟩
+  have := hK.1.1.length_le_card
+  simp at this
+  omega
 
 example := kviz_stirje_sosedi (⊤ : SimpleGraph (Fin 5)) (by decide)
 

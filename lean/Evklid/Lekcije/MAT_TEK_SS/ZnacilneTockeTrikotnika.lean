@@ -8,8 +8,8 @@ V = `orthocenter`, r = `inradius`, S = `incenter`, P = `volume`, T = (A + B + C)
 razdaljo `razd`. Enote (km, m, €) so izpuščene. Zgledi za izpolnljivost so trikotniki v ℂ. Trditve Primerov 3 in 4 so
 dokazane za vsak trikotnik z danima R in |BC| (tudi če ni ostrokoten).
 Ni v Leanu: zgodbe (skladišče, kokice, karton, fotokopiranje kot opis), risbe in simulacija; tabela lege točk (znotraj/zunaj) in
-»onkraj C« pri topem kotu; da se simetrale kotov sekajo v S (S je Mathlibov incenter; dokazana je zveza P = r·s);
-da je včrtani krog največji krog v trikotniku; da S v raznostraničnem trikotniku ni na Eulerjevi premici; kot ∠BVC = 180° − α;
+»onkraj C« pri topem kotu; da je S edina skupna točka simetral kotov (dokazano je, da leži na vseh treh); da je včrtani krog
+največji krog v trikotniku; da S v raznostraničnem trikotniku ni na Eulerjevi premici; kot ∠BVC = 180° − α;
 da pri R = 2r sovpadejo vse značilne točke; ponujeni odgovori kvizov.
 -/
 module
@@ -247,7 +247,8 @@ theorem tretja_simetrala (A B C O : V) (h1 : dist O A = dist O B) (h2 : dist O A
   ⟨h1.symm, h2, h1.symm.trans h2, AffineSubspace.mem_perpBisector_iff_dist_eq.symm,
     AffineSubspace.mem_perpBisector_iff_dist_eq.2 (h1.symm.trans h2)⟩
 
-example := tretja_simetrala (1 : ℝ) 1 (-1) 0 rfl (by norm_num)
+example := tretja_simetrala (⟨0, 0⟩ : ℂ) ⟨8, 0⟩ ⟨2, 6⟩ ⟨4, 2⟩ (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num)
+  (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num)
 
 end Splosno2
 
@@ -319,6 +320,62 @@ theorem ocrtana (t : Affine.Triangle ℝ V) : dist t.circumcenter (t.points 0) =
   exact ⟨rfl, rfl, rfl⟩
 
 example := ocrtana (trik ⟨0, 6⟩ ⟨8, 0⟩ (by norm_num))
+
+/-- Razlaga 2, simetrale stranic: O leži na vseh treh simetralah in je edina točka ravnine trikotnika, enako oddaljena od oglišč
+(že dva pogoja |XA| = |XB|, |XA| = |XC| dasta X = O).
+trditev: MAT-TEK-SS/znacilne-tocke-trikotnika#o-enolicen
+besedilo: »simetrale se sekajo v točki $O$, ki je enako oddaljena od vseh oglišč.« -/
+theorem O_enolicen (t : Affine.Triangle ℝ V) :
+    (t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) ∧
+      t.circumcenter ∈ AffineSubspace.perpBisector (t.points 1) (t.points 2) ∧
+      t.circumcenter ∈ AffineSubspace.perpBisector (t.points 2) (t.points 0)) ∧
+    ∀ X ∈ affineSpan ℝ (Set.range t.points), X ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) →
+      X ∈ AffineSubspace.perpBisector (t.points 0) (t.points 2) → X = t.circumcenter := by
+  simp only [AffineSubspace.mem_perpBisector_iff_dist_eq]
+  refine ⟨⟨by rw [dO, dO], by rw [dO, dO], by rw [dO, dO]⟩, fun X hX h1 h2 => ?_⟩
+  refine t.eq_circumcenter_of_dist_eq hX (r := dist X (t.points 0)) (fun i => ?_)
+  rw [dist_comm]
+  fin_cases i
+  · rfl
+  · exact h1.symm
+  · exact h2.symm
+
+example := O_enolicen (trik ⟨0, 6⟩ ⟨8, 0⟩ (by norm_num))
+
+/-- Razlaga 2, simetrale kotov: S (`incenter`) leži na simetralah vseh treh kotov (vsak kot razdeli na enaka dela, polovici kota) in
+je od nosilk vseh treh stranic oddaljen r.
+trditev: MAT-TEK-SS/znacilne-tocke-trikotnika#simetrale-kotov
+besedilo: »Enak razmislek kot zgoraj da presečišče $S$, enako oddaljeno od vseh stranic: to je središče **včrtane krožnice** s polmerom $r$.« -/
+theorem simetrale_kotov (t : Affine.Triangle ℝ V) :
+    (∠ (t.points 1) (t.points 0) t.incenter = ∠ t.incenter (t.points 0) (t.points 2) ∧
+      ∠ (t.points 2) (t.points 1) t.incenter = ∠ t.incenter (t.points 1) (t.points 0) ∧
+      ∠ (t.points 0) (t.points 2) t.incenter = ∠ t.incenter (t.points 2) (t.points 1)) ∧
+    (∠ (t.points 1) (t.points 0) t.incenter = ∠ (t.points 1) (t.points 0) (t.points 2) / 2 ∧
+      ∠ (t.points 2) (t.points 1) t.incenter = ∠ (t.points 2) (t.points 1) (t.points 0) / 2 ∧
+      ∠ (t.points 0) (t.points 2) t.incenter = ∠ (t.points 0) (t.points 2) (t.points 1) / 2) ∧
+    ∀ i, dist t.incenter ((t.faceOpposite i).orthogonalProjectionSpan t.incenter) = t.inradius :=
+  ⟨⟨t.angle_incenter (by decide) (by decide) (by decide), t.angle_incenter (by decide) (by decide) (by decide),
+    t.angle_incenter (by decide) (by decide) (by decide)⟩,
+    ⟨t.angle_incenter_eq_angle_div_two (by decide) (by decide) (by decide),
+    t.angle_incenter_eq_angle_div_two (by decide) (by decide) (by decide),
+    t.angle_incenter_eq_angle_div_two (by decide) (by decide) (by decide)⟩, fun i => t.dist_incenter i⟩
+
+example := simetrale_kotov (trik ⟨0, 6⟩ ⟨8, 0⟩ (by norm_num))
+
+/-- Pomožno: pri |CA| = |CB| je S na simetrali stranice AB.
+pomozno -/
+theorem enakokraki_S (t : Affine.Triangle ℝ V) (h : dist (t.points 2) (t.points 0) = dist (t.points 2) (t.points 1)) :
+    t.incenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) := by
+  have ha := (simetrale_kotov t).1.2.2
+  rw [AffineSubspace.mem_perpBisector_iff_dist_eq]
+  have h1 := EuclideanGeometry.law_cos (t.points 0) (t.points 2) t.incenter
+  have h2 := EuclideanGeometry.law_cos t.incenter (t.points 2) (t.points 1)
+  rw [ha, dist_comm (t.points 0) (t.points 2), h] at h1
+  rw [dist_comm (t.points 1) (t.points 2)] at h2
+  have h3 : dist t.incenter (t.points 0) ^ 2 = dist t.incenter (t.points 1) ^ 2 := by
+    rw [dist_comm t.incenter (t.points 0)]; linarith
+  exact (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 h3
+
 
 /-- Razlaga 2, simetrale kotov: P = r·s, s = (a + b + c)/2.
 trditev: MAT-TEK-SS/znacilne-tocke-trikotnika#p-rs
@@ -418,7 +475,8 @@ theorem visine (t : Affine.Triangle ℝ V) :
     (∀ X, X ∈ AffineSubspace.perpBisector (C + A - B) (A + B - C) ↔ ⟪X - A, B - C⟫_ℝ = 0) ∧
     (∀ X, X ∈ AffineSubspace.perpBisector (A + B - C) (B + C - A) ↔ ⟪X - B, C - A⟫_ℝ = 0) ∧
     (∀ X, X ∈ AffineSubspace.perpBisector (B + C - A) (C + A - B) ↔ ⟪X - C, A - B⟫_ℝ = 0) ∧
-    ⟪t.orthocenter - A, B - C⟫_ℝ = 0 ∧ ⟪t.orthocenter - B, C - A⟫_ℝ = 0 ∧ ⟪t.orthocenter - C, A - B⟫_ℝ = 0 := by
+    ⟪t.orthocenter - A, B - C⟫_ℝ = 0 ∧ ⟪t.orthocenter - B, C - A⟫_ℝ = 0 ∧ ⟪t.orthocenter - C, A - B⟫_ℝ = 0 ∧
+    ∀ X, ⟪X - A, B - C⟫_ℝ = 0 → ⟪X - B, C - A⟫_ℝ = 0 → ⟪X - C, A - B⟫_ℝ = 0 := by
   intro A B C
   have key : ∀ A B C X : V, X ∈ AffineSubspace.perpBisector (C + A - B) (A + B - C) ↔ ⟪X - A, B - C⟫_ℝ = 0 := by
     intro A B C X
@@ -432,12 +490,15 @@ theorem visine (t : Affine.Triangle ℝ V) :
     rw [h, show t.points i - t.points j = (t.points i - t.circumcenter) - (t.points j - t.circumcenter) by abel,
       real_inner_add_sub_eq_zero_iff, ← dist_eq_norm, ← dist_eq_norm]
     rw [t.dist_circumcenter_eq_circumradius, t.dist_circumcenter_eq_circumradius]
-  refine ⟨by rw [razp]; module, by rw [razp]; module, by rw [razp]; module, key A B C, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨by rw [razp]; module, by rw [razp]; module, by rw [razp]; module, key A B C, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro X; exact key B C A X
   · intro X; exact key C A B X
   · exact hv 1 2 _ _ (by rw [visinska]; module)
   · exact hv 2 0 _ _ (by rw [visinska]; module)
   · exact hv 0 1 _ _ (by rw [visinska]; module)
+  · intro X h1 h2
+    simp only [inner_sub_left, inner_sub_right] at *
+    linarith [real_inner_comm A B, real_inner_comm B C, real_inner_comm A C]
 
 example := visine (trik ⟨0, 6⟩ ⟨8, 0⟩ (by norm_num))
 
@@ -471,13 +532,15 @@ theorem av_om (t : Affine.Triangle ℝ V) :
 
 example := av_om (trik ⟨0, 6⟩ ⟨8, 0⟩ (by norm_num))
 
-/-- Razlaga 2, premisli: v trikotniku z |CA| = |CB| ležijo C, O, V in T na simetrali stranice AB.
+/-- Razlaga 2, premisli: v trikotniku z |CA| = |CB| ležijo C, O, V, T in S na simetrali stranice AB; ta je višina iz C, gre skozi razpolovišče AB in
+razpolavlja kot pri C.
 trditev: MAT-TEK-SS/znacilne-tocke-trikotnika#enakokraki
-besedilo: »Os je hkrati simetrala stranice $AB$, višina, težiščnica« -/
+besedilo: »Os je hkrati simetrala stranice $AB$, višina, težiščnica in simetrala kota pri $C$, zato so na njej $O$, $V$, $T$ in tudi $S$.« -/
 theorem enakokraki (t : Affine.Triangle ℝ V) (h : dist (t.points 2) (t.points 0) = dist (t.points 2) (t.points 1)) :
     let s := AffineSubspace.perpBisector (t.points 0) (t.points 1)
     t.points 2 ∈ s ∧ midpoint ℝ (t.points 0) (t.points 1) ∈ s ∧ t.circumcenter ∈ s ∧ tez t ∈ s ∧ t.orthocenter ∈ s ∧
-      (∀ X, X ∈ s ↔ ⟪X - t.points 2, t.points 1 - t.points 0⟫_ℝ = 0) := by
+      (∀ X, X ∈ s ↔ ⟪X - t.points 2, t.points 1 - t.points 0⟫_ℝ = 0) ∧
+      t.incenter ∈ s ∧ ∀ X ∈ s, ∠ (t.points 0) (t.points 2) X = ∠ X (t.points 2) (t.points 1) := by
   intro s
   have hC : t.points 2 ∈ s := AffineSubspace.mem_perpBisector_iff_dist_eq.2 h
   have hO : t.circumcenter ∈ s := AffineSubspace.mem_perpBisector_iff_dist_eq.2 (by rw [dO, dO])
@@ -489,7 +552,7 @@ theorem enakokraki (t : Affine.Triangle ℝ V) (h : dist (t.points 2) (t.points 
     intro X
     rw [hm, show X - midpoint ℝ (t.points 0) (t.points 1) = (X - t.points 2) +
       (t.points 2 - midpoint ℝ (t.points 0) (t.points 1)) by abel, inner_add_left, hC', add_zero]
-  refine ⟨hC, AffineSubspace.midpoint_mem_perpBisector _ _, hO, ?_, ?_, hall⟩
+  refine ⟨hC, AffineSubspace.midpoint_mem_perpBisector _ _, hO, ?_, ?_, hall, enakokraki_S t h, fun X hX => ?_⟩
   · rw [hm, show tez t - midpoint ℝ (t.points 0) (t.points 1) =
       (1 / 3 : ℝ) • (t.points 2 - midpoint ℝ (t.points 0) (t.points 1)) by rw [tez, razp]; module,
       real_inner_smul_left, hC', mul_zero]
@@ -498,6 +561,16 @@ theorem enakokraki (t : Affine.Triangle ℝ V) (h : dist (t.points 2) (t.points 
         (2 : ℝ) • (t.circumcenter - midpoint ℝ (t.points 0) (t.points 1)) by rw [visinska, razp]; module,
       inner_sub_left, real_inner_smul_left, hC', hO']
     simp
+  · rw [EuclideanGeometry.angle_comm X, EuclideanGeometry.angle, EuclideanGeometry.angle, InnerProductGeometry.angle,
+      InnerProductGeometry.angle]
+    have e0 : dist (t.points 0) (t.points 2) = dist (t.points 1) (t.points 2) := by
+      rw [dist_comm, h, dist_comm]
+    have e1 : ⟪t.points 0 -ᵥ t.points 2, X -ᵥ t.points 2⟫_ℝ = ⟪t.points 1 -ᵥ t.points 2, X -ᵥ t.points 2⟫_ℝ := by
+      have := (hall X).1 hX
+      rw [real_inner_comm, ← sub_eq_zero, ← neg_eq_zero, ← this, real_inner_comm (X -ᵥ t.points 2) (t.points 1 -ᵥ _)]
+      simp only [vsub_eq_sub, inner_sub_left, inner_sub_right]
+      ring
+    rw [e1, ← dist_eq_norm_vsub, ← dist_eq_norm_vsub V (t.points 1), e0]
 
 example := enakokraki (trik 1 Complex.I (by norm_num)) (by simp [trik])
 
@@ -755,7 +828,33 @@ theorem neodvisnost (t u : Affine.Triangle ℝ V) (hO : u.circumcenter = t.circu
   refine ⟨?_, he, h6, he.trans h6⟩
   rw [visinska, visinska, hO, hB, hC]; module
 
-example := neodvisnost _ _ rfl rfl rfl prica_pet.1 prica_pet.2
+/-- Pomožno: središče in polmer očrtane krožnice trikotnika v ℂ iz enakih razdalj.
+pomozno -/
+theorem ocrtana_C (t : Affine.Triangle ℝ ℂ) (X : ℂ) (h1 : dist X (t.points 0) = dist X (t.points 1))
+    (h2 : dist X (t.points 0) = dist X (t.points 2)) : t.circumcenter = X ∧ t.circumradius = dist X (t.points 0) := by
+  have ht : affineSpan ℝ (Set.range t.points) = ⊤ :=
+    t.independent.affineSpan_eq_top_iff_card_eq_finrank_add_one.2 (by simp [Complex.finrank_real_complex])
+  have h := (O_enolicen t).2 X (by rw [ht]; exact AffineSubspace.mem_top _ _ _)
+    (AffineSubspace.mem_perpBisector_iff_dist_eq.2 h1) (AffineSubspace.mem_perpBisector_iff_dist_eq.2 h2)
+  exact ⟨h.symm, by rw [h, dO]⟩
+
+/-- Pomožno: ostrokotna trikotnika z A = (4; 8) in A = (1; 7), B = (8; 0), C = (0; 0), oba z O = (4; 3) in R = 5.
+pomozno -/
+theorem prica_dva : (trik ⟨1, 7⟩ ⟨8, 0⟩ (by norm_num)).circumcenter = (trik ⟨4, 8⟩ ⟨8, 0⟩ (by norm_num)).circumcenter ∧
+    (trik ⟨4, 8⟩ ⟨8, 0⟩ (by norm_num)).circumradius = 5 ∧
+    (trik ⟨1, 7⟩ ⟨8, 0⟩ (by norm_num)).points 0 ≠ (trik ⟨4, 8⟩ ⟨8, 0⟩ (by norm_num)).points 0 := by
+  have a1 : dist (⟨4, 3⟩ : ℂ) ⟨4, 8⟩ = 5 := razd_C _ _ _ _ _ (by norm_num) (by norm_num)
+  have a2 : dist (⟨4, 3⟩ : ℂ) ⟨8, 0⟩ = 5 := razd_C _ _ _ _ _ (by norm_num) (by norm_num)
+  have a3 : dist (⟨4, 3⟩ : ℂ) 0 = 5 := razd_C _ _ 0 0 _ (by norm_num) (by norm_num)
+  have a4 : dist (⟨4, 3⟩ : ℂ) ⟨1, 7⟩ = 5 := razd_C _ _ _ _ _ (by norm_num) (by norm_num)
+  have h1 := ocrtana_C (trik ⟨4, 8⟩ ⟨8, 0⟩ (by norm_num)) ⟨4, 3⟩ (a1.trans a2.symm) (a1.trans a3.symm)
+  have h2 := ocrtana_C (trik ⟨1, 7⟩ ⟨8, 0⟩ (by norm_num)) ⟨4, 3⟩ (a4.trans a2.symm) (a4.trans a3.symm)
+  refine ⟨h2.1.trans h1.1.symm, h1.2.trans a1, fun h => ?_⟩
+  have := congrArg Complex.re h
+  norm_num [trik] at this
+
+example := neodvisnost (trik ⟨4, 8⟩ ⟨8, 0⟩ (by norm_num)) (trik ⟨1, 7⟩ ⟨8, 0⟩ (by norm_num)) prica_dva.1 rfl rfl prica_dva.2.1
+  (razd_C 8 0 0 0 8 (by norm_num) (by norm_num))
 
 /-- Primer 3, odgovor.
 trditev: MAT-TEK-SS/znacilne-tocke-trikotnika#av-odgovor

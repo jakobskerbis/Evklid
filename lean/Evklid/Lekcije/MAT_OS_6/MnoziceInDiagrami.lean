@@ -216,7 +216,7 @@ theorem primer1_odgovor : (∀ g k, 1 ≤ #(polje g k)) ∧ #(polje true true) =
 
 example := primer1_odgovor.2.2 true false (by decide)
 
-/-- Primer 2 (pravilo) za Anine in Borove kraje.
+/-- Primer 2 (pravilo) za poljubni končni množici A in B.
 trditev: MAT-OS-6/mnozice-in-diagrami#primer-2-pravilo
 besedilo: »Presek: elementi, ki so v $A$ in v $B$. Unija: elementi, ki so v $A$ ali v $B$, vsak napisan enkrat.« -/
 theorem primer2_pravilo {α : Type*} [DecidableEq α] (A B : Finset α) :
@@ -431,16 +431,18 @@ theorem kviz_unija_vecja :
     #({.Piran, .Koper, .Bled, .Ptuj, .Celje} : Finset Kraj) <
       #({.Piran, .Koper, .Bled, .Ptuj, .Celje} ∪ {.Bled, .Ptuj, .Kranj} : Finset Kraj) := by decide
 
-/-- Kviz 2: števila elementov 2, 3, 5, 6; splošno je presek najmanjši in unija največja.
+/-- Kviz 2: števila elementov 2, 3, 5, 6; za poljubni končni množici A in B poljubnega tipa je presek najmanjši, unija pa največja.
 trditev: MAT-OS-6/mnozice-in-diagrami#kviz-vrstni-red
 besedilo: »Presek ima $2$ elementa, $B$ jih ima $3$, $A$ jih ima $5$, unija pa $6$. Presek je vedno najmanjši, unija največja.« -/
-theorem kviz_vrstni_red :
+theorem kviz_vrstni_red {α : Type*} [DecidableEq α] (A B : Finset α) :
     #({.Piran, .Koper, .Bled, .Ptuj, .Celje} ∩ {.Bled, .Ptuj, .Kranj} : Finset Kraj) = 2 ∧
     #({.Bled, .Ptuj, .Kranj} : Finset Kraj) = 3 ∧ #({.Piran, .Koper, .Bled, .Ptuj, .Celje} : Finset Kraj) = 5 ∧
     #({.Piran, .Koper, .Bled, .Ptuj, .Celje} ∪ {.Bled, .Ptuj, .Kranj} : Finset Kraj) = 6 ∧
-    ∀ A B : Finset Kraj, #(A ∩ B) ≤ #A ∧ #(A ∩ B) ≤ #B ∧ #A ≤ #(A ∪ B) ∧ #B ≤ #(A ∪ B) :=
-  ⟨by decide, by decide, by decide, by decide, fun _ _ => ⟨card_le_card inter_subset_left,
-    card_le_card inter_subset_right, card_le_card subset_union_left, card_le_card subset_union_right⟩⟩
+    #(A ∩ B) ≤ #A ∧ #(A ∩ B) ≤ #B ∧ #A ≤ #(A ∪ B) ∧ #B ≤ #(A ∪ B) :=
+  ⟨by decide, by decide, by decide, by decide, card_le_card inter_subset_left,
+    card_le_card inter_subset_right, card_le_card subset_union_left, card_le_card subset_union_right⟩
+
+example := kviz_vrstni_red ana bor
 
 /-- Kviz 3: če je kraj k v A in ga Bor še ni obiskal, se po obisku preseli v presek (en element več), unija ostane.
 trditev: MAT-OS-6/mnozice-in-diagrami#kviz-koper

@@ -43,6 +43,9 @@ def dezevni : Fin 4 → ℕ := ![8, 12, 14, 10]
 /-- Primer 3: jutranje temperature od ponedeljka do sobote. -/
 def jutra : Fin 6 → ℤ := ![4, 7, 9, 9, 6, 2]
 
+/-- Kviz 4: padavine januarja, februarja, marca, aprila (po koledarju). -/
+def padavine : Fin 4 → ℕ := ![60, 45, 80, 95]
+
 /-- Pomožno: število dni vseh vrst vremena skupaj je dolžina zapisa.
 pomozno -/
 theorem vsota_kategorij (l : List Vreme) : l.count .S + l.count .O + l.count .D = l.length := by
@@ -126,14 +129,16 @@ theorem povezava (f : ℚ → ℚ) (a b : ℚ) (hab : a < b) :
 
 example := (povezava (fun x => x) 1 2 (by norm_num)).2.2.2 (fun _ => 15) rfl rfl
 
-/-- Razlaga (simulacija): če eno število povečaš za 1, zraste samo njegov stolpec, in sicer za 1.
+/-- Razlaga (simulacija): če eno število povečaš za 1, zraste samo njegov stolpec (`stolpec 0 1`: os od 0, ena oznaka
+pomeni 1), in sicer za eno oznako.
 trditev: MAT-OS-6/prikazi-podatkov#poveca-za-ena
 besedilo: »zraste samo stolpec te kategorije, za natanko eno oznako na osi, ostali stolpci pa ostanejo enaki.« -/
 theorem poveca_za_ena {n : ℕ} (x : Fin n → ℕ) (i : Fin n) :
-    Function.update x i (x i + 1) i = x i + 1 ∧ ∀ j, j ≠ i → Function.update x i (x i + 1) j = x j :=
-  ⟨by simp, fun j hj => by simp [hj]⟩
+    let y := Function.update x i (x i + 1)
+    y i = x i + 1 ∧ stolpec 0 1 (y i) = stolpec 0 1 (x i) + 1 ∧ ∀ j, j ≠ i → stolpec 0 1 (y j) = stolpec 0 1 (x j) :=
+  ⟨by simp, by simp [stolpec], fun j hj => by simp [hj]⟩
 
-example := (poveca_za_ena ptice 1).2 0 (by decide)
+example := (poveca_za_ena ptice 1).2.2 0 (by decide)
 
 /-! ## Primer 1 -/
 
@@ -410,11 +415,13 @@ theorem kviz_korak2 (s k : ℚ) (hs : visina s 2 = 8) (hk : visina k 2 = 3) :
 
 example := kviz_korak2 16 6 (by norm_num [visina]) (by norm_num [visina])
 
-/-- Kviz 4: januar 60, februar 45, marec 80, april 95; padajoče april, marec, januar, februar, kar ni koledarski red.
+/-- Kviz 4 (meseci 0–3 so januar–april): po velikosti padajo april, marec, januar, februar; po koledarju padavine niti ves čas ne
+padajo niti ves čas ne naraščajo.
 trditev: MAT-OS-6/prikazi-podatkov#kviz-padavine
 besedilo: »Višine so april $95\,\text{mm}$, marec $80\,\text{mm}$, januar $60\,\text{mm}$, februar $45\,\text{mm}$. Vrstni red na osi (po koledarju) ni vrstni red po velikosti.« -/
-theorem kviz_padavine : [95, 80, 60, 45].Pairwise (· > ·) ∧ [60, 45, 80, 95].Perm [95, 80, 60, 45] ∧
-    ¬ [60, 45, 80, 95].Pairwise (· > ·) ∧ ¬ [60, 45, 80, 95].Pairwise (· < ·) := by decide
+theorem kviz_padavine : (padavine 3 = 95 ∧ padavine 2 = 80 ∧ padavine 0 = 60 ∧ padavine 1 = 45) ∧
+    (padavine 3 > padavine 2 ∧ padavine 2 > padavine 0 ∧ padavine 0 > padavine 1) ∧
+    ¬ (∀ i j, i < j → padavine i > padavine j) ∧ ¬ ∀ i j, i < j → padavine i < padavine j := by decide
 
 /-- Kviz 5: dvakrat višji je le stolpec (os od 46), števili se razlikujeta za 2.
 trditev: MAT-OS-6/prikazi-podatkov#kviz-le-stolpec

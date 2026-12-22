@@ -7,7 +7,12 @@ milimetrih, denar v centih). Zaokroževanje navzgor/navzdol na korak k je k·⌈
 n celo. »Približno« je povsod izraženo z izrecno mejo napake.
 Ni v Leanu: zgodba, simulaciji, ocene iz izkušenj (masa jabolka, cena kruha, podatki o Sloveniji so predpostavke nalog),
 navodila za Fermijeve naloge in izbiro enote, »napake se delno izničijo« kot izkušnja, »rezultat ne more biti natančnejši od
-podatka«; razlaga tretjega vprašanja (sklep »ne ve, ali je dovolj« je odvisen od števila izdelkov v košarici).
+podatka«; stavek o napaki za faktor 2 v zgodbi o stolpnici (»v istem nadstropju ali v sosednjem stanovanju« ni natančna trditev;
+faktor 2 lahko prestopi v sosednje nadstropje, npr. 6 → 12).
+Napaka v lekciji: tretje vprašanje (Tina, vse cene navzdol na pol evra, vsota 15 €) ima napačen pravilni odgovor »ali je denarja
+dovolj, pa še ne ve«. Tina ima sedem izdelkov, vsak je bil znižan za manj kot 0,50 €, zato je prava vsota manjša od
+15 + 7 · 0,5 = 18,5 € in denarja (20 €) je zagotovo dovolj (dokaz: `tina_navzdol`). Odgovor bi veljal le pri neznanem številu
+izdelkov.
 -/
 module
 
@@ -70,6 +75,37 @@ theorem meji_vsote {k : ℚ} (hk : 0 < k) (l : List ℚ) :
   | cons x l ih =>
     simp only [List.map_cons, List.sum_cons]
     exact ⟨add_le_add (meji hk x).1 ih.1, add_le_add (meji hk x).2 ih.2⟩
+
+/-- Pomožno: vsaka cena je manjša od navzdol zaokrožene za manj kot k, zato je prava vsota n cen (n ≥ 1) manjša od vsote navzdol + n·k.
+pomozno -/
+theorem vsota_pod {k : ℚ} (hk : 0 < k) (l : List ℚ) (hl : l ≠ []) :
+    l.sum < (l.map (navzdol k)).sum + l.length * k := by
+  have h1 : ∀ x : ℚ, x < navzdol k x + k := fun x => by
+    have h := Int.lt_floor_add_one (x / k)
+    rw [div_lt_iff₀ hk] at h
+    unfold navzdol; linarith
+  induction l with
+  | nil => exact (hl rfl).elim
+  | cons x l ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons]
+    push_cast
+    rcases eq_or_ne l [] with rfl | h
+    · simpa using h1 x
+    · linarith [h1 x, ih h]
+
+/-- Pomožno (napaka v tretjem vprašanju): če sedem cen, zaokroženih navzdol na pol evra, da vsoto 15, je prava vsota od 15 do
+manj kot 18,5, torej 20 € zagotovo zadošča.
+pomozno -/
+theorem tina_navzdol (l : List ℚ) (h7 : l.length = 7) (h : (l.map (navzdol 0.5)).sum = 15) :
+    15 ≤ l.sum ∧ l.sum < 18.5 ∧ l.sum < 20 := by
+  have h1 := (meji_vsote (k := 0.5) (by norm_num) l).1
+  have h2 := vsota_pod (k := 0.5) (by norm_num) l (by rintro rfl; simp at h7)
+  rw [h] at h1 h2
+  rw [h7] at h2
+  norm_num at h2
+  exact ⟨h1, by linarith, by linarith⟩
+
+example := tina_navzdol cene rfl (by norm_num [cene, navzdol])
 
 /-- Pomožno: deljenje s številom med 0 in 1 poveča pozitivno število.
 pomozno -/
@@ -433,6 +469,21 @@ theorem meji_tina {k : ℚ} (hk : 0 < k) (l : List ℚ) :
   refine ⟨meji_vsote hk l, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [cene, navzdol, navzgor]
 
 example := meji_tina (k := 0.5) (by norm_num) cene
+
+/-- Bolj natančno, relativni napaki a in b: produkt ima relativno napako a + b + a·b; od vsote se razlikuje natanko za a·b (pri
+napakah do 10 % torej za največ 1 %).
+trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#relativne-napake
+besedilo: »Pri množenju se relativne napake približno seštejejo.« -/
+theorem relativne_napake (x y a b : ℚ) : (x * (1 + a)) * (y * (1 + b)) = x * y * (1 + (a + b + a * b)) ∧
+    |(a + b + a * b) - (a + b)| = |a| * |b| ∧
+    (|a| ≤ 10 / 100 → |b| ≤ 10 / 100 → |(a + b + a * b) - (a + b)| ≤ 1 / 100) := by
+  have h : |(a + b + a * b) - (a + b)| = |a| * |b| := by rw [add_sub_cancel_left, abs_mul]
+  refine ⟨by ring, h, fun ha hb => ?_⟩
+  rw [h]
+  calc |a| * |b| ≤ 10 / 100 * (10 / 100) := mul_le_mul ha hb (abs_nonneg _) (by norm_num)
+    _ = 1 / 100 := by norm_num
+
+example := (relativne_napake 100 35 (1 / 10) (-1 / 20)).2.2 (by norm_num [abs_of_pos]) (by norm_num [abs_of_neg])
 
 /-- Bolj natančno, širjenje napak: trije faktorji po 20 % preveliki dajo faktor 1,2³ ≈ 1,7 (napaka pod 0,05), premajhni 0,8³ ≈ 0,5.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#sirjenje-napak

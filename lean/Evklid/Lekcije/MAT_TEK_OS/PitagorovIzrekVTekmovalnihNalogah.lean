@@ -404,6 +404,42 @@ theorem kvadrati_na_stranicah (A B C : ℝ × ℝ) (h : PraviPri C A B) :
 
 example := kvadrati_na_stranicah (5, 0) (0, 12) (0, 0) (by simp [PraviPri])
 
+/-- Primer 2, korak 1: hipotenuza AB je daljša od obeh katet, zato je kvadrat na njej največji (A ≠ C, B ≠ C).
+trditev: MAT-TEK-OS/pitagorov-izrek-v-tekmovalnih-nalogah#najvecji-piskot
+besedilo: »Največji piškot leži ob hipotenuzi, ker je ta najdaljša stranica.« -/
+theorem najvecji_piskot (A B C : ℝ × ℝ) (h : PraviPri C A B) (hA : A ≠ C) (hB : B ≠ C) :
+    dolz B C < dolz A B ∧ dolz A C < dolz A B ∧
+      pl (kvadratNa B C) < pl (kvadratNa A B) ∧ pl (kvadratNa A C) < pl (kvadratNa A B) := by
+  have hp : ∀ X : ℝ × ℝ, X ≠ C → 0 < (X.1 - C.1) ^ 2 + (X.2 - C.2) ^ 2 := by
+    intro X hX
+    by_contra hc
+    apply hX
+    ext <;> nlinarith [sq_nonneg (X.1 - C.1), sq_nonneg (X.2 - C.2)]
+  have a := hp A hA
+  have b := hp B hB
+  unfold PraviPri at h
+  rw [(pl_kvadratNa _ _).1, (pl_kvadratNa _ _).1, (pl_kvadratNa _ _).1]
+  refine ⟨Real.sqrt_lt_sqrt (by positivity) ?_, Real.sqrt_lt_sqrt (by positivity) ?_, ?_, ?_⟩ <;> nlinarith
+
+example := najvecji_piskot (5, 0) (0, 12) (0, 0) (by simp [PraviPri]) (by simp) (by simp)
+
+/-- Enakokraki trikotnik s krakoma k, osnovnico 2m in višino h (h² = k² − m²) ima ploščino 2m · h/2, kjer koli leži.
+pomozno -/
+theorem pl_enakokrak (A B C : ℝ × ℝ) (k m h : ℝ) (hm : 0 ≤ m) (hh : 0 ≤ h) (hv : h ^ 2 = k ^ 2 - m ^ 2)
+    (hb : dolz A B = k) (hc : dolz A C = k) (ho : dolz B C = 2 * m) : pl (lik {A, B, C}) = 2 * m * h / 2 := by
+  have q : ∀ X Y : ℝ × ℝ, dolz X Y ^ 2 = (Y.1 - X.1) ^ 2 + (Y.2 - X.2) ^ 2 := fun X Y => by
+    unfold dolz; exact Real.sq_sqrt (by positivity)
+  have b := q A B; have c := q A C; have o := q B C
+  rw [hb] at b; rw [hc] at c; rw [ho] at o
+  rw [pl_trik]
+  congr 1
+  rw [← abs_of_nonneg (show 0 ≤ 2 * m * h by positivity), ← sq_eq_sq_iff_abs_eq_abs]
+  have d : (B.1 - A.1) * (C.1 - A.1) + (B.2 - A.2) * (C.2 - A.2) = k ^ 2 - 2 * m ^ 2 := by linarith
+  have l : ((B.1 - A.1) * (C.2 - A.2) - (C.1 - A.1) * (B.2 - A.2)) ^ 2 =
+      ((B.1 - A.1) ^ 2 + (B.2 - A.2) ^ 2) * ((C.1 - A.1) ^ 2 + (C.2 - A.2) ^ 2) -
+        ((B.1 - A.1) * (C.1 - A.1) + (B.2 - A.2) * (C.2 - A.2)) ^ 2 := by ring
+  rw [l, ← b, ← c, d, mul_pow, hv]; ring
+
 /-- Iz ploščin kvadratov na hipotenuzi (169) in eni kateti (25) sledijo ploščina tretjega kvadrata, kateti
 in ploščina trikotnika.
 pomozno -/
@@ -502,10 +538,16 @@ theorem skatla_telesna :
     koren _ 21 (by norm_num) (by norm_num)]
   norm_num
 
-/-- Primer 3, korak 4 (in odgovor): vsaki točki škatle sta narazen največ 29 < 30, zato kuhalnica ne gre vanjo; je za
-30 − 29 = 1 predolga.
+/-- Primer 3, korak 4: telesna diagonala škatle meri 29, kar je manj od kuhalnice (30).
 trditev: MAT-TEK-OS/pitagorov-izrek-v-tekmovalnih-nalogah#kuhalnica
 besedilo: »Primerjamo: $29\,\text{cm} < 30\,\text{cm}$.« -/
+theorem kuhalnica_primerjava : dist (!₂[0, 0, 0] : E3) !₂[12, 16, 21] = 29 ∧ (29 : ℝ) < 30 :=
+  ⟨skatla_telesna.2.2.2.2, by norm_num⟩
+
+/-- Primer 3, odgovor: vsaki točki škatle sta narazen največ 29 < 30, zato kuhalnica ne gre vanjo v nobeni legi; je za
+30 − 29 = 1 predolga.
+trditev: MAT-TEK-OS/pitagorov-izrek-v-tekmovalnih-nalogah#kuhalnica-odgovor
+besedilo: »Odgovor: kuhalnica v škatlo ne gre, niti poševno; za $1\,\text{cm}$ je predolga.« -/
 theorem kuhalnica (x₁ y₁ z₁ x₂ y₂ z₂ : ℝ) (hx₁ : x₁ ∈ Icc 0 12) (hx₂ : x₂ ∈ Icc 0 12) (hy₁ : y₁ ∈ Icc 0 16)
     (hy₂ : y₂ ∈ Icc 0 16) (hz₁ : z₁ ∈ Icc 0 21) (hz₂ : z₂ ∈ Icc 0 21) :
     dist (!₂[x₁, y₁, z₁] : E3) !₂[x₂, y₂, z₂] ≤ 29 ∧ (29 : ℝ) < 30 ∧
@@ -597,8 +639,7 @@ example := napaka_sestevanje (!₂[4, 0]) (!₂[0, 3]) (!₂[0, 0]) (pravi_na_os
   (by rw [razdalja]; exact koren _ _ (by norm_num) (by norm_num))
   (by rw [razdalja]; exact koren _ _ (by norm_num) (by norm_num))
 
-/-- Hipotenuza je najdaljša, kateta je krajša; b² = c² − a² (A ≠ C, B ≠ C); pri c = 25, a = 7 je b² = 576 (b = 24),
-in ne 25² + 7².
+/-- Hipotenuza je najdaljša, kateta je krajša; b² = c² − a² (A ≠ C, B ≠ C).
 trditev: MAT-TEK-OS/pitagorov-izrek-v-tekmovalnih-nalogah#napaka-obratna
 besedilo: »Hipotenuza je najdaljša, zato mora biti iskana kateta krajša. Popravek: $b^2 = c^2 - a^2$.« -/
 theorem napaka_obratna (A B C : E2) (h : ∠ A C B = π / 2) (hA : A ≠ C) (hB : B ≠ C) :
@@ -751,12 +792,14 @@ example := koraki_5 (!₂[0, 15]) (!₂[-8, 0]) (!₂[8, 0])
 /-- Korak 6: trikotnik z oglišči (0, 0), (16, 0), (8, 15) ima kraka 17 in ploščino 16 · 15 / 2 = 120.
 trditev: MAT-TEK-OS/pitagorov-izrek-v-tekmovalnih-nalogah#koraki-6
 besedilo: »Ploščina: $\dfrac{16 \cdot 15}{2} = 120$, torej $120\,\text{cm}^2$.« -/
-theorem koraki_6 :
-    dolz (0, 0) (8, 15) = 17 ∧ dolz (16, 0) (8, 15) = 17 ∧ dolz (0, 0) (16, 0) = 16 ∧
-      pl (lik {(0, 0), (16, 0), (8, 15)}) = 16 * 15 / 2 ∧ (16 : ℝ) * 15 / 2 = 120 := by
-  refine ⟨koren _ _ (by norm_num) (by norm_num), koren _ _ (by norm_num) (by norm_num),
-    koren _ _ (by norm_num) (by norm_num), ?_, by norm_num⟩
-  rw [pl_trik]; norm_num
+theorem koraki_6 (A B C : ℝ × ℝ) (hb : dolz A B = 17) (hc : dolz A C = 17) (ho : dolz B C = 16) :
+    pl (lik {A, B, C}) = 16 * 15 / 2 ∧ (16 : ℝ) * 15 / 2 = 120 := by
+  refine ⟨?_, by norm_num⟩
+  rw [pl_enakokrak A B C 17 8 15 (by norm_num) (by norm_num) (by norm_num) hb hc (by rw [ho]; norm_num)]
+  norm_num
+
+example := koraki_6 (8, 15) (0, 0) (16, 0) (koren _ _ (by norm_num) (by norm_num)) (koren _ _ (by norm_num) (by norm_num))
+  (koren _ _ (by norm_num) (by norm_num))
 
 /-! ## Drugače: Kot zgodba -/
 
@@ -881,14 +924,17 @@ example := kviz4 (!₂[24, 0]) (!₂[0, 7]) (!₂[0, 0]) (pravi_na_oseh 24 7)
 /-- Enakokrak trikotnik s krakoma 13 in osnovnico 10 (oglišča (0, 0), (10, 0), (5, 12)): višina 12, ploščina 60.
 trditev: MAT-TEK-OS/pitagorov-izrek-v-tekmovalnih-nalogah#kviz-5
 besedilo: »Polovica osnovnice $5$, višina $\sqrt{169 - 25} = 12$, ploščina $\dfrac{10 \cdot 12}{2} = 60\,\text{cm}^2$.« -/
-theorem kviz5 : (10 : ℝ) / 2 = 5 ∧ √((169 : ℝ) - 25) = 12 ∧
-    dolz (0, 0) (5, √(169 - 25)) = 13 ∧ dolz (10, 0) (5, √(169 - 25)) = 13 ∧ dolz (0, 0) (10, 0) = 10 ∧
-    pl (lik {(0, 0), (10, 0), (5, √(169 - 25))}) = 10 * 12 / 2 ∧ (10 : ℝ) * 12 / 2 = 60 := by
+theorem kviz5 (A B C : ℝ × ℝ) (hb : dolz A B = 13) (hc : dolz A C = 13) (ho : dolz B C = 10) :
+    (10 : ℝ) / 2 = 5 ∧ (13 : ℝ) ^ 2 = 169 ∧ (5 : ℝ) ^ 2 = 25 ∧ √((169 : ℝ) - 25) = 12 ∧
+      pl (lik {A, B, C}) = 10 * √(169 - 25) / 2 ∧ pl (lik {A, B, C}) = 10 * 12 / 2 ∧ (10 : ℝ) * 12 / 2 = 60 := by
   have h : √((169 : ℝ) - 25) = 12 := koren _ _ (by norm_num) (by norm_num)
-  rw [h]
-  refine ⟨by norm_num, rfl, koren _ _ (by norm_num) (by norm_num), koren _ _ (by norm_num) (by norm_num),
-    koren _ _ (by norm_num) (by norm_num), ?_, by norm_num⟩
-  rw [pl_trik]; norm_num
+  have p : pl (lik {A, B, C}) = 10 * 12 / 2 := by
+    rw [pl_enakokrak A B C 13 5 12 (by norm_num) (by norm_num) (by norm_num) hb hc (by rw [ho]; norm_num)]
+    norm_num
+  exact ⟨by norm_num, by norm_num, by norm_num, h, by rw [h, p], p, by norm_num⟩
+
+example := kviz5 (5, 12) (0, 0) (10, 0) (koren _ _ (by norm_num) (by norm_num)) (koren _ _ (by norm_num) (by norm_num))
+  (koren _ _ (by norm_num) (by norm_num))
 
 /-! ## Uvod -/
 

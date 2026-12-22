@@ -562,17 +562,25 @@ theorem napaka_ena_liha {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
   have h := lihe_stopnje G
   exact ⟨h, fun h1 => by rw [h1] at h; exact absurd h (by decide)⟩
 
-/-- Pogoste napake: med petimi povezavami dveh barv so vsaj ⌈5/2⌉ = 3 iste barve (ne le dve).
+/-- Pogoste napake: med petimi povezavami dveh barv so vsaj ⌈5/2⌉ = 3 iste barve (ne le dve). Trije sosedi B, C, D točke A po
+isti barvi že dajo enobarvni trikotnik med A, B, C, D; dva soseda ne zadoščata: v petkotniku z zvezdo ima točka dve polni
+povezavi, enobarvnega trikotnika pa ni.
 trditev: MAT-TEK-SS/grafi-in-barvanja#napaka-sibek-dirichlet
 besedilo: »Pravilno je vsaj $\left\lceil \frac{5}{2} \right\rceil = 3$, in prav tretji sosed omogoči trikotnik.« -/
-theorem napaka_sibek_dirichlet : ⌈(5 : ℚ) / 2⌉₊ = 3 ∧ (∀ f : Fin 5 → Fin 2, ∃ y, 3 ≤ #(univ.filter fun i => f i = y)) ∧
-    ∀ (G : SimpleGraph (Fin 6)) (A B C D : Fin 6), B ≠ C → C ≠ D → B ≠ D → G.Adj A B → G.Adj A C → G.Adj A D →
-      (∃ S, G.IsNClique 3 S) ∨ ∃ S, Gᶜ.IsNClique 3 S :=
-  ⟨tri_iste_barve.1, fun f => by
-    obtain ⟨y, hy⟩ := (dirichlet (by norm_num) f).1
-    exact ⟨y, by rw [← tri_iste_barve.1]; exact_mod_cast hy⟩, fun G _ _ _ _ _ _ _ _ _ _ => ram_6 G⟩
+theorem napaka_sibek_dirichlet {V : Type*} [DecidableEq V] (G : SimpleGraph V) {A B C D : V} (h1 : B ≠ C) (h2 : C ≠ D)
+    (h3 : B ≠ D) (hB : G.Adj A B) (hC : G.Adj A C) (hD : G.Adj A D) :
+    ⌈(5 : ℚ) / 2⌉₊ = 3 ∧ (∀ f : Fin 5 → Fin 2, ∃ y, 3 ≤ #(univ.filter fun i => f i = y)) ∧
+      (G.IsNClique 3 {A, B, C} ∨ G.IsNClique 3 {A, C, D} ∨ G.IsNClique 3 {A, B, D} ∨ Gᶜ.IsNClique 3 {B, C, D}) ∧
+      ∃ (H : SimpleGraph (Fin 5)) (P Q R : Fin 5), Q ≠ R ∧ H.Adj P Q ∧ H.Adj P R ∧
+        ¬ ((∃ S, H.IsNClique 3 S) ∨ ∃ S, Hᶜ.IsNClique 3 S) := by
+  refine ⟨tri_iste_barve.1, fun f => ?_, ?_, petkotnik, 0, 1, 4, by decide, by decide, by decide, not_or.mpr petkotnik_brez⟩
+  · obtain ⟨y, hy⟩ := (dirichlet (by norm_num) f).1
+    exact ⟨y, by rw [← tri_iste_barve.1]; exact_mod_cast hy⟩
+  · have := sosedi_a G hB hC hD h1 h2 h3
+    tauto
 
-example := napaka_sibek_dirichlet.2.2 (⊤ : SimpleGraph (Fin 6)) 0 1 2 3 (by decide) (by decide) (by decide) (by simp) (by simp) (by simp)
+example := napaka_sibek_dirichlet (graf fun x _ : Fin 4 => x = 0) (A := 0) (B := 1) (C := 2) (D := 3) (by decide) (by decide)
+  (by decide) (by decide) (by decide) (by decide)
 
 /-- Pogoste napake: pri nekaj barvanjih K₅ enobarvni trikotnik obstaja (vse polno), pri petkotniku z zvezdo pa ne.
 trditev: MAT-TEK-SS/grafi-in-barvanja#napaka-poskusi
@@ -824,38 +832,71 @@ theorem dva_kota (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] {S : Finset (Fin
   · exact two b c a c b a hbc h3 (cc hab.symm fun h => h1 h.symm) h3.symm (cc hac.symm fun h => h2 h.symm) bca cba
   · exact absurd ⟨cc hab h1, cc hac h2, cc hbc h3⟩ hm.2
 
-/-- V K₆ sta vedno vsaj dva enobarvna trikotnika: točka z r polnimi in 5 − r črtkanimi povezavami ima r(5 − r) ≤ 6 dvobarvnih
-kotov, skupaj jih je največ 36; trikotnik z dvema različnima barvama (p, q, r so barve stranic) ima natanko dva taka kota, zato
-je neenobarvnih največ 36/2 = 18, enobarvnih pa vsaj 20 − 18 = 2.
+/-- Pomožno: vsaka točka je vrh natanko r(5 − r) dvobarvnih kotov, kjer je r njena stopnja (število polnih povezav).
+pomozno -/
+theorem koti_v (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] (v : Fin 6) :
+    Gᶜ.degree v = 5 - G.degree v ∧ #((koti G).filter fun p => p.1 = v) = G.degree v * (5 - G.degree v) := by
+  have hd : Gᶜ.degree v = 5 - G.degree v := by
+    have := G.degree_compl v
+    rwa [Fintype.card_fin] at this
+  have h : (koti G).filter (fun p => p.1 = v) = ({v} : Finset (Fin 6)) ×ˢ (G.neighborFinset v ×ˢ Gᶜ.neighborFinset v) := by
+    ext ⟨a, x, y⟩
+    simp only [koti, mem_filter, Finset.mem_univ, true_and, mem_product, mem_singleton, SimpleGraph.mem_neighborFinset]
+    constructor
+    · rintro ⟨h, rfl⟩; exact ⟨rfl, h⟩
+    · rintro ⟨rfl, h⟩; exact ⟨h, rfl⟩
+  exact ⟨hd, by rw [h, card_product, card_product, card_singleton, one_mul, G.card_neighborFinset_eq_degree,
+    Gᶜ.card_neighborFinset_eq_degree, hd]⟩
+
+/-- Pomožno: neenobarvni trikotnik ima natanko dva dvobarvna kota.
+pomozno -/
+theorem dva_natanko (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] {S : Finset (Fin 6)} (hS : S ∈ neenobarvni G) :
+    #((koti G).filter fun p => {p.1, p.2.1, p.2.2} = S) = 2 := by
+  refine le_antisymm ?_ (dva_kota G hS)
+  obtain ⟨h3, hm⟩ := mem_filter.mp hS
+  obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := card_eq_three.mp (mem_powersetCard.mp h3).2
+  have hsub : ((koti G).filter fun p => {p.1, p.2.1, p.2.2} = ({a, b, c} : Finset (Fin 6))) ⊆
+      ({(a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)} : Finset (Fin 6 × Fin 6 × Fin 6)).filter
+        fun p => G.Adj p.1 p.2.1 ∧ ¬ G.Adj p.1 p.2.2 := by
+    rintro ⟨x, y, z⟩ hp
+    obtain ⟨hp, e⟩ := mem_filter.mp hp
+    obtain ⟨-, h1, h2⟩ := mem_filter.mp hp
+    dsimp only at h1 h2 e
+    rw [SimpleGraph.compl_adj] at h2
+    have hxy := h1.ne
+    have hyz : y ≠ z := by rintro rfl; exact h2.2 h1
+    have hx : x ∈ ({a, b, c} : Finset (Fin 6)) := by rw [← e]; simp
+    have hy : y ∈ ({a, b, c} : Finset (Fin 6)) := by rw [← e]; simp
+    have hz : z ∈ ({a, b, c} : Finset (Fin 6)) := by rw [← e]; simp
+    simp only [mem_insert, mem_singleton] at hx hy hz
+    refine mem_filter.mpr ⟨?_, h1, h2.2⟩
+    have := h2.1
+    rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;> rcases hz with rfl | rfl | rfl <;> simp_all
+  refine (card_le_card hsub).trans ?_
+  by_cases h1 : G.Adj a b <;> by_cases h2 : G.Adj a c <;> by_cases h3 : G.Adj b c <;>
+    simp [filter_insert, filter_singleton, h1, h2, h3, G.adj_comm b a, G.adj_comm c a, G.adj_comm c b, card_le_two]
+
+/-- V K₆ sta vedno vsaj dva enobarvna trikotnika: točka z r polnimi in 5 − r črtkanimi povezavami ima natanko r(5 − r) ≤ 6
+dvobarvnih kotov, skupaj jih je največ 36; vsak neenobarvni trikotnik ima natanko dva taka kota, zato je neenobarvnih največ
+36/2 = 18, enobarvnih pa vsaj 20 − 18 = 2.
 trditev: MAT-TEK-SS/grafi-in-barvanja#vsaj-dva
 besedilo: »Točka z $r$ polnimi in $5 - r$ črtkanimi povezavami ima $r(5 - r) \le 6$ takih parov, vseh skupaj je največ $6 \cdot 6 = 36$. Trikotnik, ki ni enobarven, ima natanko dva dvobarvna kota, zato je takih trikotnikov največ $\frac{36}{2} = 18$. Enobarvnih je vsaj $20 - 18 = 2$.« -/
 theorem vsaj_dva (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] :
-    (∀ v, Gᶜ.degree v = 5 - G.degree v ∧ G.degree v * (5 - G.degree v) ≤ 6) ∧ #(koti G) ≤ 6 * 6 ∧ 6 * 6 = 36 ∧
-      (∀ p q r : Bool, ¬ (p = q ∧ q = r) →
-        (if p ≠ q then 1 else 0) + (if q ≠ r then 1 else 0) + (if p ≠ r then 1 else 0) = 2) ∧
+    (∀ v, Gᶜ.degree v = 5 - G.degree v ∧ #((koti G).filter fun p => p.1 = v) = G.degree v * (5 - G.degree v) ∧
+        G.degree v * (5 - G.degree v) ≤ 6) ∧ #(koti G) ≤ 6 * 6 ∧ 6 * 6 = 36 ∧
+      (∀ S ∈ neenobarvni G, #((koti G).filter fun p => {p.1, p.2.1, p.2.2} = S) = 2) ∧
       #(neenobarvni G) ≤ 36 / 2 ∧ 36 / 2 = 18 ∧ 20 - 18 = 2 ∧
       2 ≤ #((powersetCard 3 univ).filter fun S => G.IsNClique 3 S ∨ Gᶜ.IsNClique 3 S) := by
-  have h1 : ∀ v, Gᶜ.degree v = 5 - G.degree v ∧ G.degree v * (5 - G.degree v) ≤ 6 := by
+  have h1 : ∀ v, G.degree v * (5 - G.degree v) ≤ 6 := by
     intro v
-    have hd := G.degree_compl v
     have hl := G.degree_lt_card_verts v
-    rw [Fintype.card_fin] at hd hl
-    refine ⟨by omega, ?_⟩
+    rw [Fintype.card_fin] at hl
     generalize G.degree v = r at hl
     interval_cases r <;> norm_num
   have h2 : #(koti G) ≤ 6 * 6 := by
-    have hsub : koti G ⊆ univ.biUnion fun v => ({v} : Finset (Fin 6)) ×ˢ (G.neighborFinset v ×ˢ Gᶜ.neighborFinset v) := by
-      rintro ⟨v, x, y⟩ hp
-      obtain ⟨-, h, h'⟩ := mem_filter.mp hp
-      refine mem_biUnion.mpr ⟨v, Finset.mem_univ v, ?_⟩
-      simp only [mem_product, mem_singleton, SimpleGraph.mem_neighborFinset]
-      exact ⟨trivial, h, h'⟩
-    refine (card_le_card hsub).trans (card_biUnion_le.trans ?_)
-    calc ∑ v, #(({v} : Finset (Fin 6)) ×ˢ (G.neighborFinset v ×ˢ Gᶜ.neighborFinset v)) ≤ ∑ _v : Fin 6, 6 := by
-          refine sum_le_sum fun v _ => ?_
-          rw [card_product, card_product, card_singleton, one_mul, G.card_neighborFinset_eq_degree,
-            Gᶜ.card_neighborFinset_eq_degree, (h1 v).1]
-          exact (h1 v).2
+    rw [card_eq_sum_card_fiberwise (f := fun p => p.1) (t := univ) fun _ _ => Finset.mem_coe.mpr (Finset.mem_univ _)]
+    calc ∑ v, #((koti G).filter fun p => p.1 = v) ≤ ∑ _v : Fin 6, 6 :=
+          sum_le_sum fun v _ => by rw [(koti_v G v).2]; exact h1 v
       _ = 6 * 6 := by simp
   have h3 : #(neenobarvni G) * 2 ≤ #(koti G) := by
     calc #(neenobarvni G) * 2 = ∑ _S ∈ neenobarvni G, 2 := by simp
@@ -867,11 +908,11 @@ theorem vsaj_dva (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] :
     fun S => G.IsNClique 3 S ∨ Gᶜ.IsNClique 3 S
   rw [dvajset_trojk.1, dvajset_trojk.2] at h4
   have h5 : #(neenobarvni G) ≤ 18 := by omega
-  refine ⟨h1, h2, rfl, by decide, h5, rfl, rfl, ?_⟩
+  refine ⟨fun v => ⟨(koti_v G v).1, (koti_v G v).2, h1 v⟩, h2, rfl, fun S hS => dva_natanko G hS, h5, rfl, rfl, ?_⟩
   rw [neenobarvni] at h5
   omega
 
-example := (vsaj_dva (⊤ : SimpleGraph (Fin 6))).2.2.2.1 true false false (by decide)
+example := (vsaj_dva (graf fun x y : Fin 6 => x = 0 && y = 1)).2.2.2.1 {0, 1, 2} (by decide +kernel)
 
 /-! ## Preveri se -/
 

@@ -267,7 +267,7 @@ theorem postopek_se_konca (Q : ℕ → ℤ) (h0 : ∀ n, 0 ≤ Q n) :
   have := h0 0
   omega
 
-example := (postopek_se_konca (fun _ => 0) (fun _ => le_rfl)).2.2 0 (by simp)
+example := (postopek_se_konca (fun n => max 0 (3 - n)) (fun _ => le_max_left _ _)).2.2 3 (by decide)
 
 /-- Razlaga (premisli): 1; 0,5; 0,25; 0,125; … pada v nedogled, čeprav noben člen ni negativen.
 trditev: MAT-TEK-SS/invariante-in-monovariante#realno-pada-v-nedogled
@@ -335,6 +335,44 @@ theorem razlika_soda (a b v : ℤ) : Even (a + b - |a - b|) ∧ (Even (v - (a + 
   have h := (parnost_vsote.1 a b).1
   refine ⟨⟨min a b, by omega⟩, ?_⟩
   rw [Int.even_iff, Int.even_iff]; omega
+
+/-- Primer 1, korak 3: vsaka poteza zmanjša število števil na tabli za 1, zato po 9 potezah iz 1, …, 10 ostane eno samo število
+x, vsota je kar x in je liha, ker je bila liha vsota na začetku.
+trditev: MAT-TEK-SS/invariante-in-monovariante#po-devetih-potezah
+besedilo: »Po $9$ potezah je vsota kar zadnje število. Biti mora liho, kot je bila vsota na začetku.« -/
+theorem po_devetih_potezah (s : ℕ → Multiset ℤ) (h0 : s 0 = tabla 10) (h : ∀ n < 9, Poteza (s n) (s (n + 1))) :
+    (∀ u v, Poteza u v → u.card = v.card + 1) ∧ Odd (s 0).sum ∧ ∃ x, s 9 = {x} ∧ (s 9).sum = x ∧ Odd x := by
+  have key : ∀ u v, Poteza u v → u.card = v.card + 1 := by
+    rintro u v ⟨a, b, r, rfl, rfl⟩; simp
+  have h1 : ∀ n ≤ 9, (s n).card + n = 10 ∧ (s n).sum % 2 = 1 := by
+    intro n
+    induction n with
+    | zero => intro _; rw [h0]; decide
+    | succ n ih =>
+      intro hn
+      have := ih (by omega)
+      have := key _ _ (h n (by omega))
+      have := parnost_vsote.2 _ _ (h n (by omega))
+      omega
+  obtain ⟨x, hx⟩ := Multiset.card_eq_one.mp (show (s 9).card = 1 by have := h1 9 le_rfl; omega)
+  have h2 := (h1 9 le_rfl).2
+  rw [hx, Multiset.sum_singleton] at h2
+  exact ⟨key, Int.odd_iff.mpr (h1 0 (by norm_num)).2, x, hx, by rw [hx, Multiset.sum_singleton], Int.odd_iff.mpr h2⟩
+
+example := po_devetih_potezah (fun n => ([tabla 10, {1, 1, 4, 5, 6, 7, 8, 9, 10}, {1, 1, 1, 6, 7, 8, 9, 10},
+    {1, 1, 1, 1, 8, 9, 10}, {1, 1, 1, 1, 1, 10}, {0, 1, 1, 1, 10}, {0, 0, 1, 10}, {0, 1, 10}, {1, 10}, {9}] :
+    List (Multiset ℤ)).getD n 0) rfl (by
+  intro n hn
+  interval_cases n
+  · exact ⟨2, 3, {1, 4, 5, 6, 7, 8, 9, 10}, by decide, by decide⟩
+  · exact ⟨4, 5, {1, 1, 6, 7, 8, 9, 10}, by decide, by decide⟩
+  · exact ⟨6, 7, {1, 1, 1, 8, 9, 10}, by decide, by decide⟩
+  · exact ⟨8, 9, {1, 1, 1, 1, 10}, by decide, by decide⟩
+  · exact ⟨1, 1, {1, 1, 1, 10}, by decide, by decide⟩
+  · exact ⟨1, 1, {0, 1, 10}, by decide, by decide⟩
+  · exact ⟨0, 0, {1, 10}, by decide, by decide⟩
+  · exact ⟨0, 1, {10}, by decide, by decide⟩
+  · exact ⟨1, 10, 0, by decide, by decide⟩)
 
 /-- Primer 1, odgovor: katero koli zaporedje potez iz 1, …, 10, ki pusti eno število, pusti liho število, torej ne 0.
 trditev: MAT-TEK-SS/invariante-in-monovariante#primer-1-odgovor
@@ -464,7 +502,12 @@ theorem konec_urejanja (l : List ℕ) :
     fun h => ⟨urejen_ko_ni_zamenjave l h, urejen_brez_inverzij l (urejen_ko_ni_zamenjave l h)⟩⟩
 
 example := And.intro ((konec_urejanja [2, 1]).1 [1, 2] ⟨[], 2, 1, [], by norm_num, rfl, rfl⟩)
-  (And.intro ((konec_urejanja [2, 1]).2.1 0 _ (.nic _)) ((konec_urejanja []).2.2 (by rintro l' ⟨p, a, b, s, -, h, -⟩; simp at h)))
+  (And.intro ((konec_urejanja [2, 1]).2.1 1 [1, 2] (.se (.nic _) ⟨[], 2, 1, [], by norm_num, rfl, rfl⟩))
+    ((konec_urejanja [1, 2]).2.2 (by
+      rintro l' ⟨p, a, b, s, hab, h, -⟩
+      have := zamenjava _ _ ⟨p, a, b, s, hab, rfl, rfl⟩
+      rw [← h] at this
+      simp [inverzije] at this)))
 
 /-- Primer 2, odgovor: če se urejanje dlet (kakor koli izbira pare) konča po k zamenjavah, je k = 6; nobeno urejanje ni daljše
 od 6 zamenjav in vsako se da nadaljevati do konca.
@@ -600,8 +643,8 @@ inductive Pec : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ → Prop
   | bc (b s c) : 1 ≤ b → 1 ≤ c → Pec (b, s, c) (b - 1, s + 2, c - 1)
   | sc (b s c) : 1 ≤ s → 1 ≤ c → Pec (b, s, c) (b + 2, s - 1, c - 1)
 
-/-- Primer 4, koraka 1 in 2: pri vsaki potezi ostane ena razlika enaka, drugi dve se spremenita za 3; deljivost razlik s 3 se
-ohrani.
+/-- Primer 4, korak 2: pri vsaki potezi se ohrani, ali je posamezna razlika deljiva s 3 (za koliko se razlike spremenijo, pove
+`razlike_vseh_potez`).
 trditev: MAT-TEK-SS/invariante-in-monovariante#razlike-mod-3
 besedilo: »Zato se pri nobeni razliki ne spremeni, ali je deljiva s $3$. To je invarianta.« -/
 theorem razlike_mod_3 (u v : ℤ × ℤ × ℤ) (h : Pec u v) :
@@ -618,6 +661,20 @@ besedilo: »Pri potezi bela in siva → dve črni se števila spremenijo za $-1$
 theorem bela_in_siva (b s c : ℤ) :
     (b - 1) - (s - 1) = b - s ∧ (c + 2) - (b - 1) = (c - b) + 3 ∧ (c + 2) - (s - 1) = (c - s) + 3 := by
   refine ⟨by ring, by ring, by ring⟩
+
+/-- Primer 4, korak 1: pri vsaki od treh potez ostane razlika barv, ki ju poteza porabi, enaka, razliki s tretjo barvo (ki ji doda
+dve ploščici) pa se spremenita za 3.
+trditev: MAT-TEK-SS/invariante-in-monovariante#razlike-vseh-potez
+besedilo: »Enako velja za drugi dve potezi.« -/
+theorem razlike_vseh_potez (u v : ℤ × ℤ × ℤ) (h : Pec u v) :
+    (v.2.2 = u.2.2 + 2 ∧ v.1 - v.2.1 = u.1 - u.2.1 ∧ v.2.2 - v.1 = u.2.2 - u.1 + 3 ∧ v.2.2 - v.2.1 = u.2.2 - u.2.1 + 3) ∨
+      (v.2.1 = u.2.1 + 2 ∧ v.1 - v.2.2 = u.1 - u.2.2 ∧ v.2.1 - v.1 = u.2.1 - u.1 + 3 ∧
+        v.2.1 - v.2.2 = u.2.1 - u.2.2 + 3) ∨
+      (v.1 = u.1 + 2 ∧ v.2.1 - v.2.2 = u.2.1 - u.2.2 ∧ v.1 - v.2.1 = u.1 - u.2.1 + 3 ∧
+        v.1 - v.2.2 = u.1 - u.2.2 + 3) := by
+  cases h <;> dsimp only <;> omega
+
+example := razlike_vseh_potez _ _ (Pec.bc 13 15 17 (by norm_num) (by norm_num))
 
 /-- Primer 4, odgovor: začetne razlike 2, 2, 4 niso deljive s 3 in nikoli ne bodo; ker bi bila na cilju ena razlika 0,
 stanje z vsemi ploščicami iste barve (dve barvi z 0 ploščicami) ni dosegljivo.
@@ -749,12 +806,15 @@ theorem kviz_sto_dlet (l : List ℕ) (hl : l.length = 100) (h : l.Pairwise (· >
 example := kviz_sto_dlet ((List.range 100).reverse) (by simp) (by
   rw [List.pairwise_reverse]; exact List.pairwise_lt_range) 0 _ (.nic _)
 
-/-- Preveri se: pri n = 11 je vsota 1 + … + n soda (66), pri n = 10 liha (55), pri n = 12 pa soda (78): odloča parnost vsote.
+/-- Preveri se: ničla je mogoča le pri sodi vsoti 1 + … + n. Parnost n ne odloča: n = 10 in n = 12 sta soda, vsota pa je pri
+n = 10 liha (55), pri n = 12 soda (78); pri lihem n = 11 je vsota že soda (66).
 trditev: MAT-TEK-SS/invariante-in-monovariante#kviz-parnost-vsote
 besedilo: »Ne gre za parnost števila $n$, ampak za parnost vsote $1 + 2 + \dots + n$. Pri $n = 11$ je vsota že soda.« -/
 theorem kviz_parnost_vsote :
-    (∀ n, Relation.ReflTransGen Poteza (tabla n) {0} → Even (tabla n).sum) ∧ Odd 11 ∧ Even (tabla 11).sum := by
-  refine ⟨fun n h => ?_, by decide, by decide⟩
+    (∀ n, Relation.ReflTransGen Poteza (tabla n) {0} → Even (tabla n).sum) ∧
+      (Even 10 ∧ (tabla 10).sum = 55 ∧ Odd (tabla 10).sum) ∧ (Even 12 ∧ (tabla 12).sum = 78 ∧ Even (tabla 12).sum) ∧
+      Odd 11 ∧ (tabla 11).sum = 66 ∧ Even (tabla 11).sum := by
+  refine ⟨fun n h => ?_, by decide, by decide, by decide⟩
   have := parnost_zaporedja h
   rw [Int.even_iff, this]; rfl
 

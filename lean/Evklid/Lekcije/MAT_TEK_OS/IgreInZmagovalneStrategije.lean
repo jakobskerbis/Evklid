@@ -9,7 +9,8 @@ nasprotnika, kar koli igralec na potezi naredi. Obe oznaki sta za igralca na pot
 zmanjša neko naravno število m. Igra z udarci/žetoni je `Jem k` (položaj je, koliko jih je še ostalo, poteza vzame 1 do k),
 dva kupčka sta par števil (`Kup`), tipke so množica še prostih tipk (`Tipka`).
 Ni v Leanu: zgodovina (Bouton, Zermelo), simulacija, risba premice, analogiji z dobami in odmevom, šah in igre z remijem,
-splošno Boutonovo pravilo z dvojiškim zapisom (dokazan je primer dveh kupčkov), nasveti; vprašanja in ponujeni odgovori.
+splošno Boutonovo pravilo z dvojiškim zapisom (dokazan je primer dveh kupčkov), simetrija na plošči (Povzetek jo omenja;
+dokazana je vrsta tipk), nasveti; vprašanja in ponujeni odgovori.
 -/
 module
 
@@ -304,36 +305,41 @@ example := dvanajst_udarcev.2.2 12 11 (by norm_num) ⟨1, by norm_num⟩
 
 /-! ## Razlaga 2 do 5: splošna pravila -/
 
-/-- Pravilo za Z (zadnja poteza zmaga): Z natanko tedaj, ko obstaja poteza v P.
+/-- Pravilo za Z (z pove, ali zadnja poteza izgubi): poteza v P vedno da Z; če poteza obstaja ali če zadnja poteza zmaga, velja
+tudi obratno. (Kadar zadnja poteza izgubi, je položaj brez poteze Z, čeprav poteze v P ni.)
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#pravilo-z
 besedilo: »Položaj je **zmagovalni (Z)**, če obstaja *vsaj ena* poteza, ki nasprotniku pusti položaj **P**.« -/
-theorem pravilo_Z {α : Type} (r : α → α → Prop) (a : α) :
-    Dobi r False a ↔ ∃ b, r a b ∧ Izgubi r False b := by
-  constructor
-  · intro h
-    cases h with
-    | konec _ hz _ => exact hz.elim
-    | poteza _ b hab hn h => exact ⟨b, hab, hn, h⟩
-  · rintro ⟨b, hab, hb⟩; exact dobi_iz hab hb
+theorem pravilo_Z {α : Type} (r : α → α → Prop) (z : Prop) (a : α) :
+    ((∃ b, r a b ∧ Izgubi r z b) → Dobi r z a) ∧
+      (((∃ b, r a b) ∨ ¬ z) → (Dobi r z a ↔ ∃ b, r a b ∧ Izgubi r z b)) := by
+  refine ⟨fun ⟨b, h, hb⟩ => dobi_iz h hb, fun hb => ⟨fun h => ?_, fun ⟨b, h, hb⟩ => dobi_iz h hb⟩⟩
+  cases h with
+  | konec _ hz h => exact hb.elim (fun ⟨b, hb⟩ => (h b hb).elim) fun hn => (hn hz).elim
+  | poteza _ b hab hn h => exact ⟨b, hab, hn, h⟩
 
-/-- Pravilo za P: P natanko tedaj, ko vse poteze vodijo v Z; položaj brez poteze je P, kadar zadnja poteza zmaga.
+example := (pravilo_Z (Jem 2) True 4).2 (Or.inl ⟨3, 1, by norm_num⟩)
+
+/-- Pravilo za P (z pove, ali zadnja poteza izgubi): če poteza obstaja ali če zadnja poteza zmaga, je P natanko tedaj, ko vse
+poteze vodijo v Z; položaj brez poteze je P natanko tedaj, ko zadnja poteza zmaga.
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#pravilo-p
 besedilo: »Položaj je **izgubljen (P)**, če *vse* poteze vodijo v položaje **Z**. Tudi položaj brez poteze je **P**, kadar zmaga tisti, ki naredi zadnjo potezo.« -/
-theorem pravilo_P {α : Type} (r : α → α → Prop) (a : α) :
-    (Izgubi r False a ↔ ∀ b, r a b → Dobi r False b) ∧ ((∀ b, ¬ r a b) → Izgubi r False a) :=
-  ⟨⟨fun h => h.2, fun h => ⟨False.elim, h⟩⟩, fun h => ⟨False.elim, fun c hc => (h c hc).elim⟩⟩
+theorem pravilo_P {α : Type} (r : α → α → Prop) (z : Prop) (a : α) :
+    (((∃ b, r a b) ∨ ¬ z) → (Izgubi r z a ↔ ∀ b, r a b → Dobi r z b)) ∧
+      ((∀ b, ¬ r a b) → (Izgubi r z a ↔ ¬ z)) :=
+  ⟨fun hb => ⟨fun h => h.2, fun h => ⟨fun hz => hb.elim id fun hn => (hn hz).elim, h⟩⟩,
+    fun h => ⟨fun hI hz => let ⟨c, hc⟩ := hI.1 hz; h c hc, fun hn => ⟨fun hz => (hn hz).elim, fun c hc => (h c hc).elim⟩⟩⟩
 
-example := (pravilo_P (Jem 2) 0).2 ostanek_0.1
+example := (pravilo_P (Jem 2) False 0).2 ostanek_0.1
 
 /-- Razlaga: obstaja navodilo s, ki v vsakem položaju Z naredi potezo v položaj P; po vsakem nasprotnikovem odgovoru je
-igralec spet v Z, zato navodilo vedno deluje.
+igralec spet v Z. (Da se igra konča, ta izrek ne trdi; v igri, ki se lahko vrača, tako navodilo še ne zagotovi zmage.)
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#strategija
 besedilo: »**Strategija** je navodilo, kaj narediti v vsakem položaju. Zmagovalna strategija pomeni: nasprotniku vedno puščaj položaje **P**.« -/
 theorem strategija {α : Type} (r : α → α → Prop) : ∃ s : α → α, ∀ a, Dobi r False a →
     r a (s a) ∧ Izgubi r False (s a) ∧ ∀ c, r (s a) c → Dobi r False c := by
   classical
   refine ⟨fun a => if h : ∃ b, r a b ∧ Izgubi r False b then h.choose else a, fun a ha => ?_⟩
-  have h := (pravilo_Z r a).mp ha
+  have h := ((pravilo_Z r False a).2 (Or.inr id)).mp ha
   simp only [dite_eq_left h]
   exact ⟨h.choose_spec.1, h.choose_spec.2, h.choose_spec.2.2⟩
 
@@ -577,15 +583,17 @@ theorem primer4_polozaji (n : ℕ) (hn : n ≤ 22) :
 
 example := primer4_polozaji 21 (by norm_num)
 
-/-- Primer 4, rešitev: prvi zmaga z enim udarcem; iz položaja P (razen 1) po dopolnitvi do 4 spet P, na koncu ostane 1.
+/-- Primer 4, rešitev: prvi zmaga z enim udarcem; iz položaja P (razen 1) po dopolnitvi do 4 spet P, po petih krogih ostane 1.
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#primer-4-resitev
 besedilo: »Da. Iz $22$ zaigra $22 - 21 = 1$ udarec in nasprotniku pusti $21$, ki je položaj **P**. Nato vsakič dopolni do $4$; nasprotniku na koncu ostane en sam udarec.« -/
 theorem primer4_resitev : Dobi (Jem 3) True 22 ∧ 22 - 21 = 1 ∧ Jem 3 22 21 ∧ Izgubi (Jem 3) True 21 ∧
-    (∀ a b, 4 < a → Jem 3 a b → Jem 3 b (a - 4)) ∧ 21 - 4 * 5 = 1 := by
+    (∀ a b, 4 < a → Jem 3 a b → Jem 3 b (a - 4) ∧ (Izgubi (Jem 3) True a → Izgubi (Jem 3) True (a - 4))) ∧
+    21 - 4 * 5 = 1 := by
   refine ⟨(jem_poraz 3 22 (by norm_num)).2.mpr (by norm_num), rfl, ⟨1, by norm_num⟩,
     (jem_poraz 3 21 (by norm_num)).1.mpr (by norm_num), ?_, rfl⟩
   rintro a b ha ⟨j, h1, h2, h3⟩
-  exact ⟨4 - j, by omega, by omega, by omega⟩
+  rw [(jem_poraz 3 a (by norm_num)).1, (jem_poraz 3 (a - 4) (by norm_num)).1]
+  exact ⟨⟨4 - j, by omega, by omega, by omega⟩, by omega⟩
 
 example := primer4_resitev.2.2.2.2.1 21 19 (by norm_num) ⟨2, by norm_num⟩
 
@@ -606,27 +614,30 @@ theorem veckratniki_k : Dobi (Jem 3) False 3 ∧ 3 + 1 = 4 ∧ Izgubi (Jem 3) Fa
 
 example := veckratniki_k.2.2.2.1 2 (by decide)
 
-/-- Pogoste napake 3: iz 3 (največ 2) lahko greš v Z, a 3 ni Z; pravilni pravili kot ↔.
+/-- Pogoste napake 3: iz 3 (največ 2) lahko greš v Z, a 3 ni Z; pravilni pravili kot ↔, najsi zadnja poteza zmaga ali izgubi
+(če izgubi, za položaje, v katerih je še kaka poteza).
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#obrnjeni-pravili
 besedilo: »Položaj ni zmagovalni, če lahko greš v **Z**. Zmagovalni je, če lahko greš v **P**; izgubljen je šele, če *vse* poteze vodijo v **Z**.« -/
 theorem obrnjeni_pravili : (Jem 2 3 2 ∧ Dobi (Jem 2) False 2 ∧ ¬ Dobi (Jem 2) False 3) ∧
-    ∀ (α : Type) (r : α → α → Prop) (a : α), (Dobi r False a ↔ ∃ b, r a b ∧ Izgubi r False b) ∧
-      (Izgubi r False a ↔ ∀ b, r a b → Dobi r False b) :=
+    ∀ (α : Type) (r : α → α → Prop) (z : Prop) (a : α), ((∃ b, r a b) ∨ ¬ z) →
+      (Dobi r z a ↔ ∃ b, r a b ∧ Izgubi r z b) ∧ (Izgubi r z a ↔ ∀ b, r a b → Dobi r z b) :=
   ⟨⟨⟨1, by norm_num⟩, ostanek_1_2.2.2.2, fun h => ne_oboje h ostanek_3.2.2.2⟩,
-    fun _ r a => ⟨pravilo_Z r a, (pravilo_P r a).1⟩⟩
+    fun _ r z a h => ⟨(pravilo_Z r z a).2 h, (pravilo_P r z a).1 h⟩⟩
 
-example := obrnjeni_pravili.2 ℕ (Jem 2) 3
+example := obrnjeni_pravili.2 ℕ (Jem 2) True 3 (Or.inl ⟨2, 1, by norm_num⟩)
 
 /-! ## Povzetek -/
 
-/-- Povzetek: pravili za Z in P (zadnja poteza zmaga).
+/-- Povzetek: pravili za Z in P, najsi zadnja poteza zmaga ali izgubi (z); položaj brez poteze je P natanko tedaj, ko zadnja
+poteza zmaga.
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#povzetek-pravili
 besedilo: »**Z**: obstaja poteza v **P**. **P**: vse poteze vodijo v **Z** (ali poteze ni, če zadnja poteza zmaga).« -/
-theorem povzetek_pravili {α : Type} (r : α → α → Prop) (a : α) :
-    (Dobi r False a ↔ ∃ b, r a b ∧ Izgubi r False b) ∧ (Izgubi r False a ↔ ∀ b, r a b → Dobi r False b) :=
-  ⟨pravilo_Z r a, (pravilo_P r a).1⟩
+theorem povzetek_pravili {α : Type} (r : α → α → Prop) (z : Prop) (a : α) :
+    (((∃ b, r a b) ∨ ¬ z) → (Dobi r z a ↔ ∃ b, r a b ∧ Izgubi r z b) ∧ (Izgubi r z a ↔ ∀ b, r a b → Dobi r z b)) ∧
+      ((∀ b, ¬ r a b) → (Izgubi r z a ↔ ¬ z)) :=
+  ⟨fun h => ⟨(pravilo_Z r z a).2 h, (pravilo_P r z a).1 h⟩, (pravilo_P r z a).2⟩
 
-example := (povzetek_pravili (Jem 2) 3).2.mp ostanek_3.2.2.2 2 ⟨1, by norm_num⟩
+example := ((povzetek_pravili (Jem 2) False 3).1 (Or.inr id)).2.mp ostanek_3.2.2.2 2 ⟨1, by norm_num⟩
 
 /-- Povzetek: jemanje 1 do k, zadnji zmaga.
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#povzetek-zmaga
@@ -661,14 +672,27 @@ theorem povzetek_kupcka (a b : ℕ) : Izgubi Kup False (a, a) ∧
 
 example := (povzetek_kupcka 9 6).2 (by norm_num)
 
-/-- Povzetek: v vrsti n ≥ 1 tipk prvi vedno zmaga: zasede sredino (tipko ali par) in zrcali.
+/-- Povzetek: v vrsti n ≥ 1 tipk prvi vedno zmaga. Poteza B v sredino (srednja tipka ali srednji par) pusti simetričen položaj,
+ki je P za drugega; na vsako potezo iz simetričnega položaja obstaja (zrcalna) poteza nazaj v simetričen položaj.
 trditev: MAT-TEK-OS/igre-in-zmagovalne-strategije#povzetek-sredina
-besedilo: »Simetrija na vrsti ali plošči: zasedi sredino, nato zrcali.« -/
-theorem povzetek_sredina (n : ℕ) (hn : 1 ≤ n) : Dobi Tipka False (Icc 1 n) := by
+besedilo: »zasedi sredino, nato zrcali.« -/
+theorem povzetek_sredina (n : ℕ) (hn : 1 ≤ n) : Dobi Tipka False (Icc 1 n) ∧
+    ∃ B, Tipka (Icc 1 n) B ∧ (B = (Icc 1 n).erase ((n + 1) / 2) ∨ B = ((Icc 1 n).erase (n / 2)).erase (n / 2 + 1)) ∧
+      Simetricno n B ∧ Izgubi Tipka False B ∧ ∀ A C, Simetricno n A → Tipka A C → ∃ D, Tipka C D ∧ Simetricno n D := by
+  have odg : ∀ A C, Simetricno n A → Tipka A C → ∃ D, Tipka C D ∧ Simetricno n D := by
+    rintro A C hA (⟨t, ht, rfl⟩ | ⟨t, ht, ht', rfl⟩)
+    · exact ⟨_, Or.inl ⟨_, (zrcalo_ena n t A hA ht).1, rfl⟩, (zrcalo_ena n t A hA ht).2⟩
+    · obtain ⟨h1, h2, h3, h4⟩ := zrcalo_dve n t A hA ht ht'
+      exact ⟨_, Or.inr ⟨n - t, h1, h3 ▸ h2, rfl⟩, h3 ▸ h4⟩
   rcases Nat.even_or_odd' n with ⟨k, rfl | rfl⟩
-  · exact dobi_iz (Or.inr ⟨k, by rw [mem_Icc]; omega, by rw [mem_Icc]; omega, rfl⟩)
-      (simetricno_izgubi _ _ (sredina k).2)
-  · exact dobi_iz (Or.inl ⟨k + 1, by rw [mem_Icc]; omega, rfl⟩) (simetricno_izgubi _ _ (sredina k).1)
+  · have hB : Tipka (Icc 1 (2 * k)) (((Icc 1 (2 * k)).erase k).erase (k + 1)) :=
+      Or.inr ⟨k, by rw [mem_Icc]; omega, by rw [mem_Icc]; omega, rfl⟩
+    have hP := simetricno_izgubi _ _ (sredina k).2
+    exact ⟨dobi_iz hB hP, _, hB, Or.inr (by rw [show 2 * k / 2 = k by omega]), (sredina k).2, hP, odg⟩
+  · have hB : Tipka (Icc 1 (2 * k + 1)) ((Icc 1 (2 * k + 1)).erase (k + 1)) :=
+      Or.inl ⟨k + 1, by rw [mem_Icc]; omega, rfl⟩
+    have hP := simetricno_izgubi _ _ (sredina k).1
+    exact ⟨dobi_iz hB hP, _, hB, Or.inl (by rw [show (2 * k + 1 + 1) / 2 = k + 1 by omega]), (sredina k).1, hP, odg⟩
 
 example := povzetek_sredina 15 (by norm_num)
 
@@ -683,7 +707,8 @@ theorem natanko_ena_oznaka {α : Type} (r : α → α → Prop) (m : α → ℕ)
       (Izgubi r False a ↔ ¬ ∃ b, r a b ∧ Izgubi r False b) := by
   have h : Dobi r False a ↔ ¬ Izgubi r False a :=
     ⟨ne_oboje, fun h => (dobi_ali_izgubi r False m hm a).resolve_right h⟩
-  exact ⟨h, pravilo_Z r a, by rw [← pravilo_Z, h, not_not]⟩
+  have hZ := (pravilo_Z r False a).2 (Or.inr id)
+  exact ⟨h, hZ, by rw [← hZ, h, not_not]⟩
 
 example := natanko_ena_oznaka (Jem 2) id (jem_manj 2) 10
 

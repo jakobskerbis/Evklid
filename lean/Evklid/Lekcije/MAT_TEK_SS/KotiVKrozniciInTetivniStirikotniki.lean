@@ -11,7 +11,7 @@ produkt negativen. »A, B, C, D so na isti krožnici« je `Cospherical`. Nožiš
 (`noz`, `vis`), da sta res to, povesta `noz_je`, `vis_je`.
 Ni v Leanu: zgodba o napravi CT in detektorju, risbe, simulacija, analogija z nogometašem (primerjava kotov znotraj in zunaj
 kroga); besedila nalog in vprašanj kviza ter koraki, ki so del vprašanja (Lukova koraka 1 in 2, razvrščanje); strategija in
-navodila; dokaz izreka po primerih lege središča (izrek je dokazan za vsako lego naenkrat).
+navodila; približevanje točke P oglišču A kot gibanje (dokazan je končni kot med tangento in tetivo); dokaz izreka po primerih lege središča (izrek je dokazan za vsako lego naenkrat).
 -/
 module
 
@@ -275,6 +275,64 @@ theorem manjsi_lok (s : Sphere ℂ) (hr : 0 < s.radius) (a b r p : ℝ) (h1 : a 
   exact ⟨rfl, by ring, fun h => by rw [h]; norm_num, by norm_num⟩
 
 example := manjsi_lok k₁ k₁_r 0 80 30 200 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Obrat Talesovega izreka: če D in E vidita AB pod pravim kotom, ležita na krožnici s premerom AB.
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#tales-obrat
+besedilo: »Dva prava kota nad isto daljico dasta krožnico, ki ima to daljico za premer« -/
+theorem tales_obrat (A B D E : ℂ) (hD : kot A D B = 90) (hE : kot A E B = 90) :
+    (Sphere.ofDiameter A B).IsDiameter A B ∧ D ∈ Sphere.ofDiameter A B ∧ E ∈ Sphere.ofDiameter A B ∧
+    Cospherical ({A, B, D, E} : Set ℂ) := by
+  have hs : ∀ N : ℂ, kot A N B = 90 → N ∈ Sphere.ofDiameter A B := by
+    intro N hN
+    rw [← Sphere.angle_eq_pi_div_two_iff_mem_sphere_ofDiameter, (kot_iff _ _ _ _).1 hN]; ring
+  have hdi := Sphere.isDiameter_ofDiameter A B
+  refine ⟨hdi, hs _ hD, hs _ hE, (Sphere.ofDiameter A B).center, (Sphere.ofDiameter A B).radius, fun q hq => ?_⟩
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq
+  rcases hq with rfl | rfl | rfl | rfl
+  · exact hdi.left_mem
+  · exact hdi.right_mem
+  · exact hs _ hD
+  · exact hs _ hE
+
+example := tales_obrat 1 (-1) Complex.I (-Complex.I)
+  ((tales k₁ k₁_r 1 (-1) Complex.I ⟨by simp [mem_sphere, k₁], by simp [k₁]⟩ (by simp [mem_sphere, k₁])).2)
+  ((tales k₁ k₁_r 1 (-1) (-Complex.I) ⟨by simp [mem_sphere, k₁], by simp [k₁]⟩ (by simp [mem_sphere, k₁])).2)
+
+/-- Kot med tangento in tetivo: A = T s a, B = T s b, tangenta v A ima smer a + 90 (pravokotna na polmer), točka na njej je
+A + k·e(a + 90), k > 0, na isti strani kot lok AB; P je na drugem loku (z druge strani tetive).
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#tangenta-tetiva
+besedilo: »Kot med tangento v $A$ in tetivo $AB$ je zato enak obodnemu kotu nad tetivo $AB$ z druge strani.« -/
+theorem tangenta_tetiva (s : Sphere ℂ) (hr : 0 < s.radius) (a b p k : ℝ) (h1 : a < b) (h2 : b < p) (h3 : p < a + 360) (hk : 0 < k) :
+    inner ℝ (k • e (a + 90)) (T s a - s.center) = 0 ∧
+    kot (T s a + k • e (a + 90)) (T s a) (T s b) = kot (T s a) (T s p) (T s b) := by
+  constructor
+  · have : e (a + 90) = Complex.I * e a := by
+      rw [e, e, show ((((a + 90) * π / 180 : ℝ) : ℂ)) * Complex.I = ((a * π / 180 : ℝ) : ℂ) * Complex.I + π / 2 * Complex.I by
+        push_cast; ring, Complex.exp_add, Complex.exp_pi_div_two_mul_I, mul_comm]
+    rw [T, add_sub_cancel_left, real_inner_smul_left, real_inner_smul_right, this, Complex.inner]
+    simp; right; right; ring
+  · obtain ⟨c, hc, e2⟩ := krak s hr b (a + 360) (by linarith) (by linarith)
+    rw [T_360] at e2
+    have hv : |a + 90 - ((b + (a + 360)) / 2 - 90)| = (b - a) / 2 := by
+      rw [abs_of_neg (by linarith)]; ring
+    rw [obodni s hr a b p h1 h2 h3, kot_iff, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, add_sub_cancel_left, e2,
+      InnerProductGeometry.angle_smul_left_of_pos _ _ hk, InnerProductGeometry.angle_smul_right_of_pos _ _ hc,
+      kot_e _ _ (by rw [hv]; linarith), hv]
+
+example := tangenta_tetiva k₁ k₁_r 0 80 200 1 (by norm_num) (by norm_num) (by norm_num) one_pos
+
+/-- Premisli: nad lokom 80° je obodni kot za vsako lego P 40° in kot med tangento v A in tetivo AB prav tako 40°.
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#tangenta-stirideset
+besedilo: »Ko $P$ doseže $A$, kot med tangento in tetivo $AB$ meri prav tako $40^\circ$.« -/
+theorem tangenta_stirideset (s : Sphere ℂ) (hr : 0 < s.radius) (a k : ℝ) (hk : 0 < k) :
+    (∀ p, a + 80 < p → p < a + 360 → kot (T s a) (T s p) (T s (a + 80)) = 40) ∧
+    inner ℝ (k • e (a + 90)) (T s a - s.center) = 0 ∧ kot (T s a + k • e (a + 90)) (T s a) (T s (a + 80)) = 40 := by
+  have h : ∀ p, a + 80 < p → p < a + 360 → kot (T s a) (T s p) (T s (a + 80)) = 40 := fun p h1 h2 => by
+    rw [obodni s hr a (a + 80) p (by linarith) h1 h2]; ring
+  have h2 := tangenta_tetiva s hr a (a + 80) (a + 200) k (by linarith) (by linarith) (by linarith) hk
+  exact ⟨h, h2.1, h2.2.trans (h _ (by linarith) (by linarith))⟩
+
+example := tangenta_stirideset k₁ k₁_r 0 1 one_pos
 
 /-! ## Tetivni štirikotnik -/
 
@@ -905,6 +963,37 @@ theorem visine (A B C : ℂ) (hA : 0 < kot B A C ∧ kot B A C < 90) (hB : 0 < k
     · rw [InnerProductGeometry.angle_neg_right, zasuk, InnerProductGeometry.angle_comm]
     · rw [InnerProductGeometry.angle_neg_left, zasuk, InnerProductGeometry.angle_comm]
 
+/-- Korak 1: D je nožišče višine iz A na BC, E nožišče višine iz B na AC (`noz_je`); kota ADB in AEB sta prava, zato sta D in E
+na krožnici s premerom AB in so A, B, D, E na isti krožnici (velja za vsak trikotnik).
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#primer3-krog
+besedilo: »1. Kota $\angle ADB$ in $\angle AEB$ sta prava. Točki $D$ in $E$ vidita daljico $AB$ pod pravim kotom, zato ležita na krožnici s premerom $AB$. Štirikotnik $ABDE$ je tetiven.« -/
+theorem primer3_krog (A B C : ℂ) (hBC : B ≠ C) (hAC : A ≠ C) :
+    (noz A C B ∈ line[ℝ, C, B] ∧ noz B C A ∈ line[ℝ, C, A]) ∧
+    kot A (noz A C B) B = 90 ∧ kot A (noz B C A) B = 90 ∧
+    (Sphere.ofDiameter A B).IsDiameter A B ∧ noz A C B ∈ Sphere.ofDiameter A B ∧ noz B C A ∈ Sphere.ofDiameter A B ∧
+    Cospherical ({A, B, noz A C B, noz B C A} : Set ℂ) := by
+  have hn : ∀ X Y : ℂ, X ≠ Y → dt (X - Y) (X - Y) ≠ 0 := by
+    intro X Y h h0
+    apply h
+    simp only [dt] at h0
+    have h1 : (X - Y).re = 0 := by nlinarith [sq_nonneg (X - Y).re, sq_nonneg (X - Y).im]
+    have h2 : (X - Y).im = 0 := by nlinarith [sq_nonneg (X - Y).re, sq_nonneg (X - Y).im]
+    exact sub_eq_zero.1 (Complex.ext h1 h2)
+  have key : ∀ X Y Z : ℂ, Z ≠ Y → dt (X - noz X Y Z) (Z - noz X Y Z) = 0 := by
+    intro X Y Z h
+    have h1 := (noz_je X Y Z (hn Z Y h)).2
+    have h2 : Z - noz X Y Z = (1 - dt (X - Y) (Z - Y) / dt (Z - Y) (Z - Y)) • (Z - Y) := by rw [noz]; module
+    rw [h2]
+    simp only [dt, Complex.smul_re, Complex.smul_im, smul_eq_mul] at h1 ⊢
+    linear_combination (1 - ((X - Y).re * (Z - Y).re + (X - Y).im * (Z - Y).im) / ((Z - Y).re * (Z - Y).re + (Z - Y).im * (Z - Y).im)) * h1
+  have hD := pravi (key A C B hBC)
+  have hE := pravi (key B C A hAC)
+  rw [kot_comm] at hE
+  exact ⟨⟨(noz_je A C B (hn B C hBC)).1, (noz_je B C A (hn A C hAC)).1⟩, hD, hE, tales_obrat A B _ _ hD hE⟩
+
+example := primer3_krog 0 1 Complex.I (by intro h; have := congrArg Complex.re h; norm_num at this)
+  (by intro h; have := congrArg Complex.im h; norm_num at this)
+
 /-- Korak 3: tretji kot.
 trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#primer3-acb
 besedilo: »3. Tretji kot trikotnika: $\angle ACB = 180^\circ - 58^\circ - 70^\circ = 52^\circ$.« -/
@@ -1077,6 +1166,15 @@ theorem napaka_sosednja (s : Sphere ℂ) (hr : 0 < s.radius) (a b c d : ℝ) (h1
 example := napaka_sosednja k₁ k₁_r 0 100 200 260 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by rw [(koti k₁ k₁_r 0 100 200 260 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1]; norm_num)
 
+/-- Četrta napaka: A, B, C, D na isti krožnici, C in D na različnih straneh premice AB.
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#napaka-razlicni-strani
+besedilo: »Če ležita na različnih straneh, se kota $\angle ACB$ in $\angle ADB$ seštejeta v $180^\circ$.« -/
+theorem napaka_razlicni_strani (A B C D : ℂ) (h : stran A B C * stran A B D < 0) (hk : Cospherical ({A, B, C, D} : Set ℂ)) :
+    kot A C B + kot A D B = 180 := (pogoj1' A C B D h).1 hk
+
+example := napaka_razlicni_strani 1 (-1) Complex.I (-Complex.I) (by norm_num [stran])
+  ⟨0, 1, by intro q hq; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq; rcases hq with rfl | rfl | rfl | rfl <;> simp⟩
+
 /-- Povzetek 1: ω pri središču, φ na krožnici, nad istim lokom (ω < 180° je kot ∠AOB).
 trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#povzetek-izrek
 besedilo: »- Središčni kot $\omega$ ima vrh v središču, obodni kot $\varphi$ na krožnici; nad istim lokom velja $\varphi = \frac{\omega}{2}$.« -/
@@ -1086,6 +1184,18 @@ theorem povzetek_izrek (s : Sphere ℂ) (hr : 0 < s.radius) (a b p : ℝ) (h1 : 
   ⟨T_mem s hr a, T_mem s hr b, T_mem s hr p, ((izrek s hr a b p h1 h4 h5).2 h3.le).2⟩
 
 example := povzetek_izrek k₁ k₁_r 0 80 200 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Povzetek 4: tetivni štirikotnik z oglišči na krožnici s.
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#povzetek-tetivni
+besedilo: »- Tetivni štirikotnik ima vsa oglišča na krožnici; nasprotna kota se seštejeta v $180^\circ$.« -/
+theorem povzetek_tetivni (s : Sphere ℂ) (hr : 0 < s.radius) (a b c d : ℝ) (h1 : a < b) (h2 : b < c) (h3 : c < d)
+    (h4 : d < a + 360) : (T s a ∈ s ∧ T s b ∈ s ∧ T s c ∈ s ∧ T s d ∈ s) ∧
+    kot (T s d) (T s a) (T s b) + kot (T s b) (T s c) (T s d) = 180 ∧
+    kot (T s a) (T s b) (T s c) + kot (T s c) (T s d) (T s a) = 180 :=
+  ⟨⟨T_mem s hr a, T_mem s hr b, T_mem s hr c, T_mem s hr d⟩, nasprotna_ac s hr a b c d h1 h2 h3 h4,
+    nasprotna_bd s hr a b c d h1 h2 h3 h4⟩
+
+example := povzetek_tetivni k₁ k₁_r 0 90 180 270 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-! ## Bolj natančno -/
 
@@ -1219,6 +1329,51 @@ example := kviz_romb 0 (e 60) (e 0 + e 60) (e 0) (by ring) (by
   rw [kot_iff, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero,
     kot_e 0 60 (by rw [abs_le]; constructor <;> norm_num)]
   norm_num)
+
+/-- Zrcaljenje čez os y ohrani kot med vektorjema.
+pomozno -/
+theorem zrcalni_kot (u v : ℂ) :
+    InnerProductGeometry.angle (-(starRingEnd ℂ) u) (-(starRingEnd ℂ) v) = InnerProductGeometry.angle u v := by
+  rw [InnerProductGeometry.angle_neg_neg]
+  exact Complex.conjLIE.toLinearIsometry.angle_map u v
+
+/-- Enakokraki trapez z oglišči A(−p; 0), B(p; 0), C(q; h), D(−q; h) (os y je njegova simetrala) leži na krožnici.
+pomozno -/
+theorem trapez_krog (p q h : ℝ) (hh : h ≠ 0) :
+    Cospherical ({⟨-p, 0⟩, ⟨p, 0⟩, ⟨q, h⟩, ⟨-q, h⟩} : Set ℂ) := by
+  refine ⟨⟨0, (q ^ 2 + h ^ 2 - p ^ 2) / (2 * h)⟩, √(p ^ 2 + ((q ^ 2 + h ^ 2 - p ^ 2) / (2 * h)) ^ 2), fun x hx => ?_⟩
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  rcases hx with rfl | rfl | rfl | rfl <;> rw [Complex.dist_eq_re_im] <;> congr 1 <;> simp only <;> field_simp <;> ring
+
+/-- Kviz 1, enakokraki trapez A(−p; 0), B(p; 0), C(q; h), D(−q; h), p, q > 0, h ≠ 0 (p = q je pravokotnik): kota ob isti
+osnovnici sta enaka, ob kraku AD (in BC) je vsota 180°, zato tudi vsota nasprotnih; oglišča so na isti krožnici.
+trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#enakokraki-trapez
+besedilo: »~ Kota ob isti osnovnici sta enaka, kota ob kraku pa se seštejeta v $180^\circ$. Zato je tudi vsota nasprotnih kotov $180^\circ$: trapez je tetiven.« -/
+theorem enakokraki_trapez (p q h : ℝ) (hp : 0 < p) (hq : 0 < q) (hh : h ≠ 0) (A B C D : ℂ) (hA : A = ⟨-p, 0⟩) (hB : B = ⟨p, 0⟩)
+    (hC : C = ⟨q, h⟩) (hD : D = ⟨-q, h⟩) :
+    dist A D = dist B C ∧ kot D A B = kot A B C ∧ kot B C D = kot C D A ∧
+    kot D A B + kot C D A = 180 ∧ kot A B C + kot B C D = 180 ∧
+    kot D A B + kot B C D = 180 ∧ kot A B C + kot C D A = 180 ∧ Cospherical ({A, B, C, D} : Set ℂ) := by
+  have h1 : kot D A B = kot A B C := by
+    rw [kot_comm A B C, kot, kot, EuclideanGeometry.angle, EuclideanGeometry.angle, ← zrcalni_kot (C -ᵥ B)]
+    subst hA hB hC hD; congr 3 <;> apply Complex.ext <;> simp; ring
+  have h2 : kot B C D = kot C D A := by
+    rw [kot_comm C D A, kot, kot, EuclideanGeometry.angle, EuclideanGeometry.angle, ← zrcalni_kot (A -ᵥ D)]
+    subst hA hB hC hD; congr 3 <;> apply Complex.ext <;> simp; ring
+  have h3 : kot D A B + kot C D A = 180 := by
+    have e1 : C - D = (q / p) • (B - A) := by
+      subst hA hB hC hD; apply Complex.ext <;> simp; field_simp
+    have e2 : InnerProductGeometry.angle (C - D) (A - D) = π - InnerProductGeometry.angle (D - A) (B - A) := by
+      rw [e1, InnerProductGeometry.angle_smul_left_of_pos _ _ (by positivity), ← neg_sub D A,
+        InnerProductGeometry.angle_neg_right, InnerProductGeometry.angle_comm]
+    rw [kot, kot, EuclideanGeometry.angle, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub, e2]
+    have := Real.pi_ne_zero
+    field_simp; ring
+  refine ⟨?_, h1, h2, h3, by rw [← h1, h2]; exact h3, by rw [h2]; exact h3, by rw [← h1]; exact h3, ?_⟩
+  · subst hA hB hC hD; rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; congr 1; simp only; ring
+  · subst hA hB hC hD; exact trapez_krog p q h hh
+
+example := enakokraki_trapez 2 1 1 (by norm_num) (by norm_num) (by norm_num) _ _ _ _ rfl rfl rfl rfl
 
 /-- Kviz 2: ∠AOB = 140°, P na večjem loku.
 trditev: MAT-TEK-SS/koti-v-kroznici-in-tetivni-stirikotniki#kviz-140

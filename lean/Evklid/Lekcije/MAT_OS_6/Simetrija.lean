@@ -5,12 +5,12 @@ Model: točke so v evklidskem prostoru `P` (»v ravnini«: `finrank ℝ V = 2`; 
 Zrcaljenje čez os s je Mathlibovo `EuclideanGeometry.reflection s` (skrajšano `zrc s`), kjer je s premica (večina trditev velja
 za vsak afin podprostor). `zrcalna_slika_iff` dokaže, da je to v ravnini za točko zunaj osi natanko definicija iz lekcije: os je
 simetrala daljice AA'. Razdalja točke od osi je d = `Metric.infDist A s`. »Na drugi strani osi« je `SOppSide`. Slika: navpična os
-je premica Re z = 5 v ℂ, točke so odčitane z mreže; smer obhoda je predznak `orient` (> 0: nasproti urinemu kazalcu). Enote (cm,
-kvadratki, koraki) so izpuščene. V nalogah je »levo/desno od osi« izraženo kot nasprotna stran osi.
+je premica Re z = 5 v ℂ, točke so odčitane z mreže; smer obhoda je predznak `orient` (> 0: nasproti urinemu kazalcu), ploščina
+je `volume` v ℂ, zasuk (z morebitnim premikom) je z ↦ uz + b, |u| = 1. Enote (cm, kvadratki, koraki) so izpuščene. V nalogah je »levo/desno od osi« izraženo kot nasprotna stran osi.
 Ni v Leanu: zgodbe (ogledalo, majica, odbojka, izložba kot zgodba); risbe in simulacija; navodila za konstrukcijo; besedilo nalog;
 število simetrijskih osi likov in črk (tabela, Povzetek, razvrščanje v »Preveri se«: zahteva klasifikacijo vseh premic, še ni
-dokazano; dokazano je, da je pri krogu os vsaka premica skozi središče in kdaj diagonala zamenja oglišči); enaka ploščina slike;
-da se smer obhoda obrne pri vsakem zrcaljenju (dokazano na sliki) in da ga vrtenje ne nadomesti; »vogal štrli čez lik«.
+dokazano; dokazano je, da je pri krogu os vsaka premica skozi središče, da je diagonala kvadrata os in da diagonala pravokotnika z
+različnima stranicama ni); »vogal štrli čez lik«.
 -/
 module
 
@@ -318,6 +318,97 @@ theorem smer_obhoda : 0 < orient ⟨1, 1⟩ ⟨4, 2⟩ ⟨2, 4⟩ ∧
   simp only [(zrc_nav _ _ _).1, orient, Complex.sub_re, Complex.sub_im]
   norm_num
 
+/-- Zrcaljenje čez vsako premico obrne predznak orientacije.
+pomozno -/
+theorem smer_splosno (s : AffineSubspace ℝ ℂ) [Nonempty s] (hs : finrank ℝ s.direction = 1) (A B C : ℂ) :
+    orient (zrc s A) (zrc s B) (zrc s C) = - orient A B C := by
+  obtain ⟨⟨u, hu⟩, hu0, hsp⟩ := finrank_eq_one_iff'.mp hs
+  have hu1 : u ≠ 0 := fun h => hu0 (Subtype.ext h)
+  have hdir : s.direction = ℝ ∙ u := by
+    ext v; rw [Submodule.mem_span_singleton]
+    constructor
+    · intro hv; obtain ⟨c, hc⟩ := hsp ⟨v, hv⟩; exact ⟨c, congrArg Subtype.val hc⟩
+    · rintro ⟨c, rfl⟩; exact Submodule.smul_mem _ _ hu
+  have hn : 0 < u.re ^ 2 + u.im ^ 2 := by
+    have := Complex.normSq_pos.mpr hu1
+    rw [Complex.normSq_apply] at this; nlinarith
+  have key : ∀ X Y : ℂ, zrc s X - zrc s Y =
+      ((2 * (u.re * (X - Y).re + u.im * (X - Y).im) / (u.re ^ 2 + u.im ^ 2) : ℝ) : ℂ) * u - (X - Y) := by
+    intro X Y
+    have h1 : zrc s X - zrc s Y = s.direction.reflection (X - Y) := by
+      rw [zrc, zrc, EuclideanGeometry.reflection_apply, EuclideanGeometry.reflection_apply]
+      simp only [vsub_eq_sub, vadd_eq_add, map_sub]; ring
+    have h2 : s.direction.reflection (X - Y) = (ℝ ∙ u).reflection (X - Y) := by
+      simp only [hdir]
+    have h3 : ‖u‖ ^ 2 = u.re ^ 2 + u.im ^ 2 := by rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
+    rw [h1, h2, Submodule.reflection_singleton_apply, RCLike.ofReal_real_eq_id, id, h3, Complex.inner]
+    have e : (X - Y).re * u.re + (X - Y).im * u.im = u.re * (X - Y).re + u.im * (X - Y).im := by ring
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, two_smul, Complex.real_smul]
+    rw [← add_mul, ← Complex.ofReal_add]
+    congr 3
+    ring
+  unfold orient
+  rw [key B A, key C A]
+  generalize B - A = b
+  generalize C - A = c
+  simp only [Complex.sub_re, Complex.sub_im, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
+  field_simp
+  ring
+
+/-- Zrcaljenje ohrani ploščino vsake množice v ravnini.
+pomozno -/
+theorem ploscina (s : AffineSubspace ℝ ℂ) [Nonempty s] (K : Set ℂ) :
+    MeasureTheory.volume (zrc s '' K) = MeasureTheory.volume K := by
+  obtain ⟨O⟩ := ‹Nonempty s›
+  have h : zrc s '' K = (fun x : ℂ => x + (zrc s 0)) '' ((EuclideanGeometry.reflection s).linearIsometryEquiv '' K) := by
+    rw [Set.image_image]
+    refine Set.image_congr fun x _ => ?_
+    have := (EuclideanGeometry.reflection s).map_vadd 0 x
+    simpa [zrc] using this
+  rw [h, Set.image_add_right, MeasureTheory.measure_preimage_add_right]
+  rw [← LinearIsometryEquiv.coe_toHomeomorph, ← Homeomorph.preimage_symm]
+  exact ((EuclideanGeometry.reflection s).linearIsometryEquiv.symm.measurePreserving).measure_preimage_emb
+    (EuclideanGeometry.reflection s).linearIsometryEquiv.symm.toHomeomorph.measurableEmbedding K
+
+/-- Povzetek: zrcaljenje čez premico ohrani dolžine, kote, obseg in ploščino (trikotnika in vsakega lika K), smer obhoda se obrne.
+trditev: MAT-OS-6/simetrija#povzetek-skladna
+besedilo: »Slika je skladna z izvirnikom (dolžine, koti, obseg, ploščina), smer obhoda se obrne.« -/
+theorem povzetek_skladna (s : AffineSubspace ℝ ℂ) [Nonempty s] (hs : finrank ℝ s.direction = 1) (A B C : ℂ) (K : Set ℂ) :
+    (dist (zrc s A) (zrc s B) = dist A B ∧ kot (zrc s A) (zrc s B) (zrc s C) = kot A B C ∧
+      dist (zrc s A) (zrc s B) + dist (zrc s B) (zrc s C) + dist (zrc s C) (zrc s A) =
+        dist A B + dist B C + dist C A) ∧
+      MeasureTheory.volume (zrc s '' K) = MeasureTheory.volume K ∧
+      orient (zrc s A) (zrc s B) (zrc s C) = - orient A B C :=
+  ⟨kaj_se_ohrani s A B C, ploscina s K, smer_splosno s hs A B C⟩
+
+example := povzetek_skladna (nav 5) (premica_nav 5) ⟨1, 1⟩ ⟨4, 2⟩ ⟨2, 4⟩ (convexHull ℝ {⟨1, 1⟩, ⟨4, 2⟩, ⟨2, 4⟩})
+
+/-- Zasuk (z morebitnim premikom) ohrani orientacijo.
+pomozno -/
+theorem zasuk_smer {u : ℂ} (hu : ‖u‖ = 1) (b A B C : ℂ) : orient (u * A + b) (u * B + b) (u * C + b) = orient A B C := by
+  have h : u.re ^ 2 + u.im ^ 2 = 1 := by
+    have := Complex.normSq_eq_norm_sq u
+    rw [Complex.normSq_apply, hu] at this; linarith
+  simp only [orient, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
+  linear_combination ((B.re - A.re) * (C.im - A.im) - (B.im - A.im) * (C.re - A.re)) * h
+
+/-- Pogosta napaka: zrcaljenje obrne smer obhoda, zasuk jo ohrani; zato zrcalne slike trikotnika (oglišča niso na isti premici) ne
+dobimo z nobenim zasukom v ravnini.
+trditev: MAT-OS-6/simetrija#zasuk-ne-nadomesti
+besedilo: »zrcaljenje zamenja smer obhoda, zasuk ne. Pravilno: zrcaljenja ne moreš nadomestiti z vrtenjem lika na listu.« -/
+theorem zasuk_ne_nadomesti (s : AffineSubspace ℝ ℂ) [Nonempty s] (hs : finrank ℝ s.direction = 1) {A B C : ℂ}
+    (h : orient A B C ≠ 0) : orient (zrc s A) (zrc s B) (zrc s C) = - orient A B C ∧
+      (∀ u b : ℂ, ‖u‖ = 1 → orient (u * A + b) (u * B + b) (u * C + b) = orient A B C) ∧
+      ¬ ∃ u b : ℂ, ‖u‖ = 1 ∧ u * A + b = zrc s A ∧ u * B + b = zrc s B ∧ u * C + b = zrc s C := by
+  have h1 := smer_splosno s hs A B C
+  refine ⟨h1, fun u b hu => zasuk_smer hu b A B C, ?_⟩
+  rintro ⟨u, b, hu, hA, hB, hC⟩
+  have h2 := zasuk_smer hu b A B C
+  rw [hA, hB, hC, h1] at h2
+  exact h (by linarith)
+
+example := zasuk_ne_nadomesti (nav 5) (premica_nav 5) smer_obhoda.1.ne'
+
 /-! ## Razdalje: razlaga, primer 1, napake, analogija, Preveri se -/
 
 /-- Premisli: C pride z razdalje 3 na 2; tudi C' je potem 2 od osi, |CC'| = 2 + 2 = 4 namesto 6.
@@ -413,15 +504,16 @@ theorem preveri_ogledalo (s : AffineSubspace ℝ P) [Nonempty s] [s.direction.Ha
     Metric.infDist (zrc s A) s = 4.5 ∧ dist A (zrc s A) = 2 * 4.5 ∧ (2 : ℝ) * 4.5 = 9 := by
   rw [(enaka_razdalja s A).1, (enaka_razdalja s A).2, h]; norm_num
 
-/-- Preveri se: |AA'| = 6 ⇒ os je od A oddaljena 6 : 2 = 3 in gre skozi razpolovišče.
+/-- Preveri se: |AA'| = 6 ⇒ os je od A oddaljena 6 : 2 = 3; v ravnini je os natanko simetrala daljice AA'.
 trditev: MAT-OS-6/simetrija#preveri-kvadratki
 besedilo: »Med $A$ in $A'$ je $6$ kvadratkov. Os je simetrala daljice $AA'$, zato je od $A$ oddaljena $6 : 2 = 3$ kvadratke.« -/
-theorem preveri_kvadratki (s : AffineSubspace ℝ P) [Nonempty s] [s.direction.HasOrthogonalProjection]
-    {A : P} (h : dist A (zrc s A) = 6) :
-    s ≤ AffineSubspace.perpBisector A (zrc s A) ∧ midpoint ℝ A (zrc s A) ∈ s ∧ Metric.infDist A s = 6 / 2 ∧
+theorem preveri_kvadratki (hV : finrank ℝ V = 2) (s : AffineSubspace ℝ P) [Nonempty s]
+    [s.direction.HasOrthogonalProjection] (hs : finrank ℝ s.direction = 1) {A : P} (h : dist A (zrc s A) = 6) :
+    s = AffineSubspace.perpBisector A (zrc s A) ∧ midpoint ℝ A (zrc s A) ∈ s ∧ Metric.infDist A s = 6 / 2 ∧
       (6 : ℝ) / 2 = 3 := by
-  have h1 := (enaka_razdalja s A).2
-  exact ⟨EuclideanGeometry.le_perpBisector_self_reflection s A, (zrc_razpolovisce s A).1, by linarith, by norm_num⟩
+  have hA : A ∉ s := fun hA => by rw [(tocka_na_osi s A).mpr hA, dist_self] at h; norm_num at h
+  exact ⟨(zrcalna_slika_iff hV s hs hA).mp rfl, (zrc_razpolovisce s A).1, by linarith [(enaka_razdalja s A).2],
+    by norm_num⟩
 
 /-- Točka (−d, 0) je od osi x = 0 oddaljena d (d ≥ 0).
 pomozno -/
@@ -438,18 +530,33 @@ example := igralec (nav 0) (A := ⟨-3, 0⟩) (B := ⟨-(3 + 1), 0⟩)
   (by rw [zgled_d (by norm_num), zgled_d (by norm_num)])
 example := preveri_odmik (nav 0) (zgled_d (d := 2) (by norm_num) 0) (zgled_d (d := 3) (by norm_num) 0)
 example := preveri_ogledalo (nav 0) (zgled_d (d := 4.5) (by norm_num) 0)
-example := preveri_kvadratki (nav 0) (A := ⟨-3, 0⟩)
+example := preveri_kvadratki Complex.finrank_real_complex (nav 0) (premica_nav 0) (A := ⟨-3, 0⟩)
   ((dvakratna_razdalja (nav 0) _ _ (zgled_d (d := 3) (by norm_num) 0)).trans (by norm_num))
 
 /-! ## Diagonala pravokotnika in kvadrata -/
 
-/-- Če sta sosednji stranici AB, AD različno dolgi, zrcaljenje čez diagonalo AC ne preslika B v D.
+/-- Zrcaljenje je injektivno.
+pomozno -/
+theorem zrc_inj (s : AffineSubspace ℝ P) [Nonempty s] [s.direction.HasOrthogonalProjection] {X Y : P}
+    (h : zrc s X = zrc s Y) : X = Y := dist_eq_zero.mp (by rw [← zrc_dist s, h, dist_self])
+
+/-- Če sta sosednji stranici AB, AD različno dolgi, zrcaljenje čez diagonalo AC ohrani dolžino stranice AB, zato B ne pride v D, pa
+tudi v nobeno drugo oglišče ne: diagonala AC ni simetrijska os.
 trditev: MAT-OS-6/simetrija#diagonala-pravokotnika
 besedilo: »Zrcaljenje ohrani dolžine. Čez diagonalo bi se daljša stranica preslikala na krajšo, kar ni mogoče« -/
-theorem diagonala_pravokotnika {A B C D : P} (h : dist A B ≠ dist A D) :
-    dist A (zrc line[ℝ, A, C] B) = dist A B ∧ zrc line[ℝ, A, C] B ≠ D := by
-  have h1 := t_na_osi line[ℝ, A, C] (left_mem_affineSpan_pair ℝ A C) B
-  exact ⟨h1, fun h2 => h (by rw [← h1, h2])⟩
+theorem diagonala_pravokotnika {A B C D : P} (h : dist A B ≠ dist A D) (hB : B ∉ line[ℝ, A, C]) :
+    dist A (zrc line[ℝ, A, C] B) = dist A B ∧ zrc line[ℝ, A, C] B ≠ D ∧
+      zrc line[ℝ, A, C] B ∉ ({A, B, C, D} : Set P) := by
+  have hA := left_mem_affineSpan_pair ℝ A C
+  have hC := right_mem_affineSpan_pair ℝ A C
+  have h1 := t_na_osi line[ℝ, A, C] hA B
+  have h2 : zrc line[ℝ, A, C] B ≠ D := fun e => h (by rw [← h1, e])
+  refine ⟨h1, h2, ?_⟩
+  rintro (e | e | e | e)
+  · exact hB (zrc_inj _ (e.trans ((tocka_na_osi _ A).mpr hA).symm) ▸ hA)
+  · exact hB ((tocka_na_osi _ B).mp e)
+  · exact hB (zrc_inj _ (Eq.trans e ((tocka_na_osi _ C).mpr hC).symm) ▸ hC)
+  · exact h2 e
 
 /-- Razdalja v ℂ iz koordinat.
 pomozno -/
@@ -457,12 +564,17 @@ theorem dist_c {z w : ℂ} {d : ℝ} (hd : 0 ≤ d) (h : (z.re - w.re) ^ 2 + (z.
   rw [Complex.dist_eq_re_im, h, Real.sqrt_sq hd]
 
 example := diagonala_pravokotnika (A := (⟨0, 0⟩ : ℂ)) (B := ⟨2, 0⟩) (C := ⟨2, 1⟩) (D := ⟨0, 1⟩) (by
-  rw [dist_c (d := 2) (by norm_num) (by norm_num), dist_c (d := 1) (by norm_num) (by norm_num)]; norm_num)
+  rw [dist_c (d := 2) (by norm_num) (by norm_num), dist_c (d := 1) (by norm_num) (by norm_num)]; norm_num) (by
+  intro h
+  obtain ⟨t, ht⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp h
+  have h1 := congrArg Complex.re ht
+  have h2 := congrArg Complex.im ht
+  simp [AffineMap.lineMap_apply] at h1 h2
+  rw [h2] at h1; norm_num at h1)
 
-/-- Pri kvadratu (vse stranice enake, A ≠ C, B ≠ D) zrcaljenje čez diagonalo AC zamenja B in D, A in C pusti pri miru.
-trditev: MAT-OS-6/simetrija#diagonala-kvadrata
-besedilo: »Pri kvadratu sta stranici enako dolgi, zato se polovici prekrijeta.« -/
-theorem diagonala_kvadrata (hV : finrank ℝ V = 2) {A B C D : P} (hAC : A ≠ C) (hBD : B ≠ D)
+/-- Če so vse štiri stranice enake (A ≠ C, B ≠ D), zrcaljenje čez diagonalo AC zamenja B in D, A in C pusti pri miru.
+pomozno -/
+theorem diagonala_zamenja (hV : finrank ℝ V = 2) {A B C D : P} (hAC : A ≠ C) (hBD : B ≠ D)
     (h1 : dist A B = dist A D) (h2 : dist C B = dist A B) (h3 : dist C D = dist A B) :
     zrc line[ℝ, A, C] B = D ∧ zrc line[ℝ, A, C] D = B ∧ zrc line[ℝ, A, C] A = A ∧ zrc line[ℝ, A, C] C = C := by
   have hs := premica_presecisc hV hBD hAC ⟨rfl, h1.symm⟩ ⟨h2, h3⟩
@@ -475,7 +587,29 @@ theorem diagonala_kvadrata (hV : finrank ℝ V = 2) {A B C D : P} (hAC : A ≠ C
   rw [← k]
   exact EuclideanGeometry.reflection_reflection _ B
 
-example := diagonala_kvadrata Complex.finrank_real_complex (A := (⟨0, 0⟩ : ℂ)) (B := ⟨1, 0⟩) (C := ⟨1, 1⟩) (D := ⟨0, 1⟩)
+/-- Zrcaljenje preslika konveksno ogrinjačo oglišč v konveksno ogrinjačo slik.
+pomozno -/
+theorem zrc_ogrinjaca (s : AffineSubspace ℝ ℂ) [Nonempty s] (T : Set ℂ) :
+    zrc s '' convexHull ℝ T = convexHull ℝ (zrc s '' T) :=
+  (EuclideanGeometry.reflection s).toAffineEquiv.toAffineMap.image_convexHull T
+
+/-- Pri kvadratu ABCD (vse stranice enake) zrcaljenje čez diagonalo AC preslika polovico ABC natanko na polovico ADC in obratno, cel lik
+pa samega vase: polovici se prekrijeta, AC je os.
+trditev: MAT-OS-6/simetrija#diagonala-kvadrata
+besedilo: »Pri kvadratu sta stranici enako dolgi, zato se polovici prekrijeta.« -/
+theorem diagonala_kvadrata {A B C D : ℂ} (hAC : A ≠ C) (hBD : B ≠ D)
+    (h1 : dist A B = dist A D) (h2 : dist C B = dist A B) (h3 : dist C D = dist A B) :
+    zrc line[ℝ, A, C] '' convexHull ℝ {A, B, C} = convexHull ℝ {A, D, C} ∧
+      zrc line[ℝ, A, C] '' convexHull ℝ {A, D, C} = convexHull ℝ {A, B, C} ∧
+      zrc line[ℝ, A, C] '' convexHull ℝ {A, B, C, D} = convexHull ℝ {A, B, C, D} := by
+  obtain ⟨kB, kD, kA, kC⟩ := diagonala_zamenja Complex.finrank_real_complex hAC hBD h1 h2 h3
+  simp only [zrc_ogrinjaca, Set.image_insert_eq, Set.image_singleton, kA, kB, kC, kD, true_and]
+  congr 1
+  ext X
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  tauto
+
+example := diagonala_kvadrata (A := (⟨0, 0⟩ : ℂ)) (B := ⟨1, 0⟩) (C := ⟨1, 1⟩) (D := ⟨0, 1⟩)
   (by intro h; have := congrArg Complex.re h; norm_num at this)
   (by intro h; have := congrArg Complex.re h; norm_num at this)
   (by rw [dist_c (d := 1) (by norm_num) (by norm_num), dist_c (d := 1) (by norm_num) (by norm_num)])

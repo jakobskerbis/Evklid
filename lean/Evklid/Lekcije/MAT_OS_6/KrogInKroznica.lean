@@ -7,7 +7,8 @@ AB). Dolžina premera d je `dist A B`; d = 2r je izrek, ne definicija. Enote so 
 `mmVcm = 10`.
 Ni v Leanu: zgodbe (znamenje, zenica, pašnik, kolo, pica); risbe in simulacija; imena in oznake; risanje s šestilom kot navodilo;
 krožna loka (poimenovanje); vrstici »$$d = 2r$$« in »$d = 2r$« sta prekratki za citat (dokazano v `premer_dva_polmera`,
-`polmer_pol_premera`); korak »Izračunaj polmer 6 : 2 = 3« v »Preveri se« (razvrščanje); tabela oznak; pica: enaki polovici (ploščina).
+`polmer_pol_premera`); korak »Izračunaj polmer 6 : 2 = 3« v »Preveri se« (razvrščanje); tabela oznak; pica: enaki polovici (ploščina);
+branje s slike: 1. vprašanje v »Preveri se« (daljica $DE$ je tetiva, ki ni premer) in »Na sliki je $T$ dlje od $S$ kot $C$«.
 -/
 module
 

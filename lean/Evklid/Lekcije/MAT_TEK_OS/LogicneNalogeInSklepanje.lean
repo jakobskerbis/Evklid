@@ -308,8 +308,10 @@ theorem primer2_odgovor (f : Oseba ≃ Zival) (bratranec hodita starejsi : Oseba
   have hc := (primer2_cene_macka f starejsi hs h4 ha).2
   exact ⟨primer2_ana_macka f bratranec hb h1, ha, primer2_bor_papiga.1 f ha hc, hc⟩
 
-example := primer2_odgovor resitev (· ≠ ·) (· ≠ ·) (· ≠ ·) (by simp) (by simp) (by simp) (by decide) (by decide)
-  (by decide) (by decide)
+/- Priča z leti: Ana 11, Bor 12, Cene 10. -/
+example := primer2_odgovor resitev (· ≠ ·) (· ≠ ·)
+  (fun x y => (match y with | .ana => 11 | .bor => 12 | .cene => 10 : ℕ) < match x with | .ana => 11 | .bor => 12 | .cene => 10)
+  (by simp) (by simp) (by simp) (by decide) (by decide) (by decide) (by decide)
 
 /-! ## Primer 3 -/
 
@@ -486,11 +488,15 @@ theorem kviz_manjka_en {α : Type*} (prisel : α → Prop) (x : α) (hx : ¬ pri
 
 example := kviz_manjka_en (fun n : Fin 3 => n ≠ 0) 0 (by simp)
 
-/-- Kviz 2 (napaka): »vsaj eden je prišel« je lahko resnična hkrati z »vsi so prišli« (v neprazni skupini vedno).
+/-- Kviz 2 (napaka): »vsaj eden je prišel« je lahko resnična hkrati z »vsi so prišli«; v vsaki neprazni skupini iz »vsi so prišli«
+celo sledi.
 trditev: MAT-TEK-OS/logicne-naloge-in-sklepanje#kviz-ni-nasprotje
 besedilo: »To ni nasprotje: ta izjava je lahko resnična hkrati z izjavo »vsi so prišli«.« -/
-theorem kviz_ni_nasprotje : ∃ prisel : Fin 3 → Prop, (∃ x, prisel x) ∧ ∀ x, prisel x :=
-  ⟨fun x => x = x, ⟨0, rfl⟩, fun _ => rfl⟩
+theorem kviz_ni_nasprotje : (∃ prisel : Fin 3 → Prop, (∃ x, prisel x) ∧ ∀ x, prisel x) ∧
+    ∀ (α : Type) [Nonempty α] (prisel : α → Prop), (∀ x, prisel x) → ∃ x, prisel x :=
+  ⟨⟨fun x => x = x, ⟨0, rfl⟩, fun _ => rfl⟩, fun _ ⟨x⟩ _ h => ⟨x, h x⟩⟩
+
+example := kviz_ni_nasprotje.2 (Fin 3) (fun x => x = x) fun _ => rfl
 
 /-- Kviz 2 (razlaga): »vsi so prišli« je lažna natanko takrat, ko vsaj eden manjka.
 trditev: MAT-TEK-OS/logicne-naloge-in-sklepanje#kviz-vsi

@@ -8,7 +8,8 @@ Merilo 1 : k je razteg z ↦ k·z (vsaka razdalja k-krat večja), ploščina pol
 so izpuščene, pri pretvorbah so faktorji zapisani (1 km = 100 000 cm). Dolžine v ulomkih niso predznačene, kot v lekciji.
 Ni v Leanu: zgodbe (izlet, koča, proga, obvoznica) kot besedilo in besedila nalog; risbe (dokazana so razmerja točk z risbe);
 simulacija; besedilo o menjalnicah in o iskanju ravnovesja s prstom (ravnovesje je dokazano kot težišče mas); navodila za
-izbiro izreka in trikotnika; vprašanja kviza.
+izbiro izreka in trikotnika; vprašanja kviza. Pogosta napaka »en ulomek je obrnjen, zato
+zmnožek ni več 1« velja le, če obrnjeni ulomek ni 1 (E ni razpolovišče): natančen pogoj je v `obrnjen`, stavek zato ni citiran.
 -/
 module
 
@@ -268,6 +269,33 @@ theorem tri_tocke (d : ℝ) (h0 : 0 < d) (h1 : d < 1) : Sbtw ℝ (1 : ℂ) (del 
 example := ceva 0 1 Complex.I _ _ _ tri_ok ((tri_tocke (3 / 5) (by norm_num) (by norm_num)).1)
   ((tri_tocke (1 / 4) (by norm_num) (by norm_num)).2.1) ((tri_tocke (2 / 3) (by norm_num) (by norm_num)).2.2)
 
+/-- Skupna višina: trikotnika AXY in AZW z istim vrhom A in osnovnicama na isti premici BC (A ni na njej) imata isto višino iz A;
+ploščini sta v razmerju osnovnic.
+trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#skupna-visina
+besedilo: »- **Skupna višina.** Trikotnika z isto višino imata ploščini v enakem razmerju kot osnovnici.« -/
+theorem skupna_visina (A B C X Y Z W : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hX : X ∈ line[ℝ, B, C]) (hY : Y ∈ line[ℝ, B, C])
+    (hZ : Z ∈ line[ℝ, B, C]) (hW : W ∈ line[ℝ, B, C]) (hZW : Z ≠ W) : S A X Y / S A Z W = dist X Y / dist Z W := by
+  obtain ⟨x, rfl⟩ := premica.1 hX
+  obtain ⟨y, rfl⟩ := premica.1 hY
+  obtain ⟨z, rfl⟩ := premica.1 hZ
+  obtain ⟨w, rfl⟩ := premica.1 hW
+  have hBC : 0 < dist B C := dist_pos.2 (razlicna hn).2.1
+  have hΔ : 0 < |dd (B - A) (C - A)| := abs_pos.2 (by rwa [kolin_iff] at hn)
+  have hwz : 0 < |w - z| := abs_pos.2 (by intro h; apply hZW; rw [sub_eq_zero.1 h])
+  have hS : ∀ s t : ℝ, S A (del B C s) (del B C t) = |t - s| * |dd (B - A) (C - A)| / 2 := fun s t => by
+    rw [S, ← abs_mul]; congr 2
+    simp only [dd, del, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im,
+      smul_eq_mul]; ring
+  have hd : ∀ s t : ℝ, dist (del B C s) (del B C t) = |t - s| * dist B C := fun s t => by
+    rw [dist_eq_norm, dist_eq_norm, show del B C s - del B C t = (t - s) • (B - C) by simp only [del]; module, norm_smul,
+      Real.norm_eq_abs]
+  rw [hS, hS, hd, hd]
+  field_simp
+
+example := skupna_visina 0 1 Complex.I 1 _ _ Complex.I tri_ok (left_mem_affineSpan_pair ℝ _ _)
+  (premica.2 ⟨1 / 3, rfl⟩) (premica.2 ⟨1 / 3, rfl⟩) (right_mem_affineSpan_pair ℝ _ _)
+  (tri_tocke (1 / 3) (by norm_num) (by norm_num)).1.ne_right
+
 /-- Ploščine: D na BC, P na AD; razmerje ploščin je BD/DC.
 pomozno -/
 theorem ploscine {A B C D P : ℂ} (hn : ¬ Collinear ℝ {A, B, C}) (hD : Sbtw ℝ B D C) (hP : Sbtw ℝ A P D) :
@@ -515,6 +543,81 @@ theorem tri_notranjosti (A B C D E F : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (h
 example := tri_notranjosti 0 1 Complex.I _ _ _ tri_ok ((tri_tocke (3 / 5) (by norm_num) (by norm_num)).1)
   ((tri_tocke (1 / 4) (by norm_num) (by norm_num)).2.1) ((tri_tocke (2 / 3) (by norm_num) (by norm_num)).2.2)
 
+/-- Točka Z je na premici PQ natanko tedaj, ko je determinanta 0.
+pomozno -/
+theorem na_premici {P Q Z : ℂ} (h : P ≠ Q) : Z ∈ line[ℝ, P, Q] ↔ dd (Q - P) (Z - P) = 0 := by
+  constructor
+  · rw [premica]; rintro ⟨t, rfl⟩
+    simp only [dd, del, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im,
+      smul_eq_mul]; ring
+  · intro h0
+    exact ((kolin_iff _ _ _).2 h0).mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) h
+
+/-- Premica PQ seka daljico XY v notranjosti natanko tedaj, ko sta X in Y na različnih straneh (determinanti različnih predznakov).
+pomozno -/
+theorem presek_stranice (P Q X Y : ℂ) (h : P ≠ Q) (hY : Y ∉ line[ℝ, P, Q]) :
+    (∃ Z ∈ line[ℝ, P, Q], Sbtw ℝ X Z Y) ↔ dd (Q - P) (X - P) * dd (Q - P) (Y - P) < 0 := by
+  rw [na_premici h] at hY
+  have key : ∀ t : ℝ, dd (Q - P) (del X Y t - P) = (1 - t) * dd (Q - P) (X - P) + t * dd (Q - P) (Y - P) := fun t => by
+    simp only [dd, del, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im,
+      smul_eq_mul]; ring
+  constructor
+  · rintro ⟨Z, hZ, hs⟩
+    obtain ⟨-, t, t0, t1, rfl⟩ := vmes hs
+    rw [na_premici h, key] at hZ
+    have h1 : (1 - t) * (dd (Q - P) (X - P) * dd (Q - P) (Y - P)) = -(t * dd (Q - P) (Y - P) ^ 2) := by
+      linear_combination dd (Q - P) (Y - P) * hZ
+    have h2 : 0 < t * dd (Q - P) (Y - P) ^ 2 := by positivity
+    by_contra hc
+    have := mul_nonneg (sub_pos.2 t1).le (not_lt.1 hc)
+    linarith
+  · intro hneg
+    have hne : X ≠ Y := by rintro rfl; exact absurd hneg (not_lt.2 (mul_self_nonneg _))
+    generalize hx : dd (Q - P) (X - P) = x at *
+    generalize hy : dd (Q - P) (Y - P) = y at *
+    have hxy : x - y ≠ 0 := by intro h0; rw [sub_eq_zero.1 h0] at hneg; exact absurd hneg (not_lt.2 (mul_self_nonneg _))
+    have ht : 0 < x / (x - y) ∧ x / (x - y) < 1 := by
+      rcases mul_neg_iff.1 hneg with ⟨a, b⟩ | ⟨a, b⟩
+      · exact ⟨div_pos a (by linarith), by rw [div_lt_one (by linarith)]; linarith⟩
+      · exact ⟨div_pos_of_neg_of_neg a (by linarith), by rw [div_lt_one_of_neg (by linarith)]; linarith⟩
+    refine ⟨del X Y (x / (x - y)), (na_premici h).2 ?_, del_vmes hne ht.1 ht.2⟩
+    rw [key]; field_simp; ring
+
+/-- Premisli 2: premica PQ, ki ne gre skozi oglišča A, B, C. Stran točke X določa predznak determinante dd (Q − P) (X − P);
+stranico seka v notranjosti natanko tedaj, ko sta krajišči na različnih straneh, zato seka natanko dve stranici ali nobene.
+trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#dve-ali-nobene
+besedilo: »Premica razdeli ravnino na dva dela. Stranico seka v notranjosti le, če sta njeni krajišči na različnih straneh. Tri oglišča se razdelijo $2 : 1$ ali $3 : 0$, zato premica seka v notranjosti dve stranici ali nobene.« -/
+theorem dve_ali_nobene (A B C P Q : ℂ) (h : P ≠ Q) (hA : A ∉ line[ℝ, P, Q]) (hB : B ∉ line[ℝ, P, Q]) (hC : C ∉ line[ℝ, P, Q]) :
+    let seka := fun X Y : ℂ => ∃ Z ∈ line[ℝ, P, Q], Sbtw ℝ X Z Y
+    let stran := fun X : ℂ => dd (Q - P) (X - P)
+    ((seka A B ↔ stran A * stran B < 0) ∧ (seka B C ↔ stran B * stran C < 0) ∧ (seka C A ↔ stran C * stran A < 0)) ∧
+    ((seka A B ∧ seka B C ∧ ¬ seka C A) ∨ (seka A B ∧ ¬ seka B C ∧ seka C A) ∨ (¬ seka A B ∧ seka B C ∧ seka C A) ∨
+      (¬ seka A B ∧ ¬ seka B C ∧ ¬ seka C A)) := by
+  intro seka stran
+  have h1 : seka A B ↔ stran A * stran B < 0 := presek_stranice P Q A B h hB
+  have h2 : seka B C ↔ stran B * stran C < 0 := presek_stranice P Q B C h hC
+  have h3 : seka C A ↔ stran C * stran A < 0 := presek_stranice P Q C A h hA
+  refine ⟨⟨h1, h2, h3⟩, ?_⟩
+  have a : stran A ≠ 0 := fun h0 => hA ((na_premici h).2 h0)
+  have b : stran B ≠ 0 := fun h0 => hB ((na_premici h).2 h0)
+  have c : stran C ≠ 0 := fun h0 => hC ((na_premici h).2 h0)
+  rw [h1, h2, h3]
+  generalize stran A = x at *
+  generalize stran B = y at *
+  generalize stran C = z at *
+  simp only [not_lt]
+  rcases lt_or_gt_of_ne a with a | a <;> rcases lt_or_gt_of_ne b with b | b <;> rcases lt_or_gt_of_ne c with c | c <;>
+    first
+    | exact Or.inl ⟨by nlinarith, by nlinarith, by nlinarith⟩
+    | exact Or.inr (Or.inl ⟨by nlinarith, by nlinarith, by nlinarith⟩)
+    | exact Or.inr (Or.inr (Or.inl ⟨by nlinarith, by nlinarith, by nlinarith⟩))
+    | exact Or.inr (Or.inr (Or.inr ⟨by nlinarith, by nlinarith, by nlinarith⟩))
+
+example := dve_ali_nobene 0 6 ⟨2, 4⟩ ⟨0, 1⟩ ⟨1, 1⟩ (by intro h; have := congrArg Complex.re h; norm_num at this)
+  (by rw [na_premici (by intro h; have := congrArg Complex.re h; norm_num at this)]; norm_num [dd])
+  (by rw [na_premici (by intro h; have := congrArg Complex.re h; norm_num at this)]; norm_num [dd])
+  (by rw [na_premici (by intro h; have := congrArg Complex.re h; norm_num at this)]; norm_num [dd])
+
 /-- Podobna trikotnika ob vzporednici: C na DB, G na DF, CG ∥ BF.
 pomozno -/
 theorem vzporednica {D B F C G : ℂ} {c g m : ℝ} (h : dd (F - D) (B - D) ≠ 0) (hC : C - D = c • (B - D)) (hc : c ≠ 0)
@@ -548,6 +651,47 @@ theorem vzporednica {D B F C G : ℂ} {c g m : ℝ} (h : dd (F - D) (B - D) ≠ 
       dist_comm F B]
   · rw [d1, d3, dist_comm B D]
     field_simp
+
+/-- Vzporednica: D na stranici AB, E na stranici AC, DE vzporedna z BC (E − D je večkratnik C − B); trikotnik ADE je podoben
+trikotniku ABC, razmerja stranic so enaka in stranici sta razdeljeni v istem razmerju.
+trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#vzporednica-odreze
+besedilo: »- **Vzporednica.** Premica, vzporedna stranici trikotnika, odreže manjši trikotnik, ki je podoben prvotnemu. Iz podobnosti dobimo enakost razmerij.« -/
+theorem vzporednica_odreze (A B C D E : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hD : Sbtw ℝ A D B) (hE : Sbtw ℝ A E C)
+    (hp : ∃ m : ℝ, E - D = m • (C - B)) :
+    (![A, D, E] ∼ ![A, B, C]) ∧ dist A D / dist A B = dist A E / dist A C ∧ dist A E / dist A C = dist D E / dist B C ∧
+      dist A D / dist D B = dist A E / dist E C := by
+  obtain ⟨hAB, d, hd0, hd1, rfl⟩ := vmes hD
+  obtain ⟨hAC, e, he0, he1, rfl⟩ := vmes hE
+  obtain ⟨m, hm⟩ := hp
+  have hBC := (razlicna hn).2.1
+  rw [kolin_iff] at hn
+  have e1 : (-d) • (B - A) + e • (C - A) = (-m) • (B - A) + m • (C - A) := by
+    have h1 : del A C e - del A B d = (-d) • (B - A) + e • (C - A) := by simp only [del]; module
+    rw [← h1, hm]; module
+  obtain ⟨h1, h2⟩ := koef hn e1
+  have hde : e = d := by linarith
+  subst hde
+  subst h2
+  have d1 := (odseka A B e).1
+  have d2 := (odseka A C e).1
+  have d3 : dist (del A B e) (del A C e) = |e| * dist B C := by
+    rw [dist_comm, dist_eq_norm, hm, norm_smul, Real.norm_eq_abs, dist_comm, dist_eq_norm]
+  rw [abs_of_pos he0] at d1 d2 d3
+  have b1 : 0 < dist A B := dist_pos.2 hAB
+  have b2 : 0 < dist A C := dist_pos.2 hAC
+  have b3 : 0 < dist B C := dist_pos.2 hBC
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [similar_iff_exists_pos_dist_eq]
+    refine ⟨e, he0, fun i j => ?_⟩
+    fin_cases i <;> fin_cases j <;> simp [d1, d2, d3, dist_comm (del A B e) A, dist_comm (del A C e) A,
+      dist_comm (del A C e) (del A B e), dist_comm B A, dist_comm C A, dist_comm C B]
+  · rw [d1, d2]; field_simp
+  · rw [d2, d3]; field_simp
+  · rw [razmerje' hAB he0 he1, razmerje' hAC he0 he1]
+
+example := vzporednica_odreze 0 1 Complex.I (del 0 1 (1 / 3)) (del 0 Complex.I (1 / 3)) tri_ok
+  (del_vmes (razlicna tri_ok).1 (by norm_num) (by norm_num)) (del_vmes (razlicna tri_ok).2.2.symm (by norm_num) (by norm_num))
+  ⟨1 / 3, by simp only [del]; module⟩
 
 /-- Dokaz Menelajevega izreka z vzporednico: D, E, F na transverzali in na nosilkah stranic (niso oglišča), G na transverzali,
 CG ∥ AB.
@@ -626,6 +770,51 @@ besedilo: »Cevov izrek: $\frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} 
 theorem ceva_poti (A B C D E F : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hD : Sbtw ℝ B D C) (hE : Sbtw ℝ C E A)
     (hF : Sbtw ℝ A F B) (h : Socasne A B C D E F) :
     dist B D / dist D C * (dist C E / dist E A) * (dist A F / dist F B) = 1 := (ceva A B C D E F hn hD hE hF).1 h
+
+/-- Premisli 1: E ostane, D premaknemo proti C v D′ (|BD| < |BD′|); če so cevijane obakrat sočasne, se BD/DC poveča, AF/FB
+zmanjša in F′ je bližje A.
+trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#premik-proti-a
+besedilo: »Proti $A$. Razmerje $\frac{BD}{DC}$ se poveča, zato se mora $\frac{AF}{FB}$ zmanjšati, da zmnožek ostane $1$.« -/
+theorem premik_proti_a (A B C D D' E F F' : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hD : Sbtw ℝ B D C) (hD' : Sbtw ℝ B D' C)
+    (hE : Sbtw ℝ C E A) (hF : Sbtw ℝ A F B) (hF' : Sbtw ℝ A F' B) (h : Socasne A B C D E F) (h' : Socasne A B C D' E F')
+    (hp : dist B D < dist B D') :
+    dist B D / dist D C < dist B D' / dist D' C ∧ dist A F' / dist F' B < dist A F / dist F B ∧ dist A F' < dist A F := by
+  have p1 := ceva_poti A B C D E F hn hD hE hF h
+  have p2 := ceva_poti A B C D' E F' hn hD' hE hF' h'
+  have s1 := hD.wbtw.dist_add_dist
+  have s2 := hD'.wbtw.dist_add_dist
+  have s3 := hF.wbtw.dist_add_dist
+  have s4 := hF'.wbtw.dist_add_dist
+  have c1 : 0 < dist D C := dist_pos.2 hD.ne_right
+  have c2 : 0 < dist D' C := dist_pos.2 hD'.ne_right
+  have c3 : 0 < dist F B := dist_pos.2 hF.ne_right
+  have c4 : 0 < dist F' B := dist_pos.2 hF'.ne_right
+  have b1 : 0 < dist B D := dist_pos.2 hD.left_ne
+  have b3 : 0 < dist A F := dist_pos.2 hF.left_ne
+  have r0 : 0 < dist B D / dist D C := by positivity
+  have k0 : 0 < dist C E / dist E A := div_pos (dist_pos.2 hE.left_ne) (dist_pos.2 hE.ne_right)
+  have q0 : 0 < dist A F / dist F B := by positivity
+  have hr : dist B D / dist D C < dist B D' / dist D' C := by
+    rw [div_lt_div_iff₀ c1 c2]; nlinarith
+  have hq : dist A F' / dist F' B < dist A F / dist F B := by
+    by_contra hc
+    have h1 := mul_lt_mul_of_pos_right hr k0
+    have h2 := mul_lt_mul_of_pos_right h1 q0
+    have h3 := mul_le_mul_of_nonneg_left (not_lt.1 hc) ((mul_pos r0 k0).trans h1).le
+    linarith
+  refine ⟨hr, hq, ?_⟩
+  rw [div_lt_div_iff₀ c4 c3] at hq
+  by_contra hc
+  nlinarith
+
+example := premik_proti_a 0 1 Complex.I (del 1 Complex.I (1 / 2)) (del 1 Complex.I (2 / 3)) (del Complex.I 0 (1 / 2)) (del 0 1 (1 / 2))
+  (del 0 1 (1 / 3)) tri_ok ((tri_tocke (1 / 2) (by norm_num) (by norm_num)).1) ((tri_tocke (2 / 3) (by norm_num) (by norm_num)).1)
+  ((tri_tocke (1 / 2) (by norm_num) (by norm_num)).2.1) ((tri_tocke (1 / 2) (by norm_num) (by norm_num)).2.2)
+  ((tri_tocke (1 / 3) (by norm_num) (by norm_num)).2.2)
+  ((ceva_del tri_ok (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2 (by norm_num))
+  ((ceva_del tri_ok (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2 (by norm_num))
+  (by rw [(odseka _ _ _).1, (odseka _ _ _).1]
+      exact mul_lt_mul_of_pos_right (by norm_num [abs_of_pos]) (dist_pos.2 (razlicna tri_ok).2.1))
 
 /-- Trikotnik A = 0, B = 10, C = 10 + 6i z BC = 6, AB = 10.
 pomozno -/
@@ -792,15 +981,46 @@ theorem raz_d : del 1 Complex.I (1 / 2) = midpoint ℝ (1 : ℂ) Complex.I := by
 example := primer2_ap_pd 0 1 Complex.I _ _ _ tri_ok raz_d ((tri_tocke (3 / 5) (by norm_num) (by norm_num)).2.1) raz_ae
   tri_p2.1 tri_p2.2
 
+/-- Presečišče P premic AD in BE je med A in D, ko sta D in E v notranjosti stranic BC in CA.
+pomozno -/
+theorem p2_vmes (A B C D E P : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hD : Sbtw ℝ B D C) (hE : Sbtw ℝ C E A)
+    (h1 : P ∈ line[ℝ, A, D]) (h2 : P ∈ line[ℝ, B, E]) : Sbtw ℝ A P D := by
+  rw [kolin_iff] at hn
+  obtain ⟨hBC, d, hd0, hd1, rfl⟩ := vmes hD
+  obtain ⟨hCA, e, he0, he1, rfl⟩ := vmes hE
+  obtain ⟨x, hx⟩ := premica.1 h1
+  obtain ⟨y, hy⟩ := premica.1 h2
+  have e1 : P - A = (x * (1 - d)) • (B - A) + (x * d) • (C - A) := by rw [hx]; simp only [del]; module
+  have e2 : P - A = (1 - y) • (B - A) + (y * (1 - e)) • (C - A) := by rw [hy]; simp only [del]; module
+  obtain ⟨a1, a2⟩ := koef hn (e1.symm.trans e2)
+  have hK : 0 < 1 - e + d * e := by nlinarith
+  have hxK : x = (1 - e) / (1 - e + d * e) := by
+    rw [eq_div_iff hK.ne']; linear_combination (1 - e) * a1 + a2
+  have h1e : 0 < 1 - e := by linarith
+  have hx0 : 0 < x := by rw [hxK]; positivity
+  have hx1 : x < 1 := by rw [hxK, div_lt_one hK]; nlinarith [mul_pos hd0 he0]
+  have hAD : A ≠ del B C d := by
+    intro h
+    apply hn
+    have h3 : dd (B - A) (del B C d - A) = d * dd (B - A) (C - A) := by
+      simp only [dd, del, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im,
+        smul_eq_mul]; ring
+    rw [← h, sub_self] at h3
+    have h4 : dd (B - A) 0 = 0 := by simp [dd]
+    rw [h4] at h3
+    exact (mul_eq_zero.1 h3.symm).resolve_left hd0.ne'
+  rw [hx]; exact del_vmes hAD hx0 hx1
+
 /-- Korak 5: P leži med A in D, AP : PD = 4 : 3.
 trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#primer2-odgovor
 besedilo: »5. Odgovor: $P$ deli težiščnico v razmerju $AP : PD = 4 : 3$.« -/
 theorem primer2_odgovor (A B C D E P : ℂ) (hn : ¬ Collinear ℝ {A, B, C}) (hD : D = midpoint ℝ B C) (hE : Sbtw ℝ C E A)
     (h : dist A E / dist E C = 2 / 3) (h1 : P ∈ line[ℝ, A, D]) (h2 : P ∈ line[ℝ, B, E]) :
-    3 * dist A P = 4 * dist P D ∧ dist A P / dist P D = 4 / 3 := by
+    3 * dist A P = 4 * dist P D ∧ dist A P / dist P D = 4 / 3 ∧ Sbtw ℝ A P D := by
+  have hs : Sbtw ℝ B D C := by rw [hD]; exact sbtw_midpoint_of_ne ℝ (razlicna hn).2.1
   have h3 := (primer2_ap_pd A B C D E P hn hD hE h h1 h2).2
   have h4 : dist P D ≠ 0 := by intro h0; rw [h0, div_zero] at h3; norm_num at h3
-  refine ⟨?_, h3⟩
+  refine ⟨?_, h3, p2_vmes A B C D E P hn hs hE h1 h2⟩
   rw [div_eq_iff h4] at h3
   linarith
 
@@ -1209,6 +1429,20 @@ besedilo: »Razmerje si obrnil: iz Ceve sledi $\frac{AF}{FB} = \frac{2}{3}$, ne 
 theorem kviz_obrnjeno (x : ℝ) : (1 / 2 * 3 * x = 1 ↔ x = 2 / 3) ∧ (2 : ℝ) / 3 ≠ 3 / 2 ∧ (3 : ℝ) / (3 + 2) * 5 = 3 := by
   refine ⟨?_, by norm_num, by norm_num⟩
   constructor <;> intro h <;> linarith
+
+/-- Pogosta napaka 1: če v zmnožku razmerij x·y·z = 1 (y = CE/EA) ulomek y obrnemo, je zmnožek še 1 natanko tedaj, ko je y = 1
+(E razpolovišče CA).
+pomozno -/
+theorem obrnjen (x y z : ℝ) (hy : 0 < y) (h : x * y * z = 1) : x * y⁻¹ * z = 1 ↔ y = 1 := by
+  have hxz : x * z = y⁻¹ := by field_simp; linarith
+  rw [show x * y⁻¹ * z = y⁻¹ * (x * z) by ring, hxz]
+  constructor
+  · intro h1
+    have : y ^ 2 = 1 := by field_simp at h1; linarith
+    nlinarith
+  · rintro rfl; norm_num
+
+example := obrnjen (3 / 2) (1 / 3) 2 (by norm_num) (by norm_num)
 
 /-- Kviz 2, napaka 4,29: CE = 3, EA = 1; obrnjen ulomek EA/CE = 1/3 da x = 6 in AF = 6/7 · 5 ≈ 4,29.
 trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#kviz-ca

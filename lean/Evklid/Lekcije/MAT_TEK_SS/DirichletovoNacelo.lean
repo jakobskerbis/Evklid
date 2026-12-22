@@ -7,6 +7,8 @@ množice {i | f i = y}. `Zagotovo N n k` pomeni: pri vsaki razporeditvi ima neki
 S a j = a₁ + … + a_j. Cene pri predalih-intervalih so v centih (od 1 do 1000). Enote so izpuščene.
 Ni v Leanu: risbe, simulacija kot prikaz (dokazani so skoki pri 6, 11, 16); »N = 100 računov« (podatek naloge); nasveti (iznajdi
 predale, zapiši najbolj neugodno razporeditev); zgodba o nagajivcu; »kontrolna koda ima omejeno mnogo vrednosti« (podatek);
+»Načelo pove, kateri predal je poln« (napačno razumevanje; opis, česa načelo ne pove);
+povratne informacije kvizov k napačnim odgovorom 6 (kovanci v 5 predalih) ter 28 in 8 (kupci in dnevi v tednu);
 prvi kviz (kaj so predali in kaj predmeti) razen sklepa 13 > 12; vrstice razdelka o simbolih (poimenovanja).
 -/
 module
@@ -115,8 +117,8 @@ theorem tabela_zepov :
     zagotovljeno (by norm_num) (by norm_num), zagotovljeno (by norm_num) (by norm_num),
     zagotovljeno (by norm_num) (by norm_num), rfl, rfl, rfl, rfl, rfl⟩
 
-/-- Razlaga: pri 4 žepih zagotovljeno število zraste natanko takrat, ko je dosedanje število kovancev N večkratnik 4
-(torej pri 5, 9, 13, …).
+/-- Razlaga: pri 4 žepih je zagotovljeno število kovancev ⌈N/4⌉ (dokaz v izreku `posploseno`); z enim kovancem več zraste natanko
+takrat, ko je dosedanje število kovancev N večkratnik 4 (torej pri 5, 9, 13, …).
 trditev: MAT-TEK-SS/dirichletovo-nacelo#kdaj-zraste
 besedilo: »Zagotovljeno število zraste takoj za vsakim večkratnikom števila žepov: pri $5$, $9$, $13$.« -/
 theorem kdaj_zraste (N : ℕ) : ⌈(N : ℚ) / 4⌉₊ < ⌈((N + 1 : ℕ) : ℚ) / 4⌉₊ ↔ 4 ∣ N := by
@@ -174,14 +176,18 @@ theorem pet_cen_ne_zadosca :
 
 example := pet_cen_ne_zadosca.2 1 (by decide) 2 (by decide) (by decide)
 
-/-- Razlaga: med 11 cenami od 0,01 do 10,00 (v centih od 1 do 1000) sta dve, ki se razlikujeta za manj kot 1 (100 centov).
+/-- Razlaga: med 11 cenami od 0,01 do 10,00 (v centih od 1 do 1000) sta dve v istem od 10 predalov (nad p − 1 do vključno p
+evrov, p = 1, …, 10), zato se razlikujeta za manj kot 1 (100 centov).
 trditev: MAT-TEK-SS/dirichletovo-nacelo#intervali
 besedilo: »Dve od $11$ cen padeta v isti predal, zato je njuna razlika manjša od $1$ €.« -/
-theorem intervali (c : Fin 11 → ℤ) (h : ∀ i, 1 ≤ c i ∧ c i ≤ 1000) : ∃ i j, i ≠ j ∧ |c i - c j| < 100 := by
+theorem intervali (c : Fin 11 → ℤ) (h : ∀ i, 1 ≤ c i ∧ c i ≤ 1000) :
+    ∃ i j, i ≠ j ∧ (∃ p ∈ Finset.Icc (1 : ℤ) 10, (100 * (p - 1) < c i ∧ c i ≤ 100 * p) ∧ 100 * (p - 1) < c j ∧ c j ≤ 100 * p) ∧
+      |c i - c j| < 100 := by
   obtain ⟨i, -, j, -, hij, hf⟩ := exists_ne_map_eq_of_card_lt_of_maps_to (s := (univ : Finset (Fin 11)))
     (t := Finset.Ico (0 : ℤ) 10) (f := fun i => (c i - 1) / 100) (by simp)
     (fun i _ => by have := h i; simp only [Finset.coe_Ico, Set.mem_Ico]; omega)
-  exact ⟨i, j, hij, by rw [abs_lt]; omega⟩
+  have hi := h i
+  refine ⟨i, j, hij, ⟨(c i - 1) / 100 + 1, Finset.mem_Icc.mpr (by omega), by omega⟩, by rw [abs_lt]; omega⟩
 
 example := intervali (fun i => 90 * (i.val : ℤ) + 1) (fun i => by have := i.isLt; omega)
 
@@ -226,15 +232,19 @@ example := (dokaz_posplosenega (n := 4) (by norm_num) 9).2.2 (fun _ => 0) (fun _
   push_cast at h ⊢; linarith)
 
 /-- Obrnjeno vprašanje: najmanjše število predmetov, ki v n predalih zagotovi m + 1 predmetov v istem predalu, je n · m + 1;
-z n · m predmeti gre še po m v vsak predal.
+z n · m predmeti gre še po natanko m v vsak predal.
 trditev: MAT-TEK-SS/dirichletovo-nacelo#najmanjse-stevilo
 besedilo: »$$N = n \cdot m + 1$$« -/
 theorem najmanjse_stevilo (n m : ℕ) :
-    IsLeast {N | Zagotovo N n (m + 1)} (n * m + 1) ∧ ∃ f : Fin (n * m) → Fin n, ∀ y, vPredalu f y ≤ m := by
+    IsLeast {N | Zagotovo N n (m + 1)} (n * m + 1) ∧ ∃ f : Fin (n * m) → Fin n, ∀ y, vPredalu f y = m := by
   refine ⟨najmanj n m, ?_⟩
-  by_contra h
-  push Not at h
-  exact absurd ((zagotovo_iff (n * m) n m).mp fun f => h f) (lt_irrefl _)
+  obtain ⟨f, hf⟩ : ∃ f : Fin (n * m) → Fin n, ∀ y, vPredalu f y ≤ m := by
+    by_contra h
+    push Not at h
+    exact absurd ((zagotovo_iff (n * m) n m).mp fun f => h f) (lt_irrefl _)
+  refine ⟨f, fun y => ?_⟩
+  have hs : ∑ y, vPredalu f y = ∑ _y : Fin n, m := by rw [vsota_predalov]; simp
+  exact (sum_eq_sum_iff_of_le fun y _ => hf y).mp hs y (Finset.mem_univ y)
 
 /-- Povprečje: med n > 0 števili je vsaj eno večje ali enako povprečju in vsaj eno manjše ali enako.
 trditev: MAT-TEK-SS/dirichletovo-nacelo#povprecje

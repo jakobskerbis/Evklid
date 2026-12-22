@@ -7,10 +7,10 @@ Simetrala daljice je Mathlibov `perpBisector A B`; dokazano je, da je to premica
 enaka premici skozi presečišči lokov. `kot A V B` je velikost kota ∠AVB v stopinjah. Simetrala kota (`SimKota A V B S`):
 poltrak VS je med krakoma VA in VB (S − V je nenegativna kombinacija A − V in B − V) in z njima oklepa enaka kota. Razdalja od
 premice oz. kraka je `Metric.infDist`, krak je množica točk V + t(A − V), t ≥ 0. Enote (cm) so izpuščene.
-Lean: kot z izrojenim krakom (točka v vrhu) je v Mathlibu 90°; vsebina trditev o pravem kotu je za točke zunaj vrha.
+Trditve o kotu 90° so izrečene za točke simetrale zunaj razpolovišča (sicer kota ni).
 Ni v Leanu: zgodbe (radar, planinec kot zgodba, vetrokaz, smreke, zbiralnik); risbe in simulacija; navodila za delo s šestilom in
-ravnilom, vrstni red korakov, preverjanje z merjenjem; da vsaka točka med krakoma, ki je enako oddaljena od krakov, leži na
-simetrali kota (dokazana je obratna smer: točke simetrale so enako oddaljene od krakov); tabela oznak.
+ravnilom, vrstni red korakov, preverjanje z merjenjem; tabela oznak. Da točka, enako oddaljena
+od krakov, leži na simetrali kota, je dokazano (v obe smeri) za točke med krakoma (`na_simetrali`); zunaj kota to ne velja vedno.
 -/
 module
 
@@ -45,17 +45,27 @@ besedilo: »**Vsaka točka simetrale je enako oddaljena od $A$ in $B$.**« -/
 theorem tocke_simetrale (A B X : P) : X ∈ AffineSubspace.perpBisector A B ↔ dist X A = dist X B :=
   AffineSubspace.mem_perpBisector_iff_dist_eq
 
-/-- Simetrala daljice gre skozi razpolovišče in je pravokotna na daljico; njene točke so enako oddaljene od A in B.
-trditev: MAT-OS-6/osnovne-konstrukcije#simetrala-je
-besedilo: »Simetrala daljice je premica skozi razpolovišče, ki z daljico oklepa $90^\circ$. Vse njene točke so enako oddaljene od $A$ in $B$.« -/
-theorem simetrala_je (A B : P) : midpoint ℝ A B ∈ AffineSubspace.perpBisector A B ∧
+/-- V ravnini je simetrala daljice AB (A ≠ B) premica.
+pomozno -/
+theorem simetrala_premica (hV : finrank ℝ V = 2) {A B : P} (hAB : A ≠ B) :
+    finrank ℝ (AffineSubspace.perpBisector A B).direction = 1 := by
+  have : FiniteDimensional ℝ V := Module.finite_of_finrank_eq_succ hV
+  rw [AffineSubspace.direction_perpBisector]
+  have := Submodule.finrank_add_finrank_orthogonal (ℝ ∙ (B -ᵥ A))
+  have h3 : finrank ℝ (ℝ ∙ (B -ᵥ A)) = 1 := finrank_span_singleton (vsub_ne_zero.mpr hAB.symm)
+  omega
+
+/-- Lastnosti simetrale v poljubni razsežnosti: gre skozi razpolovišče, je pravokotna na AB, njene točke so enako oddaljene od A
+in B, kot pri razpolovišču je 90°.
+pomozno -/
+theorem simetrala_lastnosti (A B : P) : midpoint ℝ A B ∈ AffineSubspace.perpBisector A B ∧
     (AffineSubspace.perpBisector A B).direction ⟂ (line[ℝ, A, B]).direction ∧
     (∀ X ∈ AffineSubspace.perpBisector A B, dist X A = dist X B) ∧
-    ∀ X ∈ AffineSubspace.perpBisector A B, kot X (midpoint ℝ A B) B = 90 := by
+    ∀ X ∈ AffineSubspace.perpBisector A B, X ≠ midpoint ℝ A B → kot X (midpoint ℝ A B) B = 90 := by
   refine ⟨AffineSubspace.midpoint_mem_perpBisector A B, ?_, fun X hX => (tocke_simetrale A B X).mp hX, ?_⟩
   · rw [AffineSubspace.direction_perpBisector, direction_affineSpan, vectorSpan_pair_rev]
     exact Submodule.isOrtho_orthogonal_left _
-  · intro X hX
+  · intro X hX _
     have h := AffineSubspace.mem_perpBisector_iff_inner_eq_zero.mp hX
     have h2 : inner ℝ (X -ᵥ midpoint ℝ A B) (B -ᵥ midpoint ℝ A B) = 0 := by
       rw [right_vsub_midpoint, inner_smul_right, h, mul_zero]
@@ -64,7 +74,31 @@ theorem simetrala_je (A B : P) : midpoint ℝ A B ∈ AffineSubspace.perpBisecto
     field_simp
     norm_num
 
-example := (simetrala_je (0 : ℂ) 2).2.2.2 (midpoint ℝ 0 2) (AffineSubspace.midpoint_mem_perpBisector _ _)
+/-- V ravnini je simetrala daljice AB (A ≠ B) premica (razsežnost 1); gre skozi razpolovišče in je pravokotna na daljico: vsaka njena
+točka X zunaj razpolovišča M da kot ∠XMB = 90°. Njene točke so enako oddaljene od A in B.
+trditev: MAT-OS-6/osnovne-konstrukcije#simetrala-je
+besedilo: »Simetrala daljice je premica skozi razpolovišče, ki z daljico oklepa $90^\circ$. Vse njene točke so enako oddaljene od $A$ in $B$.« -/
+theorem simetrala_je (hV : finrank ℝ V = 2) {A B : P} (hAB : A ≠ B) :
+    finrank ℝ (AffineSubspace.perpBisector A B).direction = 1 ∧ midpoint ℝ A B ∈ AffineSubspace.perpBisector A B ∧
+    (AffineSubspace.perpBisector A B).direction ⟂ (line[ℝ, A, B]).direction ∧
+    (∀ X ∈ AffineSubspace.perpBisector A B, dist X A = dist X B) ∧
+    ∀ X ∈ AffineSubspace.perpBisector A B, X ≠ midpoint ℝ A B → kot X (midpoint ℝ A B) B = 90 :=
+  ⟨simetrala_premica hV hAB, simetrala_lastnosti A B⟩
+
+/-- Razdalja v ℂ iz koordinat.
+pomozno -/
+theorem dist_c {z w : ℂ} {d : ℝ} (hd : 0 ≤ d) (h : (z.re - w.re) ^ 2 + (z.im - w.im) ^ 2 = d ^ 2) : dist z w = d := by
+  rw [Complex.dist_eq_re_im, h, Real.sqrt_sq hd]
+
+/-- Točka 4i je enako (5) oddaljena od −3 in 3, ni pa njuno razpolovišče.
+pomozno -/
+theorem zgled_t : dist (⟨0, 4⟩ : ℂ) ⟨-3, 0⟩ = dist (⟨0, 4⟩ : ℂ) ⟨3, 0⟩ ∧ (⟨0, 4⟩ : ℂ) ≠ midpoint ℝ (⟨-3, 0⟩ : ℂ) ⟨3, 0⟩ :=
+  ⟨(dist_c (d := 5) (by norm_num) (by norm_num)).trans (dist_c (d := 5) (by norm_num) (by norm_num)).symm, by
+    rw [midpoint_eq_smul_add]; intro h; have := congrArg Complex.im h; simp at this⟩
+
+example := (simetrala_je Complex.finrank_real_complex (A := (⟨-3, 0⟩ : ℂ)) (B := ⟨3, 0⟩)
+  (by intro h; have := congrArg Complex.re h; norm_num at this)).2.2.2.2 ⟨0, 4⟩
+  ((tocke_simetrale _ _ _).mpr zgled_t.1) zgled_t.2
 
 /-- Konstrukcija: premica skozi različni presečišči C, D enakih krožnic okrog A in B je simetrala daljice AB (v ravnini).
 pomozno -/
@@ -77,11 +111,7 @@ theorem premica_presecisc (hV : finrank ℝ V = 2) {A B C D : P} {r : ℝ} (hAB 
   have hle : line[ℝ, C, D] ≤ AffineSubspace.perpBisector A B := affineSpan_pair_le_of_mem_of_mem h1 h2
   have f1 : finrank ℝ (line[ℝ, C, D]).direction = 1 := by
     rw [direction_affineSpan, vectorSpan_pair]; exact finrank_span_singleton (vsub_ne_zero.mpr hCD)
-  have f2 : finrank ℝ (AffineSubspace.perpBisector A B).direction = 1 := by
-    rw [AffineSubspace.direction_perpBisector]
-    have := Submodule.finrank_add_finrank_orthogonal (ℝ ∙ (B -ᵥ A))
-    have h3 : finrank ℝ (ℝ ∙ (B -ᵥ A)) = 1 := finrank_span_singleton (vsub_ne_zero.mpr hAB.symm)
-    omega
+  have f2 := simetrala_premica hV hAB
   exact AffineSubspace.eq_of_direction_eq_of_nonempty_of_le
     (Submodule.eq_of_le_of_finrank_eq (AffineSubspace.direction_le hle) (by rw [f1, f2]))
     ⟨C, left_mem_affineSpan_pair ℝ C D⟩ hle
@@ -157,7 +187,7 @@ theorem povzetek_simetrala {A B : ℂ} {r : ℝ} (hAB : A ≠ B) (hr : r > dist 
       (line[ℝ, C, D]).direction ⟂ (line[ℝ, A, B]).direction := by
   obtain ⟨C, D, hCD, hC, hD⟩ := presecisci hAB hr
   have h := premica_presecisc Complex.finrank_real_complex hAB hCD hC hD
-  exact ⟨C, D, hCD, hC, hD, h, h ▸ (simetrala_je A B).1, h ▸ (simetrala_je A B).2.1⟩
+  exact ⟨C, D, hCD, hC, hD, h, h ▸ (simetrala_lastnosti A B).1, h ▸ (simetrala_lastnosti A B).2.1⟩
 
 /-- Razdalja od 0 do realnega a ≥ 0.
 pomozno -/
@@ -280,8 +310,9 @@ pomozno -/
 theorem razpolovisce_na_premici (A B : P) : midpoint ℝ A B ∈ line[ℝ, A, B] := by
   rw [midpoint]; exact AffineMap.lineMap_mem_affineSpan_pair _ _ _
 
-example := najkrajsa_pot (razpolovisce_na_premici (0 : ℂ) 2) (pravokotna_na_AB (T := 0 + 1) (by
-  rw [dist_eq_norm, dist_eq_norm]; norm_num))
+example := (najkrajsa_pot (razpolovisce_na_premici (⟨-3, 0⟩ : ℂ) ⟨3, 0⟩) (pravokotna_na_AB zgled_t.1)).2 _
+  (right_mem_affineSpan_pair ℝ _ _) (by
+    rw [midpoint_eq_smul_add]; intro h; have := congrArg Complex.re h; simp at this)
 
 /-- Točka T zunaj premice: če lok okrog T izreže A in B, leži T na simetrali daljice AB, ta je pravokotna na premico AB.
 trditev: MAT-OS-6/osnovne-konstrukcije#pravokotnica-zunaj
@@ -289,18 +320,13 @@ besedilo: »Ker je $T$ enako oddaljena od $A$ in $B$, leži $T$ na tej simetrali
 theorem pravokotnica_zunaj {p : AffineSubspace ℝ P} {A B T : P} {r : ℝ} (hp : p = line[ℝ, A, B])
     (hA : dist T A = r) (hB : dist T B = r) :
     T ∈ AffineSubspace.perpBisector A B ∧ (AffineSubspace.perpBisector A B).direction ⟂ p.direction :=
-  ⟨(tocke_simetrale A B T).mpr (hA.trans hB.symm), hp ▸ (simetrala_je A B).2.1⟩
+  ⟨(tocke_simetrale A B T).mpr (hA.trans hB.symm), hp ▸ (simetrala_lastnosti A B).2.1⟩
 
 /-- Podatki Primera 2: p je premica skozi A in B, T je od p oddaljena 4, |TA| = |TB| = 5, loka s polmerom 5 okrog A in B se sekata v
 T in T'. -/
 def Reka (p : AffineSubspace ℝ P) (T T' A B : P) : Prop :=
   (A ≠ B ∧ p = line[ℝ, A, B]) ∧ Metric.infDist T p = 4 ∧ (dist T A = 5 ∧ dist T B = 5) ∧ T ≠ T' ∧
     dist T' A = 5 ∧ dist T' B = 5
-
-/-- Razdalja v ℂ iz koordinat.
-pomozno -/
-theorem dist_c {z w : ℂ} {d : ℝ} (hd : 0 ≤ d) (h : (z.re - w.re) ^ 2 + (z.im - w.im) ^ 2 = d ^ 2) : dist z w = d := by
-  rw [Complex.dist_eq_re_im, h, Real.sqrt_sq hd]
 
 /-- Taka postavitev obstaja: A = −3, B = 3, T = 4i, T' = −4i.
 pomozno -/
@@ -362,7 +388,7 @@ theorem primer2_korak3 (hV : finrank ℝ V = 2) {p : AffineSubspace ℝ P} {T T'
     line[ℝ, T, T'] = AffineSubspace.perpBisector A B ∧ (line[ℝ, T, T']).direction ⟂ p.direction := by
   obtain ⟨⟨hAB, rfl⟩, -, hT, hTT, hT'⟩ := h
   have h1 := premica_presecisc hV hAB hTT hT hT'
-  exact ⟨h1, h1 ▸ (simetrala_je A B).2.1⟩
+  exact ⟨h1, h1 ▸ (simetrala_lastnosti A B).2.1⟩
 
 example := primer2_korak3 Complex.finrank_real_complex reka_obstaja
 
@@ -495,7 +521,7 @@ theorem simkota_zgled {x : ℝ} (h0 : 0 < x) (h1 : x < 180) : SimKota 1 0 (smer 
 example := (simetrala_kota ((simetrala_zgled (x := 80) (by norm_num) (by norm_num)).1)
   ((simetrala_zgled (x := 80) (by norm_num) (by norm_num)).2.1)
   ((simetrala_zgled (x := 80) (by norm_num) (by norm_num)).2.2.1)
-  ((simetrala_zgled (x := 80) (by norm_num) (by norm_num)).2.2.2)).2 0 ⟨0, le_rfl, by simp⟩
+  ((simetrala_zgled (x := 80) (by norm_num) (by norm_num)).2.2.2)).2 (1 + smer 80) ⟨1, zero_le_one, by simp⟩
 
 /-! ## Primer 3: severozahod -/
 
@@ -588,6 +614,129 @@ example := primer3_odgovor vetrokaz_obstaja
 
 /-! ## Primer 4, postopka B in Preveri se -/
 
+/-- Kvadrat razdalje točke S do kraka OA.
+pomozno -/
+theorem do_kraka {O A S : P} (hA : A ≠ O) : Metric.infDist S (krak O A) ^ 2 =
+    ‖S -ᵥ O‖ ^ 2 - (max 0 (inner ℝ (S -ᵥ O) (A -ᵥ O)) / ‖A -ᵥ O‖) ^ 2 := by
+  have ha : 0 < ‖A -ᵥ O‖ := norm_pos_iff.mpr (vsub_ne_zero.mpr hA)
+  set a := A -ᵥ O
+  set c := inner ℝ (S -ᵥ O) a with hc
+  have hd : ∀ t : ℝ, dist S (t • a +ᵥ O) ^ 2 = ‖S -ᵥ O‖ ^ 2 - 2 * t * c + t ^ 2 * ‖a‖ ^ 2 := by
+    intro t
+    have e : S -ᵥ (t • a +ᵥ O) = (S -ᵥ O) - t • a := by rw [vsub_vadd_eq_vsub_sub, sub_eq_sub_iff_add_eq_add, add_comm]
+    rw [dist_eq_norm_vsub V, e, norm_sub_sq_real, inner_smul_right, norm_smul, mul_pow,
+      Real.norm_eq_abs, sq_abs]
+    ring
+  have hm : 0 ≤ max 0 c := le_max_left _ _
+  have hmc : max 0 c * c = max 0 c ^ 2 := by
+    rcases le_total 0 c with h | h
+    · rw [max_eq_right h]; ring
+    · rw [max_eq_left h]; ring
+  have hmin : dist S ((max 0 c / ‖a‖ ^ 2) • a +ᵥ O) ^ 2 = ‖S -ᵥ O‖ ^ 2 - (max 0 c / ‖a‖) ^ 2 := by
+    rw [hd]; field_simp; linear_combination (-2 : ℝ) * hmc
+  rw [← hmin]
+  congr 1
+  refine le_antisymm (Metric.infDist_le_dist_of_mem ⟨_, by positivity, rfl⟩)
+    ((Metric.le_infDist (s := krak O A) ⟨O, 0, le_rfl, by simp⟩).mpr ?_)
+  rintro _ ⟨t, ht, rfl⟩
+  refine le_of_sq_le_sq ?_ dist_nonneg
+  rw [hmin, hd]
+  have h1 : c ≤ max 0 c := le_max_right _ _
+  have h2 : 0 ≤ (t * ‖a‖ - max 0 c / ‖a‖) ^ 2 := sq_nonneg _
+  have h3 : (t * ‖a‖ - max 0 c / ‖a‖) ^ 2 = t ^ 2 * ‖a‖ ^ 2 - 2 * t * max 0 c + (max 0 c / ‖a‖) ^ 2 := by
+    field_simp; ring
+  nlinarith [mul_le_mul_of_nonneg_left h1 ht]
+
+/-- Primer 4, korak 1: točka S med krakoma (vrsta smrek je med potema) je od obeh krakov enako oddaljena natanko tedaj, ko leži na
+simetrali kota. Brez pogoja »med krakoma« to ne velja vedno.
+trditev: MAT-OS-6/osnovne-konstrukcije#na-simetrali
+besedilo: »Vrsta smrek bo torej na simetrali kota z vrhom $V$.« -/
+theorem na_simetrali {A O B S : P} (hA : A ≠ O) (hB : B ≠ O) (hS : S ≠ O) (hm : Med A O B S) :
+    Metric.infDist S (krak O A) = Metric.infDist S (krak O B) ↔ SimKota A O B S := by
+  have ha : 0 < ‖A -ᵥ O‖ := norm_pos_iff.mpr (vsub_ne_zero.mpr hA)
+  have hb : 0 < ‖B -ᵥ O‖ := norm_pos_iff.mpr (vsub_ne_zero.mpr hB)
+  have hs : 0 < ‖S -ᵥ O‖ := norm_pos_iff.mpr (vsub_ne_zero.mpr hS)
+  have hp := Real.pi_pos
+  have k : kot A O S = kot S O B ↔
+      inner ℝ (S -ᵥ O) (A -ᵥ O) / ‖A -ᵥ O‖ = inner ℝ (S -ᵥ O) (B -ᵥ O) / ‖B -ᵥ O‖ := by
+    have e1 : kot A O S = kot S O B ↔ InnerProductGeometry.angle (S -ᵥ O) (A -ᵥ O) =
+        InnerProductGeometry.angle (S -ᵥ O) (B -ᵥ O) := by
+      rw [kot, kot, EuclideanGeometry.angle, EuclideanGeometry.angle, InnerProductGeometry.angle_comm (A -ᵥ O)]
+      constructor
+      · intro h; field_simp at h; exact h
+      · intro h; rw [h]
+    rw [e1]
+    constructor
+    · intro h
+      have h1 := congrArg Real.cos h
+      rw [InnerProductGeometry.cos_angle, InnerProductGeometry.cos_angle] at h1
+      field_simp at h1 ⊢
+      linarith
+    · intro h
+      rw [InnerProductGeometry.angle, InnerProductGeometry.angle, mul_comm ‖S -ᵥ O‖, mul_comm ‖S -ᵥ O‖, ← div_div,
+        ← div_div, h]
+  obtain ⟨s, t, h0, h1, hst⟩ := id hm
+  have hpos : ‖S -ᵥ O‖ ^ 2 = s * inner ℝ (S -ᵥ O) (A -ᵥ O) + t * inner ℝ (S -ᵥ O) (B -ᵥ O) := by
+    rw [← real_inner_self_eq_norm_sq]; nth_rewrite 2 [hst]
+    rw [inner_add_right, inner_smul_right, inner_smul_right]
+  have kA := do_kraka (S := S) hA
+  have kB := do_kraka (S := S) hB
+  set p := inner ℝ (S -ᵥ O) (A -ᵥ O)
+  set q := inner ℝ (S -ᵥ O) (B -ᵥ O)
+  constructor
+  · intro h
+    refine ⟨hS, hm, k.mpr ?_⟩
+    rw [h, kB] at kA
+    have e : max 0 p / ‖A -ᵥ O‖ = max 0 q / ‖B -ᵥ O‖ :=
+      (sq_eq_sq₀ (by positivity) (by positivity)).mp (by linarith)
+    rcases lt_or_ge 0 p with hp0 | hp0
+    · rw [max_eq_right hp0.le] at e
+      have : 0 < p / ‖A -ᵥ O‖ := by positivity
+      rcases le_total q 0 with hq | hq
+      · rw [max_eq_left hq, zero_div] at e; linarith
+      · rwa [max_eq_right hq] at e
+    · rw [max_eq_left hp0, zero_div, eq_comm, div_eq_zero_iff] at e
+      have hq : q ≤ 0 := by rcases e with e | e; exacts [max_eq_left_iff.mp e, absurd e hb.ne']
+      have := mul_nonpos_of_nonneg_of_nonpos h0 hp0
+      have := mul_nonpos_of_nonneg_of_nonpos h1 hq
+      nlinarith [pow_pos hs 2]
+  · rintro ⟨-, -, h⟩
+    have e := k.mp h
+    have e' : max 0 p / ‖A -ᵥ O‖ = max 0 q / ‖B -ᵥ O‖ := by
+      rw [← max_div_div_right ha.le, ← max_div_div_right hb.le, e, zero_div, zero_div]
+    rw [e'] at kA
+    exact (sq_eq_sq₀ Metric.infDist_nonneg Metric.infDist_nonneg).mp (kA.trans kB.symm)
+
+/-- Točka `smer x` (0 < x < 180) ni vrh 0.
+pomozno -/
+theorem smer_ne_0 {x : ℝ} (h0 : 0 < x) (h1 : x < 180) : smer x ≠ 0 := by
+  have h := (simetrala_zgled h0 h1).1
+  intro h2
+  rw [h2, dist_self, dist_zero_left, norm_one] at h
+  exact one_ne_zero h
+
+example := na_simetrali (A := 1) (O := 0) (B := smer 110) (S := 1 + smer 110) one_ne_zero
+  (smer_ne_0 (by norm_num) (by norm_num))
+  ((simetrala_zgled (x := 110) (by norm_num) (by norm_num)).2.2.1)
+  ((simetrala_zgled (x := 110) (by norm_num) (by norm_num)).2.2.2)
+
+/-- Tabela: simetrala razdeli kote 80°, 90° in 120° na dela po 40°, 45° in 60°.
+trditev: MAT-OS-6/osnovne-konstrukcije#tabela-polovic
+besedilo: »vsak del $\dfrac{\alpha}{2}$ | $40^\circ$ | $45^\circ$ | $60^\circ$« -/
+theorem tabela_polovic {A O B S : P} (h : SimKota A O B S) :
+    (kot A O B = 80 → kot A O S = 40 ∧ kot S O B = 40) ∧ (kot A O B = 90 → kot A O S = 45 ∧ kot S O B = 45) ∧
+      (kot A O B = 120 → kot A O S = 60 ∧ kot S O B = 60) := by
+  obtain ⟨h1, h2, -⟩ := polovica_kota h
+  rw [h1, h2]
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> rw [h] <;> norm_num
+
+example := (tabela_polovic (simkota_zgled (x := 80) (by norm_num) (by norm_num))).1
+  (kot_smer (by norm_num) (by norm_num))
+example := (tabela_polovic (simkota_zgled (x := 90) (by norm_num) (by norm_num))).2.1
+  (kot_smer (by norm_num) (by norm_num))
+example := (tabela_polovic (simkota_zgled (x := 120) (by norm_num) (by norm_num))).2.2
+  (kot_smer (by norm_num) (by norm_num))
+
 /-- Primer 4: simetrala kota 110° ga razdeli na dva dela po 55°.
 trditev: MAT-OS-6/osnovne-konstrukcije#primer-4
 besedilo: »$110^\circ : 2 = 55^\circ$. Preizkus: $55^\circ + 55^\circ = 110^\circ$.« -/
@@ -624,6 +773,51 @@ theorem preveri_70 {A O B S : P} (h : SimKota A O B S) (ha : kot A O S = 35) :
 example := preveri_70 (simkota_zgled (x := 70) (by norm_num) (by norm_num))
   ((polovica_kota (simkota_zgled (x := 70) (by norm_num) (by norm_num))).1.trans
     (by rw [kot_smer (by norm_num) (by norm_num)]; norm_num))
+
+/-- Preveri se (Rok, |AB| = 6): polmera 4 in 5 sta oba večja od 6 : 2, a različna. Presečišči C, D zato nista na simetrali, premica CD ne
+gre skozi razpolovišče in ni simetrala.
+trditev: MAT-OS-6/osnovne-konstrukcije#rok
+besedilo: »Večja sta, a različna. Presečišči sta zato od $A$ oddaljeni $4\,\text{cm}$, od $B$ pa $5\,\text{cm}$, in premica ne gre skozi razpolovišče.« -/
+theorem rok {A B C D : P} (hAB : dist A B = 6) (hC : dist C A = 4 ∧ dist C B = 5) (hD : dist D A = 4 ∧ dist D B = 5) :
+    (dist A B / 2 < 4 ∧ dist A B / 2 < 5 ∧ (4 : ℝ) ≠ 5) ∧
+      C ∉ AffineSubspace.perpBisector A B ∧ D ∉ AffineSubspace.perpBisector A B ∧
+      midpoint ℝ A B ∉ line[ℝ, C, D] ∧ line[ℝ, C, D] ≠ AffineSubspace.perpBisector A B := by
+  have key : ∀ X : P, dist X A ^ 2 - dist X B ^ 2 = 2 * inner ℝ (X -ᵥ midpoint ℝ A B) (B -ᵥ A) := by
+    intro X
+    have hA : X -ᵥ A = (X -ᵥ midpoint ℝ A B) + (1 / 2 : ℝ) • (B -ᵥ A) := by
+      rw [← vsub_add_vsub_cancel X (midpoint ℝ A B) A, midpoint_vsub_left]; simp
+    have hB : X -ᵥ B = (X -ᵥ midpoint ℝ A B) - (1 / 2 : ℝ) • (B -ᵥ A) := by
+      rw [← vsub_add_vsub_cancel X (midpoint ℝ A B) B, midpoint_vsub_right, sub_eq_add_neg, ← smul_neg,
+        neg_vsub_eq_vsub_rev]; simp
+    rw [dist_eq_norm_vsub V, dist_eq_norm_vsub V, hA, hB, norm_add_sq_real, norm_sub_sq_real, inner_smul_right]
+    ring
+  have kC := key C
+  have kD := key D
+  rw [hC.1, hC.2] at kC
+  rw [hD.1, hD.2] at kD
+  have nC : C ∉ AffineSubspace.perpBisector A B := fun h => by
+    have := AffineSubspace.mem_perpBisector_iff_dist_eq.mp h
+    rw [hC.1, hC.2] at this; norm_num at this
+  refine ⟨by rw [hAB]; norm_num, nC, fun h => ?_, fun h => ?_, fun h => nC (h ▸ left_mem_affineSpan_pair ℝ C D)⟩
+  · have := AffineSubspace.mem_perpBisector_iff_dist_eq.mp h
+    rw [hD.1, hD.2] at this; norm_num at this
+  · obtain ⟨t, ht⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp h
+    have e : (0 : V) = (1 - t) • (C -ᵥ midpoint ℝ A B) + t • (D -ᵥ midpoint ℝ A B) := by
+      have h1 : AffineMap.lineMap C D t -ᵥ midpoint ℝ A B = (0 : V) := by rw [ht, vsub_self]
+      rw [← h1, AffineMap.lineMap_apply, vadd_vsub_assoc, ← vsub_sub_vsub_cancel_right D C (midpoint ℝ A B)]
+      module
+    have e2 := congrArg (fun v => inner ℝ v (B -ᵥ A)) e
+    simp only [inner_zero_left, inner_add_left, inner_smul_left, RCLike.conj_to_real] at e2
+    rw [show inner ℝ (C -ᵥ midpoint ℝ A B) (B -ᵥ A) = (-9 / 2 : ℝ) by linarith,
+      show inner ℝ (D -ᵥ midpoint ℝ A B) (B -ᵥ A) = (-9 / 2 : ℝ) by linarith] at e2
+    linarith
+
+example := rok (A := (⟨0, 0⟩ : ℂ)) (B := ⟨6, 0⟩) (C := ⟨9 / 4, √(175 / 16)⟩) (D := ⟨9 / 4, -√(175 / 16)⟩)
+  (dist_c (by norm_num) (by norm_num))
+  ⟨dist_c (by norm_num) (by simp only [sub_zero, Real.sq_sqrt (show (0 : ℝ) ≤ 175 / 16 by norm_num)]; norm_num),
+   dist_c (by norm_num) (by simp only [sub_zero, Real.sq_sqrt (show (0 : ℝ) ≤ 175 / 16 by norm_num)]; norm_num)⟩
+  ⟨dist_c (by norm_num) (by simp only [sub_zero, neg_sq, Real.sq_sqrt (show (0 : ℝ) ≤ 175 / 16 by norm_num)]; norm_num),
+   dist_c (by norm_num) (by simp only [sub_zero, neg_sq, Real.sq_sqrt (show (0 : ℝ) ≤ 175 / 16 by norm_num)]; norm_num)⟩
 
 /-! ## Postopka A in C -/
 
@@ -718,9 +912,9 @@ besedilo: »Simetrala daljice $AB$ gre skozi razpolovišče $T$ in tvori kot $90
 theorem postopekC_3 {A B T : P} (hT : T ∈ line[ℝ, A, B]) (hA : dist T A = 3) (hB : dist T B = 3) :
     T = midpoint ℝ A B ∧ T ∈ AffineSubspace.perpBisector A B ∧
       (AffineSubspace.perpBisector A B).direction ⟂ (line[ℝ, A, B]).direction ∧
-      ∀ X ∈ AffineSubspace.perpBisector A B, kot X T B = 90 := by
+      ∀ X ∈ AffineSubspace.perpBisector A B, X ≠ T → kot X T B = 90 := by
   have h := t_razpolovisce hT (hA.trans hB.symm)
-  have k := simetrala_je A B
+  have k := simetrala_lastnosti A B
   rw [← h] at k
   exact ⟨h, k.1, k.2.1, k.2.2.2⟩
 
