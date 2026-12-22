@@ -165,6 +165,7 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-180 | rešeno (PR B) | Prekrivanje | Mehurček inštruktorja prekrije besedilo lekcije in opise v Laboratoriju | obhod 22. 12. | 390 × 844 | seja UI/UX (PR B) | Ob besedilu se umakne v jeziček na robu |
 | UX-181 | rešeno (PR C) | Matura | Gumbi pri pretekli poli so na telefonu različno široki in neporavnani | obhod 22. 12. | 390 × 844 | seja UI/UX (PR C) | Mreža enako širokih gumbov |
 | UX-182 | rešeno (PR A, 22. 12.) | Lekcija | Ob odprtju lekcije s testom predznanja je bil gumb »Začni test« pod krogom 1/12 | dimni test CI 22. 12. | 360 × 740 | seja UI/UX | Gumb je na telefonu nad pojasnilom |
+| UX-183 | rešeno (PR C) | Lekcija | Risbe v lekciji so na računalniku raztegnjene čez vso kartico (320 → 723 px), ker rich.js odstrani style z največjo širino | nit »Primerjaj Opus 5.6 na lekciji« 22. 12. | 1440 × 900 | seja UI/UX (PR C) | Širina je v atributu width: največ 1,25-kratna (400 px), na telefonu nespremenjeno |
 
 ## 2b. Sistematični obhod 22. 12. 2026
 

@@ -24,11 +24,11 @@ import { refreshBubble } from "./okna.js";
 import { poSliki } from "./kliki.js";
 import { $, COMP_LEVEL_NAMES, EXTRA_SESSIONS, NODE, api, calcMode, calcSubject, choiceHtml, diffBadge, escapeHtml, examMode, extraSession, fbText, fillInput, isCompTopic, keptPaper, loadConversations, localStorageGet, localStorageSet, markFirstTask, markTopic, mayPlot, meBackHtml, offTabbarViews, openCalcOverlay, openConversation, openLesson, openLocalPaper, ourMod, plotFromText, prepBack, pripraviIzris, refreshXp, regionalExams, renderGoal, renderMath, renderRich, send, setActiveMode, setBack, setTaskFx, showView, siExams, state, studentUpdated, toast, topicCache, topicRich, unlockedHtml, withFormulaSubject, currentView, pathData, pathUnitsFor, prefetchPractice, takePractice, topicEntry, kopija } from "./app.js";
 import { LOCILO } from "./datum.js";
-import { casovno, zasedi, napakaZnova, pokaziNapako, klepetIzNaloge, lekcijaIzNaloge, brezPodvojenegaNamiga, pocistiIzid, oznaciIzbiro, naVrhNaloge, pripniNalogo } from "./naloga-ux.js";
+import { CAKAJ_MS, zasedi, napakaZnova, pokaziNapako, klepetIzNaloge, lekcijaIzNaloge, brezPodvojenegaNamiga, pocistiIzid, oznaciIzbiro, naVrhNaloge, pripniNalogo } from "./naloga-ux.js";
 
 // Klepet ali lekcija, odprta ob nalogi, se vrneta na isto mesto (naloga-ux.js, UX-121, UX-128).
 const lekcija = (id) => lekcijaIzNaloge({ showView, openTopic, id }, openLesson);
-const vKlepet = (odpri, id) => klepetIzNaloge({ showView, openTopic, id, naTemi: currentView === "topic", state, loadConversations, openConversation, send }, odpri);
+const vKlepet = (odpri, id) => klepetIzNaloge({ showView, openTopic, id, naTemi: currentView === "topic", naLekciji: currentView === "uci", state, loadConversations, openConversation, send }, odpri);
 
 // Tema iz pomnilnika takoj (po sliki tapa); sicer pogled takoj z »Nalagam …« in oba klica hkrati (kliki.js teme).
 let topicSeq = 0;
@@ -156,9 +156,9 @@ async function nextPractice(opts) {
   let out;
   try {
     const pre = takePractice();
-    out = pre && (await casovno(pre));
+    out = pre && (await pre);
     if (out) await poSliki(); // pripravljena naloga: najprej slika tapa, nato izris
-    else out = await casovno(api(`/api/students/${state.student.id}/practice/next`, { method: "POST", body: { topic_id: state.topic.id } }));
+    else out = await api(`/api/students/${state.student.id}/practice/next`, { rok: CAKAJ_MS, method: "POST", body: { topic_id: state.topic.id } });
   } catch (err) {
     // Rešena naloga ostane, napaka z gumbom je pod njo (UX-134).
     const el = napakaZnova(t("task.loadError", { msg: escapeHtml(err.message) }), () => nextPractice(opts));
@@ -350,7 +350,7 @@ function renderTask(task, ctx) {
     const btn = $("#hint-btn");
     btn.disabled = true;
     try {
-      const r = await casovno(api(`/api/students/${state.student.id}/tasks/${task.id}/hint`, { method: "POST", body: { step: hintShown + 1 } }));
+      const r = await api(`/api/students/${state.student.id}/tasks/${task.id}/hint`, { rok: CAKAJ_MS, method: "POST", body: { step: hintShown + 1 } });
       hintShown = r.steps.length;
       $("#hint-box").innerHTML = r.steps.map((st, i) => hintStepHtml(st, i + 1, r.total)).join("");
       if (hintShown >= r.total) btn.remove();
@@ -604,13 +604,14 @@ function checkBar(fb) {
 
 async function checkTask(task, ctx, value) {
   const fb = $("#feedback");
+  const ostane = [...fb.querySelectorAll(":scope > .fb:is(.hint, .mistake)")]; // namig prejšnjega poskusa preživi napako
   const asked = state.student; // profil, ki je odgovoril (med preverjanjem lahko zamenjan)
   let r;
   try {
     fb.innerHTML = `<div class="fb info">${t("task.checking")}</div>`;
     const stop = checkBar(fb);
     try {
-      r = await casovno(api(`/api/students/${state.student.id}/tasks/${task.id}/answer`, { method: "POST", body: { answer: value } }));
+      r = await api(`/api/students/${state.student.id}/tasks/${task.id}/answer`, { rok: CAKAJ_MS, method: "POST", body: { answer: value } });
     } finally {
       stop(!!r);
     }
@@ -623,7 +624,7 @@ async function checkTask(task, ctx, value) {
     }
     // Učenec napako vidi, namesto da se ne zgodi nič; tipkovnica se umakne, ker bi jo prekrila (UX-130).
     closePad();
-    fb.replaceChildren(napakaZnova(t("task.checkFailed", { msg: escapeHtml(err.message) }), () => {}));
+    fb.replaceChildren(napakaZnova(t("task.checkFailed", { msg: escapeHtml(err.message) }), () => {}), ...ostane);
     pokaziNapako(fb);
     return null; // brez izida (ne false = »poskusi znova«): klicatelj obdrži osnutek (AUDIT-197)
   }
@@ -752,7 +753,7 @@ async function loadCompetition(key = state.compKey) {
   const q = key ? `?key=${encodeURIComponent(key)}` : "";
   let c;
   try {
-    c = await casovno(api(`/api/students/${state.student.id}/competition${q}`));
+    c = await api(`/api/students/${state.student.id}/competition${q}`, { rok: CAKAJ_MS });
   } catch (err) {
     box.replaceChildren(napakaZnova(t("comp.loadError", { msg: escapeHtml(err.message) }), () => loadCompetition(key)));
     return;
@@ -921,7 +922,7 @@ async function loadExams(key = state.examKey, exam = null) {
   const q = (key ? `?key=${encodeURIComponent(key)}` : exam ? `?exam=${encodeURIComponent(exam)}` : "") + (raven ? `${key || exam ? "&" : "?"}raven=${raven}` : "");
   let c;
   try {
-    c = await casovno(api(`/api/students/${state.student.id}/exams${q}`));
+    c = await api(`/api/students/${state.student.id}/exams${q}`, { rok: CAKAJ_MS });
   } catch (err) {
     box.replaceChildren(napakaZnova(t("exam.loadError", { msg: escapeHtml(err.message) }), () => loadExams(key, exam)));
     return;
