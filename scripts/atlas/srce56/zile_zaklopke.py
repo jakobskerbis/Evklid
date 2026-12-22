@@ -182,10 +182,10 @@ def gl(A, s, os_):
     return np.moveaxis(g1(np.concatenate([z, A, k_]), s, axis=0, mode="nearest")[k : k + len(A)], 0, os_)
 
 
-def jadrasta(ring, C, a, listi, glave, smerNot, gost, B):
+def jadrasta(ring, C, a, listi, glave, smerNot, gost, B, trebuh=0.16):
     """listi: [(ime, kotSredine, polovičniKot, dolžina, valovi)] (rad); vrne liste in tetive."""
     t, R, H, u, v = obod(ring, C, a); per = lambda y, x: np.interp((x + np.pi) % (2 * np.pi) - np.pi, np.r_[t, np.pi], np.r_[y, y[0]]); out = []; robovi = []
-    tocka = lambda x, s, L, kot, zv: (C + (np.cos(x) * u + np.sin(x) * v) * (per(R, x) - L * (np.sin(kot) * s - 0.16 * np.sin(np.pi * s)) - zv) + a * (per(H, x) + L * np.cos(kot) * s))
+    tocka = lambda x, s, L, kot, zv: (C + (np.cos(x) * u + np.sin(x) * v) * (per(R, x) - L * (np.sin(kot) * s - trebuh * np.sin(np.pi * s)) - zv) + a * (per(H, x) + L * np.cos(kot) * s))
     for ime, x0, w, L, val in listi:
         nT, nS = int(60 * gost * w / 1.0) + 8, int(14 * gost) + 4; X = np.linspace(-1, 1, nT); s = np.linspace(0, 1, nS); M = np.empty((nT, nS, 3))
         for i, x in enumerate(X):
@@ -238,7 +238,7 @@ def main(an, polja, izhod):
     for ime, g in (("racunalnik", 0.72), ("telefon", 0.45)):
         rng_ = rng.bit_generator.state
         kM = kot(MV, nM, AV); m = jadrasta(a["ringi"][7], MV, nM, [("Anterior leaflet of left atrioventricular valve", kM, 0.98, 21, (2, 0.7)), ("Posterior leaflet of left atrioventricular valve", kM + np.pi, np.pi - 0.95, 13, (3, 1.6))], [a["pap"]["LV-spredaj"]["glave"], a["pap"]["LV-zadaj"]["glave"]], 0.50, g, z["B"])
-        kS = kot(TV, nT, MV); t = jadrasta(a["ringi"][8], TV, nT, [("Septal leaflet of right atrioventricular valve", kS, 0.94, 13, (2, 0.6)), ("Anterior leaflet of right atrioventricular valve", kS + (2.15 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else -2.15), 1.22, 19, (3, 1.5)), ("Inferior leaflet of right atrioventricular valve", kS + (-1.98 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else 1.98), 1.05, 16, (2, 1.0))], [a["pap"]["RV-spredaj"]["glave"], a["pap"]["RV-zadaj"]["glave"], a["pap"]["RV-septalna"]["glave"]], 0.52, g, z["B"])
+        kS = kot(TV, nT, MV); t = jadrasta(a["ringi"][8], TV, nT, [("Septal leaflet of right atrioventricular valve", kS, 0.94, 13, (2, 0.9)), ("Anterior leaflet of right atrioventricular valve", kS + (2.15 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else -2.15), 1.22, 18, (3, 2.2)), ("Inferior leaflet of right atrioventricular valve", kS + (-1.98 if (kot(TV, nT, PV) - kS) % 6.2832 < 3.1416 else 1.98), 1.05, 16, (2, 1.8))], [a["pap"]["RV-spredaj"]["glave"], a["pap"]["RV-zadaj"]["glave"], a["pap"]["RV-septalna"]["glave"]], 0.30, g, z["B"], 0.07)
         C, n, u, v = a["sin"]["aorta"]; A = zepasta(C - n * 2.0, n, u, v, KOT["aorta"], 12.6, 14.0, g); C, n, u, v = a["sin"]["pljucno-deblo"]; P = zepasta(C - n * 1.5, n, u, v, KOT["pljucno-deblo"], 12.4, 13.5, g, odprta=True)
         out["zakl"][ime] = dict(mitralna=m, trikuspidalna=t, aortna=A, pljucna=P)
     pickle.dump(out, open(izhod, "wb"))

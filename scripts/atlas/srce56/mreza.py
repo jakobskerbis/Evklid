@@ -213,8 +213,13 @@ def main(m, naprava):
     for x in zz["zile"]:
         najv[x["ime"]] = max(najv.get(x["ime"], 0), x["r"].max())
         if (vz(G, x["P"]) > 1).sum() > 14: najo[x["ime"]] = max(najo.get(x["ime"], 0), x["r"].max())
+    ost = [x for x in zz["zile"] if x["r"].max() >= c["rmin"]]; gl_ = {x["ime"]: x["r"].max() for x in sorted(ost, key=lambda x: x["r"].max())}
+    def visi(x):  # tanka veja, katere začetek ni ob nobeni drugi narisani žili
+        dr = [y["P"][y["r"] >= c["rmin"] * 0.8] for y in ost if y is not x and y["vrsta"] == x["vrsta"]]; return x["r"].max() < 1.0 and x["r"].max() < gl_.get(x["ime"], 0) and np.linalg.norm(np.vstack(dr) - x["P"][0], axis=1).min() > 2.5
+    odpadle = [id(x) for x in ost if visi(x)]; print("veje brez izvora", len(odpadle), "od", len(ost))
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
+        if id(x) in odpadle: continue
         if r.max() < c["rmin"] and r.max() < najv[x["ime"]] and not (r.max() >= najo.get(x["ime"], 9) and (vz(G, P) > 1).sum() > 14): continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
         if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[max(j - 1, 0) :], r[max(j - 1, 0) :]  # ustje v preddvor ostane odprto
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()

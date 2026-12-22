@@ -44,8 +44,8 @@
   },
   "rez": {
    "barva": "#a5382f",
-   "lak": 0.24,
-   "lakHrap": 0.45,
+   "lak": 0.1,
+   "lakHrap": 0.55,
    "robBarva": "#ff9a88",
    "sijaj": 0.04,
    "rob": 0.0,
@@ -199,8 +199,13 @@
     "rez"
    ],
    "okvir": {
+    "sredisce": [
+     0.0,
+     0.015,
+     0.0
+    ],
     "polmer": 1.1,
-    "polmerTelefon": 1.1
+    "polmerTelefon": 1.02
    }
   },
   "prerez": {
@@ -237,11 +242,11 @@
    "okvir": {
     "sredisce": [
      -0.004,
-     0.029,
+     0.014,
      0.0
     ],
     "polmer": 1.07,
-    "polmerTelefon": 0.99
+    "polmerTelefon": 0.93
    }
   }
  },
@@ -518,8 +523,7 @@
    "opisStudij": "V. cava superior (iz brahiocefaličnih ven, sprejme v. azygos) in v. cava inferior (skozi prepono). Ustje zgornje je brez zaklopke, ob ustju spodnje je nefunkcionalna valvula venae cavae inferioris (Eustahijeva).",
    "vozlisca": [
     "votli-veni (svetlina)",
-    "votli-veni (zila)",
-    "votli-veni (zila-p)"
+    "votli-veni (zila)"
    ]
   },
   {
@@ -957,8 +961,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 242755,
-  "telefon": 68747
+  "racunalnik": 243104,
+  "telefon": 67979
  },
  "luci": [
   {

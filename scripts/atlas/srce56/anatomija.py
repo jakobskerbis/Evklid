@@ -108,7 +108,7 @@ def zgradi(vhod, izhod):
     uh = uhlja(c["LA"], c["RA"], np.minimum(np.minimum(art, O["zgornja-votla-vena"]), np.minimum(f["LV"], f["RV"])))  # ušesi ležita na prekatih, ne v njih
     # ---- kri: votline + ustja
     os_ = lambda p, C, a: (p - C) @ a
-    w = np.clip((polravnina(MV, aLV) - 10) / 16, 0, 1); cLV = c["LV"] + 1.0 * w
+    w = np.clip((polravnina(MV, aLV) - 10) / 16, 0, 1); cLV = c["LV"] + 1.8 * w
     lum = {}
     lum["LV"] = cLV; lum["RV"] = c["RV"] - 1.3 * np.clip((c["LV"] - 15) / 6, 0, 1) + 0.3;  # prosta stena desnega prekata je tretjina leve
     lum["LA"] = smin(c["LA"], uh["levo"] + 0.0, 2.5); lum["RA"] = smin(c["RA"], uh["desno"], 3.0)
@@ -148,7 +148,7 @@ def zgradi(vhod, izhod):
     trak = [(mb, mq)]
     sR = lambda p: aRV + 0.35 * np.cross(aRV, np.asarray(p) - TV) / 25
     gladR = lambda P: (np.linalg.norm(P - PV, axis=1) < 34) | ((P - TV) @ aRV < 0.18 * Rv)
-    tR = verige(cRV, 250, sR, 0.9, 2.1, (0.2, 1.9), (13, 34), gladR, vij=0.8)
+    tR = verige(cRV, 250, sR, 0.9, 2.1, (0.2, 1.9), (13, 34), gladR, vij=0.8); tR = [v for v in tR if np.linalg.norm(v[0] - PV, axis=1).min() > 29]  # iztok je gladek
     # RA: mejni greben in glavničaste mišice; nadprekatni greben v RV
     svc = np.array([-43.5, 41, -7.0]); ivc = np.array([-47, -4, -21.0]); cR = c["RA"]
     ga = na_nivo(cR, np.array([svc + (9, 0, 2) * np.array([-1, 0, 1]), (-62, 28, 2), (-66, 14, -4), (-64, 2, -12), ivc + np.array([-9, 0, 3])])); gp, gq = krivulja(ga, [2.2, 2.3, 2.0, 1.7, 1.2], 1.0); gp = na_nivo(cR, gp, 0.2)
