@@ -163,10 +163,14 @@ def zgradi(vhod, izhod):
     kri = {k: -v for k, v in W.items()}
     def lid(l, k):
         s = (edt(lab != l) * K).astype(np.float32); return gf(s, 1.0) - k
-    ust = {7: lid(7, 0.9), 8: lid(8, 0.9), 9: lid(9, 0.6), 10: lid(10, 0.6)}
-    B = np.minimum.reduce([kri["LV"], kri["RV"], kri["LA"], kri["RA"], ust[7] , ust[8]])
-    aS = np.maximum(ust[9], -99); B = np.minimum(B, aS); B = np.minimum(B, ust[10])
-    Lz = np.minimum.reduce(list(L.values())); B = smin(B, Lz, 0.8)
+    ust = {7: lid(7, 0.9), 8: lid(8, 0.9)}
+    for l, C, n in ((9, AV, nA), (10, PV, nP)): ust[l] = prazno(); cev(ust[l], [C - n * 6, C + n * 5], 10.6)  # gladka cev skozi obroč (pokrov iz CT je v steni pustil režo)
+    leve = [k for k in L if k.startswith("pv-") or k in ("aorta", "brahiocefalicno-deblo", "leva-skupna-karotida", "leva-podkljucnicna-arterija")]
+    kriL = smin(np.minimum.reduce([kri["LV"], kri["LA"], ust[7]]), np.minimum.reduce([L[k] for k in leve]), 0.8)
+    kriD = smin(np.minimum.reduce([kri["RV"], kri["RA"], ust[8]]), np.minimum.reduce([L[k] for k in L if k not in leve]), 0.8)
+    kriL, kriD = smin(kriL, ust[9], 3.0), smin(kriD, ust[10], 3.0)
+    m = (kriL - kriD) / 2; B = np.minimum(smax(kriL, m + 0.8, 0.8), smax(kriD, 0.8 - m, 0.8))  # leva in desna kri se nikjer ne stikata: vmes ostane vsaj 1,6 mm stene
+    prej = (kriL < 0) & (kriD < 0); print("stik leve in desne krvi prej (mm³):", round(float(prej.sum()) * K**3, 1))
     # ---- zunanja ploskev
     S0 = np.minimum.reduce([smin(f["LV"], f["RV"], 5.0), f["LA"], f["RA"], uh["levo"] - 1.5, uh["desno"] - 1.7])
     Oz = gf(np.minimum.reduce(list(O.values())), 0.7)

@@ -205,7 +205,7 @@
   },
   "prerez": {
    "pogled": [
-    0.12,
+    0.34,
     0.2,
     1
    ],
@@ -953,8 +953,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 250965,
-  "telefon": 74701
+  "racunalnik": 250895,
+  "telefon": 74712
  },
  "luci": [
   {

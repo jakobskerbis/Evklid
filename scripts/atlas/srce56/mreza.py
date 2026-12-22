@@ -178,7 +178,7 @@ def main(m, naprava):
     # lističi
     Z = zz["zakl"][naprava]; IMENA = {}
     def lista(M, deb, dl, ime, tkv):
-        v, f_ = lupina(M, deb); cel = "pljucna" in ime or "aortna" in ime; phi = vz(G, v) + 0.3; phi = np.full(len(v), 1.0 if (phi > 0).mean() > 0.35 else -1.0) if cel else phi; v, Fp, Fn, *_ = razrezi(v, f_, phi)
+        v, f_ = lupina(M, deb); cel = "pljucna" in ime or "aortna" in ime; phi = vz(G, v) + 0.3; phi = phi - 99 if cel and (phi > 0).mean() < 0.35 else phi; v, Fp, Fn, *_ = razrezi(v, f_, phi)
         for F_, t in ((Fp, tkv), (Fn, tkv + "-p")):
             if len(F_): u, i = np.unique(F_, return_inverse=True); kosi.append(dict(vrsta="list", V=v[u], F=i.reshape(-1, 3), N=None, del_=np.full(len(F_), dl, object), tk=np.full(len(F_), t, object), M=M, ime=ime))
     for k in ("mitralna", "trikuspidalna"):
@@ -198,6 +198,7 @@ def main(m, naprava):
     for x in zz["zile"]:
         P, r = x["P"], x["r"]
         if r.max() < c["rmin"] and r.max() < najv[x["ime"]]: continue  # vsako poimenovano žilo predstavlja vsaj najdebelejša veja
+        if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[j + 1 :], r[j + 1 :]  # ustje v preddvor ostane odprto
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue
         nk = min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk); P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2))
