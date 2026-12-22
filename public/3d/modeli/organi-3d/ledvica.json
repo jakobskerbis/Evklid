@@ -531,7 +531,7 @@
   },
   "arterija-p": {
    "barva": "#b32a22",
-   "lak": 0.22,
+   "lak": 0.14,
    "lakHrap": 0.72,
    "sijaj": 0.04,
    "rob": 0.02,
@@ -540,11 +540,11 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.6
+   "spekular": 0.45
   },
   "vena-p": {
    "barva": "#4a5190",
-   "lak": 0.22,
+   "lak": 0.14,
    "lakHrap": 0.72,
    "sijaj": 0.04,
    "rob": 0.02,
@@ -553,7 +553,7 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "spekular": 0.6
+   "spekular": 0.45
   },
   "meh-p": {
    "barva": "#e6c9ae",
@@ -881,8 +881,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 244030,
-  "telefon": 74684
+  "racunalnik": 236976,
+  "telefon": 71164
  },
  "luci": [
   {

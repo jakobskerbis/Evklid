@@ -5,7 +5,7 @@ from orodja import *
 from mreza import SL, PLAST, tri
 
 MAXC, NDW = 10.0, 0.8
-GOST = {"ovojnica": 1.25, "skorja": 0.5, "piramida": 0.55, "papila": 0.9, "arterija": 0.7, "vena": 0.6, "arterijaP": 0.95, "venaP": 0.85, "meh": 0.85, "secevod": 1.0, "mascoba": 0.6, "mascobaR": 1.0, "mascobaN": 0.7, "nadledvicna": 1.05}
+GOST = {"ovojnica": 1.25, "skorja": 0.5, "piramida": 0.55, "papila": 0.9, "arterija": 0.7, "vena": 0.6, "arterijaP": 0.95, "venaP": 0.85, "meh": 0.85, "secevod": 1.0, "mascoba": 0.6, "mascobaR": 1.0, "nadledvicna": 1.05}
 RAVNE = {"ledvica": (-22.5, -56.0, 39.5, 56.0, 2.85), "nadledvicna": (-37.0, 15.0, 13.0, 71.0, 2.1)}  # x0, y0, x1, y1, gostota
 
 
@@ -123,17 +123,12 @@ def deli(T, S, R, trakP):
     c("Kidney capsule L (lastno)", "ovojnica", "ovojnica", B["ovojnica"]); c("Kidney cortex L (lastno)", "skorja", "skorja", B["skorja"]); cr = "abceghikm"
     for k in range(len(cr)): c(f"Renal pyramid {cr[k]} (lastno)", "piramida", "piramide", B[f"piramida-{k}"]); c(f"Renal papilla {cr[k]} (lastno)", "papila", "papile", B[f"papila-{k}"])
     for v, en in (("arterija", "Renal artery (lastno)"), ("vena", "Renal vein (lastno)")): c(en, v, "ledvicna-" + v, B[v] + enobarvna(T[v + "-cep"][0], trakP[v]))
-    masc = B["mascoba"] + B["mascobaN"]
-    c("Evklid renal pelvis and calyces (lastno)", "meh", "meh", B["meh"] + enobarvna(T["meh-polno"][0], trakP["meh"])); c("Ureter (lastno)", "secevod", "secevod", B["secevod"]); c("Renal sinus fat (lastno)", "mascoba", "mascoba-sinusa", masc); c("Suprarenal gland (lastno)", "nadledvicna", "nadledvicna", B["nadledvicna"])
+    c("Evklid renal pelvis and calyces (lastno)", "meh", "meh", B["meh"] + enobarvna(T["meh-polno"][0], trakP["meh"])); c("Ureter (lastno)", "secevod", "secevod", B["secevod"]); c("Renal sinus fat (lastno)", "mascoba", "mascoba-sinusa", B["mascoba"]); c("Suprarenal gland (lastno)", "nadledvicna", "nadledvicna", B["nadledvicna"])
     pir = B["piramida-0"]; pap = B["papila-8"]
     for k in range(7): pir = pir + B[f"piramida-{k}"]; pap = pap + B[f"papila-{k}"]
-    # rezna ploskev je razdeljena, ne naložena v plasti: sredica leži v plošči debeline PLAST, dno pod njo ima isto sliko (tap izbere pravega, brez utripanja in brez rež na stikih)
+    # rezna ploskev je razdeljena, ne naložena v plasti (le piramida sega 0,5 mm pod papilo, da stik nima črtkane reže): sredica leži v plošči debeline PLAST, dno pod njo ima isto sliko (tap izbere pravega, brez utripanja in brez rež na stikih)
     rezina = lambda M: M.trim_by_plane((0.0, 0.0, 1.0), Z0 - PLAST); pir = rezina(pir); casa = lambda V: np.abs(T["meh"][1].vz(T["meh"][2], V)) < .3
     p("Kidney capsule L cut (lastno)", "povrsina-p", "ovojnica", veliki(B["ovojnica"] - izrez - rezina(B["skorja"]) - pir - pap), SL["ovojnica"], L); p("Kidney cortex L cut (lastno)", "skorja-p", "skorja", veliki(B["skorja"] - izrez - pir - pap), SL["skorja"], L)
-    p("Renal pyramids cut (lastno)", "piramida-p", "piramide", pir - pap, SL["piramide"], L, lambda V: np.zeros(len(V), bool)); p("Renal papillae cut (lastno)", "papila-p", "papile", pap, SL["papile"], L, casa)
+    p("Renal pyramids cut (lastno)", "piramida-p", "piramide", pir, SL["piramide"], L, lambda V: np.zeros(len(V), bool)); p("Renal papillae cut (lastno)", "papila-p", "papile", pap, SL["papile"], L, casa)
     for v, en in (("arterija", "Renal artery cut (lastno)"), ("vena", "Renal vein cut (lastno)")): cel(en, v + "-p", "ledvicna-" + v, B[v + "P"] + enobarvna(T[v + "-cep"][0], trakP[v]))
-    p("Evklid renal pelvis and calyces cut (lastno)", "meh-p", "meh", B["meh"], 0.0, L); cel("Ureter cut (lastno)", "secevod-p", "secevod", B["secevod"]); mr = razstavi(pol(B["mascobaR"] - izrez, SL["mascoba"]), Z0 + SL["mascoba"], L); mn = razstavi(pol(B["mascobaN"], SL["mascoba"]), Z0 + SL["mascoba"], rav("nadledvicna")); izh.append(("Renal sinus fat cut (lastno)", "mascoba-p", "mascoba-sinusa", "p", zdruzi(mr, mn))); p("Suprarenal gland cut (lastno)", "nadledvicna-p", "nadledvicna", B["nadledvicna"], SL["nadledvicna"], rav("nadledvicna")); return izh
-
-
-def zdruzi(a, b): r = {k: np.concatenate([a[k], b[k]]) for k in ("V", "N", "px", "pk")}; r["F"] = np.vstack([a["F"], b["F"] + len(a["V"])]); return r
-
+    p("Evklid renal pelvis and calyces cut (lastno)", "meh-p", "meh", B["meh"], 0.0, L); cel("Ureter cut (lastno)", "secevod-p", "secevod", B["secevod"]); cel("Renal sinus fat cut (lastno)", "mascoba-p", "mascoba-sinusa", B["mascobaR"] - izrez); p("Suprarenal gland cut (lastno)", "nadledvicna-p", "nadledvicna", B["nadledvicna"], SL["nadledvicna"], rav("nadledvicna")); return izh
