@@ -126,7 +126,7 @@ const GENS = [
           return T(
             `${c.who} iz kraja A v kraj B. Prvo polovico poti premaga s stalno hitrostjo $${qty(v1, "km/h")}$, drugo polovico s stalno hitrostjo $${qty(v2, "km/h")}$. Kolikšna je povprečna hitrost na vsej poti? Zaokroži na eno decimalko.`,
             num(vp, 1, [M((v1 + v2) / 2, "Povprečna hitrost ni povprečje hitrosti: polovici poti ne trajata enako dolgo."), M((v1 * v2) / (v1 + v2), "Vsaka polovica je dolga s/2; skupni čas je s/(2v₁) + s/(2v₂).")], "km/h"),
-            "Celotno pot označi s $s$; izračunaj čas za vsako polovico in nato $\\bar v = \\dfrac{s}{t_1 + t_2}$.",
+            "Celotno pot označi z $s$; izračunaj čas za vsako polovico in nato $\\bar v = \\dfrac{s}{t_1 + t_2}$.",
             [dat("v_1", v1, "km/h"), dat("v_2", v2, "km/h")],
             ["\\bar v"],
             ["\\bar v = \\dfrac{s}{t_1 + t_2}", "t_1 = \\dfrac{s/2}{v_1},\\quad t_2 = \\dfrac{s/2}{v_2}"],

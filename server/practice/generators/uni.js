@@ -885,8 +885,9 @@ export const UNI_GENERATORS = [
     id: "uni-ph",
     topics: uniTopicIds("Kisline in baze"),
     gen(level, r) {
-      const c = r.pick([0.1, 0.05, 0.02, 0.01, 0.005, 0.001, 0.25]);
+      const c0 = r.pick([0.1, 0.05, 0.02, 0.01, 0.005, 0.001, 0.25]);
       if (level === 1) {
+        const c = c0;
         const strongBase = r.next() < 0.5;
         const pH = strongBase ? 14 + Math.log10(c) : -Math.log10(c);
         return {
@@ -896,8 +897,12 @@ export const UNI_GENERATORS = [
           solution: `$\\mathrm{pH} \\approx ${r2(pH, 2)}$`,
         };
       }
-      const [name, Ka] = r.pick([["ocetne kisline", 1.8e-5], ["mravljinčne kisline", 1.8e-4], ["benzojske kisline", 6.3e-5], ["HF", 6.8e-4]]);
+      // Benzojska kislina je slabo topna (0,03 mol/L): na 2. ravni manjša koncentracija, za pufer mlečna kislina.
+      const kislina = r.pick([["ocetne kisline", 1.8e-5], ["mravljinčne kisline", 1.8e-4], ["benzojske kisline", 6.3e-5], ["HF", 6.8e-4]]);
+      const benzojska = kislina[0] === "benzojske kisline";
+      const [name, Ka] = benzojska && level === 3 ? ["mlečne kisline", 1.4e-4] : kislina;
       if (level === 2) {
+        const c = benzojska ? Math.min(c0, 0.02) : c0;
         const x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
         const pH = -Math.log10(x);
         const approx = -Math.log10(Math.sqrt(Ka * c));
