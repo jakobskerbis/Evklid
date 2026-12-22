@@ -48,6 +48,8 @@ Na koncu ostanki skozi danko, zadnji del debelega črevesa, in zadnjično odprti
 - **Trebušna slinavka** izdeluje sok z encimi za vse tri skupine: za škrob, beljakovine in maščobe. Je najpomembnejša prebavna žleza.
 - **Jetra** izdelujejo **žolč**. Žolč ni encim. Deluje kot detergent za posodo: veliko maščobno kapljo razbije v drobne kapljice. Žolč se shranjuje v žolčniku.
 
+V simulaciji spodaj »3D: Jetra z žolčnikom« vklopi »Prerez« in poišči žolčnik pod jetri. V njem žolč čaka na obrok, nato po žolčevodu odteče v dvanajstnik.
+
 :::premisli
 Žolč maščob ne razgradi. Zakaj se maščobe brez njega vseeno prebavijo veliko počasneje?
 ---

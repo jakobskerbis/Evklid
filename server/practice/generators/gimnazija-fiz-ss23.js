@@ -841,7 +841,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const t0 = t / N;
         const gm = (4 * Math.PI * Math.PI * (lcm / 100)) / (t0 * t0);
         return T(
-          `${n} pri laboratorijski vaji izmeri, da nihalo z dolžino $${lcm}\\ \\mathrm{cm}$ naredi $${N}$ nihajev v $${qty(tx(t), "s")}$. Kolikšen težni pospešek dobi iz teh meritev? Zaokroži na dve decimalki.`,
+          `${n} pri laboratorijski vaji izmeri, da nihalo z dolžino $${lcm}\\ \\mathrm{cm}$ pri majhnih odmikih naredi $${N}$ nihajev v $${qty(tx(t), "s")}$. Kolikšen težni pospešek dobi iz teh meritev? Zaokroži na dve decimalki.`,
           num(gm, "m/s²", 2, [M((4 * Math.PI * Math.PI * lcm) / (t0 * t0), "Dolžino pretvori v metre."), M((4 * Math.PI * Math.PI * (lcm / 100)) / (t * t), "Izmerjeni čas najprej deli s številom nihajev."), M((2 * Math.PI * (lcm / 100)) / (t0 * t0), "Ko kvadriraš $2\\pi$, dobiš $4\\pi^2$.")]),
           "Najprej izračunaj nihajni čas enega nihaja, nato iz formule za matematično nihalo izrazi $g$.",
           [dat("l", lcm, "cm"), `N = ${N}`, dat("t", tx(t), "s")],
