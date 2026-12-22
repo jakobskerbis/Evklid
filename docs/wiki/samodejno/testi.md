@@ -2,7 +2,7 @@
 
 > Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-22). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **829**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **830**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
