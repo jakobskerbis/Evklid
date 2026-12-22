@@ -232,7 +232,8 @@ export const UNI_GENERATORS = [
       }
       const na = Math.hypot(...a), nb = Math.hypot(...b);
       if (level === 2) {
-        const phi = Math.acos(dot / (na * nb)) / DEG;
+        // AUDIT-266: zaokrožitvena napaka da |cos| malo nad 1 (vzporedna vektorja) → acos = NaN; omejimo na [−1, 1].
+        const phi = Math.acos(Math.min(1, Math.max(-1, dot / (na * nb)))) / DEG;
         return {
           text: `Izračunaj kot med vektorjema $\\vec a = ${vt(a)}$ in $\\vec b = ${vt(b)}$ v stopinjah. Zaokroži ${decWord(1)}.`,
           answer: num(phi, "°", 1, { unitAlternatives: ["stopinj"] }),
