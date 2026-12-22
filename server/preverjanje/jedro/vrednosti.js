@@ -91,11 +91,17 @@ const priblizek = (v) => [...v].reduce((s, [k, q]) => {
   const [m, e] = k.split("|").map(Number);
   return s + (Number(q[0]) / Number(q[1])) * Math.sqrt(m) * Math.PI ** e;
 }, 0);
-/** Racionalen odgovor blizu iracionalne prave vrednosti (»113« za 36π, »14« za 10√2) je morda zaokrožen: brez sodbe. */
+// koeficient vrednosti q·π (drugače null)
+const obPi = (v) => (v.size === 1 && v.has("1|1") ? v.get("1|1") : null);
+/** Racionalen odgovor blizu iracionalne prave vrednosti (»113« za 36π, »14« za 10√2) ali celo število pred π blizu necelega
+ * (»1333π« za 4000π/3, »6π« za 6,25π) je morda zaokrožen: brez sodbe. */
 export function preveriZaokrozitev(odgovor, prava) {
+  const [qo, qp] = [obPi(odgovor), obPi(prava)];
+  if (qo && qp && qo[1] === 1n && qp[1] !== 1n) return blizu(Number(qo[0]), Number(qp[0]) / Number(qp[1]));
   if (![...prava.keys()].some((k) => k !== "1|0") || ![...odgovor.keys()].every((k) => k === "1|0")) return;
-  const p = priblizek(prava);
-  const o = priblizek(odgovor);
+  blizu(priblizek(odgovor), priblizek(prava));
+}
+function blizu(o, p) {
   if (!Number.isFinite(p) || !Number.isFinite(o) || Math.abs(o - p) <= 0.01 * Math.abs(p) + 0.5) throw Error("morda zaokrožen odgovor");
   // »310« ali »300« za 100π: zaokroženo na dve ali eno veljavno mesto (zadnja neničelna števka določa natančnost)
   if (Number.isInteger(o) && o !== 0) {
