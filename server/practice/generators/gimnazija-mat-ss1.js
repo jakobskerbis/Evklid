@@ -645,9 +645,9 @@ const GENS = [
         const v = (2 * v1 * v2) / (v1 + v2);
         const exact = Math.abs(roundHalfUp(v, 1) - v) < 1e-9;
         return T({
-          text: `${ctx.who(nm)} od doma do jezera s hitrostjo $${v1}\\ \\mathrm{km/h}$, po isti poti nazaj pa s hitrostjo $${v2}\\ \\mathrm{km/h}$. Kolikšna je povprečna hitrost za vso pot? Dolžino poti označi s $s$. Rezultat zaokroži na eno decimalko.`,
+          text: `${ctx.who(nm)} od doma do jezera s hitrostjo $${v1}\\ \\mathrm{km/h}$, po isti poti nazaj pa s hitrostjo $${v2}\\ \\mathrm{km/h}$. Kolikšna je povprečna hitrost za vso pot? Dolžino poti označi z $s$. Rezultat zaokroži na eno decimalko.`,
           answer: num(v, 1, [M((v1 + v2) / 2, "Povprečna hitrost ni povprečje hitrosti: počasneje se vozi dlje časa."), M((v1 * v2) / (v1 + v2), "Celotna pot je $2s$, ne $s$.")], "km/h"),
-          hint: "Zapiši čas za pot tja in čas za pot nazaj kot ulomka s $s$, ju seštej in deli celotno pot s celotnim časom.",
+          hint: "Zapiši čas za pot tja in čas za pot nazaj kot ulomka z $s$, ju seštej in deli celotno pot s celotnim časom.",
           data: { given: [`v_1 = ${v1}\\ \\mathrm{km/h}`, `v_2 = ${v2}\\ \\mathrm{km/h}`], find: ["\\bar{v}"] },
           formula: ["t = \\dfrac{s}{v_1} + \\dfrac{s}{v_2}", "\\bar{v} = \\dfrac{2s}{t}"],
           solution: [

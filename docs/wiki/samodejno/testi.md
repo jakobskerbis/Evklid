@@ -21,7 +21,7 @@ Testnih datotek: **826**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | pilot | 44 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
 | placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
 | poraba | 18 | 55 | [test/poraba/](https://github.com/jakobskerbis/Evklid/tree/main/test/poraba/) |
-| practice | 52 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
+| practice | 53 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
 | preverjanje | 52 | 113 | [test/preverjanje/](https://github.com/jakobskerbis/Evklid/tree/main/test/preverjanje/) |
 | priprava | 12 | 47 | [test/priprava/](https://github.com/jakobskerbis/Evklid/tree/main/test/priprava/) |
 | simulacije | 5 | 9 | [test/simulacije/](https://github.com/jakobskerbis/Evklid/tree/main/test/simulacije/) |
