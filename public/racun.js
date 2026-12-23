@@ -14,7 +14,7 @@ import { clearPrivate, deviceData } from "./offline.js";
 import { termsBanner, withdrawalLink, withdrawalAdminCard, bindWithdrawal } from "./odstop-ui.js";
 import { loadPrograms } from "./programs.js";
 import { renderCreditCard } from "./credit-card.js";
-import { $, GUEST_INVITE, PROFILE_PW_MIN, STATUS_KEYS, api, bindBirthForm, bindChildForm, birthFormHtml, childForm, continueFlow, date, errorBox, esc, goAuth, localToday, lockError, logout, money, onReadyCb, paySig, renderVerify, route, shell, showError, setShownSig, setStatus, status, store, toast, underAgeHtml } from "./account.js";
+import { $, GUEST_INVITE, PROFILE_PW_MIN, STATUS_KEYS, api, bindBirthForm, bindChildForm, birthFormHtml, busy, childForm, continueFlow, date, errorBox, esc, goAuth, localToday, lockError, logout, money, onReadyCb, paySig, renderVerify, route, shell, showError, setShownSig, setStatus, status, store, toast, underAgeHtml } from "./account.js";
 import { zdruzi } from "./datum.js";
 
 const statusText = (st) => (STATUS_KEYS.includes(st) ? t(`acct.st.${st}`) : st);
@@ -870,7 +870,7 @@ async function renderAccount() {
           c.premium ? `<span class="pill ok">${esc(t("acct.fullAccess"))}</span>` : `<span class="pill">${esc(t("acct.freeToday", { used: c.questions_today, max: acc.free_daily_questions }))}</span>`
         }${c.pass ? ` <span class="pill">${esc(t("acct.passPill", { date: date(c.pass.ends_at) }))}</span>` : ""}${c.level_locked ? ` <span class="pill warn">${esc(levelName(c.level))}: ${esc(t("up.locked"))}</span>` : ""} ${aiPill(c.ai_month)}${c.has_password || acc.children.length < 2 ? "" : ` <span class="pill">${esc(t("lock.none"))}</span>`}<div class="pn-acc" data-pn-acc="${c.id}" hidden></div></li>`)
         .join("")}</ul>
-      ${acc.children.length ? `<details class="profile-pw"><summary>${esc(t("lock.change"))}</summary>
+      ${acc.children.length > 1 || acc.children.some((c) => c.has_password) ? `<details class="profile-pw"><summary>${esc(t("lock.change"))}</summary>
         <form method="post" id="profile-pw-form" class="form" novalidate>
           <label>${esc(t("meter.profile"))} <select name="student_id">${acc.children.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
           <label>${esc(t("lock.auth"))} <input type="password" name="auth" autocomplete="current-password" required></label>
@@ -919,6 +919,15 @@ async function renderAccount() {
     <div class="card">
       <h2>Podatki in zasebnost</h2>
       <p class="muted"><a href="/zasebnost.html" target="_blank">Obvestilo o varstvu osebnih podatkov</a></p>
+      ${acc.parent.has_password === false ? "" : `<details class="profile-pw"><summary>${esc(t("acct.pwChange"))}</summary>
+        <form method="post" id="account-pw-form" class="form" novalidate>
+          <input type="text" name="username" autocomplete="username" value="${esc(acc.parent.email)}" hidden>
+          <label>${esc(t("acct.pwNow"))} <input type="password" name="password" maxlength="200" autocomplete="current-password" required></label>
+          <label>${esc(t("mob.newPassword"))} <input type="password" name="new_password" minlength="8" maxlength="200" autocomplete="new-password" aria-describedby="account-pw-note" required></label>
+          <p class="muted small" id="account-pw-note">${esc(t("mob.passwordShort"))} ${esc(t("acct.pwNote"))}</p>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="primary" type="submit">${esc(t("lock.save"))}</button>
+        </form></details>`}
       <div class="form-actions">
         <button id="export-btn" type="button">Prenesi vse moje podatke</button>
         <button id="logout-btn" type="button">Odjava</button>
@@ -1115,6 +1124,25 @@ async function renderAccount() {
       renderAccount();
     } catch (err) {
       showError(ppw, new Error(lockError(err)));
+    }
+  });
+  const apw = $("#account-pw-form");
+  apw?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("button[type=submit]", apw).disabled) return;
+    $(".form-error", apw).hidden = true;
+    if (!apw.password.value) return showError(apw, new Error(t("lock.wrong")));
+    if (apw.new_password.value.length < 8) return showError(apw, new Error(t("mob.passwordShort")));
+    busy(apw, true);
+    try {
+      await api("/api/account/password", { method: "POST", body: { password: apw.password.value, new_password: apw.new_password.value } });
+      toast(`${t("reset.saved")} ✓`);
+      apw.reset();
+      apw.closest("details").open = false;
+    } catch (err) {
+      showError(apw, new Error(lockError(err)));
+    } finally {
+      busy(apw, false);
     }
   });
   $("#weekly-toggle").addEventListener("change", (e) => api("/api/account", { method: "PUT", body: { weekly_email: e.target.checked } }));

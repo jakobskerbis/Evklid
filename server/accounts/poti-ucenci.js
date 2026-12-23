@@ -1,6 +1,6 @@
 // Poti računov (del mountAccounts v ./index.js): profili otrok (GET/POST /api/students, odklep, geslo profila).
 import { neprimernoIme, NEPRIMERNO_IME } from "../varnost/ime-oznaka.js";
-import { verifyPassword, readCookie } from "./auth.js";
+import { verifyPassword, hashPassword, readCookie } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { PRIVACY_VERSION } from "./plans.js";
 import { deviceLabel } from "./devices.js";
@@ -13,7 +13,7 @@ import { CONSENT_TEXT, SELF_CONSENT_TEXT } from "./skupno.js";
 export function namestiUcence(app, ctx) {
   const {
     json, children, profileLockOn, locks, db, profileThrottle, acrossThrottle, ownerOf, ACCT_BLOCKED, sessions, devices, childIds, accountLocks,
-    isMinor, profileSeats, store,
+    isMinor, profileSeats, store, confirmOwner, noPassword,
   } = ctx;
 
   // --- otroci (nadomesti osnovni GET/POST /api/students) ---
@@ -89,12 +89,36 @@ export function namestiUcence(app, ctx) {
   app.post("/api/students/:id/claim", (_req, res) => res.json({ ok: true }));
 
   // Odjava z vseh drugih naprav: seje staršev in odprti profili.
-  app.post("/api/account/logout-others", (req, res) => {
+  const odjaviDruge = (req) => {
     sessions.destroyOthers(req.parent.id, readCookie(req));
     devices.releaseOthers(childIds(req.parent.id), req.deviceId);
     locks.lockOtherDevices(childIds(req.parent.id), req.deviceId);
     accountLocks.lockAll(req.parent.id);
     accountLocks.unlock(req.parent.id, req.deviceId);
+  };
+  app.post("/api/account/logout-others", (req, res) => {
+    odjaviDruge(req);
+    res.json({ ok: true });
+  });
+
+  // Novo geslo računa v zavihku Račun (UX-164): { password: sedanje, new_password }. Meja poskusov in dnevnik napačnih sta v
+  // confirmOwner. Ta naprava ostane prijavljena, vse druge se odjavijo; že poslana povezava za ponastavitev ne velja več.
+  // Račun brez gesla (Apple) ga nastavi s povezavo iz e-pošte (/api/auth/forgot).
+  app.post("/api/account/password", json, async (req, res) => {
+    const p = req.parent;
+    if (p.is_guest) return res.status(403).json({ error: "Najprej ustvari račun v zavihku Račun.", guest: true });
+    if (noPassword(p)) return res.status(400).json({ error: "Račun nima gesla.", no_password: true });
+    const novo = typeof req.body?.new_password === "string" ? req.body.new_password : "";
+    if (novo.length < 8) return res.status(400).json({ error: "Geslo mora imeti vsaj 8 znakov.", short: true });
+    const ok = await confirmOwner(req);
+    if (ok === "throttled") return res.status(429).json({ error: ACCT_BLOCKED });
+    if (!ok) return res.status(401).json({ error: "Napačno geslo računa." });
+    const hash = await hashPassword(novo);
+    // Samo, če se geslo medtem ni spremenilo (hkratna ponastavitev s povezavo ali druga sprememba): obvelja prva.
+    const r = db.prepare("UPDATE parents SET password_hash = ?, reset_token_hash = NULL, reset_expires_at = NULL WHERE id = ? AND password_hash = ?").run(hash, p.id, p.password_hash);
+    if (!r.changes) return res.status(409).json({ error: "Geslo se je medtem spremenilo. Prijavi se znova." });
+    odjaviDruge(req);
+    audit(db, { req, parentId: p.id, action: "password_change" });
     res.json({ ok: true });
   });
 
