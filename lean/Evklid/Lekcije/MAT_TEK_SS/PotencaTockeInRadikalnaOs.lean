@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/potenca-tocke-in-radikalna-os.md
-sha256: 196d5170cadf799f0f0fd9d79f764ff57df5c2128a6b07d7657e395eab177000
+sha256: 12bdf67ba07ed2492d3b44a903c0c2cf79de1d62fa16df2f7d4ca297ed560933
 Model: ravnina je ℂ (točka (x; y) je x + yi), razdalja je `dist`, krožnica je `Sphere ℂ` s središčem `s.center` in polmerom
 `s.radius`. Potenca točke je Mathlibova `s.power P` = OP² − r². Sekanta skozi P s presečiščema A in B: A, B ∈ s in
 P ∈ line[ℝ, A, B]; tangenta iz P z dotikališčem T: `s.IsTangentAt T line[ℝ, P, T]`. »P je zunaj« je r < OP, »v notranjosti«
@@ -394,6 +394,15 @@ theorem lega {A B P : ℂ} (hP : P ∈ line[ℝ, A, B]) (hA : A ≠ P) :
     subst this
     exact div_nonpos_of_nonpos_of_nonneg (by linarith) hu0
 
+/-- Sistem dveh linearnih enačb za središče ima pri neničelni determinanti rešitev.
+pomozno -/
+theorem sredisce_obrat (a₁ a₂ c₁ c₂ α β : ℝ) (h : a₁ * c₂ - a₂ * c₁ ≠ 0) :
+    ∃ o₁ o₂ : ℝ, 2 * (a₁ * o₁ + a₂ * o₂) = α ∧ 2 * (c₁ * o₁ + c₂ * o₂) = β := by
+  generalize hd : a₁ * c₂ - a₂ * c₁ = d at h
+  refine ⟨(α * c₂ - β * a₂) / (2 * d), (β * a₁ - α * c₁) / (2 * d), ?_, ?_⟩ <;> field_simp <;> rw [← hd] <;> ring
+
+example := sredisce_obrat 1 2 3 4 5 6 (by norm_num)
+
 /-- Obrat izreka: premici AB in CD se sekata v P (različni premici: P, A, C niso kolinearne), P je zunaj obeh daljic ali na
 obeh; iz PA·PB = PC·PD sledi, da so A, B, C, D na isti krožnici.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#obrat
@@ -422,18 +431,10 @@ theorem obrat (A B C D P : ℂ) (hAB : P ∈ line[ℝ, A, B]) (hCD : P ∈ line[
   have eD : D = P + m • (C - P) := by rw [← hm]; ring
   rw [eB, eD]
   simp only [Complex.sub_re, Complex.sub_im] at hn
-  set a₁ := A.re - P.re
-  set a₂ := A.im - P.im
-  set c₁ := C.re - P.re
-  set c₂ := C.im - P.im
-  set Δ := a₁ * c₂ - a₂ * c₁ with hΔ
-  set α := (1 + k) * (a₁ ^ 2 + a₂ ^ 2) with hα
-  set β := (1 + m) * (c₁ ^ 2 + c₂ ^ 2) with hβ
-  set o₁ := (α * c₂ - β * a₂) / (2 * Δ) with ho₁
-  set o₂ := (β * a₁ - α * c₁) / (2 * Δ) with ho₂
-  have e1 : 2 * (a₁ * o₁ + a₂ * o₂) = α := by rw [ho₁, ho₂]; field_simp; rw [hΔ]; ring
-  have e2 : 2 * (c₁ * o₁ + c₂ * o₂) = β := by rw [ho₁, ho₂]; field_simp; rw [hΔ]; ring
-  refine ⟨⟨P.re + o₁, P.im + o₂⟩, √(o₁ ^ 2 + o₂ ^ 2 - k * (a₁ ^ 2 + a₂ ^ 2)), fun p hp => ?_⟩
+  obtain ⟨o₁, o₂, e1, e2⟩ := sredisce_obrat (A.re - P.re) (A.im - P.im) (C.re - P.re) (C.im - P.im)
+    ((1 + k) * ((A.re - P.re) ^ 2 + (A.im - P.im) ^ 2)) ((1 + m) * ((C.re - P.re) ^ 2 + (C.im - P.im) ^ 2))
+    (fun h0 => hn (by linear_combination h0))
+  refine ⟨⟨P.re + o₁, P.im + o₂⟩, √(o₁ ^ 2 + o₂ ^ 2 - k * ((A.re - P.re) ^ 2 + (A.im - P.im) ^ 2)), fun p hp => ?_⟩
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
   rcases hp with rfl | rfl | rfl | rfl <;> rw [Complex.dist_eq_re_im] <;> congr 1 <;>
     simp only [Complex.add_re, Complex.add_im, Complex.smul_re, Complex.smul_im, Complex.sub_re, Complex.sub_im,
@@ -468,8 +469,9 @@ example := povzetek_obrat 3 (-3) ⟨2.4, -1.8⟩ ⟨0.84, -2.88⟩ 5 k₀_premic
   (by rw [tabela_sredisce.2.2.2.2.2, tabela_posevna.2.2.2.2.2])
 
 /-- Obrat za tangento: A, B, T so na krožnici s, P na premici AB zunaj daljice AB in PT² = PA·PB; tedaj se s dotika premice PT v T.
+Pogoj, da T ni na premici AB, v lekciji zagotovi, da krožnica skozi A, B in T obstaja; tu je s dana.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#obrat-tangenta
-besedilo: »Podobno: če $P$ leži na premici $AB$ zunaj daljice $AB$ in je $PT^2 = PA \cdot PB$, se krožnica skozi $A$, $B$ in $T$ dotika premice $PT$.« -/
+besedilo: »Podobno: če $P$ leži na premici $AB$ zunaj daljice $AB$, $T$ ni na tej premici in je $PT^2 = PA \cdot PB$, se krožnica skozi $A$, $B$ in $T$ dotika premice $PT$.« -/
 theorem obrat_tangenta (s : Sphere ℂ) (A B T P : ℂ) (hA : A ∈ s) (hB : B ∈ s) (hT : T ∈ s) (hP : P ∈ line[ℝ, A, B])
     (hz : P ∉ segment ℝ A B) (h : dist P T ^ 2 = dist P A * dist P B) : s.IsTangentAt T line[ℝ, P, T] := by
   rw [Sphere.isTangentAt_iff_dist_sq_eq_power hT, h, Sphere.mul_dist_eq_abs_power hP hA hB]
@@ -762,7 +764,7 @@ theorem tangenta_obstaja (s : Sphere ℂ) (P : ℂ) (hr : 0 ≤ s.radius) (hz : 
 /-- Povzetek: radikalne osi treh krožnic (središča niso na isti premici) imajo natanko eno skupno točko Q; tangente iz nje na vse tri
 krožnice so enako dolge. Če Q leži zunaj ene krožnice, leži zunaj vseh treh in take tangente res obstajajo.
 trditev: MAT-TEK-SS/potenca-tocke-in-radikalna-os#tangente-iz-sredisca
-besedilo: »- Radikalne osi treh krožnic (središča niso na isti premici) se sekajo v radikalnem središču. Če leži zunaj krožnic, so iz njega tangente na vse tri enako dolge.« -/
+besedilo: »- Radikalne osi treh krožnic (središča niso na isti premici) se sekajo v radikalnem središču. Če je radikalno središče zunaj krožnic, so iz njega tangente na vse tri enako dolge.« -/
 theorem tangente_iz_sredisca (s₁ s₂ s₃ : Sphere ℂ) (hn : ¬ Collinear ℝ {s₁.center, s₂.center, s₃.center}) :
     ∃! Q : ℂ, (s₁.power Q = s₂.power Q ∧ s₁.power Q = s₃.power Q ∧ s₂.power Q = s₃.power Q) ∧
       (∀ T₁ T₂ T₃ : ℂ, s₁.IsTangentAt T₁ line[ℝ, Q, T₁] → s₂.IsTangentAt T₂ line[ℝ, Q, T₂] →

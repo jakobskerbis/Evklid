@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje.md
-sha256: 0461f1c0c16aa259675f35bad5746468f059359a0bafbdf6280d1b9f371bf924
+sha256: 43716f35659c704c2e2ad34776f5094ddb4948cce6f2d8a303155e2052e30d11
 Model: zaporedje a₁, …, aₙ je `a : Fin n → ℝ`, urejeno zaporedje je `Monotone a`, razporeditev istih števil je
 `b ∘ σ` s permutacijo σ; »enako urejeni« je `Monovary a b`, »nasprotno urejeni« `Antivary a b`. Obrnjeni vrstni red
 bₙ, …, b₁ je `b (Fin.rev i)`. Dolžina puščice je norma v `EuclideanSpace ℝ (Fin 2)`, dolžina sence je
@@ -239,7 +239,7 @@ theorem cs_enakost {n : ℕ} (a b : Fin n → ℝ) :
 
 /-- Razlaga 5, dokaz: pri a = 0 sta obe strani 0; pri a ≠ 0 je A > 0, f ≥ 0 z razpisom Ax² + Bx + C nima dveh različnih ničel in B² − 4AC ≤ 0. Enakost velja pri sorazmernih zaporedjih, pri a ≠ 0 samo tedaj.
 trditev: MAT-TEK-SS/cauchy-schwarzeva-neenakost-in-urejanje#cs-dokaz
-besedilo: »če so vsi $a_i$ enaki $0$, sta obe strani enaki $0$. Sicer pa funkcija $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$ ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2 > 0$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.« -/
+besedilo: »če so vsi $a_i$ enaki $0$, sta obe strani enaki $0$. Sicer vzemi funkcijo $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$, ki ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2 > 0$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.« -/
 theorem cs_dokaz {n : ℕ} (a b : Fin n → ℝ) {A B C : ℝ} (hA : A = ∑ i, a i ^ 2)
     (hB : B = -2 * ∑ i, a i * b i) (hC : C = ∑ i, b i ^ 2) :
     (∀ x : ℝ, 0 ≤ ∑ i, (a i * x - b i) ^ 2) ∧

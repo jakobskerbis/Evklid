@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge.md
-sha256: 6b861ab1eec338dc2c24bafbe01984288537b1f16581601f991f4bd71ed778c9
+sha256: b83a4967e20e7359a2ae84eced845d512db7d4e52d8ebf5026769eb4dbca5a96
 Model: vse količine so racionalna števila; cene v evrih, enote so izpuščene, pretvorbe so faktorji (masa v gramih, dolžina v
 milimetrih, denar v centih). Zaokroževanje navzgor/navzdol na korak k je k·⌈x/k⌉ oziroma k·⌊x/k⌋; zaokroževanje na eno veljavno
 števko je zaokroževanje na najbližji večkratnik potence 10ᵉ, kjer je 10ᵉ ≤ x < 10ᵉ⁺¹. Znanstveni zapis je x = a·10ⁿ, 1 ≤ a < 10,
@@ -586,7 +586,7 @@ example := kviz_tina_spodnja.1 (List.replicate 11 1.9) (by norm_num [TinaNavzdol
 /-- Preveri se 3 (Tina), tretji odgovor: spodnja meja nad zneskom D pomeni, da je denarja zagotovo premalo; 16,5 je pod 20 in
 »zagotovo premalo« ne sledi, saj obstaja taka košarica pod 20.
 trditev: MAT-TEK-OS/ocenjevanje-in-fermijeve-naloge#kviz-tina-premalo
-besedilo: »Za ta sklep bi morala spodnja meja preseči $20$ €. $16{,}50$ € je pod mejo.« -/
+besedilo: »Za ta sklep bi morala spodnja meja preseči $20$ €. Spodnja meja $16{,}50$ € pa je manjša od $20$ €.« -/
 theorem kviz_tina_premalo : (∀ l : List ℚ, 20 < (l.map (navzdol 0.5)).sum → 20 < l.sum) ∧ (16.5 : ℚ) < 20 ∧
     ¬ ∀ l, TinaNavzdol l → 20 < l.sum := by
   refine ⟨fun l h => h.trans_le (meji_vsote (by norm_num) l).1, by norm_num, fun h => ?_⟩

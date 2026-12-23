@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/polinomi-in-vietove-formule.md
-sha256: 699486bfc8c2f31547878935dbf4faf24a5923941154a5ca0406a6478125cd98
+sha256: 8454e064318c6e8cfb2cddbf2e87d7bf6fa9b7b1f491a6428b7b18de48c97b02
 Model: »x₁, x₂ sta ničli polinoma ax² + bx + c« je `nicli2 a b c x₁ x₂`: ax² + bx + c = a(x − x₁)(x − x₂) za vse x
 (ničli, šteti z večkratnostjo); pri a ≠ 0 to pomeni natanko, da je {x₁, x₂} množica rešitev (`nicli2_iff_resitvi`).
 Enako `nicle3` za kubični polinom; tri različne ničle ga dajo (`nicle3_iz_resitev`). Vietovi formuli za kvadratni polinom in simetrični
@@ -219,13 +219,16 @@ theorem cela_nicla_deli {p : ℤ[X]} {x₀ : ℤ} (h : p.eval x₀ = 0) :
 
 example := cela_nicla_deli (p := X - C 2) (x₀ := 2) (by simp)
 
-/-- Razlaga 2: cela ničla deli prosti člen; pri prostem členu ≠ 0 je kandidatov (deliteljev) končno mnogo, pri prostem členu 0 je 0 ničla in p = x · q.
+/-- Razlaga 2: cela ničla deli prosti člen; pri prostem členu ≠ 0 je kandidatov (deliteljev) končno mnogo, pri prostem členu 0 je 0 ničla in p = x · q, druge ničle p pa so ničle q.
 trditev: MAT-TEK-SS/polinomi-in-vietove-formule#kandidati
-besedilo: »Če ima polinom cele koeficiente in celo ničlo $x_0$, potem $x_0$ deli prosti člen. Če prosti člen ni $0$, je kandidatov zato le končno mnogo. (Če je $0$, je ena ničla $0$ in $x$ izpostaviš.)« -/
+besedilo: »Če ima polinom cele koeficiente in celo ničlo $x_0$, potem $x_0$ deli prosti člen. Če prosti člen ni $0$, je kandidatov zato le končno mnogo. Če je prosti člen enak $0$, je ena od ničel $x = 0$; takrat najprej izpostavi $x$ in išči ničle preostalega faktorja.« -/
 theorem kandidati (p : ℤ[X]) : (∀ x₀ : ℤ, p.eval x₀ = 0 → x₀ ∣ p.coeff 0) ∧
     (p.coeff 0 ≠ 0 → {x : ℤ | x ∣ p.coeff 0}.Finite) ∧
-    (p.coeff 0 = 0 → p.eval 0 = 0 ∧ ∃ q : ℤ[X], p = X * q) := by
-  refine ⟨fun _ h => cela_nicla h, fun hc => ?_, fun h => ⟨by rw [← coeff_zero_eq_eval_zero, h], X_dvd_iff.mpr h⟩⟩
+    (p.coeff 0 = 0 → p.eval 0 = 0 ∧ ∃ q : ℤ[X], p = X * q ∧ ∀ x ≠ 0, (p.eval x = 0 ↔ q.eval x = 0)) := by
+  refine ⟨fun _ h => cela_nicla h, fun hc => ?_, fun h => ⟨by rw [← coeff_zero_eq_eval_zero, h], ?_⟩⟩
+  case refine_2 =>
+    obtain ⟨q, hq⟩ := X_dvd_iff.mpr h
+    exact ⟨q, hq, fun x hx => by rw [hq]; simp [hx]⟩
   refine (Set.finite_Icc (-|p.coeff 0|) |p.coeff 0|).subset fun x hx => ?_
   exact abs_le.mp (Int.le_of_dvd (abs_pos.mpr hc) ((abs_dvd_abs x _).mpr hx))
 

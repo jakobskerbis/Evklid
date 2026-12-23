@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/podobnost-menelaj-in-ceva.md
-sha256: b2ead60a7974aa664d2266a0883a7d9e20655983857a18cb49a68353fc1bbf3f
+sha256: f85882c210ee9f7e358a7fa9866fcff79f437e522bdbb2198e6f03906e976eba
 Model: ravnina je ℂ, razdalja je `dist`, trikotnik ABC pomeni ¬ Collinear ℝ {A, B, C}. D v notranjosti stranice BC je
 `Sbtw ℝ B D C`, D na nosilki BC je D ∈ line[ℝ, B, C], D na podaljšku je D ∉ segment ℝ B C. Premice AD, BE, CF so sočasne:
 `Socasne A B C D E F` (obstaja točka na vseh treh). `del B C d` je točka B + d(C − B). `S X Y Z` je ploščina trikotnika.
@@ -1452,7 +1452,7 @@ example := obrnjen (3 / 2) (1 / 3) 2 (by norm_num) (by norm_num)
 /-- Pogosta napaka 1: če je BD/DC · CE/EA · AF/FB = 1 (Ceva ali Menelaj) in E ni oglišče, je zmnožek z obrnjenim srednjim ulomkom
 EA/CE enak 1 natanko tedaj, ko je CE = EA; sicer ni 1.
 trditev: MAT-TEK-SS/podobnost-menelaj-in-ceva#napaka-obrnjen
-besedilo: »Toda en ulomek je obrnjen, zato zmnožek v splošnem ni več $1$ (razen če je $CE = EA$).« -/
+besedilo: »Toda en ulomek je obrnjen, zato zmnožek ni več $1$, razen če je $CE = EA$.« -/
 theorem napaka_obrnjen (A B C D E F : ℂ) (hC : C ≠ E) (hA : E ≠ A)
     (h : dist B D / dist D C * (dist C E / dist E A) * (dist A F / dist F B) = 1) :
     dist B D / dist D C * (dist E A / dist C E) * (dist A F / dist F B) = 1 ↔ dist C E = dist E A := by

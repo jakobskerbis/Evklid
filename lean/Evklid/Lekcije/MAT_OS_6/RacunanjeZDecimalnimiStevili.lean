@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/racunanje-z-decimalnimi-stevili.md
-sha256: 3008a3f61cb2f2eee60ea8ce382d8f5c8486b355c0b8e4d45a23aff9d77274a3
+sha256: 2466e151609a2582c510d5de04485cb5b2ec85dda89b484148a320b7d3f45dba
 Model: števila so realna, decimalni zapis je dobesedni zapis v Leanu (0.45 = 45/100). `D a n` je število, ki ima števke
 naravnega števila a in n decimalk, torej a : 10ⁿ (npr. `D 324 2` = 3,24); pravila o vejici so dokazana splošno za `D`.
 Deljenje »a : b« je a / b; koraki pisnega deljenja (»7 : 4 = 1, ostane 3«) so celoštevilsko deljenje z ostankom v ℕ.
@@ -84,7 +84,7 @@ example := krat_pol (a := 8) (b := 0.5) (by norm_num) (by norm_num) (by norm_num
 /-- Povzetek: za pozitivni števili a in b množenje z b število a zmanjša natanko tedaj, ko je b < 1, in deljenje z b ga
 poveča natanko tedaj, ko je b < 1.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#pod-ena
-besedilo: »Pri pozitivnih številih množenje s številom, manjšim od $1$, zmanjša, deljenje z njim poveča.« -/
+besedilo: »Množenje s številom med $0$ in $1$ število zmanjša, deljenje z njim pa ga poveča.« -/
 theorem pod_ena {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : (a * b < a ↔ b < 1) ∧ (a < a / b ↔ b < 1) := by
   refine ⟨⟨fun h => by nlinarith, fun h => by nlinarith⟩, ?_⟩
   rw [lt_div_iff₀ hb]
@@ -259,7 +259,7 @@ theorem primer3_kozarci : (1.8 : ℝ) / 0.15 = 180 / 15 ∧ (180 : ℝ) / 15 = 1
 
 /-- Primer 3, korak 3: 3 : 12 = 0 (ostane 3), zato se količnik 3,6 : 12 začne z 0.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#primer-3-nicla
-besedilo: »Cena enega kozarca: $3{,}6 : 12$. Ker je $3 : 12 = 0$, ostane $3$, v količnik zapišemo $0$ in vejico.« -/
+besedilo: »Cena enega kozarca: $3{,}6 : 12$. Velja $3 : 12 = 0$, ostane $3$. V količnik zapišemo $0$ in vejico.« -/
 theorem primer3_nicla : 3 / 12 = 0 ∧ 3 % 12 = 3 ∧ ⌊(3.6 : ℝ) / 12⌋ = 0 := by
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [Int.floor_eq_iff]; norm_num
@@ -288,7 +288,7 @@ theorem primer4_ocena : (3 : ℝ) / 6 = 1 / 2 ∧ (1 / 2 : ℝ) = 0.5 ∧ |(2.7 
 
 /-- Primer 4, korak 2: 2 : 6 = 0 (ostane 2), količnik 2,7 : 6 se začne z 0.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#primer-4-nicla
-besedilo: »$2 : 6 = 0$, ostane $2$, zato v količnik zapišemo $0$, nato vejico.« -/
+besedilo: »$2 : 6 = 0$, ostane $2$. V količnik zapišemo $0$, nato vejico.« -/
 theorem primer4_nicla : 2 / 6 = 0 ∧ 2 % 6 = 2 ∧ ⌊(2.7 : ℝ) / 6⌋ = 0 := by
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [Int.floor_eq_iff]; norm_num
@@ -322,7 +322,7 @@ theorem napaka_decimalke : D 4 1 * D 3 1 = D (4 * 3) (1 + 1) ∧ 1 + 1 = 2 ∧ (
 
 /-- Pogoste napake: zmnožek dveh pozitivnih števil pod 1 je manjši od 1 (celo manjši od obeh faktorjev).
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#napaka-ocena
-besedilo: »Ocena pomaga: oba faktorja sta manjša od $1$, zato mora biti tudi zmnožek manjši od $1$.« -/
+besedilo: »Ocena pomaga: oba faktorja sta med $0$ in $1$, zato mora biti tudi zmnožek manjši od $1$.« -/
 theorem napaka_ocena {a b : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hb1 : b < 1) :
     a * b < 1 ∧ a * b < a ∧ a * b < b := by
   refine ⟨?_, ?_, ?_⟩ <;> nlinarith
@@ -450,10 +450,10 @@ theorem kviz_dve_decimalki :
     (0.4 : ℝ) = D 4 1 ∧ (0.3 : ℝ) = D 3 1 ∧ D 4 1 * D 3 1 = D 12 (1 + 1) ∧ (0.4 : ℝ) * 0.3 = 0.12 := by
   norm_num [D]
 
-/-- Kviz 2: zmnožek dveh pozitivnih števil pod 1 ne more biti večji od 1.
+/-- Kviz 2: zmnožek dveh števil med 0 in 1 je manjši od 1.
 trditev: MAT-OS-6/racunanje-z-decimalnimi-stevili#kviz-pod-ena
-besedilo: »Zmnožek dveh števil pod $1$ ne more biti večji od $1$.« -/
-theorem kviz_pod_ena {a b : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb1 : b < 1) : ¬ 1 < a * b := by
+besedilo: »Zmnožek dveh števil med $0$ in $1$ je vedno manjši od $1$.« -/
+theorem kviz_pod_ena {a b : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb1 : b < 1) : a * b < 1 := by
   nlinarith
 
 example := kviz_pod_ena (a := 0.4) (b := 0.3) (by norm_num) (by norm_num) (by norm_num)

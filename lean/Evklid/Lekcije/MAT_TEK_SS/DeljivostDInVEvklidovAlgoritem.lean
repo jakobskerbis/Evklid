@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem.md
-sha256: 2c62b66f8b1bb1a6d3a78c9fafde9c2d6ac6fd032f22646b3c2a0fc3bbaa93e8
+sha256: b4f71b2b43cf3762c8cb911cd43a8fa936bb8e5e5604962b6bf42d5e77073d13
 Model: D(a, b) je `Nat.gcd a b` za naravni oziroma `Int.gcd a b` za celi števili, v(a, b) je `Nat.lcm a b`; da je D
 največji skupni delitelj in v najmanjši (pozitiven) skupni večkratnik, dokaže `D_in_v` (za D tudi pri celih številih).
 Korak Evklidovega algoritma je `korak (a, b) = (b, a % b)`, algoritem je njegovo ponavljanje do prvega para z drugim
@@ -561,7 +561,7 @@ example := (napaka_sestavljen_delitelj (d := 5) (by norm_num)).2.2.2.2 4 10 (by 
 
 /-- 2, 4, 6: D = 2, v = 12, D·v = 24, produkt je 48; za dve števili zveza velja vedno.
 trditev: MAT-TEK-SS/deljivost-d-in-v-evklidov-algoritem#napaka-tri-stevila
-besedilo: »Za $2$, $4$, $6$ je $D = 2$ in $v = 12$, torej $D \cdot v = 24$, produkt pa je $48$. Zveza velja le za dve števili.« -/
+besedilo: »Za $2$, $4$, $6$ je $D = 2$ in $v = 12$, torej $D \cdot v = 24$, produkt pa je $48$. V splošnem velja zveza le za dve števili.« -/
 theorem napaka_tri_stevila :
     Nat.gcd (Nat.gcd 2 4) 6 = 2 ∧ Nat.lcm (Nat.lcm 2 4) 6 = 12 ∧ 2 * 12 = 24 ∧ 2 * 4 * 6 = 48 ∧
       ∀ a b : ℕ, Nat.gcd a b * Nat.lcm a b = a * b :=

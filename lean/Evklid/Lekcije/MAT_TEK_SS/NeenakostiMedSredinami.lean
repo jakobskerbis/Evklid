@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/neenakosti-med-sredinami.md
-sha256: 9b16c80dc8c100a2048a083ca2491cb222f739010d116a6bb5a1ebbae358b997
+sha256: 5fe2142d0940e2ce82fe454be38c506c795e1cb009a561de247344ebe136d918
 Model: sredine so funkcije realnih števil `H`, `G`, `A`, `K`; n-ti koren je `^ (1/n)` (realna potenca), n števil je
 `a : Fin n → ℝ`. Polkrog je v koordinatah: P = (0, 0), Q = (a + b, 0), O = ((a + b)/2, 0), C = (a, 0), D = (a, √(ab)),
 T nad O, E nožišče pravokotnice iz C na OD; dolžina je `raz` (evklidska razdalja). Pravi kot je zapisan s skalarnim
@@ -150,8 +150,7 @@ theorem tabela_sredin :
   norm_num [H, G, A, s16, s36, s9]
 
 /-- Razlaga 2: pri enaki vsoti a + b = c + d je A − G pri paru (c, d) večja natanko tedaj, ko sta c in d bolj narazen kot a in b.
-trditev: MAT-TEK-SS/neenakosti-med-sredinami#narazen-stalna-vsota
-besedilo: »Pri enaki vsoti je razlika $A - G$ tem večja, čim bolj sta števili narazen.« -/
+pomozno -/
 theorem narazen_stalna_vsota {a b c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : a + b = c + d) :
     A a b - G a b < A c d - G c d ↔ |a - b| < |c - d| := by
   have e : A a b = A c d := by unfold A; rw [h]

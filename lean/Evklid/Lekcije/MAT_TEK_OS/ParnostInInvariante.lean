@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-OS/parnost-in-invariante.md
-sha256: a945664aaa03ff6cd456c35ebb2077caf0be80de8af1aa51a5a5c557b900e430
+sha256: 03fcc4a4f9f2f55244c70ed092f0341af1bb8cee7565f11e3830323d6538c8d8
 Model: postopek je relacija koraka, »dosegljivo« je `Relation.ReflTransGen` (poljubno mnogo korakov). Števila na tabli so
 multimnožica naravnih števil. Polje je par (vrstica, stolpec) od 0 naprej, barva je (vrstica + stolpec) mod 2,
 0 = temno (kot (0, 0) je temen). Domina je par sosednjih polj; pokritje množice polj B je končna množica paroma tujih
@@ -729,7 +729,7 @@ theorem osamljen_kot (B : Finset (ℕ × ℕ)) (h : (0, 0) ∈ B) (h1 : (0, 1) �
 /-- Kviz 3: na tabli 8 × 9 lahko 10 polj izrežemo tako, da ostane 31 temnih in 31 belih polj, pokritja pa ni; kotno polje brez
 obeh sosed ne more biti pokrito pri nobeni množici polj. Enako na šahovnici 8 × 8 s štirimi izrezanimi polji (30 in 30).
 trditev: MAT-TEK-OS/parnost-in-invariante#kviz-le-pogoj
-besedilo: »Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš, npr. če sta izrezani obe polji ob kotnem polju.« -/
+besedilo: »Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš, npr. če sta izrezani obe polji ob kotnem polju, kotno polje pa ostane: nima več soseda.« -/
 theorem kviz_le_pogoj :
     (∃ B ⊆ tabla 8 9, (tabla 8 9 \ B).card = 10 ∧ (temna B).card = 31 ∧ (bela B).card = 31 ∧
       ((0, 0) ∈ B ∧ (0, 1) ∉ B ∧ (1, 0) ∉ B) ∧ ¬ ∃ D, Pokrije D B) ∧

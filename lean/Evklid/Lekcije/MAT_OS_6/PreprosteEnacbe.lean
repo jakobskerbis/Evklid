@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/preproste-enacbe.md
-sha256: a68c25a0b70e8fcd550d7a0c45fd3e78a1f05d18147fb784afe3cc4915d57348
+sha256: 5975518dbe8d0fcbeea3e358dee69b4805ea894cafca8ebb222ce6e59d95e228
 Model: neznanka je realno število (ℝ, zajema naravna in decimalna števila iz lekcije); »rešitev enačbe« je dokazana
 kot `↔`, torej cela množica rešitev. Enote (takti, skladbe, €) so izpuščene, računa se s števili.
 Ni v Leanu: opis enačbe, neznanke in znaka enakosti (definicije), risba tehtnice (dokazano je, da odvzem istega
@@ -236,18 +236,18 @@ theorem napaka_desna_stran (x : ℝ) : (17 + 5 : ℝ) ≠ 17 ∧ (12 + 5 : ℝ) 
 
 /-! ## Povzetek -/
 
-/-- Povzetek: x − a = b ↔ x = b + a in x : a = b ↔ x = b·a (a ≠ 0); za pozitivna a, b je b + a > b, za a > 1 in b > 0
-je b·a > b.
+/-- Povzetek: x − a = b ↔ x = b + a in x : a = b ↔ x = b·a (a ≠ 0); za pozitivna a, b je b + a > b, pri deljenju je
+b·a > b natanko tedaj, ko je a > 1.
 trditev: MAT-OS-6/preproste-enacbe#povzetek-minus-deljeno
-besedilo: »Pri $x - a = b$ je $x = b + a$, pri $x : a = b$ je $x = b \cdot a$. Pri pozitivnih številih je rešitev tu večja od $b$ (pri deljenju, če je $a$ večji od $1$).« -/
+besedilo: »Pri $x - a = b$ je $x = b + a$, pri $x : a = b$ je $x = b \cdot a$. Če so števila večja od $0$, je rešitev tu večja od $b$ (pri deljenju le, če je $a$ večji od $1$).« -/
 theorem povzetek_minus_deljeno (x a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    (x - a = b ↔ x = b + a) ∧ (x / a = b ↔ x = b * a) ∧ (x - a = b → b < x) ∧ (1 < a → x / a = b → b < x) := by
-  refine ⟨sub_eq_iff_eq_add, div_eq_iff ha.ne', fun h => by linarith, fun h1 h => ?_⟩
+    (x - a = b ↔ x = b + a) ∧ (x / a = b ↔ x = b * a) ∧ (x - a = b → b < x) ∧ (x / a = b → (b < x ↔ 1 < a)) := by
+  refine ⟨sub_eq_iff_eq_add, div_eq_iff ha.ne', fun h => by linarith, fun h => ?_⟩
   rw [(div_eq_iff ha.ne').mp h]
-  nlinarith
+  constructor <;> intro h2 <;> nlinarith
 
 example := (povzetek_minus_deljeno 13 4 9 (by norm_num) (by norm_num)).2.2.1 (by norm_num)
-example := (povzetek_minus_deljeno 32 4 8 (by norm_num) (by norm_num)).2.2.2 (by norm_num) (by norm_num)
+example := (povzetek_minus_deljeno 32 4 8 (by norm_num) (by norm_num)).2.2.2 (by norm_num)
 
 /-- Povzetek: a·x + b = c ↔ a·x = c − b ↔ x = (c − b) : a (a ≠ 0); 2·x + 3 = 27 da x = 12.
 trditev: MAT-OS-6/preproste-enacbe#povzetek-dve-operaciji

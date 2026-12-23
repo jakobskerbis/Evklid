@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/kongruence.md
-sha256: 45dc51ffd5229928212e1fe601bbc218fda806b4322091ccf739817f7c9dcf90
+sha256: 2d2a04f66ef3672bac0f9e15b63918f509d513044b7bb9d16f1c71e3a474588d
 Model: kongruenca a ≡ b (mod m) je `a ≡ b [ZMOD m]` v celih številih (enak evklidski ostanek `a % m`), modul m > 0;
 D(a, b) = `Int.gcd a b`. Kvadratni ostanki po modulu m so množica `KO m` vseh ostankov x² % m za cele x. Dan v
 tednu je ostanek pri deljenju s 7, šteto od ponedeljka (0 = ponedeljek, 2 = sreda). Točke simulacije so ostanki
@@ -701,7 +701,7 @@ example := periodicnost_potenc 7 10 (by norm_num) (by decide)
 /-- Povzetek: za m > 0 se ostanki potenc od nekega eksponenta i naprej ponavljajo s periodo p > 0; pri D(a, m) = 1 je a^p ≡ 1 za
 neki p > 0 in se ponavljajo že od začetka (za vsak n).
 trditev: MAT-TEK-SS/kongruence#povzetek-ponavljanje
-besedilo: »Ostanki potenc se od nekod naprej ponavljajo; pri $D(a, m) = 1$ že od začetka.« -/
+besedilo: »Ostanki potenc se od nekega člena naprej ponavljajo s **periodo** $p$, pri $D(a, m) = 1$ že od začetka.« -/
 theorem povzetek_ponavljanje (a : ℤ) (m : ℕ) (hm : 0 < m) :
     (∃ i p : ℕ, 0 < p ∧ ∀ n, i ≤ n → a ^ (n + p) ≡ a ^ n [ZMOD m]) ∧
       (Int.gcd a m = 1 → ∃ p : ℕ, 0 < p ∧ a ^ p ≡ 1 [ZMOD m] ∧ ∀ n : ℕ, a ^ (n + p) ≡ a ^ n [ZMOD m]) := by

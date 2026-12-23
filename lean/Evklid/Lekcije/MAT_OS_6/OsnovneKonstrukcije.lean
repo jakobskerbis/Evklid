@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/osnovne-konstrukcije.md
-sha256: 22f280358c7f35e068e69a8b8a0716876b7f911b1a80fd0c02e066aa738c5c1a
+sha256: b1b01887906573a786f74f5fc896dcfe13d16e2ecaa0a7cd146ae9b0400a5c8c
 Model: točke so v evklidskem prostoru `P` (»v ravnini«: `finrank ℝ V = 2`; obstoj presečišč lokov je dokazan v ravnini ℂ). Lok
 s središčem A in polmerom r je del krožnice, zato je presečišče lokov okrog A in B točka X z |XA| = |XB| = r (celi krožnici).
 Simetrala daljice je Mathlibov `perpBisector A B`; dokazano je, da je to premica skozi razpolovišče, pravokotna na AB, in da je

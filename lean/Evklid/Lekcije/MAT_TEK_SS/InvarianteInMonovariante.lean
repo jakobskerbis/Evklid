@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/invariante-in-monovariante.md
-sha256: 7ea67fbd2c00c29032a7bbb6afbb54a37c8c2030f2f06aa98f587677ea27b45b
+sha256: de7a8a65483f555b93076c45f51115533a4cad362f267cb9ba346ba73beb3981
 Model: polje je par (vrstica, stolpec) naravnih števil, šteto od 1; ploščica 1 × k je množica k zaporednih polj v vrstici ali
 stolpcu; pokritje je množica disjunktnih ploščic, katerih unija so natanko dana polja. Barva polja (i, j) je ostanek i + j pri
 deljenju s številom barv (2: 0 = bela, 1 = črna; 4: barve 0–3). Tabla s števili je multimnožica celih števil, police z dleti je
@@ -215,7 +215,7 @@ example := barva_je_parnost {(1, 1)} (1, 1) (by decide)
 /-- Razlaga: pri a_{n+1} = q·a_n + d, 0 < q < 1, in ravnovesju L = q·L + d se razdalja do L vsakič pomnoži s q, torej
 zmanjša, če je a₀ ≠ L (pri a₀ = L so vsi členi L); zaporedje gre proti L; pri q = 0,5 in začetni razdalji 1 je 1; 0,5; 0,25.
 trditev: MAT-TEK-SS/invariante-in-monovariante#rekurzija
-besedilo: »Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša (če ne začnemo že pri $L$), pri $q = 0{,}5$ na primer $1$; $0{,}5$; $0{,}25$; …« -/
+besedilo: »Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša, razen če začnemo že pri $L$. Pri $q = 0{,}5$ je na primer $1$; $0{,}5$; $0{,}25$; …« -/
 theorem rekurzija (q d L : ℝ) (a : ℕ → ℝ) (hq0 : 0 < q) (hq1 : q < 1) (hL : L = q * L + d)
     (ha : ∀ n, a (n + 1) = q * a n + d) :
     (∀ n, |a (n + 1) - L| = q * |a n - L|) ∧ (a 0 ≠ L → ∀ n, |a (n + 1) - L| < |a n - L|) ∧ (a 0 = L → ∀ n, a n = L) ∧

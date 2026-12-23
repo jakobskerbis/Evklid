@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-OS/prastevila-in-delitelji-v-nalogah.md
-sha256: c8eb909f3083e68d71ddfda51dcefcc44b24ac929b813ada0a4f721379d6c6cc
+sha256: ed693455437d3c647a0f3d805e57144602536f12bb3c51663854ebc30d688e0c
 Model: števila so naravna (ℕ), D(a, b) = `Nat.gcd a b`, v(a, b) = `Nat.lcm a b`, število deliteljev je `st n` (moč množice
 `Nat.divisors n`), praštevilo je `Nat.Prime`, potenca prafaktorja p v n je `n.factorization p`. Pravokotnik iz n
 kvadratkov je par (x, y) z x ≤ y in x · y = n. Skupni dogodek (sateliti, planeta, avtobus in vlak, zobnika) je najmanjši

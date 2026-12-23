@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-SS/prastevila-in-eksponent-prastevila.md
-sha256: 459db9c0acdcfe4be4ca5904a681118cce5dfd242edc32245c35d8b03bbb2f97
+sha256: 08f477870154d672a61aaf9fa993e2d010825280811f7ad32609216000c4dbc5
 Model: eksponent v_p(n) je `v p n` = največji k, za katerega p^k deli celo število n, z vrednostjo v ℕ∞ (za n = 0 je
 ∞; povezava z največjim k in z eksponentom v razcepu je `definicija`), zato formule LTE veljajo tudi brez pogojev
 a ≠ b (pri p = 2: a ≠ ±b) in n ≠ 0; da so ob teh pogojih vsi eksponenti naravna števila, povesta `lte_pogoji` in
@@ -467,7 +467,7 @@ example := lte_dva (a := 3) (b := 1) (n := 64) (by decide) (by decide) (by decid
 
 /-- LTE za p = 2 s pogoji iz lekcije (a, b liha, a ≠ b, a ≠ −b, n sod in n ≥ 1): vsi eksponenti so naravna števila.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#lte-dva-pogoji
-besedilo: »Za liha $a$, $b$ (kjer $a \ne \pm b$) in sod $n$ velja« -/
+besedilo: »Za liha $a$, $b$ (kjer je $a \ne \pm b$) in sod $n$ velja« -/
 theorem lte_dva_pogoji {a b : ℤ} (ha : Odd a) (hb : Odd b) (h1 : a ≠ b) (h2 : a ≠ -b) {n : ℕ} (hn : Even n)
     (h0 : 0 < n) :
     ∃ x y t : ℕ, v 2 (a - b) = x ∧ v 2 (a + b) = y ∧ v 2 n = t ∧ v 2 (a ^ n - b ^ n) = ((x + y + t - 1 : ℕ) : ℕ∞) := by
@@ -689,7 +689,7 @@ theorem primer3 : 3 ^ 5 = 243 ∧ IsLeast {n : ℕ | 0 < n ∧ (243 : ℤ) ∣ 7
 
 /-- Primer 4, formula: LTE za p = 2.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#primer-4-formula
-besedilo: »$v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$ za liha $a$, $b$ in sod $n$« -/
+besedilo: »$v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$ za liha $a$, $b$ ($a \ne \pm b$) in sod $n$« -/
 theorem primer4_formula {a b : ℤ} (ha : Odd a) (hb : Odd b) {n : ℕ} (hn : Even n) :
     v 2 (a ^ n - b ^ n) = v 2 (a - b) + v 2 (a + b) + v 2 n - 1 := lte2 ha hb hn
 
@@ -767,7 +767,7 @@ theorem napaka_vsota (p : ℕ) (a b : ℤ) :
 /-- v₂(7^16 − 1) = 1 + 3 + 4 − 1 = 7 (v₂(6) = 1, v₂(8) = 3, v₂(16) = 4), ne 1 + 4 = 5; 3 ∤ 2 − 1;
 splošno pri p = 2 (a, b liha, n sod) formula vsebuje še člen v₂(a + b) − 1.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#napaka-lte
-besedilo: »pravilno je $1 + 3 + 4 - 1 = 7$. Ali pa LTE za $v_3(2^n - 1)$, kjer $3 \nmid 2 - 1$. Popravek: najprej preveri pogoje, pri $p = 2$ dodaj $v_2(a + b) - 1$.« -/
+besedilo: »pravilno je $1 + 3 + 4 - 1 = 7$. Ali pa LTE za $v_3(2^n - 1)$, kjer $3 \nmid 2 - 1$. Popravek: najprej preveri pogoje, pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.« -/
 theorem napaka_lte :
     v 2 (7 - 1) = (1 : ℕ) ∧ v 2 (7 + 1) = (3 : ℕ) ∧ v 2 16 = (4 : ℕ) ∧
       v 2 (7 ^ 16 - 1) = ((1 + 3 + 4 - 1 : ℕ) : ℕ∞) ∧ 1 + 3 + 4 - 1 = 7 ∧ 1 + 4 = 5 ∧ ¬ (3 : ℤ) ∣ 2 - 1 ∧
@@ -818,7 +818,7 @@ example := povzetek_legendre Nat.prime_five (n := 25) (K := 3) (by norm_num)
 /-- Povzetek: LTE za liho p; pri p = 2 in sodem m (c, d liha) dodamo v₂(c + d) − 1; pogoja a ≠ b
 zaradi vrednosti v ℕ∞ ni treba.
 trditev: MAT-TEK-SS/prastevila-in-eksponent-prastevila#povzetek-lte
-besedilo: »LTE za liho $p$, $a \ne b$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.« -/
+besedilo: »LTE za liho $p$, $a \ne b$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$, sodem $n$ in $a \ne \pm b$ dodaj $v_2(a + b) - 1$.« -/
 theorem povzetek_lte {p : ℕ} (hp : p.Prime) (hp2 : Odd p) {a b : ℤ} (hab : (p : ℤ) ∣ a - b)
     (h : ¬ (p : ℤ) ∣ a * b) (n : ℕ) {c d : ℤ} (hc : Odd c) (hd : Odd d) {m : ℕ} (hm : Even m) :
     v p (a ^ n - b ^ n) = v p (a - b) + v p n ∧ v 2 (c ^ m - d ^ m) = v 2 (c - d) + v 2 (c + d) + v 2 m - 1 :=

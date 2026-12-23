@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-6/ulomek-kot-del-celote.md
-sha256: cc2d6ef792f8d69832bbf921775326b3c597d0ae84d37d61c6c3b7479619bfca
+sha256: 48dc1ef9838d4a028eae32487e0b3080e9f14a90e72e6ddff65da36d8aed7957
 Model: `del a b c` je a delov od celote c, razdeljene na b enakih delov: a · (c : b). Ulomek a/b je `del a b 1` (celota 1,
 enota na številski premici), kar je realno število a / b (`ulomek_je_del`). Mešano število c a/b je `mesano c a b` = c + a/b.
 Lik z b enakimi deli je množica {0, …, b − 1}, pobarvani del njena podmnožica. Lega na premici se meri v kvadratkih:
