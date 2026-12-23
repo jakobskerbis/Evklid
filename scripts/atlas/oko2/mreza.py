@@ -250,7 +250,7 @@ def oznaka_stene(X, M, d=None):
     return out
 
 
-TH_STR, TH_KOR = 32.0, 35.6  # od TH_ZAK (mere.py: Schwalbejeva črta) do korena šarenice (TH_KOR) je notranja stena sprednjega prekata zakotje s trabekli
+TH_KOR = 35.6  # od TH_ZAK (mere.py: Schwalbejeva črta) do korena šarenice (TH_KOR) je notranja stena sprednjega prekata zakotje s trabekli
 
 
 def razdeli_telo(Vc, Nc, M):
@@ -258,7 +258,7 @@ def razdeli_telo(Vc, Nc, M):
     d = deli_telesa(Vc, M); kl = ["stena", "sarenica", "zivec", "obroc"] + list(M) + ["troh"]; A = np.stack([d[k] for k in kl]); ime = np.array(kl, object)[A.argmin(0)]
     del_ = np.full(len(Vc), "misice", object); tk = np.full(len(Vc), "mišica", object)
     O = zunaj(Vc); ts, tu, tr_, T, th, ph, ap, af = plasti(Vc); zun = O > -T / 2; st = ime == "stena"
-    for m, dl, t in ((st & zun & (th < TH_LIM + 0.4), "rozenica", "roženica"), (st & zun & (th >= TH_LIM + 0.4), "belocnica", "beločnica"), (st & ~zun & (th < TH_ZAK), "rozenica", "roženica-n"), (st & ~zun & (th >= TH_ZAK) & (th < TH_STR), "belocnica", "beločnica"), (st & ~zun & (th >= TH_STR) & (th < TH_KOR), "belocnica", "zakotje"),
+    for m, dl, t in ((st & zun & (th < TH_LIM + 0.4), "rozenica", "roženica"), (st & zun & (th >= TH_LIM + 0.4), "belocnica", "beločnica"), (st & ~zun & (th < TH_ZAK), "rozenica", "roženica-n"), (st & ~zun & (th >= TH_ZAK) & (th < TH_KOR), "belocnica", "zakotje"),
                      (st & ~zun & (th >= TH_KOR) & (th < ora(ph)), "zilnica", "ciliarnik"), (st & ~zun & (th >= ora(ph)), "mreznica", "mrežnica"), (st & ~zun & (ap < R_PAP + 0.05), "vidni-zivec", "papila"),
                      (ime == "sarenica", "sarenica", "šarenica"), (ime == "zivec", "vidni-zivec", "živec")):
         del_[m] = dl; tk[m] = t
@@ -401,7 +401,7 @@ def main(m, naprava):
         def notri(kot_m):  # meja samo na notranji steni prekata (ne reže šarenice in zunanje ploskve)
             def g(X): w, O, T = stena(X); return np.maximum.reduce([koti(X)[0] - kot_m, 3 * (O + T / 2), 3 * (w - np.where(np.hypot(X[:, 0], X[:, 1]) < 6.6, sarenica(X), 9.0))])
             return g
-        for meja in (kt(lambda th, ph: th - (TH_LIM + 0.4)), kt(lambda th, ph: th - ora(ph)), notri(TH_ZAK), notri(TH_STR), notri(TH_KOR), meja_misic) if imena == "telo" else ():  # gladke meje delov: limbus (stožec), ora serrata, zakotje, mišice
+        for meja in (kt(lambda th, ph: th - (TH_LIM + 0.4)), kt(lambda th, ph: th - ora(ph)), notri(TH_ZAK), notri(TH_KOR), meja_misic) if imena == "telo" else ():  # gladke meje delov: limbus (stožec), ora serrata, zakotje, mišice
             th = meja(V); th = np.where(np.abs(th) < 0.01, 0.01, th); V, Fa, Fb, *_ = razrezi(V, F, th); F = np.vstack([Fa, Fb]); u_, i_ = np.unique(F, return_inverse=True); V, F = V[u_], i_.reshape(-1, 3)
             Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)
         V, F = zgosti_rez(V, F, phiF, c["obod"], lambda X: X - gvz(Fd, lo, k, X) * np.clip(vz(Fd, lo, k, X), -0.06, 0.06)[:, None]); Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)

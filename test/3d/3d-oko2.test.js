@@ -147,7 +147,8 @@ test("beločnica in živec sta cela tudi brez mišic (skupina »Ovojnice zrkla«
     }
     for (const t of ["podloga", "podloga-p", "stik", "stik-p"]) assert.ok(vsi.some((d) => d.tkivo === t && d.del === "belocnica"), `${f}: ${t}`);
   }
-  for (const t of ["podloga", "stik"]) for (const [k, p] of Object.entries(j.pogledi)) assert.ok(!p.skrijTkiva.includes(t), `${k}: ${t}`);
+  for (const [k, p] of Object.entries(j.pogledi)) assert.ok(!p.skrijTkiva.includes("podloga"), `${k}: podloga`);
+  assert.ok(!j.pogledi.celota.skrijTkiva.includes("stik") && j.pogledi.prerez.skrijTkiva.includes("stik"), "rob roženice samo v celoti (na rezu bi stal kot plošča v prekatu)");
 });
 
 test("točke za oznake: vsaka leži v okviru modela (metri) in v bližini svojega dela", async () => {

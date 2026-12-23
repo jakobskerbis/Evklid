@@ -33,12 +33,12 @@ def deli_telesa(P, M):
 
 
 def pod_kito(P, x, D, W, m):
-    """Zapolni režo med kito preme mišice in beločnico (do 0,9 mm): kjer gre SR čez kito poševne, bi rob kite visel nad zrklom."""
+    """Zapolni režo med kito preme mišice in beločnico (do 0,9 mm; pri SR tudi 5 mm za kito): kjer gre SR čez kito poševne, bi rob kite visel nad zrklom."""
     m = np.flatnonzero(m & (np.abs(W) < 1.0) & (np.linalg.norm(P, axis=1) > 10.5) & (D > -0.05) & (D < 1.6))
     m = m[zunaj(P[m]) > -0.3]  # samo zunaj zrkla (notranja stena ostane mrežnica oziroma ciliarnik)
     if len(m):
         n = e(P[m])
-        for h in (0.2, 0.4, 0.6, 0.8): d, s, *_ = x.sdf(P[m] + h * n, vse=True); D[m] = np.minimum(D[m], np.maximum(np.maximum(d, x.s_kita + 0.5 - s), s - x.L + 2.8))  # zadnjih 2,8 mm se kita pogrezne v beločnico: narastišče ostane, kjer je
+        for h in (0.2, 0.4, 0.6, 0.8): d, s, *_ = x.sdf(P[m] + h * n, vse=True); D[m] = np.minimum(D[m], np.maximum(np.maximum(d, x.s_kita + (-5.0 if x.ime == "rectus-superior" else 0.5) - s), s - x.L + 2.8))  # zadnjih 2,8 mm se kita pogrezne v beločnico: narastišče ostane, kjer je
     return D
 
 

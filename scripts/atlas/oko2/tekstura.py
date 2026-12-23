@@ -150,8 +150,9 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
     if m.any():
         th, ph = koti(P[m]); b = osnova_bel(th, s8[m], s30[m])
         b = mix(b, (0.80, 0.81, 0.83), 0.45 * gl(TH_LIM + 1.8, TH_LIM, th)); zak = zunaj(P[m]) < -0.3; b = mix(b, mix(mix(np.tile([0.82, 0.81, 0.78], (m.sum(), 1)), (0.52, 0.46, 0.41), gl(TH_ZAK, 32.0, th)), (0.25, 0.18, 0.13), gl(32.0, 33.6, th)), zak * 1.0)  # zakotje: trabekli, proti korenu šarenice temneje
+        st = dl[m] == "stik"; b[st] = np.array([0.40, 0.385, 0.375])  # rob roženice v beločnici: siv kot limbus, skozi roženico ne sveti
         b = mix(b, (0.95, 0.88, 0.80), 0.25 * gl(120, 170, th))  # limbus, zadaj rahlo rumenkasta
-        w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.5, w) * np.interp(r, [0.02, 0.06, 0.13], [0.22, 0.6, 0.8]) * (~zak)
+        w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.5, w) * np.interp(r, [0.02, 0.06, 0.13], [0.22, 0.6, 0.8]) * (~zak) * (~st)
         b = mix(b, np.where(vr[:, None] > 0, [0.50, 0.30, 0.42], [0.76, 0.30, 0.27]), 0.8 * w)
         C[m] = b; h[m] = 0.003 * (s2[m] - 0.5) + 0.004 * (s8[m] - 0.5) + 0.002 * w; R[m] = 0.45
     # ---- mišice, obroč, škripec
@@ -271,7 +272,7 @@ def main(m, naprava, izhod):
     global NAJOZJA; NAJOZJA = NAST[naprava]["zila"]; nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); M = pickle.load(open(f"{m}/misice.pkl", "rb")); z = np.load(f"{m}/polja.npz"); U, lo, k = z["U"], z["lo"], float(z["K"])
     T = zberi(d); zlozi(T, W); tx = [t for t in T if osnova(t["tk"]) not in BREZ]
     o = np.cumsum([0] + [len(t["V"]) for t in tx]); V = np.vstack([t["V"] for t in tx]); Nn = np.vstack([t["N"] for t in tx]); px = np.vstack([t["px"] for t in tx]); F = np.vstack([t["F"] + o[i] for i, t in enumerate(tx)])
-    tkF = np.concatenate([np.full(len(t["F"]), osnova(t["tk"]), object) for t in tx]); dlF = np.concatenate([t["del_"] for t in tx]); pod = np.isin(tkF, ["podloga", "stik"]); tkF[pod] = np.where(dlF[pod] == "vidni-zivec", "živec", "beločnica"); lidF = np.concatenate([np.full(len(t["F"]), t["tk"].endswith("-p")) for t in tx])
+    tkF = np.concatenate([np.full(len(t["F"]), osnova(t["tk"]), object) for t in tx]); dlF = np.concatenate([t["del_"] for t in tx]); pod = np.isin(tkF, ["podloga", "stik"]); dlF = np.where(tkF == "stik", "stik", dlF); tkF[pod] = np.where(dlF[pod] == "vidni-zivec", "živec", "beločnica"); lidF = np.concatenate([np.full(len(t["F"]), t["tk"].endswith("-p")) for t in tx])
     fid = np.full((W, W), -1, np.int64); bar = np.zeros((W, W, 2)); rastr(px, F, W, W, fid, bar); y, x = np.nonzero(fid >= 0); t = fid[y, x]; b1, b2 = bar[y, x].T; b0 = 1 - b1 - b2
     ip = lambda A: A[F[t, 0]] * b0[:, None] + A[F[t, 1]] * b1[:, None] + A[F[t, 2]] * b2[:, None]; P = ip(V); n_ = e(ip(Nn)); print("pik", len(P))
     fimg = np.asarray(Image.open(FOTO).convert("RGB")).astype(np.float32); foto = dict(img=fimg, c=(0.4989, 0.5036), ri=0.192, rp=0.052)
