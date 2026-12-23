@@ -243,6 +243,12 @@ export function pilotPreizkusHtml(t, q) {
     <div class="pn-actions"><button type="button" class="primary big" data-pn-pot>${escN(n ? t("pn.quizContinueAt", { i, n }) : t("pn.quizStart"))}</button></div>`;
 }
 
+// Ista kartica pred članstvom: račun s kodo vabila, ki čaka samo še na potrditev e-naslova (UX-137, j 23. 12. 2026).
+export function pilotPotrdiHtml(t) {
+  return `<div class="pn-head"><span class="pn-notice-ic" aria-hidden="true">${icon("target")}</span><div><h2>${escN(t("vab.stepTitle"))}</h2><p>${escN(t("vab.stepText"))}</p></div></div>
+    <div class="pn-actions"><button type="button" class="primary big" data-pn-potrdi>${escN(t("verify.open"))}</button></div>`;
+}
+
 // Ponudba za star profil maturanta s privzetim ciljem (goal-data.js ponudiMaturo) v #goal-reminder: en dotik nastavi
 // cilj matura. Drugim profilom "". Brez ure naprave, zato jo izriše tudi strežnik (server/jedro/pot-takoj.js).
 export function maturaPonudbaHtml(t, settings) {

@@ -4997,6 +4997,8 @@
   "vab.usedText": "Minden kód egy fiókra érvényes. Ha már létrehoztál vele fiókot, jelentkezz be. Ha nem, kérj új kódot attól, aki a meghívót küldte.",
   "vab.login": "Bejelentkezés",
   "vab.regPending": "A meghívókódot elmentettük. Ha megerősíted az e-mail-címedet, a pilotban vagy.",
+  "vab.stepTitle": "Erősítsd meg az e-mail-címedet, utána vár a tudásfelmérő",
+  "vab.stepText": "Ha megerősíted az e-mail-címedet, a pilotban vagy. Kérjük, először a tudásfelmérőt oldd meg (12 rövid feladat), és csak utána kezdj gyakorolni.",
   "vab.regBad": "A fiók elkészült, de a meghívókód nem érvényes (hibás vagy már felhasznált).",
   "vab.regEnded": "A fiók elkészült, de a pilot már véget ért, ezért a meghívókód már nem érvényes.",
   "vab.regMinor": "A fiókod létrejött, de a pilot csak nagykorúaknak szól (18 éves kortól), ezért a meghívókód nem érvényes.",
