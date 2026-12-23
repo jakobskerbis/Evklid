@@ -102,6 +102,18 @@ async function renderHomeKeep() {
   if (y && box && !tb.topicId && homeKey() === k) box.scrollTop = y;
 }
 
+// Izris zamenja gumb, na katerem je učenec: fokus gre na istoležnega (AUDIT-304). Nič, če je učenec medtem že drugje.
+async function obdrziFokus(sel, izris) {
+  const box = $("#view-textbook");
+  const bil = box?.contains(document.activeElement);
+  await izris();
+  if (!bil || (document.activeElement !== document.body && document.activeElement?.isConnected)) return;
+  const el = box.querySelector(sel);
+  el?.focus({ preventScroll: true });
+  el?.scrollIntoView({ block: "nearest" });
+}
+const vTemo = (id) => `.tb-topic[data-lesson="${CSS.escape(id)}"]`;
+
 // ---------- Označi besedilo in vprašaj tutorja ----------
 // Učenec v lekciji označi del besedila (z miško ali prstom), ob izboru se
 // pokaže gumb »Razloži«, ki odpre klepet s tutorjem z označenim delom.
@@ -221,8 +233,9 @@ export function textbookBack() {
   const gr = document.querySelector(".tb-gr-menu.open");
   if (gr) return setGradiva(gr, false, gr.contains(document.activeElement)), true;
   if (!tb.topicId || !$("#view-textbook") || $("#view-textbook").closest("[hidden]")) return false;
+  const tema = vTemo(tb.topicId);
   tb.topicId = null;
-  renderHomeKeep();
+  obdrziFokus(tema, renderHomeKeep);
   window.scrollTo(0, 0);
   return true;
 }
@@ -362,7 +375,7 @@ async function renderHome() {
   // Privzeto učenec vidi samo svoj učbenik (predmet in raven iz učne poti); druge odpre na zahtevo.
   $("#tb-browse")?.addEventListener("click", () => {
     tb.browse = true;
-    renderHome();
+    obdrziFokus(".tb-filters [aria-selected=true]", renderHome);
   });
   box.querySelectorAll("[data-subj]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -370,7 +383,7 @@ async function renderHome() {
       tb.subject = b.dataset.subj;
       tb.book = knjigaNaRavni(tb.books, tb.subject, raven);
       tb.group = null;
-      renderHome();
+      obdrziFokus(`[data-subj="${CSS.escape(tb.subject)}"]`, renderHome);
     }),
   );
   box.querySelectorAll("[data-mode]").forEach((b) =>
@@ -387,7 +400,7 @@ async function renderHome() {
     b.addEventListener("click", () => {
       tb.book = b.dataset.book;
       tb.group = null;
-      renderHome();
+      obdrziFokus(`[data-book="${CSS.escape(tb.book)}"]`, renderHome);
     }),
   );
   await renderBody();
@@ -481,7 +494,7 @@ async function renderBody() {
   body.querySelectorAll("[data-group]").forEach((b) =>
     b.addEventListener("click", () => {
       tb.group = b.dataset.group;
-      renderBody();
+      obdrziFokus(`[data-group="${CSS.escape(tb.group)}"]`, renderBody);
     }),
   );
   // Med brskanjem po vseh učbenikih naložimo kazala drugih učbenikov v ozadju, da se predmet in raven zamenjata takoj.
@@ -634,7 +647,7 @@ async function renderLesson(topicId, name = "", y = 0) {
     $("#tb-back")?.addEventListener("click", () => {
       if (nazajNaNalogo(topicId)) return;
       tb.topicId = null;
-      renderHome();
+      obdrziFokus(vTemo(topicId), renderHome);
     });
     window.scrollTo(0, 0);
   }
@@ -840,7 +853,7 @@ async function renderLesson(topicId, name = "", y = 0) {
   $("#tb-back").addEventListener("click", () => {
     if (nazajNaNalogo(L.id)) return;
     tb.topicId = null;
-    renderHomeKeep();
+    obdrziFokus(vTemo(L.id), renderHomeKeep);
   });
   wireGradivaMenu(box.querySelector(".tb-gr-menu"));
   wireLessonReport($("#tb-report"), {
@@ -1156,25 +1169,25 @@ async function renderRefs(body, book, stale) {
   body.querySelectorAll("[data-group]").forEach((b) =>
     b.addEventListener("click", () => {
       tb.group = b.dataset.group;
-      renderBody();
+      obdrziFokus(`[data-group="${CSS.escape(tb.group)}"]`, renderBody);
     }),
   );
   body.querySelectorAll("[data-ref-type]").forEach((b) =>
     b.addEventListener("click", () => {
       tb.refType = b.dataset.refType;
-      renderBody();
+      obdrziFokus(`[data-ref-type="${CSS.escape(tb.refType)}"]`, renderBody);
     }),
   );
   body.querySelector("[data-ref-sl]")?.addEventListener("click", () => {
     tb.refSl = !tb.refSl;
-    renderBody();
+    obdrziFokus("[data-ref-sl]", renderBody);
   });
   body.querySelectorAll("[data-ref-more]").forEach((b) =>
     b.addEventListener("click", () => {
       const k = b.dataset.refMore;
       if (tb.refOpen.has(k)) tb.refOpen.delete(k);
       else tb.refOpen.add(k);
-      renderBody();
+      obdrziFokus(`[data-ref-more="${CSS.escape(k)}"]`, renderBody);
     }),
   );
 }
