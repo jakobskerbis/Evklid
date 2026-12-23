@@ -230,4 +230,6 @@ test("AUDIT-291: ista naloga v dveh zavihkih: enak odgovor drugega ne izbriše n
   v2(`tasks/${t.id}/answer`, { answer: NAPACEN });
   const [po, ...ostalo] = o.vrsta();
   assert.deepEqual([po.hint, po.more, ostalo.length], [true, prej.more, 0]);
+  v2(`tasks/${t.id}/answer`, { answer: "987655" });
+  assert.deepEqual(o.vrsta()[0].more, prej.more, "enako dolg napačen popravek drugega zavihka pravilnega ne zamenja");
 });

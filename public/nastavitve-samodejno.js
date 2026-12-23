@@ -85,7 +85,7 @@ export async function poVrsti(id, delo, { locks = globalThis.navigator?.locks, c
 
 // beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo), svez(id) → profil; shranjeno(profil), napolni(): app.js;
 // nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "tiho", err, prvic).
-export function samodejno({ beri, idProfila, shrani, svez = async () => null, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS, vrstniRed = poVrsti }) {
+export function samodejno({ beri, idProfila, shrani, svez = async () => null, shranjeno, napolni, osvezi = napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS, vrstniRed = poVrsti }) {
   let osnova = null; // zadnje stanje obrazca, že primerjano
   let profil = null; // profil, iz katerega je obrazec izpolnjen
   let poteka = null; // obljuba klica na poti (z vsemi, ki mu sledijo)
@@ -104,16 +104,19 @@ export function samodejno({ beri, idProfila, shrani, svez = async () => null, sh
   async function prevzemi(id) {
     umiri();
     const nov = await svez(id).catch(() => null);
-    if (nov && id === idProfila() && !caka(id)) shranjeno(nov);
+    if (!nov || id !== idProfila() || caka(id)) return; // medtem nova izbira: velja ta in gre za prevzemom
+    shranjeno(nov);
+    osvezi();
   }
 
   // Vedno odprti profil; spremembe drugega počakajo, da je spet odprt. Obljuba velja, ko ni več česa poslati ali je klic padel.
   function poslji() {
     const id = idProfila();
     if (poteka) return poteka;
-    if (!id || !caka(id)) return Promise.resolve(vNapaki && id ? prevzemi(id) : vNapaki && umiri());
+    const prevzem = vNapaki && !caka(id);
+    if (!id || (!prevzem && !caka(id))) return Promise.resolve(vNapaki && umiri());
     clearTimeout(ura);
-    return (poteka = vrsta(id).finally(() => (poteka = null)));
+    return (poteka = (prevzem ? prevzemi(id).then(() => vrsta(idProfila())) : vrsta(id)).finally(() => (poteka = null)));
   }
 
   async function vrsta(id) {
@@ -257,10 +260,12 @@ export function initSamodejno(form, d) {
     vrstica.classList.toggle("nedokoncano", !sola);
     vrstica.querySelector("span").textContent = d.t(sola ? "set.autosave" : "set.schoolPending");
   };
+  const napolni = () => (tipka ? (odlozeno = true) : d.napolni());
   const s = samodejno({
     ...d,
     beri,
-    napolni: () => (tipka ? (odlozeno = true) : d.napolni()),
+    napolni,
+    osvezi: () => d.solaIzbrana() && napolni(), // nedokončana izbira šole ostane
     stanje(kaj, err, prvic) {
       const napaka = kaj === "napaka";
       const izGumba = document.activeElement === gumb;

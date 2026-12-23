@@ -295,7 +295,7 @@ export function parseIcs(text, settings, today = null) {
     const start = icsTime(props.DTSTART?.value);
     if (!start || !props.SUMMARY) continue;
     const end = icsTime(props.DTEND?.value);
-    const summary = unescapeIcs(props.SUMMARY.value).trim();
+    const summary = unescapeIcs(props.SUMMARY.value.slice(0, 600)).trim().slice(0, 300); // naslov ure je kratek
     const desc = props.DESCRIPTION ? unescapeIcs(props.DESCRIPTION.value) : "";
     const room = (props.LOCATION ? unescapeIcs(props.LOCATION.value) : desc.match(/Prostor:\s*([^\n]+)/)?.[1] || "").trim();
     raw.push({ summary, start, end, room, rrule: props.RRULE?.value || "" });

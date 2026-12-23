@@ -333,3 +333,12 @@ test("chat: the tutor reads and edits the timetable; mock mode understands »v p
   assert.match(m.input.add_events[0].date, /^\d{4}-11-14$/);
   assert.equal(m.input.add_events[0].name, "Test iz matematike");
 });
+
+test("uvoz .ics: zelo dolg naslov ure se skrajša", () => {
+  for (const naslov of ["U" + ",".repeat(60000), "Test " + " ".repeat(60000) + "x", "(".repeat(60000), "Kolokvij " + "A".repeat(60000)]) {
+    const zacetek = process.cpuUsage().user;
+    const r = parseIcs(`BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20261102T080000\nDTEND:20261102T090000\nSUMMARY:${naslov}\nEND:VEVENT\nEND:VCALENDAR`, SCHOOL);
+    assert.ok([...r.lessons, ...r.events].every((x) => x.name.length <= 300));
+    assert.ok((process.cpuUsage().user - zacetek) / 1e6 < 1.5);
+  }
+});
