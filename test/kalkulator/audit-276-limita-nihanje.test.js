@@ -67,4 +67,21 @@ test("AUDIT-276: prave limite ostanejo", () => {
     limit((x) => Math.floor(x), 0, -1),
     -1,
   );
+  // ±∞ z ničlo daleč od c ostane ±∞ (pregled #1661)
+  assert.equal(
+    limit((x) => x / 1000 - 1000, Infinity),
+    Infinity,
+  );
+  assert.equal(
+    limit((x) => x - 450000, Infinity),
+    Infinity,
+  );
+  assert.equal(
+    limit((x) => 1 / x - 1e8, 0, 1),
+    Infinity,
+  );
+  assert.equal(
+    limit((x) => Math.log(x) + 18, 0, 1),
+    -Infinity,
+  );
 });

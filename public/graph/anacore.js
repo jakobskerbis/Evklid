@@ -102,8 +102,10 @@ export function limit(f, c, side = 1) {
   for (const k of [8, 9])
     for (const r of [Math.SQRT1_2, (Math.sqrt(5) - 1) / 2]) {
       const v = f(at(r, k));
-      // končna: blizu L; neskončna: isti predznak in vsaj pol vrednosti v točki, 10-krat dlje od c (pri ∞ 10-krat bližje 0)
-      const ok = Number.isFinite(L) ? Math.abs(v - L) <= 1e-3 * Math.max(1, Math.abs(L)) : Math.sign(v) === Math.sign(L) && Math.abs(v) >= 0.5 * Math.abs(f(at(Number.isFinite(c) ? 10 : 0.1, k)));
+      // končna: blizu L; ±∞: ne pade (pri −∞ ne zraste) za več kot pol od vrednosti v točki, 10-krat dlje od c
+      // (pri ∞ 10-krat bližje 0); predznak se lahko še menja: x/1000 − 1000 v ∞ (pregled #1661)
+      const daleč = f(at(Number.isFinite(c) ? 10 : 0.1, k));
+      const ok = Number.isFinite(L) ? Math.abs(v - L) <= 1e-3 * Math.max(1, Math.abs(L)) : Math.sign(L) * (v - daleč) >= -0.5 * Math.abs(daleč);
       if (!ok) return NaN;
     }
   return L;
