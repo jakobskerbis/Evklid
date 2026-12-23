@@ -83,7 +83,9 @@ export function initTextbook(c) {
   $("#view-textbook")?.addEventListener(
     "scroll",
     (e) => {
-      if (!current && !tb.topicId && e.target.id === "view-textbook") tb.homeY = { k: homeKey(), y: e.target.scrollTop };
+      if (e.target.id !== "view-textbook") return;
+      if (!current && !tb.topicId) tb.homeY = { k: homeKey(), y: e.target.scrollTop };
+      else if (current?.id === tb.topicId) tb.lessonY = { id: current.id, y: e.target.scrollTop };
     },
     { passive: true },
   );
@@ -238,7 +240,8 @@ export async function showTextbook() {
   const box = $("#view-textbook");
   if (!box) return;
   syncProfile();
-  if (tb.topicId) return renderLesson(tb.topicId);
+  // Vrnitev iz klepeta, naloge ali z drugega zavihka: lekcija se izriše znova in ostane na istem mestu (korak se ohrani sam).
+  if (tb.topicId) return renderLesson(tb.topicId, "", tb.lessonY?.id === tb.topicId && current?.id === tb.topicId ? tb.lessonY.y : 0);
   await renderHomeKeep();
 }
 
@@ -610,7 +613,7 @@ function wireFormulas(root) {
   );
 }
 
-async function renderLesson(topicId, name = "") {
+async function renderLesson(topicId, name = "", y = 0) {
   const my = ++navSeq;
   stopReading();
   const box = $("#view-textbook");
@@ -944,6 +947,7 @@ async function renderLesson(topicId, name = "") {
     wireSteps(box, L.id, steps.length, ensureStep);
     renderRest(box, ensureStep);
   }
+  if (y) box.scrollTop = y;
   // Naloga ali test predznanja na vrhu pogleda, ne pod razlago teme (UX-129).
   for (const g of box.querySelectorAll("#tb-practice, #tb-pretest")) g.addEventListener("click", () => ctx.vadiTemo(L.id));
   $("#tb-ask")?.addEventListener("click", () =>

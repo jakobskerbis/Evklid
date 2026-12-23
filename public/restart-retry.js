@@ -13,7 +13,7 @@ export async function fetchThroughRestart(url, init, { busy, fetchFn = fetch, wa
     try {
       res = await fetchFn(url, stop ? { ...init, signal: stop.signal } : init);
     } catch {
-      return null;
+      return stop?.signal.aborted ? undefined : null; // undefined: prepozno; strežnik ima zahtevo, internet dela
     } finally {
       clearTimeout(ura);
     }

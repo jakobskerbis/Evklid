@@ -607,6 +607,7 @@ async function checkTask(task, ctx, value) {
   const ostane = [...fb.querySelectorAll(":scope > .fb:is(.hint, .mistake)")]; // namig prejšnjega poskusa preživi napako
   const asked = state.student; // profil, ki je odgovoril (med preverjanjem lahko zamenjan)
   let r;
+  if (task.answerType === "choice") oznaciIzbiro(fb.closest(".card.task"), value);
   try {
     fb.innerHTML = `<div class="fb info">${t("task.checking")}</div>`;
     const stop = checkBar(fb);

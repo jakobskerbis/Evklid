@@ -37,7 +37,7 @@ import { initFeedback, showFeedback, renderFeedbackCard } from "./feedback.js";
 import { initInstall, installSheetOpen, closeInstallSheet } from "./install.js";
 // Igre (games/, ~0,7 MB kode; naloge predmetov še ~0,1–0,4 MB na predmet, games/subjects/) se naložijo šele, ko jih učenec odpre, ali v mirnem trenutku po
 // zagonu: prvo odprtje Evklida mora prenesti in zagnati pol manj kode (j, 2026-11-04: »stran deluje počasi«).
-import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
+import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl, vRoku } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
 let gamesMod = null;
 let gamesCtx = null;
 let gamesP = null;
@@ -477,7 +477,7 @@ const fromPack = (url, opts, napaka) => {
     () => Promise.reject(napaka()),
   );
 };
-const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true });
+const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true }), prepozno = brezPovezave(() => t("off.serverBusy"));
 // Računalnik z Evklidom je ugasnjen ali okno ni odprto: ngrok ali Cloudflare vrneta
 // svojo napako. Takrat delamo kot brez povezave (vaje iz shranjenega paketa).
 // Napaka v JSON pride od našega strežnika (npr. 502, ko branje rokopisa ne uspe):
@@ -560,8 +560,8 @@ const api = (url, opts = {}) => {
   // ohrani: klic, ki ne spremeni ničesar, kar je shranjeno (naloga vadnice vnaprej, prefetchPractice).
   if (!get && !opts.ohrani) sprememba();
   const w = get && apiWarm.take(url);
-  if (w) return w.catch(() => api(url));
-  if (get && apiInFlight.has(url)) return apiInFlight.get(url).then(kopija);
+  const skupen = w ? w.catch(() => api(url, opts)) : get && apiInFlight.get(url)?.then(kopija);
+  if (skupen) return vRoku(skupen, opts.rok, () => (apiInFlight.delete(url), prepozno())); // »Poskusi znova« vpraša na novo
   const p = (async () => {
     const id = ++apiSeq;
     if (!opts.ozadje) apiOpen.add(id); // klic v ozadju (paket za vaje brez povezave) ne zadrži konca zagona
@@ -603,7 +603,7 @@ const apiCall = async (url, opts = {}) => {
     // offline: sporočilo je že prevedeno in pove, ali manjka povezava ali odgovor strežnika (npr. 502 med objavo).
     // Brez odgovora ob delujočem internetu (navigator.onLine) ne dela Evklid, ne učenčeva povezava (UX maturanta 11).
     const napaka = brezPovezave(() => (navigator.onLine === false ? t("off.noConnection") : t("off.serverBusy")));
-    const local = fromPack(url, opts, napaka);
+    const local = res === undefined && navigator.onLine !== false ? res : fromPack(url, opts, napaka); // prepozno ni »brez povezave«
     if (local !== undefined) return local;
     throw napaka();
   }
@@ -612,7 +612,7 @@ const apiCall = async (url, opts = {}) => {
     // status: strežnik je odgovoril (napaka ni v povezavi); body: dodatni podatki (npr. unavailable).
     throw Object.assign(new Error(serverError(err, res.status)), { status: res.status, body: err });
   }
-  return res.json();
+  return vRoku(res.json(), rok, prepozno);
 };
 
 const MODE_NAMES = { A: t("chatMode.A"), B: t("chatMode.B") };
