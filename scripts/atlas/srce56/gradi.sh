@@ -13,4 +13,4 @@ rm -f skupno.npz zz2.pkl G.npy
 for n in racunalnik telefon; do python3 "$S/mreza.py" . $n; done
 python3 "$S/tekstura.py" . racunalnik "$O/srce.glb"
 python3 "$S/tekstura.py" . telefon "$O/srce-telefon.glb"
-python3 "$S/podatki.py" "$O/srce.json" mreza-racunalnik.pkl "$O/srce.glb" "$O/srce-telefon.glb"
+python3 "$S/podatki.py" "$O/srce.json" "$O/srce.glb" "$O/srce-telefon.glb"

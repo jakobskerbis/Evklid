@@ -14,6 +14,7 @@
   },
   "endokard": {
    "barva": "#c9766c",
+   "dvostransko": true,
    "lak": 0.4,
    "lakHrap": 0.6,
    "robBarva": "#ffb0a0",
@@ -82,7 +83,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "vena": {
    "barva": "#373c80",
@@ -92,7 +94,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "prevodni": {
    "barva": "#f5c229",
@@ -164,7 +167,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "vena-p": {
    "barva": "#373c80",
@@ -174,7 +178,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   }
  },
  "pogledi": {
@@ -378,13 +383,13 @@
    "ucnaBarva": "#f2836f",
    "opisOs": "Sem priteče kri iz pljuč. Ta kri je polna kisika.",
    "opisStudij": "Najbolj zadaj ležeča votlina srca; štiri pljučne vene, gladka stena, mišice le v ušesu. Za njim požiralnik (transezofagealni ultrazvok).",
+   "ovoj": false,
    "vozlisca": [
     "levi-preddvor (endokard)",
     "levi-preddvor (epikard)",
     "levi-preddvor (epikard-p)",
     "levi-preddvor (rez)"
-   ],
-   "ovoj": false
+   ]
   },
   {
    "id": "levo-srcno-uho",
@@ -429,13 +434,13 @@
    "ucnaBarva": "#e0242c",
    "opisOs": "Največja žila. Nese kri s kisikom iz srca v telo.",
    "opisStudij": "Ascendentna (z venčnima arterijama v sinusih), lok s tremi vejami, descendentna torakalna; premer korena ~3 cm, stena elastičnega tipa.",
+   "ovoj": false,
    "vozlisca": [
     "aorta (rez)",
     "aorta (svetlina)",
     "aorta (zila)",
     "aorta (zila-p)"
-   ],
-   "ovoj": false
+   ]
   },
   {
    "id": "brahiocefalicno-deblo",
@@ -492,14 +497,14 @@
    "ucnaBarva": "#2453c9",
    "opisOs": "Nese kri brez kisika iz srca proti pljučem.",
    "opisStudij": "Truncus pulmonalis, ~5 cm, Ø ~2,5–3 cm; leži spredaj levo od aorte, razcepi se pod lokom (bifurcatio), z lokom ga veže lig. arteriosum.",
+   "ovoj": false,
    "vozlisca": [
     "pljucno-deblo (rez)",
     "pljucno-deblo (svetlina)",
     "pljucno-deblo (svetlina-p)",
     "pljucno-deblo (zila)",
     "pljucno-deblo (zila-p)"
-   ],
-   "ovoj": false
+   ]
   },
   {
    "id": "pljucne-arterije",
@@ -524,11 +529,11 @@
    "ucnaBarva": "#1d3a8f",
    "opisOs": "Veliki veni, ki pripeljeta kri iz telesa nazaj v srce.",
    "opisStudij": "V. cava superior (iz brahiocefaličnih ven, sprejme v. azygos) in v. cava inferior (skozi prepono). Ustje zgornje je brez zaklopke, ob ustju spodnje je nefunkcionalna valvula venae cavae inferioris (Eustahijeva).",
+   "ovoj": false,
    "vozlisca": [
     "votli-veni (svetlina)",
     "votli-veni (zila)"
-   ],
-   "ovoj": false
+   ]
   },
   {
    "id": "v-azygos",
@@ -555,11 +560,11 @@
    "ucnaBarva": "#1d3a8f",
    "opisOs": "Veni iz glave in rok, ki se združita v zgornjo votlo veno.",
    "opisStudij": "Leva (~6 cm) poteka poševno pred vejami aortnega loka, desna (~2,5 cm) navpično; združita se za 1. desnim rebrnim hrustancem.",
+   "ovoj": false,
    "vozlisca": [
     "brahiocefalicni-veni (svetlina)",
     "brahiocefalicni-veni (zila)"
-   ],
-   "ovoj": false
+   ]
   },
   {
    "id": "pljucne-vene",

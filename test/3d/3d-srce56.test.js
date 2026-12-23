@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
+import { SKUPINE } from "../../public/3d/skupine.js";
 import { ENO_TELO, nepokritiRobovi } from "../../scripts/atlas/preveri-sive.mjs";
 
 const ORGANI = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "3d", "modeli", "organi-3d");
@@ -54,8 +55,9 @@ test("srce.json: pokrov (tkiva -p) je v prerezu skrit, rezna ploskev v celem src
   assert.ok(j.pogledi.celota.skrijTkiva.includes("rez") && !j.pogledi.prerez.skrijTkiva.includes("rez"));
 });
 
-// Kar se vidi iz smeri kamere: globinska slika 1 mm vidnih mrež; vrne površino [cm²] po delu in tkivu.
-async function vidno(datoteka, pogled) {
+// Kar se vidi iz smeri kamere: globinska slika 1 mm vidnih mrež (samo delov iz `deli`, če so podani); vrne površino [cm²]
+// po delu in tkivu ter »luknje« (ozadje, ki ga mreže z vseh strani obdajajo).
+async function vidno(datoteka, pogled, deli = null) {
   await MeshoptDecoder.ready;
   const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder }).read(path.join(ORGANI, datoteka));
   const enota = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
@@ -65,7 +67,7 @@ async function vidno(datoteka, pogled) {
   const el = [0, 0, 0];
   for (const node of doc.getRoot().listNodes()) {
     const mesh = node.getMesh(), ex = node.getExtras();
-    if (!mesh || pogled.skrijTkiva.includes(ex.tkivo) || pogled.skrijDele.includes(ex.del)) continue;
+    if (!mesh || pogled.skrijTkiva.includes(ex.tkivo) || pogled.skrijDele.includes(ex.del) || (deli && !deli.has(ex.del))) continue;
     const M = node.getWorldMatrix();
     for (const prim of mesh.listPrimitives()) {
       const pos = prim.getAttribute("POSITION"), idx = prim.getIndices().getArray();
@@ -91,6 +93,13 @@ async function vidno(datoteka, pogled) {
   }
   const S = {};
   for (const k of kdo) if (k) S[k] = (S[k] || 0) + 0.01;
+  const zunaj = new Uint8Array(N * N), vrsta = [0]; // slika je večja od srca: ogel je vedno ozadje
+  zunaj[0] = 1;
+  while (vrsta.length) {
+    const i = vrsta.pop(), u = i % N;
+    for (const n of [u > 0 ? i - 1 : -1, u < N - 1 ? i + 1 : -1, i - N, i + N]) if (n >= 0 && n < N * N && !zunaj[n] && !kdo[n]) { zunaj[n] = 1; vrsta.push(n); }
+  }
+  S.luknje = kdo.reduce((n, k, i) => n + (!k && !zunaj[i] ? 0.01 : 0), 0);
   return S;
 }
 
@@ -110,5 +119,21 @@ for (const dat of ["srce.glb", "srce-telefon.glb"]) {
     const notri = Object.entries(c).filter(([k]) => /\|(endokard|rez|tetiva|zaklopka)/.test(k)).reduce((n, [, s]) => n + s, 0);
     assert.ok(notri < 0.1, `v celem srcu vidno ${notri.toFixed(2)} cm² notranjosti`);
     assert.ok((c["sprednja-medprekatna-arterija|arterija-p"] || 0) > 0.5 && (c["velika-srcna-vena|vena-p"] || 0) > 0.3);
+  });
+}
+
+// Skupina pokaže samo svoje člane. Trabekule, papilarne mišice in pretin so del iste stene, zato brez njih v prekatih zazijajo luknje.
+const clani = (id) => {
+  const izbrani = new Set(SKUPINE["organ-srce"].find((g) => g.id === id).deli);
+  return new Set([...izbrani, ...j.deli.filter((d) => izbrani.has(d.skupina)).map((d) => d.id)]);
+};
+for (const dat of ["srce.glb", "srce-telefon.glb"]) {
+  test(`${dat}: skupina »Prekata« ima v prerezu cele stene, »Pretina« pokaže pretin tudi v celem srcu`, async () => {
+    const prekata = await vidno(dat, j.pogledi.prerez, clani("prekata"));
+    assert.ok(prekata.luknje < 1.5, `prekata: ${prekata.luknje.toFixed(1)} cm² lukenj v stenah`);
+    const brez = await vidno(dat, j.pogledi.prerez, new Set(["desni-prekat", "levi-prekat", "conus-arteriosus"]));
+    assert.ok(brez.luknje > 1.5, `kontrola: brez trabekul in pretina so luknje (${brez.luknje.toFixed(1)} cm²)`);
+    const pretina = await vidno(dat, j.pogledi.celota, clani("pretina"));
+    assert.ok((pretina["medprekatni-pretin|endokard"] || 0) >= 8, `pretin v celem srcu: ${(pretina["medprekatni-pretin|endokard"] || 0).toFixed(1)} cm²`);
   });
 }

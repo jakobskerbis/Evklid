@@ -5,7 +5,7 @@
 
 // Pogleda organa (skrijTkiva v organi-3d/srce.json): »prerez« skrije pokrov (tkiva s pripono -p), »celota« rezno ploskev.
 // V pogledu »celota« se ne preverja samo stik z notranjo steno votlin (endokard, svetlina žil na pokrovu): notranjost
-// pokrova v datoteki ni, ker je zaprto srce ne pokaže. V pogledu »prerez«, kjer je endokard viden, se preverja tudi on.
+// pokrova v datoteki ni, ker je zaprto srce ne pokaže (svetlina-p zato ni preverjena v nobenem pogledu). V pogledu »prerez«, kjer je endokard viden, se preverja tudi on.
 const SRCE = {
   prerez: { viden: (t) => !t.endsWith("-p"), preveri: () => true },
   celota: { viden: (t) => t !== "rez", preveri: (t) => t !== "endokard" && t !== "svetlina-p" },

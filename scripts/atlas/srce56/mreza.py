@@ -81,9 +81,9 @@ def razdeli(P, q, a):
     del_[uhl] = "levo-srcno-uho"; del_[uhd] = "desno-srcno-uho"
     blizu = lambda ver: (lambda T, R: (lambda d, j: d - R[j])(*T.query(P)))(cKDTree(np.concatenate([p for p, _ in ver])), np.concatenate([r for _, r in ver]))
     C, nP = a["sin"]["pljucno-deblo"][:2]; con = (del_ == "desni-prekat") & ((P - a["PV"]) @ nP > -19) & (np.linalg.norm(P - a["PV"], axis=1) < 30); del_[con] = "conus-arteriosus"
-    pret = znotraj & (np.maximum(q["cLV"], q["cRV"]) < 13.5) & np.isin(del_, ["levi-prekat", "desni-prekat"]) & (q["fLV"] < -1); del_[pret] = "medprekatni-pretin"
+    pret = znotraj & (np.maximum(q["cLV"], q["cRV"]) < 16) & np.isin(del_, ["levi-prekat", "desni-prekat"]) & ((q["fLV"] < -1) | (kri == 1)); del_[pret] = "medprekatni-pretin"
     lv, rv = znotraj & (kri == 0), znotraj & (kri == 1); pap = blizu([v for k in a["pap"].values() for v in k["verige"]]); tr = blizu(a["trak"])
-    del_[lv & (q["cLV"] < -0.35) & np.isin(del_, ["levi-prekat", "medprekatni-pretin"])] = "trabekule-levega-prekata"; del_[rv & (q["cRV"] < -0.45) & np.isin(del_, ["desni-prekat", "medprekatni-pretin"])] = "trabekule-desnega-prekata"; del_[rv & (tr < 0.9)] = "trabekule-desnega-prekata"
+    del_[lv & (q["cLV"] < -0.35) & (del_ == "levi-prekat")] = "trabekule-levega-prekata"; del_[rv & (q["cRV"] < -0.45) & (del_ == "desni-prekat")] = "trabekule-desnega-prekata"; del_[rv & (tr < 0.9)] = "trabekule-desnega-prekata"
     del_[(lv | rv) & (pap < 1.6)] = "papilarne-misice"
     ra = znotraj & (del_ == "desni-preddvor"); gl = blizu(a["glav"]); gr = blizu(a["greben"]); stA, nF, obr = a["fossa"]; del_[ra & (gl < 1.0)] = "glavnicaste-misice"; del_[ra & (gr < 1.6)] = "mejni-greben"; del_[ra & (cKDTree(np.vstack([obr, [stA], (obr + stA) / 2])).query(P)[0] < 4.0)] = "ovalna-kotanja"
     del_[zil] = zi[q["zila"][zil]]; del_[(q["vez"] < 0.35) & ~znotraj & (q["S0"] > 5)] = "arterijska-vez"
