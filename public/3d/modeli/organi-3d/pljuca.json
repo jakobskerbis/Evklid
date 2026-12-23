@@ -1,42 +1,19 @@
 {
  "organ": "pljuca",
- "vir": "Pljučni režnji iz CT (TotalSegmentator, CC BY 4.0), ostalo Z-Anatomy (CC BY-SA 4.0), na osnovi BodyParts3D; veje bronhijev in žil v pljučih so cevi iz središčnic Z-Anatomy (scripts/atlas/drevesa.py); izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "Lastna geometrija Evklid (scripts/atlas/pljuca56): režnji, špranje, dihalno in žilni drevesi, sapnik in rezna ploskev po učbeniških anatomskih merah",
  "tkiva": {
   "pljuca": {
    "hrap": 0.52,
-   "lak": 0.22,
-   "lakHrap": 0.5,
-   "sijaj": 0.25,
+   "lak": 0.06,
+   "lakHrap": 0.72,
+   "sijaj": 0.05,
    "ao": 0.5,
-   "zrno": 0.045,
-   "f": 160,
-   "barva": "#d88d88",
+   "barva": "#cf9891",
    "sijajBarva": "#ffd0c8",
-   "rob": 0.25,
-   "robBarva": "#ffb0a8",
-   "lise": 0.3,
-   "liseBarva": "#b06468",
-   "relief": 0.2,
-   "senca": 0.25,
-   "sencaBarva": "#6a2a30",
+   "rob": 0.02,
+   "robBarva": "#ffc4ba",
    "rez": "#c96f6c",
-   "aoTekstura": 0.6,
-   "mapa": false,
-   "detajl": true,
-   "lise2": 0.45,
-   "lise2Barva": "#a38d94",
-   "lise2F": 34,
-   "celice": [
-    {
-     "mera": 0.012,
-     "moc": 0.5,
-     "stena": "#8a7780",
-     "sirina": 0.045,
-     "ton": 0.16,
-     "zvitost": 0.7,
-     "relief": 0.00012
-    }
-   ],
+   "aoTekstura": 0.9,
    "rezPresek": {
     "vrsta": 0,
     "polno": true,
@@ -64,25 +41,23 @@
      "ton": 0.12,
      "zvitost": 0.7
     }
-   ]
+   ],
+   "aoPbr": 0.55,
+   "spekular": 0.34,
+   "odsevMeja": 0.3
   },
   "dihalna": {
    "hrap": 0.45,
-   "lak": 0.3,
-   "lakHrap": 0.35,
-   "sijaj": 0.25,
+   "lak": 0.14,
+   "lakHrap": 0.5,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#eadcc6",
+   "barva": "#dfccb4",
    "rez": "#e6d6bd",
    "sijajBarva": "#ffffff",
-   "rob": 0.15,
+   "rob": 0.02,
    "robBarva": "#fff4e0",
-   "relief": 0.2,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -98,25 +73,23 @@
      "okolje": 0.3,
      "sencaMoc": 0.7
     }
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.5,
+   "odsevMeja": 0.3
   },
   "pljucna-arterija": {
    "hrap": 0.36,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.07,
+   "lakHrap": 0.45,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#46589f",
+   "barva": "#41579f",
    "rez": "#9aa3d4",
    "sijajBarva": "#a6bdff",
-   "rob": 0.18,
+   "rob": 0.02,
    "robBarva": "#7898ff",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -127,25 +100,23 @@
     },
     "robBarva": "#bfa3a6",
     "luknjaBarva": "#24101c"
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.5,
+   "odsevMeja": 0.3
   },
   "pljucna-vena": {
    "hrap": 0.36,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.16,
+   "lakHrap": 0.45,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#ad2521",
+   "barva": "#ab2a22",
    "rez": "#e3a094",
    "sijajBarva": "#ff9a90",
-   "rob": 0.2,
+   "rob": 0.02,
    "robBarva": "#ff6458",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -156,25 +127,23 @@
     },
     "robBarva": "#cfa69c",
     "luknjaBarva": "#2c0c0c"
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.5,
+   "odsevMeja": 0.3
   },
   "dihalna-v": {
    "hrap": 0.34,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "lak": 0.1,
+   "lakHrap": 0.5,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#eadcc6",
+   "barva": "#dfccb4",
    "rez": "#2a1917",
    "sijajBarva": "#ffffff",
-   "rob": 0.15,
+   "rob": 0.02,
    "robBarva": "#fff4e0",
-   "relief": 0.2,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -194,25 +163,23 @@
     },
     "robBarva": "#e2d2ba",
     "luknjaBarva": "#3b2622"
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.45,
+   "odsevMeja": 0.3
   },
   "pljucna-arterija-v": {
    "hrap": 0.36,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.1,
+   "lakHrap": 0.5,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#46589f",
+   "barva": "#41579f",
    "rez": "#3b3568",
    "sijajBarva": "#a6bdff",
-   "rob": 0.18,
+   "rob": 0.02,
    "robBarva": "#7898ff",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -231,25 +198,23 @@
     },
     "robBarva": "#bfa3a6",
     "luknjaBarva": "#2b2a52"
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.45,
+   "odsevMeja": 0.3
   },
   "pljucna-vena-v": {
    "hrap": 0.36,
-   "lak": 0.7,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.1,
+   "lakHrap": 0.5,
+   "sijaj": 0.05,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#ad2521",
+   "barva": "#ab2a22",
    "rez": "#6b2523",
    "sijajBarva": "#ff9a90",
-   "rob": 0.2,
+   "rob": 0.02,
    "robBarva": "#ff6458",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -268,7 +233,66 @@
     },
     "robBarva": "#cfa69c",
     "luknjaBarva": "#541a18"
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.45,
+   "odsevMeja": 0.3
+  },
+  "pljuca-p": {
+   "barva": "#d2958a",
+   "lak": 0.05,
+   "lakHrap": 0.7,
+   "spekular": 0.4,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.3
+  },
+  "dihalna-p": {
+   "barva": "#dfccb4",
+   "lak": 0.24,
+   "lakHrap": 0.55,
+   "spekular": 0.55,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.3
+  },
+  "pljucna-arterija-p": {
+   "barva": "#41579f",
+   "lak": 0.18,
+   "lakHrap": 0.55,
+   "spekular": 0.5,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.3
+  },
+  "pljucna-vena-p": {
+   "barva": "#ab2a22",
+   "lak": 0.18,
+   "lakHrap": 0.55,
+   "spekular": 0.5,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.3
   }
  },
  "deli": [
@@ -280,10 +304,12 @@
    "barva": "#ff9a8a",
    "opisOs": "Zgornji del desnih pljuč.",
    "opis": "Najvišji od treh režnjev desnih pljuč; sega nad ključnico.",
-   "opisStudij": "Segmenti apicalis, posterius, anterius (S1–S3); od srednjega ga loči vodoravna špranja (fissura horizontalis) v višini 4. rebra. Vrh sega 2–3 cm nad ključnico, zato ga lahko poškodujemo pri vbodu v vrat (pnevmotoraks).",
+   "opisStudij": "Segmenti apicale, posterius, anterius (S1–S3); od srednjega ga loči vodoravna špranja (fissura horizontalis) v višini 4. rebra. Vrh sega 2–3 cm nad ključnico, zato ga lahko poškodujemo pri vbodu v vrat (pnevmotoraks).",
    "vozlisca": [
-    "Superior lobe of right lung"
-   ]
+    "Superior lobe of right lung",
+    "Superior lobe of right lung cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "desni-srednji",
@@ -295,8 +321,10 @@
    "opis": "Najmanjši reženj, ki ga imajo samo desna pljuča; leži spredaj ob srcu.",
    "opisStudij": "Segmenta laterale in mediale (S4, S5); leži ob srcu, zato njegova pljučnica zabriše desni rob srca na rentgenski sliki. Ozek bronhij srednjega režnja je nagnjen k zapori (sindrom srednjega režnja).",
    "vozlisca": [
-    "Middle lobe of right lung"
-   ]
+    "Middle lobe of right lung",
+    "Middle lobe of right lung cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "desni-spodnji",
@@ -308,8 +336,10 @@
    "opis": "Velik reženj zadaj in spodaj, ki leži na trebušni preponi.",
    "opisStudij": "Segmenti S6 (superius) in bazalni S7–S10; od zgornjega in srednjega ga loči poševna špranja. Desni glavni bronhij je bolj navpičen in širši, zato vdihnjeni tujki najpogosteje zaidejo sem.",
    "vozlisca": [
-    "Inferior lobe of right lung"
-   ]
+    "Inferior lobe of right lung",
+    "Inferior lobe of right lung cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "levi-zgornji",
@@ -319,10 +349,12 @@
    "barva": "#a78bfa",
    "opisOs": "Zgornji del levih pljuč. Ima vdolbino za srce.",
    "opis": "Ima vdolbino za srce in jeziček (lingulo), ki ustreza srednjemu režnju desno.",
-   "opisStudij": "Segmenti apicoposterius, anterius in lingularna (lingula superior, inferior); incisura cardiaca in lingula ustrezata srednjemu režnju desno. Leva pljuča so manjša (okoli 45 % prostornine) zaradi srca.",
+   "opisStudij": "Segmenti apicoposterius (S1+2), anterius (S3) ter lingulare superius in inferius (S4, S5); lingula ustreza srednjemu režnju desno, nad njo je srčna zareza (incisura cardiaca). Leva pljuča so manjša (okoli 45 % prostornine) zaradi srca.",
    "vozlisca": [
-    "Superior lobe of left lung"
-   ]
+    "Superior lobe of left lung",
+    "Superior lobe of left lung cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "levi-spodnji",
@@ -332,10 +364,12 @@
    "barva": "#60a5fa",
    "opisOs": "Spodnji del levih pljuč.",
    "opis": "Spodnji in zadnji reženj levih pljuč; od zgornjega ga loči poševna pljučna špranja.",
-   "opisStudij": "Segmenti S6 in bazalni (S7 pogosto združen z S8: anteromedialis); od zgornjega ga loči fissura obliqua. Na medialni strani vtis descendentne aorte.",
+   "opisStudij": "Segmenti S6 in bazalni (S7 pogosto združen s S8: basale anteromediale); od zgornjega ga loči fissura obliqua. Na medialni strani vtis descendentne aorte.",
    "vozlisca": [
-    "Inferior lobe of left lung"
-   ]
+    "Inferior lobe of left lung",
+    "Inferior lobe of left lung cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "sapnik",
@@ -346,8 +380,10 @@
    "opis": "Cev s hrustančnimi obroči v obliki črke C, ki vodi zrak iz grla do pljuč.",
    "opisStudij": "Dolg 10–12 cm, 16–20 hrustančnih obročev oblike C, zadaj m. trachealis; od C6 do razcepa (carina) v višini T4–T5 (Louisov kot). Sluznica: večvrstni migetalčni epitel z vrčastimi celicami (mukociliarno čiščenje).",
    "vozlisca": [
-    "Trachea"
-   ]
+    "Trachea",
+    "Trachea cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "bronhiji",
@@ -356,76 +392,66 @@
    "barva": "#fff3d6",
    "opisOs": "Cevke, ki se kot veje drevesa razcepijo po pljučih.",
    "opis": "Sapnik se razcepi v dva glavna bronhija, ki se v pljučih razvejita kot drevo.",
-   "opisStudij": "Glavni, lobarni (desno 3, levo 2), segmentni bronhi; okoli 23 generacij do alveolov. Hrustanec se izgubi v bronhiolih (premer pod 1 mm), terminalni bronhioli so konec prevodnega dela, respiratorni bronhioli začetek dihalnega.",
+   "opisStudij": "Glavni, lobarni (desno 3, levo 2), segmentni bronhiji; okoli 23 generacij do alveolov. Hrustanec se izgubi v bronhiolih (premer pod 1 mm), terminalni bronhioli so konec prevodnega dela, respiratorni bronhioli začetek dihalnega.",
    "vozlisca": [
-    "(Anteromedial basal segmental bronchus of left lung)",
-    "Anterior basal segmental bronchus of left lung (BVIII)",
-    "Anterior basal segmental bronchus of right lung (BVIII)",
-    "Anterior segmental bronchus of left lung (BIII)",
-    "Anterior segmental bronchus of right lung (BIII)",
+    "Main and lobar bronchi (lastno)",
     "Apical segmental bronchus of right lung (BI)",
-    "Apicoposterior segmental bronchus of left lung (BI+BII)",
-    "Inferior lingular segmental bronchus of left lung (BV)",
-    "Intermediate bronchus.r",
-    "Lateral basal segmental bronchus of left lung (BIX)",
-    "Lateral basal segmental bronchus of right lung (BIX)",
-    "Lateral segmental bronchus of right lung (BIV)",
-    "Left inferior lobar bronchus",
-    "Left main bronchus",
-    "Left superior lobar bronchus",
-    "Medial basal segmental bronchus of left lung (BVII)",
-    "Medial basal segmental bronchus of right lung (BVII)",
-    "Medial segmental bronchus of right lung (BV)",
-    "Middle lobar bronchus.r",
-    "Posterior basal segmental bronchus of left lung (BX)",
-    "Posterior basal segmental bronchus of right lung (BX)",
     "Posterior segmental bronchus of right lung (BII)",
-    "Right inferior lobar bronchus",
-    "Right main bronchus",
-    "Right superior lobar bronchus",
+    "Anterior segmental bronchus of right lung (BIII)",
+    "Lateral segmental bronchus of right lung (BIV)",
+    "Medial segmental bronchus of right lung (BV)",
+    "Superior segmental bronchus of right lung (BVI)",
+    "Medial basal segmental bronchus of right lung (BVII)",
+    "Anterior basal segmental bronchus of right lung (BVIII)",
+    "Lateral basal segmental bronchus of right lung (BIX)",
+    "Posterior basal segmental bronchus of right lung (BX)",
+    "Apicoposterior segmental bronchus of left lung (BI+BII)",
+    "Anterior segmental bronchus of left lung (BIII)",
     "Superior lingular segmental bronchus of left lung (BIV)",
+    "Inferior lingular segmental bronchus of left lung (BV)",
     "Superior segmental bronchus of left lung (BVI)",
-    "Superior segmental bronchus of right lung (BVI)"
-   ]
+    "Medial basal segmental bronchus of left lung (BVII)",
+    "Anterior basal segmental bronchus of left lung (BVIII)",
+    "Lateral basal segmental bronchus of left lung (BIX)",
+    "Posterior basal segmental bronchus of left lung (BX)",
+    "Main and lobar bronchi cut (lastno)"
+   ],
+   "ovoj": false,
+   "sencaOd": "desni-zgornji"
   },
   {
    "id": "pljucne-arterije",
    "ime": "Pljučne arterije",
    "la": "Arteriae pulmonales",
    "barva": "#6e9bff",
-   "opisOs": "Žile, ki pripeljejo kri brez kisika v pljuča.",
+   "opisOs": "Žile, ki pripeljejo kri z malo kisika v pljuča.",
    "opis": "Pripeljejo kri z malo kisika iz desnega prekata srca v pljuča.",
-   "opisStudij": "Truncus pulmonalis se pod aortnim lokom razcepi v desno (za ascendentno aorto in zgornjo votlo veno) in levo pljučno arterijo; spremljajo bronhe do segmentov. Nizek tlak (okoli 25/10 mmHg); pri hipoksiji se zožijo (Euler-Liljestrandov refleks).",
+   "opisStudij": "Truncus pulmonalis se pod aortnim lokom razcepi v desno (za ascendentno aorto in zgornjo votlo veno) in levo pljučno arterijo; spremljajo bronhije do segmentov. Nizek tlak (okoli 25/10 mmHg); pri hipoksiji se zožijo (Euler-Liljestrandov refleks).",
    "vozlisca": [
-    "Anterior basal segmental artery of left lung",
-    "Anterior basal segmental artery of right lung",
-    "Anterior segmental artery of left lung",
-    "Anterior segmental artery of right lung",
-    "Apical segmental artery of left lung",
-    "Apical segmental artery of right lung",
-    "Bifurcation of pulmonary trunk",
-    "Inferior lingular artery of left lung",
-    "Inferior lobar artery of right lung",
-    "Lateral basal segmental artery of left lung",
-    "Lateral basal segmental artery of right lung",
-    "Lateral segmental artery of right lung",
-    "Left pulmonary artery",
-    "Medial basal segmental artery of left lung",
-    "Medial basal segmental artery of right lung",
-    "Medial segmental artery of right lung",
-    "Middle lobar artery of right lung",
-    "Posterior basal segmental artery of left lung",
-    "Posterior basal segmental artery of right lung",
-    "Posterior segmental artery of left lung",
-    "Posterior segmental artery of right lung",
-    "Pulmonary trunk",
     "Pulmonary trunk (lastno)",
-    "Right pulmonary artery",
+    "Apical segmental artery of right lung",
+    "Posterior segmental artery of right lung",
+    "Anterior segmental artery of right lung",
+    "Lateral segmental artery of right lung",
+    "Medial segmental artery of right lung",
+    "Superior segmental artery of right lung",
+    "Medial basal segmental artery of right lung",
+    "Anterior basal segmental artery of right lung",
+    "Lateral basal segmental artery of right lung",
+    "Posterior basal segmental artery of right lung",
+    "Apical segmental artery of left lung",
+    "Anterior segmental artery of left lung",
     "Superior lingular artery of left lung",
-    "Superior lobar artery of right lung",
+    "Inferior lingular artery of left lung",
     "Superior segmental artery of left lung",
-    "Superior segmental artery of right lung"
-   ]
+    "Medial basal segmental artery of left lung",
+    "Anterior basal segmental artery of left lung",
+    "Lateral basal segmental artery of left lung",
+    "Posterior basal segmental artery of left lung",
+    "Pulmonary trunk cut (lastno)"
+   ],
+   "ovoj": false,
+   "sencaOd": "desni-zgornji"
   },
   {
    "id": "pljucne-vene",
@@ -434,28 +460,32 @@
    "barva": "#ff5a5a",
    "opisOs": "Žile, ki odvedejo kri s kisikom iz pljuč v srce.",
    "opis": "Odvedejo s kisikom bogato kri iz pljuč v levi preddvor srca.",
-   "opisStudij": "Običajno štiri (zgornja in spodnja na vsaki strani) v levi preddvor; potekajo med segmenti (intersegmentno), ne ob bronhih. Mišični rokavi ob ustjih so izvor atrijske fibrilacije (izolacija pljučnih ven). V modelu so le tri: desne spodnje ni (v izvornem modelu je le krn).",
+   "opisStudij": "Običajno štiri (zgornja in spodnja na vsaki strani) v levi preddvor; potekajo med segmenti (intersegmentno), ne ob bronhijih. Mišični rokavi ob ustjih so izvor atrijske fibrilacije (izolacija pljučnih ven). V modelu so prikazane vse štiri; na prerezu so za jasnost narisane na ploskvi.",
    "vozlisca": [
-    "Anterior vein of left lung",
-    "Anterior vein of right lung",
+    "Pulmonary veins (lastno)",
     "Apical vein of right lung",
-    "Apicoposterior vein of left lung",
-    "Inferior basal vein of left lung",
-    "Inferior basal vein of right lung",
-    "Inferior lingular vein of left lung",
-    "Lateral vein of right lung",
-    "Left inferior pulmonary vein",
-    "Left superior pulmonary vein",
-    "Lingular vein of left lung",
-    "Medial vein of right lung",
     "Posterior vein of right lung",
-    "Right superior pulmonary vein",
-    "Superior basal vein of left lung",
+    "Anterior vein of right lung",
+    "Lateral vein of right lung",
+    "Medial vein of right lung",
+    "Superior vein of right lung",
+    "Medial basal vein of right lung",
+    "Anterior basal vein of right lung",
     "Superior basal vein of right lung",
+    "Inferior basal vein of right lung",
+    "Apicoposterior vein of left lung",
+    "Anterior vein of left lung",
     "Superior lingular vein of left lung",
+    "Inferior lingular vein of left lung",
     "Superior vein of left lung",
-    "Superior vein of right lung"
-   ]
+    "Medial basal vein of left lung",
+    "Anterior basal vein of left lung",
+    "Superior basal vein of left lung",
+    "Inferior basal vein of left lung",
+    "Pulmonary veins cut (lastno)"
+   ],
+   "ovoj": false,
+   "sencaOd": "desni-zgornji"
   }
  ],
  "prerez": {
@@ -463,12 +493,23 @@
    {
     "n": [
      0,
-     0.2361,
-     -0.9717
+     0.12,
+     -0.99277
     ],
-    "d": -0.03276,
+    "d": -0.020848,
     "rocno": true
    }
+  ],
+  "brezPokrova": [
+   "desni-zgornji",
+   "desni-srednji",
+   "desni-spodnji",
+   "levi-zgornji",
+   "levi-spodnji",
+   "sapnik",
+   "bronhiji",
+   "pljucne-arterije",
+   "pljucne-vene"
   ]
  },
  "pogledi": {
@@ -487,9 +528,10 @@
     "desni-spodnji"
    ],
    "skrijTkiva": [
-    "dihalna-v",
-    "pljucna-arterija-v",
-    "pljucna-vena-v"
+    "pljuca-p",
+    "dihalna-p",
+    "pljucna-arterija-p",
+    "pljucna-vena-p"
    ]
   },
   "prerez": {
@@ -505,6 +547,15 @@
     "pljucne-vene",
     "desni-spodnji",
     "levi-zgornji"
+   ],
+   "skrijTkiva": [
+    "pljuca",
+    "dihalna",
+    "pljucna-arterija",
+    "pljucna-vena",
+    "dihalna-v",
+    "pljucna-arterija-v",
+    "pljucna-vena-v"
    ]
   }
  },
@@ -521,7 +572,7 @@
    },
    {
     "naslov": "Zanimivost",
-    "besedilo": "V pljučih je okoli 300 do 500 milijonov pljučnih mešičkov. Če bi njihovo steno razprostrl, bi pokrila okoli 70 kvadratnih metrov, kar je približno četrtina teniškega igrišča. V mirovanju vdihneš 12- do 20-krat na minuto in vsakič okoli pol litra zraka."
+    "besedilo": "V pljučih je okoli 300 do 500 milijonov pljučnih mešičkov. Če bi njihovo steno razprostrl, bi pokrila okoli 70 kvadratnih metrov, kar je približno četrtina teniškega igrišča. Odrasel človek v mirovanju vdihne 12- do 20-krat na minuto in vsakič okoli pol litra zraka."
    },
    {
     "naslov": "Pogoste bolezni",
@@ -529,14 +580,14 @@
    },
    {
     "naslov": "Kako skrbiš zanje",
-    "besedilo": "Ne kadi in se izogibaj tobačnemu dimu ter elektronskim cigaretam, saj dražijo dihalne poti in okvarjajo pljučne mešičke. Redno se gibaj na svežem zraku, da se pljuča in dihalne mišice krepijo. Prostor večkrat na dan prezrači. Ko kašljaš ali kiheš, si pokrij usta s komolcem, da ne širiš okužb."
+    "besedilo": "Ne kadi in se izogibaj tobačnemu dimu ter elektronskim cigaretam, saj dražijo dihalne poti in okvarjajo pljučne mešičke. Redno se gibaj na svežem zraku, da se dihalne mišice krepijo. Prostor večkrat na dan prezrači. Ko kašljaš ali kiheš, si pokrij usta in nos s pregibom komolca, da ne širiš okužb."
    }
   ]
  },
  "velikost": 0.4306,
  "trikotniki": {
-  "racunalnik": 164162,
-  "telefon": 54524
+  "racunalnik": 253574,
+  "telefon": 80516
  },
  "luci": [
   {
