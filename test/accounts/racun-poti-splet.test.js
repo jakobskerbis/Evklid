@@ -83,6 +83,7 @@ test("»Novo geslo« s poteklo povezavo: pokaže geslo, pove pravilo in ponudi n
     assert.equal(await p.getAttribute("#reset-password", "type"), "text");
     await p.tap('#auth-form button[type="submit"]');
     await p.waitForSelector(".form-error:not([hidden])");
+    assert.match(await p.locator(".form-error").innerText(), /je potekla ali je že uporabljena/);
     assert.equal(await p.locator('#auth-form button[type="submit"]').isEnabled(), true);
     await p.tap('.auth-links [data-go="forgot"]');
     await p.waitForSelector('#auth-form input[name="email"]');

@@ -84,7 +84,8 @@ export function renderReset(token) {
       await continueFlow();
     } catch (err) {
       busy(f, false);
-      showError(f, err.data?.code === "povezava_potekla" ? { message: t("reset.expired") } : err);
+      // 400 ob dovolj dolgem geslu: povezava ne velja več (strežnik to pove samo v slovenščini).
+      showError(f, err.status === 400 && f.password.value.length >= 8 ? { message: t("reset.expired") } : err);
     }
   });
 }
