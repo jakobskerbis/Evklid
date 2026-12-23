@@ -35,6 +35,11 @@ test("vRoku: skupen ali vnaprej prenesen GET, ki obvisi, dobi rok klicatelja (UX
   await assert.rejects(vRoku(new Promise(() => {}), 10, () => new Error("prepozno")), /prepozno/);
   assert.equal(await vRoku(Promise.resolve(7), 10, () => new Error("prepozno")), 7);
   assert.equal(await vRoku(Promise.resolve(8), 0), 8);
+  // Med objavo nove različice rok ne teče: počasen odgovor še pride.
+  let posodablja = true;
+  setTimeout(() => (posodablja = false), 60);
+  assert.equal(await vRoku(new Promise((ok) => setTimeout(() => ok(9), 40)), 10, () => new Error("prepozno"), () => posodablja), 9);
+  await assert.rejects(vRoku(new Promise(() => {}), 10, () => new Error("prepozno"), () => posodablja), /prepozno/);
 });
 
 test("zasedi: gumb je takoj onemogočen, po sprostitvi enak kot prej (UX-133)", () => {

@@ -130,10 +130,15 @@ export function topli({ get, gen, ucenec = () => null }) {
 }
 
 // Rok za obljubo, ki že teče brez njega: vnaprej prenesen ali skupen GET, telo odgovora (UX-132). Ob roku velja napaka().
-export function vRoku(p, rok, napaka) {
+// caka(): Evklid se ravno posodablja (ponovni poskusi s pasico), ta čas roka ne porabi.
+export function vRoku(p, rok, napaka, caka = () => false) {
   if (!rok) return p;
   let ura;
-  return Promise.race([p, new Promise((_, ne) => (ura = setTimeout(() => ne(napaka()), rok)))]).finally(() => clearTimeout(ura));
+  const konec = new Promise((_, ne) => {
+    const cez = () => (ura = setTimeout(() => (caka() ? cez() : ne(napaka())), rok));
+    cez();
+  });
+  return Promise.race([p, konec]).finally(() => clearTimeout(ura));
 }
 
 // Verjetne naslednje teme z Učne poti (naslednja, za ponovitev, v učenju): vsebina v mirovanju, nato še izris razlage.
