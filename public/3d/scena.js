@@ -920,6 +920,8 @@ export function ustvariSceno(el, opts = {}) {
   let merilo = null;
   let meriloEl = null;
   function nastaviMerilo(m, enota = 2) {
+    // Model z merilom kot funkcijo ga pošlje vsakih 250 ms: brez spremembe ne rišemo (mirna slika, baterija).
+    const enako = !!meriloEl && merilo?.m === m?.m && merilo?.enota === enota;
     merilo = m && m.m > 0 ? { m: m.m, enota } : null;
     if (!merilo) {
       meriloEl?.remove();
@@ -932,7 +934,7 @@ export function ustvariSceno(el, opts = {}) {
       meriloEl.innerHTML = '<span class="k3-merilo-crta"></span><span class="k3-merilo-napis"></span>';
       plast.append(meriloEl);
     }
-    narisi();
+    if (!enako) narisi();
   }
   function posodobiMerilo() {
     if (!merilo || !meriloEl) return;
@@ -977,7 +979,7 @@ export function ustvariSceno(el, opts = {}) {
     zadnji = now;
     if (++stevec % 60 === 0 && !el.isConnected) return unici();
     if (izgubljen) return; // brez konteksta ni risanja (obnoviKontekst nastavi dirty)
-    if (prejRisal) merilec.dodaj(razmik); // tudi po posameznem okvirju (dotik): naslednji rAF pride šele po izrisu
+    if (prejRisal) merilec.dodaj(razmik); // tudi po posameznem okvirju (dotik); približek, saj razmik ne zajame vedno vsega dela grafične kartice
     let risi = dirty;
     if (korakLeta(dt)) {
       risi = true;

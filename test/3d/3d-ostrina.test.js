@@ -153,3 +153,20 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
   assert.equal(med.prvi, premikanje.sirina);
   await ctx.close();
 });
+
+test("telesa (merilo kot funkcija, osveženo vsakih 250 ms) v mirovanju dobijo ostro sliko in se ne rišejo naprej", { skip: !playwright, timeout: 240000 }, async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  const p = await ctx.newPage();
+  p.setDefaultTimeout(120000);
+  await p.goto(`${base}/t-3d.html?preizkus=1`);
+  await p.waitForFunction(() => window.ready);
+  await p.evaluate(() => void window.mount("3d-telesa"));
+  await p.waitForFunction(() => window.__scena && !document.querySelector(".k3-nalaganje"), null, { timeout: 120000 });
+  await p.evaluate(() => (window.__scena.mejaMirneMs = 1e9));
+  await p.waitForFunction(() => window.__scena.canvas.width >= window.__scena.canvas.clientWidth * 2);
+  const okvir = () => p.evaluate(() => window.__scena.renderer.info.render.frame);
+  const prej = await okvir();
+  await p.waitForTimeout(2500);
+  assert.equal(await okvir(), prej);
+  await ctx.close();
+});
