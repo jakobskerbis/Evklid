@@ -3,7 +3,7 @@
 // Na 22,99, Cl 35,45 ...); molske mase snovi so vsota, zaokrožena na dve decimalki, in so navedene v besedilu.
 // Vse naloge s pH veljajo pri 25 °C (pH + pOH = 14).
 import { NAMES, g } from "../rng.js";
-import { mestaZa } from "../mesta.js";
+import { mestaIzpisa, mestaVerige, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, wrapGens } from "./matura-util.js";
@@ -181,7 +181,7 @@ function mnozina(level, r) {
           [`m = ${q(tx(m), "g")}`, Mdat(f), VM_DAT],
           ["V"],
           ["n = \\dfrac{m}{M}", "V = n \\cdot V_m"],
-          [`$n = \\dfrac{m}{M} = \\dfrac{${q(tx(m), "g")}}{${q(Mtx(f), "g/mol")}} ${res(n, 4, "mol")}$`, `$V = n \\cdot V_m ${res(V, 2, "L")}$`],
+          [`$n = \\dfrac{m}{M} = \\dfrac{${q(tx(m), "g")}}{${q(Mtx(f), "g/mol")}} ${res(n, mestaZa(n, 4, (x) => x * 22.4, 2), "mol")}$`, `$V = n \\cdot V_m ${res(V, 2, "L")}$`],
         );
       }
       const V = r.int(5, 500) / 10;
@@ -381,9 +381,12 @@ function stehiometrija(level, r) {
     const nA = mA / MA;
     const nB = (nA * B.nu) / A.nu;
     const alt = (fn) => [fn(roundHalfUp(nA, 3)), fn(roundHalfUp(nA, 4))];
-    const sol1 = [`$${nT(A)} = \\dfrac{m}{M} = \\dfrac{${q(tx(mA), "g")}}{${q(Mtx(A.f), "g/mol")}} ${res(nA, 4, "mol")}$`, `$${nT(B)} = ${nT(A)} \\cdot ${ratioTex(B, A)} ${res(nB, 4, "mol")}$`];
+    // Število molov v zadnjem računu; pri izidu natanko na meji (36,675 g) nezaokrožen ulomek (AUDIT-312).
+    const vRacun = (d, M, x) => (Math.abs(roundHalfUp(roundHalfUp(nB, d) * M, 2) - roundHalfUp(x, 2)) < 1e-9 ? tx(nB, d) : `\\dfrac{${tx(mA)}}{${Mtx(A.f)}} \\cdot ${ratioTex(B, A)}`);
+    const sol1 = (d) => [`$${nT(A)} = \\dfrac{m}{M} = \\dfrac{${q(tx(mA), "g")}}{${q(Mtx(A.f), "g/mol")}} ${res(nA, mestaIzpisa(nA, 4, d), "mol")}$`, `$${nT(B)} = ${nT(A)} \\cdot ${ratioTex(B, A)} ${res(nB, mestaIzpisa(nB, 4, d), "mol")}$`];
     if (v === 1) {
       const V = nB * 22.4;
+      const d = mestaVerige(nA, B.nu / A.nu, 4, (y) => y * 22.4, 2);
       return task(
         `${R.ctx}: $${R.tex}$. Kolikšna prostornina ${SP_GEN[B.f]} ${NP} ${A.re && B.re ? `zreagira z $${q(tx(mA), "g")}$ ${SP_GEN[A.f]}` : `${B.re ? "zreagira" : "nastane"}, ${A.re ? "ko zreagira" : "ko nastane"} $${q(tx(mA), "g")}$ ${SP_GEN[A.f]}`}? ${Mtxt(A.f)}, ${VM_TXT}. ${zaokr(2)}`,
         ans(V, 2, "L", [[nA * 22.4, "Upoštevaj razmerje koeficientov v enačbi."], [(nA * A.nu * 22.4) / B.nu, "Razmerje koeficientov si obrnil."], [mA * (B.nu / A.nu) * 22.4, "Maso najprej pretvori v množino z molsko maso."]], alt((n) => ((n * B.nu) / A.nu) * 22.4)),
@@ -391,10 +394,11 @@ function stehiometrija(level, r) {
         [`m(${sp(A.f)}) = ${q(tx(mA), "g")}`, Mdat(A.f), VM_DAT],
         [`V(${sp(B.f)})`],
         ["n = \\dfrac{m}{M}", `\\dfrac{${nT(B)}}{${nT(A)}} = ${ratioTex(B, A)}`, "V = n \\cdot V_m"],
-        [...sol1, `$V = ${nT(B)} \\cdot V_m ${res(V, 2, "L")}$`],
+        [...sol1(d), `$V = ${nT(B)} \\cdot V_m = ${vRacun(d, 22.4, V)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`],
       );
     }
     const mB = nB * MB;
+    const d = mestaVerige(nA, B.nu / A.nu, 4, (y) => y * MB, 2);
     return task(
       v === 0
         ? `${R.ctx}: $${R.tex}$. Koliko gramov ${SP_GEN[B.f]} nastane iz $${q(tx(mA), "g")}$ ${SP_GEN[A.f]}? ${Mtxt(A.f)}, ${Mtxt(B.f)}. ${zaokr(2)}`
@@ -404,7 +408,7 @@ function stehiometrija(level, r) {
       [`m(${sp(A.f)}) = ${q(tx(mA), "g")}`, Mdat(A.f), Mdat(B.f)],
       [`m(${sp(B.f)})`],
       ["n = \\dfrac{m}{M}", `\\dfrac{${nT(B)}}{${nT(A)}} = ${ratioTex(B, A)}`, "m = n \\cdot M"],
-      [...sol1, `$m(${sp(B.f)}) = ${nT(B)} \\cdot M ${res(mB, 2, "g")}$`],
+      [...sol1(d), `$m(${sp(B.f)}) = ${nT(B)} \\cdot M = ${vRacun(d, MB, mB)} \\cdot ${Mtx(B.f)}\\ \\mathrm{g} ${res(mB, 2, "g")}$`],
     );
   }
   // ---------- raven 3 ----------
@@ -462,6 +466,7 @@ function stehiometrija(level, r) {
     const MP = molar(P.f);
     const mP = xi * P.nu * MP;
     const fromE = (nE / E.nu) * P.nu * MP;
+    const d = mestaVerige(nL, P.nu / L.nu, 4, (y) => y * MP, 2);
     return task(
       `${head} Koliko gramov ${SP_GEN[P.f]} največ nastane? ${Mtxt(A1.f)}, ${Mtxt(A2.f)}, ${Mtxt(P.f)}. ${zaokr(2)}`,
       ans(mP, 2, "g", [[fromE, "Računal si z reaktantom v prebitku: produkt določa omejitveni reaktant."], [nL * MP, "Upoštevaj razmerje koeficientov v enačbi."]], [roundHalfUp(nL, 3) / L.nu * P.nu * MP, roundHalfUp(nL, 4) / L.nu * P.nu * MP]),
@@ -469,7 +474,7 @@ function stehiometrija(level, r) {
       [...given, Mdat(P.f)],
       [`m(${sp(P.f)})`],
       ["n = \\dfrac{m}{M}", `\\dfrac{${nT(P)}}{${nT(L)}} = ${ratioTex(P, L)}`, "m = n \\cdot M"],
-      [...sol, `$${nT(P)} = ${nT(L)} \\cdot ${ratioTex(P, L)} ${res(xi * P.nu, 4, "mol")}$`, `$m(${sp(P.f)}) = n \\cdot M ${res(mP, 2, "g")}$`],
+      [...sol, `$${nT(P)} = ${nT(L)} \\cdot ${ratioTex(P, L)} ${res(xi * P.nu, d, "mol")}$`, `$m(${sp(P.f)}) = n \\cdot M = ${tx(xi * P.nu, d)} \\cdot ${Mtx(P.f)}\\ \\mathrm{g} ${res(mP, 2, "g")}$`],
     );
   }
   const used = xi * E.nu * ME;
@@ -482,7 +487,7 @@ function stehiometrija(level, r) {
     given,
     ["m_{ostane}"],
     ["n = \\dfrac{m}{M}", `\\dfrac{${nT(E)}}{${nT(L)}} = ${ratioTex(E, L)}`, "m_{ostane} = m_{začetna} - m_{porabljena}"],
-    [...sol, `$m_{porabljena}(${sp(E.f)}) = ${tx(roundHalfUp(xi * E.nu, k), k)}\\ \\mathrm{mol} \\cdot ${q(Mtx(E.f), "g/mol")} ${res(used, mest, "g")}$`, `$m_{ostane} = ${q(tx(mE), "g")} - ${q(tx(roundHalfUp(used, mest), mest), "g")} ${res(left, 2, "g")}$`],
+    [...sol, `$m_{porabljena}(${sp(E.f)}) = ${tx(roundHalfUp(xi * E.nu, k), k)}\\ \\mathrm{mol} \\cdot ${q(Mtx(E.f), "g/mol")} \\approx ${q(tx(used, mest), "g")}$`, `$m_{ostane} = ${q(tx(mE), "g")} - ${q(tx(roundHalfUp(used, mest), mest), "g")} ${res(left, 2, "g")}$`],
   );
 }
 
@@ -853,7 +858,7 @@ function ph(level, r) {
     const ex = Math.abs(na - nb);
     const cex = ex / Vt;
     const pH = acid ? -lg(cex) : 14 + lg(cex);
-    const k = mestaZa(cex, 5, (x) => (acid ? -lg(x) : 14 + lg(x)), 2);
+    const k = mestaIzpisa(cex, 1, mestaZa(cex, 5, (x) => (acid ? -lg(x) : 14 + lg(x)), 2));
     return task(
       `Zmešamo $${q(Va, "mL")}$ ${agen} ($${sp(af)}$, $c = ${q(tx(ca), "mol/L")}$) in $${q(Vb, "mL")}$ raztopine ${bgen} ($${sp(bf)}$, $c = ${q(tx(cb), "mol/L")}$). Kolikšen je pH zmesi pri $25\\ {}^\\circ\\mathrm{C}$? Prostornini se seštejeta. ${zaokr(2)}`,
       ans(pH, 2, null, [[acid ? -lg(ex / Va) : 14 + lg(ex / Vb), "Prebitek se razporedi po celotni prostornini zmesi."], [acid ? 14 + lg(cex) : -lg(cex), acid ? "V prebitku je kislina, zato je zmes kisla." : "To je pOH; v prebitku je baza, pH dobiš iz pH + pOH = 14."], [acid ? -lg(ca) : 14 + lg(cb), "Upoštevaj, da se del kisline in baze nevtralizira."]]),

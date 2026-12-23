@@ -12,6 +12,7 @@ const STALNI = [
   ["leto", "leti", "leta", "let"], ["ura", "uri", "ure", "ur"], ["minuta", "minuti", "minute", "minut"], ["molekula", "molekuli", "molekule", "molekul"],
   ["baterija", "bateriji", "baterije", "baterij"], ["oseba", "osebi", "osebe", "oseb"], ["knjiga", "knjigi", "knjige", "knjig"], ["zob", "zoba", "zobje", "zob"],
   ["rešitev", "rešitvi", "rešitve", "rešitev"], ["fanta", "fanta", "fante", "fantov"], ["proton", "protona", "protoni", "protonov"], ["nevtron", "nevtrona", "nevtroni", "nevtronov"],
+  ["dan", "dneva", "dnevi", "dni"], ["dan", "dneva", "dni", "dni"], ["četrtina", "četrtini", "četrtine", "četrtin"], ["milijon", "milijona", "milijoni", "milijonov"], ["milijarda", "milijardi", "milijarde", "milijard"],
 ];
 
 // Razred števila po zadnjih dveh števkah: 1/101 → 0, 2/102 → 1, 3–4/103–104 → 2, sicer 3 (kot nOf v rng.js).
@@ -42,10 +43,16 @@ const STEVILO = /(?<![\p{L}\d,.}{_^(\/%-]|[-−–+·×=] ?|št\. )(?:\$([^$]*= 
 // Pred številom: rodilnik (od 4 prijateljev, reakcija 3 molekul, nimamo 2 enakih) …
 const RODILNIK = /(?:^|[\s("»])(?:od|izmed|iz|do|brez|zaradi|namesto|okoli|okrog|mimo|ni|nima|nimamo|vsot[aeio]|vsoto|izbir[aeio]|vseh|zmnožek|produkt|skupin[aeio]|skupino|povprečj[eua]|reakcij[iaeo]|vezav[aeio]|sistem(?:a|u|om)?|gorenj[eua]|mas[aeo]|prostornin[aeo]|števil[aou]|razlik[aeo])(?: \p{Ll}+(?:ih|eh|ega|ga))?(?: natanko| vsaj)?\s*$/iu;
 // … ali mestnik in orodnik (v 3 okusih, pred 6 leti, na prvih 4 testih, med 11 števili) z lastnimi oblikami.
-const PREDLOG = /(?:^|[\s("»$])(?:pri|po|v|na|ob|o|z|s|med|za|pred|nad|pod)(?: \p{Ll}+ih)?(?: natanko)?(?: \$\d+\$ in)?\s*$/iu;
+const PREDLOG = /(?:^|[\s("»$])(?:pri|po|v|na|ob|o|z|s|med|za|pred|nad|pod)(?: \p{Ll}+ih)?(?: natanko| približno)?(?: \$\d+\$ in)?\s*$/iu;
+// Mestnik množine se nikoli ne konča na -i ali -u: »po 9 uri«, »v 5 uri« (pri 2–4 je lahko tožilnik: »vadi po 2 uri«).
+const MESTNIK = /(?:^|[\s("»$])(?:pri|po|v|na|ob|o)(?: natanko)?\s*$/iu;
 const SKLON = /(?:ih|ah|eh|mi|ma|i|om|em|u|o)$/;
 const NI_SAMOSTALNIK = new Set(["enako", "ni", "deli", "delavec"]);
 // Naštevanje točk (…, $24$, $4$ točk) in deljenje (pri deljenju s 4 ostanek 1).
+// Ob decimalnem številu stoji rodilnik ednine: 8,02 dneva, 13,8 milijarde (ne dni, milijard).
+const DECIMALNO = /(?<![\d.,}])\d+(?:\{,\}|,)\d+\$? (\p{Ll}+)/gu;
+// Povratni »si« oziroma »se« stoji za »sta« in »so«, pred »je«: sta si ogledala, si je ogledal.
+const POVRATNI = /(?<=^|\s)(?:si|se) (?:so|sta)(?= )/gu;
 const DRUGO = /(?:\d\$, |\d, |delj\p{L}* (?:s|z) )$/u;
 
 /** Vrne seznam najdenih napak kot odlomke besedila. */
@@ -62,13 +69,17 @@ export function napakeSklanjatve(besedilo, oblike) {
     const znana = oblike.get(b);
     let napacna = znana ? !znana.has(c) && !(c === 3 && mnozina) : c < 3 && mnozina && b !== "vsakih" && !(c === 0 && /ov$/.test(b)); // »1 kisikov atom«
     // »je $x = 3$ rešitev«: za enačbo beseda ni nujno ob številu, zato tam štejemo le druge besede v rodilniku množine.
-    if (enacba) napacna &&= c < 3 && rodilnik(b) && b !== "rešitev";
-    if (PREDLOG.test(prej)) napacna &&= /ih$/.test(b) ? rodilnik(b2 || "") : rodilnik(b) || !SKLON.test(b);
-    const glagol = !enacba && /(?:^|[\s(])(je|sta|so)\s*$/.exec(prej)?.[1];
+    if (enacba) napacna &&= c < 3 && !b.startsWith("rešit") && (rodilnik(b) || c === 0);
+    if ((c === 1 || c === 2) && (vejica || !b2) && /(?:ov|ev)$/.test(b) && !RODILNIK.test(prej) && !PREDLOG.test(prej) && !b.startsWith("rešit")) napacna = true; // »2 vodikov,« ni pridevnik
+    if (!enacba && MESTNIK.test(prej) && c === 3 && /(?<!m)[iu]$/.test(b)) napacna = true;
+    else if (PREDLOG.test(prej)) napacna &&= /ih$/.test(b) ? rodilnik(b2 || "") : rodilnik(b) || !SKLON.test(b);
+    const glagol = /(?:^|[\s(])(je|sta|so|bilo)\s*$/.exec(prej)?.[1];
     const samo = !vejica && !/^(?:in|od|star|mlajš)/.test(b2 || "");
-    const stevek = glagol && samo && znana?.has(c) && znana.size === 1 && (glagol === "je" ? c === 1 || c === 2 : glagol === "so" ? c !== 2 : c !== 1);
+    const stevek = glagol && samo && znana?.has(c) && znana.size === 1 && (glagol === "je" ? !enacba && (c === 1 || c === 2) : glagol === "bilo" ? c < 3 : glagol === "so" ? c !== 2 : c !== 1);
     if (napacna || stevek) napake.push(s.slice(Math.max(0, m.index - 30), m.index + m[0].length + 10).replace(/\n/g, " "));
   }
+  for (const m of s.matchAll(DECIMALNO)) if (STALNI.some((v) => v[3] === m[1] && v[0] !== m[1]) || (oblike.get(m[1])?.size === 1 && oblike.get(m[1]).has(3))) napake.push(m[0]);
+  for (const m of s.matchAll(POVRATNI)) napake.push(s.slice(Math.max(0, m.index - 20), m.index + 25).replace(/\n/g, " "));
   return napake;
 }
 

@@ -806,7 +806,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Med dvema zaporednima menama mine četrtina Luninega meseca. Preštej, koliko četrtin je do iskane mene.",
             data: { given: [dat("T", "29{,}5", "dni"), T(`danes: ${PH[i]}`)], find: ["t"] },
             formula: ["t = k \\cdot \\dfrac{T}{4}"],
-            solution: `Med zaporednima menama: $\\dfrac{29{,}5}{4} = 7{,}375$ dneva\nOd ${PHG[i]} do ${PHG[j]} ${q === 4 ? "(spet ista mena) " : ""}so $k = ${q}$ ${q === 1 ? "četrtina" : q === 2 ? "četrtini" : "četrtine"}.\n$t = ${q} \\cdot 7{,}375 ${res(t, 1, "dni")}$`,
+            solution: `Med zaporednima menama: $\\dfrac{29{,}5}{4} = 7{,}375$ dneva\nOd ${PHG[i]} do ${PHG[j]} ${q === 4 ? "(spet ista mena) " : ""}${verbOf(q, "je", "sta", "so")} $k = ${q}$ ${q === 1 ? "četrtina" : q === 2 ? "četrtini" : "četrtine"}.\n$t = ${q} \\cdot 7{,}375 ${res(t, 1, "dni")}$`,
           };
         }
         if (k === 1) {
@@ -1468,7 +1468,7 @@ export const DODATNE_OS_FIZ_KEM = [
         hint: "Iz $Q = P \\cdot t$ izrazi čas. Pazi na enote: kJ v J, sekunde v minute.",
         data: { given: [dat("P", P, "W"), dat("Q", Qk, "kJ")], find: ["t"] },
         formula: [fP, "t = \\dfrac{Q}{P}"],
-        solution: `$Q = ${Qk}\\ \\mathrm{kJ} = ${qty(grp(Qk * 1000), "J")}$\n$t = \\dfrac{Q}{P} = \\dfrac{${grp(Qk * 1000)}\\ \\mathrm{J}}{${P}\\ \\mathrm{W}} ${res((Qk * 1000) / P, 1, "s")}$\n$t ${res(tMin, 1, "min")}$`,
+        solution: `$Q = ${Qk}\\ \\mathrm{kJ} = ${qty(grp(Qk * 1000), "J")}$\n$t = \\dfrac{Q}{P} = \\dfrac{${grp(Qk * 1000)}\\ \\mathrm{J}}{${P}\\ \\mathrm{W}} ${res((Qk * 1000) / P, mestaZa((Qk * 1000) / P, 1, (y) => y / 60, 1), "s")}$\n$t ${res(tMin, 1, "min")}$`,
       };
     },
   },
@@ -1558,7 +1558,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Število elektronov je naboj, deljen z osnovnim nabojem. Rezultat izrazi v milijardah ($10^9$).",
           data: { given: [`e = -${tx(qn)}\\ \\mathrm{nC}`, "e_0 = 1{,}6 \\cdot 10^{-19}\\ \\mathrm{As}"], find: ["N"] },
           formula: ["N = \\dfrac{|e|}{e_0}"],
-          solution: `$|e| = ${tx(qn)} \\cdot 10^{-9}\\ \\mathrm{As}$\n$N = \\dfrac{${tx(qn)} \\cdot 10^{-9}}{1{,}6 \\cdot 10^{-19}} = ${tx(roundHalfUp(qn / 1.6, 4))} \\cdot 10^{10}$\n$N ${res(N, 1)}$ milijard elektronov`,
+          solution: `$|e| = ${tx(qn)} \\cdot 10^{-9}\\ \\mathrm{As}$\n$N = \\dfrac{${tx(qn)} \\cdot 10^{-9}}{1{,}6 \\cdot 10^{-19}} = ${tx(roundHalfUp(qn / 1.6, 4))} \\cdot 10^{10}$\n$N ${res(N, 1)}$ milijarde elektronov`,
         };
       }
       const q = r.nonZero(-20, 20) * 8;
@@ -3409,7 +3409,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Najprej izračunaj maso sladkorja v vsej pijači, nato jo deli z maso ene kocke.",
             data: { given: [`${T("sladkor")} = ${tx(c)}\\ \\mathrm{g}/100\\ \\mathrm{mL}`, dat("V", V, "mL"), dat("m_k", 4, "g")], find: ["N"] },
             formula: ["m = \\dfrac{V}{100\\ \\mathrm{mL}} \\cdot m_{100}", "N = \\dfrac{m}{m_k}"],
-            solution: `$m = \\dfrac{${V}}{100} \\cdot ${tx(c)}\\ \\mathrm{g} ${res(m, 2, "g")}$\n$N = \\dfrac{${tx(roundHalfUp(m, 2))}}{4} ${res(cubes, 1)}$ ${Number.isInteger(roundHalfUp(cubes, 1)) ? verbOf(cubes, "kocka", "kocki", "kocke", "kock") : "kocke"}`,
+            solution: `$m = \\dfrac{${V}}{100} \\cdot ${tx(c)}\\ \\mathrm{g} ${res(m, 2, "g")}$\n$N = \\dfrac{${tx(roundHalfUp(m, 2))}}{4} ${res(cubes, 1)}$ kocke`,
           };
         }
         const E = r.pick([
@@ -3438,7 +3438,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Nariši verigo nekaj enot in preštej vezi med njimi.",
           data: { given: [`n = ${n}`], find: ["N(\\mathrm{H_2O})"] },
           formula: ["N(\\text{vezi}) = n - 1"],
-          solution: `V verigi z $${n}$ ${verbOf(n, "enoto", "enotama", "enotami", "enotami")} je $${n} - 1 = ${n - 1}$ vezi.\nVsaka vez izloči eno molekulo vode: $N(\\mathrm{H_2O}) = ${n - 1}$`,
+          solution: `V verigi z $${n}$ ${verbOf(n, "enoto", "enotama", "enotami", "enotami")} ${verbOf(n - 1, "je", "sta", "so")} $${n} - 1 = ${n - 1}$ ${verbOf(n - 1, "vez", "vezi", "vezi", "vezi")}.\nVsaka vez izloči eno molekulo vode: $N(\\mathrm{H_2O}) = ${n - 1}$`,
         };
       }
       if (kk === 1) {
@@ -3602,7 +3602,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Vsaka peptidna vez poveže dve sosednji aminokislini in pri tem se izloči ena molekula vode.",
             data: { given: [`n = ${n}`], find: [askW ? "N(\\mathrm{H_2O})" : "N(\\text{vezi})"] },
             formula: ["N(\\text{vezi}) = N(\\mathrm{H_2O}) = n - 1"],
-            solution: `V verigi ${sz(n)} $${n}$ ${verbOf(n, "aminokislino", "aminokislinama", "aminokislinami", "aminokislinami")} je $${n} - 1 = ${n - 1}$ peptidnih vezi.\n${askW ? `Pri vsaki se izloči ena molekula vode: $N(\\mathrm{H_2O}) = ${n - 1}$` : `$N(\\text{vezi}) = ${n - 1}$`}`,
+            solution: `V verigi ${sz(n)} $${n}$ ${verbOf(n, "aminokislino", "aminokislinama", "aminokislinami", "aminokislinami")} ${verbOf(n - 1, "je", "sta", "so")} $${n} - 1 = ${n - 1}$ ${verbOf(n - 1, "peptidna vez", "peptidni vezi", "peptidne vezi", "peptidnih vezi")}.\n${askW ? `Pri vsaki se izloči ena molekula vode: $N(\\mathrm{H_2O}) = ${n - 1}$` : `$N(\\text{vezi}) = ${n - 1}$`}`,
           };
         }
         const kg = r.int(30, 80);

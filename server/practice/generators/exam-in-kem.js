@@ -2368,7 +2368,7 @@ export const EXAM_IN_KEM = [
         c.geom !== "oct"
           ? L(`${ionName(c)}: ${c.d} d electrons; ${GEOM[c.geom][0]} (${uc(c.hyb)})`, `${ionName(c)}: ${c.d} d इलेक्ट्रॉन; ${GEOM[c.geom][1]} (${uc(c.hyb)})`)
           : c.d <= 3 || c.d >= 8
-            ? L(`${ionName(c)}: ${c.d} d electrons; with ${c.d} electrons the t₂g/e_g filling is the same for strong and weak field ligands`, `${ionName(c)}: ${c.d} d इलेक्ट्रॉन; ${c.d} इलेक्ट्रॉनों के लिए प्रबल और दुर्बल क्षेत्र लिगन्ड में t₂g/e_g भराव समान है`)
+            ? L(`${ionName(c)}: ${c.d} d electron${c.d === 1 ? "" : "s"}; with ${c.d} electron${c.d === 1 ? "" : "s"} the t₂g/e_g filling is the same for strong and weak field ligands`, `${ionName(c)}: ${c.d} d इलेक्ट्रॉन; ${c.d} इलेक्ट्रॉनों के लिए प्रबल और दुर्बल क्षेत्र लिगन्ड में t₂g/e_g भराव समान है`)
             : c.spin === "low"
               ? L(`${ionName(c)}: ${c.d} d electrons; strong-field ligand → electrons pair up in t₂g (low spin)`, `${ionName(c)}: ${c.d} d इलेक्ट्रॉन; प्रबल क्षेत्र लिगन्ड → इलेक्ट्रॉन t₂g में युग्मित होते हैं (निम्न चक्रण)`)
               : L(`${ionName(c)}: ${c.d} d electrons; weak-field ligand → electrons occupy e_g before pairing (high spin)`, `${ionName(c)}: ${c.d} d इलेक्ट्रॉन; दुर्बल क्षेत्र लिगन्ड → युग्मन से पहले इलेक्ट्रॉन e_g में जाते हैं (उच्च चक्रण)`);

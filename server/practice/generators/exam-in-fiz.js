@@ -260,8 +260,8 @@ const exiMirrors = {
           hint: L("First find v from the mirror formula, then the magnification.", "पहले दर्पण सूत्र से v ज्ञात कीजिए, फिर आवर्धन।"),
           formula: [MIRROR_FORMULA, "m = -\\dfrac{v}{u} = \\dfrac{h'}{h}"],
           solution: L(
-            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "erect, diminished" : h2 < -h ? "inverted, enlarged" : h2 > -h ? "inverted, diminished" : "inverted, same size"})`,
-            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "सीधा, छोटा" : h2 < -h ? "उल्टा, बड़ा" : h2 > -h ? "उल्टा, छोटा" : "उल्टा, समान आकार"})`
+            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "erect, diminished" : h2 < -h ? "inverted, enlarged" : h2 > -h ? "inverted, diminished" : "inverted, same size"})`,
+            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "सीधा, छोटा" : h2 < -h ? "उल्टा, बड़ा" : h2 > -h ? "उल्टा, छोटा" : "उल्टा, समान आकार"})`
           ),
         });
       }
@@ -408,8 +408,8 @@ const exiMirrors = {
         hint: L("Three steps: f from R, then v from the mirror formula, then h' from the magnification.", "तीन चरण: R से f, फिर दर्पण सूत्र से v, फिर आवर्धन से h'।"),
         formula: ["f = \\dfrac{R}{2}", MIRROR_FORMULA, "m = -\\dfrac{v}{u} = \\dfrac{h'}{h}"],
         solution: L(
-          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (screen ${en(-v)} cm in front of the mirror)\n$m = -\\dfrac{v}{u} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (real, inverted)`,
-          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (परदा दर्पण के सामने ${en(-v)} cm पर)\n$m = -\\dfrac{v}{u} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (वास्तविक, उल्टा)`
+          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (screen ${en(-v)} cm in front of the mirror)\n$m = -\\dfrac{v}{u} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (real, inverted)`,
+          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (परदा दर्पण के सामने ${en(-v)} cm पर)\n$m = -\\dfrac{v}{u} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (वास्तविक, उल्टा)`
         ),
       });
     }
@@ -1907,6 +1907,7 @@ const exiAC = {
       const V = r.pick([100, 200, 220, 250]);
       const I = V / Z;
       const P = I * I * R;
+      const kI = mestaZa(I, 3, (y) => y * y * R, 1);
       return task({
         text: L(`A series circuit with R = ${R} Ω, $X_L$ = ${XL} Ω and $X_C$ = ${XC} Ω is connected to ${V} V (rms) ac. Find the average power drawn, in W.${RT(P, 1, lang)}`, `R = ${R} Ω, $X_L$ = ${XL} Ω और $X_C$ = ${XC} Ω वाला एक श्रेणी परिपथ ${V} V (rms) ac से जुड़ा है। परिपथ द्वारा ली गई औसत शक्ति W में ज्ञात कीजिए।${RT(P, 1, lang)}`),
         answer: numM(P, 1, [[V * I, L("Average power includes the power factor: $P = V I \\cos\\phi$.", "औसत शक्ति में शक्ति गुणांक भी आता है: $P = V I \\cos\\phi$।")], [(V * V) / R, L("The current is limited by Z, not by R alone.", "धारा केवल R से नहीं, Z से सीमित होती है।")], [I * I * Z, L("Only the resistor dissipates power: use $I^2 R$.", "शक्ति केवल प्रतिरोधक में व्यय होती है: $I^2 R$ लीजिए।")]]),
@@ -1914,8 +1915,8 @@ const exiAC = {
         hint: L("Find Z, then I, then the power in the resistor.", "Z ज्ञात कीजिए, फिर I, फिर प्रतिरोधक में शक्ति।"),
         formula: ["Z = \\sqrt{R^2 + (X_L - X_C)^2}", "P = I_{rms}^2 R = V_{rms} I_{rms} \\cos\\phi"],
         solution: L(
-          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, 3)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R ${ev(P, 1)}$ W`,
-          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, 3)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R ${ev(P, 1)}$ W`
+          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, kI)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R = (${fx(I, kI)})^2 \\cdot ${R} ${ev(P, 1)}$ W`,
+          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, kI)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R = (${fx(I, kI)})^2 \\cdot ${R} ${ev(P, 1)}$ W`
         ),
       });
     }
@@ -2097,8 +2098,8 @@ const exiRotation = {
           hint: L("Torque = F × R, then α = τ/I, then ω = αt.", "बल आघूर्ण = F × R, फिर α = τ/I, फिर ω = αt।"),
           formula: ["\\tau = F R = I\\alpha", "I = \\tfrac{1}{2}MR^2", "\\omega = \\alpha t"],
           solution: L(
-            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, 2)}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`,
-            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, 2)}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`
+            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, mestaZa(al, 2, (x) => x * t, 1))}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`,
+            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, mestaZa(al, 2, (x) => x * t, 1))}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`
           ),
         });
       }

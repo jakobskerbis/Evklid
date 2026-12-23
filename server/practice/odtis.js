@@ -32,8 +32,11 @@ export const odtisVprasanja = (task) => kratek(JSON.stringify([task.text, task.a
 // popravljenega (#1527, #1535, trki, kisline in baze, naboj in izmenični tok 22. 12.). Seznam je preverjen s primerjavo nalog vseh tem med različicami od 8. do 22. 12.
 // Generatorjev, kjer se je popravila le oblika ob številu (AUDIT-318, 23. 12.), tu ni: številke, vprašanje in odgovor so isti,
 // zato je sodba po stari nalogi še vedno prava, na seznamu pa bi učenec brez razloga ostal brez nje.
+// Izdana naloga, ki že ima odtis, pa ob spremenjenem besedilu po objavi ostane brez sodbe (raje nobene kot napačne).
 const SPREMENJENI = new Set(["gim-sistemi-dop", "dod-mat-ss12-podatki", "dod-mat-ss34-statistika", "dod-fiz-ss-zrcala-oko", "dod-fiz-ss-kineticna-teorija", "tek-fiz-trki", "dod-kem-ss-kisline-in-baze", "dod-kem-ss-sibke-kisline-in-baze", "dod-kem-ss-titracija", "dod-kem-ss-4-kemijsko-racunanje", "dod-kem-ss-4-splosna-ponovitev", "dod-os-elektricni-naboj", "exi-fiz-alternating-current", "gim-ph-dop", "tek-kem-ph", "uni-ph", "exk-ph",
   // 23. 12. 2026 (AUDIT-277, 279, 302): drugo besedilo ali druga zahtevana natančnost
   "gim-plinska-dop", "dod-fiz-ss-plinska-enacba", "tek-delo-hitrost", "ploscina-trikotnika", "tek-fiz-graf-gibanja", "bio-populacije", "bio-piramida", "dod-kem-ss-1-topnost-raztopin", "exk-mole", "exi-fiz-electric-power", "exi-bio-ecology-calc", "exi-mat-solids", "exi-mat-gst",
-  "dod-kem-ss-plini", "tek-fiz-plin", "tek-fiz-energija-izkoristek", "dod-mat-os-kocka-kvader", "mat-ss4-matura-bernoulli"]);
+  "dod-kem-ss-plini", "tek-fiz-plin", "tek-fiz-energija-izkoristek", "dod-mat-os-kocka-kvader", "mat-ss4-matura-bernoulli",
+  // 23. 12. 2026 (AUDIT-320): drug sprejeti odgovor (polovica centa navzgor); tretji generator je »telesa-druge«
+  "odstotki", "mat-ss4-matura-anuitete"]);
 export const spremenjenGenerator = (generatorId) => /-(oblike|druge)$/.test(generatorId) || SPREMENJENI.has(generatorId);

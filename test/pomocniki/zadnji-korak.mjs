@@ -103,14 +103,16 @@ const ENAKO = /^(=|\\approx|\\doteq|≈)$/;
 // Razmerja med izpisanima enotama (km/h : m/s, h : min : s : dan, delež : %); potence števila 10 dodamo sproti.
 const PRETVORBE = [1, 3.6, 60, 3600, 6, 36, 24, 86.4, 1.8].flatMap((k) => [k, 1 / k]);
 
-// Faktor k, pri katerem je a·k ≈ b (ista količina v drugi enoti), ali null.
-function faktor(a, b, korak) {
+// Faktor k, pri katerem je a·k ≈ b (ista količina v drugi enoti; brez enote le potenca števila 10), ali null.
+function faktor(a, b, korak, enota = true) {
   if (a === 0 || b === 0) return a === b ? 1 : null;
   const r = b / a, dop = Math.max(0.02, Math.min(0.3, (0.75 * korak) / Math.abs(b))); // »≈ 0,02« je lahko 0,0151
   if (r < 0) return null;
   if (Math.abs(r - 1) < Math.max(0.1, dop)) return 1;
+  const potenca = 10 ** Math.round(Math.log10(r));
+  if (enota && Math.abs(r / potenca - 1) < dop) return potenca; // mJ → J: 0,004 · 10⁻⁶ J je 0,004 µJ, ne 0,004 · 1,08
   let naj = null;
-  for (const k of PRETVORBE) {
+  for (const k of enota ? PRETVORBE : [1]) {
     const f = k * 10 ** Math.round(Math.log10(r / k));
     if (Math.abs(r / f - 1) < dop && (naj === null || Math.abs(r / f - 1) < Math.abs(r / naj - 1))) naj = f;
   }
@@ -129,10 +131,11 @@ const enako = (a, x, d) => [a.value, ...(a.alsoAccept || [])].some((e) => (d == 
 const OZNAKA = /^\\mathrm\{pH\}$|^(?:\\Delta\s*)?(?:[a-zA-Z]|\\(?:alpha|beta|gamma|lambda|mu|nu|eta|rho|varrho|omega|varphi|phi|theta|tau|sigma|Phi|dot\s*\{?[a-zA-Z]\}?|bar\s*\{?[a-zA-Z]\}?|overline\{[a-zA-Z]+\}))'?(?:_(?:[a-zA-Z0-9]|\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}))?(?:\((?:\\mathrm\{(?:[^{}]|\{[^{}]*\})*\}|[^(){}]|\{[^{}]*\})*\))?$/;
 const goli = (x) => x.replace(/\s+/g, "");
 const pobeg = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const enotaIzpisa = (x) => (x.match(/\\(?:mathrm|text)\{(?:[^{}]|\{[^{}]*\})*\}|\\%|\\circ/g) || []).join("");
 // Izraz z znanimi oznakami namesto izpisanih vrednosti: »\dfrac{F_0}{0{,}76}« pri F_0 = 110{,}36.
-function vstavi(izraz, znane) {
-  let x = izraz.replace(/\\(?:mathrm|text)\{([^{}]*)\}/g, (c) => c.replace(/\s+/g, "")).replace(/([a-zA-Z}\d]) (?=[_^({])/g, "$1");
-  for (const [ime, v] of znane) if (goli(x).includes(ime)) x = x.replace(new RegExp(`(?<![a-zA-Z\\\\_])${pobeg(ime)}(?![_('a-zA-Z])`, "g"), ` \\cdot (${v.toFixed(20)}) `);
+function vstavi(izraz, znane, koti) {
+  let x = izraz.replace(/\\(?:mathrm|text)\{([^{}]*)\}/g, (c) => c.replace(/\s+/g, "")).replace(/([a-zA-Z}\d]) (?=[_^({])/g, "$1").replace(/\\Delta\s+(?=[a-zA-Z])/g, "\\Delta");
+  for (const [ime, v] of znane) if (goli(x).includes(ime)) x = x.replace(new RegExp(`${ime[0] === "\\" ? "" : "(?<![a-zA-Z\\\\_])"}${pobeg(ime)}(?![_('a-zA-Z])`, "g"), ` \\cdot (${v.toFixed(20)})${koti.has(ime) ? "^\\circ" : ""} `);
   return x.replace(/(^|[({+\-=/]|\\(?:log|ln|sin|cos|tan)|\\cdot|\\times)(\s*)\\cdot/g, "$1$2");
 }
 
@@ -145,12 +148,15 @@ export function zadnjiKorak(t) {
   const pi = /\\d?frac\{22\}\{7\}|22\/7/.test(vse) ? 22 / 7 : /\\pi (?:=|\\approx) 3(?:\{,\}|\.)14\b/.test(vse) ? 3.14 : Math.PI; // π, kot ga predpiše naloga
   const zapisani = []; // [oznaka, izpisanih decimalk, napake]
   const znane = new Map(); // oznaka → zadnja izpisana vrednost
+  const koti = new Set(); // oznake, izpisane v stopinjah
+  const izKotne = new Map(); // \alpha → kot iz izpisane vrednosti \sin\alpha
+  const izpisi = new Map(); // oznaka → izpisana vrednost z enoto in računi, iz katerih je nastala
   const zadnjiIzraz = new Map(); // oznaka → računi iz prejšnjih vrstic (»I = \dfrac{4,5}{266}« in nato »I \approx 0,017«)
   for (const f of [].concat(t.formula || [])) { // potrebna formula naloge: »\mathrm{pH} = -\log x« pri izpisanem x
     const [ime, izraz, ...vec] = String(f).split("=");
     if (izraz && !vec.length && !izraz.includes("\\text") && OZNAKA.test(goli(ime))) zadnjiIzraz.set(goli(ime), [izraz]);
   }
-  const zapisi = [...(t.data?.given || []).map((x) => [x, false]), ...[].concat(t.solution || []).map((x) => [x, true])];
+  const zapisi = [...(t.data?.given || []).map((x) => [`$${x}$`, false]), ...[].concat(t.solution || []).map((x) => [x, true])];
   for (const [besedilo, resitev] of zapisi) for (const m of String(besedilo).matchAll(/\$\$?([^$]+)\$/g)) {
     const deli = m[1].split(VEZAJ);
     for (let j = 0, zacetek = 0; j < deli.length; j += 2) {
@@ -160,6 +166,7 @@ export function zadnjiKorak(t) {
       const b = STEVILO.test(deli[j]) ? vrednost(deli[j]) : null;
       const racuni = j > zacetek ? deli.slice(zacetek, j).filter((_, i) => i % 2 === 0) : [];
       if (resitev && b !== null && (racuni.length || oznaka) && (enako(a, b, d) || sprejme(t, b, d))) {
+        const tocno = enako(a, b, d) ? a.value : b; // razmerje enot beremo iz točnega odgovora (0,65 → »0,7« ni 0,65 · 1,08)
         const mest = d ?? (/\d(?:\{,\}|[.,])(\d+)/.exec(deli[j])?.[1].length || 0);
         const slabi = [];
         let stevilskiDober = false; // račun, v celoti izpisan s števili, da sprejeti odgovor: vstavljanje v splošno formulo ni potrebno
@@ -169,26 +176,50 @@ export function zadnjiKorak(t) {
           if (racun.includes(":") && /^\$, ostanek/.test(String(besedilo).slice(m.index + m[0].length - 1))) continue;
           let v = vrednost(racun, pi);
           const posredno = v === null;
-          if (posredno && goli(racun) !== oznaka) v = vrednost(vstavi(racun, znane), pi);
+          if (posredno && goli(racun) !== oznaka) v = vrednost(vstavi(racun, znane, koti), pi);
           if (v === null) continue;
-          const k = faktor(v, b, 10 ** -(d ?? mest));
+          const k = faktor(v, tocno, 10 ** -(d ?? mest), Boolean(a.unit));
           if (k === null) { if (!posredno) out.neznano.push(`${racun} … ${deli[j]}`); continue; }
           out.verige += 1;
           const x = v * k;
           if (enako(a, x, d) || sprejme(t, x, d) || (d === null && sprejme(t, x, mest))) stevilskiDober ||= !posredno;
           else slabi.push([posredno, `${racun.trim()} → ${zapis(a, x, d ?? mest)}, sprejeto ${zapis(a, b, d)}`]);
         }
-        zapisani.push([/\d/.test(ime.replace(/_\{?\d+\}?/g, "")) ? null : ime, /\d(?:\{,\}|[.,])(\d+)/.exec(deli[j])?.[1].length || 0, slabi.filter(([posredno]) => !(posredno && stevilskiDober)).map(([, opis]) => opis)]);
+        // Zadnja vrstica samo pretvori enoto ali poišče kot (»v \approx 123967 km/s«, »\alpha \approx 21{,}6^\circ«): učenec vtipka
+        // prejšnjo izpisano vrednost ali račun, iz katerega je nastala.
+        const izpis = oznaka && racuni.every((x) => OZNAKA.test(goli(x))) ? (izKotne.get(oznaka) ?? izpisi.get(oznaka)) : undefined;
+        if (izpis && izpis.enota !== enotaIzpisa(deli[j])) for (const [v, posredno, opis] of izpis.vrednosti) {
+          const k = faktor(v, tocno, 10 ** -(d ?? mest), Boolean(a.unit));
+          if (k === null || (!izpis.enota && k !== 1 && !(a.unit === "%" && Math.round(1000 * k) === 1e5))) continue;
+          out.verige += 1;
+          if (enako(a, v * k, d) || sprejme(t, v * k, d) || (d === null && sprejme(t, v * k, mest))) stevilskiDober ||= !posredno && opis !== null;
+          else slabi.push([posredno, `${opis ?? `${oznaka}: ${Number(v.toPrecision(10))}`} → ${zapis(a, v * k, d ?? mest)}, sprejeto ${zapis(a, b, d)}`]);
+        }
+        zapisani.push([/\d/.test(ime.replace(/_\{?\d+\}?/g, "")) ? null : ime, /\d(?:\{,\}|[.,])(\d+)/.exec(deli[j])?.[1].length || 0, slabi.filter(([posredno]) => !(posredno && stevilskiDober)).map(([, opis]) => opis), enotaIzpisa(deli[j])]);
+      }
+      const kotna = /^\\(sin|cos|tan)(?:\\,)?(\\[a-z]+.*|[a-zA-Z](?:_.*)?)$/.exec(ime);
+      if (kotna && OZNAKA.test(kotna[2]) && j > zacetek) {
+        const x = b ?? vrednost(deli[j], pi);
+        if (x !== null && Math.abs(x) <= 1 + 1e9 * (kotna[1] === "tan")) znane.delete(kotna[2]), izKotne.set(kotna[2], { enota: null, vrednosti: [[(FUNKCIJE[`arc${kotna[1]}`](x) * 180) / Math.PI, false, null]] });
       }
       if (oznaka && j > zacetek) {
-        if (b !== null) znane.delete(oznaka), znane.set(oznaka, b), zadnjiIzraz.delete(oznaka);
+        const osnovna = oznaka.replace(/\(.*$/, ""); // n(\mathrm{Ni}) je v »m = n \cdot M« zapisana kot n
+        if (b !== null) {
+          for (const x of new Set([osnovna, oznaka])) znane.delete(x), znane.set(x, b), koti[/\\circ(?!\s*\\mathrm)/.test(deli[j]) ? "add" : "delete"](x);
+          const vrednosti = racuni.filter((x) => goli(x) !== oznaka).map((x) => { const v = vrednost(x, pi); return [v ?? vrednost(vstavi(x, znane, koti), pi), v === null, x.trim()]; }).filter(([v]) => v !== null);
+          izpisi.set(oznaka, { enota: enotaIzpisa(deli[j]), vrednosti: [[b, false, null], ...vrednosti] });
+          izKotne.delete(oznaka), zadnjiIzraz.delete(oznaka);
+        }
         else zadnjiIzraz.set(oznaka, [...(zadnjiIzraz.get(oznaka) || []), deli[j]]);
       }
     }
   }
   // Vmesna količina, ki je le po naključju blizu odgovora (»y_1 \approx 2,3940« pri odgovoru »\Delta t \approx 2,4«): zapisana je
-  // na več decimalk kot odgovor, odgovor pa stoji na koncu pod svojo oznako.
-  const [zadnja, zadnjaMest] = zapisani.at(-1) || [];
-  for (const [oznaka, mest, napake] of zapisani) if (!(d !== null && zadnja && oznaka && oznaka !== zadnja && mest > d && zadnjaMest === d)) out.napake.push(...napake);
+  // na več decimalk kot odgovor, odgovor pa stoji na koncu pod svojo oznako ali (brez oznake) z drugo enoto.
+  const [zadnja, zadnjaMest, , zadnjaEnota] = zapisani.at(-1) || [];
+  for (const [oznaka, mest, napake, enota] of zapisani) {
+    const druga = zadnja && oznaka ? oznaka !== zadnja : enota && zadnjaEnota && enota !== zadnjaEnota;
+    if (!(d !== null && druga && mest > d && zadnjaMest === d)) out.napake.push(...napake);
+  }
   return out;
 }

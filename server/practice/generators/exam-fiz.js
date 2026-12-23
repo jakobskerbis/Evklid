@@ -1077,6 +1077,7 @@ export const EXAM_FIZ = [
         if (v === 1) {
           const i = r.int(15, 75);
           const ref = deg(Math.asin(Math.sin(rad(i)) / n));
+          const sr = Math.sin(rad(i)) / n;
           return task({
             text: L(
               `A ray of light passes from air into ${mn} (refractive index ${en(n)}) at an angle of incidence of ${i}°. What is the angle of refraction, in degrees?${roundToL(1, lang)}`,
@@ -1086,7 +1087,7 @@ export const EXAM_FIZ = [
             data: { given: [`i = ${i}^\\circ`, `n = ${en(n)}`], find: ["r"] },
             hint: L("Snell's law with $n_1 = 1$ for air.", "वायु के लिए $n_1 = 1$ लेकर स्नेल का नियम लगाइए।"),
             formula: "n_1 \\sin i = n_2 \\sin r",
-            solution: `$\\sin r = \\dfrac{\\sin ${i}^\\circ}{${en(n)}} = ${en(Math.sin(rad(i)) / n, 4)}$\n$r \\approx ${en(ref, 1)}^\\circ$`,
+            solution: `$\\sin r = \\dfrac{\\sin ${i}^\\circ}{${en(n)}} \\approx ${en(sr, mestaZa(sr, 4, (y) => deg(Math.asin(y)), 1))}$\n$r \\approx ${en(ref, 1)}^\\circ$`,
           });
         }
         if (v === 2) {

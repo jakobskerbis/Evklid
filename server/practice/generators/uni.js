@@ -240,7 +240,7 @@ export const UNI_GENERATORS = [
           text: `Izračunaj kot med vektorjema $\\vec a = ${vt(a)}$ in $\\vec b = ${vt(b)}$ v stopinjah. Zaokroži ${decWord(1)}.`,
           answer: num(phi, "°", 1, { unitAlternatives: ["stopinj"] }),
           hint: "$\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a|\\,|\\vec b|}$.",
-          solution: `$\\cos\\varphi = \\dfrac{${dot}}{${r2(na, 3)} \\cdot ${r2(nb, 3)}}$, $\\varphi \\approx ${r2(phi, 1)}^\\circ$`,
+          solution: `$\\cos\\varphi = \\dfrac{${dot}}{\\sqrt{${a.reduce((s, x) => s + x * x, 0)}} \\cdot \\sqrt{${b.reduce((s, x) => s + x * x, 0)}}}$, $\\varphi \\approx ${r2(phi, 1)}^\\circ$`,
         };
       }
       const cr = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -1543,7 +1543,7 @@ export const UNI_GENERATORS = [
       if (level <= 2) {
         const A = A0 * 2 ** (-tt / T);
         return {
-          text: `Vzorec izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) ima aktivnost $${A0}\\ \\mathrm{MBq}$. Kolikšna je njegova aktivnost po $${tx(tt)}$ ${!Number.isInteger(tt) ? del : unit === "let" ? verbOf(tt, "letu", "letih", "letih") : unit === "dni" ? verbOf(tt, "dnevu", "dneh", "dneh") : verbOf(tt, "uri", "urah", "urah")}? Zaokroži ${decWord(2)}.`,
+          text: `Vzorec izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) ima aktivnost $${A0}\\ \\mathrm{MBq}$. Kolikšna je njegova aktivnost po $${tx(tt)}$ ${!Number.isInteger(tt) ? del : unit === "let" ? verbOf(tt, "letu", "letih", "letih", "letih") : unit === "dni" ? verbOf(tt, "dnevu", "dneh", "dneh", "dneh") : verbOf(tt, "uri", "urah", "urah", "urah")}? Zaokroži ${decWord(2)}.`,
           answer: num(A, "MBq", 2),
           hint: "$A(t) = A_0\\,2^{-t/t_{1/2}} = A_0 e^{-\\lambda t}$, $\\lambda = \\ln 2 / t_{1/2}$.",
           solution: `$A = ${A0}\\cdot 2^{-${tx(tt)}/${tx(T)}} \\approx ${r2(A, 2)}\\ \\mathrm{MBq}$`,
@@ -1555,7 +1555,7 @@ export const UNI_GENERATORS = [
         text: `Po kolikšnem času pade aktivnost izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) na $${tx(f * 100)}\\ \\%$ začetne? Rezultat v ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"} zaokroži ${decWord(1)} (vpiši samo število).`,
         answer: num(tx_, null, 1),
         hint: "Iz $A/A_0 = 2^{-t/t_{1/2}}$ sledi $t = t_{1/2}\\dfrac{\\ln(A_0/A)}{\\ln 2}$.",
-        solution: `$t = ${tx(T)}\\cdot\\dfrac{\\ln ${tx(1 / f)}}{\\ln 2} \\approx ${r2(tx_, 1)}$ ${unit}`,
+        solution: `$t = ${tx(T)}\\cdot\\dfrac{\\ln ${tx(1 / f)}}{\\ln 2} \\approx ${r2(tx_, 1)}$ ${del}`,
       };
     },
   },

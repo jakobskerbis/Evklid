@@ -307,7 +307,7 @@ function populacije(level, r) {
     hint: "Delež označenih v drugem ulovu je približno enak deležu označenih v celi populaciji.",
     data: { given: [`M = ${M}`, `C = ${C}`, `R = ${R}`], find: ["N"] },
     formula: "\\frac{R}{C} = \\frac{M}{N} \\Rightarrow N = \\frac{M \\cdot C}{R}",
-    solution: `$N = \\frac{${M} \\cdot ${C}}{${R}} = ${fmtN(N, mestaZa(N, 1, (x) => x, 0))} \\approx ${Math.round(N)}$ ${verbOf(Math.round(N), "krap", "krapa", "krapi", "krapov")}`,
+    solution: `$N = \\frac{${M} \\cdot ${C}}{${R}} ${Number.isInteger(N) ? `= ${N}` : `\\approx ${fmtN(N, mestaZa(N, 1, (x) => x, 0))} \\approx ${Math.round(N)}`}$ ${verbOf(Math.round(N), "krap", "krapa", "krapi", "krapov")}`,
   };
 }
 

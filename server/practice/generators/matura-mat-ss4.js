@@ -207,7 +207,7 @@ const GENS = [
           const qk = q ** k;
           const grow = G0 * qk;
           const paid = (a * (qk - 1)) / (q - 1);
-          const Dk = grow - paid;
+          const Dk = roundHalfUp(grow - paid, 8); // AUDIT-320: 8195,834999… je 8195,835 in se zaokroži na 8195,84
           // Izpisana r^k in vmesna zneska z dovolj mesti, da se D_k iz njih izide na isti cent kot odgovor.
           let e = 0;
           let dQ, Q, Gs, Ps;

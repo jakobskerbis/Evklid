@@ -3,6 +3,7 @@
 // Vse naključne izbire so pred izbiro besedil (isto seme → ista naloga v obeh jezikih).
 import { en, numM, task, choiceWhy, bi, roundToL, fracTex, fractionM, poly, sg, sco } from "./exam-util.js";
 import { gcd } from "../check.js";
+import { mestaZa } from "../mesta.js";
 
 const T = (slug) => `MAT-EXB/${slug}`;
 const R = String.raw;
@@ -2852,6 +2853,7 @@ export const EXAM_IN_MAT = [
           do { [A, dA] = qv(); [B, dB] = qv(); } while (A.every((x, i) => Math.abs(x) === Math.abs(B[i])));
           const c = dot(A, B), cosv = Math.abs(c) / (dA * dB);
           const th = (Math.acos(cosv) * 180) / Math.PI;
+          const kc = mestaZa(cosv, 4, (y) => (Math.acos(y) * 180) / Math.PI, 2);
           const sym = r.int(0, 1) === 1;
           const P1 = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)], P2 = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)];
           const lineTex = (P, v2) => ["x", "y", "z"].map((x, i) => R`\dfrac{${lin(-P[i], x)}}{${v2[i]}}`).join(" = ");
@@ -2865,7 +2867,7 @@ export const EXAM_IN_MAT = [
             formula: R`\cos\theta = \dfrac{|a_1a_2 + b_1b_2 + c_1c_2|}{\sqrt{a_1^2 + b_1^2 + c_1^2}\,\sqrt{a_2^2 + b_2^2 + c_2^2}}`,
             solution: S(
               R`$a_1a_2 + b_1b_2 + c_1c_2 = ${c}$, $\sqrt{a_1^2 + b_1^2 + c_1^2} = ${dA}$, $\sqrt{a_2^2 + b_2^2 + c_2^2} = ${dB}$`,
-              R`$\cos\theta = \dfrac{${Math.abs(c)}}{${dA * dB}}${Math.abs(c) ? ` \\approx ${en(cosv, 4)}` : ""}$`,
+              R`$\cos\theta = \dfrac{${Math.abs(c)}}{${dA * dB}}${Math.abs(c) ? ` \\approx ${en(cosv, kc)}` : ""}$`,
               R`$\theta ${eqs(th)} ${f2(th)}^\circ$`,
             ),
           });

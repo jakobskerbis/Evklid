@@ -31,6 +31,10 @@ const POPRAVLJENI = `
   tek-dirichlet-os 1 1; tek-dirichlet-os 3 4; tek-fermi 3 9; tek-fiz-elektrika-dom 2 26; tek-fiz-gravitacija 3 651; tek-grafi 1 1; tek-igre-vzigalice 3 3; tek-kem-organske-os 1 2
   tek-kem-redoks 2 133; tek-kongruence 2 2; tek-poti-liki 3 5; tek-prestevanje 1 4; tek-prestevanje 2 3; tek-prestevanje 3 1; tek-razporeditve 1 1; tek-razporeditve 2 9; tek-stevke 3 6; uni-kristal 1 1
   vrz-em-valovanje 2 19; vrz-indukcija 1 13; vrz-mnozice-diagrami 1 8; vrz-proznost 3 8; vrz-zvezde 3 44; zgradba-atoma 1 1; zgradba-atoma 2 7
+  dod-fiz-ss-resonanca-pojmi 3 325; dod-kem-ss-3-lipidi 1 91; dod-mat-os-npz-stevila 2 82; dod-mat-os-npz-stevila 3 14; dod-mat-os-npz-stevila 3 64; dod-mat-os-velika-stevila 1 375
+  dod-mat-os-velika-stevila 2 163; dod-mat-ss34-mesane-maturitetne-naloge 3 7; dod-os-beljakovine 2 113; dod-os-beljakovine 2 229; dod-os-elektricni-naboj 3 2; dod-os-nebo-in-osoncje 2 4
+  dod-os-nebo-in-osoncje 2 21; dod-os-ogljikovi-hidrati 2 32; dod-os-ogljikovi-hidrati 3 4; tek-diofant-os 1 36; tek-diofant-os 1 113; tek-prestevanje 2 290; uni-razpad 1 56; uni-razpad 1 62; uni-razpad 1 100
+  uni-razpad 3 1; vrz-osoncje 1 1
 `;
 
 test("AUDIT-318: ob številu je beseda v pravi obliki pri vseh slovenskih generatorjih", () => {
@@ -48,9 +52,9 @@ test("AUDIT-318: primeri, ki so bili napačni pred popravkom", () => {
 
 test("AUDIT-318: angleška besedila nimajo množine ob številu 1", () => {
   const vse = new Set();
-  for (const g of GENERATORS) if (g.langs) for (const level of [1, 2, 3]) for (let seme = 1; seme <= SEMENA; seme++) {
+  for (const g of GENERATORS) if (g.langs) for (const level of [1, 2, 3]) for (const seme of [...Array(SEMENA).keys(), 243]) { // 243: »1 d electrons« (exi-kem-coordination 2)
     const t = generateTask(g.topics[0], level, seme, "en", g.minYear ?? g.maxYear ?? null, g.id);
-    const m = /(?<![\d.,:{}^−–-] ?)\b1 (?:heads|units|hours|copies|parts of|metres|seconds|minutes|days|years|balls|cards|coins|students|atoms|electrons|moles)\b/.exec([t.text, ...[].concat(t.solution || [])].join("\n"));
+    const m = /(?<![\d.,:{}^−–-] ?)\b1 (?:heads|units|hours|copies|parts of|metres|seconds|minutes|days|years|balls|cards|coins|students|atoms|(?:d )?electrons|moles)\b/.exec([t.text, ...[].concat(t.solution || [])].join("\n"));
     if (m) vse.add(`${g.id}: ${m[0]}`);
   }
   assert.deepEqual([...vse], []);
@@ -58,9 +62,12 @@ test("AUDIT-318: angleška besedila nimajo množine ob številu 1", () => {
 
 test("AUDIT-318: preverjalnik loči napačne oblike od pravega rodilnika, mestnika in orodnika", () => {
   for (const s of ["Na srečanju se 4 prijateljev rokuje.", "Ana ima $3$ knjig.", "V posodi je 3 kroglice.", "Na polici so 2 knjigi.", "Vlak vozi 102 minut.", "Mineta 2 minut.", "Ima 5 kroglice.",
-    "Kolač razreže na 4 enakih delov.", "Skupaj: $2 + 1 = 3$ knjig.", "Potrebujemo 3 neznankov.", "čez $4$ let"]) assert.equal(napakeSklanjatve(s, OBLIKE).length, 1, s);
+    "Kolač razreže na 4 enakih delov.", "Skupaj: $2 + 1 = 3$ knjig.", "Potrebujemo 3 neznankov.", "čez $4$ let",
+    "aktivnost po $9$ uri?", "Mine $53{,}3$ dni.", "približno $13{,}8$ milijard let", "Posnetek si so ogledali vsi.", "V verigi je $2 - 1 = 1$ vezi.", "Manjka $35 - 33 = 2$ vodikov, torej ena vez.", "Do ščipa so $k = 1$ četrtina.",
+    "Bi bilo $2 \\cdot 52 = 104$ noge."]) assert.equal(napakeSklanjatve(s, OBLIKE).length, 1, s);
   for (const s of ["Skupina 4 prijateljev gre v kino.", "Ena od $3$ knjig je rdeča.", "V posodi so 3 kroglice.", "Na polici sta 2 knjigi.", "Vlak vozi 104 minute.", "V $4$ urah prevozi 100 km.",
-    "Pred $3$ leti je bil star 7 let.", "Kolač razreže na 4 enake dele.", "Na 4 različnih mestih stoji 5 knjig.", "Ima 101 knjigo.", "S 4 prijatelji igra karte.", "$x = 3$ rešitev enačbe", "Ana ima 21 knjig."]) assert.deepEqual(napakeSklanjatve(s, OBLIKE), [], s);
+    "Pred $3$ leti je bil star 7 let.", "Kolač razreže na 4 enake dele.", "Na 4 različnih mestih stoji 5 knjig.", "Ima 101 knjigo.", "S 4 prijatelji igra karte.", "$x = 3$ rešitev enačbe", "Ana ima 21 knjig.",
+    "aktivnost po $9$ urah", "Vadi po 2 uri na dan.", "S 5 nalogami konča.", "Mine $53{,}3$ dneva.", "Posnetek sta si ogledala dva.", "Pred približno 450 milijoni let.", "Čez 3 dni.", "Razlika je $3 - 1 = 2$ dela.", "2 vodikov atom"]) assert.deepEqual(napakeSklanjatve(s, OBLIKE), [], s);
 });
 
 test("AUDIT-318: nOf, verbOf in vsakih po zadnjih dveh števkah", () => {

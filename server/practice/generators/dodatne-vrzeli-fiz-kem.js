@@ -4,7 +4,7 @@
 // Merila: docs/kakovost.md §2. Vsak odgovor je izračunan v kodi iz istih števil, kot so v besedilu;
 // konstante so zapisane v besedilu naloge.
 import { NAMES, g, nOf, verbOf } from "../rng.js";
-import { dodatnaMesta, mestaPot, mestaVerige, mestaZa } from "../mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaPot, mestaVerige, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { lv, tt, tx, dat, res, dw, M, num, choice, T, sortiraj } from "./vrzeli-util.js";
 
@@ -274,13 +274,14 @@ export const DODATNE_VRZELI_FIZ_KEM = [
       if (level === 2) {
         const F = r.int(20, 200), rr = r.pick([0.2, 0.25, 0.3, 0.4, 0.5, 0.8]), al = r.pick([20, 30, 40, 45, 50, 60, 70]);
         const s = Math.sin((al * PI) / 180), Mo = F * rr * s;
+        const k = mestaZa(F * s, 2, (y) => y * rr, 1);
         const G = [dat("F", tx(F), "N"), dat("r", tx(rr), "m"), `\\alpha = ${al}^\\circ`];
         return T(
           `Na vrata, ki se vrtijo okoli tečajev, delujemo s silo ${$(G[0])} na razdalji ${$(G[1])} od tečajev. Sila oklepa z ravnino vrat kot ${$(G[2])} in leži v vodoravni ravnini. Kolikšen je navor sile glede na os tečajev?${zaok(1)}`,
           num(Mo, "N m", 1, [M(F * rr * Math.cos((al * PI) / 180), "Navor povzroča le komponenta sile, pravokotna na vrata: F sin α, ne F cos α."), M(F * rr, "Sila ni pravokotna na vrata, zato upoštevaj kot.")]),
           "Le komponenta sile, ki je pravokotna na ročico, povzroča vrtenje.",
           G, ["M"], "M = F\\,r\\,\\sin\\alpha",
-          [`$F_\\perp = F \\sin\\alpha = ${F}\\ \\mathrm{N} \\cdot \\sin ${al}^\\circ ${res(F * s, 2, "N")}$`, `$M = F_\\perp\\,r ${res(Mo, 1, "N\\,m")}$`],
+          [`$F_\\perp = F \\sin\\alpha = ${F}\\ \\mathrm{N} \\cdot \\sin ${al}^\\circ ${res(F * s, k, "N")}$`, `$M = F_\\perp\\,r ${res(Mo, 1, "N\\,m")}$`],
         );
       }
       if (k === 0) {
@@ -361,7 +362,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
           num(x, "cm", 1, [M(F / kk, "To je raztezek v metrih; pretvori ga v centimetre."), M((kk / F) * 100, "Raztezek je sila, deljena s koeficientom.")]),
           "Iz Hookovega zakona izrazi raztezek in ga pretvori v centimetre.",
           G, ["x"], "x = \\dfrac{F}{k}",
-          [`$x = \\dfrac{F}{k} = \\dfrac{${F}\\ \\mathrm{N}}{${kk}\\ \\mathrm{N/m}} ${res(F / kk, 4, "m")}$`, `$x ${res(x, 1, "cm")}$`],
+          [`$x = \\dfrac{F}{k} = \\dfrac{${F}\\ \\mathrm{N}}{${kk}\\ \\mathrm{N/m}} ${res(F / kk, mestaZa(F / kk, 4, (y) => y * 100, 1), "m")}$`, `$x ${res(x, 1, "cm")}$`],
         );
       }
       if (level === 2 && k === 0) {
@@ -406,6 +407,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
       if (k === 0) {
         const k1 = 10 * r.int(5, 40), k2 = 10 * r.int(5, 40), z = r.int(0, 1), K = z ? ser(k1, k2) : k1 + k2;
         const m = r.pick([0.2, 0.25, 0.4, 0.5, 0.8, 1, 1.5]), x = ((m * GZ) / K) * 100;
+        const kK = mestaZa(K, 2, (y) => ((m * GZ) / y) * 100, 1);
         const Kw = z ? k1 + k2 : ser(k1, k2);
         const G = [kDat("k_1", k1), kDat("k_2", k2), dat("m", tx(m), "kg"), G_DAT];
         return T(
@@ -413,7 +415,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
           num(x, "cm", 1, [M(((m * GZ) / Kw) * 100, z ? "Pri zaporedni vezavi se seštevajo obratne vrednosti koeficientov." : "Pri vzporedni vezavi se koeficienta seštejeta."), M((m * GZ) / K, "Rezultat je v metrih; pretvori ga v centimetre.")]),
           "Najprej izračunaj prožnostni koeficient vezave, nato raztezek pod težo uteži.",
           G, ["x"], [z ? "k = \\dfrac{k_1\\,k_2}{k_1 + k_2}" : "k = k_1 + k_2", "x = \\dfrac{m\\,g}{k}"],
-          [`$k ${res(K, 2, "N/m")}$`, `$x = \\dfrac{m\\,g}{k} = \\dfrac{${tx(m * GZ, 3)}\\ \\mathrm{N}}{${tx(K, 2)}\\ \\mathrm{N/m}} ${res(x / 100, 4, "m")}$`, `$x ${res(x, 1, "cm")}$`],
+          [`$k ${res(K, kK, "N/m")}$`, `$x = \\dfrac{m\\,g}{k} = \\dfrac{${tx(m * GZ, 3)}\\ \\mathrm{N}}{${tx(K, kK)}\\ \\mathrm{N/m}} ${res(x / 100, mestaZa(x / 100, 4, (y) => y * 100, 1), "m")}$`, `$x ${res(x, 1, "cm")}$`],
         );
       }
       if (k === 1) {
@@ -533,7 +535,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
           "Skozi obe plasti teče enak toplotni tok; razmerja d/λ (toplotni upori) se seštejeta.",
           G, [askRatio ? "\\dfrac{P_0}{P}" : "P"],
           ["P = \\dfrac{S\\,\\Delta T}{\\dfrac{d_1}{\\lambda_1} + \\dfrac{d_2}{\\lambda_2}}", ...(askRatio ? ["P_0 = \\dfrac{\\lambda_1\\,S\\,\\Delta T}{d_1}"] : [])],
-          [`$\\dfrac{d_1}{\\lambda_1} = \\dfrac{${tx(d1 / 100)}}{0{,}6} ${res(d1 / 100 / 0.6, kR, "m²\\,K/W")}$, $\\dfrac{d_2}{\\lambda_2} = \\dfrac{${tx(d2 / 100)}}{0{,}035} ${res(d2 / 100 / 0.035, kR, "m²\\,K/W")}$`, `$P = \\dfrac{${S} \\cdot ${dT}}{${tx(R, kR)}}\\ \\mathrm{W} ${res(P, k, "W")}$`, ...(askRatio ? [`$P_0 = \\dfrac{0{,}6 \\cdot ${S} \\cdot ${dT}}{${tx(d1 / 100)}}\\ \\mathrm{W} ${res(P0, k, "W")}$`, `$\\dfrac{P_0}{P} ${res(P0 / P, 1, "")}$`] : [])],
+          [`$\\dfrac{d_1}{\\lambda_1} = \\dfrac{${tx(d1 / 100)}}{0{,}6} ${res(d1 / 100 / 0.6, kR, "m²\\,K/W")}$, $\\dfrac{d_2}{\\lambda_2} = \\dfrac{${tx(d2 / 100)}}{0{,}035} ${res(d2 / 100 / 0.035, kR, "m²\\,K/W")}$`, `$P = \\dfrac{${S} \\cdot ${dT}}{${tx(R, kR)}}\\ \\mathrm{W} ${res(P, k, "W")}$`, ...(askRatio ? [`$P_0 = \\dfrac{0{,}6 \\cdot ${S} \\cdot ${dT}}{${tx(d1 / 100)}}\\ \\mathrm{W} ${res(P0, mestaIzpisa(P0, 0, k), "W")}$`, `$\\dfrac{P_0}{P} ${res(P0 / P, 1, "")}$`] : [])],
         );
       }
       if (k === 1) {
@@ -555,7 +557,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
         num(d, "cm", 1, [M(d / 100, "Rezultat je v metrih; pretvori ga v centimetre."), M((P / (lam * S * dT)) * 100, "Debelina je v števcu ulomka: d = λ S ΔT / P.")]),
         "Iz enačbe za toplotni tok izrazi debelino.",
         G, ["d"], "d = \\dfrac{\\lambda\\,S\\,\\Delta T}{P}",
-        [`$d = \\dfrac{0{,}035 \\cdot ${S} \\cdot ${dT}}{${P}}\\ \\mathrm{m} ${res(d / 100, 4, "m")}$`, `$d ${res(d, 1, "cm")}$`],
+        [`$d = \\dfrac{0{,}035 \\cdot ${S} \\cdot ${dT}}{${P}}\\ \\mathrm{m} ${res(d / 100, mestaZa(d / 100, 4, (y) => y * 100, 1), "m")}$`, `$d ${res(d, 1, "cm")}$`],
       );
     },
   },
@@ -864,7 +866,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
           num(t, "", 2, [M(a * a, "Po 3. Keplerjevem zakonu je t₀² sorazmeren z a³, torej t₀ = a^(3/2)."), M(a ** (2 / 3), "Obrnil si eksponent: t₀ = a^(3/2).")]),
           "Za telesa okoli Sonca velja t₀² / a³ = konst. V letih in astronomskih enotah je konstanta 1.",
           G, ["t_0"], "\\dfrac{t_0^2}{a^3} = \\dfrac{(1\\ \\text{leto})^2}{(1\\ \\text{a. e.})^3}",
-          [`$t_0^2 = a^3 = ${tx(a)}^3 ${res(a ** 3, mest, "")}$`, `$t_0 = \\sqrt{${tx(a ** 3, mest)}} ${res(t, 2, "")}$ let`],
+          [`$t_0^2 = a^3 = ${tx(a)}^3 ${res(a ** 3, mest, "")}$`, `$t_0 = \\sqrt{${tx(a ** 3, mest)}} ${res(t, 2, "")}$ leta`],
         );
       }
       if (level === 1 && k === 1) {
@@ -995,7 +997,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
             num(j, "MW/m²", 1, [M(j * 1000, "1 MW = 10⁶ W, ne 10³ W."), M((SIG * T0 ** 3) / 1e6, "Gostota je sorazmerna s četrto potenco temperature.")], { unitAlternatives: ["MW/m2"] }),
             "Uporabi Stefanov zakon j = σT⁴.",
             G, ["j"], "j = \\sigma\\,T^4",
-            [`$j = 5{,}67 \\cdot 10^{-8} \\cdot ${T0}^4\\ \\mathrm{W/m^2} \\approx ${sci3(j * 1e6).t}\\ \\mathrm{W/m^2}$`, `$j ${res(j, 1, "MW/m²")}$`],
+            [`$j = 5{,}67 \\cdot 10^{-8} \\cdot ${T0}^4\\ \\mathrm{W/m^2} \\approx ${sci3(j * 1e6, mestaPot(j * 1e6, 2, (y) => y / 1e6, 1)).t}\\ \\mathrm{W/m^2}$`, `$j ${res(j, 1, "MW/m²")}$`],
           );
         }
         if (k === 2) {
@@ -1223,6 +1225,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
         ["P4O10", "P_4O_{10} + 6\\,H_2O \\rightarrow 4\\,H_3PO_4", "H3PO4", 4],
       ];
       const [ox, eqn, prod, kf] = r.pick(RX), m = r.int(4, 60) / 2, Mo = molar(ox), Mp = molar(prod), mp = (m / Mo) * kf * Mp;
+      const d = mestaVerige(m / Mo, kf, 4, (y) => y * Mp, 2);
       const els = [...new Set([...Object.keys(atoms(ox)), ...Object.keys(atoms(prod))])];
       const G = [dat(`m(${ftex(ox)})`, tx(m), "g"), ...arList(els)];
       return T(
@@ -1230,7 +1233,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
         num(mp, "g", 2, [M((m / Mo) * Mp, "Upoštevaj množinsko razmerje iz enačbe."), M(m, "Masa produkta ni enaka masi oksida; računaj z množino.")]),
         "Maso oksida pretvori v množino, z razmerjem iz enačbe izračunaj množino produkta in jo pretvori v maso.",
         G, [`m(${ftex(prod)})`], ["n = \\dfrac{m}{M}", `n(${ftex(prod)}) = ${kf > 1 ? kf : ""}\\,n(${ftex(ox)})`],
-        [molarSteps(ox), molarSteps(prod), `$n(${ftex(ox)}) = \\dfrac{${tx(m)}}{${tx(Mo, 2)}}\\ \\mathrm{mol} ${res(m / Mo, 4, "mol")}$`, `$n(${ftex(prod)}) = ${kf} \\cdot ${tx(m / Mo, 4)}\\ \\mathrm{mol} ${res((m / Mo) * kf, 4, "mol")}$`, `$m = n\\,M ${res(mp, 2, "g")}$`],
+        [molarSteps(ox), molarSteps(prod), `$n(${ftex(ox)}) = \\dfrac{${tx(m)}}{${tx(Mo, 2)}}\\ \\mathrm{mol} ${res(m / Mo, d, "mol")}$`, `$n(${ftex(prod)}) = ${kf} \\cdot ${tx(m / Mo, d)}\\ \\mathrm{mol} ${res((m / Mo) * kf, d, "mol")}$`, `$m = n\\,M = ${tx((m / Mo) * kf, d)} \\cdot ${tx(Mp, 2)}\\ \\mathrm{g} ${res(mp, 2, "g")}$`],
       );
     },
   },
@@ -1338,36 +1341,33 @@ export const DODATNE_VRZELI_FIZ_KEM = [
         const els = askV ? ["K", Y] : ["K", Y];
         const G = [dat(`m(\\mathrm{K${Y}})`, tx(m), "g"), ...arList(els), ...(askV ? [VM_DAT] : [])];
         const ans = askV ? (n / 2) * VM : (n / 2) * 2 * AR[Y];
-        const mest = mestaZa(n / 2, 4, (x) => (x * ans) / (n / 2), 2);
         return T(
           `Raztopina vsebuje ${$(G[0])} kalijevega ${Y === "Br" ? "bromida" : "jodida"}. Uvajamo ${X === "Cl" ? "klor" : "brom"}: $\\mathrm{${X}_2 + 2\\,K${Y} \\rightarrow 2\\,K${X} + ${Y}_2}$. ${askV ? "Kolikšna prostornina klora (pri normalnih pogojih) je potrebna za popolno reakcijo?" : `Koliko gramov ${Y === "Br" ? "broma" : "joda"} nastane?`} Uporabi ${arText(els)}${askV ? ` in ${$(dat("V_{\\text{m}}", "22{,}4", "L/mol"))}` : ""}.${zaok(2)}`,
           num(ans, askV ? "L" : "g", 2, [M(askV ? n * VM : n * 2 * AR[Y], `Iz enačbe: 2 mol K${Y} ustrezata 1 mol ${askV ? "Cl₂" : `${Y}₂`}, zato množino K${Y} deliš z 2.`), M(askV ? NaN : (n / 2) * AR[Y], `Molekula ${Y}₂ ima dva atoma: M = 2 A_r.`)]),
           "Maso soli pretvori v množino in uporabi razmerje iz enačbe (2 : 1).",
           G, [askV ? "V(\\mathrm{Cl_2})" : `m(\\mathrm{${Y}_2})`], ["n = \\dfrac{m}{M}", askV ? "V = n\\,V_{\\text{m}}" : "m = n\\,M"],
-          [molarSteps(`K${Y}`), `$n(\\mathrm{K${Y}}) = \\dfrac{${tx(m)}}{${tx(MKY, 2)}}\\ \\mathrm{mol} ${res(n, mest, "mol")}$`, `$n(\\mathrm{${askV ? X : Y}_2}) = \\tfrac{1}{2}\\,n(\\mathrm{K${Y}}) ${res(n / 2, mest, "mol")}$`, askV ? `$V = ${tx(n / 2, mest)} \\cdot 22{,}4\\ \\mathrm{L} ${res(ans, 2, "L")}$` : `$m = ${tx(n / 2, mest)} \\cdot ${tx(2 * AR[Y], 2)}\\ \\mathrm{g} ${res(ans, 2, "g")}$`],
+          [molarSteps(`K${Y}`), `$n(\\mathrm{K${Y}}) = \\dfrac{${tx(m)}}{${tx(MKY, 2)}}\\ \\mathrm{mol} ${res(n, 4, "mol")}$`, `$n(\\mathrm{${askV ? X : Y}_2}) = \\tfrac{1}{2}\\,n(\\mathrm{K${Y}}) ${res(n / 2, 4, "mol")}$`, askV ? `$V = \\dfrac{${tx(m)}}{2 \\cdot ${tx(MKY, 2)}} \\cdot 22{,}4\\ \\mathrm{L} ${res(ans, 2, "L")}$` : `$m = \\dfrac{${tx(m)}}{2 \\cdot ${tx(MKY, 2)}} \\cdot ${tx(2 * AR[Y], 2)}\\ \\mathrm{g} ${res(ans, 2, "g")}$`],
         );
       }
       if (k === 1) {
         const [s] = r.pick([["Na"], ["K"]]), V = r.int(5, 60) / 10, n = V / VM, f = `${s}Cl`, Mf = molar(f), m = 2 * n * Mf;
-        const mest = mestaVerige(n, 2, 4, (x) => x * Mf, 2);
         const G = [dat("V(\\mathrm{Cl_2})", tx(V), "L"), VM_DAT, ...arList([s, "Cl"])];
         return T(
           `${s === "Na" ? "Natrij" : "Kalij"} gori v kloru: $\\mathrm{2\\,${s} + Cl_2 \\rightarrow 2\\,${s}Cl}$. Pri reakciji se porabi ${$(G[0])} klora (normalni pogoji). Koliko gramov soli nastane? Uporabi ${$(G[1])}, ${arText([s, "Cl"])}.${zaok(2)}`,
           num(m, "g", 2, [M(n * Mf, "Iz enega mola klora nastaneta dva mola soli."), M(V * Mf, "Prostornino plina najprej pretvori v množino: n = V/V_m.")]),
           "Prostornino klora pretvori v množino, upoštevaj razmerje 1 : 2 in izračunaj maso soli.",
           G, [`m(\\mathrm{${f}})`], ["n = \\dfrac{V}{V_{\\text{m}}}", `n(\\mathrm{${f}}) = 2\\,n(\\mathrm{Cl_2})`],
-          [`$n(\\mathrm{Cl_2}) = \\dfrac{${tx(V)}}{22{,}4}\\ \\mathrm{mol} ${res(n, mest, "mol")}$`, `$n(\\mathrm{${f}}) = 2 \\cdot ${tx(n, mest)}\\ \\mathrm{mol} ${res(2 * n, mest, "mol")}$`, molarSteps(f), `$m = ${tx(2 * n, mest)} \\cdot ${tx(Mf, 2)}\\ \\mathrm{g} ${res(m, 2, "g")}$`],
+          [`$n(\\mathrm{Cl_2}) = \\dfrac{${tx(V)}}{22{,}4}\\ \\mathrm{mol} ${res(n, 4, "mol")}$`, `$n(\\mathrm{${f}}) = 2\\,n(\\mathrm{Cl_2}) ${res(2 * n, 4, "mol")}$`, molarSteps(f), `$m = 2 \\cdot \\dfrac{${tx(V)}}{22{,}4} \\cdot ${tx(Mf, 2)}\\ \\mathrm{g} ${res(m, 2, "g")}$`],
         );
       }
       const [s, n] = r.pick(ALK), V = r.int(5, 60) / 10, nH = V / VM, m = 2 * nH * AR[s];
-      const mest = mestaVerige(nH, 2, 4, (x) => x * AR[s], 2);
       const G = [dat("V(\\mathrm{H_2})", tx(V), "L"), VM_DAT, dat(`A_r(\\mathrm{${s}})`, tx(AR[s], 2), "")];
       return T(
         `Pri reakciji ${n === "litij" ? "litija" : n === "natrij" ? "natrija" : "kalija"} z vodo smo zbrali ${$(G[0])} vodika (normalni pogoji): $\\mathrm{2\\,${s} + 2\\,H_2O \\rightarrow 2\\,${s}OH + H_2}$. Koliko gramov kovine je zreagiralo? Uporabi ${$(G[1])} in $${G[2]}$.${zaok(2)}`,
         num(m, "g", 2, [M(nH * AR[s], "Za en mol vodika potrebuješ dva mola kovine."), M(V * AR[s], "Prostornino plina najprej pretvori v množino.")]),
         "Prostornino vodika pretvori v množino in uporabi razmerje iz enačbe.",
         G, [`m(\\mathrm{${s}})`], ["n = \\dfrac{V}{V_{\\text{m}}}", `n(\\mathrm{${s}}) = 2\\,n(\\mathrm{H_2})`],
-        [`$n(\\mathrm{H_2}) = \\dfrac{${tx(V)}}{22{,}4}\\ \\mathrm{mol} ${res(nH, mest, "mol")}$`, `$n(\\mathrm{${s}}) = 2\\,n(\\mathrm{H_2}) ${res(2 * nH, mest, "mol")}$`, `$m = ${tx(2 * nH, mest)} \\cdot ${tx(AR[s], 2)}\\ \\mathrm{g} ${res(m, 2, "g")}$`],
+        [`$n(\\mathrm{H_2}) = \\dfrac{${tx(V)}}{22{,}4}\\ \\mathrm{mol} ${res(nH, 4, "mol")}$`, `$n(\\mathrm{${s}}) = 2\\,n(\\mathrm{H_2}) ${res(2 * nH, 4, "mol")}$`, `$m = 2 \\cdot \\dfrac{${tx(V)}}{22{,}4} \\cdot ${tx(AR[s], 2)}\\ \\mathrm{g} ${res(m, 2, "g")}$`],
       );
     },
   },

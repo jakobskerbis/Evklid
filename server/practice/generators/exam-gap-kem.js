@@ -272,7 +272,7 @@ const exgPolymers = {
       const y = r.pick([80, 85, 90, 95, 100]);
       const theo = (m / 146) * 226;
       const act = (theo * y) / 100;
-      const [kt, kn] = [mestaZa(theo, 2, (x) => (x * y) / 100, 2), mestaZa(m / 146, 4, (x) => x * 226, 2)];
+      const kt = mestaZa(theo, 2, (x) => (x * y) / 100, 2), kn = mestaZa(m / 146, 4, (x) => x * 226, kt);
       return task({
         text: L(`Nylon-6,6 is made from adipic acid (M = 146 g/mol) and excess hexamethylenediamine. The repeating unit $\\mathrm{C_{12}H_{22}N_2O_2}$ has M = 226 g/mol. What mass of nylon-6,6, in kg, is obtained from ${m} kg of adipic acid if the yield is ${y}%?${RT(act, 2, lang)}`, `नायलॉन-6,6 ऐडिपिक अम्ल (M = 146 g/mol) और आधिक्य में हेक्सामेथिलीनडाइऐमीन से बनता है। पुनरावर्ती इकाई $\\mathrm{C_{12}H_{22}N_2O_2}$ का M = 226 g/mol है। यदि लब्धि ${y}% हो, तो ${m} kg ऐडिपिक अम्ल से कितने kg नायलॉन-6,6 प्राप्त होगा?${RT(act, 2, lang)}`),
         answer: numM(act, 2, [[(m / 146) * 262 * (y / 100), L("Two water molecules (36 g/mol) leave per repeating unit: use 226, not 146 + 116.", "हर पुनरावर्ती इकाई पर दो जल अणु (36 g/mol) निकलते हैं: 146 + 116 नहीं, 226 लीजिए।")], ...(y < 100 ? [[theo, L(`Only ${y}% of the theoretical mass is obtained.`, `सैद्धांतिक द्रव्यमान का केवल ${y}% प्राप्त होता है।`)]] : []), [m * (y / 100), L("Convert through moles: 1 mol adipic acid gives 1 mol of repeating units.", "मोल के माध्यम से बदलिए: 1 mol ऐडिपिक अम्ल से 1 mol पुनरावर्ती इकाई बनती है।")]]),

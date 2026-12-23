@@ -1,7 +1,7 @@
 // Tekmovalne naloge iz fizike (Stefanovo priznanje, fizikalna olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi.
 import { NAMES, g, nOf, verbOf } from "../rng.js";
-import { dodatnaMesta, mestaZa } from "../mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaZa } from "../mesta.js";
 import { tx, qty, dat, res, korak, num, roundHalfUp, withMistakes, zaokrozi } from "./tek-util.js";
 
 const OS = (slug) => `FIZ-TEK-OS/${slug}`;
@@ -127,28 +127,26 @@ export const TEK_FIZ = [
         // Prvi odpelje iz A ob 0, drugi iz B proti A čez dt.
         const t = (d + v2 * dt) / (v1 + v2);
         if (t <= dt) return null;
-        const k = mestaZa(t, 3, (x) => v1 * x, 1);
         return {
           text: `Kraja A in B sta ${d} km narazen. Iz A proti B odpelje avto s hitrostjo ${v1} km/h. ${tx(dt)} h pozneje odpelje iz B proti A tovornjak s hitrostjo ${v2} km/h. Koliko kilometrov od A se srečata? Zaokroži na eno decimalko.`,
           answer: num(v1 * t, "km", 1),
           hint: "Ko tovornjak štarta, je avto že prevozil del poti. Nato se razdalja med njima zmanjšuje s hitrostjo $v_1 + v_2$.",
           data: { given: [dat("d", d, "km"), dat("v_1", v1, "km/h"), dat("v_2", v2, "km/h"), dat("\\Delta t", tx(dt), "h")], find: ["x"] },
           formula: ["v_1 t + v_2 (t - \\Delta t) = d", "x = v_1 t"],
-          solution: `$${v1}t + ${v2}(t - ${tx(dt)}) = ${d}$, torej $t = \\dfrac{${d} + ${v2} \\cdot ${tx(dt)}}{${v1} + ${v2}} ${res(t, k, "h")}$.\n$x = v_1 t = ${v1} \\cdot ${tx(t, Math.abs(t - roundHalfUp(t, k)) < 1e-9 ? null : k)} ${res(v1 * t, 1, "km")}$.`,
+          solution: `$${v1}t + ${v2}(t - ${tx(dt)}) = ${d}$, torej $t = \\dfrac{${d} + ${v2} \\cdot ${tx(dt)}}{${v1} + ${v2}} ${res(t, 3, "h")}$.\n$x = v_1 t = ${v1} \\cdot \\dfrac{${tx(d + v2 * dt)}}{${v1 + v2}} ${res(v1 * t, 1, "km")}$.`,
         };
       }
       const d = r.int(6, 30), t1 = r.dec(0.5, 2, 1), vr = r.dec(0.5, 3, 1);
       const vc = d / t1 - vr;
       if (vc <= vr + 1) return null;
       const t2 = d / (vc - vr);
-      const k = mestaZa(vc, 3, (x) => d / (x - vr), 2);
       return {
         text: `Čoln pluje ${d} km po reki navzdol in za to porabi ${tx(t1)} h. Reka teče s hitrostjo ${Q(vr, "km/h")}. Koliko časa potrebuje za pot nazaj (proti toku) z enako hitrostjo glede na vodo? Zaokroži na dve decimalki.`,
         answer: num(t2, "h", 2),
         hint: "Po toku je hitrost glede na breg $v_c + v_r$, proti toku $v_c - v_r$. Iz prve vožnje izračunaj $v_c$.",
         data: { given: [dat("d", d, "km"), dat("t_1", tx(t1), "h"), dat("v_r", tx(vr), "km/h")], find: ["t_2"] },
         formula: ["v_c + v_r = \\dfrac{d}{t_1}", "t_2 = \\dfrac{d}{v_c - v_r}"],
-        solution: `$v_c + v_r = \\dfrac{${d}}{${tx(t1)}} = ${tx(d / t1, k)}$ km/h, $v_c = ${tx(vc, k)}$ km/h.\n$t_2 = \\dfrac{${d}}{${tx(vc, k)} - ${tx(vr)}} ${res(t2, 2, "h")}$.`,
+        solution: `$v_c + v_r = \\dfrac{${d}}{${tx(t1)}} ${res(d / t1, 3, "km/h")}$, $v_c ${res(vc, 3, "km/h")}$.\n$t_2 = \\dfrac{d}{\\frac{d}{t_1} - 2 v_r} = \\dfrac{${d}}{\\frac{${d}}{${tx(t1)}} - 2 \\cdot ${tx(vr)}} ${res(t2, 2, "h")}$.`,
       };
     },
   },
@@ -192,7 +190,7 @@ export const TEK_FIZ = [
         hint: `Vsak gibljivi škripec idealno razpolovi potrebno silo. Zaradi trenja je sila večja: deli z izkoristkom.`,
         data: { given: [dat("m", m, "kg"), `n = ${n}`, `\\eta = ${eta}\\ \\%`, GDAT], find: ["F"] },
         formula: "F = \\dfrac{m g}{2^n \\, \\eta}",
-        solution: `$F_g = ${m} \\cdot 9{,}81 = ${tx(m * G, 2)}$ N, idealno $F_0 = \\dfrac{F_g}{${2 ** n}} = ${tx((m * G) / 2 ** n, k)}$ N.\n$F = \\dfrac{F_0}{\\eta} = \\dfrac{${tx((m * G) / 2 ** n, k)}}{${tx(eta / 100)}} ${res(F, 1, "N")}$.`,
+        solution: `$F_g = ${m} \\cdot 9{,}81 ${res(m * G, 2, "N")}$, idealno $F_0 = \\dfrac{F_g}{${2 ** n}} ${res((m * G) / 2 ** n, k, "N")}$.\n$F = \\dfrac{F_0}{\\eta} = \\dfrac{${tx((m * G) / 2 ** n, k)}}{${tx(eta / 100)}} ${res(F, 1, "N")}$.`,
       };
     },
   },
@@ -385,7 +383,7 @@ export const TEK_FIZ = [
         hint: "Najprej z enačbo leče izračunaj razdaljo slike $b$, nato povečavo $\\dfrac{S}{P} = \\dfrac{b}{a}$.",
         data: { given: [dat("P", tx(P), "cm"), dat("a", a, "cm"), dat("f", f, "cm")], find: ["S"] },
         formula: ["\\dfrac{1}{f} = \\dfrac{1}{a} + \\dfrac{1}{b}", "\\dfrac{S}{P} = \\dfrac{b}{a}"],
-        solution: `$b = \\dfrac{${a} \\cdot ${f}}{${a - f}} = ${tx(b, k)}$ cm.\n$S = P \\cdot \\dfrac{b}{a} = ${tx(P)} \\cdot \\dfrac{${tx(b, k)}}{${a}} ${res(S, 2, "cm")}$.`,
+        solution: `$b = \\dfrac{${a} \\cdot ${f}}{${a - f}} = ${tx(b, k)}$ cm.\n$S = P \\cdot \\dfrac{b}{a} = ${tx(P)} \\cdot ${Math.abs(roundHalfUp((P * roundHalfUp(b, k)) / a, 2) - roundHalfUp(S, 2)) < 1e-9 ? `\\dfrac{${tx(b, k)}}{${a}}` : `\\dfrac{${f}}{${a - f}}`} ${res(S, 2, "cm")}$.`,
       };
     },
   },
@@ -729,7 +727,7 @@ export const TEK_FIZ = [
         hint: "Čas leta dobiš iz navpične enačbe $0 = h + v_0 \\sin\\alpha \\, t - \\tfrac{1}{2} g t^2$ (pozitivna rešitev).",
         data: { given: [dat("h", tx(h), "m"), dat("v_0", v, "m/s"), `\\alpha = ${a}^\\circ`, GDAT], find: ["D"] },
         formula: ["0 = h + v_0 \\sin\\alpha \\, t - \\tfrac{1}{2} g t^2", "D = v_0 \\cos\\alpha \\, t"],
-        solution: `$v_y = ${tx(vy, k)}$ m/s, $v_x = ${tx(vx, k)}$ m/s.\n$t = \\dfrac{v_y + \\sqrt{v_y^2 + 2gh}}{g} = ${tx(t, k)}$ s.\n$D = v_x t = ${tx(vx, k)} \\cdot ${tx(t, k)} ${res(vx * t, 2, "m")}$.`,
+        solution: `$v_y = ${tx(vy, mestaIzpisa(vy, 3, k))}$ m/s, $v_x = ${tx(vx, mestaIzpisa(vx, 3, k))}$ m/s.\n$t = \\dfrac{v_y + \\sqrt{v_y^2 + 2gh}}{g} = ${tx(t, mestaIzpisa(t, 3, k))}$ s.\n$D = v_x t = ${tx(vx, mestaIzpisa(vx, 3, k))} \\cdot ${tx(t, mestaIzpisa(t, 3, k))} ${res(vx * t, 2, "m")}$.`,
       };
     },
   },
@@ -977,7 +975,7 @@ export const TEK_FIZ = [
           hint: "Pri stalnem tlaku je delo $A = p\\Delta V = nR\\Delta T$. Prvi zakon: $Q = \\Delta W_n + A$.",
           data: { given: [`n = ${tx(n)}\\ \\mathrm{mol}`, dat("\\Delta T", dT, "K"), dat("R", "8{,}31", "J/(mol\\,K)")], find: [askW ? "A" : "Q"] },
           formula: ["A = p \\Delta V = n R \\Delta T", "\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "Q = \\Delta W_n + A"],
-          solution: `$A = ${tx(n)} \\cdot 8{,}31 \\cdot ${dT} = ${tx(W, k)}$ J, $\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(W, k)} = ${tx(1.5 * W, k)}$ J.\n${askW ? `$A ${res(W, 0, "J")}$` : `$Q = ${tx(1.5 * W, k)} + ${tx(W, k)} ${res(Q, 0, "J")}$`}.`,
+          solution: `$A = ${tx(n)} \\cdot 8{,}31 \\cdot ${dT} ${askW ? res(W, 0, "J") : `${res(W, k, "J")}$, $\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(W, k)} ${res(1.5 * W, k, "J")}$.\n$Q = ${tx(1.5 * W, k)} + ${tx(W, k)} ${res(Q, 0, "J")}`}$.`,
         };
       }
       const T1 = r.int(400, 900), T2 = r.int(270, 350), Q1 = r.int(1, 50);

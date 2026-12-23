@@ -885,7 +885,7 @@ const GENS = [
           hint: "Največji kot leži nasproti najdaljše stranice. Iz kosinusnega izreka izrazi njegov kosinus.",
           data: { given: [`a = ${a}\\ \\mathrm{${unit}}`, `b = ${b}\\ \\mathrm{${unit}}`, `c = ${c}\\ \\mathrm{${unit}}`], find: ["\\text{največji kot}"] },
           formula: "\\cos\\gamma = \\dfrac{a^2 + b^2 - c^2}{2ab}",
-          solution: `Najdaljša stranica je $${big}\\ \\mathrm{${unit}}$, nasproti nje leži največji kot $\\varphi$.\n$\\cos\\varphi = \\dfrac{${p}^2 + ${q}^2 - ${big}^2}{2 \\cdot ${p} \\cdot ${q}} = ${ft(p * p + q * q - big * big, 2 * p * q)} \\approx ${tx(cosG, 4)}$\n$\\varphi \\approx ${tx(G, 1)}^\\circ$`,
+          solution: `Najdaljša stranica je $${big}\\ \\mathrm{${unit}}$, nasproti nje leži največji kot $\\varphi$.\n$\\cos\\varphi = \\dfrac{${p}^2 + ${q}^2 - ${big}^2}{2 \\cdot ${p} \\cdot ${q}} = ${ft(p * p + q * q - big * big, 2 * p * q)} \\approx ${tx(cosG, mestaZa(cosG, 4, (y) => (Math.acos(y) * 180) / Math.PI, 1))}$\n$\\varphi \\approx ${tx(G, 1)}^\\circ$`,
         };
       }
       if (t === 1) {
@@ -1123,7 +1123,7 @@ const GENS = [
             hint: "Kosinus kota je skalarni produkt, deljen s produktom dolžin.",
             data: { given: [`\\vec a = ${vt(a)}`, `\\vec b = ${vt(b)}`], find: ["\\varphi"] },
             formula: "\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a||\\vec b|}",
-            solution: `$\\vec a \\cdot \\vec b = ${d}$, $|\\vec a| = \\sqrt{${dot(a, a)}}$, $|\\vec b| = \\sqrt{${dot(b, b)}}$\n$\\cos\\varphi = \\dfrac{${d}}{\\sqrt{${dot(a, a)}} \\cdot \\sqrt{${dot(b, b)}}} \\approx ${tx(d / (norm(a) * norm(b)), 4)}$\n$\\varphi \\approx ${tx(phi, 1)}^\\circ$`,
+            solution: `$\\vec a \\cdot \\vec b = ${d}$, $|\\vec a| = \\sqrt{${dot(a, a)}}$, $|\\vec b| = \\sqrt{${dot(b, b)}}$\n$\\cos\\varphi = \\dfrac{${d}}{\\sqrt{${dot(a, a)}} \\cdot \\sqrt{${dot(b, b)}}} \\approx ${tx(d / (norm(a) * norm(b)), mestaZa(d / (norm(a) * norm(b)), 4, (y) => (Math.acos(y) * 180) / Math.PI, 1))}$\n$\\varphi \\approx ${tx(phi, 1)}^\\circ$`,
           };
         }
         const A = rv(2, -4, 4);
@@ -1141,7 +1141,7 @@ const GENS = [
           hint: "Kot pri $A$ je kot med vektorjema $\\vec{AB}$ in $\\vec{AC}$.",
           data: { given: [`A = ${vt(A)}`, `B = ${vt(B)}`, `C = ${vt(Cc)}`], find: ["\\angle BAC"] },
           formula: "\\cos\\alpha = \\dfrac{\\vec{AB} \\cdot \\vec{AC}}{|\\vec{AB}||\\vec{AC}|}",
-          solution: `$\\vec{AB} = ${vt(u)}$, $\\vec{AC} = ${vt(v)}$\n$\\cos\\alpha = \\dfrac{${d}}{\\sqrt{${dot(u, u)}} \\cdot \\sqrt{${dot(v, v)}}} \\approx ${tx(d / (norm(u) * norm(v)), 4)}$\n$\\alpha \\approx ${tx(phi, 1)}^\\circ$`,
+          solution: `$\\vec{AB} = ${vt(u)}$, $\\vec{AC} = ${vt(v)}$\n$\\cos\\alpha = \\dfrac{${d}}{\\sqrt{${dot(u, u)}} \\cdot \\sqrt{${dot(v, v)}}} \\approx ${tx(d / (norm(u) * norm(v)), mestaZa(d / (norm(u) * norm(v)), 4, (y) => (Math.acos(y) * 180) / Math.PI, 1))}$\n$\\alpha \\approx ${tx(phi, 1)}^\\circ$`,
         };
       }
       const t = r.int(0, 2);
@@ -3747,7 +3747,7 @@ const GENS = [
         hint: "Uporabi zakon razpada $N = N_0 \\left(\\frac{1}{2}\\right)^{t/T}$ in logaritmiraj.",
         data: { given: [`T = ${Th}`, `\\dfrac{N}{N_0} = ${pct}\\ \\%`], find: ["t"] },
         formula: ["N = N_0 \\left(\\dfrac{1}{2}\\right)^{t/T}", "t = T \\cdot \\dfrac{\\log(N_0/N)}{\\log 2}"],
-        solution: `$${tx(pct / 100)} = \\left(\\dfrac{1}{2}\\right)^{t/${Th}}$\n$\\dfrac{t}{${Th}} = \\dfrac{\\log ${tx(100 / pct)}}{\\log 2} ${ap(Math.log(100 / pct) / Math.LN2, 4)} ${tx(roundHalfUp(Math.log(100 / pct) / Math.LN2, 4))}$\n$t ${ap(tt, 1)} ${tx(tt, 1)}$ ${sub[1] === "dni" ? "dni" : sub[1] === "let" ? "let" : "ur"}`,
+        solution: `$${tx(pct / 100)} = \\left(\\dfrac{1}{2}\\right)^{t/${Th}}$\n$\\dfrac{t}{${Th}} = \\dfrac{\\log ${tx(100 / pct)}}{\\log 2} ${ap(Math.log(100 / pct) / Math.LN2, 4)} ${tx(roundHalfUp(Math.log(100 / pct) / Math.LN2, 4))}$\n$t ${ap(tt, 1)} ${tx(tt, 1)}$ ${sub[1] === "dni" ? "dneva" : sub[1] === "let" ? "leta" : "ure"}`,
       };
     },
   },

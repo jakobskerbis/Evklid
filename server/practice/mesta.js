@@ -20,3 +20,10 @@ export function zaokPot(x, d) {
   return roundHalfUp(x / n, d) * n;
 }
 export const mestaPot = (x, od, f, d) => od + dodatnaMesta((e) => f(zaokPot(x, od + e)), f(x), d);
+// Dodatna mesta brez odvečnih končnih ničel: koliko decimalk (vsaj od, največ d) pokaže x, če jih druga vrednost v računu
+// potrebuje d (27,500 ob 172,788 in ne 27,5000).
+export function mestaIzpisa(x, od, d) {
+  let m = d;
+  while (m > od && Math.abs(roundHalfUp(x, m - 1) - roundHalfUp(x, d)) < 1e-12) m -= 1;
+  return m;
+}

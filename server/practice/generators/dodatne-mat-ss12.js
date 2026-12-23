@@ -3295,13 +3295,14 @@ export const DODATNE_MAT_SS12 = [
           const a = r.dec(2, 15, 1);
           const other = hyp ? roundHalfUp(a + r.dec(1, 15, 1), 1) : r.dec(2, 15, 1);
           const v = hyp ? asin(a / other) : atan(a / other);
+          const k = mestaZa(a / other, 4, hyp ? asin : atan, 1);
           return T({
             text: `${TRI} merita ${hyp ? "kateta $a = " + tx(a) + "\\ \\mathrm{cm}$ in hipotenuza $c = " + tx(other) + "\\ \\mathrm{cm}$" : "kateti $a = " + tx(a) + "\\ \\mathrm{cm}$ in $b = " + tx(other) + "\\ \\mathrm{cm}$"}. Koliko meri kot $\\alpha$? Zaokroži na eno decimalko stopinje.`,
             answer: num(v, "°", 1, [[90 - v, "To je kot β; kot α leži nasproti katete a."], hyp ? [atan(a / other), "Razmerje kateta : hipotenuza je sinus, ne tangens."] : [a < other ? asin(a / other) : NaN, "Kateti povezuje tangens; sinus je razmerje kateta : hipotenuza."]]),
             hint: hyp ? "Nasprotna kateta in hipotenuza: uporabi sinus in nato $\\sin^{-1}$." : "Obe kateti: uporabi tangens in nato $\\tan^{-1}$.",
             data: { given: hyp ? [dat("a", tx(a), "cm"), dat("c", tx(other), "cm")] : [dat("a", tx(a), "cm"), dat("b", tx(other), "cm")], find: ["\\alpha"] },
             formula: hyp ? TRIG[0] : TRIG[2],
-            solution: [hyp ? `$\\sin \\alpha = \\dfrac{${tx(a)}}{${tx(other)}} ${eq(a / other, 4)} ${tx(a / other, 4)}$` : `$\\tan \\alpha = \\dfrac{${tx(a)}}{${tx(other)}} ${eq(a / other, 4)} ${tx(a / other, 4)}$`, `$\\alpha ${eq(v, 1)} ${deg(roundHalfUp(v, 1))}$`],
+            solution: [hyp ? `$\\sin \\alpha = \\dfrac{${tx(a)}}{${tx(other)}} ${eq(a / other, k)} ${tx(a / other, k)}$` : `$\\tan \\alpha = \\dfrac{${tx(a)}}{${tx(other)}} ${eq(a / other, k)} ${tx(a / other, k)}$`, `$\\alpha ${eq(v, 1)} ${deg(roundHalfUp(v, 1))}$`],
           });
         }
         if (t === 1) {
@@ -3322,13 +3323,14 @@ export const DODATNE_MAT_SS12 = [
         if (r.next() < 0.5) {
           const h = r.dec(2, 25, 1);
           const v = atan(h / s);
+          const k = mestaZa(h / s, 4, atan, 1);
           return T({
             text: `Drog, visok $${tx(h)}\\ \\mathrm{m}$, meče senco, dolgo $${tx(s)}\\ \\mathrm{m}$. Pod kolikšnim kotom glede na tla padajo sončni žarki? Zaokroži na eno decimalko stopinje.`,
             answer: num(v, "°", 1, [[90 - v, "To je kot med žarkom in drogom; iščemo kot ob tleh."], [atan(s / h), "tan α = višina : senca (nasprotna : priležna kateta)."]]),
             hint: "Drog, senca in sončni žarek tvorijo pravokotni trikotnik. Višina je nasprotna kateta kota ob tleh.",
             data: { given: [dat("h", tx(h), "m"), dat("s", tx(s), "m")], find: ["\\alpha"] },
             formula: "\\tan \\alpha = \\dfrac{h}{s}",
-            solution: [`$\\tan \\alpha = \\dfrac{${tx(h)}}{${tx(s)}} ${eq(h / s, 4)} ${tx(h / s, 4)}$`, `$\\alpha ${eq(v, 1)} ${deg(roundHalfUp(v, 1))}$`],
+            solution: [`$\\tan \\alpha = \\dfrac{${tx(h)}}{${tx(s)}} ${eq(h / s, k)} ${tx(h / s, k)}$`, `$\\alpha ${eq(v, 1)} ${deg(roundHalfUp(v, 1))}$`],
           });
         }
         const al = r.int(20, 70);

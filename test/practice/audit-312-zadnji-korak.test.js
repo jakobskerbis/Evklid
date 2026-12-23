@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GENERATORS, generateTask } from "../../server/practice/index.js";
-import { dodatnaMesta, mestaPot, mestaVerige, mestaZa, zaokPot } from "../../server/practice/mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaPot, mestaVerige, mestaZa, zaokPot } from "../../server/practice/mesta.js";
 import { roundHalfUp } from "../../server/practice/check.js";
 import { razlicice } from "../pomocniki/razlicice.mjs";
 import { vrednost, zadnjiKorak } from "../pomocniki/zadnji-korak.mjs";
@@ -12,11 +12,6 @@ import { vrednost, zadnjiKorak } from "../pomocniki/zadnji-korak.mjs";
 const SEMENA = Number(process.env.EVKLID_SEMENA) || 30;
 const gen = new Map(GENERATORS.map((g) => [g.id, g]));
 const naloga = (g, level, seme, [tema, razred] = [g.topics[0], g.minYear ?? g.maxYear ?? null]) => generateTask(tema, level, seme, g.langs ? "en" : "sl", razred, g.id);
-
-// Znane izjeme: napačen je že sprejeti odgovor, zato ga sprememba rešitve ne more popraviti. 9,075 → 9,07 in 8195,835 → 8195,83
-// (zapis v dvojiškem sestavu); piramida z a = 10 in v = 24 ima v_s = 24,5, ne 26 (trojica [10, 24, 26] v oblike-mat-os.js).
-const IZJEME = new Set(["odstotki 2 212", "mat-ss4-matura-anuitete 2 324"]);
-const izjema = (g, level, seme, t) => IZJEME.has(`${g.id} ${level} ${seme}`) || (g.id === "telesa-druge" && level === 2 && /\$a = 10\\ .*\$v = 24\\ /.test(t.text));
 
 // Po eno seme za vsak generator in raven, kjer je zadnji korak pred popravkom dal nesprejet odgovor (id, raven, seme).
 const POPRAVLJENI = `
@@ -52,6 +47,23 @@ const POPRAVLJENI = `
   tek-kem-organske-os 2 14; tek-kem-ph 3 23; tek-kem-plini 1 24; tek-kem-plini 3 1; tek-kem-poskusi 2 9; tek-kem-ravnotezje 3 98; tek-kem-raztopine 2 20; tek-kem-termokemija 1 9; tek-potenca 3 2
   tek-znacilne-tocke 3 7; uni-boltzmann 3 11; uni-napetost 3 1; uni-ph 3 2; vrz-alkalijske 2 54; vrz-alkalijske 3 4; vrz-biogeni 2 46; vrz-dusikove 2 14; vrz-em-valovanje 2 6; vrz-izmenicni 2 45
   vrz-naprave 3 189; vrz-osoncje 1 69; vrz-osoncje 2 21; vrz-prevajanje 2 2; vrz-prevajanje 3 1; vrz-zvezde 2 27; vrz-zvezde 3 14
+  dod-fiz-ss-coulomb 2 106; dod-fiz-ss-doppler 3 163; dod-fiz-ss-elektricno-polje 1 11; dod-fiz-ss-elektricno-polje 2 8; dod-fiz-ss-elektricno-polje 3 1948; dod-fiz-ss-fotoefekt 3 13
+  dod-fiz-ss-gibalna-kolicina 2 1; dod-fiz-ss-gibalna-kolicina 3 4; dod-fiz-ss-indukcija 2 43; dod-fiz-ss-kineticna-teorija 1 10; dod-fiz-ss-kineticna-teorija 2 17
+  dod-fiz-ss-kondenzator 1 84; dod-fiz-ss-kondenzator 2 486; dod-fiz-ss-krozenje 1 52; dod-fiz-ss-krozenje 2 115; dod-fiz-ss-krozenje 3 10; dod-fiz-ss-lastna-frekvenca 3 102
+  dod-fiz-ss-lece 3 30; dod-fiz-ss-lom-svetlobe 1 3; dod-fiz-ss-lom-svetlobe 2 51; dod-fiz-ss-lom-svetlobe 3 22; dod-fiz-ss-magnetna-sila 2 8; dod-fiz-ss-magnetna-sila 3 2
+  dod-fiz-ss-magnetno-polje 1 7; dod-fiz-ss-magnetno-polje 3 113; dod-fiz-ss-matura-mesane 1 121; dod-fiz-ss-matura-mesane 2 77; dod-fiz-ss-nihanje 2 13; dod-fiz-ss-nihanje 3 4
+  dod-fiz-ss-plinska-enacba 3 6; dod-fiz-ss-prvi-zakon 3 3; dod-fiz-ss-raztezanje 1 87; dod-fiz-ss-raztezanje 2 31; dod-fiz-ss-raztezanje 3 21; dod-fiz-ss-sestavljanje-hitrosti 3 136
+  dod-fiz-ss-sile 3 91; dod-fiz-ss-stojece-vozli 3 622; dod-fiz-ss-toplotni-stroji 1 47; dod-fiz-ss-toplotni-stroji 2 23; dod-fiz-ss-transformator 3 4; dod-fiz-ss-trenje 2 56
+  dod-fiz-ss-valovanje 2 33; dod-fiz-ss-valovna-optika 1 158; dod-fiz-ss-valovna-optika 2 448; dod-fiz-ss-valovna-optika 3 2; dod-fiz-ss-vodoravni-met 3 44
+  dod-kem-ss-1-topnost-raztopin 1 111; dod-kem-ss-4-anorganske-industrija 3 407; dod-kem-ss-4-splosna-ponovitev 2 179; dod-kem-ss-galvanski-cleni-in-elektroliza 2 52
+  dod-kem-ss-sibke-kisline-in-baze 2 76; dod-mat-ss12-kotne-funkcije 2 66; dod-mat-ss34-sinusni-in-kosinusni-izrek 3 91; dod-mat-ss34-skalarni-produkt 2 8; dod-os-prenos-toplote 3 1133
+  exf-optics 1 228; exg-mat-correlation 2 1817; exi-fiz-alternating-current 3 2; exi-fiz-rotational-motion 2 485; exi-fiz-spherical-mirrors 2 116; exi-mat-3d-lines 2 1
+  gim-energija-dop 3 32; gim-mnozina-dop 2 513; gim-nihanje-dop 2 81; gim-sin-kos-izrek-dop 2 793; gim-sin-kos-izrek-dop 3 25; gim-stehiometrija-dop 2 2; gim-stehiometrija-dop 3 47
+  mat-ss4-matura-anuitete 2 324; odstotki 2 212; tek-fiz-plin 2 33; tek-fiz-povprecna-hitrost 2 1847; tek-kem-termokemija 3 37; uni-vektorji 2 2; vrz-periodne-lastnosti 3 10
+  vrz-prevajanje 3 164; vrz-proznost 1 119; vrz-proznost 3 71; vrz-zvezde 1 14; dod-fiz-ss-lastna-frekvenca 2 5218; dod-kem-ss-4-anorganske-industrija 2 5109; gim-krozenje-dop 2 5436
+  dod-kem-ss-4-splosna-ponovitev 2 5510; dod-mat-ss12-kotne-funkcije 3 37; dod-mat-ss12-kotne-funkcije 3 52; dod-mat-ss12-kotne-funkcije 3 132
+  dod-fiz-ss-elektricno-polje 2 20764; dod-fiz-ss-prozni-trki 2 20775; dod-kem-ss-kemijsko-ravnotezje 3 20475; exg-mat-correlation 3 4681; gim-krozenje-dop 3 20710; gim-newton-dop 3 21375
+  gim-nihanje-dop 3 20712; gim-stehiometrija-dop 2 1251; tek-fiz-zrcala-lece 3 20215
 `;
 
 test("AUDIT-312: zadnji prikazani račun da sprejet odgovor pri vseh generatorjih", () => {
@@ -63,7 +75,7 @@ test("AUDIT-312: zadnji prikazani račun da sprejet odgovor pri vseh generatorji
     stevilskih += 1;
     const r = zadnjiKorak(t);
     if (r.verige) preverjenih += 1;
-    if (r.napake.length && !izjema(g, level, seme, t)) napake.push(`${g.id} (${raz}), raven ${level}, seme ${seme}: ${r.napake[0]}`);
+    if (r.napake.length) napake.push(`${g.id} (${raz}), raven ${level}, seme ${seme}: ${r.napake[0]}`);
   }
   assert.deepEqual(napake, []);
   assert.ok(preverjenih > 0.6 * stevilskih, `prebranih je le ${preverjenih} od ${stevilskih} rešitev`);
@@ -85,6 +97,13 @@ test("AUDIT-312: preverjalnik ujame premalo mest in sprejme dovolj mest ali neza
   assert.deepEqual(zadnjiKorak(t([String.raw`$t = \dfrac{137\ \mathrm{m}}{2{,}7911\ \mathrm{m/s}} \approx 49{,}1\ \mathrm{s}$`])), { verige: 1, napake: [], neznano: [] });
   // račun po oznakah: v zadnji vrstici je t = s / v, v pa je izpisan prej
   assert.equal(zadnjiKorak(t([String.raw`$v \approx 2{,}787\ \mathrm{m/s}$`, String.raw`$t = \dfrac{137}{v} \approx 49{,}1\ \mathrm{s}$`])).napake.length, 1);
+  // zadnja vrstica samo pretvori enoto ali poišče kot: učenec nadaljuje z izpisano vrednostjo
+  const pretvorba = (v) => ({ ...t([`$v = \\dfrac{c}{n} \\approx ${v}\\ \\mathrm{m/s}$`, "$v \\approx 49{,}1\\ \\mathrm{km/s}$"]), answer: { type: "number", value: 49.0835, unit: "km/s", decimals: 1 } });
+  assert.equal(zadnjiKorak(pretvorba("49\\,170")).napake.length, 1);
+  assert.deepEqual(zadnjiKorak(pretvorba("49\\,084")).napake, []);
+  const kot = (sin) => ({ ...t([`$\\sin\\beta = \\dfrac{\\sin\\alpha}{n} \\approx ${sin}$`, "$\\beta \\approx 21{,}6^\\circ$"]), answer: { type: "number", value: 21.6014, unit: "°", decimals: 1 } });
+  assert.equal(zadnjiKorak(kot("0{,}37")).napake.length, 1);
+  assert.deepEqual(zadnjiKorak(kot("0{,}3682")).napake, []);
   const blizu = (tex, v) => assert.ok(Math.abs(vrednost(tex) - v) < 1e-9, `${tex}: ${vrednost(tex)}`);
   blizu(String.raw`3{,}74 + \log\dfrac{0{,}44}{0{,}29}`, 3.74 + Math.log10(0.44 / 0.29));
   blizu(String.raw`2 \cdot 10^{-3}\ \mathrm{m} \cdot \sin 30^\circ`, 1e-3);
@@ -101,6 +120,7 @@ test("AUDIT-312: dodatna mesta pokaže rešitev samo, kadar jih zadnji račun po
   assert.ok(Math.abs(zaokPot(1.23456e-7, 2) - 1.23e-7) < 1e-20);
   assert.equal(mestaPot(1.23456e-7, 2, (x) => x * 1e7, 1), 2);
   assert.ok(mestaVerige(0.012345, 2, 4, (n) => n * 98.08, 2) > 4);
+  assert.deepEqual([mestaIzpisa(27.5, 0, 4), mestaIzpisa(12, 2, 5), mestaIzpisa(1 / 3, 2, 5), mestaIzpisa(0.99996, 1, 4)], [1, 2, 5, 1]); // 1,0000 → 1,0
 });
 
 test("AUDIT-312: exf-energy piše »=« pri točni vrednosti in »≈« pri zaokroženi", () => {

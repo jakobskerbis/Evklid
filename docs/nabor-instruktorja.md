@@ -109,6 +109,9 @@ odgovora ne spremeni. Generatorji z novim besedilom:
 `ogljikovi-hidrati-druge`, `tek-bijekcije`, `tek-diofant-os`, `tek-dirichlet-os`, `tek-fermi`, `tek-fiz-elektrika-dom`,
 `tek-fiz-gravitacija`, `tek-grafi`, `tek-igre-vzigalice`, `tek-kem-redoks`, `tek-poti-liki`, `tek-prestevanje`,
 `tek-razporeditve`, `uni-binomska`, `uni-kombinatorika`, `uni-razpad`, `vrz-em-valovanje`, `vrz-proznost` in `vrz-zvezde`.
+23. 12. 2026 (AUDIT-320) se je spremenil sprejeti odgovor pri `odstotki` in `mat-ss4-matura-anuitete` (natančna polovica centa se
+zaokroži navzgor, redka semena) ter podatki in odgovor pri `telesa-druge` (piramida 20, 24, 26 namesto 10, 24, 26). V javnem delu
+ni nobene take naloge, zato odtisov ni bilo treba osvežiti; skriti del pred meritvijo primerjaj kot zgoraj.
 
 ## Pravila za meritev inštruktorja (pred prvo meritvijo)
 

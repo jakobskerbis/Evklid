@@ -22,6 +22,9 @@ const ex4 = (v) => Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6;
 const f4 = (v, k = 4) => (ex4(v) ? en(Math.round(v * 1e4) / 1e4) : en(v, k));
 // Regresijska premica: decimalke za b in povprečji, da račun pri x0 (0 = začetna vrednost a) iz izpisanih števil drži na 2 mesti.
 const regM = (b, xb, yb) => 4 + dodatnaMesta((e) => { const [p, q, s] = [b, xb, yb].map((v) => roundHalfUp(v, 4 + e)); return s - p * q; }, yb - b * xb, 2);
+// Izid natanko na meji zaokroževanja (53.625) se z zaokroženim b ne izide, zato rešitev tam pokaže ulomek (AUDIT-312).
+const naMeji = (x) => Math.abs(x * 100 - Math.floor(x * 100) - 0.5) < 1e-6;
+const ulomekB = (d) => { const m = ex4(d.Sxy) && ex4(d.Sxx) ? 1 : d.n; return R`\frac{${en(roundHalfUp(Math.abs(d.Sxy) * m, 4))}}{${en(roundHalfUp(d.Sxx * m, 4))}}`; };
 const eq4 = (v) => (ex4(v) ? "=" : R`\approx`);
 const lcm = (a, b) => (a / gcd(a, b)) * b;
 const pm = (v) => (v < 0 ? `(${en(v)})` : en(v));
@@ -2064,6 +2067,8 @@ export const EXAM_GAP_MAT = [
           });
         }
         const k = regM(b, xb, yb);
+        const povp = (s, m) => (Number.isInteger(m) ? en(m) : R`\frac{${en(s)}}{${d.n}}`);
+        const izraz = naMeji(a) ? R` = ${povp(d.Sy, yb)} ${b < 0 ? "+" : "-"} ${ulomekB(d)} \cdot ${povp(d.Sx, xb)}` : "";
         return taskL(lang, {
           text: S(intro, L("The regression line of y on x is y = a + bx. Find a.", "x पर y की समाश्रयण रेखा y = a + bx है। a ज्ञात कीजिए।") + roundToL(2, lang)).replace("\n", " "),
           answer: numM(a, 2, [
@@ -2073,7 +2078,7 @@ export const EXAM_GAP_MAT = [
           data: { given: sumsGiven(d), find: ["a"] },
           hint: L("The regression line passes through $(\\bar{x}, \\bar{y})$.", "समाश्रयण रेखा $(\\bar{x}, \\bar{y})$ से होकर जाती है।"),
           formula: [FS, R`b = \frac{S_{xy}}{S_{xx}},\ a = \bar{y} - b\bar{x}`],
-          solution: S(sLines(d), R`$b ${eq4(b)} ${f4(b, k)}$, $\bar{x} ${eq4(xb)} ${f4(xb, k)}$, $\bar{y} ${eq4(yb)} ${f4(yb, k)}$`, R`$a = \bar{y} - b\bar{x} \approx ${en(a, 2)}$`, L(`a ≈ ${en(a, 2)}.`, `a ≈ ${en(a, 2)}।`)),
+          solution: S(sLines(d), R`$b ${eq4(b)} ${f4(b, k)}$, $\bar{x} ${eq4(xb)} ${f4(xb, k)}$, $\bar{y} ${eq4(yb)} ${f4(yb, k)}$`, R`$a = \bar{y} - b\bar{x}${izraz} \approx ${en(a, 2)}$`, L(`a ≈ ${en(a, 2)}.`, `a ≈ ${en(a, 2)}।`)),
         });
       }
       const v = r.int(0, 3);
@@ -2095,7 +2100,7 @@ export const EXAM_GAP_MAT = [
           solution: S(
             sLines(d),
             R`$b ${eq4(b)} ${f4(b, k)}$, $\bar{x} ${eq4(xb)} ${f4(xb, k)}$, $\bar{y} ${eq4(yb)} ${f4(yb, k)}$`,
-            R`$\hat{y} = \frac{${d.Sy}}{${d.n}} ${b < 0 ? "-" : "+"} ${f4(Math.abs(b), k)}(${x0} - \frac{${d.Sx}}{${d.n}}) \approx ${en(y0, 2)}$`,
+            R`$\hat{y} = ${Number.isInteger(yb) ? en(yb) : R`\frac{${d.Sy}}{${d.n}}`} ${b < 0 ? "-" : "+"} ${naMeji(y0) ? ulomekB(d) : f4(Math.abs(b), k)}(${x0} - ${Number.isInteger(xb) ? en(xb) : R`\frac{${d.Sx}}{${d.n}}`}) \approx ${en(y0, 2)}$`,
             L(`Estimated y ≈ ${en(y0, 2)}.`, `y का आकलित मान ≈ ${en(y0, 2)}।`),
           ),
         });

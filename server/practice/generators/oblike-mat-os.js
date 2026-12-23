@@ -694,7 +694,7 @@ function telo(level, r, topicId = "") {
     });
   }
   if (which === "piramida") {
-    const [a, h, vs] = r.pick([[6, 4, 5], [10, 12, 13], [16, 15, 17], [8, 3, 5], [12, 8, 10], [10, 24, 26]]);
+    const [a, h, vs] = r.pick([[6, 4, 5], [10, 12, 13], [16, 15, 17], [8, 3, 5], [12, 8, 10], [20, 24, 26]]); // vs² = v² + (a/2)² (AUDIT-320)
     const P0 = a * a;
     if (level === 1) {
       return stevilo({

@@ -436,7 +436,7 @@ export const MAT_GENERATORS = [
         ];
         const ctxV = [
           [`Avtobus številka 1 odpelje s postaje ${vsakih(a, "minuto", "minuti", "minute", "minut")}, avtobus številka 6 pa ${vsakih(b, "minuto", "minuti", "minute", "minut")}. Ob 7.00 odpeljeta hkrati. Čez koliko minut spet odpeljeta hkrati?`, "t_1", "t_2", "min"],
-          [`${name} hodi na trening vsakih ${a} dni, ${g(name, "njegov", "njena")} prijatelj${g(name, "", "ica")} pa vsakih ${b} dni. Danes sta trenirala skupaj. Čez koliko dni bosta spet trenirala na isti dan?`, "t_1", "t_2", "\\text{dni}"],
+          [`${name} hodi na trening ${verbOf(a, "vsak", "vsaka", "vsake", "vsakih")} ${nOf(a, "dan", "dneva", "dni", "dni")}, ${g(name, "njegov", "njena")} prijatelj${g(name, "", "ica")} pa ${verbOf(b, "vsak", "vsaka", "vsake", "vsakih")} ${nOf(b, "dan", "dneva", "dni", "dni")}. Danes sta trenirala skupaj. Čez koliko dni bosta spet trenirala na isti dan?`, "t_1", "t_2", "\\text{dni}"],
           [`Dva tekača tečeta po krožni progi. Prvi preteče krog v ${a} s, drugi v ${b} s. Startata hkrati. Čez koliko sekund sta prvič spet skupaj na startu?`, "t_1", "t_2", "s"],
         ];
         const [text, s1, s2, unit] = r.pick(askD ? ctxD : ctxV);
@@ -465,7 +465,7 @@ export const MAT_GENERATORS = [
           data: { given: [dat(s1, `${a}`, unit), dat(s2, `${b}`, unit)], find: [askD ? `D(${a}, ${b})` : `v(${a}, ${b})`] },
           formula: askD ? "D(a, b) = \\text{produkt skupnih prafaktorjev}" : "v(a, b) = \\dfrac{a \\cdot b}{D(a, b)}",
           solution: askD
-            ? `${razcep}\nSkupni prafaktorji: $D(${a}, ${b}) = ${D}$\n${text.includes("cm") ? `Najdaljši kos meri $${qty(D, "cm")}$.` : `Največ ${verbOf(D, "je", "sta", "so")} $${D}$ ${verbOf(D, "skupina oz. zapestnica", "skupini oz. zapestnici", "skupine oz. zapestnice", "skupin oz. zapestnic")}.`}`
+            ? `${razcep}\nSkupni prafaktorji: $D(${a}, ${b}) = ${D}$\n${text.includes("cm") ? `Najdaljši kos meri $${qty(D, "cm")}$.` : `${verbOf(D, "Nastane", "Nastaneta", "Nastanejo")} največ $${D}$ ${verbOf(D, "skupina oz. zapestnica", "skupini oz. zapestnici", "skupine oz. zapestnice", "skupin oz. zapestnic")}.`}`
             : `${razcep}\n$D(${a}, ${b}) = ${D}$\n$v(${a}, ${b}) = \\dfrac{${a} \\cdot ${b}}{${D}} = \\dfrac{${a * b}}{${D}} = ${v}$\nSpet hkrati sta čez $${v}$ ${unit === "min" ? "minut" : unit === "s" ? "sekund" : "dni"}.`,
         };
       }
@@ -722,7 +722,8 @@ export const MAT_GENERATORS = [
       const kind = level === 1 ? "del" : level === 2 ? r.pick(["del", "popust"]) : r.pick(["popust", "osnova", "odstotek"]);
       const p = r.pick(level === 1 ? [10, 20, 25, 50] : [5, 12, 15, 20, 25, 30, 35, 40]);
       const base = level === 1 ? r.int(2, 20) * 10 : r.dec(8, 250, r.int(0, 2));
-      const part = Math.round(base * p) / 100;
+      // AUDIT-320: 36,3 · 25 je v dvojiškem zapisu 907,499…; roundHalfUp 9,075 pravilno zaokroži na 9,08.
+      const part = roundHalfUp((base * p) / 100, 2);
       const pDat = dat("p", `${p}`, PCT);
       const cDat = dat("c", tx(base), EUR);
       const partFormula = "d = \\dfrac{p}{100} \\cdot c";
@@ -737,7 +738,7 @@ export const MAT_GENERATORS = [
           hint: "Odstotek pretvori v decimalno število (npr. 20 % = 0,20) in ga pomnoži z osnovo.",
           data: { given: [pDat, cDat], find: ["d"] },
           formula: partFormula,
-          solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, qty(tx(part), EUR)),
+          solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, `${needsRounding((base * p) / 100, 2) ? "\\approx" : "="} ${qty(tx(part), EUR)}`),
         };
       if (kind === "popust") {
         // AUDIT-267: vmesnih rezultatov ne zaokrožujemo (pravilo mature); zaokrožimo samo končno ceno,

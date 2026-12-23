@@ -724,11 +724,11 @@ const GENS = [
         const kt = r.int(10, 40) / 100;
         const m2 = roundHalfUp(kt * m1 + r.dec(0.3, 2, 1), 1);
         const a = ((m2 - kt * m1) * GZ) / (m1 + m2);
-        const askT = r.next() < 0.4;
+        const askT = r.next() < 0.4, ka = mestaZa(a, 4, (x) => m2 * (GZ - x), 2);
         const intro = `Klada z maso $${qty(tx(m1), "kg")}$ leži na vodoravni mizi (koeficient trenja $${tx(kt)}$). Z lahko vrvjo prek škripca na robu mize je povezana z utežjo z maso $${qty(tx(m2), "kg")}$, ki prosto visi.`;
         const given = [dat("m_1", tx(m1), "kg"), dat("k_{tr}", tx(kt), ""), dat("m_2", tx(m2), "kg"), gD()];
         const s1 = `$(m_1 + m_2) a = m_2 g - k_{tr} m_1 g$`;
-        const s2 = `$a = \\dfrac{(${tx(m2)} - ${tx(kt)} \\cdot ${tx(m1)}) \\cdot ${G_TEX}}{${tx(m1)} + ${tx(m2)}}\\ \\mathrm{m/s^2} ${askT ? mid(a, 4, "m/s^2") : res(a, 2, "m/s^2")}$`;
+        const s2 = `$a = \\dfrac{(${tx(m2)} - ${tx(kt)} \\cdot ${tx(m1)}) \\cdot ${G_TEX}}{${tx(m1)} + ${tx(m2)}}\\ \\mathrm{m/s^2} ${askT ? mid(a, ka, "m/s^2") : res(a, 2, "m/s^2")}$`;
         if (askT) {
           const Tv = m2 * (GZ - a);
           return T(
@@ -738,7 +738,7 @@ const GENS = [
             given,
             ["F_v"],
             ["a = \\dfrac{(m_2 - k_{tr} m_1) g}{m_1 + m_2}", "m_2 a = m_2 g - F_v"],
-            [s1, s2, `$F_v = m_2 (g - a) = ${tx(m2)} \\cdot (${G_TEX} - ${txr(a, 4)})\\ \\mathrm{N} ${res(Tv, 2, "N")}$`],
+            [s1, s2, `$F_v = m_2 (g - a) = ${tx(m2)} \\cdot (${G_TEX} - ${txr(a, ka)})\\ \\mathrm{N} ${res(Tv, 2, "N")}$`],
           );
         }
         return T(
@@ -943,7 +943,7 @@ const GENS = [
           [dat("m", tx(m), "kg"), dat("h", tx(h), "m"), dat("k", kv, "N/m"), gD()],
           ["x\\ [\\mathrm{cm}]"],
           ["m g (h + x) = \\dfrac{k x^2}{2}", "x = \\dfrac{m g + \\sqrt{(m g)^2 + 2 k m g h}}{k}"],
-          [`$m g (h + x) = \\dfrac{k x^2}{2} \\;\\Rightarrow\\; k x^2 - 2 m g x - 2 m g h = 0$`, `$m g = ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${mid(mg, 3, "N")}$`, `$x = \\dfrac{m g + \\sqrt{(m g)^2 + 2 k m g h}}{k} ${mid(x, 4, "m")}$ (pozitivna rešitev)`, `$x ${res(x * 100, 1, "cm")}$`],
+          [`$m g (h + x) = \\dfrac{k x^2}{2} \\;\\Rightarrow\\; k x^2 - 2 m g x - 2 m g h = 0$`, `$m g = ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${mid(mg, 3, "N")}$`, `$x = \\dfrac{m g + \\sqrt{(m g)^2 + 2 k m g h}}{k} ${mid(x, mestaZa(x, 4, (y) => y * 100, 1), "m")}$ (pozitivna rešitev)`, `$x ${res(x * 100, 1, "cm")}$`],
         );
       }
       if (k === 1) {

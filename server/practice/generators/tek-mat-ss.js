@@ -3,7 +3,7 @@
 import {
   tx, res, num, fracAns, fracTex, binom, modpow, divisors, factorize, factorTex, gcd, phi, par, roundHalfUp,
 } from "./tek-util.js";
-import { dodatnaMesta, mestaZa } from "../mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaZa } from "../mesta.js";
 import { nOf, verbOf } from "../rng.js";
 
 const T = (slug) => `MAT-TEK-SS/${slug}`;
@@ -1032,7 +1032,7 @@ export const TEK_MAT_SS = [
         hint: "Eulerjeva formula: $OI^2 = R^2 - 2Rr$. Najprej izračunaj $R$ in $r$.",
         data: { given, find: ["OI"] },
         formula: ["R = \\dfrac{abc}{4p}", "r = \\dfrac{p}{s}", "OI^2 = R^2 - 2Rr"],
-        solution: `${heron}. $R = \\dfrac{abc}{4p} \\approx ${tx(R, k)}$ cm, $r = \\dfrac{p}{s} \\approx ${tx(rin, k)}$ cm.\n$OI = \\sqrt{R^2 - 2Rr} = \\sqrt{${tx(oi2, k)}} ${res(oi, 2, "cm")}$.`,
+        solution: `${heron}. $R = \\dfrac{abc}{4p} ${res(R, mestaIzpisa(R, 2, k), "cm")}$, $r = \\dfrac{p}{s} ${res(rin, mestaIzpisa(rin, 2, k), "cm")}$.\n$OI = \\sqrt{R^2 - 2Rr} = \\sqrt{${tx(oi2, k)}} ${res(oi, 2, "cm")}$.`,
       };
     },
   },

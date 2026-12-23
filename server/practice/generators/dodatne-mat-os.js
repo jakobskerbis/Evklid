@@ -20,6 +20,7 @@ const dfr = (n, d) => `\\dfrac{${n}}{${d}}`;
 const big = (n) => (Math.abs(n) >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : String(n));
 // Oblika ob številu, ki je že izpisano (»46\\,403« → prebivalce).
 const stv = (s, ...oblike) => verbOf(Number(String(s).replace(/\D/g, "")), ...oblike);
+const dni = (x) => (Number.isInteger(x) ? verbOf(x, "dan", "dneva", "dnevi", "dni") : "dneva");
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const coprimes = (d, lo, hi) => range(lo, hi).filter((k) => gcd(k, d) === 1);
@@ -144,7 +145,7 @@ export const DODATNE_MAT_OS = [
     gen(level, r) {
       const CTX = [
         (s) => `Mesto ima $${s}$ ${stv(s, "prebivalca", "prebivalca", "prebivalce", "prebivalcev")}.`,
-        (s) => `Spletni posnetek si ${stv(s, "je ogledal", "sta ogledala", "so ogledali", "je ogledalo")} $${s}$ ${stv(s, "človek", "človeka", "ljudje", "ljudi")}.`,
+        (s) => `Spletni posnetek ${stv(s, "si je ogledal", "sta si ogledala", "so si ogledali", "si je ogledalo")} $${s}$ ${stv(s, "človek", "človeka", "ljudje", "ljudi")}.`,
         (s) => `Na tekmah lige ${stv(s, "je bil", "sta bila", "so bili", "je bilo")} v sezoni skupaj $${s}$ ${stv(s, "gledalec", "gledalca", "gledalci", "gledalcev")}.`,
         (s) => `Hiša stane $${s}$ €.`,
         (s) => `Tovornjak je v svoji življenjski dobi prevozil $${s}$ km.`,
@@ -4799,7 +4800,7 @@ export const DODATNE_MAT_OS = [
             given: [`n_1 = ${w1}`, `t_1 = ${d1}\\ \\text{dni}`, `n_2 = ${w2}`],
             find: ["t_2"],
             formula: "n_1 \\cdot t_1 = n_2 \\cdot t_2",
-            steps: [`$${w1} \\cdot ${d1} = ${w1 * d1}$ delavec-dni`, `$t_2 = ${w1 * d1} : ${w2} = ${ans}$ dni`],
+            steps: [`$${w1} \\cdot ${d1} = ${w1 * d1}$ delavec-dni`, `$t_2 = ${w1 * d1} : ${w2} = ${ans}$ ${dni(ans)}`],
           });
         }
         let s, m;
@@ -4880,7 +4881,7 @@ export const DODATNE_MAT_OS = [
           given: [`n = ${w}`, `t = ${D}\\ \\text{dni}`, `\\text{čas do pridružitve} = ${d}\\ \\text{${d === 1 ? "dan" : "dni"}}`, `\\text{novi delavci} = ${e}`],
           find: ["t_{\\text{skupaj}}"],
           formula: "n_1 \\cdot t_1 = n_2 \\cdot t_2",
-          steps: [`Celo delo: $${w} \\cdot ${D} = ${w * D}$ delavec-dni`, `Ostane: $${w} \\cdot ${D - d} = ${w * (D - d)}$ delavec-dni`, `$${w * (D - d)} : ${w + e} = ${tx(rest)}$ dni`, `Skupaj: $${d} + ${tx(rest)} = ${tx(tot)}$ dni`],
+          steps: [`Celo delo: $${w} \\cdot ${D} = ${w * D}$ delavec-dni`, `Ostane: $${w} \\cdot ${D - d} = ${w * (D - d)}$ delavec-dni`, `$${w * (D - d)} : ${w + e} = ${tx(rest)}$ ${dni(rest)}`, `Skupaj: $${d} + ${tx(rest)} = ${tx(tot)}$ ${dni(tot)}`],
         });
       }
       let x, b, dd;

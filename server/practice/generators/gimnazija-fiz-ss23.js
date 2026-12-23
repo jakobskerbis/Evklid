@@ -218,6 +218,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           const intro = `V zabaviščnem parku se valj (rotor) s polmerom $${qty(tx(rr), "m")}$ vrti tako, da naredi en obrat v $${qty(tx(t0), "s")}$. Obiskovalci stojijo ob steni.`;
           if (r.next() < 0.5) {
             const f = a / GZ;
+            const ka = mestaZa(a, 2, (y) => y / GZ, 1);
             return T(
               `${intro} Kolikokrat je njihov radialni pospešek večji od težnega pospeška? Zaokroži na eno decimalko.`,
               num(f, null, 1, [M(a, "To je radialni pospešek v $\\mathrm{m/s^2}$; deli ga še z $g$."), M(v / GZ, "Najprej iz obodne hitrosti izračunaj radialni pospešek $v^2/r$."), M((2 * Math.PI * rr) / (t0 * t0) / GZ, "Obodno hitrost moraš kvadrirati.")]),
@@ -225,7 +226,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
               [dat("r", tx(rr), "m"), dat("t_0", tx(t0), "s"), K.g],
               ["\\dfrac{a_r}{g}"],
               ["v = \\dfrac{2\\pi r}{t_0}", "a_r = \\dfrac{v^2}{r}"],
-              [`$v = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(t0)}}\\ \\mathrm{m/s} ${res(v, 3, "m/s")}$`, `$a_r = \\dfrac{v^2}{r} ${res(a, 2, "m/s^2")}$`, `$\\dfrac{a_r}{g} = \\dfrac{${tx(a, 2)}}{${G_TEX}} ${res(f, 1, null)}$`],
+              [`$v = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(t0)}}\\ \\mathrm{m/s} ${res(v, mestaZa(v, 3, (y) => (y * y) / rr, ka), "m/s")}$`, `$a_r = \\dfrac{v^2}{r} ${res(a, ka, "m/s^2")}$`, `$\\dfrac{a_r}{g} = \\dfrac{${tx(a, ka)}}{${G_TEX}} ${res(f, 1, null)}$`],
             );
           }
           const m = r.int(40, 80);
@@ -291,7 +292,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const rr = r.dec(0.4, 1.2, 1);
         const F = r.int(5, 40) * 5;
         const v = Math.sqrt((F * rr) / m);
-        const t0 = (2 * Math.PI * rr) / v;
+        const t0 = (2 * Math.PI * rr) / v, k = mestaZa(v, 3, (x) => (2 * Math.PI * rr) / x, 2);
         return T(
           `${n} vrti utež z maso $${qty(tx(m), "kg")}$ na vrvici dolžine $${qty(tx(rr), "m")}$ po vodoravni krožnici na gladki mizi. Vrvica zdrži silo največ $${F}\\ \\mathrm{N}$. Kolikšen je najkrajši obhodni čas, pri katerem se vrvica še ne pretrga? Zaokroži na dve decimalki.`,
           num(t0, "s", 2, [M(v, "To je največja obodna hitrost; iz nje izračunaj še obhodni čas."), M(2 * Math.PI * Math.sqrt(m / (F * rr)), "Iz $F = 4\\pi^2 m r / t_0^2$ izrazi $t_0^2 = 4\\pi^2 m r / F$: polmer je v števcu."), M((2 * Math.PI * rr) / ((F * rr) / m), "Iz $v^2 = F r / m$ moraš še koreniti.")]),
@@ -299,7 +300,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           [dat("m", tx(m), "kg"), dat("r", tx(rr), "m"), dat("F_{max}", F, "N")],
           ["t_0"],
           ["F = \\dfrac{m v^2}{r}", "t_0 = \\dfrac{2\\pi r}{v}"],
-          [`$v_{max} = \\sqrt{\\dfrac{F r}{m}} = \\sqrt{\\dfrac{${F} \\cdot ${tx(rr)}}{${tx(m)}}}\\ \\mathrm{m/s} ${res(v, 3, "m/s")}$`, `$t_0 = \\dfrac{2\\pi r}{v_{max}} = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(v, 3)}}\\ \\mathrm{s} ${res(t0, 2, "s")}$`, "Pri krajšem obhodnem času bi bila potrebna sila večja od $F_{max}$."],
+          [`$v_{max} = \\sqrt{\\dfrac{F r}{m}} = \\sqrt{\\dfrac{${F} \\cdot ${tx(rr)}}{${tx(m)}}}\\ \\mathrm{m/s} ${res(v, k, "m/s")}$`, `$t_0 = \\dfrac{2\\pi r}{v_{max}} = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(v, k)}}\\ \\mathrm{s} ${res(t0, 2, "s")}$`, "Pri krajšem obhodnem času bi bila potrebna sila večja od $F_{max}$."],
         );
       }
       // Gugalnica v najnižji točki: sila verig = teža + centripetalna sila.
@@ -841,7 +842,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
             [dat("k", k, "N/m"), dat("\\nu", tx(nu), "Hz")],
             ["m"],
             ["t_0 = 2\\pi\\sqrt{\\dfrac{m}{k}} = \\dfrac{1}{\\nu}", "m = \\dfrac{k}{4\\pi^2 \\nu^2}"],
-            [`$\\dfrac{1}{\\nu^2} = 4\\pi^2 \\dfrac{m}{k} \\Rightarrow m = \\dfrac{k}{4\\pi^2 \\nu^2}$`, `$m = \\dfrac{${k}}{4\\pi^2 \\cdot (${tx(nu)})^2}\\ \\mathrm{kg} ${res(m / 1000, 4, "kg")}$`, `$m ${res(m, 0, "g")}$`],
+            [`$\\dfrac{1}{\\nu^2} = 4\\pi^2 \\dfrac{m}{k} \\Rightarrow m = \\dfrac{k}{4\\pi^2 \\nu^2}$`, `$m = \\dfrac{${k}}{4\\pi^2 \\cdot (${tx(nu)})^2}\\ \\mathrm{kg} ${res(m / 1000, mestaZa(m / 1000, 4, (y) => y * 1000, 0), "kg")}$`, `$m ${res(m, 0, "g")}$`],
           );
         }
         // Merjenje g z nihalom (laboratorijska vaja).
@@ -887,7 +888,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const t1 = roundHalfUp(2 * Math.PI * Math.sqrt(m / 1000 / k), 3);
         const t2 = roundHalfUp(2 * Math.PI * Math.sqrt((m + dm) / 1000 / k), 3);
         const q = (t2 / t1) ** 2;
-        const mc = dm / (q - 1);
+        const mc = dm / (q - 1), kq = mestaZa(q, 5, (x) => dm / (x - 1), 0);
         return T(
           `Neznana utež na vzmeti niha z nihajnim časom $${qty(tx(t1), "s")}$. Ko ji dodamo $${dm}\\ \\mathrm{g}$, je nihajni čas $${qty(tx(t2), "s")}$. Kolikšna je masa neznane uteži v gramih? Zaokroži na celo število.`,
           num(mc, "g", 0, [M(dm / (t2 / t1 - 1), "Nihajni čas je sorazmeren s korenom mase: razmerje časov kvadriraj."), M(mc + dm, "To je masa po dodajanju; vprašanje je po masi neznane uteži.")]),
@@ -895,7 +896,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           [dat("t_1", tx(t1), "s"), dat("\\Delta m", dm, "g"), dat("t_2", tx(t2), "s")],
           ["m"],
           ["t_0 = 2\\pi\\sqrt{\\dfrac{m}{k}}", "\\dfrac{m + \\Delta m}{m} = \\left(\\dfrac{t_2}{t_1}\\right)^2"],
-          [`$\\left(\\dfrac{t_2}{t_1}\\right)^2 = \\left(\\dfrac{${tx(t2)}}{${tx(t1)}}\\right)^2 ${eq(q, 5)} ${tx(q, 5)}$`, `$1 + \\dfrac{\\Delta m}{m} = ${tx(q, 5)} \\Rightarrow m = \\dfrac{\\Delta m}{${tx(q, 5)} - 1}$`, `$m = \\dfrac{${dm}}{${tx(q - 1, 5)}}\\ \\mathrm{g} ${res(mc, 0, "g")}$`],
+          [`$\\left(\\dfrac{t_2}{t_1}\\right)^2 = \\left(\\dfrac{${tx(t2)}}{${tx(t1)}}\\right)^2 ${eq(q, kq)} ${tx(q, kq)}$`, `$1 + \\dfrac{\\Delta m}{m} = ${tx(q, kq)} \\Rightarrow m = \\dfrac{\\Delta m}{${tx(q, kq)} - 1}$`, `$m = \\dfrac{${dm}}{${tx(q - 1, kq)}}\\ \\mathrm{g} ${res(mc, 0, "g")}$`],
         );
       }
       // Hitrost pri danem odmiku (ohranitev energije).

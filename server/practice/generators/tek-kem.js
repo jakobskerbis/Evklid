@@ -1,7 +1,7 @@
 // Tekmovalne naloge iz kemije (Preglovo priznanje, kemijska olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi; molske mase so vedno navedene v besedilu.
 import { nOf } from "../rng.js";
-import { dodatnaMesta, mestaZa } from "../mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaZa } from "../mesta.js";
 import { tx, dat, res, korak, num, roundHalfUp, gcd, choiceAns } from "./tek-util.js";
 
 const OS = (slug) => `KEM-TEK-OS/${slug}`;
@@ -413,7 +413,7 @@ export const TEK_KEM = [
           hint: "Najprej ugotovi, kateri reaktant porabimo prej (omejitveni reaktant): primerjaj množini, deljeni s koeficientoma.",
           data: { given: [dat(`m(${ft(L.f1)})`, tx(L.m1), "g"), dat(`m(${ft(L.f2)})`, tx(L.m2), "g"), Md(L.f1), Md(L.f2), Md(L.fp)], find: [`m(${ft(L.fp)})`] },
           formula: ["n = \\dfrac{m}{M}", "\\text{omejitveni reaktant: najmanjši } \\dfrac{n}{\\text{koeficient}}"],
-          solution: `$\\dfrac{n(${ft(L.f1)})}{${L.c1}} = ${tx(L.n1 / L.c1, k)}$ mol, $\\dfrac{n(${ft(L.f2)})}{${L.c2}} = ${tx(L.n2 / L.c2, k)}$ mol, zato je omejitveni reaktant ${uf(limF)}, ${uf(exF)} je v prebitku.\n$m(${ft(L.fp)}) = ${L.cp === 1 ? "" : `${L.cp} \\cdot `}${tx(L.xi, k)} \\cdot ${tx(molar(L.fp), 2)} ${res(L.mp, 2, "g")}$.`,
+          solution: `$\\dfrac{n(${ft(L.f1)})}{${L.c1}} = ${tx(L.n1 / L.c1, mestaIzpisa(L.n1 / L.c1, 4, k))}$ mol, $\\dfrac{n(${ft(L.f2)})}{${L.c2}} = ${tx(L.n2 / L.c2, mestaIzpisa(L.n2 / L.c2, 4, k))}$ mol, zato je omejitveni reaktant ${uf(limF)}, ${uf(exF)} je v prebitku.\n$m(${ft(L.fp)}) = ${L.cp === 1 ? "" : `${L.cp} \\cdot `}${tx(L.xi, k)} \\cdot ${tx(molar(L.fp), 2)} ${res(L.mp, 2, "g")}$.`,
         };
       }
       const CARB = [
@@ -538,14 +538,14 @@ export const TEK_KEM = [
       }
       const w2 = r.int(2, 20);
       const x = (nB * molar(bf)) / (w2 / 100);
-      const k = 3 + dodatnaMesta((e) => [nB, roundHalfUp(nB, 4 + e)].map((v) => roundHalfUp(v * molar(bf), 3 + e) / (w2 / 100)), x, 1);
+      const mB = nB * molar(bf), kf = qa / qb === 1 ? "" : `${tx(qa / qb)} \\cdot `;
       return {
         text: `Koliko gramov ${w2}-odstotne raztopine ${FT(bf)} potrebujemo za nevtralizacijo ${m} g ${w1}-odstotne raztopine ${FT(af)}? ${Mx([af, bf])}. ${RND(1)}`,
         answer: num(x, "g", 1),
         hint: "Izračunaj množino kisline, iz enačbe množino baze, nato maso čiste baze in na koncu maso njene raztopine.",
         data: { given: [dat("m_1", m, "g"), `w_1 = ${w1}\\,\\%`, `w_2 = ${w2}\\,\\%`, Md(af), Md(bf)], find: ["m_2"] },
         formula: ["n = \\dfrac{w \\cdot m}{M}", "m_2 = \\dfrac{n(\\text{baza}) \\cdot M(\\text{baza})}{w_2}"],
-        solution: `$${eq}$\n$n(${ft(af)}) = ${tx(nA, k + 1)}$ mol, $n(${ft(bf)}) = ${tx(nB, k + 1)}$ mol, $m(${ft(bf)}) = ${tx(nB, k + 1)} \\cdot ${tx(molar(bf), 2)} = ${tx(nB * molar(bf), k)}$ g.\n$m_2 = \\dfrac{${tx(nB * molar(bf), k)}}{${tx(w2 / 100)}} ${res(x, 1, "g")}$.`,
+        solution: `$${eq}$\n$n(${ft(af)}) = \\dfrac{${tx((m * w1) / 100)}}{${tx(molar(af), 2)}} ${korak(nA, 4)}$ mol, $n(${ft(bf)}) ${korak(nB, 4)}$ mol, $m(${ft(bf)}) = ${kf}\\dfrac{${tx((m * w1) / 100)}}{${tx(molar(af), 2)}} \\cdot ${tx(molar(bf), 2)} ${korak(mB, 2)}$ g.\n$m_2 = \\dfrac{${kf}${tx((m * w1) / 100)} \\cdot ${tx(molar(bf), 2)}}{${tx(molar(af), 2)} \\cdot ${tx(w2 / 100)}} ${res(x, 1, "g")}$.`,
       };
     },
   },
@@ -662,7 +662,7 @@ export const TEK_KEM = [
         hint: "Razlika mas je izparela voda. Primerjaj množino vode z množino brezvodne soli.",
         data: { given: [dat("m_1", tx(m1), "g"), dat("m_2", tx(m2), "g"), Md(anh), Md("H2O")], find: ["x"] },
         formula: "x = \\dfrac{n(\\mathrm{H_2O})}{n(\\text{sol})}",
-        solution: `$m(\\mathrm{H_2O}) = ${tx(m1)} - ${tx(m2)} = ${tx(roundHalfUp(m1 - m2, 2))}$ g, $n(\\mathrm{H_2O}) = ${tx(nW, k)}$ mol, $n(\\text{sol}) = ${tx(nS, k)}$ mol.\n$x = ${tx(xr, 2)} \\approx ${Math.round(xr)}$.`,
+        solution: `$m(\\mathrm{H_2O}) = ${tx(m1)} - ${tx(m2)} = ${tx(roundHalfUp(m1 - m2, 2))}$ g, $n(\\mathrm{H_2O}) = ${tx(nW, mestaIzpisa(nW, 4, k))}$ mol, $n(\\text{sol}) = ${tx(nS, mestaIzpisa(nS, 4, k))}$ mol.\n$x = ${tx(xr, 2)} \\approx ${Math.round(xr)}$.`,
       };
     },
   },
@@ -711,7 +711,7 @@ export const TEK_KEM = [
         hint: "Določi omejitveni reaktant, izračunaj, koliko drugega reaktanta se porabi, in odštej od začetne množine.",
         data: { given: [dat(`m(${ft(L.f1)})`, tx(L.m1), "g"), dat(`m(${ft(L.f2)})`, tx(L.m2), "g"), Md(L.f1), Md(L.f2)], find: ["m_{ostanek}"] },
         formula: ["n_{porabljeno} = \\text{koeficient} \\cdot \\xi", "m_{ostanek} = (n_0 - n_{porabljeno}) M"],
-        solution: `$\\dfrac{n_1}{${L.c1}} = ${tx(L.n1 / L.c1, k)}$ mol, $\\dfrac{n_2}{${L.c2}} = ${tx(L.n2 / L.c2, k)}$ mol; v prebitku je ${uf(fe)}.\nPorabi se $${ce} \\cdot ${tx(L.xi, k)} = ${tx(L.xi * ce, k)}$ mol, ostane $${tx(ne - L.xi * ce, k)}$ mol.\n$m_{ostanek} = ${tx(ne - L.xi * ce, k)} \\cdot ${tx(molar(fe), 2)} ${res(mEx, 2, "g")}$.`,
+        solution: `$\\dfrac{n_1}{${L.c1}} = ${tx(L.n1 / L.c1, mestaIzpisa(L.n1 / L.c1, 4, k))}$ mol, $\\dfrac{n_2}{${L.c2}} = ${tx(L.n2 / L.c2, mestaIzpisa(L.n2 / L.c2, 4, k))}$ mol; v prebitku je ${uf(fe)}.\nPorabi se $${ce} \\cdot ${tx(L.xi, k)} = ${tx(L.xi * ce, k)}$ mol, ostane $${tx(ne - L.xi * ce, k)}$ mol.\n$m_{ostanek} = ${tx(ne - L.xi * ce, k)} \\cdot ${tx(molar(fe), 2)} ${res(mEx, 2, "g")}$.`,
       };
     },
   },
@@ -816,15 +816,15 @@ export const TEK_KEM = [
       const L = r.int(1, 10), t1 = r.int(10, 25), t2 = r.int(60, 100), eta = r.int(40, 90);
       const Q = L * 1000 * 4.18 * (t2 - t1);
       const m = ((Q / (eta / 100)) / (-Hcr * 1000)) * molar(f);
-      // izpis rešitve: vsak korak računa z zaokroženo vrednostjo prejšnjega koraka, kot jo vidi učenec
-      const Qk = roundHalfUp(Q / 1000, 1), Qg = roundHalfUp(Qk / (eta / 100), 1);
+      const Qk = roundHalfUp(Q / 1000, 2), Qg = Qk / (eta / 100), n = Qg / -Hcr, M = molar(f);
+      const kn = mestaZa(n, 4, (x) => x * M, 1), kQ = mestaIzpisa(Qg, 1, mestaZa(Qg, 1, (x) => x / -Hcr, kn));
       return {
         text: `Koliko gramov ${name} moramo sežgati, da ${L} L vode segrejemo s ${t1} °C na ${t2} °C, če se za segrevanje porabi le ${eta} % sproščene toplote? Entalpija gorenja ${name} je $${tx(Hcr)}\\ \\mathrm{kJ/mol}$, specifična toplota vode $4{,}18\\ \\mathrm{J/(g\\,K)}$, gostota vode $1\\ \\mathrm{kg/L}$. ${Mx([f])}. ${RND(1)}`,
         answer: num(m, "g", 1),
         hint: "Izračunaj toploto za segrevanje vode, jo deli z izkoristkom, nato deli z molsko entalpijo gorenja.",
         data: { given: [dat("V", L, "L"), dat("t_1", t1, "°C"), dat("t_2", t2, "°C"), `\\eta = ${eta}\\,\\%`, `\\Delta H_c = ${tx(Hcr)}\\ \\mathrm{kJ/mol}`, Md(f)], find: ["m"] },
         formula: ["Q = m_{voda} c \\Delta T", "n = \\dfrac{Q}{\\eta\\, |\\Delta H_c|}", "m = n M"],
-        solution: `$Q = ${L * 1000} \\cdot 4{,}18 \\cdot ${t2 - t1} = ${tx(Q, 0).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,")}\\ \\mathrm{J} ${korak(Q / 1000, 1)}\\ \\mathrm{kJ}$, potrebna toplota gorenja $\\dfrac{${tx(Qk, 1)}}{${tx(eta / 100)}} ${korak(Qk / (eta / 100), 1)}\\ \\mathrm{kJ}$.\n$n = \\dfrac{${tx(Qg, 1)}}{${tx(-Hcr)}} ${korak(Qg / -Hcr, 4)}\\ \\mathrm{mol}$, $m ${res(m, 1, "g")}$.`,
+        solution: `$Q = ${L * 1000} \\cdot 4{,}18 \\cdot ${t2 - t1} = ${tx(Q, 0).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,")}\\ \\mathrm{J} ${korak(Qk, null)}\\ \\mathrm{kJ}$, potrebna toplota gorenja $\\dfrac{${tx(Qk)}}{${tx(eta / 100)}} ${korak(Qg, kQ)}\\ \\mathrm{kJ}$.\n$n = \\dfrac{${tx(Qg, kQ)}}{${tx(-Hcr)}} ${korak(n, kn)}\\ \\mathrm{mol}$, $m = n M = ${tx(n, kn)} \\cdot ${tx(M, 2)} ${res(m, 1, "g")}$.`,
       };
     },
   },

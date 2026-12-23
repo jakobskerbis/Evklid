@@ -3,7 +3,7 @@
 // pojmovna izbira in večkoračne naloge. Merila: docs/kakovost.md §2. Vsi rezultati so izračunani
 // v kodi iz istih (zaokroženih) števil, ki jih vidi dijak. Koti: stopinje (°) ali radiani, kot piše.
 import { g, verbOf } from "../rng.js";
-import { mestaZa } from "../mesta.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, frA, ft, fr, sg, pickAns, name, wrapGens } from "./matura-util.js";
@@ -463,6 +463,7 @@ const sinkos = {
         const ga = 180 - al - be;
         const c = (a * S(ga)) / S(al);
         const askC = r.next() < 0.5;
+        const e = askC ? dodatnaMesta((i) => (a * S(roundHalfUp(ga, 2 + i))) / S(al), c, 2) : mestaZa(ga, 2, (y) => y, 1) - 2;
         return {
           text: `V trikotniku $ABC$ je $a = ${tx(a)}\\ \\mathrm{cm}$, $b = ${tx(b)}\\ \\mathrm{cm}$ in $\\alpha = ${al}^\\circ$. ${askC ? "Izračunaj stranico $c$. Zaokroži na dve decimalki." : "Izračunaj kot $\\gamma$ v stopinjah. Zaokroži na eno decimalko."}`,
           answer: askC
@@ -477,7 +478,7 @@ const sinkos = {
           hint: "Iz sinusnega izreka najprej izračunaj kot $\\beta$ nasproti stranice $b$, nato $\\gamma$ iz vsote kotov.",
           data: { given: [`a = ${tx(a)}\\ \\mathrm{cm}`, `b = ${tx(b)}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: [askC ? "c" : "\\gamma"] },
           formula: ["\\sin\\beta = \\dfrac{b\\sin\\alpha}{a}", "\\gamma = 180^\\circ - \\alpha - \\beta", ...(askC ? ["c = \\dfrac{a\\sin\\gamma}{\\sin\\alpha}"] : [])],
-          solution: `$\\sin\\beta = \\dfrac{${tx(b)} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(sb, 4)}$\nKer je $b < a$, je $\\beta$ oster: $\\beta \\approx ${deg(be, 2)}$\n$\\gamma = 180^\\circ - ${al}^\\circ - ${deg(be, 2)} \\approx ${deg(ga, 2)}$${askC ? `\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma}{\\sin ${al}^\\circ} \\approx ${tx(c, 2)}\\ \\mathrm{cm}$` : `\n$\\gamma \\approx ${deg(ga)}$`}`,
+          solution: `$\\sin\\beta = \\dfrac{${tx(b)} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(sb, mestaZa(sb, 4, asinD, 2 + e))}$\nKer je $b < a$, je $\\beta$ oster: $\\beta \\approx ${deg(be, 2 + e)}$\n$\\gamma = 180^\\circ - ${al}^\\circ - ${deg(be, 2 + e)} \\approx ${deg(ga, 2 + e)}$${askC ? `\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma}{\\sin ${al}^\\circ} \\approx ${tx(c, 2)}\\ \\mathrm{cm}$` : `\n$\\gamma \\approx ${deg(ga)}$`}`,
         };
       }
       if (t === 1) {
@@ -594,6 +595,7 @@ const sinkos = {
       const c1 = (a * S(g1)) / S(al);
       const c2 = (a * S(g2)) / S(al);
       const askC = r.next() < 0.5;
+      const e = askC ? dodatnaMesta((i) => (a * S(roundHalfUp(g2, 2 + i))) / S(al), c2, 2) : mestaZa(b2, 2, (y) => y, 1) - 2;
       return {
         text: `Podatkom $a = ${tx(a)}\\ \\mathrm{cm}$, $b = ${b}\\ \\mathrm{cm}$ in $\\alpha = ${al}^\\circ$ ustrezata dva trikotnika. V enem je kot $\\beta$ top. ${askC ? "Kolikšna je v tem trikotniku stranica $c$? Zaokroži na dve decimalki." : "Koliko meri ta topi kot $\\beta$ v stopinjah? Zaokroži na eno decimalko."}`,
         answer: askC
@@ -609,7 +611,7 @@ const sinkos = {
         hint: "S sinusnim izrekom izračunaj $\\sin\\beta$. Topi kot z istim sinusom je $180^\\circ - \\beta_1$.",
         data: { given: [`a = ${tx(a)}\\ \\mathrm{cm}`, `b = ${b}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: [askC ? "c" : "\\beta_2"] },
         formula: ["\\sin\\beta = \\dfrac{b\\sin\\alpha}{a}", "\\beta_2 = 180^\\circ - \\beta_1", ...(askC ? ["c = \\dfrac{a\\sin\\gamma}{\\sin\\alpha}"] : [])],
-        solution: `$\\sin\\beta = \\dfrac{${b} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(res.sb, 4)}$\n$\\beta_1 \\approx ${deg(b1, 2)}$, $\\beta_2 = 180^\\circ - \\beta_1 \\approx ${deg(b2, 2)}$${askC ? `\n$\\gamma_2 = 180^\\circ - ${al}^\\circ - \\beta_2 \\approx ${deg(g2, 2)}$\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma_2}{\\sin ${al}^\\circ} \\approx ${tx(c2, 2)}\\ \\mathrm{cm}$` : `\nTopi kot: $\\beta \\approx ${deg(b2)}$`}`,
+        solution: `$\\sin\\beta = \\dfrac{${b} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(res.sb, mestaZa(res.sb, 4, asinD, 2 + e))}$\n$\\beta_1 \\approx ${deg(b1, 2 + e)}$, $\\beta_2 = 180^\\circ - \\beta_1 \\approx ${deg(b2, 2 + e)}$${askC ? `\n$\\gamma_2 = 180^\\circ - ${al}^\\circ - \\beta_2 \\approx ${deg(g2, 2 + e)}$\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma_2}{\\sin ${al}^\\circ} \\approx ${tx(c2, 2)}\\ \\mathrm{cm}$` : `\nTopi kot: $\\beta \\approx ${deg(b2)}$`}`,
       };
     }
     // ploščina zemljišča iz treh stranic
@@ -622,6 +624,7 @@ const sinkos = {
     const cg = (a * a + b * b - c * c) / (2 * a * b);
     const ga = acosD(cg);
     const Sv = 0.5 * a * b * S(ga);
+    const k = mestaZa(ga, 2, (y) => 0.5 * a * b * S(y), 1);
     const nm = name(r);
     return {
       text: `${nm} ${g(nm, "je kupil", "je kupila")} trikotno zemljišče s stranicami $a = ${a}\\ \\mathrm{m}$, $b = ${b}\\ \\mathrm{m}$ in $c = ${c}\\ \\mathrm{m}$. Kolikšna je njegova ploščina? Zaokroži na eno decimalko.`,
@@ -633,7 +636,7 @@ const sinkos = {
       hint: "S kosinusnim izrekom izračunaj en kot, nato ploščino iz dveh stranic in sinusa kota med njima.",
       data: { given: [`a = ${a}\\ \\mathrm{m}`, `b = ${b}\\ \\mathrm{m}`, `c = ${c}\\ \\mathrm{m}`], find: ["S"] },
       formula: ["\\cos\\gamma = \\dfrac{a^2 + b^2 - c^2}{2ab}", "S = \\dfrac{1}{2}ab\\sin\\gamma"],
-      solution: `$\\cos\\gamma = \\dfrac{${a}^2 + ${b}^2 - ${c}^2}{2 \\cdot ${a} \\cdot ${b}} = ${ft(a * a + b * b - c * c, 2 * a * b)} \\approx ${tx(cg, 4)}$\n$\\gamma \\approx ${deg(ga, 2)}$\n$S = \\dfrac{1}{2} \\cdot ${a} \\cdot ${b} \\cdot \\sin\\gamma \\approx ${tx(Sv, 1)}\\ \\mathrm{m^2}$`,
+      solution: `$\\cos\\gamma = \\dfrac{${a}^2 + ${b}^2 - ${c}^2}{2 \\cdot ${a} \\cdot ${b}} = ${ft(a * a + b * b - c * c, 2 * a * b)} \\approx ${tx(cg, mestaZa(cg, 4, acosD, k))}$\n$\\gamma \\approx ${deg(ga, k)}$\n$S = \\dfrac{1}{2} \\cdot ${a} \\cdot ${b} \\cdot \\sin\\gamma \\approx ${tx(Sv, 1)}\\ \\mathrm{m^2}$`,
     };
   },
 };

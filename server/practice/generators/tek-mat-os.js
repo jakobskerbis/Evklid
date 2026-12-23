@@ -481,7 +481,7 @@ export const TEK_MAT_OS = [
           hint: "Recimo, da bi imele vse živali po 2 nogi. Koliko nog bi manjkalo in koliko jih »prinese« vsaka štirinožna žival?",
           data: { given: [`\\text{glav} = ${heads}`, `\\text{nog} = ${legs}`], find: [`\\text{število štirinožcev}`] },
           formula: "\\text{štirinožcev} = \\dfrac{\\text{nog} - 2 \\cdot \\text{glav}}{2}",
-          solution: `Če bi imele vse po 2 nogi, bi bilo $2 \\cdot ${heads} = ${2 * heads}$ ${verbOf(2 * heads, "noga", "nogi", "noge", "nog")}. ${verbOf(legs - 2 * heads, "Manjka", "Manjkata", "Manjkajo")} $${legs} - ${2 * heads} = ${legs - 2 * heads}$ ${verbOf(legs - 2 * heads, "noga", "nogi", "noge", "nog")}, vsak štirinožec doda 2.\nŠtirinožcev je $${legs - 2 * heads} : 2 = ${z}$.`,
+          solution: `Če bi imele vse po 2 nogi, bi ${verbOf(2 * heads, "bila", "bili", "bile", "bilo")} $2 \\cdot ${heads} = ${2 * heads}$ ${verbOf(2 * heads, "noga", "nogi", "noge", "nog")}. ${verbOf(legs - 2 * heads, "Manjka", "Manjkata", "Manjkajo")} $${legs} - ${2 * heads} = ${legs - 2 * heads}$ ${verbOf(legs - 2 * heads, "noga", "nogi", "noge", "nog")}, vsak štirinožec doda 2.\nŠtirinožcev je $${legs - 2 * heads} : 2 = ${z}$.`,
         };
       }
       if (level === 2) {
@@ -650,7 +650,7 @@ export const TEK_MAT_OS = [
           hint: "Pot tja: koliko možnosti? Pri poti nazaj je na vsakem odseku ena pot že porabljena.",
           data: { given: [`a = ${a}`, `b = ${b}`], find: ["N"] },
           formula: "N = a \\cdot b \\cdot (b-1)(a-1)",
-          solution: `Tja: $${a} \\cdot ${b} = ${a * b}$ možnosti\nNazaj: $${b - 1} \\cdot ${a - 1} = ${(a - 1) * (b - 1)}$ možnosti\n$N = ${a * b} \\cdot ${(a - 1) * (b - 1)} = ${a * b * (a - 1) * (b - 1)}$`,
+          solution: `Tja: $${a} \\cdot ${b} = ${a * b}$ ${verbOf(a * b, "možnost", "možnosti", "možnosti", "možnosti")}\nNazaj: $${b - 1} \\cdot ${a - 1} = ${(a - 1) * (b - 1)}$ ${verbOf((a - 1) * (b - 1), "možnost", "možnosti", "možnosti", "možnosti")}\n$N = ${a * b} \\cdot ${(a - 1) * (b - 1)} = ${a * b * (a - 1) * (b - 1)}$`,
         };
       }
       const v = r.pick(["vsaj", "narascajoce", "palindrom", "besede", "mreza"]);
