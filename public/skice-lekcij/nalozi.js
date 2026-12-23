@@ -14,6 +14,12 @@ const enkrat = (mapa, kljuc, nalozi) => {
   if (!mapa.has(kljuc)) mapa.set(kljuc, nalozi().catch((e) => (mapa.delete(kljuc), Promise.reject(e))));
   return mapa.get(kljuc);
 };
+// Koda skice, ki se ni naložila: brskalnik si neuspeli import() zapomni, zato gre ponovni poskus na nov naslov.
+const spodleteli = new Map();
+const koda = (paket) => {
+  const n = spodleteli.get(paket) || 0;
+  return import(`./${paket}/skica.js${n ? `?poskus=${n}` : ""}`).catch((e) => (spodleteli.set(paket, n + 1), Promise.reject(e)));
+};
 const besedila = new Map();
 const paketi = new Map();
 const nalozi = (paket) =>
@@ -40,7 +46,7 @@ async function ozivi(fig) {
   if (!telo || fig.shadowRoot) return;
   // Skica, ki se premika, brez svoje kode ne bi delala: najprej koda, nato slika.
   const premicna = /^<\w+ class="skica"/.test(telo);
-  const priklop = premicna && (await enkrat(besedila, `${k.paket}.js`, () => import(`./${k.paket}/skica.js`))).SKICE[k.ime];
+  const priklop = premicna && (await enkrat(besedila, `${k.paket}.js`, () => koda(k.paket))).SKICE[k.ime];
   if ((premicna && !priklop) || fig.shadowRoot) return;
   let html = senca(p.slog, p.skupno, telo);
   if (!CSS.supports("color", "light-dark(red, red)")) html = enaBarva(html, document.documentElement.classList.contains("dark"));
@@ -55,6 +61,41 @@ async function ozivi(fig) {
   }
   fig.dataset.ziva = "1";
 }
+
+// Safari nima overflow-anchor: ko se skice nad bralcem naložijo z zamikom, sami obdržimo mesto branja. En opazovalec
+// in eno sidro (prvi vidni odstavek), da se popravek ne sešteje. Lego sidra merimo v vsebini (neodvisno od drsenja),
+// zato učenčevega pomika ne razveljavimo.
+let varuje = null;
+function drziMesto(skice) {
+  if (!skice.length || CSS.supports("overflow-anchor", "auto")) return;
+  if (varuje) return skice.forEach((f) => varuje.observe(f));
+  let drsi = skice[0].parentElement;
+  while (drsi && !(drsi.scrollHeight > drsi.clientHeight && /auto|scroll/.test(getComputedStyle(drsi).overflowY))) drsi = drsi.parentElement;
+  drsi ||= document.scrollingElement;
+  const vrh = drsi === document.scrollingElement ? 0 : drsi.getBoundingClientRect().top;
+  const sidro = [...drsi.querySelectorAll("p, li, h1, h2, h3, h4, table")].find(
+    (x) => !x.closest(".skica-lekcije") && x.getBoundingClientRect().height && x.getBoundingClientRect().bottom > vrh,
+  );
+  if (!sidro) return;
+  const lega = () => sidro.getBoundingClientRect().top + drsi.scrollTop;
+  let prej = lega();
+  const ro = new ResizeObserver(() => {
+    const zdaj = lega();
+    drsi.scrollTop += zdaj - prej;
+    prej = zdaj;
+  });
+  skice.forEach((f) => ro.observe(f));
+  varuje = ro;
+  setTimeout(() => (ro.disconnect(), (varuje = null)), 5000); // koda se prenese in gibljive skice se dorišejo
+}
+
+// Povezava se je vrnila: nenaložene skice v odprti lekciji naložimo znova.
+if (typeof window !== "undefined")
+  window.addEventListener("online", () => {
+    const cakajo = [...document.querySelectorAll(".skica-lekcije:not([data-ziva])")].filter((f) => f.getClientRects().length);
+    drziMesto(cakajo);
+    oziviSkice(document);
+  });
 
 /** Vse slike in skice v `root`; vsaka zase, da napaka ene ne ustavi drugih. */
 export function oziviSkice(root) {
