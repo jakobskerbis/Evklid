@@ -115,7 +115,9 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
   await povleci();
   await p.mouse.up();
   const premikanje = await mirovanje();
-  assert.ok(Math.abs(premikanje.sirina - premikanje.css * 1.5) <= 2, `${premikanje.sirina} / ${premikanje.css}`);
+  // Gostota za premikanje je 1,5; na počasnem stroju (CI) jo samodejna kakovost po 40 okvirjih zniža na 1,25 ali 1.
+  const medPremikanjem = (s) => [1.5, 1.25, 1].some((g) => Math.abs(s - premikanje.css * g) <= 2) && s <= premikanje.sirina;
+  assert.ok(medPremikanjem(premikanje.sirina), `${premikanje.sirina} / ${premikanje.css}`);
 
   // Vsak izris in širina platna ob njem.
   await p.evaluate(() => {
@@ -131,7 +133,7 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
   await povleci();
   await p.mouse.up();
   await mirovanje();
-  assert.ok((await izrisi()).every((s) => s === premikanje.sirina), "predrag okvir: brez mirne slike");
+  assert.ok((await izrisi()).every(medPremikanjem), "predrag okvir: brez mirne slike");
 
   await p.evaluate(() => (window.__scena.mejaMirneMs = 1e9));
   await povleci();
@@ -150,7 +152,7 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
   await p.waitForFunction(() => window.__izrisi.length > 0);
   const med = await p.evaluate(() => ({ prvi: window.__izrisi[0], sirina: window.__scena.canvas.width }));
   await p.mouse.up();
-  assert.equal(med.prvi, premikanje.sirina);
+  assert.ok(medPremikanjem(med.prvi), `${med.prvi} / ${premikanje.css}`);
   await ctx.close();
 });
 
