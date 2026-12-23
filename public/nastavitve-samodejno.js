@@ -64,9 +64,28 @@ const vrednosti = (c) => Object.fromEntries(Object.entries(c).map(([k, z]) => [k
 
 const enako = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
+// En zavihek naenkrat pošilja nastavitve profila (AUDIT-304): starejša zahteva prvega zavihka, ki je še na poti, sicer
+// prepiše novejšo izbiro drugega. Brskalnik brez zaklepov (ali stran brez https) pošlje kot prej. Na drug zavihek čaka
+// največ KLJUC_MS (dlje kot rok zahteve v app.js), nato pošlje brez zaklepa, da sprememba nikoli ne obvisi.
+const KLJUC_MS = 20_000;
+export async function poVrsti(id, delo, { locks = globalThis.navigator?.locks, cakaj = KLJUC_MS } = {}) {
+  if (!locks) return delo();
+  const stop = new AbortController();
+  const ura = setTimeout(() => stop.abort(), cakaj);
+  let zacetek = false;
+  try {
+    return await locks.request(kljucCaka(id), { signal: stop.signal }, () => ((zacetek = true), clearTimeout(ura), delo()));
+  } catch (err) {
+    if (zacetek) throw err;
+    return delo();
+  } finally {
+    clearTimeout(ura);
+  }
+}
+
 // beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo) → profil; shranjeno(profil), napolni(): app.js;
 // nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "tiho", err, prvic).
-export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS }) {
+export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS, vrstniRed = poVrsti }) {
   let osnova = null; // zadnje stanje obrazca, že primerjano
   let profil = null; // profil, iz katerega je obrazec izpolnjen
   let poteka = null; // obljuba klica na poti (z vsemi, ki mu sledijo)
@@ -92,12 +111,13 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
   }
 
   async function vrsta(id) {
-    for (; id && caka(id); id = idProfila()) if (!(await posljiPaket(id))) return;
+    for (; id && caka(id); id = idProfila()) if (!(await vrstniRed(id, () => posljiPaket(id)))) return;
   }
 
   // En klic; true = nadaljuj z naslednjim paketom.
   async function posljiPaket(id) {
-    const paket = shramba.beri(id);
+    const paket = shramba.beri(id); // prebran šele zdaj, ko je zavihek na vrsti: zadnja izbira iz vseh zavihkov
+    if (!Object.keys(paket).length) return umiri(), true; // medtem jo je poslal drug zavihek
     const opravi = (polja) => {
       const c = shramba.beri(id);
       for (const k of polja) if (c[k] && c[k].t === paket[k].t && enako(c[k].v, paket[k].v)) delete c[k]; // medtem spremenjeno ostane
