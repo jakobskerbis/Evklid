@@ -23,7 +23,6 @@ export function prijaviTipkovnico(m) {
   if (mod) return;
   mod = m;
   for (const f of caka.splice(0)) f(m);
-  globalThis.document?.removeEventListener("click", zgodnjiDotik, true);
   prevzemi(m);
 }
 // Dotik polja, preden je tipkovnica naložena (počasen telefon, UX-192): naloži jo takoj in jo odpri, ko pride. Sicer polje
@@ -31,7 +30,7 @@ export function prijaviTipkovnico(m) {
 // več kot 5 s, ostane pri telefonovi tipkovnici.
 let dotik = null;
 function zgodnjiDotik(e) {
-  const polje = e.target.closest?.("textarea, input");
+  const polje = mod ? null : e.target.closest?.("textarea, input");
   if (!polje) return;
   dotik = { polje, vrednost: polje.value, t: Date.now() };
   naloziTipkovnico().catch(() => {});
@@ -43,7 +42,7 @@ function prevzemi(m) {
   d.polje.blur(); // telefonova tipkovnica se zapre
   m.openKeyboard(d.polje);
 }
-globalThis.document?.addEventListener("click", zgodnjiDotik, true);
+globalThis.document?.addEventListener?.("click", zgodnjiDotik, true);
 export const tipkovnica = () => mod;
 const ali = (f) => (mod ? f(mod) : void caka.push(f));
 export const initKeyboard = () => ali((m) => m.initKeyboard());
