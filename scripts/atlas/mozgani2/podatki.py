@@ -28,7 +28,7 @@ def main(izhod, rac, tel, m):
     sre = lambda q: [round(float(x), 4) for x in (lambda X: (X.max(0) + X.min(0)) / 2)(np.vstack([v_glb(k["V"][k["F"][q(k)]].reshape(-1, 3)) for k in K])) * MERILO / 1000]  # središče vidnega (vrtenje v prerezu okoli ohranjene poloble)
     sc = sre(lambda k: k["tk"] != "rez"); sp = sre(lambda k: ~np.char.endswith(k["tk"].astype(str), "-p")); sp[0] = round(sp[0] * 0.8, 4)
     izh = dict(organ="mozgani", vir=VIR, tkiva=TK, deli=deli,
-               pogledi=dict(celota=dict(pogled=[1, 0.1, 0.2], tocke=["celni", "temenski", "senceni", "zatilni", "mali", "deblo"], skrijTkiva=["rez"], okvir=dict(sredisce=sc, polmer=0.98)),
+               pogledi=dict(celota=dict(pogled=[1, 0.1, 0.2], tocke=["celni", "temenski", "senceni", "zatilni", "mali", "deblo"], skrijTkiva=["rez"], okvir=dict(sredisce=sc, polmer=1.02)),
                             prerez=dict(pogled=[-1, 0.06, 0.05], tocke=["zuljevo", "talamus", "hipotalamus", "limbicni", "mali", "deblo"], skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=sp, polmer=0.95))),
                podrobnosti=d["podrobnosti"], velikost=d["velikost"], trikotniki=dict(racunalnik=tri(g), telefon=tri(gt)), luci=d["luci"], mere=d["mere"], pbr=True)
     for k in d:

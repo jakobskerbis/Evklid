@@ -6,7 +6,7 @@ from scipy.ndimage import gaussian_filter as gf, map_coordinates
 from skimage.measure import marching_cubes
 from orodja import *
 from cisti import strni, napni, odprti, odpleti, porocilo
-from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza
+from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza, zgladi
 
 TU = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(TU, "..", "srce56"))
@@ -93,7 +93,7 @@ def main(m, naprava):
     V, F, _, _ = marching_cubes(U.D, 0.5, method="lewiner"); V = V[:, ::-1] * U.h + U.o; F = F[:, ::-1].astype(np.int64); print("polna", len(F), round(time.time() - t), "s", flush=True)
 
     def w(P):
-        L = P[:, 0] - sr(P[:, 1], P[:, 2]) < 0.3; b = np.where(L, np.minimum(BL(P), B2(P)), B2(P)); u = 1 - 0.94 * gl(0.50, 0.80, b); u *= np.where((P[:, 2] < 2) & (P[:, 1] < -38), 1.8, 1.0); return u ** 2 + 0.003
+        L = P[:, 0] - sr(P[:, 1], P[:, 2]) < 0.3; b = np.where(L, np.minimum(BL(P), B2(P)), B2(P)); u = 1 - 0.94 * gl(0.50, 0.80, b); u *= np.where((P[:, 2] < 2) & (P[:, 1] < -38), 1.8, 1.0); u = np.where((np.abs(P[:, 0]) < 6) & (P[:, 1] > -47) & (P[:, 1] < 12) & (P[:, 2] > -45) & (P[:, 2] < 17), np.maximum(u, 1.0), u); return u ** 2 + 0.003
     V, F = poenostavi(V, F, w, c["telo"]); st = zapri.zvari(V, 0.006); F = zapri.popravi(V, st[F]); k, i = np.unique(F, return_inverse=True); V, F = V[k], i.reshape(-1, 3)
     l = OK.komponente_ploskev(F); n = np.bincount(l); F = F[n[l] >= 200]; k, i = np.unique(F, return_inverse=True); V, F = V[k], i.reshape(-1, 3)
     nn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); q = V[F].mean(1); g = U.grad(q)
@@ -116,7 +116,7 @@ def main(m, naprava):
     K = []
     for Fk, prip in ((Fn, ""), (Fp, "-p")):
         d, tk = deli_ploskve(Vn[Fk].mean(1), L[Fk].mean(1), sr); K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
-    K.append(dict(V=Vr, N=Nr, F=Fr, del_=deli_reza(Vr[Fr].mean(1)), tk=np.full(len(Fr), "rez", object)))
+    K.append(dict(V=Vr, N=Nr, F=Fr, del_=zgladi(deli_reza(Vr[Fr].mean(1)), Vr, Fr, 2), tk=np.full(len(Fr), "rez", object)))
     vsi = np.vstack([k["V"] for k in K]); sre = (vsi.max(0) + vsi.min(0)) / 2; porocilo([dict(k, V=k["V"] - sre) for k in K], float(np.abs(vsi - sre).max()) * 1.0001)
     pickle.dump(dict(kosi=K), open(f"{m}/mreza-{naprava}.pkl", "wb")); print("trikotnikov", sum(len(k["F"]) for k in K), round(time.time() - t), "s")
     for k in K:

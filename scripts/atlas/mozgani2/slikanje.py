@@ -28,14 +28,14 @@ def rez_barva(m, P, dl):
     g = Raster(gf(D.astype(np.float32), [5, 5, 2]).astype(np.float32), f.o, 0.1)(Q); g2 = Raster(gf(D.astype(np.float32), [22, 22, 4]).astype(np.float32), f.o, 0.1)(Q); a = np.array([RAVNI.get(x, (105, 200))[0] for x in dl], float); b = np.array([RAVNI.get(x, (105, 200))[1] for x in dl], float)
     # mali možgani: občutljivost tuljave pada proti robu posode, zato je raven sive snovi krajevna (glajena, polmer ≈ 4 mm)
     k = dl == "mali"
-    if k.any(): Dg = D[:, :, D.shape[2] // 2 - 6 : D.shape[2] // 2 + 7].mean(2).astype(np.float32); s_ = lambda A: gf(A, 45, mode="nearest"); m0 = Dg > 88; G1 = s_(Dg * m0) / (s_(m0.astype(np.float32)) + 1e-3); m1 = m0 & (Dg > G1); Sg = s_(Dg * m1) / (s_(m1.astype(np.float32)) + 1e-3); q2 = Raster(np.repeat(Sg[:, :, None], D.shape[2], 2), f.o, 0.1)(Q); b[k] = np.clip(q2, 110, 215)[k]; a[k] = 0.60 * b[k]
-    t = np.clip((I - a) / (b - a), -0.15, 1.15); t = np.where(np.isin(dl, ["talamus"]), np.maximum(t, 0.35), t); prtn = gl(-0.35, 0.35, _razdalja(PRETIN, P0[:, 1:])) * (dl == "zuljevo"); r = np.clip((I - g) / (b - a), -0.4, 0.4); t = t * (1 - prtn) + np.clip(0.42 + 0.5 * t, 0, 0.85) * prtn; C = BELA + (SIVA - BELA) * np.clip(t + 0.45 * r, -0.1, 1.15)[:, None]
-    s8 = sum3(SUM, P, 1.6, 3); C *= (1 + 0.05 * (s8 - 0.5))[:, None]; pot = gl(62, 42, I) * gl(0.5, 0.0, s) * (dl != "zuljevo"); C = mix(C, (0.36, 0.17, 0.15), 0.85 * pot); zleb = np.exp(-((_razdalja(PRETIN, P0[:, 1:]) / 0.3) ** 2)) * (dl == "zuljevo"); C = mix(C, (0.60, 0.42, 0.36), 0.35 * zleb); tanek = (dl == "zuljevo") & (I < 90); C[tanek] = mix(C[tanek], (0.86, 0.76, 0.68), 1.0)
+    if k.any(): Dg = D[:, :, D.shape[2] // 2 - 6 : D.shape[2] // 2 + 7].mean(2).astype(np.float32); s_ = lambda A: gf(A, 45, mode="nearest"); m0 = Dg > 88; G1 = s_(Dg * m0) / (s_(m0.astype(np.float32)) + 1e-3); m1 = m0 & (Dg > G1); Sg = s_(Dg * m1) / (s_(m1.astype(np.float32)) + 1e-3); q2 = Raster(np.repeat(Sg[:, :, None], D.shape[2], 2), f.o, 0.1)(Q); b[k] = np.clip(q2, 110, 215)[k]; a[k] = 0.60 * b[k]; b[k] *= 1.16
+    t = np.clip((I - a) / (b - a), -0.15, 1.15); t = np.where(np.isin(dl, ["talamus"]), np.maximum(t, 0.35), t); votel = gl(0.47, 0.36, I / np.maximum(b, 1)) * (dl == "mali"); prtn = gl(-0.35, 0.35, _razdalja(PRETIN, P0[:, 1:])) * (dl == "zuljevo"); r = np.clip((I - g) / (b - a), -0.4, 0.4); t = t * (1 - prtn) + np.clip(0.42 + 0.5 * t, 0, 0.85) * prtn; C = BELA + (SIVA - BELA) * np.clip(t + 0.45 * r, -0.1, 1.15)[:, None]
+    s8 = sum3(SUM, P, 1.6, 3); C *= (1 + 0.05 * (s8 - 0.5))[:, None]; pot = gl(62, 42, I) * gl(0.5, 0.0, s) * (dl != "zuljevo"); C = mix(C, (0.36, 0.17, 0.15), 0.85 * pot); C = mix(C, (0.60, 0.40, 0.35), votel); zleb = np.exp(-((_razdalja(PRETIN, P0[:, 1:]) / 0.3) ** 2)) * (dl == "zuljevo"); C = mix(C, (0.60, 0.42, 0.36), 0.35 * zleb); tanek = (dl == "zuljevo") & (I < 90); C[tanek] = mix(C[tanek], (0.86, 0.76, 0.68), 1.0)
     # dodana telesa (popravki.py): na posnetku je tam tekočina ali kalcinirana češerika, zato enakomerna barva tkiva
     d = dodano(P0); k = I < 95; sum_ = (1 + 0.07 * (sum3(SUM, P, 0.8, 3) - 0.5))[:, None]
-    for ime, b, vse in (("stena", (0.80, 0.64, 0.57), 0), ("krizisce", (0.91, 0.85, 0.77), 0), ("pecelj", (0.80, 0.56, 0.49), 1), ("hipofiza", (0.72, 0.42, 0.36), 1), ("ceserika", (0.74, 0.54, 0.47), 1)):
+    for ime, b, vse in (("stena", (0.80, 0.64, 0.57), 0), ("krizisce", (0.91, 0.85, 0.77), 0), ("pecelj", (0.80, 0.61, 0.54), 1), ("hipofiza", (0.75, 0.52, 0.455), 1), ("ceserika", (0.74, 0.54, 0.47), 1)):
         w = (d[ime] < 0.25) & (k | bool(vse)); B = np.tile(np.array(b), (len(P), 1))
-        if ime == "hipofiza": B = mix(B, (0.86, 0.70, 0.62), gl(-0.4, 0.4, 1.2 - P0[:, 1] + 0.25 * (P0[:, 2] + 31.4)))  # zadnji reženj je svetlejši
+        if ime == "hipofiza": B = mix(B, (0.85, 0.70, 0.62), gl(-0.4, 0.4, 1.2 - P0[:, 1] + 0.25 * (P0[:, 2] + 31.4)))  # zadnji reženj je svetlejši
         C[w] = (B * sum_)[w]; pot = np.where(w, 0, pot); r = np.where(w, 0, r); t = np.where(w, 0.5, t)
     return C, 0.05 * (1 - np.clip(t, 0, 1)) - 0.10 * pot + 0.05 * -r - 0.12 * zleb, I
 
@@ -53,7 +53,7 @@ def slikaj(m, P, N, tk, dl, leva, B, naprava):
     kr, br = gl(0.52, 0.36, B[:, 1]), gl(0.58, 0.86, B[:, 1]); g0 = gl(0.55, 0.80, B[:, 0])  # krona vijuge, brazda, ozka špranja
     q = (tk == "skorja") | (tk == "rez") & np.isin(dl, REZNJI); kr = np.where(tk == "rez", 0.5, kr); br = np.where(tk == "rez", 0, br)  # rez po razpoki, kjer se polobli dotikata: pialna ploskev
     if q.any():
-        c = np.tile([0.80, 0.585, 0.525], (q.sum(), 1)); c = mix(c, (0.87, 0.695, 0.63), 0.75 * kr[q]); c = mix(c, (0.62, 0.36, 0.32), 0.75 * br[q]); c = mix(c, (0.40, 0.17, 0.15), 0.6 * br[q] * g0[q]); c *= (1 + 0.10 * (s3[q] - 0.5) + 0.12 * (s12[q] - 0.5) + 0.05 * (s1[q] - 0.5))[:, None]; C[q] = c; h[q] = 0.03 * (s1[q] - 0.5); R[q] = 0.46 + 0.10 * (s3[q] - 0.5)
+        c = np.tile([0.80, 0.585, 0.525], (q.sum(), 1)); c = mix(c, (0.87, 0.695, 0.63), 0.75 * kr[q]); c = mix(c, (0.61, 0.385, 0.34), 0.75 * br[q]); c = mix(c, (0.40, 0.205, 0.18), 0.6 * br[q] * g0[q]); c *= (1 + 0.10 * (s3[q] - 0.5) + 0.12 * (s12[q] - 0.5) + 0.05 * (s1[q] - 0.5))[:, None]; C[q] = c; h[q] = 0.03 * (s1[q] - 0.5); R[q] = 0.46 + 0.10 * (s3[q] - 0.5)
     q = tk == "mali"
     if q.any():
         # žlebovi med lističi (foliji.py): ozka temna črta in relief, ki ga redka mreža ne nosi
@@ -61,7 +61,7 @@ def slikaj(m, P, N, tk, dl, leva, B, naprava):
         c = np.tile([0.76, 0.525, 0.46], (q.sum(), 1)); c = mix(c, (0.83, 0.63, 0.56), 0.6 * kr[q]); c = mix(c, (0.44, 0.21, 0.185), np.maximum(0.62 * f, 0.8 * np.maximum(br[q], g0[q]))); c *= (1 + 0.10 * (s3[q] - 0.5) + 0.10 * (s12[q] - 0.5))[:, None]; C[q] = c; h[q] = -0.28 * f; R[q] = 0.5; ao[q] = 1 - 0.40 * f
     q = tk == "deblo"
     if q.any():
-        Q, s = vir_kabla(P[q]); a = I(Q - 0.8 * N[q]); vl = sum3(SUM, P[q] * [1, 1, 0.12], 0.5, 3); c = np.tile([0.84, 0.70, 0.62], (q.sum(), 1)); c = mix(c, (0.90, 0.81, 0.73), 0.6 * gl(100, 70, a)); c = mix(c, (0.74, 0.55, 0.48), 0.5 * gl(100, 150, a) * gl(1, 0, s)); c = mix(c, (0.52, 0.31, 0.27), 0.75 * br[q]); c *= (1 + 0.08 * (vl - 0.5) + 0.10 * (s3[q] - 0.5))[:, None]; konec(c, P[q]); C[q] = c; h[q] = 0.05 * (vl - 0.5); R[q] = 0.48
+        Q, s = vir_kabla(P[q]); a = I(Q - 0.8 * N[q]); vl = sum3(SUM, P[q] * [1, 1, 0.12], 0.5, 3); c = np.tile([0.835, 0.68, 0.605], (q.sum(), 1)); c = mix(c, (0.885, 0.775, 0.70), 0.6 * gl(100, 70, a)); c = mix(c, (0.74, 0.55, 0.48), 0.5 * gl(100, 150, a) * gl(1, 0, s)); c = mix(c, (0.52, 0.31, 0.27), 0.75 * br[q]); c *= (1 + 0.08 * (vl - 0.5) + 0.10 * (s3[q] - 0.5))[:, None]; konec(c, P[q]); C[q] = c; h[q] = 0.05 * (vl - 0.5); R[q] = 0.48
     q = tk == "bela"
     if q.any(): c = np.tile([0.90, 0.825, 0.74], (q.sum(), 1)); c = mix(c, (0.58, 0.36, 0.31), 0.75 * br[q]); c *= (1 + 0.08 * (s3[q] - 0.5))[:, None]; C[q] = c; R[q] = 0.45
     q = tk == "medmozgani"

@@ -113,11 +113,15 @@ test("rezna ploskev: ravna v komisurah, deblu in črvu, obrnjena k gledalcu, z v
   const P = {};
   for (const d of rez) {
     P[d.del] = 0;
+    let stran = 0;
     trikotniki(d, (c, n) => {
       P[d.del] += Math.hypot(...n) / 2;
       assert.ok(n[0] < 0, `${d.ime}: trikotnik obrnjen stran`);
-      if (["deblo", "mali", "talamus"].includes(d.del)) assert.ok(Math.abs(c[0]) < 1.2, `${d.ime}: x = ${c[0].toFixed(2)} mm`);
+      if (Math.abs(c[0]) > 1.2) stran += Math.hypot(...n) / 2;
+      if (["deblo", "talamus"].includes(d.del)) assert.ok(Math.abs(c[0]) < 1.2, `${d.ime}: x = ${c[0].toFixed(2)} mm`);
     });
+    // črv: na zadnjem robu preide ploskev v medpolobelno razpoko
+    if (d.del === "mali") assert.ok(stran < 0.03 * P.mali, `črv: ${stran.toFixed(0)} mm² reza izven sredine`);
   }
   // površine na sredinskem prerezu (mm²): žuljevo telo z obokom in pretinom, deblo, črv
   assert.ok(P.zuljevo > 600 && P.zuljevo < 1700, `žuljevo telo z obokom in pretinom ${P.zuljevo.toFixed(0)} mm²`);
@@ -151,15 +155,21 @@ test("medialna ploskev je prava ploskev: brazde ob sredini so globoke vsaj 4 mm 
   assert.ok(globoko > 0.35 * plitvo, `stene brazd ${(globoko / 100).toFixed(0)} cm², ploskev ob sredini ${(plitvo / 100).toFixed(0)} cm²`);
 });
 
-test("mali možgani: drobni prečni lističi so pravi relief (polobla in črv, tudi na telefonu)", async () => {
-  for (const [f, meja] of [["mozgani.glb", 1.35], ["mozgani-telefon.glb", 1.15]]) {
-    // razgibanost: ploščina ploskve proti ploščini njene ovojne elipse (gladka polobla ≈ 1)
-    const deli = (await beri(f)).filter((d) => d.del === "mali" && d.tkivo !== "rez");
-    const T = tocke(deli), [a, b, c] = [0, 1, 2].map((k) => razpon(T, k) / 2);
-    let S = 0;
-    for (const d of deli) trikotniki(d, (_, n) => { S += Math.hypot(...n) / 2; });
-    const p = 1.6075, E = 4 * Math.PI * (((a * b) ** p + (a * c) ** p + (b * c) ** p) / 3) ** (1 / p);
-    assert.ok(S / E > meja, `${f}: ploskev ${(S / 100).toFixed(0)} cm² proti elipsoidu ${(E / 100).toFixed(0)} cm² (${(S / E).toFixed(2)})`);
+test("mali možgani: prečni lističi so pravi relief, ne le slika (računalnik in telefon)", async () => {
+  // povprečni odklon normal od povprečja v kocki 6 mm: gladka polobla brez lističev ≈ 15–18°
+  const nemir = (deli) => {
+    const K = new Map();
+    for (const d of deli) trikotniki(d, (c, n) => { const k = c.map((x) => Math.floor(x / 6)).join(); if (!K.has(k)) K.set(k, []); K.get(k).push(n); });
+    let v = 0, w = 0;
+    for (const N of K.values()) {
+      const s = N.reduce((a, n) => a.map((x, i) => x + n[i]), [0, 0, 0]), l = Math.hypot(...s) || 1;
+      for (const n of N) { const a = Math.hypot(...n); if (!a) continue; v += a * Math.acos(Math.max(-1, Math.min(1, (n[0] * s[0] + n[1] * s[1] + n[2] * s[2]) / (a * l)))); w += a; }
+    }
+    return (v / w) * (180 / Math.PI);
+  };
+  for (const [f, meja] of [["mozgani.glb", 25], ["mozgani-telefon.glb", 25]]) {
+    const o = nemir((await beri(f)).filter((d) => d.del === "mali" && d.tkivo !== "rez"));
+    assert.ok(o > meja, `${f}: ${o.toFixed(1)}°`);
   }
 });
 

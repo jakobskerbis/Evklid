@@ -52,7 +52,7 @@ def po_brazdah(m, V, F, l, odp):
     _, _, iz = dijkstra(A, directed=False, indices=i, min_only=True, return_predecessors=True); o = l.copy(); k = s & (iz >= 0); o[k] = np.array(IMENA, object)[j[iz[k]]]; print("  režnji po brazdah: spremenjenih", round(float((o != l).mean()), 3), flush=True); return o
 
 
-def oznake_oglisc(m, V, F, odp=None, krogov=10):
+def oznake_oglisc(m, V, F, odp=None, krogov=30):
     """Glajena pripadnost oglišč režnjem, malim možganom in deblu (N × 8)."""
     l = _lobi(m, V); l = l if odp is None else po_brazdah(m, V, F, l, odp); L = np.stack([l == k for k in IMENA], 1).astype(float); A = sosednost(V, F)
     for _ in range(krogov): L = 0.3 * L + 0.7 * (A @ L)
@@ -72,7 +72,7 @@ GLOBINA = dict(zuljevo=9.0, talamus=8.0, hipotalamus=7.0)
 def polje_krizisca(P):
     """Križišče, vidna živca in začetek trakta: ob telesu cevi iz popravki.py (+ znotraj)."""
     from popravki import cev, ZIVEC, TRAKT
-    return 0.55 - np.minimum(cev(P, ZIVEC), cev(P, TRAKT))
+    return 0.8 - np.minimum(cev(P, ZIVEC), cev(P, TRAKT))
 
 
 def polja_delov(P, sr):
@@ -91,8 +91,8 @@ def deli_reza(C, meje=False):
     """Del za točke rezne ploskve; meje=True: točke na mejah delov (za triangulacijo)."""
     if meje:
         T = []
-        for p in (ZULJ, TALAM, HIPO, MALI): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.7); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
+        for p in (ZULJ, TALAM, HIPO, MALI): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.45); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
         return np.vstack(T)
-    yz = C[:, 1:]; d = np.full(len(C), "deblo", object); d[(yz[:, 1] > 2) | (yz[:, 0] > 12)] = "limbicni"; d[_v["mali"].contains_points(yz)] = "mali"
+    yz = C[:, 1:]; d = np.full(len(C), "deblo", object); d[(yz[:, 1] > 2) | (yz[:, 0] > 7.2)] = "limbicni"; d[(yz[:, 0] > -2.5) & (yz[:, 0] <= 7.2) & (yz[:, 1] <= 2)] = "hipotalamus"; d[_v["mali"].contains_points(yz)] = "mali"
     for k in RAZR[:3]: d[_v[k].contains_points(yz)] = k
     d[polje_krizisca(np.c_[np.zeros(len(yz)), yz]) > 0] = "krizisce"; return d
