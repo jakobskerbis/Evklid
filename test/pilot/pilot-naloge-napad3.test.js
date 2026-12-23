@@ -1,5 +1,6 @@
 // Pregled B3 (krog 3) PR #474: napadi na nove dele (preizkus znanja, plačilo, obvestilo o zasebnosti, skrbniški pogled).
 // Vsak test opisuje napad iz pregleda; vsi so zdaj zaprti (j, 6. 11.). B3-9 (lestvica namestitve) je zunaj tega PR.
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";

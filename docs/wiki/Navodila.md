@@ -24,6 +24,7 @@ Claudovih omejitvah porabe.
 | Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve vedno na kartici, ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
 | Nič se ne združi v main in ne objavi brez tvoje kartice | 25. 11. 2026 | B1, B11 |
 | Izjema: sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, sme brez kartice (s pregledi po [Pregledu](../pregled.md), popolnoma zelenim CI, meritvijo prej in potem ter enako ali boljšo pokritostjo s testi) | 1. 12. 2026 | B1a |
+| »Če vudiškakršnekoli izboljšave v kodi jih lahko sam odlraviš in združiš« (dobesedno). Zapisano samo v wikiju: skupna pravila niti (CLAUDE.md, [Koordinacija](../koordinacija.md), Kako odloča j) se s tem niso spremenila, zato združitev še naprej potrdiš na kartici (izjema B1a) | 22. 12. 2026 | klepet projekta in kartica |
 | Kalkulator ima eno nit in se združuje samo na tvoji kartici | 24. 11. 2026 | CLAUDE.md, B34 |
 | Vsako področje ima enega lastnika; drugi mu pošljejo najdbo | 1. 12. 2026 | B34, [Koordinacija](../koordinacija.md) |
 | Ničesar ne pošlji ljudem ali javno brez tebe; ključe vpišeš sam | 10. 11. 2026 | B22 |
@@ -40,6 +41,8 @@ Claudovih omejitvah porabe.
 | Kakovost in zanesljivost obstoječega pred novimi funkcijami | 26. 11. 2026 | B29 |
 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu | 1. 12. 2026 | B31 |
 | Zamrznjeno razen popravkov: mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre; Lean je odmrznjen | 1. in 7. 12. 2026 | B30 |
+| Izjema od zamrznitve: laboratorij za dokončanje petih fotografskih kemijskih poskusov (pH, prevodnost, plamenska, CO₂, kovine) | 22. 12. 2026 | #994 |
+| Izjema od zamrznitve: obstoječi 3D modeli se izboljšujejo, začenši z najšibkejšimi; cilj je čim večja natančnost | 22. 12. 2026 | [3D](../3d.md) |
 | Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega koraka | 1. 11. 2026 | B20 |
 | Inštruktor: največ 50 besed (izjemoma 150, skrajno 300, daljše le s »Podrobno razlago«); predlaga pot, izbere učenec; vedno sme dobiti neposreden odgovor | 26. in 27. 11. 2026 | B18 |
 | Besedila za stisko in nujno pomoč napišeš ali potrdiš ti | | B17 |
@@ -104,7 +107,8 @@ Claudovih omejitvah porabe.
 
 | Navodilo | Od | Vir |
 |---|---|---|
-| Največ en pomočnik (agent) naenkrat; več samo na tvojo prošnjo | 7. 12. 2026 | B15a |
+| Za 3D, vsebino in preglede Opus 5.6; za običajno programiranje Sonnet 5.6 | 22. 12. 2026 | B15c |
+| Število pomočnikov (agentov) v niti ni omejeno | 21. 12. 2026 | B15b |
 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37a |
 | Wiki za razvoj (Obsidian in iPad); niti vpisujejo trajne odločitve v [Odločitve](Odlocitve.md) | 20. 12. 2026 | CLAUDE.md |
 | Tedenski pregled izboljšav delovnega toka vsak ponedeljek, vsak predlog na kartici | 20. 12. 2026 | [Procesi](Procesi.md) |
@@ -117,6 +121,8 @@ Claudovih omejitvah porabe.
 | Nit sme navaden PR po enem pregledu in zelenem CI združiti sama (10. 11.) | B1: združitev samo na kartici (25. 11.) |
 | Objava takoj po zelenih testih (24. 11.) | objava samo ponoči (od 10. 12.) |
 | Največ 2 agenta na nit (do 7. 12.) | B15a: največ en pomočnik naenkrat, več samo na tvojo prošnjo |
+| Največ en pomočnik naenkrat, več samo na tvojo prošnjo (7. 12.) | B15b: brez omejitve števila pomočnikov (21. 12.) |
+| Sonnet samo za mehansko delo (7. 12.) | B15c: Opus 5.6 za 3D, vsebino in preglede, Sonnet 5.6 za običajno programiranje (22. 12.) |
 | ChatGPT kot revizor (njegove najdbe so šle v register AUDIT) | B37a: ChatGPT je recenzent, ne avtor (8. 12.) |
 | Ena koordinacijska nit na profil prejme vse odločitve (25. 11.) | odločitve so v lastniških nitih, na njihovih karticah (od 1. 12., B33) |
 | Pilot s 4. letnikom (11. 11.) | B25: samo polnoletni kandidati za maturo (25. 11.) |

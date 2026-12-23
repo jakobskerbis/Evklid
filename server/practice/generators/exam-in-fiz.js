@@ -1798,7 +1798,7 @@ const exiAC = {
         answer,
         data: { given: [L(...it.g)], find: ["\\phi"] },
         hint: L("Recall the phase between current and voltage for R, L and C separately.", "R, L और C के लिए अलग-अलग धारा और वोल्टता के बीच की कला याद कीजिए।"),
-        formula: "P_{av} = V_{rms} I_{rms} \\cos\\phi",
+        formula: it === AC_FACTS[1] ? "P_{av} = V_{rms} I_{rms} \\cos\\phi" : false,
         solution: L(`${it.sol[0]}\nAnswer: ${it.ok[0]}.`, `${it.sol[1]}\nउत्तर: ${it.ok[1]}।`),
       });
     }
@@ -1844,13 +1844,14 @@ const exiAC = {
         const Vs = r.pick([6, 11, 12, 22, 24, 110, 440, 2200]);
         const Ip = r.pick([0.1, 0.2, 0.5, 1, 2, 5]);
         const Is = (Vp * Ip) / Vs;
+        const dI = Is < 0.1 ? 4 : 2;
         return task({
-          text: L(`An ideal transformer steps ${Vs < Vp ? "down" : "up"} ${Vp} V to ${Vs} V. The current in the primary is ${en(Ip)} A. Find the current in the secondary, in A.${RT(Is, 2, lang)}`, `एक आदर्श ट्रांसफ़ॉर्मर ${Vp} V को ${Vs} V में ${Vs < Vp ? "घटाता" : "बढ़ाता"} है। प्राथमिक में धारा ${en(Ip)} A है। द्वितीयक में धारा A में ज्ञात कीजिए।${RT(Is, 2, lang)}`),
-          answer: numM(Is, 2, [[(Vs * Ip) / Vp, L("Power is conserved: when the voltage goes down, the current goes up.", "शक्ति संरक्षित रहती है: वोल्टता घटे तो धारा बढ़ती है।")], [Ip, L("The current changes in the inverse ratio of the voltages.", "धारा वोल्टताओं के व्युत्क्रम अनुपात में बदलती है।")]]),
+          text: L(`An ideal transformer steps ${Vs < Vp ? "down" : "up"} ${Vp} V to ${Vs} V. The current in the primary is ${en(Ip)} A. Find the current in the secondary, in A.${RT(Is, dI, lang)}`, `एक आदर्श ट्रांसफ़ॉर्मर ${Vp} V को ${Vs} V में ${Vs < Vp ? "घटाता" : "बढ़ाता"} है। प्राथमिक में धारा ${en(Ip)} A है। द्वितीयक में धारा A में ज्ञात कीजिए।${RT(Is, dI, lang)}`),
+          answer: numM(Is, dI, [[(Vs * Ip) / Vp, Vs < Vp ? L("Power is conserved: when the voltage goes down, the current goes up.", "शक्ति संरक्षित रहती है: वोल्टता घटे तो धारा बढ़ती है।") : L("Power is conserved: when the voltage goes up, the current goes down.", "शक्ति संरक्षित रहती है: वोल्टता बढ़े तो धारा घटती है।")], [Ip, L("The current changes in the inverse ratio of the voltages.", "धारा वोल्टताओं के व्युत्क्रम अनुपात में बदलती है।")]]),
           data: { given: [q("V_p", Vp, "V"), q("V_s", Vs, "V"), q("I_p", Ip, "A")], find: ["I_s"] },
           hint: L("In an ideal transformer, input power = output power.", "आदर्श ट्रांसफ़ॉर्मर में निवेशी शक्ति = निर्गत शक्ति।"),
           formula: "V_p I_p = V_s I_s",
-          solution: L(`$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, 2)}$ A`, `$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, 2)}$ A`),
+          solution: L(`$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, dI)}$ A`, `$I_s = \\dfrac{V_p I_p}{V_s} = \\dfrac{${Vp} \\cdot ${en(Ip)}}{${Vs}}$\n$I_s ${ev(Is, dI)}$ A`),
         });
       }
       if (vr === 3) {
@@ -2457,7 +2458,7 @@ const exiSemi = {
       answer: numM(I, 2, nOn === 0 ? [[((V - 0.7) / R) * 1000, L("Each diode drops 0.7 V: subtract 1.4 V in total.", "प्रत्येक डायोड पर 0.7 V गिरता है: कुल 1.4 V घटाइए।")], [(V / R) * 1000, L("Subtract the diode drops from the battery voltage.", "बैटरी वोल्टता में से डायोड पात घटाइए।")]] : [[((V - 0.7) / R) * 1000, L("A reverse-biased diode in series blocks the current in the whole loop.", "श्रेणी में पश्चदिशिक बायस डायोड पूरे लूप की धारा रोक देता है।")], [(V / R) * 1000, L("In series, one blocking diode stops the current everywhere.", "श्रेणी क्रम में एक अवरोधक डायोड हर जगह धारा रोक देता है।")]]),
       data: { given: [q("V", V, "V"), q("R", R, "\\Omega"), ...(nOn === 0 ? [q("V_D", 0.7, "V")] : [])], find: ["I"] },
       hint: L("In a series loop the same current passes through every element. Check each diode's bias first.", "श्रेणी लूप में हर अवयव से एक ही धारा बहती है। पहले हर डायोड का बायस जाँचिए।"),
-      formula: "I = \\dfrac{V - \\sum V_D}{R}",
+      formula: nOn === 0 ? "I = \\dfrac{V - \\sum V_D}{R}" : false,
       solution: nOn === 0
         ? L(`Both conduct: $V_R = ${V} - 2 \\cdot 0.7 = ${en(V - 1.4)}$ V\n$I = \\dfrac{${en(V - 1.4)}}{${R}}$ A $${ev(I, 2)}$ mA`, `दोनों चालन करते हैं: $V_R = ${V} - 2 \\cdot 0.7 = ${en(V - 1.4)}$ V\n$I = \\dfrac{${en(V - 1.4)}}{${R}}$ A $${ev(I, 2)}$ mA`)
         : L(`The reverse-biased diode does not conduct (ideal: infinite resistance).\nThe loop is in series, so $I = 0$ mA.`, `पश्चदिशिक बायस डायोड चालन नहीं करता (आदर्श: अनंत प्रतिरोध)।\nलूप श्रेणी में है, अतः $I = 0$ mA।`),

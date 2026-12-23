@@ -153,14 +153,20 @@ export const sciTex = (x, d = 2) => {
   return `${fmt(x / 10 ** e, d)}\\cdot 10^{${e}}`;
 };
 
+const ATOM_DRUGO = "#9aa5b8"; // element brez svoje barve
 // Barve atomov (CPK, prilagojene za svetlo in temno temo).
 export const ATOM_COL = { H: "#e7ecf3", C: "#4b5563", N: "#3b6fe0", O: "#e5484d", F: "#7fd17f", Cl: "#3fae49", Br: "#a5432a", I: "#7b3fa0", S: "#e2b93b", P: "#e8833a", Na: "#8b5cf6", K: "#a855f7", Mg: "#2f9e8f", Ca: "#14b8a6", Al: "#94a3b8", Fe: "#c2410c", Cu: "#b45309", Zn: "#64748b", Ag: "#cbd5e1", Li: "#c084fc" };
-export const atomText = (sym) => (["H", "Ag", "F", "S"].includes(sym) ? "#14213d" : "#fff");
+// Napis na kroglici je bel ali temen, kar ima večji kontrast (merilo: relativna svetlost WCAG).
+const svetlost = (hex) => [1, 3, 5].reduce((v, i, k) => {
+  const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+  return v + [0.2126, 0.7152, 0.0722][k] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+}, 0);
+export const atomText = (sym) => (svetlost(ATOM_COL[sym] || ATOM_DRUGO) > 0.3 ? "#14213d" : "#fff");
 
 // Nariše kroglico atoma.
 export function atomBall(svg, x, y, sym, r = 13, extra = {}) {
   const g = s("g", extra, svg);
-  s("circle", { cx: x, cy: y, r, style: `fill:${ATOM_COL[sym] || "#9aa5b8"}`, class: "atom-ball" }, g);
+  s("circle", { cx: x, cy: y, r, style: `fill:${ATOM_COL[sym] || ATOM_DRUGO}`, class: "atom-ball" }, g);
   if (r >= 9) s("text", { x, y: y + 0.5, class: "atom-txt", "text-anchor": "middle", "dominant-baseline": "middle", style: `fill:${atomText(sym)};font-size:${Math.max(9, r * 0.85)}px` }, g, sym);
   return g;
 }

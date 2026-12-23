@@ -68,7 +68,16 @@ export function lepaDolzina(maks) {
   const n = [5, 2, 1].map((k) => k * p).find((v) => v <= maks) || p;
   const [f, e] = ENOTE.find(([f]) => n >= f * 0.999) || ENOTE[ENOTE.length - 1];
   const v = Math.round((n / f) * 1000) / 1000;
-  return { m: n, oznaka: `${String(v).replace(".", ",")} ${e}` };
+  return { m: n, oznaka: `${stevilkaMerila(v)} ${e}` };
+}
+// 0,5 · 200 · 50 000 · 5 milijard (jezik strani; »5000000000 km« v Sončnem sistemu ni berljivo)
+export function stevilkaMerila(v, jezik = typeof document !== "undefined" && document.documentElement.lang ? document.documentElement.lang : "sl") {
+  if (v >= 1e6) {
+    try {
+      return new Intl.NumberFormat(jezik, { notation: "compact", compactDisplay: "long" }).format(v);
+    } catch {} // star brskalnik ali neznana oznaka jezika: s presledki
+  }
+  return v >= 1e4 ? String(v).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : String(v).replace(".", ",");
 }
 
 // Gumb za preklop načina vrtenja (orodja odra v pregledovalniku in atlasu): ikona in napis kažeta trenutni način.

@@ -500,7 +500,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         return T(
           `${n} napihuje kolo. V notranji gumi s prostornino $${qty(tx(Vg), "L")}$ je zrak s tlakom $${qty(tx(p1), "bar")}$ (absolutni tlak), želi pa $${qty(tx(p2), "bar")}$. Tlačilka ob vsakem potegu potisne v gumo $${Vc}\\ \\mathrm{cm^3}$ zunanjega zraka s tlakom $${qty("1{,}0", "bar")}$. Najmanj koliko potegov potrebuje? Temperatura in prostornina gume sta stalni.`,
           num(Nup, null, 0, [M((p2 * Vg * 1000) / Vc, "V gumi je že zrak s tlakom $p_1$; dodati moraš le razliko."), M(((p2 - p1) * Vg) / Vc, "Prostornino gume pretvori v cm³ (1 L = 1000 cm³)."), M(Math.floor(N), "Z manj potegi tlak ne doseže želenega; zaokroži navzgor.")]),
-          "Pri stalni temperaturi je množina zraka sorazmerna z $pV$. Izračunaj, koliko zraka (pri $1{,}0\\ \\mathrm{bar}$) mora priti v gumo, in ga deli s prostornino enega potega.",
+          "Pri stalni temperaturi je množina zraka sorazmerna s $pV$. Izračunaj, koliko zraka (pri $1{,}0\\ \\mathrm{bar}$) mora priti v gumo, in ga deli s prostornino enega potega.",
           [dat("V_g", tx(Vg), "L"), dat("p_1", tx(p1), "bar"), dat("p_2", tx(p2), "bar"), dat("V_t", Vc, "cm^3"), dat("p_0", "1{,}0", "bar")],
           ["N"],
           ["p_1 V_g + N p_0 V_t = p_2 V_g", "N = \\dfrac{(p_2 - p_1) V_g}{p_0 V_t}"],
@@ -841,7 +841,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const t0 = t / N;
         const gm = (4 * Math.PI * Math.PI * (lcm / 100)) / (t0 * t0);
         return T(
-          `${n} pri laboratorijski vaji izmeri, da nihalo z dolžino $${lcm}\\ \\mathrm{cm}$ naredi $${N}$ nihajev v $${qty(tx(t), "s")}$. Kolikšen težni pospešek dobi iz teh meritev? Zaokroži na dve decimalki.`,
+          `${n} pri laboratorijski vaji izmeri, da nihalo z dolžino $${lcm}\\ \\mathrm{cm}$ pri majhnih odmikih naredi $${N}$ nihajev v $${qty(tx(t), "s")}$. Kolikšen težni pospešek dobi iz teh meritev? Zaokroži na dve decimalki.`,
           num(gm, "m/s²", 2, [M((4 * Math.PI * Math.PI * lcm) / (t0 * t0), "Dolžino pretvori v metre."), M((4 * Math.PI * Math.PI * (lcm / 100)) / (t * t), "Izmerjeni čas najprej deli s številom nihajev."), M((2 * Math.PI * (lcm / 100)) / (t0 * t0), "Ko kvadriraš $2\\pi$, dobiš $4\\pi^2$.")]),
           "Najprej izračunaj nihajni čas enega nihaja, nato iz formule za matematično nihalo izrazi $g$.",
           [dat("l", lcm, "cm"), `N = ${N}`, dat("t", tx(t), "s")],

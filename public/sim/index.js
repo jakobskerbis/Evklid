@@ -290,6 +290,9 @@ export async function mountSim(id, el, opts = {}, naslov = "", { prvic = true } 
       b.addEventListener("click", () => (el._labZnova && el.dataset.labId === labId ? el._labZnova() : mountSim(id, el, opts, naslov)));
       el.append(b);
     }
+    // Oznake v slikah: brez prekritih številk na oseh in odrezanih napisov (public/sim/oznake.js). Laboratorij ima svoje.
+    if (!labId && id !== "zbirka" && !m3 && id !== "3d" && id !== "mikroskop")
+      await import("./oznake.js").then((m) => m.urejajOznake(el)).catch((err) => console.error("Oznake v sliki:", err));
     // Prikaz na grafu: gumbi za vklop in izklop krivulj, točk, oznak in mreže (public/sim/prikaz.js).
     // Počakamo nanje, da predvajalnik videa (gradiva.js) v prvem prizoru že najde npr. »Vijolična«.
     if (id !== "zbirka" && !m3 && id !== "3d" && id !== "mikroskop")

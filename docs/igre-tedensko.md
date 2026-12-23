@@ -14,7 +14,7 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
 2. Claude pripravi zmagovalca in 2–3 kratke predloge, kako ga narediti kot učno igro, na kartici za
    odločitev s priporočilom.
 3. Gradnja šele po j-jevi izbiri. Dokler velja omejitev porabe (`docs/token-rules.md`, optimizator):
-   brez delovnih tokov, največ 2 agenta hkrati.
+   brez delovnih tokov z mnogo agenti.
 
 ## Povratne informacije učencev
 - **Glas za naslednjo igro** (Igre → »Glasuj za novo igro tedna«): en glas na teden, od srede do

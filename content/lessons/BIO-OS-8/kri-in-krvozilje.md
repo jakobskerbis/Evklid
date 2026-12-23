@@ -48,6 +48,8 @@ V **arterijah** je kri pod velikim tlakom. Ko se srce skrči, se stena arterije 
 
 **4. Srce.** Pogosto slišiš: »srce je ena črpalka«. V resnici sta to dve črpalki, zraščeni v en organ, velik kot pest. Srce je iz srčne mišice in ima štiri votline: zgoraj levi in desni **preddvor**, spodaj levi in desni **prekat**. Leva in desna polovica sta ločeni s pregrado. Med preddvorom in prekatom ter na izhodu iz prekatov so **srčne zaklopke**, ki kri spuščajo le v eno smer. Levi prekat ima najdebelejšo steno, ker poganja kri po vsem telesu.
 
+V simulaciji spodaj »3D: Srce« vklopi »Prerez« in poišči vse štiri votline. Srce gledaš od spredaj, zato je levi prekat na sliki desno. Opazi, koliko debelejša je njegova stena od stene desnega prekata.
+
 **5. Dva krvna obtoka.** Desna polovica srca poganja kri skozi pljuča, leva skozi telo. Na shemi je desna polovica srca narisana levo, ker človeka gledamo od spredaj, kot bi stal pred nami.
 
 :::risba skica

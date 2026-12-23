@@ -4,6 +4,7 @@ import { makeRng } from "./rng.js";
 import { checkAnswer, fmt } from "./check.js";
 import { unitChoices } from "../../public/enote-izbira.js";
 import { popraviNastevanja } from "../preverjanje/nastevanje.js";
+import { popraviPredlog } from "./predlog.js";
 import { MAT_GENERATORS } from "./generators/mat.js";
 import { FIZ_GENERATORS } from "./generators/fiz.js";
 import { KEM_GENERATORS } from "./generators/kem.js";
@@ -48,6 +49,9 @@ import { EXAM_GAP_KEM } from "./generators/exam-gap-kem.js";
 import { EXAM_GAP_BIO } from "./generators/exam-gap-bio.js";
 import { OBLIKE_MAT_OS } from "./generators/oblike-mat-os.js";
 import { OBLIKE_FIZ_OS } from "./generators/oblike-fiz-os.js";
+import { OBLIKE_KEM_OS8 } from "./generators/oblike-kem-os8.js";
+import { OBLIKE_KEM_SNOVI } from "./generators/oblike-kem-snovi.js";
+import { OBLIKE_KEM_OS9 } from "./generators/oblike-kem-os9.js";
 import { baseTopicIds } from "../vsebina/curriculum.js";
 
 export const GENERATORS = [
@@ -86,6 +90,9 @@ export const GENERATORS = [
   // Dodatne oblike nalog za OŠ matematiko in fiziko (teme z eno samo obliko naloge na kaki ravni).
   ...OBLIKE_MAT_OS,
   ...OBLIKE_FIZ_OS,
+  ...OBLIKE_KEM_OS8,
+  ...OBLIKE_KEM_SNOVI,
+  ...OBLIKE_KEM_OS9,
   // Tekmovanja (razdelek »Tekmovanja«): samo težje naloge v slogu tekmovanj.
   ...TEK_MAT_OS,
   ...TEK_MAT_SS,
@@ -131,6 +138,9 @@ function gensForYear(topicId, year) {
   return fit.length ? fit : all;
 }
 
+// Id-ji generatorjev, med katerimi žreba generateTask (tema, leto).
+export const generatorIds = (topicId, year = null) => gensForYear(topicId, year).map(([g]) => g.id);
+
 export function hasGenerator(topicId) {
   return gensFor(topicId).length > 0;
 }
@@ -143,10 +153,10 @@ export function topicsWithGenerators() {
 // tam jo zamenjamo z navadno vejico (tx() se uporablja tudi v navadnem besedilu).
 const MATH_SPLIT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$)/;
 // Pred tem naštevanja z decimalno vejico dobijo podpičje (»$1{,}5$; $2$«, »$(3; 7{,}5)$«; server/preverjanje/nastevanje.js),
-// razen pri dvojezičnih (indijskih) generatorjih z decimalno piko.
+// razen pri dvojezičnih (indijskih) generatorjih z decimalno piko. Predlog s/z se ujema s številom (»s 5«, »z 8«; predlog.js).
 const plainOnly = (s) => (typeof s === "string" && s.includes("{,}") ? s.split(MATH_SPLIT).map((p, i) => (i % 2 ? p : p.replaceAll("{,}", ","))).join("") : s);
 export function plainCommas(t, slovensko = true) {
-  const plain = slovensko ? (s) => plainOnly(popraviNastevanja(s)) : plainOnly;
+  const plain = slovensko ? (s) => plainOnly(popraviPredlog(popraviNastevanja(s))) : plainOnly;
   const a = t.answer;
   return {
     ...t,

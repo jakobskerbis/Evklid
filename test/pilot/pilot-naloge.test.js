@@ -1,6 +1,7 @@
 // Naloge za člane pilota (server/pilot/pilot-naloge.js): samo člani pilota jih vidijo, vsaka nagrada enkrat,
 // fotografija samo ob soglasju in samo za profil, star vsaj 15 let; skrbnik vidi vsote brez imen.
 import crypto from "node:crypto";
+import "../pomocniki/pilot-tece.js"; // pilot teče tudi po 31. 1. 2027 (nočni preizkus z navideznimi datumi)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openDb } from "../../server/db.js";

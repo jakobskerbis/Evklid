@@ -965,7 +965,7 @@ const poli = {
         return {
           text: `Polinom $p$ tretje stopnje ima ničle $${roots[0]}$, $${roots[1]}$ in $${roots[2]}$, njegov graf pa poteka skozi točko $T(${x0}, ${y0})$. Koliko je ${askT} polinoma $p$?`,
           answer: num(ans, null, ms),
-          hint: "Zapiši polinom v ničelni obliki $p(x) = a(x - x_1)(x - x_2)(x - x_3)$ in z $T$ določi $a$.",
+          hint: "Zapiši polinom v ničelni obliki $p(x) = a(x - x_1)(x - x_2)(x - x_3)$ in s $T$ določi $a$.",
           data: { given: [`x_1 = ${roots[0]}`, `x_2 = ${roots[1]}`, `x_3 = ${roots[2]}`, `T = (${x0}, ${y0})`], find: [ask === "a" ? "a" : ask === "x2" ? "\\text{koeficient pri } x^2" : "\\text{prosti člen}"] },
           formula: "p(x) = a(x - x_1)(x - x_2)(x - x_3)",
           solution: `$p(x) = a${fTex}$\n$p(${x0}) = a \\cdot ${roots.map((x) => pt(x0 - x)).join(" \\cdot ")} = ${prod}a = ${y0}$, torej $a = ${a}$\n${ask === "a" ? `Vodilni koeficient: $${a}$` : `$p(x) = ${poly(cs)}$\n${ask === "x2" ? "Koeficient pri $x^2$" : "Prosti člen"}: $${ans}$`}`,
@@ -1072,7 +1072,7 @@ const poli = {
       const eqm = (x) => (x === 0 ? "n" : `${cf(x, "m")} + n`);
       return {
         zeroOk: true,
-        text: `Pri deljenju polinoma $p$ s polinomom $${xm(r1)}$ je ostanek $${R1}$, pri deljenju s polinomom $${xm(r2)}$ pa $${R2}$. Ostanek pri deljenju polinoma $p$ s $${qT}$ je $o(x) = mx + n$. Koliko je ${askM ? "$m$" : "$n$"}? Vpiši ulomek ali celo število.`,
+        text: `Pri deljenju polinoma $p$ s polinomom $${xm(r1)}$ je ostanek $${R1}$, pri deljenju s polinomom $${xm(r2)}$ pa $${R2}$. Ostanek pri deljenju polinoma $p$ z $${qT}$ je $o(x) = mx + n$. Koliko je ${askM ? "$m$" : "$n$"}? Vpiši ulomek ali celo število.`,
         answer: askM
           ? frA(mN, mD, [{ value: -mN / mD, why: "Pazi na vrstni red pri odštevanju enačb." }, { value: R1 + R2, why: "Ostanka ne seštevaš; zapiši sistem $o(x_1) = p(x_1)$, $o(x_2) = p(x_2)$." }])
           : frA(nN, mD, [{ value: -nN / mD, why: "Pazi na predznake pri reševanju sistema." }, { value: R1 + R2, why: "Ostanka ne seštevaš; zapiši sistem $o(x_1) = p(x_1)$, $o(x_2) = p(x_2)$." }]),
@@ -1301,7 +1301,7 @@ const racio = {
         answer: num(ans, null, ask === "dur"
           ? [{ value: t2, why: "To je trenutek, ko koncentracija pade pod mejo; čas dobiš kot razliko obeh trenutkov." }, { value: t1 + t2, why: "Rešitvi kvadratne enačbe odštej, ne seštej." }]
           : [{ value: ask === "first" ? t2 : t1, why: `Enačba ima dve rešitvi; iščeš ${ask === "first" ? "prvo (manjšo)" : "drugo (večjo)"}.` }, { value: t1 + t2, why: "To je vsota rešitev; enačbo moraš rešiti." }]),
-        hint: `Reši enačbo $c(t) = ${tx(c0)}$: pomnoži z $t^2 + ${B}$ in reši kvadratno enačbo za $t$.`,
+        hint: `Reši enačbo $c(t) = ${tx(c0)}$: pomnoži s $t^2 + ${B}$ in reši kvadratno enačbo za $t$.`,
         data: { given: [model, `c = ${tx(c0)}\\ \\mathrm{mg/L}`], find: [ask === "dur" ? "\\Delta t" : "t"] },
         formula: ["c(t) = c_0 \\iff c_0 t^2 - At + c_0 B = 0", "t_{1,2} = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"],
         solution: `$${tx(A)}t = ${c0 === 1 ? "" : tx(c0)}(t^2 + ${B})$\n$${cf(c0, "t^2")} - ${tx(A)}t + ${tx(c0 * B)} = 0$ $\\Rightarrow$ $t^2 - ${t1 + t2}t + ${B} = 0$\n$t_1 = ${t1}\\ \\mathrm{h}$, $t_2 = ${t2}\\ \\mathrm{h}$\n${ask === "dur" ? `Med $t_1$ in $t_2$ je $c(t) \\ge ${tx(c0)}$: $\\Delta t = ${t2} - ${t1} = ${ans}\\ \\mathrm{h}$` : `${ask === "first" ? "Prvič" : "Spet"}: $t = ${ans}\\ \\mathrm{h}$`}`,

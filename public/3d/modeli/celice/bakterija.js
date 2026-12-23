@@ -486,7 +486,9 @@ export function zgradi(THREE, ctx = {}) {
     omRez.visible = pgRez.visible = imRez.visible = peri.visible = motor.visible = rez;
     lpsP.visible = poriniP.visible = pilP.visible = !rez;
     kapsula.visible = kap;
-    deli = vsiDeli.filter((d) => (d.id !== "kapsula" || kap) && (!["bazalno-telo", "membrana", "periplazma"].includes(d.id) || rez));
+    // Celična membrana ostane na seznamu tudi v celi celici (pod steno): sicer je pregledovalnik ne pozna kot ovoj in ob
+    // izbiri dela v notranjosti (»Dedni zapis«) ostane neprozorna pred njim.
+    deli = vsiDeli.filter((d) => (d.id !== "kapsula" || kap) && (!["bazalno-telo", "periplazma"].includes(d.id) || rez));
   };
   const nadzor = [
     { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Prerez"], ["cela", "Cela celica"]], vrednost: "prerez", ob: (v) => { rez = v !== "cela"; posodobi(); } },

@@ -40,7 +40,7 @@ const GEN = { H: "vodika", C: "ogljika", N: "dušika", O: "kisika", Na: "natrija
 const molarNoIdx = (comp) => Object.keys(comp).reduce((s, e) => s + EL[e][2], 0);
 const molarZ = (comp) => Object.entries(comp).reduce((s, [e, n]) => s + EL[e][1] * n, 0);
 const molar = (comp) => Object.entries(comp).reduce((s, [e, n]) => s + EL[e][2] * n, 0);
-const formulaTex = (f) => f.replace(/(\d+)/g, "_{$1}");
+export const formulaTex = (f) => f.replace(/(\d+)/g, "_{$1}");
 
 // Molska masa kot vsota relativnih atomskih mas (upoštevamo indekse):
 // molarTerms(comp, f) → "2 \cdot f(H) + f(O)", kjer f(e) vrne simbol ali število.
@@ -57,7 +57,7 @@ const molarStep = (f, comp, M) => {
   return lines.join("\n");
 };
 // Število atomov v formuli, tudi z oklepaji: atomCount("Al2(SO4)3") → { Al: 2, S: 3, O: 12 }.
-function atomCount(f) {
+export function atomCount(f) {
   const stack = [{}];
   let i = 0;
   const add = (o, e, n) => (o[e] = (o[e] || 0) + n);
@@ -81,7 +81,7 @@ function atomCount(f) {
 
 // Enačbe z znanimi najmanjšimi koeficienti (raven 1: preproste sinteze in razkroji,
 // raven 2: več snovi ali liha števila atomov, raven 3: gorenje organskih snovi, oklepaji, redoks)
-const EQUATIONS = [
+export const EQUATIONS = [
   { l: ["H2", "Cl2"], r: ["HCl"], c: [1, 1, 2], level: 1 },
   { l: ["Ca", "O2"], r: ["CaO"], c: [2, 1, 2], level: 1 },
   { l: ["K", "Cl2"], r: ["KCl"], c: [2, 1, 2], level: 1 },

@@ -40,6 +40,7 @@
   "zap.errSubject": "Evklid zna matematiku, fiziku, kemiju i biologiju. Ovaj predmet još ne zna.",
   "zap.errPages": "Ovaj mjesec si potrošio sve stranice. Nove dobivaš {date}.",
   "zap.errEmpty": "U bilješkama nisam pronašao gradivo za kviz ili kartice.",
+  "zap.errOldQuiz": "Evklid se u međuvremenu ažurirao, zato ovaj odgovor ne ocjenjujemo. Odaberi »Novi kviz«.",
   "zap.errNoPhoto": "Čitanje fotografija ovdje nije dostupno. Zalijepi tekst.",
   "zap.aiOff": "Kartice sada ne mogu napraviti (granica potrošnje). Kviz iz vježbaonice radi.",
   "zap.keep": "Ovo su moje bilješke – spremi",

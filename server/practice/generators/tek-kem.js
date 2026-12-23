@@ -898,9 +898,13 @@ export const TEK_KEM = [
         };
       }
       const ACID = [["ocetna kislina", "CH3COOH", 1.8e-5, "1{,}8 \\cdot 10^{-5}", "ocetne kisline"], ["mravljična kislina", "HCOOH", 1.8e-4, "1{,}8 \\cdot 10^{-4}", "mravljične kisline"], ["fluorovodikova kislina", "HF", 6.8e-4, "6{,}8 \\cdot 10^{-4}", "fluorovodikove kisline"], ["dušikova(III) kislina", "HNO2", 4.5e-4, "4{,}5 \\cdot 10^{-4}", "dušikove(III) kisline"], ["benzojska kislina", "C6H5COOH", 6.3e-5, "6{,}3 \\cdot 10^{-5}", "benzojske kisline"]];
-      const [an, af, Ka, KaT, aGen] = r.pick(ACID);
+      // Benzojska kislina je slabo topna (0,03 mol/L): na 2. ravni manjša koncentracija, za pufer mlečna kislina.
+      const kislina = r.pick(ACID);
+      const benzojska = kislina[1] === "C6H5COOH";
+      const [an, af, Ka, KaT, aGen] = benzojska && level === 3 ? ["mlečna kislina", "CH3CH(OH)COOH", 1.4e-4, "1{,}4 \\cdot 10^{-4}", "mlečne kisline"] : kislina;
       if (level === 2) {
-        const c = r.pick([0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]);
+        const c0 = r.pick([0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]);
+        const c = benzojska ? Math.min(c0, 0.02) : c0;
         const x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
         const pH = -lg(x);
         const approx = -lg(Math.sqrt(Ka * c));
@@ -1085,7 +1089,7 @@ export const TEK_KEM = [
             hint: "Preštej elektronske domene okoli osrednjega atoma (vezi in nevezane pare): 2 → sp, 3 → sp², 4 → sp³, 5 → sp³d, 6 → sp³d².",
             data: false,
             formula: false,
-            solution: `Osrednji atom ima ${{ sp: 2, "sp²": 3, "sp³": 4, "sp³d": 5, "sp³d²": 6 }[m[2]]} elektronskih domen (vezi in nevezani pari), zato je hibridizacija ${m[2]}.`,
+            solution: `Osrednji atom ima ${{ sp: "2 elektronski domeni", "sp²": "3 elektronske domene", "sp³": "4 elektronske domene", "sp³d": "5 elektronskih domen", "sp³d²": "6 elektronskih domen" }[m[2]]} (vezi in nevezani pari), zato je hibridizacija ${m[2]}.`,
           };
         }
         return {
@@ -1099,13 +1103,17 @@ export const TEK_KEM = [
       }
       if (r.next() < 0.5) {
         const m = r.pick(MOL);
+        // ioni: [valenčni elektroni, formalni naboj, elektroni v vezeh] osrednjega atoma
+        const ion = { "NH₄⁺": [5, 1, 4], "I₃⁻": [7, -1, 2], "NO₂⁻": [5, 0, 3] }[m[0]];
         return {
           text: `Koliko nevezanih elektronskih parov ima osrednji atom v delcu ${m[0]}?`,
           answer: num(m[3]),
-          hint: "Nariši Lewisovo strukturo: valenčne elektrone osrednjega atoma, ki niso v vezeh, razporedi v pare.",
+          hint: "Nariši Lewisovo strukturo: valenčne elektrone osrednjega atoma, ki niso v vezeh, razporedi v pare." + (ion ? " Pri ionu upoštevaj še formalni naboj osrednjega atoma." : ""),
           data: false,
-          formula: "\\text{št. nevezanih parov} = \\dfrac{\\text{valenčni } e^- - \\text{elektroni v vezeh}}{2}",
-          solution: `V Lewisovi strukturi osrednji atom ${PAIRS(m[3])} (oblika: ${m[1]}).`,
+          formula: ion
+            ? "\\text{št. nevezanih parov} = \\dfrac{\\text{valenčni } e^- - \\text{formalni naboj} - \\text{elektroni v vezeh}}{2}"
+            : "\\text{št. nevezanih parov} = \\dfrac{\\text{valenčni } e^- - \\text{elektroni v vezeh}}{2}",
+          solution: `V Lewisovi strukturi osrednji atom ${PAIRS(m[3])} (oblika: ${m[1]}).${ion ? `\n$\\dfrac{${ion[0]} - ${ion[1] < 0 ? `(${ion[1]})` : ion[1]} - ${ion[2]}}{2} = ${m[3]}$` : ""}`,
         };
       }
       const wantPolar = r.next() < 0.6;
