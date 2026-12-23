@@ -289,7 +289,7 @@ splint below 15 % O₂, overflow and popped stopper.
 Goggles; rinse the 50 mL burette with titrant, fill it with NaOH 0,1000 mol/L (exact, as a standardised solution), let the air out of the tip;
 pipette 25,00 mL of HCl, acetic acid or vinegar diluted 1 : 10 (unknown c, seeded 0,08–0,12 mol/L) into a 100 mL Erlenmeyer flask on a white tile;
 indicator (none, phenolphthalein, methyl orange, bromothymol blue) and optional pH meter; stopcock closed / drops (~2/s) / stream (~1 mL/s) / one drop;
-the student reads the meniscus in a 15× zoom and types the readings; table of trials, concordance (0,10 mL), mean, computed c checked against
+the student reads the meniscus in a 15× zoom and types the readings; table of trials, concordance (0,10 mL; weak acid: per indicator, `nizTitracij`, the student may compute from any of them, AUDIT-294), mean, computed c checked against
 the student's own data and then against the true value with the likely causes; pH(V) graph 0–50 mL, pH 0–14, equivalence point from the steepest segment.
 Model: pH from the charge balance (H⁺, OH⁻, Na⁺, Cl⁻, acetate with Ka), bisection on log[H⁺], ideal solutions. Data: Kw = 1,0·10⁻¹⁴ (25 °C),
 Ka(CH₃COOH) = 1,75·10⁻⁵, pKa 4,756 (CRC Handbook; Harris); indicator ranges phenolphthalein 8,2–10,0, methyl orange 3,1–4,4, bromothymol blue 6,0–7,6
@@ -385,7 +385,7 @@ The model uses g = 9,806 m/s² (Ljubljana: GRS 80 formula at 46,05° plus free-a
 
 ### `lab-hooke` – spring, masses and Hooke's law (FIZ-OS-8 sila in merjenje sile; FIZ-SS-1 prožnost)
 Stand, 50 cm ruler (1 mm, read to 1 mm), three springs 15/30/60 N/m ±5 % with elastic limits 2,5/3/8 N (ocena), masses 10, 20, 20, 50, 100, 200 g within OIML R111 class M3.
-Above the limit a bilinear model (slope k/2, ocena) leaves a permanent extension (F − Fy)/k; the unloaded reading then shows it and the spring is drawn »raztegnjena«.
+Above the limit a bilinear model (slope k/2, ocena) leaves a permanent extension (F − Fy)/k; the unloaded reading then shows it and the spring is drawn »raztegnjena«. A reading taken with a permanent set that the initial reading did not have is marked `*` in the table (»mehka, raztegnjena« on the graph, `izl: true` in the saved data) and is left out of k (AUDIT-295); guide and matura skip these rows too.
 Hanging a mass starts a damped swing (30 % of the step, τ 2,5 s, ocena; »Umiri z roko« to 3 %); reading while it swings warns. Eye above/below the pointer: parallax ±1,7 mm (ocena).
 Table m, F, reading, x; graph F(x) per spring with a line through the origin; k in N/cm and N/m vs the label. Tests: fit k within ±3 % (3 springs × 30 seeds), ideal 100 g → 6,54 cm,
 no permanent set below the limit and (F − Fy)/k ±3 mm above it, swing > 1 mm right after hanging, parallax, masses within M3 (500 seeds).
@@ -400,7 +400,7 @@ bubble lower, uncovered higher, liquids ±3 % and lower at the meniscus top, cyl
 ### `lab-vzgon` – buoyancy with a spring scale (FIZ-OS-8 vzgon; FIZ-SS-1 tlak in vzgon)
 Spring scale 0–5 N, 0,05 N divisions, read to 0,025 N, ±0,05 N (gain ≤ 0,5 %, ocena); zero offset 0,08–0,20 N until »Naravnaj ničlo«. Al 100 cm³ or steel 50 cm³ cylinder with 1 cm rings
 in a 1000 mL beaker (Ø 9,5 cm, 800 mL, ocena); the level rise is included (d = s·A/(A − a)). Touching the bottom: the scale spring (50 N/m) unloads by k·δ. Table and graph F_vzg(V_izp) per liquid,
-ρ = slope/g. Tests: 100 cm³ in water 0,981 N ±2 %, salt water > water > oil > ethanol, readings ±0,06 N (50 seeds × 4 liquids), level rise and Archimedes exact, bottom −0,5 N per cm, offset cancels.
+ρ = slope/g. Tests: 100 cm³ in water 0,981 N ±2 %, salt water > water > oil > ethanol, readings ±0,06 N (50 seeds × 4 liquids), level rise and Archimedes exact, bottom −0,5 N per cm, offset cancels. A reading with the cylinder on the bottom is marked »valj na dnu« (`izl: true`) and is left out of the slope (AUDIT-296).
 
 ### `lab-tlak` – hydrostatic pressure with a U-tube manometer (FIZ-OS-8 tlak; FIZ-SS-1 tlak in vzgon)
 Membrane probe to 30 cm in water, salt water or oil; water U-tube ±15 cm, legs read to 1 mm. Membrane takes 1 % (ocena), settling τ 0,8 s, leak τ 15 s (ocena), Δh > 30 cm spills (refill button).
@@ -445,7 +445,7 @@ semicircular block (radius 50 mm, ocena) of acrylic PMMA n = 1,4881 (Sultanova 2
 Every ray is traced in 2D and split by the Fresnel equations (unpolarised), so the weak reflected ray (3,85 % at normal incidence for PMMA) is drawn faint and its share is shown.
 Reading: the disc is set to a mark within ±0,25° (ocena), angles are read to 0,5° with an eye error ≤ 0,24° (total ±0,5°). Table α, odbojni, β, sin α, sin β; graph sin β vs sin α
 with a fit through the origin, slope 1/n (air → block) or n (block → air); total internal reflection above the critical angle (PMMA 42,2°). Mistakes: angles measured from the surface,
-laser 0,5–5 mm off the centre (the ray then also bends at the curved face, readings are off). Tests: Snell 30° → 19,6° ± 0,3°, reflection = incidence (mirror and block, both directions),
+laser 0,5–5 mm off the centre (the ray then also bends at the curved face, readings are off; when it misses the flat face or stays inside, the meter says »ni odčitka«, never »popolni odboj«, which is only for block → air). Tests: Snell 30° → 19,6° ± 0,3°, reflection = incidence (mirror and block, both directions),
 critical angles PMMA 42,2 / water 48,7 / BK7 41,3 (±0,3°) and TIR above, Fresnel 3,85 % and n(PMMA) from Sultanova's Sellmeier formula, slope 1/n ± 2 % (3 materials × 20 seeds) and n from block → air, readings within ±0,5° (500 seeds),
 3 mm offset changes both readings by > 0,5°, a 4 mm offset spoils the slope by > 2 %, measuring from the surface makes sin β/sin α non-constant, deterministic seeds.
 

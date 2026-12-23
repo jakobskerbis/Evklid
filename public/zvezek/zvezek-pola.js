@@ -4,7 +4,7 @@ import { FORMATI } from "./poteza.js";
 import { okence } from "./knjiznica.js";
 import { predmetIzZapisa, noviId } from "./evklid.js";
 import { KARO, CRTE } from "./oblike.js";
-import { naloziPolo, povzetek, kljucNaloge, najdiNalogo, htmlNaloge, vsotaTock, popraviPrepis, htmlFotoNaloge, poravnajVrstice } from "./naloga.js";
+import { naloziPolo, nalogePole, povzetek, kljucNaloge, najdiNalogo, htmlNaloge, vsotaTock, popraviPrepis, htmlFotoNaloge, poravnajVrstice } from "./naloga.js";
 
 export function ustvariPolo(ur) {
   // Gumb »Naloga« v traku strani: izbira pole in naloge, naloga se prilepi na vrh nove strani za tekočo.
@@ -105,9 +105,9 @@ export function ustvariPolo(ur) {
       }
     }
   }
-  // Skupaj točk oddane pole (pz 2) istega izpita v tem zvezku, za točkovnik.
+  // Skupaj točk oddane pole (pz 2) istega izpita v tem zvezku, za točkovnik (nalogePole: podvojena stran šteje enkrat).
   async function skupajPole(paperId) {
-    const naloge = ur.strani.flatMap((st) => st.predmeti.filter((p) => p.vrsta === "naloga" && p.pz === 2 && p.vnos.startsWith(`${paperId}#`)));
+    const naloge = nalogePole(ur.strani, paperId);
     let got = 0, max = 0;
     for (const p of naloge) {
       const r = await najdiNalogo(p.vnos).catch(() => null);

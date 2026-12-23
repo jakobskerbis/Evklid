@@ -1,41 +1,19 @@
 {
  "organ": "jetra",
- "vir": "Z-Anatomy (CC BY-SA 4.0), na osnovi BodyParts3D; režnji, vezi, spodnja votla vena in veje žil ter žolčnih vodov so lastna geometrija Evklid (scripts/atlas/jetra_geometrija.py); izvoz scripts/atlas/izvozi-organe.py",
+ "vir": "Lastna geometrija Evklid (scripts/atlas/jetra56): režnji, žolčnik, žolčna izvodila, drevesa portalne vene, jetrne arterije in jetrnih ven, spodnja votla vena, vezi in rezna ploskev po učbeniških anatomskih merah",
  "tkiva": {
   "jetra": {
    "hrap": 0.52,
-   "lak": 0.04,
-   "lakHrap": 0.6,
-   "sijaj": 0.03,
-   "ao": 0.5,
-   "zrno": 0.06,
-   "f": 220,
-   "barva": "#6c3127",
-   "sijajBarva": "#ffb0a0",
-   "rob": 0.05,
-   "robBarva": "#ff8070",
-   "lise": 0.2,
-   "liseBarva": "#a0483a",
-   "relief": 0.25,
-   "senca": 0.12,
-   "sencaBarva": "#3a120c",
+   "lak": 0.08,
+   "lakHrap": 0.42,
+   "sijaj": 0.04,
+   "ao": 0.85,
+   "barva": "#6f281c",
+   "sijajBarva": "#ffc9b8",
+   "rob": 0.03,
+   "robBarva": "#ff9a86",
    "rez": "#93392a",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.3,
-   "celice": [
-    {
-     "mera": 0.0014,
-     "moc": 0.25,
-     "stena": "#a04e3c",
-     "sirina": 0.1,
-     "ton": 0.12,
-     "jedroMoc": 0.25,
-     "jedro": "#541811",
-     "jedroR": 0.24,
-     "zvitost": 0.4
-    }
-   ],
+   "aoTekstura": 0.9,
    "rezPresek": {
     "vrsta": 0,
     "polno": true,
@@ -56,26 +34,23 @@
      "zvitost": 0.35,
      "vdolbina": 0.3
     }
-   ]
+   ],
+   "aoPbr": 0.55,
+   "spekular": 0.42,
+   "odsevMeja": 0.34
   },
   "zolcnik": {
    "hrap": 0.3,
-   "lak": 0.28,
-   "lakHrap": 0.22,
-   "sijaj": 0.15,
+   "lak": 0.07,
+   "lakHrap": 0.5,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 120,
-   "barva": "#55633a",
+   "barva": "#4d5d24",
    "sijajBarva": "#c8d890",
-   "rob": 0.35,
-   "robBarva": "#8c9a3e",
+   "rob": 0.03,
+   "robBarva": "#c3cc80",
    "rez": "#4a7030",
-   "lise": 0.15,
-   "liseBarva": "#6a7a30",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.6,
+   "aoTekstura": 0.9,
    "rezPresek": {
     "vrsta": 3,
     "cev": {
@@ -86,24 +61,23 @@
     },
     "robBarva": "#9c9464",
     "luknjaBarva": "#3d3c14"
-   }
+   },
+   "aoPbr": 0.55,
+   "spekular": 0.4,
+   "odsevMeja": 0.18
   },
   "zolcevod": {
    "hrap": 0.34,
-   "lak": 0.35,
-   "lakHrap": 0.14,
-   "sijaj": 0.45,
+   "lak": 0.05,
+   "lakHrap": 0.6,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.06,
-   "f": 70,
-   "barva": "#7a8650",
+   "barva": "#748436",
    "rez": "#b9bf78",
    "sijajBarva": "#dce4c0",
-   "rob": 0.08,
+   "rob": 0.03,
    "robBarva": "#b8c490",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -116,25 +90,23 @@
     },
     "robBarva": "#aaa078",
     "luknjaBarva": "#45441a"
-   }
+   },
+   "aoPbr": 0.65,
+   "spekular": 0.3,
+   "odsevMeja": 0.18
   },
   "portalna": {
    "hrap": 0.36,
-   "lak": 0.35,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.05,
+   "lakHrap": 0.6,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#6a5a86",
+   "barva": "#57477a",
    "rez": "#d3c6e4",
    "sijajBarva": "#cfc4dc",
-   "rob": 0.08,
+   "rob": 0.03,
    "robBarva": "#a898c0",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -147,25 +119,23 @@
     },
     "robBarva": "#b89690",
     "luknjaBarva": "#4c1e2a"
-   }
+   },
+   "aoPbr": 0.65,
+   "spekular": 0.28,
+   "odsevMeja": 0.18
   },
   "arterija": {
    "hrap": 0.36,
-   "lak": 0.35,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.05,
+   "lakHrap": 0.6,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#943a34",
+   "barva": "#9a241b",
    "rez": "#eab0a6",
    "sijajBarva": "#e8b0a8",
-   "rob": 0.1,
+   "rob": 0.03,
    "robBarva": "#d08078",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -178,25 +148,23 @@
     },
     "robBarva": "#c79488",
     "luknjaBarva": "#551a16"
-   }
+   },
+   "aoPbr": 0.65,
+   "spekular": 0.28,
+   "odsevMeja": 0.18
   },
   "vena": {
    "hrap": 0.36,
-   "lak": 0.35,
-   "lakHrap": 0.14,
-   "sijaj": 0.2,
+   "lak": 0.05,
+   "lakHrap": 0.6,
+   "sijaj": 0.04,
    "ao": 0.85,
-   "zrno": 0.05,
-   "f": 70,
-   "barva": "#46557c",
+   "barva": "#465682",
    "rez": "#bdc8e6",
    "sijajBarva": "#b4bcd4",
-   "rob": 0.08,
+   "rob": 0.03,
    "robBarva": "#8494b8",
-   "relief": 0.25,
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "rezSum": 0.4,
    "rezLak": 0.4,
    "rezPresek": {
@@ -209,45 +177,128 @@
     },
     "robBarva": "#b3908c",
     "luknjaBarva": "#4a1c20"
-   }
+   },
+   "aoPbr": 0.65,
+   "spekular": 0.28,
+   "odsevMeja": 0.18
   },
   "vez": {
    "hrap": 0.46,
-   "lak": 0.1,
-   "lakHrap": 0.22,
-   "sijaj": 0.2,
-   "ao": 0.8,
-   "zrno": 0.05,
-   "f": 90,
-   "barva": "#b08878",
+   "lak": 0.08,
+   "lakHrap": 0.5,
+   "sijaj": 0.04,
+   "ao": 0.85,
+   "barva": "#c79a78",
    "rez": "#d8c0ae",
    "sijajBarva": "#ffffff",
-   "rob": 0.15,
+   "rob": 0.03,
    "robBarva": "#fff0e0",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
-   "brezReza": true
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "aoPbr": 0.6,
+   "odsevMeja": 0.18
   },
   "guba": {
    "hrap": 0.46,
-   "lak": 0.2,
-   "lakHrap": 0.22,
-   "sijaj": 0.3,
-   "ao": 0.8,
-   "zrno": 0.05,
-   "f": 90,
-   "barva": "#8a4a40",
+   "lak": 0.1,
+   "lakHrap": 0.5,
+   "sijaj": 0.04,
+   "ao": 0.85,
+   "barva": "#d2a58c",
    "rez": "#d8c0ae",
    "sijajBarva": "#ffffff",
-   "rob": 0.04,
+   "rob": 0.03,
    "robBarva": "#c99a8c",
-   "mapa": false,
-   "detajl": true,
-   "aoTekstura": 0.5,
+   "aoTekstura": 0.9,
    "brezReza": true,
-   "prosojnost": 0.42,
-   "dvostransko": true
+   "prosojnost": 0.36,
+   "dvostransko": true,
+   "aoPbr": 0.6,
+   "odsevMeja": 0.18
+  },
+  "jetra-p": {
+   "barva": "#8b3727",
+   "lak": 0.08,
+   "lakHrap": 0.5,
+   "spekular": 0.42,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.18
+  },
+  "zolcnik-p": {
+   "barva": "#6f6a26",
+   "lak": 0.04,
+   "lakHrap": 0.6,
+   "spekular": 0.3,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.18
+  },
+  "portalna-p": {
+   "barva": "#57477a",
+   "lak": 0.14,
+   "lakHrap": 0.6,
+   "spekular": 0.45,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.18
+  },
+  "arterija-p": {
+   "barva": "#9a241b",
+   "lak": 0.14,
+   "lakHrap": 0.6,
+   "spekular": 0.45,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.18
+  },
+  "vena-p": {
+   "barva": "#465682",
+   "lak": 0.14,
+   "lakHrap": 0.6,
+   "spekular": 0.45,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.18
+  },
+  "zolcevod-p": {
+   "barva": "#748436",
+   "lak": 0.14,
+   "lakHrap": 0.6,
+   "spekular": 0.45,
+   "sijaj": 0.04,
+   "rob": 0.02,
+   "robBarva": "#ffb9a4",
+   "aoPbr": 0.62,
+   "aoTekstura": 0.9,
+   "brezReza": true,
+   "naRezu": true,
+   "odsevMeja": 0.18
   }
  },
  "deli": [
@@ -258,11 +309,13 @@
    "la": "Lobus hepatis dexter",
    "barva": "#ff8a6a",
    "opisOs": "Največji del jeter, na desni strani trebuha pod rebri.",
-   "opis": "Največji del jeter; v kirurgiji ga delijo na štiri segmente (V–VIII).",
+   "opis": "Največji del jeter, desno od srpaste vezi. V njem so segmenti V–VIII; del tik ob vezi (segment IV) kirurgi prištevajo k levim jetrom.",
    "opisStudij": "Anatomsko ga od levega loči srpasta vez; funkcionalna desna jetra (segmenti V–VIII, desna veja portalne vene in jetrne arterije) od levih loči Cantliejeva ravnina od žolčnika do spodnje votle vene. Spodaj se dotika desne ledvice, debelega črevesa in dvanajstnika.",
    "vozlisca": [
-    "Right lobe of liver (lastno)"
-   ]
+    "Right lobe of liver (lastno)",
+    "Right lobe of liver cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "levi-rezenj",
@@ -274,8 +327,10 @@
    "opis": "Tanjši reženj levo od srpaste vezi, ki sega nad želodec (segmenta II in III).",
    "opisStudij": "Anatomsko levo od srpaste vezi (lig. falciforme) in fissura ligamenti teretis; segmenta II in III. Funkcionalni levi del (po Cantliejevi ravnini) obsega še segment IV. Na spodnji strani ima vtis želodca (impressio gastrica).",
    "vozlisca": [
-    "Left lobe of liver (lastno)"
-   ]
+    "Left lobe of liver (lastno)",
+    "Left lobe of liver cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "kvadratni-rezenj",
@@ -287,8 +342,10 @@
    "opis": "Majhen reženj ob žolčniku na spodnji strani jeter; z delom nad njim tvori segment IV.",
    "opisStudij": "Na visceralni strani med fossa vesicae biliaris, fissura ligamenti teretis in porta hepatis; je segment IVb; z delom nad njim (IVa) tvori segment IV. Funkcionalno spada k levim jetrom, ker ga oskrbuje leva veja portalne vene.",
    "vozlisca": [
-    "Quadrate lobe of liver (lastno)"
-   ]
+    "Quadrate lobe of liver (lastno)",
+    "Quadrate lobe of liver cut (lastno)"
+   ],
+   "ovoj": false
   },
   {
    "id": "repasti-rezenj",
@@ -298,9 +355,16 @@
    "barva": "#f472b6",
    "opisOs": "Majhen del jeter zadaj, ob veliki veni.",
    "opis": "Majhen reženj na zadnji strani jeter ob spodnji votli veni (segment I).",
-   "opisStudij": "Segment I med fissura ligamenti venosi in sulcus venae cavae; kri dobiva iz obeh vej portalne vene in se odteka neposredno v spodnjo votlo veno. Zato pri Budd-Chiarijevem sindromu pogosto ostane ohranjen in se poveča.",
+   "opisStudij": "Segment I med fissura ligamenti venosi in sulcus venae cavae; kri dobiva iz obeh vej portalne vene, odteka pa neposredno v spodnjo votlo veno. Zato pri Budd-Chiarijevem sindromu pogosto ostane ohranjen in se poveča.",
    "vozlisca": [
-    "Caudate lobe of liver (lastno)"
+    "Caudate lobe of liver (lastno)",
+    "Caudate lobe of liver cut (lastno)"
+   ],
+   "ovoj": false,
+   "smer": [
+    -0.25,
+    -0.35,
+    -1
    ]
   },
   {
@@ -312,8 +376,11 @@
    "opis": "Hruškasta vrečka pod jetri, ki shranjuje in zgošča žolč do obroka.",
    "opisStudij": "Fundus, corpus, collum; prostornina 30–50 ml, žolč zgosti do 10-krat. Krčenje sproži holecistokinin po obroku. Arterija a. cystica (iz desne jetrne), ductus cysticus s spiralno gubo (plica spiralis); Calotov trikotnik pri holecistektomiji.",
    "vozlisca": [
-    "Gallbladder"
-   ]
+    "Gallbladder",
+    "Gallbladder cut (lastno)"
+   ],
+   "sencaOd": "desni-rezenj",
+   "ovoj": false
   },
   {
    "id": "zolcevod",
@@ -321,11 +388,14 @@
    "la": "Ductus choledochus",
    "barva": "#c8e060",
    "opisOs": "Cevka, po kateri teče žolč v črevo.",
-   "opis": "Vod, ki odvaja žolč iz jeter in žolčnika v dvanajstnik.",
-   "opisStudij": "Nastane iz ductus hepaticus communis in ductus cysticus; dolg 6–8 cm, premer do 6 mm. Poteka v lig. hepatoduodenale desno od jetrne arterije in pred portalno veno, nato za glavo trebušne slinavke; z ductus pancreaticus se izliva na papilla duodeni major (Vaterjeva ampula, Oddijeva zapiralka).",
+   "opis": "Vod, ki odvaja žolč iz jeter in žolčnika v dvanajstnik. Prikazani so tudi jetrni vodi in vod žolčnika, ki se vanj združijo.",
+   "opisStudij": "Nastane iz ductus hepaticus communis in ductus cysticus; 6–8 cm, premer do 6 mm. Poteka v lig. hepatoduodenale desno od jetrne arterije in pred portalno veno, nato za glavo pankreasa; z ductus pancreaticus se združi v Vaterjevo ampulo in se izliva na papilla duodeni major (Oddijeva zapiralka).",
    "vozlisca": [
-    "Bile ducts (lastno)"
-   ]
+    "Bile ducts (lastno)",
+    "Bile ducts cut (lastno)"
+   ],
+   "sencaOd": "desni-rezenj",
+   "ovoj": false
   },
   {
    "id": "portalna-vena",
@@ -336,8 +406,11 @@
    "opis": "Prinese v jetra kri iz želodca, črevesja in vranice, bogato s hranili.",
    "opisStudij": "Nastane za vratom trebušne slinavke iz v. mesenterica superior in v. splenica; dolga 6–8 cm. Daje okoli 75 % pretoka in polovico kisika jeter. Portokavalne anastomoze (požiralnik, rektum, popek) se pri portalni hipertenziji razširijo (varice, caput medusae).",
    "vozlisca": [
-    "Hepatic portal vein and branches (lastno)"
-   ]
+    "Hepatic portal vein and branches (lastno)",
+    "Hepatic portal vein and branches cut (lastno)"
+   ],
+   "sencaOd": "desni-rezenj",
+   "ovoj": false
   },
   {
    "id": "jetrna-arterija",
@@ -346,10 +419,13 @@
    "barva": "#ff5a5a",
    "opisOs": "Žila, ki prinese v jetra kri s kisikom.",
    "opis": "Prinese v jetra s kisikom bogato kri iz trebušne aorte.",
-   "opisStudij": "A. hepatica propria iz a. hepatica communis (truncus coeliacus); v lig. hepatoduodenale levo od žolčevoda. Daje okoli 25 % pretoka; razcepi se v desno in levo vejo, desna daje a. cystica. Pogoste različice: nadomestna desna iz a. mesenterica superior.",
+   "opisStudij": "A. hepatica propria iz a. hepatica communis (truncus coeliacus); v lig. hepatoduodenale levo od žolčevoda. Daje okoli 25 % pretoka; razcepi se v desno in levo vejo, desna daje a. cystica. Pogosta različica: nadomestna desna iz a. mesenterica superior.",
    "vozlisca": [
-    "Hepatic artery and branches (lastno)"
-   ]
+    "Hepatic artery and branches (lastno)",
+    "Hepatic artery and branches cut (lastno)"
+   ],
+   "sencaOd": "desni-rezenj",
+   "ovoj": false
   },
   {
    "id": "jetrne-vene",
@@ -360,8 +436,11 @@
    "opis": "Odvedejo kri iz jeter v spodnjo votlo veno in naprej v srce.",
    "opisStudij": "Tri glavne (desna, srednja, leva) potekajo med segmenti in se tik pod prepono izlivajo v spodnjo votlo veno; nimajo zaklopk. Srednja leži v Cantliejevi ravnini. Manjše vene repastega režnja se izlivajo neposredno.",
    "vozlisca": [
-    "Hepatic veins (lastno)"
-   ]
+    "Hepatic veins (lastno)",
+    "Hepatic veins cut (lastno)"
+   ],
+   "sencaOd": "desni-rezenj",
+   "ovoj": false
   },
   {
    "id": "spodnja-votla-vena",
@@ -372,20 +451,24 @@
    "opis": "Največja vena v telesu; teče v žlebu na zadnji strani jeter in sprejme kri iz jetrnih ven.",
    "opisStudij": "Leži v sulcus venae cavae med repastim režnjem in golo ploskvijo (area nuda) jeter; tik pod prepono se vanjo izlijejo tri jetrne vene. Skozi foramen venae cavae prepone (Th8) vstopi v desni preddvor.",
    "vozlisca": [
-    "Inferior vena cava (lastno)"
-   ]
+    "Inferior vena cava (lastno)",
+    "Inferior vena cava cut (lastno)"
+   ],
+   "sencaOd": "desni-rezenj",
+   "ovoj": false
   },
   {
    "id": "srpasta-vez",
    "ime": "Srpasta vez",
    "la": "Ligamentum falciforme hepatis",
-   "barva": "#e9d8a6",
+   "barva": "#ffd400",
    "opisOs": "Tanka vez, ki jetra pripenja na sprednjo trebušno steno in prepono.",
    "opis": "Dvojna guba potrebušnice med jetri in sprednjo trebušno steno; na sprednji ploskvi loči desni in levi reženj.",
    "opisStudij": "Duplikatura peritoneja od popka do jeter; na zgornji ploskvi se lista razmakneta v venčno vez (lig. coronarium), ki omejuje golo ploskev jeter. V prostem spodnjem robu poteka obla vez.",
    "vozlisca": [
     "Falciform ligament (lastno)"
-   ]
+   ],
+   "ovoj": false
   },
   {
    "id": "obla-vez",
@@ -397,26 +480,41 @@
    "opisStudij": "Obliterirana v. umbilicalis; poteka v prostem robu srpaste vezi od popka do fissura ligamenti teretis in do leve veje portalne vene. Pri portalni hipertenziji se ob njej odprejo paraumbilikalne vene (caput medusae).",
    "vozlisca": [
     "Round ligament of liver (lastno)"
-   ]
+   ],
+   "ovoj": false
   }
  ],
  "prerez": {
   "ravnine": [
    {
     "n": [
-     0.056,
-     -0.3039,
-     -0.9511
+     0,
+     -0.422618,
+     -0.906308
     ],
-    "d": 0.0189
+    "d": 2e-05
    }
+  ],
+  "brezPokrova": [
+   "desni-rezenj",
+   "levi-rezenj",
+   "kvadratni-rezenj",
+   "repasti-rezenj",
+   "zolcnik",
+   "zolcevod",
+   "portalna-vena",
+   "jetrna-arterija",
+   "jetrne-vene",
+   "spodnja-votla-vena",
+   "srpasta-vez",
+   "obla-vez"
   ]
  },
  "pogledi": {
   "celota": {
    "pogled": [
-    0,
-    -0.35,
+    0.0,
+    -0.08,
     1
    ],
    "tocke": [
@@ -426,12 +524,20 @@
     "zolcnik",
     "spodnja-votla-vena",
     "obla-vez"
+   ],
+   "skrijTkiva": [
+    "jetra-p",
+    "zolcnik-p",
+    "portalna-p",
+    "arterija-p",
+    "vena-p",
+    "zolcevod-p"
    ]
   },
   "prerez": {
    "pogled": [
-    0,
-    -0.15,
+    0.0,
+    0.34,
     1
    ],
    "tocke": [
@@ -446,12 +552,16 @@
     "srpasta-vez",
     "obla-vez"
    ],
-   "tkiva": {
-    "jetra": {
-     "lak": 0.3,
-     "sijaj": 0
-    }
-   }
+   "skrijTkiva": [
+    "jetra",
+    "zolcnik",
+    "zolcevod",
+    "portalna",
+    "arterija",
+    "vena",
+    "vez",
+    "guba"
+   ]
   }
  },
  "podrobnosti": {
@@ -459,7 +569,7 @@
   "odseki": [
    {
     "naslov": "Zgradba",
-    "besedilo": "Jetra so največja žleza v telesu in pri odraslem tehtajo okoli poldrugi kilogram. Ležijo v desnem zgornjem delu trebušne votline, tik pod trebušno prepono. Srpasta vez jih na sprednji strani deli na večji desni in manjši levi reženj, na spodnji strani pa sta še kvadratni in repasti reženj. Na spodnji strani so jetrna vrata, kjer vstopata portalna vena in jetrna arterija ter izstopa žolčevod. Pod jetri leži žolčnik."
+    "besedilo": "Jetra so največja žleza v telesu in pri odraslem tehtajo okoli poldrugi kilogram. Ležijo v desnem zgornjem delu trebušne votline, tik pod trebušno prepono. Srpasta vez jih na sprednji strani deli na večji desni in manjši levi reženj, spodaj je še kvadratni, zadaj pa repasti reženj. Na spodnji strani so jetrna vrata, kjer vstopata portalna vena in jetrna arterija ter izstopa skupni jetrni vod, ki se z vodom žolčnika združi v žolčevod. Pod jetri leži žolčnik."
    },
    {
     "naslov": "Delovanje",
@@ -467,11 +577,11 @@
    },
    {
     "naslov": "Zanimivost",
-    "besedilo": "Jetra se obnovijo bolje kot kateri koli drug notranji organ: tudi ko kirurg odstrani velik del jeter, preostanek v nekaj tednih zraste skoraj do prvotne velikosti. Približno tri četrtine krvi dobijo jetra po portalni veni in le četrtino po jetrni arteriji. Ker v njih poteka veliko kemijskih reakcij, nastaja v jetrih tudi veliko toplote."
+    "besedilo": "Jetra se obnovijo bolje kot kateri koli drug notranji organ: tudi ko kirurg odstrani velik del jeter, preostanek v nekaj tednih do mesecih zraste skoraj do prvotne velikosti. Približno tri četrtine krvi dobijo jetra po portalni veni in le četrtino po jetrni arteriji. Ker v njih poteka veliko kemijskih reakcij, nastaja v jetrih tudi veliko toplote."
    },
    {
     "naslov": "Pogoste bolezni",
-    "besedilo": "Hepatitis je vnetje jeter, ki ga najpogosteje povzročijo virusi hepatitisa A, B ali C. Pri bolezni jeter se v krvi kopiči rumeno barvilo bilirubin, zato koža in beločnici porumenijo (zlatenica). Dolgotrajno pitje alkohola in prekomerna telesna teža povzročita zamaščena jetra, ki se lahko spremenijo v cirozo. V žolčniku lahko nastanejo žolčni kamni, ki po mastnem obroku povzročijo bolečine pod desnim rebrnim lokom."
+    "besedilo": "Hepatitis je vnetje jeter, ki ga najpogosteje povzročijo virusi hepatitisa A, B ali C. Pri boleznih jeter se lahko v krvi kopiči rumeno barvilo bilirubin, zato koža in beločnici porumenijo (zlatenica). Dolgotrajno pitje alkohola in prekomerna telesna teža lahko povzročita zamaščenost jeter, ta pa lahko napreduje v cirozo (brazgotinjenje jeter). V žolčniku lahko nastanejo žolčni kamni, ki po mastnem obroku povzročijo bolečine pod desnim rebrnim lokom."
    },
    {
     "naslov": "Kako skrbiš zanje",
@@ -481,8 +591,8 @@
  },
  "velikost": 0.3075,
  "trikotniki": {
-  "racunalnik": 120602,
-  "telefon": 37470
+  "racunalnik": 228400,
+  "telefon": 74456
  },
  "luci": [
   {
@@ -500,7 +610,7 @@
     0.3,
     -1
    ],
-   "moc": 0.6,
+   "moc": 0.4,
    "barva": "#ffd6cc"
   }
  ],

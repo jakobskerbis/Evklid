@@ -1,7 +1,8 @@
 // Izpitne naloge iz kemije (angleško) za JEE, NEET, gaokao in CBSE: mol, stehiometrija,
 // raztopine, plini, pH, termokemija, ravnotežje, kinetika, elektrokemija, zgradba atoma.
 // Dvojezično (angleško / hindijsko): const L = bi(lang); H(…) = besedilo samo v hindijski nalogi.
-import { en, num, numM, dq, bi, roundToL, task } from "./exam-util.js";
+import { en, num, numM, dq, bi, roundToL, task, tocneDecimalke } from "./exam-util.js";
+import { decimalke } from "./matura-util.js";
 import { roundHalfUp } from "../check.js";
 
 const T = (slug) => `KEM-EXB/${slug}`;
@@ -39,7 +40,7 @@ export const EXAM_KEM = [
           const n = r.pick([0.1, 0.2, 0.25, 0.5, 1.5, 2, 3, 4]);
           return task({
             text: L(`What is the mass of ${en(n)} mol of ${name} ($\\mathrm{${f}}$, $M = ${en(M)}$ g/mol), in grams?`, `${hn} ($\\mathrm{${f}}$, $M = ${en(M)}$ g/mol) के ${en(n)} mol का द्रव्यमान ग्राम में कितना है?`),
-            answer: numM(Math.round(n * M * 1e6) / 1e6, 2, [[M / n, L("Multiply the amount by the molar mass, do not divide.", "मात्रा को मोलर द्रव्यमान से गुणा कीजिए, भाग नहीं।")], [n / M, L("Mass = amount × molar mass.", "द्रव्यमान = मात्रा × मोलर द्रव्यमान।")]]),
+            answer: numM(Math.round(n * M * 1e6) / 1e6, tocneDecimalke(n * M, 2), [[M / n, L("Multiply the amount by the molar mass, do not divide.", "मात्रा को मोलर द्रव्यमान से गुणा कीजिए, भाग नहीं।")], [n / M, L("Mass = amount × molar mass.", "द्रव्यमान = मात्रा × मोलर द्रव्यमान।")]]),
             data: { given: [dq("n", n, "mol"), dq("M", M, "g/mol")], find: ["m"] },
             hint: L("Molar mass tells you the mass of one mole.", "मोलर द्रव्यमान एक मोल का द्रव्यमान बताता है।"),
             formula: "m = n M",
@@ -808,13 +809,15 @@ export const EXAM_KEM = [
       if (v === 1) {
         const T1 = r.pick([300, 310, 320]), dT = r.pick([10, 20]), f = r.pick([2, 3, 4]);
         const T2 = T1 + dT, Ea = (8.314 * Math.log(f)) / (1 / T1 - 1 / T2) / 1000;
+        const dInv = (1 / T1 - 1 / T2) * 1e5;
+        const d = decimalke([Math.log(f), dInv], 4, (a, b) => (831.4 * a) / b, 1); // izpisani števili data isti rezultat
         return task({
           text: L(`The rate constant of a reaction becomes ${f} times larger when the temperature rises from ${T1} K to ${T2} K. What is the activation energy, in kJ/mol?`, `ताप ${T1} K से ${T2} K तक बढ़ने पर एक अभिक्रिया का वेग स्थिरांक ${f} गुना हो जाता है। सक्रियण ऊर्जा kJ/mol में कितनी है?`) + useR8 + roundToL(1, lang),
           answer: numM(Ea, 1, [[Ea * 1000, L("Convert J/mol to kJ/mol.", "J/mol को kJ/mol में बदलिए।")], [(8.314 * f) / (1 / T1 - 1 / T2) / 1000, L("Use $\\ln f$, not $f$.", "$\\ln f$ लीजिए, $f$ नहीं।")]]),
           data: { given: [`k_2/k_1 = ${f}`, dq("T_1", T1, "K"), dq("T_2", T2, "K"), dq("R", 8.314, "J/(mol\\,K)")], find: ["E_a"] },
           hint: L("Solve the two-temperature Arrhenius equation for $E_a$.", "दो तापों वाले आरेनियस समीकरण को $E_a$ के लिए हल कीजिए।"),
           formula: "E_a = \\dfrac{R \\ln(k_2/k_1)}{1/T_1 - 1/T_2}",
-          solution: `$\\ln ${f} \\approx ${en(Math.log(f), 4)}$\n$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} = ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("सक्रियण ऊर्जा: ")}$E_a = \\dfrac{8.314 \\cdot ${en(Math.log(f), 4)}}{${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}} \\approx ${en(Ea, 1)}\\ \\text{kJ/mol}$`,
+          solution: `$\\ln ${f} \\approx ${en(Math.log(f), d)}$\n$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} \\approx ${en(dInv, d)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("सक्रियण ऊर्जा: ")}$E_a = \\dfrac{8.314 \\cdot ${en(Math.log(f), d)}}{${en(dInv, d)} \\times 10^{-5}} \\approx ${en(Ea, 1)} \\times 10^3\\ \\text{J/mol} = ${en(Ea, 1)}\\ \\text{kJ/mol}$`,
         });
       }
       const m = r.pick([1, 2]), n = r.pick([0, 1, 2]), fa = r.pick([2, 3]), fb = r.pick([2, 3, 4]);
