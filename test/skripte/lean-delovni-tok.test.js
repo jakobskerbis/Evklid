@@ -19,6 +19,8 @@ test("lean.yml: posel »lean« preveri celoto in ohrani vsa varovala, tudi če k
   assert.match(lean, /grep -rnE "\\b\(axiom\|native_decide\|sorry\|admit\|skipKernelTC\|ofReduceBool\|implemented_by\|extern\)\\b"/);
   assert.match(lean, /ni uvožen v lean\/Evklid\.lean/);
   assert.doesNotMatch(y, /continue-on-error/);
+  assert.equal((lean.match(/^\s+(- )?if:/gm) || []).length, 1, "noben korak posla »lean« ni pogojen");
+  assert.equal((lean.match(/::error::[^\n]*; exit 1; /g) || []).length, 3, "prepovedana beseda, neberljiva mapa in neuvožena datoteka ustavijo posel");
   assert.ok(lean.indexOf("Razpakiraj prevedene dele") < lean.indexOf("lake build --wfail"), "deli se razpakirajo pred preverjanjem");
 });
 

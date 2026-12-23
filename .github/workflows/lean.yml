@@ -21,7 +21,7 @@ concurrency:
 # Vseh dokazov je preveč za en tek (23. 12. 2026: meja 40 minut presežena), zato jih šest vzporednih poslov »deli« prevede
 # vnaprej. Sodbo da samo posel »lean«: ta požene isti »lake build --wfail« nad celoto in ista varovala kot prej. Lake
 # ob tem za vsako datoteko primerja zgoščeno vrednost vira, uvozov in orodne verige; kar se ne ujema ali manjka, prevede
-# sam. Napaka v delu »deli« zato ne more postati zelen »lean«, vzame mu le prihranjeni čas.
+# sam, shranjena opozorila pa ponovi. Vsebini prevedenih datotek zaupa (kot vsaki lokalni gradnji); te so iz istega teka.
 jobs:
   deli:
     name: deli (${{ matrix.del }}/6)
@@ -45,7 +45,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Prenesi prevedeno knjižnico Mathlib
         run: lake exe cache get
-      # Evklid/Jedro uvozi skoraj vse lekcije, zato ga prevede šele posel »lean«.
+      # Evklid/Jedro uvozi 68 lekcij iz različnih delov, zato ga prevede šele posel »lean«.
       - name: Prevedi svojo šestino datotek
         env:
           DEL: ${{ matrix.del }}
