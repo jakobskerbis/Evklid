@@ -1,6 +1,8 @@
 // Tempo izpisa odgovorov: besedilo se pokaže beseda za besedo z berljivo hitrostjo
 // in kratkim premorom po vsakem stavku in odstavku. Formule ($...$) se pokažejo v celoti.
 
+import { jeOs } from "./stopnja.js";
+
 // cps = znaki na sekundo; sentence/para = premor v ms po stavku/odstavku.
 export const PACES = {
   zelo_pocasi: { label: "Zelo počasi", cps: 9, sentence: 1400, para: 2200 },
@@ -9,7 +11,14 @@ export const PACES = {
   hitro: { label: "Hitro", cps: 45, sentence: 150, para: 300 },
   takoj: { label: "Takoj (brez animacije)", cps: 0, sentence: 0, para: 0 },
 };
-export const DEFAULT_PACE = "pocasi";
+
+/**
+ * Hitrost izpisa za profil: lastna izbira v Nastavitvah (shranjena na napravi), sicer po stopnji (j, 23. 12. 2026,
+ * UX-122): srednja šola in faks »Srednje«, osnovna šola in neznana stopnja »Počasi«.
+ * @param {string|null} izbrana shranjena izbira (ključ PACES) ali null
+ * @param {object|null} ucenec profil učenca
+ */
+export const hitrostIzpisa = (izbrana, ucenec) => (Object.hasOwn(PACES, izbrana || "") ? izbrana : jeOs(ucenec) ? "pocasi" : "srednje");
 
 /**
  * Naslednji kos besedila od mesta `pos`: presledki + ena beseda ali cela formula.

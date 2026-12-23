@@ -31,7 +31,8 @@ const DANO = /^\s*(?:[-*]\s*)?\*\*(?:Podatki|Iščemo|Dano|Iskano)/i;
 
 const normaliziraj = (s) => s.replace(/\s+/g, "");
 // citat in vrstica lekcije tudi brez LaTeX \, \; \: \! (lean/trditve.json jih nima, glej normaliziraj v lean-lekcije.mjs)
-const brezRazmikov = (s) => normaliziraj(s.replace(/\\[,;:! ]/g, ""));
+// (»\\ « med vrsticama matrike je v zapisih skrajšan na »\ «, zato gre ven na obeh straneh)
+const brezRazmikov = (s) => normaliziraj(s.replace(/\\\\\s*/g, "").replace(/\\[,;:! ]/g, ""));
 
 /** Vrstice lekcije, ki so matematične trditve; z `citati` štejejo tudi besedne trditve, ki so dokazane. */
 export function trditveLekcije(besedilo, citati = []) {
