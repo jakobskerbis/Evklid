@@ -156,7 +156,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         Pm = P[m]; x = ime[m]; b = np.zeros((m.sum(), 3)); hh = np.zeros(m.sum()); lens = dl[m] == "leca"
         st = (x == "stena") & ~lens; O = zunaj(Pm); ts, tu, trr, T, th, ph, ap, af = plasti(Pm); g = -O; zr = zrho[m]; zsm = zs[m]; zz = zun[m]; jj = jed[m]; ss = sub[m]
         lam = np.sin(g * 2 * np.pi / 0.055 + (s2[m] - 0.5) * 6)
-        rozc = np.array([0.84, 0.89, 0.92]) * (0.97 + 0.03 * lam)[:, None]; rozc = mix(rozc, (0.95, 0.96, 0.97), gl(0.06, 0.03, g)); rozc = mix(rozc, (0.70, 0.74, 0.80), gl(T - 0.03, T, g))
+        rozc = np.array([0.74, 0.82, 0.87]) * (0.96 + 0.04 * lam)[:, None]; rozc = mix(rozc, (0.90, 0.93, 0.95), gl(0.06, 0.03, g)); rozc = mix(rozc, (0.60, 0.66, 0.74), gl(T - 0.03, T, g))  # prozorna roženica: sivomodra, epitelij svetlejši, endotelij temnejši
         bel = np.array([0.95, 0.93, 0.885]) * (0.96 + 0.04 * lam + 0.03 * (s8[m] - 0.5))[:, None]
         zil = np.array([0.30, 0.12, 0.10]) * (1 + 0.3 * (s8[m] - 0.5))[:, None]; lum = celice(Pm, 0.07); zil = mix(zil, (0.62, 0.16, 0.14), 0.7 * gl(0.45, 0.2, lum[:, 0])); zil = mix(zil, (0.68, 0.22, 0.18), gl(ts + tu - 0.03, ts + tu, g) * (th > TH_ORA))
         cm_ = np.array([0.55, 0.27, 0.21]) * (1 + 0.15 * (s8[m] - 0.5))[:, None]; cm_ = mix(cm_, (0.16, 0.08, 0.06), gl(ts + tu - 0.12 - odrastki(th, ph), ts + tu - 0.06 - odrastki(th, ph) * 0.5, g))

@@ -236,17 +236,38 @@ class Misica:
 def _profil(x, y): f = PchipInterpolator(x, y); return lambda t: f(np.clip(t, 0, 1))
 
 
-def zgradi_misice():
-    M = {}
+def ovij(Z, I, rob=0.0, nad=0.0):
+    """Pot traku od Z do narastišča I: ravno do tangentne točke na zrklu, nato po velikem krogu (ravnina skozi središče,
+    Z in I) po površini do I. rob: odmik tangente (mm), nad: višina poti nad beločnico na loku."""
+    a = e(I); n = e(np.cross(a, Z)); b = np.cross(n, a)  # b: v ravnini, od I proti Z
+    al = np.radians(np.arange(0, 150, 0.5)); D = np.outer(np.cos(al), a) + np.outer(np.sin(al), b); S = np.array([tocka_na_zrklu(d) for d in D])
+    G = grad(zunaj, S); q = dot(e(Z - S), G); j = int(np.argmax(q > 0.02 + rob)); j = max(j, 2)
+    S = S + G * nad; return np.r_[[Z], S[j::-1]], S[j]
+
+
+def spoji(k, lok):
+    """Gladka pot skozi vozle k, nato ravno do začetka loka lok (ki se začne s k[-1]) in po njem (gostota 0,08 mm)."""
+    k = np.asarray(k, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]
+    P = CubicSpline(s, k, bc_type="natural")(np.linspace(0, s[-1], max(int(s[-1] / 0.08), 4))) if len(k) > 2 else np.linspace(k[0], k[-1], max(int(s[-1] / 0.08), 2))
+    P = np.r_[P, np.linspace(lok[0], lok[1], max(int(np.linalg.norm(lok[1] - lok[0]) / 0.08), 2))[1:], lok[2:]]
+    return P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-4]]
+
+
+def zgradi_misice(ovire=None, samo=None):
+    M = {}; ovire = ovire or {}
     for ime, m, mm, W, Lk, h, nag in RECTI:
-        I, th = narastisce(m, mm); n = e(I); x0, y0 = IZVOR[ime]; Z = A_VRH + EX * x0 + EY * y0 + OS_ORB * 1.0
-        smer = I - Z; k = [Z, Z + OS_ORB * 4.0 + (I - Z) * 0.08, Z + smer * 0.5 + n * 1.0, I + n * 2.0, I - n * 0.12]
-        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t = np.linspace(0, s[-1], 300); P = CubicSpline(s, k, bc_type="natural")(t)
+        if samo and ime not in samo: continue
+        I, th = narastisce(m, mm); x0, y0 = IZVOR[ime]; Z = A_VRH + EX * x0 + EY * y0 + OS_ORB * 1.0
+        pot, T0 = ovij(Z, I, 0.0, 0.1)
+        # od obroča najprej vzdolž osi očnice, nato ravno do tangentne točke, nato po zrklu
+        k = [Z, Z + OS_ORB * 2.0 + (T0 - Z) * 0.05, Z + (T0 - Z) * 0.55 + e(T0) * 0.3, T0 - (T0 - Z) * 0.12]
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t = np.linspace(0, s[-1], 200); P1 = CubicSpline(s, k, bc_type=((1, OS_ORB), (1, e(T0 - Z))))(t)  # parameter = dolžina loka: enotska odvoda
+        P = np.r_[P1, pot[1:]]; P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-4]]
         L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); fk = Lk / L; fj = 1 - fk
         a = _profil([0, 0.06, 0.3, fj - 0.08, fj, 1 - fk * 0.4, 1], [1.4, 2.3, W * 0.42, W * 0.36, W * 0.32, W * 0.42, W * 0.5])
-        b = _profil([0, 0.08, 0.45, fj - 0.12, fj, fj + fk * 0.4, 0.96, 1], [0.6, 0.85, h / 2, h / 2 * 0.7, 0.3, 0.17, 0.12, 0.09])
+        b = _profil([0, 0.08, 0.45, fj - 0.12, fj, fj + fk * 0.4, 0.96, 1], [0.6, 0.85, h / 2, h / 2 * 0.7, 0.24, 0.15, 0.1, 0.07])
         npr = lambda X: e(np.asarray(X) - (A_VRH + np.outer(dot(np.asarray(X) - A_VRH, OS_ORB), OS_ORB)))
-        M[ime] = Misica(ime, P, a, b, npr, Lk, konec=(nag, 0.7), rez_zacetek=False)
+        M[ime] = Misica(ime, P, a, b, npr, Lk, konec=(nag, 0.7), rez_zacetek=False, ovire=ovire.get(ime))
         M[ime].meridian = m
     return M
 
@@ -258,17 +279,17 @@ def zgradi_poseve(M):
     # zgornja poševna: izvor nad obročem, trebuh ob medialni steni, kita skozi škripec, odbita kita pod SR na zadnji zgornji lateralni kvadrant
     O = A_VRH + EY * 4.9 - EX * 2.3 + OS_ORB * 0.0; I_d = e([np.sin(np.radians(103)) * np.cos(np.radians(62)), np.sin(np.radians(103)) * np.sin(np.radians(62)), np.cos(np.radians(103))]); I = tocka_na_zrklu(I_d)
     d1 = e(TROH - O); d2 = e(I - TROH); tan = e(d1 + d2)
-    k = [O - OS_ORB * 0.5, O + d1 * 8, TROH - d1 * 9, TROH - d1 * 3.0, TROH - d1 * 1.2 + tan * 0.15, TROH + tan * 1.0, TROH + d2 * 2.4 + tan * 0.6, TROH + d2 * 6.0, I + e(I) * 3.0 - d2 * 3.0, I + e(I) * 0.6, I - e(I) * 0.1]
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t = np.linspace(0, s[-1], 500); P = CubicSpline(s, k, bc_type="natural")(t)
-    L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); sT = s[5] / s[-1]
+    k = [O - OS_ORB * 0.5, O + d1 * 8, TROH - d1 * 9, TROH - d1 * 3.0, TROH - d1 * 1.2 + tan * 0.15, TROH + tan * 1.0, TROH + d2 * 2.4 + tan * 0.6]
+    P = spoji(k, ovij(k[-1], I, 0.0, 0.0)[0]); L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    sT = sl[np.argmin(np.linalg.norm(P - (TROH + tan * 1.0), axis=1))] / L
     a = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.05, sT + 0.25, 0.88, 1], [1.0, 1.6, 1.9, 1.5, 0.75, 0.75, 1.3, 3.6, 5.2])
     b = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.05, sT + 0.2, 0.88, 1], [0.9, 1.5, 1.75, 1.35, 0.75, 0.75, 0.42, 0.25, 0.12])
-    M["obliquus-superior"] = Misica("obliquus-superior", P, a, b, lambda X: e(np.asarray(X)), L * (1 - (sT - 0.14)), konec=(0, 0.8), ovire=lambda X: M["rectus-superior"].sdf(X) + 0.3)
+    M["obliquus-superior"] = Misica("obliquus-superior", P, a, b, lambda X: e(np.asarray(X)), L * (1 - (sT - 0.14)), konec=(0, 0.8))  # pod SR: SR se dvigne čezenj (vse_misice)
     M["obliquus-superior"].troh = (TROH + tan * 0.1, tan)
     # spodnja poševna: izvor na dnu očnice spredaj medialno, pod IR, okoli lateralne strani na zadnji spodnji lateralni kvadrant
     O = np.array([-9.6, -13.2, 5.6]); I_d = e([np.sin(np.radians(122)) * np.cos(np.radians(-12)), np.sin(np.radians(122)) * np.sin(np.radians(-12)), np.cos(np.radians(122))]); I = tocka_na_zrklu(I_d)
-    k = [O, O + np.array([3.0, -0.9, -1.2]), np.array([0.5, -15.4, 0.8]), np.array([8.5, -12.0, -2.4]), I + e(I) * 2.5 + np.array([0, -1.0, 1.5]), I + e(I) * 0.5, I - e(I) * 0.1]
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t = np.linspace(0, s[-1], 400); P = CubicSpline(s, k, bc_type="natural")(t)
+    k = [O, O + np.array([2.6, -0.8, -1.0])]
+    P = spoji(k, ovij(k[-1], I, 0.0, 0.0)[0])
     a = _profil([0, 0.06, 0.3, 0.75, 0.93, 1], [2.0, 2.6, 3.3, 3.3, 3.9, 4.7])
     b = _profil([0, 0.06, 0.3, 0.75, 0.9, 0.96, 1], [0.8, 1.0, 1.25, 1.1, 0.4, 0.22, 0.12])
     ir = M["rectus-inferior"]
@@ -286,4 +307,6 @@ def troh_sdf(P, os_tr):
 
 
 def vse_misice():
-    M = zgradi_misice(); return zgradi_poseve(M)
+    """Preme, nato poševni (spodnja leži pod IR); nazadnje se SR in LR znova oblikujeta čez kiti poševnih (kita SO pod SR, SO in IO pod LR)."""
+    M = zgradi_poseve(zgradi_misice()); so, io = M["obliquus-superior"], M["obliquus-inferior"]
+    M.update(zgradi_misice({"rectus-superior": lambda X: so.sdf(X) + 0.15, "rectus-lateralis": lambda X: io.sdf(X) + 0.15}, ("rectus-superior", "rectus-lateralis"))); return M

@@ -121,7 +121,7 @@ def pokrov(V, rob, korak, oznaka=None, drobno=0.12):
                 if len(c) < 3: continue
                 s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))] * h; t = np.arange(0, s[-1], drobno); T.append(np.c_[np.interp(t, s, c[:, 0]), np.interp(t, s, c[:, 1])] * h + lo)
     G = np.c_[gx[notri], gy[notri]][:: max(1, int((korak / h) ** 2) // 1)] if korak < 50 else np.zeros((0, 2))
-    if korak < 50: G = np.c_[gx, gy].reshape(-1, 2)[:0]; gg = np.meshgrid(np.arange(lo[0], lo[0] + n[0] * h, korak), np.arange(lo[1], lo[1] + n[1] * h, korak), indexing="ij"); G = np.c_[gg[0].ravel(), gg[1].ravel()]; G = G[notri[tuple(((G - lo) / h).round().astype(int).T)]]
+    if korak < 50: G = np.c_[gx, gy].reshape(-1, 2)[:0]; gg = np.meshgrid(np.arange(lo[0], lo[0] + n[0] * h, korak), np.arange(lo[1], lo[1] + n[1] * h, korak), indexing="ij"); G = np.c_[gg[0].ravel(), gg[1].ravel()]; G = G[notri[tuple(np.clip(((G - lo) / h).round().astype(int), 0, n - 1).T)]]
     C = np.vstack(T) if T else np.zeros((0, 2))
     if len(C) and len(G): G = G[cKDTree(C).query(G)[0] > korak * 0.45]
     Q = np.vstack([C, G]) if len(C) + len(G) else np.zeros((0, 2))
@@ -148,9 +148,59 @@ def pokrov(V, rob, korak, oznaka=None, drobno=0.12):
             luk = [M for j, M in enumerate(Z) if gl[j] == gl[i] + 1 and notri_pol(P2[M[0]], P2[L])]; idx = np.concatenate([L] + luk)
             F.append(idx[me.triangulate_float64(P2[idx], np.cumsum([len(L)] + [len(M) for M in luk]).astype(np.uint32)).reshape(-1, 3)])
         F = np.vstack(F); X = P2; manj = []
+    F = vstavi_izpuscene(F, seg, nb)
     print("  rez", len(F), "trikotnikov, manjka robov", len(manj))
     X3d = X3(X); X3d[:nb] = V[u]; nrm = np.cross(X3d[F[:, 1]] - X3d[F[:, 0]], X3d[F[:, 2]] - X3d[F[:, 0]]); F = np.where(((nrm @ N_REZ) < 0)[:, None], F[:, ::-1], F)
-    F = F[np.linalg.norm(nrm, axis=1) > 1e-10]; k, i = np.unique(F, return_inverse=True); return X3d[k], i.reshape(-1, 3)
+    F = brez_ploscatih(X3d, F); k, i = np.unique(F, return_inverse=True); return X3d[k], i.reshape(-1, 3)
+
+
+def brez_ploscatih(X, F):
+    """Trikotnik brez ploščine (tri kolinearna oglišča oboda) se ne zavrže, ker bi s sabo vzel srednje oglišče in pustil
+    T-stik z robom telesa: sosednji trikotnik čez najdaljši rob se razdeli v srednjem oglišču (zamenjava roba)."""
+    F = [list(t) for t in np.asarray(F, np.int64)]
+    for _ in range(20):
+        P = X[np.array(F)]; A = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); ploski = np.flatnonzero(A <= 1e-10)
+        if not len(ploski): break
+        rob = {}
+        for i, t in enumerate(F):
+            for j in range(3): rob[(t[j], t[(j + 1) % 3])] = i
+        zbrisi = set()
+        for i in ploski:
+            if i in zbrisi: continue
+            t = F[i]; L = [np.linalg.norm(X[t[(j + 1) % 3]] - X[t[j]]) for j in range(3)]; j = int(np.argmax(L)); a, c, b = t[j], t[(j + 1) % 3], t[(j + 2) % 3]
+            o, p, q = rob.get((c, a)), c, a  # usmerjenost ploščatega trikotnika je naključna: sosed določi smer
+            if o is None or o == i: o, p, q = rob.get((a, c)), a, c
+            if o is None or o == i or o in zbrisi: zbrisi.add(i); continue  # na obodu: le ploščat trikotnik brez soseda
+            u = F[o]; k = u.index(p); x = u[(k + 2) % 3]; F[o] = [p, b, x]; F[i] = [b, q, x]
+            for q in (i, o):
+                for j2 in range(3): rob[(F[q][j2], F[q][(j2 + 1) % 3])] = q
+        F = [t for i, t in enumerate(F) if i not in zbrisi]
+    P = X[np.array(F)]; A = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)
+    return np.array(F, np.int64)[A > 1e-10]
+
+
+def vstavi_izpuscene(F, seg, nb):
+    """Oglišča oboda, ki jih triangulacija izpusti (skoraj sovpadajoča: qhull in earcut jih združita), se vstavijo nazaj:
+    trikotnik z robom a–c se razdeli v pahljačo a–m1–…–c, da je obod natanko rob telesa (brez T-stikov)."""
+    F = np.asarray(F, np.int64); upor = np.zeros(nb, bool); upor[F[F < nb]] = True
+    if upor.all(): return F
+    nasl = dict(zip(seg[:, 0].tolist(), seg[:, 1].tolist())); F = F.tolist(); robovi = {}
+    for i, t in enumerate(F):
+        for j in range(3): robovi[(t[j], t[(j + 1) % 3])] = i
+    for a in range(nb):
+        if not upor[a] or a not in nasl or upor[nasl[a]]: continue
+        ver = [a]; c = nasl[a]
+        while not upor[c]: ver.append(c); c = nasl[c]
+        ver.append(c)
+        for p, q in ((a, c), (c, a)):
+            i = robovi.get((p, q))
+            if i is None: continue
+            t = F[i]; j = t.index(p); r = t[(j + 2) % 3]; v = ver if p == a else ver[::-1]
+            F[i] = [v[0], v[1], r]; F += [[v[k], v[k + 1], r] for k in range(1, len(v) - 1)]
+            for n_ in [i] + list(range(len(F) - len(v) + 2, len(F))):
+                for j2 in range(3): robovi[(F[n_][j2], F[n_][(j2 + 1) % 3])] = n_
+            break
+    return np.array(F, np.int64)
 
 
 def oznaka_stene(X, M, d=None):

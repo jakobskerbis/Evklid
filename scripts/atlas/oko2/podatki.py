@@ -53,7 +53,7 @@ if __name__ == "__main__":
           "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=0.1, lak=0, prosojnost=0.05, fresnel=0.2, rob=0, ao=0, zrno=0, relief=0),
           "vlakna": dict(barva="#f3efe6", tekstura=False, hrap=0.35, lak=0.2, prosojnost=0.75, rob=0.1, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
-          "rez-steklovina": dict(barva="#d4e4ea", lak=0.05, lakHrap=0.6, prosojnost=0.45, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
+          "rez-steklovina": dict(barva="#d4e4ea", lak=0.05, lakHrap=0.6, prosojnost=0.16, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
     for k in ("beločnica", "roženica", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
     crna = dict(barva="#050303", prosojnost=1, sijaj=0, lak=0, ucnaBarva="#050303")
     skrij_c = ["rez", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]
@@ -61,7 +61,7 @@ if __name__ == "__main__":
                pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna},
                                         okvir=dict(sredisce=[0.0, 0.0, -0.006], polmer=0.98, polmerTelefon=1.05)),
                             prerez=dict(pogled=[0.42, 1.0, 0.03], tocke=["rozenica", "sarenica", "leca", "steklovina", "mreznica", "zilnica", "belocnica", "vidni-zivec", "misice"],
-                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.001, 0.0, -0.002], polmer=0.66, polmerTelefon=0.74))),
+                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.002, 0.0, -0.003], polmer=0.9, polmerTelefon=0.98))),
                podrobnosti=d["podrobnosti"], velikost=0.046, trikotniki=dict(racunalnik=tri(glb(rac)), telefon=tri(glb(tel))), luci=d["luci"], mere=d["mere"], pbr=True)
     izh.pop("prerezBrezRavnine")
     json.dump(izh, open(izhod, "w"), ensure_ascii=False, indent=1); open(izhod, "a").write("\n"); print("deli", len(deli), "brez vozlišč", [q["id"] for q in deli if not q["vozlisca"]])

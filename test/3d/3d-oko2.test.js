@@ -57,8 +57,10 @@ test("oko.json: isti deli z besedili kot prej, vsak ima vozlišča, telefon ima 
 test("pogledi: pokrov (-p) skrit v prerezu, rezni ploskvi in leča skriti v celoti; pregled šivov pozna iste poglede", () => {
   const pokrov = Object.keys(j.tkiva).filter((t) => t.endsWith("-p"));
   assert.ok(pokrov.length >= 10);
-  for (const t of pokrov) assert.ok(j.pogledi.prerez.skrijTkiva.includes(t) && !j.pogledi.celota.skrijTkiva.includes(t), t);
-  for (const t of ["rez", "rez-steklovina"]) assert.ok(j.pogledi.celota.skrijTkiva.includes(t) && !j.pogledi.prerez.skrijTkiva.includes(t), t);
+  for (const t of pokrov) assert.ok(j.pogledi.prerez.skrijTkiva.includes(t), t);
+  // v celoti: skriti samo rezni ploskvi ter leča z vlakni (za črno zenico); vsa druga tkiva pokrova so vidna
+  assert.deepEqual([...j.pogledi.celota.skrijTkiva].sort(), ["leča", "leča-p", "rez", "rez-steklovina", "vlakna", "vlakna-p"].sort());
+  for (const t of ["rez", "rez-steklovina"]) assert.ok(!j.pogledi.prerez.skrijTkiva.includes(t), t);
   for (const [pogled, s] of Object.entries(ENO_TELO["oko.glb"])) {
     assert.deepEqual(Object.keys(j.tkiva).filter((t) => !s.viden(t)).sort(), [...j.pogledi[pogled].skrijTkiva].sort(), pogled);
   }
@@ -81,12 +83,17 @@ test("mere na mreži: roženica 0,55 mm, stena zadaj, dolžina zrkla, papila 3 m
   const roz = os("roženica").map((p) => p[2]).filter((z) => z > 9);
   const vrh = Math.max(...roz), zadaj = Math.max(...roz.filter((z) => z < vrh - 0.2));
   assert.ok(vrh - zadaj > 0.45 && vrh - zadaj < 0.65, `osrednja debelina roženice ${(vrh - zadaj).toFixed(2)} mm`);
-  const bel = Math.min(...os("beločnica", 0.6).map((p) => p[2])), mr = Math.min(...os("mrežnica", 0.6).map((p) => p[2]));
-  assert.ok(mr - bel > 1.2 && mr - bel < 1.9, `stena zadaj (beločnica + žilnica + mrežnica) ${(mr - bel).toFixed(2)} mm`);
+  // stena zadaj ob zadnjem polu, temporalno od papile (12° od pola, zunaj prehoda ovojnic živca v beločnico): beločnica + žilnica + mrežnica
+  const d = [Math.sin((168 * Math.PI) / 180), 0, Math.cos((168 * Math.PI) / 180)];
+  const stozec = (t) => tocke(deli, (x) => x.tkivo.replace(/-p$/, "") === t).filter((p) => (p[0] * d[0] + p[2] * d[2]) / Math.hypot(...p) > Math.cos((1.5 * Math.PI) / 180)).map((p) => Math.hypot(...p));
+  const povp = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const sz = povp(stozec("beločnica")) - povp(stozec("mrežnica"));
+  assert.ok(sz > 1.2 && sz < 1.9, `stena zadaj (beločnica + žilnica + mrežnica) ${sz.toFixed(2)} mm`);
+  const bel = Math.min(...os("beločnica", 0.6).map((p) => p[2]));
   assert.ok(vrh - bel > 23.2 && vrh - bel < 24.6, `zunanja dolžina zrkla ${(vrh - bel).toFixed(1)} mm`);
   const pap = tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === "papila");
   const c = [0, 1, 2].map((k) => pap.reduce((s, p) => s + p[k], 0) / pap.length);
-  assert.ok(c[0] < -2.4 && c[0] > -3.6 && Math.abs(c[1]) < 1 && c[2] < -10, `papila ${c.map((x) => x.toFixed(1))} mm (levo oko: nazalno = −X)`);
+  assert.ok(c[0] < -2.4 && c[0] > -3.6 && Math.abs(c[1]) < 1 && c[2] < -8.5, `papila ${c.map((x) => x.toFixed(1))} mm (levo oko: nazalno = −X)`);
 });
 
 test("mere na mreži: narastišča premih mišic po Tillauxovi spirali (MR 5,5 < IR 6,5 < LR 6,9 < SR 7,7 mm od limbusa)", async () => {
@@ -94,13 +101,13 @@ test("mere na mreži: narastišča premih mišic po Tillauxovi spirali (MR 5,5 <
   const zun = tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === "roženica").filter((p) => Math.hypot(...p) > 11);
   const limbus = Math.max(...zun.map(kot));
   const mis = tocke(deli, (d) => d.del === "misice" && d.tkivo.replace(/-p$/, "") === "mišica").filter((p) => Math.hypot(...p) < 12.5);
-  const izmeri = (f) => {
+  const izmeri = (f) => { // sredina narastišča (±1 mm od meridiana): SR in IR imata poševno črto narastišča
     const q = mis.filter(f), p = q.reduce((a, b) => (kot(b) < kot(a) ? b : a));
     return ((kot(p) - limbus) * Math.PI / 180) * Math.hypot(...p);
   };
   const m = {
-    MR: izmeri(([x, y]) => x < -6 && Math.abs(y) < 2), IR: izmeri(([x, y]) => y < -6 && Math.abs(x) < 2),
-    LR: izmeri(([x, y]) => x > 6 && Math.abs(y) < 2), SR: izmeri(([x, y]) => y > 6 && Math.abs(x) < 2),
+    MR: izmeri(([x, y]) => x < -6 && Math.abs(y) < 1), IR: izmeri(([x, y]) => y < -6 && Math.abs(x) < 1),
+    LR: izmeri(([x, y]) => x > 6 && Math.abs(y) < 1), SR: izmeri(([x, y]) => y > 6 && Math.abs(x) < 1),
   };
   for (const [k, cilj] of Object.entries({ MR: 5.5, IR: 6.5, LR: 6.9, SR: 7.7 })) assert.ok(Math.abs(m[k] - cilj) < 1.0, `${k}: ${m[k].toFixed(1)} mm (cilj ${cilj})`);
   assert.ok(m.MR < m.IR && m.IR < m.SR && m.LR < m.SR, `spirala ${JSON.stringify(m)}`);

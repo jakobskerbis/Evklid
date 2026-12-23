@@ -146,7 +146,7 @@
    "barva": "#d4e4ea",
    "lak": 0.05,
    "lakHrap": 0.6,
-   "prosojnost": 0.45,
+   "prosojnost": 0.16,
    "sijaj": 0,
    "rob": 0,
    "aoPbr": 0,
@@ -591,12 +591,12 @@
    ],
    "okvir": {
     "sredisce": [
-     -0.001,
+     -0.002,
      0.0,
-     -0.002
+     -0.003
     ],
-    "polmer": 0.66,
-    "polmerTelefon": 0.74
+    "polmer": 0.9,
+    "polmerTelefon": 0.98
    }
   }
  },
@@ -627,8 +627,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 202552,
-  "telefon": 60993
+  "racunalnik": 202471,
+  "telefon": 61203
  },
  "luci": [
   {
