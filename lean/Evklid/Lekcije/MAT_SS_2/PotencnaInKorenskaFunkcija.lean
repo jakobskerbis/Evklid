@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/potencna-in-korenska-funkcija.md
-sha256: 0294dca53a13651566eb189b0ce19e07e3703319853240490d4b238e58f30429
+sha256: c6e3e5a94340dfe3eeeda40e13cf5e27ffbf18c30a86ed46e83250f8522379cf
 Model: graf funkcije f na D je množica točk (x, f(x)), x ∈ D (`graf`); premik, razteg v smeri osi y in zrcaljenje čez y = x so
 preslikave ravnine, trditve o grafih so enakosti množic. Asimptota x = p (`AsimX`): |f(x)| → ∞, ko x → p; asimptota y = q (`AsimY`):
 f(x) → q, ko x → ∞ in ko x → −∞. n-ti koren je `koren n` (za a < 0 je −(−a)^(1/n)); pri lihem n je edino število b z bⁿ = a
@@ -580,7 +580,7 @@ theorem primer2_minus_sest : koren 3 (-6 + 2) = koren 3 (-4) ∧ -1.595 < koren 
 /-- Primer 3: a₁ = ∛0,5 ≈ 0,794 m (≈ 79 cm), preizkus 0,794³ ≈ 0,5; a₂ = ∛1 = 1; a₂/a₁ = 1/∛0,5 = ∛2 ≈ 1,26, tudi 1/0,794 ≈ 1,26 (rob le
 ≈ 1,26-krat daljši, ne dvakrat).
 trditev: MAT-SS-2/potencna-in-korenska-funkcija#primer3
-besedilo: »Rob je inverzna funkcija prostornine: $a_1 = \sqrt[3]{0{,}5}\,\mathrm{m} \approx 0{,}794\,\mathrm{m}$. 2. Preizkus: $0{,}794^3 \approx 0{,}5$, kar se ujema. 3. Za $V_2 = 1\,\mathrm{m^3}$ je $a_2 = \sqrt[3]{1}\,\mathrm{m} = 1\,\mathrm{m}$. 4. Razmerje: $\dfrac{a_2}{a_1} = \dfrac{1}{0{,}794} \approx 1{,}26$, kar je $\sqrt[3]{2}$, ker se je prostornina podvojila.« -/
+besedilo: »Rob je inverzna funkcija prostornine: $a_1 = \sqrt[3]{0{,}5}\,\mathrm{m} \approx 0{,}794\,\mathrm{m}$. 2. Preizkus: $0{,}794^3 \approx 0{,}5$, kar se ujema. 3. Za $V_2 = 1\,\mathrm{m^3}$ je $a_2 = \sqrt[3]{1}\,\mathrm{m} = 1\,\mathrm{m}$. 4. Razmerje: $\dfrac{a_2}{a_1} \approx \dfrac{1}{0{,}794} \approx 1{,}26$, kar je $\sqrt[3]{2}$, ker se je prostornina podvojila.« -/
 theorem primer3 : 0.7935 < koren 3 0.5 ∧ koren 3 0.5 < 0.7945 ∧ 0.785 < koren 3 0.5 ∧ koren 3 0.5 < 0.795 ∧ 0.45 < (0.794:ℝ) ^ 3 ∧
     (0.794:ℝ) ^ 3 < 0.55 ∧ koren 3 1 = 1 ∧ 1 / koren 3 0.5 = koren 3 2 ∧ 1.255 < koren 3 2 ∧ koren 3 2 < 1.265 ∧ 1.255 < 1 / (0.794:ℝ) ∧
     1 / (0.794:ℝ) < 1.265 ∧ koren 3 2 ≠ 2 := by
@@ -611,7 +611,7 @@ theorem primer3_rob2 (a : ℝ) : (a ^ 3 = 1 ↔ a = koren 3 1) ∧ koren 3 1 = 1
 /-- Primer 3, korak 4: a₂/a₁ = ∛1/∛0,5 = ∛2 ≈ 1,26 (toliko je na dve decimalki tudi 1/0,794); isto razmerje ∛2 da vsaka podvojitev
 prostornine V > 0.
 trditev: MAT-SS-2/potencna-in-korenska-funkcija#primer3-razmerje
-besedilo: »Razmerje: $\dfrac{a_2}{a_1} = \dfrac{1}{0{,}794} \approx 1{,}26$, kar je $\sqrt[3]{2}$, ker se je prostornina podvojila.« -/
+besedilo: »Razmerje: $\dfrac{a_2}{a_1} \approx \dfrac{1}{0{,}794} \approx 1{,}26$, kar je $\sqrt[3]{2}$, ker se je prostornina podvojila.« -/
 theorem primer3_razmerje : koren 3 1 / koren 3 0.5 = koren 3 2 ∧ 1.255 < koren 3 2 ∧ koren 3 2 < 1.265 ∧ 1.255 < 1 / (0.794:ℝ) ∧
     1 / (0.794:ℝ) < 1.265 ∧ ∀ V : ℝ, 0 < V → koren 3 (2 * V) / koren 3 V = koren 3 2 := by
   obtain ⟨-, -, -, -, -, -, h1, h2, h3, h4, h5, h6, -⟩ := primer3; refine ⟨by rw [h1]; exact h2, h3, h4, h5, h6, fun V hV => ?_⟩

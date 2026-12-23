@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/logaritem.md
-sha256: 322da4188bd59b17f2f77f2b791a43464c110f282882ea91f65699ac1c0ab02f
+sha256: f7c7bed9eb47ed7e5de1e2966e851b698f50c96c226ffee4e013d68ac2b14e73
 Model: ln je `Real.log`, logₐ je `Real.logb a` (= ln x / ln a), desetiški log je `Real.logb 10`, e je `Real.exp 1`. V Leanu so po dogovoru
   definirani tudi log 0 = 0, log(−x) = log x in log₁ x = 0, zato »logaritem ne obstaja« pomeni: noben eksponent ne da tega števila. ⁿ√x je
   x^(1/n). »≈ v« pomeni interval pol enote zadnjega mesta okoli v; kjer lekcija računa z že zaokroženima log 2 in log 3, je meja navedena v
@@ -898,7 +898,7 @@ theorem ponovitev_prehod (a b c : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hb : 0 < b)
 example := ponovitev_prehod 2 5 10 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 /-- Ponovitev: log(x + y) = log x + log y ne velja za vse x, y > 0 (velja le, če je x + y = xy).
 trditev: MAT-SS-2/logaritem#ponovitev-vsota
-besedilo: »$\log (x + y) \ne \log x + \log y$: za vsoto pravila ni.« -/
+besedilo: »$\log (x + y) \ne \log x + \log y$ (v splošnem): za vsoto pravila ni.« -/
 theorem ponovitev_vsota (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (h : x + y ≠ x * y) : logb 10 (x + y) ≠ logb 10 x + logb 10 y :=
   fun e => h ((napaka_vsota x y hx hy).2.1.1 e)
 example := ponovitev_vsota 10 10 (by norm_num) (by norm_num) (by norm_num)
@@ -912,7 +912,7 @@ theorem ponovitev_novaosnova (x y : ℝ) (hx : 0 < x) (hy : 0 < y) (hy1 : y ≠ 
 example := ponovitev_novaosnova 8 2 (by norm_num) (by norm_num) (by norm_num)
 /-- Ponovitev: (log x)² ≠ log x² za vsak x > 0 razen 1 in 100; pred logaritem gre eksponent logaritmanda (log x² = 2 log x).
 trditev: MAT-SS-2/logaritem#ponovitev-kvadrat
-besedilo: »$\left(\log x\right)^2 \ne \log x^2$: pred logaritem gre le eksponent logaritmanda.« -/
+besedilo: »$\left(\log x\right)^2 \ne \log x^2$ (v splošnem): pred logaritem gre le eksponent logaritmanda.« -/
 theorem ponovitev_kvadrat (x : ℝ) (hx : 0 < x) (h1 : x ≠ 1) (h2 : x ≠ 100) : logb 10 x ^ 2 ≠ logb 10 (x ^ 2) ∧
     logb 10 (x ^ 2) = 2 * logb 10 x := ⟨fun e => ((napaka_kvadrat x hx).2.1.1 e).elim h1 h2, (napaka_kvadrat x hx).1⟩
 example := ponovitev_kvadrat 1000 (by norm_num) (by norm_num) (by norm_num)

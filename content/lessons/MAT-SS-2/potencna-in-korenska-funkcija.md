@@ -145,7 +145,7 @@ $V = a^3$, zato $a = \sqrt[3]{V}$
 1. Rob je inverzna funkcija prostornine: $a_1 = \sqrt[3]{0{,}5}\,\mathrm{m} \approx 0{,}794\,\mathrm{m}$.
 2. Preizkus: $0{,}794^3 \approx 0{,}5$, kar se ujema.
 3. Za $V_2 = 1\,\mathrm{m^3}$ je $a_2 = \sqrt[3]{1}\,\mathrm{m} = 1\,\mathrm{m}$.
-4. Razmerje: $\dfrac{a_2}{a_1} = \dfrac{1}{0{,}794} \approx 1{,}26$, kar je $\sqrt[3]{2}$, ker se je prostornina podvojila.
+4. Razmerje: $\dfrac{a_2}{a_1} \approx \dfrac{1}{0{,}794} \approx 1{,}26$, kar je $\sqrt[3]{2}$, ker se je prostornina podvojila.
 5. Odgovor: notranji rob je približno $79\,\mathrm{cm}$. Za dvakrat večjo prostornino je rob le približno $1{,}26$-krat daljši, ne dvakrat.
 
 ### Primer 4: zdaj ti
