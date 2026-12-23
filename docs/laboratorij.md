@@ -281,12 +281,12 @@ Porcelain), 0,6 mL per well (estimate; spherical cap + meniscus); plate outline,
 estimates. From the model only: bath temperatures `EPRUVETE[].T` (thermometer columns; boiled saliva and the control are at 37 °C),
 turbidity from the remaining starch `S` of each tube, drop colour `JOD_STOPNJE` of the last sample (plain iodine before the first
 one) and the time on the stopwatch. Turbidity: the tubes are rendered with 0, 1 and 5 % starch (real volume scattering,
-12 bounces, μs = 0,13 mm⁻¹ per 1 %, g = 0,6, estimates) and cross-faded per tube by 1 − e^(−μs·S·d), so the 37 °C tube clears first.
+12 bounces, 96 samples per pixel, the other layers 128; μs = 0,13 mm⁻¹ per 1 %, g = 0,6, estimates) and cross-faded per tube by 1 − e^(−μs·S·d), so the 37 °C tube clears first.
 Drop colour: Beer–Lambert on the thickness layer of the drops (Lref = half the depth, light goes in and out), reflections of the lamps are a separate
 `screen` layer. The dark silicone mat makes turbidity visible. Simplifications: scattering proportional to starch (dextrins still
-scatter a little); the tube does not get darker or yellower from saliva; no 5 mL → less by sampling (drops ~0,05 mL each);
+scatter a little); the tube does not get darker or yellower from saliva; the level does not fall when samples are taken (~0,05 mL each);
 the plate shows only the last sample, a real one would be refilled or rinsed; hot plate/water bath heating is not shown, the baths
-stay at their temperature; the broken thermometer and tube at the water line are real refraction.
+stay at their temperature. The thermometers and tubes look bent at the water line because of real refraction.
 
 ## Experiments
 

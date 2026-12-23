@@ -591,8 +591,11 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
     const slike = (n) => p.waitForFunction((n) => (document.querySelectorAll(".demo-svg g.lab-foto").length === n), n);
     const gumb = p.locator(".lab-foto-gumb");
     await slike(1);
+    const okno = () => p.locator(".demo-svg.lab-ind-sl").getAttribute("viewBox"); // fotografija sline je višja od risbe
+    if (id === "lab-slina") assert.equal(await okno(), `0 0 400 ${VISINA_SLINA}`);
     await gumb.evaluate((e) => e.click());
     await slike(0);
+    if (id === "lab-slina") assert.equal(await okno(), "0 0 400 238");
     await p.route(new RegExp(`/${sloj}@`), (r) => r.abort());
     await gumb.evaluate((e) => e.click());
     await p.waitForFunction(() => document.querySelector(".lab-foto-gumb").getAttribute("aria-pressed") === "false");
