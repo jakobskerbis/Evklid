@@ -64,7 +64,7 @@ const unitCode = (sym) => {
 };
 /** Ime spremenljivke enote (po razčlenitvi, U_uu…). */
 export const unitVarName = (sym) => `U_uu${unitCode(sym)}`;
-const NUM_UNIT = new RegExp(`((?<![\\p{L}\\d_.,^])(?<!\\^[−\\-+])(?:\\d{1,3}(?:[ \u00a0]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:E[+\\-−]?\\d+|[×·]10\\^\\(?[+\\-−]?\\d+\\)?)?)?\\s*${OPEN}([^${OPEN}${CLOSE}]*)${CLOSE}`, "gu");
+const NUM_UNIT = new RegExp(`((?<![\\p{L}\\d_.,^])(?<!\\^[−\\-+])(?:\\d{1,3}(?:[ \u00a0\u202f\u2009]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:[Ee][+\\-−]?\\d+|\\s*[×·]\\s*10\\^\\(?[+\\-−]?\\d+\\)?)?)?\\s*${OPEN}([^${OPEN}${CLOSE}]*)${CLOSE}`, "gu");
 function unitVars(s) {
   if (!s.includes(OPEN)) return s;
   return s.replace(NUM_UNIT, (m, num, sym) => (num ? `(${num} U_{uu${unitCode(sym)}})` : ` U_{uu${unitCode(sym)}} `));
