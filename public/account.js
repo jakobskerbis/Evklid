@@ -10,6 +10,7 @@ import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay
 import { clearPrivate, checkOwner, endedSession, syncOffline, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
 import { currentSource } from "./vir.js";
+import { soglasjeHtml, zaKogaHtml } from "./soglasje-profila.js";
 import { obvestilo, osnutek, zaslonZamenjan } from "./racun-ux.js";
 // Starševski račun: prijava, potrditev e-naslova, otroci s soglasjem, naročnina, priporočila.
 // Deluje samo, ko je na strežniku EVKLID_ACCOUNTS=1.
@@ -1297,12 +1298,7 @@ function childForm(consentText, programs = [], password = true, others = []) {
   const self = !!status?.parent?.minor;
   const invited = store.get("evklid_invite_name") || "";
   // Polnoletni imetnik izbere: profil za otroka (soglasje starša) ali zase (dijak/študent, dovolj star za lastno soglasje).
-  const choice = self ? "" : `
-      <fieldset class="whose-field">
-        <legend>${esc(t("child.who"))}</legend>
-        <label class="check"><input type="radio" name="whose" value="child"${invited ? " checked" : ""} required> <span>Za mojega otroka (dam soglasje kot starš)</span></label>
-        <label class="check"><input type="radio" name="whose" value="self"> <span>Zame: sem dijak ali študent, star vsaj 15 let, in soglašam sam</span></label>
-      </fieldset>`;
+  const choice = self ? "" : zaKogaHtml(invited);
   return `
     <form method="post" id="child-form" class="card form${self ? " self-profile" : ""}">${choice}
       <label>${esc(t(self ? "child.yourName" : "onb.name"))} <input name="name" maxlength="40" required placeholder="${esc(t("onb.namePh"))}" value="${esc(invited)}"></label>
@@ -1323,10 +1319,7 @@ function childForm(consentText, programs = [], password = true, others = []) {
       ${status?.parent?.guest || !password ? "" : `<label>${esc(t("lock.password"))} <input type="password" name="profile_password" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>
       ${others.map((o) => `<label>${esc(t("lock.passwordFor", { name: o.name }))} <input type="password" name="other_pw_${o.id}" data-other="${o.id}" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>`).join("")}
       <small class="muted">${esc(t("lock.hint"))}</small>`}
-      <label class="check"><input type="checkbox" name="consent" required>
-        <span class="consent-self"${self ? "" : " hidden"}>Profil je moj. Prebral(a) sem <a href="/zasebnost.html" target="_blank">obvestilo o varstvu podatkov</a> in soglašam z obdelavo svojih podatkov (ime ali vzdevek, letnica rojstva, nastavitve, pogovori z AI inštruktorjem, fotografije nalog in napredek) za namen učenja.</span>
-        <span class="consent-child"${self ? " hidden" : ""}>${esc(consentText)} <a href="/zasebnost.html" target="_blank">Obvestilo o varstvu podatkov</a>.</span>
-</label>
+      ${soglasjeHtml(self, consentText)}
       <p class="form-error" hidden></p>
       <button class="primary" type="submit">${esc(t("child.create"))}</button>
     </form>`;
@@ -1411,7 +1404,7 @@ async function renderAddChild() {
   shell(`
     <h1>${esc(t("child.create"))}</h1>
     ${obvestilo.html()}
-    <p class="muted">${esc(t("child.intro"))} Za otroke, mlajše od 15 let, je potrebno soglasje starša.</p>
+    <p class="muted">${esc(t("child.intro"))} ${esc(t("child.under15"))}</p>
     ${status?.parent && !status.parent.verified && !status.parent.guest ? `<p class="muted">${esc(t("verify.laterNote"))}${status.parent.minor ? "" : ` ${esc(t("verify.laterNoteChild"))}`}</p>` : ""}
     ${childForm(acc.consent_text, programs, acc.children?.length > 0)}
     <p class="auth-links"><a href="#" id="add-child-logout">${esc(t("pm.logout"))}</a></p>`);
