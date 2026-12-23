@@ -1093,7 +1093,7 @@ export const TEK_MAT_OS = [
         const V = r.int(2, 12);
         const add = (V * (z - y)) / (x - z);
         return {
-          text: `Imamo ${V} litrov ${y}-odstotne sokove mešanice. Koliko litrov ${x}-odstotne mešanice moramo doliti, da dobimo ${z}-odstotno mešanico?${zaokrozi(add, 2)}`,
+          text: `Imamo ${nOf(V, "liter", "litra", "litre", "litrov")} ${y}-odstotne sokove mešanice. Koliko litrov ${x}-odstotne mešanice moramo doliti, da dobimo ${z}-odstotno mešanico?${zaokrozi(add, 2)}`,
           answer: num(add, "l", 2, { unitAlternatives: ["l", "L", "litrov"] }),
           hint: "Količina čistega soka se pri mešanju ohrani. Zapiši enačbo za čisti sok pred mešanjem in po njem.",
           data: { given: [`V = ${V}\\ \\mathrm{l}`, `p_1 = ${y}\\ \\%`, `p_2 = ${x}\\ \\%`, `p = ${z}\\ \\%`], find: ["x"] },

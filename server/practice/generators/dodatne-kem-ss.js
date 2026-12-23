@@ -4,6 +4,7 @@
 import { NAMES, g } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
+import { decimalke } from "./matura-util.js";
 
 // ---------- pomožne funkcije ----------
 // Količina z enoto za TeX (brez $): qty("2{,}5", "kg") → "2{,}5\ \mathrm{kg}".
@@ -368,6 +369,7 @@ const genMedmol = {
 
 // ---------- plini ----------
 const GASES = [["H2", "vodika", 2.02], ["O2", "kisika", 32.0], ["N2", "dušika", 28.02], ["CO2", "ogljikovega dioksida", 44.01], ["CH4", "metana", 16.05], ["NH3", "amoniaka", 17.04], ["He", "helija", 4.0], ["Cl2", "klora", 70.9], ["SO2", "žveplovega dioksida", 64.07], ["C3H8", "propana", 44.11]];
+const PLIN = { vodika: "vodik", kisika: "kisik", "dušika": "dušik", "ogljikovega dioksida": "ogljikov dioksid", metana: "metan", amoniaka: "amoniak", helija: "helij", klora: "klor", "žveplovega dioksida": "žveplov dioksid", propana: "propan" }; // vsebuje: tožilnik
 const Mtx = (M) => tx(M, 2);
 
 const genPlini = {
@@ -447,7 +449,7 @@ const genPlini = {
       const n = (pk * V) / (R_GAS * Tk);
       const m = n * M;
       return mk(
-        `Jeklenka s prostornino $${V}\\ \\mathrm{L}$ vsebuje ${gen} ($${f}$) pri tlaku $${pb}\\ \\mathrm{bar}$ in $${t}\\ {}^\\circ\\mathrm{C}$. Kolikšna je masa plina v jeklenki? $M(${f}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, ${R_TXT}, $1\\ \\mathrm{bar} = 100\\ \\mathrm{kPa}$. Rezultat v gramih ${ROUND[1]}.`,
+        `Jeklenka s prostornino $${V}\\ \\mathrm{L}$ vsebuje ${PLIN[gen]} ($${f}$) pri absolutnem tlaku $${pb}\\ \\mathrm{bar}$ in $${t}\\ {}^\\circ\\mathrm{C}$. Kolikšna je masa plina v jeklenki? $M(${f}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, ${R_TXT}, $1\\ \\mathrm{bar} = 100\\ \\mathrm{kPa}$. Rezultat v gramih ${ROUND[1]}.`,
         num(m, "g", 1, [[(pk * V * M) / (R_GAS * t), "Si temperaturo vstavil v °C? Uporabi kelvine."], [(pb * V * M) / (R_GAS * Tk), "Si tlak pretvoril iz bar v kPa?"], [n, "To je množina v molih; pomnoži še z molsko maso."]]),
         "Iz plinske enačbe izračunaj množino, nato maso $m = n \\cdot M$.",
         [dat("V", V, "L"), dat("p", pb, "bar"), dat("t", t, "°C"), dat(`M(${f})`, Mtx(M), "g/mol"), R_DAT], ["m"], ["pV = nRT", "m = n \\cdot M", "T = t + 273"],
@@ -2912,12 +2914,16 @@ const genElektroliti = {
           [`$n(${sp(CASE.p)}) = \\dfrac{${tx(mp, 3)}}{${Mtx(CASE.Mp)}} \\approx ${qty(tx(n, 6), "mol")} = n(${sp(CASE.ion)})$`, `$c = \\dfrac{${tx(n, 6)}}{${tx(V / 1000)}} ${res(c, 4, "mol/L")}$`]
         );
       }
+      // Vmesna rezultata imata toliko mest, da izpisani račun da sprejeti odgovor.
+      const mIon = n * CASE.Mi * 1000; // mg
+      const dm = decimalke(mIon, 2, (x) => x / (V / 1000), 0);
+      const dn = decimalke(n, 6, (x) => x * CASE.Mi * 1000, dm);
       return mk(
         `Vzorcu ${CASE.what} s prostornino $${V}\\ \\mathrm{mL}$ dodamo prebitek $${sp(CASE.re)}$ in dobimo $${tx(mp, 3)}\\ \\mathrm{g}$ oborine $${sp(CASE.p)}$. Kolikšna je masna koncentracija ionov $${sp(CASE.ion)}$ v $\\mathrm{mg/L}$? $M(${sp(CASE.p)}) = ${Mtx(CASE.Mp)}$, $M(${sp(CASE.ion)}) = ${Mtx(CASE.Mi)}\\ \\mathrm{g/mol}$. ${zaokr(0)}`,
         num(gam, "mg/L", 0, [[(mp / (V / 1000)) * 1000, "To je masa oborine na liter; preračunaj na ione z molsko maso."], [n * CASE.Mi * 1000, "Maso ionov deli še s prostornino v litrih."], [gam / 1000, "Grame pretvori v miligrame."]], { unitAlternatives: ["mg/l", "mg/dm3", "mg/dm³"] }),
         "Iz mase oborine izračunaj množino; toliko je ionov v vzorcu. Nato maso ionov na liter.",
         [dat("V", V, "mL"), dat(`m(${sp(CASE.p)})`, tx(mp, 3), "g"), dat(`M(${sp(CASE.p)})`, Mtx(CASE.Mp), "g/mol"), dat(`M(${sp(CASE.ion)})`, Mtx(CASE.Mi), "g/mol")], [`\\gamma(${sp(CASE.ion)})`], ["n = \\dfrac{m}{M}", "\\gamma = \\dfrac{n \\cdot M}{V}"],
-        [`$n = \\dfrac{${tx(mp, 3)}}{${Mtx(CASE.Mp)}} \\approx ${qty(tx(n, 6), "mol")} = n(${sp(CASE.ion)})$`, `$m(${sp(CASE.ion)}) = ${tx(n, 6)} \\cdot ${Mtx(CASE.Mi)} \\approx ${qty(tx(n * CASE.Mi * 1000, 2), "mg")}$`, `$\\gamma = \\dfrac{${tx(n * CASE.Mi * 1000, 2)}\\ \\mathrm{mg}}{${tx(V / 1000)}\\ \\mathrm{L}} ${res(gam, 0, "mg/L")}$`]
+        [`$n = \\dfrac{${tx(mp, 3)}}{${Mtx(CASE.Mp)}} \\approx ${qty(tx(n, dn), "mol")} = n(${sp(CASE.ion)})$`, `$m(${sp(CASE.ion)}) = ${tx(n, dn)} \\cdot ${Mtx(CASE.Mi)}\\ \\mathrm{g} \\approx ${qty(tx(mIon / 1000, dm + 3), "g")} = ${qty(tx(mIon, dm), "mg")}$`, `$\\gamma = \\dfrac{${tx(mIon, dm)}\\ \\mathrm{mg}}{${tx(V / 1000)}\\ \\mathrm{L}} ${res(gam, 0, "mg/L")}$`]
       );
     }
     const c = r.pick(ELYT_C3);

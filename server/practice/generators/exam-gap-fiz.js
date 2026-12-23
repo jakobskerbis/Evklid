@@ -4,6 +4,7 @@
 // vzhodne in zahodne Afrike, Južne Afrike, Malezije, Indonezije in Vietnama.
 // Vse naključne izbire so narejene pred izbiro besedil (L), zato isto seme da v obeh jezikih isto nalogo.
 import { en, num, numM as numM0, task as baseTask, choiceWhy, bi, roundToL } from "./exam-util.js";
+import { decimalke } from "./matura-util.js";
 
 // numM brez šuma plavajoče vejice (0.30000000000000004 → 0.3).
 const tidy = (x) => (typeof x === "number" ? +x.toPrecision(12) : x);
@@ -1141,13 +1142,14 @@ const exgElasticity = {
       const F = m * 9.8;
       const A = (Math.PI * (d / 1000) ** 2) / 4;
       const dL = ((F * Lm) / (A * Y11 * 1e11)) * 1000;
+      const dA = decimalke(A * 1e7, 3, (x) => (F * Lm) / (x * Y11 * 10), 2); // izpisani presek da isti raztezek
       return task({
         text: L(`${An(we)} ${we} wire of length ${en(Lm)} m and diameter ${d.toFixed(1)} mm supports a ${m} kg mass. Young's modulus of ${we} is $${en(Y11)} \\times 10^{11}$ N/m². Find the extension in mm. Take $g = 9.8$ m/s².${RT(dL, 2, lang)}`, `${en(Lm)} m लंबा और ${d.toFixed(1)} mm व्यास वाला ${wh} का एक तार ${m} kg द्रव्यमान को थामे हुए है। ${wh} का यंग गुणांक $${en(Y11)} \\times 10^{11}$ N/m² है। खिंचाव mm में ज्ञात कीजिए। $g = 9.8$ m/s² लीजिए।${RT(dL, 2, lang)}`),
         answer: numM(dL, 2, [[dL / 4, L("$A = \\pi r^2 = \\pi d^2/4$: the diameter was used as the radius.", "$A = \\pi r^2 = \\pi d^2/4$: व्यास को त्रिज्या मान लिया गया।")], [dL / 9.8, L("Use the weight $mg$, not the mass.", "द्रव्यमान नहीं, भार $mg$ लीजिए।")]]),
         data: { given: [q("L", Lm, "m"), q("d", d.toFixed(1), "mm"), q("m", m, "kg"), q("Y", `${en(Y11)} \\times 10^{11}`, "N/m^2"), q("g", 9.8, "m/s^2")], find: ["\\Delta L"] },
         hint: L("Find the cross-sectional area from the diameter: $A = \\pi d^2/4$.", "व्यास से अनुप्रस्थ काट क्षेत्रफल ज्ञात कीजिए: $A = \\pi d^2/4$।"),
         formula: ["A = \\dfrac{\\pi d^2}{4}", "\\Delta L = \\dfrac{F L}{A Y}"],
-        solution: `$A = \\dfrac{\\pi (${en(d / 1000)})^2}{4} ${ev(A * 1e7, 3)} \\times 10^{-7}\\ \\text{m}^2$\n$F = ${m} \\cdot 9.8 = ${en(F)}\\ \\text{N}$\n$\\Delta L = \\dfrac{${en(F)} \\cdot ${en(Lm)}}{${en(A * 1e7, 3)} \\times 10^{-7} \\cdot ${en(Y11)} \\times 10^{11}} \\approx ${en(dL, 4)} \\times 10^{-3}\\ \\text{m}$\n$\\Delta L ${ev(dL, 2)}\\ \\text{mm}$`,
+        solution: `$A = \\dfrac{\\pi (${en(d / 1000)})^2}{4} ${ev(A * 1e7, dA)} \\times 10^{-7}\\ \\text{m}^2$\n$F = ${m} \\cdot 9.8 = ${en(F)}\\ \\text{N}$\n$\\Delta L = \\dfrac{${en(F)} \\cdot ${en(Lm)}}{${en(A * 1e7, dA)} \\times 10^{-7} \\cdot ${en(Y11)} \\times 10^{11}} \\approx ${en(dL, 2)} \\times 10^{-3}\\ \\text{m} = ${en(dL, 2)}\\ \\text{mm}$`,
       });
     }
     if (v === 1) {

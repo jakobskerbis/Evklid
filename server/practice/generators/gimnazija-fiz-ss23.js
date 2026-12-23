@@ -380,7 +380,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           const Tc = (p * V) / (nn * R_GAS);
           const what = r.pick(["posodi", "jeklenki", "steklenici", "valju z batom"]);
           return T(
-            `V ${what} s prostornino $${V}\\ \\mathrm{L}$ je $${qty(tx(nn), "mol")}$ plina pri tlaku $${p}\\ \\mathrm{kPa}$. Kolikšna je temperatura plina v kelvinih? Uporabi $R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$. Zaokroži na celo število.`,
+            `V ${what} s prostornino $${V}\\ \\mathrm{L}$ je $${qty(tx(nn), "mol")}$ plina pri absolutnem tlaku $${p}\\ \\mathrm{kPa}$. Kolikšna je temperatura plina v kelvinih? Uporabi $R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$. Zaokroži na celo število.`,
             num(Tc, "K", 0, [M(Tc / 1000, "Tlak pretvori v Pa in prostornino v m³ (ali pretvori obe količini, ne le ene)."), M((p * V) / R_GAS, "Deliti moraš tudi z množino snovi $n$."), M(Tc - 273, "Rezultat je že v kelvinih; 273 ne odštevaj.")]),
             "Iz plinske enačbe izrazi temperaturo. Tlak zapiši v Pa, prostornino v m³.",
             [dat("V", V, "L"), dat("n", tx(nn), "mol"), dat("p", p, "kPa"), K.R],
@@ -410,7 +410,8 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         if (kind === 0) {
           // Obratno vprašanje: pri kateri temperaturi tlak doseže mejo.
           const C = r.pick([
-            { p: [1.8, 2.6], d: [0.2, 0.6], f: (t, x, y) => `Absolutni tlak v pnevmatiki je pri $${t}\\ ^\\circ\\mathrm{C}$ enak $${x}$. Največji dovoljeni absolutni tlak je $${y}$.` },
+            // V gumi merilnik kaže okoli 2 bara, absolutni tlak je torej okoli 3 bare.
+            { p: [2.8, 3.4], d: [0.2, 0.6], f: (t, x, y) => `Absolutni tlak v pnevmatiki je pri $${t}\\ ^\\circ\\mathrm{C}$ enak $${x}$. Največji dovoljeni absolutni tlak je $${y}$.` },
             { p: [1.0, 1.2], d: [0.2, 0.5], f: (t, x, y) => `Zaprta steklenica ima pri $${t}\\ ^\\circ\\mathrm{C}$ v sebi zrak z absolutnim tlakom $${x}$. Zamašek izskoči, ko absolutni tlak doseže $${y}$.` },
             { p: [1.0, 1.3], d: [0.3, 0.8], f: (t, x, y) => `Zaprta pločevinka ima pri $${t}\\ ^\\circ\\mathrm{C}$ v sebi zrak z absolutnim tlakom $${x}$; zdrži absolutni tlak največ $${y}$.` },
           ]);

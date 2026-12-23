@@ -30,7 +30,34 @@ test("AUDIT-277: plinska enačba pove, da je dani tlak v gumi in jeklenki absolu
   assert.ok(gume > 30 && jeklenke > 60, `${gume} ${jeklenke}`);
   const t = naloga("gim-plinska-dop", 2, 4);
   assert.match(t.text, /Absolutni tlak v pnevmatiki/);
-  assert.equal(sodba(t, "35 °C"), "correct");
+  assert.equal(sodba(t, `${fmt(t.answer.value, 0)} °C`), "correct");
+});
+
+test("AUDIT-277: absolutni tlaki so verjetni: guma okoli 3 bare, kozarec okoli 1 bar", () => {
+  const bar = (t) => [...t.text.matchAll(new RegExp(String.raw`\$${S}\\ \\mathrm\{bar\}`, "g"))].map((m) => st(m[1]));
+  let gume = 0, kozarci = 0;
+  for (const id of ["gim-plinska-dop", "dod-fiz-ss-plinska-enacba"]) for (const t of naloge(id, 2)) {
+    const [p, meja] = bar(t);
+    if (/pnevmatik/.test(t.text)) {
+      gume += 1;
+      assert.ok(p >= 2.8 && p <= 3.7, t.text);
+      if (meja) assert.ok(meja > p && meja <= 4, t.text);
+    } else if (/kozarec za vlaganje/.test(t.text)) {
+      kozarci += 1;
+      assert.ok(p >= 1 && p <= 1.2, t.text);
+    }
+  }
+  assert.ok(gume > 60 && kozarci > 30, `${gume} ${kozarci}`);
+});
+
+test("AUDIT-277: jeklenka z danim tlakom pove, da je tlak absoluten, tudi v kemiji in na tekmovanju", () => {
+  let n = 0;
+  for (const id of ["dod-kem-ss-plini", "dod-kem-ss-4-splosna-ponovitev", "tek-fiz-plin", "gim-plinska-dop"]) for (const level of [1, 2, 3]) for (const t of naloge(id, level)) {
+    if (!/jeklenk/i.test(t.text) || !/tlak/i.test(t.text) || /je ušlo|Kaj se zgodi/.test(t.text)) continue;
+    n += 1;
+    assert.match(t.text, /absolutn/i, t.text);
+  }
+  assert.ok(n > 400, String(n));
 });
 
 // ---------------------------------------------------------------- AUDIT-278
@@ -58,12 +85,77 @@ test("AUDIT-278: hidrostatika in difuzija: račun, vmesni rezultat z enoto in pr
 });
 
 test("AUDIT-278: pretvorbo pokažejo tudi zgledi z istim vzrokom (MJ, mm, kJ/mol, min)", () => {
-  for (const t of naloge("exf-energy", 3, 200, "en").filter((x) => /megajoules/.test(x.text))) assert.match(resitev(t), /\\times 10\^6\\ \\text\{J\} \\approx [\d.]+\\ \\text\{MJ\}/);
+  for (const t of naloge("exf-energy", 3, 200, "en").filter((x) => /megajoules/.test(x.text))) assert.match(resitev(t), /\\times 10\^6\\ \\text\{J\} = [\d.]+\\ \\text\{MJ\}/);
   for (const t of naloge("exf-magnetism", 3, 200, "en").filter((x) => /in mm/.test(x.text))) assert.match(resitev(t), /\\times 10\^\{-3\}\\ \\text\{m\} \\approx [\d.]+\\ \\text\{mm\}/);
-  for (const t of naloge("exk-kinetics", 3, 200, "en").filter((x) => /activation energy, in kJ/.test(x.text))) assert.match(resitev(t), /\\text\{J\/mol\} \\approx [\d.]+\\ \\text\{kJ\/mol\}/);
+  for (const t of naloge("exk-kinetics", 3, 200, "en").filter((x) => /activation energy, in kJ/.test(x.text))) assert.match(resitev(t), /\\times 10\^3\\ \\text\{J\/mol\} = [\d.]+\\ \\text\{kJ\/mol\}/);
   for (const t of naloge("tek-delo-hitrost", 3).filter((x) => /gre peš/.test(x.text))) {
     const m = new RegExp(String.raw`\\dfrac\{(\d+) \\cdot (\d+)\}\{(\d+)\}\\ \\mathrm\{min\} (?:=|\\approx) ${S}\\ \\mathrm\{min\}`).exec(resitev(t));
     assert.equal(roundHalfUp((m[1] * m[2]) / m[3], 1), st(m[4]), resitev(t));
+  }
+});
+
+test("AUDIT-278: vmesni rezultati v zgledih dajo izpisani in sprejeti odgovor", () => {
+  const D = String.raw`([\d.]+)`; // decimalna pika
+  const preveri = (id, lang, izbor, re, racun, d, rezultat = (m) => m.at(-1)) => {
+    let n = 0;
+    for (const t of naloge(id, 3, 400, lang)) {
+      if (!izbor.test(t.text)) continue;
+      const m = new RegExp(re).exec(resitev(t));
+      assert.ok(m, `${id}/${t.seed}: ${resitev(t)}`);
+      const x = m.slice(1).map(st);
+      assert.equal(roundHalfUp(racun(x), d), rezultat(x), `${id}: ${resitev(t)}`);
+      assert.equal(roundHalfUp(t.answer.value, t.answer.decimals), x.at(-1), resitev(t));
+      n += 1;
+    }
+    assert.ok(n > 20, `${id}: ${n}`);
+  };
+  preveri("exk-kinetics", "en", /activation energy, in kJ/, String.raw`8\.314 \\cdot ${D}\}\{${D} \\times 10\^\{-5\}\} \\approx ${D} \\times 10\^3\\ \\text\{J/mol\} = ${D}\\ \\text\{kJ`, ([a, b]) => (831.4 * a) / b, 1);
+  preveri("exg-fiz-elasticity", "en", /supports a .* kg mass/, String.raw`\\dfrac\{${D} \\cdot ${D}\}\{${D} \\times 10\^\{-7\} \\cdot ${D} \\times 10\^\{11\}\} \\approx ${D} \\times 10\^\{-3\}\\ \\text\{m\} = ${D}\\ \\text\{mm`, ([F, L, A, Y]) => (F * L) / (A * Y * 10), 2);
+  preveri("exf-energy", "en", /megajoules/, String.raw`W = ${D} \\cdot ${D} \\approx ${D} \\times 10\^6\\ \\text\{J\} = ${D}\\ \\text\{MJ`, ([F, s]) => (F * s) / 1e6, 1);
+  preveri("tek-fiz-lorentz", "sl", /obhodni čas/, String.raw`${S} \\cdot 10\^\{-(?:9|12)\}\\ \\mathrm\{s\} = ${S}\\ \\mathrm\{[np]s\}`, ([a]) => a, 1);
+  const EL = String.raw`= ${S} \\cdot ${S}\\ \\mathrm\{g\} \\approx ${S}\\ \\mathrm\{g\} = ${S}\\ \\mathrm\{mg\}\$\n\$\\gamma = \\dfrac\{${S}\\ \\mathrm\{mg\}\}\{${S}\\ \\mathrm\{L\}\} (?:=|\\approx) ${S}\\ \\mathrm\{mg/L`;
+  preveri("dod-kem-ss-2-elektroliti-ionske-reakcije", "sl", /masna koncentracija ionov/, EL, ([, , , , m, V]) => m / V, 0);
+  for (const t of naloge("dod-kem-ss-2-elektroliti-ionske-reakcije", 3).filter((x) => /masna koncentracija ionov/.test(x.text))) {
+    const izpis = new RegExp(EL).exec(resitev(t)).slice(1);
+    const [n, M, g, mg, m] = izpis.map(st);
+    const d = (izpis[3].split("{,}")[1] || "").length;
+    assert.equal(roundHalfUp(n * M * 1000, d), mg, resitev(t));
+    blizu(g * 1000, mg);
+    assert.equal(m, mg);
+  }
+});
+
+test("AUDIT-278: kompleksometrija: prostornina v litrih da množino v mol, šele nato mmol", () => {
+  const tema = gen("uni-redoks-titracija").topics.find((x) => x.endsWith("kompleksometrija"));
+  for (let s = 1; s <= 400; s++) {
+    const t = generateTask(tema, 2, s, "sl", null, "uni-redoks-titracija");
+    const m = new RegExp(String.raw`n = ${S}\\ \\mathrm\{mol/L\}\\cdot ${S}\\ \\mathrm\{L\} = ${S}\\cdot 10\^\{-3\}\\ \\mathrm\{mol\} = ${S}\\ \\mathrm\{mmol\}\$\n\$m = ${S}\\ \\mathrm\{mmol\}\\cdot 40\{,\}08\\ \\mathrm\{mg/mmol\} \\approx ${S}\\ \\mathrm\{mg`).exec(resitev(t));
+    assert.ok(m, resitev(t));
+    const [c, V, a, b, n, mg] = m.slice(1).map(st);
+    blizu(c * V, a / 1000);
+    assert.ok(a === b && b === n, resitev(t));
+    assert.equal(roundHalfUp(n * 40.08, 2), mg, resitev(t));
+    assert.equal(roundHalfUp(t.answer.value, 2), mg);
+  }
+});
+
+// ---------------------------------------------------------------- slovnica v istih nalogah
+test("AUDIT-302: samostalnik se ujema s številom in glagolom (litri, vprašanja, trikotniki, vsebuje argon)", () => {
+  const OBLIKE = [[/(\d+)\$? (lit\p{L}+)/gu, ["liter", "litra", "litre", "litrov"]], [/na vsaj \$(\d+)\$ (vprašan\p{L}+)/gu, ["vprašanje", "vprašanji", "vprašanja", "vprašanj"]], [/^\$n - 2 = (\d+)\$ (trikotnik\p{L}*)/gmu, ["trikotnik", "trikotnika", "trikotniki", "trikotnikov"]]];
+  const prestej = [0, 0, 0];
+  for (const [id, level] of [["tek-delo-hitrost", 3], ["tek-fiz-energija-izkoristek", 3], ["dod-mat-os-kocka-kvader", 3], ["dod-mat-os-kocka-kvader", 2], ["mat-ss4-matura-bernoulli", 3], ["dod-mat-os-veckotniki", 1]]) for (const t of naloge(id, level)) OBLIKE.forEach(([re, [ena, dve, tri, pet]], i) => {
+    for (const m of `${t.text}\n${resitev(t)}`.replace(/1 liter vode ima/, "").matchAll(re)) {
+      if (/\d\{,\}\d+\$ lit/.test(m.input.slice(m.index - 4))) continue; // decimalno število
+      const n = Number(m[1]) % 100;
+      assert.equal(m[2], n === 1 ? ena : n === 2 ? dve : n === 3 || n === 4 ? tri : pet, `${id}: ${m.input.slice(Math.max(0, m.index - 30), m.index + 40)}`);
+      if (n < 5) prestej[i] += 1;
+    }
+  });
+  assert.ok(prestej.every((x) => x > 5), String(prestej));
+  for (const t of naloge("dod-mat-os-kocka-kvader", 3).concat(naloge("dod-mat-os-kocka-kvader", 2))) assert.doesNotMatch(t.text, /\{,\}\d+\$ (?!litra)lit/, t.text);
+  for (const id of ["dod-fiz-ss-plinska-enacba", "dod-kem-ss-plini", "dod-kem-ss-4-splosna-ponovitev"]) for (const t of naloge(id, 3)) {
+    const m = /^Jeklenka .* vsebuje ([^($]+) \(/.exec(t.text);
+    if (m) assert.match(m[1], /^(vodik|kisik|dušik|(ogljikov|žveplov) dioksid|metan|amoniak|helij|klor|propan|argon)$/, t.text);
   }
 });
 
@@ -131,7 +223,7 @@ test("AUDIT-282: približek za šibko kislino velja le, kadar je dovolj natanče
   const napacen = checkAnswer(hf.answer, "3,08", { text: hf.text });
   assert.equal(napacen.kind, "wrong");
   assert.match(napacen.mistake.message, /Približek .* ne velja/);
-  let da = 0, ne = 0;
+  let da = 0, ne = 0, mejnih = 0;
   for (const t of naloge("uni-ph", 2)) {
     const [, c] = new RegExp(String.raw`koncentracijo \$${S}\\ `).exec(t.text);
     const [, m, e] = new RegExp(String.raw`K_a = ${S}\\cdot 10\^\{(-\d+)\}`).exec(t.text);
@@ -140,6 +232,10 @@ test("AUDIT-282: približek za šibko kislino velja le, kadar je dovolj natanče
     const pH = -Math.log10(x), pribl = -Math.log10(Math.sqrt(Ka * C));
     blizu(t.answer.value, pH);
     assert.equal(sodba(t, fmt(pH, 2)), "correct");
+    // x/c nad 5 %, približek pa vseeno sprejet: rešitev pove, zakaj (namig sicer postavi mejo 5 %)
+    const nad = new RegExp(String.raw`x/c \\approx ${S}\\ \\%\$, kar je več kot \$5\\ \\%\$, a je razlika v pH še majhna\.`).exec(resitev(t));
+    assert.equal(Boolean(nad), x / C > 0.05 && Math.abs(pH - pribl) < 0.02, resitev(t));
+    if (nad) assert.ok(st(nad[1]) > 5 && Math.abs(st(nad[1]) - (100 * x) / C) < 0.051, resitev(t)), (mejnih += 1);
     if (roundHalfUp(pH, 2) === roundHalfUp(pribl, 2)) continue;
     const dovolj = Math.abs(pH - pribl) < 0.02;
     assert.equal(sodba(t, fmt(pribl, 2)), dovolj ? "correct" : "wrong", `${t.text} ${pribl}`);
@@ -148,7 +244,7 @@ test("AUDIT-282: približek za šibko kislino velja le, kadar je dovolj natanče
     assert.equal(/ni dovolj natančno/.test(resitev(t)), !dovolj);
     if (!dovolj) assert.ok(x / C > 0.05);
   }
-  assert.ok(da > 50 && ne > 150, `${da} ${ne}`);
+  assert.ok(da > 50 && ne > 150 && mejnih > 20, `${da} ${ne} ${mejnih}`);
 });
 
 // ---------------------------------------------------------------- AUDIT-302
@@ -209,7 +305,8 @@ test("AUDIT-302: namig za vsoto kotov omeji pahljačo iz enega oglišča na konv
 
 // ---------------------------------------------------------------- paketi brez povezave
 test("AUDIT-263: paketi brez zapisa generatorja: naloge s spremenjenim besedilom ali natančnostjo se ne ocenijo", () => {
-  for (const id of ["gim-plinska-dop", "dod-fiz-ss-plinska-enacba", "tek-delo-hitrost", "ploscina-trikotnika", "tek-fiz-graf-gibanja", "bio-populacije", "bio-piramida", "dod-kem-ss-1-topnost-raztopin", "exk-mole", "exi-fiz-electric-power", "exi-bio-ecology-calc", "exi-mat-solids", "exi-mat-gst", "uni-ph", "nar-oblike-energije-oblike"]) {
+  for (const id of ["gim-plinska-dop", "dod-fiz-ss-plinska-enacba", "tek-delo-hitrost", "ploscina-trikotnika", "tek-fiz-graf-gibanja", "bio-populacije", "bio-piramida", "dod-kem-ss-1-topnost-raztopin", "exk-mole", "exi-fiz-electric-power", "exi-bio-ecology-calc", "exi-mat-solids", "exi-mat-gst", "uni-ph", "nar-oblike-energije-oblike",
+    "dod-kem-ss-plini", "tek-fiz-plin", "tek-fiz-energija-izkoristek", "dod-mat-os-kocka-kvader", "mat-ss4-matura-bernoulli"]) {
     assert.ok(gen(id), id);
     assert.ok(spremenjenGenerator(id), id);
   }

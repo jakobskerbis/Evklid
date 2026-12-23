@@ -1,6 +1,6 @@
 // Tekmovalne naloge iz fizike (Stefanovo priznanje, fizikalna olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi.
-import { NAMES, g } from "../rng.js";
+import { NAMES, g, nOf } from "../rng.js";
 import { tx, qty, dat, res, korak, num, roundHalfUp, withMistakes, zaokrozi } from "./tek-util.js";
 
 const OS = (slug) => `FIZ-TEK-OS/${slug}`;
@@ -264,7 +264,7 @@ export const TEK_FIZ = [
       const V = r.int(20, 300), h = r.int(5, 50), eta = r.int(50, 85);
       const P = (V * G * h) / 60 / (eta / 100);
       return {
-        text: `Črpalka vsako minuto načrpa ${V} litrov vode v ${h} m višji rezervoar. Izkoristek črpalke je ${eta} %. Kolikšno moč porablja? (${GTXT}, 1 liter vode ima maso 1 kg) Zaokroži na celo število.`,
+        text: `Črpalka vsako minuto načrpa ${nOf(V, "liter", "litra", "litre", "litrov")} vode v ${h} m višji rezervoar. Izkoristek črpalke je ${eta} %. Kolikšno moč porablja? (${GTXT}, 1 liter vode ima maso 1 kg) Zaokroži na celo število.`,
         answer: num(P, "W", 0),
         hint: "V eni minuti dvigne $V$ kg vode za $h$. Koristno delo deli s 60 s in z izkoristkom.",
         data: { given: [dat("V", V, "l"), dat("h", h, "m"), `\\eta = ${eta}\\ \\%`, GDAT], find: ["P"] },
@@ -930,7 +930,7 @@ export const TEK_FIZ = [
         const V = r.dec(1, 50, 1), p = r.int(100, 1000), T = r.int(250, 400);
         const n = (p * 1000 * V * 1e-3) / (R * T);
         return {
-          text: `V jeklenki s prostornino ${Q(V, "l")} je plin pri tlaku ${p} kPa in temperaturi ${T} K. Koliko molov plina je v jeklenki? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$) Zaokroži na tri decimalke.`,
+          text: `V jeklenki s prostornino ${Q(V, "l")} je plin pri absolutnem tlaku ${p} kPa in temperaturi ${T} K. Koliko molov plina je v jeklenki? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$) Zaokroži na tri decimalke.`,
           answer: num(n, "mol", 3),
           hint: "Splošna plinska enačba $pV = nRT$. Prostornino pretvori v m³, tlak v Pa.",
           data: { given: [dat("V", tx(V), "l"), dat("p", p, "kPa"), dat("T", T, "K"), dat("R", "8{,}31", "J/(mol\\,K)")], find: ["n"] },
@@ -1083,14 +1083,14 @@ export const TEK_FIZ = [
       }
       const B = r.dec(0.05, 2, 2);
       const T = (2 * Math.PI * m) / (q * B);
-      const scale = pn === "proton" ? [1e9, "ns"] : [1e12, "ps"];
+      const [krat, enota, eksp] = pn === "proton" ? [1e9, "ns", -9] : [1e12, "ps", -12];
       return {
-        text: `${pn === "proton" ? "Proton" : "Elektron"} ($m = ${mTex}\\ \\mathrm{kg}$, $e = 1{,}6 \\cdot 10^{-19}\\ \\mathrm{As}$) kroži v homogenem magnetnem polju ${Q(B, "T")}. Kolikšen je njegov obhodni čas? Izrazi v ${scale[1]} in zaokroži na eno decimalko. (Ali je odvisen od hitrosti?)`,
-        answer: num(T * scale[0], scale[1], 1),
+        text: `${pn === "proton" ? "Proton" : "Elektron"} ($m = ${mTex}\\ \\mathrm{kg}$, $e = 1{,}6 \\cdot 10^{-19}\\ \\mathrm{As}$) kroži v homogenem magnetnem polju ${Q(B, "T")}. Kolikšen je njegov obhodni čas? Izrazi v ${enota} in zaokroži na eno decimalko. (Ali je odvisen od hitrosti?)`,
+        answer: num(T * krat, enota, 1),
         hint: "Iz $r = \\dfrac{mv}{eB}$ in $t_0 = \\dfrac{2\\pi r}{v}$ dobiš $t_0 = \\dfrac{2\\pi m}{eB}$ — neodvisno od hitrosti.",
         data: { given: [`m = ${mTex}\\ \\mathrm{kg}`, "e = 1{,}6 \\cdot 10^{-19}\\ \\mathrm{As}", dat("B", tx(B), "T")], find: ["t_0"] },
         formula: "t_0 = \\dfrac{2\\pi m}{e B}",
-        solution: `$t_0 = \\dfrac{2\\pi \\cdot ${mTex}}{1{,}6 \\cdot 10^{-19} \\cdot ${tx(B)}} ${res(T * scale[0], 1, scale[1])}$. Obhodni čas ni odvisen od hitrosti (to izkorišča ciklotron).`,
+        solution: `$t_0 = \\dfrac{2\\pi \\cdot ${mTex}}{1{,}6 \\cdot 10^{-19} \\cdot ${tx(B)}} ${korak(T * krat, 1)} \\cdot 10^{${eksp}}\\ \\mathrm{s} = ${qty(tx(T * krat, 1), enota)}$. Obhodni čas ni odvisen od hitrosti (to izkorišča ciklotron).`,
       };
     },
   },

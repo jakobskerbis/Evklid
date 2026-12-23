@@ -1394,9 +1394,12 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.5) {
           const t1 = r.int(-5, 15);
           const t2 = r.int(30, 60);
-          const p1 = r.dec(1.8, 3.2, 1);
+          const p0 = r.dec(1.8, 3.2, 1);
+          const kje = r.pick(["guma", "jeklenka", "kozarec"]);
+          // Verjeten absolutni tlak: v gumi 2,8–3,7 bar (1 bar več, kot kaže merilnik), v kozarcu 1,0–1,2 bar.
+          const p1 = kje === "guma" ? (p0 < 2.8 ? roundHalfUp(p0 + 1, 1) : p0) : kje === "kozarec" ? roundHalfUp(1 + (p0 - 1.8) / 7, 1) : p0;
           const p2 = (p1 * KT(t2)) / KT(t1);
-          const ctx = r.pick([`Absolutni tlak v pnevmatiki je pri $${t1}\\ ^\\circ\\mathrm{C}$ enak $${qty(tx(p1), "bar")}$. Po vožnji se zrak v njej segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, `Jeklenka z dušikom ima pri $${t1}\\ ^\\circ\\mathrm{C}$ absolutni tlak $${qty(tx(p1), "bar")}$. Na soncu se segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, `Zaprt kozarec za vlaganje ima pri $${t1}\\ ^\\circ\\mathrm{C}$ v sebi zrak z absolutnim tlakom $${qty(tx(p1), "bar")}$; segrejemo ga na $${t2}\\ ^\\circ\\mathrm{C}$.`]);
+          const ctx = { guma: `Absolutni tlak v pnevmatiki je pri $${t1}\\ ^\\circ\\mathrm{C}$ enak $${qty(tx(p1), "bar")}$. Po vožnji se zrak v njej segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, jeklenka: `Jeklenka z dušikom ima pri $${t1}\\ ^\\circ\\mathrm{C}$ absolutni tlak $${qty(tx(p1), "bar")}$. Na soncu se segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, kozarec: `Zaprt kozarec za vlaganje ima pri $${t1}\\ ^\\circ\\mathrm{C}$ v sebi zrak z absolutnim tlakom $${qty(tx(p1), "bar")}$; segrejemo ga na $${t2}\\ ^\\circ\\mathrm{C}$.` }[kje];
           return T(
             `${ctx} Kolikšen je nov tlak, če se prostornina ne spremeni? Zaokroži na dve decimalki.`,
             num(p2, "bar", 2, [M(t1 !== 0 ? (p1 * t2) / t1 : NaN, "Temperaturo moraš pretvoriti v kelvine."), M((p1 * KT(t1)) / KT(t2), "Pri segrevanju se tlak poveča: $p \\propto T$.")]),
@@ -1425,11 +1428,11 @@ export const DODATNE_FIZ_SS = [
       const kind = r.pick(["masa", "mehurcek", "gostota"]);
       if (kind === "masa") {
         const G = r.pick([
-          { name: "kisika", f: "O_2", M: 32 },
-          { name: "dušika", f: "N_2", M: 28 },
-          { name: "helija", f: "He", M: 4 },
-          { name: "ogljikovega dioksida", f: "CO_2", M: 44 },
-          { name: "argona", f: "Ar", M: 40 },
+          { name: "kisik", f: "O_2", M: 32 },
+          { name: "dušik", f: "N_2", M: 28 },
+          { name: "helij", f: "He", M: 4 },
+          { name: "ogljikov dioksid", f: "CO_2", M: 44 },
+          { name: "argon", f: "Ar", M: 40 },
         ]);
         const p = r.int(20, 200);
         const V = r.int(2, 50);

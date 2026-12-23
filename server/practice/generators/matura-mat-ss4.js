@@ -1546,7 +1546,7 @@ const GENS = [
       if (val < 0.0005) return null;
       const dv = decimalke(1 - val, 6, (x) => 1 - x, 4);
       return {
-        text: `Test ima $${n}$ vprašanj, vsako s $${m}$ ponujenimi odgovori, od katerih je pravilen natanko eden. ${nm} vse odgovore ugiba. Kolikšna je verjetnost, da ${g(nm, "bo pravilno odgovoril", "bo pravilno odgovorila")} na vsaj $${kmin}$ vprašanj? Zaokroži na štiri decimalke.`,
+        text: `Test ima $${n}$ vprašanj, vsako s $${m}$ ponujenimi odgovori, od katerih je pravilen natanko eden. ${nm} vse odgovore ugiba. Kolikšna je verjetnost, da ${g(nm, "bo pravilno odgovoril", "bo pravilno odgovorila")} na vsaj $${kmin}$ ${verbOf(kmin, "vprašanje", "vprašanji", "vprašanja", "vprašanj")}? Zaokroži na štiri decimalke.`,
         answer: num(val, 4, [
           { value: Pn(n, kmin, p), why: "»Vsaj« pomeni: seštej vse verjetnosti od $k$ do $n$." },
           { value: val - Pn(n, kmin, p), why: "»Vsaj $k$« vključuje tudi natanko $k$." },
