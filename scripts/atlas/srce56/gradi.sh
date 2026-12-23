@@ -1,5 +1,5 @@
 #!/bin/sh
-# Primerjalno srce (Opus 5.6), cela gradnja (≈ 7 min, 4 jedra, ≈ 8 GB): sh gradi.sh <delovna mapa>
+# Srce v »Organih v 3D«, cela gradnja (≈ 7 min, 4 jedra, ≈ 8 GB): sh gradi.sh <delovna mapa>
 # Vhod: average.tar.gz z Zenodo 4593739 (Rodero in sod. 2021, CC BY 4.0), razpakiran v <mapa>/avg/average.vtk.
 # Potrebuje: numpy scipy scikit-image numba pyvista xatlas pillow fast-simplification
 set -e
@@ -11,6 +11,6 @@ python3 "$S/anatomija.py" polja.npz an.npz
 python3 "$S/zile_zaklopke.py" an.npz polja.npz zz.pkl
 rm -f skupno.npz zz2.pkl G.npy
 for n in racunalnik telefon; do python3 "$S/mreza.py" . $n; done
-python3 "$S/tekstura.py" . racunalnik "$O/srce-56.glb"
-python3 "$S/tekstura.py" . telefon "$O/srce-56-telefon.glb"
-python3 "$S/podatki.py" "$O/srce.json" mreza-racunalnik.pkl "$O/srce-56.glb" "$O/srce-56-telefon.glb" "$O/srce-56.json"
+python3 "$S/tekstura.py" . racunalnik "$O/srce.glb"
+python3 "$S/tekstura.py" . telefon "$O/srce-telefon.glb"
+python3 "$S/podatki.py" "$O/srce.json" mreza-racunalnik.pkl "$O/srce.glb" "$O/srce-telefon.glb"
