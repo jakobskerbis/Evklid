@@ -325,7 +325,7 @@ krog: 120; 94 | 4,5 | ozadje
 točka: 200; 94 | | | modra
 napis: 120; 94 | −1 | pod
 napis: 200; 94 | 1 | pod
-napis: 10; 52 | (1 + x)^α, α ni 0 ali naravno; rob odvisen od α | desno
+napis: 10; 52 | (1 + x)^α, α ≠ 0, 1, 2, …; rob odvisen od α | desno
 črta: 20; 28 -> 300; 28 | črtkano siva
 črta: 120; 28 -> 200; 28 | debelo modra
 krog: 120; 28 | 4,5 | ozadje

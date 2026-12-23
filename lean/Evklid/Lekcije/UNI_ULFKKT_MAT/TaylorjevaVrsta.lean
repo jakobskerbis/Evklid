@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/taylorjeva-vrsta.md
-sha256: 1d2f9740d4ec2504b7aa6ee000855dd955e191bf21270152b6a6aaed43e459b5
+sha256: 7596151e8fa1da24939e428da77047bc4ed79ceb7bc7e7c404998a48e1f6c93c
 Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S; `HasSum` (absolutna konvergenca) je močnejši. `tc f a n` je f⁽ⁿ⁾(a)/n!,
 `T f a n` Taylorjev polinom stopnje n, `R f a n` = f − T f a n. Odvod reda n je Mathlibov `iteratedDeriv n f`; »f ima odvode na intervalu I« pomeni
 `ContDiffAt` v vsaki točki množice I (`OrdConnected`). `bin α n` je posplošeni binomski koeficient, `pl` funkcija e^{−1/x²} s pl 0 = 0.
