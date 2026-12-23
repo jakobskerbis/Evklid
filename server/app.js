@@ -2531,7 +2531,7 @@ export function createApp(store, opts = {}) {
   app.post("/api/students/:id/tasks/:taskId/answer", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
-    const out = progress.answer(s.id, intParam(req.params.taskId), req.body?.answer);
+    const out = progress.answer(s.id, intParam(req.params.taskId), req.body?.answer, { attempt: req.body?.attempt });
     if (out.error) return res.status(400).json(out);
     try {
       notePathActivity(store.db, s.id); // merjenje v pilotu: vrnitev na pot po igri (server/igre/games.js)

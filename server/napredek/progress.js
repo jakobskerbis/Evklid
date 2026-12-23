@@ -393,7 +393,7 @@ export class Progress {
       const fresh = !pending.attempts && !pending.hint_used;
       const stale = fresh && (pending.level !== s.level || (payload.gen && (payload.gen.lang !== lang || payload.gen.year !== year)));
       if (!vnaprej && fresh && !stale) this.db.prepare("UPDATE tasks SET created_at = datetime('now') WHERE id = ?").run(pending.id);
-      if (!stale) return { task: { id: pending.id, mode: "practice", ...publicTask(payload) }, state: { level: s.level, streak: s.streak }, resumed: true };
+      if (!stale) return { task: { id: pending.id, mode: "practice", ...(pending.attempts && { attempts: pending.attempts }), ...publicTask(payload) }, state: { level: s.level, streak: s.streak }, resumed: true };
       if (vnaprej) return { vnaprej: false }; // nova naloga nastane šele ob kliku
     }
     const task = { ...this.freshTask(studentId, topicId, s.level, s.seen_example, lang, year), gen: { lang, year } };
@@ -473,7 +473,7 @@ export class Progress {
       kind,
       index: done + 1,
       total,
-      task: { id: open.id, mode: open.mode, topicName: localName(localTopic(getTopic(open.topic_id), this.uiLang(open.student_id))?.name, payload.textLang), ...publicTask(payload) },
+      task: { id: open.id, mode: open.mode, topicName: localName(localTopic(getTopic(open.topic_id), this.uiLang(open.student_id))?.name, payload.textLang), ...(open.attempts && { attempts: open.attempts }), ...publicTask(payload) },
     };
     if (sess?.kind === "contest") {
       next.deadline = sess.params.deadline;
@@ -1068,7 +1068,9 @@ export class Progress {
     }
   }
 
-  // Odgovori brez povezave: [{ topic_id, level, seed, answer }]. Vsako nalogo štejemo enkrat.
+  // Odgovori brez povezave: [{ topic_id, level, seed, answer, hint?, more? }]. Vsako nalogo štejemo enkrat.
+  // hint: true = učenec je pred odgovorom odprl namig (AUDIT-291); more = poznejši odgovori iste naloge po vrsti
+  // (AUDIT-304). Oboje šteje kot na spletu; brez teh polj (starejši odjemalci, mobilna aplikacija) velja samo prvi odgovor.
   // Šteje samo naloga, ki jo je strežnik izdal v paketu (offline_issued, z isto ravnjo). V napredek štejejo vse,
   // XP (in s tem lige) pa največ RULES.offlineXpPerDay nalog na dan, toliko kot dnevni sklop: paket ima rešitve,
   // zato bi si kdo s skripto sicer »kupil« ligo (P2).
@@ -1081,6 +1083,19 @@ export class Progress {
     const issued = this.db.prepare(
       `SELECT year, generator, odtis FROM offline_issued WHERE student_id = ? AND topic_id = ? AND seed = ? AND level = ? AND created_at >= datetime('now','-${RULES.offlineIssuedDays} days')`,
     );
+    // Naloga, katere prvi odgovor je že na strežniku (popravek je prišel po sinhronizaciji): še odprta vrstica te naloge.
+    // XP samo, če je prvi odgovor prišel danes (dnevna meja jo je že štela).
+    const open = this.db.prepare(
+      `SELECT t.id, t.attempts, date(r.created_at) = date('now') AS today FROM tasks t JOIN offline_results r USING (student_id, topic_id)
+       WHERE t.student_id = ? AND t.topic_id = ? AND r.seed = ? AND json_extract(t.payload, '$.seed') = r.seed
+         AND t.mode = 'practice' AND t.session_id IS NULL AND t.solved = 0 AND t.attempts BETWEEN 1 AND ? LIMIT 1`,
+    );
+    // Odgovori po vrsti do pravilnega; answer() sam konča nalogo po zadnjem poskusu.
+    const oddaj = (id, answers, xp) => {
+      let out = {};
+      for (const a of answers) if (!out.correct) out = this.answer(studentId, id, a, { xp });
+      return out.correct ? 1 : 0;
+    };
     let left = RULES.offlineXpPerDay - this.db.prepare("SELECT COUNT(*) AS n FROM offline_results WHERE student_id = ? AND date(created_at) = date('now')").get(studentId).n;
     for (const r of results.slice(0, 300)) {
       const level = Number(r?.level);
@@ -1099,20 +1114,32 @@ export class Progress {
         skipped += 1;
         continue;
       }
-      if (!seen.run(studentId, r.topic_id, seed).changes) continue;
+      const more = Array.isArray(r.more) ? r.more.slice(0, RULES.maxAttempts - 1) : [];
+      const answers = [r.answer, ...more].map((a) => String(a ?? "").slice(0, 200));
+      if (!seen.run(studentId, r.topic_id, seed).changes) {
+        // Že upoštevanih odgovorov (toliko, kolikor je poskusov) ne štejemo znova, zato je ponovno pošiljanje brez učinka.
+        const t = more.length ? open.get(studentId, r.topic_id, seed, RULES.maxAttempts - 1) : null;
+        if (!t || t.attempts >= answers.length) continue;
+        const xp = !!t.today && left >= 0;
+        if (!xp) noXp += 1;
+        correct += oddaj(t.id, answers.slice(t.attempts), xp);
+        synced += 1;
+        continue;
+      }
       const xp = left > 0;
       left -= 1;
       if (!xp) noXp += 1;
       const id = this.saveTask(studentId, task, "practice");
-      const out = this.answer(studentId, id, String(r.answer ?? "").slice(0, 200), { xp });
+      if (r.hint === true) this.markHelped(studentId, id);
+      correct += oddaj(id, answers, xp);
       synced += 1;
-      if (out.correct) correct += 1;
     }
     return { synced, correct, ...(skipped ? { skipped } : {}), ...(noXp ? { no_xp: noXp } : {}) };
   }
 
   // ---------- odgovor ----------
   // opts.xp === false: odgovor šteje v napredek, XP pa ne (vaje brez povezave nad dnevno mejo).
+  // opts.attempt: kateri poskus po vrsti je to za odjemalca (1–3); brez njega (starejši odjemalci) vsak odgovor šteje.
   answer(studentId, taskId, input, opts = {}) {
     const giveXp = opts.xp !== false;
     const row = this.getTask(taskId);
@@ -1141,6 +1168,11 @@ export class Progress {
     if (["format", "unit", "simplify"].includes(res.kind) && !wrongUnitCounts) {
       return { ...out, retry: true };
     }
+
+    // Ponovljen »Preveri« po izgubljenem odzivu (AUDIT-304): ta poskus z istim odgovorom je že upoštevan, zato vrnemo isti
+    // izid brez novega poskusa. Učenec, ki isti odgovor zavestno odda še enkrat, ima večji attempt in porabi poskus.
+    const isti = !oneShot && Number.isInteger(opts.attempt) && opts.attempt >= 1 && row.attempts >= opts.attempt;
+    if (isti && row.last_answer === String(input).slice(0, 200)) return this.#napacen(out, res, task, row.attempts);
 
     const correct = res.kind === "correct";
     const attempts = row.attempts + 1;
@@ -1221,7 +1253,7 @@ export class Progress {
           if (giveXp) out.xp = this.award(studentId, [[XP.mastery, "obvladana tema"]], out.xp);
         }
       }
-      if (row.mode === "review" && firstTry) this.advanceReview(studentId, row.topic_id, true);
+      if (row.mode === "review" && firstTry && !this.#zePonovljena(studentId, row)) this.advanceReview(studentId, row.topic_id, true);
       // Vaja iz testa: naloge štejejo v obvladanje teme (kot vaja), stopnje teme ne spreminjajo (načrt je od lažjih k težjim).
       if (row.mode === "list" && s.status !== "mastered" && this.checkMastery(studentId, row.topic_id)) {
         this.markMastered(studentId, row.topic_id, "practice");
@@ -1235,7 +1267,6 @@ export class Progress {
     }
 
     // Napačno
-    out.correct = false;
     // Šteje prvi poskus vsake naloge (kot pri streak): raven se zniža šele po RULES.levelDownStreak napačnih
     // zapored na isti ravni; pravilen odgovor ali sprememba ravni števec ponastavi.
     if (row.mode === "practice" && firstTry) {
@@ -1252,17 +1283,35 @@ export class Progress {
     }
     if (row.mode === "review" && firstTry) this.advanceReview(studentId, row.topic_id, false);
     this.db.prepare("UPDATE tasks SET hint_used = 1 WHERE id = ?").run(taskId);
-    out.hint = task.hint;
+    this.#napacen(out, res, task, attempts);
+    if (row.session_id && out.attemptsLeft <= 0) out.next = this.sessionNext(row.session_id);
+    return out;
+  }
+
+  // Izid napačnega odgovora po danem številu poskusov (tudi za ponovljeno oddajo); ne spremeni ničesar.
+  #napacen(out, res, task, attempts) {
+    Object.assign(out, { correct: false, hint: task.hint, attempts });
     if (res.mistake) out.mistake = res.mistake;
     if (res.kind !== "rounding") Object.assign(out, { message: "Ni še pravilno. Poglej namig in poskusi znova. Kje si se zataknil?", code: "chk.tryAgain", params: {} });
-    out.attemptsLeft = maxAttempts - attempts;
+    out.attemptsLeft = RULES.maxAttempts - attempts;
     if (out.attemptsLeft <= 0) {
       // Po treh poskusih: rešen zgled (učenje iz zgleda), nato nova naloga.
       Object.assign(out, solutionOf(task));
       Object.assign(out, { message: "Poglejva rešen zgled, nato poskusiš podobno nalogo.", code: "chk.example", params: {} });
     }
-    if (row.session_id && out.attemptsLeft <= 0) out.next = this.sessionNext(row.session_id);
     return out;
+  }
+
+  // Urnik ponavljanja (1, 3, 7, 21 dni) gre pri temi naprej enkrat na sejo in dan (AUDIT-293): seja ima pri temi dve
+  // nalogi, zato bi sicer preskočil stopnjo. Napačen odgovor urnik vedno ponastavi, tudi pri drugi nalogi; po njem ga
+  // pravilna naloga iste seje ali dneva ne dvigne.
+  #zePonovljena(studentId, row) {
+    return !!this.db
+      .prepare(
+        `SELECT 1 FROM tasks WHERE student_id = ? AND topic_id = ? AND mode = 'review' AND id != ? AND first_try_correct IS NOT NULL
+           AND (session_id = ? OR date(COALESCE(answered_at, created_at)) = date('now')) LIMIT 1`,
+      )
+      .get(studentId, row.topic_id, row.id, row.session_id);
   }
 
   // Ponovni »Preveri« pri že zaključeni nalogi (dvojni dotik, popravljen odgovor po edinem
