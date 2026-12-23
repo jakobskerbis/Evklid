@@ -1,4 +1,5 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { blizjiKandidat, jeNicla } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
@@ -460,8 +461,9 @@ function exactByFactors(L, R, scope, v, val) {
 
 /** Točke na [a, b], kjer f spremeni predznak, ima ničlo ali se začne/konča definicijsko območje. */
 function criticalPoints(f, a, b, n = SAMPLES) {
-  const pts = [];
+  const pts = Object.assign([], { surovo: new Map() }); // zaokrožen kandidat → nezaokrožen (za enačbe, AUDIT-301)
   const add = (x) => {
+    if (clean(x) !== x) pts.surovo.set(clean(x), x);
     x = clean(x);
     if (!pts.some((p) => near(p, x, 1e-8))) pts.push(x);
   };
@@ -597,14 +599,7 @@ function farPoints(f, R, perDecade = 200) {
   return pts.sort((a, b) => a - b);
 }
 
-const isRoot = (f, x) => {
-  const y = f(x);
-  if (typeof y !== "number" || !Number.isFinite(y)) return false;
-  // AUDIT-081: sosed zunaj definicijskega območja (√x pri x = 0) je NaN in ne šteje; prej je bil Math.max(…, NaN)
-  // NaN in ničla na robu območja (√x = 0, √(x − 4) = 0) se je izgubila
-  const s = Math.max(1, ...[f(x + 1e-3), f(x - 1e-3)].filter((t) => typeof t === "number" && Number.isFinite(t)).map(Math.abs));
-  return Math.abs(y) < 1e-7 * s;
-};
+const isRoot = jeNicla; // AUDIT-081, 272, 273: prave-nicle.js
 
 // ---------- luknje v definicijskem območju (AUDIT-080) ----------
 // (x² − 1)/(x − 1) = 2 je pri x = 1 nedefinirana, drugje pa velja x − 1 = 0: pravilno je »ni rešitve«. Številsko iskanje
@@ -724,7 +719,7 @@ function onDomain(F, x) {
 const uniq = (xs) => xs.filter((x, i) => xs.findIndex((y) => near(x, y, 1e-9)) === i).sort((a, b) => a - b);
 /** Izloči kandidate v luknjah in doda rešitve tik ob njih (AUDIT-080). Vrne { roots, holes }. */
 function withoutHoles(F, cands0, w) {
-  const cands = cands0.map((x) => onDomain(F, x));
+  const cands = cands0.map((x) => onDomain(F, blizjiKandidat(F, cands0.surovo?.get(x) ?? x, x)));
   const holes = [];
   for (const b of cands) {
     const c = holeAt(F, b);
@@ -838,7 +833,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
   let roots = withoutHoles(F, near0, 2 * step).roots;
   // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
   // v stopinjah: sin(3x/2) = 0 v DEG je imela le x = 0, cos(3x/2) = 0 nobene (pregled 28. 11.)
-  if (roots.length > 12) {
+  if (roots.length > 12 || near0.length > 1000) {
     const lim = unit === "rad" ? 20 : (20 * PERIOD[unit]) / (2 * Math.PI);
     // criticalPoints se ustavi pri 1000 točkah z leve: seznam tedaj ne seže do 0 (x − floor(x) = 0,5 v DEG je dal
     // −510,5 … −499,5). Znova na manjšem simetričnem oknu, dokler ni cel.
