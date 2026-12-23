@@ -14,11 +14,12 @@ const enkrat = (mapa, kljuc, nalozi) => {
   if (!mapa.has(kljuc)) mapa.set(kljuc, nalozi().catch((e) => (mapa.delete(kljuc), Promise.reject(e))));
   return mapa.get(kljuc);
 };
-// Koda skice, ki se ni naložila: brskalnik si neuspeli import() zapomni, zato gre ponovni poskus na nov naslov.
+// Koda skice, ki se ni naložila: nekateri brskalniki si neuspeli import() zapomnijo, zato gre ponovni poskus na nov
+// naslov. Parameter mora biti »r«: service worker (public/sw.js appFileKey) datoteko z njim shrani pod čistim imenom.
 const spodleteli = new Map();
 const koda = (paket) => {
   const n = spodleteli.get(paket) || 0;
-  return import(`./${paket}/skica.js${n ? `?poskus=${n}` : ""}`).catch((e) => (spodleteli.set(paket, n + 1), Promise.reject(e)));
+  return import(`./${paket}/skica.js${n ? `?r=${n}` : ""}`).catch((e) => (spodleteli.set(paket, n + 1), Promise.reject(e)));
 };
 const besedila = new Map();
 const paketi = new Map();
@@ -62,40 +63,52 @@ async function ozivi(fig) {
   fig.dataset.ziva = "1";
 }
 
-// Safari nima overflow-anchor: ko se skice nad bralcem naložijo z zamikom, sami obdržimo mesto branja. En opazovalec
-// in eno sidro (prvi vidni odstavek), da se popravek ne sešteje. Lego sidra merimo v vsebini (neodvisno od drsenja),
-// zato učenčevega pomika ne razveljavimo.
+// Ko se skice naložijo z zamikom, mesto branja obdržimo sami, v vseh brskalnikih enako: Safari nima overflow-anchor,
+// sidro Chromiuma pa je lahko prav opis, ki ga skica zamenja (zato ga ta čas izklopimo). En opazovalec in eno sidro
+// (prvi vidni odstavek ali skica), da se popravek ne sešteje. Lego sidra merimo v vsebini (neodvisno od drsenja), zato
+// učenčevega pomika ne razveljavimo.
 let varuje = null;
 function drziMesto(skice) {
-  if (!skice.length || CSS.supports("overflow-anchor", "auto")) return;
+  if (!skice.length) return;
   if (varuje) return skice.forEach((f) => varuje.observe(f));
   let drsi = skice[0].parentElement;
   while (drsi && !(drsi.scrollHeight > drsi.clientHeight && /auto|scroll/.test(getComputedStyle(drsi).overflowY))) drsi = drsi.parentElement;
   drsi ||= document.scrollingElement;
   const vrh = drsi === document.scrollingElement ? 0 : drsi.getBoundingClientRect().top;
-  const sidro = [...drsi.querySelectorAll("p, li, h1, h2, h3, h4, table")].find(
-    (x) => !x.closest(".skica-lekcije") && x.getBoundingClientRect().height && x.getBoundingClientRect().bottom > vrh,
+  const sidro = [...drsi.querySelectorAll(".skica-lekcije, p, li, h1, h2, h3, h4, table")].find(
+    (x) => !x.parentElement.closest(".skica-lekcije") && x.getBoundingClientRect().height && x.getBoundingClientRect().bottom > vrh,
   );
   if (!sidro) return;
   const lega = () => sidro.getBoundingClientRect().top + drsi.scrollTop;
   let prej = lega();
+  const sidranje = drsi.style.overflowAnchor;
+  drsi.style.overflowAnchor = "none";
+  const konec = () => {
+    ro.disconnect();
+    if (varuje !== ro) return;
+    varuje = null;
+    drsi.style.overflowAnchor = sidranje;
+  };
   const ro = new ResizeObserver(() => {
+    if (!sidro.isConnected) return konec(); // učenec je medtem odprl drugo lekcijo
     const zdaj = lega();
     drsi.scrollTop += zdaj - prej;
     prej = zdaj;
   });
   skice.forEach((f) => ro.observe(f));
   varuje = ro;
-  setTimeout(() => (ro.disconnect(), (varuje = null)), 5000); // koda se prenese in gibljive skice se dorišejo
+  setTimeout(konec, 5000); // koda se prenese in gibljive skice se dorišejo
 }
 
-// Povezava se je vrnila: nenaložene skice v odprti lekciji naložimo znova.
-if (typeof window !== "undefined")
-  window.addEventListener("online", () => {
-    const cakajo = [...document.querySelectorAll(".skica-lekcije:not([data-ziva])")].filter((f) => f.getClientRects().length);
-    drziMesto(cakajo);
-    oziviSkice(document);
-  });
+/** Povezava se je vrnila: nenaložene skice v odprti lekciji naložimo znova. */
+export async function poVrnitvi() {
+  const cakajo = () => [...document.querySelectorAll(".skica-lekcije:not([data-ziva])")];
+  drziMesto(cakajo().filter((f) => f.getClientRects().length));
+  await oziviSkice(document);
+  // Poskus se je lahko obesil na star prenos, ki je odpovedal šele zdaj: še en, nov.
+  if (cakajo().length) await oziviSkice(document);
+}
+if (typeof window !== "undefined") window.addEventListener("online", poVrnitvi);
 
 /** Vse slike in skice v `root`; vsaka zase, da napaka ene ne ustavi drugih. */
 export function oziviSkice(root) {

@@ -39,15 +39,18 @@ test("AUDIT-314: pregled izpusti le opis, namesto katerega je izrisana skica; ma
     const page = await browser.newPage();
     const skica = (opis, senca) => `<div class="skica-lekcije">${senca == null ? "" : `<template shadowrootmode="open">${senca}</template>`}<p class="risba-opis">${opis}</p></div>`;
     await page.setContent(`<!doctype html><meta charset=utf-8><main><article class="lesson" id="a"><h2>Lekcija</h2><p>Vidno besedilo lekcije.</p>
-      ${skica("skritiopis", '<svg class="il" width="100" height="40"></svg>')}
+      ${skica("skritiopis", '<svg class="il" width="100" height="40"><path d="M0 9H90"/></svg>')}
       ${skica("brezslike", null)}
       ${skica("praznasenca", "<style></style>")}
-      ${skica("izrisanopis", '<svg width="100" height="40"></svg><slot></slot>')}
+      ${skica("samopodnapis", '<figure class="slika"><figcaption>podnapis</figcaption></figure>')}
+      ${skica("praznaslika", '<svg width="100" height="40"></svg>')}
+      ${skica("nevidnaslika", '<svg width="100" height="40" style="visibility:hidden"><path d="M0 9H90"/></svg>')}
+      ${skica("izrisanopis", '<svg width="100" height="40"><path d="M0 9H90"/></svg><slot></slot>')}
       </article></main>`);
     const dom = await page.evaluate(READ_DOM);
     const besedilo = dom.lessons[0].text;
     assert.doesNotMatch(besedilo, /skritiopis/);
-    for (const w of ["Vidno besedilo", "brezslike", "praznasenca", "izrisanopis"]) assert.ok(besedilo.includes(w), w);
+    for (const w of ["Vidno besedilo", "brezslike", "praznasenca", "samopodnapis", "praznaslika", "nevidnaslika", "izrisanopis"]) assert.ok(besedilo.includes(w), w);
 
     const pdf = await page.pdf({ outline: true, tagged: true });
     const manjka = async (d) => (await checkPdf(pdf, d, { domain: "evklid.app", maxBytes: cfg.PDF_MAX_BYTES })).errors.filter((e) => /manjka \d+ od/.test(e));

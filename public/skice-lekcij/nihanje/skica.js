@@ -555,10 +555,13 @@ SKICE.resonanca = (root) => {
     vse();
   };
   vleci(o.g[3], o.svgs[1], { premik: (X) => nast(z.U(X)) });
-  // Dotik ali klik kjerkoli ob progi (±22 px). »click« in ne »pointerdown«: navpični pomik strani ga ne sproži.
+  // Dotik ali klik kjerkoli ob progi (±22 px). »click« in ne »pointerdown«: navpični pomik strani ga ne sproži. Začeti
+  // se mora ob progi (poteg iz grafa vrednosti ne prestavi).
+  const obProgi = (e) => z && abs(e.clientY - o.svgs[1].getBoundingClientRect().top - (z.yb + 42)) <= 22;
+  let zacetek = false;
+  o.svgs[1].addEventListener("pointerdown", (e) => (zacetek = obProgi(e)));
   o.svgs[1].addEventListener("click", (e) => {
-    const r = o.svgs[1].getBoundingClientRect();
-    if (z && abs(e.clientY - r.top - (z.yb + 42)) <= 22) nast(z.U(e.clientX - r.left));
+    if (zacetek && obProgi(e)) nast(z.U(e.clientX - o.svgs[1].getBoundingClientRect().left));
   });
   o.g[3].addEventListener("keydown", (e) => {
     const d = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 1, PageDown: -1 }[e.key];
