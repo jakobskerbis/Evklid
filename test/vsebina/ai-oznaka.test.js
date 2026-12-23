@@ -111,7 +111,8 @@ test("tisk: strani z lekcijami in gradivi imajo meta oznako AI, pdfTemplateHash 
   assert.ok(!shell("T", "C", "", 3).includes("ai-generated"), "lupina brez ai (in s tem pdfTemplateHash) je nespremenjena");
   assert.ok(shell("T", "C", "", 3, { ai: true }).includes(AI_HEAD));
   // Zgoščena vrednost predloge pred to spremembo (main 1ac517c7): oznaka v <head> ne spremeni PDF-jev.
-  assert.equal(pdfTemplateHash(), "df45527bed788e2a");
+  // Od AUDIT-304 (naslov .lesson h3 se ne prelomi) je vrednost nova: CI enkrat znova izdela PDF-je.
+  assert.equal(pdfTemplateHash(), "27473c406a48c9e2");
   // Že objavljeni PDF-ji so brez oznake: različica oznake je v zgoščeni vrednosti vsakega PDF-ja (in sestave), zato
   // naslednji zagon »PDF učbenika« vse izdela znova enkrat (samo čas CI).
   assert.equal(PDF_AI_MARK_VERSION, 1);
