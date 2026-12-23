@@ -293,7 +293,7 @@ Zvezna funkcija na zaprtem intervalu $[a, b]$ na njem doseže najmanjšo vrednos
 :::premisli
 (višja raven) Opiši metodo bisekcije za iskanje ničle in pojasni, kako natančno poznamo ničlo po $n$ korakih.
 ---
-Začnemo z intervalom $[a, b]$, na katerem je $f$ zvezna in ima na krajiščih vrednosti različnih predznakov. Izračunamo sredino $c = \frac{a + b}{2}$ in vrednost $f(c)$, nato obdržimo tisto polovico, na kateri imata krajišči vrednosti različnih predznakov. Vsak korak interval razpolovi, zato je po $n$ korakih njegova dolžina $\frac{b - a}{2^n}$ in ničlo poznamo na to natančnost. Ko se obe krajišči zaokrožita na isto število, je ničla na toliko decimalk določena.
+Začnemo z intervalom $[a, b]$, na katerem je $f$ zvezna in ima na krajiščih vrednosti različnih predznakov. Izračunamo sredino $c = \frac{a + b}{2}$ in vrednost $f(c)$. Če je $f(c) = 0$, je $c$ iskana ničla, sicer obdržimo tisto polovico, na kateri imata krajišči vrednosti različnih predznakov. Vsak korak interval razpolovi, zato je po $n$ korakih njegova dolžina $\frac{b - a}{2^n}$ in ničlo poznamo na to natančnost. Ko se obe krajišči zaokrožita na isto število, je ničla na toliko decimalk določena.
 :::
 
 ## Drugače: Kot zgodba

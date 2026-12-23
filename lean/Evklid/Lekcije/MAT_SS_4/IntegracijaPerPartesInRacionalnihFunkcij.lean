@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij.md
-sha256: 9136525ad09564d9d217f0d6fe62e82144017e3e280116a576e960e740f421a8
+sha256: 29ef1356fbb8b59396ea7e4a1732c5844cb8dd6c9f8ea2340bea9cb2d7d28615
 Model: nedoločeni integral ∫ f(x) dx na množici I je množica VSEH funkcij z odvodom f na I (`nedoloceni I f`); »= F(x) + C«
 pomeni, da so to natanko funkcije F + C (na ℝ ali na odprtem intervalu brez ničel imenovalca), »∫ f dx = w − ∫ g dx« pa,
 da je množica primitivnih funkcij za f enaka množici {w − G : G primitivna za g}. dt = `dif t x dx` je diferencial
@@ -439,6 +439,19 @@ example : (2 : ℝ) - 1 ≠ 0 ∧ (2 : ℝ) + 1 ≠ 0 := by norm_num
 example :=
   have w : (2 : ℝ) - 1 ≠ 0 ∧ (2 : ℝ) + 1 ≠ 0 := by norm_num
   integral_x2_1 (h1 := w.1) (h2 := w.2)
+
+/-- Razlaga, točka 7: na vsakem odprtem intervalu I brez 1 in −1 so primitivne funkcije za 1/(x² − 1) natanko
+½ ln|x − 1| − ½ ln|x + 1| + C.
+trditev: MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij#integral-x2-1-interval
+besedilo: »Formula velja na vsakem intervalu, ki ne vsebuje $1$ in $-1$.« -/
+theorem integral_x2_1_interval {I : Set ℝ} (hI : IsOpen I) (hp : IsPreconnected I) (h1 : (1:ℝ) ∉ I) (h2 : (-1:ℝ) ∉ I)
+    (G : ℝ → ℝ) : G ∈ nedoloceni I (fun x => 1 / (x ^ 2 - 1)) ↔
+      ∃ C, ∀ x ∈ I, G x = 1 / 2 * log |x - 1| - 1 / 2 * log |x + 1| + C :=
+  druzina_na hI hp (F := fun x => 1 / 2 * log |x - 1| - 1 / 2 * log |x + 1|) (fun x hx => by
+    simpa using integral_x2_1 0 x (fun e => h1 (by rwa [← sub_eq_zero.1 e]))
+      (fun e => h2 (by rwa [← eq_neg_of_add_eq_zero_left e]))) G
+/-- Predpostavke trditve `integral_x2_1_interval` se dajo izpolniti (I = (−1, 1)). -/
+example := integral_x2_1_interval (I := Set.Ioo (-1) 1) isOpen_Ioo isPreconnected_Ioo (by simp) (by simp)
 
 /-- Razlaga, točka 7, tabela: (k ln|x − a|)' = k/(x − a) in (−ln|a − x|)' = 1/(a − x) za x ≠ a.
 trditev: MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij#tabela-ulomkov

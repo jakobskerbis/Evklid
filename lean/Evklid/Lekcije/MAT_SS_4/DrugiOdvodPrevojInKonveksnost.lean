@@ -3,7 +3,9 @@ vir: content/lessons/MAT-SS-4/drugi-odvod-prevoj-in-konveksnost.md
 sha256: bdb200096305f5072e61cde900bad314a3925d89a7302fec33c5e7d46b386daf
 Model: »konveksna/konkavna na intervalu« je StrictConvexOn/StrictConcaveOn (stroga oblika); »graf nad/pod svojimi
 tangentami« je NadTangentami/PodTangentami (dokazano kot posledica); »prevoj« je Prevoj f x₀: tik levo od x₀ je f
-strogo konkavna in tik desno strogo konveksna ali obratno; »zamenja predznak« je ZamenjaPredznak (strogo: < 0 na eni,
+strogo konkavna in tik desno strogo konveksna ali obratno. `Prevoj` ne zahteva zveznosti ne tangente; izreki, ki ga
+dokažejo ali iz njega kaj sklepajo, so le za odvedljive funkcije (`brez_prevoja`: strogo konveksna funkcija ga nima).
+»Zamenja predznak« je ZamenjaPredznak (strogo: < 0 na eni,
 > 0 na drugi strani). Menjava predznaka f'' ⇒ prevoj; obratno je dokazano f''(x₀) = 0 ter f'' ≤ 0 na eni in f'' ≥ 0 na
 drugi strani (posamezne ničle f'' ob x₀ stroga menjava izključi, prevoj pa ne). Splošna pravila imajo f dvakrat
 odvedljivo povsod na ℝ (Dvakrat f f₁ f₂); f'' v primerih je deriv^[2]. Enote (m, s, m/s) so izpuščene; »≐«/»≈« je

@@ -1075,7 +1075,8 @@ theorem naloga2_korak5 : P izbori (izbori.filter fun s => (s ∩ range 4).Nonemp
 
 /-- Naloga 3: v razredu Ω s 30 dijaki (|S| = 18, |I| = 12, |S·I| = 6) je P(S) = 3/5, P(I) = 2/5, P(S·I) = 1/5,
 a) P(S + I) = 3/5 + 2/5 − 1/5 = 4/5, b) 1 − 4/5 = 1/5, c) P(S/I) = (1/5)/(2/5) = 1/2,
-d) P(S·I) ≠ 0 (nista nezdružljiva), P(S)·P(I) = 6/25 ≠ 5/25 = P(S·I) in P(S/I) ≠ P(S) (nista neodvisna).
+d) P(S·I) ≠ 0 (nista nezdružljiva), P(S)·P(I) = 6/25 ≠ 5/25 = P(S·I) in P(S/I) ≠ P(S) (nista neodvisna),
+e) med urejenimi pari različnih dijakov je delež parov, v katerih oba igrata glasbilo, 22/145.
 trditev: MAT-SS-4/verjetnost#naloga3
 besedilo: »Odgovor: a) $\frac{4}{5}$, b) $\frac{1}{5}$, c) $\frac{1}{2}$, d) dogodka nista nezdružljiva in nista neodvisna, e) $\frac{22}{145}$.« -/
 theorem naloga3 {α : Type*} [DecidableEq α] (Ω S I : Finset α) (hS : S ⊆ Ω) (hI : I ⊆ Ω) (h30 : #Ω = 30)
@@ -1085,7 +1086,7 @@ theorem naloga3 {α : Type*} [DecidableEq α] (Ω S I : Finset α) (hS : S ⊆ �
     P Ω (Ω \ (S ∪ I)) = 1 - 4 / 5 ∧ (1 : ℚ) - 4 / 5 = 1 / 5 ∧
     Pp Ω S I = (1 / 5) / (2 / 5) ∧ ((1 : ℚ) / 5) / (2 / 5) = 1 / 2 ∧
     P Ω (S ∩ I) ≠ 0 ∧ (3 : ℚ) / 5 * (2 / 5) = 6 / 25 ∧ (1 : ℚ) / 5 = 5 / 25 ∧
-    P Ω (S ∩ I) ≠ P Ω S * P Ω I ∧ Pp Ω S I ≠ P Ω S := by
+    P Ω (S ∩ I) ≠ P Ω S * P Ω I ∧ Pp Ω S I ≠ P Ω S ∧ P Ω.offDiag I.offDiag = 22 / 145 := by
   have hΩ : Ω.Nonempty := by rw [← card_pos, h30]; norm_num
   have pS : P Ω S = 3 / 5 := by unfold P; rw [h18, h30]; norm_num
   have pI : P Ω I = 2 / 5 := by unfold P; rw [h12, h30]; norm_num
@@ -1093,7 +1094,8 @@ theorem naloga3 {α : Type*} [DecidableEq α] (Ω S I : Finset α) (hS : S ⊆ �
   have pU : P Ω (S ∪ I) = 3 / 5 + 2 / 5 - 1 / 5 := by rw [verjetnost_vsote, pS, pI, pSI]
   have pp : Pp Ω S I = (1 / 5) / (2 / 5) := by unfold Pp; rw [pSI, pI]
   refine ⟨pS, pI, pSI, pU, by norm_num, ?_, by norm_num, pp, by norm_num, by rw [pSI]; norm_num,
-    by norm_num, by norm_num, by rw [pSI, pS, pI]; norm_num, by rw [pp, pS]; norm_num⟩
+    by norm_num, by norm_num, by rw [pSI, pS, pI]; norm_num, by rw [pp, pS]; norm_num,
+    by unfold P; rw [offDiag_card, offDiag_card, h30, h12]; norm_num⟩
   rw [nasprotni Ω _ hΩ (union_subset hS hI), pU]; norm_num
 
 /-- Predpostavke trditve `naloga3` se dajo izpolniti (dijaki 0–29, šport 0–17, glasbilo 12–23). -/
@@ -1170,13 +1172,22 @@ theorem naloga3_korak6 {α : Type*} [DecidableEq α] (Ω S I : Finset α) (h : R
     t.2.2.2.2.2.2.2.1.trans (by norm_num), by norm_num, t.1⟩
 example := naloga3_korak6 _ _ _ razred_30
 
-/-- Naloga 3 e): 12/30·11/29 = 132/870 = 22/145, tudi `C(12,2)/C(30,2) = 22/145`.
+/-- Naloga 3 e): prvi izbrani igra glasbilo z verjetnostjo 12/30; ko je izbran x, ki igra glasbilo, je med preostalimi 29 dijaki
+takih 11, zato je pogojna verjetnost 11/29; delež urejenih parov različnih dijakov, ki oba igrata glasbilo, je
+12/30·11/29 = 132/870 = 22/145, tudi `C(12,2)/C(30,2) = 22/145`.
 trditev: MAT-SS-4/verjetnost#naloga3-e
 besedilo: »Prvi izbrani igra glasbilo z verjetnostjo $\frac{12}{30}$, drugi ob tem pogoju z verjetnostjo $\frac{11}{29}$: $P = \frac{12}{30} \cdot \frac{11}{29} = \frac{132}{870} = \frac{22}{145}$.« -/
-theorem naloga3_e : (12 : ℚ) / 30 * (11 / 29) = 132 / 870 ∧ (132 : ℚ) / 870 = 22 / 145 ∧
+theorem naloga3_e {α : Type*} [DecidableEq α] (Ω S I : Finset α) (h : Razred Ω S I) :
+    P Ω I = 12 / 30 ∧ (∀ x ∈ I, P (Ω.erase x) (I.erase x) = 11 / 29) ∧
+    P Ω.offDiag I.offDiag = 12 / 30 * (11 / 29) ∧ (12 : ℚ) / 30 * (11 / 29) = 132 / 870 ∧ (132 : ℚ) / 870 = 22 / 145 ∧
     ((Nat.choose 12 2 : ℕ) : ℚ) / (Nat.choose 30 2 : ℕ) = 22 / 145 := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  rw [show Nat.choose 12 2 = 66 by decide, show Nat.choose 30 2 = 435 by decide]; norm_num
+  obtain ⟨-, h2, h3, -, h5, -⟩ := h
+  refine ⟨P_iz 12 30 h5 h3, fun x hx => ?_, ?_, by norm_num, by norm_num, ?_⟩
+  · exact P_iz 11 29 (by rw [card_erase_of_mem hx, h5]) (by rw [card_erase_of_mem (h2 hx), h3])
+  · unfold P; rw [offDiag_card, offDiag_card, h3, h5]; norm_num
+  · rw [show Nat.choose 12 2 = 66 by decide, show Nat.choose 30 2 = 435 by decide]; norm_num
+example := naloga3_e _ _ _ razred_30
+example := (naloga3_e _ _ _ razred_30).2.1 12 (by decide)
 
 /-- Naloga 3 (RAČUN): 18/30 + 12/30 − 6/30 = 4/5, (6/30)/(12/30) = 1/2, (18/30)·(12/30) = 6/25.
 trditev: MAT-SS-4/verjetnost#naloga3-racun
@@ -1307,12 +1318,29 @@ trditev: MAT-SS-4/verjetnost#kviz6
 besedilo: »Prvo jemanje spremeni škatlo, zato je drugi faktor pogojna verjetnost $\frac{9}{11}$: $P = \frac{10}{12} \cdot \frac{9}{11} = \frac{15}{22}$.« -/
 theorem kviz6 : (10 : ℚ) / 12 * (9 / 11) = 15 / 22 ∧ (10 : ℚ) / 12 * (10 / 12) ≠ 15 / 22 := by norm_num
 
-/-- Preveri se 7: kruh pade trikrat neodvisno, P(namaz navzdol) = 0,6: nasprotni dogodek 0,4³ = 0,064,
-P = 1 − 0,064 = 0,936 ≈ 0,94; napačno 3·0,6 = 1,8 > 1 in 0,6³ = 0,216.
+/-- Preveri se 7: kruh pade trikrat neodvisno, P(namaz navzdol) = 0,6. Model: vsak padec je eno od 10 enako verjetnih števil,
+števila 0–5 pomenijo »namaz navzdol«, izid je trojica. Nasprotni dogodek (vsakič navzgor) ima verjetnost 0,4³ = 0,064, zato je
+P(vsaj enkrat navzdol) = 1 − 0,064 = 0,936 ≈ 0,94; napačno 3·0,6 = 1,8 > 1 in 0,6³ = 0,216.
 trditev: MAT-SS-4/verjetnost#kviz7
 besedilo: »Nasprotni dogodek je »vsakič z namazom navzgor«: $0{,}4^3 = 0{,}064$. Zato je $P = 1 - 0{,}064 = 0{,}936 \approx 0{,}94$.« -/
-theorem kviz7 : (0.4 : ℚ) ^ 3 = 0.064 ∧ (1 : ℚ) - 0.064 = 0.936 ∧ |(0.936 : ℚ) - 0.94| < 0.005 ∧
-    (3 : ℚ) * 0.6 = 1.8 ∧ (1 : ℚ) < 1.8 ∧ (0.6 : ℚ) ^ 3 = 0.216 := by norm_num [abs_lt]
+theorem kviz7 : P (univ : Finset (Fin 10)) (univ.filter fun x => x.val < 6) = 0.6 ∧
+    (univ \ (univ.filter fun f : Fin 3 → Fin 10 => ∃ i, (f i).val < 6)) = (univ.filter fun f => ∀ i, 6 ≤ (f i).val) ∧
+    P (univ : Finset (Fin 3 → Fin 10)) (univ.filter fun f => ∀ i, 6 ≤ (f i).val) = 0.4 ^ 3 ∧
+    P (univ : Finset (Fin 3 → Fin 10)) (univ.filter fun f => ∃ i, (f i).val < 6) = 1 - 0.064 ∧
+    (0.4 : ℚ) ^ 3 = 0.064 ∧ (1 : ℚ) - 0.064 = 0.936 ∧ |(0.936 : ℚ) - 0.94| < 0.005 ∧
+    (3 : ℚ) * 0.6 = 1.8 ∧ (1 : ℚ) < 1.8 ∧ (0.6 : ℚ) ^ 3 = 0.216 := by
+  have e : (univ.filter fun f : Fin 3 → Fin 10 => ∀ i, 6 ≤ (f i).val) =
+      Fintype.piFinset fun _ => univ.filter fun x : Fin 10 => 6 ≤ x.val := by ext f; simp
+  have c : #(univ.filter fun f : Fin 3 → Fin 10 => ∀ i, 6 ≤ (f i).val) = 64 := by
+    rw [e, Fintype.card_piFinset, prod_const, show #(univ.filter fun x : Fin 10 => 6 ≤ x.val) = 4 by decide]; simp
+  have d : #(univ : Finset (Fin 3 → Fin 10)) = 1000 := by simp
+  have g : (univ.filter fun f : Fin 3 → Fin 10 => ∃ i, (f i).val < 6) =
+      univ \ (univ.filter fun f : Fin 3 → Fin 10 => ∀ i, 6 ≤ (f i).val) := by ext f; simp
+  have m : #(univ.filter fun f : Fin 3 → Fin 10 => ∃ i, (f i).val < 6) = 936 := by
+    rw [g, card_sdiff_of_subset (subset_univ _), c, d]
+  refine ⟨by rw [P_iz 6 10 (by decide) (by simp)]; norm_num, by ext f; simp, by rw [P_iz 64 1000 c d]; norm_num,
+    by rw [P_iz 936 1000 m d]; norm_num, ?_⟩
+  norm_num [abs_lt]
 
 /-- RAČUN: 6/36 = 1/6, 2³ = 8, 1 + 3 + 3 + 1 = 8, 2⁴ = 16, 5/(6·6) = 5/36, `12!/(3!·9!) = 220`,
 `5!/(3!·2!)/220 = 1/22`, `8!/(3!·5!) = 56`, `(12!/(2!·10!))/(30!/(2!·28!)) = 22/145`.

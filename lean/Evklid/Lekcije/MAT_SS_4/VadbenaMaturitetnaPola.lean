@@ -8,6 +8,8 @@ meja na zapisano število decimalk. Pri besedilnih nalogah je model tisti iz lek
 različnih števk, semena naloge 28 so števila `0, …, 19` (rdeča `0, …, 13`), prizma in stožec imata prostornino po formuli.
 Presečišča, območja in rešitve enačb so zapisani kot množice. Kot trikotnika je `arccos` izraza iz kosinusnega izreka (nalogi
 23 in 25) oziroma razmerja stranic (naloga 17). Podatki o razdelitvi točk (`5 = 1 + 2 + 2`) so le računi.
+Ploščina lika v nalogah 15 in 27 je po definiciji integral ∫|g − f| (ne mera množice točk; to je splošno dokazano v
+`DoloceniIntegral`, izrek `ploscina_med`).
 Ni v Leanu: zgradba mature, delež ocene, priloga, vrstni red reševanja, pravilo preskoka, vrstice »Točkovanje« in pravila za
 zapis (organizacija izpita, ne matematične trditve; dokazani so le računi minut in točk); besedila nalog in vprašanj; risbe in
 simulacija razen ničel in temena; zgodba o Neži; ključni besedi »natančno« in »pol« sta dokazani le kot `sin 60°` in kot pol

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/anuitete-in-amortizacijski-nacrt.md
-sha256: ef22698b7b3ca6c8ee583424f48d0e4b59dbe105a05953aa94f8ef98e1316200
+sha256: feaf0824ca8535fae75b2f65d3d91ab18aa27b1d7323ebb6292df47b9b00f611
 Model: zneski so realna števila v evrih (enota je izpuščena), p je letna obrestna mera v odstotkih, `faktor p` = r = 1 + p/100.
 `ostanek G₀ p a k` je dolg po k letih: na začetku G₀, vsako leto banka pripiše p % dolga, nato se odšteje obrok a. `obresti … k`
 je znesek, ki ga banka pripiše v k-tem letu, `razdolznina … k` je zmanjšanje dolga v k-tem letu; obrazci o_k = D_{k−1}·p/100 in
@@ -65,9 +65,11 @@ theorem ostanek_zaprto (G₀ p a : ℝ) (hp : p ≠ 0) (k : ℕ) :
   have hr : faktor p ≠ 1 := by unfold faktor; intro h; apply hp; linarith
   rw [ostanek_vsota, ← mul_sum, geom_sum_eq hr]
 
-/-- Pri p > 0 je r > 1.
-pomozno -/
+/-- Povzetek, pogoj ob formuli za anuiteto: pri p > 0 je r = 1 + p/100 > 1.
+trditev: MAT-SS-4/anuitete-in-amortizacijski-nacrt#faktor-vecji
+besedilo: »(pri $p > 0$, torej $r > 1$)« -/
 theorem faktor_vecji (p : ℝ) (hp : 0 < p) : 1 < faktor p := by unfold faktor; linarith [div_pos hp (by norm_num : (0:ℝ) < 100)]
+example := faktor_vecji 5 (by norm_num)
 
 /-- Posojilo je po n letih odplačano natanko pri a = G₀·rⁿ(r − 1)/(rⁿ − 1).
 pomozno -/
@@ -752,7 +754,7 @@ theorem napake : (4000 : ℝ) * 0.05 * 4 = 800 ∧ (4000 : ℝ) / 4 + 200 = 1200
 
 /-- Povzetek: znesek x danes je enakovreden znesku y čez k let (y nastane iz x s k pripisi p %) ⟺ y = x·rᵏ ⟺ x = y : rᵏ (p > −100).
 trditev: MAT-SS-4/anuitete-in-amortizacijski-nacrt#naprej-nazaj-povzetek
-besedilo: »Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$ in $p > 0$.« -/
+besedilo: »Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$.« -/
 theorem naprej_nazaj_povzetek (p x y : ℝ) (k : ℕ) (hp : -100 < p) :
     (ostanek x p 0 k = y ↔ y = x * (1 + p / 100) ^ k) ∧ (ostanek x p 0 k = y ↔ x = y / (1 + p / 100) ^ k) := by
   have h : ostanek x p 0 k = x * (1 + p / 100) ^ k := by rw [ostanek_vsota]; simp [faktor]

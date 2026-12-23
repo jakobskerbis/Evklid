@@ -266,8 +266,10 @@ theorem orodje_rast (a : ℕ → ℝ) (p : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1
     obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
     rw [h _ hn, ih]; simp only [Nat.add_sub_cancel, pow_succ]; ring
 
-/-- Predpostavke trditve `orodje_rast` se dajo izpolniti: izrek, uporabljen na konstantnem zaporedju z rastjo 0 %. -/
-example := orodje_rast (fun _ => 7) 0 (fun _ _ => by norm_num) 3 (by norm_num)
+/-- Predpostavke trditve `orodje_rast` se dajo izpolniti: izrek, uporabljen na zaporedju 1000 · 1,05ⁿ⁻¹ (rast 5 %). -/
+example := orodje_rast (fun n => 1000 * 1.05 ^ (n - 1)) 5 (fun n hn => by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  simp only [Nat.add_sub_cancel, pow_succ]; ring) 3 (by norm_num)
 
 /-- Seznam: točka (x, y) je na obeh grafih natanko tedaj, ko je f(x) = g(x) in je y ta skupna vrednost.
 trditev: MAT-SS-4/mesane-maturitetne-naloge#orodje-presecisce
@@ -405,10 +407,11 @@ theorem nasprotni_ponovitev {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) 
 /-- Predpostavke trditve `nasprotni_ponovitev` se dajo izpolniti: izrek, uporabljen na Diracovi meri. -/
 example := nasprotni_ponovitev (Measure.dirac true) {true} (measurableSet_singleton true)
 
-/-- Ustno vprašanje 1: dva meta kovanca, verjetnost dveh grbov je `1/2 · 1/2 = 1/4`.
+/-- Ustno vprašanje 1: dva neodvisna meta poštenega kovanca (`true` = grb), verjetnost dveh grbov je `1/2 · 1/2 = 1/4`.
 trditev: MAT-SS-4/mesane-maturitetne-naloge#kovanec
 besedilo: »Primer sta dva meta kovanca: verjetnost, da obakrat pade grb, je $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.« -/
-theorem kovanec : (1:ℝ) / 2 * (1 / 2) = 1 / 4 := by norm_num
+theorem kovanec : verj (1 / 2) {ω : Fin 2 → Bool | ∀ i, ω i = true} = 1 / 2 * (1 / 2) ∧ (1:ℝ) / 2 * (1 / 2) = 1 / 4 := by
+  rw [(verj_vsi (1 / 2) 2).1]; norm_num
 
 /-! ## Primer 1: trije prosti meti -/
 
@@ -419,10 +422,14 @@ theorem primer1_zadetki : verj 0.8 {ω : Fin 3 → Bool | ∀ i, ω i = true} = 
     (0.8:ℝ) * 0.8 * 0.8 = 0.512 := by
   rw [(verj_vsi 0.8 3).1]; norm_num
 
-/-- Primer 1, koraka 2 in 3: `0,8 · 0,8 · 0,8 = 0,512` in `1 − 0,512 = 0,488`.
+/-- Primer 1, koraka 2 in 3: verjetnost, da je v treh metih vsaj en zgrešen, je `1 − 0,8 · 0,8 · 0,8 = 1 − 0,512 = 0,488`.
 trditev: MAT-SS-4/mesane-maturitetne-naloge#primer1
 besedilo: »$P(\text{vsaj en zgrešen}) = 1 - 0{,}512 = 0{,}488$« -/
-theorem primer1 : (0.8:ℝ) * 0.8 * 0.8 = 0.512 ∧ (1:ℝ) - 0.512 = 0.488 := by norm_num
+theorem primer1 : verj 0.8 {ω : Fin 3 → Bool | ∃ i, ω i = false} = 1 - 0.512 ∧ (0.8:ℝ) * 0.8 * 0.8 = 0.512 ∧
+    (1:ℝ) - 0.512 = 0.488 := by
+  refine ⟨?_, by norm_num, by norm_num⟩
+  rw [verj_nasprotni, show {ω : Fin 3 → Bool | ∃ i, ω i = false}ᶜ = {ω | ∀ i, ω i = true} by ext ω; simp,
+    primer1_zadetki.1, primer1_zadetki.2]
 
 /-- Pogoste napake: vsota `0,2 + 0,2 + 0,2 = 0,6` ni `0,488`; pri štirih metih z `0,3` bi vsota dala
 `1,2 > 1`.

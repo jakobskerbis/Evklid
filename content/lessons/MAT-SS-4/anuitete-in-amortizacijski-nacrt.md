@@ -197,10 +197,10 @@ $D_3 = 3811{,}2512 - 2418{,}4854 \approx 1392{,}77$ €. Preizkus: $\dfrac{759{,
 ## Povzetek
 
 - **Glavnica** je znesek ob izbranem trenutku.
-- Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$ in $p > 0$.
+- Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$.
 - **Načelo ekvivalence glavnic**: plačila so enakovredna, če so njihove vrednosti na isti trenutek enake.
 
-**Anuiteta** $a$ je enak obrok ob koncu vsakega obdobja:
+**Anuiteta** $a$ je enak obrok ob koncu vsakega obdobja (pri $p > 0$, torej $r > 1$):
 
 $$G_0 r^n = a \cdot \frac{r^n - 1}{r - 1}$$
 

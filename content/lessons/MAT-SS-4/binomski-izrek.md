@@ -125,7 +125,7 @@ Pravilo sosedov v simbolih je $\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$
 
 V simulaciji spodaj (»Kombinacije in binomski simbol«) nastavi n = 5 in k = 2 ter izklopi »vrstni red je pomemben«: simulacija našteje vseh $\binom{5}{2} = 10$ izborov. Nato nastavi k = 3 in opazuj, da jih je spet $10$. To je simetrija $\binom{5}{2} = \binom{5}{3}$ v Pascalovem trikotniku: vsak izbor dveh črk hkrati določa tri neizbrane.
 
-**6. Dvočlenik z minusom.** $(a-b)^n$ zapišemo kot $(a+(-b))^n$. Liha potenca števila $-b$ je za $b > 0$ negativna, soda pozitivna, zato se predznaki izmenjujejo:
+**6. Dvočlenik z minusom.** $(a-b)^n$ zapišemo kot $(a+(-b))^n$. Pri lihi potenci minus ostane, $(-b)^3 = -b^3$, pri sodi izgine, $(-b)^2 = b^2$, zato se predznaki izmenjujejo:
 
 $$(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$$
 
@@ -379,10 +379,10 @@ napis: 2,6; 2,5 | C | desno
 
 ? Kaj se zgodi z razvojem $(a+b)^6$, če $b$ zamenjamo z $-b$?
 - Vsi členi postanejo negativni.
-~ Pri $a, b > 0$ je soda potenca $-b$ pozitivna, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo pozitivni.
+~ Pri sodi potenci minus izgine, $(-b)^2 = b^2$, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo enaki.
 - Spremeni se le predznak zadnjega člena.
-~ Zadnji člen je $(-b)^6 = b^6$, torej celo ostane pozitiven. Pri $a, b > 0$ so negativni členi z liho potenco $b$.
-+ Koeficienti po absolutni vrednosti ostanejo enaki, negativni postanejo členi z liho potenco $b$.
+~ Zadnji člen je $(-b)^6 = b^6$, torej ostane enak. Predznak spremenijo členi z liho potenco $b$.
++ Koeficienti po absolutni vrednosti ostanejo enaki, predznak spremenijo členi z liho potenco $b$.
 > $(a-b)^6 = a^6 - 6a^5b + 15a^4b^2 - 20a^3b^3 + 15a^2b^4 - 6ab^5 + b^6$: predznaki se izmenjujejo.
 
 ? (brez računala) Koliko je koeficient pri $x^3$ v razvoju $(x+3)^5$?

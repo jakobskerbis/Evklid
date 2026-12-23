@@ -220,7 +220,7 @@ $\Phi(2) - \Phi(-1) \approx 0{,}4772 + 0{,}3413 = 0{,}8185$, torej približno $8
 
 ## Pogoste napake
 
-- **»Polovica je nad povprečjem.«** To približno velja za mediano, ne za sredino. Pri nesimetričnih podatkih ali osamelcih sta lahko zelo različni (igrice: $80$ proti $40$). Za »tipičnega« uporabnika pri osamelcih raje navedi mediano.
+- **»Polovica je nad povprečjem.«** Pri mediani je vsaj polovica podatkov enakih ali večjih, pri sredini to ni nujno (igrice: nad $80$ sta le $2$ od $10$). Sredina in mediana sta pri nesimetričnih podatkih ali osamelcih lahko zelo različni (igrice: $80$ proti $40$). Za »tipičnega« uporabnika pri osamelcih raje navedi mediano.
 - **Mediana brez urejanja.** Srednji podatek neurejenega niza je naključen. Najprej podatke uredi po velikosti, šele nato poišči sredino.
 - **Seštevanje odklonov brez kvadriranja.** Vsota odklonov $x_i - \bar x$ je vedno $0$, zato ne meri razpršenosti. Odklone kvadriraj, povpreči, na koncu koreni. Brez korena dobiš varianco, ne standardnega odklona.
 - **$\Phi(z)$ kot končni odgovor.** $\Phi(z)$ je ploščina od sredine do $z$, ne od roba. Za $P(X < x)$ prištej $0{,}5$, za $P(X > x)$ odštej $\Phi(z)$ od $0{,}5$. Nariši krivuljo in pobarvaj iskano ploščino, preden računaš.

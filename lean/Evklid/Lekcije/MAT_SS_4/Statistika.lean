@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/statistika.md
-sha256: 6d0405ad89254fa2f6a3f23f31e03c7a6617c9f9208415653092ae53c4cd4b2a
+sha256: f2a4a20fd8b732fb7463eb52ab074403588ad293f3838c585e40ecf5f4e1fae3
 Model: podatki x₁, …, x_N so funkcija `Fin N → ℝ` ali seznam; `enako N` je verjetnostna mera, pri kateri je vsak podatek
 enako verjeten (1/N), zato je x̄ njena pričakovana vrednost in σ² njena varianca (Mathlib). Mediana je srednji element
 urejene permutacije podatkov. X je normalno porazdeljena slučajna spremenljivka z gostoto f (`Nor μ σ`, Mathlibova
@@ -914,12 +914,13 @@ theorem primer4_odgovor : |(Nor 20 2).real (Ioo 18 24) - 0.8185| < 0.0001 ∧
   rw [primer4_korak1.2.2, Φ_liha]
   constructor <;> rw [abs_lt] <;> constructor <;> norm_num at * <;> linarith
 
-/-- Primer 4: z_a = (18 − 20)/2 = −1, z_b = (24 − 20)/2 = 2; Φ(2) − Φ(−1) = 0,4772 + 0,3413 = 0,8185 ≈ 82 %.
+/-- Primer 4: P(18 < X < 24) = Φ(2) − Φ(−1) ≈ 0,4772 + 0,3413 = 0,8185 (napaka pod 0,0001), kar je približno 82 % (na cel
+odstotek).
 trditev: MAT-SS-4/statistika#primer4
 besedilo: »$\Phi(2) - \Phi(-1) \approx 0{,}4772 + 0{,}3413 = 0{,}8185$, torej približno $82\,\%$ baterij.« -/
-theorem primer4 : ((18 : ℝ) - 20) / 2 = -1 ∧ ((24 : ℝ) - 20) / 2 = 2 ∧
-    (0.4772 : ℝ) - (-0.3413) = 0.4772 + 0.3413 ∧ (0.4772 : ℝ) + 0.3413 = 0.8185 ∧
-    |(0.8185 : ℝ) * 100 - 82| < 0.5 := by norm_num [abs_lt]
+theorem primer4 : (Nor 20 2).real (Ioo 18 24) = Φ 2 - Φ (-1) ∧ |Φ 2 - Φ (-1) - 0.8185| < 0.0001 ∧
+    (0.4772 : ℝ) + 0.3413 = 0.8185 ∧ |(Nor 20 2).real (Ioo 18 24) * 100 - 82| < 0.5 :=
+  ⟨primer4_korak1.2.2, by rw [← primer4_korak1.2.2]; exact primer4_odgovor.1, by norm_num, primer4_odgovor.2⟩
 
 /-- Primer 4: Φ(2) − Φ(−1) = Φ(2) + Φ(1) (iz Φ(−z) = −Φ(z)); vsota tabelnih vrednosti 0,8185 se od tega razlikuje za manj kot 0,0001.
 trditev: MAT-SS-4/statistika#primer4-2
@@ -937,6 +938,18 @@ theorem napaka_fi (μ σ x z : ℝ) (hσ : 0 < σ) (hz : z = (x - μ) / σ) (hx 
   refine ⟨?_, x_manj μ σ x z hσ hz, x_vec μ σ x z hσ hz⟩
   rw [X_med μ σ μ x hσ hx, ← hz, sub_self, zero_div]; simp [Φ]
 example := napaka_fi 20 2 23 1.5 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Pogoste napake: pri mediani je vsaj polovica podatkov ≥ Me (za poljubne urejene podatke), pri sredini to ni nujno: pri
+igricah (x̄ = 80, Me = 40) sta nad 80 le 2 podatka od 10, tudi ≥ 80 sta le 2, ≥ 40 pa jih je 7.
+trditev: MAT-SS-4/statistika#napaka-polovica
+besedilo: »Pri mediani je vsaj polovica podatkov enakih ali večjih, pri sredini to ni nujno (igrice: nad $80$ sta le $2$ od $10$).« -/
+theorem napaka_polovica : (∀ (N : ℕ) (x : ℕ → ℝ), 1 ≤ N → (∀ i j, i ≤ j → j < N → x i ≤ x j) →
+      (N : ℝ) / 2 ≤ ((Finset.range N).filter (fun i => (x ((N - 1) / 2) + x (N / 2)) / 2 ≤ x i)).card) ∧
+    igrice.length = 10 ∧ (igrice.sum : ℝ) / 10 = 80 ∧ (igrice.filter (fun x => 80 < x)).length = 2 ∧
+    2 * (igrice.filter (fun x => 80 ≤ x)).length < 10 ∧ (igrice.filter (fun x => 40 ≤ x)).length = 7 := by
+  refine ⟨fun N x hN hx => (mediana_polovici N hN x hx _ rfl).2, by decide, ?_, by decide, by decide, by decide⟩
+  rw [igrice_sredina.1]; norm_num
+example := napaka_polovica.1 4 (fun i => (i : ℝ)) (by norm_num) (fun _ _ h _ => by exact_mod_cast h)
 
 /-- Pogoste napake: iz σ² = 4 in σ > 0 sledi σ = 2 (√4 = 2).
 trditev: MAT-SS-4/statistika#sigma-iz-variance
@@ -1062,11 +1075,16 @@ theorem matura2b_korak5 : (Nor 180 8).real (Iio 170) = 0.5 + Φ (-1.25) ∧ (0.5
   obtain ⟨-, -, c, -⟩ := tabela
   rw [h, Φ_liha, abs_lt]; constructor <;> norm_num at * <;> linarith
 
-/-- Matura 2 b): z = (170 − 180)/8 = −1,25; P(X < 170) = 0,5 + Φ(−1,25) = 0,5 − 0,3944 = 0,1056 = 10,56 %.
+/-- Matura 2 b): P(X < 170) = 0,5 + Φ(−1,25) ≈ 0,5 − 0,3944 = 0,1056, v odstotkih 10,56 % (na dve decimalki).
 trditev: MAT-SS-4/statistika#matura2b
 besedilo: »b) $P(X < 170) = 0{,}5 + \Phi(-1{,}25) \approx 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$.« -/
-theorem matura2b : ((170 : ℝ) - 180) / 8 = -1.25 ∧ (0.5 : ℝ) + (-0.3944) = 0.5 - 0.3944 ∧
-    (0.5 : ℝ) - 0.3944 = 0.1056 ∧ (0.1056 : ℝ) * 100 = 10.56 := by norm_num
+theorem matura2b : (Nor 180 8).real (Iio 170) = 0.5 + Φ (-1.25) ∧ (0.5 : ℝ) - 0.3944 = 0.1056 ∧
+    |(Nor 180 8).real (Iio 170) * 100 - 10.56| < 0.005 := by
+  have h := matura2b_korak5
+  have t := tabela.2.2.1
+  refine ⟨h.1, by norm_num, ?_⟩
+  rw [h.1, h.2.1, abs_lt]
+  constructor <;> norm_num at * <;> linarith
 
 /-- Matura 2 c), korak 6: z₁ = (176 − 180)/8 = −0,5 in z₂ = (194 − 180)/8 = 1,75.
 trditev: MAT-SS-4/statistika#matura2c-korak6

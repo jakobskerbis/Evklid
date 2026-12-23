@@ -20,7 +20,7 @@ Z obrestmi se srečaš povsod: pri varčevanju, kreditu za kuhinjsko opremo, liz
 
 $$d = \frac{C \cdot p}{100}$$
 
-Od tod $p = \frac{100 \cdot d}{C}$ (če $C \ne 0$) in $C = \frac{100 \cdot d}{p}$ (če $p \ne 0$). Primer: $18$ od $240$ gostov je vegetarijancev. **Relativni delež** je $\frac{d}{C} = \frac{18}{240} = 0{,}075 = 7{,}5\,\%$.
+Za $C, p > 0$ je od tod $p = \frac{100 \cdot d}{C}$ in $C = \frac{100 \cdot d}{p}$. Primer: $18$ od $240$ gostov je vegetarijancev. **Relativni delež** je $\frac{d}{C} = \frac{18}{240} = 0{,}075 = 7{,}5\,\%$.
 
 Če se cena $C$ **poveča za** $p\,\%$, je nova cena $C + \frac{C \cdot p}{100} = C\left(1 + \frac{p}{100}\right)$, pri **zmanjšanju** pa $C\left(1 - \frac{p}{100}\right)$. Podražitev za $15\,\%$ je množenje z $1{,}15$, popust $15\,\%$ množenje z $0{,}85$. Osnovo dobimo nazaj z deljenjem: cena $183\,\text{€}$ z $22\,\%$ DDV je brez DDV $183 : 1{,}22 = 150\,\text{€}$.
 
@@ -266,7 +266,7 @@ $$G_n = G_0 \cdot r^n, \quad r = 1 + \frac{p}{100}$$
 
 - Pri isti meri sta obe po 1. letu enaki, nato obrestno raste hitreje.
 - **Nazaj:** $G_0 = \frac{G_n}{r^n}$; obrestna mera iz $r^n = \frac{G_n}{G_0}$.
-- **Pripis $m$-krat na leto:** relativna mera $\frac{p}{m}$ da v letu pri $m \ge 2$ več kot letni pripis.
+- **Pripis $m$-krat na leto:** relativna mera $\frac{p}{m}$ da pri $m \ge 2$ v enem letu več kot letni pripis.
 - **Konformna** mera da enako:
 
 $$r_m = \sqrt[m]{1 + \frac{p}{100}}$$

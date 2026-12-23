@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/binomski-izrek.md
-sha256: 4183a038b00c33542c08025989b06d032030001a416e364b1894b8975b0b453b
+sha256: 1332421e17217c8e1a6feac399eaa61d8e19699b95c25bf36a92784249940e39
 Model: a in b sta elementa poljubnega komutativnega kolobarja. Kjer gre za člene in koeficiente razvoja, je (a + b)ⁿ polinom
 `razvoj n` v dveh spremenljivkah s celimi koeficienti, člen aⁿ⁻ᵏbᵏ pa eksponenta `eksp n k`; »razvoj ima n + 1 členov« pomeni
 n + 1 neničelnih koeficientov. Potence dvočlenikov z x so polinomi v ℤ[X] (`coeff` = koeficient, `support` = eksponenti
@@ -394,21 +394,30 @@ theorem simulacija_5_2 : Nat.choose 5 2 = 10 ∧ Nat.choose 5 3 = 10 := by decid
 
 /-! ## Razlaga 6: dvočlenik z minusom -/
 
-/-- Razlaga 6: `(a−b)ⁿ = (a+(−b))ⁿ = Σ (−1)^k·C(n,k)·a^(n−k)·b^k` (predznaki se izmenjujejo).
+/-- Razlaga 6: `(a−b)ⁿ = (a+(−b))ⁿ = Σ (−1)^k·C(n,k)·a^(n−k)·b^k`; člen z liho potenco b dobi minus, člen s sodo ostane enak
+(predznaki se izmenjujejo).
 trditev: MAT-SS-4/binomski-izrek#binomski-izrek-minus
-besedilo: »$(a-b)^n$ zapišemo kot $(a+(-b))^n$. Liha potenca števila $-b$ je za $b > 0$ negativna, soda pozitivna, zato se predznaki izmenjujejo« -/
+besedilo: »$(a-b)^n$ zapišemo kot $(a+(-b))^n$. Pri lihi potenci minus ostane, $(-b)^3 = -b^3$, pri sodi izgine, $(-b)^2 = b^2$, zato se predznaki izmenjujejo« -/
 theorem binomski_izrek_minus {R : Type*} [CommRing R] (a b : R) (n : ℕ) :
+    (a - b) ^ n = (a + (-b)) ^ n ∧ (∀ k, Odd k → (-b) ^ k = -b ^ k) ∧ (-b) ^ 3 = -b ^ 3 ∧
+    (∀ k, Even k → (-b) ^ k = b ^ k) ∧ (-b) ^ 2 = b ^ 2 ∧
     (a - b) ^ n = ∑ k ∈ range (n + 1), (-1) ^ k * (Nat.choose n k : R) * a ^ (n - k) * b ^ k := by
+  refine ⟨by rw [sub_eq_add_neg], fun k hk => hk.neg_pow b, by ring, fun k hk => hk.neg_pow b, by ring, ?_⟩
   rw [sub_eq_add_neg, binomski_izrek]
   refine sum_congr rfl fun k _ => ?_
   rw [neg_pow]; ring
+example := And.intro ((binomski_izrek_minus (1 : ℤ) 2 5).2.1 5 (by decide)) ((binomski_izrek_minus (1 : ℤ) 2 5).2.2.2.1 4 (by decide))
 
-/-- Razlaga 6: za b > 0 je liha potenca števila −b negativna, soda pozitivna.
+/-- Razlaga 6: liha potenca ohrani minus, (−b)ᵏ = −bᵏ, soda ga izniči, (−b)ᵏ = bᵏ; (−b)³ = −b³ in (−b)² = b². Za realni b > 0 je
+zato liha potenca števila −b negativna, soda pozitivna.
 trditev: MAT-SS-4/binomski-izrek#predznak-potence
-besedilo: »Liha potenca števila $-b$ je za $b > 0$ negativna, soda pozitivna« -/
-theorem predznak_potence (b : ℝ) (hb : 0 < b) (k : ℕ) : (Odd k → (-b) ^ k < 0) ∧ (Even k → 0 < (-b) ^ k) :=
-  ⟨fun h => h.pow_neg (by linarith), fun h => h.pow_pos (by linarith)⟩
-example := And.intro ((predznak_potence 2 (by norm_num) 3).1 (by decide)) ((predznak_potence 2 (by norm_num) 2).2 (by decide))
+besedilo: »Pri lihi potenci minus ostane, $(-b)^3 = -b^3$, pri sodi izgine, $(-b)^2 = b^2$« -/
+theorem predznak_potence (b : ℝ) (k : ℕ) : (Odd k → (-b) ^ k = -b ^ k) ∧ (Even k → (-b) ^ k = b ^ k) ∧
+    (-b) ^ 3 = -b ^ 3 ∧ (-b) ^ 2 = b ^ 2 ∧ (0 < b → (Odd k → (-b) ^ k < 0) ∧ (Even k → 0 < (-b) ^ k)) :=
+  ⟨fun h => h.neg_pow b, fun h => h.neg_pow b, by ring, by ring,
+    fun hb => ⟨fun h => h.pow_neg (by linarith), fun h => h.pow_pos (by linarith)⟩⟩
+example := And.intro ((predznak_potence 2 3).1 (by decide)) ((predznak_potence 2 2).2.1 (by decide))
+example := And.intro (((predznak_potence 2 3).2.2.2.2 (by norm_num)).1 (by decide)) (((predznak_potence 2 2).2.2.2.2 (by norm_num)).2 (by decide))
 
 /-- Pazi na: (2x)³ = 8x³ (potenciramo cel člen, 2x³ je premalo); (a − b)ⁿ = (a + (−b))ⁿ.
 trditev: MAT-SS-4/binomski-izrek#potenciraj-cel-clen
@@ -860,30 +869,29 @@ theorem kviz3 {R : Type*} [CommRing R] (a b : R) :
     (a - b) ^ 6 = a ^ 6 - 6 * a ^ 5 * b + 15 * a ^ 4 * b ^ 2 - 20 * a ^ 3 * b ^ 3 + 15 * a ^ 2 * b ^ 4 -
       6 * a * b ^ 5 + b ^ 6 := by ring
 
-/-- Preveri se 3: (−b)⁶ = b⁶; členi z liho potenco −b so nasprotni, s sodo potenco enaki; pri realnih a, b > 0 so torej členi z
-liho potenco b negativni.
+/-- Preveri se 3: zadnji člen (−b)⁶ = b⁶ ostane enak; v (a − b)⁶ = Σ C(6,k)a⁶⁻ᵏ(−b)ᵏ so členi z liho potenco b nasprotni istoležnim
+členom v (a + b)⁶, členi s sodo potenco pa enaki.
 trditev: MAT-SS-4/binomski-izrek#kviz3-zadnji
-besedilo: »Zadnji člen je $(-b)^6 = b^6$, torej celo ostane pozitiven. Pri $a, b > 0$ so negativni členi z liho potenco $b$.« -/
+besedilo: »Zadnji člen je $(-b)^6 = b^6$, torej ostane enak. Predznak spremenijo členi z liho potenco $b$.« -/
 theorem kviz3_zadnji {R : Type*} [CommRing R] (a b : R) : (-b) ^ 6 = b ^ 6 ∧
-    (∀ k, Odd k → a ^ (6 - k) * (-b) ^ k = -(a ^ (6 - k) * b ^ k)) ∧
-    (∀ k, Even k → a ^ (6 - k) * (-b) ^ k = a ^ (6 - k) * b ^ k) ∧
-    ∀ x y : ℝ, 0 < x → 0 < y → ∀ k, Odd k → x ^ (6 - k) * (-y) ^ k < 0 :=
-  ⟨by ring, fun k hk => by rw [hk.neg_pow]; ring, fun k hk => by rw [hk.neg_pow],
-    fun _ y hx hy k hk => mul_neg_of_pos_of_neg (pow_pos hx _) ((predznak_potence y hy k).1 hk)⟩
-/-- Predpostavke trditve `kviz3_zadnji` se dajo izpolniti (k = 1 in k = 2; x = 1, y = 2). -/
-example := And.intro ((kviz3_zadnji (1 : ℤ) 2).2.1 1 (by decide)) (And.intro ((kviz3_zadnji (1 : ℤ) 2).2.2.1 2 (by decide))
-  ((kviz3_zadnji (1 : ℤ) 2).2.2.2 1 2 (by norm_num) (by norm_num) 1 (by decide)))
+    (a - b) ^ 6 = ∑ k ∈ range (6 + 1), (Nat.choose 6 k : R) * a ^ (6 - k) * (-b) ^ k ∧
+    (a + b) ^ 6 = ∑ k ∈ range (6 + 1), (Nat.choose 6 k : R) * a ^ (6 - k) * b ^ k ∧
+    (∀ k, Odd k → (Nat.choose 6 k : R) * a ^ (6 - k) * (-b) ^ k = -((Nat.choose 6 k : R) * a ^ (6 - k) * b ^ k)) ∧
+    ∀ k, Even k → (Nat.choose 6 k : R) * a ^ (6 - k) * (-b) ^ k = (Nat.choose 6 k : R) * a ^ (6 - k) * b ^ k :=
+  ⟨by ring, by rw [sub_eq_add_neg, binomski_izrek], binomski_izrek a b 6, fun k hk => by rw [hk.neg_pow]; ring,
+    fun k hk => by rw [hk.neg_pow]⟩
+/-- Predpostavke trditve `kviz3_zadnji` se dajo izpolniti (k = 1 in k = 2). -/
+example := And.intro ((kviz3_zadnji (1 : ℤ) 2).2.2.2.1 1 (by decide)) ((kviz3_zadnji (1 : ℤ) 2).2.2.2.2 2 (by decide))
 
-/-- Preveri se 3, prvi napačni odgovor: pri a, b > 0 je soda potenca −b pozitivna, zato so členi z b⁰, b², b⁴, b⁶ v (a−b)⁶ pozitivni.
+/-- Preveri se 3, prvi napačni odgovor: pri sodi potenci je (−b)ᵏ = bᵏ, zato so členi z b⁰, b², b⁴, b⁶ v (a−b)⁶ enaki kot v (a+b)⁶.
 trditev: MAT-SS-4/binomski-izrek#kviz3-sodi
-besedilo: »Pri $a, b > 0$ je soda potenca $-b$ pozitivna, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo pozitivni.« -/
-theorem kviz3_sodi (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : (∀ k, Even k → 0 < (-b) ^ k) ∧
-    ∀ k ∈ ({0, 2, 4, 6} : Finset ℕ), 0 < (Nat.choose 6 k : ℝ) * a ^ (6 - k) * (-b) ^ k := by
-  have h : ∀ k, Even k → 0 < (-b) ^ k := fun k => (predznak_potence b hb k).2
-  refine ⟨h, fun k hk => ?_⟩
-  have hk' : Even k ∧ k ≤ 6 := by revert k; decide
-  exact mul_pos (mul_pos (by exact_mod_cast Nat.choose_pos hk'.2) (pow_pos ha _)) (h k hk'.1)
-example := (kviz3_sodi 1 2 (by norm_num) (by norm_num)).2 4 (by decide)
+besedilo: »Pri sodi potenci minus izgine, $(-b)^2 = b^2$, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo enaki.« -/
+theorem kviz3_sodi {R : Type*} [CommRing R] (a b : R) : (∀ k, Even k → (-b) ^ k = b ^ k) ∧ (-b) ^ 2 = b ^ 2 ∧
+    ∀ k ∈ ({0, 2, 4, 6} : Finset ℕ),
+      (Nat.choose 6 k : R) * a ^ (6 - k) * (-b) ^ k = (Nat.choose 6 k : R) * a ^ (6 - k) * b ^ k := by
+  refine ⟨fun k hk => hk.neg_pow b, by ring, fun k hk => (kviz3_zadnji a b).2.2.2.2 k ?_⟩
+  revert k; decide
+example := And.intro ((kviz3_sodi (1 : ℤ) 2).1 2 (by decide)) ((kviz3_sodi (1 : ℤ) 2).2.2 4 (by decide))
 
 /-- Koeficient polinoma (x + 3)⁵ pri x³ je 90.
 pomozno -/

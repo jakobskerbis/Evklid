@@ -607,16 +607,24 @@ besedilo: »Tangenta: $y - 1{,}8 = -0{,}8(x - 4)$, torej $y = -0{,}8x + 5$.« -/
 theorem primer2_tangenta (x y : ℝ) : y - 1.8 = -0.8 * (x - 4) ↔ y = -0.8 * x + 5 := by
   constructor <;> intro h <;> linarith
 
-/-- Primer 2, koraki 1, 3, 4: T(4; 1,8) leži na elipsi (16/25 + 3,24/9 = 0,64 + 0,36 = 1),
-k = −(9 · 4)/(25 · 1,8) = −36/45 = −0,8, tangenta y − 1,8 = −0,8(x − 4) je y = −0,8x + 5.
+/-- Primer 2, koraki 1–4: T(4; 1,8) leži na elipsi (16/25 + 3,24/9 = 0,64 + 0,36 = 1); za implicitno podano y je v vsaki točki
+2x/25 + 2y y'/9 = 0 in za y ≠ 0 y' = −9x/(25y); v T je k = y'(4) = −(9 · 4)/(25 · 1,8) = −36/45 = −0,8; tangenta
+y − 1,8 = −0,8(x − 4) je y = −0,8x + 5.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#primer2
 besedilo: »Točka leži na elipsi: $\frac{16}{25} + \frac{3{,}24}{9} = 0{,}64 + 0{,}36 = 1$. 2. Odvajamo: $\frac{2x}{25} + \frac{2y\,y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$ (za $y \ne 0$). 3. Vstavimo $T$: $k = -\frac{9 \cdot 4}{25 \cdot 1{,}8} = -\frac{36}{45} = -0{,}8$. 4. Tangenta: $y - 1{,}8 = -0{,}8(x - 4)$, torej $y = -0{,}8x + 5$.« -/
-theorem primer2 (x y : ℝ) :
-    (1.8:ℝ) ^ 2 = 3.24 ∧ (16:ℝ) / 25 + 3.24 / 9 = 0.64 + 0.36 ∧ (0.64:ℝ) + 0.36 = 1 ∧
-    -(9 * 4 : ℝ) / (25 * 1.8) = -36 / 45 ∧ (-36:ℝ) / 45 = -0.8 ∧
-    (y - 1.8 = -0.8 * (x - 4) ↔ y = -0.8 * x + 5) := by
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
-    ⟨fun h => by linarith, fun h => by linarith⟩⟩
+theorem primer2 {y : ℝ → ℝ} {k : ℝ} (hy : HasDerivAt y k 4) (h4 : y 4 = 1.8)
+    (he : ∀ᶠ x in 𝓝 (4:ℝ), x ^ 2 / 25 + y x ^ 2 / 9 = 1) :
+    ((4:ℝ) ^ 2 / 25 + y 4 ^ 2 / 9 = 16 / 25 + 3.24 / 9 ∧ (16:ℝ) / 25 + 3.24 / 9 = 0.64 + 0.36 ∧ (0.64:ℝ) + 0.36 = 1) ∧
+    (∀ x₀ y' : ℝ, HasDerivAt y y' x₀ → (∀ᶠ x in 𝓝 x₀, x ^ 2 / 25 + y x ^ 2 / 9 = 1) →
+      2 * x₀ / 25 + 2 * y x₀ * y' / 9 = 0 ∧ (y x₀ ≠ 0 → y' = -(9 * x₀) / (25 * y x₀))) ∧
+    (k = -((9 * 4) / (25 * 1.8)) ∧ -((9 * 4 : ℝ) / (25 * 1.8)) = -(36 / 45) ∧ -(36 / 45 : ℝ) = -0.8) ∧
+    ∀ x t : ℝ, (t - y 4 = k * (x - 4) ↔ t - 1.8 = -0.8 * (x - 4)) ∧ (t - 1.8 = -0.8 * (x - 4) ↔ t = -0.8 * x + 5) := by
+  have hk := primer2_koeficient hy h4 he
+  refine ⟨by rw [h4]; exact primer2_tocka, fun _ _ => elipsa_implicitno, hk, fun x t => ⟨?_, primer2_tangenta x t⟩⟩
+  rw [h4, hk.1, hk.2.1, hk.2.2]
+example : True :=
+  have w := elipsa_lok.choose_spec.choose_spec
+  (fun _ => trivial) (primer2 (hy := w.1) (h4 := w.2.1) (he := w.2.2))
 
 /-- RACUN: tangenta y = −4/5 x + 5 ima z elipso skupno le točko x = 4.
 pomozno -/

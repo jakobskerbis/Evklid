@@ -59,9 +59,11 @@ Popravilo je **razcep na parcialne ulomke**. Imenovalec razcepimo, $x^2 - 1 = (x
 
 $$\frac{1}{x^2 - 1} = \frac{A}{x - 1} + \frac{B}{x + 1}$$
 
-Pomnožimo z $(x - 1)(x + 1)$ in dobimo $1 = A(x + 1) + B(x - 1)$. Pri $x = 1$ ostane $1 = 2A$, torej $A = \frac{1}{2}$. Pri $x = -1$ ostane $1 = -2B$, torej $B = -\frac{1}{2}$. Vsak parcialni ulomek integriramo v logaritem, na vsakem intervalu brez $1$ in $-1$ posebej:
+Pomnožimo z $(x - 1)(x + 1)$ in dobimo $1 = A(x + 1) + B(x - 1)$. Pri $x = 1$ ostane $1 = 2A$, torej $A = \frac{1}{2}$. Pri $x = -1$ ostane $1 = -2B$, torej $B = -\frac{1}{2}$. Vsak parcialni ulomek integriramo v logaritem:
 
 $$\int \frac{dx}{x^2 - 1} = \frac{1}{2} \ln\lvert x - 1\rvert - \frac{1}{2} \ln\lvert x + 1\rvert + C$$
+
+Formula velja na vsakem intervalu, ki ne vsebuje $1$ in $-1$.
 
 Pomagaj si s tabelo; $k$ in $a$ sta realni števili:
 

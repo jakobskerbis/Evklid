@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/geometrijska-vrsta.md
-sha256: bfd9854153bc979392c5c3f80160e7b17143d7166fcf6dc663ec0c418d8bf74a
+sha256: ebfe108576ce24f4c600c9caf0609fc586a697c4bbf556b3cbda286ccf1d4f37
 Model: S a₁ q n = Sₙ = a₁ + a₁q + … + a₁qⁿ⁻¹; vsota vrste je limita teh delnih vsot. Decimalno število s števkami d₀, d₁, …
   za vejico je limita vsot ∑ dₖ/10ᵏ⁺¹ (`dec`). Enote (m, s) so izpuščene. Kjer lekcija pri »konvergira natanko tedaj, ko
   je |q| < 1« in »sicer divergira« pogoja a₁ ≠ 0 ne ponovi, ga ima izrek v predpostavki.
@@ -170,7 +170,7 @@ example :=
 /-- Vrsta konvergira natanko tedaj, ko je |q| < 1 (pri a₁ ≠ 0). Smer ⇒ je dokaz iz »Bolj natančno«:
 če Sₙ → S, gredo členi a₁qⁿ = Sₙ₊₁ − Sₙ proti 0, pri |q| ≥ 1 pa je |a₁qⁿ| ≥ |a₁| > 0.
 trditev: MAT-SS-4/geometrijska-vrsta#konvergira-iff
-besedilo: »Vrsta torej konvergira natanko tedaj, ko je $|q| < 1$.« -/
+besedilo: »Vrsta z $a_1 \ne 0$ torej konvergira natanko tedaj, ko je $|q| < 1$.« -/
 theorem konvergira_iff (a₁ q : ℝ) (ha : a₁ ≠ 0) :
     (∃ L, Tendsto (S a₁ q) atTop (𝓝 L)) ↔ |q| < 1 := by
   constructor
@@ -685,7 +685,7 @@ example := ponovitev_delna 1 2 (by norm_num) 5
 
 /-- Ponovitev: množica količnikov, pri katerih vrsta z a₁ ≠ 0 konvergira, je odprti interval (−1, 1).
 trditev: MAT-SS-4/geometrijska-vrsta#ponovitev-konvergenca
-besedilo: »Konvergenca natanko pri $|q| < 1$ (na pamet)« -/
+besedilo: »Konvergenca pri $a_1 \ne 0$ natanko pri $|q| < 1$ (na pamet)« -/
 theorem ponovitev_konvergenca (a₁ : ℝ) (ha : a₁ ≠ 0) :
     {q : ℝ | ∃ L, Tendsto (S a₁ q) atTop (𝓝 L)} = {q | |q| < 1} ∧ {q : ℝ | |q| < 1} = Set.Ioo (-1) 1 :=
   ⟨Set.ext fun q => konvergira_iff a₁ q ha, Set.ext fun _ => by rw [Set.mem_Ioo, ← abs_lt]; exact Iff.rfl⟩

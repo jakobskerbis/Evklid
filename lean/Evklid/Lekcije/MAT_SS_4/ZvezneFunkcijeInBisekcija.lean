@@ -1,8 +1,8 @@
 /-
 vir: content/lessons/MAT-SS-4/zvezne-funkcije-in-bisekcija.md
-sha256: 01117c8876b35a429b974e01a3b8f405b2bfbd24ec1f4e3aa6310b77446fedd9
+sha256: 45a1a9234d62c25081cb75dbb190bcdd1a9fd5d662e19fa0e002f4fdefacfc31
 Model: en korak bisekcije je `korak` (sredina c, obdržana polovica z različnima predznakoma; če je f(c) = 0, obdrži levo
-polovico), interval po n korakih `bisekcija f a b n`; »zaokroži se na« je `zaokrozi k x = ⌊x·10ᵏ + ½⌋`. Približki »≈« so
+polovico; lekcija se tam ustavi, ker je c ničla), interval po n korakih `bisekcija f a b n`; »zaokroži se na« je `zaokrozi k x = ⌊x·10ᵏ + ½⌋`. Približki »≈« so
 dokazani kot |vrednost − približek| ≤ pol enote zadnjega zapisanega mesta. Dolg na obroke je zaporedje `dolg r n`. Funkcija
 »skok« iz simulacije je x za x < 1 in x + 1 za x ≥ 1 (tako jo določa simulacija; lekcija predpisa ne zapiše). Enote (€, m, ure)
 so izpuščene.
@@ -458,13 +458,26 @@ example := And.intro ((zamenjava_padajoca (fun x => 1 / 2 - x) 0 2 1 (by norm_nu
 def Vrstica (f : ℝ → ℝ) (a b : ℝ) (n : ℕ) (l r c v e : ℝ) : Prop :=
   bisekcija f a b n = (l, r) ∧ (l + r) / 2 = c ∧ |f c - v| ≤ e
 
-/-- Razlaga 5 in ustno vprašanje 3: bisekcija ohrani pogoj — vsak interval leži v `[a, b]`, krajišči
-imata vrednosti različnih predznakov (`f(aₙ)·f(bₙ) ≤ 0`).
+/-- Razlaga 5 in ustno vprašanje 3: po n korakih bisekcije je interval `[l, r]` v `[a, b]`, vrednosti na krajiščih nimata istega
+predznaka (`f(l)·f(r) ≤ 0`). Za sredino c velja: če je `f(c) = 0`, je c ničla na `[a, b]`; sicer (`f(l)·f(r) < 0`, `f(c) ≠ 0`)
+naslednji korak obdrži tisto od polovic `[l, c]`, `[c, r]`, na kateri imata krajišči vrednosti različnih predznakov (produkt < 0).
 trditev: MAT-SS-4/zvezne-funkcije-in-bisekcija#bisekcija-pogoj
-besedilo: »Izračunamo sredino $c = \frac{a + b}{2}$ in vrednost $f(c)$, nato obdržimo tisto polovico, na kateri imata krajišči vrednosti različnih predznakov.« -/
+besedilo: »Izračunamo sredino $c = \frac{a + b}{2}$ in vrednost $f(c)$. Če je $f(c) = 0$, je $c$ iskana ničla, sicer obdržimo tisto polovico, na kateri imata krajišči vrednosti različnih predznakov.« -/
 theorem bisekcija_pogoj (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : f a * f b ≤ 0) (n : ℕ) :
     a ≤ (bisekcija f a b n).1 ∧ (bisekcija f a b n).1 ≤ (bisekcija f a b n).2 ∧
-      (bisekcija f a b n).2 ≤ b ∧ f (bisekcija f a b n).1 * f (bisekcija f a b n).2 ≤ 0 := by
+      (bisekcija f a b n).2 ≤ b ∧ f (bisekcija f a b n).1 * f (bisekcija f a b n).2 ≤ 0 ∧
+      ∀ l r c, bisekcija f a b n = (l, r) → c = (l + r) / 2 →
+        (f c = 0 → c ∈ {x ∈ Icc a b | f x = 0}) ∧
+        (f l * f r < 0 → f c ≠ 0 → (bisekcija f a b (n + 1) = (l, c) ∧ f l * f c < 0) ∨
+          (bisekcija f a b (n + 1) = (c, r) ∧ f c * f r < 0)) := by
+  suffices h : a ≤ (bisekcija f a b n).1 ∧ (bisekcija f a b n).1 ≤ (bisekcija f a b n).2 ∧
+      (bisekcija f a b n).2 ≤ b ∧ f (bisekcija f a b n).1 * f (bisekcija f a b n).2 ≤ 0 by
+    refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2, fun l r c e hc => ?_⟩
+    obtain ⟨h1, h2, h3, -⟩ := h
+    simp only [e] at h1 h2 h3
+    refine ⟨fun h0 => ⟨⟨by linarith, by linarith⟩, h0⟩, fun hs h0 => ?_⟩
+    simp only [bisekcija, e]
+    exact obdrzi_polovico f l r c hc hs h0
   induction n with
   | zero => exact ⟨le_rfl, hab, le_rfl, hf⟩
   | succ n ih =>
@@ -490,7 +503,7 @@ besedilo: »Ničlo poznaš na **natančnost** $d_n$: ne veš točno, kje je, ve�
 theorem bisekcija_nicla (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (h : f a * f b ≤ 0) (n : ℕ) :
     ∃ c ∈ Icc (bisekcija f a b n).1 (bisekcija f a b n).2, f c = 0 := by
-  obtain ⟨h1, h2, h3, h4⟩ := bisekcija_pogoj f a b hab h n
+  obtain ⟨h1, h2, h3, h4, -⟩ := bisekcija_pogoj f a b hab h n
   have hsub : Icc (bisekcija f a b n).1 (bisekcija f a b n).2 ⊆ Icc a b := Icc_subset_Icc h1 h3
   have := intermediate_value_uIcc (f := f) (a := (bisekcija f a b n).1) (b := (bisekcija f a b n).2)
     (by rw [uIcc_of_le h2]; exact hf.mono hsub) (nic_med h4)

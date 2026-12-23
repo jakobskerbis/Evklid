@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/obrestni-racun.md
-sha256: 27015df18456eb17d4952e2d9e62311dbdb43a4c6c737aaa2b183f46e1fd5dce
+sha256: 859b074c0fb1a00d1f6b9904e4cbad472233991533c99d7d9679aa8d0598133f
 Model: zneski so realna števila v evrih (enota je izpuščena), odstotek p je število brez znaka %. `navadnoG G₀ p n` je stanje po n letih
 navadnega obrestovanja: vsako leto se prišteje p % začetne glavnice; `obrestnoG G₀ p n` je stanje po n pripisih obrestnega: vsakič se
 prišteje p % trenutnega stanja. Obrazci Gₙ = G₀(1 + n·p/100) in Gₙ = G₀·rⁿ so zato dokazani, ne predpostavljeni. `povecaj C p` in
@@ -107,9 +107,9 @@ theorem delez (C d p : ℝ) (hC : C ≠ 0) :
 /-- Predpostavke trditve `delez` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example := delez 240 18 7.5 (by norm_num)
 
-/-- Razlaga 1: iz d = C·p/100 sledi p = 100·d/C (C ≠ 0).
+/-- Razlaga 1: iz d = C·p/100 sledi p = 100·d/C (lekcija ima C, p > 0, izrek velja za vsak C ≠ 0).
 trditev: MAT-SS-4/obrestni-racun#odstotek-iz-deleza
-besedilo: »Od tod $p = \frac{100 \cdot d}{C}$ (če $C \ne 0$)« -/
+besedilo: »Za $C, p > 0$ je od tod $p = \frac{100 \cdot d}{C}$« -/
 theorem odstotek_iz_deleza (C d p : ℝ) (hC : C ≠ 0) : d = C * p / 100 ↔ p = 100 * d / C := by
   constructor
   · intro h; rw [h]; field_simp
@@ -123,7 +123,7 @@ example :=
   have w : (240 : ℝ) ≠ 0 := by norm_num
   odstotek_iz_deleza (hC := w)
 
-/-- Razlaga 1: iz d = C·p/100 sledi C = 100·d/p (p ≠ 0).
+/-- Razlaga 1: iz d = C·p/100 sledi C = 100·d/p (lekcija ima C, p > 0, izrek velja za vsak p ≠ 0).
 trditev: MAT-SS-4/obrestni-racun#osnova-iz-deleza
 besedilo: »$C = \frac{100 \cdot d}{p}$« -/
 theorem osnova_iz_deleza (C d p : ℝ) (hp : p ≠ 0) : d = C * p / 100 ↔ C = 100 * d / p := by
@@ -687,7 +687,7 @@ example := (napaka_relativna 1000 6 12 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Povzetek (p > 0, G₀ > 0): pri m ≥ 2 pripisih na leto da relativna mera p/m v enem letu več kot letni pripis.
 trditev: MAT-SS-4/obrestni-racun#povzetek-relativna
-besedilo: »relativna mera $\frac{p}{m}$ da v letu pri $m \ge 2$ več kot letni pripis.« -/
+besedilo: »relativna mera $\frac{p}{m}$ da pri $m \ge 2$ v enem letu več kot letni pripis.« -/
 theorem povzetek_relativna (G₀ p : ℝ) (m : ℕ) (hG : 0 < G₀) (hp : 0 < p) (hm : 2 ≤ m) :
     obrestnoG G₀ p 1 < obrestnoG G₀ (p / m) m := (napaka_relativna G₀ p m hG hp hm).1
 example := povzetek_relativna 1000 6 12 (by norm_num) (by norm_num) (by norm_num)

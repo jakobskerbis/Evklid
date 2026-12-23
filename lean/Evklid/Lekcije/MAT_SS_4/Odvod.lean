@@ -1444,16 +1444,17 @@ theorem kviz7_predznak : (∀ x : ℝ, deriv cos x = -sin x ∧ 0 * cos x - 1 * 
   obtain ⟨h1, h2, h3, h4, -, -⟩ := kviz7 (π / 6) hc
   exact ⟨fun x => ⟨(hasDerivAt_cos x).deriv, by ring⟩, by rw [h1.deriv, h2, h3, h4], by norm_num⟩
 
-/-- Preveri se 7, odgovor −2: 1/(cos x)' = −1/sin x, v π/6 je to −2, odvod 1/cos x tam pa ni −2; pravilna pot je (u'v − uv')/v² (v(x) ≠ 0).
+/-- Preveri se 7, odgovor −2: 1/(cos x)' = −1/sin x (sin x ≠ 0), v π/6 je to −2, odvod 1/cos x tam pa ni −2; pravilna pot je (u'v − uv')/v² (v(x) ≠ 0).
 trditev: MAT-SS-4/odvod#kviz7-ulomek
 besedilo: »Izračunal si $\frac{1}{(\cos x)'} = -\frac{1}{\sin x}$. Odvod ulomka ni ulomek z odvodom imenovalca: uporabi $\frac{u' v - u v'}{v^2}$.« -/
-theorem kviz7_ulomek : (∀ x : ℝ, 1 / deriv cos x = -(1 / sin x)) ∧ 1 / deriv cos (π / 6) = -2 ∧ deriv (fun x => 1 / cos x) (π / 6) ≠ -2 ∧
+theorem kviz7_ulomek : (∀ x : ℝ, sin x ≠ 0 → 1 / deriv cos x = -(1 / sin x)) ∧ 1 / deriv cos (π / 6) = -2 ∧ deriv (fun x => 1 / cos x) (π / 6) ≠ -2 ∧
     ∀ (u v : ℝ → ℝ) (x : ℝ), DifferentiableAt ℝ u x → DifferentiableAt ℝ v x → v x ≠ 0 →
       deriv (fun x => u x / v x) x = (deriv u x * v x - u x * deriv v x) / v x ^ 2 := by
-  have h : ∀ x : ℝ, 1 / deriv cos x = -(1 / sin x) := fun x => by
+  have h : ∀ x : ℝ, sin x ≠ 0 → 1 / deriv cos x = -(1 / sin x) := fun x _ => by
     rw [(hasDerivAt_cos x).deriv, one_div_neg_eq_neg_one_div]
-  refine ⟨h, by rw [h, sin_pi_div_six]; norm_num, by rw [kviz7_predznak.2.1]; norm_num,
+  refine ⟨h, by rw [h _ (by rw [sin_pi_div_six]; norm_num), sin_pi_div_six]; norm_num, by rw [kviz7_predznak.2.1]; norm_num,
     fun u v x hu hv h0 => deriv_fun_div hu hv h0⟩
+example := kviz7_ulomek.1 (π / 6) (by rw [sin_pi_div_six]; norm_num)
 example := kviz7_ulomek.2.2.2 sin exp 0 differentiableAt_sin differentiableAt_exp (exp_pos 0).ne'
 
 /-- Preveri se 7, odgovor 0,58: sin x/cos x v π/6 je tan(π/6) = 1/√3 ≈ 0,58; odvod ima v imenovalcu cos² x in je 2/3.

@@ -812,13 +812,14 @@ besedilo: »Vstavimo $x = 4$: $\sqrt{4} - 2 = 0$ in $4 - 4 = 0$. Spet $\frac{0}{
 theorem primer5_vstavimo (x : ℝ) (hx : x = 4) : √x - 2 = 0 ∧ x - 4 = 0 := by subst hx; exact ⟨primer5.1, primer5.2.1⟩
 example := primer5_vstavimo 4 rfl
 
-/-- Primer 5, korak 2: po razširitvi s √x + 2 je ulomek (x − 4)/((x − 4)(√x + 2)) (x ≥ 0).
+/-- Primer 5, korak 2: po razširitvi s √x + 2 je ulomek (x − 4)/((x − 4)(√x + 2)) (x ≥ 0, x ≠ 4: sicer ulomka ni).
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#primer5-razsirimo
 besedilo: »Razširimo s $\sqrt{x} + 2$. Števec postane $x - 4$, ulomek pa $\dfrac{x - 4}{(x - 4)(\sqrt{x} + 2)}$.« -/
-theorem primer5_razsirimo (x : ℝ) (hx : 0 ≤ x) : (√x - 2) / (x - 4) = ((√x - 2) * (√x + 2)) / ((x - 4) * (√x + 2)) ∧
+theorem primer5_razsirimo (x : ℝ) (hx : 0 ≤ x) (_h4 : x ≠ 4) :
+    (√x - 2) / (x - 4) = ((√x - 2) * (√x + 2)) / ((x - 4) * (√x + 2)) ∧
       ((√x - 2) * (√x + 2)) / ((x - 4) * (√x + 2)) = (x - 4) / ((x - 4) * (√x + 2)) :=
   ⟨(mul_div_mul_right _ _ (add_pos_of_nonneg_of_pos (sqrt_nonneg _) two_pos).ne').symm, by rw [primer5_formula x hx]⟩
-example := primer5_razsirimo 1 zero_le_one
+example := primer5_razsirimo 1 zero_le_one (by norm_num)
 
 /-- Pogoste napake, »0/0 je 0 (ali 1)«: v primeru 1 vstavljanje da 0/0, limita pa je 6 in ni ne 0 ne 1.
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#napaka-nic-nic
@@ -1100,15 +1101,15 @@ theorem matura3b (b : ℝ) : (∀ x : ℝ, -4 ≤ x → (√(x + 4) - 2) * (√(
 
 example := (matura3b 1).1 0 (by norm_num)
 
-/-- Matura, naloga 3 b), korak 3: pri x = 0 sta števec in imenovalec 0; za x ≥ −4 je razširjeni ulomek enak b(x + 4 − 4)/(x(√(x + 4) + 2)).
+/-- Matura, naloga 3 b), korak 3: pri x = 0 sta števec in imenovalec 0; za x ≥ −4, x ≠ 0 je razširjeni ulomek enak b(x + 4 − 4)/(x(√(x + 4) + 2)).
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#matura3b-razsirimo
 besedilo: »b) Vstavljanje da $\frac{0}{0}$, zato ulomek razširimo s $\sqrt{x + 4} + 2$: $\dfrac{b\,(\sqrt{x + 4} - 2)(\sqrt{x + 4} + 2)}{x\,(\sqrt{x + 4} + 2)} = \dfrac{b\,(x + 4 - 4)}{x\,(\sqrt{x + 4} + 2)}$.« -/
-theorem matura3b_razsirimo (b : ℝ) : b * (√(0 + 4) - 2) = 0 ∧ ∀ x : ℝ, -4 ≤ x →
+theorem matura3b_razsirimo (b : ℝ) : b * (√(0 + 4) - 2) = 0 ∧ ∀ x : ℝ, x ≠ 0 → -4 ≤ x →
     b * (√(x + 4) - 2) / x = b * (√(x + 4) - 2) * (√(x + 4) + 2) / (x * (√(x + 4) + 2)) ∧
       b * (√(x + 4) - 2) * (√(x + 4) + 2) / (x * (√(x + 4) + 2)) = b * (x + 4 - 4) / (x * (√(x + 4) + 2)) := by
-  refine ⟨by rw [zero_add, primer5.1, mul_zero], fun x hx => ⟨?_, by rw [mul_assoc, (matura3b b).1 x hx]⟩⟩
+  refine ⟨by rw [zero_add, primer5.1, mul_zero], fun x _ hx => ⟨?_, by rw [mul_assoc, (matura3b b).1 x hx]⟩⟩
   exact (mul_div_mul_right _ _ (add_pos_of_nonneg_of_pos (sqrt_nonneg _) two_pos).ne').symm
-example := (matura3b_razsirimo 1).2 0 (by norm_num)
+example := (matura3b_razsirimo 1).2 1 one_ne_zero (by norm_num)
 
 /-- Matura, naloga 3 b), korak 4: za x ≠ 0 smemo krajšati x, ostane b/(√(x + 4) + 2).
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#matura3b-okrajsamo
@@ -1117,7 +1118,7 @@ theorem matura3b_okrajsamo (b x : ℝ) (hx : x ≠ 0) (h4 : -4 ≤ x) : b * (x +
       b * (√(x + 4) - 2) / x = b / (√(x + 4) + 2) := by
   have h : b * (x + 4 - 4) / (x * (√(x + 4) + 2)) = b / (√(x + 4) + 2) := by
     rw [add_sub_cancel_right, mul_comm b x, mul_div_mul_left _ _ hx]
-  obtain ⟨h1, h2⟩ := (matura3b_razsirimo b).2 x h4
+  obtain ⟨h1, h2⟩ := (matura3b_razsirimo b).2 x hx h4
   exact ⟨h, h1.trans (h2.trans h)⟩
 example := matura3b_okrajsamo 1 1 one_ne_zero (by norm_num)
 
