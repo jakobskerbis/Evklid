@@ -1147,7 +1147,7 @@ const exgElasticity = {
         data: { given: [q("L", Lm, "m"), q("d", d.toFixed(1), "mm"), q("m", m, "kg"), q("Y", `${en(Y11)} \\times 10^{11}`, "N/m^2"), q("g", 9.8, "m/s^2")], find: ["\\Delta L"] },
         hint: L("Find the cross-sectional area from the diameter: $A = \\pi d^2/4$.", "व्यास से अनुप्रस्थ काट क्षेत्रफल ज्ञात कीजिए: $A = \\pi d^2/4$।"),
         formula: ["A = \\dfrac{\\pi d^2}{4}", "\\Delta L = \\dfrac{F L}{A Y}"],
-        solution: `$A = \\dfrac{\\pi (${en(d / 1000)})^2}{4} ${ev(A * 1e7, 3)} \\times 10^{-7}\\ \\text{m}^2$\n$F = ${m} \\cdot 9.8 = ${en(F)}\\ \\text{N}$\n$\\Delta L = \\dfrac{${en(F)} \\cdot ${en(Lm)}}{${en(A * 1e7, 3)} \\times 10^{-7} \\cdot ${en(Y11)} \\times 10^{11}} ${ev(dL, 2)}\\ \\text{mm}$`,
+        solution: `$A = \\dfrac{\\pi (${en(d / 1000)})^2}{4} ${ev(A * 1e7, 3)} \\times 10^{-7}\\ \\text{m}^2$\n$F = ${m} \\cdot 9.8 = ${en(F)}\\ \\text{N}$\n$\\Delta L = \\dfrac{${en(F)} \\cdot ${en(Lm)}}{${en(A * 1e7, 3)} \\times 10^{-7} \\cdot ${en(Y11)} \\times 10^{11}} \\approx ${en(dL, 4)} \\times 10^{-3}\\ \\text{m}$\n$\\Delta L ${ev(dL, 2)}\\ \\text{mm}$`,
       });
     }
     if (v === 1) {
@@ -1188,7 +1188,7 @@ const exgElasticity = {
       data: { given: [q("Y", `${en(Y11)} \\times 10^{11}`, "N/m^2"), q("L", Lm, "m"), q("A", A, "mm^2"), q("m", m, "kg"), g10], find: ["U"] },
       hint: L("First find the extension, then the work done by a force that grows steadily from zero.", "पहले खिंचाव ज्ञात कीजिए, फिर शून्य से समान रूप से बढ़ते बल द्वारा किया गया कार्य।"),
       formula: ["\\Delta L = \\dfrac{FL}{AY}", "U = \\tfrac{1}{2}F\\,\\Delta L"],
-      solution: `$F = ${F}\\ \\text{N}$\n$\\Delta L = \\dfrac{${F} \\cdot ${Lm}}{${A} \\times 10^{-6} \\cdot ${en(Y11)} \\times 10^{11}} ${ev(dL * 1000, 4)}\\ \\text{mm}$\n$U = \\tfrac{1}{2} \\cdot ${F} \\cdot ${fx(dL * 1000, 4)} \\times 10^{-3}\\ \\text{J}$\n$U ${ev(U, 2)}\\ \\text{mJ}$`,
+      solution: `$F = ${F}\\ \\text{N}$\n$\\Delta L = \\dfrac{${F} \\cdot ${Lm}}{${A} \\times 10^{-6} \\cdot ${en(Y11)} \\times 10^{11}} ${ev(dL * 1000, 4)} \\times 10^{-3}\\ \\text{m}$\n$U = \\tfrac{1}{2} \\cdot ${F} \\cdot ${fx(dL * 1000, 4)} \\times 10^{-3}\\ \\text{J}$\n$U ${ev(U, 2)}\\ \\text{mJ}$`,
     });
   },
 };
@@ -1344,7 +1344,7 @@ const exgWaveOptics = {
           hint: L("First minimum of a single slit: $a\\sin\\theta = \\lambda$; for small angles $y = D\\theta$.", "एकल झिरी का प्रथम निम्निष्ठ: $a\\sin\\theta = \\lambda$; छोटे कोणों के लिए $y = D\\theta$।"),
           formula: width ? "w = \\dfrac{2\\lambda D}{a}" : "y_1 = \\dfrac{\\lambda D}{a}",
           solution: width
-            ? `$y_1 = \\dfrac{${lam} \\times 10^{-9} \\cdot ${en(D)}}{${en(a)} \\times 10^{-3}} ${ev(y1, 4)}\\ \\text{mm}$\n$w = 2y_1 ${ev(ans, 2)}\\ \\text{mm}$`
+            ? `$y_1 = \\dfrac{${lam} \\times 10^{-9} \\cdot ${en(D)}}{${en(a)} \\times 10^{-3}} ${ev(y1, 4)} \\times 10^{-3}\\ \\text{m}$\n$w = 2y_1 ${ev(ans, 2)}\\ \\text{mm}$`
             : `$y_1 = \\dfrac{${lam} \\times 10^{-9} \\cdot ${en(D)}}{${en(a)} \\times 10^{-3}}$\n$y_1 ${ev(ans, 2)}\\ \\text{mm}$`,
         });
       }

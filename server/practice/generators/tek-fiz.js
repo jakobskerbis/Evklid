@@ -1,7 +1,7 @@
 // Tekmovalne naloge iz fizike (Stefanovo priznanje, fizikalna olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi.
 import { NAMES, g } from "../rng.js";
-import { tx, qty, dat, res, korak, num, roundHalfUp, withMistakes } from "./tek-util.js";
+import { tx, qty, dat, res, korak, num, roundHalfUp, withMistakes, zaokrozi } from "./tek-util.js";
 
 const OS = (slug) => `FIZ-TEK-OS/${slug}`;
 const SS = (slug) => `FIZ-TEK-SS/${slug}`;
@@ -36,7 +36,7 @@ export const TEK_FIZ = [
       }
       if (level === 2) {
         return {
-          text: `${text} Kolikšna je njegova povprečna hitrost na celi poti?`,
+          text: `${text} Kolikšna je njegova povprečna hitrost na celi poti?${zaokrozi(s / T, 2)}`,
           answer: num(s / T, "m/s", 2),
           hint: "Povprečna hitrost je celotna pot, deljena s celotnim časom. Pot dobiš kot ploščino pod grafom $v(t)$.",
           data: { given, find: ["\\bar{v}"] },
@@ -324,7 +324,7 @@ export const TEK_FIZ = [
         hint: "Preveri, ali toplota vode pri ohladitvi na 0 °C zadošča za stalitev vsega ledu. Če ne, se voda ohladi na 0 °C in stali le del ledu.",
         data: { given, find: ["m_{stal}"] },
         formula: "m_v c (T_v - 0) = m_{stal} q_t",
-        solution: `Voda pri ohladitvi na 0 °C odda $${tx(mw)} \\cdot ${c} \\cdot ${T} = ${tx(Qw, 0)}$ J, za ves led bi potrebovali $${tx(Qmelt, 0)}$ J. Toplote je premalo, končna temperatura je 0 °C.\n$m_{stal} = \\dfrac{${tx(Qw, 0)}}{${lam}} ${res(melted, 3, "kg")}$.`,
+        solution: `Voda pri ohladitvi na 0 °C odda $${tx(mw)} \\cdot ${c} \\cdot ${T} = ${tx(Qw, 0)}$ J, za ves led bi potrebovali $${tx(Qmelt, 0)}$ J. ${Qmelt - Qw < 1e-6 ? "Toplote je ravno dovolj: ves led se stali, končna temperatura je 0 °C." : "Toplote je premalo, zato se stali le del ledu, končna temperatura je 0 °C."}\n$m_{stal} = \\dfrac{${tx(Qw, 0)}}{${lam}} ${res(melted, 3, "kg")}$.`,
       };
     },
   },
@@ -959,7 +959,7 @@ export const TEK_FIZ = [
         hint: "Izkoristek Carnotovega stroja je $\\eta = 1 - T_2 / T_1$.",
         data: { given: [dat("T_1", T1, "K"), dat("T_2", T2, "K"), dat("Q_1", Q1, "kJ")], find: ["A"] },
         formula: ["\\eta = 1 - \\dfrac{T_2}{T_1}", "A = \\eta Q_1"],
-        solution: `$\\eta = 1 - \\dfrac{${T2}}{${T1}} = ${tx(1 - T2 / T1, 4)}$.\n$A = ${tx(1 - T2 / T1, 4)} \\cdot ${Q1} ${res(W, 2, "kJ")}$.`,
+        solution: `$\\eta = 1 - \\dfrac{${T2}}{${T1}} ${korak(1 - T2 / T1, 4)}$.\n$A = \\eta Q_1 = \\left(1 - \\dfrac{${T2}}{${T1}}\\right) \\cdot ${Q1} ${res(W, 2, "kJ")}$ (izkoristka vmes ne zaokrožimo).`,
       };
     },
   },

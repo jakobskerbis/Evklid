@@ -370,7 +370,7 @@ export const EXAM_FIZ = [
         data: { given: [dq("P", Pw, "kW"), dq("v", kmh, "km/h"), dq("s", dist, "km")], find: ["W"] },
         hint: L("At constant speed the engine force equals the resistance: $F = P/v$. Then $W = Fs$.", "नियत चाल पर इंजन का बल प्रतिरोधी बल के बराबर होता है: $F = P/v$। फिर $W = Fs$।"),
         formula: ["P = F v", "W = F s"],
-        solution: `$v = ${kmh}/3.6 = ${en(vv)}\\ \\text{m/s}$\n$F = \\dfrac{${Pw * 1000}}{${en(vv)}} \\approx ${en(F, 1)}\\ \\text{N}$\n$W = ${en(F, 1)} \\cdot ${dist * 1000} \\approx ${en(W / 1e6, 1)}\\ \\text{MJ}$`,
+        solution: `$v = ${kmh}/3.6 = ${en(vv)}\\ \\text{m/s}$\n$F = \\dfrac{${Pw * 1000}}{${en(vv)}} \\approx ${en(F, 1)}\\ \\text{N}$\n$W = ${en(F, 1)} \\cdot ${dist * 1000} \\approx ${en(W / 1e6, 3)} \\times 10^6\\ \\text{J} \\approx ${en(W / 1e6, 1)}\\ \\text{MJ}$`,
       });
     },
   },
@@ -1034,7 +1034,7 @@ export const EXAM_FIZ = [
         answer: num(R, 3),
         hint: L("The magnetic force provides the centripetal force: $qvB = \\dfrac{mv^2}{r}$.", "चुंबकीय बल ही अभिकेंद्र बल प्रदान करता है: $qvB = \\dfrac{mv^2}{r}$।"),
         formula: "r = \\dfrac{m v}{q B}",
-        solution: `$r = \\dfrac{9.11 \\times 10^{-31} \\cdot ${en(v / 1e6)} \\times 10^6}{1.6 \\times 10^{-19} \\cdot ${B}} \\approx ${en(R, 3)}\\ \\text{mm}$`,
+        solution: `$r = \\dfrac{9.11 \\times 10^{-31} \\cdot ${en(v / 1e6)} \\times 10^6}{1.6 \\times 10^{-19} \\cdot ${B}} \\approx ${en(R, 5)} \\times 10^{-3}\\ \\text{m} \\approx ${en(R, 3)}\\ \\text{mm}$`,
       });
     },
   },

@@ -3899,10 +3899,10 @@ export const DODATNE_MAT_OS = [
           return T({
             text: `Kolikšna je vsota notranjih kotov ${nm(n).replace(/k$/, "ka")}?`,
             answer: num((n - 2) * 180, "°", null, [
-              [n * 180, "Iz enega oglišča večkotnik razdelimo na n − 2 trikotnikov, ne na n."],
+              [n * 180, "Večkotnik z diagonalami razdelimo na n − 2 trikotnikov, ne na n."],
               [(n - 2) * 360, "Vsota kotov trikotnika je 180°."],
             ]),
-            hint: "Z diagonalami iz enega oglišča razdeli večkotnik na trikotnike. Koliko jih je?",
+            hint: "Večkotnik z diagonalami razdeli na trikotnike. Pri konveksnem večkotniku lahko vse te diagonale narišeš iz enega oglišča. Koliko trikotnikov dobiš?",
             given: [`\\text{lik} = \\text{${nm(n)}}`],
             find: ["\\text{vsota notranjih kotov}"],
             formula: "S = (n - 2) \\cdot 180^\\circ",

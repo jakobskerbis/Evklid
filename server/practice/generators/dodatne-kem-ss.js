@@ -2578,10 +2578,14 @@ const genTopnost = {
         );
       }
       if (k === 4) {
-        const m1 = r.int(4, 40) * 10;
-        const w1 = r.int(2, 15);
-        const ms = r.int(1, 10) * 5;
-        const w = (100 * ((w1 / 100) * m1 + ms)) / (m1 + ms);
+        let m1, w1, ms, w;
+        // Nasičena raztopina NaCl ima okoli 26 % soli: več se je ne raztopi (AUDIT-302).
+        do {
+          m1 = r.int(4, 40) * 10;
+          w1 = r.int(2, 15);
+          ms = r.int(1, 10) * 5;
+          w = (100 * ((w1 / 100) * m1 + ms)) / (m1 + ms);
+        } while (w > 26);
         const unit = r.pick(["g", "kg"]);
         return mk(
           r.pick([`V $${m1}\\ \\mathrm{${unit}}$ raztopine soli z masnim deležem $${w1}\\ \\%$ raztopimo še $${ms}\\ \\mathrm{${unit}}$ soli. Kolikšen je nov masni delež soli (v %)? ${zaokr(1)}`, `${name} ${g(name, "ima", "ima")} $${m1}\\ \\mathrm{${unit}}$ slanice z $w = ${w1}\\ \\%$ in vanjo ${g(name, "strese", "strese")} še $${ms}\\ \\mathrm{${unit}}$ soli, ki se vsa raztopi. Kolikšen je nov masni delež soli v %? ${zaokr(1)}`]),

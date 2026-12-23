@@ -1,7 +1,7 @@
 // Izpitne naloge iz kemije (angleško) za JEE, NEET, gaokao in CBSE: mol, stehiometrija,
 // raztopine, plini, pH, termokemija, ravnotežje, kinetika, elektrokemija, zgradba atoma.
 // Dvojezično (angleško / hindijsko): const L = bi(lang); H(…) = besedilo samo v hindijski nalogi.
-import { en, num, numM, dq, bi, roundToL, task } from "./exam-util.js";
+import { en, num, numM, dq, bi, roundToL, task, tocneDecimalke } from "./exam-util.js";
 import { roundHalfUp } from "../check.js";
 
 const T = (slug) => `KEM-EXB/${slug}`;
@@ -39,7 +39,7 @@ export const EXAM_KEM = [
           const n = r.pick([0.1, 0.2, 0.25, 0.5, 1.5, 2, 3, 4]);
           return task({
             text: L(`What is the mass of ${en(n)} mol of ${name} ($\\mathrm{${f}}$, $M = ${en(M)}$ g/mol), in grams?`, `${hn} ($\\mathrm{${f}}$, $M = ${en(M)}$ g/mol) के ${en(n)} mol का द्रव्यमान ग्राम में कितना है?`),
-            answer: numM(Math.round(n * M * 1e6) / 1e6, 2, [[M / n, L("Multiply the amount by the molar mass, do not divide.", "मात्रा को मोलर द्रव्यमान से गुणा कीजिए, भाग नहीं।")], [n / M, L("Mass = amount × molar mass.", "द्रव्यमान = मात्रा × मोलर द्रव्यमान।")]]),
+            answer: numM(Math.round(n * M * 1e6) / 1e6, tocneDecimalke(n * M, 2), [[M / n, L("Multiply the amount by the molar mass, do not divide.", "मात्रा को मोलर द्रव्यमान से गुणा कीजिए, भाग नहीं।")], [n / M, L("Mass = amount × molar mass.", "द्रव्यमान = मात्रा × मोलर द्रव्यमान।")]]),
             data: { given: [dq("n", n, "mol"), dq("M", M, "g/mol")], find: ["m"] },
             hint: L("Molar mass tells you the mass of one mole.", "मोलर द्रव्यमान एक मोल का द्रव्यमान बताता है।"),
             formula: "m = n M",
@@ -814,7 +814,7 @@ export const EXAM_KEM = [
           data: { given: [`k_2/k_1 = ${f}`, dq("T_1", T1, "K"), dq("T_2", T2, "K"), dq("R", 8.314, "J/(mol\\,K)")], find: ["E_a"] },
           hint: L("Solve the two-temperature Arrhenius equation for $E_a$.", "दो तापों वाले आरेनियस समीकरण को $E_a$ के लिए हल कीजिए।"),
           formula: "E_a = \\dfrac{R \\ln(k_2/k_1)}{1/T_1 - 1/T_2}",
-          solution: `$\\ln ${f} \\approx ${en(Math.log(f), 4)}$\n$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} = ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("सक्रियण ऊर्जा: ")}$E_a = \\dfrac{8.314 \\cdot ${en(Math.log(f), 4)}}{${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}} \\approx ${en(Ea, 1)}\\ \\text{kJ/mol}$`,
+          solution: `$\\ln ${f} \\approx ${en(Math.log(f), 4)}$\n$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} = ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("सक्रियण ऊर्जा: ")}$E_a = \\dfrac{8.314 \\cdot ${en(Math.log(f), 4)}}{${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}} \\approx ${en(Ea * 1000, 0)}\\ \\text{J/mol} \\approx ${en(Ea, 1)}\\ \\text{kJ/mol}$`,
         });
       }
       const m = r.pick([1, 2]), n = r.pick([0, 1, 2]), fa = r.pick([2, 3]), fb = r.pick([2, 3, 4]);

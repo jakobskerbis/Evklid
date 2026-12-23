@@ -2,10 +2,10 @@
 // Naloge so v angleščini (decimalna pika), ker so izpiti mednarodni; inštruktor jih
 // razloži v jeziku učenca.
 import { roundHalfUp, gcd } from "../check.js";
-import { withMistakes, choiceWhy } from "./tek-util.js";
+import { withMistakes, choiceWhy, tocneDecimalke } from "./tek-util.js";
 
 // Tipične napake (answer.mistakes) in izbira z razlago: isti pomožni funkciji kot pri tekmovanjih.
-export { withMistakes, choiceWhy };
+export { withMistakes, choiceWhy, tocneDecimalke };
 
 // Število z decimalno piko: en(2.5) → "2.5", en(2.456, 2) → "2.46".
 export const en = (x, d = null) => (d === null ? String(Number(Number(x).toFixed(10))) : roundHalfUp(x, d).toFixed(d));
