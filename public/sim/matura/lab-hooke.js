@@ -6,7 +6,7 @@ import { cistZacetni, koeficient, masa, podaljsek, mehka, zadnjePoMasi, OPOZORIL
 // Najnovejše meritve pri vsaki masi ležijo največ 2,5 mm od premice skozi izhodišče (kot vodeni korak »lepaVrsta«):
 // odčitek pri nihajoči vzmeti ali po preobremenitvi (trajni podaljšek) je odmaknjen več milimetrov.
 export function naPremici(c) {
-  const r = zadnjePoMasi(c);
+  const r = zadnjePoMasi(c, mehka(c)); // tudi vrstice raztegnjene vzmeti: preobremenjena vzmet ne dobi točke
   if (r.length < 3) return false;
   const k = koeficient(r) / 100; // N/cm
   return k > 0 && r.every((x) => Math.abs(podaljsek(x) - ((masa(x) / 1000) * 9.81) / k) <= 0.25);
@@ -26,7 +26,7 @@ export default {
   tol: 0.01,
   resnica: (B) => B.kNom.mehka,
   // Iz tabele kot račun pod grafom: premica F(x) skozi izhodišče iz najnovejše meritve pri vsaki masi mehke vzmeti
-  // (vsaj tri mase), k = Σ F·x / Σ x² (x v cm, zato · 100 v N/m).
+  // (vsaj tri mase), k = Σ F·x / Σ x² (x v cm, zato · 100 v N/m); meritve na raztegnjeni vzmeti ne štejejo.
   izMeritev: (c) => {
     const r = zadnjePoMasi(c);
     return r.length >= 3 ? koeficient(r) : NaN;
@@ -41,7 +41,7 @@ export default {
       kaj: "Meril si pri vsaj petih različnih masah, največja vsaj 200 g",
       tock: 1,
       ok: (c) => {
-        const r = zadnjePoMasi(c);
+        const r = zadnjePoMasi(c, mehka(c));
         return r.length >= 5 && Math.max(...r.map(masa)) >= 200;
       },
     },
