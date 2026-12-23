@@ -92,7 +92,7 @@ function formulas(kind, p) {
   if (kind === "piramida") {
     const [n, a, v] = p;
     const O = (n * a * a) / (4 * Math.tan(Math.PI / n)), ri = a / (2 * Math.tan(Math.PI / n)), va = Math.hypot(v, ri);
-    return { P: `P = O + pl ${eq(O, va)} ${T(O)} + ${n}\\cdot\\frac{${a}\\cdot ${T(va)}}{2} ${eq(O, va, O + (n * a * va) / 2)} ${T(O + (n * a * va) / 2)}`, V: `V = \\frac{O\\cdot v}{3} ${eq(O)} \\frac{${T(O)}\\cdot ${v}}{3} ${eq(O, (O * v) / 3)} ${T((O * v) / 3)}`, note: `Osnovna ploskev je ${lik(n)}. Višina stranske ploskve v_a = √(v² + ρ²) ${eqT(va)} ${fmt(va)} (ρ je polmer včrtane krožnice osnove). Piramida ima tretjino prostornine prizme z enako osnovo in višino.` };
+    return { P: `P = O + pl ${eq(O, va)} ${T(O)} + ${n}\\cdot\\frac{${a}\\cdot ${T(va)}}{2} ${eq(O, va, O + (n * a * va) / 2)} ${T(O + (n * a * va) / 2)}`, V: `V = \\frac{O\\cdot v}{3} ${eq(O)} \\frac{${T(O)}\\cdot ${v}}{3} ${eq(O, (O * v) / 3)} ${T((O * v) / 3)}`, note: `Osnovna ploskev je ${lik(n)}. Višina stranske ploskve v<sub>a</sub> = √(v² + ρ²) ${eqT(va)} ${fmt(va)} (ρ je polmer včrtane krožnice osnove). Piramida ima tretjino prostornine prizme z enako osnovo in višino.` };
   }
   if (kind === "stozec") {
     const [r, v] = p;

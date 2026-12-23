@@ -135,10 +135,11 @@ function parseChecks(md) {
       out.push(cur);
     } else if (!cur) continue;
     else if (DRAW_OPEN.test(line) && !cur.options.length && !cur.eq.length && !cur.items.length) {
-      // Risba v vprašanju: blok do »:::« dobesedno (vrstice risbe se ne razčlenijo kot odgovori).
+      // Risba v vprašanju: blok do »:::« dobesedno (vrstice risbe se ne razčlenijo kot odgovori). Zamiki ostanejo:
+      // v risbi »molekula« presledki povedo, nad katerim atomom stoji vez.
       const block = [line];
       while (++li < lines.length) {
-        block.push(lines[li].trim());
+        block.push(lines[li].trim() === ":::" ? ":::" : lines[li].trimEnd());
         if (lines[li].trim() === ":::") break;
       }
       const b = block.join("\n");
