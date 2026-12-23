@@ -61,18 +61,24 @@ export function ustvariCrkovanje(ur) {
     }
     cs.restore();
   }
-  // oznake [{ poteze, popravek }] na strani i (poteze so potezne te strani); prazen seznam ali null jih pobriše
+  // število potez v okvirju vsake besede (seznam potez besed) na strani i ob pošiljanju preverjanja (AUDIT-305)
+  const stejVBesedah = (i, besede) => besede.map((p) => (ur.strani[i] && p.length ? vOznaki(ur.strani[i], { okvir: okvirOznake(p) }) : 0));
+  // oznake [{ poteze, popravek, n? }] na strani i (poteze so potezne te strani); prazen seznam ali null jih pobriše.
+  // n = število potez v okvirju ob pošiljanju (stejVBesedah): beseda, popravljena med čakanjem (npr. strešica), ni označena
   function oznaciCrkovanje(i, oznake) {
     const st = ur.strani[i];
     crkovanje = null;
     if (oznake?.length && st) {
       const na = new Set(st.poteze);
-      const veljavne = oznake.filter((o) => o.poteze.length && o.poteze.every((p) => na.has(p))).map((o) => ({ ...o, okvir: okvirOznake(o.poteze) }));
-      for (const o of veljavne) o.n = vOznaki(st, o);
+      const veljavne = oznake
+        .filter((o) => o.poteze.length && o.poteze.every((p) => na.has(p)))
+        .map((o) => ({ ...o, okvir: okvirOznake(o.poteze) }))
+        .filter((o) => (o.n0 = vOznaki(st, o)) <= (Number.isInteger(o.n) ? o.n : Infinity))
+        .map(({ n0, ...o }) => ({ ...o, n: n0 }));
       if (veljavne.length) crkovanje = { i, oznake: veljavne, kljuc: null };
     }
     ur.oder.dataset.crkovanje = "";
     ur.risiSvezo();
   }
-  return { risiCrkovanje, oznaciCrkovanje, spremembaPotez };
+  return { risiCrkovanje, oznaciCrkovanje, stejVBesedah, spremembaPotez };
 }
