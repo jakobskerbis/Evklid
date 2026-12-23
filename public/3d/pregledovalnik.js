@@ -5,6 +5,7 @@
 import { THREE, ustvariSceno, kakovostNaprave, studioNaprave, gibanje, poveziGumbVrtenja } from "./scena.js";
 import { obsegVidnega, vKadru, vidnaKrogla } from "./kader.js";
 import { skoziLupino } from "./izbira.js";
+import { tipkeIzbire, uskladiTab } from "./izbira-tipke.js";
 import { mrezeOvojev, okvirDela as okvirDelaVSvetu } from "./ovoji.js";
 import { t, dodajIzvirnik } from "/i18n.js";
 import SL3D from "/i18n/sl-3d.js";
@@ -550,15 +551,36 @@ export function odpriModel(el, mod, opts = {}) {
   // (`drug`, npr. »Glava in vrat (povečano)« ali skrit ovoj) ali je model oz. izbrani del povsem izven kadra. Kader, ki
   // ga je uporabnik sam povečal ali premaknil, sicer ostane (nikoli ga ne oddaljimo samo zato, ker model sega čez rob).
   // Dokler je kamera v samodejnem kadru, poskrbimo, da je model cel v kadru (telefon: okno pod odrom zmanjša oder).
-  let avto = null; // zadnji samodejni kader { c, d }
+  // zadnji samodejni kader: c, r, d; smer kamere ob koncu preleta; zacetna: smer in okvir ob odprtju; cel: okvir modela
+  let avto = null;
+  const smerKamere = () => kit.camera.position.clone().sub(kit.controls.target).normalize();
   function poleti(c, r, o = {}) {
+    const smer = o.smer ? o.smer.clone().normalize() : smerKamere();
     kit.poleti(c, r, o);
-    avto = { c: c.clone(), d: o.razdalja ?? kit.fitRazdalja(r) };
+    avto = { c: c.clone(), r, d: o.razdalja ?? kit.fitRazdalja(r), smer, zacetna: !!o.pokonci, cel: !!(o.pokonci || o.cel) };
   }
   function uporabnikovKader() {
     if (!avto || kit.leti) return false;
     const d = kit.camera.position.distanceTo(kit.controls.target);
     return Math.abs(d - avto.d) > 0.04 * avto.d || kit.controls.target.distanceTo(avto.c) > 0.04 * avto.d;
+  }
+  // Druga širina odra (zožitev okna, zasuk telefona): stikala organa dobijo svoje mesto, samodejni kader, izračunan za
+  // prejšnje razmerje (model bi bil odrezan ali premajhen), ponovimo. Povečavo in premik uporabnika pustimo pri miru,
+  // zavrten model ostane zavrten. Samo širina: višino odra spreminjajo okno dela (kadrirajIzbiro) in vrstice brskalnika.
+  let sirina = 0;
+  function poSirini() {
+    const w = kit.velikost.w;
+    if (w <= 1 || w === sirina || !model) return; // oder v skritem koraku lekcije je 0 × 0
+    const prva = !sirina;
+    sirina = w;
+    postaviNadzor(); // tudi ob prvi pravi širini: model, sestavljen v skritem koraku, je stikala postavil po takratnem oknu
+    if (prva) return;
+    if (!avto || !model.group || uporabnikovKader()) return;
+    const zavrten = !kit.leti && smerKamere().angleTo(avto.smer) > 0.01;
+    const [c, r] = avto.cel && typeof model.okvir === "function" ? kadrModela() : [avto.c, avto.r];
+    if (zavrten) poleti(c, r, { trajanje: 0, cel: avto.cel });
+    else if (avto.zacetna) poleti(c, r, { trajanje: 0, smer: zacetnaSmer(), pokonci: true });
+    else poleti(c, r, { trajanje: 0, smer: avto.smer, cel: avto.cel });
   }
   const drugKader = ([pc, pr], [mc, mr]) => mc.distanceTo(pc) > 0.2 * Math.max(mr, pr) || mr / pr > 1.25 || pr / mr > 1.25;
   function kadrirajPogled(prej) {
@@ -566,7 +588,7 @@ export function odpriModel(el, mod, opts = {}) {
     const [mc, mr] = kadrModela();
     const drug = drugKader(prej, [mc, mr]);
     if (!drug && vidnaKrogla(THREE, kit.camera, mc, mr) && (uporabnikovKader() || vKadru(THREE, kit.camera, mc, mr, 1.02))) return;
-    poleti(mc, mr, { trajanje: 0.6 });
+    poleti(mc, mr, { trajanje: 0.6, cel: true });
   }
   function kadrirajIzbiro(d, prej) {
     kit.posodobiVelikost?.();
@@ -931,12 +953,14 @@ export function odpriModel(el, mod, opts = {}) {
         const seg = mk("div", "seg k3-seg");
         seg.setAttribute("role", "radiogroup");
         seg.setAttribute("aria-label", c.oznaka);
-        const oznaci = (v) =>
+        const oznaci = (v) => {
           seg.querySelectorAll("button").forEach((x) => {
             const da = x.dataset.k === String(v);
             x.classList.toggle("active", da);
             x.setAttribute("aria-checked", String(da));
           });
+          uskladiTab(seg);
+        };
         const si = { c, zadnja: c.vrednost, nastavi: oznaci };
         sinh.push(si);
         for (const [k, ime] of c.moznosti || []) {
@@ -952,6 +976,7 @@ export function odpriModel(el, mod, opts = {}) {
           });
           seg.append(b);
         }
+        tipkeIzbire(seg);
         box.append(seg);
         nadzorEl.append(box);
       } else if (c.tip === "gumb") {
@@ -1022,6 +1047,7 @@ export function odpriModel(el, mod, opts = {}) {
       pocisti.push(
         kit.naKorak((dt) => {
           cas += dt;
+          poSirini();
           const sije = korakNamigSija(dt);
           if (casIzpisa += dt, casIzpisa > 0.25) {
             casIzpisa = 0;
@@ -1216,6 +1242,26 @@ export function odpriModel(el, mod, opts = {}) {
     zapri.focus();
   }
 
+  // Mesto stikal in zamik modela po širini zaslona: ob gradnji in ob vsaki drugi širini odra (poSirini).
+  function postaviNadzor() {
+    // Organ: nadzor (npr. stikalo »Prerez«) lebdi na odru levo zgoraj, spodaj ostanejo deli in »Podrobnosti organa«.
+    // organ: stikala lebdijo nad odrom; na telefonu (≤ 480 px) so pod odrom, da ne prekrijejo vrha organa. Na strani /3d
+    // tudi ob ozkem odru: pri ležečem telefonu je ob plošči in pas s stikali bi prekril gumbe na odru (v lekciji to uredi 3d.css).
+    const w = kit.velikost.w;
+    const naOdru = model.postavitev === "organ" && !ozekZaslon.matches && !(opts.stran && w > 1 && w <= 520);
+    if (nadzorEl.parentNode !== (naOdru ? oder : spodaj)) {
+      const fokus = nadzorEl.contains(document.activeElement) ? document.activeElement : null; // premik v DOM ga izgubi
+      if (naOdru) oder.append(nadzorEl);
+      else (oModelu || vlozekEl).after(nadzorEl); // isto mesto kot ob odprtju
+      fokus?.focus({ preventScroll: true });
+    }
+    // telefon pokonci: stikala organa (Učne barve, Prerez) pod gumbi; model nižje, da ga ne prekrijejo (3d.css ≤ 480 px)
+    // Organi na strani /3d (tudi tkiva pod povečavo): orodna vrstica lebdi čez vrh odra tudi na računalniku in pri tkivih
+    // (mrežnica, mešički, nefron, režnjič so segali podnjo, ocena posnetkov 18. 11.), zato zamik tudi tam.
+    const organi = opts.stran && (model.postavitev === "organ" || info.podrocje === "organi");
+    kit.zamikZgoraj?.(organi ? (ozekZaslon.matches ? 48 : 40) : 0);
+  }
+
   function dokoncaj(m, ponastavi) {
     model = m;
     // Model iz datoteke (organ): plast »Nalaganje« ostane, dokler se senčilniki ne prevedejo (kit.pripravi spodaj).
@@ -1224,15 +1270,7 @@ export function odpriModel(el, mod, opts = {}) {
     el.classList.toggle("k3-organ", model.postavitev === "organ");
     // Celice (oder: "celica"): temno vijoličen oder kot v ciljnem videzu celic (public/3d/celice-videz.js).
     el.classList.toggle("k3-celica", model.oder === "celica");
-    // Organ: nadzor (npr. stikalo »Prerez«) lebdi na odru levo zgoraj, spodaj ostanejo deli in »Podrobnosti organa«.
-    // organ: stikala lebdijo nad odrom; na telefonu (≤ 480 px) so pod odrom, da ne prekrijejo vrha organa
-    if (model.postavitev === "organ" && !ozekZaslon.matches) oder.append(nadzorEl);
-    else if (nadzorEl.parentNode !== spodaj) spodaj.insertBefore(nadzorEl, deliGlava || deliEl);
-    // telefon pokonci: stikala organa (Učne barve, Prerez) pod gumbi; model nižje, da ga ne prekrijejo (3d.css ≤ 480 px)
-    // Organi na strani /3d (tudi tkiva pod povečavo): orodna vrstica lebdi čez vrh odra tudi na računalniku in pri tkivih
-    // (mrežnica, mešički, nefron, režnjič so segali podnjo, ocena posnetkov 18. 11.), zato zamik tudi tam.
-    const organi = opts.stran && (model.postavitev === "organ" || info.podrocje === "organi");
-    kit.zamikZgoraj?.(organi ? (matchMedia("(max-width: 480px)").matches ? 48 : 40) : 0);
+    postaviNadzor();
     if (model.group) kit.scene.add(model.group);
     kit.nastaviOkolje(model.okolje === "studio" ? "studio" : "soba");
     kit.nastaviLuci(model.luci !== false);
