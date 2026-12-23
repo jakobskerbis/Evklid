@@ -612,9 +612,9 @@ async function checkTask(task, ctx, value) {
     fb.innerHTML = `<div class="fb info">${t("task.checking")}</div>`;
     const stop = checkBar(fb);
     try {
-      r = await api(`/api/students/${state.student.id}/tasks/${task.id}/answer`, { rok: CAKAJ_MS, method: "POST", body: { answer: value } });
+      r = await api(`/api/students/${state.student.id}/tasks/${task.id}/answer`, { rok: CAKAJ_MS, method: "POST", body: { answer: value, attempt: (task.attempts || 0) + 1 } });
     } finally {
-      stop(!!r);
+      stop(!!r), (task.attempts = r?.attempts || task.attempts); // AUDIT-304: ponovljena oddaja po izgubljenem odzivu ne porabi še enega poskusa
     }
   } catch (err) {
     // Naloge vadnice ni več (npr. vnaprej prenesena naloga, ki jo je strežnik ob kliku na drugi napravi ustvaril znova):
@@ -658,7 +658,7 @@ async function checkTask(task, ctx, value) {
       ${r.solution ? workedBlock(task, r.solution, r.correct ? t("task.solution") : t("task.example")) : ""}`;
     html += ctx.mode !== "practice" && r.next?.finished ? sessionDoneCard(ctx.mode, r.next, r.xp) : next(ctx.mode === "practice" && !r.correct ? t("task.similar") : t("task.next"));
   } else if (r.correct) {
-    html = `<div class="fb ok pop">${icon("circle-check")}<span><b>${t("task.correctBang")}</b>${r.levelUp ? t("task.harder") : ""}</span><span class="xp-gain">${r.offline ? t("off.xpLater") : `<bdi dir="ltr">+${r.xp.gained} XP</bdi>`}</span></div>
+    html = `<div class="fb ok pop">${icon("circle-check")}<span><b>${t("task.correctBang")}</b>${r.levelUp ? t("task.harder") : ""}</span>${r.krog ? "" : `<span class="xp-gain">${r.offline ? t("off.xpLater") : `<bdi dir="ltr">+${r.xp.gained} XP</bdi>`}</span>`}</div>
       ${r.offline ? "" : xpItemsHtml(r.xp)}
       ${r.mastered ? `<div class="fb mastered pop">${icon("trophy")}<span>${t("task.mastered")}</span></div>` : ""}
       ${r.unlocked ? unlockedHtml(r.unlocked) : ""}
@@ -1127,9 +1127,9 @@ async function openSim(entry, subjectName, y = 0) {
         set: (v) => localStorageSet(key, JSON.stringify(v)),
         clear: () => localStorageSet(key, ""),
       },
-      onSave: async ({ pola, points, izbira, seconds }) => {
+      onSave: async ({ pola, points, izbira, seconds, zacetek }) => {
         try {
-          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, izbira, seconds } });
+          const res = await api(`/api/students/${sid}/exam-sim`, { method: "POST", body: { paper: entry.id, pola, points, izbira, seconds, zacetek } });
           if (state.student?.id === sid && currentView === "exams") loadExams(state.examKey);
           return res;
         } catch (err) {
