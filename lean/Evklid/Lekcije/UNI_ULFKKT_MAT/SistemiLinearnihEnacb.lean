@@ -8,7 +8,7 @@ zadnji stolpec b. Rang je Mathlibov `Matrix.rank` (razsežnost prostora stolpcev
 z leve z obrnljivo matriko E (det E ≠ 0), pivoti pa vodilni (prvi neničelni) elementi vrstic stopničaste oblike E · [A | b].
 Enote (g, deleži v %) so izpuščene.
 Ni v Leanu: Gaussova eliminacija kot algoritem in obstoj stopničaste oblike za poljubno matriko (dokazana je za primera 2 in 3 ter izpitno
-nalogo 1), pravilo »vezane neznanke = stolpci s pivoti«, PA = LU; sovpadajoči premici (oba ranga 1, en prost parameter); da se pri
+nalogo 1), da je rang enak številu neničelnih vrstic (pivotov) poljubne stopničaste oblike (za primere je rang izračunan posebej), pravilo »vezane neznanke = stolpci s pivoti«, PA = LU; sovpadajoči premici (oba ranga 1, en prost parameter); da se pri
 a = 2, b ≠ 3 vsak par ravnin iz Primera 3 seka v premici (dokazano je le, da skupne točke ni); opisi operacij, numerični nasveti (pivotiranje, slaba pogojenost), spektrofotometrija kot opis, risbe premic in ravnin,
 vrstice, ki naštevajo, kaj znati za izpit.
 -/
@@ -135,6 +135,37 @@ theorem pristevanje_dokaz {n : ℕ} (ai aj x : Fin n → ℝ) (bi bj u : ℝ) (h
   rw [add_dotProduct, smul_dotProduct, hi, hj, smul_eq_mul]
 
 example := pristevanje_dokaz (fun _ : Fin 2 => 0) (fun _ => 0) (fun _ => 0) 0 0 1 (by simp) (by simp)
+
+/-- Pomožno: rang je največja moč linearno neodvisne podmnožice stolpcev.
+pomozno -/
+theorem rang_stolpci {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+    IsGreatest {k | ∃ s : Finset (Fin n), s.card = k ∧ LinearIndependent ℝ fun j : s => A.col j} A.rank := by
+  constructor
+  · obtain ⟨κ, a, ha, hs, hl⟩ := exists_linearIndependent' ℝ A.col
+    have : Fintype κ := Fintype.ofInjective a ha
+    refine ⟨Finset.univ.map ⟨a, ha⟩, ?_, ?_⟩
+    · rw [Finset.card_map, Finset.card_univ, rank_eq_finrank_span_cols, ← hs, finrank_span_eq_card hl]
+    · have e : ∀ j : (Finset.univ.map ⟨a, ha⟩ : Finset (Fin n)), ∃ k, a k = j := fun ⟨j, hj⟩ => by simpa using hj
+      choose g hg using e
+      have hi : Function.Injective g := fun i j h => Subtype.ext (by rw [← hg i, ← hg j, h])
+      have := hl.comp g hi
+      simpa [Function.comp_def, hg] using this
+  · rintro k ⟨s, rfl, hl⟩
+    rw [rank_eq_finrank_span_cols, ← Fintype.card_coe, ← finrank_span_eq_card hl]
+    exact Submodule.finrank_mono (Submodule.span_mono (Set.range_comp_subset_range _ _))
+
+/-- Rang je največje število linearno neodvisnih vrstic in hkrati stolpcev; množenje z obrnljivo matriko z leve (vrstične operacije) ga ne spremeni.
+trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#rang-vrsticne
+besedilo: »**Rang** matrike $A$, $\operatorname{rang} A$, je največje število linearno neodvisnih vrstic matrike $A$; enako je največjemu številu linearno neodvisnih stolpcev. Vrstične operacije ranga ne spremenijo« -/
+theorem rang_vrsticne {m n : ℕ} (E : Matrix (Fin m) (Fin m) ℝ) (A : Matrix (Fin m) (Fin n) ℝ) :
+    (E.det ≠ 0 → (E * A).rank = A.rank) ∧ A.rank = Module.finrank ℝ (Submodule.span ℝ (Set.range A.row)) ∧
+    A.rank = Module.finrank ℝ (Submodule.span ℝ (Set.range A.col)) ∧
+    IsGreatest {k | ∃ s : Finset (Fin m), s.card = k ∧ LinearIndependent ℝ fun i : s => A.row i} A.rank ∧
+    IsGreatest {k | ∃ s : Finset (Fin n), s.card = k ∧ LinearIndependent ℝ fun j : s => A.col j} A.rank :=
+  ⟨fun h => rank_mul_eq_right_of_isUnit_det E A (isUnit_iff_ne_zero.2 h), rank_eq_finrank_span_row A, rank_eq_finrank_span_cols A,
+    by have := rang_stolpci Aᵀ; rwa [rank_transpose] at this, rang_stolpci A⟩
+
+example := (rang_vrsticne (!![1, 0; -2, 1]) (!![1, 2; 2, 4])).1 (by simp)
 
 /-- Pomožno: homogeni sistem ima netrivialno rešitev natanko tedaj, ko je rang manjši od n.
 pomozno -/
@@ -824,7 +855,7 @@ theorem izpit2_homogen (A : Matrix (Fin 3) (Fin 5) ℝ) : A *ᵥ (0 : Fin 5 → 
 
 /-! ## Na sliki: premici v ravnini -/
 
-/-- Pomožno: meje rangov za dve premici (obe normali sta neničelni).
+/-- Pomožno: meje rangov za dve premici (prva normala je neničelna).
 pomozno -/
 theorem premici_rang (A : Matrix (Fin 2) (Fin 2) ℝ) (b : Fin 2 → ℝ) (h : A 0 ≠ 0) :
     1 ≤ A.rank ∧ A.rank ≤ 2 ∧ (raz A b).rank ≤ 2 := by

@@ -5,8 +5,9 @@ Model: `HL f s F` pomeni, da posplošeni integral ∫₀^∞ e^(−st) f(t) dt k
 do R gredo proti F, ko R → ∞. Tako je zapisana tudi »slika«; »original« pomeni, da ima navedena funkcija to sliko (za vse dovolj velike s). Namesto odsekoma
 zvezne funkcije vzamemo šibkejši pogoj: integrabilna je na vsakem [0, R] (odsekoma zvezne funkcije ga izpolnjujejo, kar ni posebej dokazano). Stopnica
 u(t − T) je `if T ≤ t`. Rešitve začetnih problemov so preverjene z odvodi; enote so izpuščene.
-Ni v Leanu: Lerchov izrek o enoličnosti (zato tudi ne, da je original en sam) in enoličnost rešitev začetnih problemov, splošni razcep na parcialne ulomke in
-formula A = P(a)/Q'(a), abscisa konvergence in holomorfnost, slika konvolucije, izreka o mejnih vrednostih, zveza s Fourierovo transformacijo in Bromwichev
+Ni v Leanu: Lerchov izrek o enoličnosti (zato tudi ne, da je original en sam); enoličnost rešitve začetnega problema je dokazana za enačbi 1. reda
+(uvodni primer, Primer 2), za enačbe 2. reda ne; da k-kratni pol v izvirniku prinese faktorje t, …, tᵏ⁻¹ (dokazana je vrstica tabele za tⁿeᵃᵗ); splošni razcep na parcialne ulomke in
+formula A = P(a)/Q'(a), abscisa konvergence in holomorfnost, slika konvolucije kot splošen izrek (dokazan je zgled t * sin t), izreka o mejnih vrednostih, zveza s Fourierovo transformacijo in Bromwichev
 integral, zgodba, analogija z logaritmi, uporaba v stroki, postopki kot navodila.
 -/
 module
@@ -239,13 +240,47 @@ theorem konstanta (s : ℝ) (h : 0 < s) : HL (fun _ => 4) s (4 / s) := cg (lin (
 
 example := konstanta 1 one_pos
 
-/-- Uvodni primer: rešitev, preizkus in slika.
+/-- Pomožno: enoličnost rešitve linearne enačbe 1. reda y' + ky = b.
+pomozno -/
+theorem enolicna (k b : ℝ) (hk : k ≠ 0) (y y' : ℝ → ℝ) (hd : ∀ t, 0 ≤ t → HasDerivAt y (y' t) t) (he : ∀ t, 0 ≤ t → y' t + k * y t = b) (t : ℝ) (ht : 0 ≤ t) :
+    y t = b / k + (y 0 - b / k) * exp (-(k * t)) := by
+  have g : ∀ u ∈ Set.Icc 0 t, HasDerivAt (fun u => (y u - b / k) * exp (k * u)) 0 u := fun u hu => by
+    have h1 : HasDerivAt (fun u => exp (k * u)) (exp (k * u) * k) u := by
+      simpa using ((hasDerivAt_id u).const_mul k).exp
+    refine (((hd u hu.1).sub_const (b / k)).mul h1).congr_deriv ?_
+    have := he u hu.1
+    rw [show y' u = b - k * y u by linarith]; field_simp; ring
+  have c := constant_of_has_deriv_right_zero (fun u hu => (g u hu).continuousAt.continuousWithinAt)
+    (fun u hu => (g u ⟨hu.1, hu.2.le⟩).hasDerivWithinAt) t ⟨ht, le_rfl⟩
+  simp only [mul_zero, exp_zero, mul_one] at c
+  rw [exp_neg, ← c]; field_simp; ring
+
+/-- Pomožno: začetni problem y' + ky = b, y(0) = c ima na [0, ∞) natanko eno rešitev.
+pomozno -/
+theorem enolicna_iff (k b c : ℝ) (hk : k ≠ 0) (y y' : ℝ → ℝ) (hd : ∀ t, 0 ≤ t → HasDerivAt y (y' t) t) :
+    ((∀ t, 0 ≤ t → y' t + k * y t = b) ∧ y 0 = c) ↔ ∀ t, 0 ≤ t → y t = b / k + (c - b / k) * exp (-(k * t)) := by
+  constructor
+  · rintro ⟨he, rfl⟩ t ht
+    exact enolicna k b hk y y' hd he t ht
+  · intro h
+    refine ⟨fun t ht => ?_, by rw [h 0 le_rfl]; simp⟩
+    have h1 : HasDerivAt (fun t => b / k + (c - b / k) * exp (-(k * t))) (-(k * (c - b / k) * exp (-(k * t)))) t := by
+      have e : HasDerivAt (fun u => exp (-(k * u))) (exp (-(k * t)) * -k) t := by
+        simpa using ((hasDerivAt_id t).const_mul k).neg.exp
+      exact ((e.const_mul (c - b / k)).const_add (b / k)).congr_deriv (by ring)
+    have h2 : HasDerivWithinAt y (-(k * (c - b / k) * exp (-(k * t)))) (Ici 0) t :=
+      h1.hasDerivWithinAt.congr (fun u hu => h u hu) (h t ht)
+    have h3 := (uniqueDiffOn_Ici (0 : ℝ) t ht).eq_deriv _ (hd t ht).hasDerivWithinAt h2
+    rw [h3, h t ht]; field_simp; ring
+
+/-- Uvodni primer: rešitev, preizkus in slika; med odvedljivimi funkcijami je to na [0, ∞) edina rešitev začetnega problema.
 trditev: UNI-ULFS-INTFOUR/laplaceova-transformacija#uvodni-primer
 besedilo: »Od tod $Y = \frac{s + 4}{s(s + 2)} = \frac2s - \frac{1}{s + 2}$. Ker je $\frac2s$ slika konstante $2$ in $\frac{1}{s+2}$ slika $e^{-2t}$, je $y = 2 - e^{-2t}$. Preizkus: $y(0) = 1$ in $y' + 2y = 2e^{-2t} + 4 - 2e^{-2t} = 4$« -/
 theorem uvodni_primer : (∀ s Y : ℝ, 0 < s → (s * Y - 1 + 2 * Y = 4 / s ↔ Y = (s + 4) / (s * (s + 2)))) ∧ (∀ s : ℝ, 0 < s → (s + 4) / (s * (s + 2)) = 2 / s - 1 / (s + 2)) ∧
     (∀ s : ℝ, 0 < s → HL (fun _ => 2) s (2 / s) ∧ HL (fun t => exp (-2 * t)) s (1 / (s + 2)) ∧ HL (fun t => 2 - exp (-2 * t)) s (2 / s - 1 / (s + 2))) ∧
-    2 - exp (-2 * 0) = 1 ∧ (∀ t, HasDerivAt (fun t => 2 - exp (-2 * t)) (2 * exp (-2 * t)) t) ∧ ∀ t, 2 * exp (-2 * t) + 2 * (2 - exp (-2 * t)) = 4 := by
-  refine ⟨fun s Y h => ?_, fun s h => by field_simp; ring, fun s h => ?_, by norm_num, fun t => ((de (-2) t).const_sub 2).congr_deriv (by ring), fun t => by ring⟩
+    2 - exp (-2 * 0) = 1 ∧ (∀ t, HasDerivAt (fun t => 2 - exp (-2 * t)) (2 * exp (-2 * t)) t) ∧ (∀ t, 2 * exp (-2 * t) + 2 * (2 - exp (-2 * t)) = 4) ∧
+    ∀ y y' : ℝ → ℝ, (∀ t, 0 ≤ t → HasDerivAt y (y' t) t) → (((∀ t, 0 ≤ t → y' t + 2 * y t = 4) ∧ y 0 = 1) ↔ ∀ t, 0 ≤ t → y t = 2 - exp (-2 * t)) := by
+  refine ⟨fun s Y h => ?_, fun s h => by field_simp; ring, fun s h => ?_, by norm_num, fun t => ((de (-2) t).const_sub 2).congr_deriv (by ring), fun t => by ring, fun y y' hd => ?_⟩
   · have : s + 2 ≠ 0 := by positivity
     constructor
     · intro e; field_simp at e ⊢; linear_combination e
@@ -253,8 +288,12 @@ theorem uvodni_primer : (∀ s Y : ℝ, 0 < s → (s * Y - 1 + 2 * Y = 4 / s ↔
   · have a := cg (lin (en h) (en h) 2 0) (g := fun _ => 2) (G := 2 / s) (fun _ => by norm_num) (by ring)
     have b := cg (ex (show -2 < s by linarith)) (g := fun t => exp (-2 * t)) (G := 1 / (s + 2)) (fun _ => rfl) (by rw [sub_neg_eq_add])
     exact ⟨a, b, cg (lin a b 1 (-1)) (fun t => by ring) (by ring)⟩
+  · rw [enolicna_iff 2 4 1 two_ne_zero y y' hd]
+    refine forall₂_congr fun t _ => ?_
+    rw [show 4 / 2 + (1 - 4 / 2) * exp (-(2 * t)) = 2 - exp (-2 * t) by rw [neg_mul]; ring]
 
 example := uvodni_primer.1 1 0 one_pos
+example := (uvodni_primer.2.2.2.2.2.2 (fun t => 2 - exp (-2 * t)) (fun t => 2 * exp (-2 * t)) fun t _ => uvodni_primer.2.2.2.2.1 t).2 fun _ _ => rfl
 example := uvodni_primer.2.1 1 one_pos
 example := uvodni_primer.2.2.1 1 one_pos
 
@@ -289,7 +328,7 @@ theorem uvodna_enacba (y y' : ℝ → ℝ) (a M s Y : ℝ) (hd : ∀ t, HasDeriv
     (hs : a < s) (hs0 : 0 < s) (hY : HL y s Y) : s * Y - 1 + 2 * Y = 4 / s := by
   rw [← h0]; exact tr1 hd continuous_const he hM hs hY (konstanta s hs0)
 
-example := uvodna_enacba (fun t => 2 - exp (-2 * t)) (fun t => 2 * exp (-2 * t)) 0 3 1 _ uvodni_primer.2.2.2.2.1 uvodni_primer.2.2.2.2.2 uvodni_primer.2.2.2.1 (fun t ht => by
+example := uvodna_enacba (fun t => 2 - exp (-2 * t)) (fun t => 2 * exp (-2 * t)) 0 3 1 _ uvodni_primer.2.2.2.2.1 uvodni_primer.2.2.2.2.2.1 uvodni_primer.2.2.2.1 (fun t ht => by
   have h1 := exp_pos (-2 * t)
   have h2 := Real.exp_le_one_iff.mpr (show -2 * t ≤ 0 by linarith)
   rw [zero_mul, Real.exp_zero, abs_le]; constructor <;> linarith) one_pos one_pos (uvodni_primer.2.2.1 1 one_pos).2.2
@@ -455,9 +494,9 @@ theorem dusenje (α β s : ℝ) (h : -α < s) : HL (fun t => exp (-α * t) * cos
 
 example := dusenje 0 1 1 (by norm_num)
 
-/-- Večkratni pol.
+/-- Večkratni pol: slika tⁿeᵃᵗ.
 trditev: UNI-ULFS-INTFOUR/laplaceova-transformacija#veckratni-pol
-besedilo: »$k$-kratni pol pa še faktorje $t, \dots, t^{k-1}$ (iz $\mathcal{L}\{t^n e^{at}\} = \frac{n!}{(s-a)^{n+1}}$« -/
+besedilo: »$\mathcal{L}\{t^n e^{at}\} = \frac{n!}{(s-a)^{n+1}}$« -/
 theorem veckratni_pol (n : ℕ) (a s : ℝ) (h : a < s) : HL (fun t => t ^ n * exp (a * t)) s (n ! / (s - a) ^ (n + 1)) := pw n h
 
 example := veckratni_pol 1 0 1 one_pos
@@ -542,14 +581,20 @@ theorem primer_2_4 : (10 / 0.2 : ℝ) = 50 ∧ ((-2 + 10) / -0.2 : ℝ) = -40 �
 
 example := primer_2_4.2.2 1 one_pos
 
-/-- Primer 2, original in preizkus enačbe.
+/-- Primer 2, original in preizkus enačbe; med odvedljivimi funkcijami je to na [0, ∞) edina rešitev začetnega problema.
 trditev: UNI-ULFS-INTFOUR/laplaceova-transformacija#primer-2-5
 besedilo: »Original: $c(t) = 50 - 40e^{-0{,}2t}$ (v $\mathrm{mg/L}$). Preizkus: $c(0) = 50 - 40 = 10$.« -/
 theorem primer_2_5 : (∀ s : ℝ, 0 < s → HL (fun t => 50 - 40 * exp (-0.2 * t)) s (50 / s + -40 / (s + 0.2))) ∧ 50 - 40 * exp (-0.2 * 0) = 10 ∧
-    ∀ t, HasDerivAt (fun t => 50 - 40 * exp (-0.2 * t)) (8 * exp (-0.2 * t)) t ∧ 8 * exp (-0.2 * t) + 0.2 * (50 - 40 * exp (-0.2 * t)) = 0.2 * 50 :=
-  ⟨fun s h => cg (lin (en h) (eks (show -0.2 < s by linarith)) 50 (-40)) (fun t => by ring) (by ring), by norm_num, fun t => ⟨(((de (-0.2) t).const_mul 40).const_sub 50).congr_deriv (by ring), by ring⟩⟩
+    (∀ t, HasDerivAt (fun t => 50 - 40 * exp (-0.2 * t)) (8 * exp (-0.2 * t)) t ∧ 8 * exp (-0.2 * t) + 0.2 * (50 - 40 * exp (-0.2 * t)) = 0.2 * 50) ∧
+    ∀ y y' : ℝ → ℝ, (∀ t, 0 ≤ t → HasDerivAt y (y' t) t) →
+      (((∀ t, 0 ≤ t → y' t + 0.2 * y t = 0.2 * 50) ∧ y 0 = 10) ↔ ∀ t, 0 ≤ t → y t = 50 - 40 * exp (-0.2 * t)) := by
+  refine ⟨fun s h => cg (lin (en h) (eks (show -0.2 < s by linarith)) 50 (-40)) (fun t => by ring) (by ring), by norm_num, fun t => ⟨(((de (-0.2) t).const_mul 40).const_sub 50).congr_deriv (by ring), by ring⟩, fun y y' hd => ?_⟩
+  rw [enolicna_iff 0.2 (0.2 * 50) 10 (by norm_num) y y' hd]
+  refine forall₂_congr fun t _ => ?_
+  rw [show 0.2 * 50 / 0.2 + (10 - 0.2 * 50 / 0.2) * exp (-(0.2 * t)) = 50 - 40 * exp (-0.2 * t) by rw [neg_mul]; norm_num; ring]
 
 example := primer_2_5.1 1 one_pos
+example := (primer_2_5.2.2.2 (fun t => 50 - 40 * exp (-0.2 * t)) (fun t => 8 * exp (-0.2 * t)) fun t _ => (primer_2_5.2.2.1 t).1).2 fun _ _ => rfl
 
 /-- pomozno -/
 theorem p26 (t : ℝ) : (50 - 40 * exp (-0.2 * t) = 40 ↔ exp (-0.2 * t) = 1 / 4) ∧ (50 - 40 * exp (-0.2 * t) = 40 ↔ t = Real.log 4 / 0.2) := by
@@ -558,7 +603,7 @@ theorem p26 (t : ℝ) : (50 - 40 * exp (-0.2 * t) = 40 ↔ exp (-0.2 * t) = 1 / 
   rw [show (1 / 4 : ℝ) = exp (-Real.log 4) by rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num, Real.exp_eq_exp, eq_div_iff (by norm_num)]
   constructor <;> intro h <;> linarith
 
-example := primer_2_2 (fun t => 50 - 40 * exp (-0.2 * t)) (fun t => 8 * exp (-0.2 * t)) 0 50 1 _ (fun t => (primer_2_5.2.2 t).1) (fun t => (primer_2_5.2.2 t).2) primer_2_5.2.1 (fun t ht => by
+example := primer_2_2 (fun t => 50 - 40 * exp (-0.2 * t)) (fun t => 8 * exp (-0.2 * t)) 0 50 1 _ (fun t => (primer_2_5.2.2.1 t).1) (fun t => (primer_2_5.2.2.1 t).2) primer_2_5.2.1 (fun t ht => by
   have h1 := exp_pos (-0.2 * t)
   have h2 := Real.exp_le_one_iff.mpr (show -0.2 * t ≤ 0 by linarith)
   rw [zero_mul, Real.exp_zero, abs_le]; constructor <;> linarith) one_pos one_pos (primer_2_5.1 1 one_pos)
@@ -1047,6 +1092,29 @@ besedilo: »$\mathcal{L}\{e^{t^2}\}$ ne obstaja; funkcija ni eksponentnega reda�
 theorem naloga_3_6 : (∀ s, ¬ ∃ F, HL (fun t => exp (t ^ 2)) s F) ∧ ∀ a M t₀ : ℝ, ¬ ∀ t ≥ t₀, |exp (t ^ 2)| ≤ M * exp (a * t) := ⟨naloga_3_5, nered⟩
 
 /-! ## Preverjanje -/
+
+/-- 1/(s²(s² + 1)) je slika konvolucije t * sin t, ki je enaka t − sin t.
+trditev: UNI-ULFS-INTFOUR/laplaceova-transformacija#slika-t-sin
+besedilo: »Primer: $\frac{1}{s^2(s^2+1)}$ je slika $t * \sin t = t - \sin t$.« -/
+theorem slika_t_sin (s : ℝ) (h : 0 < s) : (∀ t : ℝ, ∫ τ in (0 : ℝ)..t, τ * sin (t - τ) = t - sin t) ∧
+    HL (fun t => ∫ τ in (0 : ℝ)..t, τ * sin (t - τ)) s (1 / (s ^ 2 * (s ^ 2 + 1))) ∧ HL (fun t => t - sin t) s (1 / (s ^ 2 * (s ^ 2 + 1))) := by
+  have c : ∀ t : ℝ, ∫ τ in (0 : ℝ)..t, τ * sin (t - τ) = t - sin t := fun t => by
+    have hd : ∀ τ ∈ uIcc 0 t, HasDerivAt (fun τ => τ * cos (t - τ) + sin (t - τ)) (τ * sin (t - τ)) τ := fun τ _ => by
+      have h1 := (hasDerivAt_id τ).const_sub t
+      refine (((hasDerivAt_id τ).mul h1.cos).add h1.sin).congr_deriv ?_
+      simp only [id]; ring
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (Continuous.intervalIntegrable (by fun_prop) _ _)]
+    simp
+  have k := lin (tabela_2 1 s h) (cs0 1 h).2 1 (-1)
+  have e1 : (fun t : ℝ => 1 * t ^ 1 + -1 * sin (1 * t)) = fun t => t - sin t := by funext t; simp; ring
+  have e2 : 1 * ((Nat.factorial 1 : ℝ) / s ^ (1 + 1)) + -1 * (1 / (s ^ 2 + 1 ^ 2)) = 1 / (s ^ 2 * (s ^ 2 + 1)) := by
+    have : s ^ 2 + 1 ≠ 0 := by positivity
+    simp only [Nat.factorial_one, Nat.cast_one, one_pow]
+    field_simp; ring
+  rw [e1, e2] at k
+  exact ⟨c, by simp only [c]; exact k, k⟩
+
+example := slika_t_sin 1 one_pos
 
 /-- Kviz 1, polinom.
 trditev: UNI-ULFS-INTFOUR/laplaceova-transformacija#kviz-1-a

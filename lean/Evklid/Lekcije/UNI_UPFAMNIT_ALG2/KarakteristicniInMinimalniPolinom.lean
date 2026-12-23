@@ -6,8 +6,8 @@ m_A je `minpoly ℝ A`, p(A) je `aeval A p`, spremenljivka λ v polinomu je `X`,
 lastna vrednost, `Dia A`: A = PDP⁻¹ z det P ≠ 0 nad ℝ. »Razpade na različne linearne faktorje« je m_A = ∏ (X − μ) po končni množici S. Model zdravila je
 matrika `Az`; enote (mg, ure) so izpuščene.
 Ni v Leanu: opis poti zdravila in farmakologije, analogija s filtri kot zgodba, recept po korakih, teleskopski dokaz Cayley-Hamiltonovega
-izreka s koeficienti B_k (izrek sam je dokazan), razcep prostora na vsoto jeder kot zapis, diagonalizabilnost zasuka nad ℂ, naslovi seznamov kandidatov
-za minimalni polinom (dokazani so minimalni polinomi), dolgoročna prevlada večje lastne vrednosti, našteto znanje za izpit.
+izreka s koeficienti B_k (izrek sam je dokazan), razcep prostora na vsoto jeder kot zapis (dokazan je kriterij, ki iz njega sledi), naslovi seznamov kandidatov
+za minimalni polinom (dokazani so minimalni polinomi), našteto znanje za izpit.
 -/
 module
 
@@ -361,6 +361,17 @@ theorem monicen {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : A.charpoly.Monic �
     ∀ l, A.charpoly.eval l = 0 ↔ LV A l :=
   ⟨Matrix.charpoly_monic A, by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin], fun l => (lv_cp A l).symm⟩
 
+/-- Drugi zapis karakterističnega polinoma se razlikuje za faktor (−1)ⁿ in ima iste ničle.
+trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#drugi-zapis
+besedilo: »Nekateri učbeniki pišejo $\det(A - \lambda I)$; ta se razlikuje za faktor $(-1)^n$, ničle pa so iste.« -/
+theorem drugi_zapis {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (l : ℝ) : (A - l • (1 : Matrix (Fin n) (Fin n) ℝ)).det = (-1) ^ n * A.charpoly.eval l ∧
+    ((A - l • (1 : Matrix (Fin n) (Fin n) ℝ)).det = 0 ↔ A.charpoly.eval l = 0) := by
+  have h : (A - l • (1 : Matrix (Fin n) (Fin n) ℝ)).det = (-1) ^ n * A.charpoly.eval l := by
+    rw [cp_eval, ← neg_sub, Matrix.det_neg, Fintype.card_fin]
+  refine ⟨h, ?_⟩
+  rw [h, mul_eq_zero]
+  exact ⟨fun h => h.resolve_left (pow_ne_zero _ (by norm_num)), Or.inr⟩
+
 /-- Stolpca tabele: A² in 1,1A − 0,28I.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#tabela
 besedilo: »Stolpca tabele se ujemata, zato $p_A(A) = 0$« -/
@@ -406,15 +417,18 @@ theorem deli {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : (∀ q : ℝ[X], aeval
 
 example := (deli (1 : Matrix (Fin 2) (Fin 2) ℝ)).1 (X - C 1) (by simp)
 
-/-- Minimalni in karakteristični polinom imata iste ničle; večkratnosti v prvem niso večje.
+/-- Minimalni in karakteristični polinom imata iste ničle; večkratnosti v prvem niso večje, lahko pa so manjše (identiteta 2 × 2).
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#iste-nicle
 besedilo: »$m_A$ in $p_A$ imata **iste ničle**, le večkratnosti v $m_A$ so lahko manjše.« -/
 theorem iste_nicle {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (m : ℝ) : ((minpoly ℝ A).eval m = 0 ↔ A.charpoly.eval m = 0) ∧
-    (minpoly ℝ A).rootMultiplicity m ≤ A.charpoly.rootMultiplicity m := by
-  refine ⟨by rw [min_lv, lv_cp], ?_⟩
-  obtain ⟨q, hq⟩ := Matrix.minpoly_dvd_charpoly A
-  have h0 : minpoly ℝ A * q ≠ 0 := by rw [← hq]; exact (Matrix.charpoly_monic A).ne_zero
-  rw [hq, rootMultiplicity_mul h0]; exact Nat.le_add_right _ _
+    (minpoly ℝ A).rootMultiplicity m ≤ A.charpoly.rootMultiplicity m ∧
+    ∃ M : Matrix (Fin 2) (Fin 2) ℝ, (minpoly ℝ M).rootMultiplicity 1 = 1 ∧ M.charpoly.rootMultiplicity 1 = 2 := by
+  refine ⟨by rw [min_lv, lv_cp], ?_, 1, ?_, ?_⟩
+  · obtain ⟨q, hq⟩ := Matrix.minpoly_dvd_charpoly A
+    have h0 : minpoly ℝ A * q ≠ 0 := by rw [← hq]; exact (Matrix.charpoly_monic A).ne_zero
+    rw [hq, rootMultiplicity_mul h0]; exact Nat.le_add_right _ _
+  · rw [minpoly.one, ← C_1, rootMultiplicity_X_sub_C_self]
+  · rw [Matrix.charpoly_one, ← C_1, rootMultiplicity_X_sub_C_pow, Fintype.card_fin]
 
 /-- Zakaj je lastna vrednost ničla minimalnega polinoma.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#zakaj-nicla
@@ -447,6 +461,30 @@ theorem model_diagonalizabilen : Dia Az ∧ Az *ᵥ ![1, 2] = (0.7 : ℝ) • ![
   · rw [Az, mv2]; ext i; fin_cases i <;> norm_num
   · rw [Az, mv2]; ext i; fin_cases i <;> norm_num
   · ext i; fin_cases i <;> simp <;> ring
+
+/-- Dolgoročno prevlada 0,7^k: količina, deljena z 0,7^k, gre proti večkratniku lastnega vektorja (1, 2), ki ni 0, ko v telesu je kaj zdravila.
+trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#prevlada
+besedilo: »Dolgoročno prevlada počasnejši, $0{,}7^k$.« -/
+theorem prevlada (k t : ℝ) : Filter.Tendsto (fun m : ℕ => ((0.7 : ℝ) ^ m)⁻¹ • ((Az ^ m) *ᵥ ![k, t])) Filter.atTop
+    (nhds (((k + t) / 3) • ![1, 2])) ∧ (0 < k + t → ((k + t) / 3) • ![(1 : ℝ), 2] ≠ 0) := by
+  refine ⟨?_, fun h h0 => ?_⟩
+  swap
+  · have := congrFun h0 0; simp at this; linarith
+  obtain ⟨-, h1, h2, h3⟩ := model_diagonalizabilen
+  have e : ∀ m : ℕ, ((0.7 : ℝ) ^ m)⁻¹ • ((Az ^ m) *ᵥ ![k, t]) =
+      ((k + t) / 3) • ![1, 2] + ((4 / 7 : ℝ) ^ m) • (((2 * k - t) / 3) • ![1, -1]) := by
+    intro m
+    have q : (4 / 7 : ℝ) ^ m = ((0.7 : ℝ) ^ m)⁻¹ * 0.4 ^ m := by rw [← inv_pow, ← mul_pow]; norm_num
+    have p : (0.7 : ℝ) ^ m ≠ 0 := by positivity
+    rw [h3 k t, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, (pol_v Az _ _ h1).1, (pol_v Az _ _ h2).1, q, smul_add]
+    congr 1
+    · rw [smul_comm, smul_smul ((0.7 : ℝ) ^ m)⁻¹, inv_mul_cancel₀ p, one_smul]
+    · simp only [smul_smul]; congr 1; ring
+  simp only [e]
+  have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (4 / 7 : ℝ)) (by norm_num) (by norm_num)).smul_const (((2 * k - t) / 3) • ![(1 : ℝ), -1])
+  simpa using this.const_add (((k + t) / 3) • ![(1 : ℝ), 2])
+
+example := (prevlada 100 0).2 (by norm_num)
 
 /-- Trije različni ničli karakterističnega polinoma že dajo diagonalizabilnost.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#tri-nicle
@@ -741,11 +779,21 @@ theorem napaka_brez_nicle : (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (m :
 
 example := napaka_brez_nicle.1 3 B2 3 (by rw [bc_cp.1]; simp)
 
-/-- Predznaka pri matriki 2 × 2.
+/-- Predznaka pri matriki 2 × 2; z zamenjanim predznakom sledi (≠ 0) nobena neničelna lastna vrednost ni več ničla.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#napaka-predznak
 besedilo: »Prosti člen je $+\det A$, linearni člen je $-\operatorname{sl} A$. Kdor zamenja predznak, dobi napačne lastne vrednosti.« -/
-theorem napaka_predznak (A : Matrix (Fin 2) (Fin 2) ℝ) : A.charpoly.coeff 0 = A.det ∧ A.charpoly.coeff 1 = -A.trace := by
-  rw [Matrix.charpoly_fin_two]; constructor <;> simp [coeff_X, coeff_C]
+theorem napaka_predznak (A : Matrix (Fin 2) (Fin 2) ℝ) : A.charpoly.coeff 0 = A.det ∧ A.charpoly.coeff 1 = -A.trace ∧
+    (A.trace ≠ 0 → ∀ l, l ≠ 0 → LV A l → l ^ 2 + A.trace * l + A.det ≠ 0) := by
+  refine ⟨by rw [Matrix.charpoly_fin_two]; simp [coeff_C], by rw [Matrix.charpoly_fin_two]; simp [coeff_C], fun hs l hl h h' => ?_⟩
+  have := (lv_cp A l).1 h
+  rw [(p1_formula A).1 l] at this
+  have : A.trace * l = 0 := by linarith
+  rcases mul_eq_zero.1 this with h | h
+  · exact hs h
+  · exact hl h
+
+example := (napaka_predznak Az).2.2 (by simp [Az, Matrix.trace_fin_two]; norm_num) 0.7 (by norm_num)
+  ⟨![1, 2], fun h => by have := congrFun h 0; norm_num at this, model_diagonalizabilen.2.1⟩
 
 /-- Povzetek: karakteristični polinom.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#povzetek-1
@@ -1124,14 +1172,15 @@ theorem kriterij_obrat {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) (d : Fin n →
 
 example := kriterij_obrat (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 (by simp)
 
-/-- Zasuk za 90° nad ℝ ni diagonalizabilen, minimalni polinom je λ² + 1.
+/-- Zasuk za 90° nad ℝ ni diagonalizabilen, minimalni polinom je λ² + 1; nad ℂ ga diagonalizira P z lastnima vrednostma i in −i.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#zasuk
-besedilo: »rotacija za $90^\circ$ ima $m = \lambda^2 + 1$ in nad $\mathbb{R}$ ni diagonalizabilna« -/
-theorem zasuk : minpoly ℝ (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) = X ^ 2 + 1 ∧ ¬ Dia !![0, -1; 1, 0] := by
+besedilo: »rotacija za $90^\circ$ ima $m = \lambda^2 + 1$ in nad $\mathbb{R}$ ni diagonalizabilna, nad $\mathbb{C}$ pa je.« -/
+theorem zasuk : minpoly ℝ (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) = X ^ 2 + 1 ∧ ¬ Dia !![0, -1; 1, 0] ∧
+    ∃ P : Matrix (Fin 2) (Fin 2) ℂ, P.det ≠ 0 ∧ !![0, -1; 1, 0] = P * diagonal ![Complex.I, -Complex.I] * P⁻¹ := by
   have hc : (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ).charpoly = X ^ 2 + 1 := by rw [cp2]; norm_num
   have hn : ∀ l : ℝ, ¬ LV !![0, -1; 1, 0] l := fun l h => by
     rw [lv_cp, hc] at h; simp at h; nlinarith [sq_nonneg l]
-  constructor
+  refine ⟨?_, ?_, ?_⟩
   · have hm : (X ^ 2 + 1 : ℝ[X]).Monic := by rw [← hc]; exact Matrix.charpoly_monic _
     have hdeg : (X ^ 2 + 1 : ℝ[X]).natDegree = 2 := by rw [← hc, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
     have hi : Irreducible (X ^ 2 + 1 : ℝ[X]) := by
@@ -1143,6 +1192,12 @@ theorem zasuk : minpoly ℝ (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) = X ^
     rw [← hc]; exact Matrix.aeval_self_charpoly _
   · rintro ⟨P, d, hP, h⟩
     exact hn (d 0) (by rw [h]; exact dia_lv hP d 0)
+  · have h : (!![1, 1; -Complex.I, Complex.I] : Matrix (Fin 2) (Fin 2) ℂ).det ≠ 0 := by
+      rw [Matrix.det_fin_two_of]; intro h; have := congrArg Complex.im h; norm_num at this
+    refine ⟨!![1, 1; -Complex.I, Complex.I], h, ?_⟩
+    rw [← Matrix.mul_nonsing_inv_cancel_right _ (!![0, -1; 1, 0]) (Ne.isUnit h)]
+    congr 1
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 /-! ## Preveri se -/
 
@@ -1150,10 +1205,14 @@ theorem zasuk : minpoly ℝ (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) = X ^
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#kviz-1
 besedilo: »Minimalni polinom je moničen polinom najmanjše stopnje z $m_A(A) = 0$. Ker ima tu enostavne ničle, je model diagonalizabilen.« -/
 theorem kviz_1 : (minpoly ℝ Az).Monic ∧ aeval Az (minpoly ℝ Az) = 0 ∧
-    (∀ q : ℝ[X], q.Monic → aeval Az q = 0 → (minpoly ℝ Az).degree ≤ q.degree) ∧ minpoly ℝ Az = (X - C 0.7) * (X - C 0.4) ∧ Dia Az :=
-  ⟨(minimalni Az).1, (minimalni Az).2.1, (minimalni Az).2.2, az_min⟩
+    (∀ q : ℝ[X], q.Monic → aeval Az q = 0 → (minpoly ℝ Az).degree ≤ q.degree) ∧ minpoly ℝ Az = (X - C 0.7) * (X - C 0.4) ∧
+    (minpoly ℝ Az = (X - C 0.7) * (X - C 0.4) → Dia Az) ∧ Dia Az := by
+  have h : minpoly ℝ Az = (X - C 0.7) * (X - C 0.4) → Dia Az := fun h =>
+    (dia_min Az).2 ⟨{0.7, 0.4}, by rw [h, Finset.prod_pair (by norm_num)]⟩
+  exact ⟨(minimalni Az).1, (minimalni Az).2.1, (minimalni Az).2.2, az_min.1, h, h az_min.1⟩
 
 example := kviz_1.2.2.1 Az.charpoly (Matrix.charpoly_monic Az) (Matrix.aeval_self_charpoly Az)
+example := kviz_1.2.2.2.2.1 az_min.1
 
 /-- Enakost p_A(A) = 0 velja vedno.
 trditev: UNI-UPFAMNIT-ALG2/karakteristicni-in-minimalni-polinom#kviz-2a

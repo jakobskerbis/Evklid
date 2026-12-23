@@ -2,10 +2,13 @@
 vir: content/lessons/UNI-ULFMF-ANALIZA1/posploseni-integral.md
 sha256: f97ed337c47b6c0dd41534a0e9ffbef018fd0ee93de321db8ef3f6c3b52ddec6
 Model: `KI f a L` pomeni ∫_a^∞ f = L kot limita ∫_a^b f (b → ∞), `KS f a b L` integral s singularnostjo v a kot limita ∫_{a+ε}^b f (ε → 0⁺), `KM f c L`
-pomeni ∫_{−∞}^c f = L; `Konv`, `KonvS`, `KonvM` pomenijo, da je limita končna, negacija divergenco. Znotraj je Mathlibov integral po [a, b]; integrabilnost
+pomeni ∫_{−∞}^c f = L; `Konv`, `KonvS`, `KonvD`, `KonvM` pomenijo, da je f integrabilna na vsakem vmesnem
+omejenem intervalu in da je limita končna, negacija divergenco. Integrandi v primerih divergence so na vmesnih intervalih zvezni, zato negacija pomeni,
+da končne limite ni (`kiE`, `ksE`, `konvergenca`). Znotraj je Mathlibov integral po [a, b]; integrabilnost
 je `IntervalIntegrable`. x^p je realna potenca, x^(−p) je zapisano kot 1/x^p. Enote (km, km/h) so izpuščene; »≈« je dokazan z mejo napake.
 Ni v Leanu: zgodbe, risbe in razrez na pasove, navodila in seznam za izpit, Riemannova definicija, numerična vrednost ∫₁^∞ e^(−x²) ≈ 0,139,
-splošna limitna oblika primerjalnega kriterija, konvergenca in pogojna konvergenca ∫₁^∞ sin x/x, neelementarnost primitivne funkcije e^(−x²).
+splošna limitna oblika primerjalnega kriterija, primerjalni kriterij pri singularnosti na končnem intervalu za poljubni funkciji (dokazan je za funkciji,
+zvezni na (0, ∞), s singularnostjo v 0), konvergenca in pogojna konvergenca ∫₁^∞ sin x/x, neelementarnost primitivne funkcije e^(−x²).
 -/
 module
 
@@ -20,20 +23,23 @@ open Set Real MeasureTheory Filter Topology
 /-- ∫_a^∞ f = L. -/
 def KI (f : ℝ → ℝ) (a L : ℝ) : Prop := Tendsto (fun b => ∫ x in a..b, f x) atTop (𝓝 L)
 
-/-- ∫_a^∞ f konvergira. -/
-def Konv (f : ℝ → ℝ) (a : ℝ) : Prop := ∃ L, KI f a L
+/-- ∫_a^∞ f konvergira: f je integrabilna na vsakem [a, b], limita je končna. -/
+def Konv (f : ℝ → ℝ) (a : ℝ) : Prop := (∀ b ≥ a, IntervalIntegrable f volume a b) ∧ ∃ L, KI f a L
 
 /-- ∫_a^b f = L, singularnost v a. -/
 def KS (f : ℝ → ℝ) (a b L : ℝ) : Prop := Tendsto (fun ε => ∫ x in (a + ε)..b, f x) (𝓝[>] 0) (𝓝 L)
 
-/-- ∫_a^b f s singularnostjo v a konvergira. -/
-def KonvS (f : ℝ → ℝ) (a b : ℝ) : Prop := ∃ L, KS f a b L
+/-- ∫_a^b f s singularnostjo v a konvergira: f je integrabilna na vsakem [c, b] z a < c, limita je končna. -/
+def KonvS (f : ℝ → ℝ) (a b : ℝ) : Prop := (∀ c ∈ Ioc a b, IntervalIntegrable f volume c b) ∧ ∃ L, KS f a b L
+
+/-- ∫_a^b f s singularnostjo v b konvergira. -/
+def KonvD (f : ℝ → ℝ) (a b : ℝ) : Prop := (∀ c ∈ Ico a b, IntervalIntegrable f volume a c) ∧ ∃ L, Tendsto (fun ε => ∫ x in a..(b - ε), f x) (𝓝[>] 0) (𝓝 L)
 
 /-- ∫_{−∞}^c f = L. -/
 def KM (f : ℝ → ℝ) (c L : ℝ) : Prop := Tendsto (fun a => ∫ x in a..c, f x) atBot (𝓝 L)
 
 /-- ∫_{−∞}^c f konvergira. -/
-def KonvM (f : ℝ → ℝ) (c : ℝ) : Prop := ∃ L, KM f c L
+def KonvM (f : ℝ → ℝ) (c : ℝ) : Prop := (∀ a ≤ c, IntervalIntegrable f volume a c) ∧ ∃ L, KM f c L
 
 /-- pomozno -/
 theorem poz {a b x : ℝ} (ha : 0 < a) (hb : 0 < b) (h : x ∈ uIcc a b) : 0 < x := (lt_min ha hb).trans_le h.1
@@ -41,6 +47,32 @@ theorem poz {a b x : ℝ} (ha : 0 < a) (hb : 0 < b) (h : x ∈ uIcc a b) : 0 < x
 /-- pomozno -/
 theorem intg {f : ℝ → ℝ} (hc : ContinuousOn f (Ioi 0)) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : IntervalIntegrable f volume a b :=
   (hc.mono fun _ hx => poz ha hb hx).intervalIntegrable
+
+/-- pomozno -/
+theorem kiK {f : ℝ → ℝ} (hc : ContinuousOn f (Ioi 0)) {a L : ℝ} (ha : 0 < a) (h : KI f a L) : Konv f a :=
+  ⟨fun _ hb => intg hc ha (ha.trans_le hb), L, h⟩
+
+/-- pomozno -/
+theorem ksK {f : ℝ → ℝ} (hc : ContinuousOn f (Ioi 0)) {b L : ℝ} (h : KS f 0 b L) : KonvS f 0 b :=
+  ⟨fun _ hc' => intg hc hc'.1 (hc'.1.trans_le hc'.2), L, h⟩
+
+/-- Za f, zvezno na (0, ∞), divergenca pomeni natanko, da končne limite ni (integrabilnost je izpolnjena).
+pomozno -/
+theorem kiE {f : ℝ → ℝ} (hc : ContinuousOn f (Ioi 0)) {a : ℝ} (ha : 0 < a) : ¬ Konv f a ↔ ¬ ∃ L, KI f a L :=
+  not_congr ⟨fun h => h.2, fun ⟨_, h⟩ => kiK hc ha h⟩
+
+example := kiE (f := fun x => 1 / x) (continuousOn_const.div continuousOn_id fun _ hx => ne_of_gt hx) one_pos
+
+/-- Enako pri singularnosti v 0.
+pomozno -/
+theorem ksE {f : ℝ → ℝ} (hc : ContinuousOn f (Ioi 0)) (b : ℝ) : ¬ KonvS f 0 b ↔ ¬ ∃ L, KS f 0 b L :=
+  not_congr ⟨fun h => h.2, fun ⟨_, h⟩ => ksK hc h⟩
+
+example := ksE (f := fun x => 1 / x) (continuousOn_const.div continuousOn_id fun _ hx => ne_of_gt hx) 1
+
+/-- pomozno -/
+theorem pcz (p : ℝ) : ContinuousOn (fun x : ℝ => 1 / x ^ p) (Ioi 0) :=
+  continuousOn_const.div (continuousOn_id.rpow_const fun _ hx => Or.inl (ne_of_gt hx)) fun _ hx => (rpow_pos_of_pos hx p).ne'
 
 /-- Newton-Leibniz na (0, ∞).
 pomozno -/
@@ -87,11 +119,14 @@ theorem lim1b : Tendsto (fun b : ℝ => 1 - 1 / b) atTop (𝓝 1) := by
 theorem k2 : KI (fun x => 1 / x ^ 2) 1 1 := lim1b.congr' (by filter_upwards [eventually_gt_atTop 0] with b hb using (ip2 hb).symm)
 
 /-- pomozno -/
+theorem k2K : Konv (fun x => 1 / x ^ 2) 1 := kiK (continuousOn_const.div (by fun_prop) fun x hx => pow_ne_zero 2 (ne_of_gt hx)) one_pos k2
+
+/-- pomozno -/
 theorem k1inf : Tendsto (fun b => ∫ x in (1 : ℝ)..b, 1 / x) atTop atTop :=
   tendsto_log_atTop.congr' (by filter_upwards [eventually_gt_atTop 0] with b hb using (ip1 hb).symm)
 
 /-- pomozno -/
-theorem k1 : ¬ Konv (fun x => 1 / x) 1 := fun ⟨L, h⟩ => not_tendsto_nhds_of_tendsto_atTop k1inf L h
+theorem k1 : ¬ Konv (fun x => 1 / x) 1 := fun ⟨_, L, h⟩ => not_tendsto_nhds_of_tendsto_atTop k1inf L h
 
 /-- ∫ x^(−p) med pozitivnima mejama.
 pomozno -/
@@ -122,7 +157,7 @@ theorem pin (p : ℝ) : (1 < p → KI (fun x => 1 / x ^ p) 1 (1 / (p - 1))) ∧ 
 
 /-- pomozno -/
 theorem pinf (p : ℝ) : Konv (fun x => 1 / x ^ p) 1 ↔ 1 < p :=
-  ⟨fun ⟨L, h⟩ => by by_contra k; exact not_tendsto_nhds_of_tendsto_atTop ((pin p).2 (not_lt.1 k)) L h, fun h => ⟨_, (pin p).1 h⟩⟩
+  ⟨fun ⟨_, L, h⟩ => by by_contra k; exact not_tendsto_nhds_of_tendsto_atTop ((pin p).2 (not_lt.1 k)) L h, fun h => kiK (pcz p) one_pos ((pin p).1 h)⟩
 
 /-- pomozno -/
 theorem pn (p : ℝ) : (p < 1 → KS (fun x => 1 / x ^ p) 0 1 (1 / (1 - p))) ∧ (1 ≤ p → Tendsto (fun ε => ∫ x in (0 + ε)..1, 1 / x ^ p) (𝓝[>] 0) atTop) := by
@@ -151,7 +186,7 @@ theorem pn (p : ℝ) : (p < 1 → KS (fun x => 1 / x ^ p) 0 1 (1 / (1 - p))) ∧
 
 /-- pomozno -/
 theorem pnic (p : ℝ) : KonvS (fun x => 1 / x ^ p) 0 1 ↔ p < 1 :=
-  ⟨fun ⟨L, h⟩ => by by_contra k; exact not_tendsto_nhds_of_tendsto_atTop ((pn p).2 (not_lt.1 k)) L h, fun h => ⟨_, (pn p).1 h⟩⟩
+  ⟨fun ⟨_, L, h⟩ => by by_contra k; exact not_tendsto_nhds_of_tendsto_atTop ((pn p).2 (not_lt.1 k)) L h, fun h => ksK (pcz p) ((pn p).1 h)⟩
 
 /-- pomozno -/
 theorem s2 : ¬ KonvS (fun x => 1 / x ^ 2) 0 1 := fun h => absurd ((pnic 2).1 (by simpa only [Real.rpow_two] using h)) (by norm_num)
@@ -184,7 +219,7 @@ theorem prim {f g : ℝ → ℝ} {a G : ℝ} (hf : ∀ b ≥ a, IntervalIntegrab
 /-- pomozno -/
 theorem primK {f g : ℝ → ℝ} {a : ℝ} (hf : ∀ b ≥ a, IntervalIntegrable f volume a b) (hg : ∀ b ≥ a, IntervalIntegrable g volume a b)
     (h : ∀ x ≥ a, 0 ≤ f x ∧ f x ≤ g x) : (Konv g a → Konv f a) ∧ (¬ Konv f a → ¬ Konv g a) := by
-  have k : Konv g a → Konv f a := fun ⟨_, hG⟩ => by obtain ⟨-, L, -, l, -⟩ := prim hf hg h hG; exact ⟨L, l⟩
+  have k : Konv g a → Konv f a := fun ⟨_, _, hG⟩ => by obtain ⟨-, L, -, l, -⟩ := prim hf hg h hG; exact ⟨hf, L, l⟩
   exact ⟨k, mt k⟩
 
 /-- pomozno -/
@@ -195,7 +230,7 @@ theorem inv_t {F : ℝ → ℝ} {L : ℝ} : Tendsto F (𝓝[>] 0) (𝓝 L) ↔ T
 pomozno -/
 theorem primS {f g : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0)) (hg : ContinuousOn g (Ioi 0)) (h : ∀ x, 0 < x → x ≤ 1 → 0 ≤ f x ∧ f x ≤ g x) :
     KonvS g 0 1 → KonvS f 0 1 := by
-  rintro ⟨G, hG⟩
+  rintro ⟨-, G, hG⟩
   have w : ∀ u : ℝ → ℝ, ContinuousOn u (Ioi 0) → (∀ x, 0 < x → x ≤ 1 → 0 ≤ u x) → ∀ x ≥ (1 : ℝ), ∀ y ≥ x, ∫ t in (0 + x⁻¹)..1, u t ≤ ∫ t in (0 + y⁻¹)..1, u t :=
     fun u hu u0 x hx y hy => by
       have x0 : 0 < x := by linarith
@@ -215,7 +250,7 @@ theorem primS {f g : ℝ → ℝ} (hf : ContinuousOn f (Ioi 0)) (hg : Continuous
     refine (intervalIntegral.integral_mono_on s (intg hf p one_pos) (intg hg p one_pos) fun t ht => (h t (p.trans_le ht.1) ht.2).2).trans ?_
     have := ge_of_tendsto m (eventually_atTop.2 ⟨x, fun y hy => mg x hx y hy⟩)
     rwa [zero_add] at this
-  exact ⟨L, inv_t.2 l⟩
+  exact ksK hf (inv_t.2 l)
 
 /-- pomozno -/
 theorem sqrt_d {x : ℝ} (hx : 0 < x) : HasDerivAt (fun x => 2 * √x) (1 / √x) x :=
@@ -298,21 +333,24 @@ theorem definicija (f : ℝ → ℝ) (a : ℝ) : (∀ L, KI f a L ↔ Tendsto (f
 
 example := (definicija (fun x => 1 / x ^ 2) 1).2 1 1 k2 k2
 
-/-- Konvergenca in divergenca.
+/-- Konvergenca in divergenca funkcije, integrabilne na vsakem [a, b].
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#konvergenca
-besedilo: »Če limita obstaja in je končna, posplošeni integral **konvergira**. Sicer (limita je $\pm\infty$ ali ne obstaja) integral **divergira**.« -/
-theorem konvergenca (f : ℝ → ℝ) (a : ℝ) : (Konv f a ↔ ∃ L, Tendsto (fun b => ∫ x in a..b, f x) atTop (𝓝 L)) ∧
+besedilo: »Tu je $f$ integrabilna na vsakem intervalu $[a, b]$. Če limita obstaja in je končna, posplošeni integral **konvergira**. Sicer (limita je $\pm\infty$ ali ne obstaja) integral **divergira**.« -/
+theorem konvergenca (f : ℝ → ℝ) (a : ℝ) : (Konv f a ↔ (∀ b ≥ a, IntervalIntegrable f volume a b) ∧ ∃ L, Tendsto (fun b => ∫ x in a..b, f x) atTop (𝓝 L)) ∧
+    ((∀ b ≥ a, IntervalIntegrable f volume a b) → (Konv f a ↔ ∃ L, Tendsto (fun b => ∫ x in a..b, f x) atTop (𝓝 L))) ∧
     (Tendsto (fun b => ∫ x in a..b, f x) atTop atTop → ¬ Konv f a) ∧ (Tendsto (fun b => ∫ x in a..b, f x) atTop atBot → ¬ Konv f a) :=
-  ⟨Iff.rfl, fun h ⟨L, k⟩ => not_tendsto_nhds_of_tendsto_atTop h L k, fun h ⟨L, k⟩ => not_tendsto_nhds_of_tendsto_atBot h L k⟩
+  ⟨Iff.rfl, fun h => ⟨fun k => k.2, fun k => ⟨h, k⟩⟩, fun h ⟨_, L, k⟩ => not_tendsto_nhds_of_tendsto_atTop h L k,
+    fun h ⟨_, L, k⟩ => not_tendsto_nhds_of_tendsto_atBot h L k⟩
 
-example := (konvergenca _ _).2.1 k1inf
+example := (konvergenca (fun x => 1 / x ^ 2) 1).2.1 k2K.1
+example := (konvergenca _ _).2.2.1 k1inf
 
 /-- pomozno -/
 theorem min1 : Tendsto (fun b => ∫ _x in (1 : ℝ)..b, (-1 : ℝ)) atTop atBot := by
   simp only [intervalIntegral.integral_const, smul_eq_mul]
   exact (tendsto_neg_atTop_atBot.comp (tendsto_atTop_add_const_right _ (-1) tendsto_id)).congr fun b => by simp only [Function.comp, id]; ring
 
-example := (konvergenca _ _).2.2 min1
+example := (konvergenca _ _).2.2.2 min1
 
 /-- pomozno -/
 theorem o0 : Tendsto (fun x : ℝ => 1 / x) atTop (𝓝 0) := by simpa only [one_div] using tendsto_inv_atTop_zero (𝕜 := ℝ)
@@ -387,7 +425,7 @@ theorem nikoli_oba (p : ℝ) : ¬ (KonvS (fun x => 1 / x ^ p) 0 1 ∧ Konv (fun 
   rw [pnic, pinf]; rintro ⟨h, k⟩; linarith
 
 /-- Konvergenca integrala s singularnostjo v notranji točki c. -/
-def KonvN (f : ℝ → ℝ) (a c b : ℝ) : Prop := (∃ L, Tendsto (fun ε => ∫ x in a..(c - ε), f x) (𝓝[>] 0) (𝓝 L)) ∧ KonvS f c b
+def KonvN (f : ℝ → ℝ) (a c b : ℝ) : Prop := KonvD f a c ∧ KonvS f c b
 
 /-- pomozno -/
 theorem n2 : ¬ KonvN (fun x => 1 / x ^ 2) (-1) 0 1 := fun h => s2 h.2
@@ -395,23 +433,26 @@ theorem n2 : ¬ KonvN (fun x => 1 / x ^ 2) (-1) 0 1 := fun h => s2 h.2
 /-- 1/x² na [−1, 1].
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#notranja
 besedilo: »Razdelimo ga v točki singularnosti: $\int_{-1}^0 + \int_0^1$. Integral konvergira le, če konvergirata **oba** dela posebej. Tu je $p = 2 \geq 1$, zato že $\int_0^1 \frac{dx}{x^2}$ divergira in celoten integral divergira.« -/
-theorem notranja : (∀ (f : ℝ → ℝ) (a c b : ℝ), KonvN f a c b ↔ (∃ L, Tendsto (fun ε => ∫ x in a..(c - ε), f x) (𝓝[>] 0) (𝓝 L)) ∧ KonvS f c b) ∧ (2 : ℝ) ≥ 1 ∧
+theorem notranja : (∀ (f : ℝ → ℝ) (a c b : ℝ), KonvN f a c b ↔ KonvD f a c ∧ KonvS f c b) ∧ (2 : ℝ) ≥ 1 ∧
     ¬ KonvS (fun x => 1 / x ^ 2) 0 1 ∧ ¬ KonvN (fun x => 1 / x ^ 2) (-1) 0 1 := ⟨fun _ _ _ _ => Iff.rfl, by norm_num, s2, n2⟩
 
-/-- Točka c je poljubna: konvergenca in vrednost vsote nista odvisni od nje (f zvezna).
+/-- Točka c je poljubna: konvergenca in vrednost vsote nista odvisni od nje (f je integrabilna na vsakem omejenem intervalu; pri konvergenci je to že del pojma).
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#obe-meji
 besedilo: »Integral $\int_{-\infty}^{\infty} f(x)\,dx$ razdelimo v poljubni točki $c$ na $\int_{-\infty}^c + \int_c^\infty$. Konvergira, če konvergirata oba dela« -/
-theorem obe_meji {f : ℝ → ℝ} (hf : Continuous f) (c d : ℝ) : (∀ L M, KM f c L → KI f c M → ∃ L' M', KM f d L' ∧ KI f d M' ∧ L' + M' = L + M) ∧
-    (KonvM f c ∧ Konv f c ↔ KonvM f d ∧ Konv f d) := by
-  have i : ∀ a b, IntervalIntegrable f volume a b := fun a b => hf.intervalIntegrable a b
-  have k : ∀ c d L M, KM f c L → KI f c M → ∃ L' M', KM f d L' ∧ KI f d M' ∧ L' + M' = L + M := fun c d L M h k =>
+theorem obe_meji (f : ℝ → ℝ) (c d : ℝ) : ((∀ a b, IntervalIntegrable f volume a b) → ∀ L M, KM f c L → KI f c M →
+      ∃ L' M', KM f d L' ∧ KI f d M' ∧ L' + M' = L + M) ∧ (KonvM f c ∧ Konv f c ↔ KonvM f d ∧ Konv f d) := by
+  have k : (∀ a b, IntervalIntegrable f volume a b) → ∀ c d L M, KM f c L → KI f c M → ∃ L' M', KM f d L' ∧ KI f d M' ∧ L' + M' = L + M := fun i c d L M h k =>
     ⟨L + ∫ x in c..d, f x, (∫ x in d..c, f x) + M, (h.add_const _).congr fun a => intervalIntegral.integral_add_adjacent_intervals (i _ _) (i _ _),
       (k.const_add _).congr fun a => intervalIntegral.integral_add_adjacent_intervals (i _ _) (i _ _), by rw [intervalIntegral.integral_symm c d]; ring⟩
-  refine ⟨k c d, ?_, ?_⟩ <;> rintro ⟨⟨L, h⟩, M, h'⟩
-  · obtain ⟨A, B, x, y, -⟩ := k c d L M h h'; exact ⟨⟨A, x⟩, B, y⟩
-  · obtain ⟨A, B, x, y, -⟩ := k d c L M h h'; exact ⟨⟨A, x⟩, B, y⟩
+  have j : ∀ c d, KonvM f c ∧ Konv f c → KonvM f d ∧ Konv f d := by
+    rintro c d ⟨⟨h, L, l⟩, h', M, m⟩
+    have i0 : ∀ a, IntervalIntegrable f volume a c := fun a => (le_total a c).elim (h a) fun s => (h' a s).symm
+    have i : ∀ a b, IntervalIntegrable f volume a b := fun a b => (i0 a).trans (i0 b).symm
+    obtain ⟨A, B, x, y, -⟩ := k i c d L M l m
+    exact ⟨⟨fun _ _ => i _ _, A, x⟩, fun _ _ => i _ _, B, y⟩
+  exact ⟨fun i => k i c d, j c d, j d c⟩
 
-example := (obe_meji (f := fun _ => 0) continuous_const 0 1).1 0 0 (by simp [KM]) (by simp [KI])
+example := (obe_meji (fun x => 1 / (1 + x ^ 2)) 0 1).1 (fun _ _ => (continuous_const.div (by fun_prop) fun x => by positivity : Continuous fun x : ℝ => 1 / (1 + x ^ 2)).intervalIntegrable _ _)
 
 /-- Iz konvergence g sledi konvergenca f.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#primerjava-konv
@@ -433,7 +474,7 @@ theorem i2 : ∀ b ≥ (1 : ℝ), IntervalIntegrable (fun x : ℝ => 1 / x ^ 2) 
 theorem i1 : ∀ b ≥ (1 : ℝ), IntervalIntegrable (fun x : ℝ => 1 / x) volume 1 b := fun b hb =>
   intg (continuousOn_const.div (by fun_prop) fun x hx => ne_of_gt hx) one_pos (by linarith [show 1 ≤ b from hb])
 
-example := primerjava_konv i2 i2 (fun _ _ => ⟨by positivity, le_rfl⟩) ⟨1, k2⟩
+example := primerjava_konv i2 i2 (fun _ _ => ⟨by positivity, le_rfl⟩) k2K
 example := primerjava_div i1 i1 (fun x hx => ⟨by have : 1 ≤ x := hx
                                                  positivity, le_rfl⟩) k1
 
@@ -608,7 +649,7 @@ besedilo: »$\int_1^b e^{-x}\,dx = e^{-1} - e^{-b} \to e^{-1} = \frac1e \approx 
 theorem p4_sklep : (∀ b : ℝ, ∫ x in (1 : ℝ)..b, exp (-x) = exp (-1) - exp (-b)) ∧ Tendsto (fun b => exp (-1) - exp (-b)) atTop (𝓝 (exp (-1))) ∧ exp (-1) = 1 / exp 1 ∧
     |1 / exp 1 - 0.368| < 0.0005 ∧ Konv (fun x => exp (-x)) 1 ∧ ∃ L, KI (fun x => exp (-x ^ 2)) 1 L ∧ L ≤ 1 / exp 1 := by
   have e : exp (-1) = 1 / exp 1 := by rw [Real.exp_neg, one_div]
-  refine ⟨ex1.1, ex1.2.congr ex1.1, e, ?_, ⟨_, ex1.2⟩, ?_⟩
+  refine ⟨ex1.1, ex1.2.congr ex1.1, e, ?_, ⟨fun b _ => (by fun_prop : Continuous fun x : ℝ => exp (-x)).intervalIntegrable _ _, _, ex1.2⟩, ?_⟩
   · have l := Real.exp_one_gt_d9
     have u := Real.exp_one_lt_d9
     rw [abs_sub_lt_iff]
@@ -621,7 +662,7 @@ theorem p4_sklep : (∀ b : ℝ, ∫ x in (1 : ℝ)..b, exp (-x) = exp (-1) - ex
 
 /-! ## Pogoste napake -/
 
-/-- Integral pozitivne funkcije ni negativen; pravilno: razdeli v 0.
+/-- ∫₀¹ dx/x² divergira, zato divergira tudi integral na [−1, 1].
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#napaka-singularnost
 besedilo: »Pravilno: razdeli v $0$; $\int_0^1 \frac{dx}{x^2}$ divergira, zato divergira ves integral.« -/
 theorem napaka_singularnost : ¬ KonvS (fun x => 1 / x ^ 2) 0 1 ∧ ¬ KonvN (fun x => 1 / x ^ 2) (-1) 0 1 := ⟨s2, n2⟩
@@ -632,19 +673,20 @@ theorem idx : (∀ a : ℝ, ∫ x in (-a)..a, x = 0) ∧ Tendsto (fun b => ∫ x
   refine ⟨fun a => by ring, ?_⟩
   exact ((tendsto_pow_atTop two_ne_zero).atTop_div_const two_pos).congr fun b => by ring
 
-/-- Simetrična limita je 0, integral divergira.
+/-- Simetrična limita ∫₋ₐᵃ x dx je 0, integral pa divergira.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#napaka-simetricna
 besedilo: »Pravilno: $\int_0^\infty x\,dx$ divergira, zato divergira ves integral.« -/
-theorem napaka_simetricna : ¬ Konv (fun x => x) 0 ∧ ¬ (KonvM (fun x => x) 0 ∧ Konv (fun x => x) 0) := by
-  have : ¬ Konv (fun x => x) 0 := fun ⟨L, h⟩ => not_tendsto_nhds_of_tendsto_atTop idx.2 L h
-  exact ⟨this, fun h => this h.2⟩
+theorem napaka_simetricna : ¬ Konv (fun x => x) 0 ∧ ¬ (KonvM (fun x => x) 0 ∧ Konv (fun x => x) 0) ∧ Tendsto (fun b => ∫ x in (0 : ℝ)..b, x) atTop atTop ∧
+    (∀ a : ℝ, ∫ x in (-a)..a, x = 0) ∧ Tendsto (fun a : ℝ => ∫ x in (-a)..a, x) atTop (𝓝 0) := by
+  have : ¬ Konv (fun x => x) 0 := fun ⟨_, L, h⟩ => not_tendsto_nhds_of_tendsto_atTop idx.2 L h
+  exact ⟨this, fun h => this h.2, idx.2, idx.1, by simp only [idx.1]; exact tendsto_const_nhds⟩
 
-/-- Pogoj ni zadosten; merilo je p > 1.
+/-- Pogoj ni zadosten.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#napaka-nic
 besedilo: »Pogoj ni zadosten: $\frac1x \to 0$, a $\int_1^\infty \frac{dx}{x}$ divergira.« -/
 theorem napaka_nic : Tendsto (fun x : ℝ => 1 / x) atTop (𝓝 0) ∧ ¬ Konv (fun x => 1 / x) 1 := ⟨o0, k1⟩
 
-/-- Smer pravila; ∫₀¹ 1/√x konvergira.
+/-- Smer pravila.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#napaka-smer
 besedilo: »Pri $\infty$ konvergira za $p > 1$, pri $0$ pa za $p < 1$« -/
 theorem napaka_smer (p : ℝ) : (Konv (fun x => 1 / x ^ p) 1 ↔ p > 1) ∧ (KonvS (fun x => 1 / x ^ p) 0 1 ↔ p < 1) := ⟨pinf p, pnic p⟩
@@ -673,7 +715,7 @@ besedilo: »Primerjalni kriterij za $0 \leq f \leq g$: iz konvergence $\int g$ s
 theorem povz_primerjalni {f g : ℝ → ℝ} {a : ℝ} (hf : ∀ b ≥ a, IntervalIntegrable f volume a b) (hg : ∀ b ≥ a, IntervalIntegrable g volume a b)
     (h : ∀ x ≥ a, 0 ≤ f x ∧ f x ≤ g x) : (Konv g a → Konv f a) ∧ (¬ Konv f a → ¬ Konv g a) := primK hf hg h
 
-example := (povz_primerjalni i2 i2 (fun _ _ => ⟨by positivity, le_rfl⟩)).1 ⟨1, k2⟩
+example := (povz_primerjalni i2 i2 (fun _ _ => ⟨by positivity, le_rfl⟩)).1 k2K
 example := (povz_primerjalni i1 i1 (fun x hx => ⟨by have : 1 ≤ x := hx
                                                     positivity, le_rfl⟩)).2 k1
 
@@ -806,20 +848,20 @@ theorem r2 (p : ℝ) {x : ℝ} (h : 1 ≤ x) : (x ≤ 1 + x ∧ 1 + x ≤ 2 * x)
 theorem polS (p : ℝ) : KonvS (fun x => 1 / (2 * x ^ p)) 0 1 ↔ p < 1 := by
   rw [← pnic]
   have e : ∀ x : ℝ, 1 / (2 * x ^ p) = 1 / 2 * (1 / x ^ p) := fun x => by rw [one_div_mul_one_div]
-  constructor <;> rintro ⟨L, h⟩
-  · refine ⟨2 * L, (h.const_mul 2).congr fun ε => ?_⟩
+  constructor <;> rintro ⟨-, L, h⟩
+  · refine ksK (pc1 p) (L := 2 * L) ((h.const_mul 2).congr fun ε => ?_)
     simp only [e, intervalIntegral.integral_const_mul]; ring
-  · refine ⟨1 / 2 * L, (h.const_mul (1 / 2)).congr fun ε => ?_⟩
+  · refine ksK (pc p 2 two_ne_zero) (L := 1 / 2 * L) ((h.const_mul (1 / 2)).congr fun ε => ?_)
     simp only [e, intervalIntegral.integral_const_mul]
 
 /-- pomozno -/
 theorem polI (p : ℝ) : Konv (fun x => 1 / (2 * x ^ p)) 1 ↔ 1 < p := by
   rw [← pinf]
   have e : ∀ x : ℝ, 1 / (2 * x ^ p) = 1 / 2 * (1 / x ^ p) := fun x => by rw [one_div_mul_one_div]
-  constructor <;> rintro ⟨L, h⟩
-  · refine ⟨2 * L, (h.const_mul 2).congr fun ε => ?_⟩
+  constructor <;> rintro ⟨-, L, h⟩
+  · refine kiK (pc1 p) one_pos (L := 2 * L) ((h.const_mul 2).congr fun ε => ?_)
     simp only [e, intervalIntegral.integral_const_mul]; ring
-  · refine ⟨1 / 2 * L, (h.const_mul (1 / 2)).congr fun ε => ?_⟩
+  · refine kiK (pc p 2 two_ne_zero) one_pos (L := 1 / 2 * L) ((h.const_mul (1 / 2)).congr fun ε => ?_)
     simp only [e, intervalIntegral.integral_const_mul]
 
 /-- pomozno -/
@@ -953,7 +995,7 @@ trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#n3-protiprimer
 besedilo: »Predpostavke $f \ge 0$ ne smemo izpustiti. Protiprimer: $f(x) = -1$, $g(x) = 0$ na $[1, \infty)$. Velja $f \le g$ in $\int_1^\infty g = 0$ konvergira, a $\int_1^b f = -(b - 1) \to -\infty$, torej $\int_1^\infty f$ divergira.« -/
 theorem n3_protiprimer : (-1 : ℝ) ≤ 0 ∧ KI (fun _ => 0) 1 0 ∧ (∀ b : ℝ, ∫ _x in (1 : ℝ)..b, (-1 : ℝ) = -(b - 1)) ∧ Tendsto (fun b : ℝ => -(b - 1)) atTop atBot ∧ ¬ Konv (fun _ => -1) 1 := by
   have e : ∀ b : ℝ, ∫ _x in (1 : ℝ)..b, (-1 : ℝ) = -(b - 1) := fun b => by simp
-  exact ⟨by norm_num, by simp [KI], e, min1.congr e, (konvergenca _ _).2.2 min1⟩
+  exact ⟨by norm_num, by simp [KI], e, min1.congr e, (konvergenca _ _).2.2.2 min1⟩
 
 /-! ## Drugače -/
 
@@ -980,7 +1022,7 @@ theorem korak_limita : KI (fun x => 1 / x ^ 3) 1 (1 / 2) ∧ Konv (fun x => 1 / 
     refine t.congr' ?_
     filter_upwards [eventually_gt_atTop 0] with b hb
     rw [korak_kub hb]; field_simp
-  exact ⟨k, _, k⟩
+  exact ⟨k, kiK (continuousOn_const.div (by fun_prop) fun x hx => pow_ne_zero 3 (ne_of_gt hx)) one_pos k⟩
 
 /-- Izrek.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#bolj-izrek
@@ -988,7 +1030,7 @@ besedilo: »Naj bosta $f$ in $g$ integrabilni na vsakem $[a, b]$ in $0 \leq f \l
 theorem bolj_izrek {f g : ℝ → ℝ} {a : ℝ} (hf : ∀ b ≥ a, IntervalIntegrable f volume a b) (hg : ∀ b ≥ a, IntervalIntegrable g volume a b)
     (h : ∀ x ≥ a, 0 ≤ f x ∧ f x ≤ g x) (hG : Konv g a) : Konv f a := (primK hf hg h).1 hG
 
-example := bolj_izrek i2 i2 (fun _ _ => ⟨by positivity, le_rfl⟩) ⟨1, k2⟩
+example := bolj_izrek i2 i2 (fun _ _ => ⟨by positivity, le_rfl⟩) k2K
 
 /-- Dokaz: F narašča, je omejena, limita je supremum.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#bolj-dokaz
@@ -1017,7 +1059,7 @@ theorem bolj_limitna : Tendsto (fun x : ℝ => (1 / (x ^ 2 + √x)) / (1 / x ^ 2
       rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast x 2, ← Real.rpow_add hx]; norm_num
     have := rpow_pos_of_pos hx (-(3 / 2))
     rw [e]; field_simp
-  · refine bolj_izrek (g := fun x => 1 / x ^ 2) (fun b hb => intg ?_ one_pos (by linarith [show 1 ≤ b from hb])) i2 (fun x hx => ?_) ⟨1, k2⟩
+  · refine bolj_izrek (g := fun x => 1 / x ^ 2) (fun b hb => intg ?_ one_pos (by linarith [show 1 ≤ b from hb])) i2 (fun x hx => ?_) k2K
     · refine continuousOn_const.div (by fun_prop) fun x hx => ?_
       have hx : 0 < x := hx
       positivity
@@ -1029,26 +1071,26 @@ trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#bolj-absolutna
 besedilo: »Iz absolutne konvergence sledi konvergenca (dokaz s Cauchyjevim pogojem: $\left|\int_b^{b'} f\right| \leq \int_b^{b'} |f|$« -/
 theorem bolj_absolutna {f : ℝ → ℝ} {a : ℝ} (hf : ∀ b ≥ a, IntervalIntegrable f volume a b) : (Konv (fun x => |f x|) a → Konv f a) ∧
     ∀ b b' : ℝ, b ≤ b' → |∫ x in b..b', f x| ≤ ∫ x in b..b', |f x| := by
-  refine ⟨fun ⟨L, h⟩ => ?_, fun b b' k => intervalIntegral.abs_integral_le_integral_abs k⟩
+  refine ⟨fun ⟨_, L, h⟩ => ?_, fun b b' k => intervalIntegral.abs_integral_le_integral_abs k⟩
   have ha : ∀ b ≥ a, IntervalIntegrable (fun x => |f x|) volume a b := fun b hb => (hf b hb).abs
   have h2 : KI (fun x => 2 * |f x|) a (2 * L) := (h.const_mul 2).congr fun b => (intervalIntegral.integral_const_mul _ _).symm
   obtain ⟨M, m, -⟩ := p4_formula (f := fun x => f x + |f x|) (fun b hb => (hf b hb).add (ha b hb)) (fun b hb => (ha b hb).const_mul 2)
     (fun x _ => ⟨by linarith [neg_abs_le (f x)], by linarith [le_abs_self (f x)]⟩) h2
-  refine ⟨M - L, (m.sub h).congr' ?_⟩
+  refine ⟨hf, M - L, (m.sub h).congr' ?_⟩
   filter_upwards [eventually_ge_atTop a] with b hb
   rw [← intervalIntegral.integral_sub ((hf b hb).add (ha b hb)) (ha b hb)]
   exact intervalIntegral.integral_congr fun x _ => by simp
 
 example := (bolj_absolutna i2).1 (by
   have e : (fun x : ℝ => |1 / x ^ 2|) = fun x => 1 / x ^ 2 := funext fun x => abs_of_nonneg (by positivity)
-  rw [e]; exact ⟨1, k2⟩)
+  rw [e]; exact k2K)
 example := (bolj_absolutna i2).2 1 2 (by norm_num)
 
 /-- Glavna vrednost za f(x) = x je 0, integral divergira.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#bolj-glavna
 besedilo: »Lahko obstaja, ko integral divergira (npr. za $f(x) = x$ je enaka $0$« -/
 theorem bolj_glavna : Tendsto (fun a : ℝ => ∫ x in (-a)..a, x) atTop (𝓝 0) ∧ ¬ (KonvM (fun x => x) 0 ∧ Konv (fun x => x) 0) :=
-  ⟨by simp only [idx.1]; exact tendsto_const_nhds, napaka_simetricna.2⟩
+  ⟨by simp only [idx.1]; exact tendsto_const_nhds, napaka_simetricna.2.1⟩
 
 /-! ## Preveri se -/
 
@@ -1102,7 +1144,7 @@ theorem kviz_gotovo_div : Tendsto (fun x : ℝ => 1 / x ^ 2) atTop (𝓝 0) ∧ 
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#kviz-hitrost
 besedilo: »Primerjaj $\frac1x$ (divergira) in $\frac1{x^2}$ (konvergira). Obe gresta proti $0$« -/
 theorem kviz_hitrost : ¬ Konv (fun x => 1 / x) 1 ∧ Konv (fun x => 1 / x ^ 2) 1 ∧ Tendsto (fun x : ℝ => 1 / x) atTop (𝓝 0) ∧ Tendsto (fun x : ℝ => 1 / x ^ 2) atTop (𝓝 0) :=
-  ⟨k1, ⟨1, k2⟩, o0, o2⟩
+  ⟨k1, k2K, o0, o2⟩
 
 /-- Integral divergira.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#kviz-notranja
@@ -1133,11 +1175,19 @@ besedilo: »$\int_0^b e^{-2x}\,dx = \frac12 - \frac12 e^{-2b} \to \frac12$, ko $
 theorem kviz_eksp : (∀ b : ℝ, ∫ x in (0 : ℝ)..b, exp (-(2 * x)) = 1 / 2 - 1 / 2 * exp (-(2 * b))) ∧ KI (fun x => exp (-(2 * x))) 0 (1 / 2) :=
   ⟨fun b => by rw [ex two_pos]; simp, kviz_eksp_1.2⟩
 
-/-- p = 1/3.
+/-- Funkcija 1/x^(1/3) je ob 0 neomejena.
+pomozno -/
+theorem koren_neomejen : Tendsto (fun x : ℝ => 1 / x ^ (1 / 3 : ℝ)) (𝓝[>] 0) atTop := by
+  refine (tendsto_rpow_neg_nhdsGT_zero (y := -(1 / 3 : ℝ)) (by norm_num)).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  exact (Real.rpow_neg (le_of_lt hx) _).trans (one_div _).symm
+
+/-- p = 1/3: funkcija je ob 0 neomejena, integral pa konvergira.
 trditev: UNI-ULFMF-ANALIZA1/posploseni-integral#kviz-koren-div
 besedilo: »Neomejena funkcija ima lahko končen integral. Tu je $p = \frac13 < 1$, zato konvergira.« -/
-theorem kviz_koren_div : (∃ (f : ℝ → ℝ) (b L : ℝ), Tendsto f (𝓝[>] 0) atTop ∧ KS f 0 b L) ∧ (1 / 3 : ℝ) < 1 ∧ KonvS (fun x => 1 / x ^ (1 / 3 : ℝ)) 0 1 :=
-  ⟨⟨_, 4, 4, p2_neomejena, p2_odgovor.1⟩, by norm_num, (pnic _).2 (by norm_num)⟩
+theorem kviz_koren_div : Tendsto (fun x : ℝ => 1 / x ^ (1 / 3 : ℝ)) (𝓝[>] 0) atTop ∧ (1 / 3 : ℝ) < 1 ∧ KonvS (fun x => 1 / x ^ (1 / 3 : ℝ)) 0 1 ∧
+    KS (fun x => 1 / x ^ (1 / 3 : ℝ)) 0 1 (3 / 2) :=
+  ⟨koren_neomejen, by norm_num, (pnic _).2 (by norm_num), by have := (pn (1 / 3)).1 (by norm_num); norm_num at this ⊢; exact this⟩
 
 /-- pomozno -/
 theorem osem : (8 : ℝ) ^ (2 / 3 : ℝ) = 4 ∧ (8 : ℝ) ^ (1 / 3 : ℝ) = 2 := by

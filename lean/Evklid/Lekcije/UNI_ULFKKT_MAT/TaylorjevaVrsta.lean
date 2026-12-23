@@ -5,9 +5,11 @@ Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S;
 `T f a n` Taylorjev polinom stopnje n, `R f a n` = f − T f a n. Odvod reda n je Mathlibov `iteratedDeriv n f`; »f ima odvode na intervalu I« pomeni
 `ContDiffAt` v vsaki točki množice I (`OrdConnected`). `bin α n` je posplošeni binomski koeficient, `pl` funkcija e^{−1/x²} s pl 0 = 0.
 Fizikalne količine so realna števila v navedenih enotah; približki so dokazani z mejami.
-Ni v Leanu: konvergenca binomske vrste na robu in njen polmer R = 1 (dokazana je limita kvocienta), opisi risb, razredi analitičnih funkcij, izrek o
-polmeru v kompleksni ravnini (dokazan je zgled 1/(1 + x²)), popačenje signala in delovanje knjižnic, meje v stavku »Na sliki«,
-kjer se T₁, T₃, T₅ »držijo« sinusa, izpitni cilji in napotki.
+Ni v Leanu: konvergenca binomske vrste na robu, splošna pravila za vstavljanje, množenje in integriranje vrst iz točke 5 (dokazani so členoma
+odvajanje, tudi k-kratno, in vsi uporabljeni primeri), približek pri Arrheniusovi enačbi, Lagrangeova oblika kot posledica integralske po izreku o
+povprečni vrednosti (obe obliki sta dokazani vsaka zase), oddaljevanje in nihanje polinomov za ln(1 + x) zunaj (−1, 1] (dokazana je divergenca),
+opisi risb, razredi analitičnih funkcij, izrek o polmeru v kompleksni ravnini (dokazan je zgled 1/(1 + x²)), popačenje signala in delovanje
+knjižnic, meje v stavku »Na sliki«, kjer se T₁, T₃, T₅ »držijo« sinusa, izpitni cilji in napotki.
 -/
 module
 
@@ -77,6 +79,46 @@ theorem lagr {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (h : ∀ t ∈ uIcc a x, Co
     rw [e] at h2
     linear_combination h2
 
+/-- Lagrangeov ostanek samo z obstojem odvodov do reda n + 1 (brez zveznosti zadnjega); ξ strogo med a in x.
+pomozno -/
+theorem formula_sibka {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (hx : a ≠ x) (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ n f t)
+    (h' : ∀ t ∈ uIoo a x, DifferentiableAt ℝ (iteratedDeriv n f) t) :
+    ∃ ξ ∈ uIoo a x, R f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
+  have hu : UniqueDiffOn ℝ (uIcc a x) := uniqueDiffOn_uIcc hx
+  have eq : ∀ t ∈ uIcc a x, iteratedDerivWithin n f (uIcc a x) t = iteratedDeriv n f t := fun t ht =>
+    iteratedDerivWithin_eq_iteratedDeriv hu (h t ht) ht
+  have nb : ∀ t ∈ uIoo a x, uIcc a x ∈ 𝓝 t := fun t ht =>
+    mem_of_superset (isOpen_Ioo.mem_nhds ht) uIoo_subset_uIcc_self
+  have ev : ∀ t ∈ uIoo a x, iteratedDerivWithin n f (uIcc a x) =ᶠ[𝓝 t] iteratedDeriv n f := fun t ht =>
+    mem_of_superset (nb t ht) eq
+  obtain ⟨ξ, h1, h2⟩ := taylor_mean_remainder_lagrange hx (fun t ht => (h t ht).contDiffWithinAt)
+    fun t ht => ((h' t ht).congr_of_eventuallyEq (ev t ht)).differentiableWithinAt
+  refine ⟨ξ, h1, ?_⟩
+  have e : taylorWithinEval f n (uIcc a x) a x = T f a n x := by
+    rw [taylor_within_apply]
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have hk' : ((k : ℕ) : WithTop ℕ∞) ≤ (n : WithTop ℕ∞) := by exact_mod_cast Nat.lt_succ_iff.1 (Finset.mem_range.mp hk)
+    rw [iteratedDerivWithin_eq_iteratedDeriv hu ((h a left_mem_uIcc).of_le hk') left_mem_uIcc]
+    unfold tc; rw [smul_eq_mul]; ring
+  have g : iteratedDerivWithin (n + 1) f (uIcc a x) ξ = iteratedDeriv (n + 1) f ξ := by
+    rw [iteratedDerivWithin_succ, iteratedDeriv_succ, derivWithin_of_mem_nhds (nb ξ h1), (ev ξ h1).deriv_eq]
+  rw [e, g] at h2
+  unfold R
+  rw [h2]; ring
+
+/-- Isto za poljubna a in x (pri a = x je ostanek 0).
+pomozno -/
+theorem formula_a {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ n f t)
+    (h' : ∀ t ∈ uIoo a x, DifferentiableAt ℝ (iteratedDeriv n f) t) :
+    ∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ uIoo a x) ∧ R f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
+  rcases eq_or_ne a x with rfl | hx
+  · refine ⟨a, left_mem_uIcc, fun k => absurd rfl k, ?_⟩
+    unfold R T
+    rw [Finset.sum_range_succ', Finset.sum_eq_zero fun k _ => by rw [sub_self, zero_pow (Nat.succ_ne_zero k), mul_zero]]
+    simp [tc]
+  · obtain ⟨ξ, h1, h2⟩ := formula_sibka hx h h'
+    exact ⟨ξ, uIoo_subset_uIcc_self h1, fun _ => h1, h2⟩
+
 /-- pomozno -/
 theorem vr {f : ℝ → ℝ} {a x : ℝ} : V0 (fun k => tc f a k * (x - a) ^ k) (f x) ↔ Tendsto (fun n => R f a n x) atTop (𝓝 0) := by
   unfold V0 R T
@@ -125,32 +167,66 @@ theorem omej {f : ℝ → ℝ} {I : Set ℝ} (hI : I.OrdConnected) {M a x : ℝ}
   refine squeeze_zero_norm h1 ?_
   simpa using ((tendsto_add_atTop_iff_nat 1).mpr (fakt |x - a|)).const_mul M
 
+/-- Vrsta, ki na |x − a| < r konvergira k f, je njen potenčni razvoj.
+pomozno -/
+theorem fps {f : ℝ → ℝ} {c : ℕ → ℝ} {a r : ℝ} (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) :
+    HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℝ c) a (ENNReal.ofReal r) := by
+  have hrad : ENNReal.ofReal r ≤ (FormalMultilinearSeries.ofScalars ℝ c).radius := by
+    refine ENNReal.le_of_forall_nnreal_lt fun s hs => ?_
+    have hs' : (s : ℝ) < r := by
+      rw [← ENNReal.ofReal_coe_nnreal] at hs
+      exact (ENNReal.ofReal_lt_ofReal_iff hr).mp hs
+    have h1 := (pot ⟨_, h (a + s) (by simpa using hs')⟩).abs
+    refine FormalMultilinearSeries.le_radius_of_tendsto _ (l := 0) ?_
+    rw [abs_zero] at h1
+    refine h1.congr fun k => ?_
+    rw [add_sub_cancel_left, FormalMultilinearSeries.ofScalars_norm, abs_mul, abs_pow, NNReal.abs_eq, Real.norm_eq_abs]
+  refine ⟨hrad, ENNReal.ofReal_pos.mpr hr, fun {y} hy => ?_⟩
+  have h1 := FormalMultilinearSeries.hasSum _ (Metric.eball_subset_eball hrad hy)
+  have h2 : |a + y - a| < r := by
+    rw [add_sub_cancel_left]
+    rw [Metric.mem_eball, edist_zero_right, ← ofReal_norm] at hy
+    exact (ENNReal.ofReal_lt_ofReal_iff hr).mp hy
+  have h3 := h (a + y) h2
+  simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, add_sub_cancel_left] at h1 h3 ⊢
+  rwa [ena (v0 h1) h3] at h1
+
 /-- pomozno -/
 theorem enol {f : ℝ → ℝ} {c : ℕ → ℝ} {a r : ℝ} (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) (n : ℕ) :
     iteratedDeriv n f a = n ! * c n := by
-  have H : HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℝ c) a (ENNReal.ofReal r) := by
-    have hrad : ENNReal.ofReal r ≤ (FormalMultilinearSeries.ofScalars ℝ c).radius := by
-      refine ENNReal.le_of_forall_nnreal_lt fun s hs => ?_
-      have hs' : (s : ℝ) < r := by
-        rw [← ENNReal.ofReal_coe_nnreal] at hs
-        exact (ENNReal.ofReal_lt_ofReal_iff hr).mp hs
-      have h1 := (pot ⟨_, h (a + s) (by simpa using hs')⟩).abs
-      refine FormalMultilinearSeries.le_radius_of_tendsto _ (l := 0) ?_
-      rw [abs_zero] at h1
-      refine h1.congr fun k => ?_
-      rw [add_sub_cancel_left, FormalMultilinearSeries.ofScalars_norm, abs_mul, abs_pow, NNReal.abs_eq, Real.norm_eq_abs]
-    refine ⟨hrad, ENNReal.ofReal_pos.mpr hr, fun {y} hy => ?_⟩
-    have h1 := FormalMultilinearSeries.hasSum _ (Metric.eball_subset_eball hrad hy)
-    have h2 : |a + y - a| < r := by
-      rw [add_sub_cancel_left]
-      rw [Metric.mem_eball, edist_zero_right, ← ofReal_norm] at hy
-      exact (ENNReal.ofReal_lt_ofReal_iff hr).mp hy
-    have h3 := h (a + y) h2
-    simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, add_sub_cancel_left] at h1 h3 ⊢
-    rwa [ena (v0 h1) h3] at h1
+  have H := fps hr h
   have h1 := H.factorial_smul 1 n
   rw [FormalMultilinearSeries.ofScalars_apply_eq, one_pow, nsmul_eq_mul, smul_eq_mul, mul_one] at h1
   rw [h1, iteratedDeriv_eq_iteratedFDeriv]
+
+/-- Členoma odvajanje.
+pomozno -/
+theorem odv {f : ℝ → ℝ} {c : ℕ → ℝ} {a r : ℝ} (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) {x : ℝ} (hx : |x - a| < r) :
+    HasSum (fun n : ℕ => ((n : ℝ) + 1) * c (n + 1) * (x - a) ^ n) (deriv f x) := by
+  have hy : x - a ∈ Metric.eball (0 : ℝ) (ENNReal.ofReal r) := by
+    rw [Metric.mem_eball, edist_zero_right, ← ofReal_norm]
+    exact (ENNReal.ofReal_lt_ofReal_iff hr).2 hx
+  have h1 := ((fps hr h).fderiv.hasSum hy).mapL (ContinuousLinearMap.apply ℝ ℝ (1 : ℝ))
+  rw [add_sub_cancel] at h1
+  simp only [ContinuousLinearMap.apply_apply, fderiv_apply_one_eq_deriv] at h1
+  refine h1.congr_fun fun n => ?_
+  rw [FormalMultilinearSeries.apply_eq_pow_smul_coeff, smul_apply, FormalMultilinearSeries.derivSeries_coeff_one,
+    FormalMultilinearSeries.coeff_ofScalars, nsmul_eq_mul, smul_eq_mul]
+  push_cast; ring
+
+/-- k-kratno členoma odvajanje: f⁽ᵏ⁾(x) = ∑_{n ≥ k} n(n − 1)⋯(n − k + 1) cₙ (x − a)ⁿ⁻ᵏ, indeks je zamaknjen za k.
+pomozno -/
+theorem odvk {f : ℝ → ℝ} {c : ℕ → ℝ} {a r : ℝ} (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) (k : ℕ) :
+    ∀ x, |x - a| < r → V0 (fun n => ((n + k).descFactorial k : ℝ) * c (n + k) * (x - a) ^ n) (iteratedDeriv k f x) := by
+  induction k with
+  | zero => simpa using h
+  | succ k ih =>
+    intro x hx
+    rw [iteratedDeriv_succ]
+    refine (v0 (odv hr ih hx)).congr fun m => Finset.sum_congr rfl fun n _ => ?_
+    beta_reduce
+    rw [show n + (k + 1) = n + 1 + k by ring, Nat.descFactorial_succ, Nat.add_sub_cancel]
+    push_cast; ring
 
 /-- pomozno -/
 theorem enol0 {f : ℝ → ℝ} {c : ℕ → ℝ} {r : ℝ} (hr : 0 < r) (h : ∀ x, |x| < r → HasSum (fun n => c n * x ^ n) (f x)) (n : ℕ) :
@@ -409,15 +485,16 @@ theorem uvod_20 : |1 * exp (20 / 25.85) - 2.168| < 0.0005 ∧ |1 * (1 + 20 / 25.
 
 /-! ## 1. in 2.: Taylorjeva vrsta in ostanek -/
 
-/-- Taylorjeva formula z Lagrangeovim ostankom.
+/-- Taylorjeva formula z Lagrangeovim ostankom: dovolj je, da (n + 1)-vi odvod obstaja (zveznost ni potrebna); ξ je pri a ≠ x strogo vmes.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#formula
 besedilo: »Taylorjevo formulo $f(x) = T_n(x) + R_n(x)$ z Lagrangeovim ostankom $R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$, $\xi$ med $a$ in $x$.« -/
-theorem formula {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) : f x = T f a n x + R f a n x ∧
-    ∃ ξ ∈ uIcc a x, R f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
-  obtain ⟨ξ, h1, h2⟩ := lagr h
-  exact ⟨by unfold R; ring, ξ, h1, by unfold R; linarith⟩
+theorem formula {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ n f t)
+    (h' : ∀ t ∈ uIoo a x, DifferentiableAt ℝ (iteratedDeriv n f) t) : f x = T f a n x + R f a n x ∧
+    ∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ uIoo a x) ∧ R f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := 
+  ⟨by unfold R; ring, formula_a h h'⟩
 
-example := formula (f := exp) (a := 0) (x := 1) (n := 0) fun _ _ => Real.contDiff_exp.contDiffAt
+example := formula (f := exp) (a := 0) (x := 1) (n := 1) (fun _ _ => Real.contDiff_exp.contDiffAt)
+  fun _ _ => ((Real.contDiff_exp (n := 2)).differentiable_iteratedDeriv 1 (by norm_num)).differentiableAt
 
 /-- Taylorjeva vrsta: potenčna vrsta s koeficienti f⁽ⁿ⁾(a)/n!.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#vrsta
@@ -549,13 +626,26 @@ theorem vrsta_exp (x : ℝ) : HasSum (fun n : ℕ => x ^ n / n !) (exp x) ∧ �
   refine ⟨vexp x, ?_⟩
   simp [Finset.sum_range_succ]
 
-/-- Dioda: 1,774; 2,073; 2,150 proti 2,168.
+/-- Pri x > 0 vsak nov člen vrste za eˣ zmanjša napako, delne vsote gredo proti eˣ.
+pomozno -/
+theorem dioda_vsak (x : ℝ) (hx : 0 < x) : StrictAnti (fun n => |exp x - ∑ k ∈ Finset.range n, x ^ k / (k !)|) ∧
+    Tendsto (fun n => ∑ k ∈ Finset.range n, x ^ k / k !) atTop (𝓝 (exp x)) := by
+  have p : ∀ k : ℕ, 0 < x ^ k / k ! := fun k => by positivity
+  refine ⟨strictAnti_nat_of_succ_lt fun n => ?_, v0 (vexp x)⟩
+  rw [abs_of_nonneg (sub_nonneg.2 (Real.sum_le_exp_of_nonneg hx.le _)), abs_of_nonneg (sub_nonneg.2 (Real.sum_le_exp_of_nonneg hx.le _)),
+    Finset.sum_range_succ]
+  linarith [p n]
+
+example := dioda_vsak 1 one_pos
+
+/-- Dioda: 1,774; 2,073; 2,150 proti 2,168; vsak nov člen zmanjša napako.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#dioda
 besedilo: »Zdaj razumemo tabelo z diodo: $I = I_0\,\mathrm{e}^{x}$ z $x = \Delta U / U_T$. Pri $\Delta U = 20\,\mathrm{mV}$ je $x \approx 0{,}774$; tangenta upošteva le $1 + x$, prvi izpuščeni člen $\frac{x^2}{2} \approx 0{,}30$ pa sploh ni majhen. Z vsakim novim členom se napoved približa meritvi: $1{,}774$; $2{,}073$; $2{,}150$ in naprej proti $2{,}168\,\mathrm{mA}$.« -/
 theorem dioda : |20 / 25.85 - (0.774 : ℝ)| < 0.0005 ∧ |(20 / 25.85) ^ 2 / 2 - (0.30 : ℝ)| < 0.005 ∧ |1 + 20 / 25.85 - (1.774 : ℝ)| < 0.0005 ∧
     |1 + 20 / 25.85 + (20 / 25.85) ^ 2 / 2 - (2.073 : ℝ)| < 0.0005 ∧ |1 + 20 / 25.85 + (20 / 25.85) ^ 2 / 2 + (20 / 25.85) ^ 3 / 6 - (2.150 : ℝ)| < 0.0005 ∧
-    |exp (20 / 25.85) - 2.168| < 0.0005 :=
-  ⟨by norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], u20⟩
+    |exp (20 / 25.85) - 2.168| < 0.0005 ∧ StrictAnti (fun n => |exp (20 / 25.85) - ∑ k ∈ Finset.range n, (20 / 25.85 : ℝ) ^ k / (k !)|) ∧
+    Tendsto (fun n => ∑ k ∈ Finset.range n, (20 / 25.85 : ℝ) ^ k / k !) atTop (𝓝 (exp (20 / 25.85))) :=
+  ⟨by norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], u20, dioda_vsak _ (by norm_num)⟩
 
 /-- ∑ 2ⁿ/n! = e².
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#preizkus-e2
@@ -632,21 +722,24 @@ theorem clen (c : ℝ) (a x : ℝ) (n k : ℕ) : iteratedDeriv k (fun x => c * (
   beta_reduce
   rw [iteratedDeriv_pow]
 
-/-- Dokaz enoličnosti: k-ti odvod člena in vrednost v a.
+/-- Dokaz enoličnosti: k-kratno členoma odvajanje (vsota po n ≥ k je zapisana z indeksom n + k), k-ti odvod člena in vrednost v a.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#enolicnost-dokaz
-besedilo: »Pri $x = a$ ostane samo člen $n = k$, zato je $f^{(k)}(a) = k!\,c_k$.« -/
+besedilo: »Znotraj konvergenčnega intervala smemo potenčno vrsto členoma odvajati. Po $k$-kratnem odvajanju je $f^{(k)}(x) = \sum_{n \ge k} n(n-1)\cdots(n-k+1)\,c_n (x - a)^{n-k}$. Pri $x = a$ ostane samo člen $n = k$, zato je $f^{(k)}(a) = k!\,c_k$.« -/
 theorem enolicnost_dokaz (f : ℝ → ℝ) (c : ℕ → ℝ) (a r : ℝ) (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) (k : ℕ) :
+    (∀ x, |x - a| < r → V0 (fun n => ((n + k).descFactorial k : ℝ) * c (n + k) * (x - a) ^ n) (iteratedDeriv k f x)) ∧
+    (∀ n x, iteratedDeriv k (fun x => c n * (x - a) ^ n) x = c n * ((n.descFactorial k : ℕ) * (x - a) ^ (n - k))) ∧
     (∀ n, n ≠ k → iteratedDeriv k (fun x => c n * (x - a) ^ n) a = 0) ∧ iteratedDeriv k (fun x => c k * (x - a) ^ k) a = k ! * c k ∧
     iteratedDeriv k f a = k ! * c k := by
-  refine ⟨fun n hn => ?_, ?_, enol hr h k⟩
+  refine ⟨odvk hr h k, fun n x => clen _ _ _ _ _, fun n hn => ?_, ?_, enol hr h k⟩
   · rw [clen, sub_self]
     rcases lt_or_gt_of_ne hn with h' | h'
     · rw [Nat.descFactorial_eq_zero_iff_lt.mpr h']; simp
     · rw [zero_pow (by omega)]; simp
   · rw [clen, Nat.descFactorial_self]; simp [mul_comm]
 
-example := enolicnost_dokaz 0 0 0 1 one_pos (fun x _ => by simp [V0]) 1
-example := (enolicnost_dokaz 0 0 0 1 one_pos (fun x _ => by simp [V0]) 1).1 0 zero_ne_one
+example := enolicnost_dokaz exp (fun n => 1 / n !) 0 1 one_pos (fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)) 2
+example := (enolicnost_dokaz exp (fun n => 1 / n !) 0 1 one_pos (fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)) 2).1 (1 / 2) (by norm_num [abs_lt])
+example := (enolicnost_dokaz exp (fun n => 1 / n !) 0 1 one_pos (fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)) 2).2.2.1 1 (by norm_num)
 
 /-- Vrsta z redkimi členi kot potenčna vrsta.
 pomozno -/
@@ -858,16 +951,22 @@ example := binomska_vrsta 1 0 (by norm_num)
 theorem dbin (α : ℝ) (n : ℕ) : iteratedDeriv n (fun x : ℝ => (1 + x) ^ α) 0 = ∏ i ∈ Finset.range n, (α - i) := by
   rw [enol0 one_pos (fun x hx => binv hx) n]; unfold bin; field_simp
 
+/-- Pri naravnem α je to običajni binomski koeficient.
+pomozno -/
+theorem bin_choose (m n : ℕ) : bin m n = m.choose n := by
+  unfold bin
+  rw [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_eval_eq_prod_range]
+
 /-- Koeficienti so Taylorjevi; naravni α; kvocient.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#binomska-koeficienti
 besedilo: »Koeficienti so Taylorjevi, saj je $n$-ti odvod $(1 + x)^\alpha$ v $0$ enak $\alpha(\alpha - 1)\cdots(\alpha - n + 1)$. Če je $\alpha$ naravno število, so koeficienti od $n = \alpha + 1$ naprej enaki $0$ in dobimo znano binomsko formulo, ki velja za vse $x$. Sicer je $\left|\binom{\alpha}{n} \big/ \binom{\alpha}{n+1}\right| = \left|\frac{n+1}{\alpha - n}\right| \to 1$« -/
 theorem binomska_koeficienti : (∀ (α : ℝ) (n : ℕ), iteratedDeriv n (fun x : ℝ => (1 + x) ^ α) 0 = ∏ i ∈ Finset.range n, (α - i)) ∧
-    (∀ m n : ℕ, m + 1 ≤ n → bin m n = 0) ∧ (∀ (m : ℕ) (x : ℝ), (1 + x) ^ m = ∑ n ∈ Finset.range (m + 1), (m.choose n : ℝ) * x ^ n) ∧
+    (∀ m n : ℕ, m + 1 ≤ n → bin m n = 0) ∧ (∀ (m : ℕ) (x : ℝ), (1 + x) ^ m = ∑ n ∈ Finset.range (m + 1), bin m n * x ^ n) ∧ (∀ m n : ℕ, bin m n = m.choose n) ∧
     ∀ α : ℝ, (∀ m : ℕ, α ≠ m) → (∀ n : ℕ, |bin α n / bin α (n + 1)| = |((n : ℝ) + 1) / (α - n)|) ∧
       Tendsto (fun n : ℕ => |((n : ℝ) + 1) / (α - n)|) atTop (𝓝 1) := by
-  refine ⟨dbin, fun m n h => ?_, fun m x => ?_, fun α hα => ⟨fun n => ?_, ?_⟩⟩
+  refine ⟨dbin, fun m n h => ?_, fun m x => ?_, bin_choose, fun α hα => ⟨fun n => ?_, ?_⟩⟩
   · unfold bin; rw [Finset.prod_eq_zero (Finset.mem_range.mpr h) (sub_self _), zero_div]
-  · rw [add_comm, add_pow]; exact Finset.sum_congr rfl fun n _ => by rw [one_pow]; ring
+  · rw [add_comm, add_pow]; exact Finset.sum_congr rfl fun n _ => by rw [one_pow, bin_choose]; ring
   · have h1 : α - n ≠ 0 := sub_ne_zero.mpr (hα n)
     have h2 : ∀ k, bin α k ≠ 0 := fun k => by
       unfold bin
@@ -884,7 +983,42 @@ theorem binomska_koeficienti : (∀ (α : ℝ) (n : ℕ), iteratedDeriv n (fun x
     rw [show (α + 1) * (1 / ((n : ℝ) + 1)) - 1 = (α - n) / (n + 1) by field_simp; ring, inv_div]
 
 example := binomska_koeficienti.2.1 1 2 le_rfl
-example := binomska_koeficienti.2.2.2 (-1) fun m h => by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+example := binomska_koeficienti.2.2.2.2 (-1) fun m h => by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+
+/-- Polmer binomske vrste je 1: za |x| < 1 konvergira, za |x| > 1 divergira, če α ni naravno število (ali 0).
+trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#binomska-polmer
+besedilo: »Sicer je $\left|\binom{\alpha}{n} \big/ \binom{\alpha}{n+1}\right| = \left|\frac{n+1}{\alpha - n}\right| \to 1$, torej je $R = 1$.« -/
+theorem binomska_polmer (α : ℝ) (hα : ∀ m : ℕ, α ≠ m) : (∀ n : ℕ, |bin α n / bin α (n + 1)| = |((n : ℝ) + 1) / (α - n)|) ∧
+    Tendsto (fun n : ℕ => |((n : ℝ) + 1) / (α - n)|) atTop (𝓝 1) ∧ (∀ x : ℝ, |x| < 1 → K0 fun n => bin α n * x ^ n) ∧
+    ∀ x : ℝ, 1 < |x| → ¬ K0 fun n => bin α n * x ^ n := by
+  refine ⟨(binomska_koeficienti.2.2.2.2 α hα).1, (binomska_koeficienti.2.2.2.2 α hα).2, fun x hx => ⟨_, v0 (binomska_vrsta α x hx).1⟩, fun x hx k => ?_⟩
+  obtain ⟨y, h1, h2⟩ := exists_between hx
+  have y0 : 0 < y := by linarith
+  have ne : ∀ n, bin α n ≠ 0 := fun n => by
+    unfold bin
+    exact div_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => sub_ne_zero.2 (hα i)) (by positivity)
+  obtain ⟨C, hC⟩ := (pot k).norm.bddAbove_range
+  have s : Summable fun n => bin α n * y ^ n := by
+    refine Summable.of_norm_bounded (g := fun n => C * (y / |x|) ^ n)
+      ((summable_geometric_of_lt_one (by positivity) ((div_lt_one (by linarith)).2 h2)).mul_left C) fun n => ?_
+    have h := hC ⟨n, rfl⟩
+    have p : 0 < |x| ^ n := by positivity
+    simp only [norm_mul, norm_pow, Real.norm_eq_abs] at h ⊢
+    rw [abs_of_pos y0, div_pow, mul_div_assoc', le_div_iff₀ p]
+    nlinarith [mul_le_mul_of_nonneg_right h (pow_nonneg y0.le n)]
+  obtain ⟨r1, r2⟩ := binomska_koeficienti.2.2.2.2 α hα
+  have t : Tendsto (fun n => ‖bin α (n + 1) * y ^ (n + 1)‖ / ‖bin α n * y ^ n‖) atTop (𝓝 y) := by
+    have := (r2.inv₀ one_ne_zero).mul_const y
+    rw [inv_one, one_mul] at this
+    refine this.congr fun n => ?_
+    have a := abs_pos.2 (ne n)
+    have b := abs_pos.2 (ne (n + 1))
+    rw [← r1, abs_div, norm_mul, norm_mul, norm_pow, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos y0]
+    field_simp; ring
+  exact not_summable_of_ratio_test_tendsto_gt_one h1 t s
+
+example := (binomska_polmer (-1) fun m h => by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]).2.2.1 (1 / 2) (by norm_num [abs_lt])
+example := (binomska_polmer (-1) fun m h => by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]).2.2.2 2 (by norm_num)
 
 /-- pomozno -/
 theorem vkor {x : ℝ} (hx : |x| < 1) : HasSum (fun n => bin (1 / 2) n * x ^ n) √(1 + x) := by rw [Real.sqrt_eq_rpow]; exact binv hx
@@ -930,10 +1064,20 @@ theorem preizkus_koeficient : bin (1 / 2) 2 = 1 / 2 * (-1 / 2) / 2 ∧ (1 / 2 : 
 /-- Lagrangeova ocena.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#lagrangeova-ocena
 besedilo: »**Lagrangeova ocena:** če je $|f^{(n+1)}| \le M$ med $a$ in $x$, je $|f(x) - T_n(x)| \le \frac{M\,|x - a|^{n+1}}{(n+1)!}$. Deluje vedno, ko znamo omejiti odvod.« -/
-theorem lagrangeova_ocena (f : ℝ → ℝ) (a x M : ℝ) (n : ℕ) (hf : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t)
-    (hM : ∀ t ∈ uIcc a x, |iteratedDeriv (n + 1) f t| ≤ M) : |f x - T f a n x| ≤ M * |x - a| ^ (n + 1) / (n + 1)! := ocen hf hM
+theorem lagrangeova_ocena (f : ℝ → ℝ) (a x M : ℝ) (n : ℕ) (hf : ∀ t ∈ uIcc a x, ContDiffAt ℝ n f t)
+    (hf' : ∀ t ∈ uIoo a x, DifferentiableAt ℝ (iteratedDeriv n f) t) (hM : ∀ t ∈ uIoo a x, |iteratedDeriv (n + 1) f t| ≤ M) :
+    |f x - T f a n x| ≤ M * |x - a| ^ (n + 1) / (n + 1)! := by
+  obtain ⟨ξ, -, h1, h2⟩ := formula_a hf hf'
+  change |R f a n x| ≤ _
+  rw [h2, abs_mul, abs_div, abs_pow, Nat.abs_cast, div_mul_eq_mul_div]
+  rcases eq_or_ne a x with rfl | hx
+  · simp
+  · gcongr
+    exact hM ξ (h1 hx)
 
-example := lagrangeova_ocena sin 0 1 1 0 (fun _ _ => Real.contDiff_sin.contDiffAt) fun t _ => Real.abs_iteratedDeriv_sin_le_one 1 t
+example := lagrangeova_ocena sin 0 1 1 1 (fun _ _ => Real.contDiff_sin.contDiffAt)
+  (fun _ _ => ((Real.contDiff_sin (n := 2)).differentiable_iteratedDeriv 1 (by norm_num)).differentiableAt)
+  fun t _ => Real.abs_iteratedDeriv_sin_le_one 2 t
 
 /-- Leibnizova ocena, če členi padajo od N naprej.
 pomozno -/
@@ -997,14 +1141,68 @@ example := leibnizova_ocena.2.2.1 1 one_pos 0 (by norm_num)
 example := leibnizova_ocena.2.2.2.1 1 one_pos 0 (by norm_num)
 example := leibnizova_ocena.2.2.2.2 1 one_pos le_rfl 0
 
-/-- Koliko členov vrste za ln 2.
+/-- Pomožno: napaka delne vsote alternirajoče vrste za ln 2 je med 1/(2(N + 1)) in 1/(2N).
+pomozno -/
+theorem log2ost (N : ℕ) : 1 / (2 * ((N : ℝ) + 1)) ≤ |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)| ∧
+    |log 2 - ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (2 * ((N : ℝ) + 1)) := by
+  have ci : ∀ n : ℕ, IntervalIntegrable (fun t : ℝ => t ^ n * (1 + t)⁻¹) MeasureTheory.volume 0 1 := fun n => by
+    have h : ContinuousOn (fun t : ℝ => (1 + t)⁻¹) (Set.uIcc 0 1) := by
+      refine ContinuousOn.inv₀ (by fun_prop) fun t ht => ?_
+      rw [Set.uIcc_of_le zero_le_one] at ht
+      linarith [ht.1]
+    exact ((continuous_pow n).continuousOn.mul h).intervalIntegrable
+  have s : ∀ n : ℕ, (∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹) + ∫ t in (0 : ℝ)..1, t ^ (n + 1) * (1 + t)⁻¹ = 1 / ((n : ℝ) + 1) := fun n => by
+    rw [← intervalIntegral.integral_add (ci n) (ci (n + 1)), intervalIntegral.integral_congr (g := fun t : ℝ => t ^ n), integral_pow]
+    · simp
+    · intro t ht
+      rw [Set.uIcc_of_le zero_le_one] at ht
+      have : 1 + t ≠ 0 := by linarith [ht.1]
+      change t ^ n * (1 + t)⁻¹ + t ^ (n + 1) * (1 + t)⁻¹ = t ^ n
+      field_simp; ring
+  have m : ∀ n : ℕ, ∫ t in (0 : ℝ)..1, t ^ (n + 1) * (1 + t)⁻¹ ≤ ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n =>
+    intervalIntegral.integral_mono_on zero_le_one (ci _) (ci _) fun t ht =>
+      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one ht.1 ht.2 n.le_succ) (inv_nonneg.2 (by linarith [ht.1]))
+  have p : ∀ n : ℕ, 0 ≤ ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n =>
+    intervalIntegral.integral_nonneg zero_le_one fun t ht => mul_nonneg (pow_nonneg ht.1 _) (inv_nonneg.2 (by linarith [ht.1]))
+  have e : ∀ n : ℕ, log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1) = (-1) ^ n * ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := by
+    intro n
+    induction n with
+    | zero =>
+      have := intervalIntegral.integral_comp_add_left (a := 0) (b := 1) (fun x : ℝ => x⁻¹) 1
+      simp only [Finset.range_zero, Finset.sum_empty, sub_zero, pow_zero, one_mul]
+      rw [this, integral_inv_of_pos (by norm_num) (by norm_num)]; norm_num
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ← sub_sub, ih, div_eq_mul_one_div, ← s n, pow_succ]; ring
+  have a : ∀ n : ℕ, |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| = ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n => by
+    rw [e, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_of_nonneg (p n)]
+  have h : 1 / (2 * ((N : ℝ) + 1)) = 1 / 2 * (1 / ((N : ℝ) + 1)) := by rw [one_div_mul_one_div]
+  rw [a, a, h, ← s N]
+  constructor <;> linarith [m N]
+
+/-- Koliko členov vrste za ln 2: Leibnizova ocena, dejanska napaka je približno 1/(2n); 5001 člen že zadošča, 4998 členov še ne.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#premisli-ln2
 besedilo: »Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno pol manjša in zadošča že okoli $5000$).« -/
 theorem premisli_ln2 : (∀ n : ℕ, |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (n + 1)) ∧
-    ∀ n : ℕ, 1 / ((n : ℝ) + 1) < 10⁻¹ ^ 4 ↔ (n : ℝ) + 1 > 10000 := by
-  refine ⟨log2o, fun n => ?_⟩
-  rw [div_lt_iff₀ (by positivity)]
-  constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
+    (∀ n : ℕ, 1 / ((n : ℝ) + 1) < 10⁻¹ ^ 4 ↔ (n : ℝ) + 1 > 10000) ∧
+    (∀ n : ℕ, (n : ℝ) + 1 > 10000 → |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| < 10⁻¹ ^ 4) ∧
+    (∀ n : ℕ, 1 / (2 * ((n : ℝ) + 1)) ≤ |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| ∧
+      |log 2 - ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (2 * ((n : ℝ) + 1))) ∧
+    (∀ n : ℕ, 5001 ≤ n → |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| < 10⁻¹ ^ 4) ∧
+    ∀ n : ℕ, n ≤ 4998 → 10⁻¹ ^ 4 < |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| := by
+  have e : ∀ n : ℕ, 1 / ((n : ℝ) + 1) < 10⁻¹ ^ 4 ↔ (n : ℝ) + 1 > 10000 := fun n => by
+    rw [div_lt_iff₀ (by positivity)]
+    constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
+  refine ⟨log2o, e, fun n h => (log2o n).trans_lt ((e n).2 h), log2ost, fun n hn => ?_, fun n hn => lt_of_lt_of_le ?_ (log2ost n).1⟩
+  · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    refine (log2ost m).2.trans_lt ?_
+    have h : (5000 : ℝ) ≤ m := by exact_mod_cast (show 5000 ≤ m by omega)
+    rw [div_lt_iff₀ (by positivity)]; norm_num; linarith
+  · have h : (n : ℝ) ≤ 4998 := by exact_mod_cast hn
+    rw [lt_div_iff₀ (by positivity)]; norm_num; linarith
+
+example := premisli_ln2.2.2.1 10000 (by norm_num)
+example := premisli_ln2.2.2.2.2.1 5001 le_rfl
+example := premisli_ln2.2.2.2.2.2 4998 le_rfl
 
 /-! ## Primer 1 -/
 
@@ -1331,44 +1529,6 @@ theorem primer3_prava : 0.6931348 < log 2 ∧ log 2 < 0.6931348 + 0.0000127 ∧ 
     0 < log 2 - (2 / 3 + 2 / 81 + 2 / 1215 + 2 / 15309) :=
   ⟨by linarith [log_two_gt_d9], by linarith [log_two_lt_d9], by rw [abs_lt]; constructor <;> linarith [log_two_gt_d9, log_two_lt_d9], p3l.1⟩
 
-/-- Pomožno: napaka delne vsote alternirajoče vrste za ln 2 je med 1/(2(N + 1)) in 1/(2N).
-pomozno -/
-theorem log2ost (N : ℕ) : 1 / (2 * ((N : ℝ) + 1)) ≤ |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)| ∧
-    |log 2 - ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (2 * ((N : ℝ) + 1)) := by
-  have ci : ∀ n : ℕ, IntervalIntegrable (fun t : ℝ => t ^ n * (1 + t)⁻¹) MeasureTheory.volume 0 1 := fun n => by
-    have h : ContinuousOn (fun t : ℝ => (1 + t)⁻¹) (Set.uIcc 0 1) := by
-      refine ContinuousOn.inv₀ (by fun_prop) fun t ht => ?_
-      rw [Set.uIcc_of_le zero_le_one] at ht
-      linarith [ht.1]
-    exact ((continuous_pow n).continuousOn.mul h).intervalIntegrable
-  have s : ∀ n : ℕ, (∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹) + ∫ t in (0 : ℝ)..1, t ^ (n + 1) * (1 + t)⁻¹ = 1 / ((n : ℝ) + 1) := fun n => by
-    rw [← intervalIntegral.integral_add (ci n) (ci (n + 1)), intervalIntegral.integral_congr (g := fun t : ℝ => t ^ n), integral_pow]
-    · simp
-    · intro t ht
-      rw [Set.uIcc_of_le zero_le_one] at ht
-      have : 1 + t ≠ 0 := by linarith [ht.1]
-      change t ^ n * (1 + t)⁻¹ + t ^ (n + 1) * (1 + t)⁻¹ = t ^ n
-      field_simp; ring
-  have m : ∀ n : ℕ, ∫ t in (0 : ℝ)..1, t ^ (n + 1) * (1 + t)⁻¹ ≤ ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n =>
-    intervalIntegral.integral_mono_on zero_le_one (ci _) (ci _) fun t ht =>
-      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one ht.1 ht.2 n.le_succ) (inv_nonneg.2 (by linarith [ht.1]))
-  have p : ∀ n : ℕ, 0 ≤ ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n =>
-    intervalIntegral.integral_nonneg zero_le_one fun t ht => mul_nonneg (pow_nonneg ht.1 _) (inv_nonneg.2 (by linarith [ht.1]))
-  have e : ∀ n : ℕ, log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1) = (-1) ^ n * ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := by
-    intro n
-    induction n with
-    | zero =>
-      have := intervalIntegral.integral_comp_add_left (a := 0) (b := 1) (fun x : ℝ => x⁻¹) 1
-      simp only [Finset.range_zero, Finset.sum_empty, sub_zero, pow_zero, one_mul]
-      rw [this, integral_inv_of_pos (by norm_num) (by norm_num)]; norm_num
-    | succ n ih =>
-      rw [Finset.sum_range_succ, ← sub_sub, ih, div_eq_mul_one_div, ← s n, pow_succ]; ring
-  have a : ∀ n : ℕ, |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| = ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n => by
-    rw [e, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_of_nonneg (p n)]
-  have h : 1 / (2 * ((N : ℝ) + 1)) = 1 / 2 * (1 / ((N : ℝ) + 1)) := by rw [one_div_mul_one_div]
-  rw [a, a, h, ← s N]
-  constructor <;> linarith [m N]
-
 /-- Pomožno: napaka pod 1,3·10⁻⁵ se pri tej vrsti začne pri približno 38 461 členih.
 pomozno -/
 theorem clenov_ln2 : (∀ N : ℕ, N ≤ 38460 → 1.3 * 10⁻¹ ^ 5 < |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)|) ∧
@@ -1567,7 +1727,7 @@ example := povzetek_ln.2 1 0 (by norm_num)
 
 /-- Enoličnost.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#povzetek-enolicnost
-besedilo: »Enoličnost: vsaka potenčna vrsta, ki predstavlja $f$, je njena Taylorjeva vrsta; nove razvoje dobimo z vstavljanjem, odvajanjem, integriranjem; $f^{(n)}(a) = n!\,c_n$.« -/
+besedilo: »Enoličnost: vsaka potenčna vrsta, ki predstavlja $f$, je njena Taylorjeva vrsta« -/
 theorem povzetek_enolicnost (f : ℝ → ℝ) (c : ℕ → ℝ) (a r : ℝ) (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) :
     (∀ n, c n = tc f a n) ∧ ∀ n, iteratedDeriv n f a = n ! * c n := ⟨(enolicnost f c a r hr h).2, enol hr h⟩
 
@@ -1744,10 +1904,12 @@ theorem naloga1_opomba : iteratedDeriv 6 g 0 / 6 ! = (-1) ^ 6 / 7 ∧ (-1 : ℝ)
 /-- Taylorjeva formula.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#naloga2-formula
 besedilo: »Izrek: naj ima $f$ na intervalu, ki vsebuje $a$ in $x$, odvode do reda $n + 1$. Potem je $f(x) = T_n(x) + R_n(x)$ z $R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - a)^{n+1}$ za neki $\xi$ med $a$ in $x$.« -/
-theorem naloga2_formula (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) : f x = T f a n x + R f a n x ∧
-    ∃ ξ ∈ uIcc a x, R f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := formula h
+theorem naloga2_formula (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ n f t)
+    (h' : ∀ t ∈ uIoo a x, DifferentiableAt ℝ (iteratedDeriv n f) t) : f x = T f a n x + R f a n x ∧
+    ∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ uIoo a x) ∧ R f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := formula h h'
 
-example := naloga2_formula exp 0 1 0 fun _ _ => Real.contDiff_exp.contDiffAt
+example := naloga2_formula exp 0 1 1 (fun _ _ => Real.contDiff_exp.contDiffAt)
+  fun _ _ => ((Real.contDiff_exp (n := 2)).differentiable_iteratedDeriv 1 (by norm_num)).differentiableAt
 
 /-- pomozno -/
 theorem ksi {x ξ : ℝ} (h : ξ ∈ uIcc 0 x) : |ξ| ≤ |x| := by simpa using abs_sub_left_of_mem_uIcc h
@@ -1899,15 +2061,20 @@ theorem naloga3_sklep : (∀ n : ℕ, tc pl 0 n = 0) ∧ (∀ x : ℝ, V0 (fun n
 example := naloga3_sklep.2.2.1 1 one_ne_zero
 example := naloga3_sklep.2.2.2 1 one_pos
 
-/-- (b) velja.
+/-- (b) velja; n-krat odvajana vrsta in njeni členi pri x = 0.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#naloga3-enolicnost
 besedilo: »(b) Velja: to je izrek o enoličnosti. Znotraj konvergenčnega intervala smemo vrsto $n$-krat odvajati členoma; pri $x = 0$ ostane le $n!\,c_n$, torej $f^{(n)}(0) = n!\,c_n$.« -/
 theorem naloga3_enolicnost (f : ℝ → ℝ) (c : ℕ → ℝ) (h : ∀ x : ℝ, |x| < 1 → V0 (fun n => c n * x ^ n) (f x)) (n : ℕ) : iteratedDeriv n f 0 = n ! * c n ∧
-    c n = iteratedDeriv n f 0 / n ! := by
+    c n = iteratedDeriv n f 0 / n ! ∧ (∀ x : ℝ, |x| < 1 → V0 (fun m => ((m + n).descFactorial n : ℝ) * c (m + n) * x ^ m) (iteratedDeriv n f x)) ∧
+    ∀ m, ((m + n).descFactorial n : ℝ) * c (m + n) * 0 ^ m = if m = 0 then n ! * c n else 0 := by
   have h1 : ∀ x, |x - 0| < 1 → V0 (fun n => c n * (x - 0) ^ n) (f x) := fun x hx => by rw [sub_zero] at hx ⊢; exact h x hx
-  exact ⟨enol one_pos h1 n, (enolicnost f c 0 1 one_pos h1).1 n⟩
+  refine ⟨enol one_pos h1 n, (enolicnost f c 0 1 one_pos h1).1 n, fun x hx => ?_, fun m => ?_⟩
+  · simpa using odvk one_pos h1 n x (by simpa using hx)
+  · rcases eq_or_ne m 0 with rfl | hm
+    · simp [Nat.descFactorial_self]
+    · simp [hm]
 
-example := naloga3_enolicnost 0 0 (fun x _ => by simp [V0]) 1
+example := naloga3_enolicnost exp (fun n => 1 / n !) (fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)) 2
 
 /-- Odgovor.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#naloga3-odgovor
@@ -1915,7 +2082,7 @@ besedilo: »Odgovor: (a) ne velja, odvodi vseh redov ne zadoščajo, potreben je
 theorem naloga3_odgovor : (∃ f : ℝ → ℝ, (∀ n : ℕ, ContDiff ℝ n f) ∧ ¬ ∃ r > 0, ∀ x : ℝ, |x| < r → V0 (fun n => tc f 0 n * x ^ n) (f x)) ∧
     (∀ (f : ℝ → ℝ) (x : ℝ), V0 (fun n => tc f 0 n * (x - 0) ^ n) (f x) ↔ Tendsto (fun n => R f 0 n x) atTop (𝓝 0)) ∧
     ∀ (f : ℝ → ℝ) (c : ℕ → ℝ), (∀ x : ℝ, |x| < 1 → V0 (fun n => c n * x ^ n) (f x)) → ∀ n, c n = iteratedDeriv n f 0 / n ! :=
-  ⟨⟨pl, plg', naloga3_protiprimer.2.2⟩, fun _ _ => vr, fun f c h n => (naloga3_enolicnost f c h n).2⟩
+  ⟨⟨pl, plg', naloga3_protiprimer.2.2⟩, fun _ _ => vr, fun f c h n => (naloga3_enolicnost f c h n).2.1⟩
 
 example := naloga3_odgovor.2.2 0 0 fun x _ => by simp [V0]
 
@@ -1936,7 +2103,7 @@ trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#slika-sinus
 besedilo: »Taylorjeve polinome $T_1 = x$, $T_3 = x - \frac{x^3}{6}$« -/
 theorem slika_sinus (x : ℝ) : T sin 0 1 x = x ∧ T sin 0 3 x = x - x ^ 3 / 6 ∧ T sin 0 5 x = x - x ^ 3 / 6 + x ^ 5 / 120 := ⟨Ts.1 x, Ts.2.1 x, Ts.2.2 x⟩
 
-/-- Model diode za majhne signale: tangenta, upor in dvojna frekvenca.
+/-- Model diode za majhne signale: tangenta in upor.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#stroka-dioda
 besedilo: »dobimo $I \approx I_0\left(1 + \frac{\Delta U}{U_T}\right)$: dioda se pri majhnem $\Delta U$ obnaša kot upor $r_\mathrm{d} = \frac{U_T}{I_0}$, pri $I_0 = 1\,\mathrm{mA}$ okoli $26\,\Omega$.« -/
 theorem stroka_dioda : (∀ I₀ U : ℝ, U ≠ 0 → HasDerivAt (fun u : ℝ => I₀ * exp (u / U)) (I₀ / U) 0 ∧ ∀ u : ℝ, I₀ * T exp 0 1 (u / U) = I₀ * (1 + u / U)) ∧
@@ -2033,30 +2200,30 @@ theorem natancno_polmer : (∀ x : ℝ, 1 + x ^ 2 ≠ 0) ∧ (∀ x : ℝ, |x| <
 example := natancno_polmer.2.1 0 (by norm_num)
 example := natancno_polmer.2.2.1 1 (by norm_num)
 
-/-- Ostanek v integralski obliki.
+/-- Ostanek v integralski obliki; f ima med a in x zvezne odvode do reda n + 1.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#natancno-integral
 besedilo: »$$R_n(x) = \frac{1}{n!}\int_a^x (x - t)^n f^{(n+1)}(t)\,\mathrm{d}t.$$« -/
-theorem natancno_integral (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (hf : ContDiff ℝ (n + 1 : ℕ) f) :
+theorem natancno_integral (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (hf : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1 : ℕ) f t) :
     R f a n x = 1 / n ! * ∫ t in a..x, (x - t) ^ n * iteratedDeriv (n + 1) f t := by
   rcases eq_or_ne a x with rfl | hx
   · unfold R T
     rw [Finset.sum_range_succ', Finset.sum_eq_zero fun k _ => by rw [sub_self, zero_pow (Nat.succ_ne_zero k), mul_zero]]
     simp [tc]
   · have hu : UniqueDiffOn ℝ (uIcc a x) := uniqueDiffOn_uIcc hx
-    have h := taylor_integral_remainder (x₀ := a) (x := x) hf.contDiffOn
+    have h := taylor_integral_remainder (x₀ := a) (x := x) (fun t ht => (hf t ht).contDiffWithinAt)
     have e : taylorWithinEval f n (uIcc a x) a x = T f a n x := by
       rw [taylor_within_apply]
       refine Finset.sum_congr rfl fun k hk => ?_
       have hk' : ((k : ℕ) : WithTop ℕ∞) ≤ ((n + 1 : ℕ) : WithTop ℕ∞) := by exact_mod_cast (Finset.mem_range.mp hk).le
-      rw [iteratedDerivWithin_eq_iteratedDeriv hu (hf.contDiffAt.of_le hk') left_mem_uIcc]
+      rw [iteratedDerivWithin_eq_iteratedDeriv hu ((hf a left_mem_uIcc).of_le hk') left_mem_uIcc]
       unfold tc; rw [smul_eq_mul]; ring
     rw [e] at h
     unfold R
     rw [h, ← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun t ht => ?_
-    rw [iteratedDerivWithin_eq_iteratedDeriv hu hf.contDiffAt ht, smul_eq_mul]; ring
+    rw [iteratedDerivWithin_eq_iteratedDeriv hu (hf t ht) ht, smul_eq_mul]; ring
 
-example := natancno_integral exp 0 1 1 Real.contDiff_exp
+example := natancno_integral exp 0 1 1 fun _ _ => Real.contDiff_exp.contDiffAt
 
 /-! ## Preveri se -/
 

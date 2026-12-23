@@ -5,8 +5,8 @@ Model: preslikava ℝⁿ → ℝⁿ v ortonormirani bazi je matrika `Matrix (Fin
 transponiranka `Aᵀ`; na splošnem prostoru V je adjungiranka `LinearMap.adjoint`, sebiadjungirana preslikava `LinearMap.IsSymmetric`.
 `JeSeb A` in `JeOrt Q` sta definiciji iz lekcije, `LV A l`: l je lastna vrednost, `forma A x` = xᵀAx, `PD A`: forma je pozitivno
 definitna, D je `diagonal d`, vsota projekcij qqᵀ je `vecMulVec`. Vrtenje za kot φ je `rot φ`. Enote (cm, dm) so izpuščene.
-Ni v Leanu: poskus s testom in opis sprememb oblike, animacija, slika s folijo, besedilo o uporabi, krivulje kot risbe (elipsa in hiperbola sta
-enačbi), kot 53,1° (dokazan je cos φ = 0,6), kompleksna verzija spektralnega izreka (hermitske, normalne in unitarne preslikave), dokaz z
+Ni v Leanu: poskus s testom in opis sprememb oblike, animacija, slika s folijo, besedilo o uporabi (vrstni red zavrti – raztegni – zavrti kot opis; slika kroga
+je dokazana), krivulje kot risbe (elipsa in hiperbola sta enačbi), kot 53,1° (dokazan je cos φ = 0,6), kompleksna verzija spektralnega izreka (hermitske, normalne in unitarne preslikave), dokaz z
 indukcijo kot postopek (izrek je dokazan), Sylvestrov zakon vztrajnosti in splošni Sylvestrov kriterij, našteto znanje za izpit.
 -/
 module
@@ -357,15 +357,39 @@ besedilo: »$$\langle Ax, y\rangle = \langle x, A^*y\rangle \quad \text{za vse }
 theorem adjungiranka {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (A : V →ₗ[ℝ] V) (x y : V) :
     inner ℝ (A x) y = inner ℝ x (LinearMap.adjoint A y) := (LinearMap.adjoint_inner_right A x y).symm
 
-/-- Matrika adjungiranke je transponiranka (edina s to lastnostjo), v kompleksnem konjugirana transponiranka.
+/-- Pomožno: matrika adjungiranke v poljubni ortonormirani bazi (nad ℝ ali ℂ).
+pomozno -/
+theorem adj_baza {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] {n : ℕ}
+    (b : OrthonormalBasis (Fin n) 𝕜 E) (f : E →ₗ[𝕜] E) :
+    LinearMap.toMatrix b.toBasis b.toBasis (LinearMap.adjoint f) = (LinearMap.toMatrix b.toBasis b.toBasis f)ᴴ :=
+  LinearMap.toMatrix_adjoint b b f
+
+/-- Pomožno: adjungiranka v ℂⁿ je natanko konjugirana transponiranka.
+pomozno -/
+theorem adj_kompl {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) :
+    (∀ z w : Fin n → ℂ, star (A *ᵥ z) ⬝ᵥ w = star z ⬝ᵥ (B *ᵥ w)) ↔ B = Aᴴ := by
+  constructor
+  · intro h
+    ext i j
+    have := h (Pi.single i 1) (Pi.single j 1)
+    rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec] at this
+    simpa [Pi.single_star] using this.symm
+  · rintro rfl z w
+    rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec]
+
+/-- Matrika adjungiranke v poljubni ortonormirani bazi je transponiranka, v kompleksnem konjugirana transponiranka; v ℝⁿ in ℂⁿ je to edina matrika s to lastnostjo.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#adjungiranka-matrika
 besedilo: »V ortonormirani bazi je matrika adjungiranke kar transponirana matrika: $A^* = A^T$. Na kompleksnem prostoru je to $\overline{A}^{\,T}$ (transponiraj in konjugiraj).« -/
-theorem adjungiranka_matrika {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) (C : Matrix (Fin n) (Fin n) ℂ) :
+theorem adjungiranka_matrika {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) (C D : Matrix (Fin n) (Fin n) ℂ) {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    (b : OrthonormalBasis (Fin n) ℝ E) (c : OrthonormalBasis (Fin n) ℂ F) (f : E →ₗ[ℝ] E) (g : F →ₗ[ℂ] F) :
+    LinearMap.toMatrix b.toBasis b.toBasis (LinearMap.adjoint f) = (LinearMap.toMatrix b.toBasis b.toBasis f)ᵀ ∧
+    LinearMap.toMatrix c.toBasis c.toBasis (LinearMap.adjoint g) = ((LinearMap.toMatrix c.toBasis c.toBasis g).map star)ᵀ ∧
     ((∀ x y : Fin n → ℝ, (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (B *ᵥ y)) ↔ B = Aᵀ) ∧
-    ∀ z w : Fin n → ℂ, star (C *ᵥ z) ⬝ᵥ w = star z ⬝ᵥ ((C.map star)ᵀ *ᵥ w) := by
-  refine ⟨⟨fun h => eno fun x y => by rw [← h, prest], ?_⟩, fun z w => ?_⟩
+    ((∀ z w : Fin n → ℂ, star (C *ᵥ z) ⬝ᵥ w = star z ⬝ᵥ (D *ᵥ w)) ↔ D = (C.map star)ᵀ) := by
+  refine ⟨?_, adj_baza c g, ⟨fun h => eno fun x y => by rw [← h, prest], ?_⟩, adj_kompl C D⟩
+  · rw [adj_baza, conjTranspose_eq_transpose_of_trivial]
   · rintro rfl; exact prest A
-  · rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec]; rfl
 
 /-- Ortogonalna preslikava ohranja dolžine in kote.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#ortogonalna
@@ -785,14 +809,26 @@ theorem p3_5 : √(6 / 6 : ℝ) = 1 ∧ √(6 / 1 : ℝ) = √6 ∧ |√(6 : ℝ
   have := kor6
   rw [abs_lt]; constructor <;> linarith [this.1, this.2]
 
+/-- Pomožno: točki roba v smereh (2, 1) in (1, −2) obstajata in sta od središča oddaljeni 1 in √6.
+pomozno -/
+theorem p3_tocki : (∃ t : ℝ, 5 * (2 * t) ^ 2 + 4 * (2 * t) * t + 2 * t ^ 2 = 6 ∧ √((2 * t) ^ 2 + t ^ 2) = 1) ∧
+    ∃ t : ℝ, 5 * t ^ 2 + 4 * t * (-2 * t) + 2 * (-2 * t) ^ 2 = 6 ∧ √(t ^ 2 + (-2 * t) ^ 2) = √6 := by
+  have a : √(1 / 5 : ℝ) ^ 2 = 1 / 5 := Real.sq_sqrt (by norm_num)
+  have b : √(6 / 5 : ℝ) ^ 2 = 6 / 5 := Real.sq_sqrt (by norm_num)
+  refine ⟨⟨√(1 / 5), by linear_combination 30 * a, ?_⟩, √(6 / 5), by linear_combination 5 * b, ?_⟩
+  · rw [show (2 * √(1 / 5 : ℝ)) ^ 2 + √(1 / 5) ^ 2 = 1 by linear_combination 5 * a, Real.sqrt_one]
+  · rw [show √(6 / 5 : ℝ) ^ 2 + (-2 * √(6 / 5)) ^ 2 = 6 by linear_combination 5 * b]
+
 /-- Primer 3, odgovor: oddaljenost točk roba od središča je med 1 in √6, meji sta doseženi v smereh (2, 1) in (1, −2).
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#p3-6
 besedilo: »Premer je dvojna polos. Odgovor: najkrajši premer je $2\,\mathrm{dm}$ (v smeri $(2,1)$), najdaljši $2\sqrt6\,\mathrm{dm} \approx 4{,}9\,\mathrm{dm}$ v smeri $(1,-2)$.« -/
 theorem p3_6 : (∀ x y : ℝ, 5 * x ^ 2 + 4 * x * y + 2 * y ^ 2 = 6 → 1 ≤ √(x ^ 2 + y ^ 2) ∧ √(x ^ 2 + y ^ 2) ≤ √6) ∧
     (∀ t : ℝ, 5 * (2 * t) ^ 2 + 4 * (2 * t) * t + 2 * t ^ 2 = 6 → 2 * √((2 * t) ^ 2 + t ^ 2) = 2) ∧
     (∀ t : ℝ, 5 * t ^ 2 + 4 * t * (-2 * t) + 2 * (-2 * t) ^ 2 = 6 → 2 * √(t ^ 2 + (-2 * t) ^ 2) = 2 * √6) ∧
+    (∃ t : ℝ, 5 * (2 * t) ^ 2 + 4 * (2 * t) * t + 2 * t ^ 2 = 6 ∧ √((2 * t) ^ 2 + t ^ 2) = 1) ∧
+    (∃ t : ℝ, 5 * t ^ 2 + 4 * t * (-2 * t) + 2 * (-2 * t) ^ 2 = 6 ∧ √(t ^ 2 + (-2 * t) ^ 2) = √6) ∧
     |2 * √(6 : ℝ) - 4.9| < 0.05 := by
-  refine ⟨fun x y h => ?_, fun t h => ?_, fun t h => ?_, ?_⟩
+  refine ⟨fun x y h => ?_, fun t h => ?_, fun t h => ?_, p3_tocki.1, p3_tocki.2, ?_⟩
   · obtain ⟨h1, h2⟩ := pekac x y
     rw [h] at h1
     have a := sq_nonneg ((2 * x + y) / √5)
@@ -925,9 +961,15 @@ theorem napaka_vrtenje : JeOrt !![0, 1; 1, 0] ∧ (!![0, 1; 1, 0] : Matrix (Fin 
 /-- Povzetek: adjungiranka.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#povzetek-1
 besedilo: »Adjungiranka: $\langle Ax, y\rangle = \langle x, A^*y\rangle$; v ortonormirani bazi $A^* = A^T$ (kompleksno $\overline{A}^{\,T}$).« -/
-theorem povzetek_1 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (C : Matrix (Fin n) (Fin n) ℂ) (x y : Fin n → ℝ) (z w : Fin n → ℂ) :
+theorem povzetek_1 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (C : Matrix (Fin n) (Fin n) ℂ) (x y : Fin n → ℝ) (z w : Fin n → ℂ) {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+    (b : OrthonormalBasis (Fin n) ℝ E) (c : OrthonormalBasis (Fin n) ℂ F) (f : E →ₗ[ℝ] E) (g : F →ₗ[ℂ] F) :
+    (∀ u v, inner ℝ (f u) v = inner ℝ u (LinearMap.adjoint f v)) ∧
+    LinearMap.toMatrix b.toBasis b.toBasis (LinearMap.adjoint f) = (LinearMap.toMatrix b.toBasis b.toBasis f)ᵀ ∧
+    LinearMap.toMatrix c.toBasis c.toBasis (LinearMap.adjoint g) = ((LinearMap.toMatrix c.toBasis c.toBasis g).map star)ᵀ ∧
     (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (Aᵀ *ᵥ y) ∧ star (C *ᵥ z) ⬝ᵥ w = star z ⬝ᵥ ((C.map star)ᵀ *ᵥ w) :=
-  ⟨prest A x y, (adjungiranka_matrika A A C).2 z w⟩
+  have h := adjungiranka_matrika A Aᵀ C (C.map star)ᵀ b c f g
+  ⟨fun u v => (LinearMap.adjoint_inner_right f u v).symm, h.1, h.2.1, prest A x y, h.2.2.2.2 rfl z w⟩
 
 /-- Povzetek: ortogonalna matrika.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#povzetek-2
@@ -1445,6 +1487,40 @@ theorem bolj_komplement {V : Type*} [NormedAddCommGroup V] [InnerProductSpace �
   exact ⟨h w q, e1, by rw [e0, mul_zero], Submodule.mem_orthogonal_singleton_iff_inner_left.2 (by rw [h, e1, e0, mul_zero])⟩
 
 example := bolj_komplement (LinearMap.id : ℝ →ₗ[ℝ] ℝ) (by simp) 1 1 0 (by simp) (Submodule.zero_mem _)
+
+/-- Slika enotskega kroga pri D je elipsa s polosema 3 in 1 v smereh osi, pri A pa elipsa z istima polosema v smereh (1, 1)/√2 in (1, −1)/√2.
+trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#slika-kroga
+besedilo: »Elipsa zdaj leži poševno, daljša os v smeri $(1,1)$.« -/
+theorem slika_kroga : (fun v : Fin 2 → ℝ => !![2, 1; 1, 2] *ᵥ v) '' {v | v 0 ^ 2 + v 1 ^ 2 = 1} =
+      {w | ((w 0 + w 1) / √2 / 3) ^ 2 + ((w 0 - w 1) / √2) ^ 2 = 1} ∧
+    (fun v : Fin 2 → ℝ => (diagonal ![3, 1] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ v) '' {v | v 0 ^ 2 + v 1 ^ 2 = 1} = {w | (w 0 / 3) ^ 2 + w 1 ^ 2 = 1} := by
+  constructor
+  swap
+  · ext w
+    simp only [Set.mem_image, Set.mem_ofPred_eq]
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      simp [Matrix.mulVec_diagonal]; exact hv
+    · intro h
+      refine ⟨![w 0 / 3, w 1], by simpa using h, ?_⟩
+      ext i; fin_cases i <;> simp [Matrix.mulVec_diagonal]; ring
+  have s : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have e : ∀ a b : ℝ, (a / √2 / 3) ^ 2 + (b / √2) ^ 2 = a ^ 2 / 18 + b ^ 2 / 2 := fun a b => by
+    rw [div_pow, div_pow, div_pow, s]; ring
+  ext w
+  simp only [Set.mem_image, Set.mem_ofPred_eq, e]
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; linear_combination hv
+  · intro h
+    refine ⟨![(2 * w 0 - w 1) / 3, (2 * w 1 - w 0) / 3], by simp; linear_combination h, ?_⟩
+    ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+
+/-- Raztezanje z D: krog postane ležeča elipsa.
+trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#slika-raztezanje
+besedilo: »Krog postane ležeča elipsa s polosema $3$ in $1$.« -/
+theorem slika_raztezanje : (fun v : Fin 2 → ℝ => (diagonal ![3, 1] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ v) '' {v | v 0 ^ 2 + v 1 ^ 2 = 1} =
+    {w | (w 0 / 3) ^ 2 + w 1 ^ 2 = 1} := slika_kroga.2
 
 /-! ## Preveri se -/
 

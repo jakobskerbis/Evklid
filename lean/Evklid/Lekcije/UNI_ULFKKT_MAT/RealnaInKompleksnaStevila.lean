@@ -5,7 +5,7 @@ Model: ℂ in ℝ sta Mathlibova obsega (`Complex.I` = i, `starRingEnd ℂ` = ko
 na (−π, π]); e^{iφ} je `cexp (φ * I)`. Supremum/infimum sta `IsLUB`/`IsGLB`, maksimum/minimum `IsGreatest`/`IsLeast`; številske množice so
 podmnožice ℂ. n-ti koren pozitivnega r je r^(1/n), `W n r φ k` je k-ti koren iz formule. Vrtenje za kot α pomeni, da se argument poveča za α.
 Stopinje so π/180; enote (Ω, V, A, Hz) so izpuščene (s faktorji 10⁻⁶ in 10³), približki so dokazani z mejami.
-Ni v Leanu: iracionalnost števila e in periodičnost decimalnega zapisa racionalnih števil, sodo število nerealnih ničel realnega
+Ni v Leanu: periodičnost decimalnega zapisa racionalnih števil, sodo število nerealnih ničel realnega
 polinoma (dokazana je realna ničla pri lihi stopnji), risbe v kompleksni ravnini, impedanca in
 fazni zamik kot fizikalna modela (samo račun), Nyquistov diagram, Fourierova analiza signalov NMR/FTIR, napotki in cilji za izpit.
 -/
@@ -65,6 +65,19 @@ theorem ekv (φ ψ : ℝ) : cexp (φ * I) = cexp (ψ * I) ↔ ∃ k : ℤ, φ = 
 
 /-! ## Uvod in realna števila -/
 
+/-- Vsako zaporedje, ki se zgošča (Cauchyjevo), ima realno limito.
+trditev: UNI-ULFKKT-MAT/realna-in-kompleksna-stevila#zgoscajoce
+besedilo: »realna števila nimajo »lukenj«: vsako zaporedje, ki se zgošča, ima limito med realnimi števili.« -/
+theorem zgoscajoce (a : ℕ → ℝ) (h : ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, |a m - a n| < ε) : ∃ L, Filter.Tendsto a Filter.atTop (nhds L) :=
+  cauchySeq_tendsto_of_complete (Metric.cauchySeq_iff.2 fun ε he => by simpa [Real.dist_eq] using h ε he)
+
+example := zgoscajoce (fun n => 1 / ((n : ℝ) + 1)) fun ε he => by
+  obtain ⟨N, hN⟩ := exists_nat_one_div_lt he
+  have k : ∀ n ≥ N, 0 < 1 / ((n : ℝ) + 1) ∧ 1 / ((n : ℝ) + 1) < ε := fun n hn =>
+    ⟨by positivity, (one_div_le_one_div_of_le (by positivity) (by have : (N : ℝ) ≤ n := by exact_mod_cast hn
+                                                                  linarith)).trans_lt hN⟩
+  exact ⟨N, fun m hm n hn => abs_sub_lt_iff.2 ⟨by linarith [(k m hm).2, (k n hn).1], by linarith [(k n hn).2, (k m hm).1]⟩⟩
+
 /-- x² + 1 = 0 nima realne rešitve; v ℂ ima vsaka polinomska enačba (stopnje ≥ 1) rešitev.
 trditev: UNI-ULFKKT-MAT/realna-in-kompleksna-stevila#uvod
 besedilo: »Enačba $x^2 + 1 = 0$ nima realne rešitve. Ko dodamo število $i$ z lastnostjo $i^2 = -1$, dobimo **kompleksna števila**, v katerih ima vsaka polinomska enačba rešitev.« -/
@@ -104,6 +117,49 @@ theorem mnoz : sN ⊂ sZ ∧ sZ ⊂ sQ ∧ sQ ⊂ sR ∧ sR ⊂ Set.univ := by
   · obtain ⟨x, h⟩ := h (Set.mem_univ I)
     have := congrArg Complex.im h
     simp at this
+
+/-- e je iracionalen: iz e = p/q bi bilo q!·(e − ∑_{m ≤ q} 1/m!) celo število med 0 in 1.
+pomozno -/
+theorem e_irac : Irrational (Real.exp 1) := by
+  rintro ⟨r, hr⟩
+  obtain ⟨q, hq⟩ : ∃ q, r.den = q + 1 := ⟨r.den - 1, by have := r.pos; omega⟩
+  have b := Real.exp_bound (x := 1) (by simp) (n := q + 2) (by omega)
+  have l := Real.sum_le_exp_of_nonneg (zero_le_one) (q + 3)
+  rw [Finset.sum_range_succ] at l
+  have f0 : (0 : ℝ) < (q + 1).factorial := by positivity
+  have i1 : ((q + 1).factorial : ℝ) * Real.exp 1 = ((q.factorial * r.num : ℤ) : ℝ) := by
+    have h : (r : ℝ) * (q + 1) = r.num := by
+      have := Rat.mul_den_eq_num r
+      rw [hq] at this; exact_mod_cast this
+    rw [← hr, Nat.factorial_succ]; push_cast; rw [← h]; ring
+  obtain ⟨B, i2⟩ : ∃ B : ℤ, ((q + 1).factorial : ℝ) * ∑ m ∈ Finset.range (q + 2), (1 : ℝ) ^ m / m.factorial = B := by
+    refine ⟨((∑ m ∈ Finset.range (q + 2), (q + 1).factorial / m.factorial : ℕ) : ℤ), ?_⟩
+    rw [Finset.mul_sum, Int.cast_natCast, Nat.cast_sum]
+    refine Finset.sum_congr rfl fun m hm => ?_
+    have hm := Finset.mem_range.1 hm
+    rw [Nat.cast_div (Nat.factorial_dvd_factorial (by omega)) (by positivity), one_pow, mul_one_div]
+  have p1 : 0 < ((q + 1).factorial : ℝ) * Real.exp 1 - (q + 1).factorial * ∑ m ∈ Finset.range (q + 2), (1 : ℝ) ^ m / m.factorial := by
+    rw [← mul_sub]
+    refine mul_pos f0 ?_
+    have : (0 : ℝ) < 1 ^ (q + 2) / (q + 2).factorial := by positivity
+    linarith
+  have p2 : ((q + 1).factorial : ℝ) * Real.exp 1 - (q + 1).factorial * ∑ m ∈ Finset.range (q + 2), (1 : ℝ) ^ m / m.factorial < 1 := by
+    rw [← mul_sub]
+    refine (mul_le_mul_of_nonneg_left ((le_abs_self _).trans b) f0.le).trans_lt ?_
+    rw [abs_one, one_pow, one_mul, Nat.factorial_succ (q + 1), ← mul_div_assoc, div_lt_one (by positivity)]
+    push_cast
+    nlinarith [mul_pos f0 (show (0 : ℝ) < q ^ 2 + 3 * q + 1 by positivity)]
+  rw [i1, i2] at p1 p2
+  have p1 : (0 : ℤ) < q.factorial * r.num - B := by exact_mod_cast p1
+  have p2 : (q.factorial * r.num - B : ℤ) < 1 := by exact_mod_cast p2
+  omega
+
+/-- √2, π in e so iracionalna; vsako realno število je racionalno ali iracionalno, nobeno oboje.
+trditev: UNI-ULFKKT-MAT/realna-in-kompleksna-stevila#iracionalni
+besedilo: »Števila, kot so $\sqrt{2}$, $\pi$ in $e$, niso racionalna (so **iracionalna**); skupaj z racionalnimi tvorijo **realna števila** $\mathbb{R}$.« -/
+theorem iracionalni : Irrational √2 ∧ Irrational π ∧ Irrational (Real.exp 1) ∧ Set.range ((↑) : ℚ → ℝ) ∪ {x | Irrational x} = Set.univ ∧
+    Disjoint (Set.range ((↑) : ℚ → ℝ)) {x | Irrational x} :=
+  ⟨irrational_sqrt_two, irrational_pi, e_irac, Set.union_compl_self _, disjoint_compl_right⟩
 
 /-- ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ (prave podmnožice).
 trditev: UNI-ULFKKT-MAT/realna-in-kompleksna-stevila#stevilske-mnozice

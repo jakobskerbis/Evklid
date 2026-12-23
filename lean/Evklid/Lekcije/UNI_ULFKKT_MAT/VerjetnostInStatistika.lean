@@ -8,8 +8,9 @@ verjetnosti posameznih poskusov; `Pbin n p k` = P(X = k), `Pvsaj n p m` = P(X �
 `Vzorec P X μ v` so neodvisne X_i z E = μ, D = v. Podatki so vektorji, `pov` je povprečje, `SK` vsota kvadratov odmikov, `Sxy`
 mešana vsota, `koef` naklon, `zac` začetna vrednost, `rr` korelacijski koeficient. Enote so izpuščene, odstotki so deleži.
 Približki imajo mejo polovice zadnjega mesta (ali manjšo), razen kjer izrek pove drugače.
-Ni v Leanu: definicije pojmov, zgledi iz vsakdana, risbe in navodila; pogoji uporabe porazdelitev; mediana in razpon; da je vsota
-neodvisnih normalnih spremenljivk normalna (pri Nalogi 1 je to predpostavka); splošni Moivre-Laplaceov približek in pravilo
+Stolpci: »nagnjena v levo« pomeni negativen tretji centralni moment. »Pri r ≈ 0 linearne povezave ni« je dokazano za r = 0.
+Ni v Leanu: definicije pojmov, zgledi iz vsakdana, risbe in navodila; pogoji uporabe porazdelitev; mediana in razpon; formula
+E(X) = ∫ x f(x) dx za zvezno spremenljivko ter E(Z) = 0 in D(Z) = 1 za standardizirano Z; splošni Moivre-Laplaceov približek in pravilo
 np(1 − p) > 9; Studentova porazdelitev in t₄ = 2,78; »korelacija ni vzročnost«; aksiomi Kolmogorova so vgrajeni v pojem mere.
 -/
 module
@@ -478,6 +479,16 @@ theorem Zvezna.strogo {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProb
   have d : Disjoint {ω | X ω < b} {ω | X ω = b} := disjoint_left.mpr fun ω h3 h4 => absurd h4 (ne_of_lt h3)
   rw [e, measureReal_union d (measurableSet_eq_fun h.merljiva measurable_const), (h.tocka b).2.2, add_zero]
 
+/-- Pomožno: P(a < X < b) = P(a < X ≤ b).
+pomozno -/
+theorem Zvezna.strogo2 {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {X : Ω → ℝ}
+    {f : ℝ → ℝ} (h : Zvezna P X f) (a b : ℝ) : P.real {ω | a < X ω ∧ X ω < b} = P.real {ω | a < X ω ∧ X ω ≤ b} := by
+  refine le_antisymm (measureReal_mono fun ω hω => ⟨hω.1, hω.2.le⟩) ?_
+  have s : {ω | a < X ω ∧ X ω ≤ b} ⊆ {ω | a < X ω ∧ X ω < b} ∪ {ω | X ω = b} := fun ω hω =>
+    (lt_or_eq_of_le hω.2).imp (fun k => ⟨hω.1, k⟩) id
+  have := (measureReal_mono s).trans (measureReal_union_le (μ := P) _ _)
+  rwa [(h.tocka b).2.2, add_zero] at this
+
 /-- Pomožno: P(a ≤ X ≤ b) je integral gostote.
 pomozno -/
 theorem Zvezna.zaprt {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {X : Ω → ℝ}
@@ -919,17 +930,32 @@ theorem cli {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMea
 
 /-! ## Vzorec -/
 
-/-- Vsota odmikov je 0; deljenje z n − 1 da nepristransko oceno.
+/-- Vsota odmikov je 0, vektorji odmikov so natanko podprostor z vsoto 0, ki ima razsežnost n − 1; deljenje z n − 1 da
+nepristransko oceno.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#prostostne
 besedilo: »vsota odmikov je vedno $0$, zato je neodvisnih odmikov le $n - 1$ (**prostostne stopnje**). Delitev z $n - 1$ da **nepristransko** oceno $\sigma^2$: povprečje $s^2$ čez vse možne vzorce je natanko $\sigma^2$« -/
 theorem prostostne {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (n : ℕ) (hn : 2 ≤ n)
     (X : Fin n → Ω → ℝ) (μ σ : ℝ) (h : Vzorec P X μ (σ ^ 2)) : (∀ x : Fin n → ℝ, ∑ i, (x i - pov x) = 0) ∧
+    (range fun (x : Fin n → ℝ) i => x i - pov x) = {d | ∑ i, d i = 0} ∧
+    Module.finrank ℝ (LinearMap.ker (∑ i, LinearMap.proj i : (Fin n → ℝ) →ₗ[ℝ] ℝ)) = n - 1 ∧
+    (∀ d : Fin n → ℝ, d ∈ LinearMap.ker (∑ i, LinearMap.proj i : (Fin n → ℝ) →ₗ[ℝ] ℝ) ↔ ∑ i, d i = 0) ∧
     ∫ ω, SK (fun i => X i ω) / ((n : ℝ) - 1) ∂P = σ ^ 2 := by
   have h1 : (0 : ℝ) < (n : ℝ) - 1 := by
     have : (2 : ℝ) ≤ n := by exact_mod_cast hn
     linarith
-  refine ⟨fun x => ?_, ?_⟩
-  · rw [Finset.sum_sub_distrib, vsota_pov (by omega) x]; simp
+  have h2 : ∀ x : Fin n → ℝ, ∑ i, (x i - pov x) = 0 := fun x => by
+    rw [Finset.sum_sub_distrib, vsota_pov (by omega) x]; simp
+  refine ⟨h2, ?_, ?_, fun d => by simp, ?_⟩
+  · ext d; constructor
+    · rintro ⟨x, rfl⟩; exact h2 x
+    · intro hd
+      have hd' : ∑ i, d i = 0 := hd
+      exact ⟨d, funext fun i => by simp [pov, hd']⟩
+  · have hs : Function.Surjective (∑ i, LinearMap.proj i : (Fin n → ℝ) →ₗ[ℝ] ℝ) := fun c =>
+      ⟨Pi.single ⟨0, by omega⟩ c, by simp⟩
+    have hr := LinearMap.finrank_range_add_finrank_ker (∑ i, LinearMap.proj i : (Fin n → ℝ) →ₗ[ℝ] ℝ)
+    rw [LinearMap.range_eq_top.mpr hs, finrank_top, Module.finrank_self, Module.finrank_fin_fun] at hr
+    omega
   · rw [integral_div, (h.E_SK (by omega)).2.2, mul_div_cancel_left₀ _ h1.ne']
 example := prostostne (mP 5) 5 (by norm_num) _ 0 2 (vPs 5 0 2)
 
@@ -1137,16 +1163,20 @@ theorem rr_delez {m : ℕ} (hm : 0 < m) (x y : Fin m → ℝ) (hx : 0 < SK x) (h
     rr x y ^ 2 = 1 - FF x y (koef x y) (zac x y) / SK y := by
   rw [rr_sq x y hx hy, (FF_min hm x y hx 0 0).2]; field_simp; ring
 
-/-- Pri r = ±1 ležijo vse točke na premici; predznak r je predznak naklona.
+/-- Pri r = ±1 ležijo vse točke na premici; predznak r je predznak naklona. »Pri r ≈ 0 linearne povezave ni« je dokazano
+za r = 0: naklon je 0 in nobena premica ni boljša od vodoravne y = ȳ.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#korelacija-lastnosti
 besedilo: »Neenakost $|r| \le 1$ je Cauchy-Schwarzeva neenakost $|\vec u \cdot \vec v| \le |\vec u|\,|\vec v|$ za vektorja odmikov $(x_i - \bar x)$ in $(y_i - \bar y)$. Pri $r = \pm 1$ ležijo vse točke na premici, pri $r \approx 0$ linearne povezave ni. Predznak $r$ je enak predznaku naklona. Kvadrat $r^2$ (**determinacijski koeficient**) pove, kolikšen delež razpršenosti $y$ pojasni premica.« -/
 theorem korelacija_lastnosti (m : ℕ) (hm : 0 < m) (x y : Fin m → ℝ) (hx : 0 < SK x) (hy : 0 < SK y) :
     |∑ i, (x i - pov x) * (y i - pov y)| ≤ √(SK x) * √(SK y) ∧ |rr x y| ≤ 1 ∧
     (rr x y = 1 ∨ rr x y = -1 → ∀ i, y i = koef x y * x i + zac x y) ∧ (0 < rr x y ↔ 0 < koef x y) ∧ (rr x y < 0 ↔ koef x y < 0) ∧
+    (rr x y = 0 ↔ koef x y = 0) ∧ (rr x y = 0 ↔ ∀ k n, FF x y 0 (pov y) ≤ FF x y k n) ∧
     rr x y ^ 2 = 1 - (∑ i, (y i - koef x y * x i - zac x y) ^ 2) / SK y := by
   have hs : 0 < √(SK x * SK y) := Real.sqrt_pos.mpr (mul_pos hx hy)
   have h := rr_delez hm x y hx hy
-  refine ⟨?_, rr_abs x y hx hy, fun h1 => ?_, ?_, ?_, by rw [h, FF]⟩
+  have r0 : rr x y = 0 ↔ koef x y = 0 := by
+    rw [rr, koef, div_eq_zero_iff, div_eq_zero_iff, or_iff_left hs.ne', or_iff_left hx.ne']
+  refine ⟨?_, rr_abs x y hx hy, fun h1 => ?_, ?_, ?_, r0, ?_, by rw [h, FF]⟩
   · rw [← Real.sqrt_mul hx.le]; have := cs x y; rw [Sxy] at this; exact Real.abs_le_sqrt this
   · have h2 : rr x y ^ 2 = 1 := by rcases h1 with h1 | h1 <;> rw [h1] <;> norm_num
     have h3 : FF x y (koef x y) (zac x y) = 0 := by
@@ -1160,6 +1190,17 @@ theorem korelacija_lastnosti (m : ℕ) (hm : 0 < m) (x y : Fin m → ℝ) (hx : 
     linarith
   · rw [rr, koef, div_pos_iff_of_pos_right hs, div_pos_iff_of_pos_right hx]
   · rw [rr, koef, div_lt_iff₀ hs, div_lt_iff₀ hx, zero_mul, zero_mul]
+  · have e : FF x y 0 (pov y) = SK y := by simp [FF, SK]
+    constructor
+    · intro h0 k n
+      have := (najmanjsi_kvadrati m hm x y hx k n).2.1
+      rwa [zac, r0.mp h0, zero_mul, sub_zero] at this
+    · intro h0
+      have h1 := h0 (koef x y) (zac x y)
+      rw [e] at h1
+      have h2 : 1 ≤ FF x y (koef x y) (zac x y) / SK y := (one_le_div hy).mpr h1
+      have h3 := sq_nonneg (rr x y)
+      exact pow_eq_zero_iff (two_ne_zero) |>.mp (by linarith)
 example := korelacija_lastnosti 5 (by norm_num) gam ab gam_poz.1 gam_poz.2
 
 /-- Sprememba enote y: naklon se pomnoži s 1000, r ostane.
@@ -1489,15 +1530,50 @@ theorem n1 : (0.9900 < Fi 2.33 ∧ Fi 2.33 < 0.9902) ∧ 0.9846 < Fi 2.16 ∧ Fi
   · refine Fi_meje 10 _ _ _ ?_ ?_ ?_ ?_ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
   · refine Fi_meje 10 _ _ _ ?_ ?_ ?_ ?_ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
 
-/-- Naloga 1 (a): pogoj.
+/-- Pomožno: Φ je zvezna.
+pomozno -/
+theorem Fi_zv : Continuous Fi := by
+  have e : F mS (fun x => x) = Fi := funext fun z => zS.porazdelitvena z
+  exact e ▸ zS.F_zvezna
+
+/-- Pomožno: Φ je injektivna (gostota je pozitivna).
+pomozno -/
+theorem Fi_inj : Function.Injective Fi := by
+  have k : ∀ a b, a < b → Fi a < Fi b := fun a b h => by
+    have h1 : Fi b - Fi a = ∫ u in a..b, fnor 0 1 u :=
+      intervalIntegral.integral_Iic_sub_Iic (fnor_int 0 1 one_pos).integrableOn (fnor_int 0 1 one_pos).integrableOn
+    have h2 := intervalIntegral.intervalIntegral_pos_of_pos ((fnor_int 0 1 one_pos).intervalIntegrable (a := a) (b := b))
+      (fnor_poz 0 1 one_pos) h
+    linarith
+  exact StrictMono.injective fun a b h => k a b h
+
+/-- Pomožno: kvantil 0,01 je na dve decimalki −2,33.
+pomozno -/
+theorem kvantil_001 : ∃ z, |z + 2.33| < 0.005 ∧ Fi z = 0.01 := by
+  have h1 : 0.99 < Fi 2.335 ∧ Fi 2.335 < 1 := by
+    refine Fi_meje 10 _ _ _ ?_ ?_ ?_ ?_ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
+  have h2 : 0.98 < Fi 2.325 ∧ Fi 2.325 < 0.99 := by
+    refine Fi_meje 10 _ _ _ ?_ ?_ ?_ ?_ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
+  have a1 : Fi (-2.335) < 0.01 := by rw [Fi_sim]; linarith
+  have a2 : 0.01 < Fi (-2.325) := by rw [Fi_sim]; linarith
+  obtain ⟨z, _, hz⟩ := intermediate_value_Icc (by norm_num : (-2.335 : ℝ) ≤ -2.325) Fi_zv.continuousOn ⟨a1.le, a2.le⟩
+  obtain ⟨a, b⟩ := Fi_obrat z 0.01 _ _ hz a1 a2
+  exact ⟨z, by rw [abs_lt]; constructor <;> linarith, hz⟩
+
+/-- Naloga 1 (a): pogoj. Zadnji del je obrat: verjetnost je natanko 0,01 le pri eni vrednosti (500 − μ)/4, ki je na dve
+decimalki −2,33.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#naloga1-pogoj
 besedilo: »(a) Zahtevamo $P(X < 500) = \Phi\big(\frac{500 - \mu}{4}\big) = 0{,}01$. Ker je $\Phi(-2{,}33) = 1 - 0{,}9901 = 0{,}0099 \approx 0{,}01$, mora biti $\frac{500 - \mu}{4} = -2{,}33$.« -/
 theorem naloga1_pogoj {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (μ : ℝ)
     (h : Zvezna P X (fnor μ 4)) : P.real {ω | X ω < 500} = Fi ((500 - μ) / 4) ∧ Fi (-2.33) = 1 - Fi 2.33 ∧
-    (1 - 0.9901 : ℝ) = 0.0099 ∧ |Fi (-2.33) - 0.01| < 0.0002 := by
+    (1 - 0.9901 : ℝ) = 0.0099 ∧ |Fi (-2.33) - 0.01| < 0.0002 ∧
+    ∃ z, |z + 2.33| < 0.005 ∧ (P.real {ω | X ω < 500} = 0.01 ↔ (500 - μ) / 4 = z) := by
   have h1 := n1.1
-  refine ⟨by rw [h.strogo, nor_F (by norm_num) h], Fi_sim _, by norm_num, ?_⟩
-  rw [Fi_sim, abs_lt]; constructor <;> linarith
+  have e : P.real {ω | X ω < 500} = Fi ((500 - μ) / 4) := by rw [h.strogo, nor_F (by norm_num) h]
+  obtain ⟨z, a, b⟩ := kvantil_001
+  refine ⟨e, Fi_sim _, by norm_num, ?_, z, a, ?_⟩
+  · rw [Fi_sim, abs_lt]; constructor <;> linarith
+  · rw [e, ← b]; exact Fi_inj.eq_iff
 example := naloga1_pogoj mS _ 500 (zN 500 4 (by norm_num))
 
 /-- Naloga 1 (a): sredina.
@@ -1522,6 +1598,79 @@ theorem naloga1_vsaj : Pvsaj 20 0.01 1 = 1 - Pbin 20 0.01 0 ∧ 1 - Pbin 20 0.01
   refine ⟨h2, by rw [h1], by rw [abs_lt]; norm_num, by norm_num, by rw [h2, h1, abs_lt]; norm_num, ?_⟩
   rw [abs_lt]; constructor <;> linarith
 
+/-- Pomožno: normalna mera da spremenljivko z gostoto normalne porazdelitve.
+pomozno -/
+theorem iz_mere {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω → ℝ} {μ σ : ℝ} (hσ : 0 < σ) (hY : Measurable Y)
+    (h : P.map Y = gaussianReal μ (va σ)) : Zvezna P Y (fnor μ σ) := by
+  refine ⟨hY, fun x => (fnor_poz μ σ hσ x).le, fnor_vsota μ σ hσ, fun x => ?_⟩
+  rw [← gauss_real μ σ hσ, ← h, map_measureReal_apply hY measurableSet_Iic]; rfl
+
+/-- Pomožno: mera spremenljivke z normalno gostoto.
+pomozno -/
+theorem v_mero {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {Y : Ω → ℝ} {μ σ : ℝ} (hσ : 0 < σ)
+    (h : Zvezna P Y (fnor μ σ)) : HasLaw Y (gaussianReal μ (va σ)) P := by
+  refine ⟨h.merljiva.aemeasurable, ?_⟩
+  have := (Measure.isProbabilityMeasure_map_iff (μ := P) h.merljiva.aemeasurable).mpr inferInstance
+  refine Measure.ext_of_Iic _ _ fun a => ?_
+  rw [← measureReal_eq_measureReal_iff, gauss_real μ σ hσ, ← h.porazdelitvena a, F, map_measureReal_apply h.merljiva measurableSet_Iic]
+  rfl
+
+/-- Pomožno: neodvisne N(μ, σ) za zglede izpolnljivosti.
+pomozno -/
+theorem nPs (n : ℕ) (μ σ : ℝ) (hσ : 0 < σ) (i : Fin n) : Zvezna (mP n) (fun ω => μ + σ * ω i) (fnor μ σ) := by
+  refine iz_mere hσ (by fun_prop) ?_
+  have hp : MeasurePreserving (fun ω : Fin n → ℝ => ω i) (mP n) (gaussianReal 0 1) := measurePreserving_eval (fun _ => gaussianReal 0 1) i
+  have e : (fun ω : Fin n → ℝ => μ + σ * ω i) = (fun u => μ + u) ∘ (fun u => σ * u) ∘ fun ω => ω i := rfl
+  rw [e, ← Measure.map_map (by fun_prop) (by fun_prop), ← Measure.map_map (by fun_prop) (by fun_prop), hp.map_eq,
+    gaussianReal_map_const_mul, gaussianReal_map_const_add]
+  congr 1
+  · ring
+  · ext; change σ ^ 2 * 1 = σ ^ 2; ring
+
+/-- Naloga 1 (c): vsota in povprečje neodvisnih normalnih spremenljivk N(μᵢ, σᵢ) sta normalna.
+trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#naloga1-normalnost
+besedilo: »Vsota (in zato povprečje) neodvisnih normalnih spremenljivk je spet normalna« -/
+theorem naloga1_normalnost {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (n : ℕ) (hn : 0 < n)
+    (X : Fin n → Ω → ℝ) (μ σ : Fin n → ℝ) (hσ : ∀ i, 0 < σ i) (hi : iIndepFun X P) (h : ∀ i, Zvezna P (X i) (fnor (μ i) (σ i))) :
+    Zvezna P (fun ω => ∑ i, X i ω) (fnor (∑ i, μ i) √(∑ i, σ i ^ 2)) ∧
+    Zvezna P (fun ω => pov fun i => X i ω) (fnor (pov μ) (√(∑ i, σ i ^ 2) / n)) := by
+  have n0 : (0 : ℝ) < n := by exact_mod_cast hn
+  have law := fun i => v_mero (hσ i) (h i)
+  have g : ∀ i, HasGaussianLaw (X i) P := fun i => (law i).hasGaussianLaw
+  have L2 : ∀ i, MemLp (X i) 2 P := fun i => (g i).memLp_two
+  have G := iIndepFun.hasGaussianLaw_fun_sum g hi
+  have s0 : 0 < ∑ i, σ i ^ 2 := Finset.sum_pos (fun i _ => pow_pos (hσ i) 2) ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+  have mm : ∀ i, Measurable (X i) := fun i => (h i).merljiva
+  have E1 : ∫ ω, ∑ i, X i ω ∂P = ∑ i, μ i := by
+    rw [integral_finsetSum _ fun i _ => (L2 i).integrable one_le_two]
+    exact Finset.sum_congr rfl fun i _ => by rw [(law i).integral_eq, integral_id_gaussianReal]
+  have V1 : Var[fun ω => ∑ i, X i ω; P] = ∑ i, σ i ^ 2 := by
+    have e : (fun ω => ∑ i, X i ω) = ∑ i, X i := by ext ω; rw [Finset.sum_apply]
+    rw [e, IndepFun.variance_sum (fun i _ => L2 i) fun i _ j _ hij => hi.indepFun hij]
+    exact Finset.sum_congr rfl fun i _ => by rw [(law i).variance_eq, variance_id_gaussianReal]; rfl
+  have a : Zvezna P (fun ω => ∑ i, X i ω) (fnor (∑ i, μ i) √(∑ i, σ i ^ 2)) := by
+    refine iz_mere (Real.sqrt_pos.mpr s0) (by fun_prop) ?_
+    rw [G.map_eq_gaussianReal, E1, V1]
+    congr 1
+    ext
+    rw [Real.coe_toNNReal _ s0.le]
+    exact (Real.sq_sqrt s0.le).symm
+  refine ⟨a, iz_mere (by positivity) (by unfold pov; fun_prop) ?_⟩
+  have G2 := G.fun_smul ((n : ℝ)⁻¹)
+  have e : (fun ω => (n : ℝ)⁻¹ • ∑ i, X i ω) = fun ω => pov fun i => X i ω := by
+    funext ω; rw [pov, smul_eq_mul]; ring
+  have e2 : (fun ω => pov fun i => X i ω) = fun ω => (n : ℝ)⁻¹ * ∑ i, X i ω := by funext ω; rw [pov]; ring
+  rw [e] at G2
+  rw [G2.map_eq_gaussianReal, e2, integral_const_mul, variance_const_mul, E1, V1]
+  congr 1
+  · rw [pov]; ring
+  · ext
+    rw [Real.coe_toNNReal _ (by positivity)]
+    change _ = (√(∑ i, σ i ^ 2) / n) ^ 2
+    rw [div_pow, Real.sq_sqrt s0.le]; ring
+example := naloga1_normalnost (mP 4) 4 (by norm_num) _ (fun _ => 509.32) (fun _ => 4) (fun _ => by norm_num)
+  ((vPs 4 509.32 4).neodvisne) (fun i => nPs 4 509.32 4 (by norm_num) i)
+
 /-- Naloga 1 (c): pričakovana vrednost in standardni odklon povprečja štirih.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#naloga1-povprecje
 besedilo: »povprečje $4$ mas ima $E(\bar X) = 509{,}32\,\mathrm{g}$ in $\sigma_{\bar X} = \frac{4\,\mathrm{g}}{\sqrt 4} = 2\,\mathrm{g}$« -/
@@ -1533,18 +1682,24 @@ theorem naloga1_povprecje {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [Is
   rw [h.D_pov (by norm_num), Real.sqrt_div (by norm_num), Real.sqrt_sq (by norm_num)]; norm_num
 example := naloga1_povprecje (mP 4) _ (vPs 4 509.32 4)
 
-/-- Naloga 1 (c): verjetnost.
+/-- Naloga 1 (c): verjetnost za povprečje štirih neodvisnih mas N(509,32; 4).
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#naloga1-verjetnost
 besedilo: »Standardizacija: $z = \frac{505 - 509{,}32}{2} = -2{,}16$, torej $P(\bar X < 505) = \Phi(-2{,}16) = 1 - 0{,}9846 = 0{,}0154$.« -/
-theorem naloga1_verjetnost {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (M : Ω → ℝ)
-    (h : Zvezna P M (fnor 509.32 2)) : ((505 - 509.32) / 2 : ℝ) = -2.16 ∧ P.real {ω | M ω < 505} = Fi (-2.16) ∧
-    Fi (-2.16) = 1 - Fi 2.16 ∧ (1 - 0.9846 : ℝ) = 0.0154 ∧ |P.real {ω | M ω < 505} - 0.0154| < 0.00005 := by
+theorem naloga1_verjetnost {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Fin 4 → Ω → ℝ)
+    (hi : iIndepFun X P) (hX : ∀ i, Zvezna P (X i) (fnor 509.32 4)) : ((505 - 509.32) / 2 : ℝ) = -2.16 ∧
+    P.real {ω | pov (fun i => X i ω) < 505} = Fi (-2.16) ∧ Fi (-2.16) = 1 - Fi 2.16 ∧ (1 - 0.9846 : ℝ) = 0.0154 ∧
+    |P.real {ω | pov (fun i => X i ω) < 505} - 0.0154| < 0.00005 := by
+  have h := (naloga1_normalnost P 4 (by norm_num) X (fun _ => 509.32) (fun _ => 4) (fun _ => by norm_num) hi hX).2
+  have h4 : √(∑ _i : Fin 4, (4 : ℝ) ^ 2) / (4 : ℕ) = 2 := by
+    rw [show ∑ _i : Fin 4, (4 : ℝ) ^ 2 = 8 ^ 2 by simp; norm_num, Real.sqrt_sq (by norm_num)]; norm_num
+  have h5 : pov (fun _ : Fin 4 => (509.32 : ℝ)) = 509.32 := by simp [pov]
+  rw [h4, h5] at h
   have e : ((505 - 509.32) / 2 : ℝ) = -2.16 := by norm_num
-  have h1 : P.real {ω | M ω < 505} = Fi (-2.16) := by rw [h.strogo, nor_F (by norm_num) h, e]
+  have h1 : P.real {ω | pov (fun i => X i ω) < 505} = Fi (-2.16) := by rw [h.strogo, nor_F (by norm_num) h, e]
   have h2 := n1.2
   refine ⟨e, h1, Fi_sim _, by norm_num, ?_⟩
   rw [h1, Fi_sim, abs_lt]; constructor <;> linarith
-example := naloga1_verjetnost mS _ (zN 509.32 2 (by norm_num))
+example := naloga1_verjetnost (mP 4) _ ((vPs 4 509.32 4).neodvisne) (fun i => nPs 4 509.32 4 (by norm_num) i)
 
 /-- Naloga 1: odgovor; posamezen zavitek je pod 505 g pogosteje (nad 14 %).
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#naloga1-odgovor
@@ -1624,10 +1779,14 @@ theorem naloga2_d {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabil
   rw [Finset.sum_congr rfl fun i _ => (bern (hm i) (h01 i) (hp i)).2.2.2]; simp; ring
 example := naloga2_d (mP 1) 1 (ind 1) pI ((ind_ok 1).1) ((ind_ok 1).2.1) ((ind_ok 1).2.2) ind_p
 
-/-- Naloga 2: preizkus.
+/-- Naloga 2: preizkus z verjetnostmi iz Primera 2.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#naloga2-preizkus
 besedilo: »Preizkus s Primerom 2: $B(10;\ 0{,}8)$ ima $E(X) = 8$ in $D(X) = 1{,}6$, kar se ujema.« -/
-theorem naloga2_preizkus : (10 * 0.8 : ℝ) = 8 ∧ (10 * 0.8 * (1 - 0.8) : ℝ) = 1.6 := by norm_num
+theorem naloga2_preizkus : ∑ k ∈ Finset.range 11, (k : ℝ) * Pbin 10 0.8 k = 8 ∧
+    ∑ k ∈ Finset.range 11, ((k : ℝ) - 8) ^ 2 * Pbin 10 0.8 k = 1.6 ∧
+    (10 * 0.8 : ℝ) = 8 ∧ (10 * 0.8 * (1 - 0.8) : ℝ) = 1.6 := by
+  refine ⟨?_, ?_, by norm_num, by norm_num⟩ <;> simp only [bin, Finset.sum_range_succ, Finset.sum_range_zero] <;>
+    norm_num [Nat.choose]
 
 /-! ## Naloga 3 -/
 
@@ -1716,14 +1875,17 @@ theorem prevoja (μ σ : ℝ) (hσ : 0 < σ) (x : ℝ) : HasDerivAt (fun x => de
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 example := prevoja 500 4 (by norm_num) 510
 
-/-- Stolpci B(10; 0,8).
+/-- Stolpci B(10; 0,8). Nagnjenost v levo: tretji centralni moment je −0,96 < 0, pri p = 1/2 pa bi bil 0.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#stolpci
 besedilo: »**Binomska porazdelitev** $B(10;\ 0{,}8)$ je narisana s stolpci pri $k = 0, 1, \dots, 10$. Najvišji stolpec je pri $k = 8$ ($0{,}302$), sosednja pri $k = 7$ ($0{,}201$) in $k = 9$ ($0{,}268$). Porazdelitev je nagnjena v levo, ker $p$ ni $\frac{1}{2}$.« -/
 theorem stolpci : (∀ k ≤ 10, Pbin 10 0.8 k ≤ Pbin 10 0.8 8) ∧ |Pbin 10 0.8 8 - 0.302| < 0.0005 ∧ |Pbin 10 0.8 7 - 0.201| < 0.0005 ∧
-    |Pbin 10 0.8 9 - 0.268| < 0.0005 := by
-  refine ⟨fun k hk => ?_, primer2_osem.2.2.2.2, ?_, primer2_devet.2.2.2.2⟩
+    |Pbin 10 0.8 9 - 0.268| < 0.0005 ∧ ∑ k ∈ Finset.range 11, ((k : ℝ) - 8) ^ 3 * Pbin 10 0.8 k = -0.96 ∧
+    ∑ k ∈ Finset.range 11, ((k : ℝ) - 5) ^ 3 * Pbin 10 (1 / 2) k = 0 := by
+  refine ⟨fun k hk => ?_, primer2_osem.2.2.2.2, ?_, primer2_devet.2.2.2.2, ?_, ?_⟩
   · rw [bin, bin]; interval_cases k <;> norm_num [Nat.choose]
   · rw [bin, abs_lt]; norm_num [Nat.choose]
+  · simp only [bin, Finset.sum_range_succ, Finset.sum_range_zero]; norm_num [Nat.choose]
+  · simp only [bin, Finset.sum_range_succ, Finset.sum_range_zero]; norm_num [Nat.choose]
 example := stolpci.1 3 (by norm_num)
 
 /-- Kontrolna karta.
@@ -1760,15 +1922,15 @@ example := razpadi.2.2.2.2.2 20000 (by norm_num)
 
 /-- Meja zaznavnosti.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#zaznavnost
-besedilo: »Z naklonom iz Primera 3 in $s_\mathrm{slepi} = 0{,}004$ je $\gamma_\mathrm{LOD} = \frac{3 \cdot 0{,}004}{0{,}197\,\mathrm{L/mg}} \approx 0{,}061« -/
+besedilo: »Z naklonom iz Primera 3 in $s_\mathrm{slepi} = 0{,}004$ je $\gamma_\mathrm{LOD} = \frac{3 \cdot 0{,}004}{0{,}197\,\mathrm{L/mg}} \approx 0{,}061\,\mathrm{mg/L}$« -/
 theorem zaznavnost : 3 * 0.004 / koef gam ab = 3 * 0.004 / 0.197 ∧ |(3 * 0.004 / 0.197 : ℝ) - 0.061| < 0.0005 := by
   rw [p3_kn.1]; exact ⟨rfl, by rw [abs_lt]; norm_num⟩
 
 /-- Križanje Aa × Aa.
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#genetika
 besedilo: »število recesivnih potomcev med $20$ je $B(20;\ 0{,}25)$ z $E = 5$. Če jih dobimo $12$ ali več, je verjetnost tega po modelu le okoli $0{,}0009$« -/
-theorem genetika : (20 * 0.25 : ℝ) = 5 ∧ |Pvsaj 20 0.25 12 - 0.0009| < 0.00005 := by
-  refine ⟨by norm_num, ?_⟩
+theorem genetika : ∑ k ∈ Finset.range (20 + 1), (k : ℝ) * Pbin 20 0.25 k = 5 ∧ |Pvsaj 20 0.25 12 - 0.0009| < 0.00005 := by
+  refine ⟨by rw [(bin_ED 20 0.25).1]; norm_num, ?_⟩
   rw [vsaj, show Finset.Icc 12 20 = {12, 13, 14, 15, 16, 17, 18, 19, 20} by decide, abs_lt]
   simp_rw [bin]
   norm_num [Nat.choose, Finset.sum_insert]
@@ -1806,11 +1968,11 @@ theorem tablete_simetrija : Fi (-2) = 1 - Fi 2 ∧ |Fi (-2) - 0.0228| < 0.0001 :
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#tablete-med
 besedilo: »**Med mejama:** $P(480 < X < 520) = \Phi(2) - \Phi(-2) = 0{,}9772 - 0{,}0228 = 0{,}9544$, to je $95{,}4\,\%$.« -/
 theorem tablete_med {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (h : Zvezna P X (fnor 500 10)) :
-    P.real {ω | 480 < X ω ∧ X ω ≤ 520} = Fi 2 - Fi (-2) ∧ (0.9772 - 0.0228 : ℝ) = 0.9544 ∧
-    |P.real {ω | 480 < X ω ∧ X ω ≤ 520} - 0.9544| < 0.0002 ∧ |P.real {ω | 480 < X ω ∧ X ω ≤ 520} - 0.954| < 0.001 := by
+    P.real {ω | 480 < X ω ∧ X ω < 520} = Fi 2 - Fi (-2) ∧ (0.9772 - 0.0228 : ℝ) = 0.9544 ∧
+    |P.real {ω | 480 < X ω ∧ X ω < 520} - 0.9544| < 0.0002 ∧ |P.real {ω | 480 < X ω ∧ X ω < 520} - 0.954| < 0.001 := by
   have h2 := Fi_2
-  have e : P.real {ω | 480 < X ω ∧ X ω ≤ 520} = Fi 2 - Fi (-2) := by
-    rw [F_razlika P X h.merljiva _ _ (by norm_num), F, F, nor_F (by norm_num) h, nor_F (by norm_num) h, tablete_z.1, tablete_z.2]
+  have e : P.real {ω | 480 < X ω ∧ X ω < 520} = Fi 2 - Fi (-2) := by
+    rw [h.strogo2, F_razlika P X h.merljiva _ _ (by norm_num), F, F, nor_F (by norm_num) h, nor_F (by norm_num) h, tablete_z.1, tablete_z.2]
   refine ⟨e, by norm_num, ?_, ?_⟩ <;> rw [e, Fi_sim, abs_lt] <;> constructor <;> linarith
 example := tablete_med mS _ (zN 500 10 (by norm_num))
 
@@ -1857,15 +2019,48 @@ theorem zakaj_n1_sklep {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsPro
   exact ⟨fun h1 => (mul_right_cancel₀ (pow_pos hσ 2).ne' h1).symm, fun h1 => by rw [h1]⟩
 example := zakaj_n1_sklep (mP 5) 5 (by norm_num) _ 0 2 (by norm_num) (vPs 5 0 2) 4 (by norm_num)
 
-/-- Izpeljava regresije: Hessejeva determinanta, minimum in r².
+/-- Pomožno: prvi in drugi parcialni odvodi vsote kvadratov F(k, n).
+pomozno -/
+theorem hesse {m : ℕ} (x y : Fin m → ℝ) (k n : ℝ) :
+    HasDerivAt (fun t => FF x y t n) (-2 * ∑ i, x i * (y i - k * x i - n)) k ∧ HasDerivAt (fun t => FF x y k t) (-2 * ∑ i, (y i - k * x i - n)) n ∧
+    HasDerivAt (fun t => -2 * ∑ i, x i * (y i - t * x i - n)) (2 * ∑ i, x i ^ 2) k ∧
+    HasDerivAt (fun t => -2 * ∑ i, x i * (y i - k * x i - t)) (2 * ∑ i, x i) n ∧
+    HasDerivAt (fun t => -2 * ∑ i, (y i - t * x i - n)) (2 * ∑ i, x i) k ∧
+    HasDerivAt (fun t => -2 * ∑ i, (y i - k * x i - t)) (2 * m) n := by
+  have dk : ∀ i, HasDerivAt (fun t => y i - t * x i - n) (-x i) k := fun i => by
+    simpa using (((hasDerivAt_id k).mul_const (x i)).const_sub (y i)).sub_const n
+  have dn : ∀ i, HasDerivAt (fun t => y i - k * x i - t) (-1) n := fun i => by
+    simpa using (hasDerivAt_id n).const_sub (y i - k * x i)
+  unfold FF
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · refine (HasDerivAt.fun_sum fun i _ => (dk i).fun_pow 2).congr_deriv ?_
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_; push_cast; ring
+  · refine (HasDerivAt.fun_sum fun i _ => (dn i).fun_pow 2).congr_deriv ?_
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_; push_cast; ring
+  · refine ((HasDerivAt.fun_sum fun i _ => (dk i).const_mul (x i)).const_mul (-2)).congr_deriv ?_
+    rw [Finset.mul_sum, Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_; ring
+  · refine ((HasDerivAt.fun_sum fun i _ => (dn i).const_mul (x i)).const_mul (-2)).congr_deriv ?_
+    rw [Finset.mul_sum, Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_; ring
+  · refine ((HasDerivAt.fun_sum fun i _ => dk i).const_mul (-2)).congr_deriv ?_
+    rw [Finset.mul_sum, Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => ?_; ring
+  · refine ((HasDerivAt.fun_sum fun i _ => dn i).const_mul (-2)).congr_deriv ?_
+    simp
+
+/-- Izpeljava regresije: drugi odvodi funkcije F (elementi Hessejeve matrike v vsaki točki), determinanta, minimum in r².
 trditev: UNI-ULFKKT-MAT/verjetnost-in-statistika#regresija-izpeljava
 besedilo: »Hessejeva matrika funkcije $F$ je $2\begin{bmatrix} \sum x_i^2 & \sum x_i \\ \sum x_i & n \end{bmatrix}$ z determinanto $4nS_{xx} > 0$, če niso vsi $x_i$ enaki, zato je najdena točka minimum. Pri tem velja $r^2 = 1 - \frac{\sum (y_i - \hat y_i)^2}{S_{yy}}$, kjer je $\hat y_i = kx_i + n$; v Primeru 3 je $r^2 = 0{,}9985$« -/
 theorem regresija_izpeljava (m : ℕ) (hm : 0 < m) (x y : Fin m → ℝ) (hx : 0 < SK x) (hy : 0 < SK y) :
+    (∀ k n, HasDerivAt (fun t => FF x y t n) (-2 * ∑ i, x i * (y i - k * x i - n)) k ∧
+      HasDerivAt (fun t => FF x y k t) (-2 * ∑ i, (y i - k * x i - n)) n ∧
+      HasDerivAt (fun t => -2 * ∑ i, x i * (y i - t * x i - n)) (2 * ∑ i, x i ^ 2) k ∧
+      HasDerivAt (fun t => -2 * ∑ i, x i * (y i - k * x i - t)) (2 * ∑ i, x i) n ∧
+      HasDerivAt (fun t => -2 * ∑ i, (y i - t * x i - n)) (2 * ∑ i, x i) k ∧
+      HasDerivAt (fun t => -2 * ∑ i, (y i - k * x i - t)) (2 * m) n) ∧
     (2 * ∑ i, x i ^ 2) * (2 * m) - (2 * ∑ i, x i) * (2 * ∑ i, x i) = 4 * m * SK x ∧ 0 < 4 * m * SK x ∧
     (∀ k n, FF x y (koef x y) (zac x y) ≤ FF x y k n) ∧
     rr x y ^ 2 = 1 - (∑ i, (y i - (koef x y * x i + zac x y)) ^ 2) / SK y ∧ |rr gam ab ^ 2 - 0.9985| < 0.00005 := by
   have h0 : (0 : ℝ) < m := by exact_mod_cast hm
-  refine ⟨by linarith [(racunska hm x y).2], by positivity, fun k n => (najmanjsi_kvadrati m hm x y hx k n).2.1, ?_, primer3_r2.2.2⟩
+  refine ⟨fun k n => hesse x y k n, by linarith [(racunska hm x y).2], by positivity, fun k n => (najmanjsi_kvadrati m hm x y hx k n).2.1, ?_, primer3_r2.2.2⟩
   rw [rr_delez hm x y hx hy, FF]; simp_rw [sub_sub]
 example := regresija_izpeljava 5 (by norm_num) gam ab gam_poz.1 gam_poz.2
 

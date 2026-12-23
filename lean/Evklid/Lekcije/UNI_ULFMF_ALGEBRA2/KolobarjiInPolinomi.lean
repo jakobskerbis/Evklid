@@ -5,8 +5,9 @@ Model: `ℤ_n` je `ZMod n`, polinomi so `R[X]`, `f(a)` je `f.eval a`, stopnja je
 `natDegree`. »Ostanek pri deljenju f z g je r« pomeni, da za neki q velja f = qg + r in deg r < deg g. Največji skupni
 delitelj h je podan z: d deli f in g natanko tedaj, ko d deli h (h normiran). `ℤ₃[x]/(p)` je `AdjoinRoot p`. Toni so ostanki
 po modulu 12 (C = 0, F = 5, E = 4, G♯ = 8), ure prav tako. V kolobarjih `ℤ₅[x]`, `ℤ₃[x]`, `ℤ₁₂[x]` je `=` enakost po modulu.
-Ni v Leanu: zgodba o tonih in kodah, zgodovina, tabela intervalov, splošna formula 12/gcd(k, 12) za število tonov, izvedba
-Evklidovega algoritma kot postopka (dokazani so njegovi koraki in sklep o deliteljih), naloge brez trditve, risbe, nasveti.
+Ni v Leanu: zgodba o tonih in kodah, zgodovina, tabela intervalov (dokazana je splošna formula 12/gcd(k, 12)),
+da se Evklidov algoritem vedno ustavi (dokazan je sklep o deliteljih za poljubno število korakov), Hornerjev algoritem v
+splošnem, naloge brez trditve, risbe, nasveti.
 -/
 module
 
@@ -451,19 +452,27 @@ theorem petnajst_odgovor : Finset.univ.filter (fun x : ZMod 15 => x ^ 2 - 1 = 0)
 
 example := petnajst_odgovor.2.2.1 ℚ (by norm_num) 1
 
-/-- Zadnji neničelni ostanek ima natanko skupne delitelje f in g.
+/-- Poljubno število korakov: r₀ = f, r₁ = g, rᵢ = qᵢ rᵢ₊₁ + rᵢ₊₂. Skupni delitelji se ohranjajo, zato ima zadnji
+neničelni ostanek natanko skupne delitelje f in g.
 trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#evklid
 besedilo: »Evklidov algoritem: $f = q_1 g + r_1$, $g = q_2 r_1 + r_2$, …; zadnji neničelni ostanek je $\gcd$« -/
-theorem evklid {F : Type*} [Field F] (f g q₁ q₂ q₃ r₁ r₂ : F[X]) (h₁ : f = q₁ * g + r₁) (h₂ : g = q₂ * r₁ + r₂)
-    (h₃ : r₁ = q₃ * r₂) (d : F[X]) : ((d ∣ f ∧ d ∣ g) ↔ (d ∣ g ∧ d ∣ r₁)) ∧ ((d ∣ g ∧ d ∣ r₁) ↔ (d ∣ r₁ ∧ d ∣ r₂)) ∧
-    ((d ∣ f ∧ d ∣ g) ↔ d ∣ r₂) := by
-  have a : (d ∣ f ∧ d ∣ g) ↔ (d ∣ g ∧ d ∣ r₁) :=
-    ⟨fun ⟨x, y⟩ => ⟨y, (dvd_add_right (y.mul_left q₁)).1 (h₁ ▸ x)⟩, fun ⟨x, y⟩ => ⟨h₁ ▸ (x.mul_left q₁).add y, x⟩⟩
-  have b : (d ∣ g ∧ d ∣ r₁) ↔ (d ∣ r₁ ∧ d ∣ r₂) :=
-    ⟨fun ⟨x, y⟩ => ⟨y, (dvd_add_right (y.mul_left q₂)).1 (h₂ ▸ x)⟩, fun ⟨x, y⟩ => ⟨h₂ ▸ (x.mul_left q₂).add y, x⟩⟩
-  exact ⟨a, b, a.trans (b.trans ⟨fun h => h.2, fun h => ⟨h₃ ▸ h.mul_left q₃, h⟩⟩)⟩
+theorem evklid {F : Type*} [Field F] (n : ℕ) (f g : F[X]) (r q : ℕ → F[X]) (hf : r 0 = f) (hg : r 1 = g)
+    (h : ∀ i ≤ n, r i = q i * r (i + 1) + r (i + 2)) (hz : r (n + 2) = 0) (d : F[X]) :
+    (∀ i ≤ n + 1, ((d ∣ f ∧ d ∣ g) ↔ (d ∣ r i ∧ d ∣ r (i + 1)))) ∧ ((d ∣ f ∧ d ∣ g) ↔ d ∣ r (n + 1)) := by
+  have k : ∀ i ≤ n + 1, ((d ∣ f ∧ d ∣ g) ↔ (d ∣ r i ∧ d ∣ r (i + 1))) := by
+    intro i
+    induction i with
+    | zero => intro _; rw [hf, hg]
+    | succ i ih =>
+      intro hi
+      rw [ih (by omega), h i (by omega)]
+      exact ⟨fun ⟨x, y⟩ => ⟨y, (dvd_add_right (y.mul_left _)).1 x⟩, fun ⟨x, y⟩ => ⟨(x.mul_left _).add y, x⟩⟩
+  refine ⟨k, ?_⟩
+  rw [k (n + 1) le_rfl, show n + 1 + 1 = n + 2 from rfl, hz]
+  simp
 
-example := evklid (X ^ 3 : ℚ[X]) (X ^ 2 + 1) X (-X) (-X) (-X) 1 (by ring) (by ring) (by ring) 1
+example := evklid 1 (X ^ 3 - 1 : ℚ[X]) (X ^ 2 - 1) (fun i => [X ^ 3 - 1, X ^ 2 - 1, X - 1].getD i 0) (fun i => [X, X + 1].getD i 0)
+  rfl rfl (fun i hi => by interval_cases i <;> simp <;> ring) rfl (X - 1)
 
 /-- Prvo deljenje v Evklidovem algoritmu.
 trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#gcd-1
@@ -1167,5 +1176,166 @@ theorem kviz_inverz_2 : 5 * 5 = 25 ∧ 25 ≡ 4 [MOD 7] ∧ ¬ 5 * 5 ≡ 1 [MOD 
 trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#kviz-inverz-3
 besedilo: »$5 \cdot 3 = 15 = 2 \cdot 7 + 1$, torej $5 \cdot 3 \equiv 1 \pmod 7$.« -/
 theorem kviz_inverz_3 : 5 * 3 = 15 ∧ 15 = 2 * 7 + 1 ∧ 5 * 3 ≡ 1 [MOD 7] := by decide
+
+/-- Korak k obišče 12/gcd(k, 12) tonov.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#tonov
+besedilo: »Korak $k$ obišče $12/\gcd(k, 12)$ različnih tonov« -/
+theorem tonov (k : ℕ) : Nat.card (AddSubgroup.zmultiples (k : ZMod 12)) = 12 / Nat.gcd k 12 := by
+  rw [Nat.card_zmultiples, ZMod.addOrderOf_coe k (by norm_num), Nat.gcd_comm]
+
+/-- Pomožno: nerazcepen pomeni, da ni produkt dveh polinomov nižje stopnje.
+pomozno -/
+theorem nerazcepen_iff {F : Type*} [Field F] (p : F[X]) (h1 : 1 ≤ p.natDegree) :
+    Irreducible p ↔ ¬ ∃ a b : F[X], p = a * b ∧ a.natDegree < p.natDegree ∧ b.natDegree < p.natDegree := by
+  have h0 : p ≠ 0 := fun h => by simp [h] at h1
+  constructor
+  · rintro hp ⟨a, b, h, ha, hb⟩
+    have hd : p.natDegree = a.natDegree + b.natDegree := by
+      rw [h] at h0; rw [h, natDegree_mul (left_ne_zero_of_mul h0) (right_ne_zero_of_mul h0)]
+    rcases hp.isUnit_or_isUnit h with u | u <;> have := natDegree_eq_zero_of_isUnit u <;> omega
+  · intro h
+    refine ⟨fun u => by have := natDegree_eq_zero_of_isUnit u; omega, fun a b e => ?_⟩
+    by_contra hc
+    push Not at hc
+    have ha0 : a ≠ 0 := by rintro rfl; exact h0 (by simp [e])
+    have hb0 : b ≠ 0 := by rintro rfl; exact h0 (by simp [e])
+    have hd : p.natDegree = a.natDegree + b.natDegree := by rw [e, natDegree_mul ha0 hb0]
+    have ha : a.natDegree ≠ 0 := fun k => hc.1 (isUnit_iff_degree_eq_zero.2 (by rw [degree_eq_natDegree ha0, k]; rfl))
+    have hb : b.natDegree ≠ 0 := fun k => hc.2 (isUnit_iff_degree_eq_zero.2 (by rw [degree_eq_natDegree hb0, k]; rfl))
+    exact h ⟨a, b, e, by omega, by omega⟩
+
+example := nerazcepen_iff (X : ℚ[X]) (by simp)
+
+/-- Kriterij: stopnja 2 ali 3 je nerazcepna natanko tedaj, ko ni ničle.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#kriterij
+besedilo: »Polinom stopnje $2$ ali $3$ je nerazcepen natanko tedaj, ko nima ničle.« -/
+theorem kriterij {F : Type*} [Field F] (p : F[X]) (h2 : 2 ≤ p.natDegree) (h3 : p.natDegree ≤ 3) :
+    Irreducible p ↔ ∀ x, p.eval x ≠ 0 := by
+  have h0 : p ≠ 0 := fun h => by simp [h] at h2
+  rw [Polynomial.irreducible_iff_roots_eq_zero_of_degree_le_three h2 h3, Multiset.eq_zero_iff_forall_notMem]
+  simp [Polynomial.mem_roots h0, Polynomial.IsRoot]
+
+example := kriterij (X ^ 2 : ℚ[X]) (by simp) (by simp)
+
+/-- Definicija nerazcepnosti, kriterij z ničlami in x² + 1 nad ℝ in ℂ.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#nerazcepni
+besedilo: »Polinom stopnje vsaj $1$ je **nerazcepen** nad $F$, če ni produkt dveh polinomov nižje stopnje. Polinom stopnje $2$ ali $3$ je nerazcepen natanko tedaj, ko nima ničle v $F$ (vsak razcep bi imel linearen faktor). Primer: $x^2 + 1$ je nerazcepen nad $\mathbb{R}$, nad $\mathbb{C}$ pa je $(x - i)(x + i)$.« -/
+theorem nerazcepni : (∀ (F : Type) [Field F] (p : F[X]), 1 ≤ p.natDegree →
+      (Irreducible p ↔ ¬ ∃ a b : F[X], p = a * b ∧ a.natDegree < p.natDegree ∧ b.natDegree < p.natDegree)) ∧
+    (∀ (F : Type) [Field F] (p : F[X]), 2 ≤ p.natDegree → p.natDegree ≤ 3 → (Irreducible p ↔ ∀ x, p.eval x ≠ 0) ∧
+      ∀ a b : F[X], p = a * b → a.natDegree < p.natDegree → b.natDegree < p.natDegree →
+        a.natDegree = 1 ∨ b.natDegree = 1) ∧
+    Irreducible (X ^ 2 + 1 : ℝ[X]) ∧ (X ^ 2 + 1 : ℂ[X]) = (X - C Complex.I) * (X + C Complex.I) ∧
+    ¬ Irreducible (X ^ 2 + 1 : ℂ[X]) := by
+  have hC : (X ^ 2 + 1 : ℂ[X]) = (X - C Complex.I) * (X + C Complex.I) := by
+    have : (C Complex.I * C Complex.I : ℂ[X]) = -1 := by rw [← C_mul, Complex.I_mul_I, C_neg, C_1]
+    linear_combination this
+  refine ⟨fun F _ p => nerazcepen_iff p, fun F _ p h2 h3 => ⟨kriterij p h2 h3, fun a b h ha hb => ?_⟩, ?_, hC, ?_⟩
+  · have h0 : p ≠ 0 := fun h => by simp [h] at h2
+    have hd : p.natDegree = a.natDegree + b.natDegree := by
+      rw [h] at h0; rw [h, natDegree_mul (left_ne_zero_of_mul h0) (right_ne_zero_of_mul h0)]
+    omega
+  · have hd : (X ^ 2 + 1 : ℝ[X]).natDegree = 2 := by compute_degree!
+    refine (kriterij _ hd.ge (by omega)).2 fun x => ?_
+    simp only [eval_add, eval_pow, eval_X, eval_one]
+    positivity
+  · have hd : (X ^ 2 + 1 : ℂ[X]).natDegree = 2 := by compute_degree!
+    rw [kriterij _ hd.ge (by omega)]
+    exact fun h => h Complex.I (by simp)
+
+example := nerazcepni.2.1 ℚ (X ^ 2) (by simp) (by simp)
+
+/-- Izrek o ostanku nad poljubnim komutativnim kolobarjem.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#ostanek-kolobar
+besedilo: »Izrek o ostanku sam velja nad vsakim komutativnim kolobarjem, ker je $x - a$ normiran.« -/
+theorem ostanek_kolobar {R : Type*} [CommRing R] (f : R[X]) (a : R) : (X - C a).Monic ∧
+    (∃ q : R[X], f = q * (X - C a) + C (f.eval a)) ∧
+    (∀ q r : R[X], f = q * (X - C a) + r → r.degree < (X - C a).degree → r = C (f.eval a)) ∧
+    (f.eval a = 0 ↔ X - C a ∣ f) := by
+  refine ⟨monic_X_sub_C a, ⟨f /ₘ (X - C a), ?_⟩, fun q r h hr => ?_, dvd_iff_isRoot.symm⟩
+  · rw [mul_comm, ← modByMonic_X_sub_C_eq_C_eval, add_comm]; exact (modByMonic_add_div f _).symm
+  · rcases subsingleton_or_nontrivial R with _ | _
+    · exact Subsingleton.elim _ _
+    · rw [degree_X_sub_C] at hr
+      have hc : r = C (r.coeff 0) := eq_C_of_degree_le_zero (Nat.WithBot.lt_one_iff_le_zero.1 hr)
+      rw [h, hc]; simp
+
+example := (ostanek_kolobar (X : ℤ[X]) 0).2.2.1 1 0 (by simp) (by rw [degree_X_sub_C]; simp)
+
+/-- F[x]/(p) je polje natanko tedaj, ko je p nerazcepen (tudi pri p = 0 ali konstanti p).
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#kvocient
+besedilo: »V splošnem je $F[x]/(p)$ (polinomi nad $F$, računani po modulu $p$) polje natanko tedaj, ko je $p$ nerazcepen.« -/
+theorem kvocient {F : Type*} [Field F] (p : F[X]) : IsField (F[X] ⧸ Ideal.span {p}) ↔ Irreducible p := by
+  rw [← Ideal.Quotient.maximal_ideal_iff_isField_quotient]
+  refine ⟨fun h => ?_, fun h => PrincipalIdealRing.isMaximal_of_irreducible h⟩
+  by_cases h0 : p = 0
+  · subst h0
+    have := h.eq_of_le (J := Ideal.span {(X : F[X])})
+      (fun e => not_isUnit_X (Ideal.span_singleton_eq_top.1 e)) (by simp)
+    rw [Ideal.span_singleton_eq_span_singleton] at this
+    exact absurd (zero_dvd_iff.1 this.dvd) X_ne_zero
+  · exact ((Ideal.span_singleton_prime h0).1 h.isPrime).irreducible
+
+/-- Polinom x² + x + 1 nad ℤ₂. -/
+local notation "p₂" => (X ^ 2 + X + 1 : (ZMod 2)[X])
+
+/-- Polje s štirimi elementi; x je razred spremenljivke.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#polje-4
+besedilo: »Isti trik v $\mathbb{Z}_2$ s polinomom $x^2 + x + 1$ (nima ničle, saj sta vrednosti pri $0$ in $1$ obe $1$) da polje s štirimi elementi $0, 1, x, x + 1$.« -/
+theorem polje_4 : ((p₂).eval 0 = 1 ∧ (p₂).eval 1 = 1) ∧ (∀ x : ZMod 2, (p₂).eval x ≠ 0) ∧ Irreducible p₂ ∧
+    IsField (AdjoinRoot p₂) ∧ Nat.card (AdjoinRoot p₂) = 4 ∧
+    ∀ z : AdjoinRoot p₂, z = 0 ∨ z = 1 ∨ z = AdjoinRoot.root p₂ ∨ z = AdjoinRoot.root p₂ + 1 := by
+  have hd : (p₂).natDegree = 2 := by compute_degree!
+  have hm : (p₂).Monic := by monicity!
+  have hv : ∀ x : ZMod 2, (p₂).eval x = 1 := by
+    intro x
+    simp only [eval_add, eval_pow, eval_X, eval_one]
+    revert x; decide
+  have hn : ∀ x : ZMod 2, (p₂).eval x ≠ 0 := fun x => by rw [hv]; decide
+  have hi : Irreducible p₂ := (kriterij _ hd.ge (by omega)).2 hn
+  have hf : Fact (Irreducible p₂) := ⟨hi⟩
+  refine ⟨⟨hv 0, hv 1⟩, hn, hi, Field.toIsField _, ?_, fun z => ?_⟩
+  · have := (AdjoinRoot.powerBasis hm.ne_zero).finrank
+    rw [AdjoinRoot.powerBasis_dim, hd] at this
+    have hfin : Module.Finite (ZMod 2) (AdjoinRoot p₂) := (AdjoinRoot.powerBasis hm.ne_zero).finite
+    rw [Module.natCard_eq_pow_finrank (K := ZMod 2), this, Nat.card_zmod]
+    norm_num
+  · obtain ⟨q, rfl⟩ := AdjoinRoot.mk_surjective z
+    have hq : (q %ₘ p₂).natDegree < 2 := by
+      have := natDegree_modByMonic_lt q hm (fun h => by simp [h] at hd)
+      rwa [hd] at this
+    have h1 : q %ₘ p₂ = C ((q %ₘ p₂).coeff 0) + C ((q %ₘ p₂).coeff 1) * X := by
+      conv_lhs => rw [as_sum_range_C_mul_X_pow' _ hq]
+      simp [Finset.sum_range_succ]
+    have h2 : AdjoinRoot.mk p₂ q = AdjoinRoot.mk p₂ (q %ₘ p₂) :=
+      AdjoinRoot.mk_eq_mk.2 ⟨q /ₘ p₂, by linear_combination -(modByMonic_add_div q p₂)⟩
+    rw [h2, h1]
+    have hc : ∀ c : ZMod 2, c = 0 ∨ c = 1 := by decide
+    rcases hc ((q %ₘ p₂).coeff 0) with a | a <;> rcases hc ((q %ₘ p₂).coeff 1) with b | b <;>
+      simp only [a, b, map_zero, map_one, zero_mul, one_mul, add_zero, zero_add, map_add, AdjoinRoot.mk_X, true_or, or_true]
+    exact Or.inr (Or.inr (Or.inr (add_comm _ _)))
+
+/-- Rešitve x² = 1 v ℤ₇, ℤ₁₂ in ℤ₂₄; teh je 2, 4 in 8.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#kviz-resitve
+besedilo: »$\mathbb{Z}_7$ je polje: le $1$ in $6$. V $\mathbb{Z}_{12}$: $1, 5, 7, 11$. V $\mathbb{Z}_{24}$: $1, 5, 7, 11, 13, 17, 19, 23$.« -/
+theorem kviz_resitve : IsField (ZMod 7) ∧ (Finset.univ.filter fun x : ZMod 7 => x ^ 2 = 1) = {1, 6} ∧
+    (Finset.univ.filter fun x : ZMod 12 => x ^ 2 = 1) = {1, 5, 7, 11} ∧
+    (Finset.univ.filter fun x : ZMod 24 => x ^ 2 = 1) = {1, 5, 7, 11, 13, 17, 19, 23} ∧
+    (Finset.univ.filter fun x : ZMod 7 => x ^ 2 = 1).card = 2 ∧
+    (Finset.univ.filter fun x : ZMod 12 => x ^ 2 = 1).card = 4 ∧
+    (Finset.univ.filter fun x : ZMod 24 => x ^ 2 = 1).card = 8 :=
+  ⟨(polje_iff 7).2 (by norm_num), by decide⟩
+
+/-- Kvadrati v ℤ₂₄.
+trditev: UNI-ULFMF-ALGEBRA2/kolobarji-in-polinomi#kvadrati-24
+besedilo: »v $\mathbb{Z}_{24}$ je kvadrat vsakega lihega števila, ki ni deljivo s $3$, enak $1$.« -/
+theorem kvadrati_24 (n : ℕ) (h : Odd n) (h3 : ¬ 3 ∣ n) : (n : ZMod 24) ^ 2 = 1 := by
+  have k : ∀ m < 24, m % 2 = 1 → m % 3 ≠ 0 → m ^ 2 % 24 = 1 := by decide
+  have := k (n % 24) (Nat.mod_lt _ (by norm_num)) (by rw [Nat.odd_iff] at h; omega) (by omega)
+  rw [← Nat.pow_mod] at this
+  have h2 : ((n ^ 2 : ℕ) : ZMod 24) = ((1 : ℕ) : ZMod 24) := (ZMod.natCast_eq_natCast_iff _ _ _).2 this
+  exact_mod_cast h2
+
+example := kvadrati_24 5 (by decide) (by decide)
 
 end Evklid.Lekcije.UNI_ULFMF_ALGEBRA2.KolobarjiInPolinomi

@@ -122,8 +122,9 @@ besedilo: »**Izrek.** Naj bosta $F$ in $G$ primitivni funkciji iste funkcije $f
 theorem izrek_konstanta {I : Set ℝ} (hI : I.OrdConnected) {f F G : ℝ → ℝ} (hF : Prim I f F) (hG : Prim I f G) :
     ∃ C : ℝ, ∀ x ∈ I, G x = F x + C := (ni hI hF G).mp hG
 
-example := izrek_konstanta (I := univ) (f := fun _ => 0) (F := fun _ => 1) (G := fun _ => 2) ordConnected_univ
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun x _ => (hasDerivAt_const x 2).hasDerivWithinAt)
+example := izrek_konstanta (I := univ) (f := cos) (F := sin) (G := fun x => sin x + 2) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+  (fun x _ => ((hasDerivAt_sin x).add_const 2).hasDerivWithinAt)
 
 /-- Dokaz: H = G − F ima odvod 0, po Lagrangeu je H(x₂) − H(x₁) = H'(ξ)(x₂ − x₁) = 0, H je konstantna.
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#dokaz-konstanta
@@ -140,8 +141,9 @@ theorem dokaz_konstanta {I : Set ℝ} (hI : I.OrdConnected) {f F G : ℝ → ℝ
   · obtain ⟨C, hC⟩ := izrek_konstanta hI hF hG
     exact ⟨C, fun x hx => by rw [hC x hx]; ring⟩
 
-example := dokaz_konstanta (I := univ) (f := fun _ => 0) (F := fun _ => 1) (G := fun _ => 2) ordConnected_univ
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun x _ => (hasDerivAt_const x 2).hasDerivWithinAt)
+example := dokaz_konstanta (I := univ) (f := cos) (F := sin) (G := fun x => sin x + 2) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+  (fun x _ => ((hasDerivAt_sin x).add_const 2).hasDerivWithinAt)
 
 /-- Nedoločeni integral: na intervalu so vse primitivne funkcije f natanko F + C, C ∈ ℝ.
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#nedoloceni-integral
@@ -149,8 +151,8 @@ besedilo: »$$\int f(x)\, dx = F(x) + C, \qquad C \in \mathbb{R}.$$« -/
 theorem nedoloceni_integral {I : Set ℝ} (hI : I.OrdConnected) {f F : ℝ → ℝ} (hF : Prim I f F) (G : ℝ → ℝ) :
     Prim I f G ↔ ∃ C : ℝ, ∀ x ∈ I, G x = F x + C := ni hI hF G
 
-example := nedoloceni_integral (I := univ) (f := fun _ => 0) (F := fun _ => 1) ordConnected_univ
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun _ => 2)
+example := nedoloceni_integral (I := univ) (f := cos) (F := sin) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (fun x => sin x + 2)
 
 /-- Tabela: ∫ xⁿ dx za realni eksponent n ≠ −1 (x > 0), celi n ≠ −1 (interval brez 0) in naravni n (vsak interval).
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#tabela-potenca
@@ -229,9 +231,8 @@ theorem linearnost {I : Set ℝ} (hI : I.OrdConnected) {f g F G : ℝ → ℝ} (
     ((hF x hx).const_mul α).fun_add ((hG x hx).const_mul β)
   exact ⟨h, ni hI h⟩
 
-example := linearnost (I := univ) (f := fun _ => 0) (g := fun _ => 0) (F := fun _ => 1) (G := fun _ => 2)
-  ordConnected_univ (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt)
-  (fun x _ => (hasDerivAt_const x 2).hasDerivWithinAt) 2 3
+example := linearnost (I := univ) (f := cos) (g := exp) (F := sin) (G := exp) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt) 2 3
 
 /-- Verižno pravilo za primitivne funkcije: (F ∘ g)' = f(g) g'.
 pomozno -/
@@ -259,8 +260,8 @@ theorem linearni_argument : (∀ (I J : Set ℝ) (f F : ℝ → ℝ) (a b : ℝ)
   · exact key univ univ cos sin 2 1 ordConnected_univ (by norm_num)
       (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (mapsTo_univ _ _)
 
-example := linearni_argument.1 univ univ (fun _ => 0) (fun _ => 1) 2 1 ordConnected_univ (by norm_num)
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (mapsTo_univ _ _)
+example := linearni_argument.1 univ univ cos sin 2 1 ordConnected_univ (by norm_num)
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (mapsTo_univ _ _)
 
 /-- Izrek o substituciji: ∫ f(g(x)) g'(x) dx = F(g(x)) + C, kjer je F katerakoli primitivna funkcija f (na J ⊇ g(I)).
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#substitucija
@@ -360,10 +361,10 @@ theorem integracija_po_delih {I : Set ℝ} (hI : I.OrdConnected) {u v u' v' : �
 example := integracija_po_delih (I := univ) (u := sin) (u' := cos) (v := exp) (v' := exp) ordConnected_univ
   (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
   continuous_cos.continuousOn Real.continuous_exp.continuousOn
-example := (integracija_po_delih (I := univ) (u := fun _ => 1) (u' := fun _ => 0) (v := exp) (v' := exp) ordConnected_univ
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
-  continuous_const.continuousOn Real.continuous_exp.continuousOn).2.2 (fun _ => 0)
-  (fun x _ => ((hasDerivAt_const x 0).congr_deriv (by simp)).hasDerivWithinAt)
+example := (integracija_po_delih (I := univ) (u := fun x => x) (u' := fun _ => 1) (v := exp) (v' := exp) ordConnected_univ
+  (fun x _ => (hasDerivAt_id' x).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
+  continuous_const.continuousOn Real.continuous_exp.continuousOn).2.2 exp
+  (fun x _ => ((Real.hasDerivAt_exp x).congr_deriv (by simp)).hasDerivWithinAt)
 
 /-- Izpeljava: (uv)' = u'v + uv', zato ∫(u'v + uv') = uv + C in ∫uv' = uv − ∫u'v.
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#po-delih-izpeljava
@@ -376,10 +377,9 @@ theorem po_delih_izpeljava {I : Set ℝ} (hI : I.OrdConnected) {u v u' v' V : �
   have h : Prim I (fun x => u' x * v x + u x * v' x) (fun x => u x * v x) := fun x hx => (hu x hx).fun_mul (hv x hx)
   exact ⟨h, ni hI h, po_delih hI hu hv hV⟩
 
-example := po_delih_izpeljava (I := univ) (u := fun _ => 1) (u' := fun _ => 0) (v := exp) (v' := exp) (V := fun _ => 0)
-  ordConnected_univ (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt)
-  (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
-  (fun x _ => ((hasDerivAt_const x 0).congr_deriv (by simp)).hasDerivWithinAt)
+example := po_delih_izpeljava (I := univ) (u := fun x => x) (u' := fun _ => 1) (v := exp) (v' := exp) (V := exp)
+  ordConnected_univ (fun x _ => (hasDerivAt_id' x).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
+  (fun x _ => ((Real.hasDerivAt_exp x).congr_deriv (by simp)).hasDerivWithinAt)
 
 /-- Krožni primer: za vsako primitivno funkcijo J od eˣ cos x je eˣ sin x − J primitivna funkcija eˣ sin x; za vsako I od eˣ sin x je eˣ cos x + I primitivna funkcija eˣ cos x; rezultat eˣ(sin x − cos x)/2 + C.
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#krozni-primer
@@ -881,10 +881,9 @@ theorem povzetek_po_delih {I : Set ℝ} (hI : I.OrdConnected) {u v u' v' V : ℝ
     (hV : Prim I (fun x => v x * u' x) V) : NI I (fun x => u x * v' x) (fun x => u x * v x - V x) :=
   po_delih hI hu hv fun x hx => (hV x hx).congr_deriv (mul_comm _ _)
 
-example := povzetek_po_delih (I := univ) (u := fun _ => 1) (u' := fun _ => 0) (v := exp) (v' := exp) (V := fun _ => 0)
-  ordConnected_univ (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt)
-  (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
-  (fun x _ => ((hasDerivAt_const x 0).congr_deriv (by simp)).hasDerivWithinAt)
+example := povzetek_po_delih (I := univ) (u := fun x => x) (u' := fun _ => 1) (v := exp) (v' := exp) (V := exp)
+  ordConnected_univ (fun x _ => (hasDerivAt_id' x).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
+  (fun x _ => ((Real.hasDerivAt_exp x).congr_deriv (by simp)).hasDerivWithinAt)
 
 /-! ## Za izpit -/
 
@@ -997,8 +996,9 @@ besedilo: »Izrek: če sta $F$, $G$ primitivni funkciji $f$ na intervalu $I$, ob
 theorem naloga2_izrek {I : Set ℝ} (hI : I.OrdConnected) {f F G : ℝ → ℝ} (hF : Prim I f F) (hG : Prim I f G) :
     ∃ C : ℝ, ∀ x ∈ I, G x = F x + C := izrek_konstanta hI hF hG
 
-example := naloga2_izrek (I := univ) (f := fun _ => 0) (F := fun _ => 1) (G := fun _ => 2) ordConnected_univ
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun x _ => (hasDerivAt_const x 2).hasDerivWithinAt)
+example := naloga2_izrek (I := univ) (f := cos) (F := sin) (G := fun x => sin x + 2) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+  (fun x _ => ((hasDerivAt_sin x).add_const 2).hasDerivWithinAt)
 
 /-- Naloga 2, dokaz z Lagrangeovim izrekom.
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#naloga-2-dokaz
@@ -1016,8 +1016,9 @@ theorem naloga2_dokaz {I : Set ℝ} (hI : I.OrdConnected) {f F G : ℝ → ℝ} 
   have hd := (hH ξ (hs (Ioo_subset_Icc_self hξ))).derivWithin (uniqueDiffWithinAt_of_mem_nhds hn)
   exact ⟨ξ, hξ, by rw [hd]; exact he, by rw [he, zero_mul]⟩
 
-example := naloga2_dokaz (I := univ) (f := fun _ => 0) (F := fun _ => 1) (G := fun _ => 2) ordConnected_univ
-  (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun x _ => (hasDerivAt_const x 2).hasDerivWithinAt)
+example := naloga2_dokaz (I := univ) (f := cos) (F := sin) (G := fun x => sin x + 2) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+  (fun x _ => ((hasDerivAt_sin x).add_const 2).hasDerivWithinAt)
 
 /-- pomozno -/
 theorem n2G (x : ℝ) (hx : x ≠ 0) : HasDerivAt (fun x => -arctan (1 / x)) (-(1 / (1 + 1 / x ^ 2)) * -(1 / x ^ 2)) x := by
@@ -1086,10 +1087,9 @@ theorem naloga3_izpeljava {I : Set ℝ} (hI : I.OrdConnected) {u v u' v' V : ℝ
       NI I (fun x => u x * v' x) (fun x => u x * v x - V x) :=
   ⟨(po_delih_izpeljava hI hu hv hV).1, (po_delih_izpeljava hI hu hv hV).2.2⟩
 
-example := naloga3_izpeljava (I := univ) (u := fun _ => 1) (u' := fun _ => 0) (v := exp) (v' := exp) (V := fun _ => 0)
-  ordConnected_univ (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt)
-  (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
-  (fun x _ => ((hasDerivAt_const x 0).congr_deriv (by simp)).hasDerivWithinAt)
+example := naloga3_izpeljava (I := univ) (u := fun x => x) (u' := fun _ => 1) (v := exp) (v' := exp) (V := exp)
+  ordConnected_univ (fun x _ => (hasDerivAt_id' x).hasDerivWithinAt) (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt)
+  (fun x _ => ((Real.hasDerivAt_exp x).congr_deriv (by simp)).hasDerivWithinAt)
 
 /-- Naloga 3, korak 2: (xⁿ)' = n xⁿ⁻¹ in (eˣ)' = eˣ.
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#naloga-3-u-v
@@ -1189,8 +1189,9 @@ theorem ploscina_konstanta {a b : ℝ} (hab : a ≤ b) {f F G : ℝ → ℝ} (hf
   simp only [intervalIntegral.integral_same] at h1
   exact ⟨by rw [hC a ha, hC b hb]; ring, by rw [h2]; linarith⟩
 
-example := ploscina_konstanta (a := 0) (b := 1) zero_le_one (f := cos) (F := sin) (G := sin) continuous_cos.continuousOn
-  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+example := ploscina_konstanta (a := 0) (b := 1) zero_le_one (f := cos) (F := sin) (G := fun x => sin x + 2)
+  continuous_cos.continuousOn (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+  (fun x _ => ((hasDerivAt_sin x).add_const 2).hasDerivWithinAt)
 
 /-- Rešitve y' = −k y so natanko y₀ e^(−kt).
 pomozno -/
@@ -1247,8 +1248,11 @@ theorem clausius_clapeyron {H R : ℝ} (hR : R ≠ 0) {p : ℝ → ℝ} (hp : �
   have hT' : T ≠ 0 := ne_of_gt hT
   exact ((h T hT).log this).hasDerivWithinAt.congr_deriv (by field_simp)
 
-example := clausius_clapeyron (H := 0) (R := 1) one_ne_zero (p := fun _ => 1) (fun _ _ => one_pos)
-  (fun T _ => (hasDerivAt_const T 1).congr_deriv (by simp))
+example := clausius_clapeyron (H := 1) (R := 1) one_ne_zero (p := fun T => exp (-(1 / T))) (fun T _ => exp_pos _)
+  (fun T hT => by
+    have h := (((hasDerivAt_inv hT.ne').neg).exp)
+    simp only [one_div]
+    exact h.congr_deriv (by simp; ring))
 
 /-- Razcep K/(N(K − N)) = 1/N + 1/(K − N).
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#logisticna-razcep
@@ -1365,8 +1369,9 @@ theorem trditev_konstanta {I : Set ℝ} (hI : I.OrdConnected) {F G F' G' : ℝ �
   obtain ⟨C, hC⟩ := izrek_konstanta hI hF fun x hx => (hG x hx).congr_deriv (h x hx).symm
   exact ⟨C, fun x hx => by rw [hC x hx]; ring⟩
 
-example := trditev_konstanta (I := univ) (F' := cos) (G' := cos) (F := sin) (G := sin) ordConnected_univ
-  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt) (fun _ _ => rfl)
+example := trditev_konstanta (I := univ) (F' := cos) (G' := cos) (F := sin) (G := fun x => sin x + 2) ordConnected_univ
+  (fun x _ => (hasDerivAt_sin x).hasDerivWithinAt)
+  (fun x _ => ((hasDerivAt_sin x).add_const 2).hasDerivWithinAt) (fun _ _ => rfl)
 
 /-- Dokaz: za x₁ < x₂ je H(x₂) − H(x₁) = H'(ξ)(x₂ − x₁) = 0, torej H(x₁) = H(x₂).
 trditev: UNI-ULFKKT-MAT/nedoloceni-integral#trditev-konstanta-dokaz
@@ -1381,8 +1386,9 @@ theorem trditev_konstanta_dokaz {I : Set ℝ} (hI : I.OrdConnected) {F G H H' : 
   have h2 : H a = H b := by rw [h1, zero_mul] at he; linarith
   exact ⟨⟨ξ, hξ, he, by rw [h1, zero_mul]⟩, h2, by rw [← hH, ← hH, h2]⟩
 
-example := trditev_konstanta_dokaz (I := univ) (F := fun _ => 1) (G := fun _ => 2) (H := fun _ => 1) (H' := fun _ => 0)
-  ordConnected_univ (fun _ => by norm_num) (fun x _ => (hasDerivAt_const x 1).hasDerivWithinAt) (fun _ _ => rfl)
+example := trditev_konstanta_dokaz (I := univ) (F := sin) (G := fun x => sin x + 2) (H := fun x => sin x + 2 - sin x)
+  (H' := fun x => cos x - cos x) ordConnected_univ (fun _ => rfl)
+  (fun x _ => (((hasDerivAt_sin x).add_const 2).fun_sub (hasDerivAt_sin x)).hasDerivWithinAt) (fun _ _ => sub_self _)
   0 (mem_univ _) 1 (mem_univ _) one_pos
 
 /-- ln|x| in ln|x| + sgn x imata na ℝ ∖ {0} odvod 1/x, razlika ni konstantna.

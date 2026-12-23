@@ -364,6 +364,25 @@ besedilo: »$$\cos \varphi = \frac{\langle u, v \rangle}{\|u\| \, \|v\|} .$$« -
 theorem kot (u v : V) : Real.cos (InnerProductGeometry.angle u v) = ⟪u, v⟫_ℝ / (‖u‖ * ‖v‖) :=
   InnerProductGeometry.cos_angle u v
 
+/-- Količnik je med −1 in 1, zato obstaja natanko en kot φ ∈ [0, π] s tem kosinusom.
+trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#kolicnik
+besedilo: »Zato je za neničelna $u, v$ količnik $\dfrac{\langle u, v \rangle}{\|u\|\,\|v\|}$ med $-1$ in $1$, in **kot** $\varphi \in [0, \pi]$« -/
+theorem kolicnik (u v : V) (hu : u ≠ 0) (hv : v ≠ 0) : -1 ≤ ⟪u, v⟫_ℝ / (‖u‖ * ‖v‖) ∧ ⟪u, v⟫_ℝ / (‖u‖ * ‖v‖) ≤ 1 ∧
+    ∃! φ, φ ∈ Set.Icc 0 Real.pi ∧ Real.cos φ = ⟪u, v⟫_ℝ / (‖u‖ * ‖v‖) := by
+  have hp : 0 < ‖u‖ * ‖v‖ := mul_pos (norm_pos_iff.2 hu) (norm_pos_iff.2 hv)
+  have h := abs_le.1 (cs u v)
+  refine ⟨by rw [le_div_iff₀ hp]; linarith [h.1], by rw [div_le_iff₀ hp]; linarith [h.2], InnerProductGeometry.angle u v,
+    ⟨⟨InnerProductGeometry.angle_nonneg u v, InnerProductGeometry.angle_le_pi u v⟩, kot u v⟩, ?_⟩
+  rintro φ ⟨h1, h2⟩
+  exact Real.injOn_cos h1 ⟨InnerProductGeometry.angle_nonneg u v, InnerProductGeometry.angle_le_pi u v⟩ (h2.trans (kot u v).symm)
+
+/-- Pomožno: vektorja (1, 0) in (1, 1) nista ničelna.
+pomozno -/
+theorem v2_nenic : v2 1 0 ≠ 0 ∧ v2 1 1 ≠ 0 := by
+  constructor <;> intro h <;> simpa [v2] using congrArg (fun x : EuclideanSpace ℝ (Fin 2) => x 0) h
+
+example := kolicnik (v2 1 0) (v2 1 1) v2_nenic.1 v2_nenic.2
+
 /-- Pravokotnost: kot π/2 natanko pri ⟨u, v⟩ = 0.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#pravokotna
 besedilo: »Vektorja sta **ortogonalna** (pravokotna), $u \perp v$, če je $\langle u, v \rangle = 0$.« -/
@@ -472,6 +491,15 @@ besedilo: »$u_3 = v_3 - \operatorname{proj}_{u_1} v_3 - \operatorname{proj}_{u_
 theorem gs_3 (v : Fin 3 → V) : gramSchmidt ℝ v 2 = v 2 - proj (gramSchmidt ℝ v 0) (v 2) - proj (gramSchmidt ℝ v 1) (v 2) := by
   rw [gramSchmidt_def, show Finset.Iio (2 : Fin 3) = {0, 1} by decide, Finset.sum_pair (by decide), proj_star, proj_star, sub_sub]
 
+/-- Splošni korak: od v_m odštejemo projekcije na vse že dobljene vektorje.
+trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#gs-splosno
+besedilo: »in tako naprej: od $v_m$ odštejemo projekcije na **že dobljene** $u_1, \dots, u_{m-1}$.« -/
+theorem gs_splosno {k : ℕ} (v : Fin k → V) (m : Fin k) :
+    gramSchmidt ℝ v m = v m - ∑ j ∈ Finset.Iio m, proj (gramSchmidt ℝ v j) (v m) := by
+  conv_lhs => rw [gramSchmidt_def]
+  congr 1
+  exact Finset.sum_congr rfl fun j _ => (proj_star _ _).symm
+
 /-- Novi vektorji so pravokotni na prejšnje in razpenjajo iste ogrinjače.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#gs-lastnosti
 besedilo: »Vsak $u_m$ je pravokoten na vse prejšnje, ker smo mu odvzeli vse dele v njihovih smereh. Za vsak $m$ velja $\operatorname{Lin}\{u_1, \dots, u_m\} = \operatorname{Lin}\{v_1, \dots, v_m\}$.« -/
@@ -480,6 +508,20 @@ theorem gs_lastnosti {k : ℕ} (v : Fin k → V) (m : Fin k) : (∀ j < m, ⟪gr
   ⟨fun _ hj => gramSchmidt_orthogonal ℝ v hj.ne', span_gramSchmidt_Iic ℝ v m⟩
 
 example := (gs_lastnosti (V := ℝ) ![1, 2] 1).1 0 (by decide)
+
+/-- Normiranje da ortonormirano bazo ogrinjače baze v₁, …, v_k.
+trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#gs-normiranje
+besedilo: »Na koncu lahko vsak $u_m$ normiramo, $e_m = u_m / \|u_m\|$, in dobimo ortonormirano bazo.« -/
+theorem gs_normiranje {k : ℕ} (v : Fin k → V) (hv : LinearIndependent ℝ v) :
+    (∀ m, gramSchmidt ℝ v m ≠ 0) ∧ Orthonormal ℝ (fun m => ‖gramSchmidt ℝ v m‖⁻¹ • gramSchmidt ℝ v m) ∧
+    Submodule.span ℝ (Set.range fun m => ‖gramSchmidt ℝ v m‖⁻¹ • gramSchmidt ℝ v m) = Submodule.span ℝ (Set.range v) :=
+  ⟨fun m => gramSchmidt_ne_zero m hv, gramSchmidtNormed_orthonormal hv, (span_gramSchmidtNormed_range v).trans (span_gramSchmidt ℝ v)⟩
+
+example := gs_normiranje (![v2 1 1, v2 1 0]) (by
+  rw [LinearIndependent.pair_iff]; intro s t h
+  have h0 := congrArg (fun x : EuclideanSpace ℝ (Fin 2) => x 0) h
+  have h1 := congrArg (fun x : EuclideanSpace ℝ (Fin 2) => x 1) h
+  simp [v2] at h0 h1; exact ⟨h1, by linarith⟩)
 
 /-- Odvisna vektorja dasta u₂ = 0.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#gs-odvisna
@@ -1051,6 +1093,14 @@ theorem n3_1 : JeSkalarni (fun u v : V => ⟪u, v⟫_ℝ) := ⟨simetricnost, li
 def s1 (x y : Fin 2 → ℝ) : ℝ := x 0 * y 0 - x 0 * y 1 - x 1 * y 0 + 3 * x 1 * y 1
 /-- Drugi predpis iz naloge 3. -/
 def s2 (x y : Fin 2 → ℝ) : ℝ := x 0 * y 0 - 2 * x 0 * y 1 - 2 * x 1 * y 0 + 3 * x 1 * y 1
+
+/-- Naloga 3: oba predpisa sta simetrična in linearna v prvem faktorju.
+trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#n3-2
+besedilo: »Oba predpisa sta simetrična (zamenjava $x$ in $y$ ju ne spremeni) in linearna v $x$ (vsak člen vsebuje natanko eno komponento $x$ na prvo potenco).« -/
+theorem n3_2 : (∀ x y, s1 x y = s1 y x) ∧ (∀ (a b : ℝ) x y z, s1 (a • x + b • y) z = a * s1 x z + b * s1 y z) ∧
+    (∀ x y, s2 x y = s2 y x) ∧ ∀ (a b : ℝ) x y z, s2 (a • x + b • y) z = a * s2 x z + b * s2 y z := by
+  refine ⟨fun x y => ?_, fun a b x y z => ?_, fun x y => ?_, fun a b x y z => ?_⟩ <;>
+    simp only [s1, s2, Pi.add_apply, Pi.smul_apply, smul_eq_mul] <;> ring
 
 /-- Naloga 3: prvi predpis je skalarni produkt.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#n3-3

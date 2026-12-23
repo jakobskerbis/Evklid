@@ -4,7 +4,7 @@ sha256: 482da3f6b5503c2f954648ca4f58f834870367cf87035b202fa9936d16300f9a
 Model: integral je Mathlibov ∫ x in a..b (za zvezne funkcije enak Riemannovemu; `RInt` je definicija z Riemannovimi vsotami, `riemann_zv` pove,
 da je integral njena limita). Lik med grafoma je množica `Lik g f a b` v ravnini, telo vrtenine je `Vrt g f a b` ⊆ ℝ × ℂ (točka (x, z), |z| je
 razdalja od osi x; polno telo ima g = 0), ploščina in prostornina sta Lebesgueovi meri. Dolžina loka je `Dolzina f a b L`: L je supremum dolžin
-včrtanih lomljenk. Enote (cm) so izpuščene, zaokrožena števila so dokazana kot meje.
+včrtanih lomljenk; dolžina poljubne krivulje γ v ravnini je `eVariationOn γ` (isti supremum razdalj zaporednih točk). Enote (cm) so izpuščene, zaokrožena števila so dokazana kot meje.
 Ni v Leanu: zgodbe in slike (aplikacija, zvočnik, kovanci), navodila za postopek, tabela tankih rezin, sklepanje z neskončno majhnimi kosi dx
 (namesto njega so dokazani izreki o meri, limiti vsot in supremumu), opombe o enotah.
 -/
@@ -350,6 +350,27 @@ theorem lik_os {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn 
   rw [lik_p hab (by fun_prop) (by fun_prop) fun x _ => min_le_max]
   exact intervalIntegral.integral_congr fun x _ => by simp only [max_sub_min_eq_abs, zero_sub, abs_neg]
 
+/-- Med zaporednima ničlama je f enakega predznaka.
+pomozno -/
+theorem med_niclama {f : ℝ → ℝ} {u v : ℝ} (h : u ≤ v) (hf : ContinuousOn f (Icc u v)) (h0 : ∀ t ∈ Ioo u v, f t ≠ 0) :
+    ∫ x in u..v, |f x| = |∫ x in u..v, f x| := by
+  rcases h.eq_or_lt with rfl | h'
+  · simp
+  have hc : closure (Ioo u v) = Icc u v := closure_Ioo h'.ne
+  have hs : (∀ t ∈ Ioo u v, 0 ≤ f t) ∨ ∀ t ∈ Ioo u v, f t ≤ 0 := by
+    by_contra! k
+    obtain ⟨⟨p, hp, h1⟩, q, hq, h2⟩ := k
+    obtain ⟨r, hr, e⟩ := isPreconnected_Ioo.intermediate_value hp hq (hf.mono Ioo_subset_Icc_self) ⟨h1.le, h2.le⟩
+    exact h0 r hr e
+  rcases hs with s | s
+  · exact (abs_pos_int h fun x hx => le_on_closure s continuousOn_const (hc ▸ hf) (hc ▸ hx)).2
+  · exact abs_neg_int h fun x hx => le_on_closure s (hc ▸ hf) continuousOn_const (hc ▸ hx)
+
+/-- Tetiva je včrtana lomljenka z enim odsekom.
+pomozno -/
+theorem tetiva {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b) (hL : Dolzina f a b L) : √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ L :=
+  hL.1 ⟨1, fun i => if i = 0 then a else b, by simp, by simp, by simpa using hab, by simp [Lom]⟩
+
 /-! ## Razlaga -/
 
 /-- ∫ sin na [0, π] in [π, 2π].
@@ -434,10 +455,9 @@ theorem sinus_ploscina : volume.real (Lik (fun x => min (sin x) 0) (fun x => max
   rw [lik_os (by linarith) (by fun_prop), ← intervalIntegral.integral_add_adjacent_intervals (i 0 π) (i π _),
     (abs_pos_int p.le fun x h => sin_nonneg_of_nonneg_of_le_pi h.1 h.2).1, abs_neg_int (by linarith) (fun x h => sin_neg h), sin_i.1, sin_i.2.1]
 
-/-- Ploščina po delih: med zaporednima ničlama je f enakega predznaka.
-trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#po-delih
-besedilo: »izračunaš $\int_a^b |f(x)|\,dx$ po delih med ničlami« -/
-theorem po_delih {f : ℝ → ℝ} {a c b : ℝ} (h1 : a ≤ c) (h2 : c ≤ b) (hf : ContinuousOn f (Icc a b))
+/-- Dva dela z znanima predznakoma.
+pomozno -/
+theorem po_dva {f : ℝ → ℝ} {a c b : ℝ} (h1 : a ≤ c) (h2 : c ≤ b) (hf : ContinuousOn f (Icc a b))
     (s1 : (∀ x ∈ Icc a c, 0 ≤ f x) ∨ ∀ x ∈ Icc a c, f x ≤ 0) (s2 : (∀ x ∈ Icc c b, 0 ≤ f x) ∨ ∀ x ∈ Icc c b, f x ≤ 0) :
     ∫ x in a..b, |f x| = |∫ x in a..c, f x| + |∫ x in c..b, f x| := by
   have k : ∀ {u v : ℝ}, u ≤ v → ((∀ x ∈ Icc u v, 0 ≤ f x) ∨ ∀ x ∈ Icc u v, f x ≤ 0) → ∫ x in u..v, |f x| = |∫ x in u..v, f x| := fun h s =>
@@ -446,7 +466,25 @@ theorem po_delih {f : ℝ → ℝ} {a c b : ℝ} (h1 : a ≤ c) (h2 : c ≤ b) (
   have i2 : IntervalIntegrable (fun x => |f x|) volume c b := (hf.abs.mono (by rw [uIcc_of_le h2]; exact Icc_subset_Icc_left h1)).intervalIntegrable
   rw [← intervalIntegral.integral_add_adjacent_intervals i1 i2, k h1 s1, k h2 s2]
 
-example := po_delih (f := fun x => x) (a := -1) (c := 0) (b := 1) (by norm_num) zero_le_one (by fun_prop) (Or.inr fun _ h => h.2) (Or.inl fun _ h => h.1)
+/-- Ploščina po delih: x₀ ≤ x₁ ≤ … ≤ xₙ so meji in vse ničle vmes (med zaporednima točkama f nima ničle).
+trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#po-delih
+besedilo: »izračunaš $\int_a^b |f(x)|\,dx$ po delih med ničlami« -/
+theorem po_delih {f : ℝ → ℝ} (n : ℕ) (x : ℕ → ℝ) (hx : Monotone x) (hf : ContinuousOn f (Icc (x 0) (x n)))
+    (h0 : ∀ i < n, ∀ t ∈ Ioo (x i) (x (i + 1)), f t ≠ 0) :
+    ∫ t in x 0..x n, |f t| = ∑ i ∈ Finset.range n, |∫ t in x i..x (i + 1), f t| := by
+  have hs : ∀ i < n, Icc (x i) (x (i + 1)) ⊆ Icc (x 0) (x n) := fun i hi => Icc_subset_Icc (hx (Nat.zero_le i)) (hx hi)
+  rw [← intervalIntegral.sum_integral_adjacent_intervals fun i hi =>
+    ((hf.mono (hs i hi)).abs.mono (by rw [uIcc_of_le (hx i.le_succ)])).intervalIntegrable]
+  exact Finset.sum_congr rfl fun i hi => med_niclama (hx i.le_succ) (hf.mono (hs i (Finset.mem_range.1 hi))) (h0 i (Finset.mem_range.1 hi))
+
+/-- pomozno -/
+theorem zgled_nicle : ∀ i < 2, ∀ t ∈ Ioo ((i : ℕ) - 1 : ℝ) (((i + 1 : ℕ) : ℝ) - 1), t ≠ 0 := by
+  intro i hi t ht
+  interval_cases i <;> norm_num at ht
+  · exact ht.2.ne
+  · exact ht.1.ne'
+
+example := po_delih (f := fun x => x) 2 (fun i => (i : ℝ) - 1) (fun i j h => by simpa using h) (by fun_prop) zgled_nicle
 
 /-- Kubična parabola na [−1, 1].
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#kub
@@ -457,7 +495,7 @@ theorem kub : ∫ x in (-1 : ℝ)..1, x ^ 3 = 0 ∧ (∀ x : ℝ, (-x) ^ 3 = -x 
   have a : ∫ x in (0 : ℝ)..1, x ^ 3 = 1 / 4 := pl 0 0 0 1 0 0 (fun x => by ring) (by norm_num)
   have b : ∫ x in (-1 : ℝ)..0, x ^ 3 = -(1 / 4) := pl 0 0 0 1 0 0 (fun x => by ring) (by norm_num)
   refine ⟨pl 0 0 0 1 0 0 (fun x => by ring) (by norm_num), fun x => by ring, by rw [a, b], ?_, by rw [a], by norm_num⟩
-  rw [lik_os (by norm_num) (by fun_prop), po_delih (c := 0) (by norm_num) (by norm_num) (by fun_prop)
+  rw [lik_os (by norm_num) (by fun_prop), po_dva (c := 0) (by norm_num) (by norm_num) (by fun_prop)
     (Or.inr fun x h => by nlinarith [h.2, sq_nonneg x, mul_nonneg (sq_nonneg x) (neg_nonneg.2 h.2)]) (Or.inl fun x h => pow_nonneg h.1 3), a, b]
   norm_num
 
@@ -479,15 +517,17 @@ theorem med_enacba {g f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hg : Continu
 
 example := med_enacba (g := fun _ => 0) (f := fun x => x) zero_le_one (by fun_prop) (by fun_prop) fun _ h => h.1
 
-/-- Lega glede na os x ni pomembna: navpični premik lika ne spremeni ploščine.
+/-- Lega glede na os x ni pomembna: lika z enako razliko mej f − g imata enako ploščino (tudi če ju navpično premaknemo za različno pri vsakem x).
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#lega
 besedilo: »Lega glede na os $x$ tu ni pomembna, šteje samo razlika.« -/
-theorem lega {g f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hg : ContinuousOn g (Icc a b)) (hf : ContinuousOn f (Icc a b)) (h : ∀ x ∈ Icc a b, g x ≤ f x) (c : ℝ) :
-    volume.real (Lik (fun x => g x + c) (fun x => f x + c) a b) = volume.real (Lik g f a b) := by
-  rw [lik_p hab hg hf h, lik_p hab (by fun_prop) (by fun_prop) fun x hx => by linarith [h x hx]]
-  exact intervalIntegral.integral_congr fun x _ => by ring
+theorem lega {g₁ f₁ g₂ f₂ : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hg₁ : ContinuousOn g₁ (Icc a b)) (hf₁ : ContinuousOn f₁ (Icc a b))
+    (hg₂ : ContinuousOn g₂ (Icc a b)) (hf₂ : ContinuousOn f₂ (Icc a b)) (h : ∀ x ∈ Icc a b, g₁ x ≤ f₁ x)
+    (e : ∀ x ∈ Icc a b, f₁ x - g₁ x = f₂ x - g₂ x) : volume.real (Lik g₁ f₁ a b) = volume.real (Lik g₂ f₂ a b) := by
+  rw [lik_p hab hg₁ hf₁ h, lik_p hab hg₂ hf₂ fun x hx => by linarith [h x hx, e x hx]]
+  exact intervalIntegral.integral_congr fun x hx => e x (by rwa [uIcc_of_le hab] at hx)
 
-example := lega (g := fun _ => 0) (f := fun x => x) zero_le_one (by fun_prop) (by fun_prop) (fun _ h => h.1) 1
+example := lega (g₁ := fun _ => 0) (f₁ := fun x => x) (g₂ := fun x => x ^ 2 - 5) (f₂ := fun x => x ^ 2 + x - 5) zero_le_one (by fun_prop) (by fun_prop) (by fun_prop)
+  (by fun_prop) (fun _ h => h.1) fun x _ => by ring
 
 /-- Hitro preverjanje: x in x² na [0, 1].
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#sestina
@@ -788,24 +828,27 @@ theorem p4_3 : ∫ x in (0 : ℝ)..2, (x ^ 3 - 4 * x) = (4 - 8) - 0 ∧ ((4 : �
     have := mul_nonneg (mul_nonneg (neg_nonneg.2 h.2) (by linarith [h.2] : 0 ≤ 2 - x)) (by linarith [h.1] : 0 ≤ x + 2)
     nlinarith
   refine ⟨a, by norm_num, n, ?_, by norm_num, pl 0 (-4) 0 1 0 0 (fun x => by ring) (by norm_num)⟩
-  rw [lik_os (by norm_num) (by fun_prop), po_delih (c := 0) (by norm_num) (by norm_num) (by fun_prop) (Or.inl p) (Or.inr n), a, p4_2.1]
+  rw [lik_os (by norm_num) (by fun_prop), po_dva (c := 0) (by norm_num) (by norm_num) (by fun_prop) (Or.inl p) (Or.inr n), a, p4_2.1]
   norm_num
 
 example := p4_3.2.2.1 0 ⟨le_rfl, zero_le_two⟩
 
 /-! ## Pogoste napake in povzetek -/
 
-/-- Integral ni ploščina.
+/-- Integral je ploščina nad osjo minus ploščina pod osjo.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#napaka-integral
 besedilo: »Kosi pod osjo se štejejo negativno in odštejejo od kosov nad osjo.« -/
-theorem napaka_integral {f : ℝ → ℝ} {a c b : ℝ} (h1 : a ≤ c) (h2 : c ≤ b) (hf : ContinuousOn f (Icc a b))
-    (s1 : ∀ x ∈ Icc a c, 0 ≤ f x) (s2 : ∀ x ∈ Icc c b, f x ≤ 0) : ∫ x in a..b, f x = (∫ x in a..c, |f x|) - ∫ x in c..b, |f x| := by
-  have i1 : IntervalIntegrable f volume a c := (hf.mono (by rw [uIcc_of_le h1]; exact Icc_subset_Icc_right h2)).intervalIntegrable
-  have i2 : IntervalIntegrable f volume c b := (hf.mono (by rw [uIcc_of_le h2]; exact Icc_subset_Icc_left h1)).intervalIntegrable
-  rw [← intervalIntegral.integral_add_adjacent_intervals i1 i2, (abs_pos_int h1 s1).1, sinus.1 f c b h2 s2]; ring
+theorem napaka_integral {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Icc a b)) :
+    ∫ x in a..b, f x = volume.real (Lik (fun _ => 0) (fun x => max (f x) 0) a b) - volume.real (Lik (fun x => min (f x) 0) (fun _ => 0) a b) := by
+  have h1 : ContinuousOn (fun x => max (f x) 0) (Icc a b) := hf.sup continuousOn_const
+  have h2 : ContinuousOn (fun x => min (f x) 0) (Icc a b) := hf.inf continuousOn_const
+  rw [lik_p hab continuousOn_const h1 fun x _ => le_max_right _ _, lik_p hab h2 continuousOn_const fun x _ => min_le_right _ _,
+    ← intervalIntegral.integral_sub]
+  · exact intervalIntegral.integral_congr fun x _ => by have := max_add_min (f x) 0; linarith
+  · exact ((h1.sub continuousOn_const).mono (by rw [uIcc_of_le hab])).intervalIntegrable
+  · exact ((continuousOn_const.sub h2).mono (by rw [uIcc_of_le hab])).intervalIntegrable
 
-example := napaka_integral (f := fun x => -x) (a := -1) (c := 0) (b := 1) (by norm_num) zero_le_one (by fun_prop) (fun x h => by linarith [h.2])
-  fun x h => by linarith [h.1]
+example := napaka_integral (f := fun x => -x) (a := -1) (b := 2) (by norm_num) (by fun_prop)
 
 /-- Spodnja minus zgornja da nasprotno vrednost ploščine.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#napaka-vrstni-red
@@ -819,7 +862,7 @@ theorem napaka_vrstni_red {g f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hg : 
 
 example := napaka_vrstni_red (g := fun _ => 0) (f := fun x => x) zero_le_one (by fun_prop) (by fun_prop) fun _ h => h.1
 
-/-- Pozabljen kvadrat, protiprimer f = 2 na [0, 2].
+/-- Pozabljen kvadrat, protiprimer f = 3 na [0, 2].
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#napaka-kvadrat
 besedilo: »$V = \pi \int f\,dx$ je napačno, ker je presek krog s ploščino $\pi f^2$. Prav tako je narobe $\pi \left(\int f\,dx\right)^2$: kvadriramo funkcijo, ne integrala.« -/
 theorem napaka_kvadrat : (∀ r : ℝ, 0 ≤ r → volume.real (Metric.closedBall (0 : ℂ) r) = π * r ^ 2) ∧ volume.real (Vrt 0 (fun _ => 3) 0 2) = 18 * π ∧
@@ -856,15 +899,15 @@ theorem povzetek_ploscina {g f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hg : 
 
 example := povzetek_ploscina (g := fun _ => 0) (f := fun x => x) zero_le_one (by fun_prop) (by fun_prop) fun _ h => h.1
 
-/-- Povzetek: absolutna vrednost, c je ničla med a in b.
+/-- Povzetek: ploščina med grafom in osjo ter računanje po delih; x₀ ≤ … ≤ xₙ so meji in vse ničle vmes.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#povzetek-absolutna
 besedilo: »ploščina je $\int_a^b |f|\,dx$, računamo po delih med ničlami.« -/
-theorem povzetek_absolutna {f : ℝ → ℝ} {a c b : ℝ} (h1 : a ≤ c) (h2 : c ≤ b) (hf : ContinuousOn f (Icc a b))
-    (s1 : (∀ x ∈ Icc a c, 0 ≤ f x) ∨ ∀ x ∈ Icc a c, f x ≤ 0) (s2 : (∀ x ∈ Icc c b, 0 ≤ f x) ∨ ∀ x ∈ Icc c b, f x ≤ 0) :
-    volume.real (Lik (fun x => min (f x) 0) (fun x => max (f x) 0) a b) = ∫ x in a..b, |f x| ∧
-    ∫ x in a..b, |f x| = |∫ x in a..c, f x| + |∫ x in c..b, f x| := ⟨lik_os (h1.trans h2) hf, po_delih h1 h2 hf s1 s2⟩
+theorem povzetek_absolutna {f : ℝ → ℝ} (n : ℕ) (x : ℕ → ℝ) (hx : Monotone x) (hf : ContinuousOn f (Icc (x 0) (x n)))
+    (h0 : ∀ i < n, ∀ t ∈ Ioo (x i) (x (i + 1)), f t ≠ 0) :
+    volume.real (Lik (fun t => min (f t) 0) (fun t => max (f t) 0) (x 0) (x n)) = ∫ t in x 0..x n, |f t| ∧
+    ∫ t in x 0..x n, |f t| = ∑ i ∈ Finset.range n, |∫ t in x i..x (i + 1), f t| := ⟨lik_os (hx (Nat.zero_le n)) hf, po_delih n x hx hf h0⟩
 
-example := povzetek_absolutna (f := fun x => x) (a := -1) (c := 0) (b := 1) (by norm_num) zero_le_one (by fun_prop) (Or.inr fun _ h => h.2) (Or.inl fun _ h => h.1)
+example := povzetek_absolutna (f := fun x => x) 2 (fun i => (i : ℝ) - 1) (fun i j h => by simpa using h) (by fun_prop) zgled_nicle
 
 /-- Povzetek: vrtenina.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#povzetek-vrtenina
@@ -875,12 +918,13 @@ theorem povzetek_vrtenina {g f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hg : 
 
 example := povzetek_vrtenina (g := fun _ => 1) (f := fun _ => 2) zero_le_one (by fun_prop) (by fun_prop) (fun _ _ => zero_le_one) fun _ _ => one_le_two
 
-/-- Povzetek: dolžina loka in tetiva.
+/-- Povzetek: dolžina loka (f zvezno odvedljiva); lok katerekoli funkcije, ki ima dolžino, je vsaj tako dolg kot tetiva.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#povzetek-lok
 besedilo: »Dolžina loka: $L = \int_a^b \sqrt{1 + f'^2}\,dx$; lok je vedno vsaj tako dolg kot tetiva.« -/
 theorem povzetek_lok {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f' x) x) (hc : ContinuousOn f' (Icc a b)) :
-    Dolzina f a b (∫ x in a..b, √(1 + f' x ^ 2)) ∧ √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ ∫ x in a..b, √(1 + f' x ^ 2) :=
-  ⟨lok_p hab hf hc, (lok_t hab.le hf hc).2⟩
+    Dolzina f a b (∫ x in a..b, √(1 + f' x ^ 2)) ∧ √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ ∫ x in a..b, √(1 + f' x ^ 2) ∧
+    ∀ (g : ℝ → ℝ) (u v L : ℝ), u < v → Dolzina g u v L → √((v - u) ^ 2 + (g v - g u) ^ 2) ≤ L :=
+  ⟨lok_p hab hf hc, (lok_t hab.le hf hc).2, fun _ _ _ _ h hL => tetiva h hL⟩
 
 example := povzetek_lok (f := fun x => x) (f' := fun _ => 1) zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const
 
@@ -919,16 +963,13 @@ theorem izpit_lok {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hf : ∀ x ∈
 
 example := izpit_lok (f := fun x => x) (f' := fun _ => 1) zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const
 
-/-- Lok in tetiva.
+/-- Lok in tetiva za vsako funkcijo, ki ima dolžino loka (odvedljivost ni potrebna).
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#izpit-tetiva
 besedilo: »da je lok vsaj tako dolg kot tetiva in da je $L \ge b - a$.« -/
-theorem izpit_tetiva {f f' : ℝ → ℝ} {a b L : ℝ} (hab : a < b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f' x) x) (hc : ContinuousOn f' (Icc a b)) (hL : Dolzina f a b L) :
-    √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ L ∧ b - a ≤ L := by
-  rw [hL.unique (lok_p hab hf hc)]
-  exact ⟨(lok_t hab.le hf hc).2, (lok_t hab.le hf hc).1⟩
+theorem izpit_tetiva {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b) (hL : Dolzina f a b L) : √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ L ∧ b - a ≤ L :=
+  ⟨tetiva hab hL, (le_sqrt_of_sq_le (by nlinarith [sq_nonneg (f b - f a)])).trans (tetiva hab hL)⟩
 
-example := izpit_tetiva (f := fun x => x) (f' := fun _ => 1) zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const
-  (lok_p zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const)
+example := izpit_tetiva (f := fun x => x) zero_lt_one (lok_p zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const)
 
 /-! ## Naloga 1 -/
 
@@ -1246,10 +1287,12 @@ example := natancno_lok (f := fun x => x) (f' := fun _ => 1) zero_lt_one (fun x 
 
 /-! ## Preveri se -/
 
-/-- Določeni integral je ploščina pri f ≥ 0; kosi pod osjo so negativni.
+/-- Kos pod osjo prispeva negativno: integral je nasprotna vrednost integrala |f|, torej ≤ 0.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#kviz-1
 besedilo: »Kosi pod osjo prispevajo negativno.« -/
-theorem kviz_1 {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (h : ∀ x ∈ Icc a b, f x ≤ 0) : ∫ x in a..b, f x ≤ 0 := by
+theorem kviz_1 {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (h : ∀ x ∈ Icc a b, f x ≤ 0) :
+    ∫ x in a..b, f x = -∫ x in a..b, |f x| ∧ ∫ x in a..b, f x ≤ 0 := by
+  refine ⟨sinus.1 f a b hab h, ?_⟩
   rw [sinus.1 f a b hab h]
   exact neg_nonpos.2 (intervalIntegral.integral_nonneg hab fun x _ => abs_nonneg _)
 
@@ -1343,14 +1386,26 @@ theorem kviz_4 : √((1 - 0) ^ 2 + (1 - 0) ^ 2) = √2 ∧ |√2 - 1.41| < 0.005
   convert this using 1
   exact intervalIntegral.integral_congr fun x _ => by congr 1; ring
 
-/-- Daljica je najkrajša med grafi zvezno odvedljivih funkcij z danima krajiščema.
+/-- Daljica je najkrajša pot: vsaka krivulja γ v ravnini od P = γ(a) do Q = γ(b) je dolga vsaj |PQ|, daljica pa natanko |PQ|; enako za graf funkcije.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#kviz-4a
 besedilo: »Daljica je najkrajša pot med točkama, zato ne more biti daljša od nobene krivulje.« -/
-theorem kviz_4a {f f' : ℝ → ℝ} {a b L : ℝ} (hab : a < b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f' x) x) (hc : ContinuousOn f' (Icc a b)) (hL : Dolzina f a b L) :
-    √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ L := (izpit_tetiva hab hf hc hL).1
+theorem kviz_4a : (∀ (γ : ℝ → EuclideanSpace ℝ (Fin 2)) (a b : ℝ), a ≤ b → edist (γ a) (γ b) ≤ eVariationOn γ (Icc a b)) ∧
+    (∀ P Q : EuclideanSpace ℝ (Fin 2), eVariationOn (fun t : ℝ => P + t • (Q - P)) (Icc 0 1) = edist P Q) ∧
+    ∀ (f : ℝ → ℝ) (a b L : ℝ), a < b → Dolzina f a b L → √((b - a) ^ 2 + (f b - f a) ^ 2) ≤ L := by
+  have k : ∀ (γ : ℝ → EuclideanSpace ℝ (Fin 2)) (a b : ℝ), a ≤ b → edist (γ a) (γ b) ≤ eVariationOn γ (Icc a b) := fun γ a b h =>
+    eVariationOn.edist_le γ (left_mem_Icc.2 h) (right_mem_Icc.2 h)
+  refine ⟨k, fun P Q => le_antisymm ?_ ?_, fun f a b L h hL => tetiva h hL⟩
+  · have h1 : LipschitzWith (nndist P Q) fun t : ℝ => P + t • (Q - P) := LipschitzWith.of_dist_le_mul fun s t => by
+      rw [dist_add_left, dist_eq_norm, ← sub_smul, norm_smul, coe_nndist, dist_eq_norm P Q, norm_sub_rev P Q, dist_eq_norm, mul_comm]
+    have h2 := (h1.lipschitzOnWith (s := Icc 0 1)).comp_eVariationOn_le (g := fun t : ℝ => t) (s := Icc 0 1) fun _ h => h
+    have h3 := (monotone_id.monotoneOn (Icc (0 : ℝ) 1)).eVariationOn_eq (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one)
+    rw [inter_self] at h3
+    refine h2.trans ((mul_le_mul_right h3.le _).trans ?_)
+    rw [show id (1 : ℝ) - id 0 = 1 by norm_num, ENNReal.ofReal_one, mul_one, edist_nndist]
+  · simpa using k (fun t : ℝ => P + t • (Q - P)) 0 1 zero_le_one
 
-example := kviz_4a (f := fun x => x) (f' := fun _ => 1) zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const
-  (lok_p zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const)
+example := kviz_4a.1 (fun t => EuclideanSpace.single 0 (t ^ 2)) 0 1 zero_le_one
+example := kviz_4a.2.2 (fun x => x) 0 1 _ zero_lt_one (lok_p zero_lt_one (fun x _ => hasDerivAt_id' x) continuousOn_const)
 
 /-- Košček kot hipotenuza.
 trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#kviz-5

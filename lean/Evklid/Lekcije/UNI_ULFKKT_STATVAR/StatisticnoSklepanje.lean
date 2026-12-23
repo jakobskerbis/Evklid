@@ -6,8 +6,9 @@ Model: `Zvezna P X f` je zvezna slučajna spremenljivka z gostoto f; X̄ ~ N(μ,
 kvadratov odmikov, s² = SK/(n − 1). Kvantil z je število s Φ(z) = 1 − α/2; vrednost z₀,₉₇₅ = 1,960 je dokazana z mejo, kvantili
 Studentove porazdelitve so dani podatki. Enote so izpuščene, odstotki so deleži. Približki imajo mejo polovice zadnjega mesta
 (ali manjšo), razen kjer izrek pove drugače; pri korakih z zaokroženimi vmesnimi vrednostmi sta dokazana korak in natančni rezultat.
-Ni v Leanu: zgodovina, risbe, analogije, razlage pomena in navodila; da je povprečje normalnih meritev normalno, centralni limitni
-izrek; Gossetov izrek in Studentova porazdelitev (tabela kvantilov, simetrija, limita n → ∞, interval kot izjava o verjetnosti
+Ni v Leanu: zgodovina, risbe, analogije, razlage pomena in navodila; da je povprečje normalnih meritev normalno (dokazano v
+`UNI_ULFKKT_MAT.VerjetnostInStatistika`, `naloga1_normalnost`; tu je predpostavka `Povp`), centralni limitni izrek; da je 99 % interval
+širši od 95 % (primerjava kvantilov t); Gossetov izrek in Studentova porazdelitev (tabela kvantilov, simetrija, limita n → ∞, interval kot izjava o verjetnosti
 pri neznanem σ); približni interval za delež; definicije domnev, napak, p-vrednosti in moči; p-vrednost pri t-testu (p < 0,01);
 trditev, da manjši α poveča β; parni test je boljši od primerjave neodvisnih vzorcev.
 -/
@@ -624,18 +625,46 @@ theorem pivot {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityM
   nor_std (se_poz σ hσ n hn) h
 example := pivot mM _ 9.79 0.05 25 (by norm_num) (by norm_num) zM
 
-/-- Kvantil: P(−z ≤ Z ≤ z) = 1 − α; z₀,₉₇₅ = 1,960 (Φ(1,960) = 0,975 na štiri decimalke).
+/-- Pomožno: Φ je zvezna.
+pomozno -/
+theorem Fi_zv : Continuous Fi := by
+  have e : F mS (fun x => x) = Fi := funext fun z => zS.porazdelitvena z
+  exact e ▸ zS.F_zvezna
+
+/-- Pomožno: Φ je injektivna (gostota je pozitivna).
+pomozno -/
+theorem Fi_inj : Function.Injective Fi := by
+  have k : ∀ a b, a < b → Fi a < Fi b := fun a b h => by
+    have h1 : Fi b - Fi a = ∫ u in a..b, fnor 0 1 u :=
+      intervalIntegral.integral_Iic_sub_Iic (fnor_int 0 1 one_pos).integrableOn (fnor_int 0 1 one_pos).integrableOn
+    have h2 := intervalIntegral.intervalIntegral_pos_of_pos ((fnor_int 0 1 one_pos).intervalIntegrable (a := a) (b := b))
+      (fnor_poz 0 1 one_pos) h
+    linarith
+  exact StrictMono.injective fun a b h => k a b h
+
+/-- Pomožno: kvantil 0,975 je natanko eden in na tri decimalke 1,960.
+pomozno -/
+theorem kvantil_0975 : ∃ q, |q - 1.960| < 0.0005 ∧ ∀ y, Fi y = 0.975 ↔ y = q := by
+  have h1 : 0.97 < Fi 1.9595 ∧ Fi 1.9595 < 0.975 := by
+    refine Fi_meje 9 _ _ _ ?_ ?_ ?_ ?_ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
+  have h2 : 0.975 < Fi 1.9605 ∧ Fi 1.9605 < 0.98 := by
+    refine Fi_meje 9 _ _ _ ?_ ?_ ?_ ?_ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
+  obtain ⟨z, _, hz⟩ := intermediate_value_Icc (by norm_num : (1.9595 : ℝ) ≤ 1.9605) Fi_zv.continuousOn ⟨h1.2.le, h2.1.le⟩
+  obtain ⟨a, b⟩ := Fi_obrat z 0.975 _ _ hz h1.2 h2.1
+  exact ⟨z, by rw [abs_lt]; constructor <;> linarith, fun y => by rw [← hz]; exact Fi_inj.eq_iff⟩
+
+/-- Kvantil: P(−z ≤ Z ≤ z) = 1 − α; edina rešitev enačbe Φ(q) = 0,975 je na tri decimalke z₀,₉₇₅ = 1,960.
 trditev: UNI-ULFKKT-STATVAR/statisticno-sklepanje#kvantil
 besedilo: »kvantil standardne normalne porazdelitve ($\Phi(z_{1-\alpha/2}) = 1 - \alpha/2$; pri $\alpha = 0{,}05$ je $z_{0{,}975} = 1{,}960$). Potem $P(-z_{1-\alpha/2} \leq Z \leq z_{1-\alpha/2}) = 1 - \alpha$« -/
 theorem kvantil {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (Z : Ω → ℝ) (h : Zvezna P Z (fnor 0 1))
     (α z : ℝ) (hz : 0 ≤ z) (hq : Fi z = 1 - α / 2) : P.real {ω | -z ≤ Z ω ∧ Z ω ≤ z} = 1 - α ∧ (1 - 0.05 / 2 : ℝ) = 0.975 ∧
-    |Fi 1.960 - 0.975| < 0.00005 := by
+    |Fi 1.960 - 0.975| < 0.00005 ∧ ∃ q, |q - 1.960| < 0.0005 ∧ ∀ y, Fi y = 0.975 ↔ y = q := by
   have h1 := nor_pas one_pos h z hz
   have := Fi_196
   rw [mul_one, zero_sub, zero_add] at h1
-  exact ⟨by rw [h1, hq]; ring, by norm_num, by rw [show (1.960 : ℝ) = 1.96 by norm_num, abs_lt]; constructor <;> linarith⟩
+  exact ⟨by rw [h1, hq]; ring, by norm_num, by rw [show (1.960 : ℝ) = 1.96 by norm_num, abs_lt]; constructor <;> linarith, kvantil_0975⟩
 example := kvantil mS (fun x => x) zS
-  (2 * (1 - Fi 0)) 0 le_rfl (by ring)
+  (2 * (1 - Fi 1.96)) 1.96 (by norm_num) (by ring)
 
 /-- Interval zaupanja pri znanem σ.
 trditev: UNI-ULFKKT-STATVAR/statisticno-sklepanje#interval-z
@@ -648,7 +677,7 @@ theorem interval_z {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabi
   rw [← abs_le]; exact dual _ _ _ _ (se_poz σ hσ n hn)
 example := interval_z mM _ 9.79 0.05 25 (by norm_num) (by norm_num) zM (2 * (1 - Fi 0)) 0 le_rfl (by ring)
 
-/-- Tabela: vrstica ∞ je normalni kvantil 1,960.
+/-- Tabela: vrstica ∞ je normalni kvantil 1,960 (Φ(1,960) = 0,975 na štiri decimalke; obrat je v `kvantil`).
 trditev: UNI-ULFKKT-STATVAR/statisticno-sklepanje#tabela-neskoncno
 besedilo: »| $\infty$ | $1{,}960$ |« -/
 theorem tabela_neskoncno : |Fi 1.960 - 0.975| < 0.00005 := by
@@ -830,7 +859,7 @@ noncomputable def se3 : ℝ := √(SK g / 11) / √12
 
 /-- Pomožno: meje standardne napake.
 pomozno -/
-theorem se3_meje : 0.007212 < se3 ∧ se3 < 0.007213 := by
+theorem se3_meje : 0.0072125 < se3 ∧ se3 < 0.0072126 := by
   rw [se3, g_racun.2.2, ← Real.sqrt_div (by norm_num)]
   exact ⟨Real.lt_sqrt_of_sq_lt (by norm_num), by rw [Real.sqrt_lt' (by norm_num)]; norm_num⟩
 
@@ -869,16 +898,17 @@ theorem primer3_napaka : |√12 - 3.464| < 0.0005 ∧ |(0.0250 / 3.464 : ℝ) - 
 
 /-- Pomožno: meje testne statistike.
 pomozno -/
-theorem t3_meje : -3.236 < (pov g - 9.81) / se3 ∧ (pov g - 9.81) / se3 < -3.234 := by
+theorem t3_meje : -3.2352 < (pov g - 9.81) / se3 ∧ (pov g - 9.81) / se3 < -3.235 := by
   have h := se3_meje
   have h0 : 0 < se3 := by linarith
   rw [g_racun.2.1, lt_div_iff₀ h0, div_lt_iff₀ h0]
   constructor <;> linarith
 
-/-- Primer 3: testna statistika.
+/-- Primer 3: testna statistika. Natančni t = −3,2351… se zaokroži na −3,24; količnik zaokroženih vrednosti iz citata je
+−3,2316 ≈ −3,23, zato je zanj meja 0,01.
 trditev: UNI-ULFKKT-STATVAR/statisticno-sklepanje#primer3-t
 besedilo: »Testna statistika: $t \approx (9{,}7867 - 9{,}81)/0{,}00721 \approx -3{,}24$.« -/
-theorem primer3_t : |((9.7867 - 9.81) / 0.00721 : ℝ) - -3.24| < 0.01 ∧ |(pov g - 9.81) / se3 - -3.24| < 0.01 := by
+theorem primer3_t : |((9.7867 - 9.81) / 0.00721 : ℝ) - -3.24| < 0.01 ∧ |(pov g - 9.81) / se3 - -3.24| < 0.005 := by
   have h := t3_meje
   refine ⟨by rw [abs_lt]; norm_num, ?_⟩
   rw [abs_lt]; constructor <;> linarith

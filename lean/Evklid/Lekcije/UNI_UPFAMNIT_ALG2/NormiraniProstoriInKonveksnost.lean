@@ -5,9 +5,9 @@ Model: vektorji so `Fin n → ℝ`, norme ‖·‖₁, ‖·‖₂, ‖·‖_∞
 norme (z N x ≥ 0). `Konv K` je definicija konveksnosti iz lekcije. `Ind N A c` pomeni, da je c največja vrednost razmerij N(Ax)/N(x), x ≠ 0 (inducirana
 norma ‖A‖ = c). `LV A l`: l je lastna vrednost, `frob` je Frobeniusova norma, `Ro φ` zasuk za φ v ravnini, `R3 φ` okrog tretje osi. Kot zasuka φ je v
 radianih, enote (km, m, kotne sekunde) so izpuščene.
-Ni v Leanu: zgodbe (taksi, sonda, teleskop, satelit), slike in opisi oblik (oktaeder, kocka, polosi elipse), obstoj maksimuma v definiciji
-inducirane norme za poljubno normo, ekvivalentnost poljubnih norm in konvergenca, izrek, da paralelogramsko pravilo zadošča za skalarni produkt,
-razvrstitev izometrij prostora z det = −1 in zapis vsake rotacije prostora v osni bazi, približek 135,6° (dokazan je cos φ = −5/7), besedila nalog.
+Zasuk prostora okrog osi v je `P * R3 φ * Pᵀ`, kjer je P ortogonalna, njen tretji stolpec pa ima smer v; »krog« pri uniji je krog s polno notranjostjo.
+Ni v Leanu: zgodbe (taksi, sonda, teleskop, satelit), slike in opisi oblik v prostoru (oktaeder, kocka), približek 135,6° (dokazan je cos φ = −5/7),
+da rotacija ohrani in zrcaljenje obrne smer obhoda, besedila nalog.
 -/
 module
 
@@ -19,14 +19,10 @@ namespace Evklid.Lekcije.UNI_UPFAMNIT_ALG2.NormiraniProstoriInKonveksnost
 
 open Matrix
 
-/-- Dolžina vektorja, √(x · x). -/
-noncomputable def dol {n : ℕ} (x : Fin n → ℝ) : ℝ := √(x ⬝ᵥ x)
 /-- Kvadratna forma x ↦ xᵀAx. -/
 def forma {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ := x ⬝ᵥ (A *ᵥ x)
 /-- Število l je lastna vrednost matrike A. -/
 def LV {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (l : ℝ) : Prop := ∃ v : Fin n → ℝ, v ≠ 0 ∧ A *ᵥ v = l • v
-/-- Forma matrike A je pozitivno definitna. -/
-def PD {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop := ∀ x : Fin n → ℝ, x ≠ 0 → 0 < forma A x
 
 /-! ## Pomožni izreki -/
 
@@ -60,19 +56,6 @@ theorem spekter {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) :
   · have := hA.spectral_theorem
     rw [Unitary.conjStarAlgAut_apply, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] at this
     exact this
-/-- Pomožno: iz A = QDQᵀ sledi QᵀAQ = D in obratno.
-pomozno -/
-theorem diag {n : ℕ} {Q A : Matrix (Fin n) (Fin n) ℝ} {d : Fin n → ℝ} (h : Qᵀ * Q = 1) :
-    A = Q * diagonal d * Qᵀ ↔ Qᵀ * A * Q = diagonal d := by
-  have h' : Q * Qᵀ = 1 := mul_eq_one_comm.1 h
-  constructor
-  · rintro rfl
-    calc Qᵀ * (Q * diagonal d * Qᵀ) * Q = (Qᵀ * Q) * diagonal d * (Qᵀ * Q) := by simp only [Matrix.mul_assoc]
-      _ = diagonal d := by rw [h, Matrix.one_mul, Matrix.mul_one]
-  · intro h1
-    calc A = (Q * Qᵀ) * A * (Q * Qᵀ) := by rw [h', Matrix.one_mul, Matrix.mul_one]
-      _ = Q * (Qᵀ * A * Q) * Qᵀ := by simp only [Matrix.mul_assoc]
-      _ = Q * diagonal d * Qᵀ := by rw [h1]
 /-- Pomožno: stolpci matrike Q so lastni vektorji.
 pomozno -/
 theorem stolpci {n : ℕ} {Q A : Matrix (Fin n) (Fin n) ℝ} {d : Fin n → ℝ} (h : Qᵀ * Q = 1) (hA : A = Q * diagonal d * Qᵀ) (i : Fin n) :
@@ -109,66 +92,6 @@ pomozno -/
 theorem ohr' {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℝ} (h : Qᵀ * Q = 1) (x : Fin n → ℝ) : (Qᵀ *ᵥ x) ⬝ᵥ (Qᵀ *ᵥ x) = x ⬝ᵥ x := by
   have h' : Qᵀᵀ * Qᵀ = 1 := by rw [Matrix.transpose_transpose]; exact mul_eq_one_comm.1 h
   exact ohr h' x x
-/-- Pomožno: definitnost in lastne vrednosti.
-pomozno -/
-theorem pd_lv {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : PD A ↔ ∀ l, LV A l → 0 < l := by
-  constructor
-  · rintro hp l ⟨v, hv, h1⟩
-    have h2 := hp v hv
-    rw [forma, h1, dotProduct_smul, smul_eq_mul] at h2
-    exact (mul_pos_iff_of_pos_right (dpos hv)).1 h2
-  · intro hl x hx
-    obtain ⟨Q, d, hQ, hA⟩ := spekter A h
-    rw [glavne hA]
-    have hd : ∀ i, 0 < d i := fun i => hl _ (lv_diag hQ hA i)
-    have hu : Qᵀ *ᵥ x ≠ 0 := fun h0 => by
-      have := ohr' hQ x
-      rw [h0, dotProduct_zero] at this; exact (dpos hx).ne this
-    obtain ⟨i, hi⟩ := Function.ne_iff.1 hu
-    refine Finset.sum_pos' (fun j _ => mul_nonneg (hd j).le (sq_nonneg _)) ⟨i, Finset.mem_univ i, mul_pos (hd i) ?_⟩
-    exact lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 hi).symm
-/-- Pomožno: kompleksna lastna vrednost realne simetrične matrike (zA pomeni konjugirani vektor).
-pomozno -/
-theorem kompl {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) (l : ℂ) (z : Fin n → ℂ) (hz : z ≠ 0)
-    (h1 : A.map Complex.ofReal *ᵥ z = l • z) :
-    star (star z ⬝ᵥ (A.map Complex.ofReal *ᵥ z)) = star z ⬝ᵥ (A.map Complex.ofReal *ᵥ z) ∧
-    star z ⬝ᵥ (A.map Complex.ofReal *ᵥ z) = star (A.map Complex.ofReal *ᵥ z) ⬝ᵥ z ∧
-    star z ⬝ᵥ (A.map Complex.ofReal *ᵥ z) = l * (star z ⬝ᵥ z) ∧
-    star (A.map Complex.ofReal *ᵥ z) ⬝ᵥ z = star l * (star z ⬝ᵥ z) ∧
-    star z ⬝ᵥ z = ((∑ i, ‖z i‖ ^ 2 : ℝ) : ℂ) ∧ 0 < ∑ i, ‖z i‖ ^ 2 ∧ star l = l ∧ l.im = 0 := by
-  have hH : (A.map Complex.ofReal)ᴴ = A.map Complex.ofReal := by
-    ext i j
-    simp only [Matrix.conjTranspose_apply, Matrix.map_apply, Complex.star_def, Complex.conj_ofReal]
-    rw [← Matrix.transpose_apply A, h]
-  have e1 : star z ⬝ᵥ (A.map Complex.ofReal *ᵥ z) = star (A.map Complex.ofReal *ᵥ z) ⬝ᵥ z := by
-    rw [Matrix.star_mulVec, hH, Matrix.dotProduct_mulVec]
-  have e2 : star z ⬝ᵥ (A.map Complex.ofReal *ᵥ z) = l * (star z ⬝ᵥ z) := by rw [h1, dotProduct_smul, smul_eq_mul]
-  have e3 : star (A.map Complex.ofReal *ᵥ z) ⬝ᵥ z = star l * (star z ⬝ᵥ z) := by rw [h1, star_smul, smul_dotProduct, smul_eq_mul]
-  have e4 : star z ⬝ᵥ z = ((∑ i, ‖z i‖ ^ 2 : ℝ) : ℂ) := by
-    rw [dotProduct]; push_cast
-    exact Finset.sum_congr rfl fun i _ => by
-      rw [Pi.star_apply, Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]; push_cast; rfl
-  have e5 : 0 < ∑ i, ‖z i‖ ^ 2 := by
-    obtain ⟨i, hi⟩ := Function.ne_iff.1 hz
-    have hi' : 0 < ‖z i‖ := norm_pos_iff.2 hi
-    exact Finset.sum_pos' (fun j _ => sq_nonneg _) ⟨i, Finset.mem_univ i, by positivity⟩
-  have e6 : star l = l := by
-    have h3 : star l * (star z ⬝ᵥ z) = l * (star z ⬝ᵥ z) := by rw [← e3, ← e1, e2]
-    refine mul_right_cancel₀ ?_ h3
-    rw [e4]; exact_mod_cast e5.ne'
-  refine ⟨?_, e1, e2, e3, e4, e5, e6, Complex.conj_eq_iff_im.1 e6⟩
-  have e7 : star (star z ⬝ᵥ z) = star z ⬝ᵥ z := by rw [e4, Complex.star_def, Complex.conj_ofReal]
-  rw [e2, star_mul', e6, e7]
-/-- Pomožno: pravokotnost lastnih vektorjev.
-pomozno -/
-theorem prav {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) (l m : ℝ) (x y : Fin n → ℝ) (hx : A *ᵥ x = l • x) (hy : A *ᵥ y = m • y) :
-    l * (x ⬝ᵥ y) = (A *ᵥ x) ⬝ᵥ y ∧ (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) ∧ x ⬝ᵥ (A *ᵥ y) = m * (x ⬝ᵥ y) ∧
-    (l - m) * (x ⬝ᵥ y) = 0 ∧ (l ≠ m → x ⬝ᵥ y = 0) := by
-  have e1 : l * (x ⬝ᵥ y) = (A *ᵥ x) ⬝ᵥ y := by rw [hx, smul_dotProduct, smul_eq_mul]
-  have e2 : (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) := by rw [prest, h]
-  have e3 : x ⬝ᵥ (A *ᵥ y) = m * (x ⬝ᵥ y) := by rw [hy, dotProduct_smul, smul_eq_mul]
-  have e4 : (l - m) * (x ⬝ᵥ y) = 0 := by rw [sub_mul, e1, e2, e3, sub_self]
-  exact ⟨e1, e2, e3, e4, fun hh => (mul_eq_zero.1 e4).resolve_left (sub_ne_zero.2 hh)⟩
 /-- Pomožno: lastna vrednost je ničla determinante.
 pomozno -/
 theorem lv_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (l : ℝ) : LV A l ↔ (A - l • (1 : Matrix (Fin n) (Fin n) ℝ)).det = 0 := by
@@ -178,11 +101,6 @@ theorem lv_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (l : ℝ) : LV A l ↔
 pomozno -/
 theorem dt2 (a b c d l : ℝ) : (!![a, b; c, d] - l • (1 : Matrix (Fin 2) (Fin 2) ℝ)).det = (a - l) * (d - l) - b * c := by
   simp [Matrix.det_fin_two]
-/-- Pomožno.
-pomozno -/
-theorem dt3 (a b c d e f g h k l : ℝ) : (!![a, b, c; d, e, f; g, h, k] - l • (1 : Matrix (Fin 3) (Fin 3) ℝ)).det =
-    (a - l) * ((e - l) * (k - l) - f * h) - b * (d * (k - l) - f * g) + c * (d * h - (e - l) * g) := by
-  simp [Matrix.det_fin_three]; ring
 /-- Pomožno.
 pomozno -/
 theorem mv2 (a b c d x y : ℝ) : !![a, b; c, d] *ᵥ ![x, y] = ![a * x + b * y, c * x + d * y] := by
@@ -205,14 +123,6 @@ theorem f2 (a b c d x y : ℝ) : forma !![a, b; c, d] ![x, y] = a * x ^ 2 + (b +
   rw [forma, mv2, dp2]; ring
 /-- Pomožno.
 pomozno -/
-theorem f3 (a b c d e f g h k x y z : ℝ) : forma !![a, b, c; d, e, f; g, h, k] ![x, y, z] =
-    a * x ^ 2 + e * y ^ 2 + k * z ^ 2 + (b + d) * x * y + (f + h) * y * z + (c + g) * x * z := by
-  rw [forma, mv3, dp3]; ring
-/-- Pomožno.
-pomozno -/
-theorem sm2 (a b t : ℝ) : t • ![a, b] = ![t * a, t * b] := by simp
-/-- Pomožno.
-pomozno -/
 theorem sm3 (a b c t : ℝ) : t • ![a, b, c] = ![t * a, t * b, t * c] := by simp
 /-- Pomožno.
 pomozno -/
@@ -228,72 +138,8 @@ pomozno -/
 theorem vek3 (x : Fin 3 → ℝ) : x = ![x 0, x 1, x 2] := by ext i; fin_cases i <;> rfl
 /-- Pomožno.
 pomozno -/
-theorem nn2 (x y : ℝ) : ![x, y] ≠ 0 ↔ ¬ (x = 0 ∧ y = 0) := by
-  rw [show (0 : Fin 2 → ℝ) = ![0, 0] by ext i; fin_cases i <;> rfl, ne_eq, en2]
-/-- Pomožno.
-pomozno -/
 theorem nn3 (x y z : ℝ) : ![x, y, z] ≠ 0 ↔ ¬ (x = 0 ∧ y = 0 ∧ z = 0) := by
   rw [show (0 : Fin 3 → ℝ) = ![0, 0, 0] by ext i; fin_cases i <;> rfl, ne_eq, en3]
-/-- Pomožno: Sylvester za n = 2.
-pomozno -/
-theorem syl2 (a b c : ℝ) : PD !![a, b; b, c] ↔ 0 < a ∧ 0 < a * c - b ^ 2 := by
-  constructor
-  · intro h
-    have h1 := h ![1, 0] (by rw [nn2]; norm_num)
-    rw [f2] at h1
-    have ha : 0 < a := by linarith
-    have h2 := h ![-b, a] (by rw [nn2]; exact fun hh => ha.ne' hh.2)
-    rw [f2] at h2
-    refine ⟨ha, (mul_pos_iff_of_pos_left ha).1 ?_⟩
-    linarith
-  · rintro ⟨ha, hd⟩ x hx
-    rw [vek2 x] at hx ⊢
-    rw [f2]; rw [nn2] at hx
-    have h1 : 0 < a * (a * x 0 ^ 2 + (b + b) * x 0 * x 1 + c * x 1 ^ 2) := by
-      have e : a * (a * x 0 ^ 2 + (b + b) * x 0 * x 1 + c * x 1 ^ 2) = (a * x 0 + b * x 1) ^ 2 + (a * c - b ^ 2) * x 1 ^ 2 := by ring
-      rw [e]
-      by_cases hy : x 1 = 0
-      · have hx0 : x 0 ≠ 0 := fun h0 => hx ⟨h0, hy⟩
-        rw [hy]; have := mul_ne_zero ha.ne' hx0
-        have : 0 < (a * x 0) ^ 2 := by positivity
-        linarith
-      · have : 0 < x 1 ^ 2 := by positivity
-        have := mul_pos hd this
-        linarith [sq_nonneg (a * x 0 + b * x 1)]
-    exact (mul_pos_iff_of_pos_left ha).1 h1
-/-- Pomožno: kriterij z determinanto in sledjo.
-pomozno -/
-theorem pd2 (a b c : ℝ) : PD !![a, b; b, c] ↔ 0 < a * c - b ^ 2 ∧ 0 < a + c := by
-  rw [syl2]
-  constructor
-  · rintro ⟨ha, hd⟩
-    have : 0 < a * c := by nlinarith [sq_nonneg b]
-    have hc := (mul_pos_iff_of_pos_left ha).1 this
-    exact ⟨hd, by linarith⟩
-  · rintro ⟨hd, hs⟩
-    refine ⟨?_, hd⟩
-    by_contra ha
-    have h1 : 0 < a * c := by nlinarith [sq_nonneg b]
-    nlinarith
-/-- Pomožno: polosi elipse.
-pomozno -/
-theorem elipsa (p q c u v : ℝ) (hp : 0 < p) (hq : 0 < q) (hc : 0 < c) :
-    p * u ^ 2 + q * v ^ 2 = c ↔ (u / √(c / p)) ^ 2 + (v / √(c / q)) ^ 2 = 1 := by
-  rw [div_pow, div_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
-  field_simp
-/-- Pomožno: normirani stolpci (1, 1, 1), (1, −1, 0), (1, 1, −2).
-pomozno -/
-theorem qrst (r s t : ℝ) (hr : r ^ 2 = 1 / 3) (hs : s ^ 2 = 1 / 2) (ht : t ^ 2 = 1 / 6) :
-    !![r, s, t; r, -s, t; r, 0, -2 * t]ᵀ * !![r, s, t; r, -s, t; r, 0, -2 * t] = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_succ] <;> first | ring1 | linear_combination 3 * hr | linear_combination 2 * hs | linear_combination 6 * ht
-/-- Pomožno: 1/√k.
-pomozno -/
-theorem kor (k : ℝ) (hk : 0 < k) : (1 / √k) ^ 2 = 1 / k := by
-  rw [div_pow, one_pow, Real.sq_sqrt hk.le]
-/-- Pomožno: a² = 1.
-pomozno -/
-theorem kv1 {a : ℝ} (h : a ^ 2 = 1) : a = 1 ∨ a = -1 := mul_self_eq_one_iff.1 (by rw [← sq]; exact h)
 
 
 /-- Pomožno: lastni vrednosti matrike 2 × 2 iz vsote in produkta.
@@ -679,15 +525,84 @@ theorem krogla_ocena {V : Type*} [AddCommGroup V] [Module ℝ V] (N : V → ℝ)
 example := krogla_ocena (n1 (n := 2)) (nor1 2) 0 0 0 le_rfl zero_le_one (by rw [((nor1 2).nic 0).2 rfl]; exact zero_le_one)
   (by rw [((nor1 2).nic 0).2 rfl]; exact zero_le_one)
 
+/-- Presek poljubne družine konveksnih množic je konveksen; unija v splošnem ni.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#presek
+besedilo: »Presek konveksnih množic je spet konveksen; unija pa v splošnem ni.« -/
+theorem presek {V : Type*} [AddCommGroup V] [Module ℝ V] {ι : Type*} (K : ι → Set V) (h : ∀ i, Konv (K i)) : Konv (⋂ i, K i) ∧
+    ∃ A B : Set ℝ, Konv A ∧ Konv B ∧ ¬ Konv (A ∪ B) := by
+  refine ⟨fun x hx y hy t h0 h1 => Set.mem_iInter.2 fun i => h i x (Set.mem_iInter.1 hx i) y (Set.mem_iInter.1 hy i) t h0 h1, {0}, {1}, ?_, ?_, fun h => ?_⟩
+  · rintro x rfl y rfl t - -; simp
+  · rintro x rfl y rfl t - -; simp
+  · have := h 0 (by simp) 1 (by simp) (1 / 2) (by norm_num) (by norm_num)
+    norm_num at this
+
+example := presek (fun i : Fin 2 => if i = 0 then {x : Fin 2 → ℝ | n1 x ≤ 1} else {x | ni x ≤ 1}) (fun i => by
+  fin_cases i <;> simp [krogla (nor1 2), krogla (nori 2)])
+
+/-- Pomožno: vsaka norma na ℝⁿ je zvezna.
+pomozno -/
+theorem zvezna {n : ℕ} {N : (Fin n → ℝ) → ℝ} (hN : Norma N) : Continuous N := by
+  have h : ConvexOn ℝ Set.univ N := ⟨convex_univ, fun x _ y _ a b ha hb hab => by
+    have := hN.tri (a • x) (b • y)
+    rwa [hN.hom, hN.hom, abs_of_nonneg ha, abs_of_nonneg hb] at this⟩
+  exact continuousOn_univ.1 (h.continuousOn isOpen_univ)
+
+/-- Kroga s središčema a, b in polmeroma r, s sta konveksna; če sta disjunktna, njuna unija ni konveksna.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#unija
+besedilo: »*Preverba:* je konveksna unija dveh disjunktnih krogov? (Ne, daljica med njima gre ven.)« -/
+theorem unija (a b : Fin 2 → ℝ) (r s : ℝ) (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (h : Disjoint {x : Fin 2 → ℝ | n2 (x - a) ≤ r} {x : Fin 2 → ℝ | n2 (x - b) ≤ s}) :
+    Konv {x : Fin 2 → ℝ | n2 (x - a) ≤ r} ∧ Konv {x : Fin 2 → ℝ | n2 (x - b) ≤ s} ∧
+    ¬ Konv ({x : Fin 2 → ℝ | n2 (x - a) ≤ r} ∪ {x : Fin 2 → ℝ | n2 (x - b) ≤ s}) := by
+  have k : ∀ (c : Fin 2 → ℝ) (q : ℝ), Konv {x : Fin 2 → ℝ | n2 (x - c) ≤ q} := by
+    intro c q x hx y hy t h0 h1
+    simp only [Set.mem_ofPred_eq] at hx hy ⊢
+    have e : t • x + (1 - t) • y - c = t • (x - c) + (1 - t) • (y - c) := by module
+    have := konv_n (nor2 2) (x - c) (y - c) t h0 h1
+    rw [e]
+    nlinarith [mul_le_mul_of_nonneg_left hx h0, mul_le_mul_of_nonneg_left hy (sub_nonneg.2 h1)]
+  have z : ∀ (c : Fin 2 → ℝ) (q : ℝ), IsClosed {x : Fin 2 → ℝ | n2 (x - c) ≤ q} := fun c q =>
+    isClosed_le ((zvezna (nor2 2)).comp (continuous_id.sub continuous_const)) continuous_const
+  have o : ∀ (c : Fin 2 → ℝ) (q : ℝ), 0 ≤ q → c ∈ {x : Fin 2 → ℝ | n2 (x - c) ≤ q} := fun c q hq => by
+    rw [Set.mem_ofPred_eq, sub_self, ((nor2 2).nic 0).2 rfl]; exact hq
+  refine ⟨k a r, k b s, fun hU => ?_⟩
+  have p := isPreconnected_closed_iff.1 ((konveksna _).2.1 hU).isPreconnected _ _ (z a r) (z b s) subset_rfl
+    ⟨a, Or.inl (o a r hr), o a r hr⟩ ⟨b, Or.inr (o b s hs), o b s hs⟩
+  obtain ⟨x, -, hx⟩ := p
+  exact Set.disjoint_left.1 h hx.1 hx.2
+
+/-- Pomožno: kroga s polmerom 1 okrog (2, 0) in (−2, 0) sta disjunktna.
+pomozno -/
+theorem kroga : Disjoint {x : Fin 2 → ℝ | n2 (x - ![2, 0]) ≤ 1} {x : Fin 2 → ℝ | n2 (x - ![-2, 0]) ≤ 1} := by
+  rw [Set.disjoint_left]
+  intro x hx hy
+  have a := (ni_ge _ 0).trans ((veriga _).1.trans hx)
+  have b := (ni_ge _ 0).trans ((veriga _).1.trans hy)
+  simp [abs_le] at a b
+  linarith [a.1, b.2]
+
+example := unija (![2, 0]) (![-2, 0]) 1 1 zero_le_one zero_le_one kroga
+
+/-- Pomožno: približek in trikotniška neenakost za izraz zvezde.
+pomozno -/
+theorem zvezda_p : |2 * √0.5 - 1.41| < 0.005 ∧
+    ¬ ∀ x y : Fin 2 → ℝ, (√|(x + y) 0| + √|(x + y) 1|) ^ 2 ≤ (√|x 0| + √|x 1|) ^ 2 + (√|y 0| + √|y 1|) ^ 2 := by
+  constructor
+  · have h1 : (0.7071 : ℝ) < √0.5 := Real.lt_sqrt_of_sq_lt (by norm_num)
+    have h2 : √0.5 < (0.7072 : ℝ) := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+    rw [abs_lt]; constructor <;> linarith
+  · intro h; have := h ![1, 0] ![0, 1]; norm_num at this
+
 /-- Zvezda ni konveksna, zato izraz ni norma.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#zvezda
 besedilo: »Ne. Točki $(1, 0)$ in $(0, 1)$ ležita v množici, razpolovišče $(0{,}5;\ 0{,}5)$ pa ne: $2\sqrt{0{,}5} \approx 1{,}41 > 1$. Množica ni konveksna, enotska krogla norme pa vedno je. Izraz krši trikotniško neenakost.« -/
-theorem zvezda : ¬ Konv {x : Fin 2 → ℝ | √|x 0| + √|x 1| ≤ 1} ∧ (√0.5 + √0.5 = 2 * √0.5 ∧ (1 : ℝ) < 2 * √0.5) ∧
-    ¬ Norma (fun x : Fin 2 → ℝ => (√|x 0| + √|x 1|) ^ 2) := by
+theorem zvezda : ¬ Konv {x : Fin 2 → ℝ | √|x 0| + √|x 1| ≤ 1} ∧ (√0.5 + √0.5 = 2 * √0.5 ∧ (1 : ℝ) < 2 * √0.5 ∧ |2 * √0.5 - 1.41| < 0.005) ∧
+    ¬ Norma (fun x : Fin 2 → ℝ => (√|x 0| + √|x 1|) ^ 2) ∧
+    ¬ ∀ x y : Fin 2 → ℝ, (√|(x + y) 0| + √|(x + y) 1|) ^ 2 ≤ (√|x 0| + √|x 1|) ^ 2 + (√|y 0| + √|y 1|) ^ 2 := by
   have h5 : (1 : ℝ) < 2 * √0.5 := by
     have : (1 / 2 : ℝ) < √0.5 := Real.lt_sqrt_of_sq_lt (by norm_num)
     linarith
-  refine ⟨fun h => ?_, ⟨by ring, h5⟩, fun h => ?_⟩
+  refine ⟨fun h => ?_, ⟨by ring, h5, zvezda_p.1⟩, fun h => ?_, zvezda_p.2⟩
   · have := h ![1, 0] (by simp) ![0, 1] (by simp) 0.5 (by norm_num) (by norm_num)
     have h2 : √|(0.5 : ℝ)| + √|(0.5 : ℝ)| ≤ 1 := by
       have e : (0.5 : ℝ) • (![1, 0] : Fin 2 → ℝ) + (1 - 0.5 : ℝ) • ![0, 1] = ![0.5, 0.5] := by ext i; fin_cases i <;> norm_num
@@ -695,6 +610,47 @@ theorem zvezda : ¬ Konv {x : Fin 2 → ℝ | √|x 0| + √|x 1| ≤ 1} ∧ (�
     rw [abs_of_pos (by norm_num)] at h2; linarith
   · have := h.tri ![1, 0] ![0, 1]
     norm_num at this
+
+/-- Pomožno: maksimum v definiciji inducirane norme je dosežen; poljubni normi na ℝⁿ⁺¹ sta primerljivi.
+pomozno -/
+theorem obstoj {n : ℕ} (N K : (Fin (n + 1) → ℝ) → ℝ) (hN : Norma N) (hK : Norma K) (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
+    (∃ c, Ind N A c) ∧ ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ x, c * N x ≤ K x ∧ K x ≤ C * N x := by
+  have ne : ∀ x ∈ Metric.sphere (0 : Fin (n + 1) → ℝ) 1, x ≠ 0 := fun x hx => ne_zero_of_mem_unit_sphere ⟨x, hx⟩
+  have hS : (Metric.sphere (0 : Fin (n + 1) → ℝ) 1).Nonempty := NormedSpace.sphere_nonempty.2 zero_le_one
+  have kc : ∀ {f : (Fin (n + 1) → ℝ) → ℝ}, Continuous f → ContinuousOn (fun x => f x / N x) (Metric.sphere 0 1) := fun hf =>
+    hf.continuousOn.div (zvezna hN).continuousOn fun x hx => (npoz hN (ne x hx)).ne'
+  have raz : ∀ x : Fin (n + 1) → ℝ, x ≠ 0 → (‖x‖⁻¹ • x) ∈ Metric.sphere (0 : Fin (n + 1) → ℝ) 1 := fun x hx => by
+    simp [norm_smul, inv_mul_cancel₀ (norm_ne_zero_iff.2 hx)]
+  have hh : ∀ (L : (Fin (n + 1) → ℝ) → ℝ), Norma L → ∀ (B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) x, x ≠ 0 →
+      L (B *ᵥ (‖x‖⁻¹ • x)) / N (‖x‖⁻¹ • x) = L (B *ᵥ x) / N x := fun L hL B x hx => by
+    have : |‖x‖⁻¹| ≠ 0 := abs_ne_zero.2 (inv_ne_zero (norm_ne_zero_iff.2 hx))
+    rw [Matrix.mulVec_smul, hL.hom, hN.hom, mul_div_mul_left _ _ this]
+  constructor
+  · obtain ⟨u, hu, m⟩ := (isCompact_sphere _ _).exists_isMaxOn hS (kc ((zvezna hN).comp (continuous_const.matrix_mulVec continuous_id : Continuous fun x => A *ᵥ x)))
+    refine ⟨N (A *ᵥ u) / N u, ⟨u, ne u hu, rfl⟩, ?_⟩
+    rintro r ⟨x, hx, rfl⟩
+    rw [← hh N hN A x hx]; exact m (raz x hx)
+  · obtain ⟨u, hu, m⟩ := (isCompact_sphere _ _).exists_isMaxOn hS (kc (zvezna hK))
+    obtain ⟨v, hv, m'⟩ := (isCompact_sphere _ _).exists_isMinOn hS (kc (zvezna hK))
+    refine ⟨K v / N v, K u / N u, div_pos (npoz hK (ne v hv)) (npoz hN (ne v hv)), div_pos (npoz hK (ne u hu)) (npoz hN (ne u hu)), fun x => ?_⟩
+    rcases eq_or_ne x 0 with rfl | hx
+    · rw [(hN.nic 0).2 rfl, (hK.nic 0).2 rfl]; simp
+    · have e := hh K hK 1 x hx
+      simp only [Matrix.one_mulVec] at e
+      have a : K (‖x‖⁻¹ • x) / N (‖x‖⁻¹ • x) ≤ K u / N u := m (raz x hx)
+      have b : K v / N v ≤ K (‖x‖⁻¹ • x) / N (‖x‖⁻¹ • x) := m' (raz x hx)
+      rw [e] at a b
+      exact ⟨(le_div_iff₀ (npoz hN hx)).1 b, (div_le_iff₀ (npoz hN hx)).1 a⟩
+
+/-- Največje razmerje ‖Ax‖/‖x‖ obstaja za vsako normo na ℝⁿ, n ≥ 1, in eno samo število c je inducirana norma.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#inducirana-obstoj
+besedilo: »$$\|A\| = \max_{x \ne 0} \frac{\|Ax\|}{\|x\|}.$$« -/
+theorem inducirana_obstoj {n : ℕ} (N : (Fin (n + 1) → ℝ) → ℝ) (hN : Norma N) (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
+    ∃! c, IsGreatest {r | ∃ x : Fin (n + 1) → ℝ, x ≠ 0 ∧ r = N (A *ᵥ x) / N x} c := by
+  obtain ⟨c, hc⟩ := (obstoj N N hN hN A).1
+  exact ⟨c, hc, fun d hd => IsGreatest.unique hd hc⟩
+
+example := inducirana_obstoj (n1 (n := 2)) (nor1 2) (!![3, 0; 4, 5])
 
 /-- Inducirana norma in osnovna ocena.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#inducirana
@@ -799,10 +755,11 @@ theorem ravnina (Q : Matrix (Fin 2) (Fin 2) ℝ) (h : Qᵀ * Q = 1) : (Q.det = 1
 
 example := ravnina (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
 
-/-- Kot rotacije iz sledi.
-trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#sled
-besedilo: »Os rotacije je premica v smeri lastnega vektorja za lastno vrednost $1$. Kot $\varphi$ dobiš iz sledi: $\operatorname{sl} Q = 1 + 2\cos\varphi$.« -/
-theorem sled (Q P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ) (hP : Pᵀ * P = 1) (hQ : Q = P * R3 φ * Pᵀ) : Q.trace = 1 + 2 * Real.cos φ ∧
+
+
+/-- Pomožno: sled in os matrike P · R3 φ · Pᵀ.
+pomozno -/
+theorem sled_p (Q P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ) (hP : Pᵀ * P = 1) (hQ : Q = P * R3 φ * Pᵀ) : Q.trace = 1 + 2 * Real.cos φ ∧
     Q *ᵥ P.col 2 = P.col 2 := by
   constructor
   · rw [hQ, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hP, Matrix.one_mul, R3]; simp [Matrix.trace, Fin.sum_univ_succ]; ring
@@ -811,23 +768,152 @@ theorem sled (Q P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ) (hP : Pᵀ * P = 1) (
     congr 1
     ext i; fin_cases i <;> simp [R3]
 
-example := sled (R3 0) 1 0 (by simp) (by simp)
+/-- Pomožno: rotacija v bazi, katere tretji vektor je os.
+pomozno -/
+theorem rot {Q : Matrix (Fin 3) (Fin 3) ℝ} (h : Qᵀ * Q = 1) (hd : Q.det = 1) (v : Fin 3 → ℝ) (hv : v ≠ 0) (e : Q *ᵥ v = v) :
+    ∃ (P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ), Pᵀ * P = 1 ∧ P.col 2 = (1 / n2 v) • v ∧ Q = P * R3 φ * Pᵀ := by
+  have hp : 0 < n2 v := npoz (nor2 3) hv
+  set w : Fin 3 → ℝ := (1 / n2 v) • v with hw
+  have hn : ‖WithLp.toLp 2 w‖ = 1 := by
+    rw [← n2_ev, hw, (nor2 3).hom, abs_of_pos (by positivity)]; field_simp
+  have ho : Orthonormal ℝ (({2} : Set (Fin 3)).domRestrict (fun _ : Fin 3 => WithLp.toLp 2 w)) := by
+    constructor
+    · intro i; exact hn
+    · intro i j hij; exact absurd (Subsingleton.elim i j) hij
+  obtain ⟨b, hb⟩ := ho.exists_orthonormalBasis_extension_of_card_eq (by simp)
+  let P : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of fun i j => b j i
+  have hP : Pᵀ * P = 1 := by
+    ext i j
+    have := orthonormal_iff_ite.1 b.orthonormal i j
+    rw [Matrix.one_apply, ← this, Matrix.mul_apply, PiLp.inner_apply]
+    exact Finset.sum_congr rfl fun k _ => by simp [P, mul_comm]
+  have hP' : P * Pᵀ = 1 := mul_eq_one_comm.1 hP
+  have hc : P.col 2 = w := by
+    funext i; simp only [P, Matrix.col_apply, Matrix.of_apply, hb 2 rfl]
+  have hw1 : Q *ᵥ w = w := by rw [hw, Matrix.mulVec_smul, e]
+  let N := Pᵀ * Q * P
+  have hN : Nᵀ * N = 1 := by
+    simp only [N, Matrix.transpose_mul, Matrix.transpose_transpose]
+    calc Pᵀ * (Qᵀ * P) * (Pᵀ * Q * P) = Pᵀ * (Qᵀ * (P * Pᵀ) * Q) * P := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [hP', Matrix.mul_one, h, Matrix.mul_one, hP]
+  have hN' : N * Nᵀ = 1 := mul_eq_one_comm.1 hN
+  have hNd : N.det = 1 := by
+    have := congrArg Matrix.det hP
+    rw [Matrix.det_mul, Matrix.det_one] at this
+    simp only [N, Matrix.det_mul, hd, mul_one, this]
+  have h2 : ∀ i, N i 2 = (1 : Matrix (Fin 3) (Fin 3) ℝ) i 2 := by
+    intro i
+    have a : N *ᵥ Pi.single 2 1 = Pi.single 2 1 := by
+      have b1 : P *ᵥ Pi.single 2 1 = w := by rw [Matrix.mulVec_single_one]; exact hc
+      simp only [N, ← Matrix.mulVec_mulVec]
+      rw [b1, hw1, ← b1, Matrix.mulVec_mulVec, hP, Matrix.one_mulVec]
+    have := congrFun a i
+    rw [Matrix.mulVec_single_one] at this
+    simpa [Matrix.one_apply, Pi.single_apply] using this
+  have x0 := h2 0; have x1 := h2 1; have x2 := h2 2
+  simp at x0 x1 x2
+  have y := congrFun (congrFun hN' 2) 2
+  simp [Matrix.mul_apply, Fin.sum_univ_three, x2] at y
+  have y0 : N 2 0 = 0 := by nlinarith [sq_nonneg (N 2 0), sq_nonneg (N 2 1)]
+  have y1 : N 2 1 = 0 := by nlinarith [sq_nonneg (N 2 0), sq_nonneg (N 2 1)]
+  have z0 := congrFun (congrFun hN 0) 0
+  have z1 := congrFun (congrFun hN 1) 1
+  simp [Matrix.mul_apply, Fin.sum_univ_three, y0, y1] at z0 z1
+  rw [Matrix.det_fin_three, x0, x1, x2, y0, y1] at hNd
+  have q : (N 0 0 - N 1 1) ^ 2 + (N 0 1 + N 1 0) ^ 2 = 0 := by nlinarith
+  have q1 : N 1 1 = N 0 0 := by nlinarith [sq_nonneg (N 0 0 - N 1 1), sq_nonneg (N 0 1 + N 1 0)]
+  have q2 : N 0 1 = -N 1 0 := by nlinarith [sq_nonneg (N 0 0 - N 1 1), sq_nonneg (N 0 1 + N 1 0)]
+  obtain ⟨φ, f1, f2⟩ := kot (c := N 0 0) (s := N 1 0) (by nlinarith)
+  refine ⟨P, φ, hP, hc, ?_⟩
+  have hR : N = R3 φ := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [R3, x0, x1, x2, y0, y1, q1, q2, f1, f2]
+  rw [← hR]
+  calc Q = (P * Pᵀ) * Q * (P * Pᵀ) := by rw [hP', Matrix.one_mul, Matrix.mul_one]
+    _ = _ := by simp only [N, Matrix.mul_assoc]
+
+/-- Izometrije prostora: zasuk okrog osi P.col 2, pri det = −1 sestavljen z zrcaljenjem čez ravnino, pravokotno na os.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#prostor
+besedilo: »V $\mathbb{R}^3$: $\det Q = 1$ je **rotacija okrog osi**, $\det Q = -1$ je rotacija, sestavljena z zrcaljenjem čez ravnino, pravokotno na os.« -/
+theorem prostor (Q : Matrix (Fin 3) (Fin 3) ℝ) (h : Qᵀ * Q = 1) :
+    (Q.det = 1 → ∃ (P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ), Pᵀ * P = 1 ∧ Q = P * R3 φ * Pᵀ ∧ Q *ᵥ P.col 2 = P.col 2 ∧
+      Q.trace = 1 + 2 * Real.cos φ) ∧
+    (Q.det = -1 → ∃ (P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ), Pᵀ * P = 1 ∧ Q = P * (R3 φ * diagonal ![1, 1, -1]) * Pᵀ) := by
+  constructor
+  · intro hd
+    obtain ⟨v, hv, e⟩ := os3 h hd
+    rw [one_smul] at e
+    obtain ⟨P, φ, hP, -, hQ⟩ := rot h hd v hv e
+    exact ⟨P, φ, hP, hQ, (sled_p Q P φ hP hQ).2, (sled_p Q P φ hP hQ).1⟩
+  · intro hd
+    have h' : (-Q)ᵀ * (-Q) = 1 := by rw [Matrix.transpose_neg, neg_mul_neg, h]
+    have hd' : (-Q).det = 1 := by rw [Matrix.det_neg, hd]; norm_num
+    obtain ⟨v, hv, e⟩ := os3 h' hd'
+    rw [one_smul] at e
+    obtain ⟨P, φ, hP, -, hQ⟩ := rot h' hd' v hv e
+    refine ⟨P, φ + Real.pi, hP, ?_⟩
+    have : R3 (φ + Real.pi) * diagonal ![1, 1, -1] = -R3 φ := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [R3, Matrix.mul_apply, Fin.sum_univ_three, Real.cos_add_pi, Real.sin_add_pi]
+    rw [this, Matrix.mul_neg, Matrix.neg_mul, ← hQ, neg_neg]
+
+example := (prostor (diagonal ![1, 1, -1]) (by rw [Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]; congr 1; ext i; fin_cases i <;> simp)).2
+  (by simp [Matrix.det_diagonal, Fin.prod_univ_succ])
+
+/-- Os in kot vsake rotacije prostora; formula s sledjo velja za vsak zapis z osjo.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#sled
+besedilo: »Os rotacije je premica v smeri lastnega vektorja za lastno vrednost $1$. Kot $\varphi$ dobiš iz sledi: $\operatorname{sl} Q = 1 + 2\cos\varphi$.« -/
+theorem sled (Q : Matrix (Fin 3) (Fin 3) ℝ) (h : Qᵀ * Q = 1) (hd : Q.det = 1) : (∃ v, v ≠ 0 ∧ Q *ᵥ v = v) ∧
+    (∀ v, v ≠ 0 → Q *ᵥ v = v → ∃ (P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ), Pᵀ * P = 1 ∧ P.col 2 = (1 / n2 v) • v ∧ Q = P * R3 φ * Pᵀ) ∧
+    ∀ (P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ), Pᵀ * P = 1 → Q = P * R3 φ * Pᵀ → Q.trace = 1 + 2 * Real.cos φ ∧ Q *ᵥ P.col 2 = P.col 2 := by
+  refine ⟨?_, rot h hd, sled_p Q⟩
+  obtain ⟨v, hv, e⟩ := os3 h hd
+  exact ⟨v, hv, by rw [e, one_smul]⟩
+
+open scoped ComplexOrder in
+/-- Pomožno: kompleksne lastne vrednosti ortogonalne matrike.
+pomozno -/
+theorem os_kompl {n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) (h : Qᵀ * Q = 1) (z : ℂ) (w : Fin n → ℂ) (hw : w ≠ 0)
+    (e : Q.map Complex.ofReal *ᵥ w = z • w) : ‖z‖ = 1 ∧ Q.map Complex.ofReal *ᵥ star w = star z • star w := by
+  have h1 : (Q.map Complex.ofReal)ᴴ = (Q.map Complex.ofReal)ᵀ := by ext i j; simp
+  have h2 : (Q.map Complex.ofReal)ᴴ * Q.map Complex.ofReal = 1 := by
+    rw [h1, ← Matrix.map_one Complex.ofReal (by simp) (by simp), ← h]
+    ext i j; simp [Matrix.mul_apply]
+  constructor
+  · have a : star (Q.map Complex.ofReal *ᵥ w) ⬝ᵥ (Q.map Complex.ofReal *ᵥ w) = star w ⬝ᵥ w := by
+      rw [Matrix.star_mulVec, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, h2, Matrix.one_mulVec]
+    rw [e, star_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc] at a
+    have hn : star w ⬝ᵥ w ≠ 0 := by rwa [Ne, dotProduct_star_self_eq_zero]
+    have b : star z * z = 1 := mul_right_cancel₀ hn (by rw [a, one_mul])
+    have c := congrArg norm b
+    rw [norm_mul, norm_star, norm_one] at c
+    nlinarith [norm_nonneg z]
+  · have := congrArg star e
+    rw [star_smul] at this
+    rw [← this]
+    funext i; simp [Matrix.mulVec, dotProduct]
 
 /-- Vsaka rotacija prostora ima os.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#os
 besedilo: »Karakteristični polinom ima stopnjo $3$, zato ima realno ničlo. Lastne vrednosti ortogonalne matrike imajo absolutno vrednost $1$; nerealne nastopajo v konjugiranem paru s produktom $1$. Produkt vseh je $\det Q = 1$, zato je realna lastna vrednost $1$ (ali pa so vse tri realne in je vsaj ena enaka $1$). Njen lastni vektor je os.« -/
 theorem os (Q : Matrix (Fin 3) (Fin 3) ℝ) (h : Qᵀ * Q = 1) (hd : Q.det = 1) : Q.charpoly.natDegree = 3 ∧ (∀ l, LV Q l → |l| = 1) ∧
-    ∃ v : Fin 3 → ℝ, v ≠ 0 ∧ Q *ᵥ v = v := by
-  refine ⟨by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin], ?_, ?_⟩
+    (∀ (z : ℂ) (w : Fin 3 → ℂ), w ≠ 0 → Q.map Complex.ofReal *ᵥ w = z • w →
+      ‖z‖ = 1 ∧ Q.map Complex.ofReal *ᵥ star w = star z • star w ∧ z * star z = 1) ∧
+    (Q.map Complex.ofReal).charpoly.roots.prod = 1 ∧ ∃ v : Fin 3 → ℝ, v ≠ 0 ∧ Q *ᵥ v = v := by
+  refine ⟨by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin], ?_, fun z w hw e => ?_, ?_, ?_⟩
   · rintro l ⟨v, hv, hl⟩
     have := ohr h v v
     rw [hl, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, ← mul_assoc] at this
     have h2 := mul_right_cancel₀ (dpos hv).ne' (this.trans (one_mul _).symm)
     rcases mul_self_eq_one_iff.1 h2 with h3 | h3 <;> rw [h3] <;> simp
+  · have k := os_kompl Q h z w hw e
+    refine ⟨k.1, k.2, ?_⟩
+    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, k.1]; norm_num
+  · rw [← Matrix.det_eq_prod_roots_charpoly]
+    have := (Complex.ofRealHom.map_det Q).symm
+    rw [hd, map_one] at this
+    exact this
   · obtain ⟨v, hv, h1⟩ := os3 h hd
     exact ⟨v, hv, by rw [h1, one_smul]⟩
 
-example := os 1 (by simp) (by simp)
 
 /-- Premik je izometrija, linearna preslikava pa ne.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#premik
@@ -939,17 +1025,32 @@ theorem p2_4 : Ind n2 !![3, 0; 4, 5] √45 ∧ (6.705 < √45 ∧ √45 < 6.715)
 /-- Primer 2, korak 5.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#p2-5
 besedilo: »Meja: $\|Ae\|_2 \le 6{,}71 \cdot 0{,}1 \approx 0{,}67$ kotne sekunde.« -/
-theorem p2_5 (e : Fin 2 → ℝ) (he : n2 e ≤ 0.1) : n2 (!![3, 0; 4, 5] *ᵥ e) ≤ 6.715 * 0.1 ∧ |(6.71 : ℝ) * 0.1 - 0.67| < 0.005 := by
-  refine ⟨(ind_oc (nor2 2) a_n.2.2.2.2 e).trans (mul_le_mul k45.2.le he ((nor2 2).poz e) (by norm_num)), by norm_num [abs_lt]⟩
+theorem p2_5 (e : Fin 2 → ℝ) (he : n2 e ≤ 0.1) : n2 (!![3, 0; 4, 5] *ᵥ e) ≤ 6.71 * 0.1 ∧ |(6.71 : ℝ) * 0.1 - 0.67| < 0.005 := by
+  refine ⟨(ind_oc (nor2 2) a_n.2.2.2.2 e).trans (mul_le_mul ((Real.sqrt_le_left (by norm_num)).2 (by norm_num)) he ((nor2 2).poz e) (by norm_num)), by norm_num [abs_lt]⟩
 
-example := p2_5 0 (by rw [((nor2 2).nic 0).2 rfl]; norm_num)
+example := p2_5 (![0.06, 0.08]) (by rw [v2, show (0.06 : ℝ) ^ 2 + 0.08 ^ 2 = 0.1 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
+
+/-- Pomožno: meja √45 · 0,1 je največja vrednost ‖Ae‖₂ pri ‖e‖₂ ≤ 0,1.
+pomozno -/
+theorem meja_e : IsGreatest {r | ∃ e : Fin 2 → ℝ, n2 e ≤ 0.1 ∧ r = n2 (!![3, 0; 4, 5] *ᵥ e)} (√45 * 0.1) ∧
+    ∀ e : Fin 2 → ℝ, n2 e ≤ 0.1 → n2 (!![3, 0; 4, 5] *ᵥ e) ≤ 6.71 * 0.1 := by
+  have h : ∀ e : Fin 2 → ℝ, n2 e ≤ 0.1 → n2 (!![3, 0; 4, 5] *ᵥ e) ≤ √45 * 0.1 := fun e he =>
+    (ind_oc (nor2 2) a_n.2.2.2.2 e).trans (mul_le_mul_of_nonneg_left he (Real.sqrt_nonneg _))
+  have s : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  refine ⟨⟨⟨![√2 / 20, √2 / 20], ?_, ?_⟩, ?_⟩, fun e he => (h e he).trans ?_⟩
+  · rw [v2, show (√2 / 20) ^ 2 + (√2 / 20) ^ 2 = (0.1 : ℝ) ^ 2 by nlinarith, Real.sqrt_sq (by norm_num)]
+  · rw [mv2, v2, show (3 * (√2 / 20) + 0 * (√2 / 20)) ^ 2 + (4 * (√2 / 20) + 5 * (√2 / 20)) ^ 2 = 45 * (0.1 : ℝ) ^ 2 by nlinarith,
+      Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+  · rintro r ⟨e, he, rfl⟩; exact h e he
+  · refine mul_le_mul_of_nonneg_right ?_ (by norm_num)
+    rw [Real.sqrt_le_left (by norm_num)]; norm_num
 
 /-- Primer 2, odgovor: meja √45 · 0,1 je dosežena.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#p2-6
 besedilo: »Odgovor: $\|A\|_1 = 7$, $\|A\|_\infty = 9$, $\|A\|_2 \approx 6{,}71$; popravek lahko napako poveča do približno $0{,}67''$.« -/
 theorem p2_6 : Ind n1 !![3, 0; 4, 5] 7 ∧ Ind ni !![3, 0; 4, 5] 9 ∧ Ind n2 !![3, 0; 4, 5] √45 ∧ (6.705 < √45 ∧ √45 < 6.715) ∧
-    |√45 * 0.1 - 0.67| < 0.005 := by
-  refine ⟨a_n.1, a_n.2.1, a_n.2.2.2.2, k45, abs_lt.2 ⟨?_, ?_⟩⟩ <;> linarith [k45.1, k45.2]
+    IsGreatest {r | ∃ e : Fin 2 → ℝ, n2 e ≤ 0.1 ∧ r = n2 (!![3, 0; 4, 5] *ᵥ e)} (√45 * 0.1) ∧ |√45 * 0.1 - 0.67| < 0.005 := by
+  refine ⟨a_n.1, a_n.2.1, a_n.2.2.2.2, k45, meja_e.1, abs_lt.2 ⟨?_, ?_⟩⟩ <;> linarith [k45.1, k45.2]
 
 /-- Matrika zasuka satelita. -/
 noncomputable def Q3 : Matrix (Fin 3) (Fin 3) ℝ := !![2 / 3, -1 / 3, 2 / 3; 2 / 3, 2 / 3, -1 / 3; -1 / 3, 2 / 3, 2 / 3]
@@ -965,6 +1066,9 @@ theorem q3 : Q3ᵀ * Q3 = 1 ∧ Q3.det = 1 ∧ Q3 *ᵥ ![1, 1, 1] = ![1, 1, 1] �
 pomozno -/
 theorem ark : Real.arccos (1 / 2) = Real.pi / 3 := by
   rw [← Real.cos_pi_div_three, Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])]
+
+example := sled Q3 q3.1 q3.2.1
+example := os Q3 q3.1 q3.2.1
 
 /-- Primer 3, korak 1.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#p3-1
@@ -990,11 +1094,51 @@ besedilo: »$\det Q = \tfrac{1}{27} \cdot 27 = 1$, zato je to rotacija, ne zrcal
 theorem p3_3 : (!![2, -1, 2; 2, 2, -1; -1, 2, 2] : Matrix (Fin 3) (Fin 3) ℝ).det = 27 ∧ Q3.det = 1 / 27 * 27 ∧ Q3.det = 1 :=
   ⟨by rw [Matrix.det_fin_three]; norm_num, by rw [q3.2.1]; norm_num, q3.2.1⟩
 
+/-- Pomožno: Q je zasuk okrog (1, 1, 1) s cos φ = 1/2; negibni vektorji so natanko premica v smeri (1, 1, 1).
+pomozno -/
+theorem q3_os : (∃ (P : Matrix (Fin 3) (Fin 3) ℝ) (φ : ℝ), Pᵀ * P = 1 ∧ P.col 2 = (1 / n2 ![1, 1, 1]) • ![1, 1, 1] ∧ Q3 = P * R3 φ * Pᵀ ∧
+      Real.cos φ = 1 / 2) ∧ ∀ v, Q3 *ᵥ v = v ↔ ∃ t : ℝ, v = t • ![1, 1, 1] := by
+  obtain ⟨a, b, c, d⟩ := q3
+  constructor
+  · obtain ⟨P, φ, hP, hc, hQ⟩ := rot a b ![1, 1, 1] (by rw [nn3]; norm_num) c
+    refine ⟨P, φ, hP, hc, hQ, ?_⟩
+    have := (sled_p Q3 P φ hP hQ).1
+    rw [d] at this; linarith
+  · intro v
+    constructor
+    · intro h
+      rw [vek3 v, Q3, mv3, en3] at h
+      refine ⟨v 0, ?_⟩
+      rw [vek3 v, sm3, en3]
+      refine ⟨by simp, ?_, ?_⟩ <;> simp <;> linarith [h.1, h.2.1, h.2.2]
+    · rintro ⟨t, rfl⟩; rw [Matrix.mulVec_smul, c]
+
+/-- Pomožno: kot lahko izberemo 60° (pri obratni orientaciji zamenjamo drugi bazni vektor).
+pomozno -/
+theorem q3_kot : ∃ P : Matrix (Fin 3) (Fin 3) ℝ, Pᵀ * P = 1 ∧ P.col 2 = (1 / n2 ![1, 1, 1]) • ![1, 1, 1] ∧ Q3 = P * R3 (Real.pi / 3) * Pᵀ := by
+  obtain ⟨⟨P, φ, hP, hc, hQ, hk⟩, -⟩ := q3_os
+  have s := Real.sin_sq_add_cos_sq φ
+  have s3 : (√3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hs : (Real.sin φ - √3 / 2) * (Real.sin φ + √3 / 2) = 0 := by rw [hk] at s; linear_combination s - s3 / 4
+  rcases mul_eq_zero.1 hs with h | h
+  · refine ⟨P, hP, hc, ?_⟩
+    rw [hQ]; congr 2
+    rw [R3, R3, hk, Real.cos_pi_div_three, Real.sin_pi_div_three, sub_eq_zero.1 h]
+  · have hD : (diagonal ![1, -1, 1] : Matrix (Fin 3) (Fin 3) ℝ) * R3 (Real.pi / 3) * diagonal ![1, -1, 1] = R3 φ := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [R3, Matrix.mul_apply, Fin.sum_univ_three, hk] <;> linarith
+    have hE : (diagonal ![1, -1, 1] : Matrix (Fin 3) (Fin 3) ℝ) * diagonal ![1, -1, 1] = 1 := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
+    refine ⟨P * diagonal ![1, -1, 1], ?_, ?_, ?_⟩
+    · rw [Matrix.transpose_mul, Matrix.diagonal_transpose, Matrix.mul_assoc, ← Matrix.mul_assoc Pᵀ, hP, Matrix.one_mul, hE]
+    · rw [← hc]; ext i; simp [Matrix.mul_apply, Matrix.diagonal_apply]
+    · rw [Matrix.transpose_mul, Matrix.diagonal_transpose, hQ, ← hD]; simp only [Matrix.mul_assoc]
+
 /-- Primer 3, korak 4.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#p3-4
 besedilo: »Os: vsota vsake vrstice je $\tfrac13 \cdot 3 = 1$, zato $Q(1, 1, 1) = (1, 1, 1)$. Os je premica v smeri $(1, 1, 1)$.« -/
-theorem p3_4 : (∀ i, ∑ j, Q3 i j = 1 / 3 * 3) ∧ Q3 *ᵥ ![1, 1, 1] = ![1, 1, 1] := by
-  refine ⟨fun i => ?_, q3.2.2.1⟩
+theorem p3_4 : (∀ i, ∑ j, Q3 i j = 1 / 3 * 3) ∧ Q3 *ᵥ ![1, 1, 1] = ![1, 1, 1] ∧ ∀ v, Q3 *ᵥ v = v ↔ ∃ t : ℝ, v = t • ![1, 1, 1] := by
+  refine ⟨fun i => ?_, q3.2.2.1, q3_os.2⟩
   fin_cases i <;> simp [Q3, Fin.sum_univ_succ] <;> norm_num
 
 /-- Primer 3, korak 5.
@@ -1004,11 +1148,12 @@ theorem p3_5 : Q3.trace = 6 / 3 ∧ (6 / 3 : ℝ) = 2 ∧ (∀ φ : ℝ, 1 + 2 *
   refine ⟨by rw [q3.2.2.2]; norm_num, by norm_num, fun φ => ?_, ark⟩
   constructor <;> intro h <;> linarith
 
-/-- Primer 3, odgovor.
+/-- Primer 3, odgovor: Q je v ortonormirani bazi s tretjim vektorjem v smeri (1, 1, 1) zasuk za π/3.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#p3-6
 besedilo: »Odgovor: satelit se je zasukal za $60^\circ$ okrog osi v smeri $(1, 1, 1)$; razdalje med deli konstrukcije so ostale enake.« -/
-theorem p3_6 : Q3 *ᵥ ![1, 1, 1] = ![1, 1, 1] ∧ Q3.trace = 1 + 2 * Real.cos (Real.pi / 3) ∧ ∀ x y, n2 (Q3 *ᵥ x - Q3 *ᵥ y) = n2 (x - y) :=
-  ⟨q3.2.2.1, by rw [q3.2.2.2, Real.cos_pi_div_three]; norm_num, (izo_lin Q3).2 q3.1⟩
+theorem p3_6 : (∃ P : Matrix (Fin 3) (Fin 3) ℝ, Pᵀ * P = 1 ∧ P.col 2 = (1 / n2 ![1, 1, 1]) • ![1, 1, 1] ∧ Q3 = P * R3 (Real.pi / 3) * Pᵀ) ∧
+    (∀ v, Q3 *ᵥ v = v ↔ ∃ t : ℝ, v = t • ![1, 1, 1]) ∧ Q3.trace = 1 + 2 * Real.cos (Real.pi / 3) ∧ ∀ x y, n2 (Q3 *ᵥ x - Q3 *ᵥ y) = n2 (x - y) :=
+  ⟨q3_kot, q3_os.2, by rw [q3.2.2.2, Real.cos_pi_div_three]; norm_num, (izo_lin Q3).2 q3.1⟩
 
 /-- Kolobar okrog planeta. -/
 def P4 : Set (Fin 2 → ℝ) := {x | 1 ≤ x 0 ^ 2 + x 1 ^ 2 ∧ x 0 ^ 2 + x 1 ^ 2 ≤ 4}
@@ -1056,6 +1201,35 @@ trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#napaka-lastna
 besedilo: »Za $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ sta obe lastni vrednosti $1$, a $\|A\|_2 = \tfrac{1 + \sqrt5}{2} \approx 1{,}618$. Prava pot je prek $A^{\mathsf T}A$.« -/
 theorem napaka_lastna : (∀ l, LV !![1, 1; 0, 1] l ↔ l = 1) ∧ Ind n2 !![1, 1; 0, 1] ((1 + √5) / 2) ∧ |(1 + √5) / 2 - 1.618| < 0.0005 :=
   ⟨strig.2.1, strig.1, strig.2.2⟩
+
+/-- Pri simetrični matriki je ‖A‖₂ največja absolutna vrednost lastne vrednosti.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#simetricna
+besedilo: »Za simetrične matrike je $\|A\|_2$ res največja absolutna vrednost lastne vrednosti« -/
+theorem simetricna {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (hA : Aᵀ = A) (c : ℝ) (h : IsGreatest {r | ∃ l, LV A l ∧ r = |l|} c) : Ind n2 A c := by
+  obtain ⟨⟨l, ⟨v, hv, e⟩, hc⟩, hm⟩ := h
+  have c0 : 0 ≤ c := hc ▸ abs_nonneg l
+  refine ind_iz (nor2 n) (fun x => ?_) v hv (by rw [e, (nor2 n).hom, hc])
+  obtain ⟨Q, d, hQ, hD⟩ := spekter A hA
+  have h2 : Aᵀ * A = Q * diagonal (fun i => d i ^ 2) * Qᵀ := by
+    rw [hA]
+    calc A * A = Q * diagonal d * Qᵀ * (Q * diagonal d * Qᵀ) := by rw [← hD]
+      _ = Q * (diagonal d * (Qᵀ * Q) * diagonal d) * Qᵀ := by simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hQ, Matrix.mul_one, Matrix.diagonal_mul_diagonal]; simp only [sq]
+  refine le_of_sq_le_sq ?_ (mul_nonneg c0 ((nor2 n).poz x))
+  rw [n2_sq, ax2, mul_pow, n2_sq, ← ohr' hQ x]
+  have g := glavne h2 x
+  rw [forma] at g
+  rw [g, dotProduct, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  have : |d i| ≤ c := hm ⟨d i, lv_diag hQ hD i, rfl⟩
+  have : d i ^ 2 ≤ c ^ 2 := by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) this 2
+  nlinarith [sq_nonneg ((Qᵀ *ᵥ x) i)]
+
+example := simetricna (!![1, 2; 2, 1]) (by ext i j; fin_cases i <;> fin_cases j <;> rfl) 3 (by
+  have h := lv2 1 2 2 1 3 (-1) (by norm_num) (by norm_num)
+  refine ⟨⟨3, (h 3).2 (Or.inl rfl), by norm_num⟩, ?_⟩
+  rintro r ⟨l, hl, rfl⟩
+  rcases (h l).1 hl with rfl | rfl <;> norm_num)
 
 /-- Napaka: stolpci in vrstice.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#napaka-stolpci
@@ -1376,12 +1550,33 @@ theorem n3_meji : IsLeast {C : ℝ | ∀ x, N3 x ≤ C * n2 x} √13 ∧ IsGreat
     norm_num at this
     exact this
 
+/-- Pomožno: krogla je natanko konveksna ogrinjača oglišč.
+pomozno -/
+theorem romb_ogr : {x | N3 x ≤ 1} = convexHull ℝ {![1 / 2, 0], ![-1 / 2, 0], ![0, 1 / 3], ![0, -1 / 3]} := by
+  apply Set.Subset.antisymm
+  · intro x hx
+    simp only [Set.mem_ofPred_eq, N3] at hx
+    let S : Set (Fin 2 → ℝ) := {![1 / 2, 0], ![-1 / 2, 0], ![0, 1 / 3], ![0, -1 / 3]}
+    let w : Fin 4 → ℝ := ![|x 0| + x 0 + (1 - 2 * |x 0| - 3 * |x 1|) / 4, |x 0| - x 0 + (1 - 2 * |x 0| - 3 * |x 1|) / 4,
+      3 / 2 * (|x 1| + x 1) + (1 - 2 * |x 0| - 3 * |x 1|) / 4, 3 / 2 * (|x 1| - x 1) + (1 - 2 * |x 0| - 3 * |x 1|) / 4]
+    let z : Fin 4 → (Fin 2 → ℝ) := ![![1 / 2, 0], ![-1 / 2, 0], ![0, 1 / 3], ![0, -1 / 3]]
+    have a1 := le_abs_self (x 0); have a2 := neg_abs_le (x 0)
+    have b1 := le_abs_self (x 1); have b2 := neg_abs_le (x 1)
+    have key := (convex_convexHull ℝ S).sum_mem (t := Finset.univ) (w := w) (z := z)
+      (by intro i _; fin_cases i <;> simp [w] <;> linarith) (by simp [w, Fin.sum_univ_four]; ring)
+      (by intro i _; apply subset_convexHull; fin_cases i <;> simp [z, S])
+    convert key using 1
+    ext i; fin_cases i <;> simp [w, z, Fin.sum_univ_four] <;> ring
+  · refine convexHull_min ?_ ((konveksna _).2.1 (krogla n3))
+    rintro x (rfl | rfl | rfl | rfl) <;> norm_num [N3, abs_of_pos, abs_of_neg]
+
 /-- Naloga 3, korak 4.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#n3-4
 besedilo: »Enotska krogla $2|x_1| + 3|x_2| \le 1$ je romb z oglišči $(\pm\tfrac12, 0)$ in $(0, \pm\tfrac13)$; kot krogla norme je konveksna.« -/
 theorem n3_4 : Konv {x | N3 x ≤ 1} ∧ {x | N3 x ≤ 1} = {x : Fin 2 → ℝ | 2 * |x 0| + 3 * |x 1| ≤ 1} ∧
+    {x | N3 x ≤ 1} = convexHull ℝ {![1 / 2, 0], ![-1 / 2, 0], ![0, 1 / 3], ![0, -1 / 3]} ∧
     N3 ![1 / 2, 0] = 1 ∧ N3 ![-1 / 2, 0] = 1 ∧ N3 ![0, 1 / 3] = 1 ∧ N3 ![0, -1 / 3] = 1 := by
-  refine ⟨krogla n3, rfl, ?_, ?_, ?_, ?_⟩ <;> simp [N3, abs_div]
+  refine ⟨krogla n3, rfl, romb_ogr, ?_, ?_, ?_, ?_⟩ <;> simp [N3, abs_div]
 
 /-- Naloga 3, korak 5.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#n3-5
@@ -1410,10 +1605,11 @@ theorem n3_7 : N3 (![1, 0] + ![0, 1]) = 5 ∧ N3 (![1, 0] - ![0, 1]) = 5 ∧ (5 
 /-- Naloga 3, odgovor: N ne izvira iz skalarnega produkta (simetrične bilinearne forme).
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#n3-8
 besedilo: »Odgovor: $N$ je norma z enotsko kroglo v obliki romba z oglišči $(\pm\tfrac12, 0)$, $(0, \pm\tfrac13)$; velja $2\|x\|_2 \le N(x) \le \sqrt{13}\,\|x\|_2$ in mej ni mogoče izboljšati. Ker $50 \ne 26$, $N$ ne izvira iz skalarnega produkta.« -/
-theorem n3_8 : Norma N3 ∧ (∀ x, 2 * n2 x ≤ N3 x ∧ N3 x ≤ √13 * n2 x) ∧ IsGreatest {c : ℝ | ∀ x, c * n2 x ≤ N3 x} 2 ∧
+theorem n3_8 : Norma N3 ∧ {x | N3 x ≤ 1} = convexHull ℝ {![1 / 2, 0], ![-1 / 2, 0], ![0, 1 / 3], ![0, -1 / 3]} ∧
+    (∀ x, 2 * n2 x ≤ N3 x ∧ N3 x ≤ √13 * n2 x) ∧ IsGreatest {c : ℝ | ∀ x, c * n2 x ≤ N3 x} 2 ∧
     IsLeast {C : ℝ | ∀ x, N3 x ≤ C * n2 x} √13 ∧ (50 : ℝ) ≠ 26 ∧
     ¬ ∃ B : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) →ₗ[ℝ] ℝ, ∀ x, N3 x ^ 2 = B x x := by
-  refine ⟨n3, fun x => ⟨n3_meji.2.1.1 x, n3_meji.1.1 x⟩, n3_meji.2.1, n3_meji.1, by norm_num, ?_⟩
+  refine ⟨n3, romb_ogr, fun x => ⟨n3_meji.2.1.1 x, n3_meji.1.1 x⟩, n3_meji.2.1, n3_meji.1, by norm_num, ?_⟩
   rintro ⟨B, hB⟩
   have h1 := hB (![1, 0] + ![0, 1])
   have h2 := hB (![1, 0] - ![0, 1])
@@ -1458,6 +1654,45 @@ theorem slika_krog : (n2 ![1, 0] = 1 ∧ n2 ![-1, 0] = 1 ∧ n2 ![0, 1] = 1 ∧ 
   refine ⟨?_, vcrtan⟩
   rw [v2, v2, v2, v2]; norm_num
 
+/-- Slika enotskega kroga je elipsa z glavnima smerema (1, 3)/√10, (3, −1)/√10 in polosema √45, √5; izometrija preslika krog v krog z istim polmerom.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#slika-elipsa
+besedilo: »$A$ preslika enotski krog v elipso. Pri $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$ ima elipsa polosi $\sqrt{45}$ in $\sqrt5$, ker sta to korena lastnih vrednosti $A^{\mathsf T}A$. Daljša polos je $\|A\|_2$. Izometrija pa krog preslika spet v krog z istim polmerom« -/
+theorem slika_elipsa : (fun v : Fin 2 → ℝ => !![3, 0; 4, 5] *ᵥ v) '' {v | n2 v = 1} =
+      {w | ((w 0 + 3 * w 1) / √10 / √45) ^ 2 + ((3 * w 0 - w 1) / √10 / √5) ^ 2 = 1} ∧
+    (∀ l, LV (!![3, 0; 4, 5]ᵀ * !![3, 0; 4, 5]) l ↔ l = 45 ∨ l = 5) ∧ √5 < √45 ∧ Ind n2 !![3, 0; 4, 5] √45 ∧
+    ∀ f : (Fin 2 → ℝ) → (Fin 2 → ℝ), Izo f → ∀ c r, f '' {x | n2 (x - c) = r} = {y | n2 (y - f c) = r} := by
+  refine ⟨?_, ?_, Real.sqrt_lt_sqrt (by norm_num) (by norm_num), a_n.2.2.2.2, fun f hf c r => ?_⟩
+  · have s1 : (√10 : ℝ) ^ 2 = 10 := Real.sq_sqrt (by norm_num)
+    have s2 : (√45 : ℝ) ^ 2 = 45 := Real.sq_sqrt (by norm_num)
+    have s3 : (√5 : ℝ) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+    have e : ∀ a b : ℝ, (a / √10 / √45) ^ 2 + (b / √10 / √5) ^ 2 = a ^ 2 / 450 + b ^ 2 / 50 := fun a b => by
+      rw [div_pow, div_pow, div_pow, div_pow, s1, s2, s3]; ring
+    have k : ∀ v : Fin 2 → ℝ, n2 v = 1 ↔ v 0 ^ 2 + v 1 ^ 2 = 1 := fun v => by rw [n2, Real.sqrt_eq_one, Fin.sum_univ_two]
+    ext w
+    simp only [Set.mem_image, Set.mem_ofPred_eq, e, k]
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; linear_combination hv
+    · intro h
+      refine ⟨![w 0 / 3, (w 1 - 4 * w 0 / 3) / 5], by simp; linear_combination h, ?_⟩
+      ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+  · intro l; rw [p2_3.1]; exact lv2 _ _ _ _ _ _ (by norm_num) (by norm_num) l
+  · obtain ⟨Q, b, hQ, rfl⟩ := (izo f).1 hf
+    have hQ' : Q * Qᵀ = 1 := mul_eq_one_comm.1 hQ
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact (hf x c).trans hx
+    · intro hy
+      have q : Q *ᵥ (Qᵀ *ᵥ (y - b)) + b = y := by rw [Matrix.mulVec_mulVec, hQ', Matrix.one_mulVec, sub_add_cancel]
+      refine ⟨Qᵀ *ᵥ (y - b), ?_, q⟩
+      have := hf (Qᵀ *ᵥ (y - b)) c
+      simp only [q] at this
+      exact this.symm.trans hy
+
+example := slika_elipsa.2.2.2.2 (fun x => Ro 1 *ᵥ x) ((izo_lin _).2 (by
+  have := Real.sin_sq_add_cos_sq 1
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Ro, Matrix.mul_apply, Fin.sum_univ_two] <;> linarith)) (![1, 2]) 3
+
 /-- Trikotniška neenakost za ‖·‖₂.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#trikotniska
 besedilo: »**Trikotniška neenakost za $\|\cdot\|_2$.** Iz Cauchy-Schwarzove neenakosti $|\langle x, y\rangle| \le \|x\|\,\|y\|$:« -/
@@ -1491,6 +1726,64 @@ theorem paralelogram : n1 (![1, 0] + ![0, 1] : Fin 2 → ℝ) ^ 2 + n1 (![1, 0] 
   rw [hB, hB] at h8 h4
   simp only [map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply] at h8
   linarith
+
+/-- Jordan-von Neumannov izrek: norma izvira iz (simetrične, pozitivno definitne) bilinearne forme natanko tedaj, ko velja paralelogramsko pravilo.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#paralelogramsko-pravilo
+besedilo: »**Katere norme izvirajo iz skalarnega produkta.** Natanko tiste, ki zadoščajo paralelogramskemu pravilu $\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2$.« -/
+theorem paralelogramsko_pravilo {V : Type*} [AddCommGroup V] [Module ℝ V] (N : V → ℝ) (hN : Norma N) :
+    (∃ B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ, (∀ x y, B x y = B y x) ∧ (∀ x, x ≠ 0 → 0 < B x x) ∧ ∀ x, N x = √(B x x)) ↔
+      ∀ x y, N (x + y) ^ 2 + N (x - y) ^ 2 = 2 * N x ^ 2 + 2 * N y ^ 2 := by
+  constructor
+  · rintro ⟨B, -, hp, hB⟩ x y
+    have h : ∀ x, N x ^ 2 = B x x := fun x => by
+      rw [hB, Real.sq_sqrt]
+      rcases eq_or_ne x 0 with rfl | hx
+      · simp
+      · exact (hp x hx).le
+    simp only [h, map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply]; ring
+  · intro h
+    let : Norm V := ⟨N⟩
+    have core : NormedSpace.Core ℝ V :=
+      { norm_nonneg := hN.poz, norm_smul := fun a x => hN.hom a x, norm_triangle := hN.tri, norm_eq_zero_iff := hN.nic }
+    let : NormedAddCommGroup V := NormedAddCommGroup.ofCore core
+    let : NormedSpace ℝ V := NormedSpace.ofCore core
+    let : InnerProductSpace ℝ V := InnerProductSpace.ofNorm ℝ (fun x y => by
+      have := h x y
+      change N (x + y) * N (x + y) + N (x - y) * N (x - y) = 2 * (N x * N x + N y * N y)
+      linarith)
+    refine ⟨innerₗ V, fun x y => real_inner_comm y x, fun x hx => real_inner_self_pos.2 hx, fun x => ?_⟩
+    exact norm_eq_sqrt_real_inner x
+
+example := paralelogramsko_pravilo (n2 (n := 2)) (nor2 2)
+
+/-- Poljubni normi na končnorazsežnem prostoru sta ekvivalentni in imata ista konvergentna zaporedja.
+trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#ekvivalentnost-splosno
+besedilo: »**Ekvivalentnost norm.** V končnorazsežnem prostoru za poljubni normi obstajata $c, C > 0$, da $c\|x\| \le \|x\|' \le C\|x\|$.« -/
+theorem ekvivalentnost_splosno {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] (N K : V → ℝ) (hN : Norma N) (hK : Norma K) :
+    (∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ x, c * N x ≤ K x ∧ K x ≤ C * N x) ∧
+    ∀ (u : ℕ → V) (a : V), Filter.Tendsto (fun k => N (u k - a)) Filter.atTop (nhds 0) ↔ Filter.Tendsto (fun k => K (u k - a)) Filter.atTop (nhds 0) := by
+  have key : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ x, c * N x ≤ K x ∧ K x ≤ C * N x := by
+    have b := Module.finBasis ℝ V
+    generalize Module.finrank ℝ V = m at b
+    have e := b.equivFun.symm
+    have p : ∀ {L : V → ℝ}, Norma L → Norma (fun x => L (e x)) := fun hL =>
+      ⟨fun x => hL.poz _, fun x => by rw [hL.nic, e.map_eq_zero_iff], fun a x => by rw [e.map_smul, hL.hom], fun x y => by rw [e.map_add]; exact hL.tri _ _⟩
+    cases m with
+    | zero =>
+      refine ⟨1, 1, one_pos, one_pos, fun x => ?_⟩
+      have : x = 0 := by rw [← e.apply_symm_apply x, Subsingleton.elim (e.symm x) 0, map_zero]
+      rw [this, (hN.nic 0).2 rfl, (hK.nic 0).2 rfl]; simp
+    | succ m =>
+      obtain ⟨c, C, hc, hC, h⟩ := (obstoj _ _ (p hN) (p hK) 1).2
+      exact ⟨c, C, hc, hC, fun x => by simpa using h (e.symm x)⟩
+  refine ⟨key, fun u a => ?_⟩
+  obtain ⟨c, C, hc, hC, h⟩ := key
+  constructor <;> intro t
+  · exact squeeze_zero (fun k => hK.poz _) (fun k => (h _).2) (by simpa using t.const_mul C)
+  · refine squeeze_zero (fun k => hN.poz _) (fun k => (?_ : _ ≤ c⁻¹ * K (u k - a))) (by simpa using t.const_mul c⁻¹)
+    rw [inv_mul_eq_div, le_div_iff₀' hc]; exact (h _).1
+
+example := ekvivalentnost_splosno (n1 (n := 3)) ni (nor1 3) (nori 3)
 
 /-- Ekvivalentnost norm ‖·‖₁ in ‖·‖₂.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#ekvivalentnost

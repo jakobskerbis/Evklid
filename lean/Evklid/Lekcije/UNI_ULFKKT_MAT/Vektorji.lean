@@ -6,7 +6,7 @@ skalarni produkt, `vek` koordinatni vektorski produkt, `mes a b c = (a × b) · 
 kosinusni izrek: `Kot a b φ` pomeni φ ∈ [0, π] in |a − b|² = |a|² + |b|² − 2|a||b| cos φ (tak φ je natanko eden). Ploščina paralelograma je
 osnovnica krat višina |a| · (|b| sin φ), prostornina paralelepipeda ploščina osnovne ploskve krat višina |c||cos ψ|; trikotnik je polovica, tetraeder
 šestina. Trojica je desnosučna, kadar je mešani produkt pozitiven. Razdalja je najmanjša razdalja med točkama množic (`IsLeast`). Stopinje so
-π/180, enote (pm, cm, D, g) so izpuščene; približki so dokazani z mejami, N_A = 6,022 · 10²³.
+π/180, enote (pm, cm, D, g) so izpuščene; približki so dokazani z mejami, N_A = 6,022 · 10²³. Vektorji v ℝⁿ so `EuclideanSpace ℝ (Fin n)`. Družina mrežnih ravnin (hkl) so ravnine hx + ky + lz = m a, m ∈ ℤ.
 Ni v Leanu: kosinusni izrek sam (v modelu določa kot, zato koordinatni zapis sledi iz njega kot v lekciji), ujemanje formule s pravilom desne roke kot fizično dejstvo, ploščine in prostornine kot mere (vzete so elementarne formule), fizikalne
 količine in izmerjene vrednosti (dipolni moment vode, gostota NaCl, uklonski vrh), risba in napotki.
 -/
@@ -592,19 +592,23 @@ theorem premica (x y z x₀ y₀ z₀ s₁ s₂ s₃ : ℝ) (h1 : s₁ ≠ 0) (h
 
 example := premica 1 1 1 0 0 0 1 1 1 one_ne_zero one_ne_zero one_ne_zero
 
-/-- Če je s₁ = 0 (enako za druge), je števec 0; premica skozi A in B ima smer AB.
+/-- Parametrični zapis je enakovreden s × (r − r₀) = 0 (števci so sorazmerni s smerjo); če je s₁ = 0 (enako za druge), je števec 0; premica skozi A in B
+ima smer AB.
 trditev: UNI-ULFKKT-MAT/vektorji#premica-smer
 besedilo: »Prvi zapis je **parametrični** (vektorski), drugi **kanonični** (če je kateri $s_i = 0$, mora biti ustrezni števec enak $0$). Premica skozi točki $A$ in $B$ ima smerni vektor $\overrightarrow{AB}$.« -/
 theorem premica_smer (r₀ s r : V) (t : ℝ) (h : r = r₀ + t • s) : (s.1 = 0 → r.1 - r₀.1 = 0) ∧ (s.2.1 = 0 → r.2.1 - r₀.2.1 = 0) ∧
-    (s.2.2 = 0 → r.2.2 - r₀.2.2 = 0) ∧ ∀ A B : V, (A = A + (0 : ℝ) • (B - A) ∧ B = A + (1 : ℝ) • (B - A)) ∧
+    (s.2.2 = 0 → r.2.2 - r₀.2.2 = 0) ∧ (s ≠ 0 → ∀ q : V, (∃ t : ℝ, q = r₀ + t • s) ↔ vek s (q - r₀) = 0) ∧ ∀ A B : V, (A = A + (0 : ℝ) • (B - A) ∧ B = A + (1 : ℝ) • (B - A)) ∧
       ∀ u v : ℝ, A = r₀ + u • s → B = r₀ + v • s → B - A = (v - u) • s := by
   rw [h]
-  refine ⟨fun e => by simp [e], fun e => by simp [e], fun e => by simp [e], fun A B => ⟨⟨by simp, by simp⟩, ?_⟩⟩
+  refine ⟨fun e => by simp [e], fun e => by simp [e], fun e => by simp [e], fun hs q => ?_, fun A B => ⟨⟨by simp, by simp⟩, ?_⟩⟩
+  · refine Iff.trans (exists_congr fun t => ?_) (vek0 hs)
+    rw [sub_eq_iff_eq_add']
   rintro u v rfl rfl; rw [sub_smul]; abel
 
 example := (premica_smer 0 (0, 1, 1) (0, 1, 1) 1 (by simp)).1 rfl
 example := (premica_smer 0 (1, 0, 1) (1, 0, 1) 1 (by simp)).2.1 rfl
 example := (premica_smer 0 (1, 1, 0) (1, 1, 0) 1 (by simp)).2.2.1 rfl
+example := (premica_smer 0 (1, 1, 0) (1, 1, 0) 1 (by simp)).2.2.2.1 (by simp) (2, 2, 0)
 
 /-- Normala je pravokotna na vsak vektor med točkama ravnine.
 trditev: UNI-ULFKKT-MAT/vektorji#normala
@@ -636,12 +640,18 @@ theorem dnv {n : V} (hn : n ≠ 0) (T : V) (d : ℝ) : IsLeast {x | ∃ P, sk n 
     have : sk n T - d = sk n (T - P) := by rw [← h]; rz
     rw [this, mul_comm]; exact cs n (T - P)
 
-/-- Normala ravnine skozi tri nekolinearne točke.
+/-- Normala ravnine skozi tri nekolinearne točke: AB × AC ni nič, je pravokotna na AB in AC, enačba n · (P − A) = 0 pa opiše natanko ravnino A + u AB + v AC.
 trditev: UNI-ULFKKT-MAT/vektorji#normala-tri-tocke
 besedilo: »Ravnina skozi tri nekolinearne točke $A$, $B$, $C$ ima normalo $\vec{n} = \overrightarrow{AB} \times \overrightarrow{AC}$.« -/
 theorem normala_tri_tocke (A B C : V) (hAB : B - A ≠ 0) (h : ¬ ∃ m : ℝ, C - A = m • (B - A)) : vek (B - A) (C - A) ≠ 0 ∧
-    sk (vek (B - A) (C - A)) (A - A) = 0 ∧ sk (vek (B - A) (C - A)) (B - A) = 0 ∧ sk (vek (B - A) (C - A)) (C - A) = 0 :=
-  ⟨fun e => h ((vek0 hAB).mpr e), by rz, by rz, by rz⟩
+    sk (vek (B - A) (C - A)) (B - A) = 0 ∧ sk (vek (B - A) (C - A)) (C - A) = 0 ∧
+    ∀ P : V, sk (vek (B - A) (C - A)) (P - A) = 0 ↔ ∃ u v : ℝ, P = A + u • (B - A) + v • (C - A) := by
+  have hn : vek (B - A) (C - A) ≠ 0 := fun e => h ((vek0 hAB).mpr e)
+  refine ⟨hn, by rz, by rz, fun P => ⟨fun k => ?_, ?_⟩⟩
+  · obtain ⟨u, v, e⟩ := dec hn (P - A)
+    rw [mes, k, zero_div, zero_smul, add_zero] at e
+    exact ⟨u, v, by rw [add_assoc, ← e]; abel⟩
+  · rintro ⟨u, v, rfl⟩; rz
 
 example := normala_tri_tocke 0 (1, 0, 0) (0, 1, 0) (by simp) (by simp)
 
@@ -716,17 +726,19 @@ theorem lega_sekajoci (s₁ s₂ T₁ T₂ : V) (h : vek s₁ s₂ ≠ 0) : (mes
 
 example := lega_sekajoci (1, 0, 0) (0, 1, 0) 0 (1, 1, 1) (by simp [vek])
 
-/-- Mimobežni premici: nevzporedni brez skupne točke; zgled dveh robov kocke; v ravnini (z = 0) jih ni.
+/-- Mimobežni premici: nevzporedni brez skupne točke; zgled dveh robov kocke; v nobeni ravnini n · r = d jih ni.
 trditev: UNI-ULFKKT-MAT/vektorji#lega-mimobezni
 besedilo: »**mimobežni**, če nista vzporedni in je $(\vec{s}_1, \vec{s}_2, \overrightarrow{T_1T_2}) \neq 0$; take premice v ravnini ne obstajajo, v prostoru pa so pogoste (npr. dva nevzporedna robova kocke, ki se ne stikata).« -/
 theorem lega_mimobezni : (∀ s₁ s₂ T₁ T₂ : V, vek s₁ s₂ ≠ 0 → (mes s₁ s₂ (T₂ - T₁) ≠ 0 ↔ ¬ ∃ t u : ℝ, T₁ + t • s₁ = T₂ + u • s₂)) ∧
-    (∀ s₁ s₂ T₁ T₂ : V, s₁.2.2 = 0 → s₂.2.2 = 0 → T₁.2.2 = 0 → T₂.2.2 = 0 → mes s₁ s₂ (T₂ - T₁) = 0) ∧
+    (∀ (n s₁ s₂ T₁ T₂ : V) (d : ℝ), n ≠ 0 → (∀ t : ℝ, sk n (T₁ + t • s₁) = d) → (∀ u : ℝ, sk n (T₂ + u • s₂) = d) → mes s₁ s₂ (T₂ - T₁) = 0) ∧
     (vek (1, 0, 0) (0, 1, 0) ≠ 0 ∧ mes (1, 0, 0) (0, 1, 0) ((0, 0, 1) - (0, 0, 0)) ≠ 0) := by
-  refine ⟨fun s₁ s₂ T₁ T₂ h => not_congr (sek h T₁ T₂), fun s₁ s₂ T₁ T₂ h1 h2 h3 h4 => ?_, by simp [vek], by simp [mes, sk, vek]⟩
-  simp [mes, sk, vek, h1, h2, h3, h4]
+  refine ⟨fun s₁ s₂ T₁ T₂ h => not_congr (sek h T₁ T₂), fun n s₁ s₂ T₁ T₂ d hn h1 h2 => ?_, by simp [vek], by simp [mes, sk, vek]⟩
+  have a := h1 0; have b := h1 1; have c := h2 0; have e := h2 1
+  simp only [sk, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at a b c e
+  refine (kopl _ _ _).2.2 ⟨n, hn, ?_, ?_, ?_⟩ <;> simp only [sk, Prod.fst_sub, Prod.snd_sub] <;> linarith
 
 example := lega_mimobezni.1 (1, 0, 0) (0, 1, 0) 0 (1, 1, 1) (by simp [vek])
-example := lega_mimobezni.2.1 (1, 0, 0) (0, 1, 0) 0 (1, 1, 0) rfl rfl rfl rfl
+example := lega_mimobezni.2.1 (0, 0, 1) (1, 0, 0) (0, 1, 0) (0, 0, 2) (1, 1, 2) 2 (by simp) (by simp [sk]) (by simp [sk])
 
 /-- pomozno -/
 theorem dtp {s : V} (hs : s ≠ 0) (T T₀ : V) : IsLeast {x | ∃ t : ℝ, x = dol (T - (T₀ + t • s))} (dol (vek s (T - T₀)) / dol s) := by
@@ -1342,6 +1354,24 @@ theorem naloga2_enakost (a b : V) : (b ≠ 0 → (|sk a b| = dol a * dol b ↔ d
 example := (naloga2_enakost (1, 0, 0) (0, 1, 0)).1 (by simp)
 example := (naloga2_enakost 0 (0, 1, 0)).2 (Or.inl rfl)
 
+/-- Cauchy-Schwarzeva neenakost v ℝⁿ z enakostjo natanko za vzporedna vektorja.
+trditev: UNI-ULFKKT-MAT/vektorji#naloga2-rn
+besedilo: »velja tudi v $\mathbb{R}^n$« -/
+theorem naloga2_rn {n : ℕ} (a b : EuclideanSpace ℝ (Fin n)) : inner ℝ a b = ∑ i, a i * b i ∧ |inner ℝ a b| ≤ ‖a‖ * ‖b‖ ∧
+    (b ≠ 0 → (|inner ℝ a b| = ‖a‖ * ‖b‖ ↔ ∃ l : ℝ, a = l • b)) := by
+  refine ⟨by simp [PiLp.inner_apply, mul_comm], abs_real_inner_le_norm a b, fun hb => ?_⟩
+  have hp := norm_pos_iff.mpr hb
+  constructor
+  · intro h
+    refine ⟨inner ℝ a b / ‖b‖ ^ 2, ?_⟩
+    rw [← sub_eq_zero, ← norm_eq_zero, ← pow_eq_zero_iff two_ne_zero, norm_sub_sq_real, inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    have : inner ℝ a b ^ 2 = ‖a‖ ^ 2 * ‖b‖ ^ 2 := by rw [← sq_abs, h]; ring
+    field_simp; linarith
+  · rintro ⟨l, rfl⟩
+    rw [real_inner_smul_left, real_inner_self_eq_norm_sq, abs_mul, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg ‖b‖)]; ring
+
+example := (naloga2_rn (n := 4) 0 (EuclideanSpace.single 0 1)).2.2 (by simp)
+
 /-- Protiprimer.
 trditev: UNI-ULFKKT-MAT/vektorji#naloga3-protiprimer
 besedilo: »Prvi sklep ne velja. Protiprimer: $\vec{a} = (1, 0, 0)$, $\vec{c} = (0, 1, 0)$, $\vec{b} = \vec{c} + \vec{a} = (1, 1, 0)$. Tedaj $\vec{a} \times \vec{b} = \vec{a} \times \vec{c} + \vec{a} \times \vec{a} = \vec{a} \times \vec{c} = (0, 0, 1)$, a $\vec{b} \neq \vec{c}$.« -/
@@ -1398,6 +1428,22 @@ theorem naloga3_odgovor : (¬ ∀ a b c : V, a ≠ 0 → vek a b = vek a c → b
 example := naloga3_odgovor.2 (1, 0, 0) 0 0 (by simp) rfl rfl
 
 /-! ## Drugače -/
+
+/-- Produkt je dolžina sence (projekcije a na smer b) krat |b|; pri topem kotu ima senca nasprotno smer (negativen večkratnik b) in produkt je negativen.
+trditev: UNI-ULFKKT-MAT/vektorji#slika-produkt
+besedilo: »- **Skalarni produkt** je dolžina sence vektorja $\vec{a}$ na smeri $\vec{b}$, pomnožena z $|\vec{b}|$ (pri topem kotu pade senca na nasprotno stran in je produkt negativen).« -/
+theorem slika_produkt (a b : V) (ha : a ≠ 0) (hb : b ≠ 0) (φ : ℝ) (h : Kot a b φ) :
+    (φ ≤ π / 2 → sk a b = dol ((sk a b / dol b ^ 2) • b) * dol b) ∧
+    (π / 2 < φ → sk a b = -(dol ((sk a b / dol b ^ 2) • b) * dol b) ∧ sk a b / dol b ^ 2 < 0 ∧ sk a b < 0) := by
+  have hp := dp hb
+  have e : dol ((sk a b / dol b ^ 2) • b) * dol b = |sk a b| := by
+    rw [dsm, abs_div, abs_of_pos (pow_pos hp 2)]; field_simp
+  rw [e]
+  refine ⟨fun k => (abs_of_nonneg (not_lt.mp fun q => absurd ((znak ha hb h).2.mp q) (not_lt.mpr k))).symm, fun k => ?_⟩
+  have q := (znak ha hb h).2.mpr k
+  exact ⟨by rw [abs_of_neg q, neg_neg], div_neg_of_neg_of_pos q (pow_pos hp 2), q⟩
+
+example := (slika_produkt (1, 0, 0) (0, 1, 0) (by simp) (by simp) _ k90).1 le_rfl
 
 /-- Projekcija je 0 natanko tedaj, ko sta vektorja pravokotna.
 trditev: UNI-ULFKKT-MAT/vektorji#slika-senca
@@ -1463,11 +1509,23 @@ theorem cosar2 {t c : ℝ} (hc : 0 < c) (h : 1 < c ^ 2 * (1 + t ^ 2)) : Real.cos
   refine lt_of_pow_lt_pow_left₀ 2 (by positivity) ?_
   rw [mul_pow, Real.sq_sqrt (by positivity)]; linarith
 
-/-- Vsota dveh vektorjev dolžine 1,5 pod kotom 104,5° ima dolžino 2 · 1,5 · cos 52,25° ≈ 1,84.
+/-- Vsota enako dolgih vektorjev leži na simetrali kota.
+pomozno -/
+theorem simetrala {a b : V} {r α : ℝ} (ha : dol a = r) (hb : dol b = r) (h0 : 0 ≤ α) (h1 : α ≤ π) (h : Kot a b (2 * α))
+    (hl : dol (a + b) = 2 * r * Real.cos α) : Kot a (a + b) α ∧ Kot b (a + b) α := by
+  have hs := ((kotsk a b _).1 h).2
+  rw [ha, hb, Real.cos_two_mul] at hs
+  have k1 : sk a (a + b) = dol a ^ 2 + sk a b := by rw [d2]; rz
+  have k2 : sk b (a + b) = dol b ^ 2 + sk a b := by rw [d2]; rz
+  constructor <;> rw [kotsk] <;> refine ⟨⟨h0, h1⟩, ?_⟩
+  · rw [hl, k1, ha, ← hs]; ring
+  · rw [hl, k2, hb, ← hs]; ring
+
+/-- Vsota dveh vektorjev dolžine 1,5 pod kotom 104,5° ima dolžino 2 · 1,5 · cos 52,25° ≈ 1,84 in z obema oklepa 52,25° (simetrala).
 trditev: UNI-ULFKKT-MAT/vektorji#stroka-dipol
 besedilo: »oklepata $104{,}5^\circ$; vsota leži na simetrali kota in je velika $2 \cdot 1{,}5 \cdot \cos 52{,}25^\circ \approx 1{,}84\,\mathrm{D}$« -/
 theorem stroka_dipol : (∀ a b : V, dol a = 1.5 → dol b = 1.5 → Kot a b (104.5 * (π / 180)) →
-      dol (a + b) = 2 * 1.5 * Real.cos (52.25 * (π / 180))) ∧ |2 * 1.5 * Real.cos (52.25 * (π / 180)) - 1.84| < 0.005 := by
+      dol (a + b) = 2 * 1.5 * Real.cos (52.25 * (π / 180)) ∧ Kot a (a + b) (52.25 * (π / 180)) ∧ Kot b (a + b) (52.25 * (π / 180))) ∧ |2 * 1.5 * Real.cos (52.25 * (π / 180)) - 1.84| < 0.005 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have k1 : 0.6119 < Real.cos (52.25 * (π / 180)) := by
@@ -1487,10 +1545,13 @@ theorem stroka_dipol : (∀ a b : V, dol a = 1.5 → dol b = 1.5 → Kot a b (10
     norm_num at this e ⊢
     rw [e]; linarith
   refine ⟨fun a b ha hb h => ?_, by rw [abs_lt]; constructor <;> linarith⟩
+  have e2 : (104.5 : ℝ) * (π / 180) = 2 * (52.25 * (π / 180)) := by ring
+  suffices hl : dol (a + b) = 2 * 1.5 * Real.cos (52.25 * (π / 180)) from
+    ⟨hl, simetrala ha hb (by positivity) (by linarith) (by rw [← e2]; exact h) hl⟩
   refine (pow_left_inj₀ (dn _) (by linarith) two_ne_zero).mp ?_
   have h1 : dol (a + b) ^ 2 = dol a ^ 2 + dol b ^ 2 + 2 * sk a b := by rw [d2, d2, d2]; rz
   have h2 := ((kotsk _ _ _).mp h).2
-  rw [show 104.5 * (π / 180) = 2 * (52.25 * (π / 180)) by ring, Real.cos_two_mul] at h2
+  rw [e2, Real.cos_two_mul] at h2
   rw [h1, ← h2, ha, hb]; ring
 
 example := stroka_dipol.1 (1.5, 0, 0) (1.5 * Real.cos (104.5 * (π / 180)), 1.5 * Real.sin (104.5 * (π / 180)), 0)
@@ -1516,15 +1577,29 @@ theorem stroka_gostota : (∀ a b c β : ℝ, 0 < a → 0 < b → 0 < c → 0 < 
 
 example := stroka_gostota.1 1 1 1 1 one_pos one_pos one_pos one_pos (by linarith [Real.pi_gt_three])
 
-/-- Razmik mrežnih ravnin (razdalja izhodišča do hx + ky + lz = a); (200) v NaCl; Braggov zakon.
+/-- Mrežne ravnine so hx + ky + lz = m a za cele m; razdalja izhodišča do m-te je |m| a/√(h² + k² + l²), od ravnin, ki ne gredo skozi izhodišče, je torej
+hx + ky + lz = a med najbližjimi; razdalja vsake točke m-te ravnine do naslednje je razmik d; (200) v NaCl; Braggov zakon.
 trditev: UNI-ULFKKT-MAT/vektorji#stroka-difrakcija
 besedilo: »normalo $(h, k, l)$; ravnina, najbližja izhodišču, je $hx + ky + lz = a$. Po formuli za razdaljo točke do ravnine je razmik ravnin $d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$. Za ravnine $(200)$ v $\mathrm{NaCl}$ je $d = 282\,\mathrm{pm}$; z Braggovim zakonom $2d\sin\theta = \lambda$ in bakrovim sevanjem $\lambda = 154\,\mathrm{pm}$ dobimo $\sin\theta \approx 0{,}273$, torej uklonski vrh pri $2\theta \approx 31{,}7^\circ$« -/
 theorem stroka_difrakcija : (∀ h k l a : ℝ, 0 < a → ((h, k, l) : V) ≠ 0 →
-      IsLeast {r | ∃ P : V, h * P.1 + k * P.2.1 + l * P.2.2 = a ∧ r = dol ((0, 0, 0) - P)} (a / √(h ^ 2 + k ^ 2 + l ^ 2))) ∧
+      IsLeast {r | ∃ P : V, h * P.1 + k * P.2.1 + l * P.2.2 = a ∧ r = dol ((0, 0, 0) - P)} (a / √(h ^ 2 + k ^ 2 + l ^ 2)) ∧ ∀ m : ℤ,
+        IsLeast {r | ∃ P : V, h * P.1 + k * P.2.1 + l * P.2.2 = m * a ∧ r = dol ((0, 0, 0) - P)} (|(m : ℝ)| * a / √(h ^ 2 + k ^ 2 + l ^ 2)) ∧
+        (m ≠ 0 → a / √(h ^ 2 + k ^ 2 + l ^ 2) ≤ |(m : ℝ)| * a / √(h ^ 2 + k ^ 2 + l ^ 2)) ∧
+        ∀ T : V, h * T.1 + k * T.2.1 + l * T.2.2 = m * a →
+          IsLeast {r | ∃ P : V, h * P.1 + k * P.2.1 + l * P.2.2 = (m + 1) * a ∧ r = dol (T - P)} (a / √(h ^ 2 + k ^ 2 + l ^ 2))) ∧
     564 / √(2 ^ 2 + 0 ^ 2 + 0 ^ 2) = 282 ∧ (∀ s : ℝ, 2 * 282 * s = 154 ↔ s = 154 / 564) ∧ |(154 : ℝ) / 564 - 0.273| < 0.0005 ∧
     |2 * Real.arcsin (154 / 564) * (180 / π) - 31.7| < 0.05 := by
   refine ⟨fun h k l a ha hn => ?_, ?_, fun s => ?_, by norm_num [abs_lt], ?_⟩
-  · have := razdalja_ravnina h k l a 0 0 0 hn
+  · refine ⟨?_, fun m => ⟨?_, fun hm => ?_, fun T hT => ?_⟩⟩
+    rotate_left
+    · have := razdalja_ravnina h k l (m * a) 0 0 0 hn
+      simpa [abs_mul, abs_of_nonneg ha.le] using this
+    · have : (1 : ℝ) ≤ |(m : ℝ)| := by exact_mod_cast Int.one_le_abs hm
+      gcongr
+      nlinarith
+    · have := razdalja_ravnina h k l ((m + 1) * a) T.1 T.2.1 T.2.2 hn
+      rwa [hT, show (m : ℝ) * a - (m + 1) * a = -a by ring, abs_neg, abs_of_pos ha] at this
+    have := razdalja_ravnina h k l a 0 0 0 hn
     rwa [show |h * 0 + k * 0 + l * 0 - a| = a by rw [show h * 0 + k * 0 + l * 0 - a = -a by ring, abs_neg, abs_of_pos ha]] at this
   · rw [show (2 : ℝ) ^ 2 + 0 ^ 2 + 0 ^ 2 = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num
   · constructor <;> intro h <;> linarith
@@ -1538,7 +1613,8 @@ theorem stroka_difrakcija : (∀ h k l a : ℝ, 0 < a → ((h, k, l) : V) ≠ 0 
     have b := am (l := 0.2765) (u := 0.2767) a1 a2 (by norm_num) (by norm_num) (by norm_num)
     rw [h]; apply stop <;> linarith [Real.pi_gt_d4, Real.pi_lt_d4]
 
-example := stroka_difrakcija.1 1 0 0 1 one_pos (by simp)
+example := (stroka_difrakcija.1 2 0 0 564 (by norm_num) (by simp)).1
+example := ((stroka_difrakcija.1 2 0 0 564 (by norm_num) (by simp)).2 1).2.2 (282, 0, 0) (by norm_num)
 
 /-- Točka na premici.
 trditev: UNI-ULFKKT-MAT/vektorji#koraki-tocka
@@ -1638,6 +1714,18 @@ theorem natancno_cauchy (a b : V) : |sk a b| ≤ dol a * dol b ∧ (|sk a b| = d
     exact ⟨by rw [le_div_iff₀ h]; linarith, by rw [div_le_iff₀ h]; linarith⟩
 
 example := (natancno_cauchy (1, 0, 0) (0, 1, 0)).2.2 (by simp) (by simp)
+
+/-- Kot v ℝⁿ: natanko en φ ∈ [0, π] ima cos φ = a · b/(|a||b|).
+trditev: UNI-ULFKKT-MAT/vektorji#natancno-kot-rn
+besedilo: »kot je dobro definiran tudi v $\mathbb{R}^n$« -/
+theorem natancno_kot_rn {n : ℕ} (a b : EuclideanSpace ℝ (Fin n)) (ha : a ≠ 0) (hb : b ≠ 0) :
+    inner ℝ a b / (‖a‖ * ‖b‖) ∈ Set.Icc (-1) 1 ∧ ∃! φ : ℝ, φ ∈ Set.Icc 0 π ∧ Real.cos φ = inner ℝ a b / (‖a‖ * ‖b‖) := by
+  have h := mul_pos (norm_pos_iff.mpr ha) (norm_pos_iff.mpr hb)
+  have h1 := abs_le.mp (abs_real_inner_le_norm a b)
+  have h2 : inner ℝ a b / (‖a‖ * ‖b‖) ∈ Set.Icc (-1) 1 := ⟨by rw [le_div_iff₀ h]; linarith, by rw [div_le_iff₀ h]; linarith⟩
+  exact ⟨h2, _, ⟨⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩, Real.cos_arccos h2.1 h2.2⟩, fun φ k => by rw [← k.2, Real.arccos_cos k.1.1 k.1.2]⟩
+
+example := natancno_kot_rn (n := 4) (EuclideanSpace.single 0 1) (EuclideanSpace.single 1 1) (by simp) (by simp)
 
 /-- Lagrangeova identiteta.
 trditev: UNI-ULFKKT-MAT/vektorji#natancno-lagrange

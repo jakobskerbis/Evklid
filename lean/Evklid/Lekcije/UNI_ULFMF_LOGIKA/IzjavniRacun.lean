@@ -599,9 +599,26 @@ def SamoKD : Fml V → Prop
   | .dis A B => SamoKD A ∧ SamoKD B
   | _ => False
 
+/-- Literal: spremenljivka ali njena negacija. -/
+def JeLiteral : Fml V → Prop
+  | .var _ => True
+  | .neg (.var _) => True
+  | _ => False
+/-- Konjunkcija literalov. -/
+def JeKonjLit : Fml V → Prop
+  | .kon A B => JeKonjLit A ∧ JeKonjLit B
+  | A => JeLiteral A
+/-- Disjunktivna normalna oblika: disjunkcija konjunkcij literalov. -/
+def JeDNO : Fml V → Prop
+  | .dis A B => JeDNO A ∧ JeDNO B
+  | A => JeKonjLit A
+
+/-- Literal, ki je pri določilu w resničen: spremenljivka z vrednostjo 1 ali negacija spremenljivke z vrednostjo 0. -/
+def literal {n : ℕ} (w : Fin (n + 1) → Bool) (i : Fin (n + 1)) : Fml (Fin (n + 1)) :=
+  if w i then .var i else ¬ₗ(.var i)
 /-- Konjunkcija za vrstico w: spremenljivke z vrednostjo 1 in negacije spremenljivk z vrednostjo 0. -/
 def vrstica {n : ℕ} (w : Fin (n + 1) → Bool) : Fml (Fin (n + 1)) :=
-  (List.finRange (n + 1)).foldr (fun i A => (if w i then .var i else ¬ₗ(.var i)) ∧ₗ A) (.var 0 ∨ₗ ¬ₗ(.var 0))
+  (List.finRange n).foldr (fun i A => literal w i.succ ∧ₗ A) (literal w 0)
 /-- Disjunktivna normalna oblika funkcije f: disjunkcija vrstic z vrednostjo 1 (na koncu protislovje p ∧ ¬p). -/
 noncomputable def dno {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : Fml (Fin (n + 1)) :=
   (Finset.univ.filter fun w => f w = true).toList.foldr (fun w A => vrstica w ∨ₗ A) (.var 0 ∧ₗ ¬ₗ(.var 0))
@@ -609,16 +626,17 @@ noncomputable def dno {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : Fml (Fin
 /-- Vrednost konjunkcije vrstice.
 pomozno -/
 theorem val_vrstica {n : ℕ} (w u : Fin (n + 1) → Bool) : val u (vrstica w) = true ↔ u = w := by
-  have h : ∀ l : List (Fin (n + 1)), val u (l.foldr (fun i A => (if w i then .var i else ¬ₗ(.var i)) ∧ₗ A)
-      (.var 0 ∨ₗ ¬ₗ(.var 0))) = true ↔ ∀ i ∈ l, u i = w i := by
+  have h0 : ∀ i, val u (literal w i) = true ↔ u i = w i := fun i => by
+    cases hw : w i <;> simp [literal, val, hw]
+  have h : ∀ l : List (Fin n), val u (l.foldr (fun i A => literal w i.succ ∧ₗ A) (literal w 0)) = true ↔
+      u 0 = w 0 ∧ ∀ i ∈ l, u i.succ = w i.succ := by
     intro l
     induction l with
-    | nil => simp [val]
+    | nil => simp [h0]
     | cons a l ih =>
-      simp only [List.foldr_cons, val, Bool.and_eq_true, ih, List.forall_mem_cons]
-      refine and_congr_left fun _ => ?_
-      cases hw : w a <;> simp [val]
-  rw [vrstica, h, funext_iff]
+      simp only [List.foldr_cons, val, Bool.and_eq_true, ih, h0, List.forall_mem_cons]
+      tauto
+  rw [vrstica, h, funext_iff, Fin.forall_fin_succ]
   simp
 
 /-- DNO ima predpisano tabelo.
@@ -633,22 +651,58 @@ theorem val_dno {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) (u : Fin (n + 1)
   rw [Bool.eq_iff_iff, dno, h]
   simp
 
-/-- DNO vsebuje le ¬, ∧, ∨.
+/-- Konjunkcija vrstice je konjunkcija literalov.
 pomozno -/
-theorem dno_samo {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : SamoNKD (dno f) := by
-  have h1 : ∀ (w : Fin (n + 1) → Bool) (l : List (Fin (n + 1))), SamoNKD (l.foldr
-      (fun i A => (if w i then .var i else ¬ₗ(.var i)) ∧ₗ A) (.var 0 ∨ₗ ¬ₗ(.var 0))) := by
-    intro w l
-    induction l with
-    | nil => simp [SamoNKD]
-    | cons a l ih =>
-      refine ⟨?_, ih⟩
-      cases hw : w a <;> simp [SamoNKD]
+theorem vrstica_konj {n : ℕ} (w : Fin (n + 1) → Bool) : JeKonjLit (vrstica w) := by
+  have h0 : ∀ i, JeKonjLit (literal w i) := fun i => by
+    cases hw : w i <;> simp [literal, hw, JeKonjLit, JeLiteral]
+  rw [vrstica]
+  generalize List.finRange n = l
+  induction l with
+  | nil => exact h0 0
+  | cons a l ih => exact ⟨h0 _, ih⟩
+
+/-- Konjunkcija literalov je (enočlena) disjunktivna normalna oblika.
+pomozno -/
+theorem konj_dno : ∀ A : Fml V, JeKonjLit A → JeDNO A
+  | .kon _ _, h => h
+  | .var _, h => h
+  | .neg _, h => h
+  | .dis _ _, h => absurd h (by simp [JeKonjLit, JeLiteral])
+  | .imp _ _, h => h
+  | .ekv _ _, h => h
+
+/-- `dno f` je res disjunkcija konjunkcij literalov.
+pomozno -/
+theorem dno_oblika {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : JeDNO (dno f) := by
   rw [dno]
   generalize (Finset.univ.filter fun w => f w = true).toList = l
   induction l with
-  | nil => simp [SamoNKD]
-  | cons a l ih => exact ⟨h1 a _, ih⟩
+  | nil => simp [JeDNO, JeKonjLit, JeLiteral]
+  | cons a l ih => exact ⟨konj_dno _ (vrstica_konj a), ih⟩
+
+/-- Disjunktivna normalna oblika vsebuje le ¬, ∧, ∨.
+pomozno -/
+theorem samo_literal : ∀ A : Fml V, JeLiteral A → SamoNKD A
+  | .var _, _ => trivial
+  | .neg (.var _), _ => trivial
+/-- Konjunkcija literalov vsebuje le ¬, ∧, ∨.
+pomozno -/
+theorem samo_konj : ∀ A : Fml V, JeKonjLit A → SamoNKD A
+  | .kon A B, h => ⟨samo_konj A h.1, samo_konj B h.2⟩
+  | .var _, _ => trivial
+  | .neg A, h => samo_literal (.neg A) h
+/-- DNO vsebuje le ¬, ∧, ∨.
+pomozno -/
+theorem samo_dno : ∀ A : Fml V, JeDNO A → SamoNKD A
+  | .dis A B, h => ⟨samo_dno A h.1, samo_dno B h.2⟩
+  | .var _, _ => trivial
+  | .neg A, h => samo_literal (.neg A) h
+  | .kon A B, h => samo_konj (.kon A B) h
+
+/-- DNO vsebuje le ¬, ∧, ∨.
+pomozno -/
+theorem dno_samo {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : SamoNKD (dno f) := samo_dno _ (dno_oblika f)
 
 /-- Prevod v veznika ¬ in ⇒: p ∨ q ↦ ¬p ⇒ q, p ∧ q ↦ ¬(p ⇒ ¬q). -/
 def prevod : Fml V → Fml V
@@ -688,8 +742,8 @@ theorem izpit_dno {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) :
 /-- Naloga 3, korak 2: DNO (disjunkcija konjunkcij vrstic z vrednostjo 1) ima dano tabelo in le veznike ¬, ∧, ∨.
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#naloga-3-korak-2
 besedilo: »Nabor $\{\neg, \wedge, \vee\}$ je poln: vsako tabelo zapišemo z disjunktivno normalno obliko.« -/
-theorem naloga3_korak2 {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : SamoNKD (dno f) ∧ ∀ v, val v (dno f) = f v :=
-  ⟨dno_samo f, val_dno f⟩
+theorem naloga3_korak2 {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) :
+    JeDNO (dno f) ∧ SamoNKD (dno f) ∧ ∀ v, val v (dno f) = f v := ⟨dno_oblika f, dno_samo f, val_dno f⟩
 
 /-- Naloga 3, korak 3: p ⇒ q ∼ ¬p ∨ q, zato p ∨ q ∼ ¬p ⇒ q.
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#naloga-3-korak-3

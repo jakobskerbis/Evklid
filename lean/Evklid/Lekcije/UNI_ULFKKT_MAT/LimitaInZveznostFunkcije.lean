@@ -368,6 +368,14 @@ theorem potencna_oblika {f g : ℝ → ℝ} {a E : ℝ} (hf : ∀ᶠ x in 𝓝[�
 example := potencna_oblika (f := fun _ => 1) (g := fun x => x) (a := 0) (E := 0) (Eventually.of_forall fun _ => one_pos)
   (fun ε hε => ⟨1, one_pos, fun x _ _ => by simpa using hε⟩)
 
+/-- |x sin(1/x)| je med −|x| in |x|, obe meji gresta proti 0.
+pomozno -/
+theorem sendvic_zgled : (∀ x : ℝ, -|x| ≤ x * Real.sin (1 / x) ∧ x * Real.sin (1 / x) ≤ |x|) ∧
+    Lim (fun x => -|x|) 0 0 ∧ Lim (fun x => |x|) 0 0 := by
+  refine ⟨fun x => abs_le.1 ?_, fun ε hε => ⟨ε, hε, fun x _ hx => by simpa using hx⟩,
+    fun ε hε => ⟨ε, hε, fun x _ hx => by simpa using hx⟩⟩
+  rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_sin_le_one _)
+
 /-- Izrek o sendviču.
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#sendvic
 besedilo: »Naj za vse $x$ iz neke okolice točke $a$, razen morda za $x = a$, velja $g(x) \le f(x) \le h(x)$ in naj bo $\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L$. Tedaj je tudi $\lim_{x \to a} f(x) = L$.« -/
@@ -384,9 +392,8 @@ theorem sendvic {f g h : ℝ → ℝ} {a L r : ℝ} (hr : 0 < r)
   have h3 := H x h0 hx.1
   exact abs_lt.2 ⟨by linarith, by linarith⟩
 
-example := sendvic (f := fun _ => 0) (g := fun _ => 0) (h := fun _ => 0) (a := 0) (L := 0) one_pos
-  (fun _ _ _ => ⟨le_rfl, le_rfl⟩) (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
-  (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
+example := sendvic (f := fun x => x * Real.sin (1 / x)) (g := fun x => -|x|) (h := fun x => |x|) (a := 0) (L := 0) one_pos
+  (fun x _ _ => sendvic_zgled.1 x) sendvic_zgled.2.1 sendvic_zgled.2.2
 
 /-- Dokaz sendviča (neenakosti veljajo v okolici a polmera r, razen morda v a): pri dovolj majhnem |x − a| > 0 je L − ε < g ≤ f ≤ h < L + ε.
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#dokaz-sendvica
@@ -404,9 +411,8 @@ theorem dokaz_sendvica {f g h : ℝ → ℝ} {a L ε r : ℝ} (hε : 0 < ε) (hr
   have h3 := H x h0 hx.1
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-example := dokaz_sendvica (f := fun _ => 0) (g := fun _ => 0) (h := fun _ => 0) (a := 0) (L := 0) one_pos one_pos
-  (fun _ _ _ => ⟨le_rfl, le_rfl⟩) (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
-  (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
+example := dokaz_sendvica (f := fun x => x * Real.sin (1 / x)) (g := fun x => -|x|) (h := fun x => |x|) (a := 0) (L := 0)
+  one_pos one_pos (fun x _ _ => sendvic_zgled.1 x) sendvic_zgled.2.1 sendvic_zgled.2.2
 
 /-- x·sin(1/x) → 0, ker je −|x| ≤ x sin(1/x) ≤ |x|.
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#x-sin-ena-x
@@ -519,6 +525,29 @@ theorem bolzano {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hf : ContinuousOn f
   · rintro rfl; simp [k] at h
 
 example := bolzano (f := fun x => x) (a := -1) (b := 1) (by norm_num) continuousOn_id (by norm_num)
+
+/-- Izrek o vmesni vrednosti iz Bolzanovega izreka za g = f − d (d strogo med f(a) in f(b); če je d = f(a) ali d = f(b), je c = a oziroma c = b).
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#vmesna-iz-bolzana
+besedilo: »Če je $d = f(a)$ ali $d = f(b)$, je trditev očitna. Sicer je $g(x) = f(x) - d$ zvezna na $[a, b]$ in $g(a) \cdot g(b) < 0$, ker $d$ leži strogo med $f(a)$ in $f(b)$. Po Bolzanovem izreku obstaja $c$ z $g(c) = 0$, torej $f(c) = d$.« -/
+theorem vmesna_iz_bolzana {f : ℝ → ℝ} {a b d : ℝ} (hab : a < b) (hf : ContinuousOn f (Icc a b)) :
+    (d = f a ∨ d = f b → ∃ c ∈ Icc a b, f c = d) ∧
+    ((f a < d ∧ d < f b) ∨ (f b < d ∧ d < f a) →
+      ContinuousOn (fun x => f x - d) (Icc a b) ∧ (f a - d) * (f b - d) < 0 ∧ ∃ c ∈ Ioo a b, f c - d = 0 ∧ f c = d) := by
+  constructor
+  · rintro (h | h)
+    · exact ⟨a, left_mem_Icc.2 hab.le, h.symm⟩
+    · exact ⟨b, right_mem_Icc.2 hab.le, h.symm⟩
+  · intro hd
+    have k : ContinuousOn (fun x => f x - d) (Icc a b) := hf.sub continuousOn_const
+    have n : (f a - d) * (f b - d) < 0 := by
+      rcases hd with h | h
+      · exact mul_neg_of_neg_of_pos (by linarith) (by linarith)
+      · exact mul_neg_of_pos_of_neg (by linarith) (by linarith)
+    obtain ⟨c, hc, e⟩ := bolzano hab k n
+    exact ⟨k, n, c, hc, e, by linarith⟩
+
+example := (vmesna_iz_bolzana (f := fun x => x ^ 2) (a := 0) (b := 2) (d := 2) two_pos (by fun_prop)).2
+  (Or.inl (by norm_num))
 
 /-- Zaloga vrednosti zvezne funkcije na [a, b] je zaprt interval [min, max].
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#zaloga-vrednosti

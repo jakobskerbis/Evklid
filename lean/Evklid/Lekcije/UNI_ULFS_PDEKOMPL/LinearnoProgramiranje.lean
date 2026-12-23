@@ -4,9 +4,11 @@ sha256: 8e845069d46a7800c6503893aef6b2b154fcd455ccbc208713c1a8b974de00bf
 Model: množine so realna števila (dovoljeni so deli pladnjev in serij), enote so izpuščene. `S m p` je dopustno območje stojnice z m kg moke in p urami pečice,
 `Max z A p` pove, da je p dopustna točka območja A in ima med dopustnimi največji z (`Min` najmanjši). Senčna cena je prirastek največjega dobička na enoto vira.
 Splošna dualnost je zapisana za matriko A z m vrsticami in n stolpci. »Slovar« so enačbe med spremenljivkami, ki veljajo, ko veljajo definicije dopolnilnih.
-Ni v Leanu: splošni izrek, da je optimum dosežen v oglišču, krepka dualnost v splošnem (enakost vrednosti je dokazana pri stojnici, delavnici in livarni), splošna komplementarnost, simpleksna
-metoda kot postopek, končnost in Blandovo pravilo, bazna dopustna rešitev kot oglišče, dvofazna metoda in veliki M, gradient in slika, primerjava z Lagrangeevimi
-multiplikatorji, zgodba, uporaba v restavraciji.
+Oglišče je ekstremna točka dopustnega območja. Modela in duala nalog 1 in 3 sta zapisana z matriko podatkov iz besedila (`naloga_1_1`, `naloga_1_9`, `naloga_3_1`,
+`naloga_3_2`); prevod zgodbe v podatke je del modela in ni dokazan.
+Ni v Leanu: krepka dualnost v splošnem (enakost vrednosti je dokazana pri stojnici, delavnici in livarni; komplementarnost je zato dokazana za par dopustnih točk z enako
+vrednostjo), simpleksna metoda kot postopek, končnost in Blandovo pravilo, bazna dopustna rešitev kot oglišče, dvofazna metoda in veliki M, gradient in slika,
+optimum vzdolž celega roba v splošnem (dokazan je zgled s pito po 5 €), primerjava z Lagrangeevimi multiplikatorji, zgodba, uporaba v restavraciji.
 -/
 module
 
@@ -159,6 +161,21 @@ theorem dopolnilni (x y s t : ℝ) (h1 : s = 6 - x - y) (h2 : t = 10 - 2 * x - y
   constructor <;> rintro ⟨a, b, c, d⟩ <;> refine ⟨?_, ?_, c, d⟩ <;> linarith
 
 example := dopolnilni 0 0 6 10 (by norm_num) (by norm_num)
+
+/-- Če je na dopustnem območju z = z₀ + Σ cⱼ Nⱼ z nenegativnimi nebaznimi Nⱼ in vsemi cⱼ ≤ 0, je točka, v kateri so vse nebazne enake 0, optimum.
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#pogoj-optimuma
+besedilo: »Ko imajo vse nebazne spremenljivke v vrstici $z$ koeficient $\le 0$, smo v optimumu.« -/
+theorem pogoj_optimuma {α : Type*} {n : ℕ} (z : α → ℝ) (A : Set α) (p : α) (z₀ : ℝ) (c : Fin n → ℝ) (N : α → Fin n → ℝ) (hz : ∀ q ∈ A, z q = z₀ + ∑ j, c j * N q j)
+    (hN : ∀ q ∈ A, ∀ j, 0 ≤ N q j) (hc : ∀ j, c j ≤ 0) (hp : p ∈ A) (h0 : ∀ j, N p j = 0) : Max z A p := by
+  refine ⟨hp, fun q hq => ?_⟩
+  rw [hz q hq, hz p hp]
+  have a : ∑ j, c j * N p j = 0 := Finset.sum_eq_zero fun j _ => by rw [h0, mul_zero]
+  have b : ∑ j, c j * N q j ≤ 0 := Finset.sum_nonpos fun j _ => mul_nonpos_of_nonpos_of_nonneg (hc j) (hN q hq j)
+  linarith
+
+example := pogoj_optimuma (fun q : ℝ × ℝ => 5 * q.1 + 3 * q.2) (S 6 10) (4, 2) 26 (![-1, -2]) (fun q => ![6 - q.1 - q.2, 10 - 2 * q.1 - q.2])
+  (fun q _ => by simp [Fin.sum_univ_two]; ring) (fun q h j => by fin_cases j <;> simp <;> linarith [h.1, h.2.1]) (fun j => by fin_cases j <;> norm_num) o26.1
+  (fun j => by fin_cases j <;> norm_num)
 
 /-- Dualni omejitvi.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#dual-omejitve
@@ -365,6 +382,53 @@ theorem napaka_neomejeno : (∀ m : ℝ, 5 ≤ m → m ≤ 10 → Max (fun q => 
 
 example := napaka_neomejeno.1 6 (by norm_num) (by norm_num)
 
+/-! ## Povzetek -/
+
+/-- Linearna funkcija x ↦ c · x kot zvezna linearna preslikava. -/
+noncomputable def lin {n : ℕ} (c : Fin n → ℝ) : (Fin n → ℝ) →L[ℝ] ℝ := ∑ i, c i • (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ)
+
+/-- pomozno -/
+theorem lin_e {n : ℕ} (c x : Fin n → ℝ) : lin c x = c ⬝ᵥ x := by simp [lin, dotProduct]
+
+/-- Če ima linearni program max c · x, Ax ≤ b, x ≥ 0 optimum, je med optimalnimi točkami tudi oglišče (ekstremna točka) dopustnega območja.
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#povzetek-oglisce
+besedilo: »Če optimum obstaja, je dosežen v oglišču« -/
+theorem povzetek_oglisce {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c : Fin n → ℝ) (h : ∃ p, Max (fun x => c ⬝ᵥ x) {x | A *ᵥ x ≤ b ∧ 0 ≤ x} p) :
+    ∃ v ∈ Set.extremePoints ℝ {x | A *ᵥ x ≤ b ∧ 0 ≤ x}, Max (fun x => c ⬝ᵥ x) {x | A *ᵥ x ≤ b ∧ 0 ≤ x} v := by
+  obtain ⟨p, hp, hm⟩ := h
+  set P : Set (Fin n → ℝ) := {x | A *ᵥ x ≤ b ∧ 0 ≤ x} with hP
+  have cP : IsClosed P := (isClosed_le (Continuous.matrix_mulVec continuous_const continuous_id) continuous_const).inter (isClosed_le continuous_const continuous_id)
+  set F : Set (Fin n → ℝ) := (lin c).toExposed P with hF
+  have eF : IsExposed ℝ P F := ContinuousLinearMap.toExposed.isExposed
+  have pF : p ∈ F := ⟨hp, fun y hy => by rw [lin_e, lin_e]; exact hm y hy⟩
+  have cF : IsClosed F := eF.isClosed cP
+  set K : Set (Fin n → ℝ) := (lin (-1)).toExposed F with hK
+  have eK : IsExposed ℝ F K := ContinuousLinearMap.toExposed.isExposed
+  have s : ∀ x : Fin n → ℝ, lin (-1) x = -∑ i, x i := fun x => by simp [lin_e, dotProduct]
+  have omej : ∀ x : Fin n → ℝ, x ∈ F → ∑ i, x i ≤ ∑ i, p i → x ∈ Set.Icc (0 : Fin n → ℝ) fun _ => ∑ i, p i := fun x hx h =>
+    ⟨hx.1.2, fun i => (Finset.single_le_sum (fun j _ => hx.1.2 j) (Finset.mem_univ i)).trans h⟩
+  have kG : IsCompact (F ∩ {x | ∑ i, x i ≤ ∑ i, p i}) :=
+    isCompact_Icc.of_isClosed_subset (cF.inter (isClosed_le (by fun_prop) continuous_const)) fun x hx => omej x hx.1 hx.2
+  obtain ⟨q, hq, hqm⟩ := kG.exists_isMinOn ⟨p, pF, by simp⟩ (by fun_prop : Continuous fun x : Fin n → ℝ => ∑ i, x i).continuousOn
+  have qK : q ∈ K := ⟨hq.1, fun y hy => by
+    rw [s, s, neg_le_neg_iff]
+    by_cases k : ∑ i, y i ≤ ∑ i, p i
+    · exact hqm ⟨hy, k⟩
+    · exact hq.2.trans (not_le.1 k).le⟩
+  have kK : IsCompact K := kG.of_isClosed_subset (eK.isClosed cF) fun x hx => ⟨hx.1, by
+    have := hx.2 p pF
+    rw [s, s, neg_le_neg_iff] at this; exact this⟩
+  obtain ⟨v, hv⟩ := kK.extremePoints_nonempty ⟨q, qK⟩
+  have vP := (eF.isExtreme.trans eK.isExtreme).extremePoints_subset_extremePoints hv
+  exact ⟨v, vP, vP.1, fun y hy => by have := hv.1.1.2 y hy; rwa [lin_e, lin_e] at this⟩
+
+example := povzetek_oglisce (!![1, 1; 2, 1]) (![6, 10]) (![5, 3]) ⟨![4, 2], ⟨by intro i; fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two],
+  by intro i; fin_cases i <;> norm_num⟩, fun x h => by
+    have a := h.1 0
+    have b := h.1 1
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at a b ⊢
+    linarith⟩
+
 /-! ## Naloga 1 -/
 
 /-- pomozno -/
@@ -375,6 +439,20 @@ theorem del {a b c : ℝ} (h1 : b ≤ a) (h2 : a ≤ 3 * b) (h3 : b ≤ c) : Max
   obtain ⟨p, q, r, u, v, w⟩ := mDe.mp h
   show 4 * x + 5 * y + 2 * z ≤ 4 * ((a - b) / 2) + 5 * 0 + 2 * ((3 * b - a) / 2)
   linarith
+
+/-- Naloga 1, model: dopustne so natanko točke z nenegativnimi x in s; omejitve so matrične Ax ≤ b s stolpci porabe po izdelkih.
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-1-1
+besedilo: »Začetni slovar: $s_1 = 14 - 3x_1 - 3x_2 - x_3$, $s_2 = 8 - x_1 - 3x_2 - x_3$, $s_3 = 16 - x_1 - 4x_2 - x_3$.« -/
+theorem naloga_1_1 (x₁ x₂ x₃ s₁ s₂ s₃ : ℝ) (h1 : s₁ = 14 - 3 * x₁ - 3 * x₂ - x₃) (h2 : s₂ = 8 - x₁ - 3 * x₂ - x₃) (h3 : s₃ = 16 - x₁ - 4 * x₂ - x₃) :
+    ((x₁, x₂, x₃) ∈ De 14 8 16 ↔ 0 ≤ s₁ ∧ 0 ≤ s₂ ∧ 0 ≤ s₃ ∧ 0 ≤ x₁ ∧ 0 ≤ x₂ ∧ 0 ≤ x₃) ∧
+    ((x₁, x₂, x₃) ∈ De 14 8 16 ↔ !![3, 3, 1; 1, 3, 1; 1, 4, 1] *ᵥ ![x₁, x₂, x₃] ≤ ![14, 8, 16] ∧ 0 ≤ ![x₁, x₂, x₃]) := by
+  subst h1 h2 h3
+  rw [mDe]
+  constructor
+  · constructor <;> rintro ⟨a, b, c, d, e, f⟩ <;> refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+  · simp [Pi.le_def, Fin.forall_fin_succ, add_assoc, and_assoc, mul_comm]
+
+example := naloga_1_1 0 0 0 14 8 16 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Naloga 1, prvi količnik in izražen x₂.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-1-2
@@ -444,6 +522,17 @@ theorem dd : Min (fun q => 14 * q.1 + 8 * q.2.1 + 16 * q.2.2) Dd (1, 1, 0) := by
   obtain ⟨p, q, r, u, v, w⟩ := mDd.mp h
   show (14 * 1 + 8 * 1 + 16 * 0 : ℝ) ≤ 14 * x + 8 * y + 16 * z
   linarith
+
+/-- Naloga 1, dual: b · y in Aᵀy ≥ c, y ≥ 0 za matriko A, desne strani b in dobičke c iz modela.
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-1-9
+besedilo: »Dual: $w = 14y_1 + 8y_2 + 16y_3 \to \min$ pri $3y_1 + y_2 + y_3 \ge 4$, $3y_1 + 3y_2 + 4y_3 \ge 5$, $y_1 + y_2 + y_3 \ge 2$, $y_1, y_2, y_3 \ge 0$.« -/
+theorem naloga_1_9 (y₁ y₂ y₃ : ℝ) : ![14, 8, 16] ⬝ᵥ ![y₁, y₂, y₃] = 14 * y₁ + 8 * y₂ + 16 * y₃ ∧
+    (![4, 5, 2] ≤ !![3, 3, 1; 1, 3, 1; 1, 4, 1]ᵀ *ᵥ ![y₁, y₂, y₃] ∧ 0 ≤ ![y₁, y₂, y₃] ↔
+      3 * y₁ + y₂ + y₃ ≥ 4 ∧ 3 * y₁ + 3 * y₂ + 4 * y₃ ≥ 5 ∧ y₁ + y₂ + y₃ ≥ 2 ∧ 0 ≤ y₁ ∧ 0 ≤ y₂ ∧ 0 ≤ y₃) ∧
+    ((y₁, y₂, y₃) ∈ Dd ↔ 3 * y₁ + y₂ + y₃ ≥ 4 ∧ 3 * y₁ + 3 * y₂ + 4 * y₃ ≥ 5 ∧ y₁ + y₂ + y₃ ≥ 2 ∧ 0 ≤ y₁ ∧ 0 ≤ y₂ ∧ 0 ≤ y₃) := by
+  refine ⟨?_, ?_, mDd⟩
+  · simp [dotProduct, Fin.sum_univ_succ]; ring
+  · simp [Pi.le_def, Fin.forall_fin_succ, add_assoc, and_assoc, mul_comm]
 
 /-- Naloga 1, dualne omejitve pri senčnih cenah.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-1-10
@@ -577,6 +666,26 @@ theorem ld : Max (fun q => 16 * q.1 + 18 * q.2) Ld (4, 1) := by
   show 16 * x + 18 * y ≤ (16 * 4 + 18 * 1 : ℝ)
   linarith
 
+/-- Naloga 3, primal: cena c · x in omejitve Bx ≥ d, x ≥ 0 (stolpci matrike so vreče A, B, C, vrstici mangan in silicij).
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-3-1
+besedilo: »Primal: $c = 10x_1 + 11x_2 + 10x_3 \to \min$ pri $2x_1 + 2x_2 + x_3 \ge 16$ (mangan), $2x_1 + 3x_2 + 3x_3 \ge 18$ (silicij), $x_1, x_2, x_3 \ge 0$.« -/
+theorem naloga_3_1 (x₁ x₂ x₃ : ℝ) : ![10, 11, 10] ⬝ᵥ ![x₁, x₂, x₃] = 10 * x₁ + 11 * x₂ + 10 * x₃ ∧
+    (![16, 18] ≤ !![2, 2, 1; 2, 3, 3] *ᵥ ![x₁, x₂, x₃] ∧ 0 ≤ ![x₁, x₂, x₃] ↔ 2 * x₁ + 2 * x₂ + x₃ ≥ 16 ∧ 2 * x₁ + 3 * x₂ + 3 * x₃ ≥ 18 ∧ 0 ≤ x₁ ∧ 0 ≤ x₂ ∧ 0 ≤ x₃) ∧
+    ((x₁, x₂, x₃) ∈ Li 16 18 ↔ 2 * x₁ + 2 * x₂ + x₃ ≥ 16 ∧ 2 * x₁ + 3 * x₂ + 3 * x₃ ≥ 18 ∧ 0 ≤ x₁ ∧ 0 ≤ x₂ ∧ 0 ≤ x₃) := by
+  refine ⟨?_, ?_, mLi⟩
+  · simp [dotProduct, Fin.sum_univ_succ]; ring
+  · simp [Pi.le_def, Fin.forall_fin_succ, add_assoc, and_assoc, mul_comm]
+
+/-- Naloga 3, dual: d · (u, v) in Bᵀ(u, v) ≤ c, u, v ≥ 0 za isto matriko.
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-3-2
+besedilo: »$w = 16u + 18v \to \max$ pri $2u + 2v \le 10$ (A), $2u + 3v \le 11$ (B), $u + 3v \le 10$ (C), $u, v \ge 0$.« -/
+theorem naloga_3_2 (u v : ℝ) : ![16, 18] ⬝ᵥ ![u, v] = 16 * u + 18 * v ∧
+    (!![2, 2, 1; 2, 3, 3]ᵀ *ᵥ ![u, v] ≤ ![10, 11, 10] ∧ 0 ≤ ![u, v] ↔ 2 * u + 2 * v ≤ 10 ∧ 2 * u + 3 * v ≤ 11 ∧ u + 3 * v ≤ 10 ∧ 0 ≤ u ∧ 0 ≤ v) ∧
+    ((u, v) ∈ Ld ↔ 2 * u + 2 * v ≤ 10 ∧ 2 * u + 3 * v ≤ 11 ∧ u + 3 * v ≤ 10 ∧ 0 ≤ u ∧ 0 ≤ v) := by
+  refine ⟨?_, ?_, mLd⟩
+  · simp [dotProduct, Fin.sum_univ_succ]
+  · simp [Pi.le_def, Fin.forall_fin_succ, and_assoc, mul_comm]
+
 /-- Naloga 3, presečišči A in B ter B in C.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-3-3
 besedilo: »Presečišče A in B: odštejemo in dobimo $v = 1$, nato $u = 4$. Presečišče B in C: odštejemo in dobimo $u = 1$, nato $v = 3$« -/
@@ -649,13 +758,39 @@ theorem sibka_dualnost (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m �
 
 example := sibka_dualnost 1 1 0 0 0 0 0 (by simp) le_rfl (by simp) le_rfl
 
-/-- Kviz 1, razlaga: pri koeficientih ≤ 0 povečanje nebazne spremenljivke z ne poveča.
+/-- Komplementarnost za dopustni točki x in y z enako vrednostjo c · x = b · y (taki točki sta po šibki dualnosti optimalni; da enakost velja za vsak
+par optimumov, je krepka dualnost, ki ni dokazana).
+trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#komplementarnost
+besedilo: »$x_j > 0 \Rightarrow$ $j$-ta dualna omejitev je enakost, in $y_i > 0 \Rightarrow$ $i$-ta primalna omejitev je enakost.« -/
+theorem komplementarnost {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c x : Fin n → ℝ) (y : Fin m → ℝ)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (h1 : A *ᵥ x ≤ b) (h2 : c ≤ Aᵀ *ᵥ y) (e : c ⬝ᵥ x = b ⬝ᵥ y) :
+    (∀ j, 0 < x j → (Aᵀ *ᵥ y) j = c j) ∧ ∀ i, 0 < y i → (A *ᵥ x) i = b i := by
+  have k : (Aᵀ *ᵥ y) ⬝ᵥ x = (A *ᵥ x) ⬝ᵥ y := by rw [mulVec_transpose, ← dotProduct_mulVec, dotProduct_comm]
+  have p : ∀ j ∈ Finset.univ, 0 ≤ ((Aᵀ *ᵥ y) j - c j) * x j := fun j _ => mul_nonneg (sub_nonneg.2 (h2 j)) (hx j)
+  have q : ∀ i ∈ Finset.univ, 0 ≤ (b i - (A *ᵥ x) i) * y i := fun i _ => mul_nonneg (sub_nonneg.2 (h1 i)) (hy i)
+  have s : ∑ j, ((Aᵀ *ᵥ y) j - c j) * x j + ∑ i, (b i - (A *ᵥ x) i) * y i = 0 := by
+    simp only [sub_mul, Finset.sum_sub_distrib]
+    simp only [dotProduct] at k e
+    linarith
+  have s1 := Finset.sum_nonneg p
+  have s2 := Finset.sum_nonneg q
+  refine ⟨fun j hj => ?_, fun i hi => ?_⟩
+  · have := (Finset.sum_eq_zero_iff_of_nonneg p).1 (by linarith) j (Finset.mem_univ j)
+    linarith [(mul_eq_zero.1 this).resolve_right hj.ne']
+  · have := (Finset.sum_eq_zero_iff_of_nonneg q).1 (by linarith) i (Finset.mem_univ i)
+    linarith [(mul_eq_zero.1 this).resolve_right hi.ne']
+
+example := (komplementarnost (!![1, 1; 2, 1]) (![6, 10]) (![5, 3]) (![4, 2]) (![1, 2]) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
+  (by intro i; fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]) (by intro i; fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two])
+  (by norm_num [dotProduct, Fin.sum_univ_two])).1 0 (by norm_num)
+
+/-- Kviz 1, razlaga: pri koeficientih ≤ 0 povečanje nebaznih spremenljivk s t na t' (ene ali več hkrati) z ne poveča.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#kviz-1
 besedilo: »Vsi koeficienti nebaznih so $\le 0$, zato povečanje nebazne spremenljivke $z$ ne more povečati.« -/
-theorem kviz_1 (z a b s t : ℝ) (ha : a ≤ 0) (hb : b ≤ 0) (hs : 0 ≤ s) (ht : 0 ≤ t) : z + a * s + b * t ≤ z := by
-  linarith [mul_nonpos_of_nonpos_of_nonneg ha hs, mul_nonpos_of_nonpos_of_nonneg hb ht]
+theorem kviz_1 {n : ℕ} (z₀ : ℝ) (c t t' : Fin n → ℝ) (hc : c ≤ 0) (h : t ≤ t') : z₀ + ∑ j, c j * t' j ≤ z₀ + ∑ j, c j * t j :=
+  add_le_add_right (Finset.sum_le_sum fun j _ => mul_le_mul_of_nonpos_left (h j) (hc j)) z₀
 
-example := kviz_1 26 (-1) (-2) 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := kviz_1 26 (![-1, -2]) (![0, 0]) (![1, 0]) (by intro i; fin_cases i <;> norm_num) (by intro i; fin_cases i <;> norm_num)
 
 /-- Kviz 4, razlaga.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#kviz-4

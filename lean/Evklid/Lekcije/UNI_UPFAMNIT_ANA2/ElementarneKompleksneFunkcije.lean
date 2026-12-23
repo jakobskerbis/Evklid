@@ -346,11 +346,28 @@ trditev: UNI-UPFAMNIT-ANA2/elementarne-kompleksne-funkcije#euler
 besedilo: »$$e^{ix} = \cos x + i \sin x, \qquad x \in \mathbb{R}.$$« -/
 theorem euler (x : ℝ) : cexp (I * x) = Real.cos x + I * Real.sin x := eu x
 
-/-- Vrednosti na krožnici; absolutna vrednost je 1.
+/-- Absolutna vrednost e^{ix} je 1.
 trditev: UNI-UPFAMNIT-ANA2/elementarne-kompleksne-funkcije#kroznica
 besedilo: »Njegova absolutna vrednost je vedno $|e^{ix}| = \sqrt{\cos^{2}x + \sin^{2}x} = 1$.« -/
 theorem kroznica (x : ℝ) : ‖cexp (I * x)‖ = √(Real.cos x ^ 2 + Real.sin x ^ 2) ∧ √(Real.cos x ^ 2 + Real.sin x ^ 2) = 1 := by
   rw [Real.cos_sq_add_sin_sq, Real.sqrt_one]; exact ⟨n1 x, rfl⟩
+
+/-- Tabela točk na krožnici: x = 3π/2.
+trditev: UNI-UPFAMNIT-ANA2/elementarne-kompleksne-funkcije#krog-tri-cetrt
+besedilo: »| $3\pi/2$ | $-i$ |« -/
+theorem krog_tri_cetrt : cexp (I * ((3 * π / 2 : ℝ) : ℂ)) = -I := by
+  rw [eu]
+  rw [show 3 * π / 2 = π / 2 + π by ring, Real.cos_add_pi, Real.sin_add_pi, Real.cos_pi_div_two, Real.sin_pi_div_two]
+  push_cast; ring
+
+/-- Tabela točk na krožnici: x = 2π.
+besedilo-kratko: cela vrstica tabele vrednosti
+trditev: UNI-UPFAMNIT-ANA2/elementarne-kompleksne-funkcije#krog-cel
+besedilo: »| $2\pi$ | $1$ |« -/
+theorem krog_cel : cexp (I * ((2 * π : ℝ) : ℂ)) = 1 := by
+  rw [eu]
+  rw [Real.cos_two_pi, Real.sin_two_pi]
+  push_cast; ring
 
 /-- Julij: t = 6.
 trditev: UNI-UPFAMNIT-ANA2/elementarne-kompleksne-funkcije#premisli-julij
@@ -411,7 +428,7 @@ theorem enacba_ena : (∀ x y : ℝ, (Real.exp x : ℂ) * (Real.cos y + I * Real
       rw [h1, Real.cos_int_mul_two_pi, ← Real.sin_periodic.sub_int_mul_eq k]; simp
   · rw [← Complex.ofReal_exp, Complex.ofReal_eq_one, Real.exp_eq_one_iff]
 
-/-- Kosinus in sinus kompleksnega števila; ujemanje z realnima.
+/-- Kosinus in sinus kompleksnega števila: Mathlibova `Complex.cos` in `Complex.sin` sta natanko ti formuli.
 trditev: UNI-UPFAMNIT-ANA2/elementarne-kompleksne-funkcije#kompleksni-cos-sin
 besedilo: »$$\cos z = \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin z = \frac{e^{iz} - e^{-iz}}{2i}.$$« -/
 theorem kompleksni_cos_sin (z : ℂ) : Complex.cos z = (cexp (I * z) + cexp (-(I * z))) / 2 ∧ Complex.sin z = (cexp (I * z) - cexp (-(I * z))) / (2 * I) :=

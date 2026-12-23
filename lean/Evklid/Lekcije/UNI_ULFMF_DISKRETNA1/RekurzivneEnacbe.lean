@@ -5,8 +5,10 @@ Model: zaporedje je funkcija `ℕ → ℝ` (števila zapisov in tlakovanj `ℕ �
 premaknjeno: a (n + k) = … za vse n; homogena rekurzija reda k s koeficienti c₁, …, c_k je `resi c a`, kjer je `c i` koeficient
 c_{i+1}. Rodovne funkcije so `PowerSeries`, ulomek je obrat vrste s prostim členom ≠ 0. Tlakovanja in vremenski zapisi so
 seznami. φ = (1 + √5)/2, ψ = (1 − √5)/2. Približki so dokazani z mejami. Enote (gigatone) so izpuščene.
-Ni v Leanu: gole definicije (rekurzija, p(r), A(x)), zgodbe in uporabe (algoritmi, filtri, finance), zgodovina, risbe, dimenzija prostora rešitev kot izrek o
-izomorfizmu, večkratni koren kratnosti m > 2 in da so to vse rešitve, splošna metoda nastavka za poljuben polinom P,
+Ni v Leanu: gole definicije (rekurzija, p(r), A(x)), zgodbe in uporabe (algoritmi, filtri, finance), zgodovina, risbe,
+obstoj rešitve za splošno (nelinearno) funkcijo F (dokazan je za linearne rekurzije), kompleksna korena in rešitvi
+ρⁿcos nϑ, ρⁿsin nϑ, obrnljivost vrste s prostim členom ≠ 0 v splošnem, spremljevalna matrika, parcialni ulomki pri
+Hanojskem stolpu, večkratni koren kratnosti m > 2 in da so to vse rešitve, splošna metoda nastavka za poljuben polinom P,
 Jordanovi bloki, najmanjše število premikov pri Hanojskem stolpu (rekurzija je vzeta kot dana), naloge brez trditve, nasveti.
 -/
 module
@@ -429,15 +431,34 @@ theorem vrsta_dokaz : (∀ r : ℝ, (1 - C r * X) * PowerSeries.mk (fun n => r ^
     simp only [map_one, one_mul, one_pow] at h2
     exact obrat _ _ h2
 
+/-- Pomožno: korenu r ustreza v obrnjenem polinomu faktor 1 − rx.
+pomozno -/
+theorem obrnjen {k : ℕ} (r : Fin k → ℝ) :
+    (∏ i, (Polynomial.X - Polynomial.C (r i))).reverse = ∏ i, (1 - Polynomial.C (r i) * Polynomial.X) := by
+  have h1 : ∀ s : ℝ, (Polynomial.X - Polynomial.C s).reverse = 1 - Polynomial.C s * Polynomial.X := fun s => by
+    have h1 : (Polynomial.reverse (1 : Polynomial ℝ)) = 1 := by simpa using Polynomial.reverse_C (1 : ℝ)
+    have h2 : (Polynomial.X : Polynomial ℝ).reverse = 1 := by
+      have := Polynomial.reverse_mul_X (1 : Polynomial ℝ)
+      rwa [one_mul, h1] at this
+    rw [sub_eq_add_neg, ← Polynomial.C_neg, Polynomial.reverse_add_C, h2, Polynomial.natDegree_X, pow_one, Polynomial.C_neg]
+    ring
+  induction k with
+  | zero => simpa using Polynomial.reverse_C (1 : ℝ)
+  | succ k ih => rw [Fin.prod_univ_succ, Fin.prod_univ_succ, Polynomial.reverse_mul_of_domain, h1, ih]
+
 open PowerSeries in
-/-- Rodovni funkciji zaporedij 3ⁿ in n + 1.
+/-- Rodovni funkciji zaporedij 3ⁿ in n + 1; pri homogeni rekurziji je imenovalec obrnjeni karakteristični polinom.
 trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#vrsti-primera
 besedilo: »$A(x) = \frac{1}{1 - 3x}$ in $B(x) = \frac{1}{(1-x)^2}$. Zaporedje $b_n = (1 + n)\cdot 1^n$ je rešitev rekurzije z dvojnim korenom $1$ ($b_n = 2b_{n-1} - b_{n-2}$), njen karakteristični polinom $(r - 1)^2$ pa se v imenovalcu pojavi kot $(1 - x)^2$: korenu $r$ ustreza faktor $1 - rx$.« -/
 theorem vrsti_primera : PowerSeries.mk (fun n => (3 : ℝ) ^ n) = (1 - C 3 * X)⁻¹ ∧
     PowerSeries.mk (fun n => (n + 1 : ℝ)) = ((1 - X) ^ 2 : PowerSeries ℝ)⁻¹ ∧
     (∀ b : ℕ → ℝ, (∀ n, b n = (1 + n) * 1 ^ n) → ∀ n, b (n + 2) = 2 * b (n + 1) - b n) ∧
-    ∀ r : ℝ, r ^ 2 - 2 * r + 1 = (r - 1) ^ 2 :=
-  ⟨(vrsta_1 3).symm, vrsta_2.symm, fun b h n => by simp only [h]; push_cast; ring, fun r => by ring⟩
+    (∀ r : ℝ, r ^ 2 - 2 * r + 1 = (r - 1) ^ 2) ∧
+    ((Polynomial.X - Polynomial.C (1 : ℝ)) ^ 2).reverse = (1 - Polynomial.X) ^ 2 ∧
+    ∀ (k : ℕ) (r : Fin k → ℝ), (∏ i, (Polynomial.X - Polynomial.C (r i))).reverse =
+      ∏ i, (1 - Polynomial.C (r i) * Polynomial.X) :=
+  ⟨(vrsta_1 3).symm, vrsta_2.symm, fun b h n => by simp only [h]; push_cast; ring, fun r => by ring,
+    by simpa using obrnjen (k := 2) fun _ => 1, fun _ => obrnjen⟩
 
 example := vrsti_primera.2.2.1 (fun n => (1 + n) * 1 ^ n) fun _ => rfl
 
@@ -1077,13 +1098,35 @@ theorem prevlada_pom (C₁ C₂ C₃ : ℝ) : Filter.Tendsto (fun n : ℕ => C�
     refine this.congr fun n => ?_
     rw [div_pow, div_mul_div_comm, div_mul_div_comm, one_mul, mul_assoc]
 
-/-- Prevlada člena C₂n2ⁿ.
+/-- Pomožno: splošna rešitev rekurzije s karakterističnim polinomom (r − 2)²(r + 1).
+pomozno -/
+theorem prevlada_splosna (a : ℕ → ℝ) : (∀ n, a (n + 3) = 3 * a (n + 2) - 4 * a n) ↔
+    ∃ C₁ C₂ C₃ : ℝ, ∀ n : ℕ, a n = (C₁ + C₂ * n) * 2 ^ n + C₃ * (-1) ^ n := by
+  constructor
+  · intro h
+    refine ⟨a 0 - (a 2 - 4 * a 1 + 4 * a 0) / 9,
+      (a 1 - 2 * (a 0 - (a 2 - 4 * a 1 + 4 * a 0) / 9) + (a 2 - 4 * a 1 + 4 * a 0) / 9) / 2,
+      (a 2 - 4 * a 1 + 4 * a 0) / 9, fun n => ?_⟩
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      match n with
+      | 0 => simp
+      | 1 => norm_num; ring
+      | 2 => norm_num; ring
+      | n + 3 => rw [h, ih (n + 2) (by omega), ih n (by omega)]; push_cast; ring
+  · rintro ⟨C₁, C₂, C₃, h⟩ n
+    simp only [h]; push_cast; ring
+
+/-- Splošna rešitev za (r − 2)²(r + 1) in prevlada člena C₂n2ⁿ.
 trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#prevlada
 besedilo: »$a_n = (C_1 + C_2n)2^n + C_3(-1)^n$. Za velike $n$ prevlada $C_2n2^n$ (če $C_2 \ne 0$), ker raste hitreje od $2^n$, člen $(-1)^n$ pa ostane omejen.« -/
-theorem prevlada (a : ℕ → ℝ) (C₁ C₂ C₃ : ℝ) (h : ∀ n : ℕ, a n = (C₁ + C₂ * n) * 2 ^ n + C₃ * (-1) ^ n) (h2 : C₂ ≠ 0) :
-    (∀ n, a (n + 3) = 3 * a (n + 2) - 4 * a n) ∧ Filter.Tendsto (fun n : ℕ => a n / (C₂ * n * 2 ^ n)) Filter.atTop (nhds 1) ∧
+theorem prevlada (a : ℕ → ℝ) : (∀ r : ℝ, r ^ 3 - (3 * r ^ 2 - 4) = (r - 2) ^ 2 * (r + 1)) ∧
+    ((∀ n, a (n + 3) = 3 * a (n + 2) - 4 * a n) ↔
+      ∃ C₁ C₂ C₃ : ℝ, ∀ n : ℕ, a n = (C₁ + C₂ * n) * 2 ^ n + C₃ * (-1) ^ n) ∧
+    (∀ C₁ C₂ C₃ : ℝ, (∀ n : ℕ, a n = (C₁ + C₂ * n) * 2 ^ n + C₃ * (-1) ^ n) → C₂ ≠ 0 →
+      Filter.Tendsto (fun n : ℕ => a n / (C₂ * n * 2 ^ n)) Filter.atTop (nhds 1)) ∧
     Filter.Tendsto (fun n : ℕ => (2 ^ n / (n * 2 ^ n) : ℝ)) Filter.atTop (nhds 0) ∧ ∀ n : ℕ, |(-1 : ℝ) ^ n| ≤ 1 := by
-  refine ⟨fun n => by simp only [h]; push_cast; ring, ?_, by simpa using (prevlada_pom 1 1 0).1, fun n => by simp⟩
+  refine ⟨fun r => by ring, prevlada_splosna a, fun C₁ C₂ C₃ h h2 => ?_, by simpa using (prevlada_pom 1 1 0).1, fun n => by simp⟩
   have := ((prevlada_pom C₁ C₂ C₃).1.add (prevlada_pom C₁ C₂ C₃).2).add_const 1
   rw [add_zero, zero_add] at this
   refine this.congr' ?_
@@ -1091,7 +1134,7 @@ theorem prevlada (a : ℕ → ℝ) (C₁ C₂ C₃ : ℝ) (h : ∀ n : ℕ, a n 
   have hn' : (n : ℝ) ≠ 0 := by positivity
   rw [h]; field_simp; ring
 
-example := prevlada (fun n => (0 + 1 * n) * 2 ^ n + 0 * (-1) ^ n) 0 1 0 (fun _ => rfl) one_ne_zero
+example := (prevlada fun n => (0 + 1 * n) * 2 ^ n + 0 * (-1) ^ n).2.2.1 0 1 0 (fun _ => rfl) one_ne_zero
 
 /-- Karakteristični polinom in oblika rešitve za tlakovanja.
 trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#binet-podatki
@@ -1481,5 +1524,48 @@ trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#kovanci-6
 besedilo: »Odgovor: $B(x) = \frac{1}{(1-x)^2(1+x)}$ in $b_n = \lfloor n/2 \rfloor + 1$; na primer $5$ evrov plačaš na $3$ načine ($5 \times 1$, $2 + 3 \times 1$, $2 \cdot 2 + 1$).« -/
 theorem kovanci_6 : PowerSeries.mk (fun n => (#(placila n) : ℝ)) = ((1 - X) ^ 2 * (1 + X))⁻¹ ∧ (∀ n, #(placila n) = n / 2 + 1) ∧
     placila 5 = {(5, 0), (3, 1), (1, 2)} ∧ #(placila 5) = 3 := ⟨kovanci_1.2.2.2, st_placil, by decide, by decide⟩
+
+/-- Pomožno: rekurzija `resi c` kot Mathlibova linearna rekurzija (koeficienti v obratnem vrstnem redu). -/
+@[expose] def rek {k : ℕ} (c : Fin k → ℝ) : LinearRecurrence ℝ := ⟨k, fun i => c i.rev⟩
+
+/-- Pomožno: rešitve so iste.
+pomozno -/
+theorem rek_iff {k : ℕ} (c : Fin k → ℝ) (a : ℕ → ℝ) : (rek c).IsSolution a ↔ resi c a := by
+  refine forall_congr' fun n => ?_
+  show a (n + k) = ∑ i : Fin k, c i.rev * a (n + i) ↔ _
+  rw [← Equiv.sum_comp Fin.revPerm (fun i : Fin k => c i * a (n + (k - 1 - i)))]
+  refine iff_of_eq (congrArg _ (sum_congr rfl fun i _ => ?_))
+  have : k - 1 - (i.rev : ℕ) = i := by rw [Fin.val_rev]; omega
+  simp only [Fin.revPerm_apply, this]
+
+/-- Prostor rešitev homogene linearne rekurzije reda k je vektorski prostor dimenzije k.
+trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#dimenzija
+besedilo: »**Izrek (prostor rešitev).** Rešitve homogene linearne rekurzije reda $k$ tvorijo vektorski prostor dimenzije $k$.« -/
+theorem dimenzija {k : ℕ} (c : Fin k → ℝ) :
+    ∃ W : Submodule ℝ (ℕ → ℝ), (∀ a, a ∈ W ↔ resi c a) ∧ Module.rank ℝ W = k ∧ Module.finrank ℝ W = k := by
+  have h : Module.rank ℝ (rek c).solSpace = k := (rek c).solSpace_rank
+  exact ⟨(rek c).solSpace, fun a => ((rek c).is_sol_iff_mem_solSpace a).symm.trans (rek_iff c a), h,
+    Module.finrank_eq_of_rank_eq h⟩
+
+/-- Dokaz izreka o prostoru rešitev: linearnost in bijektivnost preslikave na prvih k členov.
+trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#dimenzija-dokaz
+besedilo: »Če sta $(a_n)$ in $(b_n)$ rešitvi, je zaradi linearnosti tudi $(\lambda a_n + \mu b_n)$ rešitev. Preslikava, ki rešitvi priredi njenih prvih $k$ členov, je linearna. Je surjektivna na $\mathbb{R}^k$, ker vsake začetne vrednosti rekurzija nadaljuje v rešitev, in po izreku o enoličnosti injektivna; torej je izomorfizem in dimenzija je $k$.« -/
+theorem dimenzija_dokaz {k : ℕ} (c : Fin k → ℝ) :
+    (∀ (a b : ℕ → ℝ) (l m : ℝ), resi c a → resi c b → resi c fun n => l * a n + m * b n) ∧
+    (∀ v : Fin k → ℝ, ∃! a : ℕ → ℝ, resi c a ∧ ∀ i : Fin k, a i = v i) ∧
+    ∃ W : Submodule ℝ (ℕ → ℝ), (∀ a, a ∈ W ↔ resi c a) ∧
+      (∃ F : W ≃ₗ[ℝ] (Fin k → ℝ), ∀ (a : W) (i : Fin k), F a i = (a : ℕ → ℝ) i) ∧ Module.finrank ℝ W = k := by
+  have hu : ∀ a b : ℕ → ℝ, resi c a → resi c b → (∀ i < k, a i = b i) → a = b := fun a b ha hb h =>
+    enolicnost (fun _ v => ∑ i, c i * v i) a b ha hb h
+  refine ⟨fun a b l m ha hb n => ?_, fun v => ?_, (rek c).solSpace,
+    fun a => ((rek c).is_sol_iff_mem_solSpace a).symm.trans (rek_iff c a), ⟨(rek c).toInit, fun _ _ => rfl⟩,
+    Module.finrank_eq_of_rank_eq (rek c).solSpace_rank⟩
+  · simp only [ha n, hb n, mul_sum, ← sum_add_distrib]
+    exact sum_congr rfl fun i _ => by ring
+  · have h1 : resi c ((rek c).mkSol v) := (rek_iff c _).1 ((rek c).is_sol_mkSol v)
+    have h2 : ∀ i : Fin k, (rek c).mkSol v i = v i := (rek c).mkSol_eq_init v
+    exact ⟨(rek c).mkSol v, ⟨h1, h2⟩, fun b hb => hu b _ hb.1 h1 fun i hi => (hb.2 ⟨i, hi⟩).trans (h2 ⟨i, hi⟩).symm⟩
+
+example := (dimenzija_dokaz k56).1 _ _ 1 1 resi2 resi2
 
 end Evklid.Lekcije.UNI_ULFMF_DISKRETNA1.RekurzivneEnacbe

@@ -6,6 +6,7 @@ Model: P je verjetnostna mera, E(T) = ∫ T dP, D(T) = `Var[T; P]`. Enostavni sl
 od povprečja; σ̂² = SK/n, s² = SK/(n − 1). Tombola: `izvl N k` so vse k-elementne podmnožice {1, …, N} (enako verjetne),
 `naj` je največja številka, `EM N k` njena pričakovana vrednost; zaporedna izvlečenja brez vračanja so vložitve `Fin k ↪ Fin N`.
 `Pbin n p k` je P(X = k) za število uspehov v n neodvisnih poskusih. Verjetja so produkti verjetnosti oziroma gostot.
+Formula verjetja L(θ) = ∏ f(x_i; θ) je dokazana za diskretni primer (P(X₁ = x₁, …) = ∏ f(x_i)); pri zveznih je definicija.
 Enote so izpuščene. Približki imajo mejo polovice zadnjega mesta (ali manjšo), razen kjer izrek pove drugače.
 Ni v Leanu: zgodovina, zgodba, razlage z besedami, navodila; formuli D(N̂) in D(Ñ) za tombolo, E(1/S) = λ/(n − 1) in
 D(s²) = 2σ⁴/(n − 1) lekcija navaja kot znane (izreki jih imajo za podatek); da pri normalnem vzorcu s ni konstanta; MLE za p
@@ -629,7 +630,7 @@ theorem najvecja (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) : Pbin 10 p 8 ≤ Pbin 
   norm_num
 example := najvecja 0.5 (by norm_num) (by norm_num)
 
-/-- Funkcija verjetja neodvisnih podatkov je produkt.
+/-- Funkcija verjetja neodvisnih podatkov je produkt; dokazano za diskretni primer (f je verjetnostna funkcija).
 trditev: UNI-ULFKKT-STATVAR/cenilke#verjetje
 besedilo: »**Funkcija verjetja.** Za neodvisne podatke $x_1, \dots, x_n$ z gostoto ali verjetnostno funkcijo $f(x;\theta)$ je  $$L(\theta) = \prod_{i=1}^{n} f(x_i;\theta).$$« -/
 theorem verjetje {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (n : ℕ) (X : Fin n → Ω → ℝ) (h : iIndepFun X P)
@@ -641,7 +642,7 @@ theorem verjetje {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (n : ℕ) (X
   exact Finset.prod_congr rfl fun i _ => hf i (x i)
 example := verjetje (mP 2) 2 _ ((vP 2).neodvisne) (fun _ => 0) (mP_tocka 2) w13
 
-/-- Funkcija verjetja, sama formula: verjetnost neodvisnih podatkov.
+/-- Funkcija verjetja, sama formula: verjetnost neodvisnih podatkov; dokazano za diskretni primer (f je verjetnostna funkcija).
 trditev: UNI-ULFKKT-STATVAR/cenilke#verjetje-formula
 besedilo: »$$L(\theta) = \prod_{i=1}^{n} f(x_i;\theta).$$« -/
 theorem verjetje_formula {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (n : ℕ) (X : Fin n → Ω → ℝ) (h : iIndepFun X P)
@@ -880,6 +881,40 @@ theorem dosledna {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabili
 example := (dosledna (mP 5) 0).1 (fun ω => ω 0) 1 ((vP 5).kvadrat 0) one_pos
 example := (dosledna (mP 5) 0).2.1 (fun _ _ => 0) 1 (fun _ => memLp_const 0) one_pos (by simp [MSE])
 example := (dosledna (mP 5) 0).2.2.1 5 _ 1 (by norm_num) (by rw [one_pow]; exact vP 5)
+
+/-- Mera neskončnega zaporedja neodvisnih standardnih normalnih spremenljivk, za zglede izpolnljivosti. -/
+noncomputable def mI : Measure (ℕ → ℝ) := Measure.infinitePi fun _ => gaussianReal 0 1
+instance : IsProbabilityMeasure mI := by unfold mI; infer_instance
+
+/-- Pomožno: priča za neskončni vzorec.
+pomozno -/
+theorem vI (n : ℕ) : Vzorec mI (fun (i : Fin n) (ω : ℕ → ℝ) => ω i) 0 (1 ^ 2) := by
+  have hp : ∀ i : ℕ, MeasurePreserving (fun ω : ℕ → ℝ => ω i) mI (gaussianReal 0 1) :=
+    fun i => measurePreserving_eval_infinitePi (fun _ => gaussianReal 0 1) i
+  have hi : iIndepFun (fun (i : ℕ) (ω : ℕ → ℝ) => ω i) mI := iIndepFun_infinitePi (X := fun _ x => x) fun _ => measurable_id
+  refine ⟨hi.precomp (g := fun i : Fin n => (i : ℕ)) Fin.val_injective, fun i => ?_, fun i => ?_, fun i => ?_⟩
+  · exact (memLp_id_gaussianReal' 2 (by norm_num)).comp_measurePreserving (hp i)
+  · have := integral_map (hp i).measurable.aemeasurable (f := fun x : ℝ => x) (by rw [(hp i).map_eq]; fun_prop)
+    rw [(hp i).map_eq, integral_id_gaussianReal] at this
+    exact this.symm
+  · have := (hp i).variance_fun_comp (f := fun x : ℝ => x) aemeasurable_id
+    rw [variance_fun_id_gaussianReal] at this
+    rw [one_pow]; exact this
+
+/-- Povprečje prvih n členov neskončnega zaporedja vzorčnih vrednosti je dosledna cenilka za μ (tu θ).
+trditev: UNI-ULFKKT-STATVAR/cenilke#povprecje-dosledno
+besedilo: »Zato je $\bar X$ dosledna cenilka za $\mu$« -/
+theorem povprecje_dosledno {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (θ σ : ℝ) (X : ℕ → Ω → ℝ)
+    (h : ∀ n, Vzorec P (fun i : Fin n => X i) θ (σ ^ 2)) (ε : ℝ) (hε : 0 < ε) :
+    Tendsto (fun n : ℕ => P.real {ω | ε ≤ |pov (fun i : Fin n => X i ω) - θ|}) atTop (𝓝 0) := by
+  have d := dosledna P θ
+  refine d.2.1 (fun n ω => pov fun i : Fin n => X i ω) ε (fun n => ?_) hε ?_
+  · have := memLp_finsetSum Finset.univ fun i (_ : i ∈ Finset.univ) => (h n).kvadrat i
+    exact (this.const_mul (1 / (n : ℝ))).ae_eq (ae_of_all _ fun ω => by simp only [pov]; ring)
+  · refine (d.2.2.2 σ).congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    exact (d.2.2.1 n _ σ hn (h n)).symm
+example := povprecje_dosledno mI 0 1 (fun i ω => ω i) vI 0.1 (by norm_num)
 
 /-! ## Primer 1: prosti meti -/
 
@@ -1395,6 +1430,20 @@ theorem naloga1_b (l : ℝ) (hl : 0 < l) : ∫ x in Set.Ioi (100 : ℝ), l * Rea
     rw [show -(100 * (-Real.log y / 100)) = Real.log y by ring, Real.exp_log hy]
   · rw [abs_lt]; constructor <;> linarith
 example := naloga1_b 0.005 (by norm_num)
+
+/-- Naloga 1 (b): verjetje, zapisano s parametrom q = P(X > 100) = e^(−100λ) (λ = −ln q/100), je največje pri q = e^(−0,5).
+trditev: UNI-ULFKKT-STATVAR/cenilke#naloga1-b-invarianca
+besedilo: »je bijektivna, zato je po invariantnosti MLE enaka $e^{-0{,}5} \approx 0{,}607$« -/
+theorem naloga1_b_invarianca (q : ℝ) (h0 : 0 < q) (h1 : q < 1) :
+    ellE ![120, 340, 80, 210, 250] (-Real.log q / 100) ≤ ellE ![120, 340, 80, 210, 250] (-Real.log (Real.exp (-0.5)) / 100) := by
+  have h := Real.log_neg h0 h1
+  have s : ∑ i, (![120, 340, 80, 210, 250] : Fin 5 → ℝ) i = 1000 := by simp [Fin.sum_univ_succ]; norm_num
+  have k := (naloga1_maksimum 5 (by norm_num) ![120, 340, 80, 210, 250] (by rw [s]; norm_num) (-Real.log q / 100) (by linarith)).2.2
+  rw [s] at k
+  rw [Real.log_exp]
+  convert k using 2
+  norm_num
+example := naloga1_b_invarianca 0.5 (by norm_num) (by norm_num)
 
 /-- Naloga 1 (c): λ̂ precenjuje; E(1/S) je dana.
 trditev: UNI-ULFKKT-STATVAR/cenilke#naloga1-c

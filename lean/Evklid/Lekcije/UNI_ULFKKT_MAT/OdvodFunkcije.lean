@@ -5,7 +5,8 @@ Model: »(f(x))' = d v točki x« je Mathlibov `HasDerivAt f d x`; povezava z li
 Funkcije so ℝ → ℝ. Kot v stopinjah je arctan·180/π. Enote so izpuščene; ≈ je dokazan z
 mejo napake.
 Realni kubični koren ∛x je `kub` (tudi za x < 0), karakteriziran z y³ = x.
-Ni v Leanu: geometrijski opis (sekanta, tangenta kot limita sekant, lupa, špica, navpična tangenta), enote odvoda, začetna hitrost
+Tangenta v (x₀, f(x₀)) je premica skozi to točko, katere koeficient je limita koeficientov sekant (`tangenta`).
+Ni v Leanu: geometrijski opis s sliko (vrtenje sekante, lupa, špica, navpična tangenta), enote odvoda, začetna hitrost
 0,037 in hitrost 0,023 po 10 min pri reakciji prvega reda, Faradayev zakon I/(zF), pravilo, da je relativna napaka prostornine krogle
 trikratnik relativne napake polmera, termodinamične količine in titracija (poimenovanja), zamisel in natančen dokaz verižnega pravila
 z o(h) (pravilo samo je dokazano), limitni zapis dokaza za inverzno funkcijo s k in h (izrek je dokazan), zgodovina.
@@ -96,6 +97,18 @@ theorem abs_ni_odvedljiva : ContinuousAt (fun x : ℝ => |x|) 0 ∧ Tendsto (kv 
   ⟨continuous_abs.continuousAt, abs_nic⟩
 
 /-! ## Razlaga 4: tabela -/
+
+/-- Odvod konstante je 0.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#tabela-konstanta
+besedilo: »| $c$ (konstanta) | $0$ |« -/
+theorem tabela_konstanta (c x : ℝ) : HasDerivAt (fun _ : ℝ => c) 0 x := hasDerivAt_const x c
+
+/-- (tan x)' = 1/cos² x za cos x ≠ 0.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#tabela-tangens
+besedilo: »| $\tan x$ | $\frac{1}{\cos^2 x}$ |« -/
+theorem tabela_tangens {x : ℝ} (hx : Real.cos x ≠ 0) : HasDerivAt Real.tan (1 / Real.cos x ^ 2) x := Real.hasDerivAt_tan hx
+
+example := tabela_tangens (x := Real.pi) (by simp)
 
 /-- (xʳ)' = r xʳ⁻¹ (x > 0, r realen).
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#tabela-potenca
@@ -244,6 +257,43 @@ trditev: UNI-ULFKKT-MAT/odvod-funkcije#dokaz-produkta
 besedilo: »$$\frac{f(x+h)g(x+h) - f(x)g(x)}{h} = f(x + h)\frac{g(x + h) - g(x)}{h} + g(x)\frac{f(x + h) - f(x)}{h}.$$« -/
 theorem dokaz_produkta (f g : ℝ → ℝ) (x h : ℝ) : (f (x + h) * g (x + h) - f x * g x) / h =
     f (x + h) * ((g (x + h) - g x) / h) + g x * ((f (x + h) - f x) / h) := by ring
+
+/-- Dokaz pravila za produkt, limitni korak: f je v x zvezna, kvocienta gresta proti g'(x) in f'(x), limita je f g' + f' g.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#dokaz-produkta-limita
+besedilo: »Ker je $f$ odvedljiva v $x$, je tam zvezna (izrek 3), zato $f(x + h) \to f(x)$; kvocienta gresta proti $g'(x)$ in $f'(x)$. Dobimo $f g' + f' g$.« -/
+theorem dokaz_produkta_limita {f g : ℝ → ℝ} {f' g' x : ℝ} (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x) :
+    ContinuousAt f x ∧ Tendsto (fun h => f (x + h)) (𝓝[≠] 0) (𝓝 (f x)) ∧
+    Tendsto (fun h => (g (x + h) - g x) / h) (𝓝[≠] 0) (𝓝 g') ∧ Tendsto (fun h => (f (x + h) - f x) / h) (𝓝[≠] 0) (𝓝 f') ∧
+    Tendsto (fun h => (f (x + h) * g (x + h) - f x * g x) / h) (𝓝[≠] 0) (𝓝 (f x * g' + f' * g x)) := by
+  have q {u : ℝ → ℝ} {d : ℝ} (h : HasDerivAt u d x) : Tendsto (fun h => (u (x + h) - u x) / h) (𝓝[≠] 0) (𝓝 d) :=
+    (definicija u d x).1 h
+  have c : Tendsto (fun h => f (x + h)) (𝓝[≠] 0) (𝓝 (f x)) := by
+    have : Tendsto (fun h : ℝ => x + h) (𝓝[≠] 0) (𝓝 x) := by
+      simpa using (tendsto_const_nhds (x := x)).add (tendsto_nhdsWithin_of_tendsto_nhds (tendsto_id (x := 𝓝 (0 : ℝ))))
+    exact hf.continuousAt.tendsto.comp this
+  exact ⟨hf.continuousAt, c, q hg, q hf, by
+    simpa only [dokaz_produkta, mul_comm f'] using (c.mul (q hg)).add ((q hf).const_mul (g x))⟩
+
+example := dokaz_produkta_limita (Real.hasDerivAt_exp 0) (Real.hasDerivAt_sin 0)
+
+/-- Limitni korak za 1/g: preoblikovanje kvocienta, g(x + h) ≠ 0 za majhne h in limita −g'(x)/g(x)².
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#dokaz-reciprocne
+besedilo: »$\frac{1}{h}\left(\frac{1}{g(x + h)} - \frac{1}{g(x)}\right) = -\frac{g(x + h) - g(x)}{h} \cdot \frac{1}{g(x + h)g(x)} \to -\frac{g'(x)}{g(x)^2}$ (zveznost $g$ zagotovi $g(x + h) \neq 0$ za majhne $h$)« -/
+theorem dokaz_reciprocne {g : ℝ → ℝ} {g' x : ℝ} (hg : HasDerivAt g g' x) (h0 : g x ≠ 0) :
+    (∀ᶠ h in 𝓝 0, g (x + h) ≠ 0) ∧
+    (∀ h, g (x + h) ≠ 0 → 1 / h * (1 / g (x + h) - 1 / g x) = -((g (x + h) - g x) / h) * (1 / (g (x + h) * g x))) ∧
+    Tendsto (fun h => 1 / h * (1 / g (x + h) - 1 / g x)) (𝓝[≠] 0) (𝓝 (-(g' / g x ^ 2))) := by
+  have t : Tendsto (fun h : ℝ => x + h) (𝓝 0) (𝓝 x) := by
+    simpa using (tendsto_const_nhds (x := x)).add (tendsto_id (x := 𝓝 (0 : ℝ)))
+  refine ⟨t.eventually (hg.continuousAt.eventually_ne h0), fun h hh => ?_, ?_⟩
+  · rw [show 1 / g (x + h) - 1 / g x = -(g (x + h) - g x) * (1 / (g (x + h) * g x)) by field_simp; ring]; ring
+  · have k : HasDerivAt (fun y => 1 / g y) (-(g' / g x ^ 2)) x := by
+      convert hg.inv h0 using 1
+      · ext y; simp
+      · ring
+    exact ((definicija _ _ _).1 k).congr fun h => by ring
+
+example := dokaz_reciprocne (Real.hasDerivAt_exp 0) (Real.exp_ne_zero 0)
 
 /-- Kvocient kot produkt f·(1/g).
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#izpeljava-kvocienta
@@ -441,10 +491,16 @@ theorem implicitno {y : ℝ → ℝ} {x d : ℝ} (hy : HasDerivAt y d x) (h : �
   · rw [← neg_div, eq_div_iff h0]; linarith
   · subst h1; rw [h2] at e; linarith
 
-example := (implicitno (y := fun t => √(25 - t ^ 2)) (x := 0) (d := 0)
-  (by have := ((hasDerivAt_pow 2 (0 : ℝ)).const_sub 25).sqrt (by norm_num); simpa using this)
-  (by filter_upwards [Ioo_mem_nhds (show (-1 : ℝ) < 0 by norm_num) one_pos] with t ht
-      rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; ring)).2.1 (by positivity)
+example : -(3 / 4) = -(3 / 4 : ℝ) := by
+  have hy : HasDerivAt (fun t : ℝ => √(25 - t ^ 2)) (-(3 / 4)) 3 := by
+    have h := (((hasDerivAt_pow 2 (3 : ℝ)).const_sub 25).sqrt (by norm_num))
+    refine h.congr_deriv ?_
+    rw [show (25 : ℝ) - 3 ^ 2 = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num
+  have h : ∀ᶠ t in 𝓝 (3 : ℝ), t ^ 2 + √(25 - t ^ 2) ^ 2 = 25 := by
+    filter_upwards [Ioo_mem_nhds (show (2 : ℝ) < 3 by norm_num) (show (3 : ℝ) < 4 by norm_num)] with t ht
+    rw [Real.sq_sqrt (by nlinarith [ht.1, ht.2])]; ring
+  exact (implicitno hy h).2.2 rfl (by
+    rw [show (25 : ℝ) - 3 ^ 2 = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
 
 /-- Višji odvodi x⁴, eˣ in sin x.
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#visji-odvodi
@@ -462,19 +518,38 @@ theorem visji (x : ℝ) : (HasDerivAt (fun x : ℝ => x ^ 4) (4 * x ^ 3) x ∧ H
   · convert (hasDerivAt_pow 2 x).const_mul 12 using 1; norm_num; ring
   · simpa using (hasDerivAt_id' x).const_mul 24
 
+/-- f'' > 0 na intervalu I: naklon f' strogo narašča in f je (strogo) konveksna; f'' < 0: f je (strogo) konkavna.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#konveksna
+besedilo: »Če je $f'' > 0$, naklon tangente narašča in graf je **konveksen** (zavija navzgor); če je $f'' < 0$, je **konkaven**.« -/
+theorem konveksna {f : ℝ → ℝ} {I : Set ℝ} (hI : Convex ℝ I) (hf : DifferentiableOn ℝ f I) :
+    ((∀ x ∈ I, 0 < deriv (deriv f) x) → StrictMonoOn (deriv f) I ∧ StrictConvexOn ℝ I f) ∧
+    ((∀ x ∈ I, deriv (deriv f) x < 0) → StrictConcaveOn ℝ I f) := by
+  refine ⟨fun h => ⟨strictMonoOn_of_deriv_pos hI (fun x hx =>
+    (differentiableAt_of_deriv_ne_zero (h x hx).ne').continuousAt.continuousWithinAt) fun x hx => h x (interior_subset hx),
+    strictConvexOn_of_deriv2_pos hI hf.continuousOn fun x hx => h x (interior_subset hx)⟩,
+    fun h => strictConcaveOn_of_deriv2_neg hI hf.continuousOn fun x hx => h x (interior_subset hx)⟩
+
+example := (konveksna (f := Real.exp) convex_univ Real.differentiable_exp.differentiableOn).1
+  (fun x _ => by rw [Real.deriv_exp, Real.deriv_exp]; exact Real.exp_pos x)
+
 /-! ## Razlaga 8–9 -/
 
-/-- Premica y = f(x₀) + f'(x₀)(x − x₀) gre skozi točko grafa in ima naklon f'(x₀); taka premica je ena sama.
+/-- Tangenta je premica y = kx + n skozi (x₀, f(x₀)), katere koeficient je limita koeficientov sekant; to je natanko premica y = f(x₀) + f'(x₀)(x − x₀).
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#tangenta
 besedilo: »$$y = f(x_0) + f'(x_0)(x - x_0).$$« -/
-theorem tangenta {f : ℝ → ℝ} {d x₀ : ℝ} (_h : HasDerivAt f d x₀) (k n : ℝ) :
-    (k * x₀ + n = f x₀ ∧ k = d) ↔ ∀ x, k * x + n = f x₀ + d * (x - x₀) := by
+theorem tangenta {f : ℝ → ℝ} {d x₀ : ℝ} (h : HasDerivAt f d x₀) (k n : ℝ) :
+    (k * x₀ + n = f x₀ ∧ Tendsto (fun h => (f (x₀ + h) - f x₀) / h) (𝓝[≠] 0) (𝓝 k)) ↔
+      ∀ x, k * x + n = f x₀ + d * (x - x₀) := by
+  have hd : Tendsto (fun h => (f (x₀ + h) - f x₀) / h) (𝓝[≠] 0) (𝓝 d) := by
+    simpa [div_eq_inv_mul] using hasDerivAt_iff_tendsto_slope_zero.mp h
   constructor
-  · rintro ⟨h1, rfl⟩ x; linarith
-  · intro h
-    have a := h x₀
-    have b := h (x₀ + 1)
-    constructor <;> linarith
+  · rintro ⟨h1, h2⟩ x
+    obtain rfl := tendsto_nhds_unique h2 hd; linarith
+  · intro e
+    have a := e x₀
+    have b := e (x₀ + 1)
+    have : k = d := by linarith
+    exact ⟨by linarith, this ▸ hd⟩
 
 example := tangenta (Real.hasDerivAt_exp 0) 1 1
 
@@ -907,7 +982,8 @@ example := povzetek_verizno (Real.hasDerivAt_sin 0) (Real.hasDerivAt_exp (Real.s
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#povzetek-tangenta
 besedilo: »Tangenta: $y = f(x_0) + f'(x_0)(x - x_0)$; normala ima smerni koeficient $-\frac{1}{f'(x_0)}$.« -/
 theorem povzetek_tangenta {f : ℝ → ℝ} {d x₀ : ℝ} (h : HasDerivAt f d x₀) (hd : d ≠ 0) :
-    (∀ k n : ℝ, (k * x₀ + n = f x₀ ∧ k = d) ↔ ∀ x, k * x + n = f x₀ + d * (x - x₀)) ∧
+    (∀ k n : ℝ, (k * x₀ + n = f x₀ ∧ Tendsto (fun h => (f (x₀ + h) - f x₀) / h) (𝓝[≠] 0) (𝓝 k)) ↔
+      ∀ x, k * x + n = f x₀ + d * (x - x₀)) ∧
     ∀ m : ℝ, 1 * 1 + d * m = 0 ↔ m = -(1 / d) := ⟨tangenta h, normala hd⟩
 
 example := povzetek_tangenta (Real.hasDerivAt_exp 0) (Real.exp_ne_zero 0)
@@ -1175,6 +1251,17 @@ trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga3-dokaz
 besedilo: »Dokaz: $\frac{f(x+h)g(x+h) - f(x)g(x)}{h} = f(x + h)\frac{g(x + h) - g(x)}{h} + g(x)\frac{f(x + h) - f(x)}{h}$ (prišteli in odšteli smo $f(x + h)g(x)$).« -/
 theorem naloga3_dokaz (f g : ℝ → ℝ) (x h : ℝ) : (f (x + h) * g (x + h) - f x * g x) / h =
     f (x + h) * ((g (x + h) - g x) / h) + g x * ((f (x + h) - f x) / h) := dokaz_produkta f g x h
+
+/-- Limita v dokazu pravila za produkt.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga3-limita
+besedilo: »Ko gre $h \to 0$, gresta kvocienta proti $g'(x)$ in $f'(x)$. Za $f(x + h) \to f(x)$ potrebujemo zveznost $f$ v $x$, ki sledi iz odvedljivosti. Limita je $f(x)g'(x) + g(x)f'(x)$.« -/
+theorem naloga3_limita {f g : ℝ → ℝ} {f' g' x : ℝ} (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x) :
+    ContinuousAt f x ∧ Tendsto (fun h => f (x + h)) (𝓝[≠] 0) (𝓝 (f x)) ∧
+    Tendsto (fun h => (g (x + h) - g x) / h) (𝓝[≠] 0) (𝓝 g') ∧ Tendsto (fun h => (f (x + h) - f x) / h) (𝓝[≠] 0) (𝓝 f') ∧
+    Tendsto (fun h => (f (x + h) * g (x + h) - f x * g x) / h) (𝓝[≠] 0) (𝓝 (f x * g' + g x * f')) := by
+  rw [mul_comm (g x)]; exact dokaz_produkta_limita hf hg
+
+example := naloga3_limita (Real.hasDerivAt_exp 0) (Real.hasDerivAt_sin 0)
 
 /-- Odvod x|x| v 0 je 0.
 pomozno -/

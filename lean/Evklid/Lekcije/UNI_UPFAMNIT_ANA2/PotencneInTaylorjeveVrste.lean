@@ -5,9 +5,9 @@ Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S,
 `Pol c a R` pomeni: R ∈ [0, ∞] je konvergenčni polmer vrste ∑ cₙ(x − a)ⁿ, tj. absolutna konvergenca za |x − a| < R in divergenca za |x − a| > R
 (realni x); `KC` je konvergenca kompleksne vrste. Vrste, ki se začnejo z n = 1, imajo pri n = 0 koeficient 0 (v Leanu 1/0 = 0).
 `tc f a n` je f⁽ⁿ⁾(a)/n!, `T f a n` Taylorjev polinom, `R f a n` = f − T f a n, `bin α n` posplošeni binomski koeficient, `pl` funkcija e^{−1/x²}
-s pl 0 = 0. »Med a in x« je zaprti interval. Enote (mg/L, h, m) so izpuščene, približki so dokazani z mejami.
-Ni v Leanu: enakomerna konvergenca na zaprtih podintervalih, splošni izrek o členoma odvajanju in integriranju z ohranitvijo polmera (dokazan je
-za vrsti v Primeru 2 in Nalogi 2), splošna zveza polmera z najbližjo singularnostjo v ℂ (dokazan je zgled 1/(1 + x²)), trditev, da se
+s pl 0 = 0. »Med a in x« pri Lagrangeovem ostanku pomeni ξ na odprtem intervalu (za a ≠ x;
+pri a = x je ξ = a); »(n + 1)-krat odvedljiva« je v Leanu (n + 1)-krat zvezno odvedljiva na zaprtem intervalu. `ci c` so koeficienti členoma integrirane vrste. Enote (mg/L, h, m) so izpuščene, približki so dokazani z mejami.
+Ni v Leanu: da bi vrsta za ln(1 + x) pri x = 1 za enako natančnost potrebovala okoli 4 · 10⁴ členov (Naloga 1); splošna zveza polmera z najbližjo singularnostjo v ℂ (dokazan je zgled 1/(1 + x²)), trditev, da se
 vsak naslednji polinom prilega na širšem pasu, zgodovina, analogija z mikroskopom, programi za odmerjanje, navodila in izpitni cilji brez formul.
 -/
 module
@@ -1050,13 +1050,214 @@ trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#cauchy-hadamard
 besedilo: »$$\frac{1}{R} = \limsup_{n\to\infty} \sqrt[n]{|a_n|},$$« -/
 theorem cauchy_hadamard_formula (c : ℕ → ℝ) (a : ℝ) : ∃ R : ℝ≥0∞, 1 / R = limsup (fun n : ℕ => ENNReal.ofReal (|c n| ^ (1 / (n : ℝ)))) atTop ∧ Pol c a R := ch c a
 
-/-- Polmer s kvocientom (končna pozitivna limita).
+/-- Pomožno: kvocient z robno limito: limita 0 da R = 0, limita ∞ da R = ∞.
+pomozno -/
+theorem kvocient_rob (c : ℕ → ℝ) (a : ℝ) (hc : ∀ᶠ n in atTop, c n ≠ 0) :
+    (Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 0) → Pol c a 0) ∧ (Tendsto (fun n => |c n / c (n + 1)|) atTop atTop → Pol c a ⊤) := by
+  refine ⟨fun h x => ⟨fun h0 => absurd h0 not_lt_zero, fun h0 hk => ?_⟩, fun h => polinf fun x => ?_⟩
+  · have hx : 0 < |x - a| := ENNReal.ofReal_pos.mp h0
+    obtain ⟨N, hN⟩ := eventually_atTop.mp (hc.and (h.eventually (gt_mem_nhds hx)))
+    have m : ∀ n ≥ N, |c N * (x - a) ^ N| ≤ |c n * (x - a) ^ n| := fun n hn => by
+      induction n, hn using Nat.le_induction with
+      | base => exact le_rfl
+      | succ n hn ih =>
+        refine ih.trans ?_
+        have p := (hN n hn).2
+        have q := abs_pos.mpr (hN (n + 1) (Nat.le_succ_of_le hn)).1
+        rw [abs_div, div_lt_iff₀ q] at p
+        rw [abs_mul, abs_mul, abs_pow, abs_pow, pow_succ]
+        have := mul_le_mul_of_nonneg_right p.le (pow_nonneg hx.le n)
+        linarith
+    have t := (pot hk).abs
+    rw [abs_zero] at t
+    have := ge_of_tendsto t ((eventually_ge_atTop N).mono m)
+    exact absurd this (not_le.mpr (abs_pos.mpr (mul_ne_zero (hN N le_rfl).1 (pow_ne_zero _ (abs_pos.mp hx)))))
+  · rcases eq_or_ne x a with rfl | hx
+    · refine (k0_sum fun n => abs_nonneg _).mpr (summable_of_ne_finset_zero (s := {0}) fun n hn => ?_)
+      rw [sub_self, zero_pow (by simpa using hn), mul_zero, abs_zero]
+    have hx' : |x - a| ≠ 0 := abs_ne_zero.mpr (sub_ne_zero.mpr hx)
+    refine (k0_sum fun n => abs_nonneg _).mpr (summable_of_ratio_test_tendsto_lt_one zero_lt_one ?_ (?_ :
+      Tendsto (fun n => ‖|c (n + 1) * (x - a) ^ (n + 1)|‖ / ‖|c n * (x - a) ^ n|‖) atTop (𝓝 0)))
+    · filter_upwards [hc] with n hn
+      exact abs_ne_zero.mpr (mul_ne_zero hn (pow_ne_zero _ (sub_ne_zero.mpr hx)))
+    · have := h.inv_tendsto_atTop.const_mul |x - a|
+      rw [mul_zero] at this
+      refine this.congr' ?_
+      filter_upwards [hc, (tendsto_add_atTop_nat 1).eventually hc] with n h1 h2
+      have h1' := abs_ne_zero.mpr h1
+      have h2' := abs_ne_zero.mpr h2
+      simp only [Pi.inv_apply, Real.norm_eq_abs, abs_mul, abs_pow, abs_div, abs_abs]
+      field_simp
+      ring
+
+/-- Pomožno: zgled z limito 0 (koeficienti n!).
+pomozno -/
+theorem kv0 : Tendsto (fun n : ℕ => |(n ! : ℝ) / ((n + 1)! : ℝ)|) atTop (𝓝 0) := by
+  refine tendsto_one_div_add_atTop_nhds_zero_nat.congr fun n => ?_
+  rw [abs_of_pos (by positivity), Nat.factorial_succ]; push_cast; field_simp
+
+/-- Pomožno: zgled z limito ∞ (koeficienti 1/n!).
+pomozno -/
+theorem kvi : Tendsto (fun n : ℕ => |1 / (n ! : ℝ) / (1 / ((n + 1)! : ℝ))|) atTop atTop := by
+  refine (tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop).congr fun n => ?_
+  rw [abs_of_pos (by positivity), Nat.factorial_succ]; push_cast; field_simp
+
+/-- Polmer s kvocientom; limita sme biti pozitivno število, 0 ali ∞.
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#kvocient
 besedilo: »kadar limita obstaja, s kvocientom $R = \lim\limits_{n\to\infty} \left|\dfrac{a_n}{a_{n+1}}\right|$.« -/
-theorem kvocient (c : ℕ → ℝ) (a R : ℝ) (hc : ∀ᶠ n in atTop, c n ≠ 0) (hR : 0 < R) (h : Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R)) :
-    Pol c a (ENNReal.ofReal R) := polk hc hR h
+theorem kvocient (c : ℕ → ℝ) (a : ℝ) (hc : ∀ᶠ n in atTop, c n ≠ 0) :
+    (∀ R : ℝ, 0 < R → Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R) → Pol c a (ENNReal.ofReal R)) ∧
+    (Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 0) → Pol c a 0) ∧ (Tendsto (fun n => |c n / c (n + 1)|) atTop atTop → Pol c a ⊤) :=
+  ⟨fun _ hR h => polk hc hR h, kvocient_rob c a hc⟩
 
-example := kvocient (fun _ => 1) 0 1 (Eventually.of_forall fun _ => one_ne_zero) one_pos (by simp)
+example := (kvocient (fun _ => 1) 0 (Eventually.of_forall fun _ => one_ne_zero)).1 1 one_pos (by simp)
+example := (kvocient (fun n => (n ! : ℝ)) 0 (Eventually.of_forall fun n => by positivity)).2.1 kv0
+example := (kvocient (fun n => 1 / (n ! : ℝ)) 0 (Eventually.of_forall fun n => by positivity)).2.2 kvi
+
+/-- pomozno -/
+theorem vmes {t : ℝ} {R : ℝ≥0∞} (ht : 0 ≤ t) (h : ENNReal.ofReal t < R) : ∃ r, t < r ∧ ENNReal.ofReal r < R := by
+  obtain ⟨q, h1, h2⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h
+  refine ⟨q, ?_, by rwa [ENNReal.ofReal_coe_nnreal]⟩
+  rw [ENNReal.ofReal_lt_coe_iff ht] at h1; exact h1
+
+/-- Pomožno: enoličnost polmera.
+pomozno -/
+theorem pol_en {c : ℕ → ℝ} {a : ℝ} {R R' : ℝ≥0∞} (h : Pol c a R) (h' : Pol c a R') : R = R' := by
+  have key : ∀ {R R' : ℝ≥0∞}, Pol c a R → Pol c a R' → ¬ R < R' := by
+    intro R R' h h' hl
+    obtain ⟨q, h1, h2⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hl
+    have e : ENNReal.ofReal |a + q - a| = q := by rw [add_sub_cancel_left, NNReal.abs_eq, ENNReal.ofReal_coe_nnreal]
+    refine (h (a + q)).2 (by rw [e]; exact h1) ?_
+    exact ⟨_, v0 ((k0_sum fun n => abs_nonneg _).mp ((h' (a + q)).1 (by rw [e]; exact h2))).of_abs.hasSum⟩
+  exact le_antisymm (not_lt.mp (key h' h)) (not_lt.mp (key h h'))
+
+/-- Pomožno: vsote za r < R.
+pomozno -/
+theorem ods {c : ℕ → ℝ} {a r : ℝ} {R : ℝ≥0∞} (h : Pol c a R) (hr : 0 ≤ r) (hR : ENNReal.ofReal r < R) :
+    Summable (fun n => |c n| * r ^ n) ∧ Summable (fun n : ℕ => |((n : ℝ) + 1) * c (n + 1)| * r ^ n) := by
+  have s : ∀ q, 0 ≤ q → ENNReal.ofReal q < R → Summable (fun n => |c n| * q ^ n) := fun q h0 h1 => by
+    have := (k0_sum fun n => abs_nonneg _).mp ((h (a + q)).1 (by rwa [add_sub_cancel_left, abs_of_nonneg h0]))
+    refine this.congr fun n => ?_
+    rw [add_sub_cancel_left, abs_mul, abs_pow, abs_of_nonneg h0]
+  refine ⟨s r hr hR, ?_⟩
+  obtain ⟨q, h1, h2⟩ := vmes hr hR
+  have q0 : 0 < q := hr.trans_lt h1
+  obtain ⟨M, hM⟩ := (s q q0.le h2).tendsto_atTop_zero.bddAbove_range
+  have hM' : ∀ n, |c n| * q ^ n ≤ M := fun n => hM ⟨n, rfl⟩
+  have hq : ‖r / q‖ < 1 := by rw [Real.norm_of_nonneg (by positivity)]; exact (div_lt_one q0).mpr h1
+  have s1 := ((summable_pow_mul_geometric_of_norm_lt_one 1 hq).add (summable_geometric_of_norm_lt_one hq)).mul_left (M / q)
+  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) s1
+  have := mul_le_mul_of_nonneg_right (hM' (n + 1)) (show 0 ≤ ((n : ℝ) + 1) * (r / q) ^ n / q by positivity)
+  rw [abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ n + 1)]
+  calc _ = |c (n + 1)| * q ^ (n + 1) * (((n : ℝ) + 1) * (r / q) ^ n / q) := by rw [div_pow, pow_succ]; field_simp
+    _ ≤ _ := this
+    _ = _ := by rw [pow_one]; ring
+
+/-- Pomožno: polmer odvajane vrste.
+pomozno -/
+theorem pol_odv {c : ℕ → ℝ} {a : ℝ} {R : ℝ≥0∞} (h : Pol c a R) : Pol (fun n => ((n : ℝ) + 1) * c (n + 1)) a R := by
+  refine fun x => ⟨fun hx => ?_, fun hx hk => ?_⟩
+  · refine (k0_sum fun n => abs_nonneg _).mpr ((ods h (abs_nonneg _) hx).2.congr fun n => ?_)
+    rw [abs_mul _ ((x - a) ^ n), abs_pow]
+  · obtain ⟨q, h1, h2⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hx
+    have e : |a + q - a| = q := by rw [add_sub_cancel_left, NNReal.abs_eq]
+    have h2' : (q : ℝ) < |x - a| := by
+      rw [← ENNReal.ofReal_coe_nnreal] at h2; exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg q.2).mp h2
+    have hj := (jedro (x := a + q) hk (by rw [e]; exact h2')).2.2
+    refine (h (a + q)).2 (by rw [e, ENNReal.ofReal_coe_nnreal]; exact h1) ?_
+    have s := ((k0_sum fun n => abs_nonneg _).mp hj).mul_left (q : ℝ)
+    refine ⟨_, v0 (Summable.hasSum ((summable_nat_add_iff 1).mp (Summable.of_norm_bounded s fun n => ?_)))⟩
+    simp only [add_sub_cancel_left, Real.norm_eq_abs, abs_mul, abs_pow, NNReal.abs_eq]
+    rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ n + 1), pow_succ]
+    have : 0 ≤ |c (n + 1)| * ((q : ℝ) ^ n * q) := mul_nonneg (abs_nonneg _) (mul_nonneg (pow_nonneg q.2 n) q.2)
+    have := mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ n + 1 by linarith [n.cast_nonneg (α := ℝ)]) this
+    linarith
+
+/-- Koeficienti členoma integrirane vrste. -/
+noncomputable def ci (c : ℕ → ℝ) (n : ℕ) : ℝ := if n = 0 then 0 else c (n - 1) / n
+
+/-- pomozno -/
+theorem ci_s (c : ℕ → ℝ) : (fun n : ℕ => ((n : ℝ) + 1) * ci c (n + 1)) = c := by
+  funext n; unfold ci; rw [ite_eq_right (Nat.succ_ne_zero n), Nat.add_sub_cancel]; push_cast; field_simp
+
+/-- Pomožno: polmer integrirane vrste.
+pomozno -/
+theorem pol_int {c : ℕ → ℝ} {a : ℝ} {R : ℝ≥0∞} (h : Pol c a R) : Pol (ci c) a R := by
+  obtain ⟨R', _, h'⟩ := ch (ci c) a
+  have := pol_odv h'
+  rw [ci_s] at this
+  rwa [pol_en h this]
+
+/-- Pomožno: odvod po členih.
+pomozno -/
+theorem odv {c : ℕ → ℝ} {a x : ℝ} {R : ℝ≥0∞} (h : Pol c a R) (hx : ENNReal.ofReal |x - a| < R) :
+    HasDerivAt (fun y => ∑' n, c n * (y - a) ^ n) (∑' n : ℕ, ((n : ℝ) + 1) * c (n + 1) * (x - a) ^ n) x := by
+  obtain ⟨r, h1, h2⟩ := vmes (abs_nonneg _) hx
+  have r0 : 0 < r := (abs_nonneg _).trans_lt h1
+  have s := ods h r0.le h2
+  have hu : Summable (fun n : ℕ => |(n : ℝ) * c n| * r ^ (n - 1)) := by
+    refine (summable_nat_add_iff 1).mp (s.2.congr fun n => ?_)
+    push_cast; rfl
+  have hd := hasDerivAt_tsum_of_isPreconnected (𝕜 := ℝ) (g := fun (n : ℕ) y => c n * (y - a) ^ n)
+    (g' := fun (n : ℕ) y => (n : ℝ) * c n * (y - a) ^ (n - 1)) hu (Metric.isOpen_ball (x := a) (ε := r))
+    (convex_ball a r).isPreconnected (fun n y _ => ?_) (fun n y hy => ?_) (Metric.mem_ball_self r0) ?_ (show x ∈ Metric.ball a r by
+      rwa [Metric.mem_ball, Real.dist_eq])
+  · have s2 : Summable fun n : ℕ => (n : ℝ) * c n * (x - a) ^ (n - 1) := Summable.of_norm_bounded hu fun n => by
+      rw [norm_mul, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs]
+      gcongr
+    refine hd.congr_deriv ?_
+    rw [s2.tsum_eq_zero_add]
+    simp
+  · have := (((hasDerivAt_id y).sub_const a).fun_pow n).const_mul (c n)
+    refine this.congr_deriv ?_
+    simp only [id]; ring
+  · rw [Metric.mem_ball, Real.dist_eq] at hy
+    rw [norm_mul, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs]
+    gcongr
+  · refine summable_of_ne_finset_zero (s := {0}) fun n hn => ?_
+    rw [sub_self, zero_pow (by simpa using hn), mul_zero]
+
+/-- Znotraj polmera: enakomerna konvergenca na [a − r, a + r] za r < R (R sme biti ∞), odvajanje in integriranje po členih, isti polmer.
+trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#clenoma
+besedilo: »Na vsakem zaprtem intervalu $[a - r, a + r]$ z $r < R$ vrsta konvergira enakomerno. Zato jo smemo po členih odvajati in integrirati, nova vrsta pa ima isti polmer.« -/
+theorem clenoma (c : ℕ → ℝ) (a : ℝ) (R : ℝ≥0∞) (h : Pol c a R) :
+    (∀ r : ℝ, 0 ≤ r → ENNReal.ofReal r < R → TendstoUniformlyOn (fun n x => ∑ k ∈ Finset.range n, c k * (x - a) ^ k)
+      (fun x => ∑' k, c k * (x - a) ^ k) atTop (Icc (a - r) (a + r))) ∧
+    (∀ x : ℝ, ENNReal.ofReal |x - a| < R →
+      HasDerivAt (fun y => ∑' n, c n * (y - a) ^ n) (∑' n : ℕ, ((n : ℝ) + 1) * c (n + 1) * (x - a) ^ n) x ∧
+      ∫ t in a..x, ∑' n, c n * (t - a) ^ n = ∑' n : ℕ, c n / (n + 1) * (x - a) ^ (n + 1)) ∧
+    Pol (fun n => ((n : ℝ) + 1) * c (n + 1)) a R ∧ Pol (ci c) a R := by
+  refine ⟨fun r hr hR => ?_, fun x hx => ⟨odv h hx, ?_⟩, pol_odv h, pol_int h⟩
+  · refine tendstoUniformlyOn_tsum_nat (ods h hr hR).1 fun n x hx => ?_
+    rw [norm_mul, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs]
+    have : |x - a| ≤ r := abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩
+    gcongr
+  · have m : ∀ t ∈ uIcc a x, ENNReal.ofReal |t - a| < R := fun t ht =>
+      (ENNReal.ofReal_le_ofReal (abs_sub_left_of_mem_uIcc ht)).trans_lt hx
+    have hd : ∀ t ∈ uIcc a x, HasDerivAt (fun y => ∑' n, ci c n * (y - a) ^ n) (∑' n, c n * (t - a) ^ n) t := fun t ht => by
+      have := odv (pol_int h) (m t ht)
+      refine this.congr_deriv (tsum_congr fun n => ?_)
+      rw [congrFun (ci_s c) n]
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
+      (ContinuousOn.intervalIntegrable fun t ht => (odv h (m t ht)).continuousAt.continuousWithinAt)]
+    have s : Summable fun n => ci c n * (x - a) ^ n :=
+      ((k0_sum fun n => abs_nonneg _).mp ((pol_int h x).1 hx)).of_abs
+    have z : ∑' n, ci c n * (a - a) ^ n = 0 := by
+      rw [tsum_eq_single 0 fun n hn => by rw [sub_self, zero_pow hn, mul_zero]]; simp [ci]
+    rw [z, sub_zero, s.tsum_eq_zero_add]
+    simp [ci]
+
+/-- Pomožno: geometrijska vrsta ima polmer 1.
+pomozno -/
+theorem polg : Pol (fun _ => 1) 0 (ENNReal.ofReal 1) :=
+  (kvocient (fun _ => 1) 0 (Eventually.of_forall fun _ => one_ne_zero)).1 1 one_pos (by simp)
+
+/-- Pomožno: 1/2 < 1 v [0, ∞].
+pomozno -/
+theorem pol12 : ENNReal.ofReal (1 / 2) < ENNReal.ofReal 1 := (ENNReal.ofReal_lt_ofReal_iff one_pos).mpr (by norm_num)
+
+example := (clenoma (fun _ => 1) 0 _ polg).1 (1 / 2) (by norm_num) pol12
+example := (clenoma (fun _ => 1) 0 _ polg).2.1 (1 / 2) (by rw [sub_zero, abs_of_pos (by norm_num)]; exact pol12)
 
 /-- Vsota je neskončnokrat odvedljiva, koeficienti so f⁽ⁿ⁾(a)/n!.
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#odvodi-vsote
@@ -1073,17 +1274,45 @@ besedilo: »Pri $a = 0$ ji pravimo tudi Maclaurinova vrsta. Njena delna vsota $T
 theorem maclaurin (f : ℝ → ℝ) (x : ℝ) (n : ℕ) : T f 0 n x = ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f 0 / k ! * x ^ k := by
   unfold T tc; simp only [sub_zero]
 
+
+/-- Pomožno: Lagrangeov ostanek z ξ strogo med a in x.
+pomozno -/
+theorem lagrange_strogo (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (hx : a ≠ x) (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) :
+    ∃ ξ ∈ Set.uIoo a x, f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
+  have hc : ContDiffOn ℝ (n + 1) f (uIcc a x) := fun t ht => (h t ht).contDiffWithinAt
+  obtain ⟨ξ, h1, h2⟩ := taylor_mean_remainder_lagrange_iteratedDeriv hx hc
+  refine ⟨ξ, h1, ?_⟩
+  have hu : UniqueDiffOn ℝ (uIcc a x) := uniqueDiffOn_uIcc hx
+  have e : taylorWithinEval f n (uIcc a x) a x = T f a n x := by
+    rw [taylor_within_apply]
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have hk' : ((k : ℕ) : WithTop ℕ∞) ≤ (n : WithTop ℕ∞) + 1 := by exact_mod_cast (Finset.mem_range.mp hk).le
+    rw [iteratedDerivWithin_eq_iteratedDeriv hu ((h a left_mem_uIcc).of_le hk') left_mem_uIcc]
+    unfold tc; rw [smul_eq_mul]; ring
+  rw [e] at h2
+  linear_combination h2
+
+/-- Pomožno: Lagrangeov ostanek za vse x; pri a ≠ x je ξ strogo vmes.
+pomozno -/
+theorem lagS {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) :
+    ∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ Set.uIoo a x) ∧ f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
+  rcases eq_or_ne a x with rfl | hx
+  · obtain ⟨ξ, h1, h2⟩ := lagr h
+    exact ⟨ξ, h1, fun k => absurd rfl k, by rw [h2]; ring⟩
+  · obtain ⟨ξ, h1, h2⟩ := lagrange_strogo f a x n hx h
+    exact ⟨ξ, uIoo_subset_uIcc_self h1, fun _ => h1, h2⟩
+
 /-- pomozno -/
 theorem lagR {f : ℝ → ℝ} {a x : ℝ} {n : ℕ} (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) :
     ∃ ξ ∈ uIcc a x, f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
   obtain ⟨ξ, h1, h2⟩ := lagr h
   exact ⟨ξ, h1, by rw [h2]; ring⟩
 
-/-- Lagrangeov ostanek.
+/-- Lagrangeov ostanek; ξ je strogo med a in x (pri a = x je ξ = a).
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#lagrange
 besedilo: »$$f(x) - T_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}$$« -/
 theorem lagrange (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) :
-    ∃ ξ ∈ uIcc a x, f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := lagR h
+    ∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ Set.uIoo a x) ∧ f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := lagS h
 
 example := lagrange exp 0 1 0 fun _ _ => Real.contDiff_exp.contDiffAt
 
@@ -1123,13 +1352,16 @@ theorem kompleksne (z : ℂ) : HasSum (fun n : ℕ => z ^ n / (n ! : ℂ)) (Comp
 
 /-! ## Primeri -/
 
-/-- Formula primera 1.
+/-- Formula primera 1 (limita sme biti pozitivno število, 0 ali ∞).
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#formula-1
 besedilo: »$R = \lim\limits_{n\to\infty}\left|\dfrac{a_n}{a_{n+1}}\right|$« -/
-theorem formula_1 (c : ℕ → ℝ) (a R : ℝ) (hc : ∀ᶠ n in atTop, c n ≠ 0) (hR : 0 < R) (h : Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R)) :
-    Pol c a (ENNReal.ofReal R) := polk hc hR h
+theorem formula_1 (c : ℕ → ℝ) (a : ℝ) (hc : ∀ᶠ n in atTop, c n ≠ 0) :
+    (∀ R : ℝ, 0 < R → Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R) → Pol c a (ENNReal.ofReal R)) ∧
+    (Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 0) → Pol c a 0) ∧ (Tendsto (fun n => |c n / c (n + 1)|) atTop atTop → Pol c a ⊤) := kvocient c a hc
 
-example := formula_1 (fun _ => 1) 0 1 (Eventually.of_forall fun _ => one_ne_zero) one_pos (by simp)
+example := (formula_1 (fun _ => 1) 0 (Eventually.of_forall fun _ => one_ne_zero)).1 1 one_pos (by simp)
+example := (formula_1 (fun n => (n ! : ℝ)) 0 (Eventually.of_forall fun n => by positivity)).2.1 kv0
+example := (formula_1 (fun n => 1 / (n ! : ℝ)) 0 (Eventually.of_forall fun n => by positivity)).2.2 kvi
 
 /-- Primer 1, polmer.
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#primer-1-1
@@ -1404,22 +1636,35 @@ theorem povzetek_1 : (∀ (c : ℕ → ℝ) (a : ℝ), ∃ R : ℝ≥0∞, ∀ x
     ∀ (c : ℕ → ℂ) (a : ℂ), ∃ R : ℝ≥0∞, ∀ z : ℂ, (ENNReal.ofReal ‖z - a‖ < R → Summable fun n => ‖c n * (z - a) ^ n‖) ∧
       (R < ENNReal.ofReal ‖z - a‖ → ¬ KC fun n => c n * (z - a) ^ n) := ⟨premica.2.2, polc⟩
 
-/-- Povzetek: formuli za polmer.
+/-- Povzetek: formuli za polmer (limita kvocientov sme biti pozitivno število, 0 ali ∞).
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#povzetek-2
 besedilo: »$\frac{1}{R} = \limsup \sqrt[n]{|a_n|}$ ali $R = \lim |a_n / a_{n+1}|$, če limita obstaja.« -/
 theorem povzetek_2 (c : ℕ → ℝ) (a : ℝ) : (∃ R : ℝ≥0∞, 1 / R = limsup (fun n : ℕ => ENNReal.ofReal (|c n| ^ (1 / (n : ℝ)))) atTop ∧ Pol c a R) ∧
-    ∀ R : ℝ, 0 < R → (∀ᶠ n in atTop, c n ≠ 0) → Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R) → Pol c a (ENNReal.ofReal R) :=
-  ⟨ch c a, fun _ hR hc h => polk hc hR h⟩
+    ((∀ᶠ n in atTop, c n ≠ 0) → (∀ R : ℝ, 0 < R → Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R) → Pol c a (ENNReal.ofReal R)) ∧
+    (Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 0) → Pol c a 0) ∧ (Tendsto (fun n => |c n / c (n + 1)|) atTop atTop → Pol c a ⊤)) :=
+  ⟨ch c a, kvocient c a⟩
 
-example := (povzetek_2 (fun _ => 1) 0).2 1 one_pos (Eventually.of_forall fun _ => one_ne_zero) (by simp)
+example := ((povzetek_2 (fun _ => 1) 0).2 (Eventually.of_forall fun _ => one_ne_zero)).1 1 one_pos (by simp)
+example := ((povzetek_2 (fun n => (n ! : ℝ)) 0).2 (Eventually.of_forall fun n => by positivity)).2.1 kv0
+example := ((povzetek_2 (fun n => 1 / (n ! : ℝ)) 0).2 (Eventually.of_forall fun n => by positivity)).2.2 kvi
 
-/-- Povzetek: Taylorjeva vrsta.
+/-- Povzetek: odvajanje in integriranje po členih ohrani polmer.
+trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#povzetek-clenoma
+besedilo: »Znotraj polmera smemo vrsto odvajati in integrirati po členih; polmer se ne spremeni.« -/
+theorem povzetek_clenoma (c : ℕ → ℝ) (a : ℝ) (R : ℝ≥0∞) (h : Pol c a R) : (∀ x : ℝ, ENNReal.ofReal |x - a| < R →
+      HasDerivAt (fun y => ∑' n, c n * (y - a) ^ n) (∑' n : ℕ, ((n : ℝ) + 1) * c (n + 1) * (x - a) ^ n) x ∧
+      ∫ t in a..x, ∑' n, c n * (t - a) ^ n = ∑' n : ℕ, c n / (n + 1) * (x - a) ^ (n + 1)) ∧
+    Pol (fun n => ((n : ℝ) + 1) * c (n + 1)) a R ∧ Pol (ci c) a R := (clenoma c a R h).2
+
+example := (povzetek_clenoma (fun _ => 1) 0 _ polg).1 (1 / 2) (by rw [sub_zero, abs_of_pos (by norm_num)]; exact pol12)
+
+/-- Povzetek: Taylorjeva vrsta; ξ je strogo med a in x (pri a = x je ξ = a).
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#povzetek-3
 besedilo: »Taylorjeva vrsta: $a_n = \frac{f^{(n)}(a)}{n!}$; napaka $T_n$ je Lagrangeov ostanek.« -/
 theorem povzetek_3 : (∀ (f : ℝ → ℝ) (c : ℕ → ℝ) (a r : ℝ), 0 < r → (∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) → ∀ n, c n = iteratedDeriv n f a / n !) ∧
     ∀ (f : ℝ → ℝ) (a x : ℝ) (n : ℕ), (∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) →
-      ∃ ξ ∈ uIcc a x, f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
-  refine ⟨fun f c a r hr h n => ?_, fun _ _ _ _ => lagR⟩
+      ∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ Set.uIoo a x) ∧ f x - T f a n x = iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1) := by
+  refine ⟨fun f c a r hr h n => ?_, fun _ _ _ _ => lagS⟩
   rw [enol hr h n]; field_simp
 
 example := povzetek_3.1 (fun x => 1 / (1 - x)) (fun _ => 1) 0 1 one_pos fun x hx => by
@@ -1452,6 +1697,16 @@ theorem izpit_1 (c : ℕ → ℝ) (a : ℝ) : ∃ R : ℝ≥0∞, ∀ x : ℝ, (
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#izpit-2
 besedilo: »Cauchy–Hadamardovo formulo $\frac{1}{R} = \limsup \sqrt[n]{|a_n|}$« -/
 theorem izpit_2 (c : ℕ → ℝ) (a : ℝ) : ∃ R : ℝ≥0∞, 1 / R = limsup (fun n : ℕ => ENNReal.ofReal (|c n| ^ (1 / (n : ℝ)))) atTop ∧ Pol c a R := ch c a
+
+/-- Izpit: odvajanje in integriranje po členih.
+trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#izpit-clenoma
+besedilo: »izrek o odvajanju in integriranju po členih: polmer ostane isti« -/
+theorem izpit_clenoma (c : ℕ → ℝ) (a : ℝ) (R : ℝ≥0∞) (h : Pol c a R) : (∀ x : ℝ, ENNReal.ofReal |x - a| < R →
+      HasDerivAt (fun y => ∑' n, c n * (y - a) ^ n) (∑' n : ℕ, ((n : ℝ) + 1) * c (n + 1) * (x - a) ^ n) x ∧
+      ∫ t in a..x, ∑' n, c n * (t - a) ^ n = ∑' n : ℕ, c n / (n + 1) * (x - a) ^ (n + 1)) ∧
+    Pol (fun n => ((n : ℝ) + 1) * c (n + 1)) a R ∧ Pol (ci c) a R := (clenoma c a R h).2
+
+example := (izpit_clenoma (fun _ => 1) 0 _ polg).1 (1 / 2) (by rw [sub_zero, abs_of_pos (by norm_num)]; exact pol12)
 
 /-- Izpit: odvodi vsote in enoličnost razvoja.
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#izpit-3
@@ -1790,12 +2045,14 @@ example := naloga_2_7.2.1 1 (by norm_num)
 
 /-! ## Naloga 3 -/
 
-/-- Naloga 3, izrek.
+/-- Naloga 3, izrek; ξ je strogo med a in x (pri a = x je ξ = a).
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#naloga-3-1
 besedilo: »Izrek: če je $f$ med $a$ in $x$ $(n+1)$-krat odvedljiva, obstaja $\xi$ med $a$ in $x$, da je $f(x) = T_n(x) + \dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}$, kjer je $T_n(x) = \sum_{k=0}^{n} \dfrac{f^{(k)}(a)}{k!}(x-a)^{k}$.« -/
 theorem naloga_3_1 (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) (h : ∀ t ∈ uIcc a x, ContDiffAt ℝ (n + 1) f t) :
-    (∃ ξ ∈ uIcc a x, f x = T f a n x + iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1)) ∧ T f a n x = ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f a / k ! * (x - a) ^ k :=
-  ⟨lagr h, rfl⟩
+    (∃ ξ ∈ uIcc a x, (a ≠ x → ξ ∈ Set.uIoo a x) ∧ f x = T f a n x + iteratedDeriv (n + 1) f ξ / (n + 1)! * (x - a) ^ (n + 1)) ∧
+      T f a n x = ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f a / k ! * (x - a) ^ k := by
+  obtain ⟨ξ, h1, h2, h3⟩ := lagS h
+  exact ⟨⟨ξ, h1, h2, by rw [← h3]; ring⟩, rfl⟩
 
 example := naloga_3_1 exp 0 1 0 fun _ _ => Real.contDiff_exp.contDiffAt
 
@@ -1814,13 +2071,13 @@ theorem naloga_3_2 : (∀ (k : ℕ) (x : ℝ), iteratedDeriv k exp x = exp x) �
 /-- Naloga 3, ocena ostanka.
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#naloga-3-3
 besedilo: »Ostanek: $e^{x} - T_n(x) = \dfrac{e^{\xi}}{(n+1)!}x^{n+1}$ za neki $\xi$ med $0$ in $x$. Ker je $\xi \le |x|$ in eksponentna funkcija narašča, je $e^{\xi} \le e^{|x|}$, zato $|e^{x} - T_n(x)| \le e^{|x|}\dfrac{|x|^{n+1}}{(n+1)!}$.« -/
-theorem naloga_3_3 (n : ℕ) (x : ℝ) : (∃ ξ ∈ uIcc 0 x, exp x - T exp 0 n x = exp ξ / (n + 1)! * x ^ (n + 1) ∧ ξ ≤ |x| ∧ exp ξ ≤ exp |x|) ∧
+theorem naloga_3_3 (n : ℕ) (x : ℝ) : (∃ ξ ∈ uIcc 0 x, (0 ≠ x → ξ ∈ Set.uIoo 0 x) ∧ exp x - T exp 0 n x = exp ξ / (n + 1)! * x ^ (n + 1) ∧ ξ ≤ |x| ∧ exp ξ ≤ exp |x|) ∧
     |exp x - T exp 0 n x| ≤ exp |x| * (|x| ^ (n + 1) / (n + 1)!) := by
   refine ⟨?_, oexp x n⟩
-  obtain ⟨ξ, h1, h2⟩ := lagR (f := exp) (a := 0) (x := x) (n := n) fun _ _ => Real.contDiff_exp.contDiffAt
+  obtain ⟨ξ, h1, h0, h2⟩ := lagS (f := exp) (a := 0) (x := x) (n := n) fun _ _ => Real.contDiff_exp.contDiffAt
   rw [dexp, sub_zero] at h2
   have := (le_abs_self ξ).trans (ksi h1)
-  exact ⟨ξ, h1, h2, this, Real.exp_le_exp.mpr this⟩
+  exact ⟨ξ, h1, h0, h2, this, Real.exp_le_exp.mpr this⟩
 
 /-- Naloga 3, zaporedje bₙ.
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#naloga-3-4

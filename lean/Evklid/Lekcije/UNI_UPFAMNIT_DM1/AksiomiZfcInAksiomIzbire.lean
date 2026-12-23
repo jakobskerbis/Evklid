@@ -4,10 +4,13 @@ sha256: 81eac2a5ce2cbb60c3ba3fdc8c0cae7d432210e4af2c250fc3b226d008fa5af7
 Model: množica teorije ZFC je Mathlibov tip `ZFSet`; S(n) = n ∪ {n}, von Neumannovo število n je `vN n`, ω je množica vseh `vN n`,
 |A| je `ZFSet.card`. Peanova aritmetika je na tipu `ℕ`, ki je z `vN` bijektiven z ω (0 ↔ ∅, naslednik ↔ S); prva štiri števila so
 običajne številke. Vozovnice so dvoelementne podmnožice množice postaj; graf je `SimpleGraph V` (V poljuben), gozd je graf brez
-ciklov, podan z množico povezav. Delna preslikava je množica parov. »Končna izbira« je dokazana z indukcijo po številu množic.
+ciklov, podan z množico povezav. Izbirna funkcija družine F v `ZFSet` je množica parov (A, y), ki vsakemu A ∈ F priredi natanko en
+y ∈ A; ista trditev je dokazana tudi za poljubno indeksirano družino množic v tipih. Delna
+preslikava je množica parov. »Končna izbira« je dokazana z indukcijo po številu množic.
 Ni v Leanu: trditve o dokazljivosti (enakovrednost AC, Zornove leme in Zermelovega izreka v ZF, neodvisnost hipoteze kontinuuma,
 kaj se izgubi brez aksioma neskončnosti, modeli ZF brez baze), ker je aksiom izbire del Leana; dokazano je, da Zornova lema da
-izbirno funkcijo po postopku iz lekcije. Zgodbe, analogije, uporaba v stroki, navodila in vprašanja.
+izbirno funkcijo po postopku iz lekcije. Enakovrednost indukcije, krepke indukcije in dobre urejenosti ω (vsaka od teh
+trditev je dokazana posebej). Zgodbe, analogije, uporaba v stroki, navodila in vprašanja.
 -/
 module
 
@@ -159,13 +162,46 @@ theorem regularnost (A : ZFSet.{u}) (hA : A ≠ ∅) : ∃ x ∈ A, x ∩ A = �
 
 example := regularnost {∅} ena_ne
 
-/-- Aksiom izbire.
-trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#izbira
-besedilo: »| izbira (AC) | vsaka družina nepraznih množic ima izbirno funkcijo (iz vsake izbere en element) |« -/
-theorem izbira {J α : Type*} (A : J → Set α) (h : ∀ i, (A i).Nonempty) : ∃ f : J → α, ∀ i, f i ∈ A i :=
+/-- Pomožno: aksiom izbire za indeksirano družino množic v tipu.
+pomozno -/
+theorem izbira_tip {J α : Type*} (A : J → Set α) (h : ∀ i, (A i).Nonempty) : ∃ f : J → α, ∀ i, f i ∈ A i :=
   ⟨fun i => (h i).some, fun i => (h i).some_mem⟩
 
-example := izbira (fun n : ℕ => {n}) fun n => Set.singleton_nonempty n
+example := izbira_tip (fun n : ℕ => {n}) fun n => Set.singleton_nonempty n
+
+/-- Pomožno: aksiom izbire za množico nepraznih množic v ZFSet; f je množica parov (A, y) in funkcija na F.
+pomozno -/
+theorem izbira_zf (F : ZFSet.{u}) (h0 : ∅ ∉ F) : ∃ f : ZFSet.{u}, (∀ p ∈ f, ∃ A ∈ F, ∃ y ∈ A, p = ZFSet.pair A y) ∧
+    ∀ A ∈ F, ∃ y ∈ A, ∀ z, ZFSet.pair A z ∈ f ↔ z = y := by
+  classical
+  have hn : ∀ A ∈ F, ∃ y, y ∈ A := fun A hA => by
+    by_contra hc
+    push Not at hc
+    exact h0 ((ZFSet.eq_empty A).2 hc ▸ hA)
+  let g : ZFSet.{u} → ZFSet.{u} := fun A => if h : ∃ y, y ∈ A then h.choose else ∅
+  have hg : ∀ A ∈ F, g A ∈ A := fun A hA => by simp only [g, hn A hA, ↓reduceDIte]; exact (hn A hA).choose_spec
+  refine ⟨ZFSet.sep (fun p => ∃ A, p = ZFSet.pair A (g A)) (ZFSet.prod F (ZFSet.sUnion F)), fun p hp => ?_,
+    fun A hA => ⟨g A, hg A hA, fun z => ⟨fun hz => ?_, ?_⟩⟩⟩
+  · obtain ⟨hp, A, rfl⟩ := ZFSet.mem_sep.1 hp
+    have hA := (ZFSet.pair_mem_prod.1 hp).1
+    exact ⟨A, hA, g A, hg A hA, rfl⟩
+  · obtain ⟨B, hB⟩ := (ZFSet.mem_sep.1 hz).2
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_injective hB
+    rfl
+  · rintro rfl
+    exact ZFSet.mem_sep.2 ⟨ZFSet.pair_mem_prod.2 ⟨hA, ZFSet.mem_sUnion.2 ⟨A, hA, hg A hA⟩⟩, A, rfl⟩
+
+example := izbira_zf {{∅}} (by simpa using fun h => ena_ne h.symm)
+
+/-- Aksiom izbire: za množico množic v ZFSet in za indeksirano družino.
+trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#izbira
+besedilo: »| izbira (AC) | vsaka družina nepraznih množic ima izbirno funkcijo (iz vsake izbere en element) |« -/
+theorem izbira : (∀ F : ZFSet.{u}, ∅ ∉ F → ∃ f : ZFSet.{u}, (∀ p ∈ f, ∃ A ∈ F, ∃ y ∈ A, p = ZFSet.pair A y) ∧
+      ∀ A ∈ F, ∃ y ∈ A, ∀ z, ZFSet.pair A z ∈ f ↔ z = y) ∧
+    ∀ (J α : Type u) (A : J → Set α), (∀ i, (A i).Nonempty) → ∃ f : J → α, ∀ i, f i ∈ A i :=
+  ⟨izbira_zf, fun _ _ => izbira_tip⟩
+
+example := izbira.2 ℕ ℕ (fun n => {n}) fun n => Set.singleton_nonempty n
 
 /-- Russellov paradoks: množica vseh množic ne obstaja; R iz nje bi bil v sebi natanko tedaj, ko ni.
 trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#russell
@@ -498,13 +534,28 @@ besedilo: »Po Zornovi lemi obstaja maksimalni gozd $T$.« -/
 theorem primer3_maksimalni {W : Type*} (G : SimpleGraph W) : ∃ T, Maximal (· ∈ gozdovi G) T :=
   zorn_le₀ (gozdovi G) fun C hP hC => ⟨sSup C, (primer3_brez_kroga G C hP hC).1, fun _ h => le_sSup h⟩
 
-/-- Primer 3, korak 5: cesta med ločenima komponentama gozda ne naredi kroga, zato maksimalni gozd poveže vse.
+/-- Pomožno: na poti v G od a do b, ki ju T ne poveže, je cesta med različnima komponentama T.
+pomozno -/
+theorem cesta {W : Type*} (G T : SimpleGraph W) (hG : G.Connected) (a b : W) (h : ¬ T.Reachable a b) :
+    ∃ c d, G.Adj c d ∧ ¬ T.Reachable c d := by
+  by_contra hc
+  push Not at hc
+  obtain ⟨p⟩ := hG a b
+  refine h ?_
+  induction p with
+  | nil => exact .refl _
+  | cons e p ih => exact (hc _ _ e).trans (ih fun k => h ((hc _ _ e).trans k))
+
+example := cesta (⊤ : SimpleGraph (Fin 2)) ⊥ SimpleGraph.connected_top 0 1 (by simp)
+
+/-- Primer 3, korak 5: na poti od a do b je cesta med različnima komponentama; cesta med ločenima komponentama gozda ne naredi kroga, zato maksimalni gozd poveže vse.
 trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#primer-3-protislovje
 besedilo: »Recimo, da $T$ ne poveže krajev $a$ in $b$. Na poti od $a$ do $b$ v $G$ je cesta $e$, ki povezuje dve različni komponenti $T$ (dela omrežja, ki ju ceste iz $T$ med sabo ne povežejo). Ker $e$ združi dve ločeni komponenti, gozd $T \cup \{e\}$ ostane brez kroga in je večji od $T$, kar je protislovje.« -/
 theorem primer3_protislovje {W : Type*} (G : SimpleGraph W) (hG : G.Connected) (T : SimpleGraph W) (hT : Maximal (· ∈ gozdovi G) T) :
+    (∀ a b, ¬ T.Reachable a b → ∃ c d, G.Adj c d ∧ ¬ T.Reachable c d) ∧
     (∀ a b, G.Adj a b → ¬ T.Reachable a b → T ⊔ SimpleGraph.edge a b ∈ gozdovi G ∧ T < T ⊔ SimpleGraph.edge a b) ∧
     ∀ a b, T.Reachable a b := by
-  refine ⟨fun a b hab h => ⟨⟨sup_le hT.prop.1 ?_, hT.prop.2.sup_edge_of_not_reachable h⟩, ?_⟩, fun a b => ?_⟩
+  refine ⟨cesta G T hG, fun a b hab h => ⟨⟨sup_le hT.prop.1 ?_, hT.prop.2.sup_edge_of_not_reachable h⟩, ?_⟩, fun a b => ?_⟩
   · intro x y hxy
     rw [SimpleGraph.edge_adj] at hxy
     rcases hxy.1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -524,7 +575,7 @@ trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#primer-3
 besedilo: »maksimalni gozd $T$ poveže vse kraje in nima krogov, torej je vpeto drevo.« -/
 theorem primer3 {W : Type*} (G : SimpleGraph W) (hG : G.Connected) : ∃ T ≤ G, T.IsAcyclic ∧ (∀ a b, T.Reachable a b) ∧ T.IsTree := by
   obtain ⟨T, hT⟩ := primer3_maksimalni G
-  have h := (primer3_protislovje G hG T hT).2
+  have h := (primer3_protislovje G hG T hT).2.2
   have := hG.nonempty
   exact ⟨T, hT.prop.1, hT.prop.2, h, ⟨⟨h⟩, hT.prop.2⟩⟩
 
@@ -615,9 +666,11 @@ example := povzetek_omega.2.1 ω om_naj.1
 /-- Povzetek 5: izbirna funkcija.
 trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#povzetek-izbira
 besedilo: »vsaka družina nepraznih množic ima izbirno funkcijo.« -/
-theorem povzetek_izbira {J α : Type*} (A : J → Set α) (h : ∀ i, (A i).Nonempty) : ∃ f : J → α, ∀ i, f i ∈ A i := izbira A h
+theorem povzetek_izbira : (∀ F : ZFSet.{u}, ∅ ∉ F → ∃ f : ZFSet.{u}, (∀ p ∈ f, ∃ A ∈ F, ∃ y ∈ A, p = ZFSet.pair A y) ∧
+      ∀ A ∈ F, ∃ y ∈ A, ∀ z, ZFSet.pair A z ∈ f ↔ z = y) ∧
+    ∀ (J α : Type u) (A : J → Set α), (∀ i, (A i).Nonempty) → ∃ f : J → α, ∀ i, f i ∈ A i := izbira
 
-example := povzetek_izbira (fun n : ℕ => {n}) fun n => Set.singleton_nonempty n
+example := povzetek_izbira.2 ℕ ℕ (fun n => {n}) fun n => Set.singleton_nonempty n
 
 /-- Povzetek 6: Zornova lema.
 trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#povzetek-zorn
@@ -842,10 +895,13 @@ theorem naloga3_a (x : ZFSet.{u}) : (∀ y, y ∈ ({x} : ZFSet.{u}) ↔ y = x) �
   rw [ZFSet.mem_singleton.mp hy] at he
   exact ZFSet.notMem_empty x (he ▸ h.mp hx)
 
-/-- Naloga 3 (b), iz regularnosti za A = {x, y}.
+/-- Naloga 3 (b), iz regularnosti za A = {x, y}: oba preseka z A bi bila neprazna.
 trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#naloga-3-b
 besedilo: »(b) Recimo, da je $x \in y$ in $y \in x$. Vzemimo $A = \{x, y\}$. Tedaj je $y \in x \cap A$ in $x \in y \cap A$, zato noben element $A$ nima praznega preseka z $A$. Protislovje.« -/
-theorem naloga3_b (x y : ZFSet.{u}) : ¬ (x ∈ y ∧ y ∈ x) := by
+theorem naloga3_b (x y : ZFSet.{u}) : ((y ∈ x → y ∈ x ∩ {x, y}) ∧ (x ∈ y → x ∈ y ∩ {x, y})) ∧
+    (∃ z ∈ ({x, y} : ZFSet.{u}), z ∩ {x, y} = ∅) ∧ ¬ (x ∈ y ∧ y ∈ x) := by
+  refine ⟨⟨fun h => ZFSet.mem_inter.2 ⟨h, by simp⟩, fun h => ZFSet.mem_inter.2 ⟨h, by simp⟩⟩,
+    naloga3_aksiom {x, y} fun h0 => ZFSet.notMem_empty x (h0 ▸ ZFSet.mem_pair.mpr (.inl rfl)), ?_⟩
   rintro ⟨h1, h2⟩
   have hx : x ∈ ({x, y} : ZFSet.{u}) := ZFSet.mem_pair.mpr (.inl rfl)
   have hy : y ∈ ({x, y} : ZFSet.{u}) := ZFSet.mem_pair.mpr (.inr rfl)
@@ -853,6 +909,8 @@ theorem naloga3_b (x y : ZFSet.{u}) : ¬ (x ∈ y ∧ y ∈ x) := by
   rcases ZFSet.mem_pair.mp hz with rfl | rfl
   · exact ZFSet.notMem_empty y (he ▸ ZFSet.mem_inter.mpr ⟨h2, hy⟩)
   · exact ZFSet.notMem_empty x (he ▸ ZFSet.mem_inter.mpr ⟨h1, hx⟩)
+
+example := (naloga3_b {∅} (∅ : ZFSet.{u})).1.1 (by simp)
 
 /-- Naloga 3 (c).
 trditev: UNI-UPFAMNIT-DM1/aksiomi-zfc-in-aksiom-izbire#naloga-3-c

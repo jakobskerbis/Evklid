@@ -7,8 +7,7 @@ Model: linearna preslikava je Mathlibova `U →ₗ[ℝ] V`, funkcija f je linear
 ℝ_n[x] je `Polynomial.degreeLE ℝ n`, ogrinjača `Submodule.span`, dimenzija `Module.finrank`.
 Ni v Leanu: zgodbe (dietetičarka, radiolog, monitor) kot opis, slike z mrežo, tabela preslikav z opisi mreže in tabela štirih
 preslikav ℝ³ → ℝ³, prehod med bazama na obeh straneh (Q⁻¹AP), Gaussova eliminacija in vodilni elementi kot postopek (dokazane so
-vrstice in končni bazi), izrek o bazi slike (vrstica »Trdimo, da je …«) kot ena trditev
-(napenjanje in neodvisnost sta dokazana posebej, dimenzijska formula je iz Mathliba), recepta po korakih, vrstice, ki naštevajo, kaj znati za izpit.
+vrstice in končni bazi), recepta po korakih, vrstice, ki naštevajo, kaj znati za izpit.
 -/
 module
 
@@ -131,6 +130,17 @@ theorem uvod {m n : ℕ} (p q : Polynomial ℝ) (l : ℝ) (A : Matrix (Fin m) (F
     Polynomial.derivative (p + q) = Polynomial.derivative p + Polynomial.derivative q ∧
     Polynomial.derivative (l • p) = l • Polynomial.derivative p ∧ A *ᵥ (x + y) = A *ᵥ x + A *ᵥ y :=
   ⟨Polynomial.derivative_add, Polynomial.derivative_smul l p, Matrix.mulVec_add A x y⟩
+
+/-- Odvajanje je linearna preslikava iz polinomov stopnje ≤ n v polinome stopnje ≤ n − 1 (n je tu zapisan kot n + 1).
+trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#odvajanje
+besedilo: »Linearno je tudi odvajanje $D\colon \mathbb{R}_n[x] \to \mathbb{R}_{n-1}[x]$« -/
+theorem odvajanje (n : ℕ) : ∃ D : Polynomial.degreeLE ℝ ((n + 1 : ℕ) : WithBot ℕ) →ₗ[ℝ] Polynomial.degreeLE ℝ (n : WithBot ℕ),
+    ∀ p, (D p : Polynomial ℝ) = Polynomial.derivative (p : Polynomial ℝ) := by
+  refine ⟨(Polynomial.derivative.domRestrict _).codRestrict _ fun p => ?_, fun p => rfl⟩
+  have h := Polynomial.mem_degreeLE.1 p.2
+  rw [← Polynomial.natDegree_le_iff_degree_le] at h
+  rw [LinearMap.domRestrict_apply, Polynomial.mem_degreeLE, ← Polynomial.natDegree_le_iff_degree_le]
+  exact (Polynomial.natDegree_derivative_le _).trans (by omega)
 
 /-- Premik ni linearna preslikava.
 trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#premik
@@ -284,6 +294,14 @@ besedilo: »$$\dim \ker L + \dim \operatorname{im} L = \dim U.$$« -/
 theorem dimenzijska_formula {U V : Type*} [AddCommGroup U] [Module ℝ U] [Module.Finite ℝ U] [AddCommGroup V] [Module ℝ V]
     (L : U →ₗ[ℝ] V) : Module.finrank ℝ (LinearMap.ker L) + Module.finrank ℝ (LinearMap.range L) = Module.finrank ℝ U :=
   formula L
+
+/-- Rang preslikave je rang njene matrike v poljubnih bazah.
+trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#rang
+besedilo: »Število $\dim \operatorname{im} L$ je **rang** preslikave in je enako rangu njene matrike.« -/
+theorem rang {U V : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V] {m n : ℕ}
+    (B : Module.Basis (Fin n) ℝ U) (C : Module.Basis (Fin m) ℝ V) (L : U →ₗ[ℝ] V) :
+    (LinearMap.toMatrix B C L).rank = Module.finrank ℝ (LinearMap.range L) := by
+  rw [Matrix.rank_eq_finrank_range_toLin _ C B, Matrix.toLin_toMatrix]
 
 /-- Iz ℝ³ v ℝ² ni injektivne linearne preslikave.
 trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#r3-r2
@@ -649,6 +667,27 @@ theorem napaka_smer : (∀ {U : Type} [AddCommGroup U] [Module ℝ U] {n : ℕ} 
   have h1 := congrFun (congrFun h 0) 1
   norm_num [Matrix.mul_apply, Fin.sum_univ_two] at h1
 
+/-- Prvi stolpec stopničaste oblike iz primera 2 ne leži v sliki; slika je ravnina x − y + z = 0.
+trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#napaka-stolpci
+besedilo: »V primeru 2 je 1. stolpec stopničaste oblike $(1, 0, 0)$, ki sploh ni v sliki (slika je ravnina $x - y + z = 0$).« -/
+theorem napaka_stolpci : !![1, 0, 0; -2, 1, 0; 1, -1, 1] * A2 = !![1, 2, 1; 0, 0, 1; 0, 0, 0] ∧
+    (!![1, 2, 1; 0, 0, 1; 0, 0, 0] : Matrix (Fin 3) (Fin 3) ℝ).IsRowEchelon ∧
+    (!![1, 2, 1; 0, 0, 1; 0, 0, 0] : Matrix (Fin 3) (Fin 3) ℝ).col 0 = ![1, 0, 0] ∧
+    (∀ y : Fin 3 → ℝ, y ∈ LinearMap.range A2.mulVecLin ↔ y 0 - y 1 + y 2 = 0) ∧ ![1, 0, 0] ∉ LinearMap.range A2.mulVecLin := by
+  have h : ∀ y : Fin 3 → ℝ, y ∈ LinearMap.range A2.mulVecLin ↔ y 0 - y 1 + y 2 = 0 := fun y => by
+    rw [primer2_bazi.2.1, Submodule.mem_span_pair]
+    constructor
+    · rintro ⟨a, b, rfl⟩; simp; ring
+    · intro hy
+      refine ⟨3 * y 0 - y 1, y 1 - 2 * y 0, ?_⟩
+      ext i; fin_cases i <;> simp <;> linarith
+  refine ⟨?_, ?_, ?_, h, by rw [h]; simp⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [A2, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
+  · intro i j hij c hc
+    fin_cases i <;> fin_cases j <;> try exact absurd hij (by decide)
+    all_goals fin_cases c <;> first | rfl | exact absurd (hc 0 (by decide)) (by simp)
+  · ext i; fin_cases i <;> rfl
+
 /-- Povzetek: linearnost.
 trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#povzetek-linearnost
 besedilo: »$L\colon U \to V$ je linearna, če ohranja vsoto in množenje s skalarjem; vedno velja $L(\mathbf{0}) = \mathbf{0}$.« -/
@@ -805,6 +844,45 @@ theorem naloga1_slika : (∀ q : Polynomial ℝ, (∃ p ∈ Polynomial.degreeLE 
     · rintro ⟨a, b, rfl⟩; exact ⟨_, _, rfl⟩
     · rintro ⟨a, b, rfl⟩; exact ⟨-(a + b) / 2, -b, by rw [primerjava]; exact ⟨by ring, by ring, rfl⟩⟩
   exact ⟨fun q => by rw [LN_slika, h], h⟩
+
+/-- Naloga 1, korak 7: razsežnosti jedra in slike, L ni injektivna in ni surjektivna.
+trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#naloga-1-dimenziji
+besedilo: »$\dim \ker L = 1$ in $\dim \operatorname{im} L = 2$, vsota je $3 = \dim \mathbb{R}_2[x]$. Ker jedro ni $\{\mathbf{0}\}$, $L$ ni injektivna; ker $x^2$ ni v sliki, ni surjektivna.« -/
+theorem naloga1_dimenziji : ∃ L : Polynomial.degreeLE ℝ 2 →ₗ[ℝ] Polynomial.degreeLE ℝ 2, (∀ p, (L p : Polynomial ℝ) = LN p) ∧
+    Module.finrank ℝ (LinearMap.ker L) = 1 ∧ Module.finrank ℝ (LinearMap.range L) = 2 ∧ 1 + 2 = 3 ∧
+    Module.finrank ℝ (Polynomial.degreeLE ℝ 2) = 3 ∧ LinearMap.ker L ≠ ⊥ ∧ ¬ Function.Injective L ∧
+    (∀ p, (L p : Polynomial ℝ) ≠ Polynomial.X ^ 2) ∧ ¬ Function.Surjective L := by
+  have hm : ∀ p ∈ Polynomial.degreeLE ℝ 2, LN p ∈ Polynomial.degreeLE ℝ 2 := fun p hp => by
+    obtain ⟨a, b, c, rfl⟩ := (zapis_2 p).mp hp
+    rw [LN_P]; exact (zapis_2 _).mpr ⟨_, _, _, rfl⟩
+  let L : Polynomial.degreeLE ℝ 2 →ₗ[ℝ] Polynomial.degreeLE ℝ 2 :=
+    { toFun := fun p => ⟨LN p, hm p p.2⟩
+      map_add' := fun p q => Subtype.ext (by simp only [LN, Submodule.coe_add, Polynomial.derivative_add]; ring)
+      map_smul' := fun a p => Subtype.ext (by
+        simp only [LN, Submodule.coe_smul, Polynomial.derivative_smul, RingHom.id_apply, mul_smul_comm, smul_sub]) }
+  have hL : ∀ p, (L p : Polynomial ℝ) = LN p := fun p => rfl
+  have h3 : Module.finrank ℝ (Polynomial.degreeLE ℝ 2) = 3 := primer3_odgovor.2.2.2.2.2
+  have hx : ∀ p, (L p : Polynomial ℝ) ≠ Polynomial.X ^ 2 := fun p h => by
+    have := (LN_slika (Polynomial.X ^ 2)).1 ⟨p, p.2, h⟩
+    rw [Polynomial.mem_degreeLE, Polynomial.degree_X_pow] at this
+    exact absurd this (by decide)
+  have hr : Module.finrank ℝ (LinearMap.range L) = 2 := by
+    rw [(Submodule.equivMapOfInjective _ (Submodule.injective_subtype (Polynomial.degreeLE ℝ 2)) (LinearMap.range L)).finrank_eq]
+    rw [show (LinearMap.range L).map (Polynomial.degreeLE ℝ 2).subtype = Polynomial.degreeLE ℝ 1 from ?_]
+    · exact primer3_slika.2.2
+    · ext q
+      rw [← LN_slika]
+      simp only [Submodule.mem_map, LinearMap.mem_range]
+      constructor
+      · rintro ⟨_, ⟨p, rfl⟩, rfl⟩; exact ⟨p, p.2, rfl⟩
+      · rintro ⟨p, hp, rfl⟩; exact ⟨_, ⟨⟨p, hp⟩, rfl⟩, rfl⟩
+  have : Module.Finite ℝ (Polynomial.degreeLE ℝ 2) := Module.finite_of_finrank_pos (by rw [h3]; norm_num)
+  have hf := formula L
+  have hk : Module.finrank ℝ (LinearMap.ker L) = 1 := by omega
+  have hb : LinearMap.ker L ≠ ⊥ := fun h => by rw [h, finrank_bot] at hk; omega
+  refine ⟨L, hL, hk, hr, rfl, h3, hb, fun h => hb (LinearMap.ker_eq_bot.2 h), hx, fun h => ?_⟩
+  obtain ⟨p, hp⟩ := h ⟨Polynomial.X ^ 2, by rw [Polynomial.mem_degreeLE, Polynomial.degree_X_pow]; rfl⟩
+  exact hx p (congrArg Subtype.val hp)
 
 /-- Prehodna matrika Naloge 1. -/
 def PN : Matrix (Fin 3) (Fin 3) ℝ := !![1, 1, 1; 0, 1, 2; 0, 0, 1]
@@ -1187,6 +1265,37 @@ theorem dokaz_neodvisnost {U V : Type*} [AddCommGroup U] [Module ℝ U] [AddComm
 
 example := dokaz_neodvisnost (LinearMap.id : ℝ →ₗ[ℝ] ℝ) (Fin.elim0 : Fin 0 → ℝ) (Fin.elim0 : Fin 0 → ℝ) (by simp)
   linearIndependent_empty_type Fin.elim0 (by simp)
+
+/-- Dopolnitev baze jedra da bazo slike.
+trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#baza-slike
+besedilo: »Izberemo bazo $w_1, \ldots, w_k$ jedra in jo dopolnimo do baze $w_1, \ldots, w_k, u_{k+1}, \ldots, u_n$ prostora $U$. Trdimo, da je $L(u_{k+1}), \ldots, L(u_n)$ baza slike.« -/
+theorem baza_slike {U V : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V] (L : U →ₗ[ℝ] V) {k r : ℕ}
+    (b : Module.Basis (Fin k ⊕ Fin r) ℝ U) (h : Submodule.span ℝ (Set.range fun i => b (Sum.inl i)) = LinearMap.ker L) :
+    LinearIndependent ℝ (fun j : Fin r => L (b (Sum.inr j))) ∧ Submodule.span ℝ (Set.range fun j : Fin r => L (b (Sum.inr j))) = LinearMap.range L := by
+  constructor
+  · have hi := (linearIndependent_sum.1 b.linearIndependent)
+    refine hi.2.1.map ?_
+    rw [← h]; exact hi.2.2.symm
+  · rw [LinearMap.range_eq_map, ← b.span_eq, Submodule.map_span, ← Set.range_comp]
+    refine le_antisymm (Submodule.span_mono ?_) (Submodule.span_le.2 ?_)
+    · rintro _ ⟨j, rfl⟩; exact ⟨Sum.inr j, rfl⟩
+    · rintro _ ⟨i | j, rfl⟩
+      · have : b (Sum.inl i) ∈ LinearMap.ker L := h ▸ Submodule.subset_span ⟨i, rfl⟩
+        simp only [Function.comp, LinearMap.mem_ker.1 this]; exact Submodule.zero_mem _
+      · exact Submodule.subset_span ⟨j, rfl⟩
+
+/-- Pomožno: standardna baza ℝ², razdeljena na jedrni in dopolnilni vektor prve projekcije.
+pomozno -/
+theorem prica_slike : Submodule.span ℝ (Set.range fun i : Fin 1 => ((Pi.basisFun ℝ (Fin 2)).reindex
+      ((Equiv.swap 0 1).trans (finSumFinEquiv (m := 1) (n := 1)).symm)) (Sum.inl i)) = LinearMap.ker (LinearMap.proj 0 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ) := by
+  ext x
+  rw [Set.range_unique, Submodule.mem_span_singleton, LinearMap.mem_ker, LinearMap.proj_apply]
+  constructor
+  · rintro ⟨a, rfl⟩; simp [finSumFinEquiv]
+  · intro h; refine ⟨x 1, ?_⟩
+    ext i; fin_cases i <;> simp [finSumFinEquiv, h]
+
+example := baza_slike (LinearMap.proj 0 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ) _ prica_slike
 
 /-- Posledica za U → U.
 trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#posledica

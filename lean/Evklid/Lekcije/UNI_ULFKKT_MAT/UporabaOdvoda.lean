@@ -3,12 +3,11 @@ vir: content/lessons/UNI-ULFKKT-MAT/uporaba-odvoda.md
 sha256: a0751fb433dce657a83ee81677a400caa962e218c90790a7ad6ec443a91e352f
 Model: funkcije so ℝ → ℝ, `deriv f` je odvod, »(f)' = d v x« je `HasDerivAt f d x`. Enote so izpuščene; ≈ je dokazan z
 mejo napake. Prostornina pločevinke je 1000, polmer r > 0.
-Prevoj je zapisan kot točka, kjer f'' spremeni predznak. Taylorjeva formula z ostankom je dokazana za f razreda Cⁿ⁺¹ na ℝ (lekcija
-zahteva le odvode do reda n + 1 na intervalu).
+Prevoj je zapisan kot točka, kjer f'' spremeni predznak. Taylorjeva formula z ostankom je dokazana za f razreda Cⁿ⁺¹ na odprti
+množici, ki vsebuje interval med a in x (lekcija zahteva le odvode do reda n + 1 na intervalu).
 Ni v Leanu: L'Hospitalovo pravilo pri ∞/∞ oziroma lim |g| = ∞ (Mathlib ga nima; dokazan je primer 0/0, limita x²e⁻ˣ je dokazana
 neposredno), izpeljava koeficientov in enoličnost Taylorjevega polinoma, Taylorjeve vrste, primer funkcije e^(−1/x²), test s prvim
-odvodom v delu »če predznaka ne spremeni, ekstrema ni«, enakost ostanka |R₃(0,2)| za ln(1 + x) z izrazom s ξ (dokazani sta ocena
-izraza in dejanska napaka), približni koordinati prevojev x²e⁻ˣ, negotovost pH ≈ 0,009, embalaža s splošno prostornino V (r = ∛(V/2π),
+odvodom v delu »če predznaka ne spremeni, ekstrema ni«, koraki dokazov Rollovega in Fermatovega izreka (izreka sta dokazana), približni koordinati prevojev x²e⁻ˣ, negotovost pH ≈ 0,009, embalaža s splošno prostornino V (r = ∛(V/2π),
 h = 2r; dokazano za V = 1000), titracijske in reaktorske zgodbe, risbe, navodila za skiciranje in optimizacijo.
 -/
 module
@@ -30,7 +29,7 @@ theorem rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : ContinuousOn f (
     (_hd : DifferentiableOn ℝ f (Ioo a b)) (h : f a = f b) : ∃ ξ ∈ Ioo a b, deriv f ξ = 0 :=
   exists_deriv_eq_zero hab hc h
 
-example := rolle (f := fun _ => 1) (a := 0) (b := 1) one_pos continuousOn_const (differentiableOn_const 1) rfl
+example := rolle (f := fun x => x * (1 - x)) (a := 0) (b := 1) one_pos (by fun_prop) (by fun_prop) (by norm_num)
 
 /-- Lagrangeov izrek o srednji vrednosti.
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#lagrange
@@ -113,8 +112,8 @@ theorem ocena_spremembe {f : ℝ → ℝ} {a b M : ℝ} (hab : a < b) (hc : Cont
   rw [e, abs_mul]
   exact mul_le_mul_of_nonneg_right (hM ξ hξ) (abs_nonneg _)
 
-example := ocena_spremembe (f := fun _ => 1) (a := 0) (b := 1) (M := 0) one_pos continuousOn_const
-  (differentiableOn_const 1) (by simp)
+example := ocena_spremembe (f := Real.sin) (a := 0) (b := 1) (M := 1) one_pos Real.continuous_sin.continuousOn
+  Real.differentiable_sin.differentiableOn (fun x _ => by rw [Real.deriv_sin]; exact Real.abs_cos_le_one x)
 
 /-! ## Razlaga 2–6 -/
 
@@ -124,7 +123,8 @@ besedilo: »naj bo $x_0$ notranja točka definicijskega območja, $f$ odvedljiva
 theorem fermat {f : ℝ → ℝ} {x₀ d : ℝ} (h : IsLocalMax f x₀ ∨ IsLocalMin f x₀) (hd : HasDerivAt f d x₀) : d = 0 :=
   h.elim (fun h => h.hasDerivAt_eq_zero hd) fun h => h.hasDerivAt_eq_zero hd
 
-example := fermat (f := fun _ => 1) (x₀ := 0) (d := 0) (Or.inl isLocalMax_const) (hasDerivAt_const 0 1)
+example := fermat (f := fun x => x ^ 2) (x₀ := 0) (d := 0) (Or.inr (Eventually.of_forall fun x => by simp [sq_nonneg]))
+  (by simpa using hasDerivAt_pow 2 (0 : ℝ))
 
 /-- x³ v 0 nima ekstrema.
 pomozno -/
@@ -184,8 +184,8 @@ theorem cauchy {f g : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hf : ContinuousOn 
   obtain ⟨c, hc, h⟩ := exists_ratio_deriv_eq_ratio_slope f hab hf df g hg dg
   exact ⟨c, hc, h.symm⟩
 
-example := cauchy (f := Real.exp) (g := Real.exp) (a := 0) (b := 1) one_pos Real.continuous_exp.continuousOn
-  Real.continuous_exp.continuousOn Real.differentiable_exp.differentiableOn Real.differentiable_exp.differentiableOn
+example := cauchy (f := Real.exp) (g := fun x => x) (a := 0) (b := 1) one_pos Real.continuous_exp.continuousOn
+  continuousOn_id Real.differentiable_exp.differentiableOn differentiableOn_id
 
 /-- x ln x → 0 z desne in preoblikovanja za x > 0.
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#x-ln-x
@@ -845,6 +845,58 @@ theorem reaktor {k₁ k₂ : ℝ} (h1 : 0 < k₁) (h2 : 0 < k₂) (h : k₁ ≠ 
 
 example := reaktor (k₁ := 0.2) (k₂ := 0.1) (by norm_num) (by norm_num) (by norm_num) 1
 
+/-- Vmesni produkt B: c_B' in njegova edina ničla t_max, v t_max je največja koncentracija; pri k₁ = 0,20 in k₂ = 0,10 je t_max ≈ 6,9.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#reaktor-maksimum
+besedilo: »$t_{\max} = \frac{\ln 0{,}5}{-0{,}10} \approx 6{,}9\,\mathrm{min}$: takrat reakcijo ustavimo, če je B želeni produkt« -/
+theorem reaktor_maksimum {c₀ k₁ k₂ : ℝ} (h0 : 0 < c₀) (h1 : 0 < k₁) (h2 : 0 < k₂) (h : k₁ ≠ k₂) :
+    (∀ t, HasDerivAt (fun t => c₀ * k₁ / (k₂ - k₁) * (Real.exp (-k₁ * t) - Real.exp (-k₂ * t)))
+      (c₀ * k₁ / (k₂ - k₁) * (k₂ * Real.exp (-k₂ * t) - k₁ * Real.exp (-k₁ * t))) t) ∧
+    (∀ t, c₀ * k₁ / (k₂ - k₁) * (k₂ * Real.exp (-k₂ * t) - k₁ * Real.exp (-k₁ * t)) = 0 ↔
+      t = Real.log (k₂ / k₁) / (k₂ - k₁)) ∧
+    IsMaxOn (fun t => c₀ * k₁ / (k₂ - k₁) * (Real.exp (-k₁ * t) - Real.exp (-k₂ * t))) univ
+      (Real.log (k₂ / k₁) / (k₂ - k₁)) ∧
+    Real.log (0.10 / 0.20) / (0.10 - 0.20) = Real.log 0.5 / -0.10 ∧ |Real.log 0.5 / -0.10 - 6.9| < 0.05 := by
+  have d0 : k₂ - k₁ ≠ 0 := sub_ne_zero.2 h.symm
+  have D (t : ℝ) : HasDerivAt (fun t => c₀ * k₁ / (k₂ - k₁) * (Real.exp (-k₁ * t) - Real.exp (-k₂ * t)))
+      (c₀ * k₁ / (k₂ - k₁) * (k₂ * Real.exp (-k₂ * t) - k₁ * Real.exp (-k₁ * t))) t := by
+    have e (k : ℝ) : HasDerivAt (fun t => Real.exp (-k * t)) (Real.exp (-k * t) * -k) t := by
+      simpa using ((hasDerivAt_id' t).const_mul (-k)).exp
+    exact (((e k₁).fun_sub (e k₂)).const_mul _).congr_deriv (by ring)
+  have q {d y : ℝ} (hd : d ≠ 0) : (0 ≤ y → 0 ≤ (Real.exp (d * y) - 1) / d) ∧ (y ≤ 0 → (Real.exp (d * y) - 1) / d ≤ 0) := by
+    rcases lt_or_gt_of_ne hd with hd | hd
+    · exact ⟨fun hy => div_nonneg_of_nonpos (by have := Real.exp_le_one_iff.2 (mul_nonpos_of_nonpos_of_nonneg hd.le hy); linarith) hd.le,
+        fun hy => div_nonpos_of_nonneg_of_nonpos (by have := Real.one_le_exp (mul_nonneg_of_nonpos_of_nonpos hd.le hy); linarith) hd.le⟩
+    · exact ⟨fun hy => div_nonneg (by have := Real.one_le_exp (mul_nonneg hd.le hy); linarith) hd.le,
+        fun hy => div_nonpos_of_nonpos_of_nonneg (by have := Real.exp_le_one_iff.2 (mul_nonpos_of_nonneg_of_nonpos hd.le hy); linarith) hd.le⟩
+  have z (t : ℝ) : c₀ * k₁ / (k₂ - k₁) * (k₂ * Real.exp (-k₂ * t) - k₁ * Real.exp (-k₁ * t)) =
+      c₀ * k₁ * (k₁ * Real.exp (-k₁ * t)) *
+        ((Real.exp ((k₂ - k₁) * (Real.log (k₂ / k₁) / (k₂ - k₁) - t)) - 1) / (k₂ - k₁)) := by
+    rw [show (k₂ - k₁) * (Real.log (k₂ / k₁) / (k₂ - k₁) - t) = Real.log (k₂ / k₁) - (k₂ - k₁) * t by field_simp, Real.exp_sub, Real.exp_log (by positivity),
+      show -k₂ * t = -k₁ * t - (k₂ - k₁) * t by ring, Real.exp_sub (-k₁ * t)]
+    have := Real.exp_ne_zero ((k₂ - k₁) * t)
+    field_simp
+  have pp (t : ℝ) : 0 ≤ c₀ * k₁ * (k₁ * Real.exp (-k₁ * t)) := by positivity
+  refine ⟨D, fun t => ?_, fun t _ => ?_, by norm_num, ?_⟩
+  · rw [mul_eq_zero, or_iff_right (by positivity), sub_eq_zero, eq_comm]; exact reaktor h1 h2 h t
+  · show _ ≤ _
+    rcases lt_trichotomy t (Real.log (k₂ / k₁) / (k₂ - k₁)) with k | k | k
+    · obtain ⟨ξ, hξ, e⟩ := lagrange k (fun x _ => (D x).continuousAt.continuousWithinAt)
+        (fun x _ => (D x).differentiableAt.differentiableWithinAt)
+      rw [(D ξ).deriv, z, eq_div_iff (sub_pos.2 k).ne'] at e
+      have := mul_nonneg (mul_nonneg (pp ξ) ((q d0).1 (sub_nonneg.2 hξ.2.le))) (sub_pos.2 k).le
+      linarith
+    · rw [← k]
+    · obtain ⟨ξ, hξ, e⟩ := lagrange k (fun x _ => (D x).continuousAt.continuousWithinAt)
+        (fun x _ => (D x).differentiableAt.differentiableWithinAt)
+      rw [(D ξ).deriv, z, eq_div_iff (sub_pos.2 k).ne'] at e
+      have := mul_nonpos_of_nonpos_of_nonneg
+        (mul_nonpos_of_nonneg_of_nonpos (pp ξ) ((q d0).2 (sub_nonpos.2 hξ.1.le))) (sub_pos.2 k).le
+      linarith
+  · rw [show (0.5 : ℝ) = 2⁻¹ by norm_num, Real.log_inv, abs_lt]
+    constructor <;> norm_num <;> linarith [Real.log_two_gt_d9, Real.log_two_lt_d9]
+
+example := reaktor_maksimum (c₀ := 1) (k₁ := 0.2) (k₂ := 0.1) one_pos (by norm_num) (by norm_num) (by norm_num)
+
 /-- c'(t) = A e^(−kt)(1 − kt); ničla pri t = 1/k, prej pozitiven, potem negativen (A, k > 0).
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#farmakokinetika
 besedilo: »Odvod $c'(t) = A e^{-kt}(1 - kt)$ je enak $0$ pri $t = \frac{1}{k}$; pred tem koncentracija raste, potem pada« -/
@@ -1124,41 +1176,97 @@ example := (lhopital_nic (f := Real.sin) (g := fun x => x) (f' := Real.cos) (g' 
   (by simpa using (Real.continuous_sin.tendsto 0).mono_left (nhdsWithin_le_nhds (s := {(0 : ℝ)}ᶜ)))
   (nhdsWithin_le_nhds (s := {(0 : ℝ)}ᶜ))).1 Real.sin_zero rfl
 
-/-- Taylorjeva formula (x₀ je a iz lekcije, f razreda Cⁿ⁺¹): f(x) = Tₙ(x) + Rₙ(x) z Lagrangeovim ostankom za neki ξ med x₀ in x.
+/-- Taylorjeva formula (x₀ je a iz lekcije, f razreda Cⁿ⁺¹ na odprti množici U, ki vsebuje interval med x₀ in x): f(x) = Tₙ(x) + Rₙ(x) z Lagrangeovim ostankom za neki ξ med x₀ in x.
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#taylor-ostanek
 besedilo: »$$R_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}(x - a)^{n+1}$$« -/
-theorem taylor_lagrange {f : ℝ → ℝ} {x x₀ : ℝ} (n : ℕ) (hx : x₀ ≠ x) (hf : ContDiff ℝ (n + 1) f) :
+theorem taylor_lagrange {f : ℝ → ℝ} {x x₀ : ℝ} {U : Set ℝ} (n : ℕ) (hx : x₀ ≠ x) (hU : IsOpen U) (hs : uIcc x₀ x ⊆ U)
+    (hf : ContDiffOn ℝ (n + 1) f U) :
     ∃ ξ ∈ uIoo x₀ x, f x = ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f x₀ / (k.factorial : ℝ) * (x - x₀) ^ k +
       iteratedDeriv (n + 1) f ξ / ((n + 1).factorial : ℝ) * (x - x₀) ^ (n + 1) := by
   have us : UniqueDiffOn ℝ (uIcc x₀ x) := uniqueDiffOn_uIcc hx
-  have e (k : ℕ) (hk : k ≤ n + 1) (y : ℝ) (hy : y ∈ uIcc x₀ x) :
-      iteratedDerivWithin k f (uIcc x₀ x) y = iteratedDeriv k f y :=
-    iteratedDerivWithin_eq_iteratedDeriv us (hf.contDiffAt.of_le (by exact_mod_cast hk)) hy
-  obtain ⟨ξ, hξ, h⟩ := taylor_mean_remainder_lagrange (f := f) (n := n) hx (hf.of_le (by exact_mod_cast n.le_succ)).contDiffOn
-    ((hf.contDiffOn.differentiableOn_iteratedDerivWithin (by exact_mod_cast n.lt_succ_self) us).mono uIoo_subset_uIcc_self)
+  have ca (y : ℝ) (hy : y ∈ uIcc x₀ x) : ContDiffAt ℝ (n + 1) f y := hf.contDiffAt (hU.mem_nhds (hs hy))
+  obtain ⟨ξ, hξ, h⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := n) hx (hf.mono hs)
   refine ⟨ξ, hξ, ?_⟩
-  rw [taylor_within_apply, e (n + 1) le_rfl ξ (uIoo_subset_uIcc_self hξ), sub_eq_iff_eq_add'] at h
-  rw [h]
+  rw [sub_eq_iff_eq_add] at h
+  rw [h, add_comm, taylor_within_apply]
   congr 1
   · refine Finset.sum_congr rfl fun k hk => ?_
-    rw [e k (by have := Finset.mem_range.1 hk; omega) x₀ left_mem_uIcc, smul_eq_mul]; ring
+    rw [iteratedDerivWithin_eq_iteratedDeriv us ((ca _ left_mem_uIcc).of_le
+      (by exact_mod_cast (Finset.mem_range.mp hk).le)) left_mem_uIcc, smul_eq_mul]
+    ring
   · ring
 
-example := taylor_lagrange (f := Real.exp) (x := 1) (x₀ := 0) 2 zero_ne_one Real.contDiff_exp
+example := taylor_lagrange (f := Real.log) (x := 2) (x₀ := 1) (U := Ioi 0) 2 (by norm_num) isOpen_Ioi
+  (by rw [uIcc_of_le (by norm_num)]; exact fun y hy => lt_of_lt_of_le (zero_lt_one (α := ℝ)) hy.1)
+  (contDiffOn_id.log fun y hy => ne_of_gt hy)
 
-/-- Ocena napake Tₙ, če je |f⁽ⁿ⁺¹⁾| ≤ M med a in x.
+/-- Ocena napake Tₙ, če je |f⁽ⁿ⁺¹⁾| ≤ M med a in x (f razreda Cⁿ⁺¹ na odprti množici U, ki vsebuje ta interval).
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#taylor-napaka
 besedilo: »Če je $|f^{(n+1)}| \le M$, je napaka največ $\frac{M}{(n + 1)!}|x - a|^{n+1}$.« -/
-theorem taylor_napaka {f : ℝ → ℝ} {x a M : ℝ} (n : ℕ) (hx : a ≠ x) (hf : ContDiff ℝ (n + 1) f)
+theorem taylor_napaka {f : ℝ → ℝ} {x a M : ℝ} {U : Set ℝ} (n : ℕ) (hx : a ≠ x) (hU : IsOpen U) (hs : uIcc a x ⊆ U)
+    (hf : ContDiffOn ℝ (n + 1) f U)
     (hM : ∀ ξ ∈ uIoo a x, |iteratedDeriv (n + 1) f ξ| ≤ M) :
     |f x - ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f a / (k.factorial : ℝ) * (x - a) ^ k| ≤
       M / ((n + 1).factorial : ℝ) * |x - a| ^ (n + 1) := by
-  obtain ⟨ξ, hξ, h⟩ := taylor_lagrange n hx hf
+  obtain ⟨ξ, hξ, h⟩ := taylor_lagrange n hx hU hs hf
   rw [h, add_sub_cancel_left, abs_mul, abs_pow, abs_div, Nat.abs_cast]
   have := hM ξ hξ
   gcongr
 
-example := taylor_napaka (f := Real.sin) (x := 1) (a := 0) (M := 1) 0 zero_ne_one Real.contDiff_sin (fun ξ _ => by
+example := taylor_napaka (f := Real.sin) (x := 1) (a := 0) (M := 1) (U := univ) 0 zero_ne_one isOpen_univ
+  (subset_univ _) Real.contDiff_sin.contDiffOn (fun ξ _ => by
   rw [zero_add, iteratedDeriv_one, Real.deriv_sin]; exact Real.abs_cos_le_one ξ)
+
+/-- Lagrangeov ostanek za ln(1 + x) pri x = 0,2 s predznakom.
+pomozno -/
+theorem ln_ostanek_p (n : ℕ) : ∃ ξ ∈ Ioo (0 : ℝ) 0.2, Real.log (1 + 0.2) - ∑ k ∈ Finset.range (n + 1),
+      iteratedDeriv k (fun x => Real.log (1 + x)) 0 / (k.factorial : ℝ) * 0.2 ^ k =
+    (-1) ^ n * (n.factorial : ℝ) / (1 + ξ) ^ (n + 1) / ((n + 1).factorial : ℝ) * 0.2 ^ (n + 1) := by
+  obtain ⟨ξ, hξ, h⟩ := taylor_lagrange (f := fun x => Real.log (1 + x)) (x₀ := 0) (x := 0.2) (U := Ioi (-1)) n (by norm_num)
+    isOpen_Ioi (by rw [uIcc_of_le (by norm_num)]; exact fun y hy => lt_of_lt_of_le (show (-1 : ℝ) < 0 by norm_num) hy.1)
+    (ContDiffOn.log (by fun_prop) fun y hy => by have : -1 < y := hy; linarith)
+  rw [uIoo_of_lt (by norm_num)] at hξ
+  refine ⟨ξ, hξ, ?_⟩
+  simp only [sub_zero] at h
+  rw [h, primer3_splosni (by linarith [hξ.1]), add_sub_cancel_left]
+
+/-- Ostanek R₃(0,2) za ln(1 + x): T₃ je Taylorjev polinom iz odvodov v 0, |R₃(0,2)| = 6/((1 + ξ)⁴·4!)·0,2⁴ za neki ξ ∈ (0; 0,2) in ocena 0,0004.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#primer3-ostanek
+besedilo: »Ocena ostanka: $|R_3(0{,}2)| = \frac{6}{(1 + \xi)^4 \cdot 4!} \cdot 0{,}2^4 \le \frac{6}{24} \cdot 0{,}0016 = 0{,}0004$, ker je $(1 + \xi)^4 \ge 1$ za $\xi \in (0;\ 0{,}2)$.« -/
+theorem primer3_ostanek :
+    (∀ x, T3 x = ∑ k ∈ Finset.range 4, iteratedDeriv k (fun x => Real.log (1 + x)) 0 / (k.factorial : ℝ) * x ^ k) ∧
+    ∃ ξ ∈ Ioo (0 : ℝ) 0.2, |Real.log 1.2 - T3 0.2| = 6 / ((1 + ξ) ^ 4 * (Nat.factorial 4 : ℝ)) * 0.2 ^ 4 ∧
+      6 / ((1 + ξ) ^ 4 * (Nat.factorial 4 : ℝ)) * 0.2 ^ 4 ≤ 6 / 24 * 0.0016 ∧ (6 : ℝ) / 24 * 0.0016 = 0.0004 ∧
+      (1 + ξ) ^ 4 ≥ 1 := by
+  have T (x : ℝ) : T3 x = ∑ k ∈ Finset.range 4, iteratedDeriv k (fun x => Real.log (1 + x)) 0 / (k.factorial : ℝ) * x ^ k := by
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, primer3_splosni (show (-1 : ℝ) < 0 by norm_num), iteratedDeriv_zero]
+    norm_num [T3, Nat.factorial]; ring
+  obtain ⟨ξ, hξ, h⟩ := ln_ostanek_p 3
+  have o := primer3_ocena hξ
+  refine ⟨T, ξ, hξ, ?_, o.2.1, o.2.2, o.1⟩
+  have p : 0 < 1 + ξ := by linarith [hξ.1]
+  have e : Real.log 1.2 - T3 0.2 = -(6 / ((1 + ξ) ^ 4 * (Nat.factorial 4 : ℝ)) * 0.2 ^ 4) := by
+    rw [T, show (1.2 : ℝ) = 1 + 0.2 by norm_num, h]; norm_num [Nat.factorial, div_div]; ring
+  rw [e, abs_neg, abs_of_nonneg (by positivity)]
+
+/-- Ostanek Rₙ(0,2) za ln(1 + x) in vsak n: splošna oblika z ξ ∈ (0; 0,2) in ocena.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#primer3-ostanek-n
+besedilo: »Zato je $|R_n(0{,}2)| = \frac{n!}{(1 + \xi)^{n+1}(n + 1)!}\, 0{,}2^{n+1} \le \frac{0{,}2^{n+1}}{n + 1}$.« -/
+theorem primer3_ostanek_n (n : ℕ) : ∃ ξ ∈ Ioo (0 : ℝ) 0.2,
+    |Real.log (1 + 0.2) - ∑ k ∈ Finset.range (n + 1), iteratedDeriv k (fun x => Real.log (1 + x)) 0 /
+      (k.factorial : ℝ) * 0.2 ^ k| = (n.factorial : ℝ) / ((1 + ξ) ^ (n + 1) * ((n + 1).factorial : ℝ)) * 0.2 ^ (n + 1) ∧
+    (n.factorial : ℝ) / ((1 + ξ) ^ (n + 1) * ((n + 1).factorial : ℝ)) * 0.2 ^ (n + 1) ≤ 0.2 ^ (n + 1) / (n + 1) := by
+  obtain ⟨ξ, hξ, h⟩ := ln_ostanek_p n
+  have p : 1 ≤ (1 + ξ) ^ (n + 1) := one_le_pow₀ (by linarith [hξ.1])
+  have p0 : 0 < (1 + ξ) ^ (n + 1) := by linarith
+  have hn : (0 : ℝ) < n.factorial := by positivity
+  refine ⟨ξ, hξ, ?_, ?_⟩
+  · rw [h, abs_mul, abs_div, abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, Nat.abs_cast, Nat.abs_cast,
+      abs_of_pos (by positivity : (0 : ℝ) < 0.2 ^ (n + 1)), abs_of_pos p0, div_div]
+  · rw [Nat.factorial_succ]
+    push_cast
+    rw [show (n.factorial : ℝ) / ((1 + ξ) ^ (n + 1) * ((n + 1) * n.factorial)) * 0.2 ^ (n + 1) =
+      0.2 ^ (n + 1) / (n + 1) / (1 + ξ) ^ (n + 1) by field_simp]
+    exact div_le_self (by positivity) p
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.UporabaOdvoda

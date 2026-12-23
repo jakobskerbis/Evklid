@@ -8,6 +8,7 @@ produkta je `bf k₁ k₂ t = k₁/(k₁ − k₂)·(e^(−k₂t) − e^(−k₁
 Ni v Leanu: zgodbe (smola, nosilec, reaktor, posode z vodo, uporaba v stroki), risbe krivulj, navodila za postopek, seznam za izpit,
 splošni izrek o stabilnosti (vsi Re λ < 0) in približek stacionarnega stanja kot opis; formula za nehomogeni sistem in Jordanova oblika
 (dokaz splošne oblike bi bil dolg); klasifikacija faznih portretov kot risb (dokazani so predznaki za primera 1 in 2);
+splošna linearna neodvisnost realnih rešitev x₁, x₂ pri α ± iβ (dokazano je, da sta obe rešitvi);
 enakost karakterističnih polinomov enačbe drugega reda in njenega sistema v splošni obliki; da je rešitev pri k₁ = k₂ limita formule iz primera 3, ko
 k₂ → k₁; diagonalizabilnost matrike 4 × 4 v Nalogi 1 (dokazane so lastne vrednosti in eksplicitna rešitev).
 -/
@@ -379,8 +380,10 @@ theorem realna_druga {A : Matrix n n ℝ} {p q : n → ℝ} {α β : ℝ}
   rw [Matrix.mulVec_smul, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, h1, h2]
   ext i; simp; ring
 
-example := realna_prva (A := (1 : Matrix (Fin 1) (Fin 1) ℝ)) (p := fun _ => 1) (q := fun _ => 0) (α := 1) (β := 0) (by simp)
-example := realna_druga (A := (1 : Matrix (Fin 1) (Fin 1) ℝ)) (p := fun _ => 1) (q := fun _ => 0) (α := 1) (β := 0) (by simp)
+example := realna_prva (A := !![0, 1; -5, -2]) (p := ![1, -1]) (q := ![0, 2]) (α := -1) (β := 2) (by
+  ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Complex.ext_iff]; norm_num)
+example := realna_druga (A := !![0, 1; -5, -2]) (p := ![1, -1]) (q := ![0, 2]) (α := -1) (β := 2) (by
+  ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Complex.ext_iff]; norm_num)
 
 /-- Druga rešitev s posplošenim lastnim vektorjem.
 pomozno -/

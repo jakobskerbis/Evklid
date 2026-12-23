@@ -129,9 +129,91 @@ theorem r_sup : IsLUB {x : ℝ | x ^ 2 < 2} √2 := by
   obtain ⟨r, a, b⟩ := exists_between (show max 0 (√2 - ε) < √2 from max_lt p (by linarith))
   exact ⟨r, (Real.lt_sqrt ((le_max_left _ _).trans a.le)).1 b, (le_max_right _ _).trans_lt a⟩
 
+/-- Racionalna množica {x ∈ ℚ : x² < 2} ima v ℝ supremum √2.
+pomozno -/
+theorem rq_sup : IsLUB {x : ℝ | ∃ q : ℚ, q ^ 2 < 2 ∧ x = q} √2 := by
+  refine sup_eps.2 ⟨?_, fun ε he => ?_⟩
+  · rintro _ ⟨q, h, rfl⟩; exact (Real.lt_sqrt_of_sq_lt (by exact_mod_cast h)).le
+  · have p := Real.sqrt_pos.2 (two_pos : (0 : ℝ) < 2)
+    obtain ⟨r, a, b⟩ := exists_rat_btwn (show max 0 (√2 - ε) < √2 from max_lt p (by linarith))
+    exact ⟨r, ⟨r, by exact_mod_cast (Real.lt_sqrt ((le_max_left _ _).trans a.le)).1 b, rfl⟩, (le_max_right _ _).trans_lt a⟩
+
+/-- Število √2, odrezano na n decimalk: 1; 1,4; 1,41; 1,414; … -/
+noncomputable def dec (n : ℕ) : ℚ := (⌊√2 * 10 ^ n⌋ : ℚ) / 10 ^ n
+
+/-- pomozno -/
+theorem dec_le (n : ℕ) : (dec n : ℝ) ≤ √2 ∧ √2 < dec n + 1 / 10 ^ n := by
+  have p : (0 : ℝ) < 10 ^ n := by positivity
+  have a := Int.floor_le (√2 * 10 ^ n)
+  have b := Int.lt_floor_add_one (√2 * 10 ^ n)
+  unfold dec
+  push_cast
+  constructor
+  · rwa [div_le_iff₀ p]
+  · rwa [← add_div, lt_div_iff₀ p]
+
+/-- Decimalni približki naraščajo proti √2; med ulomki nimajo najmanjše meje.
+pomozno -/
+theorem koren_dec : Monotone dec ∧ (∀ n, dec n ^ 2 < 2) ∧ IsLUB (Set.range fun n => (dec n : ℝ)) √2 ∧ ¬ ∃ s : ℚ, IsLUB (Set.range dec) s := by
+  have lub : IsLUB (Set.range fun n => (dec n : ℝ)) √2 := by
+    refine ⟨?_, fun u hu => ?_⟩
+    · rintro _ ⟨n, rfl⟩; exact (dec_le n).1
+    · by_contra h
+      push Not at h
+      obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (sub_pos.2 h) (by norm_num : (1 / 10 : ℝ) < 1)
+      have := hu ⟨n, rfl⟩
+      have k := (dec_le n).2
+      simp only at this
+      rw [one_div_pow] at hn
+      linarith
+  have ne : ∀ q : ℚ, (q : ℝ) ≠ √2 := fun q e => irrational_sqrt_two ⟨q, e⟩
+  have pos : ∀ n, (0 : ℝ) ≤ dec n := fun n => by
+    unfold dec; push_cast
+    have : (0 : ℤ) ≤ ⌊√2 * 10 ^ n⌋ := Int.floor_nonneg.2 (by positivity)
+    have : (0 : ℝ) ≤ ⌊√2 * 10 ^ n⌋ := by exact_mod_cast this
+    positivity
+  refine ⟨monotone_nat_of_le_succ fun n => ?_, fun n => ?_, lub, ?_⟩
+  · unfold dec
+    rw [div_le_div_iff₀ (by positivity) (by positivity), pow_succ]
+    have : ⌊√2 * 10 ^ n⌋ * 10 ≤ ⌊√2 * (10 ^ n * 10)⌋ := Int.le_floor.2 (by
+      push_cast; nlinarith [Int.floor_le (√2 * 10 ^ n)])
+    have : (⌊√2 * 10 ^ n⌋ : ℚ) * 10 ≤ ⌊√2 * (10 ^ n * 10)⌋ := by exact_mod_cast this
+    calc (⌊√2 * 10 ^ n⌋ : ℚ) * (10 ^ n * 10) = ⌊√2 * 10 ^ n⌋ * 10 * 10 ^ n := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right this (by positivity)
+  · have := (Real.lt_sqrt (pos n)).1 (lt_of_le_of_ne (dec_le n).1 (ne _))
+    exact_mod_cast this
+  · rintro ⟨s, h⟩
+    refine (ne s) (le_antisymm ?_ (lub.2 ?_))
+    · by_contra k
+      push Not at k
+      obtain ⟨r, a, b⟩ := exists_rat_btwn k
+      have : s ≤ r := h.2 (by
+        rintro _ ⟨n, rfl⟩
+        have := (dec_le n).1.trans a.le
+        exact_mod_cast this)
+      have : (s : ℝ) ≤ r := by exact_mod_cast this
+      linarith
+    · rintro _ ⟨n, rfl⟩
+      have : dec n ≤ s := h.1 ⟨n, rfl⟩
+      show (dec n : ℝ) ≤ s
+      exact_mod_cast this
+
+/-- pomozno -/
+theorem koren_st : dec 0 = 1 ∧ dec 1 = 1.4 ∧ dec 2 = 1.41 ∧ dec 3 = 1.414 := by
+  have k : ∀ (n : ℕ) (z : ℤ), 0 ≤ z → (z : ℝ) ^ 2 ≤ 2 * (10 ^ n) ^ 2 → 2 * (10 ^ n) ^ 2 < ((z : ℝ) + 1) ^ 2 → ⌊√2 * 10 ^ n⌋ = z := by
+    intro n z h0 h1 h2
+    have h0 : (0 : ℝ) ≤ z := by exact_mod_cast h0
+    have e : √2 * 10 ^ n = √(2 * (10 ^ n) ^ 2) := by rw [Real.sqrt_mul (by norm_num), Real.sqrt_sq (by positivity)]
+    rw [Int.floor_eq_iff, e]
+    exact ⟨Real.le_sqrt_of_sq_le h1, (Real.sqrt_lt' (by linarith)).2 h2⟩
+  unfold dec
+  rw [k 0 1 (by norm_num) (by norm_num) (by norm_num), k 1 14 (by norm_num) (by norm_num) (by norm_num),
+    k 2 141 (by norm_num) (by norm_num) (by norm_num), k 3 1414 (by norm_num) (by norm_num) (by norm_num)]
+  norm_num
+
 /-! ## Uvod in razlaga -/
 
-/-- Vrstica napredka: večji delež vedno pride, vsi so pod 1, 1 je najmanjša meja; neprazna navzgor omejena množica ima supremum, maksimuma ne nujno.
+/-- Vrstica napredka: večji delež vedno pride, vsi so pod 1, 1 je najmanjša meja, največjega ni.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#uvod
 besedilo: »Največjega deleža ni: za vsakim pride večji. Vsi pa ostanejo pod $1$, in $1$ je med vsemi takimi mejami najmanjša« -/
 theorem uvod : (∀ n : ℕ, 2 ≤ n → 1 - 1 / (n : ℝ) < 1 - 1 / ((n + 1 : ℕ) : ℝ)) ∧ (¬ ∃ m, IsGreatest {x : ℝ | ∃ n : ℕ, 2 ≤ n ∧ x = 1 - 1 / n} m) ∧
@@ -149,12 +231,13 @@ theorem uvod : (∀ n : ℕ, 2 ≤ n → 1 - 1 / (n : ℝ) < 1 - 1 / ((n + 1 : �
 example := uvod.1 2 le_rfl
 example := uvod.2.2.1 2 le_rfl
 
-/-- Decimalni približki rastejo in imajo kvadrate pod 2; √2 ni ulomek; med ulomki ni najmanjše meje.
+/-- Vsa odrezana decimalna števila √2 (`dec n`, n decimalk): rastejo, kvadrati so pod 2, v ℝ imajo supremum √2, med ulomki pa najmanjše meje ni.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#uvod-koren
 besedilo: »Števila $1$; $1{,}4$; $1{,}41$; $1{,}414$; ... rastejo in imajo kvadrate pod $2$, a med ulomki ni najmanjše meje nad njimi, ker $\sqrt2$ ni ulomek« -/
-theorem uvod_koren : ((1 : ℚ) < 1.4 ∧ (1.4 : ℚ) < 1.41 ∧ (1.41 : ℚ) < 1.414) ∧ ((1 : ℚ) ^ 2 < 2 ∧ (1.4 : ℚ) ^ 2 < 2 ∧ (1.41 : ℚ) ^ 2 < 2 ∧ (1.414 : ℚ) ^ 2 < 2) ∧
-    (¬ ∃ s : ℚ, IsLUB {x : ℚ | x ^ 2 < 2} s) ∧ ¬ ∃ q : ℚ, (q : ℝ) = √2 := by
-  refine ⟨by norm_num, by norm_num, q_brez, fun ⟨q, h⟩ => irrational_sqrt_two ⟨q, h⟩⟩
+theorem uvod_koren : (dec 0 = 1 ∧ dec 1 = 1.4 ∧ dec 2 = 1.41 ∧ dec 3 = 1.414) ∧ ((1 : ℚ) < 1.4 ∧ (1.4 : ℚ) < 1.41 ∧ (1.41 : ℚ) < 1.414) ∧
+    Monotone dec ∧ (∀ n, dec n ^ 2 < 2) ∧ IsLUB (Set.range fun n => (dec n : ℝ)) √2 ∧ (¬ ∃ s : ℚ, IsLUB (Set.range dec) s) ∧
+    (¬ ∃ s : ℚ, IsLUB {x : ℚ | x ^ 2 < 2} s) ∧ ¬ ∃ q : ℚ, (q : ℝ) = √2 :=
+  ⟨koren_st, by norm_num, koren_dec.1, koren_dec.2.1, koren_dec.2.2.1, koren_dec.2.2.2, q_brez, fun ⟨q, h⟩ => irrational_sqrt_two ⟨q, h⟩⟩
 
 /-- Podmnožica, naštevanje in pogoj.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#podmnozica
@@ -310,12 +393,12 @@ theorem polnost {A : Set ℝ} (h : A.Nonempty) (k : BddAbove A) : ∃ s : ℝ, I
 example := polnost (A := Icc 0 1) ⟨0, by simp⟩ bddAbove_Icc
 
 open Pointwise in
-/-- V ℚ polnost ne velja; v ℝ je supremum √2; inf A = −sup(−A).
+/-- V ℚ polnost ne velja; v ℝ je supremum iste racionalne množice √2; inf A = −sup(−A).
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#polnost-q
 besedilo: »Množica $\{x \in \mathbb{Q} : x^2 < 2\}$ je navzgor omejena (z $2$), v $\mathbb{Q}$ pa nima supremuma. V $\mathbb{R}$ ga ima, in to je $\sqrt2$. Iz aksioma sledi tudi, da ima vsaka neprazna navzdol omejena množica infimum: $\inf A = -\sup(-A)$, kjer je $-A = \{-a : a \in A\}$.« -/
-theorem polnost_q : 2 ∈ upperBounds {x : ℚ | x ^ 2 < 2} ∧ (¬ ∃ s : ℚ, IsLUB {x : ℚ | x ^ 2 < 2} s) ∧ IsLUB {x : ℝ | x ^ 2 < 2} √2 ∧
+theorem polnost_q : 2 ∈ upperBounds {x : ℚ | x ^ 2 < 2} ∧ (¬ ∃ s : ℚ, IsLUB {x : ℚ | x ^ 2 < 2} s) ∧ IsLUB {x : ℝ | ∃ q : ℚ, q ^ 2 < 2 ∧ x = q} √2 ∧
     ∀ A : Set ℝ, A.Nonempty → BddBelow A → (∃ i, IsGLB A i) ∧ sInf A = -sSup {x | ∃ a ∈ A, x = -a} ∧ IsGLB A (-sSup {x | ∃ a ∈ A, x = -a}) := by
-  refine ⟨fun x hx => ?_, q_brez, r_sup, fun A h k => ?_⟩
+  refine ⟨fun x hx => ?_, q_brez, rq_sup, fun A h k => ?_⟩
   · have hx : x ^ 2 < 2 := hx
     show x ≤ 2
     nlinarith
@@ -929,12 +1012,8 @@ theorem n3_racionalna : (1 : ℚ) ∈ {x : ℚ | x ^ 2 < 2} ∧ 2 ∈ upperBound
     Irrational √2 ∧ (∀ q ∈ upperBounds {x : ℚ | x ^ 2 < 2}, 1 ≤ q ∧ (q : ℝ) ≠ √2) ∧
     (∀ q : ℚ, 1 ≤ q → (q : ℝ) < √2 → ∃ r : ℚ, q < r ∧ (r : ℝ) < √2 ∧ 0 < r ∧ r ^ 2 < 2 ∧ q ∉ upperBounds {x : ℚ | x ^ 2 < 2}) ∧
     (∀ q : ℚ, √2 < (q : ℝ) → ∃ r : ℚ, √2 < (r : ℝ) ∧ r < q ∧ r ∈ upperBounds {x : ℚ | x ^ 2 < 2}) ∧ ¬ ∃ s : ℚ, IsLUB {x : ℚ | x ^ 2 < 2} s := by
-  refine ⟨by norm_num, polnost_q.1, sup_eps.2 ⟨?_, fun ε he => ?_⟩, irrational_sqrt_two,
+  refine ⟨by norm_num, polnost_q.1, rq_sup, irrational_sqrt_two,
     fun q h => ⟨h (by norm_num), fun e => irrational_sqrt_two ⟨q, e⟩⟩, fun q h1 k => ?_, fun q k => ?_, q_brez⟩
-  · rintro _ ⟨q, h, rfl⟩; exact (Real.lt_sqrt_of_sq_lt (by exact_mod_cast h)).le
-  · have p := Real.sqrt_pos.2 (two_pos : (0 : ℝ) < 2)
-    obtain ⟨r, a, b⟩ := exists_rat_btwn (show max 0 (√2 - ε) < √2 from max_lt p (by linarith))
-    exact ⟨r, ⟨r, by exact_mod_cast (Real.lt_sqrt ((le_max_left _ _).trans a.le)).1 b, rfl⟩, (le_max_right _ _).trans_lt a⟩
   · obtain ⟨r, a, b⟩ := exists_rat_btwn k
     have a : q < r := by exact_mod_cast a
     have r0 : 0 < r := by linarith
@@ -952,18 +1031,23 @@ example := n3_racionalna.2.2.2.2.2.2.1 2 ((Real.sqrt_lt' (by norm_num)).2 (by no
 
 /-! ## Drugače -/
 
-/-- Točke in najmanjša meja 1; pod 1 − ε vedno ostane kaj točk desno.
+/-- Prvih pet točk množice.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#slika
 besedilo: »točke $0$; $0{,}5$; $0{,}67$; $0{,}75$; $0{,}8$« -/
 theorem slika : (1 : ℝ) - 1 / 1 = 0 ∧ (1 : ℝ) - 1 / 2 = 0.5 ∧ |(1 : ℝ) - 1 / 3 - 0.67| < 0.005 ∧ (1 : ℝ) - 1 / 4 = 0.75 ∧ (1 : ℝ) - 1 / 5 = 0.8 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [abs_lt]
 
-/-- Meje A: 2 in 1 sta meji, 1 − ε ni.
+/-- Meje A: 2 in 1 sta zgornji meji (nobena točka ju ne doseže), 1 − ε ni, najmanjša je 1.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#stena
-besedilo: »Če jo potisneš le malo naprej, na $1 - \varepsilon$, so desno od nje že neke točke« -/
-theorem stena : ∀ ε > 0, ∃ a ∈ An, a > 1 - ε := (sup_eps.1 an_sup).2
+besedilo: »Pri $2$ stena še ničesar ne doseže. Pri $1$ se točke stene skoraj dotikajo. Če jo potisneš le malo naprej, na $1 - \varepsilon$, so desno od nje že neke točke. Supremum je zadnje mesto, kjer stena še stoji.« -/
+theorem stena : 2 ∈ upperBounds An ∧ (∀ a ∈ An, a < 1 ∧ a < 2) ∧ 1 ∈ upperBounds An ∧ (∀ ε > 0, (∃ a ∈ An, a > 1 - ε) ∧ 1 - ε ∉ upperBounds An) ∧
+    IsLeast (upperBounds An) 1 := by
+  have l : ∀ a ∈ An, a < 1 := fun a h => lt_of_le_of_ne (an_sup.1 h) fun e => an_ne (e ▸ h)
+  refine ⟨fun a h => by linarith [l a h], fun a h => ⟨l a h, by linarith [l a h]⟩, an_sup.1, fun ε he => ?_, an_sup⟩
+  obtain ⟨a, h, k⟩ := (sup_eps.1 an_sup).2 ε he
+  exact ⟨⟨a, h, k⟩, fun u => absurd (u h) (not_le.2 k)⟩
 
-example := stena 1 one_pos
+example := stena.2.2.2.1 (1 / 10) (by norm_num)
 
 /-- Zgornja meja.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#recept-meja

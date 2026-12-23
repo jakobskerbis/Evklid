@@ -6,8 +6,11 @@ pokritje je `⋖`, supremum in infimum množice sta `IsLUB` in `IsGLB`. Za konkr
 mreža petih elementov 0, a, b, c, 1 kot 0, 1, 2, 3, 4) sta supremum in infimum para `sup2` in `inf2`. v je `Nat.lcm`, D je
 `Nat.gcd`, D_n je `Nat.divisors n`. Operacije A, …, G so 0, …, 6 z relacijo `pred` (najmanjša tranzitivna relacija z
 danimi zahtevami); vrstni red na enem stroju je permutacija, ki pove mesto vsake operacije. Enote (h) so izpuščene.
-Ni v Leanu: risbe Hassejevih diagramov, splošni Stoneov izrek o predstavitvi, zgodba, zgodovina, naloge brez trditve,
-trditev o edinem maksimalnem elementu iz razmisleka, tabela oznak, nasveti.
+Urnik priredi operaciji termin dolžine 1 h; neomejeno strojev pomeni, da jih je v istem terminu lahko poljubno mnogo.
+Množica ℕ ∪ {m} z neprimerljivim m je disjunktna vsota `ℕ ⊕ Unit`.
+Ni v Leanu: risbe Hassejevih diagramov (dokazani so seznami pokritij), splošni Dilworthov izrek (dokazan je primer 2),
+splošni Stoneov izrek o predstavitvi (dokazan je primer D₃₀), Birkhoffov izrek o podmrežah, izjavni račun kot Boolova
+algebra, zgodba, zgodovina, naloge brez trditve, tabela oznak, nasveti.
 -/
 module
 
@@ -156,15 +159,30 @@ example := komplement_en false true true (by decide) (by decide)
 /-- Urejenost mreže 0, a, b, c, 1 (0, 1, 2, 3, 4): 0 je pod vsemi, 1 nad vsemi, a, b, c so neprimerljivi. -/
 @[expose, reducible] def m3 (x y : Fin 5) : Prop := x = 0 ∨ y = 4 ∨ x = y
 
+/-- Pomožno: 0, a, b, c, 1 je delna urejenost in mreža.
+pomozno -/
+theorem m3_mreza : (∀ a, m3 a a) ∧ (∀ a b, m3 a b → m3 b a → a = b) ∧ (∀ a b c, m3 a b → m3 b c → m3 a c) ∧
+    ∀ a b, (∃ u, sup2 m3 a b u) ∧ ∃ l, inf2 m3 a b l := by
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  unfold sup2 inf2; decide +kernel
+
+example := m3_mreza.2.1 1 1 (by decide) (by decide)
+
 set_option synthInstance.maxSize 2000 in
 set_option synthInstance.maxHeartbeats 200000 in
-/-- Element a ima dva komplementa; distributivnost ne velja.
+/-- Element a ima natanko dva komplementa; mreža ni distributivna (l = a ∧ (b ∨ c), r = (a ∧ b) ∨ (a ∧ c)).
 trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#dva-komplementa
 besedilo: »Dva: $b$ in $c$ ($a \wedge b = 0$, $a \vee b = 1$, enako s $c$). Po izreku zato mreža ne more biti distributivna; res, $a \wedge (b \vee c) = a \wedge 1 = a$, a $(a \wedge b) \vee (a \wedge c) = 0$.« -/
 theorem dva_komplementa : (∀ x : Fin 5, (inf2 m3 1 x 0 ∧ sup2 m3 1 x 4) ↔ x = 2 ∨ x = 3) ∧
     (inf2 m3 1 2 0 ∧ sup2 m3 1 2 4 ∧ inf2 m3 1 3 0 ∧ sup2 m3 1 3 4) ∧
-    (sup2 m3 2 3 4 ∧ inf2 m3 1 4 1) ∧ sup2 m3 0 0 0 ∧ (1 : Fin 5) ≠ 0 := by
-  unfold inf2 sup2; decide
+    (sup2 m3 2 3 4 ∧ inf2 m3 1 4 1) ∧ sup2 m3 0 0 0 ∧ (1 : Fin 5) ≠ 0 ∧
+    (∀ a b, (∃ u, sup2 m3 a b u) ∧ ∃ l, inf2 m3 a b l) ∧
+    ¬ ∀ a b c u l p q r, sup2 m3 b c u → inf2 m3 a u l → inf2 m3 a b p → inf2 m3 a c q → sup2 m3 p q r → l = r := by
+  have h : (∀ x : Fin 5, (inf2 m3 1 x 0 ∧ sup2 m3 1 x 4) ↔ x = 2 ∨ x = 3) ∧
+      (inf2 m3 1 2 0 ∧ sup2 m3 1 2 4 ∧ inf2 m3 1 3 0 ∧ sup2 m3 1 3 4) ∧
+      (sup2 m3 2 3 4 ∧ inf2 m3 1 4 1) ∧ sup2 m3 0 0 0 ∧ (1 : Fin 5) ≠ 0 := by unfold inf2 sup2; decide
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2, m3_mreza.2.2.2, fun k => h.2.2.2.2
+    (k 1 2 3 4 1 0 0 0 h.2.2.1.1 h.2.2.1.2 h.2.1.1 h.2.1.2.2.1 h.2.2.2.1)⟩
 
 /-- Operaciji in komplement v D₁₂.
 trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#d12-podatki
@@ -264,17 +282,42 @@ theorem pred_ovojnica : (∀ x y, zahteva x y → pred x y) ∧ (∀ x y z, pred
 /-- Antiveriga: elementi so paroma neprimerljivi. -/
 @[expose, reducible] def antiveriga (S : Finset (Fin 7)) : Prop := ∀ x ∈ S, ∀ y ∈ S, ¬ pred x y
 
+/-- Pomožno: urnik priredi operaciji termin (po 1 h); v 5 terminih obstaja, v 4 ne.
+pomozno -/
+theorem najkrajsi_cas : (∃ f : Fin 7 → Fin 5, ∀ x y, pred x y → f x < f y) ∧
+    ¬ ∃ f : Fin 7 → Fin 4, ∀ x y, pred x y → f x < f y := by
+  refine ⟨⟨![0, 1, 1, 2, 3, 4, 1], by decide⟩, fun ⟨f, h⟩ => ?_⟩
+  have a := h 0 1 (by decide)
+  have b := h 1 3 (by decide)
+  have c := h 3 4 (by decide)
+  have d := h 4 5 (by decide)
+  omega
+
+/-- Pomožno: v vsakem urniku so v istem terminu največ 3 operacije.
+pomozno -/
+theorem najvec_strojev (f : Fin 7 → ℕ) (h : ∀ x y, pred x y → f x < f y) (t : ℕ) :
+    (Finset.univ.filter fun x => f x = t).card ≤ 3 := by
+  have k : ∀ S : Finset (Fin 7), (∀ x ∈ S, ∀ y ∈ S, ¬ pred x y) → S.card ≤ 3 := by decide +kernel
+  refine k _ fun x hx y hy hp => ?_
+  have := h x y hp
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx hy
+  omega
+
+example := najvec_strojev ![0, 1, 1, 2, 3, 4, 1] (by decide) 1
+
 set_option synthInstance.maxSize 2000 in
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxRecDepth 20000 in
-/-- Najdaljša veriga ima 5 elementov.
+/-- Najdaljša veriga ima 5 elementov (z B ali s C); urnik v 5 terminih obstaja, v 4 ne.
 trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#najdaljsa-veriga
 besedilo: »Najdaljša veriga je A < B < D < E < F (ali z C namesto B): $5$ elementov, torej $t = 5\,\mathrm{h}$.« -/
 theorem najdaljsa_veriga : (pred 0 1 ∧ pred 1 3 ∧ pred 3 4 ∧ pred 4 5) ∧ (pred 0 2 ∧ pred 2 3) ∧
-    (∃ S, veriga S ∧ S.card = 5) ∧ ∀ S, veriga S → S.card ≤ 5 := by
-  refine ⟨by decide, by decide, ⟨{0, 1, 3, 4, 5}, by decide, by decide⟩, by decide +kernel⟩
+    ((veriga {0, 1, 3, 4, 5} ∧ ({0, 1, 3, 4, 5} : Finset (Fin 7)).card = 5) ∧
+      (veriga {0, 2, 3, 4, 5} ∧ ({0, 2, 3, 4, 5} : Finset (Fin 7)).card = 5) ∧ ∀ S, veriga S → S.card ≤ 5) ∧
+    (∃ f : Fin 7 → Fin 5, ∀ x y, pred x y → f x < f y) ∧ ¬ ∃ f : Fin 7 → Fin 4, ∀ x y, pred x y → f x < f y := by
+  refine ⟨by decide, by decide, ⟨by decide, by decide, by decide +kernel⟩, najkrajsi_cas⟩
 
-example := najdaljsa_veriga.2.2.2 {0} (by decide)
+example := najdaljsa_veriga.2.2.1.2.2 {0, 2, 5} (by decide)
 
 set_option synthInstance.maxSize 2000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -364,12 +407,18 @@ theorem vrstni_redi : vrstniRedi.image (fun σ : Equiv.Perm (Fin 7) => (σ : Fin
     DFunLike.coe_injective, redi_deset, Finset.card_image_of_injective _ hi]
   decide
 
-/-- Odgovor o operacijah.
+/-- Odgovor o operacijah: najkrajši urnik ima 5 terminov, v nobenem urniku ne tečejo hkrati več kot 3 operacije.
 trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#operacije-odgovor
 besedilo: »Odgovor: $t = 5\,\mathrm{h}$, hkrati največ $3$ operacije (B, C, G), na enem stroju $10$ vrstnih redov.« -/
 theorem operacije_odgovor : ((∃ S, veriga S ∧ S.card = 5) ∧ ∀ S, veriga S → S.card ≤ 5) ∧
-    (antiveriga {1, 2, 6} ∧ ∀ S, antiveriga S → S.card ≤ 3) ∧ vrstniRedi.card = 10 :=
-  ⟨najdaljsa_veriga.2.2, ⟨antiveriga_bcg.1.1, antiveriga_bcg.2.2.2⟩, vrstni_redi.2.2.2.2.2⟩
+    ((∃ f : Fin 7 → Fin 5, ∀ x y, pred x y → f x < f y) ∧ ¬ ∃ f : Fin 7 → Fin 4, ∀ x y, pred x y → f x < f y) ∧
+    (antiveriga {1, 2, 6} ∧ ∀ S, antiveriga S → S.card ≤ 3) ∧
+    ((∃ f : Fin 7 → ℕ, (∀ x y, pred x y → f x < f y) ∧ f 1 = f 2 ∧ f 2 = f 6) ∧
+      ∀ f : Fin 7 → ℕ, (∀ x y, pred x y → f x < f y) → ∀ t, (Finset.univ.filter fun x => f x = t).card ≤ 3) ∧
+    vrstniRedi.card = 10 :=
+  ⟨⟨⟨_, najdaljsa_veriga.2.2.1.1⟩, najdaljsa_veriga.2.2.1.2.2⟩, najkrajsi_cas,
+    ⟨antiveriga_bcg.1.1, antiveriga_bcg.2.2.2⟩, ⟨⟨![0, 1, 1, 2, 3, 4, 1], by decide⟩, najvec_strojev⟩,
+    vrstni_redi.2.2.2.2.2⟩
 
 example := operacije_odgovor.1.2 {0} (by decide)
 
@@ -608,5 +657,129 @@ besedilo: »Obe imata najmanjši element $1$ (pri $\mid$ število $1$ deli vsa �
 theorem kviz_najmanjsi : (∀ n : ℕ, 1 ∣ n) ∧ ∀ n : ℕ, 0 < n → 1 ≤ n := ⟨one_dvd, fun _ h => h⟩
 
 example := kviz_najmanjsi.2 1 one_pos
+
+/-- Največji element je maksimalen; {2, 3, 4, 6} z deljivostjo ima maksimalna 4 in 6, največjega pa ne.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#maksimalna
+besedilo: »Največji element je maksimalen; obratno ne velja. V $\{2, 3, 4, 6\}$ z deljivostjo sta $4$ in $6$ maksimalna, največjega ni.« -/
+theorem maksimalna : (∀ (P : Type) [PartialOrder P] (m : P), (∀ x, x ≤ m) → ¬ ∃ x, m < x) ∧
+    (∀ x ∈ ({2, 3, 4, 6} : Finset ℕ), (∀ y ∈ ({2, 3, 4, 6} : Finset ℕ), x ∣ y → y = x) ↔ x = 4 ∨ x = 6) ∧
+    ¬ ∃ x ∈ ({2, 3, 4, 6} : Finset ℕ), ∀ y ∈ ({2, 3, 4, 6} : Finset ℕ), y ∣ x :=
+  ⟨fun _ _ m h ⟨x, hx⟩ => absurd (h x) (not_le_of_gt hx), by decide, by decide⟩
+
+example := maksimalna.1 (Fin 3) 2 (by decide)
+
+/-- V končni množici je edini maksimalni element največji, v neskončni ne nujno.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#edini-maksimalni
+besedilo: »Končna: da. Za vsak $x$ veriga navzgor iz $x$ konča pri maksimalnem elementu, ki je edini, zato je $x \preceq m$. Neskončna: ne nujno. Primer: $\mathbb N \cup \{m\}$, kjer je $m$ neprimerljiv z vsemi števili; $m$ je edini maksimalen, a ni nad $1$.« -/
+theorem edini_maksimalni : (∀ (P : Type) [PartialOrder P] [Finite P] (m : P),
+      (∀ x, (¬ ∃ y, x < y) ↔ x = m) → ∀ x, x ≤ m) ∧
+    (∀ x : ℕ ⊕ Unit, (¬ ∃ y, x < y) ↔ x = Sum.inr ()) ∧
+    (∀ n : ℕ, ¬ (Sum.inl n : ℕ ⊕ Unit) ≤ Sum.inr () ∧ ¬ (Sum.inr () : ℕ ⊕ Unit) ≤ Sum.inl n) := by
+  refine ⟨fun P _ _ m h x => ?_, fun x => ?_, fun n => ⟨Sum.not_inl_le_inr, Sum.not_inr_le_inl⟩⟩
+  · obtain ⟨y, hy, hm⟩ := (Set.toFinite (Set.univ : Set P)).exists_le_maximal (Set.mem_univ x)
+    exact (h y).1 (fun ⟨z, hz⟩ => absurd (hm.2 trivial hz.le) (not_le_of_gt hz)) ▸ hy
+  · rcases x with n | u
+    · refine iff_of_false (fun h => h ⟨Sum.inl (n + 1), Sum.inl_lt_inl_iff.2 n.lt_succ_self⟩) (by simp)
+    · refine iff_of_true ?_ rfl
+      rintro ⟨n | v, h⟩
+      · exact Sum.not_inr_lt_inl h
+      · exact absurd (Sum.inr_lt_inr_iff.1 h) (lt_irrefl _)
+
+example := edini_maksimalni.1 (Fin 3) 2 (by decide)
+
+/-- Pokritja (a, b) glede na deljivost v množici T: a ∣ b, a ≠ b in vmes ni nobenega elementa T. -/
+@[expose, reducible] def pokritja (T : Finset ℕ) : Finset (ℕ × ℕ) := (T ×ˢ T).filter fun p =>
+  p.1 ∣ p.2 ∧ p.1 ≠ p.2 ∧ ¬ ∃ c ∈ T, p.1 ∣ c ∧ c ∣ p.2 ∧ c ≠ p.1 ∧ c ≠ p.2
+
+/-- Pokritja v D₁₂; kvocient je povsod praštevilo.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#pokritja-d12
+besedilo: »Pokritja (deljenje s praštevilom): $1$–$2$, $1$–$3$, $2$–$4$, $2$–$6$, $3$–$6$, $4$–$12$, $6$–$12$.« -/
+theorem pokritja_d12 : pokritja (Nat.divisors 12) = {(1, 2), (1, 3), (2, 4), (2, 6), (3, 6), (4, 12), (6, 12)} ∧
+    ∀ p ∈ pokritja (Nat.divisors 12), p.2 / p.1 = 2 ∨ p.2 / p.1 = 3 := by decide +kernel
+
+example := pokritja_d12.2 (1, 2) (by decide +kernel)
+
+/-- Povezava 1–4 v D₁₂ ni pokritje.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#odvec
+besedilo: »povezava $1$–$4$ v $D_{12}$ je odveč, ker vodi pot $1$–$2$–$4$.« -/
+theorem odvec : (1, 4) ∉ pokritja (Nat.divisors 12) ∧ (1, 2) ∈ pokritja (Nat.divisors 12) ∧
+    (2, 4) ∈ pokritja (Nat.divisors 12) := by decide +kernel
+
+/-- Pokritja v S.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#pokritja-s
+besedilo: »Pokritja: $2$–$4$, $2$–$6$, $3$–$6$, $4$–$8$, $4$–$12$, $6$–$12$, $6$–$18$, $8$–$24$, $12$–$24$.« -/
+theorem pokritja_s : pokritja S = {(2, 4), (2, 6), (3, 6), (4, 8), (4, 12), (6, 12), (6, 18), (8, 24), (12, 24)} := by
+  decide +kernel
+
+/-- Minimalna in maksimalna elementa S.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#s-minimalna
+besedilo: »Minimalna: $2$ in $3$ (nič iz $S$ ju ne deli). Maksimalna: $18$ in $24$ (nista delitelja drugih elementov $S$).« -/
+theorem s_minimalna : S.filter (fun a => ∀ d ∈ S, d ∣ a → d = a) = {2, 3} ∧
+    S.filter (fun a => ∀ d ∈ S, a ∣ d → d = a) = {18, 24} := by decide +kernel
+
+/-- S nima najmanjšega in ne največjega elementa.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#s-najmanjsi
+besedilo: »Najmanjšega in največjega ni, saj sta minimalna in maksimalna po dva.« -/
+theorem s_najmanjsi : (¬ ∃ a ∈ S, ∀ d ∈ S, a ∣ d) ∧ (¬ ∃ a ∈ S, ∀ d ∈ S, d ∣ a) ∧
+    (S.filter fun a => ∀ d ∈ S, d ∣ a → d = a).card = 2 ∧ (S.filter fun a => ∀ d ∈ S, a ∣ d → d = a).card = 2 := by
+  decide +kernel
+
+/-- S ni mreža.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#s-ni-mreza
+besedilo: »$S$ ni mreža, ker par $\{12, 18\}$ nima supremuma, par $\{2, 3\}$ pa nima infimuma.« -/
+theorem s_ni_mreza : (¬ ∀ a ∈ S, ∀ b ∈ S, (∃ u ∈ S, supS a b u) ∧ ∃ l ∈ S, infS a b l) ∧
+    (¬ ∃ u ∈ S, supS 12 18 u) ∧ ¬ ∃ l ∈ S, infS 2 3 l :=
+  ⟨fun h => s_12_18.2.2.2.1 (h 12 (by decide) 18 (by decide)).1, s_12_18.2.2.2.1, s_2_3.2.2.1⟩
+
+/-- Preslikava d ↦ {p : p ∣ d} je izomorfizem D₃₀ na P({2, 3, 5}); komplement se ujema.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#d30-izomorfizem
+besedilo: »$D_{30}$ je tak primer; z $d \mapsto \{p : p \mid d\}$ je izomorfen $\mathcal P(\{2, 3, 5\})$ (komplement delitelja ustreza komplementu množice).« -/
+theorem d30_izomorfizem : (Nat.divisors 30).image (fun d => ({2, 3, 5} : Finset ℕ).filter (· ∣ d)) = ({2, 3, 5} : Finset ℕ).powerset ∧
+    (∀ d ∈ Nat.divisors 30, ∀ e ∈ Nat.divisors 30,
+      ((({2, 3, 5} : Finset ℕ).filter (· ∣ d) = ({2, 3, 5} : Finset ℕ).filter (· ∣ e)) ↔ d = e) ∧
+      ((({2, 3, 5} : Finset ℕ).filter (· ∣ d) ⊆ ({2, 3, 5} : Finset ℕ).filter (· ∣ e)) ↔ d ∣ e)) ∧
+    ∀ d ∈ Nat.divisors 30, ({2, 3, 5} : Finset ℕ).filter (· ∣ 30 / d) = {2, 3, 5} \ ({2, 3, 5} : Finset ℕ).filter (· ∣ d) := by
+  decide +kernel
+
+example := d30_izomorfizem.2.2 6 (by decide +kernel)
+
+/-- Hassejev diagram D₃₀ ima 12 povezav; vsako pokritje doda eno praštevilo.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#d30-robovi
+besedilo: »$D_{30}$ je kocka $\mathcal P(\{2, 3, 5\})$: $12$ robov (vsak element pokrijejo elementi z enim praštevilom več).« -/
+theorem d30_robovi : (pokritja (Nat.divisors 30)).card = 12 ∧
+    (Nat.divisors 30).image (fun d => ({2, 3, 5} : Finset ℕ).filter (· ∣ d)) = ({2, 3, 5} : Finset ℕ).powerset ∧
+    ∀ d ∈ Nat.divisors 30, ∀ e ∈ Nat.divisors 30, (d, e) ∈ pokritja (Nat.divisors 30) ↔ ∃ p ∈ ({2, 3, 5} : Finset ℕ), ¬ p ∣ d ∧ e = d * p := by
+  decide +kernel
+
+example := d30_robovi.2.2 1 (by decide +kernel)
+
+/-- Potenčna množica je Boolova algebra.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#potencna-boolova
+besedilo: »$(\mathcal P(A), \cup, \cap)$ s komplementom $A \setminus X$« -/
+theorem potencna_boolova {A : Type*} (X Y Z : Set A) : (IsLUB {X, Y} (X ∪ Y) ∧ IsGLB {X, Y} (X ∩ Y)) ∧
+    (∅ ⊆ X ∧ X ⊆ Set.univ) ∧ X ∩ (Y ∪ Z) = (X ∩ Y) ∪ (X ∩ Z) ∧ X ∩ (Set.univ \ X) = ∅ ∧ X ∪ (Set.univ \ X) = Set.univ :=
+  ⟨⟨isLUB_pair, isGLB_pair⟩, ⟨Set.empty_subset X, Set.subset_univ X⟩, Set.inter_union_distrib_left X Y Z, by simp, by simp⟩
+
+/-- Linearna urejenost je mreža z max in min; deljivost ni linearna, a je mreža.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#linearna-mreza
+besedilo: »Linearna urejenost je vedno mreža (max in min); deljivost je delna, a mreža.« -/
+theorem linearna_mreza : (∀ (P : Type) [LinearOrder P] (a b : P), IsLUB {a, b} (max a b) ∧ IsGLB {a, b} (min a b)) ∧
+    (¬ (2 ∣ 3) ∧ ¬ (3 ∣ 2)) ∧ ∀ a b : ℕ, sup2 (· ∣ ·) a b (Nat.lcm a b) ∧ inf2 (· ∣ ·) a b (Nat.gcd a b) :=
+  ⟨fun _ _ _ _ => ⟨isLUB_pair, isGLB_pair⟩, by decide, sup_deljivost.1⟩
+
+/-- Dilworthovo ujemanje v primeru 2: tri verige pokrijejo vse, manj verig ne zadošča zaradi antiverige.
+trditev: UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#dilworth-primer
+besedilo: »V Primeru 2: tri verige (A–B–D–E–F, C, G) in antiveriga $\{B, C, G\}$.« -/
+theorem dilworth_primer : (veriga {0, 1, 3, 4, 5} ∧ veriga {2} ∧ veriga {6} ∧
+      ({0, 1, 3, 4, 5} ∪ {2} ∪ {6} : Finset (Fin 7)) = Finset.univ) ∧ antiveriga {1, 2, 6} ∧
+    ∀ T U, veriga T → veriga U → T ∪ U ≠ Finset.univ := by
+  refine ⟨antiveriga_bcg.2.1, antiveriga_bcg.1.1, fun T U hT hU h => ?_⟩
+  have h1 := antiveriga_bcg.2.2.1 {1, 2, 6} T ⟨antiveriga_bcg.1.1, hT⟩
+  have h2 := antiveriga_bcg.2.2.1 {1, 2, 6} U ⟨antiveriga_bcg.1.1, hU⟩
+  have h3 := Finset.card_union_le ({1, 2, 6} ∩ T) ({1, 2, 6} ∩ U)
+  rw [← Finset.inter_union_distrib_left, h, Finset.inter_univ, antiveriga_bcg.1.2] at h3
+  omega
+
+example := dilworth_primer.2.2 {0, 1, 3} {2, 5} (by decide) (by decide)
 
 end Evklid.Lekcije.UNI_ULFMF_XDS1.DelneUrejenostiInMreze

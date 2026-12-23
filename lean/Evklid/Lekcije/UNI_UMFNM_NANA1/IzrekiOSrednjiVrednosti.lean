@@ -365,6 +365,20 @@ theorem visji (f : ℝ → ℝ) : iteratedDeriv 1 f = deriv f ∧ iteratedDeriv 
 
 example := (visji exp).2.2.2 1 le_rfl
 
+/-- Predznak drugega odvoda pove, ali f' narašča ali pada in ali je graf konveksen ali konkaven.
+trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#predznak-drugega
+besedilo: »Predznak $f''$ pove, ali $f'$ narašča ali pada, torej kako se graf ukrivlja.« -/
+theorem predznak_drugega {f : ℝ → ℝ} {I : Set ℝ} (hI : Convex ℝ I) (hf : ContinuousOn f I) (hc : ContinuousOn (deriv f) I) :
+    ((∀ x ∈ interior I, 0 < deriv (deriv f) x) → StrictMonoOn (deriv f) I ∧ StrictConvexOn ℝ I f) ∧
+    ((∀ x ∈ interior I, deriv (deriv f) x < 0) → StrictAntiOn (deriv f) I ∧ StrictConcaveOn ℝ I f) :=
+  ⟨fun h => ⟨strictMonoOn_of_deriv_pos hI hc h, strictConvexOn_of_deriv2_pos hI hf h⟩,
+    fun h => ⟨strictAntiOn_of_deriv_neg hI hc h, strictConcaveOn_of_deriv2_neg hI hf h⟩⟩
+
+example := (predznak_drugega (f := exp) convex_univ (by fun_prop) (by rw [Real.deriv_exp]; fun_prop)).1 fun x _ => by
+  rw [Real.deriv_exp, Real.deriv_exp]; exact exp_pos x
+example := (predznak_drugega (f := fun x => -exp x) convex_univ (by fun_prop) (by simp only [deriv.fun_neg', Real.deriv_exp]; fun_prop)).2 fun x _ => by
+  simp only [deriv.fun_neg', Real.deriv_exp]; linarith [exp_pos x]
+
 /-- pomozno -/
 theorem polid (p : Polynomial ℝ) (k : ℕ) : iteratedDeriv k (fun x => p.eval x) = fun x => (Polynomial.derivative^[k] p).eval x := by
   induction k with
@@ -850,12 +864,25 @@ theorem kor2 {x : ℝ} (hx : 0 < x) : deriv (deriv sqrt) x = -(1 / 4) * x ^ (-(3
   rw [e.deriv_eq, ((Real.hasDerivAt_rpow_const (p := -(1 / 2)) (Or.inl hx.ne')).const_mul (1 / 2)).deriv]
   norm_num; ring
 
-/-- Drugi odvod je negativen, f' pada, Δf < df.
+/-- Graf korena leži pod tangento v točki 100 povsod razen v dotikališču.
+pomozno -/
+theorem pod_tangento : ∀ x : ℝ, 0 ≤ x → x ≠ 100 → √x < √100 + deriv sqrt 100 * (x - 100) := by
+  intro x hx h
+  have e : √100 = 10 := by rw [show (100 : ℝ) = 10 ^ 2 by norm_num]; exact Real.sqrt_sq (by norm_num)
+  rw [(Real.hasDerivAt_sqrt (by norm_num : (100 : ℝ) ≠ 0)).deriv, e]
+  have s := Real.sq_sqrt hx
+  have n : √x - 10 ≠ 0 := fun k => h (by rw [← s, show √x = 10 by linarith]; norm_num)
+  nlinarith [sq_pos_of_ne_zero n]
+
+example := pod_tangento 0 le_rfl (by norm_num)
+
+/-- Drugi odvod je negativen, f' pada, Δf < df; graf je povsod pod tangento v točki 100.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#n1-drugi
 besedilo: »Drugi odvod: $f''(x) = -\dfrac{1}{4}x^{-3/2} < 0$, torej $f'$ pada. Za $\xi > 100$ je $f'(\xi) < f'(100)$, zato je $\Delta f = f'(\xi)\cdot 2 < f'(100)\cdot 2 = \mathrm{d}f$: graf leži pod tangento.« -/
 theorem n1_drugi : (∀ x : ℝ, 0 < x → deriv (deriv sqrt) x = -(1 / 4) * x ^ (-(3 / 2) : ℝ) ∧ deriv (deriv sqrt) x < 0) ∧
     StrictAntiOn (deriv sqrt) (Ioi 0) ∧ (∀ ξ > 100, deriv sqrt ξ < deriv sqrt 100) ∧
-    (∃ ξ ∈ Ioo (100 : ℝ) 102, √102 - √100 = deriv sqrt ξ * 2 ∧ deriv sqrt ξ * 2 < deriv sqrt 100 * 2) ∧ √102 - √100 < dif sqrt 100 2 := by
+    (∃ ξ ∈ Ioo (100 : ℝ) 102, √102 - √100 = deriv sqrt ξ * 2 ∧ deriv sqrt ξ * 2 < deriv sqrt 100 * 2) ∧ √102 - √100 < dif sqrt 100 2 ∧
+    ∀ x : ℝ, 0 ≤ x → x ≠ 100 → √x < √100 + deriv sqrt 100 * (x - 100) := by
   have a : StrictAntiOn (deriv sqrt) (Ioi 0) := fun x hx y hy k => by
     have hx : 0 < x := hx
     have hy : 0 < y := hy
@@ -868,7 +895,7 @@ theorem n1_drugi : (∀ x : ℝ, 0 < x → deriv (deriv sqrt) x = -(1 / 4) * x ^
   obtain ⟨ξ, h, e⟩ := lagm (by norm_num : (100 : ℝ) < 102) (kor (by norm_num)).1 (kor (by norm_num)).2.1
   have e : √102 - √100 = deriv sqrt ξ * 2 := by rw [e]; norm_num
   have l : deriv sqrt ξ * 2 < deriv sqrt 100 * 2 := by linarith [b ξ h.1]
-  refine ⟨fun x hx => ⟨kor2 hx, ?_⟩, a, b, ⟨ξ, h, e, l⟩, by rw [e]; exact l⟩
+  refine ⟨fun x hx => ⟨kor2 hx, ?_⟩, a, b, ⟨ξ, h, e, l⟩, by rw [e]; exact l, pod_tangento⟩
   rw [kor2 hx]
   have : 0 < x ^ (-(3 / 2) : ℝ) := Real.rpow_pos_of_pos hx _
   linarith

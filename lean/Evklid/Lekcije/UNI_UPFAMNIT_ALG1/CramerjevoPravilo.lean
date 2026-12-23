@@ -4,7 +4,8 @@ sha256: 2903eccc2d7a83322214ca50cae2d4bd8467013be29ec8aae3981827b6e7539c
 Model: sistem je `A *ᵥ x = b` nad ℝ, matrika `A_i` je `A.updateCol i b`, stolpec je `A.col j`, `adj A` je `A.adjugate`.
 »Natanko ena rešitev« je `∃!`, »neskončno rešitev« je neskončna množica rešitev. Ploščina paralelograma je predznačena
 ploščina, tj. determinanta stolpcev. Enote (€, kg, ure, ločne minute) so izpuščene.
-Ni v Leanu: Gaussova eliminacija kot postopek (tudi vrstica tabele »ko je det A = 0« in nasvet, da eliminacija odloči),
+Ni v Leanu: Gaussova eliminacija kot postopek (tudi vrstica tabele »ko je det A = 0« in nasvet, da eliminacija odloči; odločanje
+pri det A = 0 z rangi A in [A | b] je dokazano v `Evklid.Lekcije.UNI_UPFAMNIT_ALG1.RangInInverznaMatrika.kronecker_capelli`),
 cena računanja in primerjava metod, zgodbe (planetarij, sateliti, asteroid kot opis), grafika in Wronskega determinanta
 kot opis uporabe, risbe, vrstice, ki naštevajo, kaj znati za izpit.
 -/

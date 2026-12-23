@@ -4,7 +4,7 @@ sha256: 92b4cd7d0a11819b84f22c733823c875c1260932f4bb602981eeea68d52cf9e4
 Model: `∫ x in a..b, f x` je Mathlibov (Lebesgueov) integral po intervalu z ∫_b^a = −∫_a^b; za Riemannovo integrabilne funkcije je
 enak Riemannovemu. Povezava z lekcijo je dokazana posebej: `RInt f a b I` je natanko definicija iz lekcije (ε, δ, vse delitve in vse
 točke ξᵢ), izrek `riemann_zvezna` pa pove, da je vsaka zvezna f na [a, b] integrabilna in je število I ravno ta integral. »Integrabilna«
-je v lastnostih `IntervalIntegrable`. Ploščina med grafoma in prostornina vrtenine sta dokazani kot Lebesgueova mera lika oziroma telesa.
+je v lastnostih `IntervalIntegrable`; linearnost in monotonost sta dokazani tudi neposredno za `RInt`. Ploščina med grafoma in prostornina vrtenine sta dokazani kot Lebesgueova mera lika oziroma telesa.
 Enote (dm, L, mm/h, mg/L, J) so izpuščene, računa se s števili; numerični približki so dokazani z mejami.
 Ni v Leanu: integrabilnost monotonih funkcij in funkcij s končno mnogo nezveznostmi (Riemannov smisel), Darbouxove vsote, tabela primerjav,
 zgodovina (Arhimed, Riemann, Newton, Leibniz), kromatografija, masna bilanca, risbe; formuli za pot in delo kot fizikalni definiciji,
@@ -226,6 +226,73 @@ theorem ocena {f : ℝ → ℝ} {a b m M : ℝ} (hab : a ≤ b) (hf : IntervalIn
   ocena_p hab hf h
 
 example := ocena zero_le_one (continuous_cos.intervalIntegrable 0 1) (fun x _ => ⟨neg_one_le_cos x, cos_le_one x⟩)
+
+/-- Za naraščajočo f je na vsakem podintervalu najmanjša vrednost v levem krajišču, zato je leva Riemannova vsota ≤ ∫ f (desna pa ≥ ∫ f), za vsako delitev.
+trditev: UNI-ULFKKT-MAT/doloceni-integral#leva-desna
+besedilo: »Manjša. Naraščajoča funkcija ima na vsakem podintervalu najmanjšo vrednost v levem krajišču, zato vsak pravokotnik leži pod grafom.« -/
+theorem leva_desna {f : ℝ → ℝ} {a b : ℝ} (hf : MonotoneOn f (Icc a b)) {n : ℕ} {x : ℕ → ℝ} (h0 : x 0 = a) (hn : x n = b)
+    (hx : ∀ i < n, x i < x (i + 1)) :
+    (∀ i < n, ∀ t ∈ Icc (x i) (x (i + 1)), f (x i) ≤ f t) ∧
+      ∑ i ∈ Finset.range n, f (x i) * (x (i + 1) - x i) ≤ ∫ t in a..b, f t ∧
+      ∫ t in a..b, f t ≤ ∑ i ∈ Finset.range n, f (x (i + 1)) * (x (i + 1) - x i) := by
+  have v := delitev_v h0 hn hx
+  have sub (i : ℕ) (hi : i < n) : Icc (x i) (x (i + 1)) ⊆ Icc a b := Icc_subset_Icc (v i hi.le).1 (v (i + 1) hi).2
+  have int (i : ℕ) (hi : i < n) : IntervalIntegrable f volume (x i) (x (i + 1)) :=
+    MonotoneOn.intervalIntegrable (by rw [uIcc_of_le (hx i hi).le]; exact hf.mono (sub i hi))
+  have e : ∫ t in a..b, f t = ∑ i ∈ Finset.range n, ∫ t in x i..x (i + 1), f t := by
+    rw [intervalIntegral.sum_integral_adjacent_intervals int, h0, hn]
+  have oc (i : ℕ) (hi : i < n) := ocena_p (m := f (x i)) (M := f (x (i + 1))) (hx i hi).le (int i hi) fun t ht =>
+    ⟨hf (sub i hi (left_mem_Icc.mpr (hx i hi).le)) (sub i hi ht) ht.1, hf (sub i hi ht) (sub i hi (right_mem_Icc.mpr (hx i hi).le)) ht.2⟩
+  rw [e]
+  exact ⟨fun i hi t ht => hf (sub i hi (left_mem_Icc.mpr (hx i hi).le)) (sub i hi ht) ht.1, Finset.sum_le_sum fun i hi => (oc i (Finset.mem_range.mp hi)).1, Finset.sum_le_sum fun i hi => (oc i (Finset.mem_range.mp hi)).2⟩
+
+example := leva_desna (f := exp) (a := 0) (b := 1) (n := 4) (x := fun i => (i : ℝ) / 4) (Real.exp_monotone.monotoneOn _)
+  (by simp) (by norm_num) (fun i _ => by push_cast; linarith)
+
+/-- Linearnost neposredno za Riemannov integral iz definicije: če sta f in g integrabilni z integraloma I in J, je αf + βg integrabilna z integralom αI + βJ.
+trditev: UNI-ULFKKT-MAT/doloceni-integral#linearnost-riemann
+besedilo: »**linearnost:** $\int_a^b (\alpha f + \beta g)\, dx = \alpha \int_a^b f\, dx + \beta \int_a^b g\, dx$,« -/
+theorem rint_linearnost {f g : ℝ → ℝ} {a b I J : ℝ} (hf : RInt f a b I) (hg : RInt g a b J) :
+    ∀ α β : ℝ, RInt (fun x => α * f x + β * g x) a b (α * I + β * J) := by
+  intro α β ε hε
+  have hK : 0 < |α| + |β| + 1 := by positivity
+  obtain ⟨d1, h1, H1⟩ := hf (ε / (|α| + |β| + 1)) (by positivity)
+  obtain ⟨d2, h2, H2⟩ := hg (ε / (|α| + |β| + 1)) (by positivity)
+  refine ⟨min d1 d2, lt_min h1 h2, fun n x ξ h0 hn hx hd hξ => ?_⟩
+  have a1 := H1 n x ξ h0 hn hx (fun i hi => (hd i hi).trans_le (min_le_left _ _)) hξ
+  have a2 := H2 n x ξ h0 hn hx (fun i hi => (hd i hi).trans_le (min_le_right _ _)) hξ
+  have e : ∑ i ∈ Finset.range n, (α * f (ξ i) + β * g (ξ i)) * (x (i + 1) - x i) - (α * I + β * J) =
+      α * (∑ i ∈ Finset.range n, f (ξ i) * (x (i + 1) - x i) - I) + β * (∑ i ∈ Finset.range n, g (ξ i) * (x (i + 1) - x i) - J) := by
+    rw [mul_sub, mul_sub, Finset.mul_sum, Finset.mul_sum, sub_add_sub_comm, ← Finset.sum_add_distrib]
+    congr 1; exact Finset.sum_congr rfl fun i _ => by ring
+  rw [e]
+  calc _ ≤ |α| * |_| + |β| * |_| := by rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+    _ ≤ |α| * (ε / (|α| + |β| + 1)) + |β| * (ε / (|α| + |β| + 1)) := by gcongr
+    _ < (|α| + |β| + 1) * (ε / (|α| + |β| + 1)) := by nlinarith [div_pos hε hK]
+    _ = ε := by field_simp
+
+example := rint_linearnost (riemann_zv zero_le_one continuous_cos.continuousOn)
+  (riemann_zv zero_le_one continuous_sin.continuousOn) 2 3
+
+/-- Monotonost neposredno za Riemannov integral iz definicije.
+trditev: UNI-ULFKKT-MAT/doloceni-integral#monotonost-riemann
+besedilo: »**monotonost:** če je $f \le g$ na $[a, b]$, je $\int_a^b f\, dx \le \int_a^b g\, dx$,« -/
+theorem rint_monotonost {f g : ℝ → ℝ} {a b I J : ℝ} (hab : a < b) (hf : RInt f a b I) (hg : RInt g a b J)
+    (h : ∀ x ∈ Icc a b, f x ≤ g x) : I ≤ J := by
+  refine le_of_forall_pos_lt_add fun ε hε => ?_
+  obtain ⟨d1, h1, H1⟩ := hf (ε / 2) (by positivity)
+  obtain ⟨d2, h2, H2⟩ := hg (ε / 2) (by positivity)
+  obtain ⟨n, x, h0, hn, hx, hd, -⟩ := fina_delitev hab (lt_min h1 h2)
+  have L (i : ℕ) (hi : i < n) : x i ∈ Icc (x i) (x (i + 1)) := left_mem_Icc.mpr (hx i hi).le
+  have a1 := abs_lt.mp (H1 n x x h0 hn hx (fun i hi => (hd i hi).trans_le (min_le_left _ _)) L)
+  have a2 := abs_lt.mp (H2 n x x h0 hn hx (fun i hi => (hd i hi).trans_le (min_le_right _ _)) L)
+  have s : ∑ i ∈ Finset.range n, f (x i) * (x (i + 1) - x i) ≤ ∑ i ∈ Finset.range n, g (x i) * (x (i + 1) - x i) :=
+    Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_right (h _ (delitev_v h0 hn hx i (Finset.mem_range.mp hi).le))
+      (sub_nonneg.mpr (hx i (Finset.mem_range.mp hi)).le)
+  linarith [a1.1, a2.2]
+
+example := rint_monotonost one_pos (riemann_zv zero_le_one continuous_cos.continuousOn)
+  (riemann_zv zero_le_one (continuous_const (y := (1 : ℝ))).continuousOn) (fun x _ => cos_le_one x)
 
 /-- Absolutna vrednost integrala; −|f| ≤ f ≤ |f| (a ≤ b).
 trditev: UNI-ULFKKT-MAT/doloceni-integral#absolutna-vrednost

@@ -7,7 +7,9 @@ povezav (`gr`): tloris A, B, C, D, E = 0, …, 4; Z₁, …, Z₇ = 0, …, 6; L
 povezava so isto; dolžina obhoda je število prevoženih povezav.
 Ni v Leanu: Diracov izrek, Orejev in Brooksov izrek, izrek o štirih barvah in zahtevnost (O(m), NP-polnost), število izomerov
 heksana, opis požrešnega postopka z najmanjšo barvo (dokazana je njegova posledica χ ≤ Δ + 1), konstrukcija
-z dodanim vozliščem x (Eulerjev sprehod je dokazan neposredno), časovna zahtevnost, risbe, zgodbe, uporaba v stroki,
+z dodanim vozliščem x (Eulerjev sprehod je dokazan neposredno), zgled »hiška« in drugi zgledi Eulerjevih sprehodov brez podanega
+seznama povezav, verige propana, butana in izobutana, listi zvezde K₁,ₙ₋₁, da je pri Hamiltonovem K_{p,q} nujno p = q
+(dokazan je primer p < q), časovna zahtevnost, risbe, zgodbe, uporaba v stroki,
 vprašanja in navodila.
 -/
 module
@@ -77,15 +79,38 @@ besedilo: »Posledica: število vozlišč lihe stopnje je vedno sodo, saj je vso
 theorem lihih_sodo : Even (univ.filter fun v => Odd (G.degree v)).card ∧ Even (∑ v, G.degree v) :=
   ⟨G.even_card_odd_degree_vertices, by rw [rokovanje]; exact even_two_mul _⟩
 
-/-- Razlaga 2: pot ne ponovi vozlišč, cikel ima dolžino vsaj 3 in razen začetka ne ponovi vozlišč; povezanost pomeni pot
+/-- Pomožno: sklenjen sprehod dolžine vsaj 3, ki razen začetka ne ponovi vozlišč, je cikel.
+pomozno -/
+theorem cikel_iff {V : Type*} {G : SimpleGraph V} (v : V) (c : G.Walk v v) :
+    c.IsCycle ↔ 3 ≤ c.length ∧ c.support.tail.Nodup := by
+  refine ⟨fun h => ⟨h.three_le_length, h.support_nodup⟩, fun ⟨h, hn⟩ => ?_⟩
+  cases c with
+  | nil => simp at h
+  | cons e p =>
+    have hp : p.IsPath := p.isPath_def.2 (by simpa using hn)
+    refine (Walk.cons_isCycle_iff p e).2 ⟨hp, fun he => ?_⟩
+    cases p with
+    | nil => simp at h
+    | cons e' q =>
+      obtain ⟨hq, hw⟩ := (Walk.cons_isPath_iff e' q).1 hp
+      rw [Walk.edges_cons, List.mem_cons] at he
+      rcases he with he | he
+      · have hx := (Sym2.eq_iff.1 he).resolve_left fun x => e.ne x.1
+        obtain ⟨rfl, -⟩ := hx
+        have := Walk.length_eq_zero_iff.2 (Walk.isPath_iff_nil.1 hq)
+        simp [this] at h
+      · exact hw (q.snd_mem_support_of_mem_edges he)
+
+/-- Razlaga 2: pot ne ponovi vozlišč, cikel je natanko sklenjen sprehod dolžine vsaj 3, ki razen začetka ne
+ponovi vozlišč; povezanost pomeni pot
 med poljubnima vozliščema.
 trditev: UNI-ULFMF-DISKRETNA1/grafi#poti
 besedilo: »**2. Sprehodi, poti, cikli.** **Sprehod** je zaporedje vozlišč $v_0, v_1, \ldots, v_k$, kjer je vsak zaporedni par povezan. Je **sklenjen**, če je $v_k = v_0$. **Pot** je sprehod brez ponovljenih vozlišč, **cikel** pa sklenjen sprehod dolžine vsaj $3$, ki razen $v_0 = v_k$ nima ponovljenih vozlišč. Graf je **povezan**, če med poljubnima vozliščema obstaja pot.« -/
 theorem poti [Nonempty V] : (∀ (u v : V) (p : G.Walk u v), p.IsPath ↔ p.support.Nodup) ∧
     (∀ (u v : V) (p : G.Walk u v), List.IsChain G.Adj p.support) ∧
-    (∀ (v : V) (c : G.Walk v v), c.IsCycle → 3 ≤ c.length ∧ c.support.tail.Nodup) ∧
+    (∀ (v : V) (c : G.Walk v v), c.IsCycle ↔ 3 ≤ c.length ∧ c.support.tail.Nodup) ∧
     (G.Connected ↔ ∀ u v, ∃ p : G.Walk u v, p.IsPath) := by
-  refine ⟨fun u v p => p.isPath_def, fun u v p => p.isChain_adj_support, fun v c h => ⟨h.three_le_length, h.support_nodup⟩, ?_⟩
+  refine ⟨fun u v p => p.isPath_def, fun u v p => p.isChain_adj_support, cikel_iff, ?_⟩
   refine ⟨fun h u v => (h u v).exists_isPath, fun h => ⟨fun u v => ?_⟩⟩
   obtain ⟨p, _⟩ := h u v
   exact ⟨p⟩
@@ -100,7 +125,7 @@ abbrev c3w : C3.Walk 0 0 := .cons (by decide : C3.Adj 0 1) (.cons (by decide : C
 pomozno -/
 theorem c3w_cikel : c3w.IsCycle := (Walk.cons_isCycle_iff _ _).mpr ⟨(Walk.isPath_def _).mpr (by decide), by decide⟩
 
-example := (poti C3).2.2.1 0 c3w c3w_cikel
+example := ((poti C3).2.2.1 0 c3w).1 c3w_cikel
 
 /-- Tloris: stopnje, vsota in število povezav.
 trditev: UNI-ULFMF-DISKRETNA1/grafi#tloris-stopnje

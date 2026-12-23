@@ -213,9 +213,10 @@ theorem lastnosti {a b : ℕ → ℝ} {A B : ℝ} (ha : V0 a A) (hb : V0 b B) (�
   refine ((ha.const_mul α).add (hb.const_mul β)).congr fun n => ?_
   rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
 
-example := lastnosti (a := fun _ => 0) (b := fun _ => 0) (A := 0) (B := 0) (by simp [V0]) (by simp [V0]) 2 3
-example := (lastnosti (a := fun _ => 0) (b := fun _ => 0) (A := 0) (B := 0) (by simp [V0]) (by simp [V0]) 2 3).2.1 (fun _ => 0) 0
-  (fun _ _ => rfl)
+example := lastnosti (a := fun n => (1 / 2) ^ n) (b := fun n => (1 / 3) ^ n) (v0 hasSum_geometric_two)
+  (v0 (hasSum_geometric_of_lt_one (r := 1 / 3) (by norm_num) (by norm_num))) 2 3
+example := (lastnosti (v0 hasSum_geometric_two) (v0 hasSum_geometric_two) 2 3).2.1
+  (Function.update (fun n => (1 / 2 : ℝ) ^ n) 0 7) 1 (fun n hn => (Function.update_of_ne (by omega) _ _).symm)
 
 /-- pomozno -/
 theorem harm_sk (k : ℕ) : 1 + (k : ℝ) / 2 ≤ ∑ i ∈ Finset.range (2 ^ k), 1 / ((i + 1 : ℕ) : ℝ) ∧
@@ -629,20 +630,20 @@ theorem alth : V1 (fun n => (-1) ^ (n + 1) / (n : ℝ)) (log 2) := by
   norm_num at this ⊢
   exact this
 
-/-- Leibnizov kriterij z oceno napake (bₙ > 0, padajoče, → 0).
+/-- Leibnizov kriterij z oceno napake (bₙ pada proti 0; bₙ ≥ 0 iz tega sledi, zato pogoja bₙ > 0 ne potrebujemo).
 trditev: UNI-ULFKKT-MAT/vrste#leibniz
 besedilo: »**Leibnizov kriterij:** naj bo $b_n > 0$, zaporedje $(b_n)$ padajoče in $\lim b_n = 0$; potem vrsta $\sum (-1)^{n+1} b_n$ konvergira in za napako velja ocena $|S - S_n| \le b_{n+1}$.« -/
-theorem leibniz {b : ℕ → ℝ} (hp : ∀ n ≥ 1, 0 < b n) (hb : ∀ n ≥ 1, b (n + 1) ≤ b n) (h0 : Tendsto b atTop (𝓝 0)) :
-    (∀ n ≥ 1, 0 < b n) ∧ ∃ S, V1 (fun n => (-1) ^ (n + 1) * b n) S ∧
+theorem leibniz {b : ℕ → ℝ} (hb : ∀ n ≥ 1, b (n + 1) ≤ b n) (h0 : Tendsto b atTop (𝓝 0)) :
+    ∃ S, V1 (fun n => (-1) ^ (n + 1) * b n) S ∧
       ∀ n : ℕ, |S - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ (k + 1 + 1) * b (k + 1)| ≤ b (n + 1) := by
   obtain ⟨S, h1, -, h2⟩ := leib hb h0
-  exact ⟨hp, S, h1, h2⟩
+  exact ⟨S, h1, h2⟩
 
 /-- pomozno -/
 theorem pad (n : ℕ) (hn : n ≥ 1) : 1 / ((n + 1 : ℕ) : ℝ) ≤ 1 / (n : ℝ) :=
   one_div_le_one_div_of_le (by exact_mod_cast hn) (by push_cast; linarith)
 
-example := leibniz (b := fun n => 1 / (n : ℝ)) (fun n hn => one_div_pos.mpr (by exact_mod_cast hn)) pad lim1n
+example := leibniz (b := fun n => 1 / (n : ℝ)) pad lim1n
 
 /-- pomozno -/
 theorem absk {a : ℕ → ℝ} (h : K1 fun n => |a n|) : K1 a :=
@@ -704,8 +705,8 @@ theorem konvergencni_polmer (c : ℕ → ℝ) (x₀ : ℝ) :
     exact (jedro hk (lt_of_not_ge fun h => absurd hy (not_lt.mpr (ENNReal.ofReal_le_ofReal h)))).2.2
   · exact absurd h (not_lt.mpr (le_iSup₂_of_le x hk le_rfl))
 
-example := (konvergencni_polmer (fun _ => 0) 0).2 1 0
-  ⟨0, tendsto_const_nhds.congr fun n => by simp only [zero_mul, Finset.sum_const_zero]⟩ (by norm_num)
+example := (konvergencni_polmer (fun _ => 1) 0).2 (1 / 2) (1 / 4) ⟨2, by simpa using v0 hasSum_geometric_two⟩
+  (by norm_num [abs_of_pos])
 
 /-- pomozno -/
 theorem kvk {c : ℕ → ℝ} {x₀ R x : ℝ} (hc : ∀ᶠ n in atTop, c n ≠ 0) (hR : 0 < R)
@@ -962,20 +963,6 @@ theorem p3l : Tendsto (fun n : ℕ => 3 * (((n : ℝ) + 1) / n)) atTop (𝓝 3) 
   have : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   field_simp
 
-/-- Primer 3, korak 1 (n ≥ 1): kvocient koeficientov gre proti 3.
-trditev: UNI-ULFKKT-MAT/vrste#primer-3-polmer
-besedilo: »$\dfrac{c_n}{c_{n+1}} = \dfrac{(n+1)\,3^{n+1}}{n\,3^n} = 3 \cdot \dfrac{n+1}{n} \to 3$, torej $R = 3$.« -/
-theorem primer3_polmer : (∀ n : ℕ, 1 ≤ n → 1 / ((n : ℝ) * 3 ^ n) / (1 / (((n + 1 : ℕ) : ℝ) * 3 ^ (n + 1))) =
-      ((n : ℝ) + 1) * 3 ^ (n + 1) / (n * 3 ^ n) ∧ ((n : ℝ) + 1) * 3 ^ (n + 1) / (n * 3 ^ n) = 3 * ((n + 1) / n)) ∧
-    Tendsto (fun n : ℕ => 3 * (((n : ℝ) + 1) / n)) atTop (𝓝 3) := by
-  refine ⟨fun n hn => ?_, p3l⟩
-  have h : ((n : ℝ) + 1) * 3 ^ (n + 1) / (n * 3 ^ n) = 3 * ((n + 1) / n) := by
-    have : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-    rw [pow_succ]; field_simp
-  exact ⟨by rw [p3c n hn, h], h⟩
-
-example := primer3_polmer.1 1 le_rfl
-
 /-- pomozno -/
 theorem p3 (x : ℝ) : (|x - 2| < 3 → K1 fun n => |1 / ((n : ℝ) * 3 ^ n) * (x - 2) ^ n|) ∧
     (3 < |x - 2| → ¬ K1 fun n => 1 / ((n : ℝ) * 3 ^ n) * (x - 2) ^ n) := by
@@ -990,6 +977,22 @@ theorem p3 (x : ℝ) : (|x - 2| < 3 → K1 fun n => |1 / ((n : ℝ) * 3 ^ n) * (
   have := polmer (x₀ := 2) hc three_pos h x
   rw [k1_k0, k1_k0]
   exact this.2
+
+/-- Primer 3, korak 1 (n ≥ 1): kvocient koeficientov gre proti 3 in polmer je 3 (absolutna konvergenca za |x − 2| < 3, divergenca za |x − 2| > 3).
+trditev: UNI-ULFKKT-MAT/vrste#primer-3-polmer
+besedilo: »$\dfrac{c_n}{c_{n+1}} = \dfrac{(n+1)\,3^{n+1}}{n\,3^n} = 3 \cdot \dfrac{n+1}{n} \to 3$, torej $R = 3$.« -/
+theorem primer3_polmer : (∀ n : ℕ, 1 ≤ n → 1 / ((n : ℝ) * 3 ^ n) / (1 / (((n + 1 : ℕ) : ℝ) * 3 ^ (n + 1))) =
+      ((n : ℝ) + 1) * 3 ^ (n + 1) / (n * 3 ^ n) ∧ ((n : ℝ) + 1) * 3 ^ (n + 1) / (n * 3 ^ n) = 3 * ((n + 1) / n)) ∧
+    Tendsto (fun n : ℕ => 3 * (((n : ℝ) + 1) / n)) atTop (𝓝 3) ∧
+    ∀ x : ℝ, (|x - 2| < 3 → K1 fun n => |1 / ((n : ℝ) * 3 ^ n) * (x - 2) ^ n|) ∧
+      (3 < |x - 2| → ¬ K1 fun n => 1 / ((n : ℝ) * 3 ^ n) * (x - 2) ^ n) := by
+  refine ⟨fun n hn => ?_, p3l, p3⟩
+  have h : ((n : ℝ) + 1) * 3 ^ (n + 1) / (n * 3 ^ n) = 3 * ((n + 1) / n) := by
+    have : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    rw [pow_succ]; field_simp
+  exact ⟨by rw [p3c n hn, h], h⟩
+
+example := primer3_polmer.1 1 le_rfl
 
 /-- Primer 3, korak 2: absolutna konvergenca za −1 < x < 5, divergenca za |x − 2| > 3.
 trditev: UNI-ULFKKT-MAT/vrste#primer-3-obmocje
@@ -1343,11 +1346,11 @@ example := naloga1.2.1 0 (by norm_num)
 /-- Naloga 2, izrek (Leibniz).
 trditev: UNI-ULFKKT-MAT/vrste#naloga-2-izrek
 besedilo: »Izrek: naj bo $b_n > 0$, $(b_n)$ padajoče in $\lim b_n = 0$. Potem $\sum (-1)^{n+1} b_n$ konvergira in $|S - S_n| \le b_{n+1}$.« -/
-theorem naloga2_izrek {b : ℕ → ℝ} (hp : ∀ n ≥ 1, 0 < b n) (hb : ∀ n ≥ 1, b (n + 1) ≤ b n) (h0 : Tendsto b atTop (𝓝 0)) :
-    (∀ n ≥ 1, 0 < b n) ∧ ∃ S, V1 (fun n => (-1) ^ (n + 1) * b n) S ∧
-      ∀ n : ℕ, |S - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ (k + 1 + 1) * b (k + 1)| ≤ b (n + 1) := leibniz hp hb h0
+theorem naloga2_izrek {b : ℕ → ℝ} (hb : ∀ n ≥ 1, b (n + 1) ≤ b n) (h0 : Tendsto b atTop (𝓝 0)) :
+    ∃ S, V1 (fun n => (-1) ^ (n + 1) * b n) S ∧
+      ∀ n : ℕ, |S - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ (k + 1 + 1) * b (k + 1)| ≤ b (n + 1) := leibniz hb h0
 
-example := naloga2_izrek (b := fun n => 1 / (n : ℝ)) (fun n hn => one_div_pos.mpr (by exact_mod_cast hn)) pad lim1n
+example := naloga2_izrek (b := fun n => 1 / (n : ℝ)) pad lim1n
 
 /-- pomozno -/
 theorem sode (b : ℕ → ℝ) (m : ℕ) : ∑ k ∈ Finset.range (2 * m), (-1 : ℝ) ^ (k + 1 + 1) * b (k + 1) =
@@ -1859,7 +1862,8 @@ theorem prerazporeditev (a : ℕ → ℝ) (σ : Equiv.Perm ℕ) (h : K0 fun n =>
   have hp : HasSum (fun n => a (σ n)) (∑' n, a n) := σ.hasSum_iff.2 hs.hasSum
   exact ⟨_, v0 hs.hasSum, v0 hp, (k0_sum fun n => abs_nonneg _).2 hp.summable.abs⟩
 
-example := prerazporeditev (fun _ => 0) (Equiv.swap 0 1) ⟨0, by simp [V0]⟩
+example := prerazporeditev (fun n => (-1 / 2) ^ n) (Equiv.swap 0 1)
+  ⟨2, by simpa [abs_pow, abs_div] using v0 hasSum_geometric_two⟩
 
 /-- Polmer iz limite korenov: za l·|x − x₀| < 1 absolutna konvergenca, za > 1 divergenca.
 pomozno -/

@@ -5,7 +5,8 @@ Model: `V1 a S` pomeni ∑_{n≥1} aₙ = S (delne vsote a₁ + … + aₙ gredo
 Absolutna konvergenca je `AK a` = K1 |aₙ|, pogojna `PK a` = K1 a ∧ ¬ AK a. ⁿ√aₙ je aₙ^(1/n), »pada« pomeni a_{n+1} ≤ aₙ za n ≥ 1. Preureditev
 »dva plusa, en minus« je zaporedje členov a(pr j), kjer je pr dokazano bijekcija na {1, 2, …}. Enote (m) so izpuščene; »≈« je dokazan z mejo.
 Ni v Leanu: Riemannov izrek (vsaka pogojno konvergentna vrsta se da preurediti do poljubne vsote ali divergence), njegova skica in vse vrstice, ki ga
-navajajo; povzročna razlaga Lukovega strežnika, analogija z vlečenjem vrvi, navodila in seznam za izpit.
+navajajo; korak iz dokaza Dirichletovega izreka, da se delna vsota preureditve od S razlikuje za manj kot 2ε (izrek sam je dokazan z
+neskončnimi vsotami iz Mathlib); povzročna razlaga Lukovega strežnika, analogija z vlečenjem vrvi, navodila in seznam za izpit.
 -/
 module
 
@@ -172,20 +173,20 @@ theorem kvoc1 : Tendsto (fun n : ℕ => (1 / ((n + 1 : ℕ) : ℝ)) / (1 / (n : 
   exact h2.congr fun n => by rw [div_pow, div_pow, div_pow, one_pow]
 
 /-- pomozno -/
-theorem koren {a : ℕ → ℝ} {L : ℝ} (h0 : ∀ n, 0 ≤ a n) (h : Tendsto (fun n : ℕ => a n ^ (1 / (n : ℝ))) atTop (𝓝 L)) :
+theorem koren {a : ℕ → ℝ} {L : ℝ} (h0 : ∀ n ≥ 1, 0 ≤ a n) (h : Tendsto (fun n : ℕ => a n ^ (1 / (n : ℝ))) atTop (𝓝 L)) :
     (L < 1 → K1 a) ∧ (1 < L → ¬ K1 a) := by
   have e : ∀ n ≥ 1, (a n ^ (1 / (n : ℝ))) ^ n = a n := fun n hn => by
-    rw [one_div]; exact Real.rpow_inv_natCast_pow (h0 n) (by omega)
-  have hL0 : 0 ≤ L := ge_of_tendsto' h fun n => Real.rpow_nonneg (h0 n) _
+    rw [one_div]; exact Real.rpow_inv_natCast_pow (h0 n hn) (by omega)
+  have hL0 : 0 ≤ L := ge_of_tendsto h (eventually_atTop.2 ⟨1, fun n hn => Real.rpow_nonneg (h0 n hn) _⟩)
   constructor
   · intro hL
     obtain ⟨q, hq1, hq2⟩ := exists_between hL
     refine k1_k0.mpr (prim (b := fun n => 1 * q ^ n) ?_
       ((geoK one_ne_zero q).mpr (by rw [abs_of_pos (hL0.trans_lt hq1)]; exact hq2)))
     filter_upwards [h.eventually_lt_const hq1, eventually_ge_atTop 1] with n h1 h2
-    refine ⟨h0 n, ?_⟩
+    refine ⟨h0 n h2, ?_⟩
     rw [one_mul, ← e n h2]
-    exact pow_le_pow_left₀ (Real.rpow_nonneg (h0 n) _) h1.le n
+    exact pow_le_pow_left₀ (Real.rpow_nonneg (h0 n h2) _) h1.le n
   · intro hL hk
     have h1 := pot (k1_k0.mp hk)
     obtain ⟨n, hn1, hn2, hn3⟩ := ((h.eventually_const_lt hL).and ((eventually_ge_atTop 1).and
@@ -682,15 +683,18 @@ trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#obrat
 besedilo: »Lukova vrsta je protiprimer: konvergira, absolutno pa ne.« -/
 theorem obrat : K1 al ∧ ¬ AK al := altK
 
-/-- Primerjalni kriterij.
+/-- Primerjalni kriterij (pogoj za n ≥ 1).
 trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#primerjalni
 besedilo: »**Primerjalni.** Če je $0 \le a_n \le b_n$ in $\sum b_n$ konvergira, konvergira tudi $\sum a_n$. Če $\sum a_n$ divergira, divergira tudi $\sum b_n$.« -/
-theorem primerjalni {a b : ℕ → ℝ} (h : ∀ n, 0 ≤ a n ∧ a n ≤ b n) : (K1 b → K1 a) ∧ (¬ K1 a → ¬ K1 b) := by
-  have k : K1 b → K1 a := fun hb => k1_k0.2 (prim (Eventually.of_forall h) (k1_k0.1 hb))
+theorem primerjalni {a b : ℕ → ℝ} (h : ∀ n ≥ 1, 0 ≤ a n ∧ a n ≤ b n) : (K1 b → K1 a) ∧ (¬ K1 a → ¬ K1 b) := by
+  have k : K1 b → K1 a := fun hb => k1_k0.2 (prim (eventually_atTop.2 ⟨1, h⟩) (k1_k0.1 hb))
   exact ⟨k, mt k⟩
 
-example := (primerjalni (a := fun _ => 0) (b := fun n => 1 / (n : ℝ) ^ 2) (fun n => ⟨le_rfl, by positivity⟩)).1 pser2
-example := (primerjalni (a := fun n => 1 / (n : ℝ)) (b := fun n => 1 / (n : ℝ)) (fun n => ⟨by positivity, le_rfl⟩)).2 harm
+example := (primerjalni (a := fun n => 1 / ((n : ℝ) ^ 2 + 1)) (b := fun n => 1 / (n : ℝ) ^ 2) fun n hn =>
+  ⟨by positivity, one_div_le_one_div_of_le (by have : (0 : ℝ) < n := by exact_mod_cast hn
+                                               positivity) (by linarith)⟩).1 pser2
+example := (primerjalni (a := fun n => 1 / (n : ℝ)) (b := fun n => 2 / (n : ℝ)) fun n _ =>
+  ⟨by positivity, by gcongr; norm_num⟩).2 harm
 
 /-- pomozno -/
 theorem kv {a : ℕ → ℝ} {q : ℝ} (h0 : ∀ n ≥ 1, 0 < a n) (h : Tendsto (fun n => a (n + 1) / a n) atTop (𝓝 q)) : (q < 1 → K1 a) ∧ (1 < q → ¬ K1 a) :=
@@ -711,10 +715,10 @@ theorem pot2 (c : ℝ) (h : 0 < c) : (∀ n ≥ 1, 0 < c ^ n) ∧ Tendsto (fun n
 example := (kvocientni.1 _ _ (pot2 (1 / 2) (by norm_num)).1 (pot2 (1 / 2) (by norm_num)).2).1 (by norm_num)
 example := (kvocientni.1 _ _ (pot2 2 (by norm_num)).1 (pot2 2 (by norm_num)).2).2 (by norm_num)
 
-/-- Korenski kriterij; q = 1 ne odloči.
+/-- Korenski kriterij za aₙ ≥ 0 (n ≥ 1); q = 1 ne odloči.
 trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#korenski
 besedilo: »**Korenski (Cauchy).** Naj bo $q = \lim \sqrt[n]{a_n}$. Enaki sklepi kot pri kvocientnem.« -/
-theorem korenski : (∀ (a : ℕ → ℝ) (q : ℝ), (∀ n, 0 ≤ a n) → Tendsto (fun n : ℕ => a n ^ (1 / (n : ℝ))) atTop (𝓝 q) → (q < 1 → K1 a) ∧ (1 < q → ¬ K1 a)) ∧
+theorem korenski : (∀ (a : ℕ → ℝ) (q : ℝ), (∀ n ≥ 1, 0 ≤ a n) → Tendsto (fun n : ℕ => a n ^ (1 / (n : ℝ))) atTop (𝓝 q) → (q < 1 → K1 a) ∧ (1 < q → ¬ K1 a)) ∧
     (Tendsto (fun n : ℕ => (1 / (n : ℝ)) ^ (1 / (n : ℝ))) atTop (𝓝 1) ∧ ¬ K1 fun n => 1 / (n : ℝ)) ∧
     Tendsto (fun n : ℕ => (1 / (n : ℝ) ^ 2) ^ (1 / (n : ℝ))) atTop (𝓝 1) ∧ K1 fun n => 1 / (n : ℝ) ^ 2 :=
   ⟨fun _ _ => koren, ⟨koren1.2, harm⟩, koren1.1, pser2⟩
@@ -725,8 +729,8 @@ theorem kpot (c : ℝ) (h : 0 ≤ c) : Tendsto (fun n : ℕ => (c ^ n) ^ (1 / (n
   filter_upwards [eventually_ge_atTop 1] with n hn
   rw [one_div]; exact (Real.pow_rpow_inv_natCast h (by omega)).symm
 
-example := (korenski.1 _ _ (fun n => by positivity) (kpot (1 / 2) (by norm_num))).1 (by norm_num)
-example := (korenski.1 _ _ (fun n => by positivity) (kpot 2 (by norm_num))).2 (by norm_num)
+example := (korenski.1 _ _ (fun n _ => pow_nonneg (by norm_num) n) (kpot (1 / 2) (by norm_num))).1 (by norm_num)
+example := (korenski.1 _ _ (fun n _ => pow_nonneg (by norm_num) n) (kpot 2 (by norm_num))).2 (by norm_num)
 
 /-- pomozno -/
 theorem kor_lim : Tendsto (fun n : ℕ => (n : ℝ) / (2 * n + 1)) atTop (𝓝 (1 / 2)) := by
@@ -747,7 +751,7 @@ theorem znane : (∀ q : ℝ, |q| < 1 → K0 fun n => q ^ n) ∧ (∀ p : ℝ, (
   have e : ∀ n : ℕ, 1 ≤ n → (((n : ℝ) / (2 * n + 1)) ^ n) ^ (1 / (n : ℝ)) = n / (2 * n + 1) := fun n hn => by
     rw [one_div]; exact Real.pow_rpow_inv_natCast (by positivity) (by omega)
   refine ⟨fun q h => ⟨_, v0 (hasSum_geometric_of_abs_lt_one h)⟩, fun p => ⟨(pser p).2, fun h k => absurd ((pser p).1 k) (not_lt.2 h)⟩, e, kor_lim, by norm_num, ?_⟩
-  refine (koren (fun n => by positivity) (kor_lim.congr' ?_)).1 (by norm_num)
+  refine (koren (fun n _ => by positivity) (kor_lim.congr' ?_)).1 (by norm_num)
   filter_upwards [eventually_ge_atTop 1] with n hn using (e n hn).symm
 
 example := znane.1 (1 / 2) (by norm_num [abs_lt])
@@ -1062,6 +1066,23 @@ theorem napaka_kvocient : (∀ n : ℕ, 1 ≤ n → (1 / ((n + 1 : ℕ) : ℝ)) 
     Tendsto (fun n : ℕ => (n : ℝ) / (n + 1)) atTop (𝓝 1) ∧ ¬ K1 fun n => 1 / (n : ℝ) := ⟨hkv, hl, harm⟩
 
 example := napaka_kvocient.1 1 le_rfl
+
+/-- Zadošča limita kvocienta q < 1 ali skupna meja r < 1 za vse dovolj velike n.
+trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#kvocient-r
+besedilo: »Kriterij zahteva limito $q < 1$ (ali vsaj $\frac{a_{n+1}}{a_n} \le r$ za isti $r < 1$ pri vseh velikih $n$).« -/
+theorem kvocient_r {a : ℕ → ℝ} (h0 : ∀ n ≥ 1, 0 < a n) : (∀ q < 1, Tendsto (fun n => a (n + 1) / a n) atTop (𝓝 q) → K1 a) ∧
+    ∀ r < 1, (∀ᶠ n in atTop, a (n + 1) / a n ≤ r) → K1 a := by
+  refine ⟨fun q hq h => (kv h0 h).1 hq, fun r hr h => ?_⟩
+  have s : Summable a := summable_of_ratio_norm_eventually_le (r := r) hr (by
+    filter_upwards [h, eventually_ge_atTop 1] with n hn h1
+    have p := h0 n h1
+    rw [Real.norm_of_nonneg (h0 _ (by omega)).le, Real.norm_of_nonneg p.le]
+    exact (div_le_iff₀ p).1 hn)
+  exact ⟨_, ((summable_nat_add_iff 1).2 s).hasSum.tendsto_sum_nat⟩
+
+example := (kvocient_r (a := fun n => (1 / 2 : ℝ) ^ n) fun n _ => by positivity).1 (1 / 2) (by norm_num) (pot2 (1 / 2) (by norm_num)).2
+example := (kvocient_r (a := fun n => (1 / 2 : ℝ) ^ n) fun n _ => by positivity).2 (3 / 4) (by norm_num)
+  (((pot2 (1 / 2) (by norm_num)).2.eventually_lt_const (by norm_num : (1 / 2 : ℝ) < 3 / 4)).mono fun _ h => h.le)
 
 /-- q = 1 pri obeh vrstah.
 trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#napaka-ena
@@ -1836,10 +1857,11 @@ theorem kviz_igra_vedno : V1 (fun n => 10 / (2 : ℝ) ^ n) 10 := deset
 /-- Vsaka izbira predznakov: absolutna konvergenca, vsaka preureditev ima isto vsoto.
 trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#kviz-igra
 besedilo: »$\sum |a_n| = \sum \frac{10}{2^n} = 10$ konvergira, zato ima vsaka preureditev isto vsoto (Dirichlet).« -/
-theorem kviz_igra {a : ℕ → ℝ} (h : ∀ n, |a n| = 10 / (2 : ℝ) ^ n) : V1 (fun n => |a n|) 10 ∧ AK a ∧ ∃ S, V1 a S ∧ ∀ σ : ℕ ≃ ℕ, V0 (fun j => a (σ j + 1)) S := by
-  have k : V1 (fun n => |a n|) 10 := by rw [funext h]; exact deset
+theorem kviz_igra {a : ℕ → ℝ} (h : ∀ n ≥ 1, |a n| = 10 / (2 : ℝ) ^ n) : V1 (fun n => |a n|) 10 ∧ AK a ∧ ∃ S, V1 a S ∧ ∀ σ : ℕ ≃ ℕ, V0 (fun j => a (σ j + 1)) S := by
+  have k : V1 (fun n => |a n|) 10 := deset.congr fun m => Finset.sum_congr rfl fun j _ => (h _ (by omega)).symm
   exact ⟨k, ⟨10, k⟩, bolj_dirichlet ⟨10, k⟩⟩
 
-example := kviz_igra (a := fun n => 10 / (2 : ℝ) ^ n) (fun n => abs_of_nonneg (by positivity))
+example := kviz_igra (a := fun n => (-1) ^ n * (10 / (2 : ℝ) ^ n)) fun n _ => by
+  rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_of_nonneg (by positivity)]
 
 end Evklid.Lekcije.UNI_UPFAMNIT_ANA1.AbsolutnaInPogojnaKonvergenca

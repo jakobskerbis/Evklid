@@ -6,8 +6,8 @@ Model: V je poljuben vektorski prostor nad ℝ (`Module ℝ V`), ℝⁿ so funkc
 `Polynomial.degreeLE ℝ n`, dimenzija je `Module.finrank`, neodvisnost je `LinearIndependent`. Število prostih spremenljivk
 sistema A x = 0 z n neznankami je n − rang A. »V isti ravnini skozi izhodišče« pomeni dimenzija ogrinjače ≤ 2. Enote (m) so
 izpuščene.
-Ni v Leanu: zgodba in zgodovina, premik drona in žog kot opis, Gaussova eliminacija kot postopek (dokazane so vrstice, ki
-jih da), korak za korakom po skici dokaza leme o zamenjavi (lema sama je dokazana), tabela podprostorov v ℝ³, neskončnorazsežni
+Ni v Leanu: zgodba in zgodovina, premik drona in žog kot opis, Gaussova eliminacija kot postopek (dokazano je, kaj da vsaka
+stopničasta matrika, ki jo dobimo z obrnljivo matriko vrstičnih operacij), korak za korakom po skici dokaza leme o zamenjavi (lema sama je dokazana), tabela podprostorov v ℝ³, neskončnorazsežni
 prostori kot primer, risbe, vrstice, ki naštevajo, kaj znati za izpit.
 -/
 module
@@ -318,6 +318,25 @@ theorem preverjanje {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (B : Matrix (Fi
   ⟨stolpci A, by rw [Matrix.linearIndependent_col_iff_isUnit, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]⟩
 
 example := (preverjanje (1 : Matrix (Fin 2) (Fin 2) ℝ) 1).1.mp ((stolpci 1).mpr fun a h => by simpa using h) 0 (by simp)
+
+/-- Dva vektorja sta odvisna natanko takrat, ko sta vzporedna (eden je večkratnik drugega); trije natanko takrat, ko ležijo v isti ravnini skozi izhodišče.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#geometrijska-slika
+besedilo: »Geometrijska slika v $\mathbb{R}^3$: dva vektorja sta odvisna natanko takrat, ko sta vzporedna. Trije vektorji so odvisni natanko takrat, ko ležijo v isti ravnini skozi izhodišče.« -/
+theorem geometrijska_slika (u v w : Fin 3 → ℝ) :
+    (¬ LinearIndependent ℝ ![u, v] ↔ u = 0 ∨ ∃ t : ℝ, v = t • u) ∧
+    (¬ LinearIndependent ℝ ![u, v, w] ↔ Module.finrank ℝ (Submodule.span ℝ (Set.range ![u, v, w])) ≤ 2) := by
+  constructor
+  · rcases eq_or_ne u 0 with rfl | hu
+    · simp only [true_or, iff_true]
+      exact fun h => h.ne_zero 0 rfl
+    · rw [LinearIndependent.pair_iff' hu]
+      push Not
+      exact ⟨fun ⟨a, ha⟩ => Or.inr ⟨a, ha.symm⟩, fun h => ⟨(h.resolve_left hu).choose, (h.resolve_left hu).choose_spec.symm⟩⟩
+  · rw [linearIndependent_iff_card_eq_finrank_span, Fintype.card_fin]
+    have := finrank_range_le_card (R := ℝ) ![u, v, w]
+    rw [Fintype.card_fin] at this
+    unfold Set.finrank at *
+    omega
 
 /-- Pomožno: enoličen zapis v bazi.
 pomozno -/
@@ -728,6 +747,27 @@ example := (primer4_koordinate 2 1 0).1 (by norm_num)
 trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#napaka-ravnina
 besedilo: »ravnina $x - 2y + z = 1$ ne vsebuje $\mathbf{0}$.« -/
 theorem napaka_ravnina : (0 : ℝ × ℝ × ℝ) ∉ W1 ∧ ¬ Podprostor W1 := ⟨primer1_w.2.2, primer1_odgovor.2.1⟩
+
+/-- Presek podprostorov je podprostor, unija pa natanko tedaj, ko je eden vsebovan v drugem.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#unija
+besedilo: »Popravek: presek podprostorov je podprostor, unija pa le, če je eden vsebovan v drugem.« -/
+theorem unija {V : Type*} [AddCommGroup V] [Module ℝ V] (S T : Submodule ℝ V) :
+    Podprostor ((S : Set V) ∩ T) ∧ (Podprostor ((S : Set V) ∪ T) ↔ S ≤ T ∨ T ≤ S) := by
+  refine ⟨⟨S ⊓ T, Submodule.coe_inf⟩, ?_⟩
+  constructor
+  · rintro ⟨W, hW⟩
+    by_contra! h
+    obtain ⟨⟨x, hx, hx'⟩, ⟨y, hy, hy'⟩⟩ := And.intro (IsConcreteLE.not_le_iff_exists.1 h.1) (IsConcreteLE.not_le_iff_exists.1 h.2)
+    have a : x ∈ W := by rw [← SetLike.mem_coe, hW]; exact Or.inl hx
+    have b : y ∈ W := by rw [← SetLike.mem_coe, hW]; exact Or.inr hy
+    have c := W.add_mem a b
+    rw [← SetLike.mem_coe, hW] at c
+    rcases c with c | c
+    · exact hy' (by simpa using S.sub_mem c hx)
+    · exact hx' (by simpa using T.sub_mem c hy)
+  · rintro (h | h)
+    · exact ⟨T, (Set.union_eq_self_of_subset_left h).symm⟩
+    · exact ⟨S, (Set.union_eq_self_of_subset_right h).symm⟩
 
 /-- Pomožno: razsežnost množice rešitev.
 pomozno -/
@@ -1193,6 +1233,125 @@ theorem naloga3_odgovor : ¬ Podprostor MP ∧ Podprostor UP ∧ LinearIndepende
     (Submodule.span ℝ {r1, r2} : Set (Polynomial ℝ)) = UP ∧ Module.finrank ℝ (Submodule.span ℝ {r1, r2}) = 2 ∧
     q = (3 : ℝ) • (Polynomial.X ^ 2 - 1) + (2 : ℝ) • (Polynomial.X ^ 3 - Polynomial.X) :=
   ⟨naloga3_m.2.2.2, naloga3_u.1, UP_baza.1, UP_baza.2, dim_2 UP_baza.1, (naloga3_koordinate 3 2).1.mpr ⟨rfl, rfl⟩⟩
+
+/-! ## Korak za korakom -/
+
+/-- Pomožno: vrstice produkta E · A so v ogrinjači vrstic A.
+pomozno -/
+theorem vrstice_produkta {m k n : ℕ} (E : Matrix (Fin k) (Fin m) ℝ) (A : Matrix (Fin m) (Fin n) ℝ) :
+    Submodule.span ℝ (Set.range (E * A).row) ≤ Submodule.span ℝ (Set.range A.row) := by
+  rw [Submodule.span_le]
+  rintro _ ⟨i, rfl⟩
+  have : (E * A).row i = ∑ j, E i j • A.row j := by
+    ext s; simp [Matrix.row, Matrix.mul_apply, Finset.sum_apply]
+  rw [this]
+  exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
+
+/-- Pomožno: neničelne vrstice stopničaste matrike B so neodvisne in napenjajo ogrinjačo vseh vrstic.
+pomozno -/
+theorem stopnicasta {k n : ℕ} (B : Matrix (Fin k) (Fin n) ℝ) (h : B.IsRowEchelon) :
+    LinearIndependent ℝ (fun i : {i // B i ≠ 0} => B i) ∧
+    Submodule.span ℝ (Set.range fun i : {i // B i ≠ 0} => B i) = Submodule.span ℝ (Set.range B.row) ∧
+    B.rank = Nat.card {i // B i ≠ 0} := by
+  classical
+  have hl : ∀ i, ∃ c : WithTop (Fin n), (∀ j : Fin n, (j : WithTop (Fin n)) < c → B i j = 0) ∧ ∀ d : Fin n, c = d → B i d ≠ 0 := by
+    intro i
+    by_cases h0 : B i = 0
+    · exact ⟨⊤, fun j _ => by rw [h0]; rfl, fun d hd => absurd hd (WithTop.top_ne_coe)⟩
+    · obtain ⟨c, hc1, hc2⟩ := Matrix.row_ne_zero_iff_exists_isLeadingEntry.mp h0
+      exact ⟨c, fun j hj => hc1 j (WithTop.coe_lt_coe.mp hj), fun d hd => by rw [← WithTop.coe_injective hd]; exact hc2⟩
+  choose l hl using hl
+  have hp : B.IsPivotedBy l := ⟨h, hl⟩
+  have hr : B.rank = Nat.card {i // B i ≠ 0} := by
+    rw [hp.rank_eq, Nat.card_eq_fintype_card, Fintype.card_subtype]
+    congr 1
+    ext i; simp only [Finset.mem_filter, ne_eq, hp.eq_top_iff]
+  have hs : Submodule.span ℝ (Set.range fun i : {i // B i ≠ 0} => B i) = Submodule.span ℝ (Set.range B.row) := by
+    refine le_antisymm (Submodule.span_mono ?_) (Submodule.span_le.2 ?_)
+    · rintro _ ⟨i, rfl⟩; exact ⟨i, rfl⟩
+    · rintro _ ⟨i, rfl⟩
+      by_cases h0 : B i = 0
+      · change B i ∈ _; rw [h0]; exact Submodule.zero_mem _
+      · exact Submodule.subset_span ⟨⟨i, h0⟩, rfl⟩
+  refine ⟨?_, hs, hr⟩
+  rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, hs, ← Matrix.rank_eq_finrank_span_row, hr, Nat.card_eq_fintype_card]
+
+/-- Vrstične operacije so množenje z obrnljivo matriko E z leve; ogrinjače vrstic ne spremenijo.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#postopek-ogrinjaca
+besedilo: »Vrstične operacije ne spremenijo ogrinjače vrstic.« -/
+theorem postopek_ogrinjaca {k n : ℕ} (E : Matrix (Fin k) (Fin k) ℝ) (A : Matrix (Fin k) (Fin n) ℝ) (hE : E.det ≠ 0) :
+    Submodule.span ℝ (Set.range (E * A).row) = Submodule.span ℝ (Set.range A.row) := by
+  refine le_antisymm (vrstice_produkta E A) ?_
+  have := vrstice_produkta E⁻¹ (E * A)
+  rwa [Matrix.nonsing_inv_mul_cancel_left _ _ (Ne.isUnit hE)] at this
+
+/-- Pomožno: matrika vrstičnih operacij E za d₁, d₂, d₃ in stopničasta oblika.
+pomozno -/
+theorem p2_stopnice : (!![1, 0, 0; -2, 1, 0; 1, -1, 1] : Matrix (Fin 3) (Fin 3) ℝ).det ≠ 0 ∧
+    !![1, 0, 0; -2, 1, 0; 1, -1, 1] * Matrix.of ![d1, d2, d3] = !![1, 2, 1; 0, -3, -2; 0, 0, 0] ∧
+    (!![1, 2, 1; 0, -3, -2; 0, 0, 0] : Matrix (Fin 3) (Fin 3) ℝ).IsRowEchelon := by
+  refine ⟨by simp [Matrix.det_fin_three], ?_, ?_⟩
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, d1, d2, d3] <;> norm_num
+  · intro i j hij c hc
+    fin_cases i <;> fin_cases j <;> try exact absurd hij (by decide)
+    all_goals fin_cases c <;> first | rfl | exact absurd (hc 0 (by decide)) (by simp)
+
+example := postopek_ogrinjaca (!![1, 0, 0; -2, 1, 0; 1, -1, 1]) (Matrix.of ![d1, d2, d3]) p2_stopnice.1
+
+/-- Rang je število neničelnih vrstic stopničaste oblike in razsežnost ogrinjače vektorjev.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#postopek-rang
+besedilo: »Preštej neničelne vrstice. To število je **rang** in je enako $\dim \mathcal{L}\{v_1, \ldots, v_k\}$.« -/
+theorem postopek_rang {k n : ℕ} (v : Fin k → Fin n → ℝ) (E : Matrix (Fin k) (Fin k) ℝ) (hE : E.det ≠ 0)
+    (hB : (E * Matrix.of v).IsRowEchelon) : Nat.card {i // (E * Matrix.of v) i ≠ 0} = (Matrix.of v).rank ∧
+    (Matrix.of v).rank = Module.finrank ℝ (Submodule.span ℝ (Set.range v)) := by
+  have h : (Matrix.of v).rank = Module.finrank ℝ (Submodule.span ℝ (Set.range v)) := (Matrix.of v).rank_eq_finrank_span_row
+  refine ⟨?_, h⟩
+  rw [← (stopnicasta _ hB).2.2, Matrix.rank_eq_finrank_span_row, postopek_ogrinjaca E _ hE, h]; rfl
+
+example := postopek_rang (![d1, d2, d3]) (!![1, 0, 0; -2, 1, 0; 1, -1, 1]) p2_stopnice.1 (by rw [p2_stopnice.2.1]; exact p2_stopnice.2.2)
+
+/-- Vektorji so neodvisni natanko tedaj, ko je rang enak k, sicer je manjši.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#postopek-neodvisnost
+besedilo: »Če je rang enak $k$, so vektorji neodvisni. Če je manjši, so odvisni.« -/
+theorem postopek_neodvisnost {k n : ℕ} (v : Fin k → Fin n → ℝ) : (LinearIndependent ℝ v ↔ (Matrix.of v).rank = k) ∧
+    (¬ LinearIndependent ℝ v ↔ (Matrix.of v).rank < k) := by
+  have h : LinearIndependent ℝ v ↔ (Matrix.of v).rank = k := by
+    rw [linearIndependent_iff_card_eq_finrank_span, Fintype.card_fin, Matrix.rank_eq_finrank_span_row, eq_comm]; rfl
+  refine ⟨h, ?_⟩
+  have := (Matrix.of v).rank_le_height
+  rw [h]; omega
+
+/-- Neničelne vrstice stopničaste oblike so neodvisne in napenjajo ogrinjačo danih vektorjev.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#postopek-baza
+besedilo: »Neničelne vrstice stopničaste oblike so baza ogrinjače.« -/
+theorem postopek_baza {k n : ℕ} (v : Fin k → Fin n → ℝ) (E : Matrix (Fin k) (Fin k) ℝ) (hE : E.det ≠ 0)
+    (hB : (E * Matrix.of v).IsRowEchelon) : LinearIndependent ℝ (fun i : {i // (E * Matrix.of v) i ≠ 0} => (E * Matrix.of v) i) ∧
+    Submodule.span ℝ (Set.range fun i : {i // (E * Matrix.of v) i ≠ 0} => (E * Matrix.of v) i) = Submodule.span ℝ (Set.range v) :=
+  ⟨(stopnicasta _ hB).1, (stopnicasta _ hB).2.1.trans (postopek_ogrinjaca E _ hE)⟩
+
+example := postopek_baza (![d1, d2, d3]) (!![1, 0, 0; -2, 1, 0; 1, -1, 1]) p2_stopnice.1 (by rw [p2_stopnice.2.1]; exact p2_stopnice.2.2)
+
+/-- Postopek za primer 2.
+trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#postopek-primer-2
+besedilo: »Za primer 2: iz vrstic $(1,2,1)$, $(2,1,0)$, $(1,-1,-1)$ z $V_2 - 2V_1$ in $V_3 - V_1$ dobimo $(0,-3,-2)$ in $(0,-3,-2)$. Po odštetju je tretja vrstica ničelna. Rang je $2$, vektorji so odvisni, ogrinjača je ravnina z bazo $(1,2,1)$, $(0,-3,-2)$.« -/
+theorem postopek_primer2 : d2 - (2 : ℝ) • d1 = ![0, -3, -2] ∧ d3 - d1 = ![0, -3, -2] ∧ (d3 - d1) - (d2 - (2 : ℝ) • d1) = 0 ∧
+    (Matrix.of ![d1, d2, d3]).rank = 2 ∧ ¬ LinearIndependent ℝ ![d1, d2, d3] ∧ LinearIndependent ℝ ![d1, ![0, -3, -2]] ∧
+    Submodule.span ℝ {d1, ![0, -3, -2]} = Submodule.span ℝ {d1, d2, d3} ∧ Module.finrank ℝ (Submodule.span ℝ {d1, d2, d3}) = 2 := by
+  have h1 : d2 - (2 : ℝ) • d1 = ![0, -3, -2] := by ext i; fin_cases i <;> norm_num [d1, d2]
+  have h2 : d3 - d1 = ![0, -3, -2] := by ext i; fin_cases i <;> norm_num [d1, d3]
+  have hd := primer2_odgovor.2.2.2.2.2.1
+  refine ⟨h1, h2, by rw [h1, h2, sub_self], ?_, primer2_odgovor.1, ?_, le_antisymm (Submodule.span_le.2 ?_) (Submodule.span_le.2 ?_), hd⟩
+  · rw [(postopek_rang ![d1, d2, d3] _ p2_stopnice.1 (by rw [p2_stopnice.2.1]; exact p2_stopnice.2.2)).2, obseg_3, hd]
+  · rw [LinearIndependent.pair_iff]; intro s t h
+    have h0 := congrFun h 0; have h3 := congrFun h 1
+    norm_num [d1] at h0 h3; constructor <;> linarith
+  · rintro x (rfl | rfl)
+    · exact Submodule.subset_span (by simp)
+    · rw [← h2]; exact Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.subset_span (by simp))
+  · rintro x (rfl | rfl | rfl)
+    · exact Submodule.subset_span (by simp)
+    · exact Submodule.mem_span_pair.2 ⟨2, 1, by rw [← h1]; module⟩
+    · exact Submodule.mem_span_pair.2 ⟨1, 1, by rw [← h2]; module⟩
 
 /-! ## Bolj natančno -/
 

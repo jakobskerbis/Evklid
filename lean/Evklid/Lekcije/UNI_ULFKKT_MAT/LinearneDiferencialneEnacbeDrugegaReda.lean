@@ -7,7 +7,7 @@ povezana množica (`IsOpen I`, `IsPreconnected I`). Wronskijeva determinanta je 
 zaokrožena števila so dokazana kot meje.
 Ni v Leanu: zgodbe in uporaba v stroki (spektroskopija, QCM, RLC, regulacija), risbe, navodila; obstoj rešitve pri splošnih zveznih p, q, f
 (v tej obliki ga v Mathlibu ni; enoličnost je dokazana), splošno pravilo nastavka x^k za poljubne polinome in enačbe višjega reda (dokazani so
-primeri), da rešitve y'' + 5y' + y = 0 osi ne sekajo neskončnokrat (dokazana je njihova oblika C₁e^(lx) + C₂e^(mx)), opisi dušenja (»najhitrejša vrnitev«, »lezenje«) in resonanca pri šibkem dušenju.
+primeri), da je prostor rešitev homogene enačbe dvorazsežen (sledilo bi iz obstoja; dokazano je, da rešitvi z W ≠ 0 razpenjata vse rešitve), opisi dušenja (»najhitrejša vrnitev«, »lezenje«) in resonanca pri šibkem dušenju.
 -/
 module
 
@@ -297,6 +297,21 @@ theorem zgradba {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) {p q : ℝ
 example := (zgradba isOpen_univ isPreconnected_univ continuousOn_const continuousOn_const (r_exp (a := 0) (b := -1) (l := 1) (by norm_num))
   (r_exp (a := 0) (b := -1) (l := -1) (by norm_num)) (mem_univ 0)).2.2 (by norm_num)
 
+/-- Neodvisnost rešitev je natanko W(x₀) ≠ 0.
+pomozno -/
+theorem neodvisni_iff {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) {p q : ℝ → ℝ} (hp : ContinuousOn p I) (hq : ContinuousOn q I)
+    {u u₁ v v₁ : ℝ → ℝ} (hu : Res2 p q (fun _ => 0) I u u₁) (hv : Res2 p q (fun _ => 0) I v v₁) {x₀ : ℝ} (h0 : x₀ ∈ I) :
+    (∀ C₁ C₂ : ℝ, (∀ x ∈ I, C₁ * u x + C₂ * v x = 0) → C₁ = 0 ∧ C₂ = 0) ↔ u x₀ * v₁ x₀ - u₁ x₀ * v x₀ ≠ 0 := by
+  refine ⟨fun h hW => ?_, fun hW => ((zgradba hI hc hp hq hu hv h0).2.2 hW).1⟩
+  have k : ∀ A B : ℝ, A * u x₀ + B * v x₀ = 0 → A * u₁ x₀ + B * v₁ x₀ = 0 → A = 0 ∧ B = 0 := fun A B e1 e2 =>
+    h A B fun x hx => (nicla hI hc hp hq (superpozicija hu hv A B) h0 e1 e2 x hx).1
+  obtain ⟨a1, a2⟩ := k (v x₀) (-u x₀) (by ring) (by linarith)
+  obtain ⟨b1, b2⟩ := k (v₁ x₀) (-u₁ x₀) (by linarith) (by ring)
+  exact one_ne_zero (k 1 0 (by rw [a1, neg_eq_zero.1 a2]; ring) (by rw [b1, neg_eq_zero.1 b2]; ring)).1
+
+example := (neodvisni_iff isOpen_univ isPreconnected_univ continuousOn_const continuousOn_const (r_exp (a := 0) (b := -1) (l := 1) (by norm_num))
+  (r_exp (a := 0) (b := -1) (l := -1) (by norm_num)) (mem_univ 0)).2 (by norm_num)
+
 /-- Karakteristična enačba: e^(λx) je rešitev natanko tedaj, ko je λ² + aλ + b = 0.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#karakteristicna
 besedilo: »poskusimo z $y = e^{\lambda x}$. Ker je $y' = \lambda e^{\lambda x}$ in $y'' = \lambda^2 e^{\lambda x}$, dobimo $(\lambda^2 + a\lambda + b)\, e^{\lambda x} = 0$. Eksponentna funkcija ni nikoli nič, zato mora veljati **karakteristična enačba**« -/
@@ -382,24 +397,103 @@ theorem nihanje (y y₁ : ℝ → ℝ) : R 1 5 (fun _ => 0) y y₁ ↔ ∃ C₁ 
     y₁ x = exp (-1 / 2 * x) * ((-1 / 2 * C₁ + √19 / 2 * C₂) * cos (√19 / 2 * x) + (-1 / 2 * C₂ - √19 / 2 * C₁) * sin (√19 / 2 * x)) :=
   s_kompl (by norm_num) (by have := sq_sqrt (show (0 : ℝ) ≤ 19 by norm_num); linear_combination (-1 / 4) * this) (by positivity) y y₁
 
-/-- Diskriminanti 1 − 20 < 0 in 25 − 4 > 0; prve rešitve so dušena nihanja, druge vsote dveh padajočih eksponentnih funkcij.
+/-- Pri D < 0 vsaka rešitev seka os poljubno daleč.
+pomozno -/
+theorem neskoncno_nicel {α β : ℝ} (hβ : 0 < β) (C₁ C₂ N : ℝ) : ∃ x > N, exp (α * x) * (C₁ * cos (β * x) + C₂ * sin (β * x)) = 0 := by
+  set g : ℝ → ℝ := fun x => C₁ * cos (β * x) + C₂ * sin (β * x) with hg
+  have hs : g (N + 1 + π / β) = -g (N + 1) := by
+    have e : β * (N + 1 + π / β) = β * (N + 1) + π := by field_simp
+    simp only [hg, e, cos_add_pi, sin_add_pi]; ring
+  have hc : ContinuousOn g (uIcc (N + 1) (N + 1 + π / β)) := by fun_prop
+  have h0 : (0 : ℝ) ∈ uIcc (g (N + 1)) (g (N + 1 + π / β)) := by
+    rw [hs, mem_uIcc]; rcases le_total 0 (g (N + 1)) with h | h
+    · right; constructor <;> linarith
+    · left; constructor <;> linarith
+  obtain ⟨x, hx, h⟩ := intermediate_value_uIcc hc h0
+  rw [uIcc_of_le (by have := div_pos pi_pos hβ; linarith)] at hx
+  exact ⟨x, by linarith [hx.1], by simp only [hg] at h; rw [h, mul_zero]⟩
+
+example := neskoncno_nicel (α := -1 / 2) (β := 2) two_pos 1 1 100
+
+/-- Pri D > 0 ima neničelna rešitev največ eno ničlo.
+pomozno -/
+theorem najvec_ena {l m C₁ C₂ x z : ℝ} (hlm : l ≠ m) (hC : (C₁, C₂) ≠ (0, 0)) (hx : C₁ * exp (l * x) + C₂ * exp (m * x) = 0)
+    (hz : C₁ * exp (l * z) + C₂ * exp (m * z) = 0) : x = z := by
+  have key : ∀ t, C₁ * exp (l * t) + C₂ * exp (m * t) = 0 → C₁ * exp ((l - m) * t) = -C₂ := fun t ht => by
+    refine mul_right_cancel₀ (exp_pos (m * t)).ne' ?_
+    rw [mul_assoc, ← exp_add, show (l - m) * t + m * t = l * t by ring]; linarith
+  have h1 := key x hx
+  have h2 := key z hz
+  have hC1 : C₁ ≠ 0 := by
+    rintro rfl
+    exact hC (by simp at h1; simp [h1])
+  exact mul_left_cancel₀ (sub_ne_zero.2 hlm) (exp_injective (mul_left_cancel₀ hC1 (h1.trans h2.symm)))
+
+example := najvec_ena (l := 1) (m := 0) (C₁ := 1) (C₂ := -1) (x := 0) (z := 0) one_ne_zero (by simp) (by norm_num) (by norm_num)
+
+/-- Rešitve y'' + y' + 5y = 0 sekajo os neskončnokrat, neničelne rešitve y'' + 5y' + y = 0 največ enkrat.
+pomozno -/
+theorem prva_da_druga_ne (y y₁ : ℝ → ℝ) : (R 1 5 (fun _ => 0) y y₁ → ∀ N : ℝ, ∃ x > N, y x = 0) ∧
+    (R 5 1 (fun _ => 0) y y₁ → (∃ t, y t ≠ 0) → ∀ x z, y x = 0 → y z = 0 → x = z) := by
+  constructor
+  · intro h N
+    obtain ⟨A, B, e⟩ := (s_kompl (α := -1 / 2) (β := √19 / 2) (by norm_num) (by rw [div_pow, div_pow, sq_sqrt (by norm_num)]; norm_num)
+      (by positivity) y y₁).1 h
+    obtain ⟨x, hx, h0⟩ := neskoncno_nicel (α := -1 / 2) (β := √19 / 2) (by positivity) A B N
+    exact ⟨x, hx, (e x).1.trans h0⟩
+  · intro h ⟨t, ht⟩ x z hx hz
+    have s : √21 ^ 2 = 21 := sq_sqrt (by norm_num)
+    have p : 0 < √21 := by positivity
+    obtain ⟨A, B, e⟩ := (s_realni (l := (-5 + √21) / 2) (m := (-5 - √21) / 2) (by linear_combination s / 4) (by linear_combination s / 4)
+      (by intro h; linarith) y y₁).1 h
+    refine najvec_ena (l := (-5 + √21) / 2) (m := (-5 - √21) / 2) (C₁ := A) (C₂ := B) (by intro h; linarith) ?_ ((e x).1 ▸ hx) ((e z).1 ▸ hz)
+    intro hC
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj hC
+    exact ht (by simp [(e t).1])
+
+example := (prva_da_druga_ne _ _).1 ((nihanje _ _).2 ⟨1, 0, fun _ => ⟨rfl, rfl⟩⟩)
+
+/-- Zaporedni ničli rešitve z ničlama α ± iβ sta natanko π/β narazen: če je x ničla, so vse ničle x + kπ/β.
+pomozno -/
+theorem razmik_nicel {α β C₁ C₂ x : ℝ} (hβ : 0 < β) (hC : (C₁, C₂) ≠ (0, 0)) (h : exp (α * x) * (C₁ * cos (β * x) + C₂ * sin (β * x)) = 0) (z : ℝ) :
+    exp (α * z) * (C₁ * cos (β * z) + C₂ * sin (β * z)) = 0 ↔ ∃ k : ℤ, z = x + k * (π / β) := by
+  have h1 := (mul_eq_zero.1 h).resolve_left (exp_pos _).ne'
+  have c1 := sin_sq_add_cos_sq (β * x)
+  have hr : C₁ * sin (β * x) - C₂ * cos (β * x) ≠ 0 := fun h2 => hC (Prod.ext
+    (by linear_combination cos (β * x) * h1 + sin (β * x) * h2 - C₁ * c1) (by linear_combination sin (β * x) * h1 - cos (β * x) * h2 - C₂ * c1))
+  have e : C₁ * cos (β * z) + C₂ * sin (β * z) = -(C₁ * sin (β * x) - C₂ * cos (β * x)) * sin (β * (z - x)) := by
+    rw [show β * (z - x) = β * z - β * x by ring, sin_sub]
+    linear_combination (cos (β * z) * cos (β * x) + sin (β * z) * sin (β * x)) * h1 - (C₁ * cos (β * z) + C₂ * sin (β * z)) * c1
+  rw [mul_eq_zero, or_iff_right (exp_pos _).ne', e, mul_eq_zero, or_iff_right (neg_ne_zero.2 hr), sin_eq_zero_iff]
+  refine exists_congr fun k => ⟨fun hk => ?_, fun hk => ?_⟩
+  · have : z - x = k * π / β := by rw [eq_div_iff hβ.ne', hk]; ring
+    rw [← mul_div_assoc]; linarith
+  · rw [hk]; field_simp; ring
+
+example := (razmik_nicel (α := -2) (β := 3) (C₁ := 0) (C₂ := 1) (x := 0) three_pos (by simp) (by simp) (π / 3)).2 ⟨1, by simp⟩
+
+/-- Diskriminanti 1 − 20 < 0 in 25 − 4 > 0; prve rešitve so dušena nihanja, druge vsote dveh padajočih eksponentnih funkcij. Prve sekajo os poljubno daleč, druge (neničelne) največ enkrat.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#nihanje-diskriminanta
-besedilo: »$D = 1 - 20 < 0$, ničli sta kompleksni, rešitve so dušena nihanja. Druga ne: $D = 25 - 4 > 0$« -/
+besedilo: »Prva da: $D = 1 - 20 < 0$, ničli sta kompleksni, rešitve so dušena nihanja. Druga ne: $D = 25 - 4 > 0$, ničli sta realni, rešitve so vsote dveh eksponentnih funkcij.« -/
 theorem nihanje_diskriminanta : (1 : ℝ) ^ 2 - 4 * 5 = 1 - 20 ∧ (1 : ℝ) - 20 < 0 ∧ (5 : ℝ) ^ 2 - 4 * 1 = 25 - 4 ∧ (25 : ℝ) - 4 > 0 ∧
     (∀ l : ℝ, l ^ 2 + 1 * l + 5 ≠ 0) ∧
     (∀ y y₁ : ℝ → ℝ, R 1 5 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x,
       y x = exp (-1 / 2 * x) * (C₁ * cos (√19 / 2 * x) + C₂ * sin (√19 / 2 * x)) ∧
       y₁ x = exp (-1 / 2 * x) * ((-1 / 2 * C₁ + √19 / 2 * C₂) * cos (√19 / 2 * x) + (-1 / 2 * C₂ - √19 / 2 * C₁) * sin (√19 / 2 * x))) ∧
-    ∃ l m : ℝ, l ≠ m ∧ l ^ 2 + 5 * l + 1 = 0 ∧ m ^ 2 + 5 * m + 1 = 0 ∧
+    (∃ l m : ℝ, l ≠ m ∧ l ^ 2 + 5 * l + 1 = 0 ∧ m ^ 2 + 5 * m + 1 = 0 ∧
       ∀ y y₁ : ℝ → ℝ, R 5 1 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x, y x = C₁ * exp (l * x) + C₂ * exp (m * x) ∧
-        y₁ x = C₁ * (l * exp (l * x)) + C₂ * (m * exp (m * x)) := by
+        y₁ x = C₁ * (l * exp (l * x)) + C₂ * (m * exp (m * x))) ∧
+    ∀ y y₁ : ℝ → ℝ, (R 1 5 (fun _ => 0) y y₁ → ∀ N : ℝ, ∃ x > N, y x = 0) ∧
+      (R 5 1 (fun _ => 0) y y₁ → (∃ t, y t ≠ 0) → ∀ x z, y x = 0 → y z = 0 → x = z) := by
   have h : √21 ^ 2 = 21 := sq_sqrt (by norm_num)
   have h0 : 0 < √21 := by positivity
   have h1 : (-5 + √21) / 2 ≠ (-5 - √21) / 2 := by intro h; linarith
   have h2 : ((-5 + √21) / 2) ^ 2 + 5 * ((-5 + √21) / 2) + 1 = 0 := by linear_combination h / 4
   have h3 : ((-5 - √21) / 2) ^ 2 + 5 * ((-5 - √21) / 2) + 1 = 0 := by linear_combination h / 4
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun l => by nlinarith [sq_nonneg (l + 1 / 2)], nihanje,
-    (-5 + √21) / 2, (-5 - √21) / 2, h1, h2, h3, s_realni h2 h3 h1⟩
+    ⟨(-5 + √21) / 2, (-5 - √21) / 2, h1, h2, h3, s_realni h2 h3 h1⟩, prva_da_druga_ne⟩
+
+example := (nihanje_diskriminanta.2.2.2.2.2.2.2 _ _).1 ((nihanje _ _).2 ⟨1, 0, fun _ => ⟨rfl, rfl⟩⟩)
 
 /-- Zgradba nehomogene enačbe: razlika dveh rešitev reši homogeno, vsota y_h + y_p nehomogeno.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#nehomogena
@@ -886,20 +980,22 @@ theorem kk_korak9 (y y₁ : ℝ → ℝ) : (R 2 1 (fun x => 3 * x + 1) y y₁ �
 
 /-- Abelova formula in neodvisnost.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#abelova-formula
-besedilo: »Za rešitvi $y_1$, $y_2$ homogene enačbe velja $W' = y_1y_2'' - y_1''y_2 = -p\,W$, zato je po **Abelovi formuli** $W(x) = W(x_0)\, e^{-\int_{x_0}^x p(t)\, dt}$. Wronskijeva determinanta je torej bodisi povsod enaka nič bodisi nikjer« -/
+besedilo: »Za rešitvi $y_1$, $y_2$ homogene enačbe velja $W' = y_1y_2'' - y_1''y_2 = -p\,W$, zato je po **Abelovi formuli** $W(x) = W(x_0)\, e^{-\int_{x_0}^x p(t)\, dt}$. Wronskijeva determinanta je torej bodisi povsod enaka nič bodisi nikjer, in rešitvi sta neodvisni natanko tedaj, ko je $W(x_0) \neq 0$ v vsaj eni točki $x_0$.« -/
 theorem abelova_formula {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) {p q : ℝ → ℝ} (hp : ContinuousOn p I)
     {u u₁ v v₁ : ℝ → ℝ} (hu : Res2 p q (fun _ => 0) I u u₁) (hv : Res2 p q (fun _ => 0) I v v₁) {x₀ : ℝ} (h0 : x₀ ∈ I) :
     (∀ x ∈ I, HasDerivAt (fun x => u x * v₁ x - u₁ x * v x) (-p x * (u x * v₁ x - u₁ x * v x)) x) ∧
     (∀ x ∈ I, u x * v₁ x - u₁ x * v x = (u x₀ * v₁ x₀ - u₁ x₀ * v x₀) * exp (-∫ t in x₀..x, p t)) ∧
-    ((∀ x ∈ I, u x * v₁ x - u₁ x * v x = 0) ∨ ∀ x ∈ I, u x * v₁ x - u₁ x * v x ≠ 0) := by
+    ((∀ x ∈ I, u x * v₁ x - u₁ x * v x = 0) ∨ ∀ x ∈ I, u x * v₁ x - u₁ x * v x ≠ 0) ∧
+    (ContinuousOn q I → ((∀ C₁ C₂ : ℝ, (∀ x ∈ I, C₁ * u x + C₂ * v x = 0) → C₁ = 0 ∧ C₂ = 0) ↔ ∃ x ∈ I, u x * v₁ x - u₁ x * v x ≠ 0)) := by
   have hA := abel hI hc hp hu hv h0
-  refine ⟨hA.1, hA.2, ?_⟩
+  refine ⟨hA.1, hA.2, ?_, fun hq => ⟨fun h => ⟨x₀, h0, (neodvisni_iff hI hc hp hq hu hv h0).1 h⟩,
+    fun ⟨x, hx, h⟩ => (neodvisni_iff hI hc hp hq hu hv hx).2 h⟩⟩
   by_cases hW : u x₀ * v₁ x₀ - u₁ x₀ * v x₀ = 0
   · left; intro x hx; rw [hA.2 x hx, hW, zero_mul]
   · right; intro x hx; rw [hA.2 x hx]; exact mul_ne_zero hW (exp_pos _).ne'
 
-example := abelova_formula isOpen_univ isPreconnected_univ continuousOn_const (r_exp (a := 0) (b := -1) (l := 1) (by norm_num))
-  (r_exp (a := 0) (b := -1) (l := -1) (by norm_num)) (mem_univ 0)
+example := (abelova_formula isOpen_univ isPreconnected_univ continuousOn_const (r_exp (a := 0) (b := -1) (l := 1) (by norm_num))
+  (r_exp (a := 0) (b := -1) (l := -1) (by norm_num)) (mem_univ 0)).2.2.2 continuousOn_const
 
 /-- Variacija konstant: C₁' in C₂' sta rešitvi sistema z determinanto W ≠ 0.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#variacija-konstant
@@ -915,6 +1011,70 @@ theorem variacija_konstant {y₁ y₂ y₁' y₂' f c d : ℝ} (hW : y₁ * y₂
     constructor <;> rw [← neg_div, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hW] <;> ring
 
 example := variacija_konstant (y₁ := 1) (y₂ := 0) (y₁' := 0) (y₂' := 1) (f := 1) (c := 0) (d := 1) (by norm_num)
+
+/-- Variacija konstant: C₁' = −y₂f/W, C₂' = y₁f/W da rešitev nehomogene enačbe.
+pomozno -/
+theorem variacija_splosno {p q f : ℝ → ℝ} {I : Set ℝ} {u u₁ v v₁ C₁ C₂ : ℝ → ℝ} (hu : Res2 p q (fun _ => 0) I u u₁)
+    (hv : Res2 p q (fun _ => 0) I v v₁) (hW : ∀ x ∈ I, u x * v₁ x - u₁ x * v x ≠ 0)
+    (h1 : ∀ x ∈ I, HasDerivAt C₁ (-(v x * f x) / (u x * v₁ x - u₁ x * v x)) x)
+    (h2 : ∀ x ∈ I, HasDerivAt C₂ (u x * f x / (u x * v₁ x - u₁ x * v x)) x) :
+    Res2 p q f I (fun x => C₁ x * u x + C₂ x * v x) (fun x => C₁ x * u₁ x + C₂ x * v₁ x) := fun x hx => by
+  have w := hW x hx
+  refine ⟨(((h1 x hx).mul (hu x hx).1).add ((h2 x hx).mul (hv x hx).1)).congr_deriv ?_,
+    (((h1 x hx).mul (hu x hx).2).add ((h2 x hx).mul (hv x hx).2)).congr_deriv ?_⟩
+  · field_simp; ring
+  · have e : -(v x * f x) / (u x * v₁ x - u₁ x * v x) * u₁ x + u x * f x / (u x * v₁ x - u₁ x * v x) * v₁ x = f x := by
+      rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff w]; ring
+    linear_combination e
+
+example := variacija_splosno (p := fun _ => 0) (q := fun _ => 1) (f := fun _ => 1) (I := univ) (u := fun x => cos (1 * x)) (u₁ := fun x => -1 * sin (1 * x))
+  (v := fun x => sin (1 * x)) (v₁ := fun x => 1 * cos (1 * x)) (C₁ := fun x => cos (1 * x)) (C₂ := fun x => sin (1 * x))
+  (fun x _ => ⟨hcos 1 x, ((hsin 1 x).const_mul (-1)).congr_deriv (by ring)⟩) (fun x _ => ⟨hsin 1 x, ((hcos 1 x).const_mul 1).congr_deriv (by ring)⟩)
+  (fun x _ => by have := sin_sq_add_cos_sq (1 * x); rw [show cos (1 * x) * (1 * cos (1 * x)) - -1 * sin (1 * x) * sin (1 * x) = 1 by linarith]; norm_num)
+  (fun x _ => by
+    have := sin_sq_add_cos_sq (1 * x)
+    rw [show cos (1 * x) * (1 * cos (1 * x)) - -1 * sin (1 * x) * sin (1 * x) = 1 by linarith]; exact (hcos 1 x).congr_deriv (by ring))
+  (fun x _ => by
+    have := sin_sq_add_cos_sq (1 * x)
+    rw [show cos (1 * x) * (1 * cos (1 * x)) - -1 * sin (1 * x) * sin (1 * x) = 1 by linarith]; exact (hsin 1 x).congr_deriv (by ring))
+
+/-- Variacija konstant za poljubno zvezno f: ob pogoju C₁'y₁ + C₂'y₂ = 0 je y_p rešitev natanko tedaj, ko je C₁'y₁' + C₂'y₂' = f; pri W ≠ 0 taki C₁, C₂ obstajata.
+trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#variacija-pogoj
+besedilo: »Za poljubno zvezno desno stran $f$ (ne le za tiste iz tabele) iščemo $y_p = C_1(x)y_1 + C_2(x)y_2$ s pogojem $C_1'y_1 + C_2'y_2 = 0$. Tedaj $C_1'y_1' + C_2'y_2' = f$, od koder« -/
+theorem variacija_pogoj {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) {p q f : ℝ → ℝ} (hf : ContinuousOn f I)
+    {u u₁ v v₁ : ℝ → ℝ} (hu : Res2 p q (fun _ => 0) I u u₁) (hv : Res2 p q (fun _ => 0) I v v₁) (hW : ∀ x ∈ I, u x * v₁ x - u₁ x * v x ≠ 0) :
+    (∀ C₁ C₂ c₁ c₂ : ℝ → ℝ, (∀ x ∈ I, HasDerivAt C₁ (c₁ x) x ∧ HasDerivAt C₂ (c₂ x) x ∧ c₁ x * u x + c₂ x * v x = 0) →
+      (Res2 p q f I (fun x => C₁ x * u x + C₂ x * v x) (fun x => C₁ x * u₁ x + C₂ x * v₁ x) ↔ ∀ x ∈ I, c₁ x * u₁ x + c₂ x * v₁ x = f x)) ∧
+    ∃ C₁ C₂ c₁ c₂ : ℝ → ℝ, (∀ x ∈ I, HasDerivAt C₁ (c₁ x) x ∧ HasDerivAt C₂ (c₂ x) x ∧ c₁ x * u x + c₂ x * v x = 0 ∧ c₁ x * u₁ x + c₂ x * v₁ x = f x) ∧
+      Res2 p q f I (fun x => C₁ x * u x + C₂ x * v x) (fun x => C₁ x * u₁ x + C₂ x * v₁ x) := by
+  constructor
+  · intro C₁ C₂ c₁ c₂ h
+    have d : ∀ x ∈ I, HasDerivAt (fun x => C₁ x * u₁ x + C₂ x * v₁ x)
+        (c₁ x * u₁ x + C₁ x * (0 - p x * u₁ x - q x * u x) + (c₂ x * v₁ x + C₂ x * (0 - p x * v₁ x - q x * v x))) x := fun x hx =>
+      ((h x hx).1.mul (hu x hx).2).add ((h x hx).2.1.mul (hv x hx).2)
+    refine ⟨fun H x hx => ?_, fun H x hx => ⟨?_, (d x hx).congr_deriv ?_⟩⟩
+    · have := (d x hx).unique (H x hx).2
+      linear_combination this
+    · exact (((h x hx).1.mul (hu x hx).1).add ((h x hx).2.1.mul (hv x hx).1)).congr_deriv (by linear_combination (h x hx).2.2)
+    · linear_combination H x hx
+  · rcases I.eq_empty_or_nonempty with rfl | ⟨x₀, h0⟩
+    · exact ⟨0, 0, 0, 0, fun x hx => hx.elim, fun x hx => hx.elim⟩
+    · have cu : ContinuousOn u I := fun x hx => (hu x hx).1.continuousAt.continuousWithinAt
+      have cu₁ : ContinuousOn u₁ I := fun x hx => (hu x hx).2.continuousAt.continuousWithinAt
+      have cv : ContinuousOn v I := fun x hx => (hv x hx).1.continuousAt.continuousWithinAt
+      have cv₁ : ContinuousOn v₁ I := fun x hx => (hv x hx).2.continuousAt.continuousWithinAt
+      have cW := (cu.mul cv₁).sub (cu₁.mul cv)
+      have h1 := primitivna hI hc ((cv.mul hf).neg.div cW hW) h0
+      have h2 := primitivna hI hc ((cu.mul hf).div cW hW) h0
+      refine ⟨_, _, _, _, fun x hx => ⟨h1 x hx, h2 x hx, ?_⟩, variacija_splosno hu hv hW h1 h2⟩
+      have := (variacija_konstant (f := f x) (hW x hx)).2 ⟨(neg_div _ _), rfl⟩
+      exact this
+
+example := (variacija_pogoj isOpen_univ isPreconnected_univ (f := fun x => |x|) continuous_abs.continuousOn
+  (r_exp (a := 0) (b := -1) (l := 1) (by norm_num)) (r_exp (a := 0) (b := -1) (l := -1) (by norm_num))
+  (fun x _ => by
+    rw [show exp (1 * x) * (-1 * exp (-1 * x)) - 1 * exp (1 * x) * exp (-1 * x) = -2 * (exp (1 * x) * exp (-1 * x)) by ring, ← exp_add]; simp)).1
+  (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun x _ => ⟨hasDerivAt_const x _, hasDerivAt_const x _, by ring⟩)
 
 /-- y'' + y = 1/cos x: y_p = cos x ln(cos x) + x sin x na (−π/2, π/2).
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#variacija-primer
@@ -1320,5 +1480,42 @@ trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#kk-korak3
 besedilo: »število $0$ ni ničla, zato $k = 0$ in $y_p = Ax + B$.« -/
 theorem kk_korak3 : (0 : ℝ) ^ 2 + 2 * 0 + 1 ≠ 0 ∧ ∃ A B : ℝ, R 2 1 (fun x => 3 * x + 1) (fun x => A * x + B) (fun _ => A) :=
   ⟨by norm_num, 3, -5, ((kk_korak4 3 (-5)).2).2 fun x => by ring⟩
+
+/-- Ničli −2 ± 3i: naslednje presečišče z osjo je natanko π/3 za prejšnjim, to je polovica nihajnega časa 2π/3.
+trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#razmik-presecisc
+besedilo: »Razmik med zaporednima presečiščema z osjo je polovica nihajnega časa, $\frac{\pi}{3}$.« -/
+theorem razmik_presecisc {C₁ C₂ x : ℝ} (hC : (C₁, C₂) ≠ (0, 0)) (h : exp (-2 * x) * (C₁ * cos (3 * x) + C₂ * sin (3 * x)) = 0) :
+    IsLeast {z | x < z ∧ exp (-2 * z) * (C₁ * cos (3 * z) + C₂ * sin (3 * z)) = 0} (x + π / 3) ∧ π / 3 = 2 * π / 3 / 2 := by
+  refine ⟨⟨⟨by linarith [pi_pos], (razmik_nicel three_pos hC h _).2 ⟨1, by simp⟩⟩, fun z ⟨hz, h0⟩ => ?_⟩, by ring⟩
+  obtain ⟨k, rfl⟩ := (razmik_nicel three_pos hC h z).1 h0
+  have hp : 0 < π / 3 := by positivity
+  have hk : 0 < (k : ℝ) := pos_of_mul_pos_left (by linarith : 0 < (k : ℝ) * (π / 3)) hp.le
+  have : (1 : ℝ) ≤ k := by exact_mod_cast Int.cast_pos.1 hk
+  nlinarith
+
+example := razmik_presecisc (C₁ := 0) (C₂ := 1) (x := 0) (by simp) (by simp)
+
+/-- Resonanca brez dušenja: mẍ + kx = F₀ cos ω₀t, ω₀ = √(k/m), ima rešitev F₀/(2mω₀)·t·sin ω₀t; ovojnica F₀t/(2mω₀) raste linearno in je dosežena v vsakem nihaju.
+trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#resonanca-linearno
+besedilo: »Brez dušenja in pri $\Omega = \omega_0$ amplituda raste linearno s časom (nastavek s faktorjem $t$).« -/
+theorem resonanca_linearno {m k F w : ℝ} (hm : 0 < m) (hk : 0 < k) (hF : 0 < F) (hw : w = √(k / m)) :
+    R 0 (k / m) (fun t => F / m * cos (w * t)) (fun t => F / (2 * m * w) * t * sin (w * t))
+      (fun t => F / (2 * m * w) * sin (w * t) + F / (2 * m * w) * w * t * cos (w * t)) ∧ 0 < F / (2 * m * w) ∧
+    (∀ t ≥ 0, |F / (2 * m * w) * t * sin (w * t)| ≤ F / (2 * m * w) * t) ∧
+    ∀ n : ℕ, sin (w * ((π / 2 + n * (2 * π)) / w)) = 1 := by
+  have w0 : 0 < w := hw ▸ sqrt_pos.2 (div_pos hk hm)
+  have w2 : k / m = w ^ 2 := by rw [hw, sq_sqrt (div_pos hk hm).le]
+  have a0 : 0 < F / (2 * m * w) := by positivity
+  have ae : F / m = 2 * (F / (2 * m * w)) * w := by field_simp
+  rw [w2, ae]
+  generalize F / (2 * m * w) = a at a0
+  refine ⟨fun t _ => ⟨?_, ?_⟩, a0, fun t ht => ?_, fun n => ?_⟩
+  · exact (((hasDerivAt_id' t).const_mul a).mul (hsin w t)).congr_deriv (by ring)
+  · exact (((hsin w t).const_mul a).add (((hasDerivAt_id' t).const_mul (a * w)).mul (hcos w t))).congr_deriv (by ring)
+  · rw [abs_mul, abs_of_nonneg (by positivity)]
+    exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)
+  · rw [mul_div_cancel₀ _ w0.ne', sin_add_nat_mul_two_pi, sin_pi_div_two]
+
+example := resonanca_linearno (m := 1) (k := 4) (F := 1) one_pos four_pos one_pos rfl
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.LinearneDiferencialneEnacbeDrugegaReda

@@ -2,7 +2,7 @@
 vir: content/lessons/UNI-UMFS-LA/kvadratne-forme.md
 sha256: c955bc9830ea794dd90adadda367f99e4a9a82dc922cbb1b41575649dd84cac4
 Model: matrika je `Matrix (Fin n) (Fin n) ℝ`, `forma A x` = xᵀAx, `LV A l`: l je lastna vrednost, `PD A` in `ND A`: forma je pozitivno oziroma
-negativno definitna, ortogonalnost je QᵀQ = 1, D je `diagonal d`, stolpec i matrike Q je `Q.col i`, dolžina `dol`. Konjugirani vektor je `star z`,
+negativno definitna, `Nedef A`: zavzame pozitivne in negativne vrednosti, ortogonalnost je QᵀQ = 1, D je `diagonal d`, stolpec i matrike Q je `Q.col i`, dolžina `dol`. Konjugirani vektor je `star z`,
 realna matrika na kompleksnih vektorjih `A.map Complex.ofReal`. Enote (m²/s²) so izpuščene; varianca vetra v smeri e je vrednost forme.
 Ni v Leanu: zgodovinski uvod, risbe krivulj in ploskev (elipsa, hiperbola in elipsoid so enačbe), Sylvestrov kriterij za splošen n (dokazan je za
 n = 2, za matriki 3 × 3 iz primera 3 in naloge 1 pa definitnost neposredno), približek kota 26,6°, opis smeri vetra, definicije pojmov definitnosti
@@ -491,12 +491,56 @@ theorem ekstremi {n : ℕ} (Q A : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ
 
 example := ekstremi (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 1 (by simp) (by simp) 0 0 (by simp) (by simp) 1 (by simp)
 
-/-- Pozitivna definitnost in lastne vrednosti.
-trditev: UNI-UMFS-LA/kvadratne-forme#definitnost
-besedilo: »$q$ je pozitivno definitna natanko tedaj, ko so **vse lastne vrednosti pozitivne**« -/
-theorem definitnost {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : PD A ↔ ∀ l, LV A l → 0 < l := pd_lv A h
+/-- Forma zavzame pozitivno vrednost natanko tedaj, ko ima A pozitivno lastno vrednost.
+pomozno -/
+theorem ima_poz {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : (∃ x, 0 < forma A x) ↔ ∃ l, 0 < l ∧ LV A l := by
+  constructor
+  · rintro ⟨x, hx⟩
+    obtain ⟨Q, d, hQ, hA⟩ := spekter A h
+    by_contra! k
+    rw [glavne hA] at hx
+    exact absurd hx (not_lt.2 (Finset.sum_nonpos fun i _ => mul_nonpos_of_nonpos_of_nonneg (not_lt.1 fun q => k _ q (lv_diag hQ hA i)) (sq_nonneg _)))
+  · rintro ⟨l, hl, v, hv, e⟩
+    refine ⟨v, ?_⟩
+    rw [forma, e, dotProduct_smul, smul_eq_mul]
+    exact mul_pos hl (lt_of_le_of_ne (Finset.sum_nonneg fun i _ => mul_self_nonneg _) fun q => hv (dotProduct_self_eq_zero.1 q.symm))
 
-example := definitnost (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)
+/-- Forma zavzame negativno vrednost natanko tedaj, ko ima A negativno lastno vrednost.
+pomozno -/
+theorem ima_neg {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : (∃ x, forma A x < 0) ↔ ∃ l, l < 0 ∧ LV A l := by
+  have k := ima_poz (-A) (by rw [transpose_neg, h])
+  have e : ∀ x, forma (-A) x = -forma A x := fun x => by simp [forma, neg_mulVec]
+  have e2 : ∀ l, LV (-A) l ↔ LV A (-l) := fun l => exists_congr fun v => and_congr_right fun _ => by rw [neg_mulVec, neg_smul, neg_eq_iff_eq_neg]
+  simp only [e, neg_pos, e2] at k
+  rw [k]
+  exact ⟨fun ⟨l, a, b⟩ => ⟨-l, by linarith, b⟩, fun ⟨l, a, b⟩ => ⟨-l, by linarith, by rwa [neg_neg]⟩⟩
+
+/-- Nedefinitnost in obe semidefinitnosti iz predznakov lastnih vrednosti.
+pomozno -/
+theorem nedef_lv {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) :
+    (Nedef A ↔ (∃ l, 0 < l ∧ LV A l) ∧ ∃ l, l < 0 ∧ LV A l) ∧ ((∀ x, 0 ≤ forma A x) ↔ ∀ l, LV A l → 0 ≤ l) ∧ ((∀ x, forma A x ≤ 0) ↔ ∀ l, LV A l → l ≤ 0) := by
+  refine ⟨and_congr (ima_poz A h) (ima_neg A h), ?_, ?_⟩
+  · have := not_congr (ima_neg A h); push Not at this
+    exact this.trans (forall_congr' fun l => ⟨fun k hl => not_lt.1 fun q => k q hl, fun k q hl => absurd (k hl) (not_le.2 q)⟩)
+  · have := not_congr (ima_poz A h); push Not at this
+    exact this.trans (forall_congr' fun l => ⟨fun k hl => not_lt.1 fun q => k q hl, fun k q hl => absurd (k hl) (not_le.2 q)⟩)
+
+/-- Negativna definitnost iz predznakov lastnih vrednosti.
+pomozno -/
+theorem nd_lv {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : ND A ↔ ∀ l, LV A l → l < 0 := by
+  have k := pd_lv (-A) (by rw [transpose_neg, h])
+  have e : ∀ x, forma (-A) x = -forma A x := fun x => by simp [forma, neg_mulVec]
+  have e2 : ∀ l, LV (-A) l ↔ LV A (-l) := fun l => exists_congr fun v => and_congr_right fun _ => by rw [neg_mulVec, neg_smul, neg_eq_iff_eq_neg]
+  simp only [PD, e, neg_pos, e2] at k
+  exact k.trans ⟨fun q l hl => by have := q (-l) (by rwa [neg_neg]); linarith, fun q l hl => by have := q _ hl; linarith⟩
+
+/-- Pozitivna definitnost in nedefinitnost iz predznakov lastnih vrednosti.
+trditev: UNI-UMFS-LA/kvadratne-forme#definitnost
+besedilo: »$q$ je pozitivno definitna natanko tedaj, ko so **vse lastne vrednosti pozitivne**; nedefinitna, ko so med njimi pozitivne in negativne.« -/
+theorem definitnost {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : (PD A ↔ ∀ l, LV A l → 0 < l) ∧
+    (Nedef A ↔ (∃ l, 0 < l ∧ LV A l) ∧ ∃ l, l < 0 ∧ LV A l) := ⟨pd_lv A h, (nedef_lv A h).1⟩
+
+example := definitnost (!![1, 2; 2, 1]) (by ext i j; fin_cases i <;> fin_cases j <;> rfl)
 
 /-- Dokaz Sylvestrovega kriterija za n = 2.
 trditev: UNI-UMFS-LA/kvadratne-forme#sylvester-2
@@ -713,28 +757,51 @@ theorem p3_6 (x y z u1 u2 u3 : ℝ) (h1 : u1 = (x + y + z) / √3) (h2 : u2 = (x
 
 example := p3_6 0 0 0 0 0 0 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Primer 3, korak 7.
+/-- Polosi ploskve q = 4: v ravnini x + y + z = 0 je v vsaki smeri točka ploskve pri razdalji 2, vzdolž (1, 1, 1) pri razdalji 1.
+pomozno -/
+theorem polosi3 {x y z : ℝ} (h : x + y + z = 0) (h1 : x ^ 2 + y ^ 2 + z ^ 2 = 1) (t : ℝ) :
+    (forma A3 ![t * x, t * y, t * z] = 4 ↔ |t| = 2) ∧ (forma A3 ![t / √3, t / √3, t / √3] = 4 ↔ |t| = 1) := by
+  have s : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have e1 : forma A3 ![t * x, t * y, t * z] = t ^ 2 := by
+    rw [(osi3 _ _ _).1]
+    linear_combination t ^ 2 * h1 + t ^ 2 * (x + y + z) * h
+  have e2 : forma A3 ![t / √3, t / √3, t / √3] = 4 * t ^ 2 := by
+    rw [(osi3 _ _ _).1]; field_simp; rw [s]; ring
+  rw [e1, e2]
+  constructor
+  · rw [← sq_abs, show (4 : ℝ) = 2 ^ 2 by norm_num, sq_eq_sq₀ (abs_nonneg _) (by norm_num)]
+  · rw [← sq_abs, show 4 * |t| ^ 2 = 4 ↔ |t| ^ 2 = 1 ^ 2 by constructor <;> intro <;> linarith, sq_eq_sq₀ (abs_nonneg _) (by norm_num)]
+
+/-- Primer 3, korak 7: enačba elipsoida ter polosi v smeri (1, 1, 1) in v ravnini x + y + z = 0 (t je predznačena razdalja od izhodišča).
 trditev: UNI-UMFS-LA/kvadratne-forme#p3-7
 besedilo: »c) $q = 4$: $u_1^2 + u_2^2/4 + u_3^2/4 = 1$, elipsoid s polosjo $\sqrt{4/4} = 1$ v smeri $(1, 1, 1)$ in polosema $\sqrt{4/1} = 2$ v ravnini $x + y + z = 0$.« -/
 theorem p3_7 (u1 u2 u3 : ℝ) : (4 * u1 ^ 2 + u2 ^ 2 + u3 ^ 2 = 4 ↔ u1 ^ 2 + u2 ^ 2 / 4 + u3 ^ 2 / 4 = 1) ∧
     (u1 ^ 2 + u2 ^ 2 / 4 + u3 ^ 2 / 4 = 1 ↔ (u1 / √(4 / 4)) ^ 2 + (u2 / √(4 / 1)) ^ 2 + (u3 / √(4 / 1)) ^ 2 = 1) ∧
-    √(4 / 4 : ℝ) = 1 ∧ √(4 / 1 : ℝ) = 2 := by
+    √(4 / 4 : ℝ) = 1 ∧ √(4 / 1 : ℝ) = 2 ∧ (∀ t : ℝ, forma A3 ![t / √3, t / √3, t / √3] = 4 ↔ |t| = 1) ∧
+    ∀ x y z : ℝ, x + y + z = 0 → x ^ 2 + y ^ 2 + z ^ 2 = 1 → ∀ t : ℝ, forma A3 ![t * x, t * y, t * z] = 4 ↔ |t| = 2 := by
   have h1 : √(4 / 4 : ℝ) = 1 := by norm_num
   have h2 : √(4 / 1 : ℝ) = 2 := by rw [show (4 : ℝ) / 1 = 2 * 2 by norm_num, Real.sqrt_mul_self (by norm_num)]
   rw [h1, h2]
-  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, ?_, rfl, rfl⟩
-  constructor <;> intro h <;> linarith
+  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, ?_, rfl, rfl, fun t => ?_, fun x y z h k t => (polosi3 h k t).1⟩
+  · constructor <;> intro h <;> linarith
+  · exact (polosi3 (x := 1 / √2) (y := -(1 / √2)) (z := 0) (by ring) (by rw [neg_sq, kor 2 (by norm_num)]; norm_num) t).2
 
-/-- Primer 3, odgovor: definitnost, glavne osi in prosto vrtenje okoli osi.
+example := (p3_7 1 0 0).2.2.2.2.2 (1 / √2) (-(1 / √2)) 0 (by ring) (by rw [neg_sq, kor 2 (by norm_num)]; norm_num) 2
+
+/-- Primer 3, odgovor: definitnost, glavne osi, polosi (1 vzdolž (1, 1, 1), 2 pravokotno na to os) in prosto vrtenje okoli osi.
 trditev: UNI-UMFS-LA/kvadratne-forme#p3-8
 besedilo: »Odgovor: forma je pozitivno definitna; v glavnih oseh $q = 4u_1^2 + u_2^2 + u_3^2$. Ploskev $q = 4$ je **rotacijski** elipsoid z osjo $(1, 1, 1)$, polosjo $1$ vzdolž osi in polosema $2$ pravokotno nanjo. Ker je $\lambda = 1$ dvojna, lahko $u_2$ in $u_3$ zavrtimo okoli osi poljubno.« -/
 theorem p3_8 : PD A3 ∧ (∀ x y z : ℝ, forma A3 ![x, y, z] = 4 * ((x + y + z) / √3) ^ 2 + ((x - y) / √2) ^ 2 + ((x + y - 2 * z) / √6) ^ 2) ∧
     (∀ u1 u2 u3 : ℝ, 4 * u1 ^ 2 + u2 ^ 2 + u3 ^ 2 = 4 ↔ (u1 / 1) ^ 2 + (u2 / 2) ^ 2 + (u3 / 2) ^ 2 = 1) ∧
-    ∀ φ u1 u2 u3 : ℝ, 4 * u1 ^ 2 + (Real.cos φ * u2 - Real.sin φ * u3) ^ 2 + (Real.sin φ * u2 + Real.cos φ * u3) ^ 2 =
-      4 * u1 ^ 2 + u2 ^ 2 + u3 ^ 2 := by
-  refine ⟨pd3, fun x y z => (osi3 x y z).2, fun u1 u2 u3 => ?_, fun φ u1 u2 u3 => ?_⟩
+    (∀ φ u1 u2 u3 : ℝ, 4 * u1 ^ 2 + (Real.cos φ * u2 - Real.sin φ * u3) ^ 2 + (Real.sin φ * u2 + Real.cos φ * u3) ^ 2 =
+      4 * u1 ^ 2 + u2 ^ 2 + u3 ^ 2) ∧
+    (∀ t : ℝ, forma A3 ![t / √3, t / √3, t / √3] = 4 ↔ |t| = 1) ∧
+    ∀ x y z : ℝ, x + y + z = 0 → x ^ 2 + y ^ 2 + z ^ 2 = 1 → ∀ t : ℝ, forma A3 ![t * x, t * y, t * z] = 4 ↔ |t| = 2 := by
+  refine ⟨pd3, fun x y z => (osi3 x y z).2, fun u1 u2 u3 => ?_, fun φ u1 u2 u3 => ?_, (p3_7 0 0 0).2.2.2.2⟩
   · constructor <;> intro h <;> linarith
   · linear_combination (u2 ^ 2 + u3 ^ 2) * Real.sin_sq_add_cos_sq φ
+
+example := p3_8.2.2.2.2.2 (1 / √2) (-(1 / √2)) 0 (by ring) (by rw [neg_sq, kor 2 (by norm_num)]; norm_num) 2
 
 /-! ## Primer 4 -/
 
@@ -841,6 +908,15 @@ theorem povzetek_4 {n : ℕ} (Q A : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → �
   ⟨fun e he => (ekstrem hQ hA m M hm hM e he).2, na_stolpcu hQ hA M, na_stolpcu hQ hA m⟩
 
 example := (povzetek_4 (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 1 (by simp) (by simp) 0 0 (by simp) (by simp)).1 1 (by simp)
+
+/-- Vse vrste definitnosti in predznaki lastnih vrednosti.
+trditev: UNI-UMFS-LA/kvadratne-forme#izpit-predznaki
+besedilo: »zvezo s predznaki lastnih vrednosti« -/
+theorem izpit_predznaki {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : (PD A ↔ ∀ l, LV A l → 0 < l) ∧ ((∀ x, 0 ≤ forma A x) ↔ ∀ l, LV A l → 0 ≤ l) ∧
+    (ND A ↔ ∀ l, LV A l → l < 0) ∧ ((∀ x, forma A x ≤ 0) ↔ ∀ l, LV A l → l ≤ 0) ∧ (Nedef A ↔ (∃ l, 0 < l ∧ LV A l) ∧ ∃ l, l < 0 ∧ LV A l) :=
+  ⟨pd_lv A h, (nedef_lv A h).2.1, nd_lv A h, (nedef_lv A h).2.2, (nedef_lv A h).1⟩
+
+example := izpit_predznaki (!![-2, 1; 1, -3]) (by ext i j; fin_cases i <;> fin_cases j <;> rfl)
 
 /-! ## Izpitna naloga 1 -/
 

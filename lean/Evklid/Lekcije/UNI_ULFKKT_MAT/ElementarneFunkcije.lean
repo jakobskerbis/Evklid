@@ -3,7 +3,8 @@ vir: content/lessons/UNI-ULFKKT-MAT/elementarne-funkcije.md
 sha256: 736abd9bc2bd5498cd13c7c386e90087f7f58d2e2a896db4a482deeda44f1ea3
 Model: funkcija je preslikava `f : A → B` ali `f : ℝ → ℝ` z območjem `D : Set ℝ`; `graf f D` je množica točk (x, f x), x ∈ D. Inverz je funkcija g z
 g(f x) = x in f(g y) = y. Logaritem log_a x je `Real.logb a x`, ln `Real.log`, arcsin, arccos, arctan, sh, ch so Mathlibove funkcije (sh in ch sta
-preverjeni z eksponentno formulo). Odstotki so ulomki, enote (min, mol/L, mV, K) so izpuščene, približki so dokazani z mejami.
+preverjeni z eksponentno formulo). Potenca a^{p/q} je pozitivni q-ti koren iz a^p
+(dokazano v `natancno_potenca`). Odstotki so ulomki, enote (min, mol/L, mV, K) so izpuščene, približki so dokazani z mejami.
 Ni v Leanu: opisi risb in asimptot, racionalne funkcije s poli in luknjami (razen dokazanih primerov), obstoj a^x iz polnosti
 realnih števil (dokazana je limita po racionalnih eksponentih), opisna definicija razreda elementarnih funkcij, nastavitve merilnikov (pH-meter, Nernstova enačba), izpitni cilji in napotki.
 -/
@@ -141,14 +142,25 @@ theorem sodost_lihost (f : ℝ → ℝ) (D : Set ℝ) (hD : ∀ x ∈ D, -x ∈ 
 
 example := sodost_lihost id Set.univ fun _ _ => trivial
 
-/-- Periodičnost (na ℝ je to `Function.Periodic`).
+/-- Periodičnost na območju D: graf se s premikom za ω preslika vase, vrednosti se ponavljajo tudi za nω (na ℝ je to `Function.Periodic`).
 trditev: UNI-ULFKKT-MAT/elementarne-funkcije#periodicnost
 besedilo: »$f$ je periodična s periodo $\omega > 0$, če za vse $x \in D_f$ velja $x + \omega \in D_f$ in $f(x + \omega) = f(x)$.« -/
-theorem periodicnost (f : ℝ → ℝ) (ω : ℝ) :
-    (∀ x ∈ (Set.univ : Set ℝ), x + ω ∈ (Set.univ : Set ℝ) ∧ f (x + ω) = f x) ↔ Function.Periodic f ω :=
-  ⟨fun h x => (h x trivial).2, fun h x _ => ⟨trivial, h x⟩⟩
+theorem periodicnost (f : ℝ → ℝ) (D : Set ℝ) (ω : ℝ) (_hω : ω > 0) :
+    ((∀ x ∈ D, x + ω ∈ D ∧ f (x + ω) = f x) ↔ ∀ x y, (x, y) ∈ graf f D → (x + ω, y) ∈ graf f D) ∧
+    ((∀ x ∈ D, x + ω ∈ D ∧ f (x + ω) = f x) → ∀ n : ℕ, ∀ x ∈ D, x + n * ω ∈ D ∧ f (x + n * ω) = f x) ∧
+    ((∀ x ∈ (Set.univ : Set ℝ), x + ω ∈ (Set.univ : Set ℝ) ∧ f (x + ω) = f x) ↔ Function.Periodic f ω) := by
+  refine ⟨⟨fun h x y ⟨a, b⟩ => ⟨(h x a).1, b.trans (h x a).2.symm⟩, fun h x hx => ?_⟩, fun h n x hx => ?_, fun h x => (h x trivial).2, fun h x _ => ⟨trivial, h x⟩⟩
+  · obtain ⟨a, b⟩ := h x (f x) ⟨hx, rfl⟩
+    exact ⟨a, b.symm⟩
+  · induction n with
+    | zero => simpa using hx
+    | succ n ih =>
+      have e : x + ((n + 1 : ℕ) : ℝ) * ω = x + n * ω + ω := by push_cast; ring
+      rw [e]; exact ⟨(h _ ih.1).1, (h _ ih.1).2.trans ih.2⟩
 
-example := (periodicnost sin (2 * π)).mpr sin_periodic
+example := (periodicnost sin Set.univ (2 * π) (by positivity)).2.2.mpr sin_periodic
+example := (periodicnost tan {x | cos x ≠ 0} π pi_pos).2.1 fun x (hx : cos x ≠ 0) =>
+  ⟨show cos (x + π) ≠ 0 by rw [cos_add_pi]; exact neg_ne_zero.2 hx, tan_periodic x⟩
 
 /-- Omejenost.
 trditev: UNI-ULFKKT-MAT/elementarne-funkcije#omejenost
@@ -1485,30 +1497,46 @@ theorem koraki_preizkus : 1 / 2 * tan (π / 4) = 1 / 2 ∧ arctan (2 * (1 / 2)) 
 
 /-! ## Bolj natančno -/
 
-/-- Potenca z racionalnim eksponentom in zveznost pri prehodu na limito; vrsta za eˣ.
+/-- Potenca z racionalnim eksponentom in zveznost pri prehodu na limito.
 trditev: UNI-ULFKKT-MAT/elementarne-funkcije#natancno-potenca
-besedilo: »Za iracionalni $x$ definiramo $a^x$ kot limito $a^{r_n}$, kjer je $(r_n)$ zaporedje racionalnih števil z limito $x$. Ta definicija je dobra, ker je $r \mapsto a^r$ monotona funkcija na $\mathbb{Q}$« -/
-theorem natancno_potenca (a : ℝ) (ha : 0 < a) : (∀ (r : ℕ → ℚ) (x : ℝ), Filter.Tendsto (fun n => (r n : ℝ)) Filter.atTop (nhds x) →
+besedilo: »Za racionalni $r = \frac{p}{q}$ definiramo $a^r = \sqrt[q]{a^p}$. Za iracionalni $x$ definiramo $a^x$ kot limito $a^{r_n}$, kjer je $(r_n)$ zaporedje racionalnih števil z limito $x$. Ta definicija je dobra, ker je $r \mapsto a^r$ monotona funkcija na $\mathbb{Q}$« -/
+theorem natancno_potenca (a : ℝ) (ha : 0 < a) :
+    (∀ (p : ℤ) (q : ℕ), 0 < q → a ^ ((p : ℝ) / q) = (a ^ p) ^ (1 / (q : ℝ)) ∧ 0 < a ^ ((p : ℝ) / q) ∧ (a ^ ((p : ℝ) / q)) ^ q = a ^ p) ∧
+    (∀ (r : ℕ → ℚ) (x : ℝ), Filter.Tendsto (fun n => (r n : ℝ)) Filter.atTop (nhds x) →
       Filter.Tendsto (fun n => a ^ (r n : ℝ)) Filter.atTop (nhds (a ^ x))) ∧
-    (1 ≤ a → Monotone fun r : ℚ => a ^ (r : ℝ)) ∧ (a ≤ 1 → Antitone fun r : ℚ => a ^ (r : ℝ)) :=
-  ⟨fun _ x h => ((continuousAt_const_rpow ha.ne').tendsto (x := x)).comp h, fun h _ _ hr => rpow_le_rpow_of_exponent_le h (by exact_mod_cast hr),
-    fun h _ _ hr => rpow_le_rpow_of_exponent_ge ha h (by exact_mod_cast hr)⟩
+    (1 ≤ a → Monotone fun r : ℚ => a ^ (r : ℝ)) ∧ (a ≤ 1 → Antitone fun r : ℚ => a ^ (r : ℝ)) := by
+  refine ⟨fun p q hq => ⟨?_, rpow_pos_of_pos ha _, ?_⟩, fun _ x h => ((continuousAt_const_rpow ha.ne').tendsto (x := x)).comp h,
+    fun h _ _ hr => rpow_le_rpow_of_exponent_le h (by exact_mod_cast hr), fun h _ _ hr => rpow_le_rpow_of_exponent_ge ha h (by exact_mod_cast hr)⟩
+  · rw [← rpow_intCast, ← rpow_mul ha.le, mul_one_div]
+  · have : (q : ℝ) ≠ 0 := by exact_mod_cast hq.ne'
+    rw [← rpow_natCast, ← rpow_mul ha.le, div_mul_cancel₀ _ this, rpow_intCast]
 
-example := natancno_potenca 1 one_pos
-example := (natancno_potenca 1 one_pos).1 (fun _ => 0) 0 (by simp)
-example := (natancno_potenca 1 one_pos).2.1 le_rfl
-example := (natancno_potenca 1 one_pos).2.2 le_rfl
+example := (natancno_potenca 2 two_pos).1 3 5 (by norm_num)
+example := (natancno_potenca 2 two_pos).2.1 (fun n => 1 / (n + 1)) 0 (by push_cast; exact tendsto_one_div_add_atTop_nhds_zero_nat)
+example := (natancno_potenca 2 two_pos).2.2.1 one_le_two
+example := (natancno_potenca (1 / 2) one_half_pos).2.2.2 (by norm_num)
+
+/-- Vrsta za eˣ in logaritem kot inverz.
+trditev: UNI-ULFKKT-MAT/elementarne-funkcije#natancno-vrsta
+besedilo: »(z vrsto $e^x = \sum_{n \ge 0} \frac{x^n}{n!}$) eksponentno funkcijo pogosto vpeljemo na začetku analize; logaritem je tedaj definiran kot njen inverz.« -/
+theorem natancno_vrsta : (∀ x : ℝ, HasSum (fun n : ℕ => x ^ n / n.factorial) (exp x)) ∧ (∀ x : ℝ, log (exp x) = x) ∧ ∀ y : ℝ, 0 < y → exp (log y) = y :=
+  ⟨fun x => by rw [Real.exp_eq_exp_ℝ]; exact NormedSpace.expSeries_div_hasSum_exp x, log_exp, fun _ => exp_log⟩
+
+example := natancno_vrsta.2.2 2 two_pos
 
 /-- pomozno -/
 theorem raz (f : ℝ → ℝ) (x : ℝ) : f x = (f x + f (-x)) / 2 + (f x - f (-x)) / 2 ∧ (f (-x) + f (- -x)) / 2 = (f x + f (-x)) / 2 ∧
     (f (-x) - f (- -x)) / 2 = -((f x - f (-x)) / 2) := by
   rw [neg_neg]; refine ⟨by ring, by ring, by ring⟩
 
-/-- Vsaka funkcija je vsota sode in lihe.
+/-- Vsaka funkcija je vsota sode in lihe na območju D, simetričnem glede na 0.
 trditev: UNI-ULFKKT-MAT/elementarne-funkcije#natancno-razcep-uvod
 besedilo: »**Razcep na sodi in lihi del.** Vsako funkcijo na simetričnem območju lahko zapišemo kot vsoto sode in lihe:« -/
-theorem natancno_razcep_uvod (f : ℝ → ℝ) : ∃ g h : ℝ → ℝ, (∀ x, g (-x) = g x) ∧ (∀ x, h (-x) = -h x) ∧ ∀ x, f x = g x + h x :=
-  ⟨fun x => (f x + f (-x)) / 2, fun x => (f x - f (-x)) / 2, fun x => (raz f x).2.1, fun x => (raz f x).2.2, fun x => (raz f x).1⟩
+theorem natancno_razcep_uvod (f : ℝ → ℝ) (D : Set ℝ) (_hD : ∀ x ∈ D, -x ∈ D) :
+    ∃ g h : ℝ → ℝ, (∀ x ∈ D, g (-x) = g x) ∧ (∀ x ∈ D, h (-x) = -h x) ∧ ∀ x ∈ D, f x = g x + h x :=
+  ⟨fun x => (f x + f (-x)) / 2, fun x => (f x - f (-x)) / 2, fun x _ => (raz f x).2.1, fun x _ => (raz f x).2.2, fun x _ => (raz f x).1⟩
+
+example := natancno_razcep_uvod exp (Set.Icc (-1) 1) fun _ h => ⟨neg_le_neg h.2, by linarith [h.1]⟩
 
 /-- Formula razcepa.
 trditev: UNI-ULFKKT-MAT/elementarne-funkcije#natancno-razcep
@@ -1516,17 +1544,18 @@ besedilo: »$$f(x) = \underbrace{\frac{f(x) + f(-x)}{2}}_{\text{soda}} + \underb
 theorem natancno_razcep (f : ℝ → ℝ) (x : ℝ) : f x = (f x + f (-x)) / 2 + (f x - f (-x)) / 2 ∧ (f (-x) + f (- -x)) / 2 = (f x + f (-x)) / 2 ∧
     (f (-x) - f (- -x)) / 2 = -((f x - f (-x)) / 2) := raz f x
 
-/-- Razcep eˣ in enoličnost.
+/-- Razcep eˣ in enoličnost (na vsakem simetričnem območju D).
 trditev: UNI-ULFKKT-MAT/elementarne-funkcije#natancno-enolicnost
 besedilo: »Za $f(x) = e^x$ sta to ravno $\operatorname{ch} x$ in $\operatorname{sh} x$. Razcep je enoličen: če je $f = g + h$ z $g$ sodo in $h$ liho, je $f(-x) = g(x) - h(x)$, od koder $g$ in $h$ izrazimo z zgornjima formulama.« -/
 theorem natancno_enolicnost : (∀ x : ℝ, (exp x + exp (-x)) / 2 = cosh x ∧ (exp x - exp (-x)) / 2 = sinh x) ∧
-    ∀ f g h : ℝ → ℝ, (∀ x, f x = g x + h x) → (∀ x, g (-x) = g x) → (∀ x, h (-x) = -h x) →
-      ∀ x, f (-x) = g x - h x ∧ g x = (f x + f (-x)) / 2 ∧ h x = (f x - f (-x)) / 2 := by
-  refine ⟨fun x => ⟨(cosh_eq x).symm, (sinh_eq x).symm⟩, fun f g h h1 h2 h3 x => ?_⟩
-  have e : f (-x) = g x - h x := by rw [h1, h2, h3]; ring
-  exact ⟨e, by rw [e, h1]; ring, by rw [e, h1]; ring⟩
+    ∀ (D : Set ℝ), (∀ x ∈ D, -x ∈ D) → ∀ f g h : ℝ → ℝ, (∀ x ∈ D, f x = g x + h x) → (∀ x ∈ D, g (-x) = g x) → (∀ x ∈ D, h (-x) = -h x) →
+      ∀ x ∈ D, f (-x) = g x - h x ∧ g x = (f x + f (-x)) / 2 ∧ h x = (f x - f (-x)) / 2 := by
+  refine ⟨fun x => ⟨(cosh_eq x).symm, (sinh_eq x).symm⟩, fun D hD f g h h1 h2 h3 x hx => ?_⟩
+  have e : f (-x) = g x - h x := by rw [h1 _ (hD x hx), h2 x hx, h3 x hx]; ring
+  exact ⟨e, by rw [e, h1 x hx]; ring, by rw [e, h1 x hx]; ring⟩
 
-example := natancno_enolicnost.2 id 0 id (fun _ => (zero_add _).symm) (fun _ => rfl) fun _ => rfl
+example := natancno_enolicnost.2 (Set.Icc (-1) 1) (fun _ h => ⟨neg_le_neg h.2, by linarith [h.1]⟩) exp cosh sinh
+  (fun x _ => (cosh_add_sinh x).symm) (fun x _ => cosh_neg x) fun x _ => sinh_neg x
 
 /-! ## Preveri se -/
 

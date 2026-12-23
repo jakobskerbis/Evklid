@@ -139,7 +139,7 @@ theorem enolicnost {a : ℕ → ℝ} (h : Konvergira a) : ∃! L, Gre a L := by
   obtain ⟨L, hL⟩ := h
   exact ⟨L, hL, fun K hK => tendsto_nhds_unique hK hL⟩
 
-example := enolicnost (a := fun _ => 1) ⟨1, tendsto_const_nhds⟩
+example := enolicnost (a := fun n => 1 / (n : ℝ)) ⟨0, tendsto_one_div_atTop_nhds_zero_nat⟩
 
 /-- Sprememba končno mnogo členov limite ne spremeni.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#koncno-mnogo-clenov
@@ -149,7 +149,11 @@ theorem koncno_mnogo {a b : ℕ → ℝ} (L : ℝ) (h : {n | a n ≠ b n}.Finite
   rw [← Nat.cofinite_eq_atTop]
   exact h
 
-example := koncno_mnogo (a := fun _ => 1) (b := fun _ => 1) 1 (by simp)
+example := koncno_mnogo (a := fun n : ℕ => 1 / (n : ℝ)) (b := Function.update (fun n : ℕ => 1 / (n : ℝ)) 0 5) 0
+  ((finite_singleton 0).subset fun n h => by
+    by_contra k
+    have k : n ≠ 0 := k
+    exact h (by rw [Function.update_of_ne k]))
 
 /-! ## Razlaga 4–5 -/
 
@@ -186,6 +190,14 @@ theorem potence_nic {k : ℝ} (hk : 0 < k) : Gre (fun n => 1 / (n : ℝ) ^ k) 0 
 
 example := potence_nic (k := 2) (by norm_num)
 
+/-- −1/n ≤ sin n/n ≤ 1/n in obe meji gresta proti 0.
+pomozno -/
+theorem sin_med : (∀ n ≥ 0, -1 / ((n : ℕ) : ℝ) ≤ Real.sin n / n ∧ Real.sin n / n ≤ 1 / (n : ℝ)) ∧
+    Gre (fun n => -1 / (n : ℝ)) 0 ∧ Gre (fun n => 1 / (n : ℝ)) 0 :=
+  ⟨fun n _ => ⟨div_le_div_of_nonneg_right (Real.neg_one_le_sin n) n.cast_nonneg,
+    div_le_div_of_nonneg_right (Real.sin_le_one n) n.cast_nonneg⟩, tendsto_const_div_atTop_nhds_zero_nat _,
+    tendsto_const_div_atTop_nhds_zero_nat _⟩
+
 /-- Izrek o sendviču.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#sendvic
 besedilo: »Naj velja $b_n \le a_n \le c_n$ za vse $n \ge n_0$ in $\lim b_n = \lim c_n = L$. Potem je $(a_n)$ konvergentno in $\lim a_n = L$.« -/
@@ -197,8 +209,7 @@ theorem sendvic {a b c : ℕ → ℝ} {L : ℝ} {n₀ : ℕ} (h : ∀ n ≥ n₀
     · filter_upwards [eventually_ge_atTop n₀] with n hn using (h n hn).2
   exact ⟨⟨L, this⟩, this⟩
 
-example := sendvic (a := fun _ => 1) (b := fun _ => 1) (c := fun _ => 1) (L := 1) (n₀ := 0)
-  (fun _ _ => ⟨le_rfl, le_rfl⟩) tendsto_const_nhds tendsto_const_nhds
+example := sendvic sin_med.1 sin_med.2.1 sin_med.2.2
 
 /-- qⁿ → 0 za |q| < 1, qⁿ → ∞ za q > 1, za q ≤ −1 divergira.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#limita-potence
@@ -231,13 +242,17 @@ theorem limita_korena : (∀ a : ℝ, 0 < a → Gre (fun n => a ^ ((1 : ℝ) / n
 
 example := limita_korena.1 2 (by norm_num)
 
-/-- nᵏ/aⁿ → 0 za a > 1.
+/-- nᵏ/aⁿ → 0 za a > 1 in vsak realni k.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#potenca-in-eksponentna
 besedilo: »$\frac{n^k}{a^n} \to 0$ za $a > 1$ (eksponentna funkcija raste hitreje od vsake potence),« -/
-theorem potenca_eksponentna (k : ℕ) {a : ℝ} (ha : 1 < a) : Gre (fun n => (n : ℝ) ^ k / a ^ n) 0 :=
-  tendsto_pow_const_div_const_pow_of_one_lt k ha
+theorem potenca_eksponentna (k : ℝ) {a : ℝ} (ha : 1 < a) : Gre (fun n => (n : ℝ) ^ k / a ^ n) 0 := by
+  have h := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero k (Real.log a) (Real.log_pos ha)).comp tendsto_natCast_atTop_atTop
+  refine h.congr fun n => ?_
+  simp only [Function.comp]
+  rw [div_eq_mul_inv, neg_mul, Real.exp_neg, mul_comm (Real.log a), Real.exp_nat_mul, Real.exp_log (by linarith)]
 
 example := potenca_eksponentna 3 (a := 2) (by norm_num)
+example := potenca_eksponentna (1 / 2) (a := 2) (by norm_num)
 
 /-- aⁿ/n! → 0.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#eksponentna-in-fakulteta
@@ -277,7 +292,7 @@ theorem konvergentno_omejeno {a : ℕ → ℝ} (h : Konvergira a) : ∃ M, ∀ n
   obtain ⟨M, hM⟩ := h.abs.bddAbove_range
   exact ⟨M, fun n => hM ⟨n, rfl⟩⟩
 
-example := konvergentno_omejeno (a := fun _ => 1) ⟨1, tendsto_const_nhds⟩
+example := konvergentno_omejeno (a := fun n => 1 / (n : ℝ)) ⟨0, tendsto_one_div_atTop_nhds_zero_nat⟩
 
 /-- (−1)ⁿ je omejeno in ne konvergira.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#obrat-ne-velja
@@ -489,7 +504,8 @@ theorem podzaporedje {a : ℕ → ℝ} {L : ℝ} (h : Gre a L) {φ : ℕ → ℕ
     (∀ k, φ k ≥ k) ∧ Gre (fun k => a (φ k)) L :=
   ⟨fun _ => hφ.le_apply, h.comp hφ.tendsto_atTop⟩
 
-example := podzaporedje (a := fun _ => 1) (L := 1) tendsto_const_nhds (φ := id) strictMono_id
+example := podzaporedje (a := fun n => 1 / (n : ℝ)) (L := 0) tendsto_one_div_atTop_nhds_zero_nat (φ := fun k => 2 * k)
+  (fun _ _ h => by dsimp only; omega)
 
 /-- Bolzano-Weierstrassov izrek.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#bolzano-weierstrass
@@ -500,7 +516,7 @@ theorem bolzano_weierstrass {a : ℕ → ℝ} {M : ℝ} (h : ∀ n, |a n| ≤ M)
     (fun n => abs_le.1 (h n))
   exact ⟨φ, hφ, L, k⟩
 
-example := bolzano_weierstrass (a := fun _ => 1) (M := 1) (by simp)
+example := bolzano_weierstrass (a := fun n => (-1) ^ n) (M := 1) (by simp)
 
 /-- Definicija Cauchyjevega zaporedja se ujema z Mathlibovo.
 izpolnljivo: ročno – ekvivalenca brez predpostavk o zaporedju; pogoj je del definicije na eni strani.
@@ -847,7 +863,7 @@ theorem povzetek_definicija (a : ℕ → ℝ) (L : ℝ) :
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#povzetek-limite
 besedilo: »Pomembne limite: $q^n \to 0$ ($|q| < 1$), $\sqrt[n]{n} \to 1$, $\frac{n^k}{a^n} \to 0$ ($a > 1$).« -/
 theorem povzetek_limite : (∀ q : ℝ, |q| < 1 → Gre (fun n => q ^ n) 0) ∧ Gre (fun n => (n : ℝ) ^ ((1 : ℝ) / n)) 1 ∧
-    ∀ (k : ℕ) (a : ℝ), 1 < a → Gre (fun n => (n : ℝ) ^ k / a ^ n) 0 :=
+    ∀ k a : ℝ, 1 < a → Gre (fun n => (n : ℝ) ^ k / a ^ n) 0 :=
   ⟨fun q => (limita_potence q).1, limita_korena.2, fun k _ ha => potenca_eksponentna k ha⟩
 
 example := povzetek_limite.1 (1 / 2) (by norm_num [abs_lt])
@@ -865,8 +881,11 @@ theorem povzetek_rekurzivno (a : ℕ → ℝ) : ((Monotone a ∨ Antitone a) →
   · exact tendsto_nhds_unique (hL.comp (tendsto_add_atTop_nat 1))
       (((hf.tendsto L).comp hL).congr fun n => (h n).symm)
 
-example := (povzetek_rekurzivno fun _ => 1).1 (Or.inl monotone_const) ⟨1, by simp⟩
-example := (povzetek_rekurzivno fun _ => 1).2 id 1 continuous_id (fun _ => rfl) tendsto_const_nhds
+example := (povzetek_rekurzivno fun n => (1 / 2) ^ n).1
+  (Or.inr fun _ _ h => pow_le_pow_of_le_one (by norm_num) (by norm_num) h)
+  ⟨1, fun n => by rw [abs_of_nonneg (by positivity)]; exact pow_le_one₀ (by norm_num) (by norm_num)⟩
+example := (povzetek_rekurzivno fun n => (1 / 2) ^ n).2 (fun x => x / 2) 0 (by fun_prop) (fun n => by rw [pow_succ]; ring)
+  ((limita_potence (1 / 2)).1 (by norm_num [abs_lt]))
 
 /-- e kot limita, približek in eˣ.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#povzetek-e
@@ -1158,8 +1177,7 @@ besedilo: »naj velja $b_n \le a_n \le c_n$ za vse $n \ge n_0$ in $\lim b_n = \l
 theorem naloga3_izrek {a b c : ℕ → ℝ} {L : ℝ} {n₀ : ℕ} (h : ∀ n ≥ n₀, b n ≤ a n ∧ a n ≤ c n)
     (hb : Gre b L) (hc : Gre c L) : Konvergira a ∧ Gre a L := sendvic h hb hc
 
-example := naloga3_izrek (a := fun _ => 1) (b := fun _ => 1) (c := fun _ => 1) (L := 1) (n₀ := 0)
-  (fun _ _ => ⟨le_rfl, le_rfl⟩) tendsto_const_nhds tendsto_const_nhds
+example := naloga3_izrek sin_med.1 sin_med.2.1 sin_med.2.2
 
 /-- Dokaz sendviča z max{n₀, N₁, N₂}.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#naloga3-dokaz
@@ -1179,8 +1197,7 @@ theorem naloga3_dokaz {a b c : ℕ → ℝ} {L ε : ℝ} {n₀ : ℕ} (hε : 0 <
   have a3 := h n hn.1
   exact ⟨a1, a3.1, a3.2, a2, abs_lt.2 ⟨by linarith, by linarith⟩⟩
 
-example := naloga3_dokaz (a := fun _ => 1) (b := fun _ => 1) (c := fun _ => 1) (L := 1) (n₀ := 0) one_pos
-  (fun _ _ => ⟨le_rfl, le_rfl⟩) tendsto_const_nhds tendsto_const_nhds
+example := naloga3_dokaz one_pos sin_med.1 sin_med.2.1 sin_med.2.2
 
 /-- Omejeno krat zaporedje z limito 0 ima limito 0.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#naloga3-produkt
@@ -1194,7 +1211,8 @@ theorem naloga3_produkt {a b : ℕ → ℝ} {M : ℝ} (ha : ∀ n, |a n| ≤ M) 
   have l : Gre (fun n => |a n * b n|) 0 := squeeze_zero (fun n => (h n).1) (fun n => (h n).2) k
   exact ⟨h, k, l, (tendsto_zero_iff_abs_tendsto_zero _).2 l⟩
 
-example := naloga3_produkt (a := fun _ => 1) (b := fun _ => 0) (M := 1) (by simp) tendsto_const_nhds
+example := naloga3_produkt (a := fun n => Real.sin n) (b := fun n => 1 / (n : ℝ)) (M := 1)
+  (fun n => Real.abs_sin_le_one n) (nic2 1).1
 
 /-- (sin n)/n → 0.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#naloga3-zgled
@@ -1407,10 +1425,22 @@ theorem kviz_protiprimera : ((∃ M : ℝ, ∀ n : ℕ, |(-1 : ℝ) ^ n| ≤ M) 
     (Monotone fun n : ℕ => (n : ℝ)) ∧ ¬ Konvergira fun n => (n : ℝ) :=
   ⟨obrat_ne_velja, Nat.mono_cast, divergenca.2.1⟩
 
-/-- L = 0,5L + 3 ⇔ 0,5L = 3 ⇔ L = 6.
+/-- Zaporedje iz kviza: a₁ = 2, aₙ₊₁ = 0,5aₙ + 3 (indeks teče od 0). -/
+noncomputable def kvizR : ℕ → ℝ
+  | 0 => 2
+  | n + 1 => 0.5 * kvizR n + 3
+
+/-- Zaporedje a₁ = 2, aₙ₊₁ = 0,5aₙ + 3 res gre proti 6; L = 0,5L + 3 ⇔ 0,5L = 3 ⇔ L = 6.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#kviz-rekurzija
 besedilo: »Iz $L = 0{,}5L + 3$ sledi $0{,}5L = 3$, torej $L = 6$.« -/
-theorem kviz_rekurzija (L : ℝ) : (L = 0.5 * L + 3 ↔ 0.5 * L = 3) ∧ (0.5 * L = 3 ↔ L = 6) := by
-  constructor <;> constructor <;> intro h <;> linarith
+theorem kviz_rekurzija : (kvizR 0 = 2 ∧ ∀ n, kvizR (n + 1) = 0.5 * kvizR n + 3) ∧ Gre kvizR 6 ∧
+    ∀ L : ℝ, (L = 0.5 * L + 3 ↔ 0.5 * L = 3) ∧ (0.5 * L = 3 ↔ L = 6) := by
+  have c (n : ℕ) : kvizR n = 6 - 4 * 0.5 ^ n := by
+    induction n with
+    | zero => norm_num [kvizR]
+    | succ n ih => rw [kvizR, ih, pow_succ]; ring
+  refine ⟨⟨by rw [kvizR], fun n => by rw [kvizR]⟩, ?_, fun L => by constructor <;> constructor <;> intro h <;> linarith⟩
+  have := ((tendsto_pow_atTop_nhds_zero_of_lt_one (r := (0.5 : ℝ)) (by norm_num) (by norm_num)).const_mul 4).const_sub 6
+  simpa [Gre, funext c] using this
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.ZaporedjaInLimite

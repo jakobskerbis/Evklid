@@ -470,12 +470,69 @@ theorem tri_tocke {A B C : V} (h : kri (B - A) (C - A) ≠ 0) : dot (B - A) (kri
 
 example := tri_tocke (A := 0) (B := (1, 1, 0)) (C := (0, 1, 1)) (by rw [sub_zero, sub_zero]; exact mm)
 
-/-- Tla z = 0 in ravnina x = 2.
+/-- Projekcija na m je tako dolga kot w natanko tedaj, ko je w vzporeden z m.
+pomozno -/
+theorem enakost {m : V} (hm : m ≠ 0) (w : V) : dol w = |dot w m| / dol m ↔ Vzp w m := by
+  obtain ⟨p, q⟩ := dd hm
+  have a := dol2 w
+  have b := dol2 m
+  rw [eq_div_iff q.ne', ← sq_eq_sq₀ (mul_nonneg a.2 b.2) (abs_nonneg _), sq_abs, mul_pow, a.1, b.1, ← sub_eq_zero, ← lag]
+  constructor
+  · intro h; by_contra k; exact (dd k).1.ne' h
+  · intro h; rw [show kri w m = 0 from h]; simp [dot]
+
+/-- Vzporednost z e₁ × e₂ je pravokotnost na oba.
+pomozno -/
+theorem vzp_prav {e₁ e₂ : V} (h : ¬ Vzp e₁ e₂) (w : V) : Vzp w (kri e₁ e₂) ↔ dot w e₁ = 0 ∧ dot w e₂ = 0 := by
+  constructor
+  · intro k
+    have k' : Vzp (kri e₁ e₂) w := by
+      have e : kri (kri e₁ e₂) w = -kri w (kri e₁ e₂) := by refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only [kri, Prod.fst_neg, Prod.snd_neg] <;> ring
+      rw [Vzp, e, show kri w (kri e₁ e₂) = 0 from k, neg_zero]
+    obtain ⟨l, rfl⟩ := (vzp h).1 k'
+    constructor <;> simp only [dot, kri, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> ring
+  · rintro ⟨a, b⟩
+    have e : kri w (kri e₁ e₂) = dot w e₂ • e₁ - dot w e₁ • e₂ := by
+      refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only [kri, dot, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> ring
+    rw [Vzp, e, a, b, zero_smul, zero_smul, sub_zero]
+
+/-- Vsaka ravnina n · r = d ima parametrični zapis z dvema parametroma.
+pomozno -/
+theorem dva_parametra {n : V} (hn : n ≠ 0) (d : ℝ) : ∃ A u v : V, ¬ Vzp u v ∧ ∀ r, r ∈ Ravnina n d ↔ ∃ s t : ℝ, r = A + s • u + t • v := by
+  obtain ⟨p, -⟩ := dd hn
+  obtain ⟨e, he⟩ : ∃ e, kri n e ≠ 0 := by
+    by_contra! k
+    have a := k (1, 0, 0); have b := k (0, 1, 0)
+    simp [kri] at a b
+    exact hn (Prod.ext b.2 (Prod.ext a.2 a.1))
+  have k : kri (kri n e) (kri n (kri n e)) = dot (kri n e) (kri n e) • n := by
+    refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only [kri, dot, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] <;> ring
+  have q := (dd he).1
+  have h : kri (kri n e) (kri n (kri n e)) ≠ 0 := by rw [k]; exact smul_ne_zero q.ne' hn
+  refine ⟨(d / dot n n) • n, kri n e, kri n (kri n e), h, fun r => ?_⟩
+  rw [← par h, k]
+  have l : ∀ w, dot (dot (kri n e) (kri n e) • n) w = dot (kri n e) (kri n e) * dot n w := fun w => by rw [dc, (dl w 0 n _).2.2, dc w n]
+  simp only [Ravnina, Set.mem_ofPred_eq, l, (dl n 0 n _).2.2, div_mul_cancel₀ _ p.ne', mul_right_inj' q.ne']
+
+/-- Ravnina, ki vsebuje premico s smerjo e₁ in je vzporedna z e₂, je ena sama.
+pomozno -/
+theorem edina {A e₁ e₂ n : V} {d : ℝ} (h : ¬ Vzp e₁ e₂) (hn : n ≠ 0) (h1 : Premica A e₁ ⊆ Ravnina n d) (h2 : dot n e₂ = 0) :
+    Ravnina n d = Ravnina (kri e₁ e₂) (dot (kri e₁ e₂) A) := by
+  have a : dot n A = d := h1 ⟨0, by simp⟩
+  have b : A + e₁ ∈ Ravnina n d := h1 ⟨1, by simp⟩
+  have c : A + e₂ ∈ Ravnina n d := by
+    have := (dl n A e₂ 1).1
+    rw [one_smul, h2, a, mul_zero, add_zero] at this; exact this
+  have k := (tri_tocke (A := A) (B := A + e₁) (C := A + e₂) (by rw [add_sub_cancel_left, add_sub_cancel_left]; exact h)).2.2.2.1 n d hn a b c
+  simpa using k
+
+/-- Tla z = 0 in ravnina x = 2; vsaka linearna enačba n · r = d (n ≠ 0) ima za rešitve ravnino z natanko dvema prostima parametroma.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#tla
 besedilo: »$z = 0$ so tla (ravnina $xy$), normala $(0, 0, 1)$ kaže navpično. $x = 2$ je ravnina z normalo $(1, 0, 0)$, vzporedna s steno $x = 0$ in od nje oddaljena $2$. V prostoru ena linearna enačba vzame le eno prostostno stopnjo od treh, zato ostaneta dve: ravnina.« -/
 theorem tla : (∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (0, 0, 1) 0 ↔ z = 0) ∧ (∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (1, 0, 0) 2 ↔ x = 2) ∧
-    Ravnina (1, 0, 0) 0 ∩ Ravnina (1, 0, 0) 2 = ∅ ∧ Razd (Ravnina (1, 0, 0) 0) (Ravnina (1, 0, 0) 2) 2 := by
-  refine ⟨fun x y z => ?_, fun x y z => ?_, ?_, ?_⟩
+    Ravnina (1, 0, 0) 0 ∩ Ravnina (1, 0, 0) 2 = ∅ ∧ Razd (Ravnina (1, 0, 0) 0) (Ravnina (1, 0, 0) 2) 2 ∧
+    ∀ (n : V) (d : ℝ), n ≠ 0 → ∃ A u v : V, ¬ Vzp u v ∧ ∀ r, r ∈ Ravnina n d ↔ ∃ s t : ℝ, r = A + s • u + t • v := by
+  refine ⟨fun x y z => ?_, fun x y z => ?_, ?_, ?_, fun n d hn => dva_parametra hn d⟩
   · rw [(ravnina 0 0 1 x y z 0).2]; simp
   · rw [(ravnina 1 0 0 x y z 0).2]; simp
   · refine eq_empty_iff_forall_notMem.2 fun X ⟨a, b⟩ => ?_
@@ -484,6 +541,8 @@ theorem tla : (∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (0, 0, 1) 0 ↔ z = 
     linarith
   · have := rrr e0 0 2
     rwa [show dol (1, 0, 0) = 1 from dol_eq zero_le_one (by norm_num), show |(2 : ℝ) - 0| / 1 = 2 by norm_num] at this
+
+example := tla.2.2.2.2 (1, 2, 2) 15 (by simp)
 
 /-! ## Medsebojna lega -/
 
@@ -996,26 +1055,31 @@ besedilo: »Kosinus med $\vec e$ in $\vec n$ da kot med premico in **normalo**, 
 theorem napaka_kosinus (e n : V) : arccos (|dot e n| / (dol e * dol n)) = π / 2 - kotr e n ∧ sin (kotr e n) = |dot e n| / (dol e * dol n) :=
   ⟨by rw [kotr, sub_sub_cancel, kot], (kot_premica_ravnina e n).2.1⟩
 
-/-- Deljenje z dolžino normale: vrednost brez deljenja je (do predznaka) razdalja natanko pri |n| = 1, razen če je nič.
+/-- Deljenje z dolžino normale: |vrednost| je razdalja za vse točke natanko pri |n| = 1; že ena točka zunaj ravnine, za katero to velja, da |n| = 1.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#napaka-deljenje
 besedilo: »Vrednost $ax_1 + by_1 + cz_1 - d$ je (do predznaka) razdalja za vsako točko le, če je $|\vec n| = 1$. Popravek: absolutna vrednost in deljenje z $\sqrt{a^2 + b^2 + c^2}$.« -/
-theorem napaka_deljenje {a b c : ℝ} (h : ((a, b, c) : V) ≠ 0) (d x₁ y₁ z₁ : ℝ) :
-    Razd (Ravnina (a, b, c) d) {(x₁, y₁, z₁)} (|a * x₁ + b * y₁ + c * z₁ - d| / √(a ^ 2 + b ^ 2 + c ^ 2)) ∧
-    (a * x₁ + b * y₁ + c * z₁ - d ≠ 0 → Razd (Ravnina (a, b, c) d) {(x₁, y₁, z₁)} (a * x₁ + b * y₁ + c * z₁ - d) → dol (a, b, c) = 1) := by
-  refine ⟨razdalja_ravnina h _ _ _ _, fun h0 k => ?_⟩
-  have e := k.unique (razdalja_ravnina h d x₁ y₁ z₁)
-  have q : 0 < dol (a, b, c) := (dd h).2
-  change _ = _ / dol (a, b, c) at e
-  rw [eq_div_iff q.ne'] at e
-  have p : 0 ≤ a * x₁ + b * y₁ + c * z₁ - d := by
-    obtain ⟨P, -, Q, -, r⟩ := k.1
-    rw [r]; exact (dol2 _).2
-  rw [abs_of_nonneg p] at e
-  exact mul_left_cancel₀ h0 (e.trans (mul_one _).symm)
+theorem napaka_deljenje {a b c : ℝ} (h : ((a, b, c) : V) ≠ 0) (d : ℝ) :
+    ((∀ x y z : ℝ, Razd (Ravnina (a, b, c) d) {(x, y, z)} |a * x + b * y + c * z - d|) ↔ dol (a, b, c) = 1) ∧
+    (∀ x y z : ℝ, a * x + b * y + c * z - d ≠ 0 → Razd (Ravnina (a, b, c) d) {(x, y, z)} |a * x + b * y + c * z - d| → dol (a, b, c) = 1) ∧
+    ∀ x y z : ℝ, Razd (Ravnina (a, b, c) d) {(x, y, z)} (|a * x + b * y + c * z - d| / √(a ^ 2 + b ^ 2 + c ^ 2)) := by
+  obtain ⟨p, q⟩ := dd h
+  have k : ∀ x y z : ℝ, a * x + b * y + c * z - d ≠ 0 → Razd (Ravnina (a, b, c) d) {(x, y, z)} |a * x + b * y + c * z - d| → dol (a, b, c) = 1 := fun x y z h0 k => by
+    have e := k.unique (razdalja_ravnina h d x y z)
+    change _ = _ / dol (a, b, c) at e
+    rw [eq_div_iff q.ne'] at e
+    exact mul_left_cancel₀ (abs_ne_zero.2 h0) (e.trans (mul_one _).symm)
+  refine ⟨⟨fun g => ?_, fun e x y z => ?_⟩, k, fun x y z => razdalja_ravnina h d x y z⟩
+  · have p' : a * a + b * b + c * c ≠ 0 := p.ne'
+    refine k ((d + 1) / (a * a + b * b + c * c) * a) ((d + 1) / (a * a + b * b + c * c) * b) ((d + 1) / (a * a + b * b + c * c) * c) ?_ (g _ _ _)
+    rw [show a * ((d + 1) / (a * a + b * b + c * c) * a) + b * ((d + 1) / (a * a + b * b + c * c) * b) + c * ((d + 1) / (a * a + b * b + c * c) * c) - d =
+      (d + 1) / (a * a + b * b + c * c) * (a * a + b * b + c * c) - d by ring, div_mul_cancel₀ _ p']
+    norm_num
+  · have r := razdalja_ravnina h d x y z
+    change Razd _ _ (_ / dol (a, b, c)) at r
+    rwa [e, div_one] at r
 
-example := (napaka_deljenje e0 0 1 0 0).2 (by norm_num) (by
-  have := rtr e0 (1, 0, 0) 0
-  rwa [show dol (1, 0, 0) = 1 from dol_eq zero_le_one (by norm_num), show |dot (1, 0, 0) (1, 0, 0) - 0| / 1 = 1 * 1 + 0 * 0 + 0 * 0 - 0 by norm_num [dot]] at this)
+example := (napaka_deljenje e0 0).1.2 (dol_eq zero_le_one (by norm_num)) 3 4 5
+example := (napaka_deljenje e0 0).2.1 3 4 5 (by norm_num) ((napaka_deljenje e0 0).1.2 (dol_eq zero_le_one (by norm_num)) 3 4 5)
 
 /-- Različna parametra: premici skozi (0, 0, 0) in (1, −2, 0) s smerema (1, 0, 0) in (0, 1, 0) se sekata pri t = 1, s = 2, pri istem parametru pa nikoli.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#napaka-parameter
@@ -1121,14 +1185,14 @@ theorem n1_1 : ¬ Vzp (1, 2, 3) (-1, 3, 2) ∧ (∀ k : ℝ, (k • ((1, 2, 3) :
 
 example := n1_1.2.1 (-1) (by simp)
 
-/-- Mimobežnost.
+/-- Mimobežnost: premici nimata skupne točke in smeri nista vzporedni.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-3
 besedilo: »$\overrightarrow{AB} = (5, 2, -2)$ in $\overrightarrow{AB} \cdot (-5, -5, 5) = -25 - 10 - 10 = -45 \ne 0$. Premici sta mimobežni.« -/
 theorem n1_3 : ((6, 3, -2) : V) - (1, 1, 0) = (5, 2, -2) ∧ dot (5, 2, -2) (-5, -5, 5) = -25 - 10 - 10 ∧ (-25 : ℝ) - 10 - 10 = -45 ∧ (-45 : ℝ) ≠ 0 ∧
-    Premica (1, 1, 0) (1, 2, 3) ∩ Premica (6, 3, -2) (-1, 3, 2) = ∅ := by
+    Premica (1, 1, 0) (1, 2, 3) ∩ Premica (6, 3, -2) (-1, 3, 2) = ∅ ∧ ¬ Vzp (1, 2, 3) (-1, 3, 2) := by
   have a : ((6, 3, -2) : V) - (1, 1, 0) = (5, 2, -2) := by norm_num
   have b : dot (5, 2, -2) (-5, -5, 5) = -25 - 10 - 10 := by norm_num [dot]
-  refine ⟨a, b, by norm_num, by norm_num, (mimobezni n1m fun h => ?_).1⟩
+  refine ⟨a, b, by norm_num, by norm_num, (mimobezni n1m fun h => ?_).1, n1m⟩
   have := (seka n1m).1 h
   rw [a, n1_2.2, b] at this; norm_num at this
 
@@ -1144,12 +1208,22 @@ theorem n1_4 : dol (kri (1, 2, 3) (-1, 3, 2)) = √(25 + 25 + 25) ∧ √(25 + 2
     rwa [a, b, n1_2.2, n1_3.1, n1_3.2.1, n1_3.2.2.1, show |(-45 : ℝ)| = 45 by norm_num] at this
   · rw [← div_div]; exact k3 (by norm_num)
 
-/-- Točki na premicah in njun vektor.
+/-- Točki na premicah in njun vektor; |PQ| je razdalja med premicama natanko tedaj, ko je PQ pravokoten na obe smeri.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-5
-besedilo: »Točki: $P = (1 + t,\ 1 + 2t,\ 3t)$« -/
+besedilo: »Točki: $P = (1 + t,\ 1 + 2t,\ 3t)$, $Q = (6 - s,\ 3 + 3s,\ -2 + 2s)$. Vektor $\overrightarrow{PQ} = (5 - s - t,\ 2 + 3s - 2t,\ -2 + 2s - 3t)$ mora biti pravokoten na $\vec e_1$ in na $\vec e_2$.« -/
 theorem n1_5 (t s : ℝ) : ((1, 1, 0) : V) + t • (1, 2, 3) = (1 + t, 1 + 2 * t, 3 * t) ∧ ((6, 3, -2) : V) + s • (-1, 3, 2) = (6 - s, 3 + 3 * s, -2 + 2 * s) ∧
-    ((6 - s, 3 + 3 * s, -2 + 2 * s) : V) - (1 + t, 1 + 2 * t, 3 * t) = (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t) := by
-  refine ⟨?_, ?_, ?_⟩ <;> refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp <;> ring
+    ((6 - s, 3 + 3 * s, -2 + 2 * s) : V) - (1 + t, 1 + 2 * t, 3 * t) = (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t) ∧
+    (Razd (Premica (1, 1, 0) (1, 2, 3)) (Premica (6, 3, -2) (-1, 3, 2)) (dol (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t)) ↔
+      dot (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t) (1, 2, 3) = 0 ∧ dot (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t) (-1, 3, 2) = 0) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  pick_goal 4
+  · have r := rpp n1m (1, 1, 0) (6, 3, -2)
+    have e : dot (((6, 3, -2) : V) - (1, 1, 0)) (kri (1, 2, 3) (-1, 3, 2)) = dot (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t) (kri (1, 2, 3) (-1, 3, 2)) := by
+      rw [n1_2.2, n1_3.1]; simp only [dot]; ring
+    rw [e] at r
+    rw [← vzp_prav n1m, ← enakost n1m]
+    exact ⟨fun k => k.unique r, fun k => k ▸ r⟩
+  all_goals refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp <;> ring
 
 /-- Pogoja pravokotnosti.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-6
@@ -1158,13 +1232,17 @@ theorem n1_6 (t s : ℝ) : (dot (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * 
     (dot (5 - s - t, 2 + 3 * s - 2 * t, -2 + 2 * s - 3 * t) (-1, 3, 2) = 0 ↔ -3 + 14 * s - 11 * t = 0) := by
   constructor <;> simp only [dot] <;> constructor <;> intro h <;> linarith
 
-/-- Rešitev sistema.
+/-- Edina rešitev sistema.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-7
 besedilo: »Vsota enačb je $25s - 25t = 0$, torej $s = t$. Iz prve enačbe $3 - 3t = 0$, zato $t = 1$ in $s = 1$.« -/
-theorem n1_7 {t s : ℝ} (h1 : 3 + 11 * s - 14 * t = 0) (h2 : -3 + 14 * s - 11 * t = 0) : 25 * s - 25 * t = 0 ∧ s = t ∧ 3 - 3 * t = 0 ∧ t = 1 ∧ s = 1 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+theorem n1_7 (t s : ℝ) : (3 + 11 * s - 14 * t = 0 → -3 + 14 * s - 11 * t = 0 → 25 * s - 25 * t = 0 ∧ s = t ∧ 3 - 3 * t = 0) ∧
+    (3 + 11 * s - 14 * t = 0 ∧ -3 + 14 * s - 11 * t = 0 ↔ t = 1 ∧ s = 1) := by
+  refine ⟨fun a b => ⟨by linarith, by linarith, by linarith⟩, ?_⟩
+  constructor
+  · rintro ⟨a, b⟩; constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩; norm_num
 
-example := n1_7 (t := 1) (s := 1) (by norm_num) (by norm_num)
+example := (n1_7 1 1).1 (by norm_num) (by norm_num)
 
 /-- Točki, v katerih je razdalja dosežena.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-8
@@ -1175,24 +1253,34 @@ theorem n1_8 : ((2, 3, 3) : V) ∈ Premica (1, 1, 0) (1, 2, 3) ∧ ((5, 6, 0) : 
   exact ⟨⟨1, by norm_num⟩, ⟨1, by norm_num⟩, a, by rw [a, dol]; norm_num,
     by rw [show (9 + 9 + 9 : ℝ) = 3 ^ 2 * 3 by norm_num, sqrt_mul (by norm_num), sqrt_sq (by norm_num)]⟩
 
-/-- Ravnina, ki vsebuje p in je vzporedna s q.
+/-- Ravnina, ki vsebuje p in je vzporedna s q; je ena sama.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-9
 besedilo: »Iskana ravnina vsebuje smeri $\vec e_1$ in $\vec e_2$, zato je njena normala $\vec e_1 \times \vec e_2 = (-5, -5, 5)$ ali krajše $\vec n = (1, 1, -1)$. Skozi $A$: $d = 1 + 1 - 0 = 2$.« -/
 theorem n1_9 : kri (1, 2, 3) (-1, 3, 2) = (-5, -5, 5) ∧ ((-5, -5, 5) : V) = (-5 : ℝ) • (1, 1, -1) ∧ dot (1, 1, -1) (1, 1, 0) = 1 + 1 - 0 ∧ (1 : ℝ) + 1 - 0 = 2 ∧
-    Premica (1, 1, 0) (1, 2, 3) ⊆ Ravnina (1, 1, -1) 2 ∧ dot (-1, 3, 2) (1, 1, -1) = 0 :=
-  ⟨n1_2.2, by norm_num, by norm_num [dot], by norm_num, lezi (by norm_num [dot]) (by norm_num [Ravnina, dot]), by norm_num [dot]⟩
+    Premica (1, 1, 0) (1, 2, 3) ⊆ Ravnina (1, 1, -1) 2 ∧ dot (-1, 3, 2) (1, 1, -1) = 0 ∧
+    ∀ (n : V) (d : ℝ), n ≠ 0 → Premica (1, 1, 0) (1, 2, 3) ⊆ Ravnina n d → dot n (-1, 3, 2) = 0 → Ravnina n d = Ravnina (1, 1, -1) 2 := by
+  refine ⟨n1_2.2, by norm_num, by norm_num [dot], by norm_num, lezi (by norm_num [dot]) (by norm_num [Ravnina, dot]), by norm_num [dot], fun n d hn h1 h2 => ?_⟩
+  rw [edina n1m hn h1 h2, n1_2.2]
+  ext ⟨x, y, z⟩
+  simp only [Ravnina, dot, Set.mem_ofPred_eq]
+  constructor <;> intro k <;> linarith
 
-/-- Odgovor.
+example := n1_9.2.2.2.2.2.2 (2, 2, -2) 4 (by simp) (lezi (by norm_num [dot]) (by norm_num [Ravnina, dot])) (by norm_num [dot])
+
+/-- Odgovor: mimobežnost (nevzporedni, brez skupne točke), razdalja in edina ravnina skozi p, vzporedna s q.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n1-10
 besedilo: »Odgovor: premici sta mimobežni, $\delta = 3\sqrt{3}$, doseže se med $P(2, 3, 3)$ in $Q(5, 6, 0)$; ravnina je $x + y - z = 2$. Kontrola: razdalja točke $B$ od te ravnine je $\dfrac{|6 + 3 + 2 - 2|}{\sqrt{3}} = \dfrac{9}{\sqrt{3}} = 3\sqrt{3}$.« -/
-theorem n1_10 : Premica (1, 1, 0) (1, 2, 3) ∩ Premica (6, 3, -2) (-1, 3, 2) = ∅ ∧ Razd (Premica (1, 1, 0) (1, 2, 3)) (Premica (6, 3, -2) (-1, 3, 2)) (3 * √3) ∧
+theorem n1_10 : ¬ Vzp (1, 2, 3) (-1, 3, 2) ∧ Premica (1, 1, 0) (1, 2, 3) ∩ Premica (6, 3, -2) (-1, 3, 2) = ∅ ∧ Razd (Premica (1, 1, 0) (1, 2, 3)) (Premica (6, 3, -2) (-1, 3, 2)) (3 * √3) ∧
     dol ((5, 6, 0) - (2, 3, 3)) = 3 * √3 ∧ Premica (1, 1, 0) (1, 2, 3) ⊆ Ravnina (1, 1, -1) 2 ∧ Premica (6, 3, -2) (-1, 3, 2) ∩ Ravnina (1, 1, -1) 2 = ∅ ∧
-    (∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (1, 1, -1) 2 ↔ x + y - z = 2) ∧ Razd (Ravnina (1, 1, -1) 2) {(6, 3, -2)} (|6 + 3 + 2 - 2| / √3) ∧ |(6 : ℝ) + 3 + 2 - 2| / √3 = 9 / √3 ∧ 9 / √3 = 3 * √3 := by
-  refine ⟨n1_3.2.2.2.2, n1_4.2.2.2.1 ▸ n1_4.2.2.1, n1_8.2.2.2.1.trans n1_8.2.2.2.2, n1_9.2.2.2.2.1, (premica_ravnina _ _ _ _).2.2 n1_9.2.2.2.2.2 (by norm_num [Ravnina, dot]), fun x y z => ?_, ?_, by norm_num, k3 (by norm_num)⟩
+    (∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (1, 1, -1) 2 ↔ x + y - z = 2) ∧ Razd (Ravnina (1, 1, -1) 2) {(6, 3, -2)} (|6 + 3 + 2 - 2| / √3) ∧ |(6 : ℝ) + 3 + 2 - 2| / √3 = 9 / √3 ∧ 9 / √3 = 3 * √3 ∧
+    ∀ (n : V) (d : ℝ), n ≠ 0 → Premica (1, 1, 0) (1, 2, 3) ⊆ Ravnina n d → dot n (-1, 3, 2) = 0 → Ravnina n d = Ravnina (1, 1, -1) 2 := by
+  refine ⟨n1m, n1_3.2.2.2.2.1, n1_4.2.2.2.1 ▸ n1_4.2.2.1, n1_8.2.2.2.1.trans n1_8.2.2.2.2, n1_9.2.2.2.2.1, (premica_ravnina _ _ _ _).2.2 n1_9.2.2.2.2.2.1 (by norm_num [Ravnina, dot]), fun x y z => ?_, ?_, by norm_num, k3 (by norm_num), n1_9.2.2.2.2.2.2⟩
   · rw [(ravnina 1 1 (-1) x y z 0).2, one_mul, one_mul, neg_one_mul, sub_eq_add_neg]
   · convert rtr (n := (1, 1, -1)) (fun h => one_ne_zero (congrArg (fun v : V => v.1) h)) (6, 3, -2) 2 using 2
     · norm_num [dot]
     · rw [dol]; norm_num
+
+example := n1_10.2.2.2.2.2.2.2.2.2.2 (2, 2, -2) 4 (by simp) (lezi (by norm_num [dot]) (by norm_num [Ravnina, dot])) (by norm_num [dot])
 
 /-! ## Naloga 2 -/
 
@@ -1270,31 +1358,46 @@ theorem n2_7 : dol (kri (-4, 0, 1) (3, -1, -2)) = √(1 + 25 + 16) ∧ √(1 + 2
   have := rtp (e := (3, -1, -2)) (by rw [← n2_2.2]; exact n2m) (5, 1, 0) (1, 1, 1)
   rwa [n2_6.1, a, a', b, b'] at this
 
-/-- Ravnina skozi presečnico in T.
+/-- Ravnina skozi presečnico in T; je ena sama.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n2-8
 besedilo: »Ravnina skozi presečnico in $T$ vsebuje vektorja $\overrightarrow{AT}$ in $\vec e$, zato je njena normala $(1, -5, 4)$. Skozi $A$: $d = 5 - 5 + 0 = 0$.« -/
 theorem n2_8 : dot (1, -5, 4) (-4, 0, 1) = 0 ∧ dot (1, -5, 4) (3, -1, -2) = 0 ∧ dot (1, -5, 4) (5, 1, 0) = 5 - 5 + 0 ∧ (5 : ℝ) - 5 + 0 = 0 ∧
-    Ravnina (1, 1, 1) 6 ∩ Ravnina (1, -1, 2) 4 ⊆ Ravnina (1, -5, 4) 0 := by
-  refine ⟨by norm_num [dot], by norm_num [dot], by norm_num [dot], by norm_num, ?_⟩
-  rw [pres n2m n2_3.2.1 n2_3.2.2, n2_2.2]
-  exact lezi (by norm_num [dot]) (by norm_num [Ravnina, dot])
+    Ravnina (1, 1, 1) 6 ∩ Ravnina (1, -1, 2) 4 ⊆ Ravnina (1, -5, 4) 0 ∧
+    ∀ (n : V) (d : ℝ), n ≠ 0 → Ravnina (1, 1, 1) 6 ∩ Ravnina (1, -1, 2) 4 ⊆ Ravnina n d → (1, 1, 1) ∈ Ravnina n d → Ravnina n d = Ravnina (1, -5, 4) 0 := by
+  refine ⟨by norm_num [dot], by norm_num [dot], by norm_num [dot], by norm_num, ?_, ?_⟩ <;> rw [pres n2m n2_3.2.1 n2_3.2.2, n2_2.2]
+  · exact lezi (by norm_num [dot]) (by norm_num [Ravnina, dot])
+  · intro n d hn h1 h2
+    have k : kri (3, -1, -2) (-4, 0, 1) = (-1, 5, -4) := by norm_num [kri]
+    have a : dot n (5, 1, 0) = d := h1 ⟨0, by simp⟩
+    have b : dot n (1, 1, 1) = d := h2
+    rw [edina (e₂ := (-4, 0, 1)) (fun q => by rw [Vzp, k] at q; simp at q) hn h1 (by simp only [dot] at a b ⊢; linarith), k]
+    ext ⟨x, y, z⟩
+    simp only [Ravnina, dot, Set.mem_ofPred_eq]
+    constructor <;> intro k <;> linarith
+
+example := n2_8.2.2.2.2.2 (2, -10, 8) 0 (by simp) (fun r h => by have := n2_8.2.2.2.2.1 h; simp only [Ravnina, dot, Set.mem_ofPred_eq] at this ⊢; linarith)
+  (by norm_num [Ravnina, dot])
 
 /-- Preizkus.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n2-9
 besedilo: »Preverimo s $T$: $1 - 5 + 4 = 0$. Točka ustreza.« -/
 theorem n2_9 : ((1, 1, 1) : V) ∈ Ravnina (1, -5, 4) 0 ∧ (1 : ℝ) - 5 + 4 = 0 := by norm_num [Ravnina, dot]
 
-/-- Odgovor.
+/-- Odgovor; iskana ravnina je ena sama.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n2-10
 besedilo: »Odgovor: presečnica je $\vec r = (5, 1, 0) + t\,(3, -1, -2)$, kot med ravninama približno $61{,}9^\circ$, razdalja $T$ od presečnice $\sqrt{3}$, iskana ravnina $x - 5y + 4z = 0$.« -/
 theorem n2_10 : Ravnina (1, 1, 1) 6 ∩ Ravnina (1, -1, 2) 4 = Premica (5, 1, 0) (3, -1, -2) ∧ |kot (1, 1, 1) (1, -1, 2) * (180 / π) - 61.9| < 0.05 ∧
     Razd (Premica (5, 1, 0) (3, -1, -2)) {(1, 1, 1)} √3 ∧ Premica (5, 1, 0) (3, -1, -2) ⊆ Ravnina (1, -5, 4) 0 ∧ ((1, 1, 1) : V) ∈ Ravnina (1, -5, 4) 0 ∧
-    ∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (1, -5, 4) 0 ↔ x - 5 * y + 4 * z = 0 := by
+    (∀ x y z : ℝ, ((x, y, z) : V) ∈ Ravnina (1, -5, 4) 0 ↔ x - 5 * y + 4 * z = 0) ∧
+    ∀ (n : V) (d : ℝ), n ≠ 0 → Ravnina (1, 1, 1) 6 ∩ Ravnina (1, -1, 2) 4 ⊆ Ravnina n d → (1, 1, 1) ∈ Ravnina n d → Ravnina n d = Ravnina (1, -5, 4) 0 := by
   have e : Ravnina (1, 1, 1) 6 ∩ Ravnina (1, -1, 2) 4 = Premica (5, 1, 0) (3, -1, -2) := by rw [pres n2m n2_3.2.1 n2_3.2.2, n2_2.2]
-  refine ⟨e, n2_5.2.2.2.2.2, ?_, e ▸ n2_8.2.2.2.2, n2_9.1, fun x y z => ?_⟩
+  refine ⟨e, n2_5.2.2.2.2.2, ?_, e ▸ n2_8.2.2.2.2.1, n2_9.1, fun x y z => ?_, n2_8.2.2.2.2.2⟩
   · have := n2_7.2.2.2.2.1
     rwa [e, n2_7.2.2.2.2.2.1] at this
   · rw [(ravnina 1 (-5) 4 x y z 0).2, one_mul, neg_mul, sub_eq_add_neg]
+
+example := n2_10.2.2.2.2.2.2 (2, -10, 8) 0 (by simp) (fun r h => by have := n2_8.2.2.2.2.1 h; simp only [Ravnina, dot, Set.mem_ofPred_eq] at this ⊢; linarith)
+  (by norm_num [Ravnina, dot])
 
 /-! ## Naloga 3 -/
 
@@ -1361,18 +1464,21 @@ theorem n3_7 {e₁ e₂ : V} (h : ¬ Vzp e₁ e₂) (A B : V) (t s : ℝ) : (B +
 
 example := n3_7 mm 0 0 0 0
 
-/-- Enakost.
+/-- Enakost velja natanko tedaj, ko je PQ vzporeden z m; taka P, Q obstajata.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n3-8
 besedilo: »Enakost velja, ko je $\overrightarrow{PQ}$ vzporeden z $\vec m$. Taka $P$, $Q$ obstajata: $\vec e_1$, $\vec e_2$, $\vec m$ so baza prostora, zato lahko zapišemo $\overrightarrow{AB} = t\,\vec e_1 - s\,\vec e_2 + \lambda\,\vec m$ in pri teh $t$, $s$ je $\overrightarrow{PQ} = \lambda\,\vec m$.« -/
-theorem n3_8 {e₁ e₂ : V} (h : ¬ Vzp e₁ e₂) (A B : V) : ∃ t s l : ℝ, B - A = t • e₁ - s • e₂ + l • kri e₁ e₂ ∧ (B + s • e₂) - (A + t • e₁) = l • kri e₁ e₂ ∧
+theorem n3_8 {e₁ e₂ : V} (h : ¬ Vzp e₁ e₂) (A B : V) :
+    (∀ t s : ℝ, dol ((B + s • e₂) - (A + t • e₁)) = |dot (B - A) (kri e₁ e₂)| / dol (kri e₁ e₂) ↔ Vzp ((B + s • e₂) - (A + t • e₁)) (kri e₁ e₂)) ∧
+    ∃ t s l : ℝ, B - A = t • e₁ - s • e₂ + l • kri e₁ e₂ ∧ (B + s • e₂) - (A + t • e₁) = l • kri e₁ e₂ ∧
     dol ((B + s • e₂) - (A + t • e₁)) = |dot (B - A) (kri e₁ e₂)| / dol (kri e₁ e₂) := by
+  refine ⟨fun t s => by rw [← (n3_7 h A B t s).2.1]; exact enakost h _, ?_⟩
   obtain ⟨t, s, e⟩ := baza h (B - A)
   have k : (B + (-s) • e₂) - (A + t • e₁) = (dot (B - A) (kri e₁ e₂) / dot (kri e₁ e₂) (kri e₁ e₂)) • kri e₁ e₂ := by
     rw [neg_smul, show B + -(s • e₂) - (A + t • e₁) = (B - A) - (t • e₁ + s • e₂) by abel]
     nth_rw 1 [e]; abel
   exact ⟨t, -s, _, by rw [neg_smul, sub_neg_eq_add]; exact e, k, by rw [k, (proj h _).1]⟩
 
-example := n3_8 mm 0 0
+example := n3_8 mm 0 (0, 0, 1)
 
 /-- Odgovor.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n3-9

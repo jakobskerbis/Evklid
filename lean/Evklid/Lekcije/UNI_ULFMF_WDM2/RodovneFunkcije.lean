@@ -6,8 +6,8 @@ cosh x in sinh x sta `ch` in `sh` (vrsti s samo sodimi oziroma lihimi členi), �
 1 − 4x in konstantnim členom 1. Koda dolžine n iz m znakov je funkcija `Fin n → Fin m` (A, B, C, D = 0, 1, 2, 3), `st f a` je število
 znakov a. Profil leta je `DyckWord` (U = G, D = D) ali seznam dvigov in spustov (`leti n`); Catalanovo število je `catalan`.
 Rokovanje je razdelitev oseb v pare (`pari`), križanje `krizaSe`; triangulacija je množica nesekajočih se diagonal.
-Ni v Leanu: splošno štetje oklepajev, triangulacij in rokovanj za poljuben n (preverjeni so primeri iz lekcije), dvojiška
-drevesa in splošna Knuthova trditev o skladu (preverjeni so trije elementi), eksponentna formula za povezane strukture,
+Ni v Leanu: splošno štetje oklepajev, triangulacij in rokovanj za poljuben n (preverjeni so primeri iz lekcije),
+splošna Knuthova trditev o skladu (preverjeni so trije elementi), eksponentna formula za povezane strukture,
 posplošeni binomski izrek kot konvergentna vrsta, zgodbe, risbe, navodila in vprašanja.
 -/
 module
@@ -950,7 +950,7 @@ example := naloga1.2.1 6 (by norm_num)
 
 /-! ## Naloga 2 -/
 
-/-- Naloga 2, korak 1: dva vmesna dotika razrežeta pot dolžine 12 na tri neprazne kose.
+/-- Naloga 2, korak 1. Dolžina 12 pomeni n = 6.
 trditev: UNI-ULFMF-WDM2/rodovne-funkcije#naloga-2-n
 besedilo: »Dolžina poti je $2n = 12$, torej $n = 6$.« -/
 theorem naloga2_n : ∀ n : ℕ, 2 * n = 12 ↔ n = 6 := fun n => by omega
@@ -993,7 +993,7 @@ theorem naloga2 : ((leti 6).filter fun l => (visine 0 l).count 0 == 4).length = 
 
 /-- Naloga 2, korak 3.
 trditev: UNI-ULFMF-WDM2/rodovne-funkcije#naloga-2-funkcija
-besedilo: »je rodovna funkcija iskanih poti $\big(x\,C(x)\big)^3 = x^3 C(x)^3$. Iščemo koeficient pri $x^6$, to je koeficient pri $x^3$ v $C(x)^3$.« -/
+besedilo: »Iščemo koeficient pri $x^6$, to je koeficient pri $x^3$ v $C(x)^3$.« -/
 theorem naloga2_funkcija : (X * Cv) ^ 3 = X ^ 3 * Cv ^ 3 ∧ coeff (R := ℚ) 6 ((X * Cv) ^ 3) = coeff (R := ℚ) 3 (Cv ^ 3) ∧
     (((leti 6).filter fun l => (visine 0 l).count 0 == 4).length : ℚ) = coeff (R := ℚ) 6 ((X * Cv) ^ 3) := by
   have h : coeff (R := ℚ) 6 ((X * Cv) ^ 3) = coeff (R := ℚ) 3 (Cv ^ 3) := by rw [mul_pow, show 6 = 3 + 3 by rfl, coeff_X_pow_mul]

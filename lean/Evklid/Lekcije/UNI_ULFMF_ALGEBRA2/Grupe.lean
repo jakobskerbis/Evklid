@@ -6,8 +6,9 @@ Model: grupa je `Group G` (operacija je množenje, enota 1), podgrupa `Subgroup 
 modulu n (točka n je 0), `c[1, 3, 5]` je cikel (1 3 5), produkt στ pomeni najprej τ, nato σ. Tip permutacije je
 `cycleType` (dolžine ciklov brez negibnih točk). `GL_n(ℝ)` je `GL (Fin n) ℝ`, `ℝ \ {0}` je `ℝˣ`.
 Ni v Leanu: zgodba o ikozaedru, osi in vrtenja telesa (štetje osi v 3. primeru, tir in stabilizator oglišča; dokazana je le
-vsota 60), simetrije trikotnika kot gibanja ravnine (dokazane so trditve o S₃), razcep cikla v produkt k − 1 transpozicij
-kot formula, da je {3, 2} edini tip reda 6 v S₅, risbe, biologija kapsid, zgodovina, naloge brez trditve, nasveti.
+vsota 60), simetrije trikotnika kot gibanja ravnine (dokazane so trditve o S₃), da je
+grupa vrtenj ikozaedra izomorfna A₅ in da je vsaka grupa reda 15 ciklična, risbe, biologija kapsid, zgodovina, naloge
+brez trditve, nasveti.
 -/
 module
 
@@ -530,16 +531,28 @@ theorem det_odgovor : (∀ A B, f (A * B) = f A * f B) ∧
     rfl
 
 set_option maxRecDepth 4000 in
-/-- Permutacija ρ iz naloge v S₇ (7 je 0).
+/-- Permutacija ρ iz naloge v S₇ (7 je 0). Podane so le slike točk; razcep, red in predznak so sklep.
 trditev: UNI-ULFMF-ALGEBRA2/grupe#rho
 besedilo: »$\rho = (1\;3)(2\;5)(4\;6\;7)$. Red je $\operatorname{lcm}(2, 2, 3) = 6$. Transpozicij je $1 + 1 + 2 = 4$, zato je $\rho$ soda, $\operatorname{sgn}\rho = 1$.« -/
-theorem rho (ρ : Perm (Fin 7)) (h : ρ = c[1, 3] * c[2, 5] * c[4, 6, 7]) :
-    orderOf ρ = Nat.lcm (Nat.lcm 2 2) 3 ∧ Nat.lcm (Nat.lcm 2 2) 3 = 6 ∧
-    ρ = c[1, 3] * c[2, 5] * (c[4, 7] * c[4, 6]) ∧ 1 + 1 + 2 = 4 ∧ Perm.sign ρ = 1 := by
+theorem rho (ρ : Perm (Fin 7)) (h1 : ρ 1 = 3) (h2 : ρ 2 = 5) (h3 : ρ 3 = 1) (h4 : ρ 4 = 6) (h5 : ρ 5 = 2)
+    (h6 : ρ 6 = 7) (h7 : ρ 7 = 4) :
+    ρ = c[1, 3] * c[2, 5] * c[4, 6, 7] ∧ ρ.cycleType = {2, 2, 3} ∧ orderOf ρ = Nat.lcm (Nat.lcm 2 2) 3 ∧
+    Nat.lcm (Nat.lcm 2 2) 3 = 6 ∧ ρ = c[1, 3] * c[2, 5] * (c[4, 7] * c[4, 6]) ∧ 1 + 1 + 2 = 4 ∧ Perm.sign ρ = 1 := by
+  have h7' : ρ 0 = 4 := h7
+  have h : ρ = c[1, 3] * c[2, 5] * c[4, 6, 7] := by
+    ext x; fin_cases x <;> simp [*] <;> decide
+  clear h1 h2 h3 h4 h5 h6 h7 h7'
   subst h
-  exact ⟨red_iz_potenc _ _ (by decide) (by decide) (by decide), by decide, by decide, by decide, by decide⟩
+  have ht : (c[1, 3] * c[2, 5] * c[4, 6, 7] : Perm (Fin 7)).cycleType = {2, 2, 3} := by
+    rw [Perm.Disjoint.cycleType_mul (Perm.disjoint_iff_disjoint_support.2 (by decide)),
+      Perm.Disjoint.cycleType_mul (Perm.disjoint_iff_disjoint_support.2 (by decide)),
+      Perm.isSwap_iff_cycleType.1 ⟨1, 3, by decide, by decide⟩, Perm.isSwap_iff_cycleType.1 ⟨2, 5, by decide, by decide⟩,
+      Perm.IsThreeCycle.cycleType (card_support_eq_three_iff.1 (by decide))]
+    rfl
+  exact ⟨rfl, ht, red_iz_potenc _ _ (by decide) (by decide) (by decide), by decide, by decide, by decide, by decide⟩
 
-example := rho _ rfl
+example := rho (c[1, 3] * c[2, 5] * c[4, 6, 7]) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  (by decide)
 
 /-- Red ni vsota dolžin.
 trditev: UNI-ULFMF-ALGEBRA2/grupe#red-ni-vsota
@@ -876,5 +889,273 @@ besedilo: »$\operatorname{lcm}(3, 2) = 6$, transpozicij je $2 + 1 = 3$, torej l
 theorem sest : (tip {3, 2}).image orderOf = {Nat.lcm 3 2} ∧ Nat.lcm 3 2 = 6 ∧ 2 + 1 = 3 ∧
     (tip {3, 2}).image Perm.sign = {-1} :=
   ⟨tip_32.2.2.1, by decide, by norm_num, sode_s5.2.2.1.2.1⟩
+
+/-- Osrednji izrek (a): razcep na disjunktne cikle, enoličen do vrstnega reda (množica faktorjev je ena sama).
+trditev: UNI-ULFMF-ALGEBRA2/grupe#razcep
+besedilo: »(a) Vsaka permutacija je produkt disjunktnih ciklov, enolično do vrstnega reda.« -/
+theorem razcep {α : Type*} [Fintype α] [DecidableEq α] (σ : Perm α) :
+    ∃! s : Finset (Perm α), ∃ h : (∀ f ∈ s, f.IsCycle) ∧ (s : Set (Perm α)).Pairwise Perm.Disjoint,
+      s.noncommProd id (fun _ ha _ hb hab => (h.2 ha hb hab).commute) = σ := by
+  refine ⟨σ.cycleFactorsFinset, ?_, ?_⟩
+  · obtain ⟨a, b, c⟩ := Perm.cycleFactorsFinset_eq_finset.1 (rfl : σ.cycleFactorsFinset = _)
+    exact ⟨⟨a, b⟩, c⟩
+  · rintro s ⟨⟨a, b⟩, c⟩
+    exact (Perm.cycleFactorsFinset_eq_finset.2 ⟨a, b, c⟩).symm
+
+/-- Osrednji izrek (b): red je lcm dolžin ciklov.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#red
+besedilo: »(b) Red permutacije je najmanjši skupni večkratnik ($\operatorname{lcm}$) dolžin njenih ciklov.« -/
+theorem red {α : Type*} [Fintype α] [DecidableEq α] (σ : Perm α) : orderOf σ = σ.cycleType.lcm :=
+  (Perm.lcm_cycleType σ).symm
+
+/-- Osrednji izrek (c): produkt transpozicij obstaja, parnost njihovega števila je vedno enaka.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#transpozicije
+besedilo: »(c) Vsaka permutacija je produkt transpozicij; parnost njihovega števila je za dano permutacijo vedno enaka.« -/
+theorem transpozicije {α : Type*} [Fintype α] [DecidableEq α] (σ : Perm α) :
+    (∃ l : List (Perm α), l.prod = σ ∧ ∀ g ∈ l, g.IsSwap) ∧
+    ∀ l m : List (Perm α), l.prod = σ → m.prod = σ → (∀ g ∈ l, g.IsSwap) → (∀ g ∈ m, g.IsSwap) →
+      l.length % 2 = m.length % 2 := by
+  refine ⟨?_, fun l m hl hm h1 h2 => ?_⟩
+  · obtain ⟨l, h⟩ := (Perm.truncSwapFactors σ).out
+    exact ⟨l, h.1, h.2⟩
+  · have a := Perm.sign_prod_list_swap h1
+    have b := Perm.sign_prod_list_swap h2
+    rw [hl] at a; rw [hm, a] at b
+    rcases Nat.even_or_odd l.length with x | x <;> rcases Nat.even_or_odd m.length with y | y
+    · rw [Nat.even_iff.1 x, Nat.even_iff.1 y]
+    · rw [x.neg_one_pow, y.neg_one_pow] at b; exact absurd b (by decide)
+    · rw [x.neg_one_pow, y.neg_one_pow] at b; exact absurd b (by decide)
+    · rw [Nat.odd_iff.1 x, Nat.odd_iff.1 y]
+
+example := (transpozicije (c[0, 1] : Perm (Fin 3))).2 [c[0, 1]] [c[0, 1], c[1, 2], c[1, 2]] (by decide) (by decide)
+  (by simpa using ⟨0, 1, by decide, by decide⟩)
+  (by simpa using ⟨⟨0, 1, by decide, by decide⟩, 1, 2, by decide, by decide⟩)
+
+/-- Pomožno: menjava (a b) prestavi zvezdo transpozicij iz b v a.
+pomozno -/
+theorem zvezda {α : Type*} [DecidableEq α] (a b : α) (l : List α) (ha : a ∉ l) (hb : b ∉ l) :
+    swap a b * (l.map (swap b)).reverse.prod = (l.map (swap a)).reverse.prod * swap a b := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    simp only [List.mem_cons, not_or] at ha hb
+    have h : swap a b * swap b x = swap a x * swap a b := by
+      have := Equiv.swap_apply_apply (swap a b) b x
+      rw [swap_apply_right, swap_apply_of_ne_of_ne (Ne.symm ha.1) (Ne.symm hb.1), swap_inv] at this
+      rw [this]
+      simp [mul_assoc]
+    simp only [List.map_cons, List.reverse_cons, List.prod_append, List.prod_singleton]
+    rw [← mul_assoc, ih ha.2 hb.2, mul_assoc, h, mul_assoc]
+
+/-- Cikel (a a₂ … a_k) je produkt (a a_k)⋯(a a₂), torej k − 1 transpozicij; `(a :: l).formPerm` je cikel po seznamu.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#cikel-transpozicije
+besedilo: »$(a_1\;a_2\;\dots\;a_k) = (a_1\;a_k)\cdots(a_1\;a_3)(a_1\;a_2)$, torej je cikel dolžine $k$ produkt $k - 1$ transpozicij.« -/
+theorem cikel_transpozicije {α : Type*} [DecidableEq α] (a : α) (l : List α) (h : (a :: l).Nodup) :
+    (a :: l).formPerm = (l.map (swap a)).reverse.prod ∧ (∀ g ∈ (l.map (swap a)).reverse, g.IsSwap) ∧
+    (l.map (swap a)).reverse.length = (a :: l).length - 1 := by
+  refine ⟨?_, ?_, by simp⟩
+  · induction l generalizing a with
+    | nil => simp
+    | cons b l ih =>
+      simp only [List.nodup_cons, List.mem_cons, not_or] at h
+      rw [List.formPerm_cons_cons, ih b (List.nodup_cons.2 h.2), zvezda a b l h.1.2 h.2.1]
+      simp
+  · intro g hg
+    simp only [List.mem_reverse, List.mem_map] at hg
+    obtain ⟨x, hx, rfl⟩ := hg
+    exact ⟨a, x, fun e => (List.nodup_cons.1 h).1 (e ▸ hx), rfl⟩
+
+example := cikel_transpozicije (1 : Fin 5) [3, 4] (by decide)
+
+/-- Red elementa deli moč grupe in je red ciklične podgrupe; grupa praštevilskega reda je ciklična.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#lagrange-red
+besedilo: »**Posledica.** Red vsakega elementa deli $\lvert G \rvert$ (red $a$ je red podgrupe $\langle a \rangle$). Grupa praštevilskega reda je ciklična« -/
+theorem lagrange_red {G : Type*} [Group G] [Finite G] :
+    (∀ g : G, orderOf g ∣ Nat.card G ∧ orderOf g = Nat.card (Subgroup.zpowers g)) ∧
+    ((Nat.card G).Prime → IsCyclic G) :=
+  ⟨fun g => ⟨orderOf_dvd_natCard g, (Nat.card_zpowers g).symm⟩, fun h => by
+    have : Fact (Nat.card G).Prime := ⟨h⟩
+    exact isCyclic_of_prime_card rfl⟩
+
+example := (lagrange_red (G := Multiplicative (ZMod 3))).2 (by norm_num)
+
+/-- Grupa s 15 elementi nima elementa reda 4 ne podgrupe reda 6.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#petnajst
+besedilo: »Ne in ne. Po Lagrangeu red elementa in red podgrupe delita $15$. Delitelji števila $15$ so le $1, 3, 5, 15$.« -/
+theorem petnajst {G : Type*} [Group G] (hG : Nat.card G = 15) :
+    ((¬ ∃ g : G, orderOf g = 4) ∧ ¬ ∃ H : Subgroup G, Nat.card H = 6) ∧
+    ((∀ g : G, orderOf g ∣ 15) ∧ ∀ H : Subgroup G, Nat.card H ∣ 15) ∧ Nat.divisors 15 = {1, 3, 5, 15} := by
+  have h1 : ∀ g : G, orderOf g ∣ 15 := fun g => hG ▸ orderOf_dvd_natCard g
+  have h2 : ∀ H : Subgroup G, Nat.card H ∣ 15 := fun H => hG ▸ H.card_subgroup_dvd_card
+  exact ⟨⟨fun ⟨g, h⟩ => absurd (h ▸ h1 g) (by decide), fun ⟨H, h⟩ => absurd (h ▸ h2 H) (by decide)⟩, ⟨h1, h2⟩, by decide⟩
+
+example := petnajst (G := Multiplicative (ZMod 15)) (by simp)
+
+/-- Red elementa kot red ciklične podgrupe deli 15.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#kviz-petnajst
+besedilo: »Red $a$ je red podgrupe $\langle a \rangle$, ta po Lagrangeu deli $15$.« -/
+theorem kviz_petnajst {G : Type*} [Group G] (hG : Nat.card G = 15) (a : G) :
+    orderOf a = Nat.card (Subgroup.zpowers a) ∧ Nat.card (Subgroup.zpowers a) ∣ 15 :=
+  ⟨(Nat.card_zpowers a).symm, (petnajst hG).2.1.2 _⟩
+
+example := kviz_petnajst (G := Multiplicative (ZMod 15)) (by simp) (Multiplicative.ofAdd 3)
+
+/-- V ℤ₈ ima 2 red 4.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#z8
+besedilo: »Grupa $\mathbb Z_8$ ima $8$ elementov in element $2$ reda $4$; red elementa mora red grupe le deliti.« -/
+theorem z8 : Fintype.card (ZMod 8) = 8 ∧ addOrderOf (2 : ZMod 8) = 4 ∧ 4 ∣ 8 ∧
+    ∀ (G : Type) [Group G] (g : G), orderOf g ∣ Nat.card G :=
+  ⟨by decide, (addOrderOf_eq_iff (by norm_num)).2 ⟨by decide, by decide⟩, by decide, fun _ _ g => orderOf_dvd_natCard g⟩
+
+/-- V ℤ₁₅ ima 5 red 3 in 3 red 5.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#z15
+besedilo: »Grupa $\mathbb Z_{15}$ ima tudi elemente reda $3$ in $5$, npr. $5$ in $3$.« -/
+theorem z15 : addOrderOf (5 : ZMod 15) = 3 ∧ addOrderOf (3 : ZMod 15) = 5 :=
+  ⟨(addOrderOf_eq_iff (by norm_num)).2 ⟨by decide, by decide⟩, (addOrderOf_eq_iff (by norm_num)).2 ⟨by decide, by decide⟩⟩
+
+/-- Sₙ ima n! elementov; razcep, red, k − 1 transpozicij in moč Aₙ.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#moc-sn
+besedilo: »$S_n$ ima $n!$ elementov; razcep na disjunktne cikle, red je $\operatorname{lcm}$ dolžin, cikel dolžine $k$ je $k - 1$ transpozicij; $A_n$ ima $\frac{n!}{2}$ elementov.« -/
+theorem moc_sn (n : ℕ) : Fintype.card (Perm (Fin n)) = n ! ∧
+    (∀ σ : Perm (Fin n), ∃! s : Finset (Perm (Fin n)), ∃ h : (∀ f ∈ s, f.IsCycle) ∧
+      (s : Set (Perm (Fin n))).Pairwise Perm.Disjoint,
+      s.noncommProd id (fun _ ha _ hb he => (h.2 ha hb he).commute) = σ) ∧
+    (∀ σ : Perm (Fin n), orderOf σ = σ.cycleType.lcm) ∧
+    (∀ (a : Fin n) (l : List (Fin n)), (a :: l).Nodup → (a :: l).formPerm = (l.map (swap a)).reverse.prod ∧
+      (l.map (swap a)).reverse.length = (a :: l).length - 1) ∧
+    (2 ≤ n → Nat.card (alternatingGroup (Fin n)) = n ! / 2) :=
+  ⟨by simp [Fintype.card_perm], razcep, red, fun a l h => ⟨(cikel_transpozicije a l h).1, (cikel_transpozicije a l h).2.2⟩,
+    (predznak n).2.2.2⟩
+
+example := (moc_sn 5).2.2.2.2 (by norm_num)
+
+/-- Obrat Lagrangeovega izreka ne velja: A₄ nima podgrupe reda 6 (vsebovala bi vseh 9 kvadratov).
+trditev: UNI-ULFMF-ALGEBRA2/grupe#a4
+besedilo: »$A_4$ ima $12$ elementov, a nobene podgrupe reda $6$.« -/
+theorem a4 : Nat.card (alternatingGroup (Fin 4)) = 12 ∧ 6 ∣ 12 ∧
+    ¬ ∃ H : Subgroup (alternatingGroup (Fin 4)), Nat.card H = 6 := by
+  have h12 : Nat.card (alternatingGroup (Fin 4)) = 12 := ((predznak 4).2.2.2 (by norm_num)).trans (by decide)
+  refine ⟨h12, by decide, fun ⟨H, hH⟩ => ?_⟩
+  have hi : H.index = 2 := by
+    have := H.card_mul_index
+    rw [hH, h12] at this
+    omega
+  have hs : ((univ.image fun g : alternatingGroup (Fin 4) => g ^ 2 : Finset _) : Set (alternatingGroup (Fin 4))) ⊆ H := by
+    intro x hx
+    simp only [coe_image, coe_univ, Set.image_univ, Set.mem_range] at hx
+    obtain ⟨g, rfl⟩ := hx
+    exact Subgroup.sq_mem_of_index_two hi g
+  have h9 : #(univ.image fun g : alternatingGroup (Fin 4) => g ^ 2) = 9 := by decide +kernel
+  have := Set.ncard_le_ncard hs (Set.toFinite _)
+  rw [Set.ncard_coe_finset, h9, ← Nat.card_coe_set_eq] at this
+  have h6 : Nat.card (H : Set (alternatingGroup (Fin 4))) = 6 := hH
+  omega
+
+/-- Red 10 zahteva cikla dolžin 5 in 2 (ali cikel dolžine 10), torej vsaj 7 točk.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#red-deset
+besedilo: »(c) Red $10$ bi zahteval cikla dolžin $5$ in $2$, torej $7$ točk. V $S_5$ jih je le $5$, zato elementa reda $10$ ni (čeprav $10$ deli $120$).« -/
+theorem red_deset : (∀ (n : ℕ) (g : Perm (Fin n)), orderOf g = 10 →
+      (5 ∈ g.cycleType ∧ 2 ∈ g.cycleType ∨ 10 ∈ g.cycleType) ∧ 7 ≤ n) ∧ 5 + 2 = 7 ∧
+    (¬ ∃ g : Perm (Fin 5), orderOf g = 10) ∧ 10 ∣ 120 := by
+  have k : ∀ (n : ℕ) (g : Perm (Fin n)), orderOf g = 10 →
+      (5 ∈ g.cycleType ∧ 2 ∈ g.cycleType ∨ 10 ∈ g.cycleType) ∧ 7 ≤ n := by
+    intro n g h
+    have hd : ∀ a ∈ g.cycleType, a = 2 ∨ a = 5 ∨ a = 10 := fun a ha => by
+      have h1 : a ∣ 10 := h ▸ Perm.dvd_of_mem_cycleType ha
+      have h2 := Perm.two_le_of_mem_cycleType ha
+      have h3 := Nat.le_of_dvd (by norm_num) h1
+      interval_cases a <;> simp_all
+    have hl : g.cycleType.lcm = 10 := (Perm.lcm_cycleType g).trans h
+    have hs : g.cycleType.sum ≤ n := by
+      rw [Perm.sum_cycleType]; simpa using card_le_univ g.support
+    have hm : 5 ∈ g.cycleType ∧ 2 ∈ g.cycleType ∨ 10 ∈ g.cycleType := by
+      by_cases h0 : 10 ∈ g.cycleType
+      · exact Or.inr h0
+      · refine Or.inl ⟨?_, ?_⟩ <;> by_contra hc
+        · have : g.cycleType.lcm ∣ 2 := Multiset.lcm_dvd.2 fun a ha => by
+            rcases hd a ha with rfl | rfl | rfl
+            · exact dvd_rfl
+            · exact absurd ha hc
+            · exact absurd ha h0
+          rw [hl] at this; exact absurd this (by decide)
+        · have : g.cycleType.lcm ∣ 5 := Multiset.lcm_dvd.2 fun a ha => by
+            rcases hd a ha with rfl | rfl | rfl
+            · exact absurd ha hc
+            · exact dvd_rfl
+            · exact absurd ha h0
+          rw [hl] at this; exact absurd this (by decide)
+    refine ⟨hm, ?_⟩
+    rcases hm with ⟨h5, h2⟩ | h10
+    · obtain ⟨t, ht⟩ := Multiset.exists_cons_of_mem h5
+      rw [ht] at h2 hs
+      have h2 : 2 ∈ t := (Multiset.mem_cons.1 h2).resolve_left (by decide)
+      have := Multiset.le_sum_of_mem h2
+      rw [Multiset.sum_cons] at hs
+      omega
+    · have := Multiset.le_sum_of_mem h10
+      omega
+  exact ⟨k, by norm_num, fun ⟨g, h⟩ => absurd (k 5 g h).2 (by decide), by decide⟩
+
+set_option maxRecDepth 4000 in
+example := red_deset.1 7 (c[0, 1, 2, 3, 4] * c[5, 6]) (red_iz_potenc _ _ (by decide) (by decide) (by decide))
+
+/-- Pomožno: število elementov danega reda v S₅, preverjeno s potencami.
+pomozno -/
+theorem redi_potence : (List.map (fun k => #(univ.filter fun g : Perm (Fin 5) =>
+      g ^ k = 1 ∧ ∀ m < k, 0 < m → g ^ m ≠ 1)) [1, 2, 3, 4, 5, 6]) = [1, 25, 20, 30, 24, 20] ∧
+    ∀ g : Perm (Fin 5), ∃ k ∈ [1, 2, 3, 4, 5, 6], g ^ k = 1 ∧ ∀ m < k, 0 < m → g ^ m ≠ 1 := by decide +kernel
+
+/-- Pomožno: število elementov reda k.
+pomozno -/
+theorem redi_filter (k : ℕ) (hk : 0 < k) : (univ.filter fun g : Perm (Fin 5) => orderOf g = k) =
+    univ.filter fun g => g ^ k = 1 ∧ ∀ m < k, 0 < m → g ^ m ≠ 1 := filter_congr fun _ _ => orderOf_eq_iff hk
+
+/-- Tabela redov v S₅.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#redi-s5
+besedilo: »Odgovor: redi $1, 2, 3, 4, 5, 6$ z $1, 25, 20, 30, 24, 20$ elementi; $A_5$ ima $60$ elementov; elementa reda $10$ ni.« -/
+theorem redi_s5 : (List.map (fun k => #(univ.filter fun g : Perm (Fin 5) => orderOf g = k)) [1, 2, 3, 4, 5, 6]) =
+    [1, 25, 20, 30, 24, 20] ∧ (∀ g : Perm (Fin 5), orderOf g ∈ [1, 2, 3, 4, 5, 6]) ∧
+    Nat.card (alternatingGroup (Fin 5)) = 60 ∧ ¬ ∃ g : Perm (Fin 5), orderOf g = 10 := by
+  refine ⟨(List.map_congr_left fun k hk => ?_).trans redi_potence.1, fun g => ?_, sode_s5.2.2.2.2.2.2, red_deset.2.2.1⟩
+  · rw [redi_filter k (by revert k; decide)]
+  · obtain ⟨k, hk, h⟩ := redi_potence.2 g
+    have hp : ∀ m ∈ [1, 2, 3, 4, 5, 6], 0 < m := by decide
+    rwa [(orderOf_eq_iff (hp k hk)).2 h]
+
+/-- Edini tip z redom 6 v S₅ je trojni cikel in disjunktna transpozicija.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#edini-tip-6
+besedilo: »To je edini tip z redom $6$ v $S_5$.« -/
+theorem edini_tip_6 : ∀ g : Perm (Fin 5), orderOf g = 6 ↔ g.cycleType = {3, 2} := by
+  have hs : tip {3, 2} ⊆ univ.filter fun g : Perm (Fin 5) => orderOf g = 6 := fun g hg =>
+    mem_filter.2 ⟨Finset.mem_univ g, (red_tip _ g hg).1.trans (by decide)⟩
+  have h6 : #(univ.filter fun g : Perm (Fin 5) => orderOf g = 6) = 20 := by
+    have := redi_s5.1
+    simp only [List.map_cons, List.cons.injEq] at this
+    exact this.2.2.2.2.2.1
+  have he := eq_of_subset_of_card_le hs (by rw [h6, tip_32.1])
+  intro g
+  have := Finset.ext_iff.1 he g
+  simpa [tip] using this.symm
+
+/-- V S₅ ni cikla dolžine 6.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#ni-cikla-6
+besedilo: »V $S_5$ je le $5$ točk; cikla dolžine $6$ ni.« -/
+theorem ni_cikla_6 : Fintype.card (Fin 5) = 5 ∧ ¬ ∃ g : Perm (Fin 5), g.IsCycle ∧ #g.support = 6 :=
+  ⟨by decide, fun ⟨g, _, h⟩ => absurd (h ▸ card_le_univ g.support) (by decide)⟩
+
+/-- Cayleyjev izrek: množenje z leve vloži grupo v permutacije njenih elementov in po oštevilčenju v Sₙ.
+trditev: UNI-ULFMF-ALGEBRA2/grupe#cayley
+besedilo: »Vsaka grupa reda $n$ je izomorfna neki podgrupi $S_n$: element $a$ permutira elemente grupe z $x \mapsto ax$.« -/
+theorem cayley {G : Type*} [Group G] (n : ℕ) (hG : Nat.card G = n) (hn : n ≠ 0) :
+    (∃ F : G →* Perm G, Function.Injective F ∧ ∀ a x : G, F a x = a * x) ∧
+    ∃ K : Subgroup (Perm (Fin n)), Nonempty (G ≃* K) := by
+  have hF : Function.Injective (MulAction.toPermHom G G) := MulAction.toPerm_injective
+  have : Finite G := Nat.finite_of_card_ne_zero (hG ▸ hn)
+  let e : G ≃ Fin n := (Finite.equivFin G).trans (finCongr hG)
+  let F : G →* Perm (Fin n) := (permCongrHom e).toMonoidHom.comp (MulAction.toPermHom G G)
+  exact ⟨⟨MulAction.toPermHom G G, hF, fun _ _ => rfl⟩, F.range,
+    ⟨MonoidHom.ofInjective (f := F) ((permCongrHom e).injective.comp hF)⟩⟩
+
+example := cayley (G := Multiplicative (ZMod 4)) 4 (by simp) (by norm_num)
 
 end Evklid.Lekcije.UNI_ULFMF_ALGEBRA2.Grupe

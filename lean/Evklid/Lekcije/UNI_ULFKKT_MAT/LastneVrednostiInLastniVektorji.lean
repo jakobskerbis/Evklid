@@ -6,7 +6,8 @@ v ≠ 0 in Av = λv, `LV A l`, da tak v obstaja. p_A(λ) je zapisan kot `det (A 
 večkratnost ničle Mathlibovega `charpoly` = det(λI − A), ki ima iste ničle. Diagonalizacija je
 `A = P * diagonal d * P⁻¹` z det P ≠ 0. Odstotki so deleži, enote so izpuščene.
 Vsota in produkt lastnih vrednosti reda n sta nad ℂ (ničle `charpoly` z večkratnostmi, `Multiset`).
-Ni v Leanu: izrek »vsota geometričnih večkratnosti je n ↔ diagonalizabilna«, razpad sistema ẋ = Ax v novih spremenljivkah y = P⁻¹x; opisi uporabe (kinetika, kvantna kemija kot zgodba, programi), rešitve sistemov diferencialnih enačb,
+Ni v Leanu: izrek »vsota geometričnih večkratnosti je n ↔ diagonalizabilna« in njegova posledica, da matrika z geometrično večkratnostjo < algebraične ni diagonalizabilna
+(dokazano je za matriko (2 1; 0 2) in za nalogo s parametrom a ≠ 1), razpad sistema ẋ = Ax v novih spremenljivkah y = P⁻¹x; opisi uporabe (kinetika, kvantna kemija kot zgodba, programi), rešitve sistemov diferencialnih enačb,
 geometrija krožnice in elipse, Gram-Schmidtov postopek, navodila za reševanje, vrstice, ki naštevajo, kaj znati za izpit.
 -/
 module

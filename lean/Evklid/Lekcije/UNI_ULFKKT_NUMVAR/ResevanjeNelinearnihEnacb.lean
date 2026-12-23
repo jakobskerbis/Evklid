@@ -655,13 +655,19 @@ trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#linearna
 besedilo: »pri bisekciji se meja napake vsak korak razpolovi, torej $q = \frac{1}{2}$« -/
 theorem linearna (a b : ℝ) (n : ℕ) : (b - a) / 2 ^ (n + 1 + 1) = 1 / 2 * ((b - a) / 2 ^ (n + 1)) := by rw [pow_succ _ (n + 1)]; field_simp
 
-/-- Kvadratična konvergenca Newtonove metode (če je f''(r) ≠ 0 in noben približek ni natanko r, je red 2).
+/-- Kvadratična konvergenca Newtonove metode (noben približek ni natanko r): pri f''(r) ≠ 0 je red 2 (eₙ₊₁/eₙ² → C > 0), pri
+f''(r) = 0 gre eₙ₊₁/eₙ² proti 0, kar je hitreje.
 trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#kvadraticna
-besedilo: »to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$ (pri $f''(r) = 0$ je $C = 0$ in je še hitrejša)« -/
-theorem kvadraticna (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) (h2 : iteratedDeriv 2 f r ≠ 0) :
-    ∃ δ > 0, ∀ x₀, |x₀ - r| < δ → (∀ n, nw f (deriv f) x₀ n ≠ r) → Red 2 (nw f (deriv f) x₀) r := by
+besedilo: »kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$ (pri $f''(r) = 0$ je $C = 0$ in je še hitrejša)« -/
+theorem kvadraticna (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) :
+    ∃ δ > 0, ∀ x₀, |x₀ - r| < δ → (∀ n, nw f (deriv f) x₀ n ≠ r) → (iteratedDeriv 2 f r ≠ 0 → Red 2 (nw f (deriv f) x₀) r) ∧
+      (iteratedDeriv 2 f r = 0 → Tendsto (nw f (deriv f) x₀) atTop (𝓝 r) ∧
+        Tendsto (fun n => |nw f (deriv f) x₀ (n + 1) - r| / |nw f (deriv f) x₀ n - r| ^ 2) atTop (𝓝 0)) := by
   obtain ⟨δ, hd, H⟩ := nwk h h0 h1
-  exact ⟨δ, hd, fun x hx hn => ⟨(H x hx).1, _, abs_pos.mpr (div_ne_zero h2 (mul_ne_zero two_ne_zero h1)), by norm_num, (H x hx).2 hn⟩⟩
+  refine ⟨δ, hd, fun x hx hn => ⟨fun h2 => ⟨(H x hx).1, _, abs_pos.mpr (div_ne_zero h2 (mul_ne_zero two_ne_zero h1)), by norm_num, (H x hx).2 hn⟩,
+    fun h2 => ⟨(H x hx).1, ?_⟩⟩⟩
+  have := (H x hx).2 hn
+  rwa [h2, zero_div, abs_zero] at this
 
 /-- pomozno -/
 theorem d2F (x : ℝ) : iteratedDeriv 2 F x = 24 * x - 240 := by
@@ -677,12 +683,37 @@ theorem cF2 (x : ℝ) : ContDiffAt ℝ 2 F x := by
 
 example := kvadraticna F 10 (cF2 10) (by norm_num [F]) (by rw [(dF 10).deriv]; norm_num [D])
 example := kvadraticna F (10 - 5 * √3) (cF2 _) ((F0 _).mpr (Or.inl rfl)) (by rw [(dF _).deriv]; exact ne_of_gt (by have := s3; unfold D; exact mul_pos (by linarith) (by linarith)))
-  (by rw [d2F]; have := s3; exact ne_of_lt (by linarith))
 
 /-- pomozno -/
 theorem d2s (c x : ℝ) : iteratedDeriv 2 (fun x : ℝ => x ^ 2 - c) x = 2 := by
   rw [iteratedDeriv_succ, iteratedDeriv_one, show deriv (fun x : ℝ => x ^ 2 - c) = fun x => 2 * x from funext fun x => (dsq c x).deriv]
   exact (((hasDerivAt_id x).const_mul 2).congr_deriv (mul_one 2)).deriv
+
+/-- Pomožno: racionalni začetni približki za √2 nikoli ne zadenejo √2 (priča za pogoj xₙ ≠ r).
+pomozno -/
+theorem priR (d : ℝ) (hd : 0 < d) : ∃ x₀, |x₀ - √2| < d ∧ ∀ n, nw (fun x : ℝ => x ^ 2 - 2) (deriv fun x : ℝ => x ^ 2 - 2) x₀ n ≠ √2 := by
+  obtain ⟨q, h1, h2⟩ := exists_rat_btwn (show √2 < √2 + d by linarith)
+  refine ⟨q, by rw [abs_lt]; constructor <;> linarith, fun n => ?_⟩
+  have k : ∃ p : ℚ, nw (fun x : ℝ => x ^ 2 - 2) (deriv fun x : ℝ => x ^ 2 - 2) q n = p := by
+    induction n with
+    | zero => exact ⟨q, rfl⟩
+    | succ n ih =>
+      obtain ⟨p, hp⟩ := ih
+      refine ⟨p - (p ^ 2 - 2) / (2 * p), ?_⟩
+      simp only [nw]
+      rw [hp, (dsq 2 _).deriv]; push_cast; rfl
+  obtain ⟨p, hp⟩ := k
+  rw [hp]
+  exact fun e => irrational_sqrt_two ⟨p, e⟩
+
+/-- Pomožno: x² − 2 je dvakrat zvezno odvedljiva.
+pomozno -/
+theorem cs2 : ContDiffAt ℝ 2 (fun x : ℝ => x ^ 2 - 2) √2 := by fun_prop
+
+example : ∃ x₀, Red 2 (nw (fun x : ℝ => x ^ 2 - 2) (deriv fun x : ℝ => x ^ 2 - 2) x₀) √2 := by
+  obtain ⟨d, hd, H⟩ := kvadraticna (fun x : ℝ => x ^ 2 - 2) √2 cs2 (by norm_num) (by rw [(dsq 2 _).deriv]; positivity)
+  obtain ⟨x, a, b⟩ := priR d hd
+  exact ⟨x, (H x a b).1 (by rw [d2s]; norm_num)⟩
 
 /-- Konstanta C za ploščico.
 trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#konstanta
@@ -1374,6 +1405,55 @@ theorem naloga_2_4 (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : 
   exact ⟨δ, hd, m, hm, M, hM, hK, H1, H2, H3, tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) hK⟩
 
 example := naloga_2_4 F 10 (cF2 10) (by norm_num [F]) (by rw [(dF 10).deriv]; norm_num [D])
+
+/-- Naloga 2, limita količnika napak: ξₙ → r in zato pri eₙ ≠ 0 količnik konvergira.
+trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#naloga-2-5
+besedilo: »Ko $x_n \to r$, gre tudi $\xi_n \to r$, zato pri $e_n \ne 0$ gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.« -/
+theorem naloga_2_5 (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h1 : deriv f r ≠ 0) (x ξ : ℕ → ℝ) (hx : Tendsto x atTop (𝓝 r))
+    (hξ : ∀ n, ξ n ∈ uIcc (x n) r) (hk : ∀ n, x (n + 1) - r = iteratedDeriv 2 f (ξ n) / (2 * deriv f (x n)) * (x n - r) ^ 2) :
+    Tendsto ξ atTop (𝓝 r) ∧ ((∀ n, |x n - r| ≠ 0) →
+      Tendsto (fun n => |x (n + 1) - r| / |x n - r| ^ 2) atTop (𝓝 |iteratedDeriv 2 f r / (2 * deriv f r)|)) := by
+  have tx : Tendsto ξ atTop (𝓝 r) := by
+    refine tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) (tendsto_iff_norm_sub_tendsto_zero.mp hx))
+    have := hξ n
+    rw [uIcc_comm] at this
+    exact abs_sub_left_of_mem_uIcc this
+  refine ⟨tx, fun hne => ?_⟩
+  obtain ⟨c1, c2⟩ := cdd h
+  have l := ((c2.tendsto.comp tx).div ((c1.tendsto.comp hx).const_mul 2) (mul_ne_zero two_ne_zero h1)).abs
+  refine l.congr fun n => ?_
+  rw [hk n, abs_mul, abs_pow, mul_div_cancel_right₀ _ (pow_ne_zero 2 (hne n))]; rfl
+
+/-- Pomožno: Newtonovi približki za x² − 1 iz x₀ = 2 so večji od 1, odmik pa se vsaj razpolovi (priča za limito količnika napak).
+pomozno -/
+theorem pri1 (n : ℕ) : 1 < nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n ∧ nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n - 1 ≤ (1 / 2) ^ n ∧
+    nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 (n + 1) - 1 = 2 / (2 * (2 * nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n)) *
+      (nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n - 1) ^ 2 := by
+  have k : ∀ y : ℝ, 1 < y → y - (y ^ 2 - 1) / (2 * y) - 1 = 2 / (2 * (2 * y)) * (y - 1) ^ 2 := fun y hy => by
+    have : y ≠ 0 := by linarith
+    field_simp; ring
+  suffices H : 1 < nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n ∧ nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n - 1 ≤ (1 / 2) ^ n from
+    ⟨H.1, H.2, k _ H.1⟩
+  induction n with
+  | zero => norm_num [nw]
+  | succ n ih =>
+    obtain ⟨a, b⟩ := ih
+    have e : nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 (n + 1) - 1 = _ := k _ a
+    generalize nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 (n + 1) = z at e ⊢
+    generalize nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2 n = y at a b e
+    have y0 : 0 < y := by linarith
+    have p : 0 < 2 / (2 * (2 * y)) * (y - 1) ^ 2 := mul_pos (by positivity) (pow_pos (by linarith) 2)
+    have q : 2 / (2 * (2 * y)) * (y - 1) ^ 2 ≤ (y - 1) / 2 := by
+      rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
+    exact ⟨by linarith, by rw [pow_succ]; linarith⟩
+
+example := (naloga_2_5 (fun x : ℝ => x ^ 2 - 1) 1 (by fun_prop) (by rw [(dsq 1 _).deriv]; norm_num)
+  (nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2) (nw (fun x => x ^ 2 - 1) (fun x => 2 * x) 2)
+  (tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _)
+    (fun n => by rw [Real.norm_eq_abs, abs_of_pos (by linarith [(pri1 n).1])]; exact (pri1 n).2.1)
+    (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num) (by norm_num))))
+  (fun _ => left_mem_uIcc) (fun n => by rw [d2s, (dsq 1 _).deriv]; exact (pri1 n).2.2)).2
+  (fun n => abs_ne_zero.mpr (by linarith [(pri1 n).1]))
 
 /-- pomozno -/
 theorem dd (x : ℝ) : HasDerivAt (fun x : ℝ => (x - 1) ^ 2) (2 * (x - 1)) x := by

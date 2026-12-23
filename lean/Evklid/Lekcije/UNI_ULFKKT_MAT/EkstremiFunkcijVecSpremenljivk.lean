@@ -3,12 +3,13 @@ vir: content/lessons/UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk.md
 sha256: c4294b38cccf96bb008331e10b0ad78cbe0278be47925b95f3dfa687737654fd
 Model: funkcija dveh spremenljivk je f : ℝ × ℝ → ℝ; parcialni odvod f_x v (x, y) je odvod funkcije x ↦ f (x, y) (`HasDerivAt`), drugi
 odvodi so odvodi prvih. Lokalni ekstrem je `IsLocalMin`/`IsLocalMax`, sedlo `Sedlo f p`: v vsaki okolici p f zavzame manjšo in večjo
-vrednost od f p. Gradient v Lagrangeovem izreku je `fderiv` (linearna preslikava ∇f · h). Enote (dm, dB) so izpuščene; zaokrožena
+vrednost od f p. »Zvezni drugi parcialni odvodi v okolici T₀« pomeni `ContDiffAt ℝ 2 f T₀`; »strogi« ekstrem velja za vse točke ≠ T₀ iz neke
+okolice (`𝓝[≠]`). Gradient v Lagrangeovem izreku je `fderiv` (linearna preslikava ∇f · h). Enote (dm, dB) so izpuščene; zaokrožena
 števila so dokazana kot meje.
-Ni v Leanu: zgodbe (Ceres, škatla, izenačevalnik), risbe pokrajine in nivojnic, uporaba v stroki, navodila; splošni test drugih odvodov s
-Hessejevo matriko (tabela D > 0, D < 0) in Taylorjeva formula z ostankom, Sylvestrov kriterij in obrobljena Hessejeva matrika (v tej obliki
-jih v Mathlibu ni, dokaz bi bil dolg): dokazana je dopolnitev do kvadrata s predznaki forme, v vsakem primeru pa je narava točke dokazana neposredno iz
-definicije. Weierstrassov izrek je v Mathlibu, v nalogi 1 sta največja in najmanjša vrednost dokazani neposredno.
+Ni v Leanu: zgodbe (Ceres, škatla, izenačevalnik), risbe pokrajine in nivojnic, uporaba v stroki, navodila; test drugih odvodov v ℝⁿ (pozitivno in negativno
+definitna Hessejeva matrika), Taylorjeva formula z ostankom R kot samostojna trditev, Sylvestrov kriterij in obrobljena Hessejeva matrika (v tej obliki
+jih v Mathlibu ni, dokaz bi bil dolg). Test drugih odvodov za dve spremenljivki je dokazan (`test_drugih_odvodov`), v primerih in nalogah pa je narava točke
+dokazana neposredno iz definicije. Weierstrassov izrek je v Mathlibu, v nalogi 1 sta največja in najmanjša vrednost dokazani neposredno.
 Prav tako nista v Leanu Lagrangeov izrek z več pogoji in korak 8 primera 3 (utemeljitev, da je kandidat res minimum); da je škatla z x = y = 2z najmanjša, je namesto
 tega dokazano neposredno z neenakostjo med aritmetično in geometrično sredino (`skatla`).
 -/
@@ -1015,5 +1016,173 @@ trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#kviz5-gradient
 besedilo: »npr. $(1, 1)$ pri $f = x + y$.« -/
 theorem kviz5_gradient : (∀ x y : ℝ, HasDerivAt (fun x => x + y) 1 x ∧ HasDerivAt (fun y => x + y) 1 y) ∧ ((1, 1) : ℝ × ℝ) ≠ 0 :=
   ⟨gradient_ni_nic.1, gradient_ni_nic.2.1⟩
+
+/-! ## Test drugih odvodov -/
+
+/-- Prirastek v stacionarni točki: f(T + v) − f(T) = s(Q(v) + ostanek), 0 < s < 1, |ostanek| ≤ ε‖v‖².
+pomozno -/
+theorem prirastek {f : ℝ × ℝ → ℝ} {T : ℝ × ℝ} (hf : ContDiffAt ℝ 2 f T) (h0 : fderiv ℝ f T = 0) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ v : ℝ × ℝ, ‖v‖ < δ → ∃ s : ℝ, 0 < s ∧ |f (T + v) - f T - s * fderiv ℝ (fderiv ℝ f) T v v| ≤ s * (ε * ‖v‖ ^ 2) := by
+  have hL : HasFDerivAt (fderiv ℝ f) (fderiv ℝ (fderiv ℝ f) T) T :=
+    ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasFDerivAt
+  have h1 := hL.isLittleO.def hε
+  have h2 : ∀ᶠ p in 𝓝 T, DifferentiableAt ℝ f p :=
+    (hf.eventually (by simp)).mono fun p hp => hp.differentiableAt (by norm_num)
+  obtain ⟨δ, hδ, h⟩ := Metric.eventually_nhds_iff.1 (h1.and h2)
+  refine ⟨δ, hδ, fun v hv => ?_⟩
+  have hd : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → dist (T + t • v) T < δ := fun t t0 t1 => by
+    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg t0]
+    exact (mul_le_of_le_one_left (norm_nonneg v) t1).trans_lt hv
+  have hφ : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → HasDerivAt (fun t : ℝ => f (T + t • v)) (fderiv ℝ f (T + t • v) v) t := fun t t0 t1 => by
+    have hc : HasDerivAt (fun t : ℝ => T + t • v) v t := by simpa using ((hasDerivAt_id' t).smul_const v).const_add T
+    exact (h (hd t t0 t1)).2.hasFDerivAt.comp_hasDerivAt t hc
+  obtain ⟨s, ⟨s0, s1⟩, hs⟩ := exists_hasDerivAt_eq_slope (fun t : ℝ => f (T + t • v)) (fun t => fderiv ℝ f (T + t • v) v) zero_lt_one
+    (fun t ht => (hφ t ht.1 ht.2).continuousAt.continuousWithinAt) (fun t ht => hφ t ht.1.le ht.2.le)
+  refine ⟨s, s0, ?_⟩
+  have e := (h (hd s s0.le s1.le)).1
+  rw [h0, sub_zero, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg s0.le] at e
+  have e2 := (fderiv ℝ f (T + s • v) - fderiv ℝ (fderiv ℝ f) T (s • v)).le_of_opNorm_le e v
+  simp only [one_smul, zero_smul, add_zero, sub_zero, div_one] at hs
+  simp only [sub_apply, map_smul, smul_apply, smul_eq_mul, Real.norm_eq_abs] at e2
+  rw [← hs]
+  exact e2.trans (le_of_eq (by ring))
+
+/-- Druga odvoda Q(v) = A h² + 2B hk + C k², izražena s parcialnimi odvodi.
+pomozno -/
+theorem hesse_forma {f fx fy : ℝ × ℝ → ℝ} {x₀ y₀ A B C : ℝ} (hf : ContDiffAt ℝ 2 f (x₀, y₀))
+    (hx : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun x => f (x, p.2)) (fx p) p.1) (hy : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun y => f (p.1, y)) (fy p) p.2)
+    (hA : HasDerivAt (fun x => fx (x, y₀)) A x₀) (hB : HasDerivAt (fun y => fx (x₀, y)) B y₀) (hC : HasDerivAt (fun y => fy (x₀, y)) C y₀) (v : ℝ × ℝ) :
+    fderiv ℝ (fderiv ℝ f) (x₀, y₀) v v = A * v.1 ^ 2 + 2 * B * v.1 * v.2 + C * v.2 ^ 2 := by
+  set L := fderiv ℝ (fderiv ℝ f) (x₀, y₀)
+  have hL : HasFDerivAt (fderiv ℝ f) L (x₀, y₀) := ((hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasFDerivAt
+  have hd : ∀ᶠ p in 𝓝 (x₀, y₀), DifferentiableAt ℝ f p := (hf.eventually (by simp)).mono fun p hp => hp.differentiableAt (by norm_num)
+  have cx : ∀ a b : ℝ, HasDerivAt (fun x : ℝ => (x, b)) ((1, 0) : ℝ × ℝ) a := fun a b => (hasDerivAt_id' a).prodMk (hasDerivAt_const a b)
+  have cy : ∀ a b : ℝ, HasDerivAt (fun y : ℝ => (a, y)) ((0, 1) : ℝ × ℝ) b := fun a b => (hasDerivAt_const b a).prodMk (hasDerivAt_id' b)
+  have ex : fx =ᶠ[𝓝 (x₀, y₀)] fun p => fderiv ℝ f p (1, 0) := by
+    filter_upwards [hx, hd] with p h1 h2 using h1.unique (h2.hasFDerivAt.comp_hasDerivAt p.1 (cx p.1 p.2))
+  have ey : fy =ᶠ[𝓝 (x₀, y₀)] fun p => fderiv ℝ f p (0, 1) := by
+    filter_upwards [hy, hd] with p h1 h2 using h1.unique (h2.hasFDerivAt.comp_hasDerivAt p.2 (cy p.1 p.2))
+  have g : ∀ w : ℝ × ℝ, HasFDerivAt (fun p => fderiv ℝ f p w) (L.flip w) (x₀, y₀) := fun w => by
+    simpa using hL.clm_apply (hasFDerivAt_const w (x₀, y₀))
+  have a1 : L (1, 0) (1, 0) = A := show L.flip (1, 0) (1, 0) = A from (((g (1, 0)).congr_of_eventuallyEq ex).comp_hasDerivAt x₀ (cx x₀ y₀)).unique hA
+  have a2 : L (0, 1) (1, 0) = B := show L.flip (1, 0) (0, 1) = B from (((g (1, 0)).congr_of_eventuallyEq ex).comp_hasDerivAt y₀ (cy x₀ y₀)).unique hB
+  have a3 : L (0, 1) (0, 1) = C := show L.flip (0, 1) (0, 1) = C from (((g (0, 1)).congr_of_eventuallyEq ey).comp_hasDerivAt y₀ (cy x₀ y₀)).unique hC
+  have a4 : L (1, 0) (0, 1) = B := ((hf.isSymmSndFDerivAt (by simp)) (1, 0) (0, 1)).trans a2
+  have e : v = v.1 • ((1, 0) : ℝ × ℝ) + v.2 • ((0, 1) : ℝ × ℝ) := by ext <;> simp
+  have : L v v = L (v.1 • ((1, 0) : ℝ × ℝ) + v.2 • ((0, 1) : ℝ × ℝ)) (v.1 • ((1, 0) : ℝ × ℝ) + v.2 • ((0, 1) : ℝ × ℝ)) := by rw [← e]
+  rw [this]
+  simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul, a1, a2, a3, a4]
+  ring
+
+/-- Stacionarna točka: totalni odvod je nič.
+pomozno -/
+theorem stac {f : ℝ × ℝ → ℝ} {x₀ y₀ : ℝ} (hf : ContDiffAt ℝ 2 f (x₀, y₀)) (h1 : HasDerivAt (fun x => f (x, y₀)) 0 x₀)
+    (h2 : HasDerivAt (fun y => f (x₀, y)) 0 y₀) : fderiv ℝ f (x₀, y₀) = 0 := by
+  have hd := (hf.differentiableAt (by norm_num)).hasFDerivAt
+  have a := (hd.comp_hasDerivAt x₀ ((hasDerivAt_id' x₀).prodMk (hasDerivAt_const x₀ y₀))).unique h1
+  have b := (hd.comp_hasDerivAt y₀ ((hasDerivAt_const y₀ x₀).prodMk (hasDerivAt_id' y₀))).unique h2
+  ext <;> simpa
+
+/-- Strogi minimum pri D > 0, A > 0.
+pomozno -/
+theorem test_min {f fx fy : ℝ × ℝ → ℝ} {x₀ y₀ A B C : ℝ} (hf : ContDiffAt ℝ 2 f (x₀, y₀))
+    (hx : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun x => f (x, p.2)) (fx p) p.1) (hy : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun y => f (p.1, y)) (fy p) p.2)
+    (h1 : fx (x₀, y₀) = 0) (h2 : fy (x₀, y₀) = 0)
+    (hA : HasDerivAt (fun x => fx (x, y₀)) A x₀) (hB : HasDerivAt (fun y => fx (x₀, y)) B y₀) (hC : HasDerivAt (fun y => fy (x₀, y)) C y₀)
+    (hD : 0 < A * C - B ^ 2) (h : 0 < A) : ∀ᶠ q in 𝓝[≠] (x₀, y₀), f (x₀, y₀) < f q := by
+  have hC0 : 0 < C := (isti_predznak hD).1.1 h
+  have hm : 0 < (A * C - B ^ 2) / (A + C) := by positivity
+  obtain ⟨δ, hδ, H⟩ := prirastek hf (stac hf (h1 ▸ hx.self_of_nhds) (h2 ▸ hy.self_of_nhds)) (half_pos hm)
+  rw [eventually_nhdsWithin_iff]
+  refine Metric.eventually_nhds_iff.2 ⟨δ, hδ, fun q hq hne => ?_⟩
+  obtain ⟨s, s0, hs⟩ := H (q - (x₀, y₀)) (by rwa [← dist_eq_norm])
+  have hv : 0 < ‖q - (x₀, y₀)‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
+  rw [hesse_forma hf hx hy hA hB hC, add_sub_cancel] at hs
+  generalize q - (x₀, y₀) = v at hs hv
+  have hn : ‖v‖ ^ 2 ≤ v.1 ^ 2 + v.2 ^ 2 := by
+    rw [Prod.norm_def]
+    rcases max_choice ‖v.1‖ ‖v.2‖ with e | e <;> rw [e, Real.norm_eq_abs, sq_abs] <;> nlinarith [sq_nonneg v.1, sq_nonneg v.2]
+  have hQ : (A * C - B ^ 2) / (A + C) * (v.1 ^ 2 + v.2 ^ 2) ≤ A * v.1 ^ 2 + 2 * B * v.1 * v.2 + C * v.2 ^ 2 := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    nlinarith [sq_nonneg (A * v.1 + B * v.2), sq_nonneg (B * v.1 + C * v.2)]
+  have := mul_le_mul_of_nonneg_left hn hm.le
+  have hp : 0 < (A * C - B ^ 2) / (A + C) * ‖v‖ ^ 2 := by positivity
+  have := mul_pos s0 (show 0 < A * v.1 ^ 2 + 2 * B * v.1 * v.2 + C * v.2 ^ 2 - (A * C - B ^ 2) / (A + C) / 2 * ‖v‖ ^ 2 by linarith)
+  linarith [(abs_le.1 hs).1]
+
+/-- Kjer je forma pozitivna, f blizu točke zavzame večjo vrednost.
+pomozno -/
+theorem test_vec {f fx fy : ℝ × ℝ → ℝ} {x₀ y₀ A B C : ℝ} (hf : ContDiffAt ℝ 2 f (x₀, y₀))
+    (hx : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun x => f (x, p.2)) (fx p) p.1) (hy : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun y => f (p.1, y)) (fy p) p.2)
+    (h1 : fx (x₀, y₀) = 0) (h2 : fy (x₀, y₀) = 0)
+    (hA : HasDerivAt (fun x => fx (x, y₀)) A x₀) (hB : HasDerivAt (fun y => fx (x₀, y)) B y₀) (hC : HasDerivAt (fun y => fy (x₀, y)) C y₀)
+    (h : ∃ h k : ℝ, 0 < A * h ^ 2 + 2 * B * h * k + C * k ^ 2) : ∃ᶠ q in 𝓝 (x₀, y₀), f (x₀, y₀) < f q := by
+  obtain ⟨a, b, hQ⟩ := h
+  set Q := A * a ^ 2 + 2 * B * a * b + C * b ^ 2 with hQd
+  set N := ‖((a, b) : ℝ × ℝ)‖ with hN
+  have hN0 : 0 ≤ N := norm_nonneg _
+  have hε : 0 < Q / (2 * (N ^ 2 + 1)) := by positivity
+  obtain ⟨δ, hδ, H⟩ := prirastek hf (stac hf (h1 ▸ hx.self_of_nhds) (h2 ▸ hy.self_of_nhds)) hε
+  have hr : 0 < δ / (N + 1) := by positivity
+  refine pot (fun t => (x₀, y₀) + (t * (δ / (N + 1))) • ((a, b) : ℝ × ℝ)) (by fun_prop) (by simp) fun t t0 t1 => ?_
+  have hu0 : 0 < t * (δ / (N + 1)) := by positivity
+  have hu1 : t * (δ / (N + 1)) < δ / (N + 1) := mul_lt_of_lt_one_left hr t1
+  generalize t * (δ / (N + 1)) = u at hu0 hu1
+  have hnv : ‖u • ((a, b) : ℝ × ℝ)‖ = u * N := by rw [norm_smul, Real.norm_of_nonneg hu0.le]
+  obtain ⟨s, s0, hs⟩ := H (u • ((a, b) : ℝ × ℝ)) (by
+    rw [hnv]; rw [lt_div_iff₀ (by positivity)] at hu1; nlinarith)
+  rw [hesse_forma hf hx hy hA hB hC, hnv] at hs
+  simp only [Prod.smul_mk, smul_eq_mul] at hs ⊢
+  have e : A * (u * a) ^ 2 + 2 * B * (u * a) * (u * b) + C * (u * b) ^ 2 = u ^ 2 * Q := by rw [hQd]; ring
+  rw [e] at hs
+  have k : Q / (2 * (N ^ 2 + 1)) * (u * N) ^ 2 < u ^ 2 * Q := by
+    rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+    have : 0 < u ^ 2 * Q := by positivity
+    nlinarith [mul_nonneg this.le (sq_nonneg N)]
+  have := mul_pos s0 (sub_pos.2 k)
+  linarith [(abs_le.1 hs).1]
+
+/-- Test drugih odvodov: zadostni pogoj za strogi lokalni minimum in maksimum ter za sedlo; pri D = 0 sta možna minimum (x⁴ + y⁴) in sedlo (x⁴ − y⁴).
+trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#test-drugih-odvodov
+besedilo: »Izrek: naj ima $f$ zvezne druge parcialne odvode v okolici stacionarne točke $T_0$, $A = f_{xx}(T_0)$, $B = f_{xy}(T_0)$, $C = f_{yy}(T_0)$, $D = AC - B^2$. Pri $D > 0$, $A > 0$ je v $T_0$ strogi lokalni minimum, pri $D > 0$, $A < 0$ strogi lokalni maksimum, pri $D < 0$ sedlo; pri $D = 0$ test ne odloči.« -/
+theorem test_drugih_odvodov {f fx fy : ℝ × ℝ → ℝ} {x₀ y₀ A B C : ℝ} (hf : ContDiffAt ℝ 2 f (x₀, y₀))
+    (hx : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun x => f (x, p.2)) (fx p) p.1) (hy : ∀ᶠ p in 𝓝 (x₀, y₀), HasDerivAt (fun y => f (p.1, y)) (fy p) p.2)
+    (h1 : fx (x₀, y₀) = 0) (h2 : fy (x₀, y₀) = 0)
+    (hA : HasDerivAt (fun x => fx (x, y₀)) A x₀) (hB : HasDerivAt (fun y => fx (x₀, y)) B y₀) (hC : HasDerivAt (fun y => fy (x₀, y)) C y₀) :
+    (0 < A * C - B ^ 2 → 0 < A → ∀ᶠ q in 𝓝[≠] (x₀, y₀), f (x₀, y₀) < f q) ∧
+    (0 < A * C - B ^ 2 → A < 0 → ∀ᶠ q in 𝓝[≠] (x₀, y₀), f q < f (x₀, y₀)) ∧
+    (A * C - B ^ 2 < 0 → Sedlo f (x₀, y₀)) ∧
+    ((∀ s ∈ ({1, -1} : Set ℝ), ∀ x y : ℝ, HasDerivAt (fun x => x ^ 4 + s * y ^ 4) (4 * x ^ 3) x ∧ HasDerivAt (fun y => x ^ 4 + s * y ^ 4) (4 * s * y ^ 3) y ∧
+        HasDerivAt (fun x => 4 * x ^ 3) (12 * x ^ 2) x ∧ HasDerivAt (fun _ : ℝ => 4 * x ^ 3) 0 y ∧ HasDerivAt (fun y => 4 * s * y ^ 3) (12 * s * y ^ 2) y ∧
+        12 * (0 : ℝ) ^ 2 * (12 * s * 0 ^ 2) - 0 ^ 2 = 0) ∧
+      IsLocalMin (fun p : ℝ × ℝ => p.1 ^ 4 + 1 * p.2 ^ 4) (0, 0) ∧ Sedlo (fun p : ℝ × ℝ => p.1 ^ 4 + -1 * p.2 ^ 4) (0, 0)) := by
+  have nx := hx.mono fun p hp => hp.neg
+  have ny := hy.mono fun p hp => hp.neg
+  refine ⟨test_min hf hx hy h1 h2 hA hB hC, fun hD h => ?_, fun hD => ⟨?_, ?_⟩, fun s _ x y => ⟨?_, ?_, ?_, hasDerivAt_const _ _, ?_, by norm_num⟩, ?_, ?_⟩
+  · exact (test_min (f := fun p => -f p) (fx := fun p => -fx p) (fy := fun p => -fy p) hf.neg nx ny (by simp [h1]) (by simp [h2])
+      hA.neg hB.neg hC.neg (by linarith) (by linarith)).mono fun q hq => neg_lt_neg_iff.1 hq
+  · obtain ⟨a, b, h⟩ := ((forma A B C).2.2 hD).2
+    exact (test_vec (f := fun p => -f p) (fx := fun p => -fx p) (fy := fun p => -fy p) hf.neg nx ny (by simp [h1]) (by simp [h2])
+      hA.neg hB.neg hC.neg ⟨a, b, by linarith⟩).mono fun q hq => neg_lt_neg_iff.1 hq
+  · exact test_vec hf hx hy h1 h2 hA hB hC ((forma A B C).2.2 hD).1
+  · exact pol 1 0 0 0 (s * y ^ 4) (fun x => by ring) (by ring)
+  · exact pol s 0 0 0 (x ^ 4) (fun x => by ring) (by ring)
+  · exact pol 0 4 0 0 0 (fun x => by ring) (by ring)
+  · exact pol 0 (4 * s) 0 0 0 (fun x => by ring) (by ring)
+  · simpa using cetrte.1
+  · simpa [sub_eq_add_neg] using cetrte.2.1
+
+example := (test_drugih_odvodov (f := fun p => p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2) (fx := fun p => 3 * p.1 ^ 2 - 3 * p.2) (fy := fun p => 3 * p.2 ^ 2 - 3 * p.1)
+  (x₀ := 1) (y₀ := 1) (by fun_prop) (Eventually.of_forall fun p => (p2_korak1 p.1 p.2).1) (Eventually.of_forall fun p => (p2_korak1 p.1 p.2).2)
+  (by norm_num) (by norm_num) ((p2_korak4 1 1).1) ((p2_korak4 1 1).2.2.1) ((p2_korak4 1 1).2.1)).1 (by norm_num) (by norm_num)
+example := (test_drugih_odvodov (f := fun p => p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2) (fx := fun p => 3 * p.1 ^ 2 - 3 * p.2) (fy := fun p => 3 * p.2 ^ 2 - 3 * p.1)
+  (x₀ := 0) (y₀ := 0) (by fun_prop) (Eventually.of_forall fun p => (p2_korak1 p.1 p.2).1) (Eventually.of_forall fun p => (p2_korak1 p.1 p.2).2)
+  (by norm_num) (by norm_num) ((p2_korak4 0 0).1) ((p2_korak4 0 0).2.2.1) ((p2_korak4 0 0).2.1)).2.2.1 (by norm_num)
+
+/-- Brez odvedljivosti povzetek ne velja: |x| + |y| ima v (0, 0) minimum, parcialnega odvoda po x pa tam ni.
+pomozno -/
+theorem ekstrem_brez_odvoda : IsLocalMin (fun p : ℝ × ℝ => |p.1| + |p.2|) (0, 0) ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => |x| + |(0 : ℝ)|) 0 := by
+  refine ⟨Eventually.of_forall fun p => by simpa using add_nonneg (abs_nonneg p.1) (abs_nonneg p.2), ?_⟩
+  simpa using not_differentiableAt_abs_zero
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.EkstremiFunkcijVecSpremenljivk

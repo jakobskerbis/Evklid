@@ -190,10 +190,27 @@ example := unija_dokaz kov {true} {false} (by simp) (by simp)
 
 /-! ## Razlaga: štetje -/
 
-/-- Pravilo produkta za k korakov.
+/-- Zaporedja prvih k izbir (zadnja izbira je na začetku seznama); `m l` je množica možnosti po dosedanjih izbirah l. -/
+def zaporedja {α : Type*} [DecidableEq α] (m : List α → Finset α) : ℕ → Finset (List α)
+  | 0 => {[]}
+  | k + 1 => (zaporedja m k).biUnion fun l => (m l).image (· :: l)
+
+/-- Pravilo produkta za k korakov: množica možnosti sme biti odvisna od prejšnjih izbir, njihovo število ne.
 trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#pravilo-produkta
 besedilo: »Če izbiro opravimo v $k$ zaporednih korakih in je v $i$-tem koraku $n_i$ možnosti (ne glede na prejšnje izbire), je vseh izbir $n_1 \cdot n_2 \cdots n_k$.« -/
-theorem pravilo_produkta (k : ℕ) (n : Fin k → ℕ) : Fintype.card ((i : Fin k) → Fin (n i)) = ∏ i, n i := by simp
+theorem pravilo_produkta {α : Type*} [DecidableEq α] (m : List α → Finset α) (n : ℕ → ℕ) (k : ℕ)
+    (h : ∀ i < k, ∀ l ∈ zaporedja m i, #(m l) = n i) : #(zaporedja m k) = ∏ i ∈ range k, n i := by
+  induction k with
+  | zero => simp [zaporedja]
+  | succ k ih =>
+    rw [prod_range_succ, ← ih fun i hi => h i (hi.trans k.lt_succ_self), zaporedja, card_biUnion]
+    · rw [sum_congr rfl fun l hl => (card_image_of_injective _ (fun _ _ e => (List.cons.inj e).1)).trans
+        (h k k.lt_succ_self l hl), sum_const, smul_eq_mul]
+    · intro a _ b _ hab
+      simp only [disjoint_left, mem_image, not_exists, not_and]
+      rintro _ ⟨x, _, rfl⟩ y _ hy
+      exact hab (List.cons.inj hy).2.symm
+example := pravilo_produkta (fun l : List (Fin 4) => univ \ l.toFinset) (4 - ·) 3 (by decide +kernel)
 
 /-- Permutacije so izbire k = n brez ponavljanja.
 trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#permutacije

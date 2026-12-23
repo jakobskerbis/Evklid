@@ -895,12 +895,20 @@ theorem povzetek_smerni {f : V → ℝ} {p : V} (h : DifferentiableAt ℝ f p) :
 
 example := povzetek_smerni (f := fun p => p.1) (p := 0) (by fun_prop)
 
-/-- Divergenca in rotor po komponentah, togo vrtenje.
+/-- Divergenca po komponentah.
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#povzetek-div-rot
-besedilo: »$\operatorname{div}\vec F = P_x + Q_y + R_z$ meri izviranje; $\operatorname{rot}\vec F = (R_y - Q_z, P_z - R_x, Q_x - P_y)$ meri vrtinčenje, pri togem vrtenju $2\vec\omega$.« -/
-theorem povzetek_div_rot (P Q R : V → ℝ) (p w : V) : div (fun q => (P q, Q q, R q)) p = dx P p + dy Q p + dz R p ∧
-    rot (fun q => (P q, Q q, R q)) p = (dy R p - dz Q p, dz P p - dx R p, dx Q p - dy P p) ∧ rot (kri w) p = (2 : ℝ) • w :=
-  ⟨rfl, rfl, (togo w p.1 p.2.1 p.2.2).2⟩
+besedilo: »$\operatorname{div}\vec F = P_x + Q_y + R_z$« -/
+theorem povzetek_div_rot (P Q R : V → ℝ) (p : V) : div (fun q => (P q, Q q, R q)) p = dx P p + dy Q p + dz R p := by rfl
+
+/-- Rotor po komponentah.
+trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#povzetek-rot
+besedilo: »$\operatorname{rot}\vec F = (R_y - Q_z, P_z - R_x, Q_x - P_y)$« -/
+theorem povzetek_rot (P Q R : V → ℝ) (p : V) : rot (fun q => (P q, Q q, R q)) p = (dy R p - dz Q p, dz P p - dx R p, dx Q p - dy P p) := by rfl
+
+/-- Rotor hitrosti ω × r pri togem vrtenju.
+trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#povzetek-togo
+besedilo: »pri togem vrtenju $2\vec\omega$« -/
+theorem povzetek_togo (w p : V) : rot (kri w) p = (2 : ℝ) • w := (togo w p.1 p.2.1 p.2.2).2
 
 /-- Identiteti in obstoj potenciala na ℝ³.
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#povzetek-potencial

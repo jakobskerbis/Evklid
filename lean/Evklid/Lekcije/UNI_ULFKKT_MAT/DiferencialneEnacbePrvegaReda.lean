@@ -1887,4 +1887,51 @@ theorem kviz5 {k : ℝ} (hk : 0 < k) : ∀ c₀ : ℝ, 0 < c₀ → ∀ t, c₀ 
 
 example := kviz5 one_pos 1 one_pos
 
+/-- Logistična rešitev se približuje nosilnosti K.
+pomozno -/
+theorem logisticna_limita {r K N₀ : ℝ} (hr : 0 < r) (h0 : 0 < N₀) (h1 : N₀ < K) (N : ℝ → ℝ)
+    (h : JeResitev (fun _ v => r * v * (1 - v / K)) univ N ∧ N 0 = N₀) : Filter.Tendsto N Filter.atTop (nhds K) := by
+  rw [(logisticna_z r h0 h1 N).1 h]
+  have l : Filter.Tendsto (fun t : ℝ => exp (-r * t)) Filter.atTop (nhds 0) :=
+    tendsto_exp_atBot.comp (Filter.tendsto_id.const_mul_atTop_of_neg (neg_neg_of_pos hr))
+  have := (tendsto_const_nhds (x := K)).div ((l.const_mul (K / N₀ - 1)).const_add 1) (by simp)
+  rw [mul_zero, add_zero, div_one] at this
+  exact this
+
+example := logisticna_limita one_pos one_pos one_lt_two _ ((logisticna_z 1 one_pos one_lt_two _).2 rfl)
+
+/-- Drugi odvod logistične rešitve: pod K/2 je krivulja konveksna, nad K/2 konkavna (oblika črke S).
+pomozno -/
+theorem logisticna_prevoj {r K : ℝ} (hr : 0 < r) {N : ℝ → ℝ} (h : JeResitev (fun _ v => r * v * (1 - v / K)) univ N) (t : ℝ)
+    (h0 : 0 < N t) (h1 : N t < K) : ∃ d, HasDerivAt (fun t => r * N t * (1 - N t / K)) d t ∧ (0 < d ↔ N t < K / 2) ∧ (d < 0 ↔ K / 2 < N t) := by
+  have hK : 0 < K := h0.trans h1
+  have hN : HasDerivAt N (r * N t * (1 - N t / K)) t := h t (mem_univ t)
+  have hp : 0 < r * N t * (1 - N t / K) := mul_pos (mul_pos hr h0) (sub_pos.2 ((div_lt_one hK).2 h1))
+  have c : 0 < r * (r * N t * (1 - N t / K)) * (2 / K) := by positivity
+  refine ⟨r * (r * N t * (1 - N t / K)) * (2 / K) * (K / 2 - N t), ((hN.const_mul r).mul ((hN.div_const K).const_sub 1)).congr_deriv ?_, ?_, ?_⟩
+  · field_simp; ring
+  · rw [mul_pos_iff_of_pos_left c, sub_pos]
+  · rw [← neg_pos, ← mul_neg, mul_pos_iff_of_pos_left c, neg_pos, sub_neg]
+
+example := logisticna_prevoj one_pos ((logisticna_z 1 one_pos one_lt_two _).2 rfl).1 0 (by norm_num) (by norm_num)
+
+/-- Krivulja, ki začne pod K/2, ima obliko črke S: do trenutka T z N(T) = K/2 je konveksna, potem konkavna, in se približuje K.
+trditev: UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#slika-crka-s
+besedilo: »tiste, ki začnejo pod $K/2$, imajo obliko črke S.« -/
+theorem slika_crka_s {r K N₀ : ℝ} (hr : 0 < r) (h0 : 0 < N₀) (h1 : N₀ < K / 2) (N : ℝ → ℝ)
+    (h : JeResitev (fun _ v => r * v * (1 - v / K)) univ N ∧ N 0 = N₀) :
+    Tendsto N atTop (𝓝 K) ∧ ∃ T > 0, N T = K / 2 ∧
+      ∀ t, ∃ d, HasDerivAt (fun t => r * N t * (1 - N t / K)) d t ∧ (0 < d ↔ t < T) ∧ (d < 0 ↔ T < t) := by
+  have hK : N₀ < K := by linarith
+  have hl := logisticna_limita hr h0 hK N h
+  obtain ⟨hb, hm⟩ := slika_logisticna hr h0 hK N h
+  have hc : Continuous N := continuous_iff_continuousAt.2 fun t => (h.1 t (mem_univ t)).continuousAt
+  obtain ⟨b, hb1, hb2⟩ := ((hl.eventually (eventually_gt_nhds (show K / 2 < K by linarith))).and (eventually_gt_atTop 0)).exists
+  obtain ⟨T, hT, e⟩ := intermediate_value_Icc hb2.le hc.continuousOn (show K / 2 ∈ Icc (N 0) (N b) from ⟨by rw [h.2]; exact h1.le, hb1.le⟩)
+  refine ⟨hl, T, hm.lt_iff_lt.1 (by rw [e, h.2]; exact h1), e, fun t => ?_⟩
+  obtain ⟨d, hd, a1, a2⟩ := logisticna_prevoj hr h.1 t (hb t).1 (hb t).2
+  exact ⟨d, hd, by rw [a1, ← e, hm.lt_iff_lt], by rw [a2, ← e, hm.lt_iff_lt]⟩
+
+example := slika_crka_s (K := 4) one_pos one_pos (by norm_num) _ ((logisticna_z 1 one_pos (by norm_num) _).2 rfl)
+
 end Evklid.Lekcije.UNI_ULFKKT_MAT.DiferencialneEnacbePrvegaReda

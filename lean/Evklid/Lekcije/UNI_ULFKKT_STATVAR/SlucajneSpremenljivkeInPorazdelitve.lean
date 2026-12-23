@@ -8,7 +8,7 @@ gostote; tabelirane vrednosti so dokazane z mejami. Bernoullijevo zaporedje so i
 verjetnosti posameznih poskusov; `Pbin n p k` = P(X = k), `Pvsaj n p m` = P(X ≥ m) za število uspehov. Poissonova porazdelitev
 je Mathlibova `poissonMeasure`. Enote so izpuščene, odstotki so deleži. Približki imajo mejo polovice zadnjega mesta (ali manjšo),
 razen kjer izrek pove drugače.
-Ni v Leanu: zgodba, risbe, analogije, izbira pravega modela (zakaj binomska, Poissonova …); da so eksponentne edine zvezne
+Ni v Leanu: srednji čas eksponentne porazdelitve 1/λ (50 000 h pri detektorju); zgodba, risbe, analogije, izbira pravega modela (zakaj binomska, Poissonova …); da so eksponentne edine zvezne
 porazdelitve brez spomina na [0, ∞); praktično pravilo n ≥ 50, p ≤ 0,1; zapis (1 − p_n)^n z logaritmom v dokazu Poissonovega izreka
 (sam izrek je dokazan); zveza med Poissonovim štetjem in čakanjem kot procesom; tabela Bin(7; 0,3) (prekratki citati).
 -/
@@ -720,14 +720,28 @@ theorem tocka_dokaz {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbab
   ⟨(h.tocka a).1, h.F_zvezna, (h.tocka a).2⟩
 example := (tocka_dokaz mN _ _ zN 28).1 1 one_pos
 
-/-- Pri zvezni spremenljivki je vseeno, ali pišemo < ali ≤.
+/-- Pri zvezni spremenljivki je vseeno, ali pišemo < ali ≤: enostransko (tudi > in ≥) in pri vseh štirih oblikah intervala.
 trditev: UNI-ULFKKT-STATVAR/slucajne-spremenljivke-in-porazdelitve#strogo
 besedilo: »Posledica: pri zvezni spremenljivki je vseeno, ali pišemo $<$ ali $\le$.« -/
 theorem strogo {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (f : ℝ → ℝ)
     (h : Zvezna P X f) : (∀ b, P.real {ω | X ω < b} = P.real {ω | X ω ≤ b}) ∧
-    ∀ a b, a ≤ b → P.real {ω | a < X ω ∧ X ω ≤ b} = P.real {ω | a ≤ X ω ∧ X ω ≤ b} :=
-  ⟨h.strogo, fun a b hab => by rw [h.interval a b hab, h.zaprt a b hab]⟩
-example := (strogo mN _ _ zN).2 0 1 (by norm_num)
+    (∀ a, P.real {ω | a < X ω} = P.real {ω | a ≤ X ω}) ∧
+    ∀ a b, P.real {ω | a < X ω ∧ X ω ≤ b} = P.real {ω | a ≤ X ω ∧ X ω ≤ b} ∧
+      P.real {ω | a < X ω ∧ X ω < b} = P.real {ω | a ≤ X ω ∧ X ω ≤ b} ∧
+      P.real {ω | a ≤ X ω ∧ X ω < b} = P.real {ω | a ≤ X ω ∧ X ω ≤ b} := by
+  have k : ∀ (S T : Set Ω) (c : ℝ), S ⊆ T → T ⊆ S ∪ {ω | X ω = c} → P.real S = P.real T := fun S T c h1 h2 => by
+    refine le_antisymm (measureReal_mono h1) ?_
+    have := (measureReal_mono h2).trans (measureReal_union_le (μ := P) _ _)
+    rwa [(h.tocka c).2.2, add_zero] at this
+  have l : ∀ a b, P.real {ω | a < X ω ∧ X ω ≤ b} = P.real {ω | a ≤ X ω ∧ X ω ≤ b} := fun a b =>
+    k _ _ a (fun ω hω => ⟨hω.1.le, hω.2⟩) fun ω hω => (lt_or_eq_of_le hω.1).imp (fun q => ⟨q, hω.2⟩) Eq.symm
+  refine ⟨h.strogo, fun a => k _ _ a (fun ω hω => show a ≤ X ω from le_of_lt (show a < X ω from hω)) fun ω hω =>
+    (lt_or_eq_of_le (show a ≤ X ω from hω)).imp (fun q => q) Eq.symm,
+    fun a b => ⟨l a b, ?_, ?_⟩⟩
+  · rw [← l a b]
+    exact k _ _ b (fun ω hω => ⟨hω.1, hω.2.le⟩) fun ω hω => (lt_or_eq_of_le hω.2).imp (fun q => ⟨hω.1, q⟩) id
+  · exact k _ _ b (fun ω hω => ⟨hω.1, hω.2.le⟩) fun ω hω => (lt_or_eq_of_le hω.2).imp (fun q => ⟨hω.1, q⟩) id
+example := (strogo mN _ _ zN).2.2 25 31
 
 /-- Termometer: nad točko je ploščina 0, odčitek 28 pomeni interval.
 trditev: UNI-ULFKKT-STATVAR/slucajne-spremenljivke-in-porazdelitve#termometer
@@ -1022,7 +1036,7 @@ example := primer3_b mE _ zE 23 (by norm_num)
 /-- Primer 3 (b): logaritmiranje.
 trditev: UNI-ULFKKT-STATVAR/slucajne-spremenljivke-in-porazdelitve#primer3-log
 besedilo: »Logaritmiramo: $0{,}1\, t = \ln 10 \approx 2{,}303$, zato $t \approx 23{,}0\,\mathrm{min}$.« -/
-theorem primer3_log (t : ℝ) : (Real.exp (-(0.1 * t)) = 0.1 ↔ 0.1 * t = Real.log 10) ∧ |Real.log 10 - 2.303| < 0.0006 ∧
+theorem primer3_log (t : ℝ) : (Real.exp (-(0.1 * t)) = 0.1 ↔ 0.1 * t = Real.log 10) ∧ |Real.log 10 - 2.303| < 0.0005 ∧
     (0.1 * t = Real.log 10 → |t - 23.0| < 0.05) := by
   have h3 : Real.exp (-Real.log 10) = 0.1 := by rw [Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
   have h := ln10
@@ -1117,7 +1131,7 @@ theorem na_vrsti {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabili
     pog P {ω | s + 1 < T ω} {ω | s < T ω} = P.real {ω | 1 < T ω} := brez_spomina P T l hl h s 1 hs (by norm_num)
 example := na_vrsti mE _ 0.1 (by norm_num) zE 20 (by norm_num)
 
-/-- Povzetek: diskretna in zvezna.
+/-- Povzetek: zvezna spremenljivka.
 trditev: UNI-ULFKKT-STATVAR/slucajne-spremenljivke-in-porazdelitve#povzetek-vrsti
 besedilo: »Zvezna: gostota $f$, verjetnost je ploščina pod njo; $P(X = a) = 0$.« -/
 theorem povzetek_vrsti {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (f : ℝ → ℝ)
@@ -1373,7 +1387,7 @@ example := (naloga2_enakomerna mU _ zU).1 2 (by norm_num) (by norm_num)
 
 /-! ## Drugače -/
 
-/-- Stolpci Bin(7; 0,3) in lastnosti treh gostot.
+/-- Vrh normalne in ploščina enakomerne.
 trditev: UNI-ULFKKT-STATVAR/slucajne-spremenljivke-in-porazdelitve#vrh-in-ploscina
 besedilo: »normalna je zvon z vrhom pri $\mu$; enakomerna je vodoraven pravokotnik nad $[a, b]$ z višino $\frac{1}{b-a}$, da je njegova ploščina $1$« -/
 theorem vrh_in_ploscina : (∀ μ σ x : ℝ, 0 < σ → fnor μ σ x ≤ fnor μ σ μ) ∧
