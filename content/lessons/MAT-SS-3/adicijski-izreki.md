@@ -385,7 +385,7 @@ Tina razloži drugače. Premik jagode razdeli na dva dela: »desni del« $\cos\a
 
 višina $= \sin\alpha\cos\beta + \cos\alpha\sin\beta$.
 
-Luka preveri z $\alpha = \beta = 60^\circ$: $2 \cdot \frac{\sqrt{3}}{2} \cdot \frac{1}{2} \approx 0{,}866 = \sin 120^\circ$. Jagoda ostane na torti.
+Luka preveri z $\alpha = \beta = 60^\circ$: $2 \cdot \frac{\sqrt{3}}{2} \cdot \frac{1}{2} = \frac{\sqrt{3}}{2} = \sin 120^\circ \approx 0{,}866$. Jagoda ostane na torti.
 
 ## Preveri se
 

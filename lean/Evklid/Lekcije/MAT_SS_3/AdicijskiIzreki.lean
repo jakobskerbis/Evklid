@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/adicijski-izreki.md
-sha256: f45a6aef26bab99f466515849f7914aaeff2d109cc3b6e2645104a7e993e7e66
+sha256: 2a29ebd3c4c97f52e76c8913a8d138b775535207abb6406faf2cf15be272a2b0
 Ni v Leanu: uganka s pico in zgodba o torti kot besedilo (dokazani so njuni računi); simulacija »Adicijski
 izreki«; geometrijska utemeljitev z zrcaljenjem čez os x (dokazani sta enakosti cos(−β) = cos β,
 sin(−β) = −sin β); »graf sinusa, premaknjen za 90° v levo, je graf kosinusa« (dokazana je enakost
@@ -1265,7 +1265,7 @@ theorem drugace_trije :
 /-- Drugače, kot zgodba: Lukova »višina« sin 60° + sin 60° = √3 ≈ 1,73 je večja od 1 (jagoda bi zletela s
 torte); pravilno sin 60° cos 60° + cos 60° sin 60° = 2·√3/2·1/2 = √3/2 ≈ 0,866 = sin 120°.
 trditev: MAT-SS-3/adicijski-izreki#zgodba
-besedilo: »Luka preveri z $\alpha = \beta = 60^\circ$: $2 \cdot \frac{\sqrt{3}}{2} \cdot \frac{1}{2} \approx 0{,}866 = \sin 120^\circ$. Jagoda ostane na torti.« -/
+besedilo: »Luka preveri z $\alpha = \beta = 60^\circ$: $2 \cdot \frac{\sqrt{3}}{2} \cdot \frac{1}{2} = \frac{\sqrt{3}}{2} = \sin 120^\circ \approx 0{,}866$. Jagoda ostane na torti.« -/
 theorem zgodba : sin (π / 3) + sin (π / 3) = √3 ∧ (1.725 : ℝ) < √3 ∧ √3 < 1.735 ∧ 1 < √3 ∧
     sin (π / 3) * cos (π / 3) + cos (π / 3) * sin (π / 3) = 2 * (√3 / 2) * (1 / 2) ∧
     2 * (√3 / 2) * (1 / 2) = sin (2 * π / 3) ∧ (0.8655 : ℝ) < √3 / 2 ∧ √3 / 2 < 0.8665 := by
