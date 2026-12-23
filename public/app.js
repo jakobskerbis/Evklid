@@ -37,7 +37,7 @@ import { initFeedback, showFeedback, renderFeedbackCard } from "./feedback.js";
 import { initInstall, installSheetOpen, closeInstallSheet } from "./install.js";
 // Igre (games/, ~0,7 MB kode; naloge predmetov še ~0,1–0,4 MB na predmet, games/subjects/) se naložijo šele, ko jih učenec odpre, ali v mirnem trenutku po
 // zagonu: prvo odprtje Evklida mora prenesti in zagnati pol manj kode (j, 2026-11-04: »stran deluje počasi«).
-import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
+import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl, vRoku } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
 let gamesMod = null;
 let gamesCtx = null;
 let gamesP = null;
@@ -176,6 +176,7 @@ const openTopic = (id, ...a) => {
   return vad("openTopic")(id, ...a);
 };
 const nextPractice = vad("nextPractice");
+const vadiTemo = vad("vadiTemo"); // tema z nalogo ali testom predznanja na vrhu (»Vadi«)
 const learnWithTutor = vad("learnWithTutor");
 const startSession = vad("startSession");
 const loadCompetition = (...a) => {
@@ -476,7 +477,7 @@ const fromPack = (url, opts, napaka) => {
     () => Promise.reject(napaka()),
   );
 };
-const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true });
+const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true }), prepozno = brezPovezave(() => t("off.serverBusy"));
 // Računalnik z Evklidom je ugasnjen ali okno ni odprto: ngrok ali Cloudflare vrneta
 // svojo napako. Takrat delamo kot brez povezave (vaje iz shranjenega paketa).
 // Napaka v JSON pride od našega strežnika (npr. 502, ko branje rokopisa ne uspe):
@@ -502,9 +503,9 @@ function setUpdating(on) {
   serverUpdating = on;
   setTimeout(() => syncOfflineBanner(), 0);
 }
-async function fetchThroughRestart(url, init) {
+async function fetchThroughRestart(url, init, rok = 0) {
   try {
-    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)) });
+    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)), rok });
   } finally {
     setUpdating(false);
   }
@@ -559,8 +560,8 @@ const api = (url, opts = {}) => {
   // ohrani: klic, ki ne spremeni ničesar, kar je shranjeno (naloga vadnice vnaprej, prefetchPractice).
   if (!get && !opts.ohrani) sprememba();
   const w = get && apiWarm.take(url);
-  if (w) return w.catch(() => api(url));
-  if (get && apiInFlight.has(url)) return apiInFlight.get(url).then(kopija);
+  const skupen = w ? w.catch(() => api(url, opts)) : get && apiInFlight.get(url)?.then(kopija);
+  if (skupen) return vRoku(skupen, opts.rok, () => (apiInFlight.delete(url), prepozno()), () => serverUpdating); // »Poskusi znova« vpraša na novo
   const p = (async () => {
     const id = ++apiSeq;
     if (!opts.ozadje) apiOpen.add(id); // klic v ozadju (paket za vaje brez povezave) ne zadrži konca zagona
@@ -591,18 +592,18 @@ const apiCall = async (url, opts = {}) => {
     if (local !== undefined) return local;
     throw napaka();
   }
-  const { ozadje, ohrani, ...init } = opts;
+  const { ozadje, ohrani, rok, ...init } = opts; // rok: najdaljše čakanje na odgovor strežnika (naloga-ux.js CAKAJ_MS)
   const res = await fetchThroughRestart(url, {
     ...init,
     headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
     body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
-  });
+  }, rok);
   if (!res || (res.status === 503 && res.headers.get("X-Offline")) || serverDown(res)) {
     // Gostitelj odgovori, naš strežnik pa ne (npr. med objavo nove različice): ne pišemo »Ni povezave z internetom«.
     // offline: sporočilo je že prevedeno in pove, ali manjka povezava ali odgovor strežnika (npr. 502 med objavo).
     // Brez odgovora ob delujočem internetu (navigator.onLine) ne dela Evklid, ne učenčeva povezava (UX maturanta 11).
     const napaka = brezPovezave(() => (navigator.onLine === false ? t("off.noConnection") : t("off.serverBusy")));
-    const local = fromPack(url, opts, napaka);
+    const local = res === undefined && navigator.onLine !== false ? res : fromPack(url, opts, napaka); // prepozno ni »brez povezave«
     if (local !== undefined) return local;
     throw napaka();
   }
@@ -611,7 +612,7 @@ const apiCall = async (url, opts = {}) => {
     // status: strežnik je odgovoril (napaka ni v povezavi); body: dodatni podatki (npr. unavailable).
     throw Object.assign(new Error(serverError(err, res.status)), { status: res.status, body: err });
   }
-  return res.json();
+  return vRoku(res.json(), rok, prepozno);
 };
 
 const MODE_NAMES = { A: t("chatMode.A"), B: t("chatMode.B") };
@@ -3686,7 +3687,7 @@ document.addEventListener("click", (e) => {
 wireDanes({
   state,
   start: startSession,
-  topic: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())),
+  topic: (id) => (setBack("path"), vadiTemo(id)),
   save: (st, settings, yes) =>
     api(`/api/students/${st.id}`, { method: "PUT", body: { settings } })
       .then((u) => (studentUpdated(u), yes && currentView === "path" && loadPath()))
@@ -3710,7 +3711,7 @@ async function loadProgress() {
       st.settings.goal_reminder && st.settings.goal_date ? `<div class="goal-reminder preview">${reminderCardHtml(st, { preview: true })}</div>` : ""
     }`;
   const p = await api(`/api/students/${state.student.id}/progress`);
-  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
+  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), vadiTemo(id)) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
   // Delovni list za doma iz šibkih tem (iz nalog v Vadnici; strežnik pove, če je zaklenjen).
   const sheetBtn = $("#weak-sheet");
   $("#weak-sheet-msg").hidden = true;
@@ -4044,7 +4045,7 @@ function showTestPrep(edit = false) {
     (m) =>
       m.odpri(
         {
-          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, nextPractice, learnWithTutor, openLesson,
+          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, vadiTemo, nextPractice, learnWithTutor, openLesson,
           getStudent: () => state.student,
           pathKey: () => state.pathKey,
           box: () => $("#topic-content"),
@@ -4808,7 +4809,7 @@ initTextbook({
   renderMath,
   escapeHtml,
   getStudent: () => state.student,
-  openTopic,
+  openTopic, vadiTemo,
   nextPractice,
   learnWithTutor,
   showView,
@@ -4848,7 +4849,7 @@ initOpen({
   },
   openFormulas: () => openFromTutor({ view: "graph", mode: "formulas" }),
   openGraph: (exprs) => openGraphOverlay(exprs, t("nav.chat")),
-  openPractice: (id) => (setBack("path"), openTopic(id).then((x) => !x && currentView === "topic" && state.topic?.id === id && $("#t-practice") && nextPractice())), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
+  openPractice: (id) => (setBack("path"), vadiTemo(id)), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
   openCalc: (mode) => openFromTutor({ view: "graph", mode: mode || (calcSubject() === "KEM" ? "pse" : null) }), // kalkulator iz pogovora (P1-9 A); brez načina kot gumb v glavi
 });
 

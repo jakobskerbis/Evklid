@@ -128,7 +128,7 @@ function nujnoHtml(n) {
 
 // ---------- vstop ----------
 /**
- * deps: { api, renderMath, renderDone?, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic,
+ * deps: { api, renderMath, renderDone?, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, vadiTemo,
  *         nextPractice, learnWithTutor, openLesson, getStudent, pathKey, box }
  * opts: { uredi: true } odpre korak 1 (sprememba testa).
  */
@@ -187,7 +187,7 @@ async function korakTest(n = nov()) {
     )
     .join("");
   const el = izrisi(
-    `${uredi ? glava({ naslov: t("pr.settings"), nazaj: true }) : glava({ naslov: t("pr.newTitle"), pod: `${t("pr.step", { n: 1 })} · ${t("pr.step1")}`, nazaj: false }) + koraki(1)}
+    `${uredi ? glava({ naslov: t("pr.settings"), nazaj: true }) : glava({ naslov: t("pr.newTitle"), pod: `${t("pr.step", { n: 1 })} · ${t("pr.step1")}`, nazaj: true }) + koraki(1)}
     <form class="pr-form" id="pr-test" novalidate>
       <div class="pr-uvod"><h2>${esc(t("pr.which"))}</h2><p class="muted">${esc(t("pr.whichSub"))}</p><p class="muted pr-pot">${esc(p.label || "")}</p></div>
       <ul class="card pr-seznam">${enote}</ul>
@@ -199,7 +199,8 @@ async function korakTest(n = nov()) {
     n,
   );
   if (!el) return;
-  el.querySelector("[data-pr-nazaj]")?.addEventListener("click", () => domov());
+  // Prvi korak: nazaj na Učno pot (UX-125); nastavitve obstoječega testa: na »Danes«.
+  el.querySelector("[data-pr-nazaj]").addEventListener("click", () => (uredi ? domov() : D.showView("path")));
   const f = el.querySelector("#pr-test");
   const err = el.querySelector(".pr-err");
   f.addEventListener("submit", async (e) => {
@@ -679,6 +680,7 @@ function izrisiDomov(n) {
     `${glava({
       naslov: t("pr.title"),
       pod: [priprava.naslov, plan?.unitTitles?.join(", ")].filter(Boolean).join(" · "),
+      nazaj: true,
       desno: `<button type="button" class="ghost icon-only" data-pr-nastavitve aria-label="${esc(t("pr.settings"))}" title="${esc(t("pr.settings"))}">${icon("settings")}</button>`,
     })}
     <div class="pr-mreza"><div class="pr-st pr-st-l">
@@ -722,6 +724,7 @@ function izrisiDomov(n) {
     n,
   );
   if (!el) return;
+  el.querySelector("[data-pr-nazaj]").addEventListener("click", () => D.showView("path"));
   el.querySelector("[data-pr-nastavitve]").addEventListener("click", () => korakTest());
   el.querySelectorAll("[data-pr-obseg]").forEach((b) => b.addEventListener("click", () => korakTeme()));
   el.querySelector("[data-pr-zapiski]").addEventListener("click", () => korakZapiski(undefined, { uvod: false }));
@@ -738,8 +741,8 @@ async function odpriEnoto(u) {
   await vadi(u.tema.id, u.vrsta === "nova");
 }
 async function vadi(id, uvod = false) {
-  const pretest = await D.openTopic(id);
-  if (!pretest) await D.nextPractice(uvod ? { stay: true } : undefined);
+  if (!uvod) return D.vadiTemo(id);
+  if (!(await D.openTopic(id))) await D.nextPractice({ stay: true });
 }
 
 // ---------- tema: razlaga iz zapiskov z virom ----------
