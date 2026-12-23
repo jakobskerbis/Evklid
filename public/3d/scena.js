@@ -7,7 +7,7 @@ import * as THREE from "/vendor/three/build/three.module.js";
 import { OrbitControls } from "/vendor/three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "/vendor/three/examples/jsm/environments/RoomEnvironment.js";
 import { zavrtiOkoli } from "./vrtenje.js";
-import { kakovostNaprave, locljivostPlatna, vzorciMSAA as vzorciZaTocke, naDotik } from "./modeli.js";
+import { kakovostNaprave, locljivostPlatna, vzorciMSAA as vzorciZaTocke, naDotik, gostotaMirne, MIRNO_MS } from "./modeli.js";
 import { t } from "/i18n.js";
 
 export { THREE };
@@ -576,7 +576,7 @@ export function ustvariSceno(el, opts = {}) {
   let w = 0;
   let h = 1;
   let zamikZg = 0;
-  const vzorciMSAA = () => vzorciZaTocke(w * h * gostota * gostota, dotik);
+  const vzorciMSAA = (g = gostota) => vzorciZaTocke(w * h * g * g, dotik);
   // prisilno: nov composer ali ločljivost; sicer brez dela, če se velikost odra ni spremenila (posodobiVelikost ob izbiri)
   function velikost(prisilno = false) {
     const r = el.getBoundingClientRect();
@@ -586,26 +586,33 @@ export function ustvariSceno(el, opts = {}) {
     w = nw;
     h = nh;
     gostota = locljivostPlatna(locljivost, w, h, kakovost, dotik);
-    renderer.setPixelRatio(gostota);
-    renderer.setSize(w, h, false);
+    nastaviGostoto(gostota);
     camera.aspect = w / h;
     // zamik slike navzdol (px): na telefonu lebdijo gumbi in stikala organa levo zgoraj čez oder; model narišemo nižje in
     // malo manjšega (zgornji del navidezno višje slike), da jih ne prekrije (ocena srca n7). Žarki izbire to upoštevajo.
     if (zamikZg > 0 && h > 200) camera.setViewOffset(w, h + 2 * zamikZg, 0, 0, w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
+    narisi();
+  }
+  // Velikost platna pri gostoti g: `gostota` med premikanjem ali višja za mirno sliko (`ostra`). Sprememba platno
+  // počisti, zato mora izris slediti v istem klicu rAF (zanka).
+  let ostra = false;
+  function nastaviGostoto(g) {
+    ostra = g !== gostota;
+    renderer.setPixelRatio(g);
+    renderer.setSize(w, h, false);
     if (composer) {
       // Veliko platno: brez MSAA (štirikrat manj pomnilnika); vzorci se uporabijo ob ponovni pripravi ciljev v setSize.
-      const n = vzorciMSAA();
+      const n = vzorciMSAA(g);
       if (composer.renderTarget1.samples !== n) {
         composer.renderTarget1.samples = composer.renderTarget2.samples = n;
         composer.renderTarget1.dispose();
         composer.renderTarget2.dispose();
       }
-      composer.setPixelRatio(gostota);
+      composer.setPixelRatio(g);
       composer.setSize(w, h);
     }
-    narisi();
   }
   const ro = new ResizeObserver(() => velikost());
   ro.observe(el);
@@ -952,8 +959,20 @@ export function ustvariSceno(el, opts = {}) {
   const casi = [];
   let prejRisal = false;
   let stevec = 0;
+  let mirujeOd = 0; // čas zadnjega risanja; 0 = ni bilo še nič narisano ali je mirna slika že opravljena
+  let casOkvirja = 0; // drseči povprečni razmik med zaporedno narisanima okvirjema (ms)
+  const izrisi = (dt) => (aoVkljucen && composer ? composer.render(dt) : renderer.render(scene, camera));
+  // Po MIRNO_MS brez risanja en sam okvir z večjo gostoto (modeli.js gostotaMirne); ne šteje v samodejno kakovost.
+  function narisiMirno(dt) {
+    // __k3MejaMirneMs: samo preizkusi (SwiftShader je prepočasen za mejo, ki velja na napravah)
+    const g = gostotaMirne({ dpr: window.devicePixelRatio, w, h, kakovost, dotik, gostota, casOkvirja, mejaMs: globalThis.__k3MejaMirneMs });
+    if (!g) return;
+    nastaviGostoto(g);
+    izrisi(dt);
+  }
   function zanka(now) {
     raf = requestAnimationFrame(zanka);
+    const razmik = now - zadnji;
     const dt = Math.min(0.1, Math.max(0, (now - zadnji) / 1000)); // prvi okvir: čas iz rAF je lahko pred zadnji
     zadnji = now;
     if (++stevec % 60 === 0 && !el.isConnected) return unici();
@@ -970,6 +989,10 @@ export function ustvariSceno(el, opts = {}) {
     if (stalno > 0) risi = true;
     if (!risi) {
       prejRisal = false;
+      if (mirujeOd && now - mirujeOd >= MIRNO_MS && !pripravljam && !document.hidden) {
+        mirujeOd = 0;
+        narisiMirno(dt);
+      }
       return;
     }
     // Senčilniki novega modela se še prevajajo (pripravi): risanje bi čakalo nanje in ustavilo stran, zato počakamo.
@@ -978,12 +1001,14 @@ export function ustvariSceno(el, opts = {}) {
       return;
     }
     dirty = false;
-    if (aoVkljucen && composer) composer.render(dt);
-    else renderer.render(scene, camera);
+    mirujeOd = now;
+    if (ostra) nastaviGostoto(gostota);
+    izrisi(dt);
     postaviTocke();
     posodobiMerilo();
     // Samodejna kakovost: ob počasnem risanju najprej brez okluzije, nato nižja ločljivost.
     if (prejRisal) {
+      casOkvirja = casOkvirja ? casOkvirja * 0.8 + razmik * 0.2 : razmik;
       casi.push(dt);
       if (casi.length >= 40) {
         const avg = casi.reduce((a, b) => a + b, 0) / casi.length;

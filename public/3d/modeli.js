@@ -113,6 +113,18 @@ export function locljivostPlatna(gostota, w, h, kakovost = "nizka", dotik = true
   return Math.max(Math.min(1, gostota), Math.floor(g * 100) / 100);
 }
 
+// Ostra mirna slika (scena.js): po MIRNO_MS brez risanja en sam okvir z večjo gostoto, saj sta 1,5 in 1 (samodejna
+// kakovost) na telefonu z gostoto 3 vidno zamegljena. Na dotik do 3 znotraj NAJVEC_TOCK (pomnilnik), na računalniku do 2.
+// Vrne gostoto ali 0 = pusti sliko: premalo pridobitve (< 15 %), oder brez velikosti ali predrag okvir (povprečni čas
+// okvirja `casOkvirja` v ms, povečan s številom točk, nad `mejaMs`).
+export const MIRNO_MS = 300;
+export function gostotaMirne({ dpr = 1, w, h, kakovost = "nizka", dotik = true, gostota, casOkvirja = 0, mejaMs = 250 }) {
+  if (!(w > 1 && h > 1 && gostota > 0)) return 0;
+  const g = dotik ? locljivostPlatna(Math.min(dpr || 1, 3), w, h, kakovost, dotik) : Math.min(dpr || 1, 2);
+  if (!(g >= gostota * 1.15)) return 0;
+  return casOkvirja * (g / gostota) ** 2 > mejaMs ? 0 : g;
+}
+
 // Mapa modelov telesa: podrobni modeli (telo-hd, ~3,5 M trikotnikov, 30 MB) samo na računalniku, sicer telo (telefonski
 // nabor, ~1,8 M, 19 MB). Pravilo: kakovost »visoka« (samodejno ali ročna izbira) in naprava brez zaslona na dotik
 // (naDotik), vsaj 4 GB pomnilnika (ali neznano) in zaslon vsaj 1024 px po daljši strani. Telefon in tablica vedno telo.
