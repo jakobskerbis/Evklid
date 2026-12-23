@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/KEM-TEK-SS/termokemija.md
-sha256: 34c29f8e6e7dd48a7a8b423a8fb3abe9a5575b77161400af792f182a4d12741d
+sha256: 538021f5b83a802190639ee515203e0fc11d6e3369aee09853b9d493d4cac45d
 Model: količine so realna števila v enotah lekcije (n v mol, m v g, M v g/mol, energije v kJ, ΔH v kJ/mol, pri Q = m·c·ΔT v J); enote so
 izpuščene. Snov je element tipa `Snov` (z agregatnim stanjem) s sestavo `sestava : Snov → El → ℕ`; stran enačbe je seznam parov
 (koeficient, snov), `Urejena` pomeni enako število atomov vsakega elementa na obeh straneh. `h s` je entalpija 1 mol snovi s (veličina
 stanja), `dH h r p` = H(produkti) − H(reaktanti) za množine iz koeficientov. Tvorbena entalpija `tv h s` je entalpija snovi, zmanjšana za
 entalpijo elementov v osnovni obliki, iz katerih nastane. `Tabela h` pomeni, da imajo tvorbene entalpije vrednosti iz tabele lekcije; ΔH
 reakcij so iz tabele izpeljane. Naravni zakon v predpostavkah: ohranitev energije (oddana toplota je −ΔH na mol reakcije). »≈« in
-zaokrožene vrednosti so dokazani z mejami na zapisana mesta (tudi tam, kjer je v lekciji »=«).
+zaokrožene vrednosti so dokazani z mejami na zapisana mesta.
 Ni v Leanu: vrednosti v tabeli, molske mase in izmerjeni podatki (izkustvo); definicije entalpije, eksotermne reakcije in standardnega
 stanja same po sebi; da je ΔH pri stalnem tlaku enak izmenjani toploti; vrstici s podatki kviza o gorivih in o magneziju; razlaga delovanja
 raket, reaktorja, celic in živil; simulacija, diagrama kot risbi, prispodoba s stavbo.
@@ -282,10 +282,13 @@ besedilo: »$$\Delta H = -187{,}8 - 98{,}0 = -285{,}8\,\mathrm{kJ/mol}$$« -/
 theorem pot_peroksida {h : Snov → ℝ} (t : Tabela h) : dH h [(1, .H2g), (1, .O2g)] [(1, .H2O2l)] + dH h [(1, .H2O2l)] [(1, .H2Ol), (1 / 2, .O2g)] = -187.8 - 98.0 ∧ dH h [(1, .H2g), (1, .O2g)] [(1, .H2O2l)] + dH h [(1, .H2O2l)] [(1, .H2Ol), (1 / 2, .O2g)] = -285.8 := by
   rw [(iz t).2.2.2.2.1, (iz t).2.2.2.2.2.1]; norm_num
 example := pot_peroksida tab
-/-- Ovinek da natanko toliko kot neposredna pot (za vsako snov kot vmesno stanje); prvi korak sprosti manj kot neposredna pot.
+/-- Ovinek da natanko toliko kot neposredna pot (prek peroksida in prek poljubnega vmesnega stanja v); prvi korak sprosti manj kot neposredna pot.
 trditev: KEM-TEK-SS/termokemija#ovinek
 besedilo: »Natanko toliko kot neposredno gorenje v tekočo vodo. Ovinek ne prinese niti kilojoula več« -/
-theorem ovinek {h : Snov → ℝ} (t : Tabela h) : dH h [(1, .H2g), (1, .O2g)] [(1, .H2O2l)] + dH h [(1, .H2O2l)] [(1, .H2Ol), (1 / 2, .O2g)] = dH h [(1, .H2g), (1 / 2, .O2g)] [(1, .H2Ol)] ∧ -dH h [(1, .H2g), (1, .O2g)] [(1, .H2O2l)] < -dH h [(1, .H2g), (1 / 2, .O2g)] [(1, .H2Ol)] := by
+theorem ovinek {h : Snov → ℝ} (t : Tabela h) : dH h [(1, .H2g), (1, .O2g)] [(1, .H2O2l)] + dH h [(1, .H2O2l)] [(1, .H2Ol), (1 / 2, .O2g)] = dH h [(1, .H2g), (1 / 2, .O2g)] [(1, .H2Ol)] ∧
+    (∀ v, dH h [(1, .H2g), (1 / 2, .O2g)] v + dH h v [(1, .H2Ol)] = dH h [(1, .H2g), (1 / 2, .O2g)] [(1, .H2Ol)]) ∧
+    -dH h [(1, .H2g), (1, .O2g)] [(1, .H2O2l)] < -dH h [(1, .H2g), (1 / 2, .O2g)] [(1, .H2Ol)] := by
+  refine and_left_comm.1 ⟨fun v => (hess h _ v _).symm, ?_⟩
   rw [(iz t).2.2.2.2.1, (iz t).2.2.2.2.2.1, (iz t).2.2.2.1]; norm_num
 example := ovinek tab
 /-- Premislek: razlika med tekočo vodo in paro, 44,0 kJ/mol, je toplota kondenzacije.
@@ -349,7 +352,7 @@ theorem motorji_obrazca (h : Snov → ℝ) (r p : List (ℝ × Snov)) {m M n ν 
 example := motorji_obrazca zgled [(2, .H2g), (1, .O2g)] [(2, .H2Og)] (m := 4) (M := 2) (n := 2) (ν := 2) (k := 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 /-- Primer 1: 1000 g vodika je 496,0 mol (na desetinko).
 trditev: KEM-TEK-SS/termokemija#motorji-mnozina
-besedilo: »Množina vodika: $n = \dfrac{1000\,\mathrm{g}}{2{,}016\,\mathrm{g/mol}} = 496{,}0\,\mathrm{mol}$.« -/
+besedilo: »Množina vodika: $n = \dfrac{1000\,\mathrm{g}}{2{,}016\,\mathrm{g/mol}} \approx 496{,}0\,\mathrm{mol}$.« -/
 theorem motorji_mnozina {n : ℝ} (h : 1000 = n * 2.016) : n = 1000 / 2.016 ∧ |n - 496.0| < 0.05 := by
   have : n = 1000 / 2.016 := by rw [h]; field_simp
   exact ⟨this, by rw [this, abs_lt]; norm_num⟩
@@ -478,14 +481,14 @@ theorem sabatier_entalpija (h : Snov → ℝ) (h1 : dH h [(1, .H2g), (1 / 2, .O2
 example := sabatier_entalpija zgled ((iz tab).2.2.1) ((iz tab).2.2.2.2.2.2.2.1)
 /-- Primer 3: množina CO₂ na dve decimalki; koeficient je 1.
 trditev: KEM-TEK-SS/termokemija#sabatier-mnozina
-besedilo: »Množina: $n(\mathrm{CO_2}) = \dfrac{1000}{44{,}01} = 22{,}72\,\mathrm{mol}$. Koeficient $\mathrm{CO_2}$ je 1, zato je to tudi množina reakcije.« -/
+besedilo: »Množina: $n(\mathrm{CO_2}) = \dfrac{1000}{44{,}01} \approx 22{,}72\,\mathrm{mol}$. Koeficient $\mathrm{CO_2}$ je 1, zato je to tudi množina reakcije.« -/
 theorem sabatier_mnozina {n k : ℝ} (h : 1000 = n * 44.01) (hk : n = k * 1) : n = 1000 / 44.01 ∧ |n - 22.72| < 0.005 ∧ k = n := by
   have : n = 1000 / 44.01 := by rw [h]; field_simp
   exact ⟨this, by rw [this, abs_lt]; norm_num, by linarith⟩
 example := sabatier_mnozina (n := 1000 / 44.01) (k := 1000 / 44.01) (by norm_num) (by norm_num)
 /-- Primer 3: zmnožek zaokroženih vrednosti na desetinko 3746,5 (natančna množina da 3746,9).
 trditev: KEM-TEK-SS/termokemija#sabatier-toplota
-besedilo: »$Q = 22{,}72 \cdot 164{,}9 = 3746{,}5\,\mathrm{kJ}$.« -/
+besedilo: »$Q = 22{,}72 \cdot 164{,}9 \approx 3746{,}5\,\mathrm{kJ}$.« -/
 theorem sabatier_toplota : |22.72 * 164.9 - (3746.5 : ℝ)| < 0.05 ∧ |1000 / 44.01 * 164.9 - (3746.9 : ℝ)| < 0.05 := by
   constructor <;> rw [abs_lt] <;> norm_num
 /-- Primer 3, odgovor: ΔH < 0 in 3,75 MJ za kilogram CO₂ (natančna množina).
@@ -513,7 +516,7 @@ theorem etanol_toplota {Q : ℝ} (hQ : 10.00 = Q / 2.970) : Q = 10.00 * 2.970 �
 example := etanol_toplota (Q := 29.7) (by norm_num)
 /-- Primer 4: množina etanola na štiri veljavna mesta.
 trditev: KEM-TEK-SS/termokemija#etanol-mnozina
-besedilo: »Množina etanola: $n = \dfrac{1{,}000}{46{,}07} = 0{,}02171\,\mathrm{mol}$.« -/
+besedilo: »Množina etanola: $n = \dfrac{1{,}000}{46{,}07} \approx 0{,}02171\,\mathrm{mol}$.« -/
 theorem etanol_mnozina {n : ℝ} (h : 1.000 = n * 46.07) : n = 1.000 / 46.07 ∧ |n - 0.02171| < 0.000005 := by
   have : n = 1.000 / 46.07 := by rw [h]; field_simp
   exact ⟨this, by rw [this, abs_lt]; norm_num⟩
@@ -641,7 +644,7 @@ theorem kviz_ogljik {h : Snov → ℝ} (t : Tabela h) : |-dH h [(1, .CH4g), (2, 
 example := kviz_ogljik tab
 /-- Kviz: vrednosti na gram, na desetinko.
 trditev: KEM-TEK-SS/termokemija#kviz-na-gram
-besedilo: »Na gram: vodik $\frac{241{,}8}{2{,}016} = 119{,}9\,\mathrm{kJ/g}$, metan $\frac{802{,}3}{16{,}04} = 50{,}0\,\mathrm{kJ/g}$.« -/
+besedilo: »Na gram: vodik $\frac{241{,}8}{2{,}016} \approx 119{,}9\,\mathrm{kJ/g}$, metan $\frac{802{,}3}{16{,}04} \approx 50{,}0\,\mathrm{kJ/g}$.« -/
 theorem kviz_na_gram : |241.8 / 2.016 - (119.9 : ℝ)| < 0.05 ∧ |802.3 / 16.04 - (50.0 : ℝ)| < 0.05 := by
   constructor <;> rw [abs_lt] <;> norm_num
 /-- Kviz: prispevek dušika je nič, korak 1 je pravilen.
@@ -729,7 +732,7 @@ theorem kviz_pretvorba {n m : ℝ} (h : n * (-352.9) + 250 * 4.18 * 60 / 1000 = 
 example := kviz_pretvorba (n := 62.7 / 352.9) (m := 62.7 / 352.9 * 24.31) (by norm_num) (by norm_num)
 /-- Kviz: enačba je urejena; toplota, množina in masa magnezija (zaokroženi koraki in natančen izid).
 trditev: KEM-TEK-SS/termokemija#kviz-magnezij
-besedilo: »$Q = 250 \cdot 4{,}18 \cdot 60 = 62\,700\,\mathrm{J} = 62{,}7\,\mathrm{kJ}$; $n = \frac{62{,}7}{352{,}9} = 0{,}1777\,\mathrm{mol}$; $m = 0{,}1777 \cdot 24{,}31 = 4{,}32\,\mathrm{g}$.« -/
+besedilo: »$Q = 250 \cdot 4{,}18 \cdot 60 = 62\,700\,\mathrm{J} = 62{,}7\,\mathrm{kJ}$; $n = \frac{62{,}7}{352{,}9} \approx 0{,}1777\,\mathrm{mol}$; $m = 0{,}1777 \cdot 24{,}31 \approx 4{,}32\,\mathrm{g}$.« -/
 theorem kviz_magnezij {n m : ℝ} (h : n * (-352.9) + 250 * 4.18 * 60 / 1000 = 0) (hm : m = n * 24.31) : Urejena [(1, .Mgs), (2, .H2Ol)] [(1, .MgOH2s), (1, .H2g)] ∧
     (250 * 4.18 * 60 : ℝ) = 62700 ∧ (62700 / 1000 : ℝ) = 62.7 ∧ n = 62.7 / 352.9 ∧ |n - 0.1777| < 0.00005 ∧
     |0.1777 * 24.31 - (4.32 : ℝ)| < 0.005 ∧ |m - 4.32| < 0.005 := by

@@ -90,7 +90,7 @@ Klor in argon sta v 3. periodi, klor v 17. in argon v 18. skupini. Za vsakega na
 **Iščemo:** zunanje elektrone, zapis elementa in reaktivnost za oba
 
 :::formula
-Pri skupinah 13 do 18: število zunanjih elektronov = številka skupine $- 10$.
+Pri skupinah 13 do 18 (razen pri heliju): število zunanjih elektronov = številka skupine $- 10$.
 :::
 
 **Rešitev:**

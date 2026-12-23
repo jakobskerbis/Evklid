@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-3/halogenoalkani-in-alkoholi.md
-sha256: 9eab4ee3f688b6d86e08ab0d51cb9cb73e26d356d3cb8fa41ff201c3693a3ed0
+sha256: 60c2fa9046b2eb40466f0231014eaf268f3a22aa2164a78627456a108ba9707e
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q` (`R` alkilna skupina, `X` halogen); enačba je urejena, če ohranja atome in naboj. Molske mase so iz zaokroženih
 relativnih atomskih mas (H 1, C 12, O 16, Cl 35,5, Br 80, F 19), s katerimi dobimo natanko molske mase lekcije. Množinska razmerja so razmerja koeficientov urejene enačbe; pri gorenju
 etanola je dokazano, da so (do skupnega faktorja) edina možna. Mase v g, množine v mol, prostornine v L, enote so izpuščene. Vrelišča in energije vezi so podatki lekcije; za
@@ -133,7 +133,7 @@ theorem masa_metanol : M CH3OH = 32 := mase.2.2.1
 
 /-- Alkohol z n ogljiki: v alkanu CₙH₂ₙ₊₂ en H nadomesti OH; vodikov je 2n + 1 v alkilu in eden v OH.
 trditev: KEM-SS-3/halogenoalkani-in-alkoholi#alkohol-formula
-besedilo: »Splošna formula je $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.« -/
+besedilo: »Splošna formula nasičenih alkoholov brez obročev z eno skupino $\mathrm{{-}OH}$ je $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.« -/
 theorem alkohol_formula (n h alkil : ℕ) (ha : h = 2 * n + 2) (e : alkil + 1 = h) : alkil = 2 * n + 1 := by omega
 
 example := alkohol_formula 2 6 5 rfl rfl
@@ -168,7 +168,7 @@ def E : Fin 4 → ℕ := ![485, 327, 285, 213]
 
 /-- Če reaktivnost z energijo vezi strogo pada, velja vrstni red C–I > C–Br > C–Cl > C–F.
 trditev: KEM-SS-3/halogenoalkani-in-alkoholi#reaktivnost
-besedilo: »Reaktivnost zato pada v vrsti **C–I > C–Br > C–Cl > C–F**. Vez C–F je sicer najbolj polarna, a tako močna, da fluoroalkani skoraj ne reagirajo. Zato so freoni in teflon tako obstojni.« -/
+besedilo: »Reaktivnost zato pada v vrsti **C–I > C–Br > C–Cl > C–F**.« -/
 theorem reaktivnost (r : ℕ → ℝ) (hr : StrictAnti r) : r (E 2) < r (E 3) ∧ r (E 1) < r (E 2) ∧ r (E 0) < r (E 1) :=
   ⟨hr (by decide), hr (by decide), hr (by decide)⟩
 

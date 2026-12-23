@@ -620,8 +620,11 @@ example := etan_poraba 2 7 4 6 ((oh_etan _ _ _ _).2 (by norm_num)) (by norm_num 
 /-- Kviz 1: en mol različnih snovi ima različno maso (voda 18 g, kisik 32 g), število delcev pa je isto.
 trditev: KEM-TEK-OS/urejanje-enacb-in-mnozina-snovi#kviz1-masa
 besedilo: »Ta trditev drži, čeprav imata različno maso: mol je število delcev.« -/
-theorem kviz1_masa : ∃ f g : Snov, (1 : ℝ) * M f ≠ 1 * M g ∧ M f = 18 ∧ M g = 32 :=
-  ⟨H2O, O2, by norm_num [mH2O, mO2], rfl, rfl⟩
+theorem kviz1_masa (a b : ℝ) (ha : a = 1) (hb : b = 1) :
+    a * NA = b * NA ∧ a * M H2O = 18 ∧ b * M O2 = 32 ∧ a * M H2O ≠ b * M O2 := by
+  subst ha hb; rw [mH2O, mO2]; norm_num
+
+example := kviz1_masa 1 1 rfl rfl
 
 /-- Kviz 2, napačni razlog: skupno število atomov (8 = 2 · 4) se ujema, a to ne zadošča: 4 N₂ → 2 NH₃ ima prav tako na obeh
 straneh 8 atomov, pa ni urejena.

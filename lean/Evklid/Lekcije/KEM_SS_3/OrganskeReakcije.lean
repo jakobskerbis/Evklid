@@ -1,8 +1,8 @@
 /-
 vir: content/lessons/KEM-SS-3/organske-reakcije.md
-sha256: d69b6c3ee2bef49d1e44fcf7c0a239511543f7603e10fdd8433975da3f9f7662
+sha256: d84ab9337b22b5b54be5837e478afb2b2d3751c22d84f05fd936e0e91e3f8f43
 Model: delec je preslikava elementov v število atomov (R in R1 sta ostanka verige); enačba je urejena, če ohranja atome vsakega elementa; pogoji nad puščico niso del modela.
-Mase so v g, množine v mol, molske mase (podatki lekcije) v g/mol; enote so izpuščene. Znak ≈ in zaokroženi zapis z »=« pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta;
+Mase so v g, množine v mol, molske mase (podatki lekcije) v g/mol; enote so izpuščene. Znak ≈ in zaokroženi zapisi pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta;
 verižni računi vzamejo vmesne vrednosti, kot jih zapiše lekcija, kjer je zapisano pa tudi nezaokrožene. Atomska ekonomičnost je masa želenega produkta, deljena z maso vseh reaktantov.
 Ni v Leanu: da reakcije potečejo, pri katerih pogojih in s katerim mehanizmom, razvrstitev po dvojnih vezeh (zgradba molekul), Markovnikovo pravilo, imena, zgodba, simulacija,
 analogija in vprašanja.
@@ -143,7 +143,7 @@ example := ekonomicnost 1 1 1 one_ne_zero
 
 /-- Drugi korak poti do vinila.
 trditev: KEM-SS-3/organske-reakcije#vinil-delez
-besedilo: »$E_{\mathrm{at}} = \dfrac{62{,}49}{98{,}95} = 0{,}632$, torej $63\,\%$« -/
+besedilo: »$E_{\mathrm{at}} = \dfrac{62{,}49}{98{,}95} \approx 0{,}632$, torej $63\,\%$« -/
 theorem vinil_delez :
     |(62.49 / 98.95 : ℝ) - 0.632| < 0.0005 ∧ |(62.49 / 98.95 * 100 : ℝ) - 63| < 0.5 ∧ (98.95 - 62.49 : ℝ) = 36.46 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]
@@ -194,7 +194,7 @@ theorem p2_enacba : Urejena [(1, CH2ClCH2Cl)] [(1, CH2CHCl), (1, HCl)] := by
 
 /-- Množina 180 g kloroetena.
 trditev: KEM-SS-3/organske-reakcije#p2-mnozina
-besedilo: »Množina kloroetena: $n = \dfrac{180\,\mathrm{g}}{62{,}49\,\mathrm{g/mol}} = 2{,}880\,\mathrm{mol}$.« -/
+besedilo: »Množina kloroetena: $n = \dfrac{180\,\mathrm{g}}{62{,}49\,\mathrm{g/mol}} \approx 2{,}880\,\mathrm{mol}$.« -/
 theorem p2_mnozina (n : ℝ) (h1 : n * 62.49 = 180) :
     n = 180 / 62.49 ∧ |n - 2.880| < 0.0005 := by
   try norm_num [abs_lt] at h1
@@ -220,7 +220,7 @@ theorem p2_razmerje (a b c : ℝ) : Ohranitev [(a, CH2ClCH2Cl)] [(b, CH2CHCl), (
 
 /-- Masa dikloroetana, tudi z nezaokroženo množino.
 trditev: KEM-SS-3/organske-reakcije#p2-dikloroetan
-besedilo: »Masa dikloroetana: $m = 2{,}880 \cdot 98{,}95 = 285{,}0\,\mathrm{g}$.« -/
+besedilo: »Masa dikloroetana: $m = 2{,}880 \cdot 98{,}95 \approx 285{,}0\,\mathrm{g}$.« -/
 theorem p2_dikloroetan (n : ℝ) (h1 : n * 62.49 = 180) :
     |(2.880 * 98.95 : ℝ) - 285.0| < 0.05 ∧ |n * 98.95 - 285.0| < 0.05 := by
   try norm_num [abs_lt] at h1
@@ -232,7 +232,7 @@ example := p2_dikloroetan (180/62.49) (by norm_num [abs_lt])
 
 /-- Masa vodikovega klorida, tudi z nezaokroženo množino.
 trditev: KEM-SS-3/organske-reakcije#p2-hcl
-besedilo: »Masa vodikovega klorida: $m = 2{,}880 \cdot 36{,}46 = 105{,}0\,\mathrm{g}$.« -/
+besedilo: »Masa vodikovega klorida: $m = 2{,}880 \cdot 36{,}46 \approx 105{,}0\,\mathrm{g}$.« -/
 theorem p2_hcl (n : ℝ) (h1 : n * 62.49 = 180) :
     |(2.880 * 36.46 : ℝ) - 105.0| < 0.05 ∧ |n * 36.46 - 105.0| < 0.05 := by
   try norm_num [abs_lt] at h1
@@ -287,14 +287,14 @@ theorem p3_razmerje (a b c : ℝ) : Ohranitev [(a, CH2CH2), (b, Cl2)] [(c, CH2Cl
 
 /-- Masa etena.
 trditev: KEM-SS-3/organske-reakcije#p3-eten
-besedilo: »Masa etena: $m = 2{,}880 \cdot 28{,}05 = 80{,}8\,\mathrm{g}$.« -/
+besedilo: »Masa etena: $m = 2{,}880 \cdot 28{,}05 \approx 80{,}8\,\mathrm{g}$.« -/
 theorem p3_eten :
     |(2.880 * 28.05 : ℝ) - 80.8| < 0.05 := by
   norm_num [abs_lt]
 
 /-- Masa klora.
 trditev: KEM-SS-3/organske-reakcije#p3-klor
-besedilo: »Masa klora: $m = 2{,}880 \cdot 70{,}90 = 204{,}2\,\mathrm{g}$.« -/
+besedilo: »Masa klora: $m = 2{,}880 \cdot 70{,}90 \approx 204{,}2\,\mathrm{g}$.« -/
 theorem p3_klor :
     |(2.880 * 70.90 : ℝ) - 204.2| < 0.05 := by
   norm_num [abs_lt]
@@ -308,17 +308,21 @@ theorem p3_skupaj :
 
 /-- Atomska ekonomičnost cele poti.
 trditev: KEM-SS-3/organske-reakcije#p3-ekonomicnost
-besedilo: »Atomska ekonomičnost: $E_{\mathrm{at}} = \dfrac{180}{285{,}0} = 0{,}632$, torej $63{,}2\,\%$.« -/
+besedilo: »Atomska ekonomičnost: $E_{\mathrm{at}} = \dfrac{180}{285{,}0} \approx 0{,}632$, torej $63{,}2\,\%$.« -/
 theorem p3_ekonomicnost :
     |(180 / 285.0 : ℝ) - 0.632| < 0.0005 ∧ |(180 / 285.0 * 100 : ℝ) - 63.2| < 0.05 := by
   refine ⟨?_, ?_⟩ <;> norm_num [abs_lt]
 
-/-- Masi etena in klora ter delež v plošči.
+/-- Masi etena in klora ter delež v plošči iz podatkov naloge (n je množina kloroetena v 180 g plošče).
 trditev: KEM-SS-3/organske-reakcije#p3-odgovor
 besedilo: »potrebujemo $80{,}8\,\mathrm{g}$ etena in $204{,}2\,\mathrm{g}$ klora; v plošči konča $63\,\%$ mase reaktantov« -/
-theorem p3_odgovor :
-    |(2.880 * 28.05 : ℝ) - 80.8| < 0.05 ∧ |(2.880 * 70.90 : ℝ) - 204.2| < 0.05 ∧ |(180 / 285.0 * 100 : ℝ) - 63| < 0.5 := by
+theorem p3_odgovor (n me mk : ℝ) (hn : n * 62.49 = 180) (he : me = n * 28.05) (hk : mk = n * 70.90) :
+    |me - 80.8| < 0.05 ∧ |mk - 204.2| < 0.05 ∧ |180 / (me + mk) * 100 - 63| < 0.5 := by
+  have k : n = 180 / 62.49 := by rw [eq_div_iff (by norm_num)]; exact hn
+  subst he hk k
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]
+
+example := p3_odgovor (180 / 62.49) _ _ (by norm_num) rfl rfl
 
 /-- Enačba je urejena; ohranitev atomov da enake množine etanola, etena in vode.
 trditev: KEM-SS-3/organske-reakcije#p4-enacba
@@ -336,7 +340,7 @@ theorem p4_enacba (a b c : ℝ) : Ohranitev [(a, C2H5OH)] [(b, CH2CH2), (c, H2O)
 
 /-- Množina 23,0 g etanola.
 trditev: KEM-SS-3/organske-reakcije#p4-mnozina
-besedilo: »Množina etanola: $n = \dfrac{23{,}0\,\mathrm{g}}{46{,}07\,\mathrm{g/mol}} = 0{,}499\,\mathrm{mol}$.« -/
+besedilo: »Množina etanola: $n = \dfrac{23{,}0\,\mathrm{g}}{46{,}07\,\mathrm{g/mol}} \approx 0{,}499\,\mathrm{mol}$.« -/
 theorem p4_mnozina (n : ℝ) (h1 : n * 46.07 = 23.0) :
     n = 23.0 / 46.07 ∧ |n - 0.499| < 0.0005 := by
   try norm_num [abs_lt] at h1
@@ -348,7 +352,7 @@ example := p4_mnozina (23.0/46.07) (by norm_num [abs_lt])
 
 /-- Masa etena; ostanek 9,0 g je voda (ohranitev mase).
 trditev: KEM-SS-3/organske-reakcije#p4-masa
-besedilo: »$m = 0{,}499\,\mathrm{mol} \cdot 28{,}05\,\mathrm{g/mol} = 14{,}0\,\mathrm{g}$. Ostalih $9{,}0\,\mathrm{g}$ je voda, ki se odcepi.« -/
+besedilo: »$m = 0{,}499\,\mathrm{mol} \cdot 28{,}05\,\mathrm{g/mol} \approx 14{,}0\,\mathrm{g}$. Ostalih $9{,}0\,\mathrm{g}$ je voda, ki se odcepi.« -/
 theorem p4_masa (n : ℝ) (h1 : n * 46.07 = 23.0) :
     |(0.499 * 28.05 : ℝ) - 14.0| < 0.05 ∧ |n * 28.05 - 14.0| < 0.05 ∧ (23.0 - 14.0 : ℝ) = 9.0 ∧ |n * (46.07 - 28.05) - 9.0| < 0.05 := by
   try norm_num [abs_lt] at h1
@@ -416,9 +420,9 @@ theorem kviz_dikloroetan : Urejena [(1, CH2ClCH2Cl)] [(1, CH2CHCl), (1, HCl)] :=
 
 /-- Atomske ekonomičnosti: adicija 1, dehidracija 0,609, substitucija 0,309.
 trditev: KEM-SS-3/organske-reakcije#kviz-vrstni-red
-besedilo: »A (adicija) ima $100\,\%$. C: $\dfrac{28{,}05}{46{,}07} = 0{,}609$, torej $61\,\%$. B: $\dfrac{46{,}07}{108{,}96 + 40{,}00} = 0{,}309$, torej $31\,\%$, ker večina mase odide v $\mathrm{NaBr}$.« -/
+besedilo: »A (adicija) ima $100\,\%$. C: $\dfrac{28{,}05}{46{,}07} \approx 0{,}609$, torej $61\,\%$. B: $\dfrac{46{,}07}{108{,}96 + 40{,}00} \approx 0{,}309$, torej $31\,\%$, ker večina mase odide v $\mathrm{NaBr}$.« -/
 theorem kviz_vrstni_red :
-    (46.07 / 46.07 : ℝ) = 1 ∧ |(28.05 / 46.07 : ℝ) - 0.609| < 0.0005 ∧ |(28.05 / 46.07 * 100 : ℝ) - 61| < 0.5 ∧ |(46.07 / (108.96 + 40.00) : ℝ) - 0.309| < 0.0005 ∧ |(46.07 / (108.96 + 40.00) * 100 : ℝ) - 31| < 0.5 ∧ (46.07 / (108.96 + 40.00) : ℝ) < 28.05 / 46.07 ∧ (28.05 / 46.07 : ℝ) < 1 := by
+    (46.07 / (28.05 + 18.02) : ℝ) = 1 ∧ |(28.05 / 46.07 : ℝ) - 0.609| < 0.0005 ∧ |(28.05 / 46.07 * 100 : ℝ) - 61| < 0.5 ∧ |(46.07 / (108.96 + 40.00) : ℝ) - 0.309| < 0.0005 ∧ |(46.07 / (108.96 + 40.00) * 100 : ℝ) - 31| < 0.5 ∧ (46.07 / (108.96 + 40.00) : ℝ) < 28.05 / 46.07 ∧ (28.05 / 46.07 : ℝ) < 1 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [abs_lt]
 
 /-- Bromoetan s KOH da eten.
@@ -465,7 +469,7 @@ example := kviz_mase (5.6/28.05) (by norm_num [abs_lt])
 
 /-- Masa broma, ki se adira na 5,6 g etena.
 trditev: KEM-SS-3/organske-reakcije#kviz-brom
-besedilo: »$n = \dfrac{5{,}6}{28{,}05} = 0{,}200\,\mathrm{mol}$; razmerje $1 : 1$; $m = 0{,}200 \cdot 159{,}80 = 32\,\mathrm{g}$.« -/
+besedilo: »$n = \dfrac{5{,}6}{28{,}05} \approx 0{,}200\,\mathrm{mol}$; razmerje $1 : 1$; $m = 0{,}200 \cdot 159{,}80 \approx 32\,\mathrm{g}$.« -/
 theorem kviz_brom (n : ℝ) (h1 : n * 28.05 = 5.6) :
     |n - 0.200| < 0.0005 ∧ |(0.200 * 159.80 : ℝ) - 32| < 0.5 ∧ |n * 159.80 - 32| < 0.5 := by
   try norm_num [abs_lt] at h1
@@ -482,19 +486,25 @@ theorem kviz_42 :
     |((16.04 + 70.90 - 50.48) / (16.04 + 70.90) * 100 : ℝ) - 42| < 0.5 ∧ (16.04 + 70.90 - 50.48 : ℝ) = 36.46 := by
   refine ⟨?_, ?_⟩ <;> norm_num [abs_lt]
 
-/-- Atomska ekonomičnost kloriranja metana je manjša od 1.
+/-- Atomska ekonomičnost kloriranja metana; kadar nastane še stranski produkt (masa s > 0), je vedno manjša od 1.
 trditev: KEM-SS-3/organske-reakcije#kviz-klorometan
-besedilo: »$E_{\mathrm{at}} = \dfrac{50{,}48}{16{,}04 + 70{,}90} = 0{,}581$, torej $58\,\%$. Pri substituciji del mase vedno odide v stranski produkt.« -/
+besedilo: »$E_{\mathrm{at}} = \dfrac{50{,}48}{16{,}04 + 70{,}90} \approx 0{,}581$, torej $58\,\%$. Pri substituciji del mase vedno odide v stranski produkt.« -/
 theorem kviz_klorometan :
-    |(50.48 / (16.04 + 70.90) : ℝ) - 0.581| < 0.0005 ∧ |(50.48 / (16.04 + 70.90) * 100 : ℝ) - 58| < 0.5 ∧ (50.48 / (16.04 + 70.90) : ℝ) < 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]
+    |(50.48 / (16.04 + 70.90) : ℝ) - 0.581| < 0.0005 ∧ |(50.48 / (16.04 + 70.90) * 100 : ℝ) - 58| < 0.5 ∧ (50.48 / (16.04 + 70.90) : ℝ) < 1 ∧
+      ∀ mp s mr : ℝ, 0 < mr → 0 < s → mp + s = mr → mp / mr < 1 := by
+  refine ⟨?_, ?_, ?_, fun mp s mr hr hs h => by rw [div_lt_one hr]; linarith⟩ <;> norm_num [abs_lt]
 
-/-- Obrnjeni ulomek da 230 %, več od 100 %.
+example := kviz_klorometan.2.2.2 50.48 36.46 86.94 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Obrnjeni ulomek da 230 %, več od 100 %; ker je masa produkta s stranskim vred enaka masi reaktantov, je prava vrednost največ 1.
 trditev: KEM-SS-3/organske-reakcije#kviz-230
 besedilo: »Ulomek si obrnil. Atomska ekonomičnost je masa želenega produkta deljena z maso reaktantov in ne more preseči $100\,\%$.« -/
 theorem kviz_230 :
-    |(64.51 / 28.05 * 100 : ℝ) - 230| < 0.5 ∧ (1 : ℝ) < 64.51 / 28.05 := by
-  refine ⟨?_, ?_⟩ <;> norm_num [abs_lt]
+    |(64.51 / 28.05 * 100 : ℝ) - 230| < 0.5 ∧ (1 : ℝ) < 64.51 / 28.05 ∧
+      ∀ mp s mr : ℝ, 0 < mr → 0 ≤ s → mp + s = mr → mp / mr ≤ 1 := by
+  refine ⟨?_, ?_, fun mp s mr hr hs h => by rw [div_le_one hr]; linarith⟩ <;> norm_num [abs_lt]
+
+example := kviz_230.2.2 28.05 36.46 64.51 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Delež stranskega produkta je 56,5 %.
 trditev: KEM-SS-3/organske-reakcije#kviz-565
@@ -505,7 +515,7 @@ theorem kviz_565 :
 
 /-- Atomska ekonomičnost eliminacije HCl iz kloroetana; več kot polovica mase je HCl.
 trditev: KEM-SS-3/organske-reakcije#kviz-eten
-besedilo: »$E_{\mathrm{at}} = \dfrac{28{,}05}{64{,}51} = 0{,}435$, torej $43{,}5\,\%$. Več kot polovica mase odide v $\mathrm{HCl}$.« -/
+besedilo: »$E_{\mathrm{at}} = \dfrac{28{,}05}{64{,}51} \approx 0{,}435$, torej $43{,}5\,\%$. Več kot polovica mase odide v $\mathrm{HCl}$.« -/
 theorem kviz_eten :
     |(28.05 / 64.51 : ℝ) - 0.435| < 0.0005 ∧ |(28.05 / 64.51 * 100 : ℝ) - 43.5| < 0.05 ∧ (1 : ℝ) / 2 < (64.51 - 28.05) / 64.51 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]

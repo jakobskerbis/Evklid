@@ -4,7 +4,7 @@ sha256: 181eb64d332bf18564da65d5be29c76ebb568e388553091946c15bd3abb797ac
 Model: formula snovi je preslikava elementov v število atomov (indeksi). `atomi s e` je število atomov elementa `e` v seznamu členov
 (koeficient, formula), `Urejena L D` pomeni, da je za vsak element enako na levi in desni. »Najmanjši celi koeficienti« so dokazani kot:
 enačba je urejena natanko pri večkratnikih navedenih koeficientov.
-Ni v Leanu: da reakcije potekajo in da so snovi res iz teh molekul (izkustvo), nasvet, s katerim elementom začeti, navodila za simulacijo,
+Ni v Leanu: da se pri reakciji atomi ohranijo (naravni zakon; tu predpostavka `Urejena`), da reakcije potekajo in da so snovi res iz teh molekul (izkustvo), nasvet, s katerim elementom začeti, navodila za simulacijo,
 imena in lastnosti snovi, analogija s kockami, varnost.
 -/
 module

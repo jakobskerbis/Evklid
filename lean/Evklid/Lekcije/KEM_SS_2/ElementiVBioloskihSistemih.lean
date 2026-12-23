@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-2/elementi-v-bioloskih-sistemih.md
-sha256: fafc6e04fbfac844fc6b755b91db1fd961638601ab1f96144ef7c5f3561f0e50
+sha256: 3f56e7bf5a8533b1fd128dbd8ab485fed9bfce85a04cb76fd52e4032dcb5df23
 Model: mase, množine in molske mase so realna števila v enotah lekcije (kg, g, mg, mol, mmol, g/mol); enote so izpuščene,
 pretvorbe (kg → g, % → število) so faktorji. `odst p m` je p % od mase m. Molske mase in masni deleži v telesu so podatki
 lekcije. Oksidacijska števila: snov je seznam (število atomov, oksidacijsko število), `vsota` je enaka naboju. Enačba
 reakcije je urejena, ko sta na obeh straneh enaka število atomov vsakega elementa in skupni naboj.
-Zaokroženi rezultati (tudi tisti, ki so v lekciji zapisani z »=«: 0,4004; 2,28; 0,00998; 0,877; 0,421; 4,21; 0,467; 46,7 %) so
+Zaokroženi rezultati (0,4004; 2,28; 0,00998; 0,877; 0,421; 4,21; 0,467; 46,7 %) so
 dokazani z mejami, ki ustrezajo zapisanim mestom.
 Ni v Leanu: kateri elementi gradijo katere spojine in njihove naloge (beljakovine, DNA, ATP, hem, kosti), odstotki v telesu in
 v hrani (podatki), vsrkavanje železa, zelen obroč in redoks značaj kot dejstva o resničnih snoveh, analogija s hišo,
@@ -187,7 +187,7 @@ theorem p2_karbonat : odst 95 6.0 = 0.95 * 6.0 ∧ odst 95 6.0 = 5.7 := by norm_
 
 /-- 40,08/100,09 je na štiri decimalke 0,4004.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#p2-delez
-besedilo: »V formuli $\mathrm{CaCO_3}$ je en atom kalcija, zato je masni delež kalcija $w(\mathrm{Ca}) = \dfrac{40{,}08}{100{,}09} = 0{,}4004$.« -/
+besedilo: »V formuli $\mathrm{CaCO_3}$ je en atom kalcija, zato je masni delež kalcija $w(\mathrm{Ca}) = \dfrac{40{,}08}{100{,}09} \approx 0{,}4004$.« -/
 theorem p2_delez (n : ℝ) (hn : 0 < n) : 1 * n * 40.08 / (n * 100.09) = 40.08 / 100.09 ∧ |(40.08 / 100.09 : ℝ) - 0.4004| < 0.00005 := by
   refine ⟨by field_simp, by norm_num [abs_lt]⟩
 
@@ -195,7 +195,7 @@ example := p2_delez 1 (by norm_num)
 
 /-- 0,4004·5,7 je na dve decimalki 2,28; enako da nezaokrožen račun.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#p2-kalcij
-besedilo: »$m(\mathrm{Ca}) = 0{,}4004 \cdot 5{,}7\,\mathrm{g} = 2{,}28\,\mathrm{g}$.« -/
+besedilo: »$m(\mathrm{Ca}) = 0{,}4004 \cdot 5{,}7\,\mathrm{g} \approx 2{,}28\,\mathrm{g}$.« -/
 theorem p2_kalcij : |(0.4004 * 5.7 : ℝ) - 2.28| < 0.005 ∧ |(40.08 / 100.09 * odst 95 6.0 : ℝ) - 2.28| < 0.005 := by
   constructor <;> norm_num [abs_lt, odst]
 
@@ -231,14 +231,14 @@ example := p3_obrazec 34 34 1 88 88 1 (by norm_num) (by norm_num) (by norm_num) 
 
 /-- 1 g/mol = 1 mg/mmol; 0,34/34,08 je na pet decimalk 0,00998.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#p3-mnozina
-besedilo: »Ker je masa v miligramih, računamo v milimolih ($1\,\mathrm{g/mol} = 1\,\mathrm{mg/mmol}$): $n(\mathrm{H_2S}) = \dfrac{0{,}34}{34{,}08} = 0{,}00998\,\mathrm{mmol}$.« -/
+besedilo: »Ker je masa v miligramih, računamo v milimolih ($1\,\mathrm{g/mol} = 1\,\mathrm{mg/mmol}$): $n(\mathrm{H_2S}) = \dfrac{0{,}34}{34{,}08} \approx 0{,}00998\,\mathrm{mmol}$.« -/
 theorem p3_mnozina : (∀ m n : ℝ, m * 1000 / (n * 1000) = m / n) ∧ |(0.34 / 34.08 : ℝ) - 0.00998| < 0.000005 := by
   refine ⟨?_, by norm_num [abs_lt]⟩
   intro m n; exact mul_div_mul_right m n (by norm_num)
 
 /-- Razmerje 1 : 1 (ohranitev žvepla), zato je n(FeS) = n(H₂S), na pet decimalk 0,00998.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#p3-razmerje
-besedilo: »Razmerje v enačbi je $1 : 1$, zato je $n(\mathrm{FeS}) = 0{,}00998\,\mathrm{mmol}$.« -/
+besedilo: »Razmerje v enačbi je $1 : 1$, zato je $n(\mathrm{FeS}) \approx 0{,}00998\,\mathrm{mmol}$.« -/
 theorem p3_razmerje (n₁ n₂ : ℝ) (h1 : n₁ = 0.34 / 34.08) (hS : 1 * n₁ = 1 * n₂) : n₂ = n₁ ∧ |n₂ - 0.00998| < 0.000005 := by
   have h : n₂ = n₁ := by linarith
   rw [h, h1]; exact ⟨rfl, p3_mnozina.2⟩
@@ -247,7 +247,7 @@ example := p3_razmerje (0.34 / 34.08) (0.34 / 34.08) rfl rfl
 
 /-- 0,00998·87,91 je na tri decimalke 0,877; enako da nezaokrožen račun.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#p3-masa
-besedilo: »$m(\mathrm{FeS}) = 0{,}00998 \cdot 87{,}91 = 0{,}877\,\mathrm{mg}$.« -/
+besedilo: »$m(\mathrm{FeS}) = 0{,}00998 \cdot 87{,}91 \approx 0{,}877\,\mathrm{mg}$.« -/
 theorem p3_masa : |(0.00998 * 87.91 : ℝ) - 0.877| < 0.0005 ∧ |(0.34 / 34.08 * 87.91 : ℝ) - 0.877| < 0.0005 := by
   constructor <;> norm_num [abs_lt]
 
@@ -292,22 +292,23 @@ theorem p4_ogljik : atomi [(1, ([(.C, 12), (.H, 22), (.O, 11)], 0))] .C = 12 ∧
 
 /-- Delež 0,421, masa 4,21 g, približno 4,2 g.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#p4-rezultat
-besedilo: »$w(\mathrm{C}) = \dfrac{144{,}12}{342{,}30} = 0{,}421$, torej $m(\mathrm{C}) = 0{,}421 \cdot 10\,\mathrm{g} = 4{,}21\,\mathrm{g}$. V $10\,\mathrm{g}$ sladkorja je okoli $4{,}2\,\mathrm{g}$ ogljika.« -/
+besedilo: »$w(\mathrm{C}) = \dfrac{144{,}12}{342{,}30} \approx 0{,}421$, torej $m(\mathrm{C}) = 0{,}421 \cdot 10\,\mathrm{g} = 4{,}21\,\mathrm{g}$. V $10\,\mathrm{g}$ sladkorja je okoli $4{,}2\,\mathrm{g}$ ogljika.« -/
 theorem p4_rezultat : |(144.12 / 342.30 : ℝ) - 0.421| < 0.0005 ∧ (0.421 * 10 : ℝ) = 4.21 ∧
     |(12 * 12.01 / 342.30 * 10 : ℝ) - 4.21| < 0.005 ∧ |(12 * 12.01 / 342.30 * 10 : ℝ) - 4.2| < 0.05 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [abs_lt]
 
 /-! ## Pogoste napake in povzetek -/
 
-/-- Število atomov je sorazmerno (masni delež)/(atomska masa) (O 16, C 12, H 1, N 14): največ je vodika, po masi pa kisika
+/-- Število atomov je sorazmerno (masni delež)/(atomska masa) (O 16, C 12, H 1, N 14, Ca 40, P 31, S 32, Fe 56): največ je vodika, po masi pa kisika
 (65 %), ogljik je drugi.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#najvec-vodika
 besedilo: »Po številu atomov je največ vodika, po masi pa kisika ($65\,\%$)« -/
 theorem najvec_vodika (m : ℝ) (hm : 0 < m) :
-    (odst 65 m / 16 < odst 10 m / 1 ∧ odst 18 m / 12 < odst 10 m / 1 ∧ odst 3 m / 14 < odst 10 m / 1) ∧
+    (odst 65 m / 16 < odst 10 m / 1 ∧ odst 18 m / 12 < odst 10 m / 1 ∧ odst 3 m / 14 < odst 10 m / 1 ∧
+      odst 1.5 m / 40 < odst 10 m / 1 ∧ odst 1 m / 31 < odst 10 m / 1 ∧ odst 0.25 m / 32 < odst 10 m / 1 ∧ odst 0.006 m / 56 < odst 10 m / 1) ∧
     (odst 18 m < odst 65 m ∧ odst 10 m < odst 18 m ∧ odst 3 m < odst 10 m) := by
   unfold odst
-  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> linarith
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> linarith
 
 example := najvec_vodika 60 (by norm_num)
 
@@ -393,7 +394,7 @@ theorem k_secnina_en : atomi [(1, ([(.C, 1), (.O, 1), (.N, 2), (.H, 4)], 0))] .N
 
 /-- Kviz sečnina: M = 60, delež dušika 28/60, na tri decimalke 0,467, 46,7 %.
 trditev: KEM-SS-2/elementi-v-bioloskih-sistemih#k-secnina
-besedilo: »$M = 12 + 16 + 2 \cdot (14 + 2 \cdot 1) = 60\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{2 \cdot 14}{60} = 0{,}467 = 46{,}7\,\%$.« -/
+besedilo: »$M = 12 + 16 + 2 \cdot (14 + 2 \cdot 1) = 60\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{2 \cdot 14}{60} \approx 0{,}467 = 46{,}7\,\%$.« -/
 theorem k_secnina : (12 + 16 + 2 * (14 + 2 * 1) : ℝ) = 60 ∧ |(2 * 14 / 60 : ℝ) - 0.467| < 0.0005 ∧
     |(2 * 14 / 60 * 100 : ℝ) - 46.7| < 0.05 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]

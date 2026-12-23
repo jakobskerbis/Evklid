@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-SS-3/valovna-optika.md
-sha256: 7457c504fce95c797ef83b13b09ab60a67286020e9c80c0c85062a79efc13a51
+sha256: 2a9b90da534494f9427e476e9551729cd9d474e3eecd2fff970e2f6ff3ed2453
 Model: količine so realna števila v osnovnih enotah SI; nm, µm in mm so faktorji `nm`, `um`, `mm`, kot x stopinj je
 `st x` = x·π/180. Svetloba je sinusno valovanje `val A lam s τ` = A·sin(2π(τ − s/λ)) (s dolžina poti, τ = νt čas v nihajnih
 časih). Ojačitev pomeni, da vala v točki ves čas nihata enako, tema, da je vsota ves čas 0. Reža (Huygensovo načelo kot
 predpostavka): vsota valov iz vseh točk reže širine b je integral, razlika poti točke na višini y je y·sin φ; iz tega je
 izpeljan prvi temni pas. Zaslon je daleč (vzporedni poti); razmik pasov velja v približku majhnih kotov x = L·sin φ, kot v lekciji.
 Polarizator prepusti komponento polja E·cos θ, jakost je sorazmerna s kvadratom polja; nepolarizirana svetloba je povprečje po
-vseh smereh. Rešitve za kote so v območju od 0° do 90°. Pri zaokroženih vrednostih (tudi pri »=«) so dokazane meje na zapisana mesta.
+vseh smereh. Rešitve za kote so v območju od 0° do 90°. Pri zaokroženih vrednostih so dokazane meje na zapisana mesta.
 Ni v Leanu: da je svetloba transverzalno valovanje in da polarizacija to dokazuje, uklon zvoka pri vratih, primerjava napovedi
 žarkov s poskusom (prvi stolpci tabele), ostrina pasov mrežice, meja valovnih dolžin vidne svetlobe, smer polarizacije zaslona
 (privzeta), barve zgoščenke, mehurčkov in lom, ločljivost kamere, risba, simulacija, Youngova zgodba.
@@ -237,6 +237,21 @@ theorem uklon (lam b φ₁ : ℝ) (hl : 0 < lam) (hlb : lam ≤ b)
                        linarith) ((div_le_one hb).2 hlb)
 
 example := uklon 1 2 _ one_pos (by norm_num) (prva_tema 1 2 one_pos (by norm_num))
+
+/-- Razlaga 2: pogoj za obrazec: prvi temni pas med 0° in 90° obstaja natanko pri λ ≤ b.
+trditev: FIZ-SS-3/valovna-optika#uklon-pogoj
+besedilo: »Za $\lambda \le b$ velja enačba:« -/
+theorem uklon_pogoj (lam b : ℝ) (hl : 0 < lam) (hb : 0 < b) :
+    (∃ φ, IsLeast {φ | 0 < φ ∧ φ ≤ π / 2 ∧ tema lam b φ} φ) ↔ lam ≤ b := by
+  refine ⟨?_, fun h => ⟨_, prva_tema lam b hl h⟩⟩
+  rintro ⟨φ, ⟨p0, p1, p2⟩, -⟩
+  obtain ⟨n, n1, hn⟩ := (tema_iff _ _ _ hl hb (sin_pos_of_pos_of_lt_pi p0 (by linarith [pi_pos]))).1 p2
+  have h1 : (1 : ℝ) ≤ n := by exact_mod_cast n1
+  have h0 : 0 < lam / b := by positivity
+  have h2 := sin_le_one φ
+  exact (div_le_one hb).1 (by nlinarith)
+
+example := uklon_pogoj 1 2 one_pos two_pos
 
 /-- Razlaga 2: rdeč laser 650 nm in reža 0,1 mm.
 trditev: FIZ-SS-3/valovna-optika#rdeci-laser-reza
@@ -468,7 +483,7 @@ example := mrezica_sinus 1 2 0 0 two_pos
 
 /-- Primer 2, korak 1: prvi red pri zgoščenki: sinus 0,406 (na tisočinko), kot 24,0° (na desetinko).
 trditev: FIZ-SS-3/valovna-optika#zgoscenka-prvi-red
-besedilo: »Za $N = 1$: $\sin\varphi_1 = \dfrac{0{,}65\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} = 0{,}406$, torej $\varphi_1 = 24{,}0^\circ$.« -/
+besedilo: »Za $N = 1$: $\sin\varphi_1 = \dfrac{0{,}65\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} \approx 0{,}406$, torej $\varphi_1 \approx 24{,}0^\circ$.« -/
 theorem zgoscenka_prvi_red (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 90) (h : 1.6 * um * sin (st x) = (1 : ℕ) * (650 * nm)) :
     sin (st x) = 0.65 * um / (1.6 * um) ∧ |sin (st x) - 0.406| < 0.0005 ∧ |x - 24.0| < 0.05 := by
   have e : sin (st x) = 0.40625 := by
@@ -494,7 +509,7 @@ example : ∃ x : ℝ, |x - 24.0| < 0.05 := by
 
 /-- Primer 2, korak 2: drugi red: sinus natanko 0,8125, kot 54,3° (na desetinko).
 trditev: FIZ-SS-3/valovna-optika#zgoscenka-drugi-red
-besedilo: »Za $N = 2$: $\sin\varphi_2 = \dfrac{1{,}30\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} = 0{,}8125$, torej $\varphi_2 = 54{,}3^\circ$.« -/
+besedilo: »Za $N = 2$: $\sin\varphi_2 = \dfrac{1{,}30\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} = 0{,}8125$, torej $\varphi_2 \approx 54{,}3^\circ$.« -/
 theorem zgoscenka_drugi_red (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 90) (h : 1.6 * um * sin (st x) = (2 : ℕ) * (650 * nm)) :
     sin (st x) = 1.30 * um / (1.6 * um) ∧ sin (st x) = 0.8125 ∧ |x - 54.3| < 0.05 := by
   have e : sin (st x) = 0.8125 := by
@@ -511,7 +526,7 @@ example : ∃ x : ℝ, |x - 54.3| < 0.05 := by
 
 /-- Primer 2, korak 3: tretji red bi zahteval sinus 1,22 (na stotinko), zato ga ni.
 trditev: FIZ-SS-3/valovna-optika#zgoscenka-tretji-red
-besedilo: »Za $N = 3$ bi bil $\sin\varphi_3 = 1{,}22$. Sinus ne more biti večji od $1$, zato tretjega reda ni.« -/
+besedilo: »Za $N = 3$ bi bil $\sin\varphi_3 \approx 1{,}22$. Sinus ne more biti večji od $1$, zato tretjega reda ni.« -/
 theorem zgoscenka_tretji_red : |(3 : ℕ) * (650 * nm) / (1.6 * um) - 1.22| < 0.005 ∧ (∀ φ, sin φ ≤ 1) ∧
     ¬∃ φ, 1.6 * um * sin φ = (3 : ℕ) * (650 * nm) := by
   refine ⟨by rw [abs_lt]; norm_num [nm, um], sin_le_one, ?_⟩
@@ -792,7 +807,7 @@ theorem ni_cetrtega_reda : (4 : ℕ) * (650 * nm) / (2.5 * um) = 1.04 ∧ 4 ∉ 
 
 /-- Kviz 6: 400 rež na milimeter: d = 2,5 µm, N ≤ 3,85 (na stotinko), najvišji red 3.
 trditev: FIZ-SS-3/valovna-optika#najvisji-red
-besedilo: »$d = \dfrac{1\,\mathrm{mm}}{400} = 2{,}5\,\mathrm{\mu m}$. Iz $\dfrac{N\lambda}{d} \le 1$ sledi $N \le \dfrac{2{,}5\cdot10^{-6}\,\mathrm{m}}{6{,}5\cdot10^{-7}\,\mathrm{m}} = 3{,}85$, torej je najvišji red $N = 3$.« -/
+besedilo: »$d = \dfrac{1\,\mathrm{mm}}{400} = 2{,}5\,\mathrm{\mu m}$. Iz $\dfrac{N\lambda}{d} \le 1$ sledi $N \le \dfrac{2{,}5\cdot10^{-6}\,\mathrm{m}}{6{,}5\cdot10^{-7}\,\mathrm{m}} \approx 3{,}85$, torej je najvišji red $N = 3$.« -/
 theorem najvisji_red (d : ℝ) (h : 400 * d = 1 * mm) :
     d = 1 * mm / 400 ∧ d = 2.5 * um ∧ (∀ N : ℕ, N * (650 * nm) / d ≤ 1 ↔ (N : ℝ) ≤ 2.5 * 10 ^ (-6 : ℤ) / (6.5 * 10 ^ (-7 : ℤ))) ∧
       |(2.5 * 10 ^ (-6 : ℤ) / (6.5 * 10 ^ (-7 : ℤ)) : ℝ) - 3.85| < 0.005 ∧ IsGreatest (redi (650 * nm) d) 3 := by

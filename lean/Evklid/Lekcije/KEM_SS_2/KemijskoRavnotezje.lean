@@ -242,16 +242,16 @@ theorem motnja_smer (k₁ k₂ : ℝ) (hk : 0 < k₂) (hK : k₁ / k₂ = 64) :
 example := motnja_smer 64 1 (by norm_num) (by norm_num)
 
 /-- Novo ravnotežje po dodatku 0,2 mol/L vodika: porabi se y vodika in joda, nastane 2y HI, razmerje je spet 64.
-Edina rešitev da na tri mesta 0,338, 0,138 in 1,725.
+Edina rešitev da na tri mesta 0,338, 0,138 in 1,725; od dodanega 0,20 se porabi manj kot 0,07.
 trditev: KEM-SS-2/kemijsko-ravnotezje#novo-ravnotezje
 besedilo: »Koncentracija vodika (polna črta) skoči na $0{,}40$, nato pade na $0{,}338\,\mathrm{mol/L}$; jod (črtkana črta) pade na $0{,}138$, HI naraste na $1{,}725\,\mathrm{mol/L}$. Dodanega vodika se torej porabi le del.« -/
 theorem novo_ravnotezje (y : ℝ) (h0 : 0 < y) (h1 : y < 0.20)
     (h : (1.60 + 2 * y) ^ 2 / ((0.40 - y) * (0.20 - y)) = 64) :
-    |(0.40 - y) - 0.338| < 0.0005 ∧ |(0.20 - y) - 0.138| < 0.0005 ∧ |(1.60 + 2 * y) - 1.725| < 0.0005 ∧ y < 0.20 := by
+    |(0.40 - y) - 0.338| < 0.0005 ∧ |(0.20 - y) - 0.138| < 0.0005 ∧ |(1.60 + 2 * y) - 1.725| < 0.0005 ∧ y < 0.07 := by
   rw [div_eq_iff (by nlinarith)] at h
   have a : 0.0623 < y := by nlinarith
   have b : y < 0.0624 := by nlinarith
-  refine ⟨?_, ?_, ?_, h1⟩ <;> rw [abs_lt] <;> constructor <;> linarith
+  refine ⟨?_, ?_, ?_, by linarith⟩ <;> rw [abs_lt] <;> constructor <;> linarith
 
 /-- Ravnotežni pogoj iz `novo_ravnotezje` je izpolnjen za y = (44,8 − √1392,64)/120 (≈ 0,0624).
 pomozno -/

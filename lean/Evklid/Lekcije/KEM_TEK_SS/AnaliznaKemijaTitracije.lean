@@ -1,11 +1,12 @@
 /-
 vir: content/lessons/KEM-TEK-SS/analizna-kemija-titracije.md
-sha256: b5ca5d94b5340e84a3b484dde57586d5a1a36c7694b0f3f35bc14a33bfd3f291
+sha256: 4e6ac966565b3c465f7ac6fac8b6c6d9aee6a9285d1182163f0c0d1d53d43b13
 Model: količine so realna števila v enotah lekcije (mol/L, mol, g/mol; prostornine v L, v razmerju V_T/V_A tudi v mL), enote so izpuščene, pretvorba mL → L je faktor 1/1000.
 `Ekv a t nA nT`: reakcija je potekla natanko po enačbi, a delcev analita na t delcev titranta (obseg reakcije ξ: nA = a·ξ, nT = t·ξ). Vzorec z redčenjem in alikvotom je homogena
 raztopina (enaka koncentracija povsod). Enačbe reakcij: delec je preslikava elementov v število atomov skupaj z nabojem `q`; urejena enačba ohranja atome in naboj.
-pH = −log₁₀[H₃O⁺], pOH = −log₁₀[OH⁻], [H₃O⁺][OH⁻] = Kw = 10⁻¹⁴; šibka baza acetat: K_b = x²/(c − x) za x = [OH⁻], druge baze ni. Prehoda indikatorjev (fenolftalein 8,2 do 10,
-metiloranž 4,4) sta podatka lekcije. Zaokrožene vrednosti (tudi pri »=«) so dokazane z mejo pol enote zadnjega mesta.
+pH = −log₁₀[H₃O⁺], pOH = −log₁₀[OH⁻], [H₃O⁺][OH⁻] = Kw = 10⁻¹⁴; šibka baza acetat: K_b = x²/(c − x) za x = [OH⁻], druge baze ni. Pri pH = pKₐ na polovici
+je lastna disociacija kisline zanemarjena (acetata je natanko toliko, kolikor je dodane baze). Prehoda indikatorjev (fenolftalein 8,2 do 10,
+metiloranž 4,4) sta podatka lekcije. Zaokrožene vrednosti so dokazane z mejo pol enote zadnjega mesta.
 Ni v Leanu: da reakcije potečejo do konca in kaj nastane, disociacija »okoli 1 %« v uvodu, pH 5,3 v ekvivalenci šibke baze (konstanta ni podana), barve in območja indikatorjev, potek krivulje,
 bromtimol modro, vrstni red dela z bireto, običajna vsebina namiznega kisa, zgodba, simulacija, risbe, vprašanja in napačni računi, zapisani v besedilu naloge.
 -/
@@ -217,16 +218,6 @@ theorem priblizek_p {K c h : ℝ} (s : Sibka K c h) (hd : h / c < 0.05) : 0.97 *
     have := mul_self_le_mul_self s0.le q
     nlinarith
 
-/-- pomozno -/
-theorem baza_nad7 {Kb c h : ℝ} (hK : 0 < Kb * c) (hb : Kw < Kb * c) (hh : 0 < h) (e : h * √(Kb * c) = Kw) : 7 < pH h := by
-  have s := Real.sq_sqrt hK.le
-  have p := Real.sqrt_pos.2 hK
-  rw [(kislo hh e).2.2]
-  by_contra q
-  have q := not_lt.1 q
-  have := mul_le_mul_of_nonneg_right q p.le
-  nlinarith
-
 /-! ## Stehiometrija titracije -/
 
 /-- Točka ekvivalence: reakcija z obsegom ξ porabi a·ξ mol analita in t·ξ mol titranta. -/
@@ -277,15 +268,17 @@ theorem koncentracija {cA nA V : ℝ} (hV : 0 < V) : nA = cA * V ↔ cA = nA / V
 
 example := koncentracija (cA := 2) (nA := 6) (V := 3) (by norm_num)
 
-/-- Acetat je šibka baza (K_b·c > Kw, [OH⁻] = √(K_b·c)): pH je nad 7.
+/-- V ekvivalenci je Na⁺ toliko kot vsega acetata: a + ha = na. Ker acetat veže nekaj H⁺ (ha > 0) in je raztopina nevtralna (h + na = oh + a), je pH nad 7 pri vsaki koncentraciji.
 trditev: KEM-TEK-SS/analizna-kemija-titracije#acetat
 besedilo: »Acetatni ion je šibka baza, zato je pH nad 7.« -/
-theorem acetat {Kb c h : ℝ} (hb : Kw < Kb * c) (hh : 0 < h) (e : h * √(Kb * c) = Kw) : 7 < pH h := baza_nad7 (Kw_poz.trans hb) hb hh e
+theorem acetat {h oh na a ha : ℝ} (hh : 0 < h) (hK : h * oh = Kw) (nevtralno : h + na = oh + a) (snov : a + ha = na) (hha : 0 < ha) : 7 < pH h :=
+  (kislo hh hK).2.2.2 (by linarith)
 
 /-- pomozno -/
 theorem w1 {K : ℝ} (hK : 0 < K) : 0 < Kw / √K ∧ Kw / √K * √K = Kw := ⟨div_pos Kw_poz (Real.sqrt_pos.2 hK), div_mul_cancel₀ _ (Real.sqrt_pos.2 hK).ne'⟩
 
-example := acetat (Kb := 5.56 / 10 ^ 10) (c := 0.04505) (by unfold Kw; norm_num) ((w1 (by norm_num)).1) ((w1 (by norm_num)).2)
+example := acetat (h := (10 : ℝ) ^ (-8 : ℤ)) (oh := (10 : ℝ) ^ (-6 : ℤ)) (na := 1) (a := 1 - ((10 : ℝ) ^ (-6 : ℤ) - (10 : ℝ) ^ (-8 : ℤ))) (ha := (10 : ℝ) ^ (-6 : ℤ) - (10 : ℝ) ^ (-8 : ℤ))
+  (by positivity) (by unfold Kw; norm_num) (by ring) (by ring) (by norm_num)
 
 /-- Polreakciji: MnO₄⁻ v kislem sprejme pet elektronov (število je zaradi naboja natanko 5), Fe²⁺ odda enega.
 trditev: KEM-TEK-SS/analizna-kemija-titracije#elektroni
@@ -394,7 +387,7 @@ example := p1_nerazredcen (c := 0.8200) p1_w one_pos (by norm_num)
 
 /-- Masa m = n·M v prostornini V (n = c·V) da masno koncentracijo c·M (natančni zmnožek je 49,241); v 100 mL (= 0,1 L) je okoli 4,9 g.
 trditev: KEM-TEK-SS/analizna-kemija-titracije#p1-masna
-besedilo: »Masna koncentracija: $0{,}8200 \cdot 60{,}05 = 49{,}24\,\mathrm{g/L}$, torej okoli $4{,}9\,\mathrm{g}$ kisline v $100\,\mathrm{mL}$.« -/
+besedilo: »Masna koncentracija: $0{,}8200 \cdot 60{,}05 \approx 49{,}24\,\mathrm{g/L}$, torej okoli $4{,}9\,\mathrm{g}$ kisline v $100\,\mathrm{mL}$.« -/
 theorem p1_masna {m V : ℝ} (hV : 0 < V) (e : m = 0.8200 * V * 60.05) : m / V = 0.8200 * 60.05 ∧ |m / V - 49.24| < 0.005 ∧ |m / V * (100 / 1000) - 4.9| < 0.05 := by
   have q : m / V = 0.8200 * 60.05 := by rw [e]; field_simp
   refine ⟨q, ?_, ?_⟩ <;> rw [q, abs_lt] <;> constructor <;> norm_num
@@ -429,13 +422,13 @@ example := p2_mnozina (ekv11.2 rfl)
 
 /-- V 20,00 mL + 16,40 mL = 36,40 mL; prostornina je večja od začetne.
 trditev: KEM-TEK-SS/analizna-kemija-titracije#p2-koncentracija
-besedilo: »$c = \dfrac{1{,}640 \cdot 10^{-3}\,\mathrm{mol}}{0{,}03640\,\mathrm{L}} = 0{,}04505\,\mathrm{mol/L}$; prostornina se je med titracijo povečala.« -/
+besedilo: »$c = \dfrac{1{,}640 \cdot 10^{-3}\,\mathrm{mol}}{0{,}03640\,\mathrm{L}} \approx 0{,}04505\,\mathrm{mol/L}$; prostornina se je med titracijo povečala.« -/
 theorem p2_koncentracija : ((20.00 + 16.40) / 1000 : ℝ) = 0.03640 ∧ |(1.640 / 10 ^ 3 / 0.03640 : ℝ) - 0.04505| < 0.000005 ∧ (20.00 / 1000 : ℝ) < 0.03640 := by
   refine ⟨by norm_num, ?_, by norm_num⟩
   rw [abs_lt]; constructor <;> norm_num
 
 /-- trditev: KEM-TEK-SS/analizna-kemija-titracije#p2-kb
-besedilo: »$K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} = 5{,}56 \cdot 10^{-10}$.« -/
+besedilo: »$K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} \approx 5{,}56 \cdot 10^{-10}$.« -/
 theorem p2_kb {Kb : ℝ} (e : 1.8 / 10 ^ 5 * Kb = Kw) : Kb = (1.0 / 10 ^ 14) / (1.8 / 10 ^ 5) ∧ |Kb - 5.56 / 10 ^ 10| < 0.005 / 10 ^ 10 := by
   have q : Kb = (1.0 / 10 ^ 14) / (1.8 / 10 ^ 5) := by rw [eq_div_iff (by norm_num), mul_comm, e, Kw]; norm_num
   exact ⟨q, by rw [q, abs_lt]; constructor <;> norm_num⟩
@@ -468,7 +461,7 @@ theorem p2_oh : |√(5.56 / 10 ^ 10 * 0.04505) - 5.00 / 10 ^ 6| < 0.005 / 10 ^ 6
 
 /-- [OH⁻], pOH in pH (iz [H₃O⁺][OH⁻] = Kw).
 trditev: KEM-TEK-SS/analizna-kemija-titracije#p2-ph
-besedilo: »$[\mathrm{OH^-}] = \sqrt{5{,}56 \cdot 10^{-10} \cdot 0{,}04505} = 5{,}00 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} = 5{,}30$, $\mathrm{pH} = 8{,}70$.« -/
+besedilo: »$[\mathrm{OH^-}] = \sqrt{5{,}56 \cdot 10^{-10} \cdot 0{,}04505} \approx 5{,}00 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}30$, $\mathrm{pH} \approx 8{,}70$.« -/
 theorem p2_ph {h : ℝ} (hh : 0 < h) (hK : h * √(5.56 / 10 ^ 10 * 0.04505) = Kw) : |√(5.56 / 10 ^ 10 * 0.04505) - 5.00 / 10 ^ 6| < 0.005 / 10 ^ 6 ∧
     |pOH (√(5.56 / 10 ^ 10 * 0.04505)) - 5.30| < 0.005 ∧ |pH h - 8.70| < 0.005 := by
   have w := vsota14 hh hK
@@ -537,7 +530,7 @@ theorem p3_faktor (c : ℝ) : (100.0 / 25.00 : ℝ) = 4 ∧ c * 100.0 = 4 * (c *
 
 /-- Od porabe 8,95 mL do mase železa (natančni zmnožek je 0,0999715 g).
 trditev: KEM-TEK-SS/analizna-kemija-titracije#p3-resitev
-besedilo: »$n = 4 \cdot 4{,}475 \cdot 10^{-4} = 1{,}790 \cdot 10^{-3}\,\mathrm{mol}$, $m = 1{,}790 \cdot 10^{-3}\,\mathrm{mol} \cdot 55{,}85\,\mathrm{g/mol} = 0{,}100\,\mathrm{g} = 100\,\mathrm{mg}$ (tri veljavna mesta, kot jih ima poraba $8{,}95\,\mathrm{mL}$).« -/
+besedilo: »$n = 4 \cdot 4{,}475 \cdot 10^{-4} = 1{,}790 \cdot 10^{-3}\,\mathrm{mol}$, $m = 1{,}790 \cdot 10^{-3}\,\mathrm{mol} \cdot 55{,}85\,\mathrm{g/mol} \approx 0{,}100\,\mathrm{g} = 100\,\mathrm{mg}$ (tri veljavna mesta, kot jih ima poraba $8{,}95\,\mathrm{mL}$).« -/
 theorem p3_resitev {nA c n : ℝ} (e : Ekv 5 1 nA (0.01000 * (8.95 / 1000))) (eA : nA = c * 25.00) (eb : n = c * 100.0) : n = 4 * (4.475 / 10 ^ 4) ∧ n = 1.790 / 10 ^ 3 ∧
     |n * 55.85 - 0.100| < 0.0005 ∧ (0.100 * 1000 : ℝ) = 100 ∧ |n * 55.85 * 1000 - 100| < 0.5 := by
   rw [ekv51] at e
@@ -618,7 +611,7 @@ example := povzetek_alikvot (c := 1) (Vb := 100) (Vp := 25) (by norm_num) rfl rf
 
 /-- Pri polovični nevtralizaciji (acetata toliko kot kisline) iz Kₐ = h·a/ha sledi pH = pKₐ.
 trditev: KEM-TEK-SS/analizna-kemija-titracije#polovica
-besedilo: »Na polovici planote je višina točno $\mathrm{p}K_\mathrm{a}$.« -/
+besedilo: »Na polovici planote je višina praktično $\mathrm{p}K_\mathrm{a}$.« -/
 theorem polovica {K h a ha : ℝ} (hp : 0 < ha) (e : K = h * a / ha) (p : a = ha) : pH h = pH K := by
   rw [e, p, mul_div_assoc, div_self hp.ne', mul_one]
 
@@ -743,14 +736,18 @@ theorem q_titrant {n : ℝ} (e : 0.0200 = n / (10.00 / 1000)) : n = 0.0200 * 0.0
 
 example := q_titrant (n := 0.0200 * (10.00 / 1000)) (by norm_num)
 
-/-- Pet elektronov sprejme en MnO₄⁻, enega odda en Fe²⁺: ko je oddanih toliko kot sprejetih (1·n(Fe) = 5·n(Mn)), je železa petkrat toliko kot permanganata; v koraku (2) je bilo zato premalo.
+/-- Naboj določi, da en MnO₄⁻ sprejme x = 5 elektronov in en Fe²⁺ odda y = 1; ko je oddanih toliko kot sprejetih, je železa petkrat toliko kot permanganata (v koraku (2) ga je bilo zato premalo).
 trditev: KEM-TEK-SS/analizna-kemija-titracije#q-zelezo
 besedilo: »En $\mathrm{MnO_4^-}$ sprejme $5$ elektronov, en $\mathrm{Fe^{2+}}$ odda $1$, zato $n(\mathrm{Fe^{2+}}) = 5 \cdot 2{,}00 \cdot 10^{-4} = 1{,}00 \cdot 10^{-3}\,\mathrm{mol}$.« -/
-theorem q_zelezo {nFe : ℝ} (e : 1 * nFe = 5 * (2.00 / 10 ^ 4)) : Urejena [(1, MnO4), (8, H), (5, em)] [(1, Mn2), (4, H2O)] ∧ Urejena [(1, Fe2)] [(1, Fe3), (1, em)] ∧
-    nFe = 5 * (2.00 / 10 ^ 4) ∧ nFe = 1.00 / 10 ^ 3 ∧ nFe ≠ 2.00 / 10 ^ 4 := by
-  refine ⟨(elektroni.1 5).2 rfl, (elektroni.2 1).2 rfl, by linarith, by linarith, ?_⟩
-  intro h; norm_num at e h; linarith
+theorem q_zelezo {x y : ℤ} {nFe : ℝ} (h1 : Urejena [(1, MnO4), (8, H), (x, em)] [(1, Mn2), (4, H2O)]) (h2 : Urejena [(1, Fe2)] [(1, Fe3), (y, em)])
+    (e : (y : ℝ) * nFe = x * (2.00 / 10 ^ 4)) : x = 5 ∧ y = 1 ∧ nFe = 5 * (2.00 / 10 ^ 4) ∧ nFe = 1.00 / 10 ^ 3 ∧ nFe ≠ 2.00 / 10 ^ 4 := by
+  have hx := (elektroni.1 x).1 h1
+  have hy := (elektroni.2 y).1 h2
+  subst hx hy
+  have k : nFe = 1.00 / 10 ^ 3 := by norm_num at e ⊢; linarith
+  subst k
+  norm_num
 
-example := q_zelezo (nFe := 5 * (2.00 / 10 ^ 4)) (one_mul _)
+example := q_zelezo (x := 5) (y := 1) (nFe := 5 * (2.00 / 10 ^ 4)) ((elektroni.1 5).2 rfl) ((elektroni.2 1).2 rfl) (by norm_num)
 
 end Evklid.Lekcije.KEM_TEK_SS.AnaliznaKemijaTitracije

@@ -1,13 +1,14 @@
 /-
 vir: content/lessons/FIZ-OS-9/fizika-v-sodobnih-napravah.md
-sha256: 89849fa2f70d956e06ef73d8722f29dda497aa72b183a21a7fe7efdfdd961ce4
+sha256: ebbac7e95f7063141b5253a178fec7f225ce92a77fe30a34d65073f21dedd549
 Model: količine so realna števila v osnovnih enotah SI (m, s, V, A, W, J; vse enote 1), pretvorbe so faktorji: `km` = 1000 m, `kW` = 1000 W,
 `MW` = 10⁶ W, `h` = 3600 s, `kWh` = kW·h. Hitrost svetlobe je `c` = 300 000 km/s, hitrost zvoka 340 m/s (vrednosti lekcije). Signal je enakomerno
 gibanje: odvod poti po času je stalna hitrost. Zaporedno vezane celice: napetosti se seštejejo. `Vir U I P`: v času t > 0 je elektrina e = I·t,
 delo A = U·e, moč P = A/t; P = U·I je iz tega izpeljan. Prostor je evklidski ℝ³, sateliti so točke. Razpad: dN/dt = −λN. »Približno« je dokazano z mejami.
 Ni v Leanu: podatki o napravah (višina in število satelitov, 0,5 V na celico, 700 MW), zgradba in delovanje laserja, CD, sončne celice in reaktorja,
 fotoni in barva, sevanje, popravki ur in teorija relativnosti, da četrti satelit popravi uro v telefonu (dokazano je le, da razdalje do štirih
-satelitov, ki niso v isti ravnini, določajo eno samo točko), simulacije, prispodobe, zgodbe, tabela kot pregled pojmov.
+satelitov, ki niso v isti ravnini, določajo eno samo točko), da trem razdaljam ustrezata
+dve točki in je ena daleč od tal, simulacije, prispodobe, zgodbe, tabela kot pregled pojmov.
 -/
 module
 
@@ -90,7 +91,7 @@ example := pot_signala (fun t => c * t) 0.07 (c * 0.07) (zgled _) (by ring)
 
 /-- 2. Štirje sateliti S, ki niso v isti ravnini (afina baza prostora): največ ena točka ima do vseh dane razdalje.
 trditev: FIZ-OS-9/fizika-v-sodobnih-napravah#stirje-sateliti
-besedilo: »Če pozna razdalje do vsaj štirih satelitov hkrati, telefon najde edino točko, ki ustreza vsem« -/
+besedilo: »Če pozna razdalje do vsaj štirih satelitov hkrati (ti ne smejo vsi ležati v isti ravnini), telefon najde edino točko, ki ustreza vsem« -/
 theorem stirje_sateliti (S : AffineBasis (Fin 4) ℝ (EuclideanSpace ℝ (Fin 3))) (r : Fin 4 → ℝ) (p q : EuclideanSpace ℝ (Fin 3))
     (hp : ∀ i, dist (S i) p = r i) (hq : ∀ i, dist (S i) q = r i) : p = q := by
   have a : affineSpan ℝ (Set.range S) ≤ AffineSubspace.perpBisector p q := by

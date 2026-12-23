@@ -124,10 +124,17 @@ theorem kiralen_iff {α : Type} (f : Fin 4 → α) : Kiralen f ↔ Function.Inje
 
 /-! ## Razlaga -/
 
-/-- Skupina C₄H₉ levcina CH₂CH(CH₃)₂ in izolevcina CH(CH₃)CH₂CH₃: iste vsote atomov iz različnih skupin.
+/-- Stranska skupina levcina –CH₂–CH(CH₃)–CH₃ kot zaporedje skupin (C, H) od ogljika α naprej. -/
+def levR : List (ℕ × ℕ) := [(1, 2), (1, 1), (1, 3), (1, 3)]
+
+/-- Stranska skupina izolevcina –CH(CH₃)–CH₂–CH₃ kot zaporedje skupin (C, H) od ogljika α naprej. -/
+def ileR : List (ℕ × ℕ) := [(1, 1), (1, 3), (1, 2), (1, 3)]
+
+/-- Levcin in izolevcin: obe verigi sta C₄H₉ iz istih skupin (CH₂, CH in dva CH₃), le drugače povezanih: na ogljik α je pri levcinu vezana CH₂, pri izolevcinu CH.
 trditev: KEM-SS-3/aminokisline-in-beljakovine#levcin
 besedilo: »izomera z $\mathrm{R} = \mathrm{{-}C_4H_9}$.« -/
-theorem levcin : (1 + 1 + 2 * 1, 2 + 1 + 2 * 3) = (4, 9) ∧ (1 + 1 + 1 + 1, 1 + 3 + 2 + 3) = (4, 9) := by decide
+theorem levcin : ((levR.map Prod.fst).sum, (levR.map Prod.snd).sum) = (4, 9) ∧ ((ileR.map Prod.fst).sum, (ileR.map Prod.snd).sum) = (4, 9) ∧
+    levR.Perm ileR ∧ levR.head? = some (1, 2) ∧ ileR.head? = some (1, 1) := by decide
 
 /-- Skupine na ogljiku α (R je stranska skupina, različna od H). -/
 inductive Sk | COOH | NH2 | H | R
@@ -200,7 +207,7 @@ theorem peptidna_vez (a b : Ak) : (peptid [a, b]).plus voda = (prosta a).plus (p
 
 /-- R_f = l_a/l_t je med 0 in 1, ker lisa ne prehiti fronte.
 trditev: KEM-SS-3/aminokisline-in-beljakovine#rf-meje
-besedilo: »$R_\mathrm{f}$ je med $0$ in $1$. Ista aminokislina ima v enakih pogojih enak $R_\mathrm{f}$, zato vzorec primerjamo s standardi na istem papirju.« -/
+besedilo: »$R_\mathrm{f}$ je med $0$ in $1$.« -/
 theorem rf_meje (la lt : ℝ) (h0 : 0 ≤ la) (h1 : la ≤ lt) (ht : 0 < lt) : 0 ≤ la / lt ∧ la / lt ≤ 1 := ⟨by positivity, by rw [div_le_one ht]; exact h1⟩
 
 example := rf_meje 1 2 (by norm_num) (by norm_num) (by norm_num)

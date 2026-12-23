@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/racunanje-z-mnozino-snovi.md
-sha256: df40daf5e29f9e418bc4358e991e1a66660ca823765e1862601cfca8ec9ffbec
+sha256: d4458d337a75540e5edf94a64ade71e7691bc2bd7860af21c390a1d4a9b58c76
 Model: mase so realna števila v gramih, množine `n` v mol, molske mase v g/mol, število delcev `N` je realno število. Formula snovi
 je število atomov vsakega elementa, molska masa je vsota atomskih mas iz lekcije (v mol je `N_A = 6,02 · 10²³` delcev). Predpostavki
 nalog sta pomena molske mase in Avogadrove konstante: `m = n · M` in `N = n · N_A`. Kilogram je 1000 g. Približki so dokazani z mejami, ki

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/ionska-vez.md
-sha256: 6e7a3346d9df21b7d4026ab1d4c2c1b908fd5a71a23f0ffd75c49bceeecd50a9
+sha256: 430710a19e78ff20e308e5d84aa64fc6cb1f027700ab13a61d08424c8f2aea30
 Model: atom ali ion je trojica (protoni, nevtroni, elektroni); naboj je protoni minus elektroni. Lupine prvih 20 elementov se polnijo po
 pravilu 2, 8, 8 (prejšnja lekcija). Ion elementa z vrstnim številom `Z` (`ionE Z` elektronov): z največ 3 zunanjimi elektroni jih odda,
 sicer sprejme manjkajoče do osem (pravilo lekcije; uporabljamo ga za 1–3 in 5–7 zunanjih elektronov, brez H, He, B). `Enota k a x y`: `x`
@@ -166,7 +166,7 @@ example := anion ⟨17, 18, 17⟩ ⟨17, 18, 18⟩ rfl rfl 1 (by norm_num) rfl
 /-- Pravilo za ione elementov 3 do 20: kovina odda zunanje elektrone, nekovina jih sprejme do osem; ion ima razporeditev najbližjega
 žlahtnega plina (He 2, Ne 10, Ar 18). Bor (Z = 5) je po številu zunanjih elektronov vključen v računsko pravilo.
 trditev: KEM-OS-8/ionska-vez#pravilo
-besedilo: »**Pravilo.** Atom kovine z $1$, $2$ ali $3$ zunanjimi elektroni jih odda; naboj je enak številu oddanih elektronov. Atom nekovine s $5$, $6$ ali $7$ zunanjimi elektroni sprejme toliko elektronov, da jih ima $8$; naboj je minus toliko, kolikor jih je sprejel. Ion ima potem enako razporeditev kot najbližji žlahtni plin.« -/
+besedilo: »**Pravilo.** Pri prvih $20$ elementih velja: atom kovine z $1$, $2$ ali $3$ zunanjimi elektroni jih odda; naboj je enak številu oddanih elektronov. Atom nekovine s $5$, $6$ ali $7$ zunanjimi elektroni sprejme toliko elektronov, da jih ima $8$; naboj je minus toliko, kolikor jih je sprejel. Ion ima potem enako razporeditev kot najbližji žlahtni plin.« -/
 theorem pravilo : (∀ z ∈ Finset.Icc 3 20, zunanji z ≤ 3 → nabojIona z = zunanji z ∧ ionE z = z - zunanji z) ∧
     (∀ z ∈ Finset.Icc 3 20, 5 ≤ zunanji z → zunanji z ≤ 7 →
       ionE z = z + (8 - zunanji z) ∧ zunanji (ionE z) = 8 ∧ nabojIona z = -((8 - zunanji z : ℕ) : ℤ)) ∧

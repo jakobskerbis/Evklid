@@ -1,14 +1,13 @@
 /-
 vir: content/lessons/FIZ-SS-1/navor-in-ravnovesje.md
-sha256: 2d27d3df613315fe72370caab3c79754badc36b567c5f6c8b2aa8f91054df7dd
+sha256: 5fed4121c3be3ee86d4628b349db0468da944bedb71a09435e1222b4f83301ed
 Model: količine so realna števila v osnovnih enotah SI (N, m, kg, N·m); enote so izpuščene. V ravnini je točka ali sila par
 koordinat; `nav O P F` = (P − O) × F je navor sile F s prijemališčem P glede na os O (pozitiven v nasprotni smeri urnega kazalca).
 Ročica je dolžina pravokotnice iz osi na nosilko (`Nozisce` je njeno nožišče); M = F·r je iz tega izpeljan. Za navpične sile
 na vodoravnem telesu je sila par (lega x, sila F, navzgor +), `navorL o l` je vsota navorov (x − o)·F glede na os o in
 `Ravnovesje l` pomeni: vsota sil je 0 in vsota navorov glede na VSAKO os je 0 (`nav_navpicna` poveže oba zapisa). Kot x stopinj
 je `st x` v radianih, g = 9,81. »≈« je dokazan z mejami na zapisana mesta (245 · 1,5 = 367,5 leži na polovici, meja je ≤).
-Ni v Leanu: da se telo pri neničelnem navoru zavrti in pri ničelnem ne (izkustveni zakon, uporabljen kot pogoj ravnovesja), zapisi z »=« za
-zaokrožene vrednosti ($r = … = 1{,}73$, $M = 173$, $86{,}6$; dokazani so natančni √3, 100√3 in 50√3 z mejami), kritični
+Ni v Leanu: da se telo pri neničelnem navoru zavrti in pri ničelnem ne (izkustveni zakon, uporabljen kot pogoj ravnovesja), kritični
 nagib »približno 27°« kot število (dokazan je pogoj tan β = 1/2), meritve (masa skale), risbe, simulacija, navodila, nahrbtnik,
 lomljenje vej, debelejše deblo pri korenini, vrstni red korakov in tabela primerjave.
 -/
@@ -147,7 +146,7 @@ theorem vzdolz_veje : Nozisce (0, 0) (2, 0) (-100, 0) (0, 0) ∧ dol ((0, 0) - (
 /-- Slika: sila 100 N pod kotom 60° na veji 2 m; nožišče je (3/2, −√3/2). Kateta na nosilki je 1, ročica √3 ≈ 1,73,
 navor 100√3 ≈ 173 in ne 200.
 trditev: FIZ-SS-1/navor-in-ravnovesje#kateta
-besedilo: »kateta na nosilki pol hipotenuze, $1\,\mathrm{m}$« -/
+besedilo: »kateta na nosilki pol hipotenuze, $1\,\mathrm{m}$. Po Pitagorovem izreku je ročica $r = \sqrt{(2\,\mathrm{m})^2 - (1\,\mathrm{m})^2} \approx 1{,}73\,\mathrm{m}$, zato $M \approx 173\,\mathrm{N\,m}$, ne $200\,\mathrm{N\,m}$.« -/
 theorem kateta : Nozisce (0, 0) (2, 0) (100 * cos (st 60), 100 * sin (st 60)) (3 / 2, -(√3 / 2)) ∧
     dol ((3 / 2, -(√3 / 2)) - (2, 0)) = 2 / 2 ∧ dol ((3 / 2, -(√3 / 2)) - (0, 0)) = √(2 ^ 2 - 1 ^ 2) ∧
     |√(2 ^ 2 - 1 ^ 2) - 1.73| < 0.005 ∧ nav (0, 0) (2, 0) (100 * cos (st 60), 100 * sin (st 60)) = 100 * √3 ∧
@@ -170,15 +169,16 @@ theorem kateta : Nozisce (0, 0) (2, 0) (100 * cos (st 60), 100 * sin (st 60)) (3
   · intro h; linarith
 
 /-- Razstavljanje: pod kotom a je navor F·sin a · 2 (samo pravokotna komponenta s celo vejo), vzdolžna komponenta nima navora;
-pri 60° sta komponenti 100·cos 60° = 50 in 100·sin 60° = 50√3 ≈ 86,6.
+pri 60° sta komponenti 100·cos 60° = 50 in 100·sin 60° = 50√3 ≈ 86,6, navor 86,6 · 2 ≈ 173.
 trditev: FIZ-SS-1/navor-in-ravnovesje#komponenti
-besedilo: »Komponenta vzdolž veje, $50\,\mathrm{N}$, vejo le razteza. Ročica je torej samo krajši zapis za »vrti le pravokotni del sile«.« -/
-theorem komponenti (F a : ℝ) : 100 * cos (st 60) = 50 ∧ |100 * sin (st 60) - 86.6| < 0.05 ∧ nav (0, 0) (2, 0) (F * cos a, 0) = 0 ∧
+besedilo: »Komponenta pravokotno na vejo je $100\,\mathrm{N} \cdot \sin 60^\circ \approx 86{,}6\,\mathrm{N}$; njena ročica je cela dolžina veje: $86{,}6\,\mathrm{N} \cdot 2\,\mathrm{m} \approx 173\,\mathrm{N\,m}$. Komponenta vzdolž veje, $50\,\mathrm{N}$, vejo le razteza. Ročica je torej samo krajši zapis za »vrti le pravokotni del sile«.« -/
+theorem komponenti (F a : ℝ) : 100 * cos (st 60) = 50 ∧ |100 * sin (st 60) - 86.6| < 0.05 ∧ |(86.6 * 2 : ℝ) - 173| < 0.5 ∧ nav (0, 0) (2, 0) (F * cos a, 0) = 0 ∧
     nav (0, 0) (2, 0) (F * cos a, F * sin a) = nav (0, 0) (2, 0) (0, F * sin a) ∧
     nav (0, 0) (2, 0) (0, F * sin a) = F * sin a * 2 := by
   obtain ⟨b1, b2⟩ := koren3
   rw [st60, cos_pi_div_three, sin_pi_div_three]
-  refine ⟨by norm_num, by rw [abs_lt]; constructor <;> linarith, by simp [nav], by simp [nav], by simp [nav]; ring⟩
+  refine ⟨by norm_num, by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; norm_num, by simp [nav], by simp [nav],
+    by simp [nav]; ring⟩
 
 /-- pomozno -/
 theorem sin15 : sin (st 15) = (√6 - √2) / 4 := by

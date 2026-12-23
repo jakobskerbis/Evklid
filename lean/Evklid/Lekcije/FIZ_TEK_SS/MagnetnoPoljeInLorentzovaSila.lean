@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila.md
-sha256: e3a3f8e99d4125abdbc22e4f0aaf485a08627b8391b745cd6301abbd00aca218
+sha256: e09302a0ebe3681707cc22577230cb69b565128872257e60c0d9d8b74274d9b9
 Model: vektorji so trojice realnih števil v desnosučnem pravokotnem sistemu, `⨯₃` je vektorski, `⬝ᵥ` skalarni produkt, `velikost u` = √(u·u).
 Količine so realna števila v osnovnih enotah SI. Magnetna sila je `sila q v B` = q·(v × B) (Lorentzova sila, tu definicija). `Gibanje` pove,
 da je hitrost odvod lege, pospešek odvod hitrosti in da je m·a enako magnetni sili (2. Newtonov zakon, druge sile ne delujejo), polje je
-homogeno. `Krozi q B m r v t` pove, da pri v ⊥ B magnetna sila qvB daje silo proti središču m·v²/r, obseg pa je 2πr = v·t.
-Pravilo desne roke je v Leanu orientacija vektorskega produkta. »=« pri zaokroženih rezultatih lekcije je dokazan kot meja na zapisana mesta.
+homogeno. `Krozi q B m r v t` (q > 0 je velikost naboja) pove, da pri v ⊥ B magnetna sila qvB daje silo proti središču m·v²/r, obseg pa je 2πr = v·t.
+Pravilo desne roke je v Leanu orientacija vektorskega produkta. Zaokroženi rezultati so dokazani z mejami na zapisana mesta.
 Ni v Leanu: goli zapis definicije vektorja sile, enota tesla, polje ravnega vodnika kot zakon (uporabljeno je kot predpostavka), vrednosti
 konstant, zgodovina, polarni sij, ciklotron, risbi, simulacija, da ioni res zadenejo detektor po polkrogu, vrstni red in napačni korak v kvizu.
 -/
@@ -98,14 +98,14 @@ example := (sila_sele_pri_sekanju 1 (![0, 0, 1])).2.2.1 (![1, 0, 0]) (fun h => b
   rw [(sila_komponente _ _ _).2.1] at h1
   norm_num at h1)
 
-/-- Velikost vektorja q·v × B; α ∈ [0, π] je kot med vektorjema, q je velikost naboja.
+/-- Velikost vektorja q·v × B; α ∈ [0, π] je kot med vektorjema, naboj q je lahko tudi negativen.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#velikost-sile
-besedilo: »$$F = q v B \sin\alpha$$« -/
-theorem velikost_sile (q α : ℝ) (v B : Fin 3 → ℝ) (hq : 0 ≤ q) (h0 : 0 ≤ α) (hp : α ≤ π)
-    (hα : v ⬝ᵥ B = velikost v * velikost B * cos α) : velikost (sila q v B) = q * velikost v * velikost B * sin α := by
-  rw [sila_velikost h0 hp hα, abs_of_nonneg hq]
+besedilo: »$$F = |q| v B \sin\alpha$$« -/
+theorem velikost_sile (q α : ℝ) (v B : Fin 3 → ℝ) (h0 : 0 ≤ α) (hp : α ≤ π)
+    (hα : v ⬝ᵥ B = velikost v * velikost B * cos α) : velikost (sila q v B) = |q| * velikost v * velikost B * sin α :=
+  sila_velikost h0 hp hα
 
-example := velikost_sile 1 (π / 2) (![1, 0, 0]) (![0, 0, 1]) zero_le_one (by positivity) (by linarith [Real.pi_pos]) kot_prica
+example := velikost_sile (-1) (π / 2) (![1, 0, 0]) (![0, 0, 1]) (by positivity) (by linarith [Real.pi_pos]) kot_prica
 
 /-- Sila na nasproten naboj je nasprotni vektor.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#negativen-naboj
@@ -174,12 +174,12 @@ example := magnetna_ne_opravi_dela 1 1 _ _ _ _ one_pos gibanje_prica 0 1
 
 /-! ## Kroženje -/
 
-/-- Gibanje v polju vzdolž osi z: hitrost vzdolž polja je stalna, pravokotna komponenta ima stalno velikost u in tir je v pravokotni smeri krožnica s polmerom mu/(qB).
+/-- Gibanje v polju vzdolž osi z: hitrost vzdolž polja je stalna, pravokotna komponenta ima stalno velikost u in tir je v pravokotni smeri krožnica s polmerom mu/(|q|B).
 pomozno -/
-theorem tir {q m b u : ℝ} {x v a : ℝ → Fin 3 → ℝ} (hq : 0 < q) (hm : 0 < m) (hb : 0 < b)
+theorem tir {q m b u : ℝ} {x v a : ℝ → Fin 3 → ℝ} (hq : q ≠ 0) (hm : 0 < m) (hb : 0 < b)
     (h : Gibanje q m ![0, 0, b] x v a) (hu : u ^ 2 = v 0 0 ^ 2 + v 0 1 ^ 2) :
     (∀ t, v t 2 = v 0 2) ∧ (∀ t, v t 0 ^ 2 + v t 1 ^ 2 = u ^ 2) ∧
-      ∃ c d : ℝ, ∀ t, (x t 0 - c) ^ 2 + (x t 1 - d) ^ 2 = (m * u / (q * b)) ^ 2 := by
+      ∃ c d : ℝ, ∀ t, (x t 0 - c) ^ 2 + (x t 1 - d) ^ 2 = (m * u / (|q| * b)) ^ 2 := by
   have hs := fun t => hitrost_stalna hm h t 0
   obtain ⟨hx, hv, hF⟩ := h
   have ha : ∀ t, m * a t 0 = q * b * v t 1 ∧ m * a t 1 = -(q * b * v t 0) ∧ m * a t 2 = 0 := fun t => by
@@ -192,7 +192,7 @@ theorem tir {q m b u : ℝ} {x v a : ℝ → Fin 3 → ℝ} (hq : 0 < q) (hm : 0
     · rw [h2, mul_zero]
   have konst : ∀ f : ℝ → ℝ, (∀ t, HasDerivAt f 0 t) → ∀ t, f t = f 0 := fun f hf t =>
     is_const_of_deriv_eq_zero (fun t => (hf t).differentiableAt) (fun t => (hf t).deriv) t 0
-  have hqb : 0 < q * b := by positivity
+  have hqb : q * b ≠ 0 := mul_ne_zero hq hb.ne'
   have hz : ∀ t, v t 2 = v 0 2 := konst (fun t => v t 2) fun t =>
     (hv t 2).congr_deriv ((mul_eq_zero.mp (ha t).2.2).resolve_left hm.ne')
   have h1 := konst (fun t => q * b * x t 0 + m * v t 1) fun t =>
@@ -214,15 +214,16 @@ theorem tir {q m b u : ℝ} {x v a : ℝ → Fin 3 → ℝ} (hq : 0 < q) (hm : 0
     linarith
   rw [e1, e2, div_pow, neg_sq, div_pow, div_pow, ← add_div]
   congr 1
-  rw [mul_pow m u, ← hp t]; ring
+  · rw [mul_pow m u, ← hp t]; ring
+  · rw [mul_pow, mul_pow, sq_abs]
 
 /-- Polje je vzdolž osi z, začetna hitrost pravokotna nanj; delec ostane v ravnini, na krožnici, z nespremenjeno velikostjo hitrosti.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#enakomerno-krozenje
 besedilo: »Če $\vec v \perp \vec B$, se naboj enakomerno giblje po krožnici.« -/
-theorem enakomerno_krozenje (q m b : ℝ) (x v a : ℝ → Fin 3 → ℝ) (hq : 0 < q) (hm : 0 < m) (hb : 0 < b)
+theorem enakomerno_krozenje (q m b : ℝ) (x v a : ℝ → Fin 3 → ℝ) (hq : q ≠ 0) (hm : 0 < m) (hb : 0 < b)
     (h : Gibanje q m ![0, 0, b] x v a) (hp : v 0 ⬝ᵥ ![0, 0, b] = 0) :
     (∀ t, v t 2 = 0) ∧ (∀ t, velikost (v t) = velikost (v 0)) ∧
-      ∃ c d : ℝ, ∀ t, (x t 0 - c) ^ 2 + (x t 1 - d) ^ 2 = (m * velikost (v 0) / (q * b)) ^ 2 := by
+      ∃ c d : ℝ, ∀ t, (x t 0 - c) ^ 2 + (x t 1 - d) ^ 2 = (m * velikost (v 0) / (|q| * b)) ^ 2 := by
   have h0 : v 0 2 = 0 := by
     rw [skalarni] at hp
     simpa [hb.ne'] using hp
@@ -249,34 +250,39 @@ theorem krozenje_prica : Gibanje 1 1 ![0, 0, 1] (fun t => ![sin t, cos t, 0]) (f
     · simp only [Fin.mk_one]; rw [h1]; simp
     · simp only [Fin.reduceFinMk]; rw [h2]; simp
 
-example := enakomerno_krozenje 1 1 1 _ _ _ one_pos one_pos one_pos krozenje_prica (by simp)
+example := enakomerno_krozenje 1 1 1 _ _ _ one_ne_zero one_pos one_pos krozenje_prica (by simp)
 
 /-- Velikost magnetne sile pri kotu 90° je enaka sili proti središču m·v²/r.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#enacba-krozenja
-besedilo: »zato velja enačba $q v B = \dfrac{m v^2}{r}$.« -/
-theorem enacba_krozenja (q v B m r F : ℝ) (hF : F = q * v * B * sin (π / 2)) (hr : F = m * (v ^ 2 / r)) :
-    q * v * B = m * v ^ 2 / r := by
+besedilo: »zato velja enačba $|q| v B = \dfrac{m v^2}{r}$.« -/
+theorem enacba_krozenja (q v B m r F : ℝ) (hF : F = |q| * v * B * sin (π / 2)) (hr : F = m * (v ^ 2 / r)) :
+    |q| * v * B = m * v ^ 2 / r := by
   rw [sin_pi_div_two, mul_one] at hF
   rw [← hF, hr]; ring
 
-example := enacba_krozenja 1 1 1 1 1 1 (by simp) (by norm_num)
+example := enacba_krozenja (-1) 1 1 1 1 1 (by simp) (by norm_num)
 
-/-- Iz qvB = mv²/r je polmer natanko določen.
-trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#polmer
-besedilo: »$$r = \frac{m v}{q B}$$« -/
-theorem polmer (q v B m r : ℝ) (hq : 0 < q) (hv : 0 < v) (hB : 0 < B) (hr : 0 < r) :
+/-- Iz qvB = mv²/r je polmer natanko določen (q je velikost naboja).
+pomozno -/
+theorem polmer_q (q v B m r : ℝ) (hq : 0 < q) (hv : 0 < v) (hB : 0 < B) (hr : 0 < r) :
     q * v * B = m * v ^ 2 / r ↔ r = m * v / (q * B) := by
   rw [eq_div_iff hr.ne', eq_div_iff (by positivity)]
   constructor
   · intro h; exact mul_left_cancel₀ hv.ne' (by linarith)
   · intro h; linear_combination v * h
 
-example := polmer 1 1 1 1 1 one_pos one_pos one_pos one_pos
+/-- Iz |q|vB = mv²/r je polmer natanko določen, tudi pri negativnem naboju.
+trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#polmer
+besedilo: »$$r = \frac{m v}{|q| B}$$« -/
+theorem polmer (q v B m r : ℝ) (hq : q ≠ 0) (hv : 0 < v) (hB : 0 < B) (hr : 0 < r) :
+    |q| * v * B = m * v ^ 2 / r ↔ r = m * v / (|q| * B) := polmer_q |q| v B m r (abs_pos.2 hq) hv hB hr
+
+example := polmer (-1) 1 1 1 1 (by norm_num) one_pos one_pos one_pos
 
 /-- Polmer kroženja.
 pomozno -/
 theorem krozi_r {q B m r v t : ℝ} (h : Krozi q B m r v t) : r = m * v / (q * B) :=
-  (polmer q v B m r h.1 h.2.2.2.2.1 h.2.1 h.2.2.2.1).mp h.2.2.2.2.2.2.1
+  (polmer_q q v B m r h.1 h.2.2.2.2.1 h.2.1 h.2.2.2.1).mp h.2.2.2.2.2.2.1
 
 /-- Obhodni čas kroženja.
 pomozno -/
@@ -291,7 +297,7 @@ theorem krozi_t {q B m r v t : ℝ} (h : Krozi q B m r v t) : t = 2 * π * m / (
 pomozno -/
 theorem krozi_obstaja {q B m v : ℝ} (hq : 0 < q) (hB : 0 < B) (hm : 0 < m) (hv : 0 < v) :
     Krozi q B m (m * v / (q * B)) v (2 * π * m / (q * B)) :=
-  ⟨hq, hB, hm, by positivity, hv, by positivity, (polmer q v B m _ hq hv hB (by positivity)).mpr rfl, by ring⟩
+  ⟨hq, hB, hm, by positivity, hv, by positivity, (polmer_q q v B m _ hq hv hB (by positivity)).mpr rfl, by ring⟩
 
 /-- V obhodnem času delec s hitrostjo v opiše obseg.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#obhodni-cas-iz-polmera
@@ -301,12 +307,12 @@ theorem obhodni_cas_iz_polmera (v t r : ℝ) (hv : 0 < v) : v * t = 2 * π * r �
 
 example := obhodni_cas_iz_polmera 1 (2 * π) 1 one_pos
 
-/-- Obhodni čas iz qvB = mv²/r in v·t₀ = 2πr; hitrost se okrajša.
+/-- Obhodni čas iz |q|vB = mv²/r in v·t₀ = 2πr; hitrost se okrajša.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#obhodni-cas
-besedilo: »$$t_0 = \frac{2\pi m}{q B}$$« -/
-theorem obhodni_cas (q B m r v t : ℝ) (h : Krozi q B m r v t) : t = 2 * π * m / (q * B) := krozi_t h
+besedilo: »$$t_0 = \frac{2\pi m}{|q| B}$$« -/
+theorem obhodni_cas (q B m r v t : ℝ) (h : Krozi |q| B m r v t) : t = 2 * π * m / (|q| * B) := krozi_t h
 
-example := obhodni_cas 1 1 1 _ 1 _ (krozi_obstaja one_pos one_pos one_pos one_pos)
+example := obhodni_cas (-1) 1 1 _ 1 _ (krozi_obstaja (by norm_num) one_pos one_pos one_pos)
 
 /-- Isti delec v istem polju pri dveh hitrostih: r je 1/(qB)-krat mv, obhodna časa sta enaka, večja hitrost da večji krog.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#polmer-cas-odvisnost
@@ -344,14 +350,14 @@ example := delec_alfa 1 1 1 _ _ 1 _ _ (krozi_obstaja one_pos one_pos one_pos one
 
 /-! ## Vijačnica, izbiralnik, vodnik -/
 
-/-- Polje vzdolž osi z, hitrost s poljem na začetku oklepa kot α: komponenta v·cos α vzdolž polja ostane nespremenjena (z teče enakomerno), pravokotno na polje pa delec kroži s hitrostjo v·sin α po krožnici s polmerom m·v·sin α/(qB).
+/-- Polje vzdolž osi z, hitrost s poljem na začetku oklepa kot α: komponenta v·cos α vzdolž polja ostane nespremenjena (z teče enakomerno), pravokotno na polje pa delec kroži s hitrostjo v·sin α po krožnici s polmerom m·v·sin α/(|q|B).
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#vijacnica
-besedilo: »Komponenta $v_\perp = v\sin\alpha$ povzroča kroženje. Komponenta $v_\parallel = v\cos\alpha$ ostane nespremenjena, ker vzdolž $\vec B$ ni sile. Tir je vijačnica s polmerom $r = \frac{m v_\perp}{qB}$.« -/
-theorem vijacnica (q m b α : ℝ) (x v a : ℝ → Fin 3 → ℝ) (hq : 0 < q) (hm : 0 < m) (hb : 0 < b)
+besedilo: »Komponenta $v_\perp = v\sin\alpha$ povzroča kroženje. Komponenta $v_\parallel = v\cos\alpha$ ostane nespremenjena, ker vzdolž $\vec B$ ni sile. Tir je vijačnica s polmerom $r = \frac{m v_\perp}{|q|B}$.« -/
+theorem vijacnica (q m b α : ℝ) (x v a : ℝ → Fin 3 → ℝ) (hq : q ≠ 0) (hm : 0 < m) (hb : 0 < b)
     (h : Gibanje q m ![0, 0, b] x v a) (hα : v 0 ⬝ᵥ ![0, 0, b] = velikost (v 0) * b * cos α) :
     (∀ t, v t 2 = velikost (v 0) * cos α) ∧ (∀ t, x t 2 = x 0 2 + velikost (v 0) * cos α * t) ∧
       (∀ t, v t 0 ^ 2 + v t 1 ^ 2 = (velikost (v 0) * sin α) ^ 2) ∧
-      ∃ c d : ℝ, ∀ t, (x t 0 - c) ^ 2 + (x t 1 - d) ^ 2 = (m * (velikost (v 0) * sin α) / (q * b)) ^ 2 := by
+      ∃ c d : ℝ, ∀ t, (x t 0 - c) ^ 2 + (x t 1 - d) ^ 2 = (m * (velikost (v 0) * sin α) / (|q| * b)) ^ 2 := by
   have h0 : v 0 2 = velikost (v 0) * cos α := by
     have e : v 0 ⬝ᵥ ![0, 0, b] = v 0 2 * b := by rw [skalarni]; simp
     rw [e] at hα
@@ -377,7 +383,7 @@ theorem vijacnica_prica : (![cos 0, -sin 0, 1] : Fin 3 → ℝ) ⬝ᵥ ![0, 0, 1
   have : √2 * √2 = (2 : ℝ) := Real.mul_self_sqrt (by norm_num)
   simp; linarith
 
-example := vijacnica 1 1 1 (π / 4) _ _ _ one_pos one_pos one_pos gibanje_prica vijacnica_prica
+example := vijacnica 1 1 1 (π / 4) _ _ _ one_ne_zero one_pos one_pos gibanje_prica vijacnica_prica
 
 /-- Korak h je razdalja vzdolž silnic (os z) v enem obhodu t₀, komponenta hitrosti vzdolž njih je stalno w.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#korak
@@ -462,7 +468,7 @@ example := primer1_sila _ rfl
 
 /-- Primer 1: masa iz F = mg v kg in v g (1 kg = 1000 g), na tri veljavna mesta.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer1-masa
-besedilo: »Masa: $m = \frac{F}{g} = \frac{0{,}050\,\mathrm{N}}{9{,}81\,\mathrm{m/s^2}} = 5{,}10 \cdot 10^{-3}\,\mathrm{kg} = 5{,}10\,\mathrm{g}$.« -/
+besedilo: »Masa: $m = \frac{F}{g} = \frac{0{,}050\,\mathrm{N}}{9{,}81\,\mathrm{m/s^2}} \approx 5{,}10 \cdot 10^{-3}\,\mathrm{kg} = 5{,}10\,\mathrm{g}$.« -/
 theorem primer1_masa (F m : ℝ) (h : F = m * 9.81) (hF : F = 0.050) :
     m = F / 9.81 ∧ m = 0.050 / 9.81 ∧ |m - 5.10 * 10 ^ (-3 : ℤ)| < 0.005 * 10 ^ (-3 : ℤ) ∧ |m * 1000 - 5.10| < 0.005 := by
   have e : m = F / 9.81 := by rw [h]; norm_num
@@ -490,7 +496,7 @@ trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer2-obrazec
 besedilo: »$e U = \frac{1}{2} m_e v^2$, nato $r = \frac{m_e v}{e B}$« -/
 theorem primer2_obrazec (q U m v r B : ℝ) (hq : 0 < q) (hm : 0 < m) (hv : 0 < v) (hB : 0 < B) (hr : 0 < r)
     (hE : q * U = 1 / 2 * m * v ^ 2) (hF : q * v * B = m * v ^ 2 / r) : v = √(2 * q * U / m) ∧ r = m * v / (q * B) := by
-  refine ⟨?_, (polmer q v B m r hq hv hB hr).mp hF⟩
+  refine ⟨?_, (polmer_q q v B m r hq hv hB hr).mp hF⟩
   have : 2 * q * U / m = v ^ 2 := by rw [div_eq_iff hm.ne']; linarith
   rw [this, Real.sqrt_sq hv.le]
 
@@ -504,7 +510,7 @@ theorem elektron_hitrost : (2.652 * 10 ^ 7 : ℝ) < √(2 * (1.602 * 10 ^ (-19 :
 
 /-- Primer 2: hitrost iz eU = mv²/2, na tri veljavna mesta.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer2-hitrost
-besedilo: »Hitrost dobimo iz energije, ker delo opravi le električno polje: $v = \sqrt{\frac{2eU}{m_e}} = 2{,}65 \cdot 10^7\,\mathrm{m/s}$.« -/
+besedilo: »Hitrost dobimo iz energije, ker delo opravi le električno polje: $v = \sqrt{\frac{2eU}{m_e}} \approx 2{,}65 \cdot 10^7\,\mathrm{m/s}$.« -/
 theorem primer2_hitrost (v : ℝ) (hv : 0 < v)
     (h : 1.602 * 10 ^ (-19 : ℤ) * 2000 = 1 / 2 * (9.109 * 10 ^ (-31 : ℤ)) * v ^ 2) :
     v = √(2 * (1.602 * 10 ^ (-19 : ℤ)) * 2000 / (9.109 * 10 ^ (-31 : ℤ))) ∧ |v - 2.65 * 10 ^ 7| < 0.005 * 10 ^ 7 := by
@@ -526,16 +532,16 @@ example := primer2_hitrost _ (lt_trans (by norm_num) elektron_hitrost.1) elektro
 
 /-- Primer 2: polmer z zaokroženo hitrostjo, v m na tri decimalke.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer2-polmer
-besedilo: »Magnetna sila je sila proti središču: $r = \frac{m_e v}{e B} = \frac{9{,}109 \cdot 10^{-31} \cdot 2{,}65 \cdot 10^{7}}{1{,}602 \cdot 10^{-19} \cdot 0{,}0020}\,\mathrm{m} = 0{,}075\,\mathrm{m}$.« -/
+besedilo: »Magnetna sila je sila proti središču: $r = \frac{m_e v}{e B} = \frac{9{,}109 \cdot 10^{-31} \cdot 2{,}65 \cdot 10^{7}}{1{,}602 \cdot 10^{-19} \cdot 0{,}0020}\,\mathrm{m} \approx 0{,}075\,\mathrm{m}$.« -/
 theorem primer2_polmer (r : ℝ) (hr : 0 < r)
     (h : 1.602 * 10 ^ (-19 : ℤ) * (2.65 * 10 ^ 7) * 0.0020 = 9.109 * 10 ^ (-31 : ℤ) * (2.65 * 10 ^ 7) ^ 2 / r) :
     r = 9.109 * 10 ^ (-31 : ℤ) * (2.65 * 10 ^ 7) / (1.602 * 10 ^ (-19 : ℤ) * 0.0020) ∧ |r - 0.075| < 0.0005 := by
-  have e := (polmer _ _ _ _ r (by positivity) (by positivity) (by norm_num) hr).mp h
+  have e := (polmer_q _ _ _ _ r (by positivity) (by positivity) (by norm_num) hr).mp h
   refine ⟨e, ?_⟩
   rw [e]; norm_num [abs_lt]
 
 example := primer2_polmer (9.109 * 10 ^ (-31 : ℤ) * (2.65 * 10 ^ 7) / (1.602 * 10 ^ (-19 : ℤ) * 0.0020)) (by positivity)
-  ((polmer _ _ _ _ _ (by positivity) (by positivity) (by norm_num) (by positivity)).mpr rfl)
+  ((polmer_q _ _ _ _ _ (by positivity) (by positivity) (by norm_num) (by positivity)).mpr rfl)
 
 /-- Primer 2: polmer v cm (na eno decimalko) z nezaokroženo hitrostjo iz napetosti 2,0 kV.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer2-odgovor
@@ -560,7 +566,7 @@ theorem primer3_obrazec (q E B₁ B₂ m v r d : ℝ) (hq : 0 < q) (hv : 0 < v) 
     (hE : q * E = q * v * B₁) (hF : q * v * B₂ = m * v ^ 2 / r) (hd : d = 2 * r) :
     v = E / B₁ ∧ d = 2 * r ∧ 2 * r = 2 * m * v / (q * B₂) := by
   refine ⟨(izbiralnik q E B₁ v hq h1).mp hE, hd, ?_⟩
-  rw [(polmer q v B₂ m r hq hv h2 hr).mp hF]; ring
+  rw [(polmer_q q v B₂ m r hq hv h2 hr).mp hF]; ring
 
 example := primer3_obrazec 1 1 1 1 1 1 1 2 one_pos one_pos one_pos one_pos one_pos (by norm_num) (by norm_num) (by norm_num)
 
@@ -580,7 +586,7 @@ noncomputable def sled (A : ℝ) : ℝ :=
 
 /-- Primer 3: premer polkroga iona zlata (197 u) v m na tri decimalke.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer3-zlato
-besedilo: »Zlato: $d_\mathrm{Au} = \frac{2 \cdot 197 \cdot 1{,}661 \cdot 10^{-27} \cdot 1{,}0 \cdot 10^5}{1{,}602 \cdot 10^{-19} \cdot 0{,}50}\,\mathrm{m} = 0{,}817\,\mathrm{m}$.« -/
+besedilo: »Zlato: $d_\mathrm{Au} = \frac{2 \cdot 197 \cdot 1{,}661 \cdot 10^{-27} \cdot 1{,}0 \cdot 10^5}{1{,}602 \cdot 10^{-19} \cdot 0{,}50}\,\mathrm{m} \approx 0{,}817\,\mathrm{m}$.« -/
 theorem primer3_zlato : sled 197 = 2 * 197 * 1.661 * 10 ^ (-27 : ℤ) * 1.0 * 10 ^ 5 / (1.602 * 10 ^ (-19 : ℤ) * 0.50) ∧
     |sled 197 - 0.817| < 0.0005 := by
   constructor <;> norm_num [sled, abs_lt]
@@ -594,7 +600,7 @@ theorem primer3_razlika (v q B u : ℝ) : (∀ k m : ℝ, 2 * (k * m) * v / (q *
 
 /-- Primer 3: razdalja med sledema v m na tri decimalke.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer3-razlika-racun
-besedilo: »$\Delta d = \frac{2 \cdot 13 \cdot 1{,}661 \cdot 10^{-27} \cdot 1{,}0 \cdot 10^5}{1{,}602 \cdot 10^{-19} \cdot 0{,}50}\,\mathrm{m} = 0{,}054\,\mathrm{m}$.« -/
+besedilo: »$\Delta d = \frac{2 \cdot 13 \cdot 1{,}661 \cdot 10^{-27} \cdot 1{,}0 \cdot 10^5}{1{,}602 \cdot 10^{-19} \cdot 0{,}50}\,\mathrm{m} \approx 0{,}054\,\mathrm{m}$.« -/
 theorem primer3_razlika_racun :
     sled 197 - sled 184 = 2 * 13 * 1.661 * 10 ^ (-27 : ℤ) * 1.0 * 10 ^ 5 / (1.602 * 10 ^ (-19 : ℤ) * 0.50) ∧
       |sled 197 - sled 184 - 0.054| < 0.0005 := by
@@ -626,7 +632,7 @@ theorem koren3 : (1.732 : ℝ) < √3 ∧ √3 < 1.7321 :=
 
 /-- Primer 4: 30° = π/6; komponenta vzdolž polja na tri veljavna mesta.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer4-komponenti
-besedilo: »Razstavimo hitrost: $v_\perp = v \sin 30^\circ = 5{,}0 \cdot 10^5\,\mathrm{m/s}$ in $v_\parallel = v \cos 30^\circ = 8{,}66 \cdot 10^5\,\mathrm{m/s}$.« -/
+besedilo: »Razstavimo hitrost: $v_\perp = v \sin 30^\circ = 5{,}0 \cdot 10^5\,\mathrm{m/s}$ in $v_\parallel = v \cos 30^\circ \approx 8{,}66 \cdot 10^5\,\mathrm{m/s}$.« -/
 theorem primer4_komponenti : 1.0 * 10 ^ 6 * sin (π / 6) = 5.0 * 10 ^ 5 ∧
     |1.0 * 10 ^ 6 * cos (π / 6) - 8.66 * 10 ^ 5| < 0.005 * 10 ^ 5 := by
   obtain ⟨h1, h2⟩ := koren3
@@ -636,7 +642,7 @@ theorem primer4_komponenti : 1.0 * 10 ^ 6 * sin (π / 6) = 5.0 * 10 ^ 5 ∧
 
 /-- Primer 4: polmer vijačnice v m na tri decimalke.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer4-polmer
-besedilo: »Kroženje povzroča le $v_\perp$: $r = \frac{1{,}673 \cdot 10^{-27} \cdot 5{,}0 \cdot 10^{5}}{1{,}602 \cdot 10^{-19} \cdot 0{,}10}\,\mathrm{m} = 0{,}052\,\mathrm{m}$.« -/
+besedilo: »Kroženje povzroča le $v_\perp$: $r = \frac{1{,}673 \cdot 10^{-27} \cdot 5{,}0 \cdot 10^{5}}{1{,}602 \cdot 10^{-19} \cdot 0{,}10}\,\mathrm{m} \approx 0{,}052\,\mathrm{m}$.« -/
 theorem primer4_polmer (r t : ℝ)
     (h : Krozi (1.602 * 10 ^ (-19 : ℤ)) 0.10 (1.673 * 10 ^ (-27 : ℤ)) r (1.0 * 10 ^ 6 * sin (π / 6)) t) :
     r = 1.673 * 10 ^ (-27 : ℤ) * (5.0 * 10 ^ 5) / (1.602 * 10 ^ (-19 : ℤ) * 0.10) ∧ |r - 0.052| < 0.0005 := by
@@ -649,7 +655,7 @@ example := primer4_polmer _ _ (krozi_obstaja (by positivity) (by norm_num) (by p
 
 /-- Primer 4: obhodni čas na tri veljavna mesta, korak iz zaokroženih vrednosti in neposredno iz podatkov naloge, polmer in korak v cm.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#primer4-korak
-besedilo: »$t_0 = \frac{2\pi \cdot 1{,}673 \cdot 10^{-27}}{1{,}602 \cdot 10^{-19} \cdot 0{,}10}\,\mathrm{s} = 6{,}56 \cdot 10^{-7}\,\mathrm{s}$, nato $h = v_\parallel t_0 = 8{,}66 \cdot 10^5 \cdot 6{,}56 \cdot 10^{-7}\,\mathrm{m} = 0{,}57\,\mathrm{m}$. Vijačnica ima polmer $5{,}2\,\mathrm{cm}$ in korak $57\,\mathrm{cm}$.« -/
+besedilo: »$t_0 = \frac{2\pi \cdot 1{,}673 \cdot 10^{-27}}{1{,}602 \cdot 10^{-19} \cdot 0{,}10}\,\mathrm{s} \approx 6{,}56 \cdot 10^{-7}\,\mathrm{s}$, nato $h = v_\parallel t_0 = 8{,}66 \cdot 10^5 \cdot 6{,}56 \cdot 10^{-7}\,\mathrm{m} \approx 0{,}57\,\mathrm{m}$. Vijačnica ima polmer $5{,}2\,\mathrm{cm}$ in korak $57\,\mathrm{cm}$.« -/
 theorem primer4_korak (r t : ℝ)
     (h : Krozi (1.602 * 10 ^ (-19 : ℤ)) 0.10 (1.673 * 10 ^ (-27 : ℤ)) r (1.0 * 10 ^ 6 * sin (π / 6)) t) :
     t = 2 * π * (1.673 * 10 ^ (-27 : ℤ)) / (1.602 * 10 ^ (-19 : ℤ) * 0.10) ∧
@@ -681,13 +687,13 @@ example := primer4_korak _ _ (krozi_obstaja (by positivity) (by norm_num) (by po
 
 /-- Večja hitrost: večji polmer, enak obhodni čas.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#napaka-hitrejsi
-besedilo: »Večja hitrost pomeni večji krog, obhodni čas $t_0 = \frac{2\pi m}{qB}$ pa ostane enak.« -/
-theorem napaka_hitrejsi (q B m r r' v v' t t' : ℝ) (h : Krozi q B m r v t) (h' : Krozi q B m r' v' t') (hv : v < v') :
-    r < r' ∧ t = 2 * π * m / (q * B) ∧ t' = t :=
-  ⟨(polmer_cas_odvisnost q B m r r' v v' t t' h h').2.2 hv, krozi_t h, (polmer_cas_odvisnost q B m r r' v v' t t' h h').2.1.symm⟩
+besedilo: »Večja hitrost pomeni večji krog, obhodni čas $t_0 = \frac{2\pi m}{|q|B}$ pa ostane enak.« -/
+theorem napaka_hitrejsi (q B m r r' v v' t t' : ℝ) (h : Krozi |q| B m r v t) (h' : Krozi |q| B m r' v' t') (hv : v < v') :
+    r < r' ∧ t = 2 * π * m / (|q| * B) ∧ t' = t :=
+  ⟨(polmer_cas_odvisnost |q| B m r r' v v' t t' h h').2.2 hv, krozi_t h, (polmer_cas_odvisnost |q| B m r r' v v' t t' h h').2.1.symm⟩
 
-example := napaka_hitrejsi 1 1 1 _ _ 1 2 _ _ (krozi_obstaja one_pos one_pos one_pos one_pos)
-  (krozi_obstaja one_pos one_pos one_pos two_pos) one_lt_two
+example := napaka_hitrejsi (-1) 1 1 _ _ 1 2 _ _ (krozi_obstaja (by norm_num) one_pos one_pos one_pos)
+  (krozi_obstaja (by norm_num) one_pos one_pos two_pos) one_lt_two
 
 /-- Hitrost s silnicami oklepa kot α: projekcija na smer polja je v·cos α in ne prispeva k sili, pravokotni del ima velikost v·sin α in da vso silo.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#napaka-komponenta
@@ -711,15 +717,15 @@ theorem napaka_komponenta (q α : ℝ) (v B : Fin 3 → ℝ) (hB : 0 < velikost 
 
 example := napaka_komponenta 1 (π / 2) (![1, 0, 0]) (![0, 0, 1]) (by simp [velikost]) (by positivity) (by linarith [Real.pi_pos]) kot_prica
 
-/-- Velikost in pravokotnost vektorja q·v × B; q je velikost naboja, α kot med v in B.
+/-- Velikost in pravokotnost vektorja q·v × B; naboj q je lahko tudi negativen, α je kot med v in B.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#povzetek-sila
-besedilo: »velikost $F = qvB\sin\alpha$; je pravokotna na $\vec v$ in $\vec B$.« -/
-theorem povzetek_sila (q α : ℝ) (v B : Fin 3 → ℝ) (hq : 0 ≤ q) (h0 : 0 ≤ α) (hp : α ≤ π)
+besedilo: »velikost $F = |q|vB\sin\alpha$; je pravokotna na $\vec v$ in $\vec B$.« -/
+theorem povzetek_sila (q α : ℝ) (v B : Fin 3 → ℝ) (h0 : 0 ≤ α) (hp : α ≤ π)
     (hα : v ⬝ᵥ B = velikost v * velikost B * cos α) :
-    velikost (sila q v B) = q * velikost v * velikost B * sin α ∧ sila q v B ⬝ᵥ v = 0 ∧ sila q v B ⬝ᵥ B = 0 :=
-  ⟨velikost_sile q α v B hq h0 hp hα, pravokotna q v B⟩
+    velikost (sila q v B) = |q| * velikost v * velikost B * sin α ∧ sila q v B ⬝ᵥ v = 0 ∧ sila q v B ⬝ᵥ B = 0 :=
+  ⟨velikost_sile q α v B h0 hp hα, pravokotna q v B⟩
 
-example := povzetek_sila 1 (π / 2) (![1, 0, 0]) (![0, 0, 1]) zero_le_one (by positivity) (by linarith [Real.pi_pos]) kot_prica
+example := povzetek_sila (-1) (π / 2) (![1, 0, 0]) (![0, 0, 1]) (by positivity) (by linarith [Real.pi_pos]) kot_prica
 
 /-- Gibanje samo pod magnetno silo: moč sile je nič, velikost hitrosti stalna.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#povzetek-delo
@@ -732,23 +738,23 @@ example := povzetek_delo 1 1 _ _ _ _ one_pos gibanje_prica
 
 /-- Kroženje pravokotno na polje; pri drugi hitrosti istega delca je obhodni čas enak.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#povzetek-krozenje
-besedilo: »Pri $\vec v \perp \vec B$ naboj kroži: $r = \frac{mv}{qB}$, $t_0 = \frac{2\pi m}{qB}$ (neodvisen od hitrosti).« -/
-theorem povzetek_krozenje (q B m r v t : ℝ) (h : Krozi q B m r v t) : r = m * v / (q * B) ∧ t = 2 * π * m / (q * B) ∧
-    ∀ r' v' t' : ℝ, Krozi q B m r' v' t' → t' = t :=
+besedilo: »Pri $\vec v \perp \vec B$ naboj kroži: $r = \frac{mv}{|q|B}$, $t_0 = \frac{2\pi m}{|q|B}$ (neodvisen od hitrosti).« -/
+theorem povzetek_krozenje (q B m r v t : ℝ) (h : Krozi |q| B m r v t) : r = m * v / (|q| * B) ∧ t = 2 * π * m / (|q| * B) ∧
+    ∀ r' v' t' : ℝ, Krozi |q| B m r' v' t' → t' = t :=
   ⟨krozi_r h, krozi_t h, fun _ _ _ h' => by rw [krozi_t h, krozi_t h']⟩
 
-example := (povzetek_krozenje 1 1 1 _ 1 _ (krozi_obstaja one_pos one_pos one_pos one_pos)).2.2 _ 2 _
-  (krozi_obstaja one_pos one_pos one_pos two_pos)
+example := (povzetek_krozenje (-1) 1 1 _ 1 _ (krozi_obstaja (by norm_num) one_pos one_pos one_pos)).2.2 _ 2 _
+  (krozi_obstaja (by norm_num) one_pos one_pos two_pos)
 
 /-- Poševni vstop: kroži komponenta v·sin α, vzdolž polja se delec giblje s stalno komponento v·cos α.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#povzetek-vijacnica
-besedilo: »Poševno: vijačnica, $r = \frac{m v\sin\alpha}{qB}$, korak $h = v\cos\alpha \cdot t_0$.« -/
-theorem povzetek_vijacnica (q B m r v α t h : ℝ) (hk : Krozi q B m r (v * sin α) t) (z : ℝ → ℝ)
-    (hz : ∀ t, HasDerivAt z (v * cos α) t) (hh : h = z t - z 0) : r = m * v * sin α / (q * B) ∧ h = v * cos α * t := by
-  obtain ⟨h1, -, h3⟩ := primer4_obrazec q B m r _ _ t h hk z hz hh
+besedilo: »Poševno: vijačnica, $r = \frac{m v\sin\alpha}{|q|B}$, korak $h = v\cos\alpha \cdot t_0$.« -/
+theorem povzetek_vijacnica (q B m r v α t h : ℝ) (hk : Krozi |q| B m r (v * sin α) t) (z : ℝ → ℝ)
+    (hz : ∀ t, HasDerivAt z (v * cos α) t) (hh : h = z t - z 0) : r = m * v * sin α / (|q| * B) ∧ h = v * cos α * t := by
+  obtain ⟨h1, -, h3⟩ := primer4_obrazec |q| B m r _ _ t h hk z hz hh
   exact ⟨by rw [h1]; ring, h3⟩
 
-example := povzetek_vijacnica 1 1 1 _ 1 (π / 2) _ _ (krozi_obstaja one_pos one_pos one_pos (by simp)) (fun _ => 0)
+example := povzetek_vijacnica (-1) 1 1 _ 1 (π / 2) _ _ (krozi_obstaja (by norm_num) one_pos one_pos (by simp)) (fun _ => 0)
   (fun t => by simpa using hasDerivAt_const t (0 : ℝ)) rfl
 
 /-- Izbiralnik prepusti le hitrost E/B; pri isti hitrosti, naboju in polju je polmer sorazmeren z maso.
@@ -807,7 +813,7 @@ example := proton_sila _ rfl
 
 /-- Polmer v m na štiri decimalke in v cm na eno.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#proton-polmer
-besedilo: »Polmer: $r = \frac{m_p v}{eB} = \frac{1{,}673 \cdot 10^{-27} \cdot 2{,}0 \cdot 10^{6}}{1{,}602 \cdot 10^{-19} \cdot 0{,}50}\,\mathrm{m} = 0{,}0418\,\mathrm{m}$, torej $4{,}2\,\mathrm{cm}$.« -/
+besedilo: »Polmer: $r = \frac{m_p v}{eB} = \frac{1{,}673 \cdot 10^{-27} \cdot 2{,}0 \cdot 10^{6}}{1{,}602 \cdot 10^{-19} \cdot 0{,}50}\,\mathrm{m} \approx 0{,}0418\,\mathrm{m}$, torej $4{,}2\,\mathrm{cm}$.« -/
 theorem proton_polmer (r t : ℝ) (h : Krozi (1.602 * 10 ^ (-19 : ℤ)) 0.50 (1.673 * 10 ^ (-27 : ℤ)) r (2.0 * 10 ^ 6) t) :
     r = 1.673 * 10 ^ (-27 : ℤ) * (2.0 * 10 ^ 6) / (1.602 * 10 ^ (-19 : ℤ) * 0.50) ∧ |r - 0.0418| < 0.00005 ∧
       |100 * r - 4.2| < 0.05 := by
@@ -818,7 +824,7 @@ example := proton_polmer _ _ (krozi_obstaja (by positivity) (by norm_num) (by po
 
 /-- Obhodni čas z zaokroženim polmerom, na tri veljavna mesta.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#proton-cas
-besedilo: »Obhodni čas: $t_0 = \frac{2\pi r}{v} = \frac{2\pi \cdot 0{,}0418}{2{,}0 \cdot 10^{6}}\,\mathrm{s} = 1{,}31 \cdot 10^{-7}\,\mathrm{s}$.« -/
+besedilo: »Obhodni čas: $t_0 = \frac{2\pi r}{v} = \frac{2\pi \cdot 0{,}0418}{2{,}0 \cdot 10^{6}}\,\mathrm{s} \approx 1{,}31 \cdot 10^{-7}\,\mathrm{s}$.« -/
 theorem proton_cas (t : ℝ) (h : 2.0 * 10 ^ 6 * t = 2 * π * 0.0418) :
     t = 2 * π * 0.0418 / (2.0 * 10 ^ 6) ∧ |t - 1.31 * 10 ^ (-7 : ℤ)| < 0.005 * 10 ^ (-7 : ℤ) := by
   have p1 := Real.pi_gt_d6
@@ -882,13 +888,13 @@ example := kviz_silnice 1 0 0 (![0, 0, 1]) (by simp [sila])
 
 /-- Obhodni čas iste vrste delca pri dveh hitrostih; hitrejši opiše večji krog.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#kviz-obhodni-cas
-besedilo: »$t_0 = \frac{2\pi m}{qB}$ ne vsebuje $v$. Hitrejši delec opiše večji krog v enakem času.« -/
-theorem kviz_obhodni_cas (q B m r r' v v' t t' : ℝ) (h : Krozi q B m r v t) (h' : Krozi q B m r' v' t') :
-    t = 2 * π * m / (q * B) ∧ t' = t ∧ (v < v' → r < r') :=
-  ⟨krozi_t h, by rw [krozi_t h, krozi_t h'], (polmer_cas_odvisnost q B m r r' v v' t t' h h').2.2⟩
+besedilo: »$t_0 = \frac{2\pi m}{|q|B}$ ne vsebuje $v$. Hitrejši delec opiše večji krog v enakem času.« -/
+theorem kviz_obhodni_cas (q B m r r' v v' t t' : ℝ) (h : Krozi |q| B m r v t) (h' : Krozi |q| B m r' v' t') :
+    t = 2 * π * m / (|q| * B) ∧ t' = t ∧ (v < v' → r < r') :=
+  ⟨krozi_t h, by rw [krozi_t h, krozi_t h'], (polmer_cas_odvisnost |q| B m r r' v v' t t' h h').2.2⟩
 
-example := (kviz_obhodni_cas 1 1 1 _ _ 1 2 _ _ (krozi_obstaja one_pos one_pos one_pos one_pos)
-  (krozi_obstaja one_pos one_pos one_pos two_pos)).2.2 one_lt_two
+example := (kviz_obhodni_cas (-1) 1 1 _ _ 1 2 _ _ (krozi_obstaja (by norm_num) one_pos one_pos one_pos)
+  (krozi_obstaja (by norm_num) one_pos one_pos two_pos)).2.2 one_lt_two
 
 /-- Gibanje v homogenem magnetnem polju: sila pravokotna na hitrost, kinetična energija ves čas enaka.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#kviz-energija
@@ -990,7 +996,7 @@ example := kviz_kilogrami (0.060 / 9.81) (by norm_num)
 
 /-- Masa žafrana iz ravnovesja ΔI·l·B = mg, v kg in g na dve veljavni mesti.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#kviz-zafran
-besedilo: »$F = \Delta I\, l B = 0{,}050 \cdot 3{,}0 \cdot 0{,}40\,\mathrm{N} = 0{,}060\,\mathrm{N}$, $m = \frac{F}{g} = 6{,}1 \cdot 10^{-3}\,\mathrm{kg} = 6{,}1\,\mathrm{g}$.« -/
+besedilo: »$F = \Delta I\, l B = 0{,}050 \cdot 3{,}0 \cdot 0{,}40\,\mathrm{N} = 0{,}060\,\mathrm{N}$, $m = \frac{F}{g} \approx 6{,}1 \cdot 10^{-3}\,\mathrm{kg} = 6{,}1\,\mathrm{g}$.« -/
 theorem kviz_zafran (F m : ℝ) (hF : F = 0.050 * 3.0 * 0.40) (h : F = m * 9.81) :
     F = 0.060 ∧ m = F / 9.81 ∧ |m - 6.1 * 10 ^ (-3 : ℤ)| < 0.05 * 10 ^ (-3 : ℤ) ∧ |1000 * m - 6.1| < 0.05 := by
   have e : F = 0.060 := by rw [hF]; norm_num
@@ -1012,7 +1018,7 @@ example := kviz_korak1 1 1 _ _ _ _ one_pos gibanje_prica 0 1
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#kviz-korak3
 besedilo: »magnetna sila $e v_\perp B$ je sila proti središču, iz tega sledi ta polmer.« -/
 theorem kviz_korak3 (q p B m r : ℝ) (hq : 0 < q) (hp : 0 < p) (hB : 0 < B) (hr : 0 < r) (h : q * p * B = m * p ^ 2 / r) :
-    r = m * p / (q * B) := (polmer q p B m r hq hp hB hr).mp h
+    r = m * p / (q * B) := (polmer_q q p B m r hq hp hB hr).mp h
 
 example := kviz_korak3 1 1 1 1 1 one_pos one_pos one_pos one_pos (by norm_num)
 

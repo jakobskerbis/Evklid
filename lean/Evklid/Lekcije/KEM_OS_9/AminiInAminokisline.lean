@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/amini-in-aminokisline.md
-sha256: a21316f5e483d6497d61881124220bba3073cccf11fb52a383fbe74cb91fb6c2
+sha256: a5b0bf521a1dd57bbe90f8286b31672071cb1c5512d3faa2b90c41c84c703dc3
 Model: molekula ali skupina je preslikava elementov v število atomov, molska masa (g/mol, realno število) je vsota atomskih mas iz lekcije.
 Enačba je urejena, če ima vsak element na obeh straneh enako atomov; pri ionih se ohrani še naboj. Aminokislina je v računu
 peptidne vezi zapisana na dva načina: kot `X` s skupino OH in kot `Y` z vodikom; vez nastane, ko odideta OH in H. Ravna veriga iz `n`

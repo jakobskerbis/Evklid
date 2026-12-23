@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-3/polimeri.md
-sha256: 085620012dff63e16898bd0c95b7f6cbbb9bb2a1a55e678b7dbf4bda275300dd
+sha256: 656ef378367e8498a336cfcd636fe7cc5123ce9dacac4744257491fcaa512a23
 Model: delec je preslikava elementov v število atomov (z nabojem); ponavljajoča se enota je prav tako taka preslikava, veriga iz n enot je n-kratnik enote (konca zanemarjena), pri verigah
 s koncema H in OH sta konca prišteta. Enačba je urejena, če ohranja atome. Relativne atomske mase so iz lekcije (H 1, C 12, O 16, Cl 35,5, N 14). Mase so v g, množine v mol, molske mase
 v g/mol; enote so izpuščene. Znak ≈ in zapisana decimalna mesta pomenijo odstopanje, manjše od polovice zadnjega mesta. Ogljik ima štiri vezi; vezi so preštete po strukturni formuli.
 Ni v Leanu: da polimerizacije potečejo in kako (katalizator, iniciator, radikali), lastnosti in uporaba polimerov, vulkanizacija, obstojnost in hidroliza, termoplasti in duroplasti,
-imena, porazdelitev dolžin verig, razgradnja v naravi, risbe, simulacija, analogija in vprašanja.
+štetje amidnih vezi (2n − 1 med 2n monomeri), imena, porazdelitev dolžin verig, razgradnja v naravi, risbe, simulacija, analogija in vprašanja.
 -/
 module
 
@@ -590,7 +590,7 @@ example := kviz_dva_h 1 one_ne_zero
 
 /-- Delež ogljika v verigi je za vsak n ≠ 0 enak 24/28 ≈ 0,857.
 trditev: KEM-SS-3/polimeri#kviz-ogljik
-besedilo: »Delež ni odvisen od $n$, zato računaš z eno enoto $\mathrm{C_2H_4}$: $w(\mathrm{C}) = \dfrac{2 \cdot 12}{28} = 0{,}857 = 85{,}7\,\%$.« -/
+besedilo: »Delež ni odvisen od $n$, zato računaš z eno enoto $\mathrm{C_2H_4}$: $w(\mathrm{C}) = \dfrac{2 \cdot 12}{28} \approx 0{,}857 = 85{,}7\,\%$.« -/
 theorem kviz_ogljik (n : ℤ) (hn : n ≠ 0) : Ar .C * veriga n C2H4 brez .C / M (veriga n C2H4 brez) = 2 * 12 / 28 ∧ |(2 * 12 / 28 : ℝ) - 0.857| < 0.0005 := by
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn
   have hM : M C2H4 = 28 := by norm_num [M, Ar, C2H4]

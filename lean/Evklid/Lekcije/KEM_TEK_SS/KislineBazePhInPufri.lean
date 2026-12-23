@@ -1,10 +1,11 @@
 /-
 vir: content/lessons/KEM-TEK-SS/kisline-baze-ph-in-pufri.md
-sha256: 91c72a45c1fdf80afd85be0155e61480b5b45c26e27e56b88045b63b3971fd6a
+sha256: 71081e1f9f9592f032dff232c96cd6c07b4b99bd590c0ccb4f1efbcec0433d3f
 Model: koncentracije (mol/L), množine (mol; pri titraciji mmol in mL) in mase (g) so realna števila, enote so izpuščene; pH = −log₁₀[H₃O⁺], pOH = −log₁₀[OH⁻],
 pKₐ = −log₁₀Kₐ. Predpostavke: kislina se ohrani (`a + ha = c`), na vsak H₃O⁺ nastane en A⁻ (`h = a`, ioni iz vode so zanemarjeni); močna kislina: `ha = 0` (`Mocna`), šibka:
 Kₐ = h·a/ha (`Sibka`); Kw = 10⁻¹⁴ (25 °C). V pufru sta množini A⁻ in HA dani, prostornina je skupna (`Pufer`). Dodani H₃O⁺ v celoti pretvori A⁻ v HA, dodani OH⁻ pa HA v A⁻
-(1 : 1). V točki ekvivalence je [OH⁻] = √(K_b·c). Zaokrožene vrednosti (tudi pri »=«) so dokazane z mejo pol enote zadnjega mesta. pH ocetne kisline 2,87 in 3,37 je iz
+(1 : 1). V točki ekvivalence je [OH⁻] = √(K_b·c) pri izračunu pH; da je pH nad 7, sledi brez te
+formule iz ohranitve naboja in snovi. Zaokrožene vrednosti (tudi pri »=«) so dokazane z mejo pol enote zadnjega mesta. pH ocetne kisline 2,87 in 3,37 je iz
 približka √(Kₐ·c); natančna rešitev iste enačbe da 2,875 in 3,381, kar je dokazano posebej (odmik pod 0,01 oziroma 0,015).
 Ni v Leanu: katere kisline so močne, da reakcije potečejo, vrednosti konstant in meritve pH (podatki), meja 5 % in območje pKₐ ± 1 kot dogovora, potek krivulje med
 izračunanimi točkami in za točko ekvivalence, indikatorji, »približno 7,00« za čisto vodo, kri, akvarij in senzorji, zakaj HCl ob primesi spremeni pH bolj (opis), risbe, simulacija, vprašanja.
@@ -498,16 +499,27 @@ theorem priblizek {K c x : ℝ} (s : Sibka K c x) (hd : x / c < 0.05) : 0.97 * �
 
 example := priblizek s1 (by have := abs_lt.1 (alfa1 s1); linarith [this.2])
 
+/-- pomozno -/
+theorem pkOc : |pH (1.8 / 10 ^ 5) - 4.74| < 0.005 := by
+  have k := pH_zg 1.8 98 (-25) (by norm_num) (by norm_num) (by norm_num)
+  have l := abs_lt.1 kOc
+  have e := pH_pot 5
+  rw [show ((10 : ℝ) ^ (5 : ℤ)) = 10 ^ 5 by norm_num] at e
+  have d : pH (1.8 / 10 ^ 5) = pH 1.8 - pH (10 ^ 5) := pH_div (by norm_num) (by norm_num)
+  rw [abs_lt]; constructor
+  · linarith [l.1]
+  · rw [d, e]; norm_num at k ⊢; linarith
+
 /-- Ocetna kislina 0,10 mol/L: pKₐ ≈ 4,74; po približku pH ≈ 2,87; natančna rešitev x ravnotežne enačbe se od 1,3·10⁻³ razlikuje za manj kot 0,05·10⁻³, njen pH od 2,87 za manj kot
 0,01, delež je 1,3 % (α = x/c).
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#ocetna
-besedilo: »Za ocetno kislino ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, $\mathrm{p}K_\mathrm{a} = 4{,}74$) s koncentracijo $0{,}10\,\mathrm{mol/L}$ je $[\mathrm{H_3O^+}] = 1{,}3 \cdot 10^{-3}\,\mathrm{mol/L}$ in $\mathrm{pH} = 2{,}87$. Disociiranih je le $1{,}3\,\%$ molekul. Temu deležu rečemo **stopnja disociacije** $\alpha = \dfrac{x}{c}$.« -/
-theorem ocetna {x : ℝ} (s : Sibka (1.8 / 10 ^ 5) 0.10 x) : |pH (1.8 / 10 ^ 5) - 4.74| ≤ 0.006 ∧ |√(1.8 / 10 ^ 5 * 0.10) - 1.3 / 10 ^ 3| < 0.05 / 10 ^ 3 ∧
+besedilo: »Za ocetno kislino ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, $\mathrm{p}K_\mathrm{a} = 4{,}74$) s koncentracijo $0{,}10\,\mathrm{mol/L}$ je $[\mathrm{H_3O^+}] \approx 1{,}3 \cdot 10^{-3}\,\mathrm{mol/L}$ in $\mathrm{pH} \approx 2{,}87$. Disociiranih je le $1{,}3\,\%$ molekul. Temu deležu rečemo **stopnja disociacije** $\alpha = \dfrac{x}{c}$.« -/
+theorem ocetna {x : ℝ} (s : Sibka (1.8 / 10 ^ 5) 0.10 x) : |pH (1.8 / 10 ^ 5) - 4.74| < 0.005 ∧ |√(1.8 / 10 ^ 5 * 0.10) - 1.3 / 10 ^ 3| < 0.05 / 10 ^ 3 ∧
     |pH (√(1.8 / 10 ^ 5 * 0.10)) - 2.87| < 0.005 ∧ |x - 1.3 / 10 ^ 3| < 0.05 / 10 ^ 3 ∧ |pH x - 2.87| < 0.01 ∧ |x / 0.10 - 0.013| < 0.0005 := by
   have k := abs_lt.1 kOc
   have m := ocetna_m s
   have r := koren_m (l := 1.34 / 10 ^ 3) (u := 1.35 / 10 ^ 3) (x := 1.8 / 10 ^ 5 * 0.10) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  refine ⟨abs_le.2 ⟨by linarith [k.1], by linarith [k.2]⟩, ?_, prib1, ?_, ?_, alfa1 s⟩
+  refine ⟨pkOc, ?_, prib1, ?_, ?_, alfa1 s⟩
   · rw [abs_lt]; constructor <;> linarith [r.1, r.2]
   · rw [abs_lt]; constructor <;> linarith [m.1, m.2]
   · exact (pH_med (by norm_num) m.1 m.2 lo1 lo2).trans (by norm_num)
@@ -563,7 +575,7 @@ theorem redcenje_p {K c h h' : ℝ} (s : Sibka K c h) (s' : Sibka K (c / 10) h')
 /-- Splošno za vsako šibko kislino: √(K·c/10) je √10-krat manjši (√10 ≈ 3,16), pH približka zraste za natanko 1/2 (log 3,16 ≈ 0,50); natančno: [H₃O⁺] se manj kot desetkrat zmanjša in
 stopnja disociacije zraste, pri ocetni kislini z 1,3 % na 4,2 %.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#redcenje
-besedilo: »Če je $c$ 10-krat manjša, je $[\mathrm{H_3O^+}]$ manjša le $\sqrt{10} \approx 3{,}16$-krat, pH pa zraste za $\log 3{,}16 = 0{,}50$. Ravnotežje se ob redčenju premakne v desno: disociira večji delež molekul ($\alpha$ zraste z $1{,}3\,\%$ na $4{,}2\,\%$) in delno nadomesti izgubljene ione.« -/
+besedilo: »Če je $c$ 10-krat manjša, je $[\mathrm{H_3O^+}]$ manjša le $\sqrt{10} \approx 3{,}16$-krat, pH pa zraste za $\log 3{,}16 \approx 0{,}50$. Ravnotežje se ob redčenju premakne v desno: disociira večji delež molekul ($\alpha$ zraste z $1{,}3\,\%$ na $4{,}2\,\%$) in delno nadomesti izgubljene ione.« -/
 theorem redcenje {K c h h' x x' : ℝ} (s : Sibka K c h) (s' : Sibka K (c / 10) h') (o : Sibka (1.8 / 10 ^ 5) 0.10 x) (o' : Sibka (1.8 / 10 ^ 5) 0.010 x') :
     √(K * (c / 10)) = √(K * c) / √10 ∧ |√10 - 3.16| < 0.005 ∧ pH (√(K * (c / 10))) = pH (√(K * c)) + 1 / 2 ∧ |logb 10 3.16 - 0.50| < 0.005 ∧
     h / 10 < h' ∧ h' < h ∧ h / c < h' / (c / 10) ∧ |x / 0.10 - 0.013| < 0.0005 ∧ |x' / 0.010 - 0.042| < 0.0005 := by
@@ -598,7 +610,7 @@ example := konjugirani (h := 2) (a := 3) (ha := 5) (oh := 7) (by norm_num) (by n
 
 /-- pH + pOH = 14 pri 25 °C in K_b acetata.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#ph-poh
-besedilo: »Z oznako $\mathrm{pOH} = -\log [\mathrm{OH^-}]$ iz tega sledi $\mathrm{pH} + \mathrm{pOH} = 14{,}00$. Acetatni ion je torej šibka baza s $K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} = 5{,}6 \cdot 10^{-10}$« -/
+besedilo: »Z oznako $\mathrm{pOH} = -\log [\mathrm{OH^-}]$ iz tega sledi $\mathrm{pH} + \mathrm{pOH} = 14{,}00$. Acetatni ion je torej šibka baza s $K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} \approx 5{,}6 \cdot 10^{-10}$« -/
 theorem ph_poh {h oh Kb : ℝ} (hh : 0 < h) (hK : h * oh = Kw) (hb : 1.8 / 10 ^ 5 * Kb = Kw) : pH h + pOH oh = 14 ∧ Kb = (1.0 / 10 ^ 14) / (1.8 / 10 ^ 5) ∧
     |Kb - 5.6 / 10 ^ 10| < 0.05 / 10 ^ 10 := by
   have e : Kb = (1.0 / 10 ^ 14) / (1.8 / 10 ^ 5) := by rw [eq_div_iff (by norm_num), mul_comm, hb, Kw]; norm_num
@@ -658,7 +670,7 @@ example := henderson (pufer_obstaja 4.74 1 0.10 0.10 (by norm_num) (by norm_num)
 
 /-- Namesto množin smemo koncentracije; pred dodatkom 4,74, po dodatku 4,65; sprememba 0,09, v vodi (s 7 na 2) 5 enot.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#pufer-hcl
-besedilo: »Ker sta obe snovi v isti prostornini, lahko namesto množin vstaviš koncentracije. Za naš pufer: pred dodatkom je $\mathrm{pH} = 4{,}74$, po dodatku pa $\mathrm{pH} = 4{,}74 + \log \frac{0{,}09}{0{,}11} = 4{,}65$. Sprememba je $0{,}09$ namesto $5$ enot.« -/
+besedilo: »Ker sta obe snovi v isti prostornini, lahko namesto množin vstaviš koncentracije. Za naš pufer: pred dodatkom je $\mathrm{pH} = 4{,}74$, po dodatku pa $\mathrm{pH} = 4{,}74 + \log \frac{0{,}09}{0{,}11} \approx 4{,}65$. Sprememba je $0{,}09$ namesto $5$ enot.« -/
 theorem pufer_hcl {V a b h h1 h2 a' b' : ℝ} (p : Pufer 4.74 V a b h) (p1 : Pufer 4.74 1.0 0.10 0.10 h1) (d : PoKislini 0.010 0.10 0.10 a' b') (p2 : Pufer 4.74 1.0 a' b' h2) :
     pH h = 4.74 + logb 10 ((a / V) / (b / V)) ∧ pH h1 = 4.74 ∧ pH h2 = 4.74 + logb 10 (0.09 / 0.11) ∧ |pH h2 - 4.65| < 0.005 ∧ |pH h1 - pH h2 - 0.09| < 0.005 ∧
     7 - pH 0.010 = 5 := by
@@ -727,7 +739,7 @@ theorem acetat : |√(5.6 / 10 ^ 10 * 0.0500) - 5.3 / 10 ^ 6| < 0.05 / 10 ^ 6 �
 /-- Točka ekvivalence: pri HCl (ostane NaCl) je zaradi električne nevtralnosti [H₃O⁺] = [OH⁻], zato pH 7. Pri ocetni kislini je acetata toliko, kolikor je bilo kisline, v dvakratni
 prostornini; [OH⁻], pOH in pH iz √(K_b·c).
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#ekvivalenca
-besedilo: »Pri HCl ostane le NaCl, $\mathrm{pH} = 7{,}00$. Pri ocetni kislini ostane acetat s koncentracijo $0{,}0500\,\mathrm{mol/L}$ (prostornina se je podvojila). Acetat je šibka baza: $[\mathrm{OH^-}] = \sqrt{5{,}6 \cdot 10^{-10} \cdot 0{,}0500} = 5{,}3 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} = 5{,}28$ in $\mathrm{pH} = 8{,}72$« -/
+besedilo: »Pri HCl ostane le NaCl, $\mathrm{pH} = 7{,}00$. Pri ocetni kislini ostane acetat s koncentracijo $0{,}0500\,\mathrm{mol/L}$ (prostornina se je podvojila). Acetat je šibka baza: $[\mathrm{OH^-}] = \sqrt{5{,}6 \cdot 10^{-10} \cdot 0{,}0500} \approx 5{,}3 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}28$ in $\mathrm{pH} \approx 8{,}72$« -/
 theorem ekvivalenca {h oh na cl h' v a b : ℝ} (hh : 0 < h) (hK : h * oh = Kw) (nevtralno : h + na = oh + cl) (enako : na = cl)
     (d : PoBazi (0.100 * v) 0 (0.100 * 25.0) a b) (vsa : b = 0) (hh' : 0 < h') (hK' : h' * √(5.6 / 10 ^ 10 * 0.0500) = Kw) :
     pH h = 7 ∧ v = 25 ∧ a / (25.0 + v) = 0.0500 ∧ |√(5.6 / 10 ^ 10 * 0.0500) - 5.3 / 10 ^ 6| < 0.05 / 10 ^ 6 ∧ |pOH (√(5.6 / 10 ^ 10 * 0.0500)) - 5.28| < 0.005 ∧
@@ -758,7 +770,7 @@ example := p1_obrazec s3
 
 /-- Približek 8,2·10⁻³ je 8,2 % od c, več kot 5 %.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p1-priblizek
-besedilo: »$x \approx \sqrt{6{,}8 \cdot 10^{-4} \cdot 0{,}10} = 8{,}2 \cdot 10^{-3}$, torej $8{,}2 \cdot 10^{-3}\,\mathrm{mol/L}$. To je $8{,}2\,\%$ od $c$, več kot $5\,\%$« -/
+besedilo: »$x \approx \sqrt{6{,}8 \cdot 10^{-4} \cdot 0{,}10} \approx 8{,}2 \cdot 10^{-3}$, torej $8{,}2 \cdot 10^{-3}\,\mathrm{mol/L}$. To je $8{,}2\,\%$ od $c$, več kot $5\,\%$« -/
 theorem p1_priblizek : |√(6.8 / 10 ^ 4 * 0.10) - 8.2 / 10 ^ 3| < 0.05 / 10 ^ 3 ∧ |√(6.8 / 10 ^ 4 * 0.10) / 0.10 - 0.082| < 0.0005 ∧ 0.05 < √(6.8 / 10 ^ 4 * 0.10) / 0.10 := by
   have r := koren_m (l := 8.24 / 10 ^ 3) (u := 8.249 / 10 ^ 3) (x := 6.8 / 10 ^ 4 * 0.10) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   rw [abs_lt, abs_lt]
@@ -775,7 +787,7 @@ example := p1_kvadratna (x := 0) (by norm_num)
 
 /-- Diskriminanta b² − 4ac za a = 1, b = 6,8·10⁻⁴, c = −6,8·10⁻⁵.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p1-diskriminanta
-besedilo: »Diskriminanta je $D = (6{,}8 \cdot 10^{-4})^2 + 4 \cdot 6{,}8 \cdot 10^{-5} = 2{,}72 \cdot 10^{-4}$.« -/
+besedilo: »Diskriminanta je $D = (6{,}8 \cdot 10^{-4})^2 + 4 \cdot 6{,}8 \cdot 10^{-5} \approx 2{,}72 \cdot 10^{-4}$.« -/
 theorem p1_diskriminanta : discrim (1 : ℝ) (6.8 / 10 ^ 4) (-(6.8 / 10 ^ 5)) = (6.8 / 10 ^ 4) ^ 2 + 4 * (6.8 / 10 ^ 5) ∧
     |(6.8 / 10 ^ 4 : ℝ) ^ 2 + 4 * (6.8 / 10 ^ 5) - 2.72 / 10 ^ 4| < 0.005 / 10 ^ 4 := by
   constructor
@@ -784,7 +796,7 @@ theorem p1_diskriminanta : discrim (1 : ℝ) (6.8 / 10 ^ 4) (-(6.8 / 10 ^ 5)) = 
 
 /-- Edina pozitivna rešitev kvadratne enačbe; zapisana vrednost (z zaokroženo diskriminanto) je 7,9·10⁻³.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p1-resitev
-besedilo: »$$x = \frac{-6{,}8 \cdot 10^{-4} + \sqrt{2{,}72 \cdot 10^{-4}}}{2} = 7{,}9 \cdot 10^{-3}$$« -/
+besedilo: »$$x = \frac{-6{,}8 \cdot 10^{-4} + \sqrt{2{,}72 \cdot 10^{-4}}}{2} \approx 7{,}9 \cdot 10^{-3}$$« -/
 theorem p1_resitev : (∀ x : ℝ, 0 < x → (x ^ 2 + 6.8 / 10 ^ 4 * x - 6.8 / 10 ^ 5 = 0 ↔ x = (-(6.8 / 10 ^ 4) + √((6.8 / 10 ^ 4) ^ 2 + 4 * (6.8 / 10 ^ 5))) / 2)) ∧
     |(-(6.8 / 10 ^ 4) + √(2.72 / 10 ^ 4)) / 2 - 7.9 / 10 ^ 3| < 0.05 / 10 ^ 3 := by
   constructor
@@ -805,7 +817,7 @@ example := p1_resitev.1 1 (by norm_num)
 
 /-- pH iz [H₃O⁺] = 7,9·10⁻³; tudi natančna rešitev ravnotežne enačbe je x ≈ 7,9·10⁻³.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p1-ph
-besedilo: »$\mathrm{pH} = -\log (7{,}9 \cdot 10^{-3}) = 2{,}10$, ker je $[\mathrm{H_3O^+}] = 7{,}9 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
+besedilo: »$\mathrm{pH} = -\log (7{,}9 \cdot 10^{-3}) \approx 2{,}10$, ker je $[\mathrm{H_3O^+}] \approx 7{,}9 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
 theorem p1_ph {x : ℝ} (s : Sibka (6.8 / 10 ^ 4) 0.10 x) : |pH (7.9 / 10 ^ 3) - 2.10| < 0.005 ∧ |x - 7.9 / 10 ^ 3| < 0.05 / 10 ^ 3 := by
   have m := hf_m s
   exact ⟨lh1, by rw [abs_lt]; constructor <;> linarith [m.1, m.2]⟩
@@ -839,7 +851,7 @@ example := p2_obrazec (pufer_obstaja 3.17 1.00 1.00 0.50 (by norm_num) (by norm_
 
 /-- Pred dodatkom.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p2-prej
-besedilo: »Pred dodatkom: $\mathrm{pH} = 3{,}17 + \log \frac{1{,}00}{0{,}50} = 3{,}47$.« -/
+besedilo: »Pred dodatkom: $\mathrm{pH} = 3{,}17 + \log \frac{1{,}00}{0{,}50} \approx 3{,}47$.« -/
 theorem p2_prej {h : ℝ} (p : Pufer 3.17 1.00 1.00 0.50 h) : pH h = 3.17 + logb 10 (1.00 / 0.50) ∧ |pH h - 3.47| < 0.005 := by
   have l := abs_lt.1 l2
   refine ⟨hh_p p, ?_⟩
@@ -863,7 +875,7 @@ theorem p2_potem_p {h a b : ℝ} (d : PoKislini 0.10 1.00 0.50 a b) (p : Pufer 3
 
 /-- Po dodatku 0,10 mol HCl.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p2-potem
-besedilo: »Po dodatku: $\mathrm{pH} = 3{,}17 + \log \frac{0{,}90}{0{,}60} = 3{,}35$.« -/
+besedilo: »Po dodatku: $\mathrm{pH} = 3{,}17 + \log \frac{0{,}90}{0{,}60} \approx 3{,}35$.« -/
 theorem p2_potem {h a b : ℝ} (d : PoKislini 0.10 1.00 0.50 a b) (p : Pufer 3.17 1.00 a b h) : pH h = 3.17 + logb 10 (0.90 / 0.60) ∧ |pH h - 3.35| < 0.005 := by
   have l := abs_lt.1 l15
   have e := p2_potem_p d p
@@ -882,15 +894,20 @@ theorem p2_voda {h : ℝ} (m : Mocna (0.10 / 1.00) h) : h = 0.10 ∧ pH h = 1 :=
 
 example := p2_voda (mocna_iff.2 rfl)
 
+/-- pomozno -/
+theorem p2_razlika {h h' a b : ℝ} (p : Pufer 3.17 1.00 1.00 0.50 h) (d : PoKislini 0.10 1.00 0.50 a b) (p' : Pufer 3.17 1.00 a b h') : |pH h - pH h' - 0.12| < 0.005 := by
+  have l := abs_lt.1 l2
+  have l' := abs_lt.1 l15
+  have q := pH_zg (3 / 4) 8 1 (by norm_num) (by norm_num) (by norm_num)
+  have e : pH (3 / 4) = pH (0.90 / 0.60) - pH (1.00 / 0.50) := by rw [← pH_div (by norm_num) (by norm_num)]; norm_num
+  rw [(p2_prej p).1, p2_potem_p d p', log_pH, log_pH, abs_lt]; rw [e] at q; norm_num at q l l' ⊢; constructor <;> linarith [l.1, l.2, l'.1, l'.2]
+
 /-- Odgovor: 3,47, nato 3,35; sprememba 0,12; v vodi s 7 (enako H₃O⁺ in OH⁻) na 1.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p2-odgovor
 besedilo: »Odgovor: kopel ima $\mathrm{pH} = 3{,}47$, po dodatku HCl pa $3{,}35$; pH se spremeni le za $0{,}12$. V vodi bi isti dodatek znižal pH s $7{,}00$ na $1{,}00$.« -/
 theorem p2_odgovor {h h' a b w oh k : ℝ} (p : Pufer 3.17 1.00 1.00 0.50 h) (d : PoKislini 0.10 1.00 0.50 a b) (p' : Pufer 3.17 1.00 a b h') (hw : 0 < w) (hK : w * oh = Kw)
-    (cista : w = oh) (m : Mocna (0.10 / 1.00) k) : |pH h - 3.47| < 0.005 ∧ |pH h' - 3.35| < 0.005 ∧ |pH h - pH h' - 0.12| < 0.007 ∧ pH w = 7 ∧ pH k = 1 := by
-  have l := abs_lt.1 l2
-  have l' := abs_lt.1 l15
-  refine ⟨(p2_prej p).2, (p2_potem d p').2, ?_, (kislo hw hK).2.1.2 cista, (p2_voda m).2⟩
-  rw [(p2_prej p).1, p2_potem_p d p', log_pH, log_pH, abs_lt]; constructor <;> linarith [l.1, l.2, l'.1, l'.2]
+    (cista : w = oh) (m : Mocna (0.10 / 1.00) k) : |pH h - 3.47| < 0.005 ∧ |pH h' - 3.35| < 0.005 ∧ |pH h - pH h' - 0.12| < 0.005 ∧ pH w = 7 ∧ pH k = 1 := by
+  exact ⟨(p2_prej p).2, (p2_potem d p').2, p2_razlika p d p', (kislo hw hK).2.1.2 cista, (p2_voda m).2⟩
 
 example := p2_odgovor (pufer_obstaja 3.17 1.00 1.00 0.50 (by norm_num) (by norm_num) (by norm_num)) (poKislini_iff.2 ⟨rfl, rfl⟩) p2_p (zpow_pos (by norm_num) (-7)) k7 rfl (mocna_iff.2 rfl)
 
@@ -949,7 +966,7 @@ theorem p3_razmerje_p {a b h : ℝ} (p : Pufer 4.74 1.00 a b h) (e : pH h = 4.50
 
 /-- Razmerje je 10 na −0,24, približno 0,575.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p3-razmerje
-besedilo: »Razmerje je $10^{-0{,}24} = 0{,}575$.« -/
+besedilo: »Razmerje je $10^{-0{,}24} \approx 0{,}575$.« -/
 theorem p3_razmerje {a b h : ℝ} (p : Pufer 4.74 1.00 a b h) (e : pH h = 4.50) : a / b = (10 : ℝ) ^ (-0.24 : ℝ) ∧ |(10 : ℝ) ^ (-0.24 : ℝ) - 0.575| < 0.0005 := by
   have m := p3_r
   exact ⟨p3_razmerje_p p e, by rw [abs_lt]; constructor <;> linarith [m.1, m.2]⟩
@@ -979,7 +996,7 @@ example := p3_enacba p3_d p3_w.1 p3_w.2
 
 /-- Rešitev enačbe z zaokroženim razmerjem, masa in preizkus; tudi za nezaokroženo razmerje je y na 0,0001 enak 0,0730.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#p3-resitev
-besedilo: »$y = 0{,}575 \cdot (0{,}200 - y)$, torej $1{,}575\,y = 0{,}115$ in $y = 0{,}0730\,\mathrm{mol}$. Masa: $m = 0{,}0730 \cdot 40{,}00 = 2{,}92$, torej $2{,}92\,\mathrm{g}$ NaOH. Preizkus: $4{,}74 + \log \frac{0{,}0730}{0{,}127} = 4{,}50$.« -/
+besedilo: »$y = 0{,}575 \cdot (0{,}200 - y)$, torej $1{,}575\,y = 0{,}115$ in $y \approx 0{,}0730\,\mathrm{mol}$. Masa: $m = 0{,}0730 \cdot 40{,}00 = 2{,}92$, torej $2{,}92\,\mathrm{g}$ NaOH. Preizkus: $4{,}74 + \log \frac{0{,}0730}{0{,}127} \approx 4{,}50$.« -/
 theorem p3_resitev {y : ℝ} (hy : 0.200 - y ≠ 0) : (y / (0.200 - y) = 0.575 ↔ y = 0.575 * (0.200 - y)) ∧ (y = 0.575 * (0.200 - y) ↔ 1.575 * y = 0.115) ∧
     (1.575 * y = 0.115 → |y - 0.0730| < 0.00005) ∧ (0.0730 * 40.00 : ℝ) = 2.92 ∧ |4.74 + logb 10 (0.0730 / 0.127) - 4.50| < 0.005 := by
   have l := abs_lt.1 l0575
@@ -1027,21 +1044,15 @@ theorem napaka_priblizek {x : ℝ} (s : Sibka (6.8 / 10 ^ 4) 0.10 x) : 0.05 < x 
 example := napaka_priblizek s3
 
 /-- pomozno -/
-theorem baza_nad7 {Kb c h : ℝ} (hK : 0 < Kb * c) (hb : Kw < Kb * c) (hh : 0 < h) (e : h * √(Kb * c) = Kw) : 7 < pH h := by
-  have s := Real.sq_sqrt hK.le
-  have p := Real.sqrt_pos.2 hK
-  rw [(kislo hh e).2.2]
-  by_contra q
-  have q := not_lt.1 q
-  have := mul_le_mul_of_nonneg_right q p.le
-  nlinarith
+theorem baza_nad7 {h oh na a ha : ℝ} (hh : 0 < h) (hK : h * oh = Kw) (nevtralno : h + na = oh + a) (snov : a + ha = na) (hha : 0 < ha) : 7 < pH h :=
+  (kislo hh hK).2.2.2 (by linarith)
 
-/-- Ostane konjugirana baza: če je K_b·c > Kw, je v točki ekvivalence pH nad 7; pri pH = pKₐ pa sta množini A⁻ in HA enaki (polovična nevtralizacija).
+/-- V točki ekvivalence je Na⁺ toliko kot vse konjugirane baze (a + ha = na); ker ta veže nekaj H⁺ (ha > 0) in je raztopina nevtralna (h + na = oh + a), je pH nad 7; pri pH = pKₐ pa sta množini A⁻ in HA enaki (polovična nevtralizacija).
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#napaka-ekvivalenca
 besedilo: »Pri šibki kislini v točki ekvivalence ostane njena konjugirana baza, zato je pH nad 7. Pri pH = $\mathrm{p}K_\mathrm{a}$ je polovična nevtralizacija, ne točka ekvivalence.« -/
-theorem napaka_ekvivalenca {Kb c h pK V a b k : ℝ} (hK : 0 < Kb * c) (hb : Kw < Kb * c) (hh : 0 < h) (e : h * √(Kb * c) = Kw) (p : Pufer pK V a b k) :
-    7 < pH h ∧ (pH k = pK ↔ a = b) := by
-  refine ⟨baza_nad7 hK hb hh e, ?_⟩
+theorem napaka_ekvivalenca {h oh na ac ha pK V a b k : ℝ} (hh : 0 < h) (hK : h * oh = Kw) (nevtralno : h + na = oh + ac) (snov : ac + ha = na) (hha : 0 < ha)
+    (p : Pufer pK V a b k) : 7 < pH h ∧ (pH k = pK ↔ a = b) := by
+  refine ⟨baza_nad7 hh hK nevtralno snov hha, ?_⟩
   have q := hh_p p
   have r : 0 < a / b := div_pos p.2.2.1 p.2.2.2.1
   have t : pH 1 = 0 := by have := pH_pot 0; norm_num at this; exact this
@@ -1049,13 +1060,12 @@ theorem napaka_ekvivalenca {Kb c h pK V a b k : ℝ} (hK : 0 < Kb * c) (hb : Kw 
     div_eq_one_iff_eq p.2.2.2.1.ne']
 
 /-- pomozno -/
-theorem kwac : Kw < 5.6 / 10 ^ 10 * 0.0500 := by unfold Kw; norm_num
-/-- pomozno -/
-theorem kwac' : Kw / √(5.6 / 10 ^ 10 * 0.0500) * √(5.6 / 10 ^ 10 * 0.0500) = Kw := div_mul_cancel₀ _ (Real.sqrt_pos.2 (by norm_num)).ne'
-/-- pomozno -/
-theorem kwac0 : 0 < Kw / √(5.6 / 10 ^ 10 * 0.0500) := div_pos Kw_poz (Real.sqrt_pos.2 (by norm_num))
+theorem ekv_zgled : ∃ h oh na a ha : ℝ, 0 < h ∧ h * oh = Kw ∧ h + na = oh + a ∧ a + ha = na ∧ 0 < ha ∧ 0 < a :=
+  ⟨(10 : ℝ) ^ (-8 : ℤ), (10 : ℝ) ^ (-6 : ℤ), 1, 1 - ((10 : ℝ) ^ (-6 : ℤ) - (10 : ℝ) ^ (-8 : ℤ)), (10 : ℝ) ^ (-6 : ℤ) - (10 : ℝ) ^ (-8 : ℤ),
+    by positivity, by unfold Kw; norm_num, by ring, by ring, by norm_num, by norm_num⟩
 
-example := napaka_ekvivalenca (by norm_num) kwac kwac0 kwac' (pufer_obstaja 4.74 1 1 1 (by norm_num) (by norm_num) (by norm_num))
+example := ekv_zgled.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
+  napaka_ekvivalenca h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 (pufer_obstaja 4.74 1 1 1 (by norm_num) (by norm_num) (by norm_num))
 
 /-- Popolna disociacija.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#povzetek-mocna
@@ -1094,24 +1104,26 @@ theorem povzetek_pufer {pK V a b h n a1 b1 a2 b2 : ℝ} (p : Pufer pK V a b h) (
 
 example := povzetek_pufer (n := 1) (pufer_obstaja 4.74 1 2 2 (by norm_num) (by norm_num) (by norm_num)) (poKislini_iff.2 ⟨rfl, rfl⟩) (poBazi_iff.2 ⟨rfl, rfl⟩)
 
-/-- Titracija n₀ mol šibke kisline: polovična nevtralizacija da pH = pKₐ; v točki ekvivalence, kjer je K_b·c > Kw, je pH nad 7.
+/-- Titracija n₀ mol šibke kisline: polovična nevtralizacija da pH = pKₐ; v točki ekvivalence (Na⁺ toliko kot vse konjugirane baze, ki veže nekaj H⁺) je pH nad 7.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#povzetek-titracija
 besedilo: »Titracija šibke kisline z NaOH: pri polovični nevtralizaciji $\mathrm{pH} = \mathrm{p}K_\mathrm{a}$, v točki ekvivalence je pH nad 7 (računaš ga s $K_\mathrm{b}$ konjugirane baze).« -/
-theorem povzetek_titracija {n0 pK V a b h Kb c k : ℝ} (d : PoBazi (n0 / 2) 0 n0 a b) (p : Pufer pK V a b h) (hK : 0 < Kb * c) (hb : Kw < Kb * c) (hk : 0 < k) (e : k * √(Kb * c) = Kw) :
+theorem povzetek_titracija {n0 pK V a b h k oh na ac ha : ℝ} (d : PoBazi (n0 / 2) 0 n0 a b) (p : Pufer pK V a b h) (hk : 0 < k) (hK : k * oh = Kw)
+    (nevtralno : k + na = oh + ac) (snov : ac + ha = na) (hha : 0 < ha) :
     pH h = pK ∧ 7 < pH k := by
   obtain ⟨e1, e2⟩ := poBazi_iff.1 d
   have q := hh_p p
   have : a = b := by linarith
   rw [this, div_self p.2.2.2.1.ne', Real.logb_one, add_zero] at q
-  exact ⟨q, baza_nad7 hK hb hk e⟩
+  exact ⟨q, baza_nad7 hk hK nevtralno snov hha⟩
 
-example := povzetek_titracija (n0 := 2) (poBazi_iff.2 (by constructor <;> norm_num)) (pufer_obstaja 4.74 1 1 1 (by norm_num) (by norm_num) (by norm_num)) (by norm_num) kwac kwac0 kwac'
+example := ekv_zgled.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
+  povzetek_titracija (n0 := 2) (poBazi_iff.2 (by constructor <;> norm_num)) (pufer_obstaja 4.74 1 1 1 (by norm_num) (by norm_num) (by norm_num)) h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
 
 /-! ## Drugače: na sliki -/
 
 /-- pH pufra je odvisen le od razmerja (enako razmerje, enak pH, tudi v drugi prostornini); razmerje 0,09 : 0,11 je 0,82, od 1 se razlikuje za manj kot 0,2.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#stolpci
-besedilo: »pH je odvisen le od razmerja stolpcev, $\frac{0{,}09}{0{,}11} = 0{,}82$, in to je še vedno blizu $1$.« -/
+besedilo: »pH je odvisen le od razmerja stolpcev, $\frac{0{,}09}{0{,}11} \approx 0{,}82$, in to je še vedno blizu $1$.« -/
 theorem stolpci {pK V V' a b a' b' h h' : ℝ} (p : Pufer pK V a b h) (p' : Pufer pK V' a' b' h') (e : a / b = a' / b') : pH h = pH h' ∧ |(0.09 / 0.11 : ℝ) - 0.82| < 0.005 ∧
     |(0.09 / 0.11 : ℝ) - 1| < 0.2 := by
   refine ⟨by rw [hh_p p, hh_p p', e], ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
@@ -1201,7 +1213,7 @@ example := k2_poh (h := Kw / 0.020) (div_pos Kw_poz (by norm_num)) (div_mul_canc
 
 /-- Pravilno: 0,020 mol OH⁻ pretvori kislino v acetat; pH 4,92.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#k2-pravilno
-besedilo: »ostane $0{,}08\,\mathrm{mol}$ kisline in $0{,}12\,\mathrm{mol}$ acetata, $\mathrm{pH} = 4{,}74 + \log \frac{0{,}12}{0{,}08} = 4{,}92$« -/
+besedilo: »ostane $0{,}08\,\mathrm{mol}$ kisline in $0{,}12\,\mathrm{mol}$ acetata, $\mathrm{pH} = 4{,}74 + \log \frac{0{,}12}{0{,}08} \approx 4{,}92$« -/
 theorem k2_pravilno {a b h : ℝ} (d : PoBazi 0.020 0.10 0.10 a b) (p : Pufer 4.74 1.0 a b h) : b = 0.08 ∧ a = 0.12 ∧ pH h = 4.74 + logb 10 (0.12 / 0.08) ∧ |pH h - 4.92| < 0.005 := by
   obtain ⟨e1, e2⟩ := poBazi_iff.1 d
   have l := abs_lt.1 l15a
@@ -1262,7 +1274,7 @@ example := k4_polovica (poBazi_iff.2 (by constructor <;> norm_num)) (pufer_obsta
 
 /-- Ostane 1,00 mmol kisline in 1,50 mmol acetata; pH 4,92.
 trditev: KEM-TEK-SS/kisline-baze-ph-in-pufri#k4-resitev
-besedilo: »$n(\mathrm{HA})_0 = 2{,}50\,\mathrm{mmol}$, $n(\mathrm{OH^-}) = 1{,}50\,\mathrm{mmol}$. Ostane $1{,}00\,\mathrm{mmol}$ kisline, nastane $1{,}50\,\mathrm{mmol}$ acetata. $\mathrm{pH} = 4{,}74 + \log 1{,}5 = 4{,}92$.« -/
+besedilo: »$n(\mathrm{HA})_0 = 2{,}50\,\mathrm{mmol}$, $n(\mathrm{OH^-}) = 1{,}50\,\mathrm{mmol}$. Ostane $1{,}00\,\mathrm{mmol}$ kisline, nastane $1{,}50\,\mathrm{mmol}$ acetata. $\mathrm{pH} = 4{,}74 + \log 1{,}5 \approx 4{,}92$.« -/
 theorem k4_resitev {a b V h : ℝ} (d : PoBazi (0.100 * 15.0) 0 (0.100 * 25.0) a b) (p : Pufer 4.74 V a b h) : (0.100 * 25.0 : ℝ) = 2.50 ∧ (0.100 * 15.0 : ℝ) = 1.50 ∧ b = 1.00 ∧
     a = 1.50 ∧ pH h = 4.74 + logb 10 1.5 ∧ |pH h - 4.92| < 0.005 := by
   obtain ⟨ea, eb⟩ := k4_mn d

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/nebo-in-osoncje.md
-sha256: 2e40a279fa4ea65d4c6d491559f6da3e46e76585b7fafc802f3c21d5db626690
+sha256: 1d50c0517f860f05ce48bf3eaa43a2b7ab010ae817e0d168bed88c9a67c57c77
 Model: vrtenje in kroženje sta enakomerna. Lega Lune je del poti p (0 = mlaj, 1/4 = prvi krajec, 1/2 = ščip,
 3/4 = zadnji krajec), štet od smeri proti Soncu: v ravnini s Zemljo v izhodišču in Soncem v (R, 0) je Luna v
 (r·cos 2πp, r·sin 2πp), 0 < r < R. Osvetljeni del vidnega kroga je (1 − cos 2πp)/2 (krogla, osvetljena od daleč).
@@ -388,7 +388,7 @@ example := kviz_1 1 (1 / 2) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Kviz 5: od mlaja do ščipa je 14,75 dneva, približno dva tedna (na dan natančno).
 trditev: FIZ-OS-8/nebo-in-osoncje#kviz-5-scip
-besedilo: »Od mlaja do ščipa mineta dva tedna.« -/
+besedilo: »Od mlaja do ščipa mineta približno dva tedna.« -/
 theorem kviz_5_scip : (1 / 2 - 0) * T = 14.75 ∧ |(1 / 2 - 0) * T - 2 * 7| < 1 := by norm_num [T, abs_lt]
 
 /-- Kviz 5, razlaga: Luna je k dni po mlaju (1 ≤ k ≤ 4); čez teden dni je dobro četrt poti od mlaja (med 0,27 in 0,38), v

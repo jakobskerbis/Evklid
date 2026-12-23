@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-4/kemijsko-racunanje.md
-sha256: 272fd159480ed5b3ed96223554cd0eb625f83e8c1b08d900332a33248eea886c
+sha256: e04b70caee0d7075a728cfe9a2a0396f0b90936afe4a9f47cd69ff3bc3ad09f8
 Model: množine so realna števila v mol, mase v g, molske mase v g/mol (vrednosti iz lekcije), prostornine v L, tlak v kPa, temperatura v K;
 enote so izpuščene, `mL` in `°C` sta pretvorbi (1 mL = 1/1000 L, T = t + 273). Zakon v predpostavkah: splošna plinska enačba `Plin p V n T`
 (p V = n R T, R = 8,314) in ohranitev atomov (`Ohranitev`), iz katere sledijo razmerja množin. Formula snovi je preslikava elementov v število
 atomov. `mozni a b nA nB` so obsegi reakcije, za katere zadoščata zalogi reaktantov; reakcija poteče do največjega. Zaokrožene vrednosti (v lekciji
-večinoma z znakom »=«) so dokazane z mejo pol enote zadnjega zapisanega mesta (≤).
+z znakom »≈«) so dokazane z mejo pol enote zadnjega zapisanega mesta (≤).
 Ni v Leanu: plinska enačba in ohranitev atomov kot naravna zakona, da reakcije potečejo do konca (izkustvo), barva glasu in hitrost zvoka v heliju,
 sestava brona, gole definicije (molska masa, koncentracija), zgodba o valutah, simulacija, besedila nalog. Mase helija 0,833 g v Primeru 2 ne da
 nezaokrožena množina (0,8323 g); dokazan je račun z zaokroženo množino 0,208 mol, kot ga zapiše lekcija. V zadnjem vprašanju kviza je n(HCl) = 2 · 0,0200 = 0,0400 mol
@@ -188,7 +188,7 @@ example := mnozina 2 4 2 (by norm_num)
 
 /-- 80 g bakra in 20 g kositra v 100 g brona.
 trditev: KEM-SS-4/kemijsko-racunanje#bron-mnozini
-besedilo: »$n(\mathrm{Cu}) = \dfrac{80\,\mathrm{g}}{63{,}55\,\mathrm{g/mol}} = 1{,}26\,\mathrm{mol}$, $n(\mathrm{Sn}) = \dfrac{20\,\mathrm{g}}{118{,}71\,\mathrm{g/mol}} = 0{,}168\,\mathrm{mol}$.« -/
+besedilo: »$n(\mathrm{Cu}) = \dfrac{80\,\mathrm{g}}{63{,}55\,\mathrm{g/mol}} \approx 1{,}26\,\mathrm{mol}$, $n(\mathrm{Sn}) = \dfrac{20\,\mathrm{g}}{118{,}71\,\mathrm{g/mol}} \approx 0{,}168\,\mathrm{mol}$.« -/
 theorem bron_mnozini (nCu nSn : ℝ) (h1 : 80 = nCu * 63.55) (h2 : 20 = nSn * 118.71) :
     nCu = 80 / 63.55 ∧ |nCu - 1.26| ≤ 0.005 ∧ nSn = 20 / 118.71 ∧ |nSn - 0.168| ≤ 0.0005 := by racun
 
@@ -274,7 +274,7 @@ theorem tabela_delci (n N : ℝ) : N = n * (6.022 * 10 ^ 23) ↔ n = N / (6.022 
 
 /-- 3,27 g cinka (0,0500 mol) porabi 0,100 mol HCl, to je 3,65 g in ne 6,54 g.
 trditev: KEM-SS-4/kemijsko-racunanje#koeficienti-niso-grami
-besedilo: »Pri reakciji $\mathrm{Zn} + 2\,\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$ za $3{,}27\,\mathrm{g}$ cinka **ne** potrebuješ dvakrat več gramov kisline, $6{,}54\,\mathrm{g}$. Koeficienti povedo razmerje množin. Cinka je $\dfrac{3{,}27}{65{,}38} = 0{,}0500\,\mathrm{mol}$, ta porabi $0{,}100\,\mathrm{mol}$ $\mathrm{HCl}$ ($M = 36{,}46\,\mathrm{g/mol}$), kar je $3{,}65\,\mathrm{g}$« -/
+besedilo: »Pri reakciji $\mathrm{Zn} + 2\,\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$ za $3{,}27\,\mathrm{g}$ cinka **ne** potrebuješ dvakrat več gramov kisline, $6{,}54\,\mathrm{g}$. Koeficienti povedo razmerje množin. Cinka je $\dfrac{3{,}27}{65{,}38} \approx 0{,}0500\,\mathrm{mol}$, ta porabi $0{,}100\,\mathrm{mol}$ $\mathrm{HCl}$ ($M = 36{,}46\,\mathrm{g/mol}$), kar je $3{,}65\,\mathrm{g}$« -/
 theorem koeficienti_niso_grami (a b c d : ℝ) (h : Ohranitev [(a, Zn), (b, HCl)] [(c, ZnCl2), (d, H2)]) (hm : 3.27 = a * 65.38) :
     a = 3.27 / 65.38 ∧ |a - 0.0500| ≤ 0.00005 ∧ |b - 0.100| ≤ 0.0005 ∧ |b * 36.46 - 3.65| ≤ 0.005 ∧
       (6.54 : ℝ) = 2 * 3.27 ∧ b * 36.46 ≠ 6.54 := by
@@ -324,7 +324,7 @@ example := p1_mnozina 0.1 (by norm_num [mL])
 
 /-- Masa citronske kisline (natančno 19,212 g).
 trditev: KEM-SS-4/kemijsko-racunanje#p1-masa
-besedilo: »Masa: $m = 0{,}100 \cdot 192{,}12 = 19{,}2\,\mathrm{g}$.« -/
+besedilo: »Masa: $m = 0{,}100 \cdot 192{,}12 \approx 19{,}2\,\mathrm{g}$.« -/
 theorem p1_masa (n m : ℝ) (h : 0.200 = n / mL 500) (hm : m = n * 192.12) : m = 0.100 * 192.12 ∧ |m - 19.2| ≤ 0.05 := by
   have := (p1_mnozina n h).2
   rw [this] at hm; racun
@@ -359,7 +359,7 @@ theorem p2_ista_mnozina (p V T n₁ n₂ : ℝ) (hT : 0 < T) (h1 : Plin p V n₁
 example := p2_ista_mnozina R 2 2 1 1 (by norm_num) (by unfold Plin; ring) (by unfold Plin; ring)
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#p2-mnozina
-besedilo: »$$n = \frac{101{,}3 \cdot 5{,}00}{8{,}314 \cdot 293} = 0{,}208\,\mathrm{mol}$$« -/
+besedilo: »$$n = \frac{101{,}3 \cdot 5{,}00}{8{,}314 \cdot 293} \approx 0{,}208\,\mathrm{mol}$$« -/
 theorem p2_mnozina (n : ℝ) (h : Plin 101.3 5.00 n (kelvin 20)) : n = 101.3 * 5.00 / (8.314 * 293) ∧ |n - 0.208| ≤ 0.0005 := by
   norm_num [Plin, R, kelvin] at h
   racun
@@ -368,7 +368,7 @@ example := p2_mnozina (101.3 * 5.00 / (8.314 * 293)) (by norm_num [Plin, R, kelv
 
 /-- Račun z zaokroženo množino 0,208 mol.
 trditev: KEM-SS-4/kemijsko-racunanje#p2-helij
-besedilo: »Masa helija: $m = 0{,}208 \cdot 4{,}003 = 0{,}833\,\mathrm{g}$.« -/
+besedilo: »Masa helija: $m = 0{,}208 \cdot 4{,}003 \approx 0{,}833\,\mathrm{g}$.« -/
 theorem p2_helij (n m : ℝ) (hn : n = 0.208) (h : m = n * 4.003) : m = 0.208 * 4.003 ∧ |m - 0.833| ≤ 0.0005 := by
   subst hn; racun
 
@@ -376,7 +376,7 @@ example := p2_helij 0.208 (0.208 * 4.003) rfl rfl
 
 /-- Masa SF₆; 30,4 g da zaokrožena in nezaokrožena množina.
 trditev: KEM-SS-4/kemijsko-racunanje#p2-sf6
-besedilo: »Masa $\mathrm{SF_6}$: $m = 0{,}208 \cdot 146{,}1 = 30{,}4\,\mathrm{g}$.« -/
+besedilo: »Masa $\mathrm{SF_6}$: $m = 0{,}208 \cdot 146{,}1 \approx 30{,}4\,\mathrm{g}$.« -/
 theorem p2_sf6 (n : ℝ) (h : Plin 101.3 5.00 n (kelvin 20)) : |0.208 * 146.1 - (30.4 : ℝ)| ≤ 0.05 ∧ |n * 146.1 - 30.4| ≤ 0.05 := by
   have := (p2_mnozina n h).1
   subst this; racun
@@ -410,7 +410,7 @@ example := p3_obrazec 1 2 1 1 65 65 2 1 (R * 2) 2 1 ((oh_zn _ _ _ _).2 (by norm_
   (by norm_num) (by norm_num) (by norm_num) (by unfold Plin; ring)
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#p3-cink
-besedilo: »Množina cinka: $n(\mathrm{Zn}) = \dfrac{3{,}27}{65{,}38} = 0{,}0500\,\mathrm{mol}$.« -/
+besedilo: »Množina cinka: $n(\mathrm{Zn}) = \dfrac{3{,}27}{65{,}38} \approx 0{,}0500\,\mathrm{mol}$.« -/
 theorem p3_cink (n : ℝ) (h : 3.27 = n * 65.38) : n = 3.27 / 65.38 ∧ |n - 0.0500| ≤ 0.00005 := by racun
 
 example := p3_cink (3.27 / 65.38) (by norm_num)
@@ -450,7 +450,7 @@ theorem p3_vodik (a b c d : ℝ) (h : Ohranitev [(a, Zn), (b, HCl)] [(c, ZnCl2),
 example := p3_vodik 0.04 0.08 0.04 0.04 ((oh_zn _ _ _ _).2 (by norm_num)) (by norm_num)
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#p3-prostornina
-besedilo: »$$V = \frac{0{,}040 \cdot 8{,}314 \cdot 298}{101{,}3} = 0{,}978\,\mathrm{L}$$« -/
+besedilo: »$$V = \frac{0{,}040 \cdot 8{,}314 \cdot 298}{101{,}3} \approx 0{,}978\,\mathrm{L}$$« -/
 theorem p3_prostornina (V : ℝ) (h : Plin 101.3 V 0.040 (kelvin 25)) :
     V = 0.040 * 8.314 * 298 / 101.3 ∧ |V - 0.978| ≤ 0.0005 := by
   norm_num [Plin, R, kelvin] at h
@@ -483,7 +483,7 @@ example := p4_obrazec 1 26.5 20 15 302 302 880 44 ((oh_abiet _ _ _ _).2 (by norm
   (by norm_num)
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#p4-mnozina
-besedilo: »Množina kisline: $n = \dfrac{0{,}605}{302{,}4} = 0{,}00200\,\mathrm{mol}$.« -/
+besedilo: »Množina kisline: $n = \dfrac{0{,}605}{302{,}4} \approx 0{,}00200\,\mathrm{mol}$.« -/
 theorem p4_mnozina (n : ℝ) (h : 0.605 = n * 302.4) : n = 0.605 / 302.4 ∧ |n - 0.00200| ≤ 0.000005 := by racun
 
 example := p4_mnozina (0.605 / 302.4) (by norm_num)
@@ -497,7 +497,7 @@ example := p4_dvajset 1 26.5 20 15 ((oh_abiet _ _ _ _).2 (by norm_num))
 
 /-- Masa CO₂ iz 0,605 g kisline, skoraj trikrat večja od mase kisline.
 trditev: KEM-SS-4/kemijsko-racunanje#p4-odgovor
-besedilo: »$n(\mathrm{CO_2}) = 20 \cdot 0{,}00200\,\mathrm{mol} = 0{,}0400\,\mathrm{mol}$, $m = 0{,}0400\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} = 1{,}76\,\mathrm{g}$. Nastane skoraj trikrat več mase, kot je zgorelo kisline« -/
+besedilo: »$n(\mathrm{CO_2}) = 20 \cdot 0{,}00200\,\mathrm{mol} = 0{,}0400\,\mathrm{mol}$, $m = 0{,}0400\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 1{,}76\,\mathrm{g}$. Nastane skoraj trikrat več mase, kot je zgorelo kisline« -/
 theorem p4_odgovor (a b c d : ℝ) (h : Ohranitev [(a, Abiet), (b, O2)] [(c, CO2), (d, H2O)]) (hm : 0.605 = a * 302.4) :
     (20 : ℝ) * 0.00200 = 0.0400 ∧ |c - 0.0400| ≤ 0.00005 ∧ |0.0400 * 44.01 - (1.76 : ℝ)| ≤ 0.005 ∧ |c * 44.01 - 1.76| ≤ 0.005 ∧
       2.9 * 0.605 < c * 44.01 ∧ c * 44.01 < 3 * 0.605 := by
@@ -601,7 +601,7 @@ example := bobnar (3.27 / 65.38) (2 * (3.27 / 65.38)) (3.27 / 65.38) (3.27 / 65.
 /-! ## Magnezij v kislini -/
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#mg-mnozini
-besedilo: »$n(\mathrm{Mg}) = \dfrac{1{,}2}{24{,}31} = 0{,}0494\,\mathrm{mol}$; $n(\mathrm{HCl}) = 1{,}0 \cdot 0{,}050 = 0{,}050\,\mathrm{mol}$.« -/
+besedilo: »$n(\mathrm{Mg}) = \dfrac{1{,}2}{24{,}31} \approx 0{,}0494\,\mathrm{mol}$; $n(\mathrm{HCl}) = 1{,}0 \cdot 0{,}050 = 0{,}050\,\mathrm{mol}$.« -/
 theorem mg_mnozini (nMg nHCl : ℝ) (h1 : 1.2 = nMg * 24.31) (h2 : 1.0 = nHCl / mL 50) :
     nMg = 1.2 / 24.31 ∧ |nMg - 0.0494| ≤ 0.00005 ∧ nHCl = 1.0 * 0.050 ∧ nHCl = 0.050 := by
   have := (tabela_raztopina nHCl 1.0 (mL 50) (by norm_num [mL])).1 h2
@@ -633,7 +633,7 @@ theorem mg_vodik (a b c d : ℝ) (h : Ohranitev [(a, Mg), (b, HCl)] [(c, MgCl2),
 example := mg_vodik 0.025 0.05 0.025 0.025 ((oh_mg _ _ _ _).2 (by norm_num)) (by norm_num)
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#mg-prostornina
-besedilo: »$V = \dfrac{0{,}025 \cdot 8{,}314 \cdot 298}{101{,}3} = 0{,}61\,\mathrm{L}$.« -/
+besedilo: »$V = \dfrac{0{,}025 \cdot 8{,}314 \cdot 298}{101{,}3} \approx 0{,}61\,\mathrm{L}$.« -/
 theorem mg_prostornina (V : ℝ) (h : Plin 101.3 V 0.025 (kelvin 25)) : V = 0.025 * 8.314 * 298 / 101.3 ∧ |V - 0.61| ≤ 0.005 := by
   norm_num [Plin, R, kelvin] at h
   racun
@@ -707,7 +707,7 @@ example := kviz3_sorazmerje 1 1 (by norm_num)
 
 /-- Balon s 5,0 L se pri ohlajanju z 20 na −10 °C skrči na približno 4,5 L.
 trditev: KEM-SS-4/kemijsko-racunanje#kviz3
-besedilo: »Pri stalnih $n$ in $p$ velja $V \propto T$: $\dfrac{263}{293} = 0{,}898$, torej se balon s $5{,}0\,\mathrm{L}$ skrči na približno $4{,}5\,\mathrm{L}$.« -/
+besedilo: »Pri stalnih $n$ in $p$ velja $V \propto T$: $\dfrac{263}{293} \approx 0{,}898$, torej se balon s $5{,}0\,\mathrm{L}$ skrči na približno $4{,}5\,\mathrm{L}$.« -/
 theorem kviz3 (n p V₁ V₂ : ℝ) (hp : 0 < p) (h1 : Plin p V₁ n (kelvin 20)) (h2 : Plin p V₂ n (kelvin (-10))) (hV : V₁ = 5.0) :
     (∃ k, ∀ V T, Plin p V n T ↔ V = k * T) ∧ V₂ = 263 / 293 * V₁ ∧ |263 / 293 - (0.898 : ℝ)| ≤ 0.0005 ∧ |V₂ - 4.5| ≤ 0.05 := by
   obtain ⟨k, hk⟩ := kviz3_sorazmerje n p hp
@@ -819,7 +819,7 @@ theorem kviz6_mnozina (n : ℝ) (h : Plin 101.3 2.00 n (kelvin 25)) : |n - 0.082
 example := kviz6_mnozina (101.3 * 2 / (8.314 * 298)) (by norm_num [Plin, R, kelvin])
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#kviz6
-besedilo: »$n = \dfrac{pV}{RT} = \dfrac{101{,}3 \cdot 2{,}00}{8{,}314 \cdot 298}\,\mathrm{mol} = 0{,}0818\,\mathrm{mol}$, $m = 0{,}0818\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 3{,}60\,\mathrm{g}$.« -/
+besedilo: »$n = \dfrac{pV}{RT} = \dfrac{101{,}3 \cdot 2{,}00}{8{,}314 \cdot 298}\,\mathrm{mol} \approx 0{,}0818\,\mathrm{mol}$, $m = 0{,}0818\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 3{,}60\,\mathrm{g}$.« -/
 theorem kviz6 (n : ℝ) (h : Plin 101.3 2.00 n (kelvin 25)) :
     n = 101.3 * 2.00 / (R * kelvin 25) ∧ n = 101.3 * 2.00 / (8.314 * 298) ∧ |n - 0.0818| ≤ 0.00005 ∧
       |0.0818 * 44.01 - (3.60 : ℝ)| ≤ 0.005 ∧ |n * 44.01 - 3.60| ≤ 0.005 := by
@@ -854,7 +854,7 @@ theorem kviz7_litri : mL 80 = 0.08 := by norm_num [mL]
 
 /-- 1,31 g cinka raztopi 80 mL kisline s koncentracijo 0,50 mol/L.
 trditev: KEM-SS-4/kemijsko-racunanje#kviz7
-besedilo: »$n(\mathrm{Zn}) = \dfrac{1{,}31}{65{,}38}\,\mathrm{mol} = 0{,}0200\,\mathrm{mol}$, $n(\mathrm{HCl}) = 0{,}0400\,\mathrm{mol}$, $V = \dfrac{0{,}0400\,\mathrm{mol}}{0{,}50\,\mathrm{mol/L}} = 0{,}080\,\mathrm{L} = 80\,\mathrm{mL}$.« -/
+besedilo: »$n(\mathrm{Zn}) = \dfrac{1{,}31}{65{,}38}\,\mathrm{mol} \approx 0{,}0200\,\mathrm{mol}$, $n(\mathrm{HCl}) \approx 0{,}0400\,\mathrm{mol}$, $V = \dfrac{0{,}0400\,\mathrm{mol}}{0{,}50\,\mathrm{mol/L}} = 0{,}080\,\mathrm{L} = 80\,\mathrm{mL}$.« -/
 theorem kviz7 (a b c d V : ℝ) (h : Ohranitev [(a, Zn), (b, HCl)] [(c, ZnCl2), (d, H2)]) (hm : 1.31 = a * 65.38)
     (hV : b = 0.50 * mL V) :
     a = 1.31 / 65.38 ∧ |a - 0.0200| ≤ 0.00005 ∧ (2 : ℝ) * 0.0200 = 0.0400 ∧ |b - 0.0400| ≤ 0.0001 ∧ (0.0400 : ℝ) / 0.50 = 0.080 ∧ 0.080 = mL 80 ∧ |V - 80| ≤ 0.5 := by

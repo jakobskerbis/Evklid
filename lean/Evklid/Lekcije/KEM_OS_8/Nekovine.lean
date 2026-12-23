@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/nekovine.md
-sha256: e66567f88a7d6fc0f96bf8b28b175f25f27c358a6f527a775af172e7dc3ec476
+sha256: 0038014ee33d2c6b4ed9ef2f6ec833d06862008b00d52184e1ed0799fa14b97d
 Model: razporeditev elektronov po lupinah (2, 8, 8, …) za prvih 20 elementov; do 3 zunanje elektrone atom odda, od 5 naprej sprejme
 manjkajoče do osem (pravilo osmih je privzeto). Ionska spojina je `Enota`: vsota nabojev 0 v najmanjšem celem razmerju. Zrak: prostornina
 sobe je a · b · c, argona je 0,93 odstotka prostornine, 1 m³ = 1000 L. Mase 1 L plinov so podatki tabele; lažji plin ima manjšo maso litra.
@@ -129,7 +129,7 @@ theorem neon : zunanji 10 = 8 ∧ lupine 10 = [2, 8] := by decide
 
 /-- Pravilo za elemente od 3 do 20 v skupinah 13 do 18. Helij (skupina 18, 2 zunanja elektrona) je izjema.
 trditev: KEM-OS-8/nekovine#skupina-pravilo
-besedilo: »Pri skupinah 13 do 18: število zunanjih elektronov = številka skupine $- 10$.« -/
+besedilo: »Pri skupinah 13 do 18 (razen pri heliju): število zunanjih elektronov = številka skupine $- 10$.« -/
 theorem skupina_pravilo : (∀ z ∈ List.range' 3 18, 13 ≤ skupina z → (zunanji z : ℤ) = skupina z - 10) ∧
     skupina 2 = 18 ∧ zunanji 2 = 2 := by decide
 

@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/KEM-SS-3/mehanizmi-organskih-reakcij.md
-sha256: 57e36ee9358ff0fdddf7d30fd75eb0ea5d36e6440388b465e9ad2558ecc8c85b
+sha256: 0a9167fd3ef094a3f3f0cca3b4fdd0629ee336e63a54e1f949b5ce80a4c3a1cc
 Model: delec je preslikava elementov v število atomov z nabojem `q`; enačba je urejena, če ohranja atome in naboj. Valenčni elektroni delca so vsota valenčnih elektronov atomov (C 4, H 1, Cl 7)
 brez naboja. Delež produkta je njegova hitrost nastajanja, deljena z vsoto hitrosti; hitrost je sorazmerna s številom enakih vodikov N in z reaktivnostjo r enega vodika. Enote so izpuščene.
-Znak ≈ in zaokroženi zapis z »=« pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta; »okoli 97 %« pomeni odstopanje, manjše od ene odstotne točke (račun da 96,5 %).
+Znak ≈ in zaokroženi zapisi pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta; »okoli 97 %« pomeni odstopanje, manjše od ene odstotne točke (račun da 96,5 %).
 Ni v Leanu: mehanizmi, prekinitve vezi, obstojnost delcev, razvrstitev na elektrofile, nukleofile in radikale, izmerjene reaktivnosti in deleži, energije vezi in selektivnost, vloge v shemi
 (sheme namenoma niso urejene enačbe), risbe, zgodbe, simulacija in vprašanja.
 -/
@@ -206,7 +206,7 @@ theorem p3_utezi :
 
 /-- Delež terciarnega produkta 5/14 in delež po štetju 1/10.
 trditev: KEM-SS-3/mehanizmi-organskih-reakcij#p3-delez
-besedilo: »$x_\mathrm{t} = 5 : 14 = 0{,}357$, torej $35{,}7\,\%$; ostalih $64{,}3\,\%$ je 1-kloro-2-metilpropan. Po samem štetju bi bil delež le $1 : 10$, torej $10\,\%$.« -/
+besedilo: »$x_\mathrm{t} = 5 : 14 \approx 0{,}357$, torej $35{,}7\,\%$; ostalih $64{,}3\,\%$ je 1-kloro-2-metilpropan. Po samem štetju bi bil delež le $1 : 10$, torej $10\,\%$.« -/
 theorem p3_delez :
     delez 1 5 9 1 = 5 / 14 ∧ |(5 / 14 : ℝ) - 0.357| < 0.0005 ∧ |(5 / 14 * 100 : ℝ) - 35.7| < 0.05 ∧ |delez 9 1 1 5 * 100 - 64.3| < 0.05 ∧ delez 1 1 9 1 = 1 / 10 ∧ (1 / 10 : ℝ) = 10 / 100 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [abs_lt, delez]
@@ -267,7 +267,7 @@ theorem kviz_56 : |delez 2 3.8 6 1 * 100 - 56| < 0.5 ∧ 2 * CH2 .H = 4 ∧ CH3C
 
 /-- Delež 2-klorobutana.
 trditev: KEM-SS-3/mehanizmi-organskih-reakcij#kviz-butan
-besedilo: »$N_\mathrm{p} = 6$, $N_\mathrm{s} = 4$: $x_\mathrm{s} = \dfrac{4 \cdot 3{,}8}{6 + 4 \cdot 3{,}8} = \dfrac{15{,}2}{21{,}2} = 0{,}717$, torej približno $72\,\%$.« -/
+besedilo: »$N_\mathrm{p} = 6$, $N_\mathrm{s} = 4$: $x_\mathrm{s} = \dfrac{4 \cdot 3{,}8}{6 + 4 \cdot 3{,}8} = \dfrac{15{,}2}{21{,}2} \approx 0{,}717$, torej približno $72\,\%$.« -/
 theorem kviz_butan :
     delez 4 3.8 6 1 = 4 * 3.8 / (6 + 4 * 3.8) ∧ (4 * 3.8 / (6 + 4 * 3.8) : ℝ) = 15.2 / 21.2 ∧ |(15.2 / 21.2 : ℝ) - 0.717| < 0.0005 ∧ |(15.2 / 21.2 * 100 : ℝ) - 72| < 0.5 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [abs_lt, delez]

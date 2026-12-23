@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/sirjenje-svetlobe.md
-sha256: d788ab4691ab609d9fd113f012105dc1585e8fc3c879f4453e7d29556bb289a5
+sha256: bb5a4ed52dee91e5024bedc691297334456352486f77124b985738ac257930b9
 Model: dolžine so realna števila v metrih (m = 1, cm = m/100). Svetloba se širi premočrtno (privzet zakon lekcije). Majhno
 svetilo je točka v izhodišču, predmet je navpična daljica [y₁, y₂] na razdalji a, zaslon je navpična premica na razdalji b;
 senca (`Senca`) je množica točk Y zaslona, za katere daljica od svetila do (b, Y) na razdalji a zadene predmet. Velikost
@@ -213,7 +213,7 @@ theorem luna_1 : 120 * cm / (40 * cm) = 120 / 40 ∧ (120 : ℝ) / 40 = 3 := by 
 
 /-- Primer 2, 2. korak.
 trditev: FIZ-OS-8/sirjenje-svetlobe#luna-2
-besedilo: »Senca je zato $3$-krat večja od žogice: $H = 6 \cdot 3 = 18$, torej $18\,\text{cm}$.« -/
+besedilo: »Žogico obravnavamo kot raven krog, vzporeden z zaslonom. Senca je zato $3$-krat večja od žogice: $H = 6 \cdot 3 = 18$, torej $18\,\text{cm}$.« -/
 theorem luna_2 : velikostSence (6 * cm) (40 * cm) (120 * cm) = 3 * (6 * cm) ∧ (6 : ℝ) * 3 = 18 ∧
     velikostSence (6 * cm) (40 * cm) (120 * cm) = 18 * cm := by
   rw [velikost _ _ _ (by norm_num [m, cm]) (by norm_num [m, cm]) (by norm_num [m, cm])]
@@ -221,7 +221,7 @@ theorem luna_2 : velikostSence (6 * cm) (40 * cm) (120 * cm) = 3 * (6 * cm) ∧ 
 
 /-- Primer 2, odgovor, za žogico poljubne lege (spodnji rob y).
 trditev: FIZ-OS-8/sirjenje-svetlobe#luna-3
-besedilo: »Odgovor: senca na zaslonu ima premer $18\,\text{cm}$.« -/
+besedilo: »Odgovor: senca na zaslonu ima premer približno $18\,\text{cm}$.« -/
 theorem luna_3 (y : ℝ) : (MeasureTheory.volume (Senca (40 * cm) (120 * cm) y (y + 6 * cm))).toReal = 18 * cm := by
   rw [dolzina _ _ _ _ (by norm_num [m, cm]) (by norm_num [m, cm]) (by norm_num [m, cm])]
   norm_num [m, cm]
@@ -320,7 +320,7 @@ example := zogica_2 0.25 (by norm_num) (by norm_num [m, cm])
 
 /-- Primer 4, izid in preizkus.
 trditev: FIZ-OS-8/sirjenje-svetlobe#zogica-3
-besedilo: »$a = \dfrac{100\,\text{cm}}{4} = 25\,\text{cm}$. Preizkus: $5\,\text{cm} \cdot \dfrac{100}{25} = 20\,\text{cm}$.« -/
+besedilo: »$a = \dfrac{100\,\text{cm}}{4} = 25\,\text{cm}$. Preizkus: $5\,\text{cm} \cdot \dfrac{100}{25} = 20\,\text{cm}$. (Tudi tu je žogica raven krog, vzporeden z zaslonom.)« -/
 theorem zogica_3 (a : ℝ) (ha : 0 < a) (hab : a ≤ 100 * cm) (h : velikostSence (5 * cm) a (100 * cm) = 20 * cm) :
     a = 100 * cm / 4 ∧ 100 * cm / 4 = 25 * cm ∧ 5 * cm * (100 / 25) = 20 * cm := by
   have e := (zogica_2 a ha hab).mp h

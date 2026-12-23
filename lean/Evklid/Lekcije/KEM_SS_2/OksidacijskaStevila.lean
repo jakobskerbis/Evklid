@@ -369,12 +369,12 @@ trditev: KEM-SS-2/oksidacijska-stevila#napaka-element
 besedilo: »V elementu si atomi elektrone delijo enakomerno, zato je število $0$.« -/
 theorem napaka_element (a : El) (n : ℕ) : os a [(a, n)] = 0 := by simp [os, par]
 
-/-- H₂O₂ s kisikom −2 bi dal vodiku +2; pri peroksidu je kisik −1, v OF₂ +2.
+/-- H₂O₂ s kisikom −2 bi dal vodiku +2, vodik z eno vezjo pa ima največ +1; pri peroksidu je kisik −1, v OF₂ +2.
 trditev: KEM-SS-2/oksidacijska-stevila#napaka-peroksid
 besedilo: »**Kisik vedno $-2$.** V $\mathrm{H_2O_2}$ bi potem vodik dobil $+2$, kar je nemogoče, saj ima vodik en sam elektron. Pri peroksidih ima kisik $-1$, v $\mathrm{OF_2}$ pa $+2$.« -/
 theorem napaka_peroksid (x : ℚ) : (vsota [(2, x), (2, -2)] = 0 ↔ x = 2) ∧ os .H [(.O, 1)] = 1 ∧ os .O [(.H, 1), (.O, 1)] = -1 ∧
-    os .O [(.F, 1), (.F, 1)] = 2 := by
-  refine ⟨?_, by decide, by decide, by decide⟩
+    os .O [(.F, 1), (.F, 1)] = 2 ∧ ∀ a, os .H [(a, 1)] ≤ 1 := by
+  refine ⟨?_, by decide, by decide, by decide, fun a => by cases a <;> decide⟩
   simp only [vsota, List.map, List.sum_cons, List.sum_nil]; push_cast
   constructor <;> intro h <;> linarith
 

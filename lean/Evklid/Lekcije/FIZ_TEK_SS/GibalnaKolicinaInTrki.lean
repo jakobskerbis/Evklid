@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/gibalna-kolicina-in-trki.md
-sha256: 6290fa5ab58c9174ce64d5c0f0275c57a3a7ff0f2a704c88599dc189f8289ad1
+sha256: 4758607f4c68f7bf54e6a4cee4fd4acb32d4eee7928c5f1f9eed1971baee2579
 Model: gibanje po premici; mase in hitrosti so realna števila v osnovnih enotah SI (kg, m/s, s, N, J), predznak hitrosti je smer.
 `p m v` je gibalna količina, `Wk m v` kinetična energija, `Ohranitev` je ohranitev gibalne količine pred trkom in po njem,
 `ProzniTrk` pa ohranitev gibalne količine in kinetične energije skupaj s tem, da se hitrosti zares spremenijo (brez tega pogoja
@@ -631,7 +631,7 @@ example := povzetek_ohranitev 2 (fun _ => 1) (fun _ _ => 3) (fun _ _ => 0) (fun 
 
 /-- Prožni trk: energija in relativna hitrost.
 trditev: FIZ-TEK-SS/gibalna-kolicina-in-trki#povzetek-prozni
-besedilo: »Prožni trk ohrani tudi kinetično energijo; relativna hitrost se le obrne: $v_1 - v_2 = v_2' - v_1'$.« -/
+besedilo: »Prožni trk ohrani tudi kinetično energijo; hitrosti se spremenita, relativna hitrost pa se le obrne: $v_1 - v_2 = v_2' - v_1'$.« -/
 theorem povzetek_prozni (m₁ m₂ v₁ v₂ u₁ u₂ : ℝ) (h1 : 0 < m₁) (h2 : 0 < m₂) (h : Ohranitev m₁ m₂ v₁ v₂ u₁ u₂)
     (hu : ¬(u₁ = v₁ ∧ u₂ = v₂)) (hv : v₁ ≠ v₂) :
     Wk m₁ v₁ + Wk m₂ v₂ = Wk m₁ u₁ + Wk m₂ u₂ ↔ v₁ - v₂ = u₂ - u₁ :=

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-2/elektricno-polje-in-prevodniki.md
-sha256: a488020688568939d17ecbd0b07fa67db8fa3bb9bd3b5ccd5a39801db2b3669a
+sha256: fd3798b686cd8efbc32d16ca4e2f44aa2aae645690b236655acab03a97899c96
 Model: naboji (As), dolžine (m), jakost polja (N/As = V/m), napetost (V), delo (J) so realna števila, enote so izpuščene. Ravnina je
 ℝ × ℝ; polje točkastega naboja q v točki A je v točki P vektor `polje K q A P` = K·q·(P − A)/r³ s K = 1/(4πε₀) (Coulombov zakon,
 naravni zakon), v računih K = 9,0·10⁹ (`K9`); velikost vektorja je `jakost`. Superpozicija (seštevanje vektorjev) je izpeljana iz
@@ -546,7 +546,7 @@ example := primer3_napetost_vstavi (18800 * 0.040) 18800 (by norm_num) rfl
 
 /-- Primer 3, odgovor: vse štiri vrednosti (polje med plastema na dve mesti 1,9·10⁴).
 trditev: FIZ-SS-2/elektricno-polje-in-prevodniki#primer3-odgovor
-besedilo: »Odgovor: ena plast ima ob sredini okoli $9{,}4 \cdot 10^3\,\mathrm{V/m}$, med plastema je $1{,}9 \cdot 10^4\,\mathrm{V/m}$, zunaj nič, napetost okoli $750\,\mathrm{V}$.« -/
+besedilo: »Odgovor: ena plast ima ob sredini okoli $9{,}4 \cdot 10^3\,\mathrm{V/m}$, med plastema okoli $1{,}9 \cdot 10^4\,\mathrm{V/m}$, zunaj nič, napetost okoli $750\,\mathrm{V}$.« -/
 theorem primer3_odgovor (E₁ E U : ℝ) (h₁ : E₁ = 5.0 * 10 ^ (-7 : ℤ) / (2 * eps0 * 3.0)) (h : E = 5.0 * 10 ^ (-7 : ℤ) / (eps0 * 3.0))
     (hU : U = E * 0.040) : |E₁ - 9.4 * 10 ^ 3| < 0.05 * 10 ^ 3 ∧ |E - 1.9 * 10 ^ 4| < 0.05 * 10 ^ 4 ∧ |U - 750| < 5 ∧
     ∀ x : ℝ, x < 0 ∨ 0.040 < x → plosca eps0 3.0 (5.0 * 10 ^ (-7 : ℤ)) 0 x + plosca eps0 3.0 (-(5.0 * 10 ^ (-7 : ℤ))) 0.040 x = 0 := by

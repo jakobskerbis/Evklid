@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/KEM-OS-9/alkoholi.md
-sha256: 2a100db18b2f226c86dc287e001c83859834b162d1903435c9f3f7e51f9a4647
+sha256: 26d6f47c084445dc915d19da57c3a6e469d21c23fd5bd26a00828d5563a23576
 Model: formula snovi je preslikava elementov v število atomov, molska masa `M` (g/mol) je vsota relativnih atomskih mas H 1, C 12, O 16;
 enačba je urejena, ko ima vsak element na obeh straneh enako atomov. Alkan z n atomi C je CₙH₂ₙ₊₂, alkohol nastane iz njega, ko en atom H nadomesti
 skupina OH. Porabljene in nastale množine (mol) ohranijo atome vsakega elementa (`Ohranitev`), masa (g) je vsota n · M. Masni delež je w = m/m(raztopine),
 masna koncentracija γ = m/V (g/L), hitrost razgradnje v = m/t (g/h, stalna). Vrelišča v °C so podatki tabele lekcije. »Približno« ima meje pol zadnjega
 zapisanega mesta; »skoraj 3 ure« pomeni med 2,5 in 3, »približno 10 ur« 10 ± 0,5.
-Ni v Leanu: privlak med skupinami OH in vodikove vezi, topnost, nevtralnost raztopine, vpliv na telo, strupenost, razkuževanje, izvor besede, poimenovanje,
+Ni v Leanu: da –OH dvigne vrelišče za več kot 100 °C tudi pri daljših verigah (dokazano za tri vrstice tabele), privlak med skupinami OH in vodikove vezi, topnost, nevtralnost raztopine, vpliv na telo, strupenost, razkuževanje, izvor besede, poimenovanje,
 vrednost 7 g/h (podatek), da kava ali spanje ne pospešita razgradnje, analogija z jeziki, risba, simulacija, besedila nalog.
 -/
 module
@@ -110,7 +110,7 @@ theorem metanol_propanol : (∀ e, alkohol 1 e = CH3 e + OH e) ∧ (∀ e, alkoh
 
 /-- Korak 4: zamenjava enega H v alkanu s skupino OH da splošno formulo CₙH₂ₙ₊₁OH.
 trditev: KEM-OS-9/alkoholi#splosna
-besedilo: »Alkoholi z eno skupino $\mathrm{{-}OH}$« -/
+besedilo: »Alkoholi brez obročev z eno skupino $\mathrm{{-}OH}$ in samo enojnimi vezmi imajo splošno formulo $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.« -/
 theorem splosna (n : ℕ) : alkohol n = (fun e => alkil n e + OH e) ∧ alkil n .C = n ∧ alkil n .H = 2 * n + 1 ∧
     alkohol n .C = n ∧ alkohol n .O = 1 := by
   refine ⟨alkohol_eq n, rfl, rfl, ?_, ?_⟩ <;> simp [alkohol, alkan, H, OH]
@@ -128,7 +128,7 @@ def vrelisca : List (ℤ × ℤ) := [(-162, 65), (-89, 78), (-42, 97)]
 
 /-- Razlaga: v vseh treh vrsticah tabele je razlika vrelišč večja od 100 °C.
 trditev: KEM-OS-9/alkoholi#vrelisce
-besedilo: »Ena skupina $\mathrm{{-}OH}$ dvigne vrelišče za več kot $100\,^\circ\text{C}$« -/
+besedilo: »V tabeli je vrelišče alkohola povsod za več kot $100\,^\circ\text{C}$ višje kot pri alkanu« -/
 theorem vrelisce : ∀ p ∈ vrelisca, 100 < p.2 - p.1 := by decide
 
 example := vrelisce (-162, 65) (by decide)
@@ -299,7 +299,7 @@ theorem povzetek_zamenjava (n : ℕ) : ∀ e, alkohol n e + H e = alkan n e + OH
 
 /-- Povzetek: splošna formula, etanol in njegova molska masa.
 trditev: KEM-OS-9/alkoholi#povzetek-formula
-besedilo: »Splošna formula: $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$; etanol je $\mathrm{C_2H_5OH}$, $M = 46\,\text{g/mol}$.« -/
+besedilo: »Splošna formula (ena skupina $\mathrm{{-}OH}$, samo enojne vezi, brez obročev): $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$; etanol je $\mathrm{C_2H_5OH}$, $M = 46\,\text{g/mol}$.« -/
 theorem povzetek_formula : (∀ n e, alkohol n e = alkil n e + OH e) ∧ alkohol 2 = etanol ∧ M etanol = 46 :=
   ⟨fun n e => congrFun (alkohol_eq n) e, alkohol_eq 2, rfl⟩
 

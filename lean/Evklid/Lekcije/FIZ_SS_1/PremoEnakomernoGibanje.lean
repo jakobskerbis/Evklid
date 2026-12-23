@@ -1,14 +1,15 @@
 /-
 vir: content/lessons/FIZ-SS-1/premo-enakomerno-gibanje.md
-sha256: aa3b9e8ad5e4f84d96a335f7fc9b4ebac0226aa456c6ca0c56d7dd569763ccd1
+sha256: 312547fb710572772653cddd541706f81b3c7cfe2a476c2c124d390ebfc870f9
 Model: količine so realna števila v osnovnih enotah SI (m, s, m/s); enote so izpuščene. Lega je funkcija časa s : ℝ → ℝ, hitrost je
 odvod lege. `Enako s v` pomeni premo enakomerno gibanje: hitrost je ob vsakem času ista številka v (s predznakom). Iz tega je
 izpeljano s(t) = s(0) + v·t (`Enako.lega`), iz nje pa vsi računi; `enako_kolicnik` pokaže, da je to isto kot definicija v »Bolj
 natančno« (količnik Δs/Δt je enak za vsaka časa). Ploščina pod grafom v(t) je integral. Presečišče grafov je točka z isto
-lego ob istem času. »≈« je dokazan z mejami na zapisana mesta (5 · 5,71 = 28,55 leži točno na polovici, meja je zato ≤).
+lego ob istem času. »≈« je dokazan z mejami na zapisana mesta (5 · 5,71 = 28,55 leži točno na polovici, meja je zato ≤;
+enako 1,5 · 5,71 = 8,565).
 Ni v Leanu: zgodba o koncertu, dodatne milisekunde v praksi, hitrost zvoka kot izmerjen podatek, GPS, risbe, simulacija in navodila za
-aplikacijo, opis bobnarjevega postanka, analogija z metronomom (razen poti = tempo krat trajanje), da graf ni slika poti, korak
-»$1{,}5 \cdot 5{,}71 = 8{,}57$« (zaokroženo, natančno 8,565; dokazan je le nadaljnji približek), vrstni red korakov v kvizu.
+aplikacijo, opis bobnarjevega postanka, analogija z metronomom (razen poti = tempo krat trajanje), da graf ni slika poti,
+vrstni red korakov v kvizu.
 -/
 module
 
@@ -266,7 +267,7 @@ example := podvoji _ _ 3 8 (vzorec 0 3) (vzorec 0 (2 * 3))
 
 /-- 7. Povprečna hitrost (pot |Δs| na čas) je enaka velikosti trenutne ob vsakem času u; naklon med vsakima časoma je v.
 trditev: FIZ-SS-1/premo-enakomerno-gibanje#povprecna
-besedilo: »Pri enakomernem gibanju sta enaki, ker ima premica $s(t)$ povsod enak naklon.« -/
+besedilo: »Pri enakomernem gibanju sta enaki (pri $v < 0$ po velikosti), ker ima premica $s(t)$ povsod enak naklon.« -/
 theorem povprecna (s : ℝ → ℝ) (v t u : ℝ) (h : Enako s v) (ht : 0 < t) :
     |s t - s 0| / t = |deriv s u| ∧ (s t - s 0) / t = deriv s u := by
   have e : (s t - s 0) / t = v := by rw [h.razlika, sub_zero, mul_div_cancel_right₀ _ ht.ne']
@@ -436,9 +437,9 @@ theorem p3_mesto (k p : ℝ → ℝ) (t : ℝ) (hk : Enako k 5) (k0 : k 0 = 0) (
 
 example := p3_mesto _ _ (20 / 3.5) (vzorec 0 5) (by norm_num) (vzorec 20 1.5) (by norm_num) (by norm_num)
 
-/-- Primer 3, korak 6 (nadaljevanje z zaokroženo vrednostjo 8,57) in natančna lega pešca ob srečanju.
+/-- Primer 3, korak 6 z zaokroženim časom in natančna lega pešca ob srečanju.
 trditev: FIZ-SS-1/premo-enakomerno-gibanje#p3-preizkus
-besedilo: »20 + 8{,}57 \approx 28{,}6\,\mathrm{m}$. ✓« -/
+besedilo: »$20 + 1{,}5 \cdot 5{,}71 \approx 20 + 8{,}57 \approx 28{,}6\,\mathrm{m}$. ✓« -/
 theorem p3_preizkus (p : ℝ → ℝ) (hp : Enako p 1.5) (p0 : p 0 = 20) :
     |(20 + 8.57 : ℝ) - 28.6| < 0.05 ∧ |(1.5 * 5.71 : ℝ) - 8.57| ≤ 0.005 ∧ |p (20 / 3.5) - 28.6| < 0.05 := by
   rw [hp.lega, p0]

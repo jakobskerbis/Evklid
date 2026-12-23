@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/KEM-SS-3/karboksilne-kisline-in-derivati.md
-sha256: d590cc75c3cef083f28718c8ec04d600a4c7e8f15683dbe93a29105b12860e3f
+sha256: 39e2a2689fe14cfc7a8ac0dd00d092fe98b80a205125ca9195a2ddecd04c9987
 Model: delec je preslikava elementov v število atomov (z nabojem `q`; R in R1 sta ostanka verige); enačba je urejena, če ohranja atome vsakega elementa in naboj, puščica ⇌ ali → in
 pogoji nad njo niso del modela. Relativne atomske mase so iz lekcije (C 12,01, H 1,008, O 16,00). Mase so v g, množine v mol, molske mase v g/mol, cene v €; enote so izpuščene.
-Znak ≈ in zaokroženi zapis z »=« pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta; verižni računi vzamejo vmesne vrednosti, kot jih zapiše lekcija. Oksidacijsko število
+Znak ≈ in zaokroženi zapisi pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta; verižni računi vzamejo vmesne vrednosti, kot jih zapiše lekcija. Oksidacijsko število
 ogljika je vsota redov vezi do bolj elektronegativnih sosedov (O, N, Cl), zmanjšana za vezi do H.
 Ni v Leanu: da reakcije potečejo in kako hitro, ravnotežje in njegov premik, poskus z izotopom ¹⁸O, vrelišča, vonj, topnost, vodikove vezi, bazičnost amida, vrstni red reaktivnosti,
 poimenovanje, risbe, zgodba, simulacija in vprašanja. Pri amoniaku (vrstica 236) lekcija računa z zaokroženo množino 0,200 mol; brez vmesnega zaokroževanja je izid 3,40 g.
@@ -109,6 +109,12 @@ def KCN : Snov | .K => 1 | .C => 1 | .N => 1 | _ => 0
 /-- CH3CH2CN -/
 def CH3CH2CN : Snov | .C => 3 | .H => 5 | .N => 1 | _ => 0
 
+/-- CH3CH2NH2 -/
+def CH3CH2NH2 : Snov | .C => 2 | .H => 7 | .N => 1 | _ => 0
+
+/-- NH4Br -/
+def NH4Br : Snov | .N => 1 | .H => 4 | .Br => 1 | _ => 0
+
 /-- KBr -/
 def KBr : Snov | .K => 1 | .Br => 1 | _ => 0
 
@@ -198,7 +204,7 @@ besedilo: »$$\mathrm{CH_3COOH + C_2H_5OH \rightleftharpoons CH_3COOC_2H_5 + H_2
 theorem esterifikacija : Urejena [(1, CH3COOH), (1, C2H5OH)] [(1, CH3COOC2H5), (1, H2O)] := by
   (intro e; cases e <;> rfl)
 
-/-- Kislina brez OH in alkohol brez H dasta skupaj ester; OH in H pa vodo.
+/-- Kislina brez OH in alkohol brez H dasta skupaj ester; OH in H pa vodo. Od kod je OH v vodi, bilanca atomov ne določi; to pokaže poskus z ¹⁸O.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#voda-iz-atomov
 besedilo: »Kislina izgubi celo skupino $\mathrm{{-}OH}$, alkohol pa le vodikov atom« -/
 theorem voda_iz_atomov : (∀ e, CH3COOC2H5 e = (CH3COOH e - OH e) + (C2H5OH e - sH e)) ∧ ∀ e, H2O e = OH e + sH e := by
@@ -319,7 +325,7 @@ theorem p1_atomi : (∀ e, CH3CH2COOCH3 e = C4H8O2 e) ∧ CH3CH2COOCH3 .C = 4 �
 
 /-- Molska masa C₄H₈O₂ iz relativnih atomskih mas.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p1-masa
-besedilo: »$M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 = 88{,}10\,\mathrm{g/mol}$.« -/
+besedilo: »$M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 \approx 88{,}10\,\mathrm{g/mol}$.« -/
 theorem p1_masa :
     M C4H8O2 = 4 * 12.01 + 8 * 1.008 + 2 * 16.00 ∧ |M C4H8O2 - 88.10| < 0.005 := by
   refine ⟨?_, ?_⟩ <;> norm_num [abs_lt, M, Ar, C4H8O2]
@@ -348,7 +354,7 @@ example := p2_formula 1 2 2 3 3 1 (1/3) (by norm_num) (by norm_num) (by norm_num
 
 /-- Množina 17,6 g butanojske kisline.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p2-mnozina
-besedilo: »Množina kisline: $n = \dfrac{17{,}6\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} = 0{,}200\,\mathrm{mol}$.« -/
+besedilo: »Množina kisline: $n = \dfrac{17{,}6\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} \approx 0{,}200\,\mathrm{mol}$.« -/
 theorem p2_mnozina (n : ℝ) (h1 : n * 88.10 = 17.6) :
     n = 17.6 / 88.10 ∧ |n - 0.200| < 0.0005 := by
   try norm_num [abs_lt] at h1
@@ -374,7 +380,7 @@ theorem p2_ena_na_ena (a b c d : ℝ) : Ohranitev [(a, C3H7COOH), (b, C2H5OH)] [
 
 /-- Teoretična masa: zapisani zmnožek in zmnožek z nezaokroženo množino sta oba 23,2.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p2-teor
-besedilo: »Teoretična masa: $m_{\mathrm{teor}} = 0{,}200 \cdot 116{,}16 = 23{,}2\,\mathrm{g}$.« -/
+besedilo: »Teoretična masa: $m_{\mathrm{teor}} = 0{,}200 \cdot 116{,}16 \approx 23{,}2\,\mathrm{g}$.« -/
 theorem p2_teor (n : ℝ) (h1 : n * 88.10 = 17.6) :
     |(0.200 * 116.16 : ℝ) - 23.2| < 0.05 ∧ |n * 116.16 - 23.2| < 0.05 := by
   try norm_num [abs_lt] at h1
@@ -386,7 +392,7 @@ example := p2_teor (17.6/88.10) (by norm_num [abs_lt])
 
 /-- Dobljena masa pri izkoristku 0,70.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p2-dobljeno
-besedilo: »$m = 0{,}70 \cdot 23{,}2 = 16{,}2\,\mathrm{g}$« -/
+besedilo: »$m = 0{,}70 \cdot 23{,}2 \approx 16{,}2\,\mathrm{g}$« -/
 theorem p2_dobljeno (n : ℝ) (h1 : n * 88.10 = 17.6) :
     |(0.70 * 23.2 : ℝ) - 16.2| < 0.05 ∧ |0.70 * (n * 116.16) - 16.2| < 0.05 := by
   try norm_num [abs_lt] at h1
@@ -423,7 +429,7 @@ example := p3_formula 1 1 1 1 1 one_ne_zero one_ne_zero
 
 /-- Množina 1000 g etil etanoata.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p3-ester
-besedilo: »Množina estra, ki ga hočemo: $n_{\mathrm{e}} = \dfrac{1000\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} = 11{,}35\,\mathrm{mol}$.« -/
+besedilo: »Množina estra, ki ga hočemo: $n_{\mathrm{e}} = \dfrac{1000\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} \approx 11{,}35\,\mathrm{mol}$.« -/
 theorem p3_ester (n : ℝ) (h1 : n * 88.10 = 1000) :
     n = 1000 / 88.10 ∧ |n - 11.35| < 0.005 := by
   try norm_num [abs_lt] at h1
@@ -435,7 +441,7 @@ example := p3_ester (1000/88.10) (by norm_num [abs_lt])
 
 /-- Kisline je treba več: iz 11,35 = 0,65·n sledi n = 17,46.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p3-kislina
-besedilo: »Le $65\,\%$ kisline postane ester, zato je kisline treba *več*, delimo z izkoristkom: $n_{\mathrm{k}} = \dfrac{11{,}35}{0{,}65} = 17{,}46\,\mathrm{mol}$.« -/
+besedilo: »Le $65\,\%$ kisline postane ester, zato je kisline treba *več*, delimo z izkoristkom: $n_{\mathrm{k}} = \dfrac{11{,}35}{0{,}65} \approx 17{,}46\,\mathrm{mol}$.« -/
 theorem p3_kislina (n : ℝ) (h1 : 0.65 * n = 11.35) :
     n = 11.35 / 0.65 ∧ |n - 17.46| < 0.005 ∧ 11.35 < n := by
   try norm_num [abs_lt] at h1
@@ -447,7 +453,7 @@ example := p3_kislina (11.35/0.65) (by norm_num [abs_lt])
 
 /-- Masa kisline in zaokrožitev na 1,05 kg.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p3-masa
-besedilo: »Masa kisline: $m_{\mathrm{k}} = 17{,}46 \cdot 60{,}05 = 1048\,\mathrm{g}$, kar je približno $1{,}05\,\mathrm{kg}$.« -/
+besedilo: »Masa kisline: $m_{\mathrm{k}} = 17{,}46 \cdot 60{,}05 \approx 1048\,\mathrm{g}$, kar je približno $1{,}05\,\mathrm{kg}$.« -/
 theorem p3_masa :
     |(17.46 * 60.05 : ℝ) - 1048| < 0.5 ∧ |(17.46 * 60.05 / 1000 : ℝ) - 1.05| < 0.005 := by
   refine ⟨?_, ?_⟩ <;> norm_num [abs_lt]
@@ -492,7 +498,7 @@ theorem p4_enacba (a b c d : ℝ) : Ohranitev [(a, CH3CONH2), (b, NaOH)] [(c, CH
 
 /-- Množina 11,8 g etanamida.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p4-mnozina
-besedilo: »Množina amida: $n = \dfrac{11{,}8\,\mathrm{g}}{59{,}07\,\mathrm{g/mol}} = 0{,}200\,\mathrm{mol}$.« -/
+besedilo: »Množina amida: $n = \dfrac{11{,}8\,\mathrm{g}}{59{,}07\,\mathrm{g/mol}} \approx 0{,}200\,\mathrm{mol}$.« -/
 theorem p4_mnozina (n : ℝ) (h1 : n * 59.07 = 11.8) :
     n = 11.8 / 59.07 ∧ |n - 0.200| < 0.0005 := by
   try norm_num [abs_lt] at h1
@@ -514,7 +520,7 @@ example := p4_amoniak 0.200 0.200 0.200 0.200 rfl (by intro e; cases e <;> norm_
 
 /-- Masa amoniaka iz zaokrožene množine 0,200 mol.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#p4-masa
-besedilo: »$m = 0{,}200\,\mathrm{mol} \cdot 17{,}03\,\mathrm{g/mol} = 3{,}41\,\mathrm{g}$« -/
+besedilo: »$m = 0{,}200\,\mathrm{mol} \cdot 17{,}03\,\mathrm{g/mol} \approx 3{,}41\,\mathrm{g}$« -/
 theorem p4_masa :
     |(0.200 * 17.03 : ℝ) - 3.41| < 0.005 := by
   norm_num [abs_lt]
@@ -580,7 +586,7 @@ theorem korak_razmerje (a b c d : ℝ) : Ohranitev [(a, CH3COOH), (b, C2H5OH)] [
 
 /-- Množina 30 g etanojske kisline.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#korak-mnozina
-besedilo: »Množina kisline: $n = \dfrac{30\,\mathrm{g}}{60{,}05\,\mathrm{g/mol}} = 0{,}500\,\mathrm{mol}$.« -/
+besedilo: »Množina kisline: $n = \dfrac{30\,\mathrm{g}}{60{,}05\,\mathrm{g/mol}} \approx 0{,}500\,\mathrm{mol}$.« -/
 theorem korak_mnozina (n : ℝ) (h1 : n * 60.05 = 30) :
     n = 30 / 60.05 ∧ |n - 0.500| < 0.0005 := by
   try norm_num [abs_lt] at h1
@@ -654,7 +660,7 @@ example := kviz_166.2 1 2 (by norm_num) (by norm_num)
 
 /-- Izkoristek iz mase kisline in dobljene mase estra; tudi brez vmesnega zaokroževanja 0,60.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#kviz-izkoristek
-besedilo: »$n = \dfrac{6{,}0}{60{,}05} = 0{,}100\,\mathrm{mol}$, $m_{\mathrm{teor}} = 0{,}100 \cdot 88{,}10 = 8{,}81\,\mathrm{g}$, $\eta = \dfrac{5{,}3}{8{,}81} = 0{,}60$, torej $60\,\%$.« -/
+besedilo: »$n = \dfrac{6{,}0}{60{,}05} \approx 0{,}100\,\mathrm{mol}$, $m_{\mathrm{teor}} = 0{,}100 \cdot 88{,}10 = 8{,}81\,\mathrm{g}$, $\eta = \dfrac{5{,}3}{8{,}81} \approx 0{,}60$, torej $60\,\%$.« -/
 theorem kviz_izkoristek (n : ℝ) (h1 : n * 60.05 = 6.0) :
     |n - 0.100| < 0.0005 ∧ (0.100 * 88.10 : ℝ) = 8.81 ∧ |(5.3 / 8.81 : ℝ) - 0.60| < 0.005 ∧ |5.3 / (n * 88.10) - 0.60| < 0.005 := by
   try norm_num [abs_lt] at h1
@@ -680,7 +686,7 @@ theorem kviz_deljeno :
 
 /-- Masa metil etanoata pri izkoristku 0,80; tudi brez vmesnega zaokroževanja 2,96.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#kviz-metil
-besedilo: »$n = \dfrac{3{,}0}{60{,}05}\,\mathrm{mol} = 0{,}0500\,\mathrm{mol}$, $m_\mathrm{teor} = 0{,}0500 \cdot 74{,}08\,\mathrm{g} = 3{,}70\,\mathrm{g}$, $m = 0{,}80 \cdot 3{,}70\,\mathrm{g} = 2{,}96\,\mathrm{g}$.« -/
+besedilo: »$n = \dfrac{3{,}0}{60{,}05}\,\mathrm{mol} \approx 0{,}0500\,\mathrm{mol}$, $m_\mathrm{teor} = 0{,}0500 \cdot 74{,}08\,\mathrm{g} \approx 3{,}70\,\mathrm{g}$, $m = 0{,}80 \cdot 3{,}70\,\mathrm{g} = 2{,}96\,\mathrm{g}$.« -/
 theorem kviz_metil (n : ℝ) (h1 : n * 60.05 = 3.0) :
     |n - 0.0500| < 0.00005 ∧ |(0.0500 * 74.08 : ℝ) - 3.70| < 0.005 ∧ (0.80 * 3.70 : ℝ) = 2.96 ∧ |0.80 * (n * 74.08) - 2.96| < 0.005 := by
   try norm_num [abs_lt] at h1
@@ -730,11 +736,12 @@ trditev: KEM-SS-3/karboksilne-kisline-in-derivati#kviz-dva-c
 besedilo: »etanojska kislina z dvema ogljikoma. Propanojska kislina jih ima tri« -/
 theorem kviz_dva_c : CH3COOH .C = 2 ∧ CH3CH2COOH .C = 3 := by decide
 
-/-- Bromoetan s KCN da propannitril, hidroliza pa propanojsko kislino.
+/-- Bromoetan z amoniakom da etanamin, ki ima dva ogljika kot bromoetan; prava pot čez propannitril (KCN, nato hidroliza) da propanojsko kislino.
 trditev: KEM-SS-3/karboksilne-kisline-in-derivati#kviz-kcn
 besedilo: »Amoniak z bromoetanom da amin, ne amida. Veriga ostane dvoogljična.« -/
-theorem kviz_kcn : Urejena [(1, CH3CH2Br), (1, KCN)] [(1, CH3CH2CN), (1, KBr)] ∧
+theorem kviz_kcn : Urejena [(1, CH3CH2Br), (2, NH3)] [(1, CH3CH2NH2), (1, NH4Br)] ∧ CH3CH2NH2 .C = 2 ∧ CH3CH2Br .C = 2 ∧
+    Urejena [(1, CH3CH2Br), (1, KCN)] [(1, CH3CH2CN), (1, KBr)] ∧
     Urejena [(1, CH3CH2CN), (2, H2O), (1, sHp)] [(1, CH3CH2COOH), (1, NH4p)] := by
-  refine ⟨?_, ?_⟩ <;> (intro e; cases e <;> rfl)
+  refine ⟨?_, rfl, rfl, ?_, ?_⟩ <;> (intro e; cases e <;> rfl)
 
 end Evklid.Lekcije.KEM_SS_3.KarboksilneKislineInDerivati

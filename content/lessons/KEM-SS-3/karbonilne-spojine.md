@@ -37,7 +37,7 @@ opis: Strukturna formula propanona. Veriga CH₃ – C – CH₃; na srednji ogl
 CH3 – C – CH3
 :::
 
-Obe molekuli imata formulo $\mathrm{C_3H_6O}$. Sta **funkcionalna izomera**: imata enako formulo, a različno funkcionalno skupino, zato spadata v različni skupini spojin. Splošna formula nasičenih aldehidov in ketonov je $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$.
+Obe molekuli imata formulo $\mathrm{C_3H_6O}$. Sta **funkcionalna izomera**: imata enako formulo, a različno funkcionalno skupino, zato spadata v različni skupini spojin. Splošna formula nasičenih aldehidov in ketonov brez obročev je $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$.
 
 *Hitri preizkus:* ali obstaja keton z dvema atomoma C? *(Ne. Karbonilni ogljik potrebuje dva soseda C, zato ima najmanjši keton tri atome C.)*
 

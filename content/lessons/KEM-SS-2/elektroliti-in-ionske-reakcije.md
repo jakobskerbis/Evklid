@@ -69,7 +69,7 @@ Zmešaš raztopini $\mathrm{K_2SO_4}$ in $\mathrm{NaNO_3}$. Napovej, ali nastane
 Ne. Novi kombinaciji sta $\mathrm{KNO_3}$ in $\mathrm{Na_2SO_4}$, obe topni (nitrati in soli natrija so vedno topni). Ne nastane niti plin niti voda, zato reakcije ni.
 :::
 
-**Blok 5: imena kislin in soli.** Pri **oksokislinah** (kislinah s kisikom) rimska številka v imenu (oksidacijsko število osrednjega atoma) loči kisline istega elementa: večja številka pomeni več kisikovih atomov. Anion kisline z več kisikovimi atomi ima končnico **-at**, anion kisline z enim kisikom manj pa **-it**.
+**Blok 5: imena kislin in soli.** Pri **oksokislinah** (kislinah s kisikom) rimska številka v imenu (oksidacijsko število osrednjega atoma) loči kisline istega elementa: večja številka pomeni pri enakem številu vodikovih atomov več kisikovih. Anion kisline z več kisikovimi atomi ima končnico **-at**, anion kisline z enim kisikom manj pa **-it**.
 
 | kislina | ime | anion |
 |---|---|---|
@@ -194,7 +194,7 @@ $n = c \cdot V$; omejitveni reaktant; $m = n \cdot M$
 4. Sulfidnih ionov je manj, zato so omejitveni reaktant: nastane $0{,}00450\,\mathrm{mol}$ $\mathrm{FeS}$.
 5. Masa oborine:
 
-   $$m = 0{,}00450 \cdot 87{,}91 = 0{,}396\,\mathrm{g}$$
+   $$m = 0{,}00450 \cdot 87{,}91 \approx 0{,}396\,\mathrm{g}$$
 6. Odgovor: nastane $0{,}396\,\mathrm{g}$ oborine $\mathrm{FeS}$; $0{,}00050\,\mathrm{mol}$ ionov $\mathrm{Fe^{2+}}$ ostane v raztopini.
 
 ### Primer 3: srebro iz starih telefonov
@@ -215,7 +215,7 @@ $n = \dfrac{m}{M}$, $c = \dfrac{n}{V}$, $\gamma = c \cdot M$
 
    $$n(\mathrm{AgCl}) = \frac{0{,}860}{143{,}32}$$
 
-   $$n(\mathrm{AgCl}) = 0{,}00600\,\mathrm{mol}$$
+   $$n(\mathrm{AgCl}) \approx 0{,}00600\,\mathrm{mol}$$
 3. Koncentracija v vzorcu:
 
    $$c(\mathrm{Ag^+}) = \frac{0{,}00600}{0{,}250}$$
@@ -225,7 +225,7 @@ $n = \dfrac{m}{M}$, $c = \dfrac{n}{V}$, $\gamma = c \cdot M$
 
    $$\gamma(\mathrm{Ag}) = 0{,}0240 \cdot 107{,}87$$
 
-   $$\gamma(\mathrm{Ag}) = 2{,}59\,\mathrm{g/L}$$
+   $$\gamma(\mathrm{Ag}) \approx 2{,}59\,\mathrm{g/L}$$
 5. Odgovor: $c(\mathrm{Ag^+}) = 0{,}0240\,\mathrm{mol/L}$; v litru raztopine je $2{,}59\,\mathrm{g}$ srebra.
 
 ### Primer 4 – zdaj ti: gnojilo v hladilni vrečki
@@ -311,11 +311,11 @@ Kako bazična je raztopina soli, pove $K_\mathrm{b}$ aniona. Za konjugirani par 
 
 $$K_\mathrm{a} \cdot K_\mathrm{b} = K_\mathrm{w}$$
 
-$K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$ je ionski produkt vode. Ocetna kislina ima $K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, zato ima acetatni ion $K_\mathrm{b} = 5{,}6 \cdot 10^{-10}$. Za raztopino $\mathrm{CH_3COONa}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ dobimo kot pri šibki bazi $[\mathrm{OH^-}] = \sqrt{K_\mathrm{b} \cdot c} = 7{,}5 \cdot 10^{-6}\,\mathrm{mol/L}$ in pH $8{,}87$.
+$K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$ je ionski produkt vode. Ocetna kislina ima $K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, zato ima acetatni ion $K_\mathrm{b} \approx 5{,}6 \cdot 10^{-10}$. Za raztopino $\mathrm{CH_3COONa}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ dobimo kot pri šibki bazi $[\mathrm{OH^-}] \approx \sqrt{K_\mathrm{b} \cdot c} \approx 7{,}5 \cdot 10^{-6}\,\mathrm{mol/L}$ in pH okoli $8{,}9$.
 
-Hidrogenkarbonatni ion ima kot kislina $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato je karbonatni ion precej močnejša baza: $K_\mathrm{b} = 2{,}1 \cdot 10^{-4}$. Raztopina $\mathrm{Na_2CO_3}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ ima pH okoli $11{,}7$.
+Hidrogenkarbonatni ion ima kot kislina $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato je karbonatni ion precej močnejša baza: $K_\mathrm{b} \approx 2{,}1 \cdot 10^{-4}$. Raztopina $\mathrm{Na_2CO_3}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ ima pH okoli $11{,}7$.
 
-Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}5 \cdot 10^{-7}$, torej $K_\mathrm{b} = 2{,}2 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.
+Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}5 \cdot 10^{-7}$, torej $K_\mathrm{b} \approx 2{,}2 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.
 
 ## Preveri se
 
@@ -333,7 +333,7 @@ Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\math
 = 1,43 g | 0,01
 ~ 0,717 | Spregledal si indeks: vsaka formulska enota $\mathrm{CaCl_2}$ da dva iona $\mathrm{Cl^-}$.
 ~ 0,555 | To je masa $\mathrm{CaCl_2}$ v raztopini, ne masa oborine $\mathrm{AgCl}$.
-> $n(\mathrm{CaCl_2}) = 0{,}250 \cdot 0{,}0200 = 0{,}00500\,\mathrm{mol}$, $n(\mathrm{Cl^-}) = 0{,}0100\,\mathrm{mol} = n(\mathrm{AgCl})$, $m = 0{,}0100 \cdot 143{,}32 = 1{,}43\,\mathrm{g}$.
+> $n(\mathrm{CaCl_2}) = 0{,}250 \cdot 0{,}0200 = 0{,}00500\,\mathrm{mol}$, $n(\mathrm{Cl^-}) = 0{,}0100\,\mathrm{mol} = n(\mathrm{AgCl})$, $m = 0{,}0100 \cdot 143{,}32 \approx 1{,}43\,\mathrm{g}$.
 
 ? Dijak je zapisal reakcijo marmorja ($\mathrm{CaCO_3}$) s klorovodikovo kislino:
 **1. korak:**
@@ -471,7 +471,7 @@ vrednost: 0.00600/0.250 | 0.0240
 vrednost: 0.0240*107.87 | 2.59
 vrednost: 2*0.250*0.0200*143.32 | 1.43
 vrednost: 1.0*10^-14/(1.8*10^-5) | 5.6*10^-10
-vrednost: 14+log(sqrt(5.6*10^-10*0.10),10) | 8.87
+vrednost: 14+log(sqrt(5.6*10^-10*0.10),10) | 8.9
 vrednost: 1.0*10^-14/(4.7*10^-11) | 2.1*10^-4
 vrednost: 1.0*10^-14/(4.5*10^-7) | 2.2*10^-8
 vrednost: 14+log(sqrt(2.1*10^-4*0.10),10) | 11.7

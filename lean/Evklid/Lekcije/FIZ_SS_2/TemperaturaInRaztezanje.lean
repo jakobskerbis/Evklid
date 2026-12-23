@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-2/temperatura-in-raztezanje.md
-sha256: 991ca5ee4a8ae62745ced2060851d0a9f61b47b36a30fd02b873de5be0383f94
+sha256: 49763e3dba1a0191194be0cb053252be3e6274d52f83fbf05b25a4873ab70f2d
 Model: količine so realna števila, enote so izpuščene; osnovne enote SI, `mm`, `cm` sta faktorja (v metrih), prostornine so
 v enoti, ki jo pove docstring (mm³, cm³, L; enota se krajša). `Raz k x d` = k·x·d je raztezek (α, L₀, ΔT ali β, V₀, ΔT);
 obrazec je izpeljan iz sorazmernosti, ki jo lekcija povzame iz meritev. Telo se v vse smeri raztegne za isti faktor 1 + αΔT

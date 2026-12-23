@@ -2,7 +2,8 @@
 vir: content/lessons/FIZ-OS-8/sestavljanje-sil-in-ravnovesje.md
 sha256: 52e97eb2e1ce962ec403fca2153a8a9c4f548f502ec28003d8ca34dad1f75d3c
 Model: količine so realna števila v osnovnih enotah SI, enota je faktor (N = kg = 1, gram = kg/1000), g₀ = 9,81 N/kg.
-Sili na isti premici sta realni števili s predznakom (izbrana smer je +), rezultanta je njuna vsota. Sili v ravnini sta
+Sili na isti premici sta realni števili s predznakom (izbrana smer je +), rezultanta je njuna vsota;
+pri silah, zapisanih kot števila s predznakom, je skupna premica predpostavka. Sili v ravnini sta
 vektorja v ℝ² (`Sila`), velikost je evklidska norma, rezultanta je vsota vektorjev (zakon o paralelogramu sil, privzet);
 `sila F θ` ima velikost |F| in smer θ. Risba v merilu: puščica je sila, pomnožena z merilom. Telo miruje ali se giblje
 enakomerno, kadar je rezultanta 0 (1. Newtonov zakon); pri togem telesu mora biti 0 tudi vsota navorov (`navor`, prijemališče
@@ -351,16 +352,18 @@ theorem coln_3 : ‖(!₂[40 * N, 0] : Sila) + !₂[0, 30 * N]‖ = 5 * (10 * N)
     by norm_num [N, kg, gram, g₀], ?_⟩
   rw [show (40 : ℝ) ^ 2 + 30 ^ 2 = 50 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
-/-- Primer 3, 4. korak: vrv s silo V drži čoln v miru natanko, ko je V = −R (enako velika, nasprotna).
+/-- Primer 3, 4. korak: rezultanta R ≠ 0 v r₁ in sila vrvi V v r₂ sta v ravnovesju (vsota sil in navorov 0) natanko, ko je V = −R in
+prijemališči ležita na isti premici s smerjo R; sili sta tedaj enako veliki.
 trditev: FIZ-OS-8/sestavljanje-sil-in-ravnovesje#coln-4
 besedilo: »Da bi čoln miroval, mora vrv z rezultanto tvoriti ravnovesje dveh sil: enako velika, nasprotna, na isti premici.« -/
-theorem coln_4 (R V : Sila) : R + V = 0 ↔ (V = -R ∧ ‖V‖ = ‖R‖ ∧ ∃ t : ℝ, V = t • R) := by
-  constructor
-  · intro h
-    have e : V = -R := (neg_eq_of_add_eq_zero_right h).symm
-    exact ⟨e, by rw [e, norm_neg], -1, by rw [e, neg_smul, one_smul]⟩
-  · rintro ⟨h, -⟩
-    rw [h, add_neg_cancel]
+theorem coln_4 (R V r₁ r₂ : Sila) (hR : R ≠ 0) :
+    ((R + V = 0 ∧ navor r₁ R + navor r₂ V = 0) ↔ (V = -R ∧ ∃ t : ℝ, r₂ = r₁ + t • R)) ∧
+      (R + V = 0 ↔ V = -R) ∧ (R + V = 0 → ‖V‖ = ‖R‖) := by
+  have e : R + V = 0 → V = -R := fun h => (neg_eq_of_add_eq_zero_right h).symm
+  exact ⟨ravnovesje_dveh r₁ r₂ R V hR, ⟨e, fun h => by rw [h, add_neg_cancel]⟩, fun h => by rw [e h, norm_neg]⟩
+
+example := (coln_4 (!₂[40, 30]) (-!₂[40, 30]) 0 (!₂[40, 30]) (fun h => by
+  have := congrArg (fun v : Sila => v 0) h; norm_num at this)).1.mpr ⟨rfl, 1, by simp⟩
 
 /-- Primer 3, odgovor: sila vrvi ima velikost 50 N in obe komponenti negativni (nazaj in gorvodno).
 trditev: FIZ-OS-8/sestavljanje-sil-in-ravnovesje#coln-5
@@ -368,9 +371,9 @@ besedilo: »Odgovor: rezultanta je $50\,\mathrm{N}$, poševno čez reko in dolvo
 theorem coln_5 (V : Sila) (mir : (!₂[40 * N, 0] : Sila) + !₂[0, 30 * N] + V = 0) :
     ‖(!₂[40 * N, 0] : Sila) + !₂[0, 30 * N]‖ = 50 * N ∧ ‖V‖ = 50 * N ∧
     V = -((!₂[40 * N, 0] : Sila) + !₂[0, 30 * N]) ∧ V 0 < 0 ∧ V 1 < 0 := by
-  have h := (coln_4 _ V).mp mir
+  have h : V = -((!₂[40 * N, 0] : Sila) + !₂[0, 30 * N]) := (neg_eq_of_add_eq_zero_right mir).symm
   have e := coln_3.1.trans coln_3.2.1
-  refine ⟨e, h.2.1.trans e, h.1, ?_, ?_⟩ <;> rw [h.1] <;> norm_num [N, kg, gram, g₀]
+  refine ⟨e, by rw [h, norm_neg, e], h, ?_, ?_⟩ <;> rw [h] <;> norm_num [N, kg, gram, g₀]
 
 example := coln_5 _ (add_neg_cancel _)
 

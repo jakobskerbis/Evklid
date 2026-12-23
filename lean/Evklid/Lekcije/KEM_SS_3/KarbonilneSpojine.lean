@@ -1,10 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-3/karbonilne-spojine.md
-sha256: 9f7ecdf77af348211f2b98ba9c3b462149ad74eea344cd0d762210ab2f5fd17a
+sha256: 64ba643dcf7f2ce37ce09488c3f758fc3aea9bb5a33993101cd44945565ae3b3
 Model: delec ali skupina je preslikava elementov v število atomov (z nabojem `q`; R in R1 sta ostanka verige, Nu poljuben nukleofil, [O] atom kisika iz oksidanta); enačba je urejena, če
 ohranja atome in naboj, pogoji nad njo niso del modela. Nasičena alkilna skupina s k ogljiki je CₖH₂ₖ₊₁. Mase so v g, množine v mol, molske mase (podatki lekcije) v g/mol; enote so izpuščene.
 Ni v Leanu: da reakcije potečejo, preskusa (barve, oborina, ogledalo), vrelišča, medmolekulske sile, topnost, polarnost in reaktivnost, definicije aldehida in ketona, poimenovanje,
-sklepanje o epruveti (primer 3, razen formule Y), oblika molekul, risbe, prispodoba, simulacija in vprašanja.
+sklepanje o epruveti (primer 3, razen formule Y), oblika molekul, na kateri atom se skupina veže in preureditev enola (dokazano je
+le, da enačba ohranja atome), risbe, prispodoba, simulacija in vprašanja.
 -/
 module
 
@@ -216,7 +217,7 @@ theorem izomera : (∀ e, CH3CH2CHO e = C3H6O e) ∧ ∀ e, CH3COCH3 e = C3H6O e
 
 /-- Aldehid iz alkila s k ogljiki in skupine CHO ter keton iz dveh alkilov in skupine CO imata sestavo CₙH₂ₙO.
 trditev: KEM-SS-3/karbonilne-spojine#splosna-formula
-besedilo: »Splošna formula nasičenih aldehidov in ketonov je $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$« -/
+besedilo: »Splošna formula nasičenih aldehidov in ketonov brez obročev je $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$« -/
 theorem splosna_formula : (∀ k e, alkil k e + CHO e = karb (k + 1) e) ∧ ∀ k l e, alkil k e + CO e + alkil l e = karb (k + l + 1) e := by
   refine ⟨fun k e => ?_, fun k l e => ?_⟩ <;> cases e <;> simp [alkil, karb, CHO, CO] <;> omega
 

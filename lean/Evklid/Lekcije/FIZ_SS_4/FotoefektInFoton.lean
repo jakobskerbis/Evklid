@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/fotoefekt-in-foton.md
-sha256: d849d24c83ce728d364f83e40bb40251009af81dccab6916daa05f66a90dc68e
+sha256: 3ca8a450a34296dcffc8c09d20703f18406ec4213def5aa88a72e2dd09a32dd5
 Model: količine so realna števila v osnovnih enotah SI ali v eV in nm, kjer piše; konstante `h0`, `c0`, `eV`, `e0` so vrednosti iz lekcije. Foton ima energijo hν (privzeto), za
 svetlobo velja c = λν. En elektron dobi energijo enega samega fotona (privzeto); energijska bilanca je W_f = A_i + K + izguba, K ≥ 0, izguba ≥ 0. `Kin W A` je množica kinetičnih
 energij K, ki jih ta bilanca dovoli: fotoefekt je mogoč natanko tedaj, ko ni prazna, največja kinetična energija je njen največji element. Jakost je moč P, število fotonov v
@@ -259,20 +259,20 @@ theorem primer1_metri : 254 * nm = 2.54 * 10 ^ (-7 : ℤ) := by unfold nm; norm_
 
 /-- Primer 1, korak 2: zmnožek hc (na tri mesta).
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer1-hc
-besedilo: »Zmnožek $hc = 6{,}63\cdot10^{-34} \cdot 3{,}00\cdot10^{8} = 1{,}99\cdot10^{-25}$, v enotah $\mathrm{J\,m}$.« -/
+besedilo: »Zmnožek $hc = 6{,}63\cdot10^{-34} \cdot 3{,}00\cdot10^{8} \approx 1{,}99\cdot10^{-25}$, v enotah $\mathrm{J\,m}$.« -/
 theorem primer1_hc : h0 * c0 = 6.63 * 10 ^ (-34 : ℤ) * (3.00 * 10 ^ 8) ∧ |h0 * c0 - 1.99 * 10 ^ (-25 : ℤ)| < 0.005 * 10 ^ (-25 : ℤ) := by
   rw [abs_lt]; unfold h0 c0; norm_num
 
 /-- Primer 1, korak 3: energija v J (na tri mesta), z zaokroženim in z natančnim zmnožkom.
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer1-jouli
-besedilo: »Delimo z valovno dolžino: $W_f = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{2{,}54\cdot10^{-7}\,\mathrm{m}} = 7{,}83\cdot10^{-19}\,\mathrm{J}$.« -/
+besedilo: »Delimo z valovno dolžino: $W_f = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{2{,}54\cdot10^{-7}\,\mathrm{m}} \approx 7{,}83\cdot10^{-19}\,\mathrm{J}$.« -/
 theorem primer1_jouli : |1.99 * 10 ^ (-25 : ℤ) / (2.54 * 10 ^ (-7 : ℤ)) - 7.83 * 10 ^ (-19 : ℤ)| < (0.005 * 10 ^ (-19 : ℤ) : ℝ) ∧
     |Wf (254 * nm) - 7.83 * 10 ^ (-19 : ℤ)| < 0.005 * 10 ^ (-19 : ℤ) := by
   simp only [abs_lt]; unfold Wf h0 c0 nm; norm_num
 
 /-- Primer 1, korak 4: energija v eV (na stotinko), iz zaokrožene in iz nezaokrožene energije.
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer1-elektronvolti
-besedilo: »V elektronvoltih, ker so ti priročnejši: $\dfrac{7{,}83\cdot10^{-19}\,\mathrm{J}}{1{,}60\cdot10^{-19}\,\mathrm{J/eV}} = 4{,}89\,\mathrm{eV}$.« -/
+besedilo: »V elektronvoltih, ker so ti priročnejši: $\dfrac{7{,}83\cdot10^{-19}\,\mathrm{J}}{1{,}60\cdot10^{-19}\,\mathrm{J/eV}} \approx 4{,}89\,\mathrm{eV}$.« -/
 theorem primer1_elektronvolti : |7.83 * 10 ^ (-19 : ℤ) / eV - 4.89| < 0.005 ∧ |Wf (254 * nm) / eV - 4.89| < 0.005 := by
   simp only [abs_lt]; unfold Wf h0 c0 nm eV; norm_num
 
@@ -301,21 +301,21 @@ example := primer2_frekvenca _ rfl
 
 /-- Primer 2, korak 2: energija fotona v J (na tri mesta).
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer2-jouli
-besedilo: »Energija fotona: $W_f = 6{,}63\cdot10^{-34} \cdot 2{,}45\cdot10^{9} = 1{,}62\cdot10^{-24}$, torej $1{,}62\cdot10^{-24}\,\mathrm{J}$.« -/
+besedilo: »Energija fotona: $W_f = 6{,}63\cdot10^{-34} \cdot 2{,}45\cdot10^{9} \approx 1{,}62\cdot10^{-24}$, torej $1{,}62\cdot10^{-24}\,\mathrm{J}$.« -/
 theorem primer2_jouli : h0 * (2.45 * 10 ^ 9) = 6.63 * 10 ^ (-34 : ℤ) * (2.45 * 10 ^ 9) ∧
     |h0 * (2.45 * 10 ^ 9) - 1.62 * 10 ^ (-24 : ℤ)| < 0.005 * 10 ^ (-24 : ℤ) := by
   rw [abs_lt]; unfold h0; norm_num
 
 /-- Primer 2, korak 3: z zaokroženo energijo 1,62·10⁻²⁴ J dobimo 1,01·10⁻⁵ eV (na tri mesta; brez vmesnega zaokroževanja je 1,015·10⁻⁵), torej okoli 0,00001 eV.
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer2-elektronvolti
-besedilo: »V elektronvoltih: $\dfrac{1{,}62\cdot10^{-24}}{1{,}60\cdot10^{-19}} = 1{,}01\cdot10^{-5}$, torej okoli $0{,}00001\,\mathrm{eV}$.« -/
+besedilo: »V elektronvoltih: $\dfrac{1{,}62\cdot10^{-24}}{1{,}60\cdot10^{-19}} \approx 1{,}01\cdot10^{-5}$, torej okoli $0{,}00001\,\mathrm{eV}$.« -/
 theorem primer2_elektronvolti : |1.62 * 10 ^ (-24 : ℤ) / eV - 1.01 * 10 ^ (-5 : ℤ)| < 0.005 * 10 ^ (-5 : ℤ) ∧
     |h0 * (2.45 * 10 ^ 9) / eV - 1.015 * 10 ^ (-5 : ℤ)| < 0.0005 * 10 ^ (-5 : ℤ) ∧ |h0 * (2.45 * 10 ^ 9) / eV - 0.00001| < 0.000001 := by
   simp only [abs_lt]; unfold h0 eV; norm_num
 
 /-- Primer 2, korak 4: energija 800 W · 1 s = 800 J; z zaokroženo energijo fotona je N = 4,94·10²⁶ (na tri mesta).
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer2-stevilo
-besedilo: »V eni sekundi pečica izseva $800\,\mathrm{J}$ energije, zato je fotonov $N = \dfrac{800}{1{,}62\cdot10^{-24}} = 4{,}94\cdot10^{26}$.« -/
+besedilo: »V eni sekundi pečica izseva $800\,\mathrm{J}$ energije, zato je fotonov $N = \dfrac{800}{1{,}62\cdot10^{-24}} \approx 4{,}94\cdot10^{26}$.« -/
 theorem primer2_stevilo : (800 * 1 : ℝ) = 800 ∧ |(800 : ℝ) / (1.62 * 10 ^ (-24 : ℤ)) - 4.94 * 10 ^ 26| < 0.005 * 10 ^ 26 := by
   rw [abs_lt]; norm_num
 
@@ -353,7 +353,7 @@ theorem primer3_jouli : 4.3 * eV = 4.3 * (1.60 * 10 ^ (-19 : ℤ)) ∧ 4.3 * eV 
 
 /-- Primer 3, korak 2: mejna valovna dolžina 289 nm (na celo), z zaokroženim in z natančnim hc.
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer3-meja
-besedilo: »Mejna valovna dolžina: $\lambda_m = \dfrac{1{,}99\cdot10^{-25}}{6{,}88\cdot10^{-19}} = 2{,}89\cdot10^{-7}$, torej $289\,\mathrm{nm}$.« -/
+besedilo: »Mejna valovna dolžina: $\lambda_m = \dfrac{1{,}99\cdot10^{-25}}{6{,}88\cdot10^{-19}} \approx 2{,}89\cdot10^{-7}$, torej $289\,\mathrm{nm}$.« -/
 theorem primer3_meja : |1.99 * 10 ^ (-25 : ℤ) / (6.88 * 10 ^ (-19 : ℤ)) - 2.89 * 10 ^ (-7 : ℤ)| < (0.005 * 10 ^ (-7 : ℤ) : ℝ) ∧
     2.89 * 10 ^ (-7 : ℤ) = 289 * nm ∧ |h0 * c0 / (4.3 * eV) - 289 * nm| < 0.5 * nm := by
   simp only [abs_lt]; unfold h0 c0 eV nm; norm_num
@@ -386,7 +386,7 @@ theorem primer3_svetilka : (254 : ℝ) < 289 ∧ 254 * nm < h0 * c0 / (4.3 * eV)
 /-- Primer 3 (premisli): 4,89 − 4,3 = 0,59 natanko; v joulih 9,4·10⁻²⁰ (na dve mesti); mejna valovna dolžina 289 nm (na celo). Z nezaokroženo energijo fotona je W_k prav tako
 0,59 eV na stotinko.
 trditev: FIZ-SS-4/fotoefekt-in-foton#primer3-kineticna
-besedilo: »$W_k = 4{,}89\,\mathrm{eV} - 4{,}3\,\mathrm{eV} = 0{,}59\,\mathrm{eV}$, kar je $0{,}59 \cdot 1{,}60\cdot10^{-19}\,\mathrm{J} = 9{,}4\cdot10^{-20}\,\mathrm{J}$. Odgovor: mejna valovna dolžina je $289\,\mathrm{nm}$, izbiti elektroni imajo največ $0{,}59\,\mathrm{eV}$ kinetične energije.« -/
+besedilo: »$W_k = 4{,}89\,\mathrm{eV} - 4{,}3\,\mathrm{eV} = 0{,}59\,\mathrm{eV}$, kar je $0{,}59 \cdot 1{,}60\cdot10^{-19}\,\mathrm{J} \approx 9{,}4\cdot10^{-20}\,\mathrm{J}$. Odgovor: mejna valovna dolžina je $289\,\mathrm{nm}$, izbiti elektroni imajo največ $0{,}59\,\mathrm{eV}$ kinetične energije.« -/
 theorem primer3_kineticna : (4.89 - 4.3 : ℝ) = 0.59 ∧ IsGreatest (Kin 4.89 4.3) 0.59 ∧ |0.59 * eV - 9.4 * 10 ^ (-20 : ℤ)| < 0.05 * 10 ^ (-20 : ℤ) ∧
     |h0 * c0 / (4.3 * eV) - 289 * nm| < 0.5 * nm ∧ |Wf (254 * nm) / eV - 4.3 - 0.59| < 0.005 := by
   refine ⟨by norm_num, ?_, by rw [abs_lt]; unfold eV; norm_num, primer3_meja.2.2, by rw [abs_lt]; unfold Wf h0 c0 eV nm; norm_num⟩
@@ -570,7 +570,7 @@ theorem kviz_jouli : |Wf (450 * nm) - 4.42 * 10 ^ (-19 : ℤ)| < 0.005 * 10 ^ (-
 
 /-- Kviz 2: energija modrega fotona na tri mesta.
 trditev: FIZ-SS-4/fotoefekt-in-foton#kviz-modra-lucka
-besedilo: »$W_f = \dfrac{hc}{\lambda} = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{4{,}50\cdot10^{-7}\,\mathrm{m}} = 4{,}42\cdot10^{-19}\,\mathrm{J} = 2{,}76\,\mathrm{eV}$.« -/
+besedilo: »$W_f = \dfrac{hc}{\lambda} = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{4{,}50\cdot10^{-7}\,\mathrm{m}} \approx 4{,}42\cdot10^{-19}\,\mathrm{J} \approx 2{,}76\,\mathrm{eV}$.« -/
 theorem kviz_modra_lucka : 450 * nm = 4.50 * 10 ^ (-7 : ℤ) ∧ |1.99 * 10 ^ (-25 : ℤ) / (4.50 * 10 ^ (-7 : ℤ)) - 4.42 * 10 ^ (-19 : ℤ)| < (0.005 * 10 ^ (-19 : ℤ) : ℝ) ∧
     |1.99 * 10 ^ (-25 : ℤ) / (4.50 * 10 ^ (-7 : ℤ)) / eV - 2.76| < 0.005 := by
   simp only [abs_lt]; unfold eV nm; norm_num

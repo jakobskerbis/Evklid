@@ -1,13 +1,12 @@
 /-
 vir: content/lessons/KEM-SS-4/organska-kemija.md
-sha256: 47f0b0d1da930b5fea19a7927e7783e1e01b716a9f00cf3be3c144f99985bf10
+sha256: b1d07e7b459d99cb4dbc4c188f553a3e0d4001aedf651f34be55c47ee410f549
 Model: množine so realna števila v mol, mase v g (kg s faktorjem 1000), prostornine v L, cene v €; enote so izpuščene. Formula snovi je preslikava elementov v
 število atomov, molska masa je vsota zaokroženih atomskih mas lekcije (H 1, C 12, O 16). `Urejena` pomeni enako atomov vsakega elementa na obeh straneh,
 `Ohranitev` isto za množine v mol (predpostavka je zakon o ohranitvi atomov pri popolni reakciji). Število vodikov v ogljikovodiku brez obročev sledi iz štirih
 vezi ogljika: n atomov C povezuje n − 1 vezi C–C z redi `redi`, vsaka porabi red vezi na obeh koncih. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta.
 Ni v Leanu: vrelišča, oktanska števila in vonji (podatki), vodikove vezi in primerjava vrelišč, vrste reakcij in pogoji zanje, funkcionalne skupine in poimenovanje,
-število izomerov C₄H₁₀, da je tekoča snov s formulo C₂H₆O etanol (izkustvo), ravnotežje pri estrenju, zgodba o dvojčkih, simulacija. Trditev, da imajo spojine s samimi
-enojnimi vezmi formulo CₙH₂ₙ₊₂, je dokazana za molekule brez obročev (pogoja v vrstici lekcije ni).
+število izomerov C₄H₁₀, da je tekoča snov s formulo C₂H₆O etanol (izkustvo), ravnotežje pri estrenju, zgodba o dvojčkih, simulacija.
 -/
 module
 
@@ -174,7 +173,7 @@ theorem ista_formula : CH3 + CH2 + OH = C2H6O ∧ CH3 + O1 + CH3 = C2H6O ∧ M (
 
 /-- Splošne formule ogljikovodikov brez obročev; več kot 2n + 2 vodikov ni mogoče (alkani so nasičeni).
 trditev: KEM-SS-4/organska-kemija#splosne-formule
-besedilo: »Če so med ogljiki le enojne vezi, so **alkani** ($\mathrm{C_nH_{2n+2}}$), **nasičeni**, ker ne morejo sprejeti več vodika. Z eno dvojno vezjo so **alkeni** ($\mathrm{C_nH_{2n}}$), s trojno **alkini** ($\mathrm{C_nH_{2n-2}}$« -/
+besedilo: »Če so med ogljiki le enojne vezi, so **alkani** ($\mathrm{C_nH_{2n+2}}$), **nasičeni**, ker ne morejo sprejeti več vodika. Z eno dvojno vezjo so **alkeni** ($\mathrm{C_nH_{2n}}$), s trojno **alkini** ($\mathrm{C_nH_{2n-2}}$). Ti dve skupini sta **nenasičeni**. Formule veljajo za molekule brez obročev.« -/
 theorem splosne_formule :
     (∀ m, vodikov (m + 1) (List.replicate m 1) = 2 * (m + 1 : ℕ) + 2) ∧
     (∀ m redi, redi.length = m → (∀ r ∈ redi, 1 ≤ r) → vodikov (m + 1) redi ≤ 2 * (m + 1 : ℕ) + 2) ∧
@@ -339,10 +338,10 @@ example := p2_odgovor (28000 / 114) (12.5 * (28000 / 114)) (8 * (28000 / 114)) (
 trditev: KEM-SS-4/organska-kemija#p3-postopek
 besedilo: »V $100\,\mathrm{g}$ snovi: $n = \dfrac{m}{M}$ za vsak element, nato razmerje deliš z najmanjšo množino.« -/
 theorem p3_postopek (w m Mr n : ℝ) (hM : 0 < Mr) (hw : w / 100 = m / 100) (hm : m = n * Mr) :
-    m = w ∧ n = m / Mr ∧ ∀ x y z : ℝ, z ≠ 0 → (x / z) * y = (y / z) * x :=
-  ⟨by linarith, (mnozina _ _ _ hM).1 hm, fun x y z _ => by ring⟩
+    m = w ∧ n = m / Mr ∧ ∀ x y z : ℝ, y ≠ 0 → z ≠ 0 → (x / z) / (y / z) = x / y :=
+  ⟨by linarith, (mnozina _ _ _ hM).1 hm, fun x y z hy hz => by field_simp⟩
 
-example := (p3_postopek 52.2 52.2 12 4.35 (by norm_num) (by norm_num) (by norm_num)).2.2 4.35 13 2.175 (by norm_num)
+example := (p3_postopek 52.2 52.2 12 4.35 (by norm_num) (by norm_num) (by norm_num)).2.2 4.35 13 2.175 (by norm_num) (by norm_num)
 
 /-- trditev: KEM-SS-4/organska-kemija#p3-mnozine
 besedilo: »Vzamemo $100\,\mathrm{g}$, da so odstotki kar grami: $n(\mathrm{C}) = \dfrac{52{,}2}{12} = 4{,}35\,\mathrm{mol}$, $n(\mathrm{H}) = \dfrac{13{,}0}{1} = 13{,}0\,\mathrm{mol}$, $n(\mathrm{O}) = \dfrac{34{,}8}{16} = 2{,}175\,\mathrm{mol}$.« -/
@@ -444,7 +443,7 @@ example := koeficient_pri_gorenju.2 CH4 1 2 1 2 ((oh_metan _ _ _ _).2 (by norm_n
 
 /-- Ogljikovodiki brez obročev: same enojne vezi 2n + 2, ena dvojna 2n, ena trojna 2n − 2 vodikov.
 trditev: KEM-SS-4/organska-kemija#povzetek-formule
-besedilo: »Alkani $\mathrm{C_nH_{2n+2}}$ (nasičeni), alkeni $\mathrm{C_nH_{2n}}$, alkini $\mathrm{C_nH_{2n-2}}$ (nenasičeni)« -/
+besedilo: »Alkani $\mathrm{C_nH_{2n+2}}$ (nasičeni), alkeni $\mathrm{C_nH_{2n}}$, alkini $\mathrm{C_nH_{2n-2}}$ (nenasičeni); formule veljajo za molekule brez obročev.« -/
 theorem povzetek_formule (n : ℕ) :
     vodikov (n + 1) (List.replicate n 1) = 2 * (n + 1 : ℕ) + 2 ∧ vodikov (n + 2) (2 :: List.replicate n 1) = 2 * (n + 2 : ℕ) ∧
       vodikov (n + 2) (3 :: List.replicate n 1) = 2 * (n + 2 : ℕ) - 2 ∧
@@ -571,7 +570,7 @@ theorem kviz6_delez : |85.7 / 12 - (7 : ℝ)| ≤ 0.5 ∧ |85.7 / 12 / 14.3 - (1
 
 /-- Edini ogljikovodik CₐHᵦ z molsko maso 42 in izmerjenim deležem ogljika je C₃H₆.
 trditev: KEM-SS-4/organska-kemija#kviz6
-besedilo: »V $100\,\mathrm{g}$: $n(\mathrm{C}) = \dfrac{85{,}7}{12} = 7{,}14\,\mathrm{mol}$, $n(\mathrm{H}) = 14{,}3\,\mathrm{mol}$; razmerje $1 : 2$, empirična formula $\mathrm{CH_2}$ ($14\,\mathrm{g/mol}$). $\dfrac{42}{14} = 3$, molekula je $\mathrm{C_3H_6}$.« -/
+besedilo: »V $100\,\mathrm{g}$: $n(\mathrm{C}) = \dfrac{85{,}7}{12} \approx 7{,}14\,\mathrm{mol}$, $n(\mathrm{H}) = 14{,}3\,\mathrm{mol}$; razmerje $1 : 2$, empirična formula $\mathrm{CH_2}$ ($14\,\mathrm{g/mol}$). $\dfrac{42}{14} = 3$, molekula je $\mathrm{C_3H_6}$.« -/
 theorem kviz6 (nC nH : ℝ) (h1 : 85.7 = nC * 12) (h2 : 14.3 = nH * 1) :
     nC = 85.7 / 12 ∧ |nC - 7.14| ≤ 0.005 ∧ nH = 14.3 ∧ |nH / nC - 2| ≤ 0.005 ∧ M CH2 = 14 ∧ 42 / 14 = 3 ∧ 3 • CH2 = C3H6 ∧
       ∀ a b : ℕ, (12 * a + b = 42 ∧ |12 * (a : ℝ) / 42 - 0.857| ≤ 0.0005) ↔ a = 3 ∧ b = 6 := by

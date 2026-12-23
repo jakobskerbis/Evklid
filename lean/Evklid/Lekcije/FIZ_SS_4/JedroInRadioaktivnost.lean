@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/FIZ-SS-4/jedro-in-radioaktivnost.md
-sha256: de44cfbadfd5d9e536c8a784df5c2d1c80f40330dbf8fbe92e61a2e60fc1eec2
+sha256: 6c06ba65d6f76b142996ce8b42a78c4cb71a2801bac3d69f2ed2e6dd86f6eb15
 Model: jedro ali delec je par (A, Z) celih števil (masno, vrstno število; elektron (0, −1), nevtron (1, 0)); zapis razpada je `Ohrani levo desno`: enaki vsoti A in enaki vsoti Z
-(ohranitvena zakona sta privzeta). Število jeder N in aktivnost sta zvezni realni količini; zakon radioaktivnega razpada je privzet v obliki N' = −λN (v enoti časa razpade stalen
-delež λ preostalih jeder), aktivnost je −N'. Tretji koren je potenca z eksponentom 1/3. `Nt N0 T t` = N0 · 2^(−t/T). Količine so realna števila v enotah, ki jih navaja vrstica
+(ohranitvena zakona sta privzeta). Število jeder N in aktivnost sta zvezni realni količini; zakon radioaktivnega razpada je privzet v obliki N' = −λN (trenutna relativna
+hitrost razpadanja je λ; delež v enoti časa je 1 − e^(−λ) ≈ λ pri majhnem λ), aktivnost je −N'. Tretji koren je potenca z eksponentom 1/3. `Nt N0 T t` = N0 · 2^(−t/T). Količine so realna števila v enotah, ki jih navaja vrstica
 (fm, dnevi, leta, s, u, MeV). Zaokrožene vrednosti so dokazane z mejami, ki ustrezajo zapisanim mestom.
 Ni v Leanu: zgodovina, doseg sevanj, antinevtrino, jedrska sila, stabilnost jeder, naključnost razpada posameznega jedra, izmerjeni razpolovni časi in vezavne energije (stolpci),
 energija cepitve 200 MeV in primerjava s premogom, da so najtrdneje vezana jedra okoli železa (meritve), aktivnost žive kosti, raba izotopov, simulacija.
@@ -301,14 +301,22 @@ theorem eksponentni_zakon (N : ℝ → ℝ) (l : ℝ) : (∀ t, HasDerivAt N (-(
   rw [h t]
   convert this using 1; ring
 
-/-- Razlaga: relativna hitrost upadanja −N'/N je λ; pri večji λ je razpolovni čas ln 2/λ krajši.
+/-- Razlaga: relativna hitrost upadanja −N'/N je λ; v enoti časa razpade delež 1 − e^(−λ), ki se pri λ ≤ 1 od λ razlikuje za največ λ²; pri večji λ je razpolovni čas ln 2/λ krajši.
 trditev: FIZ-SS-4/jedro-in-radioaktivnost#pomen-lambde
-besedilo: »Pove, kolikšen delež jeder razpade v sekundi; večja ko je, krajši je razpolovni čas« -/
+besedilo: »Ko je majhna, približno pove, kolikšen delež jeder razpade v sekundi; večja ko je, krajši je razpolovni čas« -/
 theorem pomen_lambde (N : ℝ → ℝ) (l l' : ℝ) (h : ∀ t, HasDerivAt N (-(l * N t)) t) (h0 : 0 < N 0) (hl : 0 < l) (hl' : l < l') (t : ℝ) :
-    -deriv N t / N t = l ∧ Real.log 2 / l' < Real.log 2 / l := by
+    -deriv N t / N t = l ∧ 1 - N (t + 1) / N t = 1 - Real.exp (-l) ∧ (l ≤ 1 → |(1 - N (t + 1) / N t) - l| ≤ l ^ 2) ∧
+      Real.log 2 / l' < Real.log 2 / l := by
   have p : 0 < N t := by rw [resitev N l h t]; positivity
   have q : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  exact ⟨by rw [(h t).deriv]; field_simp, by gcongr⟩
+  have r : N (t + 1) / N t = Real.exp (-l) := by
+    rw [div_eq_iff p.ne', resitev N l h (t + 1), resitev N l h t, mul_left_comm, ← Real.exp_add]
+    congr 2; ring
+  refine ⟨by rw [(h t).deriv]; field_simp, by rw [r], fun h1 => ?_, by gcongr⟩
+  have := Real.abs_exp_sub_one_sub_id_le (x := -l) (by rwa [abs_neg, abs_of_pos hl])
+  rw [r, abs_sub_comm]
+  rw [neg_sq] at this
+  convert this using 2; ring
 
 example := pomen_lambde (fun t => Real.exp (-1 * t)) 1 2 (prica 1) (by positivity) one_pos (by norm_num) 1
 
@@ -502,12 +510,12 @@ example := primer4_obrazci (fun t => Real.exp (-1 * t)) 1 (Real.log 2) (prica 1)
 
 /-- Primer 4, korak 1: osem dni v sekundah (na tri mesta).
 trditev: FIZ-SS-4/jedro-in-radioaktivnost#primer4-sekunde
-besedilo: »$t_{1/2} = 8{,}0 \cdot 86\,400\,\mathrm{s} = 6{,}91\cdot10^{5}\,\mathrm{s}$.« -/
+besedilo: »$t_{1/2} = 8{,}0 \cdot 86\,400\,\mathrm{s} \approx 6{,}91\cdot10^{5}\,\mathrm{s}$.« -/
 theorem primer4_sekunde : 8.0 * dan = 691200 ∧ |8.0 * dan - 6.91 * 10 ^ 5| < 0.005 * 10 ^ 5 := by rw [abs_lt]; unfold dan; norm_num
 
 /-- Primer 4, korak 2: razpadna konstanta (na tri mesta), iz zaokroženih vrednosti in iz ln 2/T.
 trditev: FIZ-SS-4/jedro-in-radioaktivnost#primer4-lambda
-besedilo: »Razpadna konstanta: $\lambda = \dfrac{0{,}693}{6{,}91\cdot10^{5}\,\mathrm{s}} = 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}$.« -/
+besedilo: »Razpadna konstanta: $\lambda = \dfrac{0{,}693}{6{,}91\cdot10^{5}\,\mathrm{s}} \approx 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}$.« -/
 theorem primer4_lambda : |0.693 / (6.91 * 10 ^ 5) - 1.00 * 10 ^ (-6 : ℤ)| < (0.005 * 10 ^ (-6 : ℤ) : ℝ) ∧
     |Real.log 2 / (8.0 * dan) - 1.00 * 10 ^ (-6 : ℤ)| < 0.005 * 10 ^ (-6 : ℤ) := by
   have a := Real.log_two_gt_d9
@@ -922,7 +930,7 @@ theorem kviz_klet_dnevi : |Real.log 2 / 3.8 * (2.0 * 10 ^ 7) - 3.6 * 10 ^ 6| < 0
 
 /-- Kviz 9: vrednosti na tri mesta, aktivnost 42 Bq (na celo), z zaokroženimi vrednostmi in brez zaokroževanja.
 trditev: FIZ-SS-4/jedro-in-radioaktivnost#kviz-klet
-besedilo: »$t_{1/2} = 3{,}8 \cdot 86\,400\,\mathrm{s} = 3{,}28\cdot10^{5}\,\mathrm{s}$, $\lambda = \dfrac{0{,}693}{3{,}28\cdot10^{5}\,\mathrm{s}} = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}}$, $A = \lambda N = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 2{,}0\cdot10^{7} \approx 42\,\mathrm{Bq}$.« -/
+besedilo: »$t_{1/2} = 3{,}8 \cdot 86\,400\,\mathrm{s} \approx 3{,}28\cdot10^{5}\,\mathrm{s}$, $\lambda = \dfrac{0{,}693}{3{,}28\cdot10^{5}\,\mathrm{s}} \approx 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}}$, $A = \lambda N = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 2{,}0\cdot10^{7} \approx 42\,\mathrm{Bq}$.« -/
 theorem kviz_klet : |3.8 * dan - 3.28 * 10 ^ 5| < 0.005 * 10 ^ 5 ∧ |0.693 / (3.28 * 10 ^ 5) - 2.11 * 10 ^ (-6 : ℤ)| < (0.005 * 10 ^ (-6 : ℤ) : ℝ) ∧
     |2.11 * 10 ^ (-6 : ℤ) * (2.0 * 10 ^ 7) - 42| < (0.5 : ℝ) ∧ |Real.log 2 / (3.8 * dan) * (2.0 * 10 ^ 7) - 42| < 0.5 := by
   refine ⟨by rw [abs_lt]; unfold dan; norm_num, by rw [abs_lt]; norm_num, by rw [abs_lt]; norm_num, kviz_klet_ln.2⟩

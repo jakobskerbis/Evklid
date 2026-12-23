@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-2/lastnosti-elementov-v-periodnem-sistemu.md
-sha256: 369e2f9d7fe151920be3c6c8194361df83dcf7d21f17850b05e1164e27cb0836
+sha256: 0f74265bbfac4639937560adcd4abb9aa826a8685e49ec486d3fae0de4f68c60
 Model: mase, množine, koncentracije so realna števila v enotah lekcije (g, mol, L, mol/L); enote so izpuščene. pOH = −log₁₀[OH⁻],
 pH = 14 − pOH (ionski produkt vode pri 25 °C je predpostavka lekcije), kislina pH = −log₁₀[H₃O⁺]; oksid v celoti preide v hidroksid
 ali kislino, ta pa v ione. Število nastalih enot hidroksida sledi iz ohranitve atomov kovine. Tabela 3. periode je podatek
 lekcije (`Tab`); trendi v periodi in skupini so za kalij in kalcij predpostavka (polmer r(perioda, skupina) pada v desno in raste
-navzdol), v tabeli pa so preverjeni. Približki so dokazani z mejami, ki ustrezajo zapisanim mestom (tudi pri »=«: 1,40; 12,60).
+navzdol), v tabeli pa so preverjeni. Približki so dokazani z mejami, ki ustrezajo zapisanim mestom.
 Ni v Leanu: lastnosti kovin, nekovin in polkovin; kateri oksidi so kisli, bazični ali amfoterni in da reakcije potečejo (izkustvo);
 razlaga trendov z nabojem jedra, senčenjem in podlupinami; nasvet za vrt in akvarij; aluminijasta posoda; analogija s tržnico;
 simulacija, risbe, vprašanja nalog in razdelek s simboli.
@@ -463,7 +463,7 @@ theorem k_li_poh : |pOH 0.04 - 1.40| < 0.005 ∧ pHb 0.04 = 14 - pOH 0.04 := by
 
 /-- Kviz Li₂O: n = 0,010, LiOH 0,020 mol, [OH⁻] = 0,040, pOH na dve decimalki 1,40, pH 12,60.
 trditev: KEM-SS-2/lastnosti-elementov-v-periodnem-sistemu#k-li
-besedilo: »$n(\mathrm{Li_2O}) = 0{,}010\,\text{mol}$, iz $\mathrm{Li_2O + H_2O \rightarrow 2\,LiOH}$ nastane $0{,}020\,\text{mol}$ $\mathrm{LiOH}$. $[\mathrm{OH^-}] = \dfrac{0{,}020\,\text{mol}}{0{,}500\,\text{L}} = 0{,}040\,\text{mol/L}$, $\mathrm{pOH} = 1{,}40$, $\mathrm{pH} = 12{,}60$.« -/
+besedilo: »$n(\mathrm{Li_2O}) = 0{,}010\,\text{mol}$, iz $\mathrm{Li_2O + H_2O \rightarrow 2\,LiOH}$ nastane $0{,}020\,\text{mol}$ $\mathrm{LiOH}$. $[\mathrm{OH^-}] = \dfrac{0{,}020\,\text{mol}}{0{,}500\,\text{L}} = 0{,}040\,\text{mol/L}$, $\mathrm{pOH} \approx 1{,}40$, $\mathrm{pH} \approx 12{,}60$.« -/
 theorem k_li (x y OH : ℝ) (hx : 0.30 = x * 30) (hLi : 2 * x = 1 * y) (hOH : OH = y / 0.500) :
     x = 0.010 ∧ y = 0.020 ∧ OH = 0.040 ∧ |pOH OH - 1.40| < 0.005 ∧ |pHb OH - 12.60| < 0.005 ∧
     ∀ e, atomi [(1, [(.Li, 2), (.O, 1)]), (1, [(.H, 2), (.O, 1)])] e = atomi [(2, [(.Li, 1), (.O, 1), (.H, 1)])] e := by

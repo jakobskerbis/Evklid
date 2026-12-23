@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-SS/redoks-reakcije-in-elektrokemija.md
-sha256: 86fa904d6c53667ff279697fe436301417ef561c11fc352105a78ce27aa2679a
+sha256: 6361b653c15e88ed247b9a8e170d15dfeff01a38b5d5db98cc51af4d66f82abf
 Model: potenciali in napetosti (V), množine (mol), koncentracije (mol/L), prostornine (L), mase (g) in molske mase (g/mol) so realna števila; enote so izpuščene, mL → L je faktor 1/1000.
 Delec je preslikava elementov v število atomov skupaj z nabojem `q` (elektron ima q = −1); enačba je urejena, če ohranja atome vsakega elementa in naboj. `Par` so redoks pari lekcije,
 `E` njihovi standardni potenciali (podatki), `clen k a` je napetost člena s katodo k in anodo a. »Reakcija poteka sama« (pri standardnih pogojih) pomeni pozitivno napetost, »močnejši
@@ -338,7 +338,7 @@ example := p3_oksidant (n := 0.250) (by norm_num)
 
 /-- Reakcija po enačbi Cu + 2 Fe³⁺ (obseg ξ: Cu ξ, Fe³⁺ 2ξ), ki porabi največ 0,250 mol Fe³⁺, raztopi največ 0,125 mol Cu; ob vsem porabljenem Fe³⁺ natanko toliko, masa 7,94 g.
 trditev: KEM-TEK-SS/redoks-reakcije-in-elektrokemija#p3-resitev
-besedilo: »Na 2 mola $\mathrm{Fe^{3+}}$ se raztopi 1 mol bakra: $n(\mathrm{Cu}) = \frac{0{,}250}{2} = 0{,}125$, torej $0{,}125\,\mathrm{mol}$. Masa: $m = 0{,}125 \cdot 63{,}55 = 7{,}94$, torej $7{,}94\,\mathrm{g}$ bakra.« -/
+besedilo: »Na 2 mola $\mathrm{Fe^{3+}}$ se raztopi 1 mol bakra: $n(\mathrm{Cu}) = \frac{0{,}250}{2} = 0{,}125$, torej $0{,}125\,\mathrm{mol}$. Masa: $m = 0{,}125 \cdot 63{,}55 \approx 7{,}94$, torej $7{,}94\,\mathrm{g}$ bakra.« -/
 theorem p3_resitev {nCu nFe ξ : ℝ} (h1 : nCu = 1 * ξ) (h2 : nFe = 2 * ξ) (h : nFe ≤ 0.250) : nCu ≤ 0.125 ∧ (nFe = 0.250 → nCu = 0.250 / 2 ∧ nCu = 0.125 ∧ |nCu * 63.55 - 7.94| < 0.005) := by
   refine ⟨by linarith, fun k => ?_⟩
   have q : nCu = 0.125 := by linarith
@@ -437,7 +437,7 @@ theorem q_polovica : |(2.0 / 63.55 / 1.0 * 1000 : ℝ) - 31| < 0.5 ∧ (2.0 / 63
 
 /-- Iz mase 2,0 g bakra in razmerja 1 : 2 (obseg ξ) množini in prostornina raztopine s koncentracijo 1,0 mol/L.
 trditev: KEM-TEK-SS/redoks-reakcije-in-elektrokemija#q-prostornina
-besedilo: »$n(\mathrm{Cu}) = \frac{2{,}0}{63{,}55} = 0{,}031\,\mathrm{mol}$, $n(\mathrm{Fe^{3+}}) = 0{,}063\,\mathrm{mol}$, $V = \frac{0{,}063}{1{,}0} = 0{,}063\,\mathrm{L}$, torej približno $63\,\mathrm{mL}$.« -/
+besedilo: »$n(\mathrm{Cu}) = \frac{2{,}0}{63{,}55} \approx 0{,}031\,\mathrm{mol}$, $n(\mathrm{Fe^{3+}}) \approx 0{,}063\,\mathrm{mol}$, $V = \frac{0{,}063}{1{,}0} = 0{,}063\,\mathrm{L}$, torej približno $63\,\mathrm{mL}$.« -/
 theorem q_prostornina {nCu nFe ξ V : ℝ} (hm : 63.55 = 2.0 / nCu) (h1 : nCu = 1 * ξ) (h2 : nFe = 2 * ξ) (hV : nFe = 1.0 * V) : nCu = 2.0 / 63.55 ∧ |nCu - 0.031| < 0.0005 ∧ |nFe - 0.063| < 0.0005 ∧
     |V - 0.063| < 0.0005 ∧ |V * 1000 - 63| < 0.5 := by
   have hn : nCu ≠ 0 := by rintro rfl; norm_num at hm

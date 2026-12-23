@@ -223,7 +223,7 @@ $m = \dfrac{M \cdot I \cdot t}{z \cdot F}$, torej $t = \dfrac{m \cdot z \cdot F}
 **Rešitev:**
 
 1. Naboj: $Q = 0{,}50 \cdot 1800 = 900$, torej $900\,\mathrm{C}$.
-2. Množina elektronov: $n(e^-) = \dfrac{900}{96\,500} = 0{,}009326$, torej $0{,}009326\,\mathrm{mol}$.
+2. Množina elektronov: $n(e^-) = \dfrac{900}{96\,500} \approx 0{,}009326$, torej $0{,}009326\,\mathrm{mol}$.
 3. Vsak ion $\mathrm{Cu^{2+}}$ sprejme dva elektrona, zato je bakra pol manj:
 
    $$n(\mathrm{Cu}) = \frac{0{,}009326}{2}$$
@@ -233,10 +233,10 @@ $m = \dfrac{M \cdot I \cdot t}{z \cdot F}$, torej $t = \dfrac{m \cdot z \cdot F}
 
    $$m = 0{,}004663 \cdot 63{,}55$$
 
-   $$m = 0{,}296\,\mathrm{g}$$
+   $$m \approx 0{,}296\,\mathrm{g}$$
 5. Čas za $1{,}00\,\mathrm{g}$ bakra:
 
-   $$t = \frac{1{,}00 \cdot 2 \cdot 96\,500}{63{,}55 \cdot 0{,}50} = 6074\,\mathrm{s}$$
+   $$t = \frac{1{,}00 \cdot 2 \cdot 96\,500}{63{,}55 \cdot 0{,}50} \approx 6074\,\mathrm{s}$$
 6. Odgovor: v pol ure se na ključu izloči $0{,}296\,\mathrm{g}$ bakra. Za $1{,}00\,\mathrm{g}$ bi moral tok teči $6074\,\mathrm{s}$, približno $101\,\mathrm{min}$.
 
 ### Primer 5: zdaj ti

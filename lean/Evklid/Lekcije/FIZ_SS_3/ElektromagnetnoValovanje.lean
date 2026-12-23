@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-SS-3/elektromagnetno-valovanje.md
-sha256: 2fa3883609395ec2bc76a6ba916e920f098f87be60d4bed4e82be6cb722702d7
+sha256: 39193864e259b25f9ee87e5beeef3b5407c5a373453f673b4a82cafc67f028dc
 Model: količine so realna števila v osnovnih enotah SI (m, s, Hz, m/s); cm, nm, km, MHz, GHz, µs in minuta so faktorji. Valovanje s
 hitrostjo c (`Val c lam ν f`): vzorec f se premika s hitrostjo c (odmik na mestu x ob času t je f(x − c t)), valovna dolžina je
 najmanjša perioda vzorca, 1/ν pa najmanjša časovna perioda nihanja na mestu x = 0. Iz tega je izpeljano c = λν. Da ima vsako
 elektromagnetno valovanje v vakuumu isto hitrost c = 3,00·10⁸ m/s (`c0`), je naravni zakon in nastopa kot podatek. Pot pri
-enakomernem širjenju je d = c t. Kjer je vrednost zaokrožena (tudi kjer lekcija piše »=«), je dokazana meja za zapisana mesta.
+enakomernem širjenju je d = c t. Kjer je vrednost zaokrožena, je dokazana meja za zapisana mesta.
 Ni v Leanu: kaj je elektromagnetno valovanje, da ne potrebuje snovi, kako nastane, da je prečno in da sta polji pravokotni (Maxwellove
 enačbe); energija fotona in učinki sevanja; meje območij spektra (dogovor); zgodovina, zgodbe, poskusi in simulacija;
 da ima vsako valovanje v vakuumu hitrost c (merjeno dejstvo).
@@ -313,12 +313,12 @@ besedilo: »**Mikrovalovna pečica** greje pri $2{,}45\,\mathrm{GHz}$, z valovi,
 theorem pecica (lam : ℝ) (f : ℝ → ℝ) (h : Val c0 lam (2.45 * GHz) f) : |lam - 12 * cm| < 0.5 * cm := by
   rw [(lam_iz h).1, abs_lt]; norm_num [c0, GHz, cm]
 example := pecica _ _ (zgled_c (2.45 * GHz) (by norm_num [GHz]))
-/-- Vsakdanje življenje: strela na razdalji d; zamik med gromom (340 m/s) in bliskom 3 s da d ≈ 1 km (na 0,05 km).
+/-- Vsakdanje življenje: strela na razdalji d; zamik 3n sekund med gromom (340 m/s) in bliskom da d ≈ n km (na 5 %).
 trditev: FIZ-SS-3/elektromagnetno-valovanje#strela
 besedilo: »Za vsake $3$ sekunde zamika je strela oddaljena približno kilometer.« -/
-theorem strela (d : ℝ) (h : d / 340 - d / c0 = 3) : |d - 1 * km| < 0.05 * km := by
+theorem strela (d n : ℝ) (hn : 0 < n) (h : d / 340 - d / c0 = 3 * n) : |d - n * km| < 0.05 * n * km := by
   norm_num [c0, km] at h ⊢; rw [abs_lt]; constructor <;> linarith
-example := strela (3 / (1 / 340 - 1 / c0)) (by norm_num [c0])
+example := strela (6 / (1 / 340 - 1 / c0)) 2 (by norm_num) (by norm_num [c0])
 
 /-! ## Preveri se -/
 
@@ -415,7 +415,7 @@ theorem kviz6_obrnjena (lam : ℝ) (f : ℝ → ℝ) (h : Val c0 lam (2.45 * GHz
 example := kviz6_obrnjena _ _ (zgled_c (2.45 * GHz) (by norm_num [GHz]))
 /-- Kviz 6: λ = 3,00·10⁸/(2,45·10⁹) je na tri mesta 0,122 m = 12,2 cm.
 trditev: FIZ-SS-3/elektromagnetno-valovanje#kviz6-izid
-besedilo: »$\lambda = \dfrac{c}{\nu} = \dfrac{3{,}00\cdot10^{8}\,\mathrm{m/s}}{2{,}45\cdot10^{9}\,\mathrm{Hz}} = 0{,}122\,\mathrm{m} = 12{,}2\,\mathrm{cm}$.« -/
+besedilo: »$\lambda = \dfrac{c}{\nu} = \dfrac{3{,}00\cdot10^{8}\,\mathrm{m/s}}{2{,}45\cdot10^{9}\,\mathrm{Hz}} \approx 0{,}122\,\mathrm{m} = 12{,}2\,\mathrm{cm}$.« -/
 theorem kviz6_izid (lam : ℝ) (f : ℝ → ℝ) (h : Val c0 lam (2.45 * GHz) f) :
     lam = c0 / (2.45 * GHz) ∧ lam = 3.00 * 10 ^ 8 / (2.45 * 10 ^ 9) ∧ |lam - 0.122| < 0.0005 ∧ 0.122 = 12.2 * cm ∧
       |lam - 12.2 * cm| < 0.05 * cm := by

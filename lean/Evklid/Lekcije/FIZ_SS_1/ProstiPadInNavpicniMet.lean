@@ -1,12 +1,11 @@
 /-
 vir: content/lessons/FIZ-SS-1/prosti-pad-in-navpicni-met.md
-sha256: 0ee5b7df099d1ffe9661a14e74976746561983aa5621c3abd856c2c1d2b7c794
+sha256: 820f3aad572b3beb351e473c834737d2e4596f8f1859ddea8b1c7a4d2d3e2c2b
 Model: gibanje po navpični osi opišeta funkciji časa y (lega) in v (hitrost). `Giblje y v a v₀ y₀` pove natanko definicije: v je
 odvod y, pospešek (odvod v) je ves čas a, v(0) = v₀, y(0) = y₀. Prosti pad: os navzdol, a = g, v₀ = 0, y₀ = 0 (y je globina h); met
 navzgor: os navzgor, a = −g; met navzdol: os navzdol, a = g. Da telo pada s stalnim pospeškom g, je predpostavka (zračni upor
 zanemarimo). Vse enačbe so izpeljane z odvodom (`v_t`, `y_t`). Ploščina pod grafom v(t) je integral. Količine so realna števila v m,
-s, m/s, m/s², kg, N; enote so izpuščene. »≈« je dokazan z mejami (napaka največ pol zadnjega zapisanega mesta). Tudi tam, kjer lekcija
-pred zaokroženo vrednostjo piše »=« (√2,039, √6,137, 0,06 m, 30,10 m, 44,1), je dokazan približek na zapisana mesta.
+s, m/s, m/s², kg, N; enote so izpuščene. »≈« je dokazan z mejami (napaka največ pol zadnjega zapisanega mesta).
 Ni v Leanu: izmerjene lege in vrednosti g (vhodni podatki), da resnična telesa padajo tako (poskusi, Luna, Galilei), meje modela in
 hitrost padalca kot podatek, reakcijski čas in pasti pri zaznavanju, risbe, simulacije, navodila, postopek reševanja.
 -/
@@ -456,7 +455,7 @@ example := stolp_izrazimo 9.81 10 1 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 1, 2. korak.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#stolp-cas
-besedilo: »Vstavimo: $t = \sqrt{\dfrac{2 \cdot 10}{9{,}81}} = \sqrt{2{,}039} \approx 1{,}43\,\text{s}$.« -/
+besedilo: »Vstavimo: $t = \sqrt{\dfrac{2 \cdot 10}{9{,}81}} \approx \sqrt{2{,}039} \approx 1{,}43\,\text{s}$.« -/
 theorem stolp_cas (y v : ℝ → ℝ) (t : ℝ) (ht : 0 ≤ t) (H : Giblje y v 9.81 0 0) (h10 : y t = 10) :
     t = √(2 * 10 / 9.81) ∧ |(2 * 10 / 9.81 : ℝ) - 2.039| < 0.0005 ∧ |√2.039 - 1.43| < 0.005 ∧ |t - 1.43| < 0.005 := by
   have e := ((obrazec_stolp y v 9.81 10 t (by norm_num) (by norm_num) ht H).2.1).1 h10
@@ -557,7 +556,7 @@ example := zoga_vrnitev _ _ (2 * 14.0 / 9.81) (vzorec (-9.81) 14.0 0) (by norm_n
 
 /-- Primer 2, 4. korak: 39,8409 ≈ 39,84, razlika 0,0591 ≈ 0,06; odstopanje od 0 je manjše od 0,1 m.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#zoga-preizkus
-besedilo: »Preverimo z enačbo za višino ob $t = 2{,}85\,\text{s}$: $14{,}0 \cdot 2{,}85 - 4{,}905 \cdot 2{,}85^2 = 39{,}90 - 39{,}84 = 0{,}06\,\text{m} \approx 0$.« -/
+besedilo: »Preverimo z enačbo za višino ob $t = 2{,}85\,\text{s}$: $14{,}0 \cdot 2{,}85 - 4{,}905 \cdot 2{,}85^2 \approx 39{,}90 - 39{,}84 = 0{,}06\,\text{m} \approx 0$.« -/
 theorem zoga_preizkus (y v : ℝ → ℝ) (h : Giblje y v (-9.81) 14.0 0) :
     y 2.85 = 14.0 * 2.85 - 4.905 * 2.85 ^ 2 ∧ (14.0 * 2.85 : ℝ) = 39.90 ∧ |(4.905 * 2.85 ^ 2 : ℝ) - 39.84| < 0.005 ∧
       (39.90 - 39.84 : ℝ) = 0.06 ∧ |y 2.85 - 0.06| < 0.005 ∧ |y 2.85 - 0| < 0.1 := by
@@ -618,15 +617,13 @@ besedilo: »Vzpon: $t_1 = \dfrac{v_0}{g}$, dvig $\dfrac{v_0^2}{2g}$. Prosti pad 
 theorem obrazec_rob (y v : ℝ → ℝ) (g v₀ y₀ t : ℝ) (hg : 0 < g) (hv : 0 ≤ v₀) (hy : 0 < y₀) (ht : 0 ≤ t)
     (H : Giblje y v (-g) v₀ y₀) (h0 : y t = 0) :
     v (v₀ / g) = 0 ∧ y (v₀ / g) = y₀ + v₀ ^ 2 / (2 * g) ∧ t = v₀ / g + √(2 * (y (v₀ / g)) / g) ∧
-      |v t| = g * √(2 * (y (v₀ / g)) / g) ∧ ∀ s, v s ^ 2 = v₀ ^ 2 + 2 * (-g) * (y s - y₀) := by
+      v t = -(g * √(2 * (y (v₀ / g)) / g)) ∧ ∀ s, v s ^ 2 = v₀ ^ 2 + 2 * (-g) * (y s - y₀) := by
   have e2 : y (v₀ / g) = y₀ + v₀ ^ 2 / (2 * g) := by rw [teme hg H]; ring
   have e3 := (met_z_roba hg hv hy ht H).1 h0
   rw [e2]
   refine ⟨by rw [H.v_t]; field_simp; ring, rfl, e3, ?_, fun s => by rw [H.v_t, H.y_t]; ring⟩
-  have : v t = -(g * √(2 * (y₀ + v₀ ^ 2 / (2 * g)) / g)) := by
-    rw [H.v_t]; generalize √(2 * (y₀ + v₀ ^ 2 / (2 * g)) / g) = s at e3 ⊢
-    rw [e3]; field_simp; ring
-  rw [this, abs_neg, abs_of_nonneg (by positivity)]
+  rw [H.v_t]; generalize √(2 * (y₀ + v₀ ^ 2 / (2 * g)) / g) = s at e3 ⊢
+  rw [e3]; field_simp; ring
 
 /-- Kamen s 25 m pade na tla (priča za izpolnljivost).
 pomozno -/
@@ -649,7 +646,7 @@ example := rob_vzpon _ _ (10 / 9.81) (vzorec (-9.81) 10 25) (by norm_num)
 
 /-- Primer 3, višina vrha: z zaokroženim dvigom in natančno.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#rob-visina-vrha
-besedilo: »**Višina vrha nad tlemi.** $h = 25 + 5{,}10 = 30{,}10\,\text{m}$. Toliko kamen pade z vrha do tal.« -/
+besedilo: »**Višina vrha nad tlemi.** $h \approx 25 + 5{,}10 = 30{,}10\,\text{m}$. Toliko kamen pade z vrha do tal.« -/
 theorem rob_visina_vrha (y v : ℝ → ℝ) (t₁ : ℝ) (H : Giblje y v (-9.81) 10 25) (h1 : v t₁ = 0) :
     (25 + 5.10 : ℝ) = 30.10 ∧ |y t₁ - 30.10| < 0.005 ∧ ∀ t, y t ≤ y t₁ := by
   have e := (rob_vzpon y v t₁ H h1).1
@@ -660,7 +657,7 @@ example := rob_visina_vrha _ _ (10 / 9.81) (vzorec (-9.81) 10 25) (by norm_num)
 
 /-- Primer 3, padec z vrha, visokega h ≈ 30,1 m: h = g·t₂²/2.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#rob-padec
-besedilo: »**Prosti pad z vrha.** V vrhu je hitrost $0$, zato $t_2 = \sqrt{\dfrac{2 \cdot 30{,}1}{9{,}81}} = \sqrt{6{,}137} \approx 2{,}48\,\text{s}$.« -/
+besedilo: »**Prosti pad z vrha.** V vrhu je hitrost $0$, zato $t_2 = \sqrt{\dfrac{2 \cdot 30{,}1}{9{,}81}} \approx \sqrt{6{,}137} \approx 2{,}48\,\text{s}$.« -/
 theorem rob_padec (y v : ℝ → ℝ) (t₂ : ℝ) (ht : 0 ≤ t₂) (H : Giblje y v 9.81 0 0) (h1 : y t₂ = 30.1) :
     t₂ = √(2 * 30.1 / 9.81) ∧ |(2 * 30.1 / 9.81 : ℝ) - 6.137| < 0.0005 ∧ |√6.137 - 2.48| < 0.005 ∧ |t₂ - 2.48| < 0.005 := by
   have e := ((obrazec_stolp y v 9.81 30.1 t₂ (by norm_num) (by norm_num) ht H).2.1).1 h1
@@ -686,7 +683,7 @@ theorem rob_natancno {y v : ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (H : Giblje y 
 
 /-- Primer 3, skupni čas: vsota zaokroženih in natančni čas.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#rob-skupni-cas
-besedilo: »**Skupni čas.** $t = 1{,}02 + 2{,}48 = 3{,}50\,\text{s}$.« -/
+besedilo: »**Skupni čas.** $t \approx 1{,}02 + 2{,}48 = 3{,}50\,\text{s}$.« -/
 theorem rob_skupni_cas (y v : ℝ → ℝ) (t : ℝ) (ht : 0 ≤ t) (H : Giblje y v (-9.81) 10 25) (h0 : y t = 0) :
     (1.02 + 2.48 : ℝ) = 3.50 ∧ |t - 3.50| < 0.005 := by
   have h1 := abs_lt.1 (rob_natancno ht H h0).1
@@ -819,13 +816,15 @@ theorem slicice_vstavi (y v : ℝ → ℝ) (g : ℝ) (H : Giblje y v g 0 0) : y 
 
 example := slicice_vstavi _ _ 9.81 (vzorec 9.81 0 0)
 
-/-- Primer 4, rezultat in občutljivost za eno sličico.
+/-- Primer 4, rezultat in občutljivost za eno sličico: 9,88 ≈ 9,9, sličica več ali manj spremeni g za približno 0,2.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#slicice-rezultat
 besedilo: »$g = \dfrac{2 \cdot 1{,}00}{0{,}45^2} = \dfrac{2{,}00}{0{,}2025} \approx 9{,}88\,\mathrm{m/s^2}$. Od $9{,}81\,\mathrm{m/s^2}$ se razlikuje za manj kot $1\,\%$. Ena sličica več ($109$) bi dala $9{,}70\,\mathrm{m/s^2}$, ena manj ($107$) pa $10{,}06\,\mathrm{m/s^2}$. Meritev torej zapišemo kot $g = (9{,}9 \pm 0{,}2)\,\mathrm{m/s^2}$; znana vrednost leži znotraj merske napake.« -/
 theorem slicice_rezultat : (2 * 1.00 / 0.45 ^ 2 : ℝ) = 2.00 / 0.2025 ∧ |(2.00 / 0.2025 : ℝ) - 9.88| < 0.005 ∧
     |(2.00 / 0.2025 : ℝ) - 9.81| / 9.81 < 0.01 ∧ |(2 * 1.00 / (109 / 240) ^ 2 : ℝ) - 9.70| < 0.005 ∧
-    |(2 * 1.00 / (107 / 240) ^ 2 : ℝ) - 10.06| < 0.005 ∧ (9.81 : ℝ) ∈ Set.Icc (9.9 - 0.2) (9.9 + 0.2) := by
-  refine ⟨by norm_num, by ocena, ?_, by ocena, by ocena, by norm_num⟩
+    |(2 * 1.00 / (107 / 240) ^ 2 : ℝ) - 10.06| < 0.005 ∧ |(2.00 / 0.2025 : ℝ) - 9.9| < 0.05 ∧
+    |(2.00 / 0.2025 - 2 * 1.00 / (109 / 240) ^ 2 : ℝ) - 0.2| < 0.05 ∧
+    |(2 * 1.00 / (107 / 240) ^ 2 - 2.00 / 0.2025 : ℝ) - 0.2| < 0.05 ∧ (9.81 : ℝ) ∈ Set.Icc (9.9 - 0.2) (9.9 + 0.2) := by
+  refine ⟨by norm_num, by ocena, ?_, by ocena, by ocena, by ocena, by ocena, by ocena, by norm_num⟩
   rw [abs_of_pos (by norm_num)]; norm_num
 
 /-! ## Pogoste napake in povzetek -/
@@ -996,10 +995,10 @@ theorem masa_se_pokrajsa (m g a F : ℝ) (hm : m ≠ 0) (hN : F = m * a) (hF : F
 
 example := masa_se_pokrajsa 2 9.81 9.81 19.62 (by norm_num) (by norm_num) (by norm_num)
 
-/-- 54 m/s v km/h: 194,4 ≈ 195 (na enoto).
+/-- 54 m/s v km/h: 194,4 ≈ 194.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#padalec-pretvorba
-besedilo: »približno $54\,\mathrm{m/s}$ (okoli $195\,\mathrm{km/h}$)« -/
-theorem padalec_pretvorba : |(54 * 3.6 : ℝ) - 195| < 1 := by ocena
+besedilo: »približno $54\,\mathrm{m/s}$ (okoli $194\,\mathrm{km/h}$)« -/
+theorem padalec_pretvorba : |(54 * 3.6 : ℝ) - 194| < 0.5 := by ocena
 
 /-! ## Preveri se -/
 
@@ -1116,7 +1115,7 @@ example := pristeti_clen _ _ 9.81 10 3 (vzorec (-9.81) 10 0)
 
 /-- Lega po 3 s; 4,905·9 = 44,145 ≈ 44,1.
 trditev: FIZ-SS-1/prosti-pad-in-navpicni-met#lega-po-treh
-besedilo: »$y = 10 \cdot 3 - 4{,}905 \cdot 3^2 = 30 - 44{,}1 = -14{,}1\,\text{m}$. Kamen je že $14{,}1\,\text{m}$ pod robom.« -/
+besedilo: »$y = 10 \cdot 3 - 4{,}905 \cdot 3^2 \approx 30 - 44{,}1 = -14{,}1\,\text{m}$. Kamen je že $14{,}1\,\text{m}$ pod robom.« -/
 theorem lega_po_treh (y v : ℝ → ℝ) (h : Giblje y v (-9.81) 10 0) :
     y 3 = 10 * 3 - 4.905 * 3 ^ 2 ∧ (10 * 3 : ℝ) = 30 ∧ |(4.905 * 3 ^ 2 : ℝ) - 44.1| < 0.05 ∧ (30 - 44.1 : ℝ) = -14.1 ∧
       |y 3 - (-14.1)| < 0.05 := by

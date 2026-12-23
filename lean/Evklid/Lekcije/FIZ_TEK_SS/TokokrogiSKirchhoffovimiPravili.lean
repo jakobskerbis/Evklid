@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/tokokrogi-s-kirchhoffovimi-pravili.md
-sha256: 4f32f50aac18640274635ffea9edb5f7a25f12a30fff8249098086a9761aa4c1
+sha256: 27e8104ff9ccf364cdb1d8b61239f9bc4e915b7950d5856cb1cb3dba1c16863a
 Model: količine so realna števila v osnovnih enotah SI (V, Ω, A, W). Ohmov zakon in Kirchhoffovi pravili sta predpostavki.
 `Krog Ug Ri R I`: realni vir (gonilna napetost Ug, notranji upor Ri) z enim upornikom R: po zanki je Ug − I·Ri − I·R = 0; napetost na sponkah
 je napetost na uporniku, I·R. Zančno pravilo je izpeljano iz tega, da ima vsaka točka en sam potencial. `Dve`: dve bateriji in upornik R
@@ -423,7 +423,7 @@ theorem enaka_moc (Ug Ri R R' : ℝ) (hU : Ug ≠ 0) (hi : 0 < Ri) (hR : 0 < R) 
 
 /-- Primer 3, korak 4: različna upora z isto močjo natanko pri R·R′ = Ri².
 trditev: FIZ-TEK-SS/tokokrogi-s-kirchhoffovimi-pravili#primer3-zmnozek
-besedilo: »Opazi: $2 \cdot 8 = 16 = R_i^2$. Upora z enako močjo imata zmnožek $R_i^2$.« -/
+besedilo: »Opazi: $2 \cdot 8 = 16 = R_i^2$. Različna upora z enako močjo imata zmnožek $R_i^2$.« -/
 theorem primer3_zmnozek (Ug Ri R R' : ℝ) (hU : Ug ≠ 0) (hi : 0 < Ri) (hR : 0 < R) (hR' : 0 < R') (hne : R ≠ R') :
     (2 * 8 : ℝ) = 16 ∧ (16 : ℝ) = 4 ^ 2 ∧ (moc Ug Ri R = moc Ug Ri R' ↔ R * R' = Ri ^ 2) :=
   ⟨by norm_num, by norm_num, by rw [enaka_moc Ug Ri R R' hU hi hR hR']; simp [hne]⟩

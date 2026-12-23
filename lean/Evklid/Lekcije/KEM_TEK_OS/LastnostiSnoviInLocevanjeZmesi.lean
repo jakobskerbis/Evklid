@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-OS/lastnosti-snovi-in-locevanje-zmesi.md
-sha256: 7c43388081b88bd007b917531ade7fec26e833c00ae6e11583e5476fd4917844
+sha256: c04c9e2f2ee4662cd13dccf3072f2afac29d9a192023565ef4c9992356a04b99
 Model: mase v g, prostornine v cm³ (1 mL = 1 cm³), gostota `ρ = m / V` v g/cm³, cene v evrih. Topnost `s` je masa topljenca, ki
 nasiti 100 g vode; v `v` gramih vode se od mase `m` raztopi `raztopljeno s v m = min m (s · v / 100)`, izločeni kristali so razlika
 raztopljenega pred ohlajanjem in po njem. Topnosti soli v isti vodi sta neodvisni (predpostavka lekcije). Masa raztopine je vsota
@@ -182,7 +182,7 @@ example := primer2_delez (90 / 340) (by norm_num)
 /-- Primer 3, obrazec: iz 100 g vode se izloči raztopljena masa minus topnost pri nižji temperaturi, če je raztopljenega vsaj
 toliko, kot je ta topnost (sicer se ne izloči nič).
 trditev: KEM-TEK-OS/lastnosti-snovi-in-locevanje-zmesi#primer3-obrazec
-besedilo: »masa kristalov $=$ raztopljena masa $-$ topnost pri nižji temperaturi (za $100\,\mathrm{g}$ vode)« -/
+besedilo: »masa kristalov $=$ raztopljena masa $-$ topnost pri nižji temperaturi (za $100\,\mathrm{g}$ vode, če je raztopljenega vsaj toliko)« -/
 theorem primer3_obrazec (s₁ s₂ m : ℝ) (h : m ≤ s₁) : raztopljeno s₁ 100 m = m ∧ (s₂ ≤ m → kristali s₁ s₂ 100 m = m - s₂) ∧
     (m ≤ s₂ → kristali s₁ s₂ 100 m = 0) := by
   have h1 : raztopljeno s₁ 100 m = m := by rw [raztopljeno, min_eq_left (by linarith)]

@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine.md
-sha256: 80fbbf2dfd548d6920cc5010cf6d5281603d79ab6e261ffaa6ae60e335c96546
+sha256: ec19326988d24c5daa25af68ae404ba60dea8c20af8b3c215dd96794fadfa6e0
 Model: zunanja konfiguracija prehodne kovine [Ar] 3dᵈ 4sˢ je par (d, s); pri tvorbi iona (`odvzemi`) po pravilu lekcije najprej odidejo elektroni 4s, nato 3d.
 Število d + s je vrstno število − 18 (Ar); konfiguracije Ni 3d⁸4s², Zn 3d¹⁰4s² in Sc 3d¹4s² so iz periodnega sistema. Skok ionizacijske energije je pri k-tem elektronu, če
 je razlika E_k − E_(k−1) večja od vseh drugih zaporednih razlik (energije so podatki lekcije). Kompleks je centralni ion z oksidacijskim številom `x` in seznam nabojev
 ligandov; naboj kompleksa je vsota vseh nabojev, koordinacijsko število pa število ligandov (vsak ligand lekcije tvori eno vez). Rimska številka v imenu je `x`, predpona
-(tetra, heksa …) je število ligandov. Oborina AgCl je iz kloridov zunaj oklepaja, po en na Ag⁺. Množine so realna števila v mol, mase v g; »≈« in zaokroženi »=« so
-dokazani z mejo pol enote zadnjega zapisanega mesta.
+(tetra, heksa …) je število ligandov. Oborina AgCl je iz kloridov zunaj oklepaja, po en na Ag⁺. Množine so realna števila v mol, mase v g; vrednosti pri »≈« so
+dokazane z mejo pol enote zadnjega zapisanega mesta.
 Ni v Leanu: barve in njihov vzrok, lastnosti kovin in obstojnost ionov, zakaj 4s odide pred 3d, bloki periodnega sistema, katera snov je lahko ligand, dokazne reakcije in
 Tollensov poskus, mesto skoka pri manganu (energij v lekciji ni), pravila poimenovanja, risbe, zgodovina, analogija in primeri iz življenja.
 -/
@@ -207,13 +207,13 @@ theorem p3_obrazec (nS nA mS mA MS MA k : ℝ) (h1 : mS = nS * MS) (h2 : mA = nA
 example := p3_obrazec 1 2 10 20 10 10 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- trditev: KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine#p3-spojina
-besedilo: »$n(\mathrm{spojina}) = \dfrac{2{,}50\,\mathrm{g}}{250{,}4\,\mathrm{g/mol}} = 9{,}98 \cdot 10^{-3}\,\mathrm{mol}$.« -/
+besedilo: »$n(\mathrm{spojina}) = \dfrac{2{,}50\,\mathrm{g}}{250{,}4\,\mathrm{g/mol}} \approx 9{,}98 \cdot 10^{-3}\,\mathrm{mol}$.« -/
 theorem p3_spojina (n : ℝ) (h : 2.50 = n * 250.4) : n = 2.50 / 250.4 ∧ |n - 9.98 / 10 ^ 3| ≤ 0.005 / 10 ^ 3 := by racun
 
 example := p3_spojina (2.50 / 250.4) (by norm_num)
 
 /-- trditev: KEM-SS-4/prehodni-elementi-in-koordinacijske-spojine#p3-agcl
-besedilo: »$n(\mathrm{AgCl}) = \dfrac{2{,}86\,\mathrm{g}}{143{,}3\,\mathrm{g/mol}} = 2{,}00 \cdot 10^{-2}\,\mathrm{mol}$.« -/
+besedilo: »$n(\mathrm{AgCl}) = \dfrac{2{,}86\,\mathrm{g}}{143{,}3\,\mathrm{g/mol}} \approx 2{,}00 \cdot 10^{-2}\,\mathrm{mol}$.« -/
 theorem p3_agcl (n : ℝ) (h : 2.86 = n * 143.3) : n = 2.86 / 143.3 ∧ |n - 2.00 / 10 ^ 2| ≤ 0.005 / 10 ^ 2 := by racun
 
 example := p3_agcl (2.86 / 143.3) (by norm_num)

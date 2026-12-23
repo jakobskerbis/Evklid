@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/mesane-maturitetne-naloge.md
-sha256: 9872c9b84d1633a064ce73b6d62c004d290a252491740fd27ac92fd272461d67
+sha256: 02f8b4f2a464622584ac931bb490df0fe51da72f8d3caaae183dff18d1b105f6
 Model: količine so realna števila v enotah, ki jih navaja lekcija (SI, pri Keplerju tudi leta in a.e.); enote so izpuščene. Zakoni so definicije: `nihaj` (nitno
 nihalo 2π√(l/g)), `sila` (gravitacijski zakon GmM/r²), `stefan` (σT⁴), `izsev` (4πR²σT⁴), `tok` (L/(4πd²)), `kepler` (2π√(a³/(GM))), `moc` (U²/R). Obrazec za
 `kepler` je za krožno tirnico izpeljan iz gravitacijskega in 2. Newtonovega zakona. Pri prostem padu je izhodišče h = gt²/2. Sorazmernost y ∝ xⁿ pomeni y = k·xⁿ s stalnim k; ulomljena potenca je realna potenca. Vsa razmerja so izpeljana iz teh definicij za
@@ -171,7 +171,7 @@ theorem premisli_nit : (4 : ℝ) = 16 * 0.25 ∧ √16 = 4 ∧ nihaj 4 9.81 = 4 
 
 /-- Tabela zakonov, nihalo: T = (2π/√g)·l^(1/2); dvakrat daljša nit da √2 ≈ 1,41-krat, štirikrat daljša 2-krat daljši nihaj.
 trditev: FIZ-SS-4/mesane-maturitetne-naloge#zakon-nihalo
-besedilo: »| nihalo | $T \propto l^{1/2}$ | $1{,}41$-krat | $2$-krat |« -/
+besedilo: »| nihalo | $T \propto l^{1/2}$ | $\approx 1{,}41$-krat | $2$-krat |« -/
 theorem zakon_nihalo (l g : ℝ) (hl : 0 ≤ l) : nihaj l g = 2 * π / √g * l ^ (1 / 2 : ℝ) ∧ nihaj (2 * l) g = √2 * nihaj l g ∧
     |√2 - 1.41| < 0.005 ∧ nihaj (4 * l) g = 2 * nihaj l g := by
   refine ⟨?_, nihaj_k l g 2 (by norm_num), ?_, (uvod_nihalo l g).1⟩
@@ -215,7 +215,7 @@ theorem koren64 : √(4 ^ 3) = 8 := koren_kv (by norm_num) (by norm_num)
 
 /-- Tabela zakonov, Kepler: T = (2π/√(GM))·a^(3/2); dvakratna polos da ≈ 2,83-krat, štirikratna 8-krat daljši obhodni čas.
 trditev: FIZ-SS-4/mesane-maturitetne-naloge#zakon-kepler
-besedilo: »| 3. Keplerjev zakon | $T \propto a^{3/2}$ | $2{,}83$-krat | $8$-krat |« -/
+besedilo: »| 3. Keplerjev zakon | $T \propto a^{3/2}$ | $\approx 2{,}83$-krat | $8$-krat |« -/
 theorem zakon_kepler (G M a : ℝ) (ha : 0 ≤ a) : kepler G M a = 2 * π / √(G * M) * a ^ (3 / 2 : ℝ) ∧
     kepler G M (2 * a) = 2 ^ (3 / 2 : ℝ) * kepler G M a ∧ |(2 : ℝ) ^ (3 / 2 : ℝ) - 2.83| < 0.005 ∧
     kepler G M (4 * a) = 8 * kepler G M a := by
@@ -531,7 +531,7 @@ example := napaka_linearno 1 1 1 (by norm_num) (by norm_num)
 
 /-- Pogoste napake: z obrnjenim razmerjem dobimo 2,01·√(1,62/9,81) ≈ 0,82 s, manj kot na Zemlji; v resnici da večji g krajši čas.
 trditev: FIZ-SS-4/mesane-maturitetne-naloge#napaka-obrnjeno
-besedilo: »Pri $T \propto g^{-1/2}$ učenec pomnoži s $\sqrt{1{,}62/9{,}81}$ in dobi, da nihalo na Luni niha hitreje ($0{,}82\,\mathrm{s}$). Negativna potenca pomeni: večji $g$, krajši čas.« -/
+besedilo: »Pri $T \propto g^{-1/2}$ učenec pomnoži s $\sqrt{1{,}62/9{,}81}$ in dobi, da nihalo na Luni niha hitreje (približno $0{,}82\,\mathrm{s}$). Negativna potenca pomeni: večji $g$, krajši čas.« -/
 theorem napaka_obrnjeno : |2.01 * √(1.62 / 9.81) - 0.82| < 0.005 ∧ 2.01 * √(1.62 / 9.81) < 2.01 ∧
     ∀ l g g' : ℝ, 0 < l → 0 < g → g < g' → nihaj l g' < nihaj l g := by
   have h := koren (x := 1.62 / 9.81) (a := 0.4063) (b := 0.4065) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -653,7 +653,7 @@ theorem mars_kub : |((2.28 : ℝ) * 10 ^ 11) ^ 3 - 1.185 * 10 ^ 34| < 0.0005 * 1
 
 /-- Polni račun, korak 3: količnik ≈ 8,93·10¹³, koren (zaokrožen) 9,45·10⁶.
 trditev: FIZ-SS-4/mesane-maturitetne-naloge#mars-koren
-besedilo: »$\dfrac{a^3}{G M_S} \approx 8{,}93\cdot10^{13}\,\mathrm{s^2}$, koren je $9{,}45\cdot10^{6}\,\mathrm{s}$.« -/
+besedilo: »$\dfrac{a^3}{G M_S} \approx 8{,}93\cdot10^{13}\,\mathrm{s^2}$, koren je približno $9{,}45\cdot10^{6}\,\mathrm{s}$.« -/
 theorem mars_koren : |((2.28 : ℝ) * 10 ^ 11) ^ 3 / (6.67 / 10 ^ 11 * (1.99 * 10 ^ 30)) - 8.93 * 10 ^ 13| < 0.005 * 10 ^ 13 ∧
     |√(((2.28 : ℝ) * 10 ^ 11) ^ 3 / (6.67 / 10 ^ 11 * (1.99 * 10 ^ 30))) - 9.45 * 10 ^ 6| < 0.005 * 10 ^ 6 := by
   have h := koren (x := ((2.28 : ℝ) * 10 ^ 11) ^ 3 / (6.67 / 10 ^ 11 * (1.99 * 10 ^ 30))) (a := 9449000) (b := 9450000)

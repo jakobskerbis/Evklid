@@ -181,7 +181,7 @@ $\dfrac{1}{0{,}4} + \dfrac{1}{1{,}2} = \dfrac{10}{3}$, zato je $\dfrac{1}{f} = \
 - Za celo postavo potrebuješ zrcalo, visoko pol tvoje višine, ne glede na razdaljo.
 - Zbiralna leča zbere vzporedne žarke v gorišču $F$ na razdalji $f$; slika zelo oddaljenega telesa nastane v gorišču.
 - Značilni žarki: vzporedni gre po leči skozi gorišče, žarek skozi središče gre naravnost, žarek skozi gorišče gre po leči vzporedno.
-- Enačba leče $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{f}$ in povečava $\dfrac{S}{P} = \dfrac{b}{a}$. Za $a > f$ je slika realna in obrnjena, za $a < f$ navidezna in pokončna.
+- Enačba leče $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{f}$ in povečava $\dfrac{S}{P} = \dfrac{|b|}{a}$. Za $a > f$ je slika realna in obrnjena, za $a < f$ navidezna in pokončna ($b < 0$).
 
 ## Drugače: Na sliki
 

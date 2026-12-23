@@ -4,7 +4,7 @@ sha256: 631dc10b9b006f4cf25a066f82b9cf9b0d0f688b52b5b2e3e8f9db361eb457ca
 Model: molekula je ogrodje iz oštevilčenih atomov C (od 0) s seznamom vezi med njimi (enojna, dvojna, trojna = 1, 2, 3 skupni pari). Vsak C ima štiri
 vezi, vsak H eno, zato je na atomu C toliko H, kolikor vezi manjka do 4; veljavno ogrodje (`Molekula`) nikjer ne preseže 4. Racionalna formula je
 seznam števil H po skupinah, molekulska par (število C, število H). Dve ogrodji imata isto zgradbo, če ju prevede preštevilčenje atomov.
-Izobutan ima številke 0, 1, 2 v vrsti in 3 v oklepaju. Molske mase C 12 in H 1 g/mol, mase v g, množine v mol.
+Atom tvori toliko vezi, kolikor elektronov mu manjka do okteta (pravilo lekcije). Izobutan ima številke 0, 1, 2 v vrsti in 3 v oklepaju. Molske mase C 12 in H 1 g/mol, mase v g, množine v mol.
 Ni v Leanu: zakaj ima ogljik štiri valenčne elektrone, število znanih spojin, kaj uvrščamo med organske snovi, tetraedrski kot 109,5° in
 prostorska oblika, različne lastnosti butana in izobutana, zgodovina (Wöhler), simulacija, risbe, besedila nalog.
 -/
@@ -160,12 +160,30 @@ trditev: KEM-OS-9/ogljik-in-organske-spojine#trojna
 besedilo: »| trojna | $\mathrm{C{\equiv}C}$ | $3$ | etin $\mathrm{C_2H_2}$ |« -/
 theorem trojna : Molekula 2 etin ∧ pari etin = 3 ∧ vodiki 2 etin = 2 := by decide
 
-/-- Razlaga 4: dvojna vez zasede dve, trojna tri od štirih vezi, zato je H na takem atomu manj kot pri enojni.
+/-- Vsaka vez zasede na obeh svojih atomih toliko vezi, kolikor je njen red.
+pomozno -/
+theorem vez_zasede (v : List Vez) (t : Vez) (ht : t ∈ v) : t.2.2 ≤ stopnja v t.1 ∧ t.2.2 ≤ stopnja v t.2.1 := by
+  induction v with
+  | nil => simp at ht
+  | cons s v ih =>
+    simp only [stopnja, List.map_cons, List.sum_cons] at ih ⊢
+    rcases List.mem_cons.1 ht with rfl | h
+    · simp only [ite_true]; omega
+    · have := ih h; omega
+
+/-- Razlaga 4: dvojna vez zasede dve, trojna tri od štirih vezi, zato je H na takem atomu manj kot pri enojni; v vsakem ogrodju
+nosi atom C ob dvojni vezi največ 2, ob trojni največ 1 atom H.
 trditev: KEM-OS-9/ogljik-in-organske-spojine#manj-vodika
 besedilo: »Dvojna vez šteje kot **dve** od štirih vezi ogljika, trojna kot **tri**. Na vsak tak atom C se zato veže manj vodika.« -/
-theorem manj_vodika : ∀ i < 2, stopnja eten i = 2 ∧ stopnja etin i = 3 ∧ naC eten i < naC etan i ∧ naC etin i < naC eten i := by decide
+theorem manj_vodika : (∀ i < 2, stopnja eten i = 2 ∧ stopnja etin i = 3 ∧ naC eten i < naC etan i ∧ naC etin i < naC eten i) ∧
+    ∀ v : List Vez, ∀ t ∈ v, (t.2.2 = 2 → naC v t.1 ≤ 2 ∧ naC v t.2.1 ≤ 2) ∧ (t.2.2 = 3 → naC v t.1 ≤ 1 ∧ naC v t.2.1 ≤ 1) := by
+  refine ⟨by decide, fun v t ht => ?_⟩
+  have := vez_zasede v t ht
+  simp only [naC]
+  constructor <;> intro h <;> omega
 
-example := manj_vodika 0 (by decide)
+example := manj_vodika.1 0 (by decide)
+example := (manj_vodika.2 propen (0, 1, 2) (by decide)).1 rfl
 
 /-- Premisli: eten ima 2 + 2, etan 3 + 3 atomov H.
 trditev: KEM-OS-9/ogljik-in-organske-spojine#eten-etan
@@ -379,7 +397,7 @@ example := roke_dvojna 0 (by decide)
 
 /-- Preveri se 1: metan, en C in štirje H.
 trditev: KEM-OS-9/ogljik-in-organske-spojine#k1-metan
-besedilo: »Metan je najpreprostejši ogljikovodik: en C, štirje H. Je organska spojina.« -/
+besedilo: »ogljikovodik: en C, štirje H« -/
 theorem k1_metan : Molekula 1 [] ∧ skupine 1 [] = [4] := by decide
 
 /-- Preveri se 2: po 2 H na vsak C da 12, krajna pa imata po 3.

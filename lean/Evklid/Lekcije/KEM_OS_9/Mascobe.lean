@@ -326,7 +326,9 @@ example := hrana_odgovor (12000 / 38) (12000 / 17) (by norm_num) (by norm_num)
 trditev: KEM-OS-9/mascobe#sladkor-obrazec
 besedilo: »$E = m_{\text{oh}} \cdot e_{\text{oh}}$, nato $m_{\text{m}} = \dfrac{E}{e_{\text{m}}}$« -/
 theorem sladkor_obrazec (E moh eoh mm em : ℝ) (hE : E = moh * eoh) (he : 0 < em) (h : E = mm * em) :
-    E = moh * eoh ∧ mm = E / em := ⟨hE, by rw [h, mul_div_cancel_right₀ _ he.ne']⟩
+    mm = E / em ∧ mm = moh * eoh / em := by
+  have k : mm = E / em := by rw [h, mul_div_cancel_right₀ _ he.ne']
+  exact ⟨k, by rw [← hE, k]⟩
 
 example := sladkor_obrazec 1700 100 17 (1700 / 38) 38 (by norm_num) (by norm_num) (by norm_num)
 
@@ -462,12 +464,24 @@ theorem hidroliza_pristet_glicerol (k v : Snov) (h : Mascoba k v) (hv : M v = 89
 
 example := hidroliza_pristet_glicerol stearinska tristearin tristearin_nastanek mtristearin
 
-/-- Hidroliza: molska masa kisline je 284, enaka kot pri stearinski kislini.
+/-- Hidroliza: molska masa kisline je 284. Edina maščobna kislina brez obročev z `d < 7` dvojnimi vezmi C=C (`H + 2 d = 2 n`) in to maso je
+stearinska (n = 18, d = 0).
 trditev: KEM-OS-9/mascobe#hidroliza-kislina
 besedilo: »$\dfrac{890 + 3 \cdot 18 - 92}{3} = \dfrac{852}{3} = 284\,\text{g/mol}$, to je stearinska kislina.« -/
 theorem hidroliza_pravilno (k v : Snov) (h : Mascoba k v) (hv : M v = 890) :
-    M k = (890 + 3 * 18 - 92) / 3 ∧ M k = 852 / 3 ∧ M k = 284 ∧ M k = M stearinska := by
-  rw [hidroliza_kislina k v h hv, mstearinska]; norm_num
+    M k = (890 + 3 * 18 - 92) / 3 ∧ M k = 852 / 3 ∧ M k = 284 ∧ M k = M stearinska ∧
+      ∀ n d : ℕ, d < 7 → k .C = n → k .H + 2 * d = 2 * n → k .O = 2 → k .Na = 0 → n = 18 ∧ d = 0 ∧ k = stearinska := by
+  have m' := hidroliza_kislina k v h hv
+  refine ⟨by rw [m']; norm_num, by rw [m']; norm_num, m', by rw [m', mstearinska], fun n d hd hC hH hO hN => ?_⟩
+  simp only [M, vsi, Ar, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hC, hO, hN] at m'
+  have q : k .H + 12 * n + 32 = 284 := by
+    have : ((k .H + 12 * n + 32 : ℕ) : ℝ) = (284 : ℕ) := by push_cast at m' ⊢; linarith
+    exact_mod_cast this
+  have hn : n = 18 := by omega
+  have h0 : d = 0 := by omega
+  refine ⟨hn, h0, ?_⟩
+  funext x
+  cases x <;> simp only [stearinska] <;> omega
 
 example := hidroliza_pravilno stearinska tristearin tristearin_nastanek mtristearin
 

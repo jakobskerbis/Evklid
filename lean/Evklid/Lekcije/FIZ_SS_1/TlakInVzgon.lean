@@ -10,6 +10,7 @@ zakon privzet: `vzgon ρt g V` je teža tekočine s prostornino V potopljenega d
 tone, če je vzgon večji, enak ali manjši od teže. Plavanje (mirovanje) pomeni vzgon = teža. »≈«, »približno« in »okoli« so meje
 napake polovice zadnjega zapisanega mesta (z ≤, kjer je vrednost točno na polovici).
 Ni v Leanu: Arhimedov zakon za poljubno obliko telesa, enakost tlaka v vse smeri in pravokotnost sile (naravna zakona),
+neodvisnost tlaka od oblike posode s poševnimi stenami (dokazana je le neodvisnost od ploščine navpičnega stolpca),
 odvisnost gostote od temperature, tabela gostot in zračni tlak (merjeni podatki), bolečina v ušesih, oblika jezu, simulacija,
 risbe, zgodbe in navodila.
 -/
@@ -531,7 +532,7 @@ example := gora_1 500 1000 9.8 0.002 0.001 (by norm_num) (by norm_num) (by norm_
 /-- Primer 3, 2. korak.
 trditev: FIZ-SS-1/tlak-in-vzgon#gora-2
 besedilo: »**Delež pod gladino:** $\dfrac{920}{1025} \approx 0{,}898$, torej približno $90\,\%$.« -/
-theorem gora_2 : |(920 : ℝ) / 1025 - 0.898| < 0.0005 ∧ |(920 : ℝ) / 1025 - 0.9| < 0.05 := by norm_num [abs_lt]
+theorem gora_2 : |(920 : ℝ) / 1025 - 0.898| < 0.0005 ∧ |(920 : ℝ) / 1025 - 0.9| < 0.005 := by norm_num [abs_lt]
 
 /-- Primer 3, 3. korak: nadvodni del Vn = V − Vi je približno desetina, pri vsaki prostornini V gore.
 trditev: FIZ-SS-1/tlak-in-vzgon#gora-3

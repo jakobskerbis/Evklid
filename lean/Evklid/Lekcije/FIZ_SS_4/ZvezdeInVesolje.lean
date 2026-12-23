@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-SS-4/zvezde-in-vesolje.md
-sha256: cb475375232fa84f3de13b05d7f2a27776df1becb344b273f3a7254d81ea0d1b
+sha256: 2d125283b4a576e0285da6ac0040d8060efba3837863913f621dfb5d4e379b54
 Model: `j T` = σT⁴ (Stefanov zakon, σ = 5,67·10⁻⁸), `izsev R T` = 4πR²·j(T), `gostota L d` = L/(4πd²), Wienova konstanta
 `kW` = 2,90·10⁻³. Oblika Wienovega in Stefanovega zakona je izpeljana iz splošnega spektra λ⁻⁵·f(λT). Paralaksa: pri majhnem kotu je
 d·p = 1 a.e. (p v radianih), ločna sekunda je π/648000; parsek je razdalja pri p = 1″. Za enote razdalj so vzete natančne vrednosti
 a.e. = 149 597 870 700 m, c = 299 792 458 m/s, leto 365,25 dneva, u = 1,66053907·10⁻²⁷ kg, 1 MeV = 1,602176634·10⁻¹³ J; v nalogah
-c = 3,00·10⁸ m/s kot v lekciji. Količine so realna števila v enotah SI. Zaokrožene vrednosti (tudi tam, kjer lekcija piše »=«) so
+c = 3,00·10⁸ m/s kot v lekciji. Količine so realna števila v enotah SI. Zaokrožene vrednosti so
 dokazane z mejami na zapisana mesta.
 Ni v Leanu: izmerjeni podatki (temperature, polmeri, razdalje, paralakse, starost), barve, HR-diagram, potek fuzije in razvoj zvezd,
 kopice in galaksije, da so zvezde črna telesa, vrednosti konstant iz Planckovega zakona, zgodba, simulacija, navodila.
@@ -268,7 +268,7 @@ theorem svetlobno_leto : svl = 299792458 * (365.25 * 86400) ∧ |svl - 9.46e15| 
 
 /-- Tabela: parsek je na tri mesta 3,09·10¹⁶ m oziroma 3,26 svetlobnega leta.
 trditev: FIZ-SS-4/zvezde-in-vesolje#parsek
-besedilo: »| parsek (pc) | $3{,}09\cdot10^{16}$ | $3{,}26$ svetlobnega leta |« -/
+besedilo: »| parsek (pc) | $3{,}09\cdot10^{16}$ | približno $3{,}26$ svetlobnega leta |« -/
 theorem parsek : |pc - 3.09e16| < 0.005e16 ∧ |pc / svl - 3.26| < 0.005 := by
   obtain ⟨h1, h2⟩ := pc_meji
   have hs : 0 < svl := by unfold svl; norm_num
@@ -348,12 +348,12 @@ example := p2_obrazec (4 * π * 2 ^ 2) 2 1 (by norm_num)
 
 /-- Primer 2, korak 1: površina krogle s polmerom 1,50·10¹¹ m na štiri mesta.
 trditev: FIZ-SS-4/zvezde-in-vesolje#p2-povrsina
-besedilo: »Njena površina je $4\pi d^2 = 4\pi \cdot (1{,}50\cdot10^{11})^2 = 2{,}827\cdot10^{23}\,\mathrm{m^2}$.« -/
+besedilo: »Njena površina je $4\pi d^2 = 4\pi \cdot (1{,}50\cdot10^{11})^2 \approx 2{,}827\cdot10^{23}\,\mathrm{m^2}$.« -/
 theorem p2_povrsina : |4 * π * (1.50e11) ^ 2 - 2.827e23| < 0.0005e23 := krog1 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 2, korak 2: izsev na štiri mesta (iz zaokrožene in iz nezaokrožene površine).
 trditev: FIZ-SS-4/zvezde-in-vesolje#p2-izsev
-besedilo: »Vsak kvadratni meter te krogle prejme $j_0$: $L = 2{,}827\cdot10^{23} \cdot 1360 = 3{,}845\cdot10^{26}\,\mathrm{W}$.« -/
+besedilo: »Vsak kvadratni meter te krogle prejme $j_0$: $L = 2{,}827\cdot10^{23} \cdot 1360 \approx 3{,}845\cdot10^{26}\,\mathrm{W}$.« -/
 theorem p2_izsev (L : ℝ) (h : 1360 = gostota L 1.50e11) : L = 4 * π * (1.50e11) ^ 2 * 1360 ∧
     |(2.827e23 * 1360 : ℝ) - 3.845e26| < 0.0005e26 ∧ |L - 3.845e26| < 0.0005e26 := by
   have e := (p2_obrazec L 1.50e11 1360 (by norm_num)).1 h
@@ -386,18 +386,18 @@ example := p3_obrazec (izsev 1 1) 1 1 (j 1) kW (by norm_num) (by norm_num) rfl r
 
 /-- Primer 3, korak 1: površina Sonca na štiri mesta.
 trditev: FIZ-SS-4/zvezde-in-vesolje#p3-povrsina
-besedilo: »Površina Sonca: $4\pi R^2 = 4\pi \cdot (6{,}96\cdot10^{8})^2 = 6{,}087\cdot10^{18}\,\mathrm{m^2}$.« -/
+besedilo: »Površina Sonca: $4\pi R^2 = 4\pi \cdot (6{,}96\cdot10^{8})^2 \approx 6{,}087\cdot10^{18}\,\mathrm{m^2}$.« -/
 theorem p3_povrsina : |4 * π * (6.96e8) ^ 2 - 6.087e18| < 0.0005e18 := krog1 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 3, korak 2: gostota toka na površju na štiri mesta (iz zaokrožene in nezaokrožene površine).
 trditev: FIZ-SS-4/zvezde-in-vesolje#p3-gostota
-besedilo: »Moč na kvadratni meter površja: $j = \dfrac{3{,}85\cdot10^{26}}{6{,}087\cdot10^{18}} = 6{,}325\cdot10^{7}\,\mathrm{W/m^2}$.« -/
+besedilo: »Moč na kvadratni meter površja: $j = \dfrac{3{,}85\cdot10^{26}}{6{,}087\cdot10^{18}} \approx 6{,}325\cdot10^{7}\,\mathrm{W/m^2}$.« -/
 theorem p3_gostota : |gostota 3.85e26 6.96e8 - 6.325e7| < 0.0005e7 ∧ |(3.85e26 / 6.087e18 : ℝ) - 6.325e7| < 0.0005e7 :=
   ⟨krogdiv (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num), by rw [abs_lt]; norm_num⟩
 
 /-- Primer 3, korak 3: T⁴ = j/σ, na štiri mesta 1,116·10¹⁵ (iz zaokroženega j).
 trditev: FIZ-SS-4/zvezde-in-vesolje#p3-deljenje
-besedilo: »Delimo s $\sigma$: $\dfrac{j}{\sigma} = \dfrac{6{,}325\cdot10^{7}}{5{,}67\cdot10^{-8}} = 1{,}116\cdot10^{15}\,\mathrm{K^4}$.« -/
+besedilo: »Delimo s $\sigma$: $\dfrac{j}{\sigma} = \dfrac{6{,}325\cdot10^{7}}{5{,}67\cdot10^{-8}} \approx 1{,}116\cdot10^{15}\,\mathrm{K^4}$.« -/
 theorem p3_deljenje : (∀ g T : ℝ, g = j T ↔ T ^ 4 = g / sig) ∧ |6.325e7 / sig - 1.116e15| < 0.0005e15 := by
   refine ⟨fun g T => ?_, by unfold sig; rw [abs_lt]; norm_num⟩
   rw [eq_div_iff sig_pos.ne', j]
@@ -415,7 +415,7 @@ example := p3_koren (√(√1.116e15)) (Real.sqrt_nonneg _) (by
 
 /-- Primer 3, korak 5: vrh sevanja pri 5780 K je na tri mesta 502 nm.
 trditev: FIZ-SS-4/zvezde-in-vesolje#p3-preizkus
-besedilo: »\lambda_{\max} = \dfrac{2{,}90\cdot10^{-3}}{5780} = 5{,}02\cdot10^{-7}\,\mathrm{m}$, to je $502\,\mathrm{nm}$« -/
+besedilo: »\lambda_{\max} = \dfrac{2{,}90\cdot10^{-3}}{5780} \approx 5{,}02\cdot10^{-7}\,\mathrm{m}$, to je $502\,\mathrm{nm}$« -/
 theorem p3_preizkus (l : ℝ) (h : l * 5780 = kW) : l = 2.90e-3 / 5780 ∧ |l - 5.02e-7| < 0.005e-7 ∧ nm 502 = 5.02e-7 := by
   have e : l = 2.90e-3 / 5780 := by rw [eq_div_iff (by norm_num), h, kW]
   refine ⟨e, by rw [e, abs_lt]; norm_num, by unfold nm; norm_num⟩
@@ -586,7 +586,7 @@ example := povzetek_izsev 1 1 1 (izsev 1 1 / (4 * π * 1 ^ 2)) (by norm_num) (by
 
 /-- Povzetek razdalj na tri mesta in d = 1/p v parsekih (majhen kot p > 0).
 trditev: FIZ-SS-4/zvezde-in-vesolje#povzetek-razdalje
-besedilo: »Razdalje: $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$, $1$ svetlobno leto $= 9{,}46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} = 3{,}26$ svetlobnega leta; paralaksa $d = 1/p$.« -/
+besedilo: »Razdalje: $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$, $1$ svetlobno leto $\approx 9{,}46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} \approx 3{,}26$ svetlobnega leta; paralaksa $d = 1/p$.« -/
 theorem povzetek_razdalje (d p : ℝ) (hp : 0 < p) (h : d * (p * sekunda) = ae) : |ae - 1.50e11| < 0.005e11 ∧ |svl - 9.46e15| < 0.005e15 ∧
     |pc / svl - 3.26| < 0.005 ∧ d / pc = 1 / p :=
   ⟨by unfold ae; rw [abs_lt]; norm_num, svetlobno_leto.2, parsek.2, (paralaksa d p hp h).1⟩
@@ -599,13 +599,13 @@ example := povzetek_razdalje pc 1 (by norm_num) (by
 
 /-- Sirij 1: razdalja 2,64 pc = 8,16·10¹⁶ m = 8,6 svetlobnega leta (zaokroženo).
 trditev: FIZ-SS-4/zvezde-in-vesolje#sirij-razdalja
-besedilo: »Izmerjena paralaksa je $p = 0{,}379''$. Torej $d = 1/0{,}379 = 2{,}64\,\mathrm{pc}$, to je $2{,}64 \cdot 3{,}09\cdot10^{16} = 8{,}16\cdot10^{16}\,\mathrm{m}$ ali $8{,}6$ svetlobnega leta.« -/
+besedilo: »Izmerjena paralaksa je $p = 0{,}379''$. Torej $d = 1/0{,}379 \approx 2{,}64\,\mathrm{pc}$, to je $2{,}64 \cdot 3{,}09\cdot10^{16} \approx 8{,}16\cdot10^{16}\,\mathrm{m}$ ali približno $8{,}6$ svetlobnega leta.« -/
 theorem sirij_razdalja : |(1 / 0.379 : ℝ) - 2.64| < 0.005 ∧ |(2.64 * 3.09e16 : ℝ) - 8.16e16| < 0.005e16 ∧ |(2.64 * 3.26 : ℝ) - 8.6| < 0.05 := by
   refine ⟨?_, ?_, ?_⟩ <;> rw [abs_lt] <;> norm_num
 
 /-- Sirij 2: izsev iz gostote toka in razdalje; okoli 25-krat Sončev.
 trditev: FIZ-SS-4/zvezde-in-vesolje#sirij-izsev
-besedilo: »Na Zemlji izmerimo od Sirija $j = 1{,}15\cdot10^{-7}\,\mathrm{W/m^2}$. Izsev je $L = 4\pi d^2 j = 8{,}37\cdot10^{34}\,\mathrm{m^2} \cdot 1{,}15\cdot10^{-7}\,\mathrm{W/m^2} \approx 9{,}6\cdot10^{27}\,\mathrm{W}$, okoli $25$-krat več kot Sonce.« -/
+besedilo: »Na Zemlji izmerimo od Sirija $j = 1{,}15\cdot10^{-7}\,\mathrm{W/m^2}$. Izsev je $L = 4\pi d^2 j \approx 8{,}37\cdot10^{34}\,\mathrm{m^2} \cdot 1{,}15\cdot10^{-7}\,\mathrm{W/m^2} \approx 9{,}6\cdot10^{27}\,\mathrm{W}$, okoli $25$-krat več kot Sonce.« -/
 theorem sirij_izsev (L : ℝ) (h : 1.15e-7 = gostota L 8.16e16) : L = 4 * π * (8.16e16) ^ 2 * 1.15e-7 ∧
     |4 * π * (8.16e16) ^ 2 - 8.37e34| < 0.005e34 ∧ |(8.37e34 * 1.15e-7 : ℝ) - 9.6e27| < 0.05e27 ∧ |L - 9.6e27| < 0.05e27 ∧
     |L / 3.85e26 - 25| < 0.5 := by
@@ -632,7 +632,7 @@ example := sirij_temperatura (kW / nm 293) (by unfold nm; field_simp)
 
 /-- Sirij 4: gostota toka na površju pri 9900 K na tri mesta.
 trditev: FIZ-SS-4/zvezde-in-vesolje#sirij-gostota
-besedilo: »$\sigma T^4 = 5{,}67\cdot10^{-8} \cdot 9900^4 = 5{,}45\cdot10^{8}\,\mathrm{W/m^2}$.« -/
+besedilo: »$\sigma T^4 = 5{,}67\cdot10^{-8} \cdot 9900^4 \approx 5{,}45\cdot10^{8}\,\mathrm{W/m^2}$.« -/
 theorem sirij_gostota : j 9900 = 5.67e-8 * 9900 ^ 4 ∧ |j 9900 - 5.45e8| < 0.005e8 := by
   unfold j sig; exact ⟨rfl, by rw [abs_lt]; norm_num⟩
 

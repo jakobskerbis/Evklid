@@ -117,15 +117,17 @@ theorem krozenje_prica : (∀ t, HasDerivAt (fun t => 1 * cos (1 * t)) (-sin t) 
 /-- Enakomerno kroženje okoli izhodišča: pospešek je negativni večkratnik krajevnega vektorja, torej kaže proti središču, in ni nič.
 trditev: FIZ-TEK-SS/gravitacija-in-krozenje#pospesek-proti-srediscu
 besedilo: »Vsako kroženje ima zato pospešek proti središču, **centripetalni pospešek** $a_r$.« -/
-theorem pospesek_proti_srediscu (r w : ℝ) (vx vy ax ay : ℝ → ℝ) (hw : w ≠ 0)
+theorem pospesek_proti_srediscu (r w : ℝ) (vx vy ax ay : ℝ → ℝ) (hr : 0 < r) (hw : w ≠ 0)
     (hvx : ∀ t, HasDerivAt (fun t => r * cos (w * t)) (vx t) t) (hvy : ∀ t, HasDerivAt (fun t => r * sin (w * t)) (vy t) t)
     (hax : ∀ t, HasDerivAt vx (ax t) t) (hay : ∀ t, HasDerivAt vy (ay t) t) :
-    ∃ k > 0, ∀ t, ax t = -k * (r * cos (w * t)) ∧ ay t = -k * (r * sin (w * t)) := by
-  refine ⟨w ^ 2, by positivity, fun t => ?_⟩
-  obtain ⟨-, -, h1, h2⟩ := krozenje_odvodi hvx hvy hax hay t
-  exact ⟨by rw [h1]; ring, by rw [h2]; ring⟩
+    (∃ k > 0, ∀ t, ax t = -k * (r * cos (w * t)) ∧ ay t = -k * (r * sin (w * t))) ∧ ∀ t, ax t ^ 2 + ay t ^ 2 ≠ 0 := by
+  refine ⟨⟨w ^ 2, by positivity, fun t => ?_⟩, fun t => ?_⟩ <;> obtain ⟨-, -, h1, h2⟩ := krozenje_odvodi hvx hvy hax hay t
+  · exact ⟨by rw [h1]; ring, by rw [h2]; ring⟩
+  · have e : ax t ^ 2 + ay t ^ 2 = (w ^ 2 * r) ^ 2 := by
+      rw [h1, h2]; linear_combination (w ^ 2 * r) ^ 2 * sin_sq_add_cos_sq (w * t)
+    rw [e]; positivity
 
-example := pospesek_proti_srediscu 1 1 _ _ _ _ one_ne_zero krozenje_prica.1 krozenje_prica.2.1 krozenje_prica.2.2.1 krozenje_prica.2.2.2
+example := pospesek_proti_srediscu 1 1 _ _ _ _ one_pos one_ne_zero krozenje_prica.1 krozenje_prica.2.1 krozenje_prica.2.2.1 krozenje_prica.2.2.2
 
 /-- Velikost pospeška je v²/r.
 pomozno -/
@@ -599,7 +601,7 @@ theorem povzetek_krozenje (r w v a t0 : ℝ) (vx vy ax ay : ℝ → ℝ) (hr : 0
     (hv : v = √(vx t ^ 2 + vy t ^ 2)) (ha : a = √(ax t ^ 2 + ay t ^ 2)) :
     (∃ k > 0, ax t = -k * (r * cos (w * t)) ∧ ay t = -k * (r * sin (w * t))) ∧ a = v ^ 2 / r ∧
       v ^ 2 / r = 4 * π ^ 2 * r / t0 ^ 2 := by
-  obtain ⟨k, hk, h⟩ := pospesek_proti_srediscu r w vx vy ax ay hw.ne' hvx hvy hax hay
+  obtain ⟨⟨k, hk, h⟩, -⟩ := pospesek_proti_srediscu r w vx vy ax ay hr hw.ne' hvx hvy hax hay
   obtain ⟨h1, h2⟩ := velikost_pospeska hr hvx hvy hax hay t hv ha
   have ht : 0 < t0 := by
     by_contra hc

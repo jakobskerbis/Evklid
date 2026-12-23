@@ -1,14 +1,14 @@
 /-
 vir: content/lessons/FIZ-TEK-OS/ocenjevanje-in-merske-napake.md
-sha256: 13a56658c7bbdf5876180c078b81ed3e02d0a0744aabe004230190ee53784fbb
+sha256: 37869be5db37747dc617fa584d8216fb7183cd842e628142f5076c129cc972fd
 Model: meritve so seznam realnih števil v enoti naloge; povprečje `sr` je vsota, deljena s številom meritev (seznam ni prazen),
 `Napaka l d`: d je največje odstopanje |x − povprečje|. Zapis (p ± d) je razmik `Med p d` od p − d do p + d; prava vrednost
 količine v zapisu je katerokoli število iz njega. Zaokrožitev na korak k (`Zaokr k x r`): r je večkratnik k, oddaljen od x manj
 kot k/2. Relativna napaka je količnik napake in vrednosti, 1 % = 0,01; 1 m = 100 cm, 1 cm = 10 mm. »≈« je dokazan z mejami, ki
 ustrezajo zapisanim mestom.
 Ni v Leanu: da je povprečje najboljši približek prave vrednosti in da več meritev pomaga (verjetnostne trditve), dogovor, da pri enakih
-meritvah vzamemo najmanjši razdelek, natančnost odčitka in paralaksa, »razpon je približno dvakrat večji od odstopanja« (splošno le
-enkrat do dvakrat), »vsota odstopanj raste z vsako novo meritvijo« (nova meritev, enaka povprečju, je ne spremeni), risbe, zgodbe, nasveti.
+meritvah vzamemo najmanjši razdelek, natančnost odčitka in paralaksa, da je razpon med enkratnikom in dvakratnikom največjega
+odstopanja, da vsota odstopanj z novimi meritvami praviloma raste, risbe, zgodbe, nasveti.
 -/
 module
 

@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-SS-2/kineticna-teorija-plinov.md
-sha256: 537e2f9479dd6f7b66557a55a6e08868dddc012fc637c3e281e6feb0193e6acb
+sha256: 04988fdf8039ccb2af2e561130b430a97de04a6315d88574847b760cdc386f58
 Model: količine so realna števila v osnovnih enotah SI, količina snovi v kmol, M v kg/kmol (enote so izpuščene). Konstante
 iz lekcije: N_A = 6,02·10²⁶, R = 8310, k = 1,38·10⁻²³. Zakoni so predpostavke: plinska enačba `Plin` (pV = (m/M)RT), prvi zakon
 `Prvi` (A + Q = ΔW_n), enakomerna porazdelitev energije (kT/2 na prostostno stopnjo). `Wn f m M R T` je notranja energija
 f/2·(m/M)·R·T (f = 3 enoatomni, f = 5 dvoatomni plin); iz energij molekul je izpeljana v `notranja_energija` in `dvoatomni`.
 Spremembe so strukture `Izohorna`, `Izobarna`, `Izotermna`. Delo pri izotermni spremembi je `Aiz` = −∫p dV z p = c/V.
-Tretji koren je `k3 x` = x^(1/3). »≈« je dokazan z mejami na zapisana mesta; kjer je v lekciji »=« za zaokroženo vrednost (vode
-V₀, W_k pri 300 K, k = R/N_A v številkah), je prav tako dokazana meja.
+Tretji koren je `k3 x` = x^(1/3). »≈« je dokazan z mejami na zapisana mesta; pri k = R/N_A v številkah
+(v lekciji »=«) je prav tako dokazana meja.
 Ni v Leanu: da resnični plini in snovi ubogajo te zakone (izkustvo), da se atomi v trdnini skoraj dotikajo in molekule ne
 delujejo ena na drugo, starost vesolja kot podatek, izmerjena toplota zraka 718 in 1005, nihanje atomov, primerjava »hitreje
 od zvoka« je dokazana za hitrost zvoka 340 m/s, nasveti, risbe, simulacija, besedila nalog (podatki so v izrekih), definicije.
@@ -219,9 +219,9 @@ theorem rob_kocke {V₀ d : ℝ} (hV : 0 ≤ V₀) (hd : 0 ≤ d) : V₀ = d ^ 3
 
 example := rob_kocke (V₀ := 8) (d := 2) (by norm_num) (by norm_num)
 
-/-- Razlaga 2: voda, V₀ ≈ 3,0·10⁻²⁹ m³ (v lekciji »=«) in d ≈ 3·10⁻¹⁰ m.
+/-- Razlaga 2: voda, V₀ ≈ 3,0·10⁻²⁹ m³ in d ≈ 3·10⁻¹⁰ m.
 trditev: FIZ-SS-2/kineticna-teorija-plinov#voda
-besedilo: »Za vodo ($M = 18\,\mathrm{kg/kmol}$, $\rho = 1000\,\mathrm{kg/m^3}$) dobimo $V_0 = 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$.« -/
+besedilo: »Za vodo ($M = 18\,\mathrm{kg/kmol}$, $\rho = 1000\,\mathrm{kg/m^3}$) dobimo $V_0 \approx 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$.« -/
 theorem voda : |18 / (1000 * NAv) - 3.0 * 10 ^ (-29 : ℤ)| < 0.05 * 10 ^ (-29 : ℤ) ∧
     |k3 (18 / (1000 * NAv)) - 3 * 10 ^ (-10 : ℤ)| < 0.5 * 10 ^ (-10 : ℤ) := by
   refine ⟨by rw [abs_lt]; norm_num [NAv], k3_meja _ _ ?_ ?_ ?_ ?_⟩ <;> norm_num [NAv]
@@ -276,7 +276,7 @@ example := povprecna_energija (p := 2) (V := 1) (N := 1) (W := 3) (by norm_num) 
 
 /-- Razlaga 3: k = R/N_A (iz Nk = nR, N = nN_A) in vrednosti; 6,2·10⁻²¹ J je zaokroženo.
 trditev: FIZ-SS-2/kineticna-teorija-plinov#boltzmann
-besedilo: »To je plinska konstanta, preračunana na eno molekulo: $k = R/N_A$. Pri $300\,\mathrm{K}$ je $\overline{W}_k = 6{,}2 \cdot 10^{-21}\,\mathrm{J}$« -/
+besedilo: »To je plinska konstanta, preračunana na eno molekulo: $k = R/N_A$. Pri $300\,\mathrm{K}$ je $\overline{W}_k \approx 6{,}2 \cdot 10^{-21}\,\mathrm{J}$« -/
 theorem boltzmann : (∀ n k R NA : ℝ, 0 < n → 0 < NA → n * NA * k = n * R → k = R / NA) ∧
     |Ro / NAv - kB| < 0.005 * 10 ^ (-23 : ℤ) ∧ |3 / 2 * kB * 300 - 6.2 * 10 ^ (-21 : ℤ)| < 0.05 * 10 ^ (-21 : ℤ) := by
   refine ⟨fun n k R NA hn hNA h => ?_, by rw [abs_lt]; norm_num [Ro, NAv, kB], by rw [abs_lt]; norm_num [kB]⟩

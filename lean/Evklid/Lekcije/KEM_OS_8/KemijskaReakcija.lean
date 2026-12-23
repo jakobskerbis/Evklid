@@ -5,7 +5,7 @@ Model: formula snovi je preslikava elementov v število atomov; enačba je ureje
 strani enačbe je vsota mas vseh atomov (poljubne mase atomov `m e`), zato zakon o ohranitvi mase sledi iz ohranitve atomov (dokazano). Pri
 nalogah s tehtanjem je zakon predpostavka: skupna masa pred reakcijo je enaka skupni masi po njej, skupaj s plini. Mase so realna števila v g.
 Relativne atomske mase: C 12, O 16, Cu 64, H 1 (podatek lekcije oziroma zaokroženo).
-Ni v Leanu: kaj je kemijska in kaj fizikalna sprememba, znaki reakcije, poskusi, gorenje in rjavenje kot dejstvi, sestava voska, masa litra
+Ni v Leanu: da se pri reakciji atomi ohranijo (naravni zakon; tu predpostavka `Urejena`), kaj je kemijska in kaj fizikalna sprememba, znaki reakcije, poskusi, gorenje in rjavenje kot dejstvi, sestava voska, masa litra
 zraka, zgodovina, imena, simulaciji, risba.
 -/
 module

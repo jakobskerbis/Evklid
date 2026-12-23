@@ -1,10 +1,10 @@
 /-
 vir: content/lessons/FIZ-SS-4/atom.md
-sha256: d0e2b3ace3d1736112befdc27d7bb93ab5fe3486e62339310be5fbab9b1c945e
+sha256: 8713f7a56070087c7f389f60f8e5d8f26c16ec1fd6dcfd050b9663f5ebf47d95
 Model: energije so realna števila v eV, valovne dolžine v nm, `hc` = 1240 eV nm (kot v lekciji), J je 1 eV / (1,60·10⁻¹⁹). Nivo vodika je `E n` = −13,6/n²
 (Bohrov model, privzet za n ≥ 1), ničla je prost elektron. Foton pri skoku odnese razliko nivojev (ohranitev energije), njegova valovna dolžina
-je `lam W` = hc/W. `skoki` je množica energij fotonov vseh skokov med nivoji vodika. Vidna svetloba je med 380 in 750 nm. Večina enačajev v lekciji je zaokroženih:
-dokazane so meje, ki ustrezajo zapisanim mestom (z natančnimi nivoji −13,6/n²).
+je `lam W` = hc/W. `skoki` je množica energij fotonov vseh skokov med nivoji vodika. Vidna svetloba je med 380 in 750 nm. Pri zaokroženih vrednostih
+so dokazane meje, ki ustrezajo zapisanim mestom (z natančnimi nivoji −13,6/n²).
 Ni v Leanu: da atomi res imajo samo te energije, frekvenca cezija in definicija sekunde, izmerjene valovne dolžine in barve črt (meritve; dokazano, da se
 model z njimi ujema), kje nastanejo absorpcijske in zvezni spektri, zasedenost nivoja n = 2, spektroskop, kinetična energija po ionizaciji, zakaj so
 spektri elementov različni, natrijevi hlapi, zgodba o Balmerju in Bohru, simulacija.
@@ -98,7 +98,7 @@ theorem vijolicna_crta : |hc / 410 - 3.02| < 0.005 := by rw [abs_lt, hc]; norm_n
 
 /-- Razlaga: vrednosti nivojev iz obrazca −13,6/n² (E₁, E₂, E₄ natanko, E₃, E₅, E₆ na stotinko).
 trditev: FIZ-SS-4/atom#prvi-nivoji
-besedilo: »$E_1 = -13{,}6\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $E_3 = -1{,}51\,\mathrm{eV}$, $E_4 = -0{,}85\,\mathrm{eV}$, $E_5 = -0{,}54\,\mathrm{eV}$ in $E_6 = -0{,}38\,\mathrm{eV}$« -/
+besedilo: »$E_1 = -13{,}6\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $E_3 \approx -1{,}51\,\mathrm{eV}$, $E_4 = -0{,}85\,\mathrm{eV}$, $E_5 \approx -0{,}54\,\mathrm{eV}$ in $E_6 \approx -0{,}38\,\mathrm{eV}$« -/
 theorem prvi_nivoji : E 1 = -13.6 ∧ E 2 = -3.40 ∧ |E 3 - -1.51| < 0.005 ∧ E 4 = -0.85 ∧ |E 5 - -0.54| < 0.005 ∧
     |E 6 - -0.38| < 0.005 := by
   obtain ⟨a, b, c, d, e, f⟩ := nivoji
@@ -106,7 +106,7 @@ theorem prvi_nivoji : E 1 = -13.6 ∧ E 2 = -3.40 ∧ |E 3 - -1.51| < 0.005 ∧ 
 
 /-- Razlaga: razlike do n = 2 so na stotinko 1,89; 2,55; 2,86; 3,02 in se ujemajo z energijami izmerjenih črt; vse štiri so skoki na n = 2.
 trditev: FIZ-SS-4/atom#razlike-do-dva
-besedilo: »Dobiš $1{,}89\,\mathrm{eV}$ in $2{,}55\,\mathrm{eV}$, točno energiji prvih dveh črt. Tudi $E_5 - E_2 = 2{,}86\,\mathrm{eV}$ in $E_6 - E_2 = 3{,}02\,\mathrm{eV}$ se ujemata. Vse štiri vidne črte so razlike med nekim višjim nivojem in nivojem $n = 2$.« -/
+besedilo: »Dobiš $1{,}89\,\mathrm{eV}$ in $2{,}55\,\mathrm{eV}$, točno energiji prvih dveh črt. Tudi $E_5 - E_2 \approx 2{,}86\,\mathrm{eV}$ in $E_6 - E_2 \approx 3{,}02\,\mathrm{eV}$ se ujemata. Vse štiri vidne črte so razlike med nekim višjim nivojem in nivojem $n = 2$.« -/
 theorem razlike_do_dva : |E 3 - E 2 - 1.89| < 0.005 ∧ E 4 - E 2 = 2.55 ∧ |E 5 - E 2 - 2.86| < 0.005 ∧ |E 6 - E 2 - 3.02| < 0.005 ∧
     |lam (E 3 - E 2) - 656| < 0.5 ∧ |lam (E 4 - E 2) - 486| < 0.5 ∧ |lam (E 5 - E 2) - 434| < 0.5 ∧ |lam (E 6 - E 2) - 410| < 0.5 := by
   obtain ⟨-, b, c, d, e, f⟩ := nivoji
@@ -185,7 +185,7 @@ theorem primer1_energija : E 4 - E 2 = -0.85 - -3.40 ∧ (-0.85 - -3.40 : ℝ) =
 
 /-- Primer 1, korak 2: 1240/2,55 = 486 (na celo).
 trditev: FIZ-SS-4/atom#primer1-valovna-dolzina
-besedilo: »Valovna dolžina: $\lambda = \dfrac{1240}{2{,}55} = 486$, torej $486\,\mathrm{nm}$.« -/
+besedilo: »Valovna dolžina: $\lambda = \dfrac{1240}{2{,}55} \approx 486$, torej $486\,\mathrm{nm}$.« -/
 theorem primer1_valovna_dolzina : |lam 2.55 - 486| < 0.5 := by rw [abs_lt, lam, hc]; norm_num
 
 /-- Primer 1, odgovor.
@@ -202,7 +202,7 @@ example := primer2_obrazec (hc / 1) 0 (hc / 1) 1 rfl (by norm_num)
 
 /-- Primer 2, korak 1: 1240/589 = 2,11 (na stotinko).
 trditev: FIZ-SS-4/atom#primer2-energija
-besedilo: »Razlika nivojev je enaka energiji izsevanega fotona: $\Delta E = \dfrac{1240}{589} = 2{,}11$, torej $2{,}11\,\mathrm{eV}$.« -/
+besedilo: »Razlika nivojev je enaka energiji izsevanega fotona: $\Delta E = \dfrac{1240}{589} \approx 2{,}11$, torej $2{,}11\,\mathrm{eV}$.« -/
 theorem primer2_energija (Ez Ek W : ℝ) (hW : W = hc / 589) (hohr : Ez = Ek + W) : Ez - Ek = hc / 589 ∧ |Ez - Ek - 2.11| < 0.005 := by
   have : Ez - Ek = hc / 589 := by linarith
   refine ⟨this, ?_⟩; rw [this, abs_lt, hc]; norm_num
@@ -211,7 +211,7 @@ example := primer2_energija (hc / 589) 0 _ rfl (by norm_num)
 
 /-- Primer 2, korak 2: pretvorba v joule (na tri mesta).
 trditev: FIZ-SS-4/atom#primer2-jouli
-besedilo: »V joulih: $2{,}11 \cdot 1{,}60\cdot10^{-19} = 3{,}38\cdot10^{-19}$, torej $3{,}38\cdot10^{-19}\,\mathrm{J}$.« -/
+besedilo: »V joulih: $2{,}11 \cdot 1{,}60\cdot10^{-19} \approx 3{,}38\cdot10^{-19}$, torej $3{,}38\cdot10^{-19}\,\mathrm{J}$.« -/
 theorem primer2_jouli : |2.11 * eV - 3.38 * 10 ^ (-19 : ℤ)| < 0.005 * 10 ^ (-19 : ℤ) := by rw [abs_lt, eV]; norm_num
 
 /-- Primer 2, odgovor: razlika nivojev v eV (na stotinko) in v J, pretvorjena iz zaokrožene vrednosti 2,11 eV kot v koraku 2.
@@ -251,7 +251,7 @@ example := primer3_zaslon.1 500 (by norm_num) (by norm_num)
 /-- Primer 3 (premisli): noben foton zaslona (tudi z daljšo valovno dolžino) nima energije nobenega skoka iz osnovnega stanja; potreben je foton s
 122 nm (na celo), kar ni vidna svetloba.
 trditev: FIZ-SS-4/atom#primer3-odgovor
-besedilo: »$3{,}10\,\mathrm{eV} < 10{,}2\,\mathrm{eV}$, zato svetloba zaslona vodika v osnovnem stanju ne vzbudi; fotoni s še daljšo valovno dolžino imajo še manj energije. Potreben foton ima $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{10{,}2\,\mathrm{eV}} = 122\,\mathrm{nm}$, to je ultravijolična svetloba.« -/
+besedilo: »$3{,}10\,\mathrm{eV} < 10{,}2\,\mathrm{eV}$, zato svetloba zaslona vodika v osnovnem stanju ne vzbudi; fotoni s še daljšo valovno dolžino imajo še manj energije. Potreben foton ima $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{10{,}2\,\mathrm{eV}} \approx 122\,\mathrm{nm}$, to je ultravijolična svetloba.« -/
 theorem primer3_odgovor : (3.10 : ℝ) < 10.2 ∧ (∀ l : ℝ, 400 ≤ l → ∀ n : ℕ, 1 < n → hc / l < E n - E 1) ∧
     lam 10.2 = 1240 / 10.2 ∧ |lam 10.2 - 122| < 0.5 ∧ lam 10.2 < 380 := by
   refine ⟨by norm_num, fun l h n hn => ?_, rfl, by rw [abs_lt, lam, hc]; norm_num, by rw [lam, hc]; norm_num⟩
@@ -287,7 +287,7 @@ theorem foton_dva_ev : (2.00 : ℝ) ∉ skoki := by
 
 /-- Pogosta napaka: iz enega nivoja (3,40 eV) dobiš 365 nm namesto pravih 656 nm iz razlike 1,89 eV (na celo).
 trditev: FIZ-SS-4/atom#napaka-en-nivo
-besedilo: »**Valovna dolžina iz energije enega nivoja.** Kdor računa $\lambda = \dfrac{1240}{3{,}40}$ za prehod $3 \to 2$, pozabi, da foton odnese *razliko*. Pravilno je $\dfrac{1240}{1{,}89} = 656\,\mathrm{nm}$.« -/
+besedilo: »**Valovna dolžina iz energije enega nivoja.** Kdor računa $\lambda = \dfrac{1240}{3{,}40}$ za prehod $3 \to 2$, pozabi, da foton odnese *razliko*. Pravilno je $\dfrac{1240}{1{,}89} \approx 656\,\mathrm{nm}$.« -/
 theorem napaka_en_nivo : |lam 3.40 - 365| < 0.5 ∧ |lam 1.89 - 656| < 0.5 ∧ |lam (E 3 - E 2) - 656| < 0.5 ∧ lam 3.40 ≠ lam (E 3 - E 2) := by
   have c := razlike_do_dva.2.2.2.2.1
   have a : |lam 3.40 - 365| < 0.5 := by rw [abs_lt, lam, hc]; norm_num
@@ -465,15 +465,18 @@ theorem zelena_ni_energija (W : ℝ) (h : W * 530 = hc) : W = hc / 530 ∧ W ≠
 
 example := zelena_ni_energija (hc / 530) (by ring)
 
-/-- Kviz 2: 2,3 eV (na desetinko), torej približno 2 eV (na celo); vsi vidni fotoni imajo med 1,6 in 3,3 eV.
+/-- Kviz 2: 2,3 eV (na desetinko), torej približno 2 eV (na celo); vidni fotoni (750 do 380 nm) imajo od 1,7 do 3,3 eV (na desetinko).
 trditev: FIZ-SS-4/atom#zelena
-besedilo: »$W_f \approx \dfrac{1240\,\mathrm{eV\,nm}}{530\,\mathrm{nm}} \approx 2{,}3\,\mathrm{eV}$, torej približno $2\,\mathrm{eV}$, kot vsi vidni fotoni.« -/
-theorem zelena : |hc / 530 - 2.3| < 0.05 ∧ |hc / 530 - 2| < 0.5 ∧ ∀ l, vidna l → 1.6 < hc / l ∧ hc / l < 3.3 := by
-  refine ⟨by rw [abs_lt, hc]; norm_num, by rw [abs_lt, hc]; norm_num, fun l h => ?_⟩
+besedilo: »$W_f \approx \dfrac{1240\,\mathrm{eV\,nm}}{530\,\mathrm{nm}} \approx 2{,}3\,\mathrm{eV}$, torej približno $2\,\mathrm{eV}$; vidni fotoni imajo od okoli $1{,}7$ do $3{,}3\,\mathrm{eV}$.« -/
+theorem zelena : |hc / 530 - 2.3| < 0.05 ∧ |hc / 530 - 2| < 0.5 ∧ |hc / 750 - 1.7| < 0.05 ∧ |hc / 380 - 3.3| < 0.05 ∧
+    ∀ l, vidna l → hc / 750 ≤ hc / l ∧ hc / l ≤ hc / 380 := by
+  refine ⟨by rw [abs_lt, hc]; norm_num, by rw [abs_lt, hc]; norm_num, by rw [abs_lt, hc]; norm_num,
+    by rw [abs_lt, hc]; norm_num, fun l h => ?_⟩
   have h0 : 0 < l := by linarith [h.1]
-  rw [hc, lt_div_iff₀ h0, div_lt_iff₀ h0]; constructor <;> linarith [h.1, h.2]
+  have h1 : (0 : ℝ) < hc := by norm_num [hc]
+  exact ⟨div_le_div_of_nonneg_left h1.le h0 h.2, div_le_div_of_nonneg_left h1.le (by norm_num) h.1⟩
 
-example := zelena.2.2 500 (by unfold vidna; norm_num)
+example := zelena.2.2.2.2 500 (by unfold vidna; norm_num)
 
 /-- Kviz 4: skok 2 → 1.
 trditev: FIZ-SS-4/atom#kviz-dva-ena
@@ -487,7 +490,7 @@ theorem kviz_tri_dva : |E 3 - E 2 - 1.89| < 0.005 ∧ |lam (E 3 - E 2) - 656| < 
 
 /-- Kviz 4: skok 3 → 1 da 12,09 eV (na stotinko; z zaokroženima nivojema natanko).
 trditev: FIZ-SS-4/atom#kviz-tri-ena
-besedilo: »$E_3 - E_1 = -1{,}51\,\mathrm{eV} - (-13{,}6\,\mathrm{eV}) = 12{,}09\,\mathrm{eV}$.« -/
+besedilo: »$E_3 - E_1 \approx -1{,}51\,\mathrm{eV} - (-13{,}6\,\mathrm{eV}) = 12{,}09\,\mathrm{eV}$.« -/
 theorem kviz_tri_ena : (-1.51 - -13.6 : ℝ) = 12.09 ∧ |E 3 - E 1 - 12.09| < 0.005 := ⟨by norm_num, korak_razlike.2.2.2.2.1⟩
 
 /-- Kviz 5: energije fotonov so razlike parov nivojev −10, −4, −1; to so natanko 3, 6 in 9. -/
@@ -543,7 +546,7 @@ theorem balmer_en_nivo : |hc / |E 2| - 365| < 0.5 ∧ |lam (E 3 - E 2) - 656| < 
 
 /-- Kviz 6: rdeča črta: nivoja, razlika in valovna dolžina na zapisana mesta.
 trditev: FIZ-SS-4/atom#balmer-rdeca
-besedilo: »$E_3 = -\dfrac{13{,}6}{9}\,\mathrm{eV} = -1{,}51\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $W_f = 1{,}89\,\mathrm{eV}$. $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{1{,}89\,\mathrm{eV}} \approx 656\,\mathrm{nm}$: rdeča Balmerjeva črta.« -/
+besedilo: »$E_3 = -\dfrac{13{,}6}{9}\,\mathrm{eV} \approx -1{,}51\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $W_f \approx 1{,}89\,\mathrm{eV}$. $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{1{,}89\,\mathrm{eV}} \approx 656\,\mathrm{nm}$: rdeča Balmerjeva črta.« -/
 theorem balmer_rdeca : E 3 = -(13.6 / 9) ∧ |E 3 - -1.51| < 0.005 ∧ E 2 = -3.40 ∧ |E 3 - E 2 - 1.89| < 0.005 ∧ |lam 1.89 - 656| < 0.5 ∧
     |lam (E 3 - E 2) - 656| < 0.5 :=
   ⟨by unfold E; norm_num, prvi_nivoji.2.2.1, prvi_nivoji.2.1, razlike_do_dva.1, napaka_en_nivo.2.1, razlike_do_dva.2.2.2.2.1⟩

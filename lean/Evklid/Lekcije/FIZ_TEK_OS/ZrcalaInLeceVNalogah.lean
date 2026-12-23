@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-OS/zrcala-in-lece-v-nalogah.md
-sha256: b09ac28d1f7f5372ca413b36efd7cc745e41b2fe4591bbe8ff6e2b8fff905458
+sha256: 88fb76aec48c9a999fa09f905a173b7bf1d241cbead233873dac01eefeb89efc
 Model: dolžine so realna števila v eni enoti (m ali cm, povedano pri izreku; enote so izpuščene). Ravno zrcalo je premica x = 0; odbojni zakon (kota do
 pravokotnice sta enaka) je predpostavka in določa odbojišče. Slika točke (x, y) je (−x, y). Leča je tanka, v osi x = 0, svetloba gre v desno: žarek, ki pade
 nanjo na višini y s strmino k, gre naprej s strmino `smer f y k` = k − y/f (zakon tanke leče za žarke blizu osi, privzet). Iz njega so izpeljani vsi trije
@@ -649,16 +649,17 @@ theorem povzetek_zarki (f y : ℝ) (hf : f ≠ 0) : y + f * smer f y 0 = 0 ∧ (
 
 example := (povzetek_zarki 2 (-1) (by norm_num)).2.2 (-(1 / 2)) (by norm_num)
 
-/-- Povzetek: enačba leče in povečava iz sečišča žarkov; za a > f je b > 0 in slika obrnjena, za a < f je b < 0 in slika pokončna.
+/-- Povzetek: enačba leče in povečava (razmerje velikosti |S|/P) iz sečišča žarkov; za a > f je b > 0 in slika obrnjena, za a < f je b < 0 in slika pokončna.
 trditev: FIZ-TEK-OS/zrcala-in-lece-v-nalogah#povzetek-leca
-besedilo: »Enačba leče $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{f}$ in povečava $\dfrac{S}{P} = \dfrac{b}{a}$. Za $a > f$ je slika realna in obrnjena, za $a < f$ navidezna in pokončna.« -/
+besedilo: »Enačba leče $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{f}$ in povečava $\dfrac{S}{P} = \dfrac{|b|}{a}$. Za $a > f$ je slika realna in obrnjena, za $a < f$ navidezna in pokončna ($b < 0$).« -/
 theorem povzetek_leca (P S a b f : ℝ) (hP : 0 < P) (ha : 0 < a) (hf : 0 < f) (hb : b ≠ 0) (h : ∀ y, visina P a f y b = -S) :
-    1 / a + 1 / b = 1 / f ∧ S / P = b / a ∧ (f < a → 0 < b ∧ -S < 0) ∧ (a < f → b < 0 ∧ 0 < -S) := by
+    1 / a + 1 / b = 1 / f ∧ |S| / P = |b| / a ∧ S / P = b / a ∧ (f < a → 0 < b ∧ -S < 0) ∧ (a < f → b < 0 ∧ 0 < -S) := by
   have h1 := primer4_obrazec P S a b f hP.ne' ha hf hb h
   have hs : Slika a b f := ⟨ha, hf, hb, h1.2.symm⟩
   have hv := vrsta hP hs
   rw [← vsi_zarki P 0 hs, h 0] at hv
-  exact ⟨h1.2.symm, h1.1, hv⟩
+  refine ⟨h1.2.symm, ?_, h1.1, hv⟩
+  rw [show |S| / P = |S / P| by rw [abs_div, abs_of_pos hP], h1.1, abs_div, abs_of_pos ha]
 
 example := povzetek_leca 2 1 30 15 10 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (primer2_odgovor 15).2
 
@@ -821,15 +822,15 @@ theorem kviz4_deljenje (a b : ℝ) (h : Slika a b 20) (hb : b = 4 * a) : (20 : �
 
 example := kviz4_deljenje 25 100 (by norm_num [Slika]) (by norm_num)
 
-/-- Kviz 4: 1/a + 1/(4a) = 5/(4a) = 1/20 natanko za a = 25; slika je 100 cm za lečo.
+/-- Kviz 4: iz enačbe leče pri b = 4a sledi 1/a + 1/(4a) = 5/(4a) = 1/20 in a = 25; slika je 100 cm za lečo.
 trditev: FIZ-TEK-OS/zrcala-in-lece-v-nalogah#kviz4
 besedilo: »$b = 4a$, zato $\dfrac{1}{a} + \dfrac{1}{4a} = \dfrac{5}{4a} = \dfrac{1}{20}$ in $a = 25\,\mathrm{cm}$ (slika je $100\,\mathrm{cm}$ za lečo).« -/
-theorem kviz4 (a : ℝ) (ha : 0 < a) : 1 / a + 1 / (4 * a) = 5 / (4 * a) ∧ (5 / (4 * a) = 1 / 20 ↔ a = 25) ∧ (4 : ℝ) * 25 = 100 := by
-  refine ⟨by field_simp; norm_num, ?_, by norm_num⟩
-  rw [div_eq_div_iff (by positivity) (by norm_num)]
-  constructor <;> intro h <;> linarith
+theorem kviz4 (a b : ℝ) (h : Slika a b 20) (hb : b = 4 * a) :
+    1 / a + 1 / (4 * a) = 5 / (4 * a) ∧ 5 / (4 * a) = 1 / 20 ∧ a = 25 ∧ b = 100 := by
+  have ha := stirikratna h hb
+  subst hb ha; norm_num
 
-example := kviz4 25 (by norm_num)
+example := kviz4 25 100 (by norm_num [Slika]) (by norm_num)
 
 /-- Kviz 5, napačno: smer (u, v) se na navpičnem zrcalu odbije v (−u, v); pravokotna na vpadno je natanko pri |u| = |v| (kot 45°).
 trditev: FIZ-TEK-OS/zrcala-in-lece-v-nalogah#kviz5-en-odboj

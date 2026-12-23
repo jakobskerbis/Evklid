@@ -17,11 +17,11 @@ Imen je na tisoče, a sledijo nekaj preprostim pravilom. Ko jih poznaš, iz imen
 
 **1. Izhodišče: metan in etan.** Ogljik ima 4 valenčne elektrone in tvori 4 kovalentne vezi. V metanu $\mathrm{CH_4}$ so vse štiri vezi do vodika. Če dva atoma C povežemo z enojno vezjo, ostanejo vsakemu še 3 vezi za vodik. Nastane etan $\mathrm{CH_3{-}CH_3}$ oziroma $\mathrm{C_2H_6}$.
 
-Spojine, v katerih so med atomi C samo enojne vezi, so **alkani**. Vsak ogljik v njih veže toliko vodika, kolikor ga more, zato jim pravimo tudi **nasičeni** ogljikovodiki. Splošna formula alkanov je $\mathrm{C}_n\mathrm{H}_{2n+2}$, kjer je $n$ število atomov C.
+Spojine, v katerih so med atomi C samo enojne vezi, so **alkani**. Vsak ogljik v njih veže toliko vodika, kolikor ga more, zato jim pravimo tudi **nasičeni** ogljikovodiki. Splošna formula alkanov je $\mathrm{C}_n\mathrm{H}_{2n+2}$ (brez obročev), kjer je $n$ število atomov C.
 
-**2. Prva razlika: dvojna vez.** Etanu vzemimo z vsakega ogljika po en atom H. Vsak C ima zdaj eno vez prosto, zato ju povežemo še enkrat. Nastane eten $\mathrm{CH_2{=}CH_2}$ z **dvojno vezjo**. Spojine z eno dvojno vezjo C=C so **alkeni**. Imajo 2 atoma H manj kot alkan z enakim številom C, torej $\mathrm{C}_n\mathrm{H}_{2n}$. Ime dobi končnico **-en**.
+**2. Prva razlika: dvojna vez.** Etanu vzemimo z vsakega ogljika po en atom H. Vsak C ima zdaj eno vez prosto, zato ju povežemo še enkrat. Nastane eten $\mathrm{CH_2{=}CH_2}$ z **dvojno vezjo**. Spojine z eno dvojno vezjo C=C so **alkeni**. Imajo 2 atoma H manj kot alkan z enakim številom C, torej $\mathrm{C}_n\mathrm{H}_{2n}$ (brez obročev). Ime dobi končnico **-en**.
 
-**3. Druga razlika: trojna vez.** Vzemimo še po en H in povežimo ogljika tretjič. Dobimo etin $\mathrm{HC{\equiv}CH}$, plin za varjenje z imenom acetilen. Spojine s trojno vezjo so **alkini**, s končnico **-in** in splošno formulo $\mathrm{C}_n\mathrm{H}_{2n-2}$.
+**3. Druga razlika: trojna vez.** Vzemimo še po en H in povežimo ogljika tretjič. Dobimo etin $\mathrm{HC{\equiv}CH}$, plin za varjenje z imenom acetilen. Spojine s trojno vezjo so **alkini**, s končnico **-in** in splošno formulo $\mathrm{C}_n\mathrm{H}_{2n-2}$ (brez obročev).
 
 Alkene in alkine imenujemo **nenasičeni** ogljikovodiki: na večkratno (dvojno ali trojno) vez bi lahko vezali še vodik. Izraz poznaš z nalepk na olju. »Nenasičene maščobne kisline« imajo v dolgi ogljikovi verigi dvojne vezi C=C.
 

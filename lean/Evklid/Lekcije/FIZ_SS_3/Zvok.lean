@@ -1,15 +1,14 @@
 /-
 vir: content/lessons/FIZ-SS-3/zvok.md
-sha256: 5597366d7c5129ec34300120543aedcbb7e33850acd1f33c5e048fec0b1ad2b7
+sha256: bc2fe2e40fd7cf33c73d36ce20ec22a5fa00e465bfebfb9e60294a435ae876c7
 Model: količine so realna števila v osnovnih enotah SI (m, s, Hz, W, W/m²); kilometri so faktor `km`, km/h je 1/3,6 m/s (`kmh`),
 decibeli so števila. Kot x stopinj je `st x` = x·π/180. Jakost točkastega izvira `jak P r` je moč P, razdeljena po krogli s površino
 4πr². Raven jakosti je `raven j` = 10·log₁₀(j/j₀), j₀ = 10⁻¹². Doppler: izvir gre po premici s hitrostjo v (v > 0 proti opazovalcu, v < 0 stran), vrh,
 oddan ob času s, je ob času t v točki `vrh c v s t` = v·s + c(t − s); opazovalec gre od X s hitrostjo u proti izviru; `prihod` je čas srečanja,
-slišana frekvenca `slisana` je obratna vrednost razmika dveh zaporednih srečanj. Velja za c > v (v lekciji je ta pogoj pri obrazcu za približevanje
-izpuščen). Machov stožec: premica skozi izvir pod kotom α se dotika vseh prej oddanih krogov (oddaljenost središča je enaka polmeru).
-Pri zaokroženih vrednostih (tudi kjer lekcija piše »=«) so dokazane meje, ki ustrezajo zapisanim mestom.
+slišana frekvenca `slisana` je obratna vrednost razmika dveh zaporednih srečanj. Velja za c > v. Machov stožec: premica skozi izvir pod kotom α se dotika vseh prej oddanih krogov (oddaljenost središča je enaka polmeru).
+Pri zaokroženih vrednostih so dokazane meje, ki ustrezajo zapisanim mestom.
 Ni v Leanu: zvok potrebuje snov, hitrost zvoka v zraku in na Marsu, slušno območje, prag bolečine in zaznavanje ušesa (izkustveno), površina krogle
-(privzeta), Dopplerjev pojav pri svetlobi zvezd in planeti (izkustveno), vmesni prehod tona ob mimovožnji, udarni val in pok, zgodba o Dopplerju,
+(privzeta), da obrazec za raven velja tudi med desetiškimi stopnjami (definicija ravni), Dopplerjev pojav pri svetlobi zvezd in planeti (izkustveno), vmesni prehod tona ob mimovožnji, udarni val in pok, zgodba o Dopplerju,
 risbe, simulacija.
 -/
 module
@@ -758,7 +757,7 @@ theorem hitrost_iff (c v nu nu' : ℝ) (_hc : 0 < c) (h : v < c) (hn : 0 < nu) (
 
 /-- Primer 4: obrazec, obrnjen za hitrost (v < c).
 trditev: FIZ-SS-3/zvok#vozilo-obrazec
-besedilo: »$\nu' = \nu\,\dfrac{c}{c - v}$, od tod $v = c\left(1 - \dfrac{\nu}{\nu'}\right)$« -/
+besedilo: »$\nu' = \nu\,\dfrac{c}{c - v}$ (za $v < c$), od tod $v = c\left(1 - \dfrac{\nu}{\nu'}\right)$« -/
 theorem vozilo_obrazec (c v nu nu' : ℝ) (hc : 0 < c) (h : v < c) (hn : 0 < nu) (hn' : 0 < nu') :
     nu' = nu * (c / (c - v)) ↔ v = c * (1 - nu / nu') := hitrost_iff c v nu nu' hc h hn hn'
 
@@ -808,7 +807,7 @@ theorem kot_letala (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 90) (e : sin (st x) = 0.
 
 /-- Primer 5, korak 1: sin α = 0,68 da 42,8° (na desetinko).
 trditev: FIZ-SS-3/zvok#letalo-kot
-besedilo: »$\sin\alpha = \dfrac{340\,\mathrm{m/s}}{500\,\mathrm{m/s}} = 0{,}68$, zato je $\alpha = 42{,}8°$.« -/
+besedilo: »$\sin\alpha = \dfrac{340\,\mathrm{m/s}}{500\,\mathrm{m/s}} = 0{,}68$, zato je $\alpha \approx 42{,}8°$.« -/
 theorem letalo_kot (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 90) (e : sin (st x) = 340 / 500) : sin (st x) = 0.68 ∧ |x - 42.8| < 0.05 := by
   have e' : sin (st x) = 0.68 := by rw [e]; norm_num
   exact ⟨e', kot_letala x h0 h1 e'⟩
@@ -857,7 +856,7 @@ example := letalo_obrazca 1 2 0 1 1 (π / 6) one_pos two_pos (by positivity) (by
 
 /-- Primer 5, korak 3: d = h/tan 42,8° = 6,5 km (na desetinko).
 trditev: FIZ-SS-3/zvok#letalo-razdalja
-besedilo: »$d = \dfrac{h}{\tan\alpha}$, to je $d = \dfrac{6{,}0\,\mathrm{km}}{\tan 42{,}8°} = 6{,}5\,\mathrm{km}$.« -/
+besedilo: »$d = \dfrac{h}{\tan\alpha}$, to je $d = \dfrac{6{,}0\,\mathrm{km}}{\tan 42{,}8°} \approx 6{,}5\,\mathrm{km}$.« -/
 theorem letalo_razdalja (h d α : ℝ) (hd : 0 < d) (hh : 0 < h) (e : tan α = h / d) :
     d = h / tan α ∧ |6.0 * km / tan (st 42.8) - 6.5 * km| < 0.05 * km := by
   have a := sin_meja 42.8 0.6794 0.6795 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -875,12 +874,12 @@ example := letalo_razdalja 1 1 (π / 4) one_pos one_pos (by rw [tan_pi_div_four]
 
 /-! ## Pogoste napake in povzetek -/
 
-/-- Dvojna jakost doda med 3 in 3,1 dB.
+/-- Dvojna jakost doda med 3 in 3,05 dB.
 pomozno -/
-theorem dvojna_jakost (j : ℝ) (hj : 0 < j) : |raven (2 * j) - raven j - 3| < 0.1 := by
+theorem dvojna_jakost (j : ℝ) (hj : 0 < j) : |raven (2 * j) - raven j - 3| < 0.05 := by
   rw [raven_razlika _ _ hj (by positivity), mul_div_cancel_right₀ _ hj.ne']
   have a := log_sp 2 10 3 (by norm_num) (by norm_num)
-  have b := log_zg 2 100 31 (by norm_num) (by norm_num)
+  have b := log_zg 2 69 21 (by norm_num) (by norm_num)
   norm_num at a b
   rw [abs_lt]; constructor <;> linarith
 
@@ -888,7 +887,7 @@ theorem dvojna_jakost (j : ℝ) (hj : 0 < j) : |raven (2 * j) - raven j - 3| < 0
 trditev: FIZ-SS-3/zvok#napaka-decibeli
 besedilo: »razlika $30\,\mathrm{dB}$ pomeni $1000$-krat večjo jakost. Dvakratna jakost doda le okoli $3\,\mathrm{dB}$.« -/
 theorem napaka_decibeli (j₁ j₂ : ℝ) (h₁ : 0 < j₁) (h₂ : 0 < j₂) :
-    (raven j₂ - raven j₁ = 30 ↔ j₂ / j₁ = 1000) ∧ |raven (2 * j₁) - raven j₁ - 3| < 0.1 := by
+    (raven j₂ - raven j₁ = 30 ↔ j₂ / j₁ = 1000) ∧ |raven (2 * j₁) - raven j₁ - 3| < 0.05 := by
   refine ⟨?_, dvojna_jakost j₁ h₁⟩
   have := razlika_iff j₁ j₂ 3 h₁ h₂
   norm_num at this; exact this
@@ -928,7 +927,7 @@ theorem povzetek_jakost (P r : ℝ) : jak P r = P / krogla r ∧ jak P r = P / (
 trditev: FIZ-SS-3/zvok#povzetek-raven
 besedilo: »Raven jakosti $L = 10\,\mathrm{dB} \cdot \log \dfrac{j}{j_0}$, $j_0 = 10^{-12}\,\mathrm{W/m^2}$. $+10\,\mathrm{dB}$ pomeni desetkratno jakost, $+3\,\mathrm{dB}$ dvakratno.« -/
 theorem povzetek_raven (j j' : ℝ) (hj : 0 < j) (hj' : 0 < j') : raven j = 10 * Real.logb 10 (j / j0) ∧ j0 = 10 ^ (-12 : ℤ) ∧
-    (raven j' - raven j = 10 ↔ j' = 10 * j) ∧ |raven (2 * j) - raven j - 3| < 0.1 := by
+    (raven j' - raven j = 10 ↔ j' = 10 * j) ∧ |raven (2 * j) - raven j - 3| < 0.05 := by
   refine ⟨rfl, by norm_num [j0], ?_, dvojna_jakost j hj⟩
   have := razlika_iff j j' 1 hj hj'
   rw [div_eq_iff hj.ne'] at this
@@ -938,7 +937,7 @@ example := povzetek_raven 1 1 one_pos one_pos
 
 /-- Povzetek: vsi Dopplerjevi obrazci z višjim oziroma nižjim tonom.
 trditev: FIZ-SS-3/zvok#povzetek-doppler
-besedilo: »Dopplerjev pojav: izvir se približuje, $\nu' = \nu\,\dfrac{c}{c - v}$ (višji ton); oddaljuje, $c + v$ (nižji ton). Gibajoči se opazovalec: $\nu' = \nu\,\dfrac{c \pm u}{c}$.« -/
+besedilo: »Dopplerjev pojav: izvir se približuje, $\nu' = \nu\,\dfrac{c}{c - v}$ (za $v < c$, višji ton); oddaljuje, $c + v$ (nižji ton). Gibajoči se opazovalec: $\nu' = \nu\,\dfrac{c \pm u}{c}$.« -/
 theorem povzetek_doppler (c v u X nu s : ℝ) (hv : 0 < v) (h : v < c) (hu : 0 ≤ u) (hu' : u < c) (hn : 0 < nu) :
     slisana c v 0 X nu s = nu * (c / (c - v)) ∧ nu < slisana c v 0 X nu s ∧ slisana c (-v) 0 X nu s = nu * (c / (c + v)) ∧
       slisana c (-v) 0 X nu s < nu ∧ slisana c 0 u X nu s = nu * ((c + u) / c) ∧ slisana c 0 (-u) X nu s = nu * ((c - u) / c) := by
@@ -1011,7 +1010,7 @@ example := korak_smiselnost (3 * 10 ^ 7 * j0) (krat_poz _ (by norm_num)) (by rw 
 trditev: FIZ-SS-3/zvok#dva-zvocnika
 besedilo: »Ko prižgeš še drugega, se jakost podvoji. Raven se poveča za $10\,\mathrm{dB} \cdot \log 2 \approx 3\,\mathrm{dB}$, torej na okoli $73\,\mathrm{dB}$, ne na $140\,\mathrm{dB}$.« -/
 theorem dva_zvocnika (j : ℝ) (hj : 0 < j) (h : raven j = 70) :
-    |10 * Real.logb 10 2 - 3| < 0.1 ∧ |raven (j + j) - 73| < 0.1 ∧ raven (j + j) ≠ 140 := by
+    |10 * Real.logb 10 2 - 3| < 0.05 ∧ |raven (j + j) - 73| < 0.05 ∧ raven (j + j) ≠ 140 := by
   have a := dvojna_jakost j hj
   have b := raven_razlika j (2 * j) hj (by positivity)
   rw [mul_div_cancel_right₀ _ hj.ne'] at b
@@ -1261,7 +1260,7 @@ example : ∃ x : ℝ, |2 * x - 47.2| < 0.05 := by
 
 /-- Kviz 8: sin α = 0,40 natanko, α = 23,6° (na desetinko).
 trditev: FIZ-SS-3/zvok#izstrelek
-besedilo: »$\sin\alpha = \dfrac{340}{850} = 0{,}40$, zato je $\alpha = 23{,}6°$« -/
+besedilo: »$\sin\alpha = \dfrac{340}{850} = 0{,}40$, zato je $\alpha \approx 23{,}6°$« -/
 theorem izstrelek (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 90) (e : sin (st x) = 340 / 850) : sin (st x) = 0.40 ∧ |x - 23.6| < 0.05 := by
   have k := kot_izstrelka x h0 h1 (by rw [e]; norm_num)
   refine ⟨by rw [e]; norm_num, ?_⟩

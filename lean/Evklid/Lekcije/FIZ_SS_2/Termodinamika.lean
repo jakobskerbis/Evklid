@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-SS-2/termodinamika.md
-sha256: d67130c1abc9e67e26bdb2b66176301b09a3ef92a79d2a01c9bc805e233664b8
+sha256: 65b115c823e5fcd6174243271a9e586043073e22883afbe733282c8deab1d34d
 Model: količine so realna števila v osnovnih enotah SI (Pa, m³, J, W, K), enote so izpuščene; `L`, `MJ` sta faktorja,
 `K t` = t + 273. `Delo p V₁ V₂` = −∫p dV je delo, ki ga plin prejme (p je tlak kot funkcija prostornine); dogovor o predznaku
 je iz lekcije. Zakoni v predpostavkah: 1. zakon termodinamike `Prvi` (A + Q = ΔW_n; `prvi_zakon` ga izpelje iz ohranitve skupne
-energije plina in okolice) in 2. zakon v Clausiusovi obliki `Drugi`: krog, ki prejme Q₁ pri T₁ in odda Q₂ pri T₂, ima
-Q₁/T₁ ≤ Q₂/T₂. Iz njega je izpeljana Carnotova meja. `Stroj` je krog stroja z velikostmi Q₁, Q₂, A. Temperatura plina narašča
+energije plina in okolice) in 2. zakon kot Clausiusova neenakost `Drugi`: krog, ki prejme Q₁ pri T₁ in odda Q₂ pri T₂, ima
+Q₁/T₁ ≤ Q₂/T₂. Carnotova meja je njena algebrska preureditev, smer toplote je izpeljana v `smer`. `Stroj` je krog stroja z velikostmi Q₁, Q₂, A. Temperatura plina narašča
 z notranjo energijo (izkustvo), zato so trditve o temperaturi dokazane kot trditve o W_n. »≈« je dokazan z mejami.
 Ni v Leanu: 2. zakon kot naravni zakon, izkoristki resničnih motorjev in elektrarn, izotermi in opis Carnotovega kroga, trenje,
 gibanje molekul, simulacija, risbe, cene kot zgodba, analogija z mlinom (razen Q₂ < Q₁ in odvisnosti η od temperatur).
@@ -43,7 +43,7 @@ structure Stroj (A Q₁ Q₂ : ℝ) : Prop where
   prejme : 0 < Q₁
   krog : Prvi (-A) (Q₁ - Q₂) 0
 
-/-- Drugi zakon termodinamike (Clausiusova oblika) za krog med telesoma s temperaturama T₁ in T₂. -/
+/-- Drugi zakon termodinamike (Clausiusova neenakost) za krog med telesoma s temperaturama T₁ in T₂. -/
 def Drugi (Q₁ Q₂ T₁ T₂ : ℝ) : Prop := Q₁ / T₁ ≤ Q₂ / T₂
 
 /-- Delo pri stalnem tlaku.
@@ -263,7 +263,7 @@ example := carnot 400 300 (by norm_num) (by norm_num)
 /-- Premisli: plošča pri 327 °C, soba 27 °C; meja je večja kot pri 127 °C. Pri istem T₂ (soba) večja T₁, torej večja razlika,
 da večjo mejo; brez pogoja o istem T₂ to ne velja.
 trditev: FIZ-SS-2/termodinamika#vroca-plosca
-besedilo: »Poveča se: $T_1 = 600\,\mathrm{K}$, $T_2 = 300\,\mathrm{K}$, $\eta_{\max} = 1 - \dfrac{300}{600} = 0{,}50$. Večja razlika temperatur pomeni večji največji izkoristek.« -/
+besedilo: »Poveča se: $T_1 = 600\,\mathrm{K}$, $T_2 = 300\,\mathrm{K}$, $\eta_{\max} = 1 - \dfrac{300}{600} = 0{,}50$. Pri isti spodnji temperaturi pomeni večja razlika temperatur večji največji izkoristek.« -/
 theorem vroca : K 327 = 600 ∧ K 27 = 300 ∧ etaM (K 327) (K 27) = 0.50 ∧ etaM (K 127) (K 27) < etaM (K 327) (K 27) ∧
     ∀ T₁ T₁' T₂, 0 < T₂ → 0 < T₁ → T₁ < T₁' → etaM T₁ T₂ < etaM T₁' T₂ := by
   refine ⟨by norm_num [K], by norm_num [K], by norm_num [K, etaM], by norm_num [K, etaM], fun T₁ T₁' T₂ h2 h1 h => ?_⟩
@@ -411,24 +411,24 @@ besedilo: »Z $1 - \dfrac{27}{127}$ dobiš okoli $0{,}79$ in misliš, da je Anin
 theorem napaka_celzij : |(1 - 27 / 127 : ℝ) - 0.79| < 0.005 ∧ eta 200 500 < 1 - 27 / 127 ∧
     etaM (K 127) (K 27) < eta 200 500 := by norm_num [eta, etaM, K, abs_lt]
 
-/-- Napaka: pri razpenjanju (p > 0, V₁ < V₂) z napačnim predznakom dobiš za 2pΔV preveč; pri stiskanju brez oddane toplote
-(Q ≥ 0) notranja energija naraste.
+/-- Napaka: pri razpenjanju (p > 0, V₁ < V₂) z napačnim predznakom dobiš za 2pΔV preveč; pri stiskanju notranja energija
+naraste natanko tedaj, ko plin odda manj toplote (−q), kot prejme dela.
 trditev: FIZ-SS-2/termodinamika#napaka-predznak
-besedilo: »**Napačen predznak dela.** Kdor v $A + Q = \Delta W_n$ pri razpenjanju vstavi $A = +p\,\Delta V$, dobi preveč notranje energije. Ko plin potiska bat, energijo oddaja, zato je $A = -p\,\Delta V$ negativen. Pri stiskanju je $A$ pozitiven in notranja energija naraste.« -/
+besedilo: »**Napačen predznak dela.** Kdor v $A + Q = \Delta W_n$ pri razpenjanju vstavi $A = +p\,\Delta V$, dobi preveč notranje energije. Ko plin potiska bat, energijo oddaja, zato je $A = -p\,\Delta V$ negativen. Pri stiskanju je $A$ pozitiven in notranja energija naraste, če plin odda manj toplote, kot prejme dela.« -/
 theorem napaka_predznak (p V₁ V₂ Q d d' : ℝ) (hp : 0 < p) (hV : V₁ < V₂) (h : Prvi (Delo (fun _ => p) V₁ V₂) Q d)
     (h' : Prvi (p * (V₂ - V₁)) Q d') : d' = d + 2 * (p * (V₂ - V₁)) ∧ d < d' ∧ Delo (fun _ => p) V₁ V₂ < 0 ∧
-      0 < Delo (fun _ => p) V₂ V₁ ∧ ∀ q e, 0 ≤ q → Prvi (Delo (fun _ => p) V₂ V₁) q e → 0 < e := by
+      0 < Delo (fun _ => p) V₂ V₁ ∧ ∀ q e, Prvi (Delo (fun _ => p) V₂ V₁) q e → (-q < Delo (fun _ => p) V₂ V₁ ↔ 0 < e) := by
   have hs := mul_pos hp (sub_pos.2 hV)
   have h2 := (predznak_dela p V₂ V₁ hp).1.2 hV
   have h3 := (predznak_dela p V₁ V₂ hp).2.2 hV
-  refine ⟨?_, ?_, h3, h2, fun q e hq he => ?_⟩
+  refine ⟨?_, ?_, h3, h2, fun q e he => ?_⟩
   · rw [delo_stalen] at h; unfold Prvi at h h'; linarith
   · unfold Prvi at h h'; linarith
-  · unfold Prvi at he; linarith
+  · unfold Prvi at he; constructor <;> intro _ <;> linarith
 
 example := napaka_predznak 1 1 2 3 2 4 (by norm_num) (by norm_num) (by rw [delo_stalen]; norm_num [Prvi]) (by norm_num [Prvi])
 example := (napaka_predznak 1 1 2 3 2 4 (by norm_num) (by norm_num) (by rw [delo_stalen]; norm_num [Prvi])
-  (by norm_num [Prvi])).2.2.2.2 0 1 (by norm_num) (by rw [delo_stalen]; norm_num [Prvi])
+  (by norm_num [Prvi])).2.2.2.2 (-1 / 2) (1 / 2) (by rw [delo_stalen]; norm_num [Prvi])
 
 /-- Napaka: A/Q₂ je pri A, Q₂ > 0 večji od izkoristka; Q₂/Q₁ je delež izgube, 1 − η.
 trditev: FIZ-SS-2/termodinamika#napaka-odvedena
@@ -535,24 +535,26 @@ theorem drugi_predznaki (A A' Q d : ℝ) (h : A' = -A) : d = Q - A' ↔ Prvi A Q
 
 example := drugi_predznaki 2 (-2) 3 5 (by norm_num)
 
-/-- Zanka: razpenjanje od a do b po zgornji krivulji z, stiskanje nazaj po spodnji s (0 ≤ s ≤ z). Plin opravi več dela, kot
+/-- Zanka: razpenjanje od a do b po zgornji krivulji z, stiskanje nazaj po spodnji s (s ≤ z, v notranjosti s < z; na krajiščih se
+krivulji lahko stikata). Plin opravi več dela, kot
 ga prejme; ploščina med krivuljama je delo, ki ga stroj odda v krogu.
 trditev: FIZ-SS-2/termodinamika#zanka
 besedilo: »Pri razpenjanju (zgornji del krivulje, večji tlak) plin opravi več dela, kot ga pri stiskanju (spodnji del, manjši tlak) prejme. Ploščina znotraj zanke je delo, ki ga stroj odda v enem krogu.« -/
 theorem zanka (z s : ℝ → ℝ) (a b : ℝ) (hab : a < b) (hz : ContinuousOn z (Set.Icc a b)) (hs : ContinuousOn s (Set.Icc a b))
-    (h : ∀ V ∈ Set.Icc a b, s V < z V) : Delo s b a < -Delo z a b ∧
+    (h : ∀ V ∈ Set.Icc a b, s V ≤ z V) (h' : ∀ V ∈ Set.Ioo a b, s V < z V) : Delo s b a < -Delo z a b ∧
       (volume (regionBetween s z (Set.Ioc a b))).toReal = -(Delo z a b + Delo s b a) := by
-  have e := med hab.le hs hz fun x hx => (h x hx).le
+  have e := med hab.le hs hz h
   have hi : ∀ {u : ℝ → ℝ}, ContinuousOn u (Set.Icc a b) → IntervalIntegrable u volume a b := fun hu =>
     ContinuousOn.intervalIntegrable (by rwa [Set.uIcc_of_le hab.le])
   have e' : Delo s b a = ∫ x in a..b, s x := by rw [Delo, intervalIntegral.integral_symm, neg_neg]
   have hp := intervalIntegral.intervalIntegral_pos_of_pos_on ((hi hz).sub (hi hs))
-    (fun x hx => sub_pos.2 (h x (Set.Ioo_subset_Icc_self hx))) hab
+    (fun x hx => sub_pos.2 (h' x hx)) hab
   rw [intervalIntegral.integral_sub (hi hz) (hi hs)] at hp
   rw [e, e', Delo]
   constructor <;> linarith
 
 example := zanka (fun _ => 2) (fun _ => 1) 0 1 (by norm_num) continuousOn_const continuousOn_const (fun _ _ => by norm_num)
+  (fun _ _ => by norm_num)
 
 /-- Prenos toplote q brez dela: telo pri T₁ jo odda, telo pri T₂ < T₁ jo prejme. Drugi zakon dovoli q natanko tedaj, ko je
 q ≥ 0, torej ne teče s hladnejšega na toplejše.

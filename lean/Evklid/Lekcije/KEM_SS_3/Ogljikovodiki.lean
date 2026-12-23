@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-3/ogljikovodiki.md
-sha256: 1dc76abf8418947ab2f1e5ce2f9299cf1c6246598a854a203b979d053cac371e
+sha256: 5e61b535422040491a18da42a9d75446a2f6225c6c2c790b80c8599d4e7018e5
 Model: ogljikovodik je graf ogljikov (vozlišča so atomi C, povezave vezi C–C); vsak ogljik ima štiri vezi, zato nosi 4 − (vezi do ogljikov) vodikov. Odprta veriga, tudi razvejana, je
 drevo; dvojna oziroma trojna vez med povezanima ogljikoma doda eno oziroma dve vezi, enojni obroč je graf z enako povezavami kot ogljiki. Za enačbe je delec preslikava elementov v
 število atomov, enačba je urejena, če ohranja atome. A_r(C) = 12, A_r(H) = 1; enote so izpuščene.
@@ -198,7 +198,7 @@ theorem etan : (4 - 1 : ℤ) = 3 ∧ (∀ w : Fin 2, 4 - ((⊤ : SimpleGraph (Fi
 
 /-- Vsaka odprta (tudi razvejana) veriga n ogljikov s samimi enojnimi vezmi ima 2n + 2 vodikov.
 trditev: KEM-SS-3/ogljikovodiki#alkani
-besedilo: »Splošna formula alkanov je $\mathrm{C}_n\mathrm{H}_{2n+2}$, kjer je $n$ število atomov C.« -/
+besedilo: »Splošna formula alkanov je $\mathrm{C}_n\mathrm{H}_{2n+2}$ (brez obročev), kjer je $n$ število atomov C.« -/
 theorem alkani (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.IsTree) : ∑ w, (4 - (G.degree w : ℤ)) = 2 * Fintype.card V + 2 := by
   have h1 := hG.card_edgeFinset
   have h3 : (∑ w, (G.degree w : ℤ)) = 2 * G.edgeFinset.card := by exact_mod_cast G.sum_degrees_eq_twice_card_edges
@@ -210,7 +210,7 @@ example := alkani (⊤ : SimpleGraph (Fin 2)) dva_ogljika
 
 /-- Ena dodatna vez med sosednjima ogljikoma odprte verige: 2n vodikov, dva manj kot pri alkanu.
 trditev: KEM-SS-3/ogljikovodiki#alkeni
-besedilo: »Imajo 2 atoma H manj kot alkan z enakim številom C, torej $\mathrm{C}_n\mathrm{H}_{2n}$« -/
+besedilo: »Imajo 2 atoma H manj kot alkan z enakim številom C, torej $\mathrm{C}_n\mathrm{H}_{2n}$ (brez obročev).« -/
 theorem alkeni [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.IsTree) {u v : V} (h : G.Adj u v) : vodiki G u v 1 = 2 * Fintype.card V ∧ vodiki G u v 1 = vodiki G u v 0 - 2 := by
   rw [vodiki_drevo G hG h, vodiki_drevo G hG h]; constructor <;> ring
 
@@ -218,7 +218,7 @@ example := alkeni (⊤ : SimpleGraph (Fin 2)) dva_ogljika (u := 0) (v := 1) (by 
 
 /-- Dve dodatni vezi med sosednjima ogljikoma odprte verige: 2n − 2 vodikov.
 trditev: KEM-SS-3/ogljikovodiki#alkini
-besedilo: »Spojine s trojno vezjo so **alkini**, s končnico **-in** in splošno formulo $\mathrm{C}_n\mathrm{H}_{2n-2}$« -/
+besedilo: »Spojine s trojno vezjo so **alkini**, s končnico **-in** in splošno formulo $\mathrm{C}_n\mathrm{H}_{2n-2}$ (brez obročev).« -/
 theorem alkini [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.IsTree) {u v : V} (h : G.Adj u v) : vodiki G u v 2 = 2 * Fintype.card V - 2 := by
   rw [vodiki_drevo G hG h]; ring
 

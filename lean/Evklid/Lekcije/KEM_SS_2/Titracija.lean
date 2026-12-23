@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-2/titracija.md
-sha256: 5b710a542f72ca0e9466bc07ccde97fe2c7c07ddec58b89f2cc2e5720795411c
+sha256: b2d6f1ef28e6f1d803e745942adc701298205141bb79b5c9156d2ffc32137802
 Model: prostornine so v L (v preglednici titracije v mL, množine v mmol, zato je mmol/mL = mol/L), množine v mol, mase v g; enote so izpuščene. V točki ekvivalence je
 množina protonov, ki jih kislina odda, enaka množini OH⁻ baze: `p · n_k = r · n_b` (p protonov na molekulo kisline, r skupin OH na enoto baze). Močna kislina in baza
 sta popolnoma disociirani, OH⁻ in H₃O⁺ se porabita 1 : 1, prostornini se seštejeta, Kw = 10⁻¹⁴. Za ocetno kislino in acetat veljajo Kₐ = 1,8·10⁻⁵ (iz prejšnje lekcije), pufrski izraz
-`h · a = Kₐ · ha` ter približek šibke baze oziroma kisline [OH⁻]² = K_b · c (v točki ekvivalence c = 0,05 mol/L); za amonijak K_b = 1,8·10⁻⁵. Zaokrožene vrednosti (tudi pri »=« 49,8) so
-dokazane z mejo pol enote zadnjega mesta. Enačbe reakcij: ohranitev atomov in naboja.
+`h · a = Kₐ · ha` ter približek šibke baze oziroma kisline [OH⁻]² = K_b · c (v točki ekvivalence c = 0,05 mol/L); za amonijak K_b = 1,8·10⁻⁵. Zaokrožene vrednosti so
+dokazane z mejo pol enote zadnjega mesta, »približno 75-krat več« z mejo ±1. Enačbe reakcij: ohranitev atomov in naboja.
 Ni v Leanu: pribor in postopek, barve in območja preskoka indikatorjev (podatki), da reakcije potečejo, potek krivulje med izračunanimi točkami, začetni in končni pH skoka pri
 ocetni kislini (»okoli 7 do 10,4«), zakaj konjugirana baza odvzame protone, vsebina zdravil, mleka in vina, analogija z orkestrom, risbe in vprašanja.
 -/
@@ -131,15 +131,15 @@ theorem pH01 : pH 0.1 = 1 := by
 
 /-- pH (−log₁₀) števila 1.8 na zapisani mesti (iz celih potenc).
 pomozno -/
-theorem kOc_m : |pH (1.8) - (-0.2560)| < 0.002 := by
-  have h1 := pH_sp (1.8) 35 (-9) (by norm_num) (by norm_num) (by norm_num)
-  have h2 := pH_zg (1.8) 51 (-13) (by norm_num) (by norm_num) (by norm_num)
+theorem kOc_m : |pH (1.8) - (-0.2555)| < 0.0005 := by
+  have h1 := pH_sp (1.8) 47 (-12) (by norm_num) (by norm_num) (by norm_num)
+  have h2 := pH_zg (1.8) 98 (-25) (by norm_num) (by norm_num) (by norm_num)
   norm_num at h1 h2 ⊢
   rw [abs_lt]; constructor <;> linarith
 
 /-- pH števila 1.8/10^5 iz mantise.
 pomozno -/
-theorem kOc : |pH (1.8 / 10 ^ 5) - 4.744| < 0.002 := by
+theorem kOc : |pH (1.8 / 10 ^ 5) - 4.7445| < 0.0005 := by
   have h := abs_lt.1 kOc_m
   have e := pH_pot 5
   rw [show ((10 : ℝ) ^ (5 : ℤ)) = 10 ^ 5 by norm_num] at e
@@ -265,7 +265,7 @@ theorem nevtralizacija : Urejena [(1, H3O), (1, OH)] [(2, H2O)] := by intro e; c
 
 /-- Hidroksidni ion reagira s celimi molekulami ocetne kisline.
 trditev: KEM-SS-2/titracija#ocetna-oh
-besedilo: »$\mathrm{CH_3COOH} + \mathrm{OH^-} \rightarrow \mathrm{CH_3COO^-} + \mathrm{H_2O}$. Ko baza odvzema protone, se ravnotežje šibke kisline pomika v desno, dokler ne odda protona vsaka molekula. **Poraba je odvisna od množine kisline, ne od njene jakosti.**« -/
+besedilo: »$\mathrm{CH_3COOH} + \mathrm{OH^-} \rightarrow \mathrm{CH_3COO^-} + \mathrm{H_2O}$« -/
 theorem ocetna_oh : Urejena [(1, HAc), (1, OH)] [(1, Ac), (1, H2O)] := by intro e; cases e <;> rfl
 
 /-- pomozno -/
@@ -428,9 +428,9 @@ theorem pufer_ph {K h a ha : ℝ} (hh : 0 < h) (hK : 0 < K) (hha : 0 < ha) (e : 
 
 /-- Pri 10 mL je nevtralizirana polovica (1 od 2 mmol), koncentraciji sta enaki, pH = pKₐ ≈ 4,74.
 trditev: KEM-SS-2/titracija#polovica
-besedilo: »Pri $10\,\mathrm{mL}$ je polovica kisline nevtralizirana, koncentraciji sta enaki in $\mathrm{pH} = \mathrm{p}K_\mathrm{a} = 4{,}74$.« -/
+besedilo: »Pri $10\,\mathrm{mL}$ je polovica kisline nevtralizirana, koncentraciji sta enaki in $\mathrm{pH} = \mathrm{p}K_\mathrm{a} \approx 4{,}74$ ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$).« -/
 theorem polovica (h a ha : ℝ) (hh : 0 < h) (e1 : a = 0.1 * 10 / 30) (e2 : ha = (0.1 * 20 - 0.1 * 10) / 30) (e : h * a = 1.8 / 10 ^ 5 * ha) :
-    (0.1 * 10 : ℝ) = (0.1 * 20) / 2 ∧ ha = a ∧ pH h = pH (1.8 / 10 ^ 5) ∧ |pH h - 4.74| < 0.01 := by
+    (0.1 * 10 : ℝ) = (0.1 * 20) / 2 ∧ ha = a ∧ pH h = pH (1.8 / 10 ^ 5) ∧ |pH h - 4.74| < 0.005 := by
   have q : ha = a := by rw [e1, e2]; norm_num
   have a0 : a ≠ 0 := by rw [e1]; norm_num
   have k : h = 1.8 / 10 ^ 5 := by rw [q] at e; exact mul_right_cancel₀ a0 e
@@ -471,7 +471,7 @@ theorem te_ocetna_izpolnljivo : ∃ h : ℝ, |pH h - 8.72| < 0.005 := by
 /-- Pri 5 mL (0,5 mmol acetata, 1,5 mmol kisline) je pH ≈ 4,27.
 trditev: KEM-SS-2/titracija#pet-ml
 besedilo: »na grafu je pri $5\,\mathrm{mL}$ pH že $4{,}27$. Barva bi se spreminjala postopno in prezgodaj. Območje fenolftaleina pa leži v skoku pri $20\,\mathrm{mL}$.« -/
-theorem pet_ml (h : ℝ) (hh : 0 < h) (e : h * (0.1 * 5 / 25) = 1.8 / 10 ^ 5 * ((0.1 * 20 - 0.1 * 5) / 25)) : |pH h - 4.27| < 0.006 := by
+theorem pet_ml (h : ℝ) (hh : 0 < h) (e : h * (0.1 * 5 / 25) = 1.8 / 10 ^ 5 * ((0.1 * 20 - 0.1 * 5) / 25)) : |pH h - 4.27| < 0.005 := by
   have r := (pufer_ph hh (by norm_num) (by norm_num) e).2
   rw [show ((0.1 * 20 - 0.1 * 5) / 25 / (0.1 * 5 / 25) : ℝ) = 3 by norm_num] at r
   have m := abs_lt.1 kOc
@@ -630,7 +630,7 @@ example := p3_ckis 0.083 0.83 (by norm_num) (by norm_num)
 
 /-- Masna koncentracija 49,8415 ≈ 49,8.
 trditev: KEM-SS-2/titracija#p3-gama
-besedilo: »Masna koncentracija: $\gamma = 0{,}830\,\mathrm{mol/L} \cdot 60{,}05\,\mathrm{g/mol} = 49{,}8\,\mathrm{g/L}$.« -/
+besedilo: »Masna koncentracija: $\gamma = 0{,}830\,\mathrm{mol/L} \cdot 60{,}05\,\mathrm{g/mol} \approx 49{,}8\,\mathrm{g/L}$.« -/
 theorem p3_gama (g : ℝ) (e : g = 0.830 * 60.05) : |g - 49.8| < 0.05 := by rw [e, abs_lt]; norm_num
 
 example := p3_gama (0.830 * 60.05) rfl
@@ -699,7 +699,7 @@ theorem napaka_prostornina (nk ck Vk Vb : ℝ) (hn : 0 < nk) (hV : 0 < Vk) (hb :
 
 example := napaka_prostornina 1 1 1 1 one_pos one_pos one_pos (by norm_num)
 
-/-- Dodana voda W zmanjša začetno koncentracijo, množina in poraba pa ostaneta.
+/-- Dodana voda W zmanjša začetno koncentracijo, množina in poraba pa ostaneta (začetni pH: močna enoprotonska kislina).
 trditev: KEM-SS-2/titracija#napaka-voda
 besedilo: »Če v erlenmajerico prilijemo vodo, se množina kisline ne spremeni, zato poraba ostane enaka. Spremeni se le začetni pH.« -/
 theorem napaka_voda (c V W cb Vb c' Vb' : ℝ) (hc : 0 < c) (hV : 0 < V) (hW : 0 < W) (hcb : cb ≠ 0) (e : c * V = cb * Vb) (hr : c' * (V + W) = c * V)
@@ -739,7 +739,7 @@ example := k1_razlaga 1 1 rfl
 
 /-- NH₄⁺ (0,05 mol/L, Kₐ = Kw/K_b) da pH ≈ 5,3, nevtralna sol 7, acetat ≈ 8,7.
 trditev: KEM-SS-2/titracija#k2-razlaga
-besedilo: »C: ostane $\mathrm{NH_4^+}$, pH okoli $5{,}3$. A: ostane NaCl, pH $7$. B: ostane acetat, pH okoli $8{,}7$.« -/
+besedilo: »C: ostane $\mathrm{NH_4^+}$, pH okoli $5{,}3$. A: ostane NaCl, pH $7$. B: ostane acetat, pH okoli $8{,}7$ (računano s $K_\mathrm{a}$ ocetne kisline in $K_\mathrm{b}$ amonijaka $1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$).« -/
 theorem k2_razlaga (hC hA oA hB oB : ℝ) (c0 : 0 < hC) (a0 : 0 < hA) (b0 : 0 < hB) (eC : hC * hC = Kw / (1.8 / 10 ^ 5) * 0.05) (kA : hA * oA = Kw) (eA : hA = oA)
     (kB : hB * oB = Kw) (eB : oB * oB = Kw / (1.8 / 10 ^ 5) * 0.05) :
     |pH hC - 5.3| < 0.05 ∧ pH hA = 7 ∧ |pH hB - 8.7| < 0.05 ∧ pH hC < pH hA ∧ pH hA < pH hB := by
@@ -766,7 +766,7 @@ theorem k3_razredcena (n c c' cb Vb Vb' : ℝ) (hn : 0 < n) (hcb : cb ≠ 0) (h 
 
 example := k3_razredcena 140 7 2 7 20 20 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Poraba po dodatku vode ostane ista, začetni pH zraste.
+/-- Poraba po dodatku vode ostane ista, začetni pH zraste (začetni pH: močna enoprotonska kislina).
 trditev: KEM-SS-2/titracija#k3-razlaga
 besedilo: »Voda ne prinese in ne odnese kisline. Spremeni se le začetni pH« -/
 theorem k3_razlaga (c c' cb Vb Vb' : ℝ) (hc : 0 < c) (hcb : cb ≠ 0) (hr : c' * (20 + 50) = c * 20) (e : c * 20 = cb * Vb) (e' : c' * (20 + 50) = cb * Vb') :

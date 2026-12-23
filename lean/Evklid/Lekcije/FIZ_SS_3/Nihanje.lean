@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/FIZ-SS-3/nihanje.md
-sha256: 2c30a17aa5a001427d9771bdc24073e4594a0dbf21ba8dcc42e627ea4ff97252
+sha256: 753268aa84ca2a08e6061188d3da2a4edb2b1ebef8ab9fb14ca733ad03ebb7e1
 Model: količine so realna števila v osnovnih enotah SI (kg, N/m, m, s, J); cm je faktor `cm`, stopinje `st x` = x·π/180.
 Nihanje uteži na vzmeti (`VzmetnoNihanje m k x v a`): hitrost v je odvod odmika x, pospešek a odvod hitrosti, 2. Newtonov
 zakon m·a = −k·x (x od ravnovesne lege); iz njega so izpeljani x(t), v(t), a(t), nihajni čas (najmanjša perioda) in
 ohranitev energije. Matematično nihalo pri majhnih odmikih je isto nihanje s k = m g/l (tangentna komponenta teže
 −m g φ, φ = x/l, sin φ ≈ φ). `T0v m k` = 2π√(m/k), `T0n l g` = 2π√(l/g). Nitno nihalo: energija m g h se pretvori v
-m v²/2. Pri zaokroženih vrednostih (tudi kjer lekcija piše »=«) so dokazane meje, ki ustrezajo zapisanim mestom.
+m v²/2. Pri zaokroženih vrednostih so dokazane meje, ki ustrezajo zapisanim mestom.
 Ni v Leanu: izmerjeni časi (0,63 s, 0,89 s; dokazano, da se obrazec z njimi ujema), dušenje in resnične izgube; da je
 sin φ ≈ φ dober približek in tabela podaljšanja nihajnega časa pri 10°, 30°, 60° ter zamuda ure (eliptični integral);
 definicije odmika, amplitude in frekvence same; preglednica dvojčkov razen nihajnega časa (analogija); zakaj vročina
@@ -330,7 +330,7 @@ theorem T0v_desetina (m k : ℝ) (h : m / k = 0.01) : T0v m k = 2 * π * 0.1 := 
 /-- Razlaga 3: za 0,4 kg in 40 N/m je t₀ = 0,628 s (na tisočinko), kar je zaokroženo izmerjenih 0,63 s; težja utež
 niha počasneje, trša vzmet hitreje.
 trditev: FIZ-SS-3/nihanje#preverba-obrazca
-besedilo: »Preverimo na našem primeru: $t_0 = 2\pi\sqrt{\dfrac{0{,}4}{40}} = 0{,}628\,\mathrm{s}$, kar se ujema z meritvijo. Masa je v števcu: težja utež niha počasneje. Koeficient vzmeti je v imenovalcu: trša vzmet niha hitreje.« -/
+besedilo: »Preverimo na našem primeru: $t_0 = 2\pi\sqrt{\dfrac{0{,}4}{40}} \approx 0{,}628\,\mathrm{s}$, kar se ujema z meritvijo. Masa je v števcu: težja utež niha počasneje. Koeficient vzmeti je v imenovalcu: trša vzmet niha hitreje.« -/
 theorem preverba_obrazca (m m' k k' : ℝ) (hm : 0 < m) (hk : 0 < k) (h1 : m < m') (h2 : k < k') :
     |T0v 0.4 40 - 0.628| < 0.0005 ∧ |T0v 0.4 40 - 0.63| < 0.005 ∧ T0v m k < T0v m' k ∧ T0v m k' < T0v m k := by
   have p1 := pi_gt_d4; have p2 := pi_lt_d4
@@ -661,7 +661,7 @@ theorem nihalo08 : 1.794 < T0n 0.8 9.81 ∧ T0n 0.8 9.81 < 1.7949 :=
 
 /-- Primer 1, 2. korak: nihajni čas na stotinko.
 trditev: FIZ-SS-3/nihanje#primer-1-nihajni-cas
-besedilo: »$t_0 = 2\pi\sqrt{\dfrac{0{,}8\,\mathrm{m}}{9{,}81\,\mathrm{m/s^2}}} = 1{,}79\,\mathrm{s}$.« -/
+besedilo: »$t_0 = 2\pi\sqrt{\dfrac{0{,}8\,\mathrm{m}}{9{,}81\,\mathrm{m/s^2}}} \approx 1{,}79\,\mathrm{s}$.« -/
 theorem primer1_nihajni_cas : T0n (80 * cm) 9.81 = 2 * π * √(0.8 / 9.81) ∧ |T0n (80 * cm) 9.81 - 1.79| < 0.005 := by
   obtain ⟨h1, h2⟩ := nihalo08
   rw [primer1_dolzina, abs_lt]
@@ -669,7 +669,7 @@ theorem primer1_nihajni_cas : T0n (80 * cm) 9.81 = 2 * π * √(0.8 / 9.81) ∧ 
 
 /-- Primer 1, 3. korak: 1/1,79 je na stotinko 0,56.
 trditev: FIZ-SS-3/nihanje#primer-1-frekvenca
-besedilo: »$\nu = \dfrac{1}{1{,}79\,\mathrm{s}} = 0{,}56\,\mathrm{Hz}$.« -/
+besedilo: »$\nu = \dfrac{1}{1{,}79\,\mathrm{s}} \approx 0{,}56\,\mathrm{Hz}$.« -/
 theorem primer1_frekvenca : |(1 : ℝ) / 1.79 - 0.56| < 0.005 := by rw [abs_lt]; norm_num
 
 /-- Primer 1, odgovor: 1,79 s in 0,56 Hz (iz nezaokroženega nihajnega časa).
@@ -760,7 +760,7 @@ theorem sekundna_dolzina : 0.24848 < 9.81 * 1 ^ 2 / (4 * π ^ 2) ∧ 9.81 * 1 ^ 
 
 /-- Primer 3 (premisli): l = 0,248 m, okoli 25 cm; za dvakrat daljši nihajni čas je dolžina štirikratna, okoli 0,99 m.
 trditev: FIZ-SS-3/nihanje#primer-3-dolzina
-besedilo: »$l = \dfrac{9{,}81\,\mathrm{m/s^2} \cdot (1\,\mathrm{s})^2}{4\pi^2} = 0{,}248\,\mathrm{m}$, torej okoli $25\,\mathrm{cm}$. Za dvakrat počasnejši tempo mora biti nihajni čas dvakrat daljši, dolžina pa štirikrat večja: okoli $0{,}99\,\mathrm{m}$.« -/
+besedilo: »$l = \dfrac{9{,}81\,\mathrm{m/s^2} \cdot (1\,\mathrm{s})^2}{4\pi^2} \approx 0{,}248\,\mathrm{m}$, torej okoli $25\,\mathrm{cm}$. Za dvakrat počasnejši tempo mora biti nihajni čas dvakrat daljši, dolžina pa štirikrat večja: okoli $0{,}99\,\mathrm{m}$.« -/
 theorem primer3_dolzina :
     |9.81 * 1 ^ 2 / (4 * π ^ 2) - 0.248| < 0.0005 ∧ |9.81 * 1 ^ 2 / (4 * π ^ 2) - 25 * cm| < 0.5 * cm ∧
       (∀ g t : ℝ, g * (2 * t) ^ 2 / (4 * π ^ 2) = 4 * (g * t ^ 2 / (4 * π ^ 2))) ∧
@@ -803,7 +803,7 @@ theorem primer4_omega : √(40 / 0.4) = 10 ∧ √(40 / 0.4) * 0.2 = (2 : ℝ) :
 
 /-- Primer 4, 2. korak: odmik ob t = 0,2 s (na tisočinko).
 trditev: FIZ-SS-3/nihanje#primer-4-odmik
-besedilo: »$x = 0{,}05\,\mathrm{m} \cdot \sin 2 = 0{,}045\,\mathrm{m}$.« -/
+besedilo: »$x = 0{,}05\,\mathrm{m} \cdot \sin 2 \approx 0{,}045\,\mathrm{m}$.« -/
 theorem primer4_odmik (x v a : ℝ → ℝ) (h : VzmetnoNihanje 0.4 40 x v a) (h0 : x 0 = 0)
     (hv : v 0 = om 40 0.4 * (5 * cm)) : x 0.2 = 0.05 * sin 2 ∧ |x 0.2 - 0.045| < 0.0005 := by
   obtain ⟨s1, s2, -, -⟩ := sin2_cos2
@@ -823,7 +823,7 @@ theorem primer4_najvecja_hitrost :
 
 /-- Primer 4, 4. korak: hitrost ob t = 0,2 s (na stotinko).
 trditev: FIZ-SS-3/nihanje#primer-4-hitrost
-besedilo: »$v = 0{,}5\,\mathrm{m/s} \cdot \cos 2$, to je $v = -0{,}21\,\mathrm{m/s}$.« -/
+besedilo: »$v = 0{,}5\,\mathrm{m/s} \cdot \cos 2$, to je $v \approx -0{,}21\,\mathrm{m/s}$.« -/
 theorem primer4_hitrost (x v a : ℝ → ℝ) (h : VzmetnoNihanje 0.4 40 x v a) (h0 : x 0 = 0)
     (hv : v 0 = om 40 0.4 * (5 * cm)) : v 0.2 = 0.5 * cos 2 ∧ |v 0.2 - (-0.21)| < 0.005 := by
   obtain ⟨-, -, s1, s2⟩ := sin2_cos2
@@ -843,7 +843,7 @@ theorem primer4_najvecji_pospesek :
 
 /-- Primer 4, 6. korak: pospešek ob t = 0,2 s (na desetinko).
 trditev: FIZ-SS-3/nihanje#primer-4-pospesek
-besedilo: »$a = -5\,\mathrm{m/s^2} \cdot \sin 2$, to je $a = -4{,}5\,\mathrm{m/s^2}$.« -/
+besedilo: »$a = -5\,\mathrm{m/s^2} \cdot \sin 2$, to je $a \approx -4{,}5\,\mathrm{m/s^2}$.« -/
 theorem primer4_pospesek (x v a : ℝ → ℝ) (h : VzmetnoNihanje 0.4 40 x v a) (h0 : x 0 = 0)
     (hv : v 0 = om 40 0.4 * (5 * cm)) : a 0.2 = -5 * sin 2 ∧ |a 0.2 - (-4.5)| < 0.05 := by
   obtain ⟨s1, s2, -, -⟩ := sin2_cos2
@@ -887,7 +887,7 @@ example := primer5_formula 1 10 1 0 0 0 0 (by norm_num) (by norm_num) (by norm_n
 
 /-- Primer 5, 1. korak: 1 − cos 30° na tisočinko.
 trditev: FIZ-SS-3/nihanje#primer-5-kosinus
-besedilo: »Dvig v skrajni legi: $1 - \cos 30° = 0{,}134$.« -/
+besedilo: »Dvig v skrajni legi: $1 - \cos 30° \approx 0{,}134$.« -/
 theorem primer5_kosinus : |1 - cos (st 30) - 0.134| < 0.0005 := by
   obtain ⟨h1, h2⟩ := koren3
   rw [cos30, abs_lt]; constructor <;> linarith
@@ -902,7 +902,7 @@ theorem primer5_dvig : (2.5 * 0.134 : ℝ) = 0.335 ∧ |2.5 * (1 - cos (st 30)) 
 
 /-- Primer 5, 3. korak: energija 65,7 J (na desetinko, tudi z nezaokroženim dvigom).
 trditev: FIZ-SS-3/nihanje#primer-5-energija
-besedilo: »Energija: $W = 20 \cdot 9{,}81 \cdot 0{,}335\,\mathrm{J}$, to je $65{,}7\,\mathrm{J}$.« -/
+besedilo: »Energija: $W = 20 \cdot 9{,}81 \cdot 0{,}335\,\mathrm{J}$, to je približno $65{,}7\,\mathrm{J}$.« -/
 theorem primer5_energija :
     |20 * 9.81 * 0.335 - (65.7 : ℝ)| < 0.05 ∧ |20 * 9.81 * (2.5 * (1 - cos (st 30))) - 65.7| < 0.05 := by
   obtain ⟨h1, h2⟩ := koren3
@@ -920,7 +920,7 @@ example := primer5_najnizja_lega 0 0 le_rfl le_rfl
 
 /-- Primer 5, 5. korak: hitrost 2,56 m/s (na stotinko).
 trditev: FIZ-SS-3/nihanje#primer-5-hitrost
-besedilo: »$v_0 = \sqrt{2 \cdot 9{,}81 \cdot 0{,}335}\,\mathrm{m/s}$, to je $2{,}56\,\mathrm{m/s}$.« -/
+besedilo: »$v_0 = \sqrt{2 \cdot 9{,}81 \cdot 0{,}335}\,\mathrm{m/s}$, to je približno $2{,}56\,\mathrm{m/s}$.« -/
 theorem primer5_hitrost : |√(2 * 9.81 * 0.335) - 2.56| < 0.005 := by
   have h1 : (2.56 : ℝ) < √(2 * 9.81 * 0.335) := Real.lt_sqrt_of_sq_lt (by norm_num)
   have h2 : √(2 * 9.81 * 0.335) < 2.565 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
@@ -1100,7 +1100,7 @@ theorem kviz_le_koren : √(0.5 / 50) = (0.1 : ℝ) ∧ T0v 0.5 50 = 2 * π * �
 
 /-- Preveri se: 0,5 kg na vzmeti 50 N/m.
 trditev: FIZ-SS-3/nihanje#kviz-nihajni-cas
-besedilo: »$t_0 = 2\pi\sqrt{\dfrac{0{,}5\,\mathrm{kg}}{50\,\mathrm{N/m}}} = 2\pi \cdot 0{,}1\,\mathrm{s} = 0{,}63\,\mathrm{s}$.« -/
+besedilo: »$t_0 = 2\pi\sqrt{\dfrac{0{,}5\,\mathrm{kg}}{50\,\mathrm{N/m}}} = 2\pi \cdot 0{,}1\,\mathrm{s} \approx 0{,}63\,\mathrm{s}$.« -/
 theorem kviz_nihajni_cas : T0v 0.5 50 = 2 * π * 0.1 ∧ |2 * π * 0.1 - 0.63| < 0.005 := by
   have p1 := pi_gt_d4; have p2 := pi_lt_d4
   exact ⟨T0v_desetina _ _ (by norm_num), by rw [abs_lt]; constructor <;> linarith⟩
@@ -1292,7 +1292,7 @@ example := kviz_brez_korenjenja 2 1 (-4) (by norm_num) (by norm_num)
 
 /-- Preveri se: pospešek 1,6 m/s² pri odmiku 4 cm da ω² = 40, ω ≈ 6,32 in t₀ ≈ 0,99 s, brez mase in koeficienta.
 trditev: FIZ-SS-3/nihanje#kviz-nihajni-cas-iz-pospeska
-besedilo: »Iz $ma = -kx$ sledi $a = -\omega^2 x$, torej $\omega^2 = \dfrac{1{,}6}{0{,}04}\,\mathrm{s^{-2}} = 40\,\mathrm{s^{-2}}$. Nato $\omega = 6{,}32\,\mathrm{s^{-1}}$ in $t_0 = \dfrac{2\pi}{\omega} = 0{,}99\,\mathrm{s}$.« -/
+besedilo: »Iz $ma = -kx$ sledi $a = -\omega^2 x$, torej $\omega^2 = \dfrac{1{,}6}{0{,}04}\,\mathrm{s^{-2}} = 40\,\mathrm{s^{-2}}$. Nato $\omega \approx 6{,}32\,\mathrm{s^{-1}}$ in $t_0 = \dfrac{2\pi}{\omega} \approx 0{,}99\,\mathrm{s}$.« -/
 theorem kviz_nihajni_cas_iz_pospeska (m k w x a : ℝ) (hm : 0 < m) (hw : 0 < w) (hN : m * a = -k * x)
     (hk : w ^ 2 = k / m) (hx : |x| = 4 * cm) (ha : |a| = 1.6) :
     a = -w ^ 2 * x ∧ w ^ 2 = 1.6 / 0.04 ∧ w ^ 2 = 40 ∧ |w - 6.32| < 0.005 ∧ |2 * π / w - 0.99| < 0.005 := by
@@ -1338,7 +1338,7 @@ theorem kviz_dvig_sinus :
 
 /-- Preveri se: dvig 0,072 m in hitrost 1,19 m/s iz ohranitve energije (nezaokrožen vmesni rezultat).
 trditev: FIZ-SS-3/nihanje#kviz-nitno-nihalo
-besedilo: »$h = 1{,}2\,\mathrm{m} \cdot (1 - \cos 20°) = 0{,}072\,\mathrm{m}$, nato $v_0 = \sqrt{2gh} = 1{,}19\,\mathrm{m/s}$.« -/
+besedilo: »$h = 1{,}2\,\mathrm{m} \cdot (1 - \cos 20°) \approx 0{,}072\,\mathrm{m}$, nato $v_0 = \sqrt{2gh} \approx 1{,}19\,\mathrm{m/s}$.« -/
 theorem kviz_nitno_nihalo :
     |1.2 * (1 - cos (st 20)) - 0.072| < 0.0005 ∧ |√(2 * 9.81 * (1.2 * (1 - cos (st 20)))) - 1.19| < 0.005 := by
   obtain ⟨h1, h2, -, -⟩ := dvajset

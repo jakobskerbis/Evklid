@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-9/elektricni-krog.md
-sha256: ec1836e0dcadc281f54e57ff049461142de76248f88ba68e150a0b75e4e20f2d
+sha256: a30f8fcc85fa64f9c763d763d478f8af273fd035ab6e787af0a77434f79a6f71
 Model: napetosti in tokovi so realna števila v voltih in amperih (V = A = 1). Krog je opisan s potenciali vozlišč in ohranitvijo
 naboja (vsota pritekajočih tokov je vsota odtekajočih). `Zaporedna`: vir med točkama a in c, prvi porabnik med a in b, drugi med b in c;
 `Vzporedna`: vir in oba porabnika med istima točkama a in b. Napetost porabnika je razlika potencialov na njegovih koncih.
@@ -180,7 +180,7 @@ example := zaporedni_izpad 6 6 0 0 0 0 ((zaporedna _ _ _ _ _ _).mpr (by norm_num
 
 /-- Zaporedna vezava: n enakih žarnic (n > 0) dobi vsaka U/n, tok je f(U/n); pri več žarnicah k > n je tok manjši (U > 0).
 trditev: FIZ-OS-9/elektricni-krog#vec-porabnikov
-besedilo: »Več ko je porabnikov, manjši je tok, zato žarnice svetijo šibkeje.« -/
+besedilo: »Več ko je enakih žarnic, manjši je tok, zato svetijo šibkeje.« -/
 theorem vec_porabnikov (f : ℝ → ℝ) (hf : Zarnica f) (U : ℝ) (hU : 0 < U) (n k : ℕ) (hn : 0 < n) (hk : n < k)
     (x y : ℝ) (hx : ∑ _i : Fin n, x = U) (hy : ∑ _i : Fin k, y = U) : x = U / n ∧ y = U / k ∧ f y < f x := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
@@ -500,16 +500,37 @@ theorem nova_veja_zgled : VzporednaN 6 0.4 (fun _ : Fin 1 => 6) (fun _ => 0.4) �
     show (0.7 : ℝ) = 0.3 + 0.4
     norm_num
 
-/-- Napaka 3: nova vzporedna veja s tokom i₀ > 0 poveča tok iz vira natanko za i₀.
+/-- Tok stare veje k je določen z njeno napetostjo (f k); po dodani veji so napetosti in tokovi starih vej enaki kot prej.
+pomozno -/
+theorem nova_veja_tok {n : ℕ} (f : Fin n → ℝ → ℝ) (U I K i₀ u₀ : ℝ) (u u' : Fin n → ℝ)
+    (prej : VzporednaN U I u (fun k => f k (u k)))
+    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ (fun k => f k (u' k)) : Fin (n + 1) → ℝ)) :
+    K = I + i₀ ∧ u₀ = U ∧ (∀ k, u' k = U) ∧ ∀ k, f k (u' k) = f k (u k) := by
+  have h₁ := ((vzporednaN _ _ _ _).mp prej).1
+  have k₁ := ((vzporednaN _ _ _ _).mp potem).1
+  have eu : u' = u := funext fun k => by rw [h₁ k]; simpa using k₁ k.succ
+  subst eu
+  have h := nova_veja U I K i₀ u₀ u' _ u' prej potem
+  exact ⟨h.1, h.2.1, h₁, fun _ => rfl⟩
+
+/-- Dodana veja k eni žarnici f(U) = U/15: dovoljen zgled.
+pomozno -/
+theorem nova_veja_zgled_tok : VzporednaN 6 0.4 (fun _ : Fin 1 => 6) (fun _ => 6 / 15) ∧
+    VzporednaN 6 0.7 (Fin.cons 6 (fun _ : Fin 1 => 6) : Fin 2 → ℝ) (Fin.cons 0.3 (fun _ : Fin 1 => 6 / 15) : Fin 2 → ℝ) := by
+  have e : (6 / 15 : ℝ) = 0.4 := by norm_num
+  rw [e]; exact nova_veja_zgled
+
+/-- Napaka 3: nova vzporedna veja s tokom i₀ > 0 poveča tok iz vira natanko za i₀, tokovi starih vej pa ostanejo enaki.
 trditev: FIZ-OS-9/elektricni-krog#napaka-vec-porabnikov
 besedilo: »Pri vzporedni vezavi vsaka nova veja doda svoj tok, zato tok iz vira **naraste**« -/
-theorem napaka_vec_porabnikov {n : ℕ} (U I K i₀ u₀ : ℝ) (u i u' : Fin n → ℝ) (prej : VzporednaN U I u i)
-    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ i : Fin (n + 1) → ℝ)) (hi : 0 < i₀) :
-    K = I + i₀ ∧ I < K := by
-  have e := (nova_veja U I K i₀ u₀ u i u' prej potem).1
-  exact ⟨e, by linarith⟩
+theorem napaka_vec_porabnikov {n : ℕ} (f : Fin n → ℝ → ℝ) (U I K i₀ u₀ : ℝ) (u u' : Fin n → ℝ)
+    (prej : VzporednaN U I u (fun k => f k (u k)))
+    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ (fun k => f k (u' k)) : Fin (n + 1) → ℝ))
+    (hi : 0 < i₀) : K = I + i₀ ∧ I < K ∧ ∀ k, f k (u' k) = f k (u k) := by
+  have e := nova_veja_tok f U I K i₀ u₀ u u' prej potem
+  exact ⟨e.1, by linarith [e.1], e.2.2.2⟩
 
-example := napaka_vec_porabnikov 6 0.4 0.7 0.3 6 _ _ _ nova_veja_zgled.1 nova_veja_zgled.2 (by norm_num)
+example := napaka_vec_porabnikov (fun _ x => x / 15) 6 0.4 0.7 0.3 6 (fun _ : Fin 1 => 6) (fun _ => 6) nova_veja_zgled_tok.1 nova_veja_zgled_tok.2 (by norm_num)
 
 /-! ## Povzetek -/
 
@@ -536,11 +557,12 @@ example := povzetek_vzporedna (fun x => x / 15) 6 6 6 0.8 0.4 6 6 0.4 ((vzporedn
 /-- Povzetek: dodani porabnik s tokom i₀ > 0.
 trditev: FIZ-OS-9/elektricni-krog#povzetek-dodani
 besedilo: »Pri vzporedni vezavi vsak dodani porabnik poveča tok skozi vir.« -/
-theorem povzetek_dodani {n : ℕ} (U I K i₀ u₀ : ℝ) (u i u' : Fin n → ℝ) (prej : VzporednaN U I u i)
-    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ i : Fin (n + 1) → ℝ)) (hi : 0 < i₀) : I < K :=
-  (napaka_vec_porabnikov U I K i₀ u₀ u i u' prej potem hi).2
+theorem povzetek_dodani {n : ℕ} (f : Fin n → ℝ → ℝ) (U I K i₀ u₀ : ℝ) (u u' : Fin n → ℝ)
+    (prej : VzporednaN U I u (fun k => f k (u k)))
+    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ (fun k => f k (u' k)) : Fin (n + 1) → ℝ))
+    (hi : 0 < i₀) : I < K := (napaka_vec_porabnikov f U I K i₀ u₀ u u' prej potem hi).2.1
 
-example := povzetek_dodani 6 0.4 0.7 0.3 6 _ _ _ nova_veja_zgled.1 nova_veja_zgled.2 (by norm_num)
+example := povzetek_dodani (fun _ x => x / 15) 6 0.4 0.7 0.3 6 (fun _ : Fin 1 => 6) (fun _ => 6) nova_veja_zgled_tok.1 nova_veja_zgled_tok.2 (by norm_num)
 
 /-! ## Bolj natančno -/
 
@@ -692,14 +714,17 @@ theorem razvrsti_4 (f : ℝ → ℝ) (hf : Zarnica f) (U U₁ U₂ I W₁ W₂ K
 example := razvrsti_4 (fun x => x / 15) zgled_zarnice 6 3 3 0.2 6 6 0.8 (by norm_num)
   ((zaporedna _ _ _ _ _ _).mpr (by norm_num)) ((vzporedna _ _ _ _ _ _).mpr (by norm_num))
 
-/-- Kviz 4: nova luč doda svoj tok i₀ > 0.
+/-- Kviz 4: nova luč doda svoj tok i₀ > 0, tokovi starih vej ostanejo enaki.
 trditev: FIZ-OS-9/elektricni-krog#se-ena-luc-1
 besedilo: »Nova veja ne vzame toka drugim vejam, ampak doda svojega. Tok iz vira se poveča.« -/
-theorem se_ena_luc_1 {n : ℕ} (U I K i₀ u₀ : ℝ) (u i u' : Fin n → ℝ) (prej : VzporednaN U I u i)
-    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ i : Fin (n + 1) → ℝ)) (hi : 0 < i₀) :
-    K = I + i₀ ∧ I < K := napaka_vec_porabnikov U I K i₀ u₀ u i u' prej potem hi
+theorem se_ena_luc_1 {n : ℕ} (f : Fin n → ℝ → ℝ) (U I K i₀ u₀ : ℝ) (u u' : Fin n → ℝ)
+    (prej : VzporednaN U I u (fun k => f k (u k)))
+    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ (fun k => f k (u' k)) : Fin (n + 1) → ℝ))
+    (hi : 0 < i₀) : (∀ k, f k (u' k) = f k (u k)) ∧ K = I + i₀ ∧ I < K :=
+  have e := napaka_vec_porabnikov f U I K i₀ u₀ u u' prej potem hi
+  ⟨e.2.2, e.1, e.2.1⟩
 
-example := se_ena_luc_1 6 0.4 0.7 0.3 6 _ _ _ nova_veja_zgled.1 nova_veja_zgled.2 (by norm_num)
+example := se_ena_luc_1 (fun _ x => x / 15) 6 0.4 0.7 0.3 6 (fun _ : Fin 1 => 6) (fun _ => 6) nova_veja_zgled_tok.1 nova_veja_zgled_tok.2 (by norm_num)
 
 /-- Kviz 4: napetosti vseh vej so po dodani luči enake napetosti vira.
 trditev: FIZ-OS-9/elektricni-krog#se-ena-luc-2
@@ -712,14 +737,15 @@ example := se_ena_luc_2 6 0.4 _ _ nova_veja_zgled.1
 /-- Kviz 4: tok v glavni žici je vsota tokov vej, zato z novo vejo naraste.
 trditev: FIZ-OS-9/elektricni-krog#se-ena-luc-3
 besedilo: »Po glavni žici teče vsota tokov vseh vej, zato je tok večji.« -/
-theorem se_ena_luc_3 {n : ℕ} (U I K i₀ u₀ : ℝ) (u i u' : Fin n → ℝ) (prej : VzporednaN U I u i)
-    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ i : Fin (n + 1) → ℝ)) (hi : 0 < i₀) :
-    I = ∑ k, i k ∧ K = i₀ + ∑ k, i k ∧ I < K := by
-  have e := napaka_vec_porabnikov U I K i₀ u₀ u i u' prej potem hi
+theorem se_ena_luc_3 {n : ℕ} (f : Fin n → ℝ → ℝ) (U I K i₀ u₀ : ℝ) (u u' : Fin n → ℝ)
+    (prej : VzporednaN U I u (fun k => f k (u k)))
+    (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ (fun k => f k (u' k)) : Fin (n + 1) → ℝ))
+    (hi : 0 < i₀) : I = ∑ k, f k (u k) ∧ K = i₀ + ∑ k, f k (u' k) ∧ I < K := by
+  have e := napaka_vec_porabnikov f U I K i₀ u₀ u u' prej potem hi
   have e' := ((vzporednaN _ _ _ _).mp prej).2
-  exact ⟨e', by rw [e.1, e']; ring, e.2⟩
+  exact ⟨e', by rw [e.1, e', Finset.sum_congr rfl fun k _ => e.2.2 k]; ring, e.2.1⟩
 
-example := se_ena_luc_3 6 0.4 0.7 0.3 6 _ _ _ nova_veja_zgled.1 nova_veja_zgled.2 (by norm_num)
+example := se_ena_luc_3 (fun _ x => x / 15) 6 0.4 0.7 0.3 6 (fun _ : Fin 1 => 6) (fun _ => 6) nova_veja_zgled_tok.1 nova_veja_zgled_tok.2 (by norm_num)
 
 /-- Kviz 4, izid: napetosti starih luči se ne spremenijo, zato tudi njihovi tokovi f k (u k) ne.
 trditev: FIZ-OS-9/elektricni-krog#se-ena-luc-4
@@ -728,17 +754,10 @@ theorem se_ena_luc_4 {n : ℕ} (f : Fin n → ℝ → ℝ) (U I K i₀ u₀ : �
     (prej : VzporednaN U I u (fun k => f k (u k)))
     (potem : VzporednaN U K (Fin.cons u₀ u' : Fin (n + 1) → ℝ) (Fin.cons i₀ (fun k => f k (u' k)) : Fin (n + 1) → ℝ))
     (hi : 0 < i₀) : u₀ = U ∧ (∀ k, u' k = U) ∧ (∀ k, f k (u' k) = f k (u k)) ∧ K = I + i₀ ∧ I < K := by
-  have h₁ := ((vzporednaN _ _ _ _).mp prej).1
-  have k₁ := ((vzporednaN _ _ _ _).mp potem).1
-  have e : ∀ k, u' k = u k := fun k => by rw [h₁ k]; simpa using k₁ k.succ
-  have eu : u' = u := funext e
-  subst eu
-  have h := nova_veja U I K i₀ u₀ u' _ u' prej potem
-  exact ⟨h.2.1, h₁, fun _ => rfl, h.1, by linarith [h.1]⟩
+  have h := nova_veja_tok f U I K i₀ u₀ u u' prej potem
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2, h.1, by linarith [h.1]⟩
 
-example := se_ena_luc_4 (fun _ x => x / 15) 6 0.4 0.7 0.3 6 (fun _ : Fin 1 => 6) (fun _ => 6)
-  ((vzporednaN _ _ _ _).mpr ⟨fun _ => rfl, by norm_num⟩)
-  ((vzporednaN _ _ _ _).mpr ⟨fun k => by fin_cases k <;> rfl, by rw [Fin.sum_univ_two]; simp; norm_num⟩) (by norm_num)
+example := se_ena_luc_4 (fun _ x => x / 15) 6 0.4 0.7 0.3 6 (fun _ : Fin 1 => 6) (fun _ => 6) nova_veja_zgled_tok.1 nova_veja_zgled_tok.2 (by norm_num)
 
 /-- Kviz 5: 1,2 + 0,5 = 1,7 A ni tok druge veje.
 trditev: FIZ-OS-9/elektricni-krog#drugi-1

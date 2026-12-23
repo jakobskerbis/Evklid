@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-1/newtonovi-zakoni.md
-sha256: dd4f19ed873599bb96af7e3042af8eb8dee75bd1d29cfdb2e53931b930d3bd85
+sha256: d23189388a77699800ca425ee60991e20c5ea93cabc5ea44dad9b5986ae973f7
 Model: količine so realna števila v osnovnih enotah SI (kg, m, s, N); enote so izpuščene. `Newton2 m a sile` je 2. Newtonov
 zakon po premici: vsota vseh sil na telo (seznam s predznaki, + je izbrana smer) je m·a. Pospešek je odvod hitrosti;
 `Giblje x v a v₀` je gibanje s stalnim pospeškom a in začetno hitrostjo v₀, enačbi v = v₀ + a·t in s = v₀·t + a·t²/2 sta

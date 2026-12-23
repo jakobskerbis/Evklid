@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-TEK-SS/kemijsko-ravnotezje.md
-sha256: 5aefeff248ac4e8960d5d9967b908e5f1a8ea218ca492069c108ccbaa9e09760
+sha256: fcb218f7134ccaabc87580580d48e368ad2c2138292018ed1e1c4bd45add8f6c
 Model: koncentracije (mol/L), množine (mol) in delni tlaki (kPa) so realna števila, enote so izpuščene. Stran enačbe je seznam parov (koeficient, koncentracija); `Kv r p` je zmnožek potenc
 produktov, deljen z zmnožkom potenc reaktantov (izraz za K oziroma Q; snovi, ki se v izraz ne pišejo, v seznamu ni). Hitrosti sta po zakonu o učinku mas k₁·(zmnožek reaktantov) in
 k₂·(zmnožek produktov); ravnotežje: hitrosti sta enaki, »teče v desno«: hitrost v desno je večja. Zato je K = k₁/k₂, odvisna le od k₁ in k₂ (temperatura je v dokazih stalna).
-Zaokrožene vrednosti (tudi pri »=«) so dokazane z mejo pol enote zadnjega mesta. Izjema je poskus A v preglednici: pri K = 54,3 je ravnotežna [H₂] = 0,2135 (zapisano 0,214), zato je meja 0,0006.
-Ni v Leanu: da je K odvisna samo od temperature, vpliv segrevanja na K, trdne snovi in topilo v izrazu za K, vrednosti K in izmerjene koncentracije (podatki), dinamičnost na ravni molekul
+Zaokrožene vrednosti (tudi pri »=«) so dokazane z mejo pol enote zadnjega mesta.
+Ni v Leanu: da je K odvisna samo od temperature, da velika oziroma majhna K pomeni skoraj samo produkt oziroma reaktant pri poljubni reakciji (dokazano za A ⇌ B), vpliv segrevanja na K, trdne snovi in topilo v izrazu za K, vrednosti K in izmerjene koncentracije (podatki), dinamičnost na ravni molekul
 (označeni jod), časovni potek na grafih, da katalizator pospeši reakcijo, hemoglobin v pljučih in na Triglavu, zdravljenje, stotinka odstotka CO v zraku, dvorani, pijače, simulacija, vprašanja.
 -/
 module
@@ -130,11 +130,11 @@ theorem hi_w : (2 * (0.500 * (√54.3 / (2 + √54.3)))) ^ 2 / (0.500 - 0.500 * 
 
 /-! ## Razlaga 2: preglednica poskusov -/
 
-/-- Količnika iz zapisanih vrednosti; ravnotežna zmes za 1,00 in 1,00 mol/L pri K = 54,3 je [H₂] = [I₂] = 0,2135 (zapisano 0,214) in [HI] = 1,573.
+/-- Količnika iz zapisanih vrednosti; ravnotežna zmes za 1,00 in 1,00 mol/L pri K = 54,3 je [H₂] = [I₂] = 0,2135 in [HI] = 1,573.
 trditev: KEM-TEK-SS/kemijsko-ravnotezje#poskus-a
-besedilo: »$0{,}214$; $0{,}214$; $1{,}573$ | $34$ | $54$ |« -/
-theorem poskus_a {x : ℝ} (h1 : x < 1.00) (h0 : 0 < x) (e : Kv [(1, 1.00 - x), (1, 1.00 - x)] [(2, 2 * x)] = 54.3) : |1.573 / (0.214 * 0.214) - (34 : ℝ)| < 0.5 ∧
-    |Kv [(1, 0.214), (1, 0.214)] [(2, 1.573)] - 54| < 0.5 ∧ |1.00 - x - 0.214| < 0.0006 ∧ |2 * x - 1.573| < 0.0005 := by
+besedilo: »$0{,}2135$; $0{,}2135$; $1{,}573$ | $35$ | $54$ |« -/
+theorem poskus_a {x : ℝ} (h1 : x < 1.00) (h0 : 0 < x) (e : Kv [(1, 1.00 - x), (1, 1.00 - x)] [(2, 2 * x)] = 54.3) : |1.573 / (0.2135 * 0.2135) - (35 : ℝ)| < 0.5 ∧
+    |Kv [(1, 0.2135), (1, 0.2135)] [(2, 1.573)] - 54| < 0.5 ∧ |1.00 - x - 0.2135| < 0.00005 ∧ |2 * x - 1.573| < 0.0005 := by
   have m := hi_meje
   have r := (hi_resitev h1 h0 e).2
   generalize √54.3 / (2 + √54.3) = y at *
@@ -414,7 +414,7 @@ theorem p2_koreni (x : ℝ) : 3 * x ^ 2 - 12 * x + 8 = 0 ↔ x = (12 - √48) / 
 
 /-- Obe rešitvi; druga presega 1 mol kisline.
 trditev: KEM-TEK-SS/kemijsko-ravnotezje#p2-resitvi
-besedilo: »Rešitvi sta $x = \frac{12 \pm \sqrt{48}}{6}$: $x_1 = 0{,}845$ in $x_2 = 3{,}15$. Druga ni mogoča, ker bi porabili več kisline, kot je imamo.« -/
+besedilo: »Rešitvi sta $x = \frac{12 \pm \sqrt{48}}{6}$: $x_1 \approx 0{,}845$ in $x_2 \approx 3{,}15$. Druga ni mogoča, ker bi porabili več kisline, kot je imamo.« -/
 theorem p2_resitvi : (∀ x : ℝ, 3 * x ^ 2 - 12 * x + 8 = 0 ↔ x = (12 - √48) / 6 ∨ x = (12 + √48) / 6) ∧ |(12 - √48) / 6 - 0.845| < 0.0005 ∧ |(12 + √48) / 6 - 3.15| < 0.005 ∧
     1.00 < (12 + √48) / 6 := by
   have k := k48
@@ -468,7 +468,7 @@ theorem p3_r {c o : ℝ} (ho : 0 < o) (e : 230 = Kv [(1, o), (1, 0.010)] [(1, c)
 theorem p3_w : (230 : ℝ) = Kv [(1, 1), (1, 0.010)] [(1, 230 * (0.010 / 14)), (1, 14)] := by norm_num [Kv, zm]
 
 /-- trditev: KEM-TEK-SS/kemijsko-ravnotezje#p3-razmerje
-besedilo: »$\dfrac{[\mathrm{HbCO}]}{[\mathrm{HbO_2}]} = 230 \cdot \dfrac{0{,}010}{14} = 0{,}164$.« -/
+besedilo: »$\dfrac{[\mathrm{HbCO}]}{[\mathrm{HbO_2}]} = 230 \cdot \dfrac{0{,}010}{14} \approx 0{,}164$.« -/
 theorem p3_razmerje {c o : ℝ} (ho : 0 < o) (e : 230 = Kv [(1, o), (1, 0.010)] [(1, c), (1, 14)]) : c / o = 230 * (0.010 / 14) ∧ |c / o - 0.164| < 0.0005 := by
   refine ⟨p3_r ho e, ?_⟩
   rw [p3_r ho e, abs_lt]; constructor <;> norm_num
@@ -487,7 +487,7 @@ example := p3_tisoc (o := 1000) (c := 1000 * (230 * (0.010 / 14))) (by norm_num)
 
 /-- Delež c/(c + o) = r/(1 + r) za r = c/o; 0,141 je okoli 14 %.
 trditev: KEM-TEK-SS/kemijsko-ravnotezje#p3-delez
-besedilo: »Delež je $\dfrac{0{,}164}{1 + 0{,}164} = 0{,}141$, torej okoli $14\,\%$« -/
+besedilo: »Delež je $\dfrac{0{,}164}{1 + 0{,}164} \approx 0{,}141$, torej okoli $14\,\%$« -/
 theorem p3_delez {c o : ℝ} (hc : 0 < c) (ho : 0 < o) (e : 230 = Kv [(1, o), (1, 0.010)] [(1, c), (1, 14)]) : c / (c + o) = c / o / (1 + c / o) ∧ |(0.164 / (1 + 0.164) : ℝ) - 0.141| < 0.0005 ∧
     |c / (c + o) - 0.141| < 0.0005 ∧ |c / (c + o) - 0.14| < 0.005 := by
   have q : c / (c + o) = c / o / (1 + c / o) := by field_simp; ring
@@ -569,7 +569,7 @@ example := povzetek_smer (k₁ := 1) (k₂ := 1) (r := [(1, 1)]) (p := [(1, 1)])
 
 /-- Delež produkta pri A ⇌ B raste s K; obratna reakcija ima 1/0,42 ≈ 2,4, med 0,42 in 4 (in 0,05 je pod 0,42).
 trditev: KEM-TEK-SS/kemijsko-ravnotezje#kviz-vrstni-red
-besedilo: »Delež produkta raste s $K$. Obratna reakcija ima $K = \frac{1}{0{,}42} = 2{,}4$, zato je med $0{,}42$ in $4$.« -/
+besedilo: »Delež produkta raste s $K$. Obratna reakcija ima $K = \frac{1}{0{,}42} \approx 2{,}4$, zato je med $0{,}42$ in $4$.« -/
 theorem kviz_vrstni_red {A B A' B' : ℝ} (hA : 0 < A) (hB : 0 < B) (hA' : 0 < A') (hB' : 0 < B') : (B / (A + B) < B' / (A' + B') ↔ Kv [(1, A)] [(1, B)] < Kv [(1, A')] [(1, B')]) ∧
     (Kv [(1, A)] [(1, B)] = 0.42 → Kv [(1, B)] [(1, A)] = 1 / 0.42) ∧ |(1 / 0.42 : ℝ) - 2.4| < 0.05 ∧ (0.05 : ℝ) < 0.42 ∧ (0.42 : ℝ) < 1 / 0.42 ∧ (1 / 0.42 : ℝ) < 4 := by
   refine ⟨?_, fun h => by rw [pravila_p.1, h], by rw [abs_lt]; constructor <;> norm_num, by norm_num, by norm_num, by norm_num⟩
@@ -611,7 +611,7 @@ example := kviz_ostanek ((hi_prica (c := 0.500) (by norm_num)).1) ((hi_prica (c 
 
 /-- Iz ravnotežne enačbe (0 < x < 0,500) koren, x in [HI].
 trditev: KEM-TEK-SS/kemijsko-ravnotezje#kviz-hi
-besedilo: »Iz $\frac{(2x)^2}{(0{,}500 - x)^2} = 54{,}3$ sledi $\frac{2x}{0{,}500 - x} = 7{,}37$, torej $x = 0{,}393\,\mathrm{mol/L}$ in $[\mathrm{HI}] = 2x = 0{,}787\,\mathrm{mol/L}$.« -/
+besedilo: »Iz $\frac{(2x)^2}{(0{,}500 - x)^2} = 54{,}3$ sledi $\frac{2x}{0{,}500 - x} \approx 7{,}37$, torej $x \approx 0{,}393\,\mathrm{mol/L}$ in $[\mathrm{HI}] = 2x \approx 0{,}787\,\mathrm{mol/L}$.« -/
 theorem kviz_hi {x : ℝ} (h1 : x < 0.500) (h0 : 0 < x) (e : (2 * x) ^ 2 / (0.500 - x) ^ 2 = 54.3) : |2 * x / (0.500 - x) - 7.37| < 0.005 ∧ |x - 0.393| < 0.0005 ∧ |2 * x - 0.787| < 0.0005 := by
   have r := k_hi h1 h0 (by rw [Kv, zm1, zm2, ← e]; ring)
   exact ⟨r.1, r.2.1, r.2.2.1⟩

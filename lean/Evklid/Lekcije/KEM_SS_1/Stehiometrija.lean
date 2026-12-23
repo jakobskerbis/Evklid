@@ -1,8 +1,8 @@
 /-
 vir: content/lessons/KEM-SS-1/stehiometrija.md
-sha256: 770deb7e4c7551d0abed517aad28d574cdfd7e738370877f0a098d967f5c1302
+sha256: ae54430abb22ad0f5ada7a786d581ad53bb7afa278136dadc04be96f3073cfd1
 Model: formula snovi je preslikava elementov v število atomov, molska masa `M` je vsota zaokroženih relativnih atomskih mas iz
-lekcije (H 1, C 12, O 16, Na 23, Mg 24, Ca 40, Cl 35,5). Množine so realna števila v mol, mase v g, molske mase v g/mol; enote so
+lekcije (H 1, C 12, N 14, O 16, Na 23, Mg 24, Ca 40, Cl 35,5). Množine so realna števila v mol, mase v g, molske mase v g/mol; enote so
 izpuščene. Edina kemijska predpostavka nalog je `Ohranitev`: porabljene in nastale množine vsebujejo enako atomov vsakega elementa;
 razmerje množin iz nje sledi. V splošnem pravilu je `ξ` obseg reakcije (množina, deljena s koeficientom). Zaloga reaktantov `nA`,
 `nB` dopušča obsege `mozni a b nA nB`; reakcija poteče do največjega. Približki (≈) so dokazani z mejo pol enote zadnjega mesta.
@@ -24,18 +24,19 @@ namespace Evklid.Lekcije.KEM_SS_1.Stehiometrija
 
 /-- Kemijski elementi, ki nastopajo v lekciji. -/
 inductive El
-  | H | C | O | Na | Mg | Ca | Cl
+  | H | C | N | O | Na | Mg | Ca | Cl
 
 /-- Formula snovi: koliko atomov vsakega elementa je v enem delcu (molekuli ali formulski enoti). -/
 abbrev Snov := El → ℕ
 
 /-- Vsi elementi lekcije. -/
-def vsi : List El := [.H, .C, .O, .Na, .Mg, .Ca, .Cl]
+def vsi : List El := [.H, .C, .N, .O, .Na, .Mg, .Ca, .Cl]
 
 /-- Relativne atomske mase, zaokrožene kot v lekciji. -/
 noncomputable def Ar : El → ℝ
   | .H => 1
   | .C => 12
+  | .N => 14
   | .O => 16
   | .Na => 23
   | .Mg => 24
@@ -60,6 +61,10 @@ def Ohranitev (L D : List (ℝ × Snov)) : Prop := ∀ e, molAtomov L e = molAto
 /-- Skupna masa (g) danih množin snovi: vsota `n · M`. -/
 noncomputable def masa (s : List (ℝ × Snov)) : ℝ := (s.map fun p => p.1 * M p.2).sum
 
+/-- Dušik N₂. -/
+def N2 : Snov | .N => 2 | _ => 0
+/-- Amoniak NH₃. -/
+def NH3 : Snov | .N => 1 | .H => 3 | _ => 0
 /-- Vodik H₂. -/
 def H2 : Snov | .H => 2 | _ => 0
 /-- Kisik O₂. -/
@@ -285,9 +290,8 @@ theorem obseg (a b nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (h : IsGreatest (mo
     ξ = min (nA / a) (nB / b) := h.unique (najvecji a b nA nB ha hb)
 
 /-- Če je `nA / a < nB / b`, je obseg reakcije `nA / a`, A se porabi do konca, B ostane.
-trditev: KEM-SS-1/stehiometrija#omejitveni
-besedilo: »za vsak reaktant izračunaj $\dfrac{n}{\nu}$ (množino, deljeno s koeficientom). Reaktant z **manjšim** količnikom je omejitveni.« -/
-theorem omejitveni (a b nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (h : nA / a < nB / b) (hξ : IsGreatest (mozni a b nA nB) ξ) :
+pomozno -/
+theorem manjsi_kolicnik (a b nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (h : nA / a < nB / b) (hξ : IsGreatest (mozni a b nA nB) ξ) :
     ξ = nA / a ∧ nA - a * ξ = 0 ∧ 0 < nB - b * ξ := by
   have h0 := obseg a b nA nB ξ ha hb hξ
   rw [min_eq_left h.le] at h0
@@ -298,13 +302,29 @@ theorem omejitveni (a b nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (h : nA / a < 
   subst h0
   exact ⟨rfl, by linarith, by linarith⟩
 
+/-- Če je `nA / a < nB / b`, je obseg reakcije `nA / a`, A se porabi do konca, B ostane; pri enakih količnikih se porabita oba.
+trditev: KEM-SS-1/stehiometrija#omejitveni
+besedilo: »za vsak reaktant izračunaj $\dfrac{n}{\nu}$ (množino, deljeno s koeficientom). Reaktant z **manjšim** količnikom je omejitveni; če sta količnika enaka, se porabita oba.« -/
+theorem omejitveni (a b nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (hξ : IsGreatest (mozni a b nA nB) ξ) :
+    (nA / a < nB / b → ξ = nA / a ∧ nA - a * ξ = 0 ∧ 0 < nB - b * ξ) ∧
+      (nA / a = nB / b → nA - a * ξ = 0 ∧ nB - b * ξ = 0) := by
+  refine ⟨fun h => manjsi_kolicnik a b nA nB ξ ha hb h hξ, fun h => ?_⟩
+  have h0 := obseg a b nA nB ξ ha hb hξ
+  rw [min_eq_left h.le] at h0
+  constructor
+  · rw [h0]; field_simp; ring
+  · rw [h0, h]; field_simp; ring
+
 /-- Dokazani največji obseg iz znanega minimuma.
 pomozno -/
 theorem prica (a b nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (h : min (nA / a) (nB / b) = ξ) : IsGreatest (mozni a b nA nB) ξ :=
   h ▸ najvecji a b nA nB ha hb
 
-example := omejitveni 2 1 3 2 1.5 (by norm_num) (by norm_num) (by norm_num) (prica _ _ _ _ _ (by norm_num) (by norm_num)
+example := manjsi_kolicnik 2 1 3 2 1.5 (by norm_num) (by norm_num) (by norm_num) (prica _ _ _ _ _ (by norm_num) (by norm_num)
   (by norm_num))
+
+example := (omejitveni 2 1 3 2 1.5 (by norm_num) (by norm_num) (prica _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num))).1 (by norm_num)
+example := (omejitveni 2 1 2 1 1 (by norm_num) (by norm_num) (prica _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num))).2 (by norm_num)
 
 /-- Produkt (koeficient `p`) iz omejitvenega reaktanta A je `p · nA / a`; račun iz prebitnega B bi dal preveč. Ostanek B je
 začetna množina minus porabljena, torej minus `b · nA / a`.
@@ -313,7 +333,7 @@ besedilo: »**5. Količino produkta vedno računaš iz omejitvenega reaktanta.**
 theorem produkt_iz_omejitvenega (a b p nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (hp : 0 < p) (h : nA / a < nB / b)
     (hξ : IsGreatest (mozni a b nA nB) ξ) :
     p * ξ = p * (nA / a) ∧ p * ξ < p * (nB / b) ∧ nB - b * ξ = nB - b * (nA / a) := by
-  obtain ⟨rfl, -, -⟩ := omejitveni a b nA nB ξ ha hb h hξ
+  obtain ⟨rfl, -, -⟩ := manjsi_kolicnik a b nA nB ξ ha hb h hξ
   exact ⟨rfl, mul_lt_mul_of_pos_left h hp, rfl⟩
 
 example := produkt_iz_omejitvenega 2 1 2 3 2 1.5 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -324,7 +344,7 @@ trditev: KEM-SS-1/stehiometrija#vodik-omejitveni
 besedilo: »Vodik. Količnika sta $\dfrac{3}{2} = 1{,}5$ za $\mathrm{H_2}$ in $\dfrac{2}{1} = 2$ za $\mathrm{O_2}$. Vodik se porabi prvi, ker ga reakcija potrebuje dvakrat več kot kisika. Ostane $2 - 1{,}5 = 0{,}5\,\text{mol}$ kisika.« -/
 theorem vodik_omejitveni (ξ : ℝ) (hξ : IsGreatest (mozni 2 1 3 2) ξ) :
     (3 / 2 : ℝ) = 1.5 ∧ (2 / 1 : ℝ) = 2 ∧ 3 - 2 * ξ = 0 ∧ 2 * ξ = 2 * (1 * ξ) ∧ 2 - 1 * ξ = 2 - 1.5 ∧ 2 - 1 * ξ = 0.5 := by
-  obtain ⟨h, -, -⟩ := omejitveni 2 1 3 2 ξ (by norm_num) (by norm_num) (by norm_num) hξ
+  obtain ⟨h, -, -⟩ := manjsi_kolicnik 2 1 3 2 ξ (by norm_num) (by norm_num) (by norm_num) hξ
   racun
 
 example := vodik_omejitveni 1.5 (prica _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num))
@@ -551,7 +571,7 @@ trditev: KEM-SS-1/stehiometrija#primer3-produkt-obrazec
 besedilo: »Produkt računamo iz omejitvenega reaktanta: $\dfrac{n(\mathrm{B})}{n(\mathrm{A})} = \dfrac{\nu(\mathrm{B})}{\nu(\mathrm{A})}$« -/
 theorem primer3_produkt_obrazec (a b p nA nB ξ : ℝ) (ha : 0 < a) (hb : 0 < b) (hA : 0 < nA) (h : nA / a < nB / b)
     (hξ : IsGreatest (mozni a b nA nB) ξ) : p * ξ / nA = p / a := by
-  obtain ⟨rfl, -, -⟩ := omejitveni a b nA nB ξ ha hb h hξ
+  obtain ⟨rfl, -, -⟩ := manjsi_kolicnik a b nA nB ξ ha hb h hξ
   field_simp
 
 example := primer3_produkt_obrazec 2 1 2 0.5 0.3125 0.25 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -663,7 +683,7 @@ trditev: KEM-SS-1/stehiometrija#primer4-omejitveni
 besedilo: »Klor je v prebitku, zato je natrij omejitveni in računamo iz njega.« -/
 theorem primer4_omejitveni (nCl ξ : ℝ) (h : 0.10 < nCl) (hξ : IsGreatest (mozni 2 1 (4.6 / M Na) nCl) ξ) :
     ξ = 4.6 / M Na / 2 ∧ 4.6 / M Na - 2 * ξ = 0 ∧ 0 < nCl - 1 * ξ :=
-  omejitveni 2 1 _ nCl ξ (by norm_num) (by norm_num) (by rw [mNa]; norm_num at h ⊢; linarith) hξ
+  manjsi_kolicnik 2 1 _ nCl ξ (by norm_num) (by norm_num) (by rw [mNa]; norm_num at h ⊢; linarith) hξ
 
 example := primer4_omejitveni 1 0.1 (by norm_num) (prica _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num [mNa]))
 
@@ -722,7 +742,7 @@ trditev: KEM-SS-1/stehiometrija#napaka-manjsa-mnozina
 besedilo: »Ker natrija potrebujemo dvakrat več, se porabi prej. Popravek: primerjaj količnika $\dfrac{n}{\nu}$, ne samih mas ali množin.« -/
 theorem napaka_manjsa_mnozina (ξ : ℝ) (hξ : IsGreatest (mozni 2 1 4 3) ξ) :
     (3 : ℝ) < 4 ∧ (4 / 2 : ℝ) < 3 / 1 ∧ 4 - 2 * ξ = 0 ∧ 0 < 3 - 1 * ξ := by
-  obtain ⟨h, -, -⟩ := omejitveni 2 1 4 3 ξ (by norm_num) (by norm_num) (by norm_num) hξ
+  obtain ⟨h, -, -⟩ := manjsi_kolicnik 2 1 4 3 ξ (by norm_num) (by norm_num) (by norm_num) hξ
   racun
 
 example := napaka_manjsa_mnozina 2 (prica _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num))
@@ -759,7 +779,7 @@ trditev: KEM-SS-1/stehiometrija#povzetek-prebitni
 besedilo: »Prebitni reaktant se ne porabi do konca. Ostanek je začetna množina minus porabljena.« -/
 theorem povzetek_prebitni (a b nA nB ξ o : ℝ) (ha : 0 < a) (hb : 0 < b) (h : nA / a < nB / b)
     (hξ : IsGreatest (mozni a b nA nB) ξ) (ho : b * ξ + o = nB) : o = nB - b * ξ ∧ 0 < o := by
-  have := (omejitveni a b nA nB ξ ha hb h hξ).2.2
+  have := (manjsi_kolicnik a b nA nB ξ ha hb h hξ).2.2
   constructor <;> linarith
 
 example := povzetek_prebitni 2 1 3 2 1.5 0.5 (by norm_num) (by norm_num) (by norm_num)
@@ -818,17 +838,23 @@ theorem sendvic_skupaj (s : ℕ) (h : IsGreatest {s : ℕ | 2 * s ≤ 7 ∧ 1 * 
 
 example := sendvic_skupaj 3 ⟨by simp, fun k hk => by have := hk.1; omega⟩
 
+/-- Sinteza amoniaka N₂ + 3 H₂ → 2 NH₃ je urejena.
+pomozno -/
+theorem amonijak_urejena : Urejena [(1, N2), (3, H2)] [(2, NH3)] := by intro e; cases e <;> rfl
+
 /-- Preglednica: dušik 2 mol, koeficient 1, količnik 2.
 trditev: KEM-SS-1/stehiometrija#amonijak-dusik
 besedilo: »| $\mathrm{N_2}$ | 2 | 1 | 2 |« -/
-theorem amonijak_dusik (q : ℝ) (h : 1 * q = 2) : q = 2 / 1 ∧ q = 2 := by constructor <;> linarith
+theorem amonijak_dusik (q : ℝ) (h : 1 * q = 2) : Urejena [(1, N2), (3, H2)] [(2, NH3)] ∧ q = 2 / 1 ∧ q = 2 :=
+  ⟨amonijak_urejena, by linarith, by linarith⟩
 
 example := amonijak_dusik 2 (by norm_num)
 
 /-- Preglednica: vodik 3 mol, koeficient 3, količnik 1.
 trditev: KEM-SS-1/stehiometrija#amonijak-vodik
 besedilo: »| $\mathrm{H_2}$ | 3 | 3 | 1 |« -/
-theorem amonijak_vodik (q : ℝ) (h : 3 * q = 3) : q = 3 / 3 ∧ q = 1 := by constructor <;> linarith
+theorem amonijak_vodik (q : ℝ) (h : 3 * q = 3) : Urejena [(1, N2), (3, H2)] [(2, NH3)] ∧ q = 3 / 3 ∧ q = 1 :=
+  ⟨amonijak_urejena, by linarith, by linarith⟩
 
 example := amonijak_vodik 1 (by norm_num)
 
@@ -844,18 +870,19 @@ theorem am (ξ : ℝ) : IsGreatest (mozni 1 3 2 3) ξ ↔ ξ = 1 := by
 trditev: KEM-SS-1/stehiometrija#amonijak-omejitveni
 besedilo: »Manjši količnik ima $\mathrm{H_2}$, torej je omejitveni.« -/
 theorem amonijak_omejitveni (ξ : ℝ) (hξ : IsGreatest (mozni 1 3 2 3) ξ) :
-    (3 / 3 : ℝ) < 2 / 1 ∧ 3 - 3 * ξ = 0 ∧ 0 < 2 - 1 * ξ := by
+    Urejena [(1, N2), (3, H2)] [(2, NH3)] ∧ (3 / 3 : ℝ) < 2 / 1 ∧ 3 - 3 * ξ = 0 ∧ 0 < 2 - 1 * ξ := by
   have h := (am ξ).1 hξ
-  racun
+  exact ⟨amonijak_urejena, by racun⟩
 
 example := amonijak_omejitveni 1 ((am _).2 rfl)
 
 /-- Korak 3: amoniaka nastaneta 2 mol.
 trditev: KEM-SS-1/stehiometrija#amonijak-produkt
 besedilo: »Iz njega izračunamo produkt: $n(\mathrm{NH_3}) = 3 \cdot \dfrac{2}{3} = 2\,\text{mol}$.« -/
-theorem amonijak_produkt (ξ : ℝ) (hξ : IsGreatest (mozni 1 3 2 3) ξ) : 2 * ξ = 3 * (2 / 3) ∧ 2 * ξ = 2 := by
+theorem amonijak_produkt (ξ : ℝ) (hξ : IsGreatest (mozni 1 3 2 3) ξ) :
+    Urejena [(1, N2), (3, H2)] [(2, NH3)] ∧ 2 * ξ = 3 * (2 / 3) ∧ 2 * ξ = 2 := by
   have h := (am ξ).1 hξ
-  racun
+  exact ⟨amonijak_urejena, by racun⟩
 
 example := amonijak_produkt 1 ((am _).2 rfl)
 
@@ -863,18 +890,19 @@ example := amonijak_produkt 1 ((am _).2 rfl)
 trditev: KEM-SS-1/stehiometrija#amonijak-ostanek
 besedilo: »Porabljeni $\mathrm{N_2}$: $3 \cdot \dfrac{1}{3} = 1\,\text{mol}$. Ostane $2 - 1 = 1\,\text{mol}$ $\mathrm{N_2}$.« -/
 theorem amonijak_ostanek (ξ : ℝ) (hξ : IsGreatest (mozni 1 3 2 3) ξ) :
-    1 * ξ = 3 * (1 / 3) ∧ 1 * ξ = 1 ∧ 2 - 1 * ξ = 2 - 1 ∧ 2 - 1 * ξ = 1 := by
+    Urejena [(1, N2), (3, H2)] [(2, NH3)] ∧ 1 * ξ = 3 * (1 / 3) ∧ 1 * ξ = 1 ∧ 2 - 1 * ξ = 2 - 1 ∧ 2 - 1 * ξ = 1 := by
   have h := (am ξ).1 hξ
-  racun
+  exact ⟨amonijak_urejena, by racun⟩
 
 example := amonijak_ostanek 1 ((am _).2 rfl)
 
 /-- Preglednica pred in po, vrstica sprememb: -1, -3, +2.
 trditev: KEM-SS-1/stehiometrija#amonijak-sprememba
 besedilo: »| sprememba | $-1$ | $-3$ | $+2$ |« -/
-theorem amonijak_sprememba (ξ : ℝ) (hξ : IsGreatest (mozni 1 3 2 3) ξ) : -(1 * ξ) = -1 ∧ -(3 * ξ) = -3 ∧ 2 * ξ = 2 := by
+theorem amonijak_sprememba (ξ : ℝ) (hξ : IsGreatest (mozni 1 3 2 3) ξ) :
+    Urejena [(1, N2), (3, H2)] [(2, NH3)] ∧ -(1 * ξ) = -1 ∧ -(3 * ξ) = -3 ∧ 2 * ξ = 2 := by
   have h := (am ξ).1 hξ
-  racun
+  exact ⟨amonijak_urejena, by racun⟩
 
 example := amonijak_sprememba 1 ((am _).2 rfl)
 
@@ -985,7 +1013,7 @@ trditev: KEM-SS-1/stehiometrija#kviz-natrij
 besedilo: »$n/\nu$: za Na $4/2 = 2$, za $\mathrm{Cl_2}$ $3/1 = 3$. Manjši količnik ima Na, ki je omejitveni. Porabita se $2\,\text{mol}$ $\mathrm{Cl_2}$, ostane $3 - 2 = 1\,\text{mol}$.« -/
 theorem kviz_natrij (ξ : ℝ) (hξ : IsGreatest (mozni 2 1 4 3) ξ) :
     (4 / 2 : ℝ) = 2 ∧ (3 / 1 : ℝ) = 3 ∧ 4 - 2 * ξ = 0 ∧ 1 * ξ = 2 ∧ 3 - 1 * ξ = 3 - 2 ∧ 3 - 1 * ξ = 1 := by
-  obtain ⟨h, -, -⟩ := omejitveni 2 1 4 3 ξ (by norm_num) (by norm_num) (by norm_num) hξ
+  obtain ⟨h, -, -⟩ := manjsi_kolicnik 2 1 4 3 ξ (by norm_num) (by norm_num) (by norm_num) hξ
   racun
 
 example := kviz_natrij 2 (prica _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num))
@@ -1005,7 +1033,7 @@ trditev: KEM-SS-1/stehiometrija#kviz-vecji-koeficient
 besedilo: »Večji koeficient pomeni, da magnezija reakcija *porabi* več, zato ga prej zmanjka.« -/
 theorem kviz_vecji_koeficient (ξ : ℝ) (hξ : IsGreatest (mozni 2 1 (10 / M Mg) (10 / M O2)) ξ) :
     2 * ξ = 2 * (1 * ξ) ∧ 10 / M Mg - 2 * ξ = 0 ∧ 0 < 10 / M O2 - 1 * ξ := by
-  obtain ⟨h, h1, h2⟩ := omejitveni 2 1 _ _ ξ (by norm_num) (by norm_num) (by rw [mMg, mO2]; norm_num) hξ
+  obtain ⟨h, h1, h2⟩ := manjsi_kolicnik 2 1 _ _ ξ (by norm_num) (by norm_num) (by rw [mMg, mO2]; norm_num) hξ
   exact ⟨by ring, h1, h2⟩
 
 example := kviz_vecji_koeficient (10 / 48) (prica _ _ _ _ _ (by norm_num) (by norm_num) (by rw [mMg, mO2]; norm_num))
@@ -1017,7 +1045,7 @@ theorem kviz_magnezij (ξ : ℝ) (hξ : IsGreatest (mozni 2 1 (10 / M Mg) (10 / 
     |10 / M Mg - 0.42| ≤ 0.005 ∧ |10 / M Mg / 2 - 0.21| ≤ 0.005 ∧ |10 / M O2 - 0.31| ≤ 0.005 ∧
       |10 / M O2 / 1 - 0.31| ≤ 0.005 ∧ 10 / M Mg / 2 < 10 / M O2 / 1 ∧ 10 / M Mg - 2 * ξ = 0 ∧
       |10 / M O2 - 1 * ξ - 0.10| ≤ 0.005 ∧ |(10 / M O2 - 1 * ξ) * M O2 - 3.3| ≤ 0.05 := by
-  obtain ⟨h, h1, h2⟩ := omejitveni 2 1 _ _ ξ (by norm_num) (by norm_num) (by rw [mMg, mO2]; norm_num) hξ
+  obtain ⟨h, h1, h2⟩ := manjsi_kolicnik 2 1 _ _ ξ (by norm_num) (by norm_num) (by rw [mMg, mO2]; norm_num) hξ
   racun
 
 example := kviz_magnezij (10 / 48) (prica _ _ _ _ _ (by norm_num) (by norm_num) (by rw [mMg, mO2]; norm_num))

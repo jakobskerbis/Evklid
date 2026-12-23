@@ -1,10 +1,10 @@
 /-
 vir: content/lessons/KEM-SS-2/sibke-kisline-in-baze.md
-sha256: 7eac569dd55ce8932388a5b0b92761526dd4ca147d857a047ef535038271af6f
+sha256: b496dc0dd8f2dd00b3bb9cd1dcf6b1319071bd116e298674b4ea5742843da27b
 Model: koncentracije (mol/L) in množine (mol) so realna števila, enote so izpuščene; pH = −log₁₀[H₃O⁺], pKₐ = −log₁₀Kₐ. Predpostavke: zakon o ravnotežju
 `h · a = Kₐ · ha`, iz vsake molekule HA nastaneta po en H₃O⁺ in A⁻ (`a = h`), snov se ohrani (`ha = c − h`), ioni iz vode so zanemarjeni. Poenostavljeni račun lekcije
-vzame `ha = c`; posebej je dokazano, da se pri deležu pod 5 % od natančnega razlikuje za manj kot 3 %. Dodana močna kislina v celoti pretvori acetat v ocetno kislino. »≈« in
-zaokroženi »=« (1,32·10⁻³; 0,0987; 2,52; 1,16·10⁻⁵; 4,93; 3,16·10⁻⁵; 2,22; 4,2·10⁻⁴; 3,37; 1,34·10⁻³; 2,87; 4,44) so dokazani z mejo pol enote zadnjega mesta.
+vzame `ha = c`; posebej je dokazano, da se pri deležu pod 5 % od natančnega razlikuje za manj kot 3 %. Dodana močna kislina v celoti pretvori acetat v ocetno kislino. »≈«
+(1,32·10⁻³; 0,0987; 2,52; 1,16·10⁻⁵; 4,93; 3,16·10⁻⁵; 2,22; 4,2·10⁻⁴; 3,37; 1,34·10⁻³; 2,87; 4,44) so dokazani z mejo pol enote zadnjega mesta.
 Enačbe reakcij: ohranitev atomov in naboja, `A` je ostanek kisline.
 Ni v Leanu: meritvi pH in vrednosti konstant (merjeni podatki), odvisnost konstante od temperature, da reakcije potečejo in kaj je v raztopini na ravni delcev,
 meja 5 % kot dogovor, kapaciteta pufra kot pojem, pufri v krvi, HCl/NaCl ni pufer (izkustvo), analogija z blažilnikom, simulacija, slike in vprašanja.
@@ -569,18 +569,20 @@ theorem koren_iff {K c h : ℝ} (hK : 0 < K) (hc : 0 < c) (hh : 0 < h) : K = h ^
   rw [eq_div_iff hc.ne', eq_comm, eq_comm (a := h), Real.sqrt_eq_iff_mul_self_eq (mul_pos hK hc).le hh.le, sq]
   exact eq_comm
 
-/-- En ion H₃O⁺ in en A⁻ na molekulo ter [HA] = c dajo Kₐ = [H₃O⁺]²/c.
+/-- Iz `n` molekul (mol), ki oddajo proton, nastane v prostornini `V` po en ion H₃O⁺ in en A⁻ na molekulo; to in [HA] = c dajo Kₐ = [H₃O⁺]²/c.
 trditev: KEM-SS-2/sibke-kisline-in-baze#priblizek-izraz
 besedilo: »Vsaka molekula, ki odda proton, da en ion $\mathrm{H_3O^+}$ in en ion $\mathrm{A^-}$, zato je $[\mathrm{A^-}] = [\mathrm{H_3O^+}]$. Ker jih odda le majhen delež, je $[\mathrm{HA}] \approx c$. V izraz za $K_\mathrm{a}$ vstavimo in dobimo $K_\mathrm{a} \approx [\mathrm{H_3O^+}]^2 / c$, torej:« -/
-theorem priblizek_izraz (K c h a ha : ℝ) (hc : c ≠ 0) (e : h * a = K * ha) (ea : a = h) (eha : ha = c) : a = h ∧ K = h ^ 2 / c := by
-  subst ea; subst eha
+theorem priblizek_izraz (K c h a ha n V : ℝ) (hc : c ≠ 0) (e : h * a = K * ha) (eh : h = 1 * n / V) (en : a = 1 * n / V) (eha : ha = c) :
+    a = h ∧ K = h ^ 2 / c := by
+  obtain rfl : a = h := en.trans eh.symm
+  subst eha
   exact ⟨rfl, by rw [eq_div_iff hc, ← e, sq]⟩
 
-example := priblizek_izraz 1 1 1 1 1 one_ne_zero rfl rfl rfl
+example := priblizek_izraz 1 1 1 1 1 1 1 one_ne_zero rfl (by norm_num) (by norm_num) rfl
 
 /-- Iz Kₐ = [H₃O⁺]²/c sledi koren (in obratno).
 trditev: KEM-SS-2/sibke-kisline-in-baze#koren
-besedilo: »$$[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$$« -/
+besedilo: »$$[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$$« -/
 theorem koren (K c h : ℝ) (hK : 0 < K) (hc : 0 < c) (hh : 0 < h) : K = h ^ 2 / c ↔ h = √(K * c) := koren_iff hK hc hh
 
 example := koren 1 1 1 one_pos one_pos one_pos
@@ -610,7 +612,7 @@ theorem amonijak_zgled : ∃ h : ℝ, 0 < h ∧ h * √(1.8 / 10 ^ 5 * 0.10) = K
 
 /-- Šibka baza po isti poti: [OH⁻] = √(K_b c), pH = 14 − pOH; amonijak 0,10 ima pH ≈ 11,1, močna baza 13.
 trditev: KEM-SS-2/sibke-kisline-in-baze#sibka-baza
-besedilo: »Po isti poti dobimo $[\mathrm{OH^-}] = \sqrt{K_\mathrm{b} \cdot c}$, nato pOH in $\mathrm{pH} = 14 - \mathrm{pOH}$. Čistilo za okna z $0{,}10\,\mathrm{mol/L}$ amonijaka ima zato pH okoli $11{,}1$, ne $13$ kot raztopina močne baze z enako koncentracijo.« -/
+besedilo: »Po isti poti dobimo $[\mathrm{OH^-}] \approx \sqrt{K_\mathrm{b} \cdot c}$, nato pOH in $\mathrm{pH} = 14 - \mathrm{pOH}$. Čistilo za okna z $0{,}10\,\mathrm{mol/L}$ amonijaka ima zato pH okoli $11{,}1$, ne $13$ kot raztopina močne baze z enako koncentracijo.« -/
 theorem sibka_baza (Kb c h oh : ℝ) (hKb : 0 < Kb) (hc : 0 < c) (hh : 0 < h) (hK : h * oh = Kw) (e : oh * oh = Kb * c) :
     oh = √(Kb * c) ∧ pH h = 14 - pOH oh ∧ (Kb = 1.8 / 10 ^ 5 → c = 0.10 → |pH h - 11.1| < 0.05) ∧ (c = 0.10 → 14 - pOH c = 13) := by
   have ho := oh_poz hh hK
@@ -686,7 +688,7 @@ example := p1_formula 1 1 1 1 one_pos one_ne_zero rfl
 
 /-- [H₃O⁺] iz pH 2,88, na tri veljavne števke.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p1-h
-besedilo: »Iz pH: $[\mathrm{H_3O^+}] = 10^{-2{,}88} = 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
+besedilo: »Iz pH: $[\mathrm{H_3O^+}] = 10^{-2{,}88} \approx 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
 theorem p1_h (h : ℝ) (hh : 0 < h) (hp : pH h = 2.88) : h = (10 : ℝ) ^ (-2.88 : ℝ) ∧ |h - 1.32 / 10 ^ 3| < 0.005 / 10 ^ 3 := by
   have m := h288 hh hp
   refine ⟨(pH_iff hh _).1 hp, ?_⟩
@@ -696,14 +698,14 @@ example := p1_h ((10 : ℝ) ^ (-2.88 : ℝ)) (by positivity) ((pH_iff (by positi
 
 /-- Toliko acetatnih ionov kot oksonijevih.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p1-a
-besedilo: »Vsaka molekula, ki odda proton, da tudi en acetatni ion, zato $[\mathrm{A^-}] = 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
+besedilo: »Vsaka molekula, ki odda proton, da tudi en acetatni ion, zato $[\mathrm{A^-}] \approx 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
 theorem p1_a (n V h a : ℝ) (hh : h = (1 * n) / V) (ha : a = (1 * n) / V) (e : h = 1.32 / 10 ^ 3) : a = 1.32 / 10 ^ 3 := by rw [ha, ← hh, e]
 
 example := p1_a (1.32 / 10 ^ 3) 1 (1.32 / 10 ^ 3) (1.32 / 10 ^ 3) (by norm_num) (by norm_num) rfl
 
 /-- Cele molekule: 0,10 − 0,00132 ≈ 0,0987.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p1-ha
-besedilo: »Cele molekule: $[\mathrm{HA}] = 0{,}10 - 0{,}00132 = 0{,}0987\,\mathrm{mol/L}$, ker od začetnih molekul odštejemo tiste, ki so oddale proton.« -/
+besedilo: »Cele molekule: $[\mathrm{HA}] = 0{,}10 - 0{,}00132 \approx 0{,}0987\,\mathrm{mol/L}$, ker od začetnih molekul odštejemo tiste, ki so oddale proton.« -/
 theorem p1_ha (c h ha : ℝ) (hc : c = 0.10) (hh : h = 0.00132) (e : ha + h = c) : ha = 0.10 - 0.00132 ∧ |ha - 0.0987| < 0.00005 := by
   have : ha = 0.10 - 0.00132 := by linarith
   exact ⟨this, by rw [this, abs_lt]; norm_num⟩
@@ -746,7 +748,7 @@ theorem p1_odgovor_izpolnljivo : ∃ K : ℝ, |K - 1.8 / 10 ^ 5| < 0.05 / 10 ^ 5
 
 /-- Približek [HA] = c: koren in pH.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p2-formula
-besedilo: »$[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$, $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$« -/
+besedilo: »$[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$, $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$« -/
 theorem p2_formula (K c h : ℝ) (hK : 0 < K) (hc : 0 < c) (hh : 0 < h) (e : h * h = K * c) : h = √(K * c) ∧ pH h = -Real.logb 10 h :=
   ⟨(koren_iff hK hc hh).1 (by rw [eq_div_iff hc.ne', ← e, sq]), rfl⟩
 
@@ -754,7 +756,7 @@ example := p2_formula 1 1 1 one_pos one_pos one_pos (by norm_num)
 
 /-- √(1,8·10⁻⁵ · 0,50) = 3,0·10⁻³ natančno.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p2-h
-besedilo: »$[\mathrm{H_3O^+}] = \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}50} = 3{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
+besedilo: »$[\mathrm{H_3O^+}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}50} = 3{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$.« -/
 theorem p2_h : √(1.8 / 10 ^ 5 * 0.50 : ℝ) = 3.0 / 10 ^ 3 := by
   rw [Real.sqrt_eq_iff_mul_self_eq (by norm_num) (by norm_num)]; norm_num
 
@@ -783,7 +785,7 @@ theorem p2_delez_izpolnljivo : ∃ h : ℝ, h / 0.50 < 0.05 := by
 
 /-- pH = −log(3,0·10⁻³) ≈ 2,52.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p2-ph
-besedilo: »$\mathrm{pH} = -\log(3{,}0 \cdot 10^{-3}) = 2{,}52$.« -/
+besedilo: »$\mathrm{pH} = -\log(3{,}0 \cdot 10^{-3}) \approx 2{,}52$.« -/
 theorem p2_ph : |-Real.logb 10 (3.0 / 10 ^ 3) - 2.52| < 0.005 := l0030
 
 /-- pH 2,52; močna kislina enake koncentracije bi imela pH ≈ 0,30.
@@ -825,7 +827,7 @@ example := p3_dodatek 0.18 0.17 0.10 0.11 rfl rfl (by norm_num) (by norm_num)
 
 /-- Po dodatku: ≈ 1,16·10⁻⁵, pH ≈ 4,93.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p3-po
-besedilo: »Po dodatku: $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}11}{0{,}17} = 1{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$, torej $\mathrm{pH} = 4{,}93$.« -/
+besedilo: »Po dodatku: $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}11}{0{,}17} \approx 1{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$, torej $\mathrm{pH} \approx 4{,}93$.« -/
 theorem p3_po (h : ℝ) (e : h * 0.17 = 1.8 / 10 ^ 5 * 0.11) : h = 1.8 / 10 ^ 5 * (0.11 / 0.17) ∧ |h - 1.16 / 10 ^ 5| < 0.005 / 10 ^ 5 ∧ |pH h - 4.93| < 0.005 := by
   have k : h = 1.8 / 10 ^ 5 * (0.11 / 0.17) := by
     rw [← mul_div_assoc, eq_div_iff (by norm_num)]; exact e
@@ -864,7 +866,7 @@ example := p4_formula 1 1 1 1 one_ne_zero one_ne_zero
 
 /-- [H₃O⁺] iz pH 4,50, na tri veljavne števke.
 trditev: KEM-SS-2/sibke-kisline-in-baze#p4-h
-besedilo: »$[\mathrm{H_3O^+}] = 10^{-4{,}50} = 3{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$.« -/
+besedilo: »$[\mathrm{H_3O^+}] = 10^{-4{,}50} \approx 3{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$.« -/
 theorem p4_h (h : ℝ) (hh : 0 < h) (hp : pH h = 4.50) : h = (10 : ℝ) ^ (-4.50 : ℝ) ∧ |h - 3.16 / 10 ^ 5| < 0.005 / 10 ^ 5 := by
   have m := h450 hh hp
   refine ⟨(pH_iff hh _).1 hp, ?_⟩
@@ -925,7 +927,7 @@ example := (povzetek_ka (1 / 6) (4 / 5) 7 1 2 (by norm_num) (by norm_num) (by no
 
 /-- Koren velja (z napako pod 3 %), če je delež pod 5 %; račun je isti za kislino (h, Kₐ) in bazo ([OH⁻], K_b).
 trditev: KEM-SS-2/sibke-kisline-in-baze#povzetek-koren
-besedilo: »pH šibke kisline: $[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$, če odda proton manj kot okoli $5\,\%$ molekul. Za šibko bazo enako s $K_\mathrm{b}$ in $[\mathrm{OH^-}]$.« -/
+besedilo: »pH šibke kisline: $[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$, če odda proton manj kot okoli $5\,\%$ molekul. Za šibko bazo enako s $K_\mathrm{b}$ in $[\mathrm{OH^-}]$.« -/
 theorem povzetek_koren (Ka Kb c h oh : ℝ) (hK : 0 < Ka) (hK' : 0 < Kb) (hh : 0 < h) (ho : 0 < oh) (e : h * h = Ka * (c - h)) (e' : oh * oh = Kb * (c - oh))
     (d : h / c < 0.05) (d' : oh / c < 0.05) : (0.97 * √(Ka * c) < h ∧ h < √(Ka * c)) ∧ 0.97 * √(Kb * c) < oh ∧ oh < √(Kb * c) :=
   ⟨priblizek hK hh e d, priblizek hK' ho e' d'⟩
@@ -1041,12 +1043,12 @@ example := k3_pka.2 1 2 1 one_pos one_pos one_lt_two
 
 /-- Koren je natančno 6,0·10⁻³, pH ≈ 2,22.
 trditev: KEM-SS-2/sibke-kisline-in-baze#k3-razlaga
-besedilo: »$[\mathrm{H_3O^+}] = \sqrt{1{,}8 \cdot 10^{-4} \cdot 0{,}20} = 6{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(6{,}0 \cdot 10^{-3}) = 2{,}22$.« -/
+besedilo: »$[\mathrm{H_3O^+}] \approx \sqrt{1{,}8 \cdot 10^{-4} \cdot 0{,}20} = 6{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(6{,}0 \cdot 10^{-3}) \approx 2{,}22$.« -/
 theorem k3_razlaga : √(1.8 / 10 ^ 4 * 0.20 : ℝ) = 6.0 / 10 ^ 3 ∧ |-Real.logb 10 (6.0 / 10 ^ 3) - 2.22| < 0.005 := ⟨mravlj, l6e3⟩
 
 /-- Pravilno: koren √(1,8·10⁻⁷) ≈ 4,2·10⁻⁴, pH ≈ 3,37 (Anin račun 6,74 je brez korena).
 trditev: KEM-SS-2/sibke-kisline-in-baze#k4-razlaga
-besedilo: »Iz $K_\mathrm{a} = [\mathrm{H_3O^+}]^2/c$ sledi $[\mathrm{H_3O^+}] = \sqrt{1{,}8 \cdot 10^{-7}} = 4{,}2 \cdot 10^{-4}\,\mathrm{mol/L}$ in $\mathrm{pH} = 3{,}37$.« -/
+besedilo: »Iz $K_\mathrm{a} \approx [\mathrm{H_3O^+}]^2/c$ sledi $[\mathrm{H_3O^+}] \approx \sqrt{1{,}8 \cdot 10^{-7}} \approx 4{,}2 \cdot 10^{-4}\,\mathrm{mol/L}$ in $\mathrm{pH} \approx 3{,}37$.« -/
 theorem k4_razlaga (h : ℝ) (hh : 0 < h) (e : 1.8 / 10 ^ 5 = h ^ 2 / 0.010) :
     h = √(1.8 / 10 ^ 7) ∧ |h - 4.2 / 10 ^ 4| < 0.05 / 10 ^ 4 ∧ |pH h - 3.37| < 0.005 ∧ |pH (1.8 / 10 ^ 7) - 6.74| < 0.01 := by
   have r := (koren_iff (by norm_num) (by norm_num) hh).1 e
@@ -1087,7 +1089,7 @@ example := k6_mocna (√(1.8 / 10 ^ 5 * 0.10)) (Real.sqrt_pos.2 (by norm_num)) (
 
 /-- Amonijak 0,10: [OH⁻] ≈ 1,34·10⁻³, pOH ≈ 2,87, pH ≈ 11,13.
 trditev: KEM-SS-2/sibke-kisline-in-baze#k6-razlaga
-besedilo: »$[\mathrm{OH^-}] = \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} = 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} = 2{,}87$, $\mathrm{pH} = 14 - 2{,}87 = 11{,}13$.« -/
+besedilo: »$[\mathrm{OH^-}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} \approx 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 2{,}87$, $\mathrm{pH} = 14 - 2{,}87 \approx 11{,}13$.« -/
 theorem k6_razlaga (h oh : ℝ) (hh : 0 < h) (hK : h * oh = Kw) (ho : oh = √(1.8 / 10 ^ 5 * 0.10)) :
     |oh - 1.34 / 10 ^ 3| < 0.005 / 10 ^ 3 ∧ |pOH oh - 2.87| < 0.005 ∧ pH h = 14 - pOH oh ∧ (14 - 2.87 : ℝ) = 11.13 ∧ |pH h - 11.13| < 0.005 := by
   have r := amonijak hh hK ho
@@ -1130,7 +1132,7 @@ example := k7_pka.2 1 1 1 1 one_pos one_pos one_pos rfl
 
 /-- 3,6·10⁻⁵ (natančno), pH ≈ 4,44, pod pKₐ.
 trditev: KEM-SS-2/sibke-kisline-in-baze#k7-razlaga
-besedilo: »$[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}20}{0{,}10} = 3{,}6 \cdot 10^{-5}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(3{,}6 \cdot 10^{-5}) = 4{,}44$. Kisline je več, zato je pH pod $\mathrm{p}K_\mathrm{a}$.« -/
+besedilo: »$[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}20}{0{,}10} = 3{,}6 \cdot 10^{-5}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(3{,}6 \cdot 10^{-5}) \approx 4{,}44$. Kisline je več, zato je pH pod $\mathrm{p}K_\mathrm{a}$.« -/
 theorem k7_razlaga (h : ℝ) (e : h * 0.10 = 1.8 / 10 ^ 5 * 0.20) :
     h = 1.8 / 10 ^ 5 * (0.20 / 0.10) ∧ h = 3.6 / 10 ^ 5 ∧ |-Real.logb 10 (3.6 / 10 ^ 5) - 4.44| < 0.005 ∧ (0.10 : ℝ) < 0.20 ∧ pH h < pH (1.8 / 10 ^ 5) := by
   have k := pufer44 e

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/periodni-sistem.md
-sha256: 2d538af1376a84815ef3c42f1897ee358fda672a8da4b65432798747d7f7a78f
+sha256: 2b64a87ab1d2fca0f5ba9714142aee16eb7c7f91ca451ec9e963e4853d60d4d3
 Model: razporeditev elektronov `lupine e` je pravilo lekcije (2, 8, 8, ostali v naslednjo lupino; prvih 20 elementov), `zunanji e` število
 valenčnih elektronov. Lega prvih 20 elementov (`perioda`, `skupina`) je vpisana kot podatek iz tabele lekcije (kalij in kalcij: 4. perioda,
 1. in 2. skupina); pravila, ki lego povežejo z razporeditvijo, so preverjena za vse te elemente. Nevtralni atom ima toliko elektronov, kolikor
@@ -235,7 +235,7 @@ example := napaka_zamenjava.2.1 12 (by decide) (by decide)
 
 /-- Napaka »prištejem 10 vedno«: pri 1 ali 2 zunanjih elektronih (brez helija) je skupina 1 ali 2, nikoli 11 ali 12.
 trditev: KEM-OS-8/periodni-sistem#napaka-deset
-besedilo: »Popravek: pri $1$ ali $2$ zunanjih elektronih je skupina $1$ ali $2$.« -/
+besedilo: »Popravek: pri $1$ ali $2$ zunanjih elektronih je skupina $1$ ali $2$ (izjema je helij).« -/
 theorem napaka_deset : ∀ z ∈ Finset.Icc 1 20, z ≠ 2 → zunanji z = 1 ∨ zunanji z = 2 → skupina z = zunanji z ∧ skupina z ≠ zunanji z + 10 := by
   decide
 
@@ -341,7 +341,7 @@ example := kviz3_perioda.1 20 (by decide)
 
 /-- Kviz 3: pri 1 ali 2 valenčnih elektronih je skupina enaka njihovemu številu (brez helija); kalcij: 4. perioda, 2. skupina.
 trditev: KEM-OS-8/periodni-sistem#kviz3
-besedilo: »Pri $1$ ali $2$ valenčnih elektronih je številka skupine enaka njihovemu številu. Desetico prištejemo le pri skupinah od $13$ do $18$. Atom je kalcij v 4. periodi in 2. skupini.« -/
+besedilo: »Pri $1$ ali $2$ valenčnih elektronih je številka skupine enaka njihovemu številu (izjema je helij). Desetico prištejemo le pri skupinah od $13$ do $18$. Atom je kalcij v 4. periodi in 2. skupini.« -/
 theorem kviz3 : (∀ z ∈ Finset.Icc 1 20, z ≠ 2 → zunanji z = 1 ∨ zunanji z = 2 → skupina z = zunanji z) ∧
     (∀ z ∈ Finset.Icc 1 20, 13 ≤ skupina z → z ≠ 2 → skupina z = zunanji z + 10) ∧ perioda 20 = 4 ∧ skupina 20 = 2 := by decide
 

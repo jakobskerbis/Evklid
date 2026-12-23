@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-SS-3/geometrijska-optika.md
-sha256: 253a25a30cb263bcee406384148540fc68efb4d5111b37a89bd34b79e634dfa3
+sha256: dfd53167889776b3adb2abf26260979a72bf674dd1ba3651c6977a16c2d47a92
 Model: koti so realna števila v stopinjah, `st x` = x·π/180; dolžine so v metrih (cm, mm kot faktorja). Lom
 (`Lom n₁ n₂ x y`): n₁ sin x° = n₂ sin y° in 0 ≤ y ≤ 90 (lomni zakon za vpadni kot x in lomni kot y); lomljenega žarka ni,
 kadar takega y ni. Lomni zakon iz hitrosti je izpeljan iz enakih časov potovanja valovnih front. Odboj je zrcaljenje smeri
 žarka čez mejo z enotsko pravokotnico n. Slika tanke leče (`Slika f a P b y`) je presečišče dveh značilnih žarkov iz vrha predmeta
 (vzporedni gre po leči skozi gorišče, sredinski naravnost); enačba leče in povečava sta iz tega izpeljani. Višina
-y < 0 pomeni obrnjeno sliko, b < 0 navidezno. Lomni količniki 1,00, 1,33 in 1,50 so iz lekcije. Kjer lekcija piše »=« za
-zaokroženo vrednost, je dokazana meja, ki ustreza zapisanim mestom.
+y < 0 pomeni obrnjeno sliko, b < 0 navidezno. Lomni količniki 1,00, 1,33 in 1,50 so iz lekcije. Kjer je
+vrednost zaokrožena, je dokazana meja, ki ustreza zapisanim mestom.
 Ni v Leanu: meritve kotov (dokazano je, da se lomni zakon z njimi ujema na zapisano desetinko); da je hitrost svetlobe v
 vodi in steklu taka, kot je; Keplerjevo in Snellovo delo; optična vlakna, briljant, prizme in lupa kot naprave; kje vidi
 ribo oko; debelina leč; risba, simulacija in zgodba o potapljačici.
@@ -536,12 +536,12 @@ theorem laser_obrazec (n₁ n₂ α β : ℝ) (hn : n₂ ≠ 0) : n₁ * sin α 
 example := laser_obrazec 1 1.33 1 1 (by norm_num)
 /-- Primer 1: sin 50° = 0,766 na tri decimalke.
 trditev: FIZ-SS-3/geometrijska-optika#laser-sinus
-besedilo: »Sinus vpadnega kota: $\sin 50^\circ = 0{,}766$.« -/
+besedilo: »Sinus vpadnega kota: $\sin 50^\circ \approx 0{,}766$.« -/
 theorem laser_sinus : |sin (st 50) - 0.766| < 0.0005 := by
   obtain ⟨a, b⟩ := s50; rw [abs_lt]; constructor <;> linarith
 /-- Primer 1: sin β = 0,766/1,33 = 0,576 na tri decimalke.
 trditev: FIZ-SS-3/geometrijska-optika#laser-sinus-beta
-besedilo: »Izrazimo sinus lomnega kota: $\sin\beta = \dfrac{1{,}00 \cdot 0{,}766}{1{,}33} = 0{,}576$.« -/
+besedilo: »Izrazimo sinus lomnega kota: $\sin\beta = \dfrac{1{,}00 \cdot 0{,}766}{1{,}33} \approx 0{,}576$.« -/
 theorem laser_sinus_beta (y : ℝ) (h : Lom 1.00 1.33 50 y) :
     sin (st y) = 1.00 * sin (st 50) / 1.33 ∧ |1.00 * 0.766 / 1.33 - (0.576 : ℝ)| < 0.0005 ∧ |sin (st y) - 0.576| < 0.0005 := by
   obtain ⟨a, b⟩ := s50
@@ -552,7 +552,7 @@ theorem laser_sinus_beta (y : ℝ) (h : Lom 1.00 1.33 50 y) :
 example := laser_sinus_beta _ (lom_prica' 1.00 1.33 50 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 /-- Primer 1: lomni kot je 35,2° na desetinko.
 trditev: FIZ-SS-3/geometrijska-optika#laser-kot
-besedilo: »Kot poiščemo z obratno funkcijo: $\beta = 35{,}2^\circ$.« -/
+besedilo: »Kot poiščemo z obratno funkcijo: $\beta \approx 35{,}2^\circ$.« -/
 theorem laser_kot (y : ℝ) (h : Lom 1.00 1.33 50 y) : |y - 35.2| < 0.05 := by
   obtain ⟨a, b⟩ := s50
   obtain ⟨c, d⟩ := kot_meje 35.15 35.25 h (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -594,7 +594,7 @@ example : ∃ a : ℝ, 0 ≤ a := by
   exact ⟨a, h0⟩
 /-- Primer 2: sin αₘ = 1/1,33 = 0,752 (na tri decimalke), αₘ = 48,8° (na desetinko).
 trditev: FIZ-SS-3/geometrijska-optika#okno-mejni
-besedilo: »$\sin\alpha_m = \dfrac{1{,}00}{1{,}33} = 0{,}752$, torej $\alpha_m = 48{,}8^\circ$.« -/
+besedilo: »$\sin\alpha_m = \dfrac{1{,}00}{1{,}33} \approx 0{,}752$, torej $\alpha_m \approx 48{,}8^\circ$.« -/
 theorem okno_mejni (a : ℝ) (h0 : 0 ≤ a) (h9 : a ≤ 90) (h : Lom 1.33 1.00 a 90) :
     sin (st a) = 1.00 / 1.33 ∧ |1.00 / 1.33 - (0.752 : ℝ)| < 0.0005 ∧ |a - 48.8| < 0.05 := by
   obtain ⟨e, h1, h2⟩ := mejni_voda h0 h9 h
@@ -603,7 +603,7 @@ example : ∃ a : ℝ, |a - 48.8| < 0.05 := by
   obtain ⟨a, h0, h9, h⟩ := mejni_prica; exact ⟨a, (okno_mejni a h0 h9 h).2.2⟩
 /-- Primer 2: tan 48,8° = 1,14 na dve decimalki.
 trditev: FIZ-SS-3/geometrijska-optika#okno-tangens
-besedilo: »$\tan 48{,}8^\circ = 1{,}14$.« -/
+besedilo: »$\tan 48{,}8^\circ \approx 1{,}14$.« -/
 theorem okno_tangens : |tan (st 48.8) - 1.14| < 0.005 := by
   obtain ⟨a, b⟩ := sin_meja 48.8 0.7524 0.75242 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   obtain ⟨c, d⟩ := cos_meja 48.8 0.65868 0.6587 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -612,7 +612,7 @@ theorem okno_tangens : |tan (st 48.8) - 1.14| < 0.005 := by
   constructor <;> linarith
 /-- Primer 2: r = 2,0·1,14 = 2,28, na desetinko 2,3 m.
 trditev: FIZ-SS-3/geometrijska-optika#okno-polmer
-besedilo: »$r = 2{,}0\,\mathrm{m} \cdot 1{,}14 = 2{,}3\,\mathrm{m}$.« -/
+besedilo: »$r = 2{,}0\,\mathrm{m} \cdot 1{,}14 \approx 2{,}3\,\mathrm{m}$.« -/
 theorem okno_polmer : (2.0 * 1.14 : ℝ) = 2.28 ∧ |2.0 * 1.14 - (2.3 : ℝ)| < 0.05 := by
   constructor
   · norm_num
@@ -669,7 +669,7 @@ theorem foto_prica : Slika (200 * mm) 25 1.80 (25 / 124) (-(1.80 / 124)) := by c
 example := foto_obratna _ _ foto_prica
 /-- Primer 3: b = 0,2016 m (na štiri decimalke) ≈ 202 mm, le malo dlje od gorišča (200 mm).
 trditev: FIZ-SS-3/geometrijska-optika#foto-razdalja
-besedilo: »$b = 0{,}2016\,\mathrm{m} \approx 202\,\mathrm{mm}$. Tipalo je le malo dlje od gorišča« -/
+besedilo: »$b \approx 0{,}2016\,\mathrm{m} \approx 202\,\mathrm{mm}$. Tipalo je le malo dlje od gorišča« -/
 theorem foto_razdalja (b y : ℝ) (h : Slika (200 * mm) 25 1.80 b y) :
     |b - 0.2016| < 0.00005 ∧ |b - 202 * mm| < 0.5 * mm ∧ 200 * mm < b := by
   rw [(foto_b h).1]
@@ -677,7 +677,7 @@ theorem foto_razdalja (b y : ℝ) (h : Slika (200 * mm) 25 1.80 b y) :
 example := foto_razdalja _ _ foto_prica
 /-- Primer 3: S = 0,0145 m ≈ 14,5 mm; slika je realna (b > 0), obrnjena (y < 0), 124-krat manjša, krajša od 24 mm.
 trditev: FIZ-SS-3/geometrijska-optika#foto-visina
-besedilo: »$S = 1{,}80\,\mathrm{m} \cdot \dfrac{0{,}2016\,\mathrm{m}}{25\,\mathrm{m}} = 0{,}0145\,\mathrm{m} \approx 14{,}5\,\mathrm{mm}$. Slika je realna, obrnjena in okoli $124$-krat manjša od tekača, zato se celoten tekač ujame na tipalo, visoko $24\,\mathrm{mm}$.« -/
+besedilo: »$S = 1{,}80\,\mathrm{m} \cdot \dfrac{0{,}2016\,\mathrm{m}}{25\,\mathrm{m}} \approx 0{,}0145\,\mathrm{m} = 14{,}5\,\mathrm{mm}$. Slika je realna, obrnjena in okoli $124$-krat manjša od tekača, zato se celoten tekač ujame na tipalo, visoko $24\,\mathrm{mm}$.« -/
 theorem foto_visina (b y : ℝ) (h : Slika (200 * mm) 25 1.80 b y) :
     |1.80 * (0.2016 / 25) - (0.0145 : ℝ)| < 0.00005 ∧ |(|y|) - 14.5 * mm| < 0.05 * mm ∧ 0 < b ∧ y < 0 ∧ 1.80 = 124 * |y| ∧
       |y| < 24 * mm := by
@@ -964,7 +964,7 @@ theorem kviz2_smer : (∀ n₁ n₂ x, 0 < n₁ → 0 < n₂ → 0 ≤ x → x �
 example := kviz2_smer.2.2 30 (by norm_num) (by norm_num)
 /-- Kviz 2: sin αₘ = 0,667 (na tri decimalke), αₘ = 41,8° (na desetinko).
 trditev: FIZ-SS-3/geometrijska-optika#kviz2-izid
-besedilo: »$\sin\alpha_m = \dfrac{1{,}00}{1{,}50} = 0{,}667$, torej $\alpha_m = 41{,}8^\circ$.« -/
+besedilo: »$\sin\alpha_m = \dfrac{1{,}00}{1{,}50} \approx 0{,}667$, torej $\alpha_m \approx 41{,}8^\circ$.« -/
 theorem kviz2_izid (a : ℝ) (h0 : 0 ≤ a) (h9 : a ≤ 90) (h : Lom 1.50 1.00 a 90) :
     sin (st a) = 1.00 / 1.50 ∧ |1.00 / 1.50 - (0.667 : ℝ)| < 0.0005 ∧ |a - 41.8| < 0.05 := by
   obtain ⟨e, h1, h2⟩ := mejni_steklo h0 h9 h
@@ -1023,7 +1023,7 @@ example := kviz6_zamenjava _ _ (lom_prica' 1.00 1.50 30 (by norm_num) (by norm_n
   (lom_prica 1.50 1.00 30 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by rw [s30]; norm_num))
 /-- Kviz 6: sin β = 0,500/1,50 = 0,333 (na tri decimalke), β = 19,5° (na desetinko).
 trditev: FIZ-SS-3/geometrijska-optika#kviz6-izid
-besedilo: »$\sin\beta = \dfrac{n_1 \sin\alpha}{n_2} = \dfrac{1{,}00 \cdot 0{,}500}{1{,}50} = 0{,}333$, torej $\beta = 19{,}5^\circ$.« -/
+besedilo: »$\sin\beta = \dfrac{n_1 \sin\alpha}{n_2} = \dfrac{1{,}00 \cdot 0{,}500}{1{,}50} \approx 0{,}333$, torej $\beta \approx 19{,}5^\circ$.« -/
 theorem kviz6_izid (y : ℝ) (h : Lom 1.00 1.50 30 y) :
     sin (st y) = 1.00 * sin (st 30) / 1.50 ∧ 1.00 * sin (st 30) / 1.50 = 1.00 * 0.500 / 1.50 ∧
       |1.00 * 0.500 / 1.50 - (0.333 : ℝ)| < 0.0005 ∧ |y - 19.5| < 0.05 := by

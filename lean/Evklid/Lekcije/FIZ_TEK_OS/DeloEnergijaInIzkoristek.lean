@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-OS/delo-energija-in-izkoristek.md
-sha256: d9ef074d349336e6590f9fa7af7ba10f1ef396f494d9f51b5a1bb29e92fd7973
+sha256: 6e8ae664e7bc666515757f5e1289546423c6494d44658ce7ae7c389620a73b56
 Model: ohranitev energije: vložena energija je vsota koristne in izgub (`Naprava kor izg vl`), koristna in izgube so pozitivne
 (da ima vsaka resnična naprava izgube, je izkustvena predpostavka). Izkoristek `eta kor vl` = kor/vl. Moč je energija na čas, delo stalne sile v
 smeri poti je `delo F s` = F·s, pri dvigu je sila nasprotna teži m·g, kinetična energija je delo stalne sile iz mirovanja (2. Newtonov zakon

@@ -61,7 +61,7 @@ napis: 4; 2,3 | a · b | sredina
 napis: 4; 4,75 | a · Δb | sredina
 :::
 
-Desni pas ima ploščino $\Delta a \cdot b$, zgornji $a \cdot \Delta b$; kvadratek v kotu je zanemarljiv. Oba pasova deliš s ploščino $a \cdot b$ in dobiš delež, za katerega se ploščina poveča: $\Delta a / a + \Delta b / b$. Pri produktu in količniku se torej seštejejo **relativne** napake $\delta = \Delta x / x$. Za $x = a \cdot b$ ali $x = a / b$ je
+Desni pas ima ploščino $\Delta a \cdot b$, zgornji $a \cdot \Delta b$; kvadratek v kotu je pri majhnih napakah zanemarljiv. Oba pasova deliš s ploščino $a \cdot b$ in dobiš delež, za katerega se ploščina poveča: $\Delta a / a + \Delta b / b$. Pri produktu in količniku se torej seštejejo **relativne** napake $\delta = \Delta x / x$. Za $x = a \cdot b$ ali $x = a / b$ je
 
 $$\delta_x = \delta_a + \delta_b$$
 
@@ -74,7 +74,7 @@ Težni pospešek iz nihala je $g = 4\pi^2 l / T^2$, zato je $\delta_g = \delta_l
 :::premisli
 Nika ima $\delta_l = 0{,}5\,\%$ in $\delta_T = 1{,}1\,\%$. Lahko kupi boljši meter ali pa meri čas dvajsetih nihajev namesto desetih. Kaj bolj zmanjša napako $g$?
 ---
-Čas. Nihajni čas je v formuli na kvadrat, zato prispeva $2 \cdot 1{,}1\,\% = 2{,}2\,\%$, dolžina le $0{,}5\,\%$. Z dvajsetimi nihaji se $\delta_T$ prepolovi in $\delta_g$ pade z $2{,}7\,\%$ na okoli $1{,}6\,\%$. Boljši meter bi prihranil največ pol odstotka.
+Čas. Nihajni čas je v formuli na kvadrat, zato prispeva $2 \cdot 1{,}1\,\% = 2{,}2\,\%$, dolžina le $0{,}5\,\%$. Z dvajsetimi nihaji se $\delta_T$ prepolovi in $\delta_g$ pade z $2{,}7\,\%$ na okoli $1{,}6\,\%$. Boljši meter bi prihranil največ pol odstotne točke.
 :::
 
 **Graf: od točk do premice.** Nika riše $T^2$ v odvisnosti od $l$:
@@ -153,7 +153,7 @@ $r = h_2 - h_1$; $\Delta r = \Delta h_1 + \Delta h_2$; $\delta_r = \dfrac{\Delta
 2. Pri razliki se absolutni napaki seštejeta: $\Delta r = 0{,}2 + 0{,}2 = 0{,}4$ (v cm).
 3. Relativna napaka, okoli $9\,\%$:
 
-   $$\delta_r = \frac{0{,}4}{4{,}5} = 0{,}089$$
+   $$\delta_r = \frac{0{,}4}{4{,}5} \approx 0{,}089$$
 4. Odgovor: deček je zrasel $(4{,}5 \pm 0{,}4)\,\mathrm{cm}$. Vsaka višina ima relativno napako le $0{,}13\,\%$, rast pa $9\,\%$: razlika dveh podobnih števil je negotova.
 
 ### Primer 2: indeks telesne mase
@@ -171,13 +171,13 @@ $\mathrm{ITM} = \dfrac{m}{h^2}$; $\delta_\mathrm{ITM} = \delta_m + 2\,\delta_h$;
 
 1. Vrednost v $\mathrm{kg/m^2}$:
 
-   $$\mathrm{ITM} = \frac{64{,}0}{1{,}72^2} = 21{,}63$$
+   $$\mathrm{ITM} = \frac{64{,}0}{1{,}72^2} \approx 21{,}63$$
 
 2. Relativni napaki, $0{,}78\,\%$ in $0{,}58\,\%$:
 
-   $$\delta_m = \frac{0{,}5}{64{,}0} = 0{,}0078$$
+   $$\delta_m = \frac{0{,}5}{64{,}0} \approx 0{,}0078$$
 
-   $$\delta_h = \frac{0{,}01}{1{,}72} = 0{,}0058$$
+   $$\delta_h = \frac{0{,}01}{1{,}72} \approx 0{,}0058$$
 3. Višina je v kvadratu, zato šteje dvakrat:
 
    $$\delta_\mathrm{ITM} = 0{,}78\,\% + 2 \cdot 0{,}58\,\%$$
@@ -188,7 +188,7 @@ $\mathrm{ITM} = \dfrac{m}{h^2}$; $\delta_\mathrm{ITM} = \delta_m + 2\,\delta_h$;
 
    $$\Delta\mathrm{ITM} = 0{,}0194 \cdot 21{,}63$$
 
-   $$\Delta\mathrm{ITM} = 0{,}42$$
+   $$\Delta\mathrm{ITM} \approx 0{,}42$$
 5. Odgovor: $\mathrm{ITM} = (21{,}6 \pm 0{,}4)\,\mathrm{kg/m^2}$. Napaka višine prispeva več kot napaka mase, ker je višina v kvadratu.
 
 ### Primer 3: težni pospešek z grafa
@@ -206,14 +206,14 @@ $k = (T_B^2 - T_A^2)/(l_B - l_A)$; $g = 4\pi^2/k$; $T^2 = k \cdot l$
 
 1. Točki sta na premici in daleč narazen, zato je naklon (v $\mathrm{s^2/m}$) natančen:
 
-   $$k = \frac{3{,}82 - 0{,}40}{0{,}95 - 0{,}10} = 4{,}02$$
+   $$k = \frac{3{,}82 - 0{,}40}{0{,}95 - 0{,}10} \approx 4{,}02$$
 
 2. Težni pospešek v $\mathrm{m/s^2}$:
 
-   $$g = \frac{4\pi^2}{4{,}02} = 9{,}82$$
+   $$g = \frac{4\pi^2}{4{,}02} \approx 9{,}82$$
 3. Pri $l = 0{,}50\,\mathrm{m}$ z grafa ali iz premice: $T^2 = 4{,}02 \cdot 0{,}50 = 2{,}01$ (v $\mathrm{s^2}$).
-4. $T = \sqrt{2{,}01} = 1{,}42$ (v s).
-5. Odgovor: $g = 9{,}82\,\mathrm{m/s^2}$, kar se dobro ujema s pričakovano vrednostjo; nihalo dolžine $0{,}50\,\mathrm{m}$ ima nihajni čas $1{,}42\,\mathrm{s}$.
+4. $T = \sqrt{2{,}01} \approx 1{,}42$ (v s).
+5. Odgovor: $g \approx 9{,}82\,\mathrm{m/s^2}$, kar se dobro ujema s pričakovano vrednostjo; nihalo dolžine $0{,}50\,\mathrm{m}$ ima nihajni čas $1{,}42\,\mathrm{s}$.
 
 ### Primer 4: zdaj ti
 
@@ -230,13 +230,13 @@ $g = 4\pi^2 l/T^2$; $\delta_g = \delta_l + 2\,\delta_T$; $\Delta g = \delta_g \c
 
 1. Težni pospešek v $\mathrm{m/s^2}$:
 
-   $$g = \frac{4\pi^2 \cdot 0{,}800}{1{,}79^2} = 9{,}857$$
+   $$g = \frac{4\pi^2 \cdot 0{,}800}{1{,}79^2} \approx 9{,}857$$
 
 2. Relativni napaki, $0{,}5\,\%$ in $1{,}12\,\%$:
 
    $$\delta_l = \frac{0{,}004}{0{,}800} = 0{,}005$$
 
-   $$\delta_T = \frac{0{,}02}{1{,}79} = 0{,}0112$$
+   $$\delta_T = \frac{0{,}02}{1{,}79} \approx 0{,}0112$$
 3. Izračunaj $\delta_g$ in $\Delta g$ ter zapiši rezultat, nato preveri:
 
 :::premisli
@@ -246,24 +246,24 @@ $$\delta_g = 0{,}5\,\% + 2 \cdot 1{,}12\,\%$$
 
 $$\delta_g = 2{,}74\,\%$$
 
-$$\Delta g = 0{,}0274 \cdot 9{,}857 = 0{,}27$$
+$$\Delta g = 0{,}0274 \cdot 9{,}857 \approx 0{,}27$$
 
 Zaokroženo je $\Delta g = 0{,}3\,\mathrm{m/s^2}$. Rezultat: $g = (9{,}9 \pm 0{,}3)\,\mathrm{m/s^2}$. Graf v primeru 3 je dal vrednost, bližjo pričakovani, ker upošteva vseh pet meritev.
 :::
 
 ## Pogoste napake
 
-- **Pri razliki napaki odšteješ.** »$0{,}2 - 0{,}2 = 0$, rast je točno $4{,}5\,\mathrm{cm}$.« Napake ne vedo, v katero smer odstopajo; v najslabšem primeru se sešteje. Pri vsoti in razliki se absolutni napaki vedno seštejeta.
+- **Pri razliki napaki odšteješ.** »$0{,}2 - 0{,}2 = 0$, rast je točno $4{,}5\,\mathrm{cm}$.« Napake ne vedo, v katero smer odstopajo; v najslabšem primeru se seštejejo. Pri vsoti in razliki se absolutni napaki vedno seštejeta.
 - **Eksponent pozabiš.** $\delta_g = \delta_l + \delta_T$ je premalo, ker je $T$ v kvadratu. Pri potenci relativno napako pomnožiš z eksponentom.
 - **Točke povežeš.** Cikcak črta ali premica skozi prvo in zadnjo točko ni premica najboljšega prileganja. Ta gre med vsemi točkami.
 - **Naklon iz kvadratkov ali merskih točk.** Naklon računaš iz vrednosti na oseh in z enotami ($\mathrm{s^2/m}$), iz dveh oddaljenih točk na premici.
-- **Preveč mest.** $g = (9{,}857 \pm 0{,}2695)\,\mathrm{m/s^2}$ se pretvarja v natančnost, ki je ni. Napako zaokroži na eno veljavno mesto, rezultat na isto decimalno mesto: $(9{,}9 \pm 0{,}3)\,\mathrm{m/s^2}$.
+- **Preveč mest.** $g = (9{,}857 \pm 0{,}2696)\,\mathrm{m/s^2}$ se pretvarja v natančnost, ki je ni. Napako zaokroži na eno veljavno mesto, rezultat na isto decimalno mesto: $(9{,}9 \pm 0{,}3)\,\mathrm{m/s^2}$.
 
 ## Povzetek
 
 - **Vsota ali razlika**: absolutni napaki se seštejeta, $\Delta x = \Delta a + \Delta b$.
-- **Produkt ali količnik**: relativni napaki se seštejeta, $\delta_x = \delta_a + \delta_b$.
-- **Potenca** $a^n$: relativna napaka je $n\,\delta_a$; za nihalo $\delta_g = \delta_l + 2\,\delta_T$.
+- **Produkt ali količnik** (majhne napake): relativni napaki se seštejeta, $\delta_x = \delta_a + \delta_b$.
+- **Potenca** $a^n$ (majhne napake): relativna napaka je $n\,\delta_a$; za nihalo $\delta_g = \delta_l + 2\,\delta_T$.
 - **Graf**: neodvisna količina na vodoravni osi, okroglo merilo, daljice napak, premica najboljšega prileganja (točk ne povezuješ).
 - **Naklon** iz dveh oddaljenih točk na premici, z enotami; nihalo: $k = 4\pi^2/g$.
 - **Linearizacija**: rišeš $T^2$ proti $l$ ali $p$ proti $1/V$, da dobiš premico.
@@ -327,7 +327,7 @@ točka: 0,8; 3,2 | (0,8; 3,2) | levo
 ~ 4 | To je naklon $k$ v $\mathrm{s^2/m}$. Težni pospešek je $g = \dfrac{4\pi^2}{k}$.
 ~ 158 | Pomnožil si $4\pi^2 \cdot k$. Naklon je $\dfrac{4\pi^2}{g}$, zato $g = \dfrac{4\pi^2}{k}$.
 ~ 0,25 | To je $\dfrac{1}{k}$; manjka faktor $4\pi^2$.
-> $k = \dfrac{3{,}2\,\mathrm{s^2}}{0{,}8\,\mathrm{m}} = 4{,}0\,\mathrm{s^2/m}$, $g = \dfrac{4\pi^2}{4{,}0} = 9{,}87\,\mathrm{m/s^2}$.
+> $k = \dfrac{3{,}2\,\mathrm{s^2}}{0{,}8\,\mathrm{m}} = 4{,}0\,\mathrm{s^2/m}$, $g = \dfrac{4\pi^2}{4{,}0} \approx 9{,}87\,\mathrm{m/s^2}$.
 
 ? Ana je izmerila $l = (0{,}500 \pm 0{,}002)\,\mathrm{m}$ in $T = (1{,}42 \pm 0{,}02)\,\mathrm{s}$ ter dobila $g = 9{,}79\,\mathrm{m/s^2}$. Napako je računala tako. **Korak 1:** $\delta_l = 0{,}002/0{,}500 = 0{,}4\,\%$. **Korak 2:** $\delta_T = 0{,}02/1{,}42 = 1{,}4\,\%$. **Korak 3:** $\delta_g = \delta_l + \delta_T = 1{,}8\,\%$. **Korak 4:** $\Delta g = 0{,}018 \cdot 9{,}79\,\mathrm{m/s^2} \approx 0{,}2\,\mathrm{m/s^2}$. Kateri korak je napačen?
 - Korak 1.

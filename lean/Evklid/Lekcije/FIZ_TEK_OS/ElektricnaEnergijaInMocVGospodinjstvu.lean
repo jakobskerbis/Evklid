@@ -237,7 +237,7 @@ theorem dva_grelca (I U₁ U₂ : ℝ) (h : Zaporedno 230 I (upor 230 1000) (upo
 
 example := dva_grelca _ _ _ dva_ista
 
-/-- Vzporedno: napetost je skupna, tokovi in moči se seštejejo; pri 16 A je moč največ 3680 W.
+/-- Vzporedno: napetost je skupna, tokovi in moči se seštejejo.
 trditev: FIZ-TEK-OS/elektricna-energija-in-moc-v-gospodinjstvu#hisna-napeljava
 besedilo: »Vtičnice so vezane **vzporedno**, zato ima vsaka naprava $230\,\mathrm{V}$, tokovi pa se seštevajo« -/
 theorem hisna_napeljava (P₁ P₂ I₁ I₂ R₁ R₂ I : ℝ) (h₁ : Porabnik P₁ 230 I₁ R₁) (h₂ : Porabnik P₂ 230 I₂ R₂) (hI : I = I₁ + I₂) :

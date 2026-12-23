@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/elektrostatika.md
-sha256: 741ea6691f42d36b220a9b81dc3b10e5790b36bcbcb63bf1c807d9985612dbcb
+sha256: d06e68d0bce834bbf243a6baa09f9050beb3bbec17d2f17a0a71395147af298d
 Model: količine so realna števila v osnovnih enotah SI (C, N, V, m, F, J), enote so izpuščene; μ = 10⁻⁶, n = 10⁻⁹, k = 10³. Coulombov
 zakon je definicija `Coul` (velikost s predznakom: pozitivna = odboj) in vektorsko `Fv` v poljubnem evklidskem prostoru; polje `Ev` je sila
 na enoto naboja, potencial `Vt` = kQ/r je izpeljan kot limita dela polja na enoto naboja do zelo oddaljene točke. Ploščati kondenzator
 je struktura `Plosci`: polje Q/(ε_r ε₀ S), U = E·d, C = Q/U. Energija kondenzatorja je integral napetosti q/C po naboju. »≈« in
-zaokrožene vrednosti so dokazani z mejami na zapisana mesta (tudi tam, kjer je v lekciji »=«: 1,15·10⁻¹⁶ J). Teža iona Na⁺: masa 23·1,66·10⁻²⁷ kg,
-g = 9,81 m/s²; pri primerjavi z gravitacijo G = 6,67·10⁻¹¹ (teh podatkov lekcija ne navaja).
-Ni v Leanu: da resnični naboji ubogajo zakone (izkustvo), definicije enot in 1 F = 1 C/V, silnice in ekvipotencialne ploskve kot risba,
+zaokrožene vrednosti so dokazani z mejami na zapisana mesta. Teža iona Na⁺: masa 23·1,66·10⁻²⁷ kg, g = 9,81 m/s²; pri primerjavi z gravitacijo
+G = 6,67·10⁻¹¹ in masa protona 1,67·10⁻²⁷ kg (teh dveh podatkov lekcija ne navaja).
+Ni v Leanu: polje ene velike plošče Q/(2ε₀S) (Gaussov zakon; v izreku o kondenzatorju je predpostavka), da resnični naboji ubogajo zakone (izkustvo), definicije enot in 1 F = 1 C/V, silnice in ekvipotencialne ploskve kot risba,
 probojna trdnost zraka, prevodnik v ravnovesju in potencial kovinske krogle, izguba polovice energije v žicah, zgodbe o iskri, živcu in EKG,
 simulacije, analogija s kamnom in plastnicami.
 -/
@@ -488,7 +488,7 @@ example := kviz_podvoji (ε := 1) (S := 1) (d := 1) (Q := 1) one_pos one_pos one
 /-- Polji velikih plošč pri 0 in d z nabojema Q in −Q (vsaka Q/(2ε₀S) stran od plošče): med ploščama Q/(ε₀S), zunaj nič; iz U = Ed
 sledi C = ε₀S/d.
 trditev: FIZ-TEK-SS/elektrostatika#velika-plosca
-besedilo: »Plošča z nabojem $Q$ na ploščini $S$ ustvari na vsaki strani polje $\frac{Q}{2\varepsilon_0 S}$. Med ploščama kondenzatorja se polji obeh plošč seštejeta v $\frac{Q}{\varepsilon_0 S}$, zunaj se odštejeta v nič. Iz $U = Ed$ potem sledi $C = \frac{\varepsilon_0 S}{d}$.« -/
+besedilo: »Med ploščama kondenzatorja se polji obeh plošč seštejeta v $\frac{Q}{\varepsilon_0 S}$, zunaj se odštejeta v nič. Iz $U = Ed$ potem sledi $C = \frac{\varepsilon_0 S}{d}$.« -/
 theorem velika_plosca {ε S d Q x : ℝ} (hε : 0 < ε) (hS : 0 < S) (hd : 0 < d) (hQ : 0 < Q) :
     (0 < x ∧ x < d → Q / (2 * ε * S) * SignType.sign x + -Q / (2 * ε * S) * SignType.sign (x - d) = Q / (ε * S)) ∧
     (x < 0 ∨ d < x → Q / (2 * ε * S) * SignType.sign x + -Q / (2 * ε * S) * SignType.sign (x - d) = 0) ∧
@@ -537,13 +537,13 @@ theorem p1_polje {E : ℝ} (h : (0.070 : ℝ) = E * (7 * 10 ^ (-9 : ℤ))) : E =
 
 example := p1_polje (E := 10 ^ 7) (by norm_num)
 
-/-- Primer 1: sila na ion in razmerje do njegove teže (23 u, g = 9,81 m/s²).
+/-- Primer 1: sila na ion, njegova masa (23 u) in razmerje sile do teže (g = 9,81 m/s²).
 trditev: FIZ-TEK-SS/elektrostatika#p1-sila
-besedilo: »Sila na ion: $F = 1{,}6 \cdot 10^{-19}\,\mathrm{C} \cdot 1{,}0 \cdot 10^{7}\,\mathrm{V/m} = 1{,}6 \cdot 10^{-12}\,\mathrm{N}$. Teža iona je okoli $4 \cdot 10^{12}$-krat manjša, zato jo zanemarimo.« -/
+besedilo: »Sila na ion: $F = 1{,}6 \cdot 10^{-19}\,\mathrm{C} \cdot 1{,}0 \cdot 10^{7}\,\mathrm{V/m} = 1{,}6 \cdot 10^{-12}\,\mathrm{N}$. Teža iona (masa je približno $3{,}8 \cdot 10^{-26}\,\mathrm{kg}$) je okoli $4 \cdot 10^{12}$-krat manjša, zato jo zanemarimo.« -/
 theorem p1_sila : e0 * (1.0 * 10 ^ 7) = 1.6 * 10 ^ (-12 : ℤ) ∧
+    |23 * (1.66 * 10 ^ (-27 : ℤ)) - 3.8 * 10 ^ (-26 : ℤ)| < (0.05 * 10 ^ (-26 : ℤ) : ℝ) ∧
     |1.6 * 10 ^ (-12 : ℤ) / (23 * (1.66 * 10 ^ (-27 : ℤ)) * 9.81) - 4 * 10 ^ 12| < (0.5 * 10 ^ 12 : ℝ) := by
-  refine ⟨by unfold e0; norm_num, ?_⟩
-  rw [abs_lt]; constructor <;> norm_num
+  refine ⟨by unfold e0; norm_num, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num
 
 /-- Primer 1: delo polja W = eU je pozitivno.
 trditev: FIZ-TEK-SS/elektrostatika#p1-delo
@@ -706,7 +706,7 @@ theorem p3_potencial : Vt k9 (2 * 10 ^ (-9 : ℤ)) 0.05 + Vt k9 (2 * 10 ^ (-9 : 
 
 /-- Primer 3: energija protona e·720 V, zaokrožena na tri mesta.
 trditev: FIZ-TEK-SS/elektrostatika#p3-energija
-besedilo: »$W = 1{,}6 \cdot 10^{-19} \cdot 720\,\mathrm{J} = 1{,}15 \cdot 10^{-16}\,\mathrm{J}$.« -/
+besedilo: »$W = 1{,}6 \cdot 10^{-19} \cdot 720\,\mathrm{J} \approx 1{,}15 \cdot 10^{-16}\,\mathrm{J}$.« -/
 theorem p3_energija : |e0 * 720 - 1.15 * 10 ^ (-16 : ℤ)| < 0.005 * 10 ^ (-16 : ℤ) := by
   unfold e0; rw [abs_lt]; constructor <;> norm_num
 

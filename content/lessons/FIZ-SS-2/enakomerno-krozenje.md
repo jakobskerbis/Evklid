@@ -71,7 +71,7 @@ puščica: 4,6; 1,2 -> 2,2; -1,2 | Δv | desno | oranžna
 podnapis: Sprememba hitrosti Δv kaže enako kot črtkana puščica pri M: proti središču.
 :::
 
-Na desni sta obe hitrosti narisani iz iste točke $O$. Sprememba hitrosti $\Delta \vec v$ je puščica od konca $\vec v_1$ do konca $\vec v_2$: kaže navzdol in v levo. Na sredini loka $AB$, v točki $M$, je to ravno smer proti $S$. Na kateremkoli koščku krožnice dobimo isto: sprememba hitrosti kaže proti središču.
+Na desni sta obe hitrosti narisani iz iste točke $O$. Sprememba hitrosti $\Delta \vec v$ je puščica od konca $\vec v_1$ do konca $\vec v_2$: kaže navzdol in v levo. Na sredini loka $AB$, v točki $M$, je to ravno smer proti $S$. Na kateremkoli koščku krožnice dobimo isto: sprememba hitrosti kaže s sredine loka proti središču.
 
 Takemu pospešku rečemo **centripetalni** ali **radialni pospešek** $a_r$. Beseda »centripetalen« pomeni »ki teži k središču«.
 
@@ -160,7 +160,7 @@ $a_r = \dfrac{v^2}{r}$
 **Rešitev:**
 
 1. Pretvorimo v osnovne enote: $v = 7650\,\mathrm{m/s}$, $r = 6{,}79 \cdot 10^6\,\mathrm{m}$.
-2. Kvadrat hitrosti: $v^2 = (7650\,\mathrm{m/s})^2 = 5{,}85 \cdot 10^7\,\mathrm{m^2/s^2}$.
+2. Kvadrat hitrosti: $v^2 = (7650\,\mathrm{m/s})^2 \approx 5{,}85 \cdot 10^7\,\mathrm{m^2/s^2}$.
 3. Delimo s polmerom: $a_r = \dfrac{5{,}85 \cdot 10^7\,\mathrm{m^2/s^2}}{6{,}79 \cdot 10^6\,\mathrm{m}} \approx 8{,}6\,\mathrm{m/s^2}$.
 4. Odgovor: pospešek postaje je približno $8{,}6\,\mathrm{m/s^2}$, kar je skoraj toliko kot pospešek kamna, ki prosto pada blizu tal ($9{,}8\,\mathrm{m/s^2}$). Postaja v resnici ves čas pada proti Zemlji, le da zaradi velike hitrosti ves čas »zgreši« tla.
 
@@ -276,7 +276,7 @@ napis: 0,9; 0 | φ | sredina
 podnapis: Levo polmera in tetiva, desno hitrosti in Δv: enak kot φ, podobna trikotnika.
 :::
 
-Trikotnika sta podobna, zato $\dfrac{\Delta v}{v} = \dfrac{v\,\Delta t}{r}$. Sledi $a_r = \dfrac{\Delta v}{\Delta t} = \dfrac{v^2}{r}$.
+Trikotnika sta podobna, zato $\dfrac{\Delta v}{v} \approx \dfrac{v\,\Delta t}{r}$. Za zelo kratek $\Delta t$ sledi $a_r = \dfrac{\Delta v}{\Delta t} = \dfrac{v^2}{r}$.
 
 **Druge oblike.** Z $v = \omega r$ dobimo $a_r = \omega^2 r = \dfrac{4\pi^2 r}{t_0^2}$. Ali $a_r$ s polmerom raste ali pada, je odvisno od tega, kaj ostane enako. Pri enakem obhodnem času (na primer točke na isti vrteči se plošči) velja $a_r \propto r$. Pri enaki obodni hitrosti velja $a_r \propto \dfrac{1}{r}$.
 

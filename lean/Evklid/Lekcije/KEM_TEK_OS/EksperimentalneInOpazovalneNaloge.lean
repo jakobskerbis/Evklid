@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-TEK-OS/eksperimentalne-in-opazovalne-naloge.md
-sha256: 3256401bffa41df11fd0e3583ade3ccedea71cf84c5f6ecde0a71029965e8d10
+sha256: 6bd76d73fab89596226084fda9d87ac5193714490b658281a2b6b446bda1afa9
 Model: izid poskusa z beloma praškoma je preslikava snovi v odziv iz tabele lekcije; sklepanje je iskanje vseh razporeditev štirih
 snovi na štiri oznake, ki se ujemajo z opažanji. Formula snovi je preslikava elementov v število atomov, `Urejena` pomeni enako
 atomov vsakega elementa na obeh straneh, `Ohranitev` isto za porabljene in nastale množine (mol). Molski masi
 M(CO₂) = 44,01 g/mol in M(NaHCO₃) = 84,01 g/mol sta podatka lekcije. Izguba mase čaše je masa ogljikovega dioksida (predpostavka lekcije).
-Lekcija vmesne rezultate zaokroži in piše »=«; tu so dokazane meje na zapisana mesta.
+Za zaokrožene vmesne rezultate so dokazane meje na zapisana mesta.
 Ni v Leanu: kaj je opažanje in kaj sklep, odzivi snovi in dokazne reakcije (izkustvo), varnostni znaki in pravila, zgodba o zlatu,
 analogija z bankovcem, raztapljanje CO₂ v kisu, da reakcije potečejo.
 -/
@@ -169,7 +169,7 @@ example := primer3_izguba 152 150.9 1.1 (by norm_num)
 
 /-- Primer 3, korak 3: 2,20 g CO₂ je (zaokroženo) 0,0500 mol.
 trditev: KEM-TEK-OS/eksperimentalne-in-opazovalne-naloge#primer3-co2
-besedilo: »$n(\mathrm{CO_2}) = \dfrac{2{,}20\,\mathrm{g}}{44{,}01\,\mathrm{g/mol}} = 0{,}0500\,\mathrm{mol}$« -/
+besedilo: »$n(\mathrm{CO_2}) = \dfrac{2{,}20\,\mathrm{g}}{44{,}01\,\mathrm{g/mol}} \approx 0{,}0500\,\mathrm{mol}$« -/
 theorem primer3_co2 (f : ℝ) (h : f * 44.01 = 2.20) : f = 2.20 / 44.01 ∧ |f - 0.0500| < 0.00005 := by
   have h1 : f = 2.20 / 44.01 := by rw [eq_div_iff (by norm_num), h]
   exact ⟨h1, by rw [h1, abs_lt]; constructor <;> norm_num⟩
@@ -190,7 +190,7 @@ example := primer3_razmerje (2.20 / 44.01) (2.20 / 44.01) (2.20 / 44.01) (2.20 /
 
 /-- Primer 3, korak 5: masa sode je (zaokroženo) 4,20 g, iz zaokrožene in iz natančne množine.
 trditev: KEM-TEK-OS/eksperimentalne-in-opazovalne-naloge#primer3-soda
-besedilo: »$m(\mathrm{NaHCO_3}) = 0{,}0500\,\mathrm{mol} \cdot 84{,}01\,\mathrm{g/mol} = 4{,}20\,\mathrm{g}$« -/
+besedilo: »$m(\mathrm{NaHCO_3}) = 0{,}0500\,\mathrm{mol} \cdot 84{,}01\,\mathrm{g/mol} \approx 4{,}20\,\mathrm{g}$« -/
 theorem primer3_soda (a b c d f : ℝ) (h : Ohranitev [(a, NaHCO3), (b, CH3COOH)] [(c, CH3COONa), (d, H2O), (f, CO2)])
     (hf : f * 44.01 = 2.20) : |0.0500 * 84.01 - (4.20 : ℝ)| < 0.005 ∧ |a * 84.01 - 4.20| < 0.005 := by
   rw [(primer3_razmerje a b c d f h hf).1, (primer3_co2 f hf).1]
@@ -201,7 +201,7 @@ example := primer3_soda (2.20 / 44.01) (2.20 / 44.01) (2.20 / 44.01) (2.20 / 44.
 
 /-- Primer 3, odgovor: 84,0 % sode, 16,0 % primesi; zanje plačaš 0,16 · 1,20 € = 0,192 €, zaokroženo 19 centov.
 trditev: KEM-TEK-OS/eksperimentalne-in-opazovalne-naloge#primer3-odgovor
-besedilo: »$w = \dfrac{4{,}20\,\mathrm{g}}{5{,}00\,\mathrm{g}} = 0{,}840$, torej $84{,}0\,\%$ sode. Primesi je $16{,}0\,\%$, zanje plačaš $0{,}16 \cdot 1{,}20\,\mathrm{€} = 0{,}19\,\mathrm{€}$, torej $19$ centov.« -/
+besedilo: »$w = \dfrac{4{,}20\,\mathrm{g}}{5{,}00\,\mathrm{g}} = 0{,}840$, torej $84{,}0\,\%$ sode. Primesi je $16{,}0\,\%$, zanje plačaš $0{,}16 \cdot 1{,}20\,\mathrm{€} \approx 0{,}19\,\mathrm{€}$, torej $19$ centov.« -/
 theorem primer3_odgovor : (4.20 / 5.00 : ℝ) = 0.840 ∧ (0.840 : ℝ) = 84.0 / 100 ∧ (1 - 0.840 : ℝ) = 16.0 / 100 ∧
     |0.16 * 1.20 - (0.19 : ℝ)| < 0.005 ∧ |0.16 * 1.20 * 100 - (19 : ℝ)| < 0.5 := by
   refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩ <;> (rw [abs_lt]; constructor <;> norm_num)
@@ -251,7 +251,7 @@ theorem kviz4_obratno : |1.10 * 44.01 / 84.01 - (0.58 : ℝ)| < 0.005 ∧
 
 /-- Kviz 4: izguba 1,1 g CO₂ je (zaokroženo) 0,0250 mol, sode je enaka množina, to je 2,10 g.
 trditev: KEM-TEK-OS/eksperimentalne-in-opazovalne-naloge#kviz4
-besedilo: »Izguba mase je $152{,}0 - 150{,}9 = 1{,}1\,\mathrm{g}$ $\mathrm{CO_2}$, to je $0{,}0250\,\mathrm{mol}$. Množina sode je enaka, $0{,}0250 \cdot 84{,}01 = 2{,}10\,\mathrm{g}$.« -/
+besedilo: »Izguba mase je $152{,}0 - 150{,}9 = 1{,}1\,\mathrm{g}$ $\mathrm{CO_2}$, to je približno $0{,}0250\,\mathrm{mol}$. Množina sode je enaka, $0{,}0250 \cdot 84{,}01 \approx 2{,}10\,\mathrm{g}$.« -/
 theorem kviz4 (a b c d f : ℝ) (h : Ohranitev [(a, NaHCO3), (b, CH3COOH)] [(c, CH3COONa), (d, H2O), (f, CO2)])
     (hf : f * 44.01 = 152.0 - 150.9) : (152.0 - 150.9 : ℝ) = 1.1 ∧ |f - 0.0250| < 0.00005 ∧ a = f ∧
       |0.0250 * 84.01 - (2.10 : ℝ)| < 0.005 ∧ |a * 84.01 - 2.10| < 0.005 := by

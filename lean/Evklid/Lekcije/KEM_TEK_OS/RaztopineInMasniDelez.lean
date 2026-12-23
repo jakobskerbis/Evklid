@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-OS/raztopine-in-masni-delez.md
-sha256: 572397fc9da140ae46125a7e5284f69745ba38a6bf2967d2cd365adc2833e19f
+sha256: 6b5da2e3e61495cbfd64ced73dafa0a2d75ceed38b22d0142c55fc696df5c3d0
 Model: mase so realna števila v gramih, masni deleži števila (5 % = 5/100). Masa raztopine je vsota mase topljenca in vode,
 `delez t r = t / r` je masni delež, `zmes w₁ m₁ w₂ m₂` masni delež zmesi dveh raztopin (vsota topljencev, deljena z vsoto mas).
 Pri redčenju in izparevanju vode je masa topljenca ista pred spremembo in po njej (predpostavka iz lekcije). Molski masi galice
@@ -128,7 +128,7 @@ theorem povprecje (w₁ m₁ w₂ m₂ : ℝ) (h₁ : 0 < m₁) (h₂ : 0 < m₂
 /-- 100 g z 10 % in 100 g s 30 % da 40 g topljenca v 200 g, torej 20 %. Pri enakih masah je delež zmesi povprečje, pri
 različnih masah (in različnih deležih) ni.
 trditev: KEM-TEK-OS/raztopine-in-masni-delez#mesanje-primer
-besedilo: »Primer: $100\,\mathrm{g}$ raztopine z $10\,\%$ in $100\,\mathrm{g}$ raztopine s $30\,\%$ imata skupaj $10\,\mathrm{g} + 30\,\mathrm{g} = 40\,\mathrm{g}$ topljenca v $200\,\mathrm{g}$, torej $20\,\%$. Pri enakih masah dobimo povprečje. Pri različnih masah ne.« -/
+besedilo: »Primer: $100\,\mathrm{g}$ raztopine z $10\,\%$ in $100\,\mathrm{g}$ raztopine s $30\,\%$ imata skupaj $10\,\mathrm{g} + 30\,\mathrm{g} = 40\,\mathrm{g}$ topljenca v $200\,\mathrm{g}$, torej $20\,\%$. Pri enakih masah dobimo povprečje. Pri različnih masah in različnih deležih ne.« -/
 theorem mesanje_primer : (0.1 : ℝ) * 100 + 0.3 * 100 = 10 + 30 ∧ (10 + 30 : ℝ) = 40 ∧ (100 + 100 : ℝ) = 200 ∧
     zmes 0.1 100 0.3 100 = 20 / 100 ∧
     (∀ w₁ w₂ m : ℝ, 0 < m → zmes w₁ m w₂ m = (w₁ + w₂) / 2) ∧
@@ -235,19 +235,17 @@ besedilo: »V odstotkih: $0{,}009 = 0{,}9\,\%$.« -/
 theorem primer1_odstotki : delez 4.5 (4.5 + 495.5) = 0.009 ∧ (0.009 : ℝ) = 0.9 / 100 := by
   norm_num [delez]
 
-/-- Primer 2, obrazec: iz `w₁ m₁ = w₂ m₂` izrazimo maso po redčenju, dolita voda je `m₂ - m₁` in je pri `w₂ < w₁` pozitivna.
+/-- Primer 2, obrazec: masa topljenca `t` je pred redčenjem in po njem ista, zato je `w₁ m₁ = w₂ m₂`; od tod izrazimo maso po redčenju, dolita voda je `m₂ - m₁` in je pri `w₂ < w₁` pozitivna.
 trditev: KEM-TEK-OS/raztopine-in-masni-delez#primer2-obrazec
 besedilo: »$w_1 \cdot m_1 = w_2 \cdot m_2$; dolita voda je $m_2 - m_1$« -/
-theorem primer2_obrazec (m₁ m₂ v w₁ w₂ : ℝ) (h₁ : 0 < m₁) (hw₂ : 0 < w₂) (hw : w₂ < w₁) (hm : m₂ = m₁ + v)
-    (h : w₁ = delez (w₂ * m₂) m₁) : w₁ * m₁ = w₂ * m₂ ∧ v = m₂ - m₁ ∧ m₂ = w₁ * m₁ / w₂ ∧ 0 < v := by
-  have h1 : w₂ * m₂ = w₁ * m₁ := (masni_delez w₁ _ m₁ h₁).1 h
-  refine ⟨h1.symm, by linarith, by rw [eq_div_iff hw₂.ne']; linarith, ?_⟩
-  by_contra hv
-  have : w₂ * m₂ < w₁ * m₁ := by nlinarith
-  linarith
+theorem primer2_obrazec (t m₁ m₂ v w₁ w₂ : ℝ) (h₁ : 0 < m₁) (h₂ : 0 < m₂) (hw₂ : 0 < w₂) (hw : w₂ < w₁) (hm : m₂ = m₁ + v)
+    (e₁ : w₁ = delez t m₁) (e₂ : w₂ = delez t m₂) : w₁ * m₁ = w₂ * m₂ ∧ v = m₂ - m₁ ∧ m₂ = w₁ * m₁ / w₂ ∧ 0 < v := by
+  have h := redcenje t m₁ m₂ w₁ w₂ h₁ h₂ e₁ e₂
+  refine ⟨h, by linarith, by rw [eq_div_iff hw₂.ne']; linarith, ?_⟩
+  nlinarith
 
-example := primer2_obrazec 200 800 600 0.06 0.015 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by norm_num [delez])
+example := primer2_obrazec 12 200 800 600 0.06 0.015 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num [delez]) (by norm_num [delez])
 
 /-- Primer 2, korak 1: v 200 g napitka s 6 % je 12 g soli.
 trditev: KEM-TEK-OS/raztopine-in-masni-delez#primer2-sol
@@ -396,7 +394,7 @@ theorem napaka_voda : delez 12 (12 + 228) ≠ 12 / 228 ∧ delez 12 (12 + 228) =
 /-- Napaka »povprečje odstotkov«: 100 g z 20 % in 300 g s 4 % da 8 % in ne 12 %; povprečje velja (pri različnih deležih) le pri
 enakih masah.
 trditev: KEM-TEK-OS/raztopine-in-masni-delez#napaka-povprecje
-besedilo: »**Povprečje odstotkov pri mešanju.** $100\,\mathrm{g}$ raztopine z $20\,\%$ in $300\,\mathrm{g}$ s $4\,\%$ ne dasta $12\,\%$. Povprečje velja le pri enakih masah. Seštej mase topljenca ($20\,\mathrm{g} + 12\,\mathrm{g}$) in deli s skupno maso ($400\,\mathrm{g}$): $8\,\%$.« -/
+besedilo: »**Povprečje odstotkov pri mešanju.** $100\,\mathrm{g}$ raztopine z $20\,\%$ in $300\,\mathrm{g}$ s $4\,\%$ ne dasta $12\,\%$. Povprečje pri različnih deležih velja le, če sta masi enaki. Seštej mase topljenca ($20\,\mathrm{g} + 12\,\mathrm{g}$) in deli s skupno maso ($400\,\mathrm{g}$): $8\,\%$.« -/
 theorem napaka_povprecje : (0.2 : ℝ) * 100 = 20 ∧ (0.04 : ℝ) * 300 = 12 ∧ (100 + 300 : ℝ) = 400 ∧
     zmes 0.2 100 0.04 300 = 8 / 100 ∧ zmes 0.2 100 0.04 300 ≠ 12 / 100 ∧
     ∀ w₁ m₁ w₂ m₂ : ℝ, 0 < m₁ → 0 < m₂ → w₁ ≠ w₂ → (zmes w₁ m₁ w₂ m₂ = (w₁ + w₂) / 2 ↔ m₁ = m₂) := by
@@ -531,7 +529,7 @@ example := kviz2 70 (by norm_num [delez])
 /-- Kviz 3: delež zmesi dveh različno koncentriranih raztopin je strogo med obema deležema in bližje deležu raztopine z
 večjo maso.
 trditev: KEM-TEK-OS/raztopine-in-masni-delez#kviz3
-besedilo: »$w = \dfrac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$ je vedno med $w_1$ in $w_2$, bližje tistemu z večjo maso.« -/
+besedilo: »$w = \dfrac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$ je pri različnih deležih vedno med $w_1$ in $w_2$, bližje tistemu z večjo maso.« -/
 theorem kviz3 (w₁ m₁ w₂ m₂ w : ℝ) (h₁ : 0 < m₁) (h₂ : 0 < m₂) (hw : w₁ ≠ w₂) (h : w * (m₁ + m₂) = w₁ * m₁ + w₂ * m₂) :
     w = (w₁ * m₁ + w₂ * m₂) / (m₁ + m₂) ∧ min w₁ w₂ < w ∧ w < max w₁ w₂ ∧
       (m₁ < m₂ → |w - w₂| < |w - w₁|) ∧ (m₂ < m₁ → |w - w₁| < |w - w₂|) := by

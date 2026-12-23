@@ -259,8 +259,7 @@ theorem primer1_naboj : (2 : ℤ) * (ion 3).naboj + 3 * oksid.naboj = 2 * 3 + 3 
 /-- Primer 1, odgovor: Al₂O₃ je edina formulska enota iz Al³⁺ in O²⁻.
 trditev: KEM-TEK-OS/kemijske-vezi-in-formule-spojin#primer1-odgovor
 besedilo: »Odgovor: aluminijev oksid ima formulo $\mathrm{Al_2O_3}$.« -/
-theorem primer1_odgovor : ∃! p : ℕ × ℕ, Enota (ion 3) oksid p.1 p.2 :=
-  ⟨(2, 3), (primer1_krizno 2 3).1.2 ⟨rfl, rfl⟩, fun p h => Prod.ext_iff.2 ((primer1_krizno p.1 p.2).1.1 h)⟩
+theorem primer1_odgovor : ∀ x y : ℕ, Enota (ion 3) oksid x y ↔ x = 2 ∧ y = 3 := fun x y => (primer1_krizno x y).1
 
 /-- Primer 2, obrazec: `v = 8 - z` je število elektronov, ki manjkajo do osem.
 trditev: KEM-TEK-OS/kemijske-vezi-in-formule-spojin#primer2-obrazec

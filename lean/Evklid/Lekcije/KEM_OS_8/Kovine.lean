@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/kovine.md
-sha256: c0c3d4c229c0a7a049f63eca69cb33b75d2b2db23d4e9373d7bd82465adc9e16
+sha256: 71432a6dd0a8fcc5a053c6ce92036d8586128a973061815eebe33a61bdf7217d
 Model: formula snovi pove število atomov vsakega elementa, enačba je urejena, ko se števila atomov ujemajo; koeficienti so naravna števila.
 Razporeditev elektronov po lupinah velja za prvih 20 elementov; atom kovine s številom zunanjih elektronov do 3 te odda. Ionska spojina je
 `Enota`: vsota nabojev 0 v najmanjšem celem razmerju. Gostote (g/cm³) in tališča (°C) so podatki tabel; »težja od vode« pomeni gostoto nad 1.
@@ -225,14 +225,15 @@ theorem primer1_enacba : Urejena [(2, K), (2, H2O)] [(2, KOH), (1, H2)] ∧
   · rintro ⟨k, rfl, rfl, rfl, rfl⟩ e
     cases e <;> simp [atomi, K, H2O, KOH, H2] <;> ring
 
-/-- Kovini 2. skupine (Mg, Ca) dasta ion 2+; v formulski enoti z anionom `a` je vsota nabojev 0.
+/-- Kovine 2. skupine (Be, Mg, Ca) dajo ion 2+; z anionom naboja `-q` je vsota nabojev 0 natanko pri 2x = qy, formulska enota je ena sama.
 trditev: KEM-OS-8/kovine#druga-ion
 besedilo: »Kovina 2. skupine tvori ion $2+$. V formuli ionske spojine je vsota nabojev $0$.« -/
-theorem druga_ion (a : ℤ) (x y : ℕ) (h : Enota 2 a x y) :
-    (skupina 12 = 2 ∧ nabojIona 12 = 2 ∧ skupina 20 = 2 ∧ nabojIona 20 = 2) ∧ (x : ℤ) * 2 + y * a = 0 :=
-  ⟨by decide, h.2.2.1⟩
+theorem druga_ion (q x y : ℕ) (hq : 0 < q) :
+    (∀ z ∈ [4, 12, 20], skupina z = 2 ∧ nabojIona z = 2) ∧ ((x : ℤ) * 2 + y * (-q) = 0 ↔ x * 2 = y * q) ∧
+      (Enota 2 (-q) x y ↔ x = q / Nat.gcd 2 q ∧ y = 2 / Nat.gcd 2 q) :=
+  ⟨by decide, by constructor <;> intro h <;> [skip; zify at h] <;> [zify; skip] <;> linarith, by simpa using krizno 2 q (by norm_num) hq x y⟩
 
-example := druga_ion (-1) 1 2 (by unfold Enota; decide)
+example := druga_ion 1 1 2 one_pos
 
 /-- Primer 2: kalcij odda dva zunanja elektrona, ion je 2+.
 trditev: KEM-OS-8/kovine#primer2-ion

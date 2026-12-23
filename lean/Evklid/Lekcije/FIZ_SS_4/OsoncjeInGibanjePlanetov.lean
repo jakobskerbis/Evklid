@@ -1,16 +1,15 @@
 /-
 vir: content/lessons/FIZ-SS-4/osoncje-in-gibanje-planetov.md
-sha256: bde4278221f8268036b58e9e1afc9736e0f19e59cb763e7410a8b876d74bac0f
+sha256: c409febe05728c79bf77f6e03d2c1a2a14ab93675a2f6d80416f045e32846776
 Model: količine so realna števila v osnovnih enotah SI (km = 1000 m, ura = 3600 s), razdalje planetov tudi v a.e. in časi v letih
 (tam sta to enoti razdalje in obhodnega časa Zemlje). `Krozenje G M m r v T`: telo z maso m kroži po krožnici s polmerom r okoli
 mase M; gravitacijska sila (Newtonov zakon) je centripetalna sila, obseg krožnice prevozi v času T. Iz tega je izpeljan tretji
 Keplerjev zakon za krožnice; za elipse (velika polos a namesto r) je privzet kot T²/a³ = K z istim K za vsa telesa okoli istega
 osrednjega telesa. Drugi zakon je izpeljan iz 2. Newtonovega zakona za poljubno silo proti Soncu v izhodišču (`Centralno`);
 ploščina, ki jo opiše daljica, je integral ½(x·v_y − y·v_x). Najbližja in najbolj oddaljena točka sta na veliki osi, hitrost je tam
-pravokotna na daljico. Kubni koren je potenca z eksponentom 1/3. »≈«, »približno«, »okoli« in enačaji pri zaokroženih vrednostih
-(1. in 2. naloga ter satelit) so meje napake polovice zadnjega zapisanega mesta.
+pravokotna na daljico. Kubni koren je potenca z eksponentom 1/3. »≈«, »približno«, »okoli« so meje napake polovice zadnjega zapisanega mesta.
 Ni v Leanu: da so tiri elipse (1. Keplerjev zakon iz gravitacije), tretji zakon za elipse iz gravitacije, časovno povprečje razdalje na elipsi,
-opis Osončja, meteoroidi, meteorji, kometi, letni časi, merjeni podatki (mase, razdalje, hitrosti Zemlje, natančna višina
+opis Osončja, meteoroidi, meteorji, kometi, letni časi, merjeni podatki (mase, razdalje, hitrosti Zemlje, dejanska višina
 35 790 km), pomanjšani model Sonca, drsalka, simulacije, risbe in zgodbe.
 -/
 module
@@ -187,7 +186,7 @@ example := centripetalna 0.1 0.5 2 (by norm_num) (by norm_num) 1
 /-- Elipsa z veliko polosjo a, malo polosjo b in goriščem (c, 0): razdalja točke tira od gorišča je a − c·cos φ, najmanjša a − c,
 največja a + c; povprečje najmanjše in največje je a (to pomeni »povprečna razdalja«).
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#velika-polos
-besedilo: »Polovica najdaljšega premera elipse je **velika polos** $a$. Za planet je to povprečna razdalja od Sonca« -/
+besedilo: »Polovica najdaljšega premera elipse je **velika polos** $a$. Za planet je to povprečje najmanjše in največje razdalje od Sonca« -/
 theorem velika_polos (a b c : ℝ) (hc : 0 ≤ c) (hca : c < a) (hb : b ^ 2 = a ^ 2 - c ^ 2) :
     (∀ φ, √((a * cos φ - c) ^ 2 + (b * sin φ) ^ 2) = a - c * cos φ) ∧ (∀ φ, a - c ≤ a - c * cos φ ∧ a - c * cos φ ≤ a + c) ∧
     ((a - c) + (a + c)) / 2 = a ∧ ((a - c) + (a + c)) = 2 * a := by
@@ -363,12 +362,12 @@ example := mars_1 8 4 1 1 (by norm_num) rfl rfl (by norm_num)
 
 /-- Primer 1, 2. korak: zaokroženo na tri decimalke (natančno 3,511808).
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#mars-2
-besedilo: »$a_\mathrm{M}^3 = 1{,}52^3 = 3{,}512$.« -/
+besedilo: »$a_\mathrm{M}^3 = 1{,}52^3 \approx 3{,}512$.« -/
 theorem mars_2 : |(1.52 : ℝ) ^ 3 - 3.512| < 0.0005 := by norm_num [abs_lt]
 
 /-- Primer 1, 3. korak: koren zaokrožene in nezaokrožene vrednosti, zaokroženo na tri decimalke.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#mars-3
-besedilo: »Iščemo $T$, ne $T^2$, zato korenimo: $T_\mathrm{M} = \sqrt{3{,}512} = 1{,}874$ leta.« -/
+besedilo: »Iščemo $T$, ne $T^2$, zato korenimo: $T_\mathrm{M} = \sqrt{3{,}512} \approx 1{,}874$ leta.« -/
 theorem mars_3 (T : ℝ) (hT : 0 < T) (zakon : T ^ 2 = 1.52 ^ 3) : |√3.512 - 1.874| < 0.0005 ∧ T = √(1.52 ^ 3) ∧
     |T - 1.874| < 0.0005 := by
   have e : T = √(1.52 ^ 3) := by rw [← zakon, sqrt_sq hT.le]
@@ -411,19 +410,19 @@ example := zemlja_obrazec 1 2 4 1 2 (by norm_num) (by norm_num) (by norm_num) (b
 
 /-- Primer 2, 1. korak: zaokroženo na štiri mesta (natančno 1,32733).
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#zemlja-1
-besedilo: »Števec: $G M = 6{,}67\cdot10^{-11} \cdot 1{,}99\cdot10^{30} = 1{,}327\cdot10^{20}\,\mathrm{m^3/s^2}$.« -/
+besedilo: »Števec: $G M = 6{,}67\cdot10^{-11} \cdot 1{,}99\cdot10^{30} \approx 1{,}327\cdot10^{20}\,\mathrm{m^3/s^2}$.« -/
 theorem zemlja_1 : G₀ * Ms = 6.67 / 10 ^ 11 * (1.99 * 10 ^ 30) ∧ |G₀ * Ms - 1.327 * 10 ^ 20| < 0.0005 * 10 ^ 20 := by
   norm_num [km, ura, G₀, Ms, Mz, Rz, ae, abs_lt]
 
 /-- Primer 2, 2. korak: zaokroženo na tri mesta.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#zemlja-2
-besedilo: »Delimo z razdaljo: $\dfrac{G M}{r} = \dfrac{1{,}327\cdot10^{20}}{1{,}50\cdot10^{11}} = 8{,}85\cdot10^{8}\,\mathrm{m^2/s^2}$.« -/
+besedilo: »Delimo z razdaljo: $\dfrac{G M}{r} = \dfrac{1{,}327\cdot10^{20}}{1{,}50\cdot10^{11}} \approx 8{,}85\cdot10^{8}\,\mathrm{m^2/s^2}$.« -/
 theorem zemlja_2 : |1.327 * 10 ^ 20 / (1.5 * 10 ^ 11) - (8.85 * 10 ^ 8 : ℝ)| < 0.005 * 10 ^ 8 ∧
     |G₀ * Ms / ae - 8.85 * 10 ^ 8| < 0.005 * 10 ^ 8 := by norm_num [km, ura, G₀, Ms, Mz, Rz, ae, abs_lt]
 
 /-- Primer 2, 3. korak: zaokroženo na tri mesta; tudi iz nezaokroženih podatkov.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#zemlja-3
-besedilo: »Korenimo: $v = \sqrt{8{,}85\cdot10^{8}} = 2{,}97\cdot10^{4}\,\mathrm{m/s}$.« -/
+besedilo: »Korenimo: $v = \sqrt{8{,}85\cdot10^{8}} \approx 2{,}97\cdot10^{4}\,\mathrm{m/s}$.« -/
 theorem zemlja_3 : |√(8.85 * 10 ^ 8) - (2.97 * 10 ^ 4 : ℝ)| < 0.005 * 10 ^ 4 ∧
     |√(G₀ * Ms / ae) - 2.97 * 10 ^ 4| < 0.005 * 10 ^ 4 := by
   have k := koren (8.85 * 10 ^ 8) 29740 29749 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -485,17 +484,17 @@ theorem r3 : 7.5295 * 10 ^ 22 < G₀ * Mz * (24 * ura) ^ 2 / (4 * π ^ 2) ∧
 
 /-- Primer 3, 1. korak: zaokroženo na štiri mesta.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#satelit-1
-besedilo: »$G M_\mathrm{Z} = 3{,}982\cdot10^{14}\,\mathrm{m^3/s^2}$.« -/
+besedilo: »$G M_\mathrm{Z} \approx 3{,}982\cdot10^{14}\,\mathrm{m^3/s^2}$.« -/
 theorem satelit_1 : |G₀ * Mz - 3.982 * 10 ^ 14| < 0.0005 * 10 ^ 14 := by norm_num [km, ura, G₀, Ms, Mz, Rz, ae, abs_lt]
 
 /-- Primer 3, 2. korak: zaokroženo na štiri mesta.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#satelit-2
-besedilo: »$T^2 = 86\,400^2 = 7{,}465\cdot10^{9}\,\mathrm{s^2}$.« -/
+besedilo: »$T^2 = 86\,400^2 \approx 7{,}465\cdot10^{9}\,\mathrm{s^2}$.« -/
 theorem satelit_2 : 24 * ura = 86400 ∧ |(24 * ura) ^ 2 - 7.465 * 10 ^ 9| < 0.0005 * 10 ^ 9 := by norm_num [km, ura, G₀, Ms, Mz, Rz, ae, abs_lt]
 
 /-- Primer 3, 3. korak: zaokroženo na štiri oziroma tri mesta.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#satelit-3
-besedilo: »V imenovalcu je $4\pi^2 = 39{,}48$, zato $r^3 = \dfrac{3{,}982\cdot10^{14} \cdot 7{,}465\cdot10^{9}}{39{,}48} = 7{,}53\cdot10^{22}\,\mathrm{m^3}$.« -/
+besedilo: »V imenovalcu je $4\pi^2 \approx 39{,}48$, zato $r^3 = \dfrac{3{,}982\cdot10^{14} \cdot 7{,}465\cdot10^{9}}{39{,}48} \approx 7{,}53\cdot10^{22}\,\mathrm{m^3}$.« -/
 theorem satelit_3 : |4 * π ^ 2 - 39.48| < 0.005 ∧
     |3.982 * 10 ^ 14 * (7.465 * 10 ^ 9) / 39.48 - (7.53 * 10 ^ 22 : ℝ)| < 0.005 * 10 ^ 22 ∧
     |G₀ * Mz * (24 * ura) ^ 2 / (4 * π ^ 2) - 7.53 * 10 ^ 22| < 0.005 * 10 ^ 22 := by
@@ -505,7 +504,7 @@ theorem satelit_3 : |4 * π ^ 2 - 39.48| < 0.005 ∧
 
 /-- Primer 3, 4. korak: kubni koren, zaokrožen na štiri mesta.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#satelit-4
-besedilo: »Kubni koren: $r = \sqrt[3]{7{,}53\cdot10^{22}} = 4{,}223\cdot10^{7}\,\mathrm{m}$, torej $42\,230\,\mathrm{km}$« -/
+besedilo: »Kubni koren: $r = \sqrt[3]{7{,}53\cdot10^{22}} \approx 4{,}223\cdot10^{7}\,\mathrm{m}$, torej $42\,230\,\mathrm{km}$« -/
 theorem satelit_4 : |(7.53 * 10 ^ 22 : ℝ) ^ (1 / 3 : ℝ) - 4.223 * 10 ^ 7| < 0.0005 * 10 ^ 7 ∧ 4.223 * 10 ^ 7 = 42230 * km := by
   have h₀ : (0 : ℝ) ≤ (7.53 * 10 ^ 22 : ℝ) ^ (1 / 3 : ℝ) := by positivity
   have e := (kubni _ (7.53 * 10 ^ 22) h₀ (by norm_num)).mpr rfl
@@ -587,7 +586,7 @@ theorem pol23 : 0.6299 < (0.5 : ℝ) ^ (2 / 3 : ℝ) ∧ (0.5 : ℝ) ^ (2 / 3 : 
 
 /-- Primer 4, 2. korak: zaokroženo na tri decimalke.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#gps-2
-besedilo: »$(0{,}5)^{2/3} = 0{,}630$.« -/
+besedilo: »$(0{,}5)^{2/3} \approx 0{,}630$.« -/
 theorem gps_2 : |(0.5 : ℝ) ^ (2 / 3 : ℝ) - 0.630| < 0.0005 := by
   rw [abs_lt]; constructor <;> linarith [pol23.1, pol23.2]
 
@@ -728,7 +727,7 @@ example := povzetek_gravitacija 1 1 1 5 1 _ _ _ _ (krog_je 1 1 1 1 (by norm_num)
 /-- Sateliti Zemlje: višji tir je počasnejši, T raste hitreje kot r; podatki tabele (km, h: ISS, GPS, TV, Luna) dajo na 1,5 %
 enake količnike T²/r³.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#tabela-sateliti
-besedilo: »Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni čas raste hitreje kot razdalja. Za vse štiri je količnik $T^2/r^3$ enak, ker vse drži ista Zemlja.« -/
+besedilo: »Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni čas raste hitreje kot razdalja. Za vse štiri je količnik $T^2/r^3$ približno enak, ker vse drži ista Zemlja.« -/
 theorem tabela_sateliti (G M m₁ m₂ r₁ r₂ v₁ v₂ T₁ T₂ : ℝ) (K₁ : Krozenje G M m₁ r₁ v₁ T₁) (K₂ : Krozenje G M m₂ r₂ v₂ T₂)
     (h : r₁ < r₂) : 2 * π * r₁ < 2 * π * r₂ ∧ v₂ < v₁ ∧ T₁ / r₁ < T₂ / r₂ ∧ T₁ ^ 2 / r₁ ^ 3 = T₂ ^ 2 / r₂ ^ 3 ∧
     ∀ p ∈ ([(6770, 92 / 60), (26600, 12), (42200, 24), (384000, 27.3 * 24)] : List (ℝ × ℝ)),
@@ -790,13 +789,15 @@ theorem kviz_satelita (G M r v₁ v₂ T₁ T₂ : ℝ) (K₁ : Krozenje G M 500
 example := kviz_satelita _ _ _ _ _ _ _ (krog_je 1 1 500 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
   (krog_je 1 1 5000 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
-/-- Kviz 5: sorazmerni čas T = a = 5,2 (≈ 5) ne izpolni T² = a³.
+/-- Kviz 5: sorazmerni čas T = a = 5,2 (≈ 5) ne izpolni T² = a³; T = a (v letih in a.e.) ga izpolni le pri a = 1.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#jupiter-5
 besedilo: »To bi veljalo, če bi bil obhodni čas sorazmeren z razdaljo. Velja $T^2 = a^3$.« -/
-theorem jupiter_5 : |(5.2 : ℝ) - 5| < 0.5 ∧ (5.2 : ℝ) ^ 2 ≠ 5.2 ^ 3 ∧ ∀ c T a : ℝ, T ^ 2 = a ^ 3 → (c * T) ^ 2 = c ^ 2 * a ^ 3 := by
-  refine ⟨by norm_num [abs_lt], by norm_num, fun c T a h => by rw [mul_pow, h]⟩
+theorem jupiter_5 : |(5.2 : ℝ) - 5| < 0.5 ∧ (5.2 : ℝ) ^ 2 ≠ 5.2 ^ 3 ∧ ∀ a : ℝ, 0 < a → a ≠ 1 → a ^ 2 ≠ a ^ 3 := by
+  refine ⟨by norm_num [abs_lt], by norm_num, fun a h0 h1 h => h1 ?_⟩
+  have h2 : a ^ 2 * a = a ^ 2 * 1 := by linarith [pow_succ a 2]
+  exact mul_left_cancel₀ (by positivity) h2
 
-example := jupiter_5.2.2 2 8 4 (by norm_num)
+example := jupiter_5.2.2 5.2 (by norm_num) (by norm_num)
 
 /-- Kviz 5: a² = 27,04 ≈ 27 ne izpolni T² = a³.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#jupiter-27
@@ -818,7 +819,7 @@ example := jupiter_140 (√(5.2 ^ 3)) (sq_sqrt (by norm_num))
 
 /-- Kviz 5, izid: 5,2³ = 140,608 (v lekciji zaokroženo na 140,6).
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#jupiter
-besedilo: »$T = \sqrt{5{,}2^3} = \sqrt{140{,}6} \approx 11{,}9$ leta, torej okoli $12$ let.« -/
+besedilo: »$T = \sqrt{5{,}2^3} \approx \sqrt{140{,}6} \approx 11{,}9$ leta, torej okoli $12$ let.« -/
 theorem jupiter (T : ℝ) (hT : 0 < T) (zakon : T ^ 2 = 5.2 ^ 3) : T = √(5.2 ^ 3) ∧ |(5.2 : ℝ) ^ 3 - 140.6| < 0.05 ∧
     |√140.6 - 11.9| < 0.05 ∧ |T - 11.9| < 0.05 ∧ |T - 12| < 0.5 := by
   have k := koren 140.6 11.857 11.858 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -901,7 +902,7 @@ example := saturn_543 ((29.5 ^ 2) ^ (1 / 3 : ℝ)) (by positivity) ((kubni _ _ (
 
 /-- Kviz 7, izid: 29,5² = 870,25 (v lekciji zaokroženo na 870).
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#saturn
-besedilo: »$a = \sqrt[3]{T^2} = \sqrt[3]{29{,}5^2} = \sqrt[3]{870} \approx 9{,}55\,\mathrm{a.e.}$« -/
+besedilo: »$a = \sqrt[3]{T^2} = \sqrt[3]{29{,}5^2} \approx \sqrt[3]{870} \approx 9{,}55\,\mathrm{a.e.}$« -/
 theorem saturn (a : ℝ) (ha : 0 ≤ a) (zakon : a ^ 3 = 29.5 ^ 2) : a = (29.5 ^ 2) ^ (1 / 3 : ℝ) ∧ |(29.5 : ℝ) ^ 2 - 870| < 0.5 ∧
     |(870 : ℝ) ^ (1 / 3 : ℝ) - 9.55| < 0.005 ∧ |a - 9.55| < 0.005 := by
   have k := kub a 9.547 9.548 ha (by norm_num) (by rw [zakon]; norm_num) (by rw [zakon]; norm_num)

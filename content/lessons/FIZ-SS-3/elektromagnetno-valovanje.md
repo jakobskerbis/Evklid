@@ -242,7 +242,7 @@ Elektromagnetno valovanje te obkroža ves dan, le z različnimi valovnimi dolži
 = 12,2 cm | 0,1
 ~ 0,122 | To je rezultat v metrih. Pretvori ga v centimetre.
 ~ 8,17 | Formulo si obrnil: $\lambda = \dfrac{c}{\nu}$, ne $\dfrac{\nu}{c}$.
-> $\lambda = \dfrac{c}{\nu} = \dfrac{3{,}00\cdot10^{8}\,\mathrm{m/s}}{2{,}45\cdot10^{9}\,\mathrm{Hz}} = 0{,}122\,\mathrm{m} = 12{,}2\,\mathrm{cm}$.
+> $\lambda = \dfrac{c}{\nu} = \dfrac{3{,}00\cdot10^{8}\,\mathrm{m/s}}{2{,}45\cdot10^{9}\,\mathrm{Hz}} \approx 0{,}122\,\mathrm{m} = 12{,}2\,\mathrm{cm}$.
 
 ? Radar na letališču pošlje kratek sunek valovanja. Odboj od letala se vrne po $0{,}20\,\mathrm{ms}$. Kako daleč je letalo? Rezultat vpiši v kilometrih.
 = 30 km | 0,1

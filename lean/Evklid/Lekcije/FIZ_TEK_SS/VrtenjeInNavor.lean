@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/vrtenje-in-navor.md
-sha256: 46d57a0b93353c260061273b4acec787a44ef3810c0f531a35c6873df840359e
+sha256: dbe6658e1ce1c9fb6981f2f1e7d3f44e5bacc02f2a6a9a720cb7511f4be9e7e9
 Model: količine so realna števila v osnovnih enotah SI (m, kg, s, N, N·m, kg·m²); cm je faktor `cm`, stopinje `st x` = x·π/180.
 Vrtenje v ravnini: os O in prijemališče P sta točki, sila vektor; navor `nav O P F` = (P − O) × F, pozitiven v nasprotni smeri
 urnega kazalca. Ročica (`Rocica P F d`) je najmanjša razdalja od osi (izhodišča) do točke na nosilki P + tF. Togo telo je v ravnovesju, ko
 sta vsoti sil in navorov nič (to je predpostavka); `Drog`, `Vzvod`, `Kontrabas` so ti pogoji za naloge. Vztrajnostni moment je vsota m r²
 oziroma integral po masi homogenega telesa (`Jobroc`, `Jdisk`, `Jkrogla`, `Jpalica`). M = Jα sledi iz 2. Newtonovega zakona za koščke.
 `Kotali`: 2. Newtonov zakon za kotaljenje brez spodrsavanja po klancu. Lepenje: F_l ≤ k_l N_t. Zaokrožene vrednosti so meje na
-zapisana mesta (tudi kjer lekcija piše »=«).
+zapisana mesta.
 Ni v Leanu: da pogoja ravnovesja res zadoščata za mirovanje telesa, enota in dogovor o predznaku, opisi (klavir, ključ, mobil
 v vetru), izkušnje s tamburinom, risbe, simulaciji, navodila za reševanje.
 -/
@@ -466,8 +466,8 @@ trditev: FIZ-TEK-SS/vrtenje-in-navor#primer2-navora
 besedilo: »Navora tež: $88{,}29 \cdot 0{,}30 \approx 26{,}49\,\mathrm{N\,m}$ in $29{,}43 \cdot 0{,}60 \approx 17{,}66\,\mathrm{N\,m}$, skupaj $26{,}49 + 17{,}66 = 44{,}15\,\mathrm{N\,m}$.« -/
 theorem primer2_navora : nav (0, 0) (0.30, 0) (0, -88.29) = -(88.29 * 0.30) ∧ |(88.29 * 0.30 : ℝ) - 26.49| < 0.005 ∧
     nav (0, 0) (0.60, 0) (0, -29.43) = -(29.43 * 0.60) ∧ |(29.43 * 0.60 : ℝ) - 17.66| < 0.005 ∧
-    (26.49 + 17.66 : ℝ) = 44.15 ∧ |(88.29 * 0.30 + 29.43 * 0.60 : ℝ) - 44.15| < 0.01 := by
-  simp only [nav, abs_lt]; norm_num
+    (26.49 + 17.66 : ℝ) = 44.15 ∧ |(88.29 * 0.30 + 29.43 * 0.60 : ℝ) - 44.15| ≤ 0.005 := by
+  simp only [nav, abs_lt, abs_le]; norm_num
 
 /-- pomozno -/
 theorem gong (FL FD : ℝ) : Drog 9.0 3.0 1.20 0.30 9.81 FL FD ↔ FL = 80.9325 ∧ FD = 36.7875 := by
@@ -699,14 +699,15 @@ theorem primer3_pogoj (Ns Nt Fl k : ℝ) (h : Kontrabas 10 1.8 9.81 (st 70) Ns N
 
 example := primer3_pogoj _ _ _ 1 (kb_zgled 10 1.8 9.81 (st 70) kot70.1 kot70.2)
 
-/-- Primer 3, odgovor: najmanjši koeficient je 1/(2 tan β) (na stotinko 0,18 pri 70°) za vsako dolžino L; večji β da manjšega.
+/-- Primer 3, odgovor: najmanjši koeficient je 1/(2 tan β) (pri 70° na stotinko 0,18, na tisočinko 0,182) za vsako dolžino L; večji β da manjšega.
 trditev: FIZ-TEK-SS/vrtenje-in-navor#primer3-odgovor
-besedilo: »Odgovor: koeficient lepenja mora biti vsaj $0{,}18$. Dolžina kontrabasa ne vpliva. Bolj pokončen kontrabas (večji $\beta$) potrebuje še manj lepenja.« -/
+besedilo: »Odgovor: koeficient lepenja mora biti vsaj približno $0{,}18$ (natančneje $0{,}182$). Dolžina kontrabasa ne vpliva. Bolj pokončen kontrabas (večji $\beta$) potrebuje še manj lepenja.« -/
 theorem primer3_odgovor (m g : ℝ) (hm : 0 < m) (hg : 0 < g) :
     (∀ L b Ns Nt Fl : ℝ, 0 < L → 0 < b → b < π / 2 → Kontrabas m L g b Ns Nt Fl →
       IsLeast {k | Fl ≤ k * Nt} (1 / (2 * tan b))) ∧ |1 / (2 * tan (st 70)) - 0.18| < 0.005 ∧
+      |1 / (2 * tan (st 70)) - 0.182| < 0.0005 ∧
       ∀ b b' : ℝ, 0 < b → b < b' → b' < π / 2 → 1 / (2 * tan b') < 1 / (2 * tan b) := by
-  refine ⟨fun L b Ns Nt Fl hL h0 h1 h => ?_, ?_, fun b b' h0 h1 h2 => ?_⟩
+  refine ⟨fun L b Ns Nt Fl hL h0 h1 h => ?_, ?_, ?_, fun b b' h0 h1 h2 => ?_⟩
   · obtain ⟨-, h2, h3⟩ := kb_navor h
     have h4 := kb_sila hL h0 h1 h
     have hG : 0 < m * g := by positivity
@@ -718,13 +719,17 @@ theorem primer3_odgovor (m g : ℝ) (hm : 0 < m) (hg : 0 < g) :
     have ht : 0 < 2 * tan (st 70) := by linarith [t.1]
     rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ ht, div_lt_iff₀ ht]
     constructor <;> linarith [t.1, t.2]
+  · have t := tan70
+    have ht : 0 < 2 * tan (st 70) := by linarith [t.1]
+    rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ ht, div_lt_iff₀ ht]
+    constructor <;> linarith [t.1, t.2]
   · have h3 := tan_pos_of_pos_of_lt_pi_div_two h0 (h1.trans h2)
     have h4 := tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith [pi_pos]) h2 h1
     gcongr
 
 example := (primer3_odgovor 10 9.81 (by norm_num) (by norm_num)).1 1.8 _ _ _ _ (by norm_num) kot70.1 kot70.2
   (kb_zgled 10 1.8 9.81 (st 70) kot70.1 kot70.2)
-example := (primer3_odgovor 10 9.81 (by norm_num) (by norm_num)).2.2 (π / 4) (π / 3) (by positivity)
+example := (primer3_odgovor 10 9.81 (by norm_num) (by norm_num)).2.2.2 (π / 4) (π / 3) (by positivity)
   (by linarith [pi_pos]) (by linarith [pi_pos])
 
 /-! ## Primer 4: gramofon -/
@@ -879,7 +884,7 @@ example := napaka_masa {0} (fun _ : ℕ => 2) (fun _ => 3) 18 (fun al => by rw [
 
 /-- Pogosta napaka 5: kroglici na krajiščih palice dolžine L (os v sredini) sta L/2 od osi: J = 2 m (L/2)², ne 2 m L².
 trditev: FIZ-TEK-SS/vrtenje-in-navor#napaka-dolzina
-besedilo: »Vstaviti moraš razdaljo od osi in jo kvadrirati. Pri palici, ki se vrti okoli sredine, je to polovica njene dolžine.« -/
+besedilo: »Vstaviti moraš razdaljo od osi in jo kvadrirati. Pri kroglicah na krajiščih palice, ki se vrti okoli sredine, je to polovica dolžine palice.« -/
 theorem napaka_dolzina (m L : ℝ) (hm : 0 < m) (hL : 0 < L) : ∑ i : Fin 2, m * |![-(L / 2), L / 2] i| ^ 2 = 2 * m * (L / 2) ^ 2 ∧
     |-(L / 2)| = L / 2 ∧ 2 * m * (L / 2) ^ 2 ≠ 2 * m * L ^ 2 := by
   refine ⟨by simp [Fin.sum_univ_two]; ring, by rw [abs_neg, abs_of_pos (by positivity)], fun h => ?_⟩

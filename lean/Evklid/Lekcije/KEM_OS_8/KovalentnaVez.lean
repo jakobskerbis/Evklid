@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/kovalentna-vez.md
-sha256: 7f120c4744385dc7dbac45df2bc8cf333f35d3099aee876475ee90ba8bd5dd58
+sha256: 69076325d96bedabf0e3ba28b3cf129d74f6202150c8379846578fa17843e25b
 Model: atom v molekuli ima `z` zunanjih elektronov, `b` veznih parov (vsaka črtica je en par, dvojna vez šteje 2, trojna 3) in `l` neveznih
 parov. V vsak vezni par prispeva en svoj elektron, v nevezni par dva: `z = b + 2 l`. Ob atomu preštejemo oba elektrona vsakega para:
 `2 b + 2 l`. `Poln c z b l` pomeni, da jih je natanko `c` (8, pri vodiku 2). Iz tega sledi `b = 8 - z` (dokazano; velja za 4 ≤ z ≤ 8, kar

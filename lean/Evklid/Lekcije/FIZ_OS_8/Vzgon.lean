@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/vzgon.md
-sha256: 31a39c518b2221bbc210ac6d114ffa78dffd9778fed9f5cd8d0c512c1de41699
+sha256: 4b3e39d561f028452c825ea1dc23f332561ec064af499efe7bc0f17dee4e3c3a
 Model: količine so realna števila v osnovnih enotah SI, enota je faktor (m = N = kg = 1, cm = m/100, dm = m/10, L = dm³,
 gram = kg/1000, Pa = N/m²), g₀ = 9,81 N/kg. Tlak vode v globini h je ρ·g·h (lekcija o tlaku), sila na ploskev je p·S.
 Za pokončno prizmo (kocko) je vzgon razlika sil na spodnjo in zgornjo ploskev in Arhimedov zakon je iz tega izpeljan; za
@@ -274,17 +274,18 @@ theorem plocevinka_5 (M : ℝ) : (M * g₀ ≤ vzgon 1000 g₀ (360 * cm ^ 3) �
   norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀, vzgon]
   constructor <;> intro h <;> linarith
 
-/-- Primer 3, odgovor: 370 g potone, do 360 g ne potone; za več kot 10 g lažja od 370 g splava.
+/-- Primer 3, odgovor: 370 g potone, splava natanko pri masi pod 360 g (pri 360 g lebdi); za več kot 10 g lažja od 370 g splava.
 trditev: FIZ-OS-8/vzgon#plocevinka-6
-besedilo: »Odgovor: navadna kola potone. Pločevinka z maso do $360\,\mathrm{g}$ bi plavala; dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.« -/
+besedilo: »Odgovor: navadna kola potone. Pločevinka z maso pod $360\,\mathrm{g}$ bi plavala; dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.« -/
 theorem plocevinka_6 : vzgon 1000 g₀ (360 * cm ^ 3) < 370 * gram * g₀ ∧
-    (∀ M : ℝ, M ≤ 360 * gram → M * g₀ ≤ vzgon 1000 g₀ (360 * cm ^ 3)) ∧
+    (∀ M : ℝ, M * g₀ < vzgon 1000 g₀ (360 * cm ^ 3) ↔ M < 360 * gram) ∧
+    360 * gram * g₀ = vzgon 1000 g₀ (360 * cm ^ 3) ∧
     ∀ d : ℝ, 10 * gram < d → (370 * gram - d) * g₀ < vzgon 1000 g₀ (360 * cm ^ 3) := by
   norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀, vzgon]
-  constructor <;> intro M h <;> linarith
+  exact ⟨fun M => ⟨fun h => by linarith, fun h => by linarith⟩, fun d h => by linarith⟩
 
-example := plocevinka_6.2.1 0.35 (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
-example := plocevinka_6.2.2 0.03 (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
+example := (plocevinka_6.2.1 0.35).mpr (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
+example := plocevinka_6.2.2.2 0.03 (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
 
 /-! ## Primer 4: jajce -/
 
@@ -429,7 +430,7 @@ example := gugalnica_plava 0.5 1000 9.81 0.0005 (by norm_num)
 
 /-- Morje proti jezeru: pri isti prostornini da gostejša tekočina večji vzgon.
 trditev: FIZ-OS-8/vzgon#morje
-besedilo: »Slana voda je gostejša, zato je vzgon pri isti potopljeni prostornini večji. V Mrtvem morju človek leži na vodi kot na blazini.« -/
+besedilo: »Slana voda je gostejša, zato je vzgon pri isti potopljeni prostornini večji.« -/
 theorem morje (ρ₁ ρ₂ g V : ℝ) (hg : 0 < g) (hV : 0 < V) : ρ₁ < ρ₂ ↔ vzgon ρ₁ g V < vzgon ρ₂ g V := by
   unfold vzgon
   rw [mul_lt_mul_iff_left₀ hg, mul_lt_mul_iff_left₀ hV]
@@ -457,7 +458,7 @@ example := vrstni_red 900 1000 9.81 0.001 (by norm_num) (by norm_num) (by norm_n
 
 /-- Kviz 2: vzgon na 1 L v slani vodi, vodi in olju, na dve decimalki.
 trditev: FIZ-OS-8/vzgon#tri-tekocine
-besedilo: »Prostornina je ista, zato odloča $\rho_t$: $10{,}79\,\mathrm{N}$ v slani vodi, $9{,}81\,\mathrm{N}$ v vodi, $8{,}83\,\mathrm{N}$ v olju.« -/
+besedilo: »Prostornina je ista, zato odloča $\rho_t$: približno $10{,}79\,\mathrm{N}$ v slani vodi, $9{,}81\,\mathrm{N}$ v vodi, približno $8{,}83\,\mathrm{N}$ v olju.« -/
 theorem tri_tekocine : |vzgon 1100 g₀ (1 * L) - 10.79 * N| < 0.005 * N ∧ vzgon 1000 g₀ (1 * L) = 9.81 * N ∧
     |vzgon 900 g₀ (1 * L) - 8.83 * N| < 0.005 * N ∧
     vzgon 900 g₀ (1 * L) < vzgon 1000 g₀ (1 * L) ∧ vzgon 1000 g₀ (1 * L) < vzgon 1100 g₀ (1 * L) := by
@@ -516,7 +517,7 @@ theorem rezultanta_smer : 1.5 * kg * g₀ < vzgon 1000 g₀ (2 * dm ^ 3) ∧ 0 <
 
 /-- Kviz 5, izid: teža 14,715 N je točno na polovici zadnjega mesta, razlika je natančno 4,905 N, na eno decimalko 4,9 N.
 trditev: FIZ-OS-8/vzgon#rezultanta
-besedilo: »$F_{vz} = 1000 \cdot 9{,}81 \cdot 0{,}002 = 19{,}62\,\mathrm{N}$, $F_g = 1{,}5 \cdot 9{,}81 \approx 14{,}72\,\mathrm{N}$. Razlika $4{,}9\,\mathrm{N}$ kaže navzgor, zato telo splava.« -/
+besedilo: »$F_{vz} = 1000 \cdot 9{,}81 \cdot 0{,}002 = 19{,}62\,\mathrm{N}$, $F_g = 1{,}5 \cdot 9{,}81 \approx 14{,}72\,\mathrm{N}$. Razlika, približno $4{,}9\,\mathrm{N}$, kaže navzgor, zato telo splava.« -/
 theorem rezultanta : 1000 * (kg / m ^ 3) * g₀ * (2 * dm ^ 3) = 1000 * 9.81 * 0.002 ∧
     (1000 : ℝ) * 9.81 * 0.002 = 19.62 * N ∧ 1.5 * kg * g₀ = 1.5 * 9.81 ∧ |(1.5 : ℝ) * 9.81 - 14.72 * N| ≤ 0.005 * N ∧
     |vzgon 1000 g₀ (2 * dm ^ 3) - 1.5 * kg * g₀ - 4.9 * N| < 0.05 * N ∧

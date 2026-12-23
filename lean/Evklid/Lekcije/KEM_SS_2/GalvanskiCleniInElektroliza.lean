@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-2/galvanski-cleni-in-elektroliza.md
-sha256: 6e1599443a3ac364b0f3bfc7228a44fba8aac14dbcc9737e525ff9287a364dba
+sha256: 91af0d0c73ac6ab3b1c7bf75980fd8fed9469bbc9eb03dd6ff44c418420cb013
 Model: potenciali in napetosti so realna števila (V), tok v A, čas v s, naboj v C, masa v g, množina v mol, prostornina v L;
 enote so izpuščene, pretvorbe (min → s, L → mL) so faktorji. `Par` so redoks pari iz tabele lekcije, `E` njihovi
 standardni potenciali (podatki tabele), `clen k a` je napetost člena s katodo k in anodo a. Delec je par (atomi, naboj);
 polreakcija ali reakcija je urejena, ko sta na obeh straneh enaka število atomov vsakega elementa in skupni naboj (e⁻ ima
-naboj −1). Zapis »0,009326« ipd. je v lekciji zaokrožen (z znakom =); tu so meje, ki ustrezajo zapisanim mestom.
+naboj −1). Zaokrožene vrednosti (≈) so dokazane z mejami, ki ustrezajo zapisanim mestom.
 Ni v Leanu: izmerjeni potenciali in napetosti baterij (podatki); da reakcije potečejo in kaj se v resnici izloča (tudi
 prednostno izločanje klora iz slanice, napetost 1,4 V v praksi); zgradba baterij, vloga solnega mostu, pola elektrod;
 simulacija, risbe, zgodbe (žleb, bojler, ograja); Nernstova enačba; vprašanja nalog in razdelek s simboli.
@@ -416,7 +416,7 @@ example := p4_naboj 900 0.5 1800 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 4, 2. korak: 900/96500 je na šest decimalk 0,009326.
 trditev: KEM-SS-2/galvanski-cleni-in-elektroliza#p4-elektroni
-besedilo: »Množina elektronov: $n(e^-) = \dfrac{900}{96\,500} = 0{,}009326$, torej $0{,}009326\,\mathrm{mol}$.« -/
+besedilo: »Množina elektronov: $n(e^-) = \dfrac{900}{96\,500} \approx 0{,}009326$, torej $0{,}009326\,\mathrm{mol}$.« -/
 theorem p4_elektroni : |(900 / 96500 : ℝ) - 0.009326| < 0.0000005 := by norm_num [abs_lt]
 
 /-- Primer 4, 3. korak: ohranitev naboja da n(e⁻) = 2·n(Cu), torej je bakra pol manj.
@@ -450,14 +450,14 @@ example := p4_masa (0.004663 * 63.55) 0.004663 (by norm_num) (by norm_num) rfl
 
 /-- Primer 4, 4. korak: masa bakra v pol ure je na tri decimalke 0,296 g, tudi z nezaokroženo množino.
 trditev: KEM-SS-2/galvanski-cleni-in-elektroliza#p4-masa-stevilo
-besedilo: »m = 0{,}296\,\mathrm{g}$$« -/
+besedilo: »m \approx 0{,}296\,\mathrm{g}$$« -/
 theorem p4_masa_stevilo : |(0.004663 * 63.55 : ℝ) - 0.296| < 0.0005 ∧
     |(63.55 * 0.50 * 1800 / (2 * 96500) : ℝ) - 0.296| < 0.0005 := by
   constructor <;> norm_num [abs_lt]
 
 /-- Primer 4, 5. korak: čas za 1,00 g bakra je na sekundo 6074 s.
 trditev: KEM-SS-2/galvanski-cleni-in-elektroliza#p4-cas
-besedilo: »$$t = \frac{1{,}00 \cdot 2 \cdot 96\,500}{63{,}55 \cdot 0{,}50} = 6074\,\mathrm{s}$$« -/
+besedilo: »$$t = \frac{1{,}00 \cdot 2 \cdot 96\,500}{63{,}55 \cdot 0{,}50} \approx 6074\,\mathrm{s}$$« -/
 theorem p4_cas (t : ℝ) (h : 1.00 = 63.55 * 0.50 * t / (2 * 96500)) :
     t = 1.00 * 2 * 96500 / (63.55 * 0.50) ∧ |t - 6074| < 0.5 := by
   have := (cas_obrazec 1.00 63.55 0.50 t 2 96500 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1 h

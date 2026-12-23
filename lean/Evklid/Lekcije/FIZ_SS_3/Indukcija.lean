@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/FIZ-SS-3/indukcija.md
-sha256: 89ff86202e4e7382c8c1a7241b91467127551fc02e603fc7f3fb6782dcc49f18
+sha256: 54943a3a65efb9243cc16455c4e948335475136afefe8e91f688825d8013cf59
 Model: količine so realna števila v osnovnih enotah SI (T, m², V s, V, s, A, Ω, W, N); predpone so faktorji `ms`, `cm2` ….
 Gostota polja je vektor v prostoru, `pretok B n S` = S·⟨B, n⟩ je pretok skozi ravno ploskev s ploščino S in enotsko
 pravokotnico n; za računanje je `Fi B S x` = B S cos x° (kot v stopinjah). `Uind N Φ₁ Φ₂ Δt` = N(Φ₂ − Φ₁)/Δt je povprečna
 inducirana napetost N zaporednih ovojev po indukcijskem zakonu (brez minusa, kot v lekciji); da je to vsota napetosti
 ovojev, je dokazano. Transformator (`Trafo`): napetost vsake tuljave je število ovojev krat ista hitrost spreminjanja
-pretoka. Palica: ploščina zanke je l(x₀ + v t), napetost je odvod pretoka B·S. Kjer lekcija piše »=« za zaokroženo
+pretoka; idealni transformator: oddano delo = prejeto delo (ohranitev energije brez izgub) je predpostavka. Palica: ploščina zanke je l(x₀ + v t), napetost je odvod pretoka B·S. Kjer lekcija piše »=« za zaokroženo
 vrednost, je dokazana meja, ki ustreza zapisanim mestom.
 Ni v Leanu: poskusi z magnetom in kazalcem (tabela), Lenzovo pravilo kot izkustveni zakon in smeri polj, tokov in polov (dokazan je
 le nasprotni predznak); od kod napetost v žici; izgube v transformatorju; polžev vsadek, učinek toka na živce; zgodba o
@@ -143,7 +143,8 @@ theorem transformator (N₁ N₂ U₁ U₂ e : ℝ) (h : Trafo N₁ N₂ U₁ U�
   (trafo_razmerje h h1).2
 example := transformator 200 60000 230 69000 1.15 ⟨by norm_num, by norm_num⟩ (by norm_num)
 
-/-- Razlaga 5: če v vsakem času Δt ≠ 0 sekundar odda toliko dela, kot ga primar prejme, sta moči enaki.
+/-- Razlaga 5: idealni transformator: oddano delo = prejeto delo (ohranitev energije brez izgub) je predpostavka; iz enakega dela v času
+Δt ≠ 0 sledi, da sta moči enaki.
 trditev: FIZ-SS-3/indukcija#idealni-transformator
 besedilo: »$$U_1 I_1 = U_2 I_2$$« -/
 theorem idealni_transformator (U₁ I₁ U₂ I₂ dt : ℝ) (ht : dt ≠ 0) (h : U₁ * I₁ * dt = U₂ * I₂ * dt) :
@@ -236,7 +237,7 @@ example := obrazci_2 0.02 0 1 1 0.0001 (by norm_num)
 
 /-- Primer 2: π·0,02² ≈ 1,26·10⁻³ m² (na tri mesta).
 trditev: FIZ-SS-3/indukcija#zanka-ploscina
-besedilo: »Ploščina zanke: $S = \pi \cdot (0{,}02\,\mathrm{m})^2 = 1{,}26\cdot10^{-3}\,\mathrm{m^2}$.« -/
+besedilo: »Ploščina zanke: $S = \pi \cdot (0{,}02\,\mathrm{m})^2 \approx 1{,}26\cdot10^{-3}\,\mathrm{m^2}$.« -/
 theorem zanka_ploscina : |π * (2 * cm) ^ 2 - 1.26 * 10 ^ (-3 : ℤ)| < 0.005 * 10 ^ (-3 : ℤ) ∧ 2 * cm = 0.02 := by
   obtain ⟨a, b⟩ := pim
   refine ⟨?_, by norm_num [cm]⟩
@@ -425,7 +426,8 @@ theorem napaka_cas (N P P' dt dt' : ℝ) (hN : 0 < N) (hP : P < P') (h0 : 0 < dt
   refine ⟨by unfold Uind; gcongr, fun k => ?_⟩
   unfold Uind; rw [mul_comm k, ← div_div, mul_div_assoc]
 example := napaka_cas 1 0 1 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-/-- Pogoste napake: pri enaki moči višja napetost pomeni manjši tok, moč se ne poveča.
+/-- Pogoste napake: idealni transformator: oddano delo = prejeto delo (ohranitev energije brez izgub) je predpostavka; višja napetost
+pomeni manjši tok, moč se ne poveča.
 trditev: FIZ-SS-3/indukcija#napaka-moc
 besedilo: »Višja napetost na sekundarni strani pomeni manjši tok. Pri idealnem transformatorju velja $U_1 I_1 = U_2 I_2$, energije ne pridobimo.« -/
 theorem napaka_moc (U₁ I₁ U₂ I₂ dt : ℝ) (h1 : 0 < U₁) (hI : 0 < I₁) (ht : dt ≠ 0) (h : U₁ * I₁ * dt = U₂ * I₂ * dt)
@@ -475,7 +477,7 @@ theorem povzetek_palica (B l v x₀ U t : ℝ) (h : HasDerivAt (fun t => B * (l 
   (palica_napetost B l v x₀ U t h).1
 example := povzetek_palica 1 1 1 0 1 0 ((((((hasDerivAt_id' (0 : ℝ)).const_mul 1).const_add 0).const_mul 1).const_mul
   1).congr_deriv (by norm_num))
-/-- Povzetek: razmerje napetosti, enaki moči idealnega transformatorja; brez spreminjanja pretoka (e = 0) ni napetosti.
+/-- Povzetek: razmerje napetosti in enaki moči; idealni transformator: oddano delo = prejeto delo (ohranitev energije brez izgub) je predpostavka.
 trditev: FIZ-SS-3/indukcija#povzetek-transformator
 besedilo: »Transformator: $\dfrac{U_2}{U_1} = \dfrac{N_2}{N_1}$; idealni ima $U_1 I_1 = U_2 I_2$« -/
 theorem povzetek_transformator (N₁ N₂ U₁ U₂ I₁ I₂ e dt : ℝ) (h : Trafo N₁ N₂ U₁ U₂ e) (h1 : U₁ ≠ 0) (ht : dt ≠ 0)

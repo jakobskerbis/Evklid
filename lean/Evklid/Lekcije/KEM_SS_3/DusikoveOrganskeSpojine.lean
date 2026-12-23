@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/KEM-SS-3/dusikove-organske-spojine.md
-sha256: b8e2cfdd8296a8c644ff2dc0059ec79ee819dc1f9ec73e5bc8e1468a53bba60d
+sha256: 428ce43c8e461145b468c8572c41992d8a9685f2538fc0082692d2838e861b62
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q` (`R` je ostanek molekule), enačba je urejena, če ohranja atome in naboj. Amin je opisan s tem, koliko od treh vezi
 dušika vodi k ogljiku in koliko k vodiku (skupaj tri). Naboj oblike glicina je vsota nabojev skupin. Titracija: amin z enim neveznim parom sprejme en proton, zato n(HCl) = n(amin). Mase v g
-(pri sečnini v kg), množine v mol, prostornine v L; enote so izpuščene. Zaokrožene vrednosti, tudi pri »=« (0,00998; 0,4665; 49,3; 0,01996; 0,187), so dokazane z mejo pol enote zadnjega
+(pri sečnini v kg), množine v mol, prostornine v L; enote so izpuščene. Zaokrožene vrednosti (0,00998; 0,4665; 49,3; 0,01996; 0,187), so dokazane z mejo pol enote zadnjega
 mesta. pH v preglednici so podatki lekcije.
 Ni v Leanu: zakaj je kaj bazično (nevezni par, vpliv skupin C=O in obroča), merjeni pH, vonj, agregatno stanje glicina, prevladujoče oblike pri danem pH (izkustvo), poimenovanje, razgradnja v
 tleh, vsakdanji primeri, risbe, simulacije in vprašanja.
@@ -56,14 +56,24 @@ def RNH3 : Delec | .R => 1 | .N => 1 | .H => 3 | .q => 1 | _ => 0
 def RCOOH : Delec | .R => 1 | .C => 1 | .O => 2 | .H => 1 | _ => 0
 /-- Ion R–COO⁻. -/
 def RCOO : Delec | .R => 1 | .C => 1 | .O => 2 | .q => -1 | _ => 0
+/-- Skupina –NH₂. -/
+def sNH2 : Delec | .N => 1 | .H => 2 | _ => 0
+/-- Skupina –NH₃⁺. -/
+def sNH3 : Delec | .N => 1 | .H => 3 | .q => 1 | _ => 0
+/-- Skupina –CH₂–. -/
+def sCH2 : Delec | .C => 1 | .H => 2 | _ => 0
+/-- Skupina –COOH. -/
+def sCOOH : Delec | .C => 1 | .O => 2 | .H => 1 | _ => 0
+/-- Skupina –COO⁻. -/
+def sCOO : Delec | .C => 1 | .O => 2 | .q => -1 | _ => 0
 /-- Glicin H₂N–CH₂–COOH. -/
-def Gli : Delec | .C => 2 | .H => 5 | .N => 1 | .O => 2 | _ => 0
+def Gli : Delec := fun e => sNH2 e + sCH2 e + sCOOH e
 /-- Dipolarni ion H₃N⁺–CH₂–COO⁻. -/
-def GliD : Delec | .C => 2 | .H => 5 | .N => 1 | .O => 2 | _ => 0
+def GliD : Delec := fun e => sNH3 e + sCH2 e + sCOO e
 /-- Kation H₃N⁺–CH₂–COOH. -/
-def GliK : Delec | .C => 2 | .H => 6 | .N => 1 | .O => 2 | .q => 1 | _ => 0
+def GliK : Delec := fun e => sNH3 e + sCH2 e + sCOOH e
 /-- Anion H₂N–CH₂–COO⁻. -/
-def GliA : Delec | .C => 2 | .H => 4 | .N => 1 | .O => 2 | .q => -1 | _ => 0
+def GliA : Delec := fun e => sNH2 e + sCH2 e + sCOO e
 /-- Trimetilamin (CH₃)₃N. -/
 def TMA : Delec | .C => 3 | .H => 9 | .N => 1 | _ => 0
 /-- Ion (CH₃)₃NH⁺. -/
@@ -142,10 +152,12 @@ besedilo: »Alanin, $\mathrm{CH_3{-}CH(NH_2){-}COOH}$, ima na drugem ogljiku št
 theorem kiralnost : Kiralen ![Sk.CH3, Sk.H, Sk.NH2, Sk.COOH] ∧ ¬ Kiralen ![Sk.H, Sk.H, Sk.NH2, Sk.COOH] := by
   constructor <;> rw [kiralen_iff] <;> decide
 
-/-- Preureditev glicina v dipolarni ion ohrani atome; skupni naboj ostane 0 (+1 in −1).
+/-- Preureditev glicina v dipolarni ion: COOH izgubi H⁺, NH₂ ga sprejme; atomi se ohranijo, skupni naboj ostane 0 (+1 na NH₃⁺ in −1 na COO⁻).
 trditev: KEM-SS-3/dusikove-organske-spojine#dipolarni-ion
 besedilo: »$$\mathrm{H_2N{-}CH_2{-}COOH \rightarrow H_3N^+{-}CH_2{-}COO^-}$$« -/
-theorem dipolarni_ion : Urejena [(1, Gli)] [(1, GliD)] ∧ (1 : ℤ) + -1 = 0 := ⟨by intro e; cases e <;> rfl, rfl⟩
+theorem dipolarni_ion : Urejena [(1, Gli)] [(1, GliD)] ∧ (∀ e, sNH3 e = sNH2 e + H e) ∧ (∀ e, sCOOH e = sCOO e + H e) ∧
+    sNH3 .q = 1 ∧ sCOO .q = -1 ∧ GliD .q = 0 := by
+  refine ⟨?_, ?_, ?_, rfl, rfl, rfl⟩ <;> (intro e; cases e <;> rfl)
 
 /-! ## Primera 1 in 2 -/
 
@@ -205,7 +217,7 @@ example := p3_formula 1 1 1 1 1 one_ne_zero one_ne_zero one_ne_zero (by norm_num
 
 /-- Množina amina ≈ 0,00998 mol.
 trditev: KEM-SS-3/dusikove-organske-spojine#p3-n
-besedilo: »Množina amina: $n = \dfrac{0{,}59\,\mathrm{g}}{59{,}11\,\mathrm{g/mol}} = 0{,}00998\,\mathrm{mol}$.« -/
+besedilo: »Množina amina: $n = \dfrac{0{,}59\,\mathrm{g}}{59{,}11\,\mathrm{g/mol}} \approx 0{,}00998\,\mathrm{mol}$.« -/
 theorem p3_n (n : ℝ) (h : n * 59.11 = 0.59) : n = 0.59 / 59.11 ∧ |n - 0.00998| < 0.000005 := by
   have k : n = 0.59 / 59.11 := by rw [eq_div_iff (by norm_num)]; exact h
   exact ⟨k, by rw [k, abs_lt]; norm_num⟩
@@ -214,7 +226,7 @@ example := p3_n (0.59 / 59.11) (by norm_num)
 
 /-- En proton na molekulo amina: razmerje a : b v vsaki urejeni enačbi je 1 : 1, zato je n(HCl) ≈ 0,00998 mol.
 trditev: KEM-SS-3/dusikove-organske-spojine#p3-razmerje
-besedilo: »Razmerje je $1 : 1$: $n(\mathrm{HCl}) = 0{,}00998\,\mathrm{mol}$.« -/
+besedilo: »Razmerje je $1 : 1$: $n(\mathrm{HCl}) \approx 0{,}00998\,\mathrm{mol}$.« -/
 theorem p3_razmerje : (∀ a b c d : ℤ, Urejena [(a, TMA), (b, HCl)] [(c, TMAH), (d, Clm)] → b = a) ∧
     ∀ nHCl n : ℝ, n * 59.11 = 0.59 → 1 * nHCl = 1 * n → |nHCl - 0.00998| < 0.000005 := by
   refine ⟨fun a b c d h => ?_, fun nHCl n h e => ?_⟩
@@ -261,13 +273,13 @@ theorem p4_dva : Secnina .N = 2 ∧ (2 * 14.01 : ℝ) = 28.02 := ⟨rfl, by norm
 
 /-- w ≈ 0,4665, manj kot polovica.
 trditev: KEM-SS-3/dusikove-organske-spojine#p4-delez
-besedilo: »$w(\mathrm{N}) = \dfrac{28{,}02}{60{,}06} = 0{,}4665$, torej skoraj polovica mase je dušik.« -/
+besedilo: »$w(\mathrm{N}) = \dfrac{28{,}02}{60{,}06} \approx 0{,}4665$, torej skoraj polovica mase je dušik.« -/
 theorem p4_delez : |(28.02 / 60.06 : ℝ) - 0.4665| < 0.00005 ∧ (28.02 / 60.06 : ℝ) < 1 / 2 := by
   refine ⟨by rw [abs_lt]; norm_num, by norm_num⟩
 
 /-- Masa sečnine ≈ 49,3 kg (≈ 49 kg), tudi z nezaokroženim deležem.
 trditev: KEM-SS-3/dusikove-organske-spojine#p4-resitev
-besedilo: »$m(\text{sečnina}) = 49{,}3\,\mathrm{kg}$. Potrebuje približno $49\,\mathrm{kg}$ sečnine na hektar« -/
+besedilo: »$m(\text{sečnina}) \approx 49{,}3\,\mathrm{kg}$. Potrebuje približno $49\,\mathrm{kg}$ sečnine na hektar« -/
 theorem p4_resitev : |(23 / 0.4665 : ℝ) - 49.3| < 0.05 ∧ |(23 / (2 * 14.01 / 60.06) : ℝ) - 49.3| < 0.05 ∧ |(23 / 0.4665 : ℝ) - 49| < 0.5 := by
   refine ⟨?_, ?_, ?_⟩ <;> rw [abs_lt] <;> norm_num
 
@@ -330,7 +342,7 @@ example := k2_pol (0.62 / 31.06) (5 * (0.62 / 31.06)) (5 / 2 * (0.62 / 31.06)) (
 
 /-- n ≈ 0,01996 mol, V ≈ 0,0998 L ≈ 100 mL.
 trditev: KEM-SS-3/dusikove-organske-spojine#k2-razlaga
-besedilo: »$n = \dfrac{0{,}62\,\mathrm{g}}{31{,}06\,\mathrm{g/mol}} = 0{,}01996\,\mathrm{mol}$, nato $V = \dfrac{0{,}01996\,\mathrm{mol}}{0{,}200\,\mathrm{mol/L}} = 0{,}0998\,\mathrm{L}$, torej približno $100\,\mathrm{mL}$.« -/
+besedilo: »$n = \dfrac{0{,}62\,\mathrm{g}}{31{,}06\,\mathrm{g/mol}} \approx 0{,}01996\,\mathrm{mol}$, nato $V = \dfrac{0{,}01996\,\mathrm{mol}}{0{,}200\,\mathrm{mol/L}} = 0{,}0998\,\mathrm{L}$, torej približno $100\,\mathrm{mL}$.« -/
 theorem k2_razlaga (n V : ℝ) (h : n * 31.06 = 0.62) (e : 0.200 * V = n) :
     |n - 0.01996| < 0.000005 ∧ (0.01996 / 0.200 : ℝ) = 0.0998 ∧ |V - 0.0998| < 0.00005 ∧ |1000 * V - 100| < 0.5 := by
   have k : n = 0.62 / 31.06 := by rw [eq_div_iff (by norm_num)]; exact h
@@ -370,7 +382,7 @@ theorem k6_kisik : Gli .O = 2 ∧ Gli .C = 2 ∧ Gli .H = 5 ∧ Gli .N = 1 ∧ M
 
 /-- M = 75 g/mol, w(N) ≈ 0,187 = 18,7 %.
 trditev: KEM-SS-3/dusikove-organske-spojine#k6-razlaga
-besedilo: »$\mathrm{C_2H_5NO_2}$: $M = 2 \cdot 12 + 5 \cdot 1 + 14 + 2 \cdot 16 = 75\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{14}{75} = 0{,}187 = 18{,}7\,\%$.« -/
+besedilo: »$\mathrm{C_2H_5NO_2}$: $M = 2 \cdot 12 + 5 \cdot 1 + 14 + 2 \cdot 16 = 75\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{14}{75} \approx 0{,}187 = 18{,}7\,\%$.« -/
 theorem k6_razlaga : M Gli = 2 * 12 + 5 * 1 + 14 + 2 * 16 ∧ (2 * 12 + 5 * 1 + 14 + 2 * 16 : ℤ) = 75 ∧ |(14 / 75 : ℚ) - 0.187| < 0.0005 ∧ (0.187 * 100 : ℚ) = 18.7 :=
   ⟨rfl, rfl, by rw [abs_lt]; norm_num, by norm_num⟩
 

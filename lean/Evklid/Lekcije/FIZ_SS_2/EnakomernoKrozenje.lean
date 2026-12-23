@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/FIZ-SS-2/enakomerno-krozenje.md
-sha256: 2498ddd8f20db4ed0fec81c2d92b4f76a83b4eb19816f0a35a6877a09b4b0dfb
+sha256: 3c4fea690914f54b783f4ce3524e069a11517f18c82b64a28c12b01a2ac982d2
 Model: ravnina kroženja so kompleksna števila (središče S = 0, desno = 1, navzgor = I). Enakomerno kroženje je lega
 `lega r ω t` = r·e^{iωt} s stalno kotno hitrostjo ω (ω < 0: v smeri urinih kazalcev), obhodni čas t₀ = 2π/|ω|. Hitrost `hit` in
 pospešek `pos` sta odvoda lege in hitrosti (`odvod_lege`, `odvod_hitrosti`), velikost je ‖·‖. Zakona v predpostavkah: 2. Newtonov
 zakon F = m·a in 1. Newtonov zakon (brez sile je pospešek 0). `ob r t₀` = 2πr/t₀ je obodna hitrost, `rad v r` = v²/r pospešek.
 Količine so realna števila v osnovnih enotah SI (ali v zapisanih enotah s faktorji 1000, 3600), enote so izpuščene.
-»≈« (in »=« pri zaokroženem 7650² = 5,85·10⁷) je dokazan z mejami na zapisana mesta.
+»≈« je dokazan z mejami na zapisana mesta.
 Ni v Leanu: da je tir ISS, Zemlje ali Fobosa res krožnica in kdo daje centripetalno silo (izkustvo), občutek v ovinku,
 izmerjeni podatki, ime »centripetalni«, vzroki z besedami (»vsak razlog prinese en faktor v«), risbe, simulacija,
 besedila nalog, nasvet o enotah.
@@ -294,7 +294,7 @@ theorem dv {r ω h : ℝ} (t : ℝ) : hit r ω (t + h) - hit r ω (t - h) = (2 *
 /-- Razlaga 4: splošno za vsak košček krožnice s sredino M (0 < |ω|h < π) je Δv pozitiven večkratnik smeri od M proti S = 0;
 za lok od A do B (četrt obhoda) je Δv navzdol in v levo.
 trditev: FIZ-SS-2/enakomerno-krozenje#sprememba
-besedilo: »Sprememba hitrosti $\Delta \vec v$ je puščica od konca $\vec v_1$ do konca $\vec v_2$: kaže navzdol in v levo. Na sredini loka $AB$, v točki $M$, je to ravno smer proti $S$. Na kateremkoli koščku krožnice dobimo isto: sprememba hitrosti kaže proti središču.« -/
+besedilo: »Sprememba hitrosti $\Delta \vec v$ je puščica od konca $\vec v_1$ do konca $\vec v_2$: kaže navzdol in v levo. Na sredini loka $AB$, v točki $M$, je to ravno smer proti $S$. Na kateremkoli koščku krožnice dobimo isto: sprememba hitrosti kaže s sredine loka proti središču.« -/
 theorem sprememba {r ω h : ℝ} (hh : 0 < h) (h1 : 0 < |ω| * h) (h2 : |ω| * h < π) (t : ℝ) :
     (∃ c : ℝ, 0 < c ∧ hit r ω (t + h) - hit r ω (t - h) = c • (0 - lega r ω t)) ∧
       ∀ w k s : ℝ, 0 < r → 0 < w → lega r (-w) s = r * I → w * k = π / 2 →
@@ -507,7 +507,7 @@ theorem p2_enote : (7.65 * 1000 : ℝ) = 7650 ∧ (6790 * 1000 : ℝ) = 6.79 * 1
 
 /-- Primer 2: 7650² = 58 522 500, zaokroženo 5,85·10⁷.
 trditev: FIZ-SS-2/enakomerno-krozenje#p2-kvadrat
-besedilo: »Kvadrat hitrosti: $v^2 = (7650\,\mathrm{m/s})^2 = 5{,}85 \cdot 10^7\,\mathrm{m^2/s^2}$.« -/
+besedilo: »Kvadrat hitrosti: $v^2 = (7650\,\mathrm{m/s})^2 \approx 5{,}85 \cdot 10^7\,\mathrm{m^2/s^2}$.« -/
 theorem p2_kvadrat : (7650 ^ 2 : ℝ) = 58522500 ∧ |(7650 ^ 2 : ℝ) - 5.85 * 10 ^ 7| < 0.005 * 10 ^ 7 := by
   refine ⟨by norm_num, by rw [abs_lt]; norm_num⟩
 
@@ -788,7 +788,7 @@ example := isti_kot (r := 1) (by norm_num) 1 0 1
 
 /-- Drugače, natančno: podobnost da Δv/v = tetiva/r (natančno, tetiva namesto loka); količnik |Δv|/Δt gre k v²/r.
 trditev: FIZ-SS-2/enakomerno-krozenje#podobna
-besedilo: »Sledi $a_r = \dfrac{\Delta v}{\Delta t} = \dfrac{v^2}{r}$.« -/
+besedilo: »Za zelo kratek $\Delta t$ sledi $a_r = \dfrac{\Delta v}{\Delta t} = \dfrac{v^2}{r}$.« -/
 theorem podobna {r ω : ℝ} (hr : 0 < r) (hω : ω ≠ 0) (t : ℝ) :
     (∀ Δ, ‖hit r ω (t + Δ) - hit r ω t‖ / ‖hit r ω t‖ = ‖lega r ω (t + Δ) - lega r ω t‖ / r) ∧
       Filter.Tendsto (fun Δ : ℝ => ‖Δ⁻¹ • (hit r ω (t + Δ) - hit r ω t)‖) (nhdsWithin 0 {0}ᶜ) (nhds (‖hit r ω t‖ ^ 2 / r)) := by

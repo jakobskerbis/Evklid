@@ -7,6 +7,7 @@ pravokotnici, stran od nje, naravnost) so iz njega izpeljana. Vpadni kot α in k
 kot. Tanka leča z goriščno razdaljo f > 0 je opisana z enačbo leče 1/a + 1/b = 1/f (zbiralna) oziroma 1/a + 1/b = −1/f
 (razpršilna); a > 0 je razdalja predmeta, b ≠ 0 razdalja slike (b > 0 za lečo: realna slika, b < 0 pred lečo: navidezna),
 povečava je −b/a (pozitivna: pokončna slika, negativna: obrnjena; absolutna vrednost: razmerje velikosti). Meritve so v cm.
+Navidezna lega predmeta v globini h je privzeta na navpičnici nad njim, kjer jo seka podaljšek lomljenega žarka (globina h').
 Ni v Leanu: zakon loma in enačba leče sama (naravna zakona), izmerjeni koti v tabeli in približki 38°, 29°, 32° (meritve),
 katera snov je optično gostejša, odboj dela svetlobe, oblike leč in pot žarkov skozi njih, lom na robu in v sredini leče,
 primeri uporabe (fotoaparat, očala, projektor), segrevanje v gorišču, simulacija, navodila, zgodba kot besedilo.
@@ -680,15 +681,14 @@ example := cmok 2 (√2) (π / 6) (π / 4) 1 (tan (π / 6)) zgled_ven koren_2 (b
 
 /-! ## Preveri se -/
 
-/-- Kviz 1: proti pravokotnici le v optično gostejšo snov; iz vode (n_v > n_z) v zrak stran.
+/-- Kviz 1: proti pravokotnici natanko v optično gostejšo snov, stran od nje natanko v redkejšo (iz vode v zrak, n₂ < n₁).
 trditev: FIZ-OS-8/lom-svetlobe#kviz-1-proti
 besedilo: »Proti pravokotnici se lomi le pri prehodu v optično gostejšo snov. Iz vode v zrak se lomi stran od nje.« -/
-theorem kviz_1_proti (n₁ n₂ α β : ℝ) (h : Lom n₁ n₂ α β) (hα : 0 < α) (hb : β < α) : n₁ < n₂ ∧ ¬ n₂ < n₁ :=
-  have := (ne_vedno n₁ n₂ α β h hα).1.mp hb
-  ⟨this, this.le.not_gt⟩
+theorem kviz_1_proti (n₁ n₂ α β : ℝ) (h : Lom n₁ n₂ α β) (hα : 0 < α) :
+    (β < α ↔ n₁ < n₂) ∧ (α < β ↔ n₂ < n₁) := ne_vedno n₁ n₂ α β h hα
 
-example := kviz_1_proti 1 2 _ _ (zgled 2 (by norm_num)) (by positivity)
-  (proti (zgled 2 (by norm_num)) (by norm_num) (by positivity))
+example := (kviz_1_proti 1 2 _ _ (zgled 2 (by norm_num)) (by positivity)).1.mpr (by norm_num)
+example := (kviz_1_proti 2 (√2) (π / 6) (π / 4) zgled_ven (by positivity)).2.mpr koren_2
 
 /-- Kviz 1, razlaga.
 trditev: FIZ-OS-8/lom-svetlobe#kviz-1
@@ -728,14 +728,13 @@ theorem kviz_2_enak (nz ns α β : ℝ) (h : Lom nz ns α β) (hα : 0 < α) : (
 
 example := (kviz_2_enak 1 2 _ _ (zgled 2 (by norm_num)) (by positivity)).2 (by norm_num)
 
-/-- Kviz 2: β > α pri α > 0 je lom v optično redkejšo snov (iz stekla v zrak), ne obratno.
+/-- Kviz 2: pri α > 0 je β > α natanko pri lomu v optično redkejšo snov (iz stekla v zrak), β < α pa natanko v obratni smeri.
 trditev: FIZ-OS-8/lom-svetlobe#kviz-2-vecji
 besedilo: »Lomni kot, večji od vpadnega, pomeni lom stran od pravokotnice. Tako se žarek lomi iz stekla v zrak, ne obratno.« -/
-theorem kviz_2_vecji (n₁ n₂ α β : ℝ) (h : Lom n₁ n₂ α β) (hα : 0 < α) (hb : α < β) : n₂ < n₁ ∧ ¬ n₁ < n₂ :=
-  have := (ne_vedno n₁ n₂ α β h hα).2.mp hb
-  ⟨this, this.le.not_gt⟩
+theorem kviz_2_vecji (n₁ n₂ α β : ℝ) (h : Lom n₁ n₂ α β) (hα : 0 < α) :
+    (β < α ↔ n₁ < n₂) ∧ (α < β ↔ n₂ < n₁) := ne_vedno n₁ n₂ α β h hα
 
-example := kviz_2_vecji 2 (√2) (π / 6) (π / 4) zgled_ven (by positivity) (by linarith [pi_pos])
+example := (kviz_2_vecji 2 (√2) (π / 6) (π / 4) zgled_ven (by positivity)).2.mp (by linarith [pi_pos])
 
 /-- Kviz 2, razlaga: β < 30°; od ponujenih 60°, 30°, 19°, 41° je možen le 19°.
 trditev: FIZ-OS-8/lom-svetlobe#kviz-2

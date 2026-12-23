@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/nevtralizacija-in-soli.md
-sha256: 0976d2e0e88ace79ef8efda680ffa483bdd06eacb83ce38ee025aea95880f1dc
+sha256: 40afc7f44591169a05b33a575e51f41cf5e8903ff89cf52c70d602588fc093b0
 Model: formula snovi je preslikava elementov v število atomov (ioni enako, naboj posebej); enačba je urejena, če je na obeh straneh enako
 atomov vsakega elementa. Sol je `Enota k a x y`: `x` kationov z nabojem `k` in `y` anionov z nabojem `a`, vsota nabojev 0, razmerje
 okrajšano. Pri kapljanju je `h` množina H⁺ in `o` množina OH⁻; vežeta se 1 : 1, ostanek določa, ali je raztopina kisla ali bazična.
@@ -315,9 +315,9 @@ theorem primer4 : HNO3 .H = 1 ∧ KOH .O = 1 ∧ Urejena [(1, HNO3), (1, KOH)] [
 
 example := primer4.2.2.2.2.2 1 1 1 1 primer4.2.2.1
 
-/-- Napaka »vedno pH 7«: raztopina je brez prebitka natanko pri enakih količinah; če je OH⁻ več, ostane bazična.
+/-- Napaka »vedno pH 7«: pri močni kislini in močni bazi (vsi ioni so v raztopini) je raztopina brez prebitka natanko pri enakih količinah; če je OH⁻ več, ostane bazična.
 trditev: KEM-OS-8/nevtralizacija-in-soli#napaka-vedno
-besedilo: »Le, če se količini kisline in baze točno ujemata. Če baze dodaš preveč, je raztopina bazična« -/
+besedilo: »Le, če sta kislina in baza močni in se njuni količini točno ujemata. Če baze dodaš preveč, je raztopina bazična« -/
 theorem napaka_vedno (h o : ℝ) : (h - min h o = 0 ∧ o - min h o = 0 ↔ h = o) ∧ (0 < o - min h o ↔ h < o) :=
   ⟨(prebitek h o _ rfl).1, (prebitek h o _ rfl).2.2⟩
 

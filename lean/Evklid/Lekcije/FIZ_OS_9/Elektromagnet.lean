@@ -1,10 +1,10 @@
 /-
 vir: content/lessons/FIZ-OS-9/elektromagnet.md
-sha256: cc6fcb62c7ac7e150bca2dfa8c85eeed47a7047fec6c9a5577b9d151a0f07bb2
+sha256: f6a29e6e4864d6c4614b1ec9aa662dd0aeb02dbbc4a2094abd08ea35c0610fd7
 Model: število ovojev N je naravno število, tok I in upor R sta realni števili v A in Ω, enote so izpuščene. Pravilo lekcije »pri isti velikosti in istem jedru je polje
 sorazmerno z N·I« je predpostavka modela: `polje k N I` = k·N·I s konstanto k > 0, ki pripada tuljavi in jedru; predznak I pove smer toka,
 predznak polja pa smer polja. Število sponk je sorazmerno z zmnožkom N·I (konstanta q). Ohmov zakon je U = R·I z R > 0.
-Ni v Leanu: poskusi (kompas, opilki, sponke) in samo pravilo o sorazmernosti polja kot izkustveno dejstvo, oblika silnic, pravilo desne roke, vloga železnega jedra in jekla,
+Ni v Leanu: poskusi (kompas, opilki, sponke) in samo pravilo o sorazmernosti polja kot izkustveno dejstvo, oblika silnic, pravilo desne roke, vloga železnega jedra in jekla ter njuna preostala magnetnost po izklopu,
 indukcijska plošča, dvigalo, zgodovina, simulacija, navodila, izbira posode. »Približno« pri sponkah je v modelu natančna vrednost.
 -/
 module
@@ -196,7 +196,7 @@ example := ventil9 0.225 (by norm_num)
 
 /-- Pogosta napaka: brez toka (I = 0) ni polja.
 trditev: FIZ-OS-9/elektromagnet#brez-toka
-besedilo: »Polje pa ustvarja tok: ko ga izklopiš, jedro iz mehkega železa izgubi magnetnost. Prav zato elektromagnet lahko vklapljamo in izklapljamo.« -/
+besedilo: »Polje pa ustvarja tok« -/
 theorem brez_toka (k I : ℝ) (N : ℕ) (hk : 0 < k) (hN : 0 < N) : polje k N I = 0 ↔ I = 0 := by
   unfold polje
   simp [hk.ne', hN.ne']

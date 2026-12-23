@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/enakomerno-gibanje.md
-sha256: b13dcd99e155f36785344ad784ac9fcd3064125932ad5f9de9fda0e8d19aa753
+sha256: 06f0bd1e3339684c7476a06406e01529405c2d585bd65fccd45bba4948f343b8
 Model: količine so realna števila v osnovnih enotah SI; enota je faktor (m = 1, km = 1000, sek = 1, minuta = 60,
 ura = 3600), zato je »36 km/h« število 36 · (km / ura) in je pretvorba enot enakost dveh takih števil. Naloga je
 enačba za neznanko (s = v · t s podatki), izrek pove njeno edino rešitev. Gibanje je funkcija s(t); »v enakih časovnih
@@ -401,13 +401,15 @@ besedilo: »$1\,\mathrm{m/s} = 3{,}6\,\mathrm{km/h}$« -/
 theorem povzetek_pretvorba (x : ℝ) : x * (m / sek) = 3.6 * x * (km / ura) := by
   norm_num [m, km, sek, ura]; ring
 
-/-- Povzetek: graf je premica skozi izhodišče; pri večji hitrosti je po istem času t > 0 višje (strmejša premica).
+/-- Povzetek: enakomerno gibanje s s(0) = 0 ima graf s(t) = v·t, premico skozi izhodišče (v = s(1)); pri večji hitrosti je po istem
+času t > 0 višje (strmejša premica).
 trditev: FIZ-OS-8/enakomerno-gibanje#povzetek-graf
-besedilo: »Graf $s(t)$ je premica skozi izhodišče; strmejša premica pomeni večjo hitrost.« -/
-theorem povzetek_graf (v₁ v₂ : ℝ) : v₁ * 0 = 0 ∧ ((∀ t : ℝ, 0 < t → v₁ * t < v₂ * t) ↔ v₁ < v₂) :=
-  ⟨mul_zero _, fun h => by simpa using h 1 one_pos, fun h _ ht => mul_lt_mul_of_pos_right h ht⟩
+besedilo: »Če je ob $t = 0$ pot $0$, je graf $s(t)$ premica skozi izhodišče; strmejša premica pomeni večjo hitrost.« -/
+theorem povzetek_graf (s : ℝ → ℝ) (hs : Enakomerno s) (h0 : s 0 = 0) (v₁ v₂ : ℝ) :
+    (∀ t, s t = s 1 * t) ∧ v₁ * 0 = 0 ∧ ((∀ t : ℝ, 0 < t → v₁ * t < v₂ * t) ↔ v₁ < v₂) :=
+  ⟨fun t => by have := linearna hs t; rw [h0] at this; linarith, mul_zero _, fun h => by simpa using h 1 one_pos, fun h _ ht => mul_lt_mul_of_pos_right h ht⟩
 
-example := (povzetek_graf 1 2).2.mpr (by norm_num) 3 (by norm_num)
+example := (povzetek_graf _ (je_enakomerno 0 5) (by norm_num) 1 2).2.2.mpr (by norm_num) 3 (by norm_num)
 
 /-- Povzetek: ploščina pod vodoravno črto v(t) = v od t₁ do t₂ je pot, prepotovana v tem času.
 trditev: FIZ-OS-8/enakomerno-gibanje#povzetek-ploscina
@@ -506,15 +508,18 @@ theorem premik_grafa (x : ℝ → ℝ) (s₀ v : ℝ) (h₀ : x 0 = s₀) (hv : 
 example := premik_grafa (fun t => 3 + 2 * t) 3 2 (by norm_num)
   (fun t => by simpa using ((hasDerivAt_id t).const_mul (2 : ℝ)).const_add 3) 5
 
-/-- Tudi pri spremenljivi (zvezni) hitrosti v(t), ki je odvod lege, je ploščina pod grafom prepotovana pot.
+/-- Tudi pri spremenljivi (zvezni) hitrosti v(t) ≥ 0, ki je odvod lege x, je ploščina pod grafom prepotovana pot (∫|v|), ta pa je
+sprememba lege.
 trditev: FIZ-OS-8/enakomerno-gibanje#ploscina-splosno
 besedilo: »Da je ploščina pod grafom $v(t)$ enaka poti, velja tudi takrat, ko hitrost ni stalna.« -/
-theorem ploscina_splosno (x v : ℝ → ℝ) (hx : ∀ t, HasDerivAt x (v t) t) (hv : Continuous v) (a b : ℝ) :
-    ∫ t in a..b, v t = x b - x a :=
-  intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hx t) (hv.intervalIntegrable a b)
+theorem ploscina_splosno (x v : ℝ → ℝ) (hx : ∀ t, HasDerivAt x (v t) t) (hv : Continuous v) (a b : ℝ)
+    (hab : a ≤ b) (hv₀ : ∀ t ∈ Set.Icc a b, 0 ≤ v t) :
+    ∫ t in a..b, v t = ∫ t in a..b, |v t| ∧ ∫ t in a..b, v t = x b - x a :=
+  ⟨intervalIntegral.integral_congr fun t ht => (abs_of_nonneg (hv₀ t (Set.uIcc_of_le hab ▸ ht))).symm,
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hx t) (hv.intervalIntegrable a b)⟩
 
 example := ploscina_splosno (fun t => t ^ 2) (fun t => 2 * t) (fun t => by simpa using hasDerivAt_pow 2 t)
-  (by fun_prop) 0 3
+  (by fun_prop) 0 3 (by norm_num) (fun t ht => by have := ht.1; linarith)
 
 /-! ## Preveri se -/
 

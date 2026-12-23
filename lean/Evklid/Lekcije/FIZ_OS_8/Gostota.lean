@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/gostota.md
-sha256: 78ce5e5ee75e47e85b30f2ee369e65084fe66ec37381d0f0ae8038c1effee54f
+sha256: 543a558143edff49584688224b89dffed632976769b56218bbac4f425ce03299
 Model: količine so realna števila v osnovnih enotah SI, enota je faktor (m = kg = 1, cm = m/100, g = kg/1000,
 l = (m/10)³, ml = l/1000), zato je »2,7 g/cm³« število 2,7 · (g / cm³). Gostota telesa z maso M in prostornino V je M/V.
 Vzgonski zakon je privzet kot definicija: v tekočini z gostoto ρt telo plava, kadar je njegova masa manjša od mase enake
@@ -103,14 +103,22 @@ theorem gostota_vode (ρ : ℝ) (h : ρ = 1 * g / (1 * cm ^ 3)) :
 
 example := gostota_vode 1000 (by norm_num [m, cm, kg, g, l, ml])
 
-/-- Razlaga 6: prostornina kvadra s celoštevilskimi robovi a, b, c je število enotskih kock, a·b·c; kocka je a = b = c.
+/-- Razlaga 6: prostornina (Lebesgueova mera) kvadra z robovi a, b, c je a·b·c, kocka je a = b = c; pri celih robovih je to število
+enotskih kock.
 trditev: FIZ-OS-8/gostota#kvader
 besedilo: »**Prostornina kvadra ali kocke:** izmerimo robove z ravnilom in izračunamo $V = a \cdot b \cdot c$.« -/
-theorem kvader (a b c : ℕ) :
-    (Finset.range a ×ˢ Finset.range b ×ˢ Finset.range c).card = a * b * c ∧
-      (Finset.range a ×ˢ Finset.range a ×ˢ Finset.range a).card = a ^ 3 := by
-  simp only [Finset.card_product, Finset.card_range]
-  constructor <;> ring
+theorem kvader (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    (MeasureTheory.volume (Set.Icc (0 : Fin 3 → ℝ) ![a, b, c])).toReal = a * b * c ∧
+      (MeasureTheory.volume (Set.Icc (0 : Fin 3 → ℝ) ![a, a, a])).toReal = a ^ 3 ∧
+      ∀ k l n : ℕ, (Finset.range k ×ˢ Finset.range l ×ˢ Finset.range n).card = k * l * n := by
+  have v : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z →
+      (MeasureTheory.volume (Set.Icc (0 : Fin 3 → ℝ) ![x, y, z])).toReal = x * y * z := fun x y z hx hy hz => by
+    rw [Real.volume_Icc_pi_toReal (by intro i; fin_cases i <;> simpa), Fin.prod_univ_three]
+    simp
+  refine ⟨v a b c ha hb hc, by rw [v a a a ha ha ha]; ring, fun k l n => ?_⟩
+  simp only [Finset.card_product, Finset.card_range]; ring
+
+example := kvader 2.5 1.2 0.4 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Razlaga 6: v valju je pri V₁ samo voda, pri V₂ voda in telo; prostornina telesa je razlika.
 trditev: FIZ-OS-8/gostota#merilni-valj
@@ -526,7 +534,7 @@ theorem voda_kg_l : 1 * (g / cm ^ 3) = 1 * (kg / l) := by norm_num [m, cm, kg, g
 
 /-- Kviz 2: 40/46 ≈ 0,87 je prostornina, deljena z maso, in ni gostota 46/40.
 trditev: FIZ-OS-8/gostota#zogica-obrat
-besedilo: »To je $\dfrac{40}{46}$: prostornina, deljena z maso. Masa mora biti zgoraj.« -/
+besedilo: »To je $\dfrac{40}{46} \approx 0{,}87$: prostornina, deljena z maso. Masa mora biti zgoraj.« -/
 theorem zogica_obrat : |(40 : ℝ) / 46 - 0.87| < 0.005 ∧ (40 : ℝ) / 46 ≠ 46 / 40 := by norm_num [abs_lt]
 
 /-- Kviz 2: 46·40 = 1840 ni količnik.

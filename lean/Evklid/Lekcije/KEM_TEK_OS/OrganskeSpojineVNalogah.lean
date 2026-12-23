@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/KEM-TEK-OS/organske-spojine-v-nalogah.md
-sha256: 233718299c62df21c56f85ecb4d10799c9f899b16de3e115e6f4a46d48808311
+sha256: 7c1a8201ac5bf2984cf12161daef671629ec9df5b17b3de5e00c33744bf5ef8f
 Model: molekulska formula je število atomov C, H in O; molska masa `M` (g/mol) je vsota relativnih atomskih mas iz lekcije
 (C 12,01; H 1,008; O 16,00), množine so v mol, mase v g. Vezavnosti: C 4, O 2, H 1; `D` je število vezi (dvojna šteje 2, trojna 3)
 nad tistimi, ki jih potrebuje odprto drevo vezi; klor v kloroetenu šteje kot vodik (enovezen). Izomeri nasičenih spojin z enim kisikom: alkilna skupina je drevo ogljikov, v
 katerem ima vsak ogljik poleg vezi navzgor tri mesta (vodik ali nova skupina); vrstni red mest ni pomemben, zato štejemo le zapise z
 urejenimi mesti (`Kanon`, urejenost `red` je linearna). Alkohol je alkilna skupina z OH, eter neurejen par dveh skupin na O.
-Lekcija molske mase in vmesne rezultate zaokroži in piše »=«; tu so dokazane meje zaokrožitve na zapisana mesta.
+Za zaokrožene molske mase in vmesne rezultate so dokazane meje zaokrožitve na zapisana mesta.
 Ni v Leanu: vrelišča, mešanje z vodo, bromovica, kislost (izkustvo), imena spojin in funkcionalne skupine (definicije), zgodba, risbe,
 števila izomerov alkanov C₅H₁₂ (3) in C₆H₁₄ (5): tu bi bilo treba šteti drevesa brez izbranega korena.
 -/
@@ -351,7 +351,7 @@ theorem primer3_co2 : M CO2 = 12.01 + 2 * 16.00 ∧ M CO2 = 44.01 := by norm_num
 
 /-- Primer 3, korak 2: masa ogljika je (zaokroženo na dve decimalki) 1,80 g.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#primer3-ogljik
-besedilo: »$m(\mathrm{C}) = 6{,}60\,\mathrm{g} \cdot \dfrac{12{,}01}{44{,}01} = 1{,}80\,\mathrm{g}$« -/
+besedilo: »$m(\mathrm{C}) = 6{,}60\,\mathrm{g} \cdot \dfrac{12{,}01}{44{,}01} \approx 1{,}80\,\mathrm{g}$« -/
 theorem primer3_ogljik (n mC : ℝ) (h1 : 6.60 = n * M CO2) (h2 : mC = n * 12.01) :
     mC = 6.60 * (12.01 / 44.01) ∧ |mC - 1.80| < 0.005 := by
   rw [primer3_co2.2] at h1
@@ -392,7 +392,7 @@ theorem tabela_butanol : alkohol 4 = ⟨4, 9, 0⟩ + ⟨0, 1, 1⟩ ∧ |wC (alko
 /-- Primer 3, korak 5: med vsemi nasičenimi alkoholi CₓH₂ₓ₊₁OH se deležu 60,0 % (na 0,5 odstotne točke) prilega samo x = 3;
 molska masa C₃H₇OH je (zaokroženo) 60,09 g/mol.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#primer3-ujemanje
-besedilo: »Ujema se $x = 3$: $\mathrm{C_3H_7OH}$ z $M = 60{,}09\,\mathrm{g/mol}$.« -/
+besedilo: »Ujema se $x = 3$: $\mathrm{C_3H_7OH}$ z $M \approx 60{,}09\,\mathrm{g/mol}$.« -/
 theorem primer3_ujemanje : (∀ x : ℕ, |wC (alkohol x) - 0.600| < 0.005 ↔ x = 3) ∧ |M (alkohol 3) - 60.09| < 0.005 := by
   refine ⟨fun x => ⟨fun h => ?_, ?_⟩, by rw [abs_lt]; constructor <;> norm_num [M, alkohol]⟩
   · have h0 : (0 : ℝ) ≤ x := Nat.cast_nonneg x
@@ -412,7 +412,7 @@ theorem primer3_ujemanje : (∀ x : ℕ, |wC (alkohol x) - 0.600| < 0.005 ↔ x 
 /-- Primer 3, korak 6: enačba sežiga je urejena (C, H, O); 3,00 g alkohola je 0,04993 mol, nastane 0,1498 mol CO₂ oziroma 6,59 g
 (vmesni rezultati zaokroženi kot v lekciji), razlika do 6,60 g je en stotink grama.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#primer3-preizkus
-besedilo: »Preizkus z enačbo $\mathrm{2\,C_3H_7OH + 9\,O_2 \rightarrow 6\,CO_2 + 8\,H_2O}$: $n = \dfrac{3{,}00}{60{,}09} = 0{,}04993\,\mathrm{mol}$ alkohola da $3 \cdot 0{,}04993 = 0{,}1498\,\mathrm{mol}$ $\mathrm{CO_2}$, to je $0{,}1498 \cdot 44{,}01 = 6{,}59\,\mathrm{g}$. Razlika do $6{,}60\,\mathrm{g}$ je le zaokroževanje.« -/
+besedilo: »Preizkus z enačbo $\mathrm{2\,C_3H_7OH + 9\,O_2 \rightarrow 6\,CO_2 + 8\,H_2O}$: $n = \dfrac{3{,}00}{60{,}09} \approx 0{,}04993\,\mathrm{mol}$ alkohola da $3 \cdot 0{,}04993 \approx 0{,}1498\,\mathrm{mol}$ $\mathrm{CO_2}$, to je $0{,}1498 \cdot 44{,}01 \approx 6{,}59\,\mathrm{g}$. Razlika do $6{,}60\,\mathrm{g}$ je le zaokroževanje.« -/
 theorem primer3_preizkus :
     (2 * (alkohol 3).c + 9 * O2.c = 6 * CO2.c + 8 * H2O.c ∧ 2 * (alkohol 3).h + 9 * O2.h = 6 * CO2.h + 8 * H2O.h ∧
       2 * (alkohol 3).o + 9 * O2.o = 6 * CO2.o + 8 * H2O.o) ∧
@@ -446,14 +446,14 @@ theorem primer4_formula : CH3 + COO + CH2 + CH3 = ⟨4, 8, 2⟩ ∧ CH3 + CH2 + 
 
 /-- Primer 4, korak 2: molska masa C₄H₈O₂ je natančno 88,104, zaokroženo 88,10 g/mol.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#primer4-molska
-besedilo: »$M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 = 88{,}10\,\mathrm{g/mol}$« -/
+besedilo: »$M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 \approx 88{,}10\,\mathrm{g/mol}$« -/
 theorem primer4_molska : M ⟨4, 8, 2⟩ = 4 * 12.01 + 8 * 1.008 + 2 * 16.00 ∧ |M ⟨4, 8, 2⟩ - 88.10| < 0.005 := by
   have h : M ⟨4, 8, 2⟩ = 4 * 12.01 + 8 * 1.008 + 2 * 16.00 := by simp [M]
   exact ⟨h, by rw [h, abs_lt]; constructor <;> norm_num⟩
 
 /-- Primer 4, odgovor: delež ogljika je v obeh 0,545 = 54,5 %; spojini z isto formulo imata vedno isti delež.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#primer4-odgovor
-besedilo: »$w(\mathrm{C}) = \dfrac{4 \cdot 12{,}01}{88{,}10} = 0{,}545$, torej $54{,}5\,\%$ v obeh. Izomeri imajo isto formulo, zato vedno tudi isto masno sestavo.« -/
+besedilo: »$w(\mathrm{C}) = \dfrac{4 \cdot 12{,}01}{88{,}10} \approx 0{,}545$, torej $54{,}5\,\%$ v obeh. Izomeri imajo isto formulo, zato vedno tudi isto masno sestavo.« -/
 theorem primer4_odgovor : |4 * 12.01 / 88.10 - (0.545 : ℝ)| < 0.0005 ∧ (0.545 : ℝ) = 54.5 / 100 ∧
     |wC (CH3 + COO + CH2 + CH3) - 0.545| < 0.0005 ∧ |wC (CH3 + CH2 + CH2 + COOH) - 0.545| < 0.0005 ∧
     ∀ f g : Formula, f = g → wC f = wC g := by
@@ -463,11 +463,12 @@ theorem primer4_odgovor : |4 * 12.01 / 88.10 - (0.545 : ℝ)| < 0.0005 ∧ (0.54
 
 example := primer4_odgovor.2.2.2.2 ⟨4, 8, 2⟩ ⟨4, 8, 2⟩ rfl
 
-/-- Formula CₓH₂ₓ ima `D = 1`: dva vodika manjkata zaradi ene dvojne vezi ali enega obroča.
+/-- Obroč iz x skupin CH₂ (cikloalkan) ima formulo CₓH₂ₓ; ta ima `D = 1`: dva vodika manjkata zaradi ene dvojne vezi ali enega obroča.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#alken-ali-cikloalkan
 besedilo: »Formulo $\mathrm{C}_x\mathrm{H}_{2x}$ ima tudi cikloalkan.« -/
-theorem alken_ali_cikloalkan (x : ℕ) : D x (2 * x) = 1 ∧ 2 * x + 2 - 2 * x = 2 := by
-  refine ⟨by unfold D; push_cast; ring, by omega⟩
+theorem alken_ali_cikloalkan (x : ℕ) : (∑ _i : Fin x, CH2.c) = x ∧ (∑ _i : Fin x, CH2.h) = 2 * x ∧
+    D x (2 * x) = 1 ∧ 2 * x + 2 - 2 * x = 2 := by
+  refine ⟨by simp [CH2], by simp [CH2, mul_comm], by unfold D; push_cast; ring, by omega⟩
 
 /-- Povzetek: `D` šteje, koliko vezi je več kot v odprtem drevesu (vsaka dvojna vez in vsak obroč prispeva eno).
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#povzetek-stopnja
@@ -512,7 +513,7 @@ example := kviz5_dva 1 3 2 3 (by norm_num) (by norm_num)
 /-- Kviz 5: 2,30 g etanola je 0,0499 mol, vode je (ohranitev H) trikrat toliko, 0,150 mol, to je 2,70 g; tudi brez vmesnega
 zaokroževanja.
 trditev: KEM-TEK-OS/organske-spojine-v-nalogah#kviz5
-besedilo: »$n(\mathrm{C_2H_5OH}) = \dfrac{2{,}30}{46{,}07} = 0{,}0499\,\mathrm{mol}$, vode je trikrat toliko, $0{,}150\,\mathrm{mol}$, kar je $0{,}150 \cdot 18{,}02 = 2{,}70\,\mathrm{g}$.« -/
+besedilo: »$n(\mathrm{C_2H_5OH}) = \dfrac{2{,}30}{46{,}07} \approx 0{,}0499\,\mathrm{mol}$, vode je trikrat toliko, $0{,}150\,\mathrm{mol}$, kar je $0{,}150 \cdot 18{,}02 \approx 2{,}70\,\mathrm{g}$.« -/
 theorem kviz5 (a b c d : ℝ) (h : 2 * a = c ∧ 6 * a = 2 * d ∧ a + 2 * b = 2 * c + d) (hm : a * 46.07 = 2.30) :
     a = 2.30 / 46.07 ∧ |a - 0.0499| < 0.00005 ∧ d = 3 * a ∧ |d - 0.150| < 0.0005 ∧ |0.150 * 18.02 - (2.70 : ℝ)| < 0.005 ∧
       |d * 18.02 - 2.70| < 0.005 := by

@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-OS-9/magneti-in-magnetno-polje.md
-sha256: 9d8aa800eed5c1fb20593be300665accc38486510f4a4eaa4153ec63730551d0
+sha256: c309f6e63461ad18e7524aaf883d029d9eb9f0d479a43d7fbd5b519cf1a2112b
 Model: azimut je realno število stopinj od severa v smeri urinega kazalca; `smer x` = (vzhodna, severna komponenta) enotskega vektorja z azimutom x. Igla kompasa kaže v smer
 z azimutom δ (odklon proti vzhodu), azimut na kompasu je kot od igle do cilja v smeri urinega kazalca. Razrezan magnet je n kosov v vrsti, `pol i konec` je pol na
 levem ali desnem koncu kosa i (predpostavka iz lekcije: vsak kos ima severni pol na levi in južnega na desni). Pola se odbijata, če sta enaka, sicer se privlačita (pravilo lekcije). Dolžine so v m.
 Ni v Leanu: magnetni poli in njihove sile, tudi da ima vsak kos spet oba pola (izkustveno dejstvo), feromagnetne snovi, silnice, Zemljino polje, vrednost odklona v Sloveniji, poskusi, simulacija, prispodobe,
-zgodbe, navodila. Obrazec α_k = α_z − δ je dokazan za 0 ≤ δ ≤ α_z < 360 (sicer je treba prišteti 360).
+zgodbe, navodila. Obrazec α_k = α_z − δ je dokazan za 0 ≤ δ ≤ α_z < 360, za α_z < δ < 360 pa α_z − δ + 360 (`povzetek_odklon`).
 -/
 module
 
@@ -230,13 +230,25 @@ theorem zemljevid (z : ℝ) (hz : 5 ≤ z) (hz' : z < 360) : (smer (5 + 200) = s
 
 example := (zemljevid 205 (by norm_num) (by norm_num)).2.2 (by norm_num)
 
-/-- Povzetek (0 ≤ δ ≤ z < 360).
+/-- Povzetek (0 ≤ δ < 360, 0 ≤ z < 360): kot k je z − δ, pri negativni razliki pa z − δ + 360.
 trditev: FIZ-OS-9/magneti-in-magnetno-polje#povzetek-odklon
-besedilo: »Magnetni odklon $\delta$ je kot med smerjo igle in geografskim severom (v Sloveniji okoli $5^\circ$ proti vzhodu): $\alpha_\mathrm{k} = \alpha_\mathrm{z} - \delta$.« -/
-theorem povzetek_odklon (z δ k : ℝ) (hδ : 0 ≤ δ) (hz : δ ≤ z) (hz' : z < 360) (hk : 0 ≤ k) (hk' : k < 360) (h : smer (δ + k) = smer z) :
-    k = z - δ := (kompas hδ hz hz' hk hk').1 h
+besedilo: »Magnetni odklon $\delta$ je kot med smerjo igle in geografskim severom (v Sloveniji okoli $5^\circ$ proti vzhodu): $\alpha_\mathrm{k} = \alpha_\mathrm{z} - \delta$ (če je razlika negativna, prištej $360^\circ$).« -/
+theorem povzetek_odklon (z δ k : ℝ) (hδ : 0 ≤ δ) (hδ' : δ < 360) (hz : 0 ≤ z) (hz' : z < 360) (hk : 0 ≤ k) (hk' : k < 360)
+    (h : smer (δ + k) = smer z) : (0 ≤ z - δ → k = z - δ) ∧ (z - δ < 0 → k = z - δ + 360) := by
+  refine ⟨fun a => (kompas hδ (by linarith) hz' hk hk').1 h, fun a => ?_⟩
+  obtain ⟨n, hn⟩ := (smer_enaka _ _).1 h
+  have b : (0 : ℝ) < n := by linarith
+  have c : (n : ℝ) < 2 := by linarith
+  have : n = 1 := by
+    have b' : 0 < n := by exact_mod_cast b
+    have c' : n < 2 := by exact_mod_cast c
+    omega
+  rw [this] at hn; push_cast at hn; linarith
 
-example := povzetek_odklon 62 5 57 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := (povzetek_odklon 62 5 57 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)).1 (by norm_num)
+example := (povzetek_odklon 2 5 357 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  ((smer_enaka _ _).2 ⟨1, by norm_num⟩)).2 (by norm_num)
 
 /-! ## Preveri se -/
 

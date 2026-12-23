@@ -132,7 +132,7 @@ kislina + alkohol $\rightarrow$ ester + voda; ime: alkoholni del na -il + kislin
 
 ### Primer 3 (težji): koliko kisline za vonj ananasa
 
-Slaščičar želi pripraviti $29\,\text{g}$ etil butanoata ($M = 116\,\text{g/mol}$), estra z vonjem ananasa. Iz katere kisline in katerega alkohola ga naredi in koliko gramov kisline potrebuje? Kislina in alkohol reagirata v razmerju $1 : 1$.
+Slaščičar želi pripraviti $29\,\text{g}$ etil butanoata ($M = 116\,\text{g/mol}$), estra z vonjem ananasa. Iz katere kisline in katerega alkohola ga naredi in koliko gramov kisline potrebuje, če se vsa pretvori v ester? Kislina in alkohol reagirata v razmerju $1 : 1$.
 
 **Podatki:** $m_\text{estra} = 29\,\text{g}$, $M_\text{estra} = 116\,\text{g/mol}$, $M(\mathrm{C_3H_7COOH}) = 88\,\text{g/mol}$, razmerje $1 : 1$
 **Iščemo:** kislino, alkohol in maso kisline $m$

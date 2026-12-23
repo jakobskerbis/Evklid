@@ -109,7 +109,7 @@ Navpično prosti pad: $t = \sqrt{\dfrac{2h}{g}}$; vodoravno enakomerno: $x = v_{
 
 **Rešitev:**
 
-1. Navpično zrno začne brez hitrosti, zato pada kot spuščeno: $t = \sqrt{\dfrac{2 \cdot 0{,}80}{9{,}81}} = 0{,}404$, torej $0{,}404\,\mathrm{s}$.
+1. Navpično zrno začne brez hitrosti, zato pada kot spuščeno: $t = \sqrt{\dfrac{2 \cdot 0{,}80}{9{,}81}} \approx 0{,}404$, torej $0{,}404\,\mathrm{s}$.
 2. V tem času se vodoravno giblje enakomerno: $x = 1{,}5 \cdot 0{,}404 = 0{,}606$, torej približno $0{,}61\,\mathrm{m}$.
 3. Odgovor: grah pada $0{,}40\,\mathrm{s}$ in pade $0{,}61\,\mathrm{m}$ od roba mize.
 
@@ -126,10 +126,10 @@ $v_{0x} = v_0 \cos\alpha$, $v_{0y} = v_0 \sin\alpha$, $H = \dfrac{v_{0y}^2}{2g}$
 
 **Rešitev:**
 
-1. Razstavimo hitrost, ker vsako smer računamo posebej. Ker je $\cos 60^\circ = 0{,}5$ in $\sin 60^\circ = 0{,}866$: $v_{0x} = 3{,}0 \cdot 0{,}5 = 1{,}5$ in $v_{0y} = 3{,}0 \cdot 0{,}866 = 2{,}60$ (v $\mathrm{m/s}$).
-2. Navpično je to navpični met z $v_{0y}$: $t_v = \dfrac{2{,}60}{9{,}81} = 0{,}265$, torej $0{,}265\,\mathrm{s}$ do vrha.
-3. Višina: $H = \dfrac{2{,}60^2}{2 \cdot 9{,}81} = 0{,}34$, torej $0{,}34\,\mathrm{m}$ nad roko.
-4. Pristanek je na višini meta, zato smemo uporabiti formulo za domet, v kateri je $\sin 2\alpha = \sin 120^\circ = 0{,}866$: $D = \dfrac{3{,}0^2 \cdot 0{,}866}{9{,}81} = 0{,}79$, torej $0{,}79\,\mathrm{m}$.
+1. Razstavimo hitrost, ker vsako smer računamo posebej. Ker je $\cos 60^\circ = 0{,}5$ in $\sin 60^\circ \approx 0{,}866$: $v_{0x} = 3{,}0 \cdot 0{,}5 = 1{,}5$ in $v_{0y} = 3{,}0 \cdot 0{,}866 \approx 2{,}60$ (v $\mathrm{m/s}$).
+2. Navpično je to navpični met z $v_{0y}$: $t_v = \dfrac{2{,}60}{9{,}81} \approx 0{,}265$, torej $0{,}265\,\mathrm{s}$ do vrha.
+3. Višina: $H = \dfrac{2{,}60^2}{2 \cdot 9{,}81} \approx 0{,}34$, torej $0{,}34\,\mathrm{m}$ nad roko.
+4. Pristanek je na višini meta, zato smemo uporabiti formulo za domet, v kateri je $\sin 2\alpha = \sin 120^\circ \approx 0{,}866$: $D = \dfrac{3{,}0^2 \cdot 0{,}866}{9{,}81} \approx 0{,}79$, torej $0{,}79\,\mathrm{m}$.
 5. V najvišji točki ostane le vodoravna komponenta, $1{,}5\,\mathrm{m/s}$.
 6. Odgovor: kocka se dvigne $0{,}34\,\mathrm{m}$ nad roko, lonec je $0{,}79\,\mathrm{m}$ stran, na vrhu je hitra $1{,}5\,\mathrm{m/s}$.
 
@@ -146,15 +146,15 @@ $D = \dfrac{v_0^2 \sin 2\alpha}{g}$, od koder $\sin 2\alpha = \dfrac{D g}{v_0^2}
 
 **Rešitev:**
 
-1. Tokrat je neznanka kot, zato formulo za domet obrnemo: $\sin 2\alpha = \dfrac{2{,}0 \cdot 9{,}81}{5{,}0^2} = 0{,}785$.
-2. Ker je $0{,}785 < 1$, je met mogoč. Računalo (nastavljeno na stopinje) da $2\alpha_1 = 51{,}7^\circ$, torej $\alpha_1 = 25{,}9^\circ$.
-3. Čas leta pri tem kotu: $\sin 25{,}9^\circ = 0{,}437$, zato $t_1 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}437}{9{,}81} = 0{,}445$, torej $0{,}445\,\mathrm{s}$.
+1. Tokrat je neznanka kot, zato formulo za domet obrnemo: $\sin 2\alpha = \dfrac{2{,}0 \cdot 9{,}81}{5{,}0^2} \approx 0{,}785$.
+2. Ker je $0{,}785 < 1$, je met mogoč. Računalo (nastavljeno na stopinje) da $2\alpha_1 \approx 51{,}7^\circ$, torej $\alpha_1 \approx 25{,}9^\circ$.
+3. Čas leta računamo z nezaokroženim kotom: $\sin 25{,}85^\circ \approx 0{,}436$, zato $t_1 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}436}{9{,}81} \approx 0{,}444$, torej $0{,}444\,\mathrm{s}$.
 4. Sinus pa ima vrednost $0{,}785$ še pri enem kotu med $90^\circ$ in $180^\circ$. Drugi kot meta in njegov čas leta poišči sam.
 
 :::premisli
 Kolikšen je drugi kot $\alpha_2$ in koliko časa leti cmok pri njem? Kateri met izbereš pod napo?
 ---
-$2\alpha_2 = 180^\circ - 51{,}7^\circ = 128{,}3^\circ$, torej $\alpha_2 = 64{,}1^\circ$; kota se res seštejeta v $90^\circ$. Ker je $\sin 64{,}1^\circ = 0{,}900$, je $t_2 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}900}{9{,}81} = 0{,}917$, torej $0{,}917\,\mathrm{s}$, dvakrat dlje. Visok met bi se dvignil za $H = \dfrac{5{,}0^2 \cdot 0{,}900^2}{2 \cdot 9{,}81} = 1{,}03$, torej dober meter, in zadel napo, zato izbereš nizkega pod $25{,}9^\circ$.
+$2\alpha_2 = 180^\circ - 51{,}7^\circ = 128{,}3^\circ$, torej $\alpha_2 \approx 64{,}1^\circ$; kota se res seštejeta v $90^\circ$. Ker je $\sin 64{,}1^\circ \approx 0{,}900$, je $t_2 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}900}{9{,}81} \approx 0{,}917$, torej $0{,}917\,\mathrm{s}$, dvakrat dlje. Visok met bi se dvignil za $H = \dfrac{5{,}0^2 \cdot 0{,}900^2}{2 \cdot 9{,}81} \approx 1{,}03$, torej dober meter, in zadel napo, zato izbereš nizkega pod $25{,}9^\circ$.
 :::
 
 ## Pogoste napake
@@ -228,7 +228,7 @@ točka: 0,9; 0,45 | vrh | nad
 = 0,61 s | 0,02
 ~ 0,30 | To je le čas do vrha. Pot navzdol traja enako dolgo, zato čas podvoji.
 ~ 0,09 | Pozabil si koren: čas do vrha je $\sqrt{\dfrac{2H}{g}}$.
-> $H = 0{,}45\,\mathrm{m}$. Čas do vrha je $\sqrt{\dfrac{2 \cdot 0{,}45}{9{,}81}} = 0{,}303$, torej $0{,}30\,\mathrm{s}$, ves let pa dvakrat toliko, $0{,}61\,\mathrm{s}$.
+> $H = 0{,}45\,\mathrm{m}$. Čas do vrha je $\sqrt{\dfrac{2 \cdot 0{,}45}{9{,}81}} \approx 0{,}303$, torej $0{,}30\,\mathrm{s}$, ves let pa dvakrat toliko, $0{,}61\,\mathrm{s}$.
 
 ? Kuhar vrže kocko sladkorja s pulta, ki je $0{,}90\,\mathrm{m}$ nad tlemi, s hitrostjo $2{,}0\,\mathrm{m/s}$ pod kotom $30^\circ$ navzgor. Dijak računa, kako daleč od pulta pade na tla: 1) $v_{0x} = 2{,}0 \cdot \cos 30^\circ = 1{,}73\,\mathrm{m/s}$; 2) $v_{0y} = 2{,}0 \cdot \sin 30^\circ = 1{,}0\,\mathrm{m/s}$; 3) $D = \dfrac{v_0^2 \sin 60^\circ}{g} = 0{,}35\,\mathrm{m}$. Kje je napaka?
 - V koraku 1: vodoravna komponenta zahteva sinus.
@@ -238,14 +238,14 @@ točka: 0,9; 0,45 | vrh | nad
 + V koraku 3: formula za domet velja le za pristanek na višini meta.
 - Napake ni.
 ~ Kocka pade $0{,}90\,\mathrm{m}$ niže, kot je bila vržena, zato leti dlje, kot pove formula za domet.
-> Čas leta dobiš iz $0 = 0{,}90 + 1{,}0\,t - 4{,}905\,t^2$: $t = 0{,}542\,\mathrm{s}$. Nato $x = 1{,}73 \cdot 0{,}542 = 0{,}94$, torej kocka pade $0{,}94\,\mathrm{m}$ od pulta, ne $0{,}35\,\mathrm{m}$.
+> Čas leta dobiš iz $0 = 0{,}90 + 1{,}0\,t - 4{,}905\,t^2$: $t \approx 0{,}542\,\mathrm{s}$. Nato $x = 1{,}73 \cdot 0{,}542 \approx 0{,}94$, torej kocka pade $0{,}94\,\mathrm{m}$ od pulta, ne $0{,}35\,\mathrm{m}$.
 
 ? Štiri kroglice vržemo z enako hitrostjo pod različnimi koti in vse pristanejo na višini meta. Razvrsti jih od najkrajšega do najdaljšega časa leta.
 1. $15^\circ$
 2. $30^\circ$
 3. $45^\circ$
 4. $75^\circ$
-> Čas leta je $t_l = \dfrac{2 v_0 \sin\alpha}{g}$ in raste s $\sin\alpha$, torej s kotom. Kroglici pod $15^\circ$ in $75^\circ$ padeta enako daleč, a druga je v zraku skoraj štirikrat dlje.
+> Čas leta je $t_l = \dfrac{2 v_0 \sin\alpha}{g}$ in raste s $\sin\alpha$, torej s kotom (do $90^\circ$). Kroglici pod $15^\circ$ in $75^\circ$ padeta enako daleč, a druga je v zraku skoraj štirikrat dlje.
 
 ? Kuhar vrže palačinko iz ponve, da se dvigne $10\,\mathrm{cm}$ nad ponev. Naslednjič jo vrže pod enakim kotom, a z dvakrat večjo hitrostjo. Kako visoko se dvigne zdaj?
 - $20\,\mathrm{cm}$
@@ -267,7 +267,7 @@ vrednost: 2.60^2/(2*9.81) | 0.34
 vrednost: 3.0^2*sin(120°)/9.81 | 0.79
 vrednost: 2.0*9.81/5.0^2 | 0.785
 vrednost: asin(0.785)*180/pi | 51.7
-vrednost: 2*5.0*sin(25.9°)/9.81 | 0.445
+vrednost: 2*5.0*sin(25.85°)/9.81 | 0.444
 vrednost: 180-51.7 | 128.3
 vrednost: 2*5.0*sin(64.1°)/9.81 | 0.917
 vrednost: 5.0^2*0.900^2/(2*9.81) | 1.03

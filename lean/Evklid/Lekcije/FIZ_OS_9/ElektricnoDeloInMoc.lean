@@ -484,10 +484,11 @@ example := led_izkoristek 3 (1 / 14) (1 / 2) (by norm_num) (by norm_num) (by nor
 
 /-! ## Preveri se -/
 
-/-- Kviz 1: 1 W · 1 s = 1 J; kilovatna ura je tudi mnogokratnik joula.
+/-- Kviz 1: 1 W · 1 s = 1 J; kilovatna ura je 3 600 000 J.
 trditev: FIZ-OS-9/elektricno-delo-in-moc#kviz-ws
 besedilo: »je enaka $1\,\mathrm{J}$. Je enota za delo.« -/
-theorem kviz_ws (W s J : ℝ) (hW : W = J / s) (hs : s ≠ 0) : 1 * W * (1 * s) = 1 * J := by rw [hW]; field_simp
+theorem kviz_ws (W s J : ℝ) (hW : W = J / s) (hs : s ≠ 0) : 1 * W * (1 * s) = 1 * J ∧ 1 * kWh = 3600000 :=
+  ⟨by rw [hW]; field_simp, by enote⟩
 
 example := kviz_ws 1 1 1 (by norm_num) (by norm_num)
 

@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/KEM-SS-1/topnost-in-sestava-raztopin.md
-sha256: 65c74360d623c99a0750aa3de56d163b37ea166e86a0a36c362f6bfcb852be33
+sha256: 054f873b76c20f3faa2ffb690a14d0adf63a2b1d84b9677307d28f4f595b4beb
 Model: količine so realna števila v enotah lekcije (mase v g ali kg, prostornine v L, masna koncentracija in gostota v g/L, množinska
 koncentracija v mol/L, topnost `S` v g na 100 g vode); enote so izpuščene, pretvorbe (mL, mg, m³) so faktorji. `delez t r = t / r` je
 masni delež. Nasičena raztopina ima na vsakih 100 g vode `S` g topljenca. Pri izparevanju se ohrani masa topljenca, pri mešanju se
-seštejejo mase (predpostavki lekcije). Lekcija zaokrožene vrednosti piše z »=« (0,524 = 52,4 %; 0,265 = 26,5 %; 35,9; 0,614; 132,1;
-34,0), dokazane so z mejo pol enote zadnjega zapisanega mesta. Vrednosti topnosti so vzete iz lekcije, med točkama diagrama je
-krivulja nadomeščena z daljico.
+seštejejo mase (predpostavki lekcije). Zaokrožene vrednosti (≈ 0,524 = 52,4 %; 0,265 = 26,5 %; 35,9; 0,614; 132,1;
+34,0) so dokazane z mejo pol enote zadnjega zapisanega mesta. Vrednosti topnosti so vzete iz lekcije, med točkama diagrama je
+krivulja nadomeščena z daljico; pri 80 g da tetiva 47,45 °C, meja 1 °C pri »približno 48 °C« je zaradi odčitka z grafa.
 Ni v Leanu: izmerjene topnosti, hidratacija in zgradba raztopine, kakšna je prenasičena raztopina, prekristalizacija kot postopek,
 zakaj so plini v topli vodi slabše topni, poskusi in zgodbe, risbe, imena spojin.
 -/
@@ -53,7 +53,7 @@ example := nasicena_delez 36 90 250 (by norm_num) (by norm_num) (by norm_num)
 
 /-- KNO₃ pri 60 °C: delež je 110/210, na tri decimalke 0,524 oziroma 52,4 %.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#kno3-delez
-besedilo: »Topnost lahko odčitaš z diagrama. Pri $60\,^\circ\mathrm{C}$ je topnost $\mathrm{KNO_3}$ $110\,\mathrm{g}$, zato ima nasičena raztopina $w = \dfrac{110}{210} = 0{,}524 = 52{,}4\,\%$.« -/
+besedilo: »Topnost lahko odčitaš z diagrama. Pri $60\,^\circ\mathrm{C}$ je topnost $\mathrm{KNO_3}$ $110\,\mathrm{g}$, zato ima nasičena raztopina $w = \dfrac{110}{210} \approx 0{,}524 = 52{,}4\,\%$.« -/
 theorem kno3_delez (w : ℝ) (h : w = delez 110 (110 + 100)) :
     w = 110 / 210 ∧ |w - 0.524| ≤ 0.0005 ∧ |100 * w - 52.4| ≤ 0.05 := by
   subst h
@@ -178,7 +178,7 @@ theorem povprecje (w₁ m₁ w₂ m₂ : ℝ) (h₁ : 0 < m₁) (h₂ : 0 < m₂
 
 /-- Čista voda ima delež 0, čista sol 1 = 100 %; pri različnih deležih je povprečje pravilno natanko pri enakih masah.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#povprecje-delezev
-besedilo: »Čista voda ima $w = 0$, dodana trdna sol pa je kot »raztopina« z $w = 100\,\%$. Odstotkov ne seštevaš. Povprečje odstotkov je pravilno le, kadar sta masi raztopin enaki.« -/
+besedilo: »Čista voda ima $w = 0$, dodana trdna sol pa je kot »raztopina« z $w = 100\,\%$. Odstotkov ne seštevaš. Povprečje različnih odstotkov je pravilno le, kadar sta masi raztopin enaki.« -/
 theorem povprecje_delezev (m w₁ w₂ m₁ m₂ : ℝ) (hm : 0 < m) (h₁ : 0 < m₁) (h₂ : 0 < m₂) (hw : w₁ ≠ w₂) :
     delez 0 m = 0 ∧ delez m m = 100 / 100 ∧ (zmes w₁ m₁ w₂ m₂ = (w₁ + w₂) / 2 ↔ m₁ = m₂) := by
   refine ⟨by simp [delez], by rw [delez, div_self hm.ne']; norm_num, ?_⟩
@@ -219,7 +219,7 @@ example := primer1_masa 136 (by norm_num)
 
 /-- Primer 1, korak 2: delež je 36,0/136, na tri decimalke 0,265 oziroma 26,5 %.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#primer1-delez
-besedilo: »$$w = \frac{36{,}0}{136} = 0{,}265 = 26{,}5\,\%$$« -/
+besedilo: »$$w = \frac{36{,}0}{136} \approx 0{,}265 = 26{,}5\,\%$$« -/
 theorem primer1_delez (w : ℝ) (h : w = delez 36.0 (36.0 + 100)) :
     w = 36.0 / 136 ∧ |w - 0.265| ≤ 0.0005 ∧ |100 * w - 26.5| ≤ 0.05 := by
   subst h
@@ -262,7 +262,7 @@ example := primer2_gostota 1025 (by norm_num)
 
 /-- Primer 2, korak 2: 0,035 · 1025 = 35,875, na desetinko 35,9.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#primer2-gama
-besedilo: »$$\gamma = 0{,}035 \cdot 1025 = 35{,}9\,\mathrm{g/L}$$« -/
+besedilo: »$$\gamma = 0{,}035 \cdot 1025 \approx 35{,}9\,\mathrm{g/L}$$« -/
 theorem primer2_gama (γ : ℝ) (h : γ = 3.5 / 100 * (1.025 / mL)) : γ = 0.035 * 1025 ∧ |γ - 35.9| ≤ 0.05 := by
   subst h
   refine ⟨by norm_num [mL], ?_⟩
@@ -272,7 +272,7 @@ example := primer2_gama 35.875 (by norm_num [mL])
 
 /-- Primer 2, korak 3: 35,9/58,44 je na tri decimalke 0,614; enako da nezaokrožena masna koncentracija.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#primer2-c
-besedilo: »$$c = \frac{35{,}9}{58{,}44} = 0{,}614\,\mathrm{mol/L}$$« -/
+besedilo: »$$c = \frac{35{,}9}{58{,}44} \approx 0{,}614\,\mathrm{mol/L}$$« -/
 theorem primer2_c : |(35.9 / 58.44 : ℝ) - 0.614| ≤ 0.0005 ∧ |(0.035 * 1025 / 58.44 : ℝ) - 0.614| ≤ 0.0005 := by
   constructor <;> rw [abs_le] <;> constructor <;> norm_num
 
@@ -308,7 +308,7 @@ example := primer3_sol 35 (by norm_num [delez])
 
 /-- Primer 3, korak 2: raztopina s 35 kg soli je nasičena pri masi 35/0,265, na desetinko 132,1 kg.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#primer3-masa
-besedilo: »$$m_2 = \frac{35\,\mathrm{kg}}{0{,}265} = 132{,}1\,\mathrm{kg}$$« -/
+besedilo: »$$m_2 = \frac{35\,\mathrm{kg}}{0{,}265} \approx 132{,}1\,\mathrm{kg}$$« -/
 theorem primer3_masa (m₂ : ℝ) (hm : 0 < m₂) (h : 0.265 = delez 35 m₂) : m₂ = 35 / 0.265 ∧ |m₂ - 132.1| ≤ 0.05 := by
   rw [delez_iff _ _ _ hm] at h
   have h1 : m₂ = 35 / 0.265 := by rw [eq_div_iff (by norm_num)]; linarith
@@ -529,7 +529,7 @@ example := kviz_kcl_voda 74.6 (2540 / 74.6) (by norm_num) (by norm_num)
 
 /-- Iz deleža 25,4 % je topnost KCl 25,4/74,6 · 100, na desetinko 34,0 g.
 trditev: KEM-SS-1/topnost-in-sestava-raztopin#kviz-kcl
-besedilo: »V $100\,\mathrm{g}$ raztopine je $25{,}4\,\mathrm{g}$ $\mathrm{KCl}$ in $74{,}6\,\mathrm{g}$ vode. Na $100\,\mathrm{g}$ vode: $S = \dfrac{25{,}4}{74{,}6} \cdot 100\,\mathrm{g} = 34{,}0\,\mathrm{g}$.« -/
+besedilo: »V $100\,\mathrm{g}$ raztopine je $25{,}4\,\mathrm{g}$ $\mathrm{KCl}$ in $74{,}6\,\mathrm{g}$ vode. Na $100\,\mathrm{g}$ vode: $S = \dfrac{25{,}4}{74{,}6} \cdot 100\,\mathrm{g} \approx 34{,}0\,\mathrm{g}$.« -/
 theorem kviz_kcl (v S : ℝ) (hv : 25.4 + v = 100) (h : S / 100 = 25.4 / v) :
     v = 74.6 ∧ S = 25.4 / 74.6 * 100 ∧ |S - 34.0| ≤ 0.05 := by
   have h1 := (kviz_kcl_voda v S hv h).1

@@ -1,14 +1,14 @@
 /-
 vir: content/lessons/KEM-SS-1/kristali-in-trdne-snovi.md
-sha256: cb85d65e51ced6cfb21c4c3640ddd8598d89d9dce0458e7c11a2faa84c3040c3
+sha256: 8106aa4d135aafa1b03cdfb03a7b7ca704f559b031232faa2c7ad0493bf528ab
 Model: polmeri ionov so števila v pm (podatki lekcije), razmerje je r₊/r₋. `ks x` je pravilo lekcije: nad 0,732 je KŠ 8, od 0,414 do
 0,732 KŠ 6, pod 0,414 KŠ 4. Mreže so točke s celimi koordinatami: v NaCl je Na⁺ na točkah s sodo in Cl⁻ na točkah z liho vsoto
-koordinat (enota je pol roba celice), premik med nasprotnima ionoma ima torej liho vsoto; v CsCl in v mreži železa je sosed na (x, y, z) z lihimi koordinatami, če je opazovani delec v izhodišču
+koordinat (enota je pol roba celice), premik med nasprotnima ionoma ima torej liho vsoto; v CsCl je sosed na (x, y, z) z lihimi koordinatami, če je opazovani delec v izhodišču
 (enota je pol roba kocke); tesni sklad so točke s sodo vsoto koordinat. Najbližji sosedi so točke z najmanjšim kvadratom razdalje od delca v
 izhodišču. Ioni so v izpeljavi mej kroglice, ki se dotikajo. Vrsta kristala iz formule je pravilo Primera 1 (kovine in izjeme so podane).
 Ni v Leanu: tališča, trdota, prevodnost, topnost in njihovi vzroki, amorfne snovi, laboratorijski vzorci A–D (»nizko« in »zelo visoko«
 tališče nimata številske meje), alotropija, uporaba; da imajo snovi res te mreže in da pravilo velja (sama lekcija navaja izjemo KCl);
-risbe in simulacije. Vrednosti razmerij so v lekciji zapisane z »=«, dokazane pa so kot zaokrožene na tri decimalke.
+risbe in simulacije. Vrednosti razmerij (≈) so dokazane kot zaokrožene na tri decimalke.
 -/
 module
 
@@ -213,7 +213,7 @@ theorem kuhinja : kristal [.Na, .Cl] = .ionski ∧ kristal [.C, .H, .O] = .molek
 
 /-- Primer 2, 1. korak: 102/181 je na tri decimalke 0,564; razmerje ni odvisno od enote dolžine (faktor c ≠ 0).
 trditev: KEM-SS-1/kristali-in-trdne-snovi#nacl-razmerje
-besedilo: »$\mathrm{NaCl}$: $102\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}564$ (enoti se pokrajšata).« -/
+besedilo: »$\mathrm{NaCl}$: $102\,\mathrm{pm} / 181\,\mathrm{pm} \approx 0{,}564$ (enoti se pokrajšata).« -/
 theorem nacl_razmerje : |(102 : ℝ) / 181 - 0.564| < 0.0005 ∧ ∀ c : ℝ, c ≠ 0 → (102 * c) / (181 * c) = 102 / 181 := by
   refine ⟨?_, fun c hc => mul_div_mul_right _ _ hc⟩
   rw [abs_lt]
@@ -229,7 +229,7 @@ theorem nacl_ks : (0.414 : ℝ) < 0.564 ∧ (0.564 : ℝ) < 0.732 ∧ ks 0.564 =
 
 /-- Primer 2, 3. korak: 167/181 je na tri decimalke 0,923.
 trditev: KEM-SS-1/kristali-in-trdne-snovi#cscl-razmerje
-besedilo: »$\mathrm{CsCl}$: $167\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}923$.« -/
+besedilo: »$\mathrm{CsCl}$: $167\,\mathrm{pm} / 181\,\mathrm{pm} \approx 0{,}923$.« -/
 theorem cscl_razmerje : |(167 : ℝ) / 181 - 0.923| < 0.0005 := by
   rw [abs_lt]
   norm_num
@@ -251,7 +251,7 @@ theorem razmerji_odgovor : |(102 : ℝ) / 181 - 0.564| < 0.0005 ∧ |(167 : ℝ)
 
 /-- Primer 4: 72/140 je na tri decimalke 0,514, med 0,414 in 0,732, zato KŠ 6 kot NaCl.
 trditev: KEM-SS-1/kristali-in-trdne-snovi#mgo
-besedilo: »$72\,\mathrm{pm} / 140\,\mathrm{pm} = 0{,}514$. Razmerje leži med $0{,}414$ in $0{,}732$, zato je KŠ $6$ in $\mathrm{MgO}$ ima mrežo kot $\mathrm{NaCl}$.« -/
+besedilo: »$72\,\mathrm{pm} / 140\,\mathrm{pm} \approx 0{,}514$. Razmerje leži med $0{,}414$ in $0{,}732$, zato je KŠ $6$ in $\mathrm{MgO}$ ima mrežo kot $\mathrm{NaCl}$.« -/
 theorem mgo : |(72 : ℝ) / 140 - 0.514| < 0.0005 ∧ (0.414 : ℝ) < 72 / 140 ∧ (72 : ℝ) / 140 < 0.732 ∧ ks (72 / 140) = 6 ∧
     ks (72 / 140) = ks (102 / 181) := by
   have e : ks (72 / 140) = 6 := (ks_pravilo _).2 (by norm_num) (by norm_num)
@@ -275,7 +275,7 @@ theorem koren3 : 1.732 < √3 ∧ √3 < 1.7321 :=
 izreku D = √2·2r₋, zato r₊ + r₋ = √2·r₋ in r₊/r₋ = √2 − 1 ≈ 0,414. V kocki z robom 2r₋ in prostorsko diagonalo 2(r₊ + r₋) je
 r₊/r₋ = √3 − 1 ≈ 0,732.
 trditev: KEM-SS-1/kristali-in-trdne-snovi#meji
-besedilo: »Ko se anioni dotikajo med seboj in kationa, je stranica kvadrata $2r_-$, diagonala pa $2(r_+ + r_-)$. Diagonala je $\sqrt{2}$-krat daljša od stranice, zato je $r_+ + r_- = \sqrt{2}\,r_-$ in $r_+/r_- = \sqrt{2} - 1 = 0{,}414$. Pri KŠ $8$ se anioni dotikajo vzdolž roba kocke, kation pa vzdolž prostorske diagonale, ki je $\sqrt{3}$-krat daljša od roba: $r_+/r_- = \sqrt{3} - 1 = 0{,}732$« -/
+besedilo: »Ko se anioni dotikajo med seboj in kationa, je stranica kvadrata $2r_-$, diagonala pa $2(r_+ + r_-)$. Diagonala je $\sqrt{2}$-krat daljša od stranice, zato je $r_+ + r_- = \sqrt{2}\,r_-$ in $r_+/r_- = \sqrt{2} - 1 \approx 0{,}414$. Pri KŠ $8$ se anioni dotikajo vzdolž roba kocke, kation pa vzdolž prostorske diagonale, ki je $\sqrt{3}$-krat daljša od roba: $r_+/r_- = \sqrt{3} - 1 \approx 0{,}732$« -/
 theorem meji (rp rm : ℝ) (hp : 0 < rp) (hm : 0 < rm) :
     ((2 * (rp + rm)) ^ 2 = (2 * rm) ^ 2 + (2 * rm) ^ 2 → 2 * (rp + rm) = √2 * (2 * rm) ∧ rp + rm = √2 * rm ∧ rp / rm = √2 - 1) ∧
       ((2 * (rp + rm)) ^ 2 = (2 * rm) ^ 2 + (2 * rm) ^ 2 + (2 * rm) ^ 2 → 2 * (rp + rm) = √3 * (2 * rm) ∧ rp / rm = √3 - 1) ∧
@@ -304,7 +304,7 @@ example := (meji (√2 - 1) 1 (by linarith [koren2.1]) (by norm_num)).1 (by
 
 /-- Bolj natančno: 138/181 je na tri decimalke 0,762, kar je nad mejo; pravilo bi za KCl napovedalo KŠ 8, mreža NaCl pa ima KŠ 6.
 trditev: KEM-SS-1/kristali-in-trdne-snovi#kcl
-besedilo: »Kalijev klorid ima razmerje $138\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}762$« -/
+besedilo: »Kalijev klorid ima razmerje $138\,\mathrm{pm} / 181\,\mathrm{pm} \approx 0{,}762$« -/
 theorem kcl : |(138 : ℝ) / 181 - 0.762| < 0.0005 ∧ (0.732 : ℝ) < 138 / 181 ∧ ks (138 / 181) = 8 ∧
     (najblizji fun p => Odd (p.1 + p.2.1 + p.2.2)).ncard ≠ ks (138 / 181) := by
   have e : ks (138 / 181) = 8 := (ks_pravilo _).1 (by norm_num)
@@ -351,7 +351,7 @@ theorem kviz_csbr_obrnjeno : |(196 : ℝ) / 167 - 1.17| < 0.005 ∧ (196 : ℝ) 
 
 /-- Kviz 8: 167/196 je na tri decimalke 0,852, več kot 0,732, zato KŠ 8 kot CsCl.
 trditev: KEM-SS-1/kristali-in-trdne-snovi#kviz-csbr
-besedilo: »$167\,\mathrm{pm} / 196\,\mathrm{pm} = 0{,}852$, več kot $0{,}732$: $\mathrm{CsBr}$ ima KŠ $8$ in mrežo kot $\mathrm{CsCl}$.« -/
+besedilo: »$167\,\mathrm{pm} / 196\,\mathrm{pm} \approx 0{,}852$, več kot $0{,}732$: $\mathrm{CsBr}$ ima KŠ $8$ in mrežo kot $\mathrm{CsCl}$.« -/
 theorem kviz_csbr : |(167 : ℝ) / 196 - 0.852| < 0.0005 ∧ (0.732 : ℝ) < 167 / 196 ∧ ks (167 / 196) = 8 ∧
     ks (167 / 196) = ks (167 / 181) := by
   have e : ks (167 / 196) = 8 := (ks_pravilo _).1 (by norm_num)

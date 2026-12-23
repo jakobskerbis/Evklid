@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci.md
-sha256: 31bd85fa0afc8994b18827daa6aa35b3c02e6dac27ef76c9d2a4752e8a2b247b
+sha256: 121ecc1298a695250c77f5115d185082761a27163faade0bb9cff82b4160f866
 Model: gibanje v navpični ravnini, vektorji so pari realnih števil (vodoravno, navpično), količine v osnovnih enotah SI, `st x` je kot x° v
 radianih. Klanec z naklonom α pada v desno: `dol α` je enotski vektor po klancu navzdol, `ven α` pravokotno iz klanca. `Klanec m g α N F a`
 je 2. Newtonov zakon za telo na klancu: teža + N·ven + F·dol = m·a·dol; F je sila podlage vzdolž klanca (pozitivna navzdol), a pospešek po
@@ -420,7 +420,7 @@ theorem primer1_komponenti : |sin (st 25) - 0.4226| < 0.0001 / 2 ∧ |cos (st 25
 
 /-- Primer 1: pospešek z zaokroženimi vrednostmi in natančno, na dve decimalki; pri vsaki masi je isti.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#primer1-pospesek
-besedilo: »Pospešek: $a = 9{,}81 \cdot (0{,}4226 - 0{,}30 \cdot 0{,}9063) = 1{,}48\,\mathrm{m/s^2}$. Masa se ne pojavi, ker sta obe sili sorazmerni z njo.« -/
+besedilo: »Pospešek: $a = 9{,}81 \cdot (0{,}4226 - 0{,}30 \cdot 0{,}9063) \approx 1{,}48\,\mathrm{m/s^2}$. Masa se ne pojavi, ker sta obe sili sorazmerni z njo.« -/
 theorem primer1_pospesek (m N a : ℝ) (hm : 0 < m) (h : Klanec m 9.81 (st 25) N (-(0.30 * N)) a) :
     |(9.81 * (0.4226 - 0.30 * 0.9063) : ℝ) - 1.48| < 0.005 ∧ |a - 1.48| < 0.005 ∧
       ∀ m' N' a' : ℝ, 0 < m' → Klanec m' 9.81 (st 25) N' (-(0.30 * N')) a' → a' = a := by
@@ -482,7 +482,7 @@ example := primer2_obrazec 1 1 _ _ _ _ _ (zicnica_obstaja 1 1 1 one_pos one_pos)
 
 /-- Primer 2: sile v N na dve decimalki; teža uteži je večja od vsote sil, ki nasprotujeta.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#primer2-smer
-besedilo: »Smer: utež vleče s silo $m_2 g = 29{,}43\,\mathrm{N}$. Zaboju vzdolž pobočja nasprotujeta $m_1 g\sin\alpha = 19{,}62\,\mathrm{N}$ in trenje $k_\mathrm{tr} m_1 g\cos\alpha = 6{,}80\,\mathrm{N}$, skupaj $26{,}42\,\mathrm{N}$. Utež je močnejša, zato gre zaboj navzgor in trenje nanj kaže navzdol.« -/
+besedilo: »Smer: utež vleče s silo $m_2 g = 29{,}43\,\mathrm{N}$. Zaboju vzdolž pobočja nasprotujeta $m_1 g\sin\alpha = 19{,}62\,\mathrm{N}$ in trenje $k_\mathrm{tr} m_1 g\cos\alpha \approx 6{,}80\,\mathrm{N}$, skupaj $26{,}42\,\mathrm{N}$. Utež je močnejša, zato gre zaboj navzgor in trenje nanj kaže navzdol.« -/
 theorem primer2_smer : 3.0 * 9.81 = (29.43 : ℝ) ∧ 4.0 * 9.81 * sin (st 30) = 19.62 ∧
     |0.20 * 4.0 * 9.81 * cos (st 30) - 6.80| < 0.005 ∧
     |4.0 * 9.81 * sin (st 30) + 0.20 * 4.0 * 9.81 * cos (st 30) - 26.42| < 0.005 ∧
@@ -631,7 +631,7 @@ theorem primer3_kot : |arctan 0.12 * 180 / π - 6.84| < 0.005 ∧ |sin (arctan 0
 
 /-- Primer 3: pojemek z zaokroženimi vrednostmi in natančno, na dve decimalki, ne glede na maso avta.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#primer3-pojemek
-besedilo: »Pojemek je razlika: $a = 9{,}81 \cdot (0{,}70 \cdot 0{,}9929 - 0{,}1191) = 5{,}65\,\mathrm{m/s^2}$.« -/
+besedilo: »Pojemek je razlika: $a = 9{,}81 \cdot (0{,}70 \cdot 0{,}9929 - 0{,}1191) \approx 5{,}65\,\mathrm{m/s^2}$.« -/
 theorem primer3_pojemek (m N a : ℝ) (hm : 0 < m) (h : Klanec m 9.81 (arctan 0.12) N (-(0.70 * N)) (-a)) :
     |(9.81 * (0.70 * 0.9929 - 0.1191) : ℝ) - 5.65| < 0.005 ∧ |a - 5.65| < 0.005 := by
   obtain ⟨s1, s2, c1, c2⟩ := kot12
@@ -788,7 +788,7 @@ theorem kvader_vzdolz : 19.62 * sin (st 30) = 19.62 * 0.5 ∧ 19.62 * sin (st 30
 
 /-- Kvader: normalna sila v N na dve decimalki; cos 30° na tri decimalke.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kvader-pravokotno
-besedilo: »Pravokotno: $F_\mathrm{N} = 19{,}62 \cdot \cos 30^\circ = 19{,}62 \cdot 0{,}866 = 16{,}99\,\mathrm{N}$.« -/
+besedilo: »Pravokotno: $F_\mathrm{N} = 19{,}62 \cdot \cos 30^\circ \approx 19{,}62 \cdot 0{,}866 \approx 16{,}99\,\mathrm{N}$.« -/
 theorem kvader_pravokotno (N F a : ℝ) (h : Klanec 2.0 9.81 (st 30) N F a) :
     N = 19.62 * cos (st 30) ∧ |cos (st 30) - 0.866| < 0.0005 ∧ |(19.62 * 0.866 : ℝ) - 16.99| < 0.005 ∧ |N - 16.99| < 0.005 := by
   have e : N = 19.62 * cos (st 30) := by rw [normalna_sila _ _ _ _ _ _ h]; norm_num
@@ -800,7 +800,7 @@ example := kvader_pravokotno _ _ _ (drsenje_obstaja 2.0 9.81 (st 30) 0.4)
 
 /-- Kvader: največje lepenje v N na dve decimalki je manjše od 9,81 N, zato telo ne more obmirovati.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kvader-lepenje
-besedilo: »Največje lepenje: $0{,}5 \cdot 16{,}99 = 8{,}50\,\mathrm{N}$. To je manj kot $9{,}81\,\mathrm{N}$, zato kvader zdrsne.« -/
+besedilo: »Največje lepenje: $0{,}5 \cdot 16{,}99 \approx 8{,}50\,\mathrm{N}$. To je manj kot $9{,}81\,\mathrm{N}$, zato kvader zdrsne.« -/
 theorem kvader_lepenje (N F a : ℝ) (h : Klanec 2.0 9.81 (st 30) N F a) :
     |(0.5 * 16.99 : ℝ) - 8.50| ≤ 0.005 ∧ |0.5 * N - 8.50| < 0.005 ∧ 0.5 * N < 9.81 ∧ ¬Obmiruje 2.0 9.81 (st 30) 0.5 := by
   obtain ⟨-, -, k1, k2⟩ := koreni
@@ -818,7 +818,7 @@ example := kvader_lepenje _ _ _ (drsenje_obstaja 2.0 9.81 (st 30) 0.4)
 
 /-- Kvader: trenje v N na dve decimalki.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kvader-trenje
-besedilo: »Trenje med drsenjem: $0{,}4 \cdot 16{,}99 = 6{,}80\,\mathrm{N}$.« -/
+besedilo: »Trenje med drsenjem: $0{,}4 \cdot 16{,}99 \approx 6{,}80\,\mathrm{N}$.« -/
 theorem kvader_trenje (N F a : ℝ) (h : Klanec 2.0 9.81 (st 30) N F a) :
     |(0.4 * 16.99 : ℝ) - 6.80| < 0.005 ∧ |0.4 * N - 6.80| < 0.005 := by
   have := abs_lt.mp (kvader_pravokotno N F a h).2.2.2
@@ -831,7 +831,7 @@ example := kvader_trenje _ _ _ (drsenje_obstaja 2.0 9.81 (st 30) 0.4)
 
 /-- Kvader: rezultanta v N in pospešek, na dve decimalki.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kvader-rezultanta
-besedilo: »Rezultanta: $9{,}81 - 6{,}80 = 3{,}01\,\mathrm{N}$, pospešek $3{,}01 / 2{,}0 = 1{,}51\,\mathrm{m/s^2}$.« -/
+besedilo: »Rezultanta: $9{,}81 - 6{,}80 = 3{,}01\,\mathrm{N}$, pospešek $3{,}01 / 2{,}0 \approx 1{,}51\,\mathrm{m/s^2}$.« -/
 theorem kvader_rezultanta (N a : ℝ) (h : Klanec 2.0 9.81 (st 30) N (-(0.4 * N)) a) :
     (9.81 - 6.80 : ℝ) = 3.01 ∧ |2.0 * a - 3.01| < 0.005 ∧ |(3.01 / 2.0 : ℝ) - 1.51| ≤ 0.005 ∧ |a - 1.51| < 0.005 := by
   obtain ⟨-, -, k1, k2⟩ := koreni
@@ -843,7 +843,7 @@ example := kvader_rezultanta _ _ (drsenje_obstaja 2.0 9.81 (st 30) 0.4)
 
 /-- Kvader: obrazec za pospešek z zaokroženim kosinusom, na dve decimalki.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kvader-kontrola
-besedilo: »$9{,}81 \cdot (0{,}5 - 0{,}4 \cdot 0{,}866) = 1{,}51\,\mathrm{m/s^2}$.« -/
+besedilo: »$9{,}81 \cdot (0{,}5 - 0{,}4 \cdot 0{,}866) \approx 1{,}51\,\mathrm{m/s^2}$.« -/
 theorem kvader_kontrola : |(9.81 * (0.5 - 0.4 * 0.866) : ℝ) - 1.51| < 0.005 := by norm_num [abs_lt]
 
 /-! ## Preveri se -/
@@ -907,7 +907,7 @@ example := kviz_dvojni_masi 1 1 1 1 1 _ _ _ _ one_pos one_pos (zicnica_obstaja 1
 
 /-- Miza je klanec z α = 0, m₁ = 2,0 kg, m₂ = 1,0 kg: brez trenja bi bil pospešek 9,81/3 = 3,27, kar ni pravi; trenje je 4,905 N ≈ 4,91 N.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kviz-brez-trenja
-besedilo: »Pozabil si na trenje: $9{,}81 / 3$. Trenje na kvadru je $0{,}25 \cdot 2{,}0 \cdot 9{,}81 = 4{,}91\,\mathrm{N}$.« -/
+besedilo: »Pozabil si na trenje: $9{,}81 / 3$. Trenje na kvadru je $0{,}25 \cdot 2{,}0 \cdot 9{,}81 \approx 4{,}91\,\mathrm{N}$.« -/
 theorem kviz_brez_trenja (T a : ℝ) (h : Zicnica 2.0 1.0 9.81 0 0.25 T a) (T' a' : ℝ) (h' : Zicnica 2.0 1.0 9.81 0 0 T' a') :
     a' = 9.81 / 3 ∧ (9.81 / 3 : ℝ) = 3.27 ∧ a ≠ a' ∧ |(0.25 * 2.0 * 9.81 : ℝ) - 4.91| ≤ 0.005 := by
   have e := (zicnica_a (by norm_num) (by norm_num) h).1

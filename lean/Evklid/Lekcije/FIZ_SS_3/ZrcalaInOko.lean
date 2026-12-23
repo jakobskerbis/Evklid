@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-SS-3/zrcala-in-oko.md
-sha256: 1c0d9381f20ffbbde7aaef8b3c943b90c6226a01e85ff0055a058ff91382b8ed
+sha256: db3b0446ff15aa707261b5f03b6b98e059c890d1b2f387abd586d8dc122f3ea3
 Model: količine so realna števila v metrih oziroma dioptrijah (1/m); kjer lekcija računa v cm ali km, je cm faktor `cm`, km faktor `km`.
 Odboj: smer d se na zrcalu z normalo n (dolžine 1) spremeni v d − 2(d·n)n (odbojni zakon, `odboj`). Gorišče krogelnega
 zrcala je izpeljano iz tega: lega presečišča odbitega vzporednega žarka z osjo in njena limita za žarke tik ob osi.
 Slika (`Slika f a P b y`): os x meri v smer, kamor svetloba po napravi gre (pri leči za njo, pri zrcalu pred njim); na razdalji x = b se
 sekata premici vzporednega žarka P − (P/f)x in žarka v teme oziroma skozi središče −(P/a)x, presečišče je na višini y. y > 0 je
 pokončna, y < 0 obrnjena slika, b > 0 realna, b < 0 navidezna (sekajo se podaljški). f > 0 zbiralno, f < 0 razpršilno. Ravnina
-naprave je tanka (približek žarkov blizu osi). Zaokrožene vrednosti (tudi kjer piše »=«) so dokazane z mejami na zapisana mesta;
+naprave je tanka (približek žarkov blizu osi). Zaokrožene vrednosti so dokazane z mejami na zapisana mesta;
 0,625 → 0,63 je natanko na polovici zadnjega mesta, zato meja z ≤. Zelo oddaljen predmet pomeni 1/a = 0.
 Ni v Leanu: da žarki, ki niso blizu osi, dajo neostro sliko, značilni žarki kot fizikalno dejstvo (predpostavka modela), dogovor o
 predznakih, zgradba in delovanje očesa, akomodacija z mišico, starovidnost, lomnost roženice in gledanje pod vodo (lomni količniki),
@@ -279,7 +279,7 @@ example := (preverba_risbe _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num) z
 
 /-- Razlaga 6: razpršilna leča: b < 0 za vsak a, slika pokončna in pomanjšana; a = 4, f = −2 da b = −4/3 ≈ −1,33 in S/P = 1/3.
 trditev: FIZ-SS-3/zrcala-in-oko#razprsilna-leca
-besedilo: »slika je vedno navidezna, pokončna in pomanjšana, saj iz enačbe leče z $f < 0$ izide $b < 0$ za vsak $a$. Na risbi je $a = 4$ in $f = -2$, zato $b = -1{,}33$ in $S/P = 1/3$.« -/
+besedilo: »slika je vedno navidezna, pokončna in pomanjšana, saj iz enačbe leče z $f < 0$ izide $b < 0$ za vsak $a$. Na risbi je $a = 4$ in $f = -2$, zato $b \approx -1{,}33$ in $S/P = 1/3$.« -/
 theorem razprsilna_leca (f a P b y : ℝ) (hf : f < 0) (ha : 0 < a) (hP : 0 < P) (h : Slika f a P b y) :
     b < 0 ∧ 0 < y ∧ y < P ∧ (a = 4 → f = -2 → |b - -1.33| < 0.005 ∧ |y| / P = 1 / 3) := by
   have r := razprsilna hf ha hP h
@@ -319,7 +319,7 @@ example := oko_dalec 0.017 0.017 rfl (by norm_num)
 
 /-- Razlaga 7: predmet na 25 cm: 1/f = 62,8 ≈ 63 (na celo).
 trditev: FIZ-SS-3/zrcala-in-oko#oko-blizu
-besedilo: »$$\frac{1}{f} = \frac{1}{0{,}25\,\mathrm{m}} + \frac{1}{0{,}017\,\mathrm{m}} = 63\,\mathrm{m^{-1}}$$« -/
+besedilo: »$$\frac{1}{f} = \frac{1}{0{,}25\,\mathrm{m}} + \frac{1}{0{,}017\,\mathrm{m}} \approx 63\,\mathrm{m^{-1}}$$« -/
 theorem oko_blizu : |(1 / 0.25 + 1 / 0.017 : ℝ) - 63| < 0.5 := by rw [abs_lt]; norm_num
 
 /-- Razlaga 7: razlika lomnosti med gledanjem na 25 cm in v daljavo je 4 dpt.
@@ -375,7 +375,7 @@ example := luna_gorisce 0.6 1.2 (by norm_num) (by norm_num)
 
 /-- Primer 1, korak 2: 1/a = 2,6·10⁻⁹ (na desetinko), 1/f = 1,67 (na stotinko); slika je od gorišča oddaljena manj kot milijoninko metra.
 trditev: FIZ-SS-3/zrcala-in-oko#luna-v-goriscu
-besedilo: »Luna je zelo daleč: $1/a = 2{,}6 \cdot 10^{-9}\,\mathrm{m^{-1}}$ je zanemarljivo proti $1/f = 1{,}67\,\mathrm{m^{-1}}$. Zato je $b = f = 0{,}60\,\mathrm{m}$: slika nastane v gorišču.« -/
+besedilo: »Luna je zelo daleč: $1/a \approx 2{,}6 \cdot 10^{-9}\,\mathrm{m^{-1}}$ je zanemarljivo proti $1/f \approx 1{,}67\,\mathrm{m^{-1}}$. Zato je $b \approx f = 0{,}60\,\mathrm{m}$: slika nastane v gorišču.« -/
 theorem luna_v_goriscu (b : ℝ) (h : 1 / 0.60 = 1 / (3.844 * 10 ^ 8) + 1 / b) :
     |1 / (3.844 * 10 ^ 8) - 2.6 * 10 ^ (-9 : ℤ)| < (0.05 * 10 ^ (-9 : ℤ) : ℝ) ∧ |(1 / 0.60 : ℝ) - 1.67| < 0.005 ∧
       |b - 0.60| < 0.000001 := by
@@ -396,7 +396,7 @@ example := luna_premer_vstavljeno _ rfl
 
 /-- Primer 1, korak 3: premer slike je 5,4·10⁻³ m (na dve mesti).
 trditev: FIZ-SS-3/zrcala-in-oko#luna-premer
-besedilo: »$$S = 5{,}4 \cdot 10^{-3}\,\mathrm{m}$$« -/
+besedilo: »$$S \approx 5{,}4 \cdot 10^{-3}\,\mathrm{m}$$« -/
 theorem luna_premer : |(3474 * 0.60 / (3.844 * 10 ^ 5) : ℝ) - 5.4 * 10 ^ (-3 : ℤ)| < 0.05 * 10 ^ (-3 : ℤ) := by
   rw [abs_lt]; norm_num
 
@@ -453,7 +453,7 @@ example := srna_enacba 0.9 (-0.9) 0.09 (by norm_num) (by constructor <;> norm_nu
 
 /-- Primer 2, korak 3: 1/b = −1,11 (na stotinko), b = −0,90 natanko; b < 0.
 trditev: FIZ-SS-3/zrcala-in-oko#srna-razdalja
-besedilo: »$1/b = -1{,}11\,\mathrm{m^{-1}}$, zato $b = -0{,}90\,\mathrm{m}$. Negativni $b$ pomeni navidezno sliko za zrcalom.« -/
+besedilo: »$1/b \approx -1{,}11\,\mathrm{m^{-1}}$, zato $b = -0{,}90\,\mathrm{m}$. Negativni $b$ pomeni navidezno sliko za zrcalom.« -/
 theorem srna_razdalja (b : ℝ) (h : 1 / b = -(1 / 1.0) - 1 / 9.0) : |1 / b - -1.11| < 0.005 ∧ b = -0.90 ∧ b < 0 := by
   have hb : b = -0.90 := by rw [← one_div_one_div b, h]; norm_num
   refine ⟨by rw [h, abs_lt]; norm_num, hb, by rw [hb]; norm_num⟩
@@ -510,7 +510,7 @@ example := zemljevid_vsota (1 / 3) (by norm_num)
 
 /-- Primer 3 (premisli): D = 3,0 dpt, f = 0,33 m (na stotinko), zbiralna leča; zemljevid (0,25 m) je bližje od gorišča.
 trditev: FIZ-SS-3/zrcala-in-oko#zemljevid-odgovor
-besedilo: »Torej $D = +3{,}0\,\mathrm{dpt}$ in $f = 0{,}33\,\mathrm{m}$. Lomnost je pozitivna: to je zbiralna leča, kot jo potrebuje daljnovidno oko. Zemljevid je bližje od gorišča« -/
+besedilo: »Torej $D = +3{,}0\,\mathrm{dpt}$ in $f \approx 0{,}33\,\mathrm{m}$. Lomnost je pozitivna: to je zbiralna leča, kot jo potrebuje daljnovidno oko. Zemljevid je bližje od gorišča« -/
 theorem zemljevid_odgovor (f : ℝ) (h : 1 / f = 1 / 0.25 + 1 / -1.00) :
     lomnost f = 3.0 ∧ |f - 0.33| < 0.005 ∧ 0 < lomnost f ∧ 0 < f ∧ 0.25 < f := by
   have e : 1 / f = 3 := by rw [h]; norm_num

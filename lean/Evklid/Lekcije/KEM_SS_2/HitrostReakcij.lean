@@ -157,26 +157,38 @@ example := dvakrat_hitreje 2 1 1 (by norm_num)
 /-- Krivulja koncentracije kisline s slike. -/
 noncomputable def c (t : ℝ) : ℝ := 0.75 + 0.75 * 0.6 ^ (t / 120)
 
-/-- Krivulja gre skozi meritve 1,50, 1,20, 1,02 in se bliža 0,75 (limita).
+/-- Krivulja gre skozi meritve 1,50, 1,20, 1,02, v vsakem naslednjem enako dolgem intervalu pade za manj in se bliža 0,75 (limita).
 trditev: KEM-SS-2/hitrost-reakcij#graf-meritve
 besedilo: »koncentracija kisline pada vedno počasneje in se približuje $0{,}75\,\mathrm{mol/L}$« -/
 theorem graf_meritve : c 0 = 1.50 ∧ c 120 = 1.20 ∧ c 240 = 1.02 ∧ StrictAnti c ∧
-    c 120 - c 240 < c 0 - c 120 ∧ Filter.Tendsto c Filter.atTop (nhds 0.75) := by
+    c 120 - c 240 < c 0 - c 120 ∧ (∀ t d, 0 < d → c (t + d) - c (t + 2 * d) < c t - c (t + d)) ∧ Filter.Tendsto c Filter.atTop (nhds 0.75) := by
   have h0 : c 0 = 1.50 := by norm_num [c]
   have h1 : c 120 = 1.20 := by norm_num [c]
   have h2 : c 240 = 1.02 := by
     unfold c; rw [show (240 : ℝ) / 120 = (2 : ℕ) by norm_num, Real.rpow_natCast]; norm_num
-  refine ⟨h0, h1, h2, ?_, by rw [h0, h1, h2]; norm_num, ?_⟩
+  refine ⟨h0, h1, h2, ?_, by rw [h0, h1, h2]; norm_num, ?_, ?_⟩
   · intro x y hxy
     have : (0.6 : ℝ) ^ (y / 120) < 0.6 ^ (x / 120) :=
       Real.rpow_lt_rpow_of_exponent_gt (by norm_num) (by norm_num) (by linarith)
     unfold c; linarith
+  · intro t d hd
+    have r1 : (0.6 : ℝ) ^ (d / 120) < 1 := Real.rpow_lt_one (by norm_num) (by norm_num) (by linarith)
+    have a0 : 0 < (0.6 : ℝ) ^ (t / 120) := Real.rpow_pos_of_pos (by norm_num) _
+    have e1 : (0.6 : ℝ) ^ ((t + d) / 120) = 0.6 ^ (t / 120) * 0.6 ^ (d / 120) := by
+      rw [← Real.rpow_add (by norm_num)]; congr 1; ring
+    have e2 : (0.6 : ℝ) ^ ((t + 2 * d) / 120) = 0.6 ^ (t / 120) * 0.6 ^ (d / 120) * 0.6 ^ (d / 120) := by
+      rw [← Real.rpow_add (by norm_num), ← Real.rpow_add (by norm_num)]; congr 1; ring
+    unfold c
+    rw [e1, e2]
+    nlinarith [mul_pos a0 (mul_pos (sub_pos.2 r1) (sub_pos.2 r1))]
   · have h : Filter.Tendsto (fun t : ℝ => (0.6 : ℝ) ^ (t / 120)) Filter.atTop (nhds 0) :=
       (tendsto_rpow_atTop_of_base_lt_one 0.6 (by norm_num) (by norm_num)).comp
         (Filter.tendsto_id.atTop_div_const (by norm_num))
     have := (h.const_mul 0.75).const_add 0.75
     rw [mul_zero, add_zero] at this
     exact this
+
+example := graf_meritve.2.2.2.2.2.1 120 120 (by norm_num)
 
 /-- Prvi interval: padec 0,30, hitrost 0,0025.
 trditev: KEM-SS-2/hitrost-reakcij#graf-prvi

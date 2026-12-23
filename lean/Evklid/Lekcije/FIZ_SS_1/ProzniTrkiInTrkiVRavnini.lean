@@ -1,13 +1,12 @@
 /-
 vir: content/lessons/FIZ-SS-1/prozni-trki-in-trki-v-ravnini.md
-sha256: c9f61eb73587ca070299b5928e351d6672dcac697e2a7afd2a86ceade6201146
+sha256: 7920489139dc2aa5e85ab366e17de7c759a809e24db64980b4701538a3d6e1a5
 Model: vektor v ravnini je par komponent (ℝ × ℝ), `vel` je njegova velikost √(x² + y²), `pik` skalarni produkt, `vek r α` vektor velikosti
 r pod kotom α stopinj glede na os x. Prožni trk na premici `Prozni m₁ m₂ v₁ v₂ u₁ u₂` je natanko definicija iz lekcije: ohranita se
 gibalna količina in vsota m·v²/2 (u₁, u₂ sta hitrosti po trku, v lekciji s črtico). Ti enačbi izpolni tudi »trka ni bilo« (u₁ = v₁), zato je
 pogoj u₁ ≠ v₁ povsod izrecno predpostavljen. Odboj od stene `Odboj`: os x je vzporedna s steno, os y kaže proti steni; sunek sile F·Δt =
 m·v′ − m·v, sila stene nima komponente x (brez trenja), velikost hitrosti se ohrani, žogica prileti proti steni in odleti od nje.
-Količine so realna števila v osnovnih enotah SI, enote so izpuščene; »≈« je dokazan z mejami (napaka največ pol zadnjega mesta). Tudi
-kjer lekcija pred zaokroženo vrednostjo piše »=« (8,66; 0,0234; 0,26; 0,52; 16087; 13499; 13,4; 48; 7,5; 0,141; 1,41), je dokazan približek.
+Količine so realna števila v osnovnih enotah SI, enote so izpuščene; »≈« je dokazan z mejami (napaka največ pol zadnjega mesta).
 Ni v Leanu: poskusi s kovanci in meritve na drči kot dejstva, kateri resnični trki so skoraj prožni, trenje in vrtenje pravih
 kovancev, pretvorba v notranjo energijo (dokazana je le razlika kinetičnih energij), definicija Δp in definicija kinetične energije,
 risbe, simulacija, zgodba, vrstni red korakov.
@@ -102,7 +101,7 @@ example := sunek_vektorsko 2 (6 : ℝ) 3 (fun t => t * 3) (by norm_num)
 
 /-- Komponenti hitrosti 10 m/s pod kotom 30° glede na steno.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#komponenti-hitrosti
-besedilo: »**vzporedno s steno** $v_\parallel = v\cos 30^\circ = 8{,}66\,\mathrm{m/s}$ in **pravokotno na steno** $v_\perp = v\sin 30^\circ = 5\,\mathrm{m/s}$« -/
+besedilo: »**vzporedno s steno** $v_\parallel = v\cos 30^\circ \approx 8{,}66\,\mathrm{m/s}$ in **pravokotno na steno** $v_\perp = v\sin 30^\circ = 5\,\mathrm{m/s}$« -/
 theorem komponenti_hitrosti : (vek 10 30).1 = 10 * cos (st 30) ∧ |(vek 10 30).1 - 8.66| < 0.005 ∧
     (vek 10 30).2 = 10 * sin (st 30) ∧ (vek 10 30).2 = 5 := by
   have h := koren3
@@ -285,7 +284,7 @@ theorem preurejena_energija (m₁ m₂ v₁ v₂ u₁ u₂ : ℝ) :
 
 /-- Deljenje enačb: dovoljeno, ker je m₁ ≠ 0 in u₁ ≠ v₁ (trk se je zgodil).
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#deljenje-enacb
-besedilo: »je razlika kvadratov, $v_1^2 - v_1'^2 = (v_1 - v_1')(v_1 + v_1')$. Drugo enačbo zato delimo s prvo in dobimo $v_1 + v_1' = v_2 + v_2'$« -/
+besedilo: »je razlika kvadratov, $v_1^2 - v_1'^2 = (v_1 - v_1')(v_1 + v_1')$. Hitrosti se pri trku spremenita ($v_1' \ne v_1$), zato drugo enačbo delimo s prvo in dobimo $v_1 + v_1' = v_2 + v_2'$« -/
 theorem deljenje_enacb (m₁ m₂ v₁ v₂ u₁ u₂ : ℝ) (hm : m₁ ≠ 0) (hu : u₁ ≠ v₁) (h : Prozni m₁ m₂ v₁ v₂ u₁ u₂) :
     v₁ ^ 2 - u₁ ^ 2 = (v₁ - u₁) * (v₁ + u₁) ∧ v₁ + u₁ = v₂ + u₂ := by
   refine ⟨by ring, ?_⟩
@@ -464,7 +463,8 @@ theorem ohranitev_y (p₁ p₂ q₁ q₂ : ℝ × ℝ) (h : p₁ + p₂ = q₁ +
 
 example := ohranitev_y (1, 2) (3, 4) (4, 6) (0, 0) (by norm_num)
 
-/-- Komponenti iz velikosti p > 0 in kota α; obratno velikost po Pitagorovem izreku in tan α = p_y/p_x.
+/-- Komponenti iz velikosti p > 0 in kota α; obratno velikost po Pitagorovem izreku in, kadar je cos α ≠ 0, tan α = p_y/p_x
+(pri cos α = 0 sta v Leanu obe strani 0, trditev je tam brez pomena).
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#komponente-in-nazaj
 besedilo: »Komponente dobimo s kotnimi funkcijami kot pri silah ($p_x = p\cos\alpha$, $p_y = p\sin\alpha$). Iz komponent po trku izračunamo velikost s Pitagorovim izrekom in smer s tangensom« -/
 theorem komponente_in_nazaj (p α : ℝ) (hp : 0 < p) :
@@ -489,7 +489,7 @@ example := obrazec_zogica 1 1 10 30 _ _ (prica30 (by norm_num) (by norm_num))
 
 /-- 1. korak: vzporedna komponenta gibalne količine pred odbojem in po njem.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#zogica-vzporedna
-besedilo: »$$p_\parallel = 0{,}0027 \cdot 8{,}66 = 0{,}0234\,\mathrm{kg\,m/s}$$« -/
+besedilo: »$$p_\parallel = 0{,}0027 \cdot 8{,}66 \approx 0{,}0234\,\mathrm{kg\,m/s}$$« -/
 theorem zogica_vzporedna (dt : ℝ) (u F : ℝ × ℝ) (h : Odboj 0.0027 dt (vek 10 30) u F) :
     0.0027 * u.1 = 0.0027 * (vek 10 30).1 ∧ |(0.0027 * 8.66 : ℝ) - 0.0234| < 0.00005 ∧ |0.0027 * u.1 - 0.0234| < 0.00005 := by
   have e := h.komponenti.1
@@ -672,7 +672,7 @@ theorem kovanca_x : (vek 0.30 60).1 = 0.30 * cos (st 60) ∧ 0.30 * cos (st 60) 
 
 /-- 2. korak, komponenta y (0,2598…).
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kovanca-y
-besedilo: »$$v_{1y}' = 0{,}30 \cdot \sin 60^\circ = 0{,}26\,\mathrm{m/s}$$« -/
+besedilo: »$$v_{1y}' = 0{,}30 \cdot \sin 60^\circ \approx 0{,}26\,\mathrm{m/s}$$« -/
 theorem kovanca_y : (vek 0.30 60).2 = 0.30 * sin (st 60) ∧ |0.30 * sin (st 60) - 0.26| < 0.005 := by
   have h := koren3
   refine ⟨rfl, ?_⟩; rw [sin60, abs_lt]; constructor <;> norm_num <;> linarith
@@ -699,7 +699,7 @@ theorem prica_kovanca : (0.0075 : ℝ) • ((0.60 : ℝ), (0 : ℝ)) + (0.0075 :
 
 /-- 3. korak: komponenti drugega kovanca; y = −0,2598 ≈ −0,26.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kovanca-drugi
-besedilo: »Smer $x$: $0{,}60 = 0{,}15 + v_{2x}'$, torej $v_{2x}' = 0{,}45\,\mathrm{m/s}$. Smer $y$: $0 = 0{,}26 + v_{2y}'$, torej $v_{2y}' = -0{,}26\,\mathrm{m/s}$.« -/
+besedilo: »Smer $x$: $0{,}60 = 0{,}15 + v_{2x}'$, torej $v_{2x}' = 0{,}45\,\mathrm{m/s}$. Smer $y$: $0 = 0{,}26 + v_{2y}'$, torej $v_{2y}' \approx -0{,}26\,\mathrm{m/s}$.« -/
 theorem kovanca_drugi (u : ℝ × ℝ) (h : (0.0075 : ℝ) • (0.60, 0) + (0.0075 : ℝ) • (0, 0) = (0.0075 : ℝ) • vek 0.30 60 + (0.0075 : ℝ) • u) :
     0.60 = 0.15 + u.1 ∧ u.1 = 0.45 ∧ 0 = (vek 0.30 60).2 + u.2 ∧ |u.2 - (-0.26)| < 0.005 := by
   have e := drugi_kovanec (by norm_num) h
@@ -712,7 +712,7 @@ example := kovanca_drugi _ prica_kovanca
 
 /-- 4. korak: velikost, z zaokroženima komponentama in natančno (√0,27 = 0,5196…).
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kovanca-velikost
-besedilo: »$$v_2' = \sqrt{0{,}45^2 + 0{,}26^2} = 0{,}52\,\mathrm{m/s}$$« -/
+besedilo: »$$v_2' = \sqrt{0{,}45^2 + 0{,}26^2} \approx 0{,}52\,\mathrm{m/s}$$« -/
 theorem kovanca_velikost (u : ℝ × ℝ) (h : (0.0075 : ℝ) • (0.60, 0) + (0.0075 : ℝ) • (0, 0) = (0.0075 : ℝ) • vek 0.30 60 + (0.0075 : ℝ) • u) :
     |√(0.45 ^ 2 + 0.26 ^ 2) - 0.52| < 0.005 ∧ vel u = √0.27 ∧ |vel u - 0.52| < 0.005 := by
   have e := drugi_kovanec (by norm_num) h
@@ -747,7 +747,7 @@ example := kovanca_smer _ prica_kovanca
 
 /-- 5. korak: vsoti kvadratov hitrosti; z zaokroženim 0,52 ≈ 0,36, natančno enako; trk je prožen za vsako maso m.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kovanca-energija
-besedilo: »Energija: pred trkom je $v_1^2 = 0{,}36\,\mathrm{m^2/s^2}$, po njem $0{,}30^2 + 0{,}52^2 = 0{,}36\,\mathrm{m^2/s^2}$ (masa in polovica se krajšata). Kinetična energija se ohrani, trk je prožen.« -/
+besedilo: »Energija: pred trkom je $v_1^2 = 0{,}36\,\mathrm{m^2/s^2}$, po njem $0{,}30^2 + 0{,}52^2 \approx 0{,}36\,\mathrm{m^2/s^2}$ (masa in polovica se krajšata). Kinetična energija se ohrani, trk je prožen.« -/
 theorem kovanca_energija (u : ℝ × ℝ) (h : (0.0075 : ℝ) • (0.60, 0) + (0.0075 : ℝ) • (0, 0) = (0.0075 : ℝ) • vek 0.30 60 + (0.0075 : ℝ) • u) :
     (0.60 ^ 2 : ℝ) = 0.36 ∧ |(0.30 ^ 2 + 0.52 ^ 2 : ℝ) - 0.36| < 0.005 ∧ 0.30 ^ 2 + vel u ^ 2 = 0.36 ∧
       ∀ m, Wk m 0.60 + Wk m 0 = Wk m 0.30 + Wk m (vel u) := by
@@ -848,7 +848,7 @@ theorem sin40 : 0.642786 < sin (st 40) ∧ sin (st 40) < 0.642789 := by
 
 /-- 2. korak: komponenti gibalne količine razbitine; vzhodna je avtova, severna kombijeva.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#krizisce-komponenti
-besedilo: »Komponenti v $\mathrm{N\,s}$: proti vzhodu $21000 \cdot \cos 40^\circ = 16087$, proti severu $21000 \cdot \sin 40^\circ = 13499$. Pred trkom je imel komponento proti vzhodu le avto, proti severu le kombi.« -/
+besedilo: »Komponenti v $\mathrm{N\,s}$: proti vzhodu $21000 \cdot \cos 40^\circ \approx 16087$, proti severu $21000 \cdot \sin 40^\circ \approx 13499$. Pred trkom je imel komponento proti vzhodu le avto, proti severu le kombi.« -/
 theorem krizisce_komponenti (vA vB : ℝ)
     (h : (1200 : ℝ) • (vA, (0 : ℝ)) + (1800 : ℝ) • ((0 : ℝ), vB) = (1200 + 1800 : ℝ) • vek 7 40) :
     1200 * vA = 21000 * cos (st 40) ∧ |21000 * cos (st 40) - 16087| < 0.5 ∧
@@ -869,7 +869,7 @@ example := krizisce_komponenti _ _ prica_krizisce
 
 /-- 3. korak: hitrosti v m/s in km/h (1 m/s = 3,6 km/h).
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#krizisce-hitrosti
-besedilo: »$v_A = \frac{16087}{1200} = 13{,}4\,\mathrm{m/s}$, to je $48\,\mathrm{km/h}$. $v_B = \frac{13499}{1800} = 7{,}5\,\mathrm{m/s}$, to je $27\,\mathrm{km/h}$.« -/
+besedilo: »$v_A = \frac{16087}{1200} \approx 13{,}4\,\mathrm{m/s}$, to je približno $48\,\mathrm{km/h}$. $v_B = \frac{13499}{1800} \approx 7{,}5\,\mathrm{m/s}$, to je približno $27\,\mathrm{km/h}$.« -/
 theorem krizisce_hitrosti (vA vB : ℝ)
     (h : (1200 : ℝ) • (vA, (0 : ℝ)) + (1800 : ℝ) • ((0 : ℝ), vB) = (1200 + 1800 : ℝ) • vek 7 40) :
     |(16087 / 1200 : ℝ) - 13.4| < 0.05 ∧ |vA - 13.4| < 0.05 ∧ |3.6 * vA - 48| < 0.5 ∧
@@ -996,7 +996,7 @@ theorem recept_preizkus : (Wk 0.2 0.6 = 0.2 * 0.36 / 2 ∧ (0.2 * 0.36 / 2 : ℝ
 
 /-- Enaki masi, drugi miruje: ohranitvi izpolnita le »trka ni bilo« in u₁ = 0, u₂ = v₁.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kviz-izmenjava
-besedilo: »Pri $m_1 = m_2$ in $v_2 = 0$ obe enačbi skupaj dasta $v_1' = 0$ in $v_2' = v_1$: kovanca si izmenjata hitrosti.« -/
+besedilo: »Pri $m_1 = m_2$, $v_2 = 0$ in $v_1' \ne v_1$ obe enačbi skupaj dasta $v_1' = 0$ in $v_2' = v_1$: kovanca si izmenjata hitrosti.« -/
 theorem kviz_izmenjava (m v₁ u₁ u₂ : ℝ) (hm : 0 < m) :
     Prozni m m v₁ 0 u₁ u₂ ↔ (u₁ = v₁ ∧ u₂ = 0) ∨ (u₁ = 0 ∧ u₂ = v₁) := by
   constructor
@@ -1015,12 +1015,14 @@ example := kviz_izmenjava 1 1 0 1 (by norm_num)
 /-- Sunka, ki ju telesi dobita, sta nasprotno enaka natanko tedaj, ko se gibalna količina ohrani.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kviz-sunka
 besedilo: »Sunka sta po 3. Newtonovem zakonu enako velika in nasprotna« -/
-theorem kviz_sunka (m₁ m₂ v₁ v₂ u₁ u₂ : ℝ) (h : m₁ * v₁ + m₂ * v₂ = m₁ * u₁ + m₂ * u₂) :
-    m₁ * u₁ - m₁ * v₁ = -(m₂ * u₂ - m₂ * v₂) ∧ |m₁ * u₁ - m₁ * v₁| = |m₂ * u₂ - m₂ * v₂| := by
-  have e : m₁ * u₁ - m₁ * v₁ = -(m₂ * u₂ - m₂ * v₂) := by linarith
-  exact ⟨e, by rw [e, abs_neg]⟩
+theorem kviz_sunka (m₁ m₂ v₁ v₂ u₁ u₂ : ℝ) :
+    (m₁ * v₁ + m₂ * v₂ = m₁ * u₁ + m₂ * u₂ ↔ m₁ * u₁ - m₁ * v₁ = -(m₂ * u₂ - m₂ * v₂)) ∧
+      (m₁ * v₁ + m₂ * v₂ = m₁ * u₁ + m₂ * u₂ → |m₁ * u₁ - m₁ * v₁| = |m₂ * u₂ - m₂ * v₂|) := by
+  have e : m₁ * v₁ + m₂ * v₂ = m₁ * u₁ + m₂ * u₂ ↔ m₁ * u₁ - m₁ * v₁ = -(m₂ * u₂ - m₂ * v₂) := by
+    constructor <;> intro h <;> linarith
+  exact ⟨e, fun h => by rw [e.1 h, abs_neg]⟩
 
-example := kviz_sunka _ _ _ _ _ _ vrstica_b.gibalna
+example := (kviz_sunka _ _ _ _ _ _).2 vrstica_b.gibalna
 
 /-- Kepici testa po 0,05 kg, pravokotno, vsaka 2 m/s, se sprimeta: skupna hitrost je (1, 1).
 pomozno -/
@@ -1069,7 +1071,7 @@ example := kepici_napaka_vsota _ prica_kepici
 
 /-- Skupna hitrost kepic: √2 ≈ 1,41 m/s pod 45°.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#kepici-resitev
-besedilo: »Vsaka smer ima $0{,}05 \cdot 2 = 0{,}1\,\mathrm{kg\,m/s}$. Skupna gibalna količina je $\sqrt{0{,}1^2 + 0{,}1^2} = 0{,}141\,\mathrm{kg\,m/s}$, hitrost $\frac{0{,}141}{0{,}1} = 1{,}41\,\mathrm{m/s}$ pod $45^\circ$.« -/
+besedilo: »Vsaka smer ima $0{,}05 \cdot 2 = 0{,}1\,\mathrm{kg\,m/s}$. Skupna gibalna količina je $\sqrt{0{,}1^2 + 0{,}1^2} \approx 0{,}141\,\mathrm{kg\,m/s}$, hitrost $\frac{0{,}141}{0{,}1} = 1{,}41\,\mathrm{m/s}$ pod $45^\circ$.« -/
 theorem kepici_resitev (w : ℝ × ℝ) (h : (0.05 : ℝ) • ((2 : ℝ), (0 : ℝ)) + (0.05 : ℝ) • ((0 : ℝ), (2 : ℝ)) = (0.05 + 0.05 : ℝ) • w) :
     (0.05 * 2 : ℝ) = 0.1 ∧ |√(0.1 ^ 2 + 0.1 ^ 2) - 0.141| < 0.0005 ∧ (0.141 / 0.1 : ℝ) = 1.41 ∧
       vel w = √(0.1 ^ 2 + 0.1 ^ 2) / 0.1 ∧ |vel w - 1.41| < 0.005 ∧ w = vek (vel w) 45 := by

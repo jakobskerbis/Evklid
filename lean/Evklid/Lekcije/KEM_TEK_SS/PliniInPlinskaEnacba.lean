@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-TEK-SS/plini-in-plinska-enacba.md
-sha256: 40ff9170bce210533a2837e0524203a87947bdabf3edeb0a7cc332a4a15f8f33
+sha256: 2933ff4571d3a36fbae86f2032eb8a0fa4f92c9990830e43b5da01f6f6facd68
 Model: količine so realna števila v enotah lekcije (p v kPa, V v L, n v mol, T v K, m v g, M v g/mol); enote so izpuščene, pri pretvorbi
 enot so faktorji zapisani v izreku. `Plin p V n T` je splošna plinska enačba pV = nRT z R = 8,314 (naravni zakon v predpostavkah),
 `kelvin t` = t + 273,15. Zmes: vsak plin ima delni tlak, ki ustreza plinski enačbi, kot da bi bil v posodi sam. Reakcija dušika z vodikom:
 porabljene in nastale množine ohranijo atome. `Zao d x a` pove, da je a vrednost x, zaokrožena na d decimalk (|x − a| ≤ pol enote zadnjega
-mesta): lekcija zaokrožene vrednosti piše z »=«, tu so dokazane kot `Zao`, natančne pa kot enakost.
+mesta): zaokrožene vrednosti (»≈«) so dokazane kot `Zao`, natančne pa kot enakost.
 Ni v Leanu: da plini sledijo plinski enačbi, izmerjene molske prostornine v tabeli, delčna slika in simulacija, meja strupenosti kisika
 in tlak v morju (podatka naloge), prostornina žog, primernost tlaka za cestno kolo, račun z enotami (Primer 2, 3. korak), nadtlak kot
 definicija, analogija s telovadnico (dokazane so le navedene odvisnosti), besedila nalog, vprašanja in ponujeni odgovori.
@@ -209,7 +209,7 @@ example := plinska_enacba (fun n T p => n * T / p) (fun c n T p _ => by ring) (f
 
 /-- Pri 273,15 K in 101,3 kPa je prostornina enega mola RT/p = 22,4 L.
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#vm-normalni
-besedilo: »Iz nje sledi tudi molski volumen: pri $273{,}15\,\mathrm{K}$ in $101{,}3\,\mathrm{kPa}$ je $\frac{RT}{p} = 22{,}4\,\mathrm{L/mol}$.« -/
+besedilo: »Iz nje sledi tudi molski volumen: pri $273{,}15\,\mathrm{K}$ in $101{,}3\,\mathrm{kPa}$ je $\frac{RT}{p} \approx 22{,}4\,\mathrm{L/mol}$.« -/
 theorem vm_normalni (Vm : ℝ) (h : Plin 101.3 Vm 1 273.15) : Vm = R * 273.15 / 101.3 ∧ Zao 1 (R * 273.15 / 101.3) 22.4 :=
   ⟨by rw [V_iz (by norm_num) h, one_mul], by racun⟩
 
@@ -369,7 +369,7 @@ example := obrazec1 4 2 2 6 3 (by norm_num) (by norm_num) (by norm_num) (by norm
 
 /-- 16,0 g CO₂ je 0,3636 mol (nezaokroženo 0,36355).
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#p1-mnozina
-besedilo: »Množina: $\dfrac{16{,}0}{44{,}01} = 0{,}3636$, torej $n = 0{,}3636\,\mathrm{mol}$.« -/
+besedilo: »Množina: $\dfrac{16{,}0}{44{,}01} \approx 0{,}3636$, torej $n \approx 0{,}3636\,\mathrm{mol}$.« -/
 theorem p1_mnozina (n : ℝ) (h : 16.0 = n * 44.01) : n = 16.0 / 44.01 ∧ Zao 4 n 0.3636 := by
   have e : n = 16.0 / 44.01 := by rw [eq_div_iff (by norm_num), h]
   exact ⟨e, by rw [e]; racun⟩
@@ -378,7 +378,7 @@ example := p1_mnozina (16.0 / 44.01) (by norm_num)
 
 /-- Pri 25 °C in 101,3 kPa je V_m = 24,5 (ne 22,4), prostornina pa 8,91 L.
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#p1-prostornina
-besedilo: »Pri $25\,\mathrm{°C}$ velja $V_m = 24{,}5\,\mathrm{L/mol}$, ne $22{,}4\,\mathrm{L/mol}$: $0{,}3636 \cdot 24{,}5 = 8{,}91$.« -/
+besedilo: »Pri $25\,\mathrm{°C}$ velja $V_m = 24{,}5\,\mathrm{L/mol}$, ne $22{,}4\,\mathrm{L/mol}$: $0{,}3636 \cdot 24{,}5 \approx 8{,}91$.« -/
 theorem p1_prostornina (Vm : ℝ) (h : Plin 101.3 Vm 1 (kelvin 25)) : Zao 1 Vm 24.5 ∧ ¬ Zao 1 Vm 22.4 ∧ Zao 2 (0.3636 * 24.5) 8.91 := by
   refine ⟨vm_sobna Vm h, ?_, by racun⟩
   rw [V_iz (by norm_num) h, Zao, abs_le]
@@ -413,7 +413,7 @@ theorem p2_temperatura : kelvin 15 = 15 + 273.15 ∧ kelvin 15 = 288.15 := by ra
 
 /-- Tlak 0,3636 mol v 1,10 L pri 15 °C je zaokroženo 792 kPa.
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#p2-tlak
-besedilo: »Vstavimo: $\dfrac{0{,}3636 \cdot 8{,}314 \cdot 288{,}15}{1{,}10} = 792$.« -/
+besedilo: »Vstavimo: $\dfrac{0{,}3636 \cdot 8{,}314 \cdot 288{,}15}{1{,}10} \approx 792$.« -/
 theorem p2_tlak (p : ℝ) (h : Plin p 1.10 0.3636 (kelvin 15)) : p = 0.3636 * 8.314 * 288.15 / 1.10 ∧ Zao 0 p 792 := by
   have e : p = 0.3636 * 8.314 * 288.15 / 1.10 := by rw [p_iz (by norm_num) h, p2_temperatura.2, R]
   exact ⟨e, by rw [e]; racun⟩
@@ -503,7 +503,7 @@ theorem p4_temperatura : kelvin 30 = 30 + 273.15 ∧ kelvin 30 = 303.15 := by ra
 
 /-- Delež suhega zraka 0,970, povprečna molska masa 28,63 g/mol.
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#p4-masa
-besedilo: »Molski delež suhega zraka je $1 - 0{,}030 = 0{,}970$. Povprečna molska masa vlažnega zraka: $0{,}970 \cdot 28{,}96 + 0{,}030 \cdot 18{,}02 = 28{,}63$, torej $\bar{M} = 28{,}63\,\mathrm{g/mol}$.« -/
+besedilo: »Molski delež suhega zraka je $1 - 0{,}030 = 0{,}970$. Povprečna molska masa vlažnega zraka: $0{,}970 \cdot 28{,}96 + 0{,}030 \cdot 18{,}02 \approx 28{,}63$, torej $\bar{M} \approx 28{,}63\,\mathrm{g/mol}$.« -/
 theorem p4_masa (x : ℝ) (h : x + 0.030 = 1) : x = 1 - 0.030 ∧ x = 0.970 ∧ Zao 2 (x * 28.96 + 0.030 * 18.02) 28.63 := by
   have e : x = 0.970 := by linarith
   subst e; racun
@@ -512,7 +512,7 @@ example := p4_masa 0.970 (by norm_num)
 
 /-- Gostoti 1,164 g/L in 1,151 g/L; vlažni zrak je za približno 1 % lažji (tudi z nezaokroženo molsko maso).
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#p4-gostoti
-besedilo: »Suhi zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}96}{8{,}314 \cdot 303{,}15} = 1{,}164$, torej $1{,}164\,\mathrm{g/L}$. Vlažni zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}63}{8{,}314 \cdot 303{,}15} = 1{,}151$, torej $1{,}151\,\mathrm{g/L}$. Vlažni zrak je za približno $1\,\%$ lažji, ker lažje molekule vode zamenjajo težje molekule dušika in kisika.« -/
+besedilo: »Suhi zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}96}{8{,}314 \cdot 303{,}15} \approx 1{,}164$, torej $1{,}164\,\mathrm{g/L}$. Vlažni zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}63}{8{,}314 \cdot 303{,}15} \approx 1{,}151$, torej $1{,}151\,\mathrm{g/L}$. Vlažni zrak je za približno $1\,\%$ lažji, ker lažje molekule vode zamenjajo težje molekule dušika in kisika.« -/
 theorem p4_gostoti (V n m₁ m₂ ρ₁ ρ₂ : ℝ) (hV : 0 < V) (h : Plin 101.3 V n (kelvin 30)) (h1 : m₁ = n * 28.96)
     (h2 : m₂ = 0.970 * n * 28.96 + 0.030 * n * 18.02) (hρ₁ : ρ₁ = m₁ / V) (hρ₂ : ρ₂ = m₂ / V) :
     ρ₁ = 101.3 * 28.96 / (8.314 * 303.15) ∧ Zao 3 ρ₁ 1.164 ∧ Zao 3 (101.3 * 28.63 / (8.314 * 303.15)) 1.151 ∧ Zao 3 ρ₂ 1.151 ∧
@@ -752,7 +752,7 @@ example := k_sorazmeren 1 1 (by norm_num) (by norm_num)
 
 /-- Jeklenka z 10 °C na 20 °C: razmerje tlakov je razmerje temperatur, 1,035 (tlak zraste za približno 3,5 %).
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#k-razmerje
-besedilo: »Pri stalnih $n$ in $V$ velja $\frac{p_2}{p_1} = \frac{T_2}{T_1} = \frac{293{,}15}{283{,}15} = 1{,}035$.« -/
+besedilo: »Pri stalnih $n$ in $V$ velja $\frac{p_2}{p_1} = \frac{T_2}{T_1} = \frac{293{,}15}{283{,}15} \approx 1{,}035$.« -/
 theorem k_razmerje (V n p₁ p₂ : ℝ) (hV : 0 < V) (hn : 0 < n) (h₁ : Plin p₁ V n (kelvin 10)) (h₂ : Plin p₂ V n (kelvin 20)) :
     p₂ / p₁ = kelvin 20 / kelvin 10 ∧ p₂ / p₁ = 293.15 / 283.15 ∧ Zao 3 (p₂ / p₁) 1.035 ∧ Zao 1 ((p₂ / p₁ - 1) * 100) 3.5 := by
   have hR := R_poz
@@ -815,7 +815,7 @@ theorem k_normalni : (5.6 / 22.4 : ℝ) = 0.25 ∧ Zao 1 (R * kelvin 0 / 101.3) 
 
 /-- V žogi je 0,414 mol zraka.
 trditev: KEM-TEK-SS/plini-in-plinska-enacba#k-zoga
-besedilo: »$n = \frac{pV}{RT} = \frac{180 \cdot 5{,}6}{8{,}314 \cdot 293{,}15} = 0{,}414\,\mathrm{mol}$.« -/
+besedilo: »$n = \frac{pV}{RT} = \frac{180 \cdot 5{,}6}{8{,}314 \cdot 293{,}15} \approx 0{,}414\,\mathrm{mol}$.« -/
 theorem k_zoga (n : ℝ) (h : Plin 180 5.6 n (kelvin 20)) :
     n = 180 * 5.6 / (R * kelvin 20) ∧ n = 180 * 5.6 / (8.314 * 293.15) ∧ Zao 3 n 0.414 := by
   have e := n_iz (by norm_num [kelvin]) h

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-3/magnetna-sila.md
-sha256: 98d519b33fde79cebeb86fd3b2a93c6cd48609685219414468bb90e2f8d36fcf
+sha256: 93a98c662d436d7610313f87e0535d3858283d34944d90f5590fb144eeb8ae79
 Model: količine so realna števila v osnovnih enotah SI (A, m, T, N, kg, s, A s, V); cm, g, mA so faktorji `cm`, `gram`,
 `mA`, stopinje `st x` = x·π/180. Smeri in velikosti: vektorji so v ℝ³ (`Fin 3 → ℝ`), dolžina `norma`, kot med
 vektorjema `Kot a b α` (0 ≤ α ≤ π in a·b = |a||b| cos α). Zakon narave je vzet kot definicija: sila na žico
@@ -10,7 +10,7 @@ I·(l × B) (`silaZice`), na naboj q·(v × B) (`silaNaboja`); iz njega sledita 
 Pri zaokroženih vrednostih so dokazane meje, ki ustrezajo zapisanim mestom.
 Ni v Leanu: da zakon velja (poskusi z žico v polju; vektorski obrazec v »Bolj natančno« je sam zakon); pravilo desne
 roke kot kretnja in slike »v zaslon/iz zaslona«; vijačnica kot tir (dokazano: vzdolžna komponenta hitrosti ostane
-enaka); da je masa elektrona skoraj 2000-krat manjša (podatek; dokazano sorazmerje r z m); vlogi komutatorja in
+enaka); da je masa elektrona približno 1800-krat manjša (podatek; dokazano sorazmerje r z m); vlogi komutatorja in
 ciklotrona, obstanek tuljave v legi α = 0; analogija s kladivom in drsalcem, simulacija, zgodbe.
 -/
 module

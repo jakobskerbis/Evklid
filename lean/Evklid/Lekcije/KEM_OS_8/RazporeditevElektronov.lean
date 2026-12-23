@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/razporeditev-elektronov.md
-sha256: 4d015862e7cf92b153f8ce8227e023b9ee0d877ca570c05c84fbf36bb4d0b0b7
+sha256: 338f5c6aa094cd22d4893f83c3114fbff8b1166cb19448e8f882a024bca53800
 Model: nevtralni atom z vrstnim številom `Z` ima `Z` elektronov. `Polnjenje e k l m n` je pravilo lekcije za prvih 20 elementov: vsota po
 lupinah K, L, M, N je `e`, K sprejme največ 2, L in M največ 8, N največ 2, naslednja lupina se začne šele, ko je prejšnja polna. `lupine e`
 je seznam zasedenih lupin, ki ga to pravilo natanko določa (dokazano), `zunanji e` je število elektronov v zadnji. Skupina in perioda
@@ -334,7 +334,7 @@ example := (povzetek_red 20 2 8 8 2 (by unfold Polnjenje; decide)).2.2.1 (by nor
 
 /-- Povzetek: perioda in skupina iz razporeditve (helij je izjema, kot pove razlaga).
 trditev: KEM-OS-8/razporeditev-elektronov#povzetek-skupina
-besedilo: »Perioda = število zasedenih lupin; skupina = število zunanjih elektronov (pri skupinah 13 do 18 številka minus $10$).« -/
+besedilo: »Perioda = število zasedenih lupin; skupina = število zunanjih elektronov (pri skupinah 13 do 18 številka minus $10$, razen pri heliju).« -/
 theorem povzetek_skupina : (∀ z ∈ Finset.Icc 1 20, perioda z = (lupine z).length) ∧
     ∀ z ∈ Finset.Icc 1 20, z ≠ 2 → zunanji z = if 13 ≤ skupina z then skupina z - 10 else skupina z := by decide
 

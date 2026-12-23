@@ -289,17 +289,20 @@ theorem kovanca (v₀ g v t t' : ℝ) (x y vx vy x' y' vx' vy' : ℝ → ℝ) (M
 example := kovanca 2 2 1 1 1 _ _ _ _ _ _ _ _ (met_je 2 2) (met_je 0 2) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (by norm_num) (by norm_num)
 
-/-- Stroboskopska slika pri v₀ = 2 m/s: na vsako desetinko sekunde je vodoravni razmik 0,2 m; višini obeh teles sta enaki.
+/-- Stroboskopska slika pri v₀ = 2 m/s: na vsako desetinko sekunde je vodoravni razmik 0,2 m; višini obeh teles sta enaki;
+zaporedna navpična razmika rasteta (y je padec, merjen navzdol, g > 0).
 trditev: FIZ-SS-1/vektorji-v-kinematiki#razmiki
 besedilo: »Vodoravni razmiki so enaki, $0{,}2\,\text{m}$ vsakič: vodoravno gibanje je enakomerno. Navpični razmiki rastejo kot pri prostem padu. Črtkane črte pokažejo, da sta telesi ob vsakem času na isti višini.« -/
 theorem razmiki (g : ℝ) (x y vx vy x' y' vx' vy' : ℝ → ℝ) (M : Met 2 g x y vx vy) (M' : Met 0 g x' y' vx' vy') (t : ℝ) :
-    x (t + 0.1) - x t = 0.2 ∧ y (t + 0.1) - y t = y' (t + 0.1) - y' t ∧ y t = y' t := by
-  refine ⟨?_, ?_, ?_⟩
+    x (t + 0.1) - x t = 0.2 ∧ y (t + 0.1) - y t = y' (t + 0.1) - y' t ∧ y t = y' t ∧
+      (0 < g → y (t + 0.1) - y t < y (t + 0.2) - y (t + 0.1)) := by
+  refine ⟨?_, ?_, ?_, fun hg => ?_⟩
   · rw [(met M _).2.1, (met M _).2.1]; ring_nf
   · rw [(met M _).2.2.2, (met M _).2.2.2, (met M' _).2.2.2, (met M' _).2.2.2]
   · rw [(met M _).2.2.2, (met M' _).2.2.2]
+  · rw [(met M _).2.2.2, (met M _).2.2.2, (met M _).2.2.2]; norm_num; nlinarith
 
-example := razmiki 9.81 _ _ _ _ _ _ _ _ (met_je 2 9.81) (met_je 0 9.81) 0.1
+example := (razmiki 9.81 _ _ _ _ _ _ _ _ (met_je 2 9.81) (met_je 0 9.81) 0.1).2.2.2 (by norm_num)
 
 /-- Tir je parabola: iz x = v₀·t in y = g·t²/2 sledi y = g/(2v₀²)·x² (v₀ ≠ 0); pri dvakratnem x je padec štirikraten.
 trditev: FIZ-SS-1/vektorji-v-kinematiki#parabola

@@ -63,7 +63,7 @@ Po $12\,\mathrm{s}$ (štirje razpolovni časi) je $4\,\mathrm{cm} \cdot \frac{1}
 
 $$\frac{W'}{W} = \left(\frac{x_0'}{x_0}\right)^2$$
 
-Na grafu zgoraj je nihajni čas $1\,\mathrm{s}$, tretjina razpolovnega časa. V treh nihajih se amplituda razpolovi, zato se amplituda v enem nihaju zmanjša na $\sqrt[3]{0{,}5} \approx 79\,\%$, energija pa na $0{,}79^2 \approx 63\,\%$. V vsakem nihaju se v toploto spremeni približno $37\,\%$ energije, ki jo nihalo še ima. Pri šibkem dušenju velja priročno pravilo: odstotek izgubljene energije je približno dvakratnik odstotka, za katerega pade amplituda.
+Na grafu zgoraj je nihajni čas $1\,\mathrm{s}$, tretjina razpolovnega časa. V treh nihajih se amplituda razpolovi, zato se amplituda v enem nihaju zmanjša na $\sqrt[3]{0{,}5} \approx 79\,\%$, energija pa na $\left(\sqrt[3]{0{,}5}\right)^2 \approx 63\,\%$. V vsakem nihaju se v toploto spremeni približno $37\,\%$ energije, ki jo nihalo še ima. Pri šibkem dušenju velja priročno pravilo: odstotek izgubljene energije je približno dvakratnik odstotka, za katerega pade amplituda.
 
 **4. Lastno in vsiljeno nihanje.** Nihalo, ki ga izmaknemo in spustimo, niha z **lastno frekvenco** $\nu_0$. Določa jo samo nihalo: pri vzmeti masa in koeficient vzmeti, pri nihajnem krogu $L$ in $C$:
 
@@ -84,7 +84,7 @@ napis: 2,4; 2,6 | močno dušenje | desno
 podnapis: Resonančni krivulji brvi z lastno frekvenco 2 Hz
 :::
 
-Ko je $\nu \approx \nu_0$, je amplituda največja. Temu pojavu rečemo **resonanca**. Vzbujevalnik takrat potiska vedno v smeri gibanja, zato vsak potisk nihalu doda energijo. Dušenje določa obliko vrha:
+Ko je $\nu \approx \nu_0$, je amplituda največja (če dušenje ni zelo močno). Temu pojavu rečemo **resonanca**. Vzbujevalnik takrat potiska vedno v smeri gibanja, zato vsak potisk nihalu doda energijo. Dušenje določa obliko vrha:
 
 - šibko dušenje: vrh je visok in ozek;
 - močno dušenje: vrh je nizek in širok, pomakne se malo k nižji frekvenci.

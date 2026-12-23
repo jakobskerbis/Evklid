@@ -6,7 +6,8 @@ ura = 60 minuta), predpona je število, s katerim množimo enoto (km = kilo·m, 
 kubični decimeter. »x enote A je y enote B« je enakost x·A = y·B, zato je vsaka pretvorba izpeljana iz teh definicij.
 Prostornina kvadra je produkt robov; kockice v veliki kocki so mesta (vrsta, stolpec, plast) v končni množici.
 Ni v Leanu: zgodovina mer in metra, opisi pojmov (fizikalna količina, meriti, merilno območje, osnovne in izpeljane enote,
-seznam osnovnih enot SI), vrednosti predpon same (so definicije; dokazane so njihove posledice), temperatura, odčitavanje
+seznam osnovnih enot SI), vrednosti predpon same (so definicije; dokazane so njihove posledice), znak m kot predpona ali meter,
+razsežnosti količin (niso modelirane), temperatura, odčitavanje
 pravokotno na skalo, simulacija, navodila, zgodbe; »olimpijski bazen je globok 2 m« je podatek naloge.
 -/
 module
@@ -79,7 +80,7 @@ theorem maraton : 1 * km = 1000 * m ∧ 42.195 * km = 42.195 * 1000 * m ∧ (42.
 
 /-- Razlaga 7: posledice predpon.
 trditev: FIZ-OS-8/fizikalne-kolicine-in-enote#predpone
-besedilo: »Tako je $1\,\mathrm{cm} = 0{,}01\,\mathrm{m}$; $1\,\mathrm{mm} = 0{,}001\,\mathrm{m}$ in $1\,\mathrm{kg} = 1000\,\mathrm{g}$. Pozor: znak $\mathrm{m}$ *pred* enoto je predpona mili, sam pa je meter.« -/
+besedilo: »Tako je $1\,\mathrm{cm} = 0{,}01\,\mathrm{m}$; $1\,\mathrm{mm} = 0{,}001\,\mathrm{m}$ in $1\,\mathrm{kg} = 1000\,\mathrm{g}$.« -/
 theorem predpone : 1 * cm = 0.01 * m ∧ 1 * mm = 0.001 * m ∧ 1 * kg = 1000 * g := by norm_num [m, dm, cm, mm, km, kg, g, sek, minuta, ura, l, ml, kilo, hekto, deci, centi, mili]
 
 /-- Razlaga 8: ista količina v manjši enoti B < A ima večje število y, dobimo ga z množenjem x·(A/B).
@@ -350,12 +351,13 @@ theorem kovanci : 6.45 * m = 645 * cm ∧ ∀ A B x y : ℝ, 0 < B → B < A →
 example := kovanci.2 m cm 6.45 645 (by norm_num [m, dm, cm, mm, km, kg, g, sek, minuta, ura, l, ml, kilo, hekto, deci, centi, mili]) (by norm_num [m, dm, cm, mm, km, kg, g, sek, minuta, ura, l, ml, kilo, hekto, deci, centi, mili])
   (by norm_num) (by norm_num [m, dm, cm, mm, km, kg, g, sek, minuta, ura, l, ml, kilo, hekto, deci, centi, mili])
 
-/-- Prostornina kvadra z robovi a, b, c (v metrih) ima enoto m·m·m = m³.
+/-- Prostornina kvadra z robovi a, b, c (v metrih) ima enoto m·m·m = m³; enako velja za vsako dolžinsko enoto e.
 trditev: FIZ-OS-8/fizikalne-kolicine-in-enote#enota-prostornine
 besedilo: »Prostornina kvadra je $V = a \cdot b \cdot c$, zato je njena enota $\mathrm{m} \cdot \mathrm{m} \cdot \mathrm{m} = \mathrm{m^3}$.« -/
 theorem enota_prostornine (a b c V : ℝ) (h : V = a * m * (b * m) * (c * m)) :
-    V = a * b * c * (m * m * m) ∧ m * m * m = m ^ 3 := by
-  subst h; constructor <;> ring
+    V = a * b * c * (m * m * m) ∧ m * m * m = m ^ 3 ∧
+      ∀ e : ℝ, a * e * (b * e) * (c * e) = a * b * c * (e * e * e) ∧ e * e * e = e ^ 3 := by
+  subst h; exact ⟨by ring, by ring, fun e => ⟨by ring, by ring⟩⟩
 
 example := enota_prostornine 50 25 2 2500 (by norm_num [m, dm, cm, mm, km, kg, g, sek, minuta, ura, l, ml, kilo, hekto, deci, centi, mili])
 

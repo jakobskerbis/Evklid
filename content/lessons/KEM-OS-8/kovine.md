@@ -64,7 +64,7 @@ Obe sta težji od vode, talita se pri več sto stopinjah in z vodo reagirata po�
 
 To so **zemeljskoalkalijske kovine** (2. skupina): berilij ($\mathrm{Be}$), magnezij, kalcij, stroncij ($\mathrm{Sr}$), barij ($\mathrm{Ba}$) in radij ($\mathrm{Ra}$).
 
-- So trše in gostejše od alkalijskih kovin ter imajo višja tališča.
+- So trše in gostejše od alkalijske kovine iz iste periode ter imajo višja tališča.
 - So reaktivne, a manj kot alkalijska kovina iz iste periode. Tudi tu reaktivnost narašča navzdol, od berilija proti radiju.
 - Atom odda dva zunanja elektrona, zato je naboj iona $2+$: $\mathrm{Mg^{2+}}$, $\mathrm{Ca^{2+}}$.
 - V naravi so le v spojinah. Apnenec na Krasu je kalcijev karbonat $\mathrm{CaCO_3}$, iz njega pridobivamo apno za malto.

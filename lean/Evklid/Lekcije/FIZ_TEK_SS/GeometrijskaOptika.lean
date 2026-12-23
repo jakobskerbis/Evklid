@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/geometrijska-optika.md
-sha256: 772ffd1d032cbac47a9d7e4c9187659042b23412262d5a4d44da4170463e8f0f
+sha256: e666ddad25d608a4adb205dfb7ef8a6f494177270fa08e1e95689000663b596d
 Model: koti so realna števila v stopinjah (`st x` = x·π/180), dolžine v metrih (mm je faktor), pri kvizu o bobnarju in v obrazcu lupe v
 enoti lekcije (mm, cm). Lom (`Lom n₁ n₂ x y`): n₁ sin x° = n₂ sin y° in 0 ≤ y ≤ 90; lomljenega žarka ni, kadar takega y ni; mejni kot je
 vpadni kot z lomnim kotom 90°. Lomni zakon je izpeljan iz enakih časov valovnih front. Slika tanke leče (`Slika f a P b y`) je presečišče
 vzporednega in središčnega žarka iz vrha predmeta; y < 0 pomeni obrnjeno sliko, b < 0 navidezno, velikost slike je S = |y|. Za zrcalo velja
 ista konstrukcija, prezrcaljena čez zrcalo (b merimo v smeri odbitih žarkov); gorišče krogelnega zrcala je limita presečišča odbitega žarka
-z osjo. Kotna povečava daljnogleda je razmerje tangensov kotov. Kjer lekcija piše »=« za zaokroženo vrednost, je dokazana meja, ki ustreza
-zapisanim mestom.
+z osjo. Kotna povečava daljnogleda je razmerje tangensov kotov. V Primeru 4 sta namesto tangensov vzeta kota (približek za majhne kote,
+kot v lekciji); s tangensom bi bilo ε ≈ 19,8°. Za zaokrožene vrednosti so dokazane meje, ki ustrezajo zapisanim mestom.
 Ni v Leanu: meritve kotov kot take (dokazano je, da se z lomnim zakonom ujemajo na zapisano desetinko), vrednosti lomnih količnikov,
 risba tretjega žarka, prekrita polovica leče in svetlost slike, delovanje naprav (vlakno, fotoaparat, projektor, lupa, prizma, žaromet),
 zgodovina, analogija z godbo, simulacija, odsek o vsakdanjem življenju razen diamanta.
@@ -538,6 +538,14 @@ example := popolni_odboj (n₁ := 1.5) (n₂ := 1) (by norm_num) (by norm_num)
 
 /-! ## Razlaga 3: leča -/
 
+/-- Predmet v gorišču: žarka z vrha predmeta imata po leči enako strmino (vzporedna sta), zato slike pri nobenem b ni.
+trditev: FIZ-TEK-SS/geometrijska-optika#lega-gorisce
+besedilo: »(pri $a = f$ gredo žarki po leči vzporedno in slike ni)« -/
+theorem lega_gorisce {f a P : ℝ} (hP : 0 < P) (h : a = f) : -(P / f) = -(P / a) ∧ ¬∃ b y, Slika f a P b y := by
+  subst h
+  refine ⟨rfl, fun ⟨b, y, h1, h2⟩ => ?_⟩
+  linarith
+example := lega_gorisce (f := 2) (a := 2) (P := 1) (by norm_num) rfl
 /-- Tabela leg: a > 2f.
 trditev: FIZ-TEK-SS/geometrijska-optika#lega-dalec
 besedilo: »$a > 2f$ | realna, obrnjena, pomanjšana« -/
@@ -598,7 +606,7 @@ example := (povecava_in_predznaki (f := -1) (a := 1) (P := 1) (b := -1 / 2) (y :
 /-- Vbočeno krogelno zrcalo: odbiti vzporedni žarek pri kotu θ seka os na razdalji r/(2 cos θ) od središča, torej r − r/(2 cos θ) od
 temena; za žarke blizu osi (θ → 0) je to r/2.
 trditev: FIZ-TEK-SS/geometrijska-optika#zrcalo-gorisce
-besedilo: »Gorišče je na polovici krivinskega polmera, $f = \frac{r}{2}$« -/
+besedilo: »Gorišče je za žarke blizu osi na polovici krivinskega polmera, $f = \frac{r}{2}$« -/
 theorem zrcalo_gorisce {r : ℝ} : (∀ θ t : ℝ, 0 < θ → θ < π / 2 →
       r * sin θ + t * (0 - 2 * (1 * cos θ + 0 * sin θ) * sin θ) = 0 →
       r * cos θ + t * (1 - 2 * (1 * cos θ + 0 * sin θ) * cos θ) = r / (2 * cos θ)) ∧
@@ -660,7 +668,7 @@ theorem jedro {a : ℝ} (h0 : 0 ≤ a) (h9 : a ≤ 90) (h : Lom 1.49 1.40 a 90) 
     (by rw [sin_kompl, show (90 - 70.05 : ℝ) = 19.95 by norm_num]; exact lt_trans (by norm_num) (cos_meja 19.95 0.9397 1 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1)
 /-- Primer 1: mejni kot na meji jedro–plašč.
 trditev: FIZ-TEK-SS/geometrijska-optika#kabel-mejni
-besedilo: »$\sin\alpha_m = \frac{1{,}40}{1{,}49} = 0{,}940$, torej $\alpha_m = 70{,}0^\circ$.« -/
+besedilo: »$\sin\alpha_m = \frac{1{,}40}{1{,}49} \approx 0{,}940$, torej $\alpha_m \approx 70{,}0^\circ$.« -/
 theorem kabel_mejni {a : ℝ} (h0 : 0 ≤ a) (h9 : a ≤ 90) (h : Lom 1.49 1.40 a 90) :
     sin (st a) = 1.40 / 1.49 ∧ |1.40 / 1.49 - (0.940 : ℝ)| < 0.0005 ∧ |a - 70.0| < 0.05 := by
   obtain ⟨c, d⟩ := jedro h0 h9 h
@@ -697,14 +705,14 @@ theorem foto_obratna {b y : ℝ} (h : Slika (200 * mm) 20 1.8 b y) : 1 / b = 1 /
 example := foto_obratna foto_prica
 /-- Primer 2: b = 0,2020 m = 202,0 mm, zaokroženo na zapisana mesta; za goriščem je manj kot 2,1 mm.
 trditev: FIZ-TEK-SS/geometrijska-optika#foto-razdalja
-besedilo: »$b = 0{,}2020\,\mathrm{m} = 202{,}0\,\mathrm{mm}$. Predmet je daleč, zato je slika tik za goriščem.« -/
+besedilo: »$b \approx 0{,}2020\,\mathrm{m} = 202{,}0\,\mathrm{mm}$. Predmet je daleč, zato je slika tik za goriščem.« -/
 theorem foto_razdalja {b y : ℝ} (h : Slika (200 * mm) 20 1.8 b y) : |b - 0.2020| < 0.00005 ∧ (0.2020 : ℝ) = 202.0 * mm ∧
     200 * mm < b ∧ b - 200 * mm < 2.1 * mm := by
   rw [(foto_b h).1]; refine ⟨by rw [abs_lt]; norm_num, ?_, ?_, ?_⟩ <;> norm_num [mm]
 example := foto_razdalja foto_prica
 /-- Primer 2: velikost slike, 18,2 mm (zaokroženo) iz zaokrožene in iz natančne razdalje.
 trditev: FIZ-TEK-SS/geometrijska-optika#foto-velikost
-besedilo: »$S = 1{,}8\,\mathrm{m} \cdot \frac{0{,}2020\,\mathrm{m}}{20\,\mathrm{m}} = 0{,}0182\,\mathrm{m} = 18{,}2\,\mathrm{mm}$.« -/
+besedilo: »$S = 1{,}8\,\mathrm{m} \cdot \frac{0{,}2020\,\mathrm{m}}{20\,\mathrm{m}} \approx 0{,}0182\,\mathrm{m} = 18{,}2\,\mathrm{mm}$.« -/
 theorem foto_velikost {b y : ℝ} (h : Slika (200 * mm) 20 1.8 b y) : |1.8 * (0.2020 / 20) - (0.0182 : ℝ)| < 0.00005 ∧
     |(|y|) - 0.0182| < 0.00005 ∧ (0.0182 : ℝ) = 18.2 * mm := by
   rw [(foto_b h).2, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 1.8 / 99)]
@@ -712,7 +720,7 @@ theorem foto_velikost {b y : ℝ} (h : Slika (200 * mm) 20 1.8 b y) : |1.8 * (0.
 example := foto_velikost foto_prica
 /-- Primer 2, odgovor: 202 mm, 18,2 mm, manj od 24 mm.
 trditev: FIZ-TEK-SS/geometrijska-optika#foto-odgovor
-besedilo: »slika nastane $202\,\mathrm{mm}$ za objektivom, visoka je $18{,}2\,\mathrm{mm}$ in zato cela pride na tipalo.« -/
+besedilo: »slika nastane $202\,\mathrm{mm}$ za objektivom, visoka je približno $18{,}2\,\mathrm{mm}$ in zato cela pride na tipalo.« -/
 theorem foto_odgovor {b y : ℝ} (h : Slika (200 * mm) 20 1.8 b y) : |b - 202 * mm| < 0.5 * mm ∧ |(|y|) - 18.2 * mm| < 0.05 * mm ∧
     |y| < 24 * mm := by
   rw [(foto_b h).2, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 1.8 / 99), (foto_b h).1]
@@ -759,7 +767,7 @@ theorem projektor_lomnost {f a y : ℝ} (hf : f ≠ 0) (ha : 0 < a) (h : Slika f
 example := projektor_lomnost (by norm_num) (by norm_num) proj_prica (by norm_num)
 /-- Primer 3: f = 1/8,5, na tri decimalke 0,118 m.
 trditev: FIZ-TEK-SS/geometrijska-optika#projektor-gorisce
-besedilo: »$f = \frac{1}{8{,}5}\,\mathrm{m} = 0{,}118\,\mathrm{m}$.« -/
+besedilo: »$f = \frac{1}{8{,}5}\,\mathrm{m} \approx 0{,}118\,\mathrm{m}$.« -/
 theorem projektor_gorisce {f a y : ℝ} (hf : f ≠ 0) (ha : 0 < a) (h : Slika f a 0.040 6.0 y) (hS : 2.0 = |y|) :
     f = 1 / 8.5 ∧ |f - 0.118| < 0.0005 := by
   obtain ⟨-, -, e⟩ := proj_a hf ha h hS
@@ -819,14 +827,14 @@ theorem opera_povecava {u e₀ e : ℝ} (h0 : e₀ ≠ 0) (h : u = 60 * e₀) (h
 example := opera_povecava (u := 60) (e₀ := 1) (e := 30) (by norm_num) (by norm_num) (by norm_num)
 /-- Primer 4: 0,012 rad je 0,69° (na dve decimalki).
 trditev: FIZ-TEK-SS/geometrijska-optika#opera-kot
-besedilo: »Brez daljnogleda vidiš violino pod kotom $\varepsilon_0 = \frac{0{,}60\,\mathrm{m}}{50\,\mathrm{m}} = 0{,}012$ (v radianih), to je $0{,}69^\circ$.« -/
+besedilo: »Brez daljnogleda vidiš violino pod kotom $\varepsilon_0 = \frac{0{,}60\,\mathrm{m}}{50\,\mathrm{m}} = 0{,}012$ (v radianih), to je približno $0{,}69^\circ$.« -/
 theorem opera_kot : (0.60 / 50 : ℝ) = 0.012 ∧ |0.012 * 180 / π - 0.69| < 0.005 := by
   refine ⟨(by norm_num), ?_⟩
   rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ pi_pos, div_lt_iff₀ pi_pos]
   constructor <;> linarith [pi_gt_d4, pi_lt_d4]
-/-- Primer 4: ε = 0,36 rad ≈ 20,6° in L = 62 cm.
+/-- Primer 4: ε = 0,36 rad ≈ 20,6° (kota namesto tangensov; s tangensom ≈ 19,8°) in L = 62 cm.
 trditev: FIZ-TEK-SS/geometrijska-optika#opera-odgovor
-besedilo: »$\varepsilon = 30 \cdot 0{,}012 = 0{,}36$ radiana, kar je približno $20{,}6^\circ$. Cev je dolga $L = 60\,\mathrm{cm} + 2{,}0\,\mathrm{cm} = 62\,\mathrm{cm}$.« -/
+besedilo: »$\varepsilon = 30 \cdot 0{,}012 = 0{,}36$ radiana (približek za majhne kote), kar je približno $20{,}6^\circ$. Cev je dolga $L = 60\,\mathrm{cm} + 2{,}0\,\mathrm{cm} = 62\,\mathrm{cm}$.« -/
 theorem opera_odgovor {u e x L : ℝ} (h : u = 60 * 0.012) (h' : u = 2.0 * e) (hx : x = 60) (hL : L - x = 2.0) :
     e = 30 * 0.012 ∧ e = 0.36 ∧ |e * 180 / π - 20.6| < 0.05 ∧ L = 60 + 2.0 ∧ L = 62 := by
   have e1 : e = 0.36 := by linarith
@@ -853,7 +861,7 @@ example := (napaka_zrak_steklo (n₁ := 2) (n₂ := 1) (x := 60) (by norm_num) (
   (popolni 2 1 30 60 (by norm_num) (by norm_num) (by norm_num) ⟨by rw [s30, s90]; norm_num, (by norm_num), le_rfl⟩ (by norm_num) (by norm_num)).1
 /-- Pogosta napaka: slike nikoli ni natanko v gorišču, proti njemu gre le, ko gre a čez vse meje; b > f velja natanko pri a > f.
 trditev: FIZ-TEK-SS/geometrijska-optika#napaka-gorisce
-besedilo: »To velja le za zelo oddaljen predmet.« -/
+besedilo: »To velja le za zelo oddaljen predmet. Za bližnji predmet ($a > f$) je $b > f$« -/
 theorem napaka_gorisce {f P : ℝ} (hf : 0 < f) (hP : 0 < P) :
     (∀ a b y, 0 < a → Slika f a P b y → b ≠ f ∧ (f < b ↔ f < a) ∧ b * (a - f) = a * f) ∧
       Tendsto (fun a => a * f / (a - f)) atTop (𝓝 f) := by
@@ -1031,7 +1039,7 @@ theorem kviz_razlika {b y P : ℝ} (hP : 0 < P) (h : Slika 50 2500 P b y) : (250
 example := kviz_razlika (by norm_num) bobnar_prica
 /-- Kviz: b = 51,02 mm na dve decimalki.
 trditev: FIZ-TEK-SS/geometrijska-optika#kviz-bobnar
-besedilo: »$\frac{1}{b} = \frac{1}{50\,\mathrm{mm}} - \frac{1}{2500\,\mathrm{mm}}$, zato $b = 51{,}02\,\mathrm{mm}$.« -/
+besedilo: »$\frac{1}{b} = \frac{1}{50\,\mathrm{mm}} - \frac{1}{2500\,\mathrm{mm}}$, zato $b \approx 51{,}02\,\mathrm{mm}$.« -/
 theorem kviz_bobnar {b y P : ℝ} (hP : 0 < P) (h : Slika 50 2500 P b y) : 1 / b = 1 / 50 - 1 / 2500 ∧ |b - 51.02| < 0.005 := by
   obtain ⟨p, q⟩ := bobnar hP h
   exact ⟨p, by rw [q, abs_lt]; norm_num⟩

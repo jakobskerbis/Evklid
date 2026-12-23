@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-OS/sestavljeno-gibanje-in-povprecna-hitrost.md
-sha256: a5942420c2e82180b03a7b992abcf645f0620486df42afb2994ef7bd8f700767
+sha256: b532c270f8d747182e2c2ff66bee7e7f5bf6980fcc9d24be10a3e4c35754efb6
 Model: odsek gibanja je par (pot, čas); `povp` je celotna pot, deljena s celotnim časom, postanek je odsek s potjo 0. Odsek
 s stalno hitrostjo v je `poCasu v t` = (v·t, t) ali `poPoti v s` = (s, s/v). Dve telesi na isti premici sta legi
 `lega x₀ v t` = x₀ + v·t; srečanje ali dohitevanje je čas, ko sta legi enaki, razmik je razlika leg. Hitrosti so stalne in pozitivne
@@ -168,7 +168,7 @@ example := vec_odsekov [(5, 10), (5, 2.5)] (by norm_num) 0.8
 
 /-- Čas odseka iz poti in hitrosti; pri različnih hitrostih je sredina pravilna natanko pri enakih časih.
 trditev: FIZ-TEK-OS/sestavljeno-gibanje-in-povprecna-hitrost#cas-odseka-in-sredina
-besedilo: »Čas posameznega odseka dobiš iz njegove poti in hitrosti, na primer $t_1 = \dfrac{s_1}{v_1}$. Sredina hitrosti $\dfrac{v_1 + v_2}{2}$ je pravilna samo takrat, ko sta odseka trajala enako dolgo.« -/
+besedilo: »Čas posameznega odseka dobiš iz njegove poti in hitrosti, na primer $t_1 = \dfrac{s_1}{v_1}$. Sredina hitrosti $\dfrac{v_1 + v_2}{2}$ je pri različnih hitrostih pravilna samo takrat, ko sta odseka trajala enako dolgo.« -/
 theorem cas_odseka_in_sredina (v₁ v₂ s₁ t₁ t₂ : ℝ) (h₁ : 0 < v₁) (hv : v₁ ≠ v₂) (ht₁ : 0 < t₁) (ht₂ : 0 < t₂) :
     (s₁ = v₁ * t₁ ↔ t₁ = s₁ / v₁) ∧ (povp [poCasu v₁ t₁, poCasu v₂ t₂] = (v₁ + v₂) / 2 ↔ t₁ = t₂) := by
   refine ⟨by rw [eq_div_iff h₁.ne', mul_comm t₁]; exact eq_comm, ?_⟩

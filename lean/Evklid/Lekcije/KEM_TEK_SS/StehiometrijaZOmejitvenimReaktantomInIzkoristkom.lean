@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom.md
-sha256: a044760cb9254dce983569d6a264507a48dae265233d482705b8d9ec59ff235e
+sha256: db2c519126001d34ad94155101d26038ebc63bf204f375e0d3ee970224f8c0a5
 Model: formula snovi je preslikava elementov v število atomov. Množine so realna števila v mol, mase v g, molske mase v g/mol (vrednosti
 iz lekcije); enote so izpuščene, izkoristek in čistost sta deleža ali odstotki, kot piše v vrstici. Predpostavki nalog sta `Ohranitev`
 (porabljene in nastale množine vsebujejo enako atomov vsakega elementa; razmerje koeficientov iz nje sledi) in `DoKonca` (porabi se največ
 toliko, kolikor je na voljo, in reakcija se ustavi, ko enega reaktanta zmanjka). `Zao d x a` pove, da je a vrednost x, zaokrožena na d
-decimalk (|x − a| ≤ pol enote zadnjega mesta): lekcija zaokrožene vrednosti piše z »=«, tu so dokazane kot `Zao`, natančne pa kot enakost.
+decimalk (|x − a| ≤ pol enote zadnjega mesta): zaokrožene vrednosti (»≈«) so dokazane kot `Zao`, natančne pa kot enakost.
 Ni v Leanu: da reakcije potečejo, da smukec ne reagira in da CO₂ uide (izkustvo, v nalogah predpostavke), vzroki za izgube in za izkoristek
 nad 100 %, simulacija, risbe stolpcev, zgodbe, vrstni red korakov reševanja kot navodilo, besedila nalog in vprašanja.
 -/
@@ -447,7 +447,7 @@ example := (obrazec1 1 2 4 2 1 1 1 (by norm_num) (by norm_num)
 
 /-- Korak 1: 2,43 g magnezija je 0,1000 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p1-magnezij
-besedilo: »Množina magnezija: $\dfrac{2{,}43}{24{,}31} = 0{,}1000$, torej $n(\mathrm{Mg}) = 0{,}1000\,\mathrm{mol}$.« -/
+besedilo: »Množina magnezija: $\dfrac{2{,}43}{24{,}31} \approx 0{,}1000$, torej $n(\mathrm{Mg}) \approx 0{,}1000\,\mathrm{mol}$.« -/
 theorem p1_magnezij (n : ℝ) (h : 2.43 = n * 24.31) : n = 2.43 / 24.31 ∧ Zao 4 n 0.1000 := by
   have := (mnozina n 2.43 24.31 (by norm_num)).1 h
   exact ⟨this, by rw [this]; racun⟩
@@ -456,7 +456,7 @@ example := p1_magnezij (2.43 / 24.31) (by norm_num)
 
 /-- Korak 2: 3,00 g vode je 0,1665 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p1-voda
-besedilo: »Množina vode: $\dfrac{3{,}00}{18{,}02} = 0{,}1665$, torej $n(\mathrm{H_2O}) = 0{,}1665\,\mathrm{mol}$.« -/
+besedilo: »Množina vode: $\dfrac{3{,}00}{18{,}02} \approx 0{,}1665$, torej $n(\mathrm{H_2O}) \approx 0{,}1665\,\mathrm{mol}$.« -/
 theorem p1_voda (n : ℝ) (h : 3.00 = n * 18.02) : n = 3.00 / 18.02 ∧ Zao 4 n 0.1665 := by
   have := (mnozina n 3.00 18.02 (by norm_num)).1 h
   exact ⟨this, by rw [this]; racun⟩
@@ -490,7 +490,7 @@ example := p1_omejitveni _ _ _ _ p1_ok.1 p1_ok.2
 
 /-- Korak 4: vodika nastane pol toliko molov, kot zreagira vode, 0,0832 mol oziroma 0,168 g.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p1-vodik
-besedilo: »Vodika nastane pol toliko molov, kot zreagira vode: $n(\mathrm{H_2}) = 0{,}0832\,\mathrm{mol}$. Masa: $0{,}0832 \cdot 2{,}016 = 0{,}168$, torej $0{,}168\,\mathrm{g}$.« -/
+besedilo: »Vodika nastane pol toliko molov, kot zreagira vode: $n(\mathrm{H_2}) \approx 0{,}0832\,\mathrm{mol}$. Masa: $0{,}0832 \cdot 2{,}016 \approx 0{,}168$, torej $0{,}168\,\mathrm{g}$.« -/
 theorem p1_vodik (a b c d : ℝ) (h : Ohranitev [(a, Mg), (b, H2O)] [(c, MgOH2), (d, H2)])
     (hk : DoKonca (2.43 / 24.31) (3.00 / 18.02) a b) :
     d = b / 2 ∧ Zao 4 d 0.0832 ∧ Zao 3 (0.0832 * 2.016) 0.168 ∧ Zao 3 (d * 2.016) 0.168 := by
@@ -501,7 +501,7 @@ example := p1_vodik _ _ _ _ p1_ok.1 p1_ok.2
 
 /-- Korak 5: zreagira 0,0832 mol oziroma 2,02 g magnezija, ostane 0,41 g.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p1-ostanek
-besedilo: »Zreagira $0{,}0832\,\mathrm{mol}$ magnezija, to je $0{,}0832 \cdot 24{,}31 = 2{,}02$ grama. Ostane $2{,}43 - 2{,}02 = 0{,}41$ grama magnezija.« -/
+besedilo: »Zreagira $0{,}0832\,\mathrm{mol}$ magnezija, to je $0{,}0832 \cdot 24{,}31 \approx 2{,}02$ grama. Ostane $2{,}43 - 2{,}02 = 0{,}41$ grama magnezija.« -/
 theorem p1_ostanek (a b c d : ℝ) (h : Ohranitev [(a, Mg), (b, H2O)] [(c, MgOH2), (d, H2)])
     (hk : DoKonca (2.43 / 24.31) (3.00 / 18.02) a b) :
     Zao 4 a 0.0832 ∧ Zao 2 (0.0832 * 24.31) 2.02 ∧ (2.43 - 2.02 : ℝ) = 0.41 ∧ Zao 2 (2.43 - a * 24.31) 0.41 := by
@@ -552,7 +552,7 @@ example := obrazec2 1 2 1 1 4 1 1 1 (by norm_num) (by norm_num) ((obseg _ _ _ _ 
 
 /-- Korak 1: 14,0 g etena je 0,4991 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p2-eten
-besedilo: »$\dfrac{14{,}0}{28{,}05} = 0{,}4991$, torej $n(\mathrm{C_2H_4}) = 0{,}4991\,\mathrm{mol}$.« -/
+besedilo: »$\dfrac{14{,}0}{28{,}05} \approx 0{,}4991$, torej $n(\mathrm{C_2H_4}) \approx 0{,}4991\,\mathrm{mol}$.« -/
 theorem p2_eten (n : ℝ) (h : 14.0 = n * 28.05) : n = 14.0 / 28.05 ∧ Zao 4 n 0.4991 := by
   have := (mnozina n 14.0 28.05 (by norm_num)).1 h
   exact ⟨this, by rw [this]; racun⟩
@@ -561,7 +561,7 @@ example := p2_eten (14.0 / 28.05) (by norm_num)
 
 /-- Korak 2: 20,0 g HCl je 0,5485 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p2-hcl
-besedilo: »$\dfrac{20{,}0}{36{,}46} = 0{,}5485$, torej $n(\mathrm{HCl}) = 0{,}5485\,\mathrm{mol}$.« -/
+besedilo: »$\dfrac{20{,}0}{36{,}46} \approx 0{,}5485$, torej $n(\mathrm{HCl}) \approx 0{,}5485\,\mathrm{mol}$.« -/
 theorem p2_hcl (n : ℝ) (h : 20.0 = n * 36.46) : n = 20.0 / 36.46 ∧ Zao 4 n 0.5485 := by
   have := (mnozina n 20.0 36.46 (by norm_num)).1 h
   exact ⟨this, by rw [this]; racun⟩
@@ -594,7 +594,7 @@ example := p2_omejitveni _ _ _ p2_ok.1 p2_ok.2
 
 /-- Korak 4: teoretična masa kloroetana je 32,20 g.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p2-teoreticna
-besedilo: »Teoretično nastane $0{,}4991\,\mathrm{mol}$ kloroetana: $0{,}4991 \cdot 64{,}51 = 32{,}20$, torej $m_\mathrm{teor} = 32{,}20\,\mathrm{g}$.« -/
+besedilo: »Teoretično nastane $0{,}4991\,\mathrm{mol}$ kloroetana: $0{,}4991 \cdot 64{,}51 \approx 32{,}20$, torej $m_\mathrm{teor} \approx 32{,}20\,\mathrm{g}$.« -/
 theorem p2_teoreticna (a b c : ℝ) (h : Ohranitev [(a, C2H4), (b, HCl)] [(c, C2H5Cl)])
     (hk : DoKonca (14.0 / 28.05) (20.0 / 36.46) a b) : Zao 4 c 0.4991 ∧ Zao 2 (0.4991 * 64.51) 32.20 ∧ Zao 2 (c * 64.51) 32.20 := by
   obtain ⟨-, -, rfl⟩ := p2 a b c h hk
@@ -604,7 +604,7 @@ example := p2_teoreticna _ _ _ p2_ok.1 p2_ok.2
 
 /-- Korak 5: izkoristek je 80,1 %, z zaokroženo in z nezaokroženo teoretično maso.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p2-izkoristek
-besedilo: »Izkoristek: $\dfrac{25{,}8}{32{,}20} \cdot 100 = 80{,}1$, torej $\eta = 80{,}1\,\%$.« -/
+besedilo: »Izkoristek: $\dfrac{25{,}8}{32{,}20} \cdot 100 \approx 80{,}1$, torej $\eta \approx 80{,}1\,\%$.« -/
 theorem p2_izkoristek (a b c : ℝ) (h : Ohranitev [(a, C2H4), (b, HCl)] [(c, C2H5Cl)])
     (hk : DoKonca (14.0 / 28.05) (20.0 / 36.46) a b) :
     Zao 1 (25.8 / 32.20 * 100) 80.1 ∧ Zao 1 (izkoristek 25.8 (c * 64.51)) 80.1 := by
@@ -645,7 +645,7 @@ example := obrazec3 1 2 2 0.5 2 0.5 1 2 (by norm_num) (by norm_num) (by norm_num
 
 /-- Korak 1: 13,0 g etina je 0,4992 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p3-etin
-besedilo: »Želena množina etina: $\dfrac{13{,}0}{26{,}04} = 0{,}4992$, torej $0{,}4992\,\mathrm{mol}$.« -/
+besedilo: »Želena množina etina: $\dfrac{13{,}0}{26{,}04} \approx 0{,}4992$, torej $0{,}4992\,\mathrm{mol}$.« -/
 theorem p3_etin (n : ℝ) (h : 13.0 = n * 26.04) : n = 13.0 / 26.04 ∧ Zao 4 n 0.4992 := by
   have := (mnozina n 13.0 26.04 (by norm_num)).1 h
   exact ⟨this, by rw [this]; racun⟩
@@ -667,7 +667,7 @@ theorem p3_ok : Ohranitev [(13.0 / 26.04 / 0.950, CaC2), (2 * (13.0 / 26.04 / 0.
 
 /-- Korak 2: teoretično mora nastati več etina; karbida je enako kot teoretičnega etina, 0,5255 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p3-karbid
-besedilo: »Zaradi izgub mora teoretično nastati več. Ker je razmerje karbid : etin enako $1 : 1$, potrebujemo $\dfrac{0{,}4992}{0{,}950} = 0{,}5255$ mola $\mathrm{CaC_2}$.« -/
+besedilo: »Zaradi izgub mora teoretično nastati več. Ker je razmerje karbid : etin enako $1 : 1$, potrebujemo $\dfrac{0{,}4992}{0{,}950} \approx 0{,}5255$ mola $\mathrm{CaC_2}$.« -/
 theorem p3_karbid (a b c d : ℝ) (h : Ohranitev [(a, CaC2), (b, H2O)] [(c, C2H2), (d, CaOH2)]) (hc : 13.0 / 26.04 = 0.950 * c) :
     13.0 / 26.04 < c ∧ a = c ∧ Zao 4 (0.4992 / 0.950) 0.5255 ∧ Zao 4 a 0.5255 := by
   obtain ⟨h1, h2⟩ := p3 a b c d h hc
@@ -678,7 +678,7 @@ example := p3_karbid _ _ _ _ p3_ok (by norm_num)
 
 /-- Korak 3: čistega karbida je 33,68 g (iz zaokrožene množine); nezaokrožena vrednost 33,685 se od nje razlikuje za manj kot 0,006.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p3-cisti
-besedilo: »Masa čistega karbida: $0{,}5255 \cdot 64{,}10 = 33{,}68$, torej $33{,}68\,\mathrm{g}$.« -/
+besedilo: »Masa čistega karbida: $0{,}5255 \cdot 64{,}10 \approx 33{,}68$, torej $33{,}68\,\mathrm{g}$.« -/
 theorem p3_cisti (a b c d : ℝ) (h : Ohranitev [(a, CaC2), (b, H2O)] [(c, C2H2), (d, CaOH2)]) (hc : 13.0 / 26.04 = 0.950 * c) :
     Zao 2 (0.5255 * 64.10) 33.68 ∧ |a * 64.10 - 33.68| < 0.006 := by
   rw [(p3 a b c d h hc).2]
@@ -719,7 +719,7 @@ example := obrazec4 0.5 1 2 (by norm_num)
 /-- Korak 1: največ 0,05930 mol karbonata bi potrebovalo dvakrat toliko (0,1186 mol) HCl, na voljo je 0,1646 mol; pri vsaki
 množini karbonata, ki ne presega čistega vzorca, se porabi karbonat, kislina ostane.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p4-prebitek
-besedilo: »Je kislina res v prebitku? Tudi če bi bil vzorec čist, bi bilo karbonata $\dfrac{5{,}00}{84{,}32} = 0{,}05930$ mola in bi potreboval dvakrat toliko, $0{,}1186\,\mathrm{mol}$ $\mathrm{HCl}$. Na voljo je $\dfrac{6{,}0}{36{,}46} = 0{,}1646$ mola. Kislina je v prebitku, omejitveni je karbonat.« -/
+besedilo: »Je kislina res v prebitku? Tudi če bi bil vzorec čist, bi bilo karbonata $\dfrac{5{,}00}{84{,}32} \approx 0{,}05930$ mola in bi potreboval dvakrat toliko, $0{,}1186\,\mathrm{mol}$ $\mathrm{HCl}$. Na voljo je $\dfrac{6{,}0}{36{,}46} \approx 0{,}1646$ mola. Kislina je v prebitku, omejitveni je karbonat.« -/
 theorem p4_prebitek : Zao 5 (5.00 / 84.32) 0.05930 ∧ Zao 4 (2 * (5.00 / 84.32)) 0.1186 ∧ (2 * 0.05930 : ℝ) = 0.1186 ∧
     Zao 4 (6.0 / 36.46) 0.1646 ∧ (2 * (5.00 / 84.32) : ℝ) < 6.0 / 36.46 ∧
     ∀ n a b c d e : ℝ, n ≤ 5.00 / 84.32 → Ohranitev [(a, MgCO3), (b, HCl)] [(c, MgCl2), (d, H2O), (e, CO2)] →
@@ -733,7 +733,7 @@ example := p4_prebitek.2.2.2.2.2 0.05 0.05 0.1 0.05 0.05 0.05 (by norm_num) ((oh
 
 /-- Korak 2: 2,30 g CO₂ je 0,05226 mol.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p4-co2
-besedilo: »Zmanjšanje mase je ušli $\mathrm{CO_2}$: $\dfrac{2{,}30}{44{,}01} = 0{,}05226$, torej $n(\mathrm{CO_2}) = 0{,}05226\,\mathrm{mol}$.« -/
+besedilo: »Zmanjšanje mase je ušli $\mathrm{CO_2}$: $\dfrac{2{,}30}{44{,}01} \approx 0{,}05226$, torej $n(\mathrm{CO_2}) \approx 0{,}05226\,\mathrm{mol}$.« -/
 theorem p4_co2 (n : ℝ) (h : 2.30 = n * 44.01) : n = 2.30 / 44.01 ∧ Zao 5 n 0.05226 := by
   have := (mnozina n 2.30 44.01 (by norm_num)).1 h
   exact ⟨this, by rw [this]; racun⟩
@@ -757,7 +757,7 @@ example := p4_razmerje _ _ _ _ _ p4_ok (by norm_num)
 
 /-- Masa karbonata je 4,407 g, čistost 0,881 oziroma 88,1 %; ostanek vzorca je malo manj kot osmina.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#p4-cistost
-besedilo: »$m(\mathrm{MgCO_3}) = 0{,}05226 \cdot 84{,}32 = 4{,}407$, torej $4{,}407\,\mathrm{g}$. Čistost: $\dfrac{4{,}407}{5{,}00} = 0{,}881$, torej $w = 88{,}1\,\%$. Luka je imel prav: skoraj osmina vreče je smukec.« -/
+besedilo: »$m(\mathrm{MgCO_3}) = 0{,}05226 \cdot 84{,}32 \approx 4{,}407$, torej $4{,}407\,\mathrm{g}$. Čistost: $\dfrac{4{,}407}{5{,}00} \approx 0{,}881$, torej $w \approx 88{,}1\,\%$. Luka je imel prav: skoraj osmina vreče je smukec.« -/
 theorem p4_cistost (a b c d e : ℝ) (h : Ohranitev [(a, MgCO3), (b, HCl)] [(c, MgCl2), (d, H2O), (e, CO2)])
     (he : 2.30 = e * 44.01) :
     Zao 3 (0.05226 * 84.32) 4.407 ∧ Zao 3 (a * 84.32) 4.407 ∧ Zao 3 (4.407 / 5.00) 0.881 ∧ Zao 3 (a * 84.32 / 5.00) 0.881 ∧
@@ -785,7 +785,7 @@ example := napacni_reaktant 1 1 1 1 2 1 1 (by norm_num) (by norm_num) (by norm_n
 /-- Napačno množenje: 33,68 · 0,800 ≈ 26,9, kar je manj od potrebnih 33,68 g čistega karbida; prav je z deljenjem, ki da več
 (splošno za delež med 0 in 1).
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#napacna-smer
-besedilo: »**Čistost ali izkoristek v napačni smeri.** Pri obratni nalogi dijak zmnoži: $33{,}68 \cdot 0{,}800 = 26{,}9$ grama karbida. To je manj od čistega karbida, ki ga potrebujemo, kar ne more biti. Pravilno: k vzorcu in k reaktantom računaš z deljenjem, ker potrebuješ več.« -/
+besedilo: »**Čistost ali izkoristek v napačni smeri.** Pri obratni nalogi dijak zmnoži: $33{,}68 \cdot 0{,}800 \approx 26{,}9$ grama karbida. To je manj od čistega karbida, ki ga potrebujemo, kar ne more biti. Pravilno: k vzorcu in k reaktantom računaš z deljenjem, ker potrebuješ več.« -/
 theorem napacna_smer : Zao 1 (33.68 * 0.800) 26.9 ∧ (33.68 * 0.800 : ℝ) < 33.68 ∧
     ∀ m w : ℝ, 0 < m → 0 < w → w < 1 → m * w < m ∧ m < m / w := by
   refine ⟨by racun, by racun, fun m w hm hw h1 => ⟨by nlinarith, ?_⟩⟩
@@ -957,7 +957,7 @@ theorem preveri_nemogoce : (0.50 * 64.10 : ℝ) = 32.05 ∧ Zao 1 (32.05 * 0.80)
 
 /-- Pravilni korak 3: vzorec s čistostjo 0,80 in 32,05 g karbida ima maso 40,1 g.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#preveri-vzorec
-besedilo: »Od čiste snovi k vzorcu deliš s čistostjo: $\frac{32{,}05}{0{,}80} = 40{,}1\,\mathrm{g}$.« -/
+besedilo: »Od čiste snovi k vzorcu deliš s čistostjo: $\frac{32{,}05}{0{,}80} \approx 40{,}1\,\mathrm{g}$.« -/
 theorem preveri_vzorec (mv : ℝ) (h : 0.80 = 32.05 / mv) : mv = 32.05 / 0.80 ∧ Zao 1 mv 40.1 := by
   have h0 : mv ≠ 0 := by rintro rfl; norm_num at h
   have e : mv = 32.05 / 0.80 := by rw [h]; field_simp
@@ -983,7 +983,7 @@ example := preveri_skupna_masa 1 0.5 1 ((oh_voda _ _ _).2 (by norm_num)) (by nor
 
 /-- 0,500 mol O₂ da 1,000 mol vode, 18,02 g; izkoristek 89,9 %.
 trditev: KEM-TEK-SS/stehiometrija-z-omejitvenim-reaktantom-in-izkoristkom#preveri-izkoristek
-besedilo: »Kisik je omejitveni: $0{,}500\,\mathrm{mol}$ $\mathrm{O_2}$ da $1{,}000\,\mathrm{mol}$ vode, to je $18{,}02\,\mathrm{g}$. Izkoristek: $\frac{16{,}2}{18{,}02} \cdot 100\,\% = 89{,}9\,\%$.« -/
+besedilo: »Kisik je omejitveni: $0{,}500\,\mathrm{mol}$ $\mathrm{O_2}$ da $1{,}000\,\mathrm{mol}$ vode, to je $18{,}02\,\mathrm{g}$. Izkoristek: $\frac{16{,}2}{18{,}02} \cdot 100\,\% \approx 89{,}9\,\%$.« -/
 theorem preveri_izkoristek (a b c : ℝ) (h : Ohranitev [(a, H2), (b, O2)] [(c, H2O)]) (hk : DoKonca (4.00 / 2.016) (16.0 / 32.00) a b) :
     b = 0.500 ∧ b = 16.0 / 32.00 ∧ c = 1.000 ∧ c * 18.02 = 18.02 ∧ Zao 1 (izkoristek 16.2 (c * 18.02)) 89.9 := by
   obtain ⟨h1, h2⟩ := (oh_voda a b c).1 h

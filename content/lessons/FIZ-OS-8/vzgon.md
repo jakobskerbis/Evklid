@@ -120,7 +120,7 @@ $F_{vz} = \rho_t \cdot g \cdot V$ in $F_g = m \cdot g$; telo ne potone, če je $
 3. Teža: $F_g = 0{,}37 \cdot 9{,}81 \approx 3{,}63\,\mathrm{N}$.
 4. Teža je večja od vzgona, zato pločevinka potone.
 5. Največja masa: vzgon mora biti vsaj enak teži, torej mora biti masa pločevinke največ enaka masi izpodrinjene vode, $m_{max} = 1000\,\mathrm{kg/m^3} \cdot 0{,}00036\,\mathrm{m^3} = 0{,}36\,\mathrm{kg}$.
-6. Odgovor: navadna kola potone. Pločevinka z maso do $360\,\mathrm{g}$ bi plavala; dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.
+6. Odgovor: navadna kola potone. Pločevinka z maso pod $360\,\mathrm{g}$ bi plavala; dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.
 
 ### Primer 4: zdaj ti
 
@@ -195,7 +195,7 @@ Gugalnica ne pove, *koliko* telesa je pod gladino, ko plava. To pove ravnovesje:
 ~ Obrnil si vrstni red. Gostejša tekočina pri isti prostornini da večji vzgon.
 - V vseh treh je vzgon enak, saj gre za isto železo.
 ~ Vzgon ni odvisen od snovi telesa, je pa odvisen od gostote tekočine.
-> Prostornina je ista, zato odloča $\rho_t$: $10{,}79\,\mathrm{N}$ v slani vodi, $9{,}81\,\mathrm{N}$ v vodi, $8{,}83\,\mathrm{N}$ v olju.
+> Prostornina je ista, zato odloča $\rho_t$: približno $10{,}79\,\mathrm{N}$ v slani vodi, $9{,}81\,\mathrm{N}$ v vodi, približno $8{,}83\,\mathrm{N}$ v olju.
 
 ? Žogo, ki plava na vodi, z roko potisneš povsem pod gladino. Kaj se zgodi z vzgonom?
 - Ostane enak, ker se teža žoge ni spremenila.
@@ -221,7 +221,7 @@ Gugalnica ne pove, *koliko* telesa je pod gladino, ko plava. To pove ravnovesje:
 - $4{,}9\,\mathrm{N}$ navzdol
 ~ Velikost je prava, smer ne: rezultanta kaže v smer večje sile, tu je to vzgon.
 + $4{,}9\,\mathrm{N}$ navzgor
-> $F_{vz} = 1000 \cdot 9{,}81 \cdot 0{,}002 = 19{,}62\,\mathrm{N}$, $F_g = 1{,}5 \cdot 9{,}81 \approx 14{,}72\,\mathrm{N}$. Razlika $4{,}9\,\mathrm{N}$ kaže navzgor, zato telo splava.
+> $F_{vz} = 1000 \cdot 9{,}81 \cdot 0{,}002 = 19{,}62\,\mathrm{N}$, $F_g = 1{,}5 \cdot 9{,}81 \approx 14{,}72\,\mathrm{N}$. Razlika, približno $4{,}9\,\mathrm{N}$, kaže navzgor, zato telo splava.
 
 :::simboli
 F_{vz} | vzgon | F_{vz} = \rho_t \cdot g \cdot V | N | kaže navpično navzgor

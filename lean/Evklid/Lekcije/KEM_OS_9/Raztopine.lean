@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/raztopine.md
-sha256: 651552f8e2fe0d3f6e37380febb845036fdfb343666e897b120fc5f93ca3d308
+sha256: 66bbf06d53f1e05a190fad4f9afe1df1c1f14fb0db9539965faa4654882459b6
 Model: raztopina je par nenegativnih mas (topljenec, topilo) v gramih, masa raztopine je njuna vsota (masi se ohranita), masni delež je
 `m(topljenca) / m(raztopine)`, masna koncentracija `m(topljenca) / V(raztopine)` v g/L. Mase, prostornine in deleži so realna števila,
 odstotek je stotina, mililiter tisočina litra. Dolivanje vode poveča le maso topila; odlivanje homogene raztopine pusti enak del obeh mas.
@@ -222,7 +222,7 @@ theorem infuzija_koncentracija : γ 12.5 (250 * mL) = 12.5 / 0.250 ∧ γ 12.5 (
 
 /-- Infuzija, preverjanje: liter je štirikrat 250 mL, v njem je štirikrat toliko glukoze.
 trditev: KEM-OS-9/raztopine#infuzija-preverjanje
-besedilo: »Preverimo: litra je štirikrat več kot $250\,\text{mL}$, v njem bi bilo $4 \cdot 12{,}5 = 50$ gramov glukoze.« -/
+besedilo: »Preverimo: liter je štirikrat več kot $250\,\text{mL}$, v njem bi bilo $4 \cdot 12{,}5 = 50$ gramov glukoze.« -/
 theorem infuzija_preverjanje : 1 = 4 * (250 * mL) ∧ γ 12.5 (250 * mL) * 1 = 4 * 12.5 ∧ (4 * 12.5 : ℝ) = 50 := by
   norm_num [γ, mL]
 
@@ -313,7 +313,7 @@ example := redcenje_sol ⟨10, 90⟩ (by norm_num [masa]) (by norm_num [delez, m
 
 /-- Redčenje na 2 %, v novi raztopini je enako soli.
 trditev: KEM-OS-9/raztopine#redcenje-enako
-besedilo: »Pri dolivanju vode soli ne dodajamo in ne odvzamemo, zato je je tudi v novi raztopini $10\,\text{g}$.« -/
+besedilo: »Pri dolivanju vode soli ne dodajamo in ne odvzamemo, zato je soli tudi v novi raztopini $10\,\text{g}$.« -/
 theorem redcenje_enako (r : Raztopina) (x : ℝ) (h₁ : r.masa = 100) (h₂ : r.delez = odst 10) : (r.dolij x).topljenec = 10 :=
   (redcenje_sol r h₁ h₂).2
 

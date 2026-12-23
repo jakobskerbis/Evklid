@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/teza-in-masa.md
-sha256: 904a13ddf36c0b9c2a85c2e111f72d9722ed67dc88c13ee5e0b4849e9c2451d4
+sha256: 17582615110b64929e6b8253c92f9276578645e1e5a03c69088170fcc3ae935b
 Model: količine so realna števila v osnovnih enotah SI, enota je faktor (N = kg = 1, gram = kg/1000). Teža je F_g = m·g:
 izhodišče je, da Zemlja vleče vsak kilogram z enako silo g (izmerjeno 9,81 N/kg, na Luni 1,62 N/kg, na Marsu 3,71 N/kg,
 podatki lekcije). Silomer pokaže silo, s katero uravnovesi težo; tehtnica z dvema skledicama je v ravnovesju, kadar sta teži

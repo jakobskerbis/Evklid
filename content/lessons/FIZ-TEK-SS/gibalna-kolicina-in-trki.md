@@ -66,7 +66,7 @@ Klik ob trku jeklenih kroglic je torej znak, da trk ni čisto prožen. Popolnoma
 
 $$v' = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$$
 
-Pri prožnem trku sta neznanki dve, zato potrebujemo še ohranitev kinetične energije. Iz obeh enačb sledi preprosto pravilo: relativna hitrost se pri čelnem prožnem trku le obrne,
+Pri prožnem trku sta neznanki dve, zato potrebujemo še ohranitev kinetične energije. Ker se hitrosti pri trku spremenita, iz obeh enačb sledi preprosto pravilo: relativna hitrost se pri čelnem prožnem trku le obrne,
 
 $$v_1 - v_2 = v_2' - v_1'$$
 
@@ -166,7 +166,7 @@ $v = \dfrac{m + M}{m}\,V = 40 \cdot 0{,}626\,\mathrm{m/s} \approx 25\,\mathrm{m/
 - Gibalna količina $p = mv$ je vektor; na premici jo pišemo s predznakom.
 - Sunek sile: $F\Delta t = \Delta p$. Odboj da večji sunek kot zaustavitev.
 - V zaprtem sistemu se vsota gibalnih količin ohrani pri vsakem trku, odrivu in razletu.
-- Prožni trk ohrani tudi kinetično energijo; relativna hitrost se le obrne: $v_1 - v_2 = v_2' - v_1'$.
+- Prožni trk ohrani tudi kinetično energijo; hitrosti se spremenita, relativna hitrost pa se le obrne: $v_1 - v_2 = v_2' - v_1'$.
 - Popolnoma neprožni trk: $v' = \dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$, izguba kinetične energije je največja.
 - Pri $v_2 = 0$ in prožnem trku: $v_1' = \dfrac{m_1 - m_2}{m_1 + m_2}v_1$, $v_2' = \dfrac{2m_1}{m_1 + m_2}v_1$.
 - Sestavljeno nalogo razdeli: trk (gibalna količina), gibanje pred njim in po njem (energija, sile).
@@ -177,7 +177,7 @@ Gibalna količina je kot denar na skupnem računu dveh članov skupine. Pri vsak
 
 Paradoks iz uvoda postane preprost, ko dovoliš dolg. Prva kroglica ima na začetku $20$ enot. Drugi nakaže $30$, sama pa zato pristane na $-10$. Vsota je še vedno $20$.
 
-Kinetična energija v tej analogiji ni denar, ampak nekaj, česar ni mogoče imeti v minusu: kvadrat hitrosti je vedno pozitiven. Pri prožnem trku se tudi ta zaloga ohrani, pri neprožnem pa jo del »pojedo stroški«: zvok, toplota, deformacija.
+Kinetična energija v tej analogiji ni denar, ampak nekaj, česar ni mogoče imeti v minusu: kvadrat hitrosti ni nikoli negativen. Pri prožnem trku se tudi ta zaloga ohrani, pri neprožnem pa jo del »pojedo stroški«: zvok, toplota, deformacija.
 
 ## Drugače: Bolj natančno
 
@@ -213,7 +213,7 @@ Lepa posledica za ravnino: pri prožnem trku enakih mas, od katerih ena miruje, 
 - Obe nadaljujeta s polovično hitrostjo.
 ~ Gibalna količina bi bila prava, kinetična energija pa bi padla na polovico. Tako se gibljeta le sprijeti kroglici.
 - Prva se odbije nazaj z enako hitrostjo, druga miruje.
-~ Potem bi se obrnila gibalna količina sistema. Odboj nazaj velja le za kroglico, ki zadene veliko težjo.
+~ Potem bi se obrnila gibalna količina sistema. Nazaj se odbije le kroglica, ki zadene težjo, s skoraj enako hitrostjo pa le, če zadene veliko težjo.
 + Prva obstane, druga odleti z vso hitrostjo prve.
 > Iz $v_1' = \frac{m_1 - m_2}{m_1 + m_2} v_1$ pri $m_1 = m_2$ dobiš $v_1' = 0$ in $v_2' = v_1$. Tako deluje Newtonovo nihalo.
 

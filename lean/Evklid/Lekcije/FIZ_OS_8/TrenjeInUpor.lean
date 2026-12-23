@@ -8,7 +8,7 @@ sil 0. Pritisk na vsak del stične ploskve je F_N/S, trenje na enoto ploščine 
 F_u = c·S·v², kjer sta S čelna ploskev, c > 0 pa pove obliko in snov okoli telesa (`upor`); v lekciji je opisan z besedami
 »približno štirikrat pri dvakratni hitrosti«. Lepenje: dokler telo miruje, je enako vlečni sili (ravnovesje).
 »≈« je meja napake polovice zadnjega mesta. Tabela je dana v lekciji.
-Ni v Leanu: zakona trenja in upora (izkustvena), vrednosti koeficientov (merjeni podatki), hrapavost in grbinice, da je
+Ni v Leanu: zakona trenja in upora (izkustvena), zakaj upor raste s kvadratom hitrosti (odrivanje zraka), vrednosti koeficientov (merjeni podatki), hrapavost in grbinice, da je
 največje lepenje večje od trenja pri drsenju, da je kotalno trenje manjše od drsnega, da je upor v vodi večji kot v zraku
 (poskus), poraba goriva, koristi trenja, simulacija, prispodobe, zgodbe, navodila in risbe.
 -/
@@ -99,9 +99,9 @@ theorem upor_ploskev (c S₁ S₂ v : ℝ) (hc : 0 < c) (hv : v ≠ 0) : S₁ < 
 
 example := upor_ploskev 0.5 0.4 0.6 5 (by norm_num) (by norm_num)
 
-/-- Premisli: 30 km/h je trikrat 10 km/h, upor je devetkrat večji (odrinjenega zraka je trikrat več, trikrat hitrejši je).
+/-- Premisli: 30 km/h je trikrat 10 km/h, upor je zato devetkrat večji.
 trditev: FIZ-OS-8/trenje-in-upor#kolesar
-besedilo: »Približno devetkrat ($3 \cdot 3 = 9$). Pri večji hitrosti telo v vsaki sekundi odrine več zraka, in vsak delček zraka odrine hitreje. Oba učinka se pomnožita.« -/
+besedilo: »Približno devetkrat ($3 \cdot 3 = 9$).« -/
 theorem kolesar (c S : ℝ) : 30 * (km / h) = 3 * (10 * (km / h)) ∧
     upor c S (30 * (km / h)) = 3 * 3 * upor c S (10 * (km / h)) ∧ (3 : ℝ) * 3 = 9 := by
   refine ⟨by ring, by unfold upor; ring, by norm_num⟩

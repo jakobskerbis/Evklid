@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-1/energija-pri-reakcijah.md
-sha256: c8dffb60d2f934b8179e6e4ed09214202c0451437d35fdbc0ef02fdcfa2eda91
+sha256: d7551442901769d2a85fc20b5b486587215e6cded646d6a36e96567419f2595f
 Model: količine so realna števila v enotah lekcije (n v mol, m v g, M v g/mol, energije v kJ); enote so izpuščene.
 Snov je element tipa `Snov` (z agregatnim stanjem) s sestavo `sestava : Snov → El → ℕ`; stran enačbe je seznam parov
 (koeficient, snov), `Urejena` pomeni enako število atomov vsakega elementa na obeh straneh. `h s` je entalpija 1 mol snovi s,
@@ -569,7 +569,7 @@ example := energije_vezi 436 498 463 rfl rfl rfl
 
 /-- Kviz 2: 1000 g metana (M = 16) je 62,5 mol, 62,5 · 890 = 55 625 kJ, zaokroženo na tisočice 56 000 kJ.
 trditev: KEM-SS-1/energija-pri-reakcijah#kviz-metan
-besedilo: »$n = \dfrac{1000\,\mathrm{g}}{16\,\mathrm{g/mol}} \approx 62{,}5\,\mathrm{mol}$, $Q \approx 62{,}5 \cdot 890\,\mathrm{kJ} \approx 56\,000\,\mathrm{kJ}$.« -/
+besedilo: »$n = \dfrac{1000\,\mathrm{g}}{16\,\mathrm{g/mol}} = 62{,}5\,\mathrm{mol}$, $Q = 62{,}5 \cdot 890\,\mathrm{kJ} \approx 56\,000\,\mathrm{kJ}$.« -/
 theorem kviz_metan : (1000 : ℝ) / 16 = 62.5 ∧ toplota (1000 / 16) 1 (-890) = 62.5 * 890 ∧
     |toplota (1000 / 16) 1 (-890) - 56000| < 500 := by
   have e : toplota (1000 / 16) 1 (-890) = 62.5 * 890 := by

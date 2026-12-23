@@ -1,10 +1,10 @@
 /-
 vir: content/lessons/KEM-SS-2/alkalijske-kovine-in-halogeni.md
-sha256: 347e1bee9587fc2af9068838a7033628091ae7ac1f81a9e993f9bcdb58b67a45
+sha256: a3267fe6b01f1a8f182d88d9c2d30bdee43690cb170a2973f19ee68ee727faaf
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q`; enačba je urejena, če ohranja atome vsakega elementa in
 skupni naboj. Halogen X je kateri koli od F, Cl, Br, I, alkalijska kovina M katera koli od Li, Na, K. Pravilo izpodrivanja iz lekcije
 (»dodani halogen višje v skupini«) je relacija `izpodrine`. Množine so v mol, mase v g, prostornine v L, molske mase v g/mol;
-pOH = −log₁₀[OH⁻], pH = 14 − pOH pri 25 °C; NaOH in KOH dasta po en ion OH⁻. Približki (≈) in zaokroženo »0,393 = 39,3 %« so
+pOH = −log₁₀[OH⁻], pH = 14 − pOH pri 25 °C; NaOH in KOH dasta po en ion OH⁻. Približki (≈) so
 dokazani z mejo pol enote zadnjega zapisanega mesta; tališča in gostote so podatki lekcije, plavanje sledi iz Arhimedovega zakona.
 Ni v Leanu: reaktivnost in njeni vzroki, barve, stanja snovi, jakost kislin, da reakcije potečejo, nahajališča, zgodovina, uporaba,
 elektronska zgradba atomov, analogija z vrvjo, poskusi in simulaciji.
@@ -337,16 +337,19 @@ theorem primer4_mnozina (n : ℝ) (h : n * 58.44 = 9) : n = 9 / 58.44 ∧ |n - 0
 
 example := primer4_mnozina (9 / 58.44) (by norm_num)
 
-/-- Primer 4, korak 2: v vsaki urejeni enačbi `a Na + b Cl₂ → c NaCl` je `a = c`.
+/-- Primer 4, korak 2: v vsaki urejeni enačbi `a Na + b Cl₂ → c NaCl` je `a = c`; pri obsegu reakcije `ξ` je zato
+natrija prav toliko kot soli (0,154 mol).
 trditev: KEM-SS-2/alkalijske-kovine-in-halogeni#primer4-razmerje
 besedilo: »Po enačbi iz $2$ mol Na nastaneta $2$ mol NaCl, torej je natrija prav toliko, $0{,}154\,\text{mol}$.« -/
-theorem primer4_razmerje (a b c : ℤ) (h : Urejena [(a, atom .Na), (b, dvo .Cl)] [(c, sp .Na .Cl)]) :
-    a = c ∧ Urejena [(2, atom .Na), (1, dvo .Cl)] [(2, sp .Na .Cl)] := by
+theorem primer4_razmerje (a b c : ℤ) (nNa nNaCl ξ : ℝ) (h : Urejena [(a, atom .Na), (b, dvo .Cl)] [(c, sp .Na .Cl)])
+    (h1 : nNa = a * ξ) (h2 : nNaCl = c * ξ) (h3 : |nNaCl - 0.154| ≤ 0.0005) :
+    a = c ∧ Urejena [(2, atom .Na), (1, dvo .Cl)] [(2, sp .Na .Cl)] ∧ nNa = nNaCl ∧ |nNa - 0.154| ≤ 0.0005 := by
   have := h .Na
   simp [skupaj, atom, dvo, sp] at this
-  exact ⟨this, natrij_klor⟩
+  have k : nNa = nNaCl := by rw [h1, h2, this]
+  exact ⟨this, natrij_klor, k, by rw [k]; exact h3⟩
 
-example := primer4_razmerje 2 1 2 natrij_klor
+example := primer4_razmerje 2 1 2 0.154 0.154 0.077 natrij_klor (by norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 4: masa natrija je približno 3,54 g (tudi z nezaokroženo množino).
 trditev: KEM-SS-2/alkalijske-kovine-in-halogeni#primer4-masa
@@ -486,7 +489,7 @@ theorem kviz_delez_napacen : |(100 * (23 / 35.5) : ℝ) - 64.8| ≤ 0.05 ∧ (23
 
 /-- Molska masa NaCl 58,5; delež natrija 23/58,5 je na tri decimalke 0,393 oziroma 39,3 %.
 trditev: KEM-SS-2/alkalijske-kovine-in-halogeni#kviz-delez
-besedilo: »$M(\mathrm{NaCl}) = 23 + 35{,}5 = 58{,}5\,\text{g/mol}$, $w(\mathrm{Na}) = \dfrac{23}{58{,}5} = 0{,}393 = 39{,}3\,\%$.« -/
+besedilo: »$M(\mathrm{NaCl}) = 23 + 35{,}5 = 58{,}5\,\text{g/mol}$, $w(\mathrm{Na}) = \dfrac{23}{58{,}5} \approx 0{,}393 = 39{,}3\,\%$.« -/
 theorem kviz_delez (M w : ℝ) (hM : M = 23 + 35.5) (hw : w = 23 / M) :
     M = 58.5 ∧ w = 23 / 58.5 ∧ |w - 0.393| ≤ 0.0005 ∧ |100 * w - 39.3| ≤ 0.05 := by
   have h1 : M = 58.5 := by rw [hM]; norm_num

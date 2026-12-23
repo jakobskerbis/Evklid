@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-TEK-OS/nacrtovanje-poskusa-in-obdelava-meritev.md
-sha256: dddae4e7f9f1ecbb34a68b383d6072a3ea985a038554ad80b37cda068ea0b9f8
+sha256: 0fc30404a22a5f70d65dc617f3ae193970c19ed4c02fbc341246c1b6f681fe39
 Model: meritve so seznam realnih števil, povprečje `sr` je vsota, deljena s številom meritev (seznam ni prazen), `Odst l d`: d je
 največja razlika |x − povprečje|. Premica skozi A(x_A; y_A) in B(x_B; y_B) ima strmino `k` = Δy/Δx in enačbo `prem`. Voda v posodi z
 navpičnimi stenami: V = h·S. Zakon nihala v lekciji je T² = k·l (predpostavka, vzeta iz meritev). `Zaokr k x r`: r je x, zaokrožen na
 večkratnik koraka k. Količine so realna števila v enotah vrstice; 1 mL = 1 cm³ = 10⁻⁶ m³, 1 L = 10⁻³ m³, 1 m = 100 cm = 1000 mm.
-Zaokrožene vrednosti (tudi tiste, ki so v lekciji zapisane z »=«) so dokazane z mejami.
+Zaokrožene vrednosti so dokazane z mejami.
 Ni v Leanu: načrtovanje poskusa (vprašanje, vrste spremenljivk, sklepi o vzroku), risanje tabele, grafa in premice najboljšega ujemanja,
 postopek za napako strmine, vrste napak, zanesljivost napovedi zunaj območja, zgodbe, risbe, simulacija, kdaj je razlika dokaz.
 -/
@@ -262,7 +262,7 @@ example := primer2_minus.2 0 1 (by norm_num)
 
 /-- Primer 2, korak 5: ničla je t = 42/2,6 = 16,15…, zaokroženo 16,2 in približno 16.
 trditev: FIZ-TEK-OS/nacrtovanje-poskusa-in-obdelava-meritev#primer2-nicla
-besedilo: »Sneg izgine, ko premica seka vodoravno os, torej ko je $42 - 2{,}6\,t = 0$: $\dfrac{42}{2{,}6} = 16{,}2$, torej po približno $16\,\mathrm{h}$.« -/
+besedilo: »Sneg izgine, ko premica seka vodoravno os, torej ko je $42 - 2{,}6\,t = 0$: $\dfrac{42}{2{,}6} \approx 16{,}2$, torej po približno $16\,\mathrm{h}$.« -/
 theorem primer2_nicla : (∀ t : ℝ, 42 - 2.6 * t = 0 ↔ t = 42 / 2.6) ∧ Zaokr 0.1 (42 / 2.6) 16.2 ∧ Zaokr 1 (42 / 2.6) 16 := by
   refine ⟨fun t => ?_, ⟨⟨162, by norm_num⟩, by norm_num [abs_lt]⟩, ⟨⟨16, by norm_num⟩, by norm_num [abs_lt]⟩⟩
   constructor <;> intro h <;> linarith
@@ -309,7 +309,7 @@ example := primer3_obrazca 4 1 4 2 4 (by norm_num) (by norm_num) (by norm_num) (
 
 /-- Primer 3, korak 1: dolžina se podvoji, čas naraste za faktor 1,42 (zaokroženo), ne 2; zato T ni premo sorazmeren z l.
 trditev: FIZ-TEK-OS/nacrtovanje-poskusa-in-obdelava-meritev#primer3-ni-sorazmeren
-besedilo: »Preverimo premo sorazmerje: dolžina se od $0{,}50\,\mathrm{m}$ do $1{,}00\,\mathrm{m}$ podvoji, čas pa naraste le za faktor $\dfrac{2{,}01}{1{,}42} = 1{,}42$. Torej ni premo sorazmeren, graf $T(l)$ je ukrivljen.« -/
+besedilo: »Preverimo premo sorazmerje: dolžina se od $0{,}50\,\mathrm{m}$ do $1{,}00\,\mathrm{m}$ podvoji, čas pa naraste le za faktor $\dfrac{2{,}01}{1{,}42} \approx 1{,}42$. Torej ni premo sorazmeren, graf $T(l)$ je ukrivljen.« -/
 theorem primer3_ni_sorazmeren : (1.00 : ℝ) = 2 * 0.50 ∧ Zaokr 0.01 (2.01 / 1.42) 1.42 ∧ (2.01 / 1.42 : ℝ) < 2 ∧
     ¬ ∃ c : ℝ, 1.42 = c * 0.50 ∧ 2.01 = c * 1.00 := by
   refine ⟨by norm_num, ⟨⟨142, by norm_num⟩, by norm_num [abs_lt]⟩, by norm_num, ?_⟩
@@ -317,7 +317,7 @@ theorem primer3_ni_sorazmeren : (1.00 : ℝ) = 2 * 0.50 ∧ Zaokr 0.01 (2.01 / 1
 
 /-- Primer 3, korak 2: kvadrata (na stotinke), štirikratna dolžina da natanko štirikratni T²; točke (l; T²) so ob premici 4,03·l (odmik pod 0,02).
 trditev: FIZ-TEK-OS/nacrtovanje-poskusa-in-obdelava-meritev#primer3-kvadrat
-besedilo: »Poskusimo s kvadratom: $1{,}42^2 = 2{,}02$ in $2{,}84^2 = 8{,}07$. Ko se $l$ poveča štirikrat (z $0{,}50\,\mathrm{m}$ na $2{,}00\,\mathrm{m}$), se štirikrat poveča tudi $T^2$. Točke $(l; T^2)$ ležijo na premici skozi izhodišče.« -/
+besedilo: »Poskusimo s kvadratom: $1{,}42^2 \approx 2{,}02$ in $2{,}84^2 \approx 8{,}07$. Ko se $l$ poveča štirikrat (z $0{,}50\,\mathrm{m}$ na $2{,}00\,\mathrm{m}$), se štirikrat poveča tudi $T^2$. Točke $(l; T^2)$ ležijo na premici skozi izhodišče.« -/
 theorem primer3_kvadrat : Zaokr 0.01 (1.42 ^ 2) 2.02 ∧ Zaokr 0.01 (2.84 ^ 2) 8.07 ∧ (2.00 : ℝ) = 4 * 0.50 ∧ (2.84 ^ 2 : ℝ) = 4 * 1.42 ^ 2 ∧
     ∀ p ∈ [((0.50 : ℝ), (1.42 : ℝ)), (1.00, 2.01), (1.50, 2.46), (2.00, 2.84)], |p.2 ^ 2 - 4.03 * p.1| < 0.02 :=
   ⟨gugalnica_050, gugalnica_200, by norm_num, by norm_num, by norm_num [abs_lt]⟩
@@ -339,7 +339,7 @@ theorem primer3_cas : (3.00 : ℝ) ^ 2 = 9.00 := by norm_num
 
 /-- Primer 3, rešitev: l = 9/4,03 = 2,23…, zaokroženo 2,2, malo nad 2,00; pri T² = k·l je T² sorazmeren z l, T pa ne.
 trditev: FIZ-TEK-OS/nacrtovanje-poskusa-in-obdelava-meritev#primer3-resitev
-besedilo: »$l = \dfrac{9{,}00}{4{,}03} = 2{,}2$, torej približno $2{,}2\,\mathrm{m}$. Merili smo do $2{,}00\,\mathrm{m}$, zato premico podaljšamo le malo, kar je še zanesljivo. Nihajni čas torej ni premo sorazmeren z dolžino, njegov kvadrat pa je.« -/
+besedilo: »$l = \dfrac{9{,}00}{4{,}03} \approx 2{,}2$, torej približno $2{,}2\,\mathrm{m}$. Merili smo do $2{,}00\,\mathrm{m}$, zato premico podaljšamo le malo, kar je še zanesljivo. Nihajni čas torej ni premo sorazmeren z dolžino, njegov kvadrat pa je.« -/
 theorem primer3_resitev : (∀ l : ℝ, 3.00 ^ 2 = 4.03 * l ↔ l = 9.00 / 4.03) ∧ Zaokr 0.1 (9.00 / 4.03) 2.2 ∧ (2.00 : ℝ) < 9.00 / 4.03 ∧
     ∀ (k : ℝ) (T : ℝ → ℝ), 0 < k → (∀ l, 0 < l → T l ^ 2 = k * l) → ¬ ∃ c, ∀ l, 0 < l → T l = c * l := by
   refine ⟨fun l => ?_, ⟨⟨22, by norm_num⟩, by norm_num [abs_lt]⟩, by norm_num, fun k T hk h => ?_⟩
@@ -357,7 +357,7 @@ example := primer3_resitev.2.2.2 4 (fun l => √(4 * l)) (by norm_num) (fun l hl
 
 /-- 37/2 = 18,5 je približno sedemkrat preveč; količnik y/x je strmina natanko pri premici skozi izhodišče.
 trditev: FIZ-TEK-OS/nacrtovanje-poskusa-in-obdelava-meritev#napaka-ena-tocka
-besedilo: »Pri snegu bi kdo iz točke $(2; 37)$ izračunal $\dfrac{37}{2} = 18{,}5$, torej $18{,}5\,\mathrm{cm/h}$, kar je sedemkrat preveč. Količnik $y/x$ je strmina samo, kadar gre premica skozi izhodišče.« -/
+besedilo: »Pri snegu bi kdo iz točke $(2; 37)$ izračunal $\dfrac{37}{2} = 18{,}5$, torej $18{,}5\,\mathrm{cm/h}$, kar je približno sedemkrat preveč. Količnik $y/x$ je strmina samo, kadar gre premica skozi izhodišče.« -/
 theorem napaka_ena_tocka : (37 / 2 : ℝ) = 18.5 ∧ Zaokr 1 (18.5 / 2.6) 7 ∧ ∀ k n x : ℝ, 0 < x → ((k * x + n) / x = k ↔ k * 0 + n = 0) := by
   refine ⟨by norm_num, ⟨⟨7, by norm_num⟩, by norm_num [abs_lt]⟩, fun k n x hx => ?_⟩
   rw [div_eq_iff hx.ne']; constructor <;> intro h <;> linarith

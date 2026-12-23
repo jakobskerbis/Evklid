@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-2/elektricni-naboj-in-coulombov-zakon.md
-sha256: 7cf952b4510932f3e3eb3cd4c4ce65e099e94906f0f04a608ef5026dda477b6a
+sha256: 2551db6d40680a8bb97188a85112be4155990446d766a89588d274beb43424ca
 Model: naboji (As), razdalje (m), sile (N), mase (kg) so realna števila, enote so izpuščene; cm, mm, mg in mN so faktorji.
 Coulombov zakon je naravni zakon (predpostavka): `coulomb ε e₁ e₂ r` = e₁e₂/(4πε r²), računska oblika `coulombK K e₁ e₂ r`
 = K·e₁e₂/r² s K = 1/(4πε) in v računih K = 9,0·10⁹ (`K9`), kot v lekciji. Sila s predznakom na premici je
@@ -142,7 +142,7 @@ theorem graf_30 : coulombK K9 (5.0 * 10 ^ (-8 : ℤ)) (5.0 * 10 ^ (-8 : ℤ)) 0.
 
 /-- Premisli: štirikratna razdalja, 16-krat manjša sila (splošno), 2,24/16 = 0,14.
 trditev: FIZ-SS-2/elektricni-naboj-in-coulombov-zakon#stirikratna-razdalja
-besedilo: »Razdalja je štirikrat večja kot pri $10\,\mathrm{cm}$, zato je sila $4^2 = 16$-krat manjša: $\dfrac{2{,}24}{16} \approx 0{,}14\,\mathrm{mN}$.« -/
+besedilo: »Razdalja je štirikrat večja kot pri $10\,\mathrm{cm}$, zato je sila $4^2 = 16$-krat manjša: $\dfrac{2{,}24}{16} = 0{,}14\,\mathrm{mN}$.« -/
 theorem stirikratna_razdalja (K e₁ e₂ r : ℝ) : (40 : ℝ) = 4 * 10 ∧ (4 ^ 2 : ℝ) = 16 ∧
     coulombK K e₁ e₂ (4 * r) = coulombK K e₁ e₂ r / 16 ∧ (2.24 / 16 : ℝ) = 0.14 := by
   refine ⟨by norm_num, by norm_num, ?_, by norm_num⟩

@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/FIZ-SS-4/jedrske-reakcije-in-reaktor.md
-sha256: 51ee2cdcef111e95b61e0215ad36a1c58bcfe3185c4e6425a08567d7e3a1a895
+sha256: 332e8c2346f7d628d027c89e3b79bc3235789d6ccabd0777be0f80f60c787d69
 Model: delec je par (A, Z) celih števil (masno, vrstno število; elektron je (0, −1), nevtron (1, 0), antinevtrino (0, 0)); reakcija je `Ohrani levo desno`: enaki vsoti A in enaki
 vsoti Z (ohranitvena zakona sta privzeta). Mase so realna števila v u, energije v MeV (`Wr` = Δm · 931,5) ali v J, kjer piše. Atomska masa je masa jedra + Z mas elektrona
 (vezava elektronov je zanemarjena). Za »1 u = 931,5 MeV« je c = 299792458 m/s in 1 MeV = 1,602177·10⁻¹³ J (točnejši vrednosti kot v podatkih primerov). Verižna reakcija:
-N (n + 1) = k · N n. Skoraj vsi enačaji v računih so zaokroženi: dokazane so meje, ki ustrezajo zapisanim mestom; vrednosti, izračunane natanko, so z »=«.
-Ni v Leanu: da reakcije res potečejo in da ohranitveni zakoni veljajo (izkušnja), 2 ali 3 nevtroni pri cepitvi, moderator, kontrolne palice in bor kot vpijalci, obogatitev, tlak in
+N (n + 1) = k · N n. Pri zaokroženih vrednostih so dokazane meje, ki ustrezajo zapisanim mestom; vrednosti, izračunane natanko, so z »=«.
+Ni v Leanu: da reakcije res potečejo in da ohranitveni zakoni veljajo (izkušnja), energija, ki jo odnese foton gama (izreki štejejo le kinetično energijo), 2 ali 3 nevtroni pri cepitvi, moderator, kontrolne palice in bor kot vpijalci, obogatitev, tlak in
 temperatura vode, zgradba elektrarne, zveza velikosti kosa s k (dokazano je le razmerje površina/prostornina krogle), antinevtrino in spekter elektronov, izmerjenih 5,49 MeV,
 atomski masi polonija in svinca (v lekciji nista dani), trajanje generacije, zgodbe, risba elektrarne, simulacija.
 -/
@@ -132,7 +132,7 @@ example := (predznak_razlike (-1) 1 1 0 one_pos (by norm_num) (by norm_num)).2.1
 /-- Razlaga: 1 u c² je 1,4924·10⁻¹⁰ J in 931,5 MeV (na zapisana mesta, s točnejšima c in MeV); zato za vsako razliko mas x (v u) račun x · 931,5 odstopa od x u c² za
 manj kot 0,05 MeV na u.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#enota-u
-besedilo: »Mirovna energija ene enote je $1\,\mathrm{u}\cdot c^2 = 1{,}4924\cdot10^{-10}\,\mathrm{J}$, kar je $931{,}5\,\mathrm{MeV}$. Zato ni treba pretvarjati v kilograme: $\Delta m$ v u pomnožiš s $931{,}5\,\mathrm{MeV/u}$.« -/
+besedilo: »Mirovna energija ene enote je $1\,\mathrm{u}\cdot c^2 \approx 1{,}4924\cdot10^{-10}\,\mathrm{J}$ (z natančnejšim $c$), kar je približno $931{,}5\,\mathrm{MeV}$. Zato ni treba pretvarjati v kilograme: $\Delta m$ v u pomnožiš s $931{,}5\,\mathrm{MeV/u}$.« -/
 theorem enota_u : |u * c0 ^ 2 - 1.4924 * 10 ^ (-10 : ℤ)| < 0.00005 * 10 ^ (-10 : ℤ) ∧ |u * c0 ^ 2 / MeV0 - 931.5| < 0.05 ∧
     ∀ x : ℝ, |x * u * c0 ^ 2 / MeV0 - Wr x| ≤ 0.05 * |x| := by
   have b : |u * c0 ^ 2 / MeV0 - 931.5| < 0.05 := by rw [abs_lt]; unfold u c0 MeV0; norm_num
@@ -287,25 +287,25 @@ theorem primer1_vstavi : Wr (mB + mn - (mLi + mHe)) = 0.002996 * 931.5 := by rw 
 
 /-- Primer 1, korak 5: 2,79 MeV (na stotinko).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer1-prvi-nacin
-besedilo: »$$W_\mathrm{r} = 2{,}79\,\mathrm{MeV}$$« -/
+besedilo: »$$W_\mathrm{r} \approx 2{,}79\,\mathrm{MeV}$$« -/
 theorem primer1_prvi_nacin : |Wr (mB + mn - (mLi + mHe)) - 2.79| < 0.005 := by rw [primer1_vstavi, abs_lt]; norm_num
 
 /-- Primer 1, korak 6: razlika mas v kilogramih (na štiri mesta).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer1-kilogrami
-besedilo: »$$\Delta m = 4{,}975\cdot10^{-30}\,\mathrm{kg}$$« -/
+besedilo: »$$\Delta m \approx 4{,}975\cdot10^{-30}\,\mathrm{kg}$$« -/
 theorem primer1_kilogrami : |(mB + mn - (mLi + mHe)) * u - 4.975 * 10 ^ (-30 : ℤ)| < 0.0005 * 10 ^ (-30 : ℤ) := by
   rw [primer1_razlika.1, abs_lt]; unfold u; norm_num
 
 /-- Primer 1, korak 6: s c = 3,00·10⁸ m/s dobimo 4,48·10⁻¹³ J (na tri mesta), iz zaokrožene in iz nezaokrožene razlike mas.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer1-drugi-nacin
-besedilo: »$$W_\mathrm{r} = \Delta m \, c^2 = 4{,}48\cdot10^{-13}\,\mathrm{J}$$« -/
+besedilo: »$$W_\mathrm{r} = \Delta m \, c^2 \approx 4{,}48\cdot10^{-13}\,\mathrm{J}$$« -/
 theorem primer1_drugi_nacin : |4.975 * 10 ^ (-30 : ℤ) * (3.00 * 10 ^ 8) ^ 2 - 4.48 * 10 ^ (-13 : ℤ)| < (0.005 * 10 ^ (-13 : ℤ) : ℝ) ∧
     |(mB + mn - (mLi + mHe)) * u * (3.00 * 10 ^ 8) ^ 2 - 4.48 * 10 ^ (-13 : ℤ)| < 0.005 * 10 ^ (-13 : ℤ) := by
   rw [primer1_razlika.1]; simp only [abs_lt]; unfold u; norm_num
 
 /-- Primer 1: 4,48·10⁻¹³ J je 2,80 MeV (na stotinko; brez vmesnega zaokroževanja 2,795 MeV na tisočinko). Z natančnim c se načina ujemata na 0,001 MeV.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer1-primerjava
-besedilo: »To je $2{,}80\,\mathrm{MeV}$; majhna razlika je le zaradi zaokroženega $c$.« -/
+besedilo: »To je $2{,}80\,\mathrm{MeV}$; majhna razlika je le zaradi zaokroženega $c$ in zaokroženih vmesnih izidov.« -/
 theorem primer1_primerjava : |4.48 * 10 ^ (-13 : ℤ) / MeV - 2.80| < 0.005 ∧ |0.002996 * u * (3.00 * 10 ^ 8) ^ 2 / MeV - 2.795| < 0.0005 ∧
     |0.002996 * u * c0 ^ 2 / MeV0 - Wr 0.002996| < 0.001 := by
   simp only [abs_lt]; unfold u c0 MeV0 MeV Wr; norm_num
@@ -361,7 +361,7 @@ theorem primer2_vstavi : Wr (mAm - (mNp + mHe)) = 0.006053 * 931.5 := by rw [pri
 
 /-- Primer 2, korak 3: 5,64 MeV (na stotinko; na tisočinko 5,638 MeV, s čimer lekcija računa naprej).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer2-energija
-besedilo: »$$W_\mathrm{r} = 5{,}64\,\mathrm{MeV}$$« -/
+besedilo: »$$W_\mathrm{r} \approx 5{,}64\,\mathrm{MeV}$$« -/
 theorem primer2_energija : |Wr (mAm - (mNp + mHe)) - 5.64| < 0.005 ∧ |Wr (mAm - (mNp + mHe)) - 5.638| < 0.0005 := by
   rw [primer2_vstavi]; simp only [abs_lt]; norm_num
 
@@ -393,7 +393,7 @@ example := primer2_alfa_vstavi 1 (241 / (5.638 * 1896)) (5.638 * (237 / 241)) (5
 
 /-- Primer 2, korak 5: 5,54 MeV (na stotinko), z zaokroženo in z nezaokroženo reakcijsko energijo.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer2-alfa
-besedilo: »$$W_\alpha = 5{,}54\,\mathrm{MeV}$$« -/
+besedilo: »$$W_\alpha \approx 5{,}54\,\mathrm{MeV}$$« -/
 theorem primer2_alfa : |(5.638 : ℝ) * (237 / 241) - 5.54| < 0.005 ∧ |Wr (mAm - (mNp + mHe)) * (237 / 241) - 5.54| < 0.005 := by
   rw [primer2_vstavi]; simp only [abs_lt]; norm_num
 
@@ -407,7 +407,7 @@ example := primer2_jedro_vstavi 1 (241 / (5.638 * 1896)) (5.638 * (237 / 241)) (
 
 /-- Primer 2, korak 5: 0,094 MeV (na tisočinko).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer2-jedro
-besedilo: »$$W_\mathrm{Np} = 0{,}094\,\mathrm{MeV}$$« -/
+besedilo: »$$W_\mathrm{Np} \approx 0{,}094\,\mathrm{MeV}$$« -/
 theorem primer2_jedro : |(5.638 : ℝ) * (4 / 241) - 0.094| < 0.0005 ∧ |Wr (mAm - (mNp + mHe)) * (4 / 241) - 0.094| < 0.0005 := by
   rw [primer2_vstavi]; simp only [abs_lt]; norm_num
 
@@ -458,12 +458,12 @@ theorem primer3_vstavi : Wr (mU + mn - (mBa + mKr + 3 * mn)) = 0.186024 * 931.5 
 
 /-- Primer 3, korak 3: 173,3 MeV (na desetinko).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer3-energija
-besedilo: »$$W_\mathrm{r} = 173{,}3\,\mathrm{MeV}$$« -/
+besedilo: »$$W_\mathrm{r} \approx 173{,}3\,\mathrm{MeV}$$« -/
 theorem primer3_energija : |Wr (mU + mn - (mBa + mKr + 3 * mn)) - 173.3| < 0.05 := by rw [primer3_vstavi, abs_lt]; norm_num
 
 /-- Primer 3, korak 3: energija ene cepitve v J (na štiri mesta).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer3-jouli
-besedilo: »$$W_\mathrm{r} = 2{,}776\cdot10^{-11}\,\mathrm{J}$$« -/
+besedilo: »$$W_\mathrm{r} \approx 2{,}776\cdot10^{-11}\,\mathrm{J}$$« -/
 theorem primer3_jouli : |173.3 * MeV - 2.776 * 10 ^ (-11 : ℤ)| < 0.0005 * 10 ^ (-11 : ℤ) ∧
     |Wr (mU + mn - (mBa + mKr + 3 * mn)) * MeV - 2.776 * 10 ^ (-11 : ℤ)| < 0.0005 * 10 ^ (-11 : ℤ) := by
   rw [primer3_vstavi]; simp only [abs_lt]; unfold MeV; norm_num
@@ -492,17 +492,17 @@ theorem primer3_stevilo_vstavi (N : ℝ) : N * (2.776 * 10 ^ (-11 : ℤ)) = 6720
 
 /-- Primer 3, korak 5: 2,42·10¹⁶ (na tri mesta).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer3-stevilo
-besedilo: »$$N = 2{,}42\cdot10^{16}$$« -/
+besedilo: »$$N \approx 2{,}42\cdot10^{16}$$« -/
 theorem primer3_stevilo : |(672000 : ℝ) / (2.776 * 10 ^ (-11 : ℤ)) - 2.42 * 10 ^ 16| < 0.005 * 10 ^ 16 := by rw [abs_lt]; norm_num
 
 /-- Primer 3, korak 6: masa enega atoma (na štiri mesta).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer3-atom
-besedilo: »$$m_1 = 3{,}903\cdot10^{-25}\,\mathrm{kg}$$« -/
+besedilo: »$$m_1 \approx 3{,}903\cdot10^{-25}\,\mathrm{kg}$$« -/
 theorem primer3_atom : |235.04 * u - 3.903 * 10 ^ (-25 : ℤ)| < 0.0005 * 10 ^ (-25 : ℤ) := by rw [abs_lt]; unfold u; norm_num
 
 /-- Primer 3, korak 6: masa urana (na dve mesti), iz zaokroženih vrednosti in iz vseh podatkov brez vmesnega zaokroževanja.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer3-uran
-besedilo: »$$m_\mathrm{U} = 9{,}4\cdot10^{-9}\,\mathrm{kg}$$« -/
+besedilo: »$$m_\mathrm{U} \approx 9{,}4\cdot10^{-9}\,\mathrm{kg}$$« -/
 theorem primer3_uran : |(2.42 * 10 ^ 16 * (3.903 * 10 ^ (-25 : ℤ)) : ℝ) - 9.4 * 10 ^ (-9 : ℤ)| < 0.05 * 10 ^ (-9 : ℤ) ∧
     |2 * 4200 * 80 / (Wr (mU + mn - (mBa + mKr + 3 * mn)) * MeV) * (mU * u) - 9.4 * 10 ^ (-9 : ℤ)| < 0.05 * 10 ^ (-9 : ℤ) := by
   rw [primer3_vstavi]; simp only [abs_lt]; unfold MeV u mU; norm_num
@@ -546,7 +546,7 @@ theorem primer4_razlika : mN + mHe - (mO + mH) = -0.001280 := by rw [primer4_pre
 
 /-- Primer 4 (premisli): −1,19 MeV (na stotinko).
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer4-energija
-besedilo: »$$W_\mathrm{r} = -1{,}19\,\mathrm{MeV}$$« -/
+besedilo: »$$W_\mathrm{r} \approx -1{,}19\,\mathrm{MeV}$$« -/
 theorem primer4_energija : |Wr (mN + mHe - (mO + mH)) - -1.19| < 0.005 := by rw [primer4_razlika, abs_lt]; unfold Wr; norm_num
 
 /-- Primer 4 (premisli): produkti so težji. Pri mirujoči tarči iz ohranitve energije in gibalne količine (vektorji v poljubnem normiranem prostoru) sledi, da mora imeti
@@ -704,7 +704,7 @@ theorem kviz_kobalt_vrstni_red : (∀ a b : ℝ, Wr (b - a) = -Wr (a - b)) ∧ |
 
 /-- Kviz 3: razlika mas natanko, energija na stotinko.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#kviz-kobalt
-besedilo: »$\Delta m = 59{,}933817 - 59{,}930786 = 0{,}003031\,\mathrm{u}$, $W_\mathrm{r} = 0{,}003031 \cdot 931{,}5\,\mathrm{MeV} = 2{,}82\,\mathrm{MeV}$.« -/
+besedilo: »$\Delta m = 59{,}933817 - 59{,}930786 = 0{,}003031\,\mathrm{u}$, $W_\mathrm{r} = 0{,}003031 \cdot 931{,}5\,\mathrm{MeV} \approx 2{,}82\,\mathrm{MeV}$.« -/
 theorem kviz_kobalt : (59.933817 - 59.930786 : ℝ) = 0.003031 ∧ Wr (59.933817 - 59.930786) = 0.003031 * 931.5 ∧ |(0.003031 * 931.5 : ℝ) - 2.82| < 0.005 := by
   simp only [abs_lt]; unfold Wr; norm_num
 

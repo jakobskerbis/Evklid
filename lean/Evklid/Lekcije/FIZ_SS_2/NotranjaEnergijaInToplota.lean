@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/FIZ-SS-2/notranja-energija-in-toplota.md
-sha256: 5f3d7bae7138f157517d9e3bfe9953a1e662c5708c7f54ff05aea025f712a4d0
+sha256: 41d49ea4fd6af7cf3e7f7c7e8e02683e63154ca9086a1a30baa92400a6f643a7
 Model: količine so realna števila v osnovnih enotah SI (J, kg, K), temperature t v °C, enote so izpuščene; `kJ`, `MJ` sta
 faktorja. `Segr m c t₁ t₂` = mc(t₂ − t₁) je toplota za segrevanje brez faznega prehoda, `Preh m q` = mq toplota faznega
 prehoda oziroma gorenja; obrazca sta izpeljana iz sorazmernosti z maso (in s spremembo temperature), kot v lekciji.
 Zakoni v predpostavkah: ohranitev energije (ΔW = A + Q; v kalorimetru je vsota spremenjenih notranjih energij 0). Specifične
 toplote so podatki lekcije: `cv` 4200, `cl` 2100, `cFe` 450, `qt` 334 000, `qi` 2 260 000. »≈« je dokazan z mejami na
-zapisana mesta; t_k = 74,2 °C je v lekciji zapisan z »=«, dokazana je meja.
+zapisana mesta.
 Ni v Leanu: izmerjene specifične toplote in sežigne toplote, kaj se dogaja z delci pri faznih prehodih, da temperatura med
 faznim prehodom stoji, vpliv tlaka na vrelišče (izkustvo), razlika med pojmoma toplota in temperatura, prepoznavanje kovine,
 risbe, simulacija, analogija s potjo (razen razmerij), izmerjena moč gorilnika.
@@ -178,7 +178,7 @@ example := (bilanca_stevilke (2300 / 31)).2 (by norm_num [Segr, cv, cFe])
 
 /-- 4. Končna temperatura; 74,2 je zaokrožena vrednost.
 trditev: FIZ-SS-2/notranja-energija-in-toplota#koncna-temperatura
-besedilo: »$$t_k = \frac{4200 \cdot 80 + 450 \cdot 20}{4200 + 450}\,^\circ\text{C} = 74{,}2\,^\circ\text{C}$$« -/
+besedilo: »$$t_k = \frac{4200 \cdot 80 + 450 \cdot 20}{4200 + 450}\,^\circ\text{C} \approx 74{,}2\,^\circ\text{C}$$« -/
 theorem koncna_t (tk : ℝ) : (Segr 1 cv tk 80 = Segr 1 cFe 20 tk ↔ tk = (4200 * 80 + 450 * 20) / (4200 + 450)) ∧
     |((4200 * 80 + 450 * 20) / (4200 + 450) : ℝ) - 74.2| < 0.05 := by
   refine ⟨?_, by norm_num [abs_lt]⟩

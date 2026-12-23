@@ -624,7 +624,7 @@ example := povzetek_ohranitev 1 2 (fun t => t * (-2)) (fun t => t * 1) (fun _ =>
   (fun t => by simpa using (hasDerivAt_id t).mul_const (1 : ℝ))
   (fun _ => by norm_num) (fun _ => by norm_num) (fun _ => by norm_num) 0 1
 
-/-- Povzetek: sprijem; pri prožnem trku sta hitrosti po njem natanko določeni, sprijeti telesi pa se ne razmikata.
+/-- Povzetek: sprijem, skupna hitrost po trku (u₁ = u₂).
 trditev: FIZ-SS-1/gibalna-kolicina#povzetek-trka
 besedilo: »Popolnoma neprožni trk (telesi se sprimeta): $m_1 v_1 + m_2 v_2 = (m_1 + m_2)\,v'$« -/
 theorem povzetek_trka (m₁ m₂ v₁ v₂ u₁ u₂ : ℝ) (h : Ohr m₁ m₂ v₁ v₂ u₁ u₂) (hs : u₁ = u₂) :

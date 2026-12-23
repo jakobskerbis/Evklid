@@ -249,10 +249,11 @@ theorem kot20 : 0.9396 < cos (st 20) ∧ cos (st 20) < 0.9398 ∧ 0.3417 < sin (
   norm_num
   exact ⟨a, b, by nlinarith, by nlinarith⟩
 
-/-- Rezultanta 4 N: pri 110° je še malo večja, pri 113° že manjša od 4 N.
+/-- Rezultanta 4 N: pri 110° je še malo večja od 4 N, pri 113° že malo manjša; kot je torej med 110° in 113°.
 trditev: FIZ-SS-1/sile#drsnik-stiri-newtone
 besedilo: »pri katerem kotu bo rezultanta okoli $4\,\mathrm{N}$, nato preveri z drsnikom (blizu $110^\circ$)« -/
-theorem drsnik_stiri_newtone : |R 3 4 110 - 4| < 0.1 ∧ ∀ φ, 0 ≤ φ → φ ≤ 180 → R 3 4 φ = 4 → 110 < φ := by
+theorem drsnik_stiri_newtone : |R 3 4 110 - 4| < 0.1 ∧ R 3 4 113 < 4 ∧
+    ∀ φ, 0 ≤ φ → φ ≤ 180 → R 3 4 φ = 4 → 110 < φ ∧ φ < 113 := by
   have hc : cos (st 110) = -sin (st 20) := by
     rw [show st 110 = st 20 + π / 2 by unfold st; ring, Real.cos_add_pi_div_two]
   have h := kot20
@@ -260,7 +261,31 @@ theorem drsnik_stiri_newtone : |R 3 4 110 - 4| < 0.1 ∧ ∀ φ, 0 ≤ φ → φ
   have hR : 4 < R 3 4 110 ∧ R 3 4 110 < 4.1 := by
     rw [R_enacba, hc]
     exact ⟨(Real.lt_sqrt (by norm_num)).2 (by norm_num; linarith), (Real.sqrt_lt' (by norm_num)).2 (by norm_num; linarith)⟩
-  refine ⟨by rw [abs_lt]; constructor <;> norm_num at hR ⊢ <;> linarith, fun φ h0 h1 h4 => ?_⟩
+  have hR3 : R 3 4 113 < 4 := by
+    have hc3 : cos (st 113) = -(sin (st 20) * cos (st 3) + cos (st 20) * sin (st 3)) := by
+      rw [← Real.sin_add, show st 113 = (st 20 + st 3) + π / 2 by unfold st; ring, Real.cos_add_pi_div_two]
+    have p1 := Real.pi_gt_three
+    have p2 := Real.pi_lt_d2
+    norm_num at p2
+    have x1 : 0.05 < st 3 := by unfold st; norm_num; linarith
+    have x2 : st 3 < 0.053 := by unfold st; norm_num; linarith
+    have s3 : 0.0499 < sin (st 3) := by
+      have := Real.sin_gt_sub_cube (x := st 3) (by linarith)
+      norm_num at x1 x2 ⊢
+      nlinarith [pow_le_pow_left₀ (by linarith) x2.le 3]
+    have c3 : 0.99 < cos (st 3) := by
+      have := Real.one_sub_sq_div_two_le_cos (x := st 3)
+      norm_num at x1 x2 ⊢
+      nlinarith
+    rw [R_enacba, hc3, Real.sqrt_lt' (by norm_num)]
+    norm_num at s3 c3
+    nlinarith [mul_lt_mul'' h.2.2.1 c3 (by norm_num) (by norm_num), mul_lt_mul'' h.1 s3 (by norm_num) (by norm_num)]
+  refine ⟨by rw [abs_lt]; constructor <;> norm_num at hR ⊢ <;> linarith, hR3, fun φ h0 h1 h4 => ⟨?_, ?_⟩⟩
+  swap
+  · by_contra hf
+    rcases (not_lt.1 hf).lt_or_eq with h5 | h5
+    · have := R_pada (a := 3) (b := 4) (by norm_num) (by norm_num) (by norm_num) h5 h1; linarith
+    · rw [← h5] at h4; linarith
   by_contra hf
   rcases (not_lt.1 hf).lt_or_eq with h5 | h5
   · have := R_pada (a := 3) (b := 4) (by norm_num) (by norm_num) h0 h5 (by norm_num); linarith [hR.1]
@@ -272,7 +297,7 @@ theorem prica_stiri : R 3 4 (Real.arccos (-9 / 24) * 180 / π) = 4 := by
   rw [R_enacba, show st (Real.arccos (-9 / 24) * 180 / π) = Real.arccos (-9 / 24) by
     unfold st; have := Real.pi_pos; field_simp, Real.cos_arccos (by norm_num) (by norm_num), Real.sqrt_eq_iff_eq_sq] <;> norm_num
 
-example := drsnik_stiri_newtone.2 _ (by have := Real.arccos_nonneg (-9 / 24); have := Real.pi_pos; positivity)
+example := drsnik_stiri_newtone.2.2 _ (by have := Real.arccos_nonneg (-9 / 24); have := Real.pi_pos; positivity)
   (by have := Real.arccos_le_pi (-9 / 24); have h := Real.pi_pos; rw [div_le_iff₀ h]; linarith) prica_stiri
 
 /-- Skrajna kota; vsoto 7 N dobimo le pri kotu 0°.

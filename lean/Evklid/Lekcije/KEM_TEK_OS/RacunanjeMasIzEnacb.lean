@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-OS/racunanje-mas-iz-enacb.md
-sha256: b72cab35938c9e25a1d298e33a0f179f63ce739531e0a1e7b7282cfc503b5e67
+sha256: 2279101960dfa2eecb965c0ffc8ccc29864656499e9c6f3e35045b2baa310101
 Model: formula snovi je preslikava elementov v število atomov, molska masa `M` je vsota zaokroženih relativnih atomskih mas
 (H 1, C 12, O 16, Na 23, Mg 24, S 32, Ca 40, Fe 56; s temi dobimo natanko molske mase, ki jih navaja lekcija). Množine so
 realna števila v mol, mase v g, molske mase v g/mol. Edina kemijska predpostavka računskih nalog je `Ohranitev`: porabljene in
@@ -259,12 +259,17 @@ theorem mnozina_iz_mase (n m M : ℝ) (hM : 0 < M) : m = n * M ↔ n = m / M := 
 
 example := mnozina_iz_mase 2 32 16 (by norm_num)
 
-/-- Razmerje koeficientov: če je `a A → b B` urejena in se pri porabi `n_A` in nastanku `n_B` atomi ohranijo, je
-`n_B = n_A · b / a`. (A vsebuje vsaj en atom, koeficient `a` ni 0.)
+/-- Razmerje koeficientov: pri poljubni reakciji, ki poteče v obsegu ξ, se porabi `n_A = a ξ` in nastane `n_B = b ξ`, zato je
+`n_B = n_A · b / a`. Pri reakciji `a A → b B` (en reaktant, en produkt) isto sledi že iz urejene enačbe in ohranitve atomov.
+(A vsebuje vsaj en atom, koeficient `a` ni 0.)
 trditev: KEM-TEK-OS/racunanje-mas-iz-enacb#razmerje-koeficientov
 besedilo: »$$n_B = n_A \cdot \frac{b}{a}$$« -/
-theorem razmerje_koeficientov (a b : ℕ) (A B : Snov) (nA nB : ℝ) (ha : a ≠ 0) (hA : ∃ e, A e ≠ 0)
-    (hu : Urejena [(a, A)] [(b, B)]) (ho : Ohranitev [(nA, A)] [(nB, B)]) : nB = nA * (b / a) := by
+theorem razmerje_koeficientov (a b : ℕ) (nA nB : ℝ) (ha : a ≠ 0)
+    (h : (∃ ξ : ℝ, nA = a * ξ ∧ nB = b * ξ) ∨
+      ∃ A B : Snov, (∃ e, A e ≠ 0) ∧ Urejena [(a, A)] [(b, B)] ∧ Ohranitev [(nA, A)] [(nB, B)]) : nB = nA * (b / a) := by
+  rcases h with ⟨ξ, rfl, rfl⟩ | ⟨A, B, hA, hu, ho⟩
+  · have ha' : (a : ℝ) ≠ 0 := by exact_mod_cast ha
+    field_simp
   obtain ⟨e, he⟩ := hA
   have h1 : (a : ℝ) * A e = b * B e := by exact_mod_cast (by simpa [atomi] using hu e : a * A e = b * B e)
   have h2 : nA * A e = nB * B e := by simpa [molAtomov] using ho e
@@ -277,8 +282,9 @@ theorem razmerje_koeficientov (a b : ℕ) (A B : Snov) (nA nB : ℝ) (ha : a ≠
 /-- Snov za primer izpolnljivosti: ozon O₃ iz kisika O₂ (3 O₂ → 2 O₃). -/
 def O3 : Snov | .O => 3 | _ => 0
 
-example := razmerje_koeficientov 3 2 O2 O3 6 4 (by norm_num) ⟨.O, by decide⟩ (by intro e; cases e <;> rfl)
-  (by intro e; cases e <;> norm_num [molAtomov, O2, O3])
+example := razmerje_koeficientov 2 3 4 6 (by norm_num) (.inl ⟨2, by norm_num, by norm_num⟩)
+example := razmerje_koeficientov 3 2 6 4 (by norm_num) (.inr ⟨O2, O3, ⟨.O, by decide⟩, by intro e; cases e <;> rfl,
+  by intro e; cases e <;> norm_num [molAtomov, O2, O3]⟩)
 
 /-- Masa iz množine: iz `n_B = m_B / M_B` sledi `m_B = n_B · M_B` (in obratno).
 trditev: KEM-TEK-OS/racunanje-mas-iz-enacb#masa-iz-mnozine
@@ -613,18 +619,21 @@ besedilo: »»Železa je $7\,\mathrm{g}$, žvepla $6\,\mathrm{g}$, torej zmanjka
 theorem napaka_po_masi : M S < M Fe ∧ (7 : ℝ) / M Fe < 6 / M S := by
   norm_num [mS, mFe]
 
-/-- Povzetek, pot računa za reakcijo `a A → b B`: iz mase A do mase B čez množini.
+/-- Povzetek, pot računa: iz mase A do mase B čez množini, pri poljubni reakciji v obsegu ξ (`n_A = a ξ`, `n_B = b ξ`), pri
+`a A → b B` pa že iz ohranitve atomov.
 trditev: KEM-TEK-OS/racunanje-mas-iz-enacb#pot-racuna
 besedilo: »Pot računa: masa A, množina A ($n = \dfrac{m}{M}$), množina B (razmerje koeficientov), masa B ($m = n \cdot M$).« -/
-theorem pot_racuna (a b : ℕ) (A B : Snov) (nA nB mA : ℝ) (ha : a ≠ 0) (hA : ∃ e, A e ≠ 0) (hM : 0 < M A)
-    (hu : Urejena [(a, A)] [(b, B)]) (ho : Ohranitev [(nA, A)] [(nB, B)]) (hm : mA = nA * M A) :
+theorem pot_racuna (a b : ℕ) (A B : Snov) (nA nB mA : ℝ) (ha : a ≠ 0) (hM : 0 < M A)
+    (h : (∃ ξ : ℝ, nA = a * ξ ∧ nB = b * ξ) ∨
+      ((∃ e, A e ≠ 0) ∧ Urejena [(a, A)] [(b, B)] ∧ Ohranitev [(nA, A)] [(nB, B)])) (hm : mA = nA * M A) :
     nA = mA / M A ∧ nB = nA * (b / a) ∧ nB * M B = mA / M A * (b / a) * M B := by
   have h1 : nA = mA / M A := (mnozina_iz_mase nA mA (M A) (by exact_mod_cast hM)).1 hm
-  have h2 := razmerje_koeficientov a b A B nA nB ha hA hu ho
+  have h2 := razmerje_koeficientov a b nA nB ha (h.imp_right fun h => ⟨A, B, h⟩)
   exact ⟨h1, h2, by rw [h2, h1]⟩
 
-example := pot_racuna 3 2 O2 O3 6 4 192 (by norm_num) ⟨.O, by decide⟩ (by decide) (by intro e; cases e <;> rfl)
-  (by intro e; cases e <;> norm_num [molAtomov, O2, O3]) (by norm_num [mO2])
+example := pot_racuna 1 2 O2 O3 3 6 96 (by norm_num) (by decide) (.inl ⟨3, by norm_num, by norm_num⟩) (by norm_num [mO2])
+example := pot_racuna 3 2 O2 O3 6 4 192 (by norm_num) (by decide) (.inr ⟨⟨.O, by decide⟩, by intro e; cases e <;> rfl,
+  by intro e; cases e <;> norm_num [molAtomov, O2, O3]⟩) (by norm_num [mO2])
 
 /-- Sendviči (2 kruh + 1 sir → 1 sendvič): iz 10 rezin kruha in 4 rezin sira jih nastane največ 4, ostaneta 2 rezini kruha.
 trditev: KEM-TEK-OS/racunanje-mas-iz-enacb#sendvici
@@ -679,7 +688,7 @@ example := kviz3_zamenjani 6.25 (by norm_num [mCH4])
 
 /-- Kviz 3: iz 100 g metana (6,25 mol) nastane 275 g CO₂; ocena 100 · 44/16 = 100 · 2,75 je celo natančna.
 trditev: KEM-TEK-OS/racunanje-mas-iz-enacb#kviz3
-besedilo: »$n(\mathrm{CH_4}) = \dfrac{100}{16} = 6{,}25\,\mathrm{mol}$, enaka je množina $\mathrm{CO_2}$: $m = 6{,}25 \cdot 44 = 275\,\mathrm{g}$. Hitra ocena: $100 \cdot \tfrac{44}{16} \approx 100 \cdot 2{,}75$.« -/
+besedilo: »$n(\mathrm{CH_4}) = \dfrac{100}{16} = 6{,}25\,\mathrm{mol}$, enaka je množina $\mathrm{CO_2}$: $m = 6{,}25 \cdot 44 = 275\,\mathrm{g}$. Hitra ocena: $100 \cdot \tfrac{44}{16} = 100 \cdot 2{,}75$.« -/
 theorem kviz3 (a b c d : ℝ) (h : Ohranitev [(a, CH4), (b, O2)] [(c, CO2), (d, H2O)]) (hm : a * M CH4 = 100) :
     a = 100 / 16 ∧ a = 6.25 ∧ c = a ∧ c * M CO2 = 6.25 * 44 ∧ c * M CO2 = 275 ∧ (100 : ℝ) * (44 / 16) = 100 * 2.75 := by
   obtain ⟨h1, h2, h3⟩ := (oh_metan a b c d).1 h

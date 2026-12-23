@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-OS/zgradba-atoma-in-periodni-sistem-v-nalogah.md
-sha256: a94358c1b4d7899d5b141f50ff2cb23d4811bcb7d87060457ecd180e60f9aa03
+sha256: b93914cbc21bd4f9ef5a3901405b4192d3392914e87f7d36dcca9d7d3fe776b6
 Model: atom ali ion je trojica (protoni, nevtroni, elektroni) naravnih števil; masno število je vsota protonov in nevtronov,
 naboj je razlika protonov in elektronov (celo število), atom je delec brez naboja. Lupine se polnijo po pravilu iz lekcije
 (2, 8, 8, naslednji elektroni v četrto; velja za prvih 20 elementov), perioda je število zasedenih lupin. Relativna atomska masa je

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/karboksilne-kisline-in-estri.md
-sha256: 9d16150ae8822c3c1ec1858e541e410743036d50b2c0036f89640fc3accacc76
+sha256: 498045f99217470f269f0bf92e920dbdf2ccc30f485bcf4b2135e5059f5087d5
 Model: molekula ali skupina je preslikava elementov v število atomov, molska masa (g/mol, realno število) je vsota atomskih mas iz lekcije.
 Enačba je urejena, če ima vsak element na obeh straneh enako atomov; pri ionih se ohrani še naboj. Ime kisline po pravilu lekcije je
 odvisno le od števila ogljikov (koren imena alkana + »ojska«), ime estra pa od števila ogljikov v alkoholu (-il) in kislini (-oat).

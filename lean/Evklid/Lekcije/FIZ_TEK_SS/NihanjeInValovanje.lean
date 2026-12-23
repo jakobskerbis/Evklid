@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/nihanje-in-valovanje.md
-sha256: 029072efcf16c87a658364482dc9c0e55f3e4a50e6df9e637a0573edf45f36a6
+sha256: f20521d3928c9640d56edb850719fcae553a538371dde9fae078181f36c6ef13
 Model: količine so realna števila v osnovnih enotah SI (kg, m, s, N, N/m, Hz, J); cm je faktor `cm`, stopinje `st x` = x·π/180.
 Nihanje na vzmeti (`VzmetnoNihanje m k x v a`): hitrost v je odvod odmika x, pospešek a odvod hitrosti, 2. Newtonov zakon
 m·a = −k·x; iz njega sledijo gibanje, nihajni čas (najmanjša perioda) in ohranitev energije. Nihalo pri majhnih kotih je isto
 nihanje s k = m g/l, fizično nihalo pa z J namesto m in k = m g d (sin φ ≈ φ; do 10° je napaka pod 1 %, dokazano).
 `T0v m k` = 2π√(m/k), `T0n l g` = 2π√(l/g). Kroglica kroži po (A cos ωt, A sin ωt), senca je prva koordinata.
 Vsota nasproti potujočih valov je `stoj A lam nu x t` = 2A sin(2πx/λ) cos(2πνt); `Vozel`: lega, ki ves čas miruje; `Hrbet`:
-lega z največjo amplitudo. Vpeta konca strune sta vozla. Zaokrožene vrednosti (tudi kjer lekcija piše »=«) so meje na zapisana mesta.
+lega z največjo amplitudo. Vpeta konca strune sta vozla. Zaokrožene vrednosti so meje na zapisana mesta.
 Ni v Leanu: definicije pojmov (nihaj, amplituda, hertz, prečno in vzdolžno valovanje), segrevanje hrane v hrbtih, odboj vala, da
 je izmerjena hitrost res hitrost svetlobe, da napetost strune ob pritisku ostane enaka (predpostavka), da se energija širi, valovanje v
 steklenici z ozkim vratom, preverjanje enot pod korenom, zgodbe, risbe in simulacija.
@@ -252,6 +252,41 @@ theorem vozli_mn (A nu L : ℝ) (n : ℕ) (hA : A ≠ 0) (hL : 0 < L) (hn : 1 �
   intro a b h
   exact_mod_cast mul_right_cancel₀ hd.ne' h
 
+/-- Hrbti n-tega lastnega nihanja (λ = 2L/n) na struni: L/(2n), 3L/(2n), …; skupaj n.
+pomozno -/
+theorem hrbti_mn (A nu L : ℝ) (n : ℕ) (hA : A ≠ 0) (hL : 0 < L) (hn : 1 ≤ n) :
+    {x | x ∈ Set.Icc 0 L ∧ Hrbet A (2 * L / n) nu x}.ncard = n := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hd : 0 < L / n := by positivity
+  have hL' : (n : ℝ) * (L / n) = L := mul_div_cancel₀ _ hn'.ne'
+  have e : {x | x ∈ Set.Icc 0 L ∧ Hrbet A (2 * L / n) nu x} =
+      (fun k : ℕ => ((k : ℝ) + 1 / 2) * (L / n)) '' ↑(Finset.range n) := by
+    ext x
+    rw [Set.mem_ofPred_eq, hrbet_n _ _ _ _ hA (by positivity), show 2 * L / n / 2 = L / n by ring]
+    simp only [Set.mem_Icc, Set.mem_image, Finset.coe_range, Set.mem_Iio]
+    constructor
+    · rintro ⟨⟨h0, h1⟩, k, rfl⟩
+      have k0 : (0 : ℝ) ≤ k + 1 / 2 := nonneg_of_mul_nonneg_left h0 hd
+      have k1 : (k : ℝ) + 1 / 2 ≤ n := le_of_mul_le_mul_right (by rw [hL']; exact h1) hd
+      have k0' : -1 < k := by
+        have : ((-1 : ℤ) : ℝ) < k := by push_cast; linarith
+        exact_mod_cast this
+      have k1' : k < n := by
+        have : (k : ℝ) < n := by linarith
+        exact_mod_cast this
+      refine ⟨k.toNat, by omega, ?_⟩
+      congr 2
+      exact_mod_cast Int.toNat_of_nonneg (by omega : 0 ≤ k)
+    · rintro ⟨k, hk, rfl⟩
+      have hk' : (k : ℝ) + 1 ≤ n := by exact_mod_cast hk
+      refine ⟨⟨by positivity, ?_⟩, k, by push_cast; rfl⟩
+      calc ((k : ℝ) + 1 / 2) * (L / n) ≤ n * (L / n) := by gcongr; linarith
+        _ = L := hL'
+  rw [e, Set.ncard_image_of_injective, Set.ncard_coe_finset, Finset.card_range]
+  intro a b h
+  have := mul_right_cancel₀ hd.ne' h
+  exact_mod_cast add_right_cancel this
+
 /-- pomozno -/
 theorem T0v_poz (m k : ℝ) (hm : 0 < m) (hk : 0 < k) : 0 < T0v m k := by have := pi_pos; unfold T0v; positivity
 /-- pomozno -/
@@ -459,7 +494,7 @@ example := najvecja_hitrost 1 2 π 1 (by norm_num) (by norm_num) (by field_simp)
 
 /-- Razlaga 3: 0,20 kg na vzmeti z 20 N/m.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#utez-020
-besedilo: »*Preizkus:* utež $0{,}20\,\mathrm{kg}$ na vzmeti z $k = 20\,\mathrm{N/m}$ niha z nihajnim časom $0{,}63\,\mathrm{s}$.« -/
+besedilo: »*Preizkus:* utež $0{,}20\,\mathrm{kg}$ na vzmeti z $k = 20\,\mathrm{N/m}$ niha z nihajnim časom približno $0{,}63\,\mathrm{s}$.« -/
 theorem utez_020 : |T0v 0.20 20 - 0.63| < 0.005 := by
   obtain ⟨h1, h2⟩ := ocena (0.20 / 20) 0.0999 0.1001 0.626 0.63 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
@@ -740,7 +775,7 @@ theorem cas_moke : 0.3166 < T0v 1.0 392.4 ∧ T0v 1.0 392.4 < 0.3174 :=
 
 /-- Primer 1, korak 2: zaokroženo na tisočinko.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#primer1-cas
-besedilo: »$t_0 = 2\pi\sqrt{\dfrac{1{,}0}{392{,}4}}\,\mathrm{s} = 0{,}317\,\mathrm{s}$.« -/
+besedilo: »$t_0 = 2\pi\sqrt{\dfrac{1{,}0}{392{,}4}}\,\mathrm{s} \approx 0{,}317\,\mathrm{s}$.« -/
 theorem primer1_cas : |2 * π * √(1.0 / 392.4) - 0.317| < 0.0005 := by
   have h := cas_moke
   rw [T0v] at h; rw [abs_lt]; constructor <;> linarith [h.1, h.2]
@@ -841,7 +876,7 @@ theorem L_zgled : lastna 1 143 0.65 = 110 ∧ lastna 1 143 (13 / 30) = 165 := by
 
 /-- Primer 3, korak 2: pri isti hitrosti c naj bo osnovna frekvenca 165 Hz; dolžina na milimeter.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#primer3-dolzina
-besedilo: »Pri pritisnjeni struni niha le del $L'$: $L' = \dfrac{c}{2\nu'} = \dfrac{143}{2 \cdot 165}\,\mathrm{m} = 0{,}433\,\mathrm{m}$.« -/
+besedilo: »Pri pritisnjeni struni niha le del $L'$: $L' = \dfrac{c}{2\nu'} = \dfrac{143}{2 \cdot 165}\,\mathrm{m} \approx 0{,}433\,\mathrm{m}$.« -/
 theorem primer3_dolzina (c L' : ℝ) (hL : 0 < L') (h : lastna 1 c 0.65 = 110) (h' : lastna 1 c L' = 165) :
     L' = c / (2 * 165) ∧ L' = 143 / (2 * 165) ∧ |L' - 0.433| < 0.0005 := by
   have e := L_strune c L' hL h h'
@@ -939,7 +974,7 @@ example := primer4_obrazec 1 1 (T0n 1 1) 0.1 (by norm_num) (by have := pi_pos; u
 
 /-- Primer 4, korak 1: dolžina nihala z nihajnim časom 2,00 s, na milimeter.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#primer4-dolzina
-besedilo: »Dolžina nihala: $l = \dfrac{9{,}81 \cdot 2{,}00^2}{4\pi^2}\,\mathrm{m} = 0{,}994\,\mathrm{m}$.« -/
+besedilo: »Dolžina nihala: $l = \dfrac{9{,}81 \cdot 2{,}00^2}{4\pi^2}\,\mathrm{m} \approx 0{,}994\,\mathrm{m}$.« -/
 theorem primer4_dolzina (l : ℝ) (h : 2.00 = T0n l 9.81) :
     l = 9.81 * 2.00 ^ 2 / (4 * π ^ 2) ∧ |l - 0.994| < 0.0005 := by
   have e := (dolzina l 9.81 2.00 (by norm_num) (by norm_num)).1 h
@@ -970,24 +1005,24 @@ theorem primer4_podaljsek (l g a : ℝ) (ha : 0 ≤ a) : |(0.0010 / 0.994 : ℝ)
 example := primer4_podaljsek 1 1 4 (by norm_num)
 
 /-- Primer 4, odgovor: ura v 86 400 s naredi 86 400/t₀′ nihajev in vsakega šteje za t₀, zaostane torej 86 400(1 − t₀/t₀′).
-Približni račun da 43,5 s (na desetinko), natančni zaostanek se od 43,5 s razlikuje za manj kot 0,2 s in je pod tričetrt minute.
+Približni račun in natančni zaostanek sta oba, zaokrožena na sekundo, 43 s, kar je pod tričetrt minute.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#primer4-odgovor
-besedilo: »Relativno se $t_0$ podaljša za $\frac{1}{2} \cdot \frac{0{,}0010}{0{,}994} \approx 5{,}03 \cdot 10^{-4}$. Ura šteje nihaje, vsak traja malo dlje, zato v dnevu zaostane za približno $86\,400\,\mathrm{s} \cdot 5{,}03 \cdot 10^{-4} \approx 43{,}5\,\mathrm{s}$, torej skoraj tri četrt minute.« -/
+besedilo: »Relativno se $t_0$ podaljša za $\frac{1}{2} \cdot \frac{0{,}0010}{0{,}994} \approx 5{,}03 \cdot 10^{-4}$. Ura šteje nihaje, vsak traja malo dlje, zato v dnevu zaostane za približno $86\,400\,\mathrm{s} \cdot 5{,}03 \cdot 10^{-4} \approx 43\,\mathrm{s}$, torej skoraj tri četrt minute.« -/
 theorem primer4_odgovor (T T' : ℝ) (h : T = T0n 0.994 9.81) (h' : T' = T0n (0.994 + 0.0010) 9.81) :
     |1 / 2 * (0.0010 / 0.994 : ℝ) - 5.03 * 10 ^ (-4 : ℤ)| < 0.005 * 10 ^ (-4 : ℤ) ∧
       |(T' - T) / T - 5.03 * 10 ^ (-4 : ℤ)| < 0.01 * 10 ^ (-4 : ℤ) ∧
-      |(86400 * (5.03 * 10 ^ (-4 : ℤ)) : ℝ) - 43.5| < 0.05 ∧
-      |86400 - 86400 / T' * T - 43.5| < 0.2 ∧ 86400 - 86400 / T' * T < 3 / 4 * 60 ∧ 43 < 86400 - 86400 / T' * T := by
+      |(86400 * (5.03 * 10 ^ (-4 : ℤ)) : ℝ) - 43| < 0.5 ∧
+      |86400 - 86400 / T' * T - 43| < 0.5 ∧ 86400 - 86400 / T' * T < 3 / 4 * 60 ∧ 43 < 86400 - 86400 / T' * T := by
   have hp := pi_pos
   have hT : 0 < T := by rw [h, T0n]; positivity
   have e : T' = √(1 + 0.0010 / 0.994) * T := by
     rw [h', h, ← T0n_krat _ _ _ (by norm_num)]; congr 1; norm_num
   have r1 : 1.000502 < √(1 + 0.0010 / 0.994) := Real.lt_sqrt_of_sq_lt (by norm_num)
-  have r2 : √(1 + 0.0010 / 0.994) < 1.000504 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+  have r2 : √(1 + 0.0010 / 0.994) < 1.000503 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
   generalize √(1 + 0.0010 / 0.994) = r at *
   have r0 : 0 < r := by linarith
   have e1 : 86400 / T' * T = 86400 / r := by rw [e]; field_simp
-  have b1 : 86356.4 < 86400 / r := by rw [lt_div_iff₀ r0]; linarith
+  have b1 : 86356.55 < 86400 / r := by rw [lt_div_iff₀ r0]; linarith
   have b2 : 86400 / r < 86356.7 := by rw [div_lt_iff₀ r0]; linarith
   rw [e1]
   refine ⟨by rw [abs_lt]; norm_num, ?_, by rw [abs_lt]; norm_num, ?_, by linarith, by linarith⟩
@@ -1327,26 +1362,30 @@ theorem kviz_razdalja (k : ℤ) (lam : ℝ) (h : 0.9 = (4 : ℕ) * (lam / 2)) :
 
 example := kviz_razdalja 0 0.45 (by norm_num)
 
-/-- Hrbti n-tega lastnega nihanja: med 0 in L jih je n; tu za n = 4, L = 0,9.
+/-- Na struni 0,9 m naštejemo štiri hrbte: n-to lastno nihanje jih ima n, zato je n = 4.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#kviz-osnovno
 besedilo: »To je $2L$, valovna dolžina osnovnega nihanja. Na risbi so štirje hrbti, torej $n = 4$.« -/
 theorem kviz_osnovno (A nu : ℝ) (n : ℕ) (hA : A ≠ 0) (hn : 1 ≤ n)
-    (h : {x | x ∈ Set.Icc 0 0.9 ∧ Vozel A (2 * 0.9 / n) nu x}.ncard = 5) :
+    (h : {x | x ∈ Set.Icc 0 0.9 ∧ Hrbet A (2 * 0.9 / n) nu x}.ncard = 4) :
     (2 * 0.9 / (1 : ℕ) : ℝ) = 1.8 ∧ n = 4 := by
-  rw [(vozli_mn A nu 0.9 n hA (by norm_num) hn).2] at h
-  exact ⟨by norm_num, by omega⟩
+  rw [hrbti_mn A nu 0.9 n hA (by norm_num) hn] at h
+  exact ⟨by norm_num, h⟩
 
-example := kviz_osnovno 1 1 4 (by norm_num) (by norm_num) (vozli_mn 1 1 0.9 4 (by norm_num) (by norm_num) (by norm_num)).2
+example := kviz_osnovno 1 1 4 (by norm_num) (by norm_num) (hrbti_mn 1 1 0.9 4 (by norm_num) (by norm_num) (by norm_num))
 
-/-- Vprašanje o risbi, odgovor: n = 4 da λ = 0,45 m, dva razmika λ/2 = 0,225 m med vozli.
+/-- Vprašanje o risbi, odgovor: na struni so štirje hrbti, zato je n = 4, to da λ = 0,45 m, dva razmika λ/2 = 0,225 m med vozli.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#kviz-valovna
 besedilo: »Štirje hrbti pomenijo $n = 4$: $\lambda = \frac{2L}{n} = \frac{2 \cdot 0{,}9\,\mathrm{m}}{4} = 0{,}45\,\mathrm{m}$, kar sta dva sosednja razmika med vozli.« -/
-theorem kviz_valovna (k : ℤ) (lam : ℝ) (h : 0.9 = (4 : ℕ) * (lam / 2)) :
-    lam = 2 * 0.9 / 4 ∧ lam = 0.45 ∧ lam = ((k + 2 : ℤ) : ℝ) * (lam / 2) - k * (lam / 2) := by
-  push_cast at h ⊢
-  refine ⟨by linarith, by linarith, by ring⟩
+theorem kviz_valovna (A nu lam : ℝ) (n : ℕ) (hA : A ≠ 0) (hn : 1 ≤ n) (hl : lam = 2 * 0.9 / n)
+    (h : {x | x ∈ Set.Icc 0 0.9 ∧ Hrbet A lam nu x}.ncard = 4) :
+    n = 4 ∧ lam = 2 * 0.9 / 4 ∧ lam = 0.45 ∧ ∀ k : ℤ, lam = ((k + 2 : ℤ) : ℝ) * (lam / 2) - k * (lam / 2) := by
+  rw [hl, hrbti_mn A nu 0.9 n hA (by norm_num) hn] at h
+  subst h
+  push_cast at hl ⊢
+  exact ⟨trivial, hl, by rw [hl]; norm_num, fun k => by ring⟩
 
-example := kviz_valovna 0 0.45 (by norm_num)
+example := kviz_valovna 1 1 (2 * 0.9 / (4 : ℕ)) 4 (by norm_num) (by norm_num) rfl
+  (hrbti_mn 1 1 0.9 4 (by norm_num) (by norm_num) (by norm_num))
 
 /-- Kviz o masi: vzmet s k = m g/l da za vsako maso m isti 2π√(l/g).
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#kviz-mase-ni
@@ -1419,7 +1458,7 @@ theorem lonec_cas : 1.268 < T0n 0.40 9.81 ∧ T0n 0.40 9.81 < 1.2695 :=
 
 /-- Vprašanje o loncu: brez 2π dobiš 0,20 s, kar ni nihajni čas.
 trditev: FIZ-TEK-SS/nihanje-in-valovanje#kviz-lonec-napaka
-besedilo: »Pozabil si faktor $2\pi$: $\sqrt{l/g} = 0{,}20\,\mathrm{s}$ je šele del formule.« -/
+besedilo: »Pozabil si faktor $2\pi$: $\sqrt{l/g} \approx 0{,}20\,\mathrm{s}$ je šele del formule.« -/
 theorem kviz_lonec_napaka : |√(0.40 / 9.81) - 0.20| < 0.005 ∧ T0n 0.40 9.81 = 2 * π * √(0.40 / 9.81) ∧
     √(0.40 / 9.81) ≠ T0n 0.40 9.81 := by
   have h1 := lonec; have h2 := lonec_cas

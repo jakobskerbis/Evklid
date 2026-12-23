@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-1/enakomerno-pospeseno-gibanje.md
-sha256: 47895e9a70a346ee63700c9de28bc6ded3f204beddba99170fa1aa1047bfc439
+sha256: 80ecceebdec21794a5fc593997b4835c58481125faf5ab0458b4650391fd1d31
 Model: gibanje po premici opišeta funkciji časa x (lega) in v (hitrost). `Giblje x v a v₀` pove natanko definicije: hitrost je
 odvod lege, pospešek (odvod hitrosti) je ves čas a, v(0) = v₀. Enačbi v = v₀ + a·t in s = v₀·t + a·t²/2 sta iz tega
 izpeljani z odvodom (`Giblje.v_enacba`, `Giblje.s_enacba`), vsi računi pa iz njiju. `premik x t` = x(t) − x(0) je s iz enačb
@@ -317,14 +317,19 @@ theorem graf_pospeska (x v : ℝ → ℝ) (a v₀ t : ℝ) (h : Giblje x v a v�
 
 example := graf_pospeska _ _ 2 3 5 (vzorec 2 3)
 
-/-- 6. Graf s(t) je graf kvadratne funkcije; pri a > 0 njegov naklon (odvod) narašča; Ana s = t², Bor s = 4t.
+/-- 6. Graf s(t) je graf kvadratne funkcije; pri a > 0 njegov naklon (odvod) narašča, pri v₀ ≥ 0 in t ≥ 0 je zato vse strmejši; Ana s = t², Bor s = 4t.
 trditev: FIZ-SS-1/enakomerno-pospeseno-gibanje#graf-poti
-besedilo: »krivulja, ki je pri $a > 0$ vse strmejša (graf kvadratne odvisnosti). Slika kaže Anino pot $s = t^2$ in črtkano Borovo pot $s = 4t$« -/
+besedilo: »krivulja, ki je pri $a > 0$ in $v_0 \ge 0$ vse strmejša (graf kvadratne odvisnosti). Slika kaže Anino pot $s = t^2$ in črtkano Borovo pot $s = 4t$« -/
 theorem graf_poti (x v y w z u : ℝ → ℝ) (a v₀ : ℝ) (h : Giblje x v a v₀) (ha : 0 < a) (k : Giblje y w 2 0)
-    (m : Giblje z u 0 4) : StrictMono (deriv x) ∧ (∀ t, premik x t = a / 2 * t ^ 2 + v₀ * t + 0) ∧
+    (m : Giblje z u 0 4) : StrictMono (deriv x) ∧
+      (0 ≤ v₀ → ∀ p q, 0 ≤ p → p < q → |deriv x p| < |deriv x q|) ∧ (∀ t, premik x t = a / 2 * t ^ 2 + v₀ * t + 0) ∧
       (∀ t, premik y t = t ^ 2) ∧ ∀ t, premik z t = 4 * t := by
-  refine ⟨fun p q hpq => ?_, fun t => ?_, fun t => ?_, fun t => ?_⟩
+  refine ⟨fun p q hpq => ?_, fun h0 p q hp hpq => ?_, fun t => ?_, fun t => ?_, fun t => ?_⟩
   · rw [(h.hitrost p).deriv, (h.hitrost q).deriv, h.v_enacba, h.v_enacba]; nlinarith
+  · have hq := hp.trans hpq.le
+    rw [(h.hitrost p).deriv, (h.hitrost q).deriv, h.v_enacba, h.v_enacba, abs_of_nonneg (by positivity),
+      abs_of_nonneg (by positivity)]
+    nlinarith
   · rw [h.s_enacba]; ring
   · rw [k.s_enacba]; ring
   · rw [m.s_enacba]; ring

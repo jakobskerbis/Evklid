@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/merske-napake.md
-sha256: 5d5930bf67beeb052d082a1d49e4428698f2cb45a8070e7c5a7db088af75e119
+sha256: 7d102457929f583ae62ca835b737996bad2db2bf037ef07c1a91541bf3a63568
 Model: meritve so seznam realnih števil (v enoti naloge: s, mm, cm), povprečje sr je vsota, deljena s številom meritev;
 absolutna napaka okoli p je največja absolutna vrednost odmika (`Napaka l p d`: vsi odmiki so ≤ d in eden je enak d); zapis
 (p ± d) pomeni razmik od p − d do p + d. Sistematična napaka je isti premik c pri vsaki meritvi. »≈« je zaokrožitev na

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/idealni-plin-in-termodinamika.md
-sha256: dcf57266379446a793e9c94da06797f2ce59fbca557fc0b0dcd3ea38226051a6
+sha256: caf527f9afe5c37b0d9e32fa1ba5c1d1da8b39f3c9c11ff7a4f670be35c348aa
 Model: količine so realna števila v osnovnih enotah SI; kjer lekcija računa v bar, L, kPa, min, to pove docstring (1 kPa·L = 1 J je
 dokazano posebej). `kelvin t` = t + 273 je absolutna temperatura (zaokrožena kot v lekciji), `absolutni pn p0` = pn + p0 absolutni tlak,
 R = 8,314. `Plin n p V T` pove, da so vse štiri količine pozitivne in velja plinska enačba pV = nRT. `delo p V₁ V₂` je delo plina,
@@ -288,7 +288,7 @@ theorem primer1_temperaturi : kelvin 20 = 293 ∧ kelvin (-5) = 268 := by norm_n
 
 /-- Primer 1: končni absolutni tlak v bar iz stanj plina, zaokrožen na dve decimalki.
 trditev: FIZ-TEK-SS/idealni-plin-in-termodinamika#primer1-koncni-tlak
-besedilo: »$p_2 = p_1 \dfrac{T_2}{T_1} = 1{,}90 \cdot \dfrac{268}{293}\,\mathrm{bar} = 1{,}74\,\mathrm{bar}$.« -/
+besedilo: »$p_2 = p_1 \dfrac{T_2}{T_1} = 1{,}90 \cdot \dfrac{268}{293}\,\mathrm{bar} \approx 1{,}74\,\mathrm{bar}$.« -/
 theorem primer1_koncni_tlak (n V k p₂ : ℝ) (hk : 0 < k) (h1 : Plin n (1.90 * k) V 293) (h2 : Plin n (p₂ * k) V 268) :
     p₂ = 1.90 * (268 / 293) ∧ |p₂ - 1.74| < 0.005 := by
   have h := izohorna h1 h2
@@ -356,7 +356,7 @@ example := primer2_delo 100000 _ _ (helij_prica 300 (by norm_num)) (helij_prica 
 
 /-- Primer 2: sprememba prostornine v m³ na dve veljavni mesti in v litrih (1 L = 0,001 m³).
 trditev: FIZ-TEK-SS/idealni-plin-in-termodinamika#primer2-prostornina
-besedilo: »Za občutek: $\Delta V = \dfrac{83{,}1\,\mathrm{J}}{100\,000\,\mathrm{Pa}} = 8{,}3 \cdot 10^{-4}\,\mathrm{m^3}$, to je $0{,}83\,\mathrm{L}$.« -/
+besedilo: »Za občutek: $\Delta V = \dfrac{83{,}1\,\mathrm{J}}{100\,000\,\mathrm{Pa}} \approx 8{,}3 \cdot 10^{-4}\,\mathrm{m^3}$, to je $0{,}83\,\mathrm{L}$.« -/
 theorem primer2_prostornina (dV : ℝ) (h : 100000 * dV = 83.1) :
     dV = 83.1 / 100000 ∧ |dV - 8.3 * 10 ^ (-4 : ℤ)| < 0.05 * 10 ^ (-4 : ℤ) ∧ |dV / 0.001 - 0.83| < 0.005 := by
   have e : dV = 83.1 / 100000 := by linarith
@@ -366,7 +366,7 @@ example := primer2_prostornina (83.1 / 100000) (by norm_num)
 
 /-- Primer 2: sprememba notranje energije, na eno decimalko.
 trditev: FIZ-TEK-SS/idealni-plin-in-termodinamika#primer2-notranja
-besedilo: »Notranja energija enoatomnega plina: $\Delta W_n = \dfrac{3}{2}nR\,\Delta T = \dfrac{3}{2} \cdot 83{,}14\,\mathrm{J} = 124{,}7\,\mathrm{J}$.« -/
+besedilo: »Notranja energija enoatomnega plina: $\Delta W_n = \dfrac{3}{2}nR\,\Delta T = \dfrac{3}{2} \cdot 83{,}14\,\mathrm{J} \approx 124{,}7\,\mathrm{J}$.« -/
 theorem primer2_notranja : Wn 3 0.10 400 - Wn 3 0.10 300 = 3 / 2 * 0.10 * R * (400 - 300) ∧
     Wn 3 0.10 400 - Wn 3 0.10 300 = 3 / 2 * 83.14 ∧ |Wn 3 0.10 400 - Wn 3 0.10 300 - 124.7| < 0.05 := by
   norm_num [Wn, R, abs_lt]
@@ -580,7 +580,7 @@ example := mrzlo_jutro 1 1 _ _ (plin_obstaja one_pos one_pos (by norm_num)) (pli
 
 /-- Dva mola zraka, izobarno segrevanje za 10 K: delo na eno decimalko.
 trditev: FIZ-TEK-SS/idealni-plin-in-termodinamika#zrak-delo
-besedilo: »**Delo plina:** $A_\mathrm{pl} = nR\,\Delta T = 2{,}0 \cdot 8{,}314 \cdot 10\,\mathrm{J} = 166{,}3\,\mathrm{J}$.« -/
+besedilo: »**Delo plina:** $A_\mathrm{pl} = nR\,\Delta T = 2{,}0 \cdot 8{,}314 \cdot 10\,\mathrm{J} \approx 166{,}3\,\mathrm{J}$.« -/
 theorem zrak_delo (p V₁ V₂ T : ℝ) (h1 : Plin 2.0 p V₁ T) (h2 : Plin 2.0 p V₂ (T + 10)) :
     delo (fun _ => p) V₁ V₂ = 2.0 * R * 10 ∧ delo (fun _ => p) V₁ V₂ = 2.0 * 8.314 * 10 ∧
       |delo (fun _ => p) V₁ V₂ - 166.3| < 0.05 := by

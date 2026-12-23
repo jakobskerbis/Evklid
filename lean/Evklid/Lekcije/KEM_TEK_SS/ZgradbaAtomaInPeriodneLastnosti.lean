@@ -1,10 +1,10 @@
 /-
 vir: content/lessons/KEM-TEK-SS/zgradba-atoma-in-periodne-lastnosti.md
-sha256: 4faf1ad10aa6dd99913434667b4123401464430f1becb7c1044a38aea2768c00
+sha256: 3435eb0b056226a88c8164e76d9d6238b237a5391fd7534869df612f2caa2354
 Model: stanje elektrona v lupini n je četverica kvantnih števil: `orb n` je množica parov (l, m_l) z 0 ≤ l ≤ n − 1 in −l ≤ m_l ≤ l (orbitale),
 `stanja n` pa množica trojic (l, m_l, m_s) z m_s = ±1/2. Paulijevo načelo je predpostavka, da je preslikava elektronov v stanja injektivna;
 »največ N elektronov« pomeni, da je N največje število, za katero taka preslikava obstaja. Konfiguracija osnovnega stanja `osnovno Z`
-nastane s polnjenjem podlupin po vrstnem redu 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p; notranji elektroni so tisti, ki niso v zunanji lupini,
+nastane po pravilu polnjenja podlupin v vrstnem redu 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p (izjemi Cr in Cu nista zajeti, na izreke ne vplivata); notranji elektroni so tisti, ki niso v zunanji lupini,
 Z_ef = Z − (število notranjih). Paulingova lestvica: D_AB = (D_AA + D_BB)/2 + 96,5·(χ_A − χ_B)² (empirični zakon v predpostavki). Energije
 so v kJ/mol, pri fotonu v J; konstante N_A, h, c so iz lekcije, osnovni naboj 1,602·10⁻¹⁹ C ni v lekciji. »≈« so meje na zapisana mesta.
 Ni v Leanu: izmerjene ionizacijske energije, energije vezi in elektronegativnosti (podatki), smer trendov po periodi in skupini, zarezi pri
@@ -47,7 +47,7 @@ def polni : List (ℕ × Pod) → ℕ → List (ℕ × Pod × ℕ)
   | [], _ => []
   | x :: l, k => if k = 0 then [] else (x.1, x.2, min k (2 * (2 * x.2.l + 1))) :: polni l (k - 2 * (2 * x.2.l + 1))
 
-/-- Osnovno stanje s k elektroni (do 36). -/
+/-- Osnovno stanje s k elektroni (do 36) po pravilu polnjenja; izjemi Cr in Cu nista zajeti (na izreke ne vplivata). -/
 def osnovno (k : ℕ) : List (ℕ × Pod × ℕ) := polni vrstniRed k
 
 /-- Število elektronov v lupini n. -/
@@ -174,7 +174,7 @@ theorem presezek {DAB DAA DBB x y D : ℝ} (zakon : DAB = (DAA + DBB) / 2 + 96.5
 example := presezek (DAB := 96.5) (DAA := 0) (DBB := 0) (x := 1) (y := 0) (D := 96.5) (by norm_num) (by norm_num)
 /-- Razlika elektronegativnosti je koren iz presežka, deljenega s 96,5.
 trditev: KEM-TEK-SS/zgradba-atoma-in-periodne-lastnosti#razlika-koren
-besedilo: »$$|\chi_\mathrm{A} - \chi_\mathrm{B}| = \sqrt{\frac{\Delta}{96{,}5\,\mathrm{kJ/mol}}}$$« -/
+besedilo: »$$|\chi_\mathrm{A} - \chi_\mathrm{B}| = \sqrt{\frac{\Delta}{96{,}5\,\mathrm{kJ/mol}}}\qquad (\Delta \ge 0)$$« -/
 theorem razlika_koren {x y D : ℝ} (hD : D = 96.5 * (x - y) ^ 2) : |x - y| = √(D / 96.5) := by
   rw [hD, mul_div_cancel_left₀ _ (by norm_num), Real.sqrt_sq_eq_abs]
 example := razlika_koren (x := 1) (y := 0) (D := 96.5) (by norm_num)
@@ -498,7 +498,7 @@ theorem kviz_magnezij : |7733 / 1451 - (5.3 : ℝ)| < 0.05 ∧ (1451 / 738 : ℝ
 example := kviz_magnezij.2.2.2 12 (by decide)
 /-- Kviz: brez korena bi dobil 2,73; 0,53 je kvadrat razlike.
 trditev: KEM-TEK-SS/zgradba-atoma-in-periodne-lastnosti#kviz-brez-korena
-besedilo: »Pozabil si koren: $\frac{51{,}5}{96{,}5} = 0{,}53$ je kvadrat razlike, ne razlika.« -/
+besedilo: »Pozabil si koren: $\frac{51{,}5}{96{,}5} \approx 0{,}53$ je kvadrat razlike, ne razlika.« -/
 theorem kviz_brez_korena {x : ℝ} (zakon : 366 = (436 + 193) / 2 + 96.5 * (x - 2.20) ^ 2) (hx : 2.20 < x) : (x - 2.20) ^ 2 = 51.5 / 96.5 ∧
     |51.5 / 96.5 - (0.53 : ℝ)| < 0.005 ∧ |2.20 + 51.5 / 96.5 - (2.73 : ℝ)| < 0.005 ∧ x ≠ 2.20 + 51.5 / 96.5 := by
   have hD : (51.5 : ℝ) = 96.5 * (x - 2.20) ^ 2 := by linarith

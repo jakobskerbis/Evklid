@@ -217,9 +217,9 @@ $n = \dfrac{m}{M}$, $n_\mathrm{NaOH} = n_\mathrm{S} = 3\,n_\mathrm{M}$
 
 1. Množina maščobe v molih:
 
-   $$n_\mathrm{M} = \frac{10{,}0}{891{,}5} = 0{,}01122$$
+   $$n_\mathrm{M} = \frac{10{,}0}{891{,}5} \approx 0{,}01122$$
 2. Vsaka molekula ima tri estrske vezi, vsaka porabi en $\mathrm{OH^-}$. Ker je $3 \cdot 0{,}01122 = 0{,}03366$, je $n_\mathrm{NaOH} = 0{,}03366\,\mathrm{mol}$.
-3. Masa: $0{,}03366 \cdot 40{,}0 = 1{,}346$, torej $m_\mathrm{NaOH} = 1{,}346\,\mathrm{g}$.
+3. Masa: $0{,}03366 \cdot 40{,}0 \approx 1{,}346$, torej $m_\mathrm{NaOH} \approx 1{,}346\,\mathrm{g}$.
 4. Iz vsake vezi nastane en anion mila, zato je $n_\mathrm{S} = 0{,}03366\,\mathrm{mol}$. Ker je $0{,}03366 \cdot 306{,}5 \approx 10{,}3$, je $m_\mathrm{S} \approx 10{,}3\,\mathrm{g}$.
 5. Odgovor: potrebujemo vsaj $1{,}35\,\mathrm{g}$ $\mathrm{NaOH}$ (pri vaji ga vzamemo v prebitku), nastane največ $10{,}3\,\mathrm{g}$ mila.
 
@@ -261,16 +261,16 @@ Ena dvojna vez $\mathrm{C{=}C}$ adira eno molekulo $\mathrm{Br_2}$: $n_\mathrm{B
 
 1. Množina olja v molih:
 
-   $$n_\mathrm{O} = \frac{5{,}00}{879{,}4} = 0{,}005686$$
+   $$n_\mathrm{O} = \frac{5{,}00}{879{,}4} \approx 0{,}005686$$
 2. Množina broma v molih:
 
-   $$n_\mathrm{Br_2} = \frac{5{,}45}{159{,}8} = 0{,}03411$$
+   $$n_\mathrm{Br_2} = \frac{5{,}45}{159{,}8} \approx 0{,}03411$$
 3. Zdaj ti: izračunaj $k$, razdeli dvojne vezi na tri verige in poimenuj kislino.
 
 :::premisli
 Koliko je $k$ in katera kislina je v olju?
 ---
-$$k = \frac{0{,}03411}{0{,}005686} = 6{,}0$$
+$$k = \frac{0{,}03411}{0{,}005686} \approx 6{,}0$$
 
 Šest dvojnih vezi na tri verige pomeni dve na verigo: to je linolna kislina $\mathrm{C_{17}H_{31}COOH}$, esencialna omega-6 kislina. Zaradi mnogih dvojnih vezi olje hitro žarkne, zato ga hranimo v temni, zaprti steklenici.
 :::

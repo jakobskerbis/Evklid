@@ -112,13 +112,22 @@ besedilo: »Ker naboji ne bi bili uravnoteženi: trije ioni $\mathrm{Al^{3+}}$ d
 theorem al3o2 : (3 * 3 : ℤ) = 9 ∧ (2 * (-2) : ℤ) = -4 ∧ (3 * 3 + 2 * (-2) : ℤ) = 5 ∧ ¬ Enota 3 (-2) 3 2 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by unfold Enota; decide⟩
 
-/-- Splošni pogoj: pri nabojih `q₊ = p` in `q₋ = -q` je vsota nabojev 0 natanko pri enakem pozitivnem in negativnem naboju; v vsaki
-formulski enoti velja.
+/-- Vsota nabojev je 0 natanko pri enakem pozitivnem in negativnem naboju.
+pomozno -/
+theorem vsota_nic (p q x y : ℕ) : (x : ℤ) * p + y * (-q) = 0 ↔ x * p = y * q := by
+  constructor
+  · intro h; zify; linarith
+  · intro h; zify at h; linarith
+
+/-- Splošni pogoj: pri nabojih `q₊ = p` in `q₋ = -q` je vsota nabojev 0 natanko pri enakem pozitivnem in negativnem naboju; najmanjše
+celo razmerje, ki pogoj izpolni, je natanko eno.
 trditev: KEM-OS-8/formule-spojin#pogoj
 besedilo: »$$n_+ \cdot q_+ + n_- \cdot q_- = 0$$« -/
-theorem pogoj (k a : ℤ) (x y : ℕ) (h : Enota k a x y) : x * k + y * a = 0 := h.2.2.1
+theorem pogoj (p q x y : ℕ) (hp : 0 < p) (hq : 0 < q) :
+    ((x : ℤ) * p + y * (-q) = 0 ↔ x * p = y * q) ∧ (Enota p (-q) x y ↔ x = q / Nat.gcd p q ∧ y = p / Nat.gcd p q) :=
+  ⟨vsota_nic p q x y, krizno p q hp hq x y⟩
 
-example := pogoj 3 (-2) 2 3 (by unfold Enota; decide)
+example := pogoj 3 2 2 3 (by norm_num) (by norm_num)
 
 /-- Križno pravilo: okrajšana indeksa sta `q / D` in `p / D`; Mg₂O₂ se okrajša v MgO, preverjanje 1 · 2 + 1 · (-2) = 0.
 trditev: KEM-OS-8/formule-spojin#krizno-pravilo
@@ -304,12 +313,14 @@ theorem napaka_sosedi (n r : ℕ) (hC : Vezi 4 (List.replicate n r)) (hO : Vezi 
 
 example := napaka_sosedi 2 2 (by unfold Vezi; decide) (by unfold Vezi; decide)
 
-/-- Povzetek: v vsaki formulski enoti je vsota nabojev 0.
+/-- Povzetek: vsota nabojev 0 pomeni enak pozitivni in negativni naboj in določi formulsko enoto.
 trditev: KEM-OS-8/formule-spojin#povzetek-vsota
 besedilo: »vsota nabojev v formuli je $0$« -/
-theorem povzetek_vsota (k a : ℤ) (x y : ℕ) (h : Enota k a x y) : x * k + y * a = 0 := h.2.2.1
+theorem povzetek_vsota (p q x y : ℕ) (hp : 0 < p) (hq : 0 < q) :
+    ((x : ℤ) * p + y * (-q) = 0 ↔ x * p = y * q) ∧ (Enota p (-q) x y ↔ x = q / Nat.gcd p q ∧ y = p / Nat.gcd p q) :=
+  ⟨vsota_nic p q x y, krizno p q hp hq x y⟩
 
-example := povzetek_vsota 2 (-3) 3 2 (by unfold Enota; decide)
+example := povzetek_vsota 2 3 3 2 (by norm_num) (by norm_num)
 
 /-- Povzetek: križno pravilo; MgO iz Mg₂O₂; Al₂O₃, AlCl₃, Mg₃N₂.
 trditev: KEM-OS-8/formule-spojin#povzetek-krizno

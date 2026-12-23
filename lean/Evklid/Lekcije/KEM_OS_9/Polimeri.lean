@@ -241,9 +241,10 @@ example := pvc_odgovor 2000 (veriga 2000 C2H3Cl) (veriga_adicija _ _)
 trditev: KEM-OS-9/polimeri#dresi-obrazec
 besedilo: »$m = N \cdot m_1$, $m_\text{r} = 0{,}75 \cdot m$, $N_\text{d} = \dfrac{m_\text{r}}{m_\text{d}}$« -/
 theorem dresi_obrazec (N m₁ m mr md Nd : ℝ) (hm : m = N * m₁) (hr : mr = 75 / 100 * m) (hd : 0 < md) (h : mr = Nd * md) :
-    m = N * m₁ ∧ mr = 0.75 * m ∧ Nd = mr / md := by
-  refine ⟨hm, by rw [hr]; norm_num, ?_⟩
-  rw [h, mul_div_cancel_right₀ _ hd.ne']
+    mr = 0.75 * m ∧ Nd = mr / md ∧ Nd = 0.75 * (N * m₁) / md := by
+  have a : mr = 0.75 * m := by rw [hr]; norm_num
+  have b : Nd = mr / md := by rw [h, mul_div_cancel_right₀ _ hd.ne']
+  exact ⟨a, b, by rw [b, a, hm]⟩
 
 example := dresi_obrazec 2400 25 60000 45000 150 300 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 

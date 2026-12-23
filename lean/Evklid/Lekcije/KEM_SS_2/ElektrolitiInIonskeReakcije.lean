@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-2/elektroliti-in-ionske-reakcije.md
-sha256: da9e702a8893fbb8c3d476e7cd392adc46e9a9de557055082889097274826853
+sha256: 60b9ebdf2312e35a5452a69054b3ead988b4d7442d62cf1ae99be531b40cffbf
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q`; enačba je urejena, če ohranja atome vsakega elementa in
 skupni naboj; oznake stanj (aq), (s), (g) so izpuščene. Pravila topnosti iz lekcije so tabela `topnost` (kation, anion). Množine so
 v mol, prostornine v L, koncentracije v mol/L, mase v g, konstante brez enote; pOH = −log₁₀[OH⁻], pH = 14 − pOH pri 25 °C. Za raztopino
-šibke baze vzamemo približek lekcije [OH⁻]² = K_b · c. Zaokrožene vrednosti, ki jih lekcija piše z »=« (0,396; 0,00600; 2,59; 1,43;
-5,6·10⁻¹⁰; 7,5·10⁻⁶; 8,87; 2,1·10⁻⁴; 2,2·10⁻⁸), so dokazane z mejo pol enote zadnjega zapisanega mesta.
+šibke baze vzamemo približek lekcije [OH⁻]² = K_b · c. Zaokrožene vrednosti (≈; 0,396; 0,00600; 2,59; 1,43;
+5,6·10⁻¹⁰; 7,5·10⁻⁶; 8,9; 2,1·10⁻⁴; 2,2·10⁻⁸), so dokazane z mejo pol enote zadnjega zapisanega mesta.
 Ni v Leanu: katera snov prevaja tok in kako močan je elektrolit, da reakcije in oborine res nastanejo, pravila topnosti in konstante
 (podatki), protoliza ionov soli in lakmus (izkustvo), imena kislin in soli, slike čaš (dokazano je le štetje iz opisa).
 -/
@@ -375,7 +375,7 @@ example := primer2_omejitveni 0.00450 ((obseg2 _).2 rfl)
 
 /-- Primer 2, korak 5: masa oborine je na tri decimalke 0,396 g.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#primer2-masa
-besedilo: »$$m = 0{,}00450 \cdot 87{,}91 = 0{,}396\,\mathrm{g}$$« -/
+besedilo: »$$m = 0{,}00450 \cdot 87{,}91 \approx 0{,}396\,\mathrm{g}$$« -/
 theorem primer2_masa (m : ℝ) (h : 0.00450 = m / 87.91) : m = 0.00450 * 87.91 ∧ |m - 0.396| ≤ 0.0005 := by
   have : m = 0.00450 * 87.91 := by rw [h]; field_simp
   refine ⟨this, ?_⟩
@@ -420,7 +420,7 @@ theorem primer3_mnozina_nastavek (n : ℝ) : n * 143.32 = 0.860 ↔ n = 0.860 / 
 
 /-- Primer 3, korak 2: na pet decimalk 0,00600 mol.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#primer3-mnozina
-besedilo: »$$n(\mathrm{AgCl}) = 0{,}00600\,\mathrm{mol}$$« -/
+besedilo: »$$n(\mathrm{AgCl}) \approx 0{,}00600\,\mathrm{mol}$$« -/
 theorem primer3_mnozina (n : ℝ) (h : n * 143.32 = 0.860) : |n - 0.00600| ≤ 0.000005 := by
   rw [(primer3_mnozina_nastavek n).1 h, abs_le]; constructor <;> norm_num
 
@@ -450,7 +450,7 @@ example := primer3_gama_nastavek (0.0240 * 107.87) (by norm_num)
 
 /-- Primer 3, korak 4: na dve decimalki 2,59 g/L.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#primer3-gama
-besedilo: »$$\gamma(\mathrm{Ag}) = 2{,}59\,\mathrm{g/L}$$« -/
+besedilo: »$$\gamma(\mathrm{Ag}) \approx 2{,}59\,\mathrm{g/L}$$« -/
 theorem primer3_gama (γ : ℝ) (h : 0.0240 = γ / 107.87) : |γ - 2.59| ≤ 0.005 := by
   rw [(primer3_gama_nastavek γ h).1, abs_le]; constructor <;> norm_num
 
@@ -529,16 +529,20 @@ theorem konstanti (h oh a ha Ka Kb Kv : ℝ) (h1 : 0 < a) (h2 : 0 < ha) (hKa : K
 
 example := konstanti 2 3 1 1 2 3 6 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Acetatni ion: K_b = 5,6·10⁻¹⁰, [OH⁻] = √(K_b c) = 7,5·10⁻⁶ in pH 8,87 (na zapisana mesta, brez vmesnega zaokroževanja).
+/-- Acetatni ion: K_b = 5,6·10⁻¹⁰, [OH⁻] = √(K_b c) = 7,5·10⁻⁶ in pH 8,87, okoli 8,9 (brez vmesnega zaokroževanja).
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#acetat-ph
-besedilo: »$K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$ je ionski produkt vode. Ocetna kislina ima $K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, zato ima acetatni ion $K_\mathrm{b} = 5{,}6 \cdot 10^{-10}$. Za raztopino $\mathrm{CH_3COONa}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ dobimo kot pri šibki bazi $[\mathrm{OH^-}] = \sqrt{K_\mathrm{b} \cdot c} = 7{,}5 \cdot 10^{-6}\,\mathrm{mol/L}$ in pH $8{,}87$.« -/
+besedilo: »$K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$ je ionski produkt vode. Ocetna kislina ima $K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, zato ima acetatni ion $K_\mathrm{b} \approx 5{,}6 \cdot 10^{-10}$. Za raztopino $\mathrm{CH_3COONa}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ dobimo kot pri šibki bazi $[\mathrm{OH^-}] \approx \sqrt{K_\mathrm{b} \cdot c} \approx 7{,}5 \cdot 10^{-6}\,\mathrm{mol/L}$ in pH okoli $8{,}9$.« -/
 theorem acetat_ph (Kb oh : ℝ) (hK : 1.8 * 10 ^ (-5 : ℤ) * Kb = Kw) (ho : 0 < oh) (h : oh * oh = Kb * 0.10) :
     |Kb - 5.6 * 10 ^ (-10 : ℤ)| ≤ 0.05 * 10 ^ (-10 : ℤ) ∧ oh = √(Kb * 0.10) ∧
-      |oh - 7.5 * 10 ^ (-6 : ℤ)| ≤ 0.05 * 10 ^ (-6 : ℤ) ∧ |pH oh - 8.87| ≤ 0.005 := by
+      |oh - 7.5 * 10 ^ (-6 : ℤ)| ≤ 0.05 * 10 ^ (-6 : ℤ) ∧ |pH oh - 8.87| ≤ 0.005 ∧ |pH oh - 8.9| ≤ 0.05 := by
   have hKb : Kb = 1 / 1800000000 := by norm_num [Kw] at hK ⊢; linarith
   subst hKb
   have h2 : oh ^ 2 = 1 / 18000000000 := by rw [sq, h]; norm_num
-  refine ⟨by rw [abs_le]; constructor <;> norm_num, ?_, ?_, ?_⟩
+  suffices k : oh = √(1 / 1800000000 * 0.10) ∧ |oh - 7.5 * 10 ^ (-6 : ℤ)| ≤ 0.05 * 10 ^ (-6 : ℤ) ∧ |pH oh - 8.87| ≤ 0.005 by
+    refine ⟨by rw [abs_le]; constructor <;> norm_num, k.1, k.2.1, k.2.2, ?_⟩
+    have m := abs_le.1 k.2.2
+    rw [abs_le]; constructor <;> linarith [m.1, m.2]
+  refine ⟨?_, ?_, ?_⟩
   · rw [← h, Real.sqrt_mul_self ho.le]
   · rw [abs_le]; constructor
     · have : 7.45 * 10 ^ (-6 : ℤ) < oh := lt_of_pow_lt_pow_left₀ 2 ho.le (by rw [h2]; norm_num)
@@ -556,7 +560,7 @@ example := acetat_ph (1 / 1800000000) (√(1 / 18000000000)) (by norm_num [Kw]) 
 
 /-- Karbonatni ion: K_b = 2,1·10⁻⁴ (večja od acetatne 5,6·10⁻¹⁰), pH približno 11,7 (na desetinko).
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#karbonat-ph
-besedilo: »Hidrogenkarbonatni ion ima kot kislina $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato je karbonatni ion precej močnejša baza: $K_\mathrm{b} = 2{,}1 \cdot 10^{-4}$. Raztopina $\mathrm{Na_2CO_3}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ ima pH okoli $11{,}7$.« -/
+besedilo: »Hidrogenkarbonatni ion ima kot kislina $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato je karbonatni ion precej močnejša baza: $K_\mathrm{b} \approx 2{,}1 \cdot 10^{-4}$. Raztopina $\mathrm{Na_2CO_3}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ ima pH okoli $11{,}7$.« -/
 theorem karbonat_ph (Kb KbAc oh : ℝ) (hK : 4.7 * 10 ^ (-11 : ℤ) * Kb = Kw) (hA : 1.8 * 10 ^ (-5 : ℤ) * KbAc = Kw) (ho : 0 < oh)
     (h : oh * oh = Kb * 0.10) :
     KbAc < Kb ∧ |Kb - 2.1 * 10 ^ (-4 : ℤ)| ≤ 0.05 * 10 ^ (-4 : ℤ) ∧ |pH oh - 11.7| ≤ 0.05 := by
@@ -576,7 +580,7 @@ example := karbonat_ph (1 / 4700) (1 / 1800000000) (√(1 / 47000)) (by norm_num
 
 /-- HCO₃⁻ kot baza: K_b = K_w/(4,5·10⁻⁷) = 2,2·10⁻⁸ (na zapisani mesti), več od K_a = 4,7·10⁻¹¹.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#hidrogenkarbonat-konstanti
-besedilo: »Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}5 \cdot 10^{-7}$, torej $K_\mathrm{b} = 2{,}2 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.« -/
+besedilo: »Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}5 \cdot 10^{-7}$, torej $K_\mathrm{b} \approx 2{,}2 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.« -/
 theorem hidrogenkarbonat_konstanti (Kb : ℝ) (hK : 4.5 * 10 ^ (-7 : ℤ) * Kb = Kw) :
     Kb = Kw / (4.5 * 10 ^ (-7 : ℤ)) ∧ |Kb - 2.2 * 10 ^ (-8 : ℤ)| ≤ 0.05 * 10 ^ (-8 : ℤ) ∧ 4.7 * 10 ^ (-11 : ℤ) < Kb := by
   have h1 : Kb = Kw / (4.5 * 10 ^ (-7 : ℤ)) := by rw [eq_div_iff (by positivity), ← hK, mul_comm]
@@ -605,7 +609,7 @@ theorem kviz_cacl2_masa : (40.08 + 2 * 35.45 : ℝ) = 110.98 ∧ |(0.250 * (20.0
 
 /-- 0,00500 mol CaCl₂ da 0,0100 mol Cl⁻ in toliko AgCl, na dve decimalki 1,43 g.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#kviz-cacl2
-besedilo: »$n(\mathrm{CaCl_2}) = 0{,}250 \cdot 0{,}0200 = 0{,}00500\,\mathrm{mol}$, $n(\mathrm{Cl^-}) = 0{,}0100\,\mathrm{mol} = n(\mathrm{AgCl})$, $m = 0{,}0100 \cdot 143{,}32 = 1{,}43\,\mathrm{g}$.« -/
+besedilo: »$n(\mathrm{CaCl_2}) = 0{,}250 \cdot 0{,}0200 = 0{,}00500\,\mathrm{mol}$, $n(\mathrm{Cl^-}) = 0{,}0100\,\mathrm{mol} = n(\mathrm{AgCl})$, $m = 0{,}0100 \cdot 143{,}32 \approx 1{,}43\,\mathrm{g}$.« -/
 theorem kviz_cacl2 (n nCl m : ℝ) (h : 0.250 = n / (20.0 * mL)) (hCl : nCl = 2 * n) (hm : nCl = m / 143.32) :
     n = 0.250 * 0.0200 ∧ n = 0.00500 ∧ nCl = 0.0100 ∧ m = 0.0100 * 143.32 ∧ |m - 1.43| ≤ 0.005 := by
   have h1 : n = 0.00500 := by norm_num [mL] at h ⊢; linarith

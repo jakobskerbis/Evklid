@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-9/temperatura-in-notranja-energija.md
-sha256: 6d7e0d417b3f18eccd588713c1b05de128fce6eef90e5a7b3bd4d316cbef4af6
+sha256: 0c6f9ccb82116c3531c3bf064586e2eb5dc80e41d44eb04f5d6dd92aedd89ea9
 Model: lestvice so preslikave Celzijeve temperature t: `K t` = t + 273, `F t` = 1,8·t + 32. Obrazec za °F je izpeljan iz dogovorjenih
 točk (32 in 212) in enakomerne razdelitve. Notranja energija telesa iz n delcev je vsota njihovih energij, »temperatura« v izrekih o
 delcih je povprečna energija na delec (poenostavitev lekcije, pravo sorazmerje s kelvini ni uporabljeno). Ničla Kelvinove lestvice je
@@ -52,13 +52,13 @@ theorem kad (n m : ℕ) (e : Fin n → ℝ) (f : Fin m → ℝ) (p q : ℝ) (hm 
 example := kad 101 1 (fun _ => 1) (fun _ => 2) 1 2 (by norm_num) (by norm_num) (by simp) (by simp) (by norm_num) (by norm_num)
   (by norm_num)
 
-/-- Tabela lestvic: vrstice so usklajene s pretvorbama (−459 °F je zaokroženo na celo število, −459,4).
+/-- Tabela lestvic: vrstice so usklajene s pretvorbama (absolutna ničla je natančneje −273,15 °C = −459,67 °F, zaokroženo na celo število −273 in −460).
 trditev: FIZ-OS-9/temperatura-in-notranja-energija#tabela
-besedilo: »| absolutna ničla | $-273$ | $0$ | $-459$ | | voda zmrzne | $0$ | $273$ | $32$ | | zdravo telo | $37$ | $310$ | $98{,}6$ | | voda vre | $100$ | $373$ | $212$ |« -/
-theorem tabela : (K (-273) = 0 ∧ |F (-273) - -459| < 0.5) ∧ (K 0 = 273 ∧ F 0 = 32) ∧ (K 37 = 310 ∧ F 37 = 98.6) ∧
+besedilo: »| absolutna ničla | $-273$ | $0$ | $-460$ | | voda zmrzne | $0$ | $273$ | $32$ | | zdravo telo | $37$ | $310$ | $98{,}6$ | | voda vre | $100$ | $373$ | $212$ |« -/
+theorem tabela : (K (-273) = 0 ∧ |(-273.15 : ℝ) - -273| < 0.5 ∧ F (-273.15) = -459.67 ∧ |F (-273.15) - -460| < 0.5) ∧ (K 0 = 273 ∧ F 0 = 32) ∧ (K 37 = 310 ∧ F 37 = 98.6) ∧
     (K 100 = 373 ∧ F 100 = 212) := by
   unfold K F
-  refine ⟨⟨by norm_num, by rw [abs_lt]; norm_num⟩, by norm_num, by norm_num, by norm_num⟩
+  refine ⟨⟨by norm_num, by rw [abs_lt]; norm_num, by norm_num, by rw [abs_lt]; norm_num⟩, by norm_num, by norm_num, by norm_num⟩
 
 /-- Kelvinova lestvica: enako veliki koraki kot Celzijeva; ker pod −273 °C ne gre, kelvini niso negativni.
 trditev: FIZ-OS-9/temperatura-in-notranja-energija#kelvin
@@ -268,17 +268,17 @@ trditev: FIZ-OS-9/temperatura-in-notranja-energija#povzetek-razlika
 besedilo: »Temperaturna razlika je v $^\circ\mathrm{C}$ in v $\mathrm{K}$ enaka.« -/
 theorem povzetek_razlika (t₁ t₂ : ℝ) : K t₂ - K t₁ = t₂ - t₁ := by unfold K; ring
 
-/-- Analogija: pri enakem povprečju p > 0 ima telo z več delci (avtomobili) večjo vsoto.
+/-- Analogija: pri enakem povprečju p > 0 ima telo z več delci (m > n avtomobilov) večjo vsoto, in sicer m/n-krat.
 trditev: FIZ-OS-9/temperatura-in-notranja-energija#avtocesta
-besedilo: »Kratek odsek z desetimi hitrimi avtomobili ima visoko povprečno hitrost, a malo skupne energije.« -/
+besedilo: »Dolga, polna avtocesta z enako hitrimi avtomobili ima enako povprečje, vendar veliko več skupne energije.« -/
 theorem avtocesta (n m : ℕ) (e : Fin n → ℝ) (f : Fin m → ℝ) (p : ℝ) (hn : 0 < n) (hp : 0 < p) (h : n < m)
-    (he : (∑ i, e i) / n = p) (hf : (∑ i, f i) / m = p) : ∑ i, e i < ∑ i, f i := by
+    (he : (∑ i, e i) / n = p) (hf : (∑ i, f i) / m = p) : ∑ i, e i < ∑ i, f i ∧ ∑ i, f i = (m / n : ℝ) * ∑ i, e i := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have h' : (n : ℝ) < m := by exact_mod_cast h
   rw [div_eq_iff hn'.ne'] at he
   rw [div_eq_iff (hn'.trans h').ne'] at hf
   rw [he, hf]
-  exact mul_lt_mul_of_pos_left h' hp
+  exact ⟨mul_lt_mul_of_pos_left h' hp, by field_simp⟩
 
 example := avtocesta 10 1000 (fun _ => 1) (fun _ => 1) 1 (by norm_num) (by norm_num) (by norm_num) (by simp) (by simp)
 

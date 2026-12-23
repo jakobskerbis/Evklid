@@ -103,8 +103,8 @@ $m(\mathrm{CaCO_3}) = w(\mathrm{CaCO_3}) \cdot m(\text{lupina})$, nato $w(\mathr
 **Rešitev:**
 
 1. Najprej izračunamo maso karbonata, ker kalcij vsebuje samo ta del lupine: $m(\mathrm{CaCO_3}) = 0{,}95 \cdot 6{,}0\,\mathrm{g} = 5{,}7\,\mathrm{g}$.
-2. V formuli $\mathrm{CaCO_3}$ je en atom kalcija, zato je masni delež kalcija $w(\mathrm{Ca}) = \dfrac{40{,}08}{100{,}09} = 0{,}4004$.
-3. $m(\mathrm{Ca}) = 0{,}4004 \cdot 5{,}7\,\mathrm{g} = 2{,}28\,\mathrm{g}$.
+2. V formuli $\mathrm{CaCO_3}$ je en atom kalcija, zato je masni delež kalcija $w(\mathrm{Ca}) = \dfrac{40{,}08}{100{,}09} \approx 0{,}4004$.
+3. $m(\mathrm{Ca}) = 0{,}4004 \cdot 5{,}7\,\mathrm{g} \approx 2{,}28\,\mathrm{g}$.
 4. Odgovor: v lupini je približno $2{,}3\,\mathrm{g}$ kalcija, kar je skoraj dvodnevna potreba najstnika. Kokoš ga skoraj vsak dan vgradi v novo jajce.
 
 ### Primer 3: zelen obroč okoli rumenjaka
@@ -124,9 +124,9 @@ $n = \dfrac{m}{M}$; po enačbi $n(\mathrm{FeS}) = n(\mathrm{H_2S})$; $m(\mathrm{
 
 **Rešitev:**
 
-1. Ker je masa v miligramih, računamo v milimolih ($1\,\mathrm{g/mol} = 1\,\mathrm{mg/mmol}$): $n(\mathrm{H_2S}) = \dfrac{0{,}34}{34{,}08} = 0{,}00998\,\mathrm{mmol}$.
-2. Razmerje v enačbi je $1 : 1$, zato je $n(\mathrm{FeS}) = 0{,}00998\,\mathrm{mmol}$.
-3. $m(\mathrm{FeS}) = 0{,}00998 \cdot 87{,}91 = 0{,}877\,\mathrm{mg}$.
+1. Ker je masa v miligramih, računamo v milimolih ($1\,\mathrm{g/mol} = 1\,\mathrm{mg/mmol}$): $n(\mathrm{H_2S}) = \dfrac{0{,}34}{34{,}08} \approx 0{,}00998\,\mathrm{mmol}$.
+2. Razmerje v enačbi je $1 : 1$, zato je $n(\mathrm{FeS}) \approx 0{,}00998\,\mathrm{mmol}$.
+3. $m(\mathrm{FeS}) = 0{,}00998 \cdot 87{,}91 \approx 0{,}877\,\mathrm{mg}$.
 4. Oksidacijska števila: železo je $+2$ v $\mathrm{Fe^{2+}}$ in v $\mathrm{FeS}$, žveplo je $-2$ v $\mathrm{H_2S}$ in v $\mathrm{FeS}$, vodik ostane $+1$. Nobeno se ne spremeni.
 5. Odgovor: nastane največ približno $0{,}88\,\mathrm{mg}$ $\mathrm{FeS}$. To ni redoks reakcija, ampak obarjanje: nastane netopna trdna snov $\mathrm{FeS}$. Obroč je neškodljiv, pokaže pa, da sta v jajcu oba biogena elementa, železo in žveplo.
 
@@ -149,7 +149,7 @@ $w(\mathrm{C}) = \dfrac{12 \cdot M(\mathrm{C})}{M(\mathrm{C_{12}H_{22}O_{11}})}$
 :::premisli
 Koliko sta $w(\mathrm{C})$ in $m(\mathrm{C})$?
 ---
-$w(\mathrm{C}) = \dfrac{144{,}12}{342{,}30} = 0{,}421$, torej $m(\mathrm{C}) = 0{,}421 \cdot 10\,\mathrm{g} = 4{,}21\,\mathrm{g}$. V $10\,\mathrm{g}$ sladkorja je okoli $4{,}2\,\mathrm{g}$ ogljika.
+$w(\mathrm{C}) = \dfrac{144{,}12}{342{,}30} \approx 0{,}421$, torej $m(\mathrm{C}) = 0{,}421 \cdot 10\,\mathrm{g} = 4{,}21\,\mathrm{g}$. V $10\,\mathrm{g}$ sladkorja je okoli $4{,}2\,\mathrm{g}$ ogljika.
 :::
 
 ## Pogoste napake
@@ -247,7 +247,7 @@ Hem si lahko narišeš takole: v sredini ion $\mathrm{Fe^{2+}}$, okoli njega plo
 ? Sečnina $\mathrm{CO(NH_2)_2}$ je dušikovo gnojilo. Kolikšen je masni delež dušika v njej? ($A_r$: C $12$, O $16$, N $14$, H $1$) Rezultat vpiši v odstotkih na desetinko.
 = 46,7 % | 0,1
 ~ 23,3 | V molekuli sečnine sta dva atoma dušika: v števec spada $2 \cdot 14$.
-> $M = 12 + 16 + 2 \cdot (14 + 2 \cdot 1) = 60\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{2 \cdot 14}{60} = 0{,}467 = 46{,}7\,\%$.
+> $M = 12 + 16 + 2 \cdot (14 + 2 \cdot 1) = 60\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{2 \cdot 14}{60} \approx 0{,}467 = 46{,}7\,\%$.
 
 ? Tableta vsebuje $500\,\mathrm{mg}$ kalcijevega karbonata $\mathrm{CaCO_3}$ ($M = 100\,\mathrm{g/mol}$). Koliko miligramov kalcija ($M = 40\,\mathrm{g/mol}$) dobi telo iz ene tablete?
 = 200 mg | 1

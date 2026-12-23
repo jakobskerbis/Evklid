@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-SS/organska-kemija-reakcijski-mehanizmi.md
-sha256: 7585adc5fc73dc5cd19a510d75fb535292086a9e0e076abea61d69c23d61b1bb
+sha256: a24624fee94261d139fecbb40ce371943f2511e7425e8547c1cdfff3b230ad93
 Model: formula snovi je preslikava elementov v število atomov; množine (mol), mase (g), molske mase (g/mol, vrednosti iz lekcije),
 koncentracije (mol/L) in hitrosti so realna števila, enote so izpuščene. Kinetični zakon je privzet v obliki iz lekcije: hitrost je
 konstanta krat produkt koncentracij delcev v najpočasnejšem koraku (`hitrost`); kateri delci so to, pove mehanizem. Stereocenter je
@@ -346,7 +346,7 @@ example := p1_mnozina 0.1 0.1 0.1 (by norm_num) ((oh_adicija _ _ _).2 (by norm_n
 
 /-- Masa produkta: 13,702 g, zaokroženo 13,70 g.
 trditev: KEM-TEK-SS/organska-kemija-reakcijski-mehanizmi#p1-masa
-besedilo: »$m = 0{,}1000\,\mathrm{mol} \cdot 137{,}02\,\mathrm{g/mol} = 13{,}70\,\mathrm{g}$.« -/
+besedilo: »$m = 0{,}1000\,\mathrm{mol} \cdot 137{,}02\,\mathrm{g/mol} \approx 13{,}70\,\mathrm{g}$.« -/
 theorem p1_masa (a b c : ℝ) (h : 5.611 = a * 56.11) (ho : Ohranitev [(a, C4H8), (b, HBr)] [(c, C4H9Br)]) :
     c * 137.02 = 0.1000 * 137.02 ∧ c * 137.02 = 13.702 ∧ Zao 2 (c * 137.02) 13.70 := by
   obtain ⟨-, h2, h3⟩ := p1_mnozina a b c h ho

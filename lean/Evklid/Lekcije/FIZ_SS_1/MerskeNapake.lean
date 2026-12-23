@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-1/merske-napake.md
-sha256: cdd9941ee6c6bb62f04ff1aeaab2f5e3a234003f059bb50157d61ce63a8e2401
+sha256: 5eb0967ac249ea529e28ada3097f4591e2a99853f106b59b7a3408e3d05884b9
 Model: meritve so seznam realnih števil v isti enoti (cm, kg, ml …, enota je zapisana v opisu izreka), `sr l` je povprečje (vsota
 deljena s številom meritev). `Odstop l p d` pove, da je d največje odstopanje meritev l od p (nobeno ni večje, eno je enako d);
 `AbsNapaka l r d` je absolutna napaka po pravilu lekcije: večje od največjega odstopanja od povprečja in razdelka r. `rel d x` = d/x
@@ -466,23 +466,30 @@ theorem napaka_ulomek : (250 / 5 : ℝ) = 50 ∧ rel 5 250 = 5 / 250 ∧ (5 / 25
   rw [pr]; ring
 
 /-- Razpon M − m med največjo in najmanjšo meritvijo: napaka (odstopanje od povprečja p) je vsaj polovica razpona in ga ne presega,
-če je povprečje med njima; pri petih višinah je 0,36 od 0,7.
+če je povprečje med njima; če je p povprečje meritev in te niso vse enake, je strogo manjša. Pri petih višinah je 0,36 od 0,7.
 trditev: FIZ-SS-1/merske-napake#napaka-razpon
-besedilo: »napaka pa sega od povprečja le do enega roba« -/
+besedilo: »napaka pa sega od povprečja le do bolj oddaljenega roba, torej manj kot cel razpon.« -/
 theorem napaka_razpon (l : List ℝ) (p d m M : ℝ) (h : Odstop l p d) (hm : m ∈ l) (hM : M ∈ l) (h1 : ∀ x ∈ l, m ≤ x ∧ x ≤ M)
-    (hp : m ≤ p ∧ p ≤ M) : (M - m) / 2 ≤ d ∧ d ≤ M - m ∧ (d = M - p ∨ d = p - m) := by
+    (hp : m ≤ p ∧ p ≤ M) : (M - m) / 2 ≤ d ∧ d ≤ M - m ∧ (d = M - p ∨ d = p - m) ∧ (p = sr l → m < M → d < M - m) := by
+  have hl : (0 : ℝ) < l.length := by exact_mod_cast List.length_pos_of_mem hm
   obtain ⟨k, y, hy, e⟩ := h
   have a := abs_le.1 (k m hm)
   have b := abs_le.1 (k M hM)
   have c := h1 y hy
-  refine ⟨by linarith, ?_, ?_⟩
+  refine ⟨by linarith, ?_, ?_, fun hp' hmM => ?_⟩
   · rw [← e, abs_le]; constructor <;> linarith
   · rcases abs_cases (y - p) with ⟨q, _⟩ | ⟨q, _⟩
     · exact Or.inl (by linarith)
     · exact Or.inr (by linarith)
+  · have s1 := List.sum_lt_sum (l := l) (fun _ => m) id (fun x hx => (h1 x hx).1) ⟨M, hM, hmM⟩
+    have s2 := List.sum_lt_sum (l := l) id (fun _ => M) (fun x hx => (h1 x hx).2) ⟨m, hm, hmM⟩
+    simp only [List.map_const', List.sum_replicate, nsmul_eq_mul, List.map_id] at s1 s2
+    have a1 : m < p := by rw [hp', sr, lt_div_iff₀ hl]; linarith
+    have a2 : p < M := by rw [hp', sr, div_lt_iff₀ hl]; linarith
+    rw [← e, abs_lt]; constructor <;> linarith
 
-example := napaka_razpon visine 172.46 0.36 172.1 172.8 visine_odstop (by simp [visine]) (by simp [visine])
-  p2_odstopanje.2.2.1 (by norm_num)
+example := (napaka_razpon visine 172.46 0.36 172.1 172.8 visine_odstop (by simp [visine]) (by simp [visine])
+  p2_odstopanje.2.2.1 (by norm_num)).2.2.2 (by norm_num [sr, visine]) (by norm_num)
 
 /-- Povzetek: pravilo ene ali enakih meritev (n + 1 meritev z isto vrednostjo x, razdelek r ≥ 0).
 trditev: FIZ-SS-1/merske-napake#povzetek-ena

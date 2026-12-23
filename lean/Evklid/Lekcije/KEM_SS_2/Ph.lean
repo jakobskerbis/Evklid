@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/KEM-SS-2/ph.md
-sha256: 410b323af124c089efabd37d002a7803ad4f0d00027a2e75af9dbcb9813acd46
+sha256: 3fe09f90245b884022e340dedf1ecf0129b81e971099dd1e19008acef54be9dd
 Model: koncentracije so realna števila v mol/L, prostornine v L (pri redčenju v poljubni skupni enoti), mase v g; enote so izpuščene. pH in pOH sta −log₁₀
 koncentracije. Predpostavki lekcije: ionski produkt `h · oh = Kw = 10⁻¹⁴` (25 °C) in popolna disociacija močnih kislin in baz (iz vsake formulske enote nastane
-z ionov, zato je koncentracija ionov z · c). Raztopina je kisla, če je [H₃O⁺] > [OH⁻], nevtralna, če sta enaki, bazična, če je [OH⁻] večja. Pri redčenju se ohrani
+z ionov, zato je koncentracija ionov z · c; ioni iz vode so zanemarjeni, kar pri c ≥ 10⁻⁶ mol/L spremeni [H₃O⁺] za manj kot 1 %, `ioni_vode`). Raztopina je kisla, če je [H₃O⁺] > [OH⁻], nevtralna, če sta enaki, bazična, če je [OH⁻] večja. Pri redčenju se ohrani
 množina h · V. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta (|pH − 2,30| < 0,005), »približno 0,02« z mejo 0,005.
 Ni v Leanu: da so kisline močne ali šibke in da žveplova kislina popolnoma odda le prvi proton (izkustvo), ionski produkt vode in njegova odvisnost od temperature
 (merjen podatek), podatki o želodcu, Veneri in Enkeladu, pravilo o številu decimalk pri zaokroževanju (dogovor), risbe, simulacija, potek krivulje redčenja pri zelo majhnih
@@ -294,11 +294,25 @@ theorem pH0001 : pH 0.001 = 3 := by
 
 /-! ## Razlaga -/
 
-/-- Iz n molov kisline v prostornini V nastane n molov H₃O⁺ (iz vsake molekule eden): [H₃O⁺] = c.
+/-- Z ioni iz vode (elektronevtralnost `h = c + oh`) je [H₃O⁺] pri c ≥ 10⁻⁶ mol/L večja od c za manj kot 1 %.
+pomozno -/
+theorem ioni_vode (c h oh : ℝ) (hc : 1 / 10 ^ 6 ≤ c) (hh : 0 < h) (hK : h * oh = Kw) (e : h = c + oh) : c < h ∧ h < 1.01 * c := by
+  have ho := oh_poz hh hK
+  have k : h * oh = 1 / 10 ^ 14 := by rw [hK, Kw]; norm_num
+  refine ⟨by linarith, ?_⟩
+  by_contra q
+  have a : 1 / 10 ^ 8 ≤ oh := by linarith
+  have b : 1 / 10 ^ 6 < h := by linarith
+  have := mul_le_mul b.le a (by positivity) hh.le
+  nlinarith
+
+/-- Iz n molov kisline v prostornini V nastane n molov H₃O⁺ (iz vsake molekule eden): [H₃O⁺] = c; ioni iz vode to vrednost pri
+c ≥ 10⁻⁶ mol/L povečajo za manj kot 1 %.
 trditev: KEM-SS-2/ph#mocna-kislina
-besedilo: »Iz vsake molekule $\mathrm{HCl}$ nastane en oksonijev ion. Zato pri enoprotonski močni kislini velja $[\mathrm{H_3O^+}] = c(\text{kisline})$.« -/
-theorem mocna_kislina (n nH V c h : ℝ) (hn : nH = 1 * n) (hc : c = n / V) (hh : h = nH / V) : h = c := by
-  rw [hh, hn, hc, one_mul]
+besedilo: »Iz vsake molekule $\mathrm{HCl}$ nastane en oksonijev ion. Zato pri enoprotonski močni kislini velja $[\mathrm{H_3O^+}] = c(\text{kisline})$, če raztopina ni tako razredčena, da bi šteli tudi ioni iz vode.« -/
+theorem mocna_kislina (n nH V c h : ℝ) (hn : nH = 1 * n) (hc : c = n / V) (hh : h = nH / V) :
+    h = c ∧ ∀ h' oh : ℝ, 1 / 10 ^ 6 ≤ c → 0 < h' → h' * oh = Kw → h' = c + oh → c < h' ∧ h' < 1.01 * c :=
+  ⟨by rw [hh, hn, hc, one_mul], fun h' oh k k1 k2 k3 => ioni_vode c h' oh k k1 k2 k3⟩
 
 example := mocna_kislina 1 1 2 (1 / 2) (1 / 2) (by norm_num) (by norm_num) (by norm_num)
 
@@ -568,7 +582,7 @@ theorem enak_odvzem : |pH (0.01 - 0.005) - pH 0.01 - 0.30| < 0.005 ∧ |pH (0.1 
 trditev: KEM-SS-2/ph#p1-formula
 besedilo: »$[\mathrm{H_3O^+}] = c(\mathrm{HCl})$, $\quad \mathrm{pH} = -\log[\mathrm{H_3O^+}]$« -/
 theorem p1_formula (n nH V c h : ℝ) (hn : nH = 1 * n) (hc : c = n / V) (hh : h = nH / V) : h = c ∧ pH h = -Real.logb 10 c := by
-  have := mocna_kislina n nH V c h hn hc hh
+  have := (mocna_kislina n nH V c h hn hc hh).1
   exact ⟨this, by rw [this]; rfl⟩
 
 example := p1_formula 1 1 2 (1 / 2) (1 / 2) (by norm_num) (by norm_num) (by norm_num)
@@ -838,9 +852,9 @@ theorem povzetek_3 (h oh : ℝ) (hh : 0 < h) (hK : h * oh = Kw) : (pH h < 7 ↔ 
 
 example := povzetek_3 (10 ^ (-3 : ℤ)) (10 ^ (-11 : ℤ)) (by norm_num) (by norm_num [Kw])
 
-/-- Koncentracija ionov močne kisline (en proton) in močne baze (z skupin OH).
+/-- Koncentracija ionov močne kisline (en proton) in močne baze (z skupin OH); ioni iz vode so zanemarjeni.
 trditev: KEM-SS-2/ph#povzetek-4
-besedilo: »Močna enoprotonska kislina: $[\mathrm{H_3O^+}] = c$. Močna baza: $[\mathrm{OH^-}] = c$ oziroma $2c$ pri dveh skupinah $\mathrm{OH}$.« -/
+besedilo: »Če raztopina ni zelo razredčena, velja za močno enoprotonsko kislino: $[\mathrm{H_3O^+}] = c$, za močno bazo: $[\mathrm{OH^-}] = c$ oziroma $2c$ pri dveh skupinah $\mathrm{OH}$.« -/
 theorem povzetek_4 (n V c : ℝ) (z : ℕ) (hc : c = n / V) : (1 * n) / V = c ∧ (z = 1 → (z * n) / V = c) ∧ (z = 2 → (z * n) / V = 2 * c) := by
   refine ⟨by rw [hc, one_mul], fun k => by rw [hc, k]; norm_num, fun k => by rw [hc, k, mul_div_assoc]; norm_num⟩
 

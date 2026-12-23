@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-8/zgradba-atoma.md
-sha256: 66c4b11fb63fa87770cdcaa13f1ac9586011143d5b4641ef75948501f7934e58
+sha256: 505978238e23328154cb30e626b70732bb080b70a9d7c6e54f69cb0d33d5f02e
 Model: atom ali ion je trojica (protoni, nevtroni, elektroni) naravnih števil. Masno število `A` je vsota protonov in nevtronov, `Z` je
 število protonov, `N` število nevtronov, naboj je vsota nabojev delcev (+1, 0, -1). Atom je delec brez naboja; izotopa imata enako
 protonov in različno nevtronov. Pri računih z maso je masa protona in nevtrona 1, masa elektrona 1/1836 (podatek lekcije).
@@ -303,7 +303,9 @@ example := natrijev_ion ⟨11, 12, 11⟩ ⟨11, 12, 10⟩ rfl rfl rfl rfl
 /-- Kviz 1: jedro iz protonov in nevtronov ima naboj Z, ovojnica iz elektronov negativnega; nevtroni k naboju ne prispevajo.
 trditev: KEM-OS-8/zgradba-atoma#kviz1
 besedilo: »protoni ($+1$) in nevtroni (brez naboja), v ovojnici elektroni ($-1$).« -/
-theorem kviz1 : (Delec.mk 1 0 0).naboj = 1 ∧ (Delec.mk 0 1 0).naboj = 0 ∧ (Delec.mk 0 0 1).naboj = -1 := by decide
+theorem kviz1 : (Delec.mk 1 0 0).naboj = 1 ∧ (Delec.mk 0 1 0).naboj = 0 ∧ (Delec.mk 0 0 1).naboj = -1 ∧
+    ∀ p n e : ℕ, (Delec.mk p n 0).naboj = p ∧ (Delec.mk 0 0 e).naboj = -e :=
+  ⟨by decide, by decide, by decide, fun p n e => ⟨by simp [Delec.naboj], by simp [Delec.naboj]⟩⟩
 
 /-- Kviz 2, napačni odgovor: 8 od 24 delcev je tretjina (po številu, ne po masi).
 trditev: KEM-OS-8/zgradba-atoma#kviz2-tretjina

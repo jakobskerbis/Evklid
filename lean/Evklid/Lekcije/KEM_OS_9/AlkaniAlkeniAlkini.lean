@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/alkani-alkeni-alkini.md
-sha256: e8e8c8d88c23c252097d7cb13cb1f925765021fa230a8439235624f4efe53900
+sha256: 555cbd3fee818547ff93c2d940be8673deb5042baa07c002610b454841dbd778
 Model: molekula je povezano ogrodje iz oštevilčenih atomov C (od 0) s seznamom vezi med njimi (enojna, dvojna, trojna = 1, 2, 3 skupni pari). Vsak C ima
 štiri vezi, vsak H eno, zato je na atomu C toliko H, kolikor vezi manjka do 4. Alkan ima same enojne vezi in nobenega obroča (n − 1 vezi), `Vrsta 2`
 (alken) eno dvojno, `Vrsta 3` (alkin) eno trojno, druge enojne; veriga je lahko tudi razvejana. Trditve o formulah veljajo za vse take molekule.
@@ -273,7 +273,7 @@ theorem tabela_4 : Imajo (Alkan 4) 4 10 ∧ Imajo (Vrsta 2 4) 4 8 ∧ Imajo (Vrs
 
 /-- Razlaga 3: alkeni imajo 2n, alkini 2n − 2 atomov H; oboji manj kot alkan z enako C.
 trditev: KEM-OS-9/alkani-alkeni-alkini#alkeni-alkini
-besedilo: »Ogljikovodikom z eno dvojno vezjo rečemo **alkeni**, končnica je **-en**, splošna formula $\mathrm{C}_n\mathrm{H}_{2n}$. Tistim s trojno vezjo $\mathrm{C{\equiv}C}$ rečemo **alkini**, končnica je **-in**, formula $\mathrm{C}_n\mathrm{H}_{2n-2}$. Oboji so **nenasičeni**: na atome C bi se lahko vezalo še več vodika.« -/
+besedilo: »Ogljikovodikom brez obročev z eno dvojno vezjo rečemo **alkeni**, končnica je **-en**, splošna formula $\mathrm{C}_n\mathrm{H}_{2n}$. Tistim s trojno vezjo $\mathrm{C{\equiv}C}$ rečemo **alkini**, končnica je **-in**, formula $\mathrm{C}_n\mathrm{H}_{2n-2}$. Oboji so **nenasičeni**: na atome C bi se lahko vezalo še več vodika.« -/
 theorem alkeni_alkini (n : ℕ) (v w a : List Vez) (hv : Vrsta 2 n v) (hw : Vrsta 3 n w) (ha : Alkan n a) :
     vodiki n v = 2 * n ∧ vodiki n w = 2 * n - 2 ∧ vodiki n v < vodiki n a ∧ vodiki n w < vodiki n a := by
   have := vrsta_H 2 n v hv
@@ -510,7 +510,7 @@ example := n_nenasicen 4 but1en butan (by decide) (by decide)
 
 /-- Povzetek: alkani.
 trditev: KEM-OS-9/alkani-alkeni-alkini#povzetek-alkani
-besedilo: »Alkani imajo samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$, končnica -an; so nasičeni.« -/
+besedilo: »Alkani so brez obročev in imajo samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$, končnica -an; so nasičeni.« -/
 theorem povzetek_alkani (n : ℕ) (v w : List Vez) (h : Alkan n v) (hw : Molekula n w) :
     (∀ t ∈ v, t.2.2 = 1) ∧ vodiki n v = 2 * n + 2 ∧ vodiki n w ≤ vodiki n v := ⟨h.2.1, alkan_H n v h, nasiceni n v w h hw⟩
 
@@ -583,7 +583,7 @@ theorem pentin_vodik : skupine 5 pent1in = [1, 0, 2, 2, 3] ∧ 1 + 0 + 2 + 2 + 3
 
 /-- Zgodba: buten ima dva vodika manj kot butan.
 trditev: KEM-OS-9/alkani-alkeni-alkini#zgodba-buten
-besedilo: »Ima dva vodika manj kot Butan. Ta dvojni prijem lahko izpusti in z eno roko zgrabi nov atom. Ko ga vržeš v rjavo bromovico, takoj zgrabi brom in bromovica se razbarva.« -/
+besedilo: »Ima dva vodika manj kot Butan.« -/
 theorem zgodba_buten (v a : List Vez) (hv : Vrsta 2 4 v) (ha : Alkan 4 a) : vodiki 4 v + 2 = vodiki 4 a := by
   have := vrsta_H 2 4 v hv
   rw [alkan_H 4 a ha]; omega

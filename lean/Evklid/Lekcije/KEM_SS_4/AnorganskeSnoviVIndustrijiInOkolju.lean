@@ -1,10 +1,10 @@
 /-
 vir: content/lessons/KEM-SS-4/anorganske-snovi-v-industriji-in-okolju.md
-sha256: 9b684956abc07577fd0bcbc4183668fcabe079f15e3400d91d0cacbd9e1b4c52
+sha256: deb477b2ec59f840c7e95543c76f5446550505cd2c04d336aa94c8671fcded0b
 Model: množine so realna števila v mol, mase v g (kg in t s faktorjema 1000 in 10⁶), prostornine v L ali mL, molske mase v g/mol iz lekcije; enote so izpuščene.
 Formula delca je preslikava, ki vsakemu elementu priredi število atomov, `q` pa naboj; `Urejena` pomeni enako atomov vsakega elementa in enak naboj na obeh straneh,
 `Ohranitev` isto za množine v mol (predpostavka je zakon o ohranitvi atomov pri popolni pretvorbi). Prostornine plinov sledijo iz splošne plinske enačbe pri enakih p in T.
-Oksidacijsko število klora sledi iz pravila »vsota je naboj delca« s H, Na, K +1 in O −2 (`OksCl f x`). Zaokrožene vrednosti (v lekciji večinoma z znakom »=«) so
+Oksidacijsko število klora sledi iz pravila »vsota je naboj delca« s H, Na, K +1 in O −2 (`OksCl f x`). Zaokrožene vrednosti (v lekciji z znakom »≈«) so
 dokazane z mejo pol enote zadnjega mesta; kjer lekcija računa z zaokroženim vmesnim izidom (17,11, 8,555, 18,01 mol), je dokazan tak račun.
 Ni v Leanu: kateri produkti nastanejo na elektrodah, moč kislin, pogoji, temperature in katalizatorji postopkov, Le Chatelierovo načelo in vpliv temperature, deleži
 energije in izpustov (podatki), higroskopnost, evtrofikacija, lastnosti stekla, silicija, cementa in nanodelcev, poimenovanje, diagram poti dušika, zgodbe; napačni 2. korak
@@ -254,14 +254,14 @@ theorem p1_obrazec (n m M : ℝ) (hM : 0 < M) :
 example := p1_obrazec 1 2 2 (by norm_num)
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p1-sol
-besedilo: »$n(\mathrm{NaCl}) = \dfrac{1000\,\mathrm{g}}{58{,}44\,\mathrm{g/mol}} = 17{,}11\,\mathrm{mol}$.« -/
+besedilo: »$n(\mathrm{NaCl}) = \dfrac{1000\,\mathrm{g}}{58{,}44\,\mathrm{g/mol}} \approx 17{,}11\,\mathrm{mol}$.« -/
 theorem p1_sol (n : ℝ) (h : 1000 = n * 58.44) : n = 1000 / 58.44 ∧ |n - 17.11| ≤ 0.005 := by racun
 
 example := p1_sol (1000 / 58.44) (by norm_num)
 
 /-- Račun z zaokroženo množino 17,11 mol.
 trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p1-naoh
-besedilo: »Iz enačbe je $n(\mathrm{NaOH}) = n(\mathrm{NaCl}) = 17{,}11\,\mathrm{mol}$, zato $m(\mathrm{NaOH}) = 17{,}11 \cdot 40{,}00\,\mathrm{g} = 684{,}4\,\mathrm{g}$.« -/
+besedilo: »Iz enačbe je $n(\mathrm{NaOH}) = n(\mathrm{NaCl}) \approx 17{,}11\,\mathrm{mol}$, zato $m(\mathrm{NaOH}) = 17{,}11 \cdot 40{,}00\,\mathrm{g} = 684{,}4\,\mathrm{g}$.« -/
 theorem p1_naoh (a b c d f : ℝ) (h : Ohranitev [(a, NaCl), (b, H2O)] [(c, NaOH), (d, H2), (f, Cl2)]) (ha : a = 17.11) :
     c = a ∧ c = 17.11 ∧ c * 40.00 = 17.11 * 40.00 ∧ c * 40.00 = 684.4 := by
   obtain ⟨h1, h2, h3, h4⟩ := (oh_sol a b c d f).1 h
@@ -270,7 +270,7 @@ theorem p1_naoh (a b c d f : ℝ) (h : Ohranitev [(a, NaCl), (b, H2O)] [(c, NaOH
 example := p1_naoh 17.11 17.11 17.11 8.555 8.555 ((oh_sol _ _ _ _ _).2 (by norm_num)) rfl
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p1-klor
-besedilo: »Klora je pol manj, ker dva klorida dasta eno molekulo $\mathrm{Cl_2}$: $n(\mathrm{Cl_2}) = 8{,}555\,\mathrm{mol}$.« -/
+besedilo: »Klora je pol manj, ker dva klorida dasta eno molekulo $\mathrm{Cl_2}$: $n(\mathrm{Cl_2}) \approx 8{,}555\,\mathrm{mol}$.« -/
 theorem p1_klor (a b c d f : ℝ) (h : Ohranitev [(a, NaCl), (b, H2O)] [(c, NaOH), (d, H2), (f, Cl2)]) (ha : a = 17.11) :
     f = a / 2 ∧ Cl2 .Cl = 2 ∧ f = 8.555 := by
   obtain ⟨h1, h2, h3, h4⟩ := (oh_sol a b c d f).1 h
@@ -279,7 +279,7 @@ theorem p1_klor (a b c d f : ℝ) (h : Ohranitev [(a, NaCl), (b, H2O)] [(c, NaOH
 example := p1_klor 17.11 17.11 17.11 8.555 8.555 ((oh_sol _ _ _ _ _).2 (by norm_num)) rfl
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p1-masa-klora
-besedilo: »$m(\mathrm{Cl_2}) = 8{,}555 \cdot 70{,}90\,\mathrm{g} = 606{,}5\,\mathrm{g}$.« -/
+besedilo: »$m(\mathrm{Cl_2}) = 8{,}555 \cdot 70{,}90\,\mathrm{g} \approx 606{,}5\,\mathrm{g}$.« -/
 theorem p1_masa_klora (m : ℝ) (h : 8.555 = m / 70.90) : m = 8.555 * 70.90 ∧ |m - 606.5| ≤ 0.05 := by
   have := (mnozina _ _ _ (by norm_num)).2 h
   subst this; racun
@@ -402,14 +402,14 @@ theorem p3_masa (m mk : ℝ) (h1 : 1.84 = m / 1000) (h2 : 0.96 = mk / m) (hm : 0
 example := p3_masa 1840 1766.4 (by norm_num) (by norm_num) (by norm_num)
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p3-mnozina
-besedilo: »$n(\mathrm{H_2SO_4}) = \dfrac{1766{,}4\,\mathrm{g}}{98{,}07\,\mathrm{g/mol}} = 18{,}01\,\mathrm{mol}$.« -/
+besedilo: »$n(\mathrm{H_2SO_4}) = \dfrac{1766{,}4\,\mathrm{g}}{98{,}07\,\mathrm{g/mol}} \approx 18{,}01\,\mathrm{mol}$.« -/
 theorem p3_mnozina (n : ℝ) (h : 1766.4 = n * 98.07) : n = 1766.4 / 98.07 ∧ |n - 18.01| ≤ 0.005 := by racun
 
 example := p3_mnozina (1766.4 / 98.07) (by norm_num)
 
 /-- Račun z zaokroženo množino 18,01 mol.
 trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p3-masa-zvepla
-besedilo: »$m(\mathrm{S}) = 18{,}01 \cdot 32{,}06\,\mathrm{g} = 577{,}4\,\mathrm{g}$.« -/
+besedilo: »$m(\mathrm{S}) = 18{,}01 \cdot 32{,}06\,\mathrm{g} \approx 577{,}4\,\mathrm{g}$.« -/
 theorem p3_masa_zvepla (m : ℝ) (h : 18.01 = m / 32.06) : m = 18.01 * 32.06 ∧ |m - 577.4| ≤ 0.05 := by
   have := (mnozina _ _ _ (by norm_num)).2 h
   subst this; racun
@@ -444,11 +444,11 @@ theorem p4_oksid (m : ℝ) (h : 0.20 = m / 50) : m = 0.20 * 50 ∧ m = 10 := by 
 example := p4_oksid 10 (by norm_num)
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p4-delez
-besedilo: »V eni formulski enoti $\mathrm{P_2O_5}$ sta dva atoma P: masni delež fosforja je $\dfrac{2 \cdot 30{,}97}{141{,}94} = 0{,}4364$.« -/
+besedilo: »V eni formulski enoti $\mathrm{P_2O_5}$ sta dva atoma P: masni delež fosforja je $\dfrac{2 \cdot 30{,}97}{141{,}94} \approx 0{,}4364$.« -/
 theorem p4_delez : P2O5 .P = 2 ∧ |2 * 30.97 / 141.94 - (0.4364 : ℝ)| ≤ 0.00005 := ⟨rfl, by racun⟩
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#p4-fosfor
-besedilo: »$m(\mathrm{P}) = 10\,\mathrm{g} \cdot 0{,}4364 = 4{,}36\,\mathrm{g}$. Fosforja je manj kot polovica oznake« -/
+besedilo: »$m(\mathrm{P}) = 10\,\mathrm{g} \cdot 0{,}4364 \approx 4{,}36\,\mathrm{g}$. Fosforja je manj kot polovica oznake« -/
 theorem p4_fosfor (mO mP : ℝ) (h1 : 0.20 = mO / 50) (h2 : mP = mO * (2 * 30.97 / 141.94)) :
     |10 * 0.4364 - (4.36 : ℝ)| ≤ 0.005 ∧ |mP - 4.36| ≤ 0.005 ∧ mP < mO / 2 := by
   obtain rfl : mO = 10 := by linarith
@@ -491,7 +491,7 @@ theorem kviz2_en_atom : K2O .K = 2 ∧ |200 * (39.10 / 94.20) - (83 : ℝ)| ≤ 
   ⟨rfl, by racun, by norm_num⟩
 
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#kviz2
-besedilo: »$m(\mathrm{K_2O}) = 0{,}20 \cdot 1000\,\mathrm{g} = 200\,\mathrm{g}$; $m(\mathrm{K}) = 200\,\mathrm{g} \cdot \dfrac{2 \cdot 39{,}10}{94{,}20} = 166\,\mathrm{g}$.« -/
+besedilo: »$m(\mathrm{K_2O}) = 0{,}20 \cdot 1000\,\mathrm{g} = 200\,\mathrm{g}$; $m(\mathrm{K}) = 200\,\mathrm{g} \cdot \dfrac{2 \cdot 39{,}10}{94{,}20} \approx 166\,\mathrm{g}$.« -/
 theorem kviz2 (mO n mK : ℝ) (h1 : 0.20 = mO / 1000) (h2 : mO = n * 94.20) (h3 : mK = molAtomov [(n, K2O)] .K * 39.10) :
     mO = 0.20 * 1000 ∧ mO = 200 ∧ mK = 200 * (2 * 39.10 / 94.20) ∧ |mK - 166| ≤ 0.5 := by
   simp [molAtomov, K2O] at h3
@@ -524,7 +524,7 @@ example := kviz3_dva_atoma (1.00 * 10 ^ 6 / 101.96) (2 * (1.00 * 10 ^ 6 / 101.96
 /-- trditev: KEM-SS-4/anorganske-snovi-v-industriji-in-okolju#kviz3
 besedilo: »V $\mathrm{Al_2O_3}$ sta dva aluminija: $n(\mathrm{Al}) = 2 \cdot 9808 = 19616\,\mathrm{mol}$ in $m(\mathrm{Al}) \approx 529\,\mathrm{kg}$.« -/
 theorem kviz3 (n b c : ℝ) (hn : 1.00 * 10 ^ 6 = n * 101.96) (h : Ohranitev [(n, Al2O3)] [(b, Al1), (c, O2)]) :
-    Al2O3 .Al = 2 ∧ |n - 9808| ≤ 0.5 ∧ b = 2 * n ∧ (2 * 9808 : ℝ) = 19616 ∧ |b - 19616| ≤ 1 ∧ |b * 26.98 / 1000 - 529| ≤ 0.5 := by
+    Al2O3 .Al = 2 ∧ |n - 9808| ≤ 0.5 ∧ b = 2 * n ∧ (2 * 9808 : ℝ) = 19616 ∧ |b - 19616| ≤ 0.5 ∧ |b * 26.98 / 1000 - 529| ≤ 0.5 := by
   have := h .Al
   simp [molAtomov, Al2O3, Al1, O2] at this
   norm_num at hn

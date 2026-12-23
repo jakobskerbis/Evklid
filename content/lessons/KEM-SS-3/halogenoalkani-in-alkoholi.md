@@ -39,7 +39,7 @@ Halogenoalkani se v vodi skoraj ne topijo, saj z vodo ne tvorijo vodikovih vezi.
 
 Vodikove vezi so najmočnejše medmolekulske sile. Zato metanol vre višje kot težji klorometan. Prav to je Žan spregledal.
 
-Ime alkohola dobimo iz alkana s končnico **-ol**. Pred končnico zapišemo številko ogljika s skupino $\mathrm{{-}OH}$: propan-1-ol, propan-2-ol. Splošna formula je $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.
+Ime alkohola dobimo iz alkana s končnico **-ol**. Pred končnico zapišemo številko ogljika s skupino $\mathrm{{-}OH}$: propan-1-ol, propan-2-ol. Splošna formula nasičenih alkoholov brez obročev z eno skupino $\mathrm{{-}OH}$ je $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.
 
 Metanol, etanol in propanol se z vodo mešajo v vsakem razmerju, ker z njo tvorijo vodikove vezi. Z daljšo verigo topnost pada, saj nepolarni ogljikovodikov del prevlada. Butan-1-ol se raztopi le še delno, heksan-1-ol skoraj nič.
 

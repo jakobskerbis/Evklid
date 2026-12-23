@@ -1,14 +1,13 @@
 /-
 vir: content/lessons/FIZ-SS-3/duseno-in-vsiljeno-nihanje.md
-sha256: ba89b1e6b581001f41ab047e32ec7d42067d219d579e6d821b983a610d1e6dd0
+sha256: 2283b38d79e04c4404530d02cad0e2ad75a35b17d2133b9364c6f49d00439839
 Model: količine so realna števila v osnovnih enotah SI (kjer je račun v cm ali mm, je to povedano). Dušeno nihanje opisuje
 amplituda A(t) (`Dusenje A`): zvezna, pozitivna in v enakih časih se zmanjša za enak faktor; iz tega so izpeljani zakon z
 razpolovnim in s karakterističnim časom. Energija nihala je delo pri raztegu vzmeti, k x₀²/2 (`En k x₀`). Lastno nihanje uteži na vzmeti
 (`VzmetnoNihanje m k x v a`): 2. Newtonov zakon m·a = −k·x; pri nihajnem krogu je m = L, k = 1/C, x naboj. `amp s d r` = s/√((1 − r²)² + (d r)²) je amplituda pri razmerju frekvenc r = ν/ν₀ (formula grafov lekcije).
 Zaokrožene vrednosti so dokazane z mejami, ki ustrezajo zapisanim mestom.
 Ni v Leanu: vzroki dušenja, izguba v toploto kot pojav, prehodni pojav in da se vsiljeno nihanje ustali pri frekvenci vzbujevalnika
-(enačba vsiljenega nihanja; formula za amplitudo je vzeta iz grafov lekcije); da se nihajni čas pri šibkem dušenju skoraj ne spremeni; da je
-0,79² ≈ 63 % (0,79² je 62,4 %; dokazano je 63 % iz nezaokroženega ∛0,5); širina vrha; zgodbe (brv, pralni stroj, nebotičnik, gugalnica,
+(enačba vsiljenega nihanja; formula za amplitudo je vzeta iz grafov lekcije); da se nihajni čas pri šibkem dušenju skoraj ne spremeni; širina vrha; zgodbe (brv, pralni stroj, nebotičnik, gugalnica,
 struna), risbe, stolpci in simulacije.
 -/
 module
@@ -279,14 +278,19 @@ theorem en_nihaj {A : ℝ → ℝ} (h : Dusenje A) (h2 : A 3 = A 0 / 2) (t : ℝ
   constructor
   · rw [e, e t, add_div, rpow_add (by norm_num)]; ring
   · rw [e, e t, add_div, rpow_add (by norm_num), show (3 / 3 : ℝ) = 1 by norm_num, rpow_one]; ring
-/-- Razlaga 3: nihajni čas 1 s, razpolovni čas 3 s: v treh nihajih polovica, v enem nihaju faktor ∛0,5 ≈ 79 %.
+/-- Razlaga 3: nihajni čas 1 s, razpolovni čas 3 s: v treh nihajih polovica, v enem nihaju faktor ∛0,5 ≈ 79 %,
+energija pa (∛0,5)² ≈ 63 %.
 trditev: FIZ-SS-3/duseno-in-vsiljeno-nihanje#en-nihaj
-besedilo: »V treh nihajih se amplituda razpolovi, zato se amplituda v enem nihaju zmanjša na $\sqrt[3]{0{,}5} \approx 79\,\%$« -/
-theorem en_nihaj_amplituda (A : ℝ → ℝ) (h : Dusenje A) (h2 : A 3 = A 0 / 2) (t : ℝ) :
-    A (t + 3) = A t / 2 ∧ A (t + 1) = (1 / 2 : ℝ) ^ (1 / 3 : ℝ) * A t ∧ |(1 / 2 : ℝ) ^ (1 / 3 : ℝ) - 0.79| < 0.005 := by
+besedilo: »V treh nihajih se amplituda razpolovi, zato se amplituda v enem nihaju zmanjša na $\sqrt[3]{0{,}5} \approx 79\,\%$, energija pa na $\left(\sqrt[3]{0{,}5}\right)^2 \approx 63\,\%$.« -/
+theorem en_nihaj_amplituda (A : ℝ → ℝ) (k : ℝ) (hk : 0 < k) (h : Dusenje A) (h2 : A 3 = A 0 / 2) (t : ℝ) :
+    A (t + 3) = A t / 2 ∧ A (t + 1) = (1 / 2 : ℝ) ^ (1 / 3 : ℝ) * A t ∧ |(1 / 2 : ℝ) ^ (1 / 3 : ℝ) - 0.79| < 0.005 ∧
+      En k (A (t + 1)) / En k (A t) = ((1 / 2 : ℝ) ^ (1 / 3 : ℝ)) ^ 2 ∧ |((1 / 2 : ℝ) ^ (1 / 3 : ℝ)) ^ 2 - 0.63| < 0.005 := by
   obtain ⟨a, b⟩ := kubicni
-  exact ⟨(en_nihaj h h2 t).2, (en_nihaj h h2 t).1, by rw [abs_lt]; constructor <;> linarith⟩
-example := en_nihaj_amplituda _ (dus_zgled 4 3 (by norm_num)) (dus_zgled2 4 3 (by norm_num)) 0
+  have hA := (h.poz t).ne'
+  refine ⟨(en_nihaj h h2 t).2, (en_nihaj h h2 t).1, by rw [abs_lt]; constructor <;> linarith, ?_, by
+    rw [abs_lt]; constructor <;> nlinarith⟩
+  rw [razmerje_energij k _ _ hk.ne' hA, (en_nihaj h h2 t).1, mul_div_assoc, div_self hA, mul_one]
+example := en_nihaj_amplituda _ 1 (by norm_num) (dus_zgled 4 3 (by norm_num)) (dus_zgled2 4 3 (by norm_num)) 0
 /-- Razlaga 3: v vsakem nihaju se izgubi delež energije 1 − (∛0,5)² ≈ 37 %; če amplituda pade za delež p, energija pade za
 2p − p², kar se od 2p razlikuje le za p² (pri šibkem dušenju majhno).
 trditev: FIZ-SS-3/duseno-in-vsiljeno-nihanje#izguba-v-nihaju

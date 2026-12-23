@@ -1,14 +1,14 @@
 /-
 vir: content/lessons/FIZ-SS-3/izmenicni-tok-in-nihajni-krog.md
-sha256: 7b44631d3c891256291992784874428906df6df9f86c4be83ce781ac85afd527
+sha256: 3efa2fb81a29800736e1ca3b216c80e7138a8058d383f4056d45c8d80ca8df5d
 Model: količine so realna števila v osnovnih enotah SI (V, A, Ω, s, H, F, T, m², J); predpone in enote so faktorji `ms`, `mH`, `cm2` ….
 Generator (`Generator N S B ω U`): pretok skozi vse ovoje je N·(B S cos ωt), napetost je po indukcijskem zakonu njegov
 negativni odvod. Upornik (`Upornik R U₀ ω U I`): U(t) = U₀ sin ωt in Ohmov zakon U(t) = R I(t) v vsakem trenutku.
 `povp f T` je povprečje funkcije f na [0, T] (integral deljen s T), nihajni čas je najmanjša perioda. Efektivna napetost
 je nenegativna stalna napetost z enako povprečno močjo. Nihajni krog brez upora (`NihajniKrog L C q I I'`): I = dq/dt in
 L dI/dt + q/C = 0 (vsota napetosti v krogu); iz tega so izpeljani nihajni čas, lastna frekvenca in ohranitev energije.
-Magnetna energija je delo vira proti inducirani napetosti. Kjer je vrednost zaokrožena (tudi kjer lekcija piše »=« ali
-»to je«), je dokazana meja, ki ustreza zapisanim mestom.
+Magnetna energija je delo vira proti inducirani napetosti. Kjer je vrednost zaokrožena, je
+dokazana meja, ki ustreza zapisanim mestom.
 Ni v Leanu: opis poskusa z grafi, simulacij in stolpcev; besedni opis nihanja po četrtinah periode (tabela); dušenje zaradi
 upora žic; preskok iskre; definicije enot in imen količin; zakaj večji kondenzator več sprejme; zgodba o kuhalniku;
 vloga elektronike v indukcijski plošči; stotica sprememb smeri toka v sekundi.
@@ -432,21 +432,21 @@ theorem povprecna_moc (R U₀ w : ℝ) (U I : ℝ → ℝ) (hR : 0 < R) (hw : 0 
 
 example := povprecna_moc 2 6 1 _ _ (by norm_num) (by norm_num) upor_zgled
 
-/-- Premisli: UI = U²/R, pri U ≠ 0 pozitivno; povprečje napetosti v nihaju je nič, moč v drugi polovici nihaja je enaka
+/-- Premisli: UI = U²/R, kvadrat ni nikoli negativen, pri U ≠ 0 je pozitiven; povprečje napetosti v nihaju je nič, moč v drugi polovici nihaja je enaka
 moči v prvi (prispevka se seštejeta), povprečna moč je pozitivna.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#zakaj-greje
-besedilo: »Moč je $P = U I = \dfrac{U^2}{R}$, kvadrat pa je vedno pozitiven. Pozitivni in negativni del napetosti se pri moči ne odštejeta, ampak se seštejeta.« -/
+besedilo: »Moč je $P = U I = \dfrac{U^2}{R}$, kvadrat pa ni nikoli negativen. Pozitivni in negativni del napetosti se pri moči ne odštejeta, ampak se seštejeta.« -/
 theorem zakaj_greje (R U₀ w : ℝ) (U I : ℝ → ℝ) (hR : 0 < R) (hU : 0 < U₀) (hw : 0 < w) (h : Upornik R U₀ w U I) :
-    (∀ t, U t * I t = U t ^ 2 / R) ∧ (∀ t, U t ≠ 0 → 0 < U t ^ 2) ∧ povp U (2 * π / w) = 0 ∧
+    (∀ t, U t * I t = U t ^ 2 / R) ∧ (∀ t, 0 ≤ U t ^ 2 ∧ (U t ≠ 0 → 0 < U t ^ 2)) ∧ povp U (2 * π / w) = 0 ∧
       (∀ t, U (t + π / w) = -U t ∧ U (t + π / w) * I (t + π / w) = U t * I t) ∧
       0 < povp (fun t => U t * I t) (2 * π / w) := by
-  refine ⟨fun t => ?_, fun t ht => by positivity, ?_, fun t => ?_, by rw [moc_povp hR hw h]; positivity⟩
+  refine ⟨fun t => ?_, fun t => ⟨by positivity, fun ht => by positivity⟩, ?_, fun t => ?_, by rw [moc_povp hR hw h]; positivity⟩
   · rw [h.ohm]; field_simp
   · rw [show U = fun t => U₀ * sin (w * t) from funext h.hU, povp_sin _ _ hw]
   · rw [moc_U hR h, moc_U hR h, h.hU, h.hU, mul_add, mul_div_cancel₀ _ hw.ne', sin_add_pi]
     constructor <;> ring
 
-example := (zakaj_greje 2 6 1 _ _ (by norm_num) (by norm_num) (by norm_num) upor_zgled).2.1 (π / 2)
+example := ((zakaj_greje 2 6 1 _ _ (by norm_num) (by norm_num) (by norm_num) upor_zgled).2.1 (π / 2)).2
   (by rw [one_mul, sin_pi_div_two]; norm_num)
 
 /-- Razlaga 4: zahteva »stalna napetost Uₑ da enako povprečno moč« je natanko Uₑ²/R = ½·U₀²/R.
@@ -821,7 +821,7 @@ besedilo: »Ploskev v kvadratnih metrih: $S = 0{,}01\,\mathrm{m^2}$.« -/
 theorem generator_ploskev : 100 * cm2 = 0.01 := by norm_num [cm2]
 /-- Primer 5, korak 2: 2π·50 = 314 na celo število.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#generator-omega
-besedilo: »$\omega = 2\pi \cdot 50\,\mathrm{Hz} = 314\,\mathrm{s^{-1}}$.« -/
+besedilo: »$\omega = 2\pi \cdot 50\,\mathrm{Hz} \approx 314\,\mathrm{s^{-1}}$.« -/
 theorem generator_omega : |2 * π * 50 - 314| < 0.5 := by
   obtain ⟨a, b⟩ := pim; rw [abs_lt]; constructor <;> linarith
 /-- Primer 5, korak 3: NSB = 0,24.
@@ -831,7 +831,7 @@ theorem generator_nsb : 200 * (100 * cm2) * 0.12 = 200 * 0.01 * 0.12 ∧ (200 * 
   constructor <;> norm_num [cm2]
 /-- Primer 5, korak 4: 0,24·314 je na desetinko 75,4 V, enako natančna temenska napetost.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#generator-u0
-besedilo: »$U_0 = 0{,}24\,\mathrm{Vs} \cdot 314\,\mathrm{s^{-1}}$, to je $75{,}4\,\mathrm{V}$.« -/
+besedilo: »$U_0 = 0{,}24\,\mathrm{Vs} \cdot 314\,\mathrm{s^{-1}}$, to je približno $75{,}4\,\mathrm{V}$.« -/
 theorem generator_u0 : |0.24 * 314 - (75.4 : ℝ)| < 0.05 ∧ |200 * (100 * cm2) * 0.12 * (2 * π * 50) - 75.4| < 0.05 := by
   obtain ⟨a, b⟩ := pim
   refine ⟨by rw [abs_lt]; norm_num, ?_⟩
@@ -841,7 +841,7 @@ theorem obrk2 : 0.707105 < 1 / √2 ∧ 1 / √2 < 0.70711 := by
   obtain ⟨a, b⟩ := k2; rw [deli_k2]; constructor <;> linarith
 /-- Primer 5, korak 5: 75,4/√2 je na desetinko 53,3 V, enako natančna efektivna napetost.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#generator-uef
-besedilo: »$U_{\mathrm{ef}} = \dfrac{75{,}4\,\mathrm{V}}{\sqrt{2}} = 53{,}3\,\mathrm{V}$.« -/
+besedilo: »$U_{\mathrm{ef}} = \dfrac{75{,}4\,\mathrm{V}}{\sqrt{2}} \approx 53{,}3\,\mathrm{V}$.« -/
 theorem generator_uef : |75.4 / √2 - 53.3| < 0.05 ∧ |200 * (100 * cm2) * 0.12 * (2 * π * 50) / √2 - 53.3| < 0.05 := by
   obtain ⟨a, b⟩ := pim
   obtain ⟨c, d⟩ := obrk2
@@ -1059,8 +1059,8 @@ theorem kvadrat_napetosti (w : ℝ) (hw : 0 < w) :
     simpa only [mul_pow] using this
 example := kvadrat_napetosti 1 (by norm_num)
 
-/-- Na sliki: odmik grbe od polovične višine je po četrtini periode grbe ravno nasproten (vrhovi zapolnijo doline), zato je
-povprečje sin² po nihaju natanko ½.
+/-- Na sliki: odmik grbe od polovične višine je po polovici periode grbe (četrtini nihaja napetosti) ravno nasproten
+(vrhovi zapolnijo doline), zato je povprečje sin² po nihaju natanko ½.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#vrhovi-v-doline
 besedilo: »Odreži vrhove grb nad črto in jih obrni v doline pod njo: natanko jih zapolnijo. Zato je povprečje točno polovica.« -/
 theorem vrhovi_v_doline (w : ℝ) (hw : 0 < w) :
@@ -1250,8 +1250,9 @@ example := kviz2_izid (2000 / 230) (by norm_num)
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#kviz3-energija
 besedilo: »Energija se ne izgubi: v trenutku izpraznitve je vsa v magnetnem polju tuljave.« -/
 theorem kviz3_energija (L C : ℝ) (q I I' : ℝ → ℝ) (hL : 0 < L) (hC : 0 < C) (h : NihajniKrog L C q I I') (t : ℝ)
-    (hq : q t = 0) : ∀ s, L * I t ^ 2 / 2 = q s ^ 2 / (2 * C) + L * I s ^ 2 / 2 :=
-  fun s => ((napaka_prazen L C q I I' hL hC h t hq).2 s).symm
+    (hq : q t = 0) : (∀ s, |I s| ≤ |I t|) ∧ ∀ s, L * I t ^ 2 / 2 = q s ^ 2 / (2 * C) + L * I s ^ 2 / 2 :=
+  have a := napaka_prazen L C q I I' hL hC h t hq
+  ⟨a.1, fun s => (a.2 s).symm⟩
 example := kviz3_energija 1 1 _ _ _ (by norm_num) (by norm_num) krog_zgled (π / 2) (by simp)
 
 /-- Kviz 4: večji C pomeni daljši nihajni čas in nižjo frekvenco; višjo frekvenco da natanko manjši C.
@@ -1317,15 +1318,15 @@ theorem kviz5_vrh (w : ℝ) (hw : 0 < w) :
   refine ⟨vrh_sin _ _ (by norm_num) hw, fun t h => ?_, (sedemdeset_odstotkov 12 (by norm_num)).1⟩
   have := lt_of_le_of_ne (sin_le_one (w * t)) h; linarith
 example := (kviz5_vrh 1 (by norm_num)).2.1 0 (by simp)
-/-- Kviz 5: povprečna napetost je nič, moč U²/R pa je pri U ≠ 0 pozitivna, tudi v povprečju.
+/-- Kviz 5: povprečna napetost je nič, moč U²/R pa ni nikoli negativna, pri U ≠ 0 in v povprečju je pozitivna.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#kviz5-povprecje
-besedilo: »Povprečna napetost je res nič, a moč je sorazmerna z $U^2$ in je vedno pozitivna.« -/
+besedilo: »Povprečna napetost je res nič, a moč je sorazmerna z $U^2$ in ni nikoli negativna.« -/
 theorem kviz5_povprecje (R U₀ w : ℝ) (U I : ℝ → ℝ) (hR : 0 < R) (hU : 0 < U₀) (hw : 0 < w) (h : Upornik R U₀ w U I) :
-    povp U (2 * π / w) = 0 ∧ (∀ t, U t * I t = 1 / R * U t ^ 2) ∧ (∀ t, U t ≠ 0 → 0 < U t * I t) ∧
+    povp U (2 * π / w) = 0 ∧ (∀ t, U t * I t = 1 / R * U t ^ 2) ∧ (∀ t, 0 ≤ U t * I t ∧ (U t ≠ 0 → 0 < U t * I t)) ∧
       0 < povp (fun t => U t * I t) (2 * π / w) := by
   obtain ⟨a, b, c, -, d⟩ := zakaj_greje R U₀ w U I hR hU hw h
-  exact ⟨c, fun t => by rw [a]; ring, fun t ht => by rw [a]; exact div_pos (b t ht) hR, d⟩
-example := (kviz5_povprecje 2 6 1 _ _ (by norm_num) (by norm_num) (by norm_num) upor_zgled).2.2.1 (π / 2)
+  exact ⟨c, fun t => by rw [a]; ring, fun t => by rw [a]; exact ⟨div_nonneg (b t).1 hR.le, fun ht => div_pos ((b t).2 ht) hR⟩, d⟩
+example := ((kviz5_povprecje 2 6 1 _ _ (by norm_num) (by norm_num) (by norm_num) upor_zgled).2.2.1 (π / 2)).2
   (by rw [one_mul, sin_pi_div_two]; norm_num)
 /-- Kviz 5: vrh 12 V da Uₑ = 12/√2 ≈ 8,5 V; povprečna moč je polovica moči 12²/R pri enosmernih 12 V.
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#kviz5-izid
@@ -1414,7 +1415,7 @@ theorem kviz8_minuta : (3000 / 60 : ℝ) = 50 ∧ |100 * (20 * cm2) * 0.50 * (2 
   norm_num [cm2]; rw [abs_lt]; constructor <;> linarith
 /-- Kviz 8: ν = 50 Hz, ω ≈ 314 s⁻¹, S = 0,0020 m², temenska napetost ≈ 31,4 V (z 314 in natančno).
 trditev: FIZ-SS-3/izmenicni-tok-in-nihajni-krog#kviz8-izid
-besedilo: »$\nu = \dfrac{3000}{60\,\mathrm{s}} = 50\,\mathrm{Hz}$, $\omega = 314\,\mathrm{s^{-1}}$, $S = 0{,}0020\,\mathrm{m^2}$. Nato $U_0 = NSB\omega = 100 \cdot 0{,}0020 \cdot 0{,}50 \cdot 314\,\mathrm{V} \approx 31{,}4\,\mathrm{V}$.« -/
+besedilo: »$\nu = \dfrac{3000}{60\,\mathrm{s}} = 50\,\mathrm{Hz}$, $\omega \approx 314\,\mathrm{s^{-1}}$, $S = 0{,}0020\,\mathrm{m^2}$. Nato $U_0 = NSB\omega = 100 \cdot 0{,}0020 \cdot 0{,}50 \cdot 314\,\mathrm{V} \approx 31{,}4\,\mathrm{V}$.« -/
 theorem kviz8_izid (U : ℝ → ℝ) (h : Generator 100 (20 * cm2) 0.50 (2 * π * (3000 / 60)) U) :
     (3000 / 60 : ℝ) = 50 ∧ |2 * π * (3000 / 60) - 314| < 0.5 ∧ 20 * cm2 = 0.0020 ∧
       IsGreatest (Set.range U) (100 * (20 * cm2) * 0.50 * (2 * π * (3000 / 60))) ∧

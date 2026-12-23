@@ -238,7 +238,7 @@ theorem e_ud {d : ℝ} (hd : 0 < d) (U E : ℝ) : U = E * d ↔ E = U / d := by 
 
 example := e_ud (d := 2) (by norm_num) 6 3
 
-/-- Razlaga 6: točke z enako napetostjo proti P (delo na enoto naboja ⟨E, P − X⟩ je enako); premik po takšni ploskvi je
+/-- Razlaga 6: v homogenem polju točke z enako napetostjo proti P (delo na enoto naboja ⟨E, P − X⟩ je enako); premik po takšni ploskvi je
 pravokoten na polje, delo je 0.
 trditev: FIZ-SS-2/elektricno-polje#ekvipotencialna
 besedilo: »Če naboj premikaš po ekvipotencialni ploskvi, polje ne opravi dela« -/

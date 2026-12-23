@@ -286,11 +286,13 @@ theorem primer2_sol (h : ℝ) (h0 : 0 ≤ h) : (∀ x : ℝ, 0 < x → 0 < ostan
 
 example := (primer2_sol 0 le_rfl).2 rfl 1 one_pos
 
-/-- Primer 2, korak 4: če je v raztopini kislina (h > 0), odvečnega OH⁻ ni, dokler dodana baza ne preseže kisline.
+/-- Primer 2, korak 4: če je v raztopini kislina (h > 0), odvečnega OH⁻ ni, dokler dodana baza ne preseže kisline;
+kapljica, po kateri odvečnega OH⁻ še ni, obstaja natanko tedaj, ko je v raztopini kislina.
 trditev: KEM-TEK-OS/kisline-baze-in-soli-v-nalogah#primer2-kislina
 besedilo: »Če A ostane brezbarvna več kapljic, kislina sproti nevtralizira dodane $\mathrm{OH^-}$: to je $\mathrm{HCl}$.« -/
-theorem primer2_kislina (h x : ℝ) : ostanekOH h x ≤ 0 ↔ x ≤ h := by
-  unfold ostanekOH; constructor <;> intro <;> linarith
+theorem primer2_kislina (h : ℝ) : (∀ x : ℝ, ostanekOH h x ≤ 0 ↔ x ≤ h) ∧ ((∃ x : ℝ, 0 < x ∧ ostanekOH h x ≤ 0) ↔ 0 < h) := by
+  unfold ostanekOH
+  exact ⟨fun x => by constructor <;> intro <;> linarith, fun ⟨x, a, b⟩ => by linarith, fun a => ⟨h, a, by linarith⟩⟩
 
 /-- Primer 3, obrazci: enačba je urejena, iz `m = n M` sledi `n = m / M`, masa topljenca je `w · m_r`.
 trditev: KEM-TEK-OS/kisline-baze-in-soli-v-nalogah#primer3-obrazci

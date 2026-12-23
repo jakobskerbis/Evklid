@@ -1,14 +1,13 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini.md
-sha256: cf8be57e4c914f621a223ad0debe7ea8b2d9e1a6b21ed14066fd3ce87ed380ac
+sha256: d6816df1bdad6e32cfa6add6904e5ab967f66d035f850273fc53829fc6b20b53
 Model: količine so realna števila v osnovnih enotah SI (m, s, m/s, m/s²); koti v radianih, stopinje `st x` = x·π/180.
 `Met u w g x y vx vy`: gibanje v ravnini brez zračnega upora: hitrost je odvod lege, vodoravni pospešek 0, navpični −g (os y
 navzgor), začetna hitrost (u, w), začetna lega (0, 0). Obrazci za x, y, v so iz tega izpeljani. `MetKot v α g …` je tak met z začetno
-hitrostjo v pod kotom α. Višina H je največja vrednost y, čas leta čas t > 0 s pristankom na dani višini. Zaokrožene vrednosti (tudi kjer
-lekcija piše »=«) so dokazane z mejami na zapisana mesta.
+hitrostjo v pod kotom α. Višina H je največja vrednost y, čas leta čas t > 0 s pristankom na dani višini. Zaokrožene vrednosti so dokazane z mejami
+na zapisana mesta.
 Ni v Leanu: da je najugodnejši kot pri metu z višine manjši od 45° (samo zapisano v kvizu), zračni upor, primerjava z opazovalcem na
-peronu, cev in košarka, odčitavanje z grafov, napotki, risbe in simulacija. Pri Primeru 3 je t₁ = 0,445 s dobljen iz zaokroženega
-sin 25,9° = 0,437; natančna vrednost je 0,4445 s (dokazano: odstopanje < 0,001 s).
+peronu, cev in košarka, odčitavanje z grafov, napotki, risbe in simulacija.
 -/
 module
 
@@ -194,7 +193,7 @@ theorem vrh_t (w g : ℝ) (hg : 0 < g) : (fun t => w + -g * t) (w / g) = 0 := ((
 
 /-- Uvod: odrinjeno zrno (poljubna vodoravna hitrost u) in spuščeno zrno (u = 0) z mize 0,80 m padeta ob istem času √(2·0,80/9,81).
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#uvod-hkrati
-besedilo: »obe padeta po približno $0{,}40\,\mathrm{s}$. Odrinjeno zrno sicer prepotuje daljšo pot, a navzdol pada natanko tako kot spuščeno. Vodoravno gibanje ne vpliva na padanje.« -/
+besedilo: »obe padeta po približno $0{,}40\,\mathrm{s}$« -/
 theorem uvod_hkrati (u t s : ℝ) (x y vx vy x' y' vx' vy' : ℝ → ℝ) (h : Met u 0 9.81 x y vx vy) (h' : Met 0 0 9.81 x' y' vx' vy')
     (ht : 0 < t) (hs : 0 < s) (e : 0.80 + y t = 0) (e' : 0.80 + y' s = 0) :
     t = s ∧ |t - 0.40| < 0.005 ∧ ∀ r, y r = y' r := by
@@ -570,7 +569,7 @@ theorem grah : 0.4038 < √(2 * 0.80 / 9.81) ∧ √(2 * 0.80 / 9.81) < 0.4039 :
 
 /-- Primer 1, korak 1: čas padanja je enak kot pri spuščenem zrnu (vsak u), na tisočinko 0,404 s.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer1-cas
-besedilo: »$t = \sqrt{\dfrac{2 \cdot 0{,}80}{9{,}81}} = 0{,}404$, torej $0{,}404\,\mathrm{s}$.« -/
+besedilo: »$t = \sqrt{\dfrac{2 \cdot 0{,}80}{9{,}81}} \approx 0{,}404$, torej $0{,}404\,\mathrm{s}$.« -/
 theorem primer1_cas (u t : ℝ) (x y vx vy : ℝ → ℝ) (H : Met u 0 9.81 x y vx vy) (ht : 0 < t) (e : 0.80 + y t = 0) :
     t = √(2 * 0.80 / 9.81) ∧ |t - 0.404| < 0.0005 := by
   have k := (vodoravni (by norm_num) (by norm_num) H ht).1 e
@@ -617,7 +616,7 @@ example := primer2_obrazci 1 _ 10 _ _ _ _ _ (by norm_num) (zgled _ _ 10) (zgled_
 
 /-- Primer 2, korak 1: cos 60° natančno, sin 60° na tisočinko, v₀y na stotinko.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer2-komponenti
-besedilo: »Ker je $\cos 60^\circ = 0{,}5$ in $\sin 60^\circ = 0{,}866$: $v_{0x} = 3{,}0 \cdot 0{,}5 = 1{,}5$ in $v_{0y} = 3{,}0 \cdot 0{,}866 = 2{,}60$ (v $\mathrm{m/s}$).« -/
+besedilo: »Ker je $\cos 60^\circ = 0{,}5$ in $\sin 60^\circ \approx 0{,}866$: $v_{0x} = 3{,}0 \cdot 0{,}5 = 1{,}5$ in $v_{0y} = 3{,}0 \cdot 0{,}866 \approx 2{,}60$ (v $\mathrm{m/s}$).« -/
 theorem primer2_komponenti : cos (st 60) = 0.5 ∧ |sin (st 60) - 0.866| < 0.0005 ∧ 3.0 * cos (st 60) = 1.5 ∧
     |(3.0 * 0.866 : ℝ) - 2.60| < 0.005 ∧ |3.0 * sin (st 60) - 2.60| < 0.005 := by
   have k := koren3
@@ -626,7 +625,7 @@ theorem primer2_komponenti : cos (st 60) = 0.5 ∧ |sin (st 60) - 0.866| < 0.000
 
 /-- Primer 2, korak 2.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer2-cas
-besedilo: »Navpično je to navpični met z $v_{0y}$: $t_v = \dfrac{2{,}60}{9{,}81} = 0{,}265$, torej $0{,}265\,\mathrm{s}$ do vrha.« -/
+besedilo: »Navpično je to navpični met z $v_{0y}$: $t_v = \dfrac{2{,}60}{9{,}81} \approx 0{,}265$, torej $0{,}265\,\mathrm{s}$ do vrha.« -/
 theorem primer2_cas (x y vx vy : ℝ → ℝ) (H : MetKot 3.0 (st 60) 9.81 x y vx vy) (t : ℝ) (h : vy t = 0) :
     t = 3.0 * sin (st 60) / 9.81 ∧ |(2.60 / 9.81 : ℝ) - 0.265| < 0.0005 ∧ |t - 0.265| < 0.0005 := by
   have k := koren3
@@ -644,7 +643,7 @@ theorem p2_visina {x y vx vy : ℝ → ℝ} (H : MetKot 3.0 (st 60) 9.81 x y vx 
 
 /-- Primer 2, korak 3: h je največja višina nad roko.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer2-visina
-besedilo: »Višina: $H = \dfrac{2{,}60^2}{2 \cdot 9{,}81} = 0{,}34$, torej $0{,}34\,\mathrm{m}$ nad roko.« -/
+besedilo: »Višina: $H = \dfrac{2{,}60^2}{2 \cdot 9{,}81} \approx 0{,}34$, torej $0{,}34\,\mathrm{m}$ nad roko.« -/
 theorem primer2_visina (x y vx vy : ℝ → ℝ) (H : MetKot 3.0 (st 60) 9.81 x y vx vy) (h : ℝ) (hh : IsGreatest (Set.range y) h) :
     |(2.60 ^ 2 / (2 * 9.81) : ℝ) - 0.34| < 0.005 ∧ |h - 0.34| < 0.005 := ⟨by rw [abs_lt]; norm_num, p2_visina H h hh⟩
 
@@ -662,7 +661,7 @@ theorem p2_domet {x y vx vy : ℝ → ℝ} (H : MetKot 3.0 (st 60) 9.81 x y vx v
 
 /-- Primer 2, korak 4.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer2-domet
-besedilo: »je $\sin 2\alpha = \sin 120^\circ = 0{,}866$: $D = \dfrac{3{,}0^2 \cdot 0{,}866}{9{,}81} = 0{,}79$, torej $0{,}79\,\mathrm{m}$.« -/
+besedilo: »je $\sin 2\alpha = \sin 120^\circ \approx 0{,}866$: $D = \dfrac{3{,}0^2 \cdot 0{,}866}{9{,}81} \approx 0{,}79$, torej $0{,}79\,\mathrm{m}$.« -/
 theorem primer2_domet (x y vx vy : ℝ → ℝ) (H : MetKot 3.0 (st 60) 9.81 x y vx vy) (t : ℝ) (ht : 0 < t) (e : y t = 0) :
     sin (2 * st 60) = sin (st 120) ∧ |sin (st 120) - 0.866| < 0.0005 ∧ x t = 3.0 ^ 2 * sin (st 120) / 9.81 ∧
       |(3.0 ^ 2 * 0.866 / 9.81 : ℝ) - 0.79| < 0.005 ∧ |x t - 0.79| < 0.005 := by
@@ -805,7 +804,7 @@ theorem p3_dve {a b : ℝ} (ha0 : 0 < a) (ha1 : a < π / 4) (ha : sin (2 * a) = 
 /-- sin in cos nizkega kota.
 pomozno -/
 theorem p3_sc {a : ℝ} (h0 : 0 < a) (h1 : a < π / 4) (h : sin (2 * a) = 2.0 * 9.81 / 5.0 ^ 2) :
-    0.4358 < sin a ∧ sin a < 0.4362 ∧ 0.8998 < cos a ∧ cos a < 0.90005 := by
+    0.4358 < sin a ∧ sin a < 0.43605 ∧ 0.8998 < cos a ∧ cos a < 0.90005 := by
   have hp := pi_pos
   have hs : 0 < sin a := sin_pos_of_pos_of_lt_pi h0 (by linarith)
   have hc : 0 < cos a := cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
@@ -820,14 +819,14 @@ theorem p3_sc {a : ℝ} (h0 : 0 < a) (h1 : a < π / 4) (h : sin (2 * a) = 2.0 * 
   have e2 : (c + s) ^ 2 = 1.7848 := by nlinarith
   have e3 : (c - s) ^ 2 = 0.2152 := by nlinarith
   have u1 : 1.3359 < c + s := by by_contra hh; nlinarith
-  have u2 : c + s < 1.336 := by by_contra hh; nlinarith
-  have w1 : 0.4638 < c - s := by by_contra hh; nlinarith
+  have u2 : c + s < 1.33597 := by by_contra hh; nlinarith
+  have w1 : 0.46389 < c - s := by by_contra hh; nlinarith
   have w2 : c - s < 0.464 := by by_contra hh; nlinarith
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- Primer 3, korak 1: met s 5,0 m/s, ki pristane 2,0 m stran na višini roke.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer3-sinus
-besedilo: »Tokrat je neznanka kot, zato formulo za domet obrnemo: $\sin 2\alpha = \dfrac{2{,}0 \cdot 9{,}81}{5{,}0^2} = 0{,}785$.« -/
+besedilo: »Tokrat je neznanka kot, zato formulo za domet obrnemo: $\sin 2\alpha = \dfrac{2{,}0 \cdot 9{,}81}{5{,}0^2} \approx 0{,}785$.« -/
 theorem primer3_sinus (a t : ℝ) (x y vx vy : ℝ → ℝ) (H : MetKot 5.0 a 9.81 x y vx vy) (ht : 0 < t) (e : y t = 0) (hD : x t = 2.0) :
     sin (2 * a) = 2.0 * 9.81 / 5.0 ^ 2 ∧ |sin (2 * a) - 0.785| < 0.0005 := by
   have k := p3_sin H ht e hD
@@ -846,7 +845,7 @@ example : True := by
 
 /-- Primer 3, korak 2: ker je 0,785 < 1, kot obstaja; nizki kot (α₁ < 45°) je na desetinko stopinje 25,9°, dvojni 51,7°.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer3-nizki
-besedilo: »Ker je $0{,}785 < 1$, je met mogoč. Računalo (nastavljeno na stopinje) da $2\alpha_1 = 51{,}7^\circ$, torej $\alpha_1 = 25{,}9^\circ$.« -/
+besedilo: »Ker je $0{,}785 < 1$, je met mogoč. Računalo (nastavljeno na stopinje) da $2\alpha_1 \approx 51{,}7^\circ$, torej $\alpha_1 \approx 25{,}9^\circ$.« -/
 theorem primer3_nizki : (2.0 * 9.81 / 5.0 ^ 2 : ℝ) < 1 ∧ (∃ a, 0 < a ∧ a < π / 4 ∧ sin (2 * a) = 2.0 * 9.81 / 5.0 ^ 2) ∧
     ∀ a, 0 < a → a < π / 4 → sin (2 * a) = 2.0 * 9.81 / 5.0 ^ 2 → |2 * a - st 51.7| < st 0.05 ∧ |a - st 25.9| ≤ st 0.05 := by
   refine ⟨by norm_num, p3_kot, fun a h0 h1 h => ?_⟩
@@ -883,14 +882,32 @@ theorem kot259 : 0.4365 < sin (st 25.9) ∧ sin (st 25.9) < 0.4371 ∧ 0.89951 <
   have s2 : s < 0.0715 := by linarith
   refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [k.1, k.2]
 
-/-- Primer 3, korak 3: sin 25,9° na tisočinko; račun z zaokroženim sinusom da 0,445 s, natančni čas nizkega meta je od tega oddaljen manj kot 0,001 s.
+/-- Meje za sin 25,85°.
+pomozno -/
+theorem kot2585 : 0.4359 < sin (st 25.85) ∧ sin (st 25.85) < 0.4361 := by
+  have p1 := pi_gt_d6; have p2 := pi_lt_d6
+  have k := koren3
+  obtain ⟨d, hd⟩ : ∃ d, d = 83 / 20 * π / 180 := ⟨_, rfl⟩
+  have m := majhen d 0.07243 0.072432 (by norm_num) (by linarith) (by linarith) (by norm_num)
+  norm_num at m
+  rw [show st 25.85 = st 30 - d by rw [hd]; unfold st; norm_num; ring, sin_sub, sin30, cos30]
+  generalize cos d = c at *
+  generalize sin d = s at *
+  obtain ⟨m1, m2, m3, m4⟩ := m
+  have c1 : 0.99736 < c := by linarith
+  have c2 : c < 0.99739 := by linarith
+  have s1 : 0.07235 < s := by linarith
+  have s2 : s < 0.07238 := by linarith
+  constructor <;> nlinarith [k.1, k.2]
+
+/-- Primer 3, korak 3: sin 25,85° na tisočinko; račun z zaokroženim sinusom in natančni čas nizkega meta sta oba 0,444 s na tisočinko.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer3-cas
-besedilo: »Čas leta pri tem kotu: $\sin 25{,}9^\circ = 0{,}437$, zato $t_1 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}437}{9{,}81} = 0{,}445$, torej $0{,}445\,\mathrm{s}$.« -/
-theorem primer3_cas : |sin (st 25.9) - 0.437| < 0.0005 ∧ |(2 * 5.0 * 0.437 / 9.81 : ℝ) - 0.445| < 0.0005 ∧
+besedilo: »Čas leta računamo z nezaokroženim kotom: $\sin 25{,}85^\circ \approx 0{,}436$, zato $t_1 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}436}{9{,}81} \approx 0{,}444$, torej $0{,}444\,\mathrm{s}$.« -/
+theorem primer3_cas : |sin (st 25.85) - 0.436| < 0.0005 ∧ |(2 * 5.0 * 0.436 / 9.81 : ℝ) - 0.444| < 0.0005 ∧
     ∀ (a t : ℝ) (x y vx vy : ℝ → ℝ), 0 < a → a < π / 4 → MetKot 5.0 a 9.81 x y vx vy → 0 < t → y t = 0 → x t = 2.0 →
-      t = 2 * 5.0 * sin a / 9.81 ∧ |t - 0.445| < 0.001 := by
-  have k := kot259
-  refine ⟨by rw [abs_lt]; constructor <;> linarith [k.1, k.2.1], by rw [abs_lt]; norm_num, fun a t x y vx vy h0 h1 H ht e hD => ?_⟩
+      t = 2 * 5.0 * sin a / 9.81 ∧ |t - 0.444| < 0.0005 := by
+  have k := kot2585
+  refine ⟨by rw [abs_lt]; constructor <;> linarith [k.1, k.2], by rw [abs_lt]; norm_num, fun a t x y vx vy h0 h1 H ht e hD => ?_⟩
   have m := p3_sc h0 h1 (p3_sin H ht e hD)
   have d := (domet (by norm_num) H t ht e).1
   refine ⟨d, ?_⟩
@@ -903,7 +920,7 @@ example := primer3_cas.2.2 (arcsin (2.0 * 9.81 / 5.0 ^ 2) / 2) (2 * 5.0 * sin (a
 /-- Primer 3, drugi kot: b je druga rešitev (45° < b < 90°) za isti cilj; kota se seštejeta v 90°, visoki met traja približno dvakrat dlje in
 se dvigne dober meter.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#primer3-visoki
-besedilo: »$2\alpha_2 = 180^\circ - 51{,}7^\circ = 128{,}3^\circ$, torej $\alpha_2 = 64{,}1^\circ$; kota se res seštejeta v $90^\circ$. Ker je $\sin 64{,}1^\circ = 0{,}900$, je $t_2 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}900}{9{,}81} = 0{,}917$, torej $0{,}917\,\mathrm{s}$, dvakrat dlje. Visok met bi se dvignil za $H = \dfrac{5{,}0^2 \cdot 0{,}900^2}{2 \cdot 9{,}81} = 1{,}03$, torej dober meter« -/
+besedilo: »$2\alpha_2 = 180^\circ - 51{,}7^\circ = 128{,}3^\circ$, torej $\alpha_2 \approx 64{,}1^\circ$; kota se res seštejeta v $90^\circ$. Ker je $\sin 64{,}1^\circ \approx 0{,}900$, je $t_2 = \dfrac{2 \cdot 5{,}0 \cdot 0{,}900}{9{,}81} \approx 0{,}917$, torej $0{,}917\,\mathrm{s}$, dvakrat dlje. Visok met bi se dvignil za $H = \dfrac{5{,}0^2 \cdot 0{,}900^2}{2 \cdot 9{,}81} \approx 1{,}03$, torej dober meter« -/
 theorem primer3_visoki : (180 - 51.7 : ℝ) = 128.3 ∧ |sin (st 64.1) - 0.900| < 0.0005 ∧ |(2 * 5.0 * 0.900 / 9.81 : ℝ) - 0.917| < 0.0005 ∧
     |(5.0 ^ 2 * 0.900 ^ 2 / (2 * 9.81) : ℝ) - 1.03| < 0.005 ∧
     ∀ (a b t s h : ℝ) (x y vx vy x' y' vx' vy' : ℝ → ℝ), 0 < a → a < π / 4 → π / 4 < b → b < π / 2 → MetKot 5.0 a 9.81 x y vx vy →
@@ -1158,7 +1175,7 @@ example := kviz_oliva_koren 1 _ _ _ _ _ _ oliva_zgled.1 (zgled 1 _ 9.81) oliva_z
 
 /-- Vprašanje o olivi, odgovor: T čas do vrha, t čas do pristanka na isti višini.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#kviz-oliva
-besedilo: »Čas do vrha je $\sqrt{\dfrac{2 \cdot 0{,}45}{9{,}81}} = 0{,}303$, torej $0{,}30\,\mathrm{s}$, ves let pa dvakrat toliko, $0{,}61\,\mathrm{s}$.« -/
+besedilo: »Čas do vrha je $\sqrt{\dfrac{2 \cdot 0{,}45}{9{,}81}} \approx 0{,}303$, torej $0{,}30\,\mathrm{s}$, ves let pa dvakrat toliko, $0{,}61\,\mathrm{s}$.« -/
 theorem kviz_oliva (u w T t : ℝ) (x y vx vy : ℝ → ℝ) (hw : 0 < w) (h : Met u w 9.81 x y vx vy) (hH : IsGreatest (Set.range y) 0.45)
     (hT : vy T = 0) (ht : 0 < t) (e : y t = 0) :
     T = √(2 * 0.45 / 9.81) ∧ |T - 0.303| < 0.0005 ∧ |T - 0.30| < 0.005 ∧ t = 2 * T ∧ |t - 0.61| < 0.005 := by
@@ -1186,7 +1203,7 @@ example := kviz_sladkor_dlje _ _ _ _ _ (zgled _ _ 9.81) (pad_t (2.0 * cos (st 30
 
 /-- Vprašanje o sladkorju, odgovor: čas je edina pozitivna rešitev enačbe; 0,35 m da obrazec za domet, ki tu ne velja.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#kviz-sladkor
-besedilo: »Čas leta dobiš iz $0 = 0{,}90 + 1{,}0\,t - 4{,}905\,t^2$: $t = 0{,}542\,\mathrm{s}$. Nato $x = 1{,}73 \cdot 0{,}542 = 0{,}94$, torej kocka pade $0{,}94\,\mathrm{m}$ od pulta, ne $0{,}35\,\mathrm{m}$.« -/
+besedilo: »Čas leta dobiš iz $0 = 0{,}90 + 1{,}0\,t - 4{,}905\,t^2$: $t \approx 0{,}542\,\mathrm{s}$. Nato $x = 1{,}73 \cdot 0{,}542 \approx 0{,}94$, torej kocka pade $0{,}94\,\mathrm{m}$ od pulta, ne $0{,}35\,\mathrm{m}$.« -/
 theorem kviz_sladkor (x y vx vy : ℝ → ℝ) (t : ℝ) (H : MetKot 2.0 (st 30) 9.81 x y vx vy) (ht : 0 < t) :
     (0.90 + y t = 0 ↔ 0 = 0.90 + 1.0 * t - 4.905 * t ^ 2) ∧ (0.90 + y t = 0 → |t - 0.542| < 0.0005 ∧ |x t - 0.94| < 0.005 ∧ |x t - 0.35| > 0.5) ∧
       |(1.73 * 0.542 : ℝ) - 0.94| < 0.005 ∧ |2.0 ^ 2 * sin (st 60) / 9.81 - 0.35| < 0.005 := by
@@ -1209,7 +1226,7 @@ example := (kviz_sladkor _ _ _ _ _ (zgled _ _ 9.81) (pad_t (2.0 * cos (st 30)) (
 
 /-- Vprašanje o vrstnem redu: čas leta raste s kotom do 90°; 15° in 75° imata enak domet, razmerje časov pa je med 3,7 in 4.
 trditev: FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini#kviz-koti
-besedilo: »Čas leta je $t_l = \dfrac{2 v_0 \sin\alpha}{g}$ in raste s $\sin\alpha$, torej s kotom. Kroglici pod $15^\circ$ in $75^\circ$ padeta enako daleč, a druga je v zraku skoraj štirikrat dlje.« -/
+besedilo: »Čas leta je $t_l = \dfrac{2 v_0 \sin\alpha}{g}$ in raste s $\sin\alpha$, torej s kotom (do $90^\circ$). Kroglici pod $15^\circ$ in $75^\circ$ padeta enako daleč, a druga je v zraku skoraj štirikrat dlje.« -/
 theorem kviz_koti (v g : ℝ) (hv : 0 < v) (hg : 0 < g) : (∀ (a t : ℝ) (x y vx vy : ℝ → ℝ), MetKot v a g x y vx vy → 0 < t → y t = 0 → t = 2 * v * sin a / g) ∧
     (∀ a b, 0 ≤ a → a < b → b ≤ π / 2 → 2 * v * sin a / g < 2 * v * sin b / g) ∧
     v ^ 2 * sin (2 * st 15) / g = v ^ 2 * sin (2 * st 75) / g ∧ 3.7 < (2 * v * sin (st 75) / g) / (2 * v * sin (st 15) / g) ∧

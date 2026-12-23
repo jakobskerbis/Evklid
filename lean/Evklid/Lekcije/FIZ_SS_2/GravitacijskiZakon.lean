@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-2/gravitacijski-zakon.md
-sha256: 38272c5d981b92e4b78269035d04cd52876045533f73b8ceb3aa07bf2bcdbdeb
+sha256: dbbb9dac3b9a8564eadca2505f089af3ead49332ce37f80a09b6a0b37420a29e
 Model: količine so realna števila v osnovnih enotah SI (enote izpuščene), legi teles sta vektorja v evklidskem prostoru ℝ³,
 razdalja r je med središčema. Zakoni v predpostavkah: gravitacijski zakon `Fg G m₁ m₂ r` = G·m₁m₂/r² (v `zakon` je njegova oblika
 izpeljana iz sorazmernosti z maso, 3. Newtonovega zakona in obratnega kvadrata razdalje), 2. Newtonov zakon F = ma, centripetalni pospešek v²/r.
@@ -171,7 +171,7 @@ theorem jabolko : |tp (G0 * MZ) (1 * RZ) - 9.81| < 0.005 := by rw [abs_lt]; norm
 trditev: FIZ-SS-2/gravitacijski-zakon#luna-pospesek
 besedilo: »| Luna | $60\,R_Z$ | $0{,}00272\,\mathrm{m/s^2}$ |« -/
 theorem luna_pospesek (v a : ℝ) (hv : v = 2 * π * (384000 * 1000) / (27.3 * 86400)) (ha : a = v ^ 2 / (384000 * 1000)) :
-    |a - 0.00272| < 0.00001 ∧ |384000 * 1000 / RZ - 60| < 0.5 := by
+    |a - 0.00272| < 0.000005 ∧ |384000 * 1000 / RZ - 60| < 0.5 := by
   refine ⟨?_, luna_razdalja⟩
   obtain ⟨h1, h2, h3, h4⟩ := pi_meji
   have e : a = 4 * π ^ 2 * (384000 * 1000) / (27.3 * 86400) ^ 2 := by rw [ha, hv]; ring
@@ -267,7 +267,7 @@ example := cetrtina (G := 1) (M := 1) (m := 1) (by norm_num)
 
 /-- Razlaga, graf: g = 9,81/x² za x-kratnik polmera; pada, a ni nikoli 0.
 trditev: FIZ-SS-2/gravitacijski-zakon#graf-g
-besedilo: »Opazi: pri $r = 2\,R_Z$ je $g = 2{,}45\,\mathrm{m/s^2}$, četrtina vrednosti na tleh, pri $3\,R_Z$ pa le še devetina, $1{,}09\,\mathrm{m/s^2}$. Krivulja se hitro položi, a nikoli ne pade na nič.« -/
+besedilo: »Opazi: pri $r = 2\,R_Z$ je $g \approx 2{,}45\,\mathrm{m/s^2}$, četrtina vrednosti na tleh, pri $3\,R_Z$ pa le še devetina, približno $1{,}09\,\mathrm{m/s^2}$. Krivulja se hitro položi, a nikoli ne pade na nič.« -/
 theorem graf_g : |(9.81 / 2 ^ 2 : ℝ) - 2.45| < 0.005 ∧ |(9.81 / 3 ^ 2 : ℝ) - 1.09| < 0.005 ∧
     (∀ GM r, tp GM (2 * r) = tp GM r / 4) ∧ (∀ GM r, tp GM (3 * r) = tp GM r / 9) ∧
     (∀ x y : ℝ, 0 < x → x < y → 9.81 / y ^ 2 < 9.81 / x ^ 2) ∧ ∀ x : ℝ, 0 < x → 9.81 / x ^ 2 ≠ 0 := by
@@ -367,7 +367,7 @@ example := kepler_razmerje (m := 1) (m' := 2) (by norm_num) (by norm_num) (by no
 
 /-- Graf hitrosti: ISS (6790 km) in GEO (42 200 km); t₀ = konst·r^{3/2}.
 trditev: FIZ-SS-2/gravitacijski-zakon#iss-geo
-besedilo: »hitrost pada, obhodni čas pa raste mnogo hitreje, od približno $1{,}5\,\mathrm{h}$ do $24\,\mathrm{h}$. Polmer se poveča približno $6$-krat, obhodni čas pa $16$-krat, ker $t_0$ raste z $r^{3/2}$.« -/
+besedilo: »hitrost pada, obhodni čas pa raste mnogo hitreje, od približno $1{,}5\,\mathrm{h}$ do $24\,\mathrm{h}$. Polmer se poveča približno $6$-krat, obhodni čas pa približno $16$-krat, ker $t_0$ raste z $r^{3/2}$.« -/
 theorem iss_geo : hk GMZ (42.2 * 10 ^ 6) < hk GMZ (6.79 * 10 ^ 6) ∧ |cas (6.79 * 10 ^ 6) (hk GMZ (6.79 * 10 ^ 6)) / 3600 - 1.5| < 0.05 ∧
     |cas (42.2 * 10 ^ 6) (hk GMZ (42.2 * 10 ^ 6)) / 3600 - 24| < 0.5 ∧ |(42.2 / 6.79 : ℝ) - 6| < 0.5 ∧ (24 / 1.5 : ℝ) = 16 ∧
     |cas (42.2 * 10 ^ 6) (hk GMZ (42.2 * 10 ^ 6)) / cas (6.79 * 10 ^ 6) (hk GMZ (6.79 * 10 ^ 6)) - 16| < 1 ∧

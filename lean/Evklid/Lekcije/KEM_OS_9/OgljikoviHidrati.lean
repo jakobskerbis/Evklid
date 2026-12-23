@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/ogljikovi-hidrati.md
-sha256: adbbf5fecc9763c6262e512fd5ae981943f1dfa532cb195ed327d1573b3208e3
+sha256: 8bae4f5eb3999f4c1b30d2f905f98f3de905451ec214ef31c0b468864e20fc89
 Model: formula snovi je preslikava elementov v število atomov, molska masa `M` (g/mol) je vsota relativnih atomskih mas C 12, H 1, O 16;
 enačba je urejena, ko ima vsak element na obeh straneh enako atomov. Veriga iz n glukoz (`veriga n`) ima atome n glukoz brez n − 1 molekul vode
 (ena na vez med sosednjima členoma). Mase so v g, množine v mol; pri hidrolizi iz množine n členov C₆H₁₀O₅ nastane množina n glukoze. Formuli
@@ -337,7 +337,7 @@ example := p4_razmerje 1 1 1 (by norm_num [masa, mclen]) (hidroliza_ok 1)
 
 /-- Primer 4, rešitev: natanko 30 g; vmesni vrednosti sta zaokroženi (27/162 je 1/6, ne natanko 0,1667).
 trditev: KEM-OS-9/ogljikovi-hidrati#p4-resitev
-besedilo: »$m = 30\,\text{g}$ glukoze, saj je $\dfrac{27}{162} = 0{,}1667\,\text{mol}$ in $0{,}1667 \cdot 180 \approx 30$.« -/
+besedilo: »$m = 30\,\text{g}$ glukoze, saj je $\dfrac{27}{162} \approx 0{,}1667\,\text{mol}$ in $0{,}1667 \cdot 180 \approx 30$.« -/
 theorem p4_resitev (n v g m : ℝ) (h₀ : masa [(n, clen)] = 27) (h : Ohranitev [(n, clen), (v, H2O)] [(g, glukoza)])
     (hm : m = masa [(g, glukoza)]) : m = 30 ∧ |(27 / 162 : ℝ) - 0.1667| < 0.00005 ∧ |(0.1667 * 180 : ℝ) - 30| < 0.05 := by
   refine ⟨by rw [masa_glukoze 27 n v g m h₀ h hm]; norm_num, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num

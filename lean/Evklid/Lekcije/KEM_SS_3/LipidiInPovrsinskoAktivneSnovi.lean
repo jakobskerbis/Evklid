@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi.md
-sha256: 06cf7f02b122c8a5290147c4353e4ffc92da230200c0e16a3348587ae5ed069e
+sha256: d79fb5d0ea08b6db68e60f883fefaec174d5d1222b65798b12918380f302cb2a
 Model: delec je preslikava elementov v število atomov (z nabojem `q`; R je ostanek verige); enačba je urejena, če ohranja atome in naboj; pike pri radikalih (nesparjeni elektroni) niso
 štete. Steroidni skelet so štirje obroči kot množice oštevilčenih ogljikov (običajno steroidno številčenje 1–17). Dvojna vez v verigi pomeni dva vodika manj. Mase so v g, množine v mol,
-prostornine v L, molske mase (podatki lekcije) v g/mol; enote so izpuščene. Znak ≈ in zaokroženi zapis z »=« pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta.
+prostornine v L, molske mase (podatki lekcije) v g/mol; enote so izpuščene. Znak ≈ in zaokroženi zapisi pomenita odstopanje, manjše od polovice zadnjega zapisanega mesta.
 Ni v Leanu: da reakcije potečejo, topnost, umiljivost posameznih lipidov, tališča, micele in površinska napetost, žarkost in njena hitrost, vitamini, pH, biorazgradljivost, trda voda pri
 detergentih, laboratorijski postopek, risbe, zgodbe, simulacija in vprašanja.
 -/
@@ -213,7 +213,7 @@ example := p1_formula 1 3 1 3 1 1 one_ne_zero (by norm_num) (by intro e; cases e
 
 /-- Množina tristearina.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p1-mnozina
-besedilo: »$$n_\mathrm{M} = \frac{10{,}0}{891{,}5} = 0{,}01122$$« -/
+besedilo: »$$n_\mathrm{M} = \frac{10{,}0}{891{,}5} \approx 0{,}01122$$« -/
 theorem p1_mnozina (n : ℝ) (h1 : n * 891.5 = 10.0) :
     n = 10.0 / 891.5 ∧ |n - 0.01122| < 0.000005 := by
   try norm_num [abs_lt] at h1
@@ -232,7 +232,7 @@ theorem p1_naoh :
 
 /-- Masa NaOH.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p1-masa-naoh
-besedilo: »Masa: $0{,}03366 \cdot 40{,}0 = 1{,}346$, torej $m_\mathrm{NaOH} = 1{,}346\,\mathrm{g}$.« -/
+besedilo: »Masa: $0{,}03366 \cdot 40{,}0 \approx 1{,}346$, torej $m_\mathrm{NaOH} \approx 1{,}346\,\mathrm{g}$.« -/
 theorem p1_masa_naoh :
     |(0.03366 * 40.0 : ℝ) - 1.346| < 0.0005 := by
   norm_num [abs_lt]
@@ -304,9 +304,11 @@ theorem p2_masa :
 /-- Masa mila v oborini iz podatkov naloge.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p2-odgovor
 besedilo: »z milom pri vsakem pranju $18{,}4\,\mathrm{g}$ mila konča v sivi oborini« -/
-theorem p2_odgovor :
-    |(2 * (0.0025 * 12) * 306.5 : ℝ) - 18.4| < 0.05 := by
+theorem p2_odgovor (nCa nS m : ℝ) (h1 : nCa = 0.0025 * 12) (h2 : nS = 2 * nCa) (h3 : m = nS * 306.5) : |m - 18.4| < 0.05 := by
+  subst h1 h2 h3
   norm_num [abs_lt]
+
+example := p2_odgovor _ _ _ rfl rfl rfl
 
 /-- Pri n_O ≠ 0 je n_Br = k·n_O enakovredno k = n_Br/n_O.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p3-formula
@@ -317,7 +319,7 @@ example := p3_formula 6 6 1 one_ne_zero
 
 /-- Množina olja.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p3-olje
-besedilo: »$$n_\mathrm{O} = \frac{5{,}00}{879{,}4} = 0{,}005686$$« -/
+besedilo: »$$n_\mathrm{O} = \frac{5{,}00}{879{,}4} \approx 0{,}005686$$« -/
 theorem p3_olje (n : ℝ) (h1 : n * 879.4 = 5.00) :
     n = 5.00 / 879.4 ∧ |n - 0.005686| < 0.0000005 := by
   try norm_num [abs_lt] at h1
@@ -329,7 +331,7 @@ example := p3_olje (5.00/879.4) (by norm_num [abs_lt])
 
 /-- Množina broma.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p3-brom
-besedilo: »$$n_\mathrm{Br_2} = \frac{5{,}45}{159{,}8} = 0{,}03411$$« -/
+besedilo: »$$n_\mathrm{Br_2} = \frac{5{,}45}{159{,}8} \approx 0{,}03411$$« -/
 theorem p3_brom (n : ℝ) (h1 : n * 159.8 = 5.45) :
     n = 5.45 / 159.8 ∧ |n - 0.03411| < 0.000005 := by
   try norm_num [abs_lt] at h1
@@ -341,7 +343,7 @@ example := p3_brom (5.45/159.8) (by norm_num [abs_lt])
 
 /-- Razmerje množin, tudi brez vmesnega zaokroževanja 6,0.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p3-k
-besedilo: »$$k = \frac{0{,}03411}{0{,}005686} = 6{,}0$$« -/
+besedilo: »$$k = \frac{0{,}03411}{0{,}005686} \approx 6{,}0$$« -/
 theorem p3_k :
     |(0.03411 / 0.005686 : ℝ) - 6.0| < 0.05 ∧ |(5.45 / 159.8 / (5.00 / 879.4) : ℝ) - 6.0| < 0.05 := by
   refine ⟨?_, ?_⟩ <;> norm_num [abs_lt]
@@ -408,8 +410,11 @@ theorem kviz_moli :
 /-- Izguba mila v 8,0 L trde vode.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#kviz-stearat
 besedilo: »$n_\mathrm{Ca} = 0{,}0030 \cdot 8{,}0\,\mathrm{mol} = 0{,}024\,\mathrm{mol}$, $n_\mathrm{S} = 0{,}048\,\mathrm{mol}$, $m = 0{,}048 \cdot 306{,}5\,\mathrm{g} \approx 14{,}7\,\mathrm{g}$.« -/
-theorem kviz_stearat :
-    (0.0030 * 8.0 : ℝ) = 0.024 ∧ (2 * 0.024 : ℝ) = 0.048 ∧ |(0.048 * 306.5 : ℝ) - 14.7| < 0.05 := by
-  refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]
+theorem kviz_stearat (nCa nS m : ℝ) (h1 : nCa = 0.0030 * 8.0) (h2 : nS = 2 * nCa) (h3 : m = nS * 306.5) :
+    nCa = 0.024 ∧ nS = 0.048 ∧ m = 0.048 * 306.5 ∧ |m - 14.7| < 0.05 := by
+  subst h1 h2 h3
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [abs_lt]
+
+example := kviz_stearat _ _ _ rfl rfl rfl
 
 end Evklid.Lekcije.KEM_SS_3.LipidiInPovrsinskoAktivneSnovi

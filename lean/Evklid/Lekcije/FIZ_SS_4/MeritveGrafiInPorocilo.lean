@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/meritve-grafi-in-porocilo.md
-sha256: eae9c1fbd7980d7e332c21c736dda1b057396a4548783fb908c3d41699998099
+sha256: 57004584bf1fc0745bf77983f3c2cdbdcfe8df481450907291673dc100364588
 Model: količine so realna števila v enotah, ki jih navaja vrstica. Absolutna napaka vsote in razlike je največje odstopanje rezultata, ko se merjeni količini neodvisno odmakneta
 za največ Δa in Δb (`AbsNap`). Relativna napaka produkta, količnika in potence je, kot v lekciji (kvadratek v kotu je zanemarljiv), vzeta v prvem redu: `RelNap F a b δa δb d`
 pomeni, da je d največji odvod (pri t = 0) razmerja F/F(a, b), ko se a in b odmakneta za deleža s·δa·t in r·δb·t, |s|, |r| ≤ 1. Nihalo: T = 2π√(l/g) je privzeto. Veljavnost
@@ -270,7 +270,7 @@ example := napaka_g 1 1 (2 * Real.pi) 0 0 one_pos one_pos (by have := Real.pi_po
 /-- Razlaga (premisli): čas prispeva 2,2 %, dolžina 0,5 %; z dvajsetimi nihaji se napaka časa (0,2 s deljeno s številom nihajev) prepolovi in δg pade z 2,7 % na 1,6 %; boljši meter
 prihrani največ 0,5 odstotne točke.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#boljsi-cas
-besedilo: »Čas. Nihajni čas je v formuli na kvadrat, zato prispeva $2 \cdot 1{,}1\,\% = 2{,}2\,\%$, dolžina le $0{,}5\,\%$. Z dvajsetimi nihaji se $\delta_T$ prepolovi in $\delta_g$ pade z $2{,}7\,\%$ na okoli $1{,}6\,\%$. Boljši meter bi prihranil največ pol odstotka.« -/
+besedilo: »Čas. Nihajni čas je v formuli na kvadrat, zato prispeva $2 \cdot 1{,}1\,\% = 2{,}2\,\%$, dolžina le $0{,}5\,\%$. Z dvajsetimi nihaji se $\delta_T$ prepolovi in $\delta_g$ pade z $2{,}7\,\%$ na okoli $1{,}6\,\%$. Boljši meter bi prihranil največ pol odstotne točke.« -/
 theorem boljsi_cas (T : ℝ) (hT : 0 < T) : (2 * 1.1 : ℝ) = 2.2 ∧ 0.2 / 20 / T = 0.2 / 10 / T / 2 ∧ (0.5 + 2 * 1.1 : ℝ) = 2.7 ∧ (0.5 + 2 * (1.1 / 2) : ℝ) = 1.6 ∧
     (∀ p : ℝ, 0 ≤ p → 2.7 - (p + 2 * 1.1) ≤ (0.5 : ℝ)) ∧ RelNap gn 0.8 T (pr 0.5) (pr 1.1) (pr 2.7) := by
   have h := rel_g 0.8 T (pr 0.5) (pr 1.1) (by norm_num) hT.ne' (by norm_num [pr]) (by norm_num [pr])
@@ -406,7 +406,7 @@ theorem primer1_napaka : (0.2 + 0.2 : ℝ) = 0.4 ∧ AbsNap (fun x y => x - y) 1
 
 /-- Primer 1, korak 3: 0,089 (na tisočinko), okoli 9 % (na celo).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer1-relativna
-besedilo: »$$\delta_r = \frac{0{,}4}{4{,}5} = 0{,}089$$« -/
+besedilo: »$$\delta_r = \frac{0{,}4}{4{,}5} \approx 0{,}089$$« -/
 theorem primer1_relativna : |(0.4 / 4.5 : ℝ) - 0.089| < 0.0005 ∧ |0.4 / 4.5 - pr 9| < pr 0.5 := by
   simp only [abs_lt, pr]; norm_num
 
@@ -432,17 +432,17 @@ example := primer2_obrazec 1 1 0 0 0 0 one_pos one_pos le_rfl le_rfl (by simpa u
 
 /-- Primer 2, korak 1: 21,63 (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer2-vrednost
-besedilo: »$$\mathrm{ITM} = \frac{64{,}0}{1{,}72^2} = 21{,}63$$« -/
+besedilo: »$$\mathrm{ITM} = \frac{64{,}0}{1{,}72^2} \approx 21{,}63$$« -/
 theorem primer2_vrednost : |(64.0 / 1.72 ^ 2 : ℝ) - 21.63| < 0.005 := by rw [abs_lt]; norm_num
 
 /-- Primer 2, korak 2: relativna napaka mase (na štiri decimalke).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer2-masa
-besedilo: »$$\delta_m = \frac{0{,}5}{64{,}0} = 0{,}0078$$« -/
+besedilo: »$$\delta_m = \frac{0{,}5}{64{,}0} \approx 0{,}0078$$« -/
 theorem primer2_masa : |(0.5 / 64.0 : ℝ) - 0.0078| < 0.00005 := by rw [abs_lt]; norm_num
 
 /-- Primer 2, korak 2: relativna napaka višine (na štiri decimalke).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer2-visina
-besedilo: »$$\delta_h = \frac{0{,}01}{1{,}72} = 0{,}0058$$« -/
+besedilo: »$$\delta_h = \frac{0{,}01}{1{,}72} \approx 0{,}0058$$« -/
 theorem primer2_visina : |(0.01 / 1.72 : ℝ) - 0.0058| < 0.00005 := by rw [abs_lt]; norm_num
 
 /-- Primer 2, korak 3: višina šteje dvakrat.
@@ -469,7 +469,7 @@ example := primer2_absolutna_vstavi (pr 1.94 * 21.63) (by norm_num [pr])
 
 /-- Primer 2, korak 4: 0,42 (na stotinko), na eno mesto 0,4.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer2-absolutna
-besedilo: »$$\Delta\mathrm{ITM} = 0{,}42$$« -/
+besedilo: »$$\Delta\mathrm{ITM} \approx 0{,}42$$« -/
 theorem primer2_absolutna : |(0.0194 * 21.63 : ℝ) - 0.42| < 0.005 ∧ |(0.0194 * 21.63 : ℝ) - 0.4| < 0.05 := by simp only [abs_lt]; norm_num
 
 /-- Primer 2, odgovor: 21,6 ± 0,4 (na desetinko, brez vmesnega zaokroževanja); prispevek višine 2δh je večji od δm.
@@ -494,12 +494,12 @@ example := primer3_obrazec (4 * Real.pi ^ 2) 1 0 1 0 1 1 1 (by have := Real.pi_p
 
 /-- Primer 3, korak 1: naklon med A in B (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer3-naklon
-besedilo: »$$k = \frac{3{,}82 - 0{,}40}{0{,}95 - 0{,}10} = 4{,}02$$« -/
+besedilo: »$$k = \frac{3{,}82 - 0{,}40}{0{,}95 - 0{,}10} \approx 4{,}02$$« -/
 theorem primer3_naklon : |((3.82 - 0.40) / (0.95 - 0.10) : ℝ) - 4.02| < 0.005 := by rw [abs_lt]; norm_num
 
 /-- Primer 3, korak 2: 4π²/4,02 je 9,82 (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer3-g
-besedilo: »$$g = \frac{4\pi^2}{4{,}02} = 9{,}82$$« -/
+besedilo: »$$g = \frac{4\pi^2}{4{,}02} \approx 9{,}82$$« -/
 theorem primer3_g : |4 * Real.pi ^ 2 / 4.02 - 9.82| < 0.005 := by
   obtain ⟨a, b⟩ := pi_meje
   rw [abs_lt]; constructor
@@ -515,7 +515,7 @@ example := primer3_kvadrat (√(4.02 * 0.50)) (Real.sq_sqrt (by norm_num))
 
 /-- Primer 3, korak 4: pozitivna rešitev T² = 2,01 je √2,01, 1,42 (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer3-cas
-besedilo: »$T = \sqrt{2{,}01} = 1{,}42$ (v s).« -/
+besedilo: »$T = \sqrt{2{,}01} \approx 1{,}42$ (v s).« -/
 theorem primer3_cas (T : ℝ) (hT : 0 ≤ T) : (T ^ 2 = 2.01 ↔ T = √2.01) ∧ |√2.01 - 1.42| < 0.005 := by
   refine ⟨?_, ?_⟩
   · constructor
@@ -529,7 +529,7 @@ example := primer3_cas 1 (by norm_num)
 
 /-- Primer 3, odgovor: g se od 9,81 razlikuje za manj kot 0,02 m/s²; nihajni čas na stotinko.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer3-odgovor
-besedilo: »$g = 9{,}82\,\mathrm{m/s^2}$, kar se dobro ujema s pričakovano vrednostjo; nihalo dolžine $0{,}50\,\mathrm{m}$ ima nihajni čas $1{,}42\,\mathrm{s}$.« -/
+besedilo: »$g \approx 9{,}82\,\mathrm{m/s^2}$, kar se dobro ujema s pričakovano vrednostjo; nihalo dolžine $0{,}50\,\mathrm{m}$ ima nihajni čas $1{,}42\,\mathrm{s}$.« -/
 theorem primer3_odgovor : |4 * Real.pi ^ 2 / 4.02 - 9.82| < 0.005 ∧ |4 * Real.pi ^ 2 / 4.02 - 9.81| < 0.02 ∧ |√(4.02 * 0.50) - 1.42| < 0.005 := by
   have a := primer3_g
   refine ⟨a, ?_, by rw [show (4.02 * 0.50 : ℝ) = 2.01 by norm_num]; exact (primer3_cas 1 (by norm_num)).2⟩
@@ -549,7 +549,7 @@ example := primer4_obrazec 1 (2 * Real.pi) 1 0 0 0 0 one_pos (by have := Real.pi
 
 /-- Primer 4, korak 1: 9,857 (na tisočinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer4-g
-besedilo: »$$g = \frac{4\pi^2 \cdot 0{,}800}{1{,}79^2} = 9{,}857$$« -/
+besedilo: »$$g = \frac{4\pi^2 \cdot 0{,}800}{1{,}79^2} \approx 9{,}857$$« -/
 theorem primer4_g : |4 * Real.pi ^ 2 * 0.800 / 1.79 ^ 2 - 9.857| < 0.0005 := by
   obtain ⟨a, b⟩ := pi_meje
   rw [abs_lt]; constructor
@@ -563,7 +563,7 @@ theorem primer4_dolzina : (0.004 / 0.800 : ℝ) = 0.005 ∧ (0.005 : ℝ) = pr 0
 
 /-- Primer 4, korak 2: 0,0112 (na štiri decimalke), to je 1,12 %.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer4-cas
-besedilo: »$$\delta_T = \frac{0{,}02}{1{,}79} = 0{,}0112$$« -/
+besedilo: »$$\delta_T = \frac{0{,}02}{1{,}79} \approx 0{,}0112$$« -/
 theorem primer4_cas : |(0.02 / 1.79 : ℝ) - 0.0112| < 0.00005 ∧ (0.0112 : ℝ) = pr 1.12 := by rw [abs_lt]; norm_num [pr]
 
 /-- Primer 4 (premisli): vstavljeni relativni napaki.
@@ -582,7 +582,7 @@ theorem primer4_relativna : pr 0.5 + 2 * pr 1.12 = pr 2.74 ∧ |0.004 / 0.800 + 
 
 /-- Primer 4 (premisli): 0,27 (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer4-absolutna
-besedilo: »$$\Delta g = 0{,}0274 \cdot 9{,}857 = 0{,}27$$« -/
+besedilo: »$$\Delta g = 0{,}0274 \cdot 9{,}857 \approx 0{,}27$$« -/
 theorem primer4_absolutna : |(0.0274 * 9.857 : ℝ) - 0.27| < 0.005 := by rw [abs_lt]; norm_num
 
 /-- Primer 4 (premisli): Δg na eno mesto 0,3 in g na desetinko 9,9; vrednost z grafa (9,82) je bližja 9,81 kot 9,857.
@@ -599,7 +599,7 @@ theorem primer4_rezultat : |(0.27 : ℝ) - 0.3| < 0.05 ∧ |(9.857 : ℝ) - 9.9|
 
 /-- Pogosta napaka: odšteti napaki dasta 0, največje odstopanje razlike pa je 0,4 cm in ne 0; pri vsoti in razliki se napaki vedno seštejeta.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#napaka-odstevanje
-besedilo: »»$0{,}2 - 0{,}2 = 0$, rast je točno $4{,}5\,\mathrm{cm}$.« Napake ne vedo, v katero smer odstopajo; v najslabšem primeru se sešteje. Pri vsoti in razliki se absolutni napaki vedno seštejeta.« -/
+besedilo: »»$0{,}2 - 0{,}2 = 0$, rast je točno $4{,}5\,\mathrm{cm}$.« Napake ne vedo, v katero smer odstopajo; v najslabšem primeru se seštejejo. Pri vsoti in razliki se absolutni napaki vedno seštejeta.« -/
 theorem napaka_odstevanje : (0.2 - 0.2 : ℝ) = 0 ∧ ¬ AbsNap (fun x y => x - y) 153.0 148.5 0.2 0.2 0 ∧
     ∀ a b da db : ℝ, 0 ≤ da → 0 ≤ db → AbsNap (fun x y => x + y) a b da db (da + db) ∧ AbsNap (fun x y => x - y) a b da db (da + db) := by
   refine ⟨by norm_num, fun h => ?_, fun a b da db ha hb => ⟨abs_vsota a b da db ha hb, abs_razlika a b da db ha hb⟩⟩
@@ -620,11 +620,12 @@ example := napaka_eksponent 1 1 0 1 one_ne_zero one_ne_zero le_rfl one_pos 2
 /-- Zaokroževanje na desetinko: y je večkratnik 0,1, oddaljen za manj kot 0,05. -/
 def Zaokr (x y : ℝ) : Prop := (∃ k : ℤ, y = k * 0.1) ∧ |x - y| < 0.05
 
-/-- Pogosta napaka: 0,2695 (prva veljavna števka je na desetinkah) se zaokroži na 0,3 in 9,857 na isto decimalno mesto na 9,9; drugih možnosti ni.
+/-- Pogosta napaka: nezaokrožena napaka (0,5 % + 2·0,02/1,79)·9,857 je 0,2696 (na štiri mesta); 0,2696 (prva veljavna števka je na desetinkah) se zaokroži na 0,3 in 9,857 na isto decimalno mesto na 9,9; drugih možnosti ni.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#napaka-mesta
 besedilo: »Napako zaokroži na eno veljavno mesto, rezultat na isto decimalno mesto: $(9{,}9 \pm 0{,}3)\,\mathrm{m/s^2}$.« -/
-theorem napaka_mesta : (0.1 : ℝ) ≤ 0.2695 ∧ (0.2695 : ℝ) < 1 ∧ (∀ y, Zaokr 0.2695 y ↔ y = 0.3) ∧ ∀ y, Zaokr 9.857 y ↔ y = 9.9 := by
-  refine ⟨by norm_num, by norm_num, fun y => ⟨?_, ?_⟩, fun y => ⟨?_, ?_⟩⟩
+theorem napaka_mesta : |(0.005 + 2 * (0.02 / 1.79)) * 9.857 - (0.2696 : ℝ)| < 0.00005 ∧ (0.1 : ℝ) ≤ 0.2696 ∧ (0.2696 : ℝ) < 1 ∧
+    (∀ y, Zaokr 0.2696 y ↔ y = 0.3) ∧ ∀ y, Zaokr 9.857 y ↔ y = 9.9 := by
+  refine ⟨by rw [abs_lt]; norm_num, by norm_num, by norm_num, fun y => ⟨?_, ?_⟩, fun y => ⟨?_, ?_⟩⟩
   · rintro ⟨⟨k, rfl⟩, h⟩
     rw [abs_lt] at h
     have h1 : (2 : ℝ) < k := by linarith [h.2]
@@ -652,7 +653,7 @@ example := povzetek_vsota 1 1 1 1 (by norm_num) (by norm_num)
 
 /-- Povzetek: relativni napaki produkta in količnika (v prvem redu).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#povzetek-produkt
-besedilo: »**Produkt ali količnik**: relativni napaki se seštejeta, $\delta_x = \delta_a + \delta_b$.« -/
+besedilo: »**Produkt ali količnik** (majhne napake): relativni napaki se seštejeta, $\delta_x = \delta_a + \delta_b$.« -/
 theorem povzetek_produkt (a b p q : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hp : 0 ≤ p) (hq : 0 ≤ q) :
     RelNap (fun x y => x * y) a b p q (p + q) ∧ RelNap (fun x y => x / y) a b p q (p + q) := ⟨rel_produkt a b p q ha hb hp hq, rel_kolicnik a b p q ha hb hp hq⟩
 
@@ -660,7 +661,7 @@ example := povzetek_produkt 1 1 0 0 one_ne_zero one_ne_zero le_rfl le_rfl
 
 /-- Povzetek: potenca in nihalo (v prvem redu).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#povzetek-potenca
-besedilo: »**Potenca** $a^n$: relativna napaka je $n\,\delta_a$; za nihalo $\delta_g = \delta_l + 2\,\delta_T$.« -/
+besedilo: »**Potenca** $a^n$ (majhne napake): relativna napaka je $n\,\delta_a$; za nihalo $\delta_g = \delta_l + 2\,\delta_T$.« -/
 theorem povzetek_potenca (n : ℕ) (a l T p q : ℝ) (ha : a ≠ 0) (hl : l ≠ 0) (hT : T ≠ 0) (hp : 0 ≤ p) (hq : 0 ≤ q) :
     RelNap (fun x _ => x ^ n) a 1 p 0 (n * p) ∧ RelNap gn l T p q (p + 2 * q) := ⟨rel_potenca n a p ha hp, rel_g l T p q hl hT hp hq⟩
 
@@ -789,7 +790,7 @@ theorem kviz_obratna : (1 / 4 : ℝ) = 0.25 ∧ 4 * Real.pi ^ 2 / 4 = 4 * Real.p
 
 /-- Kviz 4: naklon natanko 4,0, težni pospešek 9,87 (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#kviz-graf
-besedilo: »$k = \dfrac{3{,}2\,\mathrm{s^2}}{0{,}8\,\mathrm{m}} = 4{,}0\,\mathrm{s^2/m}$, $g = \dfrac{4\pi^2}{4{,}0} = 9{,}87\,\mathrm{m/s^2}$.« -/
+besedilo: »$k = \dfrac{3{,}2\,\mathrm{s^2}}{0{,}8\,\mathrm{m}} = 4{,}0\,\mathrm{s^2/m}$, $g = \dfrac{4\pi^2}{4{,}0} \approx 9{,}87\,\mathrm{m/s^2}$.« -/
 theorem kviz_graf : (3.2 / 0.8 : ℝ) = 4.0 ∧ |4 * Real.pi ^ 2 / 4.0 - 9.87| < 0.005 := by
   refine ⟨by norm_num, ?_⟩
   rw [abs_lt]; constructor <;> norm_num <;> linarith [pi_meje.1, pi_meje.2]

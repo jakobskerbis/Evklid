@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-1/periodni-sistem.md
-sha256: 9bfebde6ff399abdd30e10fc5bd294cfee25d4a9878a7efaab5670ae72f2583b
+sha256: 6134385e237da3a3cd7b3881cbe6779ca3df6ad55504582f4268523fc436acda
 Model: element ima vrstno število Z; `mesto Z` je (perioda, skupina) za Z ≤ 54 po dolžinah period 2, 8, 8, 18, 18, `lupine Z` so zasedene
 lupine nevtralnega atoma ali iona z danim številom elektronov (do 20, polnjenje 2, 8, 8), `valencni g` je pravilo lekcije za glavne
 skupine. `EN` so zaokrožene elektronegativnosti iz tabel lekcije, `dEN a b` = |a − b|. `vez d` je groba razvrstitev po ΔEN: 0 nepolarna,
@@ -241,17 +241,17 @@ besedilo: »Najbolj elektronegativen je fluor (zgoraj desno« -/
 theorem fluor (e : El) : EN e ≤ EN .F ∧ (EN e = EN .F ↔ e = .F) := by
   cases e <;> norm_num [EN]
 
-/-- Pogosta napaka: 1,3 − 3,4 = −2,1 < 0, a ΔEN = 2,1 v obeh vrstnih redih; ΔEN dveh različnih vrednosti je vedno pozitivna.
+/-- Pogosta napaka: 1,3 − 3,4 = −2,1 < 0, a ΔEN = 2,1 v obeh vrstnih redih; ΔEN ni nikoli negativna, pri različnih vrednostih je pozitivna.
 trditev: KEM-SS-1/periodni-sistem#absolutna
-besedilo: »Napačno: »$1{,}3 - 3{,}4 = -2{,}1$ je manj od nič, torej je vez nepolarna.« Razlika je vedno pozitivna: $\Delta\mathrm{EN} = |\mathrm{EN}_1 - \mathrm{EN}_2|$; vrstni red atomov ni pomemben.« -/
+besedilo: »Napačno: »$1{,}3 - 3{,}4 = -2{,}1$ je manj od nič, torej je vez nepolarna.« Razlika ni nikoli negativna: $\Delta\mathrm{EN} = |\mathrm{EN}_1 - \mathrm{EN}_2|$; vrstni red atomov ni pomemben.« -/
 theorem absolutna : (1.3 : ℝ) - 3.4 = -2.1 ∧ dEN 1.3 3.4 = 2.1 ∧ vez (dEN 1.3 3.4) ≠ .nepolarna ∧
-    ∀ a b : ℝ, dEN a b = |a - b| ∧ dEN a b = dEN b a ∧ (a ≠ b → 0 < dEN a b) := by
+    ∀ a b : ℝ, dEN a b = |a - b| ∧ dEN a b = dEN b a ∧ 0 ≤ dEN a b ∧ (a ≠ b → 0 < dEN a b) := by
   have e : dEN 1.3 3.4 = 2.1 := by norm_num [dEN, abs_of_pos]
-  refine ⟨by norm_num, e, ?_, fun a b => ⟨rfl, (razlika a b).2.1, fun h => abs_pos.mpr (sub_ne_zero.mpr h)⟩⟩
+  refine ⟨by norm_num, e, ?_, fun a b => ⟨rfl, (razlika a b).2.1, abs_nonneg _, fun h => abs_pos.mpr (sub_ne_zero.mpr h)⟩⟩
   rw [e, vez, ite_eq_left (by norm_num)]
   exact fun h => by cases h
 
-example := (absolutna.2.2.2 1.3 3.4).2.2 (by norm_num)
+example := (absolutna.2.2.2 1.3 3.4).2.2.2 (by norm_num)
 
 /-- Iz vsakdanjega življenja: pri enakih atomih (Cl₂) je ΔEN = 0, nepolarna vez; razlika je 0 le pri enakih vrednostih.
 trditev: KEM-SS-1/periodni-sistem#vrv-sredina
@@ -346,11 +346,11 @@ theorem kviz_mgo_meja : dEN (EN .Mg) (EN .O) = 2.1 ∧ (1.7 : ℝ) < 2.1 ∧ vez
   refine ⟨e, by norm_num, ?_⟩
   rw [e, vez, ite_eq_left (by norm_num)]
 
-/-- Kviz 5: |1,3 − 3,4| = 2,1 > 0, čeprav je 1,3 − 3,4 < 0.
+/-- Kviz 5: |1,3 − 3,4| = 2,1 > 0, čeprav je 1,3 − 3,4 < 0; absolutna razlika ni nikoli negativna.
 trditev: KEM-SS-1/periodni-sistem#kviz-mgo-predznak
-besedilo: »$\Delta\mathrm{EN} = |1{,}3 - 3{,}4| = 2{,}1$ je vedno pozitivna.« -/
-theorem kviz_mgo_predznak : |(1.3 : ℝ) - 3.4| = 2.1 ∧ (0 : ℝ) < 2.1 ∧ (1.3 : ℝ) - 3.4 < 0 :=
-  ⟨absolutna.2.1, by norm_num, by norm_num⟩
+besedilo: »$\Delta\mathrm{EN} = |1{,}3 - 3{,}4| = 2{,}1$, razlika ni nikoli negativna.« -/
+theorem kviz_mgo_predznak : |(1.3 : ℝ) - 3.4| = 2.1 ∧ (0 : ℝ) < 2.1 ∧ (1.3 : ℝ) - 3.4 < 0 ∧ ∀ a b : ℝ, 0 ≤ |a - b| :=
+  ⟨absolutna.2.1, by norm_num, by norm_num, fun _ _ => abs_nonneg _⟩
 
 /-- Kviz 5: MgO, ΔEN = |1,3 − 3,4| = 2,1 > 1,7, ionska vez.
 trditev: KEM-SS-1/periodni-sistem#kviz-mgo
