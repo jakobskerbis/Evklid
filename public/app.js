@@ -4495,8 +4495,8 @@ function calcOverlayOpen() {
 // Tipka Nazaj ali Esc: odprto ploščo ali meni v prikazanem orodju zapre orodje samo (back() v sci.js, calc.js).
 // predmet, ki ga učenec trenutno dela (tema v vadnici, sicer nastavitev)
 function calcSubject() {
-  const id = !$("#view-topic").hidden ? state.topic?.id : null;
-  return (id && /^[A-Z]+/.exec(id)?.[0]) || state.student?.settings?.subject || "MAT";
+  const tp = !$("#view-topic").hidden ? state.topic : null; // predmet teme pred predpono: fakultetne imajo »UNI« (AUDIT-304)
+  return tp?.subject || (tp && /^[A-Z]+/.exec(tp.id)?.[0]) || state.student?.settings?.subject || "MAT";
 }
 // Poglavje, iz katerega je odprt kalkulator (tema učne poti ali pogovor o temi): tipke se mu prilagodijo.
 function calcChapter() {
